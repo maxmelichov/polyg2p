@@ -20,4 +20,4 @@ espeak-ng has no voice for the language.
 
 * Nigerian spelling writes `d` for `d` and `ɖ`, and `h` for `x ɣ h`; the most frequent value is used, `lang` folds the sounds of `h`.
 * Mid-tone rows of the gold leave out the nasality after `m`.
-* Numbers are not read: no source for the compound numerals was found.
+* Numbers are read in French (our choice, no source for the language says so): no source for the compound numerals was found.

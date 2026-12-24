@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	ܒܨܝܼܪ		data/rules/aii.rules
+percent	ܒܐܸܡܵܐ		data/rules/aii.rules
+permille	ܒܐܠܦܐ		CLDR 50 common/main/syr.xml
+degc	ܕܪܓܐ ܡܐܢܝܐ|ܕܪ̈ܓܐ ܡܐܢܝܐ	forms: one|other	CLDR 50 common/main/syr.xml
+degf	ܕܪܓܐ ܦܐܗܪܢܗܥܝܬ|ܕܪ̈ܓܐ ܦܐܗܪܢܗܥܝܬ	forms: one|other	CLDR 50 common/main/syr.xml
+deg	ܕܪܓܐ|ܕܪ̈ܓܐ	forms: one|other	CLDR 50 common/main/syr.xml
+amp	ܘ	written on to the next word	CLDR 50 common/main/syr.xml; data/rules/aii.rules
+sq2	ܡܝܬܪܐ ܡܪܒܥܐ|ܡܝܬܪ̈ܐ ܡܪܒܥܐ	forms: one|other	CLDR 50 common/main/syr.xml
+cube	ܡܝܬܪܐ ܡܩܦܣܐ|ܡܝܬܪ̈ܐ ܡܩܦܣܐ	forms: one|other	CLDR 50 common/main/syr.xml
+decimal	ܢܘܼܩܙܵܐ		data/rules/aii.rules
+date_order	dmy		CLDR 50 common/main/syr.xml
+date_form	{d} ܒ{month}[ {year}]		CLDR 50 common/main/syr.xml
+months	ܟܢܘܢ ܐܚܪܝܐ;ܫܒܛ;ܐܕܪ;ܢܝܣܢ;ܐܝܪ;ܚܙܝܪܢ;ܬܡܘܙ;ܐܒ;ܐܝܠܘܠ;ܬܫܪܝܢ ܩܕܡܝܐ;ܬܫܪܝܢ ܐܚܪܝܐ;ܟܢܘܢ ܩܕܡܝܐ		CLDR 50 common/main/syr.xml
+usd	ܕܘܠܪ ܕܐܘܚܕܢ̈ܐ ܡܚܘܝܕ̈ܐ|ܕܘܠܪ̈ܐ ܕܐܘܚܕܢ̈ܐ ܡܚܘܝܕ̈ܐ	forms: one|other	CLDR 50 common/main/syr.xml
+eur	ܐܘܪܘ|ܐܘܪ̈ܘܣ	forms: one|other	CLDR 50 common/main/syr.xml

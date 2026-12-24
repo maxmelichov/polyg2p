@@ -1,0 +1,189 @@
+// Avokaya (Avukaya, Ojila; South Sudan, D.R. Congo), the alphabet of South Sudan.
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Avokaya" (sound of each letter: a dot below ị ạ for i ə, plain i e o are ɪ ɛ ɔ; ꞌb ꞌd implosive, ꞌw ꞌy glottalised, c j are t͡s d͡z; tones:
+// acute high, circumflex mid, tilde low); French Wikipedia "Avokaya" (the same marks); Wikipedia "Avokaya language" (tr dr are ʈ ɖ, r a retroflex flap or glide).
+// c j: the book has /ts/ /dz/, Wikipedia t͡ʃ d͡ʒ; the book is followed. A tone is written on nearly every vowel: ˥ ˧ ˩, a doubled vowel with low and mid is rising.
+// Numbers: E. Kilpatrick in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Avokaya", in the spelling: fives, tens, twenties, a hundred and a thousand of their own. After a hundred
+// or a thousand the rest is joined as after a ten (not in the list).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Avokaya
+alias = avokaya avukaya
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i I o u ə
+T = 1 2 3
+
+[pre]
+// i with the dot below is often printed as dotless ı and a dot
+ı̣ > I
+ı > i
+[’'ʼ‘ʔ] > ꞌ
+ạ > ə
+ậ > ə2
+ị > I
+ệ > e2
+ẹ > e
+ộ > o2
+ọ > o
+ụ > u
+ạ > ə
+ị > I
+̣ > 0
+- > 0
+á > a1
+â > a2
+ã > a3
+é > e1
+ê > e2
+ẽ > e3
+í > i1
+î > i2
+ĩ > i3
+ó > o1
+ô > o2
+õ > o3
+ú > u1
+û > u2
+ũ > u3
+́ > 1
+̂ > 2
+̃ > 3
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+I1I1 > II1
+I2I2 > II2
+I3I3 > II3
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+// a mark on the first of two like vowels stands after both
+a{T}a > aa{T}
+e{T}e > ee{T}
+i{T}i > ii{T}
+I{T}I > II{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+ə{T}ə > əə{T}
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > ɪ
+ii > ɪː
+I > i
+II > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ə > ə
+əə > əː
+ꞌ > ʔ
+b > b
+ꞌb > ɓ
+c > t͡s
+d > d
+ꞌd > ɗ
+dr > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡z
+k > k
+kp > k͡p
+l > l
+m > m
+mv > ɱv
+n > n
+nd > nd
+ndr > ɳɖ
+ng > ŋɡ
+ngb > ŋɡ͡b
+nj > nd͡z
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɽ
+s > s
+t > t
+tr > ʈ
+v > v
+w > w
+ꞌw > ʔw
+x > ks
+y > j
+ꞌy > ʔj
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ãlô
+2: rị̃
+3: nâ
+4: sû
+5: njị̃
+6: njị̃ kázíyá
+7: njị̃ drị̃ lã rị̃
+8: njị̃ drị̃ lã nâ
+9: njị̃ drị̃ lã sû
+10: mûdrị́[ >%a>]
+20/20: nyâꞌdî trá[ >%a>]
+40/20: nyâꞌdî <<[ >%a>]
+100: kámá <<[ >%a>]
+1000: kútũ <<[ >%a>]
+%a
+1: drị̃ lâ ngâ =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

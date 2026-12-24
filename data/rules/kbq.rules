@@ -1,0 +1,83 @@
+// Kamano or Kamano-Kafe' (Eastern Highlands, Papua New Guinea), the spelling of the Bible.
+// Sources: A. Payne and D. Drew, "Kamano-Kafe' Kemofo agafa'e" (1986, page "Alphabets", Rosetta Project: a ä e f g h i k m n o p r s t u v y ', the apostrophe is the glottal stop, ä a very
+// short vowel); R. Young, "The phonemes of Kanite, Kamano, Benabena, and Gahuku" (1962, Rosetta Project: allophones, stress); Wikipedia "Kamano language" (the sounds in IPA).
+// The Bible leaves the very short vowel out: anagra is a-nag-ra. n is ŋ before k and g. e is ɛ except at the end of a word.
+// Stress is distinctive and not written: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kamano
+alias = kamano-kafe kamano kafe
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ä > a
+e > ɛ
+e > e / _#
+i > i
+o > o
+u > u
+f > f
+g > ɡ
+h > h
+k > k
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+y > j
+z > z
+ʼ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+j > d͡ʒ
+l > l
+q > k
+w > w
+x > ks
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,54 @@
+# sk: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus mínus	number in the nominative after it	CLDR annotations/sk.xml
+ge	väčšie alebo rovné	number unchanged	CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+le	menšie alebo rovné	number unchanged	CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+gt	väčšie ako	nominative after ako; CLDR väčšie než	sk.wikipedia.org, Matematické značky; CLDR annotations/sk.xml
+lt	menšie ako	nominative after ako; CLDR menšie než	sk.wikipedia.org, Matematické značky; CLDR annotations/sk.xml
+ne	nerovná sa	number unchanged	CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+approx	približne	adverb, no case needed	CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+times	krát	nominative (trikrát štyri is the other reading in the source)	sk.wikipedia.org, Násobenie
+times_dim	krát	dva metre krát jeden meter; the reading of the sign, not found for sizes as such	sk.wikipedia.org, Násobenie
+div	delené	instrumental after it (delené šiestimi)	sk.wikipedia.org, Krát (znak)
+eq	rovná sa	nominative	CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+plus	plus		CLDR annotations/sk.xml; sk.wikipedia.org, Matematické značky
+minus	mínus		CLDR annotations/sk.xml; CLDR rbnf/sk.xml
+hash	číslo	before a number (CLDR znak čísla)	CLDR annotations/sk.xml
+percent	percento|percentá|percenta|percent	one|few|many|other; many = after a decimal	CLDR main/sk.xml units
+permille	promile|promile|promile|promile	does not change	CLDR main/sk.xml units
+degc	stupeň Celzia|stupne Celzia|stupňa Celzia|stupňov Celzia	one|few|many|other. stupeň is masculine: jeden stupeň, dva stupne; which is WRONG	CLDR main/sk.xml units
+degf	stupeň Fahrenheita|stupne Fahrenheita|stupňa Fahrenheita|stupňov Fahrenheita	one|few|many|other	CLDR main/sk.xml units
+deg	stupeň|stupne|stupňa|stupňov	one|few|many|other	CLDR main/sk.xml units
+at	zavináč	meno zavináč doména bodka org; not in --text	CLDR annotations/sk.xml; sk.wikipedia.org, Zavináč (znak)
+amp	a	also et	sk.wikipedia.org, Ampersand
+slash	lomka	the source calls lomítko wrong in Slovak	CLDR annotations/sk.xml; sk.wikipedia.org, Lomka
+underscore	podčiarkovník		CLDR annotations/sk.xml
+dot	bodka		CLDR annotations/sk.xml; sk.wikipedia.org, Zavináč (znak)
+dash	-	silent in codes and telephone numbers	-
+colon_scale	ku	dative after it (jedna ku päťdesiatim tisícom)	sk.wikipedia.org, Pomer (matematika)
+colon_score	-	two numbers with nothing between; As a ratio: ku	-
+ratio_cue	mierka;mierke;mierky;pomer;pomere;pomeru;formát;formáte		sk.wikipedia.org, Pomer (matematika)
+range	až	nominative on both sides, between the numbers. od … do with the genitive is the other form	sk.wiktionary.org, až
+range_cue	strana;strany;stranách;kapitoly;kapitolách;riadky;čísla;body;miesta;roky;rokoch		ordinary usage
+range_date	od … do	both days genitive ordinals (od prvého júla do tridsiateho septembra)	sk.wiktionary.org, od
+sq2	meter štvorcový|metre štvorcové|metra štvorcového|metrov štvorcových	one|few|many|other. metre is masculine: dva metre štvorcové; which is WRONG	CLDR main/sk.xml units
+cube	kubický meter|kubické metre|kubického metra|kubických metrov	one|few|many|other	CLDR main/sk.xml units
+decimal	celá|celé|celých	one|few|other: jedna celá päť, dve celé päť, päť celých päť, nula celá päť; čiarka is colloquial	sk.wiktionary.org, celá (jedna celá štyri, tri celé štrnásť); CLDR rbnf/sk.xml has čiarka
+thousands	space	U+00A0; 25.000 is met too	CLDR main/sk.xml numbers
+months	januára;februára;marca;apríla;mája;júna;júla;augusta;septembra;októbra;novembra;decembra	genitive	CLDR main/sk.xml dates
+weekdays	po=pondelok;ut=utorok;st=streda;št=štvrtok;pi=piatok;so=sobota;ne=nedeľa	po, so and ne are also words	CLDR main/sk.xml dates
+date_order	dmy	d. M. y	CLDR main/sk.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal in the genitive (dvadsiateho tretieho), year = cardinal (dvetisíc dvadsaťšesť); 23.09. and 23/09 are not	CLDR main/sk.xml dates
+date_cue	od;do;dňa;zo dňa;v;k	also a weekday before it	ordinary usage
+time_full	{h} hodina|{h} hodiny|{h} hodín	one|few|other of the hour (sedem hodín); after o the locative of the ordinal: o desiatej hodine	CLDR annotations/sk.xml
+time_form	{h} {m}	short form; full form from the units: devätnásť hodín tridsať minút; After o the ordinal: o pätnástej tridsať. A period between hour and minutes is the norm (o 15.30 hod.)	CLDR main/sk.xml units
+time_zero	nula hodín {m} minút	minutes: minúta|minúty|minút	CLDR main/sk.xml units
+time_cue	o;od;do;po;pred;okolo	CLDR pattern `{1} o {0}`; o + locative of the ordinal (o ôsmej)	CLDR main/sk.xml dates
+hour_word	h;hod;hodín;hodiny;hodina		ordinary usage
+duration_form	{m} minúta|minúty|minút {s} sekunda|sekundy|sekúnd	one|few|other; feminine: dve minúty	CLDR main/sk.xml units
+half	pol	also jedna polovica	CLDR rbnf/sk.xml
+quarter	štvrtina		CLDR rbnf/sk.xml
+threequarter	tri štvrtiny		CLDR rbnf/sk.xml
+number_abbr	č.=číslo;№=číslo		CLDR annotations/sk.xml
+abbr	pred n. l.=pred naším letopočtom;n. l.=nášho letopočtu;pred Kr.=pred Kristom;po Kr.=po Kristovi;str.=strana;napr.=napríklad;resp.=respektíve;a pod.=a podobne;t. j.=to jest;atď.=a tak ďalej;ul.=ulica;pH=pé há	the era from CLDR; napr. resp. a pod. t. j. hod. from the rules of spelling; the rest common orthographic ones	CLDR main/sk.xml dates
+million_abbr	M=milión|milióny|milióna|miliónov;bn=miliarda|miliardy|miliardy|miliárd;mil.=milión|milióny|milióna|miliónov;mld.=miliarda|miliardy|miliardy|miliárd;tis.=tisíc|tisíce|tisíca|tisíc	one|few|many|other; many = after a decimal; the currency word follows in the genitive plural	CLDR main/sk.xml numbers
+ext_said	unknown	no source	-

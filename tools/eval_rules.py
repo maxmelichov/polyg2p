@@ -11,7 +11,9 @@ prints no errors and appends a row to tests/locked/LOOKS.tsv.
 Two scores, so that a generous fold cannot hide anything:
   broad   only notation is folded: tie bars, stress, syllable dots, fine diacritics, non-syllabic marks
   lang    also the pairs of tools/collapse_<code>.py (`PAIRS = [(from, to), ...]` or `def collapse(s)`), for
-          differences between transcribers that the spelling cannot decide; every pair needs a reason there
+          differences between transcribers that the spelling cannot decide; every pair needs a reason there; its
+          `def collapse_marks(s)` sees the string with the marks that the broad fold drops (`collapse_raw`, which some
+          of these files have, belongs to tools/eval_acc.py and is not called here)
 With --stress the position of the primary stress is scored on the words whose gold marks it.
 
 usage: uv run tools/eval_rules.py CODE [--gold FILE...] [--show 40] [--pairs 25] [--espeak VOICE] [--stress]
@@ -118,6 +120,7 @@ def main():
     ap.add_argument("--find", help="show dev errors whose word matches this regular expression")
     ap.add_argument("--espeak", help="espeak-ng voice to compare with")
     ap.add_argument("--stress", action="store_true")
+    ap.add_argument("--blind", metavar="RE", help="one more row in which what matches RE counts on neither side, e.g. ː for a spelling without vowel length")
     ap.add_argument("--again", action="store_true", help="score test words that already have a row in tests/locked/LOOKS.tsv")
     a = ap.parse_args()
     rf = os.path.join(RULES, a.code + ".rules")
@@ -149,7 +152,7 @@ def main():
         if seen:
             sys.exit(f"these test words were scored before ({'; '.join(' '.join(r) for r in seen)}): they are dev now (docs/test-hygiene.md)")
     sys.path.insert(0, HERE)
-    fold = lambda s: s
+    fold = raw = lambda s: s
     try:
         m = importlib.import_module("collapse_" + a.code.replace("-", "_"))
         if hasattr(m, "collapse"):
@@ -159,6 +162,8 @@ def main():
                 for x, y in pairs:
                     s = s.replace(x, y)
                 return s
+        # marks that the broad fold drops (half length, centring) but that say something in this gold
+        raw = getattr(m, "collapse_marks", raw)
     except ImportError:
         pass
     env = dict(os.environ, POLYG2P_RULES=RULES)
@@ -175,7 +180,8 @@ def main():
     print(f"[{a.code}] {a.split}: {len(words)} words from {' '.join(os.path.basename(f) for f in files)}")
     report = []
     for name, out in systems.items():
-        for label, f in (("broad", broad), ("lang", lambda s: broad(fold(broad(s))))):
+        lang = lambda s: broad(fold(broad(raw(unicodedata.normalize("NFD", s)))))
+        for label, f in [("broad", broad), ("lang", lang)] + ([("blind", lambda s: re.sub(a.blind, "", lang(s)))] if a.blind else []):
             ok = err = tot = 0
             pairs, bad = collections.Counter(), []
             for w, p in zip(words, out):
@@ -197,6 +203,8 @@ def main():
                     n += 1
                     hit += stress_at(p) in g
             print(f"  {name:8} stress {hit / n:.1%} of {n} words with a mark" if n else f"  {name:8} stress: the gold has no marks")
+            if n:
+                report.append(f"{name} stress {hit / n:.1%} (n {n})")
         if name == "polyg2p" and a.split == "dev":
             if a.pairs:
                 print("  ours -> gold (count):  " + "   ".join(f"{x}->{y} {c}" for (x, y), c in pairs.most_common(a.pairs)))

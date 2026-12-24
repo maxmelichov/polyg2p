@@ -1,0 +1,184 @@
+// Bedjond, Bediondo, Nangnda (Mandoul, Chad), a Sara language.
+// Sources: J. M. Keegan, "Transcription for the Sara Languages" and "Lexique Nangnda" (morkegbooks.com): the sounds of the letters, ng at the end, the nasal vowels; French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it).
+// The spelling hides tone (high, middle, low); the accent of njé is dropped. The page has no stress.
+// ng is ŋɡ at the beginning and between vowels and ŋ at the end; mb nd nj have a nasal of their own. The tilde under a vowel (a̰ ḛ ɔ̰) is a nasal vowel; a vowel before m n ng (also mb nd nj) or beside a nasal vowel is always nasal
+// too, not written and added here. After m n it is nasal only in some words, for which the texts write the tilde (Keegan: it cannot be predicted in Bediondo and Mango). ɓ ɗ are implosive (young speakers say r for ɗ), ə ɨ the two central vowels, c only in foreign names.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bediondo", in the spelling of printed texts (dɔgɨ gɨde sɔ 14, kutɨ mehḛ 60).
+// The list has nothing between 100 and 200: 101 is joined as 11 is, so that 102 and 200 differ. No word for 0.
+// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+name = Bedjond
+alias = bediondo nangnda bejond bjv-td
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+O = a e ɛ ə i ɨ o ɔ u aː eː ɛː əː iː ɨː oː ɔː uː
+N = ã ẽ ɛ̃ ə̃ ĩ ɨ̃ õ ɔ̃ ũ ãː ẽː ɛ̃ː ə̃ː ĩː ɨ̃ː õː ɔ̃ː ũː
+V = a e ɛ ə i ɨ o ɔ u à á é è
+
+[pre]
+[’ʼ‘`ʔꞌ'] > 0
+n̰ > ñ
+ṉ > ñ
+r̰ > ř
+ḛ > E
+ḭ > I
+ṵ > U
+a̰ > A
+o̰ > O
+ɔ̰ > Œ
+ə̰ > Ə
+ɨ̰ > Ɨ
+ɛ̰ > Ɛ
+á > a
+à > a
+â > a
+ā > a
+é > e
+è > e
+ê > e
+í > i
+ì > i
+î > i
+ó > o
+ò > o
+ô > o
+ō > o
+ú > u
+ù > u
+û > u
+́ > 0
+̀ > 0
+̂ > 0
+̄ > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+A > ã
+E > ẽ
+I > ĩ
+O > õ
+U > ũ
+Œ > ɔ̃
+Ə > ə̃
+Ɨ > ɨ̃
+Ɛ > ɛ̃
+AA > ãː
+EE > ẽː
+II > ĩː
+OO > õː
+UU > ũː
+ŒŒ > ɔ̃ː
+ƏƏ > ə̃ː
+ƗƗ > ɨ̃ː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+gb > ɡ͡b
+h > h
+hh > hː
+ɦ > ɦ
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+kp > k͡p
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+ř > ɽ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+ƴ > ʄ
+ƴƴ > ʄː
+z > z
+zz > zː
+ng > ŋɡ
+ng > ŋ / _# | _- | _~{V}~[wylrAEIOUŒƏƗƐ]
+- > 0
+
+[post]
+// a vowel beside a nasal vowel is nasal, and so is one before m n ng (also mb nd nj)
+{O} >> {N} / {N}_
+{O} << {N} / _{N}
+{O} > {N} / _[mnɲŋ] | _(mː|nː|ɲː|ŋː)
+
+[stress]
+none
+
+[num]
+%card
+1: kare
+2: joo
+3: mɨtə
+4: sɔ
+5: mḭ
+6: mehḛ
+7: sɨri
+8: jijoo
+9: jikare
+10: dɔgɨ[ gɨde >>]
+20: kutɨ <<[ gɨde >>]
+100: ɓu[ gɨde >>]
+200: ɓu <<[ gɨde >>]
+1000: dɨbɨ[ gɨde >>]
+2000: dɨbɨ <<[ gɨde >>]

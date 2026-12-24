@@ -1,0 +1,427 @@
+af	Geteken op 2026-12-05.
+af	Weergawe 3.10 is hier.
+am	3 m × 4 m
+am	¾
+am	በ3-2 አሸነፈ
+ar	23/09
+ar	5 °F
+ar	فاز 3-2
+ar	−12 °C
+ar-eg	01/07-30/09
+ar-eg	12-18
+ar-eg	5 °F
+ar-eg	¾
+ar-eg	فاز 3-2
+ar-gulf	01/07-30/09
+ar-gulf	12-18
+ar-gulf	15:30
+ar-gulf	19:30
+ar-gulf	5 °F
+ar-gulf	فاز 3-2
+ar-iq	01/07-30/09
+ar-iq	12-18
+ar-iq	5 °F
+ar-iq	فاز 3-2
+ar-lev	$1.5M
+ar-lev	01/07-30/09
+ar-lev	12-18
+ar-lev	3.5
+ar-lev	5 °F
+ar-lev	¾
+ar-lev	فاز 3-2
+ar-lev	€3.5bn
+ar-ma	01/07-30/09
+ar-ma	12-18
+ar-ma	15:30
+ar-ma	19:30
+ar-ma	5 °F
+ar-ma	فاز 3-2
+ar-ma	−12 °C
+az	0700
+az	123 000
+az	48 dəq 12 san
+az	ana@post.az
+bas	100 m.Y.K
+be	017 120
+be	23.09.2026
+be	88 410 227
+be	B12
+be	anna@poshta.by
+be	ад 12 да 18
+bg	1 млн.
+bg	20 : 4 = 5
+bg	2026-12-01
+bg	3,5
+bg	5 ± 2
+bg	B12
+bg	ana@poshta.bg
+bg	СВ-4471
+bg	версия 2.4.1
+bg	мащаб 1:50 000
+bn	মো.
+bo	01/18
+bo	12/25
+br	3bn
+bs	0700
+bs	3 mlrd.
+bs	50. p. n. e.
+bs	ana@posta.ba
+bs	sastanak 9. 10.
+ca	Ens veiem el 31/12 a Reus.
+ca	Expedient AB-4471-Z
+ca	Instal·la v2.4.1 ara.
+ca	Obriu notes.txt un altre cop.
+ca	Tel. 93 123 45 67
+ca	Truqueu al 020 7946 0018.
+ca	Un mapa a escala 1:25.000
+ceb	20 €
+ceb	3 °C
+ceb	5 °C
+ceb	5 €
+ceb	−12 °C
+ckb	20/07/1998
+ckb	25/12
+cs	800 120 021
+cs	poměr 3 : 1
+cs	v 18.45 hod.
+cs	v čase 3:08:41
+da	Installer v2.4.1 nu.
+da	Underskrevet den 05.12.2026.
+de	Aktenzeichen AB-4471-Z
+dsb	1°
+dsb	3bn
+dsb	5M
+dz	01/18
+dz	12/25
+el	07700
+el	210 410
+el	B12
+el	Α4
+es	48 ÷ 6 = 8
+es	Abierto de 14:00 a 16:00.
+es	Expediente AB-4471-Z
+es-la	48 ÷ 6 = 8
+es-la	Abierto de 14:00 a 16:00.
+es-la	Expediente AB-4471-Z
+et	0800
+et	3.–6. oktoobrini
+et	A3-leht
+eu	01/18
+eu	12/25
+fa	#7
+fa	$1.5M
+fa	01/07-30/09
+fa	020 7946 0018
+fa	07700 900123
+fa	12-18
+fa	15/09/2026
+fa	15:00-18:00
+fa	19:30
+fa	2026-12-01
+fa	23/09
+fa	3 m × 4 m
+fa	3.10.2
+fa	3.5
+fa	5 °F
+fa	5 ساعت
+fa	5 ‰
+fa	8:00
+fa	< 10
+fa	AB-0471-Z
+fa	B12
+fa	v2.4.1
+fa	برد 3-2
+fa	م.
+fa	€3.5bn
+fa	−12 °C
+fa	≥ 18
+fi	040 12
+fi	09 410
+fi	1:4
+fi	mittakaava 1:50 000
+fo	20 €
+fo	5 €
+gl	Factura 3,5 M€ ao ano.
+gl	Faltan 22 horas.
+gl	Pedido 20261012-0417
+gu	રૂ.
+ha	15/09/2026
+ha	2026-12-01
+ha	AB-0471-Z
+hi	प्रो.
+hr	2 °C
+hr	50. pr. Kr.
+hsb	1°
+hsb	3bn
+hsb	5M
+hu	11–16
+hu	27,4
+hu	3,45
+hu	6 M
+hu	9.40
+hu	M3-as
+hy	0700
+hy	2026 թ. սեպտեմբերի 23
+hy	5 մ³
+hy	6 · 3 = 18
+hy	A4
+hy	B12
+hy	դեկտեմբերի 1
+hy	երկ, մայիսի 5
+hy	ժամը 3:00
+hy	ժամը 7:00
+hy	−12 °C
+ia	1°
+id	19.30
+id	8.00
+id	AB-0471-Z
+id	SM
+is	23.9.
+is	31.12.2026
+is	Lestu bls. 12-18.
+is	Pöntun 20261012-0417
+is	Rómaborg, 44 f.Kr.
+is	Steinninn er 3,5 kg.
+is	Úti er 1 °C.
+is	Þetta kostaði 5 €.
+it	48 ÷ 6 = 8
+it	Apri note.txt di nuovo.
+it	Firmato il 2026-12-05.
+jv	15 ÷ 3
+jv	25 < 12
+jv	25 > 5
+jv	3bn
+jv	5 menit
+jv	5 €
+jv	5M
+jv	AB-0471-Z
+jv	SM
+ka	0700
+ka	5 მ³
+ka	A4
+ka	B12
+kgp	100 C.kk.
+kgp	12,7
+kgp	20 €
+kgp	25%
+kgp	3 & 5
+kgp	3,5
+kgp	5 m²
+kgp	5 €
+kgp	50 C.j.
+kgp	5M
+kgp	8%
+kgp	−12 °C
+kk	0700
+kk	123 000
+kk	2026 ж. 23 қыркүйек
+kk	B12
+kk	−12 °C
+kn	ರೂ.
+kn	€3.5bn
+ko	(주)
+ko	020 7946 0018
+ko	07700 900123
+ko	15:00-18:00
+ko	3.5
+ko	5개월
+ko	AB-0471-Z
+ko	Dr.
+ko	report_final.pdf
+ksh	3bn
+ksh	5M
+ku	18/01
+ku	25/12
+ku	3bn
+lb	1 m²
+lb	2 Mio. €
+lb	2 Stonnen
+lb	44 v. Chr.
+lb	Commande 20261012-0417
+lb	Et waren −12 °C.
+lb	Moossstaf 1:25.000
+lb	Tel. 26 12 34 56
+lb	anna@beispill.lu
+lo	€3,5bn
+lt	0700
+lt	12 °C
+lt	2012-01-20
+lt	3 mlrd.
+lt	50 m. pr. Kr.
+lt	7:00
+lt	KV-4471
+lt	pr, gegužės 5 d.
+lt	rugsėjo 23 d.
+lt	santykis 5:3
+lt	−12 °C
+lv	0700
+lv	23.09.2026.
+lv	50. g. p.m.ē.
+lv	6 712
+lv	B12
+lv	LV-1035
+lv	anna@pasts.lv
+mk	0700
+mk	1 мил.
+mk	4 · 3
+mk	B12
+mk	ана@пошта.мк
+mk	−12 °C
+ml	രൂ.
+mn	23/09
+mn	3-2 хожив
+mn	МЭӨ
+mn	км
+mn	₮
+mr	< 10
+mr	रु.
+ms	AB-0471-Z
+ms	SM
+ms	Tn.
+ms	report_final.pdf
+mt	5 €
+my	15/09/2026
+my	2026-12-01
+nan	3 & 5
+ne	01/07-30/09
+ne	23/09
+nl	48 ÷ 6 = 8
+nl	Open notities.txt opnieuw.
+nn	Det kom 25 000 personar.
+nn	Det kosta 2 mill. kr totalt.
+nn	Ei omsetning på 3,5 mrd. kr
+nn	Eit kart i målestokk 1:25 000
+nn	Installer v2.4.1 no.
+nn	Lever den 23.9. til kontoret.
+nn	Ring 22 12 45 67.
+nn	Tlf. 70 10 20 30
+nn	Underskriven den 05.12.2026.
+nn	Vi sest den 31/12 i Bergen.
+nnh	100 m.g.n.Y.
+nnh	50 m.z.Y.
+no	Underskrevet den 05.12.2026.
+oc	A 19h30
+oc	I a −12 °C dins la montanha.
+oc	Pesa 3,5 kg.
+or	01/18
+or	12/25
+os	20 €
+os	5 €
+pa	ਰੁ.
+pa	−12 °C
+pl	KR-4471-Z
+ps	01/18
+ps	12/25
+ps	15 ÷ 3
+ps	25%
+ps	3 & 5
+ps	5 × 3
+ps	5 €
+ps	50%
+ps	7 + 8 = 15
+ps	8 €
+pt	48 ÷ 6 = 8
+pt	Aberto das 14:00 às 16:00.
+pt	Aberto seg.-sex.
+pt	O trem sai às 14h05.
+pt-pt	48 ÷ 6 = 8
+pt-pt	Aberto das 14:00 às 16:00.
+pt-pt	Aberto seg.-sex.
+pt-pt	Fatura de 3,5 mil M€ por ano.
+pt-pt	O comboio sai às 14h05.
+qu	25%
+qu	50%
+ro	A sosit la ora 22:10.
+ro	La −12 °C lacul a înghețat.
+ro	Scrieți la ana@exemplu.ro.
+ro	Sunați la 0722 123 456.
+ru	2026-12-01
+ru	23.09.2026
+ru	B12
+ru	anna@pochta.ru
+ru	ГК-2026
+ru	в 19:30
+ru	версия v2.4.1
+sc	1°
+si	01/07-30/09
+si	23/09
+si	රු.
+sk	257 533 756
+sk	5 m³
+sk	KV-4471
+sk	mierka 1 : 50 000
+sk	pomer 1 : 4
+sl	080 120
+sl	512 840
+sl	ana@posta.si
+snd	3 & 5
+so	1 saacad
+so	15 ÷ 3
+so	5 × 3
+so	AB-0471-Z
+sq	0700
+sq	2 × 3 = 6
+sq	B12
+sq	ana@posta.al
+sr	0700
+sr	3 mlrd.
+sr	50. p. n. e.
+sr	sastanak 9. 10.
+su	AB-0471-Z
+su	Rp5 juta
+su	SM
+su	€3.5bn
+sv	Det kom 25 000 personer.
+sv	En karta i skala 1:25 000
+sv	Skriv till anna@exempel.se.
+sv	Tåget går klockan 14:05.
+sv	Undertecknat den 2026-12-05.
+sw	AB-0471-Z
+sw	KK
+sw	Na.
+sw	alishinda 3-2
+ta	ரூ.
+ta	€3.5bn
+te	రూ.
+te	€3.5bn
+ti	3 m × 4 m
+ti	−12 °C
+tl	AB-0471-Z
+tr	06800
+tr	3/7
+tr	kitap.com.tr/ek
+uk	044 279
+uk	2026-12-01
+uk	23.09.2026
+uk	3,5
+uk	anna@poshta.ua
+uk	до 12:00
+uk	о 7:00
+uk	час 48 хв 12 с
+ur	$1.5M
+ur	01/07-30/09
+ur	020 7946 0018
+ur	07700 900123
+ur	1 گھنٹہ
+ur	15/09/2026
+ur	15:00-18:00
+ur	19:30
+ur	2026-12-01
+ur	23/09
+ur	3.5
+ur	AB-0471-Z
+ur	v2.4.1
+ur	ق م
+ur	€3.5bn
+uz	AB-0471-Z
+vi	AB-0471-Z
+vi	½
+xnr	3 & 5
+yo	15 ÷ 3
+yo	25 > 5
+yo	5 × 3
+yo	AB-0471-Z
+zu	2026-12-20
+zu	2026/9/24
+zu	23/9
+zu	AB-0471-Z

@@ -1,0 +1,146 @@
+// Digo (Chidigo; Kenya, Tanzania), the spelling of the Digo Language and Literacy Project.
+// Sources: Swahili Wikipedia "Kidigo" (five vowels, no difference of length; the list of the consonant letters); Wikipedia "Digo language" (the alphabet is that of Swahili with
+// more combinations; ph is the voiced bilabial fricative or approximant); numbers with their sounds: S. Nicolle in Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy): ts ch ng, e o as ɛ ɔ, r as ɾ, a nasal vowel in tahu.
+// dz zh gb kp are read by their letters, one consonant each. m' is a syllabic m. Two vowels side by side are two syllables, never one long vowel.
+// The nasal vowel of tahu and the other number words with h (from an old nt) is hidden by the spelling and is not written, as h also comes from other sounds.
+// The number page says that Digo has no tones; none are written. No stress in the sources.
+// Numbers: the list and the same words in print: mirongo for the tens, magana for the hundreds. No word for 0 and for the million.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Digo
+alias = chidigo kidigo dig-ke dig-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+C = b c d f g h j k l m n p r s t v y z ɲ ŋ
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+m' > M
+' > 0
+ny > ɲ
+[áàâ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+M > m̩
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+ph > β
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+w > ʷ / {C}_
+y > j
+z > z
+zh > ʒ
+// foreign words and names
+dh > ð
+gh > ɣ
+kh > x
+q > k
+th > θ
+x > ks
+
+[post]
+n > ŋ / _(k|ɡ|k͡p|ɡ͡b)
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+1: mwenga
+2: mbiri
+3: tahu
+4: ne
+5: tsano
+6: sita
+7: sabaa
+8: nane
+9: tisiya
+10: kumi[ na >>]
+20: mirongo miiri[ na >>]
+30: mirongo mihahu[ na >>]
+40: mirongo mine[ na >>]
+50: mirongo mitsano[ na >>]
+60: mirongo sita[ na >>]
+70: mirongo sabaa[ na >>]
+80: mirongo minane[ na >>]
+90: mirongo tisiya[ na >>]
+100: gana mwenga[ na >>]
+200/100: magana <%ma<[ na >>]
+1000/1000: elufu <<[ na >>]
+%ma
+2: mairi
+3: mahahu
+4: mane
+5: matsano
+6: sita
+7: sabaa
+8: manane
+9: tisiya
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

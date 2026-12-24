@@ -1,0 +1,140 @@
+// Kolami of Telangana (Adilabad) and the south-east, with Naiki, in the Telugu script.
+// Sources: Wikipedia "Naiki language" and "Kolami language": the sounds, short and long a e i o u, ŋ; "Telugu script": the values of the letters.
+// A letter without a sign has a, also at the end of a word; ్ is a consonant without a vowel; ఙ్ and ంఙ్ are ŋ. The letters of borrowed words have their
+// Telugu value. ts dz beside tʃ dʒ (Wikipedia) are not told apart in the spelling: చ జ are read tʃ dʒ. No source for the stress.
+name = Southeastern Kolami
+alias = kolami naiki
+script = Telu
+status = unmeasured
+thousands = ,
+numbers = te
+
+[classes]
+T = క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ఱ ల ళ వ శ ష స హ
+TP = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ ʃ ʂ s h
+// signs that take the place of the inherent vowel
+TS = ా ి ీ ు ూ ృ ె ే ై ొ ో ౌ ్
+
+[text]
+[‌‍] > 0
+
+[map]
+{T} > {TP}
+{T} > {TP} a / _~{TS}
+అ > a
+ఆ > aː
+ఇ > i
+ఈ > iː
+ఉ > u
+ఊ > uː
+ఋ > ɾ u
+ఎ > e
+ఏ > eː
+ఐ > a i̯
+ఒ > o
+ఓ > oː
+ఔ > a u̯
+ా > aː
+ి > i
+ీ > iː
+ు > u
+ూ > uː
+ృ > ɾ u
+ె > e
+ే > eː
+ై > a i̯
+ొ > o
+ో > oː
+ౌ > a u̯
+్ > 0
+ం > m
+ం > n / _[తథదధనస]
+ం > ɳ / _[టఠడఢ]
+ం > ɲ / _[చఛజఝ]
+ం > ŋ / _[కఖగఘ]
+// ంఙ్ is one sound
+ం > 0 / _ఙ
+ఁ > 0
+ః > h
+- > 0
+
+[post]
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+ʋʋ > ʋː
+ss > sː
+ɳɳ > ɳː
+ɾɾ > ɾː
+
+[stress]
+none
+
+[num]
+// "Numeral Systems of the World's Languages" (E. Chan), "Kolami, Southeastern" (S. Kardile 2013), and "Kolami, Northwestern" (M. Johnson) for the long vowels of 3, 12, 16 and 50;
+// from 6 on the words are Marathi. The long vowel of 4 and the older words 6 to 10 (sāṟi ēẓ eṁdi toṁdi padi): Wikipedia "Kolami language".
+1: ఒక్కొద్
+2: ఇందిఙ్
+3: మూందిఙ్
+4: నాలిఙ్
+5: ఐద్
+6: సహ
+7: సాత్
+8: ఆట్
+9: నవ్
+10: దహ
+11: అక్ర
+12: బార
+13: తేర
+14: చొవ్ద
+15: పన్ద్ర
+16: సోల
+17: సత్ర
+18: అట్ర
+19: ఎక్కునిస్
+20: బీస్
+21: ఎక్విస్
+22: బవిస్
+23: తెవిస్
+24: చవిస్
+25: పంచ్విస్
+26: సవిస్
+27: సతవిస్
+28: అట్టవిస్
+29: ఎకుంతిస్
+30: తీస్
+// the lists have no words for 31 to 99 but the tens, and none for the units after a hundred: read in Telugu. Zero is the Telugu word
+0: సున్నా
+31: =%none=
+40: చలిస్
+41: =%none=
+50: పన్నాస్
+51: =%none=
+60: సాట్
+61: =%none=
+70: సత్తర్
+71: =%none=
+80: అన్శి
+81: =%none=
+90: నవ్వద్
+91: =%none=
+100: శంబర్
+101: =%none=
+200: దొన్సె[ >>]
+300: తిన్సె[ >>]
+400: =%none=
+1000: హజర్
+1001: =%none=
+2000: దొన్ హజర్
+2001: =%none=

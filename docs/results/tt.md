@@ -26,3 +26,12 @@ loans: класс, кран) is [k], not [q]; dev unchanged.
 Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary translations of the English number
 words and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tatar".
 
+## 2026-12-23: Russian loans, егерме
+
+- `егерме` "twenty" is jeɡermˈe (its -ме was taken for the question particle, so 21 to 29 were wrong too).
+- A Russian loan keeps its Russian vowels: `концерт` kɑnʦˈert, `Совет` sɑvˈet (it was `qɵnʦˈɵrt`), with k ɡ for к г outside the Tatar endings, and a palatal lʲ for ль. Berta (1998, in
+  en.wikipedia.org/wiki/Tatar_language) lists [ɨ ɛ ɔ ä] as the vowels of Russian loans; that unstressed о е are а и and that -ика keeps its stress is taken from the Russian reading, as in
+  [ba](ba.md), where the reference confirms it; the Tatar list has one such word (`Оренбург` [arinˈbur]). The signs of a loan are those of `ba`, without к г х before о (`Башкорт`, `гомер`).
+- ъ before е я ю only separates: `кулъяулык` quljɑwlˈɤq; и after ц is ɤ.
+
+Wiktionary list of today, 54 development words in Cyrillic: 66.7% before on the 33 seen, 72.7% after; 90.5% before and after on the 21 unseen. It decides nothing.

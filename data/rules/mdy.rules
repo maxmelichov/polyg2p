@@ -1,0 +1,299 @@
+// Maale (Male, Maalle; South Omo, Ethiopia) in the Ethiopic script.
+// Sources: https://ru.wikipedia.org/wiki/Мале_(язык), read 2026-12-23: the table of the letters, orders u i a e - o (the first order is not used).
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maale.htm (data of A. Amha, 2007): the number words in IPA. Their spellings in a published
+// text give the letters that the table marks only with a sign for the row: ሃይሦ haitsó 3, so ሠ is t͡s; ላምዖ lamʔó 2, ዖይዶ ʔoidó 4, so ዐ is ʔ; ታጶ táɓɓó 10, so ጰ is ɓ
+// (the table has pʼ); ፄኤታ sʼééta 100, so ፀ is sʼ, and a letter of the row አ behind the same vowel makes it long.
+// ሐ, a row of its own in the table (ḥ), is read h; what sets it apart from ሀ is not described. ጠ ፈ ቨ ኸ ኘ, not in Maale words, have the common values of the script.
+// Not in the spelling: long consonants (ታጶ, ɓɓ), tone. The straight strokes '' of the texts are not explained by the sources and are not read.
+// Numbers: the list has 1 to 100, 200 and 1000; "four thousand", "five thousand" and 99 are in the text as here. Hundreds and thousands with a rest are said one after
+// the other: our own way, no source. No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Maale
+alias = male-ethiopia
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > h
+ሆ > ho
+ሀ > ha
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > l
+ሎ > lo
+ለ > la
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > h
+ሖ > ho
+ሐ > ha
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > m
+ሞ > mo
+መ > ma
+ሡ > t͡su
+ሢ > t͡si
+ሣ > t͡sa
+ሤ > t͡se
+ሥ > t͡s
+ሦ > t͡so
+ሠ > t͡sa
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > r
+ሮ > ro
+ረ > ra
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > s
+ሶ > so
+ሰ > sa
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃ
+ሾ > ʃo
+ሸ > ʃa
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼ
+ቆ > kʼo
+ቀ > kʼa
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > b
+ቦ > bo
+በ > ba
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > v
+ቮ > vo
+ቨ > va
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > t
+ቶ > to
+ተ > ta
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃ
+ቾ > t͡ʃo
+ቸ > t͡ʃa
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > n
+ኖ > no
+ነ > na
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲ
+ኞ > ɲo
+ኘ > ɲa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔ
+ኦ > ʔo
+አ > ʔa
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > k
+ኮ > ko
+ከ > ka
+ኹ > hu
+ኺ > hi
+ኻ > ha
+ኼ > he
+ኽ > h
+ኾ > ho
+ኸ > ha
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > w
+ዎ > wo
+ወ > wa
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔ
+ዖ > ʔo
+ዐ > ʔa
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > z
+ዞ > zo
+ዘ > za
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒ
+ዦ > ʒo
+ዠ > ʒa
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > j
+ዮ > jo
+የ > ja
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > d
+ዶ > do
+ደ > da
+ዹ > ɗu
+ዺ > ɗi
+ዻ > ɗa
+ዼ > ɗe
+ዽ > ɗ
+ዾ > ɗo
+ዸ > ɗa
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒ
+ጆ > d͡ʒo
+ጀ > d͡ʒa
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡ
+ጎ > ɡo
+ገ > ɡa
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼ
+ጦ > tʼo
+ጠ > tʼa
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼ
+ጮ > t͡ʃʼo
+ጨ > t͡ʃʼa
+ጱ > ɓu
+ጲ > ɓi
+ጳ > ɓa
+ጴ > ɓe
+ጵ > ɓ
+ጶ > ɓo
+ጰ > ɓa
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼ
+ጾ > sʼo
+ጸ > sʼa
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼ
+ፆ > sʼo
+ፀ > sʼa
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > f
+ፎ > fo
+ፈ > fa
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > p
+ፖ > po
+ፐ > pa
+ኡ > ː / [ሁሉሑሙሡሩሱሹቁቡቩቱቹኑኙኡኩኹዉዑዙዡዩዱዹጁጉጡጩጱጹፁፉፑ]_
+ኢ > ː / [ሂሊሒሚሢሪሲሺቂቢቪቲቺኒኚኢኪኺዊዒዚዢዪዲዺጂጊጢጪጲጺፂፊፒ]_
+ኣ > ː / [ሃላሓማሣራሳሻቃባቫታቻናኛኣካኻዋዓዛዣያዳዻጃጋጣጫጳጻፃፋፓ]_
+ኤ > ː / [ሄሌሔሜሤሬሴሼቄቤቬቴቼኔኜኤኬኼዌዔዜዤዬዴዼጄጌጤጬጴጼፄፌፔ]_
+ኦ > ː / [ሆሎሖሞሦሮሶሾቆቦቮቶቾኖኞኦኮኾዎዖዞዦዮዶዾጆጎጦጮጶጾፆፎፖ]_
+
+[stress]
+none
+
+[num]
+1: ፔቴ
+2: ላምዖ
+3: ሃይሦ
+4: ዖይዶ
+5: ዶንጎ
+6: ላሆ
+7: ላንካይ
+8: ሳሊ
+9: ታዞጶ
+10: ታጶ[ >>]
+20: ላማታሚ[ >>]
+30: ሃይሢታሚ[ >>]
+40: ዖይዲታሚ[ >>]
+50: ዶንጊታሚ[ >>]
+60: ላሂታሚ[ >>]
+70: ላንካይታሚ[ >>]
+80: ሳሊታሚ[ >>]
+90: ታዞጲታሚ[ >>]
+100: ፄኤታ[ >>]
+200: << ፄኤታ[ >>]
+1000: ሺያ[ >>]
+2000: << ሺያ[ >>]

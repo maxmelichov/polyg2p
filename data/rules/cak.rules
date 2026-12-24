@@ -1,0 +1,236 @@
+// Kaqchikel (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Kaqchikel language" (letters and sounds after Patal Majzul, García Matzar and Espantzay Serech 2000, dialect of Xenacoj;
+// final devoicing after Brown, Maxwell and Little 2006; numbers 1 to 20); numbers from 20 on: Chan's "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Kaqchikel".
+// ä = [ə], ë ï ö ü are the lax vowels [ɛ ɪ ɔ ʊ]. b' and q' are implosive, the other glottalized stops ejective. Stops and affricates are aspirated
+// and l w y r voiceless at the end of a word. A word that begins with a vowel letter begins with [ʔ].
+// Stress on the last syllable; Spanish loans can keep theirs (Adell, "A Descriptive Account of Spanish Loanword Phonology in Kaqchikel", Kansas WPL).
+// The Mexican norm (INALI, "Norma de escritura de la lengua kakchikel", 33 letters with IPA) has further letters, read too: ts t͡s, ts' t͡sʼ, th ʈ͡ʂ, th' ʈ͡ʂʼ, xh ʂ. Its rule for
+// the accent is the same (written unless the last vowel is the strong one). Its j [h] and ñ [ŋ] are read as in Guatemala, χ and ɲ.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Kaqchikel (almg.org.gt), the additive count: the roots k'al 20, q'o' 400, chuy 8000 with the number roots before them, to
+// 159,999; the grammar has examples to 100. Larger ones are the Spanish words (borrowed). Zero is wa'ix there (or nik). Letter names are the Spanish ones.
+name = Kaqchikel
+alias = cakchiquel kaqchiquel
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u ə ɛ ɪ ɔ ʊ
+P = p t k q t͡s t͡ʃ
+PH = pʰ tʰ kʰ qʰ t͡sʰ t͡ʃʰ
+S = l w j ɾ
+SH = l̥ w̥ j̥ ɾ̥
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ə
+ë > ɛ
+ï > ɪ
+ö > ɔ
+ü > ʊ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+// older spelling: c, qu for k with the glottalized cʼ, qʼu, quʼ
+cʼ > kʼ
+qʼu > kʼ / _[ei]
+quʼ > kʼ / _[ei]
+qu > k / _[ei]
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > ɓ
+q > q
+qʼ > ʛ
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+ts > t͡s
+tsʼ > t͡sʼ
+th > ʈ͡ʂ
+thʼ > ʈ͡ʂʼ
+xh > ʂ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{P} > {PH} / _#
+{S} > {SH} / _#
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[num]
+%card
+0: waʼix
+1: jun
+2: kaʼiʼ
+3: oxiʼ
+4: kajiʼ
+5: woʼoʼ
+6: waqiʼ
+7: wuquʼ
+8: waqxaqiʼ
+9: bʼelejeʼ
+10: lajuj
+11: julajuj
+12: kabʼlajuj
+13: oxlajuj
+14: kajlajuj
+15: wolajuj
+16: waqlajuj
+17: wuqlajuj
+18: waqxaqlajuj
+19: bʼelejlajuj
+20/20: jukʼal[ >>]
+40/20: kakʼal[ >>]
+60/20: oxkʼal[ >>]
+80/20: kajkʼal[ >>]
+100/20: wokʼal[ >>]
+120/20: waqkʼal[ >>]
+140/20: wuqkʼal[ >>]
+160/20: waqxaqkʼal[ >>]
+180/20: bʼelejkʼal[ >>]
+200/20: lajkʼal[ >>]
+220/20: julajkʼal[ >>]
+240/20: kabʼlajkʼal[ >>]
+260/20: oxlajkʼal[ >>]
+280/20: kajlajkʼal[ >>]
+300/20: wolajkʼal[ >>]
+320/20: waqlajkʼal[ >>]
+340/20: wuqlajkʼal[ >>]
+360/20: waqxaqlajkʼal[ >>]
+380/20: bʼelejlajkʼal[ >>]
+400/400: juqʼoʼ[ >>]
+800/400: kaʼqʼoʼ[ >>]
+1200/400: oxqʼoʼ[ >>]
+1600/400: kajqʼoʼ[ >>]
+2000/400: woqʼoʼ[ >>]
+2400/400: waqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: waqxaqqʼoʼ[ >>]
+3600/400: bʼelejqʼoʼ[ >>]
+4000/400: lajqʼoʼ[ >>]
+4400/400: julajqʼoʼ[ >>]
+4800/400: kabʼlajqʼoʼ[ >>]
+5200/400: oxlajqʼoʼ[ >>]
+5600/400: kajlajqʼoʼ[ >>]
+6000/400: wolajqʼoʼ[ >>]
+6400/400: waqlajqʼoʼ[ >>]
+6800/400: wuqlajqʼoʼ[ >>]
+7200/400: waqxaqlajqʼoʼ[ >>]
+7600/400: bʼelejlajqʼoʼ[ >>]
+8000/8000: juchuy[ >>]
+16000/8000: kachuy[ >>]
+24000/8000: oxchuy[ >>]
+32000/8000: kajchuy[ >>]
+40000/8000: wochuy[ >>]
+48000/8000: waqchuy[ >>]
+56000/8000: wuqchuy[ >>]
+64000/8000: waqxaqchuy[ >>]
+72000/8000: bʼelejchuy[ >>]
+80000/8000: lajchuy[ >>]
+88000/8000: julajchuy[ >>]
+96000/8000: kabʼlajchuy[ >>]
+104000/8000: oxlajchuy[ >>]
+112000/8000: kajlajchuy[ >>]
+120000/8000: wolajchuy[ >>]
+128000/8000: waqlajchuy[ >>]
+136000/8000: wuqlajchuy[ >>]
+144000/8000: waqxaqlajchuy[ >>]
+152000/8000: bʼelejlajchuy[ >>]
+160000: =%none=
+
+[symbols]
+% = pór ciénto
+& = chuqaʼ
++ = chuqaʼ
+€ = euro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

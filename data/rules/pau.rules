@@ -1,5 +1,6 @@
 // Palauan (a tekoi er a Belau), the spelling of the Palau Orthography Committee.
-// Sources: Wikipedia "Palauan language" (sounds and variants, spelling); omniglot.com, numbers in Palauan; tekinged.com, entries dart
+// Sources: Wikipedia "Palauan language" (sounds and variants, spelling); L. S. Josephs in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy); tekinged.com, entries dart
 // (100), telael (1000), mang (10,000).
 // ch is ʔ, ng ŋ, ll lː, rr r, a double vowel long. b is p before a consonant and at the end, d is ð (θ before a consonant).
 // e is ɛ when stressed or next to another vowel, else ə. The spelling does not show the stress: it is put on a last syllable with a long vowel or
@@ -103,10 +104,10 @@ kg kˈiɾo
 
 [num]
 0: diak
-1: ta
-2: eru
-3: ede
-4: eua
+1: tang
+2: erung
+3: edei
+4: euang
 5: eim
 6: elolem
 7: euid
@@ -114,18 +115,26 @@ kg kˈiɾo
 9: etiu
 10: teruich[ me a >>]
 20: lluich[ me a >>]
-30: okede[ me a >>]
-40: okoua[ me a >>]
+30: okedei[ me a >>]
+40: okouang[ me a >>]
 50: okeim[ me a >>]
 60: okolem[ me a >>]
 70: okeuid[ me a >>]
 80: okai[ me a >>]
 90: oketiu[ me a >>]
 100: dart[ me a >>]
-200: << el dart[ me a >>]
-1000: << el telael[ me a >>]
-10000/10000: << el mang[ me a >>]
-1000000: << el milion[ me a >>]
+200: <%el< el dart[ me a >>]
+1000: telael[ me a >>]
+2000: <%el< el telael[ me a >>]
+10000/10000: <%el< el mang[ me a >>]
+1000000: =%none=
+%el
+// before el the short forms
+1: ta
+2: eru
+3: ede
+4: eua
+5: =%main=
 
 [symbols]
 % = bostent

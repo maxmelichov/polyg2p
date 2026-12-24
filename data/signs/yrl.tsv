@@ -1,0 +1,20 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+percent	pur sẽtu	CLDR: sẽtu rupi	data/rules/yrl.rules
+permille	mil rupi		CLDR 50 common/main/yrl.xml
+degc	garau Celsius|garau Celsius-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+degf	garau Fahrenheit|garau Fahrenheit-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+deg	garau|garau-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+amp	asuí		CLDR 50 common/main/yrl.xml; data/rules/yrl.rules
+sq2	meturu kuadaradu|meturu kuadaradu-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+cube	meturu kúbiku|meturu kúbiku-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+thousands	.		CLDR 50 common/main/yrl.xml
+date_order	dmy		CLDR 50 common/main/yrl.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	yepé;mukũi;musapíri;irũdí;pú;pú-yepé;pú-mukũi;pú-musapíri;pú-irũdí;yepé-putimaã;yepé-yepé;yepé-mukũi		CLDR 50 common/main/yrl.xml
+weekdays	mur=murakipí;mmk=murakí-mukũi;mms=murakí-musapíri;sup=supapá;yuk=yukuakú;sau=saurú;mit=mituú		CLDR 50 common/main/yrl.xml
+duration_form	{h} hura-ita {m} minutu-ita	hour forms: one|other hura|hura-ita; minute forms: one|other minutu|minutu-ita	CLDR 50 common/main/yrl.xml
+abbr	K.s.=Kiristu senũdé;K.a.=Kiristu ariré	eras	CLDR 50 common/main/yrl.xml
+million_abbr	bn=biliãu|biliãu-ita;bi=biliãu|biliãu-ita;M=miliãu|miliãu-ita;mi=miliãu|miliãu-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+usd	dóra|dóra-ita	forms: one|other; CLDR adds Mexikuwara, which is Mexico	corrected: word after a number; CLDR 50 common/main/yrl.xml
+eur	Euru|Euru-ita	forms: one|other	CLDR 50 common/main/yrl.xml
+gbp	Ribara esiterina|Ribara-ita esiterina	forms: one|other	CLDR 50 common/main/yrl.xml

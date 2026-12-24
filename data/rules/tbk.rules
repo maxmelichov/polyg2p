@@ -1,0 +1,170 @@
+// Calamian Tagbanwa (northern Palawan, Philippines), Latin spelling of the 2024 guide.
+// Sources: Komisyon sa Wikang Filipino, Ortograpiyang Tinagbanwa (2024, https://kwfwikaatkultura.ph/wp-content/uploads/2025/07/Tinagbanwa.pdf; letters, dialects, stress, number words).
+// ë is ə, g with an apostrophe above ɣ, w with an apostrophe or accent β. The glottal stop is not a sound of its own and never written: it is said before a first vowel and after every last vowel, and is added there.
+// The language has four vowels, i a ə u; e is a letter of loans there. Older texts have no ë and write e for ə (epat for ëpat): e is read ə.
+// Numbers: the words of the guide in the Puluwanën form, 27 and 33 as in its text (duruwang-puluk may pitu), 40 as in older texts (epat ang puluk); 50 to 90 and more hundreds and thousands go by that pattern.
+// Two equal vowels are long (Batuwanën and Sug̓udnun dialects). Stress is mostly on the syllable before the last; an acute accent marks another place.
+// 0 and the numbers above 999,999 are read in Tagalog; this is our choice, no source for the language says so.
+name = Calamian Tagbanwa
+alias = kalamian-tagbanwa tagbanwa-calamian tbk-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ə aː eː iː oː uː əː
+
+[pre]
+ꞌ > ʼ
+g̱ > g̓
+w̱ > w̓
+ẃ > w̓
+w̌ > w̓
+s̃ > s
+t̃ > t
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+ë > ə
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈe
+è > ə ʔ
+ê > ˈə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+g̓ > ɣ
+w̓ > β
+aa > aː
+ii > iː
+uu > uː
+ëë > əː
+ee > əː
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / {VP}_#
+0 > ʔ / #_{VP}
+
+[stress]
+mono = no
+penult
+final
+
+[words]
+mga maŋˈaʔ
+
+[num]
+1: tasa
+2: duruwa
+3: tulu
+4: ëpat
+5: lima
+6: ënëm
+7: pitu
+8: walu
+9: siyam
+10: sampuluk[ may >>]
+20/10: <%l< puluk[ may >>]
+100: sanggatus[ may >>]
+200: <%l< gatus[ may >>]
+1000: sanglibu[ may >>]
+2000: <%l< libu[ may >>]
+1000000: ;
+%l
+1: tasang
+2: duruwang
+3: tulung
+4: ëpat ang
+5: limang
+6: ënëm ang
+7: pitung
+8: walung
+9: siyam ang
+10: sampuluk ang
+11: sampuluk may >>
+20/10: <%l< puluk[ may >>]
+100: sanggatus ang
+101: sanggatus may >>
+200: <%l< gatus[ may >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

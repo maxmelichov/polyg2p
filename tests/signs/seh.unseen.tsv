@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/seh.tsv; number words: data/rules/seh.rules)
+2	05/08/2019	pixanu de Augusto de pikwi piwiri na khumi na pipfemba	rows date_order date_form months
+2	12/10	khumi na piwiri de Otubro	rows date_order date_form months
+9	8 €	pisere Euro	rows eur

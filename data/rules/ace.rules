@@ -1,5 +1,5 @@
 // Acehnese (bahsa Acèh), the EBAYD spelling with é è ô ö; the older one with ë (uë, èë, oë) is read too.
-// Sources: Wikipedia "Acehnese language" (sounds, spelling); omniglot.com, numbers in Acehnese.
+// Sources: Wildan, "Kaidah Bahasa Aceh" (Balai Bahasa Banda Aceh / Geuci, 2010: letters, nasal vowels, diphthongs, numbers); Wikipedia "Acehnese language" (sounds, spelling); Wiktionary, number list for Acehnese; zero, juta and milyar: Acehnese Wikipedia.
 // eu is ɯ, ô o, o ɔ, ö ʌ, é e, è ɛ, e ə; ië uë euë èë oë are iə uə ɯə ɛə ɔə; k at the end is ʔ, c ɟ are palatal stops. An apostrophe before a
 // vowel makes the vowel nasal (hʼiëm). Many texts leave the marks out (peuet, nyoe); ue, ie, oe before the end are read as the
 // diphthongs then. Stress on the last syllable.
@@ -82,24 +82,44 @@ oë > ɔ ə̯
 öe > ʌ ə̯
 eu > ɯ ʔ / _[aoéèôö]
 i > j / [aoôöu]_#
+// hei, reuntei: a diphthong
+ei > ə j / _#
 aa > a ʔ a
 ae > a ʔ ə
 ô > ʔ o / #_k
+// the apostrophe makes the next vowel nasal after a vowel too (paʼè, taʼeun, meuʼu: Kaidah Bahasa Aceh, ch. II)
 ʼa > ã
 ʼi > ĩ
 ʼu > ũ
 ʼe > ɛ̃
 ʼè > ɛ̃
 ʼo > ɔ̃
+ʼö > ʌ̃
 ʼeu > ɯ̃
 ʼië > ĩ ə̯
 ʼie > ĩ ə̯
 ʼuë > ũ ə̯
 ʼue > ũ ə̯
 ʼèe > ɛ̃ ə̯
-ʼa > ʔ a / [aeiouéèôö]_
-ʼi > ʔ i / [aeiouéèôö]_
-ʼu > ʔ u / [aeiouéèôö]_
+ʼèë > ɛ̃ ə̯
+ʼeue > ɯ̃ ə̯
+ʼeuë > ɯ̃ ə̯
+ʼa > ʔ ã / [aeiouéèôö]_
+ʼi > ʔ ĩ / [aeiouéèôö]_
+ʼu > ʔ ũ / [aeiouéèôö]_
+ʼe > ʔ ɛ̃ / [aeiouéèôö]_
+ʼè > ʔ ɛ̃ / [aeiouéèôö]_
+ʼo > ʔ ɔ̃ / [aeiouéèôö]_
+ʼö > ʔ ʌ̃ / [aeiouéèôö]_
+ʼeu > ʔ ɯ̃ / [aeiouéèôö]_
+ʼië > ʔ ĩ ə̯ / [aeiouéèôö]_
+ʼie > ʔ ĩ ə̯ / [aeiouéèôö]_
+ʼuë > ʔ ũ ə̯ / [aeiouéèôö]_
+ʼue > ʔ ũ ə̯ / [aeiouéèôö]_
+ʼèe > ʔ ɛ̃ ə̯ / [aeiouéèôö]_
+ʼèë > ʔ ɛ̃ ə̯ / [aeiouéèôö]_
+ʼeue > ʔ ɯ̃ ə̯ / [aeiouéèôö]_
+ʼeuë > ʔ ɯ̃ ə̯ / [aeiouéèôö]_
 ʼ > ʔ
 
 [stress]
@@ -170,3 +190,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	плюс минус		CLDR 50 common/annotations/cv.xml
+ge	unknown	only 'larger', the 'or equal' is missing	CLDR 50 common/annotations/cv.xml
+le	unknown	only 'smaller', the 'or equal' is missing	CLDR 50 common/annotations/cv.xml
+gt	unknown	name of the sign or unclear: пысăкраххине	CLDR 50 common/annotations/cv.xml
+lt	unknown	name of the sign or unclear: пĕчĕреххине	CLDR 50 common/annotations/cv.xml
+ne	танлӑх мар		CLDR 50 common/annotations/cv.xml
+approx	unknown	only 'equal'	CLDR 50 common/annotations/cv.xml
+times	хутлани	name of the operation	CLDR 50 common/annotations/cv.xml
+div	пайлану	name of the operation	CLDR 50 common/annotations/cv.xml
+eq	танлашать	CLDR: танлӑх	data/rules/cv.rules
+plus	плюс		CLDR 50 common/annotations/cv.xml; data/rules/cv.rules
+minus	минус		CLDR 50 common/annotations/cv.xml; data/rules/cv.rules
+hash	номер		CLDR 50 common/annotations/cv.xml; data/rules/cv.rules
+percent	процент		CLDR 50 common/main/cv.xml; data/rules/cv.rules
+permille	промилле		CLDR 50 common/main/cv.xml
+degc	Цельсий градусӗ		CLDR 50 common/main/cv.xml
+degf	Фаренгейт градусӗ		CLDR 50 common/main/cv.xml
+deg	градус		CLDR 50 common/main/cv.xml; data/rules/cv.rules
+at	йытӑ		CLDR 50 common/annotations/cv.xml
+amp	тата		CLDR 50 common/main/cv.xml; data/rules/cv.rules
+slash	слэш		CLDR 50 common/annotations/cv.xml
+underscore	аялтан туртни		CLDR 50 common/annotations/cv.xml
+dot	пӑнчӑ		CLDR 50 common/annotations/cv.xml
+sq2	тӑваткал метр		CLDR 50 common/main/cv.xml
+cube	куб метр		CLDR 50 common/main/cv.xml
+decimal	пӗтӗм		data/rules/cv.rules
+date_order	ymd		CLDR 50 common/main/cv.xml
+date_form	[{year} ]{month} {d}		data/dates.txt
+months	кӑрлач;нарӑс;пуш;ака;ҫу;ҫӗртме;утӑ;ҫурла;авӑн;юпа;чӳк;раштав		CLDR 50 common/main/cv.xml
+weekdays	тн=тунти кун;ыт=ытлари кун;юн=юн кун;кҫ=кӗҫнерни кун;эр=эрне кун;шм=шӑмат кун;вр=вырсарни кун		CLDR 50 common/main/cv.xml
+duration_form	{h} сехет {m} минут		CLDR 50 common/main/cv.xml
+abbr	х. с-ч.=хальхи саманачченхи;х. с.=хальхи саманари	eras	CLDR 50 common/main/cv.xml
+usd	доллар		data/rules/cv.rules
+eur	евро		CLDR 50 common/main/cv.xml; data/rules/cv.rules
+gbp	фунт	CLDR: Британи фунчӗ	data/rules/cv.rules

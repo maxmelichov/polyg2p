@@ -1,0 +1,81 @@
+// Kalabari (Rivers State, Nigeria), Latin orthography.
+// Sources, read 2026-12-23: https://archive.phonetics.ucla.edu/Language/IJN/ijn_word-list_1984_01.html (word list of 1984 in Kalabari spelling beside IPA: ḅ ḍ the implosives, ẹ ọ ị ụ with the retracted tongue root, r ɾ, j d͡ʒ, y j, kw gw kp gb, n at the end of a word a nasal vowel); https://en.wikipedia.org/wiki/ISO_639:ijn
+// (ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, nw ŋʷ, ny ɲ, ñ ŋ, for the sister dialects).
+// Tone tells words apart, but ordinary text does not write it; marks of dictionaries are dropped. Of two vowels before the final n only the last is made nasal here. b at the start of a word is ɓ in some words of the list although b is written: not shown.
+// Numbers: no full list was found; digits are read in English (our choice, no source for the language says so).
+name = Kalabari
+alias = kalabari-ijo awome
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+ẹ[́̀̄] > ẹ
+ọ[́̀̄] > ọ
+ị[́̀̄] > ị
+ụ[́̀̄] > ụ
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+b > b
+ḅ > ɓ
+ɓ > ɓ
+ch > t͡ʃ
+d > d
+ḍ > ɗ
+ɗ > ɗ
+e > e
+ẹ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+i > i
+ị > ɪ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ŋ
+nw > ŋʷ
+ny > ɲ
+o > o
+ọ > ɔ
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+u > u
+ụ > ʊ
+v > v
+w > w
+y > j
+z > z
+gh > ɣ
+n > ŋ / _[gk]
+mgb > ŋ͡mɡ͡b
+an > ã / _#
+en > ẽ / _#
+ẹn > ɛ̃ / _#
+in > ĩ / _#
+ịn > ɪ̃ / _#
+on > õ / _#
+ọn > ɔ̃ / _#
+un > ũ / _#
+ụn > ʊ̃ / _#
+
+[stress]
+none

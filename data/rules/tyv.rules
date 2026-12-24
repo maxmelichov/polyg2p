@@ -111,6 +111,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр
@@ -122,6 +129,7 @@ $ = доллар
 т = тонна
 
 [num]
+// Source: V. Voinov in E. Chan, "Numeral Systems of the World's Languages", "Tuva" (1 to 2000); zero: English Wiktionary. The words from a million on are loans, the ordinals are by rule.
 %cardinal
 0: тик
 1: бир

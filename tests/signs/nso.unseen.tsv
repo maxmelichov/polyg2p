@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nso.tsv; number words: data/rules/nso.rules)
+1	8%	seswai dipersente	rows percent
+1	3 & 5	tharo le hlano	rows amp
+4	8.3	seswai ntlha tharo	rows decimal
+5	20-25	masomepedi go ya go masomepedi hlano	rows range
+9	8 €	seswai diuro	rows eur

@@ -1,0 +1,149 @@
+// Saho (Saahot luqha; Eritrea) in the official Latin orthography of Eritrea; the Ethiopic spelling of the Irob is not read.
+// Sources: G. Banti and M. Vergari, "A Sketch of Saho Grammar" (2005; letters with IPA, hyphen, dieresis, numerals) and "The Saho of Eritrea and the
+// Documentation of their Language" (2010, chart of the orthography), sahoarchive.org; Wikipedia "Saho language" (n before labials and velars).
+// c = [ʕ], x = [ħ], dh = [ɖ], rh = [ɽ], q qh th ts ch = ejectives, kh = [x], ç and č = [t͡ʃ]; doubled letters are long. A hyphen is the glottal stop between vowels.
+// Pitch accent: only the final accent of some feminine nouns is written (dieresis, barhä) and is read as the stress. The source puts it on the next to
+// last syllable in the masculine nouns beside them, but gives no rule for all words: other words have no stress mark.
+// 0 is read in Tigrinya; this is our choice, no source for the language says so.
+name = Saho
+alias = saahot-af sahot
+script = Latn
+thousands = ,
+numbers = ti
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ˈa
+ë > ˈe
+ï > ˈi
+ö > ˈo
+ü > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+aä > ˈaː
+eë > ˈeː
+oö > ˈoː
+b > b
+bb > bː
+c > ʕ
+cc > ʕː
+ch > t͡ʃʼ
+ç > t͡ʃ
+çç > t͡ʃː
+č > t͡ʃ
+čč > t͡ʃː
+cch > t͡ʃʼː
+chch > t͡ʃʼː
+d > d
+dd > dː
+dh > ɖ
+dhdh > ɖː
+ddh > ɖː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+gn > ɲ
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+khkh > xː
+kw > kʷ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > m / _b
+n > ɱ / _f
+n > ŋ / _[kgq]
+n > ɳ / _dh
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+qh > xʼ
+r > r
+rr > rː
+rh > ɽ
+s > s
+ss > sː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+t > t
+tt > tː
+th > tʼ
+thth > tʼː
+tth > tʼː
+ts > sʼ
+v > v
+w > w
+ww > wː
+x > ħ
+xx > ħː
+y > j
+yy > jː
+z > z
+zz > zː
+- > ʔ / {V}_{V}
+- > 0
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%card
+1: inik
+2: lamma
+3: adox
+4: afar
+5: koon
+6: lix
+7: malxin
+8: baxar
+9: sagal
+10: taman
+11: inikan kee taman
+12: lamman kee taman
+13: adooxan kee taman
+14: affaran kee taman
+15: koonan kee taman
+16: lixan kee taman
+17: malxinan kee taman
+18: baxxaran kee taman
+19: saggalan kee taman
+20: lamaatanna
+21: lamaatannaa kee >>
+30: sazzam[ kee >>]
+40: marootom[ kee >>]
+50: kontom[ kee >>]
+60: laxtam[ kee >>]
+70: malxintomon[ kee >>]
+80: boxortomon[ kee >>]
+90: sagala taman[ kee >>]
+100: bool[ kee >>]
+200: << bool[ kee >>]
+1000: shiix[ kee >>]
+2000: << shiix[ kee >>]
+
+[symbols]
+& = kee
++ = kee

@@ -1,0 +1,206 @@
+// Lamnso' (Nso, Cameroon), orthography by the General Alphabet of Cameroon Languages.
+// Sources: Wikipedia "Nso language" (alphabet, digraphs and trigraphs, consonants with the affricated bv dz kf gv ghv, long vowels, tone
+// marks); W. Banyee, "Spelling and pronunciation in Lamnso'" (blog "The Nso Heritage", 2015: values of letters, diphthongs, tones).
+// A written tone mark is read (˥ high, ˩ low, ˩˥ caron low to high: "Nso'" in Hartell (ed.), "Alphabets of Africa", UNESCO 1993; ˥˩ circumflex); a syllable without a mark is mid and gets no sign. The apostrophe is ʔ. ng is read for ŋg, and at
+// the end of a word for ŋ. e and o are ɛ ɔ, as in Hartell and in Grebe's
+// transcriptions of the numbers (Wikipedia: ɛ ɔ, also heard e o).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lamnso'" (K. Grebe), in the letters of the orthography, 10,
+// 30, 50 as Banyee writes them. Parts above 100 follow each other without a link: the list has no such number.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Lamnso'
+alias = lns-cm nso-cm lamnso
+script = Latn
+numbers = en-gb
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ə i o u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+// the backquote is typed for the grave accent
+` > 0
+[’'‘ꞌ] > ʼ
+ɛ > e
+ɔ > o
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+â > a5
+ǎ > a4
+ê > e5
+ě > e4
+î > i5
+ǐ > i4
+ô > o5
+ǒ > o4
+û > u5
+ǔ > u4
+̂ > 5
+̌ > 4
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+2 > 0
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+ʼ > ʔ
+ʼ > 0 / #_
+a > a
+e > ɛ
+ə > ə
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+əə > əː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+bv > b͡v
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+ghv > ɣ͡v
+gv > ɡ͡v
+h > h
+j > d͡ʒ
+k > k
+kf > k͡f
+kp > k͡p
+l > l
+m > m
+m > ɱ / _[fv]
+n > n
+n > ŋ / _[kg]
+ng > ŋ / _#
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > v
+w > w
+// one sound with the consonant before a vowel: gwar, jwi, shwa', ŋwa'
+w > ʷ / [kgŋjm]_{V} | sh_{V}
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: mò’ón
+2: bàà
+3: táár
+4: kwèè
+5: tàn
+6: ntùùfú
+7: sààmbà
+8: waamé
+9: bvə̀’ə̀
+10: ghvə̀m
+11: nshòv >%s> e ghvə̀m
+20: mbàà
+21: nshòv >%s> e mbàà
+30: mtáár
+31: nshòv >%s> e mtáár
+40: mkwèè
+41: nshòv >%s> e mkwèè
+50: mtàn
+51: nshòv >%s> e mtàn
+60: mntùùfú
+61: nshòv >%s> e mntùùfú
+70: msààmbà
+71: nshòv >%s> e msààmbà
+80: mwaamé
+81: nshòv >%s> e mwaamé
+90: mbvə̀’ə̀
+91: nshòv >%s> e mbvə̀’ə̀
+100: wíí[ >>]
+200: ghíi e <<[ >>]
+1000: nsə̀kì[ >>]
+2000/1000: ansə̀kì <%a<[ >>]
+%s
+1: mò’ón
+2: sìbàà
+3: sìtáár
+4: sìkwèè
+5: =%spellout=
+%a
+2: abàà
+3: atáár
+4: akwèè
+5: =%spellout=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

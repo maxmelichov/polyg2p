@@ -9,7 +9,13 @@ gold = wikt_szy
 apostrophe = ʼ always
 decimal = tin
 thousands = ,
+numbers = zh-tw
 minus = tagi
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú

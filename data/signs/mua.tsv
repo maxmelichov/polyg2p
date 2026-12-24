@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	ne		data/rules/mua.rules
+thousands	.		CLDR 50 common/main/mua.xml
+date_order	dmy		CLDR 50 common/main/mua.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/mua.xml
+months	Fĩi Loo;Cokcwaklaŋne;Cokcwaklii;Fĩi Marfoo;Madǝǝuutǝbijaŋ;Mamǝŋgwãafahbii;Mamǝŋgwãalii;Madǝmbii;Fĩi Dǝɓlii;Fĩi Mundaŋ;Fĩi Gwahlle;Fĩi Yuru		CLDR 50 common/main/mua.xml
+weekdays	Cla=Comlaaɗii;Czi=Comzyiiɗii;Cko=Comkolle;Cka=Comkaldǝɓlii;Cga=Comgaisuu;Cze=Comzyeɓsuu;Cya=Com’yakke		CLDR 50 common/main/mua.xml
+usd	Solai Amerika		CLDR 50 common/main/mua.xml
+eur	solai Euro		CLDR 50 common/main/mua.xml
+gbp	solai Britaniya		CLDR 50 common/main/mua.xml

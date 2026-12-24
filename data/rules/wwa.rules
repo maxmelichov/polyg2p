@@ -1,0 +1,192 @@
+// Waama (Benin), orthography of the national alphabet.
+// Sources: Wikipedia "Waama language" (phonemes); Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Waama, and C. Chanard, "Systèmes alphabétiques des langues africaines", bariba and waama
+// tables (letters with their sounds; c = c, r an allophone of d, ŋ from n + k).
+// The tilde marks nasal vowels. Only certain particles carry a tone mark; it is read (˥ acute, ˩ grave), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Waama"; the spelling of 1 to 30 as in the article titles of the
+// Waama Universal Declaration of Human Rights (piisu yɛnni na ma yon = 21).
+// Zero: no word in the sources, the French one is read.
+name = Waama
+alias = yoabu wwa-bj
+script = Latn
+status = unmeasured
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m ŋ p r s t v z
+
+[pre]
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ‘] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ãa > ãː
+aã > ãː
+ãã > ãː
+ẽ > ẽ
+ẽe > ẽː
+eẽ > ẽː
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛɛ̃ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+iĩ > ĩː
+ĩĩ > ĩː
+õ > õ
+õo > õː
+oõ > õː
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔɔ̃ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+uũ > ũː
+ũũ > ũː
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _k
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[words]
+zero zeʁˈo
+
+[num]
+%card
+0: zero
+1: yon
+2: yɛnni
+3: taari
+4: naasi
+5: nun
+6: kparun
+7: beren
+8: nɛi
+9: wɛi
+10: piika[ na ma >>]
+20: piisu <<[ na ma >>]
+100: kɔukpa[ na ma >>]
+200: kɔusu <<[ na ma >>]
+1000: tusire[ na ma >>]
+2000: tusiya <<[ na ma >>]
+1000000: =%none=
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

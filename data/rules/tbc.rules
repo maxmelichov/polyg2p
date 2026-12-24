@@ -1,0 +1,105 @@
+// Takia (Karkar and Bagabag, Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: M. Ross, "Takia" (Comparative Austronesian Dictionary, 1995; Rosetta Project, archive.org: the phonemes, in the letters of the language, y or older j); Wikipedia "Takia language" (allophones);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Takia" (B. Waters, 1996: number words in the spelling).
+// a is æ before a consonant with i after it; ae is æː at the start of a word and inside it. Stress is not described in the sources opened.
+name = Takia
+alias = takia
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+a > æ / _{C}i
+ae > æː
+ae > a e / _#
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+j > j
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: kisaek
+2: uraru
+3: utol
+4: iwoiwo
+5: kafen da
+6: kafen dad kaek
+7: kafen dad uraru
+8: kafen dad utol
+9: kafen dad iwoiwo
+10: banig ananaen
+11: banig ananaen kisaek
+12: banig ananaen uraru
+13: banig ananaen utol
+14: banig ananaen iwoiwo
+15: banig ananaen kafen
+16: banig ananaen sukun da
+17: banig ananaen balab
+18: banig ananaen ali aben
+19: banig ananaen bem fufu
+20: bani ŋie da tumani
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

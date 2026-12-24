@@ -1,0 +1,263 @@
+// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table
+// 沖縄語: every kana group with its IPA value. 
+// 宮良信詳, 『うちなーぐち活用辞典』 (国立国語研究所, 2021), appendix 「沖縄語の表記法」: the hiragana spelling, っ before a sonorant and before an
+// obstruent, ゐ ゑ をぅ for ji je wu, and the examples ひゃーく, しん, にしん, ぐしん, いちまん, るくじゅー. Wikibooks 「沖縄語」 (名詞文の疑問文, モーラ表):
+// the count to 20 and 40, あぁ いぃ うぅ for the soft onset.
+// Pitch accent (two classes of words) is not written and not marked. Kanji are not read.
+name = Okinawan
+alias = okinawan uchinaaguchi okinawa ryu-hira ryu-kana
+script = Kana
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+H = あ い う え お か き く け こ が ぎ ぐ げ ご さ し す せ そ ざ じ ず ぜ ぞ た ち つ て と だ ぢ づ で ど な に ぬ ね の は ひ ふ へ ほ ば び ぶ べ ぼ ぱ ぴ ぷ ぺ ぽ ま み む め も や ゆ よ ら り る れ ろ わ ゐ ゑ を ん ゔ ぁ ぃ ぅ ぇ ぉ ゃ ゅ ょ ゎ っ
+K = ア イ ウ エ オ カ キ ク ケ コ ガ ギ グ ゲ ゴ サ シ ス セ ソ ザ ジ ズ ゼ ゾ タ チ ツ テ ト ダ ヂ ヅ デ ド ナ ニ ヌ ネ ノ ハ ヒ フ ヘ ホ バ ビ ブ ベ ボ パ ピ プ ペ ポ マ ミ ム メ モ ヤ ユ ヨ ラ リ ル レ ロ ワ ヰ ヱ ヲ ン ヴ ァ ィ ゥ ェ ォ ャ ュ ョ ヮ ッ
+V = a i u e o ɨ ɛ
+VL = aː iː uː eː oː ɨː ɛː
+
+[text]
+。 > .
+// the ring and the small circle are typed in several ways
+[ﾟ゜˚] > ゚ / {letter}_
+[ᵓˀ] > ʔ
+｡ > 0 / {letter}_
+
+[pre]
+{H} > {K}
+
+[map]
+// a vowel at the start of a word has a glottal onset; ’ア アァ (あぁ) is the soft onset
+ア > ʔa / #_
+イ > ʔi / #_
+ウ > ʔu / #_
+エ > ʔe / #_
+オ > ʔo / #_
+ア > a
+イ > i
+ウ > u
+エ > e
+オ > o
+アァ > a
+イィ > ji
+ウゥ > wu
+エェ > e
+オォ > o
+ʼア > a
+ʼイ > ji
+ʼウ > wu
+ʼエ > e
+ʼオ > o
+ʔ > ʔ
+ʼ > 0
+ー > ː
+カ > ka
+キ > ki
+ク > ku
+ケ > ke
+コ > ko
+キャ > kja
+キュ > kju
+キョ > kjo
+クヮ > kwa
+クァ > kwa
+クィ > kwi
+クェ > kwe
+ガ > ɡa
+ギ > ɡi
+グ > ɡu
+ゲ > ɡe
+ゴ > ɡo
+ギャ > ɡja
+ギュ > ɡju
+ギョ > ɡjo
+グヮ > ɡwa
+グァ > ɡwa
+グィ > ɡwi
+グェ > ɡwe
+サ > sa
+スィ > si
+ス > su
+セ > se
+ソ > so
+シャ > ʃa
+シ > ʃi
+シュ > ʃu
+シェ > ʃe
+ショ > ʃo
+ザ > d͡za
+ズィ > d͡zi
+ズ > d͡zu
+ヅ > d͡zu
+ゼ > d͡ze
+ゾ > d͡zo
+ジャ > d͡ʒa
+ジ > d͡ʒi
+ヂ > d͡ʒi
+ヂャ > d͡ʒa
+ヂュ > d͡ʒu
+ヂョ > d͡ʒo
+ジュ > d͡ʒu
+ジェ > d͡ʒe
+ジョ > d͡ʒo
+タ > ta
+ティ > ti
+トゥ > tu
+テ > te
+ト > to
+ダ > da
+ディ > di
+ドゥ > du
+デ > de
+ド > do
+ツァ > t͡sa
+ツィ > t͡si
+ツ > t͡su
+ツェ > t͡se
+ツォ > t͡so
+チャ > t͡ʃa
+チ > t͡ʃi
+チュ > t͡ʃu
+チェ > t͡ʃe
+チョ > t͡ʃo
+ナ > na
+ニ > ɲi
+ヌ > nu
+ネ > ne
+ノ > no
+ニャ > ɲa
+ニュ > ɲu
+ニェ > ɲe
+ニョ > ɲo
+ハ > ha
+ヘ > he
+ホ > ho
+ヒャ > ça
+ヒ > çi
+ヒュ > çu
+ヒョ > ço
+ファ > ɸa
+フィ > ɸi
+フ > ɸu
+フェ > ɸe
+フォ > ɸo
+パ > pa
+ピ > pi
+プ > pu
+ペ > pe
+ポ > po
+ピャ > pja
+ピュ > pju
+ピョ > pjo
+バ > ba
+ビ > bi
+ブ > bu
+ベ > be
+ボ > bo
+ビャ > bja
+ビュ > bju
+ビョ > bjo
+マ > ma
+ミ > mi
+ム > mu
+メ > me
+モ > mo
+ミャ > mja
+ミュ > mju
+ミョ > mjo
+ヤ > ja
+ユ > ju
+イェ > je
+ヨ > jo
+ラ > ɾa
+リ > ɾi
+ル > ɾu
+レ > ɾe
+ロ > ɾo
+リャ > ɾja
+リュ > ɾju
+リョ > ɾjo
+ワ > wa
+ウィ > wi
+ヰ > ji
+ウェ > we
+ヱ > je
+ウォ > wo
+ヲ > wo
+ヲゥ > wu
+ヒェ > çe
+// ッ: ʔ before a sonorant at the start of a word (っやー, っわー, っん), else the next consonant is long (っちゅ, っくゎ)
+ッ > k / _[カキクケコ]
+ッ > ɡ / _[ガギグゲゴ]
+ッ > s / _[サスセソ]
+ッ > ʃ / _[シ]
+ッ > d / _[ダデドザジズゼゾヂヅ]
+ッ > t / _[タチツテト]
+ッ > p / _[パピプペポ]
+ッ > b / _[バビブベボ]
+ッ > ɸ / _[フ]
+ッ > h / _[ハヘホ]
+ッ > ç / _[ヒ]
+ッ > ʔ
+ン > ɴ
+
+[post]
+// ン takes the place of the next consonant
+ɴ > m / _[pbm]
+ɴ > ŋ / _[kɡŋ]
+ɴ > ɲ / _ɲ
+ɴ > n / _([tdnɾ]|t͡s|t͡ʃ|d͡z|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Japanese word; that is our choice, no source for the language says so
+0: ぜろ;
+1: てぃーち;
+2: たーち;
+3: みーち;
+4: ゆーち;
+5: いちち;
+6: むーち;
+7: ななち;
+8: やーち;
+9: くくぬち;
+10: とぅー;
+11: じゅー>%unit>;
+20: <%tens<じゅー[>%unit>];
+100: ひゃーく[ >%rest>];
+200: <%unit<ひゃーく[ >%rest>];
+1000: しん[ >%rest>];
+2000: <%unit<しん[ >%rest>];
+10000: <%unit<まん[ >%rest>];
+%rest
+1: =%unit=;
+10: じゅー[>%unit>];
+20: <%tens<じゅー[>%unit>];
+100: ひゃーく[ >%rest>];
+200: <%unit<ひゃーく[ >%rest>];
+1000: しん[ >%rest>];
+2000: <%unit<しん[ >%rest>];
+%tens
+1: =%unit=;
+4: よん;
+5: =%unit=;
+%unit
+1: いち;
+2: に;
+3: さん;
+4: し;
+5: ぐ;
+6: るく;
+7: なな;
+8: はち;
+9: く;
+10: じゅー[>>];
+20: <%tens<じゅー[>>];
+100: ひゃーく[ >>];
+200: <<ひゃーく[ >>];
+1000: しん[ >>];
+2000: <<しん[ >>];

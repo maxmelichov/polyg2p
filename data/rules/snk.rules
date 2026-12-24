@@ -1,0 +1,168 @@
+// Soninke (Mali, Senegal, Mauritania), the spelling of Mali; ñ, ɲ and ny are one letter.
+// Sources: Dramé, Hagg and Sylla, "O n'o sooninkanxannen xara n'a safa" (SIL Mali 2015, spelling guide: letters, doubled vowels and consonants, nb np nm);
+// French Wikipedia "Soninké (langue)" and Wikipedia "Soninke language" (letters with IPA); Vydrin, "Eastern Soninke" (THOT report, after Creissels
+// 2016: geminates, nasal codas, no nasal vowel phonemes); numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Soninke".
+// c = [t͡ʃ], j = [d͡ʒ], q = [q], x = [χ]. A nasal takes the place of the stop after it (nb [mb], nk [ŋk]); nm is long m. Double letters are long.
+// Tone is not in the spelling. After a word that ends in a nasal the next one changes its first sound: D. Creissels, "Phonologie segmentale
+// et tonale du soninké (parler du Kingi)", Mandenkan 55 (2016), 2.2.8.1, the system of most varieties; nearly all publications leave it unwritten.
+// A comma or full stop stops it. Senegal says [ɕ ʑ] for c j.
+// Numbers: from two hundred the counted form (filli, sikki ...) follows kamo and wujunu; how hundreds and thousands join the rest (do, like the
+// smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Soninke
+alias = soninké sarakole sooninkanxanne
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[text]
+// between two words with no pause, after a last nasal: r > l, w > ŋ, y > ɲ, s > t͡ʃ, h > p, and ŋ before a vowel (an renme [al lenme]).
+// The spelling keeps the plain letter.
+[rR] > l / {letter}[nN]{space}_{letter}
+[wW] > ŋ / {letter}[nN]{space}_{letter}
+[yY] > ñ / {letter}[nN]{space}_{letter}
+[sS] > c / {letter}[nN]{space}_{letter}
+[hH] > p / {letter}[nN]{space}_{letter}
+0 > ŋ / {letter}[nN]{space}_[aeiouAEIOU]
+// the nasal takes the place of the consonant after it, and is l before l
+[nN] >> m / {letter}_{space}[bBpPmM]
+[nN] >> ŋ / {letter}_{space}[kKgGqQxXŋŊ]
+[nN] >> ñ / {letter}_{space}[cCjJñÑɲƝ] | {letter}_{space}[nN][yY]
+[nN] >> l / {letter}_{space}[lL]
+
+[pre]
+[ɲ] > ñ
+ny > ñ / _[aeiou]
+// nw and ny are accepted for ŋ and ñ (French Wikipedia "Soninké (langue)", after the seminar of 1995)
+nw > ŋ / _[aeiou]
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t t͡ʃ
+d > d
+dd > dː
+f > f
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d d͡ʒ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > m / _[bp]
+n > ŋ / _[kgqx]
+n > ɲ / _[cjñ]
+nn > nː
+nm > mː
+n > n̩ / #_#
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+q > q
+qq > qː
+r > r
+s > s
+t > t
+tt > tː
+v > v
+w > w
+x > χ
+y > j
+z > z
+ʼ > 0
+- > 0
+
+[stress]
+none
+
+[words]
+// the pronoun of the first person, also as a capital at the start of a sentence
+n n̩
+
+[num]
+%card
+1: baane
+2: fillo
+3: sikko
+4: naxato
+5: karago
+6: tunmu
+7: ñeru
+8: segu
+9: kabu
+10: tanmu[ do >>]
+20: tanpille[ do >>]
+30: tanjikke[ do >>]
+40: tannaxate[ do >>]
+50: tankarage[ do >>]
+60: tandunme[ do >>]
+70: tanñere[ do >>]
+80: tansege[ do >>]
+90: tankabe[ do >>]
+100: kame[ do >>]
+200: kamo <%adj<[ do >>]
+1000: wujunne[ do >>]
+2000: wujunu <%adj<[ do >>]
+10000/1000: wujunu <<[ do >>]
+%adj
+2: filli
+3: sikki
+4: naxati
+5: karagi
+6: tunmi
+7: ñeri
+8: segi
+9: kabi
+
+[symbols]
+& = do
++ = do
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

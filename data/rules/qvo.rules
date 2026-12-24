@@ -1,0 +1,94 @@
+// Napo Kichwa (Napo lowland, Peru and Ecuador; Santa Rosa and Madre de Dios) in the unified Kichwa alphabet: a i u, k, w, h, ch = [t͡ʃ], sh = [ʃ], ll = [ʎ], ñ, y, r = the tap;
+// e o b d g f j are for Spanish words. The older Spanish-like spelling (c qu, hu, g) is read too.
+// The unified spelling hides the voicing: many endings written with k are said with [ɡ] (karikuna, said [kaɾiɡuna]); here k is [k], but [ɡ] after n
+// (the sentence of the source: standard karikunaka, shamunka = Napo carigunaga, shamunga).
+// Stress on the last syllable but one.
+// Sources: Wikipedia "Kichwa language" (alphabet of 21 letters; one sentence in the standard spelling and in that of each dialect, Napo among them, with its sounds; stress);
+// Ministerio de Cultura del Perú, Base de datos de pueblos indígenas, "Quechua" (in Spanish: official alphabet of 1985, k w h sh ll among its letters; the Kichwa variety of 2013).
+// Numbers: the Kichwa words of data/rules/qug.rules in this spelling; printed Napo texts have those of 1 to 7, 10 and 1000 too. Zero is Spanish.
+name = Napo Kichwa
+alias = napo-lowland-quechua santarrosino qvo-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o á é í ó
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+hu > w / _{v}
+j > h
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+v > b
+w > w
+x > ks
+y > j
+z > s
+zh > ʒ
+
+[post]
+k > ɡ / n_
+n > ŋ / _[kɡ]
+n > m / _[pbm]
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+0: siru
+1: shuk
+2: ishkay
+3: kinsa
+4: chusku
+5: pichka
+6: sukta
+7: kanchis
+8: pusak
+9: iskun
+10: chunka[ >>]
+20: << chunka[ >>]
+100: patsak[ >>]
+200: << patsak[ >>]
+1000: waranka[ >>]
+2000: << waranka[ >>]
+1000000: =%none=

@@ -1,0 +1,31 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	လေႃး ထွၼ်		CLDR 50 common/annotations/shn.xml
+ge	ယႂ်ႇလိူဝ် ႁိုဝ် ၽဵင်ႇ		CLDR 50 common/annotations/shn.xml
+le	လဵၵ်ႉလိူဝ် ႁိုဝ် ၽဵင်ႇ		CLDR 50 common/annotations/shn.xml
+gt	ယႂ်ႇလိူဝ်		CLDR 50 common/annotations/shn.xml
+lt	လဵၵ်ႉလိူဝ်		CLDR 50 common/annotations/shn.xml
+ne	ဢမ်ႇၽဵင်ႇၵၼ်		CLDR 50 common/annotations/shn.xml
+approx	ၸမ်ၽဵင်ႇၵၼ်		CLDR 50 common/annotations/shn.xml
+times	ၵုၼ်း		CLDR 50 common/annotations/shn.xml
+div	ၸႅၵ်ႇ		CLDR 50 common/annotations/shn.xml
+eq	ၽဵင်ႇ		CLDR 50 common/annotations/shn.xml
+plus	လေႃး		CLDR 50 common/annotations/shn.xml
+minus	ထွၼ်		CLDR 50 common/annotations/shn.xml
+hash	မၢႆ		CLDR 50 common/annotations/shn.xml
+percent	ဝၢၵ်ႈ		CLDR 50 common/main/shn.xml
+permille	ပႃႇမီးလ်		CLDR 50 common/main/shn.xml
+degc	တီႇၵရီႇသႄးသီးယႅတ်ႉ		CLDR 50 common/main/shn.xml
+degf	တီႇၵရီႇၾႃႇရႅၼ်ႇႁၢႆႉ		CLDR 50 common/main/shn.xml
+deg	တီႇၵရီႇ		CLDR 50 common/main/shn.xml
+at	unknown	name of the sign or unclear: ဢႅတ်ႉသၢႆး	CLDR 50 common/annotations/shn.xml
+amp	လႄႈ		CLDR 50 common/main/shn.xml
+slash	unknown	name of the sign or unclear: မၢႆၸိူၼ်း	CLDR 50 common/annotations/shn.xml
+underscore	ထႅဝ်တႂ်ႈ		CLDR 50 common/annotations/shn.xml
+dot	ၸုတ်း		CLDR 50 common/annotations/shn.xml
+sq2	သီႇၸဵင်ႇၽဵင်ႇမီႇတႃႇ		CLDR 50 common/main/shn.xml
+cube	ၶိဝ်းပိၵ်ႉမီႇတႃႇ		CLDR 50 common/main/shn.xml
+months	ၸၼ်ႇဝႃႇရီႇ;ၾႅပ်ႇဝႃႇရီႇ;မၢတ်ႉၶျ်;ဢေႇပရႄႇ;မေႇ;ၸုၼ်ႇ;ၸူႇလၢႆႇ;ဢေႃးၵၢတ်ႉ;သႅပ်ႇထႅမ်ႇပႃႇ;ဢွၵ်ႇထူဝ်ႇပႃႇ;ၼူဝ်ႇဝႅမ်ႇပႃႇ;တီႇသႅမ်ႇပႃႇ		CLDR 50 common/main/shn.xml
+weekdays	ၸၼ်=ဝၼ်းၸၼ်;ၵၢၼ်း=ဝၼ်းဢင်းၵၢၼ်း;ပုတ်ႉ=ဝၼ်းပုတ်ႉ;ၽတ်း=ဝၼ်းၽတ်း;သုၵ်း=ဝၼ်းသုၵ်း;သဝ်=ဝၼ်းသဝ်;တိတ်ႉ=ဝၼ်းဢႃးတိတ်ႉ		CLDR 50 common/main/shn.xml
+usd	တေႃႇလႃႇဢမႄႇရိၵၢၼ်ႇ		CLDR 50 common/main/shn.xml
+eur	ယူႇရူဝ်ႇ		CLDR 50 common/main/shn.xml
+gbp	ပွၼ်းဢိင်းၵလဵတ်ႈ		CLDR 50 common/main/shn.xml

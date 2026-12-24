@@ -1,0 +1,27 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	vices	CLDR: multiplication	data/rules/ia.rules
+div	division	name of the operation	CLDR 50 common/annotations/ia.xml
+eq	es equal a		data/rules/ia.rules
+plus	plus		CLDR 50 common/annotations/ia.xml; data/rules/ia.rules
+minus	minus		CLDR 50 common/annotations/ia.xml; data/rules/ia.rules
+percent	per cento		CLDR 50 common/main/ia.xml; data/rules/ia.rules
+permille	per mille		CLDR 50 common/main/ia.xml
+degc	grado Celsius|grados Celsius	forms: one|other; CLDR misprints Celcius	corrected: misprint; CLDR 50 common/main/ia.xml
+degf	grado Fahrenheit|grados Fahrenheit	forms: one|other	CLDR 50 common/main/ia.xml
+deg	grado|grados	forms: one|other	CLDR 50 common/main/ia.xml; data/rules/ia.rules
+amp	e		CLDR 50 common/main/ia.xml; data/rules/ia.rules
+range	a		data/rules/ia.rules
+sq2	metro quadrate|metros quadrate	forms: one|other	CLDR 50 common/main/ia.xml
+cube	metro cubic|metros cubic	forms: one|other	CLDR 50 common/main/ia.xml
+decimal	comma		data/rules/ia.rules
+thousands	.		CLDR 50 common/main/ia.xml
+date_order	dmy		CLDR 50 common/main/ia.xml
+date_form	{d} de {month}[ {year}]		data/dates.txt
+months	januario;februario;martio;april;maio;junio;julio;augusto;septembre;octobre;novembre;decembre		CLDR 50 common/main/ia.xml
+weekdays	lun|lu=lunedi;mar|ma=martedi;mer|me=mercuridi;jov|jo=jovedi;ven|ve=venerdi;sab|sa=sabbato;dom|do=dominica		CLDR 50 common/main/ia.xml
+duration_form	{h} horas {m} minutas	hour forms: one|other hora|horas; minute forms: one|other minuta|minutas	CLDR 50 common/main/ia.xml
+abbr	a.Chr.=ante Christo;p.Chr.=post Christo	eras	CLDR 50 common/main/ia.xml
+million_abbr	bn=milliardo|milliardos;mld=milliardo|milliardos;M=million|milliones;mln=million|milliones	forms: one|other	CLDR 50 common/main/ia.xml
+usd	dollar|dollares	forms: one|other	corrected: word after a number; data/rules/ia.rules
+eur	euro|euros	forms: one|other	CLDR 50 common/main/ia.xml; data/rules/ia.rules
+gbp	libra|libras	forms: one|other	corrected: word after a number; data/rules/ia.rules

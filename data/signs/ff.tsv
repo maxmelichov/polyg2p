@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	woni		data/rules/ff.rules
+plus	e		data/rules/ff.rules
+minus	minus		data/rules/ff.rules
+percent	e nder teemedere		data/rules/ff.rules
+deg	degere		data/rules/ff.rules
+amp	e		data/rules/ff.rules
+decimal	poofirgel		data/rules/ff.rules
+date_order	dmy		CLDR 50 common/main/ff.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	siilo;colte;mbooy;seeɗto;duujal;korse;morso;juko;siilto;yarkomaa;jolal;bowte		CLDR 50 common/main/ff.xml
+weekdays	aaɓ=aaɓnde;maw=mawbaare;nje=njeslaare;naa=naasaande;mwd=mawnde;hbi=hoore-biir;dew=dewo		CLDR 50 common/main/ff.xml
+usd	dolaar	CLDR: Dolaar Dowlaaji Dentuɗi	data/rules/ff.rules
+eur	eroo	CLDR: Oroo	data/rules/ff.rules
+gbp	liibaar	CLDR: Liibar Sterling	data/rules/ff.rules

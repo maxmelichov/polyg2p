@@ -13,7 +13,7 @@ decimal = koma
 minus = kurang
 
 [classes]
-V = a e i o u ā ē ī ō ū á é í ó ú
+V = a e ѐ i o u ā ē ī ō ū á é í ó ú
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
@@ -26,6 +26,8 @@ a > a
 e > ə
 é > e
 è > e
+// the Cyrillic letter that looks like è, typed for it (carѐpa, pancѐ)
+ѐ > e
 i > i
 o > o
 u > u
@@ -67,11 +69,11 @@ kh > x
 - > 0
 k > ʔ / _#
 ʼ > ʔ
-bb > b b
-dd > d d
+bb > bː
+dd > dː
 cc > cː
-gg > ɡ ɡ
-jj > ɟ ɟ
+gg > ɡː
+jj > ɟː
 kk > kː
 ll > lː
 mm > mː
@@ -159,3 +161,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

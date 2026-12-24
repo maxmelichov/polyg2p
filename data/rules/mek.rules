@@ -1,0 +1,107 @@
+// Mekeo (Central Province, Papua New Guinea), East Mekeo, the spelling of the New Testament.
+// Sources: XPF Corpus (cohenpr-xpf.github.io), "Mekeo" (letters and rules after Chung 2009, "Orthography paper for Mekeo", and the phonology data of 1995); Wikipedia "Mekeo language" (sounds of the four dialects);
+// A. A. Jones, "Towards a lexicogrammar of Mekeo" (doctoral thesis, Australian National University, 1992: stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mekeo" (Je-Soon Chung).
+// g is ŋ. t before i is t͡s. A double vowel is long. An apostrophe is ʔ, often weak or left out.
+// Stress: last syllable but one.
+// 0 and the numbers above 9,999 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Mekeo
+alias = mekeo
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+f > f
+g > ŋ
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+t > t͡s / _i
+v > f
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+1: agaꞌomo
+2: gua
+3: oiso
+4: pani
+5: ima
+6: imagea
+7: imagea gua
+8: imagea oiso
+9: imagea pani
+10: ouaga[ kuagai >>]
+20: ouaga <<[ kuagai >>]
+100: tinafu[ kuagai >>]
+200: tinafu <<[ kuagai >>]
+1000: tinafu ouaga <<[ kuagai >>]
+10000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

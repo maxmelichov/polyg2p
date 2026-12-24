@@ -1,0 +1,96 @@
+// Nong Zhuang (Guangnan, Yanshan; Wenshan in Yunnan), the Latin alphabet of 1984.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Нунский_чжуанский_язык, "Письменность": a sound for every initial, medial and rime: z b, zd d, zg ɡ, zj d͡ʒ, rd d͡z, ds t͡s, ts t͡sʰ, q ŋ, s ɬ (also s), hl hl, r z, rx ʒ, rh r;
+// aa ee oo are long, e o before a consonant ɛ ɔ, eh oh ɛ ɔ, oz ə before a consonant, uz ɯ, aw ɐu, ay ɐi, az ɐɯ. b d g at the end are p t k.
+// Tones by letters at the end of the syllable, named in words there, turned into signs here: none mid to high ˦, c mid rising ˧˥, r high ˥, x mid ˧, v low ˩, s mid falling ˧˩. A syllable with a stop at the end gets none.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Zhuang-Nong.htm (E. C. Johnson) has them in IPA with tones that do not fit these letters one to one: digits are read in Mandarin (our choice, no source for the language says so).
+name = Nong Zhuang
+alias = nong-zhuang zhuang-nong yanguang-zhuang
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+ZV = a e i o u Ə Ɯ Å E O w y
+ZN = m n q
+ZT = c r x v s
+ZD = 2 3 4 5 6
+ZO = a e i o u w y h l
+CL = m n q b d g
+
+[pre]
+oz > Ə / _{CL}
+uz > Ɯ
+az > Å
+oz > E
+e > E / ~e_{CL}~{ZO}
+o > O / ~[oi]_{CL}~{ZO}
+{ZT} > {ZD} / {ZV}_~{ZO} | {ZV}{ZN}_~{ZO} | [eo]h_~{ZO}
+b > P / {ZV}_~{ZO}
+d > T / {ZV}_~{ZO}
+g > K / {ZV}_~{ZO}
+0 > 1 / {ZV}_# | {ZV}{ZN}_# | [eo]h_#
+
+[map]
+b > p
+p > pʰ
+z > b
+m > m
+f > f
+v > v
+d > t
+t > tʰ
+zd > d
+n > n
+hl > hl
+l > l
+ds > t͡s
+ts > t͡sʰ
+rd > d͡z
+s > ɬ
+r > z
+j > t͡ʃ
+c > t͡ʃʰ
+zj > d͡ʒ
+nj > ɲ
+x > ʃ
+rx > ʒ
+g > k
+k > kʰ
+zg > ɡ
+q > ŋ
+h > h
+rh > r
+w > w
+y > j
+yw > y
+aa > aː
+ee > eː
+oo > oː
+a > a
+e > e
+i > i
+o > o
+u > u
+ii > iː
+eh > ɛ
+oh > ɔ
+Ə > ə
+Ɯ > ɯ
+aw > ɐu
+ay > ɐi
+Å > ɐɯ
+E > ɛ
+O > ɔ
+1 > ˦
+2 > ˧˥
+3 > ˥
+4 > ˧
+5 > ˩
+6 > ˧˩
+P > p
+T > t
+K > k
+
+[stress]
+none

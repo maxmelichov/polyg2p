@@ -1,0 +1,17 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	ekokani na		data/rules/ln.rules
+plus	kobakisa		data/rules/ln.rules
+minus	kolongola		data/rules/ln.rules
+percent	likolo ya nkama		data/rules/ln.rules
+deg	degre		data/rules/ln.rules
+amp	mpe		data/rules/ln.rules
+range	kino na		data/rules/ln.rules
+decimal	virgile		data/rules/ln.rules
+thousands	.		CLDR 50 common/main/ln.xml
+date_order	dmy		CLDR 50 common/main/ln.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ln.xml
+months	sánzá ya yambo;sánzá ya míbalé;sánzá ya mísáto;sánzá ya mínei;sánzá ya mítáno;sánzá ya motóbá;sánzá ya nsambo;sánzá ya mwambe;sánzá ya libwa;sánzá ya zómi;sánzá ya zómi na mɔ̌kɔ́;sánzá ya zómi na míbalé		CLDR 50 common/main/ln.xml
+weekdays	ybo=mokɔlɔ mwa yambo;mbl=mokɔlɔ mwa míbalé;mst=mokɔlɔ mwa mísáto;min=mokɔlɔ ya mínéi;mtn=mokɔlɔ ya mítáno;mps=mpɔ́sɔ;eye=eyenga		CLDR 50 common/main/ln.xml
+usd	dolare	CLDR: Dolarɛ ya Ameriki	data/rules/ln.rules
+eur	ero	CLDR: Ɛlɔ́	data/rules/ln.rules
+gbp	livre	CLDR: Paunɛ ya Angɛlɛtɛ́lɛ	data/rules/ln.rules

@@ -6,6 +6,9 @@
 //! before a glide. A vowel before a nasal + consonant is long unless it opens the word (`umuganga` `umuɡaːnɡa`,
 //! `ikiganza` `ikiɡaːnza` in Wiktionary; read as a general rule by analogy, no description of it was opened); other long vowels are not
 //! written and not predicted. No stress marks (the language has tone, not stress).
+//!
+//! Numbers: "Cardinal and ordinal numbers", Kinyarwanda course, elias.unix.fas.harvard.edu/node/1483 (`magana cyenda`,
+//! `ibihumbi cumi na bitanu`, `ijana n'umunani`; a numeral loses its first vowel right after a noun).
 
 use crate::Out;
 
@@ -82,24 +85,36 @@ pub fn cardinal(n: u128) -> Vec<String> {
 }
 
 const ONES: [&str; 10] = ["", "rimwe", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "umunani", "icyenda"];
-const AFTER_NA: [&str; 10] = ["", "rimwe", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "munani", "cyenda"];
+const AFTER_NA: [&str; 10] = ["", "rimwe", "kabiri", "gatatu", "kane", "gatanu", "gatandatu", "karindwi", "umunani", "icyenda"];
+/// na before a vowel is n': n'umunani, n'icyenda
+fn and_unit(w: &str, out: &mut Vec<String>) {
+    if w.starts_with(['u', 'i', 'e']) {
+        out.push(format!("n'{w}"));
+    } else {
+        out.push("na".into());
+        out.push(w.into());
+    }
+}
+
 /// concord for the ten's `mirongo` (30 to 90)
 const TENS: [&str; 10] = ["", "", "makumyabiri", "mirongo itatu", "mirongo ine", "mirongo itanu", "mirongo itandatu", "mirongo irindwi", "mirongo inani", "mirongo cyenda"];
 /// `magana` (class 6)
-const C6: [&str; 10] = ["", "rimwe", "abiri", "atatu", "ane", "atanu", "atandatu", "arindwi", "umunani", "icyenda"];
+const C6: [&str; 10] = ["", "rimwe", "abiri", "atatu", "ane", "atanu", "atandatu", "arindwi", "munani", "cyenda"];
 /// `ibihumbi` (class 8)
-const C8: [&str; 10] = ["", "kimwe", "bibiri", "bitatu", "bine", "bitanu", "bitandatu", "birindwi", "umunani", "icyenda"];
+const C8: [&str; 10] = ["", "kimwe", "bibiri", "bitatu", "bine", "bitanu", "bitandatu", "birindwi", "munani", "cyenda"];
+/// the unit after ibihumbi and a ten or hundred: ibihumbi cumi na bitanu, ibihumbi ijana na bitatu
+const THOUSANDS: [&str; 10] = ["", "kimwe", "bibiri", "bitatu", "bine", "bitanu", "bitandatu", "birindwi", "umunani", "icyenda"];
 /// `miliyoni` (class 9)
-const C9: [&str; 10] = ["", "imwe", "ebyiri", "eshatu", "enye", "eshanu", "esheshatu", "indwi", "umunani", "icyenda"];
+const C9: [&str; 10] = ["", "imwe", "ebyiri", "eshatu", "enye", "eshanu", "esheshatu", "indwi", "munani", "cyenda"];
 
 fn push_words(s: &str, out: &mut Vec<String>) {
     out.extend(s.split(' ').map(str::to_string));
 }
 
-fn below_100(n: u128, after_na: bool, out: &mut Vec<String>) {
+fn below_100(n: u128, after_na: bool, units: &[&str; 10], out: &mut Vec<String>) {
     let (t, u) = ((n / 10) as usize, (n % 10) as usize);
     if t == 0 {
-        out.push(if after_na { AFTER_NA[u] } else { ONES[u] }.into());
+        out.push(if after_na { units[u] } else { ONES[u] }.into());
         return;
     }
     if t == 1 {
@@ -108,12 +123,12 @@ fn below_100(n: u128, after_na: bool, out: &mut Vec<String>) {
         push_words(TENS[t], out);
     }
     if u > 0 {
-        out.push("na".into());
-        out.push(AFTER_NA[u].into());
+        and_unit(units[u], out);
     }
 }
 
-fn below_1000(n: u128, out: &mut Vec<String>) {
+/// `noun`: the number follows ibihumbi or miliyoni, and icumi loses its first vowel (ibihumbi cumi)
+fn below_1000(n: u128, noun: bool, units: &[&str; 10], out: &mut Vec<String>) {
     let (h, r) = (n / 100, n % 100);
     if h == 1 {
         out.push("ijana".into());
@@ -122,10 +137,14 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
         out.push(C6[h as usize].into());
     }
     if r > 0 {
+        if h > 0 && r < 10 {
+            and_unit(units[r as usize], out);
+            return;
+        }
         if h > 0 {
             out.push("na".into());
         }
-        below_100(r, h > 0, out);
+        below_100(r, h > 0 || noun, units, out);
     }
 }
 
@@ -144,7 +163,7 @@ fn rw_number(n: u128, out: &mut Vec<String>) {
         if m < 10 {
             out.push(C9[m as usize].into());
         } else {
-            below_1000(m, out);
+            below_1000(m, true, &AFTER_NA, out);
         }
     }
     if k > 0 {
@@ -156,13 +175,18 @@ fn rw_number(n: u128, out: &mut Vec<String>) {
             if k < 10 {
                 out.push(C8[k as usize].into());
             } else {
-                below_1000(k, out);
+                below_1000(k, true, &THOUSANDS, out);
             }
         }
     }
     if r > 0 {
+        if started && r < 10 {
+            and_unit(AFTER_NA[r as usize], out);
+            return;
+        }
+        let after = started;
         and(out, &mut started);
-        below_1000(r, out);
+        below_1000(r, after, &AFTER_NA, out);
     }
 }
 
@@ -204,6 +228,8 @@ mod tests {
             (1, "rimwe"), (10, "icumi"), (11, "icumi na rimwe"), (20, "makumyabiri"), (21, "makumyabiri na rimwe"),
             (30, "mirongo itatu"), (100, "ijana"), (120, "ijana na makumyabiri"), (200, "magana abiri"),
             (1000, "igihumbi"), (3000, "ibihumbi bitatu"), (1_000_000, "miliyoni imwe"),
+            (18, "icumi n'umunani"), (108, "ijana n'umunani"), (900, "magana cyenda"), (8000, "ibihumbi munani"), (8_000_000, "miliyoni munani"),
+            (15_376, "ibihumbi cumi na bitanu na magana atatu na mirongo irindwi na gatandatu"), (2009, "ibihumbi bibiri n'icyenda"),
         ] {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }

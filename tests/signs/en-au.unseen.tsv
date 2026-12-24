@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/en-au.tsv)
+1	Weight ≤ 40 kg	Weight less than or equal to forty kilograms	rows le
+1	The slope is 25 ‰.	The slope is twenty-five per mille.	rows permille
+2	Open 01/07-30/09	Open from the first of July to the thirtieth of September	rows range_date months
+3	The shop shuts at 6.30 p.m. today.	The shop shuts at six thirty P M today.	rows time_form hour_word
+4	There were 25,000 people.	There were twenty-five thousand people.	rows thousands
+5	The board is 2 m × 3 m.	The board is two metres by three metres.	rows times_dim
+6	Seat 14C	Seat fourteen C	rows dash
+7	Order 20261012-0417	Order two zero two six one zero one two zero four one seven	digits one by one
+8	See plan_new.pdf today.	See plan underscore new dot P D F today.	rows underscore dot
+9	Add ¾ of a cup.	Add three quarters of a cup.	rows threequarter
+10	Ask the sales dept. today.	Ask the sales department today.	rows abbr
+11	The 1/5 and the 3/5	The first of May and the third of May	rows date_form

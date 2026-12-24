@@ -1,0 +1,217 @@
+// East Frisian Low Saxon (Oostfreesk Platt) in the spelling of the Ostfriesische Landschaft (rules of 2010), the one taught in schools.
+// Sources: "Schreibregeln für das ostfriesische Niederdeutsch" of the Ostfriesische Landschaft (length, open syllables, a between a
+// and o, final g, sch, sp st sl, weak short words, ordinals); German Wikipedia "Ostfriesisches Platt" (table of sounds with example
+// words); English Wikipedia "Gronings dialect" (ee oo aa of East Frisian). Tens and hundreds: O. D. Feldmann, "Oostfräisk Leerbauk"
+// (another spelling, written over into this one).
+// oo is aʊ, ee æɪ, ei and ai aɪ, a long a is ɔː, ie iː. What the spelling does not show: the dialects differ, oo is also oʊ (Boom) and ee also eː; the
+// over-long vowel of words that lost an -e (Katt, Sünn) is written short, a before r and two consonants long. sch is ʃ (sk in the west).
+// No stress is marked: the sources give no rule. The newer spelling of H. Weigelt (ğ, ó, äi, au) is not read.
+name = East Frisian Low Saxon
+alias = east-frisian-low-saxon ostfriesisch oostfreesk
+script = Latn
+status = unmeasured
+decimal = komma
+
+[classes]
+V = a e i o u ä ö ü y ə
+C = b c d f g h j k l m n p q r s t v w x z ß χ ʃ
+// one consonant letter: ch and sch are several, the vowel before them is short
+C1 = b c d f g h j k l m n p q r s t v w x z
+KO = {C} bl br dr fl fr gl gr kl kn kr pl pr qu ʃl ʃr sl sm sn sp st sw str spr tr tw dr dw wr
+B = b d v z ɡ
+P = p t f s x
+
+[pre]
+[’'‘] > 0
+sch > ʃ
+sʃ > ʃ
+ch > χ
+ck > kk
+tz > zz
+ß > ss
+ph > f
+dt > tt
+// weak e: prefixes and endings
+e > ə / #(b|g|v)_{KO}{V} | #v_r{C}?{V}
+e > ə / {V}{C}+_# | {V}{C}+_(n|l|r|s|t|m|st|ns|ls|rs|nd|lt|rt|rn|ln|lk)# | {V}{C}+_[lrn]{C}?{V} | (aai|eei|ooi|ööi|ai|ei|ie|j)_(n|r|t|st)?#
+
+[map]
+// a vowel is long when doubled, before h, and before one consonant and a vowel
+a > a
+a > ɔː / _{C1}{V}
+a > ɔː / _j{V}
+a > aː / _r{C}
+// words that lost their -e: all, long and clear (Schreibregeln, II f)
+a > aː / #_ll#
+aa > ɔː
+ah > ɔː
+aai > aː ɪ̯
+aaj > aː ɪ̯
+ai > a ɪ̯
+aih > a ɪ̯
+au > a ʊ̯
+e > ɛ
+e > eː / _r{V}
+e > æ ɪ̯ / _{C1}{V}
+ə > ə
+ee > æ ɪ̯
+ee > eː / _r
+eh > æ ɪ̯
+eh > eː / _r
+eei > ɛ æ ɪ̯
+ei > a ɪ̯
+eih > a ɪ̯
+eu > ɔ ɪ̯
+euh > ɔ ɪ̯
+i > ɪ
+i > iː / _# | _{C1}[ei]{C}*{V}
+ie > iː
+ih > iː
+ieh > iː
+o > ɔ
+o > oː / _r{V}
+o > a ʊ̯ / _{C1}{V}
+oo > a ʊ̯
+oo > oː / _r
+oh > a ʊ̯
+oh > oː / _r
+ooi > oː ɪ̯
+oj > oː ɪ̯ / _{V}
+oi > ɔ ɪ̯
+ou > o ʊ̯
+u > ʊ
+u > uː / _{C1}{V} | _#
+uu > uː
+uh > uː
+ui > u ɪ̯
+ä > ɛ
+ä > æː / _{C1}{V}
+ää > æː
+äh > æː
+äu > ɔ ɪ̯
+ö > œ
+ö > øː / _{C1}{V}
+öö > øː
+öh > øː
+ööi > œ ə ɪ̯
+öj > œ ə ɪ̯ / _{V}
+ü > ʏ
+ü > yː / _{C1}{V} | _#
+üü > yː
+üh > yː
+y > ʏ
+// consonants
+b > b
+bb > b
+c > k
+c > t͡s / _[eiä]
+χ > x
+χ > ç / i_ | ie_
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+// final g is the ch of Dach
+g > x / _# | _[st]
+gg > ɡ
+gg > x / _# | _[st]
+h > h
+h > 0 / {V}_{C} | {V}_#
+j > j
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+nk > ŋ k
+p > p
+pp > p
+q > k
+qu > k v
+r > r
+rr > r
+s > s
+s > z / #_{V} | {V}_{V} | [lrnm]_{V}
+ss > s
+ʃ > ʃ
+t > t
+tt > t
+tj > t͡ʃ
+ttj > t͡ʃ
+v > f
+v > v / {V}_{V} | [lr]_{V} | {V}h_{V}
+w > v
+x > k s
+z > t͡s
+zz > t͡s
+
+[post]
+{B} > {P} / _# | _[st]
+// ç after a short ɪ and yː
+x > ç / [ɪ]_ | yː_
+
+[stress]
+none
+
+[words]
+// weak short words, long though written with one letter
+de də
+en ən
+ut uːt
+rut ruːt
+her hæːr
+hör høːr
+för fœr
+vör fœr
+to tau̯
+ok oːk
+blot blau̯t
+he hæɪ̯
+se zæɪ̯
+jo jau̯
+nich nɪç
+moin mɔɪ̯n
+of ɔf
+is ɪs
+
+[num]
+%m
+0: null
+1: een
+2: twee
+3: dree
+4: veer
+5: fiev
+6: sess
+7: söven
+8: acht
+9: negen
+10: teihn
+11: elv
+12: twalv
+13: darteihn
+14: veerteihn
+15: fievteihn
+16: sessteihn
+17: söventeihn
+18: achtteihn
+19: negenteihn
+20: [>> un ]twintig
+30: [>> un ]dartig
+40: [>> un ]veertig
+50: [>> un ]fieftig
+60: [>> un ]zestig
+70: [>> un ]zöömtig
+80: [>> un ]tachentig
+88: tachuntachentig
+89: negen un tachentig
+90: [>> un ]negentig
+100: hunnert[ >>]
+200: << hunnert[ >>]
+1000: dusend[ >>]
+2000: << dusend[ >>]

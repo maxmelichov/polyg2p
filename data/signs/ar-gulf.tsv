@@ -1,0 +1,12 @@
+# Gulf Arabic (ar-gulf). Only the rows that differ from ar.tsv; every other row as there. partial
+minus	نَاقِص		program
+minus_temp	{} تَحْت الصِّفْر	extra key; after the number and the unit	as ar.tsv; no source of its own
+percent	بِالْمِيَّة		program
+approx	حَوَالِي	before the number	as ar.tsv; no source of its own
+range	مِنْ {} لَ{}		program; no other source
+range_date	مِنْ {} لَ{}		program; no other source
+degf	دَرَجَة فَهْرَنْهَايْت		as ar.tsv
+date_form	{d} {month}[ {year}]	cardinal, no "of": right with a year	program
+half	نُصّ		program
+time_form	unknown	hours by the twelve-hour clock, never above twelve: the program counts so (src/ar_text.rs); 19:30 سَبْع وْنُصّ	ordinary usage
+section	قسم	the word for § before a number	CLDR annotations ar

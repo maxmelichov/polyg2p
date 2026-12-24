@@ -1,0 +1,98 @@
+// Lowland (Western) Tarahumara, Ralámuli (south-west Chihuahua, Mexico) in the alphabet of the 2020s for all of Ralámuli: a b ch e g i j k l m n o p r s t u w y '.
+// l is not the Spanish one but a flap at the side of the tongue ([ɺ], further back [ɭ] in places); r = the tap, a trill at the start of a word; b = [b] at the start of a word, else [β];
+// g = [ɣ], [ɡ] after n; j = [h], y = [j], ch = [t͡ʃ], ' = [ʔ].
+// The stressed vowel has an accent in print; words without one get no mark. Left out: loss of unstressed vowels in quick speech, s said [ʃ] before i and u.
+// Sources: INALI, "Alfabeto del idioma Ralámuli" (poster, in Spanish: the letters with words); Wikipedia "Rarámuri language" (sounds after D. Burgess, who describes the western
+// variety, 1984: b g r l by position, letters ch y ' j s).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Tarahumara-Lowland" (W. Shoemaker), in this spelling; hundred and thousand come from Spanish,
+// the million and zero are Spanish; the optional miná between ten and unit is left out. Its 13 to 18 are one line out of step, the plain series is used.
+name = Lowland Tarahumara
+alias = ralamuli-bajo western-tarahumara tac-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u aː eː iː oː uː
+
+[pre]
+[ꞌʔ'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > β
+b > b / #_ | m_
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+g > ɡ / n_
+gu > ɡ / n_[eiéí]
+gu > ɣ / _[eiéí]
+h > h
+j > h
+k > k
+l > ɺ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+q > k
+r > ɾ
+r > r / #_
+rr > r
+s > s
+sh > ʃ
+t > t
+v > β
+v > b / #_
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+0: sero
+1: bilé
+2: okuá
+3: bakiá
+4: naó
+5: malí
+6: usáni
+7: kicháo
+8: osá naó
+9: kímakói
+10: makói[ >>]
+20: osá makói[ >>]
+30: << makói[ >>]
+100: << siénto[ >>]
+1000: << milé[ >>]
+1000000: << miyóni[ >>]

@@ -1,0 +1,29 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	واڌو ڪاٽو		CLDR 50 common/annotations/sd.xml
+ge	{} کان وڏو يا برابر	کان follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/sd.xml
+le	{} کان ننڍو يا برابر	کان follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/sd.xml
+gt	{} کان وڏو	کان follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/sd.xml
+lt	{} کان ننڍو	کان follows the number compared with	corrected: place of the number; CLDR 50 common/annotations/sd.xml
+ne	unknown	اڻ پورو is 'incomplete'	CLDR 50 common/annotations/sd.xml
+approx	لڳ ڀڳ	before a number; CLDR تقريبن برابر names the sign	ordinary usage
+times	ضرب		CLDR 50 common/annotations/sd.xml
+div	ونڊ	name of the operation	CLDR 50 common/annotations/sd.xml
+eq	بَرابَرِ		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+plus	واڌو		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+minus	ڪاٽو		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+hash	نمبر		CLDR 50 common/annotations/sd.xml
+percent	سيڪِڙو		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+permille	في هزار		CLDR 50 common/annotations/sd.xml
+degc	ڊگري سيلسيس		CLDR 50 common/main/sd.xml
+degf	ڊگري فارن هائيٽ	CLDR has the English plural	corrected: English plural; CLDR 50 common/main/sd.xml
+deg	ڊِگري		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+at	ايٽ		CLDR 50 common/annotations/sd.xml; data/rules/snd.rules
+amp	۽		CLDR 50 common/main/sd.xml; data/rules/snd.rules
+slash	سليش		CLDR 50 common/annotations/sd.xml
+underscore	unknown	name of the sign or unclear: لو لائن	CLDR 50 common/annotations/sd.xml
+dot	ڊاٽ		CLDR 50 common/annotations/sd.xml
+decimal	اَعشارِيو		data/rules/snd.rules
+months	جنوري;فيبروري;مارچ;اپريل;مئي;جون;جولاءِ;آگسٽ;سيپٽمبر;آڪٽوبر;نومبر;ڊسمبر		CLDR 50 common/main/sd.xml
+usd	ڊالَرَ	CLDR: آمريڪي ڊالر	data/rules/snd.rules
+eur	يورو		CLDR 50 common/main/sd.xml; data/rules/snd.rules
+gbp	پائونڊَ	CLDR: برطانوي پائونڊ	data/rules/snd.rules

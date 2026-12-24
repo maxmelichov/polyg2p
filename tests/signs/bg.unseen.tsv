@@ -1,0 +1,10 @@
+# type, input, expected words, source
+1	5 · 4 = 20	пет по четири е равно на двадесет	bg.wikipedia.org, Умножение
+1	−12 °C	минус дванадесет градуса Целзий	CLDR main/bg.xml units
+2	от 01.07. до 30.09.	от първи юли до тридесети септември	CLDR main/bg.xml dates
+3	време 48 мин 12 с	време четиридесет и осем минути дванадесет секунди	CLDR main/bg.xml units
+4	25 000	двадесет и пет хиляди	CLDR main/bg.xml numbers
+5	формат 16:9	формат шестнадесет към девет	bg.wikipedia.org, Деление
+9	¾	три четвърти	CLDR rbnf/bg.xml
+10	50 г. пр.н.е.	петдесета година преди новата ера	CLDR main/bg.xml dates
+11	21 %	двадесет и един процента	CLDR main/bg.xml units

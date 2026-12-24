@@ -1,0 +1,115 @@
+// Amele (Madang Province, Papua New Guinea), the spelling of about 1990, that of the New Testament.
+// Sources: J. Roberts, "Amele" (1987, pages in the Rosetta Project: table of letters and sounds, allophones); XPF Corpus, "Amele" (letters, allophones, after J. Roberts 1991 and 2016);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Amele" (J. Roberts: number words in IPA, written here in the spelling).
+// c is the glottal stop, q ɡ͡b. At the end of a word of more than one syllable b and q are p, and g is k. j is ʒ at the start of a word, between two a, before i and after a final i, else j. w is ʋ beside e and i.
+// r is only in the Huar dialect. The stress is not described there: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
+name = Amele
+alias = amele
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b / #{C}*{V}+_#
+b > p / _#
+b > b
+c > ʔ
+d > d
+f > f
+g > ɡ / #{C}*{V}+_#
+g > k / _#
+g > ɡ
+h > h
+j > ʒ / #_
+j > ʒ / a_a
+j > ʒ / i_#
+j > ʒ / {V}_i
+j > j
+k > k
+l > l
+m > m
+n > n
+q > ɡ͡b / #{C}*{V}+_#
+q > p / _#
+q > ɡ͡b
+r > r
+s > s
+t > t
+w > ʋ / #_[ei]
+w > ʋ / i_#
+w > ʋ / {V}_[ei]
+w > w
+- > 0
+// letters that occur only in names and loanwords
+p > p
+v > v
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: oso
+2: lecis
+3: cijed
+4: wal oso
+5: ebum oso
+6: eben naha gic osolca
+7: eben naha gic lecisca
+8: eben naha gic cijedca
+9: eben naha gic wal osoca
+10: eben naha naha
+11: eben naha naha gic osolca
+12: eben naha naha gic lecisca
+13: eben naha naha gic cijedca
+14: eben naha naha wal osoca
+15: eben naha naha eben nahaca
+16: eben naha naha eben naha gic osolca
+17: eben naha naha eben naha gic lecisca
+18: eben naha naha eben naha gic cijedca
+19: eben naha naha eben naha wal osoca
+20: eben naha naha eben naha nahaca
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

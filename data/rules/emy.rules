@@ -5,7 +5,8 @@
 // a vowel, a ʔ stands in front (ajaw ʔaxˈaw). Spelling and stress (last syllable): H. Kettunen and C. Helmke, Introduction to Maya
 // Hieroglyphs (2020), https://www.mesoweb.com/resources/handbook/IMH2020.pdf , notes on orthography, appendices G and I.
 // In sign transliteration the vowel of the last sign is silent (pa-ka-la pakˈal), and a consonant sign that repeats the end of a word
-// sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out. Numbers are not read.
+// sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out.
+// Numbers: 0 to 20 as in Spanish Wikipedia "Maya clásico" (the forms with ch: chaʼ, chan; others are kaʼ, kan, ox, wuk, bolon); their reading is debated. From 21 on digit by digit.
 name = Classic Maya
 script = Latn
 thousands = ,
@@ -13,6 +14,9 @@ status = unmeasured
 apostrophe = ʼ always
 
 [text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
 ʔ > ʼ
 \[ > 0
 \] > 0
@@ -92,3 +96,28 @@ y > j
 
 [stress]
 final
+
+[num]
+%card
+0: mih
+1: jun
+2: chaʼ
+3: ux
+4: chan
+5: hoʼ
+6: wak
+7: huk
+8: waxak
+9: balun
+10: lajun
+11: buluch
+12: laj chaʼ
+13: ux lajun
+14: chan lajun
+15: hoʼ lajun
+16: wak lajun
+17: huk lajun
+18: waxak lajun
+19: balun lajun
+20: winak
+21: =%none=

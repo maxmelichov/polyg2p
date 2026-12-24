@@ -1,0 +1,97 @@
+// Sam or Songum (Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Sam language" (table of sounds with the letters that differ from them: x ʔ, y j, rr the trill, r the tap); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Sam (Songum)" (D. and S. Troolin: number words in IPA).
+// The table has no letter j, which is common in the New Testament: it is d͡ʒ (kujex "one", kud͡ʒɛʔ in the numeral list, which also has ɛ for e).
+// The palatal nasal is written ny, ng is ŋ and ngg ŋɡ. Stress is not described: none is marked.
+// The numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Sam
+alias = sam-madang songum
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+ny > ɲ
+p > p
+r > ɾ
+rr > r
+s > s
+t > t
+w > w
+x > ʔ
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+q > k
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: kujex
+2: lilxo
+3: xalubi
+4: lilixo
+5: barge kujex
+6: xalubi xalubi
+7: lilixo xalubi
+8: barge kujex xalubi
+9: barge kujex lilixo
+10: barge lilxox[ >>]
+20: barge lilxox bil lilxox
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

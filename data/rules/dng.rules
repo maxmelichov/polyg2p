@@ -1,0 +1,120 @@
+// Dungan (Хуэйзў йүян; Kazakhstan, Kyrgyzstan), Cyrillic orthography. The orthography does not write the tones, so the output has none.
+// Sources: Wikipedia "Dungan language" (letters, consonants, finals with their spelling); Wiktionary, transcriptions of Dungan entries
+// (finals with n and ng: ан æ̃, ын əŋ, он ɑŋ, ун uŋ; у ou, but u after б п м ф в; the syllabic ы) and entries of the numbers.
+// Russian Wikipedia "Дунганский язык": у has the two values əu and ʊ, ў is u; р before a vowel is found only in loans, r (in speech also l);
+// и after ф в г к х is ɪi (фи fɪi 'fly', хи xɪi 'black'; Salmi 2007, Lin Tao 2012 there); ма(ъ) and ма(ь) in dictionaries are the tones ˥˩ and ˦.
+// Notation: ы is z̩ after з ц с and ʐ̩ after ш ч җ ж. җ ч are ʈʂ ʈʂʰ, and tɕ tɕʰ before и е ё ю я ү. A final р is ɻ (rhotacised vowel).
+// Numbers: лин joins a lower place that is not next to the higher one (101, 1005), as in Chinese.
+name = Dungan
+alias = dungan hui-zhong dng-cyrl
+script = Cyrl
+gold = dng_cyrl_broad
+
+[classes]
+V = а о ә э ы у ў ү и я е ё ю
+I = и я е ё ю ү ь
+
+[map]
+б > p
+п > pʰ
+м > m
+ф > f
+в > v
+д > t
+т > tʰ
+н > n
+л > l
+з > t͡s
+ц > t͡sʰ
+с > s
+җ > ʈ͡ʂ
+җ > t͡ɕ / _{I}
+ч > ʈ͡ʂʰ
+ч > t͡ɕʰ / _{I}
+ш > ʂ
+щ > ɕ
+ж > ʐ
+г > k
+к > kʰ
+ң > ŋ
+х > x
+р > ɻ
+р > r / _{V}
+р > əɻ / [иү]_~{V}
+ыр > əɻ / _~{V}
+эр > əɻ / _~{V}
+й > 0 / _[иүяеёю]
+й > j / _{V}
+й > i
+// dictionaries write the second tone with ъ and the third with ь after the syllable
+ъ > 0
+ъ > ˥˩ / ({V}|{V}н|р)_
+ь > 0
+ь > ˦ / {V}_
+// vowels
+а > a
+о > ɔ
+ә > ə
+э > ɛ
+ы > ɨ
+ы > z̩ / [зцс]_
+ы > ʐ̩ / [шчҗ]_
+жы > ʐ̩
+у > ou
+у > u / _[аоэә] | [бпмфв]_
+ў > u
+ү > y
+и > i
+и > ɪi / [фвгкх]_
+я > ia
+е > iə
+ё > iɔ
+ю > iou
+уй > uei
+ый > ei
+ый > ei / [зцсшчҗ]_
+жый > ʐei
+// н closes a syllable when no vowel follows
+ан > æ̃ / _~{V}
+он > ɑŋ / _~{V}
+ын > əŋ / _~{V}
+жын > ʐəŋ / _~{V}
+ун > uŋ / _~{V}
+ўн > uŋ / _~{V}
+үн > yŋ / _~{V}
+ин > iŋ / _~{V}
+ян > iæ̃ / _~{V}
+ён > iɑŋ / _~{V}
+эн > ɛŋ / _~{V}
+ән > əŋ / _~{V}
+
+[stress]
+none
+
+[num]
+%cardinal
+0: лин;
+1: йи;
+2: эр;
+3: сан;
+4: сы;
+5: ву;
+6: лю;
+7: чи;
+8: ба;
+9: җю;
+10: шы[->>];
+20: <<шы[->>];
+100: << бый[ >%%rest>];
+1000: << чян[ >%%restth>];
+10000: << ван[ >%%restth>];
+100000000: << >>;
+%%rest
+1: лин =%cardinal=;
+10: йи=%cardinal=;
+20: =%cardinal=;
+%%restth
+1: лин =%cardinal=;
+10: лин йи=%cardinal=;
+20: лин =%cardinal=;
+100: =%cardinal=;

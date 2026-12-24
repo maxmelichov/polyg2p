@@ -1,0 +1,54 @@
+# az: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	unknown	CLDR has toplama-çıxma, the names of the operations; no source for a spoken form	-
+ge	{} ədədindən böyük və ya ona bərabər	on səkkiz ədədindən böyük və ya ona bərabər; CLDR böyük və ya bərabər	CLDR annotations/az.xml; ordinary usage
+le	{} ədədindən kiçik və ya ona bərabər	as ge	CLDR annotations/az.xml; ordinary usage
+gt	{} ədədindən böyükdür	with ədəd (number), which takes the ablative: beş üç ədədindən böyükdür; without it üçdən böyükdür	ordinary usage
+lt	{} ədədindən kiçikdir	as gt	ordinary usage
+ne	bərabər deyil	CLDR qeyri-bərabər	CLDR annotations/az.xml
+approx	təxminən	CLDR təxminən bərabər	CLDR annotations/az.xml
+times	vurulsun	iki vurulsun üçə: dative of the number after it in careful speech; vurma is the name of the operation	ordinary usage
+times_dim	unknown	no source	-
+div	bölünsün	altı bölünsün ikiyə: dative of the number after it in careful speech; bölmə is the name of the operation	ordinary usage
+eq	bərabərdir	CLDR bərabər; the source uses bərabərdir as the word for the sign	CLDR annotations/az.xml; az.wikipedia.org, Bərabər işarəsi
+plus	üstəgəl	iki üstəgəl üç; toplama is the name of the operation	az.wiktionary.org, üstəgəl
+minus	mənfi	before a number; CLDR rule has əksi	CLDR rbnf/az.xml
+hash	nömrə	the bare sign is heş işarəsi (diyez); reading before a number not found in an opened source	CLDR annotations/az.xml
+percent	faiz	does not change; right in phonemes	CLDR main/az.xml units
+permille	promil	does not change	CLDR main/az.xml units
+degc	dərəcə Selsi	does not change	CLDR main/az.xml units
+degf	dərəcə Farengeyt	does not change; the program writes Farenheyt	CLDR main/az.xml units
+deg	dərəcə		CLDR main/az.xml units
+at	ət	CLDR and the source: ət işarəsi	CLDR annotations/az.xml; az.wikipedia.org, Ət işarəsi
+amp	və	right in phonemes; the sign itself is ampersand	ordinary usage
+slash	sleş	also çəpəki xətt	CLDR annotations/az.xml; az.wikipedia.org, Çəpəki xətt
+underscore	aşağı xətt		CLDR annotations/az.xml
+dot	nöqtə		CLDR annotations/az.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	the source writes A-nın B-yə nisbəti (first number genitive, second dative), not a reading of 1:25	az.wikipedia.org, Nisbət
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	miqyas;miqyası;miqyasda;miqyaslı;nisbət;nisbəti;nisbətində		az.wikipedia.org, Miqyas (xəritə); az.wikipedia.org, Nisbət
+range	{}-dən {}-ə qədər	ablative and dative + qədər, by vowel harmony (birdən ona qədər)	az.wikipedia.org, Onluq sistemi (1-dən 10-a qədər)
+range_cue	səhifə;səh;maddə;bənd;illər;yaş		ordinary usage
+range_date	{}-dən {}-ə qədər	as range (iyulun birindən sentyabrın otuzuna qədər)	az.wikipedia.org, Onluq sistemi
+sq2	kvadrat metr		CLDR main/az.xml units
+cube	kub metr		CLDR main/az.xml units
+decimal	tam	üç tam beş; In full with the place (onda beş)	CLDR rbnf/az.xml
+thousands	.		CLDR main/az.xml numbers
+months	yanvar;fevral;mart;aprel;may;iyun;iyul;avqust;sentyabr;oktyabr;noyabr;dekabr	one form	CLDR main/az.xml dates
+weekdays	B.e=Bazar ertəsi;Ç.a=Çərşənbə axşamı;Ç=Çərşənbə;C.a=Cümə axşamı;C=Cümə;Ş=Şənbə;B=Bazar	only next to a date	CLDR main/az.xml dates
+date_order	dmy	dd.MM.yy	CLDR main/az.xml dates
+date_form	{d} {month}[ {year}]	cardinals; year with il as ordinal (iki min iyirmi altıncı il); 23.09. is not read as a date	CLDR main/az.xml dates
+date_cue	-	suffixes and words after the date	-
+time_full	saat {h}	CLDR yeddi tamam (seven sharp)	ordinary usage
+time_form	{h} {m}	as the program does; CLDR 7:30 = səkkizin yarısı (half of the eighth)	CLDR annotations/az.xml
+time_zero	sıfır {m}	not found in an opened source	ordinary usage
+time_cue	saat	suffix after the time	ordinary usage
+hour_word	-	the word stands before the time: see time_cue	-
+duration_form	{m} dəqiqə {s} saniyə	no plural after numbers	CLDR main/az.xml units
+half	yarım		CLDR rbnf/az.xml
+quarter	dörddə bir		CLDR rbnf/az.xml
+threequarter	dörddə üç		CLDR rbnf/az.xml
+number_abbr	№=nömrə	not found in an opened source	ordinary usage
+abbr	e.ə.=eramızdan əvvəl;b.e.ə.=bizim eradan əvvəl;b.e.=bizim era;səh.=səhifə;və s.=və sair;məs.=məsələn;pH=pe haş	the eras from CLDR, the others are the common orthographic ones; pH not in an opened source	CLDR main/az.xml dates
+million_abbr	M=milyon;bn=milyard;mln.=milyon;mlrd.=milyard	does not change	CLDR main/az.xml numbers
+ext_said	unknown	no source	-

@@ -4,8 +4,9 @@
 // ě [ɪ], ó [ʊ], r uvular; ł and w are both [w]; ř is [ʃ] and stands after k p t only; ch at the start of a word is an
 // aspirated [kʰ]; h is silent before most consonants and at the end of a word, w is silent before a consonant at the
 // start. ń is [jn] before a consonant and at the end.
-// Not written: the short [j] glide many speakers have between a vowel and a soft consonant (myš [mɨjʃ]). Loans that keep
-// the stress of the source language cannot be told from the spelling; every word gets the initial stress.
+// Not written: the short [j] glide many speakers have between a vowel and a soft consonant (myš [mɨjʃ]). Loans are
+// stressed on a later syllable: only the endings listed under [stress] are known, all others get the initial stress.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Upper Sorbian
 alias = hsb-de
 script = Latn
@@ -14,6 +15,7 @@ decimal = koma
 minus = minus
 range = do
 times = króć
+dot = dypk
 
 [classes]
 V = a e ě i o ó u y ä ö ü
@@ -88,11 +90,20 @@ z > z
 n > ŋ / _(k|ɡ)
 
 [stress]
+// loans, stressed before their Sorbian ending (German Wikipedia "Obersorbische Sprache"): agitacija, agentura, ministerstwo, procesjón; before -ować:
+// kopěrować, gratulować, organizować (only after ěr, ul, iz, since native verbs in -ować keep the first syllable)
+last / _{PC}+ij[aɛiu]#
+last [u] / t_ʀ[aɨuɔ]#
+last [ɛ] / ist_ʀstwɔ#
+last [ʊ] / j_n#
+last [ɪ] / _ʀɔwat͡ʃ#
+last [u] / _lɔwat͡ʃ#
+last [i] / _zɔwat͡ʃ#
 initial
 
 [final]
 // four syllables and more: a secondary stress on the penult
-%{PV} > ˌ{PV} / ˈ{PV}{PC}*{PV}{*}*_{PC}*{PV}{PC}*#
+%{PV} > ˌ{PV} / #{PC}*ˈ{PV}{PC}*{PV}{*}*_{PC}*{PV}{PC}*#
 
 [classes]
 PV = a ɛ ɪ i ɨ ɔ ʊ u

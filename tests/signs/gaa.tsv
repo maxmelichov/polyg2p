@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gaa.tsv; number words: data/rules/gaa.rules)
+1	3 & 5	etɛ kɛ enumɔ	rows amp

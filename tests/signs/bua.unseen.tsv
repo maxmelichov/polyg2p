@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bua.tsv; number words: data/rules/bua.rules)
+1	50%	табин процент	rows percent
+9	8 €	найман евро	rows eur

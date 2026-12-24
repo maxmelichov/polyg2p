@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dav.tsv; number words: data/rules/dav.rules)
+1	3 & 5	idadu na isanu	rows amp
+2	15/03/2026	ikumi na isanu Mori ghwa kadadu elifu iw'i na mirongo iw'i na irandadu	rows date_order date_form months
+2	Date: 25/12	Date: mirongo iw'i na isanu Mori ghwa ikumi na iwi	rows date_order date_form months
+2	18/01	ikumi na w'unyanya Mori ghwa imbiri	rows date_order date_form months
+2	20/07/1998	mirongo iw'i Mori ghwa mfungade elifu imweri na maghana ikenda na mirongo ikenda na w'unyanya	rows date_order date_form months
+9	5 €	isanu Yuro	rows eur
+9	20 €	mirongo iw'i Yuro	rows eur

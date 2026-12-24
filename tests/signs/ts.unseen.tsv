@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ts.tsv; number words: data/rules/ts.rules)
+1	8%	nhungu tiphesente	rows percent
+1	3 & 5	nharhu na ntlhanu	rows amp
+4	8,3	nhungu poyinti nharhu	rows decimal
+5	20-25	makume mbirhi ku ya eka makume mbirhi ntlhanu	rows range
+9	8 €	nhungu tiyuro	rows eur

@@ -29,3 +29,9 @@ espeak-ng has no Somali voice.
 * Compound numbers put the unit before the ten (21 `kow iyo labaatan`); many speakers say the ten first. Not checked by a native speaker.
 * Pitch accent (`ínan` boy, `inán` girl) and vowel harmony are not written.
 * A final apostrophe (`lo'`) is dropped with the punctuation.
+
+## 2026-12-23: sources in the language itself
+
+`-aad` ordinals (`1aad` kowaad, `20aad` labaatanaad, `1000aad` kumaad: Harvard ELIAS, Beginning Somali, "Lambarada") and the articles `ka da ta kii dii tii` are read with
+the digits as one word. `dh` after a vowel is `ɽ` (`badh`), and `afar magaca madaxa gabadha` have the long consonant that the spelling hides: Cabdalla Cumar
+Mansuur, "Midaynta iyo Horumarinta Af-soomaaliga" (Roma Tre), 2.1.1. He lists `iyo` (iyyo) too; it is left as written. Not measured again.

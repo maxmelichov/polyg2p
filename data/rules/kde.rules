@@ -1,0 +1,195 @@
+// Makonde (Chimakonde, Shimakonde; Tanzania and Mozambique), the spelling with ch, v, ng' and n' m' for a syllabic nasal and the Mozambican one with sh.
+// Sources: Wikipedia "Makonde language" (phonemes: v is ʋ, nj ɲɟ, ng ŋɡ); French Wikipedia "Makondé (langue)" (alphabet: ny, ng', sh; acute = high,
+// grave = low tone); P. Kraal, A grammar of Makonde (Leiden 2005), chapter 2: the nasal of the prefix mu- before a consonant is a
+// syllable of its own and takes the place of that consonant; ly, dy and the like are consonants with a palatal glide; vowel length is not distinctive.
+// Read as a syllable here: a nasal with an apostrophe, and a nasal at the start of a word before a consonant other than a glide or b d g j,
+// where it can also be part of the consonant (mbili).
+// Stress: penult, as D. Odden describes the Tanzanian dialects (reported by Kraal, chapter 3); Kraal himself calls the long penult the mark of the
+// end of a phrase, not stress. The length is heard only there and is not written here.
+// Tone: the Mozambican norm (A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas, 2012, chapters 2.2 and 3) writes high tone with an acute, low
+// tone with a grave or not at all, and a rising, falling or high-falling long vowel as aá, áa, aâ. Written marks are read; an unmarked vowel gets no sign, as most
+// texts write none. The same source calls the long penult predictable and writes it only in texts with tone.
+// Numbers: B. Leach in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Makonde": five is the base, 60 is fifty and ten.
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+// 501 to 504, 5,001 to 5,004 (and the numbers that end in them), 10,001 to 999,999 and the numbers above 2,000,000 are read in Swahili; this is our choice, no source for the language says so.
+name = Makonde
+alias = chimakonde kimakonde shimakonde kde-tz
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = sw
+apostrophe = ʼ
+
+[classes]
+V = a e i o u aː eː iː oː uː
+L = aː eː iː oː uː
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+ng' > ŋ
+á > a1
+à > a3
+â > a5
+é > e1
+è > e3
+ê > e5
+í > i1
+ì > i3
+î > i5
+ó > o1
+ò > o3
+ô > o5
+ú > u1
+ù > u3
+û > u5
+́ > 1
+̀ > 3
+̂ > 5
+
+[map]
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+// a doubled vowel is long; its tone is written on the first or the second letter
+aa > aː
+a1a1 > aː˥
+aa1 > aː˩˥
+a1a > aː˥˩
+aa5 > aː˥˩
+ee > eː
+e1e1 > eː˥
+ee1 > eː˩˥
+e1e > eː˥˩
+ee5 > eː˥˩
+ii > iː
+i1i1 > iː˥
+ii1 > iː˩˥
+i1i > iː˥˩
+ii5 > iː˥˩
+oo > oː
+o1o1 > oː˥
+oo1 > oː˩˥
+o1o > oː˥˩
+oo5 > oː˥˩
+uu > uː
+u1u1 > uː˥
+uu1 > uː˩˥
+u1u > uː˥˩
+uu5 > uː˥˩
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+m' > m̩
+n > n
+n' > n̩
+n > ŋ / _[kg]
+n' > ŋ̩ / _[kg]
+n > ɲ / _j | _c
+n' > ɲ̩ / _j | _c | _ny
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > ʋ
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+m > m̩ / #_[mpfʋslh]
+n > n̩ / #_[ntslh]
+ɲ > ɲ̩ / #_t͡ʃ
+ŋ > ŋ̩ / #_k
+
+[stress]
+mono = no
+last {L} / _#
+penult
+
+[num]
+%spellout
+0: sifuri
+1: imo
+2: mbili
+3: nnatu
+4: ncheche
+5: mwanu
+6: mwanu na imo
+7: mwanu na mbili
+8: mwanu na natu
+9: mwanu na ncheche
+10: likumi[ limo na >%u>]
+20: makumi mavili[ na >%u>]
+30: makumi matatu[ na >%u>]
+40: makumi ncheche[ na >%u>]
+50: makumi mwanu[ na >%u>]
+60: makumi mwanu na likumi limo[ na >%u>]
+70: makumi mwanu na makumi mavili[ na >%u>]
+80: makumi mwanu na makumi matatu[ na >%u>]
+90: makumi mwanu na makumi ncheche[ na >%u>]
+100: mia[ na >%u>]
+200: dimia <<[ na >%u>]
+501: =%none=
+505: dimia <<[ na >%u>]
+600/100: dimia <<[ na >%u>]
+1000: alupu[ na >%u>]
+2000: dyalupu <<[ na >%u>]
+5001: =%none=
+5005: dyalupu <<[ na >%u>]
+6000/1000: dyalupu <<[ na >%u>]
+10001: =%none=
+1000000: milioni[ na >%u>]
+2000000: milioni <<[ na >%u>]
+5000001: =%none=
+%u
+1: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

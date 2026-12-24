@@ -1,0 +1,106 @@
+// Ese or Managalasi (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Ese language" (consonants p t tɕ k ʔ dʑ β s h m n ɾ, five vowels, w for u before a stressed vowel); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Managalasi" (J. and J. Parlier: ꞌ = ʔ, j; number words).
+// XPF Corpus, "Ese" (after J. and J. Parlier 1963, 1981, 1992: ú is a vowel of its own, ʉ; the variants and their conditions).
+// ch is t͡ɕ, j d͡ʑ, v β, ꞌ ʔ. ú is ʉ. At the start of a word r is ɺ; at the end of a word e and o are ɛ and ɔ.
+// The acute accent on a, e, i marks stress in the few words that have it (ijá); the stress of the others is not known here, so none is given.
+// 0, 9 and the numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Ese (Managalasi)
+alias = managalasi managalas ese-managalasi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > a
+á > ˈa
+e > e
+e > ɛ / _#
+é > ˈe
+i > i
+í > ˈi
+o > o
+o > ɔ / _#
+ó > ˈo
+u > u
+ú > ʉ
+ch > t͡ɕ
+h > h
+j > d͡ʑ
+k > k
+m > m
+n > n
+p > p
+r > ɾ
+r > ɺ / #_
+s > s
+t > t
+v > β
+w > w
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+l > l
+q > k
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: kuinu
+2: noꞌo
+3: noꞌopiso
+4: noꞌona noꞌona
+5: iropu
+6: iropu kuisu
+7: iropu noꞌo
+8: iropuna noꞌoposu
+9: =%none=
+10: iropu ropu
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

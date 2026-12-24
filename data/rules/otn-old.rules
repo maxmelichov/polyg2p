@@ -1,0 +1,19 @@
+// Tenango Otomi, Highland Otomi (Hidalgo, Puebla and Veracruz, Mexico) in the letters of 1979, those of the printed texts: ä = [ɔ], ɛ, ø, ʉ = [ɨ];
+// a line below or a hook = nasal (a̱ ɛ̱ i̱ u̱), ą̈ = [õ]; c qu = [k]. The norm of today, where a̱ is [ɔ], u̱ [ɨ] and ä nasal, is otn.rules: a text with ʉ ø ɛ is in this one.
+// The other letters, the tones and the gaps are those of otn.rules.
+// Source: fr.wikipedia "Otomi de la sierra" (the letters of 1979, 1985 and 2007 with values, after Voigtlander and Echegoyen).
+name = Tenango Otomi (letters of 1979)
+alias = highland-otomi-old otn-1979
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = otn
+
+[pre]
+gü > gw
+a̱ > ã
+á̱ > ã́
+u̱ > ũ
+ú̱ > ṹ
+ä > ɔ

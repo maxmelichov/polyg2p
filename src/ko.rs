@@ -88,6 +88,64 @@ fn decompose(c: char) -> Option<Syl> {
     Some(Syl { on: L[(i / 588) as usize], v: V[((i % 588) / 28) as usize], co: T[(i % 28) as usize], ch: c, start: false, tense: false, insert: false, neutral: false, plain: false })
 }
 
+/// Chinese characters in their Sino-Korean reading: 北京에 is 북경에. `None` when there are none.
+/// data/ko_hanja.txt: Unihan kHangul, written by tools/build_ko_hanja.py (Unicode License v3).
+fn hanja(text: &str) -> Option<String> {
+    let han = |c: char| matches!(c, '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{20000}'..='\u{323af}');
+    if !text.contains(han) {
+        return None;
+    }
+    static TABLE: std::sync::OnceLock<std::collections::HashMap<char, char>> = std::sync::OnceLock::new();
+    let table = TABLE.get_or_init(|| {
+        include_str!("../data/ko_hanja.txt").lines().filter_map(|l| l.chars().next().map(|s| (s, l))).flat_map(|(s, l)| l.chars().skip(1).map(move |c| (c, s))).collect()
+    });
+    let c: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    // the syllable before, in the same word
+    let mut last: Option<char> = None;
+    let mut open: Option<usize> = None;
+    for (i, &x) in c.iter().enumerate() {
+        // 북경(北京): the characters in brackets only write the word before them once more
+        if let (')', Some(from)) = (x, open.take_if(|_| !han(x))) {
+            let (word, read) = (out[..from].trim_end(), &out[from + 1..]);
+            let n = read.chars().count();
+            let same = word.chars().rev().zip(read.chars().rev()).filter(|(a, b)| a == b).count();
+            if n > 0 && 2 * same >= n {
+                out.truncate(from);
+                last = None;
+                continue;
+            }
+        }
+        if x == '(' && c.get(i + 1).is_some_and(|&d| han(d)) && out.trim_end().ends_with(|c| decompose(c).is_some()) {
+            open = Some(out.len());
+        }
+        let Some(&s) = table.get(&x) else {
+            out.push(x);
+            last = decompose(x).map(|_| x);
+            continue;
+        };
+        let n = s as u32 - 0xAC00;
+        let (l, v, t) = (n / 588, n % 588 / 28, n % 28);
+        // i and the vowels with a glide: ㅑ ㅒ ㅕ ㅖ ㅛ ㅠ ㅣ
+        let y = matches!(v, 2 | 3 | 6 | 7 | 12 | 17 | 20);
+        let next_dj = c.get(i + 1).and_then(|n| table.get(n).copied().or(Some(*n))).and_then(decompose).is_some_and(|n| matches!(n.on, 'ㄷ' | 'ㅈ'));
+        let (l, t) = match (l, last) {
+            // the initial-sound law: 女子 여자, 李 이, 來日 내일
+            (5 | 2, None) if y => (11, t),
+            (5, None) => (2, t),
+            // 比率 비율, 百分率 백분율, but 確率 확률
+            (5, Some(p)) if matches!(v, 6 | 17) && t == 8 && decompose(p).is_some_and(|p| matches!(p.co.0, '\0' | 'ㄴ')) => (11, t),
+            // 不動産 부동산
+            _ if x == '不' && next_dj => (l, 0),
+            _ => (l, t),
+        };
+        let s = char::from_u32(0xAC00 + l * 588 + v * 28 + t).unwrap_or(s);
+        out.push(s);
+        last = Some(s);
+    }
+    Some(out)
+}
+
 fn is_stop(c: char) -> bool {
     matches!(c, 'ㄱ' | 'ㄷ' | 'ㅂ')
 }
@@ -354,7 +412,8 @@ fn lexical(sy: &mut [Syl]) {
             '금' => i >= 1 && c[i - 1] == '머',
             _ => false,
         };
-        let word: String = c[i..].iter().collect();
+        // (one more than the words below have)
+        let word: String = c[i..].iter().take(3).collect();
         let noun = matches!(word.as_str(), "신고" | "참고" | "감지" | "검지" | "심지" | "숨지" | "담지" | "안지" | "안게" | "품게" | "삼지" | "참게")
             || matches!((c[i], c[i + 1]), ('숨', '지') | ('신', '고') | ('참', '고') | ('감', '지') | ('심', '지') | ('검', '지'));
         if stem && !noun && ENDINGS.iter().any(|e| chars_at(&c, i + 1, e) && n - i - 1 <= e.chars().count() + 2) {
@@ -366,7 +425,8 @@ fn lexical(sy: &mut [Syl]) {
         if sy[i - 1].co != ('ㄹ', '\0') {
             continue;
         }
-        let rest: String = c[i..].iter().collect();
+        // (more than the longest ending below)
+        let rest: String = c[i..].iter().take(12).collect();
         let stem_l = L_STEMS.contains(c[i - 1]);
         let r = |l: &[&str]| l.contains(&rest.as_str());
         let any = rest.starts_with("수록") || rest.starts_with("지라도") || rest.starts_with("지언정") || rest.starts_with("진대") || rest.starts_with("밖에") || r(&["것", "것이", "것은", "것을", "것도", "것이다", "것입니다", "거야", "거예요", "거에요", "거니까", "거라고", "거라는", "거면", "겁니다", "겁니까", "듯", "듯이", "듯한", "줄은", "줄도", "세라"]);
@@ -677,9 +737,14 @@ fn phrase(words: &[Vec<Syl>]) -> Vec<String> {
             if pl.co == ('ㄹ', '\0') && pl.ch != '를' {
                 let dependent = starts(&["것", "거야", "거예", "거에", "거라", "거니", "거고", "거면", "거지", "거다", "거든", "겁니", "수가", "수는", "수도", "수를", "수밖", "수록", "수조차", "수야", "수있", "수없", "줄은", "줄을", "줄도", "줄알", "줄모", "적에", "적이", "적의", "듯"])
                     || is(&["거", "게", "건", "건데", "걸", "수", "데", "데가", "데는", "데도", "데를", "줄", "적", "적도", "적은", "바", "바를", "바가", "바에", "바는", "바도", "게요", "걸요"]);
-                if dependent && p != "일" && p != "칠" && p != "팔" || adnominal_l(prev) {
+                // 열 and 여덟 tense the counter after them: 열 개 열깨, 여덟 장 여덜짱 (National Institute of Korean Language, 표준 발음법의 이해)
+                let counted = p.ends_with('열') && (p == "열" || NATIVE_TENS[1..].iter().any(|t| p.starts_with(t))) && NATIVE.contains(&s.as_str());
+                if dependent && p != "일" && p != "칠" && p != "팔" || adnominal_l(prev) || counted {
                     w[0].tense = true;
                 }
+            }
+            if pl.ch == '덟' && NATIVE.contains(&s.as_str()) {
+                w[0].tense = true;
             }
             // ㄴ insertion across words (Rule 29): 못 잊어, 할 일, 한 일, 스물 여섯, 옷 입다
             if w[0].on == 'ㅇ' {
@@ -688,6 +753,7 @@ fn phrase(words: &[Vec<Syl>]) -> Vec<String> {
                 w[0].insert = p == "못" && i_like
                     || work && matches!(pl.co, ('ㄴ', '\0') | ('ㄹ', '\0')) && "할한된될는은볼쓸슨런떤든른큰린운인난올갈".contains(pl.ch) && !(p == "한" && k == 0)
                     || matches!(p.as_str(), "열" | "스물" | "서른" | "마흔" | "쉰" | "예순" | "일흔" | "여든" | "아흔") && starts(&["여섯", "일곱", "여덟"])
+                    || matches!(p.as_str(), "백" | "천" | "만" | "억") && starts(&["여섯", "여덟", "여든", "열"]) && !starts(&["열차", "열기", "열심", "열매"])
                     || matches!(p.as_str(), "옷" | "잘") && starts(&["입"]);
             }
             // 안다 in a sentence is `knows` (알다), not `embraces` (안따)
@@ -849,13 +915,6 @@ fn number(c: &[char], i: usize) -> Option<(String, String, usize)> {
         int.extend(&c[j + 1..j + 4]);
         j += 4;
     }
-    // 5 000 (a space, the way SI texts group thousands)
-    if j - i <= 3 && !int.starts_with('0') {
-        while c.get(j) == Some(&' ') && (1..=3).all(|k| dig(j + k)) && !dig(j + 4) && int.len() <= 21 {
-            int.extend(&c[j + 1..j + 4]);
-            j += 4;
-        }
-    }
     let mut dec = String::new();
     if c.get(j) == Some(&'.') && dig(j + 1) {
         let mut k = j + 1;
@@ -891,6 +950,8 @@ fn read_number(int: &str, dec: &str) -> String {
 /// Digits, units and capital-letter acronyms written out in Hangul, with a counter joined to its numeral (세개, 십육명), so that
 /// the sound changes inside it are made by `word`.
 pub fn prenormalize(text: &str) -> String {
+    let read = if text.is_ascii() { None } else { hanja(text) };
+    let text = read.as_deref().unwrap_or(text);
     // no-break spaces, as in `5 km`
     let c: Vec<char> = text.chars().map(|x| if matches!(x, '\u{a0}' | '\u{202f}' | '\u{2009}') { ' ' } else { x }).collect();
     if !c.iter().any(|x| x.is_ascii_alphanumeric()) {
@@ -984,6 +1045,29 @@ pub fn prenormalize(text: &str) -> String {
                 }
             }
             let (int, dec, mut j) = number(&c, i).unwrap_or_default();
+            // 3rd 앨범, 21st: an English ordinal is an English word and goes to the English engine like the others in Latin letters
+            if dec.is_empty() && int.len() <= 4 && !at(j + 2).is_ascii_alphanumeric() {
+                let v: u128 = int.parse().unwrap_or(0);
+                let suffix = match (v % 10, v % 100) {
+                    (1, x) if x != 11 => ['s', 't'],
+                    (2, x) if x != 12 => ['n', 'd'],
+                    (3, x) if x != 13 => ['r', 'd'],
+                    _ => ['t', 'h'],
+                };
+                if v > 0 && [at(j).to_ascii_lowercase(), at(j + 1).to_ascii_lowercase()] == suffix {
+                    let mut w = crate::num::cardinal(v, crate::Lang::En);
+                    crate::num::en_ordinal(&mut w);
+                    if !prev.is_whitespace() && decompose(prev).is_some() {
+                        out.push(' ');
+                    }
+                    out.push_str(&w.join(" "));
+                    if is_h(j + 2) {
+                        out.push(' ');
+                    }
+                    i = j + 2;
+                    continue;
+                }
+            }
             let ordinal = prev == '제';
             // minus sign before a number that follows a space or starts the text
             if out.ends_with(['-', '−']) && (i < 2 || matches!(c[i - 2], ' ' | '(')) {
@@ -1034,7 +1118,10 @@ pub fn prenormalize(text: &str) -> String {
                         "알" | "골" | "조각" => true,
                         "편" => !next_two.starts_with("편성"),
                         "개" => !["개월", "개년", "개국", "개소", "개사", "개교", "개조", "개항", "개구", "개시"].iter().any(|x| next_two.starts_with(x)),
-                        "명" | "건" | "권" => true,
+                        // small numbers of people are native, large ones Sino-Korean (오십 명, 육십 명): the answers of the National Institute
+                        // name no limit; read sentences have 삼십 명 and 사십 명
+                        "명" => n < 30,
+                        "건" | "권" => true,
                         _ => true,
                     }
                 });
@@ -1043,7 +1130,7 @@ pub fn prenormalize(text: &str) -> String {
                 let (b, _, e) = number(&c, j + 1).map(|(b, d, e)| (b, d, e)).unwrap_or_default();
                 let bn: u128 = b.parse().unwrap_or(0);
                 let tail = if at(e) == ' ' { e + 1 } else { e };
-                let nat = bn < 100 && bn > 0 && n.is_some_and(|n| n > 0 && n < 100)
+                let nat = bn < if chars_at(&c, tail, "명") { 30 } else { 100 } && bn > 0 && n.is_some_and(|n| n > 0 && n < 100)
                     && NATIVE.iter().any(|w| chars_at(&c, tail, w) && !matches!(*w, "대" | "번" | "시간" | "분의") && !["개월", "개년", "개국", "개소"].iter().any(|x| chars_at(&c, tail, x)));
                 out.push_str(&if nat { native(n.unwrap_or(0)) } else { read_number(&int, &dec) });
                 out.push_str(if nat { " 에서 " } else { "에서 " });
@@ -1063,9 +1150,14 @@ pub fn prenormalize(text: &str) -> String {
                 if u == "km/h" {
                     out.push_str("시속 ");
                 }
-                out.push_str(&read_number(&int, &dec));
+                // 초속 오 미터
+                let (before, name) = name.split_once("{} ").unwrap_or(("", name));
+                out.push_str(before);
+                // 다섯시간 like the written counter
+                let hours = n.filter(|n| name == "시간" && (1..=20).contains(n));
+                out.push_str(&hours.map_or_else(|| read_number(&int, &dec), native));
                 // 오분, 오초 like the written counters
-                if !matches!(name, "분" | "초") {
+                if !matches!(name, "분" | "초") && hours.is_none() {
                     out.push(' ');
                 }
                 out.push_str(name);
@@ -1243,12 +1335,27 @@ mod tests {
         }
     }
 
+    /// The examples of 표준 발음법의 이해, National Institute of Korean Language (korean.go.kr/nkview/nknews/200408/73_5.html).
+    #[test]
+    fn numerals_and_counters() {
+        use super::{phrase, syllables, Syl};
+        let say = |w: &str| {
+            let words: Vec<Vec<Syl>> = w.split(' ').map(syllables).collect();
+            phrase(&words).join(" ").replace(['ˈ', 'ˌ'], "")
+        };
+        for (w, p) in [("열 개", "jʌɫ k͈ɛ"), ("여덟 장", "jʌdʌɫ tɕ͈ɐŋ"), ("백여섯", "pɛŋnjʌsʌt"), ("스물둘", "sɯmuɫt͈uɫ"), ("스무 개", "sɯmu kɛ")] {
+            assert_eq!(say(w), p, "{w}");
+        }
+    }
+
     #[test]
     fn text_pass() {
         for (a, b) in [
             ("사과 3개", "사과 세개"),
             ("3학년 2반", "삼학년 이반"),
             ("20살", "스무살"),
+            ("20명", "스무명"),
+            ("60명", "육십명"),
             ("3:30", "세시 삼십분"),
             ("6월 10일", "유월 십일"),
             ("2024-03-05", "이천이십사년 삼월 오일"),
@@ -1257,6 +1364,9 @@ mod tests {
             ("KBS와", "케이비에스와"),
             ("iPhone과", "아이폰과"),
             ("Berlin에서", "Berlin 에서"),
+            ("3rd 앨범", "third 앨범"),
+            ("21st와 12TH", "twenty first 와 twelfth"),
+            ("3nd", "삼nd"),
         ] {
             assert_eq!(prenormalize(a), b, "{a}");
         }

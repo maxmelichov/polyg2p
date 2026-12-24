@@ -1,0 +1,4 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	an		data/rules/pis.rules
+decimal	poen		data/rules/pis.rules
+months	Januare;Febuare;Mas;Eprel;Mei;Jun;Julae;Ogus;Septemba;Oktoba;Novemba;Disemba		CLDR 50 common/main/pis.xml

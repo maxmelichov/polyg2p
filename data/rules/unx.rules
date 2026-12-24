@@ -1,0 +1,115 @@
+// Munda, the Mundari of Odisha (Sundargarh), in the Odia script.
+// Sources: Wikipedia "Odia script": the values of the letters, the sign ୍ for a consonant without a vowel; Wikipedia "Mundari language" (sounds after Osada
+// 2008: five vowels a e i o u, ʔ, b and d with a ʔ before them at the end of a word; words in Odia letters: ମାମୁଅଲାଃ mamuolaḥ, so ଅ is o and ଃ ʔ).
+// The sign ’ makes a vowel long; no open source was found that says so.
+// The vowel in a letter without a sign is o: ହଡ଼ person (hoɽo). ଓ is o too, ଇ ଈ and ଉ ଊ are one vowel each.
+// ଃ is ʔ. No description of word stress was found.
+name = Munda
+alias = unr-orya
+script = Orya
+status = unmeasured
+thousands = ,
+numbers = hi
+apostrophe = ʼ
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t̪ t̪ʰ d̪ d̪ʱ n p pʰ b bʱ m d͡ʑ j ɾ l l w w s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽʱ
+ʼ > Y
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > ɲ / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+// ’ makes the vowel before it long
+aY > aː
+iY > iː
+uY > uː
+eY > eː
+oY > oː
+Y > 0
+ɡ > 0 / ŋ_#
+b > ʔ b / _#
+d̪ > ʔ d̪ / _#
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Odia word
+0: ଶୂନ
+1: ମିଆଦ୍
+2: ବାରିଆ
+3: ଆପିଆ
+4: ଉପୁନିଆ
+5: ମନ୍ରେଆ
+6: ତୁରିଆ
+7: ଏଆ
+8: ଇରିଲିଆ
+9: ଆରେଆ
+10: ଗେଲେଆ
+// 11 and 12 are gel miyad, gel bariya in Wikipedia "Mundari language": ten and the unit are kept apart (17 ଗେଲ୍ ଏଆ, 10 ଗେଲେଆ)
+11: ଗେଲ୍ >>
+20: ହିସି
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Mundari" (N. Kotian 1995)
+21/20: ହିସି >>
+40/20: <%tw< ହିସି[ >>]
+100: <%tw< ସାଏ[ >>]
+1000: ଗେଲ୍ ସାଏ
+1001: =%none=
+%tw
+1: ମିଦ୍
+2: ବାର୍
+3: ଆପି
+4: ଉପୁନ୍
+5: =%main=

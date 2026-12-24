@@ -1,0 +1,203 @@
+// Akatek (Western Q'anjob'al; Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Akatek language" (table letter = IPA, long vowels, variants of the sounds with examples) and "Mayan languages" (ALMG letters); stress:
+// R. Bennett, "Mayan phonology" (2016) section 6.1, after England 2001: the last syllable of a word at the end of a phrase (inside a phrase the first; not done here).
+// x is ʂ, xh ʃ, tx ʈʂ; j is x, at the start of a word h; n is m before p and ɓ, ŋ before k and q. A word that begins with a vowel letter begins with ʔ.
+// Final p and k are aspirated (Spanish Wikipedia "Idioma acateco", after Zavala). In the older spelling of the Bible c/qu is k, c'/q'u kʼ and ẍ ʃ, and they are read so;
+// its k and k' are the uvulars q and qʼ (k'inal, Academy qʼinal), but k and kʼ are always read as in the Academy's spelling.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Akateko, section 3.2.2.2 (almg.org.gt/gramatica), and Vocabulario Akateko (almg.org.gt/vocabulario): 1 to 380, counted
+// towards the next twenty (jun skaawinaj 21, jun swajwinaj 101, joolajoneb' sjujlajonk'al 335). oxlajonk'al 260 is not listed there alone, only as yoxlajonk'al; the others not listed are formed by the
+// same rule. From 381 on the Spanish words (borrowed); the grammar's motz 400 and tx'uy 8000 are its own new words.
+name = Akatek
+alias = akateko acateco kanjobal-western knj-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+P = p k
+PH = pʰ kʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+bʼ > ɓ
+b > ɓ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+h > h
+j > x
+j > h / #_
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+n > m / _[bp]
+n > n / _ch
+n > ŋ / _[kqc]
+p > p
+pʼ > ɓ
+q > q
+qʼ > qʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[post]
+0 > ʔ / #_{V}
+ʔʔ > ʔ
+{P} > {PH} / _#
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+// Spanish words, stressed as in Spanish
+punto pˈunto
+menos mˈenos
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: jun
+2: kaabʼ
+3: oxebʼ
+4: kanebʼ
+5: joohebʼ
+6: wajebʼ
+7: jujebʼ
+8: waxajebʼ
+9: bʼalonebʼ
+10: laahonebʼ
+11: juslukʼebʼ
+12: laakaawebʼ
+13: oxlajonebʼ
+14: kanlajonebʼ
+15: joolajonebʼ
+16: wajlajonebʼ
+17: jujlajonebʼ
+18: waxajlaahonebʼ
+19: bʼalonlaahonebʼ
+20: junkʼal
+21/20: >> skaawinaj
+40: kaawinaj
+41/20: >> yoxkʼal
+60: oxkʼal
+61/20: >> skanwinaj
+80: kanwinaj
+81/20: >> sjookʼal
+100: jookʼal
+101/20: >> swajwinaj
+120: wajwinaj
+121/20: >> sjujkʼal
+140: jujkʼal
+141/20: >> swaxajwinaj
+160: waxajwinaj
+161/20: >> sbʼalonkʼal
+180: bʼalonkʼal
+181/20: >> slaahonwinaj
+200: laahonwinaj
+201/20: >> sjuslukʼkʼal
+220: juslukʼkʼal
+221/20: >> slaakaawwinaj
+240: laakaawwinaj
+241/20: >> yoxlajonkʼal
+260: oxlajonkʼal
+261/20: >> skanlajonwinaj
+280: kanlajonwinaj
+281/20: >> sjoolajonkʼal
+300: joolajonkʼal
+301/20: >> swajlajonwinaj
+320: wajlajonwinaj
+321/20: >> sjujlajonkʼal
+340: jujlajonkʼal
+341/20: >> swaxajlaahonwinaj
+360: waxajlaahonwinaj
+361/20: >> sbʼalonlaahonkʼal
+380: bʼalonlaahonkʼal
+381: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

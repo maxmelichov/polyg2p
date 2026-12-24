@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tt.tsv; number words: data/rules/tt.rules)
+1	8%	сигез процент	rows percent
+1	3 & 5	өч һәм биш	rows amp
+4	8,3	сигез бөтен өч	rows decimal
+9	12M	унике миллион	rows million_abbr
+9	8 €	сигез евро	rows eur

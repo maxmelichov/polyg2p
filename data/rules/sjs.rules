@@ -1,0 +1,161 @@
+// Senhaja de Srair (Rif, Morocco) in the Berber Latin alphabet.
+// Source: Wikipedia "Senhaja de Srair language" (sounds and alphabet, after Gutova 2021).
+// c ʃ, j ʒ, č t͡ʃ, ǧ d͡ʒ, ɣ ʁ, x χ, ɛ ʕ, ḥ ħ, e ə; a dot below marks an emphatic consonant; double consonants are long. Before w the vowel e is
+// said u, before y i. Emphatic r is often written without its dot and is then read plain, because the spelling does not show it.
+// The letters ṯ ḏ ḇ are the spirants. No word stress is described in the source: none is given.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Senhaja Berber" (J. Gutova), the Arabic words used in
+// Ketama, 1 to 100, 200, 1000 and 2000; 300 and up by the pattern of the same Arabic words in Tarifit.
+// 0 is read in Arabic; this is our choice, no source for the language says so.
+name = Senhaja de Srair
+alias = senhaja tasenhajit
+script = Latn
+numbers = ar
+gold = sjs_latn_broad
+apostrophe = ʼ
+
+[pre]
+ε > ɛ
+ԑ > ɛ
+γ > ɣ
+š > c
+ž > j
+° > ʷ
+
+[map]
+a > a
+i > i
+u > u
+e > ə
+o > u
+e > u / _w
+e > i / _y
+b > b
+bb > bː
+ḇ > β
+c > ʃ
+cc > ʃː
+č > t͡ʃ
+čč > t͡ʃː
+d > d
+dd > dː
+ḏ > ð
+ḍ > dˤ
+ḍḍ > dˤː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+gʷ > ɡʷ
+ggʷ > ɡʷː
+ǧ > d͡ʒ
+ǧǧ > d͡ʒː
+h > ɦ
+hh > ɦː
+ḥ > ħ
+ḥḥ > ħː
+j > ʒ
+jj > ʒː
+k > k
+kk > kː
+kʷ > kʷ
+kkʷ > kʷː
+l > l
+ll > lː
+ḷ > lˤ
+ḷḷ > lˤː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > q
+qq > qː
+r > r
+rr > rː
+ř > r
+ṛ > rˤ
+ṛṛ > rˤː
+s > s
+ss > sː
+ṣ > sˤ
+ṣṣ > sˤː
+t > t
+tt > tː
+ṯ > θ
+ṭ > tˤ
+ṭṭ > tˤː
+v > v
+w > w
+ww > wː
+x > χ
+xx > χː
+y > j
+yy > jː
+z > z
+zz > zː
+ẓ > zˤ
+ẓẓ > zˤː
+ɣ > ʁ
+ɣɣ > ʁː
+ɛ > ʕ
+ɛɛ > ʕː
+ʷ > ʷ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: waḥit
+2: juj
+3: tlaṯa
+4: aṛbɛa
+5: xemsa
+6: setta
+7: sebbɛa
+8: tmenya
+9: tesɛud
+10: ɛecra
+11: ḥḏac
+12: ṭnac
+13: tletṭac
+14: aṛbeṭṭac
+15: xemmesṭac
+16: setṭac
+17: sbaɛṭac
+18: tmenṭac
+19: tesɛṭac
+20: [>%u> u ]ɛicrin
+30: [>%u> u ]tlaṯin
+40: [>%u> u ]aṛbɛin
+50: [>%u> u ]xemsin
+60: [>%u> u ]settin
+70: [>%u> u ]sebbɛin
+80: [>%u> u ]tmanin
+90: [>%u> u ]tesɛin
+100: mya[ u >>]
+200: myaṯayn[ u >>]
+300: <%c< mya[ u >>]
+1000: alef[ u >>]
+2000: alfayn[ u >>]
+3000: <%c< alaf[ u >>]
+11000/1000: << alef[ u >>]
+1000000: melyun[ u >>]
+2000000: << melyun[ u >>]
+%u
+1: waḥed
+2: tnayen
+3: =%main=
+9: tesɛa
+%c
+3: telt
+4: aṛbeɛ
+5: xems
+6: sett
+7: sebɛ
+8: tmen
+9: tesɛ
+10: ɛecr

@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/seh.tsv; number words: data/rules/seh.rules)
+1	3 & 5	pitatu na pixanu	rows amp
+2	15/03/2026	khumi na pixanu de Marco de pikwi piwiri na makumawiri na pitanthatu	rows date_order date_form months
+2	Date: 25/12	Date: makumawiri na pixanu de Decembro	rows date_order date_form months
+2	18/01	khumi na pisere de Janeiro	rows date_order date_form months
+2	20/07/1998	makumawiri de Julho de cikwi na madzana mapfemba na makumapfemba na pisere	rows date_order date_form months
+9	5 €	pixanu Euro	rows eur
+9	20 €	makumawiri Euro	rows eur

@@ -17,8 +17,9 @@ pub enum Tok {
 
 pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
+/// The four Myanmar signs that stand for words (၌ ၍ ၎ ၏) are punctuation in Unicode, and letters here.
 fn is_word_char(c: char) -> bool {
-    c.is_alphabetic() || is_mark(c)
+    crate::chars::letter(c) || is_mark(c) || matches!(c, '\u{104C}'..='\u{104F}') || crate::ruleset::is_lent(c) || crate::sign_words::is_lent(c)
 }
 
 /// Brahmic and Sinhala blocks (Devanagari .. Sinhala, Malayalam included): the scripts whose words contain viramas
@@ -32,6 +33,10 @@ fn is_brahmic(c: char) -> bool {
 /// virama, Malayalam chillu). Everywhere else, and for every non-Indic language, it is the plain test.
 fn is_word_at(chars: &[char], i: usize, indic: bool, index: bool) -> bool {
     let c = chars[i];
+    // the length sign ꞉ of a spelling (`index`: a rule-file language)
+    if index && i > 0 && c == '\u{A789}' {
+        return is_word_char(chars[i - 1]);
+    }
     if index && i > 0 && is_index(c) {
         return is_word_char(chars[i - 1]) || is_index(chars[i - 1]);
     }
@@ -92,8 +97,91 @@ const MAX_WORD: usize = 200;
 const MAX_DIGITS: usize = 30;
 
 /// Is `c` a letter of a script that writes no spaces between words? Their engines find the words themselves.
-fn unspaced(c: char) -> bool {
+pub(crate) fn unspaced(c: char) -> bool {
     matches!(c as u32, 0x0E00..=0x0EFF | 0x1000..=0x109F | 0x1780..=0x17FF | 0x1950..=0x19DF | 0x3040..=0x30FF | 0x31F0..=0x31FF | 0x3400..=0x9FFF | 0xAA60..=0xAA7F | 0xF900..=0xFAFF | 0x20000..=0x3FFFF)
+}
+
+/// The text with its character references read, U+2010 and U+2011 as the hyphen of the keyboard, without soft hyphens (U+00AD), which only
+/// show where a word may be divided, and without byte order marks.
+pub fn plain(text: &str) -> std::borrow::Cow<'_, str> {
+    let t = entities(text);
+    if t.contains(['\u{AD}', '\u{FEFF}', '\u{2010}', '\u{2011}']) {
+        return t.chars().filter(|&c| !matches!(c, '\u{AD}' | '\u{FEFF}')).map(|c| if matches!(c, '\u{2010}' | '\u{2011}') { '-' } else { c }).collect::<String>().into();
+    }
+    t
+}
+
+/// The character references of HTML as the characters they stand for: `Tom &amp; Jerry`, `isn&apos;t`, `it&#39;s`, `d&#x27;or`. One layer,
+/// as a browser reads it: `&amp;lt;` is the text `&lt;`.
+pub fn entities(text: &str) -> std::borrow::Cow<'_, str> {
+    if !text.contains('&') || !text.contains(';') {
+        return text.into();
+    }
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(i) = rest.find('&') {
+        out.push_str(&rest[..i]);
+        rest = &rest[i..];
+        // the longest is `&#x10FFFF;`
+        let name = rest.as_bytes()[1..].iter().take(9).position(|&b| b == b';').map(|k| &rest[1..k + 1]);
+        let c = name.and_then(|n| match n {
+            "amp" => Some('&'),
+            "apos" => Some('\''),
+            "quot" => Some('"'),
+            "lt" => Some('<'),
+            "gt" => Some('>'),
+            "nbsp" => Some('\u{a0}'),
+            "ndash" => Some('–'),
+            "mdash" => Some('—'),
+            "rsquo" => Some('’'),
+            "lsquo" => Some('‘'),
+            "ldquo" => Some('“'),
+            "rdquo" => Some('”'),
+            "hellip" => Some('…'),
+            _ if n.len() > 4 && n.is_ascii() && !n.starts_with('#') => {
+                // eacute, Ouml, ccedil: the letter and its mark
+                let (letter, mark) = n.split_at(1);
+                let m = match mark {
+                    "acute" => '\u{301}',
+                    "grave" => '\u{300}',
+                    "circ" => '\u{302}',
+                    "uml" => '\u{308}',
+                    "tilde" => '\u{303}',
+                    "cedil" => '\u{327}',
+                    "caron" => '\u{30c}',
+                    _ => return None,
+                };
+                // `&xacute;` is no letter with a mark
+                let pair = format!("{letter}{m}");
+                let one = crate::chars::nfc(&pair);
+                let mut cs = one.chars();
+                cs.next().filter(|c| cs.next().is_none() && c.is_alphabetic())
+            }
+            _ => {
+                let d = n.strip_prefix('#')?;
+                let v = match d.strip_prefix(['x', 'X']) {
+                    Some(h) => u32::from_str_radix(h, 16).ok()?,
+                    None => d.parse().ok()?,
+                };
+                char::from_u32(v).filter(|c| !c.is_control())
+            }
+        });
+        match (c, name) {
+            (Some(c), Some(n)) => {
+                out.push(c);
+                rest = &rest[n.len() + 2..];
+            }
+            _ => {
+                out.push('&');
+                rest = &rest[1..];
+            }
+        }
+    }
+    out.push_str(rest);
+    if out == text {
+        return text.into();
+    }
+    out.into()
 }
 
 /// Tokens no language can have are cut before anything reads them, so that the time of a text grows with its length:
@@ -107,8 +195,9 @@ pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
     let sep = |c: char| matches!(c, '.' | ',' | '\u{202F}' | '\u{00A0}' | '\'');
     // nothing to do for nearly every text: no run without a space is that long
     let (mut n, mut longest) = (0usize, 0usize);
-    for c in text.chars() {
-        n = if c == ' ' || c == '\n' || c == '\t' { 0 } else { n + 1 };
+    for &b in text.as_bytes() {
+        // (a byte 10xxxxxx continues a character)
+        n = if matches!(b, b' ' | b'\n' | b'\t') { 0 } else { n + usize::from(b & 0xC0 != 0x80) };
         longest = longest.max(n);
     }
     if longest <= MAX_DIGITS {
@@ -202,10 +291,20 @@ pub fn tokenize_full(text: &str, indic: bool, spaced: bool) -> Vec<Tok> {
 
 /// `tokenize_full`; with `index` a subscript digit after a letter belongs to the word (PIE h₂, Sumerian e₂).
 pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec<Tok> {
+    tokenize_at(text, indic, spaced, index, None)
+}
+
+/// `tokenize_marks`; `starts` gets the number of the first character of every token.
+pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mut starts: Option<&mut Vec<usize>>) -> Vec<Tok> {
     let chars: Vec<char> = text.chars().collect();
-    let mut out = Vec::new();
+    let mut out = Vec::with_capacity(chars.len() / 3 + 4);
     let mut i = 0;
+    // `text[at.1..]` starts with character number `at.0`
+    let mut at = (0usize, 0usize);
     while i < chars.len() {
+        if let Some(s) = starts.as_mut() {
+            s.push(i);
+        }
         let c = chars[i];
         // a clitic written with a leading apostrophe ('s morgens, 't, 'em) stays one token
         let clitic = matches!(c, '\'' | '’')
@@ -229,8 +328,11 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
                     break;
                 }
             }
-            let w: String = chars[start..i].iter().map(|&c| if c == '’' { '\'' } else { c }).collect();
-            out.push(Tok::Word(w));
+            let bytes = |a: usize, b: usize| chars[a..b].iter().map(|c| c.len_utf8()).sum::<usize>();
+            let from = at.1 + bytes(at.0, start);
+            at = (i, from + bytes(start, i));
+            let w = &text[from..at.1];
+            out.push(Tok::Word(if w.contains('’') { w.replace('’', "'") } else { w.to_string() }));
         } else if c.is_ascii_digit() {
             let start = i;
             i += 1;
@@ -299,10 +401,7 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
             // danda, double danda, Sinhala kunddaliya: the full stop of the Brahmic scripts
             out.push(Tok::Punct('.'));
             i += 1;
-        } else if indic && c == '₹' {
-            out.push(Tok::Sym(c));
-            i += 1;
-        } else if matches!(c, '%' | '$' | '€' | '£' | '₪' | '&' | '+' | '@' | '°' | '=' | '¥' | '₽') {
+        } else if matches!(c, '%' | '$' | '€' | '£' | '₪' | '&' | '+' | '@' | '°' | '=' | '¥' | '₽' | '₹' | '₱' | '₴' | '₸' | '₮' | '৳') {
             out.push(Tok::Sym(c));
             i += 1;
         } else {
@@ -351,7 +450,7 @@ fn spaced_groups(chars: &[char], start: usize, i: usize) -> bool {
 pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
     use crate::Lang::*;
     if let Some(e) = lang.rule_file() {
-        return e.rules().minus;
+        return e.rules().minus.or_else(|| crate::sign_words::word(lang, "minus"));
     }
     Some(match lang.base() {
         En => "minus",
@@ -359,7 +458,7 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Nl => "min",
         Ms => "negatif",
         Fr => "moins",
-        Es | EsLa | Pt | It => match lang.base() {
+        Es | EsLa | EsIn(_) | Pt | It => match lang.base() {
             It => "meno",
             _ => "menos",
         },
@@ -397,8 +496,12 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Sw => "hasi",
         // the loan is what a reader meets in these languages; dropping the sign would change the number
         Ha | Zu | Xh | Rw | Sn | Om => "minus",
+        // Unicode CLDR, common/annotations/am.xml (a name of the sign -)
+        Am => "ማይነስ",
+        // F. Gaim, I. Tesfamariam, "Tigrinya Number Verbalization" (arXiv 2601.03403), 2.1: ኣሉታ before the cardinal
+        Ti => "ኣሉታ",
         _ if lang.ar_dialect().is_some() => crate::ar::minus_word(lang.ar_dialect().unwrap_or(crate::ar::Dialect::Msa)),
-        _ => return None,
+        _ => return crate::sign_words::word(lang, "minus"),
     })
 }
 
@@ -409,10 +512,12 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
     if !text.contains(['-', '\u{2212}']) {
         return text.into();
     }
+    // (some languages keep their own digits up to their number reader: hi -५)
+    let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::norm::decimal(c).is_some();
     let chars: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len() + 8);
     for (i, &c) in chars.iter().enumerate() {
-        if matches!(c, '-' | '\u{2212}') && chars.get(i + 1).is_some_and(|d| d.is_ascii_digit()) {
+        if matches!(c, '-' | '\u{2212}') && chars.get(i + 1).is_some_and(|&d| digit(d)) {
             let prev = i.checked_sub(1).map(|k| chars[k]);
             let before_number = {
                 // "10 -5": a number before the space makes it a range or a difference
@@ -420,7 +525,7 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
                 while k > 0 && chars[k - 1] == ' ' {
                     k -= 1;
                 }
-                k > 0 && k < i && chars[k - 1].is_ascii_digit()
+                k > 0 && k < i && digit(chars[k - 1])
             };
             if prev.is_none_or(|p| p.is_whitespace() || matches!(p, '(' | '[' | '"' | '«' | '“' | '„' | '=' | ':')) && !before_number {
                 out.push(' ');
@@ -434,36 +539,79 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
     out.into()
 }
 
-/// Words for 1/2, 1/3, 1/4, 3/4 (`½ ⅓ ¼ ¾`): only languages whose fraction words are certain; elsewhere the text is
-/// left as it is.
-fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
+/// Words for 1/2, 1/3, 2/3, 1/4, 3/4 (`½ ⅓ ¼ ¾`): only languages whose fraction words are certain; elsewhere the text is
+/// left as it is. Two thirds: en.wiktionary.org, two-thirds (de fr pl cs); uk.wikipedia.org, Дріб; the others after the row of the thirds.
+pub(crate) fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
     use crate::Lang::*;
     let k = (n, d);
     Some(match (lang.base(), k) {
-        (En, (1, 2)) => "one half", (En, (1, 3)) => "one third", (En, (1, 4)) => "one quarter", (En, (3, 4)) => "three quarters",
-        (De, (1, 2)) => "ein halb", (De, (1, 3)) => "ein Drittel", (De, (1, 4)) => "ein Viertel", (De, (3, 4)) => "drei Viertel",
-        (Fr, (1, 2)) => "un demi", (Fr, (1, 3)) => "un tiers", (Fr, (1, 4)) => "un quart", (Fr, (3, 4)) => "trois quarts",
-        (Es | EsLa, (1, 2)) => "un medio", (Es | EsLa, (1, 3)) => "un tercio", (Es | EsLa, (1, 4)) => "un cuarto", (Es | EsLa, (3, 4)) => "tres cuartos",
-        (It, (1, 2)) => "un mezzo", (It, (1, 3)) => "un terzo", (It, (1, 4)) => "un quarto", (It, (3, 4)) => "tre quarti",
-        (Pt, (1, 2)) => "um meio", (Pt, (1, 3)) => "um terço", (Pt, (1, 4)) => "um quarto", (Pt, (3, 4)) => "três quartos",
-        (Nl, (1, 2)) => "een half", (Nl, (1, 3)) => "een derde", (Nl, (1, 4)) => "een kwart", (Nl, (3, 4)) => "drie kwart",
-        (Pl, (1, 2)) => "jedna druga", (Pl, (1, 3)) => "jedna trzecia", (Pl, (1, 4)) => "jedna czwarta", (Pl, (3, 4)) => "trzy czwarte",
-        (Cs, (1, 2)) => "jedna polovina", (Cs, (1, 3)) => "jedna třetina", (Cs, (1, 4)) => "jedna čtvrtina", (Cs, (3, 4)) => "tři čtvrtiny",
-        (Ru, (1, 2)) => "одна вторая", (Ru, (1, 3)) => "одна третья", (Ru, (1, 4)) => "одна четвёртая", (Ru, (3, 4)) => "три четвёртых",
-        (Uk, (1, 2)) => "одна друга", (Uk, (1, 3)) => "одна третя", (Uk, (1, 4)) => "одна четверта", (Uk, (3, 4)) => "три четвертих",
+        (En, (1, 2)) => "one half", (En, (1, 3)) => "one third", (En, (1, 4)) => "one quarter", (En, (3, 4)) => "three quarters", (En, (2, 3)) => "two thirds",
+        (De, (1, 2)) => "ein halb", (De, (1, 3)) => "ein Drittel", (De, (1, 4)) => "ein Viertel", (De, (3, 4)) => "drei Viertel", (De, (2, 3)) => "zwei Drittel",
+        (Fr, (1, 2)) => "un demi", (Fr, (1, 3)) => "un tiers", (Fr, (1, 4)) => "un quart", (Fr, (3, 4)) => "trois quarts", (Fr, (2, 3)) => "deux tiers",
+        (Es | EsLa | EsIn(_), (1, 2)) => "un medio", (Es | EsLa | EsIn(_), (1, 3)) => "un tercio", (Es | EsLa | EsIn(_), (1, 4)) => "un cuarto", (Es | EsLa | EsIn(_), (3, 4)) => "tres cuartos", (Es | EsLa | EsIn(_), (2, 3)) => "dos tercios",
+        (It, (1, 2)) => "un mezzo", (It, (1, 3)) => "un terzo", (It, (1, 4)) => "un quarto", (It, (3, 4)) => "tre quarti", (It, (2, 3)) => "due terzi",
+        (Pt, (1, 2)) => "um meio", (Pt, (1, 3)) => "um terço", (Pt, (1, 4)) => "um quarto", (Pt, (3, 4)) => "três quartos", (Pt, (2, 3)) => "dois terços",
+        (Nl, (1, 2)) => "een half", (Nl, (1, 3)) => "een derde", (Nl, (1, 4)) => "een kwart", (Nl, (3, 4)) => "driekwart", (Nl, (2, 3)) => "twee derde",
+        (Pl, (1, 2)) => "jedna druga", (Pl, (1, 3)) => "jedna trzecia", (Pl, (1, 4)) => "jedna czwarta", (Pl, (3, 4)) => "trzy czwarte", (Pl, (2, 3)) => "dwie trzecie",
+        (Cs, (1, 2)) => "jedna polovina", (Cs, (1, 3)) => "jedna třetina", (Cs, (1, 4)) => "jedna čtvrtina", (Cs, (3, 4)) => "tři čtvrtiny", (Cs, (2, 3)) => "dvě třetiny",
+        (Ru, (1, 2)) => "одна вторая", (Ru, (1, 3)) => "одна третья", (Ru, (1, 4)) => "одна четвёртая", (Ru, (3, 4)) => "три четвёртых", (Ru, (2, 3)) => "две трети",
+        (Uk, (1, 2)) => "одна друга", (Uk, (1, 3)) => "одна третя", (Uk, (1, 4)) => "одна четверта", (Uk, (3, 4)) => "три четвертих", (Uk, (2, 3)) => "дві третини",
         _ => return None,
     })
 }
 
+/// The words of a fraction, with a space only beside a letter, a figure or a hyphen: `равна одна вторая.`, `(ein Drittel)`.
+fn apart(out: &mut String, w: &str, next: Option<char>) {
+    let joins = |c: char| c.is_alphanumeric() || matches!(c, '-' | '–');
+    if out.ends_with(joins) {
+        out.push(' ');
+    }
+    out.push_str(w);
+    if next.is_some_and(joins) {
+        out.push(' ');
+    }
+}
+
+/// Is `2/3` at `i` two thirds? At the end of a clause, but not after a street, a house or a page (`Calle Mayor 2/3`, `дом 2/3`), or before what
+/// it is a share of (`degli studenti`, `uczniów`); `2/3 giorni` is two or three days.
+fn is_share(lang: crate::Lang, c: &[char], i: usize) -> bool {
+    use crate::Lang::*;
+    let w: String = c[i + 3..].iter().skip_while(|c| c.is_whitespace()).take_while(|c| c.is_alphabetic()).collect();
+    let any = |starts: &[&str], ends: &[&str]| starts.contains(&w.as_str()) || ends.iter().any(|e| w.ends_with(e));
+    let numbered = || {
+        let l = (0..i).rev().find(|&k| !c[k].is_whitespace()).map_or(0, |k| k + 1);
+        let a = (0..l).rev().take_while(|&k| c[k].is_alphabetic()).last().unwrap_or(l);
+        let word = c[a..l].iter().collect::<String>().to_lowercase();
+        let first = !c[..a].iter().rev().find(|c| !c.is_whitespace()).is_some_and(|c| !matches!(c, '.' | '!' | '?'));
+        // ул. Ленина, 2/3; ul. 2/3
+        l > 0 && matches!(c[l - 1], ',' | '.' | '№') || a < l && c[a].is_uppercase() && !first
+            || ["straße", "strasse", "gasse", "weg", "platz", "allee", "straat", "laan", "plein"].iter().any(|s| word.ends_with(s))
+            || ["дом", "кв", "квартира", "будинок", "стр", "страница", "сторінка", "casa", "huis", "nummer", "numéro", "número", "numero", "page", "página", "pagina", "strona", "strana", "straat", "dom", "dům"].contains(&word.as_str())
+    };
+    if w.is_empty() {
+        return !numbered();
+    }
+    match lang.base() {
+        En => true,
+        De => any(&["der", "des", "davon", "von", "vom", "aller", "seiner", "ihrer", "Mehrheit", "und"], &[]),
+        Nl => any(&["van", "meerderheid", "en", "deel"], &[]),
+        Pl => any(&["i"], &["ów"]),
+        Cs => any(&["a"], &["ů"]),
+        Ru => any(&["и"], &["ов", "ев", "ей"]),
+        Uk => any(&["і", "та"], &["ів", "їв"]),
+        _ => any(&["et", "e", "y", "i", "d"], &[]) || ["de", "del", "des", "du", "di", "dei", "degli", "della", "delle", "dello", "dell", "do", "da", "dos", "das"].contains(&w.as_str()),
+    }
+}
+
 /// The word read for "§" before a number.
-fn section_word(lang: crate::Lang) -> Option<&'static str> {
+pub(crate) fn section_word(lang: crate::Lang) -> Option<&'static str> {
     use crate::Lang::*;
     Some(match lang.base() {
         De => "Paragraf",
         Pl | Cs | Sk | Ru => if lang.base() == Ru { "параграф" } else { "paragraf" },
         En => "section",
         Fr => "paragraphe",
-        Es | EsLa => "párrafo",
+        Es | EsLa | EsIn(_) => "párrafo",
         It => "paragrafo",
         Pt => "parágrafo",
         Nl => "paragraaf",
@@ -477,7 +625,7 @@ fn numero_word(lang: crate::Lang) -> Option<&'static str> {
     Some(match lang.base() {
         Fr => "numéro",
         It => "numero",
-        Es | EsLa | Pt => "número",
+        Es | EsLa | EsIn(_) | Pt => "número",
         _ => return None,
     })
 }
@@ -486,7 +634,7 @@ fn numero_word(lang: crate::Lang) -> Option<&'static str> {
 /// `§ 5`, `n° 5` (fr/it/es/pt), en `No. 5` and `St. John` (saint). Each only where the language has the word, and only
 /// in the shapes below; everything else is returned unchanged.
 pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
-    if !text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º', '.']) {
+    if !text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º']) && !(lang.base() == crate::Lang::En && (text.contains("o. ") || text.contains("St. "))) {
         return text.into();
     }
     let chars: Vec<char> = text.chars().collect();
@@ -511,10 +659,19 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
             _ => None,
         };
         if let Some((n, d)) = uni {
+            // nl a whole number written against the sign: 29¾ = negenentwintig en driekwart
+            if lang.base() == crate::Lang::Nl && prev.is_some_and(|p| p.is_ascii_digit()) {
+                if let Some(w) = fraction_words(lang, n, d) {
+                    out.push_str(" en ");
+                    out.push_str(w);
+                    out.push(' ');
+                    changed = true;
+                    i += 1;
+                    continue;
+                }
+            }
             if let Some(w) = fraction_words(lang, n, d).filter(|_| prev_free && !mixed) {
-                out.push(' ');
-                out.push_str(w);
-                out.push(' ');
+                apart(&mut out, w, at(i + 1));
                 changed = true;
                 i += 1;
                 continue;
@@ -525,15 +682,13 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
             i += 1;
             continue;
         }
-        // 1/2 1/3 1/4 3/4
-        if matches!(c, '1' | '3') && at(i + 1) == Some('/') && digit_at(i + 2) && prev_free && !mixed && !digit_at(i + 3)
+        // 1/2 1/3 1/4 3/4 2/3
+        if matches!(c, '1'..='3') && at(i + 1) == Some('/') && digit_at(i + 2) && prev_free && !mixed && !digit_at(i + 3)
             && at(i + 3).is_none_or(|x| !word_char(x) && x != '/' && !(matches!(x, '.' | ',') && digit_at(i + 4)))
         {
             let (n, d) = (c as u8 - b'0', chars[i + 2] as u8 - b'0');
-            if let Some(w) = fraction_words(lang, n, d) {
-                out.push(' ');
-                out.push_str(w);
-                out.push(' ');
+            if let Some(w) = fraction_words(lang, n, d).filter(|_| n != 2 || is_share(lang, &chars, i)) {
+                apart(&mut out, w, at(i + 3));
                 changed = true;
                 i += 3;
                 continue;

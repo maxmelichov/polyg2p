@@ -1,9 +1,9 @@
 // Emilian: Bolognese, in the spelling of Lepri & Vitali (Ortografia Lessicale Moderna).
-// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_egl.
+// Letter values checked with it.wikipedia.org "Lingua emiliana" (table of the spellings) and against the dev part of wikt_egl.
 // The accents write quality and length: à é í ó ú å ä short, â è ê î ò ô û long. z θ, ż ð, ṡ z, c' t͡ʃ and g' d͡ʒ; n in the coda is ŋ,
 // a doubled consonant is a short vowel + single consonant (vén vˈeŋ, pänn pˈæn). Stress is on the accent, else penult or last.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Emiliano-Romagnolo" (D. Vitali,
-// Bolognese), to 2000; thousands above by the pattern of dåu mélla; migliån as in the Emilian Wikipedia.
+// Bolognese), to 2000; 300 to 900 by the pattern of duṡänt, thousands above by that of dåu mélla; migliån as in the Emilian Wikipedia.
 name = Emilian
 alias = egl-it bolognese
 script = Latn
@@ -11,14 +11,24 @@ gold = wikt_egl
 decimal = vîrgola
 minus = manc
 
+[text]
+// c' and g' at the end of a word are the affricates (spèc', dågg'; it.wikipedia.org "Lingua emiliana", table of the spellings); the apostrophe would be cut off as a
+// quote mark there, so a letter stands for them
+[cC]['’ʼ`] > č / {letter}_~{letter}
+[gG]['’ʼ`] > ǧ / {letter}_~{letter}
+
 [classes]
 V = a e i o u à è é ì í ò ó ù ú â ê î ô û ä å
-C = b c d f g h j k l m n p q r s t v x z ż ṡ ṅ ' ’
+C = b c č d f g ǧ h j k l m n p q r s t v x z ż ṡ ṅ ' ’
 F = e i é è ê î ì í
 A = a o u à ò ó ù ú â ô û ä å
 K = p b t d k ɡ f v s z θ ð ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l r j w
 
 [map]
+č > t͡ʃ
+cč > t͡ʃ
+ǧ > d͡ʒ
+gǧ > d͡ʒ
 a > a
 à > ˈa
 â > ˈaː
@@ -124,6 +134,9 @@ penult / _{K}*[aeiou]#
 last
 
 [words]
+// D. Vitali in Chan's list: dṡ before a consonant is d͡ʒ
+dṡdòt d͡ʒdˈɔːt
+dṡnôv d͡ʒnˈoːv
 e e
 i i
 la la
@@ -219,3 +232,12 @@ $ = dòlar
 [clitics]
 al la i äl l' un una d' dal dla di däl a in con par int es s' ch' che me te mî se ed e' ai
 
+[units]
+// words: no source found for this language, borrowed: the Italian words
+km = chilometro, chilometri
+m = metro, metri
+cm = centimetro, centimetri
+mm = millimetro, millimetri
+kg = chilo, chili
+g = grammo, grammi
+l = litro, litri

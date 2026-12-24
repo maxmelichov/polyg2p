@@ -1,0 +1,137 @@
+// Masalit (Darfur in Sudan, eastern Chad) in the Latin orthography.
+// Sources: "Katab geya kana masarak", the spelling guide of the Masalit literacy project, in Masalit (2013/2014, kanamasaraka.wordpress.com): the alphabet, the circumflex, long
+// vowels, g d at the end, kh; French Wikipedia "Masalit (langue)" (the vowels i ɪ u ʊ e ɛ o ɔ a ə and the consonants); a note of 2012 with the numerals, "written in orthography", in Chan's "Numeral Systems of the
+// World's Languages" (Numeralbank copy): the circumflex on the first vowel stands for the whole word.
+// Five heavy and five light vowels: with ^ i e a o u are the heavy i e ə o u, without it ɪ ɛ a ɔ ʊ, and one circumflex makes all the later vowels of the word heavy
+// (gîlaŋgi); a part after a hyphen has its own. Doubled letters are long. c is t͡ʃ, ch (loans) ʃ, j d͡ʒ, n̰ (also written nn̰, ñ) ɲ. A last g d is k t, also before t.
+// The sources do not agree on the heavy a (ə or ʌ) and on j (d͡ʒ, in the French page ʒ).
+// The spelling hides tone (high, low, falling, rising). No source for the stress.
+// Numbers from that note: 200 is "hundred two", 1000 aduma; no word for 0. What is not in the list (hundreds with units, thousands) is joined with dole as 21 is.
+// 0 is read in Arabic; this is our choice, no source for the language says so.
+name = Masalit
+alias = masarak kana-masaraka masalit-latn mls-sd mls-td
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = ar
+
+[classes]
+L = a e i o u
+H = A E I O U
+K = b c d f g h j k l m n ñ ŋ p q r s t v w x y z
+
+[pre]
+n̰ > ñ
+ñ̰ > ñ
+ṉ > ñ
+nñ > ñ
+[’ʼ‘`ʔꞌ'] > 0
+â > A
+ê > E
+î > I
+ô > O
+û > U
+{L} >> {H} / {H}{K}*_
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > ɪ
+ii > ɪː
+o > ɔ
+oo > ɔː
+u > ʊ
+uu > ʊː
+A > ə
+AA > əː
+E > e
+EE > eː
+I > i
+II > iː
+O > o
+OO > oː
+U > u
+UU > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+d > t / _# | _- | _t
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+g > k / _# | _-
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kh > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+nj > nd͡ʒ
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+q > k
+r > r
+rr > rː
+s > s
+sh > ʃ
+ss > sː
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+z > z
+zz > zː
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: tîyom
+2: mbara
+3: kaŋ
+4: as
+5: tur
+6: iti
+7: mâri
+8: aya
+9: adey
+10: ûtuk
+11: ûtuk dole tu
+12: ûtuk-mbar-naŋan̰
+13: ûtuk-kaŋ-naŋan̰
+14: ûtuk-as-naŋan̰
+15: ûtuk-tur-naŋan̰
+16: ûtuk-iti-naŋan̰
+17: ûtuk-mâri-naŋan̰
+18: ûtuk-aya-naŋan̰
+19: ûtuk-adey-naŋan̰
+20: ûtuk-ûtukata <<[ dole >%unit>]
+100: ûtuk-ûtukata ûtuk[ dole >%unit>]
+200: ûtuk-ûtukata ûtuk <<[ dole >%unit>]
+1000: aduma[ dole >%unit>]
+2000: aduman̰ <<[ dole >%unit>]
+%unit
+1: tu
+2: =%card=

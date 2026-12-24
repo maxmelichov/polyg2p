@@ -1,8 +1,9 @@
 // Sicilian, a general western-central koine, in the spelling of the dictionaries and of Cademia Siciliana (ḍḍ or dd).
-// Letter values written from general knowledge, no description opened; checked against the dev part of scn_latn_broad and
-// scn_latn_narrow.
+// Letter values checked against the dev part of scn_latn_broad and scn_latn_narrow and against "Documento per l'Ortografia del Siciliano",
+// Cademia Siciliana 2024 (in Italian): b, soft g and z are always long, also where written single (avverbiu, adagiu); s is voiceless between
+// vowels. At the start of a word they are long too after a vowel; written short here, as the word lists do.
 // Five stressed vowels a ɛ i ɔ u; unstressed i u are phonetically ɪ ʊ. ḍḍ/dd is ɖː, tr ʈɽ, str ʂɽ, initial r and rr ʐ,
-// c before e i is ʃ between vowels and at the start, g before a o u is weak (ɣ) between vowels. The accent marks stress off the penult.
+// c before e i is ʃ between vowels and at the start, g before a o u r is weak between vowels, ɣ or nothing; written as nothing. The accent marks stress off the penult.
 // Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
 // of the World's Languages" (Numeralbank copy), "Sicilian"; miliuna, miliardi as in the FLORES-200 sentences.
 name = Sicilian
@@ -29,6 +30,7 @@ a > a
 à > ˈa
 â > aː
 b > b
+b > bː / {V}_{V}
 bb > bː
 c > k
 cc > kː
@@ -56,10 +58,14 @@ e > ɛ
 f > f
 ff > fː
 g > ɡ
-g > ɣ / {V}_[aouàòùr]
+g > ɣ / {V}_ra(f|t|zz|d) | {V}_ric                               // learned: ortugrafìa, emigrati
+g > 0 / {V}_[aouàòùr]                                       // agustu aˈustu, rìgula, sbriga: weak ɣ or dropped (en.wikipedia "Sicilian language"), dropped in most dev words
 gg > ɡː
+g > d͡ʒ / [ae]u_{F}                                             // Maugeri: short after a diphthong in the word lists
+g > d͡ʒː / {V}_{F}
 g > d͡ʒ / _{F}
 gg > d͡ʒː / _{F}
+gi > d͡ʒː / {V}_{A}
 gi > d͡ʒ / _{A}
 ggi > d͡ʒː / _{A}
 gh > ɡ
@@ -69,8 +75,8 @@ gn > ɲ / #_
 gu > ɡw / _{V}
 h > 0
 i > i
-i > j / {C}_{A} | {V}_ | #_{A}
 i > i / [tdgbcpf]r_{A} | #l_ot
+i > j / {C}_{A} | {V}_ | #_{A}
 ì > ˈi
 î > iː
 j > j
@@ -114,11 +120,15 @@ vv > vː
 w > w
 y > i
 z > t͡s
+z > t͡sː / {V}_{V}
 zz > t͡sː
 zi > t͡sj / _{A}
 zzi > t͡sːj / _{A}
 ' > 0
 ’ > 0
+// letters that occur only in names and loanwords
+q > k
+x > ks
 
 [post]
 n > ŋ / _[kɡ]
@@ -240,3 +250,13 @@ $ = dòllari
 sig = signuri
 dr = dutturi
 ecc = eccètira
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = chilòmitru, chilòmitri
+m = metru, metri
+cm = cintìmitru, cintìmitri
+mm = millìmitru, millìmitri
+kg = chilugrammu, chilugrammi
+g = grammu, grammi
+l = litru, litri

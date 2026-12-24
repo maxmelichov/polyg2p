@@ -2,7 +2,8 @@
 
 Rules in `data/rules/iba.rules`, Sarawak spelling. `ch` is t͡ʃ, `e` ə; i and u before a last `ng`, `k` are iə, uə. Stress on the penult.
 
-Sources: Wikipedia "Iban language"; Omniglot, numbers in Iban.
+Sources: Wikipedia "Iban language"; E. Chan, "Numeral Systems of the World's Languages", "Iban" (to 2000). 0 is the Malay word;
+no Iban source for a million was found, so the digits are read from 1,000,000 on.
 
 ## Scores
 

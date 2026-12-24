@@ -3,18 +3,24 @@
 // The spelling does not show: ё ю at the start and after a consonant are the front vowels ø y (юч yt͡ʃ, ёгюз øɡyz), я after one
 // is æ, elsewhere jo ju ja (loans with an initial ю are read y too); у beside another
 // vowel is the consonant w (тау tɑw, суу suw), which some books write ў or у́; the Karachay final б is p (болуб bolup).
-// Balkar ж is read ʒ, Karachay дж d͡ʒ. Stress: last syllable.
+// Balkar ж is read ʒ, Karachay дж d͡ʒ. Stress: last syllable, but not on the predicative affixes -ма -са -ды -быз -сыз -дыла: Kh. M. Sylpagarov,
+// Osobennosti stroja karachaevo-balkarskogo jazyka (1999, altaica.ru, read 2026-12-23), p. 8; pp. 12-17: the same endings in the tenses in -а
+// -й -гъан -лыкъ -ар -маз. Many look like other endings (къара́ды "is black", карады́ "looked"): [stress] has those that do not.
 name = Karachay-Balkar
 alias = karachay balkar krc-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 minus = минус
+gold = concept_krc
 
 [classes]
 L = а е ё и о у ы э ю я ә
 F = е и э ё ю
 CC = б в г д ж з й к л м н п р с т ф х ц ч ш щ
 V = ɑ æ e i o ø u y ɯ
+K = b β d d͡ʒ f ɡ ʁ h j k χ x l m n ŋ p q r s ʃ t t͡s t͡ʃ v w z ʒ
+// predicative endings of one syllable
+PE = mɑ me sɑ se dɯ di du dy bɯz biz buz byz sɯz siz suz syz
 
 [text]
 // 3-чю, 21-чи: the short spelling of the ordinal ending
@@ -85,6 +91,14 @@ b > p / _#
 
 [stress]
 mono = yes
+// after the tenses: къара́йма, билме́йсе, баргъа́нды, барлы́къбыз, барма́зса; -быз after a consonant is never "our" (къарна́шбыз)
+-2 / {V}{K}+_j{PE}# | {V}{K}*(ʁ|ɡ|χ|ŋ)_n{PE}# | ({K}l|{K}n|r)_[qk]{PE}#
+-2 [ɑe] / m_z{PE}#
+-2 / #t_l{PE}#
+-2 / {V}{K}+_{K}b(ɯ|i|u|y)z#
+-3 / {V}{K}+_jd(ɯ|i|u|y)l(ɑ|e)# | {V}{K}*(ʁ|ɡ|χ|ŋ)_nd(ɯ|i|u|y)l(ɑ|e)# | ({K}l|{K}n|r)_[qk]d(ɯ|i|u|y)l(ɑ|e)#
+-3 [ɑe] / m_zd(ɯ|i|u|y)l(ɑ|e)#
+-3 / #t_ld(ɯ|i|u|y)l(ɑ|e)#
 final
 
 [words]
@@ -107,6 +121,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

@@ -1,0 +1,217 @@
+// Doteli (Dotyali), the language of the far west of Nepal, Devanagari.
+// Sources: en.wikipedia.org Doteli (read 2026-12-22): the sound of every consonant letter, the vowels, romanized phrases
+// (तम tam, तमरो tamaro, घर ghar). The inherent vowel ʌ is dropped at the end of a word after one consonant and kept inside
+// it (तमरो), as those phrases have it; other places follow Nepali spelling, which writes a virama on the verb forms
+// that end in a consonant. च छ ज झ are t͡s t͡sʰ d͡z d͡zʱ. The source has no letter values for ऐ औ (read as ʌi ʌu) and for ण
+// ञ श ष, letters of loans (read as n n s s). No source found for the
+// number words: those of Nepali, the language of the schools, are read (Unicode CLDR). No stress stated.
+name = Doteli
+alias = dotyali dotiyali dty-np
+script = Deva
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n n p pʰ b bʱ m j r r l l w s s s ɦ k kʰ ɡ d͡z ɖ ɖʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ʌ a i u e ʌi̯ o ʌu̯ ɔː ɛː æː ɔ ɛ i̯ u̯
+N = ʌ̃ ã ĩ ũ ẽ ʌĩ̯ õ ʌũ̯ ɔ̃ː ɛ̃ː æ̃ː ɔ̃ ɛ̃ ĩ̯ ũ̯
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s ɦ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ h ɳ ɭ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡s t͡sʰ d͡z d͡zʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡sʰ d͡zʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡s d͡z ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ʌ
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ए > e
+ऐ > ʌi̯
+ओ > o
+औ > ʌu̯
+ऋ > ri
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+इ > i / {C}_[ँं]
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u / {C}_[ँं]
+उ > u̯ / {C}_ | [अआाोे]_
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+े > e
+ै > ʌi̯
+ो > o
+ौ > ʌu̯
+ृ > ri
+ॄ > ri
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sʌ / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjʌ / _~{S}
+{C} > {P}
+{C} > {P}ʌ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡st͡sʰ > tt͡sʰ
+t͡st͡s > tt͡s
+d͡zd͡z > dd͡z
+d͡zd͡zʱ > dd͡zʱ
+// no long vowels: ऽ changes nothing
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it)
+ʌ > 0 / {V}{K}_#
+ʌ > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|rm|lm|rn)_#
+
+[stress]
+none
+
+[num]
+0: शुन्य
+1: एक
+2: दुइ
+3: तिन
+4: चार
+5: पाँच
+6: छ
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: एघार
+12: बाह्र
+13: तेह्र
+14: चौध
+15: पन्ध्र
+16: सोह्र
+17: सत्र
+18: अठार
+19: उन्नाइस
+20: बिस
+21: एक्काइस
+22: बाइस
+23: तेइस
+24: चौबिस
+25: पच्चिस
+26: छब्बिस
+27: सत्ताइस
+28: अट्ठाइस
+29: उनन्तिस
+30: तिस
+31: एकतिस
+32: बत्तिस
+33: तेत्तिस
+34: चौँतिस
+35: पैँतिस
+36: छत्तिस
+37: सैँतिस
+38: अठतिस
+39: उनन्चालिस
+40: चालिस
+41: एकचालिस
+42: बयालिस
+43: त्रिचालिस
+44: चवालिस
+45: पैँतालिस
+46: छयालिस
+47: सतचालिस
+48: अठचालिस
+49: उनन्चास
+50: पचास
+51: एकाउन्न
+52: बाउन्न
+53: त्रिपन्न
+54: चवन्न
+55: पचपन्न
+56: छपन्न
+57: सन्ताउन्न
+58: अन्ठाउन्न
+59: उनन्साठी
+60: साठी
+61: एकसट्ठी
+62: बयसट्ठी
+63: त्रिसट्ठी
+64: चौसट्ठी
+65: पैँसट्ठी
+66: छयसट्ठी
+67: सतसट्ठी
+68: अठसट्ठी
+69: उनन्सत्तरी
+70: सत्तरी
+71: एकहत्तर
+72: बहत्तर
+73: त्रिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छयहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: उनासी
+80: असी
+81: एकासी
+82: बयासी
+83: त्रियासी
+84: चौरासी
+85: पचासी
+86: छयासी
+87: सतासी
+88: अठासी
+89: उनान्नब्बे
+90: नब्बे
+91: एकानब्बे
+92: बयानब्बे
+93: त्रियानब्बे
+94: चौरानब्बे
+95: पन्चानब्बे
+96: छयानब्बे
+97: सन्तानब्बे
+98: अन्ठानब्बे
+99: उनान्सय
+100: << सय[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड[ >>]
+
+[symbols]
+% = प्रतिशत

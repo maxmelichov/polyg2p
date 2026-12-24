@@ -1,0 +1,89 @@
+// Ömie (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Source: XPF Corpus, "Aomie" (letters and sounds, after J. Austing and R. Upia 1975, T. Dutton 1969 and the phonology sheet of 2004).
+// ë is æ, ö ɔ, j d͡ʒ, the saltillo a glottal stop, which is also said, but not written, before a vowel at the start of a word. The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Ömie
+alias = omie ömie aomie
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ë ö
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ë > æ
+e > e
+i > i
+o > o
+ö > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+ꞌ > ʔ
+ʼ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+l > l
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+0 > ʔ / #_[aeiouæɔ]
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -231,7 +231,7 @@ impl Chinese {
         format!("{}{}", self.base[s.base as usize], s.tone)
     }
 
-    fn simplify(&self, c: char) -> char {
+    pub(crate) fn simplify(&self, c: char) -> char {
         self.trad.get(&c).map_or(c, |t| t.0)
     }
 
@@ -307,6 +307,23 @@ impl Chinese {
             return s.iter().map(|&s| Some(s)).collect();
         }
         w.iter().map(|c| self.default.get(c).copied()).collect()
+    }
+
+    /// Words of a run of Han characters, each character in its simplified form with its pinyin (empty: none). No character is left out,
+    /// for languages that take only the words and the choice between readings from Mandarin (`romanised.rs`).
+    pub(crate) fn cut(&self, run: &[char]) -> Vec<Vec<(char, String)>> {
+        let simp: Vec<char> = run.iter().map(|&c| self.simplify(c)).collect();
+        let word = |(a, b): (usize, usize)| {
+            let syl = self.lookup(&simp[a..b]).into_iter().enumerate().map(|(k, s)| {
+                let own = self.trad.get(&run[a + k]).filter(|(t, own)| *t != run[a + k] && !own.is_empty());
+                match (s, own) {
+                    (Some(s), Some((_, own))) if s.tone != 5 && !own.contains(&s) => Some(own[0]),
+                    _ => s,
+                }
+            });
+            simp[a..b].iter().copied().zip(syl.map(|s| s.map_or(String::new(), |s| self.spell(s)))).collect()
+        };
+        self.segment(&simp).into_iter().map(word).collect()
     }
 
     /// Words and readings (before sandhi) of a run of Han characters.

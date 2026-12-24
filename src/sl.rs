@@ -11,7 +11,8 @@
 //!   lexical. With the optional data pack, `sl.lex` (word -> finished IPA), `sl.sfx` (ending -> stressed
 //!   vowel counted from the end) and `sl.vq` (context -> vowel symbol) supply them; the lexicon wins,
 //!   `sfx` and `vq` guess for words outside it; an optional character-level stress tagger (`sl_stress.g2p`)
-//!   replaces the ending statistics for the stress of those words. Without the pack the stress is on the penultimate vowel,
+//!   replaces the ending statistics for the stress of those words. Without the pack the stress is on the penultimate vowel
+//!   (before the endings `-ami -imi -ega` and the suffix `-nica`, on the stem: `no_pack_stress`),
 //!   every `e o` is open and nothing is long. The pitch accent is not written.
 
 use std::collections::HashMap;
@@ -230,6 +231,26 @@ const FINAL_L_LOANS: &[&str] = &[
 /// the participles of hoteti and morati, which are far more frequent than the nouns). Suffixes of learned loans (-ial -ual -eal
 /// -ital -ntal -anal -inal -onal -rnal -eral, names in -ail -ael -iel) and polysyllables in -ol (alkohol, simbol) keep `l`;
 /// so does -ul (Istanbul).
+/// `ol` before a consonant in the roots that had a syllabic l (volk, dolg, poln, solza, jabolko) is said ou̯; loans and names
+/// keep the l (polka, alkohol, golf, Stockholm).
+const OL_ROOTS: &[&str] = &[
+    "bolh", "bolnik", "bolniš", "čoln", "dolb", "dolg", "dolž", "golk", "golt", "kolc", "molč", "molk", "molst", "molz", "poldan", "poldne", "polh", "poln", "polt", "polz", "polž",
+    "solz", "tolč", "tolk", "tolst", "volč", "volk", "voln", "žolč", "žoln", "žolt",
+];
+
+fn old_syllabic_l(c: &[char], i: usize) -> bool {
+    if i < 2 || c[i - 1] != 'o' {
+        return false;
+    }
+    // spol, spolni: another root
+    if i > 2 && c[i - 3..i] == ['s', 'p', 'o'] {
+        return false;
+    }
+    let from: String = c[i - 2..].iter().collect();
+    let jabolk: String = c[i.saturating_sub(4)..].iter().collect();
+    !from.starts_with("molka") && OL_ROOTS.iter().any(|r| from.starts_with(r)) || jabolk.starts_with("jabolk") || jabolk.starts_with("jabolč")
+}
+
 fn final_l_glide(c: &[char]) -> bool {
     let n = c.len();
     if n < 2 || !(is_v(c[n - 2]) || syllabic_r(c, n - 2)) || c[n - 2] == 'u' {
@@ -249,6 +270,35 @@ fn final_l_glide(c: &[char]) -> bool {
     true
 }
 
+/// Stress without the data pack: the penultimate syllable, except that the inflectional endings `-ami -imi
+/// -ega` (two syllables, unstressed in the regular paradigms) and the derivational `-nica` (any case) keep
+/// the stress where the base form has it, on the stem (`drugimi` like `drugi`, `pogodbami` like `pogodba`,
+/// `predsednica` like `predsednik`).
+fn no_pack_stress(c: &[char], nuc: &[usize]) -> usize {
+    let nv = nuc.len();
+    let w: String = c.iter().collect();
+    if nv < 3 {
+        return nv - 2;
+    }
+    // (-emu is left out: it is also -u after the many nouns in -em, `sistemu`, `problemu`)
+    // (-sega is the verb stem -seg-: `dosega`, `presega`)
+    let two = ["ami", "imi"].iter().any(|e| w.ends_with(e)) || (w.ends_with("ega") && !w.ends_with("sega"));
+    if two {
+        return nv - 3;
+    }
+    for e in ["a", "e", "i", "o", "ah", "am", "ami", "ama", "o", ""] {
+        let suf = format!("nic{e}");
+        if w.ends_with(&suf) {
+            // the nucleus before the `i` of -nic-
+            let i_pos = c.len() - suf.chars().count() + 1;
+            if let Some(k) = nuc.iter().rposition(|&p| p < i_pos - 1) {
+                return k;
+            }
+        }
+    }
+    nv - 2
+}
+
 fn render(c: &[char], clitic: bool) -> String {
     let n = c.len();
     let nuc: Vec<usize> = (0..n).filter(|&i| is_v(c[i]) || syllabic_r(c, i)).collect();
@@ -259,7 +309,7 @@ fn render(c: &[char], clitic: bool) -> String {
     } else if nv == 1 {
         Some(0)
     } else {
-        let mut g = nv - 2;
+        let mut g = if r.tag.is_none() && r.sfx.is_empty() { no_pack_stress(c, &nuc) } else { nv - 2 };
         let tagged = r.tag.as_ref().and_then(|t| t.predict(c, &nuc)).filter(|&i| i < nv);
         if let Some(i) = tagged {
             g = i;
@@ -316,6 +366,7 @@ fn render(c: &[char], clitic: bool) -> String {
             'j' => ("j", K::Son, 1),
             'k' => ("k", K::Obs, 1),
             'l' if nx.is_none() && final_l_glide(c) => ("u̯", K::Son, 1),
+            'l' if cons_next && old_syllabic_l(c, i) => ("u̯", K::Son, 1),
             'l' => ("l", K::Son, 1),
             'm' => ("m", K::Son, 1),
             'n' => if matches!(nx, Some('k') | Some('g')) { ("ŋ", K::Son, 1) } else { ("n", K::Son, 1) },
@@ -324,7 +375,8 @@ fn render(c: &[char], clitic: bool) -> String {
             's' => ("s", K::Obs, 1),
             'š' => ("ʃ", K::Obs, 1),
             't' => ("t", K::Obs, 1),
-            'v' => if nx.is_none() || cons_next { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
+            // before the ə of a syllabic r it stands before a vowel: vrh ʋˈərx, vrt, čvrst
+            'v' => if nx.is_none() || cons_next && !syllabic_r(c, i + 1) { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
             'z' => ("z", K::Obs, 1),
             'ž' => ("ʒ", K::Obs, 1),
             'q' => ("k", K::Obs, 1),
@@ -473,7 +525,10 @@ mod tests {
 
     #[test]
     fn rules_without_pack() {
-        for (w, e) in [("čaj", "tʃˈaj"), ("hiša", "xˈiʃa"), ("v", "u̯"), ("vlak", "u̯lˈak"), ("trg", "tˈərk")] {
+        for (w, e) in [("čaj", "tʃˈaj"), ("hiša", "xˈiʃa"), ("v", "u̯"), ("vlak", "u̯lˈak"), ("trg", "tˈərk"),
+            // two-syllable endings and -nica keep the stem's stress
+            ("lepimi", "lˈɛpimi"), ("ženami", "ʒˈɛnami"), ("zelenega", "zɛlˈɛnɛɡa"), ("knjižnica", "knjˈiʒnitsa"),
+            ("sistemu", "sistˈɛmu"), ("dosega", "dɔsˈɛɡa")] {
             assert_eq!(p(w).replace('ʧ', "tʃ"), e, "{w}");
         }
     }

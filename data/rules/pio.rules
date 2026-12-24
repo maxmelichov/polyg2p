@@ -1,0 +1,94 @@
+// Piapoco (Tsase, Wenaiwica; Meta, Guaviare and Vichada, Colombia; Venezuela) in the spelling of the vocabulary of 1995 (a b c ch d e i j l m n p q r s t u w y):
+// c qu = [k], j = [h], y = [j], ch = [t͡s] (many say [t͡ʃ]), s = [s] (or [θ]), w = [β] before i and e, else [w].
+// Every word has one or more accents: an acute is the strong accent with high tone (˥), a grave the weak one with low tone (˩). All of them are shown as tones; no stress mark.
+// c qu between i and a may also be [kʲ].
+// The spelling hides: vowels beside m and n are nasal; strong vowels are a little longer.
+// Sources: D. Klumpp, "Vocabulario piapoco-español" (1995; in Spanish: letters, accents) and "Piapoco: the phonological word" (letters and sounds after Sudo); es.wikipedia "Idioma
+// piapoco" (sounds, w before i and e, accent and tone).
+// Numbers 1 to 10: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Piapoco" (A. Reinoso: 5 is one of our hands), in this spelling;
+// all others in Spanish. Zero is Spanish.
+name = Piapoco
+alias = tsase wenaiwica pio-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú à è ì ò ù
+
+[pre]
+[​-‍] > 0
+
+[map]
+a > a
+á > a˥
+à > a˩
+e > e
+é > e˥
+è > e˩
+i > i
+í > i˥
+ì > i˩
+o > o
+ó > o˥
+ò > o˩
+u > u
+ú > u˥
+ù > u˩
+b > b
+c > k
+c > s / _[eiéíèì]
+ch > t͡s
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíèì]
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíèì]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+w > β / _[eiéíèì]
+x > ks
+y > j
+z > s
+' > 0
+- > 0
+
+[post]
+aa > aː
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: abéeri
+2: pucháiba
+3: máisiba
+4: bainúaca
+5: abéema wacápi
+6: abéema wacápi abéeri iputa
+7: abéema wacápi pucháiba iputa
+8: abéema wacápi máisiba iputa
+9: abéema wacápi bainúaca iputa
+10: pucháiwacápi
+11: =%none=

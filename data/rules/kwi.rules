@@ -1,0 +1,163 @@
+// Awa Pit (Awapit, Cuaiquer), Colombia and Ecuador, in the common alphabet of the schools.
+// Sources: T. J. Curnow, "A Grammar of Awa Pit (Cuaiquer)", ANU thesis 1997, chapter 2 (allophones, spelling, stress); Wikipedia "Awa Pit
+// language" (alphabet); Ministerio de Educación del Ecuador, "Gramática pedagógica del awapit" (2009; spelling in use, numbers: 1 to 4 are
+// old words, 5 to 10, 100, 1000 and a million were made for the schools; Chan's list
+// has chish 5, pikkam 7, pashish 10, pit 100, kɨma 1000).
+// Inside a word a single stop is a voiced fricative or tap between voiced vowels (p β, t ɾ, k ɣ) and voiced after a nasal or l; a double
+// one is plain. ih ɨh uh are the voiceless vowels. j is ɬ or h in Curnow's dialect and x or h in most others: x here. Word-initial s is
+// also said ts. Curnow: stress does not distinguish words and speakers vary, so none is written.
+// There is no word for zero in the sources: the Spanish one is read.
+name = Awa Pit
+alias = awapit cuaiquer awa-cuaiquer kwi-co kwi-ec
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = púnto
+minus = ménos
+
+[classes]
+L = a ã i ĩ ɨ ɨ̃ u ũ e ẽ o á é í ó ú
+K = p t k
+B = b d ɡ
+F = β ɾ ɣ
+V = a ã i ĩ ɨ ɨ̃ u ũ e ẽ o w j
+U = a ã i ĩ ɨ ɨ̃ u ũ e ẽ o
+
+[pre]
+// other ways to type ɨ
+ɫ > ɨ
+ʉ > ɨ
+ù > ɨ
+[àâ] > a
+[èêë] > e
+
+[map]
+a > a
+á > a
+ã > ã
+e > e
+é > e
+ẽ > ẽ
+i > i
+í > i
+ĩ > ĩ
+ɨ > ɨ
+ɨ̃ > ɨ̃
+o > o
+ó > o
+u > u
+ú > u
+ũ > ũ
+ih > i̥
+ɨh > ɨ̥
+uh > u̥
+u > w / [ktpsmrlnhjz]_[aáãiíĩɨeé] | ch_[aáãiíĩɨeé] | sh_[aáãiíĩɨeé] | #_[aáãiíĩɨeé]
+b > b
+c > k
+c > s / _[eiéí]
+ç > s
+ch > t͡ʃ
+d > d
+f > ɸ
+g > ɡ
+h > h
+j > x
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ñ > ɲ
+ny > ɲ
+p > p
+qu > k
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > β
+w > w
+x > k s
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[post]
+{K} > {B} / [mnŋl]_{V}
+{K} > {F} / {U}_{V}
+pp > pː
+tt > tː
+kk > kː
+mm > mː
+nn > nː
+ll > lː
+ss > sː
+ʃʃ > ʃː
+
+[stress]
+none
+
+[words]
+// Spanish signs
+céro sˈeɾo
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[num]
+0: céro
+1: maza
+2: pas
+3: kutña
+4: ampara
+5: shish
+6: wak
+7: pikam
+8: itta
+9: tuil
+10: passhish[ >>]
+20: << passhish[ >>]
+100: pik[ >>]
+200: << pik[ >>]
+1000: im[ >>]
+2000: << im[ >>]
+1000000: kɨm[ >>]
+2000000: << kɨm[ >>]
+
+[symbols]
+& = an
+% = pór ciénto
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

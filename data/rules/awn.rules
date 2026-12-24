@@ -1,0 +1,357 @@
+// Awngi (Agaw Awi, Ethiopia) in the Ethiopic script of the schools of the Awi Zone.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Awngi_language: "Orthography": the extra letters ጝ ŋ, ቕ q, ፅ t͡s, ኽ ɢ; "Consonants" and "Vowels": the sounds. The page says that parts of the orthography are not yet
+// decided. The other letters have their common values. z is d͡z in the sound table (said z in many places), ዘ is d͡z here, ጀ ዠ d͡ʒ. The labialised rows are kʷ ɡʷ qʷ ɢʷ, ጟ ŋʷa.
+// The orders are u i a e ɨ o; the page does not name the vowel of the first order: the consonant alone is given there, and a in አ ሀ, as the script has it elsewhere.
+// ɨ is "the default epenthetic vowel": where the sixth order has none is our own rule: at the end of a word, between VC and CV, and between p and l (ɨmpla "one" of the list). The rows ቀ ጠ ጨ ጰ ጸ of Amharic words are read
+// without the glottal closure, which Awngi has not. b between vowels is β there, b here. Tone and long consonants are not in the script.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Awngi.htm (A. Joswig): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there, spelled with these letters here (kk of 10 is lost).
+// What follows a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Awngi
+alias = awi agaw-awi awiya
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = l m r s ʃ b v t t͡ʃ n ɲ k w d͡z d͡ʒ j d ɡ f p ŋ q t͡s ɢ h kʷ qʷ ɢʷ ɡʷ ŋʷ
+V = u i a e o I
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[map]
+ለ > l
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+መ > m
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ረ > r
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > s
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሠ > s
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ሸ > ʃ
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+በ > b
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቨ > v
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ተ > t
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃ
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ነ > n
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲ
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+ከ > k
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ወ > w
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዘ > d͡z
+ዙ > d͡zu
+ዚ > d͡zi
+ዛ > d͡za
+ዜ > d͡ze
+ዝ > d͡zI
+ዞ > d͡zo
+ዠ > d͡ʒ
+ዡ > d͡ʒu
+ዢ > d͡ʒi
+ዣ > d͡ʒa
+ዤ > d͡ʒe
+ዥ > d͡ʒI
+ዦ > d͡ʒo
+የ > j
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > d
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ጀ > d͡ʒ
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡ
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ፈ > f
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > p
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ጘ > ŋ
+ጙ > ŋu
+ጚ > ŋi
+ጛ > ŋa
+ጜ > ŋe
+ጝ > ŋI
+ጞ > ŋo
+ቐ > q
+ቑ > qu
+ቒ > qi
+ቓ > qa
+ቔ > qe
+ቕ > qI
+ቖ > qo
+ፀ > t͡s
+ፁ > t͡su
+ፂ > t͡si
+ፃ > t͡sa
+ፄ > t͡se
+ፅ > t͡sI
+ፆ > t͡so
+ጸ > t͡s
+ጹ > t͡su
+ጺ > t͡si
+ጻ > t͡sa
+ጼ > t͡se
+ጽ > t͡sI
+ጾ > t͡so
+ኸ > ɢ
+ኹ > ɢu
+ኺ > ɢi
+ኻ > ɢa
+ኼ > ɢe
+ኽ > ɢI
+ኾ > ɢo
+ቀ > k
+ቁ > ku
+ቂ > ki
+ቃ > ka
+ቄ > ke
+ቅ > kI
+ቆ > ko
+ጠ > t
+ጡ > tu
+ጢ > ti
+ጣ > ta
+ጤ > te
+ጥ > tI
+ጦ > to
+ጨ > t͡ʃ
+ጩ > t͡ʃu
+ጪ > t͡ʃi
+ጫ > t͡ʃa
+ጬ > t͡ʃe
+ጭ > t͡ʃI
+ጮ > t͡ʃo
+ጰ > p
+ጱ > pu
+ጲ > pi
+ጳ > pa
+ጴ > pe
+ጵ > pI
+ጶ > po
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ሐ > ha
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+ኀ > ha
+ኁ > hu
+ኂ > hi
+ኃ > ha
+ኄ > he
+ኅ > hI
+ኆ > ho
+አ > a
+ኡ > u
+ኢ > i
+ኣ > a
+ኤ > e
+እ > I
+ኦ > o
+ዐ > a
+ዑ > u
+ዒ > i
+ዓ > a
+ዔ > e
+ዕ > I
+ዖ > o
+ቈ > kʷ
+ቊ > kʷi
+ቋ > kʷa
+ቌ > kʷe
+ቍ > kʷI
+ቘ > qʷ
+ቚ > qʷi
+ቛ > qʷa
+ቜ > qʷe
+ቝ > qʷI
+ኰ > kʷ
+ኲ > kʷi
+ኳ > kʷa
+ኴ > kʷe
+ኵ > kʷI
+ዀ > ɢʷ
+ዂ > ɢʷi
+ዃ > ɢʷa
+ዄ > ɢʷe
+ዅ > ɢʷI
+ጐ > ɡʷ
+ጒ > ɡʷi
+ጓ > ɡʷa
+ጔ > ɡʷe
+ጕ > ɡʷI
+ጟ > ŋʷa
+ሏ > lʷa
+ሟ > mʷa
+ሯ > rʷa
+ሷ > sʷa
+ሿ > ʃʷa
+ቧ > bʷa
+ቷ > tʷa
+ቿ > t͡ʃʷa
+ኗ > nʷa
+ዟ > d͡zʷa
+ዷ > dʷa
+ጇ > d͡ʒʷa
+ፏ > fʷa
+
+[post]
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > 0 / p_l{V}
+I > ɨ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ላኹ
+2: ላጛ
+3: ሹኻ
+4: ሴዛ
+5: አጝኳ
+6: ውልታ
+7: ላጜታ
+8: ሶኼታ
+9: ሴስታ
+10: ፅካ[ >%e>]
+20: ላጛርጛ[ >%e>]
+30: ሹኻፅካ[ >%e>]
+40: ሴዚፅካ[ >%e>]
+50: አጝኳፅካ[ >%e>]
+60: ውልቲፅካ[ >%e>]
+70: ላጚቲፅካ[ >%e>]
+80: ሶኺቲፅካ[ >%e>]
+90: ሲስቲፅካ[ >%e>]
+100: ሌኽ[ >%e>]
+200: << ሌኽ[ >%e>]
+1000: ሻይ[ >%e>]
+2000: << ሻይ[ >%e>]
+%e
+1: እምፕላ
+2: =%spellout=

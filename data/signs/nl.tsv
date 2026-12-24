@@ -1,0 +1,56 @@
+# Dutch (nl): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plusminus		CLDR annotations nl
+ge	groter dan of gelijk aan		CLDR annotations nl
+le	kleiner dan of gelijk aan		CLDR annotations nl
+gt	groter dan		CLDR annotations nl
+lt	kleiner dan		CLDR annotations nl
+ne	niet gelijk aan		CLDR annotations nl (is niet gelijk aan)
+approx	ongeveer		CLDR annotations nl (ongeveerteken)
+times	keer	also maal	nl.wikipedia Vermenigvuldigen (uitgesproken als maal of keer); CLDR annotations nl (keer)
+times_dim	bij	5 × 6,5 m = vijf bij zes komma vijf meter	nl.wikipedia Vermenigvuldigingsteken (uitgesproken als 5 bij 6,5 meter)
+div	gedeeld door		CLDR annotations nl (delen)
+eq	is gelijk aan	also is	CLDR annotations nl
+plus	plus		CLDR annotations nl
+minus	min		CLDR annotations nl (min)
+hash	nummer	before a number; before a word: hashtag	CLDR annotations nl has hekje, aantal, hashtag; nummer is the word of nr.
+percent	procent	after the number	CLDR units nl
+permille	promille	after the number	CLDR units nl
+degc	graad Celsius|graden Celsius	one|other, after the number	CLDR units nl
+degf	graad Fahrenheit|graden Fahrenheit	one|other, after the number	CLDR units nl
+deg	graad|graden	one|other, after the number	CLDR units nl (booggraad for angles)
+at	apenstaartje	also at, said as in English	nl.wikipedia Apenstaartje (uitgesproken als at of apenstaartje); CLDR annotations nl
+amp	en		CLDR annotations nl (en)
+slash	slash	also schuine streep	CLDR annotations nl (schuine streep)
+underscore	underscore	also laag streepje	CLDR annotations nl
+dot	punt		CLDR annotations nl
+dash	-	silent in codes; named streepje when an address or a file name is spelled out	CLDR annotations nl (liggend streepje)
+colon_scale	op	één op vijfentwintigduizend	nl.wikipedia Verhouding (3:1 uitgesproken als 3 staat tot 1 of 3 op 1)
+colon_score	-	a score has no word: 3-2 = drie twee, 2-1 = twee één	-
+range	tot	tot en met when the last one counts	ordinary usage
+range_date	van … tot	also tot en met	CLDR dates nl, interval Md; ordinary grammar
+range_cue	pagina;pagina's;bladzijde;bladzijden;blz;hoofdstuk;hoofdstukken;regel;regels;nummer;nummers;artikel;artikelen;plaats;plaatsen;deel;delen;week;weken;jaar;vers;verzen	nouns that number things	ordinary usage
+ratio_cue	schaal;verhouding;formaat;beeldverhouding		nl.wikipedia Schaal (verhouding), Verhouding (wiskunde)
+sq2	vierkante meter	the same in singular and plural	CLDR units nl
+cube	kubieke meter	the same in singular and plural	CLDR units nl
+decimal	komma		CLDR numbers nl; nl.wikipedia Vermenigvuldigingsteken
+thousands	.	also a space	CLDR numbers nl
+date_order	dmy		CLDR dates nl (d-M)
+date_form	{d} {month}[ {year}]	written 23-09, 23/9 or 23-9-2026	CLDR dates nl (d MMMM y)
+day_one	één	één januari; doubtful: eerste januari is old	ordinary usage
+months	januari;februari;maart;april;mei;juni;juli;augustus;september;oktober;november;december		CLDR dates nl
+weekdays	ma=maandag;di=dinsdag;wo=woensdag;do=donderdag;vr=vrijdag;za=zaterdag;zo=zondag		CLDR dates nl
+date_cue	op;van;tot;vanaf;tot en met;t/m;per;sinds;voor;vóór		ordinary usage
+time_full	{h} uur	1:00 = één uur	CLDR units nl (uur); CLDR dates nl, interval Hm (uur)
+time_form	{h} uur {m}	6.30 = zes uur dertig, as in a timetable; in talk: halfzeven	ordinary usage
+time_zero	nul uur {m}	doubtful: form of zes uur dertig applied to 00:15; also middernacht for 0:00	ordinary usage
+time_cue	om;vanaf;tegen;rond;omstreeks		ordinary usage
+hour_word	uur;u;u.	stands after the whole time, which has a point or a colon: 20.30 uur; 20u30 in Belgium	ordinary usage
+duration_form	{m} minuten en {s} seconden	one: minuut, seconde; hours: uur in both numbers	CLDR units nl; CLDR list patterns nl, unit
+half	een half	after a whole number: en een half; anderhalf for 1½	ordinary usage
+quarter	een kwart		ordinary usage
+threequarter	driekwart		ordinary usage
+number_abbr	nr.=nummer;nrs.=nummers;Nr.=nummer;№=nummer		nl.wiktionary nr.
+abbr	dhr.=de heer;mevr.=mevrouw;mw.=mevrouw;dr.=doctor;drs.=doctorandus;prof.=professor;ing.=ingenieur;ir.=ingenieur;blz.=bladzijde;pag.=pagina;p.=pagina;art.=artikel;afd.=afdeling;tel.=telefoon;bijv.=bijvoorbeeld;bv.=bijvoorbeeld;enz.=enzovoort;etc.=et cetera;ca.=circa;d.w.z.=dat wil zeggen;m.a.w.=met andere woorden;i.v.m.=in verband met;o.a.=onder andere;t.a.v.=ter attentie van;t.o.v.=ten opzichte van;n.a.v.=naar aanleiding van;a.u.b.=alstublieft;s.v.p.=alstublieft;max.=maximaal;min.=minimaal;incl.=inclusief;excl.=exclusief;evt.=eventueel;resp.=respectievelijk;jl.=jongstleden;a.s.=aanstaande;jr.=junior;sr.=senior;e.d.=en dergelijke;t/m=tot en met;v.Chr.=voor Christus;n.Chr.=na Christus	pH is read by letters: pee haa	nl.wiktionary, the page of each short form; nl.wikipedia Lijst van afkortingen in het Nederlands; CLDR dates nl (v.Chr.)
+million_abbr	mln=miljoen;mld=miljard;M=miljoen;bn=miljard;k=duizend	no plural after a number; the money name follows: drie komma vijf miljard euro	nl.wiktionary mln.; nl.wikipedia Lijst van afkortingen in het Nederlands; CLDR numbers nl
+ext_said	unknown	no page found that says which are read as words	-

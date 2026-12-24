@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/af.tsv)
+1	Gewig ≤ 40 kg	Gewig kleiner as of gelyk aan veertig kilogram	rows le
+1	Die helling is 25 ‰.	Die helling is vyf-en-twintig per duisend.	rows permille
+2	Oop 02/07-30/09	Oop van twee Julie tot dertig September	rows range_date months
+3	Die bus kom om 00:15.	Die bus kom om nul uur vyftien.	rows time_zero
+4	Die klip weeg 3,5 kg.	Die klip weeg drie komma vyf kilogram.	rows decimal
+5	Die telling was 3-2.	Die telling was drie twee.	rows colon_score
+6	Sitplek 14C	Sitplek veertien C	rows dash
+7	Bestelling 20261012-0417	Bestelling twee nul twee ses een nul een twee nul vier een sewe	digits one by one
+8	Kyk na plan_nuut.pdf vandag.	Kyk na plan onderstreep nuut punt P D F vandag.	rows underscore dot
+9	Voeg ¾ koppie by.	Voeg driekwart koppie by.	rows threequarter
+10	Dood in 44 v.C. in Rome.	Dood in vier-en-veertig voor Christus in Rome.	rows abbr
+11	Dit duur 21 uur.	Dit duur een-en-twintig uur.	rows time_full

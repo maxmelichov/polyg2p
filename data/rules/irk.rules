@@ -1,0 +1,108 @@
+// Iraqw (Mbulu, Karatu; northern Tanzania), the spelling of the Lutheran and Catholic books and of the grammars.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Iraqw_language: table of the consonants with the letters: tl t͡ɬʼ, ts t͡sʼ, q qʼ, sl ɬ, hh ħ, / ʕ, ' ʔ, x x, ng ŋ, ny ɲ, ch t͡ʃ, sh ʃ; kw gw qw xw ngw labialised; long vowels are doubled.
+// "The majority of the orthography follows the Swahili orthography". o is ə near hh and / there, o here.
+// / is read inside a word and at its beginning when typed as / or ⁄, also ʕ. An accent (á) is the high tone ˥; ordinary text leaves it out.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Iraqw.htm (M. Tosco): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there, spelled with these letters here without accents.
+// 300 and more and what follows a hundred with nee are our guess. No word for zero was found.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in Swahili.
+name = Iraqw
+alias = kiiraqw mbulu wambulu
+script = Latn
+numbers = sw
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+typed = /:ʕ ⁄:ʕ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʔ] > ʼ
+á > aH
+é > eH
+í > iH
+ó > oH
+ú > uH
+// the accent on one letter of a long vowel
+aHa > aaH
+eHe > eeH
+iHi > iiH
+oHo > ooH
+uHu > uuH
+
+[map]
+H > ˥
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+hh > ħ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > qʼ
+r > r
+s > s
+sh > ʃ
+sl > ɬ
+t > t
+tl > t͡ɬʼ
+ts > t͡sʼ
+ch > t͡ʃ
+v > v
+w > w
+x > x
+y > j
+z > z
+ʼ > ʔ
+ʕ > ʕ
+kw > kʷ
+gw > ɡʷ
+qw > qʷʼ
+xw > xʷ
+ngw > ŋʷ
+nqw > ɴqʷʼ
+nw > ŋʷ / _#
+
+[stress]
+none
+
+[num]
+1: wak
+2: tsar
+3: tam
+4: tsiyahh
+5: kooan
+6: lahhooʼ
+7: faanw
+8: dakaat
+9: gwaleel
+10: mibaanw
+11: mibaa nee >>
+20: mibeeri <<[ nee >>]
+100: tsiiru wak[ nee >>]
+200: tsiire <<[ nee >>]
+1000: kumu wak[ nee >>]
+2000: kumer <<[ nee >>]
+10001: =%none=
+11000/1000: kumer <<

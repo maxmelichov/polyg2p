@@ -1,0 +1,20 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/yrl.tsv; number words: data/rules/yrl.rules)
+1	25%	vĩti i sĩku pur sẽtu	rows percent
+1	8%	pumusapíri pur sẽtu	rows percent
+1	3 & 5	musapíri asuí yepepú	rows amp
+2	15/03/2026	kĩzi musapíri dóys míu vĩti i séys	rows date_order date_form months
+2	Date: 25/12	Date: vĩti i sĩku yepé-mukũi	rows date_order date_form months
+2	18/01	dizóytu yepé	rows date_order date_form months
+2	20/07/1998	vĩti pú-mukũi míu novesẽtus i novẽta i óytu	rows date_order date_form months
+9	5M	yepepú miliãu-ita	rows million_abbr
+9	3bn	musapíri biliãu-ita	rows million_abbr
+9	5 €	yepepú Euru-ita	rows eur
+9	20 €	vĩti Euru-ita	rows eur
+10	50 K.s.	sĩkuẽta Kiristu senũdé	rows abbr
+10	100 K.a.	sẽi Kiristu ariré	rows abbr
+11	5 °C	yepepú garau Celsius-ita	rows degc
+11	3 °C	musapíri garau Celsius-ita	rows degc
+11	5°	yepepú garau-ita	rows deg
+11	3°	musapíri garau-ita	rows deg
+11	5 m²	yepepú meturu kuadaradu-ita	rows sq2
+11	3 m²	musapíri meturu kuadaradu-ita	rows sq2

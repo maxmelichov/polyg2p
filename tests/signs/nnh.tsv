@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nnh.tsv; number words: data/rules/nnh.rules)
+2	15/03/2026	lyɛ̌ʼ ntsɔ̀b tʉ̂a lé legém na saŋ lepyè shúm ntsáʼ pʉ́a lé ntsɔ̀b ntɔgɔ́ lé móm mbʉ́a	rows date_order date_form months
+2	Date: 25/12	Date: lyɛ̌ʼ ntsɔ̀b tʉ̂a lé móm mbʉ́a na saŋ lùm	rows date_order date_form months
+2	18/01	lyɛ̌ʼ ntsɔ̀b lefɔ̌ɔn lé legém na saŋ tsetsɛ̀ɛ lùm	rows date_order date_form months
+2	20/07/1998	lyɛ̌ʼ móm mbʉ́a na saŋ tyɛ̀b tyɛ̀b mbʉ̀ŋ ntsáʼ lé nkÿo lepfwɔʼɔ́ lé ntsɔ̀b lefɔ̌ɔn lé móm lepfwɔʼɔ́	rows date_order date_form months
+10	50 m.z.Y.	móm ntʉ̂a mé zyé Yěsô	rows abbr
+10	100 m.g.n.Y.	nkÿo mé gÿo ńzyé Yěsô	rows abbr

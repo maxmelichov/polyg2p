@@ -136,7 +136,7 @@ const EXC: &[(&str, &str)] = &[
     ("hobby", "hˈɔbi"), ("hobby's", "hˈɔbis"), ("party", "pˈɑːrti"), ("hockey", "hˈɔki"), ("baby'tje", "bˈeːbitjə"),
     ("single", "sˈɪŋɡəl"), ("gym", "ɣɪm"), ("goal", "ɡoːl"), ("goals", "ɡoːls"), ("playstation", "plˈeːsteːʃən"),
     ("gratis", "ɣrˈaːtɪs"), ("crisis", "krˈizɪs"), ("basis", "bˈaːzɪs"), ("praktijk", "prɑktˈɛɪk"), ("mozaïek", "moːzaːˈik"),
-    ("huis", "hˈœys"), ("huizen", "hˈœyzən"), ("thuis", "tœys"), ("ieder", "ˈidər"), ("iedere", "ˈidərə"), ("iedereen", "ˌidərˈeːn"),
+    ("huis", "hˈœys"), ("huizen", "hˈœyzən"), ("ieder", "ˈidər"), ("iedere", "ˈidərə"), ("iedereen", "ˌidərˈeːn"),
     ("elkaars", "ɛlkˈaːrs"), ("iets", "its"), ("niets", "nits"), ("niks", "nɪks"), ("even", "ˈeːvən"), ("eventjes", "ˈeːvəntjəs"),
     ("alles", "ˈɑləs"), ("tenminste", "tɛnmˈɪnstə"), ("intussen", "ɪntˈɵsən"), ("inmiddels", "ɪnmˈɪdəls"),
     ("uiteraard", "œytərˈaːrt"), ("vanzelf", "vɑnzˈɛlf"), ("vanmiddag", "vɑnmˈɪdɑx"), ("vanavond", "vɑnˈaːvɔnt"),
@@ -147,7 +147,7 @@ const EXC: &[(&str, &str)] = &[
     ("liefst", "lifst"), ("vrouw", "vrʌʊ"), ("vrouwen", "vrˈʌʊən"), ("man", "mˈɑn"), ("mannen", "mˈɑnən"), ("hoor", "hoːr"),
     ("leuk", "løːk"), ("leuke", "lˈøːkə"), ("oei", "ui"), ("au", "ʌʊ"), ("zeg", "zɛx"), ("zegt", "zˈɛxt"), ("lag", "lɑx"),
     ("dag", "dˈɑx"), ("weg", "ʋɛx"), ("nog", "nɔx"), ("og", "ɔx"), ("og", "ɔx"), ("erg", "ɛrx"), ("mag", "mɑx"),
-    ("wraak", "vraːk"), ("wreed", "vrˈeːt"), ("wrijven", "vrˈɛɪvən"), ("wringen", "vrˈɪŋən"), ("sjaal", "ʃaːl"),
+    ("wraak", "vraːk"), ("berlijn", "bɛrlˈɛɪn"), ("wellicht", "ʋɛlˈɪxt"), ("zetmeel", "zˈɛtmeːl"), ("koffie", "kˈɔfi"), ("roosendaal", "roːzəndˈaːl"), ("veenendaal", "veːnəndˈaːl"), ("oldenzaal", "ɔldənzˈaːl"), ("studie", "stˈydi"), ("kolonie", "koːlˈoːni"), ("optie", "ˈɔpsi"), ("ministerie", "minɪstˈeːri"), ("wreed", "vrˈeːt"), ("wrijven", "vrˈɛɪvən"), ("wringen", "vrˈɪŋən"), ("sjaal", "ʃaːl"),
     ("sjabloon", "ʃaːblˈoːn"), ("tjonge", "tʃˈɔŋə"), ("tsjechië", "tʃˈɛxijə"), ("tsjechisch", "tʃˈɛxis"),
     ("zee", "zeː"), ("zeeën", "zˈeːən"), ("twee", "tʋeː"), ("drie", "dri"), ("vier", "vir"), ("vijf", "vɛɪf"), ("zes", "zɛs"),
     ("zeven", "zˈeːvən"), ("acht", "ɑxt"), ("negen", "nˈeːɣən"), ("tien", "tin"), ("twintig", "tʋˈɪntəx"),
@@ -270,9 +270,28 @@ fn eren_schwa(before: &str) -> bool {
     s > e
 }
 
-fn exc() -> &'static HashMap<&'static str, &'static str> {
-    static M: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    M.get_or_init(|| EXC.iter().copied().collect())
+/// Words without a stress of their own: articles, pronouns, prepositions, conjunctions, auxiliaries, particles.
+const WEAK: &[&str] = &[
+    "de", "eene", "den", "der", "des", "het", "een", "er", "je", "ze", "we", "me", "te", "ik", "en", "ge", "'t", "'n", "'s", "'k", "'m", "z'n", "m'n", "d'r", "zo'n",
+    "hun", "hen", "mijn", "zijn", "zich", "ons", "niet", "wat", "dat", "dit", "die", "hij", "zij", "wij", "jij", "jou", "jouw", "u", "uw", "men", "van", "in", "op", "om",
+    "aan", "uit", "bij", "tot", "met", "of", "als", "dan", "is", "was", "zal", "kan", "heb", "ben", "bent", "al", "nog", "ook", "wel", "maar", "want", "dus", "toch", "nu",
+    "zo", "wie", "hoe", "toen", "moet", "heeft", "wordt", "werd", "had", "zou", "na", "daar", "waar", "hier", "voor", "door", "naar", "sinds", "hm",
+];
+
+/// The table of `EXC`; a word of one syllable that is not in `WEAK` gets its stress mark (thuis, tien, wraak).
+fn exc() -> &'static HashMap<&'static str, String> {
+    static M: OnceLock<HashMap<&'static str, String>> = OnceLock::new();
+    M.get_or_init(|| {
+        EXC.iter()
+            .map(|&(w, p)| {
+                let v = p.find(['a', 'e', 'i', 'o', 'u', 'y', 'ø', 'œ', 'ɑ', 'ɛ', 'ɔ', 'ɵ', 'ɪ', 'ʌ', 'ə']);
+                match v.filter(|_| !p.contains('ˈ') && !WEAK.contains(&w)) {
+                    Some(v) => (w, format!("{}ˈ{}", &p[..v], &p[v..])),
+                    None => (w, p.to_string()),
+                }
+            })
+            .collect()
+    })
 }
 
 // ---------------------------------------------------------------- optional lexicon
@@ -410,10 +429,99 @@ pub fn word(lw: &str) -> String {
     if new != w {
         return word(&new);
     }
-    if let Some(p) = compound(&w) {
-        return p;
+    // misselijkheid as misselijk
+    if let Some(b) = w.strip_suffix("heid").filter(|b| b.ends_with("elijk") && !b.ends_with("gelijk") && b.chars().count() > 6) {
+        let p = word(b);
+        if p.contains('ˈ') && !NOUN_HEID.iter().any(|x| w.strip_suffix(x).is_some_and(|l| l.chars().count() > 2)) {
+            return format!("{p}hɛɪt");
+        }
     }
-    finalize(&analyze(&w, 0))
+    // dagelijkse, jaarlijkse as dagelijks
+    if let Some(b) = w.strip_suffix('e').filter(|b| b.ends_with("lijks")) {
+        return format!("{}ə", word(b));
+    }
+    let p = compound(&w).unwrap_or_else(|| finalize(&analyze(&w, 0)));
+    adjective_stress(&w, &p).unwrap_or(p)
+}
+
+/// Endings of adjectives, and the syllables that count from the end of the word.
+const ADJECTIVE_END: &[(&str, usize)] = &[
+    ("lijkheid", 2), ("baarheid", 2), ("zaamheid", 2), ("igheid", 2), ("lijke", 2), ("lijk", 1), ("bare", 2), ("baar", 1), ("zame", 2), ("zaam", 1), ("ige", 2), ("igen", 2), ("ig", 1),
+];
+/// Nouns in on- keep the first stress: ongeval, ongeluk.
+const ON_NOUN: &[&str] = &[
+    "onbegrip", "onbehag", "onbenul", "ongediert", "ongeduld", "ongeloof", "ongeluk", "ongemak", "ongenad", "ongenoeg", "ongerief", "ongeval", "onverlaat", "onvermogen", "onverstand",
+];
+
+/// Nouns in -heid that are the last part of compounds.
+const NOUN_HEID: &[&str] = &["veiligheid", "mogelijkheid", "moeilijkheid", "gelijkheid", "werkzaamheid", "duidelijkheid", "persoonlijkheid", "gezelligheid", "aansprakelijkheid"];
+/// Latin nouns in in-, which is no separable prefix there.
+const IN_LOAN: &[&str] = &[
+    "inductie", "infectie", "inflectie", "infractie", "infusie", "injectie", "inspectie", "instantie", "instructie", "intentie", "introductie", "introspectie", "invasie", "inventie", "intolerantie", "incontinentie", "incompetentie",
+    "incongruentie", "inconsistentie", "indifferentie", "indulgentie", "insolventie", "insurgentie",
+    "inadvertentie", "incandescentie", "incidentie", "incoherentie", "inconsequentie", "inconstantie", "indecentie", "indictie", "indigentie", "indolentie", "inductantie", "inferentie", "influentie", "inherentie", "injunctie", "insistentie", "insolentie",
+    "intransigentie",
+];
+
+/// Adjectives of two parts have the main stress on the last full syllable before -ig, -lijk, -baar, -zaam (afhˈankelijk, veelzˈijdig), and those in
+/// on- before ge-, be-, ver-, ont- on the stem (onbekˈend). Not the numerals (drieëntwintig) nor -achtig.
+fn adjective_stress(w: &str, p: &str) -> Option<String> {
+    let swap = |i: usize, t: &str| format!("{}ˈ{}", p[..i].replace('ˈ', "ˌ"), t);
+    let on = ["onge", "onbe", "onver", "onont"].iter().any(|x| w.strip_prefix(x).is_some_and(|y| y.starts_with(|c| !is_v(c))));
+    let noun = ON_NOUN.iter().any(|x| w.starts_with(x)) && !w.starts_with("onvermogend");
+    if on && !noun {
+        let i = p.find('ˌ').filter(|_| p.starts_with("ˈɔn"))?;
+        return Some(swap(i, &p[i + 'ˌ'.len_utf8()..]));
+    }
+    let bare = w.strip_suffix("heid").or_else(|| w.strip_suffix("en")).unwrap_or(w).trim_end_matches('e');
+    // a noun and a noun: verkeers|veiligheid, keuze|mogelijkheid; not aan|wezigheid, onafhankelijkheid
+    // and a noun and an adjective: klant|vriendelijk, leeftijds|afhankelijk; not on|vriendelijk
+    let noun_of_two = NOUN_HEID.iter().any(|x| w.strip_suffix(x).is_some_and(|l| l.chars().count() > 2))
+        || ["vriendelijk", "afhankelijk", "toegankelijk", "verantwoordelijk", "misselijk", "geestelijk"].iter().any(|x| bare.strip_suffix(x).is_some_and(|l| l.chars().count() > 2));
+    // infectie, introductie, invasie: a loan, not the prefix in-; inbraak|preventie, inruil|actie are compounds
+    let loan = |x: &&str| w.strip_suffix('s').unwrap_or(w) == *x;
+    if IN_LOAN.iter().any(loan) && p.starts_with("ˈɪn") && p.matches('ˌ').count() == 1 {
+        let i = p.find('ˌ')?;
+        return Some(swap(i, &p[i + 'ˌ'.len_utf8()..]));
+    }
+    let numeral = ["tien", "twin", "der", "veer", "vijf", "zes", "zeven", "tach", "negen"].iter().any(|x| bare.strip_suffix("tig").is_some_and(|y| y.ends_with(x)));
+    if numeral || bare.ends_with("uig") || bare.ends_with("huwelijk") && !bare.ends_with("schuwelijk") || noun_of_two || bare.ends_with("achtig") && !bare.ends_with("krachtig") {
+        return None;
+    }
+    let (_, after) = ADJECTIVE_END.iter().find(|(e, _)| w.ends_with(e))?;
+    let vowels = nuclei(p);
+    let k = vowels.len().checked_sub(*after).filter(|k| *k > 1)?;
+    let head = &p[..vowels[k]];
+    let main = p.find('ˈ')?;
+    let Some(i) = head.strip_suffix('ˌ').unwrap_or(head).rfind('ˌ') else {
+        // no second stress: the last vowel that is not weak has the stress (waarschˈijnlijk, persˈoonlijk, veelzˈijdig)
+        // or the one before -elijk (oorsprˈonkelijk, noodzˈakelijk)
+        let e = bare.ends_with("elijk") && k > 2 && p[vowels[k - 1]..].starts_with('ə');
+        let k = if e { k - 1 } else { k };
+        let v = vowels[k - 1];
+        let full = !p[v..].starts_with('ə') && (e || !p[v..].starts_with('ɪ')) && !p[..v].ends_with(['ˈ', 'ˌ']) && vowels[k - 2] + p[vowels[k - 2]..].chars().next().map_or(1, char::len_utf8) < v;
+        return (main < v && full && !p[main..].contains('ˌ')).then(|| format!("{}{}ˈ{}", &p[..main], &p[main + 'ˈ'.len_utf8()..v], &p[v..]));
+    };
+    if main > i {
+        return None;
+    }
+    Some(swap(i, &p[i + 'ˌ'.len_utf8()..].replace('ˌ', "")))
+}
+
+/// Where the vowels of a transcription begin; a diphthong is one.
+fn nuclei(p: &str) -> Vec<usize> {
+    let mut v = Vec::new();
+    let mut skip = 0;
+    for (i, c) in p.char_indices() {
+        if i < skip || !"aeiouyɑɛɔɪʊəøœɵʌ".contains(c) {
+            continue;
+        }
+        v.push(i);
+        if let Some(d) = ["ʌʊ", "ɛɪ", "œy"].iter().find(|d| p[i..].starts_with(**d)) {
+            skip = i + d.len();
+        }
+    }
+    v
 }
 
 /// Word-level context rules. A stand-alone `t` before a word is the clitic 't (the apostrophe was lost in the text:
@@ -612,7 +720,9 @@ fn real_full_syllable(rem: &str) -> bool {
             "e" => {
                 if m == 1 {
                     // a monosyllabic stem after a prefix is full unless it is a bare -e/-en/-er/-el (be-ter, ge-ven)
-                    matches!(coda, "" | "n" | "r" | "m") || (matches!(coda, "l" | "s") && final_schwa(onset, coda))
+                    matches!(coda, "" | "n" | "r" | "m")
+                        || coda == "ns" && onset == "v"
+                        || (matches!(coda, "l" | "s") && final_schwa(onset, coda) && !onset.ends_with("st") && !onset.ends_with("sp"))
                 } else if last {
                     final_schwa(onset, coda)
                 } else {
@@ -630,7 +740,312 @@ fn real_full_syllable(rem: &str) -> bool {
     false
 }
 
-/// Phonemize a word with its morphology: prefixes first, then the stem.
+// ---------------------------------------------------------------- compounds
+
+/// Everyday Dutch words that make compounds, on either side of the seam. Their regular forms (`forms`) count too.
+const MEMBERS: &str = "\
+    aap aarde acteur adel adem ader akker angst apparaat appel arbeid arm arts auto avond baan baard baas bad bak bal balk band bank bed bedrijf beeld \
+    been beest bek beker belasting beleid berg bericht beroep best bestand bestuur beurs beweging bezit bezoek bier bijbel blad blauw blik bloed bloem \
+    bloesem boek boer bok bom bond bont boog boom boon boot bord borst bos boter bouw brand breedte breuk brief bril broek broer brood brug bruin buik \
+    buis bureau burg burger buur buurt cel centrum club controle cruise cultuur dag dak dal dam damp dans deel dek deken denken denkend denker depot \
+    deur dienst diep diepte dier dijk dochter doek doel dolk dom dood doof doop doos dorp draad draak drager drank drift dril droog droom druif druk \
+    duif duin duivel duur dwang eend eenvoudig eigen eigenaar eigendom eik eiland eind einde elf engel erwt examen ezel fabriek feest fiets fles fluit \
+    fonds fruit gang gans garen gas gast gat gebied gebouw gebruik gedicht geel geest geit geld geluid gemeente geneeskunde gerecht geschiedenis \
+    geschut gesprek getal gevaar geval gevecht gevoel gewas gewicht gezicht gif glas god golf gordijn goud graad graaf graan graf gras graven grens \
+    griep grijs groei groen groente groep groet grond groot gunst haard haas hagel hak hal hals halte hamer hand handel hang hard hart haven haver heer \
+    heft heide heil hek heks held helm help hemd hemel hengst herfst hersenen hert hertog heuvel hield hitte hobby hoed hoef hoek hoen hoer hoes hof \
+    hok hond honger honing hoofd hoog hoogte hooi hoop hoorn horen horloge houden houder hout huid huis hulp huur ijzer inspecteur jaar jacht jager \
+    jarig jas jeugd jong jongen jurk kaak kaal kaap kaars kaart kaas kabel kalf kam kamer kamp kanaal kans kant kap kapper kar kast kat keer keizer \
+    kelder kennis kerk kern ketel ketting keuken keuring kever kiel kiem kies kijker kikker kin kind kip kist klacht klank klas kleed klem kleur \
+    kleurig klier klok klomp kloof klooster kluis knaap knie knoop knop koe koek koers koffer koffie kok koken kolen komst konijn koning kool koop koor \
+    koord koorts kop koper koppel koren korf korps korrel korst kosten kou kraag kraai kraam kraan kracht krans krant kras kring kroeg kroon kruid \
+    kruis kruk kudde kuil kuip kunde kundig kunst kust kwaad kwartier kwast laag laars lading lamp land lang lans last laster lawaai leed leeg leen \
+    leger leider leiding lengte lening lens lepel leraar letsel letter leven lever lezer lichaam licht lid lied liefde lijf lijn lijst linie lip lood \
+    loods loon loop loos loper los lot lucht luik luis lust maaltijd maan maat macht maker mal man mand mantel mark markt mast mat meel meer meester \
+    meisje melk mens merk meter middel mijl mijn mis misdaad moeder molen mond monster moord mos motor muis munt mus muts muur muziek naad naakt naald \
+    naam nacht nagel nat natuur nek nerf nest neus nieuws nood noot norm nummer oester oever offer olie olifant onderwijs onderzoek oogst oord oordeel \
+    oorlog oost orde organisatie orgel paal paar paard pad pak paleis pan pand papier park partij pas patroon patrouille paus pers persoon pest pet \
+    pijl pijn pijp pin plaat plaats plan plank plant plas plein plek ploeg poes pol polder pomp pont poort poot pop post pot praat prent prijs prik \
+    prins proef punt put raad raam rad ramp rand rat rechten rechter reeks regel regen reis rek reken rekening rest reus rib ridder riem riet rif rijk \
+    rijst ritme roede roem roer rok roman romp rood rook room roos rots rug ruim ruimte ruiter rust saus schaal schaap schade schaduw schakel schat \
+    scheiding scheld scherm scherp schild schilder schip schoen school schoot schot schotel schouw schrift schrijf schrijver schuld schuur slaaf slaap \
+    slag slager slak slang slecht slee sleutel slijm sloot slot smaak smid snede sneeuw snel snelheid snoep soep soldaat soort spaar span spanning spek \
+    spel speler spier spijs spin spit spoed spoel spoor sport spraak spreuk sprong staaf staal staart staat stad stam stand stang stap stapel station \
+    steek steen stel stelling stelsel stem stenen stengel sterk stijf stijl stoel stof stok stoom stoornis storm straal straat straf strand streek \
+    streep streng strijd strik stroom stroop struik studie stuk stuur suiker taak taal taart tafel tak tal tand tank tarief tas teelt tegel teken tekst \
+    teler teller telling tent test thee thema tijd tijger titel tocht toets ton toon toren touw trap trein trek trekker troep troon trots trouw tuig \
+    tuin twijg uil vaart vaas vacht vader vak val valk vandaal vanger vangst varen varken vast vat vecht vee veen veer veger veld venster verband \
+    verbod verdrag verf vergadering vergunning verhaal verhoging verkeer verkoop verkoper verlies vers verslag vervoer verwarming verzekering vet \
+    vijand vijver vin vinger vink vis visser vlag vlak vlees vleugel vlieg vliet vloed vloei vloer vlucht vocht voedsel voer voet vogel vol volk \
+    voorstel vorm vorst vos vraag vracht vrede vreemd vriend vrij vrouw vrucht vuil vuist vuur waan waard waarde waarts wacht wagen wal wand wandel \
+    wapen warm warmte was water weg weide wereld werk werken werker werp werper wesp west wet wetenschap wezen wiel wier wijf wijk wijn wijs wind \
+    winkel winter wit woede woestijn wolf wolk woning woord worm worst wortel woud wraak zaad zaag zaak zaal zacht zak zalf zalm zand zang zanger \
+    zee zeep zeer zegel zeil zelf zender zenuw zetel zetting ziek ziekte ziel zijde zin zoeker zoen zon zonde zone zoon zorg zout zucht zuid zuil \
+    zuivel zus zuster zwaan zwaar zwam zwart zweer zweet zwem zwemmer baby foto drone bliksem klimaat seizoen termijn garnizoen automaat kapitaal hospitaal fabrikant muzikant predikant diamant chauffeur redacteur procedure syndroom limonade brigadier lokaal portaal kwartaal prostaat promenade gaard contact";
+/// Short ones whose letters are also the end of many a simple word (hamster, handel, zadel, winkel): only after a member.
+const MEMBERS_SHORT: &str = "aard beer bel bes bol bot ding eet eeuw erf eter geweer haan haar hel hol hop ijs kers laan leer les maag mes net oog oom oor oven peer pil recht rechts rem rit rol \
+    stal steel ster tang tel term uur vel zuur";
+/// Endings after which no seam is looked for: loan suffixes and derivations that hold a member by chance (temper|atuur).
+const NO_SEAM: &[&str] = &[
+    "eren", "eerd", "eerde", "iteit", "iteiten", "lijk", "lijke", "elen", "isch", "ische", "atie", "aties", "isme", "ist", "isten", "waarts", "atuur",
+    "eling", "elingen", "erig", "erige", "elig", "elige", "age", "ages", "olie", "abel", "abele", "ibel", "ibele", "umentaal", "umentale", "amentaal",
+    "amentale", "ering", "eringen", "nentaal", "nentale", "mentaal", "mentale", "minderde", "minderden",
+];
+/// Members that are also the stressed end of a loan (formeel, diplomaat, favoriet, karmijn, blazoen, horizontale).
+const LOAN_MEMBER: &[&str] = &[
+    "boon", "maat", "maten", "ton", "meel", "mijn", "mijnen", "pijn", "pijnen", "riet", "rieten", "tale", "zoen", "zoenen", "vuren", "mele",
+];
+/// Ends of loans with the stress on the last part, which looks like a word (fabri|kant, digi|taal, resis|tent, gra|vure): no cut when the first part is none.
+const LOAN_TAIL: &[&str] = &[
+    "ikant", "ikanten", "itaal", "itale", "frontaal", "frontale", "wartaal", "ortaal", "ortalen", "rutaal", "rutale", "totaal", "totale", "ikaal", "ikale", "okaal", "okale", "skaal", "utomaat", "utomaten",
+    "iamant", "iamanten", "harmant", "harmante", "rokant", "rokante", "rbier", "rbiers", "asmijn", "antsoen", "auffeur", "auffeurs", "auffeuse", "ndaal", "nzaal", "rigadier", "rigadiers", "rostaat", "bstraat",
+    "bstraten", "onade", "onades", "enade", "enades", "inade", "petent", "petente", "istent", "istente", "potent", "oreus", "avereus", "ochtoon", "onotoon", "yndroom", "yndromen", "orduur", "orduren",
+    "rocedure", "rocedures", "ektronen", "omoveer", "omoveert", "omoveren", "dacteur", "dacteurs", "cipaal", "cipale", "ravure", "gravures",
+];
+/// What follows a member but is an ending, not a second member.
+const NOT_A_MEMBER: &[&str] = &[
+    "schap", "derij", "terij", "deraar", "teraar", "lijk", "ling", "loos", "loze", "heid", "stens", "sten", "ster", "baar", "bare", "haft", "zaam", "zame", "ment", "teit",
+    "tair", "tie", "misd",
+];
+/// Longest member form looked for, in letters.
+const MEMBER_MAX: usize = 22;
+
+/// The regular forms of a member: plural, diminutive, verb and adjective endings, with the doubled consonant or the
+/// single vowel letter of the open syllable (bakken, straten, brieven, huizen).
+fn forms(w: &str) -> Vec<String> {
+    let c: Vec<char> = w.chars().collect();
+    let plain = |x: char| matches!(x, 'a' | 'e' | 'i' | 'o' | 'u' | 'y');
+    let n = c.len();
+    let mut out = vec![w.to_string()];
+    if w.ends_with('e') && !w.ends_with("ee") && !w.ends_with("ie") && !w.ends_with("oe") {
+        out.extend([format!("{w}n"), format!("{w}s")]);
+        return out;
+    }
+    let coda = c.iter().rev().take_while(|&&x| !plain(x)).count();
+    let end: String = c[n - coda..].iter().collect();
+    let mut k = n - coda;
+    while k > 0 && plain(c[k - 1]) {
+        k -= 1;
+    }
+    let mut v: String = c[k..n - coda].iter().collect();
+    let mut end = end;
+    if v == "i" && end.starts_with('j') {
+        v.push('j');
+        end.remove(0);
+    }
+    let one = end.chars().count() == 1;
+    let long = v.chars().count() > 1;
+    let mut b = w.to_string();
+    if matches!(v.as_str(), "aa" | "ee" | "oo" | "uu") && one {
+        b = format!("{}{}{end}", c[..k].iter().collect::<String>(), &v[..1]);
+    } else if !long && one && nvowels(w) == 1 && !matches!(end.as_str(), "w" | "x") {
+        b.push_str(&end);
+    }
+    let voiced = match end.as_str() {
+        "f" if long => "v",
+        "s" if long => "z",
+        "lf" | "rf" => "v",
+        _ => "",
+    };
+    if !voiced.is_empty() {
+        b.pop();
+        b.push_str(voiced);
+    }
+    for e in ["e", "en", "er", "ers", "end", "ende", "ing", "ingen"] {
+        out.push(format!("{b}{e}"));
+    }
+    if b.chars().count() > 3 {
+        out.extend([format!("{b}ig"), format!("{b}ige")]);
+    }
+    for e in ["s", "t", "je", "jes", "tje", "tjes", "baar", "bare", "loos", "loze", "schap", "ster", "sters"] {
+        out.push(format!("{w}{e}"));
+    }
+    out
+}
+
+/// Member forms: 0 for a form of a short member, 1 for a form of the others, 2 for a member as listed.
+fn members() -> &'static HashMap<String, u8> {
+    static M: OnceLock<HashMap<String, u8>> = OnceLock::new();
+    M.get_or_init(|| {
+        let mut m: HashMap<String, u8> = HashMap::new();
+        for w in MEMBERS_SHORT.split_whitespace() {
+            for f in forms(w).into_iter().filter(|f| f.chars().count() >= if f.starts_with(is_v) { 5 } else { 3 }) {
+                m.insert(f, 0);
+            }
+        }
+        for w in MEMBERS.split_whitespace() {
+            for f in forms(w) {
+                m.entry(f).and_modify(|x| *x = (*x).max(1)).or_insert(1);
+            }
+        }
+        // the words of the table: koffie|machine, thuis|computer
+        for (w, _) in EXC {
+            if w.chars().count() >= 5 && w.chars().all(char::is_alphabetic) && !FUNC.contains(w) && !matches!(*w, "lijken" | "lijkt" | "thuis" | "tabel" | "tabellen") {
+                m.entry(w.to_string()).or_insert(1);
+            }
+        }
+        for w in MEMBERS.split_whitespace() {
+            m.insert(w.to_string(), 2);
+        }
+        m
+    })
+}
+
+fn is_member(w: &str) -> bool {
+    members().get(w).is_some_and(|&x| x > 0)
+}
+
+/// A known first member, bare or with the linking -s-, -en-.
+fn known_left(l: &str) -> bool {
+    ["", "s", "en"].iter().any(|e| l.strip_suffix(e).is_some_and(|x| is_member(x) || exc().contains_key(x)))
+}
+
+/// Can `l` be the first member before the member `r`?
+fn left_ok(l: &str, r: &str) -> bool {
+    let c: Vec<char> = l.chars().collect();
+    let n = c.len();
+    let (last, before) = (c[n - 1], c[n - 2]);
+    let r0 = r.chars().next().unwrap_or('#');
+    // sch is one onset (boog|schieten); a stop + r, l may be the onset of the second member (slaap|gebrek, not slaapgeb|rek)
+    let cluster = matches!(r0, 'r' | 'l') && matches!(last, 'b' | 'd' | 'g' | 'k' | 'p' | 't' | 'f' | 'v' | 'c');
+    if last == 's' && r.starts_with("ch") || cluster && n < 4 {
+        return false;
+    }
+    // the endings of past forms, comparatives and nouns: vermin|derde, war|mere, kerst|ening; schap|pers, ge|vers
+    let stem = r.trim_start_matches(|x: char| !is_v(x));
+    let inflected = r.chars().count() - stem.chars().count() < 4 && ["ere", "erde", "erden", "eren", "erend", "erende", "erens"].contains(&stem);
+    if inflected && ["ver", "be", "ge", "ont"].iter().any(|p| l.starts_with(p)) {
+        return false;
+    }
+    // wetenschap|pers
+    if last == 'p' && matches!(r, "pers" | "stelt") {
+        return false;
+    }
+    if known_left(l) {
+        return true;
+    }
+    // les|rooster, snel|hechter: the letter before the vowel belongs to the second part
+    if is_v(r0) && (1..3).any(|k| n > k + 2 && known_left(&c[..n - k].iter().collect::<String>())) {
+        return false;
+    }
+    if inflected
+        || matches!(r, "ening" | "stel" | "stels" | "lens" | "kers")
+        || last == 'n' && r == "geld"
+        || l.ends_with("ge") && r == "vers"
+    {
+        return false;
+    }
+    if last == 'c' || cluster && !matches!((last, r0), ('d' | 't', 'l')) && !(matches!(last, 'd' | 't') && ["rijk", "rood", "rand", "rech", "raad"].iter().any(|x| r.starts_with(x))) {
+        return false;
+    }
+    // a doubled letter after a short vowel is one sound (bakker), unless the vowel is the schwa of -el, -en, -er
+    if last == r0 && !is_v(r0) && is_v(before) && !(n >= 3 && is_v(c[n - 3])) && !(matches!((before, last), ('e', 'l' | 'n' | 'r')) && nvowels(l) > 1) {
+        return false;
+    }
+    if is_v(r0) && (r.chars().count() <= 5 || n < 6 && (l.starts_with("ge") || l.starts_with("be"))) {
+        return false;
+    }
+    (real_full_syllable(l) || l.ends_with("en") || l.ends_with("er") || l.ends_with("el"))
+        && nvowels(l) > 0
+        && (!matches!(last, 'v' | 'z' | 'j' | 'q') || l.ends_with("ij"))
+        && !(last == before && !is_v(last))
+        && !(nvowels(l) == 1 && last == 'e' && !matches!(before, 'e' | 'i' | 'o'))
+}
+
+/// The seam of a compound: before the longest known second member, else after a known first one.
+fn seam(w: &str) -> Option<usize> {
+    let cuts: Vec<usize> = w.char_indices().map(|x| x.0).collect();
+    let n = cuts.len();
+    if n < 6 || members().contains_key(w) || NO_SEAM.iter().any(|x| w.ends_with(x)) {
+        return None;
+    }
+    let from = |k: usize| k.max(n.saturating_sub(MEMBER_MAX));
+    let loan = LOAN_TAIL.iter().any(|x| w.ends_with(x));
+    let short = |i: usize| {
+        let (l, r) = w.split_at(cuts[i]);
+        members().get(r) == Some(&0) && ["", "s", "en"].iter().any(|e| l.strip_suffix(e).is_some_and(|x| x.chars().count() >= 3 && is_member(x)))
+    };
+    if let Some(i) = (from(4)..n - 2).find(|&i| short(i)).or_else(|| (from(3)..n - 2).find(|&i| is_member(&w[cuts[i]..]) && left_ok(&w[..cuts[i]], &w[cuts[i]..]) && !(loan && !known_left(&w[..cuts[i]])))) {
+        // a prefix belongs to the second member: ongedierte|bestrijding
+        let l = &w[..cuts[i]];
+        let bare = ["be", "ge", "ver"].iter().find_map(|p| l.strip_suffix(p)).filter(|x| x.len() > 3 && x.ends_with('e') && nvowels(x) > 1 && !known_left(l));
+        return Some(bare.map_or(cuts[i], str::len));
+    }
+    // a second member with a prefix: levens|onderhoud, aard|verschuiving
+    let prefixed = |i: usize| {
+        let (l, r) = w.split_at(cuts[i]);
+        let pre = ["aan", "uit", "onder", "over", "in", "op", "af", "om", "ver", "be", "ge", "ont"];
+        pre.iter().any(|p| r.strip_prefix(p).is_some_and(|x| x.chars().count() >= 4 && is_member(x) && valid_onset(x)))
+            && ["", "s", "en", "e"].iter().any(|e| l.strip_suffix(e).is_some_and(is_member))
+    };
+    if let Some(i) = (from(3)..n.saturating_sub(5)).find(|&i| prefixed(i)) {
+        return Some(cuts[i]);
+    }
+    // a known first member before an unlisted one: arbeids|ethos
+    (4..n.saturating_sub(3).min(MEMBER_MAX)).rev().find(|&i| open_right(w, cuts[i])).map(|i| cuts[i])
+}
+
+fn open_right(w: &str, at: usize) -> bool {
+    let (l, r) = w.split_at(at);
+    let (last, r0) = (l.chars().last().unwrap_or('#'), r.chars().next().unwrap_or('#'));
+    // perspectief, autoritair, autopsie
+    if ["perspe", "autorit", "autops"].iter().any(|x| w.starts_with(x)) {
+        return false;
+    }
+    if is_v(r0) || !valid_onset(r) || !real_full_syllable(r) || last == r0 || last == 'c' || last == 's' && r.starts_with("ch") {
+        return false;
+    }
+    if matches!(last, 'b' | 'd' | 'g' | 'k' | 'p' | 't' | 'f' | 'v') && matches!(r0, 'r' | 'l' | 'h') || matches!(r0, 'n' | 'j') || r.starts_with("tj") || r.starts_with("sj") {
+        return false;
+    }
+    if NOT_A_MEMBER.iter().any(|x| r.starts_with(x)) {
+        return false;
+    }
+    // -ten-, -der-, -kens-: the ending of the first word, not the start of a second
+    let c: Vec<char> = r.chars().skip_while(|&x| !is_v(x)).take(3).collect();
+    if c.len() > 1 && c[0] == 'e' && matches!(c[1], 'n' | 'r' | 'l' | 'm' | 's') && !c.get(2).is_some_and(|&x| is_v(x)) {
+        return false;
+    }
+    let listed = |x: &str| members().get(x) == Some(&2);
+    listed(l) || ["s", "en"].iter().any(|e| l.strip_suffix(e).is_some_and(|x| x.chars().count() >= 4 && listed(x)))
+}
+
+/// Seams that the letters show without a word list, for a word that does not start with a prefix: after -heids- -teits- -schaps- -ings-;
+/// before -achtig; before zestig, zeventig in a number word, which are said with s there; between two equal consonants
+/// after a long vowel (oog|getuige), which Dutch does not write inside one word.
+fn plain_seam(w: &str) -> Option<usize> {
+    for x in ["heids", "teits", "schaps", "ings"] {
+        if let Some(i) = w.find(x) {
+            let (l, r) = w.split_at(i + x.len());
+            let ok = w[..i].chars().count() >= 3 && nvowels(&w[..i]) > 0 && r.chars().count() >= 3;
+            if ok && !r.starts_with(['c', 't', 'p', 'k']) && valid_onset(r) && has_full_syllable(r) {
+                return Some(l.len());
+            }
+        }
+    }
+    if let Some(i) = w.rfind("achtig") {
+        let l = &w[..i];
+        if matches!(&w[i + 6..], "" | "e" | "er" | "heid" | "ste" | "st") && l.chars().count() >= 3 && nvowels(l) > 0 && !["kr", "pr", "kl", "acht", "mach", "ent", "ënt", "reus"].iter().any(|x| l.ends_with(x)) {
+            return Some(i);
+        }
+    }
+    let c: Vec<(usize, char)> = w.char_indices().collect();
+    for k in 2..c.len().saturating_sub(3) {
+        let (b, x) = c[k + 1];
+        let two: String = [c[k - 2].1, c[k - 1].1].iter().collect();
+        // the i of oui is a glide (patrouille)
+        let oui = two == "ui" && k > 2 && c[k - 3].1 == 'o';
+        if !oui && x == c[k].1 && matches!(x, 'b' | 'd' | 'f' | 'g' | 'k' | 'l' | 'm' | 'n' | 'p' | 'r' | 's' | 't') && matches!(two.as_str(), "aa" | "ee" | "oo" | "uu" | "oe" | "eu" | "ui" | "ij" | "ei" | "ou" | "au" | "ie") {
+            let r = &w[b..];
+            if valid_onset(r) && has_full_syllable(r) && !["el", "er", "en"].iter().any(|e| r[x.len_utf8()..].starts_with(e)) {
+                return Some(b);
+            }
+        }
+    }
+    None
+}
+
+/// Phonemize a word with its morphology: prefixes first, then the stem. `|` marks a seam for `finalize`.
 const FUNC: &[&str] = &["de", "het", "een", "er", "je", "ze", "we", "me", "te", "en", "u", "ge", "op", "in", "om", "aan", "uit", "bij", "na", "mee", "toe", "af", "weg", "voor", "door", "over", "onder", "tegen"];
 
 fn analyze(w: &str, depth: usize) -> String {
@@ -679,8 +1094,15 @@ fn analyze(w: &str, depth: usize) -> String {
             if *p == "er" && !ER_STEMS.iter().any(|s| rem.starts_with(s)) {
                 continue;
             }
+            if *p == "be" && matches!(rem, "ker" | "kers" | "kertje" | "kertjes") {
+                continue; // beker
+            }
             if *p == "ge" && (rem.starts_with("ving") || rem.starts_with("ner")) {
                 continue; // om-geving, wet-geving
+            }
+            // geologie, geografie, geometrie: the Greek geo-, not ge- + o (geopend, geordend)
+            if *p == "ge" && rem.strip_prefix('o').is_some_and(|x| ["log", "graf", "metr", "poli", "fys", "ther", "centr", "morf", "magn", "dri"].iter().any(|y| x.starts_with(y))) {
+                continue;
             }
             if *p == "ont" && rem.starts_with('v') {
                 return format!("{ph}f{}", analyze(&rem[1..], depth + 1)); // ontvangen: ɔntf
@@ -689,7 +1111,8 @@ fn analyze(w: &str, depth: usize) -> String {
         }
         for p in PREFIX_STRESSED {
             let Some(rem) = w.strip_prefix(p) else { continue };
-            if !valid_onset(rem) {
+            // meester|schap is no mee + ster
+            if !valid_onset(rem) || *p == "mee" && rem.starts_with("ster") {
                 continue;
             }
             let rc = rem.chars().next().unwrap_or('#');
@@ -724,15 +1147,61 @@ fn analyze(w: &str, depth: usize) -> String {
                 _ => stem(p),
             };
             let tail = analyze(rem, depth + 1);
-            return format!("{head}{}", secondary(&tail));
+            // a stress-attracting suffix keeps the main stress after a separable prefix: uitgeverij, informeren,
+            // ingewikkeld is not (Booij, The Phonology of Dutch: -erij, -eren, -ief, -iteit, -atie carry main stress)
+            let strong = ["erij", "erijen", "ief", "ieve", "ieven", "eerd", "eerde", "eerden", "eert", "iteit", "iteiten", "atie", "aties", "isme", "ismen"]
+                .iter()
+                .any(|x| rem.ends_with(x))
+                || rem.strip_suffix("eren").is_some_and(|b| b.chars().count() >= 3 && !eren_schwa(b));
+            if strong && tail.contains('ˈ') {
+                return format!("{}|{tail}", secondary(&head));
+            }
+            // mis|doen, af|doen keep the voice their prefix has before d
+            let seam = if matches!((*p, rc), ("mis" | "af", 'd')) { "" } else { "|" };
+            return format!("{head}{seam}{}", secondary(&tail));
         }
     }
     // -heid / -heden keep the stem intact (zekerheid); h is a morpheme boundary
     for (suf, ph) in [("heden", "heːdən"), ("heids", "hɛɪts"), ("heid", "hɛɪt")] {
         if let Some(stem) = w.strip_suffix(suf) {
             if nvowels(stem) >= 1 {
-                return format!("{}{ph}", analyze(stem, depth + 1));
+                return format!("{}|{ph}", analyze(stem, depth + 1));
             }
+        }
+    }
+    if depth < 4 {
+        if let Some(i) = ["zestig", "zeventig"].iter().filter_map(|x| w.find(x)).min().filter(|&i| i > 3 && (w[..i].ends_with("en") || w[..i].ends_with("ën"))) {
+            let tail = secondary(&analyze(&w[i..], depth + 1));
+            return format!("{}|s{}", analyze(&w[..i], depth + 1), &tail[1..]);
+        }
+        if let Some(i) = plain_seam(w) {
+            // the linking s after -ing, -heid is not part of the ending
+            let (l, link) = match w[..i].strip_suffix('s') {
+                Some(l) if ["heid", "teit", "schap", "ing"].iter().any(|x| l.ends_with(x)) => (l, "s"),
+                _ => (&w[..i], ""),
+            };
+            return format!("{}{link}|{}", analyze(l, depth + 1), secondary(&analyze(&w[i..], depth + 1)));
+        }
+        if let Some(i) = seam(w) {
+            let l = &w[..i];
+            let mut a = analyze(l, depth + 1);
+            // for|meel, favo|riet, digi|tale: a loan with a stressed ending that looks like a word, when the first part is none
+            if LOAN_MEMBER.contains(&&w[i..]) && !["", "s", "en"].iter().any(|e| l.strip_suffix(e).is_some_and(is_member)) {
+                let one = stem(w);
+                if one.find('ˈ').is_some_and(|k| nuclei(&one[..k]).len() == nuclei(&a).len()) {
+                    return one;
+                }
+            }
+            let b = analyze(&w[i..], depth + 1);
+            // daar|achter, inder|tijd: these adverbs have the stress on the second part
+            if depth == 0 && ["daar", "waar", "hier", "naar", "der", "inder", "dit"].contains(&l) && b.contains('ˈ') {
+                return format!("{}|{b}", a.replace('ˈ', ""));
+            }
+            // wel|vaart, zij|kant: a weak word has the stress as a first part
+            if !a.contains('ˈ') && let Some(&k) = nuclei(&a).first() {
+                a.insert(k, 'ˈ');
+            }
+            return format!("{a}|{}", secondary(&b));
         }
     }
     stem(w)
@@ -887,14 +1356,19 @@ fn open_before(cl: &str, next_vowel: bool) -> bool {
 
 /// Stress-attracting suffixes: (suffix, index of the stressed vowel group counted from the end).
 const STRESS_SUFFIX: &[(&str, usize)] = &[
+    ("erings", 2), ("erne", 2), ("elle", 2), ("ette", 2), ("esse", 2), ("enne", 2),
     ("ië", 3), ("iteiten", 2), ("iteit", 1), ("aties", 2), ("atie", 2), ("ische", 3), ("isch", 2), ("ismen", 2), ("isme", 2),
     ("isten", 2), ("ist", 1), ("uren", 2), ("uur", 1), ("eringen", 3), ("ering", 2), ("eren", 2), ("erijen", 2), ("erij", 1),
     ("ties", 2), ("tie", 2), ("sies", 2), ("sie", 2), ("cie", 2), ("ieën", 2), ("ieuze", 2), ("ieus", 1), ("ieke", 2),
     ("iek", 1), ("iers", 1), ("ier", 1), ("eel", 1), ("ele", 2), ("eurs", 1), ("eur", 1), ("euse", 2), ("euze", 2),
     ("eus", 1), ("onen", 2), ("oon", 1), ("aal", 1), ("ale", 2), ("aten", 2), ("aat", 1), ("ine", 2), ("ijnen", 2),
     ("ijn", 1), ("ein", 1), ("oenen", 2), ("oen", 1), ("eau", 1), ("ese", 2), ("ees", 1), ("eten", 2), ("eet", 1),
-    ("anten", 2), ("ant", 1), ("enten", 2), ("ent", 1), ("ijen", 2), ("ij", 1), ("aire", 2), ("air", 1), ("age", 2),
+    ("anten", 2), ("ant", 1), ("enten", 2), ("ent", 1), ("istente", 2), ("petente", 2), ("potente", 2), ("quente", 2), ("llente", 2), ("manente", 2), ("minente", 2), ("gente", 2), ("cente", 2), ("dente", 2), ("ijen", 2), ("ij", 1), ("aire", 2), ("air", 1), ("age", 2),
     ("ade", 2), ("ure", 2), ("ose", 2), ("oot", 1), ("oom", 1), ("iet", 1), ("ique", 2), ("ie", 1),
+    // adjectives in -ief (creatief, actief) and the participles of the stressed -eren verbs (gecontroleerd)
+    ("ieven", 2), ("ieve", 2), ("ief", 1), ("eerden", 2), ("eerde", 2), ("eerd", 1), ("eert", 1),
+    // Romance -es (proces, adres, succes) and the stressed feminine -es (prinses, lerares), with the plural -essen
+    ("essen", 2), ("es", 1),
 ];
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -959,8 +1433,51 @@ fn after_vowel(c: &[char], i: usize) -> bool {
     i > 0 && is_v(c[i - 1])
 }
 
+/// Old spellings of names: ae is aa (Haelen, Lockaert), the j of aaij, ooij, uij, eij is part of the glide (Ravenswaaij,
+/// Kuijpers); and the linking -en- before gr (kolen|gruis), where ng is not one sound (written ĝ here).
+fn old_letters(w: &str) -> String {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    let vowel = |k: usize| k < n && matches!(c[k], 'a' | 'e' | 'i' | 'o' | 'u');
+    let mut out = String::with_capacity(w.len());
+    let mut i = 0;
+    while i < n {
+        let two = |a: char, b: char| c[i] == a && i + 1 < n && c[i + 1] == b;
+        if two('a', 'e') && i + 2 < n && !is_v(c[i + 2]) && c[i + 2] != 'x' && !(i > 0 && (vowel(i - 1) || c[i - 1] == 'q')) {
+            out.push_str("aa");
+            i += 2;
+        } else if two('i', 'j') && i > 0 && (matches!(c[i - 1], 'u' | 'e') || i > 1 && matches!((c[i - 2], c[i - 1]), ('a', 'a') | ('o', 'o'))) {
+            out.push('i');
+            i += 2;
+        } else if two('n', 'g') && i > 2 && c[i - 1] == 'e' && !vowel(i - 2) && i + 3 < n && c[i + 2] == 'r' && vowel(i + 3) {
+            out.push_str("nĝ");
+            i += 2;
+        } else {
+            out.push(c[i]);
+            i += 1;
+        }
+    }
+    out
+}
+
+/// Greek and Latin first elements that end in a vowel: an s after them starts the second one and stays voiceless
+/// (biseks, para|siet, dino|saurus).
+const NEOCLASSICAL: &[&str] = &[
+    "mono", "auto", "foto", "micro", "macro", "tele", "bio", "neo", "retro", "anti", "hyper", "super", "metro", "homo", "hetero", "para", "pseudo", "psycho",
+    "elektro", "radio", "video", "kilo", "mini", "multi", "semi", "euro", "aero", "agro", "hydro", "thermo", "geo", "astro", "cardio", "neuro", "proto",
+    "poly", "ultra", "infra", "extra", "contra", "turbo", "crypto", "dino",
+];
+
+/// Is ou the French u here (route, tour, coup, boulevard, douche, camouflage)? Dutch has its own ou before d, t, w, s, k.
+fn french_ou(before: &str, cd: &str, after: &str, has_next: bool) -> bool {
+    matches!(cd.chars().next(), Some('r' | 'p' | 'l' | 'v' | 'b' | 'f' | 'q' | 'g'))
+        || matches!(cd, "ch" | "ss" | "k")
+        || cd == "s" && has_next && ["sin", "sel", "sia"].iter().any(|x| after.starts_with(x))
+        || before.ends_with('r') && (after.starts_with("te") || after.starts_with("ti"))
+}
+
 fn stem(w: &str) -> String {
-    let w = rewrite(w);
+    let w = rewrite(&old_letters(w));
     let c: Vec<char> = w.chars().collect();
     let u = units(&c);
     let vi: Vec<usize> = (0..u.len()).filter(|&k| u[k].v).collect();
@@ -1021,6 +1538,8 @@ fn stem(w: &str) -> String {
             let erij = cd == "r" && ij_at == Some(k + 1);
             let is_tail = if last {
                 final_schwa(on, cd)
+            } else if cd == "r" && kind[k + 1] == K::Ig {
+                true // -erig: huiverig, slaperig
             } else {
                 (next_schwa || erij)
                     // -erlijk: the e before r + lijk is a schwa (meesterlijk, innerlijk, herderlijk)
@@ -1053,6 +1572,10 @@ fn stem(w: &str) -> String {
     let mut stress: Option<usize> = None;
     let wb: String = c.iter().map(|&x| if x == 'ë' { x } else { base(x) }).collect();
     for (suf, from_end) in STRESS_SUFFIX {
+        // compounds of brief, dief, lief (liefdesbrief)
+        if *suf == "ief" && ["brief", "dief", "elief"].iter().any(|x| w.ends_with(x)) && w != "relief" {
+            continue;
+        }
         if wb.len() <= suf.len() + 1 || !wb.ends_with(suf) {
             continue;
         }
@@ -1061,6 +1584,12 @@ fn stem(w: &str) -> String {
         }
         let cand = m - from_end;
         if cand == 0 {
+            break;
+        }
+        if *suf == "es" && (m < 2 || wb.ends_with("jes") || wb.ends_with("ges") || wb.ends_with("ees") || wb.ends_with("ies")) {
+            break; // diminutive plural -tjes, native dinges; ee / ie are other vowels
+        }
+        if *suf == "essen" && m < 3 {
             break;
         }
         if *suf == "ië" {
@@ -1100,6 +1629,8 @@ fn stem(w: &str) -> String {
             let first = idx == 0;
             let last = idx + 1 == u.len();
             let mut s: String = un.s.clone();
+            let head: String = u[..idx].iter().map(|x| x.s.as_str()).collect();
+            let tail: String = u[idx + 1..].iter().map(|x| x.s.as_str()).collect();
             // -tie / -ties: t -> ts after a vowel, s after a consonant; -sie after r/n -> zi
             let final_ie = next_v
                 && ((next_letters == "ie" && (idx + 2 == u.len() || (idx + 3 == u.len() && u[idx + 2].s == "s")))
@@ -1115,9 +1646,10 @@ fn stem(w: &str) -> String {
             }
             let prev_letters: &str = if prev_v { u[idx - 1].s.as_str() } else { "" };
             // -isch(e): sch -> s, the i stays i
-            if s.starts_with("sch") && prev_v && prev_letters == "i" && (last || (next_letters == "e" && idx + 2 == u.len())) {
+            let ischer = next_letters == "e" && idx + 3 == u.len() && matches!(u[idx + 2].s.as_str(), "r" | "rs");
+            if s.starts_with("sch") && prev_v && prev_letters == "i" && (last || (next_letters == "e" && idx + 2 == u.len()) || ischer) {
                 out.push('s');
-                out.push_str(&cons(&s[3..], Ctx { prev_v: false, next_v, first: false, last, next_letters, prev_letters: "" }));
+                out.push_str(&cons(&s[3..], Ctx { prev_v: false, next_v, first: false, last, next_letters, prev_letters: "", before: "", after: "" }));
                 continue;
             }
             if s == "gn" && prev_v && ((next_letters == "e" && idx + 2 == u.len()) || (next_letters == "ie" && idx + 2 == u.len())) {
@@ -1129,7 +1661,7 @@ fn stem(w: &str) -> String {
                 out.push('ʒ');
                 continue;
             }
-            out.push_str(&cons(&s, Ctx { prev_v, next_v, first, last, next_letters, prev_letters }));
+            out.push_str(&cons(&s, Ctx { prev_v, next_v, first, last, next_letters, prev_letters, before: &head, after: &tail }));
             continue;
         }
         let k = vi.iter().position(|&x| x == idx).unwrap();
@@ -1141,17 +1673,28 @@ fn stem(w: &str) -> String {
         let hiatus = has_next && cd.is_empty();
         let mut ph: String = match kind[k] {
             K::Schwa | K::Ig | K::Lijk => "ə".to_string(),
+            // -ig- before a consonant of an ending or a second member: beledigbaar, heiligschennis
+            K::Full if l == "i" && k >= 1 && !stressed && has_next && !onset(k).is_empty() && cd.starts_with('g') && matches!(cd.chars().nth(1), Some('b' | 's' | 'v' | 'j' | 't' | 'd')) => "ə".to_string(),
             K::Full => {
                 if plain_e(k) {
                     let next_i = k + 1 < m && letters(k + 1).starts_with('i');
                     let next_ing = ing_at == Some(k + 1);
-                    if hiatus {
+                    // before -isch, -isme, -ist, -iek the syllable is open and full: magnetisch, hellenisme
+                    let romance = open && cd.chars().count() == 1 && {
+                        let r: String = c[unit_start(&u, idx) + 2..].iter().collect();
+                        ["isch", "isme", "ist", "iek"].iter().any(|x| r.starts_with(x))
+                    };
+                    if hiatus || romance && k > 0 && k + 1 < m && !stressed {
                         "eː".to_string()
                     } else {
                         // a Latin prefix is not a stem: no linker after con-/com-/dis-/ex-/pro-/trans- (consensus, condensator)
                         let latin_prefix = k == 1 && ["con", "com", "kon", "kom", "dis", "ex", "pro", "trans"].iter().any(|p| wb.starts_with(p));
                         e_quality(k, m, stressed, open, &kind, cd, next_i, next_ing, prev_reduced, k > 0 && k - 1 == stress && !latin_prefix)
                     }
+                } else if l == "ou" && french_ou(&before(k), cd, &c[unit_start(&u, idx) + 2..].iter().collect::<String>(), has_next) {
+                    "u".to_string()
+                } else if l == "y" && (matches!(cd, "c" | "t" | "l" | "sc" | "s") || ["ch", "cl", "ss", "st"].iter().any(|x| cd.starts_with(x)) && cd != "st") {
+                    "i".to_string() // y is i in a closed syllable too: psychose, systeem, acryl
                 } else if l == "ai" && cd.starts_with('r') {
                     "ɛː".to_string()
                 } else if l == "i" && cd.starts_with("sch") && (!has_next || (k + 2 == m && kind[k + 1] == K::Schwa)) {
@@ -1165,7 +1708,8 @@ fn stem(w: &str) -> String {
         if hiatus {
             // glide into the next vowel: ide-j-aal, draai-j-en, mooi-j-er, nieu-ʋ-e
             match l {
-                "ieuw" => {
+                // nieuwe has the glide ʋ, other words keep the diphthong (vernieuwen, Nieuwegein)
+                "ieuw" if w == "nieuwer" || w == "nieuwere" || w.ends_with("nieuwe") => {
                     ph.pop();
                     ph.push('ʋ');
                 }
@@ -1196,13 +1740,13 @@ fn final_schwa(onset: &str, coda: &str) -> bool {
         "" | "n" | "r" | "nd" | "rd" | "rs" | "ls" | "ms" | "rt" | "nds" | "rds" | "lds" | "nts" | "tj" | "tjs" => true,
         "m" => last != 'h',
         "nt" => last == 'k',
-        "l" => !matches!(last, 'c' | 'w' | 'n' | '#') && !onset.ends_with("st") && !onset.ends_with("sp"),
+        "l" => !matches!(last, 'c' | 'w' | 'n' | '#'),
         "s" => {
             let oc: Vec<char> = onset.chars().collect();
             match oc.len() {
                 0 => false,
                 1 => !matches!(oc[0], 'r' | 'c' | 's'),
-                2 if oc[1] == 'j' => true,
+                n if oc[n - 1] == 'j' => true,
                 _ => oc[oc.len() - 1] == oc[oc.len() - 2] && oc[oc.len() - 1] != 'c',
             }
         }
@@ -1303,6 +1847,9 @@ struct Ctx<'a> {
     last: bool,
     next_letters: &'a str,
     prev_letters: &'a str,
+    /// the letters of the word before and after the group
+    before: &'a str,
+    after: &'a str,
 }
 
 /// Phones of a consonant letter group (voicing is settled later in `finalize`).
@@ -1341,7 +1888,7 @@ fn cons(s: &str, cx: Ctx) -> String {
                 }
                 let diph = matches!(cx.prev_letters, "ei" | "ij" | "ui" | "ou" | "au" | "ouw" | "auw" | "aai" | "ooi" | "oei" | "eeuw" | "ieuw" | "uw" | "ai" | "oi" | "uy" | "ay" | "ey" | "oy");
                 let ese = cx.prev_letters == "ee" && cx.next_letters == "e";
-                if n == 1 && cx.prev_v && cx.next_v && !cx.first && !diph && !ese {
+                if n == 1 && cx.prev_v && cx.next_v && !cx.first && !diph && !ese && !NEOCLASSICAL.contains(&cx.before) {
                     out.push('z');
                 } else {
                     out.push('s');
@@ -1372,6 +1919,7 @@ fn cons(s: &str, cx: Ctx) -> String {
                 let front = i + 1 == n && front_next;
                 out.push(if front { 's' } else { 'k' });
             }
+            'ĝ' => out.push('ɣ'),
             'g' => {
                 if nx == 'h' {
                     out.push('ɣ');
@@ -1390,14 +1938,16 @@ fn cons(s: &str, cx: Ctx) -> String {
                     i += 2;
                     continue;
                 }
-                if nx == 'k' || (nx == 'c' && !(i + 2 == n && front_next) && n2 != 'h') {
+                if matches!(nx, 'k' | 'x' | 'q') || (nx == 'c' && !(i + 2 == n && front_next) && n2 != 'h') {
                     out.push('ŋ');
                 } else {
                     out.push('n');
                 }
             }
             't' => {
-                if nx == 'h' && i == 0 {
+                // th is t in loans (synthese, ortho-); t + h at a seam keeps both (Houthem, vasthoudend)
+                let rest = || format!("{}{}", c[i + 2..].iter().collect::<String>(), cx.after);
+                if nx == 'h' && (i == 0 || !(rest() == "em" || ["oud", "ui", "oe", "orst", "ar", "al", "an", "ist", "oo", "ei", "am"].iter().any(|x| rest().starts_with(x)))) {
                     out.push('t');
                     i += 2;
                     continue;
@@ -1426,6 +1976,11 @@ fn cons(s: &str, cx: Ctx) -> String {
             'x' => out.push_str("ks"),
             'w' => out.push(if cx.first && i == 0 && nx == 'r' { 'v' } else { 'ʋ' }),
             'y' => out.push('j'),
+            'r' if nx == 'h' && cx.first && i == 0 => {
+                out.push('r'); // Rhenen, rho
+                i += 2;
+                continue;
+            }
             'h' => {
                 if !(cx.last && i + 1 == n && cx.prev_v) {
                     out.push('h');
@@ -1464,9 +2019,15 @@ fn is_cons_ph(c: char) -> bool {
 }
 
 /// Final devoicing, cluster voicing assimilation, doubled consonants, dj -> tj.
+/// A `|` is a seam: an obstruent before it is final (wind|roos, oog|arts), and an l or r after it starts its own syllable.
 fn finalize(p: &str) -> String {
     let mut c: Vec<char> = Vec::with_capacity(p.len());
-    for ch in p.chars() {
+    let all: Vec<char> = p.chars().collect();
+    for (i, &ch) in all.iter().enumerate() {
+        if ch == '|' {
+            continue;
+        }
+        let ch = if all.get(i + 1) == Some(&'|') { devoice(ch) } else { ch };
         if is_cons_ph(ch) && c.last() == Some(&ch) {
             continue; // doubled letters (bedden, hebben) and boundary geminates (uittrekken)
         }
@@ -1495,7 +2056,7 @@ fn finalize(p: &str) -> String {
     }
     // progressive: fricative after a voiceless obstruent
     for i in 1..n {
-        if matches!(c[i], 'v' | 'z' | 'ɣ') && voiceless(c[i - 1]) && !(c[i] == 'z' && c[i - 1] == 'x') {
+        if matches!(c[i], 'v' | 'z' | 'ɣ') && voiceless(c[i - 1]) {
             c[i] = devoice(c[i]);
         }
         if c[i] == 'j' && c[i - 1] == 'd' && i + 1 < n && c[i + 1] == 'ə' && i + 2 == n {
@@ -1563,15 +2124,15 @@ mod tests {
     fn schwa_and_morphology() {
         for (w, p) in [
             ("gegeven", "ɣəɣˈeːvən"), ("beter", "bˈeːtər"), ("gevel", "ɣˈeːvəl"), ("verder", "vˈɛrdər"), ("bezoek", "bəzˈuk"),
-            ("werkgever", "ʋˈɛrkxeːvər"), ("werknemer", "ʋˈɛrkneːmər"), ("wetenschap", "ʋˈeːtənsxɑp"), ("medewerker", "mˈeːdəʋɛrkər"),
+            ("werkgever", "ʋˈɛrkxˌeːvər"), ("werknemer", "ʋˈɛrkneːmər"), ("wetenschap", "ʋˈeːtənsxɑp"), ("medewerker", "mˈeːdəʋˌɛrkər"),
             ("leveren", "lˈeːvərən"), ("studeren", "stydˈeːrən"), ("kinderen", "kˈɪndərən"), ("regelen", "rˈeːɣələn"),
             ("vriendelijk", "vrˈindələk"), ("mogelijk", "mˈoːɣələk"), ("eigenlijk", "ˈɛɪɣənlək"), ("gelijk", "ɣəlˈɛɪk"),
             ("twintig", "tʋˈɪntəx"), ("weinig", "ʋˈɛɪnəx"), ("nodige", "nˈoːdəɣə"), ("mogelijkheid", "mˈoːɣələkhɛɪt"),
-            ("ontwikkeling", "ɔntʋˈɪkəlɪŋ"), ("onafhankelijk", "ˈɔnˌɑfhˌɑŋkələk"), ("ongeveer", "ˈɔnɣəvˌeːr"), ("aangeven", "ˈaːnɣˌeːvən"),
+            ("ontwikkeling", "ɔntʋˈɪkəlɪŋ"), ("onafhankelijk", "ˌɔnˌɑfhˈɑŋkələk"), ("ongeveer", "ˌɔnɣəvˈeːr"), ("aangeven", "ˈaːnɣˌeːvən"),
             ("interessant", "ɪntərɛsˈɑnt"), ("universiteit", "ˌynivɛrsitˈɛɪt"), ("telefoon", "teːləfˈoːn"),
             ("generaal", "ɣeːnərˈaːl"), ("materiaal", "maːteːriˈaːl"), ("student", "stydˈɛnt"), ("energie", "eːnərʒˈi"),
             ("economie", "eːkoːnoːmˈi"), ("familie", "fˈaːmili"), ("regering", "rəɣˈeːrɪŋ"), ("verandering", "vərˈɑndərɪŋ"),
-            ("eenentwintig", "ˈeːnəntʋɪntəx"), ("zevenentwintig", "zˈeːvənəntʋɪntəx"),
+            ("eenentwintig", "ˈeːnəntʋˌɪntəx"), ("zevenentwintig", "zˈeːvənəntʋˌɪntəx"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
@@ -1583,13 +2144,36 @@ mod tests {
             // ë before a closing r is a schwa; -ëren keeps the stressed eː
             ("belgiër", "bˈɛlɣiər"), ("stratiër", "strˈaːtiər"),
             // linking -es- / -ens- right after the stressed syllable
-            ("dameshoed", "dˈaːməshut"), ("rijtjeshuis", "rˈɛɪtjəshœys"),
+            ("dameshoed", "dˈaːməshˌut"), ("rijtjeshuis", "rˈɛɪtjəshˌœys"),
             // chl-/chr- are x, christ- stays kr
             ("chloor", "xlˈoːr"), ("chronisch", "xrˈoːnis"), ("christus", "krˈɪstɵs"), ("chris", "krˈɪs"),
             // no linker after a Latin prefix
             ("consensus", "kˈɔnsɛnsɵs"), ("condensator", "kˈɔndɛnsaːtɔr"),
             // consonant + u before -eren: stressed -éren
             ("evalueren", "eːvaːlyˈeːrən"), ("situeren", "sityˈeːrən"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn stress_of_adjectives() {
+        for (w, first) in [("afhankelijk", "ˌɑfhˈ"), ("onbekend", "ˌɔnbəkˈ"), ("ongewenst", "ˌɔnɣəʋˈ"), ("onafhankelijk", "ˌɔn"), ("steenachtig", "stˈ"), ("drieëntwintig", "drˈ"), ("ongeval", "ˈɔn"), ("waarschijnlijk", "ʋaːrsxˈ"), ("vriendelijk", "vrˈ"), ("klimaat", "klimˈ"), ("seizoenen", "sɛɪzˈ"), ("formeel", "fɔrmˈ"), ("landklimaat", "lˈ"), ("welvaart", "ʋˈ"), ("deskundigen", "dˌɛskˈ"), ("daarachter", "daːrˈ"), ("verwaarlozen", "vərʋˈ"), ("verkeersveiligheid", "vərkˈ"), ("onafhankelijkheid", "ˌɔn"), ("oorspronkelijke", "oːrsprˈ"), ("noodzakelijk", "noːtsˈ"), ("afschuwelijk", "ˌɑfsxˈ"), ("introductie", "ˌɪntroːdˈ"), ("inbraakpreventie", "ˈɪnbr"), ("inruilactie", "ˈɪnr"), ("inkomensgarantie", "ˈɪŋk"), ("klantvriendelijk", "klˈ"), ("onvriendelijk", "ˌɔnvrˈ"), ("inkomensafhankelijk", "ˈɪŋk"), ("misselijkheid", "mˈɪsələkhɛɪt"), ("resistente", "reːzɪstˈ")] {
+            assert!(word(w).starts_with(first), "{w} {}", word(w));
+        }
+    }
+
+    /// Compounds are cut before a known second member: the first word ends in a voiceless sound, the second keeps its
+    /// own vowels; Greek and French spellings, old names, stress of the one-syllable words of the table.
+    #[test]
+    fn seams_and_old_spellings() {
+        for (w, p) in [
+            ("aardverschuiving", "ˈaːrtfərsxœyvɪŋ"), ("boogschieten", "bˈoːxsxˌitən"), ("levensonderhoud", "lˈeːvənsˌɔndərhʌʊt"), ("kolengruis", "kˈoːlənɣrˌœys"),
+            ("persoonlijkheidsstoornis", "pˈɛrsoːnləkhɛɪtstˌoːrnɪs"), ("psychose", "psixˈoːsə"), ("synthese", "sɪntˈeːzə"), ("route", "rˈutə"), ("geologie", "ɣeːoːloːɣˈi"),
+            ("haelen", "hˈaːlən"), ("drieënzeventig", "drˈiənsˌeːvəntəx"), ("zeventig", "zˈeːvəntəx"),
+            ("zes", "zˈɛs"), ("tien", "tˈin"), ("twaalf", "tʋˈaːlf"), ("wraak", "vrˈaːk"), ("berlijn", "bɛrlˈɛɪn"), ("wellicht", "ʋɛlˈɪxt"), ("zetmeel", "zˈɛtmeːl"), ("de", "də"),
+            ("fabrikant", "faːbrikˈɑnt"), ("kapitaal", "kaːpitˈaːl"), ("digitaal", "diɣitˈaːl"), ("automaat", "ʌʊtoːmˈaːt"), ("diamant", "diaːmˈɑnt"), ("resistent", "reːzɪstˈɛnt"),
+            ("koffiekop", "kˈɔfikˌɔp"), ("wijngaarden", "ʋˈɛɪnɣˌaːrdən"), ("wetenschappers", "ʋˈeːtənsxɑpərs"), ("langzaam", "lˈɑŋzaːm"), ("bekers", "bˈeːkərs"), ("dagelijkse", "dˈaːɣələksə"), ("burgemeesterschap", "bˈɵrɣəmˌeːstərsxɑp"), ("verminderde", "vərmˈɪndərdə"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }
@@ -1604,6 +2188,24 @@ mod tests {
         assert_eq!(cardinal(2500), vec!["tweeduizend", "vijfhonderd"]);
         assert_eq!(cardinal(1_000_000), vec!["één", "miljoen"]);
         assert_eq!(cardinal(3_000_000_000), vec!["drie", "miljard"]);
-        assert_eq!(word("tweeëntwintig"), "tʋˈeːəntʋɪntəx");
+        assert_eq!(word("tweeëntwintig"), "tʋˈeːəntʋˌɪntəx");
     }
+
+    /// Romance suffix stress (-ief, -eerd(e), -es/-essen) also after a separable prefix with -eren/-erij; the
+    /// diminutive -tje is t + j.
+    #[test]
+    fn suffix_stress_tj() {
+        for (w, p) in [
+            ("actief", "ɑktˈif"),
+            ("gecontroleerd", "ɣəkɔntroːlˈeːrt"),
+            ("adres", "aːdrˈɛs"),
+            ("informeren", "ˌɪnfɔrmˈeːrən"),
+            ("puntje", "pˈɵntjə"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+        // native -es / diminutive plural stay initial
+        assert!(word("huisjes").starts_with("hˈ"));
+    }
+
 }

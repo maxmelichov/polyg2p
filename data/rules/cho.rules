@@ -5,10 +5,11 @@
 // Sources: Wikipedia "Choctaw language". The pitch accent is not written; the last syllable is stressed, the usual place
 // in nouns.
 // Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Choctaw" (E. Kickham): auah in the
-// teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on the digits are read.
+// teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on numbers are read in English.
 name = Choctaw
 script = Latn
 thousands = ,
+numbers = en-us
 include = cic
 gold = cho_latn_broad
 status = indicative
@@ -17,6 +18,8 @@ apostrophe = ʼ
 [classes]
 S = a i o ə ʊ
 LS = aː iː oː aː oː
+// the half-long vowels of cic.rules are the long ones of [post] here
+H = a i o ə ʊ
 V = a i o ə ʊ aː iː oː ãː ĩː õː
 
 [map]

@@ -1,0 +1,34 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plọs maínọs		CLDR 50 common/annotations/pcm.xml
+ge	bíg-pas ọ íkwọl		CLDR 50 common/annotations/pcm.xml
+le	smọ́l-pas ọ íkwọl		CLDR 50 common/annotations/pcm.xml
+gt	bíg-pas		CLDR 50 common/annotations/pcm.xml
+lt	smọ́l-pas		CLDR 50 common/annotations/pcm.xml
+ne	nọ́ dé íkwọl		CLDR 50 common/annotations/pcm.xml
+approx	niáli	before a number; CLDR dé niálí íkwọl names the sign	corrected: name of the sign; CLDR 50 common/annotations/pcm.xml
+times	taims		CLDR 50 common/annotations/pcm.xml
+div	divaid	name of the operation	CLDR 50 common/annotations/pcm.xml
+eq	íkwọ́ls to		CLDR 50 common/annotations/pcm.xml
+plus	plọs		CLDR 50 common/annotations/pcm.xml
+minus	maínọs		CLDR 50 common/annotations/pcm.xml
+hash	nọ́mba		CLDR 50 common/annotations/pcm.xml
+percent	Pasẹnt		CLDR 50 common/main/pcm.xml
+permille	Fọ Ích Taúzan		CLDR 50 common/main/pcm.xml
+degc	Digrí Sẹ́lsiọs|Digrís Sẹ́lsiọs	forms: one|other	CLDR 50 common/main/pcm.xml
+degf	Digrí Fárẹ́nhait|Digrís Fárẹ́nhait	forms: one|other	CLDR 50 common/main/pcm.xml
+deg	Digrii		CLDR 50 common/main/pcm.xml
+at	at		CLDR 50 common/annotations/pcm.xml
+amp	an		CLDR 50 common/main/pcm.xml; data/rules/pcm.rules
+slash	slash		CLDR 50 common/annotations/pcm.xml
+underscore	ọndadash		CLDR 50 common/annotations/pcm.xml
+dot	dọt		CLDR 50 common/annotations/pcm.xml
+sq2	Skwiá Míta		CLDR 50 common/main/pcm.xml
+cube	Kúbík Míta		CLDR 50 common/main/pcm.xml
+date_order	dmy		CLDR 50 common/main/pcm.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/pcm.xml
+months	Jénúári;Fẹ́búári;Mach;Éprel;Mee;Jun;Julai;Ọgọst;Sẹptẹ́mba;Ọktóba;Nọvẹ́mba;Disẹ́mba		CLDR 50 common/main/pcm.xml
+weekdays	Mọ́n=Mọ́ndè;Tiú=Tiúzdè;Wẹ́n=Wẹ́nẹ́zdè;Tọ́z=Tọ́zdè;Fraí=Fraídè;Sát=Sátọdè;Sọ́n=Sọ́ndè		CLDR 50 common/main/pcm.xml
+million_abbr	bn=Bíliọn;B=Bíliọn;M=Míliọn		CLDR 50 common/main/pcm.xml
+usd	dọ́la	CLDR US Dọ́la	corrected: word after a number; CLDR 50 common/main/pcm.xml
+eur	yúro	CLDR displayName Yúro	corrected: word after a number; CLDR 50 common/main/pcm.xml
+gbp	páund	CLDR Brítísh Páund	corrected: word after a number; CLDR 50 common/main/pcm.xml

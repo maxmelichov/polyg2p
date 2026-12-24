@@ -1,0 +1,193 @@
+// Yatzachi Zapotec (Oaxaca, Mexico) in the spelling of the dictionary: ch = [t͡ʃ] and c̱h = [t͡ʃʰ], x = [ʐ] and x̱ = [ʂ], z ž = [z ʒ] and s š = [s ʃ], j = [x], ɉ (ʝ) = the uvular [χ],
+// c qu = [kʰ], cw gw = [kʷ ɡʷ], p t = [pʰ tʰ], ll = [ʎ], ñ = [ɲ], ə = [ə], ' = [ʔ]; r is a trill at both ends of a word and written rr inside, else a tap.
+// ḻ ṉ are the strong (fortis) l n; the source writes them with a sign of breath and no length, so both pairs are read [l n] here.
+// y is read [j]; the table of the source puts a voiceless [ɕ] in its place, which is not followed.
+// The spelling hides: tone, which is not written; the difference of ḻ ṉ and l n is written but not shown here. Stress: never on ə, more is not stated; no mark.
+// Sources: Wikipedia "Yatzachi Zapotec" (table with each letter and its sound, strong and weak consonants, r, ə); fr.wikipedia "Zapotèque de Yatzachi" (alphabet of the
+// dictionary of 2000).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=zavNT), put together by the same pattern. Between the twenties the rest comes first and is written together: tapechoa 24,
+// x̱opeyon 46, gyonši'into 76. It has 18, 24, 27, 30, 36, 38, 39, 42, 44, 46, 50, 53, 70, 75, 76, 84 and 99; the others below 100 are formed like them. Mil is
+// Spanish, tmil for one thousand. Zero is Spanish.
+name = Yatzachi Zapotec
+alias = zapoteco-yatzachi zav-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u ə
+
+[text]
+' > ʼ / {letter}_
+
+[pre]
+[ꞌʔ´] > ʼ
+ḏ > d
+ʝ > ɉ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+// ü has a value of its own too: a letter that is only known inside gü would be read as a plain u everywhere
+ü > u
+ə > ə
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+c > kʰ
+c > s / _[eiéí]
+cw > kʷ
+ch > t͡ʃ
+c̱h > t͡ʃʰ
+c̱ > kʰ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíə]
+gü > ɡʷ
+gw > ɡʷ
+h > 0
+j > x
+jw > xʷ
+ɉ > χ
+ɉw > χʷ
+k > kʰ
+l > l
+ḻ > l
+ll > ʎ
+m > m
+n > n
+ṉ > n
+n > ŋ / _[gkq]
+ñ > ɲ
+p > pʰ
+qu > kʰ / _[eiéíə]
+q > kʰ
+r > ɾ
+r > r / #_ | _#
+rr > r
+s > s
+š > ʃ
+t > tʰ
+v > b
+w > w
+x > ʐ
+x̱ > ʂ
+y > j
+z > z
+ž > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: to
+2: c̱hopə
+3: šoṉə
+4: tap
+5: gueyə'
+6: x̱op
+7: gažə
+8: x̱on'
+9: ga
+10: ši
+11: šneɉ
+12: šižiṉ
+13: ši'iṉ
+14: žda'
+15: šino'
+16: ši'into
+17: ši'inc̱hopə
+18: ši'iṉšoṉ
+19: tgualɉ
+20: gaḻɉə
+21: tochoa
+22: c̱hopəchoa
+23: šoṉəchoa
+24: tapechoa
+25: gueyə'choa
+26: x̱opechoa
+27: gažəchoa
+28: x̱on'choa
+29: gachoa
+30: šichoa
+31: šneɉechoa
+32: šižiṉechoa
+33: ši'iṉechoa
+34: žda'choa
+35: šino'choa
+36: ši'intochoa
+37: ši'inc̱hopəchoa
+38: ši'inšoṉəchoa
+39: tgualɉechoa
+40: c̱hoa
+41: toeyon
+42: c̱hopəyon
+43: šoṉəyon
+44: tapeyon
+45: gueyə'yon
+46: x̱opeyon
+47: gažəyon
+48: x̱on'yon
+49: gayon
+50: šiyon
+51: šneɉeyon
+52: šižiṉeyon
+53: ši'iṉeyon
+54: žda'yon
+55: šino'yon
+56: ši'intoyon
+57: ši'inc̱hopəyon
+58: ši'inšoṉəyon
+59: tgualɉeyon
+60: gyon
+61: gyonto
+62: gyonc̱hopə
+63: gyonšoṉə
+64: gyontap
+65: gyongueyə'
+66: gyonx̱op
+67: gyongažə
+68: gyonx̱on'
+69: gyonga
+70: gyonši
+71: gyonšneɉ
+72: gyonšižiṉ
+73: gyonši'iṉ
+74: gyonžda'
+75: gyonšino'
+76: gyonši'into
+77: gyonši'inc̱hopə
+78: gyonši'inšoṉə
+79: gyontgualɉ
+80/20: taplalɉ[ >>]
+100: to gueyoa[ >>]
+200: << gueyoa[ >>]
+1000: tmil[ >>]
+2000: <%m< mil[ >>]
+1000000: =%none=
+// before mil two, four and seven end in a
+%m
+1: =%card=
+2: c̱hopa
+3: =%card=
+4: tapa
+5: =%card=
+7: gaža
+8: =%card=

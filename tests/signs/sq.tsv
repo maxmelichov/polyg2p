@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	2 × 3 = 6	dy herë tre është i barabartë me gjashtë	sq.wikipedia.org, Shumëzimi
+1	7 > 5	shtatë më e madhe se pesë	CLDR annotations/sq.xml
+1	−12 °C	minus dymbëdhjetë gradë Celsius	CLDR main/sq.xml units
+2	23.9.2026	njëzet e tre shtator dy mijë e njëzet e gjashtë	CLDR main/sq.xml dates
+2	më 9.10.2026	më nëntë tetor dy mijë e njëzet e gjashtë	CLDR main/sq.xml dates
+3	ora 7:00	ora shtatë	CLDR annotations/sq.xml
+3	ora 3:00	ora tre	CLDR annotations/sq.xml
+4	versioni 2.4.1	versioni dy pikë katër pikë një	CLDR annotations/sq.xml
+4	25 000	njëzet e pesë mijë	CLDR main/sq.xml numbers
+5	12 deri në 18	dymbëdhjetë deri në tetëmbëdhjetë	-
+5	rezultat 3 : 2	rezultat tre me dy	ordinary usage
+6	B12	bë dymbëdhjetë	letters by their names
+6	A4	a katër	letters by their names
+7	0700	zero shtatëqind	CLDR rbnf/sq.xml
+7	123 000	njëqind e njëzet e tre mijë	CLDR rbnf/sq.xml
+8	ana@posta.al	ana et posta pikë a lë	CLDR annotations/sq.xml
+8	/foto/ana	vijë e pjerrët foto vijë e pjerrët ana	sq.wikipedia.org, Pjesëtimi
+9	¼	një e katërta	CLDR rbnf/sq.xml
+9	½	gjysmë	CLDR rbnf/sq.xml
+10	50 p.K.	pesëdhjetë para Krishtit	CLDR main/sq.xml dates
+10	50 p.e.s.	pesëdhjetë para erës sonë	CLDR main/sq.xml dates
+11	1 %	një përqind	CLDR main/sq.xml units
+11	1 min	një minutë	CLDR main/sq.xml units

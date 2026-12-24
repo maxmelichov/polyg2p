@@ -1,0 +1,108 @@
+// Paamese (Paama, Vanuatu), the usual spelling. ng is ŋ, b d g have a nasal before them, a macron marks a long vowel.
+// Sources: T. Crowley, The Paamese language of Vanuatu (1982, Pacific Linguistics B-87), §2.1; T. Crowley, "Paamese", in: Comparative Austronesian Dictionary (1995),
+// archive.org/details/rosettaproject_pma_phon-1; Wikipedia "Paamese language" (macrons, y w).
+// v is v between vowels and before a long back vowel at the start of a word, f elsewhere. m̃ and ṽ are the labialised m and v of the north.
+// Not in the spelling: vowel length in most texts; stress, which tells words apart (no mark is written); i and u also stand for the glides.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Paamese" (T. Crowley): counting by twenties to 199. From 200 on
+// they are read in Bislama, the words people use today. Zero is Bislama siro.
+name = Paamese
+alias = paama
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+b > b / m_
+b > m b
+d > d / n_
+d > n d
+g > ŋ ɡ
+h > h
+k > k
+l > l
+m > m
+m̃ > mʷ
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v / [aeiouāēīōū]_[aeiouāēīōū]
+v > v / #_[ōū]
+v > f
+ṽ > vʷ
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tāi
+2: elu
+3: etel
+4: ehat
+5: elim
+6: lahitāi
+7: laulu
+8: lautel
+9: lauhat
+10: hālualim
+11: tāi dan >>
+20/20: hanu mau[ sav >>]
+40/20: hanu mau <<[ sav >>]
+200: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,107 @@
+// Kala Lagaw Ya (Kalau Lagau Ya, Kalau Kawau Ya and the other western and central dialects; Torres Strait, Queensland).
+// Sources: Wikipedia "Kalaw Lagaw Ya" (letters of the spellings in use, table letter = IPA, pronunciation of each letter); "Australian phonologies" (1981; archive.org
+// rosettaproject_mwp_phon-1): the consonants. Three spellings are read: that of Klokeid and Bani (aa oe ooe oo), that of the Saibai students (oe, no long vowels) and that with
+// accents (á é í ó ú long, ù ʊ, ò o, œ ə). e i o u without a sign are read short: many texts do not show the length.
+// th dh are dental; n and l too, which is not written. s z may be t͡ʃ d͡ʒ before a vowel, p k b g fricatives; the plain sound is written.
+// The stress is on the first or the second syllable and tells words apart; the spelling does not show it, so none is written.
+// Numbers: 1 and 2 have words, 3 to 5 are joined from them, for more English is used (R. Kennedy in E. Chan, "Numeral Systems of the World's Languages"): so are they read here.
+name = Kala Lagaw Ya
+alias = kalaw-lagaw-ya kalau-lagau-ya kalaw-kawaw-ya
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > ɔ
+aa > aː
+ee > eː
+ii > iː
+oo > ɔː
+uu > uː
+á > aː
+é > eː
+í > iː
+ó > ɔː
+ú > uː
+à > a
+ò > o
+òò > oː
+ù > ʊ
+ùù > ʊː
+oe > ə
+œ > ə
+ö > ə
+ooe > əː
+œœ > əː
+p > p
+b > b
+t > t
+d > d
+th > t̪
+dh > d̪
+k > k
+g > ɡ
+s > s
+z > z
+m > m
+n > n
+ng > ŋ
+l > l
+r > ɾ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: urapun
+2: ukasar
+3: uka modhabayg
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

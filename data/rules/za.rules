@@ -3,7 +3,8 @@
 // syllable cuts: tones are the last letter of the syllable (z j x q h), or p t k / b d g in stopped syllables.
 // Not in the spelling: new loans and names from Chinese (Gveilinz, denva) are said with the high rising tone ˧˥ where
 // no tone letter is written; they are read with the ˨˦ of native words here (24 and 35, the largest group of errors
-// on dev). Tone sandhi is not modelled.
+// on dev). Tone sandhi is not made: no table for the
+// standard was found, and in Mashan it depends on the parts of the sentence (Shen Li, Wei Tong 2022, www1.doshisha.ac.jp/~cjtl210).
 // Numbers: 0 to 10 are Wikipedia's table, 11 and 12 the month names of CLDR (za.xml). No source for larger numerals was
 // opened, so 13 and above are read digit by digit. The words for & and $ are CLDR's.
 name = Zhuang

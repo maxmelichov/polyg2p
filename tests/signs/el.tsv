@@ -1,0 +1,25 @@
+# type, input, expected words, source
+1	5 ± 2	πέντε συν-πλην δύο	CLDR annotations/el.xml
+1	18 ≥ 5	δεκαοκτώ μεγαλύτερο ή ίσο με πέντε	el.wikipedia.org, Ανισότητα
+1	12 ÷ 3	δώδεκα διά τρία	el.wikipedia.org, Πολλαπλασιασμός
+1	#1	αριθμός ένα	el.wikipedia.org, Αριθμός (σύμβολο)
+2	στις 23/09/2026	στις είκοσι τρεις Σεπτεμβρίου δύο χιλιάδες είκοσι έξι	CLDR main/el.xml dates
+2	στις 9/10	στις εννέα Οκτωβρίου	CLDR main/el.xml dates
+3	στις 7:30	στις επτά και τριάντα	CLDR annotations/el.xml
+3	στις 19:30	στις δεκαεννέα και τριάντα	ordinary usage
+4	έκδοση 2.4.1	έκδοση δύο τελεία τέσσερα τελεία ένα	CLDR annotations/el.xml
+4	25.000	είκοσι πέντε χιλιάδες	CLDR main/el.xml numbers
+5	λόγος 2:3	λόγος δύο προς τρία	el.wikipedia.org, Λόγος (μαθηματικά)
+5	κλίμακα 1:50.000	κλίμακα ένα προς πενήντα χιλιάδες	el.wikipedia.org, Λόγος (μαθηματικά)
+6	B12	βήτα δώδεκα	CLDR rbnf/el.xml; letters by their names
+6	Α4	άλφα τέσσερα	CLDR rbnf/el.xml; letters by their names
+7	210 410	διακόσια δέκα τετρακόσια δέκα	CLDR rbnf/el.xml
+7	07700	μηδέν εβδομήντα επτά μηδέν μηδέν	CLDR rbnf/el.xml
+8	άννα@σχολείο.ελ	άννα παπάκι σχολείο τελεία ελ	CLDR annotations/el.xml
+8	/σπίτι/αρχείο	κάθετος σπίτι κάθετος αρχείο	CLDR annotations/el.xml
+9	3 δισ.	τρία δισεκατομμύρια	CLDR main/el.xml numbers
+9	1 εκατ.	ένα εκατομμύριο	CLDR main/el.xml numbers
+10	50 π.Χ.	πενήντα προ Χριστού	CLDR main/el.xml dates
+10	Τετ, 5 Μαΐου	Τετάρτη, πέντε Μαΐου	CLDR main/el.xml dates
+11	1 °C	ένας βαθμός Κελσίου	CLDR main/el.xml units
+11	3 °C	τρεις βαθμοί Κελσίου	CLDR main/el.xml units

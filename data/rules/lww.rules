@@ -1,0 +1,120 @@
+// Lewo (Epi, Vanuatu), the spelling of R. Early's grammar and of the Bible text: g is ŋ, p̃ and m̃ are the labial-velars.
+// Source: R. Early, A grammar of Lewo, Vanuatu (thesis, Australian National University, 1994), chapter 3; Wikipedia "Lewo language".
+// p̃ is kpʷ before e and i, kp before a and at the end; m̃ ŋmʷ and ŋm in the same way. v is β (ɸ at the end), r after n is dr. a is æ next to p m v, but not next to p̃ m̃.
+// e o u are more open in closed syllables. Stress: the last syllable but one; a syllable of a consonant and i does not count, then the one before it.
+// Not in the spelling: g for ŋ is the choice of the old mission spelling; younger people write ng, which is read ŋ too.
+// Numbers: chapter 9.9 of the grammar and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lewo". Zero is Bislama siro.
+name = Lewo
+alias = varmali lewo-epi
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a æ e i o u
+K = ŋ k l m ŋmʷ ŋm n p kpʷ kp r s t β ɸ w j
+
+[map]
+a > æ / [pmv]_
+a > a / _p̃ | _m̃
+a > æ / _[pmv]
+a > a
+e > e
+i > i
+o > o
+u > u
+g > ŋ
+k > k
+l > l
+m > m
+m̃ > ŋmʷ / _[ei]
+m̃ > ŋm
+n > n
+ng > ŋ
+p > p
+p̃ > kpʷ / _[ei]
+p̃ > kp
+r > d r / n_
+r > r
+s > s
+t > t
+v > ɸ / _#
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+h > h
+j > d͡ʒ
+q > k
+x > k s
+z > z
+
+[post]
+e > ɛ / _{K}#
+e > ɛ / _{K}{K}
+o > ɔ / _{K}#
+o > ɔ / _{K}{K}
+u > ʊ / _{K}#
+u > ʊ / _{K}{K}
+
+[stress]
+antepenult / _{K}*i{K}?{V}{K}*#
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: taaga
+2: lua
+3: telu
+4: vari
+5: lima
+6: orai
+7: olua
+8: orelu
+9: ovari
+10: lualima
+11: lualima taaga pa >>
+20: lualima yam <<[ pa >>]
+100: ponotia <<[ >%r>]
+1000: manu <<[ >%r>]
+1000000: =%none=
+%r
+1: pa =%card=
+10: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,11 +1,18 @@
 // Kayah (Western Kayah Li, Myanmar) in the Kayah Li script, an alphabet: every vowel and tone is written.
-// Source: https://en.wikipedia.org/wiki/Kayah_Li_alphabet.
+// Sources: https://en.wikipedia.org/wiki/Kayah_Li_alphabet, my.wikipedia.org (the same tables in Burmese); J. R. Bryant, "Notes on Western Kayah Li
+// Phonology" and "Orthography", Payap University Working Papers 1 (1996), https://archive.org/details/rosettaproject_kyu_phon-2 : the affricate ꤡ is
+// voiceless (Wiktionary has d͡ʒ), ꤏ before j is ʃ.
 // Notation: tones after the vowel, ˥ (◌꤫) ˧ (◌꤭) ˨ (◌꤬) and ˦ where nothing is written; ꤟ behind another consonant is no h
 // but the breathy voice of the vowel (a̤). ꤞ is ʂ, one of its values (ɕ θ s ʂ by dialect).
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Western Kayah" (first speaker; 100 and 1000 after the second), in the
+// spelling of https://en.wiktionary.org/wiki/Category:Western_Kayah_numerals where it has the word. 6 to 9 are the long forms
+// (three doubled, and one, four doubled, and one); from 60 on the ten comes first.
+// The numbers without words here are read in Burmese; this is our choice, no source for the language says so.
 name = Kayah
 alias = eky kayah-li
 script = Kali
 thousands = ,
+numbers = my
 gold = kyu_kali_broad
 status = indicative
 
@@ -41,7 +48,7 @@ T = ˥ ˧ ˨
 ꤟ > h
 ꤟ > ʱ / {C}_
 ꤠ > v
-ꤡ > d͡ʒ
+ꤡ > t͡ɕ
 ꤢ > a
 ꤣ > ə
 ꤤ > i
@@ -74,3 +81,28 @@ T = ˥ ˧ ˨
 
 [stress]
 none
+
+[num]
+0: ꤚꤢ꤬ꤠꤟꤢ꤬
+1: ꤒꤣ꤬
+2: ꤔꤛꤢꤩ꤭
+3: ꤞꤛꤣ꤭
+4: ꤜꤝꤟꤤ꤭
+5: ꤑꤟꤢ꤭
+6: ꤞꤛꤣ꤭ꤞꤛꤥ
+7: ꤞꤛꤣ꤭ꤞꤛꤥ ꤒꤣ꤬
+8: ꤜꤝꤟꤤ꤭ꤞꤛꤥ
+9: ꤜꤝꤟꤤ꤭ꤞꤛꤥ ꤒꤣ꤬
+10: ꤏꤛꤢꤩ[ >>]
+20: << ꤏꤛꤢꤩ꤭[ >>]
+60: ꤏꤛꤢꤩ꤭ <<[ >>]
+61: =%none=
+70/10: ꤏꤛꤢꤩ꤭ <<[ >>]
+81: =%none=
+90/10: ꤏꤛꤢꤩ꤭ <<[ >>]
+100: ꤒꤣ꤭ꤛꤢꤧ꤬[ >>]
+200: ꤔꤣ꤭ꤛꤢꤧ꤬[ >>]
+300: << ꤛꤢꤧ꤬[ >>]
+1000: ꤒꤣ꤭ꤚꤤ꤫[ >>]
+2000: ꤔꤣ꤭ꤚꤤ꤫[ >>]
+3000: << ꤚꤤ꤫[ >>]

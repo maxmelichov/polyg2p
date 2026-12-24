@@ -1,0 +1,163 @@
+// Rana Tharu (Kanchanpur and Kailali in Nepal, Uttar Pradesh and Uttarakhand in India), Devanagari.
+// Sources: D. N. Dhakal's inventory of Rana Tharu (2013) as quoted in A. D. Chaudhary, "Phonological study of the Sonaha language" (Contemporary Research
+// 4(1), 2020): 33 consonants with ts tsʰ dz dzʰ, dentals and retroflexes, six vowels ʌ ɑ i u e o; en.wikipedia.org Tharu_languages (read
+// 2026-12-22): the affricates are alveolar and r may be a trill in Rana; the number words of D. G. Sekaran in E. Chan, "Numeral Systems of the World's Languages"
+// (das "10", biːs "20") for the lost final vowel.
+// The inherent vowel inside a word is dropped between VC and CV; the evidence is the spelling, which has भलमन्सा beside भल्मन्सा.
+// Not in the sources: ऐ औ, read ʌi ʌu; ण ञ श ष, letters of loans, read n n s s. Numbers: Sekaran's list; 31 to 99 without the tens are not in it and are read digit by digit. Zero is the Nepali word. No stress stated.
+name = Rana Tharu
+alias = tharu-rana thr-np thr-in
+script = Deva
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w s s s h k kʰ ɡ d͡z ɖ ɖʱ pʰ j
+// vowel signs, then all signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ʌ ɑ i u e o æ ɔ i̯ u̯ ɪ̯ ʊ̯
+N = ʌ̃ ɑ̃ ĩ ũ ẽ õ æ̃ ɔ̃ ĩ̯ ũ̯ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m j r l w s h mʱ nʱ lʱ rʱ ɾʱ ɳ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡s t͡sʰ d͡z d͡zʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡sʰ d͡zʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡s d͡z ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ʌ
+आ > ɑ
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ʌ i̯
+ओ > o
+औ > ʌ u̯
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+// a second vowel letter that glides
+इ > i / {C}_[ँं]
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u / {C}_[ँं]
+उ > u̯ / {C}_ | [अआाोे]_
+ा > ɑ
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+ॄ > ri
+े > e
+ै > ʌ i̯
+ो > o
+ौ > ʌ u̯
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+ऽ > 0
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k s ʌ / _~{S}
+ज्ञ > ɡ j
+ज्ञ > ɡ j ʌ / _~{S}
+{C} > {P}
+{C} > {P} ʌ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡st͡sʰ > tt͡sʰ
+t͡st͡s > tt͡s
+d͡zd͡z > dd͡z
+d͡zd͡zʱ > dd͡zʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not before y, r, v
+// and nasals)
+ʌ > 0 / {V}{K}_#
+ʌ > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// ... and inside the word between VC and CV, from the right
+ʌ << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[num]
+0: शुन्य
+1: एक
+2: दुइ
+3: तिन
+4: चार
+5: पाँच
+6: छे
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: ग्यारा
+12: बारा
+13: तेरा
+14: चौदा
+15: पन्द्रा
+16: सोला
+17: सत्रा
+18: अट्ठारा
+19: उन्निस
+20: बिस
+21: एक्किस
+22: बाइस
+23: तेइस
+24: चौबिस
+25: पच्छिस
+26: छब्बिस
+27: सत्ताइस
+28: अट्ठाइस
+29: उन्तिस
+30: तिस
+31: =%none=
+40: चालिस
+41: =%none=
+50: पचास
+51: =%none=
+60: साठ
+61: =%none=
+70: सत्तर
+71: =%none=
+80: अस्सि
+81: =%none=
+90: नब्बे
+91: =%none=
+100: सौ[ >>]
+200/100: << सौ[ >>]
+1000: << हजार[ >>]
+
+[symbols]
+// the Nepali word, Unicode CLDR
+% = प्रतिशत

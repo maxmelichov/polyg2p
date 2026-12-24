@@ -1,7 +1,11 @@
 // Banjarese (bahasa Banjar), Kuala variety, Indonesian-like spelling.
 // Sources: Wikipedia "Banjarese language" (sounds, alphabet); number words 1 to 10 from a Tatoeba sentence, 11 to 19, tens and
 // hundreds from running text of the Banjar Wikipedia (sawalas, talu walas, talungpuluh, ampat ratus).
-// A last k is ʔ, e and é are ɛ, o is o. Stress on the penult as in Indonesian; the descriptions at hand do not give it.
+// A last k is ʔ, e and é are ɛ, o is o.
+// Stress on the penult; on the last syllable when it ends in ai, au, ui, and in words of the form VCV(C) (idup, ajak): "Struktur Bahasa Banjar
+// Kuala" (Pusat Pembinaan dan Pengembangan Bahasa, 1981), 3.3.1. The endings -an, -i, -akan often take the stress; not done. An apostrophe
+// between two vowels is ʔ; 21 salikur, 25 salawi: "Kamus Banjar-Indonesia" (Pusat Pembinaan dan Pengembangan
+// Bahasa, introduction, parts II, III, V, and its entries). Its sound table has a last k as [k] (mitak); ʔ is kept here.
 name = Banjarese
 alias = banjar bjn-id
 script = Latn
@@ -67,6 +71,8 @@ i > j / [aou]_#
 u > w / a_#
 
 [stress]
+final / _[jw]#
+final / #{V}{K}_# | #{V}{K}_{K}#
 penult
 
 [clitics]
@@ -91,7 +97,12 @@ kg kˈilo
 11: sawalas
 12: >> walas
 19: sambilan walas
-20: <%c< puluh[ >>]
+20: dua puluh[ >>]
+21: salikur
+22: dua puluh[ >>]
+25: salawi
+26: dua puluh[ >>]
+30: <%c< puluh[ >>]
 100: saratus[ >>]
 200: << ratus[ >>]
 1000: saribu[ >>]
@@ -146,3 +157,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

@@ -1,0 +1,96 @@
+// Carpathian (North Central) Romani, as written in Slovakia and Czechia.
+// Sources: Štátny pedagogický ústav, Amari romaňi čhib - Naša rómčina (Bratislava 2016, https://www.statpedu.sk/files/articles/nove_dokumenty/projekty/eea_grants/amari_romani_chib.pdf; numbers and how they are spelled, long á, stress of the genitive); Wikipedia (Czech) "Severocentrální romština" (alphabet, soft consonants); Český rozhlas, "Trocha gramatiky romštiny" (https://radiozurnal.rozhlas.cz/trocha-gramatiky-romstiny-8106609; reading rules).
+// Read like Slovak and Czech, with kh ph th čh aspirated; ď ť ň ľ are soft only when marked: i does not soften (dila, ďives). ch is x. á is the long vowel of shortened futures (kerá).
+// Stress is written only where the textbook states it: the genitive in -kero -gero has it on the third syllable from the end, its short form -kro -gro on the second.
+name = Carpathian Romani
+alias = slovak-romani servika-romani servike-roma rmc-sk
+script = Latn
+status = unmeasured
+decimal = koma
+numbers = sk
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c č d ď f g h j k l ľ m n ň p q r s š t ť v w x y z ž
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+á > aː
+é > ɛː
+í > iː
+ó > oː
+ú > uː
+b > b
+c > t͡s
+č > t͡ʃ
+čh > t͡ʃʰ
+ch > x
+d > d
+ď > ɟ
+dz > d͡z
+dž > d͡ʒ
+f > f
+g > ɡ
+h > ɦ
+j > j
+k > k
+kh > kʰ
+l > l
+ľ > ʎ
+m > m
+n > n
+ň > ɲ
+p > p
+ph > pʰ
+r > r
+s > s
+š > ʃ
+t > t
+ť > c
+th > tʰ
+v > v
+z > z
+ž > ʒ
+// letters of names
+q > k
+w > v
+x > k s
+y > i
+
+[stress]
+-3 / _{*}*[kɡ]ɛr[oiɛa]#
+-2 / _{*}*(k|ɡ)r[oiɛa]#
+none
+
+[num]
+0: nula
+1: jekh
+2: duj
+3: trin
+4: štar
+5: pandž
+6: šov
+7: efta
+8: ochto
+9: eňa
+10: deš
+11: dešu>>
+17: deš>>
+20: biš
+21: bišu>>
+27: biš>>
+30: tranda[the>>]
+40: saranda[the>>]
+50: penda[the>>]
+60: šovardeš[the>>]
+70: eftavardeš[the>>]
+80: ochtovardeš[the>>]
+90: eňavardeš[the>>]
+100: šel[the>>]
+200: << šel[the>>]
+1000: ezeros[ the >>]
+2000: << ezera[ the >>]

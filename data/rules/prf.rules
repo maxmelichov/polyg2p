@@ -1,0 +1,144 @@
+// Paranan (Palanan, Isabela, Philippines), Latin spelling of the national guide.
+// Sources: Komisyon sa Wikang Filipino, Ortograpiya ni Paranan (2020, https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Paranan.pdf; letters, accents, hyphen, numbers to 100); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Paranan" (transcribed) for 200 to 2000.
+// ë is ə. The four accents of the guide: acute = stress, grave = glottal stop at the end and stress on the syllable before, circumflex = both on the last syllable. Ordinary texts leave them out: no stress is guessed.
+// A word that begins with a vowel has a glottal stop there, which is not written (marë- with asu gives a double one, marë̀asu). Between two other vowels nothing is added: the guide says only that they are two syllables.
+// j is d͡ʒ; in Spanish names it is h.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Paranan
+alias = palanan palanenyo prf-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ə
+
+[pre]
+ꞌ > ʼ
+
+[map]
+ë́ > ˈə
+ë̀ > ə ʔ
+ë̀ > ə ʔ ʔ / _{V}
+sh > ʃ
+// the stress of words with a grave accent at the end
+a > ˈa / _{C}*[àèìòù]#
+e > ˈe / _{C}*[àèìòù]#
+i > ˈi / _{C}*[àèìòù]#
+o > ˈo / _{C}*[àèìòù]#
+u > ˈu / _{C}*[àèìòù]#
+ë > ˈə / _{C}*[àèìòù]#
+a > a
+e > e
+i > i
+o > o
+u > u
+ë > ə
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈe
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+sh > ʃ
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+none
+
+[num]
+1: essa
+2: duwwa
+3: tëllu
+4: ëppat
+5: limma
+6: ënnëm
+7: pittu
+8: walu
+9: siyam
+10: sapulu[ at >>]
+20: duwapulu[ ay ti >>]
+30: tëllu pulu[ ay ti >>]
+40: ëppat a pulu[ ay ti >>]
+50: limma pulu[ ay ti >>]
+60: << a pulu[ ay ti >>]
+100: datos[ ay ti >>]
+200: << a datos[ ay ti >>]
+1000: libu[ ay ti >>]
+2000: << a libu[ ay ti >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

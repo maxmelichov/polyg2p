@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ro.tsv)
+1	Lungimea este de 5 ± 2 metri.	Lungimea este de cinci plus minus doi metri.	rows pm
+1	Un scor ≥ 18	Un scor mai mare sau egal cu optsprezece	rows ge
+1	La −12 °C lacul a înghețat.	La minus douăsprezece grade Celsius lacul a înghețat.	rows minus degc
+1	48 ÷ 6 = 8	patruzeci și opt împărțit la șase egal opt	rows div eq
+1	Camera #7 este liberă.	Camera numărul șapte este liberă.	rows hash
+2	Predarea pe 23.09.	Predarea pe douăzeci și trei septembrie.	rows date_form months
+2	Ne vedem pe 31/12 la Cluj.	Ne vedem pe treizeci și unu decembrie la Cluj.	rows date_form months
+2	Semnat pe 2026-12-05.	Semnat pe cinci decembrie două mii douăzeci și șase.	rows date_form months
+3	Începe la ora 19:30.	Începe la ora nouăsprezece și treizeci.	rows time_form
+3	Trenul pleacă la ora 14.05.	Trenul pleacă la ora paisprezece și cinci.	rows time_form time_cue
+3	A sosit la ora 22:10.	A sosit la ora douăzeci și două și zece.	rows time_form
+4	A apărut versiunea 3.10.	A apărut versiunea trei punct zece.	rows dot
+4	Instalați v2.4.1 acum.	Instalați v doi punct patru punct unu acum.	rows dot
+4	Au venit 25.000 de oameni.	Au venit douăzeci și cinci de mii de oameni.	rows thousands
+5	Citiți paginile 12-18.	Citiți paginile doisprezece până la optsprezece.	rows range
+5	O hartă la scara 1:25.000	O hartă la scara unu la douăzeci și cinci de mii	rows colon_scale
+5	Placa are 2 m × 3 m.	Placa are doi metri pe trei metri.	rows times_dim
+6	Dosarul AB-4471-Z	Dosarul a be patru patru șapte unu zet	digits one by one; in pairs is heard too
+6	Vitamina B12	Vitamina be doisprezece	rows dash
+7	Sunați la 0722 123 456.	Sunați la zero șapte douăzeci și doi o sută douăzeci și trei patru sute cincizeci și șase.	groups as numbers, as in src/codes.rs
+7	Tel. 021 312 34 56	Telefon zero douăzeci și unu trei sute doisprezece treizeci și patru cincizeci și șase	rows abbr; groups as numbers, as in src/codes.rs
+8	Deschideți note.txt din nou.	Deschideți note punct te ics te din nou.	rows dot
+8	Scrieți la ana@exemplu.ro.	Scrieți la ana arond exemplu punct ro.	rows at dot
+8	Calea este /casa/log.	Calea este slash casa slash log.	rows slash
+9	O factură de 3,5 mld. € pe an.	O factură de trei virgulă cinci miliarde de euro pe an.	rows million_abbr decimal
+9	A costat 2 mil. € în total.	A costat două milioane de euro în total.	rows million_abbr
+10	Strada Mare nr. 5	Strada Mare numărul cinci	rows number_abbr
+10	Deschis lun.-vin.	Deschis de luni până vineri	rows weekdays range
+11	A rămas 1 m².	A rămas un metru pătrat.	rows sq2
+11	Sunt 21 °C afară.	Sunt douăzeci și unu de grade Celsius afară.	rows degc

@@ -1,0 +1,189 @@
+// San Pedro Amuzgos Amuzgo (Jñò ndá; Oaxaca, Mexico). Its alphabets differ little and are read together: that of the schools (k, kw, tz, a raised n for nasal vowels), that of the
+// Jny'ón bandö' group (ts, ky, ny, an en on) and that of the ILV dictionary, which printed texts use (c qu, cü = [kʷ], gü = [ɡʷ], cy = [kʲ], v = b, doubled vowels in slow syllables).
+// ë = [ɛ], ö = [ɔ], b v = [β], x = [ʃ], ts tz = [t͡s], ch = [t͡ʃ], ty = [tʲ], ndy = [ndʲ], ñ = [ɲ], j = [h], ' = [ʔ]; h is no sound (it only joins an ending); a vowel + n that closes the
+// syllable is nasal (often with a weak [ŋ], not shown). A doubled vowel is given long.
+// Hidden by the spelling: the eight tones; printed texts leave them out. Where the school alphabets write them, á = high and à = low; no mark and â get no sign.
+// n between a vowel and ' + vowel, or before j s x y, can close a syllable or open the next: it is taken as opening before ', j, y and as nasal before s, x.
+// Sources: M. Cortés Vázquez, "El alfabeto de Santa María Ipalapa y otros procesos de escritura amuzga" (Lingüística Mexicana 8:2, 2026; in Spanish: table 2, the phonemes of San Pedro
+// with their letters in five alphabets, examples with tones); Y. Kim, "Fonología amuzga" (the same number: spelled words beside IPA, nasal vowels, clusters); es.wikipedia
+// "Idioma amuzgo".
+// Numbers: T. Smith Stark in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Pedro Amuzgo"), by twenties, in IPA with tones, written back into the school
+// spelling; 8 after Kim (nen). 21 to 29 and the like are joined with cho' as 30 and 50 are there. Zero and the million are Spanish.
+name = San Pedro Amuzgos Amuzgo
+alias = amuzgo-san-pedro azg-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ë ö á é í ó ú à è ì ò ù â ê î ô û ́ ̀ ̂
+
+[pre]
+[ꞌʔ'‘] > ʼ
+ⁿ > N
+n > N / {V}_# | {V}_[bfhlmpsvxz] | {V}_- | {V}_ʼ# | {V}_ʼ[bcdfghjklmnñpqrstvxyz]
+
+[map]
+a > a
+aa > aː
+á > a˦
+à > a˨
+â > a
+aN > ã
+aaN > ãː
+áN > ã˦
+àN > ã˨
+âN > ã
+e > e
+ee > eː
+é > e˦
+è > e˨
+ê > e
+eN > ẽ
+eeN > ẽː
+éN > ẽ˦
+èN > ẽ˨
+êN > ẽ
+ë > ɛ
+ëë > ɛː
+ë́ > ɛ˦
+ë̀ > ɛ˨
+ë̂ > ɛ
+ëN > ɛ̃
+ëëN > ɛ̃ː
+ë́N > ɛ̃˦
+ë̀N > ɛ̃˨
+ë̂N > ɛ̃
+i > i
+ii > iː
+í > i˦
+ì > i˨
+î > i
+iN > ĩ
+iiN > ĩː
+íN > ĩ˦
+ìN > ĩ˨
+îN > ĩ
+o > o
+oo > oː
+ó > o˦
+ò > o˨
+ô > o
+oN > õ
+ooN > õː
+óN > õ˦
+òN > õ˨
+ôN > õ
+ö > ɔ
+öö > ɔː
+ö́ > ɔ˦
+ö̀ > ɔ˨
+ö̂ > ɔ
+öN > ɔ̃
+ööN > ɔ̃ː
+ö́N > ɔ̃˦
+ö̀N > ɔ̃˨
+ö̂N > ɔ̃
+u > u
+uu > uː
+ú > u˦
+ù > u˨
+û > u
+uN > ũ
+uuN > ũː
+úN > ũ˦
+ùN > ũ˨
+ûN > ũ
+b > β
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+cy > kʲ
+cü > kʷ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíèì]
+gü > ɡʷ
+h > 0
+j > h
+k > k
+ky > kʲ
+kw > kʷ
+l > l
+ll > j
+m > m
+n > n
+nn > nː
+N > n
+nc > ŋk
+nch > nt͡ʃ
+ncy > ŋkʲ
+ncü > ŋkʷ
+nqu > ŋk
+nk > ŋk
+nky > ŋkʲ
+nkw > ŋkʷ
+ng > ŋɡ
+ngu > ŋɡ / _[eiéíèì]
+ngü > ŋɡʷ
+ngw > ŋɡʷ
+ndy > ndʲ
+ñ > ɲ
+ny > ɲ
+p > p
+qu > k
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+ty > tʲ
+ts > t͡s
+tz > t͡s
+ü > w
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+0: cero
+1: nkwí
+2: wè
+3: ndye
+4: ñènke
+5: ʼòn
+6: yòn
+7: ntykeʼ
+8: nen
+9: nñje
+10: nkì[ choʼ >%u>]
+15/15: nkì nʼo[ choʼ >%u>]
+20/20: ntykiù[ choʼ >%u>]
+40/20: << nʼa[ choʼ >%u>]
+100: << siento[ >>]
+1000: << me[ >>]
+1000000: << millón[ >>]
+%u
+1: =%main=
+3: ndyè
+4: =%main=

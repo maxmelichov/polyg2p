@@ -1,0 +1,127 @@
+// Bhili of Mahikantha (north Gujarat), in the Gujarati script.
+// Sources: C. S. Thompson, "Rudiments of the Bhili Language" (1895), pages 1, 2 (34 letters, "most of which are pronounced as in Gujarati": જ ઝ stand
+// for z zh, not j jh; સ is written instead of ચ છ; ડ has more of an r sound; વ is w before long a, else v; one length of i and of u) and 16 (numbers);
+// G. A. Grierson, "Linguistic Survey of India" IX, part 3 (1907), page 11 (ડ said as r between vowels, j kept before y); Wikipedia "Bhili language"
+// (table of sounds). "As in Gujarati": the other letters and the loss of the inherent vowel are the ones of Wikipedia "Gujarati script" and "phonology".
+// zh is written ʒ. ચ છ, if they are used, are read s; શ ષ are not in the alphabet and are read ʃ, the sound Wikipedia gives for loanwords.
+// The inherent vowel is written ə; the Survey says that it is often the vowel of "all" (pag, pog). No source for the stress.
+name = Bhili
+alias = bhb-gujr
+script = Gujr
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+numbers = hi
+
+[classes]
+C = ક ખ ગ ઘ ઙ ચ છ જ ઝ ઞ ટ ઠ ડ ઢ ણ ત થ દ ધ ન પ ફ બ ભ મ ય ર લ ળ વ શ ષ સ હ
+P = k kʰ ɡ ɡʱ ŋ s s z ʒ n ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ɭ v ʃ ʃ s h
+// signs that take the place of the inherent vowel
+S = ા િ ી ુ ૂ ૃ ૅ ે ૈ ૉ ો ૌ ્ ઼
+O = ə i u a e o ɛ ɔ ɪ̯ ʊ̯
+N = ə̃ ĩ ũ ã ẽ õ ɛ̃ ɔ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ d͡ʒ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ɭ v w ʃ s z ʒ h ɽ ɽʱ x ɣ f
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ z ʒ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ
+
+[pre]
+‌ > 0
+‍ > 0
+ઃ > 0
+
+[map]
+{C} > {P}
+{C} > {P} ə / _~{S}
+વ > w / _ા
+// j behind it stays an affricate
+જ > d͡ʒ / _્ય
+ડ઼ > ɽ
+ડ઼ > ɽ ə / _~{S}
+ઢ઼ > ɽʱ
+ઢ઼ > ɽʱ ə / _~{S}
+ખ઼ > x
+ખ઼ > x ə / _~{S}
+ગ઼ > ɣ
+ગ઼ > ɣ ə / _~{S}
+જ઼ > z
+જ઼ > z ə / _~{S}
+ફ઼ > f
+ફ઼ > f ə / _~{S}
+અ > ə
+આ > a
+ઇ > i
+ઈ > i
+ઉ > u
+ઊ > u
+ઋ > r u
+ઍ > ɛ
+એ > e
+ઐ > ə ɪ̯
+ઑ > ɔ
+ઓ > o
+ઔ > ə ʊ̯
+ા > a
+િ > i
+ી > i
+ુ > u
+ૂ > u
+ૃ > r u
+ૅ > ɛ
+ે > e
+ૈ > ə ɪ̯
+ૉ > ɔ
+ો > o
+ૌ > ə ʊ̯
+્ > 0
+઼ > 0
+ઽ > 0
+ં > X
+ઁ > X
+
+[post]
+// ં: the nasal of the consonant after it, else a nasal vowel
+X > ŋ / _[kɡ] | _kʰ | _ɡʱ
+X > ɳ / _[ʈɖ] | _ʈʰ | _ɖʱ
+X > n / _[td] | _tʰ | _dʱ
+X > m / _[pb] | _pʰ | _bʱ
+{O}X > {N}
+X > 0
+// r-like between vowels
+ɖ > ɽ / {V}_{V}
+// the inherent vowel: dropped at the end, and between VC and CV
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɲrlsʃkptʈdbɡ]{E}_#
+ə << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[num]
+// zero is the Gujarati word
+0: શૂન્ય
+1: એક
+2: બે
+3: તણ
+4: સ્યાર
+5: પાંસ
+6: સો
+7: હાત
+8: આઠ
+9: નોવ
+10: દોહ
+11: અગ્યાર
+12: બાર
+13: તેર
+14: સૌદ
+15: પનર
+16: હોળ
+17: હતર
+18: અડાર
+19: ઓગણી
+20/20: વીહ[ ને >>]
+40/20: બે વીહ[ ને >>]
+60/20: તણ વીહ[ ને >>]
+80/20: સ્યાર વીહ[ ને >>]
+100: હો
+// the source has nothing above 100: larger numbers are read in Hindi
+101: =%none=

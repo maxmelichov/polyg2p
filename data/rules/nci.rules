@@ -1,7 +1,7 @@
 // Classical Nahuatl in the usual spelling: macrons (ā ē ī ō) and h for the glottal stop are
 // read when they are written; texts without them give short vowels and no saltillo, because the spelling does not say.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// nci_latn_broad and nci_latn_narrow. Penultimate stress (the vocative -é is written with its accent). Numbers: the
+// Sources: Spanish Wikipedia "Náhuatl clásico" (table of the letters of the usual spellings with their sounds, sounds); checked against the dev part of
+// nci_latn_broad and nci_latn_narrow. The page gives voiceless l n w at the end of a syllable; they are written plain. Penultimate stress (the vocative -é is written with its accent). Numbers: the
 // vigesimal count.
 // Numbers: the vigesimal count of the Wiktionary number module and the Wikipedia page "Classical Nahuatl grammar"
 // (cempōhualli 20, centzontli 400, cenxiquipilli 8000; on- / om- before a unit, īpan before a smaller group) to

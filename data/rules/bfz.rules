@@ -1,0 +1,89 @@
+// Mahasu Pahari, Mahasui, with Keonthali and Baghati (Shimla, Solan), in Devanagari.
+// Sources: Wikipedia "Mahasu Pahari" (table of sounds: ʃ beside s, ɭ, ɳ, dentals, few voiced aspirates); G. A. Grierson, "Linguistic Survey of India" IX part 4 (1916), pages 375 to 377, 496, 559, 560:
+// a "is generally sounded like the o in hot", ai is a long ä, h and the aspiration of gh jh dh bh are often lost (as the books now write: ऊआ, बऊत, पाई), the last
+// inherent vowel is silent; "Numeral Systems of the World's Languages" (E. Chan), "Pahari-Mahasu" (2021): the numbers, with ɔ for अ and औ.
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// ल़ is ɭ. Some words have ts dz for च ज, which the books do not mark: they are read t͡ʃ d͡ʒ. No source for the stress; tone is not described.
+name = Mahasu Pahari
+alias = mahasui keonthali baghati
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[map]
+श > ʃ
+श > ʃə / _~{S}
+ष > ʃ
+ष > ʃə / _~{S}
+ल़ > ɭ
+ल़ > ɭə / _~{S}
+ऐ > æː
+ै > æː
+
+[post]
+// ʃ is not among the consonants of raj.rules: the vowel is lost next to it too
+ə > 0 / {V}ʃ_#
+ə << 0 / {V}ʃ_{K}{V} | {V}{K}_ʃ{V}
+ə > ɔ
+ə̃ > ɔ̃
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Hindi word
+0: शून्य
+1: एक
+2: दूई
+3: चिन
+4: चार
+5: पांज
+6: छौ
+7: सात
+8: आठ
+9: नौ
+10: दश
+11: गैरौ
+12: बारौ
+13: तेरौ
+14: चाउदौ
+15: पंद्रौ
+16: सोर
+17: सतारौ
+18: ठारौ
+19: उणिश
+20: बिश
+21: एकिश
+22: बाइश
+23: तेश
+24: चौबिश
+25: पचिश
+26: छौबिश
+27: साताइश
+28: ठाइश
+29: उणतिश
+30: तिश
+31: =%none=
+40: चाइश
+41: =%none=
+50: पजाश
+51: =%none=
+60: शाठ
+61: =%none=
+70: शौतर
+71: =%none=
+80: औशे
+81: =%none=
+90: नौबे
+91: =%none=
+100: शाओ
+101: =%none=
+1000: ज़ार
+1001: =%none=

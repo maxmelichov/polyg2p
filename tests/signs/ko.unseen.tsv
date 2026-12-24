@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	오 플러스마이너스 이	CLDR annotation; kowiki 플러스마이너스 기호
+1	≤ 30	삼십 이하	CLDR annotation 이하; kowiki 부등식
+1	> 10	십 초과	CLDR annotation 초과; kowiki 부등식
+2	2026-09-23	이천이십육년 구월 이십삼일	CLDR dates ko; program
+3	12:15	열두시 십오분	CLDR dates ko (h시 m분)
+4	25,000	이만오천	CLDR numbers ko (root); number words of the program
+5	1:25,000	이만오천분의 일	kowiki 축척: "1/10,000 또는 1:10,000, 1만분의 1"
+6	E-30-B	E 삼십 B	number words of the program; hyphen silent
+7	020 881 4406	공 이 공 팔 팔 일 사 사 공 육	digit by digit; digit words of the program
+8	name@site.co.uk	name 골뱅이 site 닷 co 닷 uk	kowiki @: "흔히 at(앳)이라고 읽는다"; kowiki "조선닷컴"
+9	½	이분의 일	program
+10	㈜	주식회사	ordinary words of the language: confirm
+10	기원전 500년	기원전 오백년	CLDR eras ko
+11	20살	스무 살	program

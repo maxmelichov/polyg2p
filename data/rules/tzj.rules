@@ -1,0 +1,238 @@
+// Tz'utujil (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Tzʼutujil language" (letters with IPA, vowel qualities, allophones and stress, after Dayley, Tzutujil Grammar, 1985); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016:
+// devoiced finals, stress); numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Tz'utujil (almg.org.gt).
+// Short vowels are [ɐ ɛ ɪ ɔ ʊ]; ee oo are open before a glottal stop. b' t' are implosive before a vowel, ejective elsewhere (q' may be either there; written qʼ here).
+// Stops are aspirated at the end of a word and before a consonant; r l w y are voiceless there. w is [β] before e i. j is [h] before two consonants or a last one.
+// k is palatal before i. Stress on the last syllable (an adjective suffix that is not stressed cannot be seen in the spelling). A word of one syllable that begins with a vowel
+// gets [ʔ]; in longer words it is optional and left out.
+// Numbers: k'al 20, q'o' 400, chuuy 8000, k'ala' 160000, each with the number root before it and the rest after it (junk'al jo'lajuuj 35), to 3,199,999; larger ones digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+name = Tz'utujil
+alias = tzutujil tz'utujiil zutuhil
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+minus = ménos
+
+[classes]
+V = ɐ ɛ ɪ ɔ ʊ aː eː iː oː uː ɛː ɔː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+S = l w j r
+SH = l̥ w̥ j̥ r̥
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > ɐ
+e > ɛ
+i > ɪ
+o > ɔ
+u > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈɐ
+é > ˈɛ
+í > ˈɪ
+ó > ˈɔ
+ú > ˈʊ
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+ɓ > pʼ / _# | _{C} | _ʔ
+tʼ > ɗ / _{V}
+eː > ɛː / _ʔ
+oː > ɔː / _ʔ
+w > β / _(ɛ|ɪ|eː|iː|ɛː)
+χ > h / _{C}{C} | _{C}#
+k > kʲ / _(ɪ|iː)
+kʼ > kʲʼ / _(ɪ|iː)
+{P} > {PH} / _# | _{C}
+{S} > {SH} / _# | _{C}
+0 > ʔ / #_{V}{C}*# | #_{V}ʔ{C}*#
+
+[stress]
+final
+
+[num]
+0: céro
+1: juun
+2: kaʼiʼ
+3: oxiʼ
+4: kajiʼ
+5: joʼooʼ
+6: waqiiʼ
+7: wuquuʼ
+8: waqxaqiiʼ
+9: bʼelejeeʼ
+10: lajuuj
+11: junlajuuj
+12: kabʼlajuuj
+13: oxlajuuj
+14: kajlajuuj
+15: joʼlajuuj
+16: waqlajuuj
+17: wuqlajuuj
+18: waqxaqlajuuj
+19: bʼelejlajuuj
+20/20: junkʼal[ >>]
+40/20: kaʼkʼal[ >>]
+60/20: oxkʼal[ >>]
+80/20: kajkʼal[ >>]
+100/20: joʼkʼal[ >>]
+120/20: waqkʼal[ >>]
+140/20: wuqkʼal[ >>]
+160/20: waqxaqkʼal[ >>]
+180/20: bʼelejkʼal[ >>]
+200/20: lajuujkʼal[ >>]
+220/20: junlajuujkʼal[ >>]
+240/20: kabʼlajuujkʼal[ >>]
+260/20: oxlajuujkʼal[ >>]
+280/20: kajlajuujkʼal[ >>]
+300/20: joʼlajuujkʼal[ >>]
+320/20: waqlajuujkʼal[ >>]
+340/20: wuqlajuujkʼal[ >>]
+360/20: waqxaqlajuujkʼal[ >>]
+380/20: bʼelejlajuujkʼal[ >>]
+400/400: junqʼoʼ[ >>]
+800/400: kaʼqʼoʼ[ >>]
+1200/400: oxqʼoʼ[ >>]
+1600/400: kajqʼoʼ[ >>]
+2000/400: joʼqʼoʼ[ >>]
+2400/400: waqqʼoʼ[ >>]
+2800/400: wuqqʼoʼ[ >>]
+3200/400: waqxaqqʼoʼ[ >>]
+3600/400: bʼelejqʼoʼ[ >>]
+4000/400: lajuujqʼoʼ[ >>]
+4400/400: junlajuujqʼoʼ[ >>]
+4800/400: kabʼlajuujqʼoʼ[ >>]
+5200/400: oxlajuujqʼoʼ[ >>]
+5600/400: kajlajuujqʼoʼ[ >>]
+6000/400: joʼlajuujqʼoʼ[ >>]
+6400/400: waqlajuujqʼoʼ[ >>]
+6800/400: wuqlajuujqʼoʼ[ >>]
+7200/400: waqxaqlajuujqʼoʼ[ >>]
+7600/400: bʼelejlajuujqʼoʼ[ >>]
+8000/8000: junchuuy[ >>]
+16000/8000: kaʼchuuy[ >>]
+24000/8000: oxchuuy[ >>]
+32000/8000: kajchuuy[ >>]
+40000/8000: joʼchuuy[ >>]
+48000/8000: waqchuuy[ >>]
+56000/8000: wuqchuuy[ >>]
+64000/8000: waqxaqchuuy[ >>]
+72000/8000: bʼelejchuuy[ >>]
+80000/8000: lajuujchuuy[ >>]
+88000/8000: junlajuujchuuy[ >>]
+96000/8000: kabʼlajuujchuuy[ >>]
+104000/8000: oxlajuujchuuy[ >>]
+112000/8000: kajlajuujchuuy[ >>]
+120000/8000: joʼlajuujchuuy[ >>]
+128000/8000: waqlajuujchuuy[ >>]
+136000/8000: wuqlajuujchuuy[ >>]
+144000/8000: waqxaqlajuujchuuy[ >>]
+152000/8000: bʼelejlajuujchuuy[ >>]
+160000/160000: junkʼalaʼ[ >>]
+320000/160000: kaʼkʼalaʼ[ >>]
+480000/160000: oxkʼalaʼ[ >>]
+640000/160000: kajkʼalaʼ[ >>]
+800000/160000: joʼkʼalaʼ[ >>]
+960000/160000: waqkʼalaʼ[ >>]
+1120000/160000: wuqkʼalaʼ[ >>]
+1280000/160000: waqxaqkʼalaʼ[ >>]
+1440000/160000: bʼelejkʼalaʼ[ >>]
+1600000/160000: lajuujkʼalaʼ[ >>]
+1760000/160000: junlajuujkʼalaʼ[ >>]
+1920000/160000: kabʼlajuujkʼalaʼ[ >>]
+2080000/160000: oxlajuujkʼalaʼ[ >>]
+2240000/160000: kajlajuujkʼalaʼ[ >>]
+2400000/160000: joʼlajuujkʼalaʼ[ >>]
+2560000/160000: waqlajuujkʼalaʼ[ >>]
+2720000/160000: wuqlajuujkʼalaʼ[ >>]
+2880000/160000: waqxaqlajuujkʼalaʼ[ >>]
+3040000/160000: bʼelejlajuujkʼalaʼ[ >>]
+3200000: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

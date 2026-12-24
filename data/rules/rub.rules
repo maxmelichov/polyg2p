@@ -1,0 +1,168 @@
+// Gungu (Lugungu, Uganda), the Latin alphabet with i̱ u̱ for the close vowels.
+// Sources: Wikipedia "Gungu language" (after R. Moe and M. Mbabazi, 2008): the alphabet with the value of each letter, the tables of sounds with their
+// spelling, vowel length, vowel harmony; numbers: M. Diprose in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// i u are ɪ ʊ, i̱ u̱ are i u. b is β, bb is b, b̯ is ʋ; b after m is b. c t͡ʃ, j d͡ʒ, ngh ŋ, ng ŋɡ. A consonant + w or y is labialised or palatalised.
+// e o are ɛ ɔ, and e o in a word that has i̱ or u̱ (the source: "generally only" there).
+// Vowels are written short but are long before a nasal + consonant and after a labialised or palatalised consonant. mm nn nny begin with a syllabic nasal.
+// Tone is not written, except for the sign + of the recent past, which is not read. No stress in the sources.
+// Hundreds from 600, and the close vowels of the number words, as printed Lugungu writes them beside the figures. No word for 0 and for the million in the sources.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Gungu
+alias = lugungu rugungu rub-ug
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+C = b c d f g h j k l m n p r s t v w y z ŋ ɲ B D
+G = b c d f g h j k l m n p r s t v z ŋ ɲ B D
+V = a e i o u I U E O
+L = á é í ó ú Í Ú É Ó
+
+[text]
+\+ > 0 / _{letter}
+
+[pre]
+[’ʼ‘`'] > 0
+i̱ > I
+u̱ > U
+b̯ > B
+bb > D
+ngh > ŋ
+ny > ɲ
+e > E / _{*}*[IU] | [IU]{*}*_
+o > O / _{*}*[IU] | [IU]{*}*_
+(aa) > á
+(ee) > é
+(ii) > í
+(oo) > ó
+(uu) > ú
+(EE) > É
+(OO) > Ó
+(II) > Í
+(UU) > Ú
+{V} > {L} / _[mnŋɲ]{G} | {G}[wy]_
+// two nasals are a syllabic nasal and a nasal, no length before them
+{L} > {V} / ~{G}~[wy]_(mm|nn|nɲ|ɲɲ)
+
+[map]
+a > a
+á > aː
+e > ɛ
+é > ɛː
+E > e
+É > eː
+i > ɪ
+í > ɪː
+I > i
+Í > iː
+o > ɔ
+ó > ɔː
+O > o
+Ó > oː
+u > ʊ
+ú > ʊː
+U > u
+Ú > uː
+b > β
+b > b / m_
+B > ʋ
+D > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+m > m̩ / _m
+n > n
+n > n̩ / _[nɲ]
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+w > ʷ / {G}_
+y > j
+y > ʲ / {G}_
+z > z
+// foreign words
+q > k
+x > ks
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _(t͡ʃ|d͡ʒ)
+
+[stress]
+none
+
+[num]
+%spellout
+1: gi̱mwei̱
+2: ibiri
+3: isatu
+4: inei
+5: itaanu
+6: mukaaga
+7: musanju
+8: munaanei
+9: mwenda
+10: i̱ku̱mi̱[ na >>]
+20: maku̱mi̱ gabiri[ na >>]
+30: maku̱mi̱ gasatu[ na >>]
+40: maku̱mi̱ ganei[ na >>]
+50: maku̱mi̱ gataanu[ na >>]
+60: nkaaga[ na >>]
+70: nsanju[ na >>]
+80: kinaanei[ na >>]
+90: kyenda[ na >>]
+100: ki̱ku̱mi̱[ na >>]
+200: bi̱ku̱mi̱ bibiri[ na >>]
+300: bi̱ku̱mi̱ bisatu[ na >>]
+400: bi̱ku̱mi̱ binei[ na >>]
+500: bi̱ku̱mi̱ bitaanu[ na >>]
+600: rukaaga[ na >>]
+700: rusanju[ na >>]
+800: runaanei[ na >>]
+900: rwenda[ na >>]
+1000: ru̱ku̱mi̱[ na >>]
+2000/1000: nku̱mi̱ <<[ na >>]
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

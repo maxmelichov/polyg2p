@@ -65,7 +65,7 @@ v > v
 w > w
 x > ks
 y > j
-y > i / {C}_{C}
+y > i / {C}_{C} | {C}{C}_#
 z > z
 
 [post]
@@ -160,3 +160,13 @@ $ = dola
 [abbrev]
 dr = doktè
 elatriye = elatriye
+
+[units]
+// words: Wiktionary, the translations of kilometre, metre, gram, millimetre (Haitian)
+km = kilomèt
+m = mèt
+cm = santimèt
+mm = milimèt
+kg = kilo
+g = gram
+l = lit

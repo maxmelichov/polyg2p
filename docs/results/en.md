@@ -76,6 +76,85 @@ Development sets only; the test sets were not run again.
 What reads worse than Wiktionary now: productive re- before a stressed syllable has ᵻ (rebrand ɹᵻbɹˈænd), like rebuild in the lexicon and like
 espeak-ng; Wiktionary has iː.
 
+## Reading errors in books (2026-12-23)
+
+- A single quotation mark before a word of one or two letters ('No.', 'I know', 'We were') opens a quotation; it was kept as an apostrophe and
+  the word was spelled or misread. 'em, 'n' and the like stay clitics.
+- Plurals of acronyms read as the acronym and s (MPs, ATMs, LEDs). Three letters with C, D or M (CII, CID) are an acronym unless a heading
+  word stands before them (Chapter CII). US, IT and WHO beside another word in capitals are the words (AND HEEDING IT).
+- A dropped g (takin', nothin') reads like the word with g, with n.
+- Moby Pronunciator writes some stresses before the unwritten vowel of l or n (pertinacity, journalize): the stress goes to the next vowel.
+- The vowel of near is ɪɹ everywhere (hear, serious); CMUdict has both IY R and IH R for it. Words in -ism end in ɪzəm.
+- By hand: taupe, kine, snark, lamed, Jehu, authoress, perfect (also in `data/en_homograph.tsv`), epistemological, cerebrospinal, extralegally, iminourea. PAC, LAN and MAC
+  are words; "an upset win" has the noun. o before ph and before one f and a vowel is ɑː (catastrophic, profit), not the ɔː of off.
+
+| set | items | before | after |
+|---|---|---|---|
+| WikiPron US, the changed lexicon words it has (without the near vowel), development words, sounds without stress; ɑ and ɔ count as one | 184 | 113 right (PER 6.1%) | 122 right (PER 5.2%) |
+
+## Medicine names (2026-12-23)
+
+Names of medicines outside the lexicon: a table of 1,615 names with the pronunciation of the US label and a rule for 112 endings of generic names.
+Of 73 generic names with such an ending that were set apart (but looked at since), 78.1% are fully right by the rule instead of 31.5%; brand names
+outside the table do not change. Method, source and all scores: [medicine names](../en-medicine.md).
+
+## Words outside the frequent ones (2026-12-23)
+
+WikiPron US words, sounds without stress. All figures here are development figures. "Read" words were looked at one by one; the words of "not read" were
+not, but their score was printed beside every candidate and decided which rules were kept. The remaining fifth of the list was meant to stay
+unscored; it was scored several times during the work, so it is no test set any more and has no row.
+
+| set | words | before | after |
+|---|---|---|---|
+| read | 43,017 | 69.15% | 70.5% |
+| not read | 21,567 | 69.20% | 70.4% |
+| 20,000 most frequent words, weighted | 20,000 | 97.98% | 98.03% |
+
+The "after" column was measured on a copy of the rules with the shipped lexicon; it is to be repeated with the program. The first version of the
+rules, measured with the program, had 70.53, 70.47 and 98.03%.
+
+- Lexicon: where CMUdict's first reading of a rare word stands alone against Moby and the letter-to-sound model, and Moby's is one of the usual
+  readings of the spelling, Moby's is taken (`tools/en_vote.py`, 1,658 words in `tools/en_vote.tsv`). Inflected and derived forms follow their stem; names and French,
+  Spanish and Latin endings keep CMUdict; a word among the 30,000 most frequent is only changed when its row was read
+  (`tools/en_vote_read.txt`). The vowel of -ile and -ate is ə, of -ages and -uit ɪ.
+- Slips of CMUdict and the pinyin names it reads by English spelling are corrected by hand in `tools/en_fix.tsv`: 88 entries, 52 of them words of
+  the scoring list (31 read, 12 not read, 9 of the remaining fifth), so that part of the gain (at most 0.07 points) is fitted word by word.
+- `src/en_derive.rs`: words made from a word of the lexicon. Combining forms (neurolinguistics, micro-, bio-, geo-), be-, co-, de-, fore-;
+  endings that replace an ending or move the stress (inundation, equipollence, abaci, employability, kitchenesque, Stocktonian); -s, -ly and
+  -ness after such a word. A form before a base of one syllable takes the stress (cybercrime, megachurch), as in 384 of 421 such words of the lexicon.
+- Chinese names and words in pinyin (Changzhou, guanxi) are read by syllables, the last one stressed.
+- re- before the stress is ɹiː in a word the lexicon lacks (rebrand); -ic has s before -ism and -ist (Slavicist); markedly, crackedly have ᵻd;
+  handleable keeps its ə.
+- An unknown name and 's is read as the name and the ending (it was read as one word).
+
+Gains and losses are read and unseen words together, measured on a copy of the rules before they were written in Rust.
+
+| rule | words gained | words lost |
+|---|---|---|
+| combining forms and prefixes | 215 | 26 |
+| endings | 220 | 32 |
+| -onian | 31 | 8 |
+| pinyin | 94 more than lost | |
+| re- | 34 | 11 |
+| the joins of -ism, -ist, -edly, -able | 13 | 4 |
+
+Running text, from about 150 news-like sentences:
+
+- `Mayfield, Ky.`, `Buffalo, N.Y.`, `D-Calif.` are states; `Wed.` and `Fri.` are days; `the 49ers`; `6ft 2in`; `the 400m hurdles` are meters and
+  `10m people` million; `$75/barrel` is per barrel; `1,850 sq. ft.`; `Boeing 737-800`, but pages 727-729; `ISIS-K` keeps the word, `US-led` the letters; `the U.K.'s` has the ending z.
+- "Lead singer" and "lead pipes"; capital August is the month; Nice and Reading are the towns after in, from, near, to and before France,
+  Pennsylvania. The close of trading, take a bow, a largemouth bass, two does and a buck, live-streamed.
+
+Tried and dropped, because the words not read got no better or got worse: more prefixes (in-, tri-, mono-, epi-, para-, iso-), -an, -ry, -ive, -let, -or, ə for ɪ in
+-ility and -ity, ɪŋk split at the prefix (in-), Ukrainian names in -ivka, the stress of -ian names other than -onian.
+
+What is left of the errors in the read part: words through the letter-to-sound model (4,700 words, 2,000 names), readings of the lexicon that
+differ (4,700; 460 of them the British form in the list, 1,350 only ɪ / ə), and derived words (about 900). The model is unchanged; a better
+one would have to be trained. In running text: "bow and arrow" can get the bow of a ship, a verb after a plural noun can get the noun's stress
+(sales increase).
+
+Speed (first version of the rules): 249,000 words of running text take 0.30 s of CPU time before and after; the 80,995 list words, two fifths of them unknown, 9.9 s and 9.5 s.
+
 ## Earlier
 
 What changed on 2026-10-23 (`tools/en_convert.py`): CMUdict writes most

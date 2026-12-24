@@ -1,13 +1,19 @@
 // Lisu in the Fraser (Old Lisu) script. Every consonant letter has the vowel a in it until a vowel letter follows; the
 // tones are written behind the syllable with letters that look like punctuation.
 // Sources: https://en.wikipedia.org/wiki/Fraser_script, https://en.wikipedia.org/wiki/Lisu_language#Phonology.
-// Notation: tones after the syllable: ꓸ ˥, ꓹ ˧˥, ꓺ ʔ˦ (mid creaky), ꓻ and no sign ˧, ꓽ ˨˩, ꓼ ʔ˨˩ (low checked); a vowel at
+// Numbers: Sun Hongkai in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Lisu" (Yunnan), in the letters below, his tones 55 44 33
+// 31 41 as ꓸ ꓺ ꓻ ꓽ ꓼ. The list ends at 2000; larger numbers follow its pattern. No word for zero.
+// The pitch of the six tone letters: Lisu proposal for Unicode (L2/08-019: 55 35 44 33 42 31).
+// Notation: tones after the syllable: ꓸ ˥, ꓹ ˧˥, ꓺ ʔ˦ (mid creaky), ꓻ and no sign ˧, ꓽ ˨˩, ꓼ ʔ˦˨ (checked); a vowel at
 // the beginning of a word has ʔ. ꓷ is ɤ, ꓬ j, ꓧ x; ꓚ ꓛ ꓙ ꓫ ꓣ are the postalveolar tʃ tʃʰ dʒ ʃ ʒ of the letter table.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
 name = Lisu
 alias = lis-lisu
 script = Lisu
 thousands = ,
-status = unmeasured
+numbers = zh
+status = indicative
+gold = wikt_lis
 
 [classes]
 C = ꓐ ꓑ ꓒ ꓓ ꓔ ꓕ ꓖ ꓗ ꓘ ꓙ ꓚ ꓛ ꓜ ꓝ ꓞ ꓟ ꓠ ꓡ ꓢ ꓣ ꓤ ꓥ ꓦ ꓧ ꓨ ꓩ ꓪ ꓫ ꓬ ꓭ
@@ -75,7 +81,7 @@ T = ˥ ˦ ˧ ˨ ʔ
 ꓹ > ˧˥
 ꓺ > ʔ˦
 ꓻ > ˧
-ꓼ > ʔ˨˩
+ꓼ > ʔ˦˨
 ꓽ > ˨˩
 (ʼ|'|’) > N
 
@@ -86,3 +92,18 @@ N > 0
 
 [stress]
 none
+
+[num]
+1: ꓕꓲꓽ
+2: ꓠꓬꓲꓽ
+3: ꓢꓮꓺ
+4: ꓡꓲꓻ
+5: ꓥꓪꓮꓽ
+6: ꓛꓳꓼ
+7: ꓫꓲꓽ
+8: ꓧꓰꓼ
+9: ꓗꓴꓸ
+10: ꓞꓲꓺ[ >>]
+20: << ꓞꓲꓺ[ >>]
+100: << ꓧꓯꓻ[ >>]
+1000: << ꓔꓴꓺ[ >>]

@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/war.tsv; number words: data/rules/war.rules)
+1	7 + 8 = 15	pito dugangan hin walo katumbas han kinse	rows plus eq
+1	25%	baynte singko porsyento	rows percent
+1	50%	singkwenta porsyento	rows percent
+1	5 × 3	lima tayms tulo	rows times
+1	3 & 5	tulo ngan lima	rows amp
+4	3.5	tulo punto lima	rows decimal
+4	12.7	dose punto pito	rows decimal
+9	5 €	lima euro	rows eur
+9	20 €	baynte euro	rows eur

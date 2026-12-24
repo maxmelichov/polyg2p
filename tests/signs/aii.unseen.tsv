@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/aii.tsv; number words: data/rules/aii.rules)
+1	50%	ܚܲܡܫܝܼܢ ܒܐܸܡܵܐ	rows percent
+2	05/08/2019	ܚܲܡܫܵܐ ܒܐܒ ܬܪܹܝܢ ܐܲܠܦܹܐ ܘܬܫܲܥܣܲܪ	rows date_order date_form months
+2	12/10	ܬܪܸܥܣܲܪ ܒܬܫܪܝܢ ܩܕܡܝܐ	rows date_order date_form months
+4	8.3	ܬܡܵܢܝܵܐ ܢܘܼܩܙܵܐ ܬܠܵܬ݂ܵܐ	rows decimal
+9	8 €	ܬܡܵܢܝܵܐ ܐܘܪ̈ܘܣ	rows eur
+11	20 °C	ܥܸܣܪܝܼܢ ܕܪ̈ܓܐ ܡܐܢܝܐ	rows degc
+11	20°	ܥܸܣܪܝܼܢ ܕܪ̈ܓܐ	rows deg
+11	20 m²	ܥܸܣܪܝܼܢ ܡܝܬܪ̈ܐ ܡܪܒܥܐ	rows sq2

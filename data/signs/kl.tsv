@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	gange		CLDR 50 common/annotations/kl.xml
+div	division	name of the operation	CLDR 50 common/annotations/kl.xml
+plus	plus		CLDR 50 common/annotations/kl.xml; data/rules/kl.rules
+minus	minus		CLDR 50 common/annotations/kl.xml; data/rules/kl.rules
+percent	procenti		data/rules/kl.rules
+decimal	komma		data/rules/kl.rules
+thousands	.		CLDR 50 common/main/kl.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	januaarip;februaarip;marsip;apriilip;maajip;juunip;juulip;aggustip;septembarip;oktobarip;novembarip;decembarip		CLDR 50 common/main/kl.xml
+weekdays	ata=ataasinngorneq;mar=marlunngorneq;pin=pingasunngorneq;sis=sisamanngorneq;tal=tallimanngorneq;arf=arfininngorneq;sap=sapaat		CLDR 50 common/main/kl.xml
+usd	dollari		data/rules/kl.rules
+eur	euro		CLDR 50 common/main/kl.xml; data/rules/kl.rules

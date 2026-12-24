@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	5 ± 2	viis pluss-miinus kaks	CLDR annotations/et.xml
+1	9 > 4	üheksa on suurem kui neli	CLDR annotations/et.xml
+1	25%	kakskümmend viis protsenti	ordinary usage
+1	5‰	viis promilli	CLDR main/et.xml units
+2	23.09.2026	kahekümne kolmas september kaks tuhat kakskümmend kuus	CLDR main/et.xml dates
+2	14. augustil	neljateistkümnendal augustil	ordinary usage
+2	3.–6. oktoobrini	kolmandast kuuenda oktoobrini	ordinary usage
+3	kell 7.00	kell seitse	CLDR annotations/et.xml
+3	kell 17.45	kell seitseteist nelikümmend viis	CLDR rbnf/et.xml
+4	versioon 2.4.1	versioon kaks punkt neli punkt üks	CLDR annotations/et.xml
+4	0,5	null koma viis	CLDR rbnf/et.xml
+5	4–6 nädalat	neli kuni kuus nädalat	ordinary usage
+5	6–9 kraadi	kuus kuni üheksa kraadi	ordinary usage
+6	A3-leht	aa kolm leht	ordinary usage
+6	B2-tase	bee kaks tase	ordinary usage
+7	631 37	kuussada kolmkümmend üks kolmkümmend seitse	CLDR rbnf/et.xml
+7	0800	null kaheksasada	CLDR rbnf/et.xml
+8	anna@post.ee	anna ätt post punkt ee	et.wikipedia.org, @; CLDR annotations/et.xml
+8	/kodu/pilt	kaldkriips kodu kaldkriips pilt	CLDR annotations/et.xml
+9	3 mld	kolm miljardit	CLDR main/et.xml numbers
+9	1 mln	üks miljon	CLDR main/et.xml numbers
+10	§ 7	paragrahv seitse	ordinary usage
+10	320 eKr	kolmsada kakskümmend enne Kristust	CLDR main/et.xml dates
+11	1 %	üks protsent	CLDR main/et.xml units
+11	3 m²	kolm ruutmeetrit	CLDR main/et.xml units

@@ -1,6 +1,6 @@
 // Old Norse in the normalised spelling of the editions (Old West Norse, about 1200).
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// non_latn_broad.
+// Sources: Wikipedia "Old Norse" (values, g, stress on the stem); Store norske leksikon "norrønt" (accent = long vowel, þ ð as in English
+// thing, this); checked against the dev part of non_latn_broad.
 // The normalised spelling writes length and nearly every phoneme. This file adds the allophones: f is [v] and g is [ɣ]
 // inside words, hl hr hn hv are voiceless, n is [ŋ] before g k; v is [w]; nasal vowels are not written.
 // Numbers: the Wiktionary number module (1 to 99, þrír tigir 30); hundrað is read as 100, in the sources also 120.
@@ -121,6 +121,8 @@ at ɑt
 ok at í á en er til af um með við fyr fyrir ór of
 
 [num]
+%card
+// ekki "nothing": no word for zero is attested
 0: ekki
 1: einn
 2: tveir
@@ -149,7 +151,17 @@ ok at í á en er til af um með við fyr fyrir ór of
 400: fjǫgur hundruð[ ok >>]
 500: << hundruð[ ok >>]
 1000: þúsund[ ok >>]
-2000: << þúsundir[ ok >>]
+// þúsund is feminine: tvær, þrjár, fjórar þúsundir
+2000: <%f< þúsundir[ ok >>]
+%f
+1: ein
+2: tvær
+3: þrjár
+4: fjórar
+5: =%card=
+20: tuttugu[ ok >>]
+30: <%card< tigir[ ok >>]
+100: =%card=
 
 [symbols]
 & = ok

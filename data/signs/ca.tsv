@@ -1,0 +1,57 @@
+# Catalan (ca): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	més o menys		CLDR annotations ca (signe de més o menys)
+ge	més gran o igual que		CLDR annotations ca (major o igual a, més gran que)
+le	més petit o igual que		CLDR annotations ca (menor o igual a, més petit que)
+gt	més gran que		CLDR annotations ca
+lt	més petit que		CLDR annotations ca
+ne	no és igual que		CLDR annotations ca
+approx	aproximadament		CLDR annotations ca (aproximadament igual a); ca.wiktionary aprox.
+times	per		CLDR annotations ca has only multiplicar
+times_dim	per		ordinary usage
+div	dividit per		CLDR annotations ca (dividir)
+eq	igual a		CLDR annotations ca (igual)
+plus	més		CLDR annotations ca
+minus	menys		CLDR annotations ca
+hash	número	before a number; before a word: hashtag	CLDR annotations ca (número, coixinet)
+percent	per cent	after the number	CLDR units ca
+permille	per mil	after the number	CLDR units ca
+degc	grau Celsius|graus Celsius	one|other, after the number	CLDR units ca
+degf	grau Fahrenheit|graus Fahrenheit	one|other, after the number	CLDR units ca
+deg	grau|graus	one|other, after the number	CLDR units ca
+at	arrova		CLDR annotations ca
+amp	i		CLDR annotations ca (i)
+slash	barra		CLDR annotations ca (barra inclinada)
+underscore	guió baix		ca.wikipedia Guió baix; CLDR annotations ca (ratlla baixa)
+dot	punt		CLDR annotations ca
+dash	-	silent in codes; named guionet when an address or a file name is spelled out	CLDR annotations ca (guionet)
+colon_scale	a	doubtful: no page found that spells a scale out	ordinary usage
+colon_score	a		ordinary usage
+range	a		ordinary usage
+range_date	del … al	before u and onze: de l'u, a l'onze	CLDR dates ca, interval Md; ordinary grammar
+range_cue	pàgina;pàgines;capítol;capítols;línia;línies;número;números;article;articles;lloc;llocs;volum;volums;setmana;setmanes;anys;versicles	nouns that number things	ordinary usage
+ratio_cue	escala;proporció;raó;format;relació		ca.wikipedia Escala (cartografia), Raó (matemàtiques)
+sq2	metre quadrat|metres quadrats	one|other	CLDR units ca
+cube	metre cúbic|metres cúbics	one|other	CLDR units ca
+decimal	coma		CLDR numbers ca
+thousands	.	also a space	CLDR numbers ca
+date_order	dmy		CLDR dates ca (d/M)
+date_form	{d} {month}[ del {year}]	the preposition is in the row months	CLDR dates ca (d MMMM 'del' y)
+day_one	u	l'1 de gener = l'u de gener; doubtful: also primer de gener	ca.wikipedia writes l'1 de gener
+months	de gener;de febrer;de març;d'abril;de maig;de juny;de juliol;d'agost;de setembre;d'octubre;de novembre;de desembre		CLDR dates ca
+weekdays	dl=dilluns;dt=dimarts;dc=dimecres;dj=dijous;dv=divendres;ds=dissabte;dg=diumenge		CLDR dates ca
+date_cue	el;del;al;dia;l';fins al;des del		ordinary usage
+time_full	{h} hores	hours are feminine: una, dues, vint-i-una, vint-i-dues	ordinary usage
+time_form	{h} hores i {m} minuts	also les vuit i trenta; one: hora, minut	ordinary usage
+time_zero	zero hores i {m} minuts	doubtful: the form of 20.30 applied to 00:15	ordinary usage
+time_cue	a les;les;a la;de les;des de les;fins a les		ordinary usage
+hour_word	h;hores	the time is written with a point: 20.30 h; with the long form the h is already said	ordinary usage
+duration_form	{m} minuts i {s} segons	one: minut, segon; hours: hora, hores (feminine)	CLDR units ca
+half	mig	after a whole number: i mig, i mitja	ordinary usage
+quarter	un quart		ordinary usage
+threequarter	tres quarts		ordinary usage
+number_abbr	núm.=número;núms.=números;nº=número;n.º=número;№=número		ca.wiktionary núm.
+abbr	Sr.=senyor;Sra.=senyora;Dr.=doctor;Dra.=doctora;prof.=professor;av.=avinguda;c.=carrer;c/=carrer;pàg.=pàgina;p.=pàgina;art.=article;cap.=capítol;vol.=volum;tel.=telèfon;dept.=departament;etc.=etcètera;p. ex.=per exemple;aprox.=aproximadament;màx.=màxim;mín.=mínim;St.=sant;Sta.=santa;aC=abans de Crist;dC=després de Crist;a.C.=abans de Crist;d.C.=després de Crist	pH is read by letters: pe hac	ca.wiktionary, the page of each short form; ca.wikipedia Abreviatura (c/)
+million_abbr	M=milió|milions;bn=mil milions;mM=mil milions;k=mil	de before the money name: tres coma cinc mil milions d'euros	CLDR numbers ca (milers de milions)
+ext_said	unknown	no page found that says which are read as words	-
+section	paràgraf	the word for § before a number	CLDR annotations ca

@@ -147,3 +147,13 @@ initial
 + = პლუს
 € = ევრო
 $ = დოლარ
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Mingrelian); the Georgian words, which these languages use
+km = კილომეტრი
+m = მეტრი
+cm = სანტიმეტრი
+mm = მილიმეტრი
+kg = კილოგრამი
+g = გრამი
+l = ლიტრი

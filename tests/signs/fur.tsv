@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fur.tsv; number words: data/rules/fur.rules)
+1	25%	vincjecinc par cent	rows percent
+1	8%	vot par cent	rows percent
+1	3 & 5	trê e cinc	rows amp
+2	15/03/2026	cuindis di Març dal doi mil vincjesîs	rows date_order date_form months
+2	Date: 25/12	Date: vincjecinc di Dicembar	rows date_order date_form months
+2	18/01	disevot di Zenâr	rows date_order date_form months
+2	20/07/1998	vincj di Lui dal mil nûfcent novantevot	rows date_order date_form months
+4	3,5	trê virgule cinc	rows decimal
+4	12,7	dodis virgule siet	rows decimal
+9	5 €	cinc euros	rows eur
+9	20 €	vincj euros	rows eur

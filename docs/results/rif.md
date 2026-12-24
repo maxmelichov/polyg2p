@@ -1,6 +1,6 @@
 # Tarifit (`rif`)
 
-Rule file `data/rules/rif.rules`: the Latin spelling (`ɣ ɛ x ḥ c`, `ř`, `ǧ č`, and the older `ṯ ḏ ḵ`) read as in Nador: `b d t` are `β ð θ`,
+Rule file `data/rules/rif.rules`: the Latin spelling (`ɣ ɛ x ḥ c`, `ř`, `ǧ č`, the older `ṯ ḏ ḵ`, and `gh` typed for `ɣ`) read as in Nador: `b d t` are `β ð θ`,
 `r` at the end of a syllable is lost and colours the vowel (`adrar` ɛðɾa, `uyur` ʊjɔa), `a` is `ɛ`, `a` or `ɑ` by its neighbours. Numbers with
 the Arabic words from three up, spelled as in the gold and Tatoeba where they occur there; teens and big numbers by the pattern.
 

@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/yav.xml
+weekdays	md=móndie;mw=muányáŋmóndie;et=metúkpíápɛ;kl=kúpélimetúkpiapɛ;fl=feléte;ss=séselé;sd=sɔ́ndiɛ		CLDR 50 common/main/yav.xml
+abbr	unknown	cut short in CLDR	CLDR 50 common/main/yav.xml
+eur	olóo		CLDR 50 common/main/yav.xml
+gbp	lífilɛ sitelelíiŋ		CLDR 50 common/main/yav.xml

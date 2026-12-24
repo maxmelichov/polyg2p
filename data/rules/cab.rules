@@ -2,10 +2,11 @@
 // open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y between i and a is weak.
 // Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words
 // have the first: fáluma, uguchili; the spelling often leaves the accent out).
-// Letter values written from general knowledge, no source opened; checked against the dev part of cab_wikt. Sources
-// of the number words: languagesandnumbers.com and Omniglot (count by twenties, French words), checked against
-// Wikipedia "Garifuna language", section Numerals (milu 1000, míñonu 10⁶), and Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Garifuna" (R. Reeck).
+// Sources: M. R. Abtahian, "Garifuna", Journal of the IPA 54 (2024), CC BY 4.0: letters after Cayetano 1993, stress that is mostly predictable but
+// contrastive; the accents in its text (áfayahati, hérebei against lanagu, luagu, lugustu) mark a stress on the first of three or more syllables, so
+// the second is the unmarked place. It has ɹ in Belize; the tap here is that of Honduras and Guatemala. p t k are aspirated in Belize, not written.
+// Number words: B. Gosse, "El Garífuna del lado del Atlántico" (iglesiacatolica.org.gt, in Spanish), 1 to 17, 100, 1000; R. Reeck and E. Barrett in
+// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Garifuna"; Wikipedia "Garifuna language", section Numerals.
 name = Garifuna
 alias = garifuna
 script = Latn
@@ -86,6 +87,7 @@ z > s
 {O}m > {N} / _[pbf] | _#
 
 [stress]
+mono = no
 1 / #{C}*_{C}*{V}{C}*#
 2
 
@@ -114,8 +116,8 @@ z > s
 30: darandi[ >>]
 40: biama wein[ >>]
 50: dimí san[ >>]
-60: ürüwa wein[ >>]
-80: gádürü wein[ >>]
+60/20: ürüwa wein[ >>]
+80/20: gádürü wein[ >>]
 100: san[ >>]
 200: << san[ >>]
 1000: milu[ >>]

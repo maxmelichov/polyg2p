@@ -1,0 +1,109 @@
+// Wolio (Buton), island of Buton, Southeast Sulawesi, Indonesia.
+// Sources: J. Anceaux, "The Wolio language" (2nd edition, KITLV 1988): each letter with its sound (b and d with a lowered larynx, w a labiodental fricative, ʼ the glottal stop, two equal
+// vowels one long vowel), accent on the last vowel but one, numerals, and the list of spelling differences. H. Abas and others, "Kamus Wolio-Indonesia" (Pusat Pembinaan dan
+// Pengembangan Bahasa, 1985): chart of the sounds, c and j are affricates. "Numeral Systems of the World's Languages" (E. Chan): numbers.
+// Two spellings use bh and dh in opposite ways: the dictionaries write b d for the implosives and bh dh for the plain b d of loans; most of today's texts write bh dh for the
+// implosives and b d in loans and names. The spelling of today is read: bh dh ɓ ɗ, b d plain; the b d and bh dh of the dictionaries come out the wrong way round.
+// The spelling hides the accent of some loans.
+// 0 and 11,000 to 11,999 are read in Indonesian; this is our choice, no source for the language says so.
+name = Wolio
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+bh > ɓ
+mb > m b
+c > t͡ʃ
+d > d
+dh > ɗ
+nd > n d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+ngk > ŋ k
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+w > v
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+q > k
+v > v
+z > z
+x > k s
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[num]
+// no word for 0 was found
+1: ʼise
+2: jua
+3: talu
+4: apa
+5: lima
+6: ʼana
+7: pitu
+8: walu
+9: sio
+10: sapulu[ >%u>]
+20: <%j< pulu[ >%u>]
+100: saatu[ >%r>]
+200: <%j< atu[ >%r>]
+1000: sarewu[ >%r>]
+2000: <%j< rewu[ >%r>]
+%j
+2: rua
+3: =%main=
+4: pata
+5: =%main=
+6: nama
+7: =%main=
+10: sapulu[ >>]
+20: << pulu[ >>]
+100: saatu[ >>]
+200: << atu[ >>]
+%u
+1: saangu
+2: <%j< angu
+%r
+1: =%u=
+10: =%main=

@@ -1,0 +1,42 @@
+// Makhuwa-Meetto (Emakhuwa-Imeetto, Mozambique and Tanzania), working spelling of SIL Mozambique.
+// Sources: J. Iseminger, O. Kröger, Notas Gramaticais sobre Emakhuwa-Imeetto (SIL Moçambique 2009), 1.1 (alphabet with example words), 4.6
+// (numerals 1 to 3), 6 (a text); the letter values are those of the Makhuwa chapter of A. Ngunga, O. Faquir (eds.), Padronização da Ortografia de
+// Línguas Moçambicanas (2012), and of J. van der Wal's Makhuwa-Enahara (LOT 2009), 2.1, which data/rules/vmw.rules writes down.
+// Meetto has i- u- where Nampula has e- o-, and c where it has s; both are written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Makhuwa-Meetto", in the spelling above (1 to 3 as in the Notas).
+// Zero, the decimal word and the million are the Portuguese words.
+name = Makhuwa-Meetto
+alias = imeetto meetto emakhuwa-imeetto mgh-mz
+script = Latn
+status = unmeasured
+include = vmw
+
+[num]
+%spellout
+0: zero
+1: imoca
+2: piili
+3: ttharu
+4: ncexe
+5: nthanu
+6: isita
+7: isaba
+8: inane
+9: itisa
+10: nikumi nimoca[ ni >>]
+20: makumi <%ma<[ ni >>]
+100: imiya[ ni >>]
+200: imiya <<[ ni >>]
+1000: elufu[ ni >>]
+2000: elufu <<[ ni >>]
+1000000: milião imoca[ ni >>]
+2000000: milião <<[ ni >>]
+%ma
+2: meeli
+3: mararu
+4: mancexe
+5: nthanu
+6: sita
+7: saba
+8: nane
+9: tisa

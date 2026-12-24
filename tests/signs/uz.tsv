@@ -1,0 +1,35 @@
+# type	input	expected text	source
+1	−12 °C	minus oʻn ikki daraja Selsiy	uzwiki "harorat minus 8"; CLDR units uz
+1	≥ 18	oʻn sakkiz va undan ortiq	uzwiki "400 va undan ortiq"
+1	< 10	oʻndan kam	uzwiki "va undan kam"
+1	#7	raqam yetti	uzwiki "10 raqamli marshrutlar"
+1	5 ‰	besh promille	program
+1	5 °F	besh daraja Farengeyt	CLDR units uz
+2	23/09	yigirma uchinchi sentabr	CLDR dates uz: d-MMMM, y; CLDR dates uz
+2	2026-12-01	ikki ming yigirma oltinchi yil birinchi dekabr	CLDR dates uz: d-MMMM, y; CLDR dates uz
+2	15/09/2026	ikki ming yigirma oltinchi yil oʻn beshinchi sentabr	CLDR dates uz: d-MMMM, y; CLDR dates uz
+2	01/07-30/09	birinchi iyuldan oʻttizinchi sentabrgacha	uzwiki "8 dan 12 gacha"; CLDR dates uz
+3	19:30	soat oʻn toʻqqiz oʻttiz	ordinary usage
+3	8:00	soat sakkiz	uzwiki "soat 19 dan"
+3	15:00-18:00	soat oʻn beshdan soat oʻn sakkizgacha	uzwiki "8 dan 12 gacha"; uzwiki "soat 19 dan"
+4	v2.4.1	v ikki nuqta toʻrt nuqta bir	program
+4	3,5	uch butun besh	program
+4	3.10.2	uch nuqta oʻn nuqta ikki	program
+5	12-18	oʻn ikkidan oʻn sakkizgacha	uzwiki "8 dan 12 gacha"
+5	3 m × 4 m	uch metr koʻpaytirish toʻrt metr	program; CLDR units (metre)
+6	B12	B oʻn ikki	number words of the program; letters stay
+6	AB-0471-Z	AB nol toʻrt yetti bir Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	nol yetmish yetti nol nol toʻqqiz yuz yuz yigirma uch	program (groups of two digits); no other source read
+7	020 7946 0018	nol yigirma yetmish toʻqqiz qirq olti nol nol oʻn sakkiz	program (groups of two digits); no other source read
+8	deploy.sh	deploy nuqta SH	program
+8	/var/log/app	qiya chiziq var qiya chiziq log qiya chiziq app	CLDR annotation
+8	report_final.pdf	report pastki chiziqcha final nuqta pdf	CLDR annotation; program
+9	€3.5bn	uch butun besh milliard yevro	CLDR numbers uz (long); CLDR currencies (euro)
+9	$1.5M	bir butun besh million dollar	CLDR numbers uz (long); currency word of the program
+9	¾	toʻrtdan uch	program
+9	½	yarim	program
+10	№ 5	raqam besh	ordinary word of the language
+10	mil. av.	miloddan avvalgi	CLDR eras, units uz
+10	Dush 8:00	dushanba soat sakkiz	CLDR dates uz; uzwiki "soat 19 dan"
+11	5 daqiqa	besh daqiqa	CLDR units (long)
+11	5-sinf	beshinchi sinf	CLDR ordinals uz

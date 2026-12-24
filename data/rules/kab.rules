@@ -1,7 +1,10 @@
 // Kabyle (Taqbaylit) in the Latin orthography of Mammeri. Sources: Wikipedia, Kabyle language (phoneme table, table of
 // spirants and stops, assimilation); the Epitran map kab-Latn (MIT).
 // The spelling hides that single b d g k t are spirants (β ð ʝ ç θ) except next to certain consonants, and that double ones are stops.
-// Not predicted: emphasis that the spelling leaves unmarked (acar aʃarˤ), the affricate reading of tt in the west (ts),
+// The dot of ṛ is not written in a word that has ḍ ṣ ṭ ẓ, nor next to x ɣ q in the word, where every r is emphatic (aḍar, aɣrum,
+// aqerruy, xrez): Centre de Recherche Berbère (Inalco), "La notation usuelle du berbère", 1.5,
+// https://www.centrederechercheberbere.fr/tl_files/doc-pdf/bac/bac_notation.pdf ; its lists of the stops (1.4) are the ones below.
+// Not predicted: other emphasis that the spelling leaves unmarked (acar aʃarˤ), the affricate reading of tt in the west (ts),
 // n + w read as bbʷ between words. Stress on the last syllable is an assumption, not measured.
 // Numbers: the Wiktionary number module (xmesṭac 15, tseɛṭac 19) and Chan's "Numeral Systems of the World's
 // Languages" (Numeralbank copy), "Kabyle"; waḥed u ṛebɛin, tseɛ meyya as in the Tatoeba sentences.
@@ -44,7 +47,7 @@ d > d / (l|n)-?_
 ḍ > ðˤ
 f > f
 g > ʝ
-g > ɡ / (b|j|r|z|ẓ|ɛ)_ | #n_e(b|ḥ|ẓw|dw)
+g > ɡ / (b|j|r|z|ẓ|ɛ)_ | #n_e(b|f|ḥ|ẓw|dw) | #an_aẓ
 gʷ > ɡʷ
 ǧ > d͡ʒ
 h > h
@@ -114,6 +117,10 @@ kkʷ > kʷː
 ggʷ > ɡʷː
 dt > tː
 ḍt > tː
+
+[post]
+r > rˤ / (ðˤ|sˤ|tˤ|zˤ|χ|ʁ|q|ðˤː|sˤː|tˤː|zˤː|χː|ʁː|qː){*}*_ | _{*}*(ðˤ|sˤ|tˤ|zˤ|χ|ʁ|q|ðˤː|sˤː|tˤː|zˤː|χː|ʁː|qː)
+rː > rˤː / (ðˤ|sˤ|tˤ|zˤ|χ|ʁ|q|ðˤː|sˤː|tˤː|zˤː|χː|ʁː|qː){*}*_ | _{*}*(ðˤ|sˤ|tˤ|zˤ|χ|ʁ|q|ðˤː|sˤː|tˤː|zˤː|χː|ʁː|qː)
 
 [stress]
 last
@@ -217,3 +224,12 @@ $ = idularen
 
 [clitics]
 n d s i di deg seg ɣer ɣef ur ad u ar
+
+[units]
+// words: Wiktionary, the translations of kilogram, metre, litre; ikilumitren, santimitr, lmitrat as in the Kabyle Wikipedia
+km = akilumitr, ikilumitren
+m = lmitra, lmitrat
+cm = santimitr, isantimitren
+mm = milimitr
+kg = akilugram, ikilugramen
+l = llitra, llitrat

@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lij.tsv; number words: data/rules/lij.rules)
+1	7 + 8 = 15	sètte ciù éutto pægio a chìnze	rows plus eq
+1	25%	vintiçìnque pe çénto	rows percent
+1	50%	çinquànta pe çénto	rows percent
+1	3 & 5	tréi e çìnque	rows amp
+2	15/03/2026	chìnze de marso do doemîa vintisêi	rows date_order date_form months
+2	Date: 25/12	Date: vintiçìnque de dexembre	rows date_order date_form months
+2	18/01	dixéutto de zenâ	rows date_order date_form months
+2	20/07/1998	vinti de luggio do mìlle nêuve çénto novantéutto	rows date_order date_form months
+4	3,5	tréi vìrgola çìnque	rows decimal
+4	12,7	dózze vìrgola sètte	rows decimal
+9	5 €	çìnque éuro	rows eur
+9	20 €	vinti éuro	rows eur

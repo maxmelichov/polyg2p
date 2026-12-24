@@ -1,0 +1,298 @@
+// Bench (Gimira; Ethiopia), the Ethiopic script.
+// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Gimira, "Écriture": a table of the syllable letters with their sounds, with the rows ⶠ ⶨ ⶰ ⶸ for the retroflex ʂ t͡ʂ ʐ t͡ʂʼ; https://en.wikipedia.org/wiki/Bench_language: the sounds, five level tones and one rising.
+// ጸ is sʼ in the letter table and t͡sʼ in the sound table; sʼ here. The plain t͡s of the language has no letter in the table. The first order stands there for ሀ አ only, under the general head ə, a vowel Bench has not: a here. Letters of the first order in other rows give the consonant alone.
+// The sixth order stands under the general head ɨ; Bench has the vowels i e a o u only and syllables with up to three closing consonants (ʔirstn "nine"), so it is read without a vowel. Tone is not in the script and not shown, though it tells words apart. The Latin orthography of 2008 is not read: the page has its letters without sounds.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gimira.htm (M. Breeze), in IPA with tone numbers there, spelled with these letters here: 1 to 30, the tens, 100, 200. The list has the same word for 1000 and 2000, "two wum"; "one wum" for 1000 is our reading.
+// What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Bench
+alias = gimira bench-non benchnon
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = h l m s r ʃ kʼ b t t͡ʃ n ʔ k w z ʒ j d d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ p ʂ t͡ʂ ʐ t͡ʂʼ
+V = u i a e o
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > l
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > h
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > m
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > s
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > r
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > s
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃ
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼ
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > b
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ተ > t
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃ
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ነ > n
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+አ > ʔa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > k
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ወ > w
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዘ > z
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዠ > ʒ
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+የ > j
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > d
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ጀ > d͡ʒ
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡ
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼ
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጨ > t͡ʃʼ
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼ
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼ
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፐ > p
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ⶠ > ʂ
+ⶡ > ʂu
+ⶢ > ʂi
+ⶣ > ʂa
+ⶤ > ʂe
+ⶥ > ʂI
+ⶦ > ʂo
+ⶨ > t͡ʂ
+ⶩ > t͡ʂu
+ⶪ > t͡ʂi
+ⶫ > t͡ʂa
+ⶬ > t͡ʂe
+ⶭ > t͡ʂI
+ⶮ > t͡ʂo
+ⶰ > ʐ
+ⶱ > ʐu
+ⶲ > ʐi
+ⶳ > ʐa
+ⶴ > ʐe
+ⶵ > ʐI
+ⶶ > ʐo
+ⶸ > t͡ʂʼ
+ⶹ > t͡ʂʼu
+ⶺ > t͡ʂʼi
+ⶻ > t͡ʂʼa
+ⶼ > t͡ʂʼe
+ⶽ > t͡ʂʼI
+ⶾ > t͡ʂʼo
+
+[post]
+// the sixth order has no vowel
+I > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: ማጥ
+2: ናም
+3: ካዝ
+4: ኦድ
+5: ኡች
+6: ሳፕም
+7: ናፕም
+8: ንያርትን
+9: ኢርስትን
+10: ታም
+11: ታማ>%a>
+20: <<ታም
+21: <<ታማ>%a>
+30: <<ታም
+31: <<ታማ>%a>
+40: <<ታም
+41: <<ታማ>%a>
+50: ኡችንታም
+51: ኡችንታማ>%a>
+60: <<ታም
+61: <<ታማ>%a>
+70: <<ታም
+71: <<ታማ>%a>
+80: <<ታም
+81: <<ታማ>%a>
+90: <<ታም
+91: <<ታማ>%a>
+100: ባል[ >>]
+200: << ባል[ >>]
+1000: << ዉም[ >>]
+%a
+1: ማጣ
+2: ናማ
+3: ካዛ
+4: ኦዳ
+5: ኡቻ
+6: ሳፕማ
+7: ናፕማ
+8: ንያርትና
+9: ኢርስትና

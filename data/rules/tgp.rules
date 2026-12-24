@@ -1,0 +1,118 @@
+// Tangoa (South Santo, Vanuatu). r is a retroflex flap, r̃ a retroflex trill, j is ts, h is x.
+// Sources: W. G. Camden, "Parallels in structure and lexicon ..." (1979, in: Pacific Linguistics A-57), note 4: the letters with their sounds, vowels, stress ("the orthography is
+// fully phonemic"); Wikipedia "Tangoa language" (after the same author): the table of sounds, numbers.
+// Camden writes g for ŋ and c for x; the Bible text writes ng and h in the same words (tamloci, tamlohi). c is read x, a single g as in English names.
+// Stress on the last syllable but one. A second, lighter stress on the first syllable of long words is not written.
+// Not in the spelling of today: the sounds made with the tongue against the upper lip (t̼ ð̼ n̼), which men use in formal speech; most speakers have p v m there, as
+// written. e and o are more open in stressed syllables, i and u in unstressed ones.
+// Numbers: Wikipedia "Tangoa language" and the forms of the Bible text (vati, lima, limarave, sangavulu r̃omana mo rua "twelve", ngavulu vati "forty", ngavu sangavulu
+// "hundred"). Units after a ten are sourced for 11, 12 and 21 only; from 31 other numbers are read in Bislama, except the tens, 100 and 1000. Zero is Bislama siro.
+name = Tangoa
+alias = south-santo movono
+script = Latn
+status = unmeasured
+numbers = bi
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+c > x
+d > d
+f > f
+g > ɡ
+h > x
+j > t͡s
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɽ
+r̃ > ɽ r
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+q > k
+x > k s
+z > z
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: matea
+2: rua
+3: tolu
+4: vati
+5: lima
+6: limarave
+7: limaraverua
+8: limaravetolu
+9: limaravevati
+10: sangavulu
+11: sangavulu r̃omana mo >>
+20: ngavulurua
+21: ngavulurua ngavulutoluna mo >>
+30: ngavulu tolu
+31: =%none=
+40: ngavulu vati
+41: =%none=
+50: ngavulu lima
+51: =%none=
+60: ngavulu limarave
+61: =%none=
+70: ngavulu limaraverua
+71: =%none=
+80: ngavulu limaravetolu
+81: =%none=
+90: ngavulu limaravevati
+91: =%none=
+100: ngavu sangavulu
+101: =%none=
+1000: tari
+1001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

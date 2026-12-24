@@ -1,0 +1,113 @@
+// Muyuw (Woodlark Island and Marshall Bennett Islands, Milne Bay Province, Papua New Guinea), the spelling of the dictionary and the New Testament.
+// Sources: D. and D. Lithgow, "Muyuw language" (dictionary, 1974, "Alphabet": eight vowels with their letters, stress, consonants), pages of the Rosetta Project (archive.org); D. R. Lithgow, "Austronesian languages:
+// Milne Bay and adjacent islands" (Pacific Linguistics C-39, 1976, 4.4.10.2.1: the same vowels, rounded consonants); Wikipedia "Muyuw language" (sounds).
+// a with a line below is a, plain a is ʌ, but a in the last syllable of a word. ei is e, e ɛ, ou o, o ɔ. bw gw kw mw pw are one rounded consonant.
+// Stress can fall on any syllable and is not written: none is marked.
+// No number words were found; numbers are read in Tok Pisin.
+name = Muyuw
+alias = muyuw muyuwa murua
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ʌ
+a > a / _{C}*#
+a̱ > a
+e > ɛ
+ei > e
+i > i
+o > ɔ
+ou > o
+u > u
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

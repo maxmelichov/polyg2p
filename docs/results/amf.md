@@ -18,4 +18,8 @@ espeak-ng has no voice for the language.
 ## Known gaps
 
 * Text without accents is read without tone.
-* Numbers are not read: no checked source for the compound numerals was found.
+* Numbers are the list of S. Petrollino in Chan's "Numeral Systems of the World's Languages" ("Banna"): by twenties, `éedi kála kaisá` 20, `apó` before the rest. 400 to
+  999 are carried on from its 200 (20 x 10); after a thousand the rest stands without a joining word. 400, 1000 x 1000 and the like come out as nested forms (`éedi éedi kála kaisá kaisá`) that no source has. No word for 0.
+* The spelling of the Hamer New Testament (no accents; `bh dh th cch`) is not read: its digraphs come out letter by letter. No key to its letters was found.
+
+0 is read in Amharic; this is our choice, no source for the language says so.

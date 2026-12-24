@@ -1,0 +1,98 @@
+// Sar (Sara Madjingay; Moyen-Chari, Chad), the Latin alphabet.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Сар_(язык), "Письменность": a sound for every letter: ɓ ɗ, ə, ɔ, j d͡ʒ, ng ŋɡ, mb nd nj with their nasal; a tilde under the vowel is a nasal vowel (a̰ ḛ ḭ o̰ ṵ); grave, acute and macron are the
+// tones, read ˩ ˥ ˧ (the page does not say which is which). ɨ, written in the dictionary for ə, is read ə; y̰ a nasal j, written j. œ of the word for three has no letter.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Sar.htm (D. Faris) with tones: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with gìdì is our guess.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in French.
+name = Sar
+alias = sara-madjingay madjingay sar-chad
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+d > d
+ɗ > ɗ
+e > e
+ə > ə
+ɨ > ə
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+nj > nd͡ʒ
+o > o
+ɔ > ɔ
+p > p
+r > r
+ŗ > r
+s > s
+t > t
+u > u
+w > w
+y > j
+ŋ > ŋ
+a̰ > ã
+ḛ > ẽ
+ḭ > ĩ
+o̰ > õ
+ɔ̰ > ɔ̃
+ṵ > ũ
+ə̰ > ə̃
+y̰ > j
+œ > œ
+á > a˥
+à > a˩
+ā > a˧
+é > e˥
+è > e˩
+ē > e˧
+ə́ > ə˥
+ə̀ > ə˩
+ə̄ > ə˧
+í > i˥
+ì > i˩
+ī > i˧
+ó > o˥
+ò > o˩
+ō > o˧
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ̄ > ɔ˧
+ú > u˥
+ù > u˩
+ū > u˧
+
+[stress]
+none
+
+[num]
+1: kógīí
+2: jōó
+3: mə̀tá
+4: sɔ́
+5: mí
+6: mèhé
+7: sìrí
+8: sɔ́sɔ́
+9: ndōkó
+10: kùtə̀[-gìdì->>]
+20: kùtə̀-<<[-gìdì->>]
+100: ɓú[ gìdì >>]
+200: ɓú <<[ gìdì >>]
+1000: dūbú[ gìdì >>]
+2000: dūbú <<[ gìdì >>]
+100001: =%none=
+101000/1000: dūbú <<

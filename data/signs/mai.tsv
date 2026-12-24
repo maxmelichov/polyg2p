@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	ऋण		data/rules/mai.rules
+percent	प्रतिशत		data/rules/mai.rules
+deg	डिग्री		data/rules/mai.rules
+amp	आ	और is Hindi	data/rules/mai.rules
+decimal	दशमलव		data/rules/mai.rules
+date_order	dmy		CLDR 50 common/main/mai.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जनवरी;फरवरी;मार्च;अप्रैल;मई;जून;जुलाई;अगस्त;सितंबर;अक्तूबर;नवंबर;दिसंबर		CLDR 50 common/main/mai.xml
+weekdays	सोम=सोम दिन;मंगल=मंगल दिन;बुध=बुध दिन;गुरु=बृहस्पति दिन;शुक्र=शुक्र दिन;शनि=शनि दिन;रवि=रवि दिन		CLDR 50 common/main/mai.xml
+usd	डॉलर	CLDR: यूएस डॉलर	data/rules/mai.rules
+eur	यूरो		CLDR 50 common/main/mai.xml; data/rules/mai.rules
+gbp	पाउंड	CLDR: ब्रिटिश पाउंड स्टर्लिंग	data/rules/mai.rules

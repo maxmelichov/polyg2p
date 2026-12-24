@@ -1,0 +1,34 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	যোগ বিয়োগ		CLDR 50 common/annotations/as.xml
+ge	unknown	the CLDR name means bigger, smaller than this; the number compared with comes first with -তকৈ (৫তকৈ ডাঙৰ)	-
+le	unknown	the CLDR name means bigger, smaller than this; the number compared with comes first with -তকৈ (৫তকৈ ডাঙৰ)	-
+gt	unknown	the CLDR name means bigger, smaller than this; the number compared with comes first with -তকৈ (৫তকৈ ডাঙৰ)	-
+lt	unknown	the CLDR name means bigger, smaller than this; the number compared with comes first with -তকৈ (৫তকৈ ডাঙৰ)	-
+ne	সমান নহয়		CLDR 50 common/annotations/as.xml
+approx	প্ৰায়	before a number; CLDR প্ৰায় সমান names the sign	corrected: name of the sign; CLDR 50 common/annotations/as.xml
+times	গুণ		CLDR 50 common/annotations/as.xml
+div	হৰণ		CLDR 50 common/annotations/as.xml
+eq	সমান		CLDR 50 common/annotations/as.xml
+plus	যোগ		CLDR 50 common/annotations/as.xml
+minus	ঋণাত্মক	CLDR: বিয়োগ	data/rules/as.rules
+hash	নম্বৰ		CLDR 50 common/annotations/as.xml
+percent	শতাংশ		CLDR 50 common/main/as.xml; data/rules/as.rules
+permille	প্ৰতি হাজাৰ		corrected: per mile; CLDR 50 common/annotations/as.xml
+degc	ডিগ্ৰী চেলচিয়াছ		CLDR 50 common/main/as.xml
+degf	ডিগ্ৰী ফাৰেনহাইট		CLDR 50 common/main/as.xml
+deg	ডিগ্ৰী		CLDR 50 common/annotations/as.xml; data/rules/as.rules
+at	এট		CLDR 50 common/annotations/as.xml
+amp	আৰু		CLDR 50 common/main/as.xml; data/rules/as.rules
+slash	শ্লেছ		CLDR 50 common/annotations/as.xml
+underscore	নিম্ন ৰেখা		CLDR 50 common/annotations/as.xml
+dot	বিন্দু		CLDR 50 common/annotations/as.xml
+sq2	বৰ্গ মিটাৰ		CLDR 50 common/main/as.xml
+cube	ঘন মিটাৰ		CLDR 50 common/main/as.xml
+decimal	দশমিক		data/rules/as.rules
+date_order	dmy		CLDR 50 common/main/as.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	জানুৱাৰী;ফেব্ৰুৱাৰী;মাৰ্চ;এপ্ৰিল;মে’;জুন;জুলাই;আগষ্ট;ছেপ্তেম্বৰ;অক্টোবৰ;নৱেম্বৰ;ডিচেম্বৰ		CLDR 50 common/main/as.xml
+weekdays	সোম=সোমবাৰ;মঙ্গল=মঙ্গলবাৰ;বুধ=বুধবাৰ;বৃহ=বৃহস্পতিবাৰ;শুক্ৰ=শুক্ৰবাৰ;শনি=শনিবাৰ;দেও=দেওবাৰ		CLDR 50 common/main/as.xml
+usd	ডলাৰ		data/rules/as.rules
+eur	ইউৰো		CLDR 50 common/main/as.xml; data/rules/as.rules
+gbp	পাউণ্ড	CLDR: ব্ৰিটিছ পাউণ্ড	data/rules/as.rules

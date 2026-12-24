@@ -1,0 +1,119 @@
+// Kilivila or Kiriwina (Trobriand Islands, Milne Bay, Papua New Guinea), the spelling of the missions and of the New Testament.
+// Sources: R. Lawton, "Topics in the description of Kiriwina" (Pacific Linguistics D-84, 1993: 2.1 the sounds and their forms, 2.2.3.4 spelling, 2.3.4 the rules of stress); Wikipedia "Kilivila language" (table of sounds);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kilivila" (G. Senft: number words).
+// pw bw mw kw gw are rounded consonants, v β, r a flap. m before a consonant at the start of a word is a syllable of its own. i u a are ɪ ʊ ʌ without the stress, a at the end of a word ə.
+// Stress: the last syllable when it ends in m or has a diphthong, else the last but one; some words with i or u there have it one syllable earlier, which the spelling does not show.
+// Numbers by fives and tens up to 99, then 100, 200, 1000 and 2000, others in Tok Pisin; the word for 0 is the Tok Pisin one.
+// 101 to 199, 201 to 999, 1,001 to 1,999 and the numbers above 2,000 are read in English; this is our choice, after Gumawana in the same province, whose source says that people use English for large numbers.
+name = Kilivila
+alias = kilivila kiriwina kiriwinan boyowan
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+G = i̯ u̯
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ai > ai̯
+au > au̯
+ei > ei̯
+eu > eu̯
+oi > oi̯
+ou > ou̯
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+k > k
+kw > kʷ
+l > l
+m > m
+m > m̩ / #_[bcdfghjklmnpqrstvyz]
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+x > ks
+z > z
+
+[stress]
+final / _{G}#
+final / {C}_m#
+penult
+
+[final]
+%a > ə / _#
+%a > ʌ
+%i > ɪ
+%u > ʊ
+
+[num]
+%card
+0: siro
+1: tala
+2: yu
+3: tolu
+4: vasi
+5/5: lima[ >>]
+10: luwa<<[ >>]
+60/50: luwalima >>
+100: lakatutala
+101: =%none=
+200: lakatuyu
+201: =%none=
+1000: lakatuluwatala
+1001: =%none=
+2000: lakatuluwayu
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

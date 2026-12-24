@@ -1,0 +1,37 @@
+# type	input	expected text	source
+1	−12 °C	âm mười hai độ C	program; viwiki (số âm); CLDR units
+1	≥ 18	lớn hơn hoặc bằng mười tám	viwiki Bất đẳng thức; CLDR annotation
+1	< 10	nhỏ hơn mười	viwiki Bất đẳng thức; CLDR annotation
+1	#7	số bảy	viwiki "số 240"
+1	5 ‰	năm phần nghìn	CLDR annotation; viwiki "một phần nghìn"
+1	5 °F	năm độ F	CLDR units
+2	23/09	ngày hai mươi ba tháng chín	CLDR dates vi; viwiki "ngày 20 tháng 5"; CLDR dates vi (tháng 1 …)
+2	2026-12-01	ngày một tháng mười hai năm hai nghìn không trăm hai mươi sáu	CLDR dates vi; viwiki "ngày 20 tháng 5"; CLDR dates vi (tháng 1 …)
+2	15/09/2026	ngày mười lăm tháng chín năm hai nghìn không trăm hai mươi sáu	CLDR dates vi; viwiki "ngày 20 tháng 5"; CLDR dates vi (tháng 1 …)
+2	01/07-30/09	từ ngày một tháng bảy đến ngày ba mươi tháng chín	viwiki; CLDR dates vi (tháng 1 …)
+3	19:30	mười chín giờ ba mươi	viwiki "22 giờ 51 phút"
+3	8:00	tám giờ	viwiki
+3	15:00-18:00	mười lăm giờ đến mười tám giờ	viwiki "từ 6 đến 16 tuổi"; viwiki
+4	v2.4.1	v hai chấm bốn chấm một	CLDR annotation
+4	3,5	ba phẩy năm	CLDR numbers vi: decimal ","
+4	3.10.2	ba chấm mười chấm hai	CLDR annotation
+5	12-18	mười hai đến mười tám	viwiki "từ 6 đến 16 tuổi"
+5	3 m × 4 m	ba mét nhân bốn mét	CLDR annotation; CLDR units (metre)
+6	B12	B mười hai	number words of the program; letters stay
+6	AB-0471-Z	AB không bốn bảy một Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	không bảy bảy không không chín không không một hai ba	digit by digit; digit words of the program
+7	020 7946 0018	không hai không bảy chín bốn sáu không không một tám	digit by digit; digit words of the program
+8	deploy.sh	deploy chấm SH	CLDR annotation
+8	/var/log/app	gạch chéo var gạch chéo log gạch chéo app	viwiki
+8	report_final.pdf	report gạch dưới final chấm pdf	CLDR annotation
+9	€3.5bn	ba phẩy năm tỷ euro	CLDR numbers vi (long); CLDR currencies (euro)
+9	$1.5M	một phẩy năm triệu đô la	CLDR numbers vi (long); currency word of the program
+9	¾	ba phần tư	program
+9	½	một nửa	program
+10	T2 8:00	thứ hai tám giờ	CLDR dates vi (Thứ Hai …, CN); viwiki
+10	T3 8:00	thứ ba tám giờ	CLDR dates vi (Thứ Hai …, CN); viwiki
+10	T5 8:00	thứ năm tám giờ	CLDR dates vi (Thứ Hai …, CN); viwiki
+10	TS. Nam	tiến sĩ Nam	program
+10	500 TCN	năm trăm trước Công nguyên	CLDR eras vi
+11	5 tiếng	năm tiếng	CLDR units (long)
+11	thứ 4	thứ tư	CLDR dates vi (Thứ Tư)

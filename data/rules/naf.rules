@@ -1,0 +1,110 @@
+// Nabak (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Nabak language" (consonants p b t d kʷ ɡʷ k ɡ m n ŋ s z l j w); XPF Corpus, "Nabak" (after E. and G. Fabian 1971, 1998: each letter, â is ɔ, ɡ is ɣ between like vowels); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nabak" (G. Fabian, in the spelling).
+// kw gw are kʷ ɡʷ (also heard as k͡p ɡ͡b). s z l w can also sound t͡s d͡z ɾ β; the source gives no condition. Stress is not described in the sources opened.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Nabak
+alias = nabak naba
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a â e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+â > ɔ
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+g > ɣ / a_a
+g > ɣ / â_â
+g > ɣ / e_e
+g > ɣ / i_i
+g > ɣ / o_o
+g > ɣ / u_u
+gw > ɡʷ
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+s > s
+t > t
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+1: kwep
+2: zut
+3: tuk
+4: zulak zulak
+5: bet nembet delaŋ
+6: bet nembet delaŋ kwep
+7: bet nembet delaŋ zut
+8: bet nembet delaŋ tuk
+9: bet nembet delaŋ zulak zulak
+10: beduk delaŋ
+11: beduk delaŋ nembegat kwep
+12: beduk delaŋ nembegat zut
+13: beduk delaŋ nembegat tuk
+14: beduk delaŋ nembegat zulak zulak
+15: beduk delaŋ set nembegat delaŋ
+16: beduk delaŋ set nembegat kwep
+17: beduk delaŋ set nembegat zut
+18: beduk delaŋ set nembegat tuk
+19: beduk delaŋ set nembegat delaŋ zulak zulak
+20: sebet delaŋ
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

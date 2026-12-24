@@ -1,0 +1,39 @@
+// Central-Eastern Niger Fulfulde (Fula of Niger, Lettugal), the Latin alphabet of Niger. Based on ff.rules.
+// Sources: Wikipedia "Central-Eastern Niger Fulfulde" (letters with their IPA values; x is [x] here), "Fula alphabets"; numbers: Chan's
+// "Numeral Systems of the World's Languages", "Eastern Niger Fulfulde" (tens from Arabic, duubu 1000 from Hausa).
+// c j are written [t͡ʃ d͡ʒ] as in ff.rules; the source has [t͡ʃ]~[c] and [ɟ].
+// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+name = Central-Eastern Niger Fulfulde
+alias = fulfulde-niger lettugal
+include = ff
+script = Latn
+numbers = fr
+status = unmeasured
+
+[map]
+x > x
+
+[num]
+%spellout
+1: go'o
+2: ɗiɗi
+3: tati
+4: nayi
+5: jowi
+6: joweego'o
+7: joweeɗɗi
+8: joweetati
+9: joweenayi
+10: sappo[ e >>]
+20: asiriin[ e >>]
+30: talatin[ e >>]
+40: arba'iin[ e >>]
+50: hamsiin[ e >>]
+60: sittiin[ e >>]
+70: saba'iin[ e >>]
+80: tamaniin[ e >>]
+90: tasa'iin[ e >>]
+100: hemre[ e >>]
+200: keme <<[ e >>]
+1000: duubu[ e >>]
+2000: duubuuje <<[ e >>]

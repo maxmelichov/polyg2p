@@ -5,15 +5,18 @@
 // 31 to 99 from UniNum (Ritchie et al. 2019, Numeralbank copy). The word for & is from the UDHR; decimal, minus and
 // the other symbols are the
 // Hindi words of Unicode CLDR.
-// Not written: the dropped inherent vowels (as in Hindi) and the shortening of long vowels before two consonants.
+// Not written: the inherent vowels that the Magahi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) marks as hardly
+// heard (bakᵃrī, piṭᵃlak, hamᵃnī) and the shortening of long vowels before two consonants.
 // श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong.
 name = Magahi
 alias = magahi mag-in
 script = Deva
-status = unmeasured
+status = indicative
 decimal = दशमलव
 thousands = ,
+numbers = hi
 minus = ऋण
+gold = iecor_mag // tools/cldf_gold.py
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
@@ -25,7 +28,7 @@ O = ə ʌ ɪ ʊ iː uː aː eː oː ɛː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
 N = ə̃ ʌ̃ ɪ̃ ʊ̃ ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
 V = {O} {N}
 L = iː uː aː eː oː ɛː ɔː ĩː ũː ãː ẽː õː ɛ̃ː ɔ̃ː
-K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ p pʰ b bʱ m j ɾ l ɭ ʋ s ɦ ɽ ɽʱ f
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ p pʰ b bʱ m j ɾ l ɭ ʋ w s ɦ ɽ ɽʱ f
 // second consonants of the clusters that end a word
 E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s ʃ ʂ f z
 H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
@@ -36,6 +39,70 @@ L2 = i u e o
 [text]
 // joiners; a colon typed for visarga
 [‌‍] > 0
+// Kaithi, the older script of the language: each letter is the Devanagari letter of the same name (Unicode chart U+11080)
+𑂀 > ँ
+𑂁 > ं
+𑂂 > ः
+𑂃 > अ
+𑂄 > आ
+𑂅 > इ
+𑂆 > ई
+𑂇 > उ
+𑂈 > ऊ
+𑂉 > ए
+𑂊 > ऐ
+𑂋 > ओ
+𑂌 > औ
+𑂍 > क
+𑂎 > ख
+𑂏 > ग
+𑂐 > घ
+𑂑 > ङ
+𑂒 > च
+𑂓 > छ
+𑂔 > ज
+𑂕 > झ
+𑂖 > ञ
+𑂗 > ट
+𑂘 > ठ
+𑂙 > ड
+𑂚 > ड़
+𑂛 > ढ
+𑂜 > ढ़
+𑂝 > ण
+𑂞 > त
+𑂟 > थ
+𑂠 > द
+𑂡 > ध
+𑂢 > न
+𑂣 > प
+𑂤 > फ
+𑂥 > ब
+𑂦 > भ
+𑂧 > म
+𑂨 > य
+𑂩 > र
+𑂪 > ल
+𑂫 > व
+𑂬 > श
+𑂭 > ष
+𑂮 > स
+𑂯 > ह
+𑂰 > ा
+𑂱 > ि
+𑂲 > ी
+𑂳 > ु
+𑂴 > ू
+𑂵 > े
+𑂶 > ै
+𑂷 > ो
+𑂸 > ौ
+𑂹 > ्
+𑂺 > ़
+𑂻 > ॰
+𑃀 > ।
+𑃁 > ॥
+𑃂 > ृ
 : > ः / {letter}_{letter}
 
 [pre]
@@ -63,8 +130,6 @@ L2 = i u e o
 ऽ > ː
 इ > ɪ̯ / {C}_ | [अआाोे]_
 उ > ʊ̯ / {C}_ | [अआाोे]_
-इ > ɪ / {C}_[ँं]
-उ > ʊ / {C}_[ँं]
 ा > aː
 ि > ɪ
 ी > iː
@@ -98,6 +163,11 @@ L2 = i u e o
 {C} > {P}ə / _~{S}
 
 [post]
+// the dot of ड़ ढ़ is often not written: after a vowel a single ड ढ is the flap (IE-CoR: पेड peɽ, लडना ləɽnɑ; github.com/lexibank/iecor, CC BY 4.0)
+ɖ > ɽ / {O}_~(ɖ|ɖʱ)
+ɖʱ > ɽʱ / {O}_
+// w, not ʋ, in the table of en.wikipedia.org/wiki/Magahi_language
+ʋ > w
 {O}X > {N}
 X > 0
 {H}{H} > {U}{H}
@@ -244,3 +314,13 @@ $ = डॉलर
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

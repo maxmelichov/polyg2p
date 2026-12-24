@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	પાંચ વત્તા ઓછા બે	CLDR annotation
+1	≤ 30	ત્રીસ કે તેથી ઓછા	guwiki "૩ અથવા તેનાથી ઓછી"; CLDR annotation
+1	> 10	દસથી વધુ	guwiki "૨,૦૦૦થી વધુ"
+2	31/12	એકત્રીસ ડિસેમ્બર	CLDR dates gu
+4	25,000	પચીસ હજાર	CLDR numbers gu; number words of the program
+5	3-2 થી જીત	ત્રણ બે થી જીત	no word: the two numbers
+6	E-30-B	E ત્રીસ B	number words of the program; hyphen silent
+7	020 881 4406	શૂન્ય બે શૂન્ય આઠ આઠ એક ચાર ચાર શૂન્ય છ	digit by digit; digit words of the program
+8	name@site.co.uk	name એટ site ડોટ co ડોટ uk	program
+9	½	અડધો	program
+10	ઈ.સ.	ઈસવીસન	CLDR eras, units, currencies gu
+11	1 કિલોમીટર	એક કિલોમીટર	CLDR units (long)

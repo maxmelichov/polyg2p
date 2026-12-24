@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	ប្រាំ បូក ដក ពីរ	CLDR annotation
+1	≤ 30	តិចជាង ឬ ស្មើ សាមសិប	CLDR annotation
+1	> 10	ធំជាង ដប់	CLDR annotation
+2	31/12	ថ្ងៃទី សាមសិប មួយ ខែ ធ្នូ	CLDR dates km
+3	12:15	ម៉ោង ដប់ ពីរ ដប់ ប្រាំ នាទី	kmwiki "ម៉ោង ៧:០០ នាទី"
+4	25.000	ពីរ ម៉ឺន ប្រាំ ពាន់	CLDR numbers km; number words of the program
+5	ឈ្នះ 3-2	ឈ្នះ បី ពីរ	no word: the two numbers
+6	E-30-B	E សាមសិប B	number words of the program; hyphen silent
+7	020 881 4406	សូន្យ ពីរ សូន្យ ប្រាំបី ប្រាំបី មួយ បួន បួន សូន្យ ប្រាំមួយ	digit by digit; digit words of the program
+8	report_final.pdf	report បន្ទាត់ខាងក្រោម final ចុច pdf	CLDR annotation; program
+9	¾	បីភាគបួន	program
+10	គ.ម.	គីឡូម៉ែត្រ	CLDR eras, units km

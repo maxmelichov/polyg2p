@@ -2,7 +2,7 @@
 // Sources: Wikipedia "Balinese language" (sounds, spelling, stress).
 // A last a is ə, e is ə, é is e; the ending -a of verbs (written a as well) is the same sound. b d g are voiceless at the end of a
 // syllable. aa, ii ... are two syllables with a glottal stop. The prefixes ma-, pa-, da- are said with ə too, which the spelling does
-// not show and the file does not guess. Stress on the last syllable.
+// not show; the file reads it in pang-, pany-, pam- before a vowel only. Stress on the last syllable.
 // Numbers: Wikipedia "Balinese numerals" (selikur 21, selae 25, seket 50, satak 200, samas 400, domas 800) and the
 // Wiktionary number module (nem 6, amilyar 10⁹). Not checked by a native speaker.
 name = Balinese
@@ -33,6 +33,8 @@ e > ə
 i > i
 o > o
 u > u
+// the prefix pa- before a nasal and two more syllables (pangawak, pamargi); in shorter words pa is of the root (panak, pamit)
+a > ə / #p_(ng|ny|m){V}{C}+{V}
 aa > a ʔ a
 aa > a ʔ ə / _#
 ck > k
@@ -184,3 +186,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

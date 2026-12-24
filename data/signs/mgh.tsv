@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+thousands	.		CLDR 50 common/main/mgh.xml
+date_order	dmy		CLDR 50 common/main/mgh.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/mgh.xml
+months	Mweri wo kwanza;Mweri wo unayeli;Mweri wo uneraru;Mweri wo unecheshe;Mweri wo unethanu;Mweri wo thanu na mocha;Mweri wo saba;Mweri wo nane;Mweri wo tisa;Mweri wo kumi;Mweri wo kumi na moja;Mweri wo kumi na yel’li		CLDR 50 common/main/mgh.xml
+weekdays	Jtt=Jumatatu;Jnn=Jumanne;Jtn=Jumatano;Ara=Arahamisi;Iju=Ijumaa;Jmo=Jumamosi;Sab=Sabato		CLDR 50 common/main/mgh.xml

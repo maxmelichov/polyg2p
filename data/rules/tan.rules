@@ -1,0 +1,186 @@
+// Tangale (Gombe, Nigeria).
+// Source, read 2026-12-24: https://fr.wikipedia.org/wiki/Tangale_(langue), after H. Jungraithmayr, A Dictionary of the Tangale Language (1991): every letter with its sound: ẹ ị ọ ụ ɛ ɪ ɔ ʊ, doubled vowels long, ṇ ŋ, ’ ʔ, the letters with w rounded. It gives nj as ⁿʒ, but j as d͡ʒ: nd͡ʒ is read.
+// https://de.wikipedia.org/wiki/Tangale_(Sprache): ɓ ɗ (at the start of a word b d and ɓ ɗ are one sound, written b d), gb in "ten" only; ´ high, ^ falling, low without a mark. The signs ɛ ɪ ɔ ʊ ŋ are read too. f is not a letter of the first source: loans.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tangale.htm, the list of Shongom, whose sounds are those of the dictionary: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred or a thousand is our guess, with sálai as in 11 and 21. From 10,001 on only round thousands have words here.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Tangale
+alias = tangle po-tangle tan-ng
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ẹ > ɛ
+ị > ɪ
+ọ > ɔ
+ụ > ʊ
+ɛ > ɛ
+ɪ > ɪ
+ɔ > ɔ
+ʊ > ʊ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ẹẹ > ɛː
+ịị > ɪː
+ọọ > ɔː
+ụụ > ʊː
+ɛɛ > ɛː
+ɪɪ > ɪː
+ɔɔ > ɔː
+ʊʊ > ʊː
+á > a˥
+à > a˩
+â > a˥˩
+áa > aː˥
+àa > aː˩
+âa > aː˥˩
+é > e˥
+è > e˩
+ê > e˥˩
+ée > eː˥
+èe > eː˩
+êe > eː˥˩
+í > i˥
+ì > i˩
+î > i˥˩
+íi > iː˥
+ìi > iː˩
+îi > iː˥˩
+ó > o˥
+ò > o˩
+ô > o˥˩
+óo > oː˥
+òo > oː˩
+ôo > oː˥˩
+ú > u˥
+ù > u˩
+û > u˥˩
+úu > uː˥
+ùu > uː˩
+ûu > uː˥˩
+ẹ́ > ɛ˥
+ẹ̀ > ɛ˩
+ệ > ɛ˥˩
+ẹ́ẹ > ɛː˥
+ẹ̀ẹ > ɛː˩
+ệẹ > ɛː˥˩
+ị́ > ɪ˥
+ị̀ > ɪ˩
+ị̂ > ɪ˥˩
+ị́ị > ɪː˥
+ị̀ị > ɪː˩
+ị̂ị > ɪː˥˩
+ọ́ > ɔ˥
+ọ̀ > ɔ˩
+ộ > ɔ˥˩
+ọ́ọ > ɔː˥
+ọ̀ọ > ɔː˩
+ộọ > ɔː˥˩
+ụ́ > ʊ˥
+ụ̀ > ʊ˩
+ụ̂ > ʊ˥˩
+ụ́ụ > ʊː˥
+ụ̀ụ > ʊː˩
+ụ̂ụ > ʊː˥˩
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+ɛ̂ > ɛ˥˩
+ɛ́ɛ > ɛː˥
+ɛ̀ɛ > ɛː˩
+ɛ̂ɛ > ɛː˥˩
+ɪ́ > ɪ˥
+ɪ̀ > ɪ˩
+ɪ̂ > ɪ˥˩
+ɪ́ɪ > ɪː˥
+ɪ̀ɪ > ɪː˩
+ɪ̂ɪ > ɪː˥˩
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ̂ > ɔ˥˩
+ɔ́ɔ > ɔː˥
+ɔ̀ɔ > ɔː˩
+ɔ̂ɔ > ɔː˥˩
+ʊ́ > ʊ˥
+ʊ̀ > ʊ˩
+ʊ̂ > ʊ˥˩
+ʊ́ʊ > ʊː˥
+ʊ̀ʊ > ʊː˩
+ʊ̂ʊ > ʊː˥˩
+b > b
+bw > bʷ
+mb > mb
+ɓ > ɓ
+d > d
+dw > dʷ
+nd > nd
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+nj > nd͡ʒ
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+ṇ > ŋ
+ŋ > ŋ
+ṇw > ŋʷ
+ŋw > ŋʷ
+p > p
+r > r
+rw > rʷ
+s > s
+sh > ʃ
+sw > sʷ
+t > t
+tw > tʷ
+w > w
+y > j
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: dọ́k
+2: ráp
+3: kúnúṇ
+4: sẹ́rẹị
+5: pụ́wad
+6: páyịnɗị́
+7: péelou
+8: párpaɗá
+9: lámɓɗa
+10: gbọ́mọ́[ sálaị >>]
+20/10: kị <<[ sálaị >>]
+100: wọ́n <<[ sálaị >>]
+1000: dubú <<[ sálaị >>]
+10001: =%none=
+11000/1000: dubú <<
+1000000: =%none=

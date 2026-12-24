@@ -1,0 +1,31 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	ਮਨਫ਼ੀ ਬਾਰਾਂ ਡਿਗਰੀ ਸੈਲਸੀਅਸ	pawiki "ਮਨਫ਼ੀ 145 ਡਿਗਰੀ ਸੈਲਸੀਅਸ"; program
+1	≥ 18	ਅਠਾਰਾਂ ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ	pawiki "20 ਜਾਂ ਇਸ ਤੋਂ ਵੱਧ"; CLDR annotation
+1	< 10	ਦਸ ਤੋਂ ਘੱਟ	CLDR annotation
+1	#7	ਨੰਬਰ ਸੱਤ	pawiki "ਪਲਾਟ ਨੰਬਰ 301"
+1	5 ‰	ਪ੍ਰਤੀ ਹਜ਼ਾਰ ਪੰਜ	pawiki "ਪ੍ਰਤੀ 1,000 ਮਰਦਾਂ"; CLDR annotation
+1	5 °F	ਪੰਜ ਡਿਗਰੀ ਫਾਰੇਨਹਾਈਟ	CLDR units pa
+2	23/09	ਤੇਈ ਸਤੰਬਰ	CLDR dates pa
+2	2026-12-01	ਇੱਕ ਦਸੰਬਰ ਦੋ ਹਜ਼ਾਰ ਛੱਬੀ	CLDR dates pa
+2	15/09/2026	ਪੰਦਰਾਂ ਸਤੰਬਰ ਦੋ ਹਜ਼ਾਰ ਛੱਬੀ	CLDR dates pa
+2	01/07-30/09	ਇੱਕ ਜੁਲਾਈ ਤੋਂ ਤੀਹ ਸਤੰਬਰ	pawiki "6 ਤੋਂ 15 ਤੱਕ"; CLDR dates pa
+4	v2.4.1	v ਦੋ ਡਾਟ ਚਾਰ ਡਾਟ ਇੱਕ	program
+4	3.5	ਤਿੰਨ ਦਸ਼ਮਲਵ ਪੰਜ	program
+4	3.10.2	ਤਿੰਨ ਡਾਟ ਦਸ ਡਾਟ ਦੋ	program
+5	12-18	ਬਾਰਾਂ ਤੋਂ ਅਠਾਰਾਂ	pawiki "6 ਤੋਂ 15 ਤੱਕ"
+5	3 m × 4 m	ਤਿੰਨ ਮੀਟਰ ਗੁਣਾ ਚਾਰ ਮੀਟਰ	program; CLDR units (metre)
+6	B12	B ਬਾਰਾਂ	number words of the program; letters stay
+6	AB-0471-Z	AB ਸਿਫ਼ਰ ਚਾਰ ਸੱਤ ਇੱਕ Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ਸਿਫ਼ਰ ਸੱਤ ਸੱਤ ਸਿਫ਼ਰ ਸਿਫ਼ਰ ਨੌਂ ਸਿਫ਼ਰ ਸਿਫ਼ਰ ਇੱਕ ਦੋ ਤਿੰਨ	digit by digit; digit words of the program
+7	020 7946 0018	ਸਿਫ਼ਰ ਦੋ ਸਿਫ਼ਰ ਸੱਤ ਨੌਂ ਚਾਰ ਛੇ ਸਿਫ਼ਰ ਸਿਫ਼ਰ ਇੱਕ ਅੱਠ	digit by digit; digit words of the program
+8	deploy.sh	deploy ਡਾਟ SH	program
+8	/var/log/app	ਸਲੈਸ਼ var ਸਲੈਸ਼ log ਸਲੈਸ਼ app	CLDR annotation
+8	report_final.pdf	report ਅੰਡਰਸਕੋਰ final ਡਾਟ pdf	program
+9	€3.5bn	ਤਿੰਨ ਦਸ਼ਮਲਵ ਪੰਜ ਅਰਬ ਯੂਰੋ	CLDR numbers pa (long); CLDR currencies (euro)
+9	¾	ਤਿੰਨ ਚੌਥਾਈ	program
+10	ਨੰ. 5	ਨੰਬਰ ਪੰਜ	pawiki "ਪੰਜਾਬ ਐਕਟ ਨੰ. 1961"
+10	ਈ. ਪੂ.	ਈਸਵੀ ਪੂਰਵ	CLDR eras, units, currencies pa
+10	ਰੁ.	ਰੁਪਏ	CLDR eras, units, currencies pa
+11	1 ਘੰਟਾ	ਇੱਕ ਘੰਟਾ	CLDR plurals pa
+11	5 ਘੰਟੇ	ਪੰਜ ਘੰਟੇ	CLDR plurals pa

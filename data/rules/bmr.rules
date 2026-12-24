@@ -1,0 +1,122 @@
+// Muinane (Amazonas, Colombia) in the spelling of its phonology of 1972, which the printed texts use: ɨ, c qu = [k], ch = [t͡ʃ], ll = [d͡ʒ], j = [x], h = [ʔ], sh = [ʃ], v = [β], f = [ɸ],
+// ty dy ry = [tʲ dʲ rʲ], e = [ɛ]; doubled vowels are long. (A newer alphabet has z for [s] and s for [ʃ]: not read, as s is [s] in the older one.)
+// Hidden by the spelling: the two tones, high and low, which are nearly always left out; an acute is the high one. Doubled stops are long. No stress was found described: no mark.
+// Sources: J. Walton and J. Walton, "Fonemas del muinane" (Sistemas fonológicos de idiomas colombianos 1, 1972; in Spanish: sounds, chapter 9, the spelling,
+// https://archive.org/details/rosettaproject_bmr_phon-1 and _ortho-1); Wikipedia "Muinane language" (newer letters, long stops, r a trill).
+// Numbers 1 to 20 by hand and foot: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Muinane" (E. Buenaventura), whose IPA is written back into this spelling
+// (sahuse, juugahusetɨ, fahuseecɨ stand so in printed texts). Above 20 it has nothing: Spanish words are read, and for zero.
+// 0 and the numbers above 20 are read in Spanish; this is our choice, no source for the language says so.
+name = Muinane
+alias = bmr-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[pre]
+ɨ́ > ɨˊ
+
+[map]
+a > a
+aa > aː
+á > a˥
+áa > aː˥
+aá > aː˥
+áá > aː˥
+e > ɛ
+ee > ɛː
+é > ɛ˥
+ée > ɛː˥
+eé > ɛː˥
+éé > ɛː˥
+i > i
+ii > iː
+í > i˥
+íi > iː˥
+ií > iː˥
+íí > iː˥
+ɨ > ɨ
+ɨɨ > ɨː
+ɨˊ > ɨ˥
+ɨˊɨ > ɨː˥
+ɨɨˊ > ɨː˥
+ɨˊɨˊ > ɨː˥
+o > o
+oo > oː
+ó > o˥
+óo > oː˥
+oó > oː˥
+óó > oː˥
+u > u
+uu > uː
+ú > u˥
+úu > uː˥
+uú > uː˥
+úú > uː˥
+b > b
+c > k
+cc > kː
+cqu > kː
+c > s / _[eiéí]
+ch > t͡ʃ
+cch > t͡ʃː
+d > d
+dy > dʲ
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí]
+h > ʔ
+j > x
+k > k
+l > l
+ll > d͡ʒ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+q > k
+r > r
+ry > rʲ
+s > s
+sh > ʃ
+t > t
+tt > tː
+ty > tʲ
+tty > tʲː
+v > β
+w > w
+x > ks
+y > j
+z > s
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: saano
+2: miinocɨ
+3: miinocɨ saano
+4: miinocɨ miinocɨ
+5: sahuse
+6: sahuse juugahusetɨ saano
+7: sahuse juugahusetɨ miinocɨ
+8: sahuse juugahusetɨ miinocɨ saano
+9: sahuse juugahusetɨ miinocɨ miinocɨ
+10: fahuseecɨ
+11: fahuseecɨ motɨhaitɨ >%u>
+15: fahuseecɨ motɨhaitɨ satɨhai
+16/15: fahuseecɨ motɨhaitɨ juugatɨhaitɨ >%u>
+20: saafi
+21: =%none=
+%u
+1: saano
+2: miinocɨ
+3: miinocɨ saano
+4: miinocɨ miinocɨ

@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kgp.tsv; number words: data/rules/kgp.rules)
+1	50%	cinquénta pôr cénto	rows percent
+4	8,3	óito vírgula tãgtũ	rows decimal
+9	12M	dóze milhão ag	rows million_abbr
+9	8 €	óito Evoro ag	rows eur
+10	25 C.j.	vínte êe cínco Cristo jo	rows abbr
+11	20 m²	vínte mẽturo pénogno ag	rows sq2

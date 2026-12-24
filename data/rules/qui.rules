@@ -4,13 +4,15 @@
 // Vowel length is contrastive and kept. Plain stops are only slightly aspirated and written plain.
 // Stress: where the accent is written, else the last syllable but one.
 // Sources: Wikipedia "Quileute language" (which cites Andrade and Powell).
-// No gold exists and no list of number words was found, so there is no [num]. Not checked by a speaker.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Quileute" (J. Powell): to 101, 200, 300, 1000; the others digit by digit. 0 is the English word. Not checked by a speaker.
 name = Quileute
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
+gold = johansson_qui // tools/cldf_gold.py
 
 [classes]
 V = a ɪ o æ aː eː oː æː e u i
@@ -19,11 +21,14 @@ C = p t k kʷ q qʷ pʼ tʼ kʼ kʷʼ qʼ qʷʼ ʔ b d ɡ t͡s t͡ɬ t͡ʃ t͡s�
 [text]
 // a dot, a middle dot or a colon after a vowel is the length mark
 : > · / {letter}_{letter}
+: > ː / [áéíóúàèìòù]_#
+[•ꞏ·] > ː / {letter}_#
 
 [pre]
 (̓|̕|ꞌ) > ʼ
 [•ꞏː] > ·
-[łɬ] > ƚ
+[łɬɫ] > ƚ
+ˀ > ʔ
 q > ḳ
 x̌ > x̣
 
@@ -128,3 +133,40 @@ z > z
 
 [stress]
 penult
+
+[num]
+%card
+0: zero
+1: wiƚ
+2: ƚáʔw
+3: ḳwáʔl
+4: báʔyas
+5: tási
+6: chiƚási
+7: ƚaʔwáḳtʼsasi
+8: ƚaʔwítʼaƚi
+9: wíƚtʼaƚi
+10: tʼópa
+11: wíƚtʼsiyo
+12: ƚaʔwítʼsiyo
+13: ḳwaʔlítʼsiyo
+14: baʔyasítʼsiyo
+15: tʼasítʼsiyo
+16: chiƚasítʼsiyo
+17: ƚaʔwaḳtʼsasítʼsistayo
+18: ƚaʔwitʼaƚítʼsiyo
+19: wiƚtʼaƚítʼsiyo
+20: ƚaʔwásta[ hixat >>]
+30: ḳwaʔlásta[ hixat >>]
+40: baʔyásta[ hixat >>]
+50: tásta[ hixat >>]
+60: chiƚásta[ hixat >>]
+70: ƚaʔwaḳtʼísta[ hixat >>]
+80: ƚaʔwitʼáƚsta[ hixat >>]
+90: wiƚtáƚsta[ hixat >>]
+100: chiƚtáƚsta[ hixat >>]
+200: ƚaʔwasx chiƚtáƚsta[ hixat >>]
+300: ḳwaʔlásx chiƚtáƚsta[ hixat >>]
+400: =%none=
+1000: tʼapásx chiƚtáƚsta
+1001: =%none=

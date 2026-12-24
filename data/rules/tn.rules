@@ -12,6 +12,7 @@ decimal = ntlha
 minus = tlosa
 range = go ya go
 thousands = ,
+numbers = en-gb
 unit_first = yes
 
 [classes]
@@ -27,6 +28,11 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// no open vowel in the first syllable of a word of two syllables that ends in i or u (SADiLaR, African Language Grammar Portal, Setswana vowels)
+e > e / #{C}*_{C}*[iu]#
+o > o / #{C}*_{C}*[iu]#
+ê > e / #{C}*_{C}*[iu]#
+ô > o / #{C}*_{C}*[iu]#
 b > b
 d > d
 f > f
@@ -71,12 +77,12 @@ ck > kʼ
 q > ǃ
 x > ǁ
 // a nasal before a consonant is a syllable of its own and takes its place; so is the final ng
+m > m / _w
 m > m̩ / _{C}
 n > ŋ̩ / _g | _k | _ng | _q
+n > n / _w
 n > n̩ / _{C}
 ng > ŋ̩ / _#
-n > n / _w
-m > m / _w
 l > l̩ / _l
 r > r̩ / _r
 
@@ -184,3 +190,7 @@ cm = disentimetara
 mm = dimilimetara
 kg = dikilogerama
 km/h = dikilometara ka ura
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = sekwere sa dikilometara
+m² = sekwere sa dimetara
+cm² = sekwere sa disentimetara

@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ksb.tsv; number words: data/rules/ksb.rules)
+1	3 & 5	katatu na kashano	rows amp
+2	15/03/2026	kumi na kashano Machi kulija maili na milongo mili na mtandatu	rows date_order date_form months
+2	Date: 25/12	Date: milongo mili na kashano Desemba	rows date_order date_form months
+2	18/01	kumi na mnaane Januali	rows date_order date_form months
+2	20/07/1998	milongo mili Julai kulija ing'we na magana keenda na milongo keenda na mnaane	rows date_order date_form months
+9	5 €	kashano yulo	rows eur
+9	20 €	milongo mili yulo	rows eur

@@ -1,0 +1,21 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/cy.tsv; number words: data/rules/cy.rules)
+1	7 + 8 = 15	saith plws wyth yn hafal i un deg pump	rows plus eq
+1	25%	dau ddeg pump y cant	rows percent
+1	50%	pum deg y cant	rows percent
+1	20 ± 3	dau ddeg plws minws tri	rows pm
+1	25 < 12	dau ddeg pump llai na un deg dau	rows lt
+1	25 > 5	dau ddeg pump mwy na pump	rows gt
+1	5 × 3	pump lluosi tri	rows times
+1	15 ÷ 3	un deg pump rhannu tri	rows div
+1	#7	rhif saith	rows hash
+1	3 & 5	tri a pump	rows amp
+4	3.5	tri pwynt pump	rows decimal
+4	12.7	un deg dau pwynt saith	rows decimal
+9	5M	pump miliwn	rows million_abbr
+9	3bn	tri biliwn	rows million_abbr
+9	5 €	pump ewro	rows eur
+9	20 €	dau ddeg ewro	rows eur
+11	5 °C	pump gradd Celsius	rows degc
+11	3 °C	tri gradd Celsius	rows degc
+11	5°	pump gradd	rows deg
+11	3°	tri gradd	rows deg

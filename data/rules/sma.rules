@@ -1,12 +1,16 @@
 // South Sámi, northern dialect values, standard spelling of 1978. b d g are voiceless [p t k], p t k are aspirated at the start
 // of a word; -dh of the infinitive is [t]. i for [ɨ] is only written ï in careful texts.
+// p t k are aspirated at the start as in Norwegian, before l r too; bp dt gk are the long stops: Norwegian (nynorsk) Wikipedia "Uttale av sørsamisk skriftspråk"; gn is a long ŋ and final mh lh rh are
+// voiceless (sound and number tables of Giellatekno, Tromsø; miljona from there).
+// e after the first syllable stays [e]: Giellatekno's sound table has [ə], its author's number list and NorthEuraLex have a full vowel.
 // Sources: Wikipedia "Southern Sámi" (letter values), J. Ylikoski 2017 for -dh (read only as a search extract),
 // Wiktionary number list and Chan, Numeral Systems
 // (number words).
 name = South Sámi
 script = Latn
-status = unmeasured
+status = indicative
 minus = minus
+gold = nelex_sma // tools/cldf_gold.py
 
 [classes]
 v = a e i ï o u y å æ ä ø ö
@@ -51,25 +55,32 @@ yø > y o̯
 ææ > æ
 ea > e æ̯
 ø > ø
-øø > o e̯
+øø > øː
 b > p
 bb > pː
+bp > pː
 d > t
 dd > tː
+dt > tː
 dh > t / _#
 f > f
 ff > fː
 g > k
 gg > kː
+gk > kː
+gn > ŋː
+gh > kʰ / _#
 h > h
 j > j
 jj > jː
 k > k
-k > kʰ / #_~[lrnv]
+k > kʰ / #_
 kk > kː
 l > l
+lh > l̥ / _#
 ll > lː
 m > m
+mh > m̥ / _#
 mm > mː
 n > n
 n > ŋ / _k
@@ -79,21 +90,25 @@ nng > ŋː
 nj > ɲ
 nnj > ɲː
 p > p
-p > pʰ / #_~[lrn]
+p > pʰ / #_
 pp > pː
 r > r
+rh > r̥ / _#
 rr > rː
 s > s
 ss > sː
 sj > ʃ
 ssj > ʃː
 t > t
-t > tʰ / #_~[lrnv]
+t > tʰ / #_
 tt > tː
 tj > t͡ʃ
 ttj > t t͡ʃ
+// d + tj, d + ts, not dt + j
+dtj > t t͡ʃ
 ts > t͡s
 tts > t t͡s
+dts > t t͡s
 v > v
 vv > vː
 
@@ -123,8 +138,8 @@ initial
 200: <<-tjuetie[->>]
 1000: tåvsene[ >>]
 2000: << tåvsene[ >>]
-1000000: millijovne[ >>]
-2000000: << millijovne[ >>]
+1000000: akte miljona[ >>]
+2000000: << miljona[ >>]
 
 [symbols]
 + = plus

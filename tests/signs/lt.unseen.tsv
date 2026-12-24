@@ -1,0 +1,7 @@
+# type, input, expected words, source
+1	6 = 6	šeši lygu šeši	CLDR annotations/lt.xml
+2	gruodžio 1 d.	gruodžio pirma diena	CLDR main/lt.xml dates
+3	48 min. 12 s	keturiasdešimt aštuonios minutės dvylika sekundžių	CLDR main/lt.xml units
+4	25 000	dvidešimt penki tūkstančiai	CLDR main/lt.xml numbers
+9	½	pusė	CLDR rbnf/lt.xml
+11	3 m²	trys kvadratiniai metrai	CLDR main/lt.xml units

@@ -5,7 +5,8 @@
 name = Tocharian A
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = iecor_xto // tools/cldf_gold.py
 
 [text]
 \( > 0

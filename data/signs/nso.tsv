@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+div	unknown	name of the sign or unclear: leswao le legolo la aroganya	CLDR 50 common/annotations/nso.xml
+eq	lekana le		data/rules/nso.rules
+plus	hlakanya		CLDR 50 common/annotations/nso.xml; data/rules/nso.rules
+minus	ntšha	ntšha is 'take away'	data/rules/nso.rules
+percent	dipersente		data/rules/nso.rules
+deg	dikgato		data/rules/nso.rules
+amp	le		data/rules/nso.rules
+range	go ya go		data/rules/nso.rules
+decimal	ntlha		data/rules/nso.rules
+months	Janeware;Febereware;Matšhe;Aporele;Mei;June;Julae;Agosetose;Setemere;Oktobore;Nofemere;Disemere		CLDR 50 common/main/nso.xml
+weekdays	Mos=Mošupologo;Bed=Labobedi;Rar=Laboraro;Ne=Labone;Hla=Labohlano;Mok=Mokibelo;Lam=Lamorena		CLDR 50 common/main/nso.xml
+usd	ditolara		data/rules/nso.rules
+eur	diuro		data/rules/nso.rules
+gbp	diponto		data/rules/nso.rules

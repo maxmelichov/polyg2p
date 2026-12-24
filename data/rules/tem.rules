@@ -1,0 +1,211 @@
+// Temne (Kʌthemnɛ, Sierra Leone), the standard spelling (ʌ or ȧ, ə ɛ ɔ ŋ, th gb kp sh ch).
+// Sources: Wikipedia "Temne language" (sounds, alphabet); Kanu and Tucker 2010, "Temne", Journal of the IPA 40 (the letters have their
+// IPA values except y = [j] and th = the dental stop; the tones are not written in everyday texts). Numbers: Chan's "Numeral Systems of the World's Languages",
+// "Themne", first list (Kərata dialect, up to 100,000), in the spelling of the texts.
+// th = [t̪], t is the alveolar stop, gb = [ɡ͡b]. The tones are not guessed.
+// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron ("Themne" in Hartell (ed.), "Alphabets of Africa", UNESCO 1993; French Wikipedia "Temné").
+// Numbers: parts are set side by side, as in the listed ones; no words for zero and a million were found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Temne
+alias = themne timne
+script = Latn
+thousands = ,
+numbers = en-gb
+status = unmeasured
+
+[pre]
+ȧ > ʌ
+á > a1
+à > a3
+â > a5
+ǎ > a4
+é > e1
+è > e3
+ê > e5
+ě > e4
+í > i1
+ì > i3
+î > i5
+ǐ > i4
+ó > o1
+ò > o3
+ô > o5
+ǒ > o4
+ú > u1
+ù > u3
+û > u5
+ǔ > u4
+́ > 1
+̀ > 3
+̂ > 5
+̌ > 4
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a1a > aa1
+a3a > aa3
+a4a > aa4
+a5a > aa5
+ʌ1ʌ1 > ʌʌ1
+ʌ1ʌ3 > ʌʌ5
+ʌ3ʌ1 > ʌʌ4
+ʌ3ʌ3 > ʌʌ3
+ʌ1ʌ > ʌʌ1
+ʌ3ʌ > ʌʌ3
+ʌ4ʌ > ʌʌ4
+ʌ5ʌ > ʌʌ5
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e1e > ee1
+e3e > ee3
+e4e > ee4
+e5e > ee5
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ > ɛɛ1
+ɛ3ɛ > ɛɛ3
+ɛ4ɛ > ɛɛ4
+ɛ5ɛ > ɛɛ5
+ə1ə1 > əə1
+ə1ə3 > əə5
+ə3ə1 > əə4
+ə3ə3 > əə3
+ə1ə > əə1
+ə3ə > əə3
+ə4ə > əə4
+ə5ə > əə5
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i1i > ii1
+i3i > ii3
+i4i > ii4
+i5i > ii5
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o1o > oo1
+o3o > oo3
+o4o > oo4
+o5o > oo5
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ > ɔɔ1
+ɔ3ɔ > ɔɔ3
+ɔ4ɔ > ɔɔ4
+ɔ5ɔ > ɔɔ5
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u1u > uu1
+u3u > uu3
+u4u > uu4
+u5u > uu5
+ε > ɛ
+ǝ > ə
+‐ > -
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+ʌ > ʌ
+e > e
+ɛ > ɛ
+ə > ə
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+th > t̪
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%main
+1: pin
+2: pərəŋ
+3: pəsas
+4: panlɛ
+5: tamath
+6: dukin
+7: dɛrəŋ
+8: dɛsas
+9: dɛŋanlɛ
+10: tɔfɔt[ >%teen>]
+20/20: kəgba[ >%score>]
+40/20: təgba <%tens<[ >%score>]
+100: kɛmɛ kin[ >>]
+200: tɛmɛ <%tens<[ >>]
+1000: ʌwul ŋin[ >>]
+2000: ɛwul <%thou<[ >>]
+%teen
+1: pin
+2: pərəŋ
+3: pəsas
+4: panlɛ
+5: tamath
+6: tamthrukin
+7: tamthədɛrəŋ
+8: tamthərɛsas
+9: tamthərɛŋanlɛ
+%score
+1: win
+2: marəŋ
+3: məsas
+4: manlɛ
+5: =%teen=
+10: tɔfɔt[ >%teen>]
+%tens
+2: tərəŋ
+3: təsas
+4: tanlɛ
+5: =%teen=
+%thou
+2: yɛrəŋ
+3: ɛsas
+4: yanlɛ
+5: =%teen=
+10: =%main=

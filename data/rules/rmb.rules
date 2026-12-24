@@ -1,0 +1,112 @@
+// Rembarrnga (south Arnhem Land, Australia).
+// Sources: Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme): the letters, œ for the central vowel /ʉ/;
+// Wikipedia "Rembarrnga language" (stops voiced at the start of a word and after a nasal; open vowels before a k, dj or nj that closes the syllable and before the
+// glottal stop; r-sounds).
+// The doubled stops are long and voiceless, h is the glottal stop, rr a tap or trill, r an approximant. No source for the stress.
+// Numbers are read in English (our choice, no source for the language says so): words above five were not found.
+name = Rembarrnga
+alias = rembarunga rembarnga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+S = b d ɖ ɟ ɡ k p t ʈ c pː tː ʈː cː kː
+N = m n ɳ ɲ ŋ
+C = {S} {N} l ɭ r ɻ w j ʔ
+V = a e i o u
+O = æ ɛ ɪ ɔ ʊ
+// after these a stop is voiceless: everything but a nasal
+X = {S} l ɭ r ɻ w j ʔ {V} ʉ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+œ > ʉ
+u > u
+b > b
+bb > pː
+d > d
+dd > tː
+rd > ɖ
+rdd > ʈː
+dj > ɟ
+djdj > cː
+ddj > cː
+k > ɡ
+kk > kː
+h > ʔ
+// other spellings of the same letters: oe for œ, ny for nj, j for dj, g for k
+oe > ʉ
+ny > ɲ
+j > ɟ
+g > ɡ
+m > m
+n > n
+rn > ɳ
+nj > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[post]
+b > p / {X}_
+d > t / {X}_
+ɖ > ʈ / {X}_
+ɟ > c / {X}_
+ɡ > k / {X}_
+{V} > {O} / _[kcɲ]{C} | _[kcɲ]# | _ʔ
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

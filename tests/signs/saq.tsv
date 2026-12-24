@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/saq.tsv; number words: data/rules/saq.rules)
+1	3 & 5	uni o imjet	rows amp
+2	Date: 25/12	Date: tikitam o imjet Lapa le tomon waare	rows date_order date_form months
+2	18/01	tomon o isjet Lapa le obo	rows date_order date_form months
+9	5 €	imjet Yuro	rows eur
+9	20 €	tikitam Yuro	rows eur

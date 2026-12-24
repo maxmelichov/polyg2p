@@ -1,0 +1,120 @@
+// Enga (Enga Province, Papua New Guinea), the spelling of the 1970 Enga Orthography Conference and of the New Testament.
+// Sources: A. Lang, "Enga dictionary, with English index" (Pacific Linguistics C-20, 1973, "Orthography": sixteen consonants b d g j k l ly m n ny ŋ p s t w y, five vowels,
+// allophones, the marks for tone); Wikipedia "Enga language" (the same sounds in IPA); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Enga" (R. A. Boyd: number words in IPA, written here in the spelling).
+// b d g j are always prenasalised (mb nd ŋɡ ndz), also where the spelling has no nasal before them. s is t͡s at the start of a word and z between vowels, t is r between vowels,
+// k is x between a o u, l is the retroflex flap ɽ, ly ʎ, ny ɲ.
+// Tone is not written in the New Testament. An acute accent, as in the dictionary, is read as high. Stress is not described in the sources: none is marked.
+name = Enga
+alias = enga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ɑ
+aa > ɑː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+á > ɑ˥
+à > ɑ˩
+é > e˥
+è > e˩
+í > i˥
+ì > i˩
+ó > o˥
+ò > o˩
+ú > u˥
+ù > u˩
+b > mb
+mb > mb
+d > nd
+nd > nd
+g > ŋɡ
+ng > ŋɡ
+j > nd͡z
+nj > nd͡z
+k > k
+k > x / [aouáóú]_[aouáóú]
+l > ɽ
+ly > ʎ
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > t͡s
+s > z / {V}_{V}
+t > t
+t > r / {V}_{V}
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mendai
+2: lapomo
+3: tepomo
+4: kitomende
+5: yuungi
+6: tokange
+7: kalange
+8: tukulapo
+9: tukutepo
+10: kingiita mendai[kisa dee >>]
+20: kingiita <<[kisa dee >>]
+100: wane andate
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

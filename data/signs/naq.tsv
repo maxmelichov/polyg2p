@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/naq.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/naq.xml
+months	ǃKhanni;ǃKhanǀgôab;ǀKhuuǁkhâb;ǃHôaǂkhaib;ǃKhaitsâb;Gamaǀaeb;ǂKhoesaob;Aoǁkhuumûǁkhâb;Taraǀkhuumûǁkhâb;ǂNûǁnâiseb;ǀHooǂgaeb;Hôasoreǁkhâb		CLDR 50 common/main/naq.xml
+weekdays	Ma=Mantaxtsees;De=Denstaxtsees;Wu=Wunstaxtsees;Do=Dondertaxtsees;Fr=Fraitaxtsees;Sat=Satertaxtsees;Son=Sontaxtsees		CLDR 50 common/main/naq.xml
+usd	unknown	an abbreviation in it: US Dollari	CLDR 50 common/main/naq.xml
+eur	Eurob		CLDR 50 common/main/naq.xml
+gbp	unknown	CLDR has English in it	-

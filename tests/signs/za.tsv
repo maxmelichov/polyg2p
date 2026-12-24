@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/za.tsv; number words: data/rules/za.rules)
+1	5 × 3	haj swngz sam	rows times
+1	15 ÷ 3	it haj cawz sam	rows div

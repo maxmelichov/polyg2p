@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tyv.tsv; number words: data/rules/tyv.rules)
+1	8%	сес хуу	rows percent
+1	3 & 5	үш болгаш беш	rows amp
+4	8.3	сес бүдүн үш	rows decimal
+9	8 €	сес евро	rows eur

@@ -1,0 +1,95 @@
+// Yau (Uruwa valley, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Source: H. Sarvasy, "A grammar of Nungon" (James Cook University, 2014, 2.1 and 2.2: describes the spelling made for Yau in the 1980s and taken over for Nungon, the sister dialect: ng = ŋ, y = j,
+// ö = the higher o, o = ɔ, c = the glottal stop of Yau, e = ɛ, w = β).
+// Letters whose value is the usual one are the same in the table of Nungon sounds. The prenasalised stops are written out: mb nd ngg. Nungon rules for ɡ between vowels are not taken over.
+// Numbers: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yau" (Uruwa).
+// Stress is not described for Yau: none is marked.
+name = Yau
+alias = uruwa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o ö u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+ö > o
+u > u
+b > b
+c > ʔ
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+w > β
+y > j
+- > 0
+// letters that occur only in names and loanwords
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tungu
+2: yai
+3: anfi
+4: awanomuno
+5: obukema
+6: obu tungu tungu
+7: obu tungu yai
+8: obu tungu anfi
+9: obu tungu awanomuno
+10: obu yait yait
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

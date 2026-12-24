@@ -1,0 +1,112 @@
+// Igede (Benue, Nigeria), the spelling with dots.
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Igede", kept by the Rosetta Project, https://archive.org/details/rosettaproject_ige_ortho-1: every letter with its sound. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ng ŋ, nm ŋ͡m, kp gb. a is also the rare ə, which the spelling does not tell apart.
+// Tone "is not written in the orthography except in a few minimal pairs"; the marks are dropped.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Igede.htm (R. Bergman), in IPA there, without tones here: a system of twenties and four hundreds, 1 to 30, the tens, 100, 140, 200, 400, 1000, 2000. All others up to 7999 are built like these: our guess; larger numbers are read in English.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Igede
+alias = egede igedde
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+ẹ[́̀̄̂̈] > ẹ
+ọ[́̀̄̂̈] > ọ
+ị[́̀̄̂̈] > ị
+ụ[́̀̄̂̈] > ụ
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+ä > a
+ë > e
+ï > i
+ö > o
+ü > u
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+b > b
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+ẹ > ɛ
+ẹẹ > ɛː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ii > iː
+ị > ɪ
+ịị > ɪː
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+nm > ŋ͡m
+o > o
+oo > oː
+ọ > ɔ
+ọọ > ɔː
+p > p
+r > r
+s > s
+t > t
+u > u
+uu > uː
+ụ > ʊ
+ụụ > ʊː
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: ookpokpoh
+2: imiiyeh
+3: ita
+4: ineh
+5: erụ
+6: irwọnyẹ
+7: iruyeh
+8: inekuh
+9: ihikichu
+10: iwo[ kụrụ >>]
+20/20: ohuh[ kụrụ >>]
+40/20: ohuh <%m<[ kụrụ >>]
+100/20: ohirụ[ kụrụ >>]
+120/20: ohuh <%m<[ kụrụ >>]
+200/200: ohwiwo[ kụrụ >>]
+400/400: ụnọ[ da >>]
+800/400: ụnọ <%n<[ da >>]
+8000: =%none=
+%m
+2: iyeh
+3: ita
+4: ineh
+5: erụ
+6: irwọnyẹ
+7: iruyeh
+8: inekuh
+9: ihikichu
+%n
+2: imiiyeh
+3: ita
+4: ineh
+5: irụ
+6: =%spellout=

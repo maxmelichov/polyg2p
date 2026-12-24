@@ -1,0 +1,101 @@
+// Central Tarahumara (Rarámuri, Ralámuli; Chihuahua, Mexico).
+// Sources, read 2026-12-23: J. Villalpando Quiñonez, A. Espino Romero, R. Espino Moreno, Tlalocan XXVIII-2 (2023), https://revistas-filologicas.unam.mx/tlalocan/index.php/tl/article/download/600/660/1144, table 4: a sound for
+// every letter (Norogachi): ’ ʔ, ch t͡ʃ, j h, l the retroflex flap ɽ, r ɾ, a trill at the start of a word; "Ralámuli escrito para todas y todos" (Universidad Pedagógica Nacional del Estado de Chihuahua), https://bibliotecadigital.upnech.edu.mx/index.php/prueba/catalog/download/36/49/424,
+// pages 26 to 34: the common spelling, vowels doubled when long, the accent on the strong syllable of every word, none on a doubled vowel, which is then the strong one; an accent there parts it into two syllables (táa, taá). No word ends in a consonant, so an apostrophe at the end is a quotation mark.
+// g and rr of other varieties are read ɡ and r; ŕ is the trill of Brambila's spelling. s may be ʃ before i u, not shown. A word with neither accent nor doubled vowel gets no mark.
+// The central variety has tone besides stress in some descriptions; it is not written.
+// Numbers: 1 to 10 of the manual (table 18; malíge, gicháo, osánao, kimakói); the tens and the joining word miná: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tarahumara-Central.htm (W. Shoemaker). 100 and 1000 there are the Spanish words;
+// from 100 on the number is read in Spanish. No word for zero was found: 0 is read in Spanish; this is our choice, no source for the language says so.
+name = Central Tarahumara
+alias = raramuri ralamuli tarahumara
+script = Latn
+numbers = es-419
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʻ‘ꞌ`´'] > ʼ
+ʼ > 0 / #_
+ʼ > 0 / _#
+
+[map]
+a > a
+á > ˈa
+aa > aː
+e > e
+é > ˈe
+ee > eː
+i > i
+í > ˈi
+ii > iː
+o > o
+ó > ˈo
+oo > oː
+u > u
+ú > ˈu
+uu > uː
+b > b
+ch > t͡ʃ
+g > ɡ
+j > h
+k > k
+l > ɽ
+m > m
+n > n
+p > p
+r > ɾ
+r > r / #_
+rr > r
+ŕ > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+y > j
+ʼ > ʔ
+// letters of Spanish words
+c > k
+c > s / _[eiéí]
+d > d
+f > f
+h > 0
+ñ > ɲ
+qu > k
+q > k
+v > b
+x > ks
+z > s
+
+[stress]
+last [aː eː iː oː uː]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%spellout
+1: bilé
+2: okuá
+3: baikiá
+4: naó
+5: malíge
+6: usáni
+7: gicháo
+8: osánao
+9: kimakói
+10: makói[ miná >>]
+20: osá makói[ miná >>]
+30: baisá makói[ miná >>]
+40: naósa makói[ miná >>]
+50: malígisa makói[ miná >>]
+60: usánisa makói[ miná >>]
+70: gicháosa makói[ miná >>]
+80: osánaosa makói[ miná >>]
+90: gímasa makói[ miná >>]
+100: =%none=

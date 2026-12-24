@@ -1,0 +1,55 @@
+# sr: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+# The words are in Latin letters; in a Cyrillic text the program writes them in Cyrillic. Short forms and cue words stand in both.
+pm	plus-minus		CLDR annotations/sr.xml
+ge	veće ili jednako	number unchanged	CLDR annotations/sr.xml
+le	manje ili jednako	number unchanged	CLDR annotations/sr.xml
+gt	veće od	CLDR has only veće; genitive after od, numbers from five up do not change	CLDR annotations/sr.xml
+lt	manje od	CLDR has only manje; genitive after od	CLDR annotations/sr.xml
+ne	nije jednako	number unchanged	CLDR annotations/sr.xml
+approx	približno	before a number; CLDR približno jednako between two numbers	sr.wiktionary.org, приближно; CLDR annotations/sr.xml
+times	puta	the source also has pomnoženo sa (četiri pomnoženo sa tri jednako dvanaest)	sr.wikipedia.org, Множење
+times_dim	puta	not found for sizes in an opened source	ordinary usage
+div	podeljeno sa	dvadeset podeljeno sa četiri: number unchanged	sr.wikipedia.org, Дељење
+eq	jednako	dvadeset podeljeno sa četiri jednako je pet	CLDR annotations/sr.xml; sr.wikipedia.org, Дељење
+plus	plus		CLDR annotations/sr.xml
+minus	minus		CLDR annotations/sr.xml; CLDR rbnf/sr.xml
+hash	broj	the bare sign is taraba; reading before a number not found in an opened source	CLDR annotations/sr.xml
+percent	procenat|procenta|procenata	one|few|other; which does not change and is right too; CLDR has procenata for few, an error for the paucal procenta	CLDR main/sr.xml units
+permille	promil|promila|promila	one|few|other	CLDR main/sr.xml units
+degc	stepen Celzijusa|stepena Celzijusa|stepeni Celzijusa	one|few|other	CLDR main/sr.xml units
+degf	stepen Farenhajta|stepena Farenhajta|stepeni Farenhajta	one|few|other	CLDR main/sr.xml units
+deg	stepen|stepena|stepeni	one|few|other	CLDR main/sr.xml units
+at	et	CLDR znak et	CLDR annotations/sr.xml
+amp	i	right in phonemes; the sign itself is ampersand	CLDR annotations/sr.xml
+slash	kosa crta		CLDR annotations/sr.xml
+underscore	donja crta		CLDR annotations/sr.xml
+dot	tačka		CLDR annotations/sr.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	prema	number unchanged (jedan prema pedeset hiljada); not found in an opened source	ordinary usage
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	razmera;razmeri;razmere;odnos;odnosu;размера;размери;размере;однос;односу		sr.wikipedia.org, Дељење
+range	od … do	genitive after both, numbers from five up do not change	sr.wiktionary.org, од; sr.wiktionary.org, до
+range_cue	strane;stranice;str;poglavlja;tačke;brojevi;godine;godina;стране;странице;стр;поглавља;тачке;бројеви;године;година		ordinary usage
+range_date	od … do	genitive ordinals (od prvog jula do tridesetog septembra)	sr.wiktionary.org, од; CLDR main/sr.xml dates
+sq2	kvadratni metar|kvadratna metra|kvadratnih metara	one|few|other	CLDR main/sr.xml units
+cube	kubni metar|kubna metra|kubnih metara	one|few|other	CLDR main/sr.xml units
+decimal	zarez	CLDR rule	CLDR rbnf/sr.xml
+thousands	.		CLDR main/sr.xml numbers
+months	januara;februara;marta;aprila;maja;juna;jula;avgusta;septembra;oktobra;novembra;decembra	genitive after the genitive of the day; CLDR has only the nominative	CLDR main/sr.xml dates
+weekdays	pon|пон=ponedeljak;uto|уто=utorak;sre|сре=sreda;čet|чет=četvrtak;pet|пет=petak;sub|суб=subota;ned|нед=nedelja	both scripts; pet is also the number five	CLDR main/sr.xml dates
+date_order	dmy	d. M. y.	CLDR main/sr.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal genitive (dvadeset trećeg), year = ordinal feminine genitive (dve hiljade dvadeset šeste), godine may follow; 23.09. is not read as a date	CLDR main/sr.xml dates
+date_cue	od;do;dana;posle;pre;za;од;до;дана;после;пре;за	also a weekday before it	ordinary usage
+time_full	{h} sat|{h} sata|{h} sati	one|few|other: tri sata, sedam sati; časova is the formal word	CLDR annotations/sr.xml
+time_form	{h} {m}	devetnaest trideset, as the program does; the 12-hour half is pola osam	CLDR annotations/sr.xml
+time_zero	nula sati {m} minuta	minutes: minut|minuta|minuta	CLDR main/sr.xml units
+time_cue	u;od;do;posle;pre;oko;у;од;до;после;пре;око		ordinary usage
+hour_word	h;č;sat;sata;sati;časa;časova;х;ч;сат;сата;сати;часа;часова		CLDR annotations/sr.xml
+duration_form	{m} minut|minuta|minuta {s} sekunda|sekunde|sekundi	one|few|other; minut masculine, sekunda feminine	CLDR main/sr.xml units
+half	polovina	pola before a noun	CLDR rbnf/sr.xml
+quarter	četvrtina		CLDR rbnf/sr.xml
+threequarter	tri četvrtine		CLDR rbnf/sr.xml
+number_abbr	br.=broj;№=broj;бр.=broj	not found in an opened source	ordinary usage
+abbr	p. n. e.=pre nove ere;n. e.=nove ere;str.=strana;npr.=na primer;itd.=i tako dalje;tj.=to jest;dr=doktor;prof.=profesor;ul.=ulica;god.=godine;pH=pe ha;п. н. е.=pre nove ere;н. е.=nove ere;стр.=strana;нпр.=na primer;итд.=i tako dalje;тј.=to jest;др=doktor;проф.=profesor;ул.=ulica;год.=godine	the eras from CLDR, the others are the common orthographic ones	CLDR main/sr.xml dates
+million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi;мил.=milion|miliona|miliona;млрд.=milijarda|milijarde|milijardi	one|few|other; the currency word follows in the genitive plural	CLDR main/sr.xml numbers
+ext_said	unknown	no source	-

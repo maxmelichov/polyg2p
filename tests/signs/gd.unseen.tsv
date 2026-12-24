@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gd.tsv; number words: data/rules/gd.rules)
+1	8%	a h-ochd às a' cheud	rows percent
+1	25 ≥ 18	fichead 's a còig nas motha no co-ionnann a h-ochd deug	rows ge
+1	25 ≤ 40	fichead 's a còig nas lugha no co-ionnann ceathrad	rows le
+1	−12 °C	mionas dà dheug cheum Celsius	rows minus degc
+4	8.3	a h-ochd puing a trì	rows decimal

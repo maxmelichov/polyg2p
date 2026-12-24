@@ -4,9 +4,10 @@ Reads the Listuguj spelling (g, gw, ' for length or schwa) and the Francis-Smith
 
 Notation (`tools/collapse_mic.py`): the broad gold writes the single obstruent row voiceless, the narrow one voiced or aspirated.
 
-Numbers: Francis-Smith forms (newtiska'q jel ne'wt 11, kaskimtlnaqn 100, pituimtlnaqn 1000).
+Numbers: after Wikipedia, in Francis-Smith letters (newtiska'q jel ne'wt 11, kask'ptnnaqan 100, pituimtlnaqn 1000, jel between all parts). No word for a million was
+found: from 1,000,000 on digits are read. Zero is moqwe "no", ours.
 
-Sources: Wikipedia (Miꞌkmaq language), languagesandnumbers.com.
+Sources: Wikipedia (Miꞌkmaq language: letters, number system); French Wikipedia "Micmac (langue)" (letters of both spellings); Chan, "Micmac" (D. Cyr), numbers.
 
 ## Scores
 

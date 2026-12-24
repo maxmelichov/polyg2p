@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	sêng	name of the operation	zh-min-nan.wikipedia.org, "Sêng-hoat"
+div	tû	name of the operation	zh-min-nan.wikipedia.org, "Tû-hoat"
+eq	téng-î		zh-min-nan.wikipedia.org, "Ka-hoat": "3 ka 2 téng-î 5"
+plus	ka		zh-min-nan.wikipedia.org, "Ka-hoat": "3 ka 2 téng-î 5"
+percent	phă-siàn-tò͘		data/rules/nan.rules
+degc	Liap-sī {} tō͘		zh-min-nan.wikipedia.org, "Liap-sī": "Liap-sī 100 tō͘"
+deg	tō͘		zh-min-nan.wikipedia.org, "Liap-sī"
+amp	kap		data/rules/nan.rules
+decimal	tiám		data/rules/nan.rules

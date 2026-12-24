@@ -1,5 +1,9 @@
 // Lombard: Milanese in the classical Milanese spelling (Cherubini, Porta; Circolo Filologico Milanese).
-// Letter values written from general knowledge, no description opened; checked against the dev part of wikt_lmo.
+// Sources: Lombard Wikipedia "Ortografia milanesa" (table of letters with IPA); Italian Wikipedia "Ortografia milanese classica" (after D. Isella's edition of
+// Porta); German Wikipedia "Lombardische Sprache" (vowel length). Checked against the dev part of wikt_lmo.
+// After them: a stressed a e i o u before one consonant and a vowel is long (sira), before a doubled one short; m before a consonant makes the vowel nasal as n
+// does (gamba); z is a voiced s, but voiceless at the start and in -zion, zz a voiceless one; v beside o is silent (lavorà); sc at the end is ʃ, s'c st͡ʃ. A z at the start is s in the first source, z in the
+// second: s here. ô is short.
 // o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced
 // consonants lose their voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
 // Stress: last syllable of a word in a consonant, penult of a word in a vowel, else the accent.
@@ -18,6 +22,7 @@ minus = men
 V = a e i o u à è é ì ò ó ù ô ö ü â ê œ y î û
 C = b c ç d f g h j k l m n p q r s t v x z
 F = e i è é ì î ê
+S = b c d f g l m n p r s t v z
 B = a e i o u y ø ɔ ɛ
 N = b ç d f j l m p r s t v x z
 M = p̪ t̪ k̪ f̪ s̪ l̪ r̪
@@ -39,7 +44,14 @@ oeun > ø̃ / _{N} | _#
 òn > ˈɔ̃ / _{N} | _#
 ón > ˈũ / _{N} | _#
 ùn > ˈỹ / _{N} | _#
+am > ã / _[pbtdfvs]
+em > ẽ / _[pbtdfvs]
+im > ĩ / _[pbtdfvs]
+om > ũ / _[pbtdfvs]
+um > ỹ / _[pbtdfvs]
+òm > ˈɔ̃ / _[pbtdfvs]
 a > a
+a > aː / _{S}{V}
 à > ˈa
 â > ˈaː
 b > b
@@ -59,7 +71,8 @@ d > d
 d > t̪ / {V}_#
 dd > d
 e > e
-e > ɛ / _[lrs]{C} | _tt | _cc | _gg | _pp | _ff | _zz
+e > eː / _{S}{V}
+e > ɛ / _[lrs]{C} | _tt | _cc | _gg | _pp | _ff | _zz | _bb | _dd | _vv
 è > ˈɛ
 é > ˈe
 ê > ˈeː
@@ -80,14 +93,18 @@ gh > ɡ
 gh > k̪ / _#
 g > k̪ / {V}_#
 ggh > ɡ
+gli > ʎ / _[aeouàèéòóù]
 gn > ɲ
 gni > ɲ / _[aouàòóùœö]
 h > 0
 i > i
+i > iː / _{S}{V}
 i > j / {C}_[aeouàèéòóœö] | [aeou]_
 ì > ˈi
 î > ˈi
 j > j
+cj > t͡ʃ                                    // New Lombard spelling
+gj > d͡ʒ
 k > k
 l > l
 l > l̪ / {V}_#
@@ -97,13 +114,16 @@ mm > m
 n > n
 nn > n
 o > u
+o > uː / _{S}{V}
 ò > ˈɔ
 ó > ˈu
 ô > ˈu
 oo > ˈuː / _#
 ö > ø
-oeu > ø
-œu > ø
+oeu > ˈø
+oeu > ˈøː / _# | _{S}{V}
+œu > ˈø
+œu > ˈøː / _#
 œ > ø
 p > p
 pp > p
@@ -116,30 +136,37 @@ s > s
 s > s̪ / {V}_#
 s > z / {V}_{V} | {V}_[bdglmnrv]
 ss > s
-sc > ʃ / _{F}
-sci > ʃ / _[aouàòóùœö]
+sc > ʃ / _{F} | _#
+sci > ʃ / _[aouàòóùœöô]
 s'c > st͡ʃ
+s'ci > st͡ʃ / _[aouàòóùœöô]
 sg > ʒ / _{F}
+sgi > ʒ / _[aouàòóùœöô]
 sg > ʃ / _#
 t > t
 tt > t
 u > y
+u > yː / _{S}{V}
 ü > y
 û > ˈy
 ù > ˈy
 au > aw
+eu > ew / #_r
 qu > kw
 gu > ɡw / _[aeiàèéì]
 v > v
 v > f̪ / {V}_#
+v > 0 / o_{V} | {V}_o | u_i
 vv > v
 x > z
 x > s̪ / _#
 y > i
-z > t͡s
-zz > t͡s
-z > z / #_
+z > z
+z > s / n_ | r_ | #_ | _i[aeou]
+zz > s
 ' > 0
+// letters that occur only in names and loanwords
+w > w
 
 [post]
 n > ŋ / _[kɡ]
@@ -150,10 +177,17 @@ penult / _{K}+[aeiouyø]#
 penult / _{K}+er̪#                         // vesser, magioster
 penult / _{K}+[ei]k̪?k?#                   // persegh, politich
 penult / _{K}+e[l̪]#                       // stabel
+last / ɲ_l̪#                                // spagnol
+penult / _{K}*ul̪#                           // popol, tavol
 last
 
 [final]
 %ɛ > %e
+%aː > %a
+%eː > %e
+%iː > %i
+%uː > %u
+%yː > %y
 ˈa > ˈaː / _{M}#
 ˈe > ˈeː / _{M}#
 ˈi > ˈiː / _{M}#
@@ -194,8 +228,13 @@ nun nˈyn
 per per
 no nˈɔ
 orfen ˈɔrfẽ
+asen ˈaːzẽ
+orden ˈurdẽ
+termen tˈɛrmẽ
 gioven d͡ʒˈuẽ
 vun vˈyn
+vundes vˈỹːdes
+quattordes kwatˈɔrdes
 dodes dˈudes
 tredes trˈedes
 quindes kwˈĩːdes
@@ -262,8 +301,8 @@ el la i on ona un una del de di a al ai in cont con per che se me te ghe ne l' d
 700: settcent[ >>]
 800: vottcent[ >>]
 900: noeuvcent[ >>]
-1000: mila[ >>]
-2000: << mila[ >>]
+1000: milla[ >>]
+2000: << milla[ >>]
 1000000: on milion[ >>]
 2000000: << milion[ >>]
 
@@ -273,3 +312,13 @@ el la i on ona un una del de di a al ai in cont con per che se me te ghe ne l' d
 + = pù
 € = euro
 $ = dollar
+
+[units]
+// words: Wiktionary, the translation of kilometre; the other metric words after it
+km = chilòmeter
+m = meter
+cm = centìmeter
+mm = milìmeter
+kg = chilo
+g = gram
+l = liter

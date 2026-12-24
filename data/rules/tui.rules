@@ -1,0 +1,203 @@
+// Tupuri (Toupouri; Chad, Cameroon), Latin alphabet.
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Toupouri_(langue), "Écriture": a sound for every letter, long vowels doubled, tilde for nasal vowels, four tones: acute high, macron mid-high, grave mid-low, diaeresis low.
+// ŋ without g is read ŋ (it stands in the number words). Most text has no tone marks; what is not marked is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tupari-Adamawa.htm (S. Ruelland), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. tí after a hundred or thousand is our guess, made after the teens.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Tupuri
+alias = toupouri tupuri
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+CC = b ɓ d ɗ f ɡ h k l m n ɲ ŋ p r s t w j ʔ t͡ʃ d͡ʒ ʧ ʤ
+L = a b ɓ c d ɗ e ɛ f g h i j k l m n ɲ ŋ o ɔ p r s t u w y
+
+[pre]
+[’'] > ʼ / {L}_ | _{L}
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ɲ > ɲ
+ŋ > ŋ
+ŋg > ŋɡ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+w > w
+y > j
+ʔ > ʔ
+ʼ > ʔ
+ã > ã
+ɛ̃ > ɛ̃
+ɔ̃ > ɔ̃
+ɛ̃ɛ̃ > ɛ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ãã > ãː
+ẽẽ > ẽː
+ĩĩ > ĩː
+õõ > õː
+ũũ > ũː
+á > a˥
+ā > a˦
+à > a˨
+ä > a˩
+é > e˥
+ē > e˦
+è > e˨
+ë > e˩
+ɛ́ > ɛ˥
+ɛ̄ > ɛ˦
+ɛ̀ > ɛ˨
+ɛ̈ > ɛ˩
+í > i˥
+ī > i˦
+ì > i˨
+ï > i˩
+ó > o˥
+ō > o˦
+ò > o˨
+ö > o˩
+ɔ́ > ɔ˥
+ɔ̄ > ɔ˦
+ɔ̀ > ɔ˨
+ɔ̈ > ɔ˩
+ú > u˥
+ū > u˦
+ù > u˨
+ü > u˩
+ã́ > ã˥
+ã̄ > ã˦
+ã̀ > ã˨
+ã̈ > ã˩
+ẽ́ > ẽ˥
+ẽ̄ > ẽ˦
+ẽ̀ > ẽ˨
+ẽ̈ > ẽ˩
+ĩ́ > ĩ˥
+ĩ̄ > ĩ˦
+ĩ̀ > ĩ˨
+ĩ̈ > ĩ˩
+ṍ > õ˥
+ȭ > õ˦
+õ̀ > õ˨
+ṏ > õ˩
+ṹ > ũ˥
+ũ̄ > ũ˦
+ũ̀ > ũ˨
+ũ̈ > ũ˩
+
+[post]
+a˥a > aː˥ / _# | _{CC}
+a˦a > aː˦ / _# | _{CC}
+a˨a > aː˨ / _# | _{CC}
+a˩a > aː˩ / _# | _{CC}
+e˥e > eː˥ / _# | _{CC}
+e˦e > eː˦ / _# | _{CC}
+e˨e > eː˨ / _# | _{CC}
+e˩e > eː˩ / _# | _{CC}
+ɛ˥ɛ > ɛː˥ / _# | _{CC}
+ɛ˦ɛ > ɛː˦ / _# | _{CC}
+ɛ˨ɛ > ɛː˨ / _# | _{CC}
+ɛ˩ɛ > ɛː˩ / _# | _{CC}
+i˥i > iː˥ / _# | _{CC}
+i˦i > iː˦ / _# | _{CC}
+i˨i > iː˨ / _# | _{CC}
+i˩i > iː˩ / _# | _{CC}
+o˥o > oː˥ / _# | _{CC}
+o˦o > oː˦ / _# | _{CC}
+o˨o > oː˨ / _# | _{CC}
+o˩o > oː˩ / _# | _{CC}
+ɔ˥ɔ > ɔː˥ / _# | _{CC}
+ɔ˦ɔ > ɔː˦ / _# | _{CC}
+ɔ˨ɔ > ɔː˨ / _# | _{CC}
+ɔ˩ɔ > ɔː˩ / _# | _{CC}
+u˥u > uː˥ / _# | _{CC}
+u˦u > uː˦ / _# | _{CC}
+u˨u > uː˨ / _# | _{CC}
+u˩u > uː˩ / _# | _{CC}
+ã˥ã > ãː˥ / _# | _{CC}
+ã˦ã > ãː˦ / _# | _{CC}
+ã˨ã > ãː˨ / _# | _{CC}
+ã˩ã > ãː˩ / _# | _{CC}
+ẽ˥ẽ > ẽː˥ / _# | _{CC}
+ẽ˦ẽ > ẽː˦ / _# | _{CC}
+ẽ˨ẽ > ẽː˨ / _# | _{CC}
+ẽ˩ẽ > ẽː˩ / _# | _{CC}
+ĩ˥ĩ > ĩː˥ / _# | _{CC}
+ĩ˦ĩ > ĩː˦ / _# | _{CC}
+ĩ˨ĩ > ĩː˨ / _# | _{CC}
+ĩ˩ĩ > ĩː˩ / _# | _{CC}
+õ˥õ > õː˥ / _# | _{CC}
+õ˦õ > õː˦ / _# | _{CC}
+õ˨õ > õː˨ / _# | _{CC}
+õ˩õ > õː˩ / _# | _{CC}
+ũ˥ũ > ũː˥ / _# | _{CC}
+ũ˦ũ > ũː˦ / _# | _{CC}
+ũ˨ũ > ũː˨ / _# | _{CC}
+ũ˩ũ > ũː˩ / _# | _{CC}
+
+[stress]
+none
+
+[num]
+%spellout
+1: bɔ̈ɔ̄ŋ
+2: ɓɔ̀gë
+3: sùwàʔä
+4: nàa
+5: dūwēe
+6: hïiráʔä
+7: rënām
+8: nènmàʔä
+9: kàawàʔä
+10: hùwàlë
+11: hùwàl tí >>
+20: hùwàl hùwàl <<[ tí >>]
+100: kísí[ tí >>]
+200: kís kís <<[ tí >>]
+1000: ndärē[ tí >>]
+2000: ndär <<[ tí >>]
+10001: =%none=
+11000/1000: ndär <<

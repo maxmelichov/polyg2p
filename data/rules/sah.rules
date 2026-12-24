@@ -1,7 +1,7 @@
 // Yakut (Sakha, standard), Cyrillic. Written from published descriptions:
 // en.wikipedia.org/wiki/Yakut_language (Krueger 1962, Stachowski & Menz 1998, Pakendorf & Stapert 2020 cited there).
 // The spelling is close to the sounds: length and the diphthongs иэ үө ыа уо are written. Not shown: the nasal glide of a few
-// words written with й, and the final stress. Letters в ж з ф ц ш щ е ё ю я belong to Russian loans.
+// words written with й (three are listed), and the final stress. Letters в ж з ф ц ш щ е ё ю я belong to Russian loans.
 name = Yakut
 alias = sakha sah-ru
 script = Cyrl
@@ -15,15 +15,53 @@ minus = минус
 кы > ссс / {digit}-_~{letter}
 
 [classes]
+// letters of Russian loans only
+R = в ж з ф ц ш щ е ё ю я
+KK = б в г д з к п с т ф х
+VV = а о у ы и е ё ю я э
+// endings after a Russian noun
+SL = лара тара дара нара ларга тарга ларын тарын таах тааҕы нааҕы дааҕы лааҕы туун ннан тыгар лыгар
+SF = а ы у и ка ҕа ха га һа та да на тан дан нан лар тар дар нар ны ну ты ту ды ду мын ҥын һы һу һын
 L = а о у ы э и ө ү е ё ю я
 CC = б в г ҕ д ж з й к л м н ҥ п р с һ т ф х ц ч ш щ ъ ь
 
 [pre]
+// A Russian loan is known by a letter that native words do not have, a cluster or р at the start, б г д at the end, -ика, -скай, or ь after another letter than д н. Q marks it.
+0 > Q / #{*}*{R}{*}*_# | #{KK}[рл]{*}*_# | #р{*}*_# | #{*}*[бгд]_# | #{*}*{CC}ика_# | #{*}*{CC}ск[аэ]й_# | #{*}*[бвгзклмпрстф]ь{*}*_#
+Q > 0 / Q_
+// Its stressed vowel is long in speech, о and е are the diphthongs уо and иэ (студент [studient], вирус, республика), as the older loans
+// are spelled (остуол, миэбэл). The stress is not written: the vowel before -ика -ия, the last closed syllable, or the one before a last -а.
+0 > : / {VV}_{CC}+(ика|ия){*}*Q# | {VV}_{CC}+(ус|уһу|уска|[ое]вич)Q# | {VV}_{CC}*[тз]орQ# | {VV}_{CC}*(ческ|{CC}ск|{CC}н)[аэ]йQ#
+Q > 0 / :{*}*_#
+0 > : / {VV}_{CC}+{SL}Q#
+Q > 0 / :{*}*_#
+0 > : / {VV}_{CC}+{SF}Q# | {CC}о_Q#
+Q > 0 / :{*}*_#
+0 > : / {VV}_{CC}+Q#
+Q > 0
 ссс > 0 / #_#
 // the Latin h typed for һ
 h > һ
+// й is nasal in a few words, which the spelling does not show (куйаас, тыйыс, ийэ: Sakha Wikipedia "Саха тыла")
+ийэ > иҋэ / #_
+куйаас > куҋаас / #_
+тыйыс > тыҋыс / #_
 
 [map]
+а: > aː
+о: > uo̯
+у: > uː
+ы: > ɯː
+и: > iː
+э: > ie̯
+е: > ie̯
+е: > jie̯ / #_ | {L}_ | [ъь]_
+ё: > joː
+ё: > oː / {CC}_
+ю: > jyː
+ю: > yː / {CC}_
+я: > jaː
+я: > aː / {CC}_
 а > a
 аа > aː
 б > b
@@ -43,6 +81,7 @@ h > һ
 ии > iː
 иэ > ie̯
 й > j
+ҋ > j̃
 к > k
 л > l
 ль > lʲ
@@ -81,10 +120,15 @@ h > һ
 ь > 0
 э > e
 ээ > eː
-ю > ju
-ю > u / {CC}_
+// ю is said with the front vowel of the language: юрист [jyriːst], союз [sojyːs]
+ю > jy
+ю > y / {CC}_
 я > ja
 я > a / {CC}_
+
+[post]
+// союзтара [sojyːstara]
+z > s / _[ptksχh]
 
 [stress]
 mono = yes
@@ -107,6 +151,13 @@ $ = доллар
 № = нүөмэр
 
 [units]
+km = килэмиэтир
+m = миэтэрэ
+cm = сантиметр
+mm = миллиметр
+kg = киилэ
+g = грамм
+l = лиитэрэ
 км = килэмиэтир
 м = миэтэрэ
 см = сантиметр

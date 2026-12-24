@@ -1,0 +1,140 @@
+// Natügu (Santa Cruz, Solomon Islands), the new spelling of 1994, in which c q r x z are vowels; the older one with â ü ö ä ë is read too.
+// Source: Wikipedia "Natügu language" (after B. Boerger 2022), "Orthography": both sets of letters with their sounds; a straight apostrophe after the vowel (older:
+// a tilde) makes it nasal. b d g have a nasal before them ("can optionally be plain"). j only in one dialect and in loanwords.
+// r is a vowel (ɵ) in native words and the consonant in English loanwords; next to a vowel letter at the start of a loanword it cannot be told apart and is read as the vowel.
+// No description of word stress was found, so none is written.
+// Numbers: the same page and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Natügu" (B. Boerger): nrade
+// before units; hundreds are followed directly by the tens. 1000 is siu. Zero is Pijin siro.
+name = Natügu
+alias = natugu santa-cruz natqgu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u c q r x z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+c > ɔ
+q > ʉ
+r > ɵ
+x > æ
+z > ə
+â > ɔ
+ü > ʉ
+ö > ɵ
+ä > æ
+ë > ə
+aʼ > ã
+eʼ > ẽ
+iʼ > ĩ
+oʼ > õ
+uʼ > ũ
+cʼ > ɔ̃
+qʼ > ʉ̃
+rʼ > ɵ̃
+xʼ > æ̃
+zʼ > ə̃
+ã > ã
+ẽ > ẽ
+õ > õ
+ũ > ũ
+ẫ > ɔ̃
+ü̃ > ʉ̃
+ö̃ > ɵ̃
+ä̃ > æ̃
+ë̃ > ə̃
+ʼ > 0
+b > b / m_
+b > m b
+d > d / n_
+d > n d
+g > ŋ ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+f > f
+
+[stress]
+none
+
+[words]
+siro siro
+
+[num]
+%card
+0: siro
+1: teszʼ
+2: li
+3: tq
+4: pwx
+5: nzlvqn
+6: eszʼmz
+7: rlimz
+8: rtqmz
+9: rpwxmz
+10: nzpnuʼ[ nrade >%u>]
+20: nzpnuʼ <<[ nrade >%u>]
+100: trtqki[ >%r>]
+200: trtqki <<[ >%r>]
+1000: siu[ >%r>]
+2000: siu <<[ >%r>]
+10000: =%pure=
+%u
+1: eszʼ
+2: =%card=
+%r
+1: nrade =%u=
+10: =%card=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

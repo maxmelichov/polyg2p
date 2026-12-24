@@ -1,0 +1,39 @@
+# Nouns of the unit tables and signs that the CLDR does not count or writes in another way: language, gender (m f n, c common), nouns (dictionary form).
+# Bulgarian, Macedonian, Belarusian: the CLDR names no genders; the ending of the nominative singular shows them (consonant m, -a f, -o -e n).
+# The others are the international names of units beside those the CLDR has: decibel and kilovolt go like volt and hertz, compounds like their last noun.
+# ro kilovat oră: kilowatt-oră is masculine in the CLDR.
+be	m	ват вольт гектар герц грам гігабайт гігагерц дэцыбел кілабайт кілават кілагерц кілаграм кіловольт літр мегабайт мегават мегагерц мікраметр міліграм мілілітр міліметр нанаметр ом сантыметр тэрабайт працэнт
+be	n	праміле
+pt	m	decibel megawatt-hora micrómetro nanómetro quilobyte quilohertz quilovolt quilómetro segundo watt-hora quilobit
+ca	m	mil·ligram mil·lilitre mil·límetre quilovat
+sk	m	bar decibel kilovolt
+sk	n	promile percento
+ro	m	bar decibel gigavat kilovat kilovolt megavat terabait kilobait megabait gigabait
+sr	m	decibel dekagram kilovolt promil
+bs	m	decibel dekagram kilovolt promil
+hr	m	decibel dekagram kilovolt litar promil
+it	m	chilobyte chilohertz chilojoule chilovolt chilowatt decibel secondo chilobit
+it	f	megawattora wattora ora
+da	c	decibel kilovolt kilowatttime kubikdecimeter kvadratmillimeter megawatttime watttime
+sv	c	decibel kilovolt kubikdecimeter kvadratmillimeter megawattimme wattimme
+nb	m	decibel deciliter kilovolt kilowatttime kubikcentimeter kubikdecimeter kubikmeter kvadratmillimeter megawatttime watttime
+ru	m	децибел киловольт мегаватт-час процент
+ru	n	промилле
+uk	m	децибел кіловольт відсоток
+uk	n	проміле
+de	n	Dezibel Kilovolt
+de	m	Kubikdezimeter Quadratmillimeter
+de	f	Megawattstunde Wattstunde
+el	n	γιγαμπάιτ γκιγκαχέρτζ κιλοβόλτ κιλομπάιτ μεγαμπάιτ ντεσιμπέλ τεραμπάιτ χιλιοστό
+bg	m	гигабайт грам децибел децилитър дециметър килобайт киловат киловатчас килограм километър килохерц литър мегабайт мегават мегахерц метър милиграм милилитър милиметър сантиметър терабайт хектар херц час градус процент промил лев тон
+bg	f	секунда минута лира
+mk	m	гигабајт грам децибел децилитар дециметар килобајт киловат киловат-час килограм километар килохерц литар мегабајт мегават мегахерц метар милиграм милилитар милиметар сантиметар терабајт хектар херц час степен промил
+mk	f	секунда минута фунта
+es	m	decibelio kilovoltio
+sl	m	bar decibel kilovolt odstotek promile
+lt	m	decibelas
+fr	m	décibel kilovolt kilowattheure mégawattheure wattheure
+cs	m	bar decibel kilovolt
+cs	n	promile procento
+pl	m	bar decybel dekagram kilowolt promil procent
+lt	f	promilė

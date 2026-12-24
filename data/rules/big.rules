@@ -1,0 +1,107 @@
+// Biangai (Wau, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: R. and M. Dubert, "Biangai phonemes" (Workpapers in Papua New Guinea Languages 2, 1973, Rosetta Project: phonemes, allophones, "Suggested orthography", sample text);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Biangai" (M. and R. Dubert, R. Stegeman).
+// e is ʌ and ei is e. b g are the fricatives β ɣ. p t k are voiced after a nasal (also written mb nd ngg); k is ʔ before another consonant. l is a lateral flap ɺ, ll a long one, ng ŋ.
+// Stress falls on the last or the last but one syllable of the stem, which the spelling does not show: none is marked.
+// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Biangai
+alias = biangai
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+K = p t m n l w y
+
+[map]
+a > a
+e > ʌ
+ei > e
+i > i
+o > o
+u > u
+au > au
+ai > ai
+b > β
+mb > mb
+d > d
+nd > nd
+g > ɣ
+ng > ŋ
+ngg > ŋɡ
+ngk > ŋɡ
+k > k
+kk > kː
+k > ʔ / _{K}
+l > ɺ
+ll > ɺː
+m > m
+mp > mb
+n > n
+nt > nd
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: nak
+2: nayau
+3: nayau ga nak
+4: mangabektau no
+5: mele nazik
+6: mele nazik nak
+7: mele nazik nayau
+8: mele nazik nayau ga nak
+9: mele nazik mangabektau no
+10: mele yau
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

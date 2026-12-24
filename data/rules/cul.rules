@@ -1,0 +1,95 @@
+// Culina, Madija, Kulina (Purus and Juruá, Peru and Brazil), Arawan, in the spelling of Peru.
+// Doubled letters are aspirated: cc qqu = [kʰ], pp = [pʰ], tt = [tʰ], ss = [t͡sʰ]; c qu = [k], s = [t͡s], ds = [d͡z], h = [ʔ], j = [h], hu = [β] before e i and [w] else; r = [ɾ], [l] before e i and after i; e = [ɛ].
+// The spelling of Brazil differs (k, kh, z, h) and is not covered. Stress is not shown: no rule was found.
+// Sources: "Alfabeto culina (madija)" (1995, https://archive.org/details/rosettaproject_cul_ortho-1), phonology (…_cul_phon-1). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Culina.htm:
+// one and two are verbs of the language; "nowadays Portuguese numbers are used in Brazil from 3 on"; another note there says
+// "Spanish or Brazilian Portuguese". For the spelling of Peru digits are read in Spanish; this is our choice.
+name = Culina
+alias = kulina madija madiha
+script = Latn
+thousands = ,
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i o
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > o
+b > b
+c > k
+cc > kʰ
+qu > k / _[eiéí]
+qqu > kʰ / _[eiéí]
+d > d
+ds > d͡z
+h > ʔ
+hu > w
+hu > β / _[eiéí]
+j > h
+m > m
+n > n
+p > p
+pp > pʰ
+r > ɾ
+s > t͡s
+ss > t͡sʰ
+t > t
+tt > tʰ
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+g > ɡ
+k > k
+l > l
+ll > j
+q > k
+v > b
+w > w
+x > ks
+y > i
+z > s
+á > a
+â > a
+à > a
+ã > ã
+ä > a
+é > ɛ
+ê > ɛ
+è > ɛ
+í > i
+ĩ > ĩ
+ó > o
+ô > o
+ò > o
+õ > õ
+ö > o
+ú > o
+ũ > õ
+ü > o
+
+[post]
+ɾ > l / _(ɛ|i)
+ɾ > l / i_
+
+[stress]
+none
+
+[num]
+%card
+1: ojari
+2: pama

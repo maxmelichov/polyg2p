@@ -1,0 +1,126 @@
+// Eastern Huasteca Nahuatl (northern Veracruz, Mexico; nawatlahtoli, mexkatl). Four spellings are read by one set of rules: the older practical one (c qu, cu, hu, tz, j =
+// [h]; the printed texts use it), IDIEZ (c qu, ce ci z = [s], hu uh = [w], h = [h]), the school one (k, ku, s, j, u = [w]) and INALI (k, kw, ts, s, h, w).
+// x = [ʃ], ch = [t͡ʃ], tl = [t͡ɬ], ll = long l. Stress on the last syllable but one; a written accent moves it.
+// The spelling hides vowel length, which tells words apart (macrons are read), and most glottal stops.
+// Sources: Wikipedia "Huasteca Nahuatl" (sounds of the eastern variety after Aguilar 2013; the four spellings), "Nahuatl" (stress); es.wikipedia "Náhuatl" (table of
+// spellings and phonemes, nasals take the place of the next consonant), "Mexicano de la Huasteca"; INALI, "Alfabeto del idioma Nawatlahtolli" (poster for all varieties).
+// Numbers to 199 by fives and twenties: INALI, "Ma timomachtikaj mexkatl 1. Iamoch momachtijketl" (2016; Nahuatl of the Huasteca of Veracruz), "Numerales", pages 140 and 141
+// (https://site.inali.gob.mx/publicaciones/Ma_timomachtikaj_mexkatl/pdf/Libro_L2_Mexkatl.pdf), and its page numbers. 160 and 180 are not listed there: formed by its rule.
+// From 200 on Spanish, as in the list of the western Huasteca (Chan's "Numeral Systems of the World's Languages", "Nahuatl-Huasteca"). Zero is Spanish.
+name = Eastern Huasteca Nahuatl
+alias = nhe-mx huasteca-nahuatl
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+minus = menos
+
+[classes]
+v = a e i o u á é í ó ú ā ē ī ō ū
+V = a e i o u aː eː iː oː uː
+E = e i é í ē ī
+
+[pre]
+[ꞌʔ] > ʼ
+hu > w / _{v}
+uh > w / {v}_~{v}
+u > w / {v}_{v} | #_[aeiáéíāēī] | j_[aeiáéíāēī]
+
+[map]
+a > a
+á > ˈa
+ā > aː
+e > e
+é > ˈe
+ē > eː
+i > i
+í > ˈi
+ī > iː
+o > o
+ó > ˈo
+ō > oː
+u > u
+ú > ˈu
+ū > uː
+b > b
+c > s / _{E}
+c > k
+ç > s
+ch > t͡ʃ
+cu > kʷ / _[aeiáéíāēī]
+uc > kʷ / {v}_~{v}
+d > d
+f > f
+g > ɡ
+gu > ɡ / _{E}
+h > 0 / #_
+h > h
+j > h
+k > k
+kw > kʷ
+ku > kʷ / _[aeiáéíāēī]
+uk > kʷ / {v}_~{v}
+l > l
+ll > lː
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _{E}
+qu > kʷ / _[aáā]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tl > t͡ɬ
+ts > t͡s
+tz > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _(k|kʷ|ɡ)
+n > m / _(p|b)
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[symbols]
+& = huan
++ = huan
+
+[num]
+%card
+1: se
+2: ome
+3: eyi
+4: nawi
+5: makwilli
+6: chikwasen
+7: chikome
+8: chikweyi
+9: chiknawi
+10: majtlajtli[ iwan >>]
+15/15: kaxtolli[ iwan >>]
+20/20: sempowalli[ iwan >>]
+40/20: ompowalli[ iwan >>]
+60/20: expowalli[ iwan >>]
+80/20: najpowalli[ iwan >>]
+100/20: makwilpowalli[ iwan >>]
+120/20: chikwasempowalli[ iwan >>]
+140/20: chikomepowalli[ iwan >>]
+160/20: chikweyipowalli[ iwan >>]
+180/20: chiknawipowalli[ iwan >>]
+200: =%none=

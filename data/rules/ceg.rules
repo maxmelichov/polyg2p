@@ -1,0 +1,134 @@
+// Chamacoco (Ishir, Paraguay), Ebitoso (Ɨbɨtoso) dialect: the orthography of Ulrich and Ulrich (1989) and the school alphabet (UNICEF and
+// Ministry of Education, "Pueblo Ishir Ybytoso", 2022), which writes the voiceless sounds mh nh ñh lh wh yh where the older one has hm hn hl hw hy.
+// Letter values: L. Ciucci, article on Chamacoco in The Mouth (University of Cologne), note 4: ch (c at the end of a word) t͡ɕ, sh ɕ, rz ʐ, j x, r usually ɹ,
+// rh ɹ̥, hm hn hl hw hy voiceless, rrz ɻː, doubled vowels long, tilde nasal; the other letters have their own value.
+// ñ is ɲ as in Spanish. kh ph th are letters of the school alphabet without a stated value: read as stop + h. s at the start of a word
+// is ts for part of the words in the older spelling: not shown. y between consonants or before one is the ɨ of the Tomaraho spelling
+// (Ybytoso = Ɨbɨtoso, ibid. note 3).
+// The spelling marks no stress and no rule was found: none. Numbers: only one and two have native words in use (L. Ciucci in Chan's "Numeral Systems of the World's Languages", IPA in [words]);
+// above them the Spanish words, which speakers use.
+name = Chamacoco
+alias = chamacoco ishir ɨshɨr yshyr ishiro
+script = Latn
+status = unmeasured
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[classes]
+C = b c d f g h j k l m n ñ p q r s t v w x z
+
+[pre]
+// a diaeresis or circumflex typed for the tilde
+[äâ] > ã
+[ëê] > ẽ
+[ïî] > ĩ
+[öô] > õ
+[üû] > ũ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+(’|'|-|ʼ|ꞌ) > 0
+y > ɨ / (#|{C})_{C} | {C}_#
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɨ > ɨ
+ɨɨ > ɨː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ɨ̃ > ɨ̃
+ãa > ãː
+ẽe > ẽː
+ĩi > ĩː
+õo > õː
+ũu > ũː
+ɨ̃ɨ > ɨ̃ː
+ãã > ãː
+ẽẽ > ẽː
+ĩĩ > ĩː
+õõ > õː
+ũũ > ũː
+ɨ̃ɨ̃ > ɨ̃ː
+b > b
+c > t͡ɕ / _#
+ch > t͡ɕ
+d > d
+h > h
+hl > l̥
+hm > m̥
+hn > n̥
+hñ > ɲ̥
+hr > ɹ̥
+hw > w̥
+hy > j̥
+j > x
+k > k
+l > l
+lh > l̥
+m > m
+mh > m̥
+n > n
+nh > n̥
+ñ > ɲ
+ñh > ɲ̥
+p > p
+r > ɹ
+rh > ɹ̥
+rz > ʐ
+rrz > ɻː
+rr > r
+s > s
+sh > ɕ
+t > t
+ts > t͡s
+w > w
+wh > w̥
+y > j
+yh > j̥
+// letters of Spanish words
+c > s / _[ei]
+c > k
+f > f
+g > ɡ
+qu > k
+q > k
+v > b
+x > k s
+z > s
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+sohmɨrá t͡som̥ɨɹˈa
+osiyér osijˈeɹ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: sohmɨrá
+2: osiyér

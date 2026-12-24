@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ku.tsv; number words: data/rules/ku.rules)
+1	8%	ji sedî heşt	rows percent
+2	05/08/2019	pênc tebaxa du hezar û nozdeh	rows date_order date_form months
+2	12/10	dwanzdeh cotmeha	rows date_order date_form months
+4	8,3	heşt bîhnok sê	rows decimal
+9	12M	dwanzdeh milyon	rows million_abbr
+9	8 €	heşt ewro	rows eur

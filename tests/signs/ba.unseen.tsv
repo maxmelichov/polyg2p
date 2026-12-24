@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ba.tsv; number words: data/rules/ba.rules)
+1	8%	һигеҙ процент	rows percent
+1	25 ≥ 18	егерме биш ҙурыраҡ йәки тигеҙ ун һигеҙ	rows ge
+1	25 ≤ 40	егерме биш бәләкәйерәк йәки тигеҙ ҡырҡ	rows le
+1	−12 °C	минус ун ике Цельсий градусы	rows minus degc
+4	8,3	һигеҙ бөтөн өс	rows decimal
+9	12M	ун ике миллион	rows million_abbr
+9	8 €	һигеҙ евро	rows eur
+10	25 б.э.т.	егерме биш беҙҙең эраға тиклем	rows abbr

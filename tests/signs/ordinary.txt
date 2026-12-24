@@ -1,0 +1,2510 @@
+# abbr
+en	I saw him Sat down there.	I saw him Sat down there.
+en	The sun set. We sat.	The sun set. We sat.
+en	Mon ami is French.	Mon ami is French.
+en	Dec the halls, he said.	Dec the halls, he said.
+en	May I go in March?	May I go in March?
+en	He is in no. mood.	He is in no. mood.
+de	Er ist so. Die Tür ist zu.	Er ist so. Die Tür ist zu.
+de	Do it yourself ist englisch.	Do it yourself ist englisch.
+de	Mi Casa ist ein Lokal.	Mi Casa ist ein Lokal.
+de	Fr. Keller ist da.	Fr. Keller ist da.
+de	Der Hr. Müller kam.	Der Hr. Müller kam.
+de	Das ist mein. Das ist dein.	Das ist mein. Das ist dein.
+de	Ich sage nein. Montag geht.	Ich sage nein. Montag geht.
+fr	Il lit un mar. Il dort.	Il lit un mar. Il dort.
+fr	Le mar et le jeu.	Le mar et le jeu.
+fr	Sam est venu. Dim aussi.	Sam est venu. Dim aussi.
+fr	C'est un jeu. Un autre.	C'est un jeu. Un autre.
+es	El mar es azul.	El mar es azul.
+es	Vi el mar. Me gustó.	Vi el mar. Me gustó.
+es	Te vi. Era tarde.	Te vi. Era tarde.
+es	Mi sol. La luna.	Mi sol. La luna.
+it	Il mar Rosso	Il mar Rosso
+it	La mar. Il cielo.	La mar. Il cielo.
+it	Mi dom. Torna.	Mi dom. Torna.
+it	Il ven. è una sigla.	Il ven. è una sigla.
+pt	A sex. não.	A sex. não.
+pt	Eu qua. Tu.	Eu qua. Tu.
+pt	O mar. O céu.	O mar. O céu.
+nl	Ik zo. Jij ook.	Ik zo. Jij ook.
+nl	Ma en pa zijn thuis.	Ma en pa zijn thuis.
+nl	Wo ben je?	Wo ben je?
+nl	Di Caprio speelt mee.	Di Caprio speelt mee.
+sv	Den boken är min.	Den boken är min.
+sv	Hon tog en sön.	Hon tog en sön.
+sv	Han är fre. och ro.	Han är fre. och ro.
+da	Den er min. Den er din.	Den er min. Den er din.
+da	Man kan ikke. Tor er her.	Man kan ikke. Tor er her.
+nb	Den er min. Den er din.	Den er min. Den er din.
+nb	Tor er her. Man vet aldri.	Tor er her. Man vet aldri.
+fi	Ma la ti ke.	Ma la ti ke.
+fi	Se on su. Hän tuli.	Se on su. Hän tuli.
+pl	To jest pan. Pani śpi.	To jest pan. Pani śpi.
+pl	Pt. Kowalski	pod tytułem. Kowalski
+cs	Po obědě jsme šli ven.	Po obědě jsme šli ven.
+cs	Pá pá, řekl.	Pá pá, řekl.
+cs	Do so. Potom ne.	Do so. Potom ne.
+sk	Po obede sme išli von.	Po obede sme išli von.
+sl	To je pon. Kaj pa ti.	To je pon. Kaj pa ti.
+hr	To je sub. A ti?	To je sub. A ti?
+ru	Он пошёл в ср. школу.	Он пошёл в ср. школу.
+ru	Вс. Иванов писал.	Вс. Иванов писал.
+ru	См. ниже.	смотри ниже.
+ru	Это г. Москва, ул. Мира.	Это город Москва, улица Мира.
+bg	Това е гр. София, ул. Витоша.	Това е гр. София, ул. Витоша.
+tr	Paz geldi. Sal gitti.	Paz geldi. Sal gitti.
+hu	Ez a h. Az a k.	Ez a h. Az a k.
+ro	Mar și mie.	Mar și mie.
+id	Sen itu uang. Sel itu ruang.	Sen itu uang. Sel itu ruang.
+sw	Jumla ni Alh.	Jumla ni Alh.
+th	ร้าน อ. อยู่ที่นี่	ร้าน อ. อยู่ที่นี่
+# codes
+en	The B12 vitamin and the R2-D2 robot.	The B twelve vitamin and the R two D two robot.
+en	Room 3a is free.	Room three a is free.
+en	Take bus 5B home.	Take bus five billion home.
+en	An MP3 file on a PS5.	An MP three file on a PS five.
+en	He is 5 a day.	He is five a day.
+de	Haus 3a ist frei.	Haus drei a ist frei.
+de	Die 3b der Schule	Die drei b der Schule
+de	MP3 und PS5	MP drei und PS fünf
+de	Wohnung 12 b	Wohnung zwölf b
+fr	Le 3b est libre.	Le trois b est libre.
+fr	MP3 et PS5	MP trois et PS cinq
+fr	12 a été vendu.	douze a été vendu.
+es	La casa 3b está libre.	La casa tres b está libre.
+es	MP3 y PS5	MP tres y PS cinco
+it	Via Verdi 3a	Via Verdi tre A
+it	MP3 e PS5	MP tre e PS cinque
+pt	Turma 3a	Turma três a
+pt	MP3 e PS5	MP três e PS cinco
+nl	Huis 3a is vrij.	Huis drie a is vrij.
+nl	MP3 en PS5	MP drie en PS vijf
+sv	Rum 3a är ledigt.	Rum tre a är ledigt.
+sv	MP3 och PS5	MP tre och PS fem
+da	Stue 3a er ledig.	Stue tre a er ledig.
+nb	Rom 3a er ledig.	Rom tre a er ledig.
+fi	Huone 3a on vapaa.	Huone kolme a on vapaa.
+pl	Pokój 3a jest wolny.	Pokój trzy a jest wolny.
+pl	Klasa 3b	Klasa trzy b
+cs	Pokoj 3a je volný.	Pokoj tři a je volný.
+sk	Izba 3a je voľná.	Izba tri a je voľná.
+sl	Soba 3a je prosta.	Soba tri a je prosta.
+hr	Soba 3a je slobodna.	Soba tri a je slobodna.
+uk	Клас 3б	Клас три б
+bg	Клас 3б	Клас три б
+hu	A 3a szoba szabad.	A három a szoba szabad.
+ro	Camera 3a este liberă.	Camera trei a este liberă.
+tr	Oda 3a boş.	Oda üç a boş.
+id	Kamar 3a kosong.	Kamar tiga a kosong.
+vi	Phòng 3a trống.	Phòng ba a trống.
+hi	कमरा 3a खाली है।	कमरा तीन a खाली है।
+ar	الغرفة 3a فارغة.	الغرفة ثَلَاثَة a فارغة.
+lt	Kambarys 3a laisvas.	Kambarys trys a laisvas.
+lv	Istaba 3a ir brīva.	Istaba trīs a ir brīva.
+et	Tuba 3a on vaba.	Tuba kolm a on vaba.
+# dates
+sv	Ingredienser: 1/2 liter mjölk	Ingredienser: en halv liter mjölk
+sv	Tillsätt 3/4 dl socker och 1/2 tsk salt.	Tillsätt tre fjärdedels deciliter socker och en halv tsk salt.
+sv	Den 1/2 liter som blev över ställs kallt.	Den en halv liter som blev över ställs kallt.
+sv	Laget vann med 3/2 i sista setet.	Laget vann med tre/två i sista setet.
+sv	Blanda med 1/2 liter vatten.	Blanda med en halv liter vatten.
+da	Ingredienser: 1/2 liter mælk	Ingredienser: en halv liter mælk
+da	Bland 1/2 tsk salt i melet.	Bland en halv tsk salt i melet.
+da	Den 1/2 liter fløde piskes.	Den en halv liter fløde piskes.
+da	Karakter: 5/6	Karakter: fem/seks
+da	Han vandt med 3/2.	Han vandt med tre/to.
+nb	Ingredienser: 1/2 liter melk	Ingredienser: en halv liter melk
+nb	Ha i 1/2 ts salt.	Ha i en halv ts salt.
+nb	Omtrent 3/4 av elevene kom.	Omtrent tre firedeler av elevene kom.
+nb	Terningkast: 5/6	Terningkast: fem/seks
+nn	Du treng: 1/2 liter mjølk	Du treng: éin/to liter mjølk
+de	Zutaten: 1/2 Liter Milch	Zutaten: ein halber Liter Milch
+de	Zutaten: 3/4 Tasse Zucker	Zutaten: drei Viertel Tasse Zucker
+de	Nach 1/2 Stunde umrühren.	Nach eine halbe Stunde umrühren.
+de	Bewertung: 4/5	Bewertung: vier/fünf
+de	Format: 16/9	Format: sechzehn/neun
+de	Hauptstraße 12/3, zweiter Stock.	Hauptstraße zwölf/drei, zweiter Stock.
+de	Etwa 2/3 der Mitglieder stimmten zu.	Etwa zwei Drittel der Mitglieder stimmten zu.
+de	Takt: 3/4	Takt: drei Viertel
+nl	Ingrediënten: 1/2 liter melk	Ingrediënten: een half liter melk
+nl	Voeg 3/4 theelepel zout toe.	Voeg driekwart theelepel zout toe.
+nl	Score: 4/5	Score: vier/vijf
+nl	Van 1/2 kopje suiker maak je stroop.	Van een half kopje suiker maak je stroop.
+nl	Hij won met 3/2.	Hij won met drie/twee.
+fr	Ingrédients : 1/2 litre de lait	Ingrédients : un demi litre de lait
+fr	Tension : 12/8	Tension : douze/huit
+fr	Note : 4/5	Note : quatre/cinq
+fr	Ajoutez le 1/2 verre d'eau.	Ajoutez le un demi verre d'eau.
+fr	Le 3/4 du groupe est parti.	Le trois quarts du groupe est parti.
+fr	Mesure : 3/4	Mesure : trois quarts
+es	Ingredientes: 1/2 litro de leche	Ingredientes: medio litro de leche
+es	Presión: 12/8	Presión: doce/ocho
+es	Nota: 4/5	Nota: cuatro/cinco
+es	Añade el 1/2 vaso de agua.	Añade el un medio vaso de agua.
+es	El compás es de 3/4.	El compás es de tres cuartos .
+es	Calle Mayor 12/3	Calle Mayor doce/tres
+es	Compás: 3/4	Compás: tres cuartos
+pt	Ingredientes: 1/2 litro de leite	Ingredientes: meio litro de leite
+pt	Pressão: 12/8	Pressão: doze/oito
+pt	Misture até 1/2 copo de óleo.	Misture até meio copo de óleo.
+pt	Avaliação: 4/5	Avaliação: quatro/cinco
+it	Ingredienti: 1/2 litro di latte	Ingredienti: mezzo litro di latte
+it	Pressione: 12/8	Pressione: dodici/otto
+it	Voto: 4/5	Voto: quattro/cinque
+it	Versa il 1/2 bicchiere di vino.	Versa il mezzo bicchiere di vino.
+it	Via Roma 12/3	Via Roma dodici/tre
+it	Aggiungi 3/4 di tazza.	Aggiungi tre quarti di tazza.
+ca	Ingredients: 1/2 litre de llet	Ingredients: mig litre de llet
+ca	Puntuació: 4/5	Puntuació: quatre/cinc
+ro	Ingrediente: 1/2 litru de lapte	Ingrediente: jumătate de litru de lapte
+ro	Tensiune: 12/8	Tensiune: doisprezece/opt
+ro	Strada Florilor 12/3	Strada Florilor doisprezece/trei
+pl	Składniki: 1/2 litra mleka	Składniki: pół litra mleka
+pl	Dodaj do 3/4 szklanki cukru.	Dodaj do trzy czwarte szklanki cukru.
+pl	ul. Długa 15/3	ulica Długa piętnaście/trzy
+pl	Ocena: 4/5	Ocena: cztery/pięć
+cs	Suroviny: 1/2 litru mléka	Suroviny: půl litru mléka
+cs	Přidejte 3/4 lžičky soli.	Přidejte tři čtvrtiny lžičky soli.
+cs	Dlouhá 15/3, Praha	Dlouhá patnáct/tři, Praha
+cs	Takt: 3/4	Takt: tři čtvrtiny
+sk	Suroviny: 1/2 litra mlieka	Suroviny: pol litra mlieka
+sk	Hodnotenie: 4/5	Hodnotenie: štyri/päť
+sl	Sestavine: 1/2 litra mleka	Sestavine: pol litra mleka
+sl	Ocena: 4/5	Ocena: štiri/pet
+hr	Sastojci: 1/2 litre mlijeka	Sastojci: pola litre mlijeka
+hr	Tlak: 12/8	Tlak: dvanaest/osam
+sr	Састојци: 1/2 литра млека	Састојци: пола литра млека
+bg	Продукти: 1/2 литър мляко	Продукти: половин литър мляко
+bg	Оценка: 4/5	Оценка: четири/пет
+ru	Состав: 1/2 литра молока	Состав: одна вторая литра молока
+ru	Добавьте 3/4 стакана сахара.	Добавьте три четвёртых стакана сахара.
+ru	Давление: 12/8	Давление: двенадцать/восемь
+ru	д. 15/3, кв. 4	дом пятнадцать/три, квартира четыре
+ru	Размер: 3/4	Размер: три четвёртых
+uk	Склад: 1/2 літра молока	Склад: пів літра молока
+uk	Оцінка: 4/5	Оцінка: чотири/п'ять
+be	Склад: 1/2 літра малака	Склад: палова літра малака
+el	Υλικά: 1/2 λίτρο γάλα	Υλικά: μισό λίτρο γάλα
+el	Βαθμός: 4/5	Βαθμός: τέσσερα πέμπτα
+tr	Malzemeler: 1/2 litre süt	Malzemeler: yarım litre süt
+tr	Puan: 4/5	Puan: dört/beş
+fi	Ainekset: 1/2 litraa maitoa	Ainekset: puoli litraa maitoa
+fi	Arvosana: 4/5	Arvosana: neljä/viisi
+et	Koostis: 1/2 liitrit piima	Koostis: pool liitrit piima
+et	Hinne: 4/5	Hinne: neli/viis
+lt	Sudėtis: 1/2 litro pieno	Sudėtis: pusė litro pieno
+lt	Įvertinimas: 4/5	Įvertinimas: keturi/penki
+lv	Sastāvs: 1/2 litra piena	Sastāvs: puse litra piena
+lv	Vērtējums: 4/5	Vērtējums: četri/pieci
+hu	Hozzávalók: 1/2 liter tej	Hozzávalók: fél liter tej
+hu	Értékelés: 4/5	Értékelés: négy/öt
+hu	A 12/3 számú ház	A tizenkét/három számú ház
+id	Bahan: 1/2 liter susu	Bahan: setengah liter susu
+id	Nilai: 4/5	Nilai: empat per lima
+ms	Bahan: 1/2 liter susu	Bahan: setengah liter susu
+vi	Nguyên liệu: 1/2 lít sữa	Nguyên liệu: nửa lít sữa
+vi	Điểm: 4/5	Điểm: bốn phần năm
+sw	Viungo: 1/2 lita ya maziwa	Viungo: nusu lita ya maziwa
+hi	सामग्री: 1/2 लीटर दूध	सामग्री: आधा लीटर दूध
+hi	अंक: 4/5	अंक: चार/पाँच
+af	Bestanddele: 1/2 liter melk	Bestanddele: 'n halwe liter melk
+en	Ingredients: 1/2 cup of milk	Ingredients: one half cup of milk
+en	Add 3/4 cup of sugar to the 1/2 cup of milk.	Add three quarters cup of sugar to the one half cup of milk.
+en	We live at 12/3 Hill Road.	We live at twelve thirds Hill Road.
+en-gb	Ingredients: 3/4 pint of milk	Ingredients: three quarters pint of milk
+en-gb	Blood pressure: 12/8	Blood pressure: twelve eighths
+en-gb	Rating: 4/5	Rating: four fifths
+ar	المقادير: 1/2 لتر حليب	المقادير: نِصْف لتر حليب
+ar	التقييم: 4/5	التقييم: أَرْبَعَة عَلَى خَمْسَة
+ko	재료: 1/2 컵	재료: 이분의 일 컵
+# dates_yes
+sv	den 3/4	den tredje april
+sv	den 3/4 kommer han	den tredje april kommer han
+sv	från och med 3/4	från och med tredje april
+sv	Lördag 3/4 spelar vi.	Lördag tredje april spelar vi.
+sv	Datum: 3/4	Datum: tredje april
+da	den 3/4	den tredje april
+da	Dato: 3/4	Dato: tredje april
+nb	den 3/4 kommer han	den tredje april kommer han
+nb	Dato: 3/4	Dato: tredje april
+de	Datum: 3/4	Datum: dritter April
+nl	Datum: 3/4	Datum: drie april
+nl	tot en met 23/4	tot en met drieëntwintig april
+fr	Date : 3/4	Date : trois avril
+fr	le 3/4 à 10 h	le trois avril à dix heures
+es	Fecha: 3/4	Fecha: tres de abril
+es	el 3/4	el tres de abril
+es	Entrega: 05/11	Entrega: cinco de noviembre
+es	Entrega: 23/11	Entrega: veintitrés de noviembre
+it	Data: 3/4	Data: tre aprile
+it	il 3/4 ore 18	il tre aprile ore diciotto
+pt	Data: 3/4	Data: três de abril
+pt	dia 3/4	dia três de abril
+pl	Data: 3/4	Data: trzeciego kwietnia
+pl	sobota 15/3	sobota piętnastego marca
+pl	od 3.50 do 4.50	od trzeciej pięćdziesiąt do czwartej pięćdziesiąt
+cs	Datum: 3/4	Datum: třetího dubna
+cs	Konec 2.10.	Konec druhého října.
+ru	Дата: 3/4	Дата: третьего апреля
+ru	до 23/11	до двадцать третьего ноября
+tr	Tarih: 3/4	Tarih: üç Nisan
+el	Ημερομηνία: 3/4	Ημερομηνία: τρία Απριλίου
+fi	Päivämäärä: 3/4	Päivämäärä: kolmas huhtikuuta
+et	Kuupäev: 3/4	Kuupäev: kolmas aprill
+et	Lõpp 2.10.	Lõpp teine oktoober.
+hr	Datum: 3/4	Datum: trećeg travnja
+hr	Kraj 2.10.	Kraj drugog listopada.
+sl	Datum: 3/4	Datum: tretjega aprila
+sl	Konec 2.10.	Konec drugega oktobra.
+id	Tanggal: 3/4	Tanggal: tiga April
+vi	Ngày: 3/4	Ngày: ngày ba tháng tư
+en-gb	Date: 3/4	Date: the third of April
+en-gb	Due: 23/09	Due: the twenty third of September
+hi	दिनांक: 3/4	दिनांक: तीन अप्रैल
+hi	13:25 बजे	तेरह पच्चीस बजे
+ar	التاريخ: 3/4	التاريخ: ثَلَاثَة مِنْ أَبْرِيل
+sk	Koniec 2.10.	Koniec druhého októbra.
+hu	Vége 02.10.	Vége február tizedike.
+# dotted
+de	Version 3.10 ist da.	Version drei Punkt zehn ist da.
+de	Kapitel 2.10 behandelt Brücken.	Kapitel zwei Punkt zehn behandelt Brücken.
+de	Er lief 9.58 Sekunden.	Er lief neun Komma achtundfünfzig Sekunden.
+de	Artikel 5.2. gilt weiter.	Artikel fünf Komma zwei. gilt weiter.
+nl	Versie 3.10 is uit.	Versie drie punt tien is uit.
+nl	Zie paragraaf 2.10.	Zie paragraaf twee punt tien.
+sv	Se avsnitt 2.10.	Se avsnitt två punkt tio.
+sv	Version 3.10 är här.	Version tre punkt tio är här.
+da	Se afsnit 2.10.	Se afsnit to punktum ti.
+da	Version 3.10 er ude.	Version tre punktum ti er ude.
+nb	Se avsnitt 2.10.	Se avsnitt to punktum ti.
+nb	Versjon 3.10 er ute.	Versjon tre punktum ti er ute.
+fi	Versio 3.10 on julkaistu.	Versio kolme piste kymmenen on julkaistu.
+fi	Katso luku 2.10.	Katso luku kaksi piste kymmenen.
+et	Vaata peatükki 2.10.	Vaata peatükki kaks koma kümme.
+pl	Wersja 3.10 jest gotowa.	Wersja trzy kropka dziesięć jest gotowa.
+pl	Zobacz rozdział 2.10.	Zobacz rozdział dwa kropka dziesięć.
+pl	Punkt 4.12 regulaminu	Punkt cztery przecinek dwanaście regulaminu
+cs	Verze 3.10 je venku.	Verze tři tečka deset je venku.
+cs	Viz kapitola 2.10.	Viz kapitola dva tečka deset.
+cs	Bod 4.12 smlouvy	Bod čtyři celé dvanáct smlouvy
+sk	Verzia 3.10 je vonku.	Verzia tri bodka desať je vonku.
+sk	Pozri kapitolu 2.10.	Pozri kapitolu dve celé desať.
+sl	Različica 3.10 je zunaj.	Različica tri vejica deset je zunaj.
+sl	Glej poglavje 2.10.	Glej poglavje dva vejica deset.
+hr	Verzija 3.10 je izašla.	Verzija tri točka deset je izašla.
+hr	Vidi poglavlje 2.10.	Vidi poglavlje dva zarez deset.
+sr	Верзија 3.10 је изашла.	Верзија три тачка десет је изашла.
+bg	Версия 3.10 излезе.	Версия три точка десет излезе.
+bg	Виж глава 2.10.	Виж глава два точка десет.
+ru	Версия 3.10 вышла.	Версия три точка десять вышла.
+ru	Смотри раздел 2.10.	Смотри раздел два точка десять.
+ru	Пункт 4.12 договора	Пункт четыре точка двенадцать договора
+ru	Точность до 0.05 мм	Точность до ноль целых пять сотых миллиметра
+uk	Версія 3.10 вийшла.	Версія три крапка десять вийшла.
+uk	Дивись розділ 2.10.	Дивись розділ два крапка десять.
+be	Версія 3.10 выйшла.	Версія тры кропка дзесяць выйшла.
+ro	Versiunea 3.10 a apărut.	Versiunea trei punct zece a apărut.
+ro	Vezi capitolul 2.10.	Vezi capitolul doi punct zece.
+hu	A 3.10 verzió megjelent.	A három egész tíz verzió megjelent.
+hu	Lásd a 2.10. fejezetet.	Lásd a kettő egész tíz. fejezetet.
+tr	Sürüm 3.10 çıktı.	Sürüm üç nokta on çıktı.
+el	Η έκδοση 3.10 κυκλοφόρησε.	Η έκδοση τρία τελεία δέκα κυκλοφόρησε.
+lt	Versija 3.10 išleista.	Versija trys kablelis dešimt išleista.
+lv	Versija 3.10 ir iznākusi.	Versija trīs komats desmit ir iznākusi.
+es	La versión 3.10 ya salió.	La versión tres punto diez ya salió.
+it	La versione 3.10 è uscita.	La versione tre punto dieci è uscita.
+pt	A versão 3.10 saiu.	A versão três ponto dez saiu.
+fr	La version 3.10 est sortie.	La version trois point dix est sortie.
+id	Versi 3.10 sudah keluar.	Versi tiga titik sepuluh sudah keluar.
+kk	Нұсқа 3.10 шықты.	Нұсқа үш бүтін бір нөл шықты.
+# eras
+en	Plan B.C. was good.	Plan BC was good.
+en	In 1984 he left.	In nineteen eighty-four he left.
+en	The 1990s were loud.	The nineteen nineties were loud.
+de	Im Jahr 1984 ging er.	Im Jahr neunzehnhundertvierundachtzig ging er.
+de	Die 1990er Jahre	Die neunzehnhundertneunziger Jahre
+de	Geb. 1950 in Wien	geboren neunzehnhundertfünfzig in Wien
+fr	En 1984 il partit.	En mille-neuf-cent-quatre-vingt-quatre il partit.
+fr	Les années 1990	Les années mille-neuf-cent-quatre-vingt-dix
+fr	J.-C. Dupont est venu.	J.-C. Dupont est venu.
+es	En 1984 se fue.	En mil novecientos ochenta y cuatro se fue.
+es	Los años 1990	Los años mil novecientos noventa
+es	A.C. Milan ganó.	A.C. Milan ganó.
+it	Nel 1984 partì.	Nel mille novecentottantaquattro partì.
+it	Gli anni 1990	Gli anni mille novecentonovanta
+it	A.C. Milan ha vinto.	A.C. Milan ha vinto.
+pt	Em 1984 partiu.	Em mil novecentos e oitenta e quatro partiu.
+pt	A.C. Milan venceu.	A.C. Milan venceu.
+nl	In 1984 vertrok hij.	In negentien honderd vierentachtig vertrok hij.
+sv	År 1984 gick han.	År nitton hundra åttiofyra gick han.
+da	I 1984 gik han.	I nitten hundrede og fireogfirs gik han.
+nb	I 1984 gikk han.	I nitten åttifire gikk han.
+fi	Vuonna 1984 hän lähti.	Vuonna tuhatyhdeksänsataakahdeksankymmentäneljä hän lähti.
+pl	W 1984 roku wyjechał.	W tysiąc dziewięćset osiemdziesiątym czwartym roku wyjechał.
+pl	W 1984 r. wyjechał.	W tysiąc dziewięćset osiemdziesiątym czwartym roku wyjechał.
+cs	V roce 1984 odjel.	V roce tisíc devět set osmdesát čtyři odjel.
+sk	V roku 1984 odišiel.	V roku tisíc deväťsto osemdesiat štyri odišiel.
+sl	Leta 1984 je odšel.	Leta tisoč devetsto štiriinosemdeset je odšel.
+hr	Godine 1984. otišao je.	Godine tisuću devetsto osamdeset četvrte otišao je.
+sr	Године 1984. отишао је.	Године хиљаду деветсто осамдесет четврте отишао је.
+ru	В 1984 году он уехал.	В тысяча девятьсот восемьдесят четвёртом году он уехал.
+ru	В 1984 г. он уехал.	В тысяча девятьсот восемьдесят четвёртом году он уехал.
+uk	У 1984 році він поїхав.	У тисяча дев'ятсот вісімдесят четвертому році він поїхав.
+bg	През 1984 г. той замина.	През хиляда деветстотин осемдесет и четвърта година той замина.
+ro	În 1984 a plecat.	În o mie nouă sute optzeci și patru a plecat.
+hu	1984-ben elment.	ezerkilencszáznyolcvannégyben elment.
+tr	1984'te gitti.	bin dokuz yüz seksen dörtte gitti.
+el	Το 1984 έφυγε.	Το χίλια εννιακόσια ογδόντα τέσσερα έφυγε.
+lt	1984 m. jis išvyko.	tūkstantis devyni šimtai aštuoniasdešimt ketvirtaisiais metais jis išvyko.
+lv	1984. gadā viņš aizbrauca.	tūkstoš deviņsimt astoņdesmit ceturtajā gadā viņš aizbrauca.
+et	1984. aastal ta lahkus.	tuhande üheksasaja kaheksakümne neljandal aastal ta lahkus.
+id	Pada tahun 1984 dia pergi.	Pada tahun seribu sembilan ratus delapan puluh empat dia pergi.
+vi	Năm 1984 anh ấy đi.	Năm một nghìn chín trăm tám mươi bốn anh ấy đi.
+hi	वह 1984 में गया।	वह उन्नीस सौ चौरासी में गया।
+ar	غادر عام 1984.	غادر عَام أَلْف وَتِسْعُمِئَة وَأَرْبَعَة وَثَمَانِين.
+ar	الطول 1500 م من هنا.	الطول أَلْف وَخَمْسُمِئَةْ مِتْر من هنا.
+ar	المسافة 2000 م	المسافة أَلْفَان مِتْر
+sw	Aliondoka mwaka 1984.	Aliondoka mwaka elfu moja na mia tisa na themanini na nne.
+ko	1984년에 떠났다.	천구백팔십사년에 떠났다.
+# files
+en	Go home.now	Go home.now
+en	I left.He stayed.	I left.He stayed.
+en	e.g. this one, i.e. that one	e.g. this one, i.e. that one
+en	The U.S. and the U.K.	The US and the UK.
+en	Version 3.5 is out.	Version three point five is out.
+en	Ph.D. in physics	PHD in physics
+en	Mr. Smith vs. Dr. Jones	Mr. Smith vs. Dr. Jones
+en	Node.js and Vue.js	Node.js and Vue.js
+en	Wait...what?	Wait...what?
+en	9.5 out of 10	nine point five out of ten
+de	Ich ging.Er blieb.	Ich ging.Er blieb.
+de	z.B. dieser, d.h. jener	z.B. dieser, d.h. jener
+de	Dr.med. Weber	Dr.med. Weber
+de	u.a. und usw.	u.a. und usw.
+de	Warte...was?	Warte...was?
+fr	Je pars.Il reste.	Je pars.Il reste.
+fr	M. Dupont et Mme. Durand	M. Dupont et Mme. Durand
+fr	p.ex. celui-ci	p.ex. celui-ci
+es	Me fui.Él se quedó.	Me fui.Él se quedó.
+es	EE.UU. y la UE	EE.UU. y la UE
+es	p.ej. este	p.ej. este
+it	Sono andato.Lui no.	Sono andato.Lui no.
+it	p.es. questo	P punto es. questo
+it	S.p.A. e S.r.l.	S.p.A. e S.r.l.
+pt	Eu fui.Ele ficou.	Eu fui.Ele ficou.
+pt	p.ex. este	p.ex. este
+nl	Ik ging.Hij bleef.	Ik ging.Hij bleef.
+nl	o.a. en d.w.z.	onder andere en dat wil zeggen.
+sv	Jag gick.Han stannade.	Jag gick.Han stannade.
+sv	t.ex. denna, bl.a. den	t.ex. denna, bl.a. den
+da	f.eks. denne, bl.a. den	for eksempel denne, blandt andet den
+nb	f.eks. denne, bl.a. den	for eksempel denne, blant annet den
+fi	Menin.Hän jäi.	Menin.Hän jäi.
+fi	esim. tämä	esimerkiksi tämä
+pl	Poszedłem.On został.	Poszedłem.On został.
+pl	np. ten, m.in. tamten	na przykład ten, między innymi tamten
+cs	např. ten, tzv. tento	např. ten, tzv. tento
+sk	napr. ten, tzv. tento	napr. ten, tzv. tento
+hr	npr. taj, tzv. ovaj	npr. taj, tzv. ovaj
+ru	Я ушёл.Он остался.	Я ушёл.Он остался.
+ru	т.е. этот, и т.д.	то есть этот, и так далее.
+ru	А.С. Пушкин и Л.Н. Толстой	А.С. Пушкин и Л.Н. Толстой
+uk	Я пішов.Він лишився.	Я пішов.Він лишився.
+uk	т.зв. цей, і т.д.	так званий цей, і так далі.
+bg	т.е. този, и т.н.	т.е. този, и т.н.
+ro	S.R.L. și S.A.	S.R.L. și S.A.
+hu	pl. ez, stb.	például ez, satöbbi.
+hu	Elmentem.Ő maradt.	Elmentem.Ő maradt.
+tr	Gittim.O kaldı.	Gittim.O kaldı.
+el	π.χ. αυτό, κ.λπ.	παραδείγματος χάριν αυτό, και λοιπά.
+id	Saya pergi.Dia tinggal.	Saya pergi.Dia tinggal.
+sq	Shkova.Ai mbeti.	Shkova.Ai mbeti.
+th	ฉันไป.เขาอยู่	ฉันไป.เขาอยู่
+hi	मैं गया.वह रहा	मैं गया.वह रहा
+# money
+en	Take the M25 north.	Take the M twenty-five north.
+en	Chapter 3M is out.	Chapter three million is out.
+en	They sold 3M tape for $5.	They sold three million tape for five dollars.
+en	It cost $5 and €3.50.	It cost five dollars and three euros and fifty cents.
+en	The 5k run starts soon.	The five k run starts soon.
+en	He ran 10K today.	He ran ten K today.
+de	Die A7 und die B5 sind frei.	Die A sieben und die B fünf sind frei.
+de	Es kostet 5 € und 3,50 €.	Es kostet fünf Euro und drei Euro fünfzig.
+de	Ein 5 M langes Seil	Ein fünf M langes Seil
+de	Fa. 3M aus Neuss	Firma drei M aus Neuss
+de	Euro 6 Norm	Euro sechs Norm
+fr	Ça coûte 5 € et 3,50 €.	Ça coûte cinq euros et trois euros cinquante.
+fr	La M6 diffuse le match.	La M six diffuse le match.
+fr	5 M de personnes	cinq M de personnes
+es	Cuesta 5 € y 3,50 €.	Cuesta cinco euros y tres coma cincuenta euros.
+es	La M-30 está cortada.	La M treinta está cortada.
+es	Talla M 5	Talla M cinco
+it	Costa 5 € e 3,50 €.	Costa cinque euro e tre euro e cinquanta.
+it	La M5 di Milano	La M cinque di Milano
+pt	Custa 5 € e 3,50 €.	Custa cinco euros e três vírgula cinquenta euros.
+pt	Custa R$ 5.	Custa cinco reais.
+nl	Het kost 5 € en 3,50 €.	Het kost vijf euro en drie euro vijftig.
+sv	Det kostar 5 kr.	Det kostar fem kronor.
+da	Det koster 5 kr.	Det koster fem kroner.
+nb	Det koster 5 kr.	Det koster fem kroner.
+fi	Se maksaa 5 €.	Se maksaa viisi euroa.
+pl	Kosztuje 5 zł.	Kosztuje pięć złotych.
+pl	Autostrada M5	Autostrada M pięć
+cs	Stojí 5 Kč.	Stojí pět korun.
+sk	Stojí 5 €.	Stojí päť eur.
+sl	Stane 5 €.	Stane pet evrov.
+hr	Stoji 5 €.	Stoji pet eura.
+ru	Это стоит 5 €.	Это стоит пять евро.
+uk	Це коштує 5 €.	Це коштує п'ять євро.
+bg	Струва 5 €.	Струва пет евро.
+ro	Costă 5 €.	Costă cinci euro.
+ro	Costă 5 lei.	Costă cinci lei.
+hu	5 € az ára.	öt euró az ára.
+tr	Fiyatı 5 €.	Fiyatı beş avro.
+el	Κοστίζει 5 €.	Κοστίζει πέντε ευρώ.
+lt	Kainuoja 5 €.	Kainuoja penki eurai.
+lv	Maksā 5 €.	Maksā pieci eiro.
+et	Maksab 5 €.	Maksab viis eurot.
+hi	इसकी कीमत 5 € है।	इसकी कीमत पाँच यूरो है।
+hi	कीमत ₹500 है।	कीमत पाँच सौ रुपये है।
+id	Harganya Rp5.000.	Harganya lima ribu rupiah.
+vi	Giá 5 €.	Giá năm ơ rô.
+ko	가격은 5 €입니다.	가격은 오 유로 입니다.
+ar	السعر 5 €.	السعر خَمْسَةْ يُورُو.
+sw	Bei ni 5 €.	Bei ni yuro tano.
+ha	Titin N95	Titin N casa'in da biyar
+ha	Kudi N500	Kudi naira ɗari biyar
+# ranges
+en	Call 555-0134 now.	Call five five five, zero one three four now.
+en	The Boeing 747-400 landed.	The Boeing seven forty seven four hundred landed.
+en	They won 3-2 last night.	They won three to two last night.
+en	Call 020 7946 0018-22.	Call zero two zero seven thousand nine hundred forty-six zero zero one eight to twenty-two.
+en	The 2-1 win was a surprise.	The two to one win was a surprise.
+en	A one-to-one talk about COVID-19.	A one-to-one talk about COVID nineteen.
+en	Section 4-3-2 is closed.	Section four three two is closed.
+de	Tel. 030-123456	Tel. null drei null eins zwei drei vier fünf sechs
+de	Sie gewannen 3-2.	Sie gewannen drei zwei.
+de	Die Boeing 747-400 landete.	Die Boeing siebenhundertsiebenundvierzig vierhundert landete.
+de	COVID-19 ist vorbei.	COVID neunzehn ist vorbei.
+de	Das 4-4-2 System	Das vier vier zwei System
+de	A4-10 Papier	A vier zehn Papier
+fr	Le Boeing 747-400 a atterri.	Le Boeing sept-cent-quarante-sept quatre-cents a atterri.
+fr	Ils ont gagné 3-2.	Ils ont gagné trois à deux.
+fr	La COVID-19 est finie.	La COVID dix-neuf est finie.
+fr	01-23-45-67-89	zéro un vingt-trois quarante-cinq soixante-sept quatre-vingt-neuf
+es	Ganaron 3-2.	Ganaron tres a dos.
+es	El Boeing 747-400 aterrizó.	El Boeing setecientos cuarenta y siete cuatrocientos aterrizó.
+es	El COVID-19 terminó.	El COVID diecinueve terminó.
+es	Llame al 91-123-45-67.	Llame al noventa y uno uno dos tres cuarenta y cinco sesenta y siete.
+it	Hanno vinto 3-2.	Hanno vinto tre a due.
+it	Il Boeing 747-400 è atterrato.	Il Boeing settecentoquarantasette quattrocento è atterrato.
+it	Il COVID-19 è finito.	Il COVID diciannove è finito.
+pt	Ganharam por 3-2.	Ganharam por três a dois.
+pt	O Boeing 747-400 pousou.	O Boeing setecentos e quarenta e sete quatrocentos pousou.
+pt	A COVID-19 acabou.	A COVID dezenove acabou.
+nl	Ze wonnen met 3-2.	Ze wonnen met drie twee.
+nl	De Boeing 747-400 landde.	De Boeing zevenhonderdzevenenveertig vierhonderd landde.
+sv	De vann med 3-2.	De vann med tre två.
+sv	Boeing 747-400 landade.	Boeing sju hundra fyrtiosju fyra hundra landade.
+sv	Ring 08-123 456.	Ring noll åtta ett två tre fyra fem sex.
+da	De vandt 3-2.	De vandt tre to.
+da	Ring til 12-34-56-78.	Ring til tolv fireogtredive seksoghalvtreds otteoghalvfjerds.
+nb	De vant 3-2.	De vant tre to.
+nb	Boeing 747-400 landet.	Boeing sju hundre og førtisju fire hundre landet.
+fi	He voittivat 3-2.	He voittivat kolme kaksi.
+fi	Soita 040-123456.	Soita nolla neljä nolla yksi kaksi kolme neljä viisi kuusi.
+pl	Wygrali 3-2.	Wygrali trzy dwa.
+pl	Boeing 747-400 wylądował.	Boeing siedemset czterdzieści siedem czterysta wylądował.
+pl	Kod 00-950 Warszawa	Kod zero zero dziewięćset pięćdziesiąt Warszawa
+cs	Vyhráli 3-2.	Vyhráli tři dva.
+cs	Boeing 747-400 přistál.	Boeing sedm set čtyřicet sedm čtyři sta přistál.
+ru	Они выиграли 3-2.	Они выиграли три-два.
+ru	Тел. 123-45-67	телефон сто двадцать три сорок пять шестьдесят семь
+uk	Вони виграли 3-2.	Вони виграли три два.
+uk	Тел. 123-45-67	телефон сто двадцять три сорок п'ять шістдесят сім
+bg	Те победиха с 3-2.	Те победиха с три два.
+ro	Au câștigat cu 3-2.	Au câștigat cu trei la doi.
+hu	3-2-re nyertek.	három kettő re nyertek.
+tr	3-2 kazandılar.	üç iki kazandılar.
+tr	Boeing 747-400 indi.	Boeing yedi yüz kırk yedi dört yüz indi.
+el	Κέρδισαν 3-2.	Κέρδισαν τρία δύο.
+id	Mereka menang 3-2.	Mereka menang tiga dua.
+sw	Walishinda 3-2.	Walishinda tatu mbili.
+hi	वे 3-2 से जीते।	वे तीन दो से जीते।
+hi	कोविड-19 खत्म हुआ।	कोविड उन्नीस खत्म हुआ।
+ar	فازوا 3-2.	فازوا ثَلَاثَة- اِثْنَان.
+ar	كوفيد-19 انتهى.	كوفيد- تِسْعَةَ عَشَر انتهى.
+vi	Họ thắng 3-2.	Họ thắng ba hai.
+ko	3-2로 이겼다.	삼 대 이 로 이겼다.
+# scores
+en	They won 3:2.	They won three to two.
+en	The meeting starts at 1:25.	The meeting starts at one twenty five.
+en	It is 7:05 now.	It is seven oh five now.
+en	The time was 2:13:45.	The time was two hours thirteen minutes and forty five seconds.
+en	Genesis 1:25 says so.	Genesis one twenty five says so.
+en	The ratio of boys was read at 1:25 in the afternoon.	The ratio of boys was read at one twenty five in the afternoon.
+en	The scale broke at 1:25.	The scale broke at one twenty five.
+en	See you at 12:30, okay?	See you at twelve thirty, okay?
+de	Sie gewannen 3:2.	Sie gewannen drei zu zwei.
+de	Es steht 1:0.	Es steht eins zu null.
+de	Es ist 13:25.	Es ist dreizehn Uhr fünfundzwanzig.
+de	Lukas 1:68	Lukas eins achtundsechzig
+de	Psalm 119:105	Psalm einhundertneunzehn, einhundertfünf
+fr	Il est 13:25.	Il est treize vingt-cinq.
+fr	Luc 1:68	Luc un soixante-huit
+fr	Psaume 119:105	Psaume cent-dix-neuf, cent-cinq
+es	Son las 13:25.	Son las trece y veinticinco.
+es	Lucas 1:68	Lucas uno sesenta y ocho
+es	Salmo 119:105	Salmo ciento diecinueve, ciento cinco
+it	Sono le 13:25.	Sono le tredici e venticinque.
+it	Luca 1:68	Luca uno sessantotto
+it	Hanno vinto 3:2.	Hanno vinto tre a due.
+pt	São 13:25.	São treze e vinte e cinco.
+pt	Lucas 1:68	Lucas um sessenta e oito
+nl	Het is 13:25.	Het is dertien vijfentwintig.
+nl	Lucas 1:68	Lucas één achtenzestig
+nl	Ze wonnen met 3:2.	Ze wonnen met drie twee.
+nl	Het staat 1:0.	Het staat één nul.
+sv	Klockan är 13:25.	Klockan är tretton tjugofem.
+sv	Lukas 1:68	Lukas ett sextioåtta
+sv	Det står 1:0.	Det står ett noll.
+da	Klokken er 13:25.	Klokken er tretten femogtyve.
+da	Lukas 1:68	Lukas et otteogtres
+nb	Klokka er 13:25.	Klokka er tretten tjuefem.
+nb	Lukas 1:68	Lukas en sekstiåtte
+fi	Kello on 13:25.	Kello on kolmetoista kaksikymmentäviisi.
+fi	Luuk. 1:68	Luuk. yksi kuusikymmentäkahdeksan
+pl	Jest 13:25.	Jest trzynaście dwadzieścia pięć.
+pl	Wygrali 3:2.	Wygrali trzy dwa.
+pl	Jest 1:0.	Jest jeden zero.
+cs	Je 13:25.	Je třináct dvacet pět.
+cs	Lukáš 1:68	Lukáš jedna šedesát osm
+sk	Je 13:25.	Je trinásť dvadsať päť.
+sl	Ura je 13:25.	Ura je trinajst petindvajset.
+hr	Sada je 13:25.	Sada je trinaest dvadeset pet.
+sr	Сада је 13:25.	Сада је тринаест двадесет пет.
+bg	Часът е 13:25.	Часът е тринадесет двадесет и пет.
+bg	Лука 1:68	Лука едно шестдесет и осем
+ru	Сейчас 13:25.	Сейчас тринадцать двадцать пять.
+ru	Луки 1:68	Луки один шестьдесят восемь
+ru	Они выиграли 3:2.	Они выиграли три два.
+ru	14:00-16:00	с четырнадцати до шестнадцати часов
+ru	в 19:05	в девятнадцать часов пять минут
+ru	в 9:05 утра	в девять часов пять минут утра
+ru	Начало 19:30	Начало девятнадцать тридцать
+ru	счёт 1:0	счёт один ноль
+uk	Зараз 13:25.	Зараз тринадцять двадцять п'ять.
+uk	Луки 1:68	Луки один шістдесят вісім
+hu	13:25 van.	tizenhárom huszonöt van.
+hu	Lukács 1:68	Lukács egy hatvannyolc
+tr	Saat 13:25.	Saat on üç yirmi beş.
+tr	Luka 1:68	Luka bir altmış sekiz
+el	Η ώρα είναι 13:25.	Η ώρα είναι δεκατρία είκοσι πέντε.
+el	Λουκάς 1:68	Λουκάς ένα εξήντα οκτώ
+id	Sekarang pukul 13:25.	Sekarang pukul tiga belas dua puluh lima.
+id	Lukas 1:68	Lukas satu enam puluh delapan
+vi	Bây giờ là 13:25.	Bây giờ là mười ba giờ hai mươi lăm.
+hi	अभी 13:25 बजे हैं।	अभी तेरह पच्चीस बजे हैं।
+hi	स्कोर 1:0	स्कोर एक शून्य
+ar	الساعة 13:25.	الساعة الثَّالِثَة عَشْرَة وَخَمْس وَعِشْرُون دَقِيقَة.
+ko	지금 13:25입니다.	지금 십삼시 이십오분입니다.
+sw	Luka 1:68	Luka moja sitini na nane
+# signs
+en	a->b and b<-a	a->b and b<-a
+en	Use C# or F#.	Use C sharp or F sharp.
+en	The hashtag #news is up.	The hashtag hashtag news is up.
+en	Follow @anna today.	Follow at anna today.
+en	x-ray and e-mail	x-ray and e-mail
+en	A+ and B-	A plus and B-
+en	and/or he/she	and/or he/she
+en	The Q&A is at five.	The Q and A is at five.
+en	1 + 1 is two.	one plus one is two.
+en	C++ is fast.	C plus plus is fast.
+en	5x faster	five times faster
+en	--- end ---	--- end ---
+de	C# und C++ sind Sprachen.	C# und C plus plus sind Sprachen.
+de	Folge @anna auf #news.	Folge at anna auf Hashtag news.
+de	Müller & Söhne	Müller und Söhne
+de	und/oder	und/oder
+de	E-Mail und x-Achse	E-Mail und x-Achse
+de	Note 2- oder 3+	Note zwei- oder drei plus
+fr	C# et C++	C# et C plus plus
+fr	Suivez @anna sur #info.	Suivez arobase anna sur hashtag info.
+fr	et/ou	et/ou
+fr	R&D	R et D
+es	C# y C++	C# y C más más
+es	Sigue a @anna en #noticias.	Sigue a arroba anna en hashtag noticias.
+es	y/o	y/o
+it	C# e C++	C# e C più più
+it	Segui @anna su #notizie.	Segui chiocciola anna su hashtag notizie.
+it	e/o	e/o
+pt	C# e C++	C# e C mais mais
+pt	Siga @anna em #noticias.	Siga arroba anna em hashtag noticias.
+pt	e/ou	e/ou
+nl	C# en C++	C# en C plus plus
+nl	en/of	en/of
+nl	Volg @anna op #nieuws.	Volg apenstaartje anna op hashtag nieuws.
+sv	och/eller	och/eller
+sv	Följ @anna på #nyheter.	Följ snabela anna på hashtagg nyheter.
+da	og/eller	og/eller
+nb	og/eller	og/eller
+fi	ja/tai	ja/tai
+pl	i/lub	i/lub
+pl	Śledź @anna na #news.	Śledź małpa anna na hasztag news.
+cs	a/nebo	a/nebo
+ru	и/или	и/или
+ru	C# и C++	C# и C плюс плюс
+uk	і/або	і/або
+bg	и/или	и/или
+hu	és/vagy	és/vagy
+ro	și/sau	și/sau
+tr	ve/veya	ve/veya
+el	και/ή	και/ή
+id	dan/atau	dan/atau
+vi	và/hoặc	và/hoặc
+hi	और/या	और/या
+ar	و/أو	و/أو
+ko	C#과 C++	씨#과 씨 플러스 플러스
+sw	na/au	na/au
+# times
+de	Der Preis stieg auf 3.50 Euro.	Der Preis stieg auf drei Komma fünfzig Euro.
+de	Die Rechnung über 19.30 Euro ist offen.	Die Rechnung über neunzehn Komma dreißig Euro ist offen.
+de	Um 14.05 Prozent gestiegen.	Um vierzehn Komma null fünf Prozent gestiegen.
+de	Er sprang 7.45 m weit.	Er sprang sieben Komma fünfundvierzig Meter weit.
+de	Kosten von 8.30 bis 12.45 Euro	Kosten von acht Komma dreißig bis zwölf Komma fünfundvierzig Euro
+es	A 12.50 euros el kilo.	A doce coma cincuenta euros el kilo.
+es	Un 7.30 por ciento más.	Un siete coma treinta por ciento más.
+es	Mide 1.45 m.	Mide uno coma cuarenta y cinco metros.
+it	Costa da 3.50 a 4.50 euro.	Costa da tre virgola cinquanta a quattro virgola cinquanta euro.
+it	È alto 1.85 m.	È alto uno virgola ottantacinque metri.
+it	Alle 10.50 lire	Alle dieci virgola cinquanta lire
+pt	Custa 2.50 euros.	Custa dois vírgula cinquenta euros.
+pt	Tem 1.75 m de altura.	Tem um vírgula setenta e cinco metros de altura.
+fr	De 3.50 à 4.50 euros	De trois virgule cinquante à quatre virgule cinquante euros
+fr	Il mesure 1.85 m.	Il mesure un virgule quatre-vingt-cinq mètre.
+fr	Jean 3:16	Jean trois seize
+nl	Het kost 12.50 euro.	Het kost twaalf komma vijftig euro.
+nl	Hij is 1.85 m lang.	Hij is één komma vijfentachtig meter lang.
+nl	Johannes 3:16	Johannes drie zestien
+fi	Hinta on 12.50 euroa.	Hinta on kaksitoista pilkku viisikymmentä euroa.
+fi	Hän hyppäsi 7.45 metriä.	Hän hyppäsi seitsemän pilkku neljäkymmentäviisi metriä.
+fi	Joh. 3:16	Joh. kolme kuusitoista
+sv	Det kostar 12.50 kronor.	Det kostar tolv komma femtio kronor.
+sv	Han hoppade 7.45 meter.	Han hoppade sju komma fyrtiofem meter.
+sv	Johannes 3:16	Johannes tre sexton
+da	Det koster 12.50 kr.	Det koster tolv komma halvtreds kroner.
+da	Han sprang 7.45 meter.	Han sprang syv komma femogfyrre meter.
+nb	Det koster 12.50 kr.	Det koster tolv komma femti kroner.
+nb	Han hoppet 7.45 meter.	Han hoppet sju komma førtifem meter.
+pl	Cena od 3.50 do 4.50 zł	Cena od trzy przecinek pięćdziesiąt do cztery przecinek pięćdziesiąt złotego
+pl	Skoczył 7.45 m.	Skoczył siedem przecinek czterdzieści pięć metra.
+pl	Jana 3:16	Jana trzy szesnaście
+cs	Cena 12.50 Kč	Cena dvanáct celých padesát koruny
+cs	Skočil 7.45 m.	Skočil sedm celých čtyřicet pět metru.
+cs	Jan 3:16	Jan tři šestnáct
+ru	Цена 12.50 руб.	Цена двенадцать рублей пятьдесят копеек.
+ru	Прыгнул на 7.45 м.	Прыгнул на семь целых сорок пять сотых метра.
+ru	Иоанна 3:16	Иоанна три шестнадцать
+uk	Ціна 12.50 грн	Ціна дванадцять кома п'ятдесят гривні
+uk	Івана 3:16	Івана три шістнадцять
+ro	Costă 12.50 lei.	Costă doisprezece virgulă cincizeci lei.
+ro	Are 1.85 m.	Are unu virgulă optzeci și cinci metri.
+hu	Ára 12.50 euró.	Ára tizenkettő egész ötven euró.
+hu	János 3:16	János három tizenhat
+tr	Fiyatı 12.50 lira.	Fiyatı on iki virgül elli lira.
+el	Κοστίζει 12.50 ευρώ.	Κοστίζει δώδεκα κόμμα πενήντα ευρώ.
+el	Ιωάννης 3:16	Ιωάννης τρία δεκαέξι
+id	Harganya 12.50 dolar.	Harganya dua belas koma lima puluh dolar.
+id	Yohanes 3:16	Yohanes tiga enam belas
+bg	Цена 12.50 лв.	Цена дванадесет запетая петдесет лева.
+hr	Cijena 12.50 eura	Cijena dvanaest zarez pedeset eura
+en	It costs 12.50 dollars.	It costs twelve point five zero dollars.
+en	He ran 9.58 seconds.	He ran nine point five eight seconds.
+en	John 3:16	John three sixteen
+en-gb	It costs 12.50 pounds.	It costs twelve point five zero pounds.
+lt	Kaina 12.50 euro	Kaina dvylika kablelis penkiasdešimt euro
+lv	Cena 12.50 eiro	Cena divpadsmit komats piecdesmit eiro
+et	Hind 12.50 eurot	Hind kaksteist koma viiskümmend eurot
+sl	Cena 12.50 evra	Cena dvanajst vejica petdeset evra
+sk	Cena 12.50 eur	Cena dvanásť celých päťdesiat eur
+sw	Yohana 3:16	Yohana tatu kumi na sita
+sw	Alikimbia kwa dakika 48:12.	Alikimbia kwa dakika arobaini na nane kumi na mbili.
+sw	Saa mbili na nusu	Saa mbili na nusu
+am	ዮሐንስ 3:16	ዮሐንስ ሦስት አሥራ ስድስት
+am	ከጠዋቱ 2:30	ከጠዋቱ ሁለት ሰዓት ተኩል
+am	3 ሰዓት	ሦስት ሰዓት
+ti	ዮሃንስ 3:16	ዮሃንስ ሰለስተ ዓሰርተ ሽድሽተ
+# units
+en	An M2 chip and a 4x4 car.	An M two chip and a four by four car.
+en	He is 6'2" tall.	He is six foot two tall.
+en	Room 5C is free.	Room five C is free.
+en	The B12 vitamin.	The B twelve vitamin.
+en	Read page 5 m.	Read page five meters.
+en	Vitamin C 500 mg	Vitamin C five hundred milligrams
+de	Ein 4x4 Wagen	Ein vier mal vier Wagen
+de	Zimmer 5C ist frei.	Zimmer fünf C ist frei.
+de	Der M2 Chip	Der M zwei Chip
+de	5 kg Mehl und 3 km Weg	fünf Kilogramm Mehl und drei Kilometer Weg
+de	Es sind 20 °C.	Es sind zwanzig Grad Celsius.
+fr	Un 4x4 rouge	Un quatre fois quatre rouge
+fr	Il fait 20 °C.	Il fait vingt degrés Celsius.
+fr	5 kg de farine	cinq kilogrammes de farine
+es	Un 4x4 rojo	Un cuatro por cuatro rojo
+es	Hace 20 °C.	Hace veinte grados Celsius.
+es	5 kg de harina	cinco kilogramos de harina
+it	Un 4x4 rosso	Un quattro per quattro rosso
+it	Ci sono 20 °C.	Ci sono venti gradi Celsius.
+it	5 kg di farina	cinque chilogrammi di farina
+pt	Um 4x4 vermelho	Um quatro por quatro vermelho
+pt	Estão 20 °C.	Estão vinte graus Celsius.
+pt	5 kg de farinha	cinco quilogramas de farinha
+nl	Een 4x4 auto	Een vier keer vier auto
+nl	Het is 20 °C.	Het is twintig graden Celsius.
+sv	Det är 20 °C.	Det är tjugo grader Celsius.
+sv	5 kg mjöl	fem kilogram mjöl
+da	Det er 20 °C.	Det er tyve grader Celsius.
+nb	Det er 20 °C.	Det er tjue grader Celsius.
+fi	On 20 °C.	On kaksikymmentä celsiusastetta.
+fi	5 kg jauhoja	viisi kilogrammaa jauhoja
+pl	Jest 20 °C.	Jest dwadzieścia stopni Celsjusza.
+pl	5 kg mąki	pięć kilogramów mąki
+cs	Je 20 °C.	Je dvacet stupňů Celsia.
+cs	5 kg mouky	pět kilogramů mouky
+sk	Je 20 °C.	Je dvadsať stupňov Celzia.
+hr	5 kg brašna	pet kilograma brašna
+ru	Сейчас 20 °C.	Сейчас двадцать градусов Цельсия.
+ru	5 кг муки	пять килограммов муки
+uk	Зараз 20 °C.	Зараз двадцять градусів за Цельсієм.
+uk	5 кг борошна	п'ять кілограмів борошна
+bg	5 кг брашно	пет килограма брашно
+ro	5 kg de făină	cinci kilograme de făină
+hu	5 kg liszt	öt kilogramm liszt
+hu	20 °C van.	húsz Celsius-fok van.
+tr	5 kg un	beş kilogram un
+el	5 kg αλεύρι	πέντε κιλά αλεύρι
+lt	5 kg miltų	penki kilogramai miltų
+lv	5 kg miltu	pieci kilogrami miltu
+et	5 kg jahu	viis kilogrammi jahu
+id	5 kg tepung	lima kilogram tepung
+vi	5 kg bột	năm ki-lô-gam bột
+hi	5 kg आटा	पाँच किलोग्राम आटा
+ar	5 كغ دقيق	خَمْسَةْ كِيلُوغْرَامَات دقيق
+sw	5 kg unga	kilogramu tano unga
+ko	5 kg 밀가루	오 킬로그램 밀가루
+# slash
+en	Add 1/2 cup of milk and/or water.	Add one half cup of milk and/or water.
+en	The door is open 24/7.	The door is open twenty four seven.
+en	Coffee w/o sugar, please.	Coffee without sugar, please.
+en	Either he/she can sign the form.	Either he/she can sign the form.
+en	Look in /usr/local/share/doc.	Look in slash usr slash local slash share slash doc.
+en	See https://example.com/5/kg for the list.	See HTTPS colon slash slash example dot com slash five slash KG for the list.
+en	She is 180 cm/75 kg.	She is one hundred eighty cm seventy-five kg.
+en	The box holds 500 g/1 lb.	The box holds five hundred g one pound.
+en	We meet on 12/24/2026.	We meet on December twenty fourth twenty twenty six.
+en	The AC/DC adapter is broken.	The AC/DC adapter is broken.
+en	He won 6 of 9/10 games.	He won six of nine tenths games.
+en	Turn left at gate A5/6.	Turn left at gate A five six.
+en	The cat/dog door is 20 cm/8 in wide.	The cat/dog door is twenty cm eight in wide.
+en	Page 3/4 is missing.	Page three quarters is missing.
+de	Der Schalter hat eine Ein/Aus-Stellung.	Der Schalter hat eine Ein/Aus-Stellung.
+de	Gesucht wird ein Koch (m/w/d).	Gesucht wird ein Koch (m/w/d).
+de	Fahrt am 3./4. Mai.	Fahrt am drei. vierten Mai.
+de	Er fährt 120 km/h.	Er fährt einhundertzwanzig Kilometer pro Stunde.
+de	Das Lager und/oder der Laden.	Das Lager und/oder der Laden.
+de	Ich nehme 1/4 Liter Milch.	Ich nehme ein Viertel Liter Milch.
+de	Im Winter 2025/26 war es kalt.	Im Winter zweitausendfünfundzwanzig sechsundzwanzig war es kalt.
+de	Die Datei liegt in /home/anna/g/l.	Die Datei liegt in Schrägstrich home Schrägstrich anna Schrägstrich G Schrägstrich L.
+fr	Le café et/ou le thé.	Le café et/ou le thé.
+fr	Il roule à 90 km/h.	Il roule à quatre-vingt-dix kilomètres par heure.
+fr	Il reste 1/3 de la tarte.	Il reste un tiers de la tarte.
+fr	La saison 2025/2026 commence.	La saison deux-mille-vingt-cinq deux-mille-vingt-six commence.
+es	El niño y/o la niña.	El niño y/o la niña.
+es	Quedan 3/4 de hora.	Quedan tres cuartos de hora.
+it	Il treno va a 200 km/h.	Il treno va a duecento chilometri orari.
+it	Si paga con carta e/o contanti.	Si paga con carta e/o contanti.
+pt	Traga pão e/ou queijo.	Traga pão e/ou queijo.
+pl	Szukamy kucharza (k/m).	Szukamy kucharza (k/m).
+pl	Rok szkolny 2025/2026.	Rok szkolny dwa tysiące dwadzieścia pięć dwa tysiące dwadzieścia sześć.
+pl	Mieszka przy ulicy Długiej 5/7.	Mieszka przy ulicy Długiej pięć siedem.
+pl	Jedzie 90 km/h.	Jedzie dziewięćdziesiąt kilometrów na godzinę.
+ru	Набор в группу м/ж открыт.	Набор в группу м/ж открыт.
+ru	Дом 5/7 на углу.	Дом пять семь на углу.
+ru	Скорость 5 м/с.	Скорость пять метров в секунду.
+ru	Он пьёт чай и/или кофе.	Он пьёт чай и/или кофе.
+ru	Сезон 2025/26 начался.	Сезон две тысячи двадцать пять двадцать шесть начался.
+uk	Будинок 5/7 на розі.	Будинок п'ять сім на розі.
+uk	Він п'є чай та/або каву.	Він п'є чай та/або каву.
+uk	Швидкість 90 км/год.	Швидкість дев'яносто кілометрів за годину.
+cs	Bydlí v ulici Dlouhá 5/7.	Bydlí v ulici Dlouhá pět sedm.
+cs	Muži/ženy vstup vlevo.	Muži/ženy vstup vlevo.
+hu	A ház a 12/3. szám alatt van.	A ház a tizenkettő harmadik szám alatt van.
+hu	Az autó 90 km/h.	Az autó kilencven kilométer per óra.
+nl	Hij en/of zij komt mee.	Hij en/of zij komt mee.
+nl	Een half jaar is 1/2 jaar.	Een half jaar is een half jaar.
+sv	Han och/eller hon kommer.	Han och/eller hon kommer.
+sv	Det är öppet 24/7.	Det är öppet tjugofyra sju.
+da	Han og/eller hun kommer.	Han og/eller hun kommer.
+fi	Hän ja/tai minä tulen.	Hän ja/tai minä tulen.
+fi	Matka kestää 1/2 tuntia.	Matka kestää puoli tuntia.
+tr	Ve/veya ile başlayan cümle.	Ve/veya ile başlayan cümle.
+tr	Hız 90 km/h.	Hız doksan kilometre bölü saat.
+el	Ο άντρας και/ή η γυναίκα.	Ο άντρας και/ή η γυναίκα.
+ro	Pâine și/sau brânză.	Pâine și/sau brânză.
+ar	القهوة و/أو الشاي.	القهوة و/أو الشاي.
+hi	वह चाय/कॉफी पीता है।	वह चाय/कॉफी पीता है।
+hi	गाड़ी 90 km/h से चलती है।	गाड़ी नब्बे किलोमीटर प्रति घंटा से चलती है।
+ko	남/여 모두 가능합니다.	남/여 모두 가능합니다.
+id	Kopi dan/atau teh.	Kopi dan/atau teh.
+vi	Anh/chị vui lòng chờ.	Anh/chị vui lòng chờ.
+et	Tee ja/või kohv.	Tee ja/või kohv.
+lt	Arbata ir/arba kava.	Arbata ir/arba kava.
+lv	Tēja un/vai kafija.	Tēja un/vai kafija.
+bg	Чай и/или кафе.	Чай и/или кафе.
+hr	Kava i/ili čaj.	Kava i/ili čaj.
+sl	Kava in/ali čaj.	Kava in/ali čaj.
+sk	Káva a/alebo čaj.	Káva a/alebo čaj.
+# per
+de	Der Käse kostet 5 €/kg.	Der Käse kostet fünf Euro pro Kilogramm.
+de	120 mg/dl	einhundertzwanzig Milligramm pro Deziliter
+de	7 l/100 km	sieben Liter pro hundert Kilometer
+de	30 Mbit/s	dreißig Megabit pro Sekunde
+de	2 €/m² und 15 €/Std.	zwei Euro pro Quadratmeter und fünfzehn Euro pro Stunde.
+de	300 kcal/100 g	dreihundert Kilokalorien pro einhundert Gramm
+de	3,50 €/kg	drei Euro fünfzig pro Kilogramm
+de	5 mg/kg/Tag	fünf Milligramm pro Kilogramm pro Tag
+de	Preis in €/m²	Preis in Euro pro Quadratmeter
+de	10 g/Tag	zehn Gramm pro Tag
+de	80 Schläge/min	achtzig Schläge pro Minute
+de	1,2 Mio. €/Jahr	eins Komma zwei Millionen Euro pro Jahr
+de	45 €/Nacht	fünfundvierzig Euro pro Nacht
+de	120 km/h	einhundertzwanzig Kilometer pro Stunde
+de	12 €/Person	zwölf Euro pro Person
+en	5 €/kg	five euros per kilogram
+en	$5/kg and $30/month	five dollars per kilogram and thirty dollars per month
+en	The rent is $1,200/mo.	The rent is one thousand two hundred dollars per month.
+en	120 mg/dl	one hundred twenty milligrams per deciliter
+en	300 kcal/100 g	three hundred kilocalories per one hundred grams
+en	10 g/day	ten grams per day
+en	£3.50/lb	three pounds and fifty pence per pound
+en	5 mg/kg/day	five milligrams per kilogram per day
+en-gb	£20/person	twenty pounds per person
+fr	5 €/kg	cinq euros par kilogramme
+fr	300 kcal/100 g	trois-cents kilocalories par cent grammes
+fr	800 €/mois	huit-cents euros par mois
+fr	120 mg/dl	cent-vingt milligrammes par décilitre
+fr	15 €/h	quinze euros par heure
+es	5 €/kg	cinco euros por kilogramo
+es	800 €/mes	ochocientos euros por mes
+es	$5/kg	cinco dólares por kilogramo
+es	120 mg/dl	ciento veinte miligramos por decilitro
+it	5 €/kg	cinque euro per chilogrammo
+it	800 €/mese	ottocento euro al mese
+it	120 mg/dl	centoventi milligrammi per decilitro
+it	40 €/persona	quaranta euro a persona
+pt	R$ 5/kg	cinco reais por quilograma
+pt	5 €/kg	cinco euros por quilograma
+pt	120 mg/dl	cento e vinte miligramas por decilitro
+pt-pt	2 €/km	dois euros por quilómetro
+nl	5 €/kg	vijf euro per kilogram
+nl	120 mg/dl	honderdtwintig milligram per deciliter
+nl	800 €/maand	achthonderd euro per maand
+pl	5 zł/kg	pięć złotych za kilogram
+pl	1 200 zł/mies.	tysiąc dwieście złotych za miesiąc.
+pl	120 mg/dl	sto dwadzieścia miligramów na decylitr
+pl	300 kcal/100 g	trzysta kilokalorii na sto gramów
+pl	30 zł/godz.	trzydzieści złotych za godzinę.
+pl	2,5 zł/szt.	dwa przecinek pięć złotego za sztukę.
+uk	50 грн/кг	п'ятдесят гривень за кілограм
+uk	120 мг/дл	сто двадцять міліграмів на децилітр
+uk	500 грн/міс.	п'ятсот гривень на місяць.
+uk	300 ккал/100 г	триста кілокалорій на сто грамів
+uk	100 грн/год	сто гривень за годину
+be	5 руб./кг	пяць рублёў за кілаграм
+be	120 мг/дл	сто дваццаць міліграмаў на дэцылітр
+bg	5 лв./кг	пет лева на килограм
+bg	120 мг/дл	сто и двадесет милиграма на децилитър
+cs	50 Kč/kg	padesát korun za kilogram
+cs	120 mg/dl	sto dvacet miligramů na decilitr
+cs	300 kcal/100 g	tři sta kilokalorií na sto gramů
+cs	200 Kč/hod.	dvě stě korun za hodinu.
+sk	5 €/kg	päť eur za kilogram
+sk	120 mg/dl	sto dvadsať miligramov na deciliter
+sl	5 €/kg	pet evrov na kilogram
+sl	120 mg/dl	sto dvajset miligramov na deciliter
+hr	5 €/kg	pet eura po kilogramu
+hr	120 mg/dl	sto dvadeset miligrama po decilitru
+hr	300 kcal/100 g	tristo kilokalorija na sto grama
+ro	5 lei/kg	cinci lei per kilogram
+ro	120 mg/dl	o sută douăzeci de miligrame pe decilitru
+ro	300 kcal/100 g	trei sute de kilocalorii per o sută de grame
+hu	500 Ft/kg	ötszáz forint per kilogramm
+hu	120 mg/dl	százhúsz milligramm per deciliter
+hu	5000 Ft/fő	ötezer forint per fő
+hu	300 kcal/100 g	háromszáz kilokalória per száz gramm
+el	5 €/κιλό	πέντε ευρώ ανά χιλιόγραμμο
+el	120 mg/dl	εκατόν είκοσι χιλιοστόγραμμα ανά δεκατόλιτρο
+el	300 kcal/100 g	τριακόσιες χιλιοθερμίδες ανά εκατό γραμμάρια
+tr	50 TL/kg	kilogram başına elli lira
+tr	120 mg/dl	desilitre başına yüz yirmi miligram
+tr	₺500/ay	ayda beş yüz lira
+tr	300 kcal/100 g	yüz gram başına üç yüz kilokalori
+da	50 kr./kg	halvtreds kroner per kilogram
+da	120 mg/dl	et hundrede og tyve milligram per deciliter
+da	500 kr./md.	fem hundrede kroner per måned.
+sv	50 kr/kg	femtio kronor per kilogram
+sv	120 mg/dl	hundra tjugo milligram per deciliter
+sv	300 kcal/100 g	tre hundra kilokalorier per hundra gram
+sv	20 kr/st.	tjugo kronor per styck.
+nb	50 kr/kg	femti kroner per kilogram
+nb	120 mg/dl	hundre og tjue milligram per desiliter
+fi	5 €/kg	viisi euroa kilogrammaa kohti
+fi	120 mg/dl	satakaksikymmentä milligrammaa desilitraa kohti
+fi	300 kcal/100 g	kolmesataa kilokaloria sataa grammaa kohti
+fi	15 €/h	viisitoista euroa tunnissa
+et	5 €/kg	viis eurot kilogrammi kohta
+et	120 mg/dl	sada kakskümmend milligrammi detsiliitri kohta
+et	300 kcal/100 g	kolmsada kilokalorit saja grammi kohta
+lt	5 €/kg	penki eurai už kilogramą
+lt	120 mg/dl	šimtas dvidešimt miligramų decilitre
+lt	300 kcal/100 g	trys šimtai kilokalorijų šimte gramų
+lv	5 €/kg	pieci eiro par kilogramu
+lv	120 mg/dl	simts divdesmit miligramu uz decilitru
+lv	300 kcal/100 g	trīssimt kilokaloriju uz simts gramiem
+ca	5 €/kg	cinc euros per quilogram
+ca	120 mg/dl	cent vint mil·ligrams per decilitre
+af	R50/kg	vyftig rand per kilogram
+af	120 mg/dl	honderd-en-twintig milligram per desiliter
+ms	RM5/kg	lima ringgit setiap kilogram
+ms	120 mg/dl	seratus dua puluh miligram setiap desiliter
+id	Rp5.000/kg	lima ribu rupiah per kilogram
+id	120 mg/dl	seratus dua puluh miligram per desiliter
+vi	50.000 đ/kg	năm mươi nghìn đồng trên ki-lô-gam
+vi	120 mg/dl	một trăm hai mươi mi-li-gam trên đề-xi-lít
+vi	5 triệu đồng/tháng	năm triệu đồng mỗi tháng
+hi	₹50/kg	पचास रुपये प्रति किलोग्राम
+hi	50 रुपये/किलो	पचास रुपये प्रति किलोग्राम
+hi	120 mg/dl	एक सौ बीस मिलीग्राम प्रति डेसीलीटर
+hi	300 kcal/100 g	तीन सौ किलोकैलोरी प्रति एक सौ ग्राम
+ko	5000원/kg	킬로그램당 오천원
+ko	120 mg/dl	데시리터당 백이십 밀리그램
+ko	300 kcal/100 g	백 그램당 삼백 킬로칼로리
+ko	10000원/인	일인당 만원
+ar	50 ريال/كغ	خَمْسُون ريال لكل كيلوغرام
+ar	120 mg/dl	مِئَة وَعِشْرُون مِلِّيغْرَام لكل ديسيلتر
+ar	5 €/كغ	خَمْسَةْ يُورُو لكل كيلوغرام
+ru	5 €/кг	пять евро за килограмм
+ru	120 мг/дл	сто двадцать миллиграммов на децилитр
+ru	300 ккал/100 г	триста килокалорий на сто граммов
+ru	50 000 руб./мес.	пятьдесят тысяч рублей в месяц.
+ru	100 руб./шт.	сто рублей за штуку.
+ru	2 млн руб./год	два миллиона рублей в год
+th	50 บาท/กก.	ห้าสิบ บาท ต่อกิโลกรัม.
+ka	5 ₾/კგ	ხუთი ლარი კილოგრამში
+hy	500 դրամ/կգ	հինգ հարյուր դրամ կիլոգրամի վրա
+gl	5 €/kg	cinco euros por quilogramo
+eu	5 €/kg	bost euro kilogramo bakoitzeko
+is	500 kr/kg	fimm hundruð kr á kílógramm
+# scores before a noun or a unit letter
+ru	3:1 дома	три один дома
+ru	Мы выиграли 3:2 в четверг.	Мы выиграли три два в четверг.
+ru	1:2 с «Краснодаром»	один два с «Краснодаром»
+ru	2:1 м	два один м
+ru	2 : 1 команда	два один команда
+ru	Ин 3:2 книга	Ин три два книга
+ru	масштаб 1:2 карта	масштаб один к двум карта
+uk	3:1 вдома	три один вдома
+uk	2:2 команди	два два команди
+uk	1:2 с Динамо	один два с Динамо
+uk	2 : 1 команда	два один команда
+be	2:2 каманды	два два каманды
+be	3:1 дома	тры адзін дома
+be	1:2 з Мінскам	адзін два з Мінскам
+pl	2:2 bramki	dwa dwa bramki
+pl	3:1 m	trzy jeden m
+pl	1:2 z Legią	jeden dwa z Legią
+cs	2:2 branky	dva dva branky
+cs	3:1 branka	tři jedna branka
+cs	2:1 s Plzní	dva jedna s Plzní
+cs	2 : 1 branka	dva jedna branka
+sk	2:2 góly	dva dva góly
+sk	2:1 branka	dva jeden branka
+sk	2:1 s Trenčínom	dva jeden s Trenčínom
+hr	3:2 ekipe	tri prema dva ekipe
+hr	3:1 ekipa	tri prema jedan ekipa
+hr	2:1 s Hajdukom	dva jedan s Hajdukom
+sr	3:2 екипе	три два екипе
+sr	2:1 с Партизаном	два један с Партизаном
+bs	3:2 ekipe	tri dva ekipe
+bg	3:2 точки	три на две точки
+bg	3:1 победа	три на едно победа
+bg	2:1 с Левски	две едно с Левски
+mk	3:2 екипи	три два екипи
+mk	2:1 победа	два еден победа
+sl	3:2	tri dva
+sl	Zmagali so 3:2.	Zmagali so tri proti dva.
+sl	3 : 2 ekipi	tri proti dva ekipi
+sl	2:1 zmaga	dva proti ena zmaga
+sl	2:1 s Celjem	dva ena s Celjem
+pt	3:2 equipas	três a dois equipas
+pt	2:1 vitória	dois a um vitória
+pt	2:1 h	dois um h
+pt-pt	3:2 equipas	três a dois equipas
+es	3:1 victoria	tres a uno victoria
+es	2:1 h	dos uno h
+it	3:1 vittoria	tre a uno vittoria
+it	2:1 h	due uno h
+fr	3:1 victoire	trois à un victoire
+fr	2:1 h	deux un h
+ca	3:2 dones	tres dos dones
+ca	2:1 victòria	dos a un victòria
+gl	3:2 mulleres	tres dous mulleres
+ro	3:2 echipe	trei la doi echipe
+ro	2:1 victorie	doi la unu victorie
+ro	2:1 h	doi unu h
+ro	2 : 1 echipe	doi la unu echipe
+de	3:1 Tor	drei zu eins Tor
+de	2:1 h	zwei eins h
+de	2:1 m	zwei eins m
+nl	2:1 m	twee één m
+da	2:1 hus	to et hus
+sv	2:1 hus	två ett hus
+sv	2:1 m	två ett m
+nb	2:1 hus	to en hus
+is	2:1 sigur	tveir einn sigur
+is	3:2 mörk	þrír tveir mörk
+el	3:1 νίκη	τρία ένα νίκη
+el	2:1 μ	δύο ένα μ
+lt	2:1 pergalė	du vienas pergalė
+lt	3:2 komandos	trys du komandos
+lt	2:1 m	du vienas m
+lv	2:1 uzvara	divi viens uzvara
+lv	3:2 komandas	trīs divi komandas
+lv	2:1 h	divi viens h
+ar	3:2 فرق	ثَلَاثَة اِثْنَان فرق
+ar	2:1 م	اِثْنَان وَاحِد م
+hi	2:1 मैच	दो एक मैच
+hu	2:1 h	kettő egy h
+fi	2:1 h	kaksi yksi h
+et	2:1 m	kaks üks m
+tr	2:1 m	iki bir m
+ga	2:1 cluiche	a dó a haon cluiche
+cy	3:2 merch	tri dau merch
+sq	3:2 ekipe	tre me dy ekipe
+hy	2:1 մ	երկու մեկ մ
+ka	2:1 მ	ორი ერთი მ
+# unit letters
+cs	Šel tam 2 s Petrem.	Šel tam dva s Petrem.
+cs	Přišli 3 s dětmi.	Přišli tři s dětmi.
+cs	Firma Novák, 2 s. r. o., sídlí v Brně.	Firma Novák, dva s. r. o., sídlí v Brně.
+cs	V roce 2005 V Praze pršelo.	V roce dva tisíce pět V Praze pršelo.
+cs	Kapitola 4 t. y. chybí.	Kapitola čtyři t. y. chybí.
+sk	Prišli 3 s deťmi.	Prišli tri s deťmi.
+sk	Firma má 2 s. r. o.	Firma má dva s. r. o.
+hr	Došla su 2 s djecom.	Došla su dva s djecom.
+hr	Pobjeda 3 s igračem manje.	Pobjeda tri s igračem manje.
+sl	Prišli so 3 s prijatelji.	Prišli so tri s prijatelji.
+sl	Stran 5 t. i. zakona.	Stran pet t. i. zakona.
+bs	Došla su 2 s djecom.	Došla su dva s djecom.
+pl	W 1999 W Polsce padało.	W tysiąc dziewięćset dziewięćdziesiąt dziewięć W Polsce padało.
+pl	Mam 5 t. dokumentów.	Mam pięć ton dokumentów.
+pl	Ma lat 45 i 2 koty.	Ma lat czterdzieści pięć i dwa koty.
+sr	Дошли су 3 с децом.	Дошли су три с децом.
+ru	Осталось 2 с лишним года.	Осталось два с лишним года.
+ru	Дом 5 к 2, вход со двора.	Дом пять к двум, вход со двора.
+ru	В 2 словах.	В двух словах.
+ru	Класс 5 В пришёл первым.	Класс пять В пришёл первым.
+ru	Группа 3 Б ушла.	Группа три Б ушла.
+uk	Клас 5 В прийшов першим.	Клас п'ять В прийшов першим.
+uk	У 2 словах.	У двох словах.
+be	Клас 5 А прыйшоў першым.	Клас пяць А прыйшоў першым.
+bg	Дойдоха 3 с деца.	Дойдоха три с деца.
+bg	Клас 5 В е пръв.	Клас пет В е пръв.
+mk	Дојдоа 3 с деца.	Дојдоа три с деца.
+de	Seite 5 s. o. im Text.	Seite fünf siehe oben im Text.
+nl	Hij woont op 5 hoog.	Hij woont op vijf hoog.
+fr	Il a 3 h devant lui.	Il a trois heures devant lui.
+es	Tiene 3 y su hermano 5.	Tiene tres y su hermano cinco.
+es	En 2021 ha llovido mucho.	En dos mil veintiuno ha llovido mucho.
+es	El 5 ha llegado Ana.	El cinco ha llegado Ana.
+it	Ha 3 e lode.	Ha tre e lode.
+it	Nel 2021 ha vinto il premio.	Nel duemila ventuno ha vinto il premio.
+it	L'esempio numero 354618 ha creato molta confusione.	L'esempio numero trecentocinquantaquattromila seicentodiciotto ha creato molta confusione.
+pt	Ele tem 3 e ela 5.	Ele tem três e ela cinco.
+ro	În 2020 s-a născut.	În două mii douăzeci s-a născut.
+ro	Are 3 t. de grâu.	Are trei tone de grâu.
+en	Room 5 W is closed.	Room five W is closed.
+en	Plan 5 T is ready.	Plan five T is ready.
+sv	Han har 5 t kvar.	Han har fem ton kvar.
+ca	En té 3 i ella 5.	En té tres i ella cinc.
+ca	El 2021 ha plogut molt.	El dos mil vint-i-un ha plogut molt.
+nb	3000 kg mel	tre tusen kilogram mel
+nb	21 kg mel	tjueett kilogram mel
+hu	Csak 5 ha jól emlékszem.	Csak öt ha jól emlékszem.
+hu	5 ha föld	öt hektár föld
+sq	Në orën 12 ha drekë.	Në orën dymbëdhjetë ha drekë.
+# no-break spaces
+ru	Он родился в 2015 г. в Москве.	Он родился в две тысячи пятнадцатом году в Москве.
+ru	Он родился в 2015 г. в Москве.	Он родился в две тысячи пятнадцатом году в Москве.
+ru	6 февраля 1919 г. был принят закон.	шестого февраля тысяча девятьсот девятнадцатого года был принят закон.
+ru	6 февраля 1919 г. был принят закон.	шестого февраля тысяча девятьсот девятнадцатого года был принят закон.
+ru	Было 5 млн человек.	Было пять миллионов человек.
+ru	Было 5 млн человек.	Было пять миллионов человек.
+ru	В 5 ч утра.	В пять часов утра.
+ru	В 5 ч утра.	В пять часов утра.
+uk	У 2015 р. вона складала.	У дві тисячі п'ятнадцятому році вона складала.
+uk	У 2015 р. вона складала.	У дві тисячі п'ятнадцятому році вона складала.
+be	У 2015 г. яна жыла.	У дзве тысячы пятнаццатым годзе яна жыла.
+be	У 2015 г. яна жыла.	У дзве тысячы пятнаццатым годзе яна жыла.
+bg	През 2015 г. той живя.	През две хиляди и петнадесета година той живя.
+bg	През 2015 г. той живя.	През две хиляди и петнадесета година той живя.
+pl	W 2015 r. ona była.	W dwa tysiące piętnastym roku ona była.
+pl	W 2015 r. ona była.	W dwa tysiące piętnastym roku ona była.
+cs	V 5. století.	V pátém století.
+cs	V 5. století.	V pátém století.
+hu	A 5. fejezet.	A ötödik fejezet.
+hu	A 5. fejezet.	A ötödik fejezet.
+lt	2015 m. ji gyveno.	du tūkstančiai penkioliktaisiais metais ji gyveno.
+lt	2015 m. ji gyveno.	du tūkstančiai penkioliktaisiais metais ji gyveno.
+mk	Во 2015 г. таа.	Во две илјади и петнаесетта година таа.
+mk	Во 2015 г. таа.	Во две илјади и петнаесетта година таа.
+sr	У 5. веку.	У петом веку.
+sr	У 5. веку.	У петом веку.
+hr	U 5. stoljeću.	U petom stoljeću.
+hr	U 5. stoljeću.	U petom stoljeću.
+de	Am 5. Mai kam er.	Am fünften Mai kam er.
+de	Am 5. Mai kam er.	Am fünften Mai kam er.
+# dates, scores, verses, telephones and short days: with and without evidence
+de	Müllerstraße 15/3, 80469 München	Müllerstraße fünfzehn drei, acht null vier sechs neun München
+de	Wir treffen uns am 15/3.	Wir treffen uns am fünfzehnten März.
+de	Montag, 15/3	Montag, fünfzehnter März
+de	Vom 15/3 bis 20/3 geschlossen.	Vom fünfzehnten März bis zwanzigsten März geschlossen.
+de	15/3/2026	fünfzehnter März zweitausendsechsundzwanzig
+de	23/09	dreiundzwanzigster September
+de	01/07 bis 30/09	erster Juli bis dreißigsten September
+de	23.09.	dreiundzwanzigster September.
+de	Termin: 23.09.	Termin: dreiundzwanzigster September.
+de	Bayern gewinnt 3:1.	Bayern gewinnt drei zu eins.
+de	Er kam 14:30.	Er kam vierzehn Uhr dreißig.
+de	So 9:00	Sonntag neun Uhr
+de	So 9 Uhr	Sonntag neun Uhr
+de	Sa 9–18 Uhr	Samstag neun bis achtzehn Uhr
+de	Mo–Fr	Montag bis Freitag
+de	Sa, So und Feiertage	Sa, So und Feiertage
+de	Seiten 19-21	Seiten neunzehn bis einundzwanzig
+de	Kapitel 12-18 lesen	Kapitel zwölf bis achtzehn lesen
+de	Ankunft 16.05.	Ankunft sechzehn Komma null fünf.
+de	am 16.05.	am sechzehnten Mai.
+de	Der Kurs stieg auf 16.05.	Der Kurs stieg auf sechzehn Komma null fünf.
+de	Termine: 23.09., 30.09.	Termine: dreiundzwanzigster September, dreißigster September.
+de	Version 12.05.	Version zwölf Punkt null fünf.
+de	Seite 225–311, S. 225–311	Seite zweihundertfünfundzwanzig bis dreihundertelf, Seite zweihundertfünfundzwanzig bis dreihundertelf
+de	Die Boeing 737-800 landet.	Die Boeing siebenhundertsiebenunddreißig achthundert landet.
+de	Sie verloren den Satz 19-21.	Sie verloren den Satz neunzehn einundzwanzig.
+de	Baureihe 483–484	Baureihe vierhundertdreiundachtzig bis vierhundertvierundachtzig
+de	Preis: 3.5. Danach mehr.	Preis: drei Komma fünf. Danach mehr.
+de	Termin 3.5.	Termin drei Komma fünf.
+de	Lieferung am 3.5. um 9 Uhr	Lieferung am dritten Mai um neun Uhr
+fr	le 13/8	le treize août
+fr	Rendez-vous le 23/9 à Paris	Rendez-vous le vingt-trois septembre à Paris
+fr	Sam 9 h	Sam neuf heures
+fr	du 1/7 au 15/7	du premier juillet au quinze juillet
+fr	du 1/3 au 2/3	du un tiers au deux tiers
+es	El 15/3 es fiesta.	El quince de marzo es fiesta.
+es	del 1/7 al 15/7	del primero de julio al quince de julio
+es	1/2 taza	media taza
+es	Hace 38º C	Hace treinta y ocho grados Celsius
+es	45º N	cuarenta y cinco N
+es	5º C	quinto C
+es	La clase 3º C	La clase tercer C
+es	Mide 38º hoy	Mide treinta y ocho hoy
+es	Versión 3.10. Novedades	Versión tres punto diez. Novedades
+el	στις 15/3	στις δεκαπέντε Μαρτίου
+en	15/3 Main Street	fifteen three Main Street
+en	on 15/3	on the fifteenth of March
+en	See §§ 4-6 of the act.	See section four to six of the act.
+en	Flat 15/3, Park Road	Flat fifteen three, Park Road
+en-gb	on 15/3	on the fifteenth of March
+ru	дом 15/3	дом пятнадцать три
+ru	15.03.2026	пятнадцатого марта две тысячи двадцать шестого
+ru	встреча 09.10.	встреча девятого октября.
+it	arrivo 16.05.	arrivo sedici e cinque.
+it	Partenza 14.30	Partenza quattordici e trenta
+it	il 16.05.	il sedici maggio.
+it	Costa 16.05 euro	Costa sedici virgola zero cinque euro
+cs	Sraz 23.09.	Sraz dvacátého třetího září.
+cs	23.09.	dvacátého třetího září.
+cs	Sraz 23.09. v Praze	Sraz dvacátého třetího září v Praze
+cs	schůze 5.11.	schůze pátého listopadu.
+pl	Spotkanie 23.09.	Spotkanie dwudziestego trzeciego września.
+pl	do 23.09.	do dwudziestego trzeciego września.
+pl	Terminy: 23.09., 30.09. i 07.10.	Terminy: dwudziestego trzeciego września, trzydziestego września i siódmego października.
+hu	Érkezés 09.23.	Érkezés kilenc egész huszonhárom.
+ar	مزمور 23:4	مزمور ثَلَاثَة وَعِشْرُون أَرْبَعَة
+ar	فاز الفريق 3:1	فاز الفريق ثَلَاثَة مُقَابِل وَاحِد
+ar	الاجتماع 10:30	الاجتماع العَاشِرَة وَالنِّصْف
+ar	+966 50 123 4567	زَائِد تِسْعَة سِتَّة سِتَّة خَمْسَة صِفْر وَاحِد اِثْنَان ثَلَاثَة أَرْبَعَة خَمْسَة سِتَّة سَبْعَة
+ar	5 + 3 = 8	خَمْسَة زَائِد ثَلَاثَة يُسَاوِي ثَمَانِيَة
+sw	Zaburi 23:4	Zaburi ishirini na tatu nne
+sw	Timu ilishinda 3:1	Timu ilishinda tatu kwa moja
+sw	tarehe 5/3	tarehe tano Machi
+hr	Psalam 23:4	Psalam dvadeset tri četiri
+hr	Hajduk je pobijedio 3:1	Hajduk je pobijedio tri prema jedan
+bg	Псалм 23:4	Псалм двадесет и три четири
+bg	победиха с 3:1	победиха с три на едно
+sl	Psalm 23:4	Psalm triindvajset štiri
+sl	Zmagali so 3:1.	Zmagali so tri proti ena.
+sq	Psalmi 23:4	Psalmi njëzet e tre katër
+fa	مزمور 23:4	مزمور 23 4
+th	สดุดี 23:4	สดุดี ยี่สิบ สาม สี่
+th	ชนะ 3:1	ชนะ สาม ต่อ หนึ่ง
+vi	Cuộc họp 10:30	Cuộc họp mười giờ ba mươi
+vi	ngày 5/3	ngày năm tháng ba
+vi	mùng 5/3	mùng năm tháng ba
+ti	+251 91 123 4567	ፕላስ ክልተ ሓሙሽተ ሓደ ትሽዓተ ሓደ ሓደ ክልተ ሰለስተ ኣርባዕተ ሓሙሽተ ሽድሽተ ሸውዓተ
+ka	+995 32 123 45 67	პლუს ცხრაას ოთხმოცდათხუთმეტი ოცდათორმეტი ას ოცდასამი ორმოცდახუთი სამოცდაშვიდი
+id	Min 9:00	Minggu pukul sembilan
+id	Sen, Sel	Sen, Sel
+da	min. 5 personer	minimum fem personer
+da	5 min. 30 sek.	fem minutter. tredive sekunder.
+nb	min. 5 personer	minimum fem personer
+nb	5 min. 30 sek.	fem minutter. tretti sekunder.
+sv	min. 5 personer	minimum fem personer
+sv	5 min. 30 sek.	fem minuter. trettio sek.
+sv	kap. 3	kapitel tre
+sv	2 §	paragraf två
+sv	Enligt 3 kap. 2 § brottsbalken.	Enligt tre kapitel paragraf två brottsbalken.
+es-419	Cuesta 3.5	Cuesta tres punto cinco
+es-419	Cuesta 3,500	Cuesta tres mil quinientos
+pt	3º B	terceiro B
+# amounts and telephones, addresses after a number, slashes, units after a million, lengths of time
+sv	Telefon: 500 kr	Telefon: fem hundra kronor
+sv	Telefon: 112	Telefon: ett ett två
+sv	Mobil: 200 gram	Mobil: två hundra gram
+sv	Server 3 192.168.0.1	Server tre hundra nittiotvå punkt hundra sextioåtta punkt noll punkt ett
+sv	Telefon: 12 500 kr	Telefon: tolv tusen fem hundra kronor
+sv	Tel. 08-123 456	Tel. noll åtta ett två tre fyra fem sex
+sv	Ungefär 2/3 av eleverna, 24/7 och 50/50	Ungefär två tredjedelar av eleverna, tjugofyra sju och femtio femtio
+sv	Blodtryck 120/80, sida 7/12, 85/100 poäng	Blodtryck hundra tjugo åttio, sida sju tolv, åttiofem hundra poäng
+sv	5 miljoner km2	fem miljoner kvadratkilometer
+sv	5 milj. kr	fem miljoner kronor
+sv	1,2 milj. €	ett komma två miljoner euro
+sv	1 milj. kr	en miljon kronor
+es	Móvil: 250 dólares	Móvil: doscientos cincuenta dólares
+es	Teléfono: 911	Teléfono: nueve uno uno
+es	Móvil: 250 millones	Móvil: doscientos cincuenta millones
+es	Servidor 3 192.168.0.1	Servidor tres ciento noventa y dos punto ciento sesenta y ocho punto cero punto uno
+es	Tel. 912345678 ha cambiado	Tel. nueve uno dos tres cuatro cinco seis siete ocho ha cambiado
+es	Unos 2/3 de los alumnos, 24/7 y 50/50	Unos dos tercios de los alumnos, veinticuatro siete y cincuenta cincuenta
+es	5 millones de km2	cinco millones de kilómetros cuadrados
+es	Planta 3a	Planta tercera
+es	Vuelvo en 2/3 días	Vuelvo en dos tres días
+es	2 mil km2	dos mil kilómetros cuadrados
+es	La clase 3a de primaria	La clase tercera de primaria
+es	la 3a edición	la tercera edición
+es	5 mil m2	cinco mil metros cuadrados
+es	Vino 2/3 veces	Vino dos tres veces
+pl	Telefon: 1200 zł	Telefon: tysiąc dwieście złotych
+pl	Telefon: 12000 zł	Telefon: dwanaście tysięcy złotych
+pl	Infolinia 24/7	Infolinia dwadzieścia cztery siedem
+pl	Podział 50/50	Podział pięćdziesiąt pięćdziesiąt
+pl	Około 2/3 mieszkańców	Około dwie trzecie mieszkańców
+pl	Ciśnienie 120/80, strona 7/12, 85/100 punktów	Ciśnienie sto dwadzieścia osiemdziesiąt, strona siedem dwanaście, osiemdziesiąt pięć sto punktów
+pl	5 mln km2	pięć milionów kilometrów kwadratowych
+pl	3 tys. m2	trzy tysiące metrów kwadratowych
+pl	1,2 mln. €	jeden przecinek dwa miliona euro
+pl	za 2/3 dni	za dwa trzy dni
+pl	5 mln zł	pięć milionów złotych
+pl	5 mln t węgla	pięć milionów ton węgla
+pl	5 mln km²	pięć milionów kilometrów kwadratowych
+pl	3 tys. m²	trzy tysiące metrów kwadratowych
+pl	5 mln kg	pięć milionów kilogramów
+ru	Телефон: 5000 рублей	Телефон: пять тысяч рублей
+ru	тел. 12-34-56	телефон двенадцать тридцать четыре пятьдесят шесть
+ru	Сервер 3 192.168.0.1	Сервер три сто девяносто два точка сто шестьдесят восемь точка ноль точка один
+ru	Тел. 123456 г. Москва	телефон сто двадцать три четыреста пятьдесят шесть город Москва
+ru	Телефон: 12500 рублей	Телефон: двенадцать тысяч пятьсот рублей
+ru	Около 2/3 учеников, 24/7 и 50/50	Около две трети учеников, двадцать четыре семь и пятьдесят пятьдесят
+ru	13 тысяч км2	тринадцать тысяч квадратных километров
+ru	13 тыс. км²	тринадцать тысяч квадратных километров
+ru	5 млн км2	пять миллионов квадратных километров
+ru	5 млн. м3 газа	пять миллионов кубических метров газа
+ru	2 млрд м² жилья	два миллиарда квадратных метров жилья
+ru	5 млн руб.	пять миллионов рублей.
+ru	5 млн т нефти	пять миллионов тонн нефти
+ru	5 тыс. т	пять тысяч тонн
+ru	более 86 тысяч км путей	более восьмидесяти шести тысяч километров путей
+it	Telefono: 250 euro	Telefono: duecentocinquanta euro
+it	Telefono: 06 1234567	Telefono: zero sei uno due tre quattro cinque sei sette
+it	Circa 2/3 degli studenti	Circa due terzi degli studenti
+it	Assistenza 24/7, diviso 50/50	Assistenza ventiquattro sette, diviso cinquanta cinquanta
+it	5 mln di km2	cinque milioni di chilometri quadrati
+it	Classe 3a	Classe terza A
+it	Classe 3a B	Classe terza B
+it	la 3a edizione	la terza edizione
+it	via Roma 3a	via Roma tre A
+it	Torno in 2/3 giorni	Torno in due tre giorni
+it	3 mila km	tre mila chilometri
+it	Classe 3a elementare	Classe terza elementare
+it	3a edizione	terza edizione
+it	5 mln	cinque milioni
+it	5 mln persone	cinque milioni persone
+pt	Telefone: 250 reais	Telefone: duzentos e cinquenta reais
+pt	Cerca de 2/3 dos alunos	Cerca de dois terços dos alunos
+pt	Divisão 50/50	Divisão cinquenta cinquenta
+pt	Atendimento 24/7	Atendimento vinte e quatro sete
+pt	5 milhões de km2	cinco milhões de quilómetros quadrados
+pt	a 3a edição	a terceira edição
+tr	Telefon: 5000 lira	Telefon: beş bin lira
+tr	Yaklaşık 2/3 oranında, 24/7 ve 50/50	Yaklaşık üçte iki oranında, yirmi dört yedi ve elli elli
+tr	5 milyon km2	beş milyon kilometrekare
+tr	18.00'den önce	on sekizden önce
+tr	saat 18.00'de	saat on sekizde
+tr	08.30'da	sekiz otuzda
+tr	09.00-18.00'e kadar	saat dokuz ila saat on sekize kadar
+tr	18.00'de	on sekizde
+nl	Telefoon: 250 euro	Telefoon: tweehonderdvijftig euro
+nl	Ongeveer 2/3 van de leerlingen, 24/7 en 50/50	Ongeveer twee derde van de leerlingen, vierentwintig zeven en vijftig vijftig
+nl	5 mln km2	vijf miljoen vierkante kilometer
+nl	1,2 mln. €	één komma twee miljoen euro
+nl	5 mln mensen	vijf miljoen mensen
+nl	3 mld euro	drie miljard euro
+de	Telefon: 250 Euro	Telefon: zweihundertfünfzig Euro
+de	Telefon: 1200 €	Telefon: zwölfhundert Euro
+de	Telefon: 500	Telefon: fünfhundert
+de	Telefon: 112	Telefon: eins eins zwei
+de	Notruf: 110	Notruf: einhundertzehn
+de	Telefon: 1200 Stück	Telefon: zwölfhundert Stück
+de	Telefon: 3 Millionen	Telefon: drei Millionen
+de	Telefon: 12345	Telefon: eins zwei drei vier fünf
+de	Telefon: 030 123456	Telefon: null drei null eins zwei drei vier fünf sechs
+de	Server 3 192.168.0.1	Server drei, einhundertzweiundneunzig Punkt einhundertachtundsechzig Punkt null Punkt eins
+de	Version 1.2.3 192.168.0.1	Version eins Punkt zwei Punkt drei, einhundertzweiundneunzig Punkt einhundertachtundsechzig Punkt null Punkt eins
+de	Kapitel 3 100.5.2	Kapitel drei, einhundert Punkt fünf Punkt zwei
+de	Server 192.168.0.1	Server einhundertzweiundneunzig Punkt einhundertachtundsechzig Punkt null Punkt eins
+de	Preis 3 250 €	Preis dreitausendzweihundertfünfzig Euro
+de	Server 12 10.0.0.1	Server zwölf zehn Punkt null Punkt null Punkt eins
+de	Version 1.2.3 100.5.2 läuft	Version eins Punkt zwei Punkt drei, einhundert Punkt fünf Punkt zwei läuft
+de	Telefon: 12500 Euro	Telefon: zwölftausendfünfhundert Euro
+de	Telefon: 12.500 Euro	Telefon: zwölftausendfünfhundert Euro
+de	Tel. 123456 in Köln	Tel. eins zwei drei vier fünf sechs in Köln
+de	Telefon: 250000 km	Telefon: zweihundertfünfzigtausend Kilometer
+de	Telefon: 911 oder 112	Telefon: neun eins eins oder einhundertzwölf
+de	Kapitel 3 100.5.2 und 3 000 Euro	Kapitel drei, einhundert Punkt fünf Punkt zwei und dreitausend Euro
+de	Etwa 2/3 der Schüler, 24/7 und 50/50	Etwa zwei Drittel der Schüler, vierundzwanzig sieben und fünfzig fünfzig
+de	Hilfe rund um die Uhr, 24/7-Hotline, 50/50-Joker	Hilfe rund um die Uhr, vierundzwanzig sieben Hotline, fünfzig fünfzig Joker
+de	Blutdruck 120/80, Seite 7/12, 85/100 Punkte	Blutdruck einhundertzwanzig achtzig, Seite sieben zwölf, fünfundachtzig einhundert Punkte
+de	1,2 Mio. € Umsatz	eins Komma zwei Millionen Euro Umsatz
+de	5 Mio. km2 Fläche	fünf Millionen Quadratkilometer Fläche
+de	5 Mio. km² Fläche	fünf Millionen Quadratkilometer Fläche
+de	3 Mrd. $	drei Milliarden Dollar
+de	2 Tsd. m2	zwei Tausend Quadratmeter
+de	Vom 1.-5. Mai	Vom ersten bis fünften Mai
+de	Vom 1. bis 5. Mai	Vom ersten bis fünften Mai
+de	vom 1.–5. Mai 2024	vom ersten bis fünften Mai zweitausendvierundzwanzig
+de	Am 3.-4. Oktober	Am dritten bis vierten Oktober
+de	1.-5. Mai	erster bis fünfter Mai
+de	Der Film läuft 2:15 Stunden.	Der Film läuft zwei Stunden fünfzehn Minuten.
+de	Nach 2:15 Std. war Schluss	Nach zwei Stunden fünfzehn Minuten war Schluss
+de	in 9:58 Minuten	in neun Minuten achtundfünfzig Sekunden
+de	um 2:15 Uhr	um zwei Uhr fünfzehn
+de	Geboren 3.5. in Köln	Geboren dritter Mai in Köln
+de	Geboren am 3.5. in Köln	Geboren am dritten Mai in Köln
+de	Geboren: 3.5.1990	Geboren: dritter Mai neunzehnhundertneunzig
+de	in 2/3 Tagen	in zwei drei Tagen
+de	1 Mio. €	eine Million Euro
+de	1 Mrd. $	eine Milliarde Dollar
+de	Der 1.-5. Mai ist frei	Der erste bis fünfte Mai ist frei
+de	Nach 1:15 Stunden	Nach einer Stunde fünfzehn Minuten
+de	2:15 Std. später	zwei Stunden fünfzehn Minuten später
+de	Gestorben 3.5. in Köln	Gestorben dritter Mai in Köln
+de	1 Mio. Menschen	eine Million Menschen
+de	1 Mio Menschen	eine Million Menschen
+de	1. bis 5. Mai	erster bis fünfter Mai
+de	2/3 Mehrheit	zwei Drittel Mehrheit
+de	Bündnis 90/Die Grünen	Bündnis neunzig Die Grünen
+fr	Téléphone : 15	Téléphone : quinze
+fr	Téléphone : 250 euros	Téléphone : deux-cent-cinquante euros
+fr	Serveur 3 192.168.0.1	Serveur trois cent-quatre-vingt-douze point cent-soixante-huit point zéro point un
+fr	Environ 2/3 des élèves	Environ deux tiers des élèves
+fr	Service 24/7, partage 50/50	Service vingt-quatre sept, partage cinquante cinquante
+fr	5 millions de km2	cinq millions de kilomètres carrés
+fr	2/3 de tasse	deux tiers de tasse
+en	Phone: 500 dollars	Phone: five hundred dollars
+en	Phone: 911	Phone: nine one one
+en	Phone: 555 1234	Phone: five hundred fifty-five twelve thirty-four
+en	Server 3 192.168.0.1	Server three one nine two dot one six eight dot zero dot one
+en	Open 24/7, a 50/50 split, about 2/3 of them	Open twenty four seven, a fifty fifty split, about two thirds of them
+en	5 million km2	five million square kilometers
+en	Add 2/3 cup of milk	Add two thirds cup of milk
+cs	Telefon: 5000 Kč	Telefon: pět tisíc korun
+cs	Telefon: 5000 korun	Telefon: pět tisíc korun
+cs	Asi 2/3 žáků, 24/7 a 50/50	Asi dvě třetiny žáků, dvacet čtyři sedm a padesát padesát
+cs	5 mil. km2	pět milionů kilometrů čtverečních
+cs	1,2 mil. €	jedna celá dva milionu eur
+cs	5 mil. Kč	pět milionů korun
+hu	Telefon: 5000 forint	Telefon: ötezer forint
+hu	Körülbelül 2/3 rész, 24/7 és 50/50	Körülbelül kétharmad rész, huszonnégy hét és ötven ötven
+hu	5 millió km2	öt millió négyzetkilométer
+hu	5 millió Ft	öt millió forint
+uk	Телефон: 5000 гривень	Телефон: п'ять тисяч гривень
+uk	Близько 2/3 учнів, 24/7 і 50/50	Близько дві третини учнів, двадцять чотири сім і п'ятдесят п'ятдесят
+uk	5 млн км2	п'ять мільйонів квадратних кілометрів
+uk	5 млн грн	п'ять мільйонів гривень
+uk	3 тис. грн	три тисячі гривень
+ro	Telefon: 1200 lei	Telefon: o mie două sute lei
+ro	Circa 2/3 din elevi, 24/7 și 50/50	Circa două treimi din elevi, douăzeci și patru șapte și cincizeci cincizeci
+ro	5 mil. km2	cinci milioane de kilometri pătrați
+ro	3 mii km2	trei mii de kilometri pătrați
+da	Telefon: 500 kroner	Telefon: fem hundrede kroner
+da	Cirka 2/3 af eleverne, 24/7 og 50/50	Cirka to tredjedele af eleverne, fireogtyve syv og halvtreds halvtreds
+da	5 mio. km2	fem millioner kvadratkilometer
+da	5 mio. kr.	fem millioner kroner.
+da	1,2 mio. €	en komma to millioner euro
+nb	Telefon: 1200 USD	Telefon: tolv hundre USD
+nb	Omtrent 2/3 av elevene, 24/7 og 50/50	Omtrent to tredjedeler av elevene, tjuefire sju og femti femti
+nb	5 mill. km2	fem millioner kvadratkilometer
+nb	5 mill. kr	fem millioner kroner
+nb	1,2 mill. €	en komma to millioner euro
+fi	Puhelin: 250 euroa	Puhelin: kaksisataaviisikymmentä euroa
+fi	Noin 2/3 oppilaista, 24/7 ja 50/50	Noin kaksi kolmasosaa oppilaista, kaksikymmentäneljä seitsemän ja viisikymmentä viisikymmentä
+fi	5 milj. km2	viisi miljoonaa km kaksi
+fi	5 milj. €	viisi miljoonaa euroa
+ar	هاتف: 500 ريال	هاتف: خَمْسُمِئَةْ ريال
+ar	حوالي 2/3 الطلاب، 24/7 و 50/50	حوالي ثُلُثَيْن الطلاب، أَرْبَعَة وَعِشْرُون عَلَى سَبْعَة و خَمْسُون عَلَى خَمْسُون
+hi	फ़ोन: 5000 रुपये	फ़ोन: पाँच हज़ार रुपये
+hi	लगभग 2/3 छात्र, 24/7 और 50/50	लगभग दो तिहाई छात्र, चौबीस सात और पचास पचास
+el	Τηλέφωνο: 500 ευρώ	Τηλέφωνο: πεντακόσια ευρώ
+el	Περίπου 2/3 των μαθητών, 24/7 και 50/50	Περίπου δύο τρίτα των μαθητών, είκοσι τέσσερα επτά και πενήντα πενήντα
+el	5 εκατ. km2	πέντε εκατομμύρια τετραγωνικά χιλιόμετρα
+el	5 εκατ. €	πέντε εκατομμύρια ευρώ
+cy	Gweinydd 3 192.168.0.1	Gweinydd tri, cant naw deg dau pwynt cant chwe deg wyth pwynt dim pwynt un
+cy	Pennod 3 100.5.2	Pennod tri, cant pwynt pump pwynt dau
+ga	Freastalaí 3 192.168.0.1	Freastalaí a trí, céad nócha a dó pointe céad seasca a hocht pointe náid pointe a haon
+lb	Server 3 192.168.0.1	Server dräi honnert zweeannonzeg Punkt honnert aachtansechzeg Punkt null Punkt eent
+eu	Zerbitzaria 3 192.168.0.1	Zerbitzaria hiru, ehun eta laurogeita hamabi puntu ehun eta hirurogeita zortzi puntu zero puntu bat
+et	Umbes 2/3 õpilastest, 24/7 ja 50/50	Umbes kaks kolmandikku õpilastest, kakskümmend neli seitse ja viiskümmend viiskümmend
+et	5 mln km2	viis miljonit ruutkilomeetrit
+et	3 tuh. m2	kolm tuhat ruutmeetrit
+et	3 tuh. eurot	kolm tuhat eurot
+lt	Apie 2/3 mokinių, 24/7 ir 50/50	Apie du trečdaliai mokinių, dvidešimt keturi septyni ir penkiasdešimt penkiasdešimt
+lv	Apmēram 2/3 skolēnu, 24/7 un 50/50	Apmēram divas trešdaļas skolēnu, divdesmit četri septiņi un piecdesmit piecdesmit
+lv	5 milj. km2	pieci miljoni kvadrātkilometru
+sk	Asi 2/3 žiakov, 24/7 a 50/50	Asi dve tretiny žiakov, dvadsať štyri sedem a päťdesiat päťdesiat
+sk	5 mil. m2	päť miliónov metrov štvorcových
+sl	Približno 2/3 učencev, 24/7 in 50/50	Približno dve tretjini učencev, štiriindvajset sedem in petdeset petdeset
+sl	5 mio. km2	pet milijonov kvadratnih kilometrov
+sl	5 mio. €	pet milijonov evrov
+hr	Oko 2/3 učenika, 24/7 i 50/50	Oko dvije trećine učenika, dvadeset četiri sedam i pedeset pedeset
+hr	5 mil. km2	pet milijuna kvadratnih kilometara
+sr	Око 2/3 ученика, 24/7 и 50/50	Око две трећине ученика, двадесет четири седам и педесет педесет
+sr	5 mil. km2	pet miliona kvadratnih kilometara
+bg	Около 2/3 от учениците, 24/7 и 50/50	Около две трети от учениците, двадесет и четири седем и петдесет петдесет
+bg	5 млн. км2	пет милиона квадратни километра
+bg	5 млн. лв	пет милиона лева
+be	Каля 2/3 вучняў, 24/7 і 50/50	Каля дзве траціны вучняў, дваццаць чатыры сем і пяцьдзясят пяцьдзясят
+be	5 млн км2	пяць мільёнаў квадратных кіламетраў
+af	Ongeveer 2/3 van die leerlinge, 24/7 en 50/50	Ongeveer twee derdes van die leerlinge, vier-en-twintig sewe en vyftig vyftig
+ca	Uns 2/3 dels alumnes, 24/7 i 50/50	Uns dos terços dels alumnes, vint-i-quatre set i cinquanta cinquanta
+ca	5 milions de km2	cinc milions de quilòmetres quadrats
+id	Sekitar 2/3 siswa, 24/7 dan 50/50	Sekitar dua pertiga siswa, dua puluh empat tujuh dan lima puluh lima puluh
+id	5 juta km2	lima juta kilometer persegi
+ms	Kira-kira 2/3 pelajar, 24/7 dan 50/50	Kira-kira dua pertiga pelajar, dua puluh empat tujuh dan lima puluh lima puluh
+vi	Khoảng 2/3 học sinh, 24/7 và 50/50	Khoảng hai phần ba học sinh, hai mươi bốn bảy và năm mươi năm mươi
+vi	5 triệu km2	năm triệu ki-lô-mét vuông
+vi	Luật số 13/2023/QH15	Luật số mười ba hai nghìn không trăm hai mươi ba QH mười lăm
+ko	약 2/3, 24/7, 50/50	약 삼분의 이, 칠분의 이십사, 오십분의 오십
+sw	Karibu 2/3 ya wanafunzi, 24/7 na 50/50	Karibu theluthi mbili ya wanafunzi, ishirini na nne saba na hamsini hamsini
+tl	Mga 2/3 ng mag-aaral, 24/7 at 50/50	Mga dalawang katlo ng mag-aaral, dalawampu't apat pito at limampu limampu
+tl	bigat 2.5 kg	bigat dalawa punto limang kilo
+tl	haba 1.75 m	haba isa punto pito limang metro
+tl	2.5 milyon	dalawa punto lima milyon
+tl	timbang 2.75 kg at 3 kg	timbang dalawa punto pito limang kilo at tatlong kilo
+tl	2.5 kilo	dalawa punto lima kilo
+tl	5 g	limang gramo
+tl	2 l	dalawa l
+tl	0.5 L ng tubig	sero punto limang litro ng tubig
+sq	5 mln km2	pesë milionë kilometra katrorë
+# fractions before a bracket, a stop and after a street
+ru	Дробь равна 1/2 (то есть половине).	Дробь равна одна вторая (то есть половине).
+ru	Дробь равна 1/2.	Дробь равна одна вторая.
+ru	Дробь равна 1/2, а не 3/4.	Дробь равна одна вторая, а не три четвёртых.
+ru	Около 2/3 (то есть большинство)	Около две трети (то есть большинство)
+ru	Доля «1/2» и (3/4)	Доля «одна вторая» и (три четвёртых)
+ru	дом 2/3	дом два три
+ru	ул. Ленина, 2/3	улица Ленина, два три
+ru	Около 2/3.	Около две трети.
+ru	Звонить по тел. 5-12.	Звонить по телефону пять двенадцать.
+de	Der Anteil ist 1/2 (halb).	Der Anteil ist ein halb (halb).
+de	Der Anteil ist 1/2.	Der Anteil ist ein halb.
+de	Der Anteil ist 1/2, nicht 3/4.	Der Anteil ist ein halb, nicht drei Viertel.
+de	Der Anteil „1/3“ und (2/3)	Der Anteil „ein Drittel“ und (zwei Drittel)
+de	Hauptstraße 2/3	Hauptstraße zwei drei
+de	Müllerstr. 2/3	Müllerstraße zwei drei
+de	Anteil: 2/3	Anteil: zwei Drittel
+de	½ (halb), ¾.	ein halb (halb), drei Viertel.
+fr	les 2/3 des gens	les deux tiers des gens
+fr	Les 2/3 (soit la majorité) ont voté.	Les deux tiers (soit la majorité) ont voté.
+fr	Il en reste 1/4 (un quart).	Il en reste un quart (un quart).
+fr	12 rue de Rome 2/3	douze rue de Rome deux trois
+es	Quedan 2/3 (la mayoría).	Quedan dos tercios (la mayoría).
+es	Calle Mayor 2/3	Calle Mayor dos tres
+es	los 2/3 de la población	los dos tercios de la población
+it	i 2/3 del totale	i due terzi del totale
+it	Resta 1/3 (un terzo)	Resta un terzo (un terzo)
+it	Via Roma 2/3	Via Roma due tre
+pt	Resta 1/4 (um quarto).	Resta um quarto (um quarto).
+pt	os 2/3 da população	os dois terços da população
+pt	Rua Augusta 2/3	Rua Augusta dois três
+pt-pt	os 2/3 da população	os dois terços da população
+nl	Het is 3/4 (driekwart).	Het is driekwart (driekwart).
+nl	Het is 2/3.	Het is twee derde.
+pl	To 1/2 (połowa).	To jedna druga (połowa).
+pl	To 2/3.	To dwie trzecie.
+pl	ul. Długa 2/3	ulica Długa dwa trzy
+cs	Je to 3/4 (většina).	Je to tři čtvrtiny (většina).
+cs	Je to 2/3.	Je to dvě třetiny.
+cs	ulice Dlouhá 2/3	ulice Dlouhá dva tři
+uk	Частка 1/2 (половина).	Частка одна друга (половина).
+uk	Частка 2/3.	Частка дві третини.
+uk	вул. Довга, 2/3	вулиця Довга, два три
+sv	Det är 1/2 (hälften).	Det är en halv (hälften).
+sv	Det är 2/3.	Det är två tredjedelar.
+en	It is 1/2 (half).	It is one half (half).
+en	It is 2/3.	It is two thirds.
+sk	Je to 1/2 (polovica).	Je to pol (polovica).
+hr	To je 1/2 (polovica).	To je pola (polovica).
+ro	Este 1/2 (jumătate).	Este jumătate (jumătate).
+bg	Това е 1/2 (половина).	Това е половин (половина).
+hu	Ez 1/2 (fele).	Ez fél (fele).
+tr	Bu 1/2 (yarım).	Bu yarım (yarım).
+el	Είναι 1/2 (μισό).	Είναι ένα δεύτερο (μισό).
+da	Det er 1/2 (halvdelen).	Det er en halv (halvdelen).
+da	3,2 mia. kr. sidste år	tre komma to milliarder kroner sidste år
+fi	Se on 1/2 (puolet).	Se on puoli (puolet).
+be	Гэта 1/2 (палова).	Гэта палова (палова).
+# number signs, versions, long times, sizes, factors and codes
+af	10 x 15 cm	tien by vyftien sentimeter
+af	1:05:30	een uur, vyf minute dertig sekondes
+af	2x	twee keer
+af	9 h-17 h	nege uur tot sewentien uur
+af	PIN 4821	PIN vier agt twee een
+af	Python 3.9	Python drie punt nege
+be	10 x 15 cm	дзесяць на пятнаццаць сантыметраў
+be	1:05:30	адна гадзіна, пяць хвілін трыццаць секунд
+be	2x	два разы
+be	9 h-17 h	ад дзевяці гадзін да сямнаццаці гадзін
+be	PIN 4821	PIN чатыры восем два адзін
+be	Python 3.9	Python тры кропка дзевяць
+bg	10 x 15 cm	десет на петнадесет сантиметра
+bg	1:05:30	един час, пет минути тридесет секунди
+bg	2x	два пъти
+bg	3 × 4 = 12	три по четири равно дванадесет
+bg	9 h-17 h	от девет часа до седемнадесет часа
+bg	PIN 4821	PIN четири осем два един
+bg	Python 3.9	Python три точка девет
+ca	10 x 15 cm	deu per quinze centímetres
+ca	1:05:30	una hora, cinc minuts i trenta segons
+ca	2x	dues vegades
+ca	9 h-17 h	nou hores a disset hores
+ca	PIN 4821	PIN quatre vuit dos un
+ca	Python 3.9	Python tres punt nou
+ca	n° B12	número B dotze
+cs	10 x 15 cm	deset krát patnáct centimetrů
+cs	1:05:30	jedna hodina pět minut třicet sekund
+cs	2x	dva krát
+cs	9 h-17 h	devět hodin až sedmnáct hodin
+cs	Heslo zní 4821 a kód je 77361.	Heslo zní čtyři osm dva jedna a kód je sedm sedm tři šest jedna.
+cs	PIN 4821	PIN čtyři osm dva jedna
+cs	Python 3.9	Python tři tečka devět
+cs	Závod trval 1:12:45.	Závod trval jedna hodina dvanáct minut čtyřicet pět sekund.
+da	10 x 15 cm	ti gange femten centimeter
+da	1:05:30	en time, fem minutter tredive sekunder
+da	2x	to gange
+da	9 h-17 h	ni timer til sytten timer
+da	PIN 4821	PIN fire otte to en
+da	Python 3.9	Python tre punktum ni
+de	10 x 15 cm	zehn mal fünfzehn Zentimeter
+de	1:05:30	eine Stunde, fünf Minuten dreißig Sekunden
+de	1x täglich eine Tablette	ein Mal täglich eine Tablette
+de	2x	zwei Mal
+de	3x täglich	drei Mal täglich
+de	9 h-17 h	neun Stunden bis siebzehn Stunden
+de	Der Code 1234 ist zu einfach, sagte Herr Kern 3.	Der Code eins zwei drei vier ist zu einfach, sagte Herr Kern drei.
+de	Der Kurs läuft von 9 h bis 17 h, Raum B12.	Der Kurs läuft von neun Stunden bis siebzehn Stunden, Raum B zwölf.
+de	Er gewann 6:4, 7:5 und spielte 2:35:12 Stunden.	Er gewann sechs zu vier, sieben zu fünf und spielte zwei Stunden, fünfunddreißig Minuten zwölf Sekunden.
+de	IBAN DE89 3704 0044 0532 0130 00	IBAN DE acht neun, drei sieben null vier, null null vier vier, null fünf drei zwei, null eins drei null, null null
+de	Im BMW X3 sitzen 5 Personen.	Im BMW X drei sitzen fünf Personen.
+de	PIN 4821	PIN vier acht zwei eins
+de	Python 3.9	Python drei Punkt neun
+de	Umsatz: 4821 7736 1950 Euro	Umsatz: viertausendachthunderteinundzwanzig siebentausendsiebenhundertsechsunddreißig neunzehnhundertfünfzig Euro
+de	n° B12	Nummer B zwölf
+de	Das Passwort 2024 ist unsicher.	Das Passwort zwei null zwei vier ist unsicher.
+de	Tabelle 1 zeigt 2x2 Felder.	Tabelle eins zeigt zwei mal zwei Felder.
+de	Seite 9 m-12 m	Seite neun Meter bis zwölf Meter
+de	Um 9:15:20 Uhr begann es.	Um neun Uhr fünfzehn zwanzig Sekunden begann es.
+el	10 x 15 cm	δέκα επί δεκαπέντε εκατοστά
+el	1:05:30	μία ώρα, πέντε λεπτά τριάντα δευτερόλεπτα
+el	2x	δύο φορές
+el	9 h-17 h	εννέα ώρες έως δεκαεπτά ώρες
+el	PIN 4821	PIN τέσσερα οκτώ δύο ένα
+el	Python 3.9	Python τρία τελεία εννέα
+el	Ο αγώνας κράτησε 2:15:30.	Ο αγώνας κράτησε δύο ώρες, δεκαπέντε λεπτά τριάντα δευτερόλεπτα.
+el	Ο κωδικός 4821 δεν ισχύει.	Ο κωδικός τέσσερα οκτώ δύο ένα δεν ισχύει.
+en	BMW X5	BMW X five
+en	The marathon took 2:15:30 and the bib was 4821.	The marathon took two hours fifteen minutes and thirty seconds and the bib was four thousand eight hundred twenty-one.
+en	We sell 4x4 trucks and 2x4 boards in 3 sizes.	We sell four by four trucks and two by four boards in three sizes.
+en	Years 1998 1999 2000 were good.	Years nineteen ninety-eight nineteen ninety-nine two thousand were good.
+en	x86 and x64	x eighty-six and x sixty-four
+es	10 x 15 cm	diez por quince centímetros
+es	1:05:30	una hora, cinco minutos treinta segundos
+es	2x	dos veces
+es	9 h-17 h	nueve horas a diecisiete horas
+es	Años 1998 1999 2000 y 2001.	Años mil novecientos noventa y ocho mil novecientos noventa y nueve dos mil y dos mil uno.
+es	El Real Madrid ganó 3-1 y es 15x campeón.	El Real Madrid ganó tres a uno y es quince veces campeón.
+es	La película dura 1:45 y empieza a las 21:30.	La película dura uno y cuarenta y cinco y empieza a las veintiuno y treinta.
+es	PIN 4821	PIN cuatro ocho dos uno
+es	Python 3.9	Python tres punto nueve
+es	Vive en el n.º 12 de la calle Mayor, 3.º B.	Vive en el número doce de la calle Mayor, tercer B.
+es	el Fairphone 5.1 es nuevo	el Fairphone cinco punto uno es nuevo
+es	n° B12	número B doce
+es	El Peugeot 3.0 HDI	El Peugeot tres punto cero HDI
+es	Sevilla 3.5 millones	Sevilla tres coma cinco millones
+es	Llegó a las 9:15:20 h.	Llegó a las nueve y quince veinte segundos.
+es	Compra 2 kg-3 kg de pan	Compra dos kilogramos a tres kilogramos de pan
+et	10 x 15 cm	kümme korda viisteist sentimeetrit
+et	1:05:30	üks tund, viis minutit kolmkümmend sekundit
+et	2x	kaks korda
+et	9 h-17 h	üheksa tundi kuni seitseteist tundi
+et	PIN 4821	PIN neli kaheksa kaks üks
+et	Python 3.9	Python kolm punkt üheksa
+fi	10 x 15 cm	kymmenen kertaa viisitoista senttimetriä
+fi	1:05:30	yksi tunti viisi minuuttia kolmekymmentä sekuntia
+fi	2:15:30	kaksi tuntia viisitoista minuuttia kolmekymmentä sekuntia
+fi	2x	kaksi kertaa
+fi	4:35 min	neljä minuuttia kolmekymmentäviisi sekuntia
+fi	9 h-17 h	yhdeksän tuntia seitsemäntoista tuntia
+fi	Aika oli 2:15:30, mikä on uusi ennätys.	Aika oli kaksi tuntia viisitoista minuuttia kolmekymmentä sekuntia, mikä on uusi ennätys.
+fi	Avoinna 9-17, puh. 09 123 4567.	Avoinna yhdeksän seitsemäntoista, puhelin nolla yhdeksän yksi kaksi kolme neljä viisi kuusi seitsemän.
+fi	Helsinki 3.9.	Helsinki kolme pilkku yhdeksän.
+fi	PIN 4821	PIN neljä kahdeksan kaksi yksi
+fi	Python 3.9	Python kolme piste yhdeksän
+fr	10 x 15 cm	dix par quinze centimètres
+fr	1:05:30	une heure, cinq minutes trente secondes
+fr	1x par jour	une fois par jour
+fr	2x	deux fois
+fr	3 × 4 = 12	trois fois quatre égale douze
+fr	9 h-17 h	neuf heures à dix-sept heures
+fr	IBAN FR76 3000 6000 0112 3456 7890 189	IBAN FR sept six, trois zéro zéro zéro, six zéro zéro zéro, zéro un un deux, trois quatre cinq six, sept huit neuf zéro, un huit neuf
+fr	Il a couru le marathon en 2:45:10, soit deux fois mieux que l'an dernier.	Il a couru le marathon en deux heures, quarante-cinq minutes dix secondes, soit deux fois mieux que l'an dernier.
+fr	La BMW X5 est garée devant la maison.	La BMW X cinq est garée devant la maison.
+fr	Le 4x4 est en panne.	Le quatre fois quatre est en panne.
+fr	Le train n° 8542 part voie B à 14:30.	Le train numéro huit-mille-cinq-cent-quarante-deux part voie B à quatorze heures trente.
+fr	Les nos 12, 14 et 16 de la rue sont à vendre.	Les numéros douze, quatorze et seize de la rue sont à vendre.
+fr	Nos 5 enfants vivent à Lyon.	Nos cinq enfants vivent à Lyon.
+fr	PIN 4821	PIN quatre huit deux un
+fr	Psaume 8.3	Psaume huit virgule trois
+fr	Python 3.9	Python trois point neuf
+fr	Son code postal est 75011, son digicode 4582.	Son code postal est soixante-quinze-mille-onze, son digicode quatre cinq huit deux.
+fr	Un processeur x86 ou x64	Un processeur x quatre-vingt-six ou x soixante-quatre
+fr	Une grille 3 x 3 et un tableau de 60 x 80 cm.	Une grille trois fois trois et un tableau de soixante par quatre-vingts centimètres.
+fr	Ventes : 1200 1350 1480 unités.	Ventes : mille-deux-cents mille-trois-cent-cinquante mille-quatre-cent-quatre-vingts unités.
+fr	bâtiment n° A	bâtiment numéro A
+fr	la fonction f(2x) est paire	la fonction f(deux x) est paire
+fr	le n° B12	le numéro B douze
+fr	les variables x1 et x2	les variables x un et x deux
+fr	magnitude de Richter 6.3	magnitude de Richter six virgule trois
+fr	n° de client	numéro de client
+fr	Canon EOS 5x	Canon EOS cinq x
+fr	La Clio 1.5 consomme peu.	La Clio un point cinq consomme peu.
+fr	Zone Euro 3.5 % de croissance	Zone Euro trois virgule cinq pour cent de croissance
+gl	4:35 min	catro minutos e trinta e cinco segundos
+hr	10 x 15 cm	deset puta petnaest centimetara
+hr	1:05:30	jedan sat, pet minuta trideset sekundi
+hr	2x	dva puta
+hr	9 h-17 h	devet sati do sedamnaest sati
+hr	PIN 4821	PIN četiri osam dva jedan
+hr	Python 3.9	Python tri točka devet
+hu	10 x 15 cm	tízszer tizenöt centiméter
+hu	1:05:30	egy óra, öt perc harminc másodperc
+hu	2x	kétszer
+hu	9 h-17 h	kilenc óra tizenhét óra
+hu	A maraton ideje 2:15:30 volt, a kód 4821.	A maraton ideje két óra, tizenöt perc harminc másodperc volt, a kód négy nyolc kettő egy.
+hu	PIN 4821	PIN négy nyolc kettő egy
+hu	Python 3.9	Python három pont kilenc
+id	10 x 15 cm	sepuluh kali lima belas sentimeter
+id	1:05:30	satu jam, lima menit tiga puluh detik
+id	2x	dua kali
+id	9 h-17 h	sembilan jam sampai tujuh belas jam
+id	Harga naik 3x lipat sejak 2020.	Harga naik tiga kali lipat sejak dua ribu dua puluh.
+id	Lari maraton selesai dalam 2:15:30.	Lari maraton selesai dalam dua jam, lima belas menit tiga puluh detik.
+id	PIN 4821	PIN empat delapan dua satu
+id	Python 3.9	Python tiga titik sembilan
+it	10 x 15 cm	dieci per quindici centimetri
+it	1:05:30	un'ora, cinque minuti trenta secondi
+it	2x	due volte
+it	9 h-17 h	da nove ore a diciassette ore
+it	Apple Watch Serie 9 e iPhone 15 Pro.	Apple Watch Serie nove e iPhone quindici Pro.
+it	Il codice 2023 prevede nuove regole.	Il codice duemila ventitré prevede nuove regole.
+it	La stanza misura 4 x 5 m e costa 300 €.	La stanza misura quattro per cinque metri e costa trecento euro.
+it	PIN 4821	PIN quattro otto due uno
+it	Python 3.9	Python tre punto nove
+it	il n° di telefono	il numero di telefono
+it	n. B12	numero B dodici
+it	n° B12	numero B dodici
+it	Milano 3.5 milioni di abitanti	Milano tre virgola cinque milioni di abitanti
+mk	10 x 15 cm	десет на петнаесет сантиметри
+mk	1:05:30	еден час, пет минути триесет секунди
+mk	2x	два пати
+mk	3 × 4 = 12	три пати четири еднакво дванаесет
+mk	9 h-17 h	од девет часа до седумнаесет часа
+mk	PIN 4821	PIN четири осум два еден
+mk	Python 3.9	Python три точка девет
+ms	10 x 15 cm	sepuluh kali lima belas sentimeter
+ms	1:05:30	satu jam, lima minit tiga puluh saat
+ms	2x	dua kali
+ms	3 × 4 = 12	tiga darab empat sama dengan dua belas
+ms	9 h-17 h	sembilan jam hingga tujuh belas jam
+ms	PIN 4821	PIN empat lapan dua satu
+ms	Python 3.9	Python tiga titik sembilan
+nb	10 x 15 cm	ti ganger femten centimeter
+nb	1:05:30	en time, fem minutter tretti sekunder
+nb	2x	to ganger
+nb	9 h-17 h	ni timer til sytten timer
+nb	PIN 4821	PIN fire åtte to en
+nb	Python 3.9	Python tre punktum ni
+nl	10 x 15 cm	tien bij vijftien centimeter
+nl	1:05:30	één uur, vijf minuten en dertig seconden
+nl	2x	twee keer
+nl	3 × 4 = 12	drie keer vier is twaalf
+nl	9 h-17 h	negen uur tot zeventien uur
+nl	De 4x4 staat buiten.	De vier keer vier staat buiten.
+nl	De film duurt 2:05:00 en begint om 20.30 uur.	De film duurt twee uur vijf minuten en begint om twintig uur dertig.
+nl	Het terrein is 40 x 60 m groot.	Het terrein is veertig bij zestig meter groot.
+nl	Office 14.30 uur	Office veertien uur dertig
+nl	PIN 4821	PIN vier acht twee één
+nl	Python 3.9	Python drie punt negen
+nl	n° B12	nummer B twaalf
+nl	Rotterdam 3.5 km verderop	Rotterdam drie komma vijf kilometer verderop
+nl	om 9:15:20 uur	om negen vijftien twintig seconden
+pl	10 x 15 cm	dziesięć na piętnaście centymetrów
+pl	1:05:30	jedna godzina, pięć minut trzydzieści sekund
+pl	2:15:30	dwie godziny, piętnaście minut trzydzieści sekund
+pl	2x	dwa razy
+pl	9 h-17 h	od dziewięciu godzin do siedemnastu godzin
+pl	Bieg wygrał w czasie 2:05:11.	Bieg wygrał w czasie dwie godziny, pięć minut jedenaście sekund.
+pl	Obraz ma 50 x 70 cm.	Obraz ma pięćdziesiąt na siedemdziesiąt centymetrów.
+pl	PIN 4821	PIN cztery osiem dwa jeden
+pl	Python 3.9	Python trzy kropka dziewięć
+pl	Sala nr 12, tel. 22 555 12 34, kod 00-950.	Sala numer dwanaście, telefon dwadzieścia dwa pięćset pięćdziesiąt pięć dwanaście trzydzieści cztery, kod zero zero dziewięćset pięćdziesiąt.
+pl	nr B12	numer B dwanaście
+pl	n° B12	numer B dwanaście
+pl	trwało 4:35 min	trwało cztery minuty trzydzieści pięć sekund
+pl	Kod 100 zł na zakupy	Kod sto złotych na zakupy
+pt	10 x 15 cm	dez por quinze centímetros
+pt	1:05:30	uma hora, cinco minutos e trinta segundos
+pt	2x	duas vezes
+pt	9 h-17 h	nove horas a dezessete horas
+pt	A loja abre das 9 h às 18 h, de 2ª a 6ª.	A loja abre das nove horas às dezoito horas, de segunda a sexta.
+pt	Compre 2, leve 3: tudo em 10x sem juros.	Compre dois, leve três: tudo em dez vezes sem juros.
+pt	O código 190 é o telefone da polícia.	O código um nove zero é o telefone da polícia.
+pt	PIN 4821	PIN quatro oito dois um
+pt	Python 3.9	Python três ponto nove
+pt	às 9:15:20	às nove e quinze vinte segundos
+pt-pt	10 x 15 cm	dez por quinze centímetros
+pt-pt	1:05:30	uma hora, cinco minutos e trinta segundos
+pt-pt	2:15:30	duas horas, quinze minutos e trinta segundos
+pt-pt	2x	duas vezes
+pt-pt	4:35 min	quatro minutos e trinta e cinco segundos
+pt-pt	9 h-17 h	nove horas a dezassete horas
+pt-pt	PIN 4821	PIN quatro oito dois um
+pt-pt	Python 3.9	Python três ponto nove
+ro	10 x 15 cm	zece pe cincisprezece centimetri
+ro	1:05:30	o oră, cinci minute treizeci de secunde
+ro	2x	două ori
+ro	9 h-17 h	nouă ore până la șaptesprezece ore
+ro	PIN 4821	PIN patru opt doi unu
+ro	Python 3.9	Python trei punct nouă
+ro	nr. B12	numărul B doisprezece
+ro	n° B12	numărul B doisprezece
+ru	10 x 15 cm	десять на пятнадцать сантиметров
+ru	1:05:30	один час, пять минут тридцать секунд
+ru	2x	два раза
+ru	9 h-17 h	от девяти часов до семнадцати часов
+ru	PIN 4821	PIN четыре восемь два один
+ru	Python 3.9	Python три точка девять
+ru	Код города 495, код товара 48213.	Код города четыреста девяносто пять, код товара сорок восемь тысяч двести тринадцать.
+ru	Комната 3 x 4 м, цена выросла в 2,5 раза.	Комната три на четыре метра, цена выросла в две целых пять десятых раза.
+ru	Он пробежал марафон за 2:10:05.	Он пробежал марафон за два часа, десять минут пять секунд.
+sk	10 x 15 cm	desať krát pätnásť centimetrov
+sk	1:05:30	jedna hodina, päť minút tridsať sekúnd
+sk	2x	dva krát
+sk	9 h-17 h	deväť hodín až sedemnásť hodín
+sk	PIN 4821	PIN štyri osem dva jeden
+sk	Python 3.9	Python tri bodka deväť
+sl	10 x 15 cm	deset krat petnajst centimetrov
+sl	1:05:30	ena ura, pet minut trideset sekund
+sl	2x	dva krat
+sl	9 h-17 h	od devetih ur do sedemnajstih ur
+sl	PIN 4821	PIN štiri osem dva ena
+sl	Python 3.9	Python tri pika devet
+sq	10 x 15 cm	dhjetë herë pesëmbëdhjetë centimetra
+sq	1:05:30	një orë, pesë minuta tridhjetë sekonda
+sq	2x	dy herë
+sq	9 h-17 h	nëntë orë deri në shtatëmbëdhjetë orë
+sq	PIN 4821	PIN katër tetë dy një
+sq	Python 3.9	Python tre pikë nëntë
+sq	n° B12	numri B dymbëdhjetë
+sr	10 x 15 cm	deset puta petnaest centimetara
+sr	1:05:30	jedan sat, pet minuta trideset sekundi
+sr	2x	dva puta
+sr	9 h-17 h	od devet sati do sedamnaest sati
+sr	PIN 4821	PIN četiri osam dva jedan
+sr	Python 3.9	Python tri tačka devet
+sv	10 x 15 cm	tio gånger femton centimeter
+sv	1:05:30	en timme, fem minuter trettio sekunder
+sv	2x	två gånger
+sv	9 h-17 h	nio timmar till sjutton timmar
+sv	Loppet tog 3:15:20 och hon kom på plats 12.	Loppet tog tre timmar, femton minuter tjugo sekunder och hon kom på plats tolv.
+sv	PIN 4821	PIN fyra åtta två ett
+sv	Python 3.9	Python tre punkt nio
+sv	Rummet är 3 x 4 m.	Rummet är tre gånger fyra meter.
+sw	3 × 4 = 12	tatu mara nne sawa na kumi na mbili
+tr	10 x 15 cm	on çarpı on beş santimetre
+tr	1:05:30	bir saat, beş dakika otuz saniye
+tr	2x	iki kez
+tr	9 h-17 h	dokuz saat ila on yedi saat
+tr	Maraton 2:15:30 sürdü, şifre 4821.	Maraton iki saat, on beş dakika otuz saniye sürdü, şifre dört sekiz iki bir.
+tr	PIN 4821	PIN dört sekiz iki bir
+tr	Python 3.9	Python üç nokta dokuz
+tr	n° B12	numara B on iki
+uk	10 x 15 cm	десять на п'ятнадцять сантиметрів
+uk	1:05:30	одна година, п'ять хвилин тридцять секунд
+uk	2x	два рази
+uk	9 h-17 h	від дев'яти годин до сімнадцяти годин
+uk	PIN 4821	PIN чотири вісім два один
+uk	Python 3.9	Python три крапка дев'ять
+uk	Дім № 7, кв. 12, код 0423.	Дім номер сім, квартира дванадцять, код нуль чотири два три.
+vi	10 x 15 cm	mười nhân mười lăm xăng-ti-mét
+vi	1:05:30	một giờ, năm phút ba mươi giây
+vi	2x	hai lần
+vi	9 h-17 h	chín giờ đến mười bảy giờ
+vi	Giá tăng 3x so với năm 2020.	Giá tăng ba lần so với năm hai nghìn không trăm hai mươi.
+vi	PIN 4821	PIN bốn tám hai một
+vi	Python 3.9	Python ba chấm chín
+# units
+pl	1 km	jeden kilometr
+pl	1 m	jeden metr
+pl	1 l	jeden litr
+pl	1 kg	jeden kilogram
+pl	1 g	jeden gram
+pl	2 g	dwa gramy
+pl	1 t	jedna tona
+pl	2 t	dwie tony
+pl	1 ha	jeden hektar
+pl	1 min	jedna minuta
+pl	1 h	jedna godzina
+pl	2 h	dwie godziny
+pl	1 s	jedna sekunda
+pl	2 s	dwie sekundy
+pl	5 s	pięć sekund
+pl	1 kWh	jedna kilowatogodzina
+pl	5 kWh	pięć kilowatogodzin
+pl	5 W	pięć watów
+pl	5 V	pięć woltów
+pl	5 GB	pięć gigabajtów
+pl	5 Mbit	pięć megabitów
+uk	1 km	один кілометр
+uk	1 m	один метр
+uk	1 l	один літр
+uk	1 kg	один кілограм
+uk	1 g	один грам
+uk	2 g	два грами
+uk	1 t	одна тонна
+uk	2 t	дві тонни
+uk	1 ha	один гектар
+uk	1 min	одна хвилина
+uk	1 h	одна година
+uk	2 h	дві години
+uk	1 s	одна секунда
+uk	2 s	дві секунди
+uk	5 s	п'ять секунд
+uk	1 kWh	одна кіловат-година
+uk	5 kWh	п'ять кіловат-годин
+uk	5 W	п'ять ватів
+uk	5 V	п'ять вольтів
+uk	5 GB	п'ять гігабайтів
+uk	5 Mbit	п'ять мегабітів
+be	1 km	адзін кіламетр
+be	1 m	адзін метр
+be	1 l	адзін літр
+be	1 kg	адзін кілаграм
+be	1 g	адзін грам
+be	2 g	два грамы
+be	1 t	адна тона
+be	2 t	дзве тоны
+be	1 ha	адзін гектар
+be	1 min	адна хвіліна
+be	1 h	адна гадзіна
+be	2 h	дзве гадзіны
+be	1 s	адна секунда
+be	2 s	дзве секунды
+be	5 s	пяць секунд
+be	1 kWh	адна кілават-гадзіна
+be	5 kWh	пяць кілават-гадзін
+be	5 W	пяць ватаў
+be	5 V	пяць вольтаў
+be	5 GB	пяць гігабайтаў
+be	5 Mbit	пяць мегабіт
+ru	1 km	один километр
+ru	1 m	один метр
+ru	1 l	один литр
+ru	1 kg	один килограмм
+ru	1 g	один грамм
+ru	2 g	два грамма
+ru	1 t	одна тонна
+ru	2 t	две тонны
+ru	1 ha	один гектар
+ru	1 min	одна минута
+ru	1 h	один час
+ru	2 h	два часа
+ru	1 s	одна секунда
+ru	2 s	две секунды
+ru	5 s	пять секунд
+ru	1 kWh	один киловатт-час
+ru	5 kWh	пять киловатт-часов
+ru	5 W	пять ватт
+ru	5 V	пять вольт
+ru	5 GB	пять гигабайтов
+ru	5 Mbit	пять мегабит
+cs	1 km	jeden kilometr
+cs	1 m	jeden metr
+cs	1 l	jeden litr
+cs	1 kg	jeden kilogram
+cs	1 g	jeden gram
+cs	2 g	dva gramy
+cs	1 t	jedna tuna
+cs	2 t	dvě tuny
+cs	1 ha	jeden hektar
+cs	1 min	jedna minuta
+cs	1 h	jedna hodina
+cs	2 h	dvě hodiny
+cs	1 s	jedna sekunda
+cs	2 s	dvě sekundy
+cs	5 s	pět sekund
+cs	1 kWh	jedna kilowatthodina
+cs	5 kWh	pět kilowatthodin
+cs	5 W	pět wattů
+cs	5 V	pět voltů
+cs	5 GB	pět gigabajtů
+cs	5 Mbit	pět megabitů
+sk	1 km	jeden kilometer
+sk	1 m	jeden meter
+sk	1 l	jeden liter
+sk	1 kg	jeden kilogram
+sk	1 g	jeden gram
+sk	2 g	dva gramy
+sk	1 t	jedna tona
+sk	2 t	dve tony
+sk	1 ha	jeden hektár
+sk	1 min	jedna minúta
+sk	1 h	jedna hodina
+sk	2 h	dve hodiny
+sk	1 s	jedna sekunda
+sk	2 s	dve sekundy
+sk	5 s	päť sekúnd
+sk	1 kWh	jedna kilowatthodina
+sk	5 kWh	päť kilowatthodín
+sk	5 W	päť wattov
+sk	5 V	päť voltov
+sk	5 GB	päť gigabajtov
+sk	5 Mbit	päť megabitov
+sl	1 km	en kilometer
+sl	1 m	en meter
+sl	1 l	en liter
+sl	1 kg	en kilogram
+sl	1 g	en gram
+sl	2 g	dva grama
+sl	1 t	ena tona
+sl	2 t	dve toni
+sl	1 ha	en hektar
+sl	1 min	ena minuta
+sl	1 h	ena ura
+sl	2 h	dve uri
+sl	1 s	ena sekunda
+sl	2 s	dve sekundi
+sl	5 s	pet sekund
+sl	1 kWh	ena kilovatna ura
+sl	5 kWh	pet kilovatnih ur
+sl	5 W	pet vatov
+sl	5 V	pet voltov
+sl	5 GB	pet gigabajtov
+sl	5 Mbit	pet megabitov
+hr	1 km	jedan kilometar
+hr	1 m	jedan metar
+hr	1 l	jedan litar
+hr	1 kg	jedan kilogram
+hr	1 g	jedan gram
+hr	2 g	dva grama
+hr	1 t	jedna tona
+hr	2 t	dvije tone
+hr	1 ha	jedan hektar
+hr	1 min	jedna minuta
+hr	1 h	jedan sat
+hr	2 h	dva sata
+hr	1 s	jedna sekunda
+hr	2 s	dvije sekunde
+hr	5 s	pet sekundi
+hr	1 kWh	jedan kilovatsat
+hr	5 kWh	pet kilovatsati
+hr	5 W	pet vata
+hr	5 V	pet volta
+hr	5 GB	pet gigabajta
+hr	5 Mbit	pet megabita
+bg	1 km	един километър
+bg	1 m	един метър
+bg	1 l	един литър
+bg	1 kg	един килограм
+bg	1 g	един грам
+bg	2 g	два грама
+bg	1 t	един тон
+bg	2 t	два тона
+bg	1 ha	един хектар
+bg	1 min	една минута
+bg	1 h	един час
+bg	2 h	два часа
+bg	1 s	една секунда
+bg	2 s	две секунди
+bg	5 s	пет секунди
+bg	1 kWh	един киловатчас
+bg	5 kWh	пет киловатчаса
+bg	5 W	пет вата
+bg	5 V	пет волта
+bg	5 GB	пет гигабайта
+bg	5 Mbit	пет мегабита
+mk	1 km	еден километар
+mk	1 m	еден метар
+mk	1 l	еден литар
+mk	1 kg	еден килограм
+mk	1 g	еден грам
+mk	2 g	два грами
+mk	1 t	еден тон
+mk	2 t	два тона
+mk	1 ha	еден хектар
+mk	1 min	една минута
+mk	1 h	еден час
+mk	2 h	два часа
+mk	1 s	една секунда
+mk	2 s	две секунди
+mk	5 s	пет секунди
+mk	1 kWh	еден киловат-час
+mk	5 kWh	пет киловат-часа
+mk	5 W	пет вати
+mk	5 V	пет волти
+mk	5 GB	пет гигабајти
+mk	5 Mbit	пет мегабита
+ro	1 km	un kilometru
+ro	1 m	un metru
+ro	1 l	un litru
+ro	1 kg	un kilogram
+ro	1 g	un gram
+ro	2 g	două grame
+ro	1 t	o tonă
+ro	2 t	două tone
+ro	1 ha	un hectar
+ro	1 min	un minut
+ro	1 h	o oră
+ro	2 h	două ore
+ro	1 s	o secundă
+ro	2 s	două secunde
+ro	5 s	cinci secunde
+ro	1 kWh	un kilovat oră
+ro	5 kWh	cinci kilovați oră
+ro	5 W	cinci wați
+ro	5 V	cinci volți
+ro	5 GB	cinci gigabaiți
+ro	5 Mbit	cinci megabiți
+lt	1 km	vienas kilometras
+lt	1 m	vienas metras
+lt	1 l	vienas litras
+lt	1 kg	vienas kilogramas
+lt	1 g	vienas gramas
+lt	2 g	du gramai
+lt	1 t	viena tona
+lt	2 t	dvi tonos
+lt	1 ha	vienas hektaras
+lt	1 min	viena minutė
+lt	1 h	viena valanda
+lt	2 h	dvi valandos
+lt	1 s	viena sekundė
+lt	2 s	dvi sekundės
+lt	5 s	penkios sekundės
+lt	1 kWh	viena kilovatvalandė
+lt	5 kWh	penkios kilovatvalandės
+lt	5 W	penki vatai
+lt	5 V	penki voltai
+lt	5 GB	penki gigabaitai
+lt	5 Mbit	penki megabitai
+lv	1 km	viens kilometrs
+lv	1 m	viens metrs
+lv	1 l	viens litrs
+lv	1 kg	viens kilograms
+lv	1 g	viens grams
+lv	2 g	divi grami
+lv	1 t	viena tonna
+lv	2 t	divas tonnas
+lv	1 ha	viens hektārs
+lv	1 min	viena minūte
+lv	1 h	viena stunda
+lv	2 h	divas stundas
+lv	1 s	viena sekunde
+lv	2 s	divas sekundes
+lv	5 s	piecas sekundes
+lv	1 kWh	viena kilovatstunda
+lv	5 kWh	piecas kilovatstundas
+lv	5 W	pieci vati
+lv	5 V	pieci volti
+lv	5 GB	pieci gigabaiti
+lv	5 Mbit	pieci megabiti
+el	1 km	ένα χιλιόμετρο
+el	1 m	ένα μέτρο
+el	1 l	ένα λίτρο
+el	1 kg	ένα κιλό
+el	1 g	ένα γραμμάριο
+el	2 g	δύο γραμμάρια
+el	1 t	ένας τόνος
+el	2 t	δύο τόνοι
+el	1 ha	ένα εκτάριο
+el	1 min	ένα λεπτό
+el	1 h	μία ώρα
+el	2 h	δύο ώρες
+el	1 s	ένα δευτερόλεπτο
+el	2 s	δύο δευτερόλεπτα
+el	5 s	πέντε δευτερόλεπτα
+el	1 kWh	μία κιλοβατώρα
+el	5 kWh	πέντε κιλοβατώρες
+el	5 W	πέντε βατ
+el	5 V	πέντε βολτ
+el	5 GB	πέντε γιγαμπάιτ
+el	5 Mbit	πέντε megabit
+hu	1 km	egy kilométer
+hu	1 m	egy méter
+hu	1 l	egy liter
+hu	1 kg	egy kilogramm
+hu	1 g	egy gramm
+hu	2 g	két gramm
+hu	1 t	egy tonna
+hu	2 t	két tonna
+hu	1 ha	egy hektár
+hu	1 min	egy perc
+hu	1 h	egy óra
+hu	2 h	két óra
+hu	1 s	egy másodperc
+hu	2 s	két másodperc
+hu	5 s	öt másodperc
+hu	1 kWh	egy kilowattóra
+hu	5 kWh	öt kilowattóra
+hu	5 W	öt watt
+hu	5 V	öt volt
+hu	5 GB	öt gigabájt
+hu	5 Mbit	öt megabit
+fi	1 km	yksi kilometri
+fi	1 m	yksi metri
+fi	1 l	yksi litra
+fi	1 kg	yksi kilogramma
+fi	1 g	yksi gramma
+fi	2 g	kaksi grammaa
+fi	1 t	yksi tonni
+fi	2 t	kaksi tonnia
+fi	1 ha	yksi hehtaari
+fi	1 min	yksi minuutti
+fi	1 h	yksi tunti
+fi	2 h	kaksi tuntia
+fi	1 s	yksi sekunti
+fi	2 s	kaksi sekuntia
+fi	5 s	viisi sekuntia
+fi	1 kWh	yksi kilowattitunti
+fi	5 kWh	viisi kilowattituntia
+fi	5 W	viisi wattia
+fi	5 V	viisi volttia
+fi	5 GB	viisi gigatavua
+fi	5 Mbit	viisi megabittiä
+et	1 km	üks kilomeeter
+et	1 m	üks meeter
+et	1 l	üks liiter
+et	1 kg	üks kilogramm
+et	1 g	üks gramm
+et	2 g	kaks grammi
+et	1 t	üks tonn
+et	2 t	kaks tonni
+et	1 ha	üks hektar
+et	1 min	üks minut
+et	1 h	üks tund
+et	2 h	kaks tundi
+et	1 s	üks sekund
+et	2 s	kaks sekundit
+et	5 s	viis sekundit
+et	1 kWh	üks kilovatt-tund
+et	5 kWh	viis kilovatt-tundi
+et	5 W	viis vatti
+et	5 V	viis volti
+et	5 GB	viis gigabaiti
+et	5 Mbit	viis megabitti
+pt	1 km	um quilómetro
+pt	1 m	um metro
+pt	1 l	um litro
+pt	1 kg	um quilograma
+pt	1 g	um grama
+pt	2 g	dois gramas
+pt	1 t	uma tonelada
+pt	2 t	duas toneladas
+pt	1 ha	um hectare
+pt	1 min	um minuto
+pt	1 h	uma hora
+pt	2 h	duas horas
+pt	1 s	um segundo
+pt	2 s	dois segundos
+pt	5 s	cinco segundos
+pt	1 kWh	um quilowatt-hora
+pt	5 kWh	cinco quilowatts-hora
+pt	5 W	cinco watts
+pt	5 V	cinco volts
+pt	5 GB	cinco gigabytes
+pt	5 Mbit	cinco megabits
+it	1 km	un chilometro
+it	1 m	un metro
+it	1 l	un litro
+it	1 kg	un chilogrammo
+it	1 g	un grammo
+it	2 g	due grammi
+it	1 t	una tonnellata
+it	2 t	due tonnellate
+it	1 ha	un ettaro
+it	1 min	un minuto
+it	1 h	un'ora
+it	2 h	due ore
+it	1 s	un secondo
+it	2 s	due secondi
+it	5 s	cinque secondi
+it	1 kWh	un chilowattora
+it	5 kWh	cinque chilowattora
+it	5 W	cinque watt
+it	5 V	cinque volt
+it	5 GB	cinque gigabyte
+it	5 Mbit	cinque megabit
+es	1 km	un kilómetro
+es	1 m	un metro
+es	1 l	un litro
+es	1 kg	un kilogramo
+es	1 g	un gramo
+es	2 g	dos gramos
+es	1 t	una tonelada
+es	2 t	dos toneladas
+es	1 ha	una hectárea
+es	1 min	un minuto
+es	1 h	una hora
+es	2 h	dos horas
+es	1 s	un segundo
+es	2 s	dos segundos
+es	5 s	cinco segundos
+es	1 kWh	un kilovatio hora
+es	5 kWh	cinco kilovatios hora
+es	5 W	cinco vatios
+es	5 V	cinco voltios
+es	5 GB	cinco gigabytes
+es	5 Mbit	cinco megabits
+ca	1 km	un quilòmetre
+ca	1 m	un metre
+ca	1 l	un litre
+ca	1 kg	un quilogram
+ca	1 g	un gram
+ca	2 g	dos grams
+ca	1 t	una tona
+ca	2 t	dues tones
+ca	1 ha	una hectàrea
+ca	1 min	un minut
+ca	1 h	una hora
+ca	2 h	dues hores
+ca	1 s	un segon
+ca	2 s	dos segons
+ca	5 s	cinc segons
+ca	1 kWh	un quilowatt hora
+ca	5 kWh	cinc quilowatts hora
+ca	5 W	cinc watts
+ca	5 V	cinc volts
+ca	5 GB	cinc gigabytes
+ca	5 Mbit	cinc megabits
+nl	1 km	één kilometer
+nl	1 m	één meter
+nl	1 l	één liter
+nl	1 kg	één kilogram
+nl	1 g	één gram
+nl	2 g	twee gram
+nl	1 t	één ton
+nl	2 t	twee ton
+nl	1 ha	één hectare
+nl	1 min	één minuut
+nl	1 h	één uur
+nl	2 h	twee uur
+nl	1 s	één seconde
+nl	2 s	twee seconden
+nl	5 s	vijf seconden
+nl	1 kWh	één kilowattuur
+nl	5 kWh	vijf kilowattuur
+nl	5 W	vijf watt
+nl	5 V	vijf volt
+nl	5 GB	vijf gigabyte
+nl	5 Mbit	vijf megabits
+sv	1 km	en kilometer
+sv	1 m	en meter
+sv	1 l	en liter
+sv	1 kg	ett kilogram
+sv	1 g	ett gram
+sv	2 g	två gram
+sv	1 t	ett ton
+sv	2 t	två ton
+sv	1 ha	en hektar
+sv	1 min	en minut
+sv	1 h	en timme
+sv	2 h	två timmar
+sv	1 s	en sekund
+sv	2 s	två sekunder
+sv	5 s	fem sekunder
+sv	1 kWh	en kilowattimme
+sv	5 kWh	fem kilowattimmar
+sv	5 W	fem watt
+sv	5 V	fem volt
+sv	5 GB	fem gigabyte
+sv	5 Mbit	fem megabit
+da	1 km	en kilometer
+da	1 m	en meter
+da	1 l	en liter
+da	1 kg	et kilogram
+da	1 g	et gram
+da	2 g	to gram
+da	1 t	et ton
+da	2 t	to tons
+da	1 ha	en hektar
+da	1 min	et minut
+da	1 h	en time
+da	2 h	to timer
+da	1 s	et sekund
+da	2 s	to sekunder
+da	5 s	fem sekunder
+da	1 kWh	en kilowatttime
+da	5 kWh	fem kilowatttimer
+da	5 W	fem watt
+da	5 V	fem volt
+da	5 GB	fem gigabyte
+da	5 Mbit	fem megabit
+tr	1 km	bir kilometre
+tr	1 m	bir metre
+tr	1 l	bir litre
+tr	1 kg	bir kilogram
+tr	1 g	bir gram
+tr	2 g	iki gram
+tr	1 t	bir ton
+tr	2 t	iki ton
+tr	1 ha	bir hektar
+tr	1 min	bir dakika
+tr	1 h	bir saat
+tr	2 h	iki saat
+tr	1 s	bir saniye
+tr	2 s	iki saniye
+tr	5 s	beş saniye
+tr	1 kWh	bir kilovatsaat
+tr	5 kWh	beş kilovatsaat
+tr	5 W	beş vat
+tr	5 V	beş volt
+tr	5 GB	beş gigabayt
+tr	5 Mbit	beş megabit
+id	1 km	satu kilometer
+id	1 m	satu meter
+id	1 l	satu liter
+id	1 kg	satu kilogram
+id	1 g	satu gram
+id	2 g	dua gram
+id	1 t	satu ton
+id	2 t	dua ton
+id	1 ha	satu hektare
+id	1 min	satu menit
+id	1 h	satu jam
+id	2 h	dua jam
+id	1 s	satu detik
+id	2 s	dua detik
+id	5 s	lima detik
+id	1 kWh	satu kilowatt jam
+id	5 kWh	lima kilowatt jam
+id	5 W	lima watt
+id	5 V	lima volt
+id	5 GB	lima gigabait
+id	5 Mbit	lima megabit
+vi	1 km	một ki-lô-mét
+vi	1 m	một mét
+vi	1 l	một lít
+vi	1 kg	một ki-lô-gam
+vi	1 g	một gam
+vi	2 g	hai gam
+vi	1 t	một tấn
+vi	2 t	hai tấn
+vi	1 ha	một héc-ta
+vi	1 min	một phút
+vi	1 h	một giờ
+vi	2 h	hai giờ
+vi	1 s	một giây
+vi	2 s	hai giây
+vi	5 s	năm giây
+vi	1 kWh	một ki-lô-oát giờ
+vi	5 kWh	năm ki-lô-oát giờ
+vi	5 W	năm oát
+vi	5 V	năm vôn
+vi	5 GB	năm gi-ga-bai
+vi	5 Mbit	năm mê-ga-bít
+hi	1 km	एक किलोमीटर
+hi	1 m	एक मीटर
+hi	1 l	एक लीटर
+hi	1 kg	एक किलोग्राम
+hi	1 g	एक ग्राम
+hi	2 g	दो ग्राम
+hi	1 t	एक टन
+hi	2 t	दो टन
+hi	1 ha	एक हेक्टेयर
+hi	1 min	एक मिनट
+hi	1 h	एक घंटा
+hi	2 h	दो घंटे
+hi	1 s	एक सेकंड
+hi	2 s	दो सेकंड
+hi	5 s	पाँच सेकंड
+hi	1 kWh	एक किलोवाट घंटा
+hi	5 kWh	पाँच किलोवाट घंटे
+hi	5 W	पाँच वाट
+hi	5 V	पाँच वोल्ट
+hi	5 GB	पाँच गीगाबाइट
+hi	5 Mbit	पाँच मेगाबिट
+ar	1 km	كِيلُومِتْر وَاحِد
+ar	1 m	مِتْر وَاحِد
+ar	1 l	وَاحِد لتر
+ar	1 kg	كِيلُوغْرَام وَاحِد
+ar	1 g	غْرَام وَاحِد
+ar	2 g	غْرَامَان
+ar	1 t	طُنّ وَاحِد
+ar	2 t	طُنَّان
+ar	1 ha	هِكْتَار وَاحِد
+ar	1 min	دَقِيقَة وَاحِدَة
+ar	1 h	سَاعَة وَاحِدَة
+ar	2 h	سَاعَتَان
+ar	1 s	ثَانِيَة وَاحِدَة
+ar	2 s	ثَانِيَتَان
+ar	5 s	خَمْس ثَوَانٍ
+ar	1 kWh	كِيلُووَاط وَاحِد سَاعَة
+ar	5 kWh	خَمْسَةْ كِيلُووَاط سَاعَة
+ar	5 W	خَمْسَةْ وَاط
+ar	5 V	خَمْسَةْ فُولْت
+ar	5 GB	خَمْسَة غيغابايت
+ar	5 Mbit	خَمْسَةْ مِيغَابِت
+it	La parola 1000 si scrive mille.	La parola mille si scrive mille.
+fr	Le PIB de la France 2.5 fois plus	Le PIB de la France deux virgule cinq fois plus
+fr	n°	numéro
+ru	от 1:10:05	от один десять пять
+fr	la dérivée en x est 2x	la dérivée en x est deux x
+es	Martín 3.5, Pablo 2.5	Martín tres coma cinco, Pablo dos coma cinco

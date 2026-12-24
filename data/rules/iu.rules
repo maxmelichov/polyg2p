@@ -3,10 +3,12 @@
 // Doubled consonants are written twice. Primary stress is on the last syllable (Gordon 2002).
 // No [num]: the old count is by twenties and everyday counting above ten is in English (Dorais 2008, 2019, in Chan).
 // Sources: Wikipedia "Inuit phonology", "Inuktitut syllabics" (sound values), Unicode character names.
+// Digits are read in English; this is our choice, no source for the language says so.
 name = Inuktitut
 alias = ike iu-cans iu-latn
 script = Latn
 thousands = ,
+numbers = en-ca
 status = indicative
 gold = wikt_iu
 

@@ -1,0 +1,19 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	uguali a		data/rules/scn.rules
+plus	chiù		data/rules/scn.rules
+minus	menu		data/rules/scn.rules
+percent	pi centu		data/rules/scn.rules
+deg	gradi		data/rules/scn.rules
+at	chiòcciula		data/rules/scn.rules
+amp	e		CLDR 50 common/main/scn.xml; data/rules/scn.rules
+decimal	vìrgula		data/rules/scn.rules
+thousands	.		CLDR 50 common/main/scn.xml
+date_order	dmy		CLDR 50 common/main/scn.xml
+date_form	{d} di {month}[ {year}]		scn.wikipedia.org, the pages of the days
+months	jinnaru;frivaru;marzu;aprili;maju;giugnu;giugnettu;agustu;sittèmmiru;uttùviru;nuvèmmiru;dicèmmiru		CLDR 50 common/main/scn.xml
+weekdays	lun|lu=lunnidìa;mar|ma=martidìa;mer|me=mercuridìa;jov|jo=jovidìa;ven|ve=venniridìa;sab|sa=sàbbatu;dum|du=dumìnica		CLDR 50 common/main/scn.xml
+abbr	p.C.=prima di Cristu;d.C.=doppu di Cristu	eras	CLDR 50 common/main/scn.xml
+million_abbr	bn=miliardu|miliardi;M=miliuni|miliuna	forms: one|other	CLDR 50 common/main/scn.xml
+usd	dòllaru|dòllari	forms: one|other	corrected: word after a number; data/rules/scn.rules
+eur	euru		CLDR 50 common/main/scn.xml; data/rules/scn.rules
+gbp	lìbbri	CLDR: stirlina Britànnica|stirlini Britànnichi	data/rules/scn.rules

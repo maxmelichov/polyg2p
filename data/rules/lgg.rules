@@ -1,0 +1,129 @@
+// Lugbara (Lugbarati; West Nile in Uganda, north-eastern Congo), the simplified alphabet of 2000 and that of the Lugbarati Language Board.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Lugbara_language: the table of sounds, without letters, and ʼb ʼd ʼw ʼy, the glottalised consonants (ɓ ɗ ʔw ʔj), tr dr t and d with a trill; https://fr.wikipedia.org/wiki/Lugbara_(langue): the letters, a list without sounds, and the five tone marks. The pairing of the other letters with the sounds is ours; hw hʷ is a guess.
+// c j are t͡ʃ d͡ʒ (or t͡s d͡z), ny ɲ, mv nz mb nd ndr ng mgb with their nasal. e o are ɛ ɔ or e o by vowel harmony: read e o; i u are read i u also where the word has ɪ ʊ.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lugbara.htm (S. Casson), in IPA with tones there, taken without the tones: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with dri ni is our guess.
+// 0 toko and milioni are in the word list of the English page.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Lugbara
+alias = lugbarati logbara high-lugbara
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+ʼb > ɓ
+c > t͡ʃ
+d > d
+ʼd > ɗ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+hw > hʷ
+i > i
+ɨ > ɪ
+ɩ > ɪ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mgb > ŋɡ͡b
+n > n
+ng > ŋɡ
+ny > ɲ
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+tr > tr
+dr > dr
+u > u
+ʉ > ʊ
+ʊ > ʊ
+v > v
+w > w
+ʼw > ʔw
+y > j
+ʼy > ʔj
+z > z
+ʼ > ʔ
+ts > t͡s
+dz > d͡z
+á > a˥
+à > a˩
+â > a˥˩
+ǎ > a˩˥
+é > e˥
+è > e˩
+ê > e˥˩
+ě > e˩˥
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+ɛ̂ > ɛ˥˩
+ɛ̌ > ɛ˩˥
+í > i˥
+ì > i˩
+î > i˥˩
+ǐ > i˩˥
+ɨ́ > ɪ˥
+ɨ̀ > ɪ˩
+ɨ̂ > ɪ˥˩
+ɨ̌ > ɪ˩˥
+ó > o˥
+ò > o˩
+ô > o˥˩
+ǒ > o˩˥
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ̂ > ɔ˥˩
+ɔ̌ > ɔ˩˥
+ú > u˥
+ù > u˩
+û > u˥˩
+ǔ > u˩˥
+ʉ́ > ʊ˥
+ʉ̀ > ʊ˩
+ʉ̂ > ʊ˥˩
+ʉ̌ > ʊ˩˥
+
+[stress]
+none
+
+[num]
+0: toko
+1: alʉ
+2: ɨrɨ
+3: na
+4: su
+5: towɨ
+6: azɨa
+7: azɨrɨ
+8: aro
+9: oromɨ
+10: modrɨ[ drɨ nɨ >>]
+20: kalɨ<<[ drɨ nɨ >>]
+100: tʉrʉ alʉ[ drɨ nɨ >>]
+200: tʉrʉ <<[ drɨ nɨ >>]
+1000: elɨfu alʉ[ drɨ nɨ >>]
+2000: elɨfu <<[ drɨ nɨ >>]
+10001: =%none=
+11000/1000: elɨfu <<
+1000000: milioni <<[ drɨ nɨ >>]

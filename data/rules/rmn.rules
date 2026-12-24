@@ -1,0 +1,165 @@
+// Balkan Romani (Arli of Skopje and its relatives): the roman spelling of North Macedonia (č š ž dž, čh kh ph th), and texts in the standard of the
+// International Romani Union (ć ś ź ʒ, q θ ç).
+// Sources: en.wikipedia.org Balkan_Romani (orthography of the 1992 conference after V. Friedman, numbers 1 to 25), Romani_alphabets (letters of
+// Macedonia, IRU standard, table of sounds) and Romani_language (stress), read 2026-12-22; Y. Matras, "Romani" (Encyclopedia of Language and
+// Linguistics): sounds, last-syllable stress and the endings without stress; the Balkan Romani list in E. Chan, "Numeral Systems of the World's
+// Languages" (30 to 90, šel, hiljada).
+// From them: final b d g v z ž dž are voiceless though not written so (dad dat), the two r are one, x is x. ć is read t͡ʃ as in the IRU
+// standard; in the school spelling of Macedonia it is a palatal stop. Dialect palatalization (buti as buči) is not written and not read. Not marked: the
+// unstressed vocative and -as of the past, the stress of loans without an accent. The numbers after 30 join with te as 21 to 29 do; the Greek tens
+// have the Greek accent (saránda); that is not from a list.
+// 0 is read in Serbian; this is our choice, no source for the language says so.
+name = Balkan Romani
+alias = arli rom-mk
+script = Latn
+numbers = sr
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù j A E I O U Á É Í Ó Ú À È Ì Ò Ù J
+
+[text]
+// a preposition joined to the article (and-o, vaś-o, and-jekh): its last consonant begins the next syllable and stays voiced
+0 > ǀ / [bdgvzžźBDGVZŽŹ]_\-{V}
+
+[map]
+ǀ > X
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ə
+ë > ə
+ə > ə
+ï > ɨ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > ˈa
+è > ˈe
+ì > ˈi
+ò > ˈo
+ù > ˈu
+b > b
+d > d
+dz > d͡z
+f > f
+g > ɡ
+h > h
+j > j
+k > k
+kh > kʰ
+l > l
+lj > ʎ
+m > m
+n > n
+nj > ɲ
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+c > t͡s
+ts > t͡s
+č > t͡ʃ
+čh > t͡ʃʰ
+dž > d͡ʒ
+š > ʃ
+ž > ʒ
+v > v
+w > v
+x > x
+y > j
+z > z
+rr > r
+ř > r
+gj > ɟ
+ǵ > ɟ
+kj > c
+ḱ > c
+// đ as in Serbian: the local spellings follow the majority language (hr.wikipedia.org "Romski jezik")
+đ > d͡ʑ
+// the standard of the International Romani Union: q θ ç are k t s after a vowel and ɡ d t͡s after n; ʒ is d͡ʒ; the hook marks j
+ć > t͡ʃ
+ćh > t͡ʃʰ
+ś > ʃ
+ź > ʒ
+ʒ > d͡ʒ
+q > k
+q > ɡ / n_
+θ > t
+θ > d / n_
+ɵ > t
+ɵ > d / n_
+ç > s
+ç > t͡s / n_
+ǎ > j a
+// ǎ typed with the Romanian letter
+ă > j a
+ě > j e
+ǐ > j i
+ǒ > j o
+ǔ > j u
+
+[post]
+// voiceless at the end of the word
+b > p / _#
+d > t / _#
+ɡ > k / _#
+v > f / _#
+z > s / _#
+ʒ > ʃ / _#
+d͡ʒ > t͡ʃ / _#
+X > 0
+
+[stress]
+// the last syllable; the case endings that follow the oblique (manuš-és-ke, rom-én-dar, romnj-á-te) stay without stress. The oblique in -a is
+// known only after j: elsewhere taté "hot (plural)" would look the same
+mono = no
+last e / _s(k|t)(e|o|i|ar|oro|ere|iri|eri|oru)#
+last e / _(ŋ|n)(ɡ|d|k|d͡ʑ)(e|o|i|ar|oro|ere|iri|eri|oru)#
+last e / _s(a|ar)#
+last e / _n(t͡s|t͡ʃ)(a|ar)#
+last a / (j|ɲ|ʎ)_(k|t)(e|o|i|ar|oro|ere|iri|eri|oru)#
+last a / (j|ɲ|ʎ)_(s|t͡s|t͡ʃ)(a|ar)#
+final
+
+[num]
+1: jekh
+2: duj
+3: trin
+4: štar
+5: pandž
+6: šov
+7: eftá
+8: oxtó
+9: enjá
+10: deš
+11: dešujekh
+12: dešuduj
+13: dešutrin
+14: dešuštar
+15: dešupandž
+16: dešušov
+17: dešueftá
+18: dešuoxtó
+19: dešuenjá
+20: biš[ te >>]
+30: triánda[ te >>]
+40: saránda[ te >>]
+50: penínda[ te >>]
+60: šovardéš[ te >>]
+70: eftavardéš[ te >>]
+80: oxtovardéš[ te >>]
+90: enjavardéš[ te >>]
+100: šel[ >>]
+200: << šel[ >>]
+1000: hiljáda[ >>]
+2000: << hiljáde[ >>]
+
+[symbols]
+& = thaj

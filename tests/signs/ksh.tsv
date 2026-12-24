@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ksh.tsv; number words: data/rules/ksh.rules)
+1	3 & 5	drei un fünnəf	rows amp
+9	5M	fünnəf Milljuhne	rows million_abbr
+9	3bn	drei Milljarde	rows million_abbr
+9	5 €	fünnəf Euro	rows eur
+9	20 €	zwanzig Euro	rows eur
+10	50 v. Chr.	fuffzig vür Krestos	rows abbr
+10	100 n. Chr.	hundert noh Krestos	rows abbr

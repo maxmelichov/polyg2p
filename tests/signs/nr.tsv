@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nr.tsv; number words: data/rules/nr.rules)
+1	7 + 8 = 15	ikhomba hlanganisa ubunane kulingana itjhumi nahlanu	rows plus eq
+1	25%	amatjhumi amabili nahlanu amaphesende	rows percent
+1	50%	amatjhumi amahlanu amaphesende	rows percent
+1	3 & 5	kuthathu ne kuhlanu	rows amp
+4	3,5	kuthathu iphoyinti kuhlanu	rows decimal
+4	12,7	itjhumi nambili iphoyinti ikhomba	rows decimal
+5	12-18	itjhumi nambili ukuya ku itjhumi nobunane	rows range
+5	3-5	kuthathu ukuya ku kuhlanu	rows range
+9	5 €	kuhlanu ama-yuro	rows eur
+9	20 €	amatjhumi amabili ama-yuro	rows eur

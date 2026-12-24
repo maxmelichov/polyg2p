@@ -1,0 +1,138 @@
+// Dangaléat, Dangla (Guéra, Chad), eastern speech, in the alphabet of the language association.
+// Sources: French Wikipedia "Dangaléat" (the 28 letters, the consonants, the vowels, long vowels written double, the tones); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it).
+// c j ƴ are t͡ʃ d͡ʒ ʄ, the palatal row of the language (its consonant table has tʲ dʲ ɗʲ there); n̰ is ɲ. No letter for ɛ ɔ, which only the western speech has as vowels of their own.
+// The spelling hides tone (two levels in the west, three in the east). The enclitics after a hyphen are read on to the word. No source for the stress.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dangla", in the spelling of printed texts (seer, pooɗ, beeƴi, bijigiƴ, orok). Printed texts also have ten times
+// (orok subba 30). Above the list: the hundreds from 300 (miya subba) and the thousand, for which there is no word in it (orok miya "ten hundreds"), are put together. No word for 0.
+// 0 and the numbers above 10,000 are read in French; this is our choice, no source for the language says so.
+name = Dangaléat
+alias = dangla dangaleat daa-td
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`ʔꞌ'] > 0
+n̰ > ñ
+ṉ > ñ
+ñ̰ > ñ
+nñ > ññ
+r̰ > ř
+̍ > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+ɦ > ɦ
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+ng > ŋɡ
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+ř > ɽ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+ƴ > ʄ
+ƴƴ > ʄː
+z > z
+zz > zː
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: rakki
+2: seer
+3: subba
+4: pooɗ
+5: beeƴi
+6: bijigiƴ
+7: peesira
+8: poɗpoɗ
+9: parka
+10: orok
+11: orok iŋ >>
+20: isiriini[ iŋ >>]
+30: talaatiini[ iŋ >>]
+40: arbayiini[ iŋ >>]
+50: kamsiini[ iŋ >>]
+60: sittiini[ iŋ >>]
+70: saɓɓiini[ iŋ >>]
+80: tamayniini[ iŋ >>]
+90: tisiini[ iŋ >>]
+100: miya[ iŋ >>]
+200: miiteeni[ iŋ >>]
+300: miya <<[ iŋ >>]
+1000: orok miya[ iŋ >>]
+2000: orok miya <<[ iŋ >>]
+10001: ;

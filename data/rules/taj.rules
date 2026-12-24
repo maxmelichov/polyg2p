@@ -1,0 +1,101 @@
+// Eastern Tamang (Nepal, Sikkim), Devanagari as it is used in print. There is no fixed standard, and the four tones are not
+// written, so the output has none.
+// Sources: https://en.wikipedia.org/wiki/Tamang_language (sounds: a e i o u, ts tsʰ, ʈ, no ɲ, no voiced stops of their own);
+// A. & D. R. Regmi, "Proposing a functional orthography for Lhowa" (Nepalese Linguistics 2025: how Devanagari is used for the
+// languages of this group: च t͡s, ज d͡z, a consonant with ह is murmured); K. Chalise after A. Yonjan in Chan's "Numeral
+// Systems of the World's Languages" (Numeralbank copy), which writes ɡik 1, n̤i 2, du 6, bre 8.
+// Notation: ग द ब ज ड are ɡ d b d͡z ɖ as in that list: the sound goes with the low tones, and is voiced only in part of the words.
+// म्ह न्ह ङ्ह ल्ह र्ह are murmured mʱ nʱ ŋʱ lʱ rʱ. The page has length as a contrast, but texts write आ ई ऊ by the habit of Nepali: only
+// visarga is read as length. The inherent vowel is dropped at the end of a word and before a consonant with a vowel, as in Nepali.
+// Numbers: Chalise's list in Devanagari; 21 to 29 count by the score there (khal-gi-si-), the others by tens.
+name = Eastern Tamang
+alias = tamang
+script = Deva
+thousands = ,
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w s s s h ɖ ɖʱ
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़
+O = a i u e o
+N = ã ĩ ũ ẽ õ
+R = m n ŋ l r
+RH = mʱ nʱ ŋʱ lʱ rʱ
+K = p t k m n ŋ s l r j w h ʈ ɖ b d ɡ pʰ tʰ kʰ t͡s d͡z t͡sʰ ʈʰ bʱ dʱ ɡʱ mʱ nʱ ŋʱ lʱ rʱ
+
+[text]
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+{M}़ > ़{M}
+
+[map]
+अ > a
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ai
+ओ > o
+औ > au
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+े > e
+ै > ai
+ो > o
+ौ > au
+् > 0
+़ > 0
+ः > ː
+ऽ > 0
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+{R}h > {RH}
+{O}X > {N}
+X > 0
+// the inherent vowel: from the end of the word, not after a consonant group
+A > 0 / ({O}|{N}|ː|A){K}_#
+A << 0 / ({O}|{N}|ː|A){K}_{K}j?({O}|{N}|A)
+A > a
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Nepali word
+0: शून्य
+1: गिक
+2: न्ही
+3: सोम
+4: ब्ली
+5: ङा
+6: दू
+7: नीस
+8: ब्रे
+9: कू
+10: च्युई[ >>]
+20: न्ही च्युई
+21: खाल गी सी >>
+30: << च्युई[ >>]
+100: ग्यार्जा[ >>]
+200: << ग्यार्जा[ >>]
+1000: तोङ[ >>]
+2000: << तोङ[ >>]

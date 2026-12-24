@@ -1,0 +1,167 @@
+// Adangme (Dangme; Ghana), standard orthography; ng ngm typed for ŋ ŋm are read as those.
+// Sources: Wikipedia "Dangme language" (phonology after Kropp Dakubu 1987, letters and phonemes); French Wikipedia "Adangme (langue)" (alphabet).
+// Ordinary text has no tone marks; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed. Nasal vowels are written only with a tilde.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dangme", without the tones; kɛ "and".
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Adangme
+alias = dangme ada-gh
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ã > ã
+ɛ̃ > ɛ̃
+ĩ > ĩ
+ɔ̃ > ɔ̃
+ũ > ũ
+// doubled vowels are long
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng > ŋ
+ŋm > ŋ͡m
+ngm > ŋ͡m
+ny > ɲ
+m > m̩ / _{T}
+n > n̩ / _{T}
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡ʃ
+v > v
+w > w
+x > ks
+y > j
+y > i / {C}_#
+z > z
+
+[stress]
+none
+
+[num]
+1: kake
+2: enyɔ
+3: etɛ
+4: ewiɛ
+5: enuɔ
+6: ekpa
+7: kpaago
+8: kpaanyɔ
+9: nɛɛ
+10: nyɔŋma[ kɛ >>]
+20: nyiŋmi <<[ kɛ >>]
+100: lafa[ kɛ >>]
+200: lafa <<[ kɛ >>]
+1000: akpe[ kɛ >>]
+2000: akpe <<[ kɛ >>]
+
+[symbols]
+& = kɛ
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

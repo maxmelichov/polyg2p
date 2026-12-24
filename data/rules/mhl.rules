@@ -1,0 +1,110 @@
+// Mauwake (Madang Province, Papua New Guinea), the spelling of L. Berghäll and of the texts in the language.
+// Sources: L. Berghäll, "A grammar of Mauwake" (Language Science Press, 2015: 2.1.4 table of letters and sounds, 2.3.1 stress, 3.4.1 numerals); XPF Corpus, "Mauwake" (letters, after the same).
+// f is ɸ, y j, two like vowels a long one, ai ae ao au ui one syllable. i and u are ɪ ʊ after a first consonant and before a.
+// Stress: the syllable with the second vowel of the word, so the first syllable when it has a long vowel or a diphthong, else the second one.
+// Numbers up to ten (above that Tok Pisin is used, and digits are read one by one); the word for 0 is the Tok Pisin one.
+name = Mauwake
+alias = mauwake ulingan mawake
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+L = aː eː iː oː uː
+G = i̯ u̯ e̯ o̯
+
+[map]
+a > a
+aa > aː
+ae > ae̯
+ai > ai̯
+ao > ao̯
+au > au̯
+e > e
+ee > eː
+i > i
+i > ɪ / #{C}_a
+ii > iː
+o > o
+oo > oː
+u > u
+u > ʊ / #{C}_a
+ui > ui̯
+uu > uː
+b > b
+d > d
+f > ɸ
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+initial {L}
+initial / _{G}
+2
+initial
+
+[num]
+%card
+0: siro
+1: kuisow
+2: erup
+3: arow
+4: erepam
+5: ikur
+6: ikur okaiwipa kuisow
+7: ikur okaiwipa erup
+8: ikur okaiwipa arow
+9: ikur okaiwipa erepam
+10: iimeka kuisow
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

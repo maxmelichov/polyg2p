@@ -1,0 +1,124 @@
+// Kwamera (Nafe, south-east Tanna, Vanuatu). g is ŋ; kw pw mw fw are labialised; ɨ and ə are the central vowels.
+// Sources: L. Lindstrom, Kwamera dictionary (1986, Pacific Linguistics C-95), "Orthography", a guide to every letter; L. Lindstrom, "Kwamera", in: Comparative
+// Austronesian Dictionary (1995), archive.org/details/rosettaproject_tnk_phon-1; Wikipedia "Kwamera language".
+// g m mw n r v before h lose their voice (written with a ring) and h is not heard apart. p t k pw kw are voiced between vowels. v is a glide with spread lips (ɰ).
+// i and u next to a vowel are j and w; in closed syllables they are lax. a is rounded next to kw pw mw fw. e is ɛ; r is a tap, a trill at the end.
+// Stress on the last syllable but one, on the one before it when the word ends in h between two like vowels (nramaha nɾˈamaha);
+// the few irregular words are not marked in ordinary spelling.
+// The dictionary has one central vowel (ɨ, "e in father"); the Bible text writes ə and ɨ apart and is read as it stands.
+// j is in none of the sources: it is read like the j of Bislama.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kwamera": one to five; from six on people
+// use the Bislama words: they are read in Bislama. Zero is Bislama siro.
+name = Kwamera
+alias = southeast-tanna nafe nife
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ɛ i o u ɨ ə ɒ
+K = p t k pʷ kʷ b d ɡ bʷ ɡʷ f fʷ s h m mʷ n ŋ l r m̥ m̥ʷ n̥ ŋ̥ r̥ ɰ̥ ɰ ɾ j w
+
+[pre]
+ɡ > g
+ǝ > ə
+
+[map]
+a > ɒ / _(kw|pw|mw|fw) | (kw|pw|mw|fw|mwh)_
+a > a
+e > ɛ
+ə > ə
+i > i
+ɨ > ɨ
+o > o
+u > u
+f > f
+fw > fʷ
+g > ŋ
+gh > ŋ̥
+h > h
+k > k
+kw > kʷ
+m > m
+mh > m̥
+mw > mʷ
+mwh > m̥ʷ
+n > n
+nh > n̥
+p > p
+pw > pʷ
+r > r / _#
+r > ɾ
+rh > r̥
+s > s
+t > t
+v > ɰ
+vh > ɰ̥
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+j > t͡ʃ
+l > l
+q > k
+w > w
+x > k s
+y > j
+z > z
+
+[post]
+i > j / _{V} | [aɛəɨoɒ]_
+u > w / _{V} | [aɛəɨoɒ]_
+p > b / {V}_{V} | {V}_j | {V}_w
+t > d / {V}_{V} | {V}_j | {V}_w
+k > ɡ / {V}_{V} | {V}_j | {V}_w
+pʷ > bʷ / {V}_{V}
+kʷ > ɡʷ / {V}_{V}
+i > ɪ / {K}_{K}{K} | {K}_{K}#
+u > ʊ / {K}_{K}{K} | {K}_{K}#
+
+[stress]
+antepenult / _{K}*(aha|ɛhɛ|ihi|oho|uhu|ɨhɨ|əhə){K}*#
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: kwatia
+2: kɨru
+3: kahar
+4: kefa
+5: kɨrirum
+6: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

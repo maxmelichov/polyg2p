@@ -1,0 +1,31 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	nkabom tefirimu		CLDR 50 common/annotations/ak.xml
+ge	so sene anaa yɛ		CLDR 50 common/annotations/ak.xml
+le	sua sene anaa yɛ		CLDR 50 common/annotations/ak.xml
+gt	so sene		CLDR 50 common/annotations/ak.xml
+lt	sua sene		CLDR 50 common/annotations/ak.xml
+approx	unknown	name of the sign or unclear: aduru ara ne sa	CLDR 50 common/annotations/ak.xml
+times	mpɛn		CLDR 50 common/annotations/ak.xml
+div	kyɛ mu	name of the operation	CLDR 50 common/annotations/ak.xml
+eq	yɛ		CLDR 50 common/annotations/ak.xml; data/rules/ak.rules
+plus	ka ho	CLDR: ka bom	data/rules/ak.rules
+minus	kaw		data/rules/ak.rules
+hash	nɔma		CLDR 50 common/annotations/ak.xml
+percent	ɔha nkyɛmu {}	stands before the number	corrected: place of the number; CLDR 50 common/main/ak.xml
+permille	pɛɛmile {}		CLDR 50 common/main/ak.xml
+deg	digrii {}		CLDR 50 common/main/ak.xml; data/rules/ak.rules
+at	unknown	name of the sign or unclear: at-ahyɛnsodeɛ	CLDR 50 common/annotations/ak.xml
+amp	ne		CLDR 50 common/main/ak.xml; data/rules/ak.rules
+slash	selahye		CLDR 50 common/annotations/ak.xml
+underscore	unknown	name of the sign or unclear: fam sensaneɛ	CLDR 50 common/annotations/ak.xml
+dot	dɔɔto		CLDR 50 common/annotations/ak.xml
+range	kɔsi		data/rules/ak.rules
+decimal	pɔw		data/rules/ak.rules
+date_order	dmy		CLDR 50 common/main/ak.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Ɔpɛpɔn;Ɔgyefoɔ;Ɔbɛnem;Oforisuo;Kɔtɔnimma;Ayɛwohomumu;Kutawonsa;Ɔsanaa;Ɛbɔ;Ahinime;Obubuo;Ɔpɛnimma		CLDR 50 common/main/ak.xml
+duration_form	dɔnhwere {h} sima {m}		CLDR 50 common/main/ak.xml
+million_abbr	bn=ɔpepepem {};M=ɔpepem {}		CLDR 50 common/main/ak.xml
+usd	dɔla	CLDR: Amɛrika Dɔla	data/rules/ak.rules
+eur	yuro		corrected: word after a number; CLDR 50 common/main/ak.xml
+gbp	pɔn	CLDR: Breten Pɔn	data/rules/ak.rules

@@ -1,0 +1,91 @@
+// Na-kara (Maningrida, Northern Territory, Australia).
+// Sources: Batchelor Institute (CALL), "Maningrida languages: sounds, writing and spelling" (spelling charts); Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme);
+// Wikipedia "Nakkara language" (table of sounds, long stops inside a word).
+// k is /ɡ/ in the table of sounds. r is an approximant (table of the Centre). A hyphen after the prefixes of nouns and verbs is not a sound. Stops have voiced and
+// voiceless forms by their place in the word; no source says where, so the single ones are written voiced. No source for the stress.
+// Numbers are read in English (our choice, no source for the language says so): no source with number words was found.
+name = Na-kara
+alias = nakara nakkara
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bb > pː
+d > d
+dd > tː
+rd > ɖ
+rdd > ʈː
+dj > ɟ
+ddj > cː
+djdj > cː
+k > ɡ
+kk > kː
+m > m
+n > n
+rn > ɳ
+nj > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

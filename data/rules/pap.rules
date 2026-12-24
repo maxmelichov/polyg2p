@@ -1,12 +1,14 @@
 // Papiamento/Papiamentu: the phonemic spelling of Curaçao and Bonaire (1976); Aruban c, qu, cu are read as well.
-// Sources: Wikipedia "Papiamento orthography" and "Papiamento"; Omniglot (number words).
+// Sources: "Ortografia di Papiamentu" (FPI), the official spelling of Curaçao, annex of the Landsbesluit 2025 no. 196 (gobiernu.cw, in
+// Papiamentu): letters, diphthongs (ui is uy at the end, wi before a consonant; iu is iw at the end, else yu), g, the schwa and the accents;
+// Wikipedia "Papiamento orthography" and "Papiamento"; Wiktionary (number words), Papiamento Wikipedia (mil mion).
 // è ɛ, ò ɔ, ù ʏ, ü y; ch tʃ, dj dʒ, sh ʃ, zj ʒ; n is ŋ at the end. Stress: the penult of a word in a vowel, the last syllable of
 // a word in a consonant or diphthong, else the acute accent; unstressed -el -er are əl ər. The word tones are not written:
 // two-syllable verbs (kome) have two even beats and are given the penult.
-// No public pronunciations exist for this language: the file is unmeasured, only compared with espeak-ng.
+// i before the final a of a word without another vowel is the stressed vowel of a syllable of its own: dia, tia, pia, kria; famia is in [words].
 name = Papiamento
 alias = pap-cw pap-aw papiamentu
-status = unmeasured
+status = indicative
 script = Latn
 decimal = koma
 minus = ménos
@@ -34,12 +36,14 @@ ei > ɛj
 ey > ɛj / _#
 f > f
 g > ɡ
-g > x / _{F} | {V}_#
 g > ɡ / _e[lr]#
+g > x / _{F} | {V}_#
 gu > ɡ / _{F}
 gu > ɡw / _[aoáó]
 h > h
 i > i
+i > i / gu_ | _u# | u_{C}
+i > ˈi / #{C}+u?_a(#|nan#)
 i > j / _{V} | {V}_
 í > ˈi
 j > j
@@ -70,7 +74,7 @@ sion > ʃon / _#
 cion > ʃon / _#
 t > t
 u > u
-u > w / _{A} | [aeo]_
+u > w / _{A} | [aeo]_ | _i{C} | i_#
 ú > ˈu
 ù > ʏ
 ü > y
@@ -90,13 +94,13 @@ n > m / _[bp]
 [stress]
 penult / _[jw]?{K}+naŋ#                           // paisnan, regionnan
 antepenult / _{*}*[aeiou]naŋ#               // plural -nan leaves the stress of the noun: muchanan
-penult / _{*}*[bdtkf]e[lr]#
+penult / _{*}*[bdtkfɡ]e[lr]#
 -1 / _[jw]?{K}+#
 -1 / _[jw]#
 penult
 
 [final]
-%e > %ə / ˈ{*}{*}*[bdtkf]_[lr]#
+%e > %ə / ˈ{*}{*}*[bdtkfɡ]_[lr]#
 
 [words]
 mester mestˈer
@@ -105,9 +109,27 @@ unu ˈunu
 un un
 sinembargo sinembˈarɡo
 no nˈo
-kòrsou kˈɔrsɔw
+kòrsou kɔrsˈɔw
+// stress and schwa as the official text lists them (NOTA IV and V)
+angel ˈaŋɡəl
+mangel mˈaŋɡəl
+bugel bˈuɡəl
+sanger sˈaŋɡər
+binager binˈaɡər
+tiger tˈiɡər
+koper kˈopər
+apel ˈapəl
+deken dˈekən
+laken lˈakən
+tèntamen tˈɛntamən
+èksamen ˈɛksamən
+poder podˈer
+babel babˈel
+tabatin tˈabatiŋ
 number nˈʏmbər
 aruba arˈuba
+famia famˈia
+famianan famˈianaŋ
 
 [clitics]
 e un di na ku pa i a ta tabata lo mi bo su nos boso nan ora si o den for te
@@ -128,9 +150,9 @@ e un di na ku pa i a ta tabata lo mi bo su nos boso nan ora si o den for te
 12: diesdos
 13: diestres
 14: dieskuater
-15: diessinku
-16: diesseis
-17: diesshete
+15: diesinku
+16: dieseis
+17: dieshete
 18: diesocho
 19: diesnuebe
 20: binti
@@ -158,7 +180,9 @@ e un di na ku pa i a ta tabata lo mi bo su nos boso nan ora si o den for te
 91: nobentiun
 92: nobenti>>
 100: shen[ >>]
-200: << shen[ >>]
+200: doshen[ >>]
+300: treshen[ >>]
+400: << shen[ >>]
 1000: mil[ >>]
 2000: << mil[ >>]
 1000000: un mion[ >>]
@@ -182,3 +206,42 @@ sr = señor
 sra = señora
 dr = dòkter
 tel = telefòn
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilo
+g = gram
+l = liter
+
+[letters]
+// the names in the official text: a be se de e èf ge ha i ye ka èl èm èn o pe kü èr ès te u ve w eks igrèk zèt
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ɛf
+g = xe
+h = ha
+i = i
+j = je
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = u
+v = ve
+w = we
+x = ɛks
+y = iɡrˈɛk
+z = zɛt

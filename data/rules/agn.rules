@@ -1,0 +1,151 @@
+// Agutaynen (Agutaya and Palawan, Philippines), Latin spelling.
+// Sources: J. S. Quakenbush, G. Hendrickson and D. Edep, A Brief Overview of Agutaynen Grammar (2010, https://www.locjkt.or.id/application/docliblcjkt/upload/agn_A_Brief_Overview_of_Agutaynen_Grammar_2010.pdf; letters and sounds, stress);
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Agutaynon".
+// e is ɨ, o a vowel between u and o. The hyphen is the glottal stop, which stands only inside a word before a consonant (ma-kal); none is added. A macron is two equal vowels in a row.
+// Stress is on the syllable before the last.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Agutaynen
+alias = agutaynon agn-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ɨ i o u aː ɨː iː oː uː
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ɨ
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈɨ
+è > ɨ ʔ
+ê > ˈɨ ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+ā > aː
+ē > ɨː
+ī > iː
+ō > oː
+ū > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {V}_{C}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[words]
+mga maŋa
+
+[stress]
+mono = no
+penult
+final
+
+[num]
+1: tata
+2: doroa
+3: tolo
+4: epat
+5: lima
+6: enem
+7: pito
+8: walo
+9: siam
+10: tampolok[ may >>]
+20: doroampolok[ may >>]
+30: tolompolok[ may >>]
+40: epatampolok[ may >>]
+50: limampolok[ may >>]
+60: enempolok[ may >>]
+70: pitompolok[ may >>]
+80: walompolok[ may >>]
+90: siamampolok[ may >>]
+100: tanggatos[ may >>]
+200: <%l< gatos[ may >>]
+1000: tangribo[ may >>]
+2000: <%l< ribo[ may >>]
+%l
+2: doroang
+3: tolong
+4: epat ang
+5: limang
+6: enem ang
+7: pitong
+8: walong
+9: siam ang
+10: =%main= ang
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

@@ -1,0 +1,67 @@
+// Fordata, Tanimbar islands, Indonesia.
+// Sources: C. Marshall, "A phonological description of Fordata", in "Spices from the East" (Pacific Linguistics 503, 2000): b d t k ʔ f v s h m n ŋ l r w y, five vowels, doubled vowels are long,
+// stress on the last vowel but one of the root; ɪ before r l, ɛ before r, ə for a in weak last syllables. Wikipedia "Fordata language": the letters ng, ʼ and y for ŋ, ʔ, j.
+// The spelling hides the stressed root of a word with suffixes, and the glottal stop spoken before a vowel at the beginning of a word.
+// Digits are read in Indonesian; this is our choice, no source for the language says so.
+name = Fordata
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɛ ɔ ə ɪ
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+d > d
+f > f
+h > h
+k > k
+kh > k
+l > l
+m > m
+n > n
+ng > ŋ
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+g > ɡ
+j > d͡ʒ
+ny > ɲ
+p > p
+q > k
+z > s
+x > k s
+
+[post]
+i > ɪ / _[rl]
+e > ɛ / _r
+// a is weak at the end of a word, and before a last n or k, when the vowel before it is not a
+a > ə / [eiouɛɪ]{C}*_[nk]?#
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult

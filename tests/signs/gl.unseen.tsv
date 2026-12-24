@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/gl.tsv)
+1	Peso ≤ 40 kg	Peso menor ou igual a corenta quilogramos	rows le
+2	Aberto 02/07-30/09	Aberto do dous de xullo ao trinta de setembro	rows range_date months
+3	Chegou ás 22:10.	Chegou ás vinte e dúas e dez.	rows time_form
+4	Viñeron 25.000 persoas.	Viñeron vinte e cinco mil persoas.	rows thousands
+5	A placa mide 2 m × 3 m.	A placa mide dous metros por tres metros.	rows times_dim
+6	Asento 14C	Asento catorce C	rows dash
+7	Chama ao 020 7946 0018.	Chama ao cero dous cero sete nove catro seis cero cero un oito.	digits one by one
+8	Mira plan_novo.pdf hoxe.	Mira plan guión baixo novo punto P D F hoxe.	rows underscore dot
+9	Custou 2 M€ en total.	Custou dous millóns de euros en total.	rows million_abbr
+10	Aberto luns-ven.	Aberto luns a venres	rows weekdays range
+11	Hai 1 °C fóra.	Hai un grao Celsius fóra.	rows degc

@@ -1,10 +1,12 @@
 // Ossetian, Iron (literary standard as spoken in North Ossetia), Cyrillic orthography.
-// Sources: Wikipedia "Ossetian language" (after Abaev, Akhvlediani); numbers: Omniglot and E. Chan, Numeral systems of the world.
+// Sources: Wikipedia "Ossetian language" (after Abaev, Akhvlediani); numbers: the decimal set of the table in Wikipedia "Ossetian language" and Russian Wikipedia
+// "Осетинский язык"; zero: Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 // с з are the postalveolar ʃ ʒ of the north (s z in the south), ц дз the affricates of the norm (often s z in the north).
 // ъ marks the ejectives (къ kʼ), but хъ гъ are q ʁ; у is w next to a vowel and the labialisation after a back consonant.
 // ӕ is accepted as the Cyrillic (U+04D5) and the Latin letter (U+00E6).
 // Not shown by the spelling: stress. By rule it falls on the first syllable with a strong vowel (а е и о у) among the first two,
-// else on the second; loans and names (stressed on the second syllable) are not recognised.
+// else on the second. A proper name has it on the second syllable whatever the vowels (Таказов 2012, in ru.wikipedia.org "Осетинский язык"): a word
+// with a capital inside the sentence is taken as one; at the start of a sentence, and for loans, the rule for other words holds.
 name = Ossetian
 alias = oss os-ru ossetic iron
 script = Cyrl
@@ -16,15 +18,25 @@ minus = минус
 [classes]
 VL = а ӕ е ё и о у ы э ю я
 VO = а ӕ е и о ы э я
-// Latin lookalikes met inside Cyrillic words
-HL = æ a e o p c x y k m t h á é ó ý
-HC = ӕ а е о р с х у к м т н а е о у
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t h á é ó ý A E O P C X Y K M T H B
+HC = а е о р с х у к м т н а е о у А Е О Р С Х У К М Т Н В
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
+
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+// the Latin letter, before the clitics are looked up
+æ > ӕ
+Æ > Ӕ
+// ѳ marks a proper name
+0 > ѳ / {letter},?{space}_[АӔБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЫЭЮЯÆ][аӕбвгдежзийклмнопрстуфхцчшъыэюяæ]
 
 [pre]
-{HL} > {HC}
 ́ > 0
 
 [map]
+ѳ > ʡ
 а > a
 ӕ > ɐ
 б > b
@@ -104,9 +116,13 @@ HC = ӕ а е о р с х у к м т н а е о у
 чч > t͡ʃː
 
 [stress]
+2 / #ʡ{*}*_
 // a syllable with ӕ or ы passes the stress on to the second one (судзаг ʃˈudzaɡ, сӕнӕфсир ʃɐnˈɐfʃir)
 1 [aeiou]
 2
+
+[final]
+ʡ > 0
 
 [clitics]
 ӕмӕ мӕ дӕ йӕ нӕ уӕ сӕ
@@ -154,3 +170,20 @@ HC = ӕ а е о р с х у к м т н а е о у
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

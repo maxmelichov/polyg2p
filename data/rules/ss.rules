@@ -8,6 +8,7 @@ name = Swati
 alias = ssw ss-za ss-sz swazi
 script = Latn
 decimal = liphuzu
+numbers = en-gb
 minus = susa
 range = kuya ku
 unit_first = yes

@@ -1,6 +1,6 @@
 // Aragonese, general (central) pronunciation; reads the spellings of 1987 (Uesca), 2010 (Academia) and 2023.
-// Sources: Wikipedia "Aragonese language" (orthography table), Omniglot (number words; forms vary by valley, quatre,
-// dotze, ueitanta are used here).
+// Sources: Wikipedia "Aragonese language" (orthography table), Wiktionary, number list for Aragonese, and Aragonese Wikipedia (number
+// words; forms vary by valley, quatre, dotze, decisiete, ueitanta are used here).
 // The written accents follow the Spanish rules, except that learned words are paroxytone and carry none (pachina, musica).
 // ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most
 // valleys drop it before a pause. Written as phonemes: b d ɡ also where they are spirants.
@@ -48,7 +48,6 @@ g > ɡ
 g > t͡ʃ / _[eiéí]
 gu > ɡw / _[aoáó]
 gü > ɡw / _{V}
-gü > w / #_{V}
 h > 0
 i > i
 i > j / _{A} | _ú | [aeoáéóú]_
@@ -185,14 +184,14 @@ tel = telefono
 90: novanta[ y >>]
 100: cient
 101: ciento >>
-200: << cientos[ >>]
-300: << cientos[ >>]
-400: << cientos[ >>]
-500: << cientos[ >>]
-600: << cientos[ >>]
-700: << cientos[ >>]
-800: << cientos[ >>]
-900: << cientos[ >>]
+200: docientos[ >>]
+300: trecientos[ >>]
+400: <<cientos[ >>]
+500: <<cientos[ >>]
+600: seicientos[ >>]
+700: <<cientos[ >>]
+800: <<cientos[ >>]
+900: <<cientos[ >>]
 1000: mil[ >>]
 2000: << mil[ >>]
 1000000: un millón[ >>]
@@ -210,3 +209,13 @@ $ = dolars
 @ = arroba
 ° = graus
 = = igual a
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = kilometro, kilometros
+m = metro, metros
+cm = centimetro, centimetros
+mm = milimetro, milimetros
+kg = kilogramo, kilogramos
+g = gramo, gramos
+l = litro, litros

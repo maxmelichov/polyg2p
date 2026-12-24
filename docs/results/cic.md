@@ -4,10 +4,11 @@ Munro & Willmond's spelling: doubled vowels long, underlined vowels nasal and lo
 
 Notation (`tools/collapse_cic.py`): pitch accents of the gold that the headword does not have, ŋ before k.
 
-Numbers: Munro & Willmond (pokkó'li toklo awa chaffa).
+Numbers: P. Munro in "Numeral Systems of the World's Languages" (Chan, Numeralbank copy) (pokkó'li toklo awa chaffa 21, talhipa' chaffacha chaffa 101). The ending -cha before the rest is listed for 101 and 1001 and used for all
+hundreds and thousands; a million is the English word, read by the rules of the file.
 
-Sources: Wikipedia (Chickasaw language, vowels after Gordon, Munro & Ladefoged 2001), languagesandnumbers.com.
-The automatic half-long vowels (pisali) are not written out.
+Sources: Wikipedia (Chickasaw language, vowels after Gordon, Munro & Ladefoged 2001).
+Short vowels in every second open syllable are half long, but not at the end of a word (*pisali* pisaˑlˈi); the limits set by word parts, which the article mentions but does not give, are not known here.
 
 ## Scores
 

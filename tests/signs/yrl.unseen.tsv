@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/yrl.tsv; number words: data/rules/yrl.rules)
+1	50%	sĩkuẽta pur sẽtu	rows percent
+2	05/08/2019	yepepú pú-musapíri dóys míu dizenóvi	rows date_order date_form months
+2	12/10	dózi yepé-putimaã	rows date_order date_form months
+9	12M	dózi miliãu-ita	rows million_abbr
+9	8 €	pumusapíri Euru-ita	rows eur
+10	25 K.s.	vĩti i sĩku Kiristu senũdé	rows abbr
+11	20 °C	vĩti garau Celsius-ita	rows degc
+11	20°	vĩti garau-ita	rows deg
+11	20 m²	vĩti meturu kuadaradu-ita	rows sq2

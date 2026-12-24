@@ -1,0 +1,131 @@
+// Tboli (South Cotabato, Philippines), Latin spelling.
+// Sources: Wikipedia "Tboli language" (letters with sound values, after the Tboli-English Dictionary of Awed, Underwood and van Wynen, 2004); D. Porter, A Tboli Grammar (1977) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_tbl_ortho-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tboli" (stress).
+// Seven vowels: e is ə and é ɛ, o is ɔ and ó o. The acute accent is a vowel letter, not stress. A grave accent is the glottal stop at the end of a word (à = aʔ, è = əʔ),
+// a circumflex the same after é and ó (ê = ɛʔ, ô = oʔ). Before a first vowel and between two vowels the glottal stop is not written and is added.
+// Stress is on the last syllable of the root, on the one before when the last vowel is ə. An apostrophe (T'boli) only separates two consonants.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Tboli
+alias = tagabili t'boli tbl-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i ɔ u ɛ o
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > ɔ
+u > u
+é > ɛ
+ó > o
+ê > ɛ ʔ
+ô > o ʔ
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+è > ə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ò > ɔ ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+f > f
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > 0 / #{C}_
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+final [aɛioɔu]
+penult
+final
+
+[num]
+1: sotu
+2: lewu
+3: tlu
+4: fat
+5: limu
+6: nem
+7: hitu
+8: wolu
+9: syóm
+10: sfolò[ >>]
+20: << folò[ >>]
+100: lematu[ >>]
+200: << latu[ >>]
+1000: lemibu[ >>]
+2000: << libu[ >>]
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

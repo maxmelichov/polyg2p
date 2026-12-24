@@ -5,7 +5,7 @@ import re
 def collapse(s):
     s = re.sub(r"([aeiouɛɔ])̃(?=[^nmŋɲ]|$)", r"\1n", s)          # nasalised vowel for vowel + nasal
     s = s.replace("̃", "")
-    for a, b in [("ɾ", "r"), ("ŋ", "n"), ("mp", "np"), ("mb", "nb"), ("ɡʲ", "dj"),
+    for a, b in [("ʷ", "u"), ("ɾ", "r"), ("ŋ", "n"), ("mp", "np"), ("mb", "nb"), ("ɡʲ", "dj"),
                  ("c", "tj"), ("ɟ", "dj"),                          # chj ghj: c ɟ or tj dj
                  ("ʎ", "lj"), ("ɲɲ", "ɲ"), ("ɲː", "ɲ"), ("ljlj", "lj")]:
         s = s.replace(a, b)

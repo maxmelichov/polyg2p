@@ -1,0 +1,91 @@
+// Burarra and Gun-nartpa (Maningrida and Cadell, Arnhem Land, Australia).
+// Sources: K. Glasgow, "Burarra-Gun-nartpa Dictionary" (1994; archive.org rosettaproject_bvr_ortho-1): alphabet and pronunciation guide; Centre for Australian Languages and Linguistics, "Maningrida languages: sounds, writing and spelling" (callprojects.org.au), chart;
+// Wikipedia "Burarra language" (table of sounds, vowels ɛ and ɔ); Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography).
+// p t rt ch k are the strong stops, b d rd j g the weak ones; rr is rolled, r as in English run. No source states a rule for the stress.
+// Numbers: the language has no numerals, only "alone", which agrees with its noun, and "standing as two", said over and over or left for English
+// (D. Glasgow in E. Chan, "Numeral Systems of the World's Languages"): digits are read in English.
+name = Burarra
+alias = gun-nartpa gu-jingarliya anbarra
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+i > i
+u > u
+e > ɛ
+o > ɔ
+b > b
+p > p
+d > d
+t > t
+rd > ɖ
+rt > ʈ
+j > ɟ
+ch > c
+g > ɡ
+k > k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,149 @@
+// Yanesha' (Amuesha, Peru). A tilde marks a palatalised consonant (p̃ m̃ b̃ c̃ j̃), t̃ = [t͡ʃʲ], ll [lʲ], ñ [nʲ], c̈h [t͡ʂ], rr [ʐ], hu or u before a
+// vowel [w], ' after a vowel the glottalised vowel, written here as vowel and glottal stop. rr is voiceless at the end and before a
+// voiceless consonant, j is [h] before a consonant, p t c are aspirated at the end, n is [ŋ] before c.
+// Stress is not written: the source calls it apparently phonemic, more often on the last syllable but one, also on the last, and gives no rule.
+// The length of vowels is not in the spelling. The short e, a, o have free variants [i ɪ], [ə], [u ʊ], not written.
+// The official alphabet (R.D. 1493-2011-ED, R.M. 303-2015-MINEDU: a b bh ch xh e ë g j k kh ll m mh n ñ o p ph r rr s sh t th ts w y) has no tildes: its bh kh mh ph th
+// are read as the older b̃ c̃ m̃ p̃ t̃ and xh as c̈h. The lists leave no other match; no page we opened states the pairs.
+// Source: Wikipedia "Yaneshaʼ language". Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yanesha'"
+// (M. Tripp, SIL, 1994); the native numbers are going out of use. Hundreds with tens and thousands above
+// two follow its pattern, multipliers above nine are not attested. No word for zero is given. Spanish letters of loans as in Spanish.
+// 0 is read in Spanish; this is our choice, no source for the language says so.
+name = Yanesha'
+alias = yanesha amuesha
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+V = a e o i u
+C = m mʲ n nʲ ŋ p pʲ pʰ t tʰ k kʲ kʰ t͡s t͡ʂ t͡ʃ t͡ʃʲ s ʂ ʃ x xʲ h β βʲ ʐ ɣ ɣʲ ɾ lʲ l j w b d f
+P = p pʲ t k kʲ t͡s t͡ʂ t͡ʃ t͡ʃʲ s ʃ x
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+// a tilde that was typed or copied after the space belongs to the consonant before it (ñeñt ̃añ is ñeñt̃ añ): it is written there, then dropped here
+0 > ̃ / {letter}_{space}\̃
+\̃ > 0 / {space}_
+
+[pre]
+[áàãâ] > a
+[éèẽëê] > e
+[íì] > i
+[óòõ] > o
+ú > u
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+o > o
+i > i
+u > u
+u > w / _[aeo]
+hu > w / _[aeoi]
+m > m
+m̃ > mʲ
+mh > mʲ
+n > n
+ñ > nʲ
+p > p
+p̃ > pʲ
+ph > pʲ
+t > t
+c > k
+c̃ > kʲ
+kh > kʲ
+qu > k / _[ei]
+k > k
+ts > t͡s
+c̈h > t͡ʂ
+xh > t͡ʂ
+ch > t͡ʃ
+t̃ > t͡ʃʲ
+th > t͡ʃʲ
+s > s
+sh > ʃ
+j > x
+j̃ > xʲ
+b > β
+b̃ > βʲ
+bh > βʲ
+rr > ʐ
+r > ɾ
+r̃ > ɾ
+g > ɣ
+gu > ɣ / _[ei]
+ll > lʲ
+y > j
+ʼ > ʔ
+h > 0
+// Spanish words
+l > l
+d > d
+f > f
+v > β
+z > s
+c > s / _[ei]
+x > x
+- > 0
+
+[post]
+n > ŋ / _k | _kʲ
+ʐ > ʂ / _# | _{P}
+x > h / _{C}
+p > pʰ / _#
+t > tʰ / _#
+k > kʰ / _#
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: pat̃err
+2: epa
+3: maʼpa
+4: paʼtats
+5: amnar
+6: pechap
+7: canc̈herr
+8: posoc
+9: escont
+10: c̈harraʼ[ puechena >>]
+20: epoch c̈harraʼ[ puechena >>]
+30: maʼpoch c̈harraʼ[ puechena >>]
+40: paʼtatsoch c̈harraʼ[ puechena >>]
+50: amnaroch c̈harraʼ[ puechena >>]
+60: pechapoch c̈harraʼ[ puechena >>]
+70: canc̈herroch c̈harraʼ[ puechena >>]
+80: posooch c̈harraʼ[ puechena >>]
+90: escontoch c̈harraʼ[ puechena >>]
+100: c̈harroch c̈harraʼ[ puechena >>]
+200: <%och< c̈harroch c̈harraʼ[ puechena >>]
+1000: c̈harroch c̈harroch c̈harraʼ[ puechena >>]
+2000: <%och< c̈harroch c̈harroch c̈harraʼ[ puechena >>]
+%och
+1: pat̃erroch
+2: epoch
+3: maʼpoch
+4: paʼtatsoch
+5: amnaroch
+6: pechapoch
+7: canc̈herroch
+8: posooch
+9: escontoch
+10: c̈harroch[ puechena >%och>]
+20: <%och< c̈harroch[ puechena >%och>]
+100: c̈harroch c̈harroch[ puechena >%och>]
+200: <%och< c̈harroch c̈harroch[ puechena >%och>]
+1000: c̈harroch c̈harroch c̈harroch[ puechena >%och>]
+2000: <%och< c̈harroch c̈harroch c̈harroch[ puechena >%och>]

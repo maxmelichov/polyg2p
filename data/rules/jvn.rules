@@ -1,0 +1,14 @@
+// Caribbean Javanese (Suriname, French Guiana), the spelling of 1986.
+// Sources: Wikipedia (Indonesian) "Bahasa Jawa Suriname" and (Javanese) "Basa Jawa Suriname" (the spelling of 1986 beside that of Yogyakarta, letter by letter; sounds those of Java; the two kinds of t and d merging); sounds and rules of Javanese as in jv.rules.
+// The letters are those of Javanese but for ty (c of Java), and d and t, which stand for both d dh and t th of Java. â is an a that is said [a]
+// where plain a would be read ɔ. Everything else, with e, final a and k, stress and the number words, is read by the rules of jv.
+name = Caribbean Javanese
+alias = surinamese-javanese jawa-suriname jvn-sr
+script = Latn
+include = jv
+status = unmeasured
+decimal = koma
+numbers = nl
+
+[pre]
+ty > c

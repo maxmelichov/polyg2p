@@ -1,0 +1,306 @@
+// Tavoyan (Dawei; Tanintharyi, Myanmar), Burmese script with the spelling that its own texts use (က္လောင်း, ဟှယ်).
+// Sources: English Wikipedia "Tavoyan dialects" (table of the rhymes that differ from Burmese, list of the rhymes, kept l, ɦ of the particles, examples);
+// Burmese Wikipedia ထားဝယ်စကား (words with IPA: ကောက် kɔʔ, သွား θɔ, ပျောက် pjɔʔ, ခြေ with l). The first letters and signs that the pages do not name as
+// different have the Burmese values of data/rules/rki.rules, except that ရ ြ are j as in Burmese.
+// -aṅ -an -am aɴ, -oṅ ɔɴ, -un uːɴ, -um aoɴ, -im iːɴ, -ut u and -it -ip i creaky without a stop, -up aoʔ, -ak -at -ap aʔ, -ac -yak ɪʔ, -aññ ɛ, -we i.
+// -in is read as -im and -uṃ as -um (they are one rhyme in Burmese; the list of rhymes has no other place for them); -wan -wat ʊɴ ʊʔ as in Burmese.
+// ဟှ of the texts stands in the particles (ဟှာ, ဟှယ်) where the page has ɦ: read ɦ. The last ɴ is weak and drops in some words; not marked.
+// Not in the spelling: voicing between syllables, and which syllables are ə. A bare consonant inside a word is ə, at its end a̰.
+// Tones as in the Burmese reader: behind the syllable, low ˨, high ˥, creaky ˥˧; none before ʔ and on ə.
+// Numbers: no Tavoyan list was found. The Burmese words (Unicode CLDR) are read with these rhymes.
+name = Tavoyan
+alias = dawei tavoy tvn-mm
+script = Mymr
+thousands = ,
+numbers = my
+status = unmeasured
+
+[classes]
+C = က ခ ဂ ဃ င စ ဆ ဇ ဈ ဉ ည ဋ ဌ ဍ ဎ ဏ တ ထ ဒ ဓ န ပ ဖ ဗ ဘ မ ယ ရ လ ဝ သ ဟ ဠ အ
+M = ျ ြ ွ ှ Q
+CM = {C} {M}
+V = ာ ိ ီ ု ူ ေ ဲ ံ
+// vowels that can be creaky
+VO = a i u e ɛ ɔ o ɪ ʊ iː uː
+VC = a̰ ḭ ṵ ḛ ɛ̰ ɔ̰ o̰ ɪ̰ ʊ̰ ḭː ṵː
+
+[pre]
+ါ > ာ
+ဿ > တ်သ
+// the dot (or the high sign) can be typed before the killer: it goes behind
+့် > ်K
+း် > ်H
+// the old l behind a consonant, written with the stacking sign
+္လ > Q
+// both signs of the glide sound alike
+ြ > ျ
+// stacked letters and kinzi: the upper one closes the syllable
+င်္ > င်
+္ > ်
+ဥ် > ဉ်
+ဣ > အိ
+ဤ > အီ
+ဥ > အု
+ဦ > အူ
+ဧ > အေ
+ဩ > အော
+ဪ > အော်
+၏ > အိ့
+၌ > နှိုက်
+၍ > ရွေ့
+// inherent vowel
+0 > A / {CM}_~({V}|{M}|်)
+// သွား 'go' has ɔ
+သွာ > သO / _း
+// -we is -i, the w is gone
+ွှ > ှွ
+ွေ > E
+// tones: H high, K creaky, L low
+း > H
+့ > K
+
+[map]
+က > k
+ခ > kʰ
+ဂ > ɡ
+ဃ > ɡ
+င > ŋ
+စ > s
+ဆ > sʰ
+ဇ > z
+ဈ > z
+ဉ > ɲ
+ည > ɲ
+ဋ > t
+ဌ > tʰ
+ဍ > d
+ဎ > d
+ဏ > n
+တ > t
+ထ > tʰ
+ဒ > d
+ဓ > d
+န > n
+ပ > p
+ဖ > pʰ
+ဗ > b
+ဘ > b
+မ > m
+ယ > j
+ရ > j
+လ > l
+ဝ > w
+သ > θ
+ဟ > h
+ဠ > l
+အ > ʔ
+// a letter with the killer that no rhyme below takes is silent
+{C}် > 0
+ဟှ > ɦ
+ကျ > t͡ɕ
+ချ > t͡ɕʰ
+ဂျ > d͡ʑ
+ငျ > ɲ
+ငျှ > ɲ̥
+လျှ > ʃ
+သျှ > ʃ
+ယှ > ʃ
+ရှ > ʃ
+မှ > m̥
+နှ > n̥
+ဏှ > n̥
+ငှ > ŋ̥
+ညှ > ɲ̥
+ဉှ > ɲ̥
+လှ > l̥
+ဝှ > ʍ
+မျှ > m̥j
+ျ > j
+Q > l
+ွ > w
+ှ > 0
+A > aK
+A > ə / _{C}
+A > aK / _{C}်
+AK > aK
+AH > aH
+O > ɔL
+OH > ɔH
+ာ > aL
+ာH > aH
+ာK > aK
+ိ > iK
+ိH > iH
+ိK > iK
+ီ > iL
+ီH > iH
+ီK > iK
+ု > uK
+ုH > uH
+ုK > uK
+ူ > uL
+ူH > uH
+ူK > uK
+ေ > eL
+ေH > eH
+ေK > eK
+E > iL
+EH > iH
+EK > iK
+ဲ > ɛH
+ဲH > ɛH
+ဲK > ɛK
+ော > ɔH
+ောH > ɔH
+ောK > ɔK
+ော် > ɔL
+ော်H > ɔH
+ော်K > ɔK
+ို > oL
+ိုH > oH
+ိုK > oK
+ံ > aɴL
+ံH > aɴH
+ံK > aɴK
+Aံ > aɴL
+AံH > aɴH
+AံK > aɴK
+Aန် > aɴL
+Aန်H > aɴH
+Aန်K > aɴK
+Aမ် > aɴL
+Aမ်H > aɴH
+Aမ်K > aɴK
+Aင် > aɴL
+Aင်H > aɴH
+Aင်K > aɴK
+Aဏ် > aɴL
+Aဏ်H > aɴH
+Aဏ်K > aɴK
+Aဉ် > ɪɴL
+Aဉ်H > ɪɴH
+Aဉ်K > ɪɴK
+ာဉ် > ɪɴL
+ာဉ်H > ɪɴH
+ာဉ်K > ɪɴK
+ျAင် > jɪɴL
+ျAင်H > jɪɴH
+ျAင်K > jɪɴK
+ကျAင် > t͡ɕɪɴL
+ကျAင်H > t͡ɕɪɴH
+ကျAင်K > t͡ɕɪɴK
+ကျAက် > t͡ɕɪʔ
+ချAင် > t͡ɕʰɪɴL
+ချAင်H > t͡ɕʰɪɴH
+ချAင်K > t͡ɕʰɪɴK
+ချAက် > t͡ɕʰɪʔ
+ဂျAင် > d͡ʑɪɴL
+ဂျAင်H > d͡ʑɪɴH
+ဂျAင်K > d͡ʑɪɴK
+ဂျAက် > d͡ʑɪʔ
+ငျAင် > ɲɪɴL
+ငျAင်H > ɲɪɴH
+ငျAင်K > ɲɪɴK
+ငျAက် > ɲɪʔ
+ျAက် > jɪʔ
+ိမ် > iːɴL
+ိမ်H > iːɴH
+ိမ်K > iːɴK
+ိံ > iːɴL
+ိံH > iːɴH
+ိံK > iːɴK
+ိန် > iːɴL
+ိန်H > iːɴH
+ိန်K > iːɴK
+ိဏ် > iːɴL
+ိဏ်H > iːɴH
+ိဏ်K > iːɴK
+ုန် > uːɴL
+ုန်H > uːɴH
+ုန်K > uːɴK
+ုဏ် > uːɴL
+ုဏ်H > uːɴH
+ုဏ်K > uːɴK
+ုမ် > aoɴL
+ုမ်H > aoɴH
+ုမ်K > aoɴK
+ုံ > aoɴL
+ုံH > aoɴH
+ုံK > aoɴK
+ွAန် > ʊɴL
+ွAန်H > ʊɴH
+ွAန်K > ʊɴK
+ွAမ် > ʊɴL
+ွAမ်H > ʊɴH
+ွAမ်K > ʊɴK
+ောင် > ɔɴL
+ောင်H > ɔɴH
+ောင်K > ɔɴK
+ိုင် > aɪɴL
+ိုင်H > aɪɴH
+ိုင်K > aɪɴK
+Aည် > ɛL
+Aည်H > ɛH
+Aည်K > ɛK
+Aယ် > ɛL
+Aယ်H > ɛH
+Aယ်K > ɛK
+Aက် > aʔ
+Aတ် > aʔ
+Aပ် > aʔ
+Aဂ် > aʔ
+Aဒ် > aʔ
+Aဗ် > aʔ
+Aဋ် > aʔ
+Aဓ် > aʔ
+Aစ် > ɪʔ
+Aဇ် > ɪʔ
+ိတ် > iK
+ိပ် > iK
+ိစ် > iK
+ုတ် > uK
+ုဒ် > uK
+ုဂ် > uK
+ုက် > uK
+ုပ် > aoʔ
+ွAတ် > ʊʔ
+ွAပ် > ʊʔ
+ောက် > ɔʔ
+ိုက် > aɪʔ
+
+[post]
+L > ˨
+H > ˥
+{VO}K > {VC}˥˧
+{VO}ɴK > {VC}ɴ˥˧
+aɪɴK > aɪ̰ɴ˥˧
+K > ˥˧
+
+[stress]
+none
+
+[num]
+%main
+0: သုည
+1: တစ်
+2: နှစ်
+3: သုံး
+4: လေး
+5: ငါး
+6: ခြောက်
+7: ခုနစ်
+8: ရှစ်
+9: ကိုး
+10: တဆယ်
+11: ဆယ့်>>
+20: <%m<ဆယ်
+21: <%m<ဆယ့်>>
+100: <%m<ရာ[>>]
+1000: <%m<ထောင်[>>]
+10000: <%m<သောင်း[>>]
+100000: <%m<သိန်း[>>]
+1000000: <%m<သန်း[>>]
+%m
+1: တ
+2: နှ
+3: =%main=

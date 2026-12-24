@@ -1,6 +1,8 @@
 // Komi-Permyak, standard (Kudymkar) in Cyrillic. Letters as in Komi-Zyrian (kv.rules); ы is central [ɨ].
 // Stress is on a syllable of the stem that the spelling does not show (сизи́м, куи́м, ӧ́тік): the first syllable is
 // written, the numerals with another stress are listed.
+// Assimilation (Лыткин 1962, in ru.wikipedia.org "Коми-пермяцкий язык"): a voiceless consonant is voiced before a voiced one, s z are ʃ ʒ
+// before the hushing consonants, a hard dental is soft before a soft consonant (гортсянь ɡorcɕaɲ).
 // Sources: Wikipedia "Komi-Permyak language", Wiktionary number list, Chan, Numeral Systems.
 name = Komi-Permyak
 script = Cyrl
@@ -12,6 +14,28 @@ minus = минус
 [map]
 ы > ɨ
 ыы > ɨː
+
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
+[classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ö Ö i I
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё ӧ Ӧ і І
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
+PT = p t c k s ʃ ɕ t͡ʃ t͡ɕ
+PD = b d ɟ ɡ z ʒ ʑ d͡ʒ d͡ʑ
+VO = b d ɟ ɡ z ʒ ʑ d͡ʒ d͡ʑ
+HD = t d s z n l
+SD = c ɟ ɕ ʑ ɲ ʎ
+SO = c ɟ ɕ ʑ ɲ ʎ t͡ɕ d͡ʑ
+
+[post]
+{PT} << {PD} / _{VO}
+s > ʃ / _(ʃ|ʒ|t͡ʃ|d͡ʒ|t͡ɕ|d͡ʑ)
+z > ʒ / _(ʃ|ʒ|t͡ʃ|d͡ʒ|t͡ɕ|d͡ʑ)
+{HD} << {SD} / _{SO}
 
 [words]
 куим kuˈim
@@ -30,12 +54,29 @@ minus = минус
 8: кыкьямыс
 9: ӧкмыс
 10: дас
-11: дас->>
-20: кык-дас[ >>]
-30: <<-дас[ >>]
+11: дас>>
+20: кыкдас[ >>]
+30: <<дас[ >>]
 100: сё[ >>]
 200: << сё[ >>]
 1000: сюрс[ >>]
 2000: << сюрс[ >>]
 1000000: миллион[ >>]
 2000000: << миллион[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

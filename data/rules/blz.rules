@@ -1,0 +1,95 @@
+// Balantak, eastern Sulawesi, Indonesia.
+// Sources: R. and M. Busenitz, "Balantak phonology and morphophonemics" (NUSA 33, 1991): every vowel is a syllable, two equal vowels are one long vowel, stress on the last vowel
+// but one, on a long vowel when it ends the word or stands before the last consonant. Wikipedia "Balantak language": the letters with their sounds (e ɛ, o ɔ, ng ŋ, ʼ ʔ, y j).
+// "Numeral Systems of the World's Languages" (E. Chan); data R. Busenitz: numbers.
+// The spelling hides nothing but the secondary stress.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Balantak
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+ʼʼ > ʼ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > b
+d > d
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+f > f
+h > h
+j > d͡ʒ
+ny > ɲ
+q > k
+v > f
+z > s
+x > k s
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[num]
+// no word for 0 was found
+1: isaʼ
+2: ruaʼ
+3: toluʼ
+4: paat
+5: limaʼ
+6: noom
+7: pituʼ
+8: waluʼ
+9: sioʼ
+10: sompuloʼ[ >%u>]
+20: ruampuloʼ[ >%u>]
+30: tolumpuloʼ[ >%u>]
+40: patompuloʼ[ >%u>]
+50: limampuloʼ[ >%u>]
+60: nomompuloʼ[ >%u>]
+70: pitumpuloʼ[ >%u>]
+80: walumpuloʼ[ >%u>]
+90: siompuloʼ[ >%u>]
+100: saʼatu[ >%u>]
+200: <<ʼatu[ >%u>]
+1000: sololoon[ >%u>]
+2000: <<ʼloloon[ >%u>]
+%u
+1: saʼanguʼ
+2: =%main=

@@ -1,0 +1,133 @@
+// Balti (Baltistan, Pakistan; Ladakh, India) in the Perso-Arabic letters with the additions of Y. H. Abadi (1985).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Balti_language, "Perso-Arabic alphabet": a sound for every letter, the letters with ھ, and a table of the vowels: ڃ ʒ, ڇ ʈ͡ʂ, ڗ d͡z, ژ t͡s, ݜ ʂ, ࣈ ɕ, ݨ and نگ ŋ, ݩ ɲ, غ ʁ;
+// ِ ɪ, ِی iː, ُ ʊ, ُو uː, وٗ oː, یٰ and ے eː, َی َے aːɪ, َو aːʊ. و ی without a sign are u i, as the letter table has them.
+// "Diacritics are usually dropped in regular writing": then the short vowels are missing here. The Tibetan letters of Balti are not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Balti.htm has 1 to 30 and the tens in IPA, but not how 31 to 99 are joined: digits are read in Urdu (our choice, no source for the language says so).
+name = Balti
+alias = balti-arab baltistani
+script = Arab
+numbers = ur
+status = unmeasured
+thousands = ,
+
+[classes]
+Z = َ ُ ِ
+M = ٗ ٰ ࣿ
+L = ا ٲ ے و ی
+C = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ہ ء ئ ڃ ڇ ڗ ݜ ࣈ ݨ ݩ ھ
+
+[text]
+۔ > .
+، > ,
+؛ > ;
+
+[pre]
+ك > ک
+ي > ی
+ى > ی
+ه > ہ
+ة > ہ
+ۃ > ہ
+ۂ > ہ
+أ > ا
+إ > اِ
+ْ > 0
+آ > اا
+{Z}ھ > ھ{Z}
+نگ > ݨ
+ھ > ہ / #_
+ہ > 0 / {Z}_#
+ہ > َ / {C}_#
+// a consonant at the end of a word carries a hamza
+ؤ > W / _#
+ئ > Y / _#
+ؤ > و
+// w and j at the beginning of a word; alif carries a vowel there
+و > W / #_
+ی > Y / #_
+ا > 0 / #_{Z} | #_{L}
+ا > َ / #_{C}
+// w and j behind zabar and before a vowel
+و > W / _{Z} | َ_~{M} | _ا | {L}_{L} | {M}_{L}
+ی > Y / _{Z} | َ_~{M} | _ا | {L}_{L} | {M}_{L}
+
+[map]
+َ > ə
+ِ > ɪ
+ُ > ʊ
+ا > aː
+ِی > iː
+ی > i
+ُو > uː
+و > u
+وٗ > oː
+یٰ > eː
+ے > eː
+َے > aːɪ̯
+َY > aːɪ̯
+َW > aːʊ̯
+َں > ə̃
+ِں > ɪ̃
+ُں > ʊ̃
+اں > ãː
+ِیں > ĩː
+یں > ĩ
+ُوں > ũː
+وں > ũ
+وٗں > õː
+یٰں > ẽː
+ےں > ẽː
+َےں > ãːɪ̯
+َYں > ãːɪ̯
+َWں > ãːʊ̯
+
+W > w
+Y > j
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > ɾ
+ڑ > ɽ
+ز > z
+ژ > t͡s
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+غ > ʁ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ہ > h
+ء > 0
+ئ > 0
+ڃ > ʒ
+ڇ > ʈ͡ʂ
+ڗ > d͡z
+ݜ > ʂ
+ࣈ > ɕ
+ݨ > ŋ
+ݩ > ɲ
+ھ > ʰ
+ّ > ː
+ں > n
+
+
+[stress]
+none

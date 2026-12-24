@@ -1,0 +1,28 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/rm.tsv; number words: data/rules/rm.rules)
+1	7 + 8 = 15	set plus otg egual quindesch	rows plus eq
+1	25%	ventgatschintg pertschient	rows percent
+1	50%	tschuncanta pertschient	rows percent
+1	20 ± 3	ventg plusminus trais	rows pm
+1	25 < 12	ventgatschintg pli pitschen che dudesch	rows lt
+1	25 > 5	ventgatschintg pli grond che tschintg	rows gt
+1	5 × 3	tschintg giadas trais	rows times
+1	15 ÷ 3	quindesch divisiun trais	rows div
+1	3 & 5	trais e tschintg	rows amp
+2	15/03/2026	quindesch da mars duamilli ventgasis	rows date_order date_form months
+2	Date: 25/12	Date: ventgatschintg da december	rows date_order date_form months
+2	18/01	deschdotg da schaner	rows date_order date_form months
+2	20/07/1998	ventg da fanadur milli nov tschient novantotg	rows date_order date_form months
+4	3,5	trais comma tschintg	rows decimal
+4	12,7	dudesch comma set	rows decimal
+9	5M	tschintg milliuns	rows million_abbr
+9	3bn	trais milliardas	rows million_abbr
+9	5 €	tschintg euros	rows eur
+9	20 €	ventg euros	rows eur
+10	50 a.Cr.	tschuncanta avant Cristus	rows abbr
+10	100 s.C.	tschient suenter Cristus	rows abbr
+11	1 °C	in grad celsius	rows degc
+11	5 °C	tschintg grads celsius	rows degc
+11	1°	in grad	rows deg
+11	5°	tschintg grads	rows deg
+11	1 m²	in meter quadrat	rows sq2
+11	5 m²	tschintg meters quadrats	rows sq2

@@ -30,7 +30,22 @@ WikiPron `mkd_cyrl_narrow` and the marked forms are Wiktionary data (CC BY-SA), 
 
 `a e i o u`, `ə` for the apostrophe, `r̩`, `ɫ/l`, `ʎ ɲ ɟ c dz dʒ ŋ ɱ`.
 
+## Acronyms and Roman numerals (2026-12-23)
+
+- A consonant is named with a schwa (`МПЦ` mə pə tsə, `ДДВ`, `ОН` o nə); `СССР` ɛs ɛs ɛs ɛr and `МТ` ɛm tɛ keep full names
+  (Wikipedia, *Macedonian phonology*).
+- `Луј XVI`, `II светска војна` are read as ordinals.
+
 ## Known limits
 
 - Loans that keep a foreign stress and are not covered by a listed suffix get the regular syllable.
 - Accentual units of two words (`не знам`, `што правиш`) are not joined.
+
+## Compounds with digits
+
+`11-годишната` is one word, единаесетгодишната, stressed as one; also -дневен, -часовен, -месечен, -минутен, -метров, -процентен. 2 is left as it was. Source: the one-word
+spelling in https://mk.wikipedia.org/wiki/Триесетгодишна_војна; the other numbers and adjectives follow it, no rule was found.
+
+## 2026-12-23: faults of the text pass
+
+1 and 2 agree with the noun (две книги) by `data/num_gender.tsv` (nouns that the text shows with an article; before any other word, a month too, the number stays as it is). ч. after a time is часот. Open: a number before век is read as a cardinal. Units, money and signs take the gender of the table they come from (еден километар, едно евро, две евра).

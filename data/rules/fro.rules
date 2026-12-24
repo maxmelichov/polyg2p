@@ -1,6 +1,6 @@
 // Old French, the central literary language of the later 12th century, in the usual edition spelling.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// fro_latn_broad.
+// Letter values checked against French Wikipedia "Ancien français", "Usages" and "Synthèse" (c ch j g z before the 13th century, (i)ll and (i)gn,
+// unstressed e, u, s between vowels, x for -us, diphthongs as written); the quality of e and o and the stress were set on the dev part of fro_latn_broad.
 // ch t͡ʃ, c ç before a front vowel t͡s, z t͡s, j g+e,i d͡ʒ; every written consonant is sounded; diphthongs are falling (oi, ei, ai, au,
 // eu, ou) or rising (ie jɛ, ue wɛ); closed o is u, e in a weak syllable ə. en is an as in the centre; nasal vowels are not marked.
 // The language is a bundle of dialects and of three centuries: the reading is a convention.
@@ -48,8 +48,7 @@ dd > d
 e > e
 e > ə / _# | _s#
 e > e / #_s | _z
-e > ɛ / _{C}{C} | _l# | _f# | _c# | _ls#
-e > ə / _[pcfbtdg][rl]
+e > ɛ / _{C}{C} | _l# | _f# | _c# | _ls# | _le# | _les#          // damoisele
 ent > ant / m_#
 ent > ənt / {V}{C}_# | {C}{C}_#               // third plural: chantent
 é > ˈe
@@ -85,6 +84,7 @@ i > i
 ie > jɛ
 ie > iə / _# | _s#
 ien > jɛn
+ieu > jɛw                                    // mieudre
 iue > iwə / _#
 oe > uə / _#
 ier > jˈeɾ / _# | _s#
@@ -118,6 +118,7 @@ q > k
 r > ɾ
 rr > r
 s > s
+s > s / #a_e                                 // asez, asembler: the prefix a-
 s > z / {V}_{V} | {V}_[bdglmnv]
 ss > s
 sc > s / _{F}
@@ -145,7 +146,7 @@ z > d͡z / {V}_{V} | [nr]_{V}
 
 [post]
 ɔ > u / _[nmɲ]
-ɔ > u / {B}{K}+_ɾ# | {B}{K}+_ɾs# | {B}{K}+_s#                   // flor, seignor, jalos: closed o
+ɔ > u / {B}{K}*_ɾ# | {B}{K}+_ɾs# | {B}{K}+_s#                   // flor, seignor, jalos: closed o
 ɔ > o / _zə#
 ɾ > r / #_
 

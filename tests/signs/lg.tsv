@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lg.tsv; number words: data/rules/lg.rules)
+1	7 + 8 = 15	musanvu gattako munaana kyenkana kkumi na ttaano	rows plus eq
+1	25%	amakumi abiri mu ttaano ku buli kikumi	rows percent
+1	50%	amakumi ataano ku buli kikumi	rows percent
+1	3 & 5	ssatu ne ttaano	rows amp
+2	15/03/2026	kkumi na ttaano Marisi enkumi bbiri mu amakumi abiri mu mukaaga	rows date_order date_form months
+2	Date: 25/12	Date: amakumi abiri mu ttaano Desemba	rows date_order date_form months
+2	18/01	kkumi na munaana Janwaliyo	rows date_order date_form months
+2	20/07/1998	amakumi abiri Julaayi lukumi mu lwenda mu kyenda mu munaana	rows date_order date_form months
+4	3.5	ssatu akatonnyeze ttaano	rows decimal
+4	12.7	kkumi na bbiri akatonnyeze musanvu	rows decimal
+5	12-18	kkumi na bbiri okutuuka ku kkumi na munaana	rows range
+5	3-5	ssatu okutuuka ku ttaano	rows range
+9	5 €	ttaano yuro	rows eur
+9	20 €	amakumi abiri yuro	rows eur

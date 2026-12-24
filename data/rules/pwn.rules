@@ -1,6 +1,9 @@
 // Paiwan (pinayuanan), Central dialect, the official spelling of 2005.
-// Sources: Wikipedia "Paiwan language" (sounds, spelling); omniglot.com, numbers in Paiwan.
-// tj dj lj are the palatals c ɟ ʎ, dr ɖ, l ɭ, c t͡s, e ə, ʼ ʔ. Stress on the penult, on the last syllable when the penult is ə.
+// Sources: the spelling system for the indigenous languages of Taiwan (原住民族語言書寫系統, Ministry of Education 2005, 排灣語: letters with
+// their sounds); https://zh.wikipedia.org/wiki/排灣語音系; Wikipedia "Paiwan language". Numbers: E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), "Paiwan" (two dialects), and running text of the Paiwan Wikipedia (tapuluq saka drusa, sepatj, ita kudraw).
+// tj dj lj are the palatals c ɟ ʎ, dr ɖ, l ɭ, c t͡s, e ə, ʼ ʔ. Stress on the penult (the Chinese page: usually; D. Ho, "Paiwan", 1995:
+// always), on the last syllable when the penult is ə (not in these two). A one-syllable root keeps its stress after a prefix (pakán): not modelled.
 name = Paiwan
 alias = paiwanese pwn-tw
 script = Latn
@@ -9,7 +12,13 @@ status = indicative
 apostrophe = ʼ always
 decimal = tin
 thousands = ,
+numbers = zh-tw
 minus = neka
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -71,9 +80,9 @@ km kilumˈitu
 [num]
 0: neka
 1: ita
-2: dusa
+2: drusa
 3: tjelu
-4: spatj
+4: sepatj
 5: lima
 6: unem
 7: pitju
@@ -85,8 +94,7 @@ km kilumˈitu
 200: << iday[ saka >>]
 1000: takuzulj[ saka >>]
 2000/1000: << kuzulj[ saka >>]
-10000/10000: takudraw[ saka >>]
-20000/10000: << kudraw[ saka >>]
+10000/10000: << kudraw[ saka >>]
 
 [symbols]
 & = katua

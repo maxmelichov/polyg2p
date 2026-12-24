@@ -1,0 +1,156 @@
+// Abidji (Ivory Coast), Latin alphabet after the practical spelling of the languages of Ivory Coast.
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Abidji, "Écriture": a sound for every letter; n behind a vowel (m before p b) makes it nasal: an en ɛn in on ɔn un ʋn ɩn. https://en.wikipedia.org/wiki/Abidji_language: the consonants;
+// https://revues.acaref.net/wp-content/uploads/sites/3/2025/10/6-Aye-Clarisse-HAGER-MBOUA.pdf (A. C. Hager-M'Boua, 2025), figure 3: an alphabet for schools with the sound of every letter: tch dj gn for c j ny, n is ŋ before g gb, tones high, low (not written), falling, rising.
+// c is given as "tc" and j as "dɟ" (palatal affricates in the English page): t͡ɕ d͡ʑ here. That the nasal vowel stands only before a consonant or at the end of the word is our reading. Tone marks are read where they stand (acute high, macron mid, grave low, caron rising, circumflex falling), as in the number list.
+// j behind a consonant is the glide, as in the words of figure 3 (sjě, pjě). Ɂ ɂ is another shape of ʔ; a ? typed for it is not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Abidji.htm (C. Tresbarats, V. Renée), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000; the j of 100 is taken for the glide of the IPA, written y. The nasal vowels of 3 and 20 are written where the spelling has an n for them. ɛ́wɩ́ after a hundred or thousand is our guess, made after the teens.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Abidji
+alias = abiji
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+TX = 1 2 3 4 5
+NV = a e ɛ i ɩ o ɔ u ʋ ʊ
+NP = ã ẽ ɛ̃ ĩ ɩ̃ õ ɔ̃ ũ ʋ̃ ʊ̃
+NK = b c d f j k l m n p r s t v z ʔ h
+TD = 1 2 3 4 5
+
+[pre]
+ɂ > ʔ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+{TX}m > {TX}n / _p | _b
+{NV}m > {NV}n / _p | _b
+{NV}{TD}n > {NP}{TD} / _# | _{NK}
+{NV}n > {NP} / _# | _{NK}
+
+[map]
+a > a
+b > b
+c > t͡ɕ
+d > d
+dj > d͡ʑ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+j > d͡ʑ
+j > j / [pbtdkgfsvzlmr]_
+i > i
+ɩ > ɪ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+gn > ɲ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+tch > t͡ɕ
+u > u
+v > v
+ʋ > ʊ
+ʊ > ʊ
+w > w
+y > j
+z > z
+ʔ > ʔ
+h > h
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+ɩ̃ > ɪ̃
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+ʋ̃ > ʊ̃
+ʊ̃ > ʊ̃
+ń > n̩˥
+ǹ > n̩˩
+n > ŋ / _g
+
+[stress]
+none
+
+[num]
+%spellout
+1: ńnɔ̀
+2: áānʋ̄
+3: ɛ́ɛ̄ntɩ̄
+4: áānlā
+5: éēnē
+6: náhʋ̀àn
+7: nɔ́mbʋ̀
+8: nówò
+9: nɛ́mbrɛ̀
+10: ńdíɔ̀[ >%and>]
+20: àbrúáɩ́n[ >%and>]
+30: àbrúánsán[ >%and>]
+40: àbrúáná[ >%and>]
+50: àbrúanú[ >%and>]
+60: àbrúánsɩ́ɛ́n[ >%and>]
+70: àbrúánsó[ >%and>]
+80: ńdíɔ̀ ńdíɔ̀ nówò[ >%and>]
+90: ńdíɔ̀ ńdíɔ̀ nɛ́mbrɛ̀[ >%and>]
+100: yǎ[ ɛ́wɩ́ >>]
+200: yǎ <<[ ɛ́wɩ́ >>]
+1000: àkpɩ̌[ ɛ́wɩ́ >>]
+2000: àkpɩ̌ <<[ ɛ́wɩ́ >>]
+10001: =%none=
+11000/1000: àkpɩ̌ <<
+%and
+1: lʋ́wɩ́ ńnɔ̀
+2: ɛ́wɩ́ áānʋ̄
+3: ɛ́wɩ́ ɛ́ɛ̄ntɩ̄
+4: ɛ́wɩ́ áānlā
+5: ɛ́wɩ́ éēnē
+6: ɛ́wɩ́ náhʋ̀àn
+7: ɛ́wɩ́ nɔ́mbʋ̀
+8: ɛ́wɩ́ nówò
+9: ɛ́wɩ́ nɛ́mbrɛ̀

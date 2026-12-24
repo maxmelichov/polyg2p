@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fr.tsv)
+1	La mesure est de 5 ± 2 mètres.	La mesure est de cinq plus ou moins deux mètres.	rows pm
+1	Âge ≥ 18 ans	Âge supérieur ou égal à dix-huit ans	rows ge
+1	Il fait −12 °C en montagne.	Il fait moins douze degrés Celsius en montagne.	rows minus degc
+1	48 ÷ 6 = 8	quarante-huit divisé par six égal huit	rows div eq
+1	La salle #7 est libre.	La salle numéro sept est libre.	rows hash
+2	À rendre le 23/09.	À rendre le vingt-trois septembre.	rows date_form months
+2	On se voit le 31/12 à Lyon.	On se voit le trente et un décembre à Lyon.	rows date_form months
+2	Signé le 2026-12-05.	Signé le cinq décembre deux mille vingt-six.	rows date_form months
+3	Début à 19:30.	Début à dix-neuf heures trente.	rows time_form
+3	Le train part à 14h05.	Le train part à quatorze heures cinq.	rows time_form hour_word
+3	Ouvert de 14:00 à 16:00.	Ouvert de quatorze heures à seize heures.	rows time_full
+4	La version 3.10 est sortie.	La version trois point dix est sortie.	rows dot
+4	Installez v2.4.1 maintenant.	Installez v deux point quatre point un maintenant.	rows dot
+4	Il est venu 25 000 personnes.	Il est venu vingt-cinq mille personnes.	rows thousands
+5	Lisez les pages 12-18.	Lisez les pages douze à dix-huit.	rows range
+5	Une carte à l'échelle 1:25 000	Une carte à l'échelle un à vingt-cinq mille	rows colon_scale
+5	La plaque fait 2 m × 3 m.	La plaque fait deux mètres par trois mètres.	rows times_dim
+6	Dossier AB-4471-Z	Dossier a bé quatre quatre sept un zède	digits one by one; in pairs is heard too
+6	Vitamine B12	Vitamine bé douze	rows dash
+7	Appelez le 01 23 45 67 89.	Appelez le zéro un vingt-trois quarante-cinq soixante-sept quatre-vingt-neuf.	pairs: fr.wikipedia Numéro (grouper les chiffres par deux)
+7	Tél. 04 56 78 90 12	Téléphone zéro quatre cinquante-six soixante-dix-huit quatre-vingt-dix douze	rows abbr; pairs
+8	Ouvrez notes.txt encore.	Ouvrez notes point té ixe té encore.	rows dot
+8	Écrivez à anna@exemple.fr.	Écrivez à anna arobase exemple point effe erre.	rows at dot
+8	Le chemin est /maison/log.	Le chemin est slash maison slash log.	rows slash
+9	Facture de 3,5 M€ par an.	Facture de trois virgule cinq millions d'euros par an.	rows million_abbr decimal
+9	Il a coûté 2 Md€ en tout.	Il a coûté deux milliards d'euros en tout.	rows million_abbr
+10	Rue Verte, n° 5	Rue Verte, numéro cinq	rows number_abbr
+10	Ouvert lun.-ven.	Ouvert lundi à vendredi	rows weekdays range
+11	Il reste 1 m².	Il reste un mètre carré.	rows sq2
+11	Il fait 1 °C dehors.	Il fait un degré Celsius dehors.	rows degc

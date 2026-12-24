@@ -1,0 +1,128 @@
+// A-Hmao (Large Flowery Miao; Weining, north-western Guizhou, China), the Latin alphabet of 1958. The Pollard script is not read.
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/A_hmao, "Alphabet": a sound for every letter and group, and the tone letters at the end of a syllable: b ˥˦, x ˧˥, d ˥, l ˩, t ˧, s ˧˩, k ˩, f ˧˩. w is ɯ after a consonant, w before a vowel;
+// yu after a consonant y; eu œy; e is ə, ie is ie (the example lieb); ang iang are ɑɯ iɑɯ; ntr is the aspirated ɳʈʰ beside ndr ɳʈ, where the list has ɳʈ twice.
+// https://zh.wikipedia.org/wiki/苗语滇东北次方言, read 2026-12-24: ni nʲ, hni n̥ʲ before a vowel, ao ɑu, ai ai, and the tones of Shimenkan (Weining): b ˥, where the French page has ˥˦; the others agree. l is ˧ in nouns and measure words, ˩˨ elsewhere, s and f ˥˧ and ˧˩: the letter does not tell, ˩ and ˧˩ are read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shimenkan-Miao.htm (Chen Qiguang), in IPA with another tone system there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000; the breathy voice of 8, 9, 10
+// has no letter; the vowel ɿ of three is spelled i. What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = A-Hmao
+alias = ahmao hua-miao large-flowery-miao diandongbei-miao
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+T = b x d l t s k f
+TN = 1 2 3 4 5 6 7 8
+HV = a e i o u ɯ ü A
+HC = b c d f g h j k l m n p q r s t v x z
+
+[pre]
+yu > ü / {HC}_
+w > ɯ / {HC}_
+aw > aɯ
+iw > iɯ
+ang > A / _{T}
+{T} > {TN} / {HV}_
+
+[map]
+b > p
+c > t͡sʰ
+ch > ʈ͡ʂʰ
+d > t
+dl > t͡ɬ
+dr > ʈ
+f > f
+g > k
+gh > q
+h > h
+hl > l̥
+hm > m̥
+hn > n̥
+hng > ŋ̥
+hx > x
+j > t͡ɕ
+k > kʰ
+kh > qʰ
+l > l
+m > m
+n > n
+nb > mp
+nc > nt͡sʰ
+nch > ɳʈ͡ʂʰ
+nd > nt
+ndl > nt͡ɬ
+ndr > ɳʈ
+ng > ŋk
+ngg > ŋ
+ngh > ɴq
+nj > ɲt͡ɕ
+nk > ŋkʰ
+nkh > ɴqʰ
+np > mpʰ
+nq > ɲt͡ɕʰ
+nr > ɳ
+ni > nʲ / _[aouɯüA]
+hni > n̥ʲ / _[aouɯüA]
+nt > ntʰ
+ntl > nt͡ɬʰ
+ntr > ɳʈʰ
+nz > nt͡s
+nzh > ɳʈ͡ʂ
+p > pʰ
+q > t͡ɕʰ
+r > ʐ
+s > s
+sh > ʂ
+t > tʰ
+tl > t͡ɬʰ
+tr > ʈʰ
+v > v
+w > w
+x > ɕ
+y > ʑ
+z > t͡s
+zh > ʈ͡ʂ
+a > ɑ
+ai > ai
+ao > ɑu
+e > ə
+ie > ie
+i > i
+o > o
+u > u
+eu > œy
+A > ɑɯ
+ü > y
+ɯ > ɯ
+1 > ˥
+2 > ˧˥
+3 > ˥
+4 > ˩
+5 > ˧
+6 > ˧˩
+7 > ˩
+8 > ˧˩
+
+[stress]
+none
+
+[num]
+1: ib
+2: ab
+3: zib
+4: dlaub
+5: bwb
+6: dlaut
+7: xangt
+8: yis
+9: jax
+10: gaus[ >>]
+20: nis ngaus[ >>]
+30: << gaus[ >>]
+100: ib bat[ >>]
+200: << bat[ >>]
+1000: ib cieb[ >>]
+2000: << cieb[ >>]

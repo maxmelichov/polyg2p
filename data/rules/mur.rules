@@ -1,0 +1,139 @@
+// Murle (South Sudan), Latin letters with ɛ ɔ ŋ; doubled vowels are long.
+// Sources: Alphabets of Africa (UNESCO, 1993), "Murle" (archive.org/details/rosettaproject_mur_ortho-1): the letter of each sound, "Tone is not written"; a description
+// of the sounds, archive.org/details/rosettaproject_mur_phon-1: variants, stress.
+// At the end of a word b d g j are p t k c, z is s and v is f. z is between z and ð, s between s and θ. c may be ʃ late in a word.
+// Stress and high tone are on the long vowel of a word, else usually on the first syllable; in the sentence they move to the last syllable, which is not written.
+// Not in the spelling: tone; in current texts the dental t d (marked letters in the UNESCO list) are seldom told from the
+// alveolar ones; ṯ ḏ are read as t d. A tilde or an acute on a, found on a few
+// words, is not described; it is read as a.
+// Numbers: Chan's Numeral Systems of the World's Languages (Numeralbank copy), "Murle" (M. L. Bender, J. Arensen), in the letters above: to 100, 200 and 1000; others are read
+// in English. Tens and units are joined as in the 11 and 21 of the source. No word for zero was found; the English word is written (ziro).
+name = Murle
+alias = murule beir ajibba
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+L = aː eː ɛː iː oː ɔː uː
+
+[map]
+a > a
+ã > a
+á > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+b > p / _#
+b > b
+c > t͡ʃ
+d > t / _#
+d > d
+ṯ > t
+ḏ > t / _#
+ḏ > d
+f > f
+g > k / _#
+g > ɡ
+h > h
+j > t͡ʃ / _#
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > f / _#
+v > v
+w > w
+y > j
+z > s / _#
+z > z
+- > 0
+// letters that occur only in names and loanwords
+q > k
+x > k s
+
+[stress]
+first {L}
+first
+mono = no
+
+[num]
+%card
+0: ziro
+1: codoi
+2: ram
+3: iiyu
+4: wec
+5: tuur
+6: tɔrkɔnɔm
+7: turgɛrɛm
+8: turgɛ
+9: tɔrkɔc
+10: amɔtɔ[ ki >>]
+20: eetom
+21: eetoma ki taŋ >>
+30: eetoma kamɔtɔ[ ki >>]
+40: eetram[ ki taŋ >>]
+50: eetram kamɔtɔ[ ki >>]
+60: eetiiyu[ ki taŋ >>]
+70: eetiiyu kamɔtɔ[ ki >>]
+80: eetwec[ ki taŋ >>]
+90: eetwec kamɔtɔ[ ki >>]
+100: eettur
+101: =%pure=
+200: eettur lak ram
+201: =%pure=
+1000: eettur lak amɔtɔ
+1001: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

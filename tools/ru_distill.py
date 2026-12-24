@@ -18,7 +18,9 @@ Output (one JSON per line, for tools/train_ru.py):
     hm  [[start, len, [candidate char idx...], chosen char idx], ...] homograph-model words
     yh  [[start, len, 1/0], ...] ё-homograph words the ё tagger decided
     o   the writer's original sentence (for end-to-end checks against the teacher)
-Rows whose writer spelled a ё-homograph with ё (всё) are copied with that ё as е
+The first --heldout rows are the development rows of tools/train_ru.py. They are drawn before anything is copied, and no
+other row is one of them when ё = е, case and punctuation are ignored.
+The remaining rows whose writer spelled a ё-homograph with ё (всё) are copied with that ё as е
 and labelled ё: certain positives for text that omits ё (key "a": 1, placed last).
 
 usage: ru_distill.py RU_LEXICON_DIR part*.jsonl --out build-data/ru_ctx.jsonl
@@ -30,6 +32,7 @@ import gzip
 import json
 import os
 import random
+import re
 import sys
 
 VOWELS = "аеёиоуыэюя"
@@ -48,17 +51,33 @@ def vowel_char_positions(w):
     return [i for i, c in enumerate(w) if c in VOWELS]
 
 
+def fold(sentence):
+    """The words of a sentence, by which two rows are the same one: ё = е, no case, no punctuation."""
+    return " ".join(re.findall(r"\w+", sentence.lower().replace("ё", "е")))
+
+
+def split(rows, copies, heldout, seed):
+    """Development rows first, then the training rows, then the copies of training rows (`copies`: row number -> copy)."""
+    order = list(range(len(rows)))
+    random.Random(seed).shuffle(order)
+    dev = [rows[i] for i in order[:heldout]]
+    seen = {fold(r["t"]) for r in dev}
+    train = [i for i in order[heldout:] if fold(rows[i]["t"]) not in seen]
+    return dev + [rows[i] for i in train] + [copies[i] for i in train if i in copies]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("lexdir")
     ap.add_argument("parts", nargs="+")
     ap.add_argument("--out", required=True)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--heldout", type=int, default=5000, help="as for train_ru.py")
     a = ap.parse_args()
     hom = read_tsv(os.path.join(a.lexdir, "homographs.tsv.gz"))
     yo_hom = read_tsv(os.path.join(a.lexdir, "yo_homographs.tsv.gz"))
     yo_forms = set(yo_hom.values())
-    rows = []
+    rows, copies = [], {}
     stats = {"rows": 0, "skipped": 0, "hm": 0, "yh": 0, "err": 0, "aug": 0}
     for part in a.parts:
         with open(part, encoding="utf8") as f:
@@ -140,11 +159,8 @@ def main():
                             w2[i + p] = "3"
                         yh2.append([i, len(w), 1])
                     stats["aug"] += 1
-                    rows.append({"t": "".join(t2), "s": "".join(s), "y": "".join(y2), "w": "".join(w2), "hm": hm, "yh": yh2, "a": 1})
-    # shuffle, then move augmented copies behind the originals so that a leading
-    # dev slice (train_ru --heldout) never contains a ё-stripped copy
-    random.Random(a.seed).shuffle(rows)
-    rows.sort(key=lambda r: r.get("a", 0))
+                    copies[len(rows) - 1] = {"t": "".join(t2), "s": "".join(s), "y": "".join(y2), "w": "".join(w2), "hm": hm, "yh": yh2, "a": 1}
+    rows = split(rows, copies, a.heldout, a.seed)
     with open(a.out, "w", encoding="utf8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

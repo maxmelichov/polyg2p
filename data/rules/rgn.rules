@@ -1,23 +1,35 @@
 // Romagnol, the central type (Ravenna, Forlì), in the spelling of Ercolani and Masotti as used by the Schürr institute.
-// Letter values written from general knowledge, no source opened; checked against the dev part of wikt_rgn.
+// Letter values checked with it.wikipedia.org "Lingua romagnola" and against the dev part of wikt_rgn.
 // The accents write the stressed vowel: é ó ì ù long, ë ö long open, è ò short open, à aɐ, ê ô eə oə; before n: ê ô õː, â ɤ̃, and the
-// n of -én, -ént is lost (cuntént kutˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
+// n of -én, -ént is lost (cuntént kuntˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
+// Digits are read in Italian; this is our choice, no source for the language says so.
 name = Romagnol
 alias = rgn-it
 status = indicative
 script = Latn
 gold = wikt_rgn
 decimal = vìrgula
+numbers = it
 minus = manc
+
+[text]
+// c' and g' at the end of a word are the affricates (spèc', òc'; it.wikipedia.org "Lingua romagnola", consonants); the apostrophe would be cut off as a
+// quote mark there, so a letter stands for them
+[cC]['’ʼ`] > č / {letter}_~{letter}
+[gG]['’ʼ`] > ǧ / {letter}_~{letter}
 
 [classes]
 V = a e i o u à è é ì ò ó ù â ê ô ë ö ẽ ũ ĩ õ ã î û
-C = b c d f g h j k l m n p q r s t v x z ẓ ṣ ṡ ș ṟ ż
+C = b c č d f g ǧ h j k l m n p q r s t v x z ẓ ṣ ṡ ș ṟ ż
 F = e i é è ê ì ë î
 A = a o u à ò ó ù â ô ö
 K = p b t d k ɡ f v s z θ ð ʃ ʒ t͡ʃ d͡ʒ m n ŋ ɲ ʎ l ɾ j w
 
 [map]
+č > t͡ʃ
+cč > t͡ʃ
+ǧ > d͡ʒ
+gǧ > d͡ʒ
 a > a
 à > ˈaɐ̯
 ã > ˈɐ̃
@@ -144,3 +156,42 @@ auto ˈaɐ̯uto
 [clitics]
 e' e i la al un una ad d' de dla dla di dal a in cun par ch' che me te u s' es se
 
+[units]
+// words: no source found for this language, borrowed: the Italian words
+km = chilometro, chilometri
+m = metro, metri
+cm = centimetro, centimetri
+mm = millimetro, millimetri
+kg = chilo, chili
+g = grammo, grammi
+l = litro, litri
+
+[letters]
+// it.wikipedia.org "Lingua romagnola", Alfabeto: a bi ci di e ëffe gi àcca i ëlle èmme ènne o pi cu ërre ësse ti u vi żeta, i lônga for j; k w x y are not in
+// the Romagnol alphabet and have the Italian names
+a = ˈa
+b = bˈi
+c = t͡ʃˈi
+d = dˈi
+e = ˈe
+f = ˈɛːfe
+g = d͡ʒˈi
+h = ˈaɐ̯kɐ
+i = ˈi
+j = i lˈõːɡɐ
+k = kˈaɐ̯pɐ
+l = ˈɛːle
+m = ˈɛme
+n = ˈɛne
+o = ˈo
+p = pˈi
+q = kˈu
+r = ˈɛːɾe
+s = ˈɛːse
+t = tˈi
+u = ˈu
+v = vˈi
+w = dˈopja vˈu
+x = ˈiks
+y = ˈipsilon
+z = ðˈetɐ

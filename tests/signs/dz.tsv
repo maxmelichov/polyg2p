@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dz.tsv; number words: data/rules/dz.rules)
+1	3 & 5	གསུམ དང་ ལྔ	rows amp
+2	2026-03-15	སྤྱི་ལོ་ཉིས སྟོང ཉི ཤུ རྩ དྲུག ཟླ་གསུམ་པ་ ཚེས་ བཅོ ལྔ	rows date_order date_form months
+2	12/25	ཟླ་བཅུ་གཉིས་པ་ ཚེས་ ཉི ཤུ རྩ ལྔ	rows date_order date_form months
+2	01/18	ཟླ་དངཔ་ ཚེས་ བཅོ བརྒྱད	rows date_order date_form months
+2	1998-07-20	སྤྱི་ལོ་གཅིག སྟོང དགུ བརྒྱ དང གོ བརྒྱད ཟླ་བདུན་པ་ ཚེས་ ཉི ཤུ	rows date_order date_form months
+9	5 €	ལྔ ཡུ་རོ༌དངུལ་	rows eur
+9	20 €	ཉི ཤུ ཡུ་རོ༌དངུལ་	rows eur

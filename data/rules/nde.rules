@@ -1,0 +1,181 @@
+// Northern Ndebele (isiNdebele of Zimbabwe), standard orthography.
+// Sources: Wikipedia "Northern Ndebele language" (consonants, clicks, vowels, number words 1 to 1000); Pelling, Lessons in Ndebele
+// (stress on the penult; seen as quoted by a search page). tsh is read t͡ʃ: the consonant table has tsʰ, but the page says that the sound answers Zulu ʃ (itshumi, Zulu ishumi).
+// Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
+// Numbers: the grammar of the lists in Numbers 1 and Nehemiah 7 of the Ndebele Bible of 2022 (figures beside the words there):
+// amakhulu amathathu lamatshumi ayisikhombisa lambili 372, inkulungwane ezingamatshumi amabili lantathu 23,000.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Northern Ndebele
+alias = nde-zw nd sindebele
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+unit_first = yes
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+// not after m: labials and glides
+NL = c d g h j k l n q r s t x z
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > β
+b > b / m_
+bh > b
+c > ǀ
+ch > ǀʰ
+d > d
+dl > ɮ
+f > f
+g > ɡ
+gc > ɡǀ
+gq > ɡǃ
+gx > ɡǁ
+h > h
+hh > ɦ
+hl > ɬ
+j > d͡ʒ
+k > k
+kh > kʰ
+kl > kxʼ
+l > l
+m > m
+m' > m̩
+n > n
+n > ŋ / _[kg]
+nc > ŋǀ
+nq > ŋǃ
+nx > ŋǁ
+ngc > ŋɡǀ
+ngq > ŋɡǃ
+ngx > ŋɡǁ
+ngh > ŋ
+ny > ɲ
+p > pʼ
+ph > pʰ
+q > ǃ
+qh > ǃʰ
+r > r
+s > s
+sh > ʃ
+t > tʼ
+th > tʰ
+tj > t͡ʃʼ
+tjh > t͡ʃʰ
+ts > t͡sʼ
+tsh > t͡ʃ
+v > v
+w > w
+x > ǁ
+xh > ǁʰ
+y > j
+// the final y of names
+y > i / {C}_# | {C}_{C}
+ny > ni / _#
+z > z
+zh > ʒ
+// m from umu- before a consonant that is not labial is a syllable: umkhulu, umntwana
+m > m̩ / _{NL}
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+1: kunye
+2: kubili
+3: kuthathu
+4: kune
+5: kuhlanu
+6: isithupha
+7: isikhombisa
+8: isificaminwembili
+9: isificamunwemunye
+10: itshumi[ >%la>]
+20: amatshumi <%ama<[ >%la>]
+100: ikhulu[ >%le>]
+200: amakhulu <%ama<[ >%le>]
+1000: inkulungwane[ >%le>]
+2000/1000: izinkulungwane <%ezi<[ >%le>]
+1000000: isigidi[ >%le>]
+2000000/1000000: izigidi <%ezi<[ >%le>]
+%la
+1: lanye
+2: lambili
+3: lantathu
+4: lane
+5: lanhlanu
+6: lasithupha
+7: lasikhombisa
+8: lasificaminwembili
+9: lasificamunwemunye
+%le
+1: =%la=
+10: letshumi[ >%la>]
+20: lamatshumi <%ama<[ >%la>]
+100: lekhulu[ >%le>]
+200: lamakhulu <%ama<[ >%le>]
+1000: lenkulungwane[ >%le>]
+2000/1000: lezinkulungwane <%ezi<[ >%le>]
+%ama
+1: elilodwa
+2: amabili
+3: amathathu
+4: amane
+5: amahlanu
+6: ayisithupha
+7: ayisikhombisa
+8: ayisificaminwembili
+9: ayisificamunwemunye
+%ezi
+1: eyodwa
+2: ezimbili
+3: ezintathu
+4: ezine
+5: ezinhlanu
+6: eziyisithupha
+7: eziyisikhombisa
+8: eziyisificaminwembili
+9: eziyisificamunwemunye
+10: ezilitshumi[ >%la>]
+20: ezingamatshumi <%ama<[ >%la>]
+100: ezilikhulu[ >%le>]
+200: ezingamakhulu <%ama<[ >%le>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

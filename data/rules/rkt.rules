@@ -1,0 +1,108 @@
+// Rangpuri (Kamtapuri, Rajbongshi, Deshi bhasha; Rangpur in Bangladesh, Cooch Behar, Jalpaiguri and western Assam in India) in Bengali and Assamese letters.
+// Sources, read 2026-12-23: M. W. S. Toulmin, From Linguistic to Sociolinguistic Reconstruction: The Kamta Historical Subgroup of Indo-Aryan (Pacific Linguistics, 2009), the sounds
+// of Rangpur and Cooch Behar and their sound changes: seven vowels i e ɛ a ɔ o u, ɛ low (æ) in Rangpur; affricates on the alveolar ridge, one sibilant ʃ, voiced ɦ; ɔ is o before i u of the next
+// syllable (PI 22) and outside the first syllable (PI 28), ɛ is e before i u (PI 20) and higher outside the first syllable; the last ɔ of a word is lost (PI 38); ɖ after a vowel is r (PI 13).
+// https://en.wikipedia.org/wiki/Rangpuri_language: consonants (t͡s t͡sʰ d͡z d͡zʱ).
+// Letters that differ in writing only (শ ষ স, ন ণ, জ য) are read as one sound. The vowel in the letter between VC and CV is dropped inside a word; the rule is ours, and learned words such as জনগণ lose a
+// vowel they keep.
+// Not done, for they are of Rangpur town or vary with the speaker: no r and n for l at the beginning of a word (PI 14, 15), a > æ after i u (PI 24), loss of the breath between vowels (PI 10).
+// Digits are read in Bengali (our choice, no source for the language says so): Numeralbank has 1 to 20, 30, 40, 50, 100 and 1000 for the Indian side, not 21 to 99, and no zero.
+name = Rangpuri
+alias = kamtapuri rajbongshi rangpuri kamta
+script = Beng
+numbers = bn
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য ৰ র ল ৱ শ ষ স হ
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m d͡z r r l w ʃ ʃ ʃ ɦ
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ m r l w ʃ ɦ j
+S = া ি ী ু ূ ৃ ে ৈ ো ৌ ্
+V = i u e o æ a ɔ ɛ A
+N = ĩ ũ ẽ õ æ̃ ã ɔ̃ ɛ̃ Ã
+VO = i u e o æ a ɔ ɛ
+VN = ĩ ũ ẽ õ æ̃ ã ɔ̃ ɛ̃
+
+[text]
+[‌‍] > 0
+
+[pre]
+ড় > r
+ড় > r
+ঢ় > r
+ঢ় > r
+য় > Y
+য় > Y
+[ৰর]় > র
+ৰ > র
+় > 0
+[’ʼ‘'] > 0
+
+[map]
+r > rA / _~{S}
+r > r
+Y > jA / _~({S}|#)
+Y > j
+ওY > w / _[াে]
+অ > ɔ
+আ > a
+ই > i
+ঈ > i
+উ > u
+ঊ > u
+ঋ > ri
+এ > ɛ
+ঐ > ɔi
+ও > o
+ঔ > ɔu
+া > a
+ি > i
+ী > i
+ু > u
+ূ > u
+ৃ > ri
+ে > ɛ
+ৈ > ɔi
+ো > o
+ৌ > ɔu
+ং > ŋ
+ঃ > 0
+ঁ > X
+ৎ > t
+্ > 0
+{C} > {P}
+{C} > {P}A / _~{S}
+্য > æ / #{C}_~{S}
+্য > j
+্য > jA / _~{S}
+্যা > æ
+এ্যা > æ
+অ্যা > æ
+আ্য > æ
+্ব > A / #{C}_~{S}
+্ব > 0 / #{C}_
+ক্ষ > kʰ
+ক্ষ > kkʰA / {C}_~{S} | {S}_~{S}
+ক্ষ > kʰA / _~{S}
+ক্ষ > kkʰ / {C}_ | {S}_
+জ্ঞ > ɡ
+জ্ঞ > ɡA / _~{S}
+
+[post]
+// the nasal sign belongs to the vowel before it
+// the vowel in the letter: lost at the end, and between VC and CV, from the left
+A > 0 / {V}X?{K}_#
+A >> 0 / {V}X?{K}_{K}{V}
+A > ɔ
+// raising
+ɔ > o / _X?{K}?[iu]
+ɛ > e / _X?{K}?[iu]
+ɔ > o / {VO}{*}*_
+ɛ > e / {VO}{*}*_
+ɛ > æ
+{VO}X > {VN}
+X > 0
+
+[stress]
+none

@@ -1,0 +1,106 @@
+// Anindilyakwa (Groote Eylandt, Northern Territory, Australia).
+// Sources: V. Leeding in "Papers in literacy" (1984; archive.org rosettaproject_aoi_ortho-1): letters and spelling rules (u is written for the high vowel after m b kw ngw w; one letter for
+// the dental and the alveolar sound; r.d where r and d are apart); "Australian phonologies" (1981; rosettaproject_aoi_phon-1): the sounds;
+// M.-E. van Egmond in E. Chan, "Numeral Systems of the World's Languages": sounds with the letters, also dh nh lh of the newer spelling, transcribed number words; Wikipedia "Anindilyakwa language".
+// The stops are written voiced where the spelling has b d j; kb is said with both closures at once. The number of vowel sounds is disputed: i e a u are written as spelt.
+// No source states a rule for the stress. y before i and a palatal is hardly heard; it is kept.
+// Numbers: there are words up to 20, but English is used for all above 5 (Wikipedia; J. Stokes in Chan): 1 to 5 are read in the language, the rest in English.
+name = Anindilyakwa
+alias = enindhilyakwa ingura
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[text]
+// the point keeps two letters apart
+\. > - / {letter}n_g{letter} | {letter}r_[dnlr]{letter}
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > ɛ
+b > b
+d > d
+dh > d̪
+rd > ɖ
+j > ɟ
+k > k
+kw > kʷ
+kb > k͡p
+ndh > n̪ d̪
+rnd > ɳ ɖ
+nj > ɲ ɟ
+m > m
+n > n
+nh > n̪
+rn > ɳ
+ny > ɲ
+ng > ŋ
+ngw > ŋʷ
+l > l
+lh > l̪
+rl > ɭ
+ly > ʎ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+g > ɡ
+h > h
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: awilyaba
+2: ambilyuma
+3: abiyakarbiya
+4: abiyarbuwa
+5: amangbala
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

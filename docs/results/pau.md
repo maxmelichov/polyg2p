@@ -4,7 +4,8 @@ Rules in `data/rules/pau.rules`. `ch` is ʔ, `ng` ŋ, `ll` lː, `rr` r; `b` is p
 next to a vowel, else ə. The stress is not written: last syllable when it is long, a diphthong, or closed with another vowel than e; else
 the penult, or a last e after a penult with e.
 
-Sources: Wikipedia "Palauan language"; Omniglot, numbers in Palauan; tekinged.com, entries dart, telael, mang.
+Sources: Wikipedia "Palauan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy); tekinged.com, entries dart, telael, mang. No word for a million was found:
+from 1,000,000 on the digits are read.
 
 ## Scores
 
@@ -21,4 +22,5 @@ Gold: Wiktionary transcriptions (15 test words: a rough figure).
 ## Known gaps
 
 * ɛ and ə in unstressed syllables follow no rule that the spelling shows; most remaining errors are this.
-* The numbers are the forms for counting time and things (`eru el dart`), not the classes for people and long objects.
+* The numbers are those of serial counting (`tang`, `erung`, `edei`, `euang`), with the short forms before `el` (`eru el dart`); the classes for people and long objects are not used.
+* *me a* before a number in *e-* is said as one syllable (*merung*) in the source; here the words are read apart.

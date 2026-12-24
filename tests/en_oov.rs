@@ -133,7 +133,7 @@ fn suffix_joins() {
 /// A prefix directly before the primary stress is not stressed itself.
 #[test]
 fn prefix_joins() {
-    check(&engine(), &[("overspread", "ˌoʊvɚspɹˈɛd"), ("unacquainted", "ˌʌnəkwˈeɪntᵻd"), ("retold", "ɹᵻtˈoʊld")]);
+    check(&engine(), &[("overspread", "ˌoʊvɚspɹˈɛd"), ("unacquainted", "ˌʌnəkwˈeɪntᵻd"), ("retold", "ɹiːtˈoʊld")]);
 }
 
 /// Compounds of a known word and a known second element are first-stressed; names, -ness words and Latin -ion words are not
@@ -216,4 +216,64 @@ fn compounds_with_a_capital() {
     check(&g, &[("Merkel", "mˈɜːkəl"), ("Townsend", "tˈaʊnzənd"), ("Salisbury", "sˈælzbɚɹi")]);
     // Moby and Wiktionary have the h (ˈɡeɪtshɛd)
     assert_eq!(en(&g, "Gateshead"), "ɡˈeɪtshˌɛd");
+}
+
+/// Entries of the word list whose stress stood on the unwritten vowel before l or n, and other slips of it.
+#[test]
+fn repaired_entries() {
+    let g = engine();
+    for (w, want) in [
+        ("pertinacity", "pˌɜːɾɪnˈæsɪɾi"),
+        ("journalize", "ʤˈɜːnəlaɪz"),
+        ("youngish", "jˈʌŋɪʃ"),
+        ("socialism", "sˈoʊʃəlˌɪzəm"),
+        ("vitalism", "vˈaɪɾəlˌɪzəm"),
+        ("epistemological", "ɪpˌɪstəməlˈɑːʤɪkəl"),
+        ("hear", "hˈɪɹ"),
+        ("prerelease", "pɹˌiːɹɪlˈiːs"),
+        ("tearoom", "tˈiːɹˌuːm"),
+        ("catastrophic", "kˌæɾəstɹˈɑːfɪk"),
+        ("profit", "pɹˈɑːfɪt"),
+        ("offer", "ˈɔːfɚ"),
+        ("soft", "sˈɔːft"),
+        ("taupe", "tˈoʊp"),
+        ("snark", "snˈɑːɹk"),
+    ] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+}
+
+/// Words read from one the lexicon has: combining forms, endings that replace an ending or move the stress, and the inflections of both.
+#[test]
+fn derived_from_a_known_word() {
+    let g = engine();
+    for (w, want) in [
+        ("neurolinguistics", "nˌʊɹoʊlɪŋɡwˈɪstɪks"),
+        ("rebrand", "ɹiːbɹˈænd"),
+        ("Slavicist", "slˈɑːvɪsɪst"),
+        ("cybercrime", "sˈaɪbɚkɹˌaɪm"),
+        ("megachurch", "mˈɛɡəʧˌɜːʧ"),
+        ("handleable", "hˈændələbəl"),
+        ("crackedly", "kɹˈækᵻdli"),
+    ] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+}
+
+/// Chinese names and words in pinyin.
+#[test]
+fn pinyin() {
+    let g = engine();
+    for (w, want) in [("Fuzhou", "fˌuːʤˈoʊ"), ("Qinghai", "ʧˌɪŋhˈaɪ"), ("Guangzhou", "ɡwˌɑːŋʤˈoʊ"), ("guanxi", "ɡwˌɑːnʃˈiː")] {
+        assert_eq!(en(&g, w), want, "{w}");
+    }
+}
+
+/// The possessive of a word the lexicon does not have is that word and the ending.
+#[test]
+fn possessive_of_an_unknown_name() {
+    let g = engine();
+    for w in ["Fuzhou", "Trzaskowski", "Zubrowka"] {
+        assert_eq!(en(&g, &format!("{w}'s")), format!("{}z", en(&g, w)), "{w}");
+    }
 }

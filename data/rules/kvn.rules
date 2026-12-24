@@ -1,0 +1,136 @@
+// Border Guna (Kuna, Paya; Colombia and the Panama border). The spelling of the Guna General Congress of 2010 has 15 letters: b d g are the weak stops, voiced beside a vowel, m n l r w y and at
+// the start of a word, voiceless at the end of a word and beside other consonants; bb dd gg are the strong ones, voiceless and long; mm nn ll long; ss and ds = [t͡ʃ].
+// The older spelling, that of the printed Border texts, is read too: p t k for the strong stops and at the start of a word, ch = [t͡ʃ], mp nt nk.
+// Its letters zh have no value in the sources: read [s] here, as if s.
+// g before another consonant than w is [j]; n takes the place of the consonant after it, s is [ʃ] after n and d.
+// Stress on the last syllable but one. Not shown: a stressed vowel in an open syllable is long; a few words with another stress.
+// Sources: es.wikipedia "Idioma guna" (phonemes with their letters, rules of position, spelling of 2010 and the older ch, stress) and Wikipedia "Guna language" (the same, with
+// s and k before consonants).
+// Numbers: K. Forster in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Blas Kuna": by twenties to 200, still in use in the Border villages, he says; other
+// words of measure come before the numeral when things are counted). 300 to 900 and 3000 up are put together here on his 200 and 2000. mil and zero are Spanish.
+name = Border Guna
+alias = border-kuna guna-paya kvn-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú
+W = m n l r w y
+
+[map]
+a > a
+á > ˈa
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+u > u
+ú > ˈu
+b > b
+b > p / _# | _[dgsptkczh] | [dgsptkc]_
+bb > pː
+d > d
+d > t / _# | _[bgptkczh] | [bgsptkc]_
+dd > tː
+ds > t͡ʃ
+g > ɡ
+g > k / _# | [bdsptc]_
+g > j / {v}_[bdlmnrsptcz]
+gg > kː
+gu > ɡ / _[eiéí]
+c > k
+ch > t͡ʃ
+f > f
+h > 0
+j > h
+k > k
+k > kː / {v}_{v}
+k > j / {v}_[bdlmnrsptcz]
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > m / _[bpm]
+n > ŋ / _[gk]
+nn > nː
+ñ > ɲ
+p > p
+p > pː / {v}_{v}
+pp > pː
+qu > k
+q > k
+r > ɾ
+rr > r
+s > s
+s > ʃ / [ndt]_
+ss > t͡ʃ
+t > t
+t > tː / {v}_{v}
+tt > tː
+v > b
+w > w
+x > ks
+y > j
+z > s
+- > 0
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+0: sero
+1: gwen
+2: bo
+3: baa
+4: bake
+5: atar
+6: nergwa
+7: gugle
+8: baabak
+9: bakebak
+10: ambe[ >%j>]
+20/20: dulagwen[ >%j>]
+40/20: dulabo[ >%j>]
+60/20: dulabaa[ >%j>]
+80/20: dulabake[ >%j>]
+100/20: dulatar[ >%j>]
+120/20: dulanergwa[ >%j>]
+140/20: dulagugle[ >%j>]
+160/20: dulabaabak[ >%j>]
+180/20: dulabakebak[ >%j>]
+200: dulatar ila<<[ >%j>]
+1000: mil[ >>]
+2000: mili<<[ >>]
+1000000: =%none=
+%j
+1: gakagwen
+2: gakabo
+3: gakabaa
+4: gakabake
+5: gakatar
+6: gakanergwa
+7: gakagugle
+8: gakabaabak
+9: gakabakebak
+10: gakambe[ >%j>]
+20/20: gakadulagwen[ >%j>]
+40/20: gakadulabo[ >%j>]
+60/20: gakadulabaa[ >%j>]
+80/20: gakadulabake[ >%j>]
+100/20: gakadulatar[ >%j>]
+120/20: gakadulanergwa[ >%j>]
+140/20: gakadulagugle[ >%j>]
+160/20: gakadulabaabak[ >%j>]
+180/20: gakadulabakebak[ >%j>]

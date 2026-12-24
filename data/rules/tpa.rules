@@ -1,0 +1,101 @@
+// Taupota (north coast of Milne Bay Province, Papua New Guinea), the spelling chosen by the speakers in 2001 and used in the New Testament.
+// Sources: C. Easton, "Discourses of orthography development: community-based practice in Milne Bay" (doctoral thesis, La Trobe University, 2007: 5.3 sounds of each village, 5.6 variants, 9.2 the letters chosen
+// for Taupota); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Taupota" (M. Keila).
+// gh is ɣ against g ɡ, an apostrophe ʔ, kw gw rounded, r ɾ, e o are ɛ ɔ, y is j (also the glide written between i or u and another vowel). s and j stand for t and d before i, and in loanwords.
+// Stress is left out by the source: none is marked.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Taupota
+alias = taupota
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+d > d
+g > ɡ
+gh > ɣ
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kw > kʷ
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: emosi
+2: ruwagha
+3: tonugha
+4: wonepari
+5: nima emosi i tutu
+6: nima emosi i tutu emosi
+7: nima emosi i tutu ruwagha
+8: nima emosi i tutu tonugha
+9: nima emosi i tutu wonepari
+10: nima ruwagha i tutu
+11: nima ruwagha i tutu ma au ae >>
+20: oroto emosi i irage
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

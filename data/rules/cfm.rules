@@ -1,0 +1,140 @@
+// Falam Chin (Lai, Laizo, Zahau; Chin State, Mizoram), Latin orthography.
+// Sources: Chin Writers' Handbook, Falam (Bibles International 2011: letters with IPA, the uses of h, vowels and glides, table of numbers);
+// D. King, Voice and valence-altering operations in Falam Chin (2010), tables 1.1 and 1.2 (after Khar Thuan 2008).
+// Tones and the length of vowels are written in dictionaries only: ˆ and ¯ give a long vowel here, ´ and ˘ a short one; no tones.
+// aw is ɔ. o is ou at the end of a syllable and before h, and ɔ before another consonant (the older spelling of aw).
+// Final h is ʔ, also in lh rh; hm hn hng hl hr are voiceless m̥ n̥ ŋ̊ l̥ ɾ̥. The handbook's sign ` is read as ṭ, the dental t̪.
+// g j w x y stand in foreign words only. h before l m n r inside a word begins the next syllable, except before the ending -nak.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Falam Chin
+alias = falam lai-falam laizo zahau
+script = Latn
+thousands = ,
+numbers = my
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[text]
+\` > ṭ / ({space}|#)_{letter}
+
+[pre]
+[âāà] > aː
+[êēè] > eː
+[îīì] > iː
+[ôōò] > oː
+[ûūù] > uː
+[áă] > a
+[éĕ] > e
+[íĭ] > i
+[óŏ] > o
+[úŭ] > u
+aːw > awː
+ṭ > T
+h > H / {V}_nak | [lr]_nak
+
+[map]
+a > a
+aː > aː
+aw > ɔ
+awː > ɔː
+awi > ɔi
+e > ɛ
+eː > ɛː
+ei > ei
+eu > eu
+i > i
+iː > iː
+o > ou
+oː > ou
+o > ɔ / _[bcdfgklmnprstvz]
+oː > ɔː / _[bcdfgklmnprstvz]
+oi > ɔi
+u > u
+uː > uː
+b > b
+c > t͡s
+ch > t͡sʰ
+d > d̪
+f > f
+g > ɡ
+h > h
+h > ʔ / _#
+h > ʔ / _[bcdfghjkpstvz]
+H > ʔ
+hm > m̥
+hn > n̥
+hng > ŋ̊
+hr > ɾ̥
+hl > l̥
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+ph > pʰ
+q > k
+r > ɾ
+s > s
+t > t
+th > tʰ
+T > t̪
+Th > t̪ʰ
+tl > t͡l
+thl > t͡lʰ
+v > v
+w > w
+x > ks
+y > j
+z > z
+(’|') > 0
+
+[stress]
+none
+
+[num]
+%cardinal
+1: pakhat;
+2: pahnih;
+3: pathum;
+4: pali;
+5: panga;
+6: paruk;
+7: pasarih;
+8: pariat;
+9: pakua;
+10: pahra;
+11: hlei>%%s>;
+20: kul[ hluan>%%s>];
+30: sawm<%%s<[ >>];
+100: zakhat[ >>];
+110: za >>;
+200: za<%%s<[ >>];
+1000: thawng<%%s<[ >>];
+10000/1000: thawng<%%s<[ >>];
+11000/1000: thawng <%%s<[ >>];
+20000/1000: thawng<%%s<[ >>];
+21000/1000: thawng <%%s<[ >>];
+100000: thawng za<%%s<[ >>];
+%%s
+1: khat;
+2: hnih;
+3: thum;
+4: li;
+5: nga;
+6: ruk;
+7: sarih;
+8: riat;
+9: kua;
+10: hra;
+11: hlei>>;
+20: kul[ hluan>>];
+30: sawm<<[ >%cardinal>];
+100: =%cardinal=;
+
+[symbols]
+& = le

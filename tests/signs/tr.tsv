@@ -1,0 +1,25 @@
+# type, input, expected words, source
+1	5 ± 2	beş artı eksi iki	CLDR annotations/tr.xml
+1	7 > 5	yedi büyüktür beş	CLDR annotations/tr.xml
+1	%25	yüzde yirmi beş	CLDR main/tr.xml units
+1	‰5	binde beş	CLDR main/tr.xml units
+2	23.09.2026	yirmi üç Eylül iki bin yirmi altı	CLDR main/tr.xml dates
+2	toplantı 9.10.2026	toplantı dokuz Ekim iki bin yirmi altı	CLDR main/tr.xml dates
+3	saat 18.45	saat on sekiz kırk beş	ordinary usage
+3	saat 7:00	saat yedi	CLDR annotations/tr.xml
+4	sürüm 2.4.1	sürüm iki nokta dört nokta bir	CLDR annotations/tr.xml
+4	6.312	altı bin üç yüz on iki	ordinary usage
+5	12-18 yaş	on iki ila on sekiz yaş	tr.wiktionary.org, ila
+5	48:6=8	kırk sekiz bölü altı eşittir sekiz	CLDR annotations/tr.xml
+6	B12	be on iki	CLDR rbnf/tr.xml; letters by their names
+6	KV-4471	ke ve dört bin dört yüz yetmiş bir	CLDR rbnf/tr.xml; letters by their names
+7	0212 410	sıfır iki yüz on iki dört yüz on	CLDR rbnf/tr.xml
+7	06800	sıfır altmış sekiz sıfır sıfır	CLDR rbnf/tr.xml
+8	kitap.com.tr/ek	kitap nokta com nokta te re eğik çizgi ek	CLDR annotations/tr.xml
+8	/ev/dosya	eğik çizgi ev eğik çizgi dosya	CLDR annotations/tr.xml
+9	3 mlr	üç milyar	CLDR main/tr.xml numbers
+9	3/7	üç bölü yedi	ordinary usage
+10	MÖ 50	milattan önce elli	CLDR main/tr.xml dates
+10	No.: 346	numara üç yüz kırk altı	ordinary usage
+11	3 m²	üç metrekare	CLDR main/tr.xml units
+11	5 m³	beş metreküp	CLDR main/tr.xml units

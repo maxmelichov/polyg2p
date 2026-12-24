@@ -433,7 +433,27 @@ pub fn word(lw: &str) -> String {
             syllable(&s, t, false).unwrap_or_default()
         }));
     }
+    if let Some(m) = unmarked(lw) {
+        return word(&m);
+    }
     loan(&s, tone)
+}
+
+/// A Vietnamese word written without its diacritics (Nguyen for Nguyên, Truong for Trương): the spelling with one
+/// vowel letter (or uo) marked that makes it a syllable of the orthography. Only plain ASCII words.
+fn unmarked(lw: &str) -> Option<String> {
+    if !lw.is_ascii() {
+        return None;
+    }
+    let ok = |w: &str| {
+        let (s, tone) = letters(w);
+        !s.is_empty() && syllable(&s, tone, false).is_some()
+    };
+    [("uo", "ươ"), ("e", "ê"), ("o", "ô"), ("o", "ơ"), ("u", "ư"), ("a", "â"), ("a", "ă")]
+        .iter()
+        .filter(|(a, _)| lw.contains(a))
+        .map(|(a, b)| lw.replace(a, b))
+        .find(|w| ok(w))
 }
 
 /// Joins the syllables of one word; the level tone is `7` on the last one only.
@@ -643,7 +663,11 @@ pub fn prenormalize(text: &str) -> String {
     let mut i = 0;
     while i < c.len() {
         let prev = if i > 0 { c[i - 1] } else { ' ' };
-        let before = out.trim_end().rsplit(|x: char| !x.is_alphabetic()).next().unwrap_or("").to_lowercase();
+        // the word before, or the end of one that is longer than any asked for below
+        let before: String = if c[i].is_whitespace() { String::new() } else {
+            let w: Vec<char> = out.trim_end().chars().rev().take(24).take_while(|x| x.is_alphabetic()).collect();
+            w.iter().rev().collect::<String>().to_lowercase()
+        };
         if dig(i) && !prev.is_alphanumeric() && !matches!(prev, '.' | ',' | '/' | ':') {
             let j = end(i);
             let n = num(i, j);
@@ -699,7 +723,7 @@ pub fn prenormalize(text: &str) -> String {
                 let m = num(j + 1, e);
                 let day = matches!(before.as_str(), "ngày" | "mùng" | "mồng" | "hôm" | "sáng" | "trưa" | "chiều" | "tối" | "đêm" | "đến" | "từ" | "và" | "rằm" | "nay" | "qua");
                 if at(e) != '/' && !at(e).is_alphanumeric() && (1..=31).contains(&n) {
-                    if (day || n > m && n > 12) && (1..=12).contains(&m) {
+                    if day && (1..=12).contains(&m) {
                         out.push_str(&format!("{n} tháng {}", if m == 4 { "tư".to_string() } else { m.to_string() }));
                         i = e;
                         continue;
@@ -886,6 +910,13 @@ mod tests {
     use super::{cardinal, prenormalize, with_region, word, Region};
 
     #[test]
+    fn unmarked_words() {
+        assert_eq!(word("nguyen"), word("nguyên"));
+        assert_eq!(word("truong"), word("trương"));
+        assert_eq!(word("duong"), word("dương"));
+    }
+
+    #[test]
     fn loans() {
         for (w, p) in [
             ("robot", "zˈo1bˈoɜt̪"),
@@ -908,7 +939,8 @@ mod tests {
             ("0912345678", "không chín một hai ba bốn năm sáu bảy tám"),
             ("1/2", "1 phần 2"),
             ("ngày 1/2", "ngày 1 tháng 2"),
-            ("25/12", "25 tháng 12"),
+            ("ngày 25/12", "ngày 25 tháng 12"),
+            ("nhà số 25/12", "nhà số 25/12"),
             ("ngày 12/3/2024", "ngày 12 tháng 3 năm 2024"),
             ("2.500.000 người", "2.500.000 người"),
             ("5-10 người", "5 đến 10 người"),

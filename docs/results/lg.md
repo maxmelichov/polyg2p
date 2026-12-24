@@ -27,3 +27,8 @@ espeak-ng has no voice for the language.
 * mu joins every part; not checked by a native speaker.
 * Length at the start of a word (`enzige`) is read short, as in the gold.
 * Whether a vowel before `Cw` in loans is long (`enkwale`) is not regular.
+
+## 2026-12-23: foreign names
+
+Luganda syllables are open (Wikipedia "Luganda", Phonotactics), so in names `c`
+before a consonant or at the end is `k` (`nuclear`, `Arctic`), `ck` `k`, `ph` `f`, `y` between consonants `i`. An acronym joined by a hyphen is spelled.

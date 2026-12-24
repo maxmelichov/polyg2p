@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sus.tsv; number words: data/rules/sus.rules)
+1	3 & 5	saxan nun suli	rows amp

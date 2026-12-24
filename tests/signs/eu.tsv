@@ -1,0 +1,22 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/eu.tsv; number words: data/rules/eu.rules)
+1	7 + 8 = 15	zazpi gehi zortzi berdin hamabost	rows plus eq
+1	25%	ehuneko hogeita bost	rows percent
+1	50%	ehuneko berrogeita hamar	rows percent
+1	20 ± 3	hogei plus minus hiru	rows pm
+1	25 < 12	hogeita bost hamabi baino txikiagoa	rows lt
+1	25 > 5	hogeita bost bost baino handiagoa	rows gt
+1	5 × 3	bost bider hiru	rows times
+1	15 ÷ 3	hamabost zati hiru	rows div
+1	3 & 5	hiru eta bost	rows amp
+2	2026-03-15	bi mila eta hogeita seiko martxoaren hamabosta	rows date_order date_form months
+2	12/25	abenduaren hogeita bosta	rows date_order date_form months
+2	01/18	urtarrilaren hemezortzia	rows date_order date_form months
+2	1998-07-20	mila bederatziehun eta laurogeita hemezortziko uztailaren hogeia	rows date_order date_form months
+4	3,5	hiru koma bost	rows decimal
+4	12,7	hamabi koma zazpi	rows decimal
+9	5M	bost milioi	rows million_abbr
+9	12M	hamabi milioi	rows million_abbr
+9	20 €	hogei euro	rows eur
+9	8 €	zortzi euro	rows eur
+10	50 K.a.	berrogeita hamar Kristo aurretik	rows abbr
+10	100 K.o.	ehun Kristo ondoren	rows abbr

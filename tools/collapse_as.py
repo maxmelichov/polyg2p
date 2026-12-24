@@ -13,6 +13,6 @@ def collapse(s):
     # the second part of a diphthong is written i or ɪ, u or ʊ, e or j
     s = re.sub(r"(?<=[aɔoɛe])(̃?)ɪ", r"\1i", s)
     s = re.sub(r"(?<=[aɔoɛe])(̃?)ʊ", r"\1u", s)
-    s = s.replace("é", "j").replace("ó", "o")
+    s = s.replace("e\u0301", "j").replace("o\u0301", "o")  # (decomposed: broad() has taken the letters apart)
     # ɒ is another sign for the same vowel, ɾ for the same r
     return s.replace("ɒ", "ɔ").replace("ɾ", "ɹ")

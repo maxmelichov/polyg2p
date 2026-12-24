@@ -1,6 +1,6 @@
 // West Frisian (Westerlauwersk Frysk), standard language on Klaaifrysk (Clay Frisian) basis.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// fry_latn_broad.
+// Letter values written from general knowledge, checked against the dev part of fry_latn_broad; breaking and the silent r: Frisian Wikipedia
+// "Frysk" (Brekking: beam beammen, stien stiennen, doas doaske, hoed huodden) and Wikipedia "West Frisian phonology".
 // What the spelling does not show, and what this file does:
 // - breaking (ea [ɪə] or [jɛ], oa [oə] or [wa], ie [iə] or [jɪ]): broken before a double consonant, before r + labial or
 //   velar and before the diminutives -ke, -tsje after n/r; unbroken elsewhere
@@ -36,6 +36,8 @@ ti > sj / _(o|a)n
 // loan suffixes keep a full vowel
 // prefixes with schwa
 e > ə / #(b|t|g)_{ON}{V} | #f_r({ON}){V} | #f_r{V}
+// -sels of the pronouns keeps its vowel (mysels)
+sels > sɛls / #(my|dy|him|har|jim|ús|harren|fan)_#
 // schwa in unstressed syllables
 e > ə / {V}{C}+_# | {V}{C}+_(n|r|l|m|s|t|ns|rs|ls|ms|nt|nd|rt)# | (y|ij|oe|i|ou|ui)_(n|r|rs)# | ui_#
 e > ə / {FV}{C}+_({ON}|st|stj){V} | {FV}{C}+_[lrnm]{C}+{V}
@@ -47,15 +49,16 @@ i > ə / {V}{C}+_(ch|ge|gə|k|kə|kən|ks)# | {V}(l|{C}+l)_k
 i > ə / {V}{C}+_ch(s|t|er|ər)
 // -dei in the names of the days
 ei > y / {V}{C}+d_#
-// r is silent before d t s n l z (bern, hert, moarn) but not after a schwa prefix
-r > R / {V}_{D}
+// r is silent before d t s n l z (bern, hert, moarn), but not after a schwa inside the word (ûnderdûke)
+r > R / {FV}_{D} | #fə_{D} | ə_{D}# | ə_{D}{D}#
 l > 0 / â_[dt]
 [map]
 a > a
+a > a / _{C}(aa|ee|oa|oo)
+a > a / _l[if] | _n[gk] | #_n~[dt]
 a > aː / _{C}[aeouiyə] | #{C}*_#
 a > a / _{C}j | _{C}y
 a > a / _(ch|sj|tsj)
-a > a / _l[if] | _n[gk] | #_n~[dt]
 a > ɔ / _{D}{C} | _{D}#
 aa > aː
 aai > aːj
@@ -80,6 +83,7 @@ e > ɛ
 e > eː / _{C}{V} | #{C}*_#
 e > ɛ / _(ch|sj|tsj)
 ə > ə
+ɛ > ɛ
 ee > eː
 ea > ɪə̯
 ea > jɛ / _({CC}|ntsj|Rtsj) | _r[mpkfgbv] | _m[kt]
@@ -99,6 +103,8 @@ ff > f
 g > ɣ
 g > ɡ / #_ | [əe]_{V} | [əe]_[rlj] | #(b|t)ə_ | #{C}*(oe|ei|foar|of|ût|op|yn|oan)_
 g > ɣ / {V}{C}+ə_
+// the second part of a compound keeps its stop: needgefal, berchgeit (Wikipedia "West Frisian phonology")
+g > ɡ / [dtskpf]_ | ch_
 gg > ɡ
 gg > ɣ / _ə
 h > h
@@ -125,7 +131,7 @@ ng > ŋ
 nk > ŋk
 o > o
 o > o / [jr]_ch
-o > ɔ / _(ch|kj|rt|r#|p#)
+o > ɔ / _(ch|kj|rt|r#|p#) | hart_g
 o > oː / _{C}[aeouiyə] | #{C}*_# | _#
 oa > oə̯
 oa > wa / _({CC}|Rtsj|rch) | _r[mpkfgbv]
@@ -190,7 +196,7 @@ y > yː / _(z|v|ɣ)
 -1 eː / {PV}{*}*_[l]#
 -1 ɛ / {PV}{*}*r_i̯#
 -1 øː / {PV}{*}*_s#
--1 / {PV}{*}*[slrtmn]_nt#
+-1 (a|aː|ɛ|ɛː|eː|ɪ|i|iː|o|oː|ɔ) / {PV}{*}*[slrtmn]_nt#
 2 / #(b|f|ɡ|t)ə(r|l)?{*}*_
 initial
 

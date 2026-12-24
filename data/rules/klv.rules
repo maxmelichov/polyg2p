@@ -1,0 +1,148 @@
+// Maskelynes (Uluveu, south-east Malakula, Vanuatu): letters with a tilde are labialised, b d g have a nasal before them, h is x.
+// Source: Wikipedia "Maskelynes language" (after D. Healey 2013): alphabet with the sound of each letter, and the variants.
+// At the end of a word and before a consonant b d g are p t k without a nasal (one of the variants given), and the tilde letters lose their w before o and u and at the end.
+// v is ɸ at the end and before p t k s h. ǝy ǝw are i u. e is e at the end of a word.
+// Not in the spelling: the voiceless u at the end of some words. No description of word stress was found, so none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Maskelynes" (D. Healey), spelt with the alphabet above;
+// to 99, 100, 200 and 1000, others in Bislama; the source says that few people know them above 90. Zero is Bislama siro.
+name = Maskelynes
+alias = kuliviu maskelyne-islands uluveu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = bi
+
+[classes]
+V = a e i o u ə
+B = b b̃ d g h k l m m̃ n ŋ p p̃ r s t v ṽ
+
+[pre]
+ǝ > ə
+
+[map]
+a > ɑ
+e > e / _#
+e > ɛ
+ə > ə
+i > i
+o > o
+u > u
+əy > i
+əw > u
+b > p / _{B} | _#
+b > b / m_
+b > m b
+b̃ > p / _{B} | _#
+b̃ > m b / _[ou]
+b̃ > m bʷ
+d > t / _{B} | _#
+d > n d
+g > k / _{B} | _#
+g > ŋ ɡ
+gw > ŋ ɡ w
+h > x
+k > k
+l > l
+m > m
+m̃ > m / _[ou] | _#
+m̃ > mʷ
+n > n
+ŋ > ŋ
+p > p
+p̃ > p / _[ou] | _#
+p̃ > pʷ
+r > r
+s > s
+t > t
+v > ɸ / _[ptksh] | _#
+v > β
+ṽ > ɸ / _[ptksh] | _#
+ṽ > β / _[oubdgmnŋlrvwy]
+ṽ > βʷ
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: sua
+2: eru
+3: itor
+4: ivat
+5: erim
+6: məlevtes
+7: məlevru
+8: məlevtor
+9: məlapat
+10: səŋavur
+11: səŋavur pisan esua
+12: səŋavur pisan >>
+20: səŋavur vaha ru
+21: səŋavur vaha ru pisan >%u>
+30: səŋavur vaha tor
+31: səŋavur vaha tor pisan >%u>
+40: səŋavur vaha vat
+41: səŋavur vaha vat pisan >%u>
+50: səŋavur vaha rim
+51: səŋavur vaha rim pisan >%u>
+60: səŋavur vaha <<
+61: səŋavur vaha << pisan >%u>
+70: səŋavur vaha <<
+71: səŋavur vaha << pisan >%u>
+80: səŋavur vaha <<
+81: səŋavur vaha << pisan >%u>
+90: səŋavur vaha <<
+91: səŋavur vaha << pisan >%u>
+100: sab tosua
+101: =%pure=
+200: sab toru
+201: =%pure=
+1000: nəlai tosua
+1001: =%pure=
+%u
+1: esua
+2: =%card=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

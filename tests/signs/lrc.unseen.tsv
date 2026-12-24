@@ -1,0 +1,2 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lrc.tsv; number words: data/rules/lrc.rules)
+9	8 €	هٱشت یورو	rows eur

@@ -1,0 +1,35 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plws minws		CLDR 50 common/annotations/cy.xml
+ge	mwy na neu’n gyfartal		CLDR 50 common/annotations/cy.xml
+le	llai na neu’n gyfartal		CLDR 50 common/annotations/cy.xml
+gt	mwy na		CLDR 50 common/annotations/cy.xml
+lt	llai na		CLDR 50 common/annotations/cy.xml
+ne	ddim yn gyfartal		CLDR 50 common/annotations/cy.xml
+approx	tua	before a number; CLDR bron yn gyfartal names the sign	ordinary usage
+times	lluosi	name of the operation	CLDR 50 common/annotations/cy.xml; data/rules/cy.rules
+div	rhannu	name of the operation	CLDR 50 common/annotations/cy.xml
+eq	yn hafal i	CLDR: cyfartal i	data/rules/cy.rules
+plus	plws		CLDR 50 common/annotations/cy.xml; data/rules/cy.rules
+minus	minws		CLDR 50 common/annotations/cy.xml; data/rules/cy.rules
+hash	rhif		CLDR 50 common/annotations/cy.xml
+percent	y cant		CLDR 50 common/main/cy.xml; data/rules/cy.rules
+permille	permille		CLDR 50 common/main/cy.xml
+degc	gradd Celsius|radd Celsius|gradd Celsius	forms: zero|one|other	CLDR 50 common/main/cy.xml
+degf	radd Fahrenheit|gradd Fahrenheit	forms: one|other	CLDR 50 common/main/cy.xml
+deg	gradd|radd|radd|gradd|gradd|gradd	forms: zero|one|two|few|many|other	CLDR 50 common/main/cy.xml; data/rules/cy.rules
+at	at		CLDR 50 common/annotations/cy.xml; data/rules/cy.rules
+amp	a		CLDR 50 common/main/cy.xml; data/rules/cy.rules
+slash	slaes		CLDR 50 common/annotations/cy.xml
+underscore	llinell isel		CLDR 50 common/annotations/cy.xml
+dot	dot		CLDR 50 common/annotations/cy.xml
+sq2	metr sgwâr		CLDR 50 common/main/cy.xml
+cube	metr ciwbig		CLDR 50 common/main/cy.xml
+decimal	pwynt		data/rules/cy.rules
+date_order	dmy		CLDR 50 common/main/cy.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Ionawr;Chwefror;Mawrth;Ebrill;Mai;Mehefin;Gorffennaf;Awst;Medi;Hydref;Tachwedd;Rhagfyr		CLDR 50 common/main/cy.xml
+weekdays	Llun|Ll=Dydd Llun;Maw|Ma=Dydd Mawrth;Mer|Me=Dydd Mercher;Iau|Ia=Dydd Iau;Gwen|Gw=Dydd Gwener;Sad|Sa=Dydd Sadwrn;Sul|Su=Dydd Sul		CLDR 50 common/main/cy.xml
+million_abbr	bn=biliwn;B=biliwn;M=miliwn		CLDR 50 common/main/cy.xml
+usd	doler		data/rules/cy.rules
+eur	ewro		CLDR 50 common/main/cy.xml; data/rules/cy.rules
+gbp	punt	CLDR: bunt Prydain|bunt Prydain|punt Prydain	data/rules/cy.rules

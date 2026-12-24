@@ -1,0 +1,88 @@
+// Uneapa (Bali, Bali-Vitu), West New Britain, Papua New Guinea.
+// Source: Wikipedia "Uneapa language" (letters, sounds, stress on the penult): v is β, h ɣ, ng ŋ, z z; b d g have a nasal before them inside a
+// word (gobu ɡombu). t before i may be t͡s, v before a o u may be w: free variants, not written.
+// No source for number words was found, so there are none.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Uneapa
+alias = bali-vitu unea bbn-pg
+script = Latn
+thousands = ,
+numbers = tpi
+gold = bbn_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ m n ŋ ɲ l r ɾ s h f x ʃ w j ʔ z ɟ t͡ʃ d͡ʒ t͡ɕ ħ ɣ q
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+b > m b / {V}_
+c > k
+d > d
+d > n d / {V}_
+f > p
+g > ɡ
+g > ŋ ɡ / {V}_
+h > ɣ
+j > z
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > β
+w > β
+x > k s
+y > i
+z > z
+ɣ > ɣ
+ʼ > 0
+- > 0
+
+[stress]
+penult
+
+[clitics]
+a
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

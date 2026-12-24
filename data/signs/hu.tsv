@@ -1,0 +1,55 @@
+# hu: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plusz-mínusz		CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+ge	nagyobb vagy egyenlő	number unchanged; mint may stand before the number	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+le	kisebb vagy egyenlő	number unchanged	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+gt	nagyobb, mint	number unchanged	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+lt	kisebb, mint	number unchanged	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+ne	nem egyenlő	number unchanged	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+approx	körülbelül	before a number (körülbelül száz); between two numbers CLDR has közelítőleg egyenlő	hu.wiktionary.org, körülbelül; CLDR annotations/hu.xml
+times	unknown	the suffix -szor -szer -ször goes on the first number (háromszor négy); szorozva needs the instrumental of the second (néggyel)	-
+times_dim	szor	suffix on the first number as in multiplication (két méterszer egy méter); not found for sizes in an opened source, -ször két is the reading of the bare sign	hu.wikipedia.org, Matematikai szimbólumok listája
+div	osztva	instrumental after it (negyvennyolc osztva hattal); per in fractions	hu.wikipedia.org, Matematikai szimbólumok listája
+eq	egyenlő	number unchanged	CLDR annotations/hu.xml; hu.wikipedia.org, Matematikai szimbólumok listája
+plus	plusz	in addition also meg	hu.wikipedia.org, Matematikai szimbólumok listája
+minus	mínusz		CLDR annotations/hu.xml; CLDR rbnf/hu.xml
+hash	unknown	the sign itself is kettőskereszt or számjel; before a number szám after it (hetes szám) or an ordinal is likely, no source for a reading	CLDR annotations/hu.xml; hu.wikipedia.org, Számjel
+percent	százalék	does not change after a number	CLDR main/hu.xml units
+permille	ezrelék	does not change	CLDR main/hu.xml units
+degc	Celsius-fok	does not change	CLDR main/hu.xml units
+degf	Fahrenheit-fok	does not change	CLDR main/hu.xml units
+deg	fok	does not change	CLDR annotations/hu.xml
+at	kukac	CLDR kukacjel	CLDR annotations/hu.xml
+amp	és	CLDR és jel	CLDR annotations/hu.xml
+slash	per	in paths, addresses, fractions and house numbers; perjel is the name of the sign	ordinary usage
+underscore	aláhúzásjel	also alsókötőjel, alulvonás; in speech alsó vonás	CLDR annotations/hu.xml; hu.wikipedia.org, Alsókötőjel
+dot	pont		CLDR annotations/hu.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	egy az ötvenezerhez: article (a before a consonant, az before a vowel) and the ending -hoz -hez -höz; not found in an opened source, so better left as two numbers	-
+colon_score	-	two numbers with nothing between	-
+ratio_cue	arány;arányban;aránya;képarány;méretarány;méretarányú;lépték		hu.wikipedia.org, Arány; hu.wikipedia.org, Képarány
+range	{}-tól {}-ig	suffixes, by vowel harmony -tól/-től, always -ig (tizenkettőtől tizennyolcig); the rules call the long dash valamitől valameddig. For pages and years the two numbers side by side are also read	ordinary usage
+range_cue	oldal;oldalak;oldalon;lap;lapon;osztály;fejezet;század;év	in Hungarian the noun usually follows (a 10–12. oldalon)	ordinary usage
+range_date	{}-tól {}-ig	december huszonötödikétől január huszonhetedikéig	ordinary usage
+sq2	négyzetméter	does not change	CLDR main/hu.xml units
+cube	köbméter	does not change	CLDR main/hu.xml units
+decimal	egész	38,6 = harmincnyolc egész hat tized: the source also names the place (tized, század); the short form without it (három egész öt) is in CLDR	CLDR rbnf/hu.xml
+thousands	space	from five digits; a period is allowed	CLDR main/hu.xml numbers
+months	január;február;március;április;május;június;július;augusztus;szeptember;október;november;december	one form	CLDR main/hu.xml dates
+weekdays	h=hétfő;k=kedd;sze=szerda;cs=csütörtök;p=péntek;szo=szombat;v=vasárnap	one-letter forms only in timetables next to another weekday	CLDR main/hu.xml dates
+date_order	ymd	y. MM. dd.; without a year month then day (02. 28.)	CLDR main/hu.xml dates
+date_form	[{year} ]{month} {day_ord}	the day is an ordinal with the possessive ending: február huszonnyolcadika, first = elseje; in the sense on the day huszonnyolcadikán, elsején	CLDR main/hu.xml dates
+date_cue	-	Hungarian puts suffixes after the date, no word before it	-
+time_full	{h} óra	hét óra; at = hét órakor	CLDR annotations/hu.xml; CLDR main/hu.xml units
+time_form	{h} óra {m} perc	at = tíz óra huszonöt perckor	ordinary usage
+time_zero	nulla óra {m} perc		CLDR main/hu.xml units
+time_cue	reggel;este;délután;délelőtt;éjjel;du;de	words of the day that stand before a time; the case ending stands after it (10.35-kor)	ordinary usage
+hour_word	óra;órakor;kor;perckor		ordinary usage
+duration_form	{m} perc {s} másodperc	no plural after numbers	CLDR main/hu.xml units
+half	fél		CLDR rbnf/hu.xml
+quarter	negyed	egy negyed as a noun	ordinary usage
+threequarter	háromnegyed		ordinary usage
+number_abbr	sz.=szám;№=szám	stands after the ordinal (5. sz. = ötödik szám); full word not found in an opened source	ordinary usage
+abbr	i. e.=időszámításunk előtt;i. sz.=időszámításunk szerint;Kr. e.=Krisztus előtt;Kr. u.=Krisztus után;kb.=körülbelül;pl.=például;stb.=s a többi;ill.=illetve;ún.=úgynevezett;dr.=doktor;prof.=professzor;u.=utca;du.=délután;de.=délelőtt;pH=pé há	stb. is also written satöbbi; the era, stb. and kb. from the sources, the others are the common orthographic ones	CLDR main/hu.xml dates; hu.wiktionary.org, kb.; hu.wiktionary.org, stb.
+million_abbr	M=millió;bn=milliárd;mrd=milliárd;e=ezer	does not change	CLDR main/hu.xml numbers
+ext_said	unknown	no source	-
+section	szakasz	the word for § before a number	CLDR annotations hu

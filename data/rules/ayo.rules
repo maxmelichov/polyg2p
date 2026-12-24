@@ -1,0 +1,136 @@
+// Ayoreo (Ayoreode; Bolivia, Paraguay), the missionary spelling after Spanish: c / qu [k], g / gu [ɡ], j [h], jm jn jñ the voiceless nasals,
+// ng [ŋ], u at the start of a syllable (before a vowel, at the start of a word or after a vowel) [w], y (i at the end of a syllable) [j], r [ɹ]. A tilde (also a circumflex) is a nasal vowel.
+// b d g may start with a short nasal, y may be [d͡ʒ]; not written. Nasality of a whole word is only written where the spelling shows it.
+// Stress as the dictionary of 2011 gives it for this spelling: on the last syllable, on the last but one when the word ends in e, on the a of the diminutives -abi -abia; every other place has a
+// written accent. (Ciucci finds it to vary from speaker to speaker; the last of several written accents is the main one here, our choice.) In the spelling of Paraguay the accents are often left out.
+// h is silent and only parts two vowels; r is silent for many speakers too, but kept. The apostrophe is ʔ; at the end of a word it is only heard before a pause and not read here.
+// Numbers: 1 to 20 on hands and feet (six = one from the other hand) after S. G. Durante in Chan's "Numeral Systems of the World's Languages", in the letters of Spanish
+// Wikipedia (chojmara, gare, gadioc, gagajni); above twenty the Spanish words (borrowed: he found nobody who remembered how to go on).
+// Sources: M. E. Morarie, Diccionario Ayoré – Español (2011; ayore.org), pages 12 to 15: letters, accents, glottal stop; L. Ciucci, introduction to a collection of Ayoreo texts (2014; phonemes with letters after Bertinetto 2009, nasality, accent);
+// Wikipedia "Ayoreo language" and Spanish Wikipedia "Idioma ayoreo".
+name = Ayoreo
+alias = ayore ayoreode moro
+script = Latn
+status = unmeasured
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[classes]
+v = a e i o u á é í ó ú ã ẽ ĩ õ ũ
+c = b c d f g h j k l m n ñ p q r s t v x y z
+
+[pre]
+â > ã
+ê > ẽ
+î > ĩ
+ô > õ
+û > ũ
+ü > w
+
+[map]
+a > a
+á > ˈa
+ã > ã
+ã́ > ˈã
+e > e
+é > ˈe
+ẽ > ẽ
+ẽ́ > ˈẽ
+i > i
+í > ˈi
+ĩ > ĩ
+ĩ́ > ˈĩ
+i > j / {v}_ | #_{v}
+o > o
+ó > ˈo
+õ > õ
+ṍ > ˈõ
+u > u
+ú > ˈu
+ũ > ũ
+ṹ > ˈũ
+u > w / #_{v} | {v}_{v} | h_{v}
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíẽĩ]
+gui > ɡ i
+h > 0
+ʼ > ʔ
+ʼ > 0 / _#
+j > h
+jm > m̥
+jn > n̥
+jñ > ɲ̥
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ng > ŋ
+ngu > ŋ / _[eiéíẽĩ]
+ngui > ŋ i
+p > p
+qu > k
+qui > k i
+q > k
+r > ɹ
+s > s
+t > t
+v > b
+w > w
+x > h
+y > j
+z > s
+
+[stress]
+penult a / _bi#
+antepenult a / _bia#
+penult / _{*}*e#
+final
+
+[words]
+// frequent words whose accent is not written
+jeta hˈeta
+ujeta uhˈeta
+ujetiga uhˈetiɡa
+jecute hˈekute
+jĩrique hˈĩɹike
+jĩraque hˈĩɹake
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: chojmára
+2: gáre
+3: gadióc
+4: gagájni
+5: chéjna yijmánai
+6: chojmára iji ti
+7: gáre iji ti
+8: gadióc iji ti
+9: gagájni iji ti
+10: chéjna yijmánayone
+11: chojmára yirídai
+12: gáre yirídai
+13: gadióc yirídai
+14: gagájni yirídai
+15: chéjna yirídai
+16: chojmára yirídai uñai
+17: gáre yirídai uñai
+18: gadióc yirídai uñai
+19: gagájni yirídai uñai
+20: chéjna ayóre chojmára

@@ -50,13 +50,15 @@ from a tag alone (r or no r, BATH, LOT, yod, mergers).
 - `en-sc`: rhotic; LOT = THOUGHT `ɔ`; TRAP = PALM `a`; FOOT = GOOSE `u`; FACE `eː`, GOAT `oː`;
   no flap, `tən` in kitten; yod kept (new, during); wh as `ʍ` (which, somewhere); hurry `ʌ`,
   marry `a` against merry `ɛ`, squirrel `ɪ`; British word forms (herb with h, tomato, vase,
-  schedule, lieutenant, -ile).
+  schedule, lieutenant, -ile); fern `ɛɹ`, fir `ɪɹ`, fur `ʌɹ`; north and story with a short `ɔɹ`.
 - `en-ie`: rhotic; FACE `eː`, GOAT `oː`; no flap, `tən` in kitten; yod kept; wh as `ʍ`; hurry,
   marry, squirrel and the British word forms as in `en-sc`.
-- `en-ca`: American with THOUGHT merged into LOT / PALM (`kˈɑːt` for caught, `ɑːn` for on).
+- `en-ca`: American with THOUGHT merged into LOT / PALM (`kˈɑːt` for caught, `ɑːn` for on); sorry, tomorrow, borrow
+  and sorrow with the vowel of story (`sˈɔːɹi`).
 
 Not done: letter names (Z stays "zee"), British number wording ("one hundred and five"),
-function words of `en-sc` / `en-ie` (was, what stay American), and a homograph whose British
+function words of `en-sc` / `en-ie` (was, what stay American), the length mark of `iː` in `en-sc` (Scottish vowel
+length depends on the next sound), and a homograph whose British
 reading the list does not hold (contrast) keeps the American reading run through the rules.
 
 ## The `en-gb` word list

@@ -1,7 +1,9 @@
 // Southern (Kolyma, Forest) Yukaghir, Cyrillic spelling of U. Ado: ҕ [ʁ], ҥ [ŋ], х [q], дь [d͡ʑ], ль нь palatal, long vowels
 // doubled. After the first syllable a short open э or о is reduced to [ə], unless the word is two short open syllables.
-// Stress: the last heavy syllable (long vowel, diphthong, closed), else the second one.
+// Stress: the last heavy syllable (long vowel, diphthong, closed), else the last syllable, ə too (шоромо /ʃoroˈmə/; ru.wikipedia.org
+// "Южноюкагирский язык", after Maslova).
 // Sources: Wikipedia "Southern Yukaghir language" (after Maslova 2003); Chan, Numeral Systems (I. Nagasaki, 2019; number words).
+// Letters of the books of 1993 and 2013 as well: ӷ ӈ ԝ сь (ru.wikipedia.org "Юкагирская письменность").
 name = Southern Yukaghir
 alias = yux-kolyma
 script = Cyrl
@@ -15,9 +17,11 @@ c = б в г ҕ д ж з й к л м н ҥ п р с т ф х ц ч ш щ ь
 N = a aː e eː i iː ɪ o oː ø øː u uː ə ɨ ɨː ie̯ uø̯
 S = a e i ɪ o ø u ə ɨ
 L = aː eː iː oː øː uː ɨː ie̯ uø̯
-C = p b t d t͡ɕ d͡ʑ k ɡ q ʁ m n ɲ ŋ w f s z ʃ ʒ x l ʎ r j t͡s fʲ i̯ u̯
+C = p b t d t͡ɕ d͡ʑ k ɡ q ʁ m n ɲ ŋ w f s z ʃ ʒ x l ʎ r ɕ j t͡s fʲ i̯ u̯
 
 [pre]
+ӷ > ҕ
+ԝ > в
 ӈ > ҥ
 ң > ҥ
 ғ > ҕ
@@ -64,6 +68,7 @@ C = p b t d t͡ɕ d͡ʑ k ɡ q ʁ m n ɲ ŋ w f s z ʃ ʒ x l ʎ r j t͡s fʲ i�
 п > p
 р > r
 с > s
+сь > ɕ
 т > t
 у > u
 уу > uː
@@ -98,7 +103,7 @@ last {L}
 last / _i̯ | _u̯
 last / _{C}#
 last / _{C}{C}
-2
+last
 
 [num]
 %main
@@ -149,3 +154,20 @@ last / _{C}{C}
 
 [symbols]
 + = плюс
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

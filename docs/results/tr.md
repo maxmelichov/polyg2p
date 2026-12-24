@@ -16,9 +16,7 @@ palatal k/g, aspiration, length and the several spellings of ğ are folded;
 | whole gold lexicon (11 582 words, uniform) | 98.7% | 0.3% | 98.7% | 0.3% |
 
 Turkish spelling is phonemic, so both systems sit at the ceiling of this gold.
-The *only* frequent words espeak gets and we don't are `I`, `Irak`, `Ilgaz`,
-`Ilgın`, `Işıktan`: capital dotless `I` reaches `tr::word` already lower-cased
-by Rust's `to_lowercase` as `i` (see "Known gaps"). The one word we get and
+(Capital dotless `I`, as in `Irak`, was read `i` when this table was made; it is `ɯ` now.) The one word we get and
 espeak doesn't is `Kocaeli` (espeak reads `ae` as `ɛj`).
 
 Remaining mismatches on the full lexicon are gold artefacts and foreign words:
@@ -64,12 +62,6 @@ Speed: 20k words in 0.05 s (CLI, single core).
 
 ## Known gaps
 
-* **Capital dotless I.** `lib.rs` lower-cases tokens with Rust's
-  `str::to_lowercase`, which maps `I` → `i` (Turkish needs `ı`) and `İ` →
-  `i̇` (handled: the combining dot is dropped). All-caps or capitalised
-  `I…` words (`Irak`, `ISPARTA`, `Işık`) are therefore read with dotted `i`.
-  Fix outside this module: lower-case Turkish tokens with `I` → `ı`, `İ` → `i`
-  before calling `tr::word`.
 * Stress for negative `-ma/-me` is decided by surface shape (consonant-final
   stem + verbal suffix chain), so a few nouns are pre-stressed (`hurma` and
   friends are in the lexicon; others may slip).
@@ -99,3 +91,11 @@ case 12 of 33 (6, 11). Long vowels of Arabic and Persian loans are written in op
 false length on 86 of 9 819 (before 48); on test 112 of 289 (before 47), false 20 of 2 417 (before 17).
 
 **The gain in stress is mostly the root list, and the list was completed on dev**: on test the types gain only 0.3 points.
+
+## 2026-12-23
+
+- An acronym with an ending keeps its letter names (`ABD'nin`, `TBMM'de`; TDK, Kısaltmalar), one read as a word stays a word (`NATO'nun`). Roman numerals are ordinals: `XIX. yüzyıl`, `II. Abdülhamit`, `I. Dünya Savaşı` (tr.wikipedia.org Roma_rakamları).
+
+## 2026-12-23: faults of the text pass
+
+tel. telefon, yak. yaklaşık.

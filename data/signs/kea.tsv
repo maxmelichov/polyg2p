@@ -1,0 +1,21 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	más		data/rules/kea.rules
+minus	ménus		data/rules/kea.rules
+percent	pursentu		CLDR 50 common/main/kea.xml; data/rules/kea.rules
+permille	pur mil		CLDR 50 common/main/kea.xml
+degc	grau Celsius		CLDR 50 common/main/kea.xml
+degf	grau Fahrenheit		CLDR 50 common/main/kea.xml
+deg	grau		CLDR 50 common/main/kea.xml
+amp	i		CLDR 50 common/main/kea.xml; data/rules/kea.rules
+sq2	metru kuadradu		CLDR 50 common/main/kea.xml
+cube	metru kúbiku		CLDR 50 common/main/kea.xml
+decimal	vírgula		data/rules/kea.rules
+date_order	dmy		CLDR 50 common/main/kea.xml
+date_form	{d} di {month}[ di {year}]		data/dates.txt
+months	Janeru;Febreru;Marsu;Abril;Maiu;Junhu;Julhu;Agostu;Setenbru;Otubru;Nuvenbru;Dizenbru		CLDR 50 common/main/kea.xml
+weekdays	sig|si=sigunda-fera;ter|te=tersa-fera;kua|ku=kuarta-fera;kin|ki=kinta-fera;ses|se=sesta-fera;sab|sa=sábadu;dum|du=dumingu		CLDR 50 common/main/kea.xml
+duration_form	{h} ora {m} minutu		CLDR 50 common/main/kea.xml
+million_abbr	unknown	CLDR: bn=mil milhãu;MM=mil milhãu;M=milhãu; a letter that the rule file does not read	CLDR 50 common/main/kea.xml
+usd	dola	CLDR Dola merkanu; skudu is the escudo, which has the sign $ after the number in Cape Verde	corrected: word after a number; CLDR 50 common/main/kea.xml
+eur	éuru	CLDR: euro	data/rules/kea.rules
+gbp	Libra britániku		CLDR 50 common/main/kea.xml

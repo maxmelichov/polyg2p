@@ -1,0 +1,142 @@
+// Xong (Western Xiangxi Miao, Ghao Xong; Hunan, China) in the Latin alphabet of 1956.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Xong_language: tables of the spelling with a sound for every initial and final, and the six tone letters at the end of the syllable: b ˦˥, x ˨˩, d ˦, l ˨, t ˥˧, s ˦˨.
+// b d g z j are plain, p t k c q aspirated, nb nd ngg … prenasalised, hm hn hl aspirated m n l; gh kh q qʰ, zh ch nh ʈ ʈʰ ɳ. bl pl ml are written pɹ pɹʰ mɹ here.
+// The page marks a part of its vowel table "dubious". gu ku ngu before a vowel are k kʰ ŋ and u: the labial kʷ of the sound table is not told apart.
+// In words of several syllables written together the letter after a vowel, n or ng is the tone when another consonant follows.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Xiangxi-West.htm (the numbers in IPA with five-step tones), spelled with the alphabet here, its tones 33 and 31 as l and x: 1 to 30, the tens, 100,
+// 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice, no source for the language says so.
+name = Xong
+alias = xiangxi-miao ghao-xong qo-xiong western-xiangxi-miao
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t w x y z
+T = 1 2 3 4 5 6
+
+[pre]
+b > 1 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+x > 2 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+d > 3 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+l > 4 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+t > 5 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+s > 6 / {V}_({C}|#) | {V}n_({C}|#) | {V}ng_({C}|#)
+
+[map]
+1 > ˦˥
+2 > ˨˩
+3 > ˦
+4 > ˨
+5 > ˥˧
+6 > ˦˨
+b > p
+p > pʰ
+nb > mp
+np > mpʰ
+m > m
+hm > m̥ʰ
+bl > pɹ
+pl > pɹʰ
+npl > mpɹʰ
+ml > mɹ
+d > t
+t > tʰ
+nd > nt
+nt > ntʰ
+hl > l̥ʰ
+l > l
+n > n
+hn > n̥ʰ
+z > t͡s
+c > t͡sʰ
+nz > nt͡s
+nc > nt͡sʰ
+s > s
+f > f
+j > t͡ɕ
+q > t͡ɕʰ
+nj > ɲt͡ɕ
+nq > ɲt͡ɕʰ
+x > ɕ
+y > ʑ
+zh > ʈ
+ch > ʈʰ
+nzh > ɳʈ
+nch > ɳʈʰ
+sh > ʂ
+r > ʐ
+nh > ɳ
+g > k
+k > kʰ
+ngg > ŋk
+nk > ŋkʰ
+gh > q
+kh > qʰ
+ngh > ɴq
+nkh > ɴqʰ
+ng > ŋ
+w > w
+h > h
+a > ɑ
+e > e
+i > i
+o > o
+u > u
+ea > a
+ao > ɔ
+eu > ɤ
+ou > ɯ
+an > ɛ
+en > en
+ang > ɑŋ
+ong > oŋ
+in > ien
+un > uen
+ei > ei
+iu > iu
+ia > iɑ
+io > io
+ie > ie
+iea > ia
+iao > iɔ
+ieu > iɤ
+iou > iɯ
+ian > iɛ
+iang > iɑŋ
+iong > ioŋ
+ua > uɑ
+ue > ue
+ui > uei
+uea > ua
+ueu > uɤ
+uou > uɯ
+uan > uɛ
+uang > uɑŋ
+v > v
+
+[stress]
+none
+
+[num]
+1: ad
+2: oub
+3: bub
+4: bleib
+5: blab
+6: zhaot
+7: jongs
+8: yil
+9: jox
+10: gul
+11: ad gul >>
+20: oub gul[ >>]
+30: bub gul[ >>]
+40/10: << gul[ >>]
+100: ad beat[ >>]
+200: << beat[ >>]
+1000: ad canb[ >>]
+2000: << canb[ >>]

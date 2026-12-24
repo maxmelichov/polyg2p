@@ -2,7 +2,8 @@
 
 Rules in `data/rules/gil.rules`, the present spelling. `b` is p, `bw` pʷ, `mw` mʷ, `ng` ŋ, `w` β, `t` s before i; double letters are long.
 
-Sources: Wikipedia "Gilbertese language"; Omniglot, numbers in Kiribati; the number words 1 to 10 checked with a Tatoeba sentence.
+Sources: Wikipedia "Gilbertese language"; Blevins and Harrison 1999 as quoted in V. Martínez-Paricio, ROA 1304, and Lee and Timee, "Aspects of the Kiribati grammar" (stress);
+S. Harrison in "Numeral Systems of the World's Languages" (Chan, Numeralbank copy).
 
 ## Scores
 
@@ -18,5 +19,6 @@ Indicative only: 12 Wiktionary entries. There is no collapse file.
 
 ## Known gaps
 
-* No description of the stress rule was at hand; the file puts it on the mora before the last.
+* Stress is on the mora before the last, so a closed last syllable has it (`kamˈea`, `pukˈin`; added after the scores above). The weaker feet of long words are
+  not marked. 3000 to 9000 are built like the tens.
 * Loans and some words keep t before i (`iti`); the file reads s.

@@ -1,0 +1,97 @@
+// Ledo Kaili (Palu, Central Sulawesi, Indonesia), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Ledo_Kaili_language: the consonants, and "Writing and orthography": the spelling follows the Indonesian rules of 1975, c t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ, y j, ʼ ʔ between
+// like vowels; f q x stand in loans. mp nt mb nd nj ngg are single prenasalised stops, given as nasal and stop. e is ɛ or e: e here.
+// v is v; the number list has β.
+// Stress: "word-level stress on the penultimate syllable"; the secondary stress is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kaili-Ledo.htm (D. Evans): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there, spelled with these letters here. 300 to 900 and
+// 3000 to 9000 are built like the tens (talu- pata- lima-), and what follows them stands behind without a joining word: our guess.
+// No word for zero was found.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Ledo Kaili
+alias = kaili ledo kaili-ledo
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`] > ʼ
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+nj > nd͡ʒ
+nc > nt͡ʃ
+ngg > ŋɡ
+nk > ŋk
+o > o
+p > p
+q > k
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+x > ks
+y > j
+z > z
+ʼ > ʔ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+
+[stress]
+penult
+
+[num]
+%spellout
+1: sangu
+2: randua
+3: tatalu
+4: ampa
+5: alima
+6: aono
+7: papitu
+8: uvalu
+9: sasio
+10: sapulu[ >>]
+20: <%b<pulu[ >>]
+100: saatu[ >>]
+200: <%b<atu[ >>]
+1000: sanjobu[ >>]
+2000: <%b<njobu[ >>]
+10000/1000: << njobu[ >>]
+%b
+1: sa
+2: ro
+3: talu
+4: pata
+5: lima
+6: ono
+7: pitu
+8: valu
+9: sio
+10: =%spellout=

@@ -1,15 +1,19 @@
 // Kashmiri (ks) in the Perso-Arabic script with the vowel signs of the standard orthography (Valley dialect, Srinagar).
 // Sources: K. Wali & O. N. Koul, Kashmiri: A Cognitive-Descriptive Grammar (1997), ch. 5; Wikipedia "Kashmiri language"
-// (phonology, Perso-Arabic script); Omniglot. All vowels are written when the text has its signs; text without them
+// (phonology, Perso-Arabic script). All vowels are written when the text has its signs; text without them
 // is read with what is there. ق خ غ are k kʰ ɡ as in the spoken language. Palatalization (ؠ) is ʲ, before a consonant ʲa.
+// Numbers: Wiktionary, number list and category of numerals for Kashmiri (vowelled spelling; ژَتٕجِہہ 40 with the vowel of Koul); O. N. Koul in E. Chan, "Numeral Systems
+// of the World's Languages" (1 to 30, tens, 100, 1000) agrees.
 // Stress: the first long vowel that is not in the last syllable, else the first syllable (Wali & Koul 5.1.4).
+// Devanagari (used by Kashmiri Hindus) is read by the same file, in the spellings of 2002 and 2009: letters and vowel signs after Wikipedia "Kashmiri language"
+// (Unicode L2/09-369, L2/09-377), which write every vowel; the last inherent vowel is not said (Hindi Wikipedia "कश्मीरी भाषा": "पदान्त अ बोला नहीं जाता").
 name = Kashmiri
-alias = kas ks-arab
+alias = kas ks-arab ks-deva
 script = Arab
-gold = kas_arab_broad
-decimal = اعشاریہ
+gold = kas_arab_broad kas_deva_broad
+decimal = اَعشارِیَہ
 thousands = ,
-minus = منفی
+minus = مَنٛفی // both are the Urdu words; their vowel signs are ours
 
 [classes]
 // consonant letters, vowel signs, long-vowel phones
@@ -18,6 +22,12 @@ S = َ ِ ُ ٔ ٕ ٟ
 L = aː eː iː oː uː əː ɨː
 P = a e i o u ɔ ə ɨ aː eː iː oː uː əː ɨː ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
 T = ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
+
+// Devanagari: consonants with their sounds, vowel signs
+CD = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह च़ छ़ ज़ ड़ ढ़ क़ ख़ ग़ फ़
+PD = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l ʋ ʃ ʃ s h t͡s t͡sʰ z ɽ ɽʱ k kʰ ɡ f
+SD = ा ि ी ु ू ृ ॆ े ै ॊ ो ौ ॅ ॉ ऺ ऻ ॏ ॖ ॗ ् ़
+PV = a e i o u ɔ ə ɨ aː eː iː oː uː ɔː əː ɨː əi̯
 
 [pre]
 ك > ک
@@ -119,6 +129,8 @@ T = ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
 اۄ > ɔ
 ۍ > ʲ
 و > oː
+// before a و with its own vowel sign it is the vowel (زٕتووُہ zɨtoːʋuh)
+و > oː / {K}_و{S}
 و > ʋ / #_ | _{S} | {S}_ | _[اٲیۍو] | [اٲیٗ]_
 و > ʋ / _ے{*}
 وٗ > uː
@@ -129,18 +141,19 @@ T = ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
 وٚ > o
 اوٚ > o / #_
 ی > eː
+ی > j / _ہِ#
+ی > ʲ / {K}_[ۆۄ]
 ی > j / #_ | _{S} | _[اٲوۆۄ] | {S}_
 ی > iː / _#
 یٖ > iː
 یٖ > jiː / #_
 ییٖ > jiː
 ایٖ > iː / #_
-ای > eː / #_
 ای > iː / #_#
+ای > eː / #_
 یٚ > e
 ایٚ > e / #_
 یٛ > ʲ / {K}_
-ی > ʲ / {K}_[ۆۄ]
 یُ > ju
 ے > eː
 ے > j / {S}_ | [اآٲۄو]_
@@ -159,7 +172,61 @@ T = ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
 // n with the mark of no vowel: a nasal vowel, with a nasal consonant after a short one
 نٛ > ɴ
 
+// Devanagari in the spellings of 2002 (ॲ ऑ, व्व) and 2009 (ॳ ॴ ॵ)
+अ > a
+आ > aː
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ऋ > ri
+ऎ > e
+ए > eː
+ऐ > əi̯
+ऒ > o
+ओ > oː
+औ > ɔː
+(ॲ|ॳ|ऍ) > ə
+(ऑ|ॴ) > əː
+ॵ > ɔ
+ॶ > ɨ
+ॷ > ɨː
+ा > aː
+ि > i
+ी > iː
+ु > u
+ू > uː
+ृ > ri
+ॆ > e
+े > eː
+ै > əi̯
+ॊ > o
+ो > oː
+ौ > ɔː
+(ॅ|ऺ) > ə
+(ॉ|ऻ) > əː
+ॏ > ɔ
+ॖ > ɨ
+ॗ > ɨː
+् > 0
+़ > 0
+(ं|ँ) > ɴ
+ः > h
+// Cव without a vowel sign is Cɔ, also at the start (व्वतर); Cय at the end is a palatal consonant
+व्व > ʋɔ / #_~{SD}
+व्व > ʋ / #_
+्व > ɔ / {CD}_~{SD}
+्य > ʲ / {CD}_#
+्य > ʲa / {CD}_~{SD}
+्य > ʲ / {CD}_{SD}
+{CD} > {PD}
+{CD} > {PD}A / _~{SD}
+
 [post]
+// Devanagari: the inherent vowel is not said at the end of a word, nor between VC and CV
+A > 0 / _#
+A << 0 / ({PV}|A){PD}_{PD}({PV}|A)
+A > a
 // ɴ is n with the mark of no vowel: nasalization of a long vowel and before s ʃ z, else the nasal of its place
 aːɴ > ãː
 aː̃ > ãː
@@ -193,9 +260,129 @@ mono = yes
 first {L} / _{*}*{P}
 initial
 
+[words]
+// the Urdu word for the decimal sign: its last ہ is silent there
+اَعشارِیَہ aʃˈaːrija
+
 [clitics]
 تہٕ
 چھُ
 چھِ
 چھے
 مَنٛز
+
+[num]
+0: صِفَر
+1: اَکھ
+2: زٕ
+3: ترٛےٚ
+4: ژور
+5: پانٛژھ
+6: شےٚ
+7: سَتھ
+8: ٲٹھ
+9: نَو
+10: دٔہ
+11: کاہ
+12: باہ
+13: ترُٛواہ
+14: ژۄداہ
+15: پَنٛداہ
+16: شُراہ
+17: سَداہ
+18: اَرٕداہ
+19: کُنہٕ وُہ
+20: وُہ
+21: اَکہٕ وُہ
+22: زٕتووُہ
+23: ترٛۆوُہ
+24: ژۆوُہ
+25: پٕنٛژٕہ
+26: شَتہٕ وُہ
+27: سَتووُہ
+28: اَٹھووُہ
+29: کُنہٕ ترٕٛہ
+30: ترٕٛہ
+31: اَکہٕ ترٕٛہ
+32: دۄیہِ ترٕٛہ
+33: تیٚیہِ ترٕٛہ
+34: ژۄیہِ ترٕٛہ
+35: پانٛژٕ ترٕٛہ
+36: شیٚیہِ ترٕٛہ
+37: سَتہٕ ترٕٛہ
+38: اَرٕترٕٛہ
+39: کُنہٕ تٲجِہہ
+40: ژَتٕجِہہ
+41: اَکہٕ تٲجِہہ
+42: دۄیہِ تٲجِہہ
+43: تیٚیہِ تٲجِہہ
+44: ژۄیہِ تٲجِہہ
+45: پانٛژٕ تٲجِہہ
+46: شیٚیہِ تٲجِہہ
+47: سَتہٕ تٲجِہہ
+48: اَرٕتٲجِہہ
+49: کُنہٕ وَنٛزاہ
+50: پَنٛژاہ
+51: اَکہٕ وَنٛزاہ
+52: دُوَنٛزاہ
+53: ترُٛوَنٛزاہ
+54: ژُوَنٛزاہ
+55: پانٛژٕ وَنٛزاہ
+56: شُوَنٛزاہ
+57: سَتہٕ وَنٛزاہ
+58: اَرٕوَنٛزاہ
+59: کُنہٕ ہٲٹھ
+60: شیٹھ
+61: اَکہٕ ہٲٹھ
+62: دُ ہٲٹھ
+63: ترُٛہٲٹھ
+64: ژُہٲٹھ
+65: پانٛژٕ ہٲٹھ
+66: شُہٲٹھ
+67: سَتہٕ ہٲٹھ
+68: اَرٕہٲٹھ
+69: کُنہٕ سَتَتھ
+70: سَتَتھ
+71: اَکہٕ سَتَتھ
+72: دُسَتَتھ
+73: ترُٛسَتَتھ
+74: ژُسَتَتھ
+75: پانٛژٕ سَتَتھ
+76: شُسَتَتھ
+77: سَتہٕ سَتَتھ
+78: اَرٕسَتَتھ
+79: کُنہٕ شیٖتھ
+80: شیٖتھ
+81: اَکہٕ شیٖتھ
+82: دۄیہِ شیٖتھ
+83: ترٛیٚیہِ شیٖتھ
+84: ژۄیہِ شیٖتھ
+85: پانٛژٕ شیٖتھ
+86: شیٚیہِ شیٖتھ
+87: سَتہٕ شیٖتھ
+88: اَرٕشیٖتھ
+89: کُنہٕ نَمَتھ
+90: نَمَتھ
+91: اَکہٕ نَمَتھ
+92: دُنَمَتھ
+93: ترُٛنَمَتھ
+94: ژُنَمَتھ
+95: پانٛژٕ نَمَتھ
+96: شُنَمَتھ
+97: سَتہٕ نَمَتھ
+98: اَرٕنَمَتھ
+99: نَمہٕ نَمَتھ
+100: ہَتھ[ >>]
+200/100: << ہَتھ[ >>]
+800/100: << شَتھ[ >>]
+1000: << ساس[ >>]
+100000: << لَچھ[ >>]
+10000000: << کَرور[ >>]
+1000000000: << اَرَب[ >>]
+
+[units]
+// words: Wiktionary, the translation of kilometre; kilogram and gram as in Urdu (Unicode CLDR, ur)
+km = کِلومیٖٹَر
+m = میٖٹَر
+kg = کِلوگرام
+g = گرام

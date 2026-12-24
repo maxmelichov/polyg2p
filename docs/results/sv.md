@@ -1,8 +1,7 @@
 # Swedish (`sv`)
 
 Rules plus a built-in table of ~1 400 frequent irregular words, loans and compound parts
-(`src/sv.rs`, no model). Notation follows espeak-ng's `sv` voice so TTS
-models trained on espeak phonemes can consume the output; pronunciations
+(`src/sv.rs`, no model). Notation follows espeak-ng's `sv` voice; pronunciations
 follow Central Standard Swedish as transcribed by Wiktionary, and beat
 espeak where the two disagree. An optional lexicon `sv.lex` (WikiPron,
 CC BY-SA, built by `tools/sv_lex.py`) is loaded lazily from `$POLYG2P_DATA`.
@@ -50,6 +49,8 @@ gold has `ɛ` (`Abbe` `ˈabə`, gold `abɛ`), and NST's own conventions (vowel l
 syllables, `ɔ`/`ʊ`), not reading errors.
 
 ## Accuracy vs Wiktionary (WikiPron `swe_latn_broad.tsv`, 5 856 entries)
+
+The built-in table was chosen on this list, so the rows with it are in-sample.
 
 `tools/eval_acc.py sv` with `tools/collapse_sv.py` (strips tone accents
 `¹ ²`, consonant length, doubled consonants and narrow detail: ə/e/ɛ, æ/ɛ,
@@ -170,3 +171,32 @@ diacritics on the vowels).
 - `eval_acc.py --data` passes the directory to the CLI, but this module
   reads `sv.lex` from the `POLYG2P_DATA` environment variable (the module
   contract has no data-dir parameter for rule-based languages).
+
+## 2026-12-23
+
+*sh* at the start or the end of a name and before a consonant is `ʃ` (*Shri, Bush, Bishkeks*); *NSA-chefen* and *FN-hus* spell the acronym, and the second member has the weaker stress.
+
+## More readings (2026-12-23)
+
+- A Roman numeral after a ruler's name is an ordinal with the article: `Gustav III` den tredje, `Karl XII` den tolfte (sv.wikipedia.org Regentnummer).
+
+## Short u before the stress, compounds (2026-12-23)
+
+| WikiPron, dev | words | before | new fold, old rules | after |
+|---|---|---|---|---|
+| two thirds | 2,694 | 84.2% | 85.4% | 86.0% |
+| the other third | 1,349 | 82.4% | 83.6% | 84.1% |
+
+Both parts are development figures: the counts of the other third, and some of its words, were seen while rules were chosen.
+
+- u before the main stress is short `ɵ`: `kusin` kɵsˈiːn, `musik`, `Europa`. Source: sv.wikipedia.org "Svenska" (unstressed syllables are short). Other vowels were tested and did not gain.
+- -ska -sig -mig are endings, not the words ska, sig, mig, so `akademiska`, `flummig` are no compounds; -ta is a second part only after a particle (`återta`). This is a regularity of the list, without a source.
+- The e-form of an adjective in -nsk keeps `sk`: `amerikanske` amɛrɪkˈɑːnskə, `spanske` (added 2026-12-24, not measured).
+
+`tools/collapse_sv.py` removes tone accents written on one code point too, and gives a retroflex cluster one r. This is notation.
+
+Left: vowel length in names and loans, wrong about equally often in both directions.
+
+## 2026-12-23: faults of the text pass
+
+`21:a` is an ordinal; `1 249,90 kr` with the öre apart. `den 1/2 liter` is a half, `den 3/4` a date. `kl` without its point is klockan before a number; `1/4 liter` is a fjärdedels liter, `1/4 svarade` en fjärdedel.

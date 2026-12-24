@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ksf.tsv; number words: data/rules/ksf.rules)
+1	3 & 5	ráá rɨ̀ táàn	rows amp
+2	15/03/2026	ǹtɛ̀ʼ rɨ́ táàn ŋwíí akǝ ráá lə́ gwéy ɓɛ̄ɛ̄ rɨ̀ rɨ̀tín rɨ̀ táàfóʼ	rows date_order date_form months
+2	Date: 25/12	Date: rɨ̀tín rɨ̀ táàn ŋwíí akǝ ntɛk di bɛ́ɛ	rows date_order date_form months
+2	18/01	ǹtɛ̀ʼ rɨ́ táàráá ŋwíí a ntɔ́ntɔ	rows date_order date_form months
+2	20/07/1998	rɨ̀tín ŋwíí akǝ táabɛɛ lə́ gwéy rɨ̀ ɓə̀hɔ́ndɛ̀ táànìn rɨ̀ mə̀tín mə́nìn rɨ̀ ǹtɛ̀ʼ rɨ́ táàráá	rows date_order date_form months
+9	5 €	táàn mɔni mǝ á pɛrɛsǝ́	rows eur
+9	20 €	rɨ̀tín mɔni mǝ á pɛrɛsǝ́	rows eur

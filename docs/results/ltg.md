@@ -3,7 +3,7 @@
 Rule file `data/rules/ltg.rules`, no lexicon. Orthography of 2007. Notation: palatalized `Cʲ` before front vowels and through
 clusters, `æ ɛ` open and closed e, `ɨ` y, `uɔ iɛ` uo ie, `w` for v in the coda, `nts` for -ns. Initial stress.
 
-Sources: Wikipedia "Latgalian phonology", "Latgalian language" (after Nau 2011); Omniglot (numerals).
+Sources: Wikipedia "Latgalian phonology", "Latgalian language" (after Nau 2011); Wiktionary (Latgalian cardinal numbers, after Andronov 2008).
 
 | WikiPron `ltg_latn_narrow`, uniform | n | word acc broad / lang | PER broad / lang | espeak-ng lang |
 |---|---|---|---|---|
@@ -19,3 +19,6 @@ i-stems (`zivs`, `uops`); words stressed on a later syllable (`itei`); tones.
 
 Scored once at commit b79d1df. Changed since (dev 85.3% -> 85.3%): `+` plus and `£` muorcīnis corrected after the Latgalian Wikipedia,
 the word for the decimal comma removed (not attested there; 3,5 is read as two numbers).
+
+The soft final -s after a soft consonant (`-ņs`, `-ļs`) and `čs` as a long t͡ʃʃ follow the Latgalian Wikipedia (Latgalīšu volūda); dev stays at 85.3%.
+The [Latvian article](https://lv.wikipedia.org/wiki/Latgaliešu_valoda) confirms `vīns`, `divi` and `tyukstūša`.

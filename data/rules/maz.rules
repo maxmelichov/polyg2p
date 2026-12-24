@@ -1,0 +1,202 @@
+// Central Mazahua (Jñatjo, Jñatrjo; State of Mexico, Michoacán) in the practical spelling with barred and underlined vowels.
+// Sources: Wikipedia "Mazahua language" (letter table with sounds, tone and stress; after M. Knapp 1996) and es.wikipedia "Idioma mazahua" (sounds,
+// number words by town); M. Knapp in E. Chan, "Numeral Systems of the World's Languages" (numbers and sounds of central Mazahua).
+// ⱥ is ə, ꞹ ɨ, ɇ ɛ, ø ɔ; a line below is a nasal vowel; ' after a stop is an ejective, j after one is aspiration, u before a vowel is lip rounding;
+// jm jn jñ jy ju are voiceless; 'm m' are ʔm (glottalised). b d are the implosives ɓ ɗ, but plain after m n; b' d' are always implosive.
+// dy is d͡z in the letter table; Knapp has [ʔj] and other towns d͡ʒ in some of its words. j is h, y j. tr trj tr' (not in the table) are read letter by letter.
+// Tone: high, low, falling, not written and not marked; stress is said to be predictable, but the rule is not given: no mark.
+// Numbers count by twenties, 1 to 100 after Knapp; the way to build the numbers above 100 was not found: they are read digit by digit. Zero is the
+// Spanish word.
+name = Central Mazahua
+alias = mazahua jñatjo jñatrjo
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ always
+decimal = púnto
+minus = ménos
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+O = a e i o u ə ɨ ɛ ɔ
+V = {O} ã ẽ ĩ õ ũ
+
+[pre]
+[ꞌʔ] > ʼ
+̲ > ̱
+a[̸̷̵] > ⱥ
+e[̸̷̵] > ɇ
+o[̸̷̵] > ø
+u[̸̷̵] > ꞹ
+ʉ > ꞹ
+nrr > nr
+
+[map]
+a > a
+ⱥ > ə
+a̱ > ã
+e > e
+ɇ > ɛ
+e̱ > ẽ
+i > i
+i̱ > ĩ
+o > o
+ø > ɔ
+o̱ > õ
+u > u
+ꞹ > ɨ
+u̱ > ũ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > ɓ
+b > b / m_
+bʼ > ɓ
+c > k
+cj > kʰ
+cʼ > kʼ
+cu > kʷ / _[aⱥeɇiá]
+cju > kʷʰ / _[aⱥeɇiá]
+cʼu > kʷʼ / _[aⱥeɇiá]
+ch > t͡ʃ
+chj > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > ɗ
+d > d / n_
+dʼ > ɗ
+dy > d͡z
+g > ɡ
+gu > ɡʷ / _[aⱥeɇiá]
+h > h
+hu > w / _[aⱥeɇiá]
+ʼhu > ʔw / _[aⱥeɇiá]
+j > h
+jʼ > ʔj
+jm > m̥
+jn > n̥
+jñ > ɲ̥
+ju > w̥ / _[aⱥeɇiá]
+jy > j̥
+k > k
+kj > kʰ
+kʼ > kʼ
+ku > kʷ / _[aⱥeɇiá]
+kju > kʷʰ / _[aⱥeɇiá]
+kʼu > kʷʼ / _[aⱥeɇiá]
+l > l
+m > m
+mʼ > ʔm
+n > n
+nʼ > ʔn / _~n
+ñ > ɲ
+ñʼ > ʔɲ
+p > p
+pj > pʰ
+r > ɾ
+rr > r
+s > s
+sj > sʰ
+sʼ > sʼ
+t > t
+tj > tʰ
+tʼ > tʼ
+tr > tɾ
+trj > tɾʰ
+trʼ > tɾʼ
+ts > t͡s
+tsj > t͡sʰ
+tsʼ > t͡sʼ
+w > w
+x > ʃ
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+// loans
+f > f
+qu > k / _[ei]
+q > k
+v > b
+
+[stress]
+none
+
+[words]
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[num]
+%card
+0: sero
+1: dʼaja
+2: yeje
+3: jñiʼi
+4: tsiyojo
+5: tsichʼa
+6: ʼnanto
+7: yencho
+8: jñincho
+9: tsincho
+10: dʼɇchʼa
+11: dʼɇchʼen>%c>
+20/20: ʼyøte[n>%c>]
+40/20: yeche[n>%c>]
+60/20: jñiche[n>%c>]
+80/20: tsiche[n>%c>]
+100: tsichʼiche
+101: =%none=
+%c
+1: dʼaja
+2: yeje
+3: jñiʼi
+4: kiyojo
+5: kichʼa
+6: ʼnanto
+7: yencho
+8: jñincho
+9: kincho
+10: dʼɇchʼa
+11: dʼɇchʼen>%c>
+
+[symbols]
+% = pór ciénto
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

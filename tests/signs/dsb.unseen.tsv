@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dsb.tsv; number words: data/rules/dsb.rules)
+1	8%	wósym procentow	rows percent
+1	25 ≥ 18	pěśadwaźasća wětše ako abo jadnak wjelike wósymnasćo	rows ge
+1	25 ≤ 40	pěśadwaźasća mjeńše ako abo jadnak wjelike styrźasća	rows le
+1	−12 °C	minus dwanasćo stopnjow celsiusa	rows minus degc
+4	8,3	wósym koma tśi	rows decimal
+5	20-25	dwaźasća do pěśadwaźasća	rows range
+9	12M	dwanasćo milionow	rows million_abbr
+9	8 €	wósym euro	rows eur
+10	25 pś.Chr.n.	pěśadwaźasća pśed Kristusowym naroźenim	rows abbr
+11	3 °C	tśi stopnje celsiusa	rows degc
+11	3°	tśi stopnje	rows deg

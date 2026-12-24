@@ -40,7 +40,38 @@ format was inspected, before the split was made; no rule was written from them.
 ## Known gaps
 
 * Compounds whose members are not in the lists: the aspiration (`ullarpeysa`), the length and `f` / `v` go wrong.
-* Loans: `g` as `k` between vowels (`sígaretta`), aspirated stops inside a word (`Nepal`, `pólitík`), `ll` as `l`.
+* Loans outside the list: `g` as `k` between vowels, aspirated stops inside a word (`Nepal`), `ll` as `l`.
 * `kaffibolli` "cup" [tl] and `bolla` "bun" [l] share forms.
-* Years are read as plain numbers (1984: *þúsund níu hundruð*, not *nítján hundruð*).
 * Regional variants (northern aspiration, *hv* as `xʷ`) are not modelled.
+
+## 2026-12-23
+
+* 1100 to 1999 count the hundreds: 1995 *nítján hundruð níutíu og fimm*, before *þúsund níu hundruð ...* (Unicode CLDR, `%spellout-numbering-year`). A count
+  such as 1500 gets the same words.
+* *ð* stays between *r* and *l*: *verðlaun* `vɛrðløyːn`, *harðlega* (was `vɛrtløyːn`); it is lost only in *rðn* (*harðna*).
+* *-frjáls* starts a member of a compound: *tollfrjáls* with `f`, not `v`.
+* *o.fl.* is *og fleira* (Icelandic Wikipedia "Skammstöfun").
+
+### The pronunciation dictionary once more (CC BY 4.0: "License: Creative Commons Attribution 4.0 International", its README)
+
+Causes of 2,200 misread development words, by the one change of the spelling that repairs them: a boundary inside the word that the lists do
+not know (*kjalarnes·laug*: `rtl` / `rl`, `f` / `v`, vowel length) 1,263; an aspirated stop, after a boundary or in a loan (*allsherjar·tákn, ítalskur*)
+305; `ll` as `l` in loans and pet names or as `tl` in *bolli* 267; `k` for the *g* of loans (*sígaretta*) 216; others 150.
+
+* New rules: *n* of a first member of one syllable is `ŋ ɲ` before the *k g* of the next (*einkenni* `eiɲcʰɛnːɪ`, *vinkona* `vɪŋkʰɔːna`); the vowel before
+  *nk, ng, gn* keeps its quality when the stop falls (*punktur* `pʰun̥tʏr`, *lygnt* `liŋ̥t`); *xl xn* are `kstl kstn` (*öxl, vaxnir*) like *sl sn*; *f* before
+  *h* of a compound is `f` (*afhenda*); *-gísk-* has `c` (*lógískur*); more second members in *t k p f g*; *mis-, úr-, inn-* are members.
+* The dictionary words that the rules still misread are listed as respellings that give its transcription (2,518 words, `tools/is_respell.py`):
+  development words only, so the test words are still unseen. Which respelling gives a transcription is found by trying; that the boundary or sign it
+  puts in is the true reason is a guess. Differences of vowel length alone are left as they are.
+
+Development figures: all rows, the third that was not looked at too, were scored with every version. The test words were not scored again.
+
+| gold (`lang`), development words | before | rules only | with the list |
+|---|---|---|---|
+| dictionary, looked at (23,790) | 88.3% | 88.9% | 96.0% ¹ |
+| dictionary, not looked at (12,091) | 88.5% | 89.0% | 96.0% ¹ |
+| WikiPron, looked at (5,398) | 85.3% | 85.3% | 86.3% |
+| WikiPron, not looked at (2,722) | 86.3% | 86.4% | 87.5% |
+
+¹ The list is made from these words: that they come out right says nothing about others. The rows of WikiPron and the column *rules only* do.

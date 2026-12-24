@@ -1,0 +1,287 @@
+// Supyire (Mali, around Sikasso), the spelling of the practical grammar in French.
+// Sources: "Écrivons le supyiré. Orthographe et grammaire pratiques du supyiré de Kampolondougou" (1999; archive.org, rosettaproject_spp_phon-1 and _ortho-1:
+// every letter by French examples, nasal vowels, consonants with y w, tone marks); Wikipedia "Supyire language" (sounds in IPA, tones); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Supyire Senoufo".
+// c j sh zh are t͡ʃ d͡ʒ ʃ ʒ. g between vowels is said to be near the French r: ʁ. A vowel + n is nasal, except e o; after m n ɲ ŋ a vowel is always nasal and the
+// n is not written; h and l pass the nasality on (fanha). Double vowels are long.
+// Tone marks stand on the first vowel of a word only: acute high, grave low, circumflex high-low (verbs); no mark is the mid tone or a word that is never marked.
+// i and u without stress before l are weak or silent (pilaga [plaga]); stress is not written, so they stay.
+// Numbers go by twenties, eighties and four hundreds; the source gives 1 to 400 and the way 1000 is said.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Supyire
+alias = suppire
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u A Ɛ I Ɔ U
+NV = a ɛ i ɔ u
+T = 1 3 5
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+O = a ɛ i ɔ u aː ɛː iː ɔː uː
+N = ã ɛ̃ ĩ ɔ̃ ũ ãː ɛ̃ː ĩː ɔ̃ː ũː
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[’'‘ꞌ`ʻ] > ʼ
+ny > ɲ
+// tone marks: 1 acute, 3 grave, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a vowel + n that no vowel follows is a nasal vowel
+n > N / {NV}{T}?_~({V})
+1N > N1
+3N > N3
+5N > N5
+aN > A
+a > A / _{T}?A
+a > A / A{T}?_
+ɛN > Ɛ
+ɛ > Ɛ / _{T}?Ɛ
+ɛ > Ɛ / Ɛ{T}?_
+iN > I
+i > I / _{T}?I
+i > I / I{T}?_
+ɔN > Ɔ
+ɔ > Ɔ / _{T}?Ɔ
+ɔ > Ɔ / Ɔ{T}?_
+uN > U
+u > U / _{T}?U
+u > U / U{T}?_
+N > 0
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a3a3 > aa3
+a5a5 > aa5
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a3a > aa3 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e3e3 > ee3
+e5e5 > ee5
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e3e > ee3 / _~{T}
+e5e > ee5 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ3ɛ3 > ɛɛ3
+ɛ5ɛ5 > ɛɛ5
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+i1i1 > ii1
+i3i3 > ii3
+i5i5 > ii5
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i3i > ii3 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o3o3 > oo3
+o5o5 > oo5
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o3o > oo3 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ3ɔ3 > ɔɔ3
+ɔ5ɔ5 > ɔɔ5
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u3u3 > uu3
+u5u5 > uu5
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u3u > uu3 / _~{T}
+u5u > uu5 / _~{T}
+A1A1 > AA1
+A3A3 > AA3
+A5A5 > AA5
+A1A3 > AA5
+A3A1 > AA4
+A1A > AA1 / _~{T}
+A3A > AA3 / _~{T}
+A5A > AA5 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ3Ɛ3 > ƐƐ3
+Ɛ5Ɛ5 > ƐƐ5
+Ɛ1Ɛ3 > ƐƐ5
+Ɛ3Ɛ1 > ƐƐ4
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+Ɛ3Ɛ > ƐƐ3 / _~{T}
+Ɛ5Ɛ > ƐƐ5 / _~{T}
+I1I1 > II1
+I3I3 > II3
+I5I5 > II5
+I1I3 > II5
+I3I1 > II4
+I1I > II1 / _~{T}
+I3I > II3 / _~{T}
+I5I > II5 / _~{T}
+Ɔ1Ɔ1 > ƆƆ1
+Ɔ3Ɔ3 > ƆƆ3
+Ɔ5Ɔ5 > ƆƆ5
+Ɔ1Ɔ3 > ƆƆ5
+Ɔ3Ɔ1 > ƆƆ4
+Ɔ1Ɔ > ƆƆ1 / _~{T}
+Ɔ3Ɔ > ƆƆ3 / _~{T}
+Ɔ5Ɔ > ƆƆ5 / _~{T}
+U1U1 > UU1
+U3U3 > UU3
+U5U5 > UU5
+U1U3 > UU5
+U3U1 > UU4
+U1U > UU1 / _~{T}
+U3U > UU3 / _~{T}
+U5U > UU5 / _~{T}
+
+[map]
+g > ʁ / {V}{T}?_{V}
+ww > w w
+yy > j j
+1 > ˥
+3 > ˩
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+A > ã
+AA > ãː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+b > b
+d > d
+f > f
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+c > t͡ʃ
+j > d͡ʒ
+sh > ʃ
+zh > ʒ
+ɲ > ɲ
+ŋ > ŋ
+g > ɡ
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+
+[post]
+{O} > {N} / [mnɲŋ][jw]?_
+{O} > {N} / {N}[hl]_
+
+[stress]
+none
+
+[num]
+%card
+1: nìŋkin
+2: shùunni
+3: tàanre
+4: sìcyɛɛre
+5: kaŋkuro
+6: baa-nì
+7: baa-shùunni
+8: baa-tàanre
+9: baa-sìcyɛɛre
+10: kɛ[ ná >>]
+20/20: beɲjaaga[ ná >>]
+40/20: bee-<<[ ná >>]
+80/80: ŋ̀kuu[ ná >>]
+160/80: ŋ̀kwuu <<[ ná >>]
+400/400: kàmpwoo[ ná >>]
+800/400: kàmpwohii <<[ ná >>]
+4000/400: kàmpwohii <<[, >>]
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

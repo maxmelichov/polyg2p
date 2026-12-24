@@ -1,0 +1,108 @@
+// Mbunda (Chimbunda; Angola, Zambia, Namibia), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Mbunda_language, "Orthography": a sound and an example for every letter and group: th θ, thz ð, ths t̪, ndthz nd̪, c ch t͡ʃ, j ʒ, x ʃ, v β, ŋ; mp nt nk are
+// aspirated behind the nasal, mpʰ ntʰ ŋkʰ, mb nd ng nj voiced; "Consonants": nths nt̪ʰ. e o are ɛ ɔ. s and z stand in the names of other languages.
+// Tone is not written and not spoken of.
+// Numbers: "Numerals" of the same page, in the orthography, 1 to 1,000,000. Two slips of the list are not followed (55, 163). The other millions are our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Mbunda
+alias = chimbunda mbunda-ao
+script = Latn
+numbers = en-gb
+status = unmeasured
+
+[pre]
+['’ʼ‘`] > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+e > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ng' > ŋ
+o > ɔ
+p > p
+r > r
+s > s
+t > t
+th > θ
+ths > t̪
+thz > ð
+u > u
+v > β
+w > w
+x > ʃ
+sh > ʃ
+y > j
+z > z
+ny > ɲ
+mb > mb
+nd > nd
+nj > nd͡ʒ
+ng > ŋɡ
+ndthz > nd̪
+nths > nt̪ʰ
+mp > mpʰ
+nt > ntʰ
+nk > ŋkʰ
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+nth > nθ
+nthz > nð
+
+[stress]
+none
+
+[num]
+%spellout
+1: chimo
+2: vivali
+3: vitatu
+4: viwana
+5: vitanu
+6/5: vitanu na >>
+10: likumi[ na >>]
+20: makumi <%a<[ na >>]
+100: chiita[ na >%t>]
+200: viita <<[ na >%t>]
+1000: likulukathzi[ na >%t>]
+2000: makulukathzi <%a<[ na >%t>]
+10000: likumi lya makulukathzi[ na >%t>]
+20000/10000: makumi <%a< amakulukathzi[ na >%t>]
+100000: chiita cha makulukathzi[ na >%t>]
+200000/100000: viita << vya makulukathzi[ na >%t>]
+1000000: likulukathzi lya makulukathzi[ na >%t>]
+2000000: makulukathzi <%a< a makulukathzi[ na >%t>]
+%a
+1: limo
+2: avali
+3: atatu
+4: awana
+5: atanu
+6/5: atanu na >>
+10: =%spellout=
+%t
+1: kamo
+2: tuvali
+3: tutatu
+4: tuwana
+5: tutanu
+6/5: tutanu na >>
+10: likumi[ na >>]
+20: makumi <%a<[ na >>]
+100: =%spellout=

@@ -1,0 +1,20 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	тэҥ		data/rules/sah.rules
+plus	плюс		data/rules/sah.rules
+minus	минус		data/rules/sah.rules
+hash	нүөмэр		data/rules/sah.rules
+percent	бырыһыан		data/rules/sah.rules
+degc	Сиэлсий кыраадыһа		CLDR 50 common/main/sah.xml
+degf	Фаренгейт кыраадыһа		CLDR 50 common/main/sah.xml
+deg	кыраадыс		CLDR 50 common/main/sah.xml; data/rules/sah.rules
+amp	уонна		CLDR 50 common/main/sah.xml; data/rules/sah.rules
+decimal	бүтүн		data/rules/sah.rules
+date_order	ymd		CLDR 50 common/main/sah.xml
+date_form	[{year} ]{month} {d}		data/dates.txt
+months	Тохсунньу;Олунньу;Кулун тутар;Муус устар;Ыам ыйын;Бэс ыйын;От ыйын;Атырдьых ыйын;Балаҕан ыйын;Алтынньы;Сэтинньи;ахсынньы		CLDR 50 common/main/sah.xml
+weekdays	бн=бэнидиэнньик;оп=оптуорунньук;сэ=сэрэдэ;чп=чэппиэр;бэ=Бээтиҥсэ;сб=субуота;бс=баскыһыанньа		CLDR 50 common/main/sah.xml
+duration_form	{h} чаас {m} мүнүүтэ		CLDR 50 common/main/sah.xml
+million_abbr	bn=миллиард;млрд=миллиард;M=мөлүйүөн;мөл=мөлүйүөн		CLDR 50 common/main/sah.xml
+usd	доллар		data/rules/sah.rules
+eur	евро		data/rules/sah.rules
+gbp	фунт		data/rules/sah.rules

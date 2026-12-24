@@ -1,0 +1,113 @@
+// Chopi (Cicopi; Inhambane and Gaza, Mozambique), the harmonised spelling.
+// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.15: a description of the sound of every letter. b d are the implosives, bh dh the plain stops, v the approximant ʋ against vh v, sw zw the "lip and alveolar, retroflex" fricatives, written sɸ zβ as sv zv for Ndau, jh ʒ, ps bz affricates; h behind a stop is breath;
+// m' and n' before a consonant are syllables of their own, n' before a vowel is ŋ.
+// c and j are given as palatal stops and read t͡ʃ d͡ʒ as in Tsonga and Ronga. b d after m n are plain, as in Ndau: our reading. High tone may be marked with an acute and is read there.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chopi.htm (G. A. Chambo, dialect Cindonje, second list), in IPA there, spelled with these letters here without tone: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, thousands from 3000 and what follows a hundred or thousand are our guess, 400 and 4000 made like 40 (four of hundreds).
+// No word for zero was found. 0 is read in Portuguese; this is our choice, no source for the language says so.
+name = Chopi
+alias = cicopi copi txopi
+script = Latn
+numbers = pt-pt
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+b > ɓ
+bh > b
+bz > bz
+c > t͡ʃ
+ch > t͡ʃʰ
+d > ɗ
+dh > d
+dz > d͡z
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+jh > ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+m' > m̩
+n > n
+n' > ŋ
+ng' > ŋ
+ny > ɲ
+o > o
+p > p
+ph > pʰ
+pf > p͡f
+ps > ps
+r > r
+s > s
+sw > sɸ
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+u > u
+v > ʋ
+vh > v
+w > w
+x > ʃ
+y > j
+z > z
+zw > zβ
+á > a˥
+é > e˥
+í > i˥
+ó > o˥
+ú > u˥
+n' > n̩ / _{C}
+b > b / m_
+d > d / n_
+n > ŋ / _[kg]
+
+[stress]
+none
+
+[num]
+%spellout
+1: mweyo
+2: bidi
+3: raru
+4: muni
+5: n'canu
+6: n'canu ni mweyo
+7: n'canu ni bidi
+8: n'canu ni raru
+9: n'canu ni muni
+10: digumi[ ni >%di>]
+20: magumi mabidi[ ni >>]
+30: magumi mararu[ ni >>]
+40: << wa magumi[ ni >>]
+100: dizana[ ni >>]
+200: mazana <%ma<[ ni >>]
+400: << wa mazana[ ni >>]
+1000: dikulu[ ni >>]
+2000: makulu <%ma<[ ni >>]
+4000: << wa makulu[ ni >>]
+%di
+1: dimweyo
+2: mabidi
+3: mararu
+4: muni
+5: n'canu
+6: n'canu ni mweyo
+7: n'canu ni bidi
+8: n'canu ni raru
+9: n'canu ni muni
+%ma
+2: mabidi
+3: mararu

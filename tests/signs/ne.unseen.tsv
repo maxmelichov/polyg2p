@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	पाँच जोड घटाउ दुई	CLDR annotation
+1	≤ 30	तीस भन्दा कम वा बराबर	CLDR annotation
+1	> 10	दश भन्दा बढी	newiki "१६,००० भन्दा बढी"; CLDR annotation
+2	31/12	डिसेम्बर एकतीस	CLDR dates ne (long); CLDR dates ne
+3	12:15	बाह्र बजेर पन्ध्र मिनेट	newiki "१२ बजेर १० मिनेट"
+4	25,000	पच्चीस हजार	CLDR numbers ne; number words of the program
+5	3-2 ले जित	तीन दुई ले जित	no word: the two numbers
+6	E-30-B	E तीस B	number words of the program; hyphen silent
+7	020 881 4406	शून्य दुई शून्य आठ आठ एक चार चार शून्य छ	digit by digit; digit words of the program
+8	name@site.co.uk	name एट site डट co डट uk	program
+9	½	आधा	program
+10	वि.सं.	विक्रम संवत्	CLDR eras, units, currencies ne; वि.सं.: O
+11	1 किलोमिटर	एक किलोमिटर	CLDR units (long)

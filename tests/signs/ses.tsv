@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ses.tsv; number words: data/rules/ses.rules)
+1	3 & 5	ihinza nda igguu	rows amp
+2	15/03/2026	iwoy cindi guu Marsi zember hinka nda waranka cindi duu	rows date_order date_form months
+2	Date: 25/12	Date: waranka cindi guu Deesanbur	rows date_order date_form months
+2	18/01	iwoy cindi yaaha Žanwiye	rows date_order date_form months
+2	20/07/1998	waranka Žuyye zember nda zaŋgu yagga nda woyyagga cindi yaaha	rows date_order date_form months
+9	5 €	igguu Eero	rows eur
+9	20 €	waranka Eero	rows eur

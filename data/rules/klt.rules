@@ -1,0 +1,82 @@
+// Nukna (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
+// Source: Wikipedia "Nukna language" (sounds with their letters: ᵐb mb, ⁿd nd, ᵑɡ ngg, ŋ ng, j y, ʌ á; e as ɛ before final t and as eʌ before k; diphthongs).
+// ng is ŋ, ngg ŋɡ. Prenasalised stops stand only between vowels. Stress is not described in the source.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Nukna
+alias = nukna komutu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a á e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+á > ʌ
+e > e
+e > ɛ / _t(#|{C})
+e > e ʌ / _k
+i > i
+o > o
+u > u
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+n > ŋ / _k
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

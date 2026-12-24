@@ -14,3 +14,8 @@ Known limitation: the thousands multiplier and the added part are both joined wi
 
 Plain `b d` are the implosives `ɓ ɗ` (stops after a nasal), `v` is the approximant `ʋ`, `h` is `ɦ`, as in the consonant table of the
 article. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read.
+
+## 2026-12-23: foreign names and acronyms
+
+Shona allows only open syllables (Wikipedia "Shona language", Phonology) and has no `ph` in its consonant table: in names `ck` and a doubled
+consonant are one consonant (`Ricky` `rˈiki`, `satellite`), `ph` is `f`, `y` with no vowel behind it is `i`. An acronym after a prefix is spelled.

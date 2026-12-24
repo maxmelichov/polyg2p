@@ -1,0 +1,6 @@
+# type, input, expected words, source
+1	5 ‰	пет промили	CLDR main/mk.xml units
+2	2026-12-01	први декември две илјади дваесет и шеста	CLDR main/mk.xml dates
+3	48 мин. 12 сек.	четириесет и осум минути дванаесет секунди	CLDR main/mk.xml units
+4	3,5	три кома пет	CLDR rbnf/mk.xml
+11	1 m²	еден квадратен метар	CLDR main/mk.xml units

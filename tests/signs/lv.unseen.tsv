@@ -1,0 +1,7 @@
+# type, input, expected words, source
+1	5 ‰	piecas promiles	CLDR main/lv.xml units
+2	9. oktobris	devītais oktobris	CLDR main/lv.xml dates
+3	48 min 12 s	četrdesmit astoņas minūtes divpadsmit sekunžu	CLDR main/lv.xml units
+4	25 000	divdesmit pieci tūkstoši	CLDR main/lv.xml numbers
+9	½	puse	CLDR rbnf/lv.xml
+11	20 %	divdesmit procentu	CLDR main/lv.xml units

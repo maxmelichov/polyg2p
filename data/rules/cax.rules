@@ -1,0 +1,107 @@
+// Chiquitano, Besiro (Lomerío; Santa Cruz, Bolivia) in its two spellings, told apart word by word.
+// Official alphabet (1995, 2008): k, ɨ, ' = [ʔ], j = [h], x = [ʂ], xh = [ʃ], ty = [c]. Older SIL spelling (the New Testament of 1980): c qu, ü = [ɨ], h = [ʔ], rr = [ʃ]
+// or [ʂ]: [ʃ] at the start of a word before i, after i and e, and after n, else [ʂ]. ñ, ch, b a fricative ([w] between u and a), py ky (pi ki before a vowel) palatal.
+// t after i is made further back: not shown. An n closing a syllable (only before s, k, rr, x) is the nasal vowel with its [n].
+// Stress tells words apart and is not written: no mark, except where an accent is written.
+// Sources: L. Ciucci and J. Macoñó Tomichá, "Diccionario básico del chiquitano del Municipio de San Ignacio de Velasco" (2018; in Spanish: chapter 3, the official
+// alphabet with sounds after Sans 2013, stress); M. and D. Krusi, "Phonology of Chiquitano" (1978: the practical orthography of the SIL with phonemes, [ʃ] and [ʂ]);
+// Wikipedia "Chiquitano language" (alphabet of 2015).
+// Numbers: taman is one, all others are Spanish; two, three and six in the shape speakers give them (torrü, trerrü, seirri), from seven on as in Spanish; one after a
+// Spanish ten is Spanish too: M. Krüsi in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages", "Chiquitano"
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chiquitano.htm).
+name = Chiquitano
+alias = besiro bésɨro monkoka cax-bo
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e o u ü ɨ á é ó ú
+
+[pre]
+[ꞌʔ‘‛] > ʼ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+aa > aː
+e > e
+é > ˈe
+ẽ > ẽ
+ee > eː
+i > i
+í > ˈi
+ĩ > ĩ
+ii > iː
+o > o
+ó > ˈo
+õ > õ
+oo > oː
+u > u
+ú > ˈu
+ũ > ũ
+uu > uː
+ü > ɨ
+üü > ɨː
+ɨ > ɨ
+ɨ́ > ˈɨ
+ɨ̃ > ɨ̃
+ɨɨ > ɨː
+b > β
+b > w / u_a
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > ʔ
+j > h
+k > k
+ki > kʲ / _{v}
+ky > kʲ
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+pi > pʲ / _{v}
+py > pʲ
+qu > k / _[eiéí]
+qui > kʲ / _{v}
+q > k
+r > ɾ
+rr > ʂ
+rr > ʃ / [ieíén]_ | #_i
+s > s
+t > t
+ts > t͡s
+ty > c
+v > β
+w > w
+x > ʂ
+xh > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: taman
+2: torrü
+3: trerrü
+4: =%none=
+5: =%none=
+6: seirri
+7: =%none=

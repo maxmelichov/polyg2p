@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	ka		data/rules/teo.rules
+amp	ka		data/rules/teo.rules
+date_order	dmy		CLDR 50 common/main/teo.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/teo.xml
+months	Orara;Omuk;Okwamg’;Odung’el;Omaruk;Omodok’king’ol;Ojola;Opedel;Osokosokoma;Otibar;Olabor;Opoo		CLDR 50 common/main/teo.xml
+weekdays	Bar=Nakaebarasa;Aar=Nakaare;Uni=Nakauni;Ung=Nakaung’on;Kan=Nakakany;Sab=Nakasabiti;Jum=Nakaejuma		CLDR 50 common/main/teo.xml
+usd	edola lok’ Amareka		CLDR 50 common/main/teo.xml
+eur	Yuro		CLDR 50 common/main/teo.xml
+gbp	Epaunt lok’ Uingereza		CLDR 50 common/main/teo.xml

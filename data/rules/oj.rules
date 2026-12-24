@@ -6,6 +6,9 @@
 // Numbers: Wikipedia "Ojibwe grammar", section Counting, the Wiktionary number module and Chan's "Numeral Systems of
 // the World's Languages" (Numeralbank copy), "Ottawa" and "Northwestern Ojibwa"; ashi before the unit; from 11,000 on
 // X daso-midaaswaak as in midaaswaak daso-midaaswaak 10⁶ of the module.
+// Syllabics are first rewritten in the Fiero letters: Wikipedia "Ojibwe writing systems" (chart, finals, w dot) and the Unicode names of the signs. They
+// show p t k ch s sh as the strong row only when ᐦ stands before (ᒥᐦᑎᐠ mitig) or in sk shk sp shp; without it the weak row is read. Vowel length
+// is read only where the dot is written. The w dot belongs to the sign after it, at the end or before a final to the one before it.
 name = Ojibwe
 alias = oji ojg ciw ojw ojs ojb otw
 script = Latn
@@ -22,8 +25,36 @@ NS = ʌ̃ ĩ õ
 V = ʌ ɪ o aː iː oː eː ʌ̃ ĩ õ ãː ĩː õː ẽː
 C = b d ɡ d͡ʒ z ʒ p t k t͡ʃ s ʃ m n ŋ w j h ʔ f l ɾ v
 F = s ʃ z ʒ
+// Canadian syllabics: SY syllables without w with their Fiero spelling SR and the same with w SW, PW PR the ones that have the w dot, OB obstruents,
+// FN FR the final signs, eastern and western
+SY = ᐁ ᐃ ᐄ ᐅ ᐆ ᐇ ᐊ ᐋ ᐯ ᐱ ᐲ ᐳ ᐴ ᐵ ᐸ ᐹ ᑌ ᑎ ᑏ ᑐ ᑑ ᑒ ᑕ ᑖ ᑫ ᑭ ᑮ ᑯ ᑰ ᑱ ᑲ ᑳ ᒉ ᒋ ᒌ ᒍ ᒎ ᒏ ᒐ ᒑ ᒣ ᒥ ᒦ ᒧ ᒨ ᒩ ᒪ ᒫ ᓀ ᓂ ᓃ ᓄ ᓅ ᓆ ᓇ ᓈ ᓓ ᓕ ᓖ ᓗ ᓘ ᓙ ᓚ ᓛ ᓭ ᓯ ᓰ ᓱ ᓲ ᓳ ᓴ ᓵ ᔐ ᔑ ᔒ ᔓ ᔔ ᔕ ᔖ ᔦ ᔨ ᔩ ᔪ ᔫ ᔬ ᔭ ᔮ ᕂ ᕄ ᕆ ᕇ ᕈ ᕉ ᕊ ᕋ ᕌ ᕍ ᕓ ᕕ ᕖ ᕗ ᕘ ᕙ ᕚ ᕞ ᕠ ᕢ ᕤ ᕥ ᕦ ᕧ ᖊ ᖋ ᖌ ᖍ
+SR = e i ii o oo oo a aa be bi bii bo boo boo ba baa de di dii do doo doo da daa ge gi gii go goo goo ga gaa je ji jii jo joo joo ja jaa me mi mii mo moo moo ma maa ne ni nii no noo noo na naa le li lii lo loo loo la laa ze zi zii zo zoo zoo za zaa zhe zhi zhii zho zhoo zha zhaa ye yi yii yo yoo yoo ya yaa re le ri rii ro roo lo ra raa la fe fi fii fo foo fa faa te ti tii to too ta taa re ri ro ra
+SW = we wi wii wo woo woo wa waa bwe bwi bwii bwo bwoo bwoo bwa bwaa dwe dwi dwii dwo dwoo dwoo dwa dwaa gwe gwi gwii gwo gwoo gwoo gwa gwaa jwe jwi jwii jwo jwoo jwoo jwa jwaa mwe mwi mwii mwo mwoo mwoo mwa mwaa nwe nwi nwii nwo nwoo nwoo nwa nwaa lwe lwi lwii lwo lwoo lwoo lwa lwaa zwe zwi zwii zwo zwoo zwoo zwa zwaa zhwe zhwi zhwii zhwo zhwoo zhwa zhwaa ywe ywi ywii ywo ywoo ywoo ywa ywaa rwe lwe rwi rwii rwo rwoo lwo rwa rwaa lwa fwe fwi fwii fwo fwoo fwa fwaa twe twi twii two twoo twa twaa rwe rwi rwo rwa
+PW = ᐌ ᐍ ᐎ ᐏ ᐐ ᐑ ᐒ ᐓ ᐔ ᐕ ᐗ ᐘ ᐙ ᐚ ᐺ ᐻ ᐼ ᐽ ᐾ ᐿ ᑀ ᑁ ᑂ ᑃ ᑄ ᑅ ᑆ ᑇ ᑈ ᑗ ᑘ ᑙ ᑚ ᑛ ᑜ ᑝ ᑞ ᑟ ᑠ ᑡ ᑢ ᑣ ᑤ ᑴ ᑵ ᑶ ᑷ ᑸ ᑹ ᑺ ᑻ ᑼ ᑽ ᑾ ᑿ ᒀ ᒁ ᒒ ᒓ ᒔ ᒕ ᒖ ᒗ ᒘ ᒙ ᒚ ᒛ ᒜ ᒝ ᒞ ᒟ ᒬ ᒭ ᒮ ᒯ ᒰ ᒱ ᒲ ᒳ ᒴ ᒵ ᒶ ᒷ ᒸ ᒹ ᓉ ᓊ ᓋ ᓌ ᓍ ᓎ ᓜ ᓝ ᓞ ᓟ ᓠ ᓡ ᓢ ᓣ ᓤ ᓥ ᓦ ᓧ ᓨ ᓩ ᓶ ᓷ ᓸ ᓹ ᓺ ᓻ ᓼ ᓽ ᓾ ᓿ ᔀ ᔁ ᔂ ᔃ ᔗ ᔘ ᔙ ᔚ ᔛ ᔜ ᔝ ᔞ ᔟ ᔠ ᔡ ᔢ ᔣ ᔤ ᔯ ᔰ ᔱ ᔲ ᔳ ᔴ ᔵ ᔶ ᔷ ᔸ ᔹ ᔺ ᔻ ᔼ ᕎ ᕏ ᕛ ᕜ ᕨ ᕩ
+PR = we we wi wi wii wii wo wo woo woo wa wa waa waa bwe bwe bwi bwi bwii bwii bwo bwo bwoo bwoo bwa bwa bwaa bwaa bwaa dwe dwe dwi dwi dwii dwii dwo dwo dwoo dwoo dwa dwa dwaa dwaa gwe gwe gwi gwi gwii gwii gwo gwo gwoo gwoo gwa gwa gwaa gwaa jwe jwe jwi jwi jwii jwii jwo jwo jwoo jwoo jwa jwa jwaa jwaa mwe mwe mwi mwi mwii mwii mwo mwo mwoo mwoo mwa mwa mwaa mwaa nwe nwe nwa nwa nwaa nwaa lwe lwe lwi lwi lwii lwii lwo lwo lwoo lwoo lwa lwa lwaa lwaa zwe zwe zwi zwi zwii zwii zwo zwo zwoo zwoo zwa zwa zwaa zwaa zhwe zhwe zhwi zhwi zhwii zhwii zhwo zhwo zhwoo zhwoo zhwa zhwa zhwaa zhwaa ywe ywe ywi ywi ywii ywii ywo ywo ywoo ywoo ywa ywa ywaa ywaa rwaa rwaa fwaa fwaa twaa twaa
+OB = ᐯ ᐱ ᐲ ᐳ ᐴ ᐵ ᐸ ᐹ ᐺ ᐻ ᐼ ᐽ ᐾ ᐿ ᑀ ᑁ ᑂ ᑃ ᑄ ᑅ ᑆ ᑇ ᑈ ᑌ ᑎ ᑏ ᑐ ᑑ ᑒ ᑕ ᑖ ᑗ ᑘ ᑙ ᑚ ᑛ ᑜ ᑝ ᑞ ᑟ ᑠ ᑡ ᑢ ᑣ ᑤ ᑫ ᑭ ᑮ ᑯ ᑰ ᑱ ᑲ ᑳ ᑴ ᑵ ᑶ ᑷ ᑸ ᑹ ᑺ ᑻ ᑼ ᑽ ᑾ ᑿ ᒀ ᒁ ᒉ ᒋ ᒌ ᒍ ᒎ ᒏ ᒐ ᒑ ᒒ ᒓ ᒔ ᒕ ᒖ ᒗ ᒘ ᒙ ᒚ ᒛ ᒜ ᒝ ᒞ ᒟ ᓭ ᓯ ᓰ ᓱ ᓲ ᓳ ᓴ ᓵ ᓶ ᓷ ᓸ ᓹ ᓺ ᓻ ᓼ ᓽ ᓾ ᓿ ᔀ ᔁ ᔂ ᔃ ᔐ ᔑ ᔒ ᔓ ᔔ ᔕ ᔖ ᔗ ᔘ ᔙ ᔚ ᔛ ᔜ ᔝ ᔞ ᔟ ᔠ ᔡ ᔢ ᔣ ᔤ
+FN = ᑉ ᑦ ᒃ ᒡ ᔅ ᔥ ᒻ ᓐ ᔾ ᐤ ᑊ ᐟ ᐠ ᐨ ᐢ ᐡ ᒼ ᐣ ᕀ ᣔ ᣕ ᣖ ᣗ ᣘ ᣙ ᣚ ᣛ ᣜ
+FR = b d g j z zh m n y w b d g j z zh m n y b d g j m n z zh w
 
 [pre]
+(ᐡ|ᔥ|ᣛ) > shħ / _ᐧ?{OB}
+(ᐢ|ᔅ|ᣚ) > sħ / _ᐧ?{OB}
+(ᐦ|ᐞ) > ħ / _ᐧ?{OB}
+(ᐦ|ᐞ) > ħ / _(ᐢ|ᐡ|ᔅ|ᔥ|ᑊ|ᐟ|ᐠ|ᐨ|ᑉ|ᑦ|ᒃ|ᒡ)
+(ᐦ|ᐞ) > ʼ
+{SY}ᐧ > {SW} / _({FN}|ʼ|ħ|#)
+ᐧ{SY} > {SW}
+{PW} > {PR}
+{SY} > {SR}
+{FN} > {FR}
+ᐧ > w
+ħb > p
+ħd > t
+ħg > k
+ħj > ch
+ħzh > sh
+ħz > s
+ħ > 0
 â > aa
 ā > aa
 á > aa

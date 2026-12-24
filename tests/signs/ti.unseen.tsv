@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	ሓሙሽተ ምድማር ምጉዳል ክልተ	CLDR annotations ti "ምድማር-ምጉዳል"
+1	≤ 30	ሰላሳ ወይ ንታሕቲ	CLDR annotations ti (name); tiwiki "ካብ ዘሮ ንታሕቲ"
+2	31/12	ታሕሳስ ሰላሳን ሓደን	GT 3.4 "ታሕሳስ ዕስራን ሓሙሽተን"; CLDR long date MMMM d, y; GT table 2; CLDR dates ti
+3	12:15	ሰዓት ዓሰርተ ክልተን ዓሰርተ ሓሙሽተን	GT 3.4 "ሰዓት ሰለስተን ሰላሳን"
+4	25,000	ዕስራን ሓሙሽተን ሽሕ	CLDR numbers ti (root); number words of the program
+5	1:25,000	ሓደ ብዕስራን ሓሙሽተን ሽሕ	tiwiki
+6	E-30-B	E ሰላሳ B	number words of the program; hyphen silent
+7	020 881 4406	ዜሮ ክልተ ዜሮ ሸሞንተ ሸሞንተ ሓደ ኣርባዕተ ኣርባዕተ ዜሮ ሽድሽተ	digit by digit; digit words of the program
+8	name@site.co.uk	name ኣብ ምልክት site ነጥቢ co ነጥቢ uk	CLDR annotations ti; GT 2.1 (decimals)
+9	1/4	ርብዒ	tiwiki "ርብዒ ስዓት"
+10	ረቡ 8:00	ረቡዕ ሰዓት ሸሞንተ	CLDR dates ti; GT 3.4
+11	25	ዕስራን ሓሙሽተን	GT 3.1

@@ -2,19 +2,24 @@
 // the Sogdian, Manichaean and Syriac scripts (ʾsp, βγʾ) is not read: it does not write the vowels.
 // Sounds: https://en.wikipedia.org/wiki/Sogdian_language (tables): β γ δ θ are fricatives, z ž, č tʃ, ə and ɨ, the vowels a e i o u long and short,
 // rhotacised əʳ iʳ uʳ; c, q k, ᵊ ə and the nasal vowels ã ā̃ are read from other transcriptions (general knowledge, no source opened).
-// Stress after the same page: a stem with a long vowel or diphthong ("heavy") is stressed on the stem, any other word on the ending.
-// Which vowel of a heavy stem it is, is an assumption: the first long one; words without one have it on the last syllable.
+// Stress: on the first syllable with a long vowel or a diphthong, in words without one on the ending (ru.wikipedia.org Согдийский язык, "Ударение";
+// the English page has the same difference of heavy and light stems). It adds that unstressed short vowels but o became ə; a transcription that
+// writes ə shows it, the others are read as written.
 // Numbers are not read.
 name = Sogdian
 script = Latn
 thousands = ,
-status = unmeasured
+status = indicative
+gold = iecor_sog // tools/cldf_gold.py
 
 [classes]
 VL = aː eː iː oː uː ai̯ au̯ eːʳ
 
 [pre]
 - > 0
+// letters that look the same: ǝ (turned e), ϑ
+ǝ > ə
+ϑ > θ
 
 [map]
 a > a

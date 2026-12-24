@@ -1,0 +1,256 @@
+// Jejueo (Jeju, Korea) in Hangul, with ᆞ (ɒ) and ᆢ (jɒ); the spelling of the province (2014) and of the Research Society (1991).
+// Source: Wikipedia "Jeju language" (sounds, consonant processes with examples, vowels). The rules of sound change are those the
+// page gives, most of them as in Korean:
+// a final consonant before a vowel opens the next syllable; ㄷ ㅌ before 이 are ㅈ ㅊ; ㅎ aspirates its neighbour; finals are k̚ t̚ p̚
+// before a consonant or at the end; a lax obstruent after an obstruent is tense; an obstruent before a nasal is a nasal; ㄴㄹ ㄹㄴ are ll;
+// ㄹ after another consonant is n; k t p t͡ɕ are voiced between voiced sounds; ㅅ is ɕ before i and j, h ɦ inside a word.
+// ㅐ is æ in the first syllable and e later (the page: told apart only there); ㅚ ㅙ ㅞ are we; ㅖ ㅒ je; ㅢ ɰi, after a consonant i.
+// Not in the spelling, so not written: tensing or aspiration at the seam of a compound (술벵 sulpʰeŋ), n before i in compounds.
+// No stress and no tone. Words are read one by one, without the changes across a space.
+// Numbers: C. Yang and W. O'Grady in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): own words to 99,
+// Sino-Korean from 100 on (these from Korean); hundreds are followed by the own words (200 ibɛk, 201 ibɛkhʌna). Letter names: Korean.
+name = Jejueo
+alias = jeju ko-jeju
+script = Hang
+thousands = ,
+jamo = yes
+gold = jje_hang_narrow
+decimal = 쩜
+
+[classes]
+IV = ᅡ ᅢ ᅣ ᅤ ᅥ ᅦ ᅧ ᅨ ᅩ ᅪ ᅫ ᅬ ᅭ ᅮ ᅯ ᅰ ᅱ ᅲ ᅳ ᅴ ᅵ ᆞ ᆢ
+CX = ᄀ ᄁ ᄂ ᄃ ᄄ ᄅ ᄆ ᄇ ᄈ ᄉ ᄊ ᄌ ᄍ ᄎ ᄏ ᄐ ᄑ ᄒ
+LX = ᄀ ᄃ ᄇ ᄉ ᄌ
+TX = ᄁ ᄄ ᄈ ᄊ ᄍ
+V = a æ ə e o u ɨ i ɒ
+S = a æ ə e o u ɨ i ɒ j w ɰ
+D = k t p t͡ɕ
+DV = ɡ d b d͡ʑ
+
+[pre]
+ퟍ > ᆮ
+// clusters before a vowel: the second letter moves
+ᆪᄋ > ᆨᄉ
+ᆬᄋ > ᆫᄌ
+ᆭᄋ > ᄂ
+ᆰᄋ > ᆯᄀ
+ᆱᄋ > ᆯᄆ
+ᆲᄋ > ᆯᄇ
+ᆳᄋ > ᆯᄉ
+ᆴᄋ > ᆯᄐ
+ᆵᄋ > ᆯᄑ
+ᆶᄋ > ᄅ
+ᆹᄋ > ᆸᄉ
+ᇚᄋ > ᆷᄀ
+ᇬᄋ > ᆼᄀ
+ᇝᄋ > ᆷᄉ
+ᇧᄋ > ᆺᄀ
+// single finals before a vowel
+ᆮᄋ > ᄌ / _ᅵ
+ᇀᄋ > ᄎ / _ᅵ
+ᆨᄋ > ᄀ
+ᆩᄋ > ᄁ
+ᆫᄋ > ᄂ
+ᆮᄋ > ᄃ
+ᆯᄋ > ᄅ
+ᆷᄋ > ᄆ
+ᆸᄋ > ᄇ
+ᆺᄋ > ᄉ
+ᆻᄋ > ᄊ
+ᆽᄋ > ᄌ
+ᆾᄋ > ᄎ
+ᆿᄋ > ᄏ
+ᇀᄋ > ᄐ
+ᇁᄋ > ᄑ
+ᇂᄋ > 0
+// h
+[ᆭᆶᇂ]ᄉ > ᄊ
+ᆭᄀ > ᆫᄏ
+ᆭᄃ > ᆫᄐ
+ᆭᄌ > ᆫᄎ
+ᆶᄀ > ᆯᄏ
+ᆶᄃ > ᆯᄐ
+ᆶᄌ > ᆯᄎ
+ᇂᄀ > ᄏ
+ᇂᄃ > ᄐ
+ᇂᄌ > ᄎ
+ᆬᄒ > ᆫᄎ
+ᆰᄒ > ᆯᄏ
+ᆲᄒ > ᆯᄑ
+[ᆨᆩᆿ]ᄒ > ᄏ
+[ᆮᆺᆻᇀ]ᄒ > ᄐ
+[ᆽᆾ]ᄒ > ᄎ
+[ᆸᇁ]ᄒ > ᄑ
+ᇂ > ᆮ
+ᆱᄃ > ᆷᄄ
+ᆱᄀ > ᆷᄁ
+ᆬᄃ > ᆫᄄ
+ᆬᄀ > ᆫᄁ
+// clusters and other finals before a consonant or at the end
+[ᆩᆿᆪᆰ] > ᆨ
+[ᆻᆽᆾᇀᆺᇧ] > ᆮ
+[ᇁᆹᆲᆵ] > ᆸ
+[ᆱᇚᇝ] > ᆷ
+[ᆬᆭ] > ᆫ
+[ᆳᆴᆶ] > ᆯ
+ᇬ > ᆼ
+// a lax obstruent after an obstruent
+{LX} > {TX} / [ᆨᆮᆸ]_
+// l and nasals
+ᆫᄅ > ᆯᄅ
+ᆯᄂ > ᆯᄅ
+ᄅ > ᄂ / [ᆨᆮᆸᆷᆼ]_
+ᆨ > ᆼ / _[ᄂᄆ]
+ᆮ > ᆫ / _[ᄂᄆ]
+ᆸ > ᆷ / _[ᄂᄆ]
+ᄒ > ᄛ / {IV}_ | [ᆫᆯᆷᆼ]_
+
+[map]
+ᄀ > k
+ᄁ > k͈
+ᄂ > n
+ᄃ > t
+ᄄ > t͈
+ᄅ > ɾ
+ᄆ > m
+ᄇ > p
+ᄈ > p͈
+ᄉ > s
+ᄊ > s͈
+ᄋ > 0
+ᄌ > t͡ɕ
+ᄍ > t͡ɕ͈
+ᄎ > t͡ɕʰ
+ᄏ > kʰ
+ᄐ > tʰ
+ᄑ > pʰ
+ᄒ > h
+ᄛ > ɦ
+ᅡ > a
+ᅢ > æ / #{CX}?_ | #ᄋ_
+ᅢ > e
+ᅣ > ja
+ᅤ > je
+ᅥ > ə
+ᅦ > e
+ᅧ > jə
+ᅨ > je
+ᅩ > o
+ᅪ > wa
+ᅫ > we
+ᅬ > we
+ᅭ > jo
+ᅮ > u
+ᅯ > wə
+ᅰ > we
+ᅱ > wi
+ᅲ > ju
+ᅳ > ɨ
+ᅴ > ɰi
+ᅴ > i / {CX}_
+ᅵ > i
+ᆞ > ɒ
+ᆢ > jɒ
+ㆍ > ɒ
+ᆨ > k̚
+ᆫ > n
+ᆮ > t̚
+ᆯ > l
+ᆷ > m
+ᆸ > p̚
+ᆼ > ŋ
+
+[post]
+lɾ > ll
+s > ɕ / _[ij]
+s͈ > ɕ͈ / _[ij]
+j > 0 / (t͡ɕ|t͡ɕ͈|t͡ɕʰ)_
+k > ɡ / {V}_{S} | [nmŋl]_{S}
+t > d / {V}_{S} | [nmŋl]_{S}
+p > b / {V}_{S} | [nmŋl]_{S}
+t͡ɕ > d͡ʑ / {V}_{S} | [nmŋl]_{S}
+n > ɲ / _(j|t͡ɕ|t͡ɕ͈|t͡ɕʰ|d͡ʑ)
+
+[stress]
+none
+
+[num]
+%card
+0: 영
+1: ᄒᆞ나
+2: 둘
+3: 싯
+4: 뉫
+5: 다ᄉᆞᆺ
+6: ᄋᆢᄉᆞᆺ
+7: 일곱
+8: ᄋᆢᄃᆞᆸ
+9: 아옵
+10: 열[>>]
+16: 열ᄅᆢᄉᆞᆺ
+17: 열릴곱
+18: 열ᄅᆢᄃᆞᆸ
+19: 열아옵
+20: 수물[>>]
+30: 서른[>>]
+40: 마은[>>]
+50: 쉰[>>]
+60: 예쉰[>>]
+70: 일흔[>>]
+80: ᄋᆢ든[>>]
+90: 아은[>>]
+100: 백[>>]
+200: <%sino<백[>>]
+1000: 천[>>]
+2000: <%sino<천[>>]
+10000: 만[ >>]
+20000/10000: <%sino<만[ >>]
+100000000: 억[ >>]
+200000000/100000000: <%sino<억[ >>]
+%sino
+1: 일
+2: 이
+3: 삼
+4: 사
+5: 오
+6: 육
+7: 칠
+8: 팔
+9: 구
+10: 십[>>]
+20: <<십[>>]
+100: 백[>>]
+200: <<백[>>]
+1000: 천[>>]
+2000: <<천[>>]
+
+[symbols]
+% = 퍼센트
+
+[letters]
+a = ei
+b = pi
+c = ɕi
+d = ti
+e = i
+f = epʰɨ
+g = t͡ɕi
+h = eit͡ɕʰi
+i = ai
+j = t͡ɕei
+k = kʰei
+l = el
+m = em
+n = en
+o = o
+p = pʰi
+q = kʰju
+r = aɾɨ
+s = esɨ
+t = tʰi
+u = ju
+v = pɨi
+w = təbɨlju
+x = eks͈ɨ
+y = wai
+z = t͡ɕetʰɨ

@@ -1,0 +1,138 @@
+// Querétaro Otomi (Hñäñho; Amealco and Tolimán, Mexico) in the spelling of the norm.
+// a̱ = [ɔ], e̱ = [ɛ], o̱ = [ø], u̱ = [ɨ]; two dots = nasal (ö = [õ], where other Otomi has ä); ' = [ʔ], after t ts ch k an ejective; th = [tʰ], j = [kʰ], also written kj, f = [ɸ], x = [ʃ], z = [z].
+// The norm gives j = /x/ for the varieties that have that sound and writes kj for the /kh/ of others, Querétaro among them; texts of Querétaro write j for it (jöꞌi, no kj).
+// Tone: acute = high, a hook above or a doubled vowel = rising, no mark = low or not marked: no sign is given for that. Two dots are written after m n ñ too (nönö, möhu̱): a vowel without them is read oral.
+// Stress: not described, no mark.
+// Sources: "Norma de escritura de la lengua Hñähñu (otomí)" (INALI; in Spanish: letters with phonemes, tones), one for all varieties, Querétaro among them; es.wikipedia "Idioma
+// otomí", section on the spelling (in Spanish).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18,
+// 7:4; https://ebible.org/details.php?id=otqNT), put together by the same pattern. A thousand is ten hundreds, 2000 twenty hundreds, as there; from 10,000 on
+// they are counted in tens of hundreds (144,000). Fifty is a word of its own, ngu̱dmi (ngu̱dmihñu 53 in John 21:11, 5000 ngu̱dminthebe).
+// After a twenty the text has both twenty and ten + unit (38, 76, once 99) and twenty + eleven to nineteen (75; 99 in Luke 15:4); the first is read. Zero is Spanish.
+name = Querétaro Otomi
+alias = hnanho otomi-queretaro otq-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+v = a e i o u ä ë ï ö ü á é í ó ú
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+̲ > ̱
+ǎ > aa
+ě > ee
+ǐ > ii
+ǒ > oo
+ǔ > uu
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+a̱ > ɔ
+e̱ > ɛ
+o̱ > ø
+u̱ > ɨ
+aa > a˩˥
+ee > e˩˥
+ii > i˩˥
+oo > o˩˥
+uu > u˩˥
+á > a˥
+é > e˥
+í > i˥
+ó > o˥
+ú > u˥
+á̱ > ɔ˥
+é̱ > ɛ˥
+ó̱ > ø˥
+ú̱ > ɨ˥
+ä > ã
+ë > ẽ
+ï > ĩ
+ö > õ
+ü > ũ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí]
+j > kʰ
+kj > kʰ
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > z
+ʼ > ʔ
+- > 0
+chʼ > t͡ʃʼ
+h > h
+kʼ > kʼ
+tʼ > tʼ
+th > tʰ
+ts > t͡s
+tsʼ > t͡sʼ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: nʼa
+2: yoho
+3: hñu
+4: goho
+5: ku̱tʼa
+6: ʼrato
+7: yoto
+8: hñöto
+9: gu̱to
+10: ʼre̱tʼa[ma>>]
+20/20: nʼa̱te[ma>>]
+30: nʼa̱temaʼre̱tʼa[ ne >>]
+40/20: yonʼa̱te[ma>>]
+50: ngu̱dmi[>>]
+60/20: hñunʼa̱te[ma>>]
+70: hñunʼa̱temaʼre̱tʼa[ ne >>]
+80/20: gohonʼa̱te[ma>>]
+90: gohonʼa̱temaʼre̱tʼa[ ne >>]
+100/100: <%h<nthebe[ ne >>]
+1000/100: <%h<nthebe[ ne >>]
+10000/1000: << ʼre̱tʼanthebe[ ne >>]
+1000000: =%none=
+%h
+1: nʼa
+2: yo
+3: =%card=

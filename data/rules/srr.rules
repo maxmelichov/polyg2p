@@ -1,0 +1,144 @@
+// Serer (Seereer-Siin, Senegal, Gambia), the Latin spelling of the Senegalese decrees.
+// Sources: Wikipedia "Serer language" and French Wikipedia "Sérère (langue)" (letters with their IPA values); numbers: Chan's "Numeral
+// Systems of the World's Languages", "Sereer-Sine" (after Faye 1979).
+// ƥ ƭ ƈ are voiceless implosives, ɓ ɗ voiced ones, ƴ = [ʔj], c j = [c ɟ], q = [q], ʼ = [ʔ]. Doubled vowels are long.
+// Prenasalized mb nd nj ng nq are written as nasal + stop. Serer has no tone; no source states the stress, none is written.
+// Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Serer
+alias = sereer seereer serer-sine
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+ɓ > ɓ
+c > c
+ƈ > ʄ̥
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ɲ / _[cj]
+n > ŋ / _[kg]
+n > ɴ / _q
+ñ > ɲ
+ŋ > ŋ
+p > p
+ƥ > ɓ̥
+q > q
+r > ɾ
+s > s
+t > t
+ƭ > ɗ̥
+u > u
+w > w
+x > x
+y > j
+ƴ > ʔj
+ʼ > ʔ
+bb > bː
+ɓɓ > ɓː
+cc > cː
+dd > dː
+ɗɗ > ɗː
+ff > fː
+gg > ɡː
+jj > ɟː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+ññ > ɲː
+ŋŋ > ŋː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+xx > xː
+yy > jː
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: leŋ
+2: ƭik
+3: tadik
+4: nahik
+5: ƥetik
+6: ɓetaa fo leŋ
+7: ɓetaa ƭak
+8: ɓetaa tadak
+9: ɓetaa nahak
+10: xarɓaxaay[ fo >%add>]
+20: qarɓeen <%add<[ fo >%add>]
+70: qarɓeen ɓetaa ƭik[ fo >%add>]
+80: qarɓeen <%add<[ fo >%add>]
+100: teemed[ fo >>]
+200: teemed <<[ fo >>]
+1000: cuni[ fo >>]
+2000: cuni <<[ fo >>]
+%add
+1: leŋ
+2: ƭik
+3: tadik
+4: nahik
+5: ƥetik
+6: ɓetaa fo leŋ
+7: ɓetaa ƭak
+8: ɓetaa tadik
+9: ɓetaa nahik
+
+[symbols]
+& = fo
++ = fo
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

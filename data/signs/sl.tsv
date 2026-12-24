@@ -1,0 +1,55 @@
+# sl: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus minus	number in the nominative after it; the symbol list has plus ali minus	CLDR annotations/sl.xml; sl.wikipedia.org, Seznam matematičnih simbolov
+ge	večje ali enako	number unchanged; with kot before it in a sentence	CLDR annotations/sl.xml; sl.wikipedia.org, Seznam matematičnih simbolov
+le	manjše ali enako	number unchanged	CLDR annotations/sl.xml; sl.wikipedia.org, Seznam matematičnih simbolov
+gt	večje kot	nominative after kot; CLDR večje od needs the genitive (večje od treh)	sl.wikipedia.org, Seznam matematičnih simbolov; CLDR annotations/sl.xml
+lt	manjše kot	nominative after kot; CLDR manjše od needs the genitive	sl.wikipedia.org, Seznam matematičnih simbolov; CLDR annotations/sl.xml
+ne	ni enako	number unchanged	CLDR annotations/sl.xml; sl.wikipedia.org, Seznam matematičnih simbolov
+approx	približno	adverb, no case needed	sl.wikipedia.org, Seznam matematičnih simbolov
+times	krat	nominative (tri krat štiri)	ordinary usage
+times_dim	krat	dva metra krat en meter; the reading of the sign, not found for sizes as such	ordinary usage
+div	deljeno s	s before p t k f h c č s š, else z; Also devet deljeno s tri, with the number unchanged; which is WRONG (s šest)	ordinary usage
+eq	je enako	CLDR names the sign enačaj, the list has enako; nominative	sl.wikipedia.org, Seznam matematičnih simbolov
+plus	plus	CLDR znak za plus	CLDR annotations/sl.xml
+minus	minus		CLDR annotations/sl.xml; CLDR rbnf/sl.xml
+hash	številka	before a number the source gives število; številka is the word of the abbreviation št.; the bare sign is lojtra	sl.wikipedia.org, Številski znak
+percent	odstotek|odstotka|odstotki|odstotkov	one|two|few|other	CLDR main/sl.xml units
+permille	promile|promila|promili|promilov	one|two|few|other as CLDR has it; the noun is also given as promil and odtisoček	CLDR main/sl.xml units
+degc	stopinja Celzija|stopinji Celzija|stopinje Celzija|stopinj Celzija	one|two|few|other	CLDR main/sl.xml units
+degf	stopinja Fahrenheita|stopinji Fahrenheita|stopinje Fahrenheita|stopinj Fahrenheita	one|two|few|other. CLDR spells Farenheita	CLDR main/sl.xml units
+deg	stopinja|stopinji|stopinje|stopinj	one|two|few|other	CLDR main/sl.xml units
+at	afna	colloquial name but the CLDR name too; not in --text	CLDR annotations/sl.xml; sl.wikipedia.org, Afna
+amp	in	§ names the sign in ali et	ordinary usage
+slash	poševnica		CLDR annotations/sl.xml; sl.wikipedia.org, Poševnica
+underscore	podčrtaj		CLDR annotations/sl.xml; sl.wikipedia.org, Podčrtaj
+dot	pika		CLDR annotations/sl.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	proti	number unchanged (ena proti petdeset tisoč)	ordinary usage
+colon_score	proti	9 : 3 (devet proti tri)	ordinary usage
+ratio_cue	merilo;merilu;merila;razmerje;razmerju;razmerja;format		sl.wikipedia.org, Merilo
+range	od … do	the dash stands for od … do. Both take the genitive (od dvanajstih do osemnajstih); do alone between the numbers is common in speech	ordinary usage
+range_cue	stran;strani;straneh;str;poglavja;poglavjih;vrstice;številke;točke;mesta;leta;letih		ordinary usage
+range_date	od … do	both days genitive ordinals (od prvega julija do tridesetega septembra)	ordinary usage
+sq2	kvadratni meter|kvadratna metra|kvadratni metri|kvadratnih metrov	one|two|few|other	CLDR main/sl.xml units
+cube	kubični meter|kubična metra|kubični metri|kubičnih metrov	one|two|few|other	CLDR main/sl.xml units
+decimal	cela|celi|cele|celih	one|two|few|other, feminine number before it (ena cela pet, tri cele pet). CLDR has cele for other, the grammar form is celih; vejica is the everyday reading	CLDR rbnf/sl.xml
+thousands	.	132.457	CLDR main/sl.xml numbers
+months	januarja;februarja;marca;aprila;maja;junija;julija;avgusta;septembra;oktobra;novembra;decembra	genitive after the genitive of the day; CLDR has only the nominative (januar, februar …), used with a nominative day	CLDR main/sl.xml dates
+weekdays	pon=ponedeljek;tor=torek;sre=sreda;čet=četrtek;pet=petek;sob=sobota;ned=nedelja	pet is also the number five	CLDR main/sl.xml dates
+date_order	dmy	d. M. y	CLDR main/sl.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal in the genitive (triindvajsetega), month genitive, year = cardinal; As a subject both nominative (triindvajseti september); 23.09. and 23/09 are not	CLDR main/sl.xml dates
+date_cue	od;do;dne;z dne;v;na	also a weekday before it	ordinary usage
+time_full	{h} ura|{h} uri|{h} ure|{h} ur	one|two|few|other: ena ura, dve uri, tri ure, pet ur; after ob the locative (ob osmih, ob osmi uri)	CLDR main/sl.xml units
+time_form	{h} {m}	ob 8.15 = ob osem petnajst, or ob osmih in petnajst minut: the short form needs no case; A period between hour and minutes is the norm	ordinary usage
+time_zero	nič {m}	zero is nič in the program; not found for the hour in an opened source	ordinary usage
+time_cue	ob;od;do;po;pred;okoli;okrog	CLDR pattern `{1} ob {0}`	CLDR main/sl.xml dates
+hour_word	h;ura;uri;ure;ur		CLDR main/sl.xml units
+duration_form	{m} minuta|minuti|minute|minut {s} sekunda|sekundi|sekunde|sekund	one|two|few|other; feminine: dve minuti	CLDR main/sl.xml units
+half	polovica	pol before a noun	CLDR rbnf/sl.xml
+quarter	četrtina		CLDR rbnf/sl.xml
+threequarter	tri četrtine		CLDR rbnf/sl.xml
+number_abbr	št.=številka;№=številka		sl.wikipedia.org, Številski znak
+abbr	pr. n. št.=pred našim štetjem;pr. Kr.=pred Kristusom;po Kr.=po Kristusu;str.=stran;npr.=na primer;itd.=in tako dalje;ipd.=in podobno;tj.=to je;gl.=glej;prim.=primerjaj;dr.=doktor;ul.=ulica;pH=pe ha	the era from CLDR, the others are the common orthographic ones	CLDR main/sl.xml dates
+million_abbr	M=milijon|milijona|milijoni|milijonov;bn=milijarda|milijardi|milijarde|milijard;mio.=milijon|milijona|milijoni|milijonov;mrd.=milijarda|milijardi|milijarde|milijard	one|two|few|other; the currency word follows in the genitive plural	CLDR main/sl.xml numbers
+ext_said	unknown	no source	-
+section	člen	the word for § before a number	CLDR annotations sl

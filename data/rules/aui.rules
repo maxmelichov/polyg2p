@@ -1,0 +1,83 @@
+// Anuki (Milne Bay Province, Papua New Guinea), the spelling of the Bible portions.
+// Source: Wikipedia "Anuki language" (sounds with the letters where they differ, stress; after H. Schulz and M. L. Landweer 2000).
+// gh is ɣ, kw gw rounded, ou ʊ, ii the diphthong ɨi, mm a long syllabic m. Stress is on the last syllable but one.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Anuki
+alias = anuki gabobora
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+ii > ɨ i
+o > o
+ou > ʊ
+u > u
+b > b
+d > d
+g > ɡ
+gh > ɣ
+gw > ɡʷ
+k > k
+kw > kʷ
+m > m
+mm > m̩ː
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

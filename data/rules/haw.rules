@@ -1,5 +1,6 @@
 // Hawaiian (ʻŌlelo Hawaiʻi), the standard of the revitalised language.
-// Sources: Wikipedia "Hawaiian language", "Hawaiian phonology" (diphthongs, stress units); omniglot.com, numbers in Hawaiian.
+// Sources: Wikipedia "Hawaiian language", "Hawaiian phonology" (diphthongs, stress units); numbers: UniNum (Ritchie et al. 2019, CC BY 4.0) and
+// Wiktionary, category of Hawaiian numerals.
 // The spelling with ʻokina and kahakō is phonemic. Texts without them lose the glottal stops and long vowels.
 // w is written w (it varies freely with v). Letters of names that are not in the alphabet are read with the Hawaiian sound
 // they are borrowed with (Gaberiela kapeliela); t stays in native words such as tūtū, and is k in such names.
@@ -8,15 +9,232 @@ alias = hawaiian haw-us
 script = Latn
 gold = haw_latn_broad
 apostrophe = ʻ
+marks = āēīōū ʻ
 decimal = kiko
 thousands = ,
 minus = hoʻemi
 
 [classes]
+// the letters of a word typed without marks
+Z = a b c d e f g h i j k l m n o p q r s t u v w x y z
+Q = a b c d e f g h i j k l m n o p q r s t u v w x y z ʻ
 V = a e i o u ā ē ī ō ū á é í ó ú
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
+
+[unmarked]
+// words typed without macron and glottal stop (tools/polynesian_marks.py)
+aa > aʻa
+aaa > ʻaʻaʻa
+aawa > ʻaʻawa
+ahamaka > ʻahamaka
+ahea > āhea
+aihue > ʻaihue
+akau > ʻākau
+akea > ākea
+aki > ʻaki
+ali > ʻali
+amelika > ʻamelika
+aohe > ʻaʻohe
+aole > ʻaʻole
+apu > ʻapu
+auwe > auwē
+awe > ʻawe
+aweawe > ʻaweʻawe
+eheu > ʻēheu
+ehiku > ʻehiku
+eiwa > ʻeiwa
+ekahi > ʻekahi
+ekolu > ʻekolu
+eleele > ʻeleʻele
+eli > ʻeli
+elima > ʻelima
+elua > ʻelua
+eono > ʻeono
+ewalu > ʻewalu
+ha > hā
+haae > hāʻae
+hamama > hāmama
+hanau > hānau
+haukeke > haʻukeke
+haule > hāʻule
+hawaii > hawaiʻi
+haʻae > hāʻae
+haʻule > hāʻule
+hi > hī
+hihimanu > hīhīmanu
+hihiwai > hīhīwai
+hikii > hīkiʻi
+hikiʻi > hīkiʻi
+hoahiahi > hoʻāhiahi
+hoani > hoʻāni
+hoau > hōʻau
+hoi > hoʻi
+hoike > hōʻike
+hoikeike > hōʻikeʻike
+hoku > hōkū
+holani > hōlani
+hooana > hoʻoana
+hoohua > hoʻohua
+hoohuli > hoʻohuli
+hooi > hōʻoʻi
+hookahe > hoʻokahe
+hookahi > hoʻokahi
+hookali > hoʻokali
+hookamakamaka > hoʻokāmakamaka
+hookani > hoʻokani
+hookanu > hoʻokanu
+hookapu > hoʻokapu
+hookio > hoʻokiʻo
+hookuli > hoʻokuli
+hookupu > hoʻokupu
+hoolaka > hoʻolaka
+hoolala > hoʻolala
+hoolani > hoʻolani
+hoolau > hoʻolau
+hoolei > hoʻolei
+hoolili > hoʻolili
+hooloko > hoʻoloko
+hoolono > hoʻolono
+hoolua > hoʻolua
+hoomai > hoʻomaʻi
+hoomakau > hoʻomakaʻu
+hoomake > hoʻomake
+hoomakua > hoʻomakua
+hoomalu > hoʻomalu
+hoomalumalu > hoʻomalumalu
+hoomimi > hoʻomimi
+hoomoa > hoʻomoʻa
+hoopapa > hoʻopapa
+hoopili > hoʻopili
+hoopono > hoʻopono
+hoopua > hoʻopua
+hoopuu > hoʻopuʻu
+hoouka > hoʻoūka
+hoʻahiahi > hoʻāhiahi
+hoʻani > hoʻāni
+hoʻau > hōʻau
+hoʻike > hōʻike
+hoʻikeʻike > hōʻikeʻike
+hoʻokamakamaka > hoʻokāmakamaka
+hoʻouka > hoʻoūka
+hoʻoʻi > hōʻoʻi
+hu > hū
+iako > ʻiako
+iau > iaʻu
+ieie > ʻieʻie
+ii > ʻiʻi
+ike > ʻike
+ili > ʻili
+ilio > ʻīlio
+ina > inā
+inahea > ināhea
+ino > ʻino
+ioio > ʻioʻio
+iole > ʻiole
+iwakalua > iwakālua
+kahoolawe > kahoʻolawe
+kakou > kākou
+kamakamaka > kāmakamaka
+kane > kāne
+kauai > kauaʻi
+keia > kēia
+kela > kēlā
+kelemania > kelemānia
+kena > kēnā
+keokeo > keʻokeʻo
+ki > kī
+kinana > kīnana
+koo > koʻo
+koolau > koʻolau
+ku > kū
+kuai > kūʻai
+kukae > kūkae
+kuʻai > kūʻai
+laau > lāʻau
+lakou > lākou
+laua > lāua
+laʻau > lāʻau
+lii > liʻi
+liilii > liʻiliʻi
+lilii > liliʻi
+lo > lō
+loaa > loaʻa
+luai > luaʻi
+maikai > maikaʻi
+makalii > makaliʻi
+makolu > mākolu
+makolukolu > mākolukolu
+makou > mākou
+malamalama > mālamalama
+maloo > maloʻo
+manao > manaʻo
+maomao > maʻomaʻo
+maua > māua
+mauu > mauʻu
+moemoea > moemoeā
+moeuhane > moeʻuhane
+moopuna > moʻopuna
+mu > mū
+mumu > mūmū
+na > nā
+naau > naʻau
+nae > naʻe
+niihau > niʻihau
+nu > nū
+oa > oʻa
+oahu > oʻahu
+oe > ʻoe
+ohu > ʻohu
+oiaio > ʻoiāʻiʻo
+ole > ʻole
+olelo > ʻōlelo
+olua > ʻolua
+opi > ʻopi
+opu > ʻōpū
+oukou > ʻoukou
+pa > pā
+paa > paʻa
+paakai > paʻakai
+pake > pākē
+peapea > peʻapeʻa
+pelekania > pelekānia
+pi > pī
+pii > piʻi
+po > pō
+poe > poʻe
+pohaku > pōhaku
+pokole > pōkole
+poo > poʻo
+poohiwi > poʻohiwi
+pu > pū
+puu > puʻu
+ulili > ʻūlili
+umi > ʻumi
+uwe > uwē
+uwi > ʻuwī
+waa > waʻa
+ʻakau > ʻākau
+ʻeheu > ʻēheu
+ʻilio > ʻīlio
+ʻoiaʻiʻo > ʻoiāʻiʻo
+ʻolelo > ʻōlelo
+ʻopu > ʻōpū
+ʻulili > ʻūlili
+ʻuwi > ʻuwī
+
+[pre]
+// two equal vowels in a word typed without marks have the glottal stop between them (hoonaauao = hoʻonaʻauao); of three the first (faaaloalo)
+0 > W / #_{Z}+#
+aaa > aʻaA / W{Q}*_
+a > aʻ / W{Q}*_a
+e > eʻ / W{Q}*_e
+i > iʻ / W{Q}*_i
+o > oʻ / W{Q}*_o
+u > uʻ / W{Q}*_u
+W > 0
+A > a
 
 [map]
 a > a
@@ -89,7 +307,7 @@ final / _{S}#
 penult
 
 [clitics]
-ka ke nā ma i o ē he a me
+ka ke nā ma i o ē he a me na
 
 [words]
 tūtū tuːtˈuː
@@ -174,3 +392,12 @@ w = weː
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: Wiktionary, the translation of metre; the other words borrowed from English in the Hawaiian spelling
+km = kilomika
+m = mika
+cm = kenimika
+kg = kilokalame
+g = kalame
+l = lika

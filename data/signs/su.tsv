@@ -1,0 +1,57 @@
+# Sundanese (su). `{}` = place of the number. CLDR = CLDR 48 su.xml; suwiki = Sundanese Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	unknown		
+ge	{} atawa leuwih	"… or more", after the number	suwiki "30 atawa leuwih"
+le	{} atawa kurang	"… or less", after the number	suwiki "dalapan atawa kurang"
+gt	leuwih gedé ti		suwiki "leuwih gedé ti 5"
+lt	leuwih leutik ti	made after gt: doubtful	suwiki "leuwih gedé ti 5"
+ne	unknown		
+approx	kira-kira	before the number	suwiki "kira-kira 300"
+times	unknown		
+times_dim	unknown		
+div	unknown		
+eq	sarua jeung		program
+plus	tambah		program
+minus	mineus		program
+hash	nomer		suwiki "Jalan nomer 21"
+percent	persén		program
+permille	unknown		
+degc	darajat Celsius	the pair of words not read in a source: doubtful	program; suwiki "darajat"
+degf	darajat Fahrenheit		program
+deg	darajat		program
+at	unknown		
+amp	jeung		program
+slash	garis miring		suwiki "garis miring kiri"
+underscore	garis handap		suwiki "garis handap (underscores)"
+dot	titik		ordinary usage
+dash	-	silent	
+colon_scale	ka		suwiki "babandingan dua ka hiji"
+colon_score	-	the two numbers alone; no source for a word	
+range	{} nepi ka {}		suwiki "1998 nepi ka 2001"
+range_date	{} nepi ka {}		suwiki "1998 nepi ka 2001"
+sq2	méter pasagi		suwiki "132.000 km pasagi"
+cube	unknown		
+decimal	koma		program
+thousands	.		CLDR numbers su
+date_order	dmy		CLDR dates su
+date_form	{d} {month}[ {year}]		CLDR dates su
+months	Januari;Pébruari;Maret;April;Méi;Juni;Juli;Agustus;Séptémber;Oktober;Nopémber;Désémber		CLDR dates su
+weekdays	Sen=Senén;Sal=Salasa;Reb=Rebo;Kem=Kemis;Jum=Jumaah;Sap=Saptu;Mng=Minggu		CLDR dates su
+time_full	tabuh {h}		suwiki "tabuh 24.30"
+time_form	unknown	only tabuh before the hour is confirmed	
+time_zero	unknown		
+hour_word	-	tabuh, jam stand before the time	
+duration_form	unknown		
+half	satengah		suwiki "panjang satengah inci"
+quarter	saparapat		suwiki "saparapat ti sakabéh Éropa"
+threequarter	unknown		
+number_abbr	-	nomer is written in full	
+abbr	SM=saméméh Maséhi		suwiki "saméméh Maséhi"; CLDR eras su (SM)
+million_abbr	bn=milyar;M=juta	CLDR has no names; the Wikipedia writes yuta too	suwiki "sababara milyar taun"
+ext_said	unknown		
+range_cue	kaca;bab		ordinary word of the language
+ratio_cue	babandingan;skala		suwiki "babandingan dua ka hiji"
+date_cue	tanggal		ordinary word of the language
+time_cue	tabuh;jam;pukul		suwiki "tabuh 24.30"
+usd	dolar		data/rules/su.rules
+eur	éuro		CLDR 50 common/main/su.xml; data/rules/su.rules
+gbp	pon	CLDR: pound Inggris	data/rules/su.rules

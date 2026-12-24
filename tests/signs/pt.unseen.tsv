@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pt.tsv)
+1	Peso ≤ 40 kg	Peso menor ou igual a quarenta quilogramas	rows le
+1	A rampa tem 25 ‰.	A rampa tem vinte e cinco por mil.	rows permille
+2	Aberto 01/07-30/09	Aberto de primeiro de julho a trinta de setembro	rows range_date day_one months
+3	Chegou às 21:10.	Chegou às vinte e uma e dez.	rows time_form
+4	A pedra pesa 3,5 kg.	A pedra pesa três vírgula cinco quilogramas.	rows decimal
+5	O jogo terminou 3-2.	O jogo terminou três a dois.	rows colon_score
+6	Assento 14C	Assento quatorze cê	rows dash
+7	Pedido 20261012-0417	Pedido dois zero dois seis um zero um dois zero quatro um sete	digits one by one
+8	Veja plano_novo.pdf hoje.	Veja plano sublinhado novo ponto pê dê efe hoje.	rows underscore dot
+9	Junte ¾ de xícara.	Junte três quartos de xícara.	rows threequarter
+10	Morreu em 44 a.C. em Roma.	Morreu em quarenta e quatro antes de Cristo em Roma.	rows abbr
+11	Faz 1 °C lá fora.	Faz um grau Celsius lá fora.	rows degc

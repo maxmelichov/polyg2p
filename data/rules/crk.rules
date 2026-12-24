@@ -2,15 +2,17 @@
 // in Western Cree syllabics, which are first rewritten as SRO. Pointed syllabics show the long vowels; in unpointed text
 // they are read short. The stops are plain p t k, c is [t͡s], h before a stop is preaspiration.
 // Stress: the last syllable but two; the last one in words of two syllables.
-// Sources: Wikipedia "Cree syllabics"; syllable values: the Unicode character names. Values of the Roman letters, stress
-// written from general knowledge, no source opened; checked against the dev part of crk_latn_narrow.
+// Sources: Wikipedia "Cree syllabics"; syllable values: the Unicode character names. Values of the Roman letters and the stress: Wikipedia
+// "Plains Cree language" (is'kwēw, pasakwāpisimowin; the secondary stress on every other syllable before and after it is not written; p t k c are voiced
+// between vowels in its account, plain here), checked against the dev part of crk_latn_narrow.
 // Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
 // "Plains Cree" (J. Okimâsis and A. Wolvengrey): ayiwâk before the unit, kêkâc "nearly" for 19, 29 … 99; hundreds and
-// thousands with the counting form nîswâw. From 1,000,000 on the digits are read.
+// thousands with the counting form nîswâw. From 1,000,000 on numbers are read in English.
 name = Plains Cree
 alias = cr cre cwd csw crm
 script = Latn
 thousands = ,
+numbers = en-ca
 gold = crk_latn_narrow
 status = indicative
 apostrophe = ʼ

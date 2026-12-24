@@ -1,0 +1,134 @@
+// Sui (Sandu, Guizhou, China), the Latin alphabet of 1986.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Sui_language, "Latin script": a sound for every letter and group; https://fr.wikipedia.org/wiki/Sui_(langue), "Tonèmes": the tone letters at the end of a syllable with their values:
+// l ˩˧, z ˧˩, c ˧, x ˥˨, s ˧˥, h ˥ (the English page names some of them differently). Syllables with a stop at the end have tone 7 or 8, both written s or without a letter: their tone is not shown.
+// b d g at the end of a syllable are p t k. kh qʰ is in the table of sounds, not in the list of letters.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Sui.htm (Sun Hongkai), in IPA with tone numbers there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by
+// side is our guess. No word for zero was found.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = Sui
+alias = shui sui-latn shuiyu
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+N = m n ng
+T = l z c x s h
+TN = 1 2 3 4 5 6
+O = a e i o u w y #
+CC = b d g p t k
+
+[pre]
+// a tone letter closes the syllable: before a consonant or at the end of the word
+s > 0 / {V}{CC}_
+{T} > {TN} / {V}_~{O} | {V}{N}_~{O} | {V}_# | {V}{N}_#
+
+[map]
+b > p
+by > pʲ
+c > t͡sʰ
+d > t
+dv > tʷ
+dy > tʲ
+f > f
+fy > fʲ
+g > k
+gh > q
+gn > ɲ
+gv > kʷ
+h > h
+hg > ʁ
+hgn > ɲ̥
+hm > m̥
+hmy > m̥ʲ
+hn > n̥
+hng > ŋ̥
+hny > n̥ʲ
+j > t͡ɕ
+k > kʰ
+kv > kʷʰ
+l > l
+lv > lʷ
+ly > lʲ
+m > m
+mb > mb
+mby > mbʲ
+my > mʲ
+n > n
+nd > nd
+ndv > ndʷ
+ndy > ndʲ
+ng > ŋ
+ngv > ŋʷ
+ny > nʲ
+p > pʰ
+py > pʲʰ
+q > t͡ɕʰ
+qb > ʔb
+qby > ʔbʲ
+qd > ʔd
+qdv > ʔdʷ
+qdy > ʔdʲ
+qgn > ʔɲ
+qm > ʔm
+qn > ʔn
+qng > ʔŋ
+qngv > ʔŋʷ
+qny > ʔnʲ
+qw > ʔw
+qy > ʔj
+qxg > ʔɣ
+r > z
+s > s
+sv > sʷ
+sy > sʲ
+t > tʰ
+ty > tʲʰ
+w > w
+wy > wʲ
+x > ɕ
+xg > ɣ
+y > j
+z > t͡s
+zy > t͡sʲ
+kh > qʰ
+a > a
+e > ə
+ee > e
+i > i
+o > o
+u > u
+1 > ˩˧
+2 > ˧˩
+3 > ˧
+4 > ˥˨
+5 > ˧˥
+6 > ˥
+
+[stress]
+none
+
+[num]
+%spellout
+1: doz
+2: xgal
+3: haml
+4: xis
+5: ngox
+6: lyogs
+7: xads
+8: bads
+9: juc
+10: sebs[ >%u>]
+20: gnihsebs[ >%u>]
+30: <<sebs[ >%u>]
+100: dac beegs[ >>]
+200: << beegs[ >>]
+1000: dac jeenl[ >>]
+2000: << jeenl[ >>]
+%u
+1: qyads
+2: gnih
+3: =%spellout=

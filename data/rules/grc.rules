@@ -4,7 +4,8 @@
 // υ is y, the diphthongs αι οι αυ ευ ᾳ ῃ ῳ keep their glide, and the accent is a pitch: acute on a short vowel á,
 // rising on a long one ǎː, circumflex âː. The accented vowel also gets the stress mark ˈ; a grave accent is the
 // lowered acute: ˈ without a pitch mark, and nothing on a word of one syllable (καὶ, τὸν).
-// What the spelling does not show is the length of α ι υ. A macron or breve is read when written; without one the
+// What the spelling does not show is the length of α ι υ. A macron is read when written, a breve is not needed (it does not
+// stop the endings below); without a macron the
 // vowel is long under a circumflex or with an iota subscript, in the last syllable after an acute on a long penult
 // (χώρα, the accent rule excludes a short one there), and in the frequent endings listed below. Elsewhere it is short.
 // Numbers: https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals (Attic forms, neuter), μῡριάδες from https://en.wiktionary.org/wiki/μυριάς .
@@ -12,9 +13,14 @@ name = Ancient Greek (Attic)
 alias = grc-att grc-x-attic
 script = Grek
 thousands = ,
+numbers = el
 gold = grc_grek_broad
 
 [classes]
+NU = α β γ δ ε ϛ ζ η θ Α Β Γ Δ Ε Ϛ Ζ Η Θ
+NT = ι κ λ μ ν ξ ο π ϟ Ι Κ Λ Μ Ν Ξ Ο Π Ϟ
+NH = ρ σ τ υ φ χ ψ ω ϡ Ρ Σ Τ Υ Φ Χ Ψ Ω Ϡ
+N1 = 1 2 3 4 5 6 7 8 9 1 2 3 4 5 6 7 8 9
 V = α ε η ι ο υ ω ϊ ϋ
 VAC = ά έ ή ί ό ύ ώ ΐ ΰ
 VGR = ὰ ὲ ὴ ὶ ὸ ὺ ὼ ῒ ῢ
@@ -62,6 +68,20 @@ STOPV = b d ɡ
 M = p t k pʰ tʰ kʰ
 
 [text]
+// numbers written with letters: κεʹ 25, ρνγʹ 153, ͵αωκγʹ 1823 (el.wikipedia.org Ελληνικό σύστημα αρίθμησης); the mark ʹ after them is needed
+ʹ > ʹ
+͵{NU} > {N1} / _{NH}
+͵{NU} > {N1}0 / _{NT}
+͵{NU} > {N1}00 / _{NU}ʹ
+͵{NU} > {N1}000 / _ʹ
+{NH} > {N1} / _{NT}{NU}ʹ
+{NH} > {N1} / _{NT}ʹ
+{NH} > {N1}0 / _{NU}ʹ
+{NH} > {N1}00 / _ʹ
+{NT} > {N1} / _{NU}ʹ
+{NT} > {N1}0 / _ʹ
+{NU} > {N1} / _ʹ
+ʹ > 0 / {digit}_
 // ὅ,τι is one word; the Greek question mark and the raised dot (a colon or semicolon)
 ὅ,τι > ὅτι
 ; > \?
@@ -233,6 +253,10 @@ s > z / _(b|d|ɡ|m)
 // a second accent comes from an enclitic after the word (ὄνομά σου)
 keep = first
 none
+
+[words]
+// neuter plural with a short last vowel, which the ending rule for -ία would make long
+τρία trˈía
 
 [num]
 1: ἕν

@@ -1,0 +1,100 @@
+// Barai (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Barai language" (table of the orthography, after P. Evans 1992 and D. Unini and B. Oraro 2015); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Barai" (P. Evans: number words in the spelling).
+// b d g are mb nd ŋɡ, z ndz, j dʑ, ae æ, f and v lip sounds ɸ β (f v in the later description).
+name = Barai
+alias = barai
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ae > æ
+e > e
+i > i
+o > o
+u > u
+b > mb
+d > nd
+f > ɸ
+g > ŋ ɡ
+j > d͡ʑ
+k > k
+m > m
+n > n
+r > r
+s > s
+t > t
+v > β
+z > n d͡z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+l > l
+p > p
+q > k
+w > w
+x > ks
+y > j
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: besu
+2: inokiro
+3: inokubeke
+4: inokiro kiro inokiro
+5: umui fague
+6: umui fague ro dikine besu
+7: umui fague ro dikine inokiro
+8: umui fague ro dikine inokubeke
+9: umui fague ro dikine inokiro kiro inokiro
+10: umui fague ro gue
+11: umui fague ro gue ro dikini besu
+12: umui fague ro gue ro dikini inokiro
+13: umui fague ro gue ro dikini inokubeke
+14: umui fague ro gue ro dikini inokiro kiro inokiro
+15: umui fague ro gue ro gue
+16: umui fague ro gue ro gue ro dikini besu
+17: umui fague ro gue ro gue ro dikini inokiro
+18: umui fague ro gue ro gue ro dikini inokubeke
+19: umui fague ro gue ro gue ro dikini inokiro kiro inokiro
+20: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

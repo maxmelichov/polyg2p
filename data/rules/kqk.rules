@@ -1,0 +1,142 @@
+// Kotafon (Kotafon Gbe; Mono, Benin), Latin alphabet of the national languages of Benin.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Ayizo_language, which has Ayizo, Kotafon and Gbesi together: a sound for every letter. A vowel before n that closes the syllable is nasal: https://fr.wikipedia.org/wiki/Ayizo_(langue).
+// Tone marks as in ayb: acute ˥, grave ˩, caron ˩˥, circumflex ˥˩ (the page calls the acute rising and the grave falling); the macron, a neutral tone there, is not shown. Tone without a mark is not guessed.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kotafongbe.htm (H. Poidi-Gblem), in IPA there, spelled with these letters here, nasal vowels with the tilde: 1 to 31, 40, 41, the tens, 100, 200, 1000, 2000. 42 to 99 by the
+// pattern of 41, and what follows a hundred with nkun, are our guess.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Kotafon Gbe
+alias = kotafon ko-gbe kogbe
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+NV = a e ɛ i o ɔ u
+NP = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ
+NK = b c d ɖ f g h j k l m n p r s t v x z
+TD = 1 2 3 4
+
+[pre]
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a2
+è > e2
+ì > i2
+ò > o2
+ù > u2
+̀ > 2
+â > a3
+ê > e3
+î > i3
+ô > o3
+û > u3
+̂ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+[đð] > ɖ
+ε > ɛ
+ā > a
+ē > e
+ī > i
+ō > o
+ū > u
+̄ > 0
+{NV}{TD}n > {NP}{TD} / _# | _{NK}
+{NV}n > {NP} / _# | _{NK}
+
+[map]
+a > a
+b > b
+c > t͡ɕ
+d > d
+ɖ > ɖ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > ɣ
+hw > ɣʷ
+i > i
+j > d͡ʑ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+x > x
+xw > xʷ
+y > j
+z > z
+1 > ˥
+2 > ˩
+3 > ˥˩
+4 > ˩˥
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+' > 0
+
+[stress]
+none
+
+[num]
+1: ɖokpo
+2: àwè
+3: àtɔ̃̂
+4: ènɛ̀
+5: àtɔ́n
+6: anyizɛn
+7: tsĩ́ã̀wè
+8: tsĩ́ã̀tɔ̃̂
+9: tsĩ́ɛ̀nɛ̀
+10: emewó
+11: wôɖokpo
+12: wòé>>
+14: wòénɛ̀
+15: fɔ́tɔ̃̀
+16: flɔ̃̂ >%s>
+20: emekó
+21: kónkun >>
+30: emegbã̀
+31: gbã̀ nkun >>
+40: kãɖé[ nkun >>]
+50: kãtsĩ́<<[ nkun >>]
+80: kãwoè[ nkun >>]
+90: kãtsĩ́<<[ nkun >>]
+100: kãwoekó[ nkun >>]
+200: kãwoekó<<[ nkun >>]
+1000: kotokũ[ nkun >>]
+2000: kotokũ<<[ nkun >>]
+10001: =%none=
+11000/1000: kotokũ<<
+%s
+6: ɖokpo
+7: àwè
+8: àtɔ̃̂
+9: ènɛ̀

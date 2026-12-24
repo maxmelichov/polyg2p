@@ -1,0 +1,10 @@
+// Gumatj (Yirrkala, north-east Arnhem Land, Australia), the Yolŋu spelling.
+// Wikipedia "Dhuwal language" counts Gumatj with Gupapuyŋu among the Yirritja dialects of one language, with one table of letters.
+// Letters, sources and gaps: guf.rules.
+name = Gumatj
+alias = gumatj
+script = Latn
+status = unmeasured
+include = guf
+thousands = ,
+numbers = en-au

@@ -1,0 +1,165 @@
+// Ma'di (South Sudan, Uganda), the spelling of 1993 for the Sudan.
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Madi", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mhi_ortho-1: every letter with its sound. The letters ʧ and ʤ (ch and j are read too), ä ɨ, ɩ ɪ, ʋ ʊ, ʼ ʔ, kp k͡p, gb ɡ͡b. ö, in one example word but not in the table, is read o.
+// https://en.wikipedia.org/wiki/Maʼdi_language, read 2026-12-24: ʼb ʼd ʼj ʼgb are the implosives ɓ ɗ ʄ ɠ͡ɓ.
+// Tone: ´ high, ` low, ^ falling; the middle tone has no mark and is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Madi.htm (M. Blackings, southern dialect), in IPA there: 1 to 30, the tens, 100, 200, 1000, 2000, here with the middle tone left out. What follows a hundred or a thousand is our guess, with límbí as in 11 and 21. The count follows the word for hundred and thousand.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Ma'di
+alias = madi-sudan mhi-ug mhi-ss
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+ö > o
+á > a1
+à > a2
+â > a3
+é > e1
+è > e2
+ê > e3
+í > i1
+ì > i2
+î > i3
+ó > o1
+ò > o2
+ô > o3
+ú > u1
+ù > u2
+û > u3
+́ > 1
+̀ > 2
+̂ > 3
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɩ1ɩ1 > ɩɩ1
+ɩ2ɩ2 > ɩɩ2
+ɩ3ɩ3 > ɩɩ3
+ʋ1ʋ1 > ʋʋ1
+ʋ2ʋ2 > ʋʋ2
+ʋ3ʋ3 > ʋʋ3
+ɪ1ɪ1 > ɪɪ1
+ɪ2ɪ2 > ɪɪ2
+ɪ3ɪ3 > ɪɪ3
+ʊ1ʊ1 > ʊʊ1
+ʊ2ʊ2 > ʊʊ2
+ʊ3ʊ3 > ʊʊ3
+ɨ1ɨ1 > ɨɨ1
+ɨ2ɨ2 > ɨɨ2
+ɨ3ɨ3 > ɨɨ3
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+ä > ɨ
+b > b
+ch > t͡ʃ
+ʧ > t͡ʃ
+d > d
+j > d͡ʒ
+ʤ > d͡ʒ
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ii > iː
+ɨ > ɨ
+ɩ > ɪ
+ɪ > ɪ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+p > p
+r > r
+s > s
+t > t
+u > u
+uu > uː
+ʋ > ʊ
+ʊ > ʊ
+v > v
+w > w
+y > j
+z > z
+ʼ > ʔ
+ʼb > ɓ
+ʼd > ɗ
+ʼj > ʄ
+ʼgb > ɠ͡ɓ
+1 > ˥
+2 > ˩
+3 > ˥˩
+
+[stress]
+none
+
+[num]
+%spellout
+1: àlʋ
+2: èrì
+3: ina
+4: isu
+5: tòú
+6: ázɨ́á
+7: tûderì
+8: àrɔ̀
+9: dríchàlʋ
+10: mudrí[ límbí >%u>]
+20: mùdri rì[ límbí >%u>]
+30: mùdri na[ límbí >%u>]
+40: mùdri su[ límbí >%u>]
+50: mùdri <<[ límbí >%u>]
+100: míà[ límbí >%u>]
+200: míà <<[ límbí >%u>]
+1000: ɛ́lifʋ̀[ límbí >%u>]
+2000: ɛ́lifʋ̀ <<[ límbí >%u>]
+10001: =%none=
+11000/1000: ɛ́lifʋ̀ <<
+1000000: =%none=
+%u
+1: àlʋ
+2: rì
+3: na
+4: su
+5: =%spellout=

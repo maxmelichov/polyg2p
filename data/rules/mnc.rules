@@ -1,0 +1,153 @@
+// Manchu in its own script (with dots and circles) and in the Möllendorff transliteration (manju gisun, šanggiyan, akū).
+// Reading of the standard language: b d g j are plain p t k t͡ʃ, p t k c aspirated; k g h are uvular (qʰ q χ) before a o ū;
+// s š c j are palatal before i; ngg is one long ŋ; niy + vowel is ɲ, iy after a consonant and uw before a vowel are glides.
+// Stress: none. The descriptions contradict each other (last syllable in Möllendorff 1892, other rules in Zakharov 1879).
+// Sources: Wikipedia "Manchu language" (tables, allophones, numerals) and "Manchu alphabet"; English Wiktionary "Manchu
+// transliteration" and its pronunciation module (glides, ŋŋ, letters of Chinese loans).
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = Manchu
+alias = manchu man-cn
+script = Mong
+thousands = ,
+numbers = zh
+gold = mnc_mong_narrow
+
+[text]
+// variation selectors, vowel separator, nirugu; the case endings stand after a narrow space
+[᠋᠌᠍᠎᠊᠏] > 0
+᠂ > \,
+᠃ > \.
+᠈ > \,
+᠉ > \.
+
+[classes]
+v = a e i o u ū y
+B = a o ū
+c = b p t d k g h m n ŋ l r s š c j y f w
+
+[pre]
+[᠋᠌᠍᠎᠊᠏] > 0
+ᠠ > a
+[ᡝᡄ] > e
+[ᡳᡞ] > i
+ᠣ > o
+ᡠ > u
+ᡡ > ū
+ᡟ > Y
+ᠨ > n
+ᠩ > ŋ
+ᠪ > b
+ᡦ > p
+ᡥ > h
+[ᡴᡣ] > k
+ᡤ > g
+ᠮ > m
+ᠯ > l
+[ᡵᠷ] > r
+ᠰ > s
+ᡧ > š
+[ᡨᡐ] > t
+[ᡩᡑ] > d
+ᠴ > c
+ᠵ > j
+ᠶ > y
+ᡶ > f
+ᠸ > w
+ᠺ > K
+ᡬ > G
+ᡭ > H
+ᡮ > ʦ
+ᡯ > ʣ
+ᡰ > ž
+ᡱ > C
+ᡷ > J
+// transliteration
+(k'|kʻ|kʼ|k’) > K
+(g'|gʻ|gʼ|g’) > G
+(h'|hʻ|hʼ|h’) > H
+(ts'|tsʻ|ts) > ʦ
+dz > ʣ
+ng > ŋ / _{c} | _#
+v > ū
+y > Y / {c}_# | {c}_{c}
+niy > ñ / _{v}
+iy > y / {c}_{v}
+[uū]w > w / _{v}
+
+[map]
+a > a
+e > ə
+i > i
+o > ɔ
+oo > oː
+u > u
+ū > ʊ
+y > j
+Y > ɨ
+ioi > y
+n > n
+ñ > ɲ
+ŋ > ŋ
+ŋg > ŋŋ
+b > p
+p > pʰ
+t > tʰ
+d > t
+k > kʰ
+k > qʰ / _{B}
+g > k
+g > q / _{B}
+h > x
+h > χ / _{B}
+K > kʰ
+G > k
+H > x
+m > m
+l > l
+r > r
+s > s
+s > ɕ / _i
+š > ʃ
+š > ɕ / _i
+c > t͡ʃʰ
+c > t͡ɕʰ / _i
+j > t͡ʃ
+j > t͡ɕ / _i
+f > f
+w > w
+ʦ > t͡sʰ
+ʣ > t͡s
+ž > ʐ
+C > ʈ͡ʂʰ
+J > ʈ͡ʂ
+
+[stress]
+none
+
+[num]
+1: ᡝᠮᡠ
+2: ᠵᡠᠸᡝ
+3: ᡳᠯᠠᠨ
+4: ᡩᡠᡳᠨ
+5: ᠰᡠᠨᠵᠠ
+6: ᠨᡳᠩᡤᡠᠨ
+7: ᠨᠠᡩᠠᠨ
+8: ᠵᠠᡴᡡᠨ
+9: ᡠᠶᡠᠨ
+10: ᠵᡠᠸᠠᠨ[ >>]
+15: ᡨᠣᡶᠣᡥᠣᠨ
+16: ᠵᡠᠸᠠᠨ >>
+20: ᠣᡵᡳᠨ[ >>]
+30: ᡤᡡᠰᡳᠨ[ >>]
+40: ᡩᡝᡥᡳ[ >>]
+50: ᠰᡠᠰᠠᡳ[ >>]
+60: ᠨᡳᠨᠵᡠ[ >>]
+70: ᠨᠠᡩᠠᠨᠵᡠ[ >>]
+80: ᠵᠠᡴᡡᠨᠵᡠ[ >>]
+90: ᡠᠶᡠᠨᠵᡠ[ >>]
+100: ᡨᠠᠩᡤᡡ[ >>]
+200: << ᡨᠠᠩᡤᡡ[ >>]
+1000: ᠮᡳᠩᡤᠠᠨ[ >>]
+2000: << ᠮᡳᠩᡤᠠᠨ[ >>]
+10000: ᡨᡠᠮᡝᠨ[ >>]
+20000: << ᡨᡠᠮᡝᠨ[ >>]

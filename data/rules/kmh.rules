@@ -1,0 +1,102 @@
+// Kalam (Madang and Western Highlands, Papua New Guinea), the spelling of the New Testament (Kalam baybol buk).
+// Source: A. Pawley and R. Bulmer, "A dictionary of Kalam with ethnographic notes" (Pacific Linguistics 630, 2011: 1.2.2 the two spellings, 3 the sounds and their forms by position).
+// This spelling writes i for the short vowel ɨ, iy for i, ch for t͡ʃ, r for the flap form of t, and mb nd nj ŋg inside a word for what is b d j g at its start: all are prenasalised, and mp nt ɲt͡ʃ ŋk at the end of a word.
+// p is ɸ at the start, β inside, p at the end of a word; k is ɣ inside a word; l is retroflex. The short vowel is i after y and u after w.
+// Stress falls on every full vowel by rules that need the other spelling: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kalam
+alias = kalam karam etp
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ñ ŋ
+
+[map]
+a > a
+e > e
+i > ɨ
+i > i / y_
+i > u / w_
+iy > i / _(#|{C})
+iy > ij / _{V}
+yiy > ji
+o > o
+u > u
+b > mb
+b > mp / _#
+mb > mb
+mb > mp / _#
+d > nd
+d > nt / _#
+nd > nd
+nd > nt / _#
+g > ŋɡ
+g > ŋk / _#
+ŋg > ŋɡ
+ŋg > ŋk / _#
+j > ɲd͡ʒ
+j > ɲt͡ʃ / _#
+nj > ɲd͡ʒ
+nj > ɲt͡ʃ / _#
+c > t͡ʃ
+ch > t͡ʃ
+h > h
+k > k / #_
+k > k / _#
+k > ɣ
+l > ɭ
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > ɸ / #_
+p > p / _#
+p > β
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+f > f
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

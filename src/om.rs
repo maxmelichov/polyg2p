@@ -3,7 +3,7 @@
 //! * a doubled vowel is long (`aa` `aː`), a doubled consonant is long (`kk` `kː`, as espeak writes it); a
 //!   doubled digraph (`chch`, `shsh`, `dhdh`, `nyny`, `phph`) is long too;
 //! * the ejectives `x q c ph` -> `tʼ kʼ tʃʼ pʼ`; `ch sh ny j` -> `tʃ ʃ ɲ dʒ`; `dh` -> `ɗ` (the implosive/retroflex
-//!   stop, `ᶑ` is not in the shared vocabulary; espeak writes `ð`); `'` (hudhaa) -> `ʔ` before a vowel, after a vowel
+//!   stop, `ᶑ` is written `ɗ`; espeak writes `ð`); `'` (hudhaa) -> `ʔ` before a vowel, after a vowel
 //!   (`ba'aa`) or a consonant (`baay'isuu`); a digraph is also doubled by its first letter (`qopphaa'uu` `pʼː`);
 //!   `y` -> `j`; `g` -> `ɡ`; `r` stays `r`;
 //! * stress: `ˈ` on the vowel of the penultimate syllable, or the last one when it is long and the penult short (espeak's
@@ -134,7 +134,8 @@ pub fn join(_outs: &mut [Out]) {}
 
 /// Cardinals 0 to 999,999,999. Oromo writes a number as a juxtaposition: `tokko lama sadii afur shan jaha torba
 /// saddeet sagal kudhan`; 11 to 19 `kudha` + unit (`kudha tokko`); the tens `digdama soddoma afurtama shantama
-/// jaatama torbaatama saddeettama sagaltama` followed by the unit (`digdama tokko`); `dhibba` + multiplier;
+/// jaatama torbaatama saddeettama sagaltama`, with -ii before a unit (`digdamii tokko`: Barnoota Afaan Oromoo, oromiaacademy.wordpress.com;
+/// Wikibooks "Afaan Oromo", chapter 1, also for the ordinals); `dhibba` + multiplier;
 /// `kuma` + multiplier; `miliyoona` + multiplier (the multiplier follows the noun: `dhibba lama`, `kuma shan`).
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
@@ -145,7 +146,29 @@ pub fn cardinal(n: u128) -> Vec<String> {
     }
     let mut out = Vec::new();
     om_number(n, &mut out);
+    // kuma lamaa fi afurtamii sadii: lama is long before fi
+    for i in 1..out.len() {
+        if out[i] == "fi" && out[i - 1] == "lama" {
+            out[i - 1] = "lamaa".into();
+        }
+    }
     out
+}
+
+/// The ordinal of digits with -ffaa (`3ffaa` sadaffaa, `11ffaa` kudha tokkoffaa): the last number word takes the ending.
+pub fn ordinal(n: u128) -> String {
+    let mut w = cardinal(n);
+    if let Some(l) = w.last_mut() {
+        *l = match l.as_str() {
+            "lama" => "lammaffaa".into(),
+            "sadii" => "sadaffaa".into(),
+            "afur" => "arfaffaa".into(),
+            "shan" | "saddeet" | "sagal" => format!("{l}affaa"),
+            "kudhan" => "kurnaffaa".into(),
+            _ => format!("{l}ffaa"),
+        };
+    }
+    w.join(" ")
 }
 
 const ONES: [&str; 10] = ["", "tokko", "lama", "sadii", "afur", "shan", "jaha", "torba", "saddeet", "sagal"];
@@ -158,7 +181,8 @@ fn below_100(n: u128, out: &mut Vec<String>) {
     } else if t == 1 && u == 0 {
         out.push("kudhan".into());
     } else {
-        out.push(TENS[t].into());
+        // digdama, but digdamii tokko; kudha tokko keeps its form
+        out.push(if t > 1 && u > 0 { format!("{}ii", TENS[t].trim_end_matches('a')) } else { TENS[t].into() });
         if u > 0 {
             out.push(ONES[u].into());
         }
@@ -256,12 +280,15 @@ mod tests {
     #[test]
     fn numbers() {
         for (n, w) in [
-            (1, "tokko"), (10, "kudhan"), (11, "kudha tokko"), (20, "digdama"), (21, "digdama tokko"), (100, "dhibba"),
-            (250, "dhibba lama fi shantama"), (102, "dhibba fi lama"), (1002, "kuma fi lama"), (1000, "kuma"), (2000, "kuma lama"), (1_000_000, "miliyoona tokko"),
+            (1, "tokko"), (10, "kudhan"), (11, "kudha tokko"), (20, "digdama"), (21, "digdamii tokko"), (2043, "kuma lamaa fi afurtamii sadii"), (100, "dhibba"),
+            (250, "dhibba lamaa fi shantama"), (102, "dhibba fi lama"), (1002, "kuma fi lama"), (1000, "kuma"), (2000, "kuma lama"), (1_000_000, "miliyoona tokko"),
         ] {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
         assert_eq!(cardinal(0), ["zeeroo"]);
+        for (n, w) in [(1, "tokkoffaa"), (2, "lammaffaa"), (3, "sadaffaa"), (5, "shanaffaa"), (10, "kurnaffaa"), (11, "kudha tokkoffaa")] {
+            assert_eq!(ordinal(n), w, "{n}");
+        }
     }
 
     #[test]

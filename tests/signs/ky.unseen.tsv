@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ky.tsv; number words: data/rules/ky.rules)
+1	8%	сегиз пайыз	rows percent
+1	25 ≥ 18	жыйырма беш чоң же барабар он сегиз	rows ge
+1	25 ≤ 40	жыйырма беш кичине же барабар кырк	rows le
+1	−12 °C	минус он эки Цельсий градусу	rows minus degc
+4	8,3	сегиз бүтүн үч	rows decimal
+9	12M	он эки миллион	rows million_abbr
+9	8 €	сегиз евро	rows eur
+10	25 б.з.ч.	жыйырма беш биздин заманга чейин	rows abbr

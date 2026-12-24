@@ -1,0 +1,89 @@
+// Weri (Morobe Province, Papua New Guinea), the spelling of M. Boxwell and of the New Testament.
+// Sources: M. Boxwell, "Identification and movement of participants in Weri narrative discourse" (Pacific Linguistics A-56, 1980: note 1, the letters of the spelling with their phonetic symbols);
+// H. and M. Boxwell, "Weri phonemes" (1966, pages in the Rosetta Project: the sounds, their forms and the stress).
+// ë is ɪ, ö ʊ, e ɛ, ng ŋ, y j. r is a flapped lateral ɺ, l a plain one, retroflex after a back vowel (o ö u). Stress: the last syllable, and more weakly every second one before it (Boxwell 1966, 3.5);
+// in words of four or five syllables the third from the end is often as strong or stronger, which is not shown.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Weri
+alias = weri weli amam
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u ë ö
+P = a ɛ ɪ i o ʊ u
+K = p b t d k ɡ f v s z h m n ŋ l ɭ ɺ j w d͡ʒ
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+ë > ɪ
+i > i
+o > o
+ö > ʊ
+u > u
+k > k
+l > l
+l > ɭ / [oöu]_
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɺ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+final
+
+[final]
+// every second syllable before it
+%{P} << ˌ{P} / _{K}*%{P}{K}*ˈ{P} | _{K}*%{P}{K}*ˌ{P}
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

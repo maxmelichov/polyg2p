@@ -14,35 +14,87 @@ decimal = pointe
 thousands = ,
 minus = míneas
 
+[text]
+// ordinals in digits (7ú seachtú; Wiktionary, number list of Irish)
+1ú > aonú / ~{digit}_~{letter}
+2ú > dara / ~{digit}_~{letter}
+3ú > tríú / ~{digit}_~{letter}
+4ú > ceathrú / ~{digit}_~{letter}
+5ú > cúigiú / ~{digit}_~{letter}
+6ú > séú / ~{digit}_~{letter}
+7ú > seachtú / ~{digit}_~{letter}
+8ú > ochtú / ~{digit}_~{letter}
+9ú > naoú / ~{digit}_~{letter}
+10ú > deichiú / ~{digit}_~{letter}
+11ú > aonú\-déag / ~{digit}_~{letter}
+12ú > dóú\-déag / ~{digit}_~{letter}
+13ú > tríú\-déag / ~{digit}_~{letter}
+14ú > ceathrú\-déag / ~{digit}_~{letter}
+15ú > cúigiú\-déag / ~{digit}_~{letter}
+16ú > séú\-déag / ~{digit}_~{letter}
+17ú > seachtú\-déag / ~{digit}_~{letter}
+18ú > ochtú\-déag / ~{digit}_~{letter}
+19ú > naoú\-déag / ~{digit}_~{letter}
+20ú > fichiú / ~{digit}_~{letter}
+
 [classes]
 // broad consonant letters, and the letters that stand for the slender ones
 C = b c d f g h l m n p r s t v
 S = б ц д ф г х л м н п р с т в
 W = b c d f g h l m n p r s t v б ц д ф г х л м н п р с т в
-// phones
+// the consonants that h can follow
+HS = ц б м т д г с п ф
+HB = c b m t d g s p f
+// those that the first part of a compound can end in (s goes with the next word: cló·scríobh; l n r apart, for they are doubled)
+S1 = б ц д ф г м п т
+C1 = b c d f g m p t
+// phones; voiced stops and their voiceless partners
+VD = bˠ bʲ d̪ˠ dʲ ɡ ɟ
+VL = pˠ pʲ t̪ˠ tʲ k c
 VS = a ɛ ɪ ɔ ʊ
 K = bˠ bʲ k c d̪ˠ dʲ fˠ fʲ ɡ ɟ h lˠ lʲ l̪ˠ l̠ʲ l̪ˠː l̠ʲː mˠ mʲ nˠ nʲ n̪ˠ n̠ʲ n̪ˠː n̠ʲː ŋ ɲ pˠ pʲ ɾˠ ɾʲ ɾˠː sˠ ʃ t̪ˠ tʲ w vˠ vʲ x ç ɣ j
 
 [pre]
 ' > 0
 ’ > 0
+// an- and oll- are compounded: no vowel sounds between them and the next word (anmhór, ollmhór)
+0 > · / #h?an_[mc]h | #h?oll_[mbc]h | #sean_mh
+// ck in names is one k
+ck > k
+// eclipsed f is bh; written so at once, or its f passes for the future ending below (bhfear, bhfad)
+bhf > bh / #_
 // ae is [eː] between broad consonants
 ae > æ
 // aon, haon "one" have [eː], the other words in ao [iː]
-aon > æn / #h?_#
+aon > æn / #h?_
 // tabhair "give" has [uː]
 abha > ú / #(t|th|dt)_
+// the verb faigh has [ɑː] before a vowel
+aighea > á / #(f|fh|bh)_~(dh)
+a(igh|ighe) > á / #(f|fh|bh)_
 umhacht > úcht
 // slender beside e i; r is broad at the beginning and before d l n s t, s before m p f r
 {C} > {S} / _{C}*[eéií] | [ií]{C}*_{C}*#
 р > r / #_ | #с_ | _[длнс] | _т~х
+// caol le caol: a consonant with a, o, u before it and another slender one after it ends the first part of a compound and is
+// broad (droch·scéal, ban·phrionsa)
+{HS}х > {HB}h / [aouáóú]_{S}
+{S1} > {C1} / [aouáóú]_~х{S}
+лл > ll / [aouáóú]_{S}
+нн > nn / [aouáóú]_{S}
+л > l / [aouáóú]_~л{S}
+н > n / [aouáóú]_~н{S}
+р > r / [aouáóú]_~р{S}
+рr > rr
 с > s / #_[мпфr]
 // future and conditional -f- is h or devoices the consonant before it
-f > θ / {W}_(aiдх|aiмiд|aiнн|adh|ar|ad|as|aí|á|aр)# | [áéíóúiua]_(aiдх|aiмiд|aiнн|adh|ar|ad|aí|á)#
-ф > θ / {W}_(iдх|iмiд|iнн|eadh|ear|ead|eas|í|eá)# | [áéíóúi]_(iдх|iмiд|iнн|eadh|ear|ead|í|eá)#
+f > θ / {W}_(aiдх|aiмiд|aiнн|adh|ad|as|á|aр)# | [áéíóúiua]_(aiдх|aiмiд|aiнн|adh|ad|á)#
+ф > θ / {W}_(iдх|iмiд|iнн|eadh|ead|eas|eá)# | [áéíóúi]_(iдх|iмiд|iнн|eadh|ead|eá)#
 
 // bh mh dh gh after a short stressed vowel: diphthongs and long vowels
 omh > α / #d_a
+omha > ó / #{W}*_
+umha > ú / #{W}*_{W}
 omh > ó / #{W}*_
 abh > α / #{W}*_
 eabh > eα / #{W}*_
@@ -50,7 +102,11 @@ amh > α / #{W}*_
 eamh > eα / #{W}*_
 o(bh|dh|gh) > α / #{W}*_
 u(bh|mh) > ú / #{W}*_{W} | #{W}*_[aáio]
+// aghaidh, haghaidh: one diphthong (Wiktionary: Connacht ˈai(ə), Ulster əi̯)
+agh(aiдх|aiгх) > β / #{W}*_#
 adh > β / #{W}*_{W} | #{W}*_[aáio]
+adh > β / #{W}+_#
+eadh > ea / #{W}+_#
 agh > β / #{W}*_{W} | #{W}*_[aáio]
 (ai|oi|ei)(дх|гх) > β / #{W}*_
 ui(дх|гх) > í / #{W}*_
@@ -58,17 +114,25 @@ i(дх|гх) > í / #{W}*_
 // unstressed endings
 ai(дх|гх) > a / #{W}*u_#
 (дх|гх) > 0 / [áéóú]i_#
+// the future before its subject: [hə] (Wikipedia: silent dh before a pronoun)
+θai(дх|гх) > θa / _#
+θi(дх|гх) > θe / _#
 ai(дх|гх) > í / _#
 i(дх|гх) > í / _#
+ui > ú / _r[лн]
 // conditional and habitual past: [əx] (before a pronoun Connacht has [ətʲ], Ulster has [uː] everywhere)
 θeadh > θach / _#
 eadh > e / _#
 θadh > θach / _#
 adh > a / _#
+// the conditional in -ódh, -eodh
+ódh > óch / {W}_#
+eodh > eóch / {W}_#
 eamh > av / _#
 amh > av / _#
 
 [map]
+· > ·
 // vowels
 a > a
 ai > a
@@ -76,12 +140,13 @@ ea > a
 eai > a
 e > ɛ
 ei > ɛ
+ei > ɪ / _(мх|м|нн)
 i > ɪ
 io > ɪ
 io > ʊ / _[bcgmpf]
 o > ɔ
 oi > ɛ
-oi > ɪ / _[нмnm]
+oi > ɪ / _[нмnm] | [nm]_
 oi > ɔ / _с | _cht | _цхт | _[рr][тснд]
 u > ʊ
 ui > ɪ
@@ -95,6 +160,7 @@ eái > ɑː
 éi > eː
 æ > eː
 æi > eː
+ei > eː / _r[длн]
 í > iː
 ío > iː
 aí > iː
@@ -188,6 +254,9 @@ gh > 0
 гх > 0
 h > h
 х > h
+// before a back vowel the lenited slender s and t are [ç] in the west (sheol, shiúil; de Búrca, quoted in Wikipedia "Irish phonology")
+сх > ç / #_iú | #_eo | #_eá
+тх > ç / #_iú | #_eo | #_eá
 l > l̪ˠ / #_ | _[tdsnr] | [tdsnr]_
 л > l̠ʲ / #_ | _[тдсн] | [тдсн]_
 l > lˠ
@@ -205,9 +274,17 @@ n > nˠ
 nn > n̪ˠː
 нн > n̠ʲː
 nc > ŋ k
+nch > nˠ x
+nцх > nˠ ç
+ngh > nˠ ɣ
+nгх > nˠ j
+нцх > nʲ ç
 нц > ɲ c
 ng > ŋ ɡ
 нг > ɲ ɟ
+// the ending -ing is weak: [ənʲ] (duirling; Wikipedia)
+iнг > ə nʲ / [aeouiáéíóú]{W}+_#
+aiнг > ə nʲ / [aeouiáéíóú]{W}+_#
 ng > ŋ / _[lnr]
 нгт > n̠ʲ tʲ
 p > pˠ
@@ -254,6 +331,8 @@ cθ > k
 pθ > pˠ
 пθ > pʲ
 tθ > t̪ˠ
+dt > t̪ˠ
+дт > tʲ
 тθ > tʲ
 sθ > sˠ
 сθ > ʃ
@@ -269,11 +348,15 @@ y > ɪ
 z > z
 
 [post]
+hh > h
+// lúbfar, tógfar
+{VD} > {VL} / _[fˠfʲ]
 // long vowels before rd rl rn rr, and before ll nn m ng at the end of a stressed syllable
 a > ɑː / #{K}*_ɾˠː# | #{K}*_ɾˠː{K} | #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
 ɔ > oː / #{K}*_ɾˠː# | #{K}*_ɾˠː{K} | #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
 ʊ > uː / #{K}*_[ɾˠɾʲ](d̪ˠ|dʲ|l̪ˠ|l̠ʲ|n̪ˠ|n̠ʲ|lʲ|nʲ)
 a > ɑː / #{K}*_[n̪ˠːn̠ʲːl̪ˠːl̠ʲːmˠ]#
+a > ɑː / #{K}*_n̪ˠɾˠ
 ɔ > a͡u / #{K}*_l̪ˠː#
 ɔ > uː / #{K}*_[n̪ˠːmˠ]# | #{K}*_ŋ ɡ#
 ɪ > iː / #{K}*_[n̠ʲːl̠ʲːmʲ]#
@@ -291,6 +374,7 @@ initial
 
 [final]
 %{VS} > ə
+· > 0
 ə > ɪ / _[cɟ]
 
 [words]
@@ -505,5 +589,7 @@ l = lítear
 ml = mhillilítear, millilítear
 m² = mhéadar cearnach, méadar cearnach
 km² = chiliméadar cearnach, ciliméadar cearnach
-km/h = km/u
+// km/u, in words: speed limit bye-laws of Dún Laoghaire-Rathdown County Council, 2017 (in Irish)
+km/h = chiliméadar san uair, ciliméadar san uair
+km/u = chiliméadar san uair, ciliméadar san uair
 °C = chéim Celsius, céim Celsius

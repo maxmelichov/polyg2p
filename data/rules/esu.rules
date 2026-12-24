@@ -1,0 +1,169 @@
+// Central Alaskan Yup'ik in the spelling of the Alaska Native Language Center (Jacobson 1984, 1995; Miyaoka 2012).
+// Source: Wikipedia "Central Alaskan Yupʼik": table of letters and values, apostrophe, voicing alternations, allophones of i u v c,
+// iambic feet, lengthening, automatic gemination.
+// General Central Yup'ik. A fricative beside p t k q loses its voice, a nasal after a stop too. Feet are built from the left: a
+// closed first syllable, a syllable with two vowels, and every second syllable are strong; a strong open syllable lengthens its
+// vowel before a consonant, or doubles the consonant after e and before a syllable with two vowels. The last strong syllable has the
+// stress; a last syllable is never strong, so a word like nuna carries no mark.
+// Numbers: L. Kaplan (after Jacobson 1995), C. Rubino and K. G. Charles in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Yupik", spelled by the table of letters: by twenties, yuinaq 20, yuinaak malruk 40, yuinaat pingayun 60. 120 to 180 follow 60 to 100.
+// From 200 on (except 1000) and for zero the lists have no word: read in English.
+// What the spelling does not show: the exceptions before inflection (v stays v in cavun), syncope of e in the dialects.
+// 0, 200 to 999 and the numbers above 1,000 are read in English; this is our choice, no source for the language says so.
+name = Central Yup'ik
+alias = yupik yup'ik yugtun central-yupik
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en
+
+// signs of this file for letters of two characters: ɠ ug and ʀ ur with one round sound, ɱ ɳ ɴ the voiceless nasals, ʍ w
+[classes]
+V = a e i u
+A = á é í ú
+C = p t c k q v l s y ɣ r m n ŋ ɬ x χ z f ʍ ɠ ʀ ɱ ɳ ɴ w
+Z = v l z ɣ r
+F = f ɬ s x χ
+N = m n ŋ
+M = ɱ ɳ ɴ
+
+[pre]
+’ > '
+ʼ > '
+u͡rr > ʀ
+u͡r > ʀ
+u͡g > ɠ
+ḿ > ɱ
+ńg > ɴ
+ń > ɳ
+n'g > nɣ
+ng > ŋ
+gg > x
+g > ɣ
+rr > χ
+ll > ɬ
+s > z / ~s_~s
+ss > s
+vv > f
+w > ʍ
+// an apostrophe after a consonant and before a vowel: a long consonant
+{C}' > {C}{C} / {V}_{V}
+// between two consonants it keeps the voice of the second one: Q
+' > Q / {C}_{C}
+' > 0
+- > 0
+// strong syllables, from the left
+{V} >> {A} / #{C}?_{C}Q?{C} | #{C}?_{C}# | (#|{C})_{V}{C}+{V} | (#|{C}){V}{C}+Q?_{C}+Q?{C}*{V} | #{C}?_{C}{V}{V} | {A}{V}?{C}+Q?{C}*_{C}{V}{V} | {A}{V}?{C}+Q?{C}*_{C}Q?{C}{V}({C}{V}|#)
+// voice: v s l g r beside p t k q and after a voiceless fricative; at the start and the end of the word
+{Z} > {F} / _[ptkqc] | [ptkq]_ | [fsɬxχ]_
+{N} > {M} / [ptkq]_
+v > f / #_ | _#
+z > s / #_ | _#
+r > χ / #_ | _#
+ɣ > x / #_ | _#
+v > w / [aiuáíú]_[aiuáíú]
+// strong open syllables: a long consonant after e and before two vowels, else a long vowel
+{C} > {C}{C} / é_({V}|{A}) | #{C}?{A}_({V}{V}|{A}{V}) | {A}{V}?{C}+{A}_({V}{V}|{A}{V})
+{A} > {A}ː / (#|{C})_{C}({V}|{A})
+
+[map]
+a > a
+e > ə
+i > i
+i > e / _[qrχʀ] | _a | _á
+u > u
+u > o / _[qrχʀ] | _a | _á
+aa > aː
+ii > iː
+ii > eː / _[qrχʀ]
+uu > uː
+uu > oː / _[qrχʀ]
+á > ˈa
+é > ˈə
+í > ˈi
+í > ˈe / _[qrχʀ] | _a
+ú > ˈu
+ú > ˈo / _[qrχʀ] | _a
+áː > ˈaː
+íː > ˈiː
+íː > ˈeː / _[qrχʀ]
+úː > ˈuː
+úː > ˈoː / _[qrχʀ]
+áa > ˈaː
+íi > ˈiː
+íi > ˈeː / _[qrχʀ]
+úu > ˈuː
+úu > ˈoː / _[qrχʀ]
+p > p
+pp > pː
+t > t
+tt > tː
+c > t͡ʃ
+c > t͡s / _[eé]
+cc > t͡ʃː
+cc > t͡sː / _[eé]
+k > k
+kk > kː
+q > q
+qq > qː
+v > v
+vv > vː
+w > w
+ww > wː
+l > l
+ll > lː
+s > s
+ss > sː
+z > z
+zz > zː
+y > j
+yy > jː
+ɣ > ɣ
+ɣɣ > ɣː
+r > ʁ
+rr > ʁː
+x > x
+xx > xː
+χ > χ
+χχ > χː
+f > f
+ff > fː
+ɬ > ɬ
+ɬɬ > ɬː
+ʍ > xʷ
+ɠ > ɣʷ
+ʀ > ʁʷ
+m > m
+mm > mː
+n > n
+nn > nː
+ŋ > ŋ
+ŋŋ > ŋː
+ɱ > m̥
+ɳ > n̥
+ɴ > ŋ̊
+Q > 0
+ː > ː
+
+[stress]
+none
+
+[num]
+%spellout
+0: ;
+1: atauciq
+2: malruk
+3: pingayun
+4: cetaman
+5: talliman
+6: arvinlegen
+7: malrunlegen
+8: pingayunlegen
+9: qulngunritaraan
+10: qula[ >>]
+20/20: yuinaq[ >>]
+40/20: yuinaak malruk[ >>]
+60/20: yuinaat <<[ >>]
+200: ;
+1000: tiissitsaaq
+1001: ;

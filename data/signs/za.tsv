@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	swngz	name of the operation without the word for method: doubtful	za.wikipedia.org, "Swngzfap"
+div	cawz	name of the operation without the word for method: doubtful	za.wikipedia.org, "Cawzfap"
+plus	gya	name of the operation without the word for method: doubtful	za.wikipedia.org, "Gyafap"
+amp	caeuq		data/rules/za.rules
+date_form	[{year} nienz ]{month} {d} hauh	1957 nienz 11 nyied 29 hauh: the month is also said with its number and nyied	za.wikipedia.org, running text
+months	ndwenit;ndwenngeih;ndwensam;ndwenseiq;ndwenngux;ndwenloeg;ndwencaet;ndwenbet;ndwengouj;ndwencib;ndwencib’it;ndwencibngeih		CLDR 50 common/main/za.xml
+usd	meijyenz		data/rules/za.rules

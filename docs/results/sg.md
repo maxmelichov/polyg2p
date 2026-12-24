@@ -17,7 +17,8 @@ espeak-ng has no voice for the language.
 
 ## Known gaps
 
+* A revision that marks a run of equal tones with doubled letters (`tënë` > `tenne`) was proposed in 2019 and is not read.
 * `e o` stand for two vowels each; half of the errors are `e` for `ɛ`, `o` for `ɔ`.
 * Text typed without the tone marks is read low throughout.
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.
+* The number words are those of Wiktionary's Sango entries and, for 6, 1000 and a million, of articles of Sango Wikipedia; zero is the French word; the compounds are
+  by pattern.

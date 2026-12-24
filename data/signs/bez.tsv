@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/bez.rules
+amp	na		data/rules/bez.rules
+date_order	dmy		CLDR 50 common/main/bez.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/bez.xml
+months	pa mwedzi gwa hutala;pa mwedzi gwa wuvili;pa mwedzi gwa wudatu;pa mwedzi gwa wutai;pa mwedzi gwa wuhanu;pa mwedzi gwa sita;pa mwedzi gwa saba;pa mwedzi gwa nane;pa mwedzi gwa tisa;pa mwedzi gwa kumi;pa mwedzi gwa kumi na moja;pa mwedzi gwa kumi na mbili		CLDR 50 common/main/bez.xml
+weekdays	Vil=pa shahuviluha;Hiv=pa hivili;Hid=pa hidatu;Hit=pa hitayi;Hih=pa hihanu;Lem=pa shahulembela;Mul=pa mulungu		CLDR 50 common/main/bez.xml
+usd	Lupila lwa Humalekani		CLDR 50 common/main/bez.xml
+eur	Lupila lwa Yulo		CLDR 50 common/main/bez.xml
+gbp	Lupila lwa Huuingereza		CLDR 50 common/main/bez.xml

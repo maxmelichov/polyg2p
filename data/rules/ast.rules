@@ -1,16 +1,19 @@
 // Asturian, the central standard of the Academia de la Llingua Asturiana.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// ast_latn_broad and ast_latn_narrow.
+// Source of the letter values and the accent rules: Academia de la Llingua Asturiana, Normes ortográfiques, 8th edition (2021), chapter 1: table of
+// letters, digraphs and phonemes (1.1.1), ḥ or h. and ḷḷ or l.l (1.1.2, 1.1.3), ts and yy of the west (1.1.4, 1.1.5), j k w in foreign names (1.1.6), silent u
+// (1.2.2.2, 1.7.8.2), r and rr (1.7.18, 1.7.19), written accent (1.9.1). Final n as ŋ: Wikipedia "Asturian language" (/n/ is
+// [ŋ] in coda position). The glides follow the dev part of ast_latn_broad and ast_latn_narrow.
 // Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
 // ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
 // Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Asturian"; miles de millones as in the FLORES-200 sentences.
+// "Asturian"; the ordinals of 1.º 1.ª also from the module; miles de millones as in the FLORES-200 sentences.
 name = Asturian
 alias = ast-es
 script = Latn
 gold = ast_latn_broad ast_latn_narrow
 decimal = coma
 minus = menos
+roman = yes
 
 [classes]
 V = a e i o u á é í ó ú ü ï
@@ -18,12 +21,19 @@ A = a e o á é ó
 C = b c d f g h j k l m n ñ p q r s t v w x z ʎ ḷ ḥ
 K = p t k b d ɡ f θ ʃ x h ʎ ʝ ɲ t͡ʃ t͡s m l ɾ r w j
 
+[text]
+// the older way to write ḷḷ and ḥ, with a point (l.lobu, h.ou)
+l.l > ḷḷ / _{letter}
+L.l > Ḷḷ / _{letter}
+h. > ḥ / ~[cC]_[aeiouáéíóú]
+H. > Ḥ / ~[cC]_[aeiouáéíóú]
+
 [pre]
+qu' > k
 gu > ɡ / _[eiéí]
 qu > k / _[eiéí]
 hue > güe / #_
 hui > güi / #_
-l.l > ḷḷ
 ll·l > ll
 
 [map]
@@ -43,14 +53,12 @@ g > ɡ
 g > x / _[eiéí]
 gu > ɡw / _[aoáó]
 gü > ɡw / _{V}
-gü > w / #_{V}
 h > 0
 ḥ > h
 i > i
 i > j / _{A} | _ú | [aeoáéóú]_
 i > i̯ / u_
-iu > iw / _#
-iu > ju / {C}_{C}
+iu > ju / {C}_{C} | {C}_#               // cambiu, espaciu; fríu has the accent
 í > ˈi
 ï > i
 j > x
@@ -84,6 +92,8 @@ x > ks / _[ctp]
 y > ʝ
 y > j / {V}_# | {V}_s#
 y > i / {C}_
+// the stop of the west where the standard has y (muyyer); the Normes write it [ky]
+yy > c
 z > θ
 ' > 0
 
@@ -197,6 +207,64 @@ tel = teléfonu
 2000000: << millones[ >>]
 1000000000: mil millones[ >>]
 2000000000: << mil millones[ >>]
+%º:
+1: primeru
+2: segundu
+3: terceru
+4: cuartu
+5: quintu
+6: sestu
+7: séptimu
+8: octavu
+9: novenu
+10: décimu
+11: decimoprimeru
+12: decimosegundu
+13: decimoterceru
+14: decimocuartu
+15: decimoquintu
+16: decimosestu
+17: decimoséptimu
+18: decimoctavu
+19: decimonovenu
+20: ventésimu[ >>]
+30: trentésimu[ >>]
+40: cuarentenu[ >>]
+50: cincuentenu[ >>]
+60: sesentenu[ >>]
+70: setentenu[ >>]
+80: ochentenu[ >>]
+90: noventenu[ >>]
+100: =%main=
+%ª:
+1: primera
+2: segunda
+3: tercera
+4: cuarta
+5: quinta
+6: sesta
+7: séptima
+8: octava
+9: novena
+10: décima
+11: decimoprimera
+12: decimosegunda
+13: decimotercera
+14: decimocuarta
+15: decimoquinta
+16: decimosesta
+17: decimoséptima
+18: decimoctava
+19: decimonovena
+20: ventésima[ >>]
+30: trentésima[ >>]
+40: cuarentena[ >>]
+50: cincuentena[ >>]
+60: sesentena[ >>]
+70: setentena[ >>]
+80: ochentena[ >>]
+90: noventena[ >>]
+100: =%main=
 
 [symbols]
 % = per cientu

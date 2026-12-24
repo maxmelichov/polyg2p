@@ -10,6 +10,7 @@ import unicodedata
 
 def collapse_raw(s):
     s = unicodedata.normalize("NFD", s)
+    s = s.replace("n̠ʲ", "ɲ")  # the narrow list writes ɲ this way
     s = s.replace("ɪ̯", "i").replace("ʊ̯", "u").replace("i̯", "i").replace("u̯", "u")
     for a, b in [("ʱ", "H"), ("ʰ", "H")]:
         s = s.replace(a, b)

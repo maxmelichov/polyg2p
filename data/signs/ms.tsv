@@ -1,0 +1,55 @@
+# Malay (ms). `{}` = place of the number. CLDR = CLDR 48 ms.xml; mswiki = Malay Wikipedia (articles named, and the first part of the dump 2026-12).
+pm	campur tolak		CLDR annotation campur - tolak
+ge	lebih besar daripada atau sama dengan		mswiki Ketaksamaan "lebih besar atau sama dengan"; CLDR annotation
+le	kurang daripada atau sama dengan		mswiki "kurang daripada atau sama dengan"; Ketaksamaan "lebih kecil atau sama dengan"; CLDR annotation
+gt	lebih besar daripada		mswiki Ketaksamaan; CLDR annotation
+lt	kurang daripada	also lebih kecil daripada	CLDR annotation; mswiki Ketaksamaan
+ne	tidak sama dengan		mswiki Ketaksamaan; CLDR annotation
+approx	kira-kira	before the number; also lebih kurang	mswiki "kira-kira 96.5%"
+times	darab		CLDR annotation (pendaraban)
+times_dim	kali	doubtful: general usage; darab is the operation	
+div	bahagi		CLDR annotation (pembahagian)
+eq	sama dengan		CLDR annotation
+plus	campur		CLDR annotation
+minus	negatif		mswiki "negatif 11,835 orang"
+hash	nombor		mswiki "nombor 1 Malaysia"
+percent	peratus		CLDR units; mswiki Peratus
+permille	per seribu		CLDR units; mswiki "bahagian per seribu (permil atau ‰)"
+degc	darjah Celsius		CLDR units
+degf	darjah Fahrenheit		CLDR units
+deg	darjah		CLDR annotation
+at	at		CLDR annotation tanda at
+amp	dan		program
+slash	garis condong	src/codes.rs has garis miring, which is the Indonesian word	CLDR annotation
+underscore	garis bawah	in src/codes.rs already	CLDR annotation
+dot	titik	noktah (CLDR) is the punctuation mark	program; mswiki "dot com"
+dash	-	silent; sempang when it must be said	CLDR annotation sempang
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} hingga {}		mswiki "dari 1950 hingga 1955"
+range_date	dari {} hingga {}		mswiki
+sq2	meter persegi		CLDR units
+cube	meter padu		CLDR units
+decimal	perpuluhan		mswiki Perpuluhan
+thousands	,		CLDR numbers ms (root)
+date_order	dmy		CLDR dates ms
+date_form	{d} {month}[ {year}]	right with a year	CLDR dates ms
+months	Januari;Februari;Mac;April;Mei;Jun;Julai;Ogos;September;Oktober;November;Disember		CLDR dates ms
+weekdays	Isn=Isnin;Sel=Selasa;Rab=Rabu;Kha=Khamis;Jum=Jumaat;Sab=Sabtu;Ahd=Ahad		CLDR dates ms
+time_full	pukul {h}		mswiki
+time_form	pukul {h} {m}		mswiki "pukul 7:25 p.m."
+time_zero	unknown		
+hour_word	pagi;petang;malam;tengah hari		mswiki "jam 6.09 pagi hingga 12.50 tengah hari"
+duration_form	{h} jam {m} minit		CLDR units ms
+half	setengah		program
+quarter	suku		program
+threequarter	tiga suku		program
+number_abbr	No.=nombor		mswiki "nombor"
+abbr	SM=sebelum Masihi;hlm.=halaman;Tn.=tuan;Jln.=jalan;Sdn. Bhd.=sendirian berhad;Prof.=profesor;S.M.=sebelum Masihi	Tn; Sdn; Bhd.	CLDR eras ms (S.M.); ordinary usage
+million_abbr	bn=bilion;M=juta		CLDR numbers ms (long)
+ext_said	unknown		
+range_cue	halaman;muka surat;bab;nombor;fasal		ordinary words of the language
+ratio_cue	nisbah;skala		mswiki "nisbah 6:1"
+date_cue	tarikh;pada		program; mswiki
+time_cue	pukul;jam		mswiki
+section	seksyen	the word for § before a number	CLDR annotations ms

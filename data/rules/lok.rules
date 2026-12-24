@@ -1,0 +1,119 @@
+// Loko (Sierra Leone).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Loko", kept by the Rosetta Project, https://archive.org/details/rosettaproject_lok_ortho-1: every letter with its sound. ch t͡ʃ, ny ɲ, ɛ ɔ ŋ, kp gb; mb nd nj ng nh nw have a nasal before them: ng is ŋɡ, nj nd͡ʒ.
+// Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Loko.htm (J. Kaiser, Institute for Sierra Leonean Languages): 1 to 30, the tens, 100, 200, 1000, 2000. 29 has taavu there; rabu, the form in 90 and in the second list on that page (D. Mishchenko), is used after manhu. What follows a hundred is our guess.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others are read in English.
+name = Loko
+alias = landogo lokko
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ng > ŋɡ
+ngb > ŋɡ͡b
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: ila
+2: fele
+3: chawa
+4: naiŋ
+5: ndɔu
+6: ngɔita
+7: ngɔfla
+8: ngɔsagba
+9: karabu
+10: kapu
+11: pu manhu >%u>
+20: pubu <%t<[ manhu >%u>]
+100: kɛmɛ[ manhu >%u>]
+200: kɛmɛ <%t<[ manhu >%u>]
+1000: wul <%h<[ manhu >%u>]
+10001: =%none=
+11000/1000: wul <%h<
+1000000: =%none=
+%t
+1: ila
+2: fe
+3: chawa
+4: naiŋ
+5: lɔu
+6: wɔita
+7: wɔfla
+8: rɔsagba
+9: rabu
+10: =%spellout=
+%h
+1: =%t=
+2: =%t=
+3: =%t=
+4: =%t=
+5: =%t=
+6: =%t=
+7: =%t=
+8: =%t=
+9: =%t=
+10: =%spellout=
+%u
+1: ila
+2: fele
+3: chawa
+4: naiŋ
+5: lɔu
+6: wɔita
+7: wɔfla
+8: rɔsagba
+9: rabu
+10: =%spellout=

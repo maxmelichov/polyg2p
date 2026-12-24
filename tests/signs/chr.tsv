@@ -1,0 +1,25 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/chr.tsv; number words: data/rules/chr.rules)
+1	7 + 8 = 15	ᎦᎵᏉᎩ ᎦᏟᏐᏗᏱ ᏧᏁᎳ ᎢᏧᎳᎭ ᎯᏍᎦᏚ	rows plus eq
+1	25%	ᏔᎵᏍᎪ ᎯᏍᎩ ᏓᎬᏩᎶᏛ	rows percent
+1	50%	ᎯᏍᎩᏍᎪᎯ ᏓᎬᏩᎶᏛ	rows percent
+1	20 ± 3	ᏔᎵᏍᎪᎯ ᎦᏟᏐᏗᏱ ᎠᏣᎴᏍᏗᏱ ᏦᎢ	rows pm
+1	25 < 12	ᏔᎵᏍᎪ ᎯᏍᎩ ᏩᎦᏲᏢ ᏔᎵᏚ	rows lt
+1	25 > 5	ᏔᎵᏍᎪ ᎯᏍᎩ ᏭᏔᏅ ᎯᏍᎩ	rows gt
+1	5 × 3	ᎯᏍᎩ ᎢᏳᏩᎪᏗ ᏦᎢ	rows times
+1	15 ÷ 3	ᎯᏍᎦᏚ ᎢᎦᏛ ᏦᎢ	rows div
+2	03/15/2026	ᎠᏅᏱ ᎯᏍᎦᏚ ᏔᎵ ᎢᏯᎦᏴᎵ ᏔᎵᏍᎪ ᏑᏓᎵ	rows date_order date_form months
+2	Date: 12/25	Date: ᎥᏍᎩᏱ ᏔᎵᏍᎪ ᎯᏍᎩ	rows date_order date_form months
+2	01/18	ᎤᏃᎸᏔᏅ ᏁᎳᏚ	rows date_order date_form months
+2	07/20/1998	ᎫᏰᏉᏂ ᏔᎵᏍᎪᎯ ᏐᏬ ᎢᏯᎦᏴᎵ ᏐᏁᎳ ᏍᎪᎯᏥᏆ ᏐᏁᎳᏍᎪ ᏧᏁᎳ	rows date_order date_form months
+4	3.5	ᏦᎢ ᎪᏍᏓᏱ ᎯᏍᎩ	rows decimal
+4	12.7	ᏔᎵᏚ ᎪᏍᏓᏱ ᎦᎵᏉᎩ	rows decimal
+9	5M	ᎯᏍᎩ ᎢᏳᏆᏗᏅᏛ	rows million_abbr
+9	3bn	ᏦᎢ ᎢᏯᏔᎳᏗᏅᏛ	rows million_abbr
+9	5 €	ᎯᏍᎩ ᏳᎳᏛ ᎠᏕᎳ	rows eur
+9	20 €	ᏔᎵᏍᎪᎯ ᏳᎳᏛ ᎠᏕᎳ	rows eur
+11	5 °C	ᎯᏍᎩ ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ	rows degc
+11	3 °C	ᏦᎢ ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ	rows degc
+11	5°	ᎯᏍᎩ ᎢᎦᎢ ᎢᏗᎦᏘ	rows deg
+11	3°	ᏦᎢ ᎢᎦᎢ ᎢᏗᎦᏘ	rows deg
+11	5 m²	ᎯᏍᎩ ᏅᎩ ᏧᏅᏏᏱ ᏗᏟᎶᏍᏗ	rows sq2
+11	3 m²	ᏦᎢ ᏅᎩ ᏧᏅᏏᏱ ᏗᏟᎶᏍᏗ	rows sq2

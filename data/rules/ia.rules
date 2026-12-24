@@ -99,6 +99,8 @@ y > i
 y > j / _{V}
 z > z
 zz > z
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 n > ŋ / _(k|ɡ)

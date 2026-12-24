@@ -1,0 +1,162 @@
+// Muyang (Cameroon), written with the general alphabet of the Cameroonian languages.
+// Sources: French Wikipedia "Alphabet général des langues camerounaises" (the official alphabet for all languages of the country, value of each letter: sl ɬ, zl ɮ, ɓ ɗ, c t͡ʃ,
+// j d͡ʒ, ʉ, ə; acute high, macron mid, grave low, haček rising, circumflex falling); the sounds of the number words in T. Smith's list (Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Muyang") agree with it (zlam 5 with ɮ, cʉ 2 with t͡ʃ and a front rounded vowel [y]).
+// ʉ has the value of the alphabet, ʉ; it is [y] in some words. h is h; the list has x in one word. Tones are marked on the verb and some small words: a mark is read, nothing is guessed.
+// Numbers: the same list, in the spelling: tens are kru kru + unit, hundreds diŋ diŋ + unit. After a hundred or a thousand mahar joins the rest as after ten.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Muyang
+alias = muyang mouyenge mouyengue myenge
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ə i o u ʉ
+T = 1 2 3 4 5
+
+[pre]
+[ǝә] > ə
+[’'ʼ‘-] > 0
+á > a1
+ā > a2
+à > a3
+ǎ > a4
+â > a5
+é > e1
+ē > e2
+è > e3
+ě > e4
+ê > e5
+í > i1
+ī > i2
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ō > o2
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ū > u2
+ù > u3
+ǔ > u4
+û > u5
+́ > 1
+̄ > 2
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+ʉ{T}ʉ > ʉʉ{T}
+11 > 1
+22 > 2
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ʉ > ʉ
+ʉʉ > ʉː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+sl > ɬ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zl > ɮ
+
+[stress]
+none
+
+[num]
+%card
+1: biliŋ
+2: cʉ
+3: mahkər
+4: faɗ
+5: zlam
+6: muku
+7: adəskəla
+8: azlalahkər
+9: ambulmbo
+10: kru[ mahar >>]
+20: kru kru <<[ mahar >>]
+100: diŋ[ mahar >>]
+200: diŋ diŋ <<[ mahar >>]
+1000: dəbu[ mahar >>]
+2000: dəbu <<[ mahar >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

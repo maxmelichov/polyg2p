@@ -1,0 +1,127 @@
+// Pana (Cameroon, Central African Republic, Chad), the Latin alphabet.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Пана_(язык), "Письменность": a sound for every letter: ɓ ɗ, gb kp, ny ɲ, ŋ, r ɾ, ts t͡s, vb the flap ⱱ; a cedilla under the vowel is a nasal vowel, doubled letters are long vowels; acute high,
+// circumflex rising and falling tone; low tones are not marked. Grave and caron, which the page does not have, are read low and rising. The apostrophe stands in the alphabet without a sound: ʔ is our guess.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Pana-CM-CD.htm (Ndokobaï D.) with tones: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with ka is our guess.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Pana
+alias = pana-cf pani
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+d > d
+ɗ > ɗ
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > ɾ
+s > s
+t > t
+ts > t͡s
+u > u
+v > v
+vb > ⱱ
+w > w
+y > j
+z > z
+ʼ > ʔ
+a̧ > ã
+ą > ã
+ȩ > ẽ
+ę > ẽ
+ɛ̧ > ɛ̃
+ɛ̨ > ɛ̃
+i̧ > ĩ
+į > ĩ
+o̧ > õ
+ǫ > õ
+ɔ̧ > ɔ̃
+ɔ̨ > ɔ̃
+u̧ > ũ
+ų > ũ
+á > a˥
+â > a˩˥˩
+à > a˩
+ǎ > a˩˥
+é > e˥
+ê > e˩˥˩
+è > e˩
+ě > e˩˥
+ɛ́ > ɛ˥
+ɛ̂ > ɛ˩˥˩
+ɛ̀ > ɛ˩
+ɛ̌ > ɛ˩˥
+í > i˥
+î > i˩˥˩
+ì > i˩
+ǐ > i˩˥
+ó > o˥
+ô > o˩˥˩
+ò > o˩
+ǒ > o˩˥
+ɔ́ > ɔ˥
+ɔ̂ > ɔ˩˥˩
+ɔ̀ > ɔ˩
+ɔ̌ > ɔ˩˥
+ú > u˥
+û > u˩˥˩
+ù > u˩
+ǔ > u˩˥
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+
+[stress]
+none
+
+[num]
+1: mbêw
+2: sére
+3: say
+4: nɛŋ
+5: ndiɓi
+6: zê
+7: zi ndɔ'ɔ say
+8: zi ndɔ'ɔ sére
+9: zi ndɔ'ɔ mbêw
+10: bǒo[ ka >>]
+20: bon <<[ ka >>]
+100: ísɔt[ ka >>]
+200: ísɔt <<[ ka >>]
+1000: inake <<[ ka >>]
+10001: =%none=
+11000/1000: inake <<

@@ -349,11 +349,12 @@ pub fn join(words: &mut [Out]) {
     }
 }
 
-/// Number words that differ from Brazil: 16, 17, 19, and the long scale (10^9 = mil milhões).
+/// Number words that differ from Brazil: 14, 16, 17, 19, and the long scale (10^9 = mil milhões).
 pub fn cardinal(n: u128) -> Vec<String> {
     let fix = |v: Vec<String>| -> Vec<String> {
         v.into_iter()
             .map(|w| match w.as_str() {
+                "quatorze" => "catorze".into(),
                 "dezesseis" => "dezasseis".into(),
                 "dezessete" => "dezassete".into(),
                 "dezenove" => "dezanove".into(),

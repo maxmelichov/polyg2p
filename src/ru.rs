@@ -1,10 +1,10 @@
-//! Russian G2P: Cyrillic -> narrow IPA in the 256-token TTS vocab notation.
+//! Russian G2P: Cyrillic -> narrow IPA.
 //!
-//! Exact port of Russian-G2P's `data/russian_g2p_rules.py` (one '+'-stress-marked
-//! word -> IPA, Moscow-norm rules aimed at Wiktionary's ru-pron) and of the
-//! sentence pipeline of `data/russian_phonemizer.py` (text normalization, numbers,
-//! stress tiers, `data/text_vocab.normalize_text`). Output is byte-identical to the
-//! Python reference; `src/bin/ru_check.rs` + `work/ru_parity.py` check that.
+//! A port of Russian-G2P (https://github.com/maxmelichov/Russian-G2P): the rules for one
+//! '+'-stress-marked word (Moscow norm, close to Wiktionary's ru-pron) and the sentence
+//! pipeline (text normalization, numbers, stress tiers). The words are identical to the
+//! Python original; sentences differ where docs/russian.md says so (`src/bin/ru_check.rs`
+//! and `tools/ru_parity.py` compare them).
 //!
 //! RUAccent's two ONNX context models (homograph classifier and ё-tagger) are not
 //! ported as such; their decisions are learned by a small native student
@@ -22,7 +22,7 @@
 //! ([`Russian::with_latin`]) instead of eSpeak; without one they are dropped.
 //!
 //! Lexicon files (all optional, in the directory given to [`Russian::load`]; build
-//! them from `ru_lexicon/*.tsv.gz` with `work/ru_build_lex.py`):
+//! them from `ru_lexicon/*.tsv.gz` with `tools/ru_build_lex.py`):
 //!
 //! | file                    | Python tier (`ru_lexicon/`) | value                         |
 //! |-------------------------|-----------------------------|-------------------------------|
@@ -30,20 +30,17 @@
 //! | `ru_yo.lex`             | `yo.tsv.gz`                 | ё-spelling                    |
 //! | `ru_yo_homographs.lex`  | `yo_homographs.tsv.gz`      | ё-spelling (context decides)  |
 //! | `ru_homographs.lex`     | `homographs.tsv.gz`         | `i1,i2,...` most likely first |
-//! | `ru_homograph_ctx.lex`  | `homograph_ctx.tsv.gz`      | no longer read (neighbour-word keyed stress table, removed) |
 //! | `ru_suffix.lex`         | `suffix_stress.tsv.gz`      | stress position from the end  |
-//! | `ru_train.lex`          | `train_words.tsv.gz`        | stressed-vowel index          |
 
 use std::collections::HashMap;
 use std::path::Path;
 
-use unicode_normalization::UnicodeNormalization;
-
 use super::lexicon::Lexicon;
 use super::tagger::{Logits, Tagger};
 use std::cell::RefCell;
+use std::rc::Rc;
 
-/// The context student shipped with the crate (int8, 1.7 MB; see `tools/train_ru.py`).
+/// The context student shipped with the crate (int8, 15 MB; see `tools/train_ru.py`).
 /// A `ru-ctx.g2p` in the data directory overrides it; `POLYG2P_RU_CTX=0` disables both.
 const RU_CTX_BUILTIN: &[u8] = include_bytes!("../data/ru-ctx.g2p");
 
@@ -282,7 +279,7 @@ fn is_cyr_letter(c: char) -> bool {
 
 /// `data/ru_stress_exceptions.tsv`: context-free forms the lexicon tiers or the context student get
 /// wrong (past tense of быть, the -ла past of понять/поднять/принять). Built into the crate, so it also
-/// holds with no data folder. Each row names its source; true homographs are deliberately absent.
+/// holds with no data folder. Each row names its rule; true homographs are deliberately absent.
 const STRESS_EXCEPTIONS_TSV: &str = include_str!("../data/ru_stress_exceptions.tsv");
 
 fn stress_exceptions() -> &'static HashMap<&'static str, i64> {
@@ -299,9 +296,9 @@ fn stress_exceptions() -> &'static HashMap<&'static str, i64> {
     })
 }
 
-/// `data/ru_hom_single.tsv`: forms the homograph table lists with several candidates but that OpenRussian and
-/// Wiktionary both give ONE stress (`tools/ru_single_stress.py`). The sentence cannot change the stress of such a
-/// form, so the context student never decides it. Applies only where the homograph table is loaded.
+/// `data/ru_hom_single.tsv`: forms the homograph table lists with several candidates but that RUAccent itself reads
+/// with one stress in nearly every sentence (`tools/ru_single_stress.py`). The context student never decides such a
+/// form. Applies only where the homograph table is loaded.
 const HOM_SINGLE_TSV: &str = include_str!("../data/ru_hom_single.tsv");
 
 fn hom_single() -> &'static HashMap<&'static str, i64> {
@@ -1148,6 +1145,11 @@ fn number_to_words(num: &Num, feminine: bool) -> Vec<&'static str> {
     words
 }
 
+/// The words of a number, as [`crate::num::cardinal`] gives them for the other languages.
+pub(crate) fn cardinal(n: u128) -> Vec<String> {
+    number_to_words(&Num::new(n.to_string().bytes().map(|b| b - b'0').collect()), false).into_iter().map(String::from).collect()
+}
+
 fn ordinal(words: Vec<&'static str>, case: &str) -> String {
     if words.len() == 2 && words[0] == "две" && words[1] == "тысячи" {
         return format!("двухтысячн{}", ord_end(case, 0));
@@ -1209,8 +1211,25 @@ fn number_repl(num: Num, frac: Option<Num>, frac_len: usize, nxt_w: &str) -> Str
 /// Stands before every word that a number is written out in: its stress is known, however many readings the spelling has.
 const FROM_DIGITS: char = '\u{E000}';
 
+fn spoken_signs(mut t: String) -> String {
+    if t.contains(|c: char| !(c.is_ascii_alphabetic() || matches!(c, ' ' | '\u{400}'..='\u{4FF}')) && SIGNS.iter().any(|s| s.0 == c)) {
+        for (sign, word) in SIGNS {
+            t = t.replace(*sign, &format!(" {word} "));
+        }
+    }
+    t
+}
+
+/// `text` with its signs and numbers in words, as they are read.
+pub(crate) fn numbers_in_words(text: &str) -> String {
+    expand_numbers(&spoken_signs(text.to_string()), false)
+}
+
 /// Numbers written out; with `mark`, each of their words follows a `FROM_DIGITS`.
 fn expand_numbers(text: &str, mark: bool) -> String {
+    if !text.chars().any(|c| if c < '\u{660}' { c.is_ascii_digit() } else { py_digit(c).is_some() }) {
+        return text.to_string();
+    }
     let t: Vec<char> = text.chars().collect();
     // (\d+)\s*%  ->  digits + " " + процент(а/ов)
     let mut a: Vec<char> = Vec::with_capacity(t.len() + 16);
@@ -1260,7 +1279,9 @@ fn expand_numbers(text: &str, mark: bool) -> String {
         // groups joined by a space must be one number written with thousands spaces (1-3 digits, then groups of 3);
         // anything else ("+48 22 123 45 67") is separate numbers: keep only the first group
         let grp: Vec<&[char]> = t[st..=last].split(|c| *c == ' ' || *c == '\u{a0}').collect();
-        if grp.len() > 1 && !(grp[0].len() <= 3 && py_digit(grp[0][0]) != Some(0) && grp[1..].iter().all(|g| g.len() == 3)) {
+        // (7 12 100 205: the number before it is part of the list)
+        let list = st > 1 && matches!(t[st - 1], ' ' | '\u{a0}') && py_digit(t[st - 2]).is_some();
+        if grp.len() > 1 && !(!list && grp[0].len() <= 3 && py_digit(grp[0][0]) != Some(0) && grp[1..].iter().all(|g| g.len() == 3)) {
             last = st + grp[0].len() - 1;
         }
         let g1_end = last + 1;
@@ -1299,7 +1320,7 @@ fn expand_numbers(text: &str, mark: bool) -> String {
 }
 
 // ===========================================================================
-// tokenization and text_vocab.normalize_text
+// tokenization and the form of the output line
 // ===========================================================================
 
 const KEEP_PUNCT: &str = ".,!?:;";
@@ -1352,6 +1373,30 @@ fn tokenize(text: &str) -> Vec<&str> {
     toks
 }
 
+/// [`tokenize`] for a text with letters of other alphabets: a word that has one is a token of its own, whole.
+fn tokenize_others(text: &str) -> Vec<&str> {
+    let letter = |c: char| c.is_alphabetic() || unicode_normalization::char::is_combining_mark(c) || matches!(c, '\u{200C}' | '\u{200D}');
+    let mut toks = Vec::new();
+    let mut from = 0;
+    let mut start: Option<usize> = None;
+    let mut mine = true;
+    for (i, c) in text.char_indices().chain([(text.len(), ' ')]) {
+        if letter(c) && !matches!(c, FROM_DIGITS) {
+            start.get_or_insert(i);
+            mine &= is_tok_cyr(c) || is_tok_lat(c);
+            continue;
+        }
+        if let Some(a) = start.take().filter(|_| !mine) {
+            toks.extend(tokenize(&text[from..a]));
+            toks.push(&text[a..i]);
+            from = i;
+        }
+        mine = true;
+    }
+    toks.extend(tokenize(&text[from..]));
+    toks
+}
+
 fn is_emoji(c: char) -> bool {
     matches!(c as u32,
         0x1f600..=0x1f64f | 0x1f300..=0x1f5ff | 0x1f680..=0x1f6ff | 0x1f700..=0x1f77f | 0x1f780..=0x1f7ff
@@ -1361,33 +1406,36 @@ fn is_emoji(c: char) -> bool {
 
 /// One `_AFFRICATE_LIGATURES` pass: `X͡Y|X͡Y|XY` (re.I) -> lig; `need_boundary` adds
 /// the `(?=[^\w]|$)` lookahead of the 2-char form (the ts -> ʦ pattern).
-fn ligature(text: &str, x: fn(char) -> bool, y: fn(char) -> bool, need_boundary: bool, lig: char) -> String {
-    let t: Vec<char> = text.chars().collect();
+/// Affricates of two letters as one: ts (at the end of a word) ʦ, tʃ ʧ, dʒ ʤ, dz ʣ, all of them also with a tie bar.
+fn ligatures(text: &str) -> String {
+    let pair = |x: char, y: char| match (x, y) {
+        ('t' | 'T', 's' | 'S' | 'ſ') => Some('ʦ'),
+        ('t' | 'T', 'ʃ' | 'Ʃ') => Some('ʧ'),
+        ('d' | 'D', 'ʒ' | 'Ʒ') => Some('ʤ'),
+        ('d' | 'D', 'z' | 'Z') => Some('ʣ'),
+        _ => None,
+    };
     let mut out = String::with_capacity(text.len());
-    let mut i = 0;
-    while i < t.len() {
-        if x(t[i]) {
-            if i + 2 < t.len() && t[i + 1] == '\u{361}' && y(t[i + 2]) {
-                out.push(lig);
-                i += 3;
-                continue;
-            }
-            if i + 1 < t.len() && y(t[i + 1]) && (!need_boundary || i + 2 >= t.len() || !py_word(t[i + 2])) {
-                out.push(lig);
-                i += 2;
-                continue;
-            }
-        }
-        out.push(t[i]);
-        i += 1;
+    let mut rest = text;
+    while let Some(i) = rest.find(['t', 'T', 'd', 'D']) {
+        out.push_str(&rest[..i]);
+        let mut cs = rest[i..].chars();
+        let (x, y) = (cs.next().unwrap_or(' '), cs.next());
+        let after = cs.next();
+        let tied = after.filter(|_| y == Some('\u{361}')).and_then(|z| Some((pair(x, z)?, 3 + z.len_utf8())));
+        let plain = y.and_then(|y| Some((pair(x, y).filter(|&l| l != 'ʦ' || !after.is_some_and(py_word))?, 1 + y.len_utf8())));
+        let (c, len) = tied.or(plain).unwrap_or((x, 1));
+        out.push(c);
+        rest = &rest[i + len..];
     }
+    out.push_str(rest);
     out
 }
 
-/// `data.text_vocab.normalize_text(text, apply_hebrew_fixes=False)`.
+/// Quotes, dashes, spaces and affricates in one form. The line ends as the text does: no stop is added.
 fn normalize_text(text: &str) -> String {
     let mut t = String::with_capacity(text.len() + 4);
-    for c in py_strip(text).nfd() {
+    for c in crate::chars::nfd(py_strip(text)).chars() {
         if is_emoji(c) || matches!(c, '\u{2665}' | '\u{2606}' | '\u{2661}' | '\u{a9}') {
             continue;
         }
@@ -1399,33 +1447,25 @@ fn normalize_text(text: &str) -> String {
             _ => c,
         });
     }
-    for p in [",", ".", "!", "?", ";", ":", "'"] {
-        let sp = format!(" {p}");
-        if t.contains(&sp) {
-            t = t.replace(&sp, p);
+    let two = |t: &str, f: fn(u8, u8) -> bool| t.as_bytes().windows(2).any(|w| f(w[0], w[1]));
+    if two(&t, |a, b| a == b' ' && matches!(b, b',' | b'.' | b'!' | b'?' | b';' | b':' | b'\'')) {
+        for p in [",", ".", "!", "?", ";", ":", "'"] {
+            t = t.replace(&format!(" {p}"), p);
         }
     }
-    for q in ["\"\"", "''", "``"] {
+    let quotes: &[&str] = if two(&t, |a, b| a == b && matches!(a, b'"' | b'\'' | b'`')) { &["\"\"", "''", "``"] } else { &[] };
+    for q in quotes {
         while t.contains(q) {
             t = t.replace(q, &q[..1]);
         }
     }
-    let t = ligature(&t, |c| matches!(c, 't' | 'T'), |c| matches!(c, 's' | 'S' | 'ſ'), true, 'ʦ');
-    let t = ligature(&t, |c| matches!(c, 't' | 'T'), |c| matches!(c, 'ʃ' | 'Ʃ'), false, 'ʧ');
-    let t = ligature(&t, |c| matches!(c, 'd' | 'D'), |c| matches!(c, 'ʒ' | 'Ʒ'), false, 'ʤ');
-    let t = ligature(&t, |c| matches!(c, 'd' | 'D'), |c| matches!(c, 'z' | 'Z'), false, 'ʣ');
-    let mut out = String::with_capacity(t.len() + 1);
+    let t = ligatures(&t);
+    let mut out = String::with_capacity(t.len());
     for part in t.split(py_isspace).filter(|p| !p.is_empty()) {
         if !out.is_empty() {
             out.push(' ');
         }
         out.push_str(part);
-    }
-    let ends_ok = out.chars().next_back().is_some_and(|c| {
-        matches!(c, '.' | '!' | '?' | ';' | ':' | ',' | '\'' | '"' | ')' | ']' | '}' | '…' | '。' | '\\' | '』' | '】' | '〉' | '》' | '›' | '»')
-    });
-    if !ends_ok {
-        out.push('.');
     }
     out
 }
@@ -1486,6 +1526,12 @@ pub trait ContextModels {
     /// Pick one of `hypotheses` ('+'-forms) for token `word_index`; `marked` is the
     /// sentence with that word wrapped in `<w></w>`.
     fn choose_stress(&self, word_index: usize, marked: &str, hypotheses: &[String]) -> String;
+    /// A cheap first look at one question: `yo`: is it е (0) or ё (1), else which of `options` stresses. `None`: not sure.
+    /// When every question of a text gets an answer here, the two functions above are not called.
+    fn glance(&self, words: &[String], word_index: usize, yo: bool, options: usize) -> Option<usize> {
+        let _ = (words, word_index, yo, options);
+        None
+    }
 }
 
 /// Decisions made elsewhere (e.g. by the Python ONNX models), keyed by token index
@@ -1522,7 +1568,7 @@ impl ContextModels for Overrides {
 /// every homograph in the sentence reuses it.
 pub struct TaggerCtx<'a> {
     model: &'a Tagger,
-    cache: RefCell<HashMap<String, Logits>>,
+    cache: RefCell<HashMap<String, (Vec<usize>, Logits)>>,
 }
 
 impl<'a> TaggerCtx<'a> {
@@ -1530,31 +1576,65 @@ impl<'a> TaggerCtx<'a> {
         TaggerCtx { model, cache: RefCell::new(HashMap::new()) }
     }
 
-    /// Window of at most `max_len` characters around `focus`, snapped to a word
-    /// start: (start offset, window text).
+    /// The window of at most `max_len` characters that `focus` is read in: (start offset, window text). A longer text is cut into
+    /// pieces that do not depend on `focus`, so that the words of a piece share one pass: a sentence each, as on a line of its own
+    /// (with the next one when it is short: `в г. `), and a sentence that is too long itself in windows that overlap by a quarter.
     fn window(&self, sc: &[char], focus: usize) -> (usize, String) {
+        const SHORT: usize = 40;
         let max = self.model.cfg.max_len;
         if sc.len() <= max {
             return (0, sc.iter().collect());
         }
-        let mut start = focus.saturating_sub(max / 2).min(sc.len() - max);
-        while start > 0 && sc[start - 1] != ' ' && focus - start < max - 1 {
-            start -= 1;
+        // the first word that starts at `p` or later, before `to`
+        let word = |p: usize, to: usize| (p..to).find(|&k| sc[k - 1] == ' ').unwrap_or(p);
+        // `own`: from here on this window answers; what stands before it is context
+        let (mut start, mut own) = (0, 0);
+        loop {
+            let end = (start + max).min(sc.len());
+            let stop = (own + SHORT..end).find(|&k| sc[k - 1] == ' ' && matches!(sc[k - 2], '.' | '!' | '?' | '…'));
+            let (next, end) = match stop {
+                Some(k) => (k, k),
+                None if end == sc.len() => (end, end),
+                None => (word(end - max / 4, end), end),
+            };
+            if focus < next || next == sc.len() {
+                return (start, sc[start..end].iter().collect());
+            }
+            own = next;
+            start = if stop.is_some() { next } else { word(next - max / 4, next) };
         }
-        (start, sc[start..start + max].iter().collect())
     }
 
-    /// Stress margin (stressed − unstressed logit) and ё probability per character
-    /// of the window that covers `focus`; `start` is the window's offset.
-    fn with_logits<R>(&self, sc: &[char], focus: usize, f: impl FnOnce(usize, &Logits) -> R) -> R {
+    /// `f` gets a function from a character of the sentence to its row of the logits in the window that covers `focus`
+    /// (vowels only: nothing else is asked for).
+    fn with_logits<R>(&self, sc: &[char], focus: usize, f: impl FnOnce(&dyn Fn(usize) -> Option<usize>, &Logits) -> R) -> R {
         let (start, text) = self.window(sc, focus);
         let mut cache = self.cache.borrow_mut();
-        if !cache.contains_key(&text) {
-            let ids = self.model.encode(&text);
-            let lg = self.model.forward(&ids);
-            cache.insert(text.clone(), lg);
-        }
-        f(start, &cache[&text])
+        let (at, lg) = cache.entry(text).or_insert_with_key(|text| {
+            let at: Vec<usize> = text.chars().enumerate().filter(|(_, c)| is_ru_vowel(*c)).map(|(p, _)| p).collect();
+            let lg = if at.is_empty() { Logits::default() } else { self.model.forward_at(&self.model.encode(text), &at) };
+            (at, lg)
+        });
+        f(&|p| at.binary_search(&p.checked_sub(start)?).ok(), lg)
+    }
+
+    /// How much more the model believes in ё than in е for the word `w` at `offset` (the е that says ё the most).
+    pub fn yo_margin(&self, sentence: &[char], w: &str, offset: usize) -> Option<f32> {
+        self.with_logits(sentence, offset, |row, lg| {
+            let es = w.chars().enumerate().filter(|(_, c)| *c == 'е').filter_map(|(k, _)| row(offset + k));
+            es.map(|r| lg.vow[r * 2 + 1] - lg.vow[r * 2]).max_by(f32::total_cmp)
+        })
+    }
+
+    /// Stressed minus unstressed logit of the vowel after the '+' of each hypothesis; `marked` as in `choose_stress`.
+    pub fn stress_margins(&self, marked: &str, hypotheses: &[String]) -> Vec<Option<f32>> {
+        let Some(a) = marked.find("<w>") else { return vec![None; hypotheses.len()] };
+        let a = marked[..a].chars().count();
+        let sc: Vec<char> = marked.replacen("<w>", "", 1).replacen("</w>", "", 1).chars().collect();
+        self.with_logits(&sc, a, |row, lg| {
+            let margin = |h: &String| row(a + h.chars().position(|c| c == '+')?).map(|r| lg.stress[r * 2 + 1] - lg.stress[r * 2]);
+            hypotheses.iter().map(margin).collect()
+        })
     }
 }
 
@@ -1567,41 +1647,17 @@ impl ContextModels for TaggerCtx<'_> {
     }
     fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize]) -> HashMap<usize, bool> {
         let sc: Vec<char> = sentence.chars().collect();
-        let mut out = HashMap::new();
-        for (w, &off) in words.iter().zip(offsets) {
-            if !w.contains('е') || w.contains('ё') {
-                continue;
-            }
-            let yo = self.with_logits(&sc, off, |start, lg| {
-                w.chars().enumerate().any(|(k, c)| {
-                    let p = off + k;
-                    c == 'е' && p >= start && p - start < lg.len && lg.vow[(p - start) * 2 + 1] > lg.vow[(p - start) * 2]
-                })
-            });
-            out.insert(off, yo);
-        }
-        out
+        let asked = words.iter().zip(offsets).filter(|(w, _)| w.contains('е') && !w.contains('ё'));
+        asked.map(|(w, &off)| (off, self.yo_margin(&sc, w, off).is_some_and(|m| m > 0.0))).collect()
     }
     fn choose_stress(&self, _word_index: usize, marked: &str, hypotheses: &[String]) -> String {
-        let Some(a) = marked.find("<w>") else { return hypotheses[0].clone() };
-        let a = marked[..a].chars().count();
-        let sentence = marked.replacen("<w>", "", 1).replacen("</w>", "", 1);
-        let sc: Vec<char> = sentence.chars().collect();
-        self.with_logits(&sc, a, |start, lg| {
-            let mut best = (f32::MIN, 0usize);
-            for (i, h) in hypotheses.iter().enumerate() {
-                let Some(k) = h.chars().position(|c| c == '+') else { continue };
-                let p = a + k;
-                if p < start || p - start >= lg.len {
-                    continue;
-                }
-                let m = lg.stress[(p - start) * 2 + 1] - lg.stress[(p - start) * 2];
-                if m > best.0 {
-                    best = (m, i);
-                }
+        let mut best = (f32::MIN, 0usize);
+        for (i, m) in self.stress_margins(marked, hypotheses).into_iter().enumerate() {
+            if let Some(m) = m.filter(|&m| m > best.0) {
+                best = (m, i);
             }
-            hypotheses[best.1].clone()
-        })
+        }
+        hypotheses[best.1].clone()
     }
 }
 
@@ -1627,13 +1683,26 @@ type LatinFn = Box<dyn Fn(&str) -> String + Send + Sync>;
 /// (word, tier, ipa) for every word, as `last_report()`.
 pub type Report = Vec<(String, &'static str, String)>;
 
+/// How a word is read (`Russian::entry`).
+struct Entry {
+    /// with ё, for a word whose spelling the sentence decides (все: всё)
+    yo: Option<String>,
+    /// a stress homograph: the '+'-forms to choose from and their phonemes
+    hyps: Vec<String>,
+    stresses: Vec<String>,
+    /// without a word from the context models
+    ipa: String,
+    tier: &'static str,
+}
+
 /// The Russian sentence pipeline (port of `phonemize_russian`).
 pub struct Russian {
+    /// tells the word memories of two instances apart
+    id: u64,
     acc: Tier,
     yo: Tier,
     hom: Tier,
     suf: Tier,
-    train: Tier,
     yo_hom: Tier,
     latin: Option<LatinFn>,
     /// `ru-ctx.g2p`: the native homograph / ё context student, if present
@@ -1646,12 +1715,13 @@ impl Russian {
     /// gets the out-of-dictionary suffix guess (which then falls back to the
     /// penultimate vowel).
     pub fn load(dir: Option<&Path>) -> Russian {
+        static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
         Russian {
+            id: COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             acc: Tier::open(dir, "ru_accents.lex"),
             yo: Tier::open(dir, "ru_yo.lex"),
             hom: Tier::open(dir, "ru_homographs.lex"),
             suf: Tier::open(dir, "ru_suffix.lex"),
-            train: Tier::open(dir, "ru_train.lex"),
             yo_hom: Tier::open(dir, "ru_yo_homographs.lex"),
             latin: None,
             ctx_model: Self::load_ctx(dir),
@@ -1677,16 +1747,29 @@ impl Russian {
         self
     }
 
-    /// Which lexicon tiers are loaded: (accents, yo, homographs, suffix, train, yo_homographs).
-    pub fn tiers_loaded(&self) -> [bool; 6] {
-        [&self.acc, &self.yo, &self.hom, &self.suf, &self.train, &self.yo_hom].map(|t| t.0.is_some())
+    /// Which lexicon tiers are loaded: (accents, yo, homographs, suffix, yo_homographs).
+    pub fn tiers_loaded(&self) -> [bool; 5] {
+        [&self.acc, &self.yo, &self.hom, &self.suf, &self.yo_hom].map(|t| t.0.is_some())
     }
 
-    /// Russian text -> normalized IPA in the training-label conventions.
+    /// Russian text -> IPA.
     pub fn phonemize(&self, text: &str) -> String {
         match &self.ctx_model {
             Some(m) => self.run(text, Some(&TaggerCtx::new(m)), None),
             None => self.run(text, None, None),
+        }
+    }
+
+    /// Is `w`, in small letters, in the dictionary? True for every word when there is no data folder.
+    pub(crate) fn is_word(&self, w: &str) -> bool {
+        self.acc.0.is_none() || [&self.acc, &self.hom, &self.yo, &self.yo_hom].iter().any(|t| t.has(w))
+    }
+
+    /// As [`phonemize`](Self::phonemize); `other` reads the words of other scripts (北京, Київ, café).
+    pub fn phonemize_with_others(&self, text: &str, other: &dyn Fn(&str) -> String) -> String {
+        match &self.ctx_model {
+            Some(m) => self.run_with(text, Some(&TaggerCtx::new(m)), None, Some(other)),
+            None => self.run_with(text, None, None, Some(other)),
         }
     }
 
@@ -1724,15 +1807,14 @@ impl Russian {
         tokenize(&t).into_iter().map(str::to_lowercase).collect()
     }
 
+    /// Is `w` a spelling that the sentence may turn into one with ё (все / всё)?
+    pub fn is_yo_homograph(&self, w: &str) -> bool {
+        self.entry(w).yo.is_some()
+    }
+
     fn normalize_input(text: &str) -> String {
-        let mut t: String = text.nfc().collect();
-        for (sign, word) in SIGNS {
-            if t.contains(*sign) {
-                t = t.replace(*sign, &format!(" {word} "));
-            }
-        }
-        let t = expand_numbers(&t, true);
-        t.replace('…', ".").replace('\u{301}', "")
+        let t = expand_numbers(&spoken_signs(crate::chars::nfc(text).into_owned()), true);
+        if t.contains(['…', '\u{301}']) { t.replace('…', ".").replace('\u{301}', "") } else { t }
     }
 
     fn suffix_stress(&self, w: &str) -> Option<usize> {
@@ -1755,39 +1837,29 @@ impl Russian {
         Some(nv.saturating_sub(2)) // penultimate
     }
 
-    /// `_stress_word` -> ('+'-accented word, tier). `marked` builds the `<w>` sentence.
-    #[allow(clippy::too_many_arguments)]
-    fn stress_word(
-        &self,
-        tok: &str,
-        idx: usize,
-        _nxt: Option<&str>,
-        _prv: Option<&str>,
-        yo_label: Option<bool>,
-        models: Option<&dyn ContextModels>,
-        marked: Option<&dyn Fn() -> String>,
-    ) -> (String, &'static str) {
+    /// The '+'-accented word and the tier that gave it, after Python's `_stress_word`; for a stress homograph also the forms the
+    /// sentence chooses from (two or more, else none). `yo`: the sentence reads ё.
+    fn stress_word(&self, tok: &str, yo: bool) -> (String, &'static str, Vec<String>) {
         let mut w: String = tok.to_string();
         let no_yo = !w.contains('ё');
         if no_yo && self.yo_hom.has(&w) && !YO_LITERARY_E.contains(&w.as_str()) {
-            if let Some(lbl) = yo_label {
-                if lbl && let Some(v) = self.yo_hom.get(&w) {
-                    w = v.to_string();
-                }
+            if yo && let Some(v) = self.yo_hom.get(&w) {
+                w = v.to_string();
             }
-        } else if no_yo && let Some(v) = self.yo.get(&w) {
+        } else if no_yo && !stress_exceptions().contains_key(w.as_str()) && let Some(v) = self.yo.get(&w) {
             w = v.to_string();
         }
         let vs = vowel_offsets(&w);
         if vs.is_empty() {
-            return (w, "novowel");
+            return (w, "novowel", Vec::new());
         }
         if let Some(i) = w.rfind('ё') {
-            return (insert_plus(&w, i), "yo");
+            return (insert_plus(&w, i), "yo", Vec::new());
         }
         if vs.len() == 1 {
-            return (insert_plus(&w, vs[0]), "mono");
+            return (insert_plus(&w, vs[0]), "mono", Vec::new());
         }
+        let mut hyps = Vec::new();
         let (k, tier);
         if let Some(&e) = stress_exceptions().get(w.as_str()) {
             // before the tiers: the exception holds even where the lexicon lists the word as a homograph
@@ -1795,49 +1867,90 @@ impl Russian {
             tier = "exception";
         } else if let Some(hv) = self.hom.get(&w) {
             if let Some(&e) = hom_single().get(w.as_str()) {
-                // one stress in both dictionaries: not a homograph, the student is not consulted
-                return (insert_plus(&w, py_pick(&vs, e)), "dict-single");
+                // read with one stress everywhere: not a homograph, the student is not consulted
+                return (insert_plus(&w, py_pick(&vs, e)), "dict-single", Vec::new());
             }
             let cands: Vec<i64> = hv.split(',').filter_map(|x| x.trim().parse().ok()).collect();
-            if let (Some(m), Some(marked)) = (models, marked) {
-                // [c for c in hom[w] if c < len(vs)], then vs[c] (Python indexing)
-                let valid: Vec<i64> = cands.iter().copied().filter(|&c| c < vs.len() as i64 && c >= -(vs.len() as i64)).collect();
-                if m.has_homograph_model() && valid.len() > 1 {
-                    let hyps: Vec<String> = valid.iter().map(|&c| insert_plus(&w, py_pick(&vs, c))).collect();
-                    return (m.choose_stress(idx, &marked(), &hyps), "homograph-model");
-                }
+            // [c for c in hom[w] if c < len(vs)], then vs[c] (Python indexing)
+            let valid: Vec<i64> = cands.iter().copied().filter(|&c| c < vs.len() as i64 && c >= -(vs.len() as i64)).collect();
+            if valid.len() > 1 {
+                hyps = valid.iter().map(|&c| insert_plus(&w, py_pick(&vs, c))).collect();
             }
-            let kk = cands.first().copied().unwrap_or(0);
-            let tt = "homograph-prior";
-            k = kk;
-            tier = tt;
+            k = cands.first().copied().unwrap_or(0);
+            tier = "homograph-prior";
         } else if let Some(v) = self.acc.int(&w) {
             k = v;
             tier = "dict";
-        } else if let Some(v) = self.train.int(&w) {
-            k = v;
-            tier = "train";
         } else {
-            return (w, "ood");
+            return (w, "ood", Vec::new());
         }
-        (insert_plus(&w, py_pick(&vs, k)), tier)
+        (insert_plus(&w, py_pick(&vs, k)), tier, hyps)
+    }
+
+    /// Everything about a word that the sentence does not change, remembered per thread.
+    fn entry(&self, tok: &str) -> Rc<Entry> {
+        const MAX_WORDS: usize = 20_000;
+        type Words = HashMap<Box<str>, Rc<Entry>, crate::memo::Seed>;
+        thread_local!(static WORDS: RefCell<(u64, Words)> = RefCell::default());
+        WORDS.with_borrow_mut(|(id, words)| {
+            // (another `Russian` may have other dictionaries)
+            if *id != self.id || words.len() >= MAX_WORDS {
+                words.clear();
+                *id = self.id;
+            }
+            if let Some(e) = words.get(tok) {
+                return e.clone();
+            }
+            let e = Rc::new(self.new_entry(tok));
+            words.insert(tok.into(), e.clone());
+            e
+        })
+    }
+
+    fn new_entry(&self, tok: &str) -> Entry {
+        let (mut acc, mut tier, hyps) = self.stress_word(tok, false);
+        if tier == "ood" {
+            let vs = vowel_offsets(tok);
+            (acc, tier) = match self.suffix_stress(tok) {
+                // the numeral 1, not the god Odin: without a lexicon the guess is wrong
+                _ if tok == "один" => (insert_plus(tok, vs[1]), "dict"),
+                Some(k) if !vs.is_empty() => (insert_plus(tok, vs[k]), "ood-suffix"),
+                _ => (tok.to_string(), "ood-suffix"),
+            };
+        }
+        let asks = !tok.contains('ё') && self.yo_hom.has(tok) && !YO_LITERARY_E.contains(&tok);
+        Entry {
+            yo: asks.then(|| word_to_ipa(&self.stress_word(tok, true).0, None)),
+            stresses: hyps.iter().map(|h| word_to_ipa(h, None)).collect(),
+            hyps,
+            ipa: word_to_ipa(&acc, None),
+            tier,
+        }
     }
 
     /// The stressed vowel letter (counted from the first) of a word of two or more syllables the dictionaries list, for
     /// languages that take Russian loans over with their stress (Kazakh, Mongolian).
     pub fn dictionary_stress(&self, w: &str) -> Option<usize> {
-        let (marked, tier) = self.stress_word(w, 0, None, None, None, None, None);
+        let (marked, tier, _) = self.stress_word(w, false);
         if matches!(tier, "ood" | "mono" | "novowel") {
             return None;
         }
         marked.split('+').next().map(|head| head.chars().filter(|&c| is_ru_vowel(c)).count())
     }
 
-    fn flush_latin(&self, latin_run: &mut Vec<&str>, out: &mut Vec<String>, report: &mut Option<&mut Report>) {
+    fn flush_latin(&self, latin_run: &mut Vec<&str>, out: &mut Vec<String>, report: &mut Option<&mut Report>, other: Option<&dyn Fn(&str) -> String>) {
         if latin_run.is_empty() {
             return;
         }
-        if let Some(f) = &self.latin {
+        if self.latin.is_some() || other.is_some() {
+            // витамин A, формат A4: the letter, not the article
+            let letter = matches!(latin_run[..], ["a" | "A"]);
+            let f = |w: &str| match (other, &self.latin) {
+                (_, Some(_)) if letter => crate::en::letter_name("a").to_string(),
+                (Some(o), _) if !w.is_ascii() => o(w),
+                (_, Some(f)) if w.is_ascii() => f(w),
+                _ => String::new(),
+            };
             // one call per word: a word-level G2P given the whole run reads it as one long unknown word
             // (`Long Hot Summer Night` came out as a single garbled token)
             let ipas: Vec<String> = latin_run.iter().map(|w| py_split(&f(w)).join(" ")).collect();
@@ -1851,70 +1964,31 @@ impl Russian {
         latin_run.clear();
     }
 
-    fn run(&self, text: &str, models: Option<&dyn ContextModels>, mut report: Option<&mut Report>) -> String {
-        let norm = Self::normalize_input(text);
-        let raw = tokenize(&norm);
-        // tokens written right after a hyphen that follows a letter (что-то, по-русски)
-        let hyphen_before: Vec<bool> = raw
-            .iter()
-            .map(|t| {
-                let at = t.as_ptr() as usize - norm.as_ptr() as usize;
-                let mut before = norm[..at].chars().rev();
-                before.next() == Some('-') && before.next().is_some_and(is_tok_cyr)
-            })
-            .collect();
-        let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
-        let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
-        let n = words.len();
-        let is_p: Vec<bool> = words.iter().map(|w| w.chars().next().is_some_and(is_keep_punct)).collect();
-        let mut prev_w: Vec<Option<usize>> = vec![None; n];
-        let mut next_w: Vec<Option<usize>> = vec![None; n];
-        let mut last = None;
-        for i in 0..n {
-            prev_w[i] = last;
-            if !is_p[i] {
-                last = Some(i);
-            }
-        }
-        last = None;
-        for i in (0..n).rev() {
-            next_w[i] = last;
-            if !is_p[i] {
-                last = Some(i);
-            }
-        }
-
+    /// The questions of a sentence, put to the context models: `asks_yo(i)`, and the '+'-forms of a word whose stress is asked for.
+    fn ask<'a>(&self, m: &dyn ContextModels, words: &[String], asks_yo: &dyn Fn(usize) -> bool, forms: &dyn Fn(usize) -> Option<&'a [String]>, yo: &mut [bool], stress: &mut [Option<usize>]) {
         // the sentence as the context models saw it in RUAccent
         let mut sentence = String::new();
         let mut offsets: Vec<usize> = Vec::new();
-        let mut yo: HashMap<usize, bool> = HashMap::new();
-        if let Some(m) = models {
-            let mut pos = 0usize;
-            for (k, t) in words.iter().enumerate() {
-                let glue = k > 0 && t.chars().next().is_some_and(|c| is_keep_punct(c) || c == '…');
-                if k > 0 && !glue {
-                    pos += 1;
-                    sentence.push(' ');
-                }
-                offsets.push(pos);
-                sentence.push_str(t);
-                pos += t.chars().count();
+        let mut pos = 0usize;
+        for (k, t) in words.iter().enumerate() {
+            let glue = k > 0 && t.chars().next().is_some_and(|c| is_keep_punct(c) || c == '…');
+            if k > 0 && !glue {
+                pos += 1;
+                sentence.push(' ');
             }
-            // The student expects a sentence-final stop: without one, a short line flips its
-            // homographs to the rare reading (уже -> у́же, дома -> дома́, руки -> руки́). Words keep their offsets.
-            if sentence.chars().last().is_some_and(char::is_alphanumeric) {
-                sentence.push('.');
-            }
-            let n_words = is_p.iter().filter(|&&p| !p).count();
-            if m.has_yo_model() && n_words >= 3 && words.iter().any(|t| self.yo_hom.has(t)) {
-                let lab = m.yo_labels(&sentence, &words, &offsets);
-                for (k, t) in words.iter().enumerate() {
-                    if self.yo_hom.has(t)
-                        && let Some(&l) = lab.get(&offsets[k])
-                    {
-                        yo.insert(k, l);
-                    }
-                }
+            offsets.push(pos);
+            sentence.push_str(t);
+            pos += t.chars().count();
+        }
+        // The student expects a sentence-final stop: without one, a short line flips its
+        // homographs to the rare reading (уже -> у́же, дома -> дома́, руки -> руки́). Words keep their offsets.
+        if sentence.chars().last().is_some_and(char::is_alphanumeric) {
+            sentence.push('.');
+        }
+        if (0..words.len()).any(asks_yo) {
+            let lab = m.yo_labels(&sentence, words, &offsets);
+            for k in (0..words.len()).filter(|&k| asks_yo(k)) {
+                yo[k] = lab.get(&offsets[k]).copied().unwrap_or(false);
             }
         }
         // (the text around the word, well past what the student reads: a long text is not copied for every word)
@@ -1932,6 +2006,72 @@ impl Russian {
             s.extend(sc[(a + wl).min(sc.len())..].iter());
             s
         };
+        for k in 0..words.len() {
+            stress[k] = match forms(k) {
+                Some(hyps) if !yo[k] => {
+                    let best = m.choose_stress(k, &marked_for(k), hyps);
+                    hyps.iter().position(|h| *h == best)
+                }
+                _ => None,
+            };
+        }
+    }
+
+    fn run(&self, text: &str, models: Option<&dyn ContextModels>, report: Option<&mut Report>) -> String {
+        self.run_with(text, models, report, None)
+    }
+
+    fn run_with(&self, text: &str, models: Option<&dyn ContextModels>, mut report: Option<&mut Report>, other: Option<&dyn Fn(&str) -> String>) -> String {
+        let norm = Self::normalize_input(text);
+        let raw = if other.is_some() && !norm.chars().all(|c| c.is_ascii() || is_tok_cyr(c) || !c.is_alphabetic()) { tokenize_others(&norm) } else { tokenize(&norm) };
+        // tokens written right after a hyphen that follows a letter (что-то, по-русски)
+        let hyphen_before: Vec<bool> = raw
+            .iter()
+            .map(|t| {
+                let at = t.as_ptr() as usize - norm.as_ptr() as usize;
+                let mut before = norm[..at].chars().rev();
+                before.next() == Some('-') && before.next().is_some_and(is_tok_cyr)
+            })
+            .collect();
+        let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
+        let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
+        let n = words.len();
+        let is_p: Vec<bool> = words.iter().map(|w| w.chars().next().is_some_and(is_keep_punct)).collect();
+        let mut prev_w: Vec<Option<usize>> = vec![None; n];
+        let mut last = None;
+        for i in 0..n {
+            prev_w[i] = last;
+            if !is_p[i] {
+                last = Some(i);
+            }
+        }
+
+        // (a word with letters of another alphabet and a mark have no entry)
+        let russian = |i: usize| !is_p[i] && words[i].chars().all(is_tok_cyr);
+        let entries: Vec<Option<Rc<Entry>>> = (0..n).map(|i| russian(i).then(|| self.entry(&words[i]))).collect();
+        // what the sentence decides: ё (from three words on), the stress of a homograph
+        let n_words = is_p.iter().filter(|&&p| !p).count();
+        let asks_yo = |i: usize| n_words >= 3 && models.is_some_and(|m| m.has_yo_model()) && entries[i].as_ref().is_some_and(|e| e.yo.is_some());
+        let asks_stress = |i: usize| !from_digits[i] && models.is_some_and(|m| m.has_homograph_model()) && entries[i].as_ref().is_some_and(|e| !e.hyps.is_empty());
+        let mut yo = vec![false; n];
+        let mut stress: Vec<Option<usize>> = vec![None; n];
+        if let Some(m) = models.filter(|_| (0..n).any(|i| asks_yo(i) || asks_stress(i))) {
+            let mut sure = true;
+            for i in 0..n {
+                if asks_yo(i) {
+                    let a = m.glance(&words, i, true, 2);
+                    yo[i] = a == Some(1);
+                    sure &= a.is_some();
+                }
+                if asks_stress(i) && !yo[i] {
+                    stress[i] = m.glance(&words, i, false, entries[i].as_ref().map_or(0, |e| e.hyps.len()));
+                    sure &= stress[i].is_some();
+                }
+            }
+            if !sure {
+                self.ask(m, &words, &asks_yo, &|i| asks_stress(i).then(|| entries[i].as_ref().map_or(&[][..], |e| &e.hyps)), &mut yo, &mut stress);
+            }
+        }
 
         let mut out: Vec<String> = Vec::with_capacity(n);
         // token index of each `out` entry (None for Latin runs), for the proclitic pass
@@ -1939,13 +2079,13 @@ impl Russian {
         let mut latin_run: Vec<&str> = Vec::new();
         for (i, tok) in words.iter().enumerate() {
             if is_p[i] {
-                self.flush_latin(&mut latin_run, &mut out, &mut report);
+                self.flush_latin(&mut latin_run, &mut out, &mut report, other);
                 src.resize(out.len(), None);
                 let p: String = tok.chars().filter(|&c| is_keep_punct(c)).collect();
                 if !p.is_empty()
                     && let Some(last) = out.last_mut()
                 {
-                    // collapse runs like '?!' '...' onto the labels' single-mark style
+                    // collapse runs like '?!' '...' onto a single mark
                     let first = p.chars().next().unwrap_or('.');
                     let distinct = p.chars().any(|c| c != first);
                     let tail = if distinct && (first == '?' || first == '!') { p.clone() } else { first.to_string() };
@@ -1955,31 +2095,21 @@ impl Russian {
                 }
                 continue;
             }
-            if tok.chars().next().is_some_and(|c| c.is_ascii_lowercase()) {
+            if tok.chars().next().is_some_and(|c| c.is_ascii_lowercase()) || !tok.chars().all(is_tok_cyr) {
                 latin_run.push(tok);
                 continue;
             }
-            self.flush_latin(&mut latin_run, &mut out, &mut report);
+            self.flush_latin(&mut latin_run, &mut out, &mut report, other);
             src.resize(out.len(), None);
-            let nxt = next_w[i].map(|k| words[k].as_str());
             let prv = prev_w[i].map(|k| words[k].as_str());
-            let marked = || marked_for(i);
-            // Python builds the <w> sentence only for tokens that are (ё-)homographs themselves
-            let marked_opt: Option<&dyn Fn() -> String> = if !from_digits[i] && (self.hom.has(tok) || self.yo_hom.has(tok)) { Some(&marked) } else { None };
-            let (mut acc, mut tier) = self.stress_word(tok, i, nxt, prv, yo.get(&i).copied(), models, marked_opt);
-            // the numeral 1, not the god Odin that the lexicon lists beside it; without a lexicon the guess is wrong too
-            if tok == "один" && (from_digits[i] || tier == "ood") {
-                (acc, tier) = (insert_plus(tok, vowel_offsets(tok)[1]), "dict");
-            }
-            if tier == "ood" {
-                let vs = vowel_offsets(tok);
-                acc = match self.suffix_stress(tok) {
-                    Some(k) if !vs.is_empty() => insert_plus(tok, vs[k]),
-                    _ => tok.clone(),
-                };
-                tier = "ood-suffix";
-            }
-            let mut ipa = word_to_ipa(&acc, None);
+            let Some(e) = &entries[i] else { continue };
+            let (mut ipa, tier) = match (&e.yo, stress[i]) {
+                // the numeral 1, not the god Odin that the lexicon lists beside it
+                _ if tok == "один" && from_digits[i] => (word_to_ipa(&insert_plus(tok, vowel_offsets(tok)[1]), None), "dict"),
+                (Some(p), _) if yo[i] => (p.clone(), "yo"),
+                (_, Some(k)) => (e.stresses[k].clone(), "homograph-model"),
+                _ => (e.ipa.clone(), e.tier),
+            };
             // the particle -то (кто-то, что-то, как-то) is an unstressed enclitic
             if tok == "то" && hyphen_before[i] {
                 ipa = "tə".to_string();
@@ -2004,7 +2134,7 @@ impl Russian {
             out.push(ipa);
             src.push(Some(i));
         }
-        self.flush_latin(&mut latin_run, &mut out, &mut report);
+        self.flush_latin(&mut latin_run, &mut out, &mut report, other);
         src.resize(out.len(), None);
         // proclitic prepositions lean on the word right after them (right to left, so из-за, из-под chain)
         let mut is_clitic = vec![false; out.len()];
@@ -2206,10 +2336,10 @@ mod tests {
     fn proclitic_prepositions() {
         let ru = Russian::load(None);
         for (text, ipa) in [
-            ("на стол", "nɐ stoɫ."), ("под дом", "pɐd dom."), ("от нас", "ɐt nas."), ("об нём", "ɐb nʲɵm."),
-            ("в парк", "f park."), ("в дом", "v dom."), ("с гор", "z ɡor."), ("к дню", "ɡ dʲnʲu."),
-            ("из-за всех", "ɪz zɐ fsʲex."), ("из-под них", "ɪs pɐd nʲix."), ("без них", "bʲɪz nʲix."),
-            ("при нём", "prʲɪ nʲɵm."), ("обо мне", "ɐbɐ mnʲe."), ("что-то", "ʂto tə."),
+            ("на стол", "nɐ stoɫ"), ("под дом", "pɐd dom"), ("от нас", "ɐt nas"), ("об нём", "ɐb nʲɵm"),
+            ("в парк", "f park"), ("в дом", "v dom"), ("с гор", "z ɡor"), ("к дню", "ɡ dʲnʲu"),
+            ("из-за всех", "ɪz zɐ fsʲex"), ("из-под них", "ɪs pɐd nʲix"), ("без них", "bʲɪz nʲix"),
+            ("при нём", "prʲɪ nʲɵm"), ("обо мне", "ɐbɐ mnʲe"), ("что-то", "ʂto tə"),
             // stranded before punctuation: a full word, as before
             ("он за, я на.", "on za, ja nˈa."),
         ] {
@@ -2231,8 +2361,8 @@ mod tests {
     fn stress_exceptions_hold_without_a_lexicon() {
         let ru = Russian::load(None);
         for (text, ipa) in [
-            ("была", "bɨɫˈa."), ("было", "bˈɨɫə."), ("были", "bˈɨlʲɪ."), ("поняла", "pənʲɪɫˈa."),
-            ("подняла", "pədʲnʲɪɫˈa."), ("приняла", "prʲɪnʲɪɫˈa."), ("принялась", "prʲɪnʲɪɫˈasʲ."),
+            ("была", "bɨɫˈa"), ("было", "bˈɨɫə"), ("были", "bˈɨlʲɪ"), ("поняла", "pənʲɪɫˈa"),
+            ("подняла", "pədʲnʲɪɫˈa"), ("приняла", "prʲɪnʲɪɫˈa"), ("принялась", "prʲɪnʲɪɫˈasʲ"),
         ] {
             assert_eq!(ru.phonemize(text), ipa, "{text}");
         }
@@ -2249,7 +2379,7 @@ mod tests {
 
     #[test]
     fn hom_single_table_is_well_formed() {
-        // forms with one stress in both dictionaries: a vowel index inside the word, no clash with the exceptions
+        // forms read with one stress: a vowel index inside the word, no clash with the exceptions
         let t = hom_single();
         assert!(t.len() > 1000);
         for (w, &k) in t {
@@ -2257,7 +2387,7 @@ mod tests {
             assert!(stress_exceptions().get(w).is_none_or(|&e| e == k), "{w}");
         }
         // the forms the context student used to get wrong in sentences
-        for (w, k) in [("могут", 0), ("быстро", 0), ("гораздо", 1), ("живы", 0)] {
+        for (w, k) in [("могут", 0), ("быстро", 0), ("гораздо", 1)] {
             assert_eq!(t.get(w), Some(&k), "{w}");
         }
         // real homographs stay with the student
@@ -2271,10 +2401,10 @@ mod tests {
         let ru = Russian::load(None);
         assert_eq!(ru.phonemize("В 1945 году было 25 человек, 3,5 %."), ru.phonemize("В тысяча девятьсот сорок пятом году было двадцать пять человек, три целых пять десятых процентов."));
         // dashes, quotes, brackets dropped; … -> '.'; Latin dropped without a callback
-        assert_eq!(ru.phonemize("Привет, как дела? — «Хорошо»… (да) hello"), "prʲˈivʲɪt, kak dʲˈeɫə? xɐrˈoʂə. da.");
+        assert_eq!(ru.phonemize("Привет, как дела? — «Хорошо»… (да) hello"), "prʲˈivʲɪt, kak dʲˈeɫə? xɐrˈoʂə. da");
         assert_eq!(ru.phonemize(""), "");
         let en = Russian::load(None).with_latin(|s| s.to_uppercase());
-        assert!(en.phonemize("это test").ends_with("TEST."));
+        assert!(en.phonemize("это test").ends_with("TEST"));
         // every Latin word goes to the callback on its own
         let seen = std::sync::Arc::new(std::sync::Mutex::new(Vec::new()));
         let s2 = seen.clone();
@@ -2305,6 +2435,27 @@ mod tests {
         assert_eq!(py_digit('٣'), Some(3));
         assert_eq!(py_digit('a'), None);
         assert!(py_word('ж') && py_word('_') && !py_word(' ') && !py_word('-'));
-        assert_eq!(normalize_text("tsa ts"), "tsa ʦ.");
+        assert_eq!(normalize_text("tsa ts"), "tsa ʦ");
+    }
+
+    /// All words of a long text are answered by a few windows, each a word's own and no longer than the model takes.
+    #[test]
+    fn long_texts_share_windows() {
+        let model = Tagger::from_bytes(RU_CTX_BUILTIN).unwrap();
+        let (ctx, max) = (TaggerCtx::new(&model), model.cfg.max_len);
+        let sentences = "все пришли на берег реки, и старый замок был открыт. ".repeat(40);
+        let one = "все пришли и замок был открыт ".repeat(60);
+        for (text, most) in [(sentences, 40), (one, 60 * 30 * 2 / max + 1)] {
+            let c: Vec<char> = text.chars().collect();
+            let mut seen = std::collections::BTreeSet::new();
+            for focus in 0..c.len() {
+                let (start, w) = ctx.window(&c, focus);
+                let n = w.chars().count();
+                assert!(start <= focus && focus < start + n && n <= max, "{focus}");
+                assert!(start == 0 || c[start - 1] == ' ');
+                seen.insert(start);
+            }
+            assert!(seen.len() <= most, "{}", seen.len());
+        }
     }
 }

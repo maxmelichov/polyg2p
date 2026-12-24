@@ -4,3 +4,4 @@ PAIRS = [
     ("k͡x", "x"), ("kx", "x"), ("kʰ", "x"),  # ch- : three values for the dialects are listed for the same word
     ("ɑ", "a"), ("ɣ", "ɡ"),
 ]
+PAIRS += [(c + "ː", c + c) for c in "bdfhjklmnprstwzθɡx"]  # a double consonant is written kk or kː

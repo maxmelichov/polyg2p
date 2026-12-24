@@ -1,0 +1,340 @@
+# The form of the numeral and of the unit, money sign or percent that it counts: language, line, the line in words.
+# Forms: Unicode CLDR (plural rules, unit patterns with their gender, currency names by count); the gender of 1 and 2 (3, 4, hundreds) by the grammar of the language.
+pt	1 km	um quilómetro
+pt	2 h	duas horas
+pt	21 h	vinte e uma horas
+pt	2 £	duas libras
+pt	5 €	cinco euros
+pt-pt	2 kg	dois quilogramas
+nl	1 kg	één kilogram
+nl	5 min	vijf minuten
+nl	25 %	vijfentwintig procent
+pl	1 km	jeden kilometr
+pl	2 km	dwa kilometry
+pl	5 km	pięć kilometrów
+pl	22 h	dwadzieścia dwie godziny
+pl	2 $	dwa dolary
+pl	5 $	pięć dolarów
+pl	2 t	dwie tony
+pl	3 gr	trzy grosze
+uk	1 хв	одна хвилина
+uk	2 км	два кілометри
+uk	5 км	п'ять кілометрів
+uk	21 $	двадцять один долар
+uk	2 ₴	дві гривні
+uk	5 %	п'ять відсотків
+uk	2 т	дві тонни
+be	2 км	два кіламетры
+be	5 $	пяць долараў
+be	2 т	дзве тоны
+be	21 %	дваццаць адзін працэнт
+bg	1 h	един час
+bg	2 h	два часа
+bg	1 %	един процент
+bg	5 %	пет процента
+bg	1 лв	един лев
+bg	2 min	две минути
+cs	1 kg	jeden kilogram
+cs	2 kg	dva kilogramy
+cs	5 kg	pět kilogramů
+cs	1 h	jedna hodina
+cs	2 €	dvě eura
+cs	5 €	pět eur
+cs	1 %	jedno procento
+cs	3 Kč	tři koruny
+cs	5 Kč	pět korun
+sk	1 kg	jeden kilogram
+sk	2 km	dva kilometre
+sk	5 km	päť kilometrov
+sk	2 h	dve hodiny
+sk	2 €	dve eurá
+sk	5 €	päť eur
+sl	1 kg	en kilogram
+sl	2 km	dva kilometra
+sl	3 km	trije kilometri
+sl	5 km	pet kilometrov
+sl	1 h	ena ura
+sl	2 h	dve uri
+sl	5 €	pet evrov
+sl	5 °C	pet stopinj Celzija
+hr	1 h	jedan sat
+hr	2 h	dva sata
+hr	5 h	pet sati
+hr	2 €	dva eura
+hr	2 t	dvije tone
+hr	5 km	pet kilometara
+ro	1 kg	un kilogram
+ro	1 h	o oră
+ro	2 h	două ore
+ro	20 km	douăzeci de kilometri
+ro	1 €	un euro
+hu	2 €	két euró
+hu	2 km	két kilométer
+hu	2 %	két százalék
+hu	12 h	tizenkét óra
+el	1 h	μία ώρα
+el	3 h	τρεις ώρες
+el	3 km	τρία χιλιόμετρα
+el	4 t	τέσσερις τόνοι
+el	200 h	διακόσιες ώρες
+el	3 $	τρία δολάρια
+tr	2 km	iki kilometre
+tr	5 €	beş avro
+da	1 kg	et kilogram
+da	1 h	en time
+da	2 h	to timer
+da	1 min	et minut
+da	5 kr	fem kroner
+sv	1 kg	ett kilogram
+sv	1 km	en kilometer
+sv	1 h	en timme
+sv	2 h	två timmar
+sv	1 kr	en krona
+sv	5 kr	fem kronor
+no	1 kg	ett kilogram
+no	1 km	en kilometer
+no	1 min	ett minutt
+no	5 kr	fem kroner
+fi	1 kg	yksi kilogramma
+fi	2 kg	kaksi kilogrammaa
+fi	1 €	yksi euro
+fi	5 €	viisi euroa
+fi	1 %	yksi prosentti
+fi	25 %	kaksikymmentäviisi prosenttia
+et	1 kg	üks kilogramm
+et	2 kg	kaks kilogrammi
+et	1 €	üks euro
+et	5 €	viis eurot
+et	1 %	üks protsent
+lt	1 km	vienas kilometras
+lt	2 km	du kilometrai
+lt	10 km	dešimt kilometrų
+lt	21 km	dvidešimt vienas kilometras
+lt	1 %	vienas procentas
+lt	11 %	vienuolika procentų
+lt	2 €	du eurai
+lt	2 h	dvi valandos
+lt	5 h	penkios valandos
+lv	1 km	viens kilometrs
+lv	2 km	divi kilometri
+lv	10 km	desmit kilometru
+lv	21 %	divdesmit viens procents
+lv	2 h	divas stundas
+lv	5 $	pieci dolāri
+ca	1 h	una hora
+ca	2 h	dues hores
+ca	21 h	vint-i-una hores
+ca	5 €	cinc euros
+ca	200 h	dues-centes hores
+af	1 kg	een kilogram
+af	5 h	vyf uur
+ms	5 km	lima kilometer
+id	12 kg	dua belas kilogram
+vi	21 km	hai mươi mốt ki-lô-mét
+hi	1 h	एक घंटा
+hi	2 h	दो घंटे
+hi	5 km	पाँच किलोमीटर
+ja	3 km	三キロメートル
+ko	5 km	오 킬로미터
+es	1 h	una hora
+es	21 km	veintiún kilómetros
+es	1 €	un euro
+de	1 €	ein Euro
+de	1 h	eine Stunde
+de	1 %	ein Prozent
+de	2 t	zwei Tonnen
+de	21 km	einundzwanzig Kilometer
+it	1 €	un euro
+it	21 km	ventuno chilometri
+it	1 h	un'ora
+ru	1 мин	одна минута
+ru	2 км	два километра
+ru	5 км	пять километров
+ru	21 $	двадцать один доллар
+ru	2 $	два доллара
+ru	2 т	две тонны
+fr	1 h	une heure
+fr	21 min	vingt-et-une minutes
+fr	21 h	vingt-et-une heures
+fr	21 km	vingt-et-un kilomètres
+fr	1 £	une livre
+pl	2 m²	dwa metry kwadratowe
+pl	5 km²	pięć kilometrów kwadratowych
+ru	2 м²	два квадратных метра
+ru	5 km/h	пять километров в час
+uk	21 м²	двадцять один квадратний метр
+uk	5 км/год	п'ять кілометрів за годину
+be	2 m³	два кубічныя метры
+be	5 km/h	пяць кіламетраў у гадзіну
+sv	1 %	en procent
+hu	2 °C	két Celsius-fok
+fi	1 °C	yksi celsiusaste
+fi	2 °C	kaksi celsiusastetta
+cs	2,5 kg	dvě celé pět kilogramu
+cs	5,2 kg	pět celých dva kilogramu
+es	1 °	un grado
+it	1 °	un grado
+ca	21 £	vint-i-una lliures
+ca	200 £	dues-centes lliures
+pt	200 £	duzentas libras
+fr	21 £	vingt-et-une livres
+fr	2 t	deux tonnes
+es	2 t	dos toneladas
+it	1 t	una tonnellata
+sr	2 %	dva procenta
+sr	5 %	pet procenata
+lt	11 %	vienuolika procentų
+da	100 kg	et hundrede kilogram
+da	1000 m	et tusind meter
+ja	2.25 kg	二点二五キログラム
+ja	5 %	五パーセント
+ta	1 கிலோமீட்டர்	ஒரு கிலோமீட்டர்
+te	1 కిలోమీటర్	ఒక కిలోమీటర్
+ml	1 കിലോമീറ്റർ	ഒരു കിലോമീറ്റർ
+sr	има 5 km и 2 €	има пет километара и два евра
+ru	через 1 минуту	через одну минуту
+ru	за 21 минуту	за двадцать одну минуту
+ru	Купил 1 новую книгу.	Купил одну новую книгу.
+ru	31 секунду	тридцать одну секунду
+ru	без 1 минуты	без одной минуты
+ru	к 1 дому	к одному дому
+uk	через 1 хвилину	через одну хвилину
+uk	21 годину	двадцять одну годину
+uk	1 нову книгу	одну нову книгу
+uk	без 1 хвилини	без однієї хвилини
+be	праз 1 хвіліну	праз адну хвіліну
+be	за 21 гадзіну	за дваццаць адну гадзіну
+be	без 1 хвіліны	без адной хвіліны
+pl	za 1 godzinę	za jedną godzinę
+pl	za 1 długą godzinę	za jedną długą godzinę
+pl	bez 1 minuty	bez jednej minuty
+cs	za 1 minutu	za jednu minutu
+cs	za 1 dlouhou hodinu	za jednu dlouhou hodinu
+cs	bez 1 minuty	bez jedné minuty
+sk	za 1 minútu	za jednu minútu
+sk	bez 1 minúty	bez jednej minúty
+sl	čez 1 minuto	čez eno minuto
+sl	101 minuto	sto eno minuto
+sl	pred 1 uro	pred eno uro
+hr	za 1 minutu	za jednu minutu
+hr	za 21 minutu	za dvadeset jednu minutu
+bs	za 1 godinu	za jednu godinu
+sr	za 1 nedelju	za jednu nedelju
+sr	за 1 књигу	за једну књигу
+lt	vieną arba 1 minutę	vieną arba vieną minutę
+lt	po 1 minutės	po vienos minutės
+el	για 1 ώρα	για μία ώρα
+cs	1 pes	jeden pes
+cs	1 člověk	jeden člověk
+cs	1 dárek	jeden dárek
+cs	1 dům	jeden dům
+cs	v 1 domě	v jednom domě
+cs	na 1 místě	na jednom místě
+cs	v 1 knize	v jedné knize
+cs	na 1 den	na jeden den
+cs	1 jméno	jedno jméno
+cs	1 kniha	jedna kniha
+cs	1 kočka	jedna kočka
+sl	1 pes	en pes
+sl	1 vlak	en vlak
+sl	1 otrok	en otrok
+sl	v 1 dnevu	v enem dnevu
+sl	101 pes	sto en pes
+sl	1 mesto	eno mesto
+sl	1 knjiga	ena knjiga
+sk	v 1 dome	v jednom dome
+sk	1 pes	jeden pes
+pl	1 imię	jedno imię
+pl	1 zwierzę	jedno zwierzę
+pl	na 1 miejscu	na jednym miejscu
+pl	w 1 książce	w jednej książce
+pl	5 psów	pięć psów
+pl	5 kotów	pięć kotów
+pl	21 psów	dwadzieścia jeden psów
+pl	21 kotów	dwadzieścia jeden kotów
+pl	21 klientów	dwudziestu jeden klientów
+pl	5 członków	pięciu członków
+pl	5 chłopaków	pięciu chłopaków
+pl	5 świadków	pięciu świadków
+pl	5 szefów	pięciu szefów
+pl	5 gości	pięciu gości
+pl	5 przodków	pięciu przodków
+pl	5 modeli	pięć modeli
+pl	5 ptaków	pięć ptaków
+pl	2 psy	dwa psy
+pl	2 modele	dwa modele
+pl	2 państwa	dwa państwa
+pl	z 5 psami	z pięcioma psami
+de	Kapitel 1 Seite 10	Kapitel eins Seite zehn
+de	Jeden Tag 1 Stunde	Jeden Tag eine Stunde
+de	Tag 1 Stunde 2	Tag eins Stunde zwei
+fr	Chapitre 1 page 5	Chapitre un page cinq
+fr	par jour 1 page	par jour une page
+it	Capitolo 1 pagina 5	Capitolo uno pagina cinque
+it	Giorno 1 ore 10	Giorno uno ore dieci
+it	Al giorno 1 pagina	Al giorno una pagina
+ca	Capítol 1 pàgina 5	Capítol un pàgina cinc
+sv	Kapitel 1 sida 5	Kapitel ett sida fem
+pl	rozporządzenie numer 1 Rady	rozporządzenie numer jeden Rady
+ru	Глава 1 книга	Глава один книга
+de	1 Vorsprung	ein Vorsprung
+de	1 Sitzung	eine Sitzung
+fr	J'ai lu 1 livre	J'ai lu un livre
+fr	J'ai lu 21 livres	J'ai lu vingt-et-un livres
+fr	1 £	une livre
+fr	21 £	vingt-et-une livres
+fr	1 squelette	un squelette
+fr	1 bastion	un bastion
+fr	1 question	une question
+ca	1 pàgina	una pàgina
+pl	od 1 zł	od jednego złotego
+pl	około 1 zł	około jednego złotego
+pl	z 1 zł	z jednego złotego
+pl	za 1 zł	za jeden złoty
+pl	od 2 zł	od dwóch złotych
+pl	od 1 h	od jednej godziny
+pl	od 1 kcal	od jednej kilokalorii
+pl	kwota 1 miliarda euro	kwota jednego miliarda euro
+pl	od 1 psa	od jednego psa
+uk	Від 1 грн.	Від однієї гривні.
+uk	за 1 грн	за одну гривню
+uk	від 1 м	від одного метра
+uk	від 21 м	від двадцяти одного метра
+uk	за 1 кВт·год	за одну кіловат-годину
+ru	от 1 руб.	от одного рубля.
+ru	от 2 руб.	от двух рублей.
+ru	без 1 коп.	без одной копейки.
+ru	за 1 т	за одну тонну
+be	ад 1 руб.	ад аднаго рубля.
+be	за 1 т	за адну тону
+cs	od 1 Kč	od jedné koruny
+cs	od 2 Kč	od dvou korun
+cs	za 1 Kč	za jednu korunu
+cs	od 1 psa	od jednoho psa
+sk	od 1 €	od jedného eura
+sk	za 1 h	za jednu hodinu
+sk	od 1 ulice	od jednej ulice
+sl	od 1 €	od enega evra
+sl	čez 1 h	čez eno uro
+sl	od 1 knjige	od ene knjige
+sl	v višini 1 milijarde evrov	v višini ene milijarde evrov
+uk	від 1 грн. у нас	від однієї гривні у нас
+uk	Від 1 грн за штуку	Від однієї гривні за штуку
+uk	від 21 грн за штуку	від двадцяти однієї гривні за штуку
+uk	від 1 т за день	від однієї тонни за день
+ru	от 1 руб. за штуку	от одного рубля за штуку
+ru	от 1 т зерна	от одной тонны зерна
+be	ад 1 руб. за штуку	ад аднаго рубля за штуку
+pl	od 1 zł za sztukę	od jednego złotego za sztukę
+pl	od 1 min za sztukę	od jednej minuty za sztukę
+cs	od 1 Kč za kus	od jedné koruny za kus
+cs	od 1 kWh za den	od jedné kilowatthodiny za den
+sk	od 1 € za kus	od jedného eura za kus
+sl	od 1 h za dan	od ene ure za dan
+hr	od 1 € za komad	od jednog eura za komad
+hr	od 1 eura	od jednog eura
+hr	od 21 km	od dvadeset jednog kilometra
+hr	od 1 min do 5 min	od jedne minute do pet minuta
+hr	od 1 godine	od jedne godine
+hr	od 1 °C	od jednog stupnja Celzijeva
+sr	pre 1 sat	pre jednog sata

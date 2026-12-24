@@ -3,15 +3,21 @@
 // Source: https://en.wikipedia.org/wiki/Western_Pwo_language (sounds and tones after Kato 2022).
 // Notation: ၫ ၪ low ˩, ၩ high ˥, no sign falling ˥˩, ၬ ၭ checked ʔ; း is the falling nasal rhyme; a consonant with
 // neither vowel nor tone sign is an unaccented syllable in ə.
+// my.wikipedia.org, the Burmese article on Western Pwo (letters, syllable table, numbers): ဧ is one more letter for ɣ; ɲ was written နၠ before ည
+// was added; checked ူ is ouʔ, checked ု əɯʔ; the nasal of ု, as that of ၧ, is no longer heard and leaves ə; ့ with the nasal is ɪɴ, in loans.
+// Numbers: the same article; 1 as a multiplier is က kə, 2 and 3 are high before ဆံၫ 10 (30 to 90 as in Chan's "Numeral Systems of the World's
+// Languages", Numeralbank copy, "Western Pwo Karen"). Neither gives a word for 0.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
 name = Pwo Karen
 alias = pwo-western
 script = Mymr
 thousands = ,
+numbers = my
 gold = pwo_mymr_broad
 status = indicative
 
 [classes]
-C = က ခ ဂ င စ ဆ ဇ ည ဎ တ ထ ဒ န ပ ဖ ဘ မ ယ ရ လ ဝ ဟ အ ၡ ၥ ၦ သ
+C = က ခ ဂ င စ ဆ ဇ ည ဎ တ ထ ဒ န ပ ဖ ဘ မ ယ ရ လ ဝ ဟ အ ဧ ၡ ၥ ၦ သ
 M = ြ ျ ွ ၠ ှ
 CM = {C} {M}
 V = ါ ံ ု ူ ဲ ိ ီ ၧ ၨ Y
@@ -43,6 +49,8 @@ T = ၪ ၫ ၩ ၬ ၭ း
 ဇ > z
 ည > ɲ
 ဎ > x
+ဧ > ɣ
+နၠ > ɲ
 တ > t
 ထ > tʰ
 ဒ > ɗ
@@ -85,7 +93,10 @@ Y > e
 // nasal and checked rhymes
 ံ > ei / _[JGFQ]
 ိ > ou / _[JGF]
-ု > əɯ / _[JGF]
+ု > ə / _[JGF]
+ု > əɯ / _Q
+ူ > ou / _Q
+Y > ɪ / _[JGF]
 ီ > au / _[JGF]
 J > ɴ˩
 G > ɴ˥
@@ -95,8 +106,39 @@ H > ˥
 X > ˥˩
 Q > ʔ
 // the nasal of ə is lost
-ၧJ > ə˩
-ၧG > ə˥
+[ၧု]J > ə˩
+[ၧု]G > ə˥
+[ၧု]F > ə˥˩
 
 [stress]
 none
+
+[num]
+%main
+1: လၧၫ့
+2: နံၫ
+3: ၥၧၫ့
+4: လံ
+5: ယဲ
+6: ဎူၫ
+7: နွ့ၫ
+8: ဎိၭ
+9: ခွံၫ
+10: ကဆံၫ[ >>]
+20: <%ten<ဆံၫ[ >>]
+100: ကယၩ[ >>]
+200: << ယၩ[ >>]
+1000: ကထီၫ့[ >>]
+2000: << ထီၫ့[ >>]
+10000: ကလၬ[ >>]
+20000/10000: << လၬ[ >>]
+100000: ကကုၭ[ >>]
+200000: << ကုၭ[ >>]
+1000000: ကခွၪ့[ >>]
+2000000: << ခွၪ့[ >>]
+10000000: ကဘၩ့[ >>]
+20000000/10000000: << ဘၩ့[ >>]
+%ten
+2: နံၩ
+3: ၥၧၩ့
+4: =%main=

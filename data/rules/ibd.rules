@@ -1,0 +1,92 @@
+// Iwaidja (Croker Island, Northern Territory, Australia).
+// Sources: Wikipedia "Iwaidja language" (table letter = IPA after Shaw et al. 2020; allophones after Pym and Larrimore); N. Pym and B. Larrimore, "Papers on Iwaidja
+// Phonology and Grammar" (1979; archive.org rosettaproject_ibd_phon-1, rosettaproject_ibd_ortho-1): place of the stops, nj ngg n.g.
+// The spelling is that of the table in Wikipedia; Pym and Larrimore write g for k and have rd and rt the other way round (rd the stop, rt the flap).
+// rd is ɽ, rt ʈ, ld and rld lateral taps (rld, the retroflex one, is written ɺ too), h a weak ɰ. The stops have voiced forms in every place: they are written
+// voiceless as in the table. i is long before a palatal. The gliding forms of a and u are not written. No source for the stress.
+// Numbers are read in English (our choice, no source for the language says so): no source with number words was found.
+name = Iwaidja
+alias = ibd-au
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+e > e
+i > i
+i > iː / _(j|ny)
+u > u
+b > p
+d > t
+rt > ʈ
+j > c
+k > k
+g > k
+h > ɰ
+nj > ɲ c
+ngg > ŋ k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+n.g > n k
+l > l
+rl > ɭ
+ld > ɺ
+rld > ɺ
+rr > ɾ
+rd > ɽ
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

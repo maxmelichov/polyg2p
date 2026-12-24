@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/jam.tsv; number words: data/rules/jam.rules)
+1	7 + 8 = 15	sebm plos iet iikual fiftiin	rows plus eq
+1	25%	twenti faiv posent	rows percent
+1	50%	fifti posent	rows percent
+1	−12 °C	mainos twelb digrii Selsios	rows minus degc
+4	3.5	chrii paint faiv	rows decimal
+4	12.7	twelb paint sebm	rows decimal

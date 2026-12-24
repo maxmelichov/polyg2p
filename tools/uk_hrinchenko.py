@@ -1,7 +1,7 @@
 """data/uk_hrinchenko.tsv: Ukrainian stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909, reprint Berlin 1924).
 
 usage: uk_hrinchenko.py fetch pages.jsonl      the proofread pages of Ukrainian Wikisource
-       uk_hrinchenko.py build pages.jsonl all.tsv      every form, 650,000 of them
+       uk_hrinchenko.py build pages.jsonl all.tsv [text.txt]      every form, 670,000 of them
        uk_hrinchenko.py rows all.tsv g2p text... > data/uk_hrinchenko.tsv      with that table empty in g2p; text: plain sentences
 
 The dictionary is in the public domain: published before 1931, its editor died in 1910 (the licence tag of
@@ -10,10 +10,20 @@ grammatical label and the accented endings printed after the headword (вода�
 examples. The other forms are inflected here, and only where the accent follows from what is printed: a plural that may move the
 accent (жі́нка, жінки́) is left out. A form that gets two accents is left out too.
 
-`rows` keeps the forms that occur in modern text (Tatoeba, Common Voice) and for which the ending statistics give another
-stress, without those that have changed since 1909 (MODERN; the list was read through by hand).
+`rows` keeps the forms that occur in modern text (Tatoeba, Common Voice) and for which the ending statistics (uk_stem.tsv,
+uk_suffix.tsv: counts over Wiktionary) give another stress. A row is therefore a contradiction between 1907-1909 and those
+statistics, and either may be wrong. Left out:
+- words of the lists CLOSED and COMMON of src/uk.rs, which are read first;
+- MODERN: words whose stress has moved since 1909, or whose frequent reading is another word (морю of море, not of морити). It cites
+  no source: it is the judgement of those who read the rows, by their knowledge of today's language. The rows among the 6,000 most
+  frequent words were read one by one, and about a third of the others.
+54 rows of data/uk_hrinchenko.tsv are added by hand to the output: words accented elsewhere in the dictionary's text (село́, зако́ну).
+
+Wikisource has not yet proofread the pages from мертвець to the end of Н. text.txt is `pdftotext -layout` of the free text copy of
+the 1907-1909 edition, https://r2u.org.ua/main/dicts ("Поширюється безкоштовно. Виготовлення додаткових копій вітається."); its
+accented headwords are read where Wikisource lacks the word (2,400 of them; the two agree on 98.9 % of 18,000 common words).
 """
-import collections, json, re, sys, time, urllib.parse, urllib.request
+import collections, json, os, re, sys, time, urllib.parse, urllib.request
 
 A = "́"
 V = "аеєиіїоуюя"
@@ -88,6 +98,18 @@ def entries(pages):
             if not groups:
                 continue
             yield (m[1].strip() if m else ""), [[p.strip().lower() for p in re.sub(r"^[IVX]+\.\s*", "", g).strip(" .,;:!?").split(",")] for g in groups]
+
+
+def text_copy(path, known):
+    """entries of the text copy whose headword is not in `known`"""
+    x = open(path, encoding="utf8").read().replace("’", "'")
+    w = "[а-яіїєґ'" + A + "]+"
+    for l in re.sub(r"\n (?=\S)", " ", x).split("\n"):
+        m = re.match("([А-ЯІЇЄҐ]" + w + "(?:, -?" + w + r"){0,3})[,.]? *(?:(?:сов|несов)\. в\.[^.]{0,60}?, )?(м|ж|с|гл|нар|мн)?\b", l)
+        if m and A in m[1]:
+            g = [p.strip(" -.").lower() for p in m[1].split(",")]
+            if plain(g[0]) not in known:
+                yield m[2] or "", [g]
 
 
 HARD = ("ий ого ому им ім а ої ій у ою е і их ими", 1)
@@ -252,10 +274,13 @@ def printed(word, k, piece, prev=None):
     return f, kept - 1 if kept else None
 
 
-def build(pages, out):
+def build(pages, out, text=None):
     o = Forms()
     n = collections.Counter()
-    for label, groups in entries(pages):
+    all_entries = list(entries(pages))
+    if text:
+        all_entries += list(text_copy(text, {plain(g[0]) for _, groups in all_entries for g in groups}))
+    for label, groups in all_entries:
         for g in groups:
             w, k = plain(g[0]), mark(g[0])
             if not re.fullmatch("[а-щьюяґєії']+", w):
@@ -286,13 +311,13 @@ def build(pages, out):
         for w, r in sorted(o.f.items()):
             s = r.get(0) or r.get(1)
             if len(s) == 1:
-                f.write(f"{w}\t{next(iter(s))}\n")
+                f.write(f"{w}\t{next(iter(s))}\t{int(not r.get(0))}\n")  # 0: printed, 1: inflected
             else:
                 two += 1
     print(dict(n), len(o.f) - two, "forms,", two, "with two accents left out")
 
 
-# start of a form (or all of it, with $) whose stress today is not the printed one; the statistics are right there
+# start of a form (or all of it, with $) whose stress today is not the printed one, or whose frequent reading is another word
 MODERN = re.compile("(" + "|".join("""
 сподів коні$ поча(ла|ло|ли)(ся|сь)?$ сльози$ душу$ стіни$ отрима утрима втрима затрима дотрима стрима$ стрима[влйтєю] спокою$ поза$ зорі$ різн[іуи] брови$ самим самих спали$
 правил страху$ яйця$ хвор[аі]$ гаряч плачу$ темні$ чутно п'ян держав коліс$ колеса пропали$ горд рідні$ порожн користу збори$ щоки$ вівці$ стел[юі]$ бджоли$ різдва$ публі
@@ -305,7 +330,37 @@ MODERN = re.compile("(" + "|".join("""
 появи$ каменів$ задн ладом$ опали$ доноси$ хмарн катів$ люб'язн голосу заразн відпочива посилк переліт$ ясній$ давню$ оно$ вазі$ доступн закупи$ пошк життєв досліди$ пітьма$ зача тони$ виготовля полом$ ставки$ смішн
 кільця$ закладу$ заклади$ стегна$ свічі$ оглух$ дотеп припаси$ зв'язк осі$ сергі виписують$ прикраси[тв] диханн жовтки$ остигає$ меншу$ обрізан вовкові$ чергов голій$ подовжи смажен вечірках$ вечірками$ переїзд ядра$ закінчать$ чайн
 скури$ ваби[лтв] піддан ухвали$ губі$ одинака$ треби$ русина$ валю$ трудово чуйн спори$ танку$ семен дієв закінчите$ козач вишиванк іванк манія$ шахтар даша$ варвар каштано спекота$ лікарськ божествен видим духово зона$ якове$ запливають$
+мешканн військов орду$ жону$ виконан чорнот стаємо$ нечутно бригад богів$ боків$ ідемо$ видається$
 судьби$ кубані$ тарани$ учителям[и]?$ ксьондз руди$ поїдем$ спорити$ пристави$
+атаманами$ бабцю$ блохи$ бороди$ борсук$ бігом$ вагітна$ велик$ весняний$ вечірка$ вечірку$ висок$ вияснення$ воякам$ відав$
+відділи$ відповіддю$ галю$ гербом$ гербі$ голубів$ горбом$ гостя$ готів$ далека$ дарем$ дерев'яна$ дерев'яний$ дерев'яну$
+дерев'яні$ деяк$ докори$ докором$ дурманом$ дурнів$ жидів$ задоволення$ задоволенням$ займанщиною$ закона$ законові$ закруті$
+зачіпку$ звали$ зеленіють$ зеленіє$ злочин$ знака$ знаками$ знаків$ католики$ католиком$ княжу$ копій$ кохана$ крила$ кручу$
+кулям$ ласкав$ лисок$ ложу$ манією$ морю$ нагоди$ обов'язками$ обов'язком$ обідню$ оглядачі$ оновлення$ оповісти$ опори$ оселю$
+отамани$ павуком$ павуку$ падає$ перевесла$ переселення$ перестань$ пестити$ поворотної$ погані$ поглядів$ подала$ подали$
+подушкою$ подушці$ пожадливістю$ поздоровлення$ поліг$ помилка$ помилки$ помилку$ помилці$ поріж$ посвята$ потягами$ похвалу$
+приведення$ припали$ присох$ присязі$ пришле$ прорив$ проявах$ пряжених$ піхотою$ робітниця$ рушення$ самозречення$ синові$
+смачна$ стиснув$ стиснула$ столові$ сурмачі$ танками$ товаришу$ точках$ тумана$ тумані$ туманів$ упирі$ урядом$ уряді$ утікачі$
+фуражу$ хибну$ хорошу$ цісі$ шепотів$ шипів$ іменам$ іменами$
+багачем$ бездіяльним$ буднів$ валками$ верхів'я$ верхів'ї$ вершник$ вершника$ вершникові$ вершником$ вечірок$ виганяв$ виганяла$ виганяли$ вигинаючи$
+вигинаючись$ вигодами$ виписує$ ворожбитами$ ворожбити$ ворожбитів$ вороняче$ вугілля$ вугіллям$ вугіллі$ вудок$ віддихи$ віддиху$ відкидала$ відльоту$
+відпочинуть$ відпущення$ відчаєм$ вітрянка$ вітрянки$ вітрянкою$ вітрянку$ галява$ галяву$ галяві$ гаяння$ глеки$ гострять$ грайливий$ грайливі$
+грудками$ грудках$ гіллячками$ держите$ доглядач$ договорів$ доносився$ доносилося$ дорожня$ дорожні$ дотики$ дотику$ душні$ діяльний$ жалобу$ жерла$
+забавні$ завершимо$ завойовника$ завойовників$ завчасу$ загусла$ замітка$ замітки$ запалення$ заснуть$ затвердив$ затвердила$ затвердити$ зважаться$
+звузилася$ звузилися$ злодійства$ злодійство$ злодійством$ злодійського$ злодійському$ злочином$ зменшив$ зменшила$ зменшили$ знизив$ знизила$ знизило$
+знизити$ зірвуться$ каштани$ каштанів$ квадратове$ кишкового$ кишкову$ ключові$ копито$ котора$ котори$ которі$ кулешу$ кумівстві$ купилися$ кільцями$
+кільцях$ лисій$ мармурові$ межиріччі$ належите$ непривітна$ непривітне$ непривітний$ непривітні$ обшивки$ обшивку$ овеча$ одинаки$ одинаком$ озимину$
+опускаю$ опускаючи$ опускає$ опускаєш$ опікуном$ очищення$ пам'ятний$ пам'ятного$ перевершив$ перевершила$ перевершило$ пересуваючи$ пестила$
+пестились$ пестило$ платна$ платних$ побутові$ повеселимося$ повістку$ подвоїтися$ покупка$ покупки$ покупкою$ покупку$ покінчимо$ полячка$ помилкою$
+поміркована$ помірковані$ понизили$ попередивши$ попередила$ попередили$ попередить$ попередня$ посадові$ послабив$ послугами$ послугою$ поспішна$
+поспішних$ потепліло$ потепліє$ похоронним$ прикидав$ прикидала$ прикидали$ прикрасила$ примусові$ примхливий$ примхливої$ примітив$ примітила$
+примітили$ пристрою$ пристроєм$ пристрій$ проб'ємося$ проклятущу$ пустотлива$ пустотливою$ пустотливі$ пушку$ підлого$ ранкові$ рогатиною$ рогатину$
+розбагатів$ розбагатіли$ розбагатіти$ розбивають$ розбиваючи$ розбиває$ розбиваємо$ розбиваєш$ розвинув$ розвинулася$ розвинути$ розвинутися$ річище$
+садівника$ садівниками$ садівники$ серцевого$ сизій$ скидався$ скидала$ скидалася$ скидали$ скидались$ скидалось$ скидалося$ скликаючи$ скрутних$
+скрутному$ скрутній$ скупилася$ слідував$ слідували$ слідувало$ слідувати$ слідують$ снідання$ спокоєм$ спорить$ спішна$ статуями$ ствердив$ ствердили$
+стисни$ стиснувши$ стиснули$ стиснуло$ стиснути$ столову$ сторожами$ стоянки$ стоянок$ стоянці$ стрункою$ таборових$ танкам$ танком$ танків$ тараном$
+толока$ толоку$ травневі$ трачу$ трудове$ трудовий$ трудові$ туманами$ тумани$ туманом$ тісниться$ хлопчаком$ черв'яка$ чорнява$ чутний$ чутним$ чутні$
+шерстяний$ шкодував$ шкодувала$ шкодували$ шкодувати$ школярем$
 """.split()) + ")")
 
 
@@ -316,14 +371,17 @@ def rows(tsv, g2p, *texts):
     for p in texts:
         for l in open(p, encoding="utf8"):
             count.update(re.findall("[а-щьюяґєії']+", re.sub("[’ʼ]", "'", l.rstrip("\n").split("\t")[-1].lower())))
-    lex = dict(l.rstrip("\n").split("\t") for l in open(tsv, encoding="utf8"))
-    words = sorted(w for w in count if w in lex and not MODERN.match(w))
+    lex = {w: int(k) for w, k, _ in (l.rstrip("\n").split("\t") for l in open(tsv, encoding="utf8"))}
+    data = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    src = open(data + "/src/uk.rs", encoding="utf8").read()
+    listed = set(re.findall(r'\("([^"]+)", \d+\)', src[src.index("const CLOSED") : src.index("fn stress_from_end")]))
+    words = sorted(w for w in count if w in lex and w not in listed and not MODERN.match(w))
     out = subprocess.run([g2p, "uk"], input="\n".join(words) + "\n", capture_output=True, text=True).stdout.split("\n")
-    print("# Ukrainian word stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909; reprint Berlin 1924), public domain, as transcribed on Ukrainian Wikisource: printed accents of the headwords and their endings, other forms inflected from them by tools/uk_hrinchenko.py. Only forms that occur in Tatoeba / Common Voice sentences, that the ending statistics stress otherwise, and whose stress is still the same today. word<TAB>stress (vowel index from the end, 0 = last).")
+    print("# Ukrainian word stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909; reprint Berlin 1924), public domain, as transcribed on Ukrainian Wikisource: printed accents of the headwords and their endings, other forms inflected from them by tools/uk_hrinchenko.py. Only forms that occur in Tatoeba / Common Voice sentences and that the ending statistics (counts over Wiktionary) stress otherwise. Words known to have moved since 1909 are left out, but not every row has been read: some still give the stress of 1909. word<TAB>stress (vowel index from the end, 0 = last).")
     for w, ipa in zip(words, out):
         ipa = ipa.replace("iː", "i")
         k = ipa.find("ˈ")
-        if k >= 0 and len(re.findall("[aouɛɪi]", ipa[k:])) - 1 != int(lex[w]):
+        if k >= 0 and len(re.findall("[aouɛɪi]", ipa[k:])) - 1 != lex[w]:
             print(f"{w}\t{lex[w]}")
 
 

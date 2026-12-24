@@ -9,4 +9,5 @@ def collapse(s):
                  ("tʰʔ", "tʼ"), ("pʰʔ", "pʼ"), ("tʰsʔ", "tsʼ"), ("tsʔ", "tsʼ"), ("sʔ", "sʼ"), ("tʰɬʔ", "tɬʼ"),
                  ("tɬʔ", "tɬʼ")]:
         s = s.replace(a, b)                       # plain stops as voiced; exact vowel quality; ejectives written t + ʔ
+    s = re.sub("tʰ(s|ʃ|ɬ)(?!ʼ)", r"t\1ʰ", s)  # the breath written before or after the second part of an affricate
     return re.sub("^ʔ", "", s)                    # automatic before a first vowel

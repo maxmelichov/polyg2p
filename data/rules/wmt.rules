@@ -1,0 +1,94 @@
+// Walmajarri (Fitzroy Crossing and Great Sandy Desert, Western Australia).
+// Sources: J. Hudson and E. Richards, "The Walmatjari: an introduction to the language and culture" (1976; archive.org rosettaproject_wmt_phon-1), pages 72 to 78:
+// letters, stress on the first syllable, rr a flap between vowels and a trill elsewhere; "Four grammatical sketches" (1979; rosettaproject_wmt_ortho-1): the alphabet;
+// Wikipedia "Walmajarri language" (table of sounds).
+// rt rn rl are retroflex, j ny ly palatal, r an approximant. p t k sound more like b d g to English ears; they are written voiceless. The weaker stresses later in a
+// word are not marked. yi and wu at the start of a word may sound like i and u: the consonant is kept, as in the spelling.
+// Numbers are read in English: one, two and three only have words, larger numbers are said in English.
+name = Walmajarri
+alias = walmatjari
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a i u
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+aa > aː
+i > i
+ii > iː
+u > u
+uu > uː
+p > p
+t > t
+rt > ʈ
+j > c
+k > k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+ly > ʎ
+rr > r
+rr > ɾ / {V}_{V}
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+mono = no
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

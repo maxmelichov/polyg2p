@@ -1,0 +1,189 @@
+// Southern Birifor (Ghana, Côte d'Ivoire).
+// Sources: Wikipedia "Southern Birifor language" (the alphabet with the IPA value of every letter, long vowels), French Wikipedia "Birifor du Sud"; the phonology of
+// the language in archive.org, rosettaproject_biv_phon-1 (d as a flap, ʼb as an implosive, nasals before velars, the glottalized sounds);
+// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Birifor, Ghana".
+// c j are given as c ɟ in the table and as an affricate in the phonology ("like the English ch"): t͡ʃ d͡ʒ. Texts write ch for c. ʼl ʼw ʼy are glottalized, ʼb is ɓ.
+// Tilde = nasal vowel, double vowels are long. Final b varies between b and p (phonology): b is kept.
+// The language has tone; the spelling does not write it.
+// Numbers go by twenties; nɩ joins the units, spelled æ in the source and nɩ in texts.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Southern Birifor
+alias = birifor
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ A E Ɛ I Ɩ O Ɔ U Ʋ
+NV = a e ɛ i ɩ o ɔ u ʋ
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[ɪι] > ɩ
+[ʊυ] > ʋ
+[’'‘ꞌ`ʻ] > ʼ
+// tilde = nasal vowel (N), before the tone mark
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ũ > uN
+̃ > N
+aN > A
+a > A / _A
+a > A / A_
+eN > E
+e > E / _E
+e > E / E_
+ɛN > Ɛ
+ɛ > Ɛ / _Ɛ
+ɛ > Ɛ / Ɛ_
+iN > I
+i > I / _I
+i > I / I_
+ɩN > Ɩ
+ɩ > Ɩ / _Ɩ
+ɩ > Ɩ / Ɩ_
+oN > O
+o > O / _O
+o > O / O_
+ɔN > Ɔ
+ɔ > Ɔ / _Ɔ
+ɔ > Ɔ / Ɔ_
+uN > U
+u > U / _U
+u > U / U_
+ʋN > Ʋ
+ʋ > Ʋ / _Ʋ
+ʋ > Ʋ / Ʋ_
+N > 0
+
+[map]
+n > ŋ / _[kg]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʋ > ʊ
+ʋʋ > ʊː
+A > ã
+AA > ãː
+E > ẽ
+EE > ẽː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+Ɩ > ɪ̃
+ƖƖ > ɪ̃ː
+O > õ
+OO > õː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+Ʋ > ʊ̃
+ƲƲ > ʊ̃ː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+kp > k͡p
+gb > ɡ͡b
+c > t͡ʃ
+j > d͡ʒ
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+ch > t͡ʃ
+ʼl > ˀl
+ʼy > ˀj
+ʼw > ˀw
+ʼb > ɓ
+ʼ > ʔ
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: boyɛn
+2: ayi
+3: ata
+4: anaar
+5: anuu
+6: ayʊɔb
+7: ayopoin
+8: aniin
+9: pie for bir
+10: pie[ nɩ >>]
+20/20: lɛjar[ nɩ >>]
+40/20: lɛja<<[ nɩ >>]
+100: kɔhaa[ nɩ >>]
+200: kɔɔr <<[ nɩ >>]
+1000: tur[ nɩ >>]
+2000: tur <<[ nɩ >>]
+
+[symbols]
+& = nɩ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

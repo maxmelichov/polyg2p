@@ -1,0 +1,108 @@
+// Gtaʔ, Gataʔ or Didayi (Malkangiri, Odisha), in the Odia script of its printed books.
+// Source: Wikipedia "Gtaʔ language" (sounds after Anderson 2008, forms of words, numbers): a e i o u æ and nasal vowels, ʔ, no aspirates, no voiced dental stop
+// but in loans. The spelling agrees with the forms given there: ମୁଇଂ muiŋ one, ମ୍ବାର୍ mbar two, ଅଁ õ four, ତୁର୍ tur six, ନେଙ୍ଗ୍ næŋ I, so that ଅ is o,
+// ଂ and ଙ୍ଗ୍ at the end are ŋ and ଃ is ʔ. ଏ stands for e and for æ and is read e. g at the end has a ʔ before it. No source for the stress.
+name = Gtaʔ
+alias = gata didayi
+script = Orya
+status = unmeasured
+thousands = ,
+numbers = or
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t t d d n p p b b m d͡ʒ j ɾ l l w w s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽ
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+// ଉଂଡେ and ଉଙ୍ଗ୍‌ଡେ are one word
+ଙ୍ଗ୍ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > n / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+ɡ > 0 / ŋ_#
+ɡ > ʔ ɡ / _#
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Odia word
+0: ଶୂନ
+1: ମୁଇଂ
+2: ମ୍ବାର୍
+3: ଞ୍ଜି
+4: ଅଁ
+5: ମାଲ୍ୱେ
+6: ତୁର୍
+7: ଗୁଲ୍
+8: ତ୍ମା
+9: ସନ୍ତିଂ
+10: ଗ୍ୱା
+11: ଗ୍ୱାମିଂ
+12: ଗମ୍ବାର୍
+13: ଗଞ୍ଜି
+14: ଗହଁ
+15: ଗମାଲ୍
+16: ଗତୁର୍
+17: ଗଗୁ
+18: ଗତ୍ମା
+19: ଗସସିଂ
+20: ଗସଲ୍ଗା
+21/20: ମୁଁଇକୁଡ଼ି >>
+40/20: <%tw<କୁଡ଼ି[ >>]
+// nothing above 100 in the source
+101: =%none=
+%tw
+2: ମ୍ବାର୍
+3: ଞ୍ଜି
+4: ଅଁ
+5: ମାଲ୍

@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	5 ± 2	پنج به‌اضافه منها دو	CLDR annotation به‌اضافه-منها
+1	≤ 30	کوچکتر یا مساوی سی	fawiki "کوچکتر یا مساوی ۳۰"; CLDR annotation
+1	> 10	بزرگتر از ده	CLDR annotation
+2	31/12	سی و یک دسامبر	CLDR dates fa: d LLLL y; CLDR dates fa
+3	12:15	ساعت دوازده و پانزده دقیقه	fawiki "دقیقه بامداد"
+4	25,000	بیست و پنج هزار	CLDR numbers fa; number words of the program
+5	1:25,000	یک به بیست و پنج هزار	fawiki "نسبت ۱ به"
+6	E-30-B	E سی B	number words of the program; hyphen silent
+7	020 881 4406	صفر دو صفر هشت هشت یک چهار چهار صفر شش	digit by digit; digit words of the program
+8	name@site.co.uk	name ات site دات co دات uk	CLDR annotation علامت اَت; fawiki "ازبکستان دات کام"
+9	1/4	یک چهارم	fawiki "یک چهارم"
+11	5 کیلومتر	پنج کیلومتر	CLDR units (long)

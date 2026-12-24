@@ -1,0 +1,4 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	as		data/rules/glv.rules
+months	Jerrey-geuree;Toshiaght-arree;Mayrnt;Averil;Boaldyn;Mean-souree;Jerrey-souree;Luanistyn;Mean-fouyir;Jerrey-fouyir;Mee Houney;Mee ny Nollick		CLDR 50 common/main/gv.xml
+weekdays	Jel=Jelhein;Jem=Jemayrt;Jerc=Jercean;Jerd=Jerdein;Jeh=Jeheiney;Jes=Jesarn;Jed=Jedoonee		CLDR 50 common/main/gv.xml

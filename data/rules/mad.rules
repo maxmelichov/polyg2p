@@ -1,12 +1,13 @@
 // Madurese (bhâsa Madhurâ), Sumenep standard, the 2008 spelling and older texts without â.
-// Sources: Wikipedia "Madurese language" (sounds, spelling, vowel raising); omniglot.com, numbers in Madurese.
+// Sources: "Pedoman Umum Ejaan Bahasa Madura yang Disempurnakan" (Balai Bahasa Surabaya, revised 2012: letters, a said â after voiced
+// consonants and a after voiceless ones and nasals, ʼ the glottal stop, 25 saghâmèʼ); Wikipedia "Madurese language" (sounds, spelling, vowel raising); numbers: A. C. Cohn in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), and UniNum (Ritchie et al. 2019, CC BY 4.0; nol, juta); saèket, sabidhâk: Madurese Wikipedia.
 // a and e have a high variant (ɤ, ɨ) after voiced and aspirated consonants, and after l, r, s, y, w that follow a high vowel; the file
 // applies this to a also when the text does not write â. bh dh ḍh jh gh are voiceless aspirated pʰ t̪ʰ ʈʰ cʰ kʰ; ṭ ḍ ṇ retroflex; ʼ the
 // glottal stop. The descriptions at hand do not give the stress; it is put on the penult.
 name = Madurese
 alias = madura mad-id
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = korang
@@ -31,8 +32,8 @@ e > ə
 i > i
 o > ɔ
 u > u
-a > ɤ / {VO}_ | [iuâ]{LQ}_ | {VO}[ae]{LQ}_ | {VO}{LQ}_
 a > a / #h_ | [aeèo]h_ | n[g]_
+a > ɤ / {VO}_ | [iuâ]{LQ}_ | {VO}[ae]{LQ}_ | {VO}{LQ}_
 e > ɨ / {VO}_ | [iuâ]{LQ}_ | {VO}{LQ}_
 e > ə / #h_
 b > b
@@ -128,6 +129,8 @@ kg kˈilo
 18: ballung bellâs
 19: sangang bellâs
 20: dupolo[ >>]
+25: saghâmèʼ
+26: dupolo[ >>]
 30: tello polo[ >>]
 40: paʼ polo[ >>]
 50: saèket[ >>]
@@ -194,3 +197,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

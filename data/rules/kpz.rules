@@ -1,0 +1,81 @@
+// Kupsabiny (Sebei; Mount Elgon, Uganda), the spelling of the Kupsabiiny Language Board (2025).
+// Source, read 2026-12-23: https://ncdc.go.ug/wp-content/uploads/2025/08/Kupsabiiny-Orthography-16.07.25.pdf, chapters 1 (letters beside phonetic signs) and 10 (numerals).
+// ch t͡ʃ, nj d͡ʒ after a nasal, ny ɲ, ng' ŋ, long vowels doubled. nj is read nd͡ʒ, as the source has it for "ch behind a nasal". r in a doubled rr and y in yy are long. n before k is read ŋ: our reading, the source does not speak of it.
+// The norm does not write "heavy and light" vowels nor tone; neither can be shown here.
+// Numbers: the same source, 1 to 12, the tens, hundreds, thousands, millions and longer examples. The count follows the word for thousand or million, and in the source only a comma stands behind it (18,431 "kisyeerook taman ak sisiit, ..."), no ak: so 10,001 and 11,000 differ.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Kupsabiny
+alias = sebei sapiny kupsabiiny
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+aa > aː
+b > b
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+f > f
+g > ɡ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+nj > nd͡ʒ
+ng' > ŋ
+ng > ŋɡ
+ny > ɲ
+o > o
+oo > oː
+p > p
+r > r
+rr > rː
+s > s
+t > t
+u > u
+uu > uː
+v > v
+w > w
+y > j
+yy > jː
+z > z
+n > ŋ / _k
+
+[stress]
+none
+
+[num]
+%spellout
+1: akeenke
+2: ayeeny
+3: somok
+4: ang'mwan
+5: muut
+6: lo
+7: tisap
+8: sisiit
+9: sokol
+10: taman[ ak >>]
+20: tiptem[ ak >>]
+30: sosom[ ak >>]
+40: artam[ ak >>]
+50: konom[ ak >>]
+60: tamanwookiik <<[ ak >>]
+100: pokol[ akeenke ak >>]
+200: pokolwookiik <<[ ak >>]
+1000: kisyeer[ akeenke >>]
+2000: kisyeerook <<[ >>]
+1000000: rwaandeet akeenke[ >>]
+2000000: rwaandook <<[ >>]

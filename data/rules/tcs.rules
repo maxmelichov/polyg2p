@@ -1,0 +1,84 @@
+// Torres Strait Creole (Yumplatok, Broken; Torres Strait and Cape York, Queensland), the phonemic spelling.
+// Source: Wikipedia "Torres Strait Creole" (tables letter = IPA, dialects). ì ù œ ò are written in careful texts only; i u a o without the sign are read as the plain vowels.
+// th dh are dental, in the western, central and Cape York dialects; n and l too, which is not written. s z may be t͡ʃ d͡ʒ before a vowel; the plain sound is written. r is a tap.
+// No source states a rule for the stress.
+// Numbers: they come from English, but no source with their spelling was found: digits are read with the English words.
+name = Torres Strait Creole
+alias = yumplatok ailan-tok blaikman-tok
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+ì > ɪ
+ù > ʊ
+œ > ə
+ò > ɔ
+p > p
+b > b
+t > t
+d > d
+th > t̪
+dh > d̪
+k > k
+g > ɡ
+s > s
+z > z
+m > m
+n > n
+ng > ŋ
+l > l
+r > ɾ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > k s
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

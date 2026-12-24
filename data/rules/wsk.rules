@@ -1,0 +1,82 @@
+// Waskia (Karkar Island, Madang Province, Papua New Guinea), the spelling of the dictionary and of the New Testament.
+// Sources: F. Barker and J. Lee, "Waskia language" (1985, page "Alphabet" in the Rosetta Project: nineteen letters, "each representing a separate sound", ai ae au by English words); M. Ross and J. Natu Paol,
+// "A Waskia grammar sketch and vocabulary" (Pacific Linguistics B-56, 1978: the sounds of r and ng); Wikipedia "Waskia language" (the sounds in IPA).
+// ng is always ŋ, r a trill, g ɣ between vowels. ai is as in English "tame", ae as in "time", au as in "tome". The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Waskia
+alias = waskia vaskia
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ae > ai̯
+ai > ei̯
+au > ou̯
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+g > ɣ / {V}_{V}
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

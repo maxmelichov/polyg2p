@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bem.tsv; number words: data/rules/bem.rules)
+1	3 & 5	fitatu na fisaano	rows amp
+2	15/03/2026	ikumi na fisaano Machi amakana yabili na amakumi yabili na mutanda	rows date_order date_form months
+2	Date: 25/12	Date: amakumi yabili na fisaano Disemba	rows date_order date_form months
+2	18/01	ikumi na cine konse Januari	rows date_order date_form months
+2	20/07/1998	amakumi yabili Julai ikana limo na imyanda paabula na amakumi paabula na cine konse	rows date_order date_form months

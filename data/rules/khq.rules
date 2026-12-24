@@ -1,0 +1,121 @@
+// Koyra Chiini (Western Songhay, Timbuktu; Mali), Latin alphabet of the DNAFLA (Bamako 1993), with ɛ ɔ of the Djenné dialect.
+// Source: Wikipedia "Koyra Chiini language" (letters with IPA, vowels, consonants after J. Heath's grammar of 1999, kh = x, sample text).
+// Doubled vowels and consonants are long (jenne [dʒɛnːɛ], ciini [tʃiːni]). r is the flap of the consonant table. n is ŋ before k g, as in
+// Heath's number words (hiŋka, waraŋka). The language has no tones, and no source for a stress rule was found: none.
+// Numbers: J. Heath in Chan's "Numeral Systems of the World's Languages", in this spelling. He gives no word between hundreds or
+// thousands and the rest: nda (and, with) is put there as in Zarma. No word for a million was found: a thousand thousands.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Koyra Chiini
+alias = koyra-chiini koyra-ciini western-songhay
+script = Latn
+numbers = fr
+status = unmeasured
+
+[pre]
+(’|'|-) > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+l > l
+ll > lː
+m > m
+mm > mː
+n > ŋ / _[kg]
+n > n
+nn > nː
+ɲ > ɲ
+ɲɲ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+pp > pː
+r > ɾ
+rr > r
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+w > w
+ww > wː
+y > j
+yy > jː
+z > z
+zz > zː
+ž > ʒ
+// letters of foreign names
+q > k
+v > v
+x > k s
+
+[stress]
+none
+
+[num]
+%cardinal
+1: foo;
+2: hinka;
+3: hinja;
+4: taaci;
+5: guu;
+6: iddu;
+7: iyye;
+8: yaaha;
+9: yagga;
+10: woy[ cindi >%%u>];
+20: waranka[ cindi >%%u>];
+30: waranja[ cindi >%%u>];
+40: woy taaci[ cindi >%%u>];
+50: woy gu[ cindi >%%u>];
+60: woy du[ cindi >%%u>];
+70: woy ye[ cindi >%%u>];
+80: woy yaaha[ cindi >%%u>];
+90: woy yagga[ cindi >%%u>];
+100: jongu[ nda >>];
+200: jongu <<[ nda >>];
+1000: jember[ nda >>];
+2000: jember <<[ nda >>];
+%%u
+1: foo;
+2: hinka;
+3: hinja;
+4: taaci;
+5: guu;
+6: duu;
+7: iyye;
+8: yaaha;
+9: yagga;
+
+[symbols]
+& = nda

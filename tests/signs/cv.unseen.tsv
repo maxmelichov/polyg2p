@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/cv.tsv; number words: data/rules/cv.rules)
+1	8%	саккӑр процент	rows percent
+1	5 × 3	пиллӗк хутлани виҫҫӗ	rows times
+1	#7	номер ҫиччӗ	rows hash
+4	8,3	саккӑр пӗтӗм виҫҫӗ	rows decimal
+9	8 €	саккӑр евро	rows eur
+10	25 х. с-ч.	ҫирӗм пиллӗк хальхи саманачченхи	rows abbr

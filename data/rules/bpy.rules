@@ -1,0 +1,124 @@
+// Bishnupriya Manipuri, in the Bengali script.
+// Sources: "Bishnupriya Manipuri Language: History, Source and Origin" (manipuri.freeservers.com, after K. P. Sinha: the 35 phonemes, the
+// letters, no voiced aspirates, ছ as s, the three sibilants as ʃ, ক্ষ as kkʰ); Wikipedia "Bishnupriya Manipuri" (transcribed names
+// biʃnuprija mɔnipuri, mejtej, majaŋ, imaɾ ʈʰaɾ: inherent vowel ɔ, lost at the end, ৈ as ej).
+// ঘ ঝ ঢ ধ ভ are stops with glottal closure in the source (g' z' d' b'); they are written as plain ɡ d͡ʒ ɖ d b.
+// Numbers: Seung Kim in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bishnupriya", without the classifier -go of the list and
+// written with the letters below by its transcription (s in 5 7 17 27 60 70 is ছ here). The list has 1 to 30, the tens, 100 and 1000: the compounds between
+// 31 and 99 are not known and read as two digits. Lakh and crore are not in it. No word for zero.
+// The loss of the inherent vowel inside words is not described and only the end of the word is treated. No source for the stress.
+// 0 is read in Bengali; this is our choice, no source for the language says so.
+name = Bishnupriya
+alias = bishnupriya-manipuri imar-thar
+script = Beng
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+numbers = bn
+
+[classes]
+C = ক খ গ ঘ ঙ চ ছ জ ঝ ঞ ট ঠ ড ঢ ণ ত থ দ ধ ন প ফ ব ভ ম য র ৰ ল ৱ শ ষ স হ ড় ঢ় য়
+P = k kʰ ɡ ɡ ŋ t͡ʃ s d͡ʒ d͡ʒ n ʈ ʈʰ ɖ ɖ n t tʰ d d n p pʰ b b m d͡ʒ ɾ ɾ l w ʃ ʃ ʃ h ɾ ɾ j
+// signs that take the place of the inherent vowel
+S = া ি ী ু ূ ৃ ে ৈ ো ৌ ্
+K = k kʰ ɡ ŋ t͡ʃ s d͡ʒ n ʈ ʈʰ ɖ t tʰ d p pʰ b m ɾ l w ʃ h j
+V = a ɔ i u e o ã ɔ̃ ĩ ũ ẽ õ
+O = a ɔ i u e o
+N = ã ɔ̃ ĩ ũ ẽ õ
+
+[pre]
+‌ > 0
+‍ > 0
+ড় > ড়
+ঢ় > ঢ়
+য় > য়
+
+[map]
+অ > ɔ
+আ > a
+ই > i
+ঈ > i
+উ > u
+ঊ > u
+ঋ > ɾ i
+এ > e
+ঐ > e i̯
+ও > o
+ঔ > o u̯
+া > a
+ি > i
+ী > i
+ু > u
+ূ > u
+ৃ > ɾ i
+ে > e
+ৈ > e i̯
+ো > o
+ৌ > o u̯
+ং > ŋ
+ঃ > h
+ঁ > X
+ৎ > t
+্ > 0
+{C} > {P}
+য > j ɔ / ্_~{S}
+{C} > {P} ɔ / _~{S}
+য > j / ্_
+ক্ষ > k kʰ
+ক্ষ > kʰ ɔ / #_~{S}
+ক্ষ > k kʰ ɔ / _~{S}
+ক্ষ > kʰ / #_
+
+[post]
+{O}X > {N}
+X > 0
+ɔ > 0 / {V}{K}_# | [i̯u̯]{K}_#
+
+[stress]
+none
+
+[num]
+1: এক
+2: দু
+3: তিন
+4: চার
+5: পাছ
+6: শই
+7: ছাত
+8: আট
+9: নই
+10: দশ
+11: এগার
+12: বারো
+13: তেরো
+14: চৌতো
+15: পনেরো
+16: শোলো
+17: ছতেরো
+18: আঠারো
+19: উন্নিশ
+20: বিশ
+21: একুইশ
+22: বাইশ
+23: তেইশ
+24: চব্বিশ
+25: পন্চিশ
+26: চাব্বিশ
+27: ছাতাশ
+28: আঠাশ
+29: উন্নতিরিশ
+30: তিরিশ
+31: << >>
+40: চাল্লিশ
+41: << >>
+50: পন্চাশ
+51: << >>
+60: ছাইট
+61: << >>
+70: ছতোর
+71: << >>
+80: আশি
+81: << >>
+90: নব্বই
+91: << >>
+100: << শো[ >>]
+1000: << হাজার[ >>]

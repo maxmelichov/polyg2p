@@ -1,0 +1,54 @@
+# ka: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	პლუს-მინუს	the bare stem between numbers; -ი in the name of the sign	CLDR annotations/ka.xml
+ge	მეტია ან ტოლი	dative + -ზე in a sentence (თვრამეტზე მეტია)	CLDR annotations/ka.xml
+le	ნაკლებია ან ტოლი	as ge	CLDR annotations/ka.xml
+gt	{}-ზე მეტია	ხუთი სამზე მეტია; CLDR has მეტია in ≥	CLDR annotations/ka.xml; ordinary usage
+lt	ნაკლებია	CLDR has the noun ნაკლებობა for the sign and ნაკლებია in ≤	CLDR annotations/ka.xml
+ne	არ უდრის	CLDR has the noun უტოლობა; უდრის is the word for = in the source, the negation is not in it	CLDR annotations/ka.xml; ka.wikipedia.org, ტოლობის ნიშანი
+approx	დაახლოებით	before a number	ka.wikipedia.org, პროცენტის ნიშანი (დაახლოებით 1650)
+times	გამრავლებული	second number with -ზე (სამი გამრავლებული ოთხზე); not found as a reading in an opened source	ordinary usage
+times_dim	unknown	no source	-
+div	გაყოფილი	second number with -ზე (გაყოფილი ექვსზე); not found as a reading in an opened source	ordinary usage
+eq	უდრის	the number after it in the dative (ექვსს); also ტოლია	ka.wikipedia.org, ტოლობის ნიშანი; ka.wikipedia.org, შეკრება
+plus	პლუს	CLDR პლუსის ნიშანი	CLDR annotations/ka.xml; ka.wikipedia.org, პლუსისა და მინუსის ნიშნები
+minus	მინუს		CLDR rbnf/ka.xml
+hash	ნომერი	the bare sign is ოქტოთორპი; reading before a number not found in an opened source	CLDR annotations/ka.xml
+percent	პროცენტი	does not change after a number; right in phonemes	CLDR main/ka.xml units
+permille	პრომილე		CLDR main/ka.xml units
+degc	გრადუსი ცელსიუსით		CLDR main/ka.xml units
+degf	გრადუსი ფარენჰეიტით		CLDR main/ka.xml units
+deg	გრადუსი		CLDR main/ka.xml units
+at	ეთი	CLDR ეთის ნიშანი	CLDR annotations/ka.xml
+amp	და	right in phonemes; the sign itself is ამპერსანდი	ordinary usage
+slash	დახრილი ხაზი	CLDR მარჯვნივ დახრილი ხაზი	CLDR annotations/ka.xml
+underscore	ქვედა ტირე		CLDR annotations/ka.xml
+dot	წერტილი		CLDR annotations/ka.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	unknown	no source	-
+colon_score	{}-ით {}	სამით ორი: instrumental of the first number	ordinary usage
+ratio_cue	მასშტაბი;მასშტაბით;შეფარდება;შეფარდებით		ka.wikipedia.org, მასშტაბი
+range	{}-დან {}-მდე	suffixes on the numbers (თორმეტიდან თვრამეტამდე); not found in an opened source	ordinary usage
+range_cue	გვერდები;გვ;თავი;მუხლი;წლები;წლის		ordinary usage
+range_date	{}-დან {}-მდე	as range	ordinary usage
+sq2	კვადრატული მეტრი		CLDR main/ka.xml units
+cube	კუბური მეტრი		CLDR main/ka.xml units
+decimal	მძიმე	CLDR rule; which takes the place after it (სამი მთელი ხუთი მეათედი)	CLDR rbnf/ka.xml
+thousands	space	U+00A0	CLDR main/ka.xml numbers
+months	იანვარი;თებერვალი;მარტი;აპრილი;მაისი;ივნისი;ივლისი;აგვისტო;სექტემბერი;ოქტომბერი;ნოემბერი;დეკემბერი	nominative; dative on that day (სექტემბერს)	CLDR main/ka.xml dates
+weekdays	ორშ=ორშაბათი;სამ=სამშაბათი;ოთხ=ოთხშაბათი;ხუთ=ხუთშაბათი;პარ=პარასკევი;შაბ=შაბათი;კვი=კვირა		CLDR main/ka.xml dates
+date_order	dmy	dd.MM.yy	CLDR main/ka.xml dates
+date_form	{d} {month}[ {year}]	cardinals; 23.09. is not read as a date	CLDR main/ka.xml dates
+date_cue	-	suffixes and words after the date	-
+time_full	{h} საათი	შვიდი საათი; at = შვიდ საათზე	CLDR annotations/ka.xml
+time_form	{h} {m}	CLDR reads 7:30 as შვიდი ოცდაათი	CLDR annotations/ka.xml
+time_zero	ნული {m}	not found in an opened source	ordinary usage
+time_cue	-	suffixes after the time (საათზე)	-
+hour_word	სთ;საათი;საათზე		CLDR main/ka.xml units
+duration_form	{m} წუთი {s} წამი	no plural after numbers	CLDR main/ka.xml units
+half	ნახევარი		CLDR rbnf/ka.xml
+quarter	მეოთხედი		CLDR rbnf/ka.xml
+threequarter	სამი მეოთხედი		CLDR rbnf/ka.xml
+number_abbr	№=ნომერი	not found in an opened source	ordinary usage
+abbr	ძვ. წ.=ძველი წელთაღრიცხვით;ახ. წ.=ახალი წელთაღრიცხვით;ე. ი.=ესე იგი;და ა. შ.=და ასე შემდეგ;ე. წ.=ეგრეთ წოდებული;ე.ი.=ესე იგი;ე.წ.=ეგრეთ წოდებული;ა.შ.=ასე შემდეგ;მაგ.=მაგალითად;გვ.=გვერდი		CLDR main/ka.xml dates; ka.wikipedia.org, აბრევიატურა (ენათმეცნიერება); en.wiktionary, Georgian abbreviations (without spaces, მაგ.)
+million_abbr	M=მილიონი;bn=მილიარდი;მლნ=მილიონი;მლრდ=მილიარდი	does not change after a number	CLDR main/ka.xml numbers
+ext_said	unknown	no source	-

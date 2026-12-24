@@ -1,0 +1,149 @@
+// Guro (Gouro; Côte d'Ivoire), Latin orthography of 2008.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Guro_language and https://fr.wikipedia.org/wiki/Gouro_(langue): the alphabet and the tone marks, acute high, grave low, caron rising, circumflex falling;
+// https://fr.wikipedia.org/wiki/Orthographe_pratique_des_langues_ivoiriennes: the sound of every letter and digraph in the spelling of the country's languages (bh ɓ, c c, j ɟ, ɩ ɪ, ʋ ʊ; a vowel
+// before n nasal; a doubled vowel long). nw is not in that table: read ŋʷ. A vowel without a mark is mid in the number list below; it gets no tone letter.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Guro.htm: 1 to 30, the tens by twenties, 100, 200, 400, 800, 1000, 2000, in IPA there, spelled with these letters here, with the
+// tilde for nasality in 4 and 9. What follows 100, 200 and 2000 is taken from the pattern of the twenties (wɔ́lɛ́).
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word bàà (2,000), so 40,001 would sound like 42,000: above 40,000 only round even thousands have words here, the others are read in French.
+name = Guro
+alias = gouro kweni
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+T = 1 3 4 5
+NV = a ɛ i ɔ u
+NP = ã ɛ̃ ĩ ɔ̃ ũ
+K = b c d f g h j k l m n p r s t v w z
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ε > ɛ
+' > 0
+a1a1 > aa1
+a3a3 > aa3
+e1e1 > ee1
+e3e3 > ee3
+ɛ1ɛ1 > ɛɛ1
+ɛ3ɛ3 > ɛɛ3
+i1i1 > ii1
+i3i3 > ii3
+ɩ1ɩ1 > ɩɩ1
+ɩ3ɩ3 > ɩɩ3
+o1o1 > oo1
+o3o3 > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ3ɔ3 > ɔɔ3
+u1u1 > uu1
+u3u3 > uu3
+ʋ1ʋ1 > ʋʋ1
+ʋ3ʋ3 > ʋʋ3
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+b > b
+bh > ɓ
+c > c
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ɩ > ɪ
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+nw > ŋʷ
+ny > ɲ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ʋ > ʊ
+v > v
+w > w
+y > j
+z > z
+ã > ã
+ɛ̃ > ɛ̃
+ĩ > ĩ
+ɔ̃ > ɔ̃
+ũ > ũ
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+ɩɩ > ɪː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʋʋ > ʊː
+{NV} > {NP} / _{T}*n# | _{T}*n{K}
+n > 0 / {NV}{T}*_# | {NV}{T}*_{K}
+
+[stress]
+none
+
+[num]
+1: dʋ
+2: fíé
+3: yaá
+4: zĩ̀ɛ̃́
+5: sólú
+6: sʋɛdʋ
+7: sʋlàyíé
+8: sʋlaá
+9: sʋlàzĩ̀ɛ̃́
+10: vu[ tâ >>]
+20/20: yɔ <<[ wɔ́lɛ́ >>]
+200/200: wúlù <<[ wɔ́lɛ́ >>]
+2000: bàà[ wɔ́lɛ́ >>]
+4000/2000: bàà <<[ wɔ́lɛ́ >>]
+40001: =%none=
+42000/2000: bàà <<

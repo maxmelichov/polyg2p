@@ -1,0 +1,1721 @@
+code	name	script	kind	hidden	context	reads	gap	basis
+aa			alphabet	stress~	2		the accent follows gender and word class; a rule by word class	file
+aae			alphabet	stress of some words	1		a word list with stress	source
+aak			alphabet	stress?	2		a source for the stress	source
+aau			alphabet	consonant quality=, tone~	1		a word list to measure it	source
+aaz			alphabet	vowel quality=, glottal stop=	2		a word list to measure it	source
+ab			alphabet	stress	3		contrastive stress that moves inside the paradigm; a word list with stress	file
+abi			alphabet	tone (low)	2		a word list with tone	source
+abl			alphabet	stress=	1		which final k is said as k	file
+abp			alphabet	stress, glottal stop, schwa	3		a word list with stress, the glottal stop and ə	source
+abq			alphabet	stress~	2		stress by accent class of the morphemes: a list of dominant and recessive morphemes	source
+abs			alphabet	stress?	2		a decision whether there is word stress	source
+abt			alphabet	stress=	2		a word list to measure it	estimate
+abx			alphabet	stress?	2		a source for the stress	source
+aby			alphabet	glottal stop	3		a word list with the glottal stop	source
+aca			alphabet	nothing	1		-	source
+ace			alphabet	vowel quality~, nasality~	1		texts without the accents lose vowels	file
+acf			alphabet	stress=	1		share of h for j	source
+ach			alphabet	tone, vowel quality, stress~	3		a word list with tone and vowel quality	source
+acr			alphabet	stress=	1		native numbers above 20	source
+acu			alphabet	stress, nasality	3		a word list with nasal vowels	source
+ada			alphabet	tone, nasality~	3		a word list with tone	source
+adj			alphabet	tone, consonant quality=	3		a word list with tone	source
+adt			alphabet	stress, consonant quality=	3		a word list with stress	source
+ady			alphabet	stress	3		a word list with stress	source
+adz			alphabet	stress=	1		a word list to measure it	source
+ae		Latn+Avst	alphabet	stress?	2		a source for the stress	source
+aer			alphabet	nothing	2		a word list to measure it	source
+aey			alphabet	stress?	2		a source for the stress	source
+af	Afrikaans	Latn	alphabet	vowel quality=, stress~, word seams	3	lexicon and letter model	compounds outside the lexicon	file
+agd			alphabet	glottal stop, vowel quality, tone~	3		a word list with the glottal stop and vowel quality	source
+agg			alphabet	stress	3		a word list with stress	source
+agn			alphabet	schwa, vowel length~	3		a list of long-vowel words	source
+agq			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+agr			alphabet	stress, nasality~	3		a word list with stress	source
+agt			alphabet	schwa~, stress?	2		check of ã in texts	source
+agu			alphabet	stress?	2		a source for the stress	source
+agx			alphabet	stress~	2		a word list with stress	source
+aia			alphabet	stress~	2		a word list to measure it	source
+aii			abjad	short vowels~, long consonants	3		an unpointed running text beside its pointed form	source
+ain		Latn+Kana+Cyrl	mixed	pitch accent~	2		words with accent on an open first syllable	file
+ajg			alphabet	tone	3		a word list with tone	source
+ak			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+akk			alphabet	stress=, long consonants~, vowel length~	1		number words	source
+akp			alphabet	tone, consonant quality=	3		a word list with tone	source
+ale		Latn+Cyrl	alphabet	vowel length, stress	3		a word list with vowel length and stress	source
+aln			alphabet	vowel length, stress~, nasality~	3		a word list with vowel length	source
+alq			alphabet	vowel length~, nasality	3		a word list with nasal vowels	source
+alr			alphabet	stress=	2		long vowels in running spelling	source
+alt			alphabet	stress=	1		a source for the stress	source
+alw			abugida	unwritten vowels=, vowel length, long consonants, pitch accent	3		a word list with length	source
+aly			alphabet	nothing	2		a word list to measure it	source
+am	Amharic	Ethi	abugida	long consonants, unwritten vowels=	3	rules with verb patterns	long consonants of nouns	file
+amc			alphabet	tone	3		a word list with tone	source
+ame			alphabet	stress, vowel length	3		a word list with stress and vowel length	source
+amf			alphabet	tone~	1		a word for 0	source
+ami			alphabet	unwritten vowels=, glottal stop	3		a rule for the unwritten ə	source
+amk			alphabet	consonant quality=	2		a word list to measure it	source
+amn			alphabet	consonant quality=	1		a word list to measure it	source
+amr			alphabet	stress=	1		official alphabet checked against texts	source
+amu			alphabet	tone~	1		a word list with tone	source
+amx			alphabet	nothing	2		a word list to measure it	source
+an			alphabet	nothing	2		stress of words written without an accent in older spellings	source
+anc			alphabet	tone, vowel quality~	3		a word list with tone	source
+ang			alphabet	vowel length, consonant quality~, stress=	3		a word list with vowel length	source
+anh			alphabet	stress?	2		number words	source
+ank			alphabet	tone	3		a word list with tone	source
+ann			alphabet	tone	3		a word list with tone	source
+anp			abugida	inherent vowel=, vowel length	3		a word list with vowel length	source
+anu			alphabet	tone	3		a word list with tone	source
+any			alphabet	tone~	1		tone of most words	source
+aoi			alphabet	stress	3		a word list with stress	source
+aom			alphabet	stress?, glottal stop	3		a word list with the glottal stop	source
+aot			alphabet	nothing	1		-	source
+aoz			alphabet	vowel quality=, glottal stop=	2		words for the other dialects	source
+apb			alphabet	vowel length~	1		a word list to measure it	source
+app			alphabet	consonant quality~, stress=	2		a word list to measure it	source
+apu			alphabet	stress, vowel quality, consonant quality~	3		a word list with vowel quality	source
+apw			alphabet	nothing	1		a source for the stress	source
+apz			alphabet	tone	3		a word list with tone	source
+ar	Arabic	Arab	abjad	short vowels, long consonants, stress=	3	sentence model and rules	case endings; the vowels of the dialects	file
+arc			abjad	stress=, unwritten vowels=, short vowels~	2		a stress rule per verb and noun type	source
+arl			alphabet	stress=, nasality~	2		a word list to measure it	source
+arn			alphabet	stress~	2		a word list with stress	file
+aro			alphabet	stress=	1		a source for the stress	source
+arp			alphabet	nothing	1		a word list to measure it	source
+art-x-navi			alphabet	stress	3		a word list with stress	source
+as			abugida	inherent vowel=, vowel quality=	2		-	file
+asa			alphabet	tone	3		a word list with tone	source
+ast			alphabet	stress=	2		-	file
+ata			alphabet	stress	3		a word list with stress	source
+atb			alphabet	tone	3		a word list with tone	source
+ati			alphabet	tone~	1		number words in the spelling	source
+atj			alphabet	vowel length~, long consonants	3		a word list with length and strong consonants	file
+auc			alphabet	nasality~	1		a word list with nasal vowels	source
+aui			alphabet	glottal stop	3		a word list with the glottal stop	source
+av			alphabet	stress, long consonants~	3		a word list with stress	source
+avk			alphabet	nothing	2		-	source
+avt			alphabet	stress	3		a word list with stress	source
+avu			alphabet	not known	0		a word list to measure it	estimate
+awa			abugida	inherent vowel, vowel length	3		a word list with vowel length	source
+awb			alphabet	tone	3		a word list with tone	source
+awk			alphabet	vowel quality~, stress~	2		a word list to measure it	source
+awn			abugida	unwritten vowels=, long consonants, tone	3		a table of the orders; a text	source
+awx			alphabet	stress~, consonant quality=	2		a word list with stress	source
+ay			alphabet	stress=, unwritten vowels	3		loss of vowels inside a phrase	file
+ayb			alphabet	tone~	1		number words; a source for the nasal vowels	source
+ayo			alphabet	nasality~	2		a word list with stress	source
+ayz			alphabet	schwa=, stress~	2		a word list with stress	source
+az	Azerbaijani	Latn	alphabet	stress~	2	rules with stress	loans	file
+az-cyrl			alphabet	stress?	2		-	source
+azb			alphabet	schwa, vowel quality	3		a word list with ə and vowel quality	source
+azg			alphabet	tone	3		a word list with tone	source
+azz			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+ba			alphabet	vowel quality=, consonant quality=, stress=	2		-	file
+ban			alphabet	schwa~, stress=	1		the prefixes ma- pa- da- with a or ə	file
+bao			alphabet	tone, stress	3		a word list with tone	source
+bap			abugida	consonant quality, vowel length	3		the Kirat Rai script	source
+bar			alphabet	vowel length, spelling not fixed	3		a word list with vowel length	file
+bas			alphabet	tone~, consonant quality=	2		a word list with tone for text without marks	source
+bax			alphabet	tone~	1		readings of the Bamum script	source
+bba			alphabet	tone, nasality~	3		a word list with tone	source
+bbb			alphabet	pitch accent	3		a word list with accent	source
+bbc			alphabet	vowel quality=, stress=	1		a word list with stress	source
+bbj			alphabet	tone	3		a word list with tone	source
+bbl			alphabet	stress=, vowel quality	3		a word list with vowel quality	source
+bbn			alphabet	nothing	1		number words	source
+bca			alphabet	nothing	1		a text to read it on	source
+bcc			alphabet	short vowels, stress=	3		a source for Makrani texts without short vowels	source
+bch			alphabet	stress	3		a word list with stress	source
+bci			alphabet	tone, nasality=	3		a word list with tone	file
+bcl			alphabet	stress~, glottal stop~	3		words outside the root list; reduplicated roots; infixes	file
+bco			alphabet	nasality	3		a word list with nasal vowels	source
+bcq			abugida	unwritten vowels=, tone	3		a word list with tone	source
+bcw			alphabet	tone	3		a word list with tone	source
+bdd			alphabet	stress?	2		a source for the stress	source
+bde			alphabet	tone, vowel length	3		a text; a word list	source
+bdq			alphabet	nothing	1		the value of ƀ	source
+bdr			alphabet	schwa	3		a word list with ə	source
+bds			alphabet	tone, vowel length=, glottal stop=	3		a word list with tone	source
+be	Belarusian	Cyrl	alphabet	stress, consonant quality=	3	rules with stress model	stress of forms the model misses	file
+bef			alphabet	stress?, tone	3		a word list with tone	source
+beh			alphabet	voicing~, vowel quality	3		a description of the sound rules	source
+bej			alphabet	pitch accent	3		a word list with accent	source
+bem			alphabet	tone, vowel length, consonant quality=	3		a word list with tone and vowel length	source
+beu			alphabet	glottal stop~, stress	3		a word list with stress	source
+bew			alphabet	schwa~, stress?	2		a source for the stress; texts that write every e alike	file
+bex			alphabet	tone	3		a word list with tone	source
+bez			alphabet	tone, vowel length	3		a page that opens on sounds	source
+bfa			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+bfd			alphabet	tone, consonant quality=	3		a word list with tone	source
+bfo			alphabet	tone	3		a source for tone	source
+bfq			abugida	consonant quality	3		a settled spelling	source
+bfs			alphabet	nothing	1		a text to read it on	source
+bft			abjad	short vowels~	3		a word list; number words 31 to 99	source
+bfy			abugida	inherent vowel=, vowel length	3		a word list with vowel length	source
+bfz			abugida	schwa, consonant quality=	3		words with ts dz	source
+bg	Bulgarian	Cyrl	alphabet	stress, vowel quality=	3	rules with stress list	stress of words outside the list	file
+bgc			abugida	inherent vowel=, tone~	2		tone and breath measured	source
+bgn			alphabet	stress=, short vowels	3		rules for the Arabic letters	source
+bgt			alphabet	consonant quality=	1		a word list to measure it	source
+bhb			abugida	inherent vowel=, consonant quality	3		one spelling for the dialects	source
+bhd			abugida	schwa, vowel length	3		words with short e o inside	source
+bhg			alphabet	nasality, stress?	3		a word list with nasal vowels	source
+bhi			abugida	schwa~, vowel length	3		a modern description	source
+bho		Deva+Kthi	abugida	inherent vowel=, stress	3		a source for the loss and shortening of vowels	file
+bht			abugida	schwa, tone~	3		a word list with ə	source
+bib			alphabet	tone	3		a word list with tone	source
+big			alphabet	stress?	2		stress marks by stem	source
+bim			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+bin			alphabet	tone	3		a word list with tone	source
+bis			alphabet	stress~	2		a word list for loans with stress elsewhere	source
+biv			alphabet	tone	3		a word list with tone	source
+bjb			alphabet	consonant quality~	1		number words	source
+bjj			abugida	inherent vowel=, consonant quality	3		a source for the stress	source
+bjk			alphabet	not known	1		a word list to measure it	estimate
+bjn			alphabet	stress~	2		the endings that take the stress	file
+bjr			alphabet	tone	3		a word list with tone	source
+bjt			alphabet	tone, vowel quality~	3		a word list with tone	source
+bjv			alphabet	tone, nasality~	3		a word list with tone	source
+bjz			alphabet	nothing	1		number words	source
+bkd			alphabet	glottal stop~	2		number words	source
+bkm			alphabet	tone~	1		a word list that tells high from mid	source
+bkq			alphabet	vowel quality	3		a word list with vowel quality	source
+bkr			alphabet	stress?, glottal stop?	2		a source for stress and final glottal stop	file
+bkx			alphabet	vowel quality=, glottal stop=	2		a word list to measure it	source
+bla			alphabet	nothing	2		syllabics and the 1890 Gospel spelling are not read	source
+blk			abugida	nothing	1		a longer text to check	file
+blo			alphabet	tone, schwa, vowel quality	3		a word list with tone, ə and vowel quality	source
+blt			abugida	nothing	1		a word for zero	file
+blx			alphabet	stress, glottal stop, schwa	3		a list of words that end in a glottal stop	source
+blz			alphabet	stress=	2		a word list to measure it	source
+bm			alphabet	tone, consonant quality=	3		a word list with tone	file
+bmk			alphabet	stress~	2		a word list with stress	source
+bmo			alphabet	nasality, vowel quality	3		-	source
+bmq			alphabet	tone	3		any description of the sounds	source
+bmr			alphabet	tone	3		a word list with tone	source
+bmu			alphabet	stress?	2		a source for the stress	source
+bn	Bengali	Beng	abugida	inherent vowel, vowel quality, stress=	3	vowel model, rules with stress	the inherent vowel as ɔ or o; æ or e	file
+bno			alphabet	stress	3		a word list with stress	source
+bnp			alphabet	not known	1		a source for the stress	estimate
+bnt-pro			alphabet	nothing	1		number words	file
+bo			abugida	inherent vowel=, tone=, word limits, silent letters=	3		where a word ends	file
+boa			alphabet	vowel quality=	1		numbers in the spelling	source
+boj			alphabet	stress?	2		number words	source
+bol			alphabet	vowel length, tone	3		a word list with vowel length and tone	source
+bom			alphabet	tone, vowel length	3		a word list with tone	source
+bon			alphabet	stress?	2		a source for the stress	source
+bor			alphabet	vowel quality~, consonant quality=	1		a word list to measure it	source
+bpr			alphabet	stress~	2		a list of suffixes	source
+bps			alphabet	stress, vowel quality	3		a list of suffixes	source
+bpx			abugida	schwa~, vowel length	3		a description of the sounds	source
+bpy			abugida	inherent vowel=, vowel quality	3		a word list with vowel quality	source
+bqc			alphabet	tone~	1		-	source
+bqp			alphabet	nothing	1		a word list to measure it	source
+br			alphabet	stress=, vowel length=, consonant quality=	1		-	file
+bra			abugida	inherent vowel, vowel length	3		a word list with vowel length	source
+brh			alphabet	stress=, short vowels~	2		a word list for the Arabic letters	source
+brx			abugida	tone, inherent vowel=	3		a word list with tone	source
+bs	Bosnian	Latn	alphabet	stress, vowel length, pitch accent	3	rules with stress list	accent of words outside the list	file
+bsc			alphabet	vowel quality	3		a word list with vowel quality	source
+bsk			abjad	short vowels~	3		a word list	source
+bsn			alphabet	tone, stress, nasality	3		a word list with tone and nasal vowels	source
+bsq		Latn+Bass	alphabet	tone, nasality, vowel quality	3		a word list with tone, nasal vowels and vowel quality	source
+bss			alphabet	tone~	2		-	source
+btd			alphabet	e and ɛ in plain spelling, stress	2		a list of numbers	source
+btm		Latn+Batk	mixed	stress?	2		a source for the stress	file
+bto			alphabet	stress, vowel length, glottal stop~	3		a word list with stress and vowel length	source
+btx			alphabet	e and ɯ in plain spelling, stress	2		a list of numbers above ten; a source on stress	source
+bua			alphabet	stress~, short vowels~	2		a source for э after ү in later syllables	source
+buc			alphabet	stress=, consonant quality=	2		a source for the stress	source
+bud			alphabet	tone	3		a word list with tone	source
+bug			alphabet	schwa~, stress=	1		the Lontara script, which leaves out final and long consonants	file
+buk			alphabet	tone, nasality, stress~	3		a word list with tone and nasal vowels	source
+bum			alphabet	tone, spelling not fixed	3		a word list with tone	source
+bus			alphabet	tone	3		a word list with tone	source
+bvr			alphabet	stress	3		a word list with stress	source
+bwd			alphabet	stress?	2		a source for the stress	source
+bwg			alphabet	nothing	1		a word list; number words	source
+bwr			alphabet	tone	3		a letter table; a text	source
+bwu			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+bxk			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+byn			alphabet	unwritten vowels=, long consonants, stress?	3		a source for the accent and for doubling	source
+byr			alphabet	pitch accent	3		a word list with accent	source
+byv			alphabet	tone~, vowel quality	3		a word list with vowel quality	source
+byx			alphabet	stress?, vowel quality	3		a word list with vowel quality	source
+bza			alphabet	tone~	0		number words above the sources	file
+bzd			alphabet	nasality, stress?	3		a word list with nasal vowels	source
+bze			alphabet	tone	3		a word list with tone	source
+bzh			alphabet	schwa	3		a word list with ə	source
+bzi			abugida	unwritten vowels=	2		a word list to measure it	source
+bzj			alphabet	stress?, unwritten vowels~	2		a source for the stress	source
+bzx			alphabet	tone	3		a word list with tone	source
+ca	Catalan	Latn	alphabet	vowel quality, stress=	3	rules with stress and word list	open and closed e o outside the list	file
+caa			alphabet	stress?	2		a source for the stress	source
+cab			alphabet	stress~	2		a word list with stress	source
+cac			alphabet	stress?	2		a source for the stress	source
+cad			alphabet	vowel quality=, tone~	1		value of e and o	source
+cag			alphabet	stress=	1		which small words lean on the next	source
+cak			alphabet	stress=, vowel quality~	1		native numbers 220 to 799	source
+cao			alphabet	tone	3		a word list with tone	source
+car			alphabet	vowel length=, glottal stop=	1		one spelling norm for the four dialects	source
+cas			alphabet	stress~, nasality~	2		a word list with stress	source
+cav			alphabet	consonant quality=	1		a source for the stress	source
+cax			alphabet	stress, spelling not fixed	3		a word list with stress	source
+cbc			alphabet	tone	3		a word list with tone	source
+cbi			alphabet	stress?	2		a source for the stress	source
+cbk			alphabet	stress~, glottal stop	3		a word list with the glottal stop	source
+cbn			abugida	nothing	1		a word for zero	source
+cbr			alphabet	stress	3		a word list with stress	source
+cbs			alphabet	consonant quality=, stress, glottal stop=	3		a word list with stress	source
+cbt			alphabet	stress~	2		a source for the stress	source
+cbu			alphabet	stress?	2		a stated value for j	source
+cbv			alphabet	tone, nasality	3		meaning of the acute	source
+cce			alphabet	tone	3		a word list with tone	source
+cco			alphabet	tone?	2		which mark is which tone	source
+ccp			abugida	tone	3		what the aspirated and retroflex letters are in speech	source
+cdo			alphabet	tone=, consonant quality=	1		in Chinese characters: the native words that no list has, literary or colloquial reading	file
+ce			alphabet	vowel length, vowel quality, nasality=	3		a word list with length and diphthongs	file
+ceb			alphabet	stress, glottal stop	3		stress of words outside the list	file
+ceg			alphabet	stress?	2		a source for the stress	source
+cel-pro			alphabet	stress?	2		number words	file
+cfm			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+cgc			alphabet	stress?, consonant quality=, glottal stop	3		a source for the stress	source
+cgg			alphabet	tone, vowel length=	3		a word list with tone	source
+ch			alphabet	vowel quality~, stress=	1		texts that write a for å	file
+chb			alphabet	stress?, consonant quality=	2		a source for the stress	source
+chd			alphabet	stress?	2		a source for the stress	source
+chf			alphabet	stress?	2		a source for the stress	source
+chj			alphabet	tone	3		a word list with tone	source
+chk			alphabet	vowel quality~, stress?	2		300 to 900 and the stress	source
+cho			alphabet	vowel length, nasality, pitch accent	3		a word list with vowel length, nasal vowels and accent	source
+chp			alphabet	nothing	1		joints of numbers 31 to 99 confirmed	source
+chr			syllabary	vowel length, tone, glottal stop, consonant quality	3		a word list with vowel length, tone and the glottal stop	source
+chw			alphabet	tone	3		a word list with tone	source
+chy			alphabet	nothing	2		the pitch rules (raised high) are not applied	source
+chz			alphabet	nothing	1		a word list to measure it	source
+cia			alphabet	nothing	1		a word list	source
+cic			alphabet	pitch accent, vowel length=	3		a word list with accent	source
+cje			alphabet	stress?	2		a source for the stress	source
+cjk			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+cjm			abugida	nasality, consonant quality=, tone	3		a word list with nasal vowels and tone	source
+cjo			alphabet	stress?	2		a source for the stress	source
+cjs			alphabet	stress?, consonant quality=	2		a source for the stress	source
+cjv			alphabet	stress, vowel length=	3		a word list with stress	source
+cjy	Jin	Hani	characters	word signs, word limits	3	character table with the choice of the Mandarin reader	native function words; rare characters	file
+ckb			alphabet	unwritten vowels=, stress=	2		-	file
+cko			alphabet	tone	3		a word list with tone	source
+ckt			alphabet	stress=	2		a list of suffixes to find the stem	source
+clc			alphabet	tone	3		a word list with tone	source
+cle			alphabet	stress?	2		a source for the stress	source
+cme			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+cmg		Latn+Mong	alphabet	vowel quality, vowel length, consonant quality	3		a word list with vowel quality and vowel length	source
+cnh			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+cni			alphabet	stress=	2		a word list with stress	source
+cnk			alphabet	tone	3		a word list with tone	source
+co			alphabet	vowel quality, stress~, consonant quality=	3		a word list with vowel quality	source
+coe			alphabet	tone, nasality~	3		a word list with tone	source
+cof			alphabet	stress?	2		a source for the stress	source
+cok			alphabet	stress?, tone	3		a word list with tone	source
+con			alphabet	stress~	2		a word list to measure it	source
+con-old			alphabet	stress~	2		a word list to measure it	source
+cop			alphabet	word signs, stress~	3		a list of the Greek words of the liturgy	source
+cor			alphabet	vowel length~	1		a word list labelled by variety	source
+cot			alphabet	stress?	2		a source for the stress	source
+cpc			alphabet	stress?	2		a source for the stress	source
+cpn			alphabet	vowel quality=, tone	3		a word list	source
+cps			alphabet	stress?, glottal stop	3		a word list with the glottal stop	source
+cpu			alphabet	stress=	2		a word list to measure it	source
+cpy			alphabet	stress?	2		a source for the stress	source
+cqd			alphabet	tone~	3		a word list to measure it; the change of tone in compounds	source
+crh			alphabet	stress=	2		telling verb from noun before -mız	source
+crh-cyrl			alphabet	vowel quality, stress=	3		a list of words with ö ü	source
+cri			alphabet	tone, stress, nasality, vowel quality	3		a word list with tone, stress and nasal vowels	source
+crk		Latn+Cans	mixed	consonant quality=, vowel length~	2		length for unpointed syllabics (a word list)	source
+crn			alphabet	tone, consonant quality=	3		a word list with tone	source
+crs			alphabet	stress=	1		number words	source
+crx		Latn+Cans	mixed	pitch accent, consonant quality=	3		a word list with accent	source
+cs	Czech	Latn	alphabet	stress=, consonant quality=	1	rules with stress	soft or hard di ti ni in loans	file
+csb			alphabet	stress	3		a word list with stress	source
+cta			alphabet	tone	3		a word list with tone	source
+ctd			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+ctu			alphabet	nothing	1		the letter Ti of the old spelling	source
+cu		Cyrl+Glag	alphabet	stress?, unwritten vowels~	2		-	source
+cub			alphabet	nasality	3		a word list with nasal vowels	source
+cui			alphabet	nothing	1		a word list to measure it	source
+cuk			alphabet	consonant quality, vowel length, stress=	3		a word list with vowel length	source
+cul			alphabet	stress	3		a word list with stress	source
+cux			alphabet	tone?, vowel length?	2		values of the tone marks	source
+cv			alphabet	consonant quality=, stress=	2		a word list of loans	source
+cy			alphabet	vowel length=, stress=	2		loans with a short vowel	file
+cy-south			alphabet	vowel length, consonant quality=, vowel quality	3		a word list with vowel length and vowel quality	source
+cya			alphabet	tone	3		a word list with tone	source
+da	Danish	Latn	alphabet	vowel quality, stress, silent letters, pitch accent	3	lexicon and letter model	compounds outside the lexicon	file
+daa			alphabet	tone	3		a word list with tone	source
+dag			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+dah			alphabet	vowel length, glottal stop, stress	3		a word list with vowel length and the glottal stop	source
+dak			alphabet	stress~	2		a word list with stress for texts without accents	source
+dao			alphabet	tone, consonant quality=, word limits	3		a word list with tone	source
+dar			alphabet	stress=, long consonants	3		a word list with long consonants	source
+dav			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+dcc			abjad	short vowels, long consonants, stress=	3		readings of its own (the Urdu model is used)	file
+ddn			alphabet	tone, vowel length, nasality~	3		a word list with tone and vowel length	source
+ddo			alphabet	stress=, vowel length	3		a word list with vowel length	source
+de	German	Latn	alphabet	vowel length~, stress~, word seams	3	lexicon, compound splitter and letter model	newer loans; compounds outside the lexicon	file
+ded			alphabet	stress?	2		a source for the stress	source
+des			alphabet	tone, stress, nasality	3		a word list with tone and nasal vowels	source
+dga			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+dgc			alphabet	stress~, glottal stop, schwa	3		a word list with the glottal stop and ə	source
+dgi			alphabet	tone	2		a word list with tone	source
+dgr			alphabet	nothing	1		spelling of the hundreds differs, dictionary against Bible	source
+dgz			alphabet	stress, glottal stop	3		a word list with stress and the glottal stop	source
+dhg			alphabet	stress?	2		a source for the stress	source
+dif			alphabet	consonant quality=	1		a word list to measure it	source
+dig			alphabet	nasality, consonant quality=	3		a word list with nasal vowels	source
+din			alphabet	tone, vowel length, vowel quality	3		a word list with tone, vowel length and vowel quality	source
+dis			alphabet	tone	3		a word list with tone	source
+dje			alphabet	tone, vowel length~	3		a word list with tone	source
+dji			alphabet	stress	3		a word list with stress	source
+djj			alphabet	stress=	2		a word list to measure it	source
+djk			alphabet	tone	3		a word list with tone	source
+djr			alphabet	stress?	2		a source for the stress	source
+dlm			alphabet	stress=, consonant quality=	2		a word list with stress	source
+dng			alphabet	tone	3		a word list with tone	source
+dnj			alphabet	nothing	2		values of the signs ‑ ꞊ in the older spellings	source
+dnw			alphabet	vowel quality~	2		a word list	source
+dob			alphabet	stress?	2		a source for the stress	source
+doi			abugida	inherent vowel=, tone, consonant quality	3		a word list with tone	source
+dop			alphabet	tone	3		a word list with tone	source
+dsb			alphabet	stress~, vowel quality	3		a word list with vowel quality	source
+dso			abugida	not known	1		-	estimate
+dtp			alphabet	stress?, glottal stop~, consonant quality=	2		a source for the stress	file
+dty			abugida	inherent vowel=	2		number words and sounds described for Doteli	source
+dua			alphabet	tone~, consonant quality=	2		-	source
+dum			alphabet	vowel length, schwa	3		a dated and placed standard	source
+duu			alphabet	tone	3		a word list with tone	source
+dv			abugida	stress=	1		-	file
+dwr		Latn+Ethi	mixed	pitch accent, vowel length~, long consonants~	3		number words	source
+dwu			alphabet	stress?	2		a longer text; a source for the stress	source
+dwy			alphabet	stress	3		a word list with stress	source
+dyi			alphabet	tone	3		a word list with tone	source
+dyo			alphabet	nothing	2		a source for the stress	source
+dyu			alphabet	tone	3		a word list with tone; written tone is dropped	file
+dz			abugida	inherent vowel=, tone=, silent letters=	2		register of second syllables	file
+dzg			alphabet	tone	3		a word list with tone	source
+ebr			alphabet	nothing	1		number words	source
+ecy		Latn+Cprt	mixed	consonant quality=, vowel length, stress?, unwritten vowels=	3		the language is not understood	source
+ee			alphabet	tone	3		a word list with tone	file
+efi			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+egl			alphabet	nothing	2		other towns than Bologna	source
+egy			alphabet	short vowels, stress?	3		number words	source
+eko			alphabet	tone	3		a word list with tone	source
+el	Greek	Grek	alphabet	consonant quality=, unwritten vowels~	1	rules with stress	glide or full vowel in learned words	file
+emi			alphabet	nothing	1		a word list to measure it	source
+emk			alphabet	tone	3		a word list with tone	source
+emy			mixed	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+en	English	Latn	alphabet	vowel quality, stress, silent letters	3	lexicon, sentence model and letter model for unknown words	names and words outside the lexicon	file
+end			alphabet	stress	2		a source on stress	source
+enl			alphabet	stress?, vowel length~	2		a way to tell the older spelling from the new	source
+enm			alphabet	vowel length, vowel quality, consonant quality=	3		a word list with vowel length and vowel quality	source
+enq			alphabet	tone	3		a word list with tone	source
+eo	Esperanto	Latn	alphabet	stress=	1	rules with stress	-	file
+eri			alphabet	nasality, consonant quality, stress?	3		a description of the sounds	source
+es	Spanish	Latn	alphabet	stress=	2	rules with stress	-	file
+ese			alphabet	stress=, consonant quality=	2		a separate file for the spelling of Peru	source
+esu			alphabet	long consonants=	1		exceptions before inflection	source
+et	Estonian	Latn	alphabet	vowel length~, long consonants, consonant quality	3	rules with stress	third length and soft consonants by word	file
+ett		Latn+Ital	alphabet	vowel length?, unwritten vowels	3		number words	source
+etu			alphabet	nothing	1		a page that pairs letters and sounds	source
+eu			alphabet	stress	3		a word list with stress	source
+eve			alphabet	vowel length, stress, vowel quality	3		a word list with vowel length, stress and vowel quality	source
+evn			alphabet	vowel length, stress~	3		a word list with vowel length	source
+ewo			alphabet	tone~, spelling not fixed~	2		-	source
+ext			alphabet	stress=, spelling not fixed	2		the several spellings	file
+fa			abjad	short vowels, long consonants, stress=	3		single words without a sentence	file
+faa			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+fad			alphabet	stress?	2		number words	source
+fag			alphabet	stress?	2		number words	source
+fan			alphabet	tone, spelling not fixed	3		a word list with tone	source
+fax			alphabet	stress=	2		a source for the stress	source
+fbl			alphabet	stress=	2		number words	source
+ff			alphabet	glottal stop=, stress?	2		number words by region	file
+ffm			alphabet	nothing	1		regional tens	source
+fi	Finnish	Latn	alphabet	stress=, long consonants~	2	rules with stress and word lists	the consonant doubled between words; compounds	file
+fia			alphabet	tone, spelling not fixed	3		a word list with tone	source
+fit			alphabet	nothing	1		-	source
+fj			alphabet	vowel length~, stress=	3		a larger word list with macrons	file
+fkv			alphabet	nothing	1		-	source
+flr			alphabet	tone	3		a word list with tone	source
+fmp			alphabet	vowel quality	3		a word list with ɛ and ɔ	source
+fo			alphabet	vowel length=, vowel quality=, consonant quality=, stress=	1		the seam of compounds	file
+fon			alphabet	tone	3		a word list with tone; tone sandhi	file
+for			alphabet	pitch accent, vowel quality	3		a word list with accent and vowel quality	source
+fpe			alphabet	tone~	1		a word list with tone for plain text	source
+fr	French	Latn	alphabet	silent letters=, stress=	2	rules and word list	words with two readings (est, fils) without a sentence model in the package	file
+frd			alphabet	stress~, vowel quality=, glottal stop=	2		number words	source
+fro			alphabet	vowel quality	3		a word list with vowel quality	source
+frp			alphabet	stress=, spelling not fixed	2		a value for each dialect	file
+frp-orb			alphabet	stress=, silent letters=	2		one value for each letter although the dialects differ	file
+frr			alphabet	vowel quality~, stress~	2		a word list of one dialect	source
+frr-mooring			alphabet	stress~, consonant quality=	2		a word list of this dialect	source
+frr-sylt			alphabet	stress=, schwa	3		any printed description of the sounds	source
+frs			alphabet	vowel quality, vowel length, stress	3		a word list with vowel quality and vowel length	source
+fud			alphabet	stress, vowel length~, glottal stop~	3		a source for the stress; a larger word list with vowel length	source
+fue			alphabet	not known	1		number words	estimate
+fuf			alphabet	stress?	2		a source for the stress	source
+fuh			alphabet	not known	1		number words above 2000	estimate
+fui			alphabet	-	0		a list of numbers	source
+fuq			alphabet	nothing	1		central number words	source
+fur			alphabet	vowel quality, vowel length, consonant quality=	3		a word list with vowel quality and vowel length	source
+fuv		Latn+Arab	alphabet	stress?	2		a source for the stress	source
+fvr			alphabet	nothing	1		number words	source
+fy			alphabet	vowel quality~, vowel length=, stress=	2		a word list with the broken vowels	file
+ga			alphabet	vowel length~, unwritten vowels=, silent letters=, stress=	2		files for Munster and Ulster	file
+gaa			alphabet	tone, nasality~	3		a word list with tone	source
+gag			alphabet	stress=, consonant quality=	2		loan words with other stress	source
+gah			alphabet	tone	3		a word list with tone	source
+gan	Gan	Hani	characters	word signs, word limits	3	character table with the choice of the Mandarin reader	native function words; rare characters	file
+gaq			abugida	vowel quality	3		a primer with the letter values	source
+gaw			alphabet	stress?	2		a source for the stress	source
+gax			alphabet	tone, stress, vowel quality=	3		a word list with tone and stress	source
+gay			alphabet	schwa, vowel length, nasality	3		a word list with ə, vowel length and nasal vowels	source
+gbl			abugida	schwa	3		a description of the sounds	source
+gbm			abugida	inherent vowel=, stress=	2		a letter table for Garhwali of its own	source
+gcf			alphabet	stress=	1		a word for a million	file
+gcr			alphabet	stress=	1		number words 70 and 90	file
+gd			alphabet	unwritten vowels=, silent letters=, consonant quality=, stress=	2		the dialects differ; a word list of one dialect	file
+gde			alphabet	tone	3		a word list with tone	source
+gej			alphabet	tone	3		a word list with tone	source
+gel			alphabet	tone	3		a word list with tone	source
+gem-pro			alphabet	stress=	2		number words	file
+gez			abugida	unwritten vowels=, long consonants, stress~	3		a word list with long consonants	source
+gge			alphabet	stress	3		a word list with stress	source
+ghs			alphabet	stress?	2		a source for the stress	source
+gil			alphabet	consonant quality~, pitch accent	3		the words that keep t before i	source
+gjn			alphabet	tone	3		a word list with tone	source
+gkp			alphabet	tone	3		a word list with tone	source
+gl			alphabet	vowel quality, stress=	3		open and closed e o by word	file
+gld			alphabet	vowel length, stress	3		a word list with vowel length	source
+glk			alphabet	unwritten vowels, stress, short vowels~	3		a word list with stress	source
+glv			alphabet	vowel length, vowel quality, consonant quality	3		a word list with vowel length and vowel quality	source
+gmh			alphabet	vowel length~, vowel quality	3		a word list with vowel quality	source
+gml			alphabet	vowel length	3		a word list with vowel length	source
+gmq-pro		Latn+Runr	alphabet	stress=	1		number words	file
+gmv		Latn+Ethi	mixed	pitch accent, vowel length~, long consonants~	3		a word for zero	source
+gmy		Latn+Linb	mixed	consonant quality, vowel length	3		a word list with vowel length	source
+gn			alphabet	nasality=, stress=	2		loans	file
+gng			alphabet	tone	3		a word list with tone	source
+gnn			alphabet	stress	3		a word list with stress	source
+gnw			alphabet	stress?, nasality~	2		a source for the stress	source
+goa			alphabet	nothing	1		a phonology of Guro	source
+gof		Latn+Ethi	mixed	pitch accent, vowel length~, long consonants~	3		a word for zero	source
+goh			alphabet	vowel length~	2		a dictionary with length marks	source
+gon		Deva+Telu+Gonm+Gong	abugida	vowel length, inherent vowel=	3		a word list with vowel length	source
+gor			alphabet	consonant quality~, glottal stop~	1		a source that ties the implosives to letters	source
+gos			alphabet	stress	3		a word list with stress	source
+got		Latn+Goth	alphabet	vowel length, vowel quality=	3		a word list with vowel length	source
+grc			alphabet	vowel length	3		a word list with vowel length	source
+grc-byz			alphabet	nothing	1		a word for 0	source
+grc-koine			alphabet	nothing	1		a word for 0	source
+grc-koine4			alphabet	nothing	1		a word for 0	source
+grt			alphabet	vowel quality	3		the end of the verb stem	source
+gsw			alphabet	vowel length~, spelling not fixed	2		texts in looser spellings	file
+gu	Gujarati	Gujr	abugida	inherent vowel=, vowel quality, stress=	3	rules with stress	open and closed e o by word	file
+gub			alphabet	stress=, consonant quality=	1		-	source
+guc			alphabet	nothing	2		value of the vowels by region	source
+gue			alphabet	unwritten vowels~, consonant quality=	1		a word list to measure it	source
+guf			alphabet	stress	3		a word list with stress	source
+guh			alphabet	stress	3		a word list with stress	source
+gum			alphabet	stress?	2		a source for the stress	source
+guo			alphabet	stress	3		a word list with stress	source
+gup			alphabet	stress	3		a word list with stress	source
+guq			alphabet	stress?	2		a page in Spanish with sounds and stress	source
+gur			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+guu			alphabet	nasality~, schwa	3		a word list with nasal vowels and ə	source
+guw			alphabet	tone, consonant quality=	3		a word list with tone	source
+gux			alphabet	tone, vowel quality	3		a word list with tone	estimate
+guz			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+gva			alphabet	stress?	2		a source for the stress	source
+gvf			alphabet	tone, stress	3		a word list with tone	source
+gvl			alphabet	tone	3		a word list with tone; a description of the sounds of Gulay	source
+gvn			alphabet	stress	3		a word list with stress	source
+gvr			abugida	inherent vowel=, tone~	2		a rule for writers who mark every bare consonant	source
+gvs			alphabet	stress~, vowel length	3		a word list with vowel length	source
+gwc			abjad	short vowels~, tone~	1		a text with vowel signs	file
+gwi			alphabet	nothing	1		dialect words for the numbers (Alaska)	source
+gwr			alphabet	tone, vowel length=	3		a word list with tone	source
+gym			alphabet	stress, consonant quality	3		a word list with stress	source
+gyr			alphabet	stress?, schwa~	2		a source for the stress	source
+ha	Hausa	Latn	alphabet	tone, vowel length	3	rules	a word list with tone and length	file
+hac			alphabet	unwritten vowels=, stress	3		a source for the unwritten vowel and the stress	source
+hai			alphabet	spelling not fixed~	1		a way to tell the spellings apart	source
+hak			alphabet	tone=	1		in Chinese characters: rare characters, the reading of a character outside the word list	file
+haw			alphabet	glottal stop~, vowel length~, stress=	3		words outside the list in texts without ʻokina and kahakō	file
+hay			alphabet	tone	3		a word list with tone; number words	source
+hch			alphabet	tone	3		a word list with tone	source
+hdy			alphabet	pitch accent	3		a word for zero; a word list with the accent	source
+hea			alphabet	tone=	1		a word list to measure it	source
+heg			alphabet	stress?, glottal stop~	2		a source for the stress	source
+her			alphabet	tone, consonant quality=	3		a word list with tone	source
+hi	Hindi	Deva	abugida	inherent vowel=, stress=	2	rules with stress	the dropped vowel in compounds	file
+hif			alphabet	consonant quality, vowel length~	3		a word list with retroflex stops	source
+hil			alphabet	stress~, glottal stop~	3		words outside the root list	source
+hit		Latn+Xsux	mixed	word signs, stress=	3		word signs with their Hittite reading	source
+hla			alphabet	vowel length, vowel quality	3		a word list with vowel length and vowel quality	source
+hlb			abugida	inherent vowel=	2		a word list to measure it	source
+hmd			alphabet	nothing	1		a word list; a table of the rimes	source
+hmo			alphabet	stress=	2		stress by the parts of the word	source
+hnd			abjad	short vowels, long consonants	3		a word list with the short vowels and long consonants	source
+hne			abugida	inherent vowel=	2		a source for the stress	source
+hni			alphabet	nothing	1		a word list to measure it	source
+hnj			alphabet	tone=	1		whether speakers change more tones than they write	source
+hnn		Latn+Hano	mixed	stress, consonant quality~	3		a word list with stress	source
+hno			abjad	short vowels, long consonants	3		a word list with the short vowels and long consonants	source
+hns			alphabet	consonant quality~, nasality	3		a word list with nasal vowels	source
+hoc			abugida	vowel length, inherent vowel=	3		the spelling in Warang Citi and in Devanagari	source
+hoj			abugida	inherent vowel~	2		a source for the stress	source
+hop			alphabet	stress~, tone	3		a key to the Bible spelling	source
+hot			alphabet	stress~	2		a word list with stress	source
+hr	Croatian	Latn	alphabet	stress, vowel length, pitch accent	3	rules with stress list	accent of words outside the list	file
+hrw			alphabet	glottal stop, stress, vowel quality	3		a word list with the glottal stop and vowel quality	source
+hrx			alphabet	vowel length~, stress=	2		the spellings differ	file
+hsb			alphabet	stress~	2		a list of loans with stress	source
+hsn	Xiang	Hani	characters	word signs, word limits	3	character table with the choice of the Mandarin reader	native function words; rare characters	file
+ht			alphabet	stress=	1		nasal vowels beside m n	file
+hto			alphabet	not known	1		numerals above 20	estimate
+hts			alphabet	tone, stress?, vowel length~	3		-	source
+hu	Hungarian	Latn	alphabet	stress=, consonant quality=	1	rules with stress	the seam of compounds	file
+hub			alphabet	nasality, vowel quality, stress	3		a word list with nasal vowels and vowel quality	source
+hui			alphabet	tone, consonant quality=	3		a word list with tone	source
+hur			alphabet	stress=	2		Island and Upriver spellings	source
+hus			alphabet	stress=	2		texts without accents lose length	source
+huu			alphabet	stress~	2		a list of the suffixes that move the stress	source
+huv			alphabet	tone~	1		numbers above 100	source
+hvn			alphabet	schwa, long consonants	3		a word list with ə and long consonants	source
+hy	Armenian (Eastern)	Armn	alphabet	unwritten vowels=, stress=	2	rules with stress	the unwritten ə in compounds	file
+hyw	Armenian (Western)	Armn	alphabet	unwritten vowels=, stress=	2	rules with stress	the unwritten ə in compounds	file
+ia			alphabet	stress~, consonant quality~	2		a list of words with stress on the third syllable from the end	source
+ian			alphabet	stress=	2		a word list with stress	source
+iba			alphabet	glottal stop, schwa	3		a word list with the glottal stop and ə	source
+ibb			alphabet	tone, vowel quality~	3		a word list with tone	source
+ibd			alphabet	spelling not fixed	1		a present-day spelling guide	source
+ibl			alphabet	stress, glottal stop, schwa~	3		a word list with stress and the glottal stop	source
+iby			alphabet	tone, nasality	3		a text; a word list with tone	source
+id	Indonesian	Latn	alphabet	schwa, stress=	3	rules with stress and word list	e or ə in words outside the list	file
+idu			alphabet	tone	3		a word list with tone	source
+ie			alphabet	stress=	2		-	source
+ifb			alphabet	schwa, vowel length~	3		texts with macrons	source
+ife			alphabet	tone~	2		number words	source
+ifk			alphabet	vowel length, stress	3		a word list with vowel length	source
+ig			alphabet	tone~, vowel quality~	3		tone of all but 43 frequent words; vowels that merge across words	file
+igb			alphabet	tone	3		a word list with tone	source
+ige			alphabet	tone	3		a word list with tone	source
+igl			alphabet	tone~	1		a word list with tones for text without marks	source
+ign			alphabet	nothing	2		-	source
+ii			syllabary	nothing	1		number words	file
+ijc			alphabet	tone	2		a word list with tone	source
+ijn			alphabet	tone, nasality (in part)	3		a word list with tone; number words	source
+ikk			alphabet	tone	3		the vowels ị ụ by area	source
+ikw			alphabet	tone	3		a word list with tone	source
+ilo			alphabet	stress~	3		words outside the root list; reduplication	source
+inb			alphabet	not known	1		a word list to measure it	estimate
+ine-pro			alphabet	nothing	1		number words	file
+inh			alphabet	vowel quality	3		a word list with vowel quality	source
+int			abugida	schwa	3		a text; the reduced syllables; number words	source
+io			alphabet	stress=	2		-	source
+ipi			alphabet	tone~, stress?	2		phonology of tone and stress	source
+ipk			alphabet	consonant quality=	1		a source for the stress	source
+irk			alphabet	tone	3		a word list with tone	source
+is			alphabet	vowel length=, consonant quality=, stress=	1		the seam of compounds	file
+ish			alphabet	tone	3		a word list with tone	source
+isv		Latn+Cyrl	alphabet	stress	3		a word list with stress	source
+it	Italian	Latn	alphabet	stress~, vowel quality, consonant quality~	3	rules with stress and word lists	open and closed e o and stress of words outside the lists	file
+itc-ola			alphabet	vowel length, consonant quality=, long consonants	3		a word list with vowel length and long consonants	source
+itz			alphabet	stress=	1		native numbers above 4	source
+iu		Latn+Cans	mixed	stress=	1		number words	file
+ium			alphabet	vowel quality=	1		number words	source
+ivv			alphabet	stress=, schwa	3		a word list with ə	source
+iws			alphabet	stress?	2		a word list to measure it	source
+ixl			alphabet	stress=	2		rules of the other two towns	source
+izh			alphabet	unwritten vowels~	1		-	source
+izz			alphabet	tone~, vowel quality~	2		a table of the letters	source
+ja	Japanese	Jpan	mixed	word signs, pitch accent, word limits	3	dictionary and sentence model	readings of names; characters with two readings	file
+jaa			alphabet	nasality, consonant quality=, stress	3		a word list with nasal vowels	source
+jac			alphabet	stress=	1		native numbers above 7	source
+jae			alphabet	tone~, stress	3		a word list with stress	source
+jam			alphabet	stress~, spelling not fixed	2		text in English spelling	file
+jao			alphabet	stress	3		a word list with stress	source
+jax			alphabet	schwa, stress=	3		which e is ə	file
+jay			alphabet	nothing	1		a word list to measure it	source
+jbo			alphabet	nothing	2		-	source
+jen			alphabet	tone, vowel quality, consonant quality	3		a word list with tone and breathy vowels	source
+jib			alphabet	vowel quality, tone	3		a word list with vowel quality and tone	source
+jic			alphabet	stress?	2		a source for the stress	source
+jii			alphabet	vowel quality, stress?	3		any second source for letters	source
+jiv			alphabet	nasality, stress	3		a word list with nasal vowels	source
+jje			alphabet	consonant quality=, long consonants~	1		tense consonants at the seam of compounds	file
+jml			abugida	inherent vowel, vowel length	3		a rule for the vowel inside a word	source
+jnj		Latn+Ethi	mixed	tone~, vowel length~, long consonants~	2		a table of the first and sixth order	source
+jra			alphabet	glottal stop=, vowel length=	1		a word list to measure it	source
+jv			alphabet	schwa, vowel quality=, stress=	3		words with e outside the list	file
+jv-java			abugida	word limits, vowel quality~	3		word splitting for running aksara	source
+jvn			alphabet	schwa, consonant quality=	3		a word list with ə	source
+ka	Georgian	Geor	alphabet	stress=	1	rules with stress	-	file
+kaa			alphabet	stress=	2		-	file
+kaa-cyrl			alphabet	stress=	2		-	source
+kab			alphabet	consonant quality=, unwritten vowels=	2		emphatic r	file
+kac			alphabet	tone, glottal stop	3		a word list with tone and the glottal stop	source
+kai			alphabet	tone, vowel length, schwa=	3		a word list with tone and vowel length	source
+kaj			alphabet	tone	3		a word list with tone	source
+kam			alphabet	tone, vowel length~	3		a source that sets letters against sounds	file
+kaq			alphabet	nasality, stress?	3		a word list with nasal vowels	source
+kaw			alphabet	stress=, schwa~	2		-	source
+kbc			alphabet	stress, consonant quality=	3		a word list with stress	source
+kbd			alphabet	stress~, vowel quality	3		a list of endings outside the stem	source
+kbl			alphabet	tone, vowel quality	3		a word list with tone	source
+kbm			alphabet	stress	3		a word list with stress	source
+kbp			alphabet	tone, consonant quality=	3		a word list with tone	source
+kbq			alphabet	stress?	2		number words	source
+kbr		Latn+Ethi	mixed	tone, long consonants~	3		a word list with tone	source
+kby			alphabet	tone, consonant quality=, vowel quality	3		a word list with tone and vowel quality	source
+kca			alphabet	vowel length	3		a mark that tells Shuryshkar from Kazym texts	source
+kcg			alphabet	tone	3		a word list with tone	source
+kck			alphabet	tone~, consonant quality	3		a word list with the breathy stops	source
+kde			alphabet	tone	3		a word list with tone	source
+kdh			alphabet	tone~	1		number words	source
+kdj			alphabet	tone, vowel quality~	3		a word list with tone	source
+kdt			abugida	tone, consonant quality=, word limits	3		a word list with tone	source
+kea			alphabet	stress~, nasality=	2		verbs with final stress	file
+kek			alphabet	stress~	2		a list of the clitics	source
+ken			alphabet	tone=, vowel quality=	1		a longer text to check	file
+kew			alphabet	tone, stress, nasality, consonant quality=	3		a word list with tone and nasal vowels	source
+kfc			abugida	consonant quality=	1		a word list to measure it	source
+kff			abugida	vowel length	3		-	source
+kfr			abugida	inherent vowel=, consonant quality~	2		numbers from 11	source
+kfy			abugida	inherent vowel=, vowel length~	2		a source for the stress	source
+kfz			alphabet	vowel quality, stress?	1		a word list with ʌ	source
+kge			alphabet	glottal stop	3		a list of words that keep the last k	source
+kgj			abugida	inherent vowel~, vowel quality	3		a list with ɛ; the vowel of the last letter	source
+kgp			alphabet	consonant quality=	1		dialect choice for the nasals	source
+kha			alphabet	vowel length	3		a word list with vowel length	source
+khb			abugida	nothing	1		the Tai Tham spelling	file
+khn			abugida	inherent vowel=, consonant quality	3		numbers 31-99	source
+khq			alphabet	nothing	1		word between hundreds and the rest	source
+khr			abugida	schwa	3		a word list with ə	source
+khs			alphabet	stress?	2		a source for the stress	source
+kht			abugida	tone~	1		number words in the script	source
+khz			alphabet	consonant quality~	1		number words above 100	source
+ki			alphabet	tone, vowel length	3		a word list with tone and length	file
+kij			alphabet	stress~	2		a word list with stress	source
+kiw			alphabet	tone, vowel length~	3		a word list with tone	source
+kix			alphabet	tone~	1		the primer has other number words and no tones	source
+kjb			alphabet	stress=	1		native numbers 381 to 399 and above 400	source
+kje			alphabet	consonant quality=, glottal stop, stress	3		a word list with the glottal stop and stress	source
+kjg			abugida	tone, glottal stop=	3		the Latin alphabet used in Laos	source
+kjh			alphabet	stress=	1		a source for the stress	source
+kjl			abugida	inherent vowel, vowel length~, tone	3		a rule for the vowel of the last letter	source
+kjn			alphabet	stress	3		a word list with stress	source
+kjs			alphabet	tone, stress	3		a word list with tone	source
+kk	Kazakh	Cyrl	alphabet	vowel quality=, stress=	2	rules with stress	the glides under и and у	file
+kk-arab			alphabet	vowel quality, stress=	3		a word list with vowel quality	source
+kk-latn			alphabet	vowel quality, spelling not fixed	3		alphabet chosen for the whole text	source
+kkh			abugida	inherent vowel, word limits	3		a word list to measure it	source
+kkj			alphabet	tone	3		a word list with tone	source
+kky			alphabet	stress=, consonant quality=	2		a word list to measure it	source
+kl			alphabet	vowel quality=, consonant quality=	1		number words above 12	file
+kld			alphabet	stress=	2		number words	source
+klj			alphabet	stress=	1		three lengths in the long vowels	estimate
+kln			alphabet	tone, vowel quality, vowel length~	3		a word list with tone and vowel quality	source
+klt			alphabet	stress?	2		number words	source
+klv			alphabet	consonant quality=, stress	3		a word list with stress	source
+km	Khmer	Khmr	abugida	word limits, unwritten vowels, silent letters~	3	lexicon and syllable rules	words outside the lexicon	file
+kma			alphabet	tone, vowel quality=, nasality=	3		a word list with tone	source
+kmb			alphabet	tone	3		a word list with tone; nasal harmony	file
+kmc			alphabet	nothing	1		a word for zero	source
+kmg			alphabet	stress?	2		a source for the stress	source
+kmh			alphabet	stress	3		a word list with stress	source
+kmo			alphabet	glottal stop	3		a word list with the glottal stop	source
+kn	Kannada	Knda	abugida	stress=	1	rules with stress	-	file
+knc			alphabet	tone, consonant quality=	3		a word list with tone	source
+kne			alphabet	stress, glottal stop, schwa~	3		a word list with stress and the glottal stop	source
+knf			alphabet	stress=	2		a list of prefixes	source
+knj			alphabet	stress=	1		native numbers above 380	source
+ko	Korean	Hang	alphabet	consonant quality=	2	rules and word lists	tense consonants at the seam of compounds	file
+kog			alphabet	vowel quality	3		a word list with vowel quality	source
+koi			alphabet	stress, vowel quality	3		a word list with stress and vowel quality	source
+kok			abugida	inherent vowel=, vowel quality, vowel length~	3		open and closed e o by word	file
+kon			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+koo			alphabet	tone, vowel quality	3		a source for ï ü	source
+kos			alphabet	vowel length, stress?	3		a word list with vowel length	source
+kpe			alphabet	tone~	1		running text	source
+kpf			alphabet	stress?	2		a source for the stress	source
+kpg			alphabet	consonant quality=	1		a source for the stress	source
+kpj			alphabet	vowel quality, stress	3		a word list with vowel quality	source
+kpo			alphabet	tone	3		a word list with tone	source
+kpr			alphabet	stress=	2		number words	source
+kpw			alphabet	stress	3		a word list with stress	source
+kpx			alphabet	stress?	2		number words	source
+kpy			alphabet	stress=	2		a source for the stress	source
+kpz			alphabet	vowel quality=, tone	3		a word list with tone	source
+kqc			alphabet	stress?	2		a source for the stress	source
+kqe			alphabet	glottal stop, vowel length~, stress	3		a list of words that end in a glottal stop	source
+kqf			alphabet	stress=	1		a word list with stress	source
+kqk			alphabet	tone	3		a word list with tone	source
+kqn			alphabet	tone	3		a word list with tone	source
+kqs			alphabet	tone	3		a word list with tone	source
+kqy			alphabet	tone	3		the published alphabet guide	source
+krc			alphabet	stress~	2		endings that look like other endings (-ды, -ма, -са after a vowel)	source
+kri			alphabet	tone	3		a word list with tone	source
+krj			alphabet	stress~, glottal stop	3		a word list with the glottal stop	source
+krl			alphabet	consonant quality~	1		a word list with soft and hard consonants before e	source
+kru			abugida	vowel length, inherent vowel=, glottal stop	3		a word list with vowel length and the glottal stop	source
+ks		Arab+Deva	abjad	short vowels~	2		a vowelled lexicon for bare text	source
+ksb			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+ksd			alphabet	stress=, vowel quality=	2		where o is ɔ	source
+ksf			alphabet	tone~	1		the spelling guide	source
+ksh			alphabet	pitch accent, vowel quality	3		a word list with accent and vowel quality	source
+ksj			alphabet	nasality=	1		a source for the stress	source
+ksr			alphabet	stress?	2		a source for the stress	source
+kss			alphabet	tone	3		a word list with tone	source
+ksw			abugida	nothing	1		tones by dialect	file
+ktb			alphabet	pitch accent	3		a word for zero; a word list with the accent	source
+ktj			alphabet	not known	1		number words	estimate
+ktu			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+ktz			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+ku			alphabet	stress=, consonant quality	3		aspirated against plain stops	file
+ku-cyrl			alphabet	stress=	2		as the Latin file	file
+kua			alphabet	tone	3		letter table with sounds	source
+kud			alphabet	stress?	2		a source for the stress	source
+kue			alphabet	tone, stress?	3		a word list with tone	source
+kuj			alphabet	tone, vowel quality~	3		a word list with tone	source
+kum			alphabet	stress~	2		words of two syllables in -ман and -сан; -быз and -сыз after a vowel	source
+kup			alphabet	stress?	2		a source for the stress	source
+kus			alphabet	tone, vowel quality, nasality, consonant quality=	3		a word list with tone, vowel quality and nasal vowels	source
+kux			alphabet	nothing	1		a word list to measure it	source
+kv			alphabet	nothing	1		-	source
+kvb			alphabet	schwa, stress?	3		which e is ə	file
+kvg			alphabet	stress?	2		the meaning of the accents	source
+kvn			alphabet	vowel length, stress=, consonant quality=	3		value of zh in the Border spelling	source
+kvr			alphabet	vowel quality	3		a word list with vowel quality	source
+kwd			alphabet	consonant quality=	1		a word list to measure it	source
+kwf			alphabet	stress, vowel quality	3		a word list with vowel quality	source
+kwi			alphabet	nothing	1		j by town (ɬ h x)	source
+kwk			alphabet	stress=	2		the number words for each class of things	source
+kxc			alphabet	nothing	1		a word list	source
+kxd			alphabet	glottal stop, stress?	3		a word list with the glottal stop	source
+kxm			abugida	word limits, short vowels	3		a word list with the short vowels	source
+kxv			abugida	vowel length~, glottal stop	3		a source that states the value of the dot	source
+kxw			alphabet	stress?, tone	3		a word list with tone	source
+ky			alphabet	consonant quality=, stress=	2		-	file
+ky-arab			alphabet	vowel quality	3		-	source
+kyc			alphabet	tone	3		a word list with tone	source
+kyf			alphabet	tone	3		a description of the alphabet of Kouya itself	source
+kyq			alphabet	tone	3		a word list with tone	source
+kyu			alphabet	tone~	1		running text in Kayah Li	source
+kyz			alphabet	vowel quality	3		a word list with vowel quality	source
+la	Latin	Latn	alphabet	vowel length, stress=	3	rules with stress and word list	vowel length of words without macrons outside the list	file
+la-eccl			alphabet	stress=	2		stress where the text has no length marks	source
+lac			alphabet	vowel length, tone, stress	3		a word list with vowel length and tone	source
+lad			alphabet	stress~	2		a word list with stress	source
+lag			alphabet	tone, vowel quality	3		the value of ˆ	source
+laj			alphabet	tone, vowel quality~	3		a word list with tone	source
+las			alphabet	tone	3		a word list with tone	source
+lb	Luxembourgish	Latn	alphabet	vowel quality~, stress~, word seams	3	lexicon and letter model	the final n that drops before most consonants	file
+lbe			alphabet	stress~	2		a word list with stress	source
+lbk			alphabet	stress	3		a word list with stress	source
+lbw			alphabet	stress=	2		a word list to measure it	source
+lbx			alphabet	schwa~, stress?	2		a source for the stress	file
+lch			alphabet	tone, vowel length~	3		a word list with accent and tone	source
+lcm			alphabet	nothing	1		a word list to measure it	source
+lcp			abugida	unwritten vowels	3		a word list to measure it	source
+leb			alphabet	tone, vowel length	3		a present-day description	source
+led			alphabet	tone (in part)	2		a word list with tone	source
+lep			abugida	consonant quality=, stress?	2		a source for the stress	source
+leu			alphabet	tone~	2		a word list with stress	source
+lew			alphabet	glottal stop~, vowel quality	2		a word list; a word for zero	source
+lez			alphabet	consonant quality, stress?	3		a dictionary that marks the plain stops	source
+lfn			alphabet	stress=	2		-	source
+lg			alphabet	tone, vowel length=	3		a word list with tone	file
+lgg			alphabet	tone, vowel quality~	3		a word list with tone	source
+lhu			alphabet	nothing	1		a word list to measure it	source
+li			alphabet	pitch accent, spelling not fixed~	3		a word list with accent	source
+lia			alphabet	tone	3		a word list with tone	source
+lid			alphabet	nothing	1		a table of the letters; number words above 100	source
+lif			abugida	nothing	1		number words over 10000	source
+lij			alphabet	vowel length~, stress=	2		long vowels that are not marked	file
+lik			alphabet	tone	3		a word list with tone	source
+lil			alphabet	stress?	2		the vowel changes as rules	source
+liq			alphabet	pitch accent	3		a word for zero; a word list with the accent	source
+lis			alphabet	nothing	1		a word list to measure it	source
+liv			alphabet	pitch accent	3		a word list with accent	source
+ljp			alphabet	schwa~, stress=	1		which final k is said as k	file
+lkt			alphabet	stress~	2		a word for a million	source
+lld			alphabet	stress~, vowel quality	3		a word list with vowel quality	source
+llg			alphabet	consonant quality=, glottal stop=	1		a word list to measure it	source
+llu			alphabet	stress, consonant quality=	3		a word list with stress	source
+lmd			alphabet	tone, schwa	3		a word list with tone and ə	source
+lmo			alphabet	vowel quality	3		a word list with vowel quality	source
+lmp			alphabet	tone	3		a word list with tone	source
+lmy			alphabet	vowel length=	2		a list of prefixed stems	source
+ln			alphabet	tone, vowel quality~	3		a word list with tone; texts without ɛ ɔ	file
+lns			alphabet	tone	3		a word list with tone	source
+lo	Lao	Laoo	abugida	word limits, tone=	3	word list and syllable rules with tone	where a word ends, never measured	file
+lob			alphabet	tone~, nasality, consonant quality=	3		a word list with nasal vowels	source
+lok			alphabet	tone	3		a word list with tone	source
+lol			alphabet	tone~	1		-	source
+lot			alphabet	vowel quality, long consonants, glottal stop, tone	3		a word list with vowel quality, long consonants and the glottal stop	source
+lou			alphabet	spelling not fixed~	1		a source for the stress	source
+loz			alphabet	tone	3		a word list with tone	source
+lrc			alphabet	unwritten vowels, stress?, short vowels~	3		which clusters have the schwa	source
+lsi			alphabet	tone	3		a word list with tone	source
+lsm			alphabet	tone, vowel length~	3		a word list with tone	source
+lt	Lithuanian	Latn	alphabet	stress, vowel length~, pitch accent	3	stress lexicon and stress model	the two accents	file
+ltg			alphabet	pitch accent, vowel quality	3		a word list with accent and vowel quality	source
+lua			alphabet	tone, vowel length~	3		a word list with tone	file
+lub			alphabet	tone	3		a word list with tone	source
+luc			alphabet	nothing	1		number words	source
+lue			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+lun			alphabet	tone	3		a word list with tone	source
+luo			alphabet	tone, vowel quality	3		a word list with tone and vowel set	file
+lus			alphabet	tone, vowel length~	3		a word list with tone	file
+lut			alphabet	nothing	2		-	source
+luy			alphabet	tone, consonant quality~	3		a letter table for each variety	source
+lv	Latvian	Latn	alphabet	vowel quality, pitch accent, stress=	3	rules with stress	open and close e o by word; the tones	file
+lwl			abugida	unwritten vowels=	2		an official spelling	source
+lww			alphabet	consonant quality=, vowel quality=, stress=	2		a word list to measure it	source
+lyn			alphabet	tone	3		a word list with tone	source
+lzz			alphabet	stress~	2		a word list with stress	source
+maa			alphabet	nothing	1		numerals 41 to 59	source
+mad			alphabet	vowel quality=, stress=	1		a source for the stress	file
+maf			alphabet	tone~, consonant quality=	1		tones for text without marks	source
+mag		Deva+Kthi	abugida	inherent vowel=	2		a source for the stress	source
+mah			alphabet	vowel length, vowel quality=, unwritten vowels=	3		a word list with length and vowel height	file
+mai			abugida	inherent vowel=, vowel length=, stress=	2		a source for the shortening of vowels	file
+maj			alphabet	tone	3		a word list with tone	source
+mak			alphabet	stress~	2		a word list with the short endings that do not count for the stress	file
+mam			alphabet	stress=, vowel length	3		a word list with vowel length	source
+map-pro			alphabet	stress=	2		number words	file
+mas			alphabet	tone, vowel quality~	3		a word list with tone	source
+mau			alphabet	tone~, glottal stop~	1		middle tone unmarked	source
+maz			alphabet	tone, stress	3		a word list with tone	source
+mbc			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+mbd			alphabet	stress?, schwa	3		a word list with ə	source
+mbh			alphabet	vowel quality	3		a word list with vowel quality	source
+mbi			alphabet	stress?, glottal stop, schwa, consonant quality=	3		a statement of the spelling	source
+mbl			alphabet	stress, vowel quality	3		a word list with vowel quality	source
+mbs			alphabet	glottal stop~	2		exceptions to the stress rule	source
+mbt			alphabet	glottal stop	3		a list of words that end in a glottal stop	source
+mca			alphabet	stress?	2		a source for the stress	source
+mcb			alphabet	stress?	2		a source for the stress	source
+mcd			alphabet	tone, consonant quality=	3		a word list with tone	source
+mcf			alphabet	stress, consonant quality=	3		a word list with stress	source
+mch			alphabet	vowel length=	1		the Brazilian spelling (ä ö)	source
+mck			alphabet	tone	3		a word list with tone	source
+mcp			alphabet	tone~	1		a word list with tone	source
+mcq			alphabet	stress, consonant quality=	3		a word list with stress	source
+mcr			alphabet	tone, stress	3		a word list with tone	source
+mcu			alphabet	tone, vowel quality~	3		which e is ɛ	source
+mde		Latn+Arab	mixed	tone, short vowels~	3		a text; a word list with tone	source
+mdf			alphabet	schwa	3		a word list with ə	source
+mdh			alphabet	schwa	3		spelling guide	source
+mdj			alphabet	tone (low)	2		a word list with tone	source
+mdr			alphabet	stress=	1		-	file
+mdy			abugida	unwritten vowels=, long consonants, tone	3		a word list with length and tone	source
+med			alphabet	vowel quality, consonant quality	3		a word list with ɪ ʊ and the dentals; number words	source
+mek			alphabet	glottal stop~, stress~	2		a word list with stress and the glottal stops	source
+mel			alphabet	vowel quality~	2		a word list	source
+men			alphabet	tone~, nasality, consonant quality=	3		a word list with nasal vowels	source
+meq			alphabet	tone	3		a word list with tone	source
+mer			alphabet	tone	3		a word list with tone	source
+meu			alphabet	stress=	2		a word list with stress	source
+mev			alphabet	tone~, consonant quality~	1		a word list to measure it	source
+mey			alphabet	stress, consonant quality~, short vowels~	3		a word list with stress	source
+mfa			abugida	consonant quality=	2		a longer text to check	source
+mfb			alphabet	vowel quality	2		a word list; 0 and 12 to 19	source
+mfe			alphabet	consonant quality=	1		a decision on ʦ ʣ before i	source
+mfh			alphabet	tone	3		a description of the alphabet of Matal itself	source
+mfi			alphabet	tone, schwa	3		where e is ə	source
+mfn			alphabet	tone, open vowels outside the root	3		a word list with tone	source
+mfq			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+mfv			alphabet	stress?, vowel quality	3		the value of á against a	source
+mfy			alphabet	stress~, consonant quality=	2		a word list to measure it	source
+mg			alphabet	stress~	2		words in -na without the weak ending	file
+mga			alphabet	consonant quality	3		a list of frequent forms	source
+mgd			alphabet	tone, vowel quality~	3		a word list with tone	source
+mge			alphabet	tone, nasality~	3		a word list with tone	source
+mgh			alphabet	tone	3		letter table for Meetto itself	source
+mgo			alphabet	tone~	1		a longer text to check	source
+mgq			alphabet	tone, consonant quality=	3		a word list with tone	source
+mgv			alphabet	vowel quality, tone, vowel length	3		a word list with vowel quality, tone and vowel length	source
+mhi			alphabet	middle tone	2		a source for the spelling in Uganda	source
+mhl			alphabet	stress=	2		a text of the language	source
+mhn			alphabet	stress=	1		number words	source
+mhr			alphabet	stress~	2		a list of stress exceptions	source
+mi			alphabet	vowel length~, stress=	3		words outside the list in texts without macrons	file
+mic			alphabet	schwa=	1		a source for the stress	source
+mie			alphabet	tone, stress?, nasality=	3		phonology of the town	source
+mif			alphabet	tone	3		whether j is d͡z	source
+mim			alphabet	nasality=, stress?	3		a word list to measure it	source
+min			alphabet	stress=	1		-	file
+miq			alphabet	vowel length~	1		a word list with length	source
+miy			alphabet	tone~	1		value of the diaeresis	source
+mjc			alphabet	stress, tone~, nasality=	3		a word list with stress	source
+mjg			alphabet	vowel quality=	1		a word for zero; a text	source
+mk	Macedonian	Cyrl	alphabet	stress=	2	rules with stress and word list	loans with odd stress	file
+mkj			alphabet	vowel quality, stress?	3		a word list with e and ɛ	source
+mkl			alphabet	tone	3		a word list with tone	source
+mkn			alphabet	stress~, vowel quality~, glottal stop, schwa	3		a word list with the glottal stop and ə	source
+mkw			alphabet	tone, stress?	3		a word list with tone	source
+mkz			alphabet	vowel quality~	2		a word list	source
+ml	Malayalam	Mlym	abugida	consonant quality=, stress=	1	rules with stress	voice in loans	file
+mle			alphabet	stress?, vowel length	3		a phonology of the present spelling	source
+mlp			alphabet	consonant quality=	2		exceptions to the stress rule	source
+mls			alphabet	tone	3		a word list with tone	source
+mmn			alphabet	stress~, glottal stop	3		a list of words that end in a glottal stop	source
+mmo			alphabet	stress?	2		number words	source
+mmr			alphabet	consonant quality~	1		a word for zero	source
+mmx			alphabet	glottal stop	3		a list of words that end in a glottal stop	source
+mn	Mongolian	Cyrl	alphabet	vowel quality=, unwritten vowels=, stress=	2	rules with stress	reduced and lost vowels after the first syllable	file
+mna			alphabet	stress~	2		a word list with stress	source
+mnb			alphabet	stress=	1		the few words with another stress	source
+mnc			alphabet	stress?	2		-	source
+mnh			alphabet	tone	3		a word list with tone	source
+mni			abugida	tone, stress=	3		a word list with tone	file
+mnk			alphabet	tone	3		a word list with tone	source
+mns			alphabet	vowel length~, consonant quality~, unwritten vowels~	1		-	source
+mnv			alphabet	vowel length~	0		a word list to measure it	source
+mnw			abugida	tone=, vowel quality, inherent vowel=, silent letters=	3		a word list; the spelling is historical	file
+moa			alphabet	tone, consonant quality=	3		value of = and of the signs after a word	source
+moe			alphabet	vowel length~, stress?, unwritten vowels	3		a word list with length; stress and dropped vowels	file
+moh			alphabet	nothing	2		numbers from 10,000	source
+mop			alphabet	stress=	1		the published phonology, which was not read	source
+mor			alphabet	tone, consonant quality=	3		a word list with tone	source
+mos			alphabet	tone, vowel quality~	3		a word list with tone	file
+moz			alphabet	tone	3		a word list with tone	source
+mpg			alphabet	tone	3		a word list with tone	source
+mph			alphabet	stress?	2		a source for the stress	source
+mpj			alphabet	nothing	1		a word list to measure it	source
+mpm			alphabet	tone	3		a word list with tone	source
+mpp			alphabet	stress?, vowel length	3		a word list with vowel length	source
+mps			alphabet	tone, nasality~, consonant quality=	3		a word list with tone	source
+mpt			alphabet	tone	3		a word list with tone	source
+mpx			alphabet	nothing	1		a word list to measure it	source
+mqb			alphabet	tone~	1		whether c j are t͡s d͡z	source
+mqj			alphabet	glottal stop, stress~	3		a word list with the glottal stop	source
+mqs			alphabet	stress=, schwa~	1		words with irregular stress	source
+mr	Marathi	Deva	abugida	inherent vowel=, consonant quality, stress=	3	rules with stress	ts dz against tʃ dʒ by word	file
+mrh			alphabet	tone~	1		value of y, tones	source
+mrj			alphabet	stress~	2		a list of exceptions to the stress rule	source
+mro			alphabet	tone	3		a word list with tone	source
+ms	Malay	Latn	alphabet	schwa, stress=	3	rules with stress and word list	e or ə where Malay differs from Indonesian	file
+msb			alphabet	stress~, glottal stop	3		a word list with the glottal stop	source
+msc			alphabet	tone	3		a word list with tone	source
+msk			alphabet	glottal stop, short vowels, stress	3		a word list with the glottal stop and the short vowels	source
+msm			alphabet	stress, schwa, glottal stop	3		a word list with stress, ə and the glottal stop	source
+mt			alphabet	vowel length=, stress=, vowel quality	3		a word list with length	file
+mta			alphabet	glottal stop~, vowel quality=	2		allophones checked by ear or list	source
+mto			alphabet	stress?, tone	3		a word list with tone	source
+mtp			alphabet	stress~	2		a list of the unstressed endings	source
+mtq			alphabet	nothing	1		the tone marks of the newspaper spelling	source
+mtr			abugida	inherent vowel=, consonant quality	3		a source for the stress	source
+mua			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+mup			abugida	schwa, consonant quality=	3		a word list with ə	source
+mur			alphabet	tone, consonant quality=	3		a word list with tone	source
+mus			alphabet	vowel length, vowel quality, pitch accent	3		a word list with vowel length, vowel quality and accent	source
+muy			alphabet	tone, vowel quality	3		a phonology	source
+mva			alphabet	stress~	2		a word list with stress	source
+mvi			syllabary	pitch accent, word signs	3		number words; words written with characters	file
+mwf			alphabet	stress, consonant quality=	3		a word list with stress	source
+mwl			alphabet	vowel quality, schwa	3		a word list with vowel quality and ə	source
+mwm			alphabet	nothing	1		a word list with tone	source
+mwp			alphabet	vowel length, stress	3		a word list with vowel length and stress	source
+mwv			alphabet	stress=	1		which final k is said as k; number words	file
+mww			alphabet	tone=	1		whether speakers change more tones than they write	source
+mxb			alphabet	stress?, vowel quality, nasality=	3		phonology of the town	source
+mxc			alphabet	tone~	1		number words of Manyika	source
+mxt			alphabet	tone	3		a word list with tone	source
+mxv			alphabet	tone, nasality=	3		a word list with tone	source
+my	Burmese	Mymr	abugida	word limits, consonant quality, vowel quality~	3	word list and syllable rules with tone	voicing inside compounds	file
+myk			alphabet	tone, consonant quality=	3		a word list with tone	source
+myu			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+myv			alphabet	nothing	1		-	source
+myw			alphabet	stress, unwritten vowels=	3		a word list with stress	source
+myx			alphabet	tone, vowel length~	3		a word list with tone	source
+mza			alphabet	tone~	1		a description of this town	source
+mzb			alphabet	stress?	2		a description of the sounds	source
+mzi			alphabet	tone	3		a word list with tone	source
+mzk			alphabet	tone	3		a word list with tone	source
+mzq			alphabet	glottal stop, stress?	3		a word list with the glottal stop; number words	source
+nab			alphabet	stress	3		a word list with stress	source
+naf			alphabet	stress?	2		a source for the stress	source
+nag			alphabet	schwa, stress?	3		which words have ə	source
+nak			alphabet	stress?	2		a source for the stress	source
+nal			alphabet	nothing	1		number words above 100; a source for vowel length	source
+nan			alphabet	tone=	2		Chinese characters are not read; where tone groups end	file
+nap			alphabet	vowel quality, stress~, long consonants=	3		open and closed e o by word	file
+naq			alphabet	tone, consonant quality=	3		a word list with tone	source
+nas			alphabet	stress~	2		a word list with stress	source
+nb	Norwegian Bokmål	Latn	alphabet	vowel length=, stress~, tone, silent letters~	3	lexicon and letter model	loans and names; compounds	file
+nba			alphabet	tone	3		a word list with tone	source
+nce			alphabet	stress	3		a word list with stress	source
+nch			alphabet	vowel length, consonant quality=	3		long vowels	source
+nci			alphabet	vowel length, glottal stop~, consonant quality~	3		a word list with vowel length	source
+nck			alphabet	stress?	2		a source for the stress	source
+ncl			alphabet	glottal stop	3		a word list with the glottal stop	source
+ncu			alphabet	tone	3		a word list with tone	source
+ndc			alphabet	tone~	1		number words	source
+nde			alphabet	tone, consonant quality=	3		a word list with tone	source
+ndo			alphabet	tone, consonant quality=	3		letter table with sounds	source
+nds			alphabet	vowel length~, vowel quality~, stress=	2		a file for each dialect group	file
+ne	Nepali	Deva	abugida	inherent vowel, stress=	3	vowel model, rules with stress	verbs and nouns that end alike	file
+new			abugida	stress=	1		-	file
+nfa			alphabet	glottal stop, consonant quality=, long consonants	3		a word list with the glottal stop and long consonants	source
+ngb			alphabet	tone	3		a word list with tone	source
+ngh			alphabet	tone, schwa	3		an open list of the letters	source
+ngi			alphabet	tone, vowel length	3		a text; a word list	source
+ngl			alphabet	tone	3		running text	source
+ngu			alphabet	vowel length	3		a word list with vowel length	source
+nhd			alphabet	nasality=, stress=	2		number words from 5	source
+nhe			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+nhg			alphabet	vowel quality~, stress?	2		a source for the stress	source
+nhi			alphabet	vowel length	3		a word list with vowel length	source
+nhn			alphabet	vowel length	3		a word list with vowel length	source
+nho			alphabet	nothing	2		a word list to measure it	source
+nhr			alphabet	tone~	1		a word list with tone	source
+nhu			alphabet	tone	3		a word list with tone	source
+nhw			alphabet	vowel length, consonant quality=	3		long vowels	source
+nhx			alphabet	nothing	2		-	source
+nhy			alphabet	vowel length, glottal stop	3		a letter table for this variety	source
+nia			alphabet	consonant quality~, glottal stop~, stress=	1		a stress statement in a grammar	source
+nii			alphabet	consonant quality, stress	3		a word list with stress	source
+nij			alphabet	glottal stop, vowel quality, stress=	3		a decision on the final glottal stop	source
+nio			alphabet	consonant quality, stress~	3		value of ҫ	source
+nit			abugida	consonant quality=	1		a source for the stress	source
+niu			alphabet	vowel length~	2		a list of later loans with t	source
+niv			alphabet	stress	3		a word list with stress	source
+njo			alphabet	tone, glottal stop	3		a word list with tone and the glottal stop	source
+nkr			alphabet	stress?	2		a source for the stress	source
+nku			alphabet	tone, nasality, consonant quality=	3		a word list with tone and nasal vowels	source
+nl	Dutch	Latn	alphabet	stress~, vowel quality=, word seams	3	rules with stress and word lists	the seam of compounds	file
+nlg			alphabet	consonant quality=	1		a word list to measure it	source
+nlv			alphabet	vowel length in plain spelling	1		a list of numbers	source
+nmy			alphabet	nasality, tone~	3		a word list with nasal vowels	source
+nmz			alphabet	tone	3		the tones of the dictionary of 2013	source
+nn			alphabet	stress=, vowel length~, pitch accent, vowel quality	3		a fallback on the Bokmål word list and model; a compound splitter	source
+nna			alphabet	stress~	2		a word list to measure it	source
+nnb			alphabet	tone~, vowel quality~	3		a word list with tone and hooks	source
+nnh			alphabet	tone~, consonant quality=	1		a word list with tone	source
+nnw			alphabet	tone~	1		a word list to measure it	source
+noa			alphabet	nothing	2		a word list to measure it	source
+nod			abugida	word limits, vowel length~	3		learned words; where a word ends	file
+noe			abugida	inherent vowel=, consonant quality	3		a source for the stress	source
+nog			alphabet	stress=, consonant quality=	1		a source for unstressed affixes	source
+non			alphabet	nothing	1		compound seams for g and stress	source
+non-runr		Latn+Runr	alphabet	consonant quality, vowel quality	3		a word list with vowel quality	source
+nop			alphabet	stress	3		a word list with stress	source
+not			alphabet	tone	3		a word list with tone	source
+nou			alphabet	consonant quality=, stress?	2		a description of the sounds	source
+nov			alphabet	stress=	2		-	source
+npl			alphabet	vowel length, glottal stop	3		a letter table for this variety	source
+nqo			alphabet	tone~	1		a source for the tone of unmarked vowels	source
+nr			alphabet	tone, consonant quality=	3		a word list with tone	source
+nrf			alphabet	stress=, silent letters=	1		which h is sounded	file
+nrz			alphabet	vowel length=	1		words without clear stress	source
+nse			alphabet	tone, vowel length~	3		a word list with tone	source
+nsk		Latn+Cans	mixed	vowel length~, consonant quality=, stress	3		a word list with stress	source
+nsn			alphabet	stress~, vowel quality	3		a word list with vowel quality	source
+nso			alphabet	tone, vowel quality, stress=	3		a word list with tone and vowel height	file
+ntj			alphabet	nothing	1		a word list to measure it	source
+ntm			alphabet	tone (in part)	2		a word list with tone	source
+ntp			alphabet	stress?, consonant quality=	2		letter table	source
+ntu			alphabet	consonant quality=	1		a list of loanwords and names	source
+nuj			alphabet	tone	3		a source for n before k and c	source
+nup			alphabet	tone~	1		a word list with tones	source
+nus			alphabet	tone, vowel length~, consonant quality~	3		a word list with tone	source
+nut			alphabet	nothing	1		a word list; number words in this spelling	source
+nv			alphabet	nothing	1		-	file
+nwb			alphabet	tone~	1		a word list to measure it	source
+nwi			alphabet	stress~, consonant quality=, vowel quality=	2		a word list with stress	source
+nxq			alphabet	nothing	1		a word list to measure it	source
+ny			alphabet	tone, stress=	3		a word list with tone	file
+nym			alphabet	tone, vowel quality~	3		a word list with tone	source
+nyn			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+nyo			alphabet	tone	3		a word list with tone	source
+nyu			alphabet	stress=	1		a word list to measure it	source
+nyy			alphabet	consonant quality=, vowel quality~	1		a word list with seven vowels	source
+nzi			alphabet	tone, nasality, vowel quality	3		a word list with tone, nasal vowels and vowel quality	source
+oaa			alphabet	nothing	1		a native word for 0	source
+oc			alphabet	stress=, silent letters=	2		the other dialects	file
+ofs			alphabet	vowel length, consonant quality	3		a word list with vowel length	source
+oj		Latn+Cans	mixed	stress=, vowel length~, long consonants~	2		a list that pairs syllabics with the Latin spelling	source
+ojp			alphabet	nothing	1		words for 60, 90 and compound numbers	source
+oka			alphabet	stress=	2		where the stress falls without an accent	source
+oki			alphabet	tone, vowel quality, vowel length	3		a word list with tone, vowel quality and vowel length	source
+okm			alphabet	tone~, consonant quality=	1		a list with tones for text without dots	source
+okr			alphabet	tone, nasality	3		a text; a word list with tone	source
+okv			alphabet	stress?, nasality	3		a word list with nasal vowels	source
+olo			alphabet	consonant quality=	2		-	source
+om	Oromo	Latn	alphabet	pitch accent	3	rules with stress	a source for the accent	file
+omb			alphabet	silent letters~	2		when the last vowel is dropped	source
+omw			alphabet	tone	3		a word list with tone	source
+one			alphabet	stress~	2		a word list to measure it	source
+ong			alphabet	vowel quality	3		a word list with vowel quality	source
+ons			alphabet	stress?	2		a source for the stress	source
+ood			alphabet	stress=	1		a file of its own for the spelling of Sonora	source
+opm			alphabet	schwa, tone	3		a word list with ə and tone	source
+or			abugida	nothing	1		-	file
+orv			alphabet	stress	3		a word list with stress	source
+os			alphabet	stress=	2		phrase stress: needs the sentence	source
+osa		Latn+Osge	alphabet	stress, vowel length	3		a word list with stress and vowel length	source
+osc		Latn+Ital	alphabet	stress=, vowel length~	1		number words	source
+osp			alphabet	stress~	2		a word list with stress	source
+osx			alphabet	vowel length~, consonant quality=	2		a dictionary with length marks	source
+ote			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+otm			alphabet	tone, stress, nasality	3		a word list with tone and nasal vowels	source
+otn			alphabet	tone, stress, nasality=	3		a word list with tone	source
+otn-old			alphabet	tone, stress, nasality=	3		a word list with tone	source
+otq			alphabet	tone, stress	3		a word list with tone	source
+pa	Punjabi	Guru	abugida	tone=, inherent vowel=, stress=	2	rules with stress and tone	tone inside words	file
+pab			alphabet	stress, nasality	3		a word list with nasal vowels	source
+pac			alphabet	consonant quality=	1		values of ie uo	source
+pag			alphabet	stress~, schwa~	2		a dictionary with ë	source
+pah			alphabet	stress~	2		a word list to measure it	source
+pal			alphabet	stress=	1		number words	source
+pam			alphabet	stress~, glottal stop	3		a word list with the glottal stop	source
+pap			alphabet	stress~, pitch accent	3		stress of words in -el -en -er	file
+pau			alphabet	schwa, stress~	3		a word list with ə	source
+pbb			alphabet	stress=	1		a source for the stress	source
+pbu			abjad	short vowels, schwa, long consonants, stress	3		a word list with the short vowels, ə and long consonants	source
+pbv			alphabet	vowel length	3		-	source
+pcc			alphabet	nothing	1		number words above 100 from a second source	source
+pcd			alphabet	stress=, spelling not fixed	1		text in French spelling	file
+pcm			alphabet	tone, spelling not fixed	3		a transcribed text to measure it	file
+pdc			alphabet	vowel length~, stress=	1		long vowels before one final consonant	file
+pdt			alphabet	stress~	2		one spelling for all writers	source
+peg			abugida	vowel length	3		a primer with the letter values	source
+peo		Latn+Xpeo	mixed	stress=, short vowels~	2		number words	source
+pfl			alphabet	vowel length, spelling not fixed	3		a word list with vowel length	source
+pga			alphabet	stress=	2		21 to 99 and joined hundreds in a source for the language itself	source
+pgd		Latn+Khar	mixed	vowel length, long consonants, consonant quality=	3		a rule for the weakened consonants	source
+phl		Latn+Arab	mixed	short vowels~, pitch accent	3		a word list with accent	source
+pib			alphabet	nasality, unwritten vowels	3		a word list with nasal vowels	source
+pil			alphabet	tone	3		a word list with tone	source
+pio			alphabet	nasality	3		a word list with nasal vowels	source
+pir			alphabet	tone	3		a word list with tone	source
+pis			alphabet	stress?, consonant quality=	2		a source for the stress	source
+piu			alphabet	stress=	1		number words	source
+pjt			alphabet	nothing	1		number words above ten	source
+pko			alphabet	tone, vowel quality, vowel length~	3		a word list with tone and vowel quality	source
+pl	Polish	Latn	alphabet	stress=, consonant quality=	2	rules with stress	loans	file
+pli		Latn+Deva	mixed	vowel length=	1		Burmese, Thai, Sinhala, Khmer script	source
+plk			abjad	short vowels~	3		a word list	source
+pll			abugida	word limits, unwritten vowels~	3		word division	source
+pls			alphabet	tone, vowel length, stress	3		a word list with tone and vowel length	source
+plw			alphabet	stress?, glottal stop	3		-	source
+pma			alphabet	stress, vowel length~	3		a word list with stress and vowel length	source
+pms			alphabet	vowel quality~, stress~	2		which e of a closed syllable is open	source
+pmy			alphabet	stress~	2		a word list with stress	source
+pnb			abjad	short vowels, long consonants, tone, consonant quality	3		a word list with the short vowels, long consonants and tone	source
+pnt			alphabet	vowel quality~	1		no official spelling	source
+pnz			alphabet	nothing	1		a word list with tone	source
+poc			alphabet	stress=	1		numbers above 799	source
+poe			alphabet	tone, stress?	3		a word list with tone	source
+poh			alphabet	stress=	1		-	source
+poi			alphabet	stress	3		a word list with stress	source
+pon			alphabet	vowel quality, stress~	3		a word list with vowel quality	source
+pov			alphabet	stress~, nasality=	2		rules across words	source
+pox			alphabet	stress=	2		-	source
+poz-pro			alphabet	stress=	2		number words	file
+ppl			alphabet	stress=, consonant quality=	2		k voiced by town	source
+ppo			alphabet	tone, stress	3		a word list with tone	source
+pps			alphabet	tone, stress	3		a word list with tone	source
+pqm			alphabet	pitch accent	3		a word list with accent	source
+prf			alphabet	stress, glottal stop~	3		a word list with stress and the glottal stop	source
+prg			alphabet	stress, vowel length~, spelling not fixed	3		a word list with stress	source
+prk			alphabet	vowel quality~	2		a word list	source
+prq			alphabet	stress?	2		a word list to measure it	source
+prs			abjad	short vowels, long consonants, stress=	3		the ending -ē of "a, one"	file
+ps			abjad	short vowels, stress, vowel quality	3		names and new words	file
+pt	Portuguese	Latn	alphabet	vowel quality, stress=	3	rules with stress and word lists	words with open or closed e o by meaning (sede, colher)	file
+pta			alphabet	nasality=	1		reach of the harmony	source
+ptp			alphabet	stress?	2		a source for the stress	source
+ptu			alphabet	consonant quality~, glottal stop~	2		a word list to measure it	source
+puu			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+pwg			alphabet	stress?	2		a source for the stress	source
+pwn			alphabet	stress~	2		which words have a root of one syllable	source
+pwo			abugida	word limits, consonant quality~	3		a second list with sounds	source
+pwr			abugida	schwa, consonant quality=	3		व as b or ʋ	source
+qu			alphabet	vowel quality=, stress=	2		-	file
+qub			alphabet	consonant quality=	2		lowered i	source
+quc			alphabet	vowel length, stress=	3		a word list with length	file
+quf			alphabet	vowel quality, consonant quality=	3		a word list with vowel quality	source
+qug			alphabet	consonant quality=	2		a list of the words with ph th kh	source
+quh			alphabet	stress=	2		-	source
+quh-old			alphabet	stress=, consonant quality	2		a description of the older letters	source
+qui			alphabet	stress~	2		a word list with stress	source
+qul			alphabet	stress=	2		a phonology of this dialect	source
+qum			alphabet	stress=, unwritten vowels=	2		numbers above 100	source
+quv			alphabet	stress=	1		-	source
+quy			alphabet	stress=, vowel quality=	2		-	source
+qva			alphabet	stress=, vowel length~	2		a source for ch’ and 100	source
+qvc			alphabet	stress=, vowel length~	2		a source for 100	source
+qvh			alphabet	stress=, vowel length~	2		the voice of q	source
+qvm			alphabet	stress=, vowel length~	2		a word for a million	source
+qvn			alphabet	stress=, vowel length~	2		number words in a text	source
+qvo			alphabet	consonant quality=	2		a list of the endings with [g]	source
+qvw			alphabet	consonant quality=	2		a word list to measure it	source
+qvz			alphabet	nothing	1		full letter table	source
+qwh			alphabet	stress=	2		the full stress rule	source
+qxn			alphabet	stress=, vowel length~	2		s said as h before vowels	source
+qxo			alphabet	consonant quality~	2		rules for the older spelling	source
+qya			alphabet	nothing	2		-	source
+rag			alphabet	vowel quality~, vowel length~, tone	3		a word list with tone	source
+raj			abugida	inherent vowel=, tone~	2		a word list with the implosives	source
+ram			alphabet	vowel length~, unwritten vowels=, nasality	3		a word list with nasal vowels	source
+rap			alphabet	vowel length~	2		texts without macrons	source
+rar			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+raw			alphabet	nothing	1		a word list with tone	source
+rcf			alphabet	spelling not fixed, stress?	2		a source for stress and for en before a consonant	source
+rej			alphabet	schwa~, vowel quality	3		a word list with vowel quality	source
+rel			alphabet	tone	2		a word list with tone	source
+rgn			alphabet	spelling not fixed~	2		number words	source
+rgu			alphabet	glottal stop~	1		a word list to measure it	source
+rhg		Latn+Rohg	alphabet	nothing	1		a source for the letters š ṛ ṭ ḍ of printed texts	source
+rif			alphabet	consonant quality=	2		-	file
+rjs			abugida	inherent vowel=, stress=	2		numbers 31-99	source
+rkb			alphabet	unwritten vowels=, stress	3		a word list with stress	source
+rki			abugida	consonant quality, schwa	3		a word list with ə	source
+rkt			abugida	inherent vowel=, vowel quality=	2		a source for the reading of the letters; number words	source
+rm			alphabet	stress~, vowel quality, consonant quality~	3		pronunciation guide for Rumantsch Grischun	source
+rmb			alphabet	stress?	2		a source for the stress	source
+rmc			alphabet	stress=	2		stated stress rule and final devoicing	source
+rmf			alphabet	not known	1		higher number words	estimate
+rmn			alphabet	stress=	2		stress of loans	source
+rmo			alphabet	stress?, vowel length	3		a word list with vowel length	source
+rmy			alphabet	stress=, spelling not fixed	2		stress of loans	source
+rng			alphabet	tone	3		a word list with tone	source
+ro	Romanian	Latn	alphabet	stress, consonant quality~	3	rules with stress	stress of verbs and nouns of the same spelling	file
+rob			alphabet	stress~	2		a word list to measure it	source
+rol			alphabet	stress, glottal stop	3		a word list with stress and the glottal stop	source
+rom			alphabet	stress~, consonant quality=	2		a stress list of loans	source
+roo			alphabet	nothing	2		a word list to measure it	source
+rop			alphabet	spelling not fixed~	0		a word list to measure it	source
+row			alphabet	stress~, consonant quality=, vowel quality=, glottal stop=	2		a word list to measure it	source
+rro			alphabet	stress~, consonant quality=	2		a word list with stress	source
+rsk			alphabet	stress=	1		-	source
+rtm			alphabet	vowel length, vowel quality~	3		a word list with vowel length	source
+ru	Russian	Cyrl	alphabet	stress, vowel quality=, consonant quality=	3	lexicon with sentence model	names and new words	file
+rub			alphabet	tone, vowel length=, vowel quality=	3		a word list with tone	source
+rue			alphabet	stress	3		a word list with stress	source
+rug			alphabet	stress~	2		a word list with parts	source
+run			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+rup			alphabet	stress	3		a word list with stress	source
+rut			alphabet	stress~	2		a word list to measure it	source
+rw	Kinyarwanda	Latn	alphabet	tone, vowel length	3	rules	a word list with tone and length	file
+rwo			alphabet	stress	3		a word list with stress	source
+rys			syllabary	pitch accent, word signs	3		number words; words written with characters	file
+ryu			syllabary	pitch accent, word signs	3		the two accent classes; words written with characters	file
+sa			abugida	stress=	2		-	source
+saf			alphabet	tone, glottal stop	3		a word list with tone and the glottal stop	source
+sah			alphabet	nasality, stress~	3		a list of loans	source
+saq			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+sas			alphabet	schwa, vowel quality, glottal stop	3		a word list with ə, vowel quality and the glottal stop	source
+sat			alphabet	stress=, consonant quality=	2		stress of loans	file
+sav			alphabet	stress~, vowel length=	2		a word list with stress	source
+saz			abugida	nothing	1		number words from 11 in the script	source
+sbe			alphabet	glottal stop=	2		stress of long words	source
+sbl			alphabet	stress, vowel length, schwa	3		a word list with stress, vowel length and ə	source
+sbs			alphabet	tone, vowel length=	3		a word list with tone	source
+sc			alphabet	stress~, consonant quality=	2		the Campidanese reading	estimate
+sce			alphabet	stress=	1		a word list to measure it	source
+sck			abugida	inherent vowel=	2		a phonology with word stress	source
+scl			abjad	short vowels~	3		a word list	source
+scn			alphabet	stress~, long consonants=, consonant quality~	2		which z is dz	file
+sco			alphabet	vowel length=, spelling not fixed, stress~	2		words with voiced s or th inside	file
+sdc			alphabet	stress~	2		a word list with stress	source
+sdh			alphabet	unwritten vowels, consonant quality	3		a word list to test the insertion	source
+sdn			alphabet	open and closed e o	1		a dictionary with accents	source
+se			alphabet	long consonants, vowel length	3		a word list with long consonants and vowel length	source
+sef			alphabet	tone~	1		running text	source
+seh			alphabet	tone	3		a word list with tone	source
+sei			alphabet	stress~	2		a word list with stress	source
+sem-pro			alphabet	stress=	2		number words	file
+ses			alphabet	consonant quality=	1		a word list to measure it	source
+sey			alphabet	nasality~, stress=	1		a file for the Peruvian values	source
+sg			alphabet	vowel quality	3		which e o are open	file
+sga			alphabet	consonant quality	3		a list of forms with sounds	source
+sgh			alphabet	stress~	2		a list of endings without stress	source
+sgs			alphabet	stress=, tone	3		a word list with tone	source
+sgw			abugida	unwritten vowels=, long consonants	2		a word list	source
+sgz			alphabet	stress?	2		a source for the stress	source
+shi			alphabet	nothing	0		-	file
+shj			alphabet	tone	3		a word list with tone	source
+shk			alphabet	tone, vowel length, consonant quality=	3		a word list with tone and vowel length	source
+shn			abugida	nothing	1		-	file
+shp			alphabet	stress~, nasality=	2		numbers above 10	source
+si	Sinhala	Sinh	abugida	inherent vowel, stress=	3	vowel model, rules with stress	a or ə in rare words	file
+sid			alphabet	pitch accent=	2		a source for the pitch accent	file
+sil			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+sja			alphabet	tone, nasality	3		a word list with tone and nasal vowels	source
+sjd			alphabet	vowel length~, consonant quality~	1		-	source
+sjn			alphabet	nothing	2		-	source
+sjs			alphabet	consonant quality=, stress?	2		the words with emphatic r	source
+sk	Slovak	Latn	alphabet	consonant quality=, stress=	1	rules with stress	soft or hard consonant before e in loans	file
+skr			abjad	short vowels, long consonants, stress=	3		a reading model as for Urdu	file
+sl	Slovenian	Latn	alphabet	stress, vowel quality, schwa, pitch accent	3	rules with stress	stress and open e o without the optional lexicon	file
+sla-pro			alphabet	nothing	0		number words	file
+sll			alphabet	tone, stress?	3		a word list with tone	source
+slm			alphabet	nothing	2		a list of loans	source
+slr			alphabet	consonant quality=	1		a source for voicing in suffixes	source
+slu			alphabet	stress~, consonant quality=, vowel quality=	2		a word list to measure it	source
+sly			alphabet	stress=, vowel quality=, vowel length=, nasality=	2		a word list to measure it	source
+sm			alphabet	glottal stop~, vowel length~, stress=	3		words outside the list in texts without glottal stop and macron	file
+sma			alphabet	vowel quality~, vowel length~	1		a word list with ï	source
+smj			alphabet	long consonants, spelling not fixed~	3		a word list with long consonants	source
+smk			alphabet	stress, schwa	3		a word list with stress and ə	source
+sml			alphabet	nothing	2		a list of loans	source
+smn			alphabet	long consonants	3		a word list with long consonants	source
+sms			alphabet	vowel quality	3		a word list with vowel quality	source
+sn	Shona	Latn	alphabet	tone, stress=	3	rules with stress	a word list with tone	file
+snc			alphabet	vowel quality=	1		a word list to measure it	source
+snd		Arab+Deva	abjad	short vowels, vowel quality	3		a word list with the short vowels and vowel quality	source
+snf			alphabet	stress?, tone?	2		a source for the stress	source
+snk			alphabet	tone, consonant quality=	3		a word list with tone	source
+snn			alphabet	vowel length, nasality~	3		a word list with vowel length	source
+snw			alphabet	tone, nasality=	3		a word list with tone	source
+snx			alphabet	stress?	2		a source for the stress	source
+sny			alphabet	stress=	2		number words	source
+so			alphabet	pitch accent, vowel quality	3		a word list with accent and vowel set	file
+sog			alphabet	short vowels~	2		a dictionary that pairs the script with the transcription	source
+soq			alphabet	glottal stop, stress	3		a word list with the glottal stop	source
+sor			alphabet	tone	3		a word list with tone	source
+sou			abugida	word limits, tone~	3		short and rare learned words; a word list to measure it	file
+soy			alphabet	tone	3		-	source
+spl			alphabet	stress?	2		a source for the stress	source
+spn			alphabet	stress?, vowel length	3		a word list with vowel length	source
+spp			alphabet	tone~, nasality=	1		value of h between vowels	source
+spy			alphabet	tone, vowel quality~, consonant quality=	3		a word list with tone	source
+sq	Albanian	Latn	alphabet	stress~	2	rules with stress	words with odd stress	file
+sr	Serbian	Cyrl	alphabet	stress, vowel length, pitch accent	3	rules with stress list	accent of words outside the list	file
+sri			alphabet	tone, stress	3		a word list with tone	source
+srm			alphabet	tone, consonant quality	3		a word list with tone	source
+srn			alphabet	stress=, unwritten vowels	3		dropped vowels	file
+srq			alphabet	schwa, stress	3		a word list with ə and stress	source
+srr			alphabet	stress?	2		a source for the stress	source
+srs			alphabet	nothing	1		numbers between 101 and 999	source
+ss			alphabet	tone, consonant quality=	3		a word list with tone	source
+ssd			alphabet	stress, glottal stop, consonant quality	3		a word list with stress and the glottal stop	source
+ssg			alphabet	nasality	3		a word list with nasal vowels	source
+ssy			alphabet	pitch accent	3		a word list with accent	source
+st			alphabet	tone, vowel quality, stress=	3		a word list with tone and vowel height	file
+stp			alphabet	consonant quality	3		numbers above 100	source
+stq			alphabet	nothing	2		-	source
+stv			abugida	unwritten vowels=, vowel length~, long consonants	3		number words; a word list with length	source
+sty			alphabet	stress	2		a word list; number words	source
+su			alphabet	schwa~, stress=	2		words written without the accent of é	file
+suc			alphabet	stress?	2		a rule or list for stress	source
+sue			alphabet	tone, stress~	3		a word list with tone	source
+suk			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+sur			alphabet	tone	3		a word list with tone	source
+sus			alphabet	tone~	1		a word list with tone	source
+sux			alphabet	stress?, vowel length?	2		-	source
+suz			abugida	glottal stop, consonant quality	3		standard spelling	source
+sv	Swedish	Latn	alphabet	vowel length~, stress~, tone~, word seams	3	lexicon and compound splitter	compounds outside the lexicon	file
+sva			alphabet	stress~, vowel length~	2		dialect word list	source
+sw	Swahili	Latn	alphabet	stress=	1	rules with stress	-	file
+swb			alphabet	stress~, consonant quality~	2		a word list with stress	source
+swi			alphabet	tone (stop syllables)	1		a word list	source
+swp			alphabet	stress, glottal stop~	3		a word list with stress	source
+swv			abugida	inherent vowel=, tone~, consonant quality	3		a word list with tone	source
+sxb			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+syc			abjad	short vowels~, long consonants~, consonant quality~	2		pointed word list	source
+syl			abugida	tone, vowel quality	3		a word list with tone and vowel quality	source
+szl			alphabet	vowel quality~	1		-	source
+szy			alphabet	unwritten vowels=	2		a rule for the unwritten ə	source
+ta	Tamil	Taml	abugida	consonant quality=, stress=	1	rules with stress	voice in loans	file
+tab			alphabet	stress=	1		nouns with their stress	source
+tac			alphabet	unwritten vowels=	2		a list of words with stress	source
+taj			abugida	tone	3		a word list with tone	source
+tan			alphabet	tone~	2		a word list with tone	source
+tap			alphabet	tone, consonant quality~	3		a word list with tone	source
+tar			alphabet	nothing	1		a word list	source
+tav			alphabet	tone, nasality, consonant quality	3		a word list with tone and nasal vowels	source
+tay			alphabet	unwritten vowels=	2		other dialects	source
+tbc			alphabet	stress?	2		a source for the stress	source
+tbk			alphabet	nothing	2		number words	source
+tbl			alphabet	stress~, consonant quality=	2		a list of suffixes	source
+tbo			alphabet	stress~	2		-	source
+tbw			alphabet	stress, glottal stop	3		a word list with stress and the glottal stop	source
+tbz			alphabet	tone~	1		what the unmarked tone is	source
+tca			alphabet	tone	3		a word list with tone	source
+tcf			alphabet	tone	3		a word list; number words in this spelling	source
+tcs			alphabet	stress	3		a word list with stress	source
+tcy			abugida	vowel quality~, stress?	2		final e or ɛ of verbs	file
+tdd			alphabet	tone~	1		a word list to measure it	source
+tdt			alphabet	stress~, vowel quality, glottal stop	3		a word list with vowel quality and the glottal stop	source
+te	Telugu	Telu	abugida	consonant quality~, stress=	1	rules with stress	which words have ts dz for c j	file
+ted			alphabet	tone~, nasality=	1		-	source
+tee			alphabet	vowel length~, glottal stop	3		a word list with the glottal stop	source
+tem			alphabet	tone	3		a word list with tone	source
+teo			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+ter			alphabet	stress, vowel length~, pitch accent	3		a word list with accent	source
+tet			alphabet	stress~	2		a list of words with final stress	source
+tew			alphabet	tone, consonant quality=	3		a word list with tone	source
+tft			alphabet	stress~, glottal stop	3		a list of compounds	source
+tg			alphabet	stress~	2		-	file
+tgj			alphabet	tone, stress?	3		a full letter table	source
+tgp			alphabet	consonant quality=	1		a word list to measure it	source
+th	Thai	Thai	abugida	word limits, tone=, unwritten vowels, vowel length~	3	lexicon and syllable rules with tone	words with two readings; tones of English loans	file
+thd			alphabet	stress	3		a word list with stress	source
+thl			abugida	inherent vowel=, consonant quality	3		numbers 31-99	source
+thq			abugida	inherent vowel=	2		number words	source
+thr			abugida	inherent vowel=	2		numbers 31-99	source
+ti	Tigrinya	Ethi	abugida	long consonants, unwritten vowels=	3	rules with verb patterns	long consonants of nouns	file
+tif			alphabet	tone, stress	3		a word list with tone and stress	source
+tig			abugida	unwritten vowels=, long consonants, stress~	3		a word list with long consonants	source
+tiv			alphabet	tone, vowel quality~	3		a word list with tone	source
+tiw			alphabet	stress, unwritten vowels~	3		a word list with stress	source
+tiy			alphabet	glottal stop, schwa	3		a list of words that end in a glottal stop	source
+tji			alphabet	nothing	1		a word list to measure it	source
+tk			alphabet	vowel length, stress=	3		a word list with vowel length	file
+tkl			alphabet	vowel length~	3		a larger word list with macrons	source
+tkq			alphabet	middle tone	2		a list of numbers	source
+tkr			alphabet	stress~, tone~	2		a word list to measure it	source
+tl	Tagalog	Latn	alphabet	stress, glottal stop	3	rules with stress list	stress and final glottal stop of words outside the list	file
+tlf			alphabet	tone	3		a word list with tone	source
+tlh			alphabet	stress	3		the part of speech, which moves the stress	source
+tli			alphabet	nothing	1		-	source
+tly		Latn+Cyrl	alphabet	stress~	2		a word list to measure it	source
+tmh			alphabet	stress?, vowel quality=	2		the value of ǰ	source
+tn			alphabet	tone, vowel quality, stress=	3		a word list with tone and vowel height	file
+tna			alphabet	stress?, glottal stop	3		a word list with the glottal stop	source
+tnk			alphabet	stress~, consonant quality=, vowel quality=	2		a word list with stress	source
+tnn			alphabet	vowel length, stress=	3		a word list with vowel length	source
+tnp			alphabet	vowel length, consonant quality, stress=	3		a word list with vowel length, k and x	source
+tnr			alphabet	tone?, stress?, consonant quality=	2		a description of the central vowels	source
+to			alphabet	glottal stop~, vowel length~, stress=	3		words outside the list in texts without marks; the accent before enclitics	file
+tob			alphabet	nothing	1		a word list to measure it	source
+tog			alphabet	tone	3		a word list with tone	source
+toh			alphabet	tone	3		a word list with tone	source
+toi			alphabet	tone	3		a word list with tone	source
+toj			alphabet	vowel length, stress~	3		a word list with vowel length	source
+tok			alphabet	stress=	1		-	source
+too			alphabet	tone~	2		a word list to measure it	source
+top			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+toq			alphabet	vowel quality, tone	3		a word list with tone	source
+tos			alphabet	vowel length, tone~	3		a word list with vowel length	source
+tpa			alphabet	stress?, glottal stop~	2		a source for the stress	source
+tpi			alphabet	stress~	2		a source for the stress	file
+tpp			alphabet	vowel length, stress, vowel quality	3		a word list with vowel length, stress and vowel quality	source
+tpt			alphabet	vowel length, stress?, vowel quality	3		the value of v in older texts	source
+tpw			alphabet	nothing	2		the spellings of the missionaries	source
+tpx			alphabet	nasality, tone~	3		how nasal vowels are spelled	source
+tpz			alphabet	stress, tone	3		a word list with stress and tone	source
+tr	Turkish	Latn	alphabet	stress~, vowel length~	2	rules with stress and word lists	loans with long vowels	file
+trk-pro			alphabet	nothing	0		number words	file
+trn			alphabet	stress, unwritten vowels	3		a source for the stress	file
+trp			alphabet	nothing	1		a letter table; the Bengali script	source
+trq			alphabet	tone~	1		a table of the older spelling of printed texts	source
+tru			abjad	short vowels~, vowel length	3		an unpointed text beside its pointed form	source
+trv			alphabet	unwritten vowels=	2		a word for zero	source
+ts			alphabet	tone, consonant quality=	3		a word list with tone	source
+tsc			alphabet	tone	3		a word list with tone; the values of the compounds	source
+tsd			alphabet	consonant quality~, spelling not fixed	1		a word list to measure it	source
+tsg			alphabet	vowel length~	1		a word list with macrons	source
+tsw			alphabet	vowel quality, tone	3		a word list with vowel quality and tone	source
+tsz			alphabet	stress	3		a word list with stress	source
+tt			alphabet	consonant quality=, vowel quality=, stress=	2		-	file
+tt-latn			alphabet	stress=	2		-	source
+ttc			alphabet	vowel length	3		a word list with vowel length	source
+ttj			alphabet	vowel length=, nasality=, tone=, consonant quality=	1		movement of the tone in phrases	source
+ttq			alphabet	stress?, vowel quality	3		a word list with vowel quality	source
+tts			abugida	word limits, tone~	3		short and rare learned words; where a word ends	file
+ttt			alphabet	stress~	2		a word list to measure it	source
+tue			alphabet	nasality	3		a word list with nasal vowels	source
+tuf			alphabet	tone	3		a word list with tone	source
+tui			alphabet	tone	3		a word list with tone	source
+tum			alphabet	tone=, spelling not fixed	1		which spelling a text uses	source
+tuo			alphabet	tone~, nasality, consonant quality	3		a word list with nasal vowels	source
+tuv			alphabet	vowel quality=, tone	3		a word list with tone	source
+tvl			alphabet	long consonants~, vowel length~	2		a word list with length	source
+tvn			abugida	consonant quality	3		a word list to measure it	source
+twf			alphabet	tone, stress	3		a word list with tone	source
+twx			alphabet	tone (in part)	2		a word list; number words	source
+txb			alphabet	stress=	2		-	source
+txq			alphabet	consonant quality=, glottal stop=	1		a word list to measure it	source
+txu			alphabet	nasality, unwritten vowels=	3		a word list with nasal vowels	source
+ty			alphabet	glottal stop~, vowel length~, stress=	3		words outside the list in texts without glottal stop and length mark	file
+tyv			alphabet	stress=, pitch accent~	2		-	source
+tyz			alphabet	nothing	1		number words in the spelling	source
+tzh			alphabet	glottal stop=, consonant quality=	2		numbers above 400	source
+tzj			alphabet	stress=	1		numbers above 20	source
+tzm			alphabet	schwa, consonant quality=	3		-	source
+tzo			alphabet	stress=	1		-	source
+ubl			alphabet	stress	2		a word list with stress	source
+ubu			alphabet	stress, consonant quality=	3		a word list with stress	source
+uby			alphabet	stress=	2		-	source
+udi			alphabet	consonant quality=	2		a word list for Nizh and Vartashen apart	source
+udm			alphabet	stress=, vowel quality	3		a rule that sees the negative verb	source
+udu			alphabet	tone	3		a word list with tone	source
+ug			alphabet	vowel quality=, consonant quality=, stress=	2		-	file
+ug-cyrl			alphabet	stress?	2		-	source
+ug-latn			alphabet	stress=, spelling not fixed	2		alphabet chosen for the whole text	source
+uk	Ukrainian	Cyrl	alphabet	stress	3	rules with stress lists	stress that moves in the forms of a word	file
+ukv			alphabet	tone, vowel quality~	3		a word list with tone	source
+ulk			alphabet	stress?, vowel length	3		a spelling guide	source
+ulw			alphabet	stress~	2		the southern numbers 16 to 19	source
+umb			alphabet	tone, nasality~	3		a word list with tone; texts without the tilde	file
+unr			alphabet	inherent vowel~	1		the Bengali, Odia and Latin spellings	source
+unx			abugida	vowel length~	1		a source for the stress	source
+ur			abjad	short vowels, long consonants, stress=	3		names and new words	file
+ura			alphabet	pitch accent, nasality	3		a word list with accent and nasal vowels	source
+urb			alphabet	nasality~, spelling not fixed	1		a word list to measure it	source
+urh			alphabet	tone	3		a word list with tone	source
+uri			alphabet	vowel length, schwa, stress	3		a word list with vowel length and ə	source
+urj-fin-pro			alphabet	stress=	1		number words	file
+urj-pro			alphabet	stress=	1		number words	file
+urk			abugida	unwritten vowels	3		a word for zero	source
+uro			alphabet	stress?	2		a source for the stress	source
+usa			alphabet	tone	3		a word list with tone	source
+usp			alphabet	tone~, stress=	1		-	source
+uvh			alphabet	vowel length, stress~	3		a word list with vowel length	source
+uz	Uzbek	Latn	alphabet	stress=, vowel quality=	2	rules with stress	Russian loans	file
+vai			syllabary	tone, vowel length, nasality~	3		a word list with tone and vowel length	source
+ve			alphabet	tone, stress=	3		a word list with tone	file
+vec			alphabet	stress~, vowel quality, consonant quality~	3		a word list with vowel quality	source
+vep			alphabet	consonant quality=	1		a list of stems with a hard consonant before i e	source
+vi	Vietnamese	Latn	alphabet	nothing	0	syllable rules with tone	loans and names	file
+viv			alphabet	nothing	1		a word list to measure it	source
+vls			alphabet	vowel quality, stress~	3		a word list with vowel quality	source
+vmw			alphabet	tone=	1		tone rules by verb form	source
+vmy			alphabet	tone	3		a word list with tone	source
+vo			alphabet	consonant quality=, stress=	1		-	source
+vot			alphabet	vowel quality~	1		morphology of genitives and plurals	source
+vro			alphabet	vowel length, consonant quality=, schwa, glottal stop~	3		a word list with vowel length and ə	source
+vun			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+wa			alphabet	vowel length~, stress=	1		length of i u ou	file
+wae			alphabet	stress	3		a word list with stress	source
+waj			alphabet	stress	3		a word list with stress	source
+wal		Latn+Ethi	mixed	pitch accent, vowel length~, long consonants~	3		a word list with the accent	source
+war			alphabet	stress~, glottal stop~	3		words outside the root list	source
+wat			alphabet	stress?, consonant quality=	2		a source for the stress; the value of v	source
+wau			alphabet	stress~	2		a word list with stress	source
+wbi			alphabet	tone	3		value of mh nh ng'h	source
+wbk			alphabet	stress?, spelling not fixed	2		a spelling in use	source
+wbp			alphabet	stress=	1		number words	source
+wed			alphabet	stress?	2		a rule for stress	source
+wer			alphabet	tone~, stress=	2		a word list with tone	source
+wib			alphabet	tone~	1		a word list to measure it	source
+wim			alphabet	stress	3		a word list with stress	source
+wiu			alphabet	pitch accent	3		a word list with accent	source
+wiv			alphabet	stress?	2		a source for the stress	source
+wiy			alphabet	pitch accent	3		a word list with accent	source
+wlc			alphabet	nothing	1		a word list of Mohéli; number words	source
+wlg			alphabet	stress?	2		a source for the stress	source
+wlm			alphabet	consonant quality=, spelling not fixed	2		a word list by manuscript spelling	source
+wlo			alphabet	consonant quality, stress~	3		a word list to measure it	source
+wls			alphabet	vowel length~, glottal stop~	3		a larger word list with vowel length	source
+wmt			alphabet	consonant quality=	1		a word list to measure it	source
+wmw			alphabet	pitch accent	3		a word list with accent	source
+wnc			alphabet	vowel quality, schwa, stress	3		a word list with vowel quality and ə	source
+wni			alphabet	consonant quality~, vowel quality	3		Arabic-script texts	source
+wnu			alphabet	schwa, stress?	3		a word list with ə	source
+wo			alphabet	consonant quality=, vowel quality=, stress=	1		French words in French spelling	file
+wob			alphabet	tone, consonant quality=	3		-	source
+wrk			alphabet	nothing	2		a word list to measure it	source
+wro			alphabet	stress~	2		a word list to measure it	source
+wsk			alphabet	stress?	2		a source for the stress	source
+wuu			alphabet	tone=	1		Chinese characters are not read; the second kind of sandhi	file
+wuv			alphabet	stress?	2		a source for the stress	source
+wwa			alphabet	tone	3		a word list with tone	source
+xal			alphabet	unwritten vowels	3		a source for ə between consonants	source
+xan			abugida	unwritten vowels=, long consonants, stress	3		a word list	source
+xav			alphabet	vowel length, spelling not fixed	3		a word list with vowel length	source
+xbc			alphabet	vowel length, consonant quality=	3		a word list with vowel length	source
+xcl			alphabet	unwritten vowels	3		schwa in some clusters	source
+xdq			alphabet	stress=	2		number words	source
+xed			alphabet	tone, unwritten vowels, consonant quality=	3		a word list with tone	source
+xh	Xhosa	Latn	alphabet	tone, stress=	3	rules with stress	a word list with tone	file
+xin			alphabet	stress?	2		a source for the stress	file
+xkz			abugida	tone=, silent letters=	2		a running text in Tibetan letters	source
+xlc		Latn+Lyci	alphabet	stress?, vowel quality	3		a word list with vowel quality	source
+xld		Latn+Lydi	alphabet	vowel length, vowel quality	3		a word list with vowel length and vowel quality	source
+xlu			mixed	word signs, stress=	3		hieroglyph sign table	source
+xmf			alphabet	stress=	2		-	source
+xnn			alphabet	stress, glottal stop, schwa	3		a word list with stress, the glottal stop and ə	source
+xnr			abugida	inherent vowel=, tone, consonant quality	3		a word list with tone	source
+xog			alphabet	tone	3		any page in Soga or Luganda on the spelling	source
+xon			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+xrb			alphabet	tone, schwa	3		where e is ə	source
+xsb			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
+xsi			alphabet	vowel length	3		a letter table	source
+xsl			alphabet	nothing	1		number words	source
+xsm			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source
+xsr			abugida	tone, inherent vowel=	3		a word list with tone	file
+xtg			alphabet	vowel length, stress?	3		-	source
+xtm			alphabet	tone, nasality=	3		a word list with tone	source
+xtn			alphabet	tone	3		a word list with tone	source
+xto			alphabet	stress?	2		number words	source
+xty			alphabet	tone	3		a word list with tone	source
+xug			syllabary	pitch accent, word signs	3		number words; words written with characters	file
+xum		Latn+Ital	alphabet	vowel length, stress=	3		value of ř and ç is disputed	source
+xuo			alphabet	tone~	1		a word list to measure it	source
+yaa			alphabet	tone, glottal stop, consonant quality	3		a word list with tone and the glottal stop	source
+yad			alphabet	tone	3		official letter table	source
+yal			alphabet	tone~	1		a word list to measure it	source
+yam			alphabet	tone	3		-	source
+yao			alphabet	tone, vowel length~	3		a word list with tone	source
+yap			alphabet	vowel quality, vowel length	3		a word list with vowel quality and vowel length	source
+yaq			alphabet	pitch accent	3		a word list with accent	source
+yav			alphabet	vowel quality	3		-	source
+ybb			alphabet	tone	3		-	source
+ybh			alphabet	stress=	2		spelling rules of the Devanagari books	source
+ybi			abugida	nothing	1		running text	source
+ycn			alphabet	vowel length, pitch accent	3		a word list with vowel length and accent	source
+yer			alphabet	tone	3		a word list with tone	source
+yka			alphabet	glottal stop~, consonant quality~, stress=	2		a list of prefixes	source
+ykg			alphabet	nothing	2		a word list to measure it	source
+yle			alphabet	nasality=, stress=	2		number words	source
+ymm			alphabet	stress?	2		value of gh and q by region	source
+yo			alphabet	tone~	1		joined vowels; texts without tone marks	file
+yoi			syllabary	pitch accent, word signs	3		number words; words written with characters	file
+yom			alphabet	tone, vowel length, stress, vowel quality, consonant quality=	3		a word list with tone, vowel length and vowel quality	source
+yrb			alphabet	stress	3		a word list with stress	source
+yre			alphabet	tone	3		-	source
+yrk			alphabet	schwa, vowel length, vowel quality, stress~	3		a word list with ə, vowel length and vowel quality	source
+yrl			alphabet	nothing	2		older spellings	source
+yua			alphabet	stress=	2		-	file
+yue	Cantonese	Hani	characters	word signs, word limits	3	lexicon and sentence model	changed tones outside the lexicon	file
+yuj			alphabet	glottal stop, consonant quality, stress?	3		a word list with the glottal stop	source
+yut			alphabet	stress?	2		a source for the stress	source
+yuw			alphabet	stress?	2		phonology of Yau itself	source
+yux			alphabet	unwritten vowels=	2		-	source
+yuz			alphabet	stress?	2		a source for the stress	source
+yva			alphabet	consonant quality=	1		a word list to measure it	source
+za			alphabet	tone=	1		tone of new loans from Chinese; a table of the tone sandhi of the standard	file
+zag			alphabet	tone, vowel quality~	3		a word list with tone	source
+zai			alphabet	tone	3		a word list with tone	source
+zam			alphabet	tone, consonant quality~, vowel length	3		a word list with tone and vowel length	source
+zav			alphabet	tone	3		y in the table is doubtful	source
+zdj			alphabet	consonant quality~	1		Arabic-script texts	source
+zea			alphabet	vowel length~, spelling not fixed~	2		number words 11-19 and the tens	source
+zgh			alphabet	consonant quality=	1		-	file
+zgn			alphabet	nothing	1		a word list with tone values; number words	source
+zh	Mandarin	Hani	characters	word signs, tone=, word limits	3	lexicon and reading rules	rare readings in names	file
+zhn			alphabet	nothing	1		a word list with tone values	source
+zia			alphabet	pitch accent, stress?, nasality	3		a word list with accent and nasal vowels	source
+zin			alphabet	tone	3		a word list with tone	source
+zlw-opl			alphabet	vowel length, nasality, vowel quality, consonant quality~	3		normalised spelling for manuscript text	source
+zmi			alphabet	vowel quality	3		a word list with vowel quality	source
+zne			alphabet	tense vowels and tone in the spelling of Congo and South Sudan	3		a word list with tone	source
+zom			alphabet	tone, vowel length	3		a word list with tone and vowel length	source
+zos			alphabet	stress~	2		native numbers above 139	source
+zpv			alphabet	tone, schwa	3		a word list with tone and ə	source
+zro			alphabet	glottal stop	3		a word list with the glottal stop	source
+ztq			alphabet	tone	3		a word list with tone	source
+ztu			alphabet	vowel quality~	1		key to the colon spelling	source
+zu	Zulu	Latn	alphabet	tone, stress=	3	rules with stress	a word list with tone	file
+zun			alphabet	nothing	1		-	source
+zyb			alphabet	tone	3		the local reading of Wuming against the standard	source
+zza			alphabet	stress=, consonant quality=	2		a word list per dialect	source

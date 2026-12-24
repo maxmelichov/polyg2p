@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	5 ± 2	pieci plus mīnus divi	CLDR annotations/lv.xml
+1	48 ÷ 6	četrdesmit astoņi dalīts ar sešiem	-
+1	11 ‰	vienpadsmit promiļu	CLDR main/lv.xml units
+1	−12 °C	mīnus divpadsmit Celsija grādu	CLDR main/lv.xml units
+2	23.09.2026.	divi tūkstoši divdesmit sestā gada divdesmit trešais septembris	CLDR main/lv.xml dates
+2	2026. gada 1. decembris	divi tūkstoši divdesmit sestā gada pirmais decembris	CLDR main/lv.xml dates
+3	plkst. 18.18	pulksten astoņpadsmit astoņpadsmit	lv.wikipedia.org, Datums
+3	plkst. 7.00	pulksten septiņi	CLDR annotations/lv.xml
+4	versija 2.4.1	versija divi punkts četri punkts viens	CLDR annotations/lv.xml
+4	3,5	trīs komats pieci	CLDR rbnf/lv.xml
+5	no 12 līdz 18	no divpadsmit līdz astoņpadsmit	lv.wiktionary.org, no
+5	rezultāts 3:2	rezultāts trīs divi	-
+6	B12	bē divpadsmit	CLDR rbnf/lv.xml; letters by their names
+6	LV-1035	el vē viens tūkstotis trīsdesmit pieci	lv.wikipedia.org, Defise; CLDR rbnf/lv.xml
+7	0700	nulle septiņi simti	CLDR rbnf/lv.xml
+7	6 712	seši tūkstoši septiņi simti divpadsmit	CLDR main/lv.xml numbers; CLDR rbnf/lv.xml
+8	anna@pasts.lv	anna et pasts punkts el vē	lv.wikipedia.org, @; CLDR annotations/lv.xml
+8	/lapa/wiki	slīpsvītra lapa slīpsvītra wiki	lv.wikipedia.org, Vienotais resursu vietrādis
+9	3 mljrd.	trīs miljardi	CLDR main/lv.xml numbers
+9	5 milj.	pieci miljoni	CLDR main/lv.xml numbers
+10	50. g. p.m.ē.	piecdesmitais gads pirms mūsu ēras	CLDR main/lv.xml dates
+10	Nr. 5	numurs pieci	-
+11	1 %	viens procents	CLDR main/lv.xml units
+11	5 %	pieci procenti	CLDR main/lv.xml units
+11	21 %	divdesmit viens procents	CLDR main/lv.xml units

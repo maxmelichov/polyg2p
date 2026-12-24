@@ -1,0 +1,280 @@
+// Kulango of Bouna (Côte d'Ivoire), spelling of the Institut de linguistique appliquée, Abidjan.
+// Sources: French Wikipedia "Koulango (langue)" (alphabet of the institute; double letters for long vowels, n after a vowel for a nasal vowel;
+// the alphabet of the diocese of Bondoukou with tilde, gy, ky) and "Orthographe pratique des langues ivoiriennes" (value of every letter).
+// n is part of the vowel before a consonant and at the end of a word, a consonant before a vowel and after an apostrophe. Tone is not written
+// in everyday texts; a mark is read (˥ acute, ˩ grave, as in the languages of the country that use accents).
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bouna Kulango" (after S. Elders, 2008), by twenties, in the letters
+// of the institute and without tones. lesi joins the ones, lɛ a ten to the twenties (50); lɛ after hundreds and thousands and all numbers above
+// 2000 go by the same pattern and are not in the list. No word for zero or a million: 1,000,000 is read as a thousand thousands.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Bouna Kulango
+alias = kulango koulango nkuraeng nku-ci
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+ι > ɩ
+[υ] > ʊ
+ǝ > ə
+[ʊꞷ] > ʋ
+ɪ > ɩ
+ã > a9
+ẽ > e9
+ĩ > i9
+õ > o9
+ũ > u9
+̃ > 9
+á > a1
+à > a3
+é > e1
+è > e3
+í > i1
+ì > i3
+ó > o1
+ò > o3
+ú > u1
+ù > u3
+́ > 1
+̀ > 3
+// the mark after the whole vowel
+19 > 91
+39 > 93
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a1a > aa1
+a3a > aa3
+a4a > aa4
+a5a > aa5
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e1e > ee1
+e3e > ee3
+e4e > ee4
+e5e > ee5
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ > ɛɛ1
+ɛ3ɛ > ɛɛ3
+ɛ4ɛ > ɛɛ4
+ɛ5ɛ > ɛɛ5
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i1i > ii1
+i3i > ii3
+i4i > ii4
+i5i > ii5
+ɩ1ɩ1 > ɩɩ1
+ɩ1ɩ3 > ɩɩ5
+ɩ3ɩ1 > ɩɩ4
+ɩ3ɩ3 > ɩɩ3
+ɩ1ɩ > ɩɩ1
+ɩ3ɩ > ɩɩ3
+ɩ4ɩ > ɩɩ4
+ɩ5ɩ > ɩɩ5
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o1o > oo1
+o3o > oo3
+o4o > oo4
+o5o > oo5
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ > ɔɔ1
+ɔ3ɔ > ɔɔ3
+ɔ4ɔ > ɔɔ4
+ɔ5ɔ > ɔɔ5
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u1u > uu1
+u3u > uu3
+u4u > uu4
+u5u > uu5
+ʋ1ʋ1 > ʋʋ1
+ʋ1ʋ3 > ʋʋ5
+ʋ3ʋ1 > ʋʋ4
+ʋ3ʋ3 > ʋʋ3
+ʋ1ʋ > ʋʋ1
+ʋ3ʋ > ʋʋ3
+ʋ4ʋ > ʋʋ4
+ʋ5ʋ > ʋʋ5
+['’ʼ‘ʻꞌ] > ʼ
+n > N / {V}[1345]?_~({V}|y)
+1N > N1
+3N > N3
+4N > N4
+5N > N5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+a9 > ã
+a9a9 > ãː
+a9a > ãː
+aaN > ãː
+e > e
+ee > eː
+e9 > ẽ
+e9e9 > ẽː
+e9e > ẽː
+eeN > ẽː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ9 > ɛ̃
+ɛ9ɛ9 > ɛ̃ː
+ɛ9ɛ > ɛ̃ː
+ɛɛN > ɛ̃ː
+i > i
+ii > iː
+i9 > ĩ
+i9i9 > ĩː
+i9i > ĩː
+iiN > ĩː
+ɩ > ɪ
+ɩɩ > ɪː
+ɩ9 > ɪ̃
+ɩ9ɩ9 > ɪ̃ː
+ɩ9ɩ > ɪ̃ː
+ɩɩN > ɪ̃ː
+o > o
+oo > oː
+o9 > õ
+o9o9 > õː
+o9o > õː
+ooN > õː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ9 > ɔ̃
+ɔ9ɔ9 > ɔ̃ː
+ɔ9ɔ > ɔ̃ː
+ɔɔN > ɔ̃ː
+u > u
+uu > uː
+u9 > ũ
+u9u9 > ũː
+u9u > ũː
+uuN > ũː
+ʋ > ʊ
+ʋʋ > ʊː
+ʋ9 > ʊ̃
+ʋ9ʋ9 > ʊ̃ː
+ʋ9ʋ > ʊ̃ː
+ʋʋN > ʊ̃ː
+aN > ã
+eN > ẽ
+ɛN > ɛ̃
+iN > ĩ
+ɩN > ɪ̃
+oN > õ
+ɔN > ɔ̃
+uN > ũ
+ʋN > ʊ̃
+N > n
+9 > 0
+ʼ > 0
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gy > ɟ
+ɣ > ɣ
+h > h
+j > ɟ
+k > k
+kp > k͡p
+ky > c
+l > l
+m > m
+n > n
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+x > x
+y > j
+z > z
+// letter of names
+q > k
+
+[stress]
+none
+
+[num]
+%card
+1: taa
+2: bɩla
+3: saan
+4: na
+5: tɔ
+6/5: tɔrɔ fɩn >>
+10: nuunu[ lesi >>]
+20/20: yipilo[ lesi >>]
+40/20: yipilo <<[ >%j>]
+100: kɛmɛ[ >%k>]
+200: kɛmɛ <<[ >%k>]
+1000: wulo[ >%k>]
+2000: wulo <<[ >%k>]
+%j
+1: lesi =%card=
+10: lɛ =%card=
+%k
+1: lɛ =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

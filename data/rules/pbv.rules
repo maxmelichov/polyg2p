@@ -1,0 +1,150 @@
+// Pnar (Jaintia, Meghalaya), the spelling in use in Jowai.
+// Sources: H. Ring, dictionary file of the "Replication Data for: A grammar of Pnar" (Nanyang Technological University, 2017), which gives spelling and sound
+// of 1600 words: the letter values below were read from it, no words were taken over; Wikipedia "Pnar language" (phonemes, dental and palatal
+// stops at the end of a syllable, syllabic sonorants, stress on the last syllable).
+// oo is o and o is ɔ; æ is ɛ; e is ɛ in a closed syllable and e at the end of a syllable; ie and ei + consonant are e; h at the end of a syllable is ʔ; y is a
+// syllabic mark before a sonorant (tylli tl̩li), ʔ between a consonant and a vowel (kyoh kʔɔʔ), j elsewhere. it, id after a vowel are dental t̪ d̪, iñ is ɲ, ij ɟ.
+// A word that begins with a vowel has ʔ before it. The short variants of i (ɪ) before coronals, the long vowel before some final d and ʌ are not written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Pnar", in the spelling of Ring's dictionary; the units follow the
+// hundreds without a joining word, as they follow the tens. lak 100,000 and klur 10,000,000 (Ring) are counted like the hundreds.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Pnar
+alias = jaintia synteng pbv-in
+script = Latn
+status = indicative
+gold = pbv_latn_broad
+thousands = ,
+numbers = en-in
+
+[classes]
+V = a e i o u æ
+N = a e ɛ i o ɔ u
+C = b c d f g h j k l m n ñ p q r s t v w x z
+
+[pre]
+['’ʻ‘`ʼ=] > 0
+// y before a sonorant after a consonant, or at the beginning, only says that the sonorant is a syllable
+y > Y / {C}_[mnlrñ] | (#|i)_[mnlrñ]({C}|#|y[aeiouæ])
+
+[map]
+a > a
+ai > aj
+e > ɛ
+e > e / _# | _{C}h?{V} | _sp{V}
+ee > e
+ei > ej
+ei > e / _[ñhtdjn]
+ie > e
+iew > ɛw
+i > i
+i > j / #_Y
+o > ɔ
+oo > o
+oi > ɔj
+ooi > oj
+u > u
+ui > uj
+æ > ɛ
+// i before a final palatal or dental consonant belongs to the consonant
+ai > a / _[ñtdj]({C}|#)
+oi > ɔ / _[ñtdj]({C}|#)
+ooi > o / _[ñtdj]({C}|#)
+ui > u / _[ñtdj]({C}|#)
+t > t̪ / {V}i_({C}|#)
+d > d̪ / {V}i_({C}|#)
+j > ɟ / {V}_#
+Y > 0
+Ym > m̩
+Yn > n̩
+Yng > ŋ̩
+Yl > l̩
+Yr > r̩
+Yñ > ɲ̩
+y > j
+y > j / {V}n_ | Y[mnlr]_
+y > ʔ / {C}_{V}
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+h > ʔ / {V}_({C}|#)
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ñ > ɲ
+p > p
+ph > pʰ
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+v > v
+w > w
+x > ks
+z > z
+- > 0
+
+[post]
+0 > ʔ / #_{N}
+
+[stress]
+final
+
+[num]
+1: wi
+2: ar
+3: le
+4: soo
+5: san
+6: ynru
+7: ynñiaw
+8: phra
+9: khynde
+10: chiphaw
+11: khat>>
+20: <<phaw[ >>]
+100: chispah[ >>]
+200: <<spah[ >>]
+1000: chihajar[ >>]
+2000: << hajar[ >>]
+100000: chilak[ >>]
+200000: << lak[ >>]
+10000000: chiklur[ >>]
+20000000: << klur[ >>]
+
+[letters]
+a = a
+b = biː
+c = siː
+d = diː
+e = iː
+f = ɛf
+g = d͡ʒiː
+h = ɛt͡ʃ
+i = aj
+j = d͡ʒe
+k = ke
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = piː
+q = kju
+r = ar
+s = ɛs
+t = tiː
+u = ju
+v = viː
+w = dablju
+x = ɛks
+y = waj
+z = zɛd

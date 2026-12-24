@@ -1,0 +1,132 @@
+// Ikwerre (Ikwere, Iwhuruọhna; Rivers State, Nigeria), the orthography of 1987 with ẹ.
+// Source: R. I. C. Alerechi, "Some Linguistic Features of the Ikwere Language", International Journal of Advancement in Education, Management, Science and
+// Technology 3/1 (2020), 108-123, https://www.globalacademicstar.com/download/article/some-linguistic-features-of-the-ikwere-language-87765.pdf, read 2026-12-23: the
+// 28 consonants and 9 vowels, each with its letter; nasal vowels written with n between the consonant and the vowel; tones.
+// https://fr.wikipedia.org/wiki/Ikwere (after Osu 2018): the same for the nasal vowels, with examples; tone marks.
+// kp gb are the "non-explosive" stops of the source, ƥ (written ɓ̥ here) and ɓ, not k͡p ɡ͡b. ẹ ị ọ ụ ɛ ɪ ɔ ʊ, gh ɣ, wh hʷ, nw ŋʷ, ṅ ŋ, r r.
+// m n before a consonant at the beginning of a word are a syllable of their own and take its place ("homorganic").
+// Hidden: tone. A written mark is read (á ˥, à ˩, ā ˧ for the downstep, â ˥˩, ǎ ˩˥); without one there is no sign. The dialects differ; the spelling follows
+// those of Obio and Alụu.
+// Number words with a source, in IPA (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikwere.htm): 1 to 199 by twenties, 200, 1000, 2000;
+// no zero and nothing for 201 to 999: digits are read in English (our choice, no source for the language says so).
+name = Ikwerre
+alias = ikwere iwhuruohna
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ẹ i ị o ọ u ụ
+VN = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃
+C = b c d f g h j k l m n ṅ p r s t v w y z
+// consonants that n can follow as the sign of a nasal vowel
+B = b d f g h j k l p r s t v w z
+
+[pre]
+// elision: n'ọnu
+[’ʼ‘`'ꞌ] > 0
+[ñṇ] > ṅ
+n̍ > ṅ
+ẹ́ > ẹ1
+ẹ̀ > ẹ3
+ị́ > ị1
+ị̀ > ị3
+ọ́ > ọ1
+ọ̀ > ọ3
+ụ́ > ụ1
+ụ̀ > ụ3
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+â > a4
+ê > e4
+î > i4
+ô > o4
+û > u4
+ǎ > a5
+ě > e5
+ǐ > i5
+ǒ > o5
+ǔ > u5
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+́ > 1
+̄ > 2
+̀ > 3
+̂ > 4
+̌ > 5
+// the dot is written once in a word of the published texts (kọvu, bụru): what follows a dotted vowel is open too
+e > ẹ / [ẹịọụ]{*}*_
+i > ị / [ẹịọụ]{*}*_
+o > ọ / [ẹịọụ]{*}*_
+u > ụ / [ẹịọụ]{*}*_
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˥˩
+5 > ˩˥
+a > a
+e > e
+ẹ > ɛ
+i > i
+ị > ɪ
+o > o
+ọ > ɔ
+u > u
+ụ > ʊ
+{V} > {VN} / {B}n_
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɓ
+gh > ɣ
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > ɓ̥
+kw > kʷ
+l > l
+m > m
+n > n
+n > 0 / {B}_{V}
+ṅ > ŋ
+nw > ŋʷ / _{V}
+ny > ɲ / _{V}
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+wh > hʷ
+x > ks
+y > j
+z > z
+m > m̩ / #_{C} | _[123]
+n > ŋ̩ / #_[gk] | _[123][gk]
+n > n̩ / #_ny{V} | #_nw{V} | #_[bcdfhjlmnprstvz] | _[123]
+
+[stress]
+none

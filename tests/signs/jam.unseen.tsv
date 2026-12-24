@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/jam.tsv; number words: data/rules/jam.rules)
+1	8%	iet posent	rows percent
+1	3 & 5	chrii an faiv	rows amp
+4	8.3	iet paint chrii	rows decimal

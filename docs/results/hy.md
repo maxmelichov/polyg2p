@@ -62,5 +62,44 @@ On the entries tagged Western:
 | dev (13,725) | 94.3% | 27.4% | 97.8% |
 | test (3,335) | 94.0% | 26.3% | 97.8% |
 
-There is no espeak voice for it. Numerals are read with the Eastern words. An initial յ is h (յառաջ), which is wrong in recent loans (յասաման);
+There is no espeak voice for it. Numerals are read with the Eastern words, but միլիառ and զերօ. An initial յ is h (յառաջ), which is wrong in recent loans (յասաման);
 a verb in one written vowel + յ keeps the j (ծնայ).
+
+## Endings after digits and quotation marks (2026-12-23)
+
+The ordinal ending after a grouped number (`1 000-րդ`) is read with the whole number (հազարերորդ), an ending after a closing quotation mark (`«...ներ»-ն`)
+with the quoted word, and a Roman numeral before դար as an ordinal. Ordinal ending -րդ: Unicode CLDR `common/main/hy.xml`.
+
+## 2026-12-23
+
+- `արբանյակ` keeps its b (Wiktionary, Eastern Armenian /ɑɾbɑˈnjɑk/); the roots of `արբել` have pʰ.
+
+## 2026-12-23: abbreviations, compounds
+
+Source: Y. Avetisyan, Bulletin of Yerevan University, Philology 2016/3, on the decisions of the language council
+(journals.ysu.am/index.php/bulletin-ysu-philology/article/download/6560).
+
+- Capitals read by letters have ə after each consonant: `ԱՄՆ` ˈamənə, `ԽՍՀՄ` χəsəhəm (no ə at the end), and by the same reading `ԵՄ` jemə, `ԵՊՀ` jepəhə. They were `ˈamən`, `jˈem`, `jˈeph`.
+  `ՄԱԿ`, `ՆԱՏՕ` stay words.
+- The second member of a compound keeps je and vo after the linking vowel: `ամենաերկար` amenajerkˈar, `ամենաորակյալ` amenavoɹakjˈal, `բազմաոճ` bazmavˈotʃ. A list of first members in `src/hy.rs`.
+- Not written: the weak glide of `գրեի` (greyi), `Անդրեաս`, which the author gives as one of two readings and most word lists leave out.
+
+WikiPron dev (14,236 words): 81.0% before and after.
+
+## Western Armenian, 2026-12-23
+
+- An initial յ is h before ո and ու too: յոյս huɪs, յունուար hunvar, Յովհաննէս. Words in the reformed spelling keep j (յոթ, յուղ, յոգա, յորղան). Source: krapar.org "Armenian Alphabet"
+  (յ "h- in initial position"), en.wikipedia "Classical Armenian orthography" (յու- at the start of a word is hu).
+- եօ is jo in one syllable (եօթը jotʰə), էօ is œ (the same Wikipedia page).
+- ու before a vowel is v after a consonant: Աստուած asdvadz (krapar.org), գրուած, զինուոր. Names and loans keep u (Նիկարագուա, Ռուանդա).
+- The stop of եղբայր stays b: the broad transcriptions of Wiktionary have χb in 23 such words of the dev part and χp in 7.
+- Words the text pass writes are spelled the Western way: տոլար, եւրօ, միլիառ, զերօ, քիլոմեթր, քիլոկրամ (spellings of hyw.wikipedia; միլիմեթր, սանթիմեթր and խորանարդ are formed after
+  them), units after a number, `Տիկ. Տոքթ. Պրն.` before a name, dates as `12 Մարտ 2020`.
+- Not done: the ə of spelled acronyms (ԱՄՆ), for which no Western source was found.
+
+Wiktionary words tagged Western, dev part (13,684 single words): 94.7% before and 94.8% after, three words more and none lost. The list is mostly in the reformed spelling, so it
+hardly tests these rules; the words that keep u or j were found on it.
+
+## 2026-12-23: faults of the text pass
+
+թ. after a year is թվական; 2 takes a ս before a case ending (12-ին տասներկուսին); `$25-ով` 25 դոլարով.

@@ -1,0 +1,161 @@
+// Somrai, Soumray, Sibine (Tandjilé, Chad).
+// Sources: French Wikipedia "Soumray" (each letter of the consonants and vowels with its sound, the tones); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it), for ch, ɨ, r̰ and n̰, which printed texts have.
+// ꞌy is ʔj, and ꞌ is ʔ before other letters too. r̰ is ɽ, n̰ ɲ, c t͡ʃ, j d͡ʒ, ch ʃ. ʌ, a vowel of the page, has no letter in the texts. First consonants with w or y after them are
+// rounded or palatal (tʷ tʲ in the page); they are written as two sounds. The tilde ã ĩ õ ũ is a nasal vowel.
+// The spelling hides tone (three levels, a rise and a fall); the few accents (à á ā) stand on some words only, the sources do not explain them, and they are dropped. No source for the stress.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Somrai", in the spelling of printed texts (mɨn, sɨr, wodɨ, mwaj, gɨnɨn̰ subu gɨ dii subu 33). No word for 0.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Somrai
+alias = soumray sibine somre sumray shibne sor-td
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ə i ɨ o u
+
+[pre]
+[’ʼ‘`ʔꞋ] > ꞌ
+n̰ > ñ
+ṉ > ñ
+ñ̰ > ñ
+nñ > ññ
+r̰ > ř
+̍ > 0
+á > a
+à > a
+â > a
+ā > a
+é > e
+è > e
+ê > e
+í > i
+ì > i
+î > i
+ó > o
+ò > o
+ô > o
+ō > o
+ú > u
+ù > u
+û > u
+́ > 0
+̀ > 0
+̂ > 0
+̄ > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ãã > ãː
+ĩĩ > ĩː
+õõ > õː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+ɦ > ɦ
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+ng > ŋɡ
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+ř > ɽ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+ƴ > ʄ
+ƴƴ > ʄː
+z > z
+zz > zː
+ꞌ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: mɨn
+2: sɨr
+3: subu
+4: wodɨ
+5: ji
+6: kubi
+7: wurgɨsubu
+8: dɨna sɨr
+9: dɨna mɨn
+10: mwaj[ dii >>]
+20: gɨnɨn̰ <<[ gɨ dii >>]
+100: aru[ gɨ >%z>]
+200: aru <<[ gɨ >%z>]
+1000: sak[ gɨ >%z>]
+2000: sak <<[ gɨ >%z>]
+%z
+1: dii =%card=
+10: =%card=

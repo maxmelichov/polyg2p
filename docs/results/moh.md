@@ -4,11 +4,11 @@ Kanien'kéha in the 1993 standard spelling. en, on are ʌ̃, ũ; t k kw ts are v
 
 Notation (`tools/collapse_moh.py`): tones (marked in one gold entry), the glottal stop before a first vowel and at the end of a word, r / l by community.
 
-Numbers: standard forms to 9,999 (oié:ri tewen'niáwe 1000); 1 to 200 also in Chan's "Numeral Systems of the World's
-Languages" (Numeralbank copy, N. Bonvillain), whose 1000 is énska thówsen: a speaker should say which one is in use.
+Numbers: N. Bonvillain in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 99, the hundreds, énska thówsin
+1000; the rest after a hundred or a thousand is put beside it as the units are beside a ten (ours).
 From 10,000 on the digits are read.
 
-Sources: Wikipedia (Mohawk language), languagesandnumbers.com. The test set is 6 words: indicative only.
+Sources: Wikipedia (Mohawk language), French Wikipedia "Mohawk (langue)" (s voiced at the start and between vowels, falling tone), Wiktionary (number words). The test set is 6 words: indicative only.
 
 ## Scores
 

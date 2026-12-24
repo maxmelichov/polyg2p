@@ -1,0 +1,105 @@
+// Bunama (Normanby Island, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus (cohenpr-xpf.github.io), "Bunama" (letters and sounds after Leckie and Hughes 1976, "Bunama phonemics"); Wikipedia "Bunama language" (sounds and allophones after the same); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bunama" (D. Lithgow).
+// ꞌ is ʔ, its capital is written C. A consonant and w are one rounded consonant. t is aspirated, l a lateral flap, e ɛ, u ʊ, but u after s, t, w, y and rounded consonants.
+// Stress is not described in the sources: none is marked.
+// 0 and the numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Bunama
+alias = bunama
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+o > ɔ / _[ꞌʼ]
+u > ʊ
+u > u / [stwy]_
+b > b
+bw > bʷ
+c > ʔ
+cw > ʔʷ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+hw > hʷ
+k > k
+l > ɺ
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > tʰ
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+ꞌw > ʔʷ
+ʼw > ʔʷ
+- > 0
+// letters that occur only in names and loanwords
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: ꞌaigeda
+2: ꞌeluwa
+3: ꞌetoi
+4: ꞌepata
+5: lasapwai
+6: ulabala ꞌaigeda
+7: ulabala ꞌeluwa
+8: ulabala ꞌetoi
+9: ulabala ꞌepata
+10: nimabwaubwau
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

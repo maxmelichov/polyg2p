@@ -1,0 +1,138 @@
+// Bora (Bóóraá, Meamuyna), Peru and Colombia, in the alphabet of the Thiesens (SIL), official in Peru.
+// Sources: es.wikipedia "Idioma bora" (alphabet with values), Wikipedia "Bora language" (sounds); XPF Corpus, "Bora" (Cohen Priva et al.;
+// letter values, tone, after Thiesen and Weber 2012 and Roe 2014).
+// b d g ds ll are plain p t k t͡s t͡ʃ, p t c/k ts ch are aspirated; h is ʔ, j is x (h for some), w is k͡p, kʷ in fast speech; u is ɯ.
+// A consonant with y is palatalized. An acute is high tone, no mark is low tone; two equal vowel letters are one long vowel.
+// Tone letters follow the vowel: ˥ high, ˩ low. Not shown: raising of e and lowering of i before some syllables, the glottal stop at
+// the edges of a phrase. ee is two letters of one long vowel also when the tones differ.
+// Letter values and tone also in W. Thiesen, Gramática del idioma bora (Ministerio de Educación del Perú, 1996), chapter 1.
+// Numbers: the count by hands, feet and persons (Chan's "Numeral Systems of the World's Languages" (Numeralbank copy)) is known only in a phonetic notation; digits are read in Spanish, the
+// language of the schools: our choice.
+name = Bora
+alias = bora boa-pe boa-co
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+decimal = púnto
+minus = ménos
+
+[classes]
+K = p pʰ t tʰ k kʰ ʔ x β m n ɾ t͡s t͡sʰ
+KJ = pʲ pʲʰ tʲ tʲʰ kʲ kʲʰ ʔʲ xʲ βʲ mʲ ɲ ɾʲ t͡ʃ t͡ʃʰ
+
+[pre]
+ʉ > ɨ
+
+[map]
+a > a˩
+á > a˥
+aa > aː˩
+áá > aː˥
+áa > aː˥˩
+aá > aː˩˥
+e > ɛ˩
+é > ɛ˥
+ee > ɛː˩
+éé > ɛː˥
+ée > ɛː˥˩
+eé > ɛː˩˥
+i > i˩
+í > i˥
+ii > iː˩
+íí > iː˥
+íi > iː˥˩
+ií > iː˩˥
+ɨ > ɨ˩
+ɨ́ > ɨ˥
+ɨɨ > ɨː˩
+ɨ́ɨ́ > ɨː˥
+ɨ́ɨ > ɨː˥˩
+ɨɨ́ > ɨː˩˥
+o > o˩
+ó > o˥
+oo > oː˩
+óó > oː˥
+óo > oː˥˩
+oó > oː˩˥
+u > ɯ˩
+ú > ɯ˥
+uu > ɯː˩
+úú > ɯː˥
+úu > ɯː˥˩
+uú > ɯː˩˥
+b > p
+c > kʰ
+ch > t͡ʃʰ
+d > t
+ds > t͡s
+f > ɸ
+g > k
+h > ʔ
+j > x
+k > kʰ
+l > ɾ
+ll > t͡ʃ
+m > m
+n > n
+ñ > ɲ
+p > pʰ
+qu > kʰ
+q > kʰ
+r > ɾ
+s > t͡sʰ
+t > tʰ
+ts > t͡sʰ
+v > β
+w > k͡p
+x > x
+y > j
+z > t͡sʰ
+- > 0
+
+[post]
+{K}j > {KJ}
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = ˈxota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = ˈuβe
+w = ˈdoβleβe
+x = ˈekis
+y = je
+z = ˈseta

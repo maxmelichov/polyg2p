@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+thousands	.		CLDR 50 common/main/nnh.xml
+date_order	dmy		CLDR 50 common/main/nnh.xml
+date_form	lyɛ̌ʼ {d} na {month}[ {year}]		CLDR 50 common/main/nnh.xml
+months	saŋ tsetsɛ̀ɛ lùm;saŋ kàg ngwóŋ;saŋ lepyè shúm;saŋ cÿó;saŋ tsɛ̀ɛ cÿó;saŋ njÿoláʼ;saŋ tyɛ̀b tyɛ̀b mbʉ̀ŋ;saŋ mbʉ̀ŋ;saŋ ngwɔ̀ʼ mbÿɛ;saŋ tàŋa tsetsáʼ;saŋ mejwoŋó;saŋ lùm		CLDR 50 common/main/nnh.xml
+abbr	m.z.Y.=mé zyé Yěsô;m.g.n.Y.=mé gÿo ńzyé Yěsô	eras	CLDR 50 common/main/nnh.xml

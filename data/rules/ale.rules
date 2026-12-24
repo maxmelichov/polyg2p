@@ -2,6 +2,8 @@
 // g [ɣ], ch [t͡ʃ]; h before a nasal or l marks it as preaspirated and is written [h]. Stress is on the
 // first syllable, the more common place in Atkan (it moves with vowel length and sentence rhythm).
 // Sources: Wikipedia "Aleut language" (after Bergsland); Chan, Numeral Systems (O. Mudrak, 1991; number words).
+// Cyrillic of the Commander Islands (1983): read through the table of letters in ru.wikipedia.org "Алеутская письменность"; the spelling
+// writes length with a macron and the voiceless sonorants with ʼ before the letter. д̆ (also д̌) is [ð], plain д [d].
 name = Aleut
 script = Latn
 thousands = ,
@@ -11,6 +13,46 @@ status = indicative
 [classes]
 N = a aː i iː u uː e eː o oː
 C = p b t d k ɡ q m n ŋ f v θ ð s z ʃ ç x ɣ χ ʁ h w l r j t͡s t͡ʃ m̥ n̥ ŋ̊ ɬ
+
+[pre]
+// Cyrillic to the Roman spelling
+гў > w
+ʼў > hw
+ʼй > hy
+ʼл > hl
+ʼм > hm
+ʼн > hn
+ʼӈ > hng
+д̆ > d
+д̌ > d
+а̄ > aa
+ӣ > ii
+ӯ > uu
+о̄ > oo
+ӷ > ĝ
+ӽ > x̂
+ӄ > q
+ӈ > ng
+а > a
+б > b
+в > v
+г > g
+з > z
+и > i
+й > y
+к > k
+л > l
+м > m
+н > n
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ф > f
+х > x
+ч > ch
 
 [map]
 a > a
@@ -28,6 +70,7 @@ c > k
 ch > t͡ʃ
 d > ð
 d > d / #_
+д > d
 f > f
 g > ɣ
 ĝ > ʁ

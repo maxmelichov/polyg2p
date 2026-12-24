@@ -1,0 +1,84 @@
+// Sepik Iwam (May River, East Sepik, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Sepik Iwam" (table of letters and sounds after the phonology data of 2011 and Laszlo and Rehburg 1970, allophones); Wikipedia "Sepik Iwam language" (the same sounds, ə for ɨ).
+// wh mh nh yh are the voiceless w m n j. Two vowels, also two alike, are a sequence. k between vowels is ɣ or x: ɣ is written. y is j. l, f, v and j are only in names. Stress is not described: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Sepik Iwam
+alias = sepik-iwam yawenian
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ɨ > ɨ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+k > ɣ / {V}_{V}
+m > m
+mh > m̥ / _({V}|w)
+n > n
+nh > n̥ / _({V}|w)
+ng > ŋɡ
+nk > ŋk
+p > p
+r > r
+s > s
+t > t
+w > w
+wh > ʍ
+y > j
+yh > j̥
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

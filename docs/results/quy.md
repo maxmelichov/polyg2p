@@ -19,3 +19,5 @@ Gold: quy_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (202
 | test | 11 | espeak | 27.3% / 34.0% | 45.5% / 17.0% |
 
 `*_wikt` sets are transcriptions from the English Wiktionary (CC BY-SA, evaluation only, not in the repo).
+
+2026-12-23: texts in the common Southern Quechua spelling write the ejectives and aspirates of Cusco; the file reads them plain, qh q' as χ (`llamk'ay ʎˈamkaj`, `utqha ˈutχa`; es.wikipedia.org "Quechua sureño", Escritura). The gold list was not at hand to score it again.

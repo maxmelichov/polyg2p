@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nqo.tsv; number words: data/rules/nqo.rules)
+9	8 €	ߛߋߦߌ߲߫ ߋߙߏ	rows eur
+10	25 ߌߛ. ߡ. ߢߍ߫	ߡߎ߬ߥߊ߲߫ ߣߌ߫ ߟߏ߯ߟߎ߫ ߌߛߊ߫ ߡߏߦߌ ߢߍ߫	rows abbr

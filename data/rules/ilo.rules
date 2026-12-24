@@ -1,5 +1,7 @@
 // Ilocano (Iloko), the northern (Amianan) standard: e is ɛ also in native words, where southern speakers have ɯ.
-// Sources: Wikipedia "Ilocano language" (phonology, prosody) and "Ilocano numbers".
+// Sources: Wikipedia "Ilocano language" (phonology, prosody); Komisyon sa Wikang Filipino, "Tarabay iti Ortograpia ti Pagsasao nga Ilokano"
+// (vowel pairs, numbers); C. Rubino, "Iloko" (stress).
+// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary (CC BY 4.0, github.com/lexibank/acd, read 2026-12-23): stress of the roots in [classes].
 // What the spelling does not show: the stress, and the glottal stop before a first vowel and between vowels. i and u
 // before a vowel are the glides j and w (kuarta, paria); ts, ti before a vowel in otso, disiotso is t͡ʃ.
 name = Ilocano
@@ -9,6 +11,7 @@ gold = ilo_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
@@ -16,6 +19,28 @@ V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
+
+// roots with their stress, see [pre]; PX prefixes, SX suffixes
+PX = ag nag pag ma na ka maka naka i ipa pa pina mang nang pang man nan agi agpa pagi
+SX = en an in
+VU = a e i o u
+VA = á é í ó ú
+RF = aanakan abaka abel adadu adani adayo adu agbaen agbakabaka agboka agdagus agek agkarabii agkutim agkutogkutog aglataw aglayon agmanmanok agpallatik agpapatay agpatay agpatpatis agsabay agsusunod akob akoen alat alaw alimogmog alinta alipuspus aliwadang ama anak anam ananak ananay anangka ananoen ania anup apo apuy aray armang arnis aroo asak asanga asep asin asok asud atab atep ati awan awaw awit aya ayay baba babaien babas baga bagbagaan bagio bago bagot baien bakar bakul balat balay balik balino balitok baloto banaba banag bangkay bangos bani baran baro batek bateng bato bayog bedbeden bekkogen bibir bilag bilis bilog binato bingat binogbog binokbok biray bitik boa bobon bobong bogbog bokaen bokbok bolaw boloan bongkol bottoan bubussogan bukal bukel bukik buko buli bulog bulong bumato bungaw bungi bungon buri burik buris burog busal butbuten buteng butikbutikan buybuyok dadang dakami dakep dalag daldalag daldalen dalikan dalus dana dandani dangkaw danum dao dapag dapak dapan dapet daplisan dapug daras dasar datar dateng deldelen didal diken dilaw disol duling gamet gamut garaw gasut gatel gawed gayamo gayang ginasut ginayamo giniret giret giwang gotok gubat gunay gurang ibus ida idi igisa ikamen ikan iket ikut ilanet ilayon ilet ilibak iloan ilugesluges ilusot imaton inapuy indadang inget inum ipangat ipusing iragup irik irikiriken irteng isalapay itangal ittlogan itudo kaano kabal kaban kabit kahel kahuten kalantas kalbiten kalditen kalis kalit kamia kamkamen kanen kania kanungkong kanya kapet kapkapan kapon kappusing kapulpuli karay kari kaskasan kasta kasuy kata katam katok katol katud katultulang kaway kawil kaykayan kaykayen kekek kemkemen kengkeng kepkepan ketteben kettelen kibkiban kibkiben kidem kikit kilap kilat kilawen kilikili kililing kimat kimmurita kinamaga kinasamek kingking kirus kiskisan kiskisen kitang kitek kitik kitkitan kitkiten kokkok kongkong kubo kubongen kudit kudkuden kudug kuko kuliling kulot kumahut kumatakata kumidkidem kumilap kumilaw kungkong kupkupan kurapo kurita kurong kursing kutak kuting kutkuten kutog kutok kutugen kuyot laba lagay lakatan lakay lakub lambanog lamo lamok lampinan langkok lango langoy laokan latik lawan lawi laya layas ledleden lekkaben libas likud limas linabaan linalakay lingus lipak lipit lisek litik litok litson losot lugar lukab lukag lukat lulon lumakay lumalangoy lumangoy lumoy lumugar lunek lungon lunlunen lupi luping mabusong maga maikapito maitanem makakilkilaw makangeg makasangsangit makigubat malem mama mamimpito managadu mangan mangngabel mangngulot mangus mannuka mannukak manok marba masalugsugan masimut masulit mata matamataan matan-awan matay metmetan minalem minatay molmol muhon mutia muton nabuyok nagtanga nailuges nakalupasay nalanet nalibeg nalidem namok napaspas napia nasamek nasulit natay nateng ngetngeten ngoy-a ngoyngoy ngutnguten nisnisan notnot okik okom okop okrit oman ona ontay ottot pager paggugubatan pagluasan pagnanam pagpingganan pagsigang pakan pakaw pakemkeman pakigubat pako pakpakilap pakpako palakol palong panabas panawen panemnemen panga pannanao pantalan parbo paria parokpok pasngawan paspasan patayen patik patis patugtogan pekkelan penneden pespes piaren pidipid piki pilpilen pingil pingki pingkit pintalen pintas pirak pisat pisaw pisel pison pispis pitpiten pitpito pongo posot potong pudo pugot pugutan pukol pukulan pulot pumipia pungan purok pusek pusil pusit putot puyong rabel rabii raked rami ramot ramramit ranga rangaw rapet rarang ratik rawang regregan rikep rinabii ringkek ripak roppok rugit rumabii rumek rupanget saba sabsaben saggadu sagisi sagitsit sagpipito sakalen sakang sakay sakem sakit sakmalen salakeb salup samon samor samsamen samsamet sanga sangaanakan sangabobong sangagasut sao sapang sapin sapsapan sapsapen sareb sarongkad sarukod satsat sawen sedseden sengngawan sensenen sibug sida sidet sigaan sige sikat silap simek simuten sinabaan singkit singsingan sinigang sipon sirpitan sitsit siwang song-ab soso sudsudan suka sukab sukasuka sukay sukiten sumalup sumamek sumao sumareb sumilap sumpiten sungang sungka sunod supaget sutsut taba tabang tabasan tabid tabtaban tadem tadtaden taga tagainep tahu taka takal takup talaba talaga talakeb tali talikud talinum talipupus tallikud taluntonen tanem tangan tangdanan tangkay tangtangen taning tapi tapik tapong tarapok tarapong taray tarong tarus tatus taulan tawang tawen taya tebbagen tegtegen tenneban tikek tiktiken timok timon tinali tingal tingkab tipak tipit tistis togtog toktok topek torpus tubeng tugaw tugi tugtogen tukad tukak tukang tulang tulingan tulisan tulud tumalab tumali tumaray tumawen tumulang tunoen tupak tupi turik turon tuwaw ubat ubo udang ukay ules uma umadani umadu umatab umauau uminum umona unas uneg ungas unget ungik ungit upaw urat urit urnong uteng uyaw wada wakas wanan yakal yegyegen yekyeken yurit yuten
+RP = abusuen agama alabaab alambre anaaw andas baak baaw bawien bilanggo bingaten bittaug boong boot bui daan daing dait dalagan duol gaud gulpien kaaduan kain kaing kakaykaywan kalaba katien katre kawayan kellaat kongkongen kulambo kulambuan kulilien labien lakien laog laud lipiten litsias lugien lusien masuen matawenan multa nabaog nabingat nasutsutan okomen paglangoyan palaluan panait pangatuen panoos pasuen pipiit puek pulian punganan sabalian sabten sait sikuen subuan subuen tabla tanda tapian taraok tikien timba timtim togtogen tumuon tuon uboen ulaol umusaor waig yaong
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it.
+// The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (bedbéd, bedbedén).
+0 > F / #{RF}_#
+0 > P / #{RP}_#
+0 > F / #{PX}?{RF}_{SX}?#
+0 > P / #{PX}?{RP}_{SX}?#
+F{SX} > {SX}F
+P{SX} > {SX}P
+{VU} > {VA} / _{C}*F# | _{C}*{VU}{C}*P#
+[FP] > 0
 
 [map]
 a > a
@@ -89,10 +114,12 @@ j > d͡ʒ / #_
 rr > r r
 ts > t͡ʃ
 i > j / {C}_[aoeáóé]
+// the pronoun stem kua-, kukua-, kadakua-, kenkua- has two vowels (the word list: kua, kukuak), kuarta, kuatro and Kuaresma have the glide
+u > u / #(k|kuk|kadak|kenk)_a(k|m|mi|na|da|ta|tayo|yo)?#
 u > w / {C}_[aeioáéíó]
-// the pronoun stem kua-, kukua-, kadakua-, kenkua-
-u > u / #k_a | #kuk_a | #kadak_a | #kenk_a
 o > w / {C}_a[eio] | a_[aei]
+// tao "person", sao "word" and what is formed from them have two syllables; names in -ao end in aw (Lupao)
+ao > a o / #{C}_# | #tatt_# | kat_# | #sas_# | #(ag|nag|pag|naki|maki)(sa)?s_#
 ao > a w / _#
 aoi > a w i
 bb > b b
@@ -112,12 +139,19 @@ ngng > ŋ ŋ
 0 > ʔ / #_{VP} | {VP}_{VP}
 
 [stress]
-// a closed penult leaves the stress to the last syllable, but not before ŋk; so does a glide after a consonant
+// a closed penult leaves the stress to the last syllable, but not before ŋk; so does a glide after a consonant, but not in the
+// loans in -io -ia (demonio, istoria)
+penult / _{P}j[oa]#
 final / {P}[jw]_ | {P}[jw]_{P}#
 penult / _ŋk
-// loans: o in a closed penult, or a rising ie, ue (porsiento, puerto)
+// loans: o in a closed penult, a rising ie, ue (porsiento, puerto), or r, st, sp, nt, kt before a last vowel (obispo, elepante)
 penult [o] / _{P}{P}
 penult [ɛ] / [jw]_{P}{P}
+penult / _(ɾ{P}|st|sp|nt|ntɾ|stɾ|kt){VP}(ŋ|s)?#
+// two vowels: the second one has the stress before a last consonant (taaw, saan, laeng; 135 of 229 forms of the dictionary, the others have it on the first and are in the list), but not that of the endings -an -en
+final / #{P}*{VP}ʔ_{P}#
+penult / _ʔ(an|ɛn)#
+final / ʔ_{P}#
 penult / _ʔ
 final / {P}{P}_ | {P}{P}_{P}#
 penult
@@ -126,6 +160,10 @@ penult
 ti iti dagiti a nga ket ken ni si
 
 [words]
+// numerals with the last syllable stressed: C. Rubino in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy)
+lima limˈa
+pito pitˈo
+walo walˈo
 barangay baɾaŋɡˈaj
 punto pˈunto
 marso mˈaɾso
@@ -133,7 +171,7 @@ km kilomˈɛtɾo
 kg kˈilo
 
 [num]
-0: ibbong
+0: sero
 1: maysa
 2: dua
 3: tallo
@@ -153,15 +191,57 @@ kg kˈilo
 80: walopulo[ ket >>]
 90: siam a pulo[ ket >>]
 100: sangagasut[ >%r>]
-200: << a gasut[ >%r>]
-1000: sangaribo[ >%r>]
-2000: << a ribo[ >%r>]
+200: << gasut[ >%r>]
+400: << a gasut[ >%r>]
+500: << gasut[ >%r>]
+600: << a gasut[ >%r>]
+700: << gasut[ >%r>]
+900: << a gasut[ >%r>]
+1000: sangaribu[ >%r>]
+2000: << a ribu[ >%r>]
 1000000: sangariwriw[ >%r>]
 2000000: << a riwriw[ >%r>]
 1000000000: << a bilion[ >%r>]
+// ket stands before the last part only: sangagasut ket sangapulo, but tallo gasut uppat a pulo ket lima
 %r
 0: ket =%main=
-10: =%main=
+11: =%main=
+20: ket =%main=
+21: =%main=
+30: ket =%main=
+31: =%main=
+40: ket =%main=
+41: =%main=
+50: ket =%main=
+51: =%main=
+60: ket =%main=
+61: =%main=
+70: ket =%main=
+71: =%main=
+80: ket =%main=
+81: =%main=
+90: ket =%main=
+91: =%main=
+100: ket =%main=
+101: =%main=
+200: ket =%main=
+201: =%main=
+300: ket =%main=
+301: =%main=
+400: ket =%main=
+401: =%main=
+500: ket =%main=
+501: =%main=
+600: ket =%main=
+601: =%main=
+700: ket =%main=
+701: =%main=
+800: ket =%main=
+801: =%main=
+900: ket =%main=
+901: =%main=
+1000: ket =%main=
+1001: =%main=
 
 [symbols]
 % = porsiento
@@ -206,3 +286,14 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+// the accent keeps the stress of the loan off the last syllable
+km = kilométro
+m = métro
+cm = sentimétro
+mm = milimétro
+kg = kilo
+g = gramo
+l = lítro

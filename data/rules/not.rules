@@ -1,0 +1,105 @@
+// Nomatsiguenga (Nomatsigenga, Peru): the official alphabet of 2011/2015 (a b ch e ë g i j k m n ñ ng o p r s sh t ts ty y) and the older
+// Spanish-like spelling (c qu gu ngu).
+// Sources: Wikipedia "Nomatsiguenga language" (letters and sounds after Lawrence 2013); Spanish Wikipedia "Idioma nomatsigenga" (alphabet);
+// XPF corpus, "Nomatsiguenga" (Strand 2020: older letters, tone); SAPhon "Nomatsiguenga".
+// ë = [ɨi]; ng (ngu before e ë i) = [ŋ]; n before c qu k = [ŋ]; j = [h]. The acute is the high tone (˥), a vowel without it has no mark.
+// ñ and ty are in the alphabet without a stated value; they are read [ɲ] and [tʲ] as in the related Asháninka (cni).
+// Numbers: H. Shaver and L. Dodds (SIL) in E. Chan, "Numeral Systems of the World's Languages": 1 to 10, the forms for things; few speakers use those above three. There is no
+// native word above ten: larger numbers are read digit by digit. Zero is the Spanish word.
+name = Nomatsiguenga
+alias = nomatsigenga
+script = Latn
+thousands = ,
+status = unmeasured
+decimal = púnto
+minus = ménos
+
+[pre]
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ë́ > ë1
+// the mark of a long vowel may stand on either letter
+a1a > aa1
+e1e > ee1
+i1i > ii1
+o1o > oo1
+
+[map]
+1 > ˥
+a > a
+e > e
+i > i
+o > o
+u > o
+ë > ɨi
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+b > b
+v > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eëi]
+h > h
+hu > w / _[aei]
+j > h
+k > k
+l > ɾ
+m > m
+n > n
+n > n / _ch | _c[ei]
+n > ŋ / _[cqk]
+ng > ŋ
+ngu > ŋ / _[eëi]
+ñ > ɲ
+p > p
+q > k
+qu > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+ty > tʲ
+w > w
+x > ʃ
+y > j
+z > s
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish signs
+púnto pˈunto
+ménos mˈenos
+pór poɾ
+ciénto sjˈento
+km kilˈometɾo
+kg kˈilo
+
+[num]
+0: cero
+1: pátiró
+2: pítetí
+3: mábatí
+4: otsibasáti
+5: pabokoróti
+6: ágaka pátiró basíní nobako
+7: ágaka píte basíní nobako
+8: ágaka mába basíní nobako
+9: ágaka otsibasáti basíní nobako
+10: antagaísá nobako
+11: =%none=
+
+[symbols]
+% = pór ciénto

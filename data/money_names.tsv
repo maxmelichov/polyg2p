@@ -1,0 +1,1389 @@
+# Names of currencies (src/money_once.rs): language, code (ISO 4217), forms in the order of the plural categories; one form where all are alike.
+# Written by tools/cldr_money.py from the Unicode CLDR, common/main (currencies, displayName with count), Unicode-3.0.
+af	BRL	Brasillianse reaal
+af	CAD	Kanadese dollar
+af	AUD	Australiese dollar
+af	NZD	Nieu-Seelandse dollar
+af	HKD	Hongkongse dollar
+af	SGD	Singapoer-dollar
+af	MXN	Meksikaanse peso
+af	ARS	Argentynse peso
+af	COP	Colombiaanse peso
+af	CLP	Chileense peso
+af	PLN	Poolse zloty
+af	CZK	Tsjeggiese kroon
+af	HUF	Hongaarse florint
+af	SEK	Sweedse kroon
+af	NOK	Noorse kroon
+af	DKK	Deense kroon
+af	ISK	Yslandse kroon
+af	JPY	Japannese jen
+af	CNY	Chinese joean
+am	BRL	የብራዚል ሪል
+am	CAD	የካናዳ ዶላር
+am	AUD	የአውስትራሊያ ዶላር
+am	NZD	የኒውዚላንድ ዶላር
+am	HKD	የሆንግኮንግ ዶላር
+am	SGD	የሲንጋፖር ዶላር
+am	MXN	የሜክሲኮ ፔሶ
+am	ARS	የአርጀንቲና ፔሶ
+am	COP	የኮሎምቢያ ፔሶ
+am	CLP	የቺሊ ፔሶ
+am	PLN	የፖላንድ ዝሎቲ
+am	CZK	ቼክ ሪፐብሊክ ኮሩና|ቼክ ሪፐብሊክ ኮሮና
+am	HUF	የሃንጋሪያን ፎሪንት
+am	SEK	የስዊድን ክሮና
+am	NOK	የኖርዌይ ክሮን
+am	DKK	የዴንማርክ ክሮን
+am	ISK	የአይስላንድ ክሮና
+am	JPY	የጃፓን የን
+am	CNY	የቻይና የን
+ar	BRL	ريال برازيلي
+ar	CAD	دولار كندي
+ar	AUD	دولار أسترالي
+ar	NZD	دولار نيوزيلندي
+ar	HKD	دولار هونغ كونغ
+ar	SGD	دولار سنغافوري
+ar	MXN	بيزو مكسيكي
+ar	ARS	بيزو أرجنتيني
+ar	COP	بيزو كولومبي
+ar	CLP	بيزو تشيلي
+ar	PLN	زلوتي بولندي
+ar	CZK	كرونة تشيكية
+ar	HUF	فورينت هنغاري
+ar	SEK	كرونة سويدية
+ar	NOK	كرونة نرويجية
+ar	DKK	كرونة دنماركية
+ar	ISK	كرونة أيسلندية
+ar	JPY	ين ياباني
+ar	CNY	يوان صيني
+az	BRL	Braziliya realı
+az	CAD	Kanada dolları
+az	AUD	Avstraliya dolları
+az	NZD	Yeni Zelandiya dolları
+az	HKD	Honq Konq dolları
+az	SGD	Sinqapur dolları
+az	MXN	Meksika pesosu
+az	ARS	Argentina pesosu
+az	COP	Kolombiya pesosu
+az	CLP	Çili pesosu
+az	PLN	Polşa zlotısı
+az	CZK	Çexiya korunası
+az	HUF	Macarıstan forinti
+az	SEK	İsveç kronu
+az	NOK	Norveç kronu
+az	DKK	Danimarka kronu
+az	ISK	İslandiya kronu
+az	JPY	Yaponiya yeni
+az	CNY	Çin yuanı
+be	BRL	бразільскі рэал|бразільскія рэалы|бразільскіх рэалаў|бразільскага рэала
+be	CAD	канадскі долар|канадскія долары|канадскіх долараў|канадскага долара
+be	AUD	аўстралійскі долар|аўстралійскія долары|аўстралійскіх долараў|аўстралійскага долара
+be	NZD	новазеландскі долар|новазеландскія долары|новазеландскіх долараў|новазеландскага долара
+be	HKD	ганконгскі долар|ганконгскія долары|ганконгскіх долараў|ганконгскага долара
+be	SGD	сінгапурскі долар|сінгапурскія долары|сінгапурскіх долараў|сінгапурскага долара
+be	MXN	мексіканскае песа|мексіканскія песа|мексіканскіх песа|мексіканскага песа
+be	ARS	аргенцінскае песа|аргенцінскія песа|аргенцінскіх песа|аргенцінскага песа
+be	COP	калумбійскае песа|калумбійскія песа|калумбійскіх песа|калумбійскага песа
+be	CLP	чылійскае песа|чылійскія песа|чылійскіх песа|чылійскага песа
+be	PLN	польскі злоты|польскія злотыя|польскіх злотых|польскага злотага
+be	CZK	чэшская крона|чэшскія кроны|чэшскіх крон|чэшскай кроны
+be	HUF	венгерскі форынт|венгерскія форынты|венгерскіх форынтаў|венгерскага форынта
+be	SEK	шведская крона|шведскія кроны|шведскіх крон|шведскай кроны
+be	NOK	нарвежская крона|нарвежскія кроны|нарвежскіх крон|нарвежскай кроны
+be	DKK	дацкая крона|дацкія кроны|дацкіх крон|дацкай кроны
+be	ISK	ісландская крона|ісландскія кроны|ісландскіх крон|ісландскай кроны
+be	JPY	японская іена|японскія іены|японскіх іен|японскай іены
+be	CNY	кітайскі юань|кітайскія юані|кітайскіх юаняў|кітайскага юаня
+bg	BRL	бразилски реал|бразилски реала
+bg	CAD	канадски долар|канадски долара
+bg	AUD	австралийски долар|австралийски долара
+bg	NZD	новозеландски долар|новозеландски долара
+bg	HKD	хонконгски долар|хонконгски долара
+bg	SGD	сингапурски долар|сингапурски долара
+bg	MXN	мексиканско песо|мексикански песо
+bg	ARS	аржентинско песо|аржентински песо
+bg	COP	колумбийско песо|колумбийски песо
+bg	CLP	чилийско песо|чилийски песо
+bg	PLN	полска злота|полски злоти
+bg	CZK	чешка крона|чешки крони
+bg	HUF	унгарски форинт|унгарски форинта
+bg	SEK	шведска крона|шведски крони
+bg	NOK	норвежка крона|норвежки крони
+bg	DKK	датска крона|датски крони
+bg	ISK	исландска крона|исландски крони
+bg	JPY	японска йена|японски йени
+bg	CNY	китайски юан|китайски юана
+bn	BRL	ব্রাজিলিয়ান রিয়েল
+bn	CAD	কানাডিয়ান ডলার
+bn	AUD	অস্ট্রেলীয় ডলার
+bn	NZD	নিউজিল্যান্ড ডলার
+bn	HKD	হংকং ডলার
+bn	SGD	সিঙ্গাপুর ডলার
+bn	MXN	ম্যাক্সিকান পেসো
+bn	ARS	আর্জেন্টিনা পেসো
+bn	COP	কলোম্বিয়ান পেসো
+bn	CLP	চিলি পেসো
+bn	PLN	পোলিশ জ্লোটি
+bn	CZK	চেক কোরুনা|চেক কোরুনাস
+bn	HUF	হাঙ্গেরিয়ান ফোরিন্ট
+bn	SEK	সুইডিশ ক্রোনা
+bn	NOK	নরওয়েজিয়ান ক্রোন|নরওয়েজিয়ান ক্রোনার
+bn	DKK	ড্যানিশ ক্রোন|ড্যানিশ ক্রৌন
+bn	ISK	আইসল্যান্ডীয় ক্রোনা
+bn	JPY	জাপানি ইয়েন
+bn	CNY	চীনা ইউয়ান
+bs	BRL	brazilski real|brazilska reala|brazilskih reala
+bs	CAD	kanadski dolar|kanadska dolara|kanadskih dolara
+bs	AUD	australijski dolar|australijska dolara|australijskih dolara
+bs	NZD	novozelandski dolar|novozelandska dolara|novozelandskih dolara
+bs	HKD	hongkonški dolar|hongkonška dolara|hongkonških dolara
+bs	SGD	singapurski dolar|singapurska dolara|singapurskih dolara
+bs	MXN	meksički pezos|meksička pezosa|meksičkih pezosa
+bs	ARS	argentinski pezos|argentinska pezosa|argentinskih pezosa
+bs	COP	kolumbijski pezos|kolumbijska pezosa|kolumbijskih pezosa
+bs	CLP	čileanski pezos|čileanska pezosa|čileanskih pezosa
+bs	PLN	poljski zlot|poljska zlota|poljskih zlota
+bs	CZK	češka kruna|češke krune|čeških kruna
+bs	HUF	mađarska forinta|mađarske forinte|mađarskih forinti
+bs	SEK	švedska kruna|švedske krune|švedskih kruna
+bs	NOK	norveška kruna|norveške krune|norveških kruna
+bs	DKK	danska kruna|danske krune|danskih kruna
+bs	ISK	islandska kruna|islandske krune|islandskih kruna
+bs	JPY	japanski jen|japanska jena|japanskih jena
+bs	CNY	kineski juan|kineska juana|kineskih juana
+ca	BRL	real brasiler|reals brasilers
+ca	CAD	dòlar canadenc|dòlars canadencs
+ca	AUD	dòlar australià|dòlars australians
+ca	NZD	dòlar neozelandès|dòlars neozelandesos
+ca	HKD	dòlar de Hong Kong|dòlars de Hong Kong
+ca	SGD	dòlar de Singapur|dòlars de Singapur
+ca	MXN	peso mexicà|pesos mexicans
+ca	ARS	peso argentí|pesos argentins
+ca	COP	peso colombià|pesos colombians
+ca	CLP	peso xilè|pesos xilens
+ca	PLN	zloty|zlote
+ca	CZK	corona txeca|corones txeques
+ca	HUF	fòrint|fòrints
+ca	SEK	corona sueca|corones sueques
+ca	NOK	corona noruega|corones noruegues
+ca	DKK	corona danesa|corones daneses
+ca	ISK	corona islandesa|corones islandeses
+ca	JPY	ien|iens
+ca	CNY	iuan|iuans
+cs	BRL	brazilský real|brazilské realy|brazilského realu|brazilských realů
+cs	CAD	kanadský dolar|kanadské dolary|kanadského dolaru|kanadských dolarů
+cs	AUD	australský dolar|australské dolary|australského dolaru|australských dolarů
+cs	NZD	novozélandský dolar|novozélandské dolary|novozélandského dolaru|novozélandských dolarů
+cs	HKD	hongkongský dolar|hongkongské dolary|hongkongského dolaru|hongkongských dolarů
+cs	SGD	singapurský dolar|singapurské dolary|singapurského dolaru|singapurských dolarů
+cs	MXN	mexické peso|mexická pesa|mexického pesa|mexických pes
+cs	ARS	argentinské peso|argentinská pesa|argentinského pesa|argentinských pes
+cs	COP	kolumbijské peso|kolumbijská pesa|kolumbijského pesa|kolumbijských pes
+cs	CLP	chilské peso|chilská pesa|chilského pesa|chilských pes
+cs	PLN	polský zlotý|polské zloté|polského zlotého|polských zlotých
+cs	CZK	česká koruna|české koruny|české koruny|českých korun
+cs	HUF	maďarský forint|maďarské forinty|maďarského forintu|maďarských forintů
+cs	SEK	švédská koruna|švédské koruny|švédské koruny|švédských korun
+cs	NOK	norská koruna|norské koruny|norské koruny|norských korun
+cs	DKK	dánská koruna|dánské koruny|dánské koruny|dánských korun
+cs	ISK	islandská koruna|islandské koruny|islandské koruny|islandských korun
+cs	JPY	japonský jen|japonské jeny|japonského jenu|japonských jenů
+cs	CNY	čínský jüan|čínské jüany|čínského jüanu|čínských jüanů
+da	BRL	brasiliansk real|brasilianske realer
+da	CAD	canadisk dollar|canadiske dollar
+da	AUD	australsk dollar|australske dollar
+da	NZD	newzealandsk dollar|newzealandske dollar
+da	HKD	hongkongsk dollar|hongkongske dollar
+da	SGD	singaporeansk dollar|singaporeanske dollar
+da	MXN	mexicansk peso|mexicanske pesos
+da	ARS	argentinsk peso|argentinske pesos
+da	COP	colombiansk peso|colombianske pesos
+da	CLP	chilensk peso|chilenske pesos
+da	PLN	polsk zloty|polske zloty
+da	CZK	tjekkisk koruna|tjekkiske korunaer
+da	HUF	ungarsk forint|ungarske forinter
+da	SEK	svensk krone|svenske kroner
+da	NOK	norsk krone|norske kroner
+da	DKK	dansk krone|danske kroner
+da	ISK	islandsk krone|islandske kroner
+da	JPY	japansk yen|japanske yen
+da	CNY	kinesisk yuan|kinesiske yuan
+de	BRL	Brasilianischer Real|Brasilianische Real
+de	CAD	Kanadischer Dollar|Kanadische Dollar
+de	AUD	Australischer Dollar|Australische Dollar
+de	NZD	Neuseeland-Dollar
+de	HKD	Hongkong-Dollar
+de	SGD	Singapur-Dollar
+de	MXN	Mexikanischer Peso|Mexikanische Pesos
+de	ARS	Argentinischer Peso|Argentinische Pesos
+de	COP	Kolumbianischer Peso|Kolumbianische Pesos
+de	CLP	Chilenischer Peso|Chilenische Pesos
+de	PLN	Polnischer Złoty|Polnische Złoty
+de	CZK	Tschechische Krone|Tschechische Kronen
+de	HUF	Ungarischer Forint|Ungarische Forint
+de	SEK	Schwedische Krone|Schwedische Kronen
+de	NOK	Norwegische Krone|Norwegische Kronen
+de	DKK	Dänische Krone|Dänische Kronen
+de	ISK	Isländische Krone|Isländische Kronen
+de	JPY	Japanischer Yen|Japanische Yen
+de	CNY	Chinesischer Yuan|Renminbi Yuan
+el	BRL	ρεάλ Βραζιλίας
+el	CAD	δολάριο Καναδά|δολάρια Καναδά
+el	AUD	δολάριο Αυστραλίας|δολάρια Αυστραλίας
+el	NZD	δολάριο Νέας Ζηλανδίας|δολάρια Νέας Ζηλανδίας
+el	HKD	δολάριο Χονγκ Κονγκ|δολάρια Χονγκ Κονγκ
+el	SGD	δολάριο Σιγκαπούρης|δολάρια Σιγκαπούρης
+el	MXN	πέσο Μεξικού
+el	ARS	πέσο Αργεντινής
+el	COP	πέσο Κολομβίας
+el	CLP	πέσο Χιλής
+el	PLN	ζλότι Πολωνίας
+el	CZK	κορόνα Τσεχίας|κορόνες Τσεχίας
+el	HUF	φιορίνι Ουγγαρίας|φιορίνια Ουγγαρίας
+el	SEK	κορόνα Σουηδίας|κορόνες Σουηδίας
+el	NOK	κορόνα Νορβηγίας|κορόνες Νορβηγίας
+el	DKK	κορόνα Δανίας|κορόνες Δανίας
+el	ISK	κορόνα Ισλανδίας|κορόνες Ισλανδίας
+el	JPY	γιεν Ιαπωνίας
+el	CNY	γουάν Κίνας
+en	BRL	Brazilian real|Brazilian reals
+en	CAD	Canadian dollar|Canadian dollars
+en	AUD	Australian dollar|Australian dollars
+en	NZD	New Zealand dollar|New Zealand dollars
+en	HKD	Hong Kong dollar|Hong Kong dollars
+en	SGD	Singapore dollar|Singapore dollars
+en	MXN	Mexican peso|Mexican pesos
+en	ARS	Argentine peso|Argentine pesos
+en	COP	Colombian peso|Colombian pesos
+en	CLP	Chilean peso|Chilean pesos
+en	PLN	Polish zloty|Polish zlotys
+en	CZK	Czech koruna|Czech korunas
+en	HUF	Hungarian forint|Hungarian forints
+en	SEK	Swedish krona|Swedish kronor
+en	NOK	Norwegian krone|Norwegian kroner
+en	DKK	Danish krone|Danish kroner
+en	ISK	Icelandic króna|Icelandic krónur
+en	JPY	Japanese yen
+en	CNY	Chinese yuan
+es	BRL	real brasileño|reales brasileños
+es	CAD	dólar canadiense|dólares canadienses
+es	AUD	dólar australiano|dólares australianos
+es	NZD	dólar neozelandés|dólares neozelandeses
+es	HKD	dólar hongkonés|dólares hongkoneses
+es	SGD	dólar singapurense|dólares singapurenses
+es	MXN	peso mexicano|pesos mexicanos
+es	ARS	peso argentino|pesos argentinos
+es	COP	peso colombiano|pesos colombianos
+es	CLP	peso chileno|pesos chilenos
+es	PLN	esloti polaco|eslotis polacos
+es	CZK	corona checa|coronas checas
+es	HUF	forinto húngaro|forintos húngaros
+es	SEK	corona sueca|coronas suecas
+es	NOK	corona noruega|coronas noruegas
+es	DKK	corona danesa|coronas danesas
+es	ISK	corona islandesa|coronas islandesas
+es	JPY	yen japonés|yenes japoneses
+es	CNY	yuan renminbi|yuanes renminbi
+et	BRL	Brasiilia reaal|Brasiilia reaali
+et	CAD	Kanada dollar|Kanada dollarit
+et	AUD	Austraalia dollar|Austraalia dollarit
+et	NZD	Uus-Meremaa dollar|Uus-Meremaa dollarit
+et	HKD	Hongkongi dollar|Hongkongi dollarit
+et	SGD	Singapuri dollar|Singapuri dollarit
+et	MXN	Mehhiko peeso|Mehhiko peesot
+et	ARS	Argentina peeso|Argentina peesot
+et	COP	Colombia peeso|Colombia peesot
+et	CLP	Tšiili peeso|Tšiili peesot
+et	PLN	Poola zlott|Poola zlotti
+et	CZK	Tšehhi kroon|Tšehhi krooni
+et	HUF	Ungari forint|Ungari forintit
+et	SEK	Rootsi kroon|Rootsi krooni
+et	NOK	Norra kroon|Norra krooni
+et	DKK	Taani kroon|Taani krooni
+et	ISK	Islandi kroon|Islandi krooni
+et	JPY	Jaapani jeen|Jaapani jeeni
+et	CNY	Hiina jüaan|Hiina jüaani
+eu	BRL	erreal brasildar
+eu	CAD	dolar kanadar
+eu	AUD	dolar australiar
+eu	NZD	dolar zeelandaberritar
+eu	HKD	dolar hongkongtar
+eu	SGD	dolar singapurtar
+eu	MXN	peso mexikar
+eu	ARS	peso argentinar
+eu	COP	peso kolonbiar
+eu	CLP	peso txiletar
+eu	PLN	zloty poloniar
+eu	CZK	koroa txekiar
+eu	HUF	forint hungariar
+eu	SEK	koroa suediar
+eu	NOK	koroa norvegiar
+eu	DKK	koroa danimarkar
+eu	ISK	koroa islandiar
+eu	JPY	yen japoniar
+eu	CNY	yuan txinatar
+fa	BRL	رئال برزیل
+fa	CAD	دلار کانادا
+fa	AUD	دلار استرالیا
+fa	NZD	دلار زلاند نو
+fa	HKD	دلار هنگ‌کنگ
+fa	SGD	دلار سنگاپور
+fa	MXN	پزوی مکزیک
+fa	ARS	پزوی آرژانتین
+fa	COP	پزوی کلمبیا
+fa	CLP	پزوی شیلی
+fa	PLN	زلوتی لهستان
+fa	CZK	کورونای جمهوری چک
+fa	HUF	فورینت مجارستان
+fa	SEK	کرون سوئد
+fa	NOK	کرون نروژ
+fa	DKK	کرون دانمارک
+fa	ISK	کرونای ایسلند
+fa	JPY	ین ژاپن
+fa	CNY	یوآن چین
+fi	BRL	Brasilian real|Brasilian realia
+fi	CAD	Kanadan dollari|Kanadan dollaria
+fi	AUD	Australian dollari|Australian dollaria
+fi	NZD	Uuden-Seelannin dollari|Uuden-Seelannin dollaria
+fi	HKD	Hongkongin dollari|Hongkongin dollaria
+fi	SGD	Singaporen dollari|Singaporen dollaria
+fi	MXN	Meksikon peso|Meksikon pesoa
+fi	ARS	Argentiinan peso|Argentiinan pesoa
+fi	COP	Kolumbian peso|Kolumbian pesoa
+fi	CLP	Chilen peso|Chilen pesoa
+fi	PLN	Puolan złoty|Puolan złotya
+fi	CZK	Tšekin koruna|Tšekin korunaa
+fi	HUF	Unkarin forintti|Unkarin forinttia
+fi	SEK	Ruotsin kruunu|Ruotsin kruunua
+fi	NOK	Norjan kruunu|Norjan kruunua
+fi	DKK	Tanskan kruunu|Tanskan kruunua
+fi	ISK	Islannin kruunu|Islannin kruunua
+fi	JPY	Japanin jeni|Japanin jeniä
+fi	CNY	Kiinan juan|Kiinan juania
+fr	BRL	réal brésilien|réals brésiliens
+fr	CAD	dollar canadien|dollars canadiens
+fr	AUD	dollar australien|dollars australiens
+fr	NZD	dollar néo-zélandais|dollars néo-zélandais
+fr	HKD	dollar de Hong Kong|dollars de Hong Kong
+fr	SGD	dollar de Singapour|dollars de Singapour
+fr	MXN	peso mexicain|pesos mexicains
+fr	ARS	peso argentin|pesos argentins
+fr	COP	peso colombien|pesos colombiens
+fr	CLP	peso chilien|pesos chiliens
+fr	PLN	zloty polonais|zlotys polonais
+fr	CZK	couronne tchèque|couronnes tchèques
+fr	HUF	forint hongrois|forints hongrois
+fr	SEK	couronne suédoise|couronnes suédoises
+fr	NOK	couronne norvégienne|couronnes norvégiennes
+fr	DKK	couronne danoise|couronnes danoises
+fr	ISK	couronne islandaise|couronnes islandaises
+fr	JPY	yen japonais|yens japonais
+fr	CNY	yuan renminbi chinois|yuans renminbi chinois
+gl	BRL	real brasileiro|reais brasileiros
+gl	CAD	dólar canadense|dólares canadenses
+gl	AUD	dólar australiano|dólares australianos
+gl	NZD	dólar neozelandés|dólares neozelandeses
+gl	HKD	dólar de Hong Kong|dólares de Hong Kong
+gl	SGD	dólar de Singapur|dólares de Singapur
+gl	MXN	peso mexicano|pesos mexicanos
+gl	ARS	peso arxentino|pesos arxentinos
+gl	COP	peso colombiano|pesos colombianos
+gl	CLP	peso chileno|pesos chilenos
+gl	PLN	zloty polaco|zlotys polacos
+gl	CZK	coroa checa|coroas checas
+gl	HUF	florín húngaro|floríns húngaros
+gl	SEK	coroa sueca|coroas suecas
+gl	NOK	coroa norueguesa|coroas norueguesas
+gl	DKK	coroa dinamarquesa|coroas dinamarquesas
+gl	ISK	coroa islandesa|coroas islandesas
+gl	JPY	ien xaponés|iens xaponeses
+gl	CNY	iuán chinés|iuáns chineses
+gu	BRL	બ્રાઝિલીયન રિઆલ
+gu	CAD	કેનેડિયન ડૉલર
+gu	AUD	ઑસ્ટ્રેલિયન ડૉલર
+gu	NZD	ન્યૂઝિલેંડ ડૉલર
+gu	HKD	હોંગ કોંગ ડૉલર
+gu	SGD	સિંગાપુર ડૉલર
+gu	MXN	મેક્સિકન પેસો
+gu	ARS	અર્જેન્ટીના પેસો
+gu	COP	કોલમ્બિયન પેસો
+gu	CLP	ચિલિઅન પેસો
+gu	PLN	પોલિસ ઝ્લોટી
+gu	CZK	ચેક રીપબ્લિક કોરુના
+gu	HUF	હંગેરીયન ફોરિન્ત
+gu	SEK	સ્વીડિશ ક્રોના
+gu	NOK	નૉર્વેજિયન ક્રોન
+gu	DKK	ડેનિશ ક્રોન
+gu	ISK	આઇસલેન્ડિક ક્રોના
+gu	JPY	જાપાનીઝ યેન
+gu	CNY	ચાઇનિઝ યુઆન
+hi	BRL	ब्राज़ीली रियाल
+hi	CAD	कनाडाई डॉलर
+hi	AUD	ऑस्ट्रेलियाई डॉलर
+hi	NZD	न्यूज़ीलैंड डॉलर
+hi	HKD	हाँगकाँग डॉलर
+hi	SGD	सिंगापुर डॉलर
+hi	MXN	मैक्सिकन पेसो
+hi	ARS	अर्जेंटीनी पेसो
+hi	COP	कोलंबियाई पेसो
+hi	CLP	चिली पेसो
+hi	PLN	पोलिश ज़्लॉटी
+hi	CZK	चेक गणराज्य कोरुना
+hi	HUF	हंगेरियन फ़ोरिंट
+hi	SEK	स्वीडीश क्रोना
+hi	NOK	नॉर्वेजियन क्रोन
+hi	DKK	डैनिश क्रोन
+hi	ISK	आइसलैंडिक क्रोना
+hi	JPY	जापानी येन
+hi	CNY	चीनी युआन
+hr	BRL	brazilski real|brazilska reala|brazilskih reala
+hr	CAD	kanadski dolar|kanadska dolara|kanadskih dolara
+hr	AUD	australski dolar|australska dolara|australskih dolara
+hr	NZD	novozelandski dolar|novozelandska dolara|novozelandskih dolara
+hr	HKD	hongkonški dolar|hongkonška dolara|hongkonških dolara
+hr	SGD	singapurski dolar|singapurska dolara|singapurskih dolara
+hr	MXN	meksički pezo|meksička peza|meksičkih peza
+hr	ARS	argentinski pezos|argentinska pezosa|argentinskih pezosa
+hr	COP	kolumbijski pezo|kolumbijska peza|kolumbijskih peza
+hr	CLP	čileanski pezo|čileanska peza|čileanskih peza
+hr	PLN	poljska zlota|poljske zlote|poljskih zlota
+hr	CZK	češka kruna|češke krune|čeških kruna
+hr	HUF	mađarska forinta|mađarske forinte|mađarskih forinti
+hr	SEK	švedska kruna|švedske krune|švedskih kruna
+hr	NOK	norveška kruna|norveške krune|norveških kruna
+hr	DKK	danska kruna|danske krune|danskih kruna
+hr	ISK	islandska kruna|islandske krune|islandskih kruna
+hr	JPY	japanski jen|japanska jena|japanskih jena
+hr	CNY	kineski yuan|kineska yuana|kineskih yuana
+hu	BRL	brazil real
+hu	CAD	kanadai dollár
+hu	AUD	ausztrál dollár
+hu	NZD	új-zélandi dollár
+hu	HKD	hongkongi dollár
+hu	SGD	szingapúri dollár
+hu	MXN	mexikói peso
+hu	ARS	argentin peso
+hu	COP	kolumbiai peso
+hu	CLP	chilei peso
+hu	PLN	lengyel zloty
+hu	CZK	cseh korona
+hu	HUF	magyar forint
+hu	SEK	svéd korona
+hu	NOK	norvég korona
+hu	DKK	dán korona
+hu	ISK	izlandi korona
+hu	JPY	japán jen
+hu	CNY	kínai jüan
+hy	BRL	բրազիլական ռեալ
+hy	CAD	կանադական դոլար
+hy	AUD	ավստրալիական դոլար
+hy	NZD	նորզելանդական դոլար
+hy	HKD	Հոնկոնգի դոլար
+hy	SGD	Սինգապուրի դոլար
+hy	MXN	մեքսիկական պեսո
+hy	ARS	արգենտինական պեսո
+hy	COP	կոլումբիական պեսո
+hy	CLP	չիլիական պեսո
+hy	PLN	լեհական զլոտի
+hy	CZK	չեխական կրոնա
+hy	HUF	հունգարական ֆորինտ
+hy	SEK	շվեդական կրոն
+hy	NOK	նորվեգական կրոն
+hy	DKK	դանիական կրոն
+hy	ISK	իսլանդական կրոն
+hy	JPY	ճապոնական իեն
+hy	CNY	չինական յուան
+id	BRL	Real Brasil
+id	CAD	Dolar Kanada
+id	AUD	Dolar Australia
+id	NZD	Dolar Selandia Baru
+id	HKD	Dolar Hong Kong
+id	SGD	Dolar Singapura
+id	MXN	Peso Meksiko
+id	ARS	Peso Argentina
+id	COP	Peso Kolombia
+id	CLP	Peso Cile
+id	PLN	Zloty Polandia
+id	CZK	Koruna Ceko
+id	HUF	Forint Hungaria
+id	SEK	Krona Swedia
+id	NOK	Krone Norwegia
+id	DKK	Krone Denmark
+id	ISK	Krona Islandia
+id	JPY	Yen Jepang
+id	CNY	Yuan Tiongkok
+is	BRL	brasilískt ríal|brasilísk ríöl
+is	CAD	Kanadadalur|Kanadadalir
+is	AUD	ástralskur dalur|ástralskir dalir
+is	NZD	nýsjálenskur dalur|nýsjálenskir dalir
+is	HKD	Hong Kong-dalur|Hong Kong-dalir
+is	SGD	singapúrskur dalur|singapúrskir dalir
+is	MXN	mexíkóskur pesi|mexíkóskir pesar
+is	ARS	argentínskur pesi|argentínskir pesar
+is	COP	kólumbískur pesi|kólumbískir pesar
+is	CLP	síleskur pesi|síleskir pesar
+is	PLN	pólskt slot|pólsk slot
+is	CZK	tékknesk króna|tékkneskar krónur
+is	HUF	ungversk fórinta|ungverskar fórintur
+is	SEK	sænsk króna|sænskar krónur
+is	NOK	norsk króna|norskar krónur
+is	DKK	dönsk króna|danskar krónur
+is	ISK	íslensk króna|íslenskar krónur
+is	JPY	japanskt jen|japönsk jen
+is	CNY	kínverskt júan|kínversk júön
+it	BRL	real brasiliano|real brasiliani
+it	CAD	dollaro canadese|dollari canadesi
+it	AUD	dollaro australiano|dollari australiani
+it	NZD	dollaro neozelandese|dollari neozelandesi
+it	HKD	dollaro di Hong Kong|dollari di Hong Kong
+it	SGD	dollaro di Singapore|dollari di Singapore
+it	MXN	peso messicano|pesos messicani
+it	ARS	peso argentino|pesos argentini
+it	COP	peso colombiano|pesos colombiani
+it	CLP	peso cileno|pesos cileni
+it	PLN	zloty polacco|zloty polacchi
+it	CZK	corona ceca|corone ceche
+it	HUF	fiorino ungherese|fiorini ungheresi
+it	SEK	corona svedese|corone svedesi
+it	NOK	corona norvegese|corone norvegesi
+it	DKK	corona danese|corone danesi
+it	ISK	corona islandese|corone islandesi
+it	JPY	yen giapponese|yen giapponesi
+it	CNY	yuan cinese|yuan cinesi
+ja	BRL	ブラジルレアル
+ja	CAD	カナダドル
+ja	AUD	オーストラリアドル
+ja	NZD	ニュージーランドドル
+ja	HKD	香港ドル
+ja	SGD	シンガポールドル
+ja	MXN	メキシコペソ
+ja	ARS	アルゼンチンペソ
+ja	COP	コロンビアペソ
+ja	CLP	チリペソ
+ja	PLN	ポーランドズウォティ
+ja	CZK	チェココルナ
+ja	HUF	ハンガリーフォリント
+ja	SEK	スウェーデンクローナ
+ja	NOK	ノルウェークローネ
+ja	DKK	デンマーククローネ
+ja	ISK	アイスランドクローナ
+ja	JPY	円
+ja	CNY	中国人民元
+ka	BRL	ბრაზილიური რეალი
+ka	CAD	კანადური დოლარი
+ka	AUD	ავსტრალიური დოლარი
+ka	NZD	ახალი ზელანდიის დოლარი
+ka	HKD	ჰონკონგის დოლარი
+ka	SGD	სინგაპურის დოლარი
+ka	MXN	მექსიკური პესო
+ka	ARS	არგენტინული პესო
+ka	COP	კოლუმბიური პესო
+ka	CLP	ჩილეს პესო
+ka	PLN	პოლონური ზლოტი
+ka	CZK	ჩეხური კრონა
+ka	HUF	უნგრული ფორინტი
+ka	SEK	შვედური კრონა
+ka	NOK	ნორვეგიული კრონა
+ka	DKK	დანიური კრონა
+ka	ISK	ისლანდიური კრონა
+ka	JPY	იაპონური იენი
+ka	CNY	ჩინური უანი
+kk	BRL	Бразилия реалы
+kk	CAD	Канада доллары
+kk	AUD	Аустралия доллары
+kk	NZD	Жаңа Зеландия доллары
+kk	HKD	Гонконг доллары
+kk	SGD	Сингапур доллары
+kk	MXN	Мексика песосы
+kk	ARS	Аргентина песосы
+kk	COP	Колумбия песосы
+kk	CLP	Чили песосы
+kk	PLN	Польша злотасы
+kk	CZK	Чехия кронасы
+kk	HUF	Венгрия форинті
+kk	SEK	Швеция кроны
+kk	NOK	Норвегия кроны
+kk	DKK	Дат кроны
+kk	ISK	Исландия кронасы
+kk	JPY	Жапония иенасы
+kk	CNY	Қытай юані
+km	BRL	រៀល​ប្រេស៊ីល
+km	CAD	ដុល្លារ​កាណាដា
+km	AUD	ដុល្លារ​អូស្ត្រាលី
+km	NZD	ដុល្លារ​នូវែលសេឡង់
+km	HKD	ដុល្លារ​ហុងកុង
+km	SGD	ដុល្លារ​​សិង្ហបូរី
+km	MXN	ប៉េសូម៉ិកសិក
+km	ARS	ប៉េសូអាហ្សង់ទីន
+km	COP	ប៉េសូកូឡុំប៊ី
+km	CLP	ប៉េសូឈីលី
+km	PLN	ហ្សូទី​ប៉ូឡូញ
+km	CZK	កូរុណា​សាធារណៈ​ឆេក
+km	HUF	ហ្វូរីន​ហុងគ្រី
+km	SEK	ក្រូណា​ស៊ុយអែត
+km	NOK	ក្រូណេ​ន័រវ៉េ
+km	DKK	ក្រូណេ​ដាណាម៉ាក់
+km	ISK	ក្រូណា​អ៊ីស្លង់
+km	JPY	យេន​ជប៉ុន
+km	CNY	យ័នចិន
+kn	BRL	ಬ್ರೆಜಿಲಿಯನ್‌ ರಿಯಲ್|ಬ್ರೆಜಿಲಿಯನ್ ರಿಯಲ್‍ಗಳು
+kn	CAD	ಕೆನಡಾದ ಡಾಲರ್|ಕೆನಡಾದ ಡಾಲರ್‌ಗಳು
+kn	AUD	ಆಸ್ಟ್ರೇಲಿಯನ್ ಡಾಲರ್‌|ಆಸ್ಟ್ರೇಲಿಯನ್ ಡಾಲರ್‌‌ಗಳು
+kn	NZD	ನ್ಯೂಜಿಲ್ಯಾಂಡ್ ಡಾಲರ್|ನ್ಯೂಜಿಲ್ಯಾಂಡ್ ಡಾಲರ್‌ಗಳು
+kn	HKD	ಹಾಂಗ್ ಕಾಂಗ್ ಡಾಲರ್|ಹಾಂಗ್ ಕಾಂಗ್ ಡಾಲರ್‌ಗಳು
+kn	SGD	ಸಿಂಗಾಪುರ್ ಡಾಲರ್‌|ಸಿಂಗಾಪುರ್ ಡಾಲರ್‌‌ಗಳು
+kn	MXN	ಮೆಕ್ಸಿಕೊದ ಪೆಸೊ|ಮೆಕ್ಸಿಕೊದ ಪೆಸೊಗಳು
+kn	ARS	ಅರ್ಜೆಂಟಿನಾ ಪೆಸೊ|ಅರ್ಜೆಂಟಿನಾ ಪೆಸೊಗಳು
+kn	COP	ಕೊಲೊಂಬಿಯೋದ ಪೆಸೊ|ಕೊಲೊಂಬಿಯೋದ ಪೆಸೊಗಳು
+kn	CLP	ಚಿಲಿಯ ಪೆಸೊ|ಚಿಲಿಯ ಪೆಸೊಗಳು
+kn	PLN	ಪೊಲಿಶ್ ಝ್ಲೋಟಿ|ಪೊಲಿಶ್ ಝ್ಲೋಟಿಗಳು
+kn	CZK	ಝೆಕ್ ಗಣರಾಜ್ಯ ಕೊರೂನ|ಝೆಕ್ ಗಣರಾಜ್ಯ ಕೊರೂನಗಳು
+kn	HUF	ಹಂಗೇರಿಯನ್ ಫೋರಿಂಟ್|ಹಂಗೇರಿಯನ್ ಫೋರಿಂಟ್‍ಗಳು
+kn	SEK	ಸ್ವೀಡಿಷ್ ಕ್ರೋನಾ|ಸ್ವೀಡಿಷ್ ಕ್ರೋನರ್
+kn	NOK	ನಾರ್ವೇಯ ಕ್ರೋನ್|ನಾರ್ವೇಯ ಕ್ರೋನರ್
+kn	DKK	ಡ್ಯಾನಿಶ್ ಕ್ರೋನ್|ಡ್ಯಾನಿಶ್ ಕ್ರೋನರ್
+kn	ISK	ಐಸ್‌ಲ್ಯಾಂಡಿಕ್ ಕ್ರೋನಾ
+kn	JPY	ಜಪಾನೀಸ್ ಯೆನ್
+kn	CNY	ಚೈನೀಸ್ ಯುವಾನ್
+ko	BRL	브라질 레알
+ko	CAD	캐나다 달러
+ko	AUD	호주 달러
+ko	NZD	뉴질랜드 달러
+ko	HKD	홍콩 달러
+ko	SGD	싱가포르 달러
+ko	MXN	멕시코 페소
+ko	ARS	아르헨티나 페소
+ko	COP	콜롬비아 페소
+ko	CLP	칠레 페소
+ko	PLN	폴란드 즈워티
+ko	CZK	체코 코루나
+ko	HUF	헝가리 포린트
+ko	SEK	스웨덴 크로나
+ko	NOK	노르웨이 크로네
+ko	DKK	덴마크 크로네
+ko	ISK	아이슬란드 크로나
+ko	JPY	일본 엔화
+ko	CNY	중국 위안화
+ky	BRL	бразилия реалы
+ky	CAD	канада доллары
+ky	AUD	Австралия доллары
+ky	NZD	Жаңы Зеландия доллары
+ky	HKD	Гонконг доллары
+ky	SGD	Сингапур доллары
+ky	MXN	мексика песосу
+ky	ARS	аргентина песосу
+ky	COP	колумбия песосу
+ky	CLP	чили песосу
+ky	PLN	польша злотыйы
+ky	CZK	чех кронасы
+ky	HUF	венгр форинти
+ky	SEK	швеция крону
+ky	NOK	норвегия крону
+ky	DKK	дания крону
+ky	ISK	исландия крону
+ky	JPY	Жапан йени
+ky	CNY	Кытай юаны
+lo	BRL	ບຣາ​ຊິ​ລຽນ ຣຽວ
+lo	CAD	ໂດລ່າແຄນາດາ
+lo	AUD	ອອສ​ເຕຣ​ລຽນ ໂດ​ລ່າ
+lo	NZD	ນິວ​ຊີ​ແລນ ໂດ​ລ່າ
+lo	HKD	ຮອງ​ກົງ ໂດ​ລ່າ
+lo	SGD	ສິງ​ກະ​ໂປ ໂດ​ລ່າ
+lo	MXN	ເມັກຊິກັນ ເປໂຊ
+lo	ARS	ອາ​ເຈນ​ທິ​ນາ ເປ​ໂຊ
+lo	COP	ໂຄ​ລົມ​ບຽນ ເປ​ໂຊ
+lo	CLP	ຊິ​ລຽນ ເປ​ໂຊ
+lo	PLN	ໂປ​ລິ​ຊ ຊະ​ລໍ​ຕີ
+lo	CZK	ເຊກ ໂຄ​ຣູ​ນາ
+lo	HUF	ຮັງ​ກາ​ຣຽນ ຟໍ​ຣິນ
+lo	SEK	ສະ​ວີ​ດິ​ຊ ໂຄຣ​ນາ
+lo	NOK	ນໍ​ເວ​ຈຽນ ​ໂຄຣນ
+lo	DKK	ແດນ​ນິ​ຊ ໂຄຣນເນີ
+lo	ISK	ໄອ​ສ໌​ແລນ​ດິກ ໂຄຣ​ນາ
+lo	JPY	ຍີ່​ປຸ່ນ ເຢນ
+lo	CNY	ຈີນ ຢວນ
+lt	BRL	Brazilijos realas|Brazilijos realai|Brazilijos realo|Brazilijos realų
+lt	CAD	Kanados doleris|Kanados doleriai|Kanados dolerio|Kanados dolerių
+lt	AUD	Australijos doleris|Australijos doleriai|Australijos dolerio|Australijos dolerių
+lt	NZD	Naujosios Zelandijos doleris|Naujosios Zelandijos doleriai|Naujosios Zelandijos dolerio|Naujosios Zelandijos dolerių
+lt	HKD	Honkongo doleris|Honkongo doleriai|Honkongo dolerio|Honkongo dolerių
+lt	SGD	Singapūro doleris|Singapūro doleriai|Singapūro dolerio|Singapūro dolerių
+lt	MXN	Meksikos pesas|Meksikos pesai|Meksikos peso|Meksikos pesų
+lt	ARS	Argentinos pesas|Argentinos pesai|Argentinos peso|Argentinos pesų
+lt	COP	Kolumbijos pesas|Kolumbijos pesai|Kolumbijos peso|Kolumbijos pesų
+lt	CLP	Čilės pesas|Čilės pesai|Čilės peso|Čilės pesų
+lt	PLN	Lenkijos zlotas|Lenkijos zlotai|Lenkijos zloto|Lenkijos zlotų
+lt	CZK	Čekijos krona|Čekijos kronos|Čekijos kronos|Čekijos kronų
+lt	HUF	Vengrijos forintas|Vengrijos forintai|Vengrijos forinto|Vengrijos forintų
+lt	SEK	Švedijos krona|Švedijos kronos|Švedijos kronos|Švedijos kronų
+lt	NOK	Norvegijos krona|Norvegijos kronos|Norvegijos kronos|Norvegijos kronų
+lt	DKK	Danijos krona|Danijos kronos|Danijos kronos|Danijos kronų
+lt	ISK	Islandijos krona|Islandijos kronos|Islandijos kronos|Islandijos kronų
+lt	JPY	Japonijos jena|Japonijos jenos|Japonijos jenos|Japonijos jenų
+lt	CNY	Kinijos ženminbi juanis|Kinijos ženminbi juaniai|Kinijos ženminbi juanio|Kinijos ženminbi juanių
+lv	BRL	Brazīlijas reāli|Brazīlijas reāls|Brazīlijas reāli
+lv	CAD	Kanādas dolāri|Kanādas dolārs|Kanādas dolāri
+lv	AUD	Austrālijas dolāri|Austrālijas dolārs|Austrālijas dolāri
+lv	NZD	Jaunzēlandes dolāri|Jaunzēlandes dolārs|Jaunzēlandes dolāri
+lv	HKD	Honkongas dolāri|Honkongas dolārs|Honkongas dolāri
+lv	SGD	Singapūras dolāri|Singapūras dolārs|Singapūras dolāri
+lv	MXN	Meksikas peso
+lv	ARS	Argentīnas peso
+lv	COP	Kolumbijas peso
+lv	CLP	Čīles peso
+lv	PLN	Polijas zloti|Polijas zlots|Polijas zloti
+lv	CZK	Čehijas kronas|Čehijas krona|Čehijas kronas
+lv	HUF	Ungārijas forinti|Ungārijas forints|Ungārijas forinti
+lv	SEK	Zviedrijas kronas|Zviedrijas krona|Zviedrijas kronas
+lv	NOK	Norvēģijas kronas|Norvēģijas krona|Norvēģijas kronas
+lv	DKK	Dānijas kronas|Dānijas krona|Dānijas kronas
+lv	ISK	Islandes kronas|Islandes krona|Islandes kronas
+lv	JPY	Japānas jenas|Japānas jena|Japānas jenas
+lv	CNY	Ķīnas juaņi|Ķīnas juaņs|Ķīnas juaņi
+mk	BRL	Бразилски реал|Бразилски реали
+mk	CAD	Канадски долар|Канадски долари
+mk	AUD	Австралиски долар|Австралиски долари
+mk	NZD	Новозеландски долар|Новозеландски долари
+mk	HKD	Хонгконшки долар|Хонгконшки долари
+mk	SGD	Сингапурски долар|Сингапурски долари
+mk	MXN	Мексикански пезос|Мексикански пезоси
+mk	ARS	Аргентински пезос|Аргентински пезоси
+mk	COP	Колумбиски пезос|Колумбиски пезоси
+mk	CLP	Чилеански пезос|Чилеански пезоси
+mk	PLN	Полска злота|Полски злоти
+mk	CZK	Чешка круна|Чешки круни
+mk	HUF	Унгарска форинта|Унгарски форинти
+mk	SEK	Шведска круна|Шведски круни
+mk	NOK	Норвешка круна|Норвешки круни
+mk	DKK	Данска круна|Дански круни
+mk	ISK	Исландска крона|Исландски крони
+mk	JPY	Јапонски јен|Јапонски јени
+mk	CNY	Кинески јуан|Кинески јуани
+ml	BRL	ബ്രസീലിയൻ റിയാൽ
+ml	CAD	കനേഡിയൻ ഡോളർ
+ml	AUD	ഓസ്ട്രേലിയൻ ഡോളർ
+ml	NZD	ന്യൂസിലാന്റ് ഡോളർ
+ml	HKD	ഹോങ്കോങ്ങ് ഡോളർ
+ml	SGD	സിംഗപ്പൂർ ഡോളർ
+ml	MXN	മെക്സിക്കൻ പെസോ
+ml	ARS	അർജന്റീൻ പെസോ
+ml	COP	കൊളംബിയൻ പെസോ
+ml	CLP	ചിലിയൻ പെസോ
+ml	PLN	പോളിഷ് സ്ലോട്ടി
+ml	CZK	ചെക്ക് റിപ്പബ്ലിക് കൊരുണ
+ml	HUF	ഹംഗേറിയൻ ഫോറിന്റ്
+ml	SEK	സ്വീഡിഷ് ക്രോണ
+ml	NOK	നോർവീജിയൻ ക്രോണെ
+ml	DKK	ഡാനിഷ് ക്രോണെ
+ml	ISK	ഐസ്‌ലാൻഡിക് ക്രോണ
+ml	JPY	ജാപ്പനീസ് യെൻ
+ml	CNY	ചൈനീസ് യുവാൻ
+mn	BRL	Бразилийн реал
+mn	CAD	канад доллар
+mn	AUD	Австралийн доллар
+mn	NZD	Шинэ Зеландын доллар
+mn	HKD	Хонг Конгийн доллар
+mn	SGD	Сингапурын доллар
+mn	MXN	Мексикийн песо
+mn	ARS	Аргентины песо
+mn	COP	Колумбын песо
+mn	CLP	Чилийн песо
+mn	PLN	Польшийн злот
+mn	CZK	Чехийн крон
+mn	HUF	Унгарын форинт
+mn	SEK	Шведийн крон
+mn	NOK	Норвегийн крон
+mn	DKK	Данийн крон
+mn	ISK	Исландын крон
+mn	JPY	Японы иен
+mn	CNY	Хятадын юань
+mr	BRL	ब्राझिलियन रियाल|ब्राझिलियन रियाल्स
+mr	CAD	कॅनडियन डॉलर|कॅनडियन डॉलर्स
+mr	AUD	ऑस्ट्रेलियन डॉलर|ऑस्ट्रेलियन डॉलर्स
+mr	NZD	न्यूझीलँड डॉलर|न्यूझीलँड डॉलर्स
+mr	HKD	हाँगकाँग डॉलर|हाँगकाँग डॉलर्स
+mr	SGD	सिंगापूर डॉलर|सिंगापूर डॉलर्स
+mr	MXN	मेक्सिको पेसो|मेक्सिको पेसोज
+mr	ARS	अर्जेंटाइन पेसो|अर्जेंटाइन पेसोज
+mr	COP	कोलंबियन पेसो|कोलंबियन पेसोज
+mr	CLP	चिली पेसो|चिली पेसोज
+mr	PLN	पोलिश झ्लॉटी|पोलिश झ्लॉटीज
+mr	CZK	झेक प्रजासत्ताक कोरुना|झेक प्रजासत्ताक कोरुनाज
+mr	HUF	हंगेरियन फॉरिन्ट|हंगेरियन फॉरिन्ट्स
+mr	SEK	स्वीडिश क्रोना|स्वीडिश क्रोनोर
+mr	NOK	नॉर्वेजियन क्रोन|नॉर्वेजियन क्रोनर
+mr	DKK	डॅनिश क्रोन
+mr	ISK	आइसलँडिक क्रोना|आइसलँडिक क्रोन्युर
+mr	JPY	जपानी येन
+mr	CNY	चीनी युआन
+ms	BRL	Real Brazil
+ms	CAD	Dolar Kanada
+ms	AUD	Dolar Australia
+ms	NZD	Dolar New Zealand
+ms	HKD	Dolar Hong Kong
+ms	SGD	Dolar Singapura
+ms	MXN	Peso Mexico
+ms	ARS	Peso Argentina
+ms	COP	Peso Colombia
+ms	CLP	Peso Chile
+ms	PLN	Zloty Poland
+ms	CZK	Koruna Republik Czech
+ms	HUF	Forint Hungary
+ms	SEK	Krona Sweden
+ms	NOK	Krone Norway
+ms	DKK	Krone Denmark
+ms	ISK	Krona Iceland
+ms	JPY	Yen Jepun
+ms	CNY	Yuan Cina
+my	BRL	ဘရာဇီး ရီးယဲ
+my	CAD	ကနေဒါ ဒေါ်လာ
+my	AUD	ဩစတြေးလျ ဒေါ်လာ
+my	NZD	နယူးဇီလန် ဒေါ်လာ
+my	HKD	ဟောင်ကောင် ဒေါ်လာ
+my	SGD	စင်္ကာပူ ဒေါ်လာ
+my	MXN	မက္ကဆီကို ပီဆို
+my	ARS	အာဂျင်တီးနား ပီဆို
+my	COP	ကိုလံဘီယာ ပီဆို
+my	CLP	ချီလီ ပီဆို
+my	PLN	ပိုလန် ဇလော့တီ
+my	CZK	ချက် ခိုရိုနာ
+my	HUF	ဟန်ဂေရီယံ ဖော်ရင့်တ်
+my	SEK	ဆွီဒင် ခရိုဏာ
+my	NOK	နော်ဝေ ခရိုဏာ
+my	DKK	ဒိန်းမတ် ခရိုဏာ
+my	ISK	အိုက်စလန် ခရိုဏာ
+my	JPY	ဂျပန် ယန်း
+my	CNY	တရုတ် ယွမ်
+nb	BRL	brasiliansk real|brasilianske real
+nb	CAD	kanadisk dollar|kanadiske dollar
+nb	AUD	australsk dollar|australske dollar
+nb	NZD	newzealandsk dollar|newzealandske dollar
+nb	HKD	Hongkong-dollar
+nb	SGD	singaporsk dollar|singaporske dollar
+nb	MXN	meksikansk peso|meksikanske pesos
+nb	ARS	argentinsk peso|argentinske pesos
+nb	COP	colombiansk peso|colombianske pesos
+nb	CLP	chilensk peso|chilenske pesos
+nb	PLN	polsk zloty|polske zloty
+nb	CZK	tsjekkisk koruna|tsjekkiske koruna
+nb	HUF	ungarsk forint|ungarske forinter
+nb	SEK	svensk krone|svenske kroner
+nb	NOK	norsk krone|norske kroner
+nb	DKK	dansk krone|danske kroner
+nb	ISK	islandsk krone|islandske kroner
+nb	JPY	japansk yen|japanske yen
+nb	CNY	kinesisk yuan|kinesiske yuan
+ne	BRL	ब्राजिलियन रियल
+ne	CAD	क्यानाडियाली डलर
+ne	AUD	अष्ट्रेलियन डलर
+ne	NZD	न्यूजिल्याण्ड डलर|न्यूजिल्याण्ड डलरहरू
+ne	HKD	हङकङ डलर
+ne	SGD	सिङ्गापुर डलर
+ne	MXN	मेक्सिकन पेसो
+ne	ARS	अर्जेन्टिनी पेसो
+ne	COP	कोलम्वियन पेसो
+ne	CLP	चिलियन पेसो
+ne	PLN	पोलिश ज्लोटाई
+ne	CZK	चेख गणतञ्त्र कोरूना
+ne	HUF	हङ्गेरियन फोरिन्ट
+ne	SEK	स्विडिश क्रोना|स्विडिश क्रोनर
+ne	NOK	नर्वेजियाली क्रोन|नर्वेजियाली क्रोनर
+ne	DKK	ड्यानिश क्रोन|ड्यानिश क्रोनर
+ne	ISK	आइसल्याण्डिक क्रोना|आइसल्याण्डिक क्रोनर
+ne	JPY	जापानी येन
+ne	CNY	चिनिँया युआन
+nl	BRL	Braziliaanse real
+nl	CAD	Canadese dollar
+nl	AUD	Australische dollar
+nl	NZD	Nieuw-Zeelandse dollar
+nl	HKD	Hongkongse dollar
+nl	SGD	Singaporese dollar
+nl	MXN	Mexicaanse peso
+nl	ARS	Argentijnse peso
+nl	COP	Colombiaanse peso
+nl	CLP	Chileense peso
+nl	PLN	Poolse zloty
+nl	CZK	Tsjechische kroon|Tsjechische kronen
+nl	HUF	Hongaarse forint
+nl	SEK	Zweedse kroon|Zweedse kronen
+nl	NOK	Noorse kroon|Noorse kronen
+nl	DKK	Deense kroon|Deense kronen
+nl	ISK	IJslandse kroon|IJslandse kronen
+nl	JPY	Japanse yen
+nl	CNY	Chinese yuan
+nn	BRL	brasiliansk real|brasilianske real
+nn	CAD	kanadisk dollar|kanadiske dollar
+nn	AUD	australsk dollar|australske dollar
+nn	NZD	nyzealandsk dollar|nyzealandske dollar
+nn	HKD	Hongkong-dollar
+nn	SGD	singaporsk dollar|singaporske dollar
+nn	MXN	meksikansk peso|meksikanske pesos
+nn	ARS	argentinsk peso|argentinske pesos
+nn	COP	kolombiansk peso|kolombianske pesos
+nn	CLP	chilensk peso|chilenske pesos
+nn	PLN	polsk zloty|polske zloty
+nn	CZK	tsjekkisk koruna|tsjekkiske koruna
+nn	HUF	ungarsk forint|ungarske forintar
+nn	SEK	svensk krone|svenske kroner
+nn	NOK	norsk krone|norske kroner
+nn	DKK	dansk krone|danske kroner
+nn	ISK	islandsk krone|islandske kroner
+nn	JPY	japansk yen|japanske yen
+nn	CNY	kinesisk yuan|kinesiske yuan
+pa	BRL	ਬ੍ਰਾਜ਼ੀਲੀਆਈ ਰੀਅਲ
+pa	CAD	ਕੇਨੇਡਿਆਈ ਡਾਲਰ
+pa	AUD	ਆਸਟ੍ਰੇਲੀਆਈ ਡਾਲਰ
+pa	NZD	ਨਿਊਜ਼ੀਲੈਂਡ ਡਾਲਰ
+pa	HKD	ਹਾਂਗ ਕਾਂਗ ਡਾਲਰ
+pa	SGD	ਸਿੰਗਾਪੁਰ ਡਾਲਰ
+pa	MXN	ਮੈਕਸੀਕਨ ਪੇਸੋ
+pa	ARS	ਅਰਜਨਟੀਨੀ ਪੇਸੋ
+pa	COP	ਕੋਲੰਬਿਆਈ ਪੇਸੋ
+pa	CLP	ਚਿਲੀ ਪੇਸੋ
+pa	PLN	ਪੋਲੈਂਡੀ ਜ਼ਲੌਟੀ
+pa	CZK	ਚੈਕ ਗਣਰਾਜ ਕੋਰੁਨਾ
+pa	HUF	ਹੰਗਰੀ ਫੋਰਿੰਟ
+pa	SEK	ਸਵੀਡਿਸ਼ ਕਰੋਨਾ
+pa	NOK	ਨਾਰਵੇਜੀਆਈ ਕਰੌਨ
+pa	DKK	ਡੈਨਿਸ਼ ਕਰੌਨ
+pa	ISK	ਆਈਸਲੈਂਡੀ ਕਰੋਨਾ
+pa	JPY	ਜਪਾਨੀ ਯੇਨ
+pa	CNY	ਚੀਨੀ ਯੁਆਨ
+pl	BRL	real brazylijski|reale brazylijskie|reali brazylijskich|reala brazylijskiego
+pl	CAD	dolar kanadyjski|dolary kanadyjskie|dolarów kanadyjskich|dolara kanadyjskiego
+pl	AUD	dolar australijski|dolary australijskie|dolarów australijskich|dolara australijskiego
+pl	NZD	dolar nowozelandzki|dolary nowozelandzkie|dolarów nowozelandzkich|dolara nowozelandzkiego
+pl	HKD	dolar hongkoński|dolary hongkońskie|dolarów hongkońskich|dolara hongkońskiego
+pl	SGD	dolar singapurski|dolary singapurskie|dolarów singapurskich|dolara singapurskiego
+pl	MXN	peso meksykańskie|pesos meksykańskie|pesos meksykańskich|peso meksykańskiego
+pl	ARS	peso argentyńskie|pesos argentyńskie|pesos argentyńskich|peso argentyńskiego
+pl	COP	peso kolumbijskie|pesos kolumbijskie|pesos kolumbijskich|peso kolumbijskiego
+pl	CLP	peso chilijskie|pesos chilijskie|pesos chilijskich|peso chilijskiego
+pl	PLN	złoty polski|złote polskie|złotych polskich|złotego polskiego
+pl	CZK	korona czeska|korony czeskie|koron czeskich|korony czeskiej
+pl	HUF	forint węgierski|forinty węgierskie|forintów węgierskich|forinta węgierskiego
+pl	SEK	korona szwedzka|korony szwedzkie|koron szwedzkich|korony szwedzkiej
+pl	NOK	korona norweska|korony norweskie|koron norweskich|korony norweskiej
+pl	DKK	korona duńska|korony duńskie|koron duńskich|korony duńskiej
+pl	ISK	korona islandzka|korony islandzkie|koron islandzkich|korony islandzkiej
+pl	JPY	jen japoński|jeny japońskie|jenów japońskich|jena japońskiego
+pl	CNY	juan chiński|juany chińskie|juanów chińskich|juana chińskiego
+pt	BRL	Real brasileiro|Reais brasileiros
+pt	CAD	Dólar canadense|Dólares canadenses
+pt	AUD	Dólar australiano|Dólares australianos
+pt	NZD	Dólar neozelandês|Dólares neozelandeses
+pt	HKD	Dólar de Hong Kong|Dólares de Hong Kong
+pt	SGD	Dólar singapuriano|Dólares singapurianos
+pt	MXN	Peso mexicano|Pesos mexicanos
+pt	ARS	Peso argentino|Pesos argentinos
+pt	COP	Peso colombiano|Pesos colombianos
+pt	CLP	Peso chileno|Pesos chilenos
+pt	PLN	Zloty polonês|Zlotys poloneses
+pt	CZK	Coroa tcheca|Coroas tchecas
+pt	HUF	Florim húngaro|Florins húngaros
+pt	SEK	Coroa sueca|Coroas suecas
+pt	NOK	Coroa norueguesa|Coroas norueguesas
+pt	DKK	Coroa dinamarquesa|Coroas dinamarquesas
+pt	ISK	Coroa islandesa|Coroas islandesas
+pt	JPY	Iene japonês|Ienes japoneses
+pt	CNY	Yuan chinês|Yuans chineses
+pt-pt	BRL	real brasileiro|reais brasileiros
+pt-pt	CAD	dólar canadiano|dólares canadianos
+pt-pt	AUD	dólar australiano|dólares australianos
+pt-pt	NZD	dólar neozelandês|dólares neozelandeses
+pt-pt	HKD	dólar de Hong Kong|dólares de Hong Kong
+pt-pt	SGD	dólar singapuriano|dólares singapurianos
+pt-pt	MXN	peso mexicano|pesos mexicanos
+pt-pt	ARS	peso argentino|pesos argentinos
+pt-pt	COP	peso colombiano|pesos colombianos
+pt-pt	CLP	peso chileno|pesos chilenos
+pt-pt	PLN	zloti polaco|zlotis polacos
+pt-pt	CZK	coroa checa|coroas checas
+pt-pt	HUF	forint húngaro|forints húngaros
+pt-pt	SEK	coroa sueca|coroas suecas
+pt-pt	NOK	coroa norueguesa|coroas norueguesas
+pt-pt	DKK	coroa dinamarquesa|coroas dinamarquesas
+pt-pt	ISK	coroa islandesa|coroas islandesas
+pt-pt	JPY	iene japonês|ienes japoneses
+pt-pt	CNY	yuan|yuans
+ro	BRL	real|reali|reali
+ro	CAD	dolar canadian|dolari canadieni|dolari canadieni
+ro	AUD	dolar australian|dolari australieni|dolari australieni
+ro	NZD	dolar neozeelandez|dolari neozeelandezi|dolari neozeelandezi
+ro	HKD	dolar din Hong Kong|dolari din Hong Kong|dolari din Hong Kong
+ro	SGD	dolar singaporez|dolari singaporezi|dolari singaporezi
+ro	MXN	peso mexican|pesos mexicani|pesos mexicani
+ro	ARS	peso argentinian|pesos argentinieni|pesos argentinieni
+ro	COP	peso columbian|pesos columbieni|pesos columbieni
+ro	CLP	peso chilian|pesos chilieni|pesos chilieni
+ro	PLN	zlot|zloți|zloți
+ro	CZK	coroană cehă|coroane cehe|coroane cehe
+ro	HUF	forint|forinți|forinți
+ro	SEK	coroană suedeză|coroane suedeze|coroane suedeze
+ro	NOK	coroană norvegiană|coroane norvegiene|coroane norvegiene
+ro	DKK	coroană daneză|coroane daneze|coroane daneze
+ro	ISK	coroană islandeză|coroane islandeze|coroane islandeze
+ro	JPY	yen japonez|yeni japonezi|yeni japonezi
+ro	CNY	yuan chinezesc|yuani chinezești|yuani chinezești
+ru	BRL	бразильский реал|бразильских реала|бразильских реалов|бразильского реала
+ru	CAD	канадский доллар|канадских доллара|канадских долларов|канадского доллара
+ru	AUD	австралийский доллар|австралийских доллара|австралийских долларов|австралийского доллара
+ru	NZD	новозеландский доллар|новозеландских доллара|новозеландских долларов|новозеландского доллара
+ru	HKD	гонконгский доллар|гонконгских доллара|гонконгских долларов|гонконгского доллара
+ru	SGD	сингапурский доллар|сингапурских доллара|сингапурских долларов|сингапурского доллара
+ru	MXN	мексиканский песо|мексиканских песо|мексиканских песо|мексиканского песо
+ru	ARS	аргентинский песо|аргентинских песо|аргентинских песо|аргентинского песо
+ru	COP	колумбийский песо|колумбийских песо|колумбийских песо|колумбийского песо
+ru	CLP	чилийский песо|чилийских песо|чилийских песо|чилийского песо
+ru	PLN	польский злотый|польских злотых|польских злотых|польского злотого
+ru	CZK	чешская крона|чешские кроны|чешских крон|чешской кроны
+ru	HUF	венгерский форинт|венгерских форинта|венгерских форинтов|венгерского форинта
+ru	SEK	шведская крона|шведские кроны|шведских крон|шведской кроны
+ru	NOK	норвежская крона|норвежские кроны|норвежских крон|норвежской кроны
+ru	DKK	датская крона|датские кроны|датских крон|датской кроны
+ru	ISK	исландская крона|исландские кроны|исландских крон|исландской кроны
+ru	JPY	японская иена|японские иены|японских иен|японской иены
+ru	CNY	китайский юань|китайских юаня|китайских юаней|китайского юаня
+si	BRL	බ්‍රසීල රියල්
+si	CAD	කැනේඩියානු ඩොලර්
+si	AUD	ඔස්ට්‍රේලියානු ඩොලර්
+si	NZD	නවසීලන්ත ඩොලර්
+si	HKD	හොංකොං ඩොලර්
+si	SGD	සිංගප්පූරු ඩොලර්
+si	MXN	මෙක්සිකානු ඩොලර්
+si	ARS	ආර්ජන්ටිනා පෙසෝ
+si	COP	කොලොම්බියානු පෙසෝ
+si	CLP	චිලි පැසෝ
+si	PLN	පොලිෂ් ස්ලොටි
+si	CZK	චෙක් රිපබ්ලික් කොරූනා
+si	HUF	හංගේරියානු ෆරින්ට්
+si	SEK	ස්වෙඩිෂ් ක්‍රෝනා
+si	NOK	නොර්වීජියන් ක්‍රෝන්
+si	DKK	ඩැනිෂ් ක්‍රෝන්
+si	ISK	අයිස්ලන්තික ක්‍රෝනා
+si	JPY	ජපන් යෙන්
+si	CNY	චීන යුආන්
+sk	BRL	brazílsky real|brazílske realy|brazílskeho realu|brazílskych realov
+sk	CAD	kanadský dolár|kanadské doláre|kanadského dolára|kanadských dolárov
+sk	AUD	austrálsky dolár|austrálske doláre|austrálskeho dolára|austrálskych dolárov
+sk	NZD	novozélandský dolár|novozélandské doláre|novozélandského dolára|novozélandských dolárov
+sk	HKD	hongkonský dolár|hongkonské doláre|hongkonského dolára|hongkonských dolárov
+sk	SGD	singapurský dolár|singapurské doláre|singapurského dolára|singapurských dolárov
+sk	MXN	mexické peso|mexické pesos|mexického pesa|mexických pesos
+sk	ARS	argentínske peso|argentínske pesos|argentínskeho pesa|argentínskych pesos
+sk	COP	kolumbijské peso|kolumbijské pesos|kolumbijského pesa|kolumbijských pesos
+sk	CLP	čilské peso|čilské pesos|čilského pesa|čilských pesos
+sk	PLN	poľský zlotý|poľské zloté|poľského zlotého|poľských zlotých
+sk	CZK	česká koruna|české koruny|českej koruny|českých korún
+sk	HUF	maďarský forint|maďarské forinty|maďarského forinta|maďarských forintov
+sk	SEK	švédska koruna|švédske koruny|švédskej koruny|švédskych korún
+sk	NOK	nórska koruna|nórske koruny|nórskej koruny|nórskych korún
+sk	DKK	dánska koruna|dánske koruny|dánskej koruny|dánskych korún
+sk	ISK	islandská koruna|islandské koruny|islandskej koruny|islandských korún
+sk	JPY	japonský jen|japonské jeny|japonského jenu|japonských jenov
+sk	CNY	čínsky jüan|čínske jüany|čínskeho jüana|čínskych jüanov
+sl	BRL	brazilski real|brazilska reala|brazilski reali|brazilskih realov
+sl	CAD	kanadski dolar|kanadska dolarja|kanadski dolarji|kanadskih dolarjev
+sl	AUD	avstralski dolar|avstralska dolarja|avstralski dolarji|avstralskih dolarjev
+sl	NZD	novozelandski dolar|novozelandska dolarja|novozelandski dolarji|novozelandskih dolarjev
+sl	HKD	hongkonški dolar|hongkonška dolarja|hongkonški dolarji|hongkonških dolarjev
+sl	SGD	singapurski dolar|singapurska dolarja|singapurski dolarji|singapurskih dolarjev
+sl	MXN	mehiški peso|mehiška pesa|mehiški pesi|mehiških pesov
+sl	ARS	argentinski peso|argentinska pesa|argentinski pesi|argentinskih pesov
+sl	COP	kolumbijski peso|kolumbijska pesa|kolumbijski pesi|kolumbijskih pesov
+sl	CLP	čilski peso|čilska pesa|čilski pesi|čilskih pesov
+sl	PLN	poljski zlot|poljska zlota|poljski zloti|poljskih zlotov
+sl	CZK	češka krona|češki kroni|češke krone|čeških kron
+sl	HUF	madžarski forint|madžarska forinta|madžarski forinti|madžarskih forintov
+sl	SEK	švedska krona|švedski kroni|švedske krone|švedskih kron
+sl	NOK	norveška krona|norveški kroni|norveške krone|norveških kron
+sl	DKK	danska krona|danski kroni|danske krone|danskih kron
+sl	ISK	islandska krona|islandski kroni|islandske krone|islandskih kron
+sl	JPY	japonski jen|japonska jena|japonski jeni|japonskih jenov
+sl	CNY	kitajski juan renminbi|kitajska juana renmibi|kitajski juani renminbi|kitajskih juanov renminbi
+sq	BRL	real brazilian|realë brazilianë
+sq	CAD	dollar kanadez|dollarë kanadezë
+sq	AUD	dollar australian|dollarë australianë
+sq	NZD	dollar i Zelandës së Re|dollarë të Zelandës së Re
+sq	HKD	dollar hong-kongu|dollarë hong-kongu
+sq	SGD	dollar singapori|dollarë singapori
+sq	MXN	peso meksikane
+sq	ARS	peso argjentinase
+sq	COP	peso kolumbiane
+sq	CLP	peso kiliane
+sq	PLN	zllotë polake|zllota polake
+sq	CZK	korunë çeke|koruna çeke
+sq	HUF	forintë hungareze|forinta hungareze
+sq	SEK	koronë suedeze|korona suedeze
+sq	NOK	koronë norvegjeze|korona norvegjeze
+sq	DKK	koronë daneze|korona daneze
+sq	ISK	koronë islandeze|korona islandeze
+sq	JPY	jen japonez|jenë japonezë
+sq	CNY	juan kinez|juanë kinezë
+sr	BRL	бразилски реал|бразилска реала|бразилских реала
+sr	CAD	канадски долар|канадска долара|канадских долара
+sr	AUD	аустралијски долар|аустралијска долара|аустралијских долара
+sr	NZD	новозеландски долар|новозеландска долара|новозеландских долара
+sr	HKD	хонгконшки долар|хонгконшка долара|хонгконшких долара
+sr	SGD	сингапурски долар|сингапурска долара|сингапурских долара
+sr	MXN	мексички пезос|мексичка пезоса|мексичких пезоса
+sr	ARS	аргентински пезос|аргентинска пезоса|аргентинских пезоса
+sr	COP	колумбијски пезос|колумбијска пезоса|колумбијских пезоса
+sr	CLP	чилеански пезос|чилеанска пезоса|чилеанских пезоса
+sr	PLN	пољски злот|пољска злота|пољских злота
+sr	CZK	чешка круна|чешке круне|чешких крунa
+sr	HUF	мађарска форинта|мађарске форинте|мађарских форинти
+sr	SEK	шведска круна|шведске круне|шведских круна
+sr	NOK	норвешка круна|норвешке круне|норвешких круна
+sr	DKK	данска круна|данске круне|данских круна
+sr	ISK	исландска круна|исландске круне|исландских круна
+sr	JPY	јапански јен|јапанска јена|јапанских јена
+sr	CNY	кинески јуан|кинеска јуана|кинеских јуана
+sv	BRL	brasiliansk real|brasilianska real
+sv	CAD	kanadensisk dollar|kanadensiska dollar
+sv	AUD	australisk dollar|australiska dollar
+sv	NZD	nyzeeländsk dollar|nyzeeländska dollar
+sv	HKD	Hongkongdollar
+sv	SGD	singaporiansk dollar|singaporianska dollar
+sv	MXN	mexikansk peso|mexikanska pesos
+sv	ARS	argentinsk peso|argentinska pesos
+sv	COP	colombiansk peso|colombianska pesos
+sv	CLP	chilensk peso|chilenska pesos
+sv	PLN	polsk zloty|polska zloty
+sv	CZK	tjeckisk koruna|tjeckiska koruna
+sv	HUF	ungersk forint|ungerska forinter
+sv	SEK	svensk krona|svenska kronor
+sv	NOK	norsk krona|norska kronor
+sv	DKK	dansk krona|danska kronor
+sv	ISK	isländsk krona|isländska kronor
+sv	JPY	japansk yen|japanska yen
+sv	CNY	kinesisk yuan|kinesiska yuan
+sw	BRL	Real ya Brazil|Real za Brazil
+sw	CAD	dola ya Canada|dola za Canada
+sw	AUD	dola ya Australia|dola za Australia
+sw	NZD	dola ya Nyuzilandi|dola za Nyuzilandi
+sw	HKD	dola ya Hong Kong|dola za Hong Kong
+sw	SGD	dola ya Singapore|dola za Singapore
+sw	MXN	peso ya Meksiko|peso za Meksiko
+sw	ARS	peso ya Ajentina|peso za Ajentina
+sw	COP	peso ya Kolombia|peso za Kolombia
+sw	CLP	Peso ya Chile|Peso za Chile
+sw	PLN	zloty ya Poland|zloty za Poland
+sw	CZK	koruna ya Jamhuri ya Czech|koruna za Jamhuri ya Czech
+sw	HUF	forint ya Hungaria|forint za Hungaria
+sw	SEK	krona ya Uswidi|krona za Uswidi
+sw	NOK	krone ya Norwe|krone za Norwe
+sw	DKK	krone ya Denmark|krone za Denmark
+sw	ISK	krona ya Aisilandi|krona za Aisilandi
+sw	JPY	yen ya Japani|yen za Japani
+sw	CNY	yuan ya Uchina|yuan za Uchina
+ta	BRL	பிரேசிலியன் ரியால்|பிரேசிலியன் ரியால்கள்
+ta	CAD	கனடியன் டாலர்|கனடியன் டாலர்கள்
+ta	AUD	ஆஸ்திரேலிய டாலர்|ஆஸ்திரேலிய டாலர்கள்
+ta	NZD	நியூசிலாந்து டாலர்|நியூசிலாந்து டாலர்கள்
+ta	HKD	ஹாங்காங் டாலர்|ஹாங்காங் டாலர்கள்
+ta	SGD	சிங்கப்பூர் டாலர்|சிங்கப்பூர் டாலர்கள்
+ta	MXN	மெக்ஸிகன் பெசோ|மெக்ஸிகன் பெசோக்கள்
+ta	ARS	அர்ஜென்டைன் பெசோ|அர்ஜென்டைன் பெசோக்கள்
+ta	COP	கொலம்பியன் பெசோ|கொலம்பியன் பெசோக்கள்
+ta	CLP	சிலியன் பெசோ|சிலியன் பெசோக்கள்
+ta	PLN	போலிஷ் ஸ்லாட்டி|போலிஷ் ஸ்லாட்டிகள்
+ta	CZK	செக் குடியரசு கொருனா|செக் குடியரசு கொருனாக்கள்
+ta	HUF	ஹங்கேரியன் ஃபோரின்ட்|ஹங்கேரியன் ஃபோரின்ட்கள்
+ta	SEK	ஸ்வீடிஷ் க்ரோனா|ஸ்வீடிஷ் க்ரோனர்
+ta	NOK	நார்வேஜியன் க்ரோன்|நார்வேஜியன் க்ரோனர்
+ta	DKK	டேனிஷ் க்ரோன்|டேனிஷ் க்ரோனர்
+ta	ISK	ஐஸ்லாண்டிக் க்ரோனா|ஐஸ்லாண்டிக் க்ரோனர்
+ta	JPY	ஜப்பானிய யென்
+ta	CNY	சீன யுவான்
+te	BRL	బ్రెజిలియన్ రియల్|బ్రెజిలియన్ రియల్‌లు
+te	CAD	కెనడియన్ డాలర్|కెనడియన్ డాలర్‌లు
+te	AUD	ఆస్ట్రేలియన్ డాలర్|ఆస్ట్రేలియన్ డాలర్‌లు
+te	NZD	న్యూజిలాండ్ డాలర్|న్యూజిలాండ్ డాలర్‌లు
+te	HKD	హాంకాంగ్ డాలర్|హాంకాంగ్ డాలర్‌లు
+te	SGD	సింగపూర్ డాలర్|సింగపూర్ డాలర్‌లు
+te	MXN	మెక్సికన్ పెసో|మెక్సికన్ పెసోలు
+te	ARS	అర్జెంటీనా పెసో|అర్జెంటీనా పెసోలు
+te	COP	కొలంబియన్ పెసో|కొలంబియన్ పెసోలు
+te	CLP	చిలియన్ పెసో|చిలియన్ పెసోలు
+te	PLN	పోలిష్ జ్లోటీ|పోలిష్ జ్లోటీలు
+te	CZK	చెక్ రిపబ్లిక్ కోరునా|చెక్ రిపబ్లిక్ కోరునాలు
+te	HUF	హంగేరియన్ ఫోరింట్|హంగేరియన్ ఫోరింట్‌లు
+te	SEK	స్వీడిష్ క్రోనా|స్వీడిష్ క్రోనర్
+te	NOK	నార్వేజీయన్ క్రోన్|నార్వేజీయన్ క్రోనర్
+te	DKK	డానిష్ క్రోన్|డానిష్ క్రోనర్
+te	ISK	ఐస్లాండిక్ క్రోనా|ఐస్లాండిక్ క్రోనర్
+te	JPY	జపనీస్ యెన్
+te	CNY	చైనీస్ యువాన్
+th	BRL	เรียลบราซิล
+th	CAD	ดอลลาร์แคนาดา
+th	AUD	ดอลลาร์ออสเตรเลีย
+th	NZD	ดอลลาร์นิวซีแลนด์
+th	HKD	ดอลลาร์ฮ่องกง
+th	SGD	ดอลลาร์สิงคโปร์
+th	MXN	เปโซเม็กซิโก
+th	ARS	เปโซอาร์เจนตินา
+th	COP	เปโซโคลอมเบีย
+th	CLP	เปโซชิลี
+th	PLN	ซลอตีโปแลนด์
+th	CZK	โครูนาสาธารณรัฐเช็ก
+th	HUF	ฟอรินต์ฮังการี
+th	SEK	โครนาสวีเดน
+th	NOK	โครนนอร์เวย์
+th	DKK	โครนเดนมาร์ก
+th	ISK	โครนาไอซ์แลนด์
+th	JPY	เยนญี่ปุ่น
+th	CNY	หยวนจีน
+tr	BRL	Brezilya reali
+tr	CAD	Kanada doları
+tr	AUD	Avustralya doları
+tr	NZD	Yeni Zelanda doları
+tr	HKD	Hong Kong doları
+tr	SGD	Singapur doları
+tr	MXN	Meksika pesosu
+tr	ARS	Arjantin pesosu
+tr	COP	Kolombiya pesosu
+tr	CLP	Şili pesosu
+tr	PLN	Polonya zlotisi
+tr	CZK	Çek korunası
+tr	HUF	Macar forinti
+tr	SEK	İsveç kronu
+tr	NOK	Norveç kronu
+tr	DKK	Danimarka kronu
+tr	ISK	İzlanda kronu
+tr	JPY	Japon yeni
+tr	CNY	Çin yuanı
+uk	BRL	бразильський реал|бразильські реали|бразильських реалів|бразильського реала
+uk	CAD	канадський долар|канадські долари|канадських доларів|канадського долара
+uk	AUD	австралійський долар|австралійські долари|австралійських доларів|австралійського долара
+uk	NZD	новозеландський долар|новозеландські долари|новозеландських доларів|новозеландського долара
+uk	HKD	гонконгський долар|гонконгські долари|гонконгських доларів|гонконгського долара
+uk	SGD	сінгапурський долар|сінгапурські долари|сінгапурських доларів|сінгапурського долара
+uk	MXN	мексиканський песо|мексиканські песо|мексиканських песо|мексиканського песо
+uk	ARS	аргентинський песо|аргентинські песо|аргентинських песо|аргентинського песо
+uk	COP	колумбійський песо|колумбійські песо|колумбійських песо|колумбійського песо
+uk	CLP	чилійський песо|чилійські песо|чилійських песо|чилійського песо
+uk	PLN	польський злотий|польські злоті|польських злотих|польського злотого
+uk	CZK	чеська крона|чеські крони|чеських крон|чеської крони
+uk	HUF	угорський форинт|угорські форинти|угорських форинтів|угорського форинта
+uk	SEK	шведська крона|шведські крони|шведських крон|шведської крони
+uk	NOK	норвезька крона|норвезькі крони|норвезьких крон|норвезької крони
+uk	DKK	данська крона|данські крони|данських крон|данської крони
+uk	ISK	ісландська крона|ісландські крони|ісландських крон|ісландської крони
+uk	JPY	японська єна|японські єни|японських єн|японської єни
+uk	CNY	китайський юань|китайські юані|китайських юанів|китайського юаня
+ur	BRL	برازیلی ریئل
+ur	CAD	کنیڈین ڈالر
+ur	AUD	آسٹریلین ڈالر
+ur	NZD	نیوزی لینڈ ڈالر
+ur	HKD	ھانگ کانگ ڈالر
+ur	SGD	سنگا پور ڈالر
+ur	MXN	میکسیکی پیسو
+ur	ARS	ارجنٹائن پیسو
+ur	COP	کولمبین پیسو
+ur	CLP	چلین پیسو
+ur	PLN	پولش زلوٹی
+ur	CZK	چیک کرونا|چیک کروناز
+ur	HUF	ہنگرین فورنٹ
+ur	SEK	سویڈن کرونا|سویڈن کرونر
+ur	NOK	ناروے کرون
+ur	DKK	ڈنمارک کرون
+ur	ISK	آئس لينڈی کرونا|آئس لينڈی کرونوں
+ur	JPY	جاپانی ین
+ur	CNY	چینی یوآن
+uz	BRL	Braziliya reali
+uz	CAD	Kanada dollari
+uz	AUD	Avstraliya dollari
+uz	NZD	Yangi Zelandiya dollari
+uz	HKD	Gonkong dollari
+uz	SGD	Singapur dollari
+uz	MXN	Meksika pesosi
+uz	ARS	Argentina pesosi
+uz	COP	Kolumbiya pesosi
+uz	CLP	Chili pesosi
+uz	PLN	Polsha zlotiyi
+uz	CZK	Chexiya kronasi
+uz	HUF	Vengriya forinti
+uz	SEK	Shvetsiya kronasi
+uz	NOK	Norvegiya kronasi
+uz	DKK	Daniya kronasi
+uz	ISK	Islandiya kronasi
+uz	JPY	Yaponiya iyenasi
+uz	CNY	Xitoy yuani
+vi	BRL	real Braxin
+vi	CAD	đô la Canada
+vi	AUD	đô la Australia
+vi	NZD	đô la New Zealand
+vi	HKD	đô la Hồng Kông
+vi	SGD	đô la Singapore
+vi	MXN	peso Mexico
+vi	ARS	peso Argentina
+vi	COP	peso Colombia
+vi	CLP	peso Chile
+vi	PLN	zloty Ba Lan
+vi	CZK	koruna Cộng hòa Séc
+vi	HUF	forint Hungary
+vi	SEK	krona Thụy Điển
+vi	NOK	krone Na Uy
+vi	DKK	krone Đan Mạch
+vi	ISK	króna Iceland
+vi	JPY	yên Nhật
+vi	CNY	nhân dân tệ
+zh	BRL	巴西雷亚尔
+zh	CAD	加拿大元
+zh	AUD	澳大利亚元
+zh	NZD	新西兰元
+zh	HKD	港元
+zh	SGD	新加坡元
+zh	MXN	墨西哥比索
+zh	ARS	阿根廷比索
+zh	COP	哥伦比亚比索
+zh	CLP	智利比索
+zh	PLN	波兰兹罗提
+zh	CZK	捷克克朗
+zh	HUF	匈牙利福林
+zh	SEK	瑞典克朗
+zh	NOK	挪威克朗
+zh	DKK	丹麦克朗
+zh	ISK	冰岛克朗
+zh	JPY	日元
+zh	CNY	人民币
+zh-tw	BRL	巴西雷亞爾
+zh-tw	CAD	加幣
+zh-tw	AUD	澳幣
+zh-tw	NZD	紐西蘭幣
+zh-tw	HKD	港幣
+zh-tw	SGD	新加坡幣
+zh-tw	MXN	墨西哥披索
+zh-tw	ARS	阿根廷披索
+zh-tw	COP	哥倫比亞披索
+zh-tw	CLP	智利披索
+zh-tw	PLN	波蘭茲羅提
+zh-tw	CZK	捷克克朗
+zh-tw	HUF	匈牙利福林
+zh-tw	SEK	瑞典克朗
+zh-tw	NOK	挪威克朗
+zh-tw	DKK	丹麥克朗
+zh-tw	ISK	冰島克朗
+zh-tw	JPY	日圓
+zh-tw	CNY	人民幣
+zu	BRL	i-Brazilian Real
+zu	CAD	i-Candian Dollar
+zu	AUD	i-Austrilian Dollar
+zu	NZD	i-New Zealand Dollar
+zu	HKD	i-Hong Kong Dollar
+zu	SGD	i-Singapore Dollar
+zu	MXN	i-Mexican Peso
+zu	ARS	i-Argentina Peso
+zu	COP	i-Colombian Peso
+zu	CLP	i-Chilean Peso
+zu	PLN	i-Polish Zloty
+zu	CZK	i-Czech Republic Koruna
+zu	HUF	i-Hungarian Forint
+zu	SEK	i-Swedish Krona
+zu	NOK	i-Norwegian Krone
+zu	DKK	i-Danish Krone
+zu	ISK	i-Icelandic Króna
+zu	JPY	i-Japanese Yen
+zu	CNY	i-Chinese Yuan

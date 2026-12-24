@@ -1,0 +1,137 @@
+// Malawian Tonga (ciTonga, Nkhata Bay), the Latin spelling with ŵ, ph th kh and ch or c.
+// Sources: L. Bickmore, W. Mkochi, "OCP effects in Malawian CiTonga tone patterns" (Nordic Journal of African Studies 27, 2018): values of the letters where they
+// differ from the IPA (j ɟ, ny ɲ, ŵ ʋ, y j, ph th kh aspirated; the class 7 prefix is ci-); W. Mkochi, "An optimality-theoretic account of some aspects of Chitonga phonology" (Malawi, 2004):
+// consonant table, c j are palatal stops and not affricates, a voiceless stop after a nasal is always aspirated; Wikipedia "Tonga language (Malawi)" (texts).
+// c and ch are both the plain c: the texts write the class 7 prefix with ch (Chitonga, chingwi, chitali), Bickmore and Mkochi with c. The aspirate is tch
+// (wotcha in Mkochi 2004), and c or ch after n. Mkochi's table also has ch for the aspirate; that use cannot be told from the plain one in the spelling.
+// gh is the ɣ of the table. r is not in the table (l r vary in the texts: wanguluta, wanguruta) and is written r. ng' is ŋ.
+// The vowel before the last is long at the end of a phrase and high and low tone are not written; no statement on stress.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Citonga" (A. Ross), counting by five; 1 to 9 are the bare stems, which take the prefix of a
+// noun in a sentence. 80 and 90 follow 60 and 70. 60 is
+// "fifty and ten" with one ten said as ndi moza, so 51 to 54 would sound like 60 to 90 and are read in English. Above 199 read in English; 0 is the English word.
+// 51 to 54, 151 to 154 and the numbers above 199 are read in English; this is our choice, no source for the language says so.
+name = Tonga (Malawi)
+alias = tog-mw citonga-malawi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+ŵ > ʋ
+ŵ > ʋ
+[áàâǎ] > a
+[éèêě] > e
+[íìîǐ] > i
+[óòôǒ] > o
+[úùûǔ] > u
+[́̀̂̌] > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > c
+c > cʰ / n_
+ch > c
+ch > cʰ / n_
+tch > cʰ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > ɟ
+k > k
+k > kʰ / [nŋ]_
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _[cj]
+n > ɲ / _tch
+ny > ɲ
+ŋ > ŋ
+p > p
+p > pʰ / m_
+ph > pʰ
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+t > tʰ / n_
+th > tʰ
+v > v
+w > w
+ʋ > ʋ
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: ziro
+1: moza
+2: vi
+3: tato
+4: naye
+5: nkhonde
+6: nkhonde ndi moza
+7: nkhonde ndi vi
+8: nkhonde ndi tato
+9: nkhonde ndi naye
+10: chume[ ndi >>]
+20: machumi nga<<[ ndi >>]
+51: =%none=
+55/10: machumi nga<<[ ndi >>]
+60: machumi nga<<[ ndi >>]
+100: machumi chumi[ ndi >>]
+200: =%none=
+
+[symbols]
+& = ndi
++ = ndi
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

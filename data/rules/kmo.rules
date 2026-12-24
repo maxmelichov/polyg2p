@@ -1,0 +1,123 @@
+// Kwoma (Washkuk hills, East Sepik Province, Papua New Guinea), the spelling of Kooyers, used in the dictionary and the New Testament.
+// Sources: R. Bowden, "A dictionary of Kwoma" (Pacific Linguistics C-134, 1997, "Orthography and pronunciation": every letter with its sound); O. Kooyers, "Washkuk grammar sketch" (1974, table of sounds, pages of the
+// Rosetta Project, archive.org); XPF Corpus (cohenpr-xpf.github.io), "Kwoma"; Wikipedia "Kwoma language" (stress).
+// b d g j are always prenasalised, p is ɸ, v β, ch t͡ʃ, sh ʃ, ny ɲ, r ɾ. ee is ɛ, ii ɨ, iy i, uw u, ay ey ow diphthongs; before a vowel y and w begin the next syllable.
+// Stress: first syllable.
+// Numbers to twenty go by hands and feet; higher ones are Tok Pisin.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kwoma
+alias = kwoma washkuk
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+ay > ai̯
+ay > aj / _{V}
+e > e
+ey > ei̯
+ey > ej / _{V}
+ee > ɛ
+i > i
+iy > i
+iy > ij / _{V}
+ii > ɨ
+o > o
+ow > ou̯
+ow > ow / _{V}
+u > u
+uw > u
+uw > uw / _{V}
+b > mb
+ch > t͡ʃ
+d > nd
+g > ŋɡ
+h > h
+j > nd͡ʒ
+k > k
+m > m
+n > n
+ny > ɲ
+p > ɸ
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > β
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+mono = no
+initial
+
+[num]
+%card
+1: pochi
+2: upurus
+3: purachara
+4: dupurakapura
+5: yokotapa
+6: yokotapa podat
+7: yokotapa upurus
+8: yokotapa purachara
+9: yokotapa dupurakapura
+10: yokotapa yokotapa
+11: yokotapa yokotapa yatii podat
+12: yokotapa yokotapa yatii upurus
+13: yokotapa yokotapa yatii purachara
+14: yokotapa yokotapa yatii dupurakapura
+15: yokotapa yokotapa yatii yokotapa
+16: yokotapa yokotapa yatii yokotapa podat
+17: yokotapa yokotapa yatii yokotapa upurus
+18: yokotapa yokotapa yatii yokotapa purachara
+19: yokotapa yokotapa yatii yokotapa dupurakapura
+20: ma podat
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

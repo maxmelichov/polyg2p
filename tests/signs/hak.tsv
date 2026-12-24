@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/hak.tsv; number words: data/rules/hak.rules)
+1	25%	ngi-sṳ̍p-ńg phà-sén-tó	rows percent
+1	8%	pat phà-sén-tó	rows percent
+1	5 × 3	ńg sṳ̀n sâm	rows times
+1	15 ÷ 3	sṳ̍p-ńg chhù sâm	rows div
+4	3.5	sâm tiám ńg	rows decimal
+4	12.7	sṳ̍p-ngi tiám chhit	rows decimal

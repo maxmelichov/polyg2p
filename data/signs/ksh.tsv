@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+degc	Graad Celsius		CLDR 50 common/main/ksh.xml
+degf	Graad Fahrenheit		CLDR 50 common/main/ksh.xml
+deg	Graad		CLDR 50 common/main/ksh.xml
+amp	un		CLDR 50 common/main/ksh.xml; data/rules/ksh.rules
+sq2	Quadratmeter		CLDR 50 common/main/ksh.xml
+date_order	dmy		CLDR 50 common/main/ksh.xml
+date_form	{day_ord} {month}[ {year}]	day as an ordinal (a period in the pattern); the file has no ordinals: the day is said as the plain number	CLDR 50 common/main/ksh.xml
+months	Jannewa;Fäbrowa;Määz;Aprell;Mai;Juuni;Juuli;Oujoß;Septämber;Oktohber;Novämber;Dezämber		CLDR 50 common/main/ksh.xml
+weekdays	Mo=Mohndaach;Di=Dinnsdaach;Me=Metwoch;Du=Dunnersdaach;Fr=Friidaach;Sa=Samsdaach;Su=Sunndaach		CLDR 50 common/main/ksh.xml
+duration_form	{h} Schtunde {m} Menutte		CLDR 50 common/main/ksh.xml
+abbr	v. Chr.=vür Krestos;n. Chr.=noh Krestos	eras	CLDR 50 common/main/ksh.xml
+million_abbr	bn=Milljard|Milliarde|Milljarde;Mrd=Milljard|Milliarde|Milljarde;M=Milljuhne|Million|Milljuhne;Mio=Milljuhne|Million|Milljuhne	forms: zero|one|other	CLDR 50 common/main/ksh.xml
+usd	ammärrikaanesche Dollaa		CLDR 50 common/main/ksh.xml
+eur	Euro		CLDR 50 common/main/ksh.xml
+gbp	unknown	an abbreviation in it: brittesche £	CLDR 50 common/main/ksh.xml

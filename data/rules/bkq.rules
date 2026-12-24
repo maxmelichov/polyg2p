@@ -1,0 +1,109 @@
+// Bakairi, Kurâ (Mato Grosso, Brazil), Cariban.
+// Letters: â = [ə], y = [ɨ], x = [ʃ], j = [ʒ], gu before e i y = [ɡ], gü there = [ɡw], ʼ = [ʔ]; a vowel before n that closes the syllable is nasal, nh before a vowel is [i] with a nasal vowel after it; r = [ɾ]. The other letters are as in IPA.
+// Stress: the mora before the last: the last syllable when it ends in a diphthong with i or u, else the last but one.
+// Hidden: g is often [ɣ] between vowels, e o are open or close, the four dialects differ.
+// Sources: J. Faria, "A Grammar of the Bakairi Language" (2022, table of letters 1.2, stress 2.4.1; https://www.etnolinguistica.org/tese:faria-2022), https://pt.wikipedia.org/wiki/L%C3%ADngua_bacairi. Numbers: the same page:
+// one, two and sums of them to six in school books; published texts use Portuguese words (doze, quarenta): read from seven on.
+name = Bakairi
+alias = bacairi kura
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ ə
+N = ã ẽ ĩ õ ũ ɨ̃ ə̃
+C = p t k ʔ b d ɡ m n s z ʃ ʒ h l ɾ w j f v
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+â > ə
+e > e
+i > i
+o > o
+u > u
+y > ɨ
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+an > ã / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+ân > ə̃ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+en > ẽ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+in > ĩ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+on > õ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+un > ũ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+yn > ɨ̃ / _(#|[pbtdkgmnsxjlrwfvzqcʼ])
+p > p
+b > b
+t > t
+d > d
+k > k
+g > ɡ
+gu > ɡ / _[eiyéí]
+gü > ɡw / _[eiyéí]
+m > m
+n > n
+nh > i
+s > s
+z > z
+x > ʃ
+j > ʒ
+h > h
+l > l
+r > ɾ
+w > w
+f > f
+v > v
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+q > k
+qu > k / _[eiéíê]
+á > ˈa
+à > a
+ä > a
+é > ˈe
+ê > e
+è > e
+í > ˈi
+ó > ˈo
+ô > o
+ò > o
+ö > o
+ú > ˈu
+ü > u
+
+[stress]
+penult
+
+[num]
+%card
+1: tokalâ
+2: azagâ
+3: azagâ tokalâ
+4: azagâ azagâ
+5: azagâ azagâ tokalâ
+6: azagâ azagâ azagâ
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

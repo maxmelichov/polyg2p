@@ -9,7 +9,7 @@ Notation (`tools/collapse_mus.py`): pitch accents are dropped; the gold writes l
 Numbers to 999,999, checked to 2000 against Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
 "Muskogee (Creek)" (J. Martin); zero is sēko "there is none" and is ours.
 
-Sources: Wikipedia (Muscogee language), Omniglot number list.
+Sources: Wikipedia (Muscogee language).
 
 ## Scores
 

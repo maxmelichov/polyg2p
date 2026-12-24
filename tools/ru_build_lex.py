@@ -11,9 +11,7 @@ RU_LEXICON_DIR is what scripts/build_ru_lexicon.py writes (accents.tsv.gz, yo.ts
     yo.tsv.gz             -> ru_yo.lex
     yo_homographs.tsv.gz  -> ru_yo_homographs.lex
     homographs.tsv.gz     -> ru_homographs.lex
-    homograph_ctx.tsv.gz  -> ru_homograph_ctx.lex
     suffix_stress.tsv.gz  -> ru_suffix.lex
-    train_words.tsv.gz    -> ru_train.lex
 
 The Python loader keeps the LAST value of a duplicated key (dict assignment);
 build_lex keeps all values tab-joined and Rust reads the whole value, so
@@ -36,9 +34,7 @@ TABLES = {
     "yo.tsv.gz": "ru_yo.lex",
     "yo_homographs.tsv.gz": "ru_yo_homographs.lex",
     "homographs.tsv.gz": "ru_homographs.lex",
-    "homograph_ctx.tsv.gz": "ru_homograph_ctx.lex",
     "suffix_stress.tsv.gz": "ru_suffix.lex",
-    "train_words.tsv.gz": "ru_train.lex",
 }
 
 

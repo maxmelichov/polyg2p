@@ -27,3 +27,8 @@ espeak-ng has no voice for the language.
 * Compounds above 100 follow the pattern of the numbers below; not checked by a native speaker.
 * Tone.
 * French words and names inside a sentence are read with Lingala letters.
+
+## 2026-12-23: French spellings and names
+
+French words in Lingala text: `-que(s)` is `k` (`Mozambique`, `classique`), `qu` `k`, `ph` `f`, `th` `t`. The consonant table of Wikipedia "Lingala" has no long
+consonants: `ck` and a doubled consonant are one consonant (`Auckland`, `Moll`); `y` between consonants is `i`. An acronym joined by a hyphen is spelled.

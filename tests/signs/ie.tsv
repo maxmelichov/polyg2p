@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ie.tsv; number words: data/rules/ie.rules)
+1	3 & 5	tri e quin	rows amp
+2	15/03/2026	deciquin marte du mill duantsix	rows date_order date_form months
+2	Date: 25/12	Date: duantquin decembre	rows date_order date_form months
+2	18/01	deciott januar	rows date_order date_form months
+2	20/07/1998	duant julí mill nincent ninantott	rows date_order date_form months
+4	3,5	tri comma quin	rows decimal
+4	12,7	decidu comma sett	rows decimal
+5	12-18	decidu til deciott	rows range
+5	3-5	tri til quin	rows range
+10	50 a.C.	quinant ante Crist	rows abbr
+10	100 e.C.	cent era Cristan	rows abbr

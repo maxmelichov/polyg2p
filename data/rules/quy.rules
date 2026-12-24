@@ -6,7 +6,7 @@
 // Numbers: Unicode CLDR (common/rbnf/qu.xml), Wikipedia "Southern Quechua", section Numbers, and the Wiktionary
 // number module for Quechua.
 name = Ayacucho Quechua
-alias = quy-pe qxu
+alias = quy-pe
 script = Latn
 apostrophe = ʼ
 status = indicative
@@ -33,8 +33,10 @@ b > b
 c > k
 c > s / _[ei]
 ch > t͡ʃ
-chh > t͡ʃʰ
-chʼ > t͡ʃʼ
+// texts in the common spelling of Southern Quechua write the ejectives and aspirates of Cusco; Ayacucho reads them plain
+// (llamk'ay ʎamkaj, utqha otχa; es.wikipedia.org "Quechua sureño", Escritura)
+chh > t͡ʃ
+chʼ > t͡ʃ
 d > d
 e > e
 é > ˈe
@@ -45,8 +47,8 @@ i > i
 í > ˈi
 j > h
 k > k
-kh > kʰ
-kʼ > kʼ
+kh > k
+kʼ > k
 l > l
 ll > ʎ
 m > m
@@ -55,19 +57,19 @@ n > n
 o > o
 ó > ˈo
 p > p
-ph > pʰ
-pʼ > pʼ
+ph > p
+pʼ > p
 q > χ
 qu > k / _[eiéí]
-qh > qʰ
-qʼ > qʼ
+qh > χ
+qʼ > χ
 r > ɾ
 rr > r
 s > s
 sh > ʃ
 t > t
-th > tʰ
-tʼ > tʼ
+th > t
+tʼ > t
 u > u
 ú > ˈu
 v > b
@@ -171,3 +173,13 @@ w = ˈdoβleβe
 x = ˈekis
 y = je
 z = ˈseta
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Quechua sintimitru, gramu): the Spanish words as Quechua spells them
+km = kilumitru
+m = mitru
+cm = sintimitru
+mm = milimitru
+kg = kilugramu
+g = gramu
+l = litru

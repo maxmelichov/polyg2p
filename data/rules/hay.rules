@@ -1,0 +1,75 @@
+// Haya (Oluhaya, Ekihaya; Kagera, Tanzania).
+// Source, read 2026-12-23: E. R. Byarushengo, A. Duranti, L. M. Hyman (eds.), Haya Grammatical Structure (1977), https://duranti.scholar.ss.ucla.edu/wp-content/uploads/sites/13/2021/01/Byarushengo-Duranti-Hyman-1977-Haya-Grammatical-Structure.pdf, pages 2 to 6: the sounds of the Kihanja dialect with the letters: ch t͡ʃ ("normally spelt ch in Haya orthography"), j d͡ʒ,
+// sh ʃ, long vowels doubled, vowels that meet written with an apostrophe and the second one long, a nasal takes the place of the consonant after it.
+// h is almost always silent in Kihanja and always spoken in Ihangiro; it is read here. r, which the table leaves out, is a tap as in the neighbouring languages: our reading. The lengthening of short vowels after a glide is not shown.
+// There are two tones; they are not written in ordinary text and not shown.
+// Numbers: the word list has only stems for one to three and no numbers built from them; digits are read in Swahili (our choice, no source for the language says so).
+name = Haya
+alias = oluhaya ekihaya kihaya ruhaya
+script = Latn
+numbers = sw
+status = unmeasured
+thousands = ,
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+// omuntw' aija: the apostrophe and the long vowel after it stand in two words
+[’'ʼ] > ’’ / {letter}_{space}[aeiou]
+{space} > 0 / ’’_[aeiou]
+’’ > ’
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+ch > t͡ʃ
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+ngʼ > ŋ
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+n > ŋ / _[gk]
+ʼa > aː
+ʼe > eː
+ʼi > iː
+ʼo > oː
+ʼu > uː
+ʼ > 0
+
+[stress]
+none

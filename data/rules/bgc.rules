@@ -1,0 +1,248 @@
+// Haryanvi (Bangaru), Devanagari.
+// Sources: en.wikipedia.org Haryanvi_language (read 2026-12-22): sounds. Number words: the two Haryanvi lists in E. Chan,
+// "Numeral Systems of the World's Languages" (1 to 30, 40, 100, 1000; च्यार, ग्यारा, सोळा, ठारा, चाळीस) and UniNum (Ritchie et
+// al. 2019, Numeralbank copy) for 0 and 31 to 99. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
+// च छ ज झ are t͡ɕ d͡ʑ, ण ɳ, ळ the retroflex lateral ɭ (𝼈 in the source), श ष s, व v, ऐ औ ɛː ɔː; म्ह न्ह ण्ह ळ्ह are one breathy
+// sound. The inherent vowel is dropped where the Bangaru list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) has none or a
+// raised letter, hardly heard (bakᵃrī, sāmᵃnē, kukkar); the number lists agree
+// (bis, dəs). No source states the stress; the lowered vowel after a lost h (हजार ə̤zaɾ in one list) is not written.
+name = Haryanvi
+alias = haryanavi hariyanvi bangaru bangru bgc-in
+script = Deva
+status = unmeasured
+decimal = दशमलव
+thousands = ,
+minus = ऋण
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ v s s s ɦ k kʰ ɡ z ɽ ɽʱ f j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə ɑː ɪ iː ʊ uː eː ɛː oː ɔː e o æː ɔ ɛ ɪ̯ ʊ̯
+N = ə̃ ɑ̃ː ɪ̃ ĩː ʊ̃ ũː ẽː ɛ̃ː õː ɔ̃ː ẽ õ æ̃ː ɔ̃ ɛ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ l ɭ v s ɦ z ɽ ɽʱ f mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ h
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ɕ t͡ɕʰ d͡ʑ d͡ʑʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ s z f
+H = kʰ ɡʱ t͡ɕʰ d͡ʑʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ɕ d͡ʑ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > ɑː
+इ > ɪ
+ई > iː
+उ > ʊ
+ऊ > uː
+ए > eː
+ऐ > ɛː
+ओ > oː
+औ > ɔː
+ऋ > ɾɪ
+ऍ > æː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > æː
+इ > ɪ / {C}_[ँं]
+इ > ɪ̯ / {C}_ | [अआाोे]_
+उ > ʊ / {C}_[ँं]
+उ > ʊ̯ / {C}_ | [अआाोे]_
+ा > ɑː
+ि > ɪ
+ी > iː
+ु > ʊ
+ू > uː
+े > eː
+ै > ɛː
+ो > oː
+ौ > ɔː
+ृ > ɾɪ
+ॄ > ɾɪ
+ॅ > æː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k sə / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjə / _~{S}
+म्ह > mʱ
+म्ह > mʱə / _~{S}
+न्ह > nʱ
+न्ह > nʱə / _~{S}
+ण्ह > ɳʱ
+ण्ह > ɳʱə / _~{S}
+ळ्ह > ɭʱ
+ळ्ह > ɭʱə / _~{S}
+{C} > {P}
+{C} > {P}ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ɕt͡ɕʰ > tt͡ɕʰ
+t͡ɕt͡ɕ > tt͡ɕ
+d͡ʑd͡ʑ > dd͡ʑ
+d͡ʑd͡ʑʱ > dd͡ʑʱ
+// ऽ: the vowel before it is read, and long
+ə ː > əː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|ɾm|lm|ɾn)_#
+// ... and inside the word between VC and CV, from the right
+ə << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[num]
+0: शून्य
+1: एक
+2: दो
+3: तीन
+4: च्यार
+5: पाँच
+6: छै
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: ग्यारा
+12: बारा
+13: तेरा
+14: चौदा
+15: पन्द्रा
+16: सोळा
+17: सत्रा
+18: ठारा
+19: उन्नीस
+20: बीस
+21: इक्कीस
+22: बाईस
+23: तेईस
+24: चौबीस
+25: पच्चीस
+26: छब्बीस
+27: सताईस
+28: ठाईस
+29: उणतीस
+30: तीस
+31: इकतीस
+32: बत्तीस
+33: तैंतीस
+34: चौंतीस
+35: पैंतीस
+36: छत्तीस
+37: सैंतीस
+38: अड़तीस
+39: उनतालीस
+40: चाळीस
+41: इकतालीस
+42: बयालीस
+43: तैतालीस
+44: चवालीस
+45: पैंतालीस
+46: छियालीस
+47: सैंतालीस
+48: अड़तालीस
+49: उनचास
+50: पचास
+51: इक्यावन
+52: बावन
+53: तिरपन
+54: चौवन
+55: पचपन
+56: छप्पन
+57: सत्तावन
+58: अट्ठावन
+59: उनसठ
+60: साठ
+61: इकसठ
+62: बासठ
+63: तिरसठ
+64: चौंसठ
+65: पैंसठ
+66: छियासठ
+67: सड़सठ
+68: अड़सठ
+69: उनहत्तर
+70: सत्तर
+71: इकहत्तर
+72: बहत्तर
+73: तिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छिहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: उनासी
+80: अस्सी
+81: इक्यासी
+82: बयासी
+83: तिरासी
+84: चौरासी
+85: पचासी
+86: छियासी
+87: सतासी
+88: अट्ठासी
+89: नवासी
+90: नब्बे
+91: इक्यानवे
+92: बानवे
+93: तिरानवे
+94: चौरानवे
+95: पचानवे
+96: छियानवे
+97: सत्तानवे
+98: अट्ठानवे
+99: निन्यानवे
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]
+
+[symbols]
+% = प्रतिशत
+₹ = रुपया
+$ = डॉलर
+€ = यूरो
+£ = पाउंड
+¥ = येन
+° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

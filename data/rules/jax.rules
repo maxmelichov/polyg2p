@@ -1,0 +1,118 @@
+// Jambi Malay (the city of Jambi and Batanghari), Indonesian spelling.
+// Sources: "Struktur Bahasa Melayu Jambi" (Husin and others, Pusat Pembinaan dan Pengembangan Bahasa, 1985), chapter 2: sounds, their places in the
+// word, stress on the last syllable; Wikipedia "Jambi Malay" (letters after the Indonesian model, k at the end ʔ, stress; number words).
+// k at the end of a word is ʔ (banyak, sekok). The vowels are i e ə a o u; e is written for e and ə: ə does not stand in the last syllable of a word of more
+// than one, elsewhere ə is written here, except in
+// sekok and enak, which the book has with e; other words with e there are not told apart. gh of the number words (seghatus) is ɣ.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Jambi Malay
+alias = jambi jax-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+V = a e i o u é è ê
+
+[map]
+a > a
+e > ə
+e > e / {V}{C}+_{C}*(#|-) | {V}_{C}*(#|-) | _(#|-)
+é > e
+è > e
+ê > ə
+i > i
+i > j / [ao]_(#|-)
+o > o
+u > u
+u > w / a_(#|-)
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+k > ʔ / _(#|-)
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[words]
+sekok sekˈoʔ
+enak enˈaʔ
+
+[num]
+1: sekok
+2: duo
+3: tigo
+4: empat
+5: limo
+6: enam
+7: tuju
+8: lapan
+9: semilan
+10: sepuluh
+11: sebelas
+12: >> belas
+20: << puluh[ >>]
+100: seghatus[ >>]
+200: << ghatus[ >>]
+1000: seghibu[ >>]
+2000: << ghibu[ >>]
+1000000: sejuto[ >>]
+2000000: << juto[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

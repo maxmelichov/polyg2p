@@ -1,0 +1,162 @@
+// Ipili (Porgera and Paiela, Enga Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Ipili language" (five vowels, thirteen consonants p t k mb nd nj ŋɡ m n s l y w; vowel harmony; perhaps tones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ipili" (T. and J. Borchard,
+// F. Ingemann: the count along the body, prenasalised stops, l as ɭ).
+// b d g and j occur only as mb nd ng nj: a nasal and a voiced stop. ng is ŋɡ. ŋ is written in loanwords (kiŋi). Tone and stress are not described well enough to be marked.
+// Numbers: points of the body to 29, tens to ninety; how units join the tens from thirty on is not in the source: in Tok Pisin.
+name = Ipili
+alias = ipili
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mindi
+2: lapo
+3: tepo
+4: tukumindi
+5: yau
+6: wataka
+7: yanasia
+8: kitupasia
+9: pilisia
+10: paiyasia
+11: masia
+12: alesia
+13: leesia
+14: ingasia
+15: ambi lene
+16: ambi alene
+17: napi mane
+18: napi paiyane
+19: napi pilini
+20: napi kitupane
+21: napi yanane
+22: napi watakane
+23: napi yauwini
+24: napi tukuni
+25: napi tepone
+26: napi lapone
+27: pondo
+28: unya mindi
+29: unya lapo
+30: paiyasia tepo
+31: =%none=
+40: paiyasia tukumindi
+41: =%none=
+50: paiyasia yau
+51: =%none=
+60: paiyasia wataka
+61: =%none=
+70: paiyasia yanasia
+71: =%none=
+80: paiyasia kitupasia
+81: =%none=
+90: paiyasia pilisia
+91: =%none=
+100: andete
+101: =%none=
+200: andete lapo
+201: =%none=
+300: andete tepo
+301: =%none=
+400: andete tukumindi
+401: =%none=
+500: andete yau
+501: =%none=
+600: andete wataka
+601: =%none=
+700: andete yanasia
+701: =%none=
+800: andete kitupasia
+801: =%none=
+900: andete pilisia
+901: =%none=
+1000: tausene
+1001: =%none=
+2000: tausene lapo
+2001: =%none=
+3000: tausene tepo
+3001: =%none=
+4000: tausene tukumindi
+4001: =%none=
+5000: tausene yau
+5001: =%none=
+6000: tausene wataka
+6001: =%none=
+7000: tausene yanasia
+7001: =%none=
+8000: tausene kitupasia
+8001: =%none=
+9000: tausene pilisia
+9001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

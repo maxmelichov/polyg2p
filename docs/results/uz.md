@@ -55,3 +55,15 @@ or more syllables whose entry marks it. Where this section and the text above di
 
 New: stress before the negative -ma (bormadi), the question particle -mi outside the stress, a short list of adverbs (bugun, ertaga). They come
 from general knowledge of the language; the gold has almost no such words, so the change is unmeasured beyond "no loss".
+
+## 2026-12-23
+
+- `1995` is bir ming to‘qqiz yuz …, `1000` alone ming (spelling rules of 1995, rule 62). The letters ş ç ğ ö of the alphabet of 2026 read as sh ch g‘ o‘ (en.wikipedia.org Uzbek_alphabet).
+
+## 2026-12-23
+
+`baʼzan`, `hamisha`, `Kobil`, `Halima` are stressed on the syllable before the last (uz.wikipedia.org "Urgʻu").
+
+## 2026-12-23: faults of the text pass
+
+`5-chi` is beshinchi; dr. tel. h.k.

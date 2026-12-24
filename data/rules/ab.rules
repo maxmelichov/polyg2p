@@ -1,7 +1,8 @@
 // Abkhaz, literary standard (Abzhywa), Cyrillic orthography (letters ԥ ӷ of 1996 and older ҧ ҕ).
 // Sources: Wikipedia "Abkhaz phonology", "Abkhaz alphabet" (after Hewitt 1979, Chirikba 2003); numbers: V. Chirikba in
-// E. Chan, Numeral systems of the world, and Omniglot. The spelling writes every consonant: ь is palatal (after ж ш џ ч
+// E. Chan, Numeral systems of the world; the Abkhaz Wikipedia (list of the counting words from 1 to 100,000; миллионк); zero: Wiktionary. The spelling writes every consonant: ь is palatal (after ж ш џ ч
 // it makes the plain postalveolar), ә the labialisation. и у are j w next to a vowel.
+// ҩы [ʏ], и = [əj]: ab.wikipedia.org "Аԥсуа бызшәа", section Абжьыҟатә шьҭыбжьаҟәа (table of the vowels).
 // Not shown by the spelling: stress, which is contrastive and moves inside the paradigm.
 name = Abkhaz
 alias = abk ab-ge abkhazian
@@ -10,17 +11,21 @@ gold = abk_cyrl_narrow abk_cyrl_broad
 decimal = акәаԥ
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
 V = а е о ы и у э
-P = a e o ə i u aː
+P = a e o ə ʏ i u aː
 K = b v ɡ ɡʲ ɡʷ ʁ ʁʲ ʁʷ d dʷ ʐ ʒ ʒʷ z d͡z d͡ʑʷ j kʼ kʲʼ kʷʼ kʰ kʲʰ kʷʰ qʼ qʲʼ qʷʼ l lʲ m n pʼ pʰ r s tʼ tʷʼ tʰ tʷʰ w f χ χʲ χʷ ħ ħʷ t͡sʰ t͡ɕʷʰ t͡sʼ t͡ɕʷʼ t͡ʃʰ t͡ʃʼ t͡ʂʰ t͡ʂʼ ʂ ʃ ʃʷ ɕ ɕʷ ʑ ʑʷ t͡ɕʰ t͡ɕʼ d͡ʑ χˤ χˤʷ ɥ d͡ʐ d͡ʒ
 
-// Latin lookalikes met inside Cyrillic words
-HL = a e o p c x y k m t
-HC = а е о р с х у к м т
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t A E O P C X K M T H B Y
+HC = а е о р с х у к м т А Е О Р С Х К М Т Н В У
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
 
 [pre]
-{HL} > {HC}
 ҧ > ԥ
 ҕ > ӷ
 я > иа
@@ -52,7 +57,8 @@ HC = а е о р с х у к м т
 ӡә > d͡ʑʷ
 и > i
 и > j / #_{V} | {V}_
-и > ij / _{V}
+// between a consonant and a vowel it is ы + й (ақьаҳиа akʲʰaħəja), as у is ы + у
+и > əj / _{V}
 к > kʼ
 кь > kʲʼ
 кә > kʷʼ
@@ -106,6 +112,7 @@ HC = а е о р с х у к м т
 х' > χˤ
 х'ә > χˤʷ
 ы > ə
+ы > ʏ / ҩ_
 ҩ > ɥ
 џ > d͡ʐ
 џь > d͡ʒ
@@ -132,13 +139,13 @@ HC = а е о р с х у к м т
 жәаба ʒʷabˈa
 ҩажәа ɥaʒʷˈa
 ҩажәи ɥaʒʷˈi
-ҩынҩажәа ɥənɥaʒʷˈa
+ҩынҩажәа ɥʏnɥaʒʷˈa
 хынҩажәа χənɥaʒʷˈa
 ԥшьынҩажәа pʰʃənɥaʒʷˈa
 
 [num]
 %main
-0: ноль
+0: ануль
 1: акы
 2: ҩба
 3: хԥа
@@ -198,3 +205,20 @@ HC = а е о р с х у к м т
 + = плиус
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

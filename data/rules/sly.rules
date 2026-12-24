@@ -1,0 +1,141 @@
+// Selayarese (basa Silajara; Selayar, South Sulawesi).
+// Sources: Wikipedia "Selayar language" (after Mithun and Basri: sounds; words in the spelling, aʼlumpaʼ, isseʼ, mangang); E. Chan, "Numeral Systems of the
+// World's Languages" (Numeralbank copy, Hasan Basri, 1997; number words).
+// ʼ is ʔ, ng ŋ, ny ɲ, j the palatal stop ɟ, r ɹ. A nasal before b d j g belongs to one prenasalized stop, written here as two signs. A double consonant
+// is long. Vowels after a nasal are nasal until a consonant other than ʔ
+// (Mithun and Basri: lamẽãĩʔĩ); it also runs on into the next word, which is not done here.
+// Stress: C. and B. Grimes, "Languages of South Sulawesi" (Pacific Linguistics D-78, 1987): the penult, and in some words the syllable before it. Their examples (silajara,
+// lambere, biirasa, bongolo) all have r, s or l between two like vowels at the end: the last vowel is the one these languages add after a root in r, s, l (E. Broselow,
+// "Stress, epenthesis, and segment transformation in Selayarese loans", 1999). A stressed vowel in an open syllable is long.
+// 0, 300 to 999, 1,300 to 1,999 and the numbers above 2,299 are read in Indonesian; this is our choice, no source for the language says so.
+name = Selayarese
+alias = selayar silajara sly-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+O = a e i o u aː eː iː oː uː
+N = ã ẽ ĩ õ ũ ãː ẽː ĩː õː ũː
+K = p b t d k ɡ m n ŋ ɲ l ɹ s h f ʃ w j ʔ z ɟ t͡ʃ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+bb > bː
+d > d
+dd > dː
+g > ɡ
+gg > ɡː
+j > ɟ
+jj > ɟː
+p > p
+pp > pː
+t > t
+tt > tː
+k > k
+kk > kː
+m > m
+mm > mː
+n > n
+n > ɲ / _j
+n > ŋ / _k
+nn > nː
+ng > ŋ
+ngg > ŋ ɡ
+ngng > ŋː
+ny > ɲ
+nny > ɲː
+s > s
+ss > sː
+h > h
+l > l
+ll > lː
+r > ɹ
+rr > ɹː
+ʼ > ʔ
+// letters of names and loans
+c > t͡ʃ
+f > f
+q > k
+v > f
+w > w
+x > k s
+y > j
+z > z
+- > 0
+
+[stress]
+antepenult / _{K}+a[slɹ]a# | _{K}+e[slɹ]e# | _{K}+i[slɹ]i# | _{K}+o[slɹ]o# | _{K}+u[slɹ]u#
+penult
+
+[final]
+ˈa > aː / _{K}?{V}
+ˈe > eː / _{K}?{V}
+ˈi > iː / _{K}?{V}
+ˈo > oː / _{K}?{V}
+ˈu > uː / _{K}?{V}
+// nasality runs from a nasal over the vowels after it until a consonant other than ʔ
+{O} >> {N} / [mnɲŋ]_ | (mː|nː|ɲː|ŋː)_ | {N}ʔ?_
+
+[num]
+// Chan has the hundreds and thousands up to 200 and 2000 only; those of 300 to 999, 1300 to 1999 and 2300 on have none here. No word for zero.
+1: seʼre
+2: rua
+3: tallu
+4: appaʼ
+5: lima
+6: annang
+7: tuju
+8: karua
+9: karassa
+10: sampulo[ >>]
+20: ruampulo[ >>]
+30: tallumpulo[ >>]
+40: patampulo[ >>]
+50: limampulo[ >>]
+60: annampulo[ >>]
+70: tujupulo[ >>]
+80: karapulo[ >>]
+90: karassapulo[ >>]
+100: sibilangngang[ >>]
+200: ruambilangang[ >>]
+300: =%none=
+1000: sisaʼbu[ >>]
+1300: =%none=
+2000: ruansaʼbu[ >>]
+2300: =%none=
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

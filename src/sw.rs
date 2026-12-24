@@ -29,7 +29,28 @@ fn is_v(c: u8) -> bool {
 /// One phoneme unit: (text, is a syllable nucleus).
 type Unit = (&'static str, bool);
 
+/// Letters of foreign names: `ck` and a doubled consonant (not `mm nn`, which are Swahili: `mmoja`) are one consonant, `ph` is `f`, `y` after a
+/// consonant with no vowel behind it is `i` (`Gypsy`), `gh` at the end of a word is `g` (`Pittsburgh`; Swahili words end in a vowel).
+fn names(w: &[u8]) -> Vec<u8> {
+    let cons = |c: u8| c.is_ascii_lowercase() && !is_v(c);
+    let mut o = Vec::with_capacity(w.len());
+    for (i, &c) in w.iter().enumerate() {
+        let a = w.get(i + 1).copied().unwrap_or(0);
+        match c {
+            b'c' if a == b'k' => {}
+            b'p' if a == b'h' => o.push(b'f'),
+            b'h' if i > 0 && w[i - 1] == b'p' => {}
+            b'b' | b'd' | b'f' | b'g' | b'k' | b'l' | b'p' | b'r' | b's' | b't' | b'z' if a == c => {}
+            b'h' if a == 0 && i > 0 && w[i - 1] == b'g' => {}
+            b'y' if i > 0 && cons(w[i - 1]) && (a == 0 || cons(a) && a != b'w') => o.push(b'i'),
+            _ => o.push(c),
+        }
+    }
+    o
+}
+
 fn units(w: &[u8]) -> Vec<Unit> {
+    let w = &names(w)[..];
     let n = w.len();
     let mut u: Vec<Unit> = Vec::new();
     let mut i = 0;
@@ -277,6 +298,11 @@ mod tests {
             ("jambo", "ɟˈambo"),
             ("vyombo", "vjˈombo"),
             ("mji", "ˈm̩ɟi"),
+            ("mmoja", "mmˈoɟa"),
+            ("auckland", "aˈukland"),
+            ("buffalo", "bufˈalo"),
+            ("gypsy", "ɡˈipsi"),
+            ("philippines", "fˌilipˈines"),
             ("mtu", "ˈm̩tu"),
             ("nchi", "ˈn̩tʃi"),
             ("mtoto", "mtˈoto"),

@@ -1,5 +1,5 @@
 // Ecclesiastical (church) Latin in the Roman pronunciation. The classical one is `la`.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
+// Letter values checked with it.wikipedia.org "Scrittura e pronuncia del latino" and against the dev part of
 // lat_latn_eccl_narrow.
 // ae oe are e; c and g are tʃ dʒ before e i y ae oe, sc ʃ, gn ɲ, ti + vowel tsi, x ks (exV eɡz, exce ekʃe), h silent (mihi,
 // nihil k), s between vowels is z. e o are open under stress.
@@ -16,6 +16,7 @@ gold = lat_latn_eccl_narrow
 decimal = comma
 thousands = ,
 minus = minus
+roman = yes
 
 [classes]
 C = b c d f g h j k l m n p q r s t v w x z
@@ -195,7 +196,17 @@ nihilum nˈikilum
 nihilo nˈikilo
 nihilō nˈikilo
 annihilo anːˈikilo
+// the i has the stress and ti stays ti: it.wikipedia.org "Scrittura e pronuncia del latino"
+totius totˈius
 cui kˈuj
+// long penult in spite of -gin-; e-i of Kyrie eleison in two syllables; u, then the glide of allelúja
+regina reʤˈina
+reginae reʤˈine
+reginam reʤˈinam
+reginarum reʤinˈarum
+reginis reʤˈinis
+eleison elˈɛizon
+alleluia alːelˈuja
 huic ˈujk
 
 [clitics]
@@ -259,3 +270,11 @@ $ = dollariī
 s = sanctus
 d = dominus
 etc = et cetera
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
+km = chiliometrum, chiliometra
+m = metrum, metra
+cm = centimetrum, centimetra
+kg = chiliogramma, chiliogrammata
+l = litrum, litra

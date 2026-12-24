@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	5 ‰	beş promil	CLDR main/az.xml units
+1	−12 °C	mənfi on iki dərəcə Selsi	CLDR main/az.xml units
+1	5 %	beş faiz	CLDR main/az.xml units
+2	23.09.2026	iyirmi üç sentyabr iki min iyirmi altı	CLDR main/az.xml dates
+2	1 dekabr 2026	bir dekabr iki min iyirmi altı	CLDR main/az.xml dates
+3	48 dəq 12 san	qırx səkkiz dəqiqə on iki saniyə	CLDR main/az.xml units
+3	saat 19:30	saat on doqquz otuz	-
+4	versiya 2.4.1	versiya iki nöqtə dörd nöqtə bir	CLDR annotations/az.xml
+4	25.000	iyirmi beş min	CLDR main/az.xml numbers
+5	1-dən 10-a qədər	birdən ona qədər	az.wikipedia.org, Onluq sistemi
+5	3 : 2	üç iki	-
+6	B12	be on iki	letters by their names
+6	A4	a dörd	letters by their names
+7	0700	sıfır yeddi yüz	CLDR rbnf/az.xml
+7	123 000	yüz iyirmi üç min	CLDR rbnf/az.xml
+8	/ev/foto	sleş ev sleş foto	CLDR annotations/az.xml
+8	ana@post.az	ana ət post nöqtə az	CLDR annotations/az.xml
+9	3 mlrd.	üç milyard	CLDR main/az.xml numbers
+9	¾	dörddə üç	CLDR rbnf/az.xml
+10	e.ə. 50	eramızdan əvvəl əlli	CLDR main/az.xml dates
+10	b.e.ə. 50	bizim eradan əvvəl əlli	CLDR main/az.xml dates
+11	3 m²	üç kvadrat metr	CLDR main/az.xml units
+11	5 m³	beş kub metr	CLDR main/az.xml units

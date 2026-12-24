@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/run.tsv; number words: data/rules/run.rules)
+1	3 & 5	gatatu na gatanu	rows amp
+2	15/03/2026	cumi na gatanu Ntwarante ibihumbi bibiri na mirongo ibiri na gatandatu	rows date_order date_form months
+2	Date: 25/12	Date: mirongo ibiri na gatanu Kigarama	rows date_order date_form months
+2	18/01	cumi n'umunani Nzero	rows date_order date_form months
+2	20/07/1998	mirongo ibiri Mukakaro igihumbi n'amajana icenda na mirongo icenda n'umunani	rows date_order date_form months
+9	5 €	gatanu Iyero	rows eur
+9	20 €	mirongo ibiri Iyero	rows eur
+10	50 Mb.Y.	mirongo itanu Mbere ya Yezu	rows abbr
+10	100 Ny.Y	ijana Nyuma ya Yezu	rows abbr

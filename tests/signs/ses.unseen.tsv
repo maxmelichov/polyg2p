@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ses.tsv; number words: data/rules/ses.rules)
+2	05/08/2019	igguu Ut zember hinka nda iwoy cindi yagga	rows date_order date_form months
+2	12/10	iwoy cindi hinka Oktoobur	rows date_order date_form months
+9	8 €	iyaaha Eero	rows eur

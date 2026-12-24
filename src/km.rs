@@ -9,7 +9,8 @@
 //! Notation: ɓ ɗ for ប ដ, final ʔ for ក after a, ɑ, ɔ and the falling diphthongs, short diphthongs ĕə ŏə ŭə; no stress
 //! mark (it is always the last syllable) and no register mark (the vowels carry the difference).
 //!
-//! Sources: https://en.wikipedia.org/wiki/Khmer_script and https://en.wikipedia.org/wiki/Khmer_language#Phonology. Lexicon: Google language-resources, CC BY 4.0 (NOTICE).
+//! Sources: "វិធីអាន និង ទំនាញសូរ" 1-3 (how to read, the pull of the sound; from "ភាសាខ្មែរ", pp. 8-14) and "វណ្ណយុត្តិ" (signs) at
+//! https://khmerspelling.wordpress.com/2012/09/; https://en.wikipedia.org/wiki/Khmer_script and https://en.wikipedia.org/wiki/Khmer_language#Phonology. Lexicon: Google language-resources, CC BY 4.0 (NOTICE).
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -35,6 +36,10 @@ struct Group {
     robat: bool,
     /// first series whatever the letter
     first: bool,
+    /// the ព written for the second letter of ប្ប
+    pp: bool,
+    /// where it starts in the word, in bytes
+    at: usize,
 }
 
 impl Group {
@@ -62,7 +67,7 @@ fn is_letter(c: char) -> bool {
 fn groups(w: &str) -> Vec<Group> {
     let mut g: Vec<Group> = Vec::new();
     let mut sub = false;
-    for c in w.chars() {
+    for (at, c) in w.char_indices() {
         if c == COENG {
             sub = true;
             continue;
@@ -70,7 +75,7 @@ fn groups(w: &str) -> Vec<Group> {
         if is_cons(c) || indep(c) {
             match g.last_mut() {
                 Some(l) if sub => l.c.push(c),
-                _ => g.push(Group { c: vec![c], ..Default::default() }),
+                _ => g.push(Group { c: vec![c], at, ..Default::default() }),
             }
             sub = false;
             continue;
@@ -87,6 +92,11 @@ fn groups(w: &str) -> Vec<Group> {
         }
     }
     g
+}
+
+/// ហ with a subscript for a foreign sound: f z ɡ and n m l of the first series.
+fn loan(g: &Group) -> bool {
+    g.c.len() > 1 && g.c[0] == 'ហ' && matches!(g.c[1], 'វ' | 'ស' | 'គ' | 'ក' | 'ន' | 'ម' | 'ល')
 }
 
 /// Consonant letters: phone and series (1 = a, 2 = o).
@@ -159,7 +169,7 @@ fn onset(g: &Group) -> String {
         let r = match g.c[1] {
             'វ' => "f",
             'ស' => "z",
-            'គ' => "ɡ",
+            'គ' | 'ក' => "ɡ",
             'ន' => "n",
             'ម' => "m",
             'ល' => "l",
@@ -181,6 +191,12 @@ fn onset(g: &Group) -> String {
         if c == 'ប' && (g.shift == Some('\u{17C9}') || n > 1 && i == 0) {
             p = "p";
         }
+        if c == 'ប' && g.shift == Some('\u{17CA}') {
+            p = "ɓ";
+        }
+        if i == 0 && n > 1 && matches!(g.c[1], 'ស' | 'ដ' | 'ឌ' | 'ប') {
+            p = p.trim_end_matches('ʰ');
+        }
         // subscript ត and ដ look the same; after s and in clusters both are t or ɗ as written
         o.push_str(p);
         // a stop before another consonant is released with aspiration: ខ្មែរ kʰmae, ផ្លូវ pʰləw, ឆ្លាត cʰlaːt
@@ -194,19 +210,47 @@ fn onset(g: &Group) -> String {
     o
 }
 
-/// Series of a group: that of its last strong consonant; `prev` is the series of the syllable before, which a group
-/// of sonorants takes over.
-fn series(g: &Group, prev: Option<u8>) -> u8 {
+/// The ten letters whose reading follows the syllable before them ("ទំនាញសូរ", the pull of the sound): the five nasals and យ រ ល វ ហ.
+fn pulled(c: char) -> bool {
+    weak(c) || matches!(c, 'ណ' | 'ហ')
+}
+
+/// What a group takes over from the syllable before it.
+#[derive(Clone, Copy, Default)]
+struct Before {
+    /// its series; none at the start and after a series shifter
+    series: Option<u8>,
+    /// it is a presyllable: a cluster without a vowel sign, or a syllable with ំ or the upper half of a stack (ប្រ-, ដំ-, ក[ន្ទ])
+    minor: bool,
+    /// it has a letter with a series of its own
+    strong: bool,
+    /// a letter written after its vowel closed it: the next group begins a new member of a compound
+    closed: bool,
+}
+
+/// Series of a group: that of its last strong consonant. A group of pulled letters takes over the series of the syllable before
+/// it, after a presyllable with every vowel sign (ប្រមូល prɑmoul, ដំណើរ, ជំហាន cumhiən; not ណ and ហ after រ and the like: លំហែ),
+/// elsewhere with ា only (កុមារ koʔmaː), and not in the next member of a compound (កូនមាន់). The other letters are never
+/// pulled: បន្ទាយ, សម្ភារៈ.
+fn series(g: &Group, before: Before) -> u8 {
     match g.shift {
         Some('\u{17C9}') => return 1,
         Some(_) => return 2,
-        None if g.first && !weak(g.c[0]) => return 1,
+        None if g.pp || g.first && !weak(g.c[0]) && cons(g.c[0]).1 == 1 => return 1,
         None => {}
+    }
+    if let Some(p) = before.series
+        && g.c.iter().all(|&c| pulled(c))
+    {
+        let own = !before.strong && g.c.iter().any(|&c| !weak(c));
+        let aa = g.v == "\u{17B6}" && !own && !before.closed && !g.c.contains(&'ណ');
+        if aa || g.first || before.minor && !own && !g.v.is_empty() {
+            return p;
+        }
     }
     match g.c.iter().rev().find(|&&c| !weak(c)) {
         Some(&c) => cons(c).1,
-        // កុមារ koʔmaː, សមាគម saʔmaːkum; the other vowels keep the second series: កម្មវិធី -ʋiʔtʰiː
-        None if g.v == "\u{17B6}" || g.first => prev.unwrap_or(2),
+        None if g.first => before.series.unwrap_or(2),
         None => 2,
     }
 }
@@ -214,7 +258,10 @@ fn series(g: &Group, prev: Option<u8>) -> u8 {
 /// The vowel of a syllable. `fin` is the final consonant sound, `bantoc` the short mark on it, `stack` when the final
 /// is the upper half of a stack (Indic short a).
 fn vowel(g: &Group, s: u8, fin: &str, bantoc: bool, stack: bool, last: bool) -> (String, &'static str) {
-    let one = s == 1;
+    let one = s == 1 || loan(g) && g.v == "\u{17B6}";
+    if loan(g) && g.v == "\u{17B8}" {
+        return ("iː".into(), "");
+    }
     let t = |a: &'static str, b: &'static str| if one { a } else { b };
     let closed = !fin.is_empty();
     let labial = matches!(fin, "p" | "m");
@@ -241,7 +288,7 @@ fn vowel(g: &Group, s: u8, fin: &str, bantoc: bool, stack: bool, last: bool) -> 
             "\u{17BB}" | "\u{17BC}" => t("o", "u"),
             "\u{17B7}" | "\u{17B8}" | "\u{17C1}" => t("e", "i"),
             "\u{17B9}" | "\u{17BA}" => t("ə", "ɨ"),
-            "\u{17C4}" => t("ɑ", "ŭə"),
+            "\u{17C4}" => t("ɑ", "uə"),
             "\u{17BE}" => t("aə", "ə"),
             "\u{17C2}" => t("ae", "ɛː"),
             "\u{17C0}" => "iə",
@@ -251,10 +298,11 @@ fn vowel(g: &Group, s: u8, fin: &str, bantoc: bool, stack: bool, last: bool) -> 
         return (q.into(), "h");
     }
     if g.samyok && fin.is_empty() {
-        return ("ŏə".into(), "");
+        // -័រ in words from European languages: កុំព្យូទ័រ; the native ones (ជ័រ, ទំព័រ) are in the lexicon
+        return (if last { "əː" } else { "ŏə" }.into(), "");
     }
     if g.samyok {
-        return (if fin == "j" { t("a", "ə") } else { short_a }.into(), "");
+        return (if fin == "j" { t("a", "ɨ") } else { short_a }.into(), "");
     }
     let q = match v.as_str() {
         "" if !closed => {
@@ -265,7 +313,7 @@ fn vowel(g: &Group, s: u8, fin: &str, bantoc: bool, stack: bool, last: bool) -> 
             }
         }
         "" if stack => short_a,
-        "" if bantoc => t("ɑ", if labial { "u" } else { "ŭə" }),
+        "" if bantoc => t("ɑ", if labial { "u" } else if matches!(fin, "k" | "h") { "uə" } else { "ŭə" }),
         "" if one => "ɑː",
         "" => match fin {
             "k" | "ŋ" | "j" | "w" => "ɔː",
@@ -275,6 +323,7 @@ fn vowel(g: &Group, s: u8, fin: &str, bantoc: bool, stack: bool, last: bool) -> 
         "\u{17B6}" if bantoc => short_a,
         "\u{17B6}" => t("aː", "iə"),
         "\u{17B7}" if fin == "j" => t("ə", "iː"),
+        "\u{17B7}" if closed && fin == "h" => t("ə", "i"),
         "\u{17B7}" if closed => t("ə", "ɨ"),
         "\u{17B7}" => return (t("e", "i").into(), "ʔ"),
         "\u{17B8}" if fin == "j" || !closed => t("əj", "iː"),
@@ -326,6 +375,10 @@ fn final_k(v: &str) -> bool {
     matches!(v, "a" | "aː" | "ɑ" | "ɑː" | "ɔː" | "ɔ" | "iə" | "uə" | "ĕə" | "ŭə" | "ɨə")
 }
 
+/// Second members of Indic compounds. The first member keeps the vowel of its last letter before them, though ៈ is not written
+/// there: ពលកម្ម, វណ្ណកម្ម, សច្ចភាព.
+const LINK: &[&str] = &["ភាព", "កម្ម", "ជន", "នាម", "កិច្ច", "គមន៍", "ធម៌", "រូប"];
+
 /// One word by the spelling rules.
 pub fn rules(w: &str) -> String {
     let mut g = groups(w);
@@ -339,7 +392,7 @@ pub fn rules(w: &str) -> String {
         }
     }
     let mut out = String::new();
-    let mut prev: Option<u8> = None;
+    let mut before = Before::default();
     let mut i = 0;
     while i < n {
         let x = &g[i].clone();
@@ -359,7 +412,20 @@ pub fn rules(w: &str) -> String {
         let own = x.v.contains('\u{17C7}') || x.v.contains('\u{17C8}') || x.v.ends_with('\u{17C6}') && x.v != "\u{17B6}\u{17C6}";
         if !own && live > 0 {
             let y = &rest[0];
-            if y.coda() {
+            // the last letter of a first member keeps its vowel, and also closes the syllable before it: ឃាតកម្ម kʰiəttaʔkam
+            let link = !y.short && y.coda() && !x.v.ends_with(['\u{17C6}', '\u{17C7}', '\u{17C8}']) && rest.get(1).is_some_and(|z| LINK.contains(&&w[z.at..]));
+            let own_vowel = y.coda() && !y.short && !x.bare() && (matches!(y.c[0], 'ឃ' | 'ធ') || x.v != "\u{17B6}" && matches!(y.c[0], 'គ' | 'ជ' | 'ទ' | 'ភ'))
+                && rest.get(1).is_some_and(|z| !z.bare() && !z.silent) && !w.contains(['\u{17C9}', '\u{17CA}', '\u{17D0}']);
+            if link {
+                if !matches!(y.c[0], 'វ' | 'ស' | 'រ' | 'យ' | 'ហ') {
+                    fin = coda(y.c[0]);
+                }
+            } else if own_vowel {
+                // nothing closes this syllable: the voiced letters end no native word, so in សាធារណៈ, វិជិត they keep their vowel
+            } else if y.bare() && rest.len() == 1 && y.c.len() == 2 && loan(y) && y.c[1] == 'វ' {
+                fin = "f";
+                used = 1;
+            } else if y.coda() {
                 let after = rest.get(1);
                 let take = match after {
                     None => true,
@@ -373,7 +439,7 @@ pub fn rules(w: &str) -> String {
                             // two bare letters and a full syllable: ពល-រដ្ឋ; three bare ones: ន-គរ
                             !(z.coda() && rest.len() == 2)
                         } else {
-                            !(x.bare() && z.coda() && rest.len() == 2)
+                            !(z.coda() && rest.len() == 2)
                         }
                     }
                 };
@@ -386,7 +452,7 @@ pub fn rules(w: &str) -> String {
                         fin = "";
                     }
                 }
-            } else if y.c.len() > 1 && !y.silent {
+            } else if y.c.len() > 1 && !y.silent && !(loan(y) && matches!(y.c[1], 'វ' | 'ស' | 'គ' | 'ក')) {
                 let (a, b) = (y.c[0], y.c[1]);
                 let nasal = matches!(a, 'ង' | 'ញ' | 'ណ' | 'ន' | 'ម');
                 let liquid = matches!(b, 'រ' | 'ល' | 'វ' | 'យ');
@@ -404,7 +470,7 @@ pub fn rules(w: &str) -> String {
                 }
             }
         }
-        let s = series(x, prev);
+        let s = series(x, before);
         let last = i + 1 + used >= n || rest[used..].iter().all(|r| r.silent);
         if indep(x.c[0]) {
             let (p, f) = independent(x.c[0], !fin.is_empty());
@@ -415,15 +481,23 @@ pub fn rules(w: &str) -> String {
             let nasal_stack = split && matches!(fin, "m" | "n" | "ŋ" | "ɲ") && x.v.is_empty() && !stack;
             let (mut v, f) = vowel(x, s, fin, bantoc || nasal_stack, stack, last);
             let mut f = if f.is_empty() { fin } else { f };
+            // កញ្ញា is said កាញ់ញ៉ា
+            if nasal_stack && s == 1 && fin == "ɲ" {
+                v = "a".into();
+            }
             if nasal_stack && s == 2 {
                 v = if fin == "m" { "u".into() } else { "ŭə".into() };
             }
             if x.bare() && fin.is_empty() && !last {
                 // a presyllable: ɑ in native words (a cluster, or the same consonant again: ប្រភព, កកាយ), aʔ in Indic ones
                 let next = &rest[0];
-                if !(x.c.len() > 1 || next.c[0] == x.c[0] || x.c[0] == 'រ' && (i == 0 || g[0].c[0] == 'រ')) {
+                if !(x.c.len() > 1 || next.c[0] == x.c[0] || x.c[0] == 'រ' && (i == 0 || g[0].c[0] == 'រ' || before.closed && !next.v.is_empty() && next.c[0] != 'ណ')) {
                     v = if s == 1 { "a" } else { "ĕə" }.into();
                     f = "ʔ";
+                    if x.c[0] == 'ប' && x.shift.is_none() && i == 0 {
+                        out.truncate(out.len() - 'ɓ'.len_utf8());
+                        out.push('p');
+                    }
                 }
             }
             if f == "k" && final_k(&v) {
@@ -432,7 +506,12 @@ pub fn rules(w: &str) -> String {
             out.push_str(&v);
             out.push_str(f);
         }
-        prev = if x.shift.is_some() { None } else { Some(s) };
+        before = Before {
+            series: if x.shift.is_some() { None } else { Some(s) },
+            minor: used == 0 && (x.v == "\u{17C6}" || x.v.is_empty() && (x.c.len() > 1 || split)),
+            strong: x.c.iter().any(|&c| !pulled(c)),
+            closed: used == 1,
+        };
         i += 1 + used;
         if split {
             let a = g[i].c.remove(0);
@@ -442,6 +521,7 @@ pub fn rules(w: &str) -> String {
             if a == 'ប' && g[i].c[0] == 'ប' && g[i].shift.is_none() {
                 g[i].c[0] = 'ព';
                 g[i].first = true;
+                g[i].pp = true;
             }
         }
     }
@@ -564,6 +644,8 @@ fn segment(run: &str, out: &mut String) {
 /// Written Khmer to words: one order of the signs, words separated, ៗ as the word before it again, native digits and
 /// stops as the shared ones.
 pub fn prenormalize(text: &str) -> String {
+    // the sign "and so on", ៘ or ។ល។, is said ល៉ៈ (Wiktionary)
+    let text = &*if text.contains("។ល។") || text.contains('៘') { std::borrow::Cow::Owned(text.replace("។ល។", " ល៉ៈ។").replace('៘', " ល៉ៈ។")) } else { text.into() };
     let mut out = String::with_capacity(text.len() * 2);
     let mut run = String::new();
     let flush = |run: &mut String, out: &mut String| {
@@ -677,6 +759,19 @@ mod tests {
             assert_eq!(word(w), p, "{w}");
         }
         // the two series, a shifter, a short vowel and a silent letter by rule
+        for (w, p) in [
+            ("ប្រមូល", "prɑmoul"),
+            ("ចំណាន", "cɑmnaːn"),
+            ("ទាហាន", "tiəhiən"),
+            ("បន្ទាយ", "ɓɑntiəj"),
+            ("សង្ឃឹម", "sɑŋkʰɨm"),
+            ("កញ្ញា", "kaɲɲaː"),
+            ("ពលកម្ម", "pŭəllĕəʔkam"),
+            ("កាហ្វេ", "kaːfeː"),
+            ("ឌីជីថល", "ɗiːciːtʰɑːl"),
+        ] {
+            assert_eq!(rules(w), p, "{w}");
+        }
         for (w, p) in [("កា", "kaː"), ("គា", "kiə"), ("ប៉ា", "paː"), ("ស៊ី", "siː"), ("ចាស់", "cah")] {
             assert_eq!(rules(w), p, "{w}");
         }

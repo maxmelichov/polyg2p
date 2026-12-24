@@ -1,0 +1,116 @@
+// Terena (Mato Grosso do Sul, Brazil), Arawakan.
+// Letters: a e i o u k ng h nz nj l m n p mb r s t nd v x y ʼ. e = [ɛ], o = [ɔ], x = [ʃ], and [t͡ʃ] before i and at the end of a syllable, t before i = [t͡ʃ], r = [ɾ], y = [j]; mb nd nz nj ng are prenasalised [mb nd nz nʒ ŋɡ]
+// and mark the first person. v = [v], for other speakers [w].
+// The written accents are needed: the acute stands for stress with a long following consonant, the circumflex for stress with a long vowel and falling pitch; schools tried to leave them out and the texts could not
+// be read. A word without an accent gets no mark. The length after the acute is not shown on ʔ. Hidden: the falling pitch.
+// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_terena (table of letters and sounds, variants, the two accents); D. Silva, "Descrição fonológica da língua Terena" (UFMS 2009, section 3.4: letters and
+// phonemes, history of the accents; http://etnolinguistica.wdfiles.com/local--files/tese:silva-2009a/silva_2009_terena.pdf). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Terena.htm: own words for 1, 2, 3 and
+// 10, Terena forms of Portuguese ones for 4 to 9, Portuguese above.
+name = Terena
+alias = terêna tereno
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ i ɔ u
+C = p t k m n ɲ l s ʃ t͡ʃ h ɾ w v j b d f ʒ z ɡ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+á > ˈa
+â > ˈaː
+e > ɛ
+é > ˈɛ
+ê > ˈɛː
+i > i
+í > ˈi
+î > ˈiː
+o > ɔ
+ó > ˈɔ
+ô > ˈɔː
+u > u
+ú > ˈu
+û > ˈuː
+k > k
+ng > ŋɡ
+h > h
+nz > nz
+nj > nʒ
+l > l
+m > m
+n > n
+p > p
+mb > mb
+r > ɾ
+s > s
+t > t
+t > t͡ʃ / _[iíî]
+nd > nd
+v > v
+w > w
+x > ʃ
+x > t͡ʃ / _[iíî]
+x > t͡ʃ / _~[aeouáéóúâêôû]
+y > j
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+f > f
+g > ɡ
+j > ʒ
+q > k
+qu > k / _[eiéíê]
+z > z
+à > a
+ã > ã
+ä > a
+è > ɛ
+ĩ > ĩ
+ò > ɔ
+õ > ɔ̃
+ö > ɔ
+ũ > ũ
+ü > u
+
+[stress]
+none
+
+[final]
+{C} > {C}ː / ˈ{V}_{V}
+
+[num]
+%card
+1: póehaaxo
+2: piʼaaxo
+3: mopóʼaxo
+4: koáturu kôe
+5: singúʼ kôe
+6: seiʼ kôe
+7: setiʼ kôe
+8: oitúʼ kôe
+9: novéʼ kôe
+10: yehiʼ kôe
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

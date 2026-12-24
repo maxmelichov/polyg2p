@@ -100,8 +100,8 @@ fn p6_minus_sign_before_a_digit() {
     assert_eq!(p("fr", "\u{2212}5"), p("fr", "moins 5"));
     assert_eq!(p("ru", "-5 градусов"), p("ru", "минус 5 градусов"));
     assert_eq!(p("en", "It was -5 today"), p("en", "It was minus 5 today"));
-    // ranges, differences and names keep the hyphen as a separator
-    assert_eq!(p("fr", "10-5"), p("fr", "10 5"));
+    // a score or a range has its word; names and loose hyphens are separators
+    assert_eq!(p("fr", "10-5"), p("fr", "10 à 5"));
     assert_eq!(p("fr", "A-3"), p("fr", "A 3"));
     assert_eq!(p("fr", "10 -5"), p("fr", "10 5"));
 }
@@ -116,7 +116,7 @@ fn p7_currency_sign_with_a_space() {
     assert_eq!(p("id", "Rp 5.000"), p("id", "lima ribu rupiah"));
     assert_eq!(p("id", "Rp5.000"), p("id", "lima ribu rupiah"));
     // a number before the sign owns it
-    assert!(p("de", "12,50 € 3 Stück").contains("ˈɔøroː dɾˈaɪ"));
+    assert_eq!(p("de", "12,50 € 3 Stück"), p("de", "zwölf Euro fünfzig drei Stück"));
 }
 
 #[test]

@@ -1,0 +1,55 @@
+# German (de): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus minus		CLDR annotations de (Plusminus)
+ge	größer gleich	long form: größer als oder gleich	de.wikipedia Vergleichszeichen (größer-gleich); CLDR annotations de (größer als oder gleich)
+le	kleiner gleich	long form: kleiner als oder gleich	de.wikipedia Vergleichszeichen (kleiner-gleich); CLDR annotations de
+gt	größer als		CLDR annotations de
+lt	kleiner als		CLDR annotations de
+ne	ungleich		CLDR annotations de
+approx	ungefähr	between two values: ungefähr gleich	CLDR annotations de (ungefähr gleich)
+times	mal		CLDR annotations de (mal)
+times_dim	mal		CLDR annotations de (mal)
+div	geteilt durch		CLDR annotations de (Geteiltzeichen, teilen durch)
+eq	gleich		CLDR annotations de (gleich)
+plus	plus		CLDR annotations de
+minus	minus		CLDR annotations de
+hash	Nummer	before a number; before a word: Hashtag	CLDR annotations de (Nummernzeichen, Hash)
+percent	Prozent	after the number	CLDR units de
+permille	Promille	after the number	CLDR units de
+degc	Grad Celsius	after the number	CLDR units de
+degf	Grad Fahrenheit	after the number	CLDR units de
+deg	Grad	after the number	CLDR units de
+at	at	in addresses; sounds [ɛt], like "ätt"	de.wikipedia At-Zeichen
+amp	und		CLDR annotations de (und)
+slash	Schrägstrich	in codes and paths	CLDR annotations de
+underscore	Unterstrich		CLDR annotations de
+dot	Punkt	in versions, file names and addresses	CLDR annotations de
+dash	-	silent in codes; named Bindestrich when an address or a file name is spelled out	CLDR annotations de (Bindestrich)
+colon_scale	zu	1:50.000 = eins zu fünfzigtausend	de.wikipedia Maßstab (Kartografie)
+colon_score	zu		de.wikipedia Doppelpunkt: 2:1 gesprochen 2 zu 1
+range	bis	no word before the first number; falling numbers (3-2) are a score: zu	de.wikipedia Halbgeviertstrich (steht für das gesprochene Wort bis)
+range_date	bis	after vom both days take the ending -en: vom ersten Juli bis dreißigsten September; without vom: erster Juli bis dreißigster September	de.wikipedia Halbgeviertstrich; CLDR dates de, interval Md
+range_cue	Seite;Seiten;Kapitel;Zeile;Zeilen;Nummer;Nummern;Platz;Plätze;Artikel;Paragraf;Paragrafen;Absatz;Absätze;Band;Bände;Klasse;Klassen;Woche;Wochen;Tag;Tage;Jahre	nouns that number things	ordinary usage
+ratio_cue	Verhältnis;Maßstab;Format;Seitenverhältnis;Mischverhältnis;Übersetzung		de.wikipedia Maßstab (Verhältnis), Doppelpunkt
+sq2	Quadratmeter	the same in singular and plural	CLDR units de
+cube	Kubikmeter	the same in singular and plural	CLDR units de
+decimal	Komma	the digits after it one by one; a decimal point is also read Komma	CLDR numbers de; de.wikipedia Dezimaltrennzeichen
+thousands	.	also a space; de-ch an apostrophe	CLDR numbers de
+date_order	dmy		CLDR dates de (d.M.)
+date_form	{day_ord} {month}[ {year}]	ordinal in -er alone, in -en after am, vom, zum, bis, dem, den, ab, seit, in -e after der	CLDR dates de (d. MMMM y)
+months	Januar;Februar;März;April;Mai;Juni;Juli;August;September;Oktober;November;Dezember		CLDR dates de
+weekdays	Mo=Montag;Di=Dienstag;Mi=Mittwoch;Do=Donnerstag;Fr=Freitag;Sa=Samstag;So=Sonntag		CLDR dates de
+date_cue	am;vom;zum;bis;ab;seit;dem;den;der		ordinary usage
+time_full	{h} Uhr	1:00 = ein Uhr, not eins	de.wikipedia Uhrzeit
+time_form	{h} Uhr {m}	17:15 = siebzehn Uhr fünfzehn; a zero before the minutes is not said; in 14:00-16:00 Uhr the word Uhr is said once, at the end; 1:15 = ein Uhr fünfzehn	de.wikipedia Uhrzeit
+time_zero	null Uhr {m}	00:00 = null Uhr or Mitternacht	de.wikipedia Uhrzeit (form of 17:15, 00:00 Uhr)
+time_cue	um;gegen		de.wikipedia Uhrzeit (um fünf)
+hour_word	Uhr	the time is written with a colon or a point: 19.30 Uhr	de.wikipedia Uhrzeit
+duration_form	{m} Minuten {s} Sekunden	one: Minute, Sekunde; hours: Stunde, Stunden	CLDR units de
+half	ein halb	after a whole number: einhalb (zweieinhalb)	ordinary vocabulary
+quarter	ein Viertel		ordinary vocabulary
+threequarter	drei Viertel		ordinary vocabulary
+number_abbr	Nr.=Nummer;Nrn.=Nummern;№=Nummer		de.wiktionary Nr.
+abbr	Abt.=Abteilung;Prof.=Professor;Dr.=Doktor;Hr.=Herr;Fa.=Firma;St.=Sankt;usw.=und so weiter;bzw.=beziehungsweise;ca.=circa;evtl.=eventuell;ggf.=gegebenenfalls;inkl.=inklusive;zzgl.=zuzüglich;bzgl.=bezüglich;vgl.=vergleiche;Tel.=Telefon;Jh.=Jahrhundert;Art.=Artikel;Bd.=Band;Kap.=Kapitel;Hbf.=Hauptbahnhof;MwSt.=Mehrwertsteuer;Dipl.-Ing.=Diplom-Ingenieur;z. B.=zum Beispiel;d. h.=das heißt;u. a.=unter anderem;s. o.=siehe oben;i. d. R.=in der Regel;u. U.=unter Umständen;v. Chr.=vor Christus;n. Chr.=nach Christus;geb.=geboren	St. is Sankt before a name; pH is read by letters: pe ha	de.wiktionary, the page of each short form
+million_abbr	Mio=Million|Millionen;Mrd=Milliarde|Milliarden;bn=Milliarde|Milliarden;M=Million|Millionen;k=Tausend	the money name follows: 3,5 Mrd. € = drei Komma fünf Milliarden Euro	de.wiktionary Mio., Mrd.; CLDR numbers de, long compact forms
+ext_said	exe=exe;zip=zip;gif=gif	exe sounds [ˈɛksə]; PDF by letters	de.wiktionary exe, zip, GIF, PDF

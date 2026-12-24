@@ -1,0 +1,102 @@
+// Baruga (Oro Province, Papua New Guinea), Tafota dialect, the spelling of the New Testament.
+// Sources: J. Smallhorn, "The Binanderean languages of Papua New Guinea" (Pacific Linguistics 625, 2011: 1.7 allophones, 3.6 stress, Appendix VI sounds of Baruga: b t d k ɡ ɸ β s dʒ ɣ ŋɣ m n ɾ j,
+// five oral and five nasal vowels); Wikipedia "Baruga language" (the same sounds).
+// The tables give no letters. The alphabet of the New Testament matches them one to one: f is ɸ, v β, gh ɣ, ngh ŋɣ, j dʒ, y j; mb nd nj ng are the prenasalised stops (ng is ŋɡ: "[ng] is not known to
+// occur in any Binanderean language"). v is w before o and u. A tilde is a nasal vowel.
+// Stress: last syllable but one ("the default"), or where an accent is written (aghá "thus", as in the source).
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Baruga
+alias = baruga tafota
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú ã ẽ ĩ õ ũ
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+i > i
+ĩ > ĩ
+o > o
+õ > õ
+u > u
+ũ > ũ
+á > ˈa
+à > ˈa
+é > ˈe
+è > ˈe
+í > ˈi
+ì > ˈi
+ó > ˈo
+ò > ˈo
+ú > ˈu
+ù > ˈu
+b > b
+d > d
+f > ɸ
+g > ɡ
+gh > ɣ
+j > d͡ʒ
+k > k
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngh > ŋɣ
+nj > nd͡ʒ
+r > ɾ
+s > s
+t > t
+v > β
+v > w / _[ouóú]
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+l > l
+p > p
+q > k
+w > w
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

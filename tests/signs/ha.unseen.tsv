@@ -1,0 +1,13 @@
+# type	input	expected text	source
+1	< 10	ƙasa da goma	hawiki "ƙasa da 10 cm"; CLDR annotation
+1	5 °F	digiri Faranhit biyar	CLDR units ha
+2	31/12	talatin da ɗaya ga watan Disamba	hawiki "Ranar 11 ga watan Fabrairu"; CLDR dates ha
+3	12:15	ƙarfe goma sha biyu da minti goma sha biyar	hawiki "karfe takwas na safe"; CLDR units ha (minti)
+4	25,000	dubu ashirin da biyar	CLDR numbers ha; number words of the program
+5	da ci 3-2	da ci uku biyu	hawiki "da ci 3–2"
+6	E-30-B	E talatin B	number words of the program; hyphen silent
+7	020 881 4406	sifili biyu sifili takwas takwas ɗaya huɗu huɗu sifili shida	digit by digit; digit words of the program
+8	name@site.co.uk	name at site ɗigo co ɗigo uk	program
+9	½	rabi	program
+10	Tal 8:00	Talata ƙarfe takwas	CLDR dates ha; hawiki "karfe takwas na safe"
+11	sa'o'i 5	sa'o'i biyar	CLDR units (long)

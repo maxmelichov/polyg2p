@@ -1,0 +1,57 @@
+// Huaylas Ancash Quechua (Callejón de Huaylas, Peru). aw and ay at the end of a syllable are the long vowels [oː] and [eː], also
+// when they are written ow and ey; iy and uy are [iː], and a long i or u at the end of a word ("my", "I") is [eː] or [oː] (es.wikipedia, table of monophthongs). ch and ts are two sounds. A diaeresis is length; an acute is read the same (the texts mix the two).
+// Sources: Wikipedia "Huaylas Quechua" (sounds, allophones, monophthongs), es.wikipedia "Quechua ancashino" (alphabet with values,
+// stress after Parker). q is a stop at the start of a syllable (es.wikipedia; the English page has [ʁ] there), [χ] at its end.
+// Not shown: stress on an earlier long syllable (Torero); s before a vowel, [h] or silent, is taken as written.
+// Numbers: es.wikipedia "Lenguas quechuas", table of numerals (Huailas); 100 from
+// F. Carranza Romero 2025, "Sistema numeral quechua" (Llalliq 5); 1000 as in qvm.rules, on which this file builds.
+name = Huaylas Quechua
+alias = qwh-pe
+script = Latn
+thousands = ,
+status = unmeasured
+include = qvm
+
+[map]
+á > aː
+é > eː
+í > iː
+ó > oː
+ú > uː
+f > ɸ
+
+[post]
+(aw|ow) > oː / _~{V}
+(aj|ej) > eː / _~{V}
+iː > eː / _#
+uː > oː / _#
+ij > iː / _~{V}
+uj > iː / _~{V}
+n > ŋ / _~{V}~[pbmχq]
+ɾ > ʐ / #_
+ɾ > ɽ / _#
+
+[stress]
+final {L}
+penult
+initial
+
+[num]
+%card
+0: siru
+1: huk
+2: ishkay
+3: kimsa
+4: chusku
+5: pitsqa
+6: huqta
+7: qanchis
+8: puwaq
+9: isqun
+10: chunka[ >>]
+20: << chunka[ >>]
+100: pachak[ >>]
+200: << pachak[ >>]
+1000: waranqa[ >>]
+2000: << waranqa[ >>]
+1000000: =%none=

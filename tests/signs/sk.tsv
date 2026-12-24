@@ -1,0 +1,27 @@
+# type, input, expected words, source
+1	5 ± 2	päť plus mínus dva	CLDR annotations/sk.xml
+1	vek ≥ 18	vek väčšie alebo rovné osemnásť	CLDR annotations/sk.xml
+1	7 ≠ 5	sedem nerovná sa päť	CLDR annotations/sk.xml
+1	5 ‰	päť promile	CLDR main/sk.xml units
+2	23. 9. 2026	dvadsiateho tretieho septembra dvetisíc dvadsaťšesť	CLDR main/sk.xml dates
+2	stretnutie 09.10.	stretnutie deviateho októbra	CLDR main/sk.xml dates
+2	2026-12-01	prvého decembra dvetisíc dvadsaťšesť	CLDR main/sk.xml dates
+3	o 8:00	o ôsmej hodine	ordinary usage
+3	teraz je 7:00	teraz je sedem hodín	CLDR annotations/sk.xml
+4	verzia 2.4.1	verzia dva bodka štyri bodka jeden	CLDR annotations/sk.xml
+4	3,5	tri celé päť	sk.wiktionary.org, celá
+5	pomer 1 : 4	pomer jedna ku štyrom	sk.wikipedia.org, Pomer (matematika)
+5	mierka 1 : 50 000	mierka jedna ku päťdesiatim tisícom	sk.wikipedia.org, Pomer (matematika)
+6	KV-4471	ká vé štyritisíc štyristo sedemdesiatjeden	CLDR rbnf/sk.xml; letters by their names
+6	B12	bé dvanásť	CLDR rbnf/sk.xml; letters by their names
+7	257 533 756	dvestopäťdesiatsedem päťstotridsaťtri sedemstopäťdesiatšesť	CLDR rbnf/sk.xml
+7	0800 120	nula osemsto stodvadsať	CLDR rbnf/sk.xml
+8	jana@posta.sk	jana zavináč posta bodka es ká	sk.wikipedia.org, Zavináč (znak)
+8	/domov/archiv	lomka domov lomka archiv	sk.wikipedia.org, Lomka
+9	5 mld.	päť miliárd	CLDR main/sk.xml numbers
+9	2 mil.	dva milióny	CLDR main/sk.xml numbers
+10	č. 5	číslo päť	CLDR annotations/sk.xml
+10	v pi 5. mája	v piatok piateho mája	CLDR main/sk.xml dates
+11	2 °C	dva stupne Celzia	CLDR main/sk.xml units
+11	1 %	jedno percento	CLDR main/sk.xml units
+11	5 m³	päť kubických metrov	CLDR main/sk.xml units

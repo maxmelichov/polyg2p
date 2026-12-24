@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nus.tsv; number words: data/rules/nus.rules)
+2	Date: 25/12	Date: jen rɛw wi̱dɛ dhie̱c Tio̱p in di̱i̱t	rows date_order date_form months
+2	18/01	wa̱l bäda̱k Tiop thar pɛt	rows date_order date_form months

@@ -1,10 +1,15 @@
 // Cebuano (Bisaya, Sugbuanon), the Cebu City standard.
 // Sources: Wikipedia "Cebuano language" (phonology, stress, numbers); J. U. Wolff, A Dictionary of Cebuano Visayan (1972,
 // in the public domain since 1982, Project Gutenberg 40074): its stress rules, and the stress and glottal stops of [words].
+// Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Sinugbuánong Binisayâ" (2022): accents, hyphen, letter names, abbreviations.
 // What the spelling does not show: the stress (acute accent in careful texts), the glottal stop at the end of a word
 // (circumflex or grave accent in careful texts), before a first vowel and between two vowels.
 // o/u and e/i are read as written; they vary freely between speakers.
 name = Cebuano
+// [accents]: o and u, e and i are one sound each in the list; an affixed word keeps the stress of its root (Wolff 5.11), -ng is the linker
+accents = o:u e:i
+accents_prefix = ika gika mahi nahi mang nang pang nanga nagka magka pagka naga maga gipa gina makig nakig pakig maka naka paka makapa nakapa taga mag nag pag gi mi ni mu mo na ma pa ka ga i
+accents_suffix = ng
 alias = cebuano ceb-ph bisaya
 script = Latn
 gold = ceb_latn_broad
@@ -14,10 +19,10 @@ thousands = ,
 minus = minus
 
 [classes]
-V = a e i o u á é í ó ú à è ì ò ù â ê î ô û
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū
 C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ p ɾ s t h j w ʔ t͡s t͡ʃ d͡ʒ
-VP = a e i o u
+VP = a e i o u aː eː iː oː uː
 
 [map]
 a > a
@@ -42,6 +47,17 @@ u > u
 î > ˈi ʔ
 ô > ˈo ʔ
 û > ˈu ʔ
+// a grave accent on a closed syllable is the stress (lumàd, gubòt, putòs), a macron the long vowel of a shortened word (napū, pūng)
+à > ˈa / _{C}
+è > ˈe / _{C}
+ì > ˈi / _{C}
+ò > ˈo / _{C}
+ù > ˈu / _{C}
+ā > ˈaː
+ē > ˈeː
+ī > ˈiː
+ō > ˈoː
+ū > ˈuː
 b > b
 bb > b
 c > k
@@ -73,7 +89,7 @@ n > ŋ / _[kgqx] | _c~[eihéí]
 nn > n
 ñ > ɲ
 ng > ŋ
-ng > ŋ ɡ / _[rl]
+ng > ŋ ɡ / _r | #i_l | #ini_l
 ngg > ŋ ɡ
 o > w / a_#
 p > p
@@ -132,1770 +148,1062 @@ adia ʔadˈiʔa
 diria diɾˈiʔa
 km kilomˈetɾo
 kg kilˈo
-// stress and glottal stops from J. U. Wolff, A Dictionary of Cebuano Visayan (public domain)
-abilidad ʔabilidˈad
-abog ʔabˈoɡ
-abot ʔabˈot
-adam ʔadˈam
-adtoan ʔadtoʔˈan
-again ʔaɡaʔˈin
-against ʔaɡaʔˈinst
-agaw ʔaɡˈaw
-agile ʔaɡilˈe
-aging ʔaɡˈiŋ
-ahensiya ʔahensijˈa
-akoy ʔakˈoj
-alas ʔalˈas
-alimpatakan ʔalimpatakˈan
-alimyon ʔalˈimjon
-ama ʔamˈa
-amahan ʔamahˈan
-amang ʔamˈaŋ
-amaw ʔamˈaw
-amihanang ʔamihanˈaŋ
-ampo ʔˈampoʔ
-ana ʔˈanaʔ
-anak ʔanˈak
-anan ʔanˈan
-anapog ʔanapˈoɡ
-anay ʔanˈaj
-angayan ʔaŋajˈan
-angga ʔˈaŋɡaʔ
-anha ʔˈanhaʔ
-antiamerikan ʔantiʔameɾikˈan
-anus ʔanˈus
-apan ʔapˈan
-apat ʔapˈat
-apilon ʔapilˈon
-apo ʔapˈo
-apohan ʔapohˈan
-apostol ʔapostˈol
-apostoles ʔapostolˈes
-aprobahan ʔapɾobahˈan
-aristokrata ʔaɾistokɾatˈa
-aron ʔaɾˈon
-artikulo ʔaɾtikulˈo
-arun ʔaɾˈun
-asido ʔasidˈo
-asin ʔasˈin
-aso ʔasˈo
-astronomo ʔastɾonomˈo
-asukal ʔasˈukal
-atay ʔatˈaj
-atimanon ʔatimanˈon
-ato ʔˈatoʔ
-atomika ʔatomikˈa
-atop ʔatˈop
-atu ʔˈatuʔ
-au ʔaʔˈu
-australis ʔaʔustɾalˈis
-award ʔawˈaɾd
-away ʔawˈaj
-awtoridad ʔawtoɾidˈad
-ayaw ʔajˈaw
-ayawg ʔajˈawɡ
-ayha ʔˈajhaʔ
-ba-o baʔˈo
-baba bˈaʔbaʔ
-babaw babˈaw
-baha bahˈaʔ
-bahala bahˈalaʔ
-bahandi bahˈandiʔ
-bahay bahˈaj
-bakak bakˈak
-bakilid bakilˈid
-baking bakˈiŋ
-bakla bˈaklaʔ
-balaodon balaʔodˈon
-balaoron balaʔoɾˈon
-balas balˈas
-balat balˈat
-balay balˈaj
-balayan balajˈan
-balayng balˈajŋ
-baligya balˈiɡjaʔ
-baliko balikˈoʔ
-balita balitˈaʔ
-balod balˈod
-balud balˈud
-bandila bandˈilaʔ
-bangga bˈaŋɡaʔ
-bangis baŋˈis
-banig banˈiɡ
-bantawan bantawˈan
-bantayan bantajˈan
-basakan basakˈan
-basilika basilikˈa
-basurahan basuɾahˈan
-bata bˈataʔ
-batakan batakˈan
-batakang batakˈaŋ
-batalyon batˈaljon
-bathala batˈalaʔ
-batid batˈid
-bato batˈo
-baya bajˈaʔ
-bayaw bajˈaw
-baybayon bajbˈajon
-baye bajˈe
-bayranan bajɾanˈan
-behikulo behikulˈo
-bentaha bentˈahaʔ
-bidyo bˈidjoʔ
-biktima biktimˈa
-bilanggo bilˈaŋɡoʔ
-bilanggoan bilaŋɡoʔˈan
-bilat bilˈat
-bili bilˈi
-bilyon bˈiljon
-binaba binˈaʔbaʔ
-binhi bˈinhiʔ
-binilanggo binilˈaŋɡoʔ
-binisaya binisajˈaʔ
-bintaha bintˈahaʔ
-bintana bintˈanaʔ
-binuhi binuhˈiʔ
-binulan binulˈan
-binulang binulˈaŋ
-bisaya bisajˈaʔ
-bisong bisˈoŋ
-bisperas bispeɾˈas
-bitin bitˈin
-bolunter boluntˈeɾ
-botanika botanikˈa
-botaniko botanikˈo
-bubong bubˈoŋ
-bugas buɡˈas
-bugoy buɡˈoj
-bugsikan buɡsikˈan
-bugti bˈuɡtiʔ
-buhi bˈuhiʔ
-buhis buhˈis
-buho buhˈoʔ
-buhok buhˈok
-built buʔˈilt
-bukag bukˈaɡ
-bukas bukˈas
-bukobuko bukobukˈo
-bukog bukˈoɡ
-bul-og bulʔˈoɡ
-bulag bulˈaɡ
-bulohaton bulohatˈon
-bulok bulˈok
-buluhaton buluhatˈon
-bungat buŋˈat
-buok buʔˈok
-buot buʔˈot
-buri buɾˈi
-busa bˈusaʔ
-busay busˈaj
-busog busˈoɡ
-butang butˈaŋ
-buwad buwˈad
-daghanan daɡhanˈan
-dagko dˈaɡkoʔ
-dakbayan dakbajˈan
-dako dakˈoʔ
-dakog dakˈoɡ
-dakong dakˈoŋ
-daku dakˈuʔ
-dakung dakˈuŋ
-dala dalˈa
-dalag dalˈaɡ
-dali dalˈiʔ
-daling dalˈiŋ
-daotan daʔotˈan
-daotang daʔotˈaŋ
-dasok dasˈok
-dato dˈatoʔ
-datu dˈatuʔ
-dayag dajˈaɡ
-dayon dˈajon
-de dˈeʔ
-dela dˈelaʔ
-demokratiko demokɾatikˈo
-deposito depositˈo
-depresyon depɾˈesjon
-di dˈiʔ
-di-in diʔˈin
-diay diʔˈaj
-diborsiyo diboɾsijˈo
-digit diɡˈit
-dignidad diɡnidˈad
-diha dihˈaʔ
-diha-diha dihaʔdihˈaʔ
-dihang dihˈaŋ
-dihay dihˈaj
-diin diʔˈin
-dila dˈilaʔ
-dili dˈiliʔ
-dinagku dinˈaɡkuʔ
-dinala dinalˈa
-dinalian dinaliʔˈan
-dinha dˈinhaʔ
-diplomatiko diplomatikˈo
-dire diɾˈe
-direktor diɾektˈoɾ
-diri diɾˈi
-diskusyon diskˈusjon
-distansiya distansijˈa
-diwa dˈiwaʔ
-diyos dijˈos
-doha dohˈa
-duga duɡˈaʔ
-dugo duɡˈoʔ
-dugoon duɡoʔˈon
-dugos duɡˈos
-duha duhˈa
-duhang duhˈaŋ
-duhay duhˈaj
-dukot dukˈot
-dula dˈulaʔ
-dulot dulˈot
-dungawan duŋawˈan
-dungog duŋˈoɡ
-during duɾˈiŋ
-duslaka duslakˈa
-duwa dˈuwaʔ
-ebidensiya ʔebidensijˈa
-edad ʔedˈad
-edisyon ʔedˈisjon
-editing ʔeditˈiŋ
-elektrika ʔelektɾikˈa
-elektrisidad ʔelektɾisidˈad
-emerhensiya ʔemeɾhensijˈa
-eskolar ʔeskˈolaɾ
-espiritu ʔespiɾitˈu
-estasyonan ʔestasjonˈan
-estrok ʔestɾˈok
-gaan ɡaʔˈan
-gabayan ɡabajˈan
-gahi ɡˈahiʔ
-gahiron ɡahiɾˈon
-gahom ɡahˈom
-gahum ɡahˈum
-galamiton ɡalamitˈon
-gam-anan ɡamʔanˈan
-gama ɡamˈaʔ
-gamay ɡamˈaj
-gamayng ɡamˈajŋ
-gaming ɡamˈiŋ
-gamot ɡamˈot
-gamut ɡamˈut
-ganghaan ɡaŋhaʔˈan
-gani ɡˈaniʔ
-gasolinahan ɡasolinahˈan
-gatos ɡatˈos
-gatosan ɡatosˈan
-gatus ɡatˈus
-gatusan ɡatusˈan
-gaulan ɡaʔulˈan
-gawas ɡawˈas
-gawi ɡˈawiʔ
-gayod ɡajˈod
-gayud ɡajˈud
-gi-ila ɡiʔilˈa
-gi-ingon ɡiʔiŋˈon
-giapod-apod ɡiʔapodʔapˈod
-giatiman ɡiʔatimˈan
-gibaligya ɡibalˈiɡjaʔ
-gibasol ɡibˈasol
-gibati ɡibˈatiʔ
-gibatonan ɡibatonˈan
-gibug-aton ɡibuɡʔatˈon
-gibuhi ɡibuhˈiʔ
-gibutang ɡibutˈaŋ
-gibutangan ɡibutaŋˈan
-gidaghanon ɡidaɡhanˈon
-gidakop ɡidakˈop
-gidala ɡidalˈa
-gidayon ɡidˈajon
-gidili ɡidilˈiʔ
-gidukiduki ɡidukiʔdˈukiʔ
-giduol ɡidˈuʔol
-gigama ɡiɡamˈaʔ
-gigamutan ɡiɡamutˈan
-gihangyo ɡihˈaŋjoʔ
-gihapithapitan ɡihapitapitˈan
-gihasi ɡihˈasiʔ
-gihay ɡihˈaj
-gihiloan ɡihiloʔˈan
-gihimo ɡihˈimoʔ
-gihimugso ɡihimˈuɡsoʔ
-gihisgotan ɡihisɡotˈan
-gihisgutan ɡihisɡutˈan
-gihulaman ɡihulamˈan
-gihunahuna ɡihunaʔhˈunaʔ
-gihurot ɡihuɾˈot
-giila ɡiʔilˈa
-giilang ɡiʔilˈaŋ
-giingon ɡiʔiŋˈon
-giingong ɡiʔiŋˈoŋ
-gikaon ɡikaʔˈon
-gikuha ɡikˈuhaʔ
-gikuniskunis ɡikuniskunˈis
-gikutlo ɡikˈutloʔ
-gilamoy ɡilamˈoj
-gilimitahan ɡilimitahˈan
-gilubong ɡilubˈoŋ
-giluto ɡilˈutoʔ
-gimantala ɡimantˈalaʔ
-gimugna ɡimˈuɡnaʔ
-gina ɡinˈa
-gina-ingon ɡinaʔiŋˈon
-ginama ɡinamˈaʔ
-ginawi ɡinˈawiʔ
-gipagawas ɡipaɡawˈas
-gipahawa ɡipahˈawaʔ
-gipakapinan ɡipakapinˈan
-gipakita ɡipakˈitaʔ
-gipalit ɡipalˈit
-gipaluyohan ɡipalujohˈan
-gipangayo ɡipaŋˈajoʔ
-gipangita ɡipaŋˈitaʔ
-gipapahawa ɡipapahˈawaʔ
-gipasabot ɡipasabˈot
-gipatay ɡipatˈaj
-gipiit ɡipiʔˈit
-gipili ɡipˈiliʔ
-gipugos ɡipuɡˈos
-giputos ɡiputˈos
-gisabak ɡisabˈak
-gisagol ɡisˈaɡol
-gisagop ɡisaɡˈop
-gisiong ɡisiʔˈoŋ
-gisugo ɡisˈuɡoʔ
-gisulat ɡisulˈat
-gisulatan ɡisulatˈan
-gisulayan ɡisulajˈan
-gisulod ɡisulˈod
-gisunod ɡisunˈod
-gitaho ɡitahˈoʔ
-gitanom ɡitanˈom
-gitapot ɡitapˈot
-gitawag ɡitawˈaɡ
-gitinguha ɡitiŋˈuhaʔ
-gitudlo ɡitˈudloʔ
-gituki ɡitukˈiʔ
-gitumong ɡitumˈoŋ
-giuli ɡiʔˈuliʔ
-giyud ɡijˈud
-gramatika ɡɾamatikˈa
-guba ɡubˈaʔ
-gubaon ɡubaʔˈon
-gubot ɡubˈot
-gula ɡulˈaʔ
-gutlo ɡˈutloʔ
-gwardiya ɡwaɾdijˈa
-habagatan habaɡatˈan
-habig habˈiɡ
-habol hˈabol
-hagdanan haɡdanˈan
-hala halˈa
-halapad halapˈad
-halawom halawˈom
-halayo halajˈoʔ
-halayong halajˈoŋ
-halimbawa halimbawˈaʔ
-han-ay hanʔˈaj
-hanas hanˈas
-hanay hanˈaj
-hanging haŋˈiŋ
-hangyo hˈaŋjoʔ
-haom haʔˈom
-hapa hapˈa
-hapin hapˈin
-hari hˈaɾiʔ
-hataas hataʔˈas
-haum haʔˈum
-hawa hawˈaʔ
-hawanan hawanˈan
-hawod hawˈod
-henero heneɾˈo
-hesus hesˈus
-hilabihan hilabihˈan
-hilabihang hilabihˈaŋ
-hilagasi hilaɡasˈi
-hilaw hilˈaw
-hilit hilˈit
-himaya himˈajaʔ
-himo hˈimoʔ
-hinagiban hinaɡibˈan
-hinalay hinalˈaj
-hindi hˈindiʔ
-hinimo hinˈimoʔ
-hinulaman hinulamˈan
-hispida hispidˈa
-hitabo hitabˈoʔ
-hitabu hitabˈuʔ
-hubog hubˈoɡ
-hugna hˈuɡnaʔ
-hugot huɡˈot
-hukom hukˈom
-hulat hulˈat
-hulga hˈulɡaʔ
-huling hulˈiŋ
-human humˈan
-humana humanˈa
-humay humˈaj
-humot humˈot
-huna-hunaon hunaʔhunˈaʔon
-hunahuna hunaʔhˈunaʔ
-hunahunaon hunaʔhunˈaʔon
-hunas hunˈas
-huot huʔˈot
-huwes huwˈes
-iba ʔˈibaʔ
-ibabaw ʔibabˈaw
-ibabawng ʔibabˈawŋ
-ibaligya ʔibalˈiɡjaʔ
-ibang ʔibˈaŋ
-ibutang ʔibutˈaŋ
-idad ʔidˈad
-igkita ʔiɡkˈitaʔ
-igo ʔˈiɡoʔ
-ihap ʔihˈap
-ihatod ʔihatˈod
-ika ʔikˈa
-ika-duha ʔikaduhˈa
-ika-duhang ʔikaduhˈaŋ
-ika-limang ʔikalimˈaŋ
-ika-pito ʔikapitˈo
-ika-tulo ʔikatulˈo
-ika-tulong ʔikatulˈoŋ
-ika-unom ʔikaʔunˈom
-ika-upat ʔikaʔupˈat
-ikaduha ʔikaduhˈa
-ikaduhang ʔikaduhˈaŋ
-ikalimang ʔikalimˈaŋ
-ikamatay ʔikamatˈaj
-ikapito ʔikapitˈo
-ikapitong ʔikapitˈoŋ
-ikatolo ʔikatolˈo
-ikatulo ʔikatulˈo
-ikatulong ʔikatulˈoŋ
-ikaunom ʔikaʔunˈom
-ikaupat ʔikaʔupˈat
-ikaw ʔikˈaw
-ilabi ʔilabˈi
-ilaga ʔilaɡˈaʔ
-ilakip ʔilakˈip
-ilong ʔilˈoŋ
-ilubong ʔilubˈoŋ
-imbasyon ʔimbˈasjon
-imnanan ʔimnanˈan
-impluwensiya ʔimpluwensijˈa
-ina ʔinˈa
-inahan ʔinahˈan
-inahang ʔinahˈaŋ
-independensiya ʔindependensijˈa
-indigay ʔindiɡˈaj
-industriya ʔindustɾijˈa
-ingon ʔiŋˈon
-ingong ʔiŋˈoŋ
-inhabitants ʔinhabitˈant͡s
-inig ʔinˈiɡ
-inigkamatay ʔiniɡkamatˈaj
-inigtabok ʔiniɡtabˈok
-inila ʔinilˈa
-institusyon ʔinstitˈusjon
-interes ʔinteɾˈes
-inubanan ʔinubanˈan
-ipadala ʔipadalˈa
-ipadayon ʔipadˈajon
-ipaingon ʔipaʔiŋˈon
-ipakita ʔipakˈitaʔ
-ipasabot ʔipasabˈot
-ipugong ʔipuɡˈoŋ
-iring ʔiɾˈiŋ
-iro ʔiɾˈoʔ
-isagol ʔisˈaɡol
-isang ʔisˈaŋ
-isda ʔˈisdaʔ
-isig ʔisˈiɡ
-iskolar ʔiskˈolaɾ
-isulat ʔisulˈat
-isulod ʔisulˈod
-isuwa ʔisuwˈaʔ
-itabok ʔitabˈok
-itandi ʔitˈandiʔ
-itom ʔitˈom
-itoy ʔitˈoj
-itudlo ʔitˈudloʔ
-iuban ʔiʔubˈan
-iuli ʔiʔˈuliʔ
-kaang kaʔˈaŋ
-kabalayan kabalajˈan
-kabangis kabaŋˈis
-kabayo kabˈajoʔ
-kabos kabˈos
-kabuok kabuʔˈok
-kabus kabˈus
-kabusog kabusˈoɡ
-kabutangan kabutaŋˈan
-kadako kadakˈoʔ
-kadali kadalˈiʔ
-kadangag kadaŋˈaɡ
-kadato kadˈatoʔ
-kadiyot kadijˈot
-kadugo kadˈuɡoʔ
-kaduha kaduhˈa
-kadungog kaduŋˈoɡ
-kagabhion kaɡabhˈiʔon
-kaha kahˈaʔ
-kahago kahˈaɡoʔ
-kahibalo kahibalˈo
-kahikugang kahikuɡˈaŋ
-kahimuot kahimuʔˈot
-kahingatag kahiŋatˈaɡ
-kahon kahˈon
-kahubog kahubˈoɡ
-kahulogang kahuloɡˈaŋ
-kakaw kakˈaw
-kakita kakitˈaʔ
-kakulba kakˈulbaʔ
-kakusog kakusˈoɡ
-kakuyaw kakujˈaw
-kalag kalˈaɡ
-kalamidad kalamidˈad
-kalapad kalapˈad
-kalasangan kalasaŋˈan
-kalidad kalidˈad
-kalisod kalisˈod
-kalisud kalisˈud
-kalit kalˈit
-kalo kˈaloʔ
-kaluhaan kaluhaʔˈan
-kamao kamaʔˈo
-kamatayon kamatˈajon
-kamera kameɾˈa
-kami kamˈi
-kaming kamˈiŋ
-kamo kamˈo
-kamot kamˈot
-kamubo kamubˈoʔ
-kan-anan kanʔanˈan
-kana kanˈaʔ
-kanako kanˈakoʔ
-kanamo kanˈamoʔ
-kanang kanˈaŋ
-kanato kanˈatoʔ
-kaning kanˈiŋ
-kantidad kantidˈad
-kap-atan kapʔatˈan
-kapait kapaʔˈit
-kapasidad kapasidˈad
-kape kapˈe
-kapi kapˈi
-kapila kapilˈa
-kapilian kapiliʔˈan
-kapin kapˈin
-kapitan kapitˈan
-kapitoan kapitoʔˈan
-kapitulo kapitulˈo
-kapolisan kapolisˈan
-kapulisan kapulisˈan
-kapungot kapuŋˈot
-kaputli kapˈutliʔ
-karabaw kaɾabˈaw
-karon kaɾˈon
-karong kaɾˈoŋ
-karun kaɾˈun
-kasaba kasˈabaʔ
-kasabot kasabˈot
-kasadya kasˈadjaʔ
-kasoy kasˈoj
-kasubo kasubˈoʔ
-kasuko kasukˈoʔ
-kataas kataʔˈas
-katagi kataɡˈi
-katahom katahˈom
-katakos katakˈos
-katakus katakˈus
-katapolan katapolˈan
-kataw-anan katawʔanˈan
-katigulangon katiɡulaŋˈon
-katloan katloʔˈan
-katoliko katolikˈo
-katsila kat͡sˈilaʔ
-katunga katuŋˈaʔ
-katungod katuŋˈod
-kaugatan kaʔuɡatˈan
-kaumahan kaʔumahˈan
-kausa kaʔusˈa
-kawatan kawatˈan
-kawhaan kawhaʔˈan
-kayugot kajuɡˈot
-kemika kemikˈa
-kempi kˈempiʔ
-kiliran kiliɾˈan
-kimika kimikˈa
-kimiko kimikˈo
-kina kinˈa
-kinabag-ohang kinabaɡʔohˈaŋ
-kinabuhi kinabˈuhiʔ
-kinapungkayan kinapuŋkajˈan
-kinaraan kinaɾaʔˈan
-kinhason kinhasˈon
-kini kinˈi
-kinig kinˈiɡ
-kining kinˈiŋ
-kiniy kinˈij
-kisami kisamˈi
-kitag kitˈaɡ
-kitang kitˈaŋ
-kitay kitˈaj
-kiwawan kiwawˈan
-klinika klinikˈa
-kodigo kodiɡˈo
-kolehiyo kolehijˈo
-kolera koleɾˈa
-komersiyo komeɾsijˈo
-komon komˈon
-kompara kompaɾˈa
-komposer kompˈoseɾ
-komposisyon komposˈisjon
-komun komˈun
-koneksyon konˈeksjon
-konklusyon koŋklˈusjon
-kono konˈo
-konstitusyon konstitˈusjon
-kritiko kɾitikˈo
-kudeta kudetˈa
-kugihan kuɡihˈan
-kumagko kumˈaɡkoʔ
-kumon kumˈon
-kumpara kumpaɾˈa
-kumperensiya kumpeɾensijˈa
-kuno kunˈo
-kusog kusˈoɡ
-kutay kutˈaj
-kuyaw kujˈaw
-lab-a labʔˈa
-labang labˈaŋ
-labaw labˈaw
-labi labˈi
-labihan labihˈan
-labihang labihˈaŋ
-labon labˈon
-labutlabot labutlabˈot
-lagala laɡˈaʔlaʔ
-lagarat laɡaɾˈat
-lagas laɡˈas
-lagay laɡˈaj
-lagda lˈaɡdaʔ
-lagi laɡˈi
-lago laɡˈoʔ
-lahi lahˈiʔ
-lahi-lahing lahiʔlˈahiŋ
-lakat lakˈat
-lakaw lakˈaw
-lakip lakˈip
-lalang lalˈaŋ
-lama lamˈaʔ
-lamas lamˈas
-lami lamˈiʔ
-lamok lamˈok
-lamulamoag lamuʔlamˈoʔaɡ
-langis laŋˈis
-lapad lapˈad
-lapyahan lapjahˈan
-lapyo lˈapjoʔ
-lasang lasˈaŋ
-latas latˈas
-latigu latiɡˈu
-latin latˈin
-latuson latusˈon
-laugh laʔˈuɡh
-lawa lˈawaʔ
-lawak lawˈak
-lawis lawˈis
-lawom lawˈom
-layo lajˈoʔ
-layong lajˈoŋ
-lead leʔˈad
-lema lemˈa
-liban libˈan
-lider lˈideɾ
-lig-ong liɡʔˈoŋ
-ligid liɡˈid
-likay likˈaj
-like likˈeʔ
-likido likidˈo
-likod likˈod
-lilo lˈiloʔ
-lima limˈa
-limit limˈit
-linawas linawˈas
-lingaw liŋˈaw
-lingilingi liŋiʔlˈiŋiʔ
-linibo linibˈo
-lisensiya lisensijˈa
-lisod lisˈod
-listahan listahˈan
-lisud lisˈud
-liwat liwˈat
-luag luʔˈaɡ
-lubi lubˈi
-lubong lubˈoŋ
-lubot lubˈot
-lugas luɡˈas
-lugay luɡˈaj
-luha lˈuhaʔ
-lukob lukˈob
-lumolupyo lumolˈupjoʔ
-lumulopyo lumulˈopjoʔ
-lumulupyo lumulˈupjoʔ
-lungag luŋˈaɡ
-lupad lupˈad
-lusot lusˈot
-luto lˈutoʔ
-luwas luwˈas
-luwasa luwasˈa
-luyo lujˈo
-luyu lujˈu
-maabot maʔabˈot
-mabalik mabalˈik
-mabangis mabaŋˈis
-mabati mabˈatiʔ
-mabaw mabˈaw
-mabuhi mabˈuhiʔ
-mabutang mabutˈaŋ
-mada madˈa
-madaling madalˈiŋ
-madungog maduŋˈoɡ
-maestra maʔˈestɾa
-maestro maʔˈestɾo
-mag-aawit maɡʔaʔawˈit
-mag-agad maɡʔaɡˈad
-mag-ampo maɡʔˈampoʔ
-mag-atubang maɡʔatubˈaŋ
-mag-tuon maɡtuʔˈon
-maga maɡˈa
-magasin maɡasˈin
-magbabalak maɡbabalˈak
-magbabaligya maɡbabalˈiɡjaʔ
-magbangga maɡbˈaŋɡaʔ
-magbutang maɡbutˈaŋ
-magdahom maɡdahˈom
-magdala maɡdalˈa
-magdudula maɡdudulˈaʔ
-magduwa maɡdˈuwaʔ
-maghuna-huna maɡhunaʔhˈunaʔ
-maghunahuna maɡhunaʔhˈunaʔ
-magkahanap maɡkahanˈap
-magkatigulang maɡkatiɡulˈaŋ
-magkaun maɡkaʔˈun
-magkita maɡkˈitaʔ
-maglisod maɡlisˈod
-magminyo maɡmˈinjoʔ
-magpadayon maɡpadˈajon
-magpaila maɡpaʔilˈa
-magpakita maɡpakˈitaʔ
-magpalit maɡpalˈit
-magpuyo maɡpujˈoʔ
-magsulat maɡsulˈat
-magsusugilanon maɡsusuɡilanˈon
-magtalikod maɡtalikˈod
-magtiayon maɡtiʔˈajon
-magtuon maɡtuʔˈon
-magtutudlo maɡtutˈudloʔ
-maguba maɡubˈaʔ
-maharlika mahaɾlikˈa
-mahika mahikˈa
-mahimo mahˈimoʔ
-mahimuot mahimuʔˈot
-mahimutang mahimutˈaŋ
-mahitabo mahitabˈoʔ
-mahitongod mahitoŋˈod
-mahitungod mahituŋˈod
-mahubog mahubˈoɡ
-mahuman mahumˈan
-mahunahunaan mahunaʔhunaʔˈan
-mahurot mahuɾˈot
-maigo maʔiɡˈoʔ
-maihap maʔihˈap
-maila maʔilˈa
-main maʔˈin
-maingon maʔiŋˈon
-mais maʔˈis
-maka makˈa
-makaabot makaʔabˈot
-makabalik makabalˈik
-makabarog makabaɾˈoɡ
-makabaton makabatˈon
-makabuyag makabujˈaɡ
-makadani makadanˈi
-makadaog makadaʔˈoɡ
-makadiyot makadijˈot
-makaduha makaduhˈa
-makagahit makaɡahˈit
-makagawas makaɡawˈas
-makahibalo makahibalˈo
-makahimo makahˈimoʔ
-makahubog makahubˈoɡ
-makahupot makahupˈot
-makaingon makaʔiŋˈon
-makakaun makakaʔˈun
-makakita makakitˈaʔ
-makalabaw makalabˈaw
-makalikay makalikˈaj
-makalimot makalimˈot
-makalingaw makaliŋˈaw
-makalingkawas makaliŋkawˈas
-makalupad makalupˈad
-makaluwas makaluwˈas
-makamatay makamatˈaj
-makapadayon makapadˈajon
-makapalit makapalˈit
-makapangayo makapaŋˈajoʔ
-makapili makapˈiliʔ
-makapugong makapuɡˈoŋ
-makasabot makasabˈot
-makasasala makasasˈalaʔ
-makasulat makasulˈat
-makasulod makasulˈod
-makat-og makatʔˈoɡ
-makatrabaho makatɾabahˈo
-makatubag makatubˈaɡ
-makatulo makatulˈo
-makatulog makatulˈoɡ
-makatuon makatuʔˈon
-makes makˈes
-makigminyo makiɡmˈinjoʔ
-makina makinˈa
-makinang makinˈaŋ
-makita makˈitaʔ
-makomun makomˈun
-makuha makˈuhaʔ
-malahi malahˈiʔ
-malakip malakˈip
-malami malamˈiʔ
-maligo malˈiɡoʔ
-malingaw maliŋˈaw
-malipayon malipˈajon
-malutong malutˈoŋ
-maluwas maluwˈas
-mamahimo mamahˈimoʔ
-mamala mamalˈa
-mamatay mamatˈaj
-mamumulong mamumulˈoŋ
-mamumuno mamumˈunoʔ
-mananagat mananaɡˈat
-mananap mananˈap
-mananayaw mananajˈaw
-mando mˈandoʔ
-manga maŋˈa
-manganak maŋanˈak
-mangayo maŋˈajoʔ
-manggugubat maŋɡuɡubˈat
-manghulam maŋhulˈam
-mangingisda maŋiŋˈisdaʔ
-mangita maŋˈitaʔ
-manguyab maŋujˈab
-manimuyo manimujˈoʔ
-manok manˈok
-mantika mantˈikaʔ
-manubag manubˈaɡ
-mao maʔˈo
-mao-mao maʔomˈaʔo
-maong maʔˈoŋ
-maoy maʔˈoj
-mapait mapaʔˈit
-mapalit mapalˈit
-mapatay mapatˈaj
-mapugos mapuɡˈos
-masakit masakˈit
-masakiton masakitˈon
-masinati masinˈatiʔ
-masuko masukˈoʔ
-masukod masukˈod
-masulod masulˈod
-masunod masunˈod
-mata matˈa
-mataas mataʔˈas
-matabang matabˈaŋ
-matag matˈaɡ
-matahom matahˈom
-matahum matahˈum
-matawag matawˈaɡ
-matibuok matibuʔˈok
-mau maʔˈu
-mauli maʔulˈiʔ
-maung maʔˈuŋ
-mausab maʔusˈab
-mauwaw maʔuwˈaw
-mawala mawˈalaʔ
-medal mˈedal
-mekaniko mekanikˈo
-menu mˈenuʔ
-merito meɾitˈo
-metal mˈetal
-meter mˈeteɾ
-metodo metodˈo
-mi-abot miʔabˈot
-miabot miʔabˈot
-mibanos mibanˈos
-mibiya mibˈijaʔ
-mibulag mibulˈaɡ
-midako midakˈoʔ
-midangop midaŋˈop
-midaog midaʔˈoɡ
-midiyas midijˈas
-midumili midumˈiliʔ
-miduol midˈuʔol
-migahom miɡahˈom
-migawas miɡawˈas
-miguba miɡubˈaʔ
-migula miɡulˈaʔ
-mihangyo mihˈaŋjoʔ
-mihilo mihilˈo
-mihukom mihukˈom
-mihulga mihˈulɡaʔ
-mihupot mihupˈot
-miigo miʔiɡˈoʔ
-miingon miʔiŋˈon
-mikalit mikalˈit
-mikuha mikˈuhaʔ
-mikupot mikupˈot
-milabang milabˈaŋ
-milabaw milabˈaw
-milabay milabˈaj
-milambo milˈamboʔ
-milikay milikˈaj
-miluwat miluwˈat
-minahan minahˈan
-minatay minatˈaj
-minilyon minˈiljon
-minubo minubˈoʔ
-minugna minˈuɡnaʔ
-minuta minutˈa
-minyo mˈinjoʔ
-mipadayag mipadajˈaɡ
-mipakita mipakˈitaʔ
-mipalit mipalˈit
-mipaubos mipaʔubˈos
-mipauli mipaʔˈuliʔ
-mipili mipˈiliʔ
-mirabilis miɾabilˈis
-mirepresentar miɾepɾesentˈaɾ
-misamot misamˈot
-misibat misibˈat
-misugot misuɡˈot
-misukot misukˈot
-misulay misulˈaj
-misulod misulˈod
-mitabok mitabˈok
-mitalikod mitalikˈod
-mitawag mitawˈaɡ
-mitna mˈitnaʔ
-mitubag mitubˈaɡ
-mitubo mitˈuboʔ
-mitungha mitˈuŋhaʔ
-miubos miʔubˈos
-miulan miʔulˈan
-miuli miʔulˈiʔ
-miuyon miʔˈujon
-mo-sugot mosuɡˈot
-moabot moʔabˈot
-moari moʔaɾˈi
-mobasa mobasˈaʔ
-mobato mobatˈo
-mobiya mobˈijaʔ
-mobulag mobulˈaɡ
-modako modakˈoʔ
-modaog modaʔˈoɡ
-moduwa modˈuwaʔ
-mogawas moɡawˈas
-mohangyo mohˈaŋjoʔ
-mohimo mohˈimoʔ
-mohulam mohulˈam
-moila moʔilˈa
-moingon moʔiŋˈon
-moinom moʔinˈom
-mokubos mokubˈos
-mokuha mokˈuhaʔ
-molabaw molabˈaw
-molagas molaɡˈas
-molakaw molakˈaw
-molupyo molˈupjoʔ
-moluto molˈutoʔ
-mopahigayon mopahiɡˈajon
-mopakita mopakˈitaʔ
-mopasabot mopasabˈot
-mopili mopˈiliʔ
-mopuyo mopujˈoʔ
-moralidad moɾalidˈad
-mosakay mosakˈaj
-mosangko mosˈaŋkoʔ
-mosugot mosuɡˈot
-mosukol mosˈukol
-mosulat mosulˈat
-mosulay mosulˈaj
-mosulod mosulˈod
-mosunod mosunˈod
-motaas motaʔˈas
-motabi motabˈiʔ
-motabok motabˈok
-motakdo motˈakdoʔ
-moto motˈo
-motubag motubˈaɡ
-motubo motˈuboʔ
-motungha motˈuŋhaʔ
-mouban moʔubˈan
-moubos moʔubˈos
-moulan moʔulˈan
-mouyon moʔˈujon
-muabut muʔabˈut
-mubo mubˈoʔ
-mubong mubˈoŋ
-mudaog mudaʔˈoɡ
-mudili mudˈiliʔ
-mugbo mˈuɡboʔ
-mugna mˈuɡnaʔ
-muinom muʔinˈom
-mulangoy mulaŋˈoj
-mulupyo mulˈupjoʔ
-museyo musˈejoʔ
-musika musikˈa
-mutubo mutˈuboʔ
-mutya mˈutjaʔ
-myerkoles mjeɾkolˈes
-naabot naʔabˈot
-naalihan naʔalihˈan
-nabali nabˈaliʔ
-nabati nabˈatiʔ
-nabuak nabuʔˈak
-nabuhi nabˈuhiʔ
-nadagma nadˈaɡmaʔ
-nadala nadalˈa
-nadani nadanˈi
-nadaog nadaʔˈoɡ
-nadiskobrehan nadiskobɾehˈan
-nadiskubrehan nadiskubɾehˈan
-nadungog naduŋˈoɡ
-nag-agad naɡʔaɡˈad
-nag-agos naɡʔaɡˈos
-nag-anam naɡʔanˈam
-nag-areglar naɡʔaɾeɡlˈaɾ
-nag-edad naɡʔedˈad
-nag-ila naɡʔilˈa
-nag-ingon naɡʔiŋˈon
-nag-ingong naɡʔiŋˈoŋ
-nag-ulohan naɡʔulohˈan
-naga-gikan naɡaɡikˈan
-nagagikan naɡaɡikˈan
-nagbaligya naɡbalˈiɡjaʔ
-nagbarog naɡbaɾˈoɡ
-nagbarug naɡbaɾˈuɡ
-nagbasol naɡbˈasol
-nagbitay naɡbitˈaj
-nagbukas naɡbukˈas
-nagbuntaog naɡbuntaʔˈoɡ
-nagdagan naɡdaɡˈan
-nagdako naɡdakˈoʔ
-nagdala naɡdalˈa
-nagdalag naɡdalˈaɡ
-nagdawat naɡdawˈat
-nagdugang naɡduɡˈaŋ
-nagdula naɡdˈulaʔ
-naggikan naɡikˈan
-naggukod naɡukˈod
-naghangyo naɡhˈaŋjoʔ
-naghari naɡhˈaɾiʔ
-naghilak naɡhilˈak
-naghinapos naɡhinapˈos
-naghulat naɡhulˈat
-naghunahuna naɡhunaʔhˈunaʔ
-naghupot naɡhupˈot
-nagkadako naɡkadakˈoʔ
-nagkagamay naɡkaɡamˈaj
-nagkahinay naɡkahinˈaj
-nagkalahi-lahi naɡkalahiʔlˈahiʔ
-nagkaun naɡkaʔˈun
-nagkita naɡkˈitaʔ
-nagkuha naɡkˈuhaʔ
-nagkusog naɡkusˈoɡ
-naglahi naɡlˈahiʔ
-naglakaw naɡlakˈaw
-naglayag naɡlajˈaɡ
-naglikay naɡlikˈaj
-nagmantala naɡmantˈalaʔ
-nagminyo naɡmˈinjoʔ
-nagmugna naɡmˈuɡnaʔ
-nagpadako naɡpadakˈoʔ
-nagpadala naɡpadalˈa
-nagpagawas naɡpaɡawˈas
-nagpaila naɡpaʔilˈa
-nagpakamatay naɡpakamatˈaj
-nagpakita naɡpakˈitaʔ
-nagpalit naɡpalˈit
-nagpangita naɡpaŋitˈaʔ
-nagpanuigon naɡpanuʔiɡˈon
-nagpatay naɡpatˈaj
-nagpatong-patong naɡpatoŋpatˈoŋ
-nagpili naɡpˈiliʔ
-nagpugos naɡpuɡˈos
-nagpundar naɡpundˈaɾ
-nagpuyo naɡpujˈoʔ
-nagsakit naɡsakˈit
-nagsalig naɡsalˈiɡ
-nagsimbolo naɡsimbolˈo
-nagsubay naɡsubˈaj
-nagsulat naɡsulˈat
-nagsumikad naɡsumikˈad
-nagsunod naɡsunˈod
-nagtabi naɡtˈabiʔ
-nagtago naɡtˈaɡoʔ
-nagtangag naɡtaŋˈaɡ
-nagtawag naɡtawˈaɡ
-nagtinguha naɡtiŋˈuhaʔ
-nagtubo naɡtubˈoʔ
-nagtudlo naɡtˈudloʔ
-nagtungha naɡtˈuŋhaʔ
-nagtuon naɡtuʔˈon
-nagtuyok naɡtujˈok
-naguba naɡubˈaʔ
-nagubang naɡubˈaŋ
-nahabilin nahabilˈin
-nahagsa nahˈaɡsaʔ
-nahauna nahaʔunˈa
-nahiabot nahiʔabˈot
-nahibalik nahibalˈik
-nahibilin nahibilˈin
-nahigmata nahiɡmatˈa
-nahimoot nahimoʔˈot
-nahimugso nahimˈuɡsoʔ
-nahimuot nahimuʔˈot
-nahimutangan nahimutaŋˈan
-nahinabo nahinabˈoʔ
-nahitabo nahitabˈoʔ
-nahiubos nahiʔubˈos
-nahugno nahˈuɡnoʔ
-nahuman nahumˈan
-nahurot nahuɾˈot
-naingon naʔiŋˈon
-naka nakˈa
-naka-abot nakaʔabˈot
-naka-ingon nakaʔiŋˈon
-nakaabot nakaʔabˈot
-nakaagi nakaʔaɡˈi
-nakabaton nakabatˈon
-nakabawi nakabawˈiʔ
-nakadani nakadanˈi
-nakadaog nakadaʔˈoɡ
-nakadawat nakadawˈat
-nakahimo nakahˈimoʔ
-nakahuman nakahumˈan
-nakaila nakaʔilˈa
-nakailok nakaʔilˈok
-nakaingon nakaʔiŋˈon
-nakakita nakakitˈaʔ
-nakakuha nakakuhˈaʔ
-nakakuhag nakakuhˈaɡ
-nakalabay nakalabˈaj
-nakalas nakalˈas
-nakalimot nakalimˈot
-nakalingkawas nakaliŋkawˈas
-nakaluwas nakaluwˈas
-nakapahimo nakapahˈimoʔ
-nakapatay nakapatˈaj
-nakaplagan nakaplaɡˈan
-nakapuyo nakapujˈoʔ
-nakasabot nakasabˈot
-nakasala nakasalˈaʔ
-nakasinati nakasinˈatiʔ
-nakasulod nakasulˈod
-nakat-onan nakatʔonˈan
-nakatilaw nakatilˈaw
-nakita nakˈitaʔ
-nako nˈakoʔ
-nakuha nakˈuhaʔ
-nalakip nalakˈip
-nalingaw naliŋˈaw
-nalubong nalubˈoŋ
-nalukop nalukˈop
-nalumos nalumˈos
-naluwas naluwˈas
-namaligya namalˈiɡjaʔ
-namalit namalˈit
-namatay namatˈaj
-namati namˈatiʔ
-naming namˈiŋ
-naminyo namˈinjoʔ
-namo nˈamoʔ
-namugos namuɡˈos
-nangabot naŋabˈot
-nanganak naŋanˈak
-nangayo naŋˈajoʔ
-nanghitabo naŋhitabˈoʔ
-nanginabuhi naŋinabˈuhiʔ
-nangita naŋˈitaʔ
-nanimuyo nanimujˈoʔ
-naninguha naniŋˈuhaʔ
-nanukiduki nanukiʔdukˈiʔ
-napaakan napaʔakˈan
-napalit napalˈit
-napatikan napatikˈan
-napili napˈiliʔ
-napugos napuɡˈos
-napulo napˈuloʔ
-napuno napunˈoʔ
-naputos naputˈos
-nasakit nasakˈit
-nasaksihan nasaksihˈan
-nasuko nasukˈoʔ
-nasulod nasulˈod
-nasus nasˈus
-natala natalˈa
-nataran nataɾˈan
-nato nˈatoʔ
-naulahi naʔulahˈi
-nausab naʔusˈab
-nawala nawˈalaʔ
-nawasak nawasˈak
-nawong nawˈoŋ
-nayon nˈajon
-nganha ŋˈanhaʔ
-ngari ŋaɾˈi
-ngatanan ŋatanˈan
-ni-abot niʔabˈot
-ni-ingon niʔiŋˈon
-niabot niʔabˈot
-niabut niʔabˈut
-niana niʔˈanaʔ
-nidaog nidaʔˈoɡ
-nihit nihˈit
-niingon niʔiŋˈon
-nilakaw nilakˈaw
-nito nˈitoʔ
-nominasyon nominˈasjon
-numero numeɾˈo
-nunot nunˈot
-nutans nutˈans
-opera ʔopeɾˈa
-operasyon ʔopeɾˈasjon
-orasan ʔoɾasˈan
-organo ʔoɾɡanˈo
-osab ʔosˈab
-otoridad ʔotoɾidˈad
-pabrika pabɾikˈa
-padayon padˈajon
-pag-abot paɡʔabˈot
-pag-abut paɡʔabˈut
-pag-ampo paɡʔˈampoʔ
-pag-atiman paɡʔatimˈan
-pag-ihap paɡʔihˈap
-pag-ila paɡʔilˈa
-pag-ingon paɡʔiŋˈon
-pag-ulan paɡʔulˈan
-pag-usab paɡʔusˈab
-pag-uwan paɡʔuwˈan
-pagabot paɡabˈot
-pagbaha paɡbahˈaʔ
-pagbaligya paɡbalˈiɡjaʔ
-pagbangga paɡbˈaŋɡaʔ
-pagbati paɡbˈatiʔ
-pagbaton paɡbatˈon
-pagbiya paɡbˈijaʔ
-pagbudhi paɡbˈudhiʔ
-pagbuhi paɡbuhˈiʔ
-pagbuot paɡbuʔˈot
-pagbutang paɡbutˈaŋ
-pagbuto paɡbutˈo
-pagdala paɡdalˈa
-pagdali paɡdalˈiʔ
-pagdaog paɡdaʔˈoɡ
-pagdili paɡdilˈiʔ
-pagdula paɡdˈulaʔ
-pagdumot paɡdumˈot
-pagdumut paɡdumˈut
-pagduol paɡdˈuʔol
-pagduwa paɡdˈuwaʔ
-paggama paɡamˈaʔ
-paggamag paɡamˈaɡ
-paggawas paɡawˈas
-paghago paɡhˈaɡoʔ
-paghawa paɡhˈawaʔ
-paghimo paɡhˈimoʔ
-paghukom paɡhukˈom
-paghulam paɡhulˈam
-paghuman paɡhumˈan
-pagka-butang paɡkabutˈaŋ
-pagkabata paɡkabˈataʔ
-pagkabilanggo paɡkabilˈaŋɡoʔ
-pagkabuak paɡkabuʔˈak
-pagkabuhi paɡkabuhˈiʔ
-pagkabutang paɡkabutˈaŋ
-pagkadala paɡkadalˈa
-pagkadungog paɡkaduŋˈoɡ
-pagkaguba paɡkaɡubˈaʔ
-pagkahimo paɡkahˈimoʔ
-pagkahuman paɡkahumˈan
-pagkakaron paɡkakaɾˈon
-pagkakita paɡkakitˈaʔ
-pagkaluto paɡkalˈutoʔ
-pagkamatay paɡkamatˈaj
-pagkapari paɡkapˈaɾiʔ
-pagkasakit paɡkasakˈit
-pagkasalug paɡkasalˈuɡ
-pagkasira paɡkasiɾˈa
-pagkasulat paɡkasulˈat
-pagkatahi paɡkatahˈiʔ
-pagkausab paɡkaʔusˈab
-pagkawala paɡkawˈalaʔ
-pagkawalay paɡkawalˈaj
-pagkuha paɡkˈuhaʔ
-pagkusog paɡkusˈoɡ
-paglabang paɡlabˈaŋ
-paglabay paɡlabˈaj
-paglakaw paɡlakˈaw
-paglangoy paɡlaŋˈoj
-paglikay paɡlikˈaj
-paglupad paɡlupˈad
-pagluto paɡlˈutoʔ
-pagmando paɡmˈandoʔ
-pagpadala paɡpadalˈa
-pagpahawa paɡpahˈawaʔ
-pagpakamatay paɡpakamatˈaj
-pagpakita paɡpakˈitaʔ
-pagpalit paɡpalˈit
-pagpalusot paɡpalusˈot
-pagpamaligya paɡpamalˈiɡjaʔ
-pagpamalit paɡpamalˈit
-pagpanganak paɡpaŋanˈak
-pagpangayo paɡpaŋˈajoʔ
-pagpangisda paɡpaŋˈisdaʔ
-pagpangita paɡpaŋˈitaʔ
-pagpaninguha paɡpaniŋˈuhaʔ
-pagpanulat paɡpanulˈat
-pagpatay paɡpatˈaj
-pagpili paɡpˈiliʔ
-pagpugong paɡpuɡˈoŋ
-pagpuyo paɡpujˈoʔ
-pagsabot paɡsabˈot
-pagsagop paɡsaɡˈop
-pagsaka paɡsakˈa
-pagsakay paɡsakˈaj
-pagsaway paɡsawˈaj
-pagsinabtanay paɡsinabtanˈaj
-pagsira paɡsiɾˈa
-pagsokod paɡsokˈod
-pagsubang paɡsubˈaŋ
-pagsugot paɡsuɡˈot
-pagsukod paɡsukˈod
-pagsukol paɡsˈukol
-pagsulat paɡsulˈat
-pagsulay paɡsulˈaj
-pagsulod paɡsulˈod
-pagsunod paɡsunˈod
-pagsuwat paɡsuwˈat
-pagtaas paɡtaʔˈas
-pagtabok paɡtabˈok
-pagtagad paɡtaɡˈad
-pagtago paɡtˈaɡoʔ
-pagtalikod paɡtalikˈod
-pagtawag paɡtawˈaɡ
-pagtoon paɡtoʔˈon
-pagtu-on paɡtuʔˈon
-pagtubag paɡtubˈaɡ
-pagtuki paɡtukˈiʔ
-pagtungha paɡtˈuŋhaʔ
-pagtuon paɡtuʔˈon
-pagusab paɡusˈab
-pahibalo pahibalˈo
-pahibaloa pahibaloʔˈa
-pahimangno pahimˈaŋnoʔ
-pahumot pahumˈot
-pain paʔˈin
-paingon paʔiŋˈon
-pakang pakˈaŋ
-pakit-a pakˈitʔaʔ
-pakita pakˈitaʔ
-palayo palajˈoʔ
-paliton palitˈon
-pamation pamatˈiʔon
-pampaman pampamˈan
-pamuno pamˈunoʔ
-pana panˈaʔ
-panagbangi panaɡbˈaŋiʔ
-panagkita panaɡkˈitaʔ
-panahon panahˈon
-panahong panahˈoŋ
-panakop panakˈop
-panalapi panalapˈiʔ
-pananom pananˈom
-panapot panapˈot
-pandayan pandajˈan
-pang-uma paŋʔumˈa
-pangadye paŋˈadjeʔ
-pangayo paŋˈajoʔ
-pangedaron paŋedaɾˈon
-pangidaron paŋidaɾˈon
-panginabuhi paŋinabˈuhiʔ
-pangisda paŋˈisdaʔ
-pangita paŋˈitaʔ
-panguma paŋumˈa
-panimalay panimalˈaj
-panimalos panimalˈos
-panimalus panimalˈus
-panimuyo panimujˈoʔ
-paninguha paniŋˈuhaʔ
-pansayan pansajˈan
-pantalan pantalˈan
-pantalon pantalˈon
-panulat panulˈat
-panulay panulˈaj
-paon paʔˈon
-paprika papɾikˈa
-parapo paɾapˈo
-parat paɾˈat
-pare pˈaɾeʔ
-pari pˈaɾiʔ
-parish paɾˈis
-pasakiti pasakitˈi
-pasidungog pasiduŋˈoɡ
-pasipiko pasipikˈo
-pasiuna pasiʔunˈa
-pastilan pastilˈan
-pataas pataʔˈas
-patani patˈaniʔ
-patay patˈaj
-pati patˈi
-patigayon patiɡˈajon
-patyon pˈatjon
-paulani paʔulanˈi
-pauli paʔˈuliʔ
-pelikula pelikulˈa
-pelikulang pelikulˈaŋ
-personalidad peɾsonalidˈad
-peru peɾˈu
-peryodiko peɾjodikˈo
-pila pilˈa
-pilang pilˈaŋ
-piliay piliʔˈaj
-piling pilˈiŋ
-pilion pilˈiʔon
-pilosopo pilosopˈo
-pinaakan pinaʔakˈan
-pinaka pinakˈa
-pinangga pinˈaŋɡaʔ
-piniliay piniliʔˈaj
-pinitik pinitˈik
-pinugos pinuɡˈos
-pinugsanay pinuɡsanˈaj
-pinulongan pinuloŋˈan
-pinulungan pinuluŋˈan
-pipila pipilˈa
-pisi pˈisiʔ
-pitik pitˈik
-pito pitˈo
-plantsahan plant͡sahˈan
-player plˈajeɾ
-playing plajˈiŋ
-polis polˈis
-politika politikˈa
-politiko politikˈo
-politikong politikˈoŋ
-pormula poɾmulˈa
-posibilidad posibilidˈad
-posporo pospoɾˈo
-president pɾesidˈent
-pribilehiyo pɾibilehijˈo
-prinsipe pɾinsipˈe
-prisohan pɾisohˈan
-probinsiya pɾobinsijˈa
-probisyon pɾobˈisjon
-prodyuser pɾodjˈuseɾ
-promosyon pɾomˈosjon
-publiko publikˈo
-pugon puɡˈon
-puhon puhˈon
-pula pulˈa
-pulis pulˈis
-pulitika pulitikˈa
-pulitiko pulitikˈo
-pultahan pultahˈan
-purohan puɾohˈan
-puti putˈiʔ
-puting putˈiŋ
-puwa puwˈa
-puy-anan pujʔanˈan
-radiyong ɾadijˈoŋ
-raid ɾaʔˈid
-rapid ɾapˈid
-rason ɾasˈon
-rebelyon ɾebˈeljon
-relo ɾelˈo
-report ɾepˈoɾt
-republika ɾepublikˈa
-residensiya ɾesidensijˈa
-responsibilidad ɾesponsibilidˈad
-romantikong ɾomantikˈoŋ
-royal ɾˈojal
-ruins ɾuʔˈins
-saba sˈabaʔ
-sabaw sabˈaw
-sabon sabˈon
-sagol sˈaɡol
-sagol-sagol saɡolsˈaɡol
-sagolsagol saɡolsˈaɡol
-sagul sˈaɡul
-sahi sˈahiʔ
-said saʔˈid
-saint saʔˈint
-sakay sakˈaj
-sakayan sakajˈan
-saker sˈakeɾ
-sakit sakˈit
-sakyanan sakjanˈan
-sakyanang sakjanˈaŋ
-salakyanan salakjanˈan
-salamin salamˈin
-salapi salapˈiʔ
-salog salˈoɡ
-samad samˈad
-sanga saŋˈa
-sangang saŋˈaŋ
-sangka sˈaŋkaʔ
-sanina sanˈinaʔ
-sapa sapˈaʔ
-sapayan sapajˈan
-sapi sˈapiʔ
-sarang saɾˈaŋ
-saring saɾˈiŋ
-sarok saɾˈok
-sayo sajˈo
-sayong sajˈoŋ
-sayop sajˈop
-sayup sajˈup
-segun seɡˈun
-seguridad seɡuɾidˈad
-sharing saɾˈiŋ
-shining sinˈiŋ
-siak siʔˈak
-sidlakan sidlakˈan
-sila silˈa
-silaba silabˈa
-silag silˈaɡ
-silang silˈaŋ
-silangan silaŋˈan
-silay silˈaj
-simbahan simbahˈan
-simbolo simbolˈo
-sinagol sinˈaɡol
-sinagop sinaɡˈop
-sine sinˈe
-sinehan sinehˈan
-singer sˈiŋeɾ
-sinihan sinihˈan
-sinina sinˈinaʔ
-sinulat sinulˈat
-sinulatan sinulatˈan
-sinulog sinulˈoɡ
-sinulti-an sinultiʔˈan
-sinultian sinultiʔˈan
-sinultihan sinultihˈan
-sinultihang sinultihˈaŋ
-sinuwat sinuwˈat
-sirkumperensiya siɾkumpeɾensijˈa
-siya sijˈa
-siyag sijˈaɡ
-siyam sijˈam
-siyang sijˈaŋ
-siyay sijˈaj
-siyensya sijensjˈa
-sosyedad sosjedˈad
-status statˈus
-striata stɾiʔatˈa
-suba subˈaʔ
-subdibisyon subdibˈisjon
-sudlanan sudlanˈan
-suga suɡˈaʔ
-sugal sˈuɡal
-sugo sˈuɡoʔ
-suka sˈukaʔ
-sukad sukˈad
-sukdanan sukdanˈan
-suki sˈukiʔ
-sukod sukˈod
-sukwahi sukwahˈiʔ
-sulat sulˈat
-suliran suliɾˈan
-sulod sulˈod
-sulog sulˈoɡ
-sulogoon suloɡoʔˈon
-sulud sulˈud
-sulugoon suluɡoʔˈon
-suluguon suluɡuʔˈon
-sumala sumˈalaʔ
-sumbanan sumbanˈan
-sumbanon sumbanˈon
-sunod sunˈod
-suod suʔˈod
-sustansiya sustansijˈa
-syudad sjudˈad
-taas taʔˈas
-taas-taas taʔastaʔˈas
-tabako tabˈakoʔ
-tabok tabˈok
-tabon tabˈon
-tabunok tabunˈok
-tagna tˈaɡnaʔ
-tagtukod taɡtukˈod
-taho tahˈoʔ
-tahom tahˈom
-takna tˈaknaʔ
-takos takˈos
-taktika taktikˈa
-talagsaon talaɡsaʔˈon
-talagsaong talaɡsaʔˈoŋ
-talawan talawˈan
-taliwa taliwˈaʔ
-taliwala taliwˈalaʔ
-talon talˈon
-tamdanan tamdanˈan
-taming tamˈiŋ
-tanan tanˈan
-tanang tanˈaŋ
-tandi tˈandiʔ
-tango taŋˈo
-tanom tanˈom
-tanum tanˈum
-tape tapˈe
-tapulan tapulˈan
-taslakan taslakˈan
-tatak tatˈak
-taudtaod taʔudtaʔˈod
-taudtaoran taʔudtaʔoɾˈan
-tawag tawˈaɡ
-teknika teknikˈa
-telebisyon telebˈisjon
-telepono teleponˈo
-teleponong teleponˈoŋ
-temang temˈaŋ
-termino teɾminˈo
-tibook tiboʔˈok
-tibuok tibuʔˈok
-tibuuk tibuʔˈuk
-tigmantala tiɡmantˈalaʔ
-tigmo tˈiɡmoʔ
-tigpamaba tiɡpamˈaʔbaʔ
-tiilan tiʔilˈan
-tika tikˈa
-tikang tikˈaŋ
-tikasan tikasˈan
-tikaw tikˈaw
-time timˈeʔ
-tinamod tinamˈod
-tinanom tinanˈom
-ting-init tiŋʔinˈit
-ting-ulan tiŋʔulˈan
-tinguha tiŋˈuhaʔ
-tinta tˈintaʔ
-tinud-anay tinudʔanˈaj
-tinuig tinuʔˈiɡ
-tinuoray tinuʔoɾˈaj
-tipak tipˈak
-tipik tipˈik
-titulo titulˈo
-tiyan tijˈan
-tiyo tijˈoʔ
-toyo tˈojoʔ
-trading tɾadˈiŋ
-train tɾaʔˈin
-transmisyon tɾansmˈisjon
-transmiter tɾansmˈiteɾ
-trapiko tɾapikˈo
-trayal tɾˈajal
-tropeyo tɾopejˈo
-tropiko tɾopikˈo
-tuba tubˈaʔ
-tubag tubˈaɡ
-tubagon tubaɡˈon
-tubod tubˈod
-tubong tubˈoŋ
-tuburan tubuɾˈan
-tudlo tˈudloʔ
-tugahala tuɡahˈalaʔ
-tugkaran tuɡkaɾˈan
-tugob tuɡˈob
-tukma tˈukmaʔ
-tulay tulˈaj
-tulisan tulisˈan
-tulo tulˈo
-tulonghaan tuloŋhaʔˈan
-tulumanon tulumanˈon
-tulumanong tulumanˈoŋ
-tulunghaan tuluŋhaʔˈan
-tumong tumˈoŋ
-tumoy tumˈoj
-tunga tuŋˈaʔ
-tunga-tunga tuŋaʔtˈuŋaʔ
-tungang tuŋˈaŋ
-tungatunga tuŋaʔtˈuŋaʔ
-tungha-an tuŋhaʔˈan
-tunghaan tuŋhaʔˈan
-tungod tuŋˈod
-tunokon tunokˈon
-tuon tuʔˈon
-tupad tupˈad
-tuyo tˈujoʔ
-tuyom tujˈom
-uban ʔubˈan
-ubang ʔubˈaŋ
-ubay ʔubˈaj
-ubay-ubay ʔubajʔubˈaj
-ubay-ubayng ʔubajʔubˈajŋ
-ubo ʔubˈo
-ubos ʔubˈos
-uga ʔuɡˈa
-ugat ʔuɡˈat
-ugis ʔuɡˈis
-ugma ʔˈuɡmaʔ
-uhaw ʔuhˈaw
-ulahi ʔulahˈi
-ulahing ʔulahˈiŋ
-ulan ʔulˈan
-ulanon ʔulanˈon
-ulohan ʔulohˈan
-uma ʔumˈa
-umahan ʔumahˈan
-una ʔˈunaʔ
-unay ʔunˈaj
-unibersidad ʔunibeɾsidˈad
-unit ʔunˈit
-unod ʔunˈod
-unom ʔunˈom
-unos ʔunˈos
-unta ʔˈuntaʔ
-unya ʔˈunjaʔ
-unyon ʔˈunjon
-upat ʔupˈat
-upod ʔupˈod
-urog ʔuɾˈoɡ
-usa ʔusˈa
-usab ʔusˈab
-usag-usa ʔusaɡʔusˈa
-usang ʔusˈaŋ
-using ʔusˈiŋ
-uyab ʔujˈab
-uyoan ʔujoʔˈan
-uyon ʔˈujon
-wa wˈaʔ
-wala walˈaʔ
-walang walˈaŋ
-walay walˈaj
-walo walˈo
-walog walˈoɡ
-wires wiɾˈes
-writing wɾitˈiŋ
-yamo jamˈo
-yugto jˈuɡtoʔ
-yuta jˈutaʔ
-// end of table
+// accents of the KWF guide, 1.2
+sigo sˈiɡoʔ
+ligo lˈiɡoʔ
+tago tˈaɡoʔ
+haga haɡˈaʔ
+
+[accents]
+// J. U. Wolff, A Dictionary of Cebuano Visayan (1972, public domain), from headwords, derived forms and examples, by tools/ceb_accents.py;
+// á stress, final à glottal stop, â both, ʼ glottal stop before a consonant. i and u stand for e and o too.
+ab-ábun abagahán abakahán abaká abalwasiyún abalú abandunahá abangán abat-ábat abatán abaá abilidarán abiláy abinturahá abinturahí abiríds abirún
+abisá abiság abisíg abitú abiyún abkáyun abrilá absinús absulusiyún abtanán abubhuán abubhuáng abugaduhún abugaduhúng abugán abugún abuhá abuhún
+abunansiyá abundansiyá abungáw abut-ábut abután abutún abwagún abyanán abyasiyún abyásyun abá abáb abád abáy abís abú abúg abúghù abút ad-arán ad-árun
+adbirbiyú adimás adingmasiná adingmasín adiyús adlaw-ádlaw administrasiyún admirahán admisiyún admitahí admísyun adtuán adultiriyá aduptahún aduptár
+adyasún adyaán adá ag-ága ag-águn agad-agára agad-ágad agagáng agamíd aganansiyá agang-agangán agang-agáng agapún agar-agár agaráy agawág agaáb agbatá
+aghuyá aghuyí agilá agilí agipú agirí agis-isún agií agiíka agiún aglaiá aglipayán aglipayáns agtangún aguláng agup-upún agurúy agusahís agut-után
+agutíng agutún agwahán agwantahán agwantahún agád agád-ad agák-ak agán-an agáng agáp agáw agáy agáy-ay agíik agík-ik agís-is agít-it agú agúb-ub agúd
+agúhù agúk-uk agúlù agúm-um agúng-ung agúngal agúntù agúp-up agús-us agút agút-ut agúy ahawún ahinsiyá ahus-áhus ahusán ahuʼáhù ahá ahán ahát aháw
+aháy air-raíd akasyahán akatahán akatahún akatá akbahá akbúi akip-akipún aksiduhán aksidú aksiyún aksía aktibíst aktitúd akuakuhán akulitú akumpaniíng
+akumpanyahí akup-akupá akup-akúp akurdiyún akusahá akusahí akusasiyún akín akíp akú akúb akúg akúy alabanít alagakún alagdahún alagdahúng alagáw
+alagáy alaktrisún alam-alámi alam-álam alang-alángan alang-alángug alang-alángun alang-álang alangíing alap-aláp alapsunún alaríun alasán alatá alatán
+alaw-álaw alawá alawún alayuhún alayupiyúp albuminahún albuminá algudún alibayán alibáy alig-alíg alig-íga aligasiyún aligatuhán aligatú aligrihún
+aligí alihíd alikabú alikúmù alikún alimanguhún alimpatakán alimpuyáng alimpuyás alimpuyíng alimpús alimán alindasáy alingabngabá alingahá alingahí
+alingitán alingitíng alingkawás alingá alingíing alingít alintabuhún alintabú alinupungún alinupúng alipadsáyun alipasá alipungahún aliyúnyun alkilá
+alliúm almahadún almamátir almasín almirís almuhadún almundigás alpabitayisá alpabitayís alpabít alpalpahán alpilirán alpirín altissimá alualuhán
+alukabá alum-umá alum-úmi aluminúm alung-álung alungaúg alupaúp alupuúp alupî alután alutí aluyán alág-ag aláp-ap alás alát aláyun alíd-an alíd-i
+alíg-ig alíghts alíid alímyun alíp-ip alúd-ud alúg alúg-ug alúm alúm-um alúp-up alút alúy amabilís amag-amág amagá amagán amagús amahán amahúng
+amamahúng amamalíw amang-amáng amapúng amará amatá ambak-ámbak ambakán ambaláng ambiláy ambisiyún ambulansiyá ambáng ambísyun amihanáng amimihíd
+amimihíg amimitás amin-ámin aminán aminí aminún amirikanayís amiriká amirikán amitú ampará ampiyunún ampiyún amplipáyir ampáyir ampúngul amumún
+amumúng amung-amungán amung-ámung amungá amurtisasiyún amurtisasyunán amután amuy-amúya amuy-amúyig amuy-amúyun amuy-ámuy amá amát amáw amín amús
+anabás anabú anagunán anagún anahâ anak-ának anam-anamún anamúg anamún anapúg anarán anay-anáy andirtayím andáyun ang-áng ang-ángan angan-angána
+angan-angáni angan-ángan angayán angayáng anghiliká angkubán angkubún angturún anguanguhún anguangú angul-angulún angul-angúl angulunkulún angát
+angáyun angíing angî angús anhaán anhingá anhián anhíun anibirsarí anikád animasiyún animikú animás animú aninikád anipáy anisáy aniág anií annuúm
+annuús anthuriúm anti-spanísh antiamirikán antibayutikú antidít anting-ánting antipatikú antipás antipún antisiptikú antititanús antugán antugún
+antutú antúlù antû anugás anugút anulahún anunimús anunsiyú anupúg anutasiyún anuúm anád anák anám anáy anáyun aníbal aníg-ig anís-is anú anúp-up
+anús-a anút anúy ap-andawún apan-apán apartahá apartár aparísyun apas-ápas apasún apid-apíd apiktahán apiktarán apiktár apil-apíl apilasiyún apilún
+apisiyún apiúm aplikasiyún aplikisiyún aplikásyun aplikísyun apriká aprubahán aprísir apsaydawún apsunún aptudít apud-apúd apuhán apuháng apuntasiyún
+apuntár apurahá apurá apustrupí apustulís apustulún apustúl apusún apuyús apyugún apán apát apáy apú apúd apús apúy ar-utísi arabí arabún arang-aráng
+arangkár arangán arastár araw-áraw arayán arayís ariglahá ariglahún ariglár arikmitík arisgár aristahún aristukratá aristár aritmitiká aritmitikú
+aritmitík ariyús arkilá armalayíts armikát armúnyun arniká arníbal arpíim arpíis arsií arsupú artamús artikulú aruwákà aráng aráy arí arúk arún arúng
+arús arúy asam-asám asiasiháng asiasihún asiasihúng asiasí asiduhí asidú asin-asína asin-ásin asinsiyún asiní asinún asistihán asistinsiyá asistirán
+asistír asitunán asitún asparagús aspirasiyún aspirín assuagíng astrunumú astrunút asuasú asud-asúd asusasiyún asusísyun asín asú asúkal asúkar asús
+asúyun at-átun atakará atangí atatalú atay-átay athanáy athyriúm atibás atik-átik atimaná atimanún atimán atindihá atindihán atindihí atindihún
+atinsiyún atipú atitáw atraksiyún atrasará atripísyun atubangún atug-atúg atuhún atulihá atulí atulún atum-atumún atum-atúm atumiká atumáyun atup-atúp
+aturgár atutungún atutúng atáy atáyun atín atúg atúp aurantiúm australís aw-áwun awagán awahí awangán awayán awdísyun awtumatikú awturisásyun
+awutsayíd awáng awáyun awú awúk-uk ayawán ayayán ayaán aybíim ayinstayín ayis-ayís ayudí ayum-ayúma ayum-ayúmi ayum-áyum ayád ayáng-ang ayáw ayáwg
+ayáy ayâ ayís ayúg ayún ayúp ayúp-up ayús aá aák aín baagbaagún baagbaág babayín-an babayín-un babuybabúy babáw babúyun badaybadáy badbarán badigárd
+badúng badút bag-idbág-id bag-ángan bag-ángang bag-úhan bag-úhay bagabagá bagahán bagahí bagansiyá bagatúngul bagaybáyun baghanán bagitbagít bagiʼbián
+bagnutún bagransiyá bagulbágul bagungún bagunún bagurúng bagurús bagyuhún bagán bagáw bagáʼbà bagâ bagít bagíʼbì bagúbù bahagbahág bahalán bahaulú
+bahawbaháw bahayán bahaán bahaún bahaʼbáhà bahigún bahinbahiná bahináy bahirigá bahiríg bahuulú bahág baháhà bahálà bahándì baháy bahâ bahíg bahís
+bahíʼhì bahúg bahút bahúʼlu bairán bak-apán bak-apún bakagán bakahán bakakán bakalán bakaláw bakanán bakasiyún bakasí bakatín bakawán bakaybakáy
+bakaáng bakaʼbakâ bakgután bakgutún bakikawún bakikáw bakilíd baklaritún baklarít bakláyun baksingún baksiwâ baktasáy baktináy bakudbakúd bakukáng
+bakuláw bakulúd bakulúng bakutút bakwía bakág bakák bakáng bakásyun bakát bakíg bakík bakî bakús bakû baladáw balag-únga balag-úngun balagbalág
+balagyuhún balagúlà balahinún balahálà balahán balakanán balakasí balalántì balaláw balalâ balanghitáw balangús balansíkul balantayán balanâ balanús
+balaráw balasahún balat-ángun balaudún balaurún balawán balayanán balaybáyun balaydanán balaydunún balayranán balayrunún balayán balaún balbulá
+balhibuáy balhibuún balibág balibáy balibúng baligkawáng baligsálà balihá balikawáng balikuún balikwautún balikwaút balikíd balikíg balikúg balikû
+balilikíd balingayá balingkawáng balingkút balingág balingáy balingúg balinsuguán balinsálà balinsáyun balintawák balintayíns balirungá balirúng
+balisádà balisálà balitangá balitukán balituʼtúa balitâ balitúk balitúʼtù baliwagún baliwág baliyúg baliád baliálà baliúg baliʼbálì balkuní balsaminá
+balsamú balukanád balungág balunán balurá balurún baluskagún baluún balád-un balág-ung balák-ang balántì balás balát balát-ang baláw baláy baláyg
+balía balíghù balígyà balín-an balít-ad balíun balúd balúg balút bambuhún bambusá ban-úgun ban-úka banabá banagán banalá banaʼbanáa banaʼbánà band-aíd
+bandmidyurít bandurín bandílà bangawúg bangaybangáyun banggirahán banggiítan banggiítang banghilíg banghitáw banghutín banghutíng bangilbángil
+bangilíd bangitáw bangkilán bangkilíng bangkiwág bangkiyúd bangkuún bangkíwà bangnanán bangugún bangyáw bangág bangâ bangís bangú bangúg bangún bangús
+bangút banhutín banhutíng banigún banikahún baniká baniúg bansalán bansiwagá bansiwág bansíkul bantawán bantayí bantayíg bantaʼbantáun bantaʼbántà
+bantigî bantutún banusún banyirá banyágà banág banáwà baníg banúg banúng banús bapurbápur baradiruhán baratuhún baratuhúng baratá barawán baraybarayá
+baraybaráy barbahán barbikiyú barbiruhán barbityuríts barbulá barikusán barikusún barikús barinuhán baritunú baritún barsahán barugí barát barî barúg
+barúng barút basakán basakáng basakún basalún basasán basbasí basiliká basilán basilín basiyarí baskitbulán baskitán baskulá baslanán bastiká bastiyán
+basurahán basák basâ bat-ána batakbaták batakán batakáng bataliyún batalán batangás batatás bataút bataʼbataún bataʼbátà bathálà batilá batilán
+batingáw batirí batiyâ batiísun batsihún batsíhì batuhún batuláng batungbatúng batungá batunán batuní batuwáng batuún batuúng batád batályun batán-un
+batán-ung batíd batíg batíis batís batíun batú batún baubaú bauhiniá baulú baulún bautún bawiá bawunás bawíun bawúd bawúg bawúns bawúnù bawû bay-ánsil
+bay-ára bay-úga bayang-ánga bayanán baybáyun bayingbayíng bayintihún baykawún baykawúnt baylihán bayluún baylúi bayntisingkuhún bayranán bayrunún
+baytamíns bayugbayúg bayuhún bayukút bayulín bayulít bayungád bayutún bayuʼbáyù bayág bayáng-ang bayát bayáw bayâ bayí bayín bayín-an baís baít baú
+baúg baʼbáan baʼbáun biawán bibahút bibihán bibirún bibisítir bidiyû bidsiyít bidúng bigalún bigamíst bigás bigátlà bigáy bigíw bigú bigúk bigúy
+bihagáy bihihî bihikulú bihiʼbihî bihíg bikabiká bikilá bikirí biklunún biklunúng biktimá bikturí bikugá bikusbikús bikáng bikáʼkà bilabilá biladbilád
+bilahán bilakâ bilanggaán bilanggaún bilangguán bilangguáng bilatbilatún bilatbilát bilaúg bilbikí bilibán biliyún bilungbilúng bilyanú bilyarán
+bilyuhán bilág-ung bilánggà bilánggù bilás bilát biláy bilí bilíb bilíbul bilígyà binahinán binahugán binahúg binairán binalatúng binaligyaán binalí
+binatunán binatú binaulán binaylihán bindisiyún binditahán bingalí bingá bingág bingáw bingít binhamín binhiún binhurún binhía binibúy binilánggù
+binipisyahún binisayâ binisáy-i binlangán binlunún bintangán bintarúg bintilásyun bintáhà bintánà bintíun bintúsà binugúk binuhî binulanún binulád
+binulán binuláng binunalán binutubutú binutukbutúk binág binág-ung binál-an binát-an binátà binátì bináw bináʼbà binúghà binúkal binút binúy-an
+binúʼhan bip-ístik bipstikún birahá birahí birahún birbikí birianádir biribikí birikíng birisbirís birsikulú birsiyún birá birát bisagák bisayâ
+bisitahún bispirás bistidahún bisukút bisúng bitakí bitamín bitayún bitaúg bitikbitík bitiká bitinán bitsinán bitsukúy bitsuylasán bitudbiturá
+bitudbitúd bituní bitán-ag bitáng bitíis bitík bitín bitî bitún bitúng bitút bitúy biyatilís biyaʼbiyáan biyág biyáw biyáy biyâ biyín biyít biás
+biáy-ar blak-anwayít blak-áwtun blak-áwut blakmílir blapún blák-ay blátir blúmir blúsil blúwir brasí brayíds brayít bringhawús brungkuráb brádir
+buakún buakúng buangbuáng bubaratú bubhuán bubhúig bubintahág bubún bubúng budburán budburún budúy bug-áta bug-átan bugagúy bugahán bugalbugalán
+bugalbúgal bugalú buganá bugarák bugarút bugasún bugayán bughuán bugiún bugsikán bugtawáy bugtaí bugtíi bugáng bugás bugáy bugíng bugún bugúng bugúy
+buhalhalá buhatbuhát buhatán buhatáng buhaʼháa buhisí buhiún buhiʼbúhì buhungún buháng buháwì buháyun buháʼhà buhía buhíi buhís buhúg buhúi buhúk buhû
+bukadbukád bukagháyun bukagáy bukahí bukasá bukatút bukawbukáw bukbukúng bukháyù bukirán bukirún bukiʼkía bukubukú bukugún bukyaʼbúkyà bukág bukás
+bukásyun bukáyù bukáʼkà bukí bukítlà bukíʼkì bukú bukúg bul-ánung bulagán bulagáw bulagí bulahúg bulaktáy bulalakawún bulangán bulanún bulará bularán
+bularát bularún bulasâ buldúsir bulgará bulibárd bulilít bulingá bulingí bulingít bulingún bulingút bulináw bulitík bulitín buliʼbulî bulubaratú
+buluhatún buluhíun bulukbulúk buluntád buluntár buluntír buluungún buluʼbulû bulád bulág bulálù buláw buláy buláy-ug bulí bulíbul bulúg bulúk bulús
+bulút bumbiruhán bun-ági bun-íha bun-úga bungabúng bungatán bungatí bungayí bungaʼbungâ bunggalú bungkalíw bungláyun bungsurán bungutbungutún
+bungutbungút bungág bungát bungáw bungáy bungî bungúy bunhayág buniús bunsákà bunsálù bunsíkà buntagúng buntaúg bunulún bunutí buná bunû bupalú
+burakburák burarâ burgahúy buringúg buringút burniyú bursigí burukburúk burutburút burák buráw burúd burúng burús bus-awún busagák busalí busaúg
+busing-úta busiʼsía busiʼsíru busiʼsíun buslaháy buslungá buslungí busák busáy busíng-ut busíʼsì busúg busún but-anáy butalû butangbutáng butangág
+butangán butangí butangíg butaniká butanikú butasiyún butasyunún butay-ára buthanán butihún butikín butilús butirús butsukúy butukbutúk butuká
+butuybutúy butuán butuʼbútù butá butáy butáy-ad butíg butíkul butú butúk butún buukán buulbúul buwangán buwaʼbuwâ buwád buwáy buyagbuyág buyagá
+buyagán buyagún buyang-ánga buyugún buyuhún buyungún buyág buyáng buyáng-ang buyíds buyúg buyúng buád buágsà buák buúk buún buút buʼbuáy buʼbúi
+buʼbúig bwabuwá bwangán bwaybuwáy by-pass byahián byahía byanggasún byatikú byatilís byaʼbyáan byaʼbyái byulín byántì byúgul bábul bád-ay bád-un bádyù
+bág-as bág-id bág-u bág-ug bágang bágtì báhì báhù bák-ap bákhù báking bákir báklà bákung bákwì bákyà bál-ang bál-is bám-i báming bámir bán-id bán-uk
+bándì bángal bánggà bánggì bángil bángkà bángì bánhà bántà bántì bápul bás-uy básul bátir bátul bátyà bátà bátì báung báwì báy-ug báʼbà báʼhun bídlì
+bídyù bígnì bígsà bígà bíhì bíi bíkul bíl-is bíldyun bílt-in bílyun bílà bínhì bíntì bírds-ay bírù bísgù bískù bítlì bítul bíu búdhì búdyas búdyung
+búg-at búg-us búghà búgnà búgnù búgsù búgtì búgtù búgul búgà búgù búhì búing búk-an búk-un búkal búking búkul búkung búls-ay búlù bún-ag bún-ug bún-un
+búnal búndù búngdù búnggù búngsì búnsù búnul búnyun bús-uk búsdù búsngì búsà bút-an búthù bútil bútsir búwà búy-an búy-i búyun búyù daabdaáb dabahán
+dabdabún dabúng dad-unún dag-anán dag-unún dagatún daghanán dagilí daginután dagkutáy dagkutí dagkuún dagmalán dagulún dagundaguná dagundagún dagáw
+dagáyà dagíng dahayán dahiká dahilún dahiráw dahuldahulún dahulún dahundahunún dahundahún dahán daháy dahík dahílì dahís dahúm dahút daiyá dakbayán
+dakinás dakuldákul dakulá dakuʼdakû dakán dakáng dakúg dakúp dakút dakû dal-úsa dalad-unún dalagít dalahík dalakít dalapút dalaurâ dalhunún dalipanús
+dalipasû dalipungâ daliág daliús-us daliʼdaliág daliʼdalií daliʼdalía daliʼdalíun daliʼdalî daludalú dalundalún dalá dalág dalámbà dalás dalíd dalíg
+dalímasù dalín-as dalípsù dalíspù dalî dalúk-an dalús-us dalû dam-úgan damagán damahán damandamanán damandamanún damandamán damikâ damilí dampilás
+dampiyasán dampiyás dampuúg damulúg damák damán damíg danakít dangaragí dangarág dangaráng dangawdangáw dangaʼdangâ danghilí dangilí dangkalán dangá
+dangág dangás dangúg dangúp danáy daní danúg dap-ásun dapalún dapawdapáw dapigás dapiʼdápì daplaún dapuá dapáy dapâ dapít dapî dapúg dapû dariyút
+dariyû dark-grayísh darudarú daruhán daruhún das-águn dasundasún dasunún dasyatís daság dasâ dasúk dasún dat-úgan dat-úgi datuún datág datúng daubíng
+daugdaugán daurâ daus-úsun dautág daután dautáng dawuntawún dawín dawû dayalugú dayalúg dayamún dayarí dayhagá dayág dayán dayím dayís-ul dayúk daánà
+daáy daít daítul daú daúg daúrus daús-us daút daútun dialmasín dibakaláw dibaydibayá dibaydibáy dibayíd dibidínd dibilín dibirsiyún dibisiyún dibuhán
+dibursiyú dibusiyún dibuynasún dibákyà dibísyun dibít dibítir dibú dibúnal didaksiyún didikísyun didikít didití didiyút didlayín diduksiyún didák
+dihapún dihaʼdihâ dihág dihás diháy dihâ diindiínun diindíin dikakáw dikalbásà dikarabáw dikiʼdíkì diklamasiyún diklarasiyún diklarásyun diklimísyun
+diklímir diksiyunariyú diktár dikurasiyún dikurasún dikurísyun dikíng dilastikú dilaʼdílà dilibirí diligasiyún diligísyun dilihinsiyá dilimún
+dilitayím dilly-dállying diláp dilíbir dilúks dimalapí dimaní dimisiyún dimitudú dimukratiká dimukratikú dimukratá dimunstrasiyún dimunstrísyun dimán
+dimáu dimúsyun dinaganán dinagkután dinagáw dinahún dinakúp dinalián dinaliʼdalî dinalá dinaután dinautáng dinayganáy dinguldíngul dingág dingás
+dinisibí diniyús dinsiyú dinugtungán dinukdukán dinuminasiyún dinumirú dinusinahún dinusiná dinuwín dinyusá dinyusí dinád-an dinágkù dináyun dinúg-an
+dinúng-ag dip-ígig dipapilá diparahá dipará dipindihán dipindihí dipindír dipirinsiyá dipiyí diplumatikú diprinsiyá diprisisiyún diprísyun dipudipú
+dipusitú dipyí dipás dipí dipúkì dipúrt dirapidú diriksiyún diriktúr diriyút diriyû dirâ dirí dirís diríy dis-impíkta dis-inpíkta dis-iridár
+dis-unurabúl dis-árma dis-úras disbár disgrasyahán disibí disidihí disimpiktár disimuladú disintralisasiyún disintralisísyun disipulú disisayís
+disisiyún diskansuhán diskansár diskitahún diskrayíb diskutík diskás diskásyun diskúsyun dismisún dismís dismísal dispatsahá dispatsahún dispinsasiyún
+dispinsísyun dispirinsiyá dispirás dispisyahán disprinsiyá dispugá dispunihí dispusisiyún dispusisyunán dispuwís dispátsir distansiyá distinasiyún
+distribyútur distrungkahún distrungkár disturbahá disturbár distursiyún disírt disísyun ditayím ditirminasiyún ditâ ditíbul diwatahán diway-ár-ip
+diway-ársi diyakunú diyatilís diyisisayís diyisún diyutdiyút diyuá diyuʼdiyû diyís diyús diyút diyúy diyû diánà diáy diáyg diáys diín diíng diʼdíi
+drakulá drap-awút drayíb drynariá drámir drápir dráyir dríbul drísir drúwir dubdubán dubúk dugaydugáy dugayán dughuún dughúi dugusdugús duguún
+duguʼdugû dugáp dugáyun dugâ dugús dugû duhalán duhaán duhirás duhiráw duhá duhág duháy dukandukán dukirúk dukiʼdukíun dukiʼdúkì duktanán dukturán
+dukuá dukâ dukút dukû dul-ítun dulhugún dulipanús dulugukún dulyár duláw dulíng dulúg dulúm dulúnà dulút dumadágkù dumalagkuún dumalagkuúng dumalágkù
+dumaláyun dumikâ duminú dumpaúg dumudulút dumágsà dumáy dumígyù dumílì dunasiyún dungawán dungguʼdúnggù dungilû dunglúyun dungás dungúg dungû dunút
+dup-ádik duplikít dupá dupúng dupút durián duruhá duruká duráw durík durúk durúy dusilán duslaká dusá dusíb dusúd dusû dut-úyan dutdután dutû duugduúg
+duungduúng duwahúg duydúy duyás duyâ duák duás duáy-ay duúm duún duút duʼdúig dyalusí dyamburí dyamsísyun dyamú dyanâ dyapandyapán dyapanís dyapinís
+dyapán dyasún dyatilís dyilusí dyinuwín dyà dyág-aw dyíp-ut dyíwil dyúkir dyúwil dà dád-a dád-ug dád-un dádang dág-un dágir dágkù dágmà dágpì dágsà
+dák-a dál-un dál-us dálang dálar dám-ug dám-uk dám-ut dámbà dámmar dámù dán-uk dánggà dáp-ag dáp-as dáp-us dápal dáplà dáplì dápul dás-ug dát-ug
+dát-ul dátù dául dáy-a dáy-as dáy-u dáyal dáyang dáyun dáyung dì díbal díd-an díg-ab dígmì dígwà dígyù dígù dílir dílly-dally dílà dílì dínhà díp-ig
+díp-it dís-a dís-ug dísil dístantly díwal díwà díyung díyur díʼdì dù dúbul dúdung dúg-ab dúgang dúghù dúgmù dúgsù dúgtà dúgung dúgwà dúhul dúklà
+dúl-an dúl-ay dúl-it dúl-u dúlung dúlà dúm-an dúmul dún-ag dúnggù dúngkà dúnul dúrul dús-an dús-ug dúsmù dút-uy dútà dúwal dúwà dúyun dúʼdù gab-úlun
+gabanún gabayán gabaʼgabâ gabhíun gabhíung gabigabí gabiigabíi gabingán gabingún gabsanán gabsunún gabuká gabán gabáng gabás gabáy gabíi gabíng gabúk
+gabúnù gagmayún gagúy gahinán gahirún gahití gahiág gahián gahutáy gahád gahápun gahíd gahín gahít gahúbù gahúk gahúm gahút gak-ángi gakaʼgákà
+gaksanáy gakulumbitáy gakúd gakús galagalá galamitún galangán galhaán galinggalíng galingán galuʼgalúa galuʼgálù galyirahán galáb galám-an galám-un
+galánti galáw galíngun galún galút galû gam-anán gam-unún gamaygamáy gamayá gamayút gaminggamíng gamitúng gamsanán gamáting gamáy gamáyg gamâ gamíng
+gamú gamús gamút ganansiyahún ganansiyá gangayún ganggáng ganghaán gangkapí gangutá ganguá ganguʼgángù gangád gangáy gangút gansalgansalún gansangún
+gantangán gantangáng gantaáw gantuúng ganús-a gapasún gapugapú gapuláw gapáng gapúd gapúsa gapû garahián garakgarák garamalí garanggaráng garangán
+garangún garantisarán garapuná garapún garaʼgaraún garaʼgarâ gardiyán garisún garuá garuʼgarúa garás garís garúd garús garû gasabák gasliún
+gasulinahán gatasgatasán gatasgatasún gatasán gataí gatudgaturún gatudgatúd gatusán gatâ gatúhi gatús gaudgaúd gaugáu gawsanán gawungán gawáng gawás
+gawáy gawía gawíun gawû gayunggayúng gayáng gayúd gayún gaák gaán gaúd giabaluhán giabalú giabayán giabusahán giabángan giabúg giabút giadtúan
+giagit-itán giagiág giagub-ubán giagup-upán giagít-it giagúb-ub giagúp-up giahawán giaksiyunán giakumpaniíng gialig-aligán gialigihán gialimút-an
+gialmirulán gialpilirán gialíg-ig gialúg-ug giambakán giamung-amúngan gianahâ gianakán giandarán giang-ángan gianguangú gianimahán gianting-antíngan
+giantipatikuhán gianám giapas-ápas giapid-apíd giaplayán giapud-apúd giapurá giapuyús giapás giarayán giarulán giarusán giaráy giasinán giaspirasyunán
+giasukarán giatimán giatindihán giatindirán giatsayán giaturgahán giaturgarán giaturgár giawáyan giayis-áysan giayusán gibabuybabúy gibabúy
+gibadigarán gibag-úhan gibahuán gibaháan gibahág gibakahán gibakús gibalag-úngan gibalangbaláng gibalibayán gibalibáli gibalikás gibalilíkid
+gibalitangán gibalitáng gibalígyà gibangá gibangúg gibanigán gibantayán gibanús gibarugán gibatunán gibaylíhan gibayuukán gibayuúk gibigkasán
+gibigután gibilarán gibinggarán gibingitán gibingít gibirdihán gibirá gibiáwan gibug-atán gibug-atún gibugaguyán gibugahán gibugaisán gibugalbugalán
+gibugá gibugás gibugî gibuhisán gibuhusán gibuhátan gibuhî gibukítlà gibukíʼkì gibukú gibulagán gibulalakáw gibulanít gibuldúsir gibulingán gibulád
+gibulúg gibungsúran gibungát gibungáw gibungúg gibunulán gibunúl gibunû giburús gibusyuhán gibusák gibusíʼsì gibusún gibutangág gibutangán gibutáng
+gibutí gibuyág gibuák gibuʼbúan gibyaʼbyáan gibá gibádyù gibág-id gibág-un gibálud gibálì gibán-ug gibángil gibása gibásul gibát-us gibátul gibátà
+gibátì gibáug gibáyang gibídlì gibílas gibírù gibít-an gibítin gibú gibúg-us gibúghà gibún-ug gibúnsù gibús-aw gibúut gidabdabán gidabudabuhán
+gidag-úman gidaghanún gidagkután gidagmálan gidagundunán gidagunán gidagánan gidagáw gidahanán gidahík gidahúg gidak-úna gidak-únag gidakuán gidakú
+gidakúp gidalipánus gidalá gidalî gidam-ágan gidamhuyán gidamikaán gidamán gidamíg gidan-ágan gidan-úkan gidangahán gidapâ gidarúhan gidas-ágan
+gidasmagán gidasngagán gidasunán gidasúk gidat-úlan gidatungán gidatúg gidaugán gidaydayán gidaítul gidaúg gidaútan gididakán gidikurahán gidiligahán
+gidilî gidimalás gidimunstrasiyunán gidipindihán gidipusitú gidirihián gidiriktahán gidiskutihán gidismisán gidismís gidiwatáhan gidiyutdiyután
+gidiʼdían gidrap-áwtan gidugapán giduguʼdugû gidugáyan gidugû giduhalduhalán giduhaʼduháan gidukaán gidukiʼdukían gidukiʼdúkì giduktúran gidukâ
+gidulúng gidumayán gidurahán gidusibán gidusulán giduukán giduwaʼduwáan giduúm giduút gidyángk gidá gidád-an gidágsà gidák-an gidák-un gidák-ung
+gidás-ag gidáut gidáyal gidíd-an gidígyù gidímul gidír-is gidúbul gidúgmù gidúlaw gidúlut gidúlà gidúngug gidúnul gidút gidúul gigaanán gigabán
+gigahután gigakús gigalagalahán gigalagalá gigalasán gigalháan gigalinggáling gigalután gigaláb gigalíng gigamután gigamâ gigangháan gigangután
+gigangî gigarakgarakán gigarakgarák gigatás gigawangán gigihián gigikánan gigil-ásan gigilukán gigim-útan giginarbusahán gigisiʼgisî gigiyán gigiúk
+gigraduwarán gigrasyahán gigubirnadurán gigugúl giguhangán giguitguitán gigukanán gigukúd gigulaán gigulú gigupáng gigutangán gigutáng gigwardyahán
+gigálhà gigám gigáwì gigúmù gigún-an gigúngì gigúslà gihabásan gihabúlan gihag-ásan gihagás gihakúp gihaliphipán gihalukán gihalúp giham-ákan
+gihamlágan gihamî gihan-griníd gihan-úkan gihanaán gihandayán gihanginán gihantakanán gihapawán gihapinán gihapithapitán gihapitán gihapák
+giharasharás giharugán giharúg giharús gihatúd gihaw-ásan gihawánan gihawúy gihayún gihaʼháan gihibulús gihibús gihigút gihiluán gihilíng gihimulbulán
+gihimuríds gihimusán gihimúgsù gihinagibán gihingulián gihiragán gihisgután gihií gihubagán gihubawhubawán gihubhubán gihublagán gihudiyákà
+gihugawhugawán gihugnaʼhugnáan gihukdungán gihukút gihulamán gihulamáng gihumayán gihunaʼhúnà gihungawán gihungít gihunubán gihurahurahán
+gihurawhuráwan gihurusán gihurút gihusgaháng gihutikán gihuwamán gihuwarán gihuwasán gihuwaán gihuwisán gihuwís gihuyád gihuyúp gihádlà gihándà giháng
+gihángyù giháplà gihápun gihápù gihásul gihásì giháwà giháy giháyà gihílà gihímù gihínul gihíwà gihî gihúkad gihúlgà gihúmul gihús-an giibút giigû
+giihirán giikstinán giikurán giikúd giilimnunán giilá giiláb giimurahiyá giindihistiyún giindiksyunán giindiyán giindyiksiyunán giingún giingúng
+giiniksiyunán giinspirahán giinsultuhán giintinsiyunán giintirbinihán giintirisán giintirís giintrudyús giinúm giipák giisig-isíg giiskrimintahán
+giistampár giistihán giistikín giitsahán giitsarán giiyawát gikaabútan gikaawáyan gikabahungán gikabalák-an gikabatkabát gikabibitán gikabitán
+gikabukabuhán gikabukabú gikabukíd gikabutáng gikabágan gikabáy-an gikabúg-at gikabúhì gikabútan gikadangkadáng gikagustuhán gikagustuán gikagwáan
+gikagíd gikagúl-an gikahidlawán gikahinangúp gikalagkalág gikalambrihán gikalibangán gikalibáng gikalitán gikaluháan gikaluʼkalúan gikalít gikamatís
+gikamayán gikaminusán gikamálù gikamáy gikanilún gikansiyunán gikanukáyng gikapúlan gikapúyan gikarahayán gikasangkaán gikasiakán gikasilík-an
+gikasináhan gikasiráhan gikasubû gikasáb-an gikasád-an gikasákay gikasákit gikasík-an gikasúk-an gikatahaán gikatakíp gikatingád-an gikatábù gikatáw
+gikatáw-an gikatáyan gikatígì gikaubán gikawátan gikayugút gikaún gikaúnay gikaúng gikibkibán gikibuán gikiligkiligán gikiritkiritán gikirút gikrangán
+gikubahán gikubitán gikubungán gikugangán gikugíhan gikugúm gikulbaán gikulirû gikulî gikumbitayán gikumirsiyú gikumpiskár gikumplihán gikundinahán
+gikunduktuhán gikuniskunís gikunsumisiyún gikuparán gikurihián gikuriskurisán gikuritán gikurukutukán gikurusán gikuryintihán gikuráng gikuráw gikuráy
+gikusián gikusungán gikusî gikutangán gikutasán gikutukutú gikutíng gikutú gikuyapán gikuyawán gikuylawán gikuyután gikwilyuhán gikwári gikábir gikágà
+gikák gikán-an gikánun gikápan gikárul gikás-a gikát gikáw-it gikúhà gikúl-an gikútlù gil-asán gil-urán gil-urún gilaaylaayán gilab-akán gilabasán
+gilabatlabatán gilabukán gilaburán gilabák gilabúd gilag-ában gilagangán gilagbasán gilagdaán gilagihán gilagiwán gilagutumán gilagúng gilagút
+gilahugláhug gilahuylahuyán gilahuylahúy gilahús gilahû gilakarán gilakgilák gilakiʼlakían gilalakí gilalimán gilaláng gilambiyungán gilambután
+gilambuyúg gilamián gilamunán gilamuʼlamuán gilamuʼlamû gilamúk gilamúy gilangisán gilangá gilangáw gilangí gilanitán gilanít gilap-akláp-ak gilapikíg
+gilapilapí gilapingán gilapuklapukán gilapuyán gilapúng gilapúy gilargahán gilarás gilaslasán gilastikuhán gilatagawán gilatigú gilatinán gilatukán
+gilatás gilatáyan gilaw-ayán gilawakán gilawanglawáng gilawaʼlawaán gilawgiláw gilawigán gilay-úna gilayúg gilayún gilaás gilaúd gilaʼhíban gilaʼhítan
+gilhangí giliatán giligabán giligayán gilihayán gilihián gilihúkan gilik-úpan gilikúd gilikúg gilimbarúk gilimbúngan gilimitahán gilimpiyuhág
+gilinguglingugán gilipakaán gilisayán gilitsihán gilitukán gilitún giliusán giliwatán giliús gilubatán gilubíng gilubúk gilubúng gilubús giludâ
+gilugamakán gilugruhán gilukimán gilumatán gilumát gilungutlungután gilunmáwir gilunángan gilup-arán gilupián gilupuán gilusayán gilusák gilusúk
+giluwatán giluwaán giluwâ gilábung gilád-an gilágdà giláksì giláng gilásang gilát-an giláug giláy giláʼlà gilígid gilígù gilínggà gilíngì gilínà gilít
+gilúd-an gilúk gilúkat gilúkut gilúm-an gilúmpu gilúng-ag gilúp-an gilúpad gilús-an gilúsì gilútù gilúwir gilúyung gimahalán gimamáy gimantálà gimanúk
+gimasimasihán gimasimasí gimatamatá gimatutû gimbút-an gimik-ápan gimilaʼmilâ gimilitarán gimirún gimuntár gimutâ gimáb-an gimád-an gimát gimíng
+gimínù gimíthì gimúgnà gin-után ginabií ginabás ginadilî ginadáhan ginadápit ginagmayá ginahapún ginaingún ginak-áwut ginalíng ginamitán ginamitún
+ginamâ ginamús ginansiyá ginastuhán ginatús ginawián ginawúng gingilihán gingiʼgingî gingíl-ad gingî ginhawaán giniláb-as ginindután gininhawaán
+ginirbiyús ginubâ ginuká ginumrahán ginát-an gináwì ginúk gip-ístam gipaagián gipaangáyan gipaarayán gipaaráy gipaatubáng gipabalúnan gipabuntagán
+gipaburusán gipabúkal gipabút-an gipadagáyà gipadalî gipadungúg gipagawás gipagirawút gipagrasyahán gipaguwâ gipahanginán gipahatúd gipahiayún
+gipahigayunán gipahimangnúan gipahimug-atán gipahubág gipahulmigasán gipahulát gipahunát gipaháplà gipaháwà gipahíran gipahít gipainúm gipakabû
+gipakadiyû gipakaingún gipakapinán gipakasayún gipakasayúp gipakatagaabáb gipakuratán gipakíg-an gipakítà gipalabihág gipalabáy gipalawáy gipaligás
+gipalitán gipalubág gipalugamakán gipalungán gipaluyuhán gipaláy-an gipalít gipalúng gipamalít gipamatáy gipamáy-an gipamúril gipanabî gipanag-abútan
+gipanag-awáyan gipanag-isturyáhan gipanag-íngnan gipanaghapán gipanagkaún gipanakúp gipangagawunán gipangamahán gipangamá gipanganakán gipangasáwa
+gipangilugán gipanglalakí gipangulbaán gipanguyawán gipangágà gipangáyù gipangítà gipangún gipanihagán gipanihág gipanimunán gipaningalitán gipaningút
+gipanugál gipanukarán gipanukád gipanulayán gipanupán gipanágpà gipanúmpà gipapaháwà gipapilít gipaputián giparadáhan giparasparás giparáhan giparúk
+gipasabút gipasakitán gipasibán-an gipasibút-an gipasiplatán gipasubrahán gipasáka gipasúd-ung gipasúk gipat-úlan gipataantaanán gipatabakán
+gipatampuúg gipatawán gipatilubtilubán gipatubigán gipatáy gipatíkan gipaugáng gipaulahí gipaunuk-unukán gipaupirahán gipauwan-uwánan gipawû
+gipayanpayanán gipaúd gipigâ gipikahán gipikaspikás gipilahán gipilikán gipiláw gipilít gipingún gipinsiyunán gipiníg gipirát gipisikút gipislangû
+gipisíl gipitrulyumán gipitupitú gipitúk gipiít gipiúd giplás giplát gipriskripsiyunán gipritindihán giprubahán giprubarán giprumút gipráp-un
+gipugsakán gipugudpugurán gipugudpugúd gipugás gipugâ gipugús gipuhalán gipukás gipul-ánan gipulahán gipulitikahán gipuláwan gipulúan gipulúg
+gipulúngan gipurdiyús gipurâ gipusawán giputakán giputián giputús gipuyayán gipuyúk gipwistuhán gipádpad gipágyà gipák gipán-an gipáng gipánà gipás-an
+gipát-ul gipáw-ak gipáwul gipídlà gipílì gipíng gipísi gipítla gipítul gipúdyut gipúg-uk gipúkgù gipúl-an gipún-an gipúnaw gipúnga gipúngkù gipús-ag
+gipúsdù gipúy-an giradiyú girakrakán girapidú girasyunán girasún girawunráwun girikisisiyún girikumindár giringgiringá giringgiríng giriprisintahán
+giripúrt giritiktirikán girás giríd giríng gisab-ítan gisabarán gisabáan gisabák gisad-ángan gisagúp gisakdupán gisakitág gisakitán gisaká
+gisal-utsal-útan gisalimuangán gisalimuáng gisalután gisalíp-it gisalíʼsì gisalû gisampiláy gisamáran gisangkarún gisaníb gisawúʼsù gisay-ahán
+gisayunán gisaúd gisibát gisigundahán gisigáw gisikaʼsikaán gisilabán gisilakán gisilihán gisinggitán gisingkurúng gisintinsyahán gisintirán
+gisirkulán gisirtipikahán gisirulán gisiún gisiúng gisiʼgisî gisngahí gisubulán gisugalán gisugsúg gisugubán gisugál gisugút gisukutsukút gisukád
+gisukáran gisukút gisulatán gisulawán gisulayán gisulaán gisulát gisulúd gisumbalík gisungkarán gisunlútan gisunúd gisuspitsuhán gisustinihán gisuwâ
+giswilduán gisá gisáb-it giságul gisák-an gisák-ang gisákit gisáp-an gisáput gisáup gisáw gisáw-id gisíl-ing gisíndà gisíp-un gisíplà gisî gisúgù
+gisúhul gisúka gisúklì gisúl-an gisúl-ub gisún-uk gisúngkù gisúp-an gisúylà gitabakán gitabangán gitabisayán gitagalán gitagbayá gitagimtimán
+gitagiptipán gitagpasán gitagán-an gitagâ gitahián gitahán gitahû gitakabá gitakbahán gitakús gitaliwád-an gitaliʼtián gitalubigán gitalumtumán
+gitalís gitalíʼtì gitamarán gitambakán gitamhángan gitamparús gitampuúg gitan-usán gitandugán gitangaán gitangkaán gitangkihurán gitangág gitangúd
+gitanyagán gitanúk gitanúm gitap-ákan gitap-úsan gitapyasán gitapín-an gitapúk-an gitapúlan gitapút gitapúy gitaraktarakán gitasalán gitasasiyunán
+gitatakán gitawalán gitawág gitayám gitayíls gitayúpì gitaún gitaʼhúngan gitihulán gitikiú gitikupán gitikásan gitil-úgan gitilagakán gitilapán
+gitilipunuhán gitimû gitinagpilá gitindihán gitinggitíng gitingág gitingúhà gitinuntuhán gitipun-ugán gitipás gitipúk gitipúk-an gitirminahán
+gitistahán gitisúk gititanús gitituluhán gitiyán gitrapalán gitrunsalán gitrín gitrínir gitubasán gitubigán gitubiltubilán gitubukán gitubág gitubús
+gitugitú gitugáw gituhikán gituhuktuhukán gituhák gitukdabán gitukiʼkían gitukî gitulaán gitulísan gitulúd gitulúg gitumurán gitumuʼtumúan gitumúng
+gitungahán gitungháan gitunluán gitupús gitusdikán gituwawán gituwáy gituák gitáb-ak gitágbù gitágù giták-an gitákal gitáklì gitálì gitám-ak gitán-aw
+gitángà gitápul gitápù gitára gitáral gitás-an gitás-un gitíngal gitís gitíts gitíʼtì gitî gitúdlù gitúg gitúg-an gitúgal gitúgut gitúklù gitúlì
+gitún-an gitúng-an gitúnghà gitúnul giubirhúl giubirtikán giubsirbahán giubuubú giubú giuhayán giuháw giukupahán giul-ulán giulanán giulmigás
+giultimahán giulud-úlud giulug-ulúgan giuluyán giulyahután giulágan giulán giuláng giulápì giumagán giumahán giumay-umáyan giumay-úmay giumigás
+giumintuhán giumuyán giunaán giundang-undángan giundang-úndang giuntuhán giunuk-únuk giunurán giunusán giunáy giunúd giunús giupakán giupirahán
+giuprisihán giupáwan giuran-úran giurasiyunán giurásan giut-útan giutiká giuwanán giuwát giuyabarán giuyáb giwalingwáling giwangí giwasák giwatáy
+giwaynahután giwilík giwiriswirisán giwiriswirís giwitgiwít giwitikán giwitíngan giwuswús giwálà giwáng giwángsì giyaakyaakán giyabú giyagaʼyagaán
+giyam-íran giyamaʼyamaán giyamaʼyamâ giyapák giyarúk giyawaán giyák-an giyán giyúd giyúdyud giyúg giyúng giyús giyúy giáb-ab giámpù giánay giáp-ap
+giát-at giátay giáyhà giíbtan giíhaw giíhì giík-ik giílad giílap giílug giímbay giímnan giíngnan giíngnang giísa giíthan giítsa giítsar giítus giúb-an
+giúlì giúpà giút-an gladiús glakáw gluriyá grabihán grabihún graduwásyun graduwísyun graduwít gradwísyun gramatiká granatúm grandaúnt grapupunú
+grusirí grídir guayabaná gubaná gubaún gubaúng gubaʼgubâ gubiní gubirnadurún gubâ gubín gubút gugulán gugúls guhitguhít guháy guhâ guitguít gukdunún
+gukám gukán gukû gul-anán gulamgulám gulaá guldígir gulubgulúb gulubán gulunggulúng gulutá gulutí gulám gulâ gulúb gulút gum-úsa gumudgumúd gunahún
+gungahún gunuká gunás gunúk gunû gupáng gupún gupút gurayán gurunggurúng gurutgurút guruʼgurû guráy-ut gurúng gus-ápun gustuháy gustuhí gustuáy
+gusuʼgusû gusáb gusáw gusâ gusû gutadgutará gutadgutád gutangán gutangún gutlabá gutlubgutlubá gutlíun guttatús gutubgutúb gutukgutúk gutáb gutád
+gutáng gutáy gutî gutúb gutúk guwâ guy-ángun guyabaná guyabanú guyuguyú guyungguyúng guyurán guyám-ut guáng guúk guún guút gwabaná gwapahún gwardiyá
+gwarnasiyún gwayabanú gwaí gà gáb-ul gábà gábù gáhì gáhù gák-ang gálhà gálmù gálung gálì gám-ang gám-ul gám-un gám-ung gámlù gánghà gángsà gángì gánir
+gánsà gánì gáp-ak gápung gápì gárà gáslì gátal gátang gáwal gáwì gáy-ut gáyì gí-un gíb-an gíbang gíl-as gíl-ud gím-un gím-ut gín-an gín-u gín-ut
+gíng-an gíp-ut gísing gítlì gúbul gúgul gúhù gúk-ung gúl-an gúlang gúlhù gúlwà gúm-us gúm-ut gúmù gún-ub gúndyà gúngì gúryun gús-ap gúsang gúslà gúsì
+gútlì gútlù gútù gúwang gúy-ang habagatán habasán habilhábil hablanán hablunán habulán habíg habún habû hadiyúng hadág hadáw hadús hagbanán hagbunán
+hagdanán hagithagitún hagkanán hagmuyû hagudilâ hagukâ hagupaás hagupít hagurilâ hagusá hagusí haguyág hagád hagás hagíd hagíp-ut hagúi hak-abhak-ába
+hak-abhak-ábi hakabhakáb hakarán hakayhakáy hakughakúg hakuhák hakuʼhakû hakáp hakúg hakúp hal-úpan hal-úpi halanguhág halapád halatagán halawúm
+halayhayán halayán halayû haligía haligíun halilíb-un halimbawâ halinúb-un haliwúd haliʼhaliá haliʼhalî halughugún halukhukán halupá haluán haluʼhálù
+halá haláp haláy halín halú halúg halúk halúp hambabayáw hambiliká hambugún hamilhámil hamilún hamiún hamlagán hamlagún hampuúg hampílù hamunghamúng
+hamuyá hamílì hamî hamún hamúy hamû han-griníd han-ukánan han-áyag han-áyang han-úka han-úkan hanayák hanayún hanaán handalanáw handalás handaʼhándà
+handiliká handilíb-un handungúy hangahangí hangaháng hangdanán hanggraníd hanggriníd hanginán hanginúg hangitán hanguhág hangyuʼhángyù hangád hangág
+hangás hangít hangúp hangút hanigí hanigíg hanimún hanlilibún hanliliká hantakán hantatalú hantánà hanubúy hanunúm-u hanutí haná hanáb hanáp hanás
+hanáy haníg hanú hanúm-u hanút hanúy hapaká hapakán hapathapatún hapathapát hapawún hapaág hapiní hapinún hapithapít hapitá hapitán hapitún hapsáyun
+haptayím hapág hapák hapás hapáw hapâ hapín hapún hapús harabharáb harasharás hariʼhariún hariʼhárì harsiyá haruhás harusá harág haráw harúg harún
+harús hasagmuyû hasaʼhásà hasirilsíril hasluʼháslù hastilág hastilán hastiláng hasugá hasukán hasukí hasukún hasuún hasía hasúg hasúk hasû hatagunún
+hatagún hatawhatáw hataá hataán hataás hataí hatuʼhatuág hatuʼhatû hatáy hatâ hatúd hauilí haw-ási haw-ásun hawakán hawakún hawanán hawaún hawulháwul
+hawáy hawáyà hawâ hawúd hawúk hawús hawúy hay-aláy hayabhayáb hayblarún hayd-áwut haydrúdyin hayhayán hayid-áwut haypáyun hayunán hayáng hayúng haúd
+haúm hiabugán hiadlipán hiaktuhán hialinggatán hiatbuhán hiaw-awán hiayunán hiayá hibal-anáy hibaligyaí hibalú hibangalán hibanggaán hibangkawán
+hibangunán hibanhigán hibasahán hibastusán hibasulán hibatián hibaw-anáy hibawú hibaʼbaán hibigtingán hibirnisán hibiwít hibiʼhibî hibug-atán
+hibugnawán hibugnután hibukbukán hibulhíbul hibulán hibulús hibunalán hibunalí hibunghibúng hibungkalán hibungán hibungún hibuntagí hibut-ukán hibyaán
+hibyaí hibál-an hibáw-an hibáw-i hibún-an hibúng hibút-an hidaghanág hidaghanán hidakdakán hidakán hidalúk-an hidapián hidapyuhán hidiparahán
+hidiskubrihán hidlayít hidumbulán hidunggabán higabhián higabín-ag higabín-an higantihún higayún higmuyû higrabihán higrasahán higtanán higugmaáy
+higwaús higád higám higút hihabhabán hihagbaán hihapunán hihiritán hihugkatán hihulupán hihunaság hihín hihús-an hiilugán hiinitán hiinspiksiyunán
+hikabhikáb hikablitán hikadhikád hikadlasán hikamahuí hikaplagán hikarsunisán hikastiguhí hikawrasán hikiwatán hikiʼhíkì hikluʼhíklù hiktanán
+hikuntrahán hikuratán hikurintihán hikurtihán hikuʼhíkù hikwarismahán hikán-an hikán-i hikát hikít-an hikít-i hikút hikúy hilabihán hilabiháng
+hilabián hilabtikán hilabút hilagasí hilagpatán hilagpután hilagsikán hilam-angán hilampasuhán hilamún hilanatún hilanggután hilasikán hilatiguhán
+hilatusán hilaunán hilaʼhilâ hilibkasán hiligpitán hilihúd hilikatán hilingkurán hilubarán hilugpitán hilumbaán hilumpagán hilumún hilupigí hiluwatán
+hiluwás hilám-us hiláng hiláw hiláwg hiláwng hilíng hilís hilít hilúd-an hilús hilúy himaláng himalátyun himangnuán himangpangún himangúd himarát
+himatayún himilhímil himilî himisík himiʼhimî himukdahán himukugí himulák himulí himungsíyù himungáyà himungâ himuríds himusák himut-ukán himutákal
+himángnù himát-an himátyun himáyà himídyà himúgsù himús himút-an himút-uk hinabákù hinabû hinagibán hinaláy hinamhinám hinamugán hinangibán hinangád
+hinanálì hinawát hinawí hinayák hinayán hinayáw hinayún hindiskubrihán hindián hing-alimungawúngan hing-apikihán hing-apritahán hing-aritán hingahingá
+hingaphingáp hingaríi hingatág hingaúg hingbalatikán hingbatián hingbug-atán hingbul-ugán hingdukdukán hingdungkaán hingitíng hingiʼhíngì hingkamrasán
+hingkat-unán hinglabanán hinglabihán hinglaktawán hinglamigmigán hinglandungán hinglapasán hinglugtabán hinglunitán hingluparán hinglupugán hinglúi
+hingmatúd-an hingmut-ukán hingpaspasán hingpigsután hingpikdungán hingpintukán hingpirstbisán hingpridiktahán hingsagpuán hingsakmalán hingsalyahán
+hingsambahán hingsibsibán hingsidlakán hingsidlitán hingsikbatán hingsiklitán hingsilangán hingsubaskuhán hingsud-ipán hingsukmagán hingsusihán
+hingtagukán hingtambalán hingtandugán hingtap-akán hingtubasán hingtubaán hingtugdukán hingtunghaán hingtúk-an hingulíi hingushingús hingusíg
+hingut-ánay hingígù hingítà hingî hingúk-an hingúsì hingút-an hingút-i hingúy hinigugmaáy hinilakáy hiniluáng hinilús hinirú hinlawán hinubuán hinukít
+hinulamán hinultihún hinulát hinumdumí hinungaʼtúngà hinungáw hinunukán hinunát hinurút hinuwamán hinuwamáng hinuwát hinábung hinábì hinágsà hinángyù
+hinásà hináw hinímù hinín-an hinúg hinúg-u hinúmul hinû hipaakán hipaakí hipaluán hipanhipán hipaníd-an hipasahí hipatirán hipidlasután hipirihán
+hipisuán hipitukán hipuhalán hipulután hiput-ukán hipuyukán hipwirsahán hipús-an hiragí hiringhiríng hirniyá hirushirús hirág hiríg hisad-ayán
+hisaghirág hisagmuyû hisagpaán hisalinán hisapihán hisapilán hisayluán hisikwayán hisiplatán hislungí hislutá hispidá histurí hisugamakán hisukarapán
+hisulihán hisumbagán hisun-ukán hisusmaryusíp hisusán hisí hisús hit-ánd-miss hit-ánmis hit-ánran hitabuíg hitabû hitag-anán hitagakán hitagaán
+hitaghapán hitagnaán hitakhiták hitaligám-an hitalipsayán hitam-akán hitandugán hitangkaán hitangulán hitapangán hitapdasán hitapsingán hitapwakán
+hitinghitíng hitipdasán hitsuraáy hitsúi hitudturán hitugnawán hitukmaán hitulakí hitulipsayán hitun-ugán hitungtungán hituslukán hitág-an hitíng
+hitúk-an hiubsirbahán hiudtuhán hiugmaán hiukubán hiulanán hiulî hiumpawí hiundanán hiwalhíwal hiwasâ hiwatingán hiwaús hiwía hiwî hiyawasá hiyumhiyúm
+hiyá hiyák hiyút hiáns hiáy hiíg-an hiílhan hiíthan hubagán hubawhubáw hubunhubún hubuyhubúy hubuʼhúbù hubág hubás hubáw hubúg hubún hubû hudiyákà
+hudnuhán hugasán hugasún hugawhugáw hugawán hugitâ hugnaʼhugnáun hugnaʼhúgnà hugálbù hugán-ub hugáy hugút hugû hukabhukáb hukahúk hukasáy hukaá
+hukhukán hukhukún hukihúk hukipí huktanán hukuʼhúkù hukáb hukád hukâ hukúm hukút hulahúp hulamán hulamún hulatá huld-apún huld-ápir hulihúd hulingún
+hulmahán hulmaháng hulusún hulám hulás hulát huláyà hulî hulú hulúd hulús hulúy humabús humanún humará humayán humbíngil humdunún humilís humisayíd
+humulhúmul humád humág humán humáw-as humáy humúd humút hunaʼhunáa hunaʼhunáun hunaʼhúnag hunaʼhúnà hungawán hungitá hungití hungitún hungkiyáng
+hungáw hungáy hungít hungúg hungús hungúy hungû huntaʼhúntà hunulhúnul hunás hunát hunáw hunúb hupukhupúk hupák hupás hupáw hupáy hupâ hupút hupû
+hurahurá hurawhurawán hurimhurím hurisdiksiyún hurnál hurspáwir huruhurú huríkì hurúng hurús hurút husgár hustiyás husurán husáyun husí husíp husû
+hutdanáy hutikán hutukhutúk huwaghuwág huwamán huwarág huwatá huwawán huwawún huwisún huwád huwág huwám huwán huwás huwásù huwát huwáw huwâ huwís
+huyamíg huyamî huypanáy huyád huyúp huyû huúng huút huʼhúag hwasâ hwisiyú hábal hábir hábul hábwà hábà hádlà hág-ut hágal hágbà hágpà hágpù hágsà
+hágwà hágù háil hák-ang hákà hálang hálbù hám-ak hámbù hámir hán-an hán-uk hándà hánggà hángir hángyù hányù háplà háplù hápsà hápì hápù hárd-up hárì
+háslù hásul háswà hásì hátul hátì háw-ang háy-ad háyun háyà háʼhà hí-i hí-un híbal híbul hígal hígdà hígkù hígà hílà hímbà hímil hímì hímù hín-a
+hín-an hín-un híndà híndì hínglù híngù hínlù hínul híp-ut híplì hípnù híral hísà hísù hítir híwal híwà húbung húbyà húgnà húgnù húgpà húgung húgyun
+húgà húl-ap húlbà húlbù húld-ap húlgà húlpà húmbà húmul hún-ag húng-un húpung húpyà húslà húslù húswà húsà hút-ung hútbà húy-ab húyung húʼhù iabút
+iagad-ágad iagí ialang-álang ialibáy ialingít ialintabú ialás ialúm-um iambiláy iamúng iangan-ángan iantidít ianunsiyú ianák ianám iapartár iapud-apúd
+iapuntár iapurá iarí iatulí iawát iayum-áyum ibabáw ibabáwng ibagún ibahiríg ibahúg ibaksiwâ ibakwísyun ibalangús ibalibág ibalibúng ibalingáy
+ibalirúng ibalitâ ibaliwág ibalígyà ibangilbángil ibansiwág ibanús ibarát ibarúg ibataʼbátà ibathálà ibatâ ibatú ibawî ibayáng-ang ibid-íbid
+ibidinsiyá ibigáy ibigút ibilánggù ibinulán ibinág ibinátà ibirá ibiríst iblak-áwut iblátir ibríd ibrík ibug-ibúg ibuhís ibuhî ibuká ibukíʼkì ibulgár
+ibulád ibulág ibungát ibunû ibusíng-ut ibutasiyún ibutáng ibutángs ibutáy-ad ibuwád ibuyáng-ang ibuyúg ibuák ibág-u ibálà ibálì ibán ibáng ibángag
+ibángal ibángkà ibángun ibát ibáyaw ibíd ibínhì ibís ibítul ibúd ibúghà ibúgnà ibúgsù ibún-ag ibút ibúy ibúʼbù idad-idarán idagí idahík idalî
+idalús-us idamandamán idangúp idapál idapî idar-idár idarán idayíb idayún idaús-us idaút ididikít idintipikasiyún idipindír idipusitú idipúrt
+idiskrayíb idismís idistansiyá iditíng idrayíb idráp idráyir idukahún idukasiyún idukásyun idukû idulú idulúg idungán idurúk idusû iduúm iduún iduút
+idyukísyun idyás idá-n idág idágsà idál-us idán-uk idáng idáplà idápug idápul idápù idás-ag idát-ul idáy-as idígù idíp-ig idísyun idít idúbul idúk
+idúl-ay idúl-ung idúlut idúmul idúng idúnggù idús idús-ug idút idút-uy idúul idúwà idúy idúʼdù ig-abút ig-aládtu ig-alának ig-ulúran ig-uulíay ig-ádtu
+ig-ágaw ig-ági ig-ámpù ig-íga ig-únsa igabíng igaigá igangáy igangút igarapún igbabalígyà igbalayád igbalátil igbubuláng igbáhù igbítir igdúlà
+ighalatág ighihingulúd ighilingulúd ighumág igihán igikán igkabúkal igkahumág igkakítà igkítà iglakáw igláyù ignúdul igpalangutaná igpapangasawá
+igpaúlì igput-ígput igpútul igpúyù igsapayán igtalarabahú igtalarî igtatarî igurút igut-igút igutúk iguígù igwad-ígwad igát igâ igíik igíl-it igíp
+igúbul igúgul igúngì igúti igúwa ihak-abhák-ab ihakád ihaliʼhalî ihaláy ihamilhámil ihamún ihamúy ihangád ihantakán ihanâ ihaníg ihapá ihapín ihapít
+ihapús iharí iharús ihasúg ihasúk ihatâ ihatúd ihawán ihawúk ihayáng ihaúm ihigút ihilám-us ihirsitú ihiáy ihiʼihî ihud-ihúd ihugút ihukút ihulát
+ihulús ihumád ihumáy ihungít ihungúy ihunát ihurút ihutáy ihuwád ihuút ihábwà ihágad ihál-up ihán-uk ihángir ihángyù iháp iháplà ihápù ihás iháswà
+ihátul iháwa iháy ihíd ihílà ihím ihíplì ihíyak ihúmul ihúngay ihúswà ihúʼhù iihíd iikíd iilág iilúk iingkiyubítur iinsistír iintrudyús iinutúk
+iirug-irúg iirás iirúg iising-isíng iistáyil ikaabút ikaalás ikabalígyà ikabaniúg ikabanâ ikabuhíg ikabutáng ikabásul ikabáyad ikabúd ikabúgtì ikabû
+ikaduhá ikadápit ikadúlug ikagawás ikagtándì ikahimuút ikahinulúng ikahungít ikaisplít ikakumudkumúd ikalagutúm ikalimáng ikalimúd ikalámas ikalígù
+ikalíru ikalít ikamatáy ikambiyú ikapagulâ ikapahigáyun ikapalít ikapamugás ikapanawáy ikapatahî ikapilá ikapitú ikapugúng ikapunû ikapáy ikapí
+ikartabún ikasakáy ikasawáy ikasilíngan ikasugâ ikasukû ikasulúd ikasulû ikasábut ikasíra ikasúl-ub ikataká ikatubág ikatulú ikatulúng ikatágbù
+ikatándì ikatárì ikatíl-ug ikatíngal ikatúgut ikatúpung ikaunúm ikaupát ikawû ikayí ikaúban ikaúg ikibâ ikid-íkid ikimû ikirún ikit-íkit ikiwág
+iklisyastikú ikrít iksaminísyun iksibisiyún iksihirún iksihiá ikskiyús ikskursiyún ikspidisiyún ikspidísyun ikspirimín ikspirinsiyá ikspiriyinsiyá
+iksplikahán iksplikarán iksplikasiyún iksplurasiyún ikspusisiyún ikspús ikstinsiyún ikstinán iksám iktariyá iktariyás ikud-íkud ikug-íkug ikuhín
+ikuluskulús ikulípà ikulúb ikumpruntár ikundisiyún ikuniktár ikunsirbár ikuntár ikunumiká ikunuʼkunû ikusáy ikusúg ikut-íkut ikutáy ikuwágù ikuúb
+ikwadruplikít ikwistiyún ikáb-ang ikák ikáling ikáng ikáral ikásà ikát-in ikátlà ikátà ikáw ikáwng ikáy ikáy-ag ikíd ikípì ikítà ikíyà ikúgan ikúhà
+ikúlù ikúma ikúmù ikútù ikúʼkù ilabihán ilabutlabút ilabák ilabás ilabáw ilabâ ilabí ilagaʼilágà ilagusú ilagâ ilagíw ilahán ilahî ilahúg ilahús
+ilakát ilakáw ilakíp ilang-ílang ilangúy ilanúbù ilap-akláp-ak ilapák ilarás ilasíd ilatigús ilawíg ilayú ilaíd ilaín ilibítur ilidyitimít iliháy
+ilihí ilihút iliksiyún iliktriká iliktrunikú ilikuʼlíkù ilikáy iliminlimín ilimnanán ilimpiyú ilimúd ilimús ilimút ilimû ilin-ílin ilipánt ilisabít
+ilitirít iliát ilubág ilubún ilubúng ilubút ilugamák ilugún iluhán iluká ilukát ilukím ilukíp ilun-ílun ilupád iluwâ iluyú iluúm iláb ilábug ilágdà
+iláha ilálum ilámas ilámun ilást ilátu iláuy iláwud iláwug iláwum iláya ilígal ilígid ilíhan ilíhù ilíkmù ilíksyun ilíkù ilína ilíng ilíp-it ilísù
+ilúb-ang ilúd ilúga ilúkut ilúng ilúng-ag ilúnggu ilúp-ut ilús ilúsung ilút ilútù ilúyung ilúʼlù imabáw imagsuún imaldisiyún imayâ imbasí imbistigahún
+imbistigarún imbistigasiyún imbistigásyun imbitahá imbitahún imbitarún imbitasiyún imbuyís imbásyun imidiyá iminarunúng iminimú imirhinsiyá imirikú
+imirí imisík imitasiyún imitísyun immigratíng imnanán imnunún impiksiyún impisahún impitú impliyarí impluwinsiyá imprintahán impurmasiyún
+impurmasiyúng impurmál impurtansiyá impurtantihán impurtasiyún imubû imulistiyá imulsiyún imulû imurahiyá imut-imút imás imát imáy-ung imâ imít imúhun
+imúk imúnga imúy in-grandíhun in-grándi in-grátu in-grísu inagián inagurahán inagurasiyún inagík-ik inahán inaháng inalig-ígay inamáng inandarán
+inantigú inantugán inanák inariglár inarkilahán inarmirulán inasín inawayán inawgurá inaán inbitísyun inbuyís indaksiyún inday-índay indibág indigáy
+indihistiyún indikasiyún indiksiyuní indiksiyún indipindinsiyá indispír indiyá indiyán indiyú indulhinsiyá industriyá indyiksiyunán indyiksiyún
+indyuyán indyíksyun indák ing-ing-íng ing-iíng ingilít ingitún ingun-íngun ingus-ingús ingát ingâ ingít ingún ingúng inhílir inibút inig-abút
+inig-aríya inig-iliksiyún inig-ulán inig-ulî inig-ádtu inig-ági inig-ánhi inig-áway inig-áwit inig-ínum inig-úsap inigdúnggù inigdúwà inighawúk
+inighinágbù inighubás inighugás inighumán inighunás inighurús inighuwád inighuyúp inigkadakû inigkadawát inigkagabíi inigkagunít inigkahumán
+inigkakitág inigkaláyà inigkalígù inigkalútù inigkamatáy inigkamán inigkamínyù inigkatulú inigkubít inigkusúg iniglabá iniglabáy iniglakáw iniglamúy
+iniglangúy iniglayát iniglimpiyú iniglitiríng inigmagáng inigmatá inigpalít inigpamúhì inigpanganák inigpaúlì inigsaká inigsakáy inigsiyát inigsubáng
+inigsulát inigsulúd inigsuúng inigsúd inigtabúk inigtalikúd inigtubág inigtunúb inigtís inigtún iniksiyún inilá inilús ininglisán ininúm inipís
+inislagán initlugán initsahán inití inkyubítur inpiksiyún inrúl insayklupidiyá insayuhán insayíd insigniyá insikún insindiyú insistirí insistír
+inspiksiyunún inspiksiyún inspirahá inspirasiyún instalahíg instalasiyún institiyút institúsyun instruksiyún instulún insumniyá intinsiyún
+intirbiyuhún intirbiyú intirmidiyá intirmidiyú intirmisyunán intirmísyun intirnalún intirpritasiyún intirprití intirís intrabudyús intribudyús
+intrigahán intripití intrubudyús intrudyús intrunisasiyún intsiá intusán inubanán inubú inugurasiyún inum-ínum inun-únan inupúng inurás inusngarán
+inut-inúta inut-inúti inut-ínut inutawán inutukún inutáw inyiksiyún iná inád-ad inámil inátù ináy iníg inínglis inún-an inút inútil ipaarí ipaasú
+ipabatáng ipabutú ipadahán ipadakúp ipadakû ipadal-ús ipadalá ipadapít ipadistansiyá ipadukû ipaduúl ipadá ipadáplà ipadáyun ipagalíng ipahayáng
+ipahaígù ipahinungúd ipahitúkmà ipahiúyun ipahumán ipahígdà ipahúlì ipaibabáw ipaibút ipailá ipaingún ipainúm ipaitúm ipakabanâ ipakáng ipakítà ipakúg
+ipakúhà ipakún ipakúng ipalabáy ipalabí ipalabún ipalabúy ipalastár ipalayû ipaliwát ipalubúng ipalugamák ipaluyú ipaluáp ipalít ipalúp-ut ipalútù
+ipamahawbaháw ipamalígyà ipamalít ipamungág ipamusáw ipamát-ul ipamíntì ipanabákù ipanabî ipanag-ingún ipanganák ipanghingíʼkì ipanghuwám ipanglaín
+ipangáyù ipanimalús ipaniní ipanubág ipanugál ipanâ ipanúmpà ipapaák ipapilít ipapulís ipasabút ipasakpasák ipasalíp-it ipasan-ántun ipasangû ipasayâ
+ipasidaán ipasiuná ipasulúng ipasángil ipasíyu ipasúd ipasúk ipat-akpát-ak ipatahî ipatalikúd ipataliwá ipatawág ipataás ipatiwás ipatubíg ipatuhúy
+ipatumúng ipatungúd ipatuú ipatán-aw ipatáy ipatáyg ipatúg-an ipatúnghà ipaubán ipaubús ipaubû ipaulahí ipaunuk-unúk ipausáb ipayuhút ipayíb ipaísul
+ipaúlì ipaún ipaúyun ipbiáy ipigís ipihíg ipikasínt ipikát ipil-ipíl ipiliptikú ipilúk ipistulá ipitukpitúk ipitík ipitún iplás iprisintár ipritindír
+iprumút ipugúng ipugús ipukritá ipukritú ipulás ipulúg ipus-ipús ipusák ipusáw iputík iputíka ipuún ipyangút ipák ipákal ipálus ipángkù ipás ipása
+ipásu ipát-ak ipáyil ipík ipúsdù ipúyu ipû irasiyún irasán irigasiyún irigularún irihinsiyá irihistrár irikumíndar irilís iring-iríng irinsiyá iripán
+iripúrt irirayít irisipilás irisá iritasiyún irkundísyun irniyá irugá iruʼirúay iruʼírù irád irág iríng irís irúg irúk irû isabád isabín isag-iláy
+isagahíd isagálak isakáy isakúb isakúp isal-angsál-ang isalamâ isalibág isalikyáub isalingáy isaláy isalíb-ay isalíng-it isalíp-ang isalíp-it
+isalíp-ut isalúg isalúp isambiláy isampilâ isamî isangû isapayán isapúd isawilík isayaʼsayâ isayú isibát isig-isigún isig-isíg isindalán ising-isingún
+ising-isíng isinulúg isipán isirá isirû iskalítur iskandalú iskilitún iskipíng iskiyús isklimintár iskrimintár iskrábul iskrípir iskuhirún
+iskulsuplayís iskursiyún iskuwát iskuwátir iskuylahán iskwátir iskálar iskúlar iskúr iskúrir iskútir islít islú ismágul ismúgul isnátsir isníkir isnú
+ispatlayít ispiksiyún ispiragús ispiraltimá ispiritú ispisyalún isplikasiyún isplitún isplít isprí ispárk ispíd ispíkir ispír ispúwil istabiyín
+istahán istalasiyún istampahí istamparí istampár istansiyá istarán istarím istasiyún istasyunán istatistiká istikináp istikín istimasiyún istimá
+istimít istriburá istrimlayín istruksiyún istrungkár istráp istrítsir istrú istrúk istudiyú istulá istumagú istupidá istupidú isturiyá isturyaháy
+istádiyum isták isták-ap istáp istáyil istíkir istíp-in istípul istíril istísyun istít istíts istú istúb istúdyu istúr isubáng isugabín isuhíd isukíp
+isukúd isulát isuláy isulâ isulúd isulúng isumbalík isunúd isuwáy isuwâ isuwíts isyuhún isyút isáb isáb-ag isáb-it isáb-ung isábà iságpà iságul isáha
+isáka isákù isál-ak isál-ub isál-ut isám-id isáng isáng-at isáng-ay isáp-ung isápya isárap isíg isígù isíl-it isípa isípun isít isúd isúga isúgal
+isúgù isúka isúklì isúl-ub isúl-ut isún-ut isúngkà isúngkù isúput itabî itabúg itabúk itad-itarún itad-itád itagaktagák itagalubí itagidiyút itagáw
+itahiríg itahán itahî itahû itakilíng itakubú itakám itakín itakúd italikúd itamparús itampirí itangúd itaniág itanúm itapiún itapá itarâ itawág
+itayim-áwut itayâ itaán itaún itibúl itik-itík itikubû itikulúb itikáy-ang itikús itilábhù itilún itimáng itimû itingúb itinungâ itipás itipún-ug
+itirminít itirminú itisúk itiwás itrapú itríd-in itrís itsibán itsísir itubág ituhúy itukád itulúd itumbayâ itumún itumúng itungâ itungúd itunúb
+itunúng itus-itúsun itus-ítus ituwád ituwáng ituwás ituy-itúyi ituy-ítuy ituáy ituún itáas itábù itágak itágù iták-ang itákdà itákdù itálay itálà
+itámbù itámpì itámà itán-aw itán-ug itándì itáp-il itáp-ung itápad itápal itárì itáy itáʼhung itáʼtà itígmù itíl-ug itíngal itî itúbil itúdlù itúg-an
+itúgnà itúgpù itúgut itúhun itúkag itúkun itúlmà itúm itúngkà itúngkù itúnul itúnà itús-ap itúy iubay-ubáy iubus-ubús iubán iubáy iubû iugsud-úgsud
+iukun-úkun iukáb iukáy iulahí iulimpiyán iunay-únay iundaúndà iupúd iupû iurán iutáw iutúng iuyáb iwakís iwang-íwang iwangiʼwángì iwangút iwaní iwarák
+iwarî iwiriswirís iwirís iwád iwákal iwáya iwít iyabú iyagaʼyagâ iyak-iyák iyawán iyaán iyaúb iyuhút iyukaristikú iyád-uk iyáhung iyám-ang iyámbà iyát
+iyúdyud iyû iád iángat iát-at iáwà ií iíd-id iíg-ig iígù iísplit iísul iúg-ug iúgmà iúlut iúlì iúng-ung iúnggà iús-us ka-anán ka-ánun kaabsulusyuní
+kaadtuún kaagiág kaangáyan kaanhaún kaanhiún kaapás kaayuhún kaayunán kab-anán kab-úta kabadlungún kabahiní kabahán kabahû kabakhawán kabaknitán
+kabal-anán kabalág-un kabalák kabalák-an kabaláwan kabalíig kabalús kabanikahán kabankabán kabarít kabasahún kabatkabát kabatsihán kabatuhán kabatuán
+kabatî kabawî kabayatbayát kabayuʼkabáyù kabayád kabaʼkábà kabibahán kabibít kabilduháy kabinít kabirkábir kabisáy-an kabkabáy kabráyit kabuangún
+kabubút-un kabudúk kabug-úsan kabugwasún kabukabuhún kabukabú kabukugán kabukíran kabusá kabutilún kabád kabálì kabán kabáng kabátun kabáy-an kabáyù
+kabíga kabít kabúd kabúg kabúk kabús kabútan kabútun kadaghaná kadaghánan kadagánan kadaluʼdalû kadamá kadangkadáng kadaíya kadaútan kadilák kadináhun
+kadugayún kadugáyan kadunlukún kaduáw kadyapâ kadyungún kadág kadák-an kadál-ug kadáut kadáw-ug kadíng kadúgù kadúy kag-usâ kagangkagáng kagayán kagaá
+kagibúhì kagirún kagul-unún kagul-ánan kagurán kagurún kaguwaʼgúwà kagwaán kagáan kagát kagáʼkang kagáʼkà kagíd kagíit kagíng kagísa kagíʼkì kagúbut
+kagúd kagúpà kagúʼkù kagû kahamkahám kahangáy kahangínan kahapít kahatás-un kahibáwu kahikugáng kahikurát kahikáp kahilakún kahilithilitán kahilá
+kahimabayí kahimut-anán kahimuút kahimút-i kahinangúp kahingpitún kahingúi kahitsuán kahitás-an kahiubús kahugáwan kahugí kahugún kahulugáng
+kahumpayún kahunaʼhunâ kahurutún kahusayún kahutdanún kahutdunún kahuykahúy kahág kahálin kahápun kaháy kahâ kahí-n kahíd-un kahíga kahís kahúga kahún
+kahúyun kaigit-igít kaigû kaihiún kaihî kaikstinsyunán kailin-ilínan kainúm kaisípan kaiyút kakab-útan kakasá kakatulugún kakaún kakitâ kakuntintuhún
+kakás kakáw kakín kal-ángi kalabásà kalabús kalagú kalagútan kalahátì kalakkalák kalakín-an kalalakín-an kalalauhán kalamantígì kalambitáy kalampáag
+kalamánsì kalamáyng kalamúndì kalanaugún kalanguyán kalangún kalapí kalapíti kalasangán kalasáb-an kalasán kalasí kalasún kalatáw-an kalatâ kalaykáyun
+kalaág kalaʼkalâ kalbásà kaldirín kalduhán kalibunán kalig-únan kaligirán kaligiráy kaligúi kalihúkan kalihún kalikayán kalimbagás kalimutáw
+kalingkalíng kalipikasiyún kalipláwir kalipuhán kalisún kalitá kalitúg kalitún kalsitín kalubián kalubáy kalugkalúg kalugungkugúng kaluhaán kalupúi
+kaluwaán kalyuhún kalába kalábat kalág kalám kaláma kalán-an kalán-un kaláng-u kalás kalásag kalátung kaláw-it kaláwum kaláy-un kaláyu kalíbang kalíng
+kalínga kalíngag kalíngun kalíring kalíru kalísa kalít kalítang kalíwat kalíʼhay kalúb kalúg kalúha kalúng kalúnggu kalúpù kalús kalúta kalúy kalúy-a
+kalúy-an kalúy-i kamagúng kamansilí kamansilís kamantígì kamará kamarín kamarún kamaskamás kamatáyun kamayán kamayí kamayú kamaú kambantulî kambiyú
+kamirá kamisulín kamisín kamisún kampiyún kampíhì kamulán kamutihán kamuá kamábaw kamád-an kamáda kamágkù kamálù kamán kamánga kamáy-ung kamí kamíy
+kamú kamúg kamúgaw kamúlu kamút kamúta kamúy kan-anán kan-anána kan-umán kan-unún kan-úna kanadá kanahán kanaháng kanalkánal kanalí kanapkanáp kanayún
+kanaúga kandaláw kandidít kanduwálì kandíis kandílà kangaʼkangâ kanggahán kanggarú kanguʼkangû kanilún kaniyún kanlaún kansilíng kansirún kansiyún
+kansiyúng kanukayún kanukáy kanunayaná kanunayaní kanyamú kanág kanáy kanâ kaní kanús-a kanû kap-atán kapagkapág kapaháng kapamaháw kapamatî
+kapan-usán kapanghimakakán kapanglabá kapangután-an kapankapán kaparún kapasulúd kapatás kapaák kapihún kapiluhán kapinán kapistuwá kapitalá kapitulú
+kapituán kapitán kapitúl kapií kapiʼkapî kaptanán kapulisán kapulút kapungút kapupusún kapupúd-an kapyalán kapálung kapán kapáy kapáyas kapí kapíd-an
+kapíkal kapín kapúg-an kapún kapúnga kapús kapúti kapútul kapúyan kapúyun karabáw karagán karaháy karakarahún karakará karangkál karapitsihún
+karapkaráp karaskarás karasá karasí karatiháy karatulá karawkarawún karawkaráw karayganá karibál karihán karikarí karikít karirahán karitihán
+karitisán karitún kariyút karnabalán karnihán karsitín kartabún kartuníng karunkarún karuá karyadahán karyír karí karúg karún karúng karúy kas-ahá
+kas-ahí kasab-ankasáb-an kasab-ítag kasab-úngan kasabút kasagbután kasagingáng kasahusún kasahán kasal-ánan kasalkásal kasangkarún kasilingán
+kasilingánan kasilû kasinggitún kasináhan kaslunún kaspahún kastaníts kastár kastílà kasub-ánan kasuk-ánun kasukaún kasulbarún kasulbáran kasulátan
+kasuuksuukán kasuukán kaswilduhí kasyahán kasyahún kasáb-an kasáb-i kasádyà kaság kasága kasákay kasála kasáp kasáring kasíhi kasílag kasíng kasíra
+kasúd kasúha kasúk-an kasúlaw kasúlya kasúud kasúy kat-ínan katadkatád katadlasán katagbawún katagbawúng katahaán katalugú katalína katalúg katapusún
+katarántar katarú kataw-anán kataw-anáy kataw-unún katawán katibúk-ig katigulangún katiguwangún katihanán katikatihún katikatí katin-áwan katingád-an
+katiʼkatiún katluán katsílà katsúrì katukatú katul-íran katulganán katuliká katulikú katulík katumahíg katumanún katunukán katunúb katupúng
+katuʼkatuán katuʼkatuún katyubúng katága katágak katála katáng katápad katárung katás-an katáun katáw katáwa katáwag katía katíbu katígbì katú katúg
+katúk katúpad kaubánan kaugatán kaugmaán kaugmáran kaugá kaulawún kaulúhan kaungkaúng kaunurán kaupayún kausikán kausá kaw-ítan kaw-ítun kawalád-un
+kawankawán kawatán kawatáng kawaʼkáwà kawhaán kawilkawilá kawálì kawáni kawáy kawáyang kawíd-an kawít kawú kawús kay-ága kay-águn kayangkayáng
+kayankayán kayhaán kayihá kayuán kayág-ang kayálì kayúg kayúng kayút kaáayu kaákug kaáng kaáy kaáyug kaáyus kaín kaíng kaíntì kaúb kaúban kaúng kaúnun
+kaúruk kaʼkáan kiamkiám kibagán kibaí kibuán kibád kibág kibâ kibû kidahí kigwahún kigí kihát kihúd kikhía kikím kilabkiláb kiligkilíg kilikít-a
+kilirán kiluhán kiluán kilá kiláb kilás kilígù kilím kilís kilúg kimayán kimaʼkimâ kimiká kimikú kimiʼkímì kimpitáy kimugkimúg kimuá kimuí kimuʼkímù
+kimáw kimíknà kimíst kimî kimúg kimút kimúy kimû kinaalimpuluhán kinaaluyukán kinabag-uháng kinabaná kinabay-anáy kinabuhía kinabág-an kinabáy-an
+kinabáyù kinabúhì kinadák-an kinadák-ang kinadúl-an kinagwapahán kinagúd kinahanglanún kinahilitáng kinahitás-ang kinahún kinakurusán kinalabáw
+kinaláy-an kinalígù kinamatayún kinamrasán kinamutá kinamátyun kinamút kinantahán kinapungkayán kinapungturán kinapuntahán kinapusurán kinaraán
+kinarsunisán kinasayunáng kinastiguhán kinasábà kinasáng-an kinasíng kinataliwád-an kinataw-anáy kinatibúk-an kinatsilâ kinatáw-an kinatúng-an
+kinaulahián kinawatkawát kinawayán kinawrarasán kinawús kindaʼkíndà kingkirí kinhasún kinidí kinihún kiniláb kinilú kininsiná kinulít kinusián
+kinusnitán kinutkután kinán-an kiní kiníg kinít-an kiníy kinúmù kinútil kinû kipditsíns kipiʼkipî kiputkipút kipía kirawkiráw kiraʼkírà kirigkiríg
+kiritkirít kiriwán kirát kirí kirúg kirút kisamihán kisamkisám kisamí kisapkisapún kisapkisáp kislabû kislanán kislunún kisáp kisás kisî kisúm
+kitidkitíd kitiwkitíw kitá kitág kitáy kitín kitíng kitú kiwawán kiwiskiwís kiwág kiwáw kiwáwng kiwâ kiwút kiyudkiyúd kiyág-ang kiyúb kiáng kiát kiúg
+kiúng klarinít klaruháy klasiká klasipikahúng kliniká klus-úpin klág-ap klín-ap krawúd kriditú kristiyán kritikú krusipiksiyún kruwís krákir krásir
+krúnir krúsir kuanán kuanún kubakubá kubalkúbal kubaná kubanúg kubikú kubilá kubirkúbir kubitún kubiʼkubiá kubiʼkubî kubrahán kubtanán kubá kubád
+kubásà kubáy kubíng kubít kubús kubút kubû kudakán kudigú kuditá kudkurán kudkúd kudlungún kudyapâ kudyapî kudák kudíng kugangkugáng kugihán kugiháng
+kugmuhún kugungkugúng kugán kugáng kugáy kugíng kugúm kuhilún kuhinán kuhinún kuhín kukabáyù kukhúi kukirí kukunát kukú kul-ápun kulaburítur kulamúy
+kulangkuláng kulanguún kulangû kulasiyún kulasíng kulat-ugún kulatingún kulatíng kulatún kulaykuláy kulbaán kulbásà kulibugán kulihiyú kuliksiyún
+kulikulík kulingá kulipláwir kulirahún kulirá kulirít kulirû kulismaút kulitú kulitús kuliyún kultibahá kultibahún kulukabáyù kulukasiyún kulukuyún
+kulumbabít kulumpiyú kulungû kulunkulún kuluní kulurkúlur kuluríng kuluskulusá kuluskulús kuluutún kuluutúng kuluʼkúlù kulyarí kulábyun kulág kulágù
+kuláp kulát kulát-ug kuláw-it kulíik kulímà kulíng kulípà kulípì kulísyun kulíun kulú kulúb kulús kulút kumagát kumakaúg kumalágkù kumandansiyá
+kumawán kumaʼkumâ kumbabít kumbiksiyún kumbinahán kumbinahí kumbinahún kumbinasiyunún kumbinasiyún kumbinasyuní kumbininsiyá kumbinsihá kumbinsirá
+kumbinsiyún kumbinsír kumbinásyun kumbirahán kumbirsiyún kumbirtihúng kumbirtír kumbirá kumbitatáy kumbitáy kumbukasiyún kumbukísyun kumbulsiyunún
+kumbulsiyún kumidiyá kumidí kumilík kumintítur kumirsiyú kumisiyún kumití kumián kumparahún kumparasiyún kumpará kumpayút kumpirinsiyá kumpirmahán
+kumpirmasiyún kumpisinaryuhán kumpiskár kumpitinsiyá kumpiyansahí kumplikasiyún kumplimintuhán kumplín kumpruntahá kumpruntár kumpunihán kumpunihún
+kumpuní kumpusísyun kumpáyun kumpísyun kumpúsir kumudkumurán kumudkumúd kumulgár kumungkumúng kumunikasiyún kumuniyún kumuú kumá kumáds kumágkù kumán
+kumáw kumí kumísyun kumún kumúnyun kunaykunáyun kunbínsyun kundimá kundinahá kundinahún kundisiyún kungkiyáng kungkungá kungrigasiyún kungás
+kuniksiyún kuniktár kuniskunís kunklúsyun kunpirmásyun kunsagrasiyún kunsidirahí kunsidirasiyún kunsigrasiyún kunsimisiyún kunsinsiyá kunsintír
+kunsipsiyún kunsirbahún kunsirbarún kunsirbatíb kunsirbár kunsisiyún kunstitúsyun kunstruksiyún kunsulasiyún kunsulísyun kunsumisiyún kunsumpsiyún
+kunsyinsiyá kunsísyun kuntará kuntarún kuntribusiyún kuntrisiyún kuntrulahá kuntrúl kuntár kunukú kunuskunús kunuʼkunuá kunuʼkunû kuník kuníksyun
+kunís kunú kunúg kunúp kunút kunúy kupidú kupitinsiyá kuptanán kupungkupúng kupít kupún kupúy kupû kur-ispúnsur kuradáng kurakurá kuralán kuralí
+kuralún kurambúsà kurangút kurapkuráp kurapsiyún kurasiyún kurasún kurawún kurayág kurdapíng kurdurúy kuriksiyuní kurikít kuriskurís kurispundinsiyá
+kuritá kuriʼkuriún kuriʼkuríung kuriʼkurî kurnitín kurpiyú kurpurasiyún kursikán kursí kurtinahún kurukutúk kurunasiyún kurunít kurupsiyún kurusá
+kurusán kurusí kuryintihán kurág kuráng kurát kuráw kurík kuríng kurít kurúng kurúntù kurús kusayá kusiún kusiʼkusíun kusiʼkusî kustahán kustiyún
+kustár kusugkusúg kusáy kusî kusúg kusúng kutasán kutatán kutikutihán kutilkútil kutimá kutingkutingún kutingkutíng kutingún kutlía kutsaruní kutsarún
+kutubkutúb kutuhún kutukkutúk kutukutú kutulún kutáng kutás kutát kutáy kutí kutím kutúd kutúy kuubá kuugkuúg kuupirasiyún kuurdinasiyún kuuykuúy
+kuwág kuwák kuwán kuwíng kuyabúg kuyamád kuyamás kuyamúy kuyapán kuyapî kuyawán kuyayî kuykúyun kuyáp kuyáw kuyáwng kuyús kuyút kuán kuáw kuáwng kuúb
+kuʼkúa kwadruplikitá kwadruplikít kwalipikasiyún kwalisiyún kwartisará kwintahán kwistiyunún kwistiyún kwákir kwárì kwáyir kyamúd kyamúy kyllingá
+kyág-ang kyápù ká-g-an káb-ay káb-ing kábir kábyun kád-ang kádyì kágà kál-ang kálù kám-aw kámil kámlà kámul kámwà kán-an kán-un kán-ung káng-al
+káng-an kángà kángù kányun kápal káping kápir kápul káral kárul kásir kásà kátir kátlà kátsir kátydids káw-ing káw-uy káwà káy-ag káyhà káyì káʼkà
+kíbul kíim kíking kímpì kínul kípì kíring kírir kírà kísà kít-an kítbì kítung kíwì kíʼkì kúbal kúbir kúblà kúhà kúlbà kúlir kúlì kúmpì kúmù kúsing
+kútil kútir kútlì kútlù kútà kúul l-an laaylaáy labangán labangún labaná labanú labanús labarún labatlabatáng labatlabát labatán labatún labayán labaá
+labaʼlabâ labdanán labdunún labhanán labhunún labigán labihán labiháng labinág labitlabitún labitlabít labiá labián labkahán labnganán labugún
+labutlabút labyanán labá labád labát labáw labáyun labí labít labúd labúg labúk labún labúng labúy labúyù lad-ánun lady-in-waitíng lag-ábun lagaláw
+lagamák lagarát lagaráw lagasák lagatukán lagaták lagayá lagaʼlagâ lagbasán lagbasún lagitî lagpangún lagpíun lagumû lagunít lagusâ lagután lagutúm
+lagutún lagutúy lagutû lagyuún lagáng lagárì lagás lagát lagáw lagáy lagáʼlà lagí lagíg lagíw lagúk lagúm lagúndà lagúndì lagúpù lagúrul lagús lagúsù
+lagúy lagû lahawlaháw lahaylaháy lahiá lahiʼláhì lahuglahúg lahusá lahuán laháng laháy lahíg lahî lahúg lahúy lahû lainá lainún lak-ángi lakagá
+lakatán lakayán lakbáyun lakdapí lakgutíg lakhití lakipá lakiʼlákì laksíun laktunún lakunún lakág lakát lakáw lakín-un lakíp lakún lakúng lakúy
+lakúy-ung lalagán lalaná lalaú lalimán lalumá lalumí lalág lalán laláng lalím lalúm lamaʼlamâ lambanúg lambiyungá lambiyáw lambuhún lamburán lambutá
+lambuyugún lambuyúd lambuyúg lamdamán lamigasún lamilí laminasiyún laminá laminísyun laminít lamití lampakanáy lamparahán lampará lampaág lampuyáng
+lampágà lamuglamúg lamugmugán lamukún lamurúk lamuá lamuʼlamúag lamuʼlámù lamás lamáw lamâ lamía lamíg lamî lamúk lamún lamúy lamúyà lamû lan-grábir
+lanahí lananglanáng lanatá landahún landasán langanán langasán langawlangáw langawún langayán langayâ langgisáw langgíun langkiyá langás langáyun
+langís langíun langî langû lansaruhún lansaruún lansarú lansiúm lanslayíd lantugiáy lantugáy lantugíun lantúgì lanulín lanutlanút lanáng lanát lanípgà
+lanít laníw lanúbù lap-aklap-áka lap-akláp-ak lapakún lapalapá laparún lapasî lapidá lapikî lapilapí lapití lapsanán lapuklapúk lapyahán lapád lapák
+lapát lapáy lapía lapíng lapíun lapúg lapúng lapús lapúy larasá largahí larút las-únga las-úta lasarús lasawá lasibún lasirún lastikuhún lastikú
+lasugasún lasugás lasuá lasák lasáng lasíb lasíd lasíng lat-anglát-ang lat-angíg lat-asán lat-ángi latagáw latarán latasún latayán lataún latiguhá
+latiguhán latiguhí latiguhún latigú latikún latusá latusún latuyí laták latáng latás latík latín latúk latún latús latúy latû laumlaúm lauán law-íti
+lawanglawáng lawanlawán lawaylawáy lawaʼlawâ lawigí lawitlawít lawitán lawriyát lawumlawúm lawumá lawák lawíg lawís lawít lawúd lawúg lawúm lawús
+layatá laybrarí layikú layuglayúg layuhún layuí layát layáw layâ layí layín layít layún layû laáw laú laúd laúg laún laúndryman laús laúy laúyun liatá
+libakún libaungúng libayán libaúng libirasiyún libirtád libirísyun libriháy libudsurúy libugán libutúg libághà libák libán libáng libás libát lidibág
+lig-úna ligahí ligalún ligingligíng ligisá ligsanán ligtíun ligáng ligás ligáw ligáy ligíd ligís ligúng ligúy lihiyún lihián lihukán lihutá liháng
+lihát lihí lihúd lihút likayí likidá likidú likisán likiyún likmúi liksiyunún liksiyún liktanáy likulikuhán likuplikúp likupá likurán likuslikús
+likuún likuʼlikuán likuʼlikúa likuʼlíkù likág likát likáy likíun likî likúb likúd likúg likút likû liliyá limbarúk limbungán limburák liminliminún
+liminlimín limití limpangúg limpiyá limpiyú limugmugán limuhá limusí limutún limá limángkà limáy limú limúd limúk limús linakáw linalahán linangúy
+linatá linawás linay-ánay lingahá lingawá lingawún linggawás lingguwitá lingigí lingiʼlíngì lingkawás lingkurún lingkáng lingkús linguglingúg lingá
+lingág lingás lingáw lingía lingíg lingíun lingíw lingû linibulibúg linibú linihukán linimintuhí linipák linubúk linuhúd linung-ága linusák linuí
+linuúg linát-an linát-ang linúng-ag linútù linû lipakâ lipasún lipatún lipulipú lipuwá lipád lipághà lipák lipát lipátà lipú lipún-ug lipút lirawliráw
+lirulirú lirî lirú lisinsiyá listahán listahún lisudlisurún lisudlisúd lisuglisúg lisurí lisuʼlísù lisyinsiyá lisá lisáy lisík lisúd lit-adlít-ad
+litikáy litikí litilití litkanáy litruhán litukán lituún litík litî litúk liugún liwát liwít liyún liád liát liús liʼliánan liʼlía liʼlíun luagí
+luagún lub-angún lubakán lubakún lubarún lubaúng lubganán lubihán lubirán lubkanán lubunún lubutá lubád lubág lubák lubáng lubát lubí lubúg lubúk
+lubún lubúng lubút lud-anán lud-unún lud-ánun ludhanán ludâ lugabúng lugaká lugakán lugakí lugapák lugarí lugaʼlúgà lugitúk lugitúm lugtabá lugtía
+lugumá lugák lugán-ub lugás lugáy lugíun lugúm lugút luhagá luhaʼluhaá luhaʼluhâ luhudluhúd luhág luhúd lukaháy lukatún lukublukúb lukutlukút
+lukuʼlúkù lukás lukát lukáy lukím lukíng lukíp lukúb lukún lukúp lukút lulipáp lum-íta lumalumá lumbiyá luminús lumirú lumpayát lumpiyâ lumukún
+lumulúpyù lumutlumút lumág lumát lumáy lumú lumúk lumús lumúy lun-úta lunangán lunatús lung-agán lung-agúnun lung-ága lung-águn lungaglungág lungkaúb
+lunglayín lungnikún lungplihún lungutlungút lunguʼlungû lungá lungág lungás lungáy lungía lungúg lungún lunmúwir lunubúng lunuglunúg lunág lunás lunáw
+lunáy lunâ lunú lunúy lup-aránan lupakún luparún lupasî lupád lupák lupâ lupî lupút lupúy lupû luráng lurín lusaylusáy lusparún lusparúng lusuká
+lusután lusák lusâ lusíng lusíun lusúk lusún lusúng lusút lut-úra lutalutá lutianús lutsanán lutá luták lutáw lutáy lutíun lutúi lutúp luurán luuráy
+luwasá luwasún luwatún luwaʼlúwà luwá luwág luwák luwás luwát luy-alúy-a luyahún luyugluyú luyuhún luyát luyú luyúg luág luáy luíb luíng luúd luúg
+luúp luús luʼgúi luʼlúa luʼlúi luʼlúun láb-as lábhà lábhù lábil lábyun lád-an lád-ang lád-i lád-uk lág-ab lág-id lág-it lágbà lágdà lágdù láging lágpì
+láhung láhà lák-ab lákir láksà láksì lálì lámang lámbì láming lán-u lán-us láng-ug lángbì lángbù lánggà lánggì lángkì lántì lápyù lápà lápì lás-ag
+lás-ay lás-ayg lás-ung lás-ut lát-an lát-i látbù láting láw-ayng láw-uy láwà láwì láyipbuy láʼgà líbur líbà lídir líg-un lígsì lígtì lígù líhù líkmù
+líkung lílù lím-aw límpingly líng-un líng-ung línggà língì líntà líntì línà líp-an líp-it lípung lípyà lírung lísang lít-ad lít-ag lítir líu líʼhan
+líʼlì lúbà lúd-an lúd-un lúg-is lúgtì lúgwà lúgà lúgì lúhà lúim lúm-it lúmbà lúmpì lúmpù lúmung lúmà lún-ig lún-ub lún-ut lúnang lúnggù lúngkì lúngì
+lúp-it lúpir lúpyù lúrir lúrù lúsbà lúsbù lúsnù lúspì lúsyun lúsì lúsù lút-ud lútang lútir lútyà lútù lúwir lúyir lúʼgù ma-in-ánun ma-ánun ma-ín-un
+maagbatán maagmaág maagpasán maaháws maakuakuhún maakuakuún maalam-alámun maalualuhún maamung-amungún maanihág maapás maasuhán maawtsayíd
+mabagitbagitún mabagáng mabahû mabalangasún mabalák-un mabalálà mabalík mabiaybiáyun mabikúg mabilín mabinag-úhun mabug-atán mabuhatbuhatún mabukáng
+mabul-úgung mabulasút mabulís mabuyú mabyaán mabág mabálaw mabálì mabán-ug mabáng-ug mabánsà mabása mabáug mabáw mabáwu mabáwug mabáyi mabâ mabíkang
+mabíu mabúlu mabúngul mabúngì mabúut madakín-as madaliʼdalíg madaliʼdálì madalíng madangaʼdangáan madapatí madayunán madayún madiskubrihán madispátsar
+madiyúng madrihún madugáyan maduhaʼduháun madumdumán madyungán madyurít madá madág madáli madángug madás-ag madáut madúgù madúnut mag-aawít mag-aawíta
+mag-abrásag mag-abugádu mag-abusár mag-abúd mag-abúnu mag-aginúd mag-agwáda mag-agwánta mag-agí mag-alimása mag-alingá mag-alkánsi mag-aluálu
+mag-alámpù mag-alának mag-aláwans mag-alâ mag-amirkána mag-amígu mag-andadúr mag-andúhay mag-antiyúhus mag-apan-ápan mag-apil-apíl mag-apritáda
+mag-apríta mag-apurá mag-apás mag-apúng mag-arimár mag-armistísyu mag-artísta mag-arángka mag-arí mag-arúnsa mag-asikásu mag-aspiránti mag-asímbul
+mag-atimán mag-atubáng mag-atáng mag-ayuáyu mag-aámpù mag-idád mag-iksihír mag-ikunumíya mag-impliyádu mag-inggánsa mag-iningún mag-inistríktu
+mag-initáy mag-inspíktur mag-intribísta mag-intrisáli mag-intírnu mag-intíru mag-inusára mag-inyuínyu mag-ináryat mag-isiísi mag-iskúyla mag-ismáglir
+mag-ispisiyál mag-isprínit mag-ispídbut mag-ispúting mag-istiwárdis mag-istrúngkar mag-istudiyánti mag-isturyahánay mag-istámbay mag-istíryu
+mag-istúrya mag-itiíti mag-iyáwat mag-ulián mag-umá mag-ungád mag-uná mag-unúng mag-upisína mag-usik-usík mag-uúma mag-ábag mag-ábin mag-ábri mag-ábut
+mag-ábyan mag-ádlaw mag-ágaw mag-ágiw mag-ámbak mag-ámping mag-ándam mag-ándu mag-ángay mag-ántus mag-ányu mag-áplay mag-ápug mag-ása mag-áswat
+mag-átbang mag-áway mag-áwting mag-áwtu mag-áwà mag-áyskrim mag-íbyus mag-ídyap mag-ígit mag-ígnu mag-íhaw mag-ílik mag-ílis mag-índig mag-ínit
+mag-ínum mag-íspurt mag-ístar mag-ítlug mag-ítsa mag-úgba mag-úgbuk mag-úgnap mag-úgsud mag-úgtuk mag-úkang mag-úlbu mag-úlhus mag-úlut mag-úlì
+mag-úngud mag-únsa mag-únut mag-úrung mag-úsa mag-úsab mag-úsik mag-útas mag-útut mag-úyab magabín-an magahát magaháts magalíng magarús magasín magayá
+magaáy magbabalaúd magbabalák magbabalígyà magbabául magbagá magbalabág magbalí magbatî magbatúg magbinugúy magbinuután magbinút-an magbrís magbuluhát
+magbulán magbuúng magbálaw magbálud magbáting magbáwug magbáy magbílas magbúkag magbúlag magbúsug magdadarú magdadaút magdaginút magdagát magdahilî
+magdawiráw magdilatág magdinumtanáy magdináwù magdudulâ magduduwâ magduduyúg magdulún magduuldúul magdá magdág-um magdáug magdúkut magdúkù magdúlut
+magdúng-ag magdúngug magdúy maggahiʼgáhì maggahî maggalás magguná maggunít maggákus maggálab maggánggang maggás maghakút maghapít maghibús maghilák
+maghingulî maghinán-aw maghipî maghubúng maghungút maghál-up maghálug maghápun magháy maghúbug maghúbù maghúkà maghúp maghúsù magil-ásun magkabalhibú
+magkabanâ magkabará magkabayû magkabulagbulág magkabû magkadaán magkadrú magkadúngug magkadúul magkahulughulúg magkakítà magkalawút magkalayú
+magkalubutlubút magkalunúd magkalíbang magkalísud magkamasimasí magkamisíns magkamáng magkanunayán magkapálit magkapúʼpù magkasayupsayúp magkasábut
+magkasákay magkasáyup magkatiguláng magkawatkawát magkaáyun magkaúg magkaún magkimuʼkimû magkinaugalingún magkiríw magkitaáy magkupús magkáp magkátù
+magkáyut magkítà magkúan magkúbut magkúrus maglaaglaág maglalatík maglatáy maglatâ maglawáy maglibúd maglihúk maglinakí maglingî maglugí maglukû
+maglusî maglábuk maglágyù magláuy maglígas maglísù maglúgum maglúib maglúngag maglúyu magmakúlì magmalû magmamâ magmasimasí magmaú magmigapún
+magminanúk magmíns magngipún magngílit magnáwung magníhit magpaabúng magpaalút magpaarmikát magpaarun-íngnun magpaayáng-ang magpabuyág magpabílin
+magpadinguldíngul magpaduúl magpadá magpadáyun magpagabií magpagulúb magpahapún magpahigút magpahilayû magpahinayák magpahingawalâ magpahipî
+magpahiulî magpahulám magpahumút magpahungáw magpahuwám magpahábà magpahúgnù magpaibút magpaindiksiyún magpainít magpaiwít magpakaarun-íngnun
+magpakabanâ magpakabuút magpakadátù magpakagabíi magpakaingún magpakamatáy magpakatiguláng magpakatigás magpakawalâ magpakudák magpakukatúg magpakátir
+magpakítag magpakúpil magpalabí magpalantugáy magpalawáy magpalayû magpalubág magpalumalumá magpalínà magpalúp-it magpanawág magpangitâ magpanirúk
+magpapatigayún magpapiúg magpasagád magpasyuhán magpataantaán magpatakâ magpataniág magpataás magpatugtúg magpatupí magpatálà magpatúlì magpatún-ug
+magpatúnà magpaubán magpaubús magpaulahí magpaulán magpaundáyun magpaunguy-únguy magpawalá magpaás-ip magpaúbir magpikû magpinasayluáy magpirdayím
+magplí magplín magplút magpulúd magpungutáy magpurúng magpáʼpà magpílay magpísù magpús-ap magpúsil magpútul magrawunráwun magsabák magsakág magsalúd
+magsamasáma magsamuksamúk magsayâ magsinabadú magsinamúk magsipíng magsugá magsurû magsusugilanún magsákay magsáwù magsíhud magsíni magsúkud magsúun
+magtakilíd magtalabanúg magtalisáy magtapís magtayíp magtigbakáy magtigiáy magtinapulán magtinarúng magtinápul magtrisáy magtrák magtsá magtsík
+magtualí magtubíg magtubû magtunayít magtutúdlù magtuyúk magták-in magtápa magtíwas magtúg-ut magtúla magtúngud magtúngà magtúnung magtúpi magul-ánun
+maguláng maguwáng magwápa magyuyútà magápus magáy magíbang magígù magísì magúnaw magús mahabilín mahagithagítun mahaglihúk mahagugmaán mahakalít
+mahalúb mahalún mahalû maham-utún mahamutáng maharliká maharúʼs mahatás-un mahiabút mahibilín mahibáw-ag mahibáw-ang mahibáwu mahigmatá mahikalimút
+mahikatawá mahiká mahikú mahikúha mahilambigít mahilangít mahilák mahilúnà mahimatá mahimulág mahimut-ánun mahimutáng mahimuyû mahimuút mahimút-un
+mahinabû mahinayún mahinungâ mahisgután mahisugamák mahisáng-at mahitabû mahitungúd mahitás-un mahiubús mahuganí mahunaʼhunaán mahuníun mahuyút mahála
+mahálap mahálin mahán mahápun maháw-as maháwà mahílis mahíwì mahúg maibid-ibírun maidarí maigáng maigû mailá mainitán maipû maismáis maisán maiwasán
+maka-anún makaagíg makaamú makaarí makaatú makababád makabahín makabahû makabalhibú makabalí makabalík makabangá makabaná makabasá makabatî makabawî
+makabawús makabrík makabuhî makabunál makabuwág makabáling makabángka makabángun makabáyad makabáyan makabáyaw makabír makabís makabíyà makabúta
+makabútuk makadaliʼdálì makadatá makadlasí makadá makadápit makadáut makadúnut makadúul makag-usâ makagangû makagatás makagbuút makagdilî makagikán
+makagilís makagsántà makagtándì makaguwaʼguwâ makagáka makagáud makahanâ makahayún makahibáwu makahilaʼhílà makahilán makahimúsak makahinágbù makahiyâ
+makahukíp makahunaʼhunág makahunaʼhunâ makahálin makahángul makahílis makahúm makahúmut makahúngay makahúngug makaigít makailá makailág makailís
+makainum-inúm makaisâ makaiwás makakabayû makakaligû makakatawá makakatungâ makakitâ makakupút makakáng makakát-un makakátà makakúbut makakúlù
+makakúrung makalangán makalatíng makaligû makaliháy makalimút makalimû makalunúd makalupíg makalutás makalutúk makalutû makaláb makalámun makalámà
+makaláp-ut makalás-u makalát-ang makaláwus makalíbat makalík-up makalítun makalúg-as makalún makalúng-ag makalúp-ut makalúsung makamalág makamamâ
+makamatikúd makamíg makapaanud-ánud makapabílin makapadalí makapagál makapahángul makapahílis makapakúlù makapalangáw makapaláwus makapalúg-as
+makapamalág makapamugâ makapanaluʼtalû makapangasáwa makapanghináw makapanglíp makapanguyamád makapangyám-ang makapaningalít makapaniní makapanipúy
+makapanudiyâ makapanumbáling makapanuriksurík makapanuyúd makapanún-ug makaparís makapasagád makapasilû makapasíp-ak makapasúlab makapatingá
+makapatulúg makapatúng makapatús makapaugúy makapayúk makapisús makapugâ makapulás makapupilusupú makaputúl makapálà makapángag makapátas makapíang
+makapírst makapúl makapúling makapút-ung makarát makasagáp makasakúp makasalíp-ing makasaníb makasapî makasasálà makasatúng makasayáw makasininâ
+makasiúg makasá makasáka makasámad makasáy-a makasíg-aw makasíl-it makasíp-ak makasípat makasúbà makasúlab makasúng-ay makat-unán makatalungún
+makatamák makatawíd makatayíp makatiláp makatiláwg makatimahû makatingá makatiáw makatrabahú makatratú makatsáns makatuhúg makatulúg makatuyû makatáli
+makatánud makatánum makatíbù makatík-up makatúbù makatús makaugúy makaukáng makaunaunág makaupû makautáng makauwan-úwan makawán makayapág
+makayuhutyuhút makaándu makaápud makaáwà makaáyus makaík makaúlì makaúnat makig-asúsyit makig-atúbang makig-ingkuwíntru makig-istúrya makig-uban-úban
+makig-uruy-úruy makig-ábyan makig-ámpa makig-áway makig-áwayg makig-ípun makig-írgu makig-úban makigbáyaw makigbúnù makigdayalúg makigdáit makigdít
+makigdúbul makigdúlà makigdúul makiggáng makighuyhúy makighágwà makighálug makiglahuglahúg makiglantúgì makigláyù makiglúmbà makiglún-ut makigmínyù
+makigpamaúlì makigpúyù makigsamasáma makigsumbagáy makigsíngut makigsúud makigtamparáy makigtin-awáy makigtransaksiyún makigtsís makigtákus makigtándì
+makigtúnggà makigyumyumáy makiná maklír makumpiyansahán makurpiyuhán makutúb makuyapáng makwartahán maká-r-a makáb-ut makálit makán makáp-us makát-un
+makáw makí-a makí-un makíg-un makís makísì makít-i makítag makítà makúaw makútù makúy mal-idukáda mal-idukádu malabhuán malabutáng malabán malabâ
+malabú malagasán malahús malaisiá malangít malapatí malapí malaryahún malasugí malatâ malaín maldisiyunún maldisiyún malibún malip-ití malipáyun
+malitín maltratahún malubá malukasán malulúy-un malusúg malutúng maluyáhun malá malábing malám-an malám-un malátak maláw-ay maláwus maláyu maláyà
+malígas malísù malít malúbug malúbù malúmay malúng-ag mam-anán mamahálà mamahándì mamahímù mamakák mamamalíng mamamánà mamangnuán mamanús mamasúng
+mamaú mamaúlì mamilikpilík mamilúk mamin-ibíntir mamingáwun maminusminús mamitikbitík mamitík mamugús mamuhatbuhát mamuláw mamumulúng mamumuú mamumúnù
+mamunít mamuráy mamusâ mamutáng mamutî mamuwá mamuyág mamág-ung mamágus mamángal mamánggà mamátì mamáy mamáʼbà mamíng mamísil mamúg-at mamúhì mamún
+mamúnal mamúnga mamúsngà mamúsù manabî manabún manag-amígu manag-ágaw manag-íya managád managána manahaʼtáhà manahî manakayán manakúd manakúp
+manalamín manalágnà manamtám manan-áway mananabáng mananagát mananahía mananapáw mananayáw mananág-an mananán-awg mananáp mananárì manapáw manapú
+manawág manawáy manayúpì manaú mandasiyún mandár mangabís mangabúghù mangabúhì mangabû mangadágmà mangagang-agáng mangalabásà mangalang-álang
+mangalígù mangalímyun mangampiyún mangamúng mangamút mangang-áng mangangagáw mangangalahás manganák mangapáy mangarisgár mangaríyus mangasábà mangatúg
+mangawankawán mangawatkawát mangawung-áwung mangayabú manggahán manggiakuakuhán manggiapil-apilún manggiasiasihún manggilís manggugubát manggára
+manggátus manggáwas manghigabíi manghihilút manghihimalád manghiliúg manghilú manghimatíis manghinapú manghingatulí manghinánà manghiúgmà manghúp
+manghúwat mangilyúpù mangimuʼkímù manginabúhì manginahán mangingilád mangingísdà mangintirís manginúm mangití mangkumú manglihuklihúk manglurú
+manglutû manglábang manglákaw manglúnuy manglúpad mangrilís mangugát manguhang-uháng mangulukasiyún mangulípà mangulípì mangulî mangulúng mangumidiyá
+mangumpísyun mangumá mangunguút mangunáy mangupít mangusî mangusúg mangutáw mangutút manguyamád manguyáb manguyút mangá mangádyì mangágaw mangágil
+mangáni mangáp mangápud mangáyaw mangáyug mangáyù mangíhì mangílad mangísdà mangítà mangúhal mangû manidyír manig-ingún manighapún manikín
+manilungsilúng manilán-un manimalús manimaní manimawús manimuyû manimátì manimúhì manimún maninagád maningúhà manintabús manintimús maninuúd maniní
+maniníngil manipák manirá maniíl maniít manlawás manlawúd manlibák manlihuklihúk manlubús manlulugús manlulúndà manlísù manlúgwà manlúwà mannikín
+mansahún mansiyún mansuhán mantalágà mantikaán mantikaí mantinihán mantinihí mantinirí mantágà mantálà mantíkà manubagtubág manubád manubág manuhán
+manukutsukút manukád manukán manukú manukúb manukút manulúndà manumát manumús manungág manunúd manuriksurík manurúp manuyû manuúd manuúp manyahún
+manábù manág-n manág-um manágdag manágkù manágù manáhà manán-aw manáng manánggì manáp-ung manáplì manárì manáy-as manáy-u maní manílà manúd-an
+manúg-ab manúg-an manúgal manúgù manúk manúkul manúmpà manúnggù mapahitás-un mapakáw mapalabilabíhun mapalabián mapalingpáling mapanagán-un
+mapanghimakák mapaniírun mapantalyahán mapasipad-ánun mapaslután mapatirán mapawús mapawû mapaás mapingkián mapingág mapirí mapisák mapit-usán mapií
+maplát maprisirbár maprisyuhí maprís mapugís mapyúr mapá-un mapádpad mapákù mapálung mapán-un mapáwung mapíang mapíyun mapúling mapúnga mapúʼpù
+maranáw maratún margarín maribuhúk marigúld mariká martirís marámà marí marúy masabúd masaghirág masahán masaiyá masakitún masakitúng masakmalán
+masalinán masalád-un masangî masapakán masaw-ití masilû masipyatág masirúng masitasán masiúg maskará maskipáp maskipáps maskiríd masturbísyun
+masubirbiyú masuk-ánun masulúb-un masulúb-ung masundánun masupurtaán masusuyluhún maswilduhán masyát masáha masáhi masálbar masámad masámung masánga
+masáy masíg masín-gan masíru masúd masúlaw masún masúy matabunán matabáng matagû mataharí matalák-un matam-ísung matapúk mataw-ánun mataw-ánung
+matinud-ánun matirnití matrikulá matsahá matubagtubagún matubáyun matuhuʼtuhúun matukíung matulun-ánun matulî matumbahán matun-ugán matunúy matutuá
+matutuí matutû matuutuuhún matuúhun matyanák matá matág matágak matágaw matáli matáun matáy matíbas matílà matíng matúk-an matún matúna matúpi matúun
+maugá maukáng maulahíg maulanán maulaní maulíngs maulî maumpawí maumáu maunáwup mausá mauwáw mawád-ag mawád-i mawád-ig mawálà mawâ mawíst mawúnt
+may-ungmáy-ung mayam-írun mayaá maypáy mayunís mayurû mayuskulá mayánà mayík mayín mayínd mayún maákù maánad maándu maátù maáwà maáy maáyis maáyug
+maáyus maáyuug maín maís maísa maísip maíslag maíslang maístra maístrag maístru maísug maú maúlit maúls maúp maúy maúyas miabalú miabáy miabút
+miagang-agáng miagaáb miagák-ak miagík-ik miagúntù miahát mialimpús mialungaúg mialíg-ig mialíp-ip mialúm-um miamín mianihág miantû miapuntár miapáy
+miapúng miarang-aráng miarús miasuasú miayád mibagâ mibahág mibahâ mibalikwaút mibalitúk mibalâ mibalít-ad mibangâ mibangúg mibansiwág mibaníg mibanús
+mibaraybaráy mibará mibarát mibarúg mibarút mibatíd mibatún mibawî mibayáng mibigíw mibilí mibilíb mibispirás mibitî miblák-ay mibugarák mibugá
+mibugúng mibuháʼhà mibuká mibukád mibukás mibukíʼkì mibulalakáw mibuluntád mibulág mibulâ miburarâ miburús mibuságak mibusák mibutirús mibutubutú
+mibutú mibuwâ mibuák mibuáw mibád-ay mibág-id mibágtì mibálì mibángag mibánggà mibánggì mibángun mibás-ug mibátul mibátà mibáyat mibíntì mibíyà
+mibúgnù mibúgsù mibúkal mibúkul mibúlang mibúnggù mibúngì mibútuk mibúʼbù mid-aír mid-ub-ánur midaháy midahílì midahúg midakû midalipánus midalág
+midalípsù midalî midangúp midapigás midaítul midaúg midikú midisín midiyahán midiyamidiyá midiyá midiyás midiyú midiyús midrayíb midugû midukút midukû
+midulút midumílì miduyás midwayíp midyág-aw midág-um midágpì midágsà midál-us midályun midángas midás-ug midáy-a midáyal midígwà midílì midímul
+midís-ug midíyung midúl-ist midúl-it midúlà midúul midúwà migahúm migakús migamayút migamút migangû migantuúng migapáng migapás migapúd migapû migarás
+migawás migilúk migingî migipíng migiringgiríng migrupunú migrín migubâ migukû migulâ migulís migulút migutúk miguwáng miguwâ miguút migá migábay
+migámay migángut migárà migíl-it migím migím-ut migítlì migú migúhù migún-ub mihakúp mihalín mihalúk mihamúg mihandalás mihanág mihanâ mihapaág
+mihapák mihapáw mihapâ mihapít miharús mihawúy mihihín mihihî mihilú mihilús mihimungáyà mihiyús mihiáy mihiʼmihií mihiʼmihî mihubawhubáw mihubág
+mihubás mihubúng mihugúng mihugút mihugû mihukáb mihukúm mihulíng mihungáw mihungít mihunát mihunúb mihupák mihupás mihupút mihupû mihuwád mihuwás
+mihuyút mihuút mihádlà mihág-as mihágad mihágal mihágbà mihágpà mihágpù miháil mihák-ang mihándà mihángyù miháplà mihárì miháslù mihátay miháw-as
+mihígdà mihílà mihímbà mihít mihíyak mihúgpà mihúlgà mihúlpà mihún-ag mihúp mihúpung miibút miidulú miigû miikíd miiláb miinahán miingún miirúg
+miiskuwát miitúm miiwás mik-ápan mikabukabú mikabád mikabús mikagás mikagát mikagáʼkà mikagíʼkì mikagúng mikalagíw mikalibáng mikalimbagás mikalít
+mikanikú mikaraháy mikatadkatád mikawankáwan mikayút mikibád mikiláb mikipát mikirigkiríg mikiwî mikrupunú mikrás mikubít mikubút mikudkúd mikugáng
+mikugúm mikuluʼkúlù mikulágù mikulímà mikulípì mikulút mikumbábit mikuniskunís mikunúp mikunút mikupús mikupút mikupúy mikurús mikusúg mikutáng
+mikutát mikutúd mikutúy mikuyapî mikuyús mikáb-ang mikáb-ay mikánay mikángà mikángù mikápal mikáral mikárul mikárà mikátà mikáw-it mikáy-ag mikâ
+mikíat mikímut mikínul mikípì mikírà mikítbì mikúb mikúba mikúbad mikúblì mikúhà mikúlù mikúmpì mikútù mikúub mikúʼkù milabáng milabát milabáw milabáy
+milabúk milabúng milagaták milagitî milagubú milagunút milagutû milagíw milagúm milagúmù milahús milahúy milahû milakát milakáw milalúm milampuáy
+milamî milamúy milangúy milanít milapikî milapilapí milapák milapíng milapús milapúy milarás milatigú milawáy milawís milayát milaín milaʼmilâ
+milibikí miligás miligúy miliháy milikáy milikî mililít milimángkà milimúk milimút milingáy milingíw milingû milipút milirulirú milirî milisík
+militarún militún miliyún milmíl milubád milubág milubúg milubúng milugapák milugitúm milugán-ub miluhúd milukát milukút milumpayát milumág milumâ
+milumús milunág milunúd milupád milupák milupút miluráng milusáy milusúk milusút miluták milutáw milutâ milutúp miluwát miluyú miluúm milábhà milábug
+milág-ab milág-id milágdù milák-ang milám-ang milámbù milánang milápì milát-as miláug miláw-it miláwug miláʼlà milígid milígtì milíngì milísù milúgtì
+milúgwà milúkub milúp-ug milúpà milúrù milúsì milútù milû mimalá mimatá miminátay mimándù mimáts min-ibín min-ibínt min-úpis minaayú minaayúg minahún
+minalditú minantikaán minarunungá minatáy minaút mindanáw ming-ádtu mingawún mingilú mingkurukutúk mingánga mingúb minimú minipís minsiyún mintiriyú
+mintirá minubû minurmínur minurí minuskulá minutá minyúi mináy minílyun minî minúgbù minúgnà mipaalíp-ip mipabatíd mipabugúng mipabuká mipadayág
+mipagáw mipahilúnà mipahugúng mipahungáw mipahuwáy mipaháplà mipaháw-as mipahíyum mipaibabáw mipailáb mipakibág mipakisí mipakítà mipalakát mipalawúm
+mipalaín mipalubád mipaláy-ug mipalías mipalíng mipalít mipamúnù mipangít mipapilít mipasingulán mipataliwá mipataliwálà mipatighulúg mipatungúd
+mipaubús mipaulán mipaundáyun mipautaw-útaw mipaápù mipaít mipaúlì mipiláw mipilít mipitukpitúk mipitík mipitî miprisintár miprisiyún mipuká mipukás
+mipulá mipunít mipusutpusút mipusáw mipusâ mipusút miputî mipádpad mipákà mipángkà mipárak mipása mipásu mipáʼpà mipíd-uk mipídir mipílì mipíng-it
+mipítu mipúgul mipúnuk mipúril mipúsngà mirabilís miridyús mirikuhá mirikú mirilín miriprisintár miritayír miritú mirkulís mirkyurú mirtiyulít miruyún
+miríp mirún mirúy misabát misagnúnut misagángat misagáʼsà misagúntù misagû misahî misaká misakít misaliút-ut misalíd-ay misalúp misampiláy misamís
+misamî misamút misanduʼsándù misangû misanuúy misanuʼsanû misaníb misapí misatúng misaudsaúd misaúd misibát misigáw misihág misilíb misimík misimús
+misipíng misitasán misiyún misiáng mistirí mistisahún mistisuhún mistík misubáng misubú misugúb misugúng misugút misuhupsuhúp misuhúp misukutsukút
+misukút misuláy misulúd misulúp misumbalík misumángil misumát misungasúng misungág misupút misusún misutúy misuún misuúng misyunibírs misábay
+misád-ang miságpà misákna misángkù misárap misáup misáwum misáy misíaw misíd-uk misík misílang misípat misíruk misíyas misúbà misúd misúdyà misúka
+misúki misúkul misúm-uk misúylà mitabikúng mitabúk mitagám mitagáw mitakabá mitaká mitaliká mitalikú mitalikúd mitampirí mitangís mitaniág mitapún
+mitapút mitarán mitarâ mitawág mitawíd mitayám mitayúg mitaúb mitaʼmitâ mitibugún mitibuágsà mitibúg-uk mitighulúg mitik-ibís mitikubû mitikáng
+mitikíg mitilipunú mitilmítil mitimbarúk mitimpasáw mitingkág mitingág mitipasák mitipukû mitipás mitiriktirík mitirmítir mitruhán mitrusán mitsahán
+mitsilín mitubág mitubúd mitudú mitugasúb mituhák mituháw mituhúd mituhúp mituhúy mitukikî mitukíg mitulíngì mitulún mitungkáhal mitupâ mituwák
+mituwás mituyarúg mituáb mituúk mitáas mitábil mitábù mitád mitágù miták-al mitákdà mitálì mitám-ak mitámbù mitámà mitán-aw mitán-awg mitándù
+mitáng-un mitángdù mitáp mitápul mitáʼtà mití mitíb-ug mitíbas mitíbì mitíg-a mitíklù mitíl-is mitínga mitúbù mitúg-an mitúgbù mitúkmà mitúl-id
+mitúmus mitúnghà mitúnul mitúnà mitúslù mitúy-ud mitúybù miubáy miubús miugát miuhá miuháy miuhút miukáb miukút miulán miuláng miulî miulúy miungád
+miungás miunmíun miuntul-úntul miunuk-únuk miupuy-upúy miutúg miutúng miuwán miuwáng miuwát miwahigwahíg miwakís miwalís miwataswatás miwilík miwáhì
+miyahigyahíg miyahát miyangû miyuhút miyukû miyám-ang miyám-id miyárì miyáw miáb-ab miágay miágtì miámpù miápù miát-at miídlas miígad miígham miígput
+miígut miíknat miíkyas miílap miílug miímung miínat miíntra miípsut miísa miíslag miítsar miíway miúbir miúgmà miúgpù miúk-uk miúkyù miúlat miúngal
+miúngul miús-us miʼdáplì muanihág muarí muasístir muasú muatás muawung-áwung muawát mubahû mubakrayíd mubalálà mubangingí mubayán mubikúg mubuhî
+mubukád mubunál mubuí mubálay mubán-ug mubángka mubángun mubáta mubátig mubáug mubáwug mubíla mubíyà mubúg mubû mud-ánun mudagandagán mudayíb mudayúg
+mudayún mudguárd mudipikahún mudyilí mudág mudág-um mudángug mudápù mudáut mudáwù mudídi mudúl-ung mudúul mugalíng mugapás mugaráng mugasáng mugaáy
+mugugúl mugukúd mugusá mugábas mugámà mugánggang mugíb-ap mugú muhalúb muhapít muhaság muhiláb muhimúsak muhingatulí muhingúlì muhurabhuráb muhuyút
+muhuúm muhálin muhángul muhángut muhát muháwà muhíkuy muhílis muhít muhíwì muhúkad muhún muhúp-ak muilá muilág muinirû muinúm muipû muistár muití
+mukabayû mukabá mukagáy mukalát mukalígù mukapkáp mukarakára mukarát mukasín mukawatkawát mukláp mukrás mukupungkúpung mukupás mukupús mukutuʼkutû
+mukálam mukáling mukámu mukáng mukáp mukás mukíat mukíntà mukís mukítà mukíug mukíwag mukúaw mukúlub mukúlù mukúmplin mukúpà mukútù mulabâ mulagút
+mulahús mulamparú mulampáag mulangkíya mulangúy mulanút muldihán mulibún muliháy mulistiyá mulitû muliáb multibaytamíns multiplikasiyún multiplikísyun
+mulubá mulugamák mulurú mulusúg mulutáng mulutúk mulyihán muláb-ak mulábi mulábug mulálag muláng-u muláp-ut muláuy muláwus muláyaw muláyà mulíb
+mulígid mulígnù mulínu mulípak mulísù mulít mulúbug mulúkut mulún mulúnuy mulúpà mulû mumantikâ mumhuún mumís mumíyaw mumúb mumû munanâ mungaá
+munggusán mungâ mungít mungúhal munlayít muntingiá muntinglúpà muntinlupá muntár mupaawung-áwung mupaayum-áyum mupabasâ mupabatú mupabayâ mupadalús-us
+mupadaúrus mupadáyun mupaganansiyá mupaguwáng mupahigád mupahigáyun mupahinungúd mupahiulî mupahulág mupahulám mupahuwás mupahuút mupaháswà mupahíyum
+mupaimpurtansiyá mupaingún mupaituy-ítuy mupakiríng mupakúhà mupalahî mupalingkawás mupalingpáling mupalinguglingúg mupalubág mupalumâ mupaluág
+mupalútù mupamalá mupaníd mupaníngud mupapinguypingúy mupapugúng mupaputî mupapílì mupasabút mupasalipî mupasunúd mupasángil mupasápul mupasíyu
+mupatighulúg mupatíbì mupatím-aw mupatúl-id mupaubán mupaubús mupaulahí mupaulipíng mupaás mupaús-us mupikás mupikít mupisák mupií mupláy muprís
+mupugíg mupugís mupugî mupuláw mupágan mupákà mupálà mupáng-us mupás mupásu mupáyit mupáʼpà mupíd mupíg-it mupíng-ut mupítak mupúnga mupús-aw mupúʼpù
+murgihún murrayá muryatikú murás muríng murístar murú murún musabúd musabút musagúd musakúng musakúp musalaág musalíping musangî musiká musikú musilí
+musimús musinabadú musintír musinákù musirúng musubú musugá musugál musupúrtar musurúp musyát musáka musál-ang musálup musámbà musápig musáup musáy-a
+musíaw musíbù musíru musíyù musî musúd musúlù mutagpiyúng mutalingá mutamatís mutapdáwun mutayíp mutibúl mutimayúd mutimbayá mutimutí mutinuúd mutrím
+mutrís mutsík mutsík-in mutsís mutubíg mutunúb mututúl mutuúd mutuúng mutuʼmutúa mutuʼmútù mutábun mutágak mutágaw muták-up mutáli mutálà mután mutáp
+mutápad mutári mutíbas mutíbtib mutíbu mutílà mutú mutúbù mutúg-an mutúg-ans mutúgut mutúka mutúkag mutúlù mutún mutúngud mutús mutúyà muubû muugá
+muukáng muukúy muukû muulî muumuú muunáwup muwarî muwaybuwáy muwiriwíri muyamiták muyawâ muyámada muyû muágay muánad muánà muáyaw muíban muígat muígù
+muík muî muú muúling muúlut muúlà muúmil muúp muút muúyas myirkulís má-all má-l-un máb-an mád-as mádil mákù mál-am mámsà mán-r-ay mán-un mándù máng-ay
+mángkù mángnù mánlà más-uk mát-an mátang mátir mátngà máw-uy míd-in mídal mídul mík-ap mílyun mínyù mínù mítal míthì míting mítir mítnà míyur múb-a
+múb-i múbil múd-uk múdyul múdyurds múg-aw múg-ut múgbù múgnà músyun mútyà mútà naabsinán naabtikán naabú naagián naalasnuybihán naalihán naalisbuhán
+naalistuhán naalum-umán naamguhán naamáng naamúng naantiguhán naapikihán naasuhán naasú naatrasahán nabag-irán nabahû nabakúd nabalhibuán nabalingán
+nabangaláng nabanggaán nabarbasán nabará nabasangág nabatyagán nabigahún nabigarún nabigút nabitabû nabug-atán nabuhián nabuhuʼbuhû nabunalán
+nabuntagán nabut-ukán nabutáng nabuwahúg nabyaán nabág-ang nabág-aw nabága nabákang nabákul nabálaw nabálì nabálù nabángag nabáug nabául nabáyat
+nabíyà nabú nabúhù nabúta nadakín-as nadasmagán nadat-ugán nadilapán nadisiutsuhán nadiskitahán nadiskubrihán nadukdukán naduklahán nadunggabán
+nadág-an nadám-ag nadápit nadás-ag nadáut nadúg-an nadúnut nag-abandunár nag-abintúra nag-abiríya nag-abusár nag-abíba nag-abísu nag-abúd nag-abúng
+nag-agawún nag-agumúd nag-agás nag-agíng nag-agínud nag-agús nag-agúut nag-alabádu nag-alagáy nag-aligáya nag-alindángay nag-alingábngab
+nag-alingísngis nag-alinsúub nag-aliwarús nag-aliwasá nag-aliíd nag-alágad nag-aláw nag-aláyun nag-alí nag-alíbwag nag-alírung nag-alísngaw
+nag-ambáhan nag-ambúhut nag-amirkána nag-amurál nag-amíndar nag-anagú nag-anihág nag-animár nag-antipára nag-antiyúhus nag-apas-apás nag-apilyídug
+nag-apás nag-apíl nag-apúng nag-arapál nag-arángkar nag-arúnsa nag-asiláda nag-asál nag-asú nag-asúl nag-atak-aták nag-atribír nag-atúbang nag-ayúda
+nag-ayû nag-idád nag-igiík nag-ihirsísyu nag-iháyup nag-ilá nag-ilík nag-imbaháda nag-impírnu nag-impúrti nag-inartísta nag-ingkárgu nag-ingkúrdun
+nag-ingun-ingún nag-insáyu nag-intírnu nag-inánay nag-ipíktar nag-ipû nag-iskríma nag-iskúyla nag-ismiríl nag-istrúngkar nag-istánding nag-istúrya
+nag-isúg nag-iyaíya nag-iyáhay nag-iyút nag-ugá nag-uksílyu nag-ukádyang nag-ukál nag-ulág nag-umbangúl nag-umíntu nag-umúm nag-ungus-ungús nag-uná
+nag-uprisár nag-upunír nag-upísyu nag-urganisár nag-uráray nag-urúng nag-usuús nag-usísa nag-áb-ab nag-ábat nag-ábay nag-ábli nag-ábring nag-ábug
+nag-ábut nag-ádtu nag-ágay nag-ághud nag-ágpas nag-áhug nag-ákba nag-ákub nag-álsa nag-álung nag-álup nag-ámag nag-ámbak nag-ámbas nag-ámbug nag-ándu
+nag-ángay nag-ángkas nag-ángkun nag-ánhi nag-ántaw nag-ántus nag-ánud nag-ánà nag-árab nag-ármar nag-áslay nag-áslum nag-ásud nag-ásuy nag-átab
+nag-átang nag-átbang nag-átbu nag-átril nag-átub nag-átul nag-átà nag-áway nag-áwhag nag-áwit nag-áyam nag-íbut nag-ígdal nag-ígit nag-íhap nag-íhaw
+nag-íkag nag-íkat nag-íkit nag-ílad nag-ílis nag-íliw nag-ílug nag-ímbay nag-ínit nag-ínum nag-ípun nag-ísa nag-ískurt nag-ítip nag-ítlib nag-ítsus
+nag-ítum nag-úban nag-úbay nag-úbra nag-úbus nag-úgay nag-úgba nag-úghad nag-úgkay nag-úgmad nag-úgum nag-úguy nag-úki nag-úkub nag-úlay nag-úlput
+nag-úlì nag-úmbaw nag-úndan nag-úngkag nag-úngut nag-únsa nag-úp nag-úphag nag-úpud nag-úrdir nag-úsa nag-úsbaw nag-úsik nag-útan nag-úwak nag-úyat
+nag-úylap nagabhián nagabnután nagabín-an nagagikán nagakakangû nagakút nagalánti nagamadalág nagangî nagapúd nagarús nagbabád nagbabág nagbagaáng
+nagbagbág nagbaguúd nagbagáng nagbaksíwà nagbalabág nagbangután nagbatâ nagbatî nagbatúg nagbayád nagbidlisíw nagbinabayí nagbinugáng nagbinulaús
+nagbinág-u nagbirigáy nagbitáy nagbríd nagbríp nagbuagás nagbugá nagbuhagáy nagbukál nagbulâ nagbungiút nagburút nagbutúd nagbág nagbáhis nagbáng-ug
+nagbángka nagbángyaw nagbáting nagbáyaw nagbíkil nagbíyà nagbúhù nagbúlag nagbúlang nagbúngì nagbúnù nagbúsak nagbúsug nagbút-uk nagbúut nagbúy-ud
+nagdaganás nagdaguúk nagdagán nagdahilî nagdahilúg nagdalagá nagdamíkà nagdawiráw nagdawát nagdaúp nagdikidíki nagdilaáb nagdimunstrít nagdinumtanáy
+nagdinátù nagdisí nagdiwál nagdugamís nagdugáng nagdukiʼdukî nagdumalagá nagdá nagdág nagdág-um nagdásuk nagdít nagdúkut nagdúl-ug nagdúl-ung
+nagdúng-aw nagdúul nagganayán naggapináy naggatáng naggatás naggawál naggib-ántik naggikán naggilák naggiláw naggimúk nagginapináy nagginhawá naggukúd
+nagguwardiyá naggákus naggánggang naggángut naggísì naghaganás naghagunúb naghagurús naghalû naghamúg naghangák naghangús naghawúng naghayún naghibúl
+naghibús naghigugmáay naghikayáy naghilák naghilú naghimáng naghinalagá naghinapús naghinghapúng naghingutás naghiniguláng naghinugíd naghinulúng
+naghinán-aw naghinúd-ung naghugúng nagháluk naghán-ay naghángup naghápun naghímu naghíting naghíya naghúbù naghúgut naghúmut naghúrut naghút naghúut
+nagkaambungán nagkaandakán nagkaanihág nagkaapúg nagkaapû nagkabaksíwà nagkabalâ nagkabantulináw nagkabayû nagkabildúhay nagkabugû nagkabuáng
+nagkabábil nagkabálas nagkabítun nagkabíyà nagkabúlag nagkabúling nagkabû nagkadatû nagkadawuʼdawû nagkadaíya nagkadiyutáy nagkadugáng nagkadugáy
+nagkadulúng nagkadurúg nagkadám-ag nagkaganáy nagkagarasgarás nagkagipúd nagkagrabí nagkagámu nagkagás nagkagíhay nagkagímat nagkagúbut nagkagúhang
+nagkagúkam nagkagúlà nagkahangín nagkahanáw nagkahibún nagkahigús nagkahimungayâ nagkahinábù nagkahinág nagkahináy nagkahináyak nagkahipús nagkahiyús
+nagkahulugán nagkahuyút nagkahígut nagkahúmud nagkahúy nagkaingun-ingún nagkainít nagkaisá nagkakaúg nagkakumbuyá nagkakupús nagkalaginít nagkalamuyâ
+nagkalapíti nagkalarág nagkalayús nagkalaáy nagkalingáwg nagkalinís nagkaliparák nagkalisuáy nagkalubutlubút nagkalutúng nagkaluyá nagkaluyút
+nagkalágù nagkaláhug nagkaláhì nagkalámuk nagkalámì nagkalátà nagkaláw-ay nagkalíad nagkalíbang nagkalísud nagkalúbut nagkalún-as nagkamaayú
+nagkamatís nagkamáta nagkamátay nagkamáy nagkanayún nagkanaás nagkapagúd nagkapayúk nagkapilíw nagkapuú nagkapágaw nagkapákang nagkapátas nagkaráb
+nagkaráw nagkarúl nagkarû nagkasikú nagkasuhitú nagkasukwáhì nagkasábut nagkasákay nagkasáyup nagkasíbu nagkasíra nagkasúlaw nagkasúngag nagkatagúd
+nagkatakál nagkatikád nagkatimaán nagkatinan-áway nagkatsúk nagkatungasún nagkatuwáng nagkatáguk nagkatúbag nagkaulipún nagkaupák nagkaupáy
+nagkawárung nagkayábag nagkayápak nagkayú nagkaábug nagkaábut nagkaág nagkaárù nagkaás-as nagkaátà nagkaígù nagkaúban nagkaúg nagkaúlì nagkaún
+nagkilíd nagkilíng nagkimiʼkimî nagkinabuáng nagkinabúg nagkisikisí nagkitaʼkítà nagklím nagkugiút nagkulisíw nagkurayút nagkurugkurúg nagkuráy
+nagkurúg nagkuskús nagkusmaút nagkustiyá nagkutíb nagkábang nagkálam nagkáng-a nagkáp nagkárung nagkárà nagkátù nagkím-ut nagkís nagkítà nagkíyà
+nagkúba nagkúpù nagkúraw nagkúrus nagkúts nagkúyut naglabás naglagurút naglagutúb naglakagáy naglakí naglalakí naglalisáy naglambiyúng naglampuáy
+naglangúy naglaná naglanág naglanút naglapanág naglasá naglatáy naglaumláum naglayág naglaás nagligidligíd nagligád naglikúp naglikúy naglilít
+naglimút naglimû naglintuwáng naglisuáy naglugabú nagluhâ naglurát naglusá naglutás nagluyá nagláhug nagláhì naglák-ang naglákag naglámas naglámuk
+naglámì naglápus naglátik nagláuy naglígas naglígid naglíput naglís naglísud naglítuk naglíus naglúb-ang naglúbag naglúbug naglúd naglúib naglúkub
+naglúkun naglúkù naglúng-ag naglúp-ut naglúup naglúyung naglúʼlù nagmabangís nagmagáhì nagmantikâ nagmastirmayínd nagmatíg-ang nagmintíra nagminátay
+nagmutâ nagmíni nagngisí nagngánga nagniyús nagpaambisiyún nagpaanák nagpaasiasí nagpaatubáng nagpabagít nagpabagúng nagpabalíw nagpabarúg nagpabatáng
+nagpabilíb nagpabukíd nagpabuyág nagpabuyáng-ang nagpabágà nagpabáil nagpabílin nagpabúkal nagpabúy nagpadakû nagpadalá nagpadalús-us nagpadapít
+nagpagabíi nagpagalíng nagpagawás nagpagayún nagpagulâ nagpagáwal nagpahikluʼhíklù nagpahilíng nagpahilít nagpahinayák nagpahinungúd nagpahipî
+nagpahungáw nagpahunát nagpahábà nagpahágpà nagpahápù nagpahíplì nagpaibúg nagpaikid-íkid nagpailin-ílin nagpainrúl nagpaituy-ítuy nagpakaarún
+nagpakabatíd nagpakabatî nagpakabungulbúngul nagpakabutá nagpakabúhì nagpakadakúng nagpakadiyû nagpakagabíi nagpakahilúm nagpakahímù nagpakamatáy
+nagpakasalâ nagpakasayún nagpakatakús nagpakudák nagpakuyáw nagpakút nagpalabí nagpalabún nagpalangû nagpaluyú nagpalábà nagpalámì nagpalúsbà
+nagpamahít nagpamalá nagpamatíd nagpamaák nagpamángnù nagpamáʼbà nagpanaganá nagpanagúʼtù nagpanawág nagpangalap-aláp nagpangalilúng nagpangaláb
+nagpangamáy nagpangarisgár nagpangawilí nagpangayúg nagpanggahít nagpanghangút nagpanghawíd nagpanghilám nagpanghipús nagpanghúy-ab nagpangikúg
+nagpangilát nagpangilúg nagpangilû nagpangintawún nagpanginít nagpangisúg nagpangitâ nagpanglingî nagpanglingû nagpanglipúng nagpanglitík nagpangupút
+nagpangurayút nagpanguráy nagpangurúg nagpangwilí nagpanikád nagpaniláp nagpanimahû nagpanlagutû nagpanláb-uk nagpanugún nagpanuigún nagpanúnglù
+nagpapatíng nagpapilít nagpasagád nagpasaligsalíg nagpasalingtuúd nagpasalíp-it nagpasayâ nagpasilíb nagpasilíp nagpasinguwán nagpasiátab nagpasángil
+nagpasápul nagpasúd-ung nagpasúg-u nagpatabák nagpataruktarúk nagpataás nagpatiwás nagpatumbayâ nagpatungúd nagpatúlù nagpaugá nagpaupuy-upúy
+nagpautaw-útaw nagpawúl nagpaárù nagpikás nagpikúng nagpiliík nagpinaakáy nagpinig-ítay nagpiraypiráy nagpisikút nagpitiʼpitî nagpiyúk nagpugâ
+nagpusák nagpuúk nagpyaús nagpáhak nagpátù nagpílay nagpílit nagpís-ak nagpítla nagpíʼpì nagpús nagpúsil nagpúti nagpúul nagriprisíntar nagrín
+nagsaaráy nagsabúd nagsagayád nagsaguyúd nagsagúd nagsakaáng nagsakuúng nagsalaág nagsaliíd nagsalíg nagsalíping nagsalúm nagsamukû nagsangî
+nagsig-íyag nagsigpaúlì nagsigá nagsiláw nagsilí nagsinardinás nagsingabút nagsintimíntal nagsinád-ung nagsinúg-ang nagsirít nagsiyaúk nagsiyúk
+nagsubáy nagsugál nagsuhút nagsukaráp nagsulisít nagsulû nagsumikád nagsuná nagsurúk nagsuwág nagsáb-ay nagsákay nagsákù nagsál-ang nagsál-ut nagsáng
+nagsáng-at nagsáng-ayg nagsánggà nagsáput nagsáud nagsíaw nagsíl nagsílù nagsíngkì nagsíni nagsúg-ang nagsúhid nagsúhì nagsúkad nagsúul nagtabakû
+nagtagasák nagtaguʼtagû nagtagá nagtakihúd nagtakilíng nagtalíkud nagtan-awtán-aw nagtangág nagtangás nagtangâ nagtarúy nagtawíd nagtaúp nagtiamtiám
+nagtiklaúb nagtinarúng nagtingkág nagtingúg nagtistisáy nagtrís nagtuasík nagtubíg nagtubû nagtuhíb nagtuhík nagtulilík nagtulingî nagtulû nagtungás
+nagtunúb nagtutukáy nagtutúy nagtuwaytuwáy nagtuyúk nagtábì nagták-up nagtákub nagtálay nagtán-ug nagtápal nagtáput nagtíbas nagtíbù nagtík-up nagtíka
+nagtípù nagtíti nagtíts nagtúk-ung nagtúmus nagtúmuy nagtúngud nagtúsak nagtútal nagubáng nagulpihán nagulút nagunitán nagustuhán nagustuán nagutlabán
+nagwasáy nagwápa nagwárung nagwátag nagyamiták nagyangúd nagyábag nagyám-is nagyánang nagyápak nagámay nagápus nagíbang nagím nagín-ut nagípang nagísì
+nagúwa nahabilín nahabwaán nahadagát nahadiindíin nahadiyungán nahagpatán nahagâ nahailalúm nahal-upán nahamúg nahapunán nahasulúd nahaságul nahauná
+nahayagán nahaám-am nahaánhà nahiabút nahiagagáng nahibalík nahibilín nahibilís nahibungát nahibáwu nahidam-agán nahidlayín nahigmatá nahigáyun
+nahikagúʼkù nahikalimút nahikapán nahikatawá nahikatulúg nahikurát nahikurúg nahilusán nahilábug nahilúkù nahilúnà nahimugsuán nahimulagán
+nahimutangán nahimuwág nahimuút nahinabû nahinangúp nahinawayán nahinulúng nahinungúd nahipatán-aw nahisalibáy nahitabû nahitagpiláw nahitangkugû
+nahitapû nahitipás nahitágù nahitálay nahitán-aw nahitúkmà nahiubús nahiyusán nahiyús nahugkatán nahulbután nahunaʼhunaán nahuwasán nahuyút nahálin
+nahángul nahápun nahátay nahíkat nahílis nahíwì nahúg nahúkab nahút nahút-ag naibidinsiyahán naig-ának naigmatán naigús naigû nailiwán nailúk
+naimbukahán naimpituhán nainitán nainsultuhán nainúm naipitán naipít naipû nak-áwut nakaabát nakaagawún nakaagí nakaalâ nakaamigú nakaasawá nakaasawág
+nakab-után nakabahû nakabalág nakabaná nakabasá nakabatî nakabawî nakabaáng nakabilán nakabintahâ nakabirán nakabuhî nakabuká nakabungíʼngì nakabábil
+nakadagandagán nakadagít nakadawát nakadá nakadáma nakadápli nakadás-ag nakadáut nakagangî nakaginhawá nakagunít nakagá nakahawúng nakahibáwu
+nakahigalá nakahihimungáyà nakaigít nakailá nakailúg nakailúk nakainum-inúm nakairû nakakabayû nakakabû nakakalawát nakakaligû nakakatawá nakakatí
+nakakaúg nakakitâ nakakuhág nakakuhâ nakakálam nakakálang nakakáp-us nakakáw-it nakalabák nakalabáy nakalagusú nakalamúyg nakaligû nakalimút
+nakalingáy nakalitán nakaluwâ nakaláp-ut nakalát-ang nakaláw-it nakalíbat nakalígid nakalíp-ut nakalúkat nakalún-as nakamauhán nakaminús nakangílit
+nakankanán nakanyús nakapaalâ nakapabatî nakapahát nakapairû nakapakadungúg nakapalagusú nakapalubá nakapaláp-ut nakapalíbat nakapalíp-ut nakapalúkat
+nakapalún-as nakapamahít nakapamalisbisán nakapamágus nakapangandílà nakapangaraháy nakapangasáwa nakapangatí nakapanggamút nakapanghisús nakapangluwâ
+nakapangágà nakapanimahû nakapanugsúg nakapapungút nakapapúnit nakapasalikyáub nakapasukúl nakapasílab nakapatuwaytuwáy nakapaupáy nakapaút-ut
+nakapilî nakaplagán nakapálung nakapúnit nakapúʼpù nakarás nakasagáp nakasalikyáub nakasangúd nakasapî nakasaudsaúd nakasintidú nakasubú nakasukúl
+nakasusí nakasál-ang nakasáp-ung nakasílab nakat-unán nakatalingá nakatalû nakatawún nakataák nakatibák nakatigbakáy nakatimahû nakatimaán nakatrabahú
+nakatratú nakatrís nakatuhúg nakatuwaytuwáy nakatuúd nakatálà nakatám-ak nakatík-up nakatíka nakatíp nakatíʼtì nakatúmà nakauná nakaunág nakaupáy
+nakautang-utáng nakautáng nakawálà nakawáni nakaánad nakaísplit nakaút-ut nakig-ilaíla nakig-ábin nakig-áway nakig-íhap nakigbakúd nakigbúgnù
+nakiglábuk nakigmínyù nakigsumbagáy nakingát nakinuán nakrás nakugangán nakumpitinsiyahán nakumpitinsiyaán nakundatán nakuntrahán nakáb-ang nakát-un
+nakíang nakísì nakítà nakúaw nakúsì nakúts nalabhagán nalabhaán nalag-abán nalagutuyán nalahawlahawán nalak-angán nalaknitán nalam-angán nalamhungán
+nalanggután nalantawán nalapís nalas-úhan nalasikán nalaswahán nalaswaán nalatingán nalatâ naligtiwán nalikatán nalimbáruk nalimisán nalingahán
+nalingkurán nalingát nalipatán naliúg nalugamakán nalugamák nalugián nalugmakán nalugsután nalunurán nalutâ nalábug nalámuk naláp-ut nalápyà nalátu
+naláug naláyà nalíbat nalígid nalíp-ut nalít nalúbug nalúkut nalúkù nalúmpu nalúmuy nalúmù nalúngag nalúnuy namagáw namahálà namakák namakî namaláwir
+namalí namalígyà namalínà namalít-ad namantsahán namanús namatngunán namatúd-an namawî namay-ungán namaú namaúlì namilít namintáhà namintánà namugús
+namuhawpuháw namukdahán namukún namulitiká namulá namuláw-as namungút namunsiyún namusáw namut-ukán namuyít namuáw namád-an namád-ay namágtì namáktiʼn
+namángal namángku namánà namát-ag namátì namíd-uk namígà namílì namítad namítlì namíyà namúg-at namúgnù namúhì namúk namúlung namúnga namúnù namúy-un
+namúʼmù nanaghigugmaáy nanagparisparís nanagána nanagíʼtì nanakayán nanakít nanampilíng nanamílit nanawáy nangabúak nangabút nangagúng nangahulugán
+nangahúkad nangalipungá nangaliyúpù nangalungaúg nangalágum nangaláyà nangalímyun nangalúkut nangalúmus nangalúngag nangalúnggu nangambisiyún
+nangamátay nangamúng nangamúyù nangandílà nangangá nanganihág nanganák nanganínu nangapáyud nangapú nangariglár nangasáwa nangatágak nangatúg nangayád
+nangayút nanggángut nanggápù nanggáwas nanghibilín nanghimásà nanghingíʼkì nangháwud nanghíwì nanghúkad nangilugkilúg nangilû nangimít nanginabúhì
+nanginahán nangindiyán nangiskuwát nangismágul nangitngitán nangiwít nangiyawát nangkaán nanglagút nanglakí nangluhâ nangluwâ nanglábaw nanglágum
+nanglákat nanglákaw nanglúp-ad nanglútaw nanglúud nangpanghirushirús nangrilís nangubút nangudkúd nangugát nanguháy nangukasiyún nangulahí
+nangulumpiyú nangulípì nangumirsiyú nangunú nangunúd nangunút nangurús nangusúg nangutút nanguyuán nanguyáb nanguyús nanguyút nangá nangábung nangádyì
+nangágtì nangálut nangálà nangámat nangámyun nangápuy nangáw-it nangáyù nangítà nangíwì nangúguk nangúhà nangúmù nangúrug nangúruy nanibúg-uk
+nanighawák nanihág nanimuyû nanimáhù naningúhà naninuúd nanipíng nanirá nanlampará nanlimúk nanlusúk nanubináhan nanuhupsuhúp nanukirúk nanukiʼdukî
+nanukád nanukúd nanuláy nanungaʼtungâ nanungkáhal nanurúk nanuyû nanág-um nanágbù nanágkù nanágpì nanágsang nanáklà nanám nanámbù nanán-aw nanándà
+nanáp-ung nanápì naníid naníl-is nanít naníw nanúmpà napahatán napahayáng napaháng napaltahán napaluhúd napaláw napalú napangasáwa napatirán napayusán
+napilhungán napirdisiyunán napisâ naplagsután naplástar naplát naprimyuhán napuliyún napulkasán napulás napunyitahán napusilán naputút napágan
+napálung napáng-an napárak napíang napíg-it napítak napúling napúlug napúlù napúnaw napúngag napús-an napús-aw napút-uk napúti napúwak napû narilís
+narinarí narkutikú narán naríng nasab-itán nasagalsalún nasagapán nasaghirán nasagidsirán nasagpaán nasagángat nasahirán nasakbitán nasakitág
+nasaklitán nasaksihán nasampungán nasamâ nasangkarán nasangkilán nasap-ungán nasapdahán nasay-ahán nasayluán nasigpatán nasiklapán nasilawán nasilû
+nasindulán nasinguhán nasiplatán nasipúng nasubrahán nasugát-an nasukam-ágan nasuklatán nasukmagán nasumbagán nasungsungán nasungî nasunlukán
+nasunúgan nasutús nasuyurán nasál-ut nasálup nasámad nasáy-a nasíb nasílag nasíp nasíʼsì nasús natabunán natagaán natagpiyúng nataklubán nataklungán
+nataktakán natalhungán nataliundukán natam-akán natan-awán natandián natap-ingán natap-ungán natapwakán natarán natatsahán natigbasán natikbasán
+natikás natikíu natimahuán nating-ulán natintaán natiplasán natipsingán natudturán natudyukán natukurán natuluán natun-ugán natupaán natupukán
+naturalá natuáb natágak natán-ug natáp-ing natí natínà natíʼtì natúk naugnaúg naugá naugúy nauháng naukasán naukayán nauká naulanán naulián naulî
+naundanán naurásan nautingkayán nautlubán nautás nawasawasá nawihán nawád-ag nawálà nawâ nawúg nawúng nayitlítir nayutâ nayáb-an nayábag nayít nayíts
+naáb-ab naánad naángul naánà naíg-an naúlat naúlit naúrug ngarí ngatanán ngayâ ngibingibí ngihít ngil-arán ngilitá ngilí ngilít ngisingisí ngitungitú
+ngiyán nguhû nguyunguyú ngyáwà ngábil ngánhà ngánì ngáy-an ngáʼngà ngíl-ad ngíslù ngúngù niabáy niabút nialás nibilá nibilí nibíra nidahán nidaúg
+nidaús-us nidaút nidnirán nidnirún nidús nigatíb nigaán nihurús nihít niingún niingúng nikalít nikamán nikinikinuhún nikinikinú nikubû nikupû nikutín
+nikángù nikúbir nilagúk nilakáw nilibághà nilibú nilihukán nilingkurán nilkátir niláb-as nilágat nilámbù nilát-an nilát-ang nilísù nilúng-ag nilútù
+ning-ayún ning-ádtu ning-ágtì ningbíyà ningkubít ninú nipaúlì nipís nirbiyusún nirbiyús niskapí nislagán nisúkul nitapút nitámpà nitúlù niwalís
+niwangniwáng niwniwán niyán niánà niárun niárung niílad niínig niípun niíring niítu nubinahán nugá nukanuká nukanúk nukaún numinahán numinahún
+numinásyun numirú numrár nunsiyú nunút nutimurí nutisyahí nutisyaí nutáns nuugnuúg nuwí nuúg nyuralhiyá nyà nággingly nágmù náhù nákù námù nángkà nánà
+nátù náyun níbir nínung nípà nítù níyun núbù núdul núgbù núrul núsul pa-anán pa-unún paabungán paabungíg paabángan paabútun paagiá paagpaág paagíun
+paakán paangayí paanghalí paanukí paarun-árun paasuhán paasuhí paatubangá paayang-angá paayang-angí paayun-áyun paayupí pabaharán pabakasyuná
+pabalúnan pabatangá pabatangún pabatiʼbatíun pabatiʼbátì pabilín pablikú pablisití pablísir pabriká pabuangbúang paburí pabuyú pabáy-i pabíyà pabút-un
+pad-anán padahanún padakuá padakuán padaliún padamandáman padatuʼdátù padawalá padayunún padiliʼdílì padpád padukturí padukuʼdúkù padád-ag padád-an
+padág-a padák-an padák-i padúg-a padúg-un padúng padúul pag-abánti pag-abúta pag-adúrnu pag-agáwan pag-alágad pag-aláw pag-amurál pag-apíl pag-asál
+pag-ayruplánu pag-idád pag-igû pag-iksplikár pag-ilá pag-imbistigár pag-imbitár pag-impáki pag-insúltu pag-intirbinír pag-inugurár pag-inusára
+pag-inúm pag-iskutínyu pag-iskápu pag-iskúyla pag-isplikár pag-istudiyúg pag-isturyahánay pag-itsapúyra pag-ubír pag-ubú pag-ukit-ukít pag-ukáng
+pag-ulíngun pag-ulî pag-umá pag-umángkun pag-umángkung pag-usbáwan pag-usá pag-ábla pag-ábli pag-ábri pag-ábug pag-ádtu pag-ági pag-álsa pag-ámping
+pag-ándar pag-ánhi pag-áni pag-ántus pag-ányil pag-áplay pag-áswat pag-átras pag-áway pag-áwit pag-áyu pag-ílad pag-ílis pag-ímpurt pag-ínat
+pag-íngkib pag-íntra pag-ístar pag-ítsa pag-íway pag-úling pag-úna pag-úndang pag-únsa pag-úntul pag-úsbaw pag-úswag pag-útas pagaabunuhí pagabantayán
+pagabatunán pagahikít-an pagahitan-awán pagahiʼgahían pagahiʼgáhì pagalantawán pagapák pagaristahán pagarí pagasubáyun pagbalí pagbinatiáy pagbinirá
+pagbinuután pagbinúnal pagbuhî pagbulagáy pagbungád pagbángun pagbása pagbáyaw pagbíyà pagbúhù pagbúngul pagbúrd pagdilî pagdimunstrít pagdinálì
+pagdinúkù pagdispátsar pagdumálà pagdumút pagdá pagdág pagdápit pagdúlug pagdúul paggalíng paggamág paggaugaú paghapít paghiabút paghibalík
+paghidúl-ung paghinunaʼhúnà paghitungúd pagháwà paghíbì paghúbù paghúkad pagininúm pagiyún pagkaalá pagkabatî pagkabayû pagkabuhî pagkabutáng
+pagkabutángs pagkabutíl pagkabágsà pagkabúta pagkabû pagkadakín-as pagkadawát pagkadá pagkadám-ag pagkagalám pagkagalíng pagkagámay pagkagísì
+pagkahibáwu pagkahimabáyi pagkahingatulúg pagkahinugsúg pagkahán-ay pagkahápun pagkahúg pagkakitás pagkakitâ pagkalanganlanganún pagkalingáwg
+pagkalúbag pagkalúng-ag pagkamanggihunaʼhunáun pagkamaút pagkaníbil pagkapalíta pagkaputúl pagkapálung pagkapíang pagkapúʼpù pagkarás pagkasubú
+pagkasyát pagkasíʼsì pagkatarúk pagkatimaán pagkatáwa pagkautukán pagkawálà pagkawâ pagkaíks pagkinabuhî pagkinaugalingún pagkulúng pagkupút
+pagká-in-n pagkáb-ut pagkáung pagkúlù pagkúntrul pagkúpil pagkúraw paglabáy paglahús paglangúy paglinimpiyá paglinúbù paglulagúndà paglíkù paglúbag
+paglún paglúng-ag paglútì pagmayâ pagminahaláy pagminatarúng pagpabayáng pagpabulán pagpabutúg pagpabúy pagpadakúp pagpadalá pagpaduás pagpaduúl
+pagpagutúm pagpaguwâ pagpagáhì pagpagúna pagpahalúnà pagpahilúnà pagpahulám pagpaingún pagpakahilúm pagpakamaguláng pagpakamatáy pagpakasalâ
+pagpakig-atúbang pagpakig-ingun-ingún pagpakig-úlì pagpakiluúy pagpakulúng pagpalupád pagpalusút pagpamalít pagpamantálà pagpamulá pagpamutáng
+pagpanagág pagpangabáyù pagpangasáwa pagpanghikáp pagpanghimakák pagpanghupáw pagpangindiksiyún pagpanglabá pagpanglimpiyú pagpangmík-ap pagpangutút
+pagpangyám-id pagpanimátì pagpanipís pagpanugál pagpanáhà pagpapaháwà pagpapalít pagpasagád pagpasipálà pagpasugút pagpasulúd pagpasúkul pagpatán-aw
+pagpatín-aw pagpatúg-an pagpatúy-ud pagpaupirá pagpawálà pagpinugúng pagpinás-ag pagrisayít pagsabák pagsabút pagsawúp pagsinabtanáy pagsinakáy
+pagsákit pagsálup pagsúd pagsúka pagtabakû pagtinán-aw pagtulún-an pagtunúb pagtábun pagtárug pagtúbù pagtúg pagtúg-an pagtúgut pagulaún pagunauná
+pagupák pagustuí pagwápa pagá-an pagán pagáng pagáns pagáw pagúha pagúhun pagúl-a pagúl-un pagút pahangín pahawín pahibaluá pahibáw-a pahilúmun
+pahimulús pahirán pahitán pahiubús pahiulián pahiulií pahiyumán pahiyúm pahugpahúg pahutpahút pahutá pahutí pahuwayún pahák paháta paháw paháwà pahína
+pahírag pahírig pahít pahúlì pahúng pahút pahúy pailá paingús paintrahá painúm paisán pakabuhíun pakabuntagán pakabuntagí pakabutabungulí pakalitán
+pakamanggiún pakamauhún pakamátyun pakapiní pakarahayá pakarahayán pakasbahún pakasád-un pakatam-ísun pakaugmaí pakauwáw pakibahúg pakig-áway
+pakigdáit pakigkalígù pakigkítà pakiglákaw pakigsumbagáy pakilimús pakisabáw pakitaʼkítà paklía paksiyún paksíun pakupák pakuratán pakuratí pakutasí
+pakuʼpákù paká-ay pakáb-un pakán-a pakáng pakása pakát pakíg-an pakíg-i pakíra pakít-ag pakít-ug pakíting pakítu pakítà pakî pakúg pakúma pakúsug
+pakúta pakû pal-áki palaangkanán palaawáy palabaní palabihí palabihíg palabihún palabilabihún palabilabíi palabií palabiíg palabunún palabuyá palabás
+palabáy paladpalád paladyawí palagupák palagútun palaihî palainán palakpalák palakulún palakupák palakâ palamiʼlámì palanás palapási palastár
+palatyanán palatá palawán palaín palaʼpálà palikiún palingpalíng palinpinún palisán palitá palitán palitáw palití palitún paliwatán paliwatún paliyá
+paliyú paliás palpagú palpará palsipikasiyún palubatán palugarán palumalumahún palumalumág palunisí paluwahá paluáp paluún palábad palábaw palábi
+palág paláha palákat palátu paláun paláw-a paláwir paláwum paláʼpà palíhan palípat palís palít palíyang palíʼpì palî palúg palúng palús palúsa palúy
+pamahawbaháw pamakák pamaláy pamalígyà pamanhunún pamarúg pamasángil pamatía pamatíun pamatú pamaúlì pamaʼbáan pambáy pamilí pamilúk pamisliún
+pamitután pampamán pampangá pamugás pamuhawpuháw pamuhíg pamulitiká pamulitikú pamulúg pamád-i pamáda památì pamául pamíntì pamúg pamúhat pamúlung
+pamúnga pamúnù pan-n pan-násud pan-úm-an panabákù panabún panag-agáwan panag-amígu panag-íngnan panagbángì panagbúngul panaghigalaáy panaghigugmaáy
+panaghinigugmaáy panaghuyhúy panaglantúgì panagpúyù panagsaán panagtiáyun panagtágbù panagtígì panagána panagáng panahaʼtáhà panahî panahúm panahún
+panahúng panakyurán panakít panakúp panalagsaí panalapî panalganán panalá panamá panamílit panan-áwun pananúm panapú panapút panapúy panatikú
+panawagtawág panawganán panawáy panaún pandayán pandaút pandungúg pang-ádlaw pang-ápud pang-úsa pangabagáhan pangabúghu pangadyiún pangalasáw-un
+pangalyúpù pangaláyà pangalígù pangalímyun pangamahán pangamután pangamá pangamút pangamúyù pangantihán panganák pangasaw-unún pangasinán pangasábà
+pangasáw-a pangasáw-un pangatubángun pangdáut panggalatúk panggás panggím panghimaraútun panghingíʼkì pangidarún pangilugkilúg pangilyúpù pangilába
+pangilúng panginabuhía panginabúhì panginahán panginúm pangisí pangitáan pangitáun pangkaʼpángkà panglilúng panglúhud pangpangúng pangpánga
+pangukasiyún pangulahí pangulbaán panguláng pangumbirá pangumustaháy pangumá pangusî pangusúg pangután-un pangután-ung pangutáw panguyáb pangyáwan
+pangá pangábang pangádyì pangág pangágaw pangágud pangálut pangánay pangáyaw pangáyug pangáyù pangíhì pangílad pangísdà pangítà pangíʼkì pangúg
+pangúhag pangúhà pangúrug pangút panig-ingún panig-íngnan panighawakí paniktikág panimaláy panimalús panimawús panimbakú panimuyû paningamután
+paninglunún paningúd paningúhà panirbisiyú panirá paniíl panlabá panlihuklihúk panlimpiyú panlumayaganán panlútù pansayán pantalán pantalún pantilít
+pantiyún panubâ panubíg panukád panukú panukúd panukús panulayún panultihún panulát panuláy panulúd panumbalíng panungaʼtúngà panunúd panupí panuwát
+panuyû panyulún panábu panábì panág-ay panág-ing panág-n panágnà panálang panám-ut panán-aw panánggì panángkù panáp-ung panápì panáy panâ paníd-ig
+panígù paníid panín-n panúd-an panúgal panúig panúklì panúksù panún panút papagbút-un papangasáwa papilíw papirí papriká papulaspúlas papusaún papáit
+papán papíla papílis papúy-un parabulá parabír paradahán paragparág paragû parahán paralisahún paralitikú parapará parapín parapú parasparasán
+parasparasún parasparás parayganáy parinhayít parisún parití parián pariʼpárì parliyamínt parmasyutiká parmasyutikú parpár partayím partisipasiyún
+partisiyunún partisiyún paruyparúy paruʼpárù parák parát paráw paráy paríd parúk parús pas-ánun pasagdahán pasagdahí pasagdikú pasahiruán pasahán
+pasakitsákit pasakití pasakpasaká pasakpasák pasaníb pasawán pasiatáb pasidungúg pasignunút pasigpatí pasigustuhí pasigustuá pasimikún pasingitún
+pasipikú pasipád-i pasitíb pasiuná pasiyú pasiúyun paskanán paskuwás paslayít paspalúm paspasanán paspurú pastidiyú pastilág pastilán pastiláng
+pastuhán pasturíng pastúr pasubraág pasuguʼsúgù pasukuʼsúkù pasungán pasurúyun pasá pasáhi pasáwi pasíaw pasíg pasî pasúk pasúla pasúlit pat-akpat-aká
+pat-úlan patadlaság patakaí patakpatakún patakpaták pataypatáyun patig-atíg-a patigáyun patikán patilubtilúb patin-áwig patipatí patiplasá patrabahúun
+patrún patubagtúbag patubíg patugatugá patugá patuhúun patuktuká patulugtúlug patulús patun-ugí patungpatúng patuúhun patuʼpátù patyanáy patyunún
+patákà patánì patásun patáw patáy patáyan patáyg patí patíg patínga patís patúbung patúbù patúk patúla paubaná paubaní paubanún paugmaán paulaní
+paulíun paumuy-umúy paurúsan pawúg payadpayád payanpayán payir-áwtun payn-ápul payr-awút payr-áwtun payramíd paytunún payudpayúd payuhutá payungpayúng
+payág payás payát payâ payíb payín payít payî payúd payús paábut paígù país paít paúb-a paúd paúlì paún paúruy paʼpáun philippinús physalís phíl-am
+pid-úki pidikáb pidirasiyún pidistál pidlasút pidúng pidúy pig-itún pig-íta pig-ítan pig-útan pig-útun pigalá pigirí pigisá pigsanán pigurín pigâ
+pigíng pigís pigít pigús pihará pihigún pihák piháw pihíg pihíng pihúk pik-ápa pikaspikás pikatá pikatán pikuʼpíkù piká pikát pikî pikún pikúy pil-ápi
+pilahún pilantrupú pilapilán pilawán pilayís pilikpilikún pilikpilík pilikulá pilimún pilipíns pilisí piliunún pilián piliáy pilusupú piluá piluún
+piluʼpilû pilá pilápil piláw piláy pilía pilíi pilíik pilík pilípul pilís pilít pilíun pilúk pilús pilû pinaakág pinaakán pinabahág pinabúkal
+pinadulút pinadungû pinahitán pinahiyumán pinainúm pinakítà pinalabí pinalayáw pinalaán pinalitáy pinalutáw pinalánggà pinalít pinalús pinanganák
+pinangitáng pinangáyù pinangítà pinasúgù pinatahî pinatbátir pinatisán pinatúbù pinatúyù pinaurúsan pinaán pindulú pindulúm pindulún pindía pinggahán
+pinggiríng pingkíun pinguspingús pinguypingúy pingák pingáy pingís pinihíg pinilián piniliáy piniluán pinilyuhún pinirasú pinirá pinirásung pinisilín
+pinislitán pinisíng pinisún pinitinsiyá pinitík pinkúsyun pinnatá pinnatúm pinsiyún pinugián pinugsanáy pinugús pinuhán pinuluhú pinulungán pinunitán
+pinunít pinupinú pinusû pinutús pinuy-ánan pinyahán pinyalán pinád-an pinán-an pináng-an pinánggà pinángkù pinánà pinápul pinás-an pináy piníd piníg
+piníl-an pinísì pinútì pinúy pinúʼpù pipilá pipisún pipturús piratpirát pirdigún pirdisiyún pirdún pirgulá pirigpiríg pirigrinasiyún pirigulá pirmihág
+pirpituwá pirsigihá pirst-íri pirsunalún pirukpirúk piruypirúy piryudikú piryudikúy pirá pirát pirís pirú pirúg pirúk pisakpisák pisamí pisarún pisaá
+pislangû pislayít pistayím pistihún pistulaháy pisukút pisuná pisuní pisán pisát pisáw pisík pisúk pisún pisút pisû pitibút pitikút pitiminí pitisiyún
+pitií pitlagúng pitlurán pitrumáks pitsipitsihún pitukpitukún pitukpitúk pitupitú piták pitâ pití pitík pitísyun pitíw pitú pitúk pitút pitúy piutpiút
+piyadpiyád piyatpiyát piyák piyí piyís piyúks piyún piáng piít piúg piút piʼpíun plagritrít plantasiyún plantilyahá plantsaduhún plantsahán plantsahún
+planíng plastár platík platún play-awí playíng playís playít plirayíd plurdilís plurinsiyú plurisín plurlídir plág-in plámir pláwir pláyir plíbul
+plísir plíyir plúral pransiyá prawúd praybasí praymarí prayíd prayís pribilihiyú pribilíds pribinihí pribinihíg pridiktár priguntahún primiyú
+prinsipalí prinsipí prinátal priparahá priparasiyún pripatín prisidinsiyá prisidiyuhún prisidiyú prisidiyúm prisidínt prisintár prisiyún priskripsiyún
+pristihiyú prisuhán prisyunún prisírb pritindír prubahán prubidinsiyá prubinsiyá prubisyunalí prubisúng prubitsahí prubísyun pruduksiyún prudyúsir
+pruklamasiyún prumusiyún prumúsyun prumút prumútir prupisiyún prupiyú prupursiyún prupusisiyún prupísyun prusikusiyún prusisiyún prusísyun prutihián
+prutiksiyuní prutiksiyún prákul prísir prísyun príwar príwur psidiúm publasiyún publasyunún publikasiyún publikás publikú pubrihún pudlungá pudáy
+pudúy pug-úkun pugarán pugaá pugispugís pugsanán pugsanáy pugsunún pugudpugúd pugurún pugás pugáwù pugún pugúng pugús pugút puhalí puháw puhún
+puk-úngi puksía puká pukák pukás pukáy pukúy pukû pul-ánun pul-úngan pul-úngi pulahí pulahún pulangán pulapulá pulaspulás pulasí pulasún pulawán
+pulburá pulburún pulgadahán pulgasún pulhawús pulihí pulitikahí pulitiká pulitikú pulpitú pultahán pulugún pulukúy pulun-anán pulungún pulupúsil
+puluy-ánan puluán pulyitú pulyuhún pulá pulákì pulángkì pulángì puláw-as puláy pulíkì pulíng pulís pulúg pulún-an pulún-un pulús pumapaák pumipilî
+pumupúyù pun-unún pundahán pundasiyunán pundasiyún pundihán pundár punganguhán pungasî pungaʼpungâ pungutpungút pungá pungág pungáw pungún punitá
+punitún punsiyú punsiyún punugrapú punáw punít punúg punúk punû puphuáy pupulasiyún pur-abír purbisúng purdiyús purgahún purigít purikít purirít
+purmalín purmidiyú purmulahán purmulá purmísyun pursísyun purtipayíb puruhán puruspurús puráy purâ purín purúkù pus-únun pus-úpis pusilpúsil pusilá
+pusilún pusisiyún pusitíb pusiyún puspurít puspurú pust-úpis pusutpusút pusuʼpúsù pusáw pusâ pusít pusút put-únga putaputá putiká putiún putputún
+putugrapikú putugrapú putukputúk putulpútul putuputú putustát puták putíg putík putî putúd putús puwasá puwá puwák puwí puwís puwít puy-anán puyasút
+puypúyun puyuʼpúyù puyá puyáy puyínt puyít puyúk puyû puʼpúa puʼpúun pwirsahá pwirsahág pyahúk pyangâ pyangúk pyangút pyarún pyasút pyungkúi pyásà
+pyúngkù pá-l-un pád-an pád-i pád-un páding pádir pág-uk págal págyà páhù pák-an pák-ap pák-il pákal páking páklì páksì pákul pál-ak pálsy-walsy pán-an
+pán-us pánggà pángkà pángkì pángkù pánil pányù pápal párì párù pás-an pásil pásyun pásù pát-ud pátir pátul pátyun pátyù pátà páw-ak páw-ang páwir
+páwul páwà páy-ut píar píbur píd-uk pídal pídir pídlà píg-ut pígsà píi píis pík-ap píking píl-am píl-ap píl-un pílir pílì pín-ut píndì píng-it píngkì
+pínul pípar pípir pípì pírul písil píslà písngà písngì písngù písul písì pít-un pít-us píting pítir pítlà pítsil pítsir pítul púdul púdyut púg-ag
+púg-aw púg-uk púgul púk-ung púkgù púkir púksì púkì púl-an púlang púlhù púlir pún-an pún-ig púng-ul púngal púngil púngkù púngì púnung púnà púpù púrang
+púril pús-un púsdù púsgù púsir púsngà púsù pútlì púy-an púy-i púyung rabaná rabanít rabanús rabatikúng rabunít radiyú radiyús ramí ramún ran-abáwut
+ransiyú rapiduhá rapidú rapíd raríng rasiyún raspahán rasyunán rasún rasúng rat-a-tát-tat ratatát ratipikahán rawunrawún rayumahún rayuíks rayís rayít
+raúk rhapís rhiná rhipidurá riaksiyuní riaksiyún ribilí ribisiyún ribulusiyún ribunít ribyú ribílyun ribírb ridiyú ridyistrár ridyistír ridyistír-ub
+ridyistír-up ridyuyridyúy ridyús right-hánd-man riglahún rigudún rigulasiyún rihistrár rikisisiyún rikiyím riklamasiyún riklimísyun riktahún
+riktanggulú rikuduhán rikuhirún rikumindasiyún rikumindár rikunsidirasiyún rikunusihún rikwisasiyún rikwisisiyún rikwisísyun rikábir rikáp rikúbir
+rilasiyún rilihiyún rilisiyún rilák riláks rilí rilídyun rilíp rilú rilús rimatsía rimidiyuháy rimidiyú rimín rimút rindirpís rindír ringbírir
+rinubuháy riparasiyún ripariá ripirí ripitihá ripitisiyún riplihún ripliksiyún riplán ripridiyirítur ripridyirítur riprisintasiyún riprisintár riprán
+ripubliká ripán ripúrt rirayít risibihá risibihún risibí risidinsiyá risidín risidíns risintár risipí risistinsiyá rispitahán rispitaí rispundihí
+ristár risulusiyún risuriksiyún risíb risís ritrít ritubahún ritátsir ritáyir ritílir ritúrn riurganisahún riurganisasiyún riyúnyun riáy rubí
+rud-áylan ruhí rulirún rumantiká rumantikú rumbuhá rumphií rumulú rusaryuhán rusaryuán rutisiyún rábir rák-an rák-in ránir rápir rásyun rátsar ríbal
+rídyun rínyun rísir rúlir rún-in rúral rúyal sab-áyi sab-ítan sab-úyig sabadú sabakán sabaná sabará sabaán sabiláy sabtunún sabunán saburán sabutahíun
+sabwagáy sabád sabát sabáw sabáwng sabáy sabíd sabín sabúg sabún sadiyâ sadlayín sadpanán sadsarún sadúk sag-iláy sag-ulúhun sag-úba sag-úban sag-úbun
+sag-úlu sagahirá sagahíd sagalák sagangsangún sagangát sagatâ sagbayán sagingsagíng sagingán sagipút sagisihún sagisí sagmukû sagmuyû sagnunút
+sagubangún sagubáng sagukúy sagulságul sagumáyun sagupún sagurá sagutsutún sagábal sagáng sagáʼsà sagú sagúm-ut sagúntù sagúp sagús sagúy sahúy
+sak-absúrbir sak-ángi sakapî sakayán sakayáng sakaún sakitsakít sakitán saklawún saklubí sakmalá saknaá saknaág sakrilihiyú saksupún sakubán sakutíng
+sakuʼsakû sakyanán sakyanáng saká sakáb sakát sakáy sakáyg sakáys sakít sakúb sakúm sal-aksal-ákan sal-aksál-ak sal-angsal-ánga sal-angsal-ángun
+sal-angsál-ang sal-utsál-ut sal-ángi sal-úba sal-úbig salabtunún salabát salahán salahíd salakyanán salakán salakút salamabít salamabíts salamagán
+salaminsalamín salamâ salamín salamíng salapangún salapáng salapát salapî salarí salasá salawákì salawáyun salaysaláy salaán salbahá salbasiyún salbár
+salbídyun salguhán salibág salibáy salibút saligsalíg salikwayí salikwaút salikyaúb salikyáuba salimuáng salindyír saling-uwáng salingawá salingayá
+salingtuúd salingáy salintuúd saliníg salip-ánga salipî salipúd saliát saliáy saliút-ut salukút salumabít salumabíts salumagán salupá saluwákì
+saluʼsalúun saluʼsálù salwákì salág-un salágmà salántà saláy salâ salíd-ay salíg-ang salíg-ay salíid salíit salík salín salíng-it salíp-ang salíp-it
+salíp-ut salípnù salít salúg salún salúp salúwal salúʼsù sam-ángun sam-íra samalabít samalabíts samarán samarún samaʼsamâ sambahán sambará sambiláy
+sambirí sambágul samiá sampadáy sampalitá sampalungún sampalíng sampalúng samparáy samparíng sampilaá sampilaún sampiláy sampilâ sampiráy sampiyád
+sampiyún sampungún sampuraduhún sampurá sampágà samuksamuká samuksamukún samukán samukín samungsamúng samuyáw samád samán samáw samáy samî samú samúal
+samút san-ántun sandanán sandanáy sandanún sandayúng sandulúy sanduʼsándù sandúgù sang-áya sangasangá sangburán sanggabún sanggulí sanggután sanggákà
+sanggía sanggíun sangkayúd sangkiyúd sangkiíg sangkuriyúng sanglahún sangláyun sangá sangáy sangíg sangúwal sangû sanitún sanlahún sanpípar sansiyút
+santisimá santisimú santisiyám santubúd santulún santítù sanuúy sanuʼsanû saná sanád sanág saníng sanínà sanít sanú sap-ángun sap-úngan sap-úngi
+sapayán sapihá sapilís sapinít sapiráy sapiríng sapirú sapití sapsiyútir sapuhá sapután sapák sapáy sapâ sapía sapín sapú sapúd sapún sapút sarapín
+sariʼsaríun sariʼsárì saruksarúk saráp sarâ saríng sarúk saság satanás satuí satín saularís saulián saulî saulú sauridá sawalí sawihán sawilík sawá
+sawád sawáy sawí sawúg sawúm sawúy sayamís sayantipikú sayaʼsayâ sayhanán sayid-áwut sayitsíing saylanán saylinsír sayluí sayuhún sayunsáyun sayusayú
+sayáb sayád sayág sayíd sayín sayín-up sayís sayít sayú sayúg sayúkmù sayún sayúp saág saáng saúd saúp shing-á-ling shábbily siawán sibakúng sibatún
+sibiká sibikú sibilisasiyún sibilsíbil sibilánt sibin-ilíbin sibintiít sibutá sibuyasán sibuyíng sibá sibág sibát sibín-ap sibít sibú sid-ukún
+sidasidá sidhawús sidihí sidlakán sidsarún sidsirán sidulá sidí sidíngs sigabú sigarít sigaún sigingsigíng sigáy sigún sihág sihúd sikadsikád sikawalú
+sikaʼsikaún sikaʼsikâ sikbutá sikilgrúbir siklahún siklatán siklatún siks-uklák siksiyún sikuhán sikwalú sikyurití sikâ sikí sikún sikúy sil-íta
+silabá silabán silabí silabún silangán silanís silibrasiyún silibrár siliksiyún silimán silinganán silinsiyú silirí silungsilungán silungsilúng
+silupín silá siláb silág siláy silíb silíd silík-an silín silís simalá simanahún simarún simaʼsimâ simbahán simbakú simbulú similyahán similyahún
+simirísir simpatiká simpatikú simpiyís simpís simuʼsimû simáng simík simúd simún sinabunán sinadiyáp sinagíng sinagúp sinahán sinakúng sinamuksamúk
+sinamáy sinamún sinanggián sinangláyun sinaryuhán sinayawán sinayawáng sindalanán sindalanún sindalán sing-alíng sing-áli singdalán singgalúng
+singgawúng singilugún singkamás singkuhún singkurúng singkuúng singkwintahún singlunún singulú singutún singán singî singút sinibsibán sinibát sinihán
+sinilihán sinilián sinimaná sinintabús sinsilyúi sinsitíb sinsiyá sinsiyúi sintimintál sintimirúy sintimiyút sintimiyúy sintimús sintinsiyá sintudyís
+sinturiyún sinturún sintún sinud-anán sinudlayán sinugbuanún sinukmagáy sinukúd sinulatán sinulnganáy sinultihán sinultiháng sinultián sinulát sinulúg
+sinumbagáy sinumpayán sinursihán sinusitís sinuwatán sinuwát sinyurahún sinyuritahún sinyurituhún sinyurún sinágul sinák-an sinákul sinánggì sinátì
+siní sinínà sinún sip-unún sipakún siparasiyún sipará sipilín sipilís sipií siptimú sipungá sipák sipát sipî sipú sipúy sirahán sirahún sirapín
+sirbisaháy siriníd siripún sirkulasiyún sirkulú sirkumpirinsiyá sirkumstansiyá sirtipikít sirtipáy sirulún sirumsirúm sirá sirás siríp sirúk sirû
+sisalaná sisariyán sisiyún sisí sisíg sisíp sisúy sitarí sitasiyún sitlayít sitsarú sitsarún sitwasiyún sitún siutsiút siwakúg siwitsiwít siwág siwít
+siyutsiyút siyá siyág siyám siyáp siyás siyát siyáy siyín siyún siyúng siyút siák siákù siáng siáw siáy-i siáy-is sií siín siʼsían siʼsíun sluwán
+smáll-arm snárlingly striatá subangán subarún subdibísyun subidahún subirán subiʼsubiá subiʼsubií subiʼsubî sublíun subád subán-un subáyun subâ subíng
+subû sud-anún sud-ána sud-úngun sudiyâ sudlanán sudlunún sudláyun sugabiní sugabín sugahá sugalí sugamák sugapâ sugatâ sugaʼsugâ sugkáyun sugsúg sugâ
+sugí sugúb sugúng sugút suhirán suhupsuhúp suhutún suhíd suhî suhúp suikún sukalú sukarán sukaán sukaʼsúkà sukdanán sukihán sukipí sukitsukitún
+sukitsukít sukitá sukmagáy sukutsukút sukwahî sukád sukám-ag sukíp sukít sukúd sukút sukû sul-ungsúl-ung sul-utsúl-ut sul-ánun sul-úbi sul-útag
+sulaimán sulampatíd sulatán sulatí sulatúk sulatún sulayán sulayí sulbarán sulbár sulibág sulimáw sulirán sulisilít sulitán sulnganáy sultíun suluguún
+suluksulúk sulurán sulusiyún suluwíst suláb sulág sulágmà sulámbì sulánggà sulát suláw suláy suláyun sulâ sulíb sulíp-it sulít sulúd sulúg sulúl-an
+sulúm sulúp sum-úka sumagáng sumalabít sumalabíts sumatí sumatín sumbagayún sumbagáy sumbalihúk sumbalikún sumbalík sumbalíng sumbanán sumbanáng
+sumbanún sumbuhán sumitihán sumpákì sumpáyun sumáhì sumálà sumángil sumát sumú sun-arún sun-úta sun-úti sunaúp sundanún sundiáls sung-anáy sung-unún
+sungagún sungasúng sungisúk sungkarán sungkiúb sungkurán sungsungún sungád sungág sungáyun sungú sunlukún sunlután sunsuít sunugán sunúb sunúd sunúy
+supaksupák supirbisahí supirbisarí supirbisiyún supirbísyun suplír suprír supsupún supurtahán supurtár supíng supú supút surabán surangsurangá
+surangsuráng surdyirí suriksurík suringíw surupán surupún surúyg sus-anán susisusí suskrisiyún suspindihún suspindirún suspindír sustansiyá sustinihán
+sustinihí susuhún susyalayít susún susút sutanán sutúy suwaʼsuwâ suwáb suwát suwáy suwâ suwíts suyúd suík suúd suúk suún suúng suúp suʼsúun swakán
+swildúi swinísh swip-ístik swirtihún swágir swákì swíbil swípir swítir syampín syapirún syarpsyútir syinsiyá syintipikú syukáng syápul syápù syátir
+syáwir syúgar syútir sáb-ag sáb-it sábal sábul sábà sád-an sád-ang sád-ay sád-ung ság-ub ságpà ságpù ságul ságà sáhà sáhì sáhù sák-an sák-ang sák-un
+sákir sáknà sákul sál-ing sál-ub sálpù sám-ang sám-id sámar sáming sámir sán-glas sán-ut sánggì sángil sángkà sángkù sángì sáp-ig sápang sáplì sáplù
+sápul sápyà sápì sául sáw-id sáw-it sáwang sáwil sáylà síbang síbung síd-ing síd-uk síg-ang síg-id sígù síhì síkdù sím-ung símpì símyun símà sín-u
+síndà síng-al síng-aw síngir síngpì síp-un síp-ut síping sípir síplà sípung sípur sípà síril sísar sísyun síu súblì súbung súd-an súd-ang súd-ip
+súd-uk súd-ung súgal súgpà súgpù súgù súhul súhà súk-un súklì súknà súkul súkà súkì súl-ub súl-un súlpà súlyà súm-uk súm-ul súmil súmpà súmpù sún-ad
+sún-an sún-ig sún-uk sún-un sún-ut súng-un súngil súngkà súngkù súngì súnù súpil súrù súsir súwal súylà súyà taastaás tabagák tabakún-an tabangá
+tabangán tabanáw tabawúng tabikúng tabilí tabilúng tabilús tabirnakulú tabirá tabisáy tabián tabiáy tabiʼtábì tabugtabúg tabugúk tabukáw tabukún
+tabunúk tabunús tabuán tabuʼtábù tabák tabák-un tabákù tabál-ak tabángkà tabángkù tabâ tabía tabíbì tabíd tabíg tabígì tabî tabúdyus tabúk tabún
+tadiyáw tadiyâ tadlungán tadtarán tadyúʼtù tag-antag-ánun tag-antág-an tag-ingúg tag-iyáhan tag-usâ tag-ánun tag-íya tag-útsu tagaanán tagahawák
+tagaktagaká tagaktagák tagaliúg taganás tagaranán tagatáas tagaámù tagaátù tagbabayín-an tagbagú tagbaláy tagbayahún tagbayá tagbayí tagbayín-an
+tagbuʼtágbù tagdanáy tagdiyís tagdugáy tagduhá tagdákù taggabií tagidiyút tagidúkù tagimatahún tagimatá taglakín-an taglalakín-an taglágyù tagmanákù
+tagmayá tagmúgnà tagnapúlù tagnipâ tagpilahún tagpiláw tagpúyù tagsalâ tagsatagsaún tagsaún tagsikán tagsukún tagtukúd tagudtagurún tagudtagúd tagukán
+tagukún tagulhusún tagurán tagutungán taguʼtaguáy taguʼtágù taguʼtúun tagád tagák tagám tagáw tagâ tagí-n tagílpù tagíʼtì tagúi tagúk tagúl-ul
+tagúp-at tagúʼtù tahalí tahirigá tahiríg tahiá tahián tahiún tahudtahúd tahupún tahuráy tahurí tahuyún tahuʼtáhù tahán tahâ tahî tahúm tahúp tahúy
+tahû tailgatíng taitaí tak-angánan tak-ánun tak-úpi takabá takamtakám takamá takarán takdanán takigrapú takiáng taklabá taksanán taksikáb taktakún
+taktikahá taktiká takubán takulingún takulíng takurî takuyán taká takád takág takám takílpù takín takíp takúb takúg takún takúp takús talabá
+talagabúng talagaán talagbagú talagsaún talagsaúng talagúy talalák talamáyun talan-áwun talandaán talandugún talangígù talatalá talawán talaytáyun
+talayúng talhanán talibutú talibúd taligamâ taligmatá talikiʼtikî talikálà talikúd talinugû talinuʼtinû taliná talinúg-an talisáyun talisík taliwád-a
+taliwálà taliwâ taliyúk talubíg talulú talumús talungtalúng talungán talupî talusî taluút taluʼtaluán taluʼtalû talá taláy taláyun talíis talís
+talíʼtì talún talúng talúʼtù tamalâ tamarinduhún tamarán tamaráw tamarínd tamarínds tamarúng tamasák tambagísà tambakán tambaliyúg tambalúʼlù tambawú
+tambaúlì tambiráy tambukáʼkà tambulingáw tambulá tamburín tambúlì tamdanán tamhangán tamilî tampalingún tampalíng tampalúng tamparusún tamparáy
+tamparús tampihák tampikás tampirihá tampirí tampuhán tampuháy tampulúng tampuúg tampuúk tampía tampípì tampúng tamtám tamulû tamád tamíng tamúd tamúy
+tan-áwa tan-áwag tan-áwun tan-úgi tanariús tandugún tandía tangalí tangdayán tangduʼtángdù tanghirí tanghágà tangilún tangiá tangkalû tangkihúd
+tangkiyú tangkubán tangkúgù tangsuʼtángsù tangtangíg tangunán tangáy tangís tangî tangú tangúd tangúl-ul taniagún taniág tantiyahá tantiyá tantíyar
+tanukún tanumí tanungán tanurí tanán tanáng tanúd tanúg tanúk tanúm tap-anán tap-áni tapahán taparán taparí tapdagán tapdagáy tapdawún taphanán
+tapigás tapihún tapirí tapiún taplanán tapnátsir taptanán tapukû tapulán tapuláng tapurúk tapusúk tapyahán tapyanán tapá tapád tapás tapát tapí
+tapín-an tapún tapún-ug tapút tapúy taraktarák taraltáral tarantár taringtaríng tariún tarpaulín taruktarúk tarungtarúng tarák tarás tarâ taría taríi
+tarík taríkì tarúg tasasiyún tasiá taslakán tasíng tatuhán tatuwá taták tatû taudtaurán taudtaurí taudtaúd tawatawá tawugtawúg tawá tawág tawák tawás
+tay-úga tayakán tayaún tayaúng tayim-áwut tayimkípir taytáyana tayám tayâ tayíd tayíls tayím tayíms tayúdyan tayúpì tayúʼtù taán taás taáy taún taʼtáa
+taʼtáun thumbnaíls tibadtibarán tibadtibád tibalás tiblanán tibugún tibukulá tibulí tibuágsà tibuúk tibuʼtibû tibwanáy tibwágsà tibás tibâ tibúd
+tibúg-uk tibúk-a tibû tidisín tidáng tig-abúd tig-akuakú tig-anhián tigayún tigbaláyun tigbáyun tiggakús tighayaán tighayaún tighayâ tighulúg tigibá
+tigidíg tigihún tiglampasú tiglayúg tiglilimpiyú tigliúm tigmantálà tigmanún tigmayá tigpaabilidaráy tigpamáʼbà tigás tigía tigíb tigíun tihibí
+tihikán tihiʼtihî tihulá tihulí tihád tiháp tiháw tihíb tihík tiiltíil tiilá tiilán tiiláns tik-ibís tikabtikáb tikangá tikarúy tikasirú tikasá
+tikasán tikawtikáw tikay-ánga tikaʼtíkà tikiltíkil tikiú tikluhúd tikmiʼtíkmì tikniká tiknikú tiknikúlur tiknulúdyi tiktikán tikubû tikulúb tiká tikáb
+tikág tikálbù tikáw tikáwg tikáwng tikáy tikáy-ang tikíg tikî tikúb tikúd tikúg tikúkà tikúng tikús tikúʼkù til-ági tiladtilád tilagák tilangû tilapiá
+tilapí tilarán tilaubún tilawí tilaúb tilibísyun tiligrapikú tiligrapú tilimád-un tilingtilingá tilingtilíng tilipunuhí tilipunú tilitayíp tiluríng
+tilábhù tilád tilámbù tilán tiláw tilíik tilíis tilím tilún tilús timan-anáy timaúd timaʼtimâ timbangán timbangáng timbarúk timbayahún timbayâ
+timiʼtimî timpasáw timtísyun timuní timurí timuún timuʼtimû timán-i timán-ig timáng timáwà timík timî timún timús timû tin-áwun tin-ídyir tinabakû
+tinadiyáw tinagawúg tinagdanáy tinaguʼtagû tinagád tinagúp-at tinahián tinakgusán tinambaná tinamúd tinan-awán tinan-úgan tinanúk tinanúm tinap-ánan
+tindugún tindír ting-amihán ting-aní ting-inít ting-íksam ting-úwan tingaláw tingalíy tingbanán tingbanáy tingbitáy tingbungá tingbáhà tinggalúng
+tingganáy tinggaʼtínggà tinggutúm tinghabagát tinghangín tinghuláw tinghuwáw tinghágà tingkalû tingkaún tingkirí tingkiyú tingkubû tinglusád
+tingpamungá tingpamúhì tingsánggì tingsíi tingubá tingág tingáʼngà tingâ tingí tingúb tingúhà tinib-anáy tininuúd tinisán tiniíl tinsiyún tintasiyún
+tintiruhán tinubagán tinubuán tinud-anáy tinukmaán tinulutulú tinungâ tinuntuhán tinuntuhí tinunuán tinutukán tinutuwá tinuuráy tinuwatuwá tinuíg
+tinuʼtinû tináng-ug tináy tinâ tinúd-ay tinúd-un tinúlù tinúmpì tinún-an tinún-ang tinúyù tipaká tipanú tipasiún tipasák tipasáw tipasî tipuhán tipukû
+tipun-úga tipuntipún tipák tipál-u tipás tipáy tipía tipík tipúg-uk tipúk tipúk-ul tipún-ug tipúy tiradurá tirasís tiriktirík tiriríng tirminitún
+tirminá tirminísyun tirminít tirminú tirmpípar tirsiyá tirsiyú tirungán tiruráy tirusá tirús tirúy tisikú tispípar tistár tisáy tisúk tisún tisúy
+titanús tituluhán titulú titurún titíp tiudtiúd tiwasá tiwaság tiwasí tiwás tiyaá tiyán tiyâ tiyû tiád tiáyun tiíd tiíl tiíya tiúk tiús-us trabahuún
+trabilíng trabilírs tradisiyún trahidiyá traktrák trangkahán transaksiyún transmísyun transmítir transpigurasiyún transpurtasiyún trapikú trapuhá
+traspirí trayanggulá trayanggulú traydúr trayintay-útsu tribusún tridayminsiyún triphasiá tris-adús tris-idús trisahiyú trisikulú trisún triyanggulú
+trubinayís trupikú trupiyú tráyal tríd-in trídir trísir trúbul tsalít tsampiyún tsapirún tsarití tsarmingún tsaynamút tsidíng tsik-awút tsikalâ tsikâ
+tsikút tsipí tsipún tsitsarunún tsitsarún tsukulít tsukí tsupaún tsupâ tsupún tsík-ap tsíkir tsísir tsíʼtsà tsù tsúkir tubagtubagá tubagtubág tubagán
+tubagún tubatubá tubaán tubaún tubaúng tubigtubigán tubigí tubiʼtubî tuburán tubuʼtúbù tubág tubás tubâ tubúd tubúg tubúng tubús tubúyun tudasán
+tudasáy tudluʼtudlúa tudluʼtúdlù tudlúi tudúk tug-áni tug-ánig tugahálà tuganús tugastugás tugasún tugawá tughuún tugkalán tugkarán tugmadán tugnawún
+tugsukún tugás tugáw tugúb tugút tuhilún tuhuktuhúk tuhurún tuhuún tuhák tuháw tuháy tuhí tuhúi tuhúp tuhúy tuhû tuigtúig tukabtukáb tukadurí tukará
+tukarán tukarún tukaún tukbunún tukhíun tukistukís tukiún tuklía tuksía tukulán tukád tukág tukás tukáw tukáws tukâ tukíg tukíkà tukíʼkì tukî tukú
+tukúb tukúg tukún tukúyun tulahí tulakíg tulawúg tulayán tulibág tuliság tulisán tulugtulúg tulumanún tulumanúng tulunghaán tulungán tuluá tulá
+tulábhù tulákì tuláy tulía tulíngì tulíun tulú tulúd tulúk tulún tulúng-un tumahá tumahún tumará tumarún tumatapús tumatán-aw tumatúb tumbalík
+tumbanán tumbayâ tumitusús tumurán tumutúb tumuyá tumuʼtúmù tumá tumás tumáw tumúng tumús tumúy tumúys tunaán tundaán tunduá tungaʼtungáa tungaʼtúngà
+tungdunún tungganán tunghaán tungkalû tungkáhal tungkía tungáw tungáy tungâ tungúd tungúg tungúk tungúp tunikú tunikún tunubtunubán tunukún tunukúng
+tunuí tuná tunúg tunúk tunúng tupayún tupikú tupuʼtúpù tupád tupáy tupâ tupí tupít tupús turilún turnikí turntíbul turnuhán turnuháy tursihág
+turukturúk turungturúng turusá turíkì turúk turún turúng turús turút turúy tus-ápun tusaktusák tustár tusák tusúd tusúy tutiguwáng tutubán tutubún
+tutulú tutyanán tutúb tutúg tuuhún tuuhúng tuwará tuwarún tuwittuwít tuwá tuwád tuwák tuwás tuwáw tuwáy tuwíns tuyarúg tuyaʼtúyà tuytúyun tuyukán
+tuyuún tuyúm tuák tuáng tuáw tuáy tuís tuú tuúk tuún tuʼtúun twangún twasún twilb-úklak twísyun tyanggihán tyangáw tyágù tyúpì tyútur tábang tábil
+tábyun tábù tág-an tág-as tágbù tágnà tágù ták-um tákal tákang tákdà tákdù táklà táklì tákmù táknà tákul tál-up tálang tálhà tálì tám-is tám-uk támbù
+támlà támpà támà támì tán-aw tándà tándì tándù táng-an táng-ug táng-un tángbù tángdì tángdù tángkà tángkù tángsà tángsù tángul tánil táp-il táp-ung
+táping tápir tápù táral tárì tás-i tás-ig tás-un tásngà tátang táw-an táw-ang táw-i táwir táwsì táy-an táy-ug táyil táyun táʼhung táʼtà tì tíb-ag
+tíb-ug tíbtiʼb tíbul tíg-a tíg-ab tíg-ik tíg-un tígmì tígmù tígnì tígsù tígul tígì tíing tík-um tíkbà tíkbù tíking tíklù tíkwà tíkwì tíl-ag tíl-as
+tíl-is tíl-ug tílur tílù tím-an tím-aw tímbà tín-aw tíng-ab tíngal tínggà tíngkù tíngsì tíntà tínù típì tísngì tísà títsir títì tíun túb-un túbil
+túd-an túd-i túd-ig túd-un túdlù túdyuk túg-ab túg-ud túgal túgbù túgdà túghù túgnà túgpù túig túkbù túklì túklù túkmà túksì túksù túl-an túl-id túlmà
+túlung túlì túmang túmpì tún-an tún-as túndù túng-un túng-uy túnggà túnghà túngkà túngkì túngkù túngul túnlù túnul túpù tús-ap túslù tútul túwang
+túy-ud túybù túyù túʼhun túʼtù ub-úba uban-úban ubanág ubanán ubay-ubayá ubay-ubáy ubaúb ubaúg ubihán ubirnayít ubirtayím ubligahá ubligará
+ubligasiyún ubsirbahán ubsirbasiyún ubul-úbul ubus-ubús ubuubú ubuúb ubán ubáng ubáy ubú ubúd ubús udiyúng udtuhán udúy udû ug-úga uganganún ugat-ugát
+ugkáyun ugmarán ugmaúgmà ugpuúgpù ugsad-úgsad ugsud-ugsúra ugsud-úgsud ugut-úgut uguy-úguy ugwad-úgwad ugá ugág ugám ugát ugís ugúd ugúk ugút
+uhang-uháng uhayún uhá uhág uháw uháy uhú uhún uhút ukab-úkab ukalá ukasiyún ukayá ukayún ukidúk ukikâ ukit-ukitán ukit-ukitún uklabá uknul-úknul
+ukpaw-úkpaw uksidyín uksirbár ukun-ukúna ukun-úkun ukupasiyún ukuyún uká ukáb ukás ukáy ukút ul-úlun ulag-ulág ulagán ulahiá ulahí ulalág ulan-úlan
+ulang-úlang ulanún ulaw-uláw ulianún uligárk ulihí ulimpiyán ulimpíkir ulingíg ulingî ulipád ulipíng uliʼúlì ulsirún ultimatúm ultimá ultimú ulubrahún
+ulud-úlud ulug-úlug uluhán uluk-ulúk ulun-úlun uluswahán ulut-úlut uluuluhán ulyahút ulán uláng ulápì ulát ulín ulít ulúk ulún ulús ulút ulúy umagarún
+umahán umahún umalí umapún umarí umay-úmay umidú umintuhí umuulî umá umág umáw umúg umúng umúy unanút unaunahá unaunahún unauná unawúp unay-únay unayí
+undang-úndang undaúndà undáyun ungat-úngat ungaúg ungaúngà unggaúnggà ungguy-úngguy ungus-úngus unguy-unguyán unguy-únguy unguyán ungáb ungás ungáw
+ungâ ungúy unidú unsharíng untul-úntul untup-úntup unugán unuk-únuk unus-únus unyaúnyà unáp unás unát unáw unáy unúd unúm unús upaká upatún upawán
+upaúp upiniyún upirahán upirahí upirasiyún upirá upirásyun upiríng upirísyun upirít upirítur upisiyún uprisirá upsy-daísy uptikú upung-upúng upungá
+upunihí upusisiyún upuy-úpuy upás upát upáw upáwng upí upúd upúng upús urabáng urakulú urakán uran-urán urang-után urang-utáng urasiyún urasán urayán
+urdinansahún urdinasiyún urganisasiyún urganú urkiyú urug-úrug urung-úrung urus-urús uruy-úruy urán uráy uríg urít urúd urúg urúy usag-usá usap-usápun
+usarún usaán usbunún ustiyá ustiyás usá usáb usád usáy usís usúb utang-útang utanún utanúng utaw-útaw utawá utay-utáya utay-útay utikahún utiká
+utin-utín utingkarún utingkáyun utiturún utitúd utrabís utul-utúl utungún utáp utáw utík utúd utúg utúng utút uwahí uwang-uwáng uwanún uwapíng uwawán
+uwák uwán uwáng uwáy uyabád uyabáng uyakút uyat-uyátun uyat-úyat uyauyá uyun-úyun uyuán uyáb uyáp uyás uyít uúp wagás wagát wagút wahigwahíg wakangá
+wakaywakáy wakisá wakáy wakís walaʼwálà walingwalíng walwagá waláy walâ walís walú walúg wan-an-iháp wan-áydyak wandirín wandiríng wangiʼwangía
+wangiʼwángì wangkatá wangluʼwánglù wangtigú wangutún wangî wangút waní wapíng warakwarák warák waráy waráys waríun warúng was-ánwir wasakwasák
+wasigwasíg wasiwasí wasák watakwaták wataswatás watág watí wawúg wayawayá wayâ wayís wayít waá waíst-high waít waʼwáa wiliwilí wilík winirwínir
+wir-anwír wirawwiráw wiriswirís wiriwirí wirís wislayín wisík witingán witík wiʼwía wuk-áwut wukatún wulpláwir wuswús wuyuwuyú wà wábul wád-a wád-an
+wád-un wáhì wákal wán-a wán-ay wánang wángsà wángsì wáp-a wápir wárm-ap wárì wásngà wásngì wásì wátir wátsir wáyir wídir wík-ind wísir wítir wíʼwì
+wúkir wútir yaakyaák yaangyaáng yabagyabág yabaná yabunyabún yabág yabú yabún yad-úkun yagaʼyagaá yagaʼyagaí yagaʼyagâ yagpisún yagúʼyù yahigyahíg
+yahát yahúng yakubyakúb yakâ yakúb yam-angán yam-irán yam-ánga yamatyamát yamaʼyamâ yampungád yamutyamút yamíid yamú yamúy yamúʼmù yanguʼyángù yangág
+yangúʼngù yangû yanâ yapakún yapayapá yapák yapâ yapû yarúk yatáp yatút yautiá yawaán yawaún yawaʼyawaán yawaʼyawâ yawyawán yawán yawán-un yawán-ung
+yawít yaúb yaúsà yiluhún yubitán yugút yuhúm yuhút yuis-áy-is yukaristiká yukaristikú yukayú yukuʼyukû yukúg yukúm yukû yumudyumúd yumurán yumû
+yunanimús yungít yunibírs yunuʼyunû yuník yupú yutaʼyutâ yután-un yuád yáb-ig yád-ak yád-uk yákmù yám-ang yám-id yámbà yámbì yárì yásmì yátì yáwà
+yáʼyà yíbar yírs-uld yù yúdyud yúgtù yúin yúis yúkbù yúnyun yúnà yúsà yútà yúʼyù ábang ábung ád-ad ádlù ádyà ág-ag ágtà ágtì águng áhù ák-ak ákal ákbù
+ákmù áksì ákung ál-al álà álù ám-am ámbà ámbù ámpù ámyun ámù án-an án-un ándù ángal ángdù ánggà ánhà ánur ánà áp-ap ápir ápul ápung ár-ip áring árà
+árù ás-ip át-at átsal átsar átà átù áw-aw áwil áwlà áwung áwut-ub áwà áy-ar áyhà íbà íbì íd-id ídyun íg-ig íg-r-ay íg-un ígang ígsù ígù íhì ík-ik
+ín-an íngli ínglis íplì ís-is ísdà ístakul ísul ísà ít-un ítir ítsar úb-ub úbir úd-ud údyung úg-ug úgmà úgpù úhung úk-uk úkul úkyun úkyù úkù úl-ap
+úl-ul úlà úlì úm-um úmang úmpù úmul ún-un úndù úng-ung úngal únggà úngluʼs únglù úngul úngù úntà únyun únyà únà úp-up úpal úping úpà úral úrul ús-us
+útul úwil úyun
+// end of accents
 
 [num]
+// native words to ten, the Spanish-derived ones above it and in large numbers (Wikipedia "Cebuano numerals", "Cebuano language")
 0: sero
 1: usa
 2: duha
@@ -1906,25 +1214,49 @@ yuta jˈutaʔ
 7: pito
 8: walo
 9: siyam
-10: napulo[ ug >>]
-20: kaluhaan[ ug >>]
-30: katloan[ ug >>]
-40: kap-atan[ ug >>]
-50: kalim-an[ ug >>]
-60: kan-uman[ ug >>]
-70: kapitoan[ ug >>]
-80: kawaloan[ ug >>]
-90: kasiyaman[ ug >>]
-100: << ka gatos[ >%rest>]
-1000: << ka libo[ >%rest>]
-1000000: << ka milyon[ >%rest>]
-1000000000: << ka bilyon[ >%rest>]
-%rest
-0: ug =%main=
-10: =%main=
+10: napulo
+11: =%spanish=
+1000000: << ka milyon[ >%spanish>]
+1000000000: << ka bilyon[ >%spanish>]
+%spanish
+0: sero
+1: uno
+2: dos
+3: tres
+4: kwatro
+5: singko
+6: says
+7: siyete
+8: otso
+9: nuybe
+10: diyés
+11: onse
+12: dose
+13: trese
+14: katorse
+15: kinse
+16: disisáys
+17: disisiyéte
+18: disiyótso
+19: disinuybe
+20: baynte[ >>]
+30: traynta[y >>]
+40: kwarenta[y >>]
+50: singkwenta[y >>]
+60: sesenta[y >>]
+70: setenta[y >>]
+80: otsenta[y >>]
+90: nobenta[y >>]
+100: siyén
+101: siyento >>
+200: << siyentos[ >>]
+500: kinyentos[ >>]
+600: << siyentos[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
 
 [symbols]
-% = porsiyento
+% = ka porsyento
 & = ug
 + = dugangan og
 € = euro
@@ -1938,6 +1270,8 @@ $ = dolyar
 dr = doktor
 dra = doktora
 gng = ginang
+gn = gining
+ubp = ug uban pa
 g = ginoo
 bb = binibini
 atb = ug uban pa
@@ -1974,16 +1308,16 @@ z = zi
 
 [units]
 // words: Unicode CLDR, common/main (Unicode-3.0)
-km = ka kilometro, ka mga kilometro
-m = ka metro, ka mga metro
-cm = ka sentimetro, ka mga sentimetro
+km = ka kilometro
+m = ka metro
+cm = ka sentimetro
 mm = ka millimetro
-kg = ka kilogramo, ka mga kilogramo
-g = ka gramo, ka mga gramo
-mg = ka milligram, ka mga milligram
-l = ka litro, ka mga litro
-ml = ka milliliter, ka mga milliliter
-m² = ka metro kwadrado, ka mga metro kwadrado
-km² = ka kilometro kwadrado, ka mga kilometro kwadrado
-km/h = ka kilometro kada oras, ka mga kilometro kada oras
-°C = ka degree Celsius, degree Celsius
+kg = ka kilogramo
+g = ka gramo
+mg = ka milligram
+l = ka litro
+ml = ka milliliter
+m² = ka metro kwadrado
+km² = ka kilometro kwadrado
+km/h = ka kilometro kada oras
+°C = ka degree Celsius

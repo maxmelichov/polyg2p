@@ -1,17 +1,25 @@
 // Talysh (tly), northern dialect, in the Latin alphabet used in Azerbaijan (letter values as in Azerbaijani, plus ı for the short
-// central vowel). Sources: W. Schulze, Northern Talysh (2000); Wikipedia "Talysh language" (phonology table);
-// numerals: Omniglot "Numbers in Talysh". No pronunciation dictionary exists: unmeasured.
+// central vowel) and in the Cyrillic one of the newspapers (table in ru.wikipedia.org "Талышская письменность"). Sources: W. Schulze, Northern Talysh (2000); Wikipedia "Talysh language" (phonology table);
+// numerals: W. Schulze in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), Wiktionary, Talysh Wikipedia (milyon). No pronunciation dictionary exists: unmeasured.
 // Stress: last syllable of the word (Schulze); the enclitic -ış "his", -ım "my", -e "is" are not marked off by the spelling.
 name = Talysh
 alias = tly-latn
 script = Latn
-status = unmeasured
+status = indicative
 decimal = verqul
 minus = minus
 dotless_i = yes
+gold = asjp_tly
 
 [classes]
 V = a e ə i ı o ö u ü
+CY = б в г ғ д ж з и ы к л м н п р с т ү ф х һ ч ҹ ш ә
+// Latin lookalikes met inside Cyrillic words
+HL = a e o p c x y j h ə
+HC = а е о р с х ү ј һ ә
+
+[pre]
+{HL} > {HC} / {CY}{*}*_ | _{*}*{CY}
 
 [map]
 a > ɑ
@@ -54,6 +62,39 @@ z > z
 ž > ʒ
 ' > 0
 ’ > 0
+// Cyrillic (newspapers, Talysh Academy), letter by letter after the table in ru.wikipedia.org "Талышская письменность"
+а > ɑ
+б > b
+в > v
+г > ɡ
+ғ > ɣ
+д > d
+е > e
+ә > a
+ж > ʒ
+з > z
+и > i
+ы > ə
+ј > j
+й > j
+к > k
+л > l
+м > m
+н > n
+н > ŋ / _[кг]
+о > o
+п > p
+р > r
+с > s
+т > t
+у > u
+ү > ʏ
+ф > f
+х > x
+һ > h
+ч > t͡ʃ
+ҹ > d͡ʒ
+ш > ʃ
 
 [stress]
 mono = yes
@@ -79,11 +120,11 @@ bə
 11: yonzə
 12: donzə
 13: senzə
-14: çordə
+14: çorzə
 15: ponzə
 16: şonzə
 17: hafdə
-18: həjdə
+18: həştə
 19: nonzə
 20: vist
 21: vistı >>
@@ -111,3 +152,13 @@ bə
 % = faiz
 $ = dollar
 € = avro
+
+[units]
+// words: no source found for this language, borrowed: the Azerbaijani words, the language of the country (Wiktionary, the translations of kilogram, kilometre ...)
+km = kilometr
+m = metr
+cm = santimetr
+mm = millimetr
+kg = kiloqram
+g = qram
+l = litr

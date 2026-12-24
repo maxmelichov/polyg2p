@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	ஐந்து கூட்டல் கழித்தல் இரண்டு	CLDR annotation
+1	≤ 30	முப்பதை விடக் குறைவு அல்லது சமம்	CLDR annotation
+1	> 10	பத்தை விட அதிகம்	CLDR annotation இதைவிட அதிகமாக
+2	31/12	முப்பத்தொன்று டிசம்பர்	CLDR dates ta
+3	12:15	பன்னிரண்டு மணி பதினைந்து நிமிடம்	tawiki "21 மணி 36 நிமிடங்களின்"
+4	25,000	இருபத்தைந்தாயிரம்	CLDR numbers ta; number words of the program
+5	3-2 என வெற்றி	மூன்று இரண்டு என வெற்றி	no word: the two numbers
+6	E-30-B	E முப்பது B	number words of the program; hyphen silent
+7	020 881 4406	பூஜ்ஜியம் இரண்டு பூஜ்ஜியம் எட்டு எட்டு ஒன்று நான்கு நான்கு பூஜ்ஜியம் ஆறு	digit by digit; digit words of the program
+8	name@site.co.uk	name அட் site டாட் co டாட் uk	program; tawiki "வரலாறு டாட் காம்"
+9	1/4	கால்	program
+10	கி.மீ.	கிலோமீட்டர்	CLDR eras ta (கிறிஸ்துவுக்கு முன்), units ta; the word for கி.பி.: tawiki "கிறிஸ்துவுக்குப் பின்"
+11	5 கிலோமீட்டர்	ஐந்து கிலோமீட்டர்	CLDR units (long)

@@ -25,7 +25,7 @@ fn readings() {
         ("2個人", "loeng5 go3 jan4"),
     ]
     .iter()
-    .filter_map(|(t, want)| Some(y.jyutping(&polyg2p::text_pass(t, Lang::Yue), false)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .filter_map(|(t, want)| Some(y.jyutping(&polyg2p::text_pass_digits(t, Lang::Yue), false)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
     .collect();
     assert!(bad.is_empty(), "{bad:#?}");
 }

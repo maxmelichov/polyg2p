@@ -1,0 +1,120 @@
+// Pijin (Solomon Islands), the common phonemic spelling (Wikipedia: Simons and Young, Jourdan).
+// Sources: Wikipedia "Pijin" (alphabet, table of sounds and their spelling, variation, transitive -em -im); Wikivoyage "Pijin
+// phrasebook" (vowels, numbers). The two diphthong letters ae ao and ng as in Bislama, its sister language (APiCS Online, "Bislama").
+// r is rolled, as in Scottish or Italian (Ministry for Pacific Peoples, New Zealand, Pijin language cards; the same page says that b d g are often
+// mb nd ng inside a word, which is not written here). j is tʃ (jam [tʃam]). Speakers of many home languages change sounds (b d g with a nasal before them, final b d g v as p t k f);
+// the written form is read. The sources give no rule for stress, so none is written.
+name = Pijin
+alias = solomons-pidgin neo-solomonic
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+numbers = en-au
+decimal = poen  // the English word in this spelling, no source found
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ'] > 0
+
+[map]
+a > a
+ae > a i̯
+ai > a i̯
+ao > a u̯
+au > a u̯
+e > e
+ee > e
+ei > e i̯
+i > i
+ii > i
+i > j / #_[uao] | {C}_u
+o > o
+oo > o
+oe > o i̯
+oi > o i̯
+u > u
+uu > u
+b > b
+bb > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+h > h
+j > t͡ʃ
+k > k
+kk > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ
+ngg > ŋ ɡ
+nk > ŋ k
+p > p
+pp > p
+q > k
+r > r
+rr > ɾ
+s > s
+ss > s
+sh > s
+t > t
+tt > t
+v > v
+vv > v
+w > w
+x > k s
+y > j
+z > s
+- > 0
+
+[stress]
+none
+
+[num]
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faev
+6: siks
+7: seven
+8: eit
+9: naen
+10: ten
+11: leven
+12: tuel
+13: tetin
+14: fotin
+15: fiftin
+16: sikstin
+17: seventin
+18: eitin
+19: naentin
+20: tuenti[ >>]
+30: teti[ >>]
+40: foti[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: seventi[ >>]
+80: eiti[ >>]
+90: naenti[ >>]
+100: << handred[ >>]
+1000: << taosen[ >>]
+1000000: << milion[ >>]
+
+[symbols]
+& = an

@@ -1,0 +1,22 @@
+# type	input	expected text	source
+1	5 ± 2	lima kurang luwih loro	CLDR annotation
+1	≤ 30	telung puluh utawa kurang	jvwiki "minggu utawa kurang"
+1	> 10	luwih gedhe saka sepuluh	CLDR annotation
+2	01/07-30/09	siji Juli nganti telung puluh September	jvwiki "1 nganti 6"; CLDR dates jv
+4	3.10.2	telu titik sepuluh titik loro	program
+5	menang 3-2	menang telu loro	no word: the two numbers
+6	E-30-B	E telung puluh B	number words of the program; hyphen silent
+7	020 881 4406	nol loro nol wolu wolu siji papat papat nol enem	digit by digit; digit words of the program
+8	report_final.pdf	report garis ngisor final titik pdf	CLDR annotation; jvwiki "garis ngisor (_)"; program
+9	½	setengah	jvwiki "separo"
+10	Sel 8:00	Selasa jam wolu	CLDR dates jv; jvwiki "jam 9 bengi"
+1	8%	wolu persèn	rows percent
+1	25 ≥ 18	selawé luwih gedhe utowo podho wolulas	rows ge
+1	25 ≤ 40	selawé luwih cilik utowo podho patang puluh	rows le
+1	−12 °C	min rolas derajat celsius	rows minus degc
+2	05/08/2019	lima Agustus rong èwu sangalas	rows date_order date_form months
+2	12/10	rolas Oktober	rows date_order date_form months
+4	8,3	wolu koma telu	rows decimal
+5	20-25	rong puluh nganti selawé	rows range
+9	12M	rolas milyar	rows million_abbr
+9	8 €	wolung euro	rows eur

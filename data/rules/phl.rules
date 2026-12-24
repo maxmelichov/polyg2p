@@ -1,0 +1,254 @@
+// Palula (Phalura), Ashret and Biori, Chitral: the Latin transcription of H. Liljegren's grammar and vocabulary, and the alphabet of the
+// community (Arabic script with ڇ څ ݜ ڙ).
+// Sources: Wikipedia "Palula language" (letters of both writings, vowel signs, sounds, pitch accent; after H. Liljegren 2008 and
+// Liljegren & Haider 2009). 0 is the Urdu word. Numbers: numeralbank/channumerals "Phalura" (H. Liljegren; CC BY 4.0), units also in the English Wiktionary.
+// A doubled vowel letter is long. The acute is the pitch accent, one mora per word (áa falling, aá rising); it is written as the stress,
+// the two contours are not kept apart. The breathy consonants (bh dh ..., lh mh ...) are bʱ dʱ ....
+name = Palula
+alias = phalura dangarikwar ashreti
+script = Latn
+thousands = ,
+numbers = ur
+gold = phl_latn_broad
+
+[classes]
+KA = ب پ ت ٹ ث ج چ ڇ څ ح خ د ڈ ذ ر ڑ ز ژ ڙ س ش ݜ ص ض ط ظ غ ف ق ک گ ل م ن ݨ ہ
+SH = َ ِ ُ
+// what takes the letter ھ
+P = p t ʈ k t͡s t͡ɕ ʈ͡ʂ b d ɖ ɡ d͡ʑ l m n r w j z
+PH = pʰ tʰ ʈʰ kʰ t͡sʰ t͡ɕʰ ʈ͡ʂʰ bʱ dʱ ɖʱ ɡʱ d͡ʑʱ lʱ mʱ nʱ rʱ wʱ jʱ zʱ
+V = a e i o u aː eː iː oː uː
+
+[pre]
+// the decomposed letters, and other hands for č ǰ ẓ
+ç̣ > c̣
+ʐ > ẓ
+ž > ǰ
+γ > ɣ
+(ي|ى) > ی
+ك > ک
+ه > ہ
+// a short vowel the Arabic spelling leaves out
+{SH}ّ > ّ{SH}
+{KA}ّ > {KA}{KA}
+0 > َ / #{KA}ھ?_{KA}
+0 > َ / {KA}ھ?{KA}ھ?_{KA}
+
+[map]
+a > a
+á > ˈa
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ee > eː
+ée > ˈeː
+eé > ˈeː
+i > i
+í > ˈi
+ii > iː
+íi > ˈiː
+ií > ˈiː
+o > o
+ó > ˈo
+oo > oː
+óo > ˈoː
+oó > ˈoː
+u > u
+// the ending -u without the accent is a lowered o, but not after áa (bháaru)
+u > u / áa{*}_# | áa{*}{*}_#
+u > w / [aeoáéó]_#
+u > o / {*}{*}_#
+ú > ˈu
+uu > uː
+úu > ˈuː
+uú > ˈuː
+ã > ã
+// diphthongs: i and u after a vowel
+i > j / [aeouáéóú]_
+u > w / [aeoáéó]_
+i > i / [aeouáéóú]_i
+í > j ˈi / [aeouáéó]_
+u > u / [aeoáéó]_[uú]
+ú > w ˈu / [aeoáéó]_
+ai > e j / {*}[bcdfghklmnpqrstvwxyzčǰšṭḍṇṛṣ]_#
+ái > ˈe j / _# | _{*}#
+u > w / _[aeoáéó]
+i > j / _[aáoóeéuú]
+b > b
+bh > bʱ
+c > t͡s
+č > t͡ɕ
+čh > t͡ɕʰ
+c̣ > ʈ͡ʂ
+c̣h > ʈ͡ʂʰ
+d > d
+dh > dʱ
+ḍ > ɖ
+ḍh > ɖʱ
+f > f
+g > ɡ
+gh > ɡʱ
+ɣ > ɣ
+h > h
+ǰ > d͡ʑ
+ǰh > d͡ʑʱ
+j > d͡ʑ
+k > k
+kh > kʰ
+l > l
+lh > lʱ
+m > m
+mh > mʱ
+n > n
+n > ŋ / _[gkx]
+n > ɲ / _[čǰ]
+n > ɳ / _[ṭḍṣ]
+nh > nʱ
+ṇ > ɳ
+p > p
+ph > pʰ
+q > q
+r > r
+rh > rʱ
+ṛ > ɽ
+s > s
+š > ɕ
+ṣ > ʂ
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+ṭ > ʈ
+ṭh > ʈʰ
+v > w
+w > w
+wh > wʱ
+x > x
+y > j
+yh > jʱ
+z > z
+ẓ > ʐ
+// the Arabic script
+ا > aː
+ا > 0 / #_[َُِوی]
+آ > aː
+َا > aː
+َ > a
+ِ > i
+ُ > u
+ۡ > 0
+ْ > 0
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʑ
+چ > t͡ɕ
+ڇ > ʈ͡ʂ
+څ > t͡s
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > r
+ڑ > ɽ
+ز > z
+ژ > d͡ʑ
+ڙ > ʐ
+س > s
+ش > ɕ
+ݜ > ʂ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+غ > ɣ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ن > ŋ / _[گک]
+ن > ɲ / _[چج]
+ݨ > ɳ
+ں > N
+و > oː
+و > w / #_ | _[اآَُِ] | ا_ | _ی
+وۡ > o
+َو > a w
+ُو > uː
+ہ > h
+ہ > a / {KA}_# | ھ_#
+َہ > a / _#
+ھ > H
+ی > eː
+ی > iː / _#
+ی > j / #_ | _[اآَُِ] | ا_
+َی > a j
+یۡ > i / _#
+ِی > iː
+ے > eː
+ےۡ > e
+ء > 0
+ئ > 0
+
+[post]
+aːN > ãː
+aN > ã
+eːN > ẽː
+eN > ẽ
+iːN > ĩː
+iN > ĩ
+oːN > õː
+oN > õ
+uːN > ũː
+uN > ũ
+N > 0
+// the aspiration letter ھ
+{P}H > {PH}
+H > 0
+
+[stress]
+none
+
+[num]
+%cardinal
+0: sífar
+1: áak
+2: dúu
+3: tróo
+4: čúur
+5: páanǰ
+6: ṣo
+7: sáat
+8: áaṣṭ
+9: núu
+10: dáaš
+11: akóoš
+12: bóoš
+13: tríiš
+14: čandíš
+15: panǰíiš
+16: ṣoṛíiš
+17: satóoš
+18: aṣṭóoš
+19: aṇabhíiš
+20: bhíiš
+21/20: bhišé >>
+40: dúbhiša
+41/20: dúbhiše >>
+60: tróobhiša
+61/20: tróobhiše >>
+80: čúurbhiša
+81/20: čúurbhiše >>
+100: áasoo[ >>]
+200: << soo[ >>]
+1000: zír[ >>]
+2000: << zára[ >>]

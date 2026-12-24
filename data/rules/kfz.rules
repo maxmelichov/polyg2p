@@ -1,0 +1,155 @@
+// Koromfe (north of Burkina Faso, Mali), western dialect.
+// Sources, read 2026-12-24: https://fr.wikipedia.org/wiki/Koromfé: the official alphabet (J. R. Rennison 2022), with ɩ ʋ ɛ ɔ ǝ and the tilde; ʌ or ɑ in some books. https://en.wikipedia.org/wiki/Koromfe_language: the spelling is that of the IPA with y for j; the sounds;
+// d is d only at the start of a word and after a nasal, elsewhere ɾ; g is ɡ only there and between i u, elsewhere ɣ; vowels are long, which is written with two letters, or nasal; the language has no tone.
+// ɩ ʋ are read ɪ ʊ: our pairing (no page puts them side by side; the vowels left over are these, and the number list of the same author has ɪ ʊ). n is ŋ before k g: our reading. ǝ is dropped in fast speech: kept here. a may stand for ʌ too: not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Koromfe.htm (J. R. Rennison): 1 to 30, the tens, 100, 200, 1000, 2000. The hundreds and thousands above 200 and 2000 are built like these, and what follows them like 11: our guess. From 10,001 on only round thousands have words here.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Koromfe
+alias = koromfé kurumfe fulse lorom
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+aa > aː
+ã > ã
+ãã > ãː
+ãa > ãː
+ɑ > ʌ
+ɑɑ > ʌː
+ɑ̃ > ʌ̃
+ɑ̃ɑ̃ > ʌ̃ː
+ɑ̃ɑ > ʌ̃ː
+ʌ > ʌ
+ʌʌ > ʌː
+ʌ̃ > ʌ̃
+ʌ̃ʌ̃ > ʌ̃ː
+ʌ̃ʌ > ʌ̃ː
+ǝ > ə
+ǝǝ > əː
+ǝ̃ > ə̃
+ǝ̃ǝ̃ > ə̃ː
+ǝ̃ǝ > ə̃ː
+ə > ə
+əə > əː
+ə̃ > ə̃
+ə̃ə̃ > ə̃ː
+ə̃ə > ə̃ː
+e > e
+ee > eː
+ẽ > ẽ
+ẽẽ > ẽː
+ẽe > ẽː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ̃ > ɛ̃
+ɛ̃ɛ̃ > ɛ̃ː
+ɛ̃ɛ > ɛ̃ː
+i > i
+ii > iː
+ĩ > ĩ
+ĩĩ > ĩː
+ĩi > ĩː
+ɩ > ɪ
+ɩɩ > ɪː
+ɩ̃ > ɪ̃
+ɩ̃ɩ̃ > ɪ̃ː
+ɩ̃ɩ > ɪ̃ː
+ɪ > ɪ
+ɪɪ > ɪː
+ɪ̃ > ɪ̃
+ɪ̃ɪ̃ > ɪ̃ː
+ɪ̃ɪ > ɪ̃ː
+o > o
+oo > oː
+õ > õ
+õõ > õː
+õo > õː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ̃ > ɔ̃
+ɔ̃ɔ̃ > ɔ̃ː
+ɔ̃ɔ > ɔ̃ː
+u > u
+uu > uː
+ũ > ũ
+ũũ > ũː
+ũu > ũː
+ʋ > ʊ
+ʋʋ > ʊː
+ʋ̃ > ʊ̃
+ʋ̃ʋ̃ > ʊ̃ː
+ʋ̃ʋ > ʊ̃ː
+ʊ > ʊ
+ʊʊ > ʊː
+ʊ̃ > ʊ̃
+ʊ̃ʊ̃ > ʊ̃ː
+ʊ̃ʊ > ʊ̃ː
+b > b
+d > ɾ
+d > d / #_
+d > d / [mnŋ]_
+f > f
+g > ɣ
+g > ɡ / #_
+g > ɡ / [mnŋ]_
+g > ɡ / [iuĩũ]_[iuĩũ]
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+ỹ > j̃
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: gadɔm
+2: ɩhĩĩ
+3: ɩtãã
+4: ɩnãã
+5: ɩnɔm
+6: ɩhʋrʋ
+7: ɩpɛ̃ɛ̃
+8: ɩtɔɔ
+9: ɩfa
+10: fɩ[ la >>]
+20: sofe[ la >>]
+30: fĩtãã[ la >>]
+40: fĩnaa[ la >>]
+50: fĩnɔm[ la >>]
+60: fĩhʋrʋ[ la >>]
+70: fĩpɛ̃ɛ̃[ la >>]
+80: fĩtɔɔ[ la >>]
+90: fĩfa[ la >>]
+100: bɛrʋ[ la >>]
+200/100: bɛrʋma <%m<[ la >>]
+1000: tʋsrɩ[ la >>]
+2000/1000: tʋsa <%m<[ la >>]
+10001: =%none=
+11000/1000: tʋsa <%m<
+1000000: =%none=
+%m
+2: hĩĩ
+3: tãã
+4: nãã
+5: nɔm
+6: hʋrʋ
+7: pɛ̃ɛ̃
+8: tɔɔ
+9: fa
+10: =%spellout=

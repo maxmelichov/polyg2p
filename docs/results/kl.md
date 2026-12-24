@@ -16,4 +16,5 @@ espeak-ng's voice `kl` writes near-phonemic symbols ([ʀ] in `arpoq`), so part o
 | test (one look) | 271 | polyg2p | 93.7% | 1.3% | 98.5% | 0.2% |
 | test (one look) | 271 | espeak | 0.7% | 50.6% | 0.7% | 50.3% |
 
-Known gaps: Danish loans that keep a spoken r (`norskeq`), the spelling before 1973 (only ĸ and the accents are read).
+Known gaps: school material in Danish (sumut.dk) says that only the numbers up to 12 are still used and the Danish names with *-i* follow
+(*tretteni, fjorteni*); the file still counts with the old words, as CLDR does. Danish loans that keep a spoken r (`norskeq`), the spelling before 1973 (only ĸ and the accents are read).

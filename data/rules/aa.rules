@@ -72,6 +72,7 @@ yy > jː
 final
 
 [num]
+// Sources: English Wiktionary, Afar entries (0 to 60, 100, 1000, a million); E. Chan, "Numeral Systems of the World's Languages", "Afar" (1 to 1000, taban kee iniki 11).
 %spellout
 0: foyya
 1: inik
@@ -83,24 +84,21 @@ final
 7: malciin
 8: bacaar
 9: sagaal
-10: taban[ kee >%u>]
-20: labaatanna[ kee >%u>]
-30: soddom[ kee >%u>]
-40: morootom[ kee >%u>]
-50: kontom[ kee >%u>]
-60: lactam[ kee >%u>]
-70: malcina-taban[ kee >%u>]
-80: bacra-taban[ kee >%u>]
-90: sagla-taban[ kee >%u>]
-100: bool[ kee >%u>]
-200: << bool[ kee >%u>]
-1000: alfi[ kee >%u>]
-2000: << alfi[ kee >%u>]
-1000000: malyuun[ kee >%u>]
-2000000: << malyuun[ kee >%u>]
-%u
-1: tiya
-2: =%spellout=
+10: taban[ kee >>]
+20: labaatanna[ kee >>]
+30: soddom[ kee >>]
+40: morootom[ kee >>]
+50: kontom[ kee >>]
+60: lactam[ kee >>]
+70: malcina-taban[ kee >>]
+80: bacra-taban[ kee >>]
+90: sagla-taban[ kee >>]
+100: bool[ kee >>]
+200: << bool[ kee >>]
+1000: alfi[ kee >>]
+2000: << alfi[ kee >>]
+1000000: malyuun[ kee >>]
+2000000: << malyuun[ kee >>]
 
 [symbols]
 % = boolul

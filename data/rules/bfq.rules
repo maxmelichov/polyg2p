@@ -1,0 +1,141 @@
+// Badaga (Nilgiri hills, Tamil Nadu) in the Kannada script.
+// Sources: Wikipedia "Badaga language", section "Kannada script" (table of the letters with their sounds; ೞ for ɻ, ಀ for the nasal vowel) and
+// phonology; Wikipedia "Kannada script" (inherent vowel, halanta, anusvara for the nasal of the next consonant).
+// Letters of aspirates, which Badaga avoids, are read plain. The inherent vowel is always said unless there is a halanta.
+// Numbers: R. Balakrishnan in E. Chan, "Numeral Systems of the World's Languages"; hundreds above 200, 100 000 and the linking forms ನೂರ, ಸಾವಿರದ: South
+// Asian Numeral Database (sand). Zero is the Kannada word.
+// What the spelling does not show: the retroflex vowels of older speakers. No stress is written: no source describes it.
+// The Tamil spelling, the more common one, is not read by this file: one letter stands for k and ɡ, ʈ and ɖ, t and d, p and b, and no
+// source says how to tell them apart.
+name = Badaga
+alias = badagu badugu bfq-knda
+script = Knda
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಱ ಲ ವ ಶ ಷ ಸ ಹ ಳ ೞ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ ɲ ʈ ʈ ɖ ɖ ɳ t t d d n p p b b m j r r l ʋ ʃ ʃ s h ɭ ɻ
+S = ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ್
+O = a aː e eː i iː o oː u uː
+N = ã ãː ẽ ẽː ĩ ĩː õ õː ũ ũː
+
+[text]
+[‌‍] > 0
+
+[map]
+ಅ > a
+ಆ > aː
+ಇ > i
+ಈ > iː
+ಉ > u
+ಊ > uː
+ಋ > r u
+ಎ > e
+ಏ > eː
+ಐ > a i̯
+ಒ > o
+ಓ > oː
+ಔ > a u̯
+ಾ > aː
+ಿ > i
+ೀ > iː
+ು > u
+ೂ > uː
+ೃ > r u
+ೆ > e
+ೇ > eː
+ೈ > a i̯
+ೊ > o
+ೋ > oː
+ೌ > a u̯
+್ > 0
+಼ > 0
+ಁ > X
+ಀ > X
+ಂ > m
+ಂ > ŋ / _[ಕಖಗಘ]
+ಂ > ɲ / _[ಚಛಜಝ]
+ಂ > ɳ / _[ಟಠಡಢ]
+ಂ > n / _[ತಥದಧನಸ]
+ಃ > h
+ಽ > 0
+{C} > {P}
+{C} > {P} a / _~{S}
+
+[post]
+{O}X > {N}
+X > m
+n > ɲ / _(t͡ʃ|d͡ʒ)
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+ɳɳ > ɳː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+ɭɭ > ɭː
+ss > sː
+
+[stress]
+none
+
+[num]
+0: ಸೊನ್ನೆ
+1: ಒಂದು
+2: ಎರಡು
+3: ಮೂರು
+4: ನಾಕು
+5: ಐದು
+6: ಆರು
+7: ಈಯು
+8: ಎಟ್ಟು
+9: ಒಂಬತು
+10: ಹತ್ತು
+11: ಹನ್ನೊಂದು
+12: ಹನ್ನೆರಡು
+13: ಹದಿಮೂರು
+14: ಹದನಾಕು
+15: ಹದನೈದು
+16: ಹದಿನಾರು
+17: ಹದಿನೀಯು
+18: ಹದಿನೆಣ್ಟು
+19: ಹತ್ತೊಂಬತು
+20: ಇಪ್ಪತು[ >>]
+30: ಮೂವತು[ >>]
+40: ನಲವತು[ >>]
+50: ಐವತು[ >>]
+60: ಅರವತು[ >>]
+70: ಎಯವತು[ >>]
+80: ಎಂಬತು[ >>]
+90: ತೊಂಬತು[ >>]
+100: ನೂರು
+101/100: ನೂರ >>
+200: ಇನ್ನೂರು
+201/200: ಇನ್ನೂರ >>
+300: ಮೂರು ನೂರು
+301/300: ಮೂರು ನೂರ >>
+400: ನಾನೂರು
+401/400: ನಾನೂರ >>
+500: ಐನೂರು
+501/500: ಐನೂರ >>
+600: ಆರು ನೂರು
+601/600: ಆರು ನೂರ >>
+700: ಈಯು ನೂರು
+701/700: ಈಯು ನೂರ >>
+800: ಎಟ್ಟು ನೂರು
+801/800: ಎಟ್ಟು ನೂರ >>
+900: ಒಂಬತು ನೂರು
+901/900: ಒಂಬತು ನೂರ >>
+1000: ಸಾವಿರ
+1001/1000: ಸಾವಿರದ >>
+2000/1000: << ಸಾವಿರ[ >>]
+100000: << ಲಚ್ಛ[ >>]

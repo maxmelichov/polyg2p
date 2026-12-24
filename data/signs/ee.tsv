@@ -1,0 +1,17 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	nye		data/rules/ee.rules
+plus	kpe ɖe eŋu		data/rules/ee.rules
+minus	ɖe eme		data/rules/ee.rules
+percent	le alafa me		data/rules/ee.rules
+deg	digri		data/rules/ee.rules
+amp	kple		CLDR 50 common/main/ee.xml; data/rules/ee.rules
+range	vaseɖe		data/rules/ee.rules
+decimal	kple kakɛ		data/rules/ee.rules
+date_order	mdy		CLDR 50 common/main/ee.xml
+date_form	{month} {d} lia[ {year}]	lia makes the ordinal	corrected: order and endings; CLDR 50 common/main/ee.xml
+months	dzove;dzodze;tedoxe;afɔfĩe;dame;masa;siamlɔm;deasiamime;anyɔnyɔ;kele;adeɛmekpɔxe;dzome		CLDR 50 common/main/ee.xml
+weekdays	dzo=dzoɖa;bla=blaɖa;kuɖ=kuɖa;yaw=yawoɖa;fiɖ=fiɖa;mem=memleɖa;kɔs=kɔsiɖa		CLDR 50 common/main/ee.xml
+million_abbr	bn=biliɔn {};B=biliɔn {};M=miliɔn {}		CLDR 50 common/main/ee.xml
+usd	dɔlar	CLDR: us ga dollar	data/rules/ee.rules
+eur	euro		CLDR 50 common/main/ee.xml; data/rules/ee.rules
+gbp	pɔn	CLDR: britainga pound	data/rules/ee.rules

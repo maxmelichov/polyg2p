@@ -1,0 +1,135 @@
+// Gude (Nigeria, Cameroon).
+// Sources: French Wikipedia "Gude (langue)" (alphabet after Hoskinson 1983: ɓ ɗ ŋ ə, ʼw ʼy) and "Alphabet général des langues camerounaises" (value of each letter for all languages of
+// Cameroon, where Gude is one of them: sl ɬ, gh ɣ, sh ʃ, c t͡ʃ, j d͡ʒ, ny ɲ, apostrophe a glottal stop, before a consonant glottalised); the letters of Hoskinson are among them, and the
+// sounds of the number words of the list below agree (ʔ, ɣ, ɗ).
+// Doubled vowels are long. An apostrophe at the beginning of a word is read only before w y. Tone is not in the spelling and not guessed.
+// Numbers: R. G. Schuh in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gude", in the letters of the alphabet. The units after ten and in the tens are
+// joined with aji; one is aməntaŋə there. The same link after a hundred and a thousand is not in the list.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Gude
+alias = gude cheke
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ə i o u
+
+[pre]
+[ǝә] > ə
+[’ʼ‘`ꞌ] > '
+- > 0
+[áàâǎ] > a
+[éèê] > e
+[íìî] > i
+[óòô] > o
+[úùû] > u
+[́̀̂̌] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+' > ʔ
+' > 0 / #_~[wy]
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+sl > ɬ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+zl > ɮ
+kk > kː
+
+[stress]
+none
+
+[num]
+%card
+1: teen
+2: bəra'i
+3: makkə
+4: ənfwaɗ
+5: təf
+6: kuwa
+7: məɗəf
+8: təghəs
+9: illiŋ
+10: pu'u[ aji >%a>]
+20: pupusərə[ aji >%a>]
+30: makəpu'unə[ aji >%a>]
+40: ənfwaɗəpu'unə[ aji >%a>]
+50: təfəpu'unə[ aji >%a>]
+60: kuwapu'unə[ aji >%a>]
+70: məɗəfəpu'unə[ aji >%a>]
+80: təghəsəpu'unə[ aji >%a>]
+90: illiŋəpu'unə[ aji >%a>]
+100: gya'ə[ aji >%a>]
+200: gya'ə <<[ aji >%a>]
+1000: dubu[ aji >%a>]
+2000: dubu <<[ aji >%a>]
+%a
+1: aməntaŋə
+2: =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,6 +1,6 @@
 // Laz, in the two alphabets in use: Mkhedruli (Georgia) and Latin (Turkey, alphabet of Lazoğlu and Feurstein, 1984).
-// Sources: Wikipedia "Laz language" (inventory, both alphabets) and Russian "Лазский язык" (stress); numbers: Omniglot and
-// E. Chan, Numeral systems of the world.
+// Sources: Wikipedia "Laz language" (inventory, both alphabets) and Russian "Лазский язык" (stress); numbers: Wikipedia "Laz grammar" and
+// E. Chan, Numeral systems of the world (Numeralbank copy). 0 is the Georgian word. From 1,000,000 on the digits are read.
 // The Latin letters are first turned into Mkhedruli, so foreign words in Latin letters are read as Laz too.
 // One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the
 // ejectives) is not written. In the dialects of Vitse, Arkabi and Khopa r is lost between vowels (oxori, oxoi house); the
@@ -35,6 +35,11 @@ LQ = ’ ʼ ′ ‘ ʹ '
 [ʒƷ]{LQ} > წ
 // digraphs of other romanisations
 [dD][zZ] > ძ
+// ts, ts' and the Cyrillic з for ც წ: ka.wikipedia.org ლაზური ენა, letter table
+[tT][sS]{LQ} > წ
+[tT][sS] > ც
+[зЗ]{LQ} > წ
+[зЗ] > ც
 [dD]j > ჯ
 [gG]h > ღ
 [sS]h > შ
@@ -93,7 +98,7 @@ n > ŋ / _(ɡ|kʰ|kʼ)
 
 [num]
 %main
-0: სუჶური
+0: ნული
 1: არ
 2: ჟურ
 3: სუმ
@@ -118,8 +123,7 @@ n > ŋ / _(ɡ|kʰ|kʼ)
 1000: შილჲა[ >>]
 2000: <<შილჲა[ >>]
 10000/1000: << შილჲა[ >>]
-1000000: მილიონი[ >>]
-2000000: << მილიონი[ >>]
+1000000: =%none=
 %stem
 2: ჟურ
 3: სუმ

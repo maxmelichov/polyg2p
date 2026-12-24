@@ -1,0 +1,95 @@
+// Eteocypriot, in the Cypriot syllabary (𐠀𐠙) or in transliteration (a-na). The language is not understood; its signs have the values they
+// have in Greek texts, as the bilingual of Amathus shows.
+// Sources: Wikipedia "Eteocypriot language" (bilingual, sign values after C. Gordon), "Cypriot syllabary" (table of signs).
+// Every sign is read as written. The syllabary does not tell p b ph, t d th, k g kh apart: read p t k. In Greek texts an e at the end can be mute
+// and n is left out before a consonant; for Eteocypriot neither is known: every e is read, no n is added. z is read z, its value is not certain.
+// Stress is unknown and no number words are known.
+name = Eteocypriot
+alias = eteocypriot
+script = Latn
+thousands = ,
+status = unmeasured
+
+[text]
+\[ > 0
+\] > 0
+
+[pre]
+𐠀 > a
+𐠁 > e
+𐠂 > i
+𐠃 > o
+𐠄 > u
+𐠅 > ja
+𐠈 > jo
+𐠊 > ka
+𐠋 > ke
+𐠌 > ki
+𐠍 > ko
+𐠎 > ku
+𐠏 > la
+𐠐 > le
+𐠑 > li
+𐠒 > lo
+𐠓 > lu
+𐠔 > ma
+𐠕 > me
+𐠖 > mi
+𐠗 > mo
+𐠘 > mu
+𐠙 > na
+𐠚 > ne
+𐠛 > ni
+𐠜 > no
+𐠝 > nu
+𐠞 > pa
+𐠟 > pe
+𐠠 > pi
+𐠡 > po
+𐠢 > pu
+𐠣 > ra
+𐠤 > re
+𐠥 > ri
+𐠦 > ro
+𐠧 > ru
+𐠨 > sa
+𐠩 > se
+𐠪 > si
+𐠫 > so
+𐠬 > su
+𐠭 > ta
+𐠮 > te
+𐠯 > ti
+𐠰 > to
+𐠱 > tu
+𐠲 > wa
+𐠳 > we
+𐠴 > wi
+𐠵 > wo
+𐠷 > xa
+𐠸 > xe
+𐠼 > za
+𐠿 > zo
+- > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+j > j
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+x > ks
+z > z
+
+[stress]
+none

@@ -1,0 +1,51 @@
+// Western Dani (Lani; Papua Highlands, Indonesia), the Latin alphabet.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Западный_дани_(язык), "Письменность": a sound and an example for every letter: e ɛ or ə: ɛ before anything but r (enegen ɛnɛɡɛn, but aberak abərak), kw kʷ, gw ɡʷ, ng ŋ, y j. ngg is ŋɡ (nengge nɛŋɡɛ), ngw stays ŋ with ɡʷ.
+// That e is ə before r inside a word is our rule from one example.
+// Numbers: no list in this spelling was found: digits are read in Indonesian (our choice, no source for the language says so).
+name = Western Dani
+alias = lani dani-barat laani
+script = Latn
+numbers = id
+status = unmeasured
+thousands = .
+
+[classes]
+DC = b d g k l m n p r t w y
+
+[pre]
+e > ə / {DC}_ra
+
+[map]
+a > a
+b > b
+d > d
+e > ɛ
+g > ɡ
+gw > ɡʷ
+i > i
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+nggw > ŋɡʷ
+ngk > ŋk
+nk > ŋk
+o > o
+p > p
+r > r
+t > t
+u > u
+w > w
+y > j
+s > s
+h > h
+j > d͡ʒ
+c > t͡ʃ
+f > f
+ə > ə
+
+[stress]
+none

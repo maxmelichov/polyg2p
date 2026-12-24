@@ -16,4 +16,5 @@ single transcribers (ʊ ɪ in closed syllables, plain d t for ḍ ṭ).
 | broad, word accuracy / PER | 83.6% / 4.0% | 83.0% / 3.8% |
 | with the folds | 94.6% / 1.5% | 94.3% / 1.6% |
 
-The test part was scored once, at commit 6d3ceaf. Changed since: number words and header only; dev is the same. espeak-ng has no voice for it.
+The test part was scored once, at commit 6d3ceaf. Changed since: number words, header and the stress (now on the last syllable after ə, as said above; the scores do not count stress). The WikiPron part of
+dev is the same. espeak-ng has no voice for it.

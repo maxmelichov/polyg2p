@@ -1,0 +1,128 @@
+// Kongo (Kikongo; Koongo, Kisikongo, Manyanga, Ntandu), the Latin spelling of Angola and the Congos. A double vowel or a circumflex is
+// long, u and i before a vowel are [w j] (muana = mwana, kudia = kudya), nasal + consonant is one onset, m̀ ǹ are syllabic nasals.
+// s and z before i stay [s z] (softer in the San Salvador area). Not in the spelling: tone, and mostly vowel length.
+// Kituba (Kikongo ya leta) has its own file, ktu.
+// Sources: Wikipedia "Kongo language" (phonology, vocabulary with both spellings); French Wikipedia "Kikongo" (alphabet with values,
+// spelling of long vowels and syllabic nasals); Portuguese Wikipedia "Língua quicongo" (zero, tone not written); Chan, Numeral Systems of the World's Languages, "Kikongo (Koongo)" (number words).
+name = Kongo
+alias = kg kng kwy ldi kikongo koongo
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e i o u ɛ ɔ â ê î ô û ë
+C = b c d f g h j k l m n p q r s t v w x y z ɣ ŋ
+
+[pre]
+[’ʼ‘`] > '
+[áàāã] > a
+[éèēẽ] > e
+[íìīĩ] > i
+[óòōõ] > o
+[úùūũ] > u
+â > aa
+ê > ee
+î > ii
+ô > oo
+û > uu
+ḿ > m
+ń > n
+ǹ > N
+m̀ > M
+ǹ > N
+[̀́̄̃] > 0
+̂ > ː
+ï > i
+ü > u
+ç > s
+' > 0
+u > w / {C}_[aeioɛɔë] | #_[aeioɛɔë]
+i > y / {C}_[aeouɛɔë] | #_[aeouɛɔë]
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ë > ə
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ː > ː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+tch > t͡ʃ
+tsh > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+M > m̩
+N > n̩
+m > ɱ / _[fv]
+n > n
+n > ŋ / _[kqg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: mpavala
+1: mosi
+2: zole
+3: tatu
+4: ya
+5: tanu
+6: sambanu
+7: nsambwadi
+8: nana
+9: vwa
+10: kumi[ ye >>]
+20: maku<%ma<[ ye >>]
+70: lusambwadi[ ye >>]
+80: lunana[ ye >>]
+90: luvwa[ ye >>]
+100: nkama[ ye >>]
+200: nkama <<[ ye >>]
+1000: funda[ ye >>]
+2000: mafunda <%ma<[ ye >>]
+%ma
+2: mole
+3: matatu
+4: maya
+5: matanu
+6: masambanu
+7: =%spellout=
+
+[symbols]
+& = ye

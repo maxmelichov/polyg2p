@@ -1,16 +1,20 @@
 // Isthmus-Mecayapan Nahuatl (Veracruz) in the spelling of the Summer Institute of Linguistics: an underlined vowel is
 // long, ꞌ or ʼ the glottal stop, j the fricative [h], and the old tl is plain t.
-// Letter values written from general knowledge, no source opened; checked against the dev part of nhx_latn_broad.
-// Penultimate stress unless
-// an accent is written. Numbers above the first few are Spanish in the variety; no [num] section.
+// Sources: Wikipedia "Isthmus Nahuatl" (letters with sounds, after Wolgemuth et al. 2002; stress) and Spanish Wikipedia "Náhuatl del Istmo"; checked against the
+// dev part of nhx_latn_broad. u is [w] beside a vowel (hu at the start of a word).
+// Stress: the last syllable but one, the last one in words that end in l or r; an accent is written for every other place.
+// Numbers: C. Hurst (SIL) in E. Chan, "Numeral Systems of the World's Languages": 1 to 5 (five with the Spanish mano); from 6 on speakers always use Spanish
+// words, which are read here.
 name = Isthmus Nahuatl (Mecayapan)
 alias = nhk nhp
 script = Latn
 thousands = ,
+numbers = es-419
 gold = nhx_latn_broad
 status = indicative
 apostrophe = ʼ
-minus = menos
+minus = ménos
+decimal = púnto
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -45,6 +49,8 @@ c > k
 c > s / _{E}
 ch > t͡ʃ
 cu > kʷ / _[aáeéií]
+ku > kʷ / _[aáeéií]
+kw > kʷ
 d > d
 f > f
 g > ɡ
@@ -71,12 +77,36 @@ x > ʃ
 y > j
 z > s
 ʼ > ʔ
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 // i before another vowel is a glide
-i > j / {C}_{V}
+%i > j / {C}_{V}
 n > ŋ / _(k|kʷ|ɡ)
 
 [stress]
+-1 / _(l|ɾ)#
 penult
 initial
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+km kilˈometɾo
+kg kˈilo
+
+[num]
+%main
+1: se̱
+2: o̱me
+3: e̱yi
+4: na̱wi
+5: se̱ mano
+[symbols]
+% = pór ciénto

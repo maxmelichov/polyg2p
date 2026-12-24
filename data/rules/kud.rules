@@ -1,0 +1,142 @@
+// 'Auhelawa (Normanby Island, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "ʼAuhelawa language" (table of the letters and their sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Auhelawa" (D. Lithgow, 1991: number words).
+// The apostrophe is a glottal stop, 'w a rounded one; at the end of a word it is a quotation mark. e is ɛ, o ɔ, v β; bw gw mw pw are rounded.
+name = 'Auhelawa
+alias = auhelawa kurada
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ' ʼ ’
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+l > l
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+s > s
+t > t
+v > β
+w > w
+y > j
+' > ʔ
+ʼ > ʔ
+’ > ʔ
+'w > ʔʷ
+ʼw > ʔʷ
+’w > ʔʷ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[words]
+// Tok Pisin number words
+faiv faiv
+seven sɛvɛn
+sevenpela sɛvɛnpɛla
+
+[num]
+%card
+0: siro
+1: ehebo
+2: bwau
+3: tonuga
+4: vehepali
+5: nima
+6: nima 'e'ehebo na haligigi ehebo
+7: nima 'e'ehebo na haligigi bwau
+8: nima 'e'ehebo na haligigi tonuga
+9: nima 'e'ehebo na haligigi vehepali
+10: nima bwau
+11: wanpela ten >%tp>
+20: tupela ten[ >%tp>]
+30: tripela ten[ >%tp>]
+40: fopela ten[ >%tp>]
+50: faipela ten[ >%tp>]
+60: sikispela ten[ >%tp>]
+70: sevenpela ten[ >%tp>]
+80: etpela ten[ >%tp>]
+90: nainpela ten[ >%tp>]
+100: <%tp< handet[ >%tp>]
+1000: <%tp< tausen[ >%tp>]
+1000000: <%tp< milien[ >%tp>]
+%tp
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

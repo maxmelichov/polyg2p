@@ -1,0 +1,90 @@
+// Dela-Oenale (Western Rote), Indonesia.
+// Sources: T. Tamelan, "A grammar of Dela" (thesis, Australian National University, 2021): table of the practical spelling, sounds, stress, number words.
+// Word-initial b and d are implosive like bʼ and dʼ, which are written only inside a word; ngg is ŋɡ; doubled vowels are long. O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021): the same sounds.
+// The spelling hides that b and d are implosive at the beginning of a word, and most glottal stops at the beginning.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Dela-Oenale
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+ʼ > ʔ
+mb > mb
+nd > nd
+b > ɓ
+d > ɗ
+bʼ > ɓ
+dʼ > ɗ
+f > f
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+p > p
+r > r
+s > s
+t > t
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+g > ɡ
+j > d͡ʒ
+kh > k
+ny > ɲ
+q > k
+sy > s
+v > f
+w > w
+x > k s
+y > j
+z > s
+[post]
+// the middle vowels are closed before a syllable with i or u, open elsewhere
+e > ɛ / _~({C}*[iu])
+o > ɔ / _~({C}*[iu])
+ɛː > eː / _{C}*[iu]
+ɔː > oː / _{C}*[iu]
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[num]
+// no word for 0 was found
+1: esa
+2: rua
+3: telu
+4: haa
+5: lima
+6: nee
+7: hitu
+8: falu
+9: sio
+10: sanahulu[ >>]
+20: << nulu[ >>]
+100: natun <<[ >>]
+1000: rifon <<[ >>]
+1000000: juta <<[ >>]

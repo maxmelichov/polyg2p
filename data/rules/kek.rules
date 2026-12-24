@@ -1,0 +1,182 @@
+// Q'eqchi' (Kekchi, Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala (official since 1990).
+// Sources: Wikipedia "Qʼeqchiʼ language" (table letter = IPA after Tzoc Choc et al. 2004; sounds after Stewart 1980 and Caz Cho 2007; final stress);
+// numbers: the table 1 to 1,000 with examples to 12,532 in "Li ajlank saʼ lix Hu laj Mormon" (churchofjesuschrist.org).
+// b' = [ɓ]; b d g f are the letters of Spanish words. j = [χ], h = [h]. Doubled vowels are long. Stress on the last syllable; the
+// unstressed final clitics that a grammar names are not in the spelling and get the stress here.
+// The older SIL spelling (Bible; c qu = k, cʼ qʼu = kʼ, k = q, kʼ = qʼ, b = bʼ, cu before a vowel = w, a line under a vowel = long; Spanish Wikipedia "Idioma quekchí", table of both) is known by its c, qu and lines:
+// in a word that has one of them k is read q. A word of that spelling with k alone cannot be told apart and is read as k.
+// Numbers: 21 to 39 count towards forty (jun xka'k'aal), from 100 with the Spanish cient and mil. Zero is maajun (Agencia Guatemalteca de Noticias, "números del 0 al 10 en idioma q'eqchi'"). The Academy
+// ("Sistema de Numeración Maya Q'eqchi'", 2022) teaches oʼkʼaal 100, waqkʼaal 120 ... oʼqʼobʼ 400, chuy 8000; the first source says that the words for 400 and
+// more are no longer understood, and the New Testament has ciento and mil (153 "jun ciento riq'uin oxlaju roxc'a̱l"). 9 and 19 as the Academy writes them.
+name = Q'eqchi'
+alias = kekchi qeqchi kekchí
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[pre]
+[ʔꞌ] > ʼ
+// SIL spelling
+k > q / _{*}*(c[aouʼlmnrst]|c#|qu[eiʼ]|qʼu[ei]|̱) | (c[aouʼlmnrst]|qu[eiʼ]|qʼu[ei]|̱){*}*_
+b > bʼ / _~ʼ{*}*(c[aouʼlmnrst]|c#|qu[eiʼ]|qʼu[ei]|̱) | (c[aouʼlmnrst]|qu[eiʼ]|qʼu[ei]|̱){*}*_~ʼ
+quʼ > kʼ / _[ei]
+qʼu > kʼ / _[ei]
+qu > k / _[ei]
+cu > w / _[aeio]
+a̱ > aa
+e̱ > ee
+i̱ > ii
+o̱ > oo
+u̱ > uu
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ä > a
+ü > u
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+cʼ > kʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > ɓ
+q > q
+qʼ > qʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[clitics]
+// article li, laj and aj, ix before persons and animals, prepositions saʼ chi, conjunctions ut joʼ, question word ma:
+// Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Q'eqchi'
+li laj aj ix saʼ chi ut joʼ ma
+
+[words]
+// a Spanish word written the Spanish way
+cient sjˈent
+
+[num]
+%card
+0: maajun
+1: jun
+2: wiibʼ
+3: oxibʼ
+4: kaahibʼ
+5: oobʼ
+6: waqibʼ
+7: wuqubʼ
+8: waqxaqibʼ
+9: bʼeleebʼ
+10: lajeebʼ
+11: junlaju
+12: kabʼlaju
+13: oxlaju
+14: kaalaju
+15: oʼlaju
+16: waqlaju
+17: wuqlaju
+18: waqxaqlaju
+19: bʼeleelaju
+20/20: junmay
+21/20: >> xkaʼkʼaal
+40/20: kaʼkʼaal
+41/20: >> roxkʼaal
+60/20: oxkʼaal
+61/20: >> xkaakʼaal
+80/20: kaakʼaal
+81/20: >> roʼkʼaal
+100: << cient[ rikʼin >>]
+1000: << mil[ rikʼin >%rest>]
+1000000: =%none=
+%rest
+0: =%card=
+100: << cient[ ut >%card>]
+
+[symbols]
+% = por ciento
+& = ut
++ = ut
+€ = euro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

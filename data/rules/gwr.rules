@@ -1,0 +1,138 @@
+// Gwere (Lugwere, Uganda), the Latin alphabet of 2012.
+// Sources: Wikipedia "Gwere language" (after R. Nzogi and M. Diprose, 2012: the 31 letters with the value of each; Nzogi 2006: the tables of sounds);
+// numbers: R. Nzogi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// b is β, bb is b; b after m is read b, which the sources do not mention apart. c j are the palatal stops c ɟ of the alphabet, affricates in the
+// table of 2006. r is the tap ɾ of the number list. Two like vowels are long. The apostrophe marks a dropped vowel: ng'o is nga o with ŋɡ,
+// not ŋ, which has a letter of its own.
+// The list has a half-long vowel before a nasal + consonant (musanvu); the spelling does not write it, a rule adds it. Tone is not written. No stress in the sources.
+// Numbers: 600 to 900 and the higher thousands are not in the list: they are put together as 200 and 2000 are. No word for 0 and for the million.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Gwere
+alias = lugwere olugwere gwr-ug
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+C = b c d f g h j k l m n p r s t v w y z ŋ ɲ
+V = a e i o u
+H = aˑ eˑ iˑ oˑ uˑ
+N = m n ŋ ɲ ɱ
+K = b β c d f g ɡ h k l p r ɾ s t v z ɟ
+
+[pre]
+[’ʼ‘`] > '
+' > 0
+ny > ɲ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > β
+b > b / m_
+bb > b
+c > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+w > ʷ / {C}_
+y > j
+y > ʲ / {C}_
+z > z
+// foreign words
+q > k
+x > ks
+
+[post]
+n > ŋ / _[kɡ]
+n > ɲ / _[cɟ]
+// a short vowel is half long before a nasal + consonant: musanvu
+{V} > {H} / _{N}{K}
+
+[stress]
+none
+
+[num]
+%spellout
+1: moiza
+2: ibiri
+3: isatu
+4: iina
+5: itaanu
+6: mukaaga
+7: musanvu
+8: munaana
+9: mwenda
+10: ikumi[ na >>]
+20: makumi aabiri[ na >>]
+30: makumi aasatu[ na >>]
+40: makumi aana[ na >>]
+50: makumi aataanu[ na >>]
+60: nkaaga[ na >>]
+70: nsanvu[ na >>]
+80: kinaana[ na >>]
+90: kyenda[ na >>]
+100: kikumi[ na >>]
+200: ikumi <%bi<[ na >>]
+1000: lukumi[ na >>]
+2000/1000: nkumi <%bi<[ na >>]
+%bi
+2: bibiri
+3: bisatu
+4: bina
+5: bitaanu
+6: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

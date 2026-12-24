@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bo.tsv; number words: data/rules/bo.rules)
+1	50%	ལྔབ༷བཅུ བརྒྱ ཆ	rows percent
+2	2019-08-05	སྤྱི་ལོ་ཉིས༷སྟོང བཅུར༷དགུ ཟླ་བ་བརྒྱད་པའི་ཚེས་ལྔ	rows date_order date_form months
+2	10/12	ཟླ་བ་བཅུ་པའི་ཚེས་བཅུ༷གཉིས	rows date_order date_form months
+4	8.3	བརྒྱད ཚེག གསུམ	rows decimal
+9	8 €	བརྒྱད ཡུ རོ	rows eur

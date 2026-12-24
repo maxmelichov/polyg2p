@@ -1,6 +1,6 @@
 // Ubykh (extinct since 1992), in the Cyrillic alphabet used by Wiktionary, which is built on the Abkhaz one.
-// Sources: Wikipedia "Ubykh phonology" (84 consonants, after Vogt, Fenwick); the letter chart of Omniglot; numbers: E. Chan, Numeral
-// systems of the world.
+// Sources: Wikipedia "Ubykh phonology" (84 consonants, after Vogt, Fenwick); Wiktionary, "Ubykh transliteration" (letter table); numbers: E. Chan, Numeral
+// systems of the world, and Wiktionary, category of Ubykh numerals (spelling); 0 is the Russian word.
 // One letter with its marks is one consonant: ь palatal or laminal, ә labialised, ' pharyngealised (б' bˤ, ҟ'ә qˤʷʼ); plain letters
 // к п т ... are ejective, қ ԥ ҭ ... aspirated, as in Abkhaz. The spelling shows everything except stress, which the sources do not
 // describe; it is put on the last syllable but one (last syllable when closed), as in the Circassian files. The Latin practical

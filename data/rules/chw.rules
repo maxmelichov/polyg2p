@@ -1,0 +1,104 @@
+// Chuwabu (Echuwabu; Zambezia, Mozambique), the harmonised spelling, dialect of Quelimane.
+// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.5: a description of the sound of every letter. tt dd are the retroflex stops, h behind p t tt k is breath, dh is ð, lr the retroflex l; long vowels are doubled.
+// c and j are given as palatal stops and read so. h is "voiced". vh stands in one example only and is read v. m n that are syllables of their own (mpimo, nrima) are not marked in the spelling and not here.
+// Tone tells words apart, but the norm does not write it.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chuwabu.htm (A. Polsley), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and what follows a hundred or thousand are our guess.
+// No word for zero was found. 0 is read in Portuguese; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Portuguese.
+name = Chuwabu
+alias = echuwabu chuabo cuabo
+script = Latn
+numbers = pt-pt
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p r s t v w x y z
+
+[pre]
+[áà] > a
+[éè] > e
+[íì] > i
+[óò] > o
+[úù] > u
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+aa > aː
+b > b
+c > c
+d > d
+dh > ð
+dd > ɖ
+e > e
+ee > eː
+f > f
+g > ɡ
+h > ɦ
+i > i
+ii > iː
+j > ɟ
+k > k
+kh > kʰ
+l > l
+lr > ɭ
+m > m
+n > n
+ny > ɲ
+ng' > ŋ
+o > o
+oo > oː
+p > p
+ph > pʰ
+r > r
+s > s
+t > t
+th > tʰ
+tt > ʈ
+tth > ʈʰ
+u > u
+uu > uː
+v > v
+vh > v
+w > w
+y > j
+z > z
+n > ŋ / _[kg]
+
+[stress]
+none
+
+[num]
+%spellout
+1: modha
+2: biili
+3: ttaaru
+4: nai
+5: tanu
+6: tanunamodha
+7: tanunabiili
+8: tanattaaru
+9: tananai
+10: kumi[ na >>]
+20: makumi meeli[ na >>]
+30: wookubanya[ na >>]
+40: makumi manai[ na >>]
+50: makumi matanu[ na >>]
+60: makumi matanu na nimodha[ na >>]
+70: makumi matanu na meeli[ na >>]
+80: makumi matanu na maraaru[ na >>]
+90: makumi matanu na manai[ na >>]
+100: zana[ na >>]
+200: mazana <%ma<[ na >>]
+1000: cikwi[ na >>]
+2000: macikwi <%ma<[ na >>]
+10001: =%none=
+11000/1000: macikwi <%ma<
+%ma
+2: meeli
+3: maraaru
+4: manai
+5: matanu
+6: =%spellout=

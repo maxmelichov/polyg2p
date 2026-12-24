@@ -1,0 +1,32 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+# 10: fewer than two confirmed forms (see data/signs)
+1	−12 °C	အနုတ် ဆယ့်နှစ် ဒီဂရီ စင်တီဂရိတ်	mywiki "အနုတ် ၈၉ ဒီဂရီ စင်တီဂရိတ်"; program
+1	≥ 18	ဆယ့်ရှစ် နှင့် အထက်	mywiki "၀.၉၅၀ နှင့် အထက်"
+1	< 10	တစ်-ဆယ် ထက် ငယ်သော	CLDR annotation ပိုငယ်သော
+1	#7	နံပါတ် ခုနစ်	mywiki "နံပါတ် ၂၂"
+1	5 ‰	တစ်ထောင်လျှင် ငါး	mywiki "လူတစ်ထောင်လျှင်"
+1	5 °F	ငါး ဒီဂရီ ဖာရင်ဟိုက်	CLDR units my
+2	23/09	စက်တင်ဘာလ နှစ်-ဆယ့်သုံး ရက်	program; CLDR dates my
+2	2026-12-01	နှစ်-ထောင့် နှစ်-ဆယ့်ခြောက် ခုနှစ် ဒီဇင်ဘာလ တစ် ရက်	program; CLDR dates my
+2	15/09/2026	နှစ်-ထောင့် နှစ်-ဆယ့်ခြောက် ခုနှစ် စက်တင်ဘာလ ဆယ့်ငါး ရက်	program; CLDR dates my
+2	01/07-30/09	ဇူလိုင်လ တစ် ရက် မှ စက်တင်ဘာလ သုံး-ဆယ် ရက် အထိ	mywiki "၁၂ မှ ၁၃ အထိ"; CLDR dates my
+3	19:30	ဆယ့်ကိုး နာရီ သုံး-ဆယ် မိနစ်	mywiki "၁၂ နာရီ ၁၀မိနစ်"
+3	8:00	ရှစ် နာရီ	mywiki "မနက် ၁၂ နာရီ"
+3	15:00-18:00	ဆယ့်ငါး နာရီ မှ ဆယ့်ရှစ် နာရီ	mywiki "၁၂ မှ ၁၃ အထိ"; mywiki "မနက် ၁၂ နာရီ"
+4	v2.4.1	v နှစ် ဒေါ့ လေး ဒေါ့ တစ်	program
+4	3.5	သုံး ဒသမ ငါး	program
+4	3.10.2	သုံး ဒေါ့ တစ်-ဆယ် ဒေါ့ နှစ်	program
+5	12-18	ဆယ့်နှစ် မှ ဆယ့်ရှစ်	mywiki "၁၂ မှ ၁၃ အထိ"
+5	3 m × 4 m	သုံး မီတာ အမြှောက် လေး မီတာ	program; CLDR units (metre)
+6	B12	B ဆယ့်နှစ်	number words of the program; letters stay
+6	AB-0471-Z	AB သုည လေး ခုနစ် တစ် Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	သုည ခုနစ် ခုနစ် သုည သုည ကိုး သုည သုည တစ် နှစ် သုံး	digit by digit; digit words of the program
+7	020 7946 0018	သုည နှစ် သုည ခုနစ် ကိုး လေး ခြောက် သုည သုည တစ် ရှစ်	digit by digit; digit words of the program
+8	deploy.sh	deploy ဒေါ့ SH	program
+8	/var/log/app	မျဉ်းစောင်း var မျဉ်းစောင်း log မျဉ်းစောင်း app	CLDR annotation
+8	report_final.pdf	report အောက်မျဉ်း final ဒေါ့ pdf	CLDR annotation; program
+9	$1.5M	ဒေါ်လာ တစ် ဒသမ ငါး သန်း	CLDR numbers my (long); currency word of the program
+9	¾	လေးပုံသုံးပုံ	program
+11	5 ကီလိုမီတာ	ငါး ကီလိုမီတာ	CLDR units (long)
+11	12 မီတာ	ဆယ့်နှစ် မီတာ	CLDR units (long)

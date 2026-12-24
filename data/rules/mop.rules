@@ -1,0 +1,184 @@
+// Mopan Maya (Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Mopan language" (table letter = IPA for the Academy's and two other spellings, after Hofling 2011); stress: R. Bennett, "Mayan phonology" (2016)
+// section 6.1: Hofling 2011 has the stress on the first syllable of the root; the prefixes a, u, in are mostly words of their own in the spelling.
+// bʼ and dʼ are ɓ and ɗ, j is h, ä ɘ. Doubled vowels are long.
+// The older spelling of the Bible is accepted: c and qu for k, c' and q'u for kʼ, and ü where the Academy has ä (süc, säk 'white'). Its plain b and d are ɓ and ɗ,
+// as in the table's spelling of Dienhart; the language has no other b and d, so Spanish words get them too.
+// Numbers: the Academia de Lenguas Mayas de Guatemala counts the articles of its Mopan text of the municipal code in words up to 179
+// (https://almg.org.gt/wp-content/uploads/2026/09/Codigo-Municipal-Mopan.pdf): twenties, and between them the unit goes with the twenty that is
+// being filled (41 jun ti oxkʼäl, 'one towards three twenties'). 1-20, 40 and 100 also in its Gramática Normativa, p. 114
+// (https://almg.org.gt/wp-content/uploads/2026/03/Gramatica-Normativa-idioma-Mopan.pdf), whose table has 16 and 17 the other way round: the articles are followed.
+// 180-380 are built the same way; above that, where no source was found, in English; no word for zero was found.
+// 0 and the numbers above 380 are read in English; this is our choice, no source for the language says so.
+name = Mopan Maya
+alias = mopan mopán mop-gt mop-bz
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+numbers = en-gb
+minus = menos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ä > ɘ
+ää > ɘː
+ü > ɘ
+b > ɓ
+bʼ > ɓ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > ɗ
+dʼ > ɗ
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[stress]
+initial
+
+[clitics]
+// articles a aj ix (p. 91), preposition ti, with a person tin ta tu (p. 99), conjunction wa "or" (p. 175): Academia de Lenguas Mayas de Guatemala, Gramática Normativa;
+// and the prefixes u a in, words of their own in the older spelling
+a aj ix ti tin ta tu wa u in
+
+[num]
+%card
+1: jun
+2: kaʼ
+3: ox
+4: kän
+5: joʼ
+6: wäk
+7: wuk
+8: wäxäk
+9: bʼolon
+10: lajun
+11: junlajun
+12: kaʼlajun
+13: oxlajun
+14: känlajun
+15: joʼlajun
+16: wäklajun
+17: wuklajun
+18: wäxäklajun
+19: bʼolonlajun
+20/20: junkʼäl
+21/20: >> ti kaʼkʼäl
+40/20: kaʼkʼäl
+41/20: >> ti oxkʼäl
+60/20: oxkʼäl
+61/20: >> ti känkʼäl
+80/20: känkʼäl
+81/20: >> ti joʼkʼäl
+100/20: joʼkʼäl
+101/20: >> ti wäkkʼäl
+120/20: wäkkʼäl
+121/20: >> ti wukkʼäl
+140/20: wukkʼäl
+141/20: >> ti wäxäkkʼäl
+160/20: wäxäkkʼäl
+161/20: >> ti bʼolonkʼäl
+180/20: bʼolonkʼäl
+181/20: >> ti lajunkʼäl
+200/20: lajunkʼäl
+201/20: >> ti junlajunkʼäl
+220/20: junlajunkʼäl
+221/20: >> ti kaʼlajunkʼäl
+240/20: kaʼlajunkʼäl
+241/20: >> ti oxlajunkʼäl
+260/20: oxlajunkʼäl
+261/20: >> ti känlajunkʼäl
+280/20: känlajunkʼäl
+281/20: >> ti joʼlajunkʼäl
+300/20: joʼlajunkʼäl
+301/20: >> ti wäklajunkʼäl
+320/20: wäklajunkʼäl
+321/20: >> ti wuklajunkʼäl
+340/20: wuklajunkʼäl
+341/20: >> ti wäxäklajunkʼäl
+360/20: wäxäklajunkʼäl
+361/20: >> ti bʼolonlajunkʼäl
+380/20: bʼolonlajunkʼäl
+381: ;
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

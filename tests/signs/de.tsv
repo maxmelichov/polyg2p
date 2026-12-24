@@ -1,0 +1,31 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/de.tsv)
+1	Die Länge beträgt 5 ± 2 Meter.	Die Länge beträgt fünf plus minus zwei Meter.	rows pm
+1	Alter ≥ 18 Jahre	Alter größer gleich achtzehn Jahre	rows ge
+1	Bei −12 °C fror der See.	Bei minus zwölf Grad Celsius fror der See.	rows minus degc
+1	48 ÷ 6 = 8	achtundvierzig geteilt durch sechs gleich acht	rows div eq
+1	Zimmer #7 ist frei.	Zimmer Nummer sieben ist frei.	rows hash
+2	Abgabe bis 23.09.	Abgabe bis dreiundzwanzigsten September.	rows date_form months
+2	Wir treffen uns am 31.12. in Bonn.	Wir treffen uns am einunddreißigsten Dezember in Bonn.	rows date_form months
+2	Stand: 2026-12-01	Stand: erster Dezember zweitausendsechsundzwanzig	rows date_form months
+3	Beginn ist um 19.30 Uhr.	Beginn ist um neunzehn Uhr dreißig.	rows time_form hour_word
+3	Der Zug fährt um 14:05.	Der Zug fährt um vierzehn Uhr fünf.	rows time_form
+3	Der Bus kam um 00:15 Uhr.	Der Bus kam um null Uhr fünfzehn.	rows time_zero
+4	Version 3.10 ist da.	Version drei Punkt zehn ist da.	rows dot
+4	Bitte v2.4.1 installieren.	Bitte v zwei Punkt vier Punkt eins installieren.	rows dot
+4	Es kamen 25.000 Besucher.	Es kamen fünfundzwanzigtausend Besucher.	rows thousands
+5	Lies Seiten 12-18.	Lies Seiten zwölf bis achtzehn.	rows range
+5	Karte im Maßstab 1:25.000	Karte im Maßstab eins zu fünfundzwanzigtausend	rows colon_scale
+5	Die Platte misst 2 m × 3 m.	Die Platte misst zwei Meter mal drei Meter.	rows times_dim
+6	Aktenzeichen AB-4471-Z	Aktenzeichen A B vier vier sieben eins Z	digits one by one, as in src/codes.rs
+6	Fehler E-404-B	Fehler E vierhundertvier B	three digits as a number or one by one: both are heard
+7	Tel. 030 123456	Telefon null drei null eins zwei drei vier fünf sechs	rows abbr; digits one by one
+7	Rufen Sie 0171 2345678 an.	Rufen Sie null eins sieben eins zwei drei vier fünf sechs sieben acht an.	digits one by one, as in src/codes.rs
+8	Starte setup.exe neu.	Starte setup Punkt exe neu.	rows dot ext_said
+8	Schreib an anna@beispiel.de.	Schreib an anna at beispiel Punkt D E.	rows at dot
+8	Der Pfad ist /var/log.	Der Pfad ist Schrägstrich var Schrägstrich log.	rows slash
+9	Umsatz: 3,5 Mrd. €	Umsatz: drei Komma fünf Milliarden Euro	rows million_abbr decimal
+9	Kosten: 2 Mio. €	Kosten: zwei Millionen Euro	rows million_abbr
+10	Nr. 5 und Nr. 6	Nummer fünf und Nummer sechs	rows number_abbr
+10	Geöffnet Mo.-Fr.	Geöffnet Montag bis Freitag	rows weekdays range
+11	1 m² kostet 21 €.	ein Quadratmeter kostet einundzwanzig Euro.	rows sq2
+11	am 1.5. und am 3.5.	am ersten Mai und am dritten Mai	rows date_form

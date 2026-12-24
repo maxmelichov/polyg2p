@@ -1,0 +1,130 @@
+// Huichol (Wixárika; Jalisco, Nayarit, Durango and Zacatecas, Mexico) in the school alphabet a e h i ɨ k kw m n p r t ts u w x y ' (ɨ also written ü or +).
+// e = [ɛ], ts = [t͡s] but [s] before a consonant, h = [h], ' = [ʔ], y = [j], r = a flap; w = [β] before e i u; k is aspirated before i and palatal before e. Two like vowels are
+// one long vowel; two different ones are one syllable with the first the stronger. Stress on the last syllable but one, else the accent is written.
+// x is [r] in the centre and west and [ʂ] in the east (Santa Catarina); the first is given here, also written rr.
+// The spelling hides tone, which Grimes finds in every syllable. The spelling of 1954 (c qu, v, tz) is not read.
+// Sources: es.wikipedia "Idioma huichol" (sounds, x by dialect); Wikipedia "Huichol language" (letters with sounds, length, stress, h, k, w); J. McIntosh and J. Grimes, "Niuqui
+// 'Iquisicayari, vocabulario huichol-castellano" (1954; in Spanish: the letters one by one, https://archive.org/details/rosettaproject_hch_ortho-1).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huichol" (B. and J. Grimes), by twenties to 100, 100 and 1000 after Spanish; put into this
+// spelling and compared with printed texts. Zero is Spanish. The parts above 100 are joined by heimana as those below: so in
+// the New Testament (276 in Acts 27:37, 430 in Galatians 3:17, 666 in Revelation 13:18; https://ebible.org/details.php?id=hchNT).
+name = Huichol
+alias = wixarika hch-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+v = a e i ɨ u á é í ú
+V = a ɛ i ɨ u
+N = a̯ ɛ̯ i̯ ɨ̯ u̯
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+\+ > ɨ / {letter}_ | _{letter}
+
+[pre]
+[ꞌʔ'] > ʼ
+[üʉ] > ɨ
+ǘ > ɨ́
+rr > x
+
+[map]
+a > a
+á > ˈa
+aa > aː
+aá > ˈaː
+áa > ˈaː
+e > ɛ
+é > ˈɛ
+ee > ɛː
+eé > ˈɛː
+ée > ˈɛː
+i > i
+í > ˈi
+ii > iː
+ií > ˈiː
+íi > ˈiː
+ɨ > ɨ
+ɨ́ > ˈɨ
+ɨɨ > ɨː
+ɨɨ́ > ˈɨː
+ɨ́ɨ > ˈɨː
+u > u
+ú > ˈu
+uu > uː
+uú > ˈuː
+úu > ˈuː
+o > o
+ó > ˈo
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+k > kʰ / _[ií]
+k > kʲ / _[eé]
+kw > kʷ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+r > ɾ
+s > s
+t > t
+ts > t͡s
+ts > s / _~[aeiɨuáéíúʼ]~#
+v > β
+w > w
+w > β / _[eiuéíú]
+x > r
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+{V} >> {N} / {V}_
+
+[stress]
+penult
+initial
+
+[num]
+%card
+0: sero
+1: xewi
+2: huta
+3: haika
+4: nauka
+5: ʼauxɨwi
+6: ʼataxewi
+7: ʼatahuta
+8: ʼatahaika
+9: ʼatanauka
+10: tamamata[ heimana >>]
+20/20: xei tewiyari[ heimana >>]
+40/20: << tewiyari[ heimana >>]
+100: xei tsienituyari[ heimana >>]
+200: << tsienituyari[ heimana >>]
+1000: xei miriyari[ heimana >>]
+2000: << miriyari[ heimana >>]
+1000000: =%none=
+
+[words]
+// Spanish "and"
+y i
+
+[symbols]
++ = heimana

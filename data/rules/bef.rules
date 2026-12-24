@@ -1,0 +1,86 @@
+// Benabena (Eastern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Benabena" (letters and sounds, after R. and R. Young 1961 and R. Young 1975, 1992); Wikipedia "Benabena language" (sounds and allophones).
+// b is β, at the start of a word b; g is ɣ, l ɭ, y j, the saltillo the glottal stop; s is ʃ before i and u. The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Benabena
+alias = benabena bena-bena bena
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ꞌ ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ꞌ > ʔ
+ʼ > ʔ
+b > β
+b > b / #_
+f > f
+g > ɣ
+h > h
+k > k
+l > ɭ
+m > m
+n > n
+p > p
+s > s
+s > ʃ / _[iu]
+t > t
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+w > w
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -2,7 +2,7 @@
 // breath (p t c), a breath before them inside a word (cat kʰaht̪, mac maxk), broad and slender consonants, a copied vowel
 // between l n r and b f g m ch (dearg tʲɛɾɛk), long vowels and diphthongs before ll nn m rr, sr = s̪t̪ɾ, cn = kʰɾ.
 // Nasal vowels (beside m mh n) are not written.
-// Sources: Wikipedia "Scottish Gaelic orthography"; numbers: Omniglot and Wikipedia "Scottish Gaelic grammar".
+// Sources: Wikipedia "Scottish Gaelic orthography"; numbers: Wiktionary (number list and entries) and Wikipedia "Scottish Gaelic grammar".
 // The first section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r
 // s t v), the rest of the file reads b = broad and б = slender. · stands for a hyphen: the stress is on the part after it.
 name = Scottish Gaelic
@@ -49,7 +49,8 @@ sр > stр / #_ | ·_
 // unstressed vowels: everything after the first vowel of the word
 a > a / {V}{W}+_(g|n)#
 a > ə / {V}{W}+_
-ai > a / {V}{W}+_[лд]
+ai > ɛ / {V}{W}+ad_р
+ai > a / {V}{W}+_л
 ai > ə / {V}{W}+_бх
 ai > ɪ / {V}{W}+_
 ea > a / {V}{W}+_g#
@@ -136,6 +137,7 @@ a > a
 à > aː
 ai > a
 ài > aː
+ài > a͡i / _мх
 e > e
 è > eː
 ea > ɛ
@@ -164,6 +166,7 @@ eui > eː
 i > i
 ì > iː
 ia > i͡ə
+ia > i͡a / _# | _n
 iai > i͡ə
 io > i
 io > j u / #_(ll|nn) | {LB}_(ll|nn)
@@ -181,7 +184,7 @@ iùi > j uː / {LB}_ | #_
 o > ɔ
 o > o / _(b|g|mh|gh|dh) | _m{V}
 oi > ɔ
-oi > ɤ / _(л|нн|г|д|р)
+oi > ɤ / _(лл|нн|г|д|рбх)
 ò > oː / #(b|m|mh|bh)_
 ò > ɔː
 òi > ɔː
@@ -197,8 +200,8 @@ aoi > ɯː
 // consonants
 b > p
 б > p
-б > p j / _(eò|eà|eall|eann|iu|iù)
 bh > v
+bh > v / eu_
 bh > v / (ìo|ao|ua)_
 bh > 0 / [ou]_{V}
 бх > v
@@ -208,7 +211,7 @@ c > kʰ
 c > x k / {V}_# | {V}_[lnrts] | {V}_{V}
 ц > ç kʲ / {V}_# | {V}_[лнрст] | {V}_{V}
 c > k / s_
-c > x k / [rl]_#
+c > x k / [rl]_# | r_{V}
 ц > kʲ / с_ | [рл]_#
 ch > x
 цх > ç
@@ -225,7 +228,8 @@ d > t̪
 dh > ɣ
 дх > ʝ
 dh > 0 / {V}_{V}
-дх > j / #{W}*ai_# | uai_#
+дх > j / #{W}*ai_# | uai_# | [àòù]i_# | aoi_#
+гх > j / uai_# | [àòù]i_#
 дх > 0 / {V}_{V} | {V}_#
 f > f
 ф > f
@@ -254,7 +258,7 @@ mh > 0 / [òàùè]_{W} | [ou]_{V}
 мх > v / (ìo|ao|ua)i_
 мх > 0 / [òàùè]i?_{W} | [ou]i?_{V}
 n > n
-n > n̪ˠ / #_ | ·_ | #s_ | _[tds]
+n > n̪ˠ / #_ | ·_ | #s_ | _[td] | r_
 н > n
 н > ɲ / #_ | ·_ | [aouàòù]i_ | х_ | #с_ | _[тдс]
 н > n / _м
@@ -278,12 +282,16 @@ ph > f
 r > ɾ
 r > rˠ / #_ | ·_ | _[tdnslтднсл]
 р > ɾʲ
+р > ɾ / #(д|т|тх|сх|дх)_ | #ст?_
 rr > rˠ
 рр > rˠ
 rt > rˠ ʃ t̪ / _#
 rd > rˠ ʃ t̪ / _#
 rт > rˠ ʃ tʲ / _#
 rд > rˠ ʃ tʲ / _#
+// also before a vowel (beartach; Wikipedia: -rt is [ɾʃt̪])
+rt > rˠ ʃ t̪ / _{V}
+rт > rˠ ʃ tʲ / _{V}
 s > s̪
 с > ʃ
 sh > h
@@ -301,6 +309,7 @@ th > h
 th > 0 / _[lrns]
 тх > 0 / _[лрнсs]
 th > 0 / [àòùè]_# | ò_ | ao_ | ìo_
+th > 0 / [ùì]_
 тх > 0 / [àòùèì]i?_#
 v > v
 в > v
@@ -414,15 +423,15 @@ nach n̪ˠax
 8: a h-ochd
 9: a naoi
 10: a deich
-11: aon deug
-12: dà dheug
-13: trì deug
-14: ceithir deug
-15: còig deug
-16: sia deug
-17: seachd deug
-18: ochd deug
-19: naoi deug
+11: a h-aon deug
+12: a dhà dheug
+13: a trì deug
+14: a ceithir deug
+15: a còig deug
+16: a sia deug
+17: a seachd deug
+18: a h-ochd deug
+19: a naoi deug
 20: fichead[ 's >>]
 30: trithead[ 's >>]
 40: ceathrad[ 's >>]
@@ -433,10 +442,10 @@ nach n̪ˠax
 90: naochad[ 's >>]
 100: ceud[ 's >>]
 200: dà cheud[ 's >>]
-300: <%c< ceud[ 's >>]
+300: <%counted< ceud[ 's >>]
 1000: mìle[ 's >>]
 2000: dà mhìle[ 's >>]
-3000: <%c< mìle[ 's >>]
+3000: <%counted< mìle[ 's >>]
 11000/1000: aon mhìle deug[ 's >>]
 12000/1000: dà mhìle dheug[ 's >>]
 13000/1000: trì mìle deug[ 's >>]
@@ -446,14 +455,14 @@ nach n̪ˠax
 17000/1000: seachd mìle deug[ 's >>]
 18000/1000: ochd mìle deug[ 's >>]
 19000/1000: naoi mìle deug[ 's >>]
-20000/1000: <%c< mìle[ 's >>]
+20000/1000: <%counted< mìle[ 's >>]
 1000000: millean[ 's >>]
 2000000: dà mhillean[ 's >>]
-3000000: <%c< millean[ 's >>]
+3000000: <%counted< millean[ 's >>]
 1000000000: billean[ 's >>]
-2000000000: <%c< billean[ 's >>]
+2000000000: <%counted< billean[ 's >>]
 // before a noun
-%c
+%counted
 1: aon
 2: dà
 3: trì
@@ -464,7 +473,16 @@ nach n̪ˠax
 8: ochd
 9: naoi
 10: deich
-11: =%m=
+11: aon deug
+12: dà dheug
+13: trì deug
+14: ceithir deug
+15: còig deug
+16: sia deug
+17: seachd deug
+18: ochd deug
+19: naoi deug
+20: =%m=
 
 [symbols]
 % = às a' cheud

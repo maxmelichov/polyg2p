@@ -1,0 +1,55 @@
+# lt: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plius minus	pliusas ir minusas is the name of the sign	ordinary usage
+ge	daugiau arba lygu	number unchanged	CLDR annotations/lt.xml
+le	mažiau arba lygu	number unchanged	CLDR annotations/lt.xml
+gt	daugiau už	accusative after už (daugiau už tris)	CLDR annotations/lt.xml
+lt	mažiau už	accusative after už	CLDR annotations/lt.xml
+ne	nelygu	number unchanged	CLDR annotations/lt.xml
+approx	apytiksliai	before a number	CLDR annotations/lt.xml
+times	kart	reading not found in an opened source; kartus needs the accusative (tris kartus)	ordinary usage
+times_dim	su	a rectangle of 4 su 5 in the source (instrumental in careful speech: su penkiais)	lt.wikipedia.org, Daugyba
+div	padalinta iš	genitive after iš (padalinta iš šešių); both are met	lt.wikipedia.org, Dalyba
+eq	lygu	number unchanged	CLDR annotations/lt.xml; lt.wikipedia.org, Dalyba
+plus	plius	CLDR pliuso ženklas is the name of the sign	CLDR annotations/lt.xml
+minus	minus	CLDR rule writes mīnus by mistake	CLDR annotations/lt.xml
+hash	numeris	the sign itself is grotelės; the source describes its use for a number only as English. numeris is the word of the abbreviation Nr., reading of the sign not found in an opened source	CLDR annotations/lt.xml; lt.wikipedia.org, Grotelės
+percent	procentas|procentai|procento|procentų	one|few|many|other; which is WRONG: 5 takes few (penki procentai); CLDR has procentas for other, an error; its genitive has procentų	CLDR main/lt.xml units
+permille	promilė|promilės|promilės|promilių	one|few|many|other, feminine	CLDR main/lt.xml units
+degc	Celsijaus laipsnis|Celsijaus laipsniai|Celsijaus laipsnio|Celsijaus laipsnių	one|few|many|other. The program puts Celsijaus after laipsnis	CLDR main/lt.xml units
+degf	Farenheito laipsnis|Farenheito laipsniai|Farenheito laipsnio|Farenheito laipsnių	one|few|many|other	CLDR main/lt.xml units
+deg	laipsnis|laipsniai|laipsnio|laipsnių	one|few|many|other	CLDR main/lt.xml units
+at	eta		CLDR annotations/lt.xml; lt.wikipedia.org, Eta (simbolis)
+amp	ir	right in phonemes; the sign itself is ampersandas	CLDR annotations/lt.xml
+slash	pasvirasis brūkšnys		CLDR annotations/lt.xml; lt.wikipedia.org, Pasvirasis brūkšnys
+underscore	apatinė linija	also apatinis brūkšnys	CLDR annotations/lt.xml
+dot	taškas		CLDR annotations/lt.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	su	the source: two numbers with : are said santykis su …; instrumental after su (vienas su penkiasdešimčia tūkstančių). Not found for a map scale as such	lt.wikipedia.org, Santykis
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	mastelis;masteliu;mastelio;santykis;santykiu;santykio		lt.wikipedia.org, Mastelis; lt.wikipedia.org, Santykis
+range	nuo … iki	genitive after both (nuo dvylikos iki aštuoniolikos)	CLDR main/lt.xml dates
+range_cue	puslapiai;puslapiuose;psl;p;skyriai;punktai;metai;metais		lt.wikipedia.org, Brūkšnys
+range_date	nuo … iki	genitive (nuo liepos pirmos dienos iki rugsėjo trisdešimtos dienos)	CLDR main/lt.xml dates
+sq2	kvadratinis metras|kvadratiniai metrai|kvadratinio metro|kvadratinių metrų	one|few|many|other	CLDR main/lt.xml units
+cube	kubinis metras|kubiniai metrai|kubinio metro|kubinių metrų	one|few|many|other	CLDR main/lt.xml units
+decimal	kablelis		CLDR rbnf/lt.xml
+thousands	space	U+00A0	CLDR main/lt.xml numbers
+months	sausio;vasario;kovo;balandžio;gegužės;birželio;liepos;rugpjūčio;rugsėjo;spalio;lapkričio;gruodžio	genitive	CLDR main/lt.xml dates
+weekdays	pr=pirmadienis;an=antradienis;tr=trečiadienis;kt=ketvirtadienis;pn=penktadienis;št=šeštadienis;sk=sekmadienis		CLDR main/lt.xml dates
+date_order	ymd	y-MM-dd; without a year month then day (09-23)	CLDR main/lt.xml dates
+date_form	[{year} metų ]{month} {day_ord} diena	2012 metų sausio 20 diena in the source; day = feminine ordinal (dvidešimtoji or dvidešimta), year = plural ordinal genitive (dvidešimt šeštųjų); On that day = accusative (dieną)	lt.wikipedia.org, Brūkšnelis; CLDR main/lt.xml dates
+date_cue	nuo;iki;po;prieš;apie	also a weekday before it	ordinary usage
+time_full	{h_ord} valanda	hour = feminine ordinal (septinta valanda); at that hour = accusative (septintą valandą)	CLDR annotations/lt.xml
+time_form	{h} {m}	the full form is devyniolikta valanda trisdešimt minučių	CLDR main/lt.xml units
+time_zero	nulis {m}	as time_form; in full nulis valandų and minutė|minutės|minučių by the number	ordinary usage
+time_cue	nuo;iki;apie;po	val. stands after the time (19.30 val.)	ordinary usage
+hour_word	val;valanda;valandą;valandos		CLDR main/lt.xml units
+duration_form	{m} minutė|minutės|minutės|minučių {s} sekundė|sekundės|sekundės|sekundžių	one|few|many|other, feminine: dvi minutės	CLDR main/lt.xml units
+half	pusė		CLDR rbnf/lt.xml
+quarter	ketvirtis	also ketvirtadalis	CLDR rbnf/lt.xml
+threequarter	trys ketvirčiai		CLDR rbnf/lt.xml
+number_abbr	Nr.=numeris;nr.=numeris;№=numeris	full word not found in an opened source	ordinary usage
+abbr	pr. Kr.=prieš Kristų;po Kr.=po Kristaus;pr. m. e.=prieš mūsų erą;m.=metai;d.=diena;val.=valanda;p.=puslapis;psl.=puslapis;pvz.=pavyzdžiui;t. y.=tai yra;ir t. t.=ir taip toliau;dr.=daktaras;prof.=profesorius;g.=gatvė;pH=pė ha	the eras from CLDR, the others are the common orthographic ones	CLDR main/lt.xml dates
+million_abbr	M=milijonas|milijonai|milijono|milijonų;bn=milijardas|milijardai|milijardo|milijardų;mln.=milijonas|milijonai|milijono|milijonų;mlrd.=milijardas|milijardai|milijardo|milijardų;tūkst.=tūkstantis|tūkstančiai|tūkstančio|tūkstančių	one|few|many|other; the currency word follows in the genitive plural	CLDR main/lt.xml numbers
+ext_said	unknown	no source	-
+section	paragrafas	the word for § before a number	CLDR annotations lt

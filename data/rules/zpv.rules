@@ -1,0 +1,163 @@
+// Chichicapan Zapotec (San Baltazar Chichicápam; Oaxaca, Mexico) in its practical spelling. x = [ʃ], ll = [ʒ], ch = [t͡ʃ], dx = [d͡ʒ], chy = [tʲ], ts dz, r = the tap (chy ts are one sound of the
+// language, r dz another), c qu = [k], cw = [kʷ], gw = [ɡʷ]; strong and long: mm nn ld nny = [mː nː lː ɲː]; ' = [ʔ].
+// yi after a consonant and wi after b p m are the vowel [ɨ]; it is also written plain i, and then it is read [i] here.
+// aa = a long, weak vowel; ah = a short, strong one: the h is no sound and is not shown. j and h alone are Spanish, [h] and nothing.
+// Hidden by the spelling: the six tones (low, high, two rising, two falling), and [ɨ] where it is written i.
+// Source: J. Benton, "Clause and sentence-level word order and discourse strategy in Chichicapan Zapotec oral narrative discourse" (SIL Mexico Workpapers 9, 1987, page 72: every
+// phoneme with its letters; https://archive.org/details/rosettaproject_zpv_phon-1).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=zpvNT), put together by the same pattern. From 60 to 99 it uses the Spanish words, as here. The rest of a ten has bi-
+// before it. Zero is Spanish.
+name = Chichicapan Zapotec
+alias = zapoteco-chichicapan zpv-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+C = b c d f g l m n ñ p q r s t x z
+P = b p m
+
+[pre]
+[ꞌʔ'] > ʼ
+
+[map]
+a > a
+aa > aː
+ah > a
+aʼh > aʔ
+á > a
+e > e
+ee > eː
+eh > e
+eʼh > eʔ
+é > e
+i > i
+ii > iː
+ih > i
+iʼh > iʔ
+í > i
+o > o
+oo > oː
+oh > o
+oʼh > oʔ
+ó > o
+u > u
+uu > uː
+uh > u
+uʼh > uʔ
+ú > u
+yi > ɨ / {C}_
+yii > ɨː / {C}_
+yih > ɨ / {C}_
+yiʼh > ɨʔ / {C}_
+wi > ɨ / {P}_
+wii > ɨː / {P}_
+wih > ɨ / {P}_
+wiʼh > ɨʔ / {P}_
+ü > w
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chy > tʲ
+cw > kʷ
+cu > kʷ / _[aeo]
+d > d
+dx > d͡ʒ
+dz > d͡z
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+gu > ɡʷ / _[ao]
+gw > ɡʷ
+h > 0
+j > h
+k > k
+l > l
+ld > lː
+ll > ʒ
+m > m
+mm > mː
+n > n
+nn > nː
+nny > ɲː
+ñ > ɲ
+p > p
+q > k
+qu > k
+r > ɾ
+rr > r
+s > s
+t > t
+ts > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: tuhbi
+2: chiohpa
+3: chohnna
+4: tahpa
+5: gaꞌyu
+6: xoꞌpa
+7: gahdzi
+8: xuhnna
+9: gaꞌ
+10: tsiꞌh[ >%b>]
+14: tsiꞌdah
+15: tsiꞌñu
+16/15: tsiꞌñu >%b>
+20/20: gahlda
+21/20: galda >%b>
+40/20: chywaꞌh[ >%b>]
+60: sesenta[ y >%s>]
+70: setenta[ y >%s>]
+80: ochenta[ y >%s>]
+90: noventa[ y >%s>]
+100: tuhbi gaywaꞌh[ >>]
+200: << gaywaꞌh[ >>]
+1000: tuhbi mihyi[ cun >>]
+2000: << mihyi[ cun >>]
+1000000: =%none=
+%b
+1: bituhbi
+2: bichiohpa
+3: bichohnna
+4: bitapa
+5: bigaꞌyu
+6: bixoꞌpa
+7: bigahdzi
+8: bixunna
+9: bigaꞌ
+10: bitsiꞌh[ >%b>]
+%s
+1: uno
+2: dos
+3: tres
+4: cuatro
+5: cinco
+6: seis
+7: siete
+8: ocho
+9: nueve

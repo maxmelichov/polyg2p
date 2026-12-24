@@ -26,6 +26,17 @@ struct Form {
     obl: bool,
     /// a counted noun or a scale word follows
     noun: bool,
+    /// the dialect whose words are said (`coll`)
+    d: Option<Dialect>,
+}
+
+impl Form {
+    fn of(d: Dialect) -> Form {
+        Form { coll: d.colloquial(), d: Some(d), ..Form::default() }
+    }
+    fn words(&self) -> &'static Count {
+        self.d.map_or(&LEVANT, count)
+    }
 }
 
 const ONES_M: [&str; 11] =
@@ -38,15 +49,166 @@ const TEEN_F: [&str; 7] = ["ثَلَاثَ", "أَرْبَعَ", "خَمْسَ",
 const TENS: [&str; 8] = ["عِشْر", "ثَلَاث", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "ثَمَان", "تِسْع"];
 const HUNDREDS: [&str; 7] = ["ثَلَاثُمِئَة", "أَرْبَعُمِئَة", "خَمْسُمِئَة", "سِتُّمِئَة", "سَبْعُمِئَة", "ثَمَانِمِئَة", "تِسْعُمِئَة"];
 
-const ONES_C: [&str; 11] =
-    ["صِفْر", "وَاحَد", "تْنِين", "تْلَاتِة", "أَرْبَعَة", "خَمْسِة", "سِتِّة", "سَبْعَة", "تْمَانْيِة", "تِسْعَة", "عَشَرَة"];
-/// 3-10 before a noun in the dialects (tlat, xams)
-const SHORT_C: [&str; 8] = ["تْلَت", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "تْمَن", "تِسْع", "عَشْر"];
-const TEENS_C: [&str; 9] =
-    ["حْدَعْش", "طْنَعْش", "تْلَطَّعْش", "أَرْبَعْطَعْش", "خَمِسْطَعْش", "سِتَّعْش", "سَبَعْطَعْش", "تْمَنْطَعْش", "تِسِعْطَعْش"];
-const TENS_C: [&str; 8] = ["عِشْرِين", "تْلَاتِين", "أَرْبْعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "تْمَانِين", "تِسْعِين"];
-const HUNDREDS_C: [&str; 7] =
-    ["تْلَاتْمِيِّة", "أَرْبَعْمِيِّة", "خَمِسْمِيِّة", "سِتّْمِيِّة", "سَبَعْمِيِّة", "تْمَنْمِيِّة", "تِسِعْمِيِّة"];
+/// The number words of a dialect.
+struct Count {
+    ones: [&'static str; 11],
+    /// "two" before a ten (Morocco žūž, but tnīn w-ʕəšrīn)
+    two: &'static str,
+    /// 3-10 before a noun (tlat, xams)
+    short: [&'static str; 8],
+    teens: [&'static str; 9],
+    /// what 11-19 take before a noun: -ər, in Tunis -ən (ħdāšən alf)
+    link: &'static str,
+    tens: [&'static str; 8],
+    /// 100, 200
+    hundred: [&'static str; 2],
+    /// 100 before a noun, when it is not `construct`
+    hundred_noun: &'static str,
+    hundreds: [&'static str; 7],
+    /// the plural after 3-10: tlat talāf, Maghreb təlt ālāf
+    thousands: &'static str,
+}
+
+const TENS_T: [&str; 8] = ["عِشْرِين", "تَلَاتِين", "أَرْبِعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "تَمَانِين", "تِسْعِين"];
+const TENS_TH: [&str; 8] = ["عِشْرِين", "ثَلَاثِين", "أَرْبَعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "ثَمَانِين", "تِسْعِين"];
+/// Cairo, the Hijaz: tultumiyya, rubʕumiyya
+const HUNDREDS_U: [&str; 7] = ["تُلْتُمِيِّة", "رُبْعُمِيِّة", "خُمْسُمِيِّة", "سُتُّمِيِّة", "سُبْعُمِيِّة", "تُمْنُمِيِّة", "تُسْعُمِيِّة"];
+const MIYYA: [&str; 2] = ["مِيِّة", "مِيتِيْن"];
+
+/// The Levant (Wikibooks "Levantine Arabic/Numbers"; Lingualism, "Numbers in Palestinian Arabic"); also Libya, for which no
+/// source was found.
+static LEVANT: Count = Count {
+    ones: ["صِفْر", "وَاحَد", "تْنَيْن", "تْلَاتِة", "أَرْبَعَة", "خَمْسِة", "سِتِّة", "سَبْعَة", "تْمَانْيِة", "تِسْعَة", "عَشَرَة"],
+    two: "تْنَيْن",
+    short: ["تْلَت", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "تْمَن", "تِسْع", "عَشْر"],
+    teens: ["حْدَعْش", "طْنَعْش", "تْلَطَّعْش", "أَرْبَعْطَعْش", "خَمِسْطَعْش", "سِتَّعْش", "سَبَعْطَعْش", "تْمَنْطَعْش", "تِسِعْطَعْش"],
+    link: "َر",
+    tens: ["عِشْرِين", "تْلَاتِين", "أَرْبْعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "تْمَانِين", "تِسْعِين"],
+    hundred: MIYYA,
+    hundred_noun: "",
+    hundreds: ["تْلَاتْمِيِّة", "أَرْبَعْمِيِّة", "خَمِسْمِيِّة", "سِتّْمِيِّة", "سَبَعْمِيِّة", "تْمَنْمِيِّة", "تِسِعْمِيِّة"],
+    thousands: "تَلَاف",
+};
+/// Cairo and Upper Egypt (Lisaan Masry, "Numbers"; Lingualism, "Numbers in Egyptian Arabic").
+static EGYPT: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "اِتْنَيْن", "تَلَاتَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "تَمَنْيَة", "تِسْعَة", "عَشَرَة"],
+    two: "اِتْنَيْن",
+    short: ["تَلَت", "أَرْبَع", "خَمَس", "سِتّ", "سَبَع", "تَمَن", "تِسَع", "عَشَر"],
+    teens: ["حِدَاشَر", "اِتْنَاشَر", "تَلَتَّاشَر", "أَرْبَعْتَاشَر", "خَمَسْتَاشَر", "سِتَّاشَر", "سَبَعْتَاشَر", "تَمَنْتَاشَر", "تِسَعْتَاشَر"],
+    link: "",
+    tens: TENS_T,
+    hundred: MIYYA,
+    hundred_noun: "",
+    hundreds: HUNDREDS_U,
+    thousands: "تَلَاف",
+};
+/// Khartoum (Chan, "Numeral Systems of the World's Languages", Numeralbank copy, "Sudanese Arabic", for 1 to 40; the teens and the forms before a noun as
+/// in Cairo; for the hundreds no source was found).
+static SUDAN: Count = Count {
+    ones: EGYPT.ones,
+    two: EGYPT.two,
+    short: EGYPT.short,
+    teens: EGYPT.teens,
+    link: "",
+    tens: TENS_T,
+    hundred: MIYYA,
+    hundred_noun: "",
+    hundreds: ["تَلَاتْمِيِّة", "أَرْبَعْمِيِّة", "خَمِسْمِيِّة", "سِتّْمِيِّة", "سَبَعْمِيِّة", "تَمَنْمِيِّة", "تِسِعْمِيِّة"],
+    thousands: "تَلَاف",
+};
+/// Morocco (speakmoroccan.com, "Counting from 11 to 19": -r before a noun; Lingualism, "Numbers in Moroccan Arabic").
+static MOROCCO: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "جُوج", "تْلَاتَة", "رَبْعَة", "خَمْسَة", "سَتَّة", "سَبْعَة", "تْمَنْيَة", "تْسْعُود", "عَشْرَة"],
+    two: "تْنِين",
+    short: ["تَلْت", "رَبْع", "خَمْس", "سَتّ", "سَبْع", "تْمَن", "تَسْع", "عَشْر"],
+    teens: ["حْضَاش", "طْنَاش", "تْلَطَّاش", "رْبَعْطَاش", "خْمَسْطَاش", "سَطَّاش", "سْبَعْطَاش", "تْمَنْطَاش", "تْسَعْطَاش"],
+    link: "َر",
+    tens: ["عَشْرِين", "تْلَاتِين", "رَبْعِين", "خَمْسِين", "سَتِّين", "سَبْعِين", "تْمَانِين", "تَسْعِين"],
+    hundred: ["مْيَة", "مِيتِين"],
+    hundred_noun: "",
+    hundreds: ["تَلْتْمْيَة", "رَبْعْمْيَة", "خَمْسْمْيَة", "سَتّْمْيَة", "سَبْعْمْيَة", "تْمَنْمْيَة", "تَسْعْمْيَة"],
+    thousands: "آلَاف",
+};
+/// Algeria (Arabic Wikipedia, "لهجة جزائرية", for 1 to 20; the hundreds as in Morocco).
+static ALGERIA: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "زُوج", "تْلَاتَة", "رَبْعَة", "خَمْسَة", "سَتَّة", "سَبْعَة", "تْمَنْيَة", "تَسْعَة", "عَشْرَة"],
+    two: MOROCCO.two,
+    short: MOROCCO.short,
+    teens: ["حْدَاش", "طْنَاش", "تْلَطَّاش", "رْبَعْطَاش", "خْمَسْطَاش", "سَطَّاش", "سْبَعْطَاش", "تْمَنْطَاش", "تْسَعْطَاش"],
+    link: "َر",
+    tens: MOROCCO.tens,
+    hundred: MOROCCO.hundred,
+    hundred_noun: "",
+    hundreds: MOROCCO.hundreds,
+    thousands: "آلَاف",
+};
+/// Tunis (Lingualism, "Numbers in Tunisian Arabic"; French Wikipedia, "Arabe tunisien"): the first consonant of "three" is t.
+static TUNIS: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "زُوز", "تْلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثْمَنْيَة", "تِسْعَة", "عَشْرَة"],
+    two: "ثْنِين",
+    short: ["تْلَاث", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "ثْمَن", "تِسْع", "عَشْر"],
+    teens: ["حْدَاش", "ثْنَاش", "تْلُطَّاش", "أَرْبَعْطَاش", "خْمُسْطَاش", "سُطَّاش", "سْبَعْطَاش", "ثْمُنْطَاش", "تْسَعْطَاش"],
+    link: "َن",
+    tens: ["عِشْرِين", "تْلَاثِين", "أَرْبْعِين", "خَمْسِين", "سِتِّين", "سَبْعِين", "ثْمَانِين", "تِسْعِين"],
+    hundred: ["مْيَة", "مِيتِين"],
+    hundred_noun: "مْيَاتْ",
+    hundreds: ["تْلَاثَمْيَة", "أَرْبْعَمْيَة", "خَمْسَمْيَة", "سِتَّمْيَة", "سَبْعَمْيَة", "ثْمَانِمْيَة", "تِسْعَمْيَة"],
+    thousands: "آلَاف",
+};
+/// The Gulf, Najd, Bahrain, Oman, the Bedouin (Playaling, "Arabic numbers", column Gulf; dubaitravel.com, "الأرقام بالنطق الخليجي").
+/// Iraq too: θ in 2, 3 and 8 is attested (kenoozarabia.ir), for its own 11 to 19 no source was found.
+static GULF: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "اِثْنَيْن", "ثَلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثَمَانْيَة", "تِسْعَة", "عَشَرَة"],
+    two: "اِثْنَيْن",
+    short: ["ثَلَاث", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "ثَمَان", "تِسْع", "عَشْر"],
+    teens: ["إِحْدَعَش", "اِثْنَعَش", "ثَلَتَّعَش", "أَرْبَعْتَعَش", "خَمْسْتَعَش", "سِتَّعَش", "سَبَعْتَعَش", "ثَمَنْتَعَش", "تِسَعْتَعَش"],
+    link: "َر",
+    tens: TENS_TH,
+    hundred: MIYYA,
+    hundred_noun: "",
+    hundreds: ["ثَلَاثْمِيِّة", "أَرْبَعْمِيِّة", "خَمْسْمِيِّة", "سِتّْمِيِّة", "سَبْعْمِيِّة", "ثَمَانْمِيِّة", "تِسْعْمِيِّة"],
+    thousands: "آلَاف",
+};
+/// The towns of the Hijaz (Wikipedia, "Hejazi Arabic", Numerals).
+static HIJAZ: Count = Count {
+    ones: EGYPT.ones,
+    two: EGYPT.two,
+    short: ["تَلَاتَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "تَمَنْيَة", "تِسْعَة", "عَشَرَة"],
+    teens: ["إِحْدَعَش", "اِطْنَعَش", "تَلَطَّعَش", "أَرْبَعْطَعَش", "خَمِسْطَعَش", "سِطَّعَش", "سَبَعْطَعَش", "تَمَنْطَعَش", "تِسَعْطَعَش"],
+    link: "َر",
+    tens: TENS_T,
+    hundred: MIYYA,
+    hundred_noun: "",
+    hundreds: HUNDREDS_U,
+    thousands: "آلَاف",
+};
+/// Sanaa (Chan, "Yemen Arabic", Numeralbank copy); the hundreds as in the Gulf.
+static YEMEN: Count = Count {
+    ones: ["صِفْر", "وَاحِد", "اِثْنَيْن", "ثَلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثَمَانِيَة", "تِسْعَة", "عَشَرَة"],
+    two: "اِثْنَيْن",
+    short: ["ثَلَاث", "أَرْبَع", "خَمْس", "سِتّ", "سَبْع", "ثَمَان", "تِسْع", "عَشْر"],
+    teens: ["حِدْعَاش", "اِثْنْعَاش", "ثَلَاثْعَاش", "أَرْبَعْتَاش", "خَمْسْتْعَاش", "سِتّْعَاش", "سَبْعْتَاش", "ثَمَانْطَاعْش", "تِسَعْتَاعْش"],
+    link: "",
+    tens: TENS_TH,
+    hundred: ["مِيِّة", "مِيَتَيْن"],
+    hundred_noun: "",
+    hundreds: GULF.hundreds,
+    thousands: "آلَاف",
+};
+
+fn count(d: Dialect) -> &'static Count {
+    match (d, d.region()) {
+        (Dialect::Moroccan, _) => &MOROCCO,
+        (Dialect::Algerian, _) => &ALGERIA,
+        (Dialect::Tunisian, _) => &TUNIS,
+        (Dialect::Hijazi, _) => &HIJAZ,
+        (_, Region::Eg) => &EGYPT,
+        (_, Region::Gulf | Region::Iq) => &GULF,
+                (_, Region::Ye) => &YEMEN,
+        (_, Region::Sd) => &SUDAN,
+        _ => &LEVANT,
+    }
+}
 
 /// The scale words: value, singular, plural (after 3-10); the dual is the singular + -aːn / -ajn (-eːn).
 const SCALES: [(u128, &str, &str); 5] = [
@@ -63,9 +225,30 @@ fn construct(w: &str) -> String {
         return format!("{s}مِيتْ");
     }
     match w.strip_suffix('ة') {
-        Some(s) => format!("{}َتْ", s.trim_end_matches(['\u{064E}', '\u{0650}'])),
+        // (one vowel only: the source may write the fatha before the shadda, سِتَّة)
+        Some(s) => {
+            let k = s.trim_end_matches(super::is_mark).len();
+            format!("{}{}َتْ", &s[..k], s[k..].replace(['\u{064E}', '\u{0650}'], ""))
+        }
         None => w.to_string(),
     }
+}
+
+/// The number words whose tāʾ marbūṭa is said before the noun, in the spelling of a text (خَمْسَةْ كيلومترات, with a sukūn on the letter: `text`) or as
+/// this module writes them for the reading (خَمْسَتْ). `None` when the text has none.
+pub(crate) fn construct_as(t: &str, text: bool) -> Option<String> {
+    let (from, to) = if text { ("َتْ", "َةْ") } else { ("َةْ", "َتْ") };
+    if !t.contains(from) {
+        return None;
+    }
+    let numeral = |w: &str| {
+        let w = w.strip_prefix('و').map_or(w, |r| r.trim_start_matches('َ'));
+        w == "عَشْر" || ONES_M[3..].iter().chain(&HUNDREDS).chain(&["مِئَة"]).any(|n| n.strip_suffix('ة').is_some_and(|n| n.trim_end_matches(['\u{064E}', '\u{0650}']) == w))
+    };
+    Some(t.split(' ').map(|w| match w.strip_suffix(from) {
+        Some(stem) if numeral(stem) => format!("{stem}{to}"),
+        _ => w.to_string(),
+    }).collect::<Vec<_>>().join(" "))
 }
 
 fn dual(w: &str, f: Form) -> String {
@@ -78,30 +261,40 @@ fn hundreds(n: u128, f: Form, out: &mut Vec<String>) {
     // the noun follows the last group
     if h > 0 {
         let w = match (h, f.coll) {
-            (1, true) => "مِيِّة".to_string(),
+            (1, true) => f.words().hundred[0].to_string(),
             (1, false) => "مِئَة".to_string(),
-            (2, true) => "مِيتِيْن".to_string(),
+            (2, true) => f.words().hundred[1].to_string(),
             (2, false) => format!("مِئَت{}", if f.obl { "َيْن" } else { "َان" }),
-            (_, true) => HUNDREDS_C[h - 3].to_string(),
+            (_, true) => f.words().hundreds[h - 3].to_string(),
             (_, false) => HUNDREDS[h - 3].to_string(),
         };
-        out.push(if f.noun && r == 0 { construct(&w) } else { w });
+        out.push(match f.noun && r == 0 {
+            true if f.coll && h == 1 && !f.words().hundred_noun.is_empty() => f.words().hundred_noun.into(),
+            true => construct(&w),
+            false => w,
+        });
     }
     if r == 0 {
         return;
     }
     if f.coll {
+        let c = f.words();
         match r {
-            1..=2 => out.push(ONES_C[r].into()),
-            3..=10 if f.noun => out.push(SHORT_C[r - 3].into()),
-            3..=10 => out.push(ONES_C[r].into()),
-            // 11-19 take -ar before the noun: xamstˤaʕʃar joːm
-            11..=19 => out.push(if f.noun { format!("{}َر", TEENS_C[r - 11]) } else { TEENS_C[r - 11].to_string() }),
+            3..=10 if f.noun => out.push(c.short[r - 3].into()),
+            1..=10 => out.push(c.ones[r].into()),
+            // 11-19 before the noun: xamstˤaʕʃar joːm, Morocco ṭnāšər, Tunis ħdāšən
+            11..=19 if f.noun && !c.link.is_empty() => {
+                let w = c.teens[r - 11];
+                out.push(format!("{}{}", w.strip_suffix("عَش").map_or(w.to_string(), |s| format!("{s}عْش")), c.link));
+            }
+            11..=19 => out.push(c.teens[r - 11].into()),
             _ => {
-                if r % 10 > 0 {
-                    out.push(ONES_C[r % 10].into());
+                match r % 10 {
+                    0 => {}
+                    2 => out.push(c.two.into()),
+                    u => out.push(c.ones[u].into()),
                 }
-                out.push(TENS_C[r / 10 - 2].into());
+                out.push(c.tens[r / 10 - 2].into());
             }
         }
         return;
@@ -170,7 +363,7 @@ fn number(n: u128, f: Form) -> Option<String> {
                 let plural = (3..=10).contains(&(m % 100));
                 let scale = match (plural, f.coll) {
                     // tlat talaːf, xams talaːf
-                    (true, true) if v == 1000 => "تَلَاف",
+                    (true, true) if v == 1000 => f.words().thousands,
                     (true, _) => many,
                     _ => one,
                 };
@@ -195,11 +388,12 @@ fn and(g: &[String], f: Form) -> String {
 /// Digits read one by one.
 /// Is `w`, with its marks, a digit as `digits` writes it?
 pub(super) fn is_digit_word(w: &str) -> bool {
-    ONES_M.contains(&w) || ONES_C.contains(&w)
+    ONES_M.contains(&w)
+        || [&LEVANT, &EGYPT, &MOROCCO, &ALGERIA, &TUNIS, &GULF, &YEMEN].iter().any(|c| c.ones.contains(&w))
 }
 
 fn digits(s: &str, d: Dialect) -> String {
-    let t = if d.colloquial() { &ONES_C } else { &ONES_M };
+    let t = if d.colloquial() { &count(d).ones } else { &ONES_M };
     s.bytes().filter(u8::is_ascii_digit).map(|b| t[(b - b'0') as usize]).collect::<Vec<_>>().join(" ")
 }
 
@@ -226,7 +420,7 @@ fn ordinal(n: usize, fem: bool) -> Option<String> {
 /// The months: the names of Egypt and the Gulf (also MSA), of the Levant and Iraq, of Algeria and Tunisia, of
 /// Morocco, and the Hijri months.
 const MONTHS: [&str; 12] = [
-    "يَنَايِر", "فِبْرَايِر", "مَارِس", "أَبْرِيل", "مَايُو", "يُونْيُو", "يُولْيُو", "أَغُسْطُس", "سِبْتَمْبِر", "أُكْتُوبَر", "نُوفَمْبِر", "دِيسَمْبِر",
+    "يَنَايِر", "فِبْرَايِر", "مَارِس", "أَبْرِيل", "مَايُو", "يُونْيُو", "يُولْيُو", "أُغُسْطُس", "سِبْتَمْبِر", "أُكْتُوبَر", "نُوفَمْبِر", "دِيسَمْبِر",
 ];
 const MONTHS_LEV: [&str; 12] = [
     "كَانُون التَّانِي", "شْبَاط", "آذَار", "نِيسَان", "أَيَّار", "حْزَيْرَان", "تَمُّوز", "آب", "أَيْلُول", "تِشْرِين الأَوَّل", "تِشْرِين التَّانِي", "كَانُون الأَوَّل",
@@ -339,6 +533,35 @@ const UNITS: &[(&str, &str, &str, bool, &str)] = &[
     ("° م", "دَرَجَة", "دَرَجَات", true, " مِئَوِيَّة"),
     ("°C", "دَرَجَة", "دَرَجَات", true, " مِئَوِيَّة"),
     ("°", "دَرَجَة", "دَرَجَات", true, ""),
+    // Latin symbols (the names: Unicode CLDR, units)
+    ("min", "دَقِيقَة", "دَقَائِق", true, ""),
+    ("h", "سَاعَة", "سَاعَات", true, ""),
+    ("s", "ثَانِيَة", "ثَوَانٍ", true, ""),
+    ("ms", "مِلِّي ثَانِيَة", "مِلِّي ثَانِيَة", true, ""),
+    ("t", "طُنّ", "أَطْنَان", false, ""),
+    ("ha", "هِكْتَار", "هِكْتَارَات", false, ""),
+    ("dl", "دِيسِيلِتْر", "دِيسِيلِتْرَات", false, ""),
+    ("µg", "مِيكْرُوغْرَام", "مِيكْرُوغْرَامَات", false, ""),
+    ("kWh", "كِيلُووَاط", "كِيلُووَاط", false, " سَاعَة"),
+    ("kW", "كِيلُووَاط", "كِيلُووَاط", false, ""),
+    ("MW", "مِيغَاوَاط", "مِيغَاوَاط", false, ""),
+    ("W", "وَاط", "وَاط", false, ""),
+    ("V", "فُولْت", "فُولْت", false, ""),
+    ("Hz", "هِرْتز", "هِرْتز", false, ""),
+    ("kHz", "كِيلُوهِرْتز", "كِيلُوهِرْتز", false, ""),
+    ("MHz", "مِيغَاهِرْتز", "مِيغَاهِرْتز", false, ""),
+    ("GHz", "غِيغَاهِرْتز", "غِيغَاهِرْتز", false, ""),
+    ("kbit", "كِيلُوبِت", "كِيلُوبِت", false, ""),
+    ("Mbit", "مِيغَابِت", "مِيغَابِت", false, ""),
+    ("Gbit", "غِيغَابِت", "غِيغَابِت", false, ""),
+    ("kB", "كِيلُوبَايْت", "كِيلُوبَايْت", false, ""),
+    ("TB", "تِيرَابَايْت", "تِيرَابَايْت", false, ""),
+    ("kcal", "كِيلُو سُعْرَة", "كِيلُو سُعْرَة", true, ""),
+    ("kJ", "كِيلُو جُول", "كِيلُو جُول", false, ""),
+    ("bar", "بَار", "بَار", false, ""),
+    ("mbar", "مِلِّي بَار", "مِلِّي بَار", false, ""),
+    ("hPa", "هِكْتُوبَاسْكَال", "هِكْتُوبَاسْكَال", false, ""),
+    ("dB", "دِيسِيبِل", "دِيسِيبِل", false, ""),
 ];
 
 /// Counted plurals (after 3-10) by the gender of their singular, from the words that follow a number in UN
@@ -346,7 +569,7 @@ const UNITS: &[(&str, &str, &str, bool, &str)] = &[
 const COUNT_F: &[&str] = &[
     "دقائق", "دقايق", "وظائف", "نساء", "دول", "طائرات", "مناطق", "نقاط", "قذائف", "سنين", "فئات", "لغات", "قضايا", "مدارس", "مدن", "مركبات", "لجان",
     "مراحل", "ليال", "ليالي", "ليالٍ", "ثوان", "ثواني", "ثوانٍ", "رسائل", "قنابل", "قارات", "كتائب", "حوادث", "نجوم", "قرى", "قواعد", "غرف", "تهم", "جرائم", "أسر",
-    "قطع", "مسائل", "مواد", "وفيات", "فرق", "جزر", "صور", "منح", "صحف", "بنات", "سور", "آيات", "قصص", "طرق", "كتل", "شقق", "سفن", "أغان", "أغاني", "جولات", "لوحات",
+    "قطع", "مسائل", "مواد", "وفيات", "فرق", "جزر", "صور", "منح", "صحف", "بنات", "أخوات", "اخوات", "سور", "آيات", "قصص", "طرق", "كتل", "شقق", "سفن", "أغان", "أغاني", "جولات", "لوحات",
     "عائلات", "عوائل", "مهمات", "جوائز", "محاكم", "بنايات", "نسخ", "دفعات", "كؤوس", "ركلات", "ميداليات", "أمهات", "جهات", "حقائب", "حدائق", "خطط", "أسهم",
 ];
 const COUNT_M: &[&str] = &[
@@ -359,6 +582,35 @@ const COUNT_M: &[&str] = &[
     "دروس", "بيوت", "أبواب", "إخوة", "أخوة", "اخوة", "أبناء", "أشقاء", "أصدقاء", "ركاب", "عمال", "معلمين", "مهندسين", "أسباب", "أمور", "أركان", "أفكار", "خطوط", "ألوان", "أحرف", "حروف", "أسطر", "أسماء",
     "مقالات", "أوراق", "أكواب", "أطباق", "صناديق", "محلات", "فنادق", "مطاعم", "متاجر", "مطارات", "انفجارات", "إصدارات", "مهرجانات", "اتفاقات", "احتمالات", "متر", "أمراض", "أحياء", "شوارع", "سجون",
 ];
+const SCALE: &[&str] = &["مليون", "مليونا", "ألف", "ألفا", "مليار", "مليارا"];
+/// Counted nouns in the singular, as after 11-100 (masculine).
+const COUNT_ONE: &[&str] = &[
+    "يوما", "عاما", "شهرا", "شخصا", "دولارا", "فردا", "طنا", "كيلومترا", "مترا", "طفلا", "دينارا", "ريالا", "جنيها", "درهما", "موظفا", "لاعبا", "طالبا", "كتابا", "مقعدا", "عضوا", "بلدا", "يوم", "شهر", "عام",
+    "شخص", "دولار", "طن", "كيلومتر", "متر", "طفل", "دينار", "ريال", "جنيه", "درهم", "كيلو", "يورو", "جندي", "لاجئ", "فرد", "طالب", "كيلومترات",
+];
+
+/// Is `w`, without marks, a masculine noun as it stands after a numeral of 3 to 10: one of the list, or a plural by its shape
+/// (fuʕuːl, ʔafʕaːl, ʔafʕila, fuʕalaːʔ, mafaːʕil and mafaːʕiːl, -iːn)? The shapes are those of nouns only: a perfect like ʔaʕlana has no
+/// ā before its last letter.
+pub(super) fn counted_plural(w: &str) -> bool {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    if COUNT_M.contains(&w) {
+        return true;
+    }
+    let prefixed = c.first().is_some_and(|c| matches!(c, 'ب' | 'ل' | 'ف' | 'و' | 'ت' | 'ي' | 'ا' | 'س'));
+    if n < 4 || COUNT_F.contains(&w) || w == "أثناء" || w.starts_with("ال") {
+        return false;
+    }
+    n == 4 && !prefixed && c[2] == 'و' && c[1] != 'ا'
+        || n == 5 && c[0] == 'أ' && (c[3] == 'ا' || c[4] == 'ة')
+        || n > 4 && !prefixed && (w.ends_with("اء") || w.ends_with("ين") || c[2] == 'ا' && (n == 5 && !matches!(c[4], 'ة' | 'ه' | 'ت' | 'ا') || n == 6 && c[4] == 'ي'))
+}
+
+/// Is `w`, without marks, a noun in the singular as it stands after 100?
+pub(super) fn counted_singular(w: &str) -> bool {
+    COUNT_ONE.contains(&w) || SCALE.contains(&w) || matches!(w, "سنة" | "مرة" | "دولة" | "صفحة" | "ساعة" | "دقيقة" | "ليرة" | "كلمة" | "امرأة" | "درجة")
+}
 /// Words before a number that name what it numbers (an article, a page, a figure): no counted noun follows it.
 const NUMBERED: &[&str] = &["المادة", "للمادة", "بالمادة", "والمادة", "الفقرة", "للفقرة", "بالفقرة", "البند", "الفصل", "الباب", "القسم", "الجدول", "الصفحة", "صفحة", "رقم", "الرقم", "الساعة", "المرفق"];
 /// Nouns whose number is an ordinal (al-qarn al-ħaːdiː wa-l-ʕiʃriːn), besides every noun before الـ + a number.
@@ -411,7 +663,7 @@ impl Reader<'_> {
         self.d.colloquial()
     }
     fn form(&self) -> Form {
-        Form { coll: self.coll(), obl: self.obl, ..Form::default() }
+        Form { obl: self.obl, ..Form::of(self.d) }
     }
 
     /// Notes whether the word before the number governs it (min, ʔilaː, fiː, bi-, nisbat ...).
@@ -582,6 +834,8 @@ impl Reader<'_> {
     fn hour(&self, h: usize, m: usize) -> String {
         let h = if h == 0 || h == 24 { 12 } else { h };
         if self.coll() {
+            // (the dialects count the hours to twelve: الساعة 8:45 الصبح)
+            let h = if h > 12 { h - 12 } else { h };
             let mut s = number(h as u128, self.form()).unwrap_or_default();
             s.push_str(&match m {
                 0 => String::new(),
@@ -592,7 +846,7 @@ impl Reader<'_> {
             return s;
         }
         let mut s = ordinal(h, true).unwrap_or_default();
-        let f = Form { fem: true, noun: true, obl: false, coll: false };
+        let f = Form { fem: true, noun: true, obl: false, coll: false, d: None };
         s.push_str(&match m {
             0 => String::new(),
             15 => " وَالرُّبْع".into(),
@@ -818,6 +1072,11 @@ impl Reader<'_> {
                 let k = self.out.trim_end().len() - "ام".len();
                 self.out.insert(k, super::FATHA);
             }
+            // مارس before its year is the month, not the verb "practised"
+            if prev == "مارس" && !attached && self.out.trim_end().ends_with("مارس") && !self.coll() {
+                let k = self.out.trim_end().len() - "مارس".len();
+                self.out.replace_range(k..k + "مارس".len(), "مَارِس");
+            }
             if ctx && !COUNT_M.contains(&next.as_str()) && !COUNT_F.contains(&next.as_str()) {
                 let y = self.year(n.int, fem);
                 emit(self, &y);
@@ -883,18 +1142,15 @@ impl Reader<'_> {
         if whole && !next.is_empty() && !NUMBERED.contains(&prev) && !next.starts_with("ال") {
             let few = (3..=10).contains(&(n.int % 100));
             let listed = |t: &[&str]| t.contains(&next.as_str());
-            if few && (listed(COUNT_M) || listed(COUNT_F) || next.ends_with("ات") && next.chars().count() > 4) {
-                f.noun = true;
+            if (few || n.int == 2) && (listed(COUNT_M) || listed(COUNT_F) || next.ends_with("ات") && next.chars().count() > 3) {
+                // (2 is no construct: iθnataːn banaːt)
+                f.noun = few;
                 f.fem = !listed(COUNT_M);
             } else if !few && n.int >= 11 && self.at(e) == Some(' ') && n.int % 100 != 1 && n.int % 100 != 2 {
-                const F: &[&str] = &["سنة", "ساعة", "دقيقة", "ثانية", "مرة", "دولة", "درجة", "مدرسة", "شركة", "مدينة", "امرأة", "ليلة", "جامعة", "كلمة", "صفحة", "نقطة", "ليرة", "روبية", "سيارة", "طائرة", "قرية", "بلدية", "جلسة", "لغة", "وحدة", "نسخة", "قضية", "جثة", "منظمة", "مليون", "مليونا", "ألف", "ألفا", "مليار", "مليارا"];
-                const M: &[&str] = &[
-                    "يوما", "عاما", "شهرا", "شخصا", "دولارا", "فردا", "طنا", "كيلومترا", "مترا", "طفلا", "دينارا", "ريالا", "جنيها", "درهما", "موظفا", "لاعبا", "طالبا", "كتابا", "مقعدا", "عضوا", "بلدا", "يوم", "شهر", "عام",
-                    "شخص", "دولار", "طن", "كيلومتر", "متر", "طفل", "دينار", "ريال", "جنيه", "درهم", "كيلو", "يورو", "جندي", "لاجئ", "نسمة", "فرد", "طالب", "كيلومترات",
-                ];
-                if F.contains(&next.as_str()) {
+                // the counted noun is a singular here: one in ة is feminine (θalaːθa ʕaʃrata tˤaːliba)
+                if next.ends_with('ة') || SCALE.contains(&next.as_str()) {
                     (f.noun, f.fem) = (true, next.ends_with('ة'));
-                } else if M.contains(&next.as_str()) {
+                } else if COUNT_ONE.contains(&next.as_str()) {
                     f.noun = true;
                 }
             }
@@ -985,16 +1241,20 @@ impl Reader<'_> {
 
     fn read(mut self) -> String {
         let mut i = 0;
+        // the end of the last text without spaces that was looked at, and one after its last `@` or `://`
+        let (mut end, mut mark) = (0, 0);
         while i < self.c.len() {
             let c = self.c[i];
             let prev = i.checked_sub(1).map(|k| self.c[k]);
             // web and mail addresses are left as they are
             if c.is_ascii_alphanumeric() && prev.is_none_or(|p| !p.is_ascii_alphanumeric()) {
-                let n = self.c[i..].iter().take_while(|x| x.is_ascii_graphic()).count();
-                let w: String = self.c[i..i + n].iter().collect();
-                if w.contains("://") || w.contains('@') || w.starts_with("www.") {
-                    self.out.push_str(&w);
-                    i += n;
+                if i >= end {
+                    end = i + self.c[i..].iter().take_while(|x| x.is_ascii_graphic()).count();
+                    mark = (i..end).rev().find(|&k| self.c[k] == '@' || self.c[k..end].starts_with(&[':', '/', '/'])).map_or(0, |k| k + 1);
+                }
+                if mark > i || self.c[i..end].starts_with(&['w', 'w', 'w', '.']) {
+                    self.out.extend(&self.c[i..end]);
+                    i = end;
                     continue;
                 }
             }
@@ -1140,7 +1400,7 @@ pub fn expand(text: &str, d: Dialect) -> Cow<'_, str> {
 
 /// Cardinal number words without context (`num.rs`), one entry per word.
 pub fn cardinal(n: u128, d: Dialect) -> Vec<String> {
-    let f = Form { coll: d.colloquial(), ..Form::default() };
+    let f = Form::of(d);
     match number(n, f) {
         Some(w) => w.split(' ').map(String::from).collect(),
         None => digits(&n.to_string(), d).split(' ').map(String::from).collect(),
@@ -1163,6 +1423,13 @@ mod tests {
     }
 
     #[test]
+    fn construct_in_the_spelling_of_a_text() {
+        assert_eq!(super::construct_as("خَمْسَتْ كِيلُومِتْرَات وَمِئَتْ", true).as_deref(), Some("خَمْسَةْ كِيلُومِتْرَات وَمِئَةْ"));
+        assert_eq!(super::construct_as("خَمْسَةْ كِيلُومِتْرَات", false).as_deref(), Some("خَمْسَتْ كِيلُومِتْرَات"));
+        assert_eq!(super::construct_as("كَتَبَتْ مَدْرَسَةْ", false).as_deref(), Some("كَتَبَتْ مَدْرَسَةْ"));
+    }
+
+    #[test]
     fn large_numbers() {
         assert_eq!(msa("1234567890"), "مليار ومئتان وأربعة وثلاثون مليون وخمسمئة وسبعة وستون ألف وثمانمئة وتسعون");
         assert_eq!(msa("3000000000000"), "ثلاثت تريليونات");
@@ -1170,6 +1437,21 @@ mod tests {
         assert_eq!(msa("1,234,567"), msa("1234567"));
         assert_eq!(msa("5 مليون شخص"), "خمست ملايين شخص");
         assert_eq!(sy("100000"), "ميت ألف");
+    }
+
+    #[test]
+    fn dialect_number_words() {
+        let say = |n: u128, d: Dialect| cardinal(n, d).iter().map(|w| crate::ar::word_in(w, d).replace('ˈ', "")).collect::<Vec<_>>().join(" ");
+        assert_eq!(say(2, Dialect::Syrian), "tneːn");
+        assert_eq!(say(11, Dialect::Egyptian), "ħidaːʃar");
+        assert_eq!(say(300, Dialect::Egyptian), "tultumijja");
+        assert_eq!(say(2, Dialect::Moroccan), "ʒuːʒ");
+        assert_eq!(say(22, Dialect::Moroccan), "tniːn wʕəʃriːn");
+        assert_eq!(say(12, Dialect::Moroccan), "tˤnaːʃ");
+        assert_eq!(say(2, Dialect::Tunisian), "zuːz");
+        assert_eq!(say(3, Dialect::Tunisian), "tleːθa");
+        assert_eq!(say(3, Dialect::Najdi), "θalaːθa");
+        assert_eq!(say(3, Dialect::Hijazi), "talaːta");
     }
 
     #[test]
@@ -1181,6 +1463,11 @@ mod tests {
         assert_eq!(msa("بـ50"), msa("ب50"));
         assert_eq!(msa("ب50"), "بخمسين");
         assert_eq!(sy("5 أيام"), "خمس أيام");
+        assert_eq!(msa("2 بنات"), "اثنتان بنات");
+        assert_eq!(msa("3 مرات"), "ثلاث مرات");
+        assert_eq!(msa("12 مجلة"), "اثنتا عشرت مجلة");
+        assert_eq!(msa("13 طالبة"), "ثلاث عشرت طالبة");
+        assert_eq!(expand("6 كتب", Dialect::Msa).matches('\u{064E}').count(), 1);
     }
 
     #[test]

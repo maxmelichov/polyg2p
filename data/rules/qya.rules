@@ -1,20 +1,21 @@
 // Quenya (J. R. R. Tolkien), the late Noldorin pronunciation, in Tolkien's Latin spelling.
 // Sources: Wikipedia "Quenya" (consonants, clusters, vowels, diphthongs, stress, after Appendix E and Parma Eldalamberon 19); numerals
-// from languagesandnumbers.com and Wiktionary.
-// Short e o open [ɛ ɔ], long é ó close [eː oː]; ty [c], dy [ɟ], hy [ç], hw [ʍ], hl hr [ɬ r̥], qu [kw]; h before t [ç] after e i, else [x];
+// from Wiktionary, number list for Quenya.
+// Short e o open [ɛ ɔ], long é ó close [eː oː]; ty [c], dy [ɟ], hy [ç], hw [ʍ], hl hr [ɬ r̥], qu [kw], ny ly ry palatal [ɲ ʎ rʲ] ("clusters where the second consonant
+// was /j/ are realised as palatalised consonants"; they count as two for the stress); h before t [ç] after e i, else [x];
 // n before c g qu [ŋ]. The diaeresis only shows that a vowel is read.
 // Stress as in Latin: first of two syllables; otherwise the penult if it is heavy, else the antepenult.
 name = Quenya
 alias = quenya
 script = Latn
 thousands = ,
-status = unmeasured
+gold = wikt_qya
 
 [classes]
 V = a e i o u á é í ó ú
 VP = a ɛ i ɔ u aː eː iː oː uː
 LP = aː eː iː oː uː
-CP = p b t d k ɡ f v θ s ç x h r̥ r ʍ w l ɬ j m n ŋ c ɟ
+CP = p b t d k ɡ f v θ s ç x h r̥ r ʍ w l ɬ j m n ŋ c ɟ ɲ ʎ rʲ
 
 [pre]
 ä > a
@@ -43,8 +44,8 @@ eu > ɛu̯
 f > f
 g > ɡ
 h > h
-h > x / _t
 h > ç / (e|i|é|í)_t
+h > x / _t
 hl > ɬ / #_
 hr > r̥ / #_
 hw > ʍ
@@ -56,8 +57,10 @@ iu > ju
 j > j
 k > k
 l > l
+ly > ʎ
 m > m
 n > n
+ny > ɲ
 ñ > ŋ
 o > ɔ
 ó > oː
@@ -66,6 +69,7 @@ p > p
 q > kw
 qu > kw
 r > r
+ry > rʲ
 s > s
 t > t
 th > θ
@@ -87,7 +91,7 @@ penult / #{CP}*_
 // two syllables: the first
 initial / _(i̯|u̯)?{CP}*{VP}(i̯|u̯)?{CP}*#
 penult [aː eː iː oː uː]
-penult / _(i̯|u̯) | _{CP}{CP} | _c | _ɟ
+penult / _(i̯|u̯) | _{CP}{CP} | _c | _ɟ | _ɲ | _ʎ | _rʲ
 antepenult
 
 [clitics]
@@ -95,45 +99,50 @@ i ar an
 
 [num]
 %main
+// how the tens, hundreds and thousands join with smaller numbers is not in the source: those are read digit by digit
 0: munta
-1: minë
+1: min
 2: atta
 3: neldë
 4: canta
 5: lempë
 6: enquë
 7: otso
-8: tolto
+8: toldo
 9: nertë
-10: cainen
+10: quëan
 11: minquë
 12: yunquë
-13: nelcëa
-14: cancëa
-15: lencëa
-16: encëa
-17: occëa
-18: tolcëa
-19: nercëa
-// units before tens before hundreds: lempë yucainen 25, atta otsocainen tuxa 172
-20: [>> ]yucainen
-30: [>> ]nelcainen
-40: [>> ]cancainen
-50: [>> ]lemincainen
-60: [>> ]eneccainen
-70: [>> ]otsocainen
-80: [>> ]tolcainen
-90: [>> ]nercainen
-100: [>> ]tuxa
-200: [>> ]yutuxa
-300: [>> ]neltuxa
-400: [>> ]cantuxa
-500: [>> ]lemintuxa
-600: [>> ]enectuxa
-700: [>> ]otsotuxa
-800: [>> ]toltuxa
-900: [>> ]nertuxa
-1000: [>> ]húmë
-2000: [>> ]<< húmë
-1000000: [>> ]mindóra
-2000000: [>> ]<< mindóra
+13: nelquë
+14: canquë
+15: lepenquë
+16: enenquë
+17: otoquë
+18: tolquë
+19: neterquë
+20: yuquain
+21: =%none=
+30: nelquain
+31: =%none=
+40: canquain
+41: =%none=
+50: lepenquain
+51: =%none=
+60: enquain
+61: =%none=
+70: otoquain
+71: =%none=
+80: tolquain
+81: =%none=
+90: neterquain
+91: =%none=
+100: tuxa
+101: =%none=
+1000: húmë
+1001: =%none=
+10000: quaihúmë
+10001: =%none=
+1000000: mindórë
+1000001: =%none=
+1000000000: yundórë
+1000000001: =%none=

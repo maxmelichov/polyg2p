@@ -1,0 +1,38 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plus minus		CLDR 50 common/annotations/eu.xml
+ge	{} baino handiagoa edo berdina	hogeita bost bost baino handiagoa; CLDR has hau (this) in the place of the number	corrected: place of the number; CLDR 50 common/annotations/eu.xml
+le	{} baino txikiagoa edo berdina	hogeita bost bost baino handiagoa; CLDR has hau (this) in the place of the number	corrected: place of the number; CLDR 50 common/annotations/eu.xml
+gt	{} baino handiagoa	hogeita bost bost baino handiagoa; CLDR has hau (this) in the place of the number	corrected: place of the number; CLDR 50 common/annotations/eu.xml
+lt	{} baino txikiagoa	hogeita bost bost baino handiagoa; CLDR has hau (this) in the place of the number	corrected: place of the number; CLDR 50 common/annotations/eu.xml
+ne	ez da berdin		CLDR 50 common/annotations/eu.xml
+approx	gutxi gorabehera	CLDR ia berdin names the sign	ordinary usage
+times	bider	CLDR: biderkatu	data/rules/eu.rules
+div	zati	hamabi zati lau; zatitu is the verb	ordinary usage
+eq	berdin		CLDR 50 common/annotations/eu.xml; data/rules/eu.rules
+plus	gehi	CLDR: plus	data/rules/eu.rules
+minus	minus		CLDR 50 common/annotations/eu.xml; data/rules/eu.rules
+hash	unknown	name of the sign or unclear: traola	CLDR 50 common/annotations/eu.xml
+percent	ehuneko {}		CLDR 50 common/main/eu.xml; data/rules/eu.rules
+permille	milako {}		CLDR 50 common/main/eu.xml
+degc	Celsius gradu		CLDR 50 common/main/eu.xml
+degf	Fahrenheit gradu		CLDR 50 common/main/eu.xml
+deg	gradu		CLDR 50 common/main/eu.xml; data/rules/eu.rules
+at	a bildua		CLDR 50 common/annotations/eu.xml; data/rules/eu.rules
+amp	eta		CLDR 50 common/main/eu.xml; data/rules/eu.rules
+slash	barra		CLDR 50 common/annotations/eu.xml
+underscore	azpimarra		CLDR 50 common/annotations/eu.xml
+dot	puntua		CLDR 50 common/annotations/eu.xml
+sq2	metro karratu		CLDR 50 common/main/eu.xml
+cube	metro kubiko		CLDR 50 common/main/eu.xml
+decimal	koma		data/rules/eu.rules
+thousands	.		CLDR 50 common/main/eu.xml
+date_order	ymd		CLDR 50 common/main/eu.xml
+date_form	[{year}ko ]{month}ren {d}a		data/dates.txt
+months	urtarrila;otsaila;martxoa;apirila;maiatza;ekaina;uztaila;abuztua;iraila;urria;azaroa;abendua		CLDR 50 common/main/eu.xml
+weekdays	al=astelehena;ar=asteartea;az=asteazkena;og=osteguna;or=ostirala;lr=larunbata;ig=igandea		CLDR 50 common/main/eu.xml
+duration_form	{h} ordu {m} minutu		CLDR 50 common/main/eu.xml
+abbr	K.a.=Kristo aurretik;K.o.=Kristo ondoren	eras	CLDR 50 common/main/eu.xml
+million_abbr	M=milioi		CLDR 50 common/main/eu.xml
+usd	dolar	CLDR: dolar estatubatuar	data/rules/eu.rules
+eur	euro		CLDR 50 common/main/eu.xml; data/rules/eu.rules
+gbp	libera	CLDR: libera esterlina	data/rules/eu.rules

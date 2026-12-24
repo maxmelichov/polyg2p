@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/new.tsv; number words: data/rules/new.rules)
+1	25%	नीन्यागू प्रतिशत	rows percent
+1	8%	च्यागू प्रतिशत	rows percent
+1	5 × 3	न्यागू गुणन स्वंगू	rows times
+1	15 ÷ 3	झिंन्यागू भाग स्वंगू	rows div
+4	3.5	स्वंगू दशमलव न्यागू	rows decimal
+4	12.7	झिंनिगू दशमलव न्हय्‌गू	rows decimal
+9	5 €	न्यागू युरो	rows eur
+9	20 €	नीगू युरो	rows eur

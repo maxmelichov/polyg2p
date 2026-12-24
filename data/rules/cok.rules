@@ -1,0 +1,94 @@
+// Santa Teresa Cora (Nayarit, Mexico) in the spelling of the texts (ILV) and in the alphabet of INALI: ꞌ = [ʔ], ɨ = [ɨ], c qu = [k], hu = [w], tz (ts) = [t͡s],
+// ch = [t͡ʃ], x (sh) = [ʃ], ty = [tʲ], ny = [ɲ], v = [β], j = [h], doubled vowels long. A p t c m with u before a or ɨ e is one rounded consonant: japuan [hapʷan].
+// Stress: written accents only (an acute marks the stressed syllable, with a high falling tone); no mark on words without one.
+// Sources: Wikipedia "Cora language" (sounds of Jesús María after Valdovinos, plain and rounded consonants, the accent), fr.wikipedia "Cora (langue)" (alphabets of
+// ILV and INALI, sounds); E. Casad in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages", "Cora-Santa-Teresa" (rounded consonants of this variety).
+// Not shown: creaky vowels, the retroflex [ʂ] beside [ʃ], r as [ɽ]. No [num]: the numerals are known in phonetic letters, their spelling was not found.
+// Digits are read in Spanish; this is our choice, no source for the language says so.
+name = Santa Teresa Cora
+alias = cora cok-mx nayeri
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ꞌ
+
+[classes]
+v = a e i o u ɨ á é í ó ú ɨ́
+
+[pre]
+[ʼʔ‘] > ꞌ
+hu > w / _{v}
+qu > k / _[eiéíɨ]
+
+[map]
+a > a
+á > ˈa
+aa > aː
+áa > ˈaː
+aá > ˈaː
+e > e
+é > ˈe
+ee > eː
+ée > ˈeː
+i > i
+í > ˈi
+ii > iː
+íi > ˈiː
+ɨ > ɨ
+ɨ́ > ˈɨ
+ɨɨ > ɨː
+ɨ́ɨ > ˈɨː
+o > o
+ó > ˈo
+oo > oː
+óo > ˈoː
+u > u
+ú > ˈu
+uu > uː
+úu > ˈuː
+b > b
+c > k
+c > s / _[eiéí]
+cu > kʷ / _[aeiáéíɨ]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > h
+k > k
+l > l
+ll > j
+m > m
+mu > mʷ / _[aeáéɨ]
+n > n
+ny > ɲ
+ñ > ɲ
+p > p
+pu > pʷ / _[aeáéɨ]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+tu > tʷ / _[aeáéɨ]
+ts > t͡s
+ty > tʲ
+tz > t͡s
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ꞌ > ʔ
+- > 0
+
+[stress]
+none
+[words]
+// Spanish "and"
+y i
+

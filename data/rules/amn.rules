@@ -1,0 +1,47 @@
+// Amanab, Sandaun Province, Papua New Guinea.
+// Sources: XPF Corpus, "Amanab" (after A. Minch 1992 and "Organised phonology data", 2001): the sound of each letter; b is prenasalised. Wikipedia "Amanab language": the same sounds.
+// The two studies differ on ng and g: ŋ and ŋɡ (1992) or ŋɡ and ɣ (2001); the later one, which Wikipedia follows too, is used here, with its ɸ ɛ ɔ ɑ.
+// No source opened describes the stress.
+// The spelling hides v for f, x for h and the variation of l and r; the two studies differ on ng and g.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Amanab
+script = Latn
+thousands = ,
+numbers = tpi
+status = unmeasured
+
+[map]
+a > ɑ
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > m b
+mb > m b
+f > ɸ
+g > ɣ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of names and loans, as in Tok Pisin; d is plain, as it is found in loans only
+c > k
+ch > t͡ʃ
+d > d
+j > d͡ʒ
+q > k
+sh > ʃ
+v > v
+z > s
+x > k s
+
+[stress]
+none

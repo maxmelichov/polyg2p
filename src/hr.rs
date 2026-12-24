@@ -339,7 +339,8 @@ pub fn ordinal(n: u128, end: &str, lang: crate::Lang) -> Vec<String> {
     }
     .to_string();
     let end = match end.strip_prefix('o') {
-        Some(r) if stem.ends_with('ć') => format!("e{r}"),
+        // trećeg, trećem, treće; the feminine keeps its o (trećoj)
+        Some(r) if stem.ends_with('ć') && r != "j" => format!("e{r}"),
         _ => end.to_string(),
     };
     *l = format!("{stem}{end}");
@@ -370,12 +371,157 @@ pub fn symbol_sr(c: char) -> Option<&'static str> {
     })
 }
 
+/// Bosnian: euro, eura and posto as in Croatian, stepeni as in Serbian (bs.wikipedia writes eura 31 to 3, posto 10 to 1).
+pub fn symbol_bs(c: char) -> Option<&'static str> {
+    if matches!(c, '€' | '%') { symbol(c) } else { symbol_sr(c) }
+}
+
+/// Bosnian written forms, before the passes all languages share: amounts of marks (`25,50 KM` dvadeset pet maraka i pedeset feninga; the names:
+/// bs.wikipedia "Konvertibilna marka", Unicode CLDR bs.xml), `1 €` euro, `БиХ` as `BiH`, and the Montenegrin letters с́ з́ as ś ź.
+pub(crate) fn bosnian_text(text: &str) -> Option<String> {
+    let src = text;
+    let text = &*text.replace("с\u{301}", "ś").replace("з\u{301}", "ź").replace("С\u{301}", "Ś").replace("З\u{301}", "Ź");
+    let c: Vec<char> = text.chars().collect();
+    let at = |i: usize| c.get(i).copied().unwrap_or('\n');
+    let dig = |i: usize| at(i).is_ascii_digit();
+    let gap = |i: usize| i + usize::from(matches!(at(i), ' ' | '\u{a0}'));
+    let word = |i: usize| -> String { c.get(i..).unwrap_or(&[]).iter().take_while(|c| c.is_alphabetic()).collect() };
+    let mark = |i: usize| match word(i).as_str() {
+        "KM" | "КМ" => Some(i + 2),
+        "BAM" => Some(i + 3),
+        _ => None,
+    };
+    // the end of the number at i: 1.250,75; 1 250
+    let number = |i: usize| {
+        let mut e = i;
+        while dig(e) || matches!(at(e), '.' | ',') && dig(e + 1) || matches!(at(e), ' ' | '\u{a0}') && (e - i <= 3 || c[i..e].contains(&' ')) && (1..4).all(|k| dig(e + k)) && !dig(e + 4) {
+            e += 1;
+        }
+        e
+    };
+    // jedna marka, dvije marke, pet maraka
+    let form = |n: u128| match (n % 10, n % 100) {
+        (1, t) if t != 11 => 0,
+        (2..=4, t) if !(12..=14).contains(&t) => 1,
+        _ => 2,
+    };
+    const MARK: [&str; 3] = ["marka", "marke", "maraka"];
+    let mut out = String::with_capacity(text.len() + 16);
+    let mut i = 0;
+    while i < c.len() {
+        let start = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/'));
+        if start && c[i].is_alphabetic() {
+            let w = word(i);
+            let n = w.chars().count();
+            if matches!(w.as_str(), "БиХ" | "ФБиХ") {
+                out.push_str(if n == 3 { "BiH" } else { "FBiH" });
+                i += n;
+                // БиХ-а: the ending in the letters of its acronym
+                let end = if at(i) == '-' { word(i + 1) } else { String::new() };
+                if (1..=3).contains(&end.chars().count()) {
+                    out.push('-');
+                    out.push_str(&crate::dates::latin(&end));
+                    i += 1 + end.chars().count();
+                }
+                continue;
+            }
+            // KM 20
+            if let Some(e) = mark(i).map(gap).filter(|&e| dig(e) && !(i > 1 && c[i - 1] == ' ' && c[i - 2].is_ascii_digit())) {
+                let end = number(e);
+                let n: Option<u128> = c[e..end].iter().collect::<String>().parse().ok();
+                out.extend(&c[e..end]);
+                out.push(' ');
+                out.push_str(MARK[n.map_or(1, form)]);
+                i = end;
+                continue;
+            }
+            out.push_str(&w);
+            i += n;
+            continue;
+        }
+        if !start || !dig(i) {
+            out.push(c[i]);
+            i += 1;
+            continue;
+        }
+        let e = number(i);
+        let written: String = c[i..e].iter().collect();
+        let (int, frac) = written.split_once(',').unwrap_or((&written, ""));
+        let n: Option<u128> = int.chars().filter(char::is_ascii_digit).collect::<String>().parse().ok().filter(|_| !frac.contains(['.', ',']));
+        // 1 €
+        if let (Some(n), true, '€') = (n, frac.is_empty(), at(gap(e))) {
+            if form(n) == 0 {
+                out.push_str(&format!("{written} euro"));
+                i = gap(e) + 1;
+                continue;
+            }
+        }
+        let scale = word(gap(e));
+        let scaled = ["mil", "milion", "miliona", "milijardu", "milijarda", "milijarde", "milijardi", "mlrd", "hiljada", "hiljade", "hiljadu"].contains(&scale.as_str());
+        let mut k = gap(e);
+        if scaled {
+            k += scale.chars().count();
+            k = gap(k + usize::from(at(k) == '.'));
+        }
+        let Some((end, n)) = mark(k).zip(n) else {
+            out.push_str(&written);
+            i = e;
+            continue;
+        };
+        let range = i > 0 && matches!(c[i - 1], '-' | '–');
+        // the last part of the number is feminine
+        let count = |n: u128| {
+            let mut w = cardinal_bs(n);
+            if let Some(l) = w.last_mut().filter(|_| matches!(n % 100, 1 | 2 | 21..=99)) {
+                *l = match l.as_str() { "jedan" => "jedna".into(), "dva" => "dvije".into(), _ => l.clone() };
+            }
+            w.join(" ")
+        };
+        let coins: u128 = if frac.len() == 2 && !scaled { frac.parse().unwrap_or(0) } else { 0 };
+        let fening = format!("{coins} {}", if form(coins) == 0 { "fening" } else { "feninga" });
+        out.push_str(&if scaled {
+            c[i..k].iter().collect::<String>() + MARK[2]
+        } else if frac.is_empty() && (range || form(n) == 2) {
+            format!("{written} {}", MARK[form(n)])
+        } else if frac.is_empty() || frac == "00" {
+            format!("{} {}", count(n), MARK[form(n)])
+        } else if coins == 0 {
+            format!("{written} marke")
+        } else if n == 0 {
+            fening
+        } else {
+            format!("{} {} i {fening}", count(n), MARK[form(n)])
+        });
+        i = end;
+    }
+    (out != src).then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
     use crate::{G2p, Lang};
 
     fn p(t: &str, l: Lang) -> String {
         G2p::new(None).phonemize(t, l)
+    }
+
+    #[test]
+    fn bosnian() {
+        let t = |s: &str| super::bosnian_text(s).unwrap_or_else(|| s.into());
+        for (a, b) in [
+            ("25,50 KM, 1 KM, 2 KM i 5 KM", "dvadeset pet maraka i 50 feninga, jedna marka, dvije marke i 5 maraka"),
+            ("22 KM i 1.250,75 KM i 12 KM", "dvadeset dvije marke i hiljadu dvjesto pedeset maraka i 75 feninga i 12 maraka"),
+            ("0,50 KM; 3 mil. KM; 2,5 KM; 10-20 KM; 25 КМ", "50 feninga; 3 mil. maraka; 2,5 marke; 10-20 maraka; 25 maraka"),
+            ("KM 20, 1 €, 5 €, 21 km", "20 maraka, 1 euro, 5 €, 21 km"),
+            ("БиХ, БиХ-а", "BiH, BiH-a"),
+        ] {
+            assert_eq!(t(a), b, "{a}");
+        }
+        assert_eq!(p("BiH", Lang::Bs), "bˌɛˌixˈa");
+        assert_eq!(p("БиХ", Lang::Bs), p("BiH", Lang::Bs));
+        assert_eq!(p("5 € i 45 %", Lang::Bs), p("pet eura i četrdeset pet posto", Lang::Bs));
+        // Montenegrin
+        assert_eq!(p("с\u{301}екира из\u{301}ести", Lang::Bs), p("śekira iźesti", Lang::Bs));
     }
 
     #[test]

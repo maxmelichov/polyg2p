@@ -2,7 +2,8 @@
 // descriptions, written o here; stops as in the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal
 // stop.
 // Mid tone is written ˧ only where the spelling writes a macron: texts without any accents give no tones.
-// Sources: Wikipedia "Tsuutʼina language". No [num]: no checked list of number words.
+// Sources: Wikipedia "Tsuutʼina language". Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Sarsi" (E.-D. Cook), to 100 and 200, 1000; the others digit by digit. 0 is the English word, no Tsuut'ina one was found.
 name = Tsuut'ina
 alias = sarcee tsuutina
 script = Latn
@@ -19,6 +20,11 @@ T = ˥ ˧ ˩
 [pre]
 [ꞌʔ] > ʼ
 [·•ꞏ] > ː
+// e is a writing of i (Cook in Chan's list)
+é > í
+è > ì
+ē > ī
+e > i
 
 [map]
 a > a
@@ -74,6 +80,8 @@ l > l
 ł > ɬ
 m > m
 n > n
+// only in English words and names (ziiroo)
+r > ɹ
 s > s
 sh > ʃ
 t > tʰ
@@ -95,3 +103,43 @@ none
 
 [final]
 {T}{C} > {C:2}{T:1} / _# | _{C}
+
+[num]
+%card
+0: ziiroo
+1: tłìkʼāzá
+2: èkíyē
+3: tákʼē
+4: dííchʼē
+5: gúùtʼáá
+6: gùstánē
+7: chìshdííchʼē
+8: tłàshdííchʼē
+9: tłìkʼúyāwá
+10: gūnèsnánē
+11: =%u= mītāā
+20: èkádēē[ >%u> mītāā]
+30: tádēē[ >%u> mītāā]
+40: dííchdēē[ >%u> mītāā]
+50: gúùtʼádēē[ >%u> mītāā]
+60: gùstádēē[ >%u> mītāā]
+70: chìshdííchʼídēnē[ >%u> mītāā]
+80: tłàshdííchʼēdēē[ >%u> mītāā]
+90: tłìkʼúyāwádēnē[ >%u> mītāā]
+100: gūnèsnádēē
+101: =%none=
+200: èkádē gūnèsnádēē
+201: =%none=
+1000: tłádé gūnèsnádá
+1001: =%none=
+%u
+1: tłìkʼé
+2: èká
+3: tákʼē
+4: dííchʼē
+5: gúùtʼáá
+6: gùstá
+7: chìshdííchʼe
+8: tłàshdííchʼe
+9: tłìkʼúyāwá
+10: >>

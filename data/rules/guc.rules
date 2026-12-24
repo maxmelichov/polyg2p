@@ -1,16 +1,20 @@
 // Wayuu (Wayuunaiki, Guajiro) in the ALIV spelling: ü = [ɨ], l the lateral flap [ɺ], r the trill, j = [h], y = [j], ' = glottal
 // stop, doubled letters long. e o are open.
 // Stress: the first syllable when it has a long vowel or is closed, else the second; written accents win.
-// Sources: Wikipedia "Wayuu language". Number words: languagesandnumbers.com and Omniglot.
+// A circumflex is a nasal vowel in a few emphatic words (ââ yes, êêjü smell).
+// Sources: Wikipedia "Wayuu language"; Spanish Wikipedia "Idioma wayú" (stress rule, long consonants, nasal vowels). Number words: D. Captain in E. Chan,
+// "Numeral Systems of the World's Languages" (Numeralbank copy), to 200, 1000 and 2000 (300 to 900 like 200); miyon: Wayuu Wikipedia; zero "there is none":
+// Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 name = Wayuu
 alias = wayuunaiki guajiro
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+gold = johansson_guc // tools/cldf_gold.py
 
 [classes]
-V = a ɛ i ɔ u ɨ aː ɛː iː ɔː uː ɨː
-G = aː ɛː iː ɔː uː ɨː
+V = a ɛ i ɔ u ɨ aː ɛː iː ɔː uː ɨː ã ɛ̃ ĩ ɔ̃ ũ ãː ɛ̃ː ĩː ɔ̃ː ũː
+G = aː ɛː iː ɔː uː ɨː ãː ɛ̃ː ĩː ɔ̃ː ũː
 C = p t t͡ʃ k ʔ s ʃ h m n ɲ ŋ ɺ r j w pː tː kː mː nː b d ɡ f
 D = pː tː kː mː nː
 
@@ -24,6 +28,16 @@ i > i
 o > ɔ
 u > u
 ü > ɨ
+â > ã
+ê > ɛ̃
+î > ĩ
+ô > ɔ̃
+û > ũ
+ââ > ãː
+êê > ɛ̃ː
+îî > ĩː
+ôô > ɔ̃ː
+ûû > ũː
 á > ˈa
 é > ˈɛ
 í > ˈi
@@ -88,7 +102,7 @@ z > s
 
 [num]
 %card
-0: seero
+0: nnojotsü
 1: wanee
 2: piama
 3: apünüin
@@ -156,3 +170,13 @@ z > s
 
 [symbols]
 & = otta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = metro
+cm = centímetro
+mm = milímetro
+kg = kilo
+g = gramo
+l = litro

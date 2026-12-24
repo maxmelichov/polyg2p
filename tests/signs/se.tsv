@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/se.tsv; number words: data/rules/se.rules)
+1	7 + 8 = 15	čieža plus gávcci lea vihttanuppe-lohkái	rows plus eq
+1	25%	guokte-logi-vihtta proseantta	rows percent
+1	50%	vihtta-logi proseantta	rows percent
+1	−12 °C	eret guoktenuppe-lohkái grádat Celsius	rows minus degc
+4	3,5	golbma rihkku vihtta	rows decimal
+4	12,7	guoktenuppe-lohkái rihkku čieža	rows decimal
+9	5M	vihtta miljonat	rows million_abbr
+9	3bn	golbma miljardit	rows million_abbr
+9	5 €	vihtta euro	rows eur
+9	20 €	guokte-logi euro	rows eur
+10	50 o.Kr.	vihtta-logi ovdal Kristtusa	rows abbr
+10	100 m.Kr.	čuođi maŋŋel Kristtusa	rows abbr
+11	5 m²	vihtta neliömehtera	rows sq2
+11	3 m²	golbma neliömehtera	rows sq2

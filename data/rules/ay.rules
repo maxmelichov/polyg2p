@@ -1,16 +1,18 @@
 // Aymara (Central, La Paz and Puno) in the unified alphabet. Three vowels, long ones with a diaeresis; they open to e, o
 // next to the uvulars q qh q' x (also with n, r, l, ll between). The loss of final vowels inside a phrase is not
 // written and not modelled: words are read in full.
-// Sources: Wikipedia "Aymara language"; languagesandnumbers.com (numbers). Numbers: the common La Paz forms
-// (kimsaqallqu 8, llatunka 9, compound units with -ni), checked against the Wiktionary entries and Chan's "Numeral
-// Systems of the World's Languages" (Numeralbank copy), "Aymara" (F. T. McGourn).
+// Sources: Wikipedia "Aymara language"; numbers: the common La Paz forms
+// (kimsaqallqu 8, llatunka 9, compound units with -ni), after the Wiktionary entries and Chan's "Numeral
+// Systems of the World's Languages" (Numeralbank copy), "Aymara" (F. T. McGourn); chʼusa 0: Intercontinental Dictionary Series (ids.clld.org,
+// CC BY 4.0). No source was found for a word for a million: from 1,000,000 on the digits are read.
 name = Aymara
 alias = aym ayr ayc ay-bo ay-pe
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = minusu
+gold = johansson_ay // tools/cldf_gold.py
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -107,8 +109,7 @@ initial
 200: <%mul< pataka[ >%ni>]
 1000: waranqa[ >%ni>]
 2000: <%mul< waranqa[ >%ni>]
-1000000: mä millona[ >%ni>]
-2000000: <%mul< millona[ >%ni>]
+1000000: =%none=
 %mul
 1: mä
 2: pä
@@ -141,3 +142,13 @@ initial
 & = ukhamaraki
 € = euro
 $ = dólar
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words in the three-vowel spelling
+km = kilumitru
+m = mitru
+cm = sintimitru
+mm = milimitru
+kg = kilugramu
+g = gramu
+l = litru

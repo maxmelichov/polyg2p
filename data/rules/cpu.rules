@@ -1,0 +1,149 @@
+// Ashéninka of the Pichis (Peru), in the spelling of SIL's course: c qu = [k], ch [t͡ʃʰ], ty [t͡ʃ], ts [t͡sʰ], tz [t͡s], th [tʰ], g [ɰ], v [β], [w] after o,
+// py my qy ry vy palatalised, j [h], doubled vowels long; i after sh, ts, tz is [ɨ], o before a palatal or v is [u].
+// A stop after a nasal is voiced in an unstressed syllable.
+// Stress, as the course describes it for careful speech: long vowels and diphthongs are stressed except at the end; from the start
+// of the word, or from such a syllable, every second syllable, never the last; shi and tsi pass the stress to the syllable before.
+// The main stress is on the last long syllable among the last four, else on the last stressed one. In words of two syllables: the first.
+// Sources: J. Payne, "Lecciones para el aprendizaje del idioma ashéninca", SIL (1989, second edition 2008), lesson 1 (alphabet) and
+// lesson 2 (stress); Wikipedia "Ashéninka language" (consonant table of the Pichis variety after Payne).
+// The silent i after sh and ts and the ministry's alphabet of 2019 are not covered (their rules were not read). k, b, ky, by are read
+// as c, v, qy, vy. Numbers: 1 to 3 are native, above that Spanish is used (E. Mihas in Chan's list).
+name = Ashéninka (Pichis)
+alias = asheninka pichis-asheninka
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+decimal = púnto
+minus = ménos
+
+[classes]
+L = a e i o u ɨ õ
+I = i ɨ
+G = aː eː iː oː õː
+V = a e i o u ɨ õ aː eː iː oː õː
+C = p pʲ t t͡ʃ k kʲ tʰ t͡s t͡sʰ t͡ʃʰ s ʃ h hʲ m mʲ n ɲ ŋ ɾ ɾʲ β βʲ w j ɰ b bʲ d d͡ʒ ɡ ɡʲ i̯ e̯ f l
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > o
+k > c / _[ao]
+k > qu / _[ei]
+ky > qy
+by > vy
+b > v
+
+[map]
+a > a
+e > e
+i > i
+i > ɨ / (sh|ts|tz)_
+o > o
+u > o
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+i > i̯ / [ao]_~i
+o > u / _(ch|ñ|sh|v|y|py|my|qy|ry|ty|jy)
+o > õ / #_[mnñ]
+p > p
+py > pʲ
+t > t
+ty > t͡ʃ
+th > tʰ
+c > k
+qu > k / _[ei]
+q > k
+qy > kʲ
+k > k
+ch > t͡ʃʰ
+ts > t͡sʰ
+tz > t͡s
+s > s
+sh > ʃ
+j > h
+jy > hʲ
+h > 0
+m > m
+my > mʲ
+n > n
+ñ > ɲ
+r > ɾ
+ry > ɾʲ
+v > β
+v > w / o_
+vy > βʲ
+w > w
+g > ɰ
+y > j
+// letters of Spanish names
+d > d
+f > f
+l > l
+z > s
+x > ʃ
+- > 0
+
+[post]
+i̯ > e̯ / _{C}[aou] | _{C}[aou]ː
+a > e / (n|ɾ|s|t|tʰ)_i̯
+n > ŋ / _k | _kʲ
+n > m / _p | _pʲ
+
+[stress]
+none
+
+[final]
+// two syllables: the first, but the second after shi, tsi when it begins with a voiceless consonant
+%{V} > ˈ{V} / #(ʃ|t͡sʰ)ɨ(p|pʲ|t|tʰ|k|kʲ|t͡sʰ|t͡ʃʰ|s|ʃ|h|hʲ)_{C}*#
+%{V} > ˈ{V} / #{C}*_{C}*%{V}{C}*#
+// longer words: long syllables, then every second one
+%{G} > ˌ{G} / _{C}*%{V}
+%{L} > ˌ{L} / _(i̯|e̯){C}*%{V}
+%{L} >> ˌ{L} / #{C}*%{V}{C}*_{C}*{V} | ˌ{V}{C}*%{V}{C}*_{C}*{V}
+// weak: Ci before a long syllable loses it
+ˌ{I} > %{I} / _{C}*ˌ{G} | _{C}*ˌ{L}(i̯|e̯)
+// in a word of four short syllables Ci gives it to an a after it
+%a > ˌa / #{C}*%{V}{C}*ˌ{I}{C}*_{C}*%{V}{C}*#
+ˌ{I} > %{I} / #{C}*%{V}{C}*_{C}*ˌa{C}*%{V}{C}*#
+// shi, tsi
+%{V} > ˌ{V} / _{C}*(ʃ|t͡sʰ)ˌɨ
+ˌɨ > %ɨ / (ʃ|t͡sʰ)_
+// main stress: the last long syllable among the last four
+ˌ{G} > ˈ{G} / _{C}*{V}{C}*# | _{C}*{V}{C}*{V}{C}*# | _{C}*{V}{C}*{V}{C}*{V}{C}*#
+ˌ{L} > ˈ{L} / _(i̯|e̯){C}*{V}{C}*# | _(i̯|e̯){C}*{V}{C}*{V}{C}*# | _(i̯|e̯){C}*{V}{C}*{V}{C}*{V}{C}*#
+ˈ{V} > ˌ{V} / _{*}*ˈ{V}
+ˌ{V} > %{V} / ˈ{V}{*}*_
+// else the last stressed one; a weak syllable gives it to a normal one before it
+ˌ{I} > %{I} / ˌ[aeou]{C}*%{V}{C}*_{C}*%{V}{C}*#
+ˌ{I} > %{I} / ˌ[aeou]{C}*%{V}{C}*_{C}*%{V}{C}*%{V}{C}*#
+ˌ{V} > ˈ{V} / _{C}*%{V}{C}*# | _{C}*%{V}{C}*%{V}{C}*# | _{C}*%{V}{C}*%{V}{C}*%{V}{C}*#
+// voiced stops
+p > b / m_%{V}
+pʲ > bʲ / m_%{V}
+t > d / n_%{V}
+t͡ʃ > d͡ʒ / n_%{V}
+k > ɡ / ŋ_%{V}
+kʲ > ɡʲ / ŋ_%{V}
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: aparoni
+2: apito
+3: mava

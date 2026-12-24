@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ksb.tsv; number words: data/rules/ksb.rules)
+2	05/08/2019	kashano Agosti kulija maili na kumi na keenda	rows date_order date_form months
+2	12/10	kumi na kaili Oktoba	rows date_order date_form months
+9	8 €	mnaane yulo	rows eur

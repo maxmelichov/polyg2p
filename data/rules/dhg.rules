@@ -1,0 +1,11 @@
+// Dhaŋu-Djaŋu (north-east Arnhem Land, Australia), the Yolŋu spelling.
+// Wikipedia "Dhangu-Djangu language" has the same sounds (ḏ may be a tap between vowels), "Yolŋu languages" the letters for all varieties.
+// Letters, sources and gaps: dwu.rules.
+// Digits are read in English; this is our choice, no source for the language says so.
+name = Dhaŋu-Djaŋu
+alias = dhangu djangu galpu rirratjingu wangurri
+script = Latn
+status = unmeasured
+include = dwu
+thousands = ,
+numbers = en-au

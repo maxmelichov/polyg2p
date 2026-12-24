@@ -1,0 +1,134 @@
+// Kaluli or Bosavi (Southern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Source: B. Schieffelin and S. Feld, "Bosavi-English-Tok Pisin dictionary" (Pacific Linguistics C-153, 1998: "Bosavi sounds and spelling", a description letter by letter; "Body terms and counting system").
+// a and o with a colon are ɛ and ɔ, not long vowels. b d g are p t k without voice, g is ɣ between vowels beside a o ɔ; t k have breath. l is a flapped lateral, without voice at the end of a word, as are m and n;
+// s is near ʃ after u o ɔ. Stress is not marked in the source.
+name = Kaluli
+alias = kaluli bosavi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[text]
+꞉ > ː
+: > ː / [aoAO]_{letter} | [aoAO]_{space} | [aoAO]_#
+
+[map]
+a > a
+a꞉ > ɛ
+a: > ɛ
+aː > ɛ
+o꞉ > ɔ
+o: > ɔ
+oː > ɔ
+e > e
+i > i
+o > o
+u > u
+b > p
+d > t
+f > f
+g > k
+g > ɣ / [ao]_{V}
+g > ɣ / [ao]ː_{V}
+g > ɣ / {V}_[ao]
+h > h
+k > kʰ
+l > ɺ
+l > ɺ̥ / _#
+m > m
+m > m̥ / _#
+n > n
+n > n̥ / _#
+s > s
+s > ʃ / [uo]_
+s > ʃ / oː_
+t > tʰ
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: agel
+2: adeb
+3: asol
+4: faːlaːdamal
+5: bi
+6: doːgoːfe
+7: dom
+8: o
+9: agato
+10: doː
+11: kelen
+12: kugu
+13: dagas
+14: kaːlaːn
+15: babo
+16: si
+17: miyoː
+18: milifile
+19: no miyoː
+20: no si
+21: no babo
+22: no kaːlaːn
+23: no dagas
+24: no kugu
+25: no kelen
+26: no doː
+27: no agato
+28: no o
+29: no dom
+30: no doːgoːfe
+31: no bi
+32: no faːlaːdamal
+33: no asol
+34: no adeb
+35: no agel
+36: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	pù		data/rules/lmo.rules
+minus	men		data/rules/lmo.rules
+percent	per cent		data/rules/lmo.rules
+amp	e		data/rules/lmo.rules
+decimal	virgola		data/rules/lmo.rules
+thousands	'		CLDR 50 common/main/lmo.xml
+date_form	{d} de {month}[ {year}]		lmo.wikipedia.org, the pages of the days
+months	sginer;fevrer;marz;avril;masg;sgiugn;luj;avost;setember;otover;november;dicember		CLDR 50 common/main/lmo.xml
+usd	dollar		data/rules/lmo.rules
+eur	euro		data/rules/lmo.rules

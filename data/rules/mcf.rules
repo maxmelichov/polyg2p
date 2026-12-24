@@ -1,0 +1,125 @@
+// Matsés (Mayoruna; Peru, Brazil) in its official alphabet: a b c ch d e ë i m n o p q s sh t ts u y.
+// Sources: Wikipedia "Matsés language" (sounds after Fleck 2003, o and u) and es.wikipedia "Idioma matsés" (alphabet); XPF Corpus, "Matsés" (letters,
+// and the rules for c, d, n, u, all after Fleck 2003); native-languages.org, "Mayoruna Pronunciation and Spelling Guide"; C. González, "Laryngeals and
+// prosody in Panoan" (final c is ʔ in Peru).
+// ë is ɨ; o and u have no rounding: ɤ ɯ. c at the end of a syllable is ʔ, d between vowels is ɾ, n takes the place of p b k.
+// u before a vowel is w. i and u after a vowel, which Fleck also describes as j and w, stay vowels here.
+// ch and sh also stand for the retroflex tʂ ʂ, which most texts do not keep apart: t͡ʃ ʃ here.
+// Stress is contrastive and not written: no mark, except where a text writes an accent.
+// Numbers: abentsëc 1 and daëd 2 are the only fixed number words (D. Fleck in E. Chan, "Numeral Systems of the World's Languages"); above that
+// Spanish is used, so read here.
+name = Matsés
+alias = matses mayoruna
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+decimal = púnto
+minus = ménos
+
+[classes]
+V = a e i ɨ ɤ ɯ
+C = p b t d k ʔ m n ŋ ɾ t͡s t͡ʃ s ʃ ʂ j w f ɡ h l r ɲ
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+ë > ɨ
+o > ɤ
+u > ɯ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈɤ
+ú > ˈɯ
+u > w / _[aeioëáéíó]
+b > b
+c > k
+c > ʔ / _# | _[bcdmnpqstyk]
+ch > t͡ʃ
+d > d
+k > k
+m > m
+n > n
+p > p
+qu > k / _[eiëéí]
+q > k
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+y > j
+ʼ > ʔ
+- > 0
+// loans
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > 0
+j > h
+l > l
+ñ > ɲ
+r > ɾ
+rr > r
+v > b
+x > ʂ
+z > s
+
+[post]
+d > ɾ / {V}_{V}
+n > m / _[pbm]
+n > ŋ / _k
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: abentsëc
+2: daëd
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

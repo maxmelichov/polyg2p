@@ -1,0 +1,55 @@
+# el: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	συν-πλην	usually said συν πλην	CLDR annotations/el.xml
+ge	μεγαλύτερο ή ίσο με	neuter; agrees with the noun in a sentence (ηλικία μεγαλύτερη ή ίση με)	el.wikipedia.org, Ανισότητα
+le	μικρότερο ή ίσο με	as ge	el.wikipedia.org, Ανισότητα
+gt	μεγαλύτερο από	accusative after από; numbers in the neuter do not change	CLDR annotations/el.xml
+lt	μικρότερο από	accusative after από	CLDR annotations/el.xml
+ne	δεν είναι ίσο με	CLDR has it without με	CLDR annotations/el.xml
+approx	περίπου	adverb before the number; between two numbers CLDR has σχεδόν ίσο	el.wiktionary.org, περίπου; CLDR annotations/el.xml
+times	επί		el.wikipedia.org, Πολλαπλασιασμός (4 επί 3 ισούται με 12)
+times_dim	επί	δύο μέτρα επί ένα μέτρο; the reading of the sign, not found for sizes as such	el.wikipedia.org, Πολλαπλασιασμός
+div	διά	also διαιρεμένο διά του	el.wikipedia.org, Διαίρεση (a διά b)
+eq	ίσον	in a sentence ισούται με	CLDR annotations/el.xml; el.wikipedia.org, Πολλαπλασιασμός
+plus	συν		CLDR annotations/el.xml
+minus	μείον	πλην is the name of the sign	CLDR rbnf/el.xml
+hash	αριθμός	#1 = αριθμός ένα; the bare sign is δίεση	el.wikipedia.org, Αριθμός (σύμβολο)
+percent	τοις εκατό	does not change	CLDR main/el.xml units
+permille	τοις χιλίοις	does not change	CLDR main/el.xml units
+degc	βαθμός Κελσίου|βαθμοί Κελσίου	one|other, masculine: ένας βαθμός, τρεις βαθμοί	CLDR main/el.xml units
+degf	βαθμός Φαρενάιτ|βαθμοί Φαρενάιτ	one|other	CLDR main/el.xml units
+deg	μοίρα|μοίρες	angle, one|other, feminine; for temperature βαθμός|βαθμοί	CLDR main/el.xml units
+at	παπάκι		CLDR annotations/el.xml
+amp	και	the sign itself is συμπλεκτικό σύμβολο	CLDR annotations/el.xml
+slash	κάθετος		CLDR annotations/el.xml
+underscore	κάτω παύλα		CLDR annotations/el.xml
+dot	τελεία		CLDR annotations/el.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	προς	2:3 = δύο προς τρία: number unchanged	el.wikipedia.org, Λόγος (μαθηματικά)
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	λόγος;λόγο;αναλογία;αναλογίας;κλίμακα;κλίμακας		el.wikipedia.org, Λόγος (μαθηματικά)
+range	έως	number unchanged; With από before it also ως or μέχρι	el.wiktionary.org, από (από 25 ως 28 βαθμούς)
+range_cue	σελίδες;σελίδα;σελ;σσ;κεφάλαια;άρθρα;σειρές;αριθμοί;έτη;ετών		ordinary usage
+range_date	από … έως	days as in date_form, in the accusative with article when written out (από την πρώτη Ιουλίου έως τις τριάντα Σεπτεμβρίου)	el.wiktionary.org, από
+sq2	τετραγωνικό μέτρο|τετραγωνικά μέτρα	one|other	CLDR main/el.xml units
+cube	κυβικό μέτρο|κυβικά μέτρα	one|other	CLDR main/el.xml units
+decimal	κόμμα	neuter number before it (τρία κόμμα πέντε)	CLDR rbnf/el.xml
+thousands	.		CLDR main/el.xml numbers
+months	Ιανουαρίου;Φεβρουαρίου;Μαρτίου;Απριλίου;Μαΐου;Ιουνίου;Ιουλίου;Αυγούστου;Σεπτεμβρίου;Οκτωβρίου;Νοεμβρίου;Δεκεμβρίου	genitive	CLDR main/el.xml dates
+weekdays	Δευ=Δευτέρα;Τρί=Τρίτη;Τετ=Τετάρτη;Πέμ=Πέμπτη;Παρ=Παρασκευή;Σάβ=Σάββατο;Κυρ=Κυριακή		CLDR main/el.xml dates
+date_order	dmy	d/M/yy	CLDR main/el.xml dates
+date_form	{d} {month}[ {year}]	day = cardinal, feminine for 3, 4, 13, 14, 23, 21, 24, 31 (τρεις, τέσσερις, είκοσι μία, τριάντα μία)	CLDR main/el.xml dates
+date_cue	στις;την;από;έως;μέχρι;ως;της	also a weekday before it	CLDR main/el.xml dates
+time_full	{h} η ώρα	εφτά η ώρα; hours are feminine: μία, τρεις, τέσσερις	CLDR annotations/el.xml
+time_form	{h} και {m}	και also in the 24-hour form (δεκαεννέα και τριάντα); in the 12-hour reading 30 and 15 are also said μισή, τέταρτο	CLDR annotations/el.xml
+time_zero	μηδέν {m}	not found in an opened source	ordinary usage
+time_cue	στις;στη;από;έως;μέχρι;ώρα;κατά	CLDR pattern `{1} στις {0}`	CLDR main/el.xml dates
+hour_word	ώρα;ώρες;π.μ.;μ.μ.		CLDR main/el.xml units; CLDR main/el.xml dates
+duration_form	{m} λεπτό|λεπτά {s} δευτερόλεπτο|δευτερόλεπτα	one|other, neuter	CLDR main/el.xml units
+half	μισό	correct in arithmetic; μισό before a noun	CLDR rbnf/el.xml
+quarter	ένα τέταρτο		CLDR rbnf/el.xml
+threequarter	τρία τέταρτα		CLDR rbnf/el.xml
+number_abbr	αρ.=αριθμός;αριθ.=αριθμός;№=αριθμός		el.wikipedia.org, Αριθμός (σύμβολο)
+abbr	π.Χ.=προ Χριστού;μ.Χ.=μετά Χριστόν;π.μ.=προ μεσημβρίας;μ.μ.=μετά μεσημβρίαν;π.χ.=παραδείγματος χάριν;κ.λπ.=και λοιπά;δηλ.=δηλαδή;σελ.=σελίδα;κ.=κύριος;κα=κυρία;δρ.=δόκτωρ;οδ.=οδός;pH=πε χα	the eras from CLDR, π.μ. from the source, the others are the common orthographic ones	CLDR main/el.xml dates; el.wikipedia.org, Δωδεκάωρο σύστημα ώρας
+million_abbr	M=εκατομμύριο|εκατομμύρια;bn=δισεκατομμύριο|δισεκατομμύρια;εκατ.=εκατομμύριο|εκατομμύρια;δισ.=δισεκατομμύριο|δισεκατομμύρια;χιλ.=χιλιάδα|χιλιάδες	one|other; the currency word follows	CLDR main/el.xml numbers
+ext_said	unknown	no source	-
+section	παράγραφος	the word for § before a number	CLDR annotations el

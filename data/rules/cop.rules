@@ -1,16 +1,21 @@
 // Coptic, Bohairic dialect, in the Greco-Bohairic pronunciation of the Coptic Orthodox church (reform of the 19th century), the one
-// that is spoken today. Letter values written from general knowledge, no source opened; checked against
-// the dev part of the gold (kaikki.org extract, tag Greco-Bohairic). ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a
+// that is spoken today. Letter values: "The Coptic Language", lectures of the Coptic Orthodox Diocese of the Southern
+// United States (suscopts.org, tables 3 and lectures 2-4) and the alphabet table of Arabic Wikipedia "اللغة القبطية"; checked against the dev part of the
+// gold (kaikki.org extract, tag Greco-Bohairic). ⲭ is k in Coptic words and in Greek words taken into Coptic, in other Greek words ʃ before ⲉ ⲏ ⲓ ⲩ and x
+// elsewhere; the script does not show which: only ⲭⲉⲣⲉ, ⲭⲣⲓⲥⲧⲟⲥ and ⲁⲣⲭⲏ- are read as Greek. ⲃ is v before a vowel, ϫ is ɡ before a back vowel, a
 // jinkim over a consonant reads e before it.
 // Sahidic and the reconstructed classical sounds are a different reading of the same letters.
-// Numbers: the Wiktionary entries for Bohairic (ⲟⲩⲁⲓ … ⲙⲏⲧ, ϫⲱⲧ 20, ⲙⲁⲡ 30, ϣⲉ, ϣⲟ) and the Wiktionary translations
-// (ϩⲙⲉ 40). No page with the words from 50 to 90 was found: these numbers are read digit by digit.
+// Numbers: L. Eccles, "Outline of Bohairic Coptic Morphology" (coptic.org), page 11, and Fr. J. Nadian, "The Coptic Language", lesson 9
+// (saintbishoy.ca): masculine forms, met- before a unit, the unit straight after the ten (51 ⲧⲉⲟⲩⲓ ⲟⲩⲁⲓ), 2,000 ϣⲟ ⲥ̀ⲛⲁⲩ, other thousands
+// with ⲛ̀ before ϣⲟ, a million ϣⲟ ⲛ̀ϣⲟ. The ⲛⲉⲙ "and" that lesson 9 puts into some long numbers is left out,
+// but for 1002, which would be ϣⲟ ⲥ̀ⲛⲁⲩ, 2000.
 name = Coptic (Bohairic, church)
 alias = cop
 script = Copt
 status = indicative
 decimal = ⲫⲁϣⲓ
 thousands = ,
+numbers = ar
 
 [classes]
 VL = ⲁ ⲉ ⲏ ⲓ ⲟ ⲩ ⲱ
@@ -63,6 +68,8 @@ V = a e i o u
 ⲩ > v / [ⲁⲉ]_
 ⲫ > f
 ⲭ > k
+ⲭ > x / _ⲣⲓⲥⲧ | _ⲣⲏⲥⲧ
+ⲭ > ʃ / #_ⲉⲣⲉ# | #ⲁⲣ_[ⲏⲓ]
 ⲯ > p s
 ⲱ > o
 ' > 0
@@ -86,21 +93,30 @@ final
 
 [num]
 1: ⲟⲩⲁⲓ
-2: ⲥⲛⲁⲩ
+2: ⲥ̀ⲛⲁⲩ
 3: ϣⲟⲙⲧ
-4: ϥⲧⲟⲩ
+4: ϥ̀ⲧⲱⲟⲩ
 5: ϯⲟⲩ
 6: ⲥⲟⲟⲩ
 7: ϣⲁϣϥ
-8: ϣⲙⲏⲛ
+8: ϣ̀ⲙⲏⲛ
 9: ⲯⲓⲧ
-10: ⲙⲏⲧ[ >>]
+10: ⲙⲏⲧ
+11: ⲙⲉⲧ>>
 20: ϫⲱⲧ[ >>]
 30: ⲙⲁⲡ[ >>]
-40: ϩⲙⲉ[ >>]
-50: =%none=
+40: ϩ̀ⲙⲉ[ >>]
+50: ⲧⲉⲟⲩⲓ[ >>]
+60: ⲥⲉ[ >>]
+70: ϣ̀ⲃⲉ[ >>]
+80: ϧⲁⲙⲛⲉ[ >>]
+90: ⲡⲓⲥⲧⲉⲟⲩⲓ[ >>]
 100: ϣⲉ[ >>]
 200: << ⲛ̀ϣⲉ[ >>]
 1000: ϣⲟ[ >>]
-2000: << ⲛ̀ϣⲟ[ >>]
-
+1002: ϣⲟ ⲛⲉⲙ >>
+1003/1000: ϣⲟ[ >>]
+2000: ϣⲟ ⲥ̀ⲛⲁⲩ[ >>]
+3000: << ⲛ̀ϣⲟ[ >>]
+1000000: ϣⲟ ⲛ̀ϣⲟ[ >>]
+2000000: << ⲛ̀ϣⲟ ⲛ̀ϣⲟ[ >>]

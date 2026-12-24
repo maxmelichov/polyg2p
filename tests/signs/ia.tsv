@@ -1,0 +1,27 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ia.tsv; number words: data/rules/ia.rules)
+1	7 + 8 = 15	septe plus octo es equal a dece cinque	rows plus eq
+1	25%	vinti cinque per cento	rows percent
+1	50%	cinquanta per cento	rows percent
+1	5 × 3	cinque vices tres	rows times
+1	−12 °C	minus dece duo grados Celsius	rows minus degc
+1	3 & 5	tres e cinque	rows amp
+2	15/03/2026	dece cinque de martio duo milles vinti sex	rows date_order date_form months
+2	Date: 25/12	Date: vinti cinque de decembre	rows date_order date_form months
+2	18/01	dece octo de januario	rows date_order date_form months
+2	20/07/1998	vinti de julio mille nove centos novanta octo	rows date_order date_form months
+4	3,5	tres comma cinque	rows decimal
+4	12,7	dece duo comma septe	rows decimal
+5	12-18	dece duo a dece octo	rows range
+5	3-5	tres a cinque	rows range
+9	5M	cinque milliones	rows million_abbr
+9	3bn	tres milliardos	rows million_abbr
+9	5 €	cinque euros	rows eur
+9	20 €	vinti euros	rows eur
+10	50 a.Chr.	cinquanta ante Christo	rows abbr
+10	100 p.Chr.	cento post Christo	rows abbr
+11	1 °C	un grado Celsius	rows degc
+11	5 °C	cinque grados Celsius	rows degc
+11	1°	un grado	rows deg
+11	5°	cinque grados	rows deg
+11	1 m²	un metro quadrate	rows sq2
+11	5 m²	cinque metros quadrate	rows sq2

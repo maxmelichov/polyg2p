@@ -1,0 +1,177 @@
+// Pangutaran Sama (Pangutaran island, Sulu, Philippines), Latin spelling.
+// Sources: Wikipedia "Sama–Bajaw languages" (section Sinama: letters, macron, the values of the apostrophe, stress); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Pangutaran Sama" (transcribed).
+// The apostrophe is ʔ after a vowel at the end of a word (pituʼ), ə at the start of a word before a consonant or between two consonants (pagʼndaʼ). ō is ɤ, a vowel of its own.
+// A macron is a long vowel, a doubled consonant is long. Before a first vowel the glottal stop is not written and is added. Stress is on the syllable before the last, pronouns joined to the word included.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Pangutaran Sama
+alias = pangutaran-siyama sinama-pangutaran slm-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ɤ aː eː iː oː uː ɤː
+K = b d f g h j k l m n p r s t w y
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ō > ɤ
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈe
+è > e ʔ
+ê > ˈe ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+ā > aː
+ē > eː
+ī > iː
+ū > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+ny > ɲ
+j > d͡ʒ
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+rr > ɾː
+ss > sː
+tt > tː
+ww > wː
+yy > jː
+ngng > ŋː
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > ə / #_{K}
+ʼ > ə / {K}_{K}
+ʼʼ > ʔ ə / _{K}
+
+[post]
+0 > ʔ / #_{VP}
+
+[stress]
+mono = no
+penult
+final
+
+[num]
+1: issaʼ
+2: dua
+3: tʼllu
+4: ʼmpat
+5: lima
+6: ʼnnum
+7: pituʼ
+8: waluʼ
+9: siam
+10: sampūʼ
+11: sampū >%u>
+20: duampūʼ
+21/10: duampū >%u>
+30: tʼllumpūʼ
+31/10: tʼllumpū >%u>
+40: ʼmpatpūʼ
+41/10: ʼmpatpū >%u>
+50: limampūʼ
+51/10: limampū >%u>
+60: ʼnnumpūʼ
+61/10: ʼnnumpū >%u>
+70: pitumpūʼ
+71/10: pitumpū >%u>
+80: walumpūʼ
+81/10: walumpū >%u>
+90: siampūʼ
+91/10: siampū >%u>
+100: dahatus[ >>]
+200: <<hatus[ >>]
+1000: dangibu[ >>]
+2000: <<ngibu[ >>]
+%u
+1: kadda
+2: kadua
+3: katʼllu
+4: kaʼʼmpat
+5: kalima
+6: kaʼʼnnum
+7: kapituʼ
+8: kawaluʼ
+9: kasiam
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

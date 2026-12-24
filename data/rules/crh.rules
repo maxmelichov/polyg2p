@@ -1,7 +1,10 @@
 // Crimean Tatar (standard, central dialect base), Latin alphabet of 1997. Written from published descriptions:
 // en.wikipedia.org/wiki/Crimean_Tatar_language (Kavitskaya 2010 cited there),
 // en.wikipedia.org/wiki/Crimean_Tatar_alphabet. Phonemic spelling: q ğ ñ have their own letters, h is x, â is a after a
-// palatal consonant. Not shown: the near-close quality of i ı, the stress (final, before negation and question).
+// palatal consonant. Not shown: the near-close quality of i ı. Stress is final; it stands before the negation -ma-, the question
+// -mı and the personal endings of the verb (uk.wikipedia.org/wiki/Кримськотатарська_мова, conjugation and the phrases with marked stress:
+// bˈilmeyim, etˈesiñizmi, keldˈiñiz, but adıñˈız; ru.wikipedia.org/wiki/Крымскотатарский_язык). Not told apart: baqamız "we look" (ending)
+// and babamız "our father" (possessive), which both get final stress.
 name = Crimean Tatar
 alias = crimean-tatar crh-latn crh-ua crh-latn-ua
 script = Latn
@@ -17,6 +20,7 @@ minus = minus
 
 [classes]
 LV = a â e ı i o ö u ü
+PV = ɑ e ɯ i o ø u y
 C = b v d d͡ʒ t͡ʃ f ɡ ɣ x ʒ k q l lʲ m n ŋ p r s ʃ t j z t͡s
 
 [pre]
@@ -74,6 +78,23 @@ z > z
 
 [stress]
 mono = yes
+// yigirmi "twenty" ends in stress like the other numerals: its -mi is not the question particle
+-1 / #jiɡirm_#
+// negation and a personal ending, with and without the question particle
+-4 / _{C}*(mɑ|me)js(ɯ|i)ŋ(ɯ|i)z#
+-3 / _{C}*(mɑ|me)j(ɯm|im|mɯz|miz|sɯŋ|siŋ|lɑr|ler)#
+-4 / _{C}*(mɑ|me)(dɯ|di)(lɑr|ler|ŋɯz|ŋiz)#
+-3 / _{C}*(mɑ|me)z(sɯŋ|siŋ|lɑr|ler)#
+// present and future with -sıñ -sıñız (two syllables before it: sesiñ is "your voice"), -ymız, past with -ñız
+-4 / {PV}{C}+_j?s(ɯ|i)ŋ(ɯ|i)zm(ɯ|i)#
+-3 / {PV}{C}+_j?s(ɯ|i)ŋm(ɯ|i)#
+-3 / {PV}{C}+_j?s(ɯ|i)ŋ(ɯ|i)z#
+-2 / {PV}{C}+_j?s(ɯ|i)ŋ#
+-2 / _jm(ɯ|i)z#
+-2 / {PV}[lnrjmzvŋɣ]d_ŋ(ɯ|i)z#
+-2 / {PV}[tkʃp]t_ŋ(ɯ|i)z#
+// -nen "with"
+-2 / _{C}*nen#
 -2 / _~m{C}m(ɯ|i)#
 -2 / _{C}+(mɑz|mez|mɑj|mej)#
 -3 / _{C}*(mɑ|me)(dɯ|di|dɯm|dim|dɯŋ|diŋ|dɯq|dik|ɣɑn|ɡen)#
@@ -85,6 +106,8 @@ qaçan qˈɑt͡ʃɑn
 nasıl nˈɑsɯl
 sanki sˈɑnki
 niçün nˈit͡ʃyn
+meraba mˈerɑbɑ
+lütfen lˈytfen
 
 [clitics]
 ve da de ta te ile em
@@ -115,6 +138,8 @@ ga = gektar
 t = tonna
 
 [num]
+// Source: D. Kavitskaya and C. Schönig in E. Chan, "Numeral Systems of the World's Languages", "Crimean Tatar" (1 to 2000); zero, biñ: English Wiktionary. The words from a million on are loans,
+// the ordinals are by rule.
 %cardinal
 0: sıfır
 1: bir

@@ -1,0 +1,302 @@
+// Kenyang (South West Cameroon), the general alphabet of the Cameroonian languages.
+// Source: Wikipedia "Kenyang language" (every sound with its letter; allophones).
+// ʉ is ɯ. A vowel next to a nasal consonant is nasal; ɛ is ə in a syllable closed by a consonant at the end of the word (inside a word the
+// spelling does not show the syllable); final p t k are unreleased; m before f is ɱ.
+// T. E. Mbuagbaw, Kenyang Lexicon (SKL and CABTAL, Yaounde 1998), introduction (archive.org, rosettaproject_ken_ortho-1, _phon-1, _number-1): since the
+// spelling of 1990 the high tone is marked and the low tone, the more frequent one, is not. So a vowel without a mark is ˩; the other marks
+// are read as they stand (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron). The spelling does not mark the falling tone after a high one either.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kenyang": by twenties, with a word for 15. 400 is his bɛsa ɛsa; the
+// other hundreds are the twenties of the system; 3000 and up follow 2000. 50 to 90, 200 to 500 and nká-nká, a million, are in the Lexicon.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Kenyang
+alias = ken-cm
+script = Latn
+numbers = en-gb
+status = unmeasured
+
+[classes]
+V = a e ɛ ə i ɨ ʉ ɯ o ɔ u
+W = ã ẽ ɛ̃ ə̃ ĩ ɨ̃ ʉ̃ ɯ̃ õ ɔ̃ ũ
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+N = m n ŋ ɲ ɱ
+
+[pre]
+[’ʼ‘`] > '
+[ε] > ɛ
+[ͻᴐ] > ɔ
+[ǝ] > ə
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the tones of the two halves of a long vowel are written as one: high + low is falling, low + high rising; a step to or from a mid tone keeps both letters
+a1a2 > aa12
+a2a3 > aa23
+a2a > aa2 / _~[12345]
+aa1 > aa4 / _~2
+a1a1 > aa1
+a1a3 > aa5
+a3a1 > aa4
+a3a3 > aa3
+a2a2 > aa2
+a1a > aa5 / _~[12345]
+a3a > aa3 / _~[12345]
+e1e2 > ee12
+e2e3 > ee23
+e2e > ee2 / _~[12345]
+ee1 > ee4 / _~2
+e1e1 > ee1
+e1e3 > ee5
+e3e1 > ee4
+e3e3 > ee3
+e2e2 > ee2
+e1e > ee5 / _~[12345]
+e3e > ee3 / _~[12345]
+ɛ1ɛ2 > ɛɛ12
+ɛ2ɛ3 > ɛɛ23
+ɛ2ɛ > ɛɛ2 / _~[12345]
+ɛɛ1 > ɛɛ4 / _~2
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ3ɛ3 > ɛɛ3
+ɛ2ɛ2 > ɛɛ2
+ɛ1ɛ > ɛɛ5 / _~[12345]
+ɛ3ɛ > ɛɛ3 / _~[12345]
+i1i2 > ii12
+i2i3 > ii23
+i2i > ii2 / _~[12345]
+ii1 > ii4 / _~2
+i1i1 > ii1
+i1i3 > ii5
+i3i1 > ii4
+i3i3 > ii3
+i2i2 > ii2
+i1i > ii5 / _~[12345]
+i3i > ii3 / _~[12345]
+ɨ1ɨ2 > ɨɨ12
+ɨ2ɨ3 > ɨɨ23
+ɨ2ɨ > ɨɨ2 / _~[12345]
+ɨɨ1 > ɨɨ4 / _~2
+ɨ1ɨ1 > ɨɨ1
+ɨ1ɨ3 > ɨɨ5
+ɨ3ɨ1 > ɨɨ4
+ɨ3ɨ3 > ɨɨ3
+ɨ2ɨ2 > ɨɨ2
+ɨ1ɨ > ɨɨ5 / _~[12345]
+ɨ3ɨ > ɨɨ3 / _~[12345]
+ʉ1ʉ2 > ʉʉ12
+ʉ2ʉ3 > ʉʉ23
+ʉ2ʉ > ʉʉ2 / _~[12345]
+ʉʉ1 > ʉʉ4 / _~2
+ʉ1ʉ1 > ʉʉ1
+ʉ1ʉ3 > ʉʉ5
+ʉ3ʉ1 > ʉʉ4
+ʉ3ʉ3 > ʉʉ3
+ʉ2ʉ2 > ʉʉ2
+ʉ1ʉ > ʉʉ5 / _~[12345]
+ʉ3ʉ > ʉʉ3 / _~[12345]
+o1o2 > oo12
+o2o3 > oo23
+o2o > oo2 / _~[12345]
+oo1 > oo4 / _~2
+o1o1 > oo1
+o1o3 > oo5
+o3o1 > oo4
+o3o3 > oo3
+o2o2 > oo2
+o1o > oo5 / _~[12345]
+o3o > oo3 / _~[12345]
+ɔ1ɔ2 > ɔɔ12
+ɔ2ɔ3 > ɔɔ23
+ɔ2ɔ > ɔɔ2 / _~[12345]
+ɔɔ1 > ɔɔ4 / _~2
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ3ɔ3 > ɔɔ3
+ɔ2ɔ2 > ɔɔ2
+ɔ1ɔ > ɔɔ5 / _~[12345]
+ɔ3ɔ > ɔɔ3 / _~[12345]
+u1u2 > uu12
+u2u3 > uu23
+u2u > uu2 / _~[12345]
+uu1 > uu4 / _~2
+u1u1 > uu1
+u1u3 > uu5
+u3u1 > uu4
+u3u3 > uu3
+u2u2 > uu2
+u1u > uu5 / _~[12345]
+u3u > uu3 / _~[12345]
+// a vowel without a mark is low; the first letter of a long vowel carries no mark of its own
+a > a3 / _~([12345]|a)
+e > e3 / _~([12345]|e)
+ɛ > ɛ3 / _~([12345]|ɛ)
+ə > ə3 / _~([12345]|ə)
+i > i3 / _~([12345]|i)
+ɨ > ɨ3 / _~([12345]|ɨ)
+ʉ > ʉ3 / _~([12345]|ʉ)
+o > o3 / _~([12345]|o)
+ɔ > ɔ3 / _~([12345]|ɔ)
+u > u3 / _~([12345]|u)
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+ɨ > ɨ
+ʉ > ɯ
+o > o
+ɔ > ɔ
+u > u
+ɛ > ə / _[12345]?(ch|gh|bh|ny|kp|gb|{C})#
+b > b
+bh > β
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+mb > mb
+nd > nd
+ng > ŋɡ
+ŋg > ŋɡ
+nj > ɲd͡ʒ
+nch > ɲt͡ʃ
+q > k
+x > ks
+z > z
+p > p̚ / _#
+t > t̚ / _#
+k > k̚ / _#
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+' > 0
+
+[post]
+{V} > {W} / {N}_ | _[˥˧˩]*{N}
+
+[stress]
+none
+
+[num]
+%spellout
+1: ɛ́mɔ̂t
+2: bɛ́pây
+3: bɛ́rát
+4: mɛ́nwî
+5: bɛ́tây
+6: bɛ́tándât
+7: tándrámɔ̂t
+8: mɛ́nɛ̀n
+9: mɛ́nɛ̀n nɛ̀ àmɔ̀t
+10: byó[ nɛ̀ >%n>]
+15/15: nɛ̀kú[ nɛ̀ >%n>]
+20/20: ɛ̀sà[ ǹsɛ̀m >%e>]
+40/20: bɛ̀sà <<[ ǹsɛ̀m >%e>]
+400/400: bɛ̀sà ɛ̀sà[ ǹsɛ̀m >%e>]
+800/400: bɛ̀sà bɛ̀sà bɛ́pây[ ǹsɛ̀m >%e>]
+1000: ǹká[ ǹsɛ̀m >%e>]
+2000: ǹká <%k<[ ǹsɛ̀m >%e>]
+1000000: ǹká-ǹká[ ǹsɛ̀m >%e>]
+2000000: ǹká-ǹká <%k<[ ǹsɛ̀m >%e>]
+%n
+1: àmɔ̀t
+2: =%spellout=
+%e
+1: mēsò =%k=
+10: =%spellout=
+%k
+1: ɛ́mɔ̂t
+2: ɛ́pây
+3: ɛ́rát
+4: ɛ́nwî
+5: ɛ́tây
+6: ɛ́tándât
+7: =%spellout=
+
+[symbols]
+& = nɛ̀
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

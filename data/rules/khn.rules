@@ -1,0 +1,170 @@
+// Khandeshi with its main dialect Ahirani, north-west Maharashtra, Devanagari.
+// Sources: en.wikipedia.org Khandeshi_language (read 2026-12-22): sounds, after V. S. Chitnis, "The Khandeshi dialect"
+// (1964); the Khandeshi and Ahirani number lists in E. Chan, "Numeral Systems of the World's Languages", for the length of
+// the vowels, ऐ औ as ai au, and the dropped final vowel (ek, tiːn, t͡saːr).
+// अ is ɐ; न ल are ɳ ɭ before ट ठ ड ढ. च छ ज झ are written t͡ʃ d͡ʒ as in Chitnis; the number list has t͡s in चार. The inherent
+// vowel is dropped at the end and between VC and CV (so in the Khandesi list of the Linguistic Survey of India, CC BY 4.0,
+// github.com/lexibank/lsi: bakᵃrī, chāgᵃlā, a raised letter for a vowel hardly heard).
+// ज्ञ is dnj, the Marathi value. Numbers: the two lists in Chan (Khandeshi: F. C. Southworth 2002; Ahirani:
+// S. Robert 2018, for 12, 15 and 19); 31 to 99 are read in Hindi. Zero is the Marathi word. No source states the stress.
+name = Khandeshi
+alias = ahr ahirani khandesi khn-in
+script = Deva
+status = unmeasured
+thousands = ,
+numbers = hi
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j r r l ɭ ʋ ʃ ʃ s ɦ k kʰ ɡ d͡ʒ ɖ ɖʱ pʰ j
+// signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ɐ aː i iː u uː eː ɐi̯ oː ɐu̯ e o ɔː ɛː æː ɔ ɛ i̯ u̯
+N = ɐ̃ ãː ĩ ĩː ũ ũː ẽː ɐĩ̯ õː ɐũ̯ ẽ õ ɔ̃ː ɛ̃ː æ̃ː ɔ̃ ɛ̃ ĩ̯ ũ̯
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ɭ ʋ ʃ s ɦ mʱ nʱ ɳʱ lʱ ɭʱ ʋʱ ɾʱ h
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ʈ ʈʰ ɖ ɖʱ t tʰ d dʱ p pʰ b bʱ ʃ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ ʈʰ ɖʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ɐ
+आ > aː
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ए > eː
+ऐ > ɐi̯
+ओ > oː
+औ > ɐu̯
+ऋ > ri
+ऍ > æː
+ऑ > ɔː
+ऎ > e
+ऒ > o
+ॲ > æː
+इ > i / {C}_[ँं]
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u / {C}_[ँं]
+उ > u̯ / {C}_ | [अआाोे]_
+ा > aː
+ि > i
+ी > iː
+ु > u
+ू > uː
+े > eː
+ै > ɐi̯
+ो > oː
+ौ > ɐu̯
+ृ > ri
+ॄ > ri
+ॅ > æː
+ॉ > ɔː
+ॆ > e
+ॊ > o
+् > 0
+ः > ɦ
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > ɳ / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k ʃ
+क्ष > k ʃɐ / _~{S}
+ज्ञ > d n j
+ज्ञ > d n jɐ / _~{S}
+म्ह > mʱ
+म्ह > mʱɐ / _~{S}
+व्ह > ʋʱ
+व्ह > ʋʱɐ / _~{S}
+र्ह > rʱ
+र्ह > rʱɐ / _~{S}
+न > ɳ / _्[टठडढ]
+ल > ɭ / _्[टठडढ]
+{C} > {P}
+{C} > {P}ɐ / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// ऽ: the vowel before it is read, and long
+ɐ ː > ɐː
+ː > 0
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not
+// before y, r, v and nasals: सत्य, मित्र, जन्म keep it) ...
+ɐ > 0 / {V}{K}_#
+ɐ > 0 / {V}[nmŋɳrlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll|rm|lm|rn)_#
+// ... and inside the word between VC and CV, from the right
+ɐ << 0 / {V}{K}_{K}{V}
+
+[stress]
+none
+
+[num]
+0: शून्य
+1: यक
+2: दोन
+3: तीन
+4: चार
+5: पाच
+6: सा
+7: सात
+8: आठ
+9: नौ
+10: दहा
+11: अकरा
+12: बारा
+13: तेरा
+14: चौदा
+15: पंध्रा
+16: सोया
+17: सतरा
+18: अठरा
+19: एकोनावीस
+20: ईस
+21: एकवीस
+22: बावीस
+23: तेवीस
+24: चौवीस
+25: पंच्वीस
+26: सब्बीस
+27: सत्तावीस
+28: अठ्ठावीस
+29: एकोणतीस
+30: तीस
+31: =%none=
+40: चाईस
+41: =%none=
+50: पन्नास
+51: =%none=
+60: साठ
+61: =%none=
+70: सत्तर
+71: =%none=
+80: ऐंशी
+81: =%none=
+90: नव्वद
+91: =%none=
+100/100: << सौ[ >>]
+1000: << हजार[ >>]

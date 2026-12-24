@@ -1,0 +1,18 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+ge	unknown	name of the sign or unclear: थमां बड्डा जां बरोबर	CLDR 50 common/annotations/doi.xml
+minus	ऋण		data/rules/doi.rules
+percent	प्रतिशत		data/rules/doi.rules
+degc	डिग्री सेल्सियस	name of the unit, no pattern	CLDR 50 common/main/doi.xml
+degf	डिग्री फारेनहाइट	name of the unit, no pattern	CLDR 50 common/main/doi.xml
+deg	डिग्री		data/rules/doi.rules
+amp	ते		CLDR 50 common/main/doi.xml; data/rules/doi.rules
+sq2	वर्ग मीटर	name of the unit, no pattern	CLDR 50 common/main/doi.xml
+cube	क्यूबिक मीटर	name of the unit, no pattern	CLDR 50 common/main/doi.xml
+decimal	दशमलव		data/rules/doi.rules
+date_order	dmy		CLDR 50 common/main/doi.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	जनवरी;फरवरी;मार्च;अप्रैल;मेई;जून;जुलाई;अगस्त;सितंबर;अक्तूबर;नवंबर;दिसंबर		CLDR 50 common/main/doi.xml
+weekdays	सोम=सोमबार;मंगल=मंगलबार;बुध=बुधबार;बीर=बीरबार;शुक्र=शुक्रबार;शनि=शनिबार;ऐत=ऐतबार		CLDR 50 common/main/doi.xml
+usd	डालर	CLDR: यूएस डालर	data/rules/doi.rules
+eur	यूरो		CLDR 50 common/main/doi.xml; data/rules/doi.rules
+gbp	पाउंड	CLDR: ब्रिटिश पाउंड	data/rules/doi.rules

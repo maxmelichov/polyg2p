@@ -1,6 +1,8 @@
 // Tundra Nenets, standard Cyrillic spelling, Central/Eastern reading (initial ŋ kept). Every consonant is soft before
 // е ё и ю я ь. а stands for the full [ʌ] and the reduced [ə], и у for short and long: the spelling does not separate them,
 // the short full vowel is written. The final voiceless schwa of consonant-final words (пад°) is left out.
+// The single ʼ is a glottal stop before a pause only: before a following word with an obstruent it is [ŋ] (не’ хан nʲeŋ kʌn), before a sonorant
+// silent; the double ʼʼ ˮ is always [ʔ] (Salminen 1997, Burkova 2022, in ru.wikipedia.org "Ненецкий язык").
 // Sources: Wikipedia "Tundra Nenets language" (after Salminen 1997, Nikolaeva 2014), Chan, Numeral Systems.
 name = Tundra Nenets
 script = Cyrl
@@ -16,6 +18,15 @@ c = б в г д ж з й к л м н ӈ п р с т ф х ц ч ш щ
 q = ʼ ’ ' ˮ ″ ”
 N = ʌ ɐ ə e i ɨ o ɵ u ʉ ɤ æ
 C = p b t d k ɡ m n ŋ w j s z h ɣ ɫ r f t͡s pʲ bʲ tʲ dʲ kʲ ɡʲ mʲ nʲ wʲ sʲ zʲ hʲ ɣʲ lʲ rʲ fʲ t͡sʲ t͡ɕ ʃ ʒ x ʔ ˀ
+
+[text]
+ʼʼ > ˮ / {letter}_
+’’ > ˮ / {letter}_
+'' > ˮ / {letter}_
+х > к / {letter}[ʼ’']{space}_{letter}
+Х > к / {letter}[ʼ’']{space}_{letter}
+[ʼ’'] > ӈ / {letter}_{space}[пткхсцчшщбдгзжПТКХСЦЧШЩБДГЗЖ]
+[ʼ’'] > 0 / {letter}_{space}[мнӈлрвйеёиюяМНӇЛРВЙЕЁИЮЯ]
 
 [pre]
 {q} > ʼ
@@ -63,8 +74,8 @@ C = p b t d k ɡ m n ŋ w j s z h ɣ ɫ r f t͡s pʲ bʲ tʲ dʲ kʲ ɡʲ mʲ n�
 ф > f
 ф > fʲ / _{s}
 х > h
-х > ɣ / {v}_
 х > ɣʲ / {v}_{s}
+х > ɣ / {v}_
 ц > t͡s
 ц > t͡sʲ / _{s}
 ч > t͡ɕ
@@ -108,3 +119,20 @@ initial
 2000: << ёнар[ >>]
 1000000: миллион[ >>]
 2000000: << миллион[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

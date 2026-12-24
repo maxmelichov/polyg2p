@@ -1,0 +1,38 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	pluss minus		CLDR 50 common/annotations/fo.xml
+ge	størri enn ella javnt		CLDR 50 common/annotations/fo.xml
+le	minni enn ella javnt		CLDR 50 common/annotations/fo.xml
+gt	størri enn		CLDR 50 common/annotations/fo.xml
+lt	minni enn		CLDR 50 common/annotations/fo.xml
+ne	unknown	name of the sign or unclear: ikki javnamerki	CLDR 50 common/annotations/fo.xml
+approx	unknown	name of the sign or unclear: næstan javnamerki	CLDR 50 common/annotations/fo.xml
+times	ganga		CLDR 50 common/annotations/fo.xml
+div	býta	name of the operation	CLDR 50 common/annotations/fo.xml
+eq	er líka við	CLDR: javnlíkt	data/rules/fo.rules
+plus	plus	CLDR: pluss	data/rules/fo.rules
+minus	minus		CLDR 50 common/annotations/fo.xml; data/rules/fo.rules
+hash	unknown	name of the sign or unclear: tvíkrossmerki	CLDR 50 common/annotations/fo.xml
+percent	prosent		CLDR 50 common/main/fo.xml; data/rules/fo.rules
+permille	promilla|promillur	forms: one|other	CLDR 50 common/main/fo.xml
+degc	celsiusstig		CLDR 50 common/main/fo.xml
+degf	fahrenheitstig		CLDR 50 common/main/fo.xml
+deg	stig		CLDR 50 common/annotations/fo.xml; data/rules/fo.rules
+at	snabel a	CLDR: kurla	data/rules/fo.rules
+amp	og		CLDR 50 common/main/fo.xml; data/rules/fo.rules
+slash	skákstrika		CLDR 50 common/annotations/fo.xml
+underscore	undirstriking		CLDR 50 common/annotations/fo.xml
+dot	punktum		CLDR 50 common/annotations/fo.xml
+sq2	fermetur|fermetrar	forms: one|other	CLDR 50 common/main/fo.xml
+cube	kubikkmetur|kubikkmetrar	forms: one|other	CLDR 50 common/main/fo.xml
+decimal	komma		data/rules/fo.rules
+thousands	.		CLDR 50 common/main/fo.xml
+date_order	dmy		CLDR 50 common/main/fo.xml
+date_form	{day_ord} {month}[ {year}]	day as an ordinal (a period in the pattern); the file has no ordinals: the day is said as the plain number	data/dates.txt
+months	januar;februar;mars;apríl;mai;juni;juli;august;september;oktober;november;desember		CLDR 50 common/main/fo.xml
+weekdays	mán|má=mánadagur;týs|tý=týsdagur;mik|mi=mikudagur;hós|hó=hósdagur;frí|fr=fríggjadagur;ley|le=leygardagur;sun|su=sunnudagur		CLDR 50 common/main/fo.xml
+duration_form	{h} tímar {m} minuttir	hour forms: one|other tími|tímar; minute forms: one|other minuttur|minuttir	CLDR 50 common/main/fo.xml
+abbr	f.Kr.=fyri Krist;e.Kr.=eftir Krist	eras	CLDR 50 common/main/fo.xml
+million_abbr	bn=milliard|milliardir;mia=milliard|milliardir;M=millión|milliónir;mió=millión|milliónir	forms: one|other	CLDR 50 common/main/fo.xml
+usd	dollari|dollarar	forms: one|other	corrected: word after a number; data/rules/fo.rules
+eur	evra|evrur	forms: one|other	CLDR 50 common/main/fo.xml; data/rules/fo.rules
+gbp	pund	CLDR: bretsk pund	data/rules/fo.rules

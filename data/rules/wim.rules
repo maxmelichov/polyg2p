@@ -1,0 +1,94 @@
+// Wik-Mungkan (Aurukun, Cape York, Queensland).
+// Sources: Wikipedia "Wik Mungkan language" (table of sounds with the letters); N. Thieberger, "Paper and talk" (Canberra 1995), page 111: chart of the letters by place, the ten vowels a aa e ee i ii o oo u uu,
+// rr a flap or trill, r a retroflex glide. th nh are dental, ch ny palatal, ' the glottal stop. Doubled vowels are long. ā, which some texts have, is explained nowhere: it is read as a.
+// No source states a rule for the stress. Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Wik-Mungkan
+alias = wik-mungknh wik-munkan
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+ā > a
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+p > p
+t > t
+th > t̪
+ch > c
+k > k
+' > ʔ
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ng > ŋ
+l > l
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

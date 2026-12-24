@@ -1,0 +1,1047 @@
+# Unadapted foreign words and names in Spanish: word, the reading in Spanish letters (ʃ and ŋ besides, ʝ after n; ts is German z, k every hard c), language, ground.
+# Written for this project from the rules below, not taken from a pronunciation list. Every word of two or more syllables carries its accent. The sound of Spain (z);
+# other varieties are made from it. "adapted" names the Spanish form an article gives. A rule whose source is "own" has none: usual reading, not checked by ear.
+# A row with a capital counts only for the word written so: pete, time are also forms of petar, timar, and we is güey; dance is nearly always the music.
+# en-h: h = j. es.wikipedia "Ortografía del español": H in modern English loans is j (hámster /xam.steɾ/); es.wikipedia "Anglicismo": hippie /xipi/, hobby "jobi"
+# en-hoo: inner h of an English name = j, mute in -ham. own
+# en-j: j = y. es.wikipedia "Ortografía del español": J in some English and French loans keeps its own value, jazz; es.wikipedia "Anglicismo": jeep > yip, junkie > yonqui, banjo > banyo
+# en-g: soft g, dge = y, at the end ch. es.wikipedia "Anglicismo": gymkhana > yincana, backstage "báksteich"
+# en-g-hard: g before e, i = gu. es.wikipedia "Anglicismo": groggy > grogui, boogie woogie > buguibugui
+# en-age: -age in one syllable = eich. es.wikipedia "Anglicismo": backstage "báksteich"
+# en-a-ei: long a = ei. es.wikipedia "Anglicismo": bacon /beikon/, base ball > béisbol, backstage "báksteich"
+# en-ay: ay = ei. own
+# en-ai: ai = ei. own
+# en-i-ai: long i = ai. es.wikipedia "Anglicismo": wiper > guaipe
+# en-y-ai: stressed y = ai. es.wikipedia "Anglicismo": bypass > baipás; es.wikipedia "Skype": /ˈskaɪp/
+# en-ee: ee = i. es.wikipedia "Anglicismo": jeep > yip, beefsteak > bistec, tweet > tuit
+# en-ea-i: ea = i. es.wikipedia "Anglicismo": freaky > friki; beefsteak > bistec for the ending only
+# en-ea-e: ea = e. es.wikipedia "Anglicismo": sweater > suéter
+# en-ie-i: ie before a consonant = i. own
+# en-ear: ear = er, in heart ar. own
+# en-oo: oo = u. es.wikipedia "Anglicismo": footing /futin/, shoot > chut, scooter > escúter, boomerang > bumerán
+# en-ou: ou = au. es.wikipedia "Anglicismo": knock-out > nocaut
+# en-ow-au: ow = au. own
+# en-ow-ou: ow = ou. own
+# en-o: long o, oa = o, final e mute. es.wikipedia "Anglicismo": goal > gol, coke > coque, roast beef > rosbif, drone > dron
+# en-aw: aw, au = o. es.wikipedia "Anglicismo": crawl > crol
+# en-all: all, alk = ol, ok. es.wikipedia "Anglicismo": football > fútbol, volleyball > voleibol; es.wikipedia "Ortografía del español": final ll of hall is l
+# en-ew: ew = iu. es.wikipedia "Isaac Newton": /ˈnjuːtən/
+# en-u-iu: long u = iu, at the start yu. own
+# en-u-u: long u, ue, ou = u. es.wikipedia "Blues": [blus]
+# en-u-a: short u = a. own
+# en-o-a: o read as short u = a. own
+# en-er: final -er unstressed, stress stays on the stem. es.wikipedia "Anglicismo": manager > mánager, scooter > escúter, cutter > cúter, boxer > bóxer, poker > póker
+# en-stress: English stress kept. es.wikipedia "Anglicismo": record > récord, sandwich > sándwich, handicap > hándicap, cricket > críquet, gospel > góspel
+# en-ing: -ing = iŋ, stress on the stem. es.wikipedia "Ortografía del español": NG in English loans is ŋ; es.wikipedia "Anglicismo": footing /futin/, catering > cáterin
+# en-ng: final ng = ŋ. es.wikipedia "Ortografía del español": NG in English loans is ŋ
+# en-ll: ll = l. es.wikipedia "Ortografía del español": LL in English loans such as hall is l, the y reading is improper; es.wikipedia "Anglicismo": volleyball > voleibol, bulldozer > buldócer
+# en-double: mm nn cc = single. es.wikipedia "Anglicismo": scanner > escáner, tennis > tenis
+# en-ie: final -ie = i. es.wikipedia "Anglicismo": hippie > jipi, junkie > yonqui
+# en-ey: final -ey = i. own
+# en-mute-e: final e mute, -le = el. es.wikipedia "Google": /ˈɡuːɡəl/; es.wikipedia "Anglicismo": base ball > béisbol, drone > dron
+# en-qu: qu = ku. es.wikipedia "Anglicismo": quark > cuark
+# en-tch: tch = ch. es.wikipedia "Anglicismo": watchman > guachimán
+# en-sh: sh, -tion, -cial = ʃ. es.wikipedia "Ortografía del español": SH as in flash is ʃ (the endings -tion, -cial are my extension)
+# en-w: w = u glide. es.wikipedia "Ortografía del español": W is u in words of English origin (whisky); es.wikipedia "W": wok, whisky with /w/
+# en-sw: initial sw = su, no e before it. es.wikipedia "Anglicismo": sweater > suéter
+# en-silent: mute consonant (kn, wr, mb, ps, lincoln). es.wikipedia "Anglicismo": knock-out > nocaut
+# en-th: th = d voiced, z voiceless, Spain. own
+# en-ir: ir, ur = er, urr = arr. own
+# en-air: air = er. own
+# en-c: c before e, i, y = s. own
+# en-chr: ch = k. own
+# en-e-i: English e = i or kept against the spelling. own
+# en-other: usual reading of this word in Spain, no rule. own
+# fr-ou: ou = u. es.wikipedia "Mousse": /mus/; es.wikipedia "Galicismo": bouquet > buqué, boucle > bucle, choucroute > chucrut
+# fr-eau: eau, au = o. es.wikipedia "Renault": /rəˈno/; es.wikipedia "Galicismo": bureau > buró, chauffeur > chofer, gaufre > gofre
+# fr-oi: oi, oy = ua. es.wikipedia "Galicismo": croissant > cruasán, foie-gras > fuagrás
+# fr-mute: final consonant or e mute, stress on the last vowel. es.wikipedia "Galicismo": chalet > chalé, carnet > carné, bistrot > bistró, couplet > cuplé; es.wikipedia "Baguette": /baˈɡɛt/
+# fr-ch: ch = ʃ. es.wikipedia "Quiche": /kiʃ/, "Brioche": /bʁi.ɔʃ/
+# fr-j: j, soft g = y, at the end ʃ. es.wikipedia "Ortografía del español": J in some English and French loans keeps its own value
+# fr-eu: eu = e. es.wikipedia "Galicismo": chauffeur > chofer
+# fr-nasal: French vowel or gn adapted (en, in = an; ue = i; gn = ñ). es.wikipedia "Galicismo": cognac > coñac, champignon > champiñón for gn only
+# de-w: w = b, written v. es.wikipedia "Ortografía del español": W is b in words of German origin (wolframio, Wagner /bágner/, Volkswagen /bolksbágen/)
+# de-h: h = j. own
+# de-ei: ei, ai, ay = ai. es.wikipedia "Leipzig": /ˈlaɪptsɪç/, "Albert Einstein": /ˈaɪnʃtaɪn/
+# de-eu: eu = oi. es.wikipedia "Sigmund Freud": /ˈfʁɔʏt/
+# de-z: z, tz = ts. es.wikipedia "Leipzig": /ˈlaɪptsɪç/, "Zeppelin": /ˈt͡sɛpəliːn/
+# de-sch: sch = ʃ. es.wikipedia "Porsche": /ˈpɔʁʃə/
+# de-tsch: tsch = ch. es.wikipedia "Kitsch": /ˈkɪtʃ/
+# de-ch: ch = j, k in names long used in Spanish. es.wikipedia "Johann Sebastian Bach": /bax/ (the k names are my own)
+# de-g: g before e, i = gu. es.wikipedia "Ortografía del español": Volkswagen /bolksbágen/
+# de-uml: ü = u, ö = e, äu = oi. es.wikipedia "Johann Wolfgang von Goethe": /ˈɡøːtə/ for ö only
+# de-ie: ie = i. es.wikipedia "Friedrich Nietzsche": [ˌfʁiːdʁɪç], [ˈniːt͡ʃə]
+# de-stress: German stress kept on the first or stem syllable. es.wikipedia "Fráncfort del Meno": /ˈfʁaŋkfʊʁt/
+# it-zz: zz, z = ts. es.wikipedia "Mozzarella": /mottsaˈrɛlla/
+# it-c: c, cc before e, i = ch. own
+# it-ch: ch = k, gh = g. es.wikipedia "Ñoqui": gnocchi /ˈɲɔkki/ > ñoqui
+# it-g: soft g = y, gn = ñ, gli = li, sci = ʃ. own
+# it-ll: ll = l. es.wikipedia "Mozzarella": mozzarella > mozarela
+# ca-x: x = ʃ. es.wikipedia "Ortografía del español": in some loans from Portuguese, Galician or Catalan x is ʃ
+# ca-j: j, soft g = y. own
+# ca-ig: final ig = ch. own
+# ca-ny: ny = ñ. own
+# ca-c: ç or c before e = s; Catalan stress. own
+# eu-tz: tz = ts. es.wikipedia "Ertzaintza": [erts̻aints̻a]
+# eu-g: g always hard. own
+# eu-j: j = y. own
+# nah-x-j: x = j. es.wikipedia "Ortografía del español": X is used in place names of Nahuatl origin such as México /méjiko/, Oaxaca /guajáka/
+# nah-x-s: x = s. es.wikipedia "Xochimilco": [sot͡ʃiˈmilko]; "Nahuatlismo": the sound ʃ passed as s (Súchil)
+# nah-x-sh: x = ʃ. es.wikipedia "Nahuatlismo": only in some was ʃ kept, mixiote, xoloitzcuintle
+# nah-tz: tz = ts, hu = w. es.wikipedia "Huitzilopochtli": [wiːtsiloːˈpoːtʃtɬi]
+# ja-j: Japanese j = y. own
+# ja-h: Japanese h = j. own
+# ja-o: long mark dropped, Japanese stress early. own
+# zh-x: Chinese x = ʃ, j and zh = y, ng = ŋ. own
+# pt-nh: Portuguese nh = ñ, j = y, ão = ao. own
+# nl: Dutch ij, uy, j, sch by ear. own
+# sl-c: Slavic ć, č = ch, j, đ = y, š = ʃ. own
+# other-own: usual reading of this word in Spain, no rule. own
+# adapted: the form given by the article. the article in the row
+# abbreviation: read as the full word. plural: a plural in -s keeps the stress of its singular. own
+Pete	pit	en	en-mute-e
+Time	taim	en	en-i-ai
+Times	taims	en	en-i-ai
+We	wi	en	en-w
+abbey	ábi	en	en-ey
+ace	eis	en	en-a-ei
+adolf	ádolf	de	de-stress
+age	eich	en	en-age
+air	er	en	en-air
+airbag	áirbag	en	en-stress
+airbags	áirbags	en	en-stress
+ajax	áyaks	other	nl
+alexander	aleksánder	en	en-er
+alfred	álfred	en	en-stress
+allen	álen	en	en-ll
+alzheimer	altsjáimer	de	de-ei
+amateur	amatér	fr	fr-eu
+amazon	ámazon	en	en-stress
+american	amérikan	en	en-stress
+ancelotti	anchelóti	it	it-ll
+andrew	ándriu	en	en-ew
+android	ándroid	en	en-stress
+anna	ána	en	en-double
+anne	an	en	en-mute-e
+anthony	ántoni	en	en-stress
+apple	ápel	en	en-mute-e
+aritz	aríts	eu	eu-tz
+armstrong	ármstroŋ	en	en-ng
+arthur	ártur	en	en-stress
+association	asosiéiʃon	en	en-sh
+atelier	atelié	fr	fr-mute
+athletic	atlétik	en	en-stress
+awards	awórds	en	en-stress
+baby	béibi	en	en-a-ei
+bach	baj	de	de-ch
+background	bákgraund	en	en-ou
+backside	báksaid	en	en-i-ai
+backstage	báksteich	en	adapted: báksteich, es.wikipedia Anglicismo
+backup	bákap	en	en-u-a
+baker	béiker	en	en-a-ei
+ball	bol	en	en-all
+ballet	balé	fr	fr-mute
+barça	bársa	ca	ca-c
+basketball	básketbol	en	adapted: básquetbol, es.wikipedia Anglicismo
+battle	bátel	en	en-mute-e
+baudelaire	bodelér	fr	fr-eau
+bauhaus	báujaus	de	de-h
+bayreuth	bairóit	de	de-ei
+beach	bich	en	en-ea-i
+beagle	bíguel	en	en-ee
+beat	bit	en	en-ea-i
+beatles	bítels	en	en-ea-i
+bebop	bibóp	en	en-stress
+beethoven	betóven	de	en-other
+beige	beis	fr	adapted: beis, es.wikipedia Galicismo
+beijing	beiyíŋ	other	zh-x
+benny	béni	en	en-double
+berlin	berlín	other	other-own
+bestseller	bestséler	en	en-er
+bidet	bidé	fr	adapted: bidé, es.wikipedia Galicismo
+bike	baik	en	en-i-ai
+biker	báiker	en	en-i-ai
+billboard	bílbord	en	en-ll
+billie	bíli	en	en-ll
+billy	bíli	en	en-ll
+bistrot	bistró	fr	adapted: bistró, es.wikipedia Galicismo
+black	blak	en	en-stress
+blazer	bléiser	en	en-a-ei
+blind	blaind	en	en-i-ai
+blue	blu	en	en-u-u
+blues	blus	en	adapted: blus, es.wikipedia Blues
+bluetooth	blutúz	en	en-oo
+boogie	búgui	en	adapted: buguibugui, es.wikipedia Anglicismo
+booking	búkiŋ	en	en-oo
+books	buks	en	en-oo
+boom	bum	en	en-oo
+bordeaux	bordó	fr	fr-eau
+botticelli	botichéli	it	it-ll
+boulevard	bulevár	fr	adapted: bulevar, es.wikipedia Galicismo
+boutique	butík	fr	fr-ou
+boutiques	butíks	fr	fr-ou
+bowl	boul	en	en-ow-ou
+bowling	bóuliŋ	en	en-ow-ou
+boxer	bókser	en	adapted: bóxer, es.wikipedia Anglicismo
+brexit	bréksit	en	en-other
+brian	bráian	en	en-i-ai
+bridge	brich	en	en-g
+briefing	brífiŋ	en	en-ing
+brioche	brioʃ	fr	fr-ch
+british	brítiʃ	en	en-sh
+broadway	bródwei	en	en-ay
+broker	bróker	en	en-o
+brokers	brókers	en	en-o
+brooklyn	brúklin	en	en-oo
+brooks	bruks	en	en-oo
+brother	bráder	en	en-o-a
+brothers	bráders	en	en-o-a
+brown	braun	en	en-ow-au
+brownie	bráuni	en	en-ow-au
+brownies	bráunis	en	en-ow-au
+browser	bráuser	en	en-ow-au
+bruce	brus	en	en-u-u
+brunch	branch	en	en-u-a
+bruschetta	bruskéta	it	it-ch
+buckingham	bákingam	en	en-hoo
+buddy	bádi	en	en-u-a
+budget	bádyet	en	en-stress
+buffet	bufé	fr	adapted: bufé, es.wikipedia Galicismo
+bulldog	búldog	en	en-ll
+bulldozer	buldózer	en	adapted: buldócer, es.wikipedia Anglicismo
+bullying	búliiŋ	en	en-ing
+bundestag	búndestag	de	de-stress
+business	bísnes	en	en-other
+by	bai	en	en-y-ai
+bypass	baipás	en	adapted: baipás, es.wikipedia Anglicismo
+byte	bait	en	en-y-ai
+cagliari	káliari	it	it-g
+caipirinha	kaipiríña	other	pt-nh
+caixa	káiʃa	ca	ca-x
+caixabank	káiʃabank	ca	ca-x
+cambridge	kéimbrich	en	en-g
+camembert	kamembér	fr	fr-mute
+campbell	kámbel	en	en-silent
+campings	kámpins	en	en-ing
+cannes	kan	fr	fr-mute
+cappuccino	kapuchíno	it	it-c
+carpaccio	karpácho	it	it-c
+carrefour	karrefúr	fr	fr-ou
+carter	kárter	en	en-er
+cartier	kartié	fr	fr-mute
+catalunya	katalúña	ca	ca-ny
+catering	káteriŋ	en	adapted: cáterin, es.wikipedia Anglicismo
+celebrity	selébriti	en	en-c
+center	sénter	en	en-er
+century	sénchuri	en	en-c
+cesc	sesk	ca	ca-c
+chalet	chalé	fr	adapted: chalé, es.wikipedia Galicismo
+champagne	champán	fr	adapted: champán, es.wikipedia Galicismo
+chardonnay	ʃardoné	fr	fr-mute
+charles	charls	en	en-mute-e
+charlie	chárli	en	en-ie
+chevrolet	ʃevrolé	fr	fr-mute
+chianti	kiánti	it	it-ch
+chris	kris	en	en-chr
+christian	krístian	en	en-chr
+christopher	krístofer	en	en-er
+chuck	chak	en	en-u-a
+churchill	chúrchil	en	en-other
+ciabatta	chabáta	it	it-c
+ciao	cháo	it	it-c
+citroen	zítroen	fr	fr-mute
+citroën	zítroen	fr	fr-mute
+city	síti	en	en-c
+classic	klásik	en	en-stress
+claude	klod	fr	fr-eau
+closet	klóset	en	adapted: clóset, es.wikipedia Anglicismo
+coaching	kóchiŋ	en	en-ing
+coast	kost	en	en-o
+cognac	koñák	fr	adapted: coñac, es.wikipedia Galicismo
+collage	koláʃ	fr	fr-j
+collins	kólins	en	en-ll
+coltrane	kóltrein	en	en-a-ei
+comic	kómik	en	adapted: cómic, es.wikipedia Anglicismo
+comics	kómiks	en	adapted: cómic, es.wikipedia Anglicismo
+company	kómpani	en	en-stress
+companys	kompáñs	ca	ca-ny
+complots	complóts	es	plural
+computer	kompiúter	en	en-u-iu
+cook	kuk	en	en-oo
+cookie	kúki	en	en-oo
+cookies	kúkis	en	en-oo
+cool	kul	en	en-oo
+country	kántri	en	en-u-a
+coutinho	koutíño	other	pt-nh
+couture	kutúr	fr	fr-ou
+coworking	kowórkiŋ	en	en-ing
+crawford	króford	en	en-aw
+croissant	kruasán	fr	adapted: cruasán, es.wikipedia Galicismo
+crossfit	krósfit	en	en-stress
+crowdfunding	kraudfándiŋ	en	en-ow-au
+crêpe	krep	fr	fr-mute
+crêpes	kreps	fr	fr-mute
+cupcake	kápkeik	en	en-a-ei
+curling	kúrliŋ	en	en-ing
+cutter	kúter	en	adapted: cúter, es.wikipedia Anglicismo
+daily	déili	en	en-ai
+dance	dans	en	en-mute-e
+darth	darz	en	en-th
+dave	deiv	en	en-a-ei
+davis	déivis	en	en-a-ei
+day	dei	en	en-ay
+dead	ded	en	en-ea-e
+deadline	dédlain	en	en-ea-e
+death	dez	en	en-ea-e
+debuts	debúts	es	plural
+deep	dip	en	en-ee
+degas	degá	fr	fr-mute
+dennis	dénis	en	en-double
+disney	dísnei	en	en-stress
+disneyland	dísneiland	en	en-stress
+dizzy	dísi	en	en-stress
+donald	dónald	en	en-stress
+donut	dónut	en	en-stress
+donuts	dónuts	en	en-stress
+doom	dum	en	en-oo
+dorsey	dórsi	en	en-ey
+douglas	dúglas	en	en-u-u
+down	daun	en	en-ow-au
+dr	doctór	es	abbreviation
+dream	drim	en	en-ea-i
+drive	draiv	en	en-i-ai
+driver	dráiver	en	en-i-ai
+drivers	dráivers	en	en-i-ai
+duke	diuk	en	en-u-iu
+dumbledore	dámbeldor	en	en-u-a
+düsseldorf	dúseldorf	de	de-uml
+eagle	íguel	en	en-ea-i
+earth	erz	en	en-ear
+east	ist	en	en-ea-i
+ebay	ibéi	en	en-ay
+ebook	íbuk	en	en-oo
+ebooks	íbuks	en	en-oo
+eddie	édi	en	en-ie
+edelweiss	édelvais	de	de-ei
+edinburgh	édimburg	en	en-other
+edward	édward	en	en-stress
+einstein	áinstain	de	de-ei
+eixample	eʃámple	ca	ca-x
+electronic	elektrónik	en	en-stress
+elizabeth	elísabez	en	en-th
+ellington	élington	en	en-ll
+ellis	élis	en	en-ll
+email	ímeil	en	en-ai
+emails	ímeils	en	en-ai
+emmy	émi	en	en-double
+empire	émpair	en	en-i-ai
+engels	énguels	de	de-g
+entertainment	entertéinment	en	en-ai
+epstein	épstain	de	de-ei
+eric	érik	en	en-stress
+ertzaina	ertsáina	eu	eu-tz
+ertzainas	ertsáinas	eu	eu-tz
+ertzaintza	ertsáintsa	eu	eu-tz
+express	eksprés	en	adapted: exprés, a form of es.wikipedia
+facebook	féisbuk	en	en-a-ei
+family	fámili	en	en-stress
+first	ferst	en	en-ir
+fitness	fítnes	en	en-stress
+five	faiv	en	en-i-ai
+flashback	fláʃbak	en	en-stress
+floyd	floid	en	en-other
+foie	fua	fr	adapted: fuagrás, es.wikipedia Galicismo
+followers	fólouers	en	en-ow-ou
+foot	fut	en	en-oo
+football	fútbol	en	adapted: fútbol, es.wikipedia Extranjerismo
+footing	fútiŋ	en	adapted: futin, es.wikipedia Anglicismo
+forever	foréver	en	en-er
+foster	fóster	en	en-er
+foundation	faundéiʃon	en	en-sh
+frankenstein	fránkenstain	de	de-stress
+franz	frants	de	de-z
+françois	fransuá	fr	fr-oi
+free	fri	en	en-ee
+freelance	frílans	en	en-ee
+freud	froid	de	de-eu
+friedrich	frídrij	de	de-ch
+frontside	fróntsaid	en	en-i-ai
+fujimori	fuyimóri	other	ja-j
+funk	fank	en	en-u-a
+future	fiúchur	en	en-u-iu
+gadget	gádyet	en	en-g
+game	gueim	en	en-a-ei
+gamer	guéimer	en	en-a-ei
+games	gueims	en	en-a-ei
+gangster	gánster	en	en-er
+gangsters	gánsters	en	en-er
+gates	gueits	en	en-a-ei
+gay	guei	en	en-other
+gays	gueis	en	en-other
+geek	guik	en	en-g-hard
+geisha	guéiʃa	other	adapted: gueisa, es.wikipedia Ortografía del español
+generalitat	yeneralitát	ca	ca-j
+georg	guéorg	de	de-g
+george	yorch	en	en-g
+georges	yorch	fr	fr-j
+gerard	yerárd	ca	ca-j
+gernika	guerníka	eu	eu-g
+gerry	yérri	en	en-g
+gestapo	guestápo	de	de-g
+get	guet	en	en-g-hard
+giacomo	yákomo	it	it-g
+gianni	yáni	it	it-g
+gillespie	guiléspi	en	en-g-hard
+gin	yin	en	en-g
+giovanni	yováni	it	it-g
+gipuzkoa	guipuzkóa	eu	eu-g
+girl	guerl	en	en-ir
+girona	yiróna	ca	ca-j
+glasgow	glásgou	en	en-ow-ou
+gnocchi	ñóki	it	adapted: ñoquis, es.wikipedia Ñoqui
+goal	gol	en	adapted: gol, es.wikipedia Anglicismo
+goebbels	guébels	de	de-g
+goethe	guéte	de	de-uml
+goodbye	gudbái	en	en-y-ai
+google	gúguel	en	en-oo
+gospel	góspel	en	adapted: góspel, es.wikipedia Anglicismo
+gotham	gótam	en	en-stress
+grammy	grámi	en	en-double
+gray	grei	en	en-ay
+grayson	gréison	en	en-c
+green	grin	en	en-ee
+groove	gruv	en	en-oo
+group	grup	en	en-u-u
+groupie	grúpi	en	en-u-u
+grunge	grunch	en	en-g
+gucci	gúchi	it	it-c
+guillotin	guiyotín	fr	fr-mute
+guinness	guínes	en	en-double
+guy	gai	en	en-other
+haiku	jáiku	other	ja-h
+haka	jáka	other	other-own
+halal	jalál	other	other-own
+hall	jol	en	en-h
+hamas	jamás	other	other-own
+hamlet	jámlet	en	en-h
+hamster	jámster	en	adapted: hámster, es.wikipedia Ortografía del español
+hamás	jamás	other	other-own
+hancock	jánkok	en	en-h
+handicap	jándikap	en	adapted: hándicap, es.wikipedia Anglicismo
+hank	jank	en	en-h
+hans	jans	de	de-h
+harbor	járbor	en	en-h
+hard	jard	en	en-h
+hardcore	járdkor	en	en-h
+hardware	járdwer	en	adapted: xard.wer, es.wikipedia Hardware
+harlem	járlem	en	en-h
+harold	járold	en	en-h
+harris	járris	en	en-h
+harrison	járrison	en	en-h
+harry	járri	en	en-h
+harvard	járvard	en	en-h
+hashtag	jáʃtag	en	en-sh
+hawaiana	jawaiána	en	en-h
+hawaianas	jawaiánas	en	en-h
+hawaianos	jawaiános	en	en-h
+hawái	jawái	en	en-h
+haydn	jáiden	de	de-h
+heather	jéder	en	en-ea-e
+heavy	jévi	en	en-ea-e
+hegel	jéguel	de	de-h
+heidelberg	jáidelberg	de	de-h
+heineken	jéineken	other	other-own
+heinrich	jáinrij	de	de-h
+heisenberg	jáisenberg	de	de-h
+helen	jélen	en	en-h
+hello	jeló	en	en-h
+henderson	jénderson	en	en-h
+hendrix	jéndriks	en	en-h
+henri	anrí	fr	fr-nasal
+henry	jénri	en	en-h
+herbert	jérbert	de	de-h
+hermann	jérman	en	en-h
+hertz	jerts	de	de-h
+hesse	jése	de	de-h
+high	jai	en	en-i-ai
+hijab	jiyáb	other	other-own
+hill	jil	en	en-h
+hillbilly	jilbíli	en	en-h
+hills	jils	en	en-h
+himmler	jímler	de	de-h
+hip	jip	en	en-h
+hippie	jípi	en	adapted: jipi, es.wikipedia Anglicismo
+hippies	jípis	en	adapted: jipi, es.wikipedia Anglicismo
+hippy	jípi	en	adapted: jipi, es.wikipedia Anglicismo
+history	jístori	en	en-h
+hitler	jítler	de	de-h
+hobbies	jóbis	en	en-h
+hobby	jóbi	en	adapted: jobi, es.wikipedia Anglicismo
+hockey	jókei	en	en-stress
+hogwarts	jógwarts	en	en-h
+holiday	jólidei	en	en-ay
+hollywood	jóliwud	en	en-h
+holmes	jolms	en	en-h
+home	jom	en	en-o
+homer	jómer	en	en-h
+hooke	juk	en	en-h
+hooker	júker	en	en-h
+hooligan	júligan	en	en-h
+hooligans	júligans	en	en-h
+hop	jop	en	en-h
+hot	jot	en	en-h
+house	jaus	en	en-ou
+how	jau	en	en-ow-au
+howard	jáward	en	en-h
+hulk	jalk	en	en-u-a
+humboldt	júmbolt	de	de-h
+husky	jáski	en	en-u-a
+hámster	jámster	en	adapted: xam.steɾ, es.wikipedia Ortografía del español
+hámsteres	jámsteres	en	adapted: xam.steɾ, es.wikipedia Ortografía del español
+hándicap	jándikap	en	adapted: hándicap, es.wikipedia Anglicismo
+händel	jéndel	de	de-h
+ibrahimovic	ibrajímovich	other	sl-c
+idaho	áidajo	en	en-hoo
+influencer	influénser	en	en-er
+influencers	influénsers	en	en-er
+instagram	ínstagram	en	en-stress
+ipad	áipad	en	en-i-ai
+iphone	áifon	en	en-i-ai
+ipod	áipod	en	en-i-ai
+iron	áiron	en	en-i-ai
+island	áiland	en	en-i-ai
+jack	yak	en	en-j
+jackie	yáki	en	en-j
+jackpot	yákpot	en	en-j
+jackson	yákson	en	en-j
+jacques	yak	fr	fr-j
+jacuzzi	yakúsi	it	it-zz
+jacuzzis	yakúsis	it	it-zz
+jake	yeik	en	en-a-ei
+jam	yam	en	en-j
+james	yeims	en	en-a-ei
+jane	yein	en	en-a-ei
+jason	yéison	en	en-a-ei
+jaume	yáume	ca	ca-j
+jay	yei	en	en-ay
+jazz	yas	en	adapted: yas, es.wikipedia Ortografía del español
+jean	yan	fr	fr-j
+jeans	yins	en	en-ea-i
+jedi	yedái	en	en-e-i
+jeep	yip	en	adapted: yip, es.wikipedia Anglicismo
+jeff	yef	en	en-j
+jenny	yéni	en	en-j
+jerry	yérri	en	en-j
+jihad	yijád	other	other-own
+jim	yim	en	en-j
+jimmie	yími	en	en-j
+jimmy	yími	en	en-j
+joan	yoán	ca	ca-j
+jobs	yobs	en	en-j
+joe	yo	en	en-j
+jogging	yóguiŋ	en	en-j
+johann	yójan	de	de-h
+john	yon	en	en-j
+johnny	yóni	en	en-j
+johnson	yónson	en	en-j
+joker	yóker	en	en-j
+jokin	yokín	eu	eu-j
+jon	yon	eu	eu-j
+jonathan	yónatan	en	en-j
+jones	yons	en	en-j
+jordan	yórdan	en	en-j
+joseba	yoséba	eu	eu-j
+josep	yosép	ca	ca-j
+joseph	yósef	en	en-j
+journal	yórnal	en	en-j
+judo	yúdo	other	ja-j
+julie	yúli	en	en-j
+junkie	yónki	en	adapted: yonqui, es.wikipedia Anglicismo
+júnior	yúnior	en	en-j
+kane	kein	en	en-a-ei
+karting	kártiŋ	en	en-ing
+kate	keit	en	en-a-ei
+keith	kiz	en	en-th
+kenny	kéni	en	en-double
+kevin	kévin	en	en-stress
+kickflip	kíkflip	en	en-stress
+kilobyte	kilobáit	en	en-y-ai
+kindle	kíndel	en	en-mute-e
+king	kiŋ	en	en-ng
+kitsch	kich	de	de-tsch
+klein	klain	de	de-ei
+knight	nait	en	en-i-ai
+kong	koŋ	other	zh-x
+kool	kul	en	en-oo
+kétchup	kéchup	en	adapted: kétchup, es.wikipedia Anglicismo
+köln	keln	de	de-uml
+lady	léidi	en	en-a-ei
+lamborghini	lamborguíni	it	it-ch
+laptop	láptop	en	en-stress
+lasagna	lasáña	it	it-g
+laser	láser	en	adapted: láser, es.wikipedia Anglicismo
+leader	líder	en	en-ea-i
+league	lig	en	en-ea-i
+leasing	lísiŋ	en	en-ea-i
+leggings	léguins	en	en-g-hard
+leibniz	láibnits	de	de-ei
+leipzig	láiptsig	de	de-ei
+lennon	lénon	en	en-double
+leonard	léonard	en	en-stress
+lewis	lúis	en	en-ew
+liechtenstein	líjtenstain	de	de-ei
+life	laif	en	en-i-ai
+lifting	líftiŋ	en	en-ing
+light	lait	en	en-i-ai
+like	laik	en	en-i-ai
+likes	laiks	en	en-i-ai
+line	lain	en	en-i-ai
+linux	línuks	en	en-stress
+liszt	list	de	de-z
+little	lítel	en	en-mute-e
+live	laiv	en	en-i-ai
+liverpool	líverpul	en	en-oo
+lloyd	loid	en	en-ll
+long	loŋ	en	en-ng
+louis	lui	fr	fr-ou
+lounge	launch	en	en-ou
+love	lav	en	en-o-a
+ludwig	lúdvig	de	de-w
+luftwaffe	lúftvafe	de	de-w
+luigi	luíyi	it	it-g
+luke	luk	en	en-u-u
+lumière	lumiér	fr	fr-mute
+machine	maʃín	en	en-mute-e
+macintosh	mákintoʃ	en	en-stress
+madonna	madóna	en	en-double
+magazine	mágasin	en	en-mute-e
+magic	máyik	en	en-g
+mail	meil	en	en-ai
+maillot	mayót	fr	fr-mute
+maillots	mayóts	fr	fr-mute
+mall	mol	en	en-all
+malware	málwer	en	en-mute-e
+management	mánayment	en	en-g
+manet	mané	fr	fr-mute
+manhattan	manjátan	en	en-hoo
+marketing	márketiŋ	en	en-ing
+mary	méri	en	en-other
+mbappé	embapé	fr	fr-mute
+mccartney	makártni	en	en-double
+mcdonald	makdónald	en	en-stress
+meeting	mítiŋ	en	en-ee
+megabyte	megabáit	en	en-y-ai
+merchandising	merchandáisiŋ	en	en-i-ai
+merkel	mérkel	de	de-stress
+messenger	mésenʝer	en	en-g
+mexica	meʃíka	nah	nah-x-sh
+mexicana	mejikána	nah	nah-x-j
+mexicano	mejikáno	nah	nah-x-j
+mexicanos	mejikános	nah	nah-x-j
+mexicas	meʃíkas	nah	nah-x-sh
+mexico	méjiko	nah	adapted: méjiko, es.wikipedia Ortografía del español
+michael	máikel	en	en-i-ai
+michel	miʃél	fr	fr-ch
+michelangelo	mikelánʝelo	it	it-ch
+michigan	míchigan	en	en-stress
+mickey	míki	en	en-ey
+mike	maik	en	en-i-ai
+miller	míler	en	en-er
+mister	míster	en	adapted: míster, es.wikipedia Anglicismo
+mixiote	miʃióte	nah	nah-x-sh
+mixteco	mistéko	nah	nah-x-s
+mobbing	móbiŋ	en	en-ing
+monet	moné	fr	fr-mute
+monsieur	mesié	fr	fr-eu
+montesquieu	monteskié	fr	fr-eu
+montgomery	montgómeri	en	en-stress
+montjuic	monʝuík	ca	ca-j
+moon	mun	en	en-oo
+moore	mor	en	en-o
+motown	mótaun	en	en-ow-au
+moulin	mulán	fr	fr-ou
+mouse	maus	en	en-ou
+mousse	mus	fr	fr-ou
+moustache	mustáʃ	fr	fr-ch
+mozart	mótsart	de	de-z
+mozzarella	mozaréla	it	adapted: mozarela, es.wikipedia Mozzarella
+mr	míster	en	abbreviation
+mrs	mísis	en	abbreviation
+muffin	máfin	en	en-u-a
+munich	múnik	de	de-ch
+murray	márri	en	en-u-a
+music	miúsik	en	en-u-iu
+my	mai	en	en-y-ai
+mánager	mánayer	en	adapted: mánager, es.wikipedia Anglicismo
+méxico	méjiko	nah	adapted: méjiko, es.wikipedia Ortografía del español
+múnich	múnik	de	de-ch
+nahuatl	náwatl	nah	nah-tz
+nashville	náʃvil	en	en-mute-e
+nation	néiʃon	en	en-a-ei
+navy	néivi	en	en-a-ei
+neal	nil	en	en-ea-i
+neil	nil	en	en-ee
+netflix	nétfliks	en	en-stress
+network	nétwork	en	en-stress
+networking	nétworkiŋ	en	en-ing
+new	niu	en	en-ew
+news	nius	en	en-ew
+newsletter	niúsleter	en	en-ew
+newton	niúton	en	en-ew
+nietzsche	níche	de	de-ie
+nietzscheana	nicheána	de	de-tsch
+nietzscheano	nicheáno	de	de-tsch
+night	nait	en	en-i-ai
+ninja	nínʝa	other	ja-j
+ninjas	nínʝas	other	ja-j
+now	nau	en	en-ow-au
+nuggets	náguets	en	en-g-hard
+nutella	nutéla	it	it-ll
+nürnberg	núrnberg	de	de-uml
+oaxaca	wajáka	nah	adapted: guajáka, es.wikipedia Ortografía del español
+office	ófis	en	en-mute-e
+offline	ofláin	en	en-i-ai
+ohio	ojáio	en	en-hoo
+ok	okéi	en	adapted: oquéi, es.wikipedia Anglicismo
+okay	okéi	en	adapted: oquéi, es.wikipedia Anglicismo
+ollie	óli	en	en-ll
+one	wan	en	en-o-a
+online	onláin	en	en-i-ai
+oppenheimer	openjáimer	en	de-h
+osakidetza	osakidétsa	eu	eu-tz
+out	aut	en	en-ou
+outlet	áutlet	en	en-ou
+overbooking	overbúkiŋ	en	en-oo
+oxford	óksford	en	en-stress
+page	peich	en	en-age
+panzer	pánzer	de	de-stress
+paparazzi	paparátsi	it	it-zz
+parker	párker	en	en-er
+parking	párkiŋ	en	adapted: parquin, es.wikipedia Anglicismo
+pasteur	pastér	fr	fr-eu
+paul	pol	en	en-aw
+pearl	perl	en	en-ear
+penya	péña	ca	ca-ny
+pepper	péper	en	en-er
+peter	píter	en	en-er
+peugeot	peyó	fr	fr-mute
+philip	fílip	en	en-stress
+philippe	filíp	fr	fr-mute
+phillips	fílips	en	en-ll
+photoshop	fótoʃop	en	en-sh
+picnic	píknik	en	adapted: pícnic, es.wikipedia Anglicismo
+piercing	pírsiŋ	en	en-ie-i
+pierre	pier	fr	fr-mute
+pinocchio	pinókio	it	it-ch
+pitbull	pítbul	en	en-ll
+pitcher	pícher	en	en-tch
+pixel	píksel	en	en-stress
+pizza	pítsa	it	it-zz
+pizzeria	pitsería	it	it-zz
+play	plei	en	en-ay
+playback	pléibak	en	en-ay
+player	pléier	en	en-ay
+playoff	pléiof	en	en-ay
+playoffs	pléiofs	en	en-ay
+please	plis	en	en-ea-i
+podcast	pódkast	en	adapted: pódcast, a form of es.wikipedia
+poker	póker	en	adapted: póker, es.wikipedia Anglicismo
+poster	póster	en	adapted: póster, es.wikipedia Anglicismo
+potter	póter	en	en-er
+power	páuer	en	en-ow-au
+presley	présli	en	en-stress
+priest	prist	en	en-ie-i
+prince	prins	en	en-mute-e
+project	próyekt	en	en-j
+prosciutto	proʃúto	it	it-g
+pub	pab	en	en-u-a
+publishing	pábliʃiŋ	en	en-ing
+pubs	pabs	en	en-u-a
+puccini	puchíni	it	it-c
+pudding	púdin	en	adapted: pudin, es.wikipedia Anglicismo
+puenting	puéntiŋ	en	en-ing
+pujol	puyól	ca	ca-j
+punk	pank	en	en-u-a
+purple	párpel	en	en-u-a
+puzzle	púzle	en	adapted: puzle, es.wikipedia Anglicismo
+quarterback	kuárterbak	en	en-qu
+queen	kuin	en	en-ee
+queens	kuins	en	en-ee
+quetzal	ketsál	nah	nah-tz
+quiche	kiʃ	fr	fr-ch
+quiz	kuis	en	en-qu
+rafting	ráftiŋ	en	en-ing
+ranking	ránkiŋ	en	en-ing
+ray	rei	en	en-ay
+raymond	réimond	en	en-stress
+reading	rídiŋ	en	en-ea-i
+records	rékords	en	adapted: récord, es.wikipedia Anglicismo
+reebok	ríbok	en	en-a-ei
+reed	rid	en	en-ee
+reggae	régue	en	en-other
+reich	raij	de	de-ei
+remake	riméik	en	en-a-ei
+renault	renó	fr	fr-eau
+renting	réntiŋ	en	en-ing
+replay	ripléi	en	en-ay
+research	risérch	en	en-other
+richard	ríchard	en	en-stress
+richmond	ríchmond	en	en-stress
+right	rait	en	en-i-ai
+rihanna	riána	en	en-double
+rijkaard	ráikard	other	nl
+ritchie	ríchi	en	en-tch
+river	ríver	en	en-er
+road	rod	en	en-o
+robert	róbert	en	en-stress
+robinson	róbinson	en	en-stress
+robots	robóts	es	plural
+roger	róyer	en	en-g
+roig	roch	ca	ca-ig
+roland	rolán	fr	fr-mute
+rolling	róliŋ	en	en-o
+rommel	rómel	de	de-stress
+ronald	rónald	en	en-stress
+ronaldinho	ronaldíño	other	pt-nh
+roosevelt	rúsvelt	en	en-oo
+rouge	ruʃ	fr	fr-ou
+round	raund	en	en-ou
+rousseau	rusó	fr	fr-ou
+router	rúter	en	en-er
+rowling	róuliŋ	en	en-ow-ou
+royal	róyal	en	en-other
+runner	ráner	en	en-u-a
+runners	ráners	en	en-u-a
+running	rániŋ	en	en-u-a
+russell	rásel	en	en-u-a
+sabbath	sábaz	en	en-th
+samsung	sámsuŋ	other	other-own
+sandwich	sándwich	en	adapted: sándwich, es.wikipedia Anglicismo
+sandwiches	sándwiches	en	adapted: sándwich, es.wikipedia Anglicismo
+scanner	eskáner	en	adapted: escáner, es.wikipedia Extranjerismo
+schneider	ʃnáider	de	de-ei
+school	eskúl	en	en-oo
+schopenhauer	ʃopenjáuer	de	de-h
+schrödinger	ʃrédinguer	de	de-sch
+schulz	ʃults	de	de-z
+schweppes	ʃueps	de	de-sch
+scooter	eskúter	en	adapted: escúter, es.wikipedia Anglicismo
+scorpions	eskórpions	en	en-stress
+scout	eskáut	en	en-ou
+seattle	siátel	en	en-ea-i
+selfie	sélfi	en	en-ie
+selfies	sélfis	en	en-ie
+server	sérver	en	en-er
+shakespeare	ʃékspir	en	en-ea-e
+shampoo	champú	en	adapted: champú, es.wikipedia Anglicismo
+shaw	ʃo	en	en-aw
+sheriff	ʃérif	en	en-stress
+show	ʃou	en	en-ow-ou
+shows	ʃous	en	en-ow-ou
+shōnen	ʃónen	other	ja-o
+side	said	en	en-i-ai
+siemens	símens	de	de-ie
+silver	sílver	en	en-er
+simon	sáimon	en	en-i-ai
+sitges	síches	ca	ca-j
+skate	eskéit	en	en-a-ei
+skinheads	eskínjeds	en	en-hoo
+sky	eskái	en	en-y-ai
+skype	eskáip	en	adapted: skaɪp, es.wikipedia Skype
+skywalker	eskaiwálker	en	en-y-ai
+smith	esmíz	en	en-th
+smoking	esmókiŋ	en	en-ing
+smoothie	esmúdi	en	en-ie
+smoothies	esmúdis	en	en-ie
+snowboard	esnóubord	en	en-ow-ou
+snowboarding	esnóubordiŋ	en	en-ow-ou
+softball	sóftbol	en	adapted: sóftbol, es.wikipedia Anglicismo
+software	sóftwer	en	en-mute-e
+songs	sons	en	en-ng
+soufflé	suflé	fr	fr-ou
+sound	saund	en	en-ou
+south	sauz	en	en-ou
+souvenir	suvenír	fr	adapted: suvenir, es.wikipedia Recuerdo de viaje
+souvenirs	suvenírs	fr	adapted: suvenir, es.wikipedia Recuerdo de viaje
+space	espéis	en	en-a-ei
+spaghetti	espaguéti	it	it-ch
+speaker	espíker	en	en-ea-i
+speed	espíd	en	en-ee
+spencer	espénser	en	en-er
+spiderman	espíderman	en	en-stress
+spinner	espíner	en	en-er
+spinning	espíniŋ	en	en-ing
+spoiler	espóiler	en	adapted: espóiler, es.wikipedia Anglicismo
+sponsor	espónsor	en	en-stress
+sponsors	espónsors	en	en-stress
+spotify	espótifai	en	en-y-ai
+springfield	esprínfild	en	en-ie-i
+square	eskuér	en	en-qu
+squash	eskuáʃ	en	en-qu
+sr	señór	es	abbreviation
+sra	señóra	es	abbreviation
+sras	señóras	es	abbreviation
+sres	señóres	es	abbreviation
+srta	señoríta	es	abbreviation
+srtas	señorítas	es	abbreviation
+stanford	estánford	en	en-stress
+stanley	estánlei	en	en-stress
+startup	estártap	en	en-u-a
+startups	estártaps	en	en-u-a
+steiner	estáiner	de	de-ei
+stephen	estíven	en	en-stress
+steve	estív	en	en-mute-e
+steven	estíven	en	en-stress
+stewart	estiúart	en	en-ew
+stone	estón	en	en-o
+stones	estóns	en	en-o
+store	estór	en	en-o
+stories	estóris	en	en-ie
+strasbourg	estrasbúr	fr	fr-ou
+stratford	estrátford	en	en-stress
+streaming	estrímiŋ	en	en-ea-i
+street	estrít	en	en-ee
+strong	estróŋ	en	en-ng
+suite	suit	en	en-u-u
+suites	suits	en	en-u-u
+sun	san	en	en-u-a
+super	súper	en	en-u-u
+superman	súperman	en	en-stress
+sweater	suéter	en	adapted: suéter, es.wikipedia Anglicismo
+swimming	suímiŋ	en	en-sw
+swing	suiŋ	en	en-ng
+system	sístem	en	en-stress
+sándwiches	sándwiches	en	adapted: sándwich, es.wikipedia Anglicismo
+tablet	táblet	en	en-stress
+tablets	táblets	en	en-stress
+tackle	tákel	en	en-mute-e
+tail	teil	en	en-ai
+tattoo	tatú	en	en-oo
+taxco	tásko	nah	nah-x-s
+taylor	téilor	en	en-ay
+team	tim	en	en-ea-i
+teaser	tíser	en	en-ea-i
+technology	teknóloyi	en	en-chr
+tennessee	ténesi	en	en-ee
+terabyte	terabáit	en	en-y-ai
+tester	téster	en	en-er
+texana	tejána	nah	nah-x-j
+texanas	tejánas	nah	nah-x-j
+texano	tejáno	nah	nah-x-j
+texanos	tejános	nah	nah-x-j
+texas	téjas	nah	adapted: téjas, es.wikipedia Texas
+texcoco	teskóko	nah	nah-x-s
+that	dat	en	en-th
+the	de	en	en-th
+theater	zíater	en	en-th
+theatre	zíater	en	en-th
+this	dis	en	en-th
+thriller	tríler	en	en-er
+thrillers	trílers	en	en-er
+ticket	tíket	en	en-stress
+tickets	tíkets	en	en-stress
+tinder	tínder	en	en-er
+tlaxcala	tlaskála	nah	nah-x-s
+today	tudéi	en	en-ay
+toilette	tualét	fr	fr-oi
+tolkien	tólkin	en	en-ll
+tommy	tómi	en	en-double
+tonic	tónik	en	en-stress
+topic	tópik	en	en-stress
+touch	tach	en	en-u-a
+tour	tur	en	en-other
+trailer	tráiler	en	en-er
+trailers	tráilers	en	en-er
+trekking	trékiŋ	en	en-ing
+trending	tréndiŋ	en	en-ing
+true	tru	en	en-u-u
+trump	tramp	en	en-u-a
+turing	túriŋ	en	en-ing
+tuxtla	tústla	nah	nah-x-s
+twitter	tuíter	en	en-er
+uber	úber	en	en-er
+ud	ustéd	es	abbreviation
+uds	ustédes	es	abbreviation
+underground	ándergraund	en	en-ou
+united	yunáited	en	en-i-ai
+university	yunivérsiti	en	en-u-iu
+up	ap	en	en-u-a
+vader	véider	en	en-a-ei
+vd	ustéd	es	abbreviation
+vds	ustédes	es	abbreviation
+vedette	vedét	fr	fr-mute
+versace	versáche	it	it-c
+versailles	versái	fr	fr-mute
+vogue	vog	en	en-mute-e
+volleyball	vóleibol	en	adapted: vóleibol, es.wikipedia Anglicismo
+voyeur	vuayér	fr	fr-oi
+wagner	bágner	de	adapted: bágner, es.wikipedia Ortografía del español
+wall	wol	en	en-all
+wallace	wálas	en	en-ll
+walter	wálter	en	en-er
+war	wor	en	en-other
+warner	wárner	en	en-er
+washington	wáʃinton	en	en-stress
+waters	wóters	en	en-er
+wave	weiv	en	en-a-ei
+way	wei	en	en-ay
+wayne	wein	en	en-a-ei
+weber	véber	de	de-w
+website	wébsait	en	en-i-ai
+weekend	wíkend	en	en-ee
+wehrmacht	vérmajt	de	de-w
+weimar	váimar	de	de-w
+wembley	wémblei	en	en-stress
+western	wéstern	en	en-stress
+westminster	wésminster	en	en-stress
+what	wat	en	en-w
+whatsapp	wásap	en	en-w
+whiskey	wíski	en	en-ey
+whiskies	wískis	en	en-ie
+white	wait	en	en-i-ai
+who	ju	en	en-u-u
+whole	jol	en	en-mute-e
+wien	vin	de	de-w
+wilhelm	víljelm	de	de-w
+william	wíliam	en	en-ll
+williams	wíliams	en	en-ll
+willie	wíli	en	en-ll
+wilson	wílson	en	en-stress
+windows	wíndous	en	en-ow-ou
+windsor	wíndsor	en	en-stress
+winston	wínston	en	en-stress
+wiphala	wipála	other	other-own
+with	wiz	en	en-th
+wittgenstein	vítguenstain	de	de-w
+wolfgang	vólfgaŋ	de	de-w
+wonder	wánder	en	en-er
+woody	wúdi	en	en-oo
+world	werld	en	en-ir
+wozniak	wózniak	en	en-w
+xabier	ʃabiér	eu	ca-x
+xalapa	jalápa	nah	nah-x-j
+xavi	ʃávi	ca	ca-x
+xbox	equisbóks	en	own
+xochimilco	sochimílko	nah	adapted: sot͡ʃiˈmilko, es.wikipedia Xochimilco
+xunta	ʃúnta	other	ca-x
+yamaha	yamája	other	en-hoo
+yankee	yánki	en	en-ee
+yihad	yijád	other	other-own
+you	yu	en	en-u-u
+young	yaŋ	en	en-u-a
+your	yor	en	en-u-u
+youtube	yutúb	en	en-u-iu
+youtuber	yutúber	en	en-u-iu
+youtubers	yutúbers	en	en-u-iu
+yvonne	ivón	en	en-mute-e
+zapping	zápiŋ	en	en-ing
+zeitgeist	tsáitgaist	de	de-ei
+zeppelin	zépelin	de	de-stress
+zidane	zidán	fr	fr-mute
+zinedine	zinedín	fr	fr-mute
+zombies	zómbis	en	en-ie
+zoom	zum	en	en-oo
+zuckerberg	zúkerberg	en	en-other
+zurich	zúrik	de	de-z
+zweig	tsvaig	de	de-w
+zúrich	zúrik	de	de-z

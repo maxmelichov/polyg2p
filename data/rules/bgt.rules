@@ -1,0 +1,116 @@
+// Bughotu (Bugotu, Santa Isabel, Solomon Islands), spelling with gh ɣ, ng ŋ, gn ɲ, th ð.
+// Sources: R. H. Codrington, The Melanesian Languages (1885), "Bugotu", §I: th is the soft English th, gn as in French, b generally mb, d generally nd,
+// j after d ("those who say nd sound nj"), no hard g without its nasal; G. White, F. Kokhonigita, H. Pulomana, Cheke Holo Dictionary (1988, Pacific
+// Linguistics C-97), "Orthography": the spelling proposed for the languages of Isabel, gh ɣ, ng ŋ, gn ɲ.
+// Some families say b d j without the nasal. Stress is sometimes on the third syllable from the end, "by no means as a rule" (Codrington): none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bughotu" (J. Bruner): tens count by twenty (tutughu "score") and by ten
+// (hangavulu). The remainder after a hundred or thousand follows without a joining word, as after the tens. Zero is Pijin siro.
+name = Bughotu
+alias = bugotu mahaga
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > m b
+d > n d
+f > f
+g > ŋ ɡ
+gh > ɣ
+gn > ɲ
+h > h
+j > n d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+th > ð
+v > v
+- > 0
+// letters that occur only in names and loanwords
+c > k
+q > k
+w > w
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: sikei
+2: rua
+3: tolu
+4: vati
+5: lima
+6: ono
+7: vitu
+8: alu
+9: hia
+10: salaghe[ >>]
+20: tutughu[ >>]
+30: tolu hangavulu[ >>]
+40: rua tutughu[ >>]
+50: lima hangavulu[ >>]
+60: tolu tutughu[ >>]
+70: vitu hangavulu[ >>]
+80: vati tutughu[ >>]
+90: hia hangavulu[ >>]
+100: sina hathangatu[ >>]
+200: << hathangatu[ >>]
+1000: togha[ >>]
+2000: << togha[ >>]
+1000000: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

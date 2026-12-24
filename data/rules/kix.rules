@@ -1,0 +1,133 @@
+// Khiamniungan Naga (Patsho; Nagaland, India), the Latin orthography of the Patsho students' union and of the dictionary.
+// Source: https://en.wikipedia.org/wiki/Patsho_Khiamniungan (the alphabet with IPA, diphthongs, four tones, numbers with IPA;
+// "word-final h consistently represents a glottal articulation").
+// Tones: ā mid ˧, à low ˧˩, á high ˥, â high falling ˥˨, behind the syllable; a syllable without a mark has none.
+// Notation: ü ə. e o have two values each in the table, [e ɛ] [o ɔ]: ie iɛ, eu ɛu, ei ei, ou ou follow the list of diphthongs,
+// e and o by themselves are ɛ and o. s is s and sh ʃ, the two phonemes of the consonant table;
+// the alphabet table of the page gives s the value ʃ, and the word list has both for it (s about twice as often).
+// Numbers: the table of the page, to 100 000.
+name = Khiamniungan Naga
+alias = khiamniungan patsho
+script = Latn
+thousands = ,
+gold = kix_latn_broad
+
+[classes]
+V = a e i o u ü
+A = ɑ
+VP = a ɛ i o u ə e ɔ
+T = M L H F
+K = p t k m n ŋ ʔ
+O = p t k m n l v w j s h c
+
+[pre]
+ā > aM
+ē > eM
+ī > iM
+ō > oM
+ū > uM
+ǖ > üM
+à > aL
+è > eL
+ì > iL
+ò > oL
+ù > uL
+ǜ > üL
+á > aH
+é > eH
+í > iH
+ó > oH
+ú > uH
+ǘ > üH
+â > aF
+ê > eF
+î > iF
+ô > oF
+û > uF
+ü̂ > üF
+// h behind a rhyme is the glottal stop
+h > ʔ / {V}{T}?[iu]?[aeiou]?{T}?_~{V}
+
+[map]
+a > a
+e > ɛ
+i > i
+o > o
+u > u
+ü > ə
+ei > ei
+eMi > eMi
+eLi > eLi
+eHi > eHi
+eFi > eFi
+ch > t͡ʃʰ
+h > h
+j > t͡ʃ
+k > k
+kh > kʰ
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+ph > pʰ
+r > r
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡s
+tsh > t͡sʰ
+v > v
+w > w
+y > j
+b > b
+d > d
+f > f
+g > ɡ
+z > z
+M > M
+L > L
+H > H
+F > F
+ʔ > ʔ
+(’|') > 0
+// letters that occur only in names and loanwords
+c > k
+q > k
+x > ks
+
+[post]
+// the tone goes behind the syllable
+{T}{VP}{VP} > {VP:2}{VP:3}{T:1} / _~{T}
+{T}{VP} > {VP:2}{T:1} / _~{T}
+{T}{K} > {K:2}{T:1} / _# | _~{VP}
+{T}ʔ > ʔ{T}
+M > ˧
+L > ˧˩
+H > ˥
+F > ˥˨
+
+[stress]
+none
+
+[num]
+%main
+0: wà
+1: tsāk
+2: lǖmīeh
+3: sǖmīeh
+4: pǖlīe
+5: mǖngōu
+6: lǖvòk
+7: tshǖnyìeh
+8: pǖjèih
+9: lǖkàu
+10: tshìe[ kǖ >>]
+20: khèi[ kǖ >>]
+30: āusám[ kǖ >>]
+40: àu<<[ kǖ >>]
+100: tsūm <<[ >>]
+1000: ká <<[ >>]
+100000: tsāng <<[ >>]

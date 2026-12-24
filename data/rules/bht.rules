@@ -1,0 +1,37 @@
+// Bhattiyali, Bhateali (Bhattiyat, Chamba district, Himachal Pradesh), in Devanagari.
+// Source: Wikipedia "Bhattiyali" (tables of sounds): ə, short ɪ ʊ, long iː uː eː oː æː ɔː aː, no ʃ (श ष are s), ळ is ɭ, ड़ is ɽ, व is w, च ज are t͡ɕ d͡ʑ. The rare ʏ yː ɨ ɯ of
+// that table have no letter of their own.
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// No number words and no source for the stress were found; the table has the voiced aspirates and no tone.
+// Digits are read in Hindi; this is our choice, no source for the language says so.
+name = Bhattiyali
+alias = bhateali bhatiyali-bht
+script = Deva
+status = unmeasured
+include = raj
+thousands = ,
+numbers = hi
+
+[classes]
+// h stays after the inherent vowel, unlike in raj
+HL = ‡
+
+[map]
+ऐ > æː
+ै > æː
+
+[post]
+ʋ > w
+ɾ > r
+ɦ > h
+t͡ʃ > t͡ɕ
+t͡ʃʰ > t͡ɕʰ
+d͡ʒ > d͡ʑ
+d͡ʒʱ > d͡ʑʱ
+
+[stress]
+none
+
+[num]
+// no numbers: an empty text, so that those of raj.rules are not taken
+0:

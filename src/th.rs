@@ -751,6 +751,8 @@ fn render(syls: &[Syl], last: bool, out: &mut String) {
 /// (`รัฐ` rat, `รัฐบาล` rat-tha-baan).
 struct Entry {
     syl: Vec<Syl>,
+    /// the respelling as it is written
+    text: &'static str,
     link: Option<Vec<Syl>>,
     /// the link column starts with `*`: read so before any other part of the word (`น้ำแข็ง` nam, `น้ำ` naam)
     any: bool,
@@ -796,7 +798,7 @@ fn data() -> &'static Data {
             longest = longest.max(w.len() / 3);
             words.entry(w).or_insert(120);
             let link = c.next();
-            lex.insert(w, Entry { syl, link: link.and_then(|x| read_respelling(x.trim_start_matches('*'))), any: link.is_some_and(|x| x.starts_with('*')), stem: r.ends_with('-') });
+            lex.insert(w, Entry { syl, text: r, link: link.and_then(|x| read_respelling(x.trim_start_matches('*'))), any: link.is_some_and(|x| x.starts_with('*')), stem: r.ends_with('-') });
         }
         Data { lex, linking, words, longest }
     })
@@ -823,17 +825,40 @@ const LISTED: i32 = 4;
 const LEX: i32 = 3;
 const LEX_SYL: i32 = 4;
 
-/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall.
+/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall. A last syllable that has lost a
+/// voiceless stop or fricative in Thai has the high tone (`ไซต์`, `เมาส์`, `ฟอนต์`, `ลิงก์`; not `ปอนด์`, `เลนส์`), short before a nasal:
+/// S. Saelee, tones of English loanwords in Thai, Liberal Arts Journal 13(1), 2013, pp. 21-22.
 fn loan_tone(w: &str, y: &mut [Syl]) {
     let n = y.len();
-    if n < 2 {
+    if n == 0 {
         return;
     }
     let last = &mut y[n - 1];
     let er = last.v == OE && last.fin == '\0' && w.ends_with("อร์");
     let ium = last.v == IA && last.fin == 'm' && last.c2 == '\0' && last.tone == 0 && !["กระเทียม", "เท่าเทียม", "ธรรมเนียม", "ทัดเทียม"].iter().any(|x| w.ends_with(x));
-    if er && last.tone == 0 || ium {
+    if n > 1 && (er && last.tone == 0 || ium) {
         last.tone = 2;
+    }
+    if last.tone != 0 || w.contains('็') {
+        return;
+    }
+    let mut c = w.chars().rev();
+    if c.next() != Some('์') {
+        return;
+    }
+    let (lost, coda, before) = (c.next().unwrap_or(' '), c.next().unwrap_or(' '), c.next().unwrap_or(' '));
+    // ไ-, เ-า: a diphthong and one lost letter; -d and -z only in words of one syllable (not in มอนอกไซด์, ศิวิไลซ์)
+    let glide = (last.v == A && matches!(last.fin, 'j' | 'w') || last.v == I && last.fin == 'w' && lost == 'ต')
+        && (matches!(lost, 'ต' | 'ท' | 'ส' | 'ฟ') || n == 1 && matches!(lost, 'ด' | 'ซ'))
+        && w.contains(['ไ', 'เ', 'ิ'])
+        || n == 1 && last.v == AW && last.fin == 'j' && matches!(lost, 'ส' | 'ซ');
+    let nasal = matches!((coda, lost), ('น', 'ต' | 'ซ') | ('ง', 'ก' | 'ซ') | ('ม', 'ป')) && (matches!(last.v, E | AE) || last.v == I && before == 'ิ' && !w.ends_with("จินต์") || last.v == AW && lost == 'ต')
+        || (coda, lost) == ('น', 'ท') && matches!(last.v, E | AE);
+    if glide || nasal {
+        last.tone = 3;
+    }
+    if nasal {
+        last.long = false;
     }
 }
 /// One word: from the lexicon, else the cheapest mix of lexicon entries, listed words and single syllables.
@@ -914,8 +939,13 @@ const UNKNOWN_MORE: u32 = 60;
 /// A run of Thai letters cut into words: the cheapest path over the word list; letters no word covers form a word of
 /// their own.
 fn segment(run: &str) -> Vec<&str> {
+    cut(run, true)
+}
+
+/// `segment`; without `whole` a word of the list is cut into its parts.
+fn cut(run: &str, whole: bool) -> Vec<&str> {
     let d = data();
-    if d.words.contains_key(run) {
+    if whole && d.words.contains_key(run) {
         return vec![run];
     }
     let s: Vec<char> = run.chars().collect();
@@ -932,7 +962,7 @@ fn segment(run: &str) -> Vec<&str> {
             if !may_cut(&s, j) {
                 continue;
             }
-            let Some(&c) = d.words.get(&run[at_byte[i]..at_byte[j]]) else { continue };
+            let Some(&c) = d.words.get(&run[at_byte[i]..at_byte[j]]).filter(|_| whole || j - i < n) else { continue };
             let c = c0 + u32::from(c) + WORD;
             if best[j].is_none_or(|b| c < b.0) {
                 best[j] = Some((c, i, false));
@@ -1005,6 +1035,10 @@ fn tidy(w: &str) -> String {
 }
 
 pub fn word(lw: &str) -> String {
+    // a hyphen joins two words (ไทย-ลาว), each read by itself
+    if lw.contains(['-', '‐', '·', '\'', '’']) {
+        return lw.split(['-', '‐', '·', '\'', '’']).map(word).filter(|x| !x.is_empty()).collect::<Vec<_>>().join(" ");
+    }
     let mut o = String::new();
     let ws = segment(lw);
     // words that stand alone far more often than before a learned second element
@@ -1029,6 +1063,82 @@ pub fn word(lw: &str) -> String {
 }
 
 pub fn join(_outs: &mut [Out]) {}
+
+/// A syllable in regular spelling: its first letter kept, the class and the tone mark that give its tone (`สบาย`: `สะ`, `บาย`).
+fn spelling(y: &Syl) -> Option<String> {
+    let low = class(y.c1);
+    let led = (low == Class::Low && is_sonorant(y.c1)).then_some(Class::High);
+    let (m, h) = (0..5).find_map(|m| [Some(low), led].into_iter().flatten().find(|&k| tone_of(k, m, y.long, y.fin) == y.tone).map(|k| (m, k != low)))?;
+    let m = ["", "่", "้", "๊", "๋"][m as usize];
+    let mut x = String::from(if h { "ห" } else { "" });
+    x.push(y.c1);
+    if y.c2 != '\0' {
+        x.extend(['ฺ', y.c2]);
+    }
+    let f = match y.fin {
+        'k' => "ก",
+        't' => "ด",
+        'p' => "บ",
+        'f' => "ฟ",
+        's' => "ส",
+        'n' => "น",
+        'm' => "ม",
+        'ŋ' => "ง",
+        'j' => "ย",
+        'w' => "ว",
+        _ => "",
+    };
+    let front = if y.v == E { 'เ' } else { 'แ' };
+    Some(match (y.v, y.long, f) {
+        (A, true, _) => format!("{x}{m}า{f}"),
+        (A, _, "") => format!("{x}{m}ะ"),
+        (A, _, "ย") => format!("ไ{x}{m}"),
+        (A, _, "ว") => format!("เ{x}{m}า"),
+        (A, ..) => format!("{x}ั{m}{f}"),
+        (I, long, _) => format!("{x}{}{m}{f}", if long { 'ี' } else { 'ิ' }),
+        (UE, true, "") => format!("{x}ื{m}อ"),
+        (UE, long, _) => format!("{x}{}{m}{f}", if long { 'ื' } else { 'ึ' }),
+        (U, long, _) => format!("{x}{}{m}{f}", if long { 'ู' } else { 'ุ' }),
+        (E | AE, true, _) => format!("{front}{x}{m}{f}"),
+        (E | AE, _, "") => format!("{front}{x}{m}ะ"),
+        (E | AE, ..) => format!("{front}{x}็{m}{f}"),
+        (O, true, _) => format!("โ{x}{m}{f}"),
+        (O, _, "") => format!("โ{x}{m}ะ"),
+        (O, ..) => format!("{x}{m}{f}"),
+        (AW, true, _) => format!("{x}{m}อ{f}"),
+        (AW, _, "") => format!("เ{x}{m}าะ"),
+        (AW, ..) => format!("{x}็{m}อ{f}"),
+        (OE, _, "") => format!("เ{x}{m}อ"),
+        (OE, _, "ย") => format!("เ{x}{m}ย"),
+        (OE, long, _) => format!("เ{x}ิ{}{m}{f}", if long { "" } else { "็" }),
+        (IA, ..) => format!("เ{x}ี{m}ย{f}"),
+        (UEA, ..) => format!("เ{x}ื{m}อ{f}"),
+        (_, _, "") => format!("{x}ั{m}ว"),
+        _ => format!("{x}{m}ว{f}"),
+    })
+}
+
+/// A run of Thai letters for the rules of a dialect (`lexicon = th`): cut into words, and the words of several syllables that the lists
+/// have into syllables in regular spelling. A word with tone marks is left to the rules (`หน้า` and `น่า` are one syllable here, not
+/// in the dialects), a long one part by part, unless `data/th_lex.tsv` spells it. `None` when nothing changes.
+pub fn respelled(run: &str) -> Option<Vec<String>> {
+    let d = data();
+    let mut out = Vec::new();
+    let marked = |w: &str| w.contains(|c| mark(c) > 0);
+    let long = |w: &str| marked(w) && w.chars().count() > 9 && !d.lex.contains_key(w);
+    for w in segment(run).into_iter().flat_map(|w| if long(w) { cut(w, false) } else { vec![w] }) {
+        let listed = d.lex.get(w).filter(|e| !e.stem && e.syl.len() > 1 && w.chars().count() > 3);
+        let read = || pronounce(w).filter(|y| y.len() > 1)?.iter().map(spelling).collect::<Option<Vec<_>>>();
+        if let Some(e) = listed {
+            out.extend(e.text.replace("หฺ", "ห").split('-').map(String::from));
+        } else if let Some(v) = (d.words.contains_key(w) && !marked(w)).then(read).flatten() {
+            out.extend(v);
+        } else {
+            out.push(w.to_string());
+        }
+    }
+    (out.len() > 1).then_some(out)
+}
 
 /// Abbreviations with full stops, and what is read. Months and eras are CLDR's (th.xml); titles, ranks, laws and
 /// addresses are abbreviations of PyThaiNLP's word list, their full forms written by the authors. Those of only consonants that are not here are spelled out by
@@ -1095,6 +1205,7 @@ pub fn prenormalize(text: &str) -> String {
     let mut out = String::with_capacity(text.len() + 16);
     let mut i = 0;
     let mut after_number = false; // the last thing written, blanks aside, is a number
+    let mut stop = 0; // the next blank or hyphen after the last range sign
     while i < s.len() {
         let c = s[i];
         if c.is_ascii_digit() {
@@ -1126,14 +1237,16 @@ pub fn prenormalize(text: &str) -> String {
                 continue;
             }
             // telephone numbers: a leading 0 and groups with hyphens, or nine digits and more
+            // (ten at most: a longer row of groups is not looked at to its end)
             let mut e = j;
-            while s.get(e) == Some(&'-') && digit(e + 1) {
+            let mut ds: Vec<char> = s[a..j].iter().copied().filter(char::is_ascii_digit).collect();
+            while c == '0' && ds.len() <= 10 && s.get(e) == Some(&'-') && digit(e + 1) {
                 e += 1;
                 while digit(e) {
+                    ds.push(s[e]);
                     e += 1;
                 }
             }
-            let ds: Vec<char> = s[a..e].iter().copied().filter(char::is_ascii_digit).collect();
             if c == '0' && (9..=10).contains(&ds.len()) && s[a..e].iter().all(|c| c.is_ascii_digit() || *c == '-') {
                 for d in ds {
                     out.push(d);
@@ -1151,7 +1264,11 @@ pub fn prenormalize(text: &str) -> String {
                 while s.get(d) == Some(&' ') {
                     d += 1;
                 }
-                if digit(d) && s[k + 1..].iter().take_while(|c| **c != ' ').filter(|c| **c == '-').count() == 0 {
+                if digit(d) && k + 1 > stop {
+                    stop = s[k + 1..].iter().position(|c| matches!(c, ' ' | '-')).map_or(s.len(), |p| k + 1 + p);
+                }
+                // (no hyphen before the next blank: 5-6-7 is a number in groups)
+                if digit(d) && s.get(stop) != Some(&'-') {
                     out.push_str(" ถึง ");
                     i = d;
                     continue;
@@ -1363,6 +1480,10 @@ mod tests {
             ("ส.ส. และ กกต.", "ส ส และ ก ก ต"),
             ("ระยะ 3.14 กม.", "ระยะ 3.14 กิโลเมตร"),
             ("5-10 คน", "5 ถึง 10 คน"),
+            ("5–6–7", "5 ถึง 6 ถึง 7"),
+            ("5–6–7-8 9–10", "5–6–7 ถึง 8 9 ถึง 10"),
+            ("5 – 6–7 8-9", "5 ถึง 6 ถึง 7 8 ถึง 9"),
+            ("5–6–7–8-", "5–6–7–8-"),
             ("฿99", "99 บาท"),
             ("35°C", "35 องศาเซลเซียส"),
             ("แอปGoogle", "แอป Google"),
@@ -1371,5 +1492,24 @@ mod tests {
         ] {
             assert_eq!(n(t), w, "{t}");
         }
+    }
+
+    /// The regular spelling of a syllable reads as that syllable, for every word of the lists.
+    #[test]
+    fn spelling_reads_back() {
+        use super::*;
+        let (mut n, mut bad) = (0, Vec::new());
+        for w in data().words.keys().filter(|w| !w.contains(|c| mark(c) > 0)) {
+            for y in pronounce(w).unwrap_or_default() {
+                let Some(t) = spelling(&y) else { continue };
+                n += 1;
+                let same = |z: &Syl| onset_ph(z.c1) == onset_ph(y.c1) && Syl { c1: y.c1, ..*z } == y;
+                if !read_respelling(&t).is_some_and(|v| v.len() == 1 && same(&v[0])) {
+                    bad.push(format!("{w} {t} {y:?}"));
+                }
+            }
+        }
+        bad.sort();
+        assert!(bad.len() * 200 < n, "{} of {n}: {:#?}", bad.len(), &bad[..bad.len().min(40)]);
     }
 }

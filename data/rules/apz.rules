@@ -1,0 +1,103 @@
+// Safeyoka, also Ampale or Wojokeso (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Source: Wikipedia "Safeyoka language" (sounds, allophones, table of the spelling).
+// ee is æ, a ɑ, o ʌ, ɨ the unstressed i or u, j tɕ, sy sw ɕ ɕʷ, ny nw ɲ ɲʷ, yw ɥ, the apostrophe ʔ. p t k are voiced after a nasal, f between vowels. l is ɺ at the start of a word and r inside.
+// h before m and n is a voiceless nasal. Tone (high and low) is not written. Stress is distinctive in the source only through ɨ: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Safeyoka
+alias = safeyoka ampale ampeeli wojokeso
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n p q r s t v w x y z ꞌ
+
+[pre]
+ʼ > ꞌ
+’ > ꞌ
+
+[map]
+a > ɑ
+e > e
+ee > æ
+i > i
+ɨ > ɨ
+o > ʌ
+u > u
+f > f
+f > v / {V}_{V}
+h > h
+hw > hʷ
+h > m̥ / _m
+h > n̥ / _n
+j > t͡ɕ
+jw > t͡ɕʷ
+k > k
+kw > kʷ
+ngk > ŋɡ
+ngkw > ŋɡʷ
+l > r
+l > ɺ / #_
+m > m
+mp > mb
+n > n
+nt > nd
+ng > ŋ
+ny > ɲ
+nw > ɲʷ
+p > p
+s > s
+sy > ɕ
+sw > ɕʷ
+t > t
+w > w
+y > j
+yw > ɥ
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

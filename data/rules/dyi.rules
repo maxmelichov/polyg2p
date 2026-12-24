@@ -1,0 +1,166 @@
+// Djimini Senoufo (Côte d'Ivoire), in the practical orthography of the languages of Côte d'Ivoire.
+// Sources: French Wikipedia "Djimini (langue)" (alphabet of the 2001 primer with fy py mby shy zh zhy; tone is written only on the verb: a grave marks the low tone
+// of the recent past and the pluperfect); French Wikipedia "Orthographe pratique des langues ivoiriennes" (value of the letters for all languages of the country:
+// c j are palatal stops c ɟ, sh zh ʃ ʒ, vowel + n nasal, doubled vowels long); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Djimini Senoufo".
+// A guide to the spelling of Djimini (4th edition 2011, djimini.com) has only the grave, and follows the national rules, where the circumflex is
+// the rising and the haček the falling tone. The numeral list of a speaker has [d͡ʒ] for j; the value of the national table is kept for c and j alike. y after a consonant is j.
+// Numbers: O. N. Matthieu in the same list, by twenties, with words for 100 and 1000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Djimini Senoufo
+alias = djimini dyimini djimini-senoufo
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 4 5
+TL = ˥ ˩
+O = a e ɛ i o ɔ u aː eː ɛː iː oː ɔː uː
+Q = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ ãː ẽː ɛ̃ː ĩː õː ɔ̃ː ũː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’'ʼ‘-] > 0
+á > a1
+à > a3
+â > a4
+ǎ > a5
+é > e1
+è > e3
+ê > e4
+ě > e5
+í > i1
+ì > i3
+î > i4
+ǐ > i5
+ó > o1
+ò > o3
+ô > o4
+ǒ > o5
+ú > u1
+ù > u3
+û > u4
+ǔ > u5
+́ > 1
+̀ > 3
+̂ > 4
+̌ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+n > N / {V}{T}?_~({V}|y)
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+%card
+1: nuŋgba
+2: shyɛn
+3: taanri
+4: tijɛrɛ
+5: kaŋgurugo
+6: kɔgɔlɔni
+7: kɔlɔshyɛn
+8: kɔlɔtaanri
+9: kɔlɔjɛrɛ
+10: kɛ[ ma yiri >>]
+20/20: nafa[ ma yiri >>]
+40/20: nafa <<[ ma yiri >>]
+100: cɛnmɛ[ ma yiri >>]
+200: cɛnmɛ <<[ ma yiri >>]
+1000: wagakɛlɛ[ ma yiri >>]
+2000: waga <<[ ma yiri >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

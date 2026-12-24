@@ -1,0 +1,108 @@
+// Waffa (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: M. Stringer and J. Hotz, "Waffa phonemes" (1973; Rosetta Project, archive.org); the alphabet of the Waffa dictionary (the same collection); Wikipedia "Waffa language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Waffa" (J. Hotz: number words in the spelling).
+// b d g are prenasalised, ng ŋ, v β, f ɸ; mm and nn are the nasal fricative and flap β̃ ɾ̃; q is the glottal stop, the one sound of the table left for the one letter without a value there. e is ɛ, o ɔ; double vowels are long.
+name = Waffa
+alias = waffa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+b > mb
+d > nd
+f > ɸ
+g > ŋ ɡ
+h > h
+k > k
+m > m
+mm > β̃
+n > n
+ng > ŋ
+nn > ɾ̃
+p > p
+q > ʔ
+r > ɾ
+s > s
+t > t
+v > β
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+l > l
+w > w
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mmuaavai
+2: taaravaitana
+3: taaravooma
+4: taarama taarama
+5: yaaku saivai
+6: karasaidi mmuaavai
+7: karasaidi taaravaitana
+8: karasaidi taaravooma
+9: karasaidi taarama taarama
+10: yaakuvaitana
+11: yukukidi mmuaavai
+12: yukukidi taaravaitana
+13: yukukidi taaravooma
+14: yukukidi taarama taarama
+15: yuku saivai
+16: sainaidiri mmuaavai
+17: sainaidiri taaravaitana
+18: sainaidiri taaravooma
+19: sainaidiri taarama taarama
+20: yuku yaaku taiku kioo
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

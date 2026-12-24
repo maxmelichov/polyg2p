@@ -1,0 +1,151 @@
+// Garhwali, the standard based on Srinagar, Devanagari.
+// Sources: en.wikipedia.org Garhwali_language (read 2026-12-22): the letters with their sounds, the vowels, the
+// diphthongs, the loss of the inherent vowel "as in Hindi", the numerals 0 to 9. Its authors do not agree on the number
+// of vowels; the file has the vowels of its table. Number words 10 to 30, the tens, 100 and 1000: Garhwali in E. Chan,
+// "Numeral Systems of the World's Languages" ("similar to that of Hindi"); 31 to 99, for which it has no list, are the
+// Hindi words. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
+// श ष are s (the language has one sibilant), व w, र r, ऐ æː, औ ɔː, ळ ɭ; ऽ makes the vowel before it long. The place of
+// the stress is the Hindi one, not from a source. Not written, since the source gives them as "in some cases": the loss
+// of aspiration inside the word (उखरेण ukreɳ) and of voice at its end (सफेद səpet), and ç for स छ.
+name = Garhwali
+alias = garhwali gbm-in
+script = Deva
+status = unmeasured
+include = raj
+decimal = दशमलव
+thousands = ,
+numbers = hi
+minus = ऋण
+
+[classes]
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j r r l ɭ w s s s h k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j r l ɭ w s h ɽ ɽʱ f
+O = ə ʌ ɪ ʊ əː iː uː aː eː oː æː ɔː e o ɛ ɔ æ ɪ̯ ʊ̯
+N = ə̃ ʌ̃ ɪ̃ ʊ̃ ə̃ː ĩː ũː ãː ẽː õː æ̃ː ɔ̃ː ẽ õ ɛ̃ ɔ̃ æ̃ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+L = əː iː uː aː eː oː æː ɔː ə̃ː ĩː ũː ãː ẽː õː æ̃ː ɔ̃ː
+
+[text]
+// a space of no width, common in Garhwali texts
+[​] > 0
+
+[map]
+ऐ > æː
+ै > æː
+ऍ > æː
+ॅ > æː
+ॲ > æː
+ऋ > rɪ
+ृ > rɪ
+ॄ > rɪ
+// a nasal sign before a nasal letter is the nasal vowel
+ं > X / _[ङञणनम]
+इ > ɪ̯ / ु_
+उ > ʊ̯ / ि_
+
+[num]
+0: सुन्ने
+1: यऽक
+2: द्वी
+3: तीन
+4: चार
+5: पाँच
+6: छै
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: अग्यारा
+12: बार
+13: तेर
+14: चौद
+15: पन्द्र
+16: सोल
+17: सत्र
+18: अठार
+19: उन्नीस
+20: बीस
+21: यक्कीस
+22: बाईस
+23: तेईस
+24: चौबीस
+25: पच्चीस
+26: छब्बीस
+27: सत्ताईस
+28: अट्ठाईस
+29: उनतीस
+30: तीस
+31: इकतीस
+32: बत्तीस
+33: तैंतीस
+34: चौंतीस
+35: पैंतीस
+36: छत्तीस
+37: सैंतीस
+38: अड़तीस
+39: उनतालीस
+40: चालीस
+41: इकतालीस
+42: बयालीस
+43: तैंतालीस
+44: चौवालीस
+45: पैंतालीस
+46: छियालीस
+47: सैंतालीस
+48: अड़तालीस
+49: उनचास
+50: पचास
+51: इक्यावन
+52: बावन
+53: तिरपन
+54: चौवन
+55: पचपन
+56: छप्पन
+57: सत्तावन
+58: अट्ठावन
+59: उनसठ
+60: साठ
+61: इकसठ
+62: बासठ
+63: तिरसठ
+64: चौंसठ
+65: पैंसठ
+66: छियासठ
+67: सड़सठ
+68: अड़सठ
+69: उनहत्तर
+70: सत्तर
+71: इकहत्तर
+72: बहत्तर
+73: तिहत्तर
+74: चौहत्तर
+75: पचहत्तर
+76: छिहत्तर
+77: सतहत्तर
+78: अठहत्तर
+79: उन्यासी
+80: अस्सी
+81: इक्यासी
+82: बयासी
+83: तिरासी
+84: चौरासी
+85: पिच्चासी
+86: छियासी
+87: सतासी
+88: अठासी
+89: नवासी
+90: नब्बे
+91: इक्यानवे
+92: बानवे
+93: तिरानवे
+94: चौरानवे
+95: पचानवे
+96: छियानवे
+97: सत्तानवे
+98: अट्ठानवे
+99: निन्यानवे
+100: << सौ[ >>]
+1000: << हजार[ >>]
+100000: << लाख[ >>]
+10000000: << करोड़[ >>]
+1000000000: << अरब[ >>]

@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/guz.tsv; number words: data/rules/guz.rules)
+1	3 & 5	isatɔ na isaanɔ	rows amp
+2	15/03/2026	ikomi na isaanɔ Machi chiribu ibere na ɛmɛrɔngɔ ebere na isaanɔ nɛmɔ	rows date_order date_form months
+2	Date: 25/12	Date: ɛmɛrɔngɔ ebere na isaanɔ Disemba	rows date_order date_form months
+2	18/01	ikomi na isaanɔ na isatɔ Chanuari	rows date_order date_form months
+2	20/07/1998	ɛmɛrɔngɔ ebere Chulai eribu ɛyɛmɔ na chimia kianda na ɛmɛrɔngɔ kianda na isaanɔ na isatɔ	rows date_order date_form months
+9	5 €	isaanɔ Yuro	rows eur
+9	20 €	ɛmɛrɔngɔ ebere Yuro	rows eur

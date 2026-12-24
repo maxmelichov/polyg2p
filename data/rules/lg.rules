@@ -26,6 +26,11 @@ GG = bb cc dd ff gg jj kk ll mm nn ɲɲ ŋŋ nɲ pp ss tt vv zz ĝ ŷ
 
 [pre]
 [’ʼ‘`] > '
+// names: ck, ph, y between consonants, and c before a consonant or at the end (Luganda syllables are open)
+ck > k
+ph > f
+c > k / _[bdfgjklmnpqrstvxz] | ~#_#
+y > i / [bcdfgjklmnprstvz]_[bcdfgjklmnpqrstvxz]
 ng' > ŋ
 ny > ɲ
 nÿ > ny

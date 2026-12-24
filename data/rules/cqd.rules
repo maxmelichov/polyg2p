@@ -1,0 +1,162 @@
+// Chuanqiandian Miao (Hmong of Sichuan, Guizhou and Yunnan), the Latin alphabet of 1957, revised after 1980, made for the speech of Dananshan (Bijie). A syllable
+// is a consonant, a vowel with or without n, ng, and a tone letter that is no sound: b ˦˧, x ˧˩, d ˥, l ˨˩, t ˦, s ˩˧, k ˧, f ˨˦.
+// The spelling of the same language outside China is another one: mww.rules, hnj.rules.
+// Source: https://zh.wikipedia.org/wiki/苗语川黔滇次方言 (consonants, vowels, tones with their letters).
+// Notation: stops, affricates and voiced consonants are breathy with the tones l and s: the breath is written on the tone. i is ɨ after z c s and
+// after zh ch sh r; u is y after j q x y ni; tl dl are the laterally released t. The syllable l (loans) is l̩.
+// Not written in the spelling: the change of tone in nouns of two parts and after numerals (after b and x: x l f > s, d > t, t > k; "juax jouf
+// 90" with the tone of s, same page). [num] has it in the tens and hundreds; in written text it is not made, since it depends on the kind of word.
+// Numbers: "Dananshan Miao" in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), spelled by the table. No word for zero.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = Chuanqiandian Miao
+alias = chuanqiandian hmong-cn
+script = Latn
+thousands = ,
+numbers = zh
+status = unmeasured
+
+[classes]
+V = a e i o u
+J = j q x y
+
+[pre]
+(’|'|ʼ) > 0
+// a syllable l with its tone
+l > V / #_[bxdltskf]#
+b > B / ({V}|n|ng|V)_~{V}~l
+x > X / ({V}|n|ng|V)_~{V}
+d > D / ({V}|n|ng|V)_~{V}~l~r
+l > L / ({V}|n|ng|V)_~{V}
+t > T / ({V}|n|ng|V)_~{V}~l~r
+s > S / ({V}|n|ng|V)_~{V}~h
+k > K / ({V}|n|ng|V)_~{V}~h
+f > F / ({V}|n|ng|V)_~{V}
+
+[map]
+V > l̩
+B > ˦˧
+X > ˧˩
+D > ˥
+L > ˨˩
+T > ˦
+S > ˩˧
+K > ˧
+F > ˨˦
+a > a
+ai > ai
+ao > ɑu
+ang > ɑŋ
+e > e
+ei > ei
+en > en
+eu > eɯ
+i > i
+i > ɨ / (z|c|s|zh|ch|sh|r)_
+ie > ie
+ieu > ieɯ
+iao > iɑu
+iu > iəu
+in > ien
+o > o
+ong > oŋ
+ou > əu
+u > u
+u > y / (j|q|x|y|ni)_
+ua > ɒ
+ue > ue
+ui > uei
+uai > uai
+un > uen
+uang > uɑŋ
+b > p
+bl > pl
+p > pʰ
+pl > pʰl
+nb > mp
+nbl > mpl
+np > mpʰ
+npl > mpʰl
+m > m
+hm > m̥
+f > f
+v > v
+w > w
+d > t
+dl > tl
+dr > ʈ
+t > tʰ
+tl > tʰl
+tr > ʈʰ
+nd > nt
+ndl > ntl
+ndr > ɳʈ
+nt > ntʰ
+ntl > ntʰl
+ntr > ɳʈʰ
+n > n
+hn > n̥
+ni > nʲ / _{V}
+hni > n̥ʲ / _{V}
+l > l
+hl > ɬ
+z > t͡s
+c > t͡sʰ
+nz > nt͡s
+nc > nt͡sʰ
+s > s
+zh > ʈ͡ʂ
+ch > ʈ͡ʂʰ
+nzh > ɳʈ͡ʂ
+nch > ɳʈ͡ʂʰ
+sh > ʂ
+r > ʐ
+j > t͡ɕ
+q > t͡ɕʰ
+nj > nt͡ɕ
+nq > nt͡ɕʰ
+x > ɕ
+y > ʑ
+g > k
+k > kʰ
+ng > ŋk
+ng > ŋ / {V}_
+nk > ŋkʰ
+ngg > ŋ
+gh > q
+kh > qʰ
+ngh > ɴq
+nkh > ɴqʰ
+h > x
+
+[post]
+// a syllable without a consonant begins with ʔ
+0 > ʔ / #_[aeiouɑɒəɨy]
+
+[stress]
+none
+
+[num]
+1: ib
+2: aob
+3: beb
+4: bloub
+5: zhib
+6: drout
+7: xangt
+8: yif
+9: juax
+10: gouf[ >>]
+20: nenl ngouf[ >>]
+30: beb jous[ >>]
+40: bloub jous[ >>]
+50: zhib jous[ >>]
+60: << jouf[ >>]
+90: juax jous[ >>]
+100: ib buak[ >>]
+200: aob buak[ >>]
+300: beb buak[ >>]
+400: bloub buak[ >>]
+500: zhib buak[ >>]
+600: << buat[ >>]
+900: juax buak[ >>]
+1000: << cab[ >>]

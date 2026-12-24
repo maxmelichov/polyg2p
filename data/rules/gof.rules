@@ -1,0 +1,427 @@
+// Gofa (Gofa Zone, Ethiopia) in the Latin orthography.
+// Source: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
+// (Woldemariam 2014, the Latin orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter, table 1 the consonants of
+// each language), read 2026-12-23. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the
+// apostrophe) ʔ; two vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
+// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read
+// as well. The tone accent is not in the spelling and not shown; no stress is marked.
+// dz: the article gives the sound to Gamo alone; the number list below has it in Gofa too (3), so it is read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gofa-Ethiopia.htm (1 to 2000, in IPA). miiloone "million" is named there as
+// a borrowed word. No word for zero was found. -nne "and" behind xeeta, mukula and miiloone is by analogy
+// with the tens and with Wolaytta.
+// The Ethiopic script (the published Bible texts are in it): https://ru.wikipedia.org/wiki/Гамо-гофа-дауро has the table of the letters with the orders u i a e - o. The first order, not
+// in the table, is e: ታማነ támmanné "ten and", ነ -ne, in the number list for Gofa. The sixth is i or no vowel: እቻሹ ʔit͡ʃt͡ʃáʃa 5, ሆስፑን hósppuna 8, ናምኡ namʔu 2; አ and ሀ are ʔa and ha (ሀኖ, the hano ሃኖ of Gamo).
+// Where it is no vowel follows the published text in Gamo, the nearest relative, which writes i with the third order: at the end of a word behind y n s th, inside behind y n s r m l between VC and CV
+// (እርብቃ ʔirbikʼa, Gamo ኢርቢቃ; ግድ ɡidi); እስ issi, ቃስ qassi come out without their i. ꬃ ꬍ ꬓ are the th dh dz of the Latin orthography (ሄꬑ heed͡zd͡zu 3).
+// This script shows neither long vowels nor long consonants.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Gofa
+alias = goffa
+script = Latn
+numbers = am
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʼ
+
+[text]
+። > .
+፤ > ;
+፥ > ,
+፣ > ,
+// two glottal stops typed as digits
+77 > ʼʼ / {letter}_{letter}
+
+[classes]
+K = j n s t͡s
+KG = j n s r m l
+KJ = h l m r s ʃ kʼ b v t t͡ʃ n ɲ ʔ k w z ʒ d ɗ d͡ʒ ɡ t͡ʃʼ pʼ sʼ f p tʼ t͡s d͡z
+V = a e i o u I
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+ʼʼ > ʔː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > sʼ
+xx > sʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+dh > ɗ
+dhdh > ɗː
+ddh > ɗː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+th > t͡s
+thth > t͡sː
+tth > t͡sː
+ts > t͡s
+tsts > t͡sː
+tts > t͡sː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+dz > d͡z
+dzdz > d͡zː
+ddz > d͡zː
+nh > h̃
+
+// the Ethiopic script; I is the sixth order
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > le
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > ha
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > me
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > se
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > re
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > se
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃe
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼe
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > be
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቨ > ve
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ተ > te
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃe
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ነ > ne
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲe
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+አ > ʔa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > ke
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ኸ > ha
+ኹ > hu
+ኺ > hi
+ኻ > ha
+ኼ > he
+ኽ > hI
+ኾ > ho
+ወ > we
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʔa
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔI
+ዖ > ʔo
+ዘ > ze
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዠ > ʒe
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+የ > je
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > de
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ዸ > ɗe
+ዹ > ɗu
+ዺ > ɗi
+ዻ > ɗa
+ዼ > ɗe
+ዽ > ɗI
+ዾ > ɗo
+ጀ > d͡ʒe
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡe
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጨ > t͡ʃʼe
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼe
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼe
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፀ > sʼe
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fe
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > pe
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ጠ > tʼe
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ꬁ > t͡su
+ꬂ > t͡si
+ꬃ > t͡sa
+ꬄ > t͡se
+ꬅ > t͡sI
+ꬆ > t͡so
+ꬉ > ɗu
+ꬊ > ɗi
+ꬋ > ɗa
+ꬌ > ɗe
+ꬍ > ɗI
+ꬎ > ɗo
+ꬑ > d͡zu
+ꬒ > d͡zi
+ꬓ > d͡za
+ꬔ > d͡ze
+ꬕ > d͡zI
+ꬖ > d͡zo
+
+[post]
+// the sixth order: i, or nothing behind j n s t͡s at the end of a word and behind j n s r m l between VC and CV
+I > 0 / {V}{K}_#
+I >> 0 / {V}{KG}_{KJ}{V}
+// y behind a vowel closes the syllable: ላይꬅ
+I >> 0 / {V}j_
+I > i
+
+[stress]
+none
+
+[num]
+%spellout
+1: ista
+2: namʼʼa
+3: heedzdza
+4: oydda
+5: ichchasha
+6: usuppuna
+7: laappuna
+8: hosppuna
+9: uddufuna
+10: tamma
+11: tammanne >%u>
+20: <%m< tamma[nne >%u>]
+100: xeeta[nne >%u>]
+200: << xeeta[nne >%u>]
+1000: mukula[nne >%u>]
+2000: << mukula[nne >%u>]
+1000000: issi miiloone[nne >%u>]
+2000000: << miiloone[nne >%u>]
+%u
+1: istta
+2: =%spellout=
+%m
+1: issi
+2: namʼʼu
+3: heedzdzu
+4: oyddu
+5: ichchashu
+6: usuppun
+7: laappun
+8: hosppun
+9: uddufun
+10: =%spellout=

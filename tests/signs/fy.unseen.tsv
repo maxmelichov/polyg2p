@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fy.tsv; number words: data/rules/fy.rules)
+1	8%	acht persint	rows percent
+1	3 & 5	trije en fiif	rows amp
+2	05/08/2019	fiif Augustus twa tûzen njoggentjin	rows date_order date_form months
+2	12/10	tolve Oktober	rows date_order date_form months
+4	8,3	acht komma trije	rows decimal
+9	12M	tolve miljoen	rows million_abbr
+9	8 €	acht euro	rows eur
+10	25 f.Kr.	fiif en tweintich Foar Kristus	rows abbr
+11	20 °C	tweintich graden Celsius	rows degc

@@ -1,11 +1,12 @@
 // Lower Sorbian (Lusatia, Brandenburg), the literary language.
-// Sources: Wikipedia "Lower Sorbian language" (phonology, stress, alphabet) and "Sorbian alphabet"; Omniglot (numerals).
+// Sources: Wikipedia "Lower Sorbian language" (phonology, stress, alphabet) and "Sorbian alphabet"; the numerals are the table of the first.
 // ě [ɪ]; ó is a front or central vowel after labials and velars, [ɨ], [ɛ] or (school) [ʊ]: the file writes [ɨ],
 // and [ɛ] before j.
 // Consonants before i, ě, j are palatalized (written Cʲ); ł and w are [w], soft w is [vʲ]; w is silent at the start of a
 // word before a consonant and before o and u (not ó). š ž č are flat postalveolars, written ʃ ʒ tʃ.
-// Stress on the first syllable; international words in -ija have it on the syllable before (organizacija). Other loans
-// that keep a foreign stress (internat, september) are not marked in the spelling and get the initial one.
+// Stress on the first syllable; international words in -ija have it on the syllable before (organizacija). Of the other loans
+// that keep a foreign stress only the few under [stress] are known; the spelling does not mark them and the rest get the initial one.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Lower Sorbian
 alias = dsb-de
 script = Latn
@@ -14,6 +15,7 @@ decimal = koma
 minus = minus
 range = do
 times = raz
+dot = dypk
 
 [classes]
 V = a e ě i o ó u y ä ö ü
@@ -126,6 +128,10 @@ n > ŋ / _(k|ɡ|kʲ|ɡʲ)
 
 [stress]
 last / _{PC}+ija#
+// september, internat, kontrola: German Wikipedia "Niedersorbische Sprache"; november and december go with september
+last [ɛ] / _mbɛr#
+last [a] / ɛrn_t#
+last [ɔ] / kɔntr_la#
 initial
 
 [final]

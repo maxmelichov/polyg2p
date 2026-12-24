@@ -1,9 +1,13 @@
 // Blin (Eritrea), Latin orthography of 1997.
 // The letter values were written first and then checked against Wikipedia "Bilen language" (values of the Latin letters); no grammar was opened.
+// Numbers: D. Appleyard in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bilin" (1 to 100, 200, 1000, 2000), put into
+// this spelling by its letter values. The parts are set side by side, as 11 to 29 are; for hundreds and thousands with a rest that is by pattern.
+// 0 is read in Tigrinya; this is our choice, no source for the language says so.
 name = Blin
 alias = bilen byn-er
 script = Latn
 thousands = ,
+numbers = ti
 gold = wikt_byn
 status = indicative
 
@@ -28,14 +32,14 @@ u > u
 u > ʔu / #_
 b > b
 c > ʕ
-ch > tʃʼ
+ch > t͡ʃʼ
 d > d
 dh > ɖ
 f > f
 g > ɡ
 gw > ɡʷ
 h > h
-j > dʒ
+j > d͡ʒ
 k > k
 kh > x
 khw > xʷ
@@ -72,11 +76,35 @@ rr > rː
 ss > sː
 tt > tː
 ww > wː
-yy > yː
+yy > jː
 zz > zː
 
 [stress]
 none
+
+[num]
+1: lakhw
+2: leña
+3: sekhwa
+4: seja
+5: ankwa
+6: welta
+7: leñeta
+8: sekhweta
+9: sessa
+10: shéka[ >>]
+20: leñereñén[ >>]
+30: sekhwereñén[ >>]
+40: sejereñén[ >>]
+50: ankwéreñén[ >>]
+60: weltéreñén[ >>]
+70: leñetreñén[ >>]
+80: sekhwetreñén[ >>]
+90: sesséreñén[ >>]
+100: likh[ >>]
+200: << likh[ >>]
+1000: shix[ >>]
+2000: << shix[ >>]
 
 [letters]
 a = ei

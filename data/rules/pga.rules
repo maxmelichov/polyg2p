@@ -1,0 +1,118 @@
+// Juba Arabic (South Sudan), Latin script as in Watson's course and the dictionaries of 1985 and 2005; there is no official norm.
+// f = [ɸ], j = [ɟ], sh = [ɕ], v = [β], ny = [ɲ], ng = [ŋ]. A doubled vowel is the stressed one, not a long one.
+// Stress is where the spelling shows it, by a doubled vowel or an accent. It distinguishes words (weledu, weleduu). A word without either follows the rule of S. Manfredi and
+// S. Petrollino, "Juba Arabic" (Survey of Pidgin and Creole Languages, 2013, apics-online.info/surveys/64): the first heavy syllable, else the first one. A closed last syllable is not
+// counted as heavy here (wéled, béled, but bilád, zamán: the spelling of the course doubles the vowel of those).
+// The more open vowels before r and in unstressed syllables, [ɪ ɛ ɔ ʊ], are not written.
+// Sources: Wikipedia "Juba Arabic" (after R. L. Watson, "Juba Arabic for Beginners", SIL 2015).
+// Numbers: the table of the same survey (hundreds from 400 on with órbo, kómso ... mía; 11 to 19 in -tášer). It has no 21 to 29 and nothing after a hundred: unit, u, ten and u before
+// the rest as in Sudanese Arabic (Chan's "Numeral Systems of the World's Languages", "Sudanese Arabic").
+name = Juba Arabic
+alias = juba-arabic sudanese-creole-arabic
+script = Latn
+thousands = ,
+gold = pga_latn_broad
+status = indicative
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b p d ɸ ɡ h ɟ k l m n ɲ ŋ ɾ s ɕ t β w j z ʔ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+[áà] > ˈa
+[éè] > ˈe
+[íì] > ˈi
+[óò] > ˈo
+[úù] > ˈu
+aa > ˈa
+ee > ˈe
+ii > ˈi
+oo > ˈo
+uu > ˈu
+b > b
+p > p
+d > d
+f > ɸ
+g > ɡ
+h > h
+j > ɟ
+k > k
+kh > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+s > s
+sh > ɕ
+t > t
+v > β
+w > w
+y > j
+z > z
+// letters of names and loans
+c > k
+q > k
+x > k s
+ʼ > ʔ
+[ʿʕ] > 0
+- > 0
+
+[stress]
+first / _{C}{C}+{V}
+initial
+
+[num]
+0: sífir
+1: wáhid
+2: tinén
+3: taláta
+4: árba
+5: kámsa
+6: sítta
+7: sába
+8: tamánya
+9: tísa
+10: áshara
+11: idásher
+12: itnásher
+13: talatásher
+14: arbatásher
+15: kamsatásher
+16: sittásher
+17: sabatásher
+18: tamantásher
+19: tisatásher
+20: [>> u ]ishrín
+30: [>> u ]teletín
+40: [>> u ]arbaín
+50: [>> u ]kamsín
+60: [>> u ]sittín
+70: [>> u ]sabaín
+80: [>> u ]tamanín
+90: [>> u ]tisyín
+100: mía[ u >>]
+200: mitén[ u >>]
+300: taláta mía[ u >>]
+400: órbo mía[ u >>]
+500: kómso mía[ u >>]
+600: sútu mía[ u >>]
+700: súbu mía[ u >>]
+800: túmunu mía[ u >>]
+900: túso mía[ u >>]
+1000: alf[ u >>]
+2000: alfén[ u >>]
+3000: << alf[ u >>]
+1000000: millión[ u >>]
+2000000: << millión[ u >>]
+
+[clitics]
+u

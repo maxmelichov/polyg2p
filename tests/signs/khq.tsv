@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/khq.tsv; number words: data/rules/khq.rules)
+1	3 & 5	hinja nda guu	rows amp
+2	15/03/2026	woy cindi guu Marsi jember hinka nda waranka cindi duu	rows date_order date_form months
+2	Date: 25/12	Date: waranka cindi guu Deesanbur	rows date_order date_form months
+2	18/01	woy cindi yaaha Žanwiye	rows date_order date_form months
+2	20/07/1998	waranka Žuyye jember nda jongu yagga nda woy yagga cindi yaaha	rows date_order date_form months
+9	5 €	guu Eero	rows eur
+9	20 €	waranka Eero	rows eur

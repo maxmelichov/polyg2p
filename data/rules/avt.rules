@@ -1,0 +1,94 @@
+// Au (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Au" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (D. Scorza 1971, 1992: each letter with its sound); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Au" (D. Scorza: number words).
+// e is a central vowel ɜ, ɨ is ɨ, aa a long a, h ɣ. p t k can be voiced inside a word, freely: not marked. Stress is not described there: none is marked.
+// Numbers by hands up to twenty (his wien his pinak tekyait 19); there was no way to count higher before Tok Pisin came, so the numbers above are Tok Pisin.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Au
+alias = au
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > ɜ
+i > i
+ɨ > ɨ
+o > o
+u > u
+h > ɣ
+k > k
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[words]
+// Tok Pisin "hundred", with its own h
+handet handet
+
+[num]
+%card
+1: kiutip
+2: wiketeres
+3: wikak
+4: tekyait
+5/5: his pinak[ >>]
+10/10: his wien[ >>]
+20: his wien his wien
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

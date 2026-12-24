@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/luo.tsv; number words: data/rules/luo.rules)
+1	3 & 5	adek gi abich	rows amp
+2	15/03/2026	apar gabich Dwe mar Adek alufu ariyo piero ariyo gauchiel	rows date_order date_form months
+2	Date: 25/12	Date: piero ariyo gabich Dwe mar Apar gi ariyo	rows date_order date_form months
+2	18/01	apar gaboro Dwe mar Achiel	rows date_order date_form months
+2	20/07/1998	piero ariyo Dwe mar Abiriyo alufu achiel mia ochiko piero ochiko gaboro	rows date_order date_form months
+9	5 €	abich Yuro	rows eur
+9	20 €	piero ariyo Yuro	rows eur

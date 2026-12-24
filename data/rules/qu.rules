@@ -5,7 +5,7 @@
 // Sources: Wikipedia "Cusco Quechua", "Southern Quechua", "Help:IPA/Quechua". The lowering across n, r, l, ll, s and y is
 // from general knowledge. Number words: common Southern Quechua (CLDR rbnf qu checked).
 name = Quechua
-alias = que quz qve quh cuz qu-pe qu-bo
+alias = que quz qve cuz qu-pe qxu
 script = Latn
 status = indicative
 decimal = koma
@@ -14,10 +14,23 @@ minus = minusu
 include = quy
 
 [map]
+// the aspirates and ejectives
+ph > pʰ
+pʼ > pʼ
+th > tʰ
+tʼ > tʼ
+chh > t͡ʃʰ
+chʼ > t͡ʃʼ
+kh > kʰ
+kʼ > kʼ
+qh > qʰ
+qʼ > qʼ
 q > q
 rr > r
 
 [post]
+// the plural -nchik is -nchis in Cusco (ñuqanchik ɲoqanʧis; es.wikipedia.org "Quechua sureño", Escritura)
+k > s / nt͡ʃi_{C} | nt͡ʃi_#
 // the progressive -chka- is [ʃa]
 t͡ʃk > ʃ / {V}_a
 // stops at the end of a syllable
@@ -30,6 +43,7 @@ m > ŋ / _(k|kʰ|kʼ|t͡ʃ|w) | _#
 m > n / _(s|t|n)
 
 [units]
+kg = kilugramu
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilómetro
 m = metro

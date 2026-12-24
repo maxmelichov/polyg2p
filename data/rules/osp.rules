@@ -1,13 +1,12 @@
 // Old Spanish (Castilian, 13th-15th century) in the spelling of the manuscripts and of the usual editions.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// osp_latn_broad.
+// Sources: Spanish Wikipedia "Español medieval" (the sibilants and v with their letters, consonants after Penny 1993); checked against the dev part of osp_latn_broad.
 // Six sibilants: c ç t͡s, z d͡z, s ss s, -s- z, x ʃ, j g+e,i ʒ; v and the consonant u are β, b is b; ll ʎ, nn ñ ɲ, ch t͡ʃ.
 // f is kept (before rr, l and ue it was never lost). Stress as in Modern Spanish: penult after a vowel, n or s, else last.
 // Numbers: the Wiktionary entries (diez, onze, veynte, ochenta, mil) and the etymologies of the Spanish numerals
 // there (quinze, doze, treze, catorze, mill; Spanish Wiktionary: setenta, cinquaenta), cuento 10⁶ (obsolete Spanish);
 // texts of the Spanish Wikisource: dozientos and trezientos (Nebrija; Fuero de Peñafiel), sieteçientos et sessenta et
 // tres (Crónica del moro Rasis), mill e cuatroçientos e diez e siete (Los doce trabajos de Hércules). 500, 600, 800,
-// 900 by the same pattern.
+// 900 by the same pattern. Zero is read nada, "nothing" (no word for the figure was found).
 name = Old Spanish
 alias = spa-old
 script = Latn
@@ -21,7 +20,7 @@ V = a e i o u y á é í ó ú ý
 C = b c ç d f g h j k l m n ñ p q r s t v x z
 F = e i é í y
 D = b d g l m n r v
-K = p b t d k ɡ f β s z ʃ ʒ t͡s d͡z t͡ʃ m n ɲ l ʎ ɾ r h j w
+K = p b t d k ɡ f β s z ʃ ʒ t͡s d͡z t͡ʃ m n ŋ ɲ l ʎ ɾ r h j w
 
 [map]
 a > a
@@ -54,6 +53,7 @@ h > h / #_ed
 hi > j / #_[eé]
 i > i
 i > j / {C}_[aáeéoóuú] | #_[eé]
+i > j / [qg]u_[aáeéoó]                   // quiere, quien, alguien
 i > ʒ / [aeoáéó]_{V} | #_[aou]
 i > j / [aeoáéó]_
 í > ˈi
@@ -77,8 +77,8 @@ p > p
 pp > p
 ph > f
 q > k
+qu > kw / _[aáoó] | [cç]in_ent             // çinquenta, from çinquaenta
 qu > k / _[eéií]
-qu > kw / _[aáoó]
 r > ɾ
 r > r / #_ | [nls]_
 rr > r
@@ -113,11 +113,13 @@ n > ŋ / _[kɡ]
 β > w / _[td]
 
 [stress]
+final o / (t͡s|d͡z|t͡sj|d͡zj|sj|zj)_n#      // coraçon, razon, condiçion, passion
 penult / _{K}+[aeiou][ns]?#
 penult / _[aeiou][ns]?#
 last
 
 [words]
+dios djˈos                                // not as rio, mio
 e e
 et e
 y i

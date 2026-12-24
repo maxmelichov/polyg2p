@@ -1,0 +1,132 @@
+// Plapo Krumen (Côte d'Ivoire, Liberia), in the practical orthography of the languages of Côte d'Ivoire.
+// Sources: French Wikipedia "Kroumen (langue)" (alphabet of 1993; "the spellings follow the rules of the practical orthography"; tone signs before the syllable: apostrophe high,
+// minus low, equals sign low rising); French Wikipedia "Orthographe pratique des langues ivoiriennes" (value of the letters; c j palatal stops, vowel + n
+// nasal, doubled vowels long; no sign mid; a second sign at the end of the syllable makes a contour).
+// The tone is written behind the vowels of its syllable: ˥ high, ˩ low, ˩˥ low rising; a syllable without a sign is mid and gets none.
+// No numbers: no source gives the number words of this variety; digits are read in French (our choice, no source for the language says so).
+name = Plapo Krumen
+alias = plapo plaapo plapo-krumen
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+TL = ˥ ˩ ˩˥
+O = a e ɛ i ɪ o ɔ u ʊ aː eː ɛː iː ɪː oː ɔː uː ʊː
+Q = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃ ãː ẽː ɛ̃ː ĩː ɪ̃ː õː ɔ̃ː ũː ʊ̃ː
+
+[text]
+[-‑˗] > ǂ / (#|{space}|«|“|\()_{letter}
+[-‑˗] > ǂ / {letter}_
+[꞊=] > ǃ / (#|{space}|«|“|\()_{letter}
+[꞊=] > ǃ / {letter}_
+[’ʼ'‘] > ꞌ / _{letter}
+[’ʼ'‘] > ꞌ / {letter}_
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[ʋυ] > ʊ
+ã > an
+̃ > n
+// a sign at the end of the word closes the contour
+ꞌ > 1 / _#
+ǂ > 3 / _#
+// the other signs go behind the vowels of the next syllable
+0 > 1 / ꞌ{C}*{V}+_~{V}
+0 > 3 / ǂ{C}*{V}+_~{V}
+0 > 4 / ǃ{C}*{V}+_~{V}
+0 > 1 / ꞌ{C}+_#
+0 > 3 / ǂ{C}+_#
+0 > 4 / ǃ{C}+_#
+[ꞌǂǃ] > 0
+n > N / {V}[134]?_~({V}|y)
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

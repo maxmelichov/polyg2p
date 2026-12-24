@@ -3,11 +3,16 @@
 // plain stops, slightly voiced at the start of a syllable, and written as voiced. In the Skidegate and Masset spellings g̱ x̱
 // are [ɢ χ] and 7 is the glottal stop; 7 is read.
 // The high pitch (acute; one syllable of most words) is written as the stress mark. Without an accent no mark is set.
-// Sources: Wikipedia "Haida language" (letter tables, tone). Number words: Omniglot and languagesandnumbers.com.
+// Sources: Wikipedia "Haida language" (letter tables, tone). Number words: J. Lachler, "Dictionary of Alaskan Haida"
+// (Sealaska Heritage Institute, 2010): 1 to 19, the tens (the multiplier after tláalaay), 100 and táawsan 1000. 200 to 900 are ten tens times two
+// and so on, as in E. Chan, "Numeral Systems of the World's Languages", "Southern Haida"; the thousands take the multiplier in the same place (ours).
+// Tens and units are joined with 'wáag, as in the dictionary's tláalaay sdáng 'wáag hlg̱únahl (23).
+// 0 is read in English; this is our choice, no source for the language says so.
 name = Haida
 alias = hdn hax xaadkil
 script = Latn
 thousands = ,
+numbers = en-ca
 gold = hai_wikt
 status = indicative
 apostrophe = ʼ
@@ -131,36 +136,22 @@ none
 
 [num]
 %card
-1: sgwáansang
+1: sg̱wáansang
 2: sdáng
-3: hlgúnahl
+3: hlg̱únahl
 4: stánsang
-5: tléihl
+5: tléehl
 6: tlaʼúnhl
 7: jagwaa
 8: sdáansaangaa
-9: tláahl sgwáansang guu
-10: tláahl[ wáak >>]
-20: lagwa uu sgwáansang[ wáak >>]
-30: tlaalee hlgúnahl[ wáak >>]
-40: lagwa uu sdáng[ wáak >>]
-50: tlaalee tléihl[ wáak >>]
-60: lagwa uu hlgúnahl[ wáak >>]
-70: tlaalee jagwaa[ wáak >>]
-80: lagwa uu stánsang[ wáak >>]
-90: tlaalee tláahl sgwáansang guu[ wáak >>]
-100: lagwa uu tléihl[ wáak >>]
-200: lagwa uu tláahl[ wáak >>]
-300: lagwa uu tláahl wáak lagwa uu tléihl[ wáak >>]
-400: lagwa uu tlaalee sdáng[ wáak >>]
-500: lagwa uu tlaalee sdáng wáak lagwa uu tléihl[ wáak >>]
-600: lagwa uu tlaalee hlgúnahl[ wáak >>]
-700: lagwa uu tlaalee hlgúnahl wáak lagwa uu tléihl[ wáak >>]
-800: lagwa uu tlaalee stánsang[ wáak >>]
-900: lagwa uu tlaalee stánsang wáak lagwa uu tléihl[ wáak >>]
-1000: lagwa uu tlaalee tléihl[ wáak >>]
-2000/1000: lagwa uu tlaalee tléihl wáak <<[ wáak >>]
+9: tláahl sg̱wáansang gúu
+10: tláahl[ ʼwáag >>]
+20: tláalaay <<[ ʼwáag >>]
+100: tláalaay tláahl[ ʼwáag >>]
+200: tláalaay tláalaay <<[ ʼwáag >>]
+1000: táawsan[ ʼwáag >>]
+2000: táawsan <<[ ʼwáag >>]
 
 [symbols]
-& = wáak
-+ = wáak
+& = ʼwáag
++ = ʼwáag

@@ -1,0 +1,147 @@
+// Kuanyama, Oshikwanyama (Namibia, Angola), the official orthography of Namibia (Orthography 3).
+// Sources: Wikipedia "Kwanyama dialect" (phonology: voiceless nasals, t d dental before i, s only in loanwords); E. Shikesho and P. Mbenzi, "A scholarly review
+// of Oshikwanyama Orthography 3", Njinga & Sepé (sh ʃ, ndj ndʒ, ng, ngh, e ɛ, o ɔ, w y); M. Fourie's table of the letters 1910 to 1966 in the same paper (mh, nh, x, dj).
+// No list gives every letter its sound: mh nh nhy ngh are matched with the voiceless nasals of the phonology. Not in the spelling: tone.
+// Numbers: "Hai ti! A Beginner's Guide to Oshikwanyama" (Peace Corps Namibia: numbers, class forms -vali -tatu -ne -tano, omafele atatu nomilongo hamano).
+// No source at hand gives the million.
+// Zero: no word in the sources, the English one is read.
+name = Kuanyama
+alias = kua-na kj-na kj kwanyama oshikwanyama
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+
+[map]
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+b > b
+c > k
+ch > t͡ʃ
+d > d
+dj > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+mh > m̥
+mb > mb
+n > n
+nh > n̥
+nd > nd
+ndj > nd͡ʒ
+ng > ŋɡ
+ngh > ŋ̥
+ny > ɲ
+nhy > ɲ̥
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tj > t͡ʃ
+v > v
+w > w
+x > x
+y > j
+z > z
+t > t̪ / _i
+d > d̪ / _i
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[words]
+zero zˈɪɹoʊ
+
+[num]
+%spellout
+0: zero
+1: imwe
+2: mbali
+3: nhatu
+4: nhee
+5: nhano
+6: hamano
+7: heyali
+8: hetatu
+9: omuwoi
+10: omulongo[ >%n>]
+20: omilongo <<[ >%n>]
+100: efele[ >%n>]
+200: omafele <%a<[ >%n>]
+1000: eyovi[ >%n>]
+2000: omayovi <%a<[ >%n>]
+1000000: =%none=
+%n
+1: na imwe
+2: nambali
+3: nanhatu
+4: nanhee
+5: nanhano
+6: na =%spellout=
+10: nomulongo[ >%n>]
+20: nomilongo <%spellout<[ >%n>]
+100: na efele[ >%n>]
+200: nomafele <%a<[ >%n>]
+%a
+2: avali
+3: atatu
+4: ane
+5: atano
+6: ahamano
+7: aheyali
+8: ahetatu
+9: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

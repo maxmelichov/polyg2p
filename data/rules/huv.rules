@@ -1,0 +1,124 @@
+// San Mateo del Mar Huave (Ombeayiüts; Oaxaca, Mexico) in the spelling of the dictionary: c qu = [k], g = [ɡ], x = [ʃ], ts, ch, j = [h], ü = [ɨ], doubled vowels long,
+// mb nd ng nts ngw one consonant each, cu before a vowel = [kʷ].
+// Palatal consonants are written with i after gu qu and with e after the others, before a vowel: quiaj [kʲ], teay [tʲ], ndeoj [nd ʲ]. el after a vowel is a retroflex [ɭ] (neol).
+// w = [β] before e and i, [ɥ] after i. r is a trill at both ends of a word and written rr between vowels, else a tap.
+// Stress on the last syllable; the pronouns xique ique icora icona xicona icootsa have it on the last but one.
+// The spelling hides: tone, high or low, which tells only three pairs of words apart and is not shown.
+// Sources: G. and E. Stairs, "Diccionario huave de San Mateo del Mar" (1981; in Spanish: every letter, palatal consonants, w, r, tone, long vowels); es.wikipedia "Idioma
+// huave" (sounds of San Mateo, ü = [ɨ], stress and its exceptions).
+// Numbers by twenties, 1 to 100 and 200: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huave of San Mateo del Mar" (Stairs,
+// in IPA by Y. Kim), here in this spelling; all others in Spanish. Zero is Spanish.
+name = San Mateo del Mar Huave
+alias = huave ombeayiuts huv-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u ü á é í ó ú
+w = a i o u ü á í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ṻ > ü
+ǘ > ü
+
+[map]
+a > a
+aa > aː
+á > ˈa
+áa > ˈaː
+e > e
+ee > eː
+é > ˈe
+i > i
+// after a o ü it closes the syllable (noic, anaiy): one syllable, and the stress stays on the vowel before
+i > i̯ / [aoü]_{C}
+ii > iː
+í > ˈi
+o > o
+oo > oː
+ó > ˈo
+u > u
+uu > uː
+ú > ˈu
+ü > ɨ
+üü > ɨː
+e > ʲ / {C}_{w}
+el > ɭ / [aouü]_#
+el > ɭ / [aouü]_{C}
+b > b
+c > k
+c > s / _[eiéí]
+cu > kʷ / _{v}
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+gui > ɡʲ / _[aouüáó]
+gw > ɡʷ
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gcqk]~h
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+qui > kʲ / _[aouüáó]
+q > k
+r > ɾ
+r > r / #_ | _#
+rr > r
+s > s
+t > t
+ts > t͡s
+v > β
+w > w
+w > β / _[eiéí]
+w > ɥ / i_~{v}
+x > ʃ
+y > j
+z > s
+- > 0
+
+[words]
+// Spanish "and"
+y i
+xique ʃˈike
+ique ˈike
+icora ikˈoɾa
+icona ikˈona
+xicona ʃikˈona
+icootsa ikˈoːt͡sa
+
+[stress]
+last
+
+[num]
+%card
+0: cero
+1: noic
+2: ijquiaw
+3: arej
+4: aiquiy
+5: acoquiaw
+6: anaiy
+7: ayaiy
+8: ojpeacüw
+9: ojquiyej
+10: gajpowüw
+11: gaj >>
+20/20: ñimiow[ >>]
+40/20: ic miow[ >>]
+60/20: er miow[ >>]
+80/20: peic miow[ >>]
+100: coic miow
+101: =%none=
+200: ijquiaw acoic miow
+201: =%none=

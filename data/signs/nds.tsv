@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	is		data/rules/nds.rules
+plus	plus		data/rules/nds.rules
+minus	minus		data/rules/nds.rules
+percent	Perzent		data/rules/nds.rules
+deg	Graad		data/rules/nds.rules
+amp	un		data/rules/nds.rules
+decimal	komma		data/rules/nds.rules
+thousands	.		CLDR 50 common/main/nds.xml
+date_form	{day_ord} {month}[ {year}]	De 15. März: the day as an ordinal; the file has no ordinals: the day is said as the plain number	CLDR 50 common/main/nds.xml; nds.wikipedia.org, 15. März
+months	Januaar;Februaar;März;April;Mai;Juni;Juli;August;September;Oktover;November;Dezember		CLDR 50 common/main/nds.xml
+duration_form	{h} Stünnen {m} Minuten		CLDR 50 common/main/nds.xml
+usd	Dollar		data/rules/nds.rules
+eur	Euro		data/rules/nds.rules
+gbp	Pund		data/rules/nds.rules

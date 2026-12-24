@@ -1,0 +1,20 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/fo.tsv; number words: data/rules/fo.rules)
+1	7 + 8 = 15	sjey plus átta er líka við fimtan	rows plus eq
+1	25%	fimm og tjúgu prosent	rows percent
+1	50%	fimmti prosent	rows percent
+1	20 ± 3	tjúgu pluss minus tríggir	rows pm
+1	25 < 12	fimm og tjúgu minni enn tólv	rows lt
+1	25 > 5	fimm og tjúgu størri enn fimm	rows gt
+1	5 × 3	fimm ganga tríggir	rows times
+1	15 ÷ 3	fimtan býta tríggir	rows div
+1	3 & 5	tríggir og fimm	rows amp
+4	3,5	tríggir komma fimm	rows decimal
+4	12,7	tólv komma sjey	rows decimal
+9	5M	fimm milliónir	rows million_abbr
+9	3bn	tríggir milliardir	rows million_abbr
+9	5 €	fimm evrur	rows eur
+9	20 €	tjúgu evrur	rows eur
+10	50 f.Kr.	fimmti fyri Krist	rows abbr
+10	100 e.Kr.	eiitt hundrað eftir Krist	rows abbr
+11	5 m²	fimm fermetrar	rows sq2
+11	20 m²	tjúgu fermetrar	rows sq2

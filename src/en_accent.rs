@@ -316,6 +316,35 @@ fn align<'a>(src: &'a str, vowels: &[&str]) -> Option<Vec<Grp<'a>>> {
     Some(out)
 }
 
+/// `ph` with every unstressed ə written as the letters it stands for, in capitals: `about` Abˈaʊt, `nation` nˈeɪʃIOn, with an r
+/// that is not said `doctor` dˈɒktOR, and LE in a final -le: `table` tˈeɪbLEl. One that has no letter (rhythm) stays. ɜː gets the first
+/// letter of its spelling behind it: `church` ʧˈɜːUʧ.
+pub fn schwa_letters(ph: &str, src: &str) -> String {
+    let mut toks = tokenize(ph);
+    let vowels: Vec<&str> = toks.iter().map(|t| t.p.as_str()).filter(|p| is_vowel(p)).collect();
+    let Some(groups) = align(src, &vowels) else { return ph.to_string() };
+    let mut groups = groups.into_iter();
+    for i in 0..toks.len() {
+        let Some(g) = is_vowel(&toks[i].p).then(|| groups.next()).flatten().filter(|g| !g.letters.is_empty()) else { continue };
+        let next = toks.get(i + 1).map_or("", |t| t.p.as_str());
+        let mut l = g.letters.to_uppercase();
+        if toks[i].p == "ɜː" {
+            l.truncate(1);
+            toks[i].p.push_str(&l);
+        } else if toks[i].stress.is_none() && matches!(toks[i].p.as_str(), "ə" | "ɐ" | "ɚ") {
+            if l == "E" && next == "l" && g.before.ends_with('l') && matches!(g.after, "" | "s" | "d") {
+                l = "LE".to_string();
+            } else if toks[i].p == "ɚ" {
+                l.push('ɹ');
+            } else if g.after.starts_with('r') && next != "ɹ" {
+                l.push('R');
+            }
+            toks[i].p = l;
+        }
+    }
+    render(&toks)
+}
+
 /// Is a GA /ɑː/ the LOT vowel (RP /ɒ/), or THOUGHT, or the PALM vowel?
 #[derive(PartialEq)]
 enum Open {
@@ -458,12 +487,16 @@ struct Rules {
     suffixes: bool,
     /// rhotic accents of the British Isles: hurry / marry / squirrel keep their short vowels before r
     brit_r: bool,
+    /// LOT before r and a vowel (sorry, tomorrow)
+    lot_r: Option<&'static str>,
+    /// fern, fir, fur keep their vowels before r (Scottish)
+    nurse: bool,
 }
 
-const GB: Rules = Rules { rhotic: false, lot: Some("ɒ"), thought: None, cloth_is_lot: true, palm: None, goat: "əʊ", face: "eɪ", unflap: true, yod: true, plain_reduced: true, suffixes: true, brit_r: false };
-const SC: Rules = Rules { rhotic: true, lot: Some("ɔ"), thought: Some("ɔ"), cloth_is_lot: true, palm: Some("a"), goat: "oː", face: "eː", unflap: true, yod: true, plain_reduced: false, suffixes: true, brit_r: true };
-const IE: Rules = Rules { rhotic: true, lot: None, thought: None, cloth_is_lot: false, palm: None, goat: "oː", face: "eː", unflap: true, yod: true, plain_reduced: false, suffixes: true, brit_r: true };
-const CA: Rules = Rules { rhotic: true, lot: None, thought: Some("ɑː"), cloth_is_lot: false, palm: None, goat: "oʊ", face: "eɪ", unflap: false, yod: false, plain_reduced: false, suffixes: false, brit_r: false };
+const GB: Rules = Rules { rhotic: false, lot: Some("ɒ"), thought: None, cloth_is_lot: true, palm: None, goat: "əʊ", face: "eɪ", unflap: true, yod: true, plain_reduced: true, suffixes: true, brit_r: false, lot_r: Some("ɒ"), nurse: false };
+const SC: Rules = Rules { rhotic: true, lot: Some("ɔ"), thought: Some("ɔ"), cloth_is_lot: true, palm: Some("a"), goat: "oː", face: "eː", unflap: true, yod: true, plain_reduced: false, suffixes: true, brit_r: true, lot_r: Some("ɔ"), nurse: true };
+const IE: Rules = Rules { rhotic: true, lot: None, thought: None, cloth_is_lot: false, palm: None, goat: "oː", face: "eː", unflap: true, yod: true, plain_reduced: false, suffixes: true, brit_r: true, lot_r: None, nurse: false };
+const CA: Rules = Rules { rhotic: true, lot: None, thought: Some("ɑː"), cloth_is_lot: false, palm: None, goat: "oʊ", face: "eɪ", unflap: false, yod: false, plain_reduced: false, suffixes: false, brit_r: false, lot_r: Some("ɔː"), nurse: false };
 
 /// Rewrite one American word form. Returns the new form and whether the word
 /// ends in an r that is only heard before a vowel (linking r).
@@ -564,6 +597,20 @@ fn rules(ph: &str, src: &str, r: Rules) -> (String, bool) {
                 }
                 final_r |= last;
             }
+            // fern, fir, fur are three vowels with an r (colonel has its r in the sound only)
+            "ɜː" if r.nurse && (src.is_empty() || src.contains('r') || src.starts_with("colonel")) => {
+                let v = match g.map_or("", |g| g.letters) {
+                    "e" | "ea" => "ɛ",
+                    "i" | "y" => "ɪ",
+                    "" if src.contains("er") || src.contains("ear") => "ɛ",
+                    "" if src.contains("ir") || src.contains("yr") => "ɪ",
+                    _ => "ʌ",
+                };
+                push(&mut out, t.stress, v);
+                if !before_r {
+                    push(&mut out, None, "ɹ");
+                }
+            }
             "ɜː" if r.brit_r && r_kept => {
                 let kit = g.is_some_and(|g| (matches!(g.letters, "i" | "y") && g.after == "rr") || (g.letters == "y" && g.after.starts_with('r'))) && !src.ends_with("ing") && !src.ends_with("ed");
                 push(&mut out, t.stress, if kit { "ɪ" } else if strut_before_r(g, src) { "ʌ" } else { "ɜː" });
@@ -581,8 +628,8 @@ fn rules(ph: &str, src: &str, r: Rules) -> (String, bool) {
                 let set = open_set(g, src);
                 if before_r {
                     // START; sorry / tomorrow / borrow have LOT
-                    if r_kept && set == Open::Lot && r.lot.is_some() {
-                        push(&mut out, t.stress, r.lot.unwrap());
+                    if let Some(v) = r.lot_r.filter(|_| r_kept && set == Open::Lot) {
+                        push(&mut out, t.stress, v);
                     } else {
                         push(&mut out, t.stress, r.palm.unwrap_or("ɑː"));
                     }
@@ -598,7 +645,8 @@ fn rules(ph: &str, src: &str, r: Rules) -> (String, bool) {
                 if before_r {
                     // forest, orange keep a short vowel in British speech (word list); "orr" by rule
                     let short = !r.rhotic && r_kept && short_or(g, src);
-                    push(&mut out, t.stress, if short { "ɒ" } else { "ɔː" });
+                    // Scottish has no long vowel here (north, story)
+                    push(&mut out, t.stress, if short { "ɒ" } else if r.thought == Some("ɔ") && r.rhotic { "ɔ" } else { "ɔː" });
                 } else if r.cloth_is_lot && cloth(g, src) {
                     push(&mut out, t.stress, r.lot.unwrap_or("ɔː"));
                 } else {
@@ -1173,5 +1221,15 @@ mod tests {
         assert_eq!(rules("kˈɔːt", "caught", CA).0, "kˈɑːt");
         assert_eq!(rules("fˈɔːɹ", "four", CA).0, "fˈɔːɹ");
         assert_eq!(rules("dˈeɪ", "day", IE).0, "dˈeː");
+        for (ga, w, sc) in [
+            ("bˈɜːd", "bird", "bˈɪɹd"), ("wˈɜːd", "word", "wˈʌɹd"), ("hˈɜːb", "herb", "hˈɛɹb"), ("tˈɜːn", "turn", "tˈʌɹn"), ("ˈɜːθ", "earth", "ˈɛɹθ"), ("ʤˈɜːni", "journey", "ʤˈʌɹni"),
+            ("kˈɜːnəl", "colonel", "kˈʌɹnəl"), ("hˈɜːɹi", "hurry", "hˈʌɹi"), ("stˈɔːɹi", "story", "stˈɔɹi"), ("nˈɔːɹθ", "north", "nˈɔɹθ"),
+        ] {
+            assert_eq!(scottish(&rules(ga, w, SC).0), sc, "{w}");
+        }
+        // sorry has the vowel of story in Canada, not safari
+        for (ga, w, ca) in [("sˈɑːɹi", "sorry", "sˈɔːɹi"), ("təmˈɑːɹˌoʊ", "tomorrow", "təmˈɔːɹˌoʊ"), ("səfˈɑːɹi", "safari", "səfˈɑːɹi"), ("kˈɑːɹ", "car", "kˈɑːɹ")] {
+            assert_eq!(rules(ga, w, CA).0, ca, "{w}");
+        }
     }
 }

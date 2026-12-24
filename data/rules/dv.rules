@@ -1,8 +1,9 @@
 // Dhivehi (Maldivian), the Malé standard, Thaana.
 // Sources: en.wikipedia.org Maldivian_language and Thaana (read 2026-12-22): sounds, the prenasalised stops, the
 // dotted letters. އް and the stress are checked only on the dev part of the gold (which has no stress). Number
-// words: omniglot.com, and C. Reynolds and B. Cain in E. Chan, "Numeral Systems of the World's Languages" for the
-// decimal 60 to 90; 31 and up are put together as tens and units. އަދި and ޑޮލަރު as in the UDHR and Wiktionary.
+// words: C. Reynolds and B. Cain in E. Chan, "Numeral Systems of the World's Languages" (the decimal 60 to 90), Wiktionary
+// for the spelling; 31 and up are put together as tens and units. the point and per cent: dv.wikipedia.org މާޅޮސްމަޑުލު އުތުރުބުރި
+// (5.4% written out: ފަހެއް ޕޮއިންޓް ހަތަރެއް އިންސައްތަ). އަދި and ޑޮލަރު as in the UDHR and Wiktionary.
 // Every vowel is written. What needs a rule: a letter without a vowel sign or sukun is a short nasal before its stop (ކަނޑު kaɳɖu, written
 // with a full nasal, as for Sinhala); އް before
 // a consonant is its length and ʔ at the end of a word; އ is only the carrier of a vowel. The dotted letters of Arabic
@@ -11,6 +12,7 @@ name = Dhivehi
 alias = div dhivehi maldivian dv-mv
 script = Thaa
 thousands = ,
+decimal = ޕޮއިންޓް
 gold = div_thaa_broad
 
 [classes]
@@ -78,7 +80,7 @@ initial
 20: ވިހި
 21: އެކާވީސް
 22: ބާވީސް
-23: ތޭވީސް
+23: ތެވީސް
 24: ސައުވީސް
 25: ފަންސަވީސް
 26: ސައްބީސް
@@ -120,7 +122,7 @@ initial
 20: ވިހި
 21: އެކާވީސް
 22: ބާވީސް
-23: ތޭވީސް
+23: ތެވީސް
 24: ސައުވީސް
 25: ފަންސަވީސް
 26: ސައްބީސް
@@ -135,7 +137,16 @@ initial
 80: އައްޑިހަ[ >>]
 90: ނުވަދިހަ[ >>]
 100: ސަތޭކަ[ >>]
+200: ދުއިސައްތަ[ >>]
+300: <%m<ސަތޭކަ[ >>]
 
 [symbols]
 & = އަދި
+% = އިންސައްތަ
 $ = ޑޮލަރު
+
+[units]
+// words: Wiktionary, the translations of kilometre and metre
+km = ކިލޯމީޓަރު
+m = މީޓަރު
+kg = ކިލޯ

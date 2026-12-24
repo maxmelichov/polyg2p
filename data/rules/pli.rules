@@ -1,0 +1,443 @@
+// Pali, the language of the Theravada canon, in roman letters with diacritics (ISO 15919 / PTS) and in Devanagari.
+// Sources: en.wikipedia.org Pali (read 2026-12-22): the sound of every letter, vowel length, niggahita, the alphabet. Number words:
+// C. Duroiselle, "A Practical Grammar of the Pali Language", chapter VIII (vipassana.info/chpt08.htm) and A. P. Buddhadatta, "The New
+// Pali Course", part I, §57 (cardinals up to 100, 1000, satasahassaṃ, koṭi, the sandhi of 26, 32, 33, 84); hundreds and more with
+// adhika "plus" in front, as in the Pali Text Society dictionary (paññāsādhikāni pañca satāni 550). The compounds these lists leave
+// out are built by their rule, unit before the ten; the joined forms with adhika follow the vowel sandhi and are not from a list.
+// Every letter is read. a is ɐ, ā aː; e and o are long in an open syllable; every vowel is short before two consonants. ṃ is ŋ, the
+// traditional reading (first a nasal vowel); r is ɻ, c j t͡ʃ d͡ʒ, v ʋ. The readings of Sri Lanka, Burma and Thailand differ. No source states a
+// word stress: none is written.
+name = Pali
+alias = pi pli-latn pi-in
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व स ह
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɻ l ɭ ʋ s h
+S = ा ि ी ु ू े ो ्
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɻ l ɭ ʋ s h ɭʱ
+L = aː iː uː eː oː
+T = ɐ i u e o
+
+[text]
+// joiners, the Vedic and the foreign-sound marks
+[‌‍़॒॑] > 0
+
+[pre]
+ॐ > ओं
+
+[map]
+a > ɐ
+ā > aː
+i > i
+ī > iː
+u > u
+ū > uː
+e > eː
+o > oː
+â > aː
+î > iː
+û > uː
+ṃ > ŋ
+ṁ > ŋ
+ŋ > ŋ
+k > k
+kh > kʰ
+g > ɡ
+gh > ɡʱ
+ṅ > ŋ
+c > t͡ʃ
+ch > t͡ʃʰ
+j > d͡ʒ
+jh > d͡ʒʱ
+ñ > ɲ
+ṭ > ʈ
+ṭh > ʈʰ
+ḍ > ɖ
+ḍh > ɖʱ
+ṇ > ɳ
+t > t
+th > tʰ
+d > d
+dh > dʱ
+n > n
+p > p
+ph > pʰ
+b > b
+bh > bʱ
+m > m
+y > j
+r > ɻ
+l > l
+ḷ > ɭ
+v > ʋ
+s > s
+h > h
+ḷh > ɭʱ
+// Devanagari
+अ > ɐ
+आ > aː
+इ > i
+ई > iː
+उ > u
+ऊ > uː
+ए > eː
+ओ > oː
+ा > aː
+ि > i
+ी > iː
+ु > u
+ू > uː
+े > eː
+ो > oː
+् > 0
+ं > ŋ
+ऽ > 0
+ळ्ह > ɭʱ
+ळ्ह > ɭʱɐ / _~{S}
+{C} > {P}
+{C} > {P}ɐ / _~{S}
+
+[post]
+// a long affricate holds its closure
+t͡ʃ > t / _(t͡ʃ|t͡ʃʰ)
+d͡ʒ > d / _(d͡ʒ|d͡ʒʱ)
+// a closed syllable has a short vowel
+{L} > {T} / _{K}{K}
+
+[stress]
+none
+
+[num]
+%main
+0: suññaṃ
+1: ekaṃ
+2: dve
+3: tīṇi
+4: cattāri
+5: pañca
+6: cha
+7: satta
+8: aṭṭha
+9: nava
+10: dasa
+11: ekādasa
+12: dvādasa
+13: terasa
+14: cuddasa
+15: pañcadasa
+16: soḷasa
+17: sattarasa
+18: aṭṭhārasa
+19: ekūnavīsati
+20: vīsati
+21: ekavīsati
+22: dvāvīsati
+23: tevīsati
+24: catuvīsati
+25: pañcavīsati
+26: chabbīsati
+27: sattavīsati
+28: aṭṭhavīsati
+29: ekūnatiṃsati
+30: tiṃsati
+31: ekatiṃsati
+32: dvattiṃsati
+33: tettiṃsati
+34: catuttiṃsati
+35: pañcatiṃsati
+36: chattiṃsati
+37: sattatiṃsati
+38: aṭṭhatiṃsati
+39: ekūnacattālīsati
+40: cattālīsati
+41: ekacattālīsati
+42: dvecattālīsati
+43: tecattālīsati
+44: catucattālīsati
+45: pañcacattālīsati
+46: chacattālīsati
+47: sattacattālīsati
+48: aṭṭhacattālīsati
+49: ekūnapaññāsā
+50: paññāsā
+51: ekapaññāsā
+52: dvepaññāsā
+53: tepaññāsā
+54: catupaññāsā
+55: pañcapaññāsā
+56: chappaññāsā
+57: sattapaññāsā
+58: aṭṭhapaññāsā
+59: ekūnasaṭṭhi
+60: saṭṭhi
+61: ekasaṭṭhi
+62: dvesaṭṭhi
+63: tesaṭṭhi
+64: catusaṭṭhi
+65: pañcasaṭṭhi
+66: chasaṭṭhi
+67: sattasaṭṭhi
+68: aṭṭhasaṭṭhi
+69: ekūnasattati
+70: sattati
+71: ekasattati
+72: dvesattati
+73: tesattati
+74: catusattati
+75: pañcasattati
+76: chasattati
+77: sattasattati
+78: aṭṭhasattati
+79: ekūnāsīti
+80: asīti
+81: ekāsīti
+82: dvāsīti
+83: teasīti
+84: caturāsīti
+85: pañcāsīti
+86: chaḷāsīti
+87: sattāsīti
+88: aṭṭhāsīti
+89: ekūnanavuti
+90: navuti
+91: ekanavuti
+92: dvenavuti
+93: tenavuti
+94: catunavuti
+95: pañcanavuti
+96: channavuti
+97: sattanavuti
+98: aṭṭhanavuti
+99: ekūnasataṃ
+100: [>%adhika> ]sataṃ
+200: [>%adhika> ]dvisataṃ
+300: [>%adhika> ]tisataṃ
+400: [>%adhika> ]catusataṃ
+500: [>%adhika> ]pañcasataṃ
+600: [>%adhika> ]chasataṃ
+700: [>%adhika> ]sattasataṃ
+800: [>%adhika> ]aṭṭhasataṃ
+900: [>%adhika> ]navasataṃ
+1000: [>%adhika> ]sahassaṃ
+2000: [>%adhika> ]<%stem<sahassaṃ
+100000: [>%adhika> ]satasahassaṃ
+200000: [>%adhika> ]<%stem<satasahassaṃ
+10000000: [>%adhika> ]koṭi
+20000000: [>%adhika> ]<%stem<koṭi
+%stem
+1: eka
+2: dvi
+3: ti
+4: catu
+5: pañca
+6: cha
+7: satta
+8: aṭṭha
+9: nava
+10: dasa
+11: ekādasa
+12: dvādasa
+13: terasa
+14: cuddasa
+15: pañcadasa
+16: soḷasa
+17: sattarasa
+18: aṭṭhārasa
+19: ekūnavīsati
+20: vīsati
+21: ekavīsati
+22: dvāvīsati
+23: tevīsati
+24: catuvīsati
+25: pañcavīsati
+26: chabbīsati
+27: sattavīsati
+28: aṭṭhavīsati
+29: ekūnatiṃsati
+30: tiṃsati
+31: ekatiṃsati
+32: dvattiṃsati
+33: tettiṃsati
+34: catuttiṃsati
+35: pañcatiṃsati
+36: chattiṃsati
+37: sattatiṃsati
+38: aṭṭhatiṃsati
+39: ekūnacattālīsati
+40: cattālīsati
+41: ekacattālīsati
+42: dvecattālīsati
+43: tecattālīsati
+44: catucattālīsati
+45: pañcacattālīsati
+46: chacattālīsati
+47: sattacattālīsati
+48: aṭṭhacattālīsati
+49: ekūnapaññāsa
+50: paññāsa
+51: ekapaññāsa
+52: dvepaññāsa
+53: tepaññāsa
+54: catupaññāsa
+55: pañcapaññāsa
+56: chappaññāsa
+57: sattapaññāsa
+58: aṭṭhapaññāsa
+59: ekūnasaṭṭhi
+60: saṭṭhi
+61: ekasaṭṭhi
+62: dvesaṭṭhi
+63: tesaṭṭhi
+64: catusaṭṭhi
+65: pañcasaṭṭhi
+66: chasaṭṭhi
+67: sattasaṭṭhi
+68: aṭṭhasaṭṭhi
+69: ekūnasattati
+70: sattati
+71: ekasattati
+72: dvesattati
+73: tesattati
+74: catusattati
+75: pañcasattati
+76: chasattati
+77: sattasattati
+78: aṭṭhasattati
+79: ekūnāsīti
+80: asīti
+81: ekāsīti
+82: dvāsīti
+83: teasīti
+84: caturāsīti
+85: pañcāsīti
+86: chaḷāsīti
+87: sattāsīti
+88: aṭṭhāsīti
+89: ekūnanavuti
+90: navuti
+91: ekanavuti
+92: dvenavuti
+93: tenavuti
+94: catunavuti
+95: pañcanavuti
+96: channavuti
+97: sattanavuti
+98: aṭṭhanavuti
+99: ekūnasata
+100: =%main= 
+%adhika
+1: ekādhika
+2: dvādhika
+3: tyādhika
+4: caturadhika
+5: pañcādhika
+6: chaḷadhika
+7: sattādhika
+8: aṭṭhādhika
+9: navādhika
+10: dasādhika
+11: ekādasādhika
+12: dvādasādhika
+13: terasādhika
+14: cuddasādhika
+15: pañcadasādhika
+16: soḷasādhika
+17: sattarasādhika
+18: aṭṭhārasādhika
+19: ekūnavīsatādhika
+20: vīsatādhika
+21: ekavīsatādhika
+22: dvāvīsatādhika
+23: tevīsatādhika
+24: catuvīsatādhika
+25: pañcavīsatādhika
+26: chabbīsatādhika
+27: sattavīsatādhika
+28: aṭṭhavīsatādhika
+29: ekūnatiṃsatādhika
+30: tiṃsatādhika
+31: ekatiṃsatādhika
+32: dvattiṃsatādhika
+33: tettiṃsatādhika
+34: catuttiṃsatādhika
+35: pañcatiṃsatādhika
+36: chattiṃsatādhika
+37: sattatiṃsatādhika
+38: aṭṭhatiṃsatādhika
+39: ekūnacattālīsatādhika
+40: cattālīsatādhika
+41: ekacattālīsatādhika
+42: dvecattālīsatādhika
+43: tecattālīsatādhika
+44: catucattālīsatādhika
+45: pañcacattālīsatādhika
+46: chacattālīsatādhika
+47: sattacattālīsatādhika
+48: aṭṭhacattālīsatādhika
+49: ekūnapaññāsādhika
+50: paññāsādhika
+51: ekapaññāsādhika
+52: dvepaññāsādhika
+53: tepaññāsādhika
+54: catupaññāsādhika
+55: pañcapaññāsādhika
+56: chappaññāsādhika
+57: sattapaññāsādhika
+58: aṭṭhapaññāsādhika
+59: ekūnasaṭṭhādhika
+60: saṭṭhādhika
+61: ekasaṭṭhādhika
+62: dvesaṭṭhādhika
+63: tesaṭṭhādhika
+64: catusaṭṭhādhika
+65: pañcasaṭṭhādhika
+66: chasaṭṭhādhika
+67: sattasaṭṭhādhika
+68: aṭṭhasaṭṭhādhika
+69: ekūnasattatādhika
+70: sattatādhika
+71: ekasattatādhika
+72: dvesattatādhika
+73: tesattatādhika
+74: catusattatādhika
+75: pañcasattatādhika
+76: chasattatādhika
+77: sattasattatādhika
+78: aṭṭhasattatādhika
+79: ekūnāsītādhika
+80: asītādhika
+81: ekāsītādhika
+82: dvāsītādhika
+83: teasītādhika
+84: caturāsītādhika
+85: pañcāsītādhika
+86: chaḷāsītādhika
+87: sattāsītādhika
+88: aṭṭhāsītādhika
+89: ekūnanavutādhika
+90: navutādhika
+91: ekanavutādhika
+92: dvenavutādhika
+93: tenavutādhika
+94: catunavutādhika
+95: pañcanavutādhika
+96: channavutādhika
+97: sattanavutādhika
+98: aṭṭhanavutādhika
+99: ekūnasatādhika
+100: [>%adhika> ]satādhika
+200: [>%adhika> ]dvisatādhika
+300: [>%adhika> ]tisatādhika
+400: [>%adhika> ]catusatādhika
+500: [>%adhika> ]pañcasatādhika
+600: [>%adhika> ]chasatādhika
+700: [>%adhika> ]sattasatādhika
+800: [>%adhika> ]aṭṭhasatādhika
+900: [>%adhika> ]navasatādhika
+1000: [>%adhika> ]sahassādhika
+2000: [>%adhika> ]<%stem<sahassādhika
+100000: [>%adhika> ]satasahassādhika
+200000: [>%adhika> ]<%stem<satasahassādhika

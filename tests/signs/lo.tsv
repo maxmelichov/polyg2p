@@ -1,0 +1,34 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+1	−12 °C	ລົບ ສິບ ສອງ ອົງສາເຊວຊຽສ	CLDR annotation ບວກລົບ; CLDR units lo
+1	≥ 18	ໃຫຍ່ກວ່າ ຫຼື ເທົ່າກັບ ສິບ ແປດ	CLDR annotation; lowiki "ຫຼາຍກ່ວາ ຫຼື ເທົ່າກັນ y"
+1	< 10	ນ້ອຍກວ່າ ສິບ	CLDR annotation
+1	#7	ໝາຍເລກ ເຈັດ	lowiki "ໝາຍເລກ 13"
+1	5 ‰	ຫ້າ ຕໍ່ພັນ	CLDR units lo
+1	5 °F	ຫ້າ ອົງສາຟາເຣນຮາຍ	CLDR units lo
+2	23/09	ຊາວ ສາມ ກັນຍາ	CLDR dates lo
+2	2026-12-01	ໜຶ່ງ ທັນວາ ສອງພັນ ຊາວ ຫົກ	CLDR dates lo
+2	15/09/2026	ສິບ ຫ້າ ກັນຍາ ສອງພັນ ຊາວ ຫົກ	CLDR dates lo
+2	01/07-30/09	ໜຶ່ງ ກໍລະກົດ ຫາ ສາມສິບ ກັນຍາ	lowiki "1763 ຫາ 1769"; CLDR dates lo
+3	19:30	ສິບ ເກົ້າ ໂມງ ສາມສິບ ນາທີ	lowiki "07 ໂມງ 30 ນາທີ"
+3	8:00	ແປດ ໂມງ	lowiki "07 ໂມງ 30 ນາທີ"
+3	15:00-18:00	ສິບ ຫ້າ ໂມງ ຫາ ສິບ ແປດ ໂມງ	lowiki "1763 ຫາ 1769"; lowiki "07 ໂມງ 30 ນາທີ"
+4	v2.4.1	v ສອງ ຈຸດ ສີ່ ຈຸດ ໜຶ່ງ	program
+4	3,5	ສາມ ຈຸດ ຫ້າ	program
+4	3.10.2	ສາມ ຈຸດ ສິບ ຈຸດ ສອງ	program
+5	12-18	ສິບ ສອງ ຫາ ສິບ ແປດ	lowiki "1763 ຫາ 1769"
+5	3 m × 4 m	ສາມ ແມັດ ຄູນ ສີ່ ແມັດ	program; CLDR units (metre)
+5	ຊະນະ 3-2	ຊະນະ ສາມ ສອງ	no word: the two numbers
+6	B12	B ສິບ ສອງ	number words of the program; letters stay
+6	AB-0471-Z	AB ສູນ ສີ່ ເຈັດ ໜຶ່ງ Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ສູນ ເຈັດ ເຈັດ ສູນ ສູນ ເກົ້າ ສູນ ສູນ ໜຶ່ງ ສອງ ສາມ	digit by digit; digit words of the program
+7	020 7946 0018	ສູນ ສອງ ສູນ ເຈັດ ເກົ້າ ສີ່ ຫົກ ສູນ ສູນ ໜຶ່ງ ແປດ	digit by digit; digit words of the program
+8	deploy.sh	deploy ຈຸດ SH	program
+8	name@site.co.uk	name ແອັດ site ຈຸດ co ຈຸດ uk	program
+9	€3,5bn	ສາມ ຈຸດ ຫ້າ ຕື້ ຢູໂຣ	CLDR numbers lo (long); CLDR currencies (euro)
+9	$1.5M	ໜຶ່ງ ຈຸດ ຫ້າ ລ້ານ ໂດລາ	CLDR numbers lo (long); currency word of the program
+10	ກ່ອນ ຄ.ສ.	ກ່ອນຄຣິດສັກກະລາດ	CLDR eras, units lo
+10	ຄ.ສ.	ຄຣິດສັກກະລາດ	CLDR eras, units lo
+10	ຈັນ 8:00	ວັນຈັນ ແປດ ໂມງ	CLDR dates lo; lowiki "07 ໂມງ 30 ນາທີ"
+11	5 ຊົ່ວໂມງ	ຫ້າ ຊົ່ວໂມງ	CLDR units (long)
+11	ທີ 5	ທີ ຫ້າ	CLDR ordinals lo

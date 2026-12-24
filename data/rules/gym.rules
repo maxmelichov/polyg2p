@@ -1,0 +1,113 @@
+// Ngäbere (Ngäbe, Guaymí; Panama and Costa Rica).
+// ä = [ɔ], ö = [ɤ], ü = [ɯ]; ng = [ŋ], ngw = [ŋʷ], kw = [kʷ], gw = [ɡʷ]; ch = [t͡ʃ]; y = [d͡ʒ]; j = [h]; ñ = [ɲ]. Inside a word t k kw are voiced: [d ɡ ɡʷ].
+// A vowel with n before a consonant or at the end of the word is a nasal vowel. c q p v x z only in loans.
+// Hidden: b d g r also have soft forms [β ð ɣ ɾ], where is not said (r is written [ɾ], the others as stops); a nasal vowel is written with n after m n as well (mun, nun against ma, ni). Tone: none described.
+// Stress: mostly the last syllable but one, with many exceptions that the spelling does not show.
+// Sources: es.wikipedia "Idioma ngäbe" (in Spanish: alphabet of the Panama law of 2010); Wikipedia "Ngäbere" (letters with sounds, voicing, nasal vowels, stress).
+// Numerals: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Ngabere-Guaymi" (IPA, put into the spelling): the bare stems; in speech they take a
+// prefix for the class of the thing counted (three people nimä), which digits cannot show. By twenties to 99. Zero is Spanish; siento and mili are loans of the language.
+name = Ngäbere
+alias = ngabere guaymi gym-pa
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a ä e i o ö u ü á é í ó ú
+C = b c ch d f h j k l m p q r s t v w x y z ñ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+ä > ɔ
+e > e
+i > i
+o > o
+ö > ɤ
+u > u
+ü > ɯ
+an > ã / _{C} | _#
+än > ɔ̃ / _{C} | _#
+en > ẽ / _{C} | _#
+in > ĩ / _{C} | _#
+on > õ / _{C} | _#
+ön > ɤ̃ / _{C} | _#
+un > ũ / _{C} | _#
+ün > ɯ̃ / _{C} | _#
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+j > h
+k > k
+k > ɡ / {letter}_
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+t > d / {letter}_
+v > b
+w > w
+x > ks
+y > d͡ʒ
+z > s
+ʼ > 0
+- > 0
+h > 0
+gw > ɡʷ
+kw > kʷ
+kw > ɡʷ / {letter}_
+ng > ŋ
+ngw > ŋʷ
+
+[stress]
+penult
+
+[words]
+// Spanish "and"
+y i
+siento sjento
+
+[num]
+%card
+0: cero
+1: di
+2: bu
+3: mä
+4: bkä
+5: rike
+6: ti
+7: kükü
+8: kwä
+9: ökän
+10: ni jätä[ bti >>]
+20/20: gre[ bti >%r>]
+40/20: gre ketebu[ bti >%r>]
+60/20: gre ketamä[ bti >%r>]
+80/20: gre ketabkä[ bti >%r>]
+100: siento[ bti >>]
+200: siento <<[ bti >>]
+1000: mili[ bti >>]
+2000: mili <<[ bti >>]
+%r
+1: =%card=
+10: jätä[ bti >>]

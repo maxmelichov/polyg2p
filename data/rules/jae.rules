@@ -1,0 +1,113 @@
+// Yabem or Jabêm (Finschhafen, Morobe Province, Papua New Guinea), the spelling of the Lutheran mission (Dempwolff).
+// Source: Wikipedia "Yabem language" (after Dempwolff 1939, Bradshaw 1979, Bradshaw and Czobor 2005: vowels ê ô = e o, e o = ɛ ɔ; c = ʔ; o or ô between p b m and a vowel
+// writes a rounded labial; tone; numerals).
+// Tone: a syllable with b d g is low, one with p t k high; a grave accent marks low tone (òc 'my foot', oc 'sun'). s is z in a low syllable. The low tone is written ˨ where the
+// accent or a voiced stop shows it; other syllables are high by the rule of the spelling, but texts leave the accent out, so nothing is written there.
+// There is no word stress in the source.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Yabem
+alias = jabem yabim jabêm yabem
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e ê i o ô u à ề è ì ồ ò ù
+VO = a e ê i o ô u
+VL = a˨ ɛ˨ e˨ i˨ ɔ˨ o˨ u˨
+VG = à ề è ì ồ ò ù
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+ê > e
+e > ɛ
+i > i
+ô > o
+o > ɔ
+u > u
+à > a˨
+ề > e˨
+è > ɛ˨
+ì > i˨
+ồ > o˨
+ò > ɔ˨
+ù > u˨
+o > ʷ / [pbm]_{V}
+ô > ʷ / [pbm]_{V}
+{VO} > {VL} / (b|d|g|bw|gw|bo|bô)_
+{VO} > {VL} / _b(#|{C})
+b > b
+c > ʔ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+j > j
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+ŋw > ŋʷ
+p > p
+s > s
+s > z / _{VG}
+s > z / _{VO}b(#|{C})
+t > t
+w > w
+- > 0
+// letters that occur only in names and loanwords
+f > f
+q > k
+r > ɾ
+v > v
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: tageŋ
+2: luàgêc
+3: têlêàc
+4: àclê
+5: lemeŋteŋ
+6: =%none=
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

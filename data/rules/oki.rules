@@ -1,0 +1,131 @@
+// Okiek (Ogiek, Kenya), the common spelling, which follows Kalenjin and Kipsigis.
+// Sources: C. A. Kratz, sketch of Okiek (Emory University, after "Affecting Performance", 1994): consonants, their voicing, vowels; Wikipedia "Ogiek
+// language" (k between vowels) and "Nandi–Markweta languages". No page lists the letters of an Okiek spelling as such.
+// p t ch k are voiced after nasals and after l p t ch k; p and k also between vowels. b d g j, written now and then for these sounds, are read as written.
+// ng' is ŋ. Texts leave the apostrophe out: then ng is ŋ at the beginning and end of a word and ŋɡ inside, where some words with ŋ are read wrong.
+// The spelling does not show the tongue root (two sets of five vowels) or tone; there is no stress mark.
+// Numbers: 1 to 30 from the UDHR article numbers in Okiek (taman 10, tomonwogig oeng 20, tomonwogig somok 30, joined with ak); 40 to 90 continue them, as
+// Hollis, "The Nandi" (1909), has tomonuagik angwan 40 to tomonuagik sokol 90; pokol 100 and elepu 1000 are those of the Kalenjin file. The Akie of
+// Tanzania use Maasai numbers instead. Zero is the English word.
+name = Okiek
+alias = ogiek akiek oki-ke
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[classes]
+V = a e i o u aː eː iː oː uː
+N = m n ɲ ŋ
+P = p t k t͡ʃ
+B = b d ɡ d͡ʒ
+L = m n ɲ ŋ l p t t͡ʃ k
+
+[pre]
+[’ʼ‘ʻꞌ`ʔ] > '
+ng' > ŋ
+ny' > ny
+// texts without the apostrophe: ng is ŋ at the beginning and the end of a word
+ng > ŋ / #_ | _#
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+- > 0
+
+[post]
+k > ɡ / {V}_{V}
+p > b / {V}_{V}
+{P} > {B} / {L}_
+
+[stress]
+none
+
+[symbols]
+& = ak
++ = ak
+
+[num]
+%card
+0: zero
+1: agenge
+2: oeng'
+3: somok
+4: ang'wan
+5: mut
+6: lo
+7: tisap
+8: sisit
+9: sogol
+10: taman[ ak >>]
+20: tomonwogig <<[ ak >>]
+100: pokol[ ak >>]
+200: pokol <<[ ak >>]
+1000: elepu[ ak >>]
+2000: elepu <<[ ak >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

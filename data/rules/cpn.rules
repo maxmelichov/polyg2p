@@ -1,0 +1,99 @@
+// Cherepon (Okere; Eastern Region of Ghana).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Cherepon_language, "Orthography": i stands for i and ɪ, o for ʊ and o, a for æ and a, n for n ɲ ŋ, ky for t͡ʃ; the table of sounds. The first of each is read; ŋ before k g. kp gb k͡p ɡ͡b, gy d͡ʒ beside ky, ny ɲ where it
+// is written, ɛ ɔ as they stand.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cherepon.htm (A. Ring, S. Ntumy), with the letters ʊ ɲ and the nasal vowels of the list, which the spelling does not show: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a
+// hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
+name = Cherepon
+alias = okere kyerepong chiripong
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[map]
+a > a
+b > b
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+gy > d͡ʒ
+i > i
+ɪ > ɪ
+j > d͡ʒ
+k > k
+kp > k͡p
+ky > t͡ʃ
+l > l
+m > m
+n > n
+ng > ŋɡ
+nk > ŋk
+ny > ɲ
+ɲ > ɲ
+ŋ > ŋ
+o > o
+ʊ > ʊ
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+ts > t͡s
+u > u
+w > w
+y > j
+h > h
+ã > ã
+ɛ̃ > ɛ̃
+ɔ̃ > ɔ̃
+ĩ > ĩ
+ũ > ũ
+
+[stress]
+none
+
+[num]
+%spellout
+1: akʊ
+2: iɲɔ
+3: isã
+4: inɛ
+5: ini
+6: isiɛ̃
+7: isunɔ
+8: itwi
+9: ikpunɔ
+10: idu
+11: iduakʊ
+12: iduɲɔ
+13: idu>>
+20: edoɲɔ[ >>]
+30: eduɛsa[ >>]
+40: eduɛnɛ[ >>]
+50: eduɛni[ >>]
+60: idusiɛ[ >>]
+70: eduɛsunɔ[ >>]
+80: eduɛtwi[ >>]
+90: eduɛkpunɔ[ >>]
+100: ɔlɔfɛ[ >>]
+200: ɔlɔfɛ<%h<[ >>]
+1000: akpe[ >>]
+2000: ŋkpe<%h<[ >>]
+10001: =%none=
+11000/1000: ŋkpe<%h<
+%h
+2: ɲɔ
+3: sa
+4: nɛ
+5: ni
+6: siɛ
+7: sunɔ
+8: twi
+9: kpunɔ
+10: =%spellout=

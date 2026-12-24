@@ -1,0 +1,6 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/bem.rules
+amp	na		data/rules/bem.rules
+date_order	dmy		CLDR 50 common/main/bem.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/bem.xml
+months	Januari;Februari;Machi;Epreo;Mei;Juni;Julai;Ogasti;Septemba;Oktoba;Novemba;Disemba		CLDR 50 common/main/bem.xml

@@ -1,0 +1,136 @@
+// Siroi (Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: M. Wells, "Siroi grammar" (Pacific Linguistics B-51, 1979: section 0.2, "Sound system"); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Siroi" (S. and J. van Kleef: number words).
+// z is dʒ, mb nd ŋg nz are prenasalised, ny a palatal semivowel with a nasal, written ɲ. g is a glottal stop inside and at the end of a word when a vowel comes before it. f between vowels may also be h.
+// Stress falls on the stem and cannot be told from the letters.
+name = Siroi
+alias = siroi suroi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+mb > mb
+d > d
+nd > nd
+f > f
+g > ɡ
+g > ʔ / {V}_
+ŋg > ŋɡ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+nz > n d͡ʒ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+z > d͡ʒ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ndindo
+2: armba
+3: keŋmba
+4: bailkamba
+5: wai inum sulumba
+6: wai inum sulumba wai ŋgiri ndindo
+7: wai inum sulumba wai ŋgiri armba
+8: wai inum sulumba wai ŋgiri keŋmba
+9: wai inum sulumba wai ŋgiri bailkamba
+10: soŋ ndindo
+11: wanpela ten >%tp>
+20: soŋ armba
+21: tupela ten >%tp>
+30: soŋ keŋmba
+31: tripela ten >%tp>
+40: soŋ bailkamba
+41: fopela ten >%tp>
+50: faipela ten[ >%tp>]
+60: sikispela ten[ >%tp>]
+70: sevenpela ten[ >%tp>]
+80: etpela ten[ >%tp>]
+90: nainpela ten[ >%tp>]
+100: <%tp< handet[ >%tp>]
+1000: <%tp< tausen[ >%tp>]
+1000000: <%tp< milien[ >%tp>]
+%tp
+0: siro
+1: wan
+2: tu
+3: tri
+4: foa
+5: faiv
+6: sikis
+7: seven
+8: et
+9: nain
+10: ten
+11: wanpela ten >>
+20: tupela ten[ >>]
+30: tripela ten[ >>]
+40: fopela ten[ >>]
+50: faipela ten[ >>]
+60: sikispela ten[ >>]
+70: sevenpela ten[ >>]
+80: etpela ten[ >>]
+90: nainpela ten[ >>]
+100: << handet[ >>]
+1000: << tausen[ >>]
+1000000: << milien[ >>]
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	like me		data/rules/haw.rules
+plus	hui		data/rules/haw.rules
+minus	hoʻemi		data/rules/haw.rules
+percent	pākēneka		data/rules/haw.rules
+deg	kekele		data/rules/haw.rules
+amp	a me		data/rules/haw.rules
+decimal	kiko		data/rules/haw.rules
+date_order	dmy		CLDR 50 common/main/haw.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Ianuali;Pepeluali;Malaki;ʻApelila;Mei;Iune;Iulai;ʻAukake;Kepakemapa;ʻOkakopa;Nowemapa;Kekemapa		CLDR 50 common/main/haw.xml
+weekdays	P1=Poʻakahi;P2=Poʻalua;P3=Poʻakolu;P4=Poʻahā;P5=Poʻalima;P6=Poʻaono;LP=Lāpule		CLDR 50 common/main/haw.xml
+duration_form	{h} hola {m} minuke		CLDR 50 common/main/haw.xml
+usd	kālā		data/rules/haw.rules
+eur	ʻeulo		data/rules/haw.rules
+gbp	paona		data/rules/haw.rules

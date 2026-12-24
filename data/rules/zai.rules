@@ -2,11 +2,15 @@
 // as in Spanish, gü = [ɡw], hu = [w], a vowel with ' is checked [aʔ], a doubled vowel is creaky [a̰]; nn ll long.
 // The three tones are not written and not marked.
 // Stress: a written accent, else the last syllable but one.
-// Sources: Wikipedia "Isthmus Zapotec". Number words: languagesandnumbers.com (count by twenties).
+// Sources: Wikipedia "Isthmus Zapotec". Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
+// copy, G. Pérez Báez and J. J. Bueno Holle, Juchitán): count by twenties, the units joined with bi, a ten or units after 40 with ne;
+// thousands (ti mil, gaayu mil): the Isthmus Zapotec New Testament (ebible.org). No word for a million.
+// 0 and the numbers above 999,999 are read in Spanish; this is our choice, no source for the language says so.
 name = Isthmus Zapotec
 alias = zap diidxaza zapotec
 script = Latn
 thousands = ,
+numbers = es-419
 gold = zai_wikt
 status = indicative
 apostrophe = ʼ
@@ -43,6 +47,7 @@ i > j / _[aeouáéóú]
 u > w / _[aeiáéí]
 b > b
 c > k
+c > s / _[eiéí]
 ch > t͡ʃ
 d > d
 dx > d͡ʒ
@@ -50,6 +55,7 @@ f > f
 g > ɡ
 gu > ɡ / _[eiéí]
 gü > ɡw
+ü > u
 h > 0
 hu > w / _[aeiáéí]
 j > h
@@ -87,6 +93,10 @@ n > m / _p | _b
 [stress]
 penult
 
+[words]
+// Spanish "and"
+y i
+
 [num]
 %card
 1: tobi
@@ -98,18 +108,23 @@ penult
 7: gadxe
 8: xhono
 9: gaʼ
-10: chii[ ne >>]
-20: gande[ >%ne>]
-40/20: << late gande[ >%ne>]
+10: chiʼi
+11: chiʼbi>>
+20: gande
+21/20: lategandebi>>
+40/20: <%st<lategande[ >%ne>]
 100: ti gayuaa[ >>]
-200: << gayuaa[ >>]
+200: <%st<gayuaa[ >>]
 1000: ti mil[ >%k>]
 2000: << mil[ >%k>]
-1000000: ti millón[ >%k>]
-2000000: << millón[ >%k>]
+1000000: ;
 %ne
 1: ne =%card=
-10: =%card=
+%st
+2: chupa
+3: chona
+4: tapa
+5: =%card=
 %k
 1: ne =%card=
 10: =%card=

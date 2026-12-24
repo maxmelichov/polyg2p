@@ -1,0 +1,219 @@
+// U̠t-Ma'in (Fakai, Kag-Fer-Jiir-Koor-Ror-Us-Zuksun; Kebbi State, Nigeria), present orthography.
+// Source: R. D. S. Paterson, "Nominalization and Predication in U̠t-Ma'in" (University of Oregon, 2019, open, CC BY-NC-ND), chapter 2 on the sounds, section 2.8 with a
+// table of every sound and its letter (https://scholarsbank.uoregon.edu, 1794/25259); Wikipedia "U̠t-Ma'in language" ("the letter u̠ is /ə/").
+// u̱ is the central vowel, e̱ ɛ, o̱ ɔ; e o u without a line e o u; doubled vowels long; c t͡ʃ, j d͡ʒ, y j, ' the glottal stop.
+// sh is ʃ: not in the table, but written so in the texts of the same work beside their transcription. n is ŋ before k g (2.5.7).
+// l is a variant of r and is read l where it is written. An h or ʔ that ends a word in citation is not written by the source in running speech and is not added.
+// Hidden: tone, three levels that tell words apart, never written. A mark, if there is one, is read. No source speaks of a word stress.
+// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "ut-Ma'in", and Paterson 3.4.1: by twenties (u̱r-shik 20, u̱t-shik u̱t-yu̱u̱r 40);
+// from 100 with ko̱k as U̠t-Ma'in texts write it (u-ko̱k u-gan 100, u̱t-ko̱k u̱t-yu̱u̱r 200).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = U̠t-Ma'in
+alias = gel-ng fakai fakkanci fakanci
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u ɛ ɔ ə
+C = b c d f g h j k l m n p r s t v w y z
+
+[pre]
+[’ʼ‘`ꞌ] > '
+[̠̲] > ̱
+[ḇ] > b
+[ḏ] > d
+[ṯ] > t
+[ḵ] > k
+[ṟ] > r
+[ḻ] > l
+[ṉ] > n
+[ẕ] > z
+é̱ > ɛ1
+è̱ > ɛ3
+ó̱ > ɔ1
+ò̱ > ɔ3
+ú̱ > ə1
+ù̱ > ə3
+e̱ > ɛ
+o̱ > ɔ
+u̱ > ə
+̱ > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+ń > n1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+a1a1 > aa1
+a1a3 > aa13
+a3a1 > aa31
+a3a3 > aa3
+e1e1 > ee1
+e1e3 > ee13
+e3e1 > ee31
+e3e3 > ee3
+i1i1 > ii1
+i1i3 > ii13
+i3i1 > ii31
+i3i3 > ii3
+o1o1 > oo1
+o1o3 > oo13
+o3o1 > oo31
+o3o3 > oo3
+u1u1 > uu1
+u1u3 > uu13
+u3u1 > uu31
+u3u3 > uu3
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ3 > ɛɛ13
+ɛ3ɛ1 > ɛɛ31
+ɛ3ɛ3 > ɛɛ3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ3 > ɔɔ13
+ɔ3ɔ1 > ɔɔ31
+ɔ3ɔ3 > ɔɔ3
+ə1ə1 > əə1
+ə1ə3 > əə13
+ə3ə1 > əə31
+ə3ə3 > əə3
+a1a > aa1
+a3a > aa3
+e1e > ee1
+e3e > ee3
+i1i > ii1
+i3i > ii3
+o1o > oo1
+o3o > oo3
+u1u > uu1
+u3u > uu3
+ɛ1ɛ > ɛɛ1
+ɛ3ɛ > ɛɛ3
+ɔ1ɔ > ɔɔ1
+ɔ3ɔ > ɔɔ3
+ə1ə > əə1
+ə3ə > əə3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+ə > ə
+əə > əː
+' > ʔ
+' > 0 / #_
+' > 0 / _#
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+// letters of foreign names only
+q > k
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+1: cu̱u̱n;
+2: yu̱u̱r;
+3: tu̱t;
+4: naas;
+5: tan;
+6: shishin;
+7: ta'er;
+8: eer;
+9: jwu̱u̱r;
+10: o̱p;
+11: o̱p u̱ >%u>;
+20: u̱r-shik;
+21: u̱r-shik u-gan;
+22/20: u̱r-shik u̱ >%u>;
+40/20: u̱t-shik u̱t-<<[ u̱ >%u>];
+100: u-ko̱k u-gan[ >%r>];
+200: u̱t-ko̱k u̱t-<<[ >%r>];
+1000: u̱t-ko̱k u̱t-o̱p[ >%r>];
+2000: u̱t-ko̱k u̱t-o̱p u̱t-<<[ >%r>];
+%u
+1: gan;
+2: =%card=;
+%r
+1: u̱ =%u=;
+20: =%card=;
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,98 @@
+// Somba-Siawari or Burum-Mindik (Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Burum language" (table of letters and sounds, after S. Olkkonen 1994); XPF Corpus, "Somba-Siawari" (the same, allophones, after S. Olkkonen 1985, 1994 and E. Gasaway 1997);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Burum-Mindik" (S. Olkkonen: number words in IPA and partly in the spelling).
+// ö is a rounded central vowel ɵ, q kʷ, gw ɡʷ, j d͡z, z t͡s, h ɣ and at the start of a word h; w is β before e and i. w r h between vowels, the weak forms of p t k, are read as written.
+// The stress is not described there: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
+name = Somba-Siawari
+alias = somba-siawari burum burum-mindik mindik somba siawari
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u ö
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+
+[map]
+a > ɑ
+e > e
+i > i
+o > o
+ö > ɵ
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+h > ɣ
+h > h / #_
+j > d͡z
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+q > kʷ
+r > r
+s > s
+t > t
+w > w
+w > β / _[ei]
+y > j
+z > t͡s
+- > 0
+// letters that occur only in names and loanwords
+c > k
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mohot
+2: yahöt
+3: karöbut
+4: kihuwet
+5: börö kun
+6/5: aŋgölikep >>
+10: börö yahöt
+11/10: börö yahöt köna aŋgölikep >>
+15: börö yahöt köna kun
+16/5: börö yahöt köna kun aŋgölikep >>
+20: köna börö körek
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

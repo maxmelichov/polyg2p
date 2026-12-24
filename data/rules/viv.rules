@@ -1,0 +1,106 @@
+// Iduna (Goodenough Island, Milne Bay, Papua New Guinea), the spelling of the Bible.
+// Sources: Wikipedia "Iduna language" (after Sampson and Huckett 1965: table of letters and sounds, allophones); XPF Corpus, "Iduna" (letters and rules after the same and Lucht 1992);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Iduna" (J. Huckett).
+// ꞌ is ʔ, e o are ɛ ɔ. A consonant and w before a vowel are one rounded consonant. d before a final i is tʰ. t before e and i is already written s.
+// Stress is not described in the sources opened: none is marked.
+// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Iduna
+alias = iduna vivigani vivigana
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ʼ > ꞌ
+’ > ꞌ
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+bw > bʷ
+d > d
+d > tʰ / _i#
+f > f
+fw > fʷ
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+s > s
+t > t
+v > v
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: saꞌeyana
+2: luhei
+3: tohiye
+4: laufuli
+5: nimada fafalatamo
+6: nimada fafalatamo saꞌeyana
+7: nimada fafalatamo luhei
+8: nimada fafalatamo tohiye
+9: nimada fafalatamo laufuli
+10: nimada fafalaluga
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	དང་		CLDR 50 common/main/dz.xml
+date_order	ymd	from the long pattern	CLDR 50 common/main/dz.xml
+date_form	[སྤྱི་ལོ་{year} ]{month} ཚེས་ {d}		CLDR 50 common/main/dz.xml
+months	ཟླ་དངཔ་;ཟླ་གཉིས་པ་;ཟླ་གསུམ་པ་;ཟླ་བཞི་པ་;ཟླ་ལྔ་པ་;ཟླ་དྲུག་པ;ཟླ་བདུན་པ་;ཟླ་བརྒྱད་པ་;ཟླ་དགུ་པ་;ཟླ་བཅུ་པ་;ཟླ་བཅུ་གཅིག་པ་;ཟླ་བཅུ་གཉིས་པ་		CLDR 50 common/main/dz.xml
+weekdays	མིར་=གཟའ་མིག་དམར་;ལྷག་=གཟའ་ལྷག་པ་;ཕུར་=གཟའ་ཕུར་བུ་;སངས་=གཟའ་པ་སངས་;སྤེན་=གཟའ་སྤེན་པ་;གཟའ་ཉི་མ་=གཟའ་ཉི་མ་;གཟའ་ཟླ་བ་=གཟའ་ཟླ་བ་	Monday and Sunday have no short form: ཟླ་ and ཉི་ are also month and day	corrected: short forms that are other words; CLDR 50 common/main/dz.xml
+time_form	ཆུ་ཚོད་ {h} སྐར་མ་ {m}		CLDR 50 common/main/dz.xml
+duration_form	ཆུ་ཚོད་ {h} སྐར་མ་ {m}		CLDR 50 common/main/dz.xml
+usd	ཡུ་ཨེས་ ཌོ་ལར		CLDR 50 common/main/dz.xml
+eur	ཡུ་རོ༌དངུལ་		CLDR 50 common/main/dz.xml
+gbp	བྲི་ཊིཤ་ པ་འུནཌ་ ཨིས་ཊར་ལིང		CLDR 50 common/main/dz.xml

@@ -1,0 +1,124 @@
+// Lau (north Malaita, Solomon Islands). Doubled vowels are long. The apostrophe or ꞌ is the glottal stop.
+// Sources: Wikipedia "Lau language (Malaita)", sounds with their letters; D. Tryon, "Lau", in: Comparative Austronesian Dictionary (1995), page at
+// archive.org/details/rosettaproject_llu_phon-1; C. E. Fox, Lau Dictionary (1974, Pacific Linguistics C-25), preface.
+// w is ŋʷ in the north and w in the south: w is written here. h is s for some mainland speakers.
+// Not in the spelling: most publications leave out the glottal stop, and many the length of vowels (preface of Fox); what is not written is not read.
+// No description of word stress was found, so none is written. Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Lau"; hundreds and tens follow each other without a word between them, as tens and units do. Zero is Pijin siro.
+name = Lau
+alias = lau-malaita
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+b > b
+d > d
+f > f
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+r > r
+s > s
+t > t
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+q > k
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: eta
+2: rua
+3: olu
+4: fai
+5: lima
+6: ono
+7: fiu
+8: kwalu
+9: sikwa
+10: tangafulu
+11: akwala >>
+20: <%t< akwala[ >>]
+100: te talange[ >>]
+200: <%t< talange[ >>]
+1000: te tooni[ >>]
+2000: <%t< tooni[ >>]
+1000000: =%pure=
+%t
+1: te
+2: ro
+3: =%card=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,280 @@
+// Alaba (Halaba, Alaaba, Kabeena; Ethiopia) in the Ethiopic script.
+// Sources, read 2026-12-23: https://ru.wikipedia.org/wiki/Алаба-кабеена: the table of the letters with six orders, ä u i a e o, and ዐ as ʔ.
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Alaba.htm (data of G. Schneider-Blum): the sounds, five vowels a e i o u, short and long, and the
+// number words in IPA, which stand in published texts as መቱ matú 1, ለሙ lamú 2, ሾሎ ʃɔːlú 4, ኦንቱ ʔɔntú 5, ለመለ lamalá 7, ቶነ ለሙ tɔnáa lamú 12, ሰጁ sad͡ʒd͡ʒú 30, ጥብተ tʼebbíta 100.
+// So the first order (ä) is a like the fourth. e o are ɛ ɔ in that source, given as e o here. The script shows neither long vowels nor long consonants.
+// The sixth order is missing in the table, but one letter in four of the texts is of it. It is read as in the table for Kambaata, the nearest relative
+// (the common value of the script; no source for Alaba gives it), with i for ɨ, which Alaba does not have. Where it is nothing is our own rule: at the end of a word, and between VC and CV.
+// አ, also missing, is ʔ as there; ኘ ɲ, ሐ ሠ ኸ ኀ h s h h, ጸ ፀ sʼ, ቨ v, in names and loans, are the common values of the script.
+// Not in the spelling: the pitch accent.
+// Numbers: the list has 1 to 29, the tens, 100, 200, 1000 and 2000, but not how 31 to 99 and the rest of a hundred are joined, and no zero: digits are read in Amharic (our choice, no source for the language says so).
+name = Alaba
+alias = halaba alaaba kabeena
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = h l m r s ʃ kʼ b v t t͡ʃ n ɲ ʔ k w z ʒ j d d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ f p
+V = a e i o u I
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > la
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > ha
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > ma
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > sa
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > ra
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > sa
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃa
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼa
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > ba
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቨ > va
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ተ > ta
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃa
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ኀ > ha
+ኁ > hu
+ኂ > hi
+ኃ > ha
+ኄ > he
+ኅ > hI
+ኆ > ho
+ነ > na
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲa
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+አ > ʔa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > ka
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ኸ > ha
+ኹ > hu
+ኺ > hi
+ኻ > ha
+ኼ > he
+ኽ > hI
+ኾ > ho
+ወ > wa
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʔa
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔI
+ዖ > ʔo
+ዘ > za
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዠ > ʒa
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+የ > ja
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > da
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ጀ > d͡ʒa
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡa
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼa
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጨ > t͡ʃʼa
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼa
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼa
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፀ > sʼa
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fa
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > pa
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+
+[post]
+// the sixth order
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > i
+
+[stress]
+none

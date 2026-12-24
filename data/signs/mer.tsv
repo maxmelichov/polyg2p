@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/mer.rules
+amp	na		data/rules/mer.rules
+date_order	dmy		CLDR 50 common/main/mer.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/mer.xml
+months	Januarĩ;Feburuarĩ;Machi;Ĩpurũ;Mĩĩ;Njuni;Njuraĩ;Agasti;Septemba;Oktũba;Novemba;Dicemba		CLDR 50 common/main/mer.xml
+weekdays	MRA=Muramuko;WAI=Wairi;WET=Wethatu;WEN=Wena;WTN=Wetano;JUM=Jumamosi;KIU=Kiumia		CLDR 50 common/main/mer.xml
+usd	Dola ya Amerika		CLDR 50 common/main/mer.xml
+eur	Yuro		CLDR 50 common/main/mer.xml
+gbp	Paũndi ya Ngeretha		CLDR 50 common/main/mer.xml

@@ -1,5 +1,6 @@
 // Fijian (Na vosa Vakaviti), the standard based on Bau.
-// Sources: Wikipedia "Fijian language" (phonology, stress, orthography); omniglot.com, numbers in Fijian.
+// Sources: Wikipedia "Fijian language" (phonology, stress, orthography); numbers: Wiktionary, number list for Fijian, and A. Pawley in
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (na drau, na udolu).
 // b d q dr are prenasalised stops and written mb nd ŋɡ ɳɖ here; c is ð, g is ŋ, v is β, j is t͡ʃ; ti, di are t͡ʃi, nd͡ʒi.
 // Vowel length is phonemic but not written in ordinary texts (macrons only in dictionaries and grammars).
 name = Fijian
@@ -8,6 +9,7 @@ script = Latn
 gold = wikt_fj
 status = indicative
 apostrophe = ʼ
+marks = āēīōū
 decimal = pointe
 thousands = ,
 minus = kautani
@@ -17,6 +19,60 @@ V = a e i o u ā ē ī ō ū á é í ó ú
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
+
+[unmarked]
+// words typed without macron and glottal stop (tools/polynesian_marks.py)
+aya > ayā
+batabata > batabatā
+bibi > bībī
+cawaki > cāwaki
+ci > cī
+co > cō
+dena > dēna
+dra > drā
+drodro > drōdrō
+drodrova > drōdrōva
+ga > gā
+gi > gī
+io > īo
+kakana > kākana
+kava > kavā
+kawalu > kāwalu
+kemuni > kemunī
+kilakila > kilakilā
+koko > kokō
+lamawa > lāmawa
+lomalagi > lomālagi
+madua > māduā
+masima > māsima
+matadravu > matādravu
+mawi > mawī
+qiqo > qiqō
+rarama > rārama
+sautu > sautū
+senico > sēnicō
+tata > tatā
+tu > tū
+vaca > vāca
+vakabogiva > vakabogivā
+vakadena > vakadēna
+vakaisa > vakaisā
+vakaososotaka > vakaosōsotaka
+vakatakila > vakatākilā
+vakava > vakavā
+vakavuvu > vakavūvū
+vakilakila > vākilakilā
+vavaku > vāvaku
+viritalawalawa > viritālawalawa
+voleka > vōleka
+vu > vū
+vunikau > vūnikau
+wa > wā
+wanono > wānono
+wawa > wāwā
+wi > wī
+yarua > yārua
+yatolu > yātolu
 
 [map]
 a > a
@@ -148,3 +204,11 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: no source found for this language, borrowed: the English words in the Fijian spelling
+km = kilomita
+m = mita
+kg = kilokaramu
+g = karamu
+l = lita

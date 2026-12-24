@@ -1,0 +1,162 @@
+// Nyole (Lunyole, Butaleja in Uganda).
+// Sources: https://ncdc.go.ug/wp-content/uploads/2025/06/LUNYOLE-STANDARDIZED-ORTHOGRAPHY-GUIDE-Book_Web-file.pdf (the spelling guide of the Lunyole Language
+// Board, 2023: letters, length, l and r, tone, numbers); https://en.wikipedia.org/wiki/Nyole_language_(Uganda) (table of the sounds), both read 2026-12-23.
+// bb is "the hard b", so the plain b is the other labial of the table, β; after m it is a stop (mb is one of the prenasalized
+// stops). r is ɾ. h is x: Wikipedia writes oxu- for the prefix the guide writes ohu-. f is f as in the guide; Wikipedia has ɸ.
+// z and v stand in borrowed words only. The source gives ŋ before g and ɲ before j; before k and c, of which it says nothing, n takes the place of the consonant as well.
+// hy (hyaagi) is a letter of the guide without a value there: h and y are read.
+// "Lunyole is not a stress language": no stress. Tone is not written and not shown.
+// Numbers: rules 30 to 33 of the guide. Not in it, and built here like their neighbours: 900 (bihumi mwenda), 6000 and 8000 (ekumi mukaaga,
+// ekumi munaana). For a million the guide has two words; the one of rule 32 (hahayire, obuhayire) is used.
+name = Nyole
+alias = lunyole nyole
+script = Latn
+thousands = ,
+numbers = en-gb
+status = unmeasured
+
+[classes]
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+b > b / m_
+bb > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > x
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _g
+n > ɲ / _j
+n > ŋ / _k
+n > ɲ / _c
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+' > 0
+’ > 0
+ʼ > 0
+
+[stress]
+none
+
+[num]
+%spellout
+0: nooti
+1: ndala
+2: ebiri
+3: edatu
+4: ene
+5: etaanu
+6: mukaaga
+7: musaafu
+8: munaana
+9: mwenda
+10: ehumi[ >%n>]
+20: amahumi abiri[ >%n>]
+30: amahumi adatu[ >%n>]
+40: amahumi ane[ >%n>]
+50: amahumi ataanu[ >%n>]
+60: nkaaga[ >%n>]
+70: nsaafu[ >%n>]
+80: cinaana[ >%n>]
+90: cenda[ >%n>]
+100: cihumi[ >%n>]
+200: bihumi bibiri[ >%n>]
+300: bihumi bidatu[ >%n>]
+400: bihumi bine[ >%n>]
+500: bihumi bitaanu[ >%n>]
+600: lukaaga[ >%n>]
+700: lusaafu[ >%n>]
+800: lunaana[ >%n>]
+900: bihumi mwenda[ >%n>]
+1000: lukumi[ >%n>]
+2000: ekumi <<[ >%n>]
+7000: hasaafu[ >%n>]
+8000: ekumi <<[ >%n>]
+9000: kenda[ >%n>]
+10000: omutwalo mulala[ >%n>]
+20000/10000: emitwalo <%t<[ >%n>]
+1000000: hahayire[ >%n>]
+2000000: obuhayire <%b<[ >%n>]
+1000000000: bbilioni <<[ >%n>]
+// "and" with the number behind it
+%n
+1: nandala
+2: nebiri
+3: nedatu
+4: nene
+5: netaanu
+6: na =%spellout=
+10: nehumi[ >>]
+20: nabiri[ >>]
+30: nadatu[ >>]
+40: nane[ >>]
+50: nataanu[ >>]
+60: na =%spellout=
+200: na bibiri[ >>]
+300: na bidatu[ >>]
+400: na bine[ >>]
+500: na bitaanu[ >>]
+600: na =%spellout=
+2000: nekumi <%spellout<[ >>]
+7000: na hasaafu[ >>]
+8000: nekumi <%spellout<[ >>]
+9000: na kenda[ >>]
+10000: nomutwalo mulala[ >>]
+20000/10000: nemitwalo <%t<[ >>]
+1000000: na =%spellout=
+// tens of thousands
+%t
+2: =%spellout=
+20: abiri[ >%n>]
+30: adatu[ >%n>]
+40: ane[ >%n>]
+50: ataanu[ >%n>]
+60: =%spellout=
+// millions
+%b
+2: bubiri
+3: budatu
+4: bune
+5: butaanu
+6: =%spellout=
+10: ehumi[ >%nb>]
+20: abiri[ >%nb>]
+30: adatu[ >%nb>]
+40: ane[ >%nb>]
+50: ataanu[ >%nb>]
+60: nkaaga[ >%nb>]
+70: nsaafu[ >%nb>]
+80: cinaana[ >%nb>]
+90: cenda[ >%nb>]
+100: =%spellout=
+%nb
+1: na halala
+2: na bubiri
+3: na budatu
+4: na bune
+5: na butaanu
+6: =%n=

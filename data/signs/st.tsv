@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	e lekana le		data/rules/st.rules
+plus	ho eketsa		data/rules/st.rules
+minus	ho tlosa		data/rules/st.rules
+percent	diphesente		data/rules/st.rules
+deg	dikgato		data/rules/st.rules
+amp	le		data/rules/st.rules
+range	ho isa ho		data/rules/st.rules
+decimal	ntlha		data/rules/st.rules
+months	Pherekgong;Hlakola;Hlakubele;Mmesa;Motsheanong;Phupjane;Phupu;Phato;Lwetse;Mphalane;Pudungwana;Tshitwe		CLDR 50 common/main/st.xml
+weekdays	Mma=Mantaha;Bed=Labobedi;Rar=Laboraro;Ne=Labone;Hla=Labohlano;Moq=Moqebelo;Son=Sontaha		CLDR 50 common/main/st.xml
+usd	didolara		data/rules/st.rules
+eur	diuro		data/rules/st.rules
+gbp	diponto		data/rules/st.rules

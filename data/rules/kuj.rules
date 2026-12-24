@@ -1,0 +1,103 @@
+// Kuria (Igikuria; Tanzania, Kenya), the Latin alphabet of Kenya.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kuria_language, "Alphabet": a sound for every letter: b β, g ɣ, ch t͡ʃ, r ɾ, rr r, ng' ŋ, ë ɛ, ö ɔ; "Phonology": mb nd ng are prenasalised stops; all vowels
+// can be long (a doubled letter). Tanzanian texts write e and o for ɛ and ɔ as well, and bh th for b t: bh is read β, th t.
+// Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kuria.htm, a list in a rough spelling without ɛ ɔ: 1 to 30, the tens, 100, 200, 1000, 2000, with bh gh th kh as b g t k of the
+// alphabet here and lemwe as remwe (the alphabet has no l). e and o in them are not certain. "na" behind hundreds and thousands and the plain counting word for 3 to 9 hundred are our guess.
+// No word for zero was found.
+// 0 is read in Swahili; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Swahili.
+name = Kuria
+alias = igikuria ikikuria kikuria
+script = Latn
+numbers = sw
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+V = a e ë i o ö u
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+b > β
+bh > β
+ch > t͡ʃ
+d > d
+e > e
+ë > ɛ
+f > f
+g > ɣ
+gh > ɣ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kh > k
+l > l
+m > m
+n > n
+ny > ɲ
+ng' > ŋ
+mb > mb
+nd > nd
+ng > ŋɡ
+o > o
+ö > ɔ
+p > p
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > t
+u > u
+v > v
+w > w
+y > j
+z > z
+aa > aː
+ee > eː
+ëë > ɛː
+ii > iː
+oo > oː
+öö > ɔː
+uu > uː
+ɛ > ɛ
+ɔ > ɔ
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: imwe
+2: ibere
+3: isato
+4: inyei
+5: isano
+6: isansaba
+7: muhungate
+8: inyanyei
+9: kenda
+10: ikumi[ na >>]
+20: merongo ebere[ na >>]
+30: merongo esato[ na >>]
+40: merongo enyei[ na >>]
+50: merongo esano[ na >>]
+60: merongo esansaba[ na >>]
+70: merongo muhungate[ na >>]
+80: merongo inane[ na >>]
+90: merongo kenda[ na >>]
+100: igana remwe[ na >>]
+200: amangana ambere[ na >>]
+300: amangana <<[ na >>]
+1000: egekwe kemwe[ na >>]
+2000: ibikwe ebibere[ na >>]
+3000: ibikwe <<[ na >>]
+10001: =%none=
+11000/1000: ibikwe <<

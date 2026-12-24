@@ -1,0 +1,117 @@
+// Urim (East Sepik and Sandaun Provinces, Papua New Guinea), the spelling of the New Testament.
+// Sources: "Urim phonology" (Workpapers in Papua New Guinea Languages 31; Rosetta Project, archive.org: table of phonemes, sounds and letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Urim" (P. Luoma, 2008, R. Hemmilä, 2010: number words and notes on kg pm tn).
+// pm tn kg are nasals that begin with a stop, without voice at the end of a word. p t k are voiced after a nasal. A vowel can also be long; the spelling does not show it.
+// j is not in the table. It stands at the end of words in texts of the Kalpm dialect (wrij, wampomit wampomwrij) where the main dialect has s (wris); by the phonology /s/ varies freely with t͡ʃ. It is read s.
+// Numbers: the forms of the New Testament in the main dialect, which are those of Chan's list written as words.
+name = Urim
+alias = urim kalp
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+h > h
+j > s
+k > k
+k > ɡ / [mn]_
+k > ɡ / ng_
+kg > k ŋ
+kg > k ŋ̥ / _#
+kng > k ŋ
+kng > k ŋ̥ / _#
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+p > b / [mn]_
+p > b / ng_
+pm > p m
+pm > p m̥ / _#
+r > r
+s > s
+t > t
+t > d / [mn]_
+t > d / ng_
+tn > t n
+tn > t n̥ / _#
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: wris
+2: wekg
+3: wraur
+4: wikgwikg
+5: wampwomis
+6: wampwomis wampwompwris
+7: wampwomis wampwompwekg
+8: wampwomis wampwompwraur
+9: wampwomis wampwompwikgwikg
+10: wampwam
+11: wampwam yikakwris
+12: wampwam yikakwekg
+13: wampwam yikakwraur
+14: wampwam yikak wikgwikg
+15: wampwam yikakwomis
+16: wampwam yikakwomis yikakwompwris
+17: wampwam yikakwomis yikakwompwekg
+18: wampwam yikakwomis yikakwompwraur
+19: wampwam yikakwomis yikakwompwikgwikg
+20/20: kamel <<[ tuwek >>]
+400: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

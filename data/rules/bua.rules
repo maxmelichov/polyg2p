@@ -1,7 +1,7 @@
 // Buryat (literary, Khori base), Cyrillic. Written from published descriptions:
 // en.wikipedia.org/wiki/Buryat_language (Poppe 1960, Svantesson et al. 2005, Walker 1997 cited there).
 // The spelling writes length and the short vowels of all syllables. Not shown: the diphthongs that are long front vowels
-// (ай ɛː, ой œː, эй eː), uvular ɢ ʁ χ in back words, final n as ŋ, reduced short vowels after the first syllable (written
+// (ай ɛː, ой œː, эй eː), reduced short vowels after the first syllable (written
 // in full here), devoicing, the stress: the last long vowel before the last syllable, else a long last one, else the first.
 // Palatal consonants stand before и and in Cь, Cя Cё Cю. у ү are ʊ u, э is e, as in the Khalkha module mn.
 name = Buryat
@@ -11,10 +11,21 @@ gold = bua_cyrl_broad bua_cyrl_narrow
 status = indicative
 minus = минус
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ö Ö h
+HC = а е о р с х ү к м т ё А Е О Р С Х Ү К М Т Н В Ё ө Ө һ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 BV = а о у я ё ю
 FV = э е ө ү
 L = а о у ы и я ё ю э е ө ү
+LV = а о у ы и я ё ю э е ө ү
+// letters of Russian loans only
+LN = к в ф ц ч щ
 CC = б в г д ж з й к л м н п р с т ф х һ ц ч ш щ ь ъ
 V = a aː ɔ ɔː ʊ ʊː u uː ɵ ɵː e eː i iː ɨː ɛː œː ʊi̯ ə
 VL = aː ɔː ʊː uː ɵː eː iː ɨː ɛː œː ʊi̯
@@ -30,6 +41,8 @@ h > һ
 γ > ү
 y > ү
 ѳ > ө
+// the stressed vowel of a Russian loan is long, which only a few loans write (бааза, ээрэ, хоор): endings that tell the stress
+0 > ¤ / {LV}_{CC}+ик[аэоы] | {LV}_й?{CC}?ци | #{CC}*{LN}{CC}*{LV}_{CC}+# | #{CC}*{LV}_{CC}*{LN}{CC}*#
 // Cя Cё Cю Cе: a palatal consonant and the plain vowel
 я > ьа / {CC}_
 ё > ьо / {CC}_
@@ -39,6 +52,7 @@ y > ү
 ь > 0 / [шжчщ]_
 
 [map]
+¤ > ː
 а > a
 аа > aː
 ай > ɛː
@@ -46,8 +60,9 @@ y > ү
 яй > jɛː
 б > b
 в > v
-г > ɢ / _{BV} | {BV}_ | _{CC}{BV}
+// ʁ between back vowels (яагааб jaːʁaːp), else ɢ in back words (гар, хог): Poppe 1960, p. 11, in en.wikipedia.org Buryat_language
 г > ʁ / {BV}_{BV}
+г > ɢ / _{BV} | {BV}_ | _{CC}{BV}
 г > ɡ
 д > d
 е > je
@@ -134,6 +149,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

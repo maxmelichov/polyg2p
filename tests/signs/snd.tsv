@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/snd.tsv; number words: data/rules/snd.rules)
+1	7 + 8 = 15	ست واڌو اٺ بَرابَرِ پَندرَنهَن	rows plus eq
+1	25%	پَنجَوِيهه سيڪِڙو	rows percent
+1	50%	پَنجاهُ سيڪِڙو	rows percent
+1	20 ± 3	وِيهه واڌو ڪاٽو ٽي	rows pm
+1	25 < 12	پَنجَوِيهه ٻارَنهَن کان ننڍو	rows lt
+1	25 > 5	پَنجَوِيهه پنج کان وڏو	rows gt
+1	5 × 3	پنج ضرب ٽي	rows times
+1	15 ÷ 3	پَندرَنهَن ونڊ ٽي	rows div
+1	#7	نمبر ست	rows hash
+1	3 & 5	ٽي ۽ پنج	rows amp
+4	3.5	ٽي اَعشارِيو پنج	rows decimal
+4	12.7	ٻارَنهَن اَعشارِيو ست	rows decimal
+9	5 €	پنج يورو	rows eur
+9	20 €	وِيهه يورو	rows eur

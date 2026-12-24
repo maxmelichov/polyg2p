@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/smn.tsv; number words: data/rules/smn.rules)
+9	12M	kyehtnubáloh miljovn	rows million_abbr
+9	8 €	käävci euro	rows eur
+10	25 oKr.	kyehtlov-vittâ Ovdil Kristus šoddâm	rows abbr

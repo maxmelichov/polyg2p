@@ -1,0 +1,126 @@
+// Uduk (Twʼampa; Sudan, South Sudan, Ethiopia), the orthography of 1956 used in the Bible and the primers.
+// Source: Don Killian 2015, "Topics in Uduk Phonology and Morphosyntax" (Helsinki), 2.1 (alphabet with IPA values), 2.3.6 (nasals,
+// rounding of velars), 2.4 (vowels). Wikipedia "Uduk language" for the sounds.
+// ’ before a letter makes it an ejective (’p ’t ’th ’c ’k) or an implosive (’b ’d), a line below makes it aspirated (p̱ ṯ ṯẖ c̱ ḵ);
+// th dh are dental, sh ʃ, ny ɲ, j ɟ, / the glottal stop. e o are ɛ ɔ. Consonant + w is rounded.
+// k ḵ ’k g ŋ before o in an open syllable are rounded and the vowel is o (written here at the end of a word only).
+// m n before a consonant at the start of a word are syllables. Tone is not in the spelling and is not written.
+// The spirant and unreleased sounds inside and at the end of words are not written: the source has them in free variation.
+// Numbers: Killian and W. James in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), twenties (is = body);
+// there is no word for 0; what is not given there (31 to 39, 101 to 199, 201 to 999) is built by the same rule. Many speakers use Arabic or English numbers above ten.
+// 0 and the numbers without words here are read in Arabic; this is our choice, no source for the language says so.
+name = Uduk
+alias = twampa udu-sd
+status = unmeasured
+script = Latn
+thousands = ,
+numbers = ar
+apostrophe = ʼ always
+
+[classes]
+V = a e i o u
+K = k kʰ kʼ ɡ ŋ
+KW = kʷ kʰʷ kʼʷ ɡʷ ŋʷ
+P = p pʰ pʼ b ɓ t tʰ tʼ d ɗ t̪ t̪ʰ t̪ʼ d̪ c cʰ cʼ ɟ s ʃ m n ɲ
+PW = pʷ pʰʷ pʼʷ bʷ ɓʷ tʷ tʰʷ tʼʷ dʷ ɗʷ t̪ʷ t̪ʰʷ t̪ʼʷ d̪ʷ cʷ cʰʷ cʼʷ ɟʷ sʷ ʃʷ mʷ nʷ ɲʷ
+S = a ɛ i ɔ u
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+\/ > ʔ / {letter}_
+
+[pre]
+̱̱ > ̱
+ẖ > ẖ
+t̲h̲ > ṯẖ
+t͟h > ṯẖ
+
+[map]
+a > a
+b > b
+ʼb > ɓ
+c > c
+c̱ > cʰ
+ʼc > cʼ
+d > d
+ʼd > ɗ
+dh > d̪
+e > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > ɟ
+k > k
+ḵ > kʰ
+ʼk > kʼ
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+o > ɔ
+p > p
+p̱ > pʰ
+ʼp > pʼ
+r > r
+s > s
+sh > ʃ
+t > t
+ṯ > tʰ
+ʼt > tʼ
+th > t̪
+ṯẖ > t̪ʰ
+ṯẖ > t̪ʰ
+ṯh > t̪ʰ
+ṯh > t̪ʰ
+ʼth > t̪ʼ
+u > u
+w > w
+y > j
+v > v
+z > z
+ʔ > ʔ
+ʼ > ʔ
+// letters that occur only in names and loanwords
+q > k
+x > ks
+
+[post]
+n > ŋ / _[kɡ]
+{K}w > {KW} / _{S}
+{P}w > {PW} / _{S}
+{K}ɔ > {KW}o / _#
+{KW}ɔ > {KW}o / _#
+m > m̩ / #_({P}|{K}|{PW}|{KW}|l|r|h|w|j)
+n > n̩ / #_({P}|{K}|{PW}|{KW}|l|r|h|w|j)
+
+[stress]
+none
+
+[num]
+%card
+1: ʼdeʔ
+2: suʔ
+3: kwara
+4: doŋon
+5: mudheʼd
+6/5: mudheʼd pe >>
+10: ʼkumeʼd
+11: ʼkumeʼd i pe >%rest>
+20/20: is <<[ i pe >%rest>]
+100/20: is i <<[ i pe >%rest>]
+201: =%none=
+1000: alip̱ <<[ i pe >%rest>]
+%rest
+1: ʼdeʔ
+2: suʔ
+3: kwara
+4: doŋon
+5: mudheʼd
+6/5: pe >%card>
+10: =%card=
+11: ʼkumeʼd i pe >%rest>
+20: =%card=

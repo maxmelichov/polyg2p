@@ -1,5 +1,5 @@
 // Gothic (Biblical Gothic, 4th century), in the Gothic alphabet and in the usual Latin transliteration.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
+// Letter values: Ukrainian Wikipedia "Готська абетка" and "Готська мова" (also: stress on the first syllable); checked against the dev part of
 // got_goth_broad and got_goth_narrow.
 // What the spelling does not show, and what this file does:
 // - ai au are [ɛ ɔ] before r h ƕ and [ɛː ɔː] elsewhere (transliterations with aí ái aú áu are read by their accents)
@@ -64,6 +64,8 @@ w > y / #[bdgkhlmnprsþ]_[bdfgklmnprstþ]
 [map]
 a > a
 a > aː / #(ga|bi|at|and|fra|us|ana|du)?(br|þ|h|f)_h
+// the ending -āreis: laisareis (Wiktionary, Proto-Germanic *-ārijaz)
+a > aː / {V}{C}+_reis#
 aa > a a
 aai > a ɛː
 aau > a ɔː
@@ -81,8 +83,8 @@ ai > ɛː / #(ga|us|ana|and)?(m|r|s)_r
 ai > a i / _a
 aei > a iː
 au > ɔː
-au > ɔ / _[hr]
 au > ɔː / h_h
+au > ɔ / _[hr]
 b > b
 c > k
 d > d
@@ -114,7 +116,7 @@ s > s
 t > t
 u > u
 v > w
-u > uː / (br|hr)_(k|þ) | #þ_[s#] | #j_[sz] | (ga|bi|us|#)r_n | #_[th] | l_k | #b_a
+u > uː / (br|hr)_(k|þ) | #þ_# | #þ_sund | #j_[sz] | (ga|bi|us|#)r_n | #_[th] | l_k | #b_a
 w > w
 x > k s
 y > y

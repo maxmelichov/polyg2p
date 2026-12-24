@@ -1,0 +1,181 @@
+// Naro (Nharo; Botswana, Namibia; Khoe), the spelling of H. Visser's Naro Dictionary (2001), which the Bible text also uses.
+// Sources: Wikipedia "Naro language" (letter beside every sound, clicks, length, nasal and pharyngeal vowels, tone marks, numbers; after Visser 2001 and
+// A. Miller 2011); Portuguese Wikipedia "Língua naro" (the same letters; j and v are not used).
+// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ, tc palatal ǂ; d before is voice, n nasal, h aspiration, ' the glottal closure with nasal air
+// (ŋǀˀ), g the uvular release (ǀχ), g' the same ejective (ǀχʼ). g alone is x, gh is ɡ, z d͡z.
+// Tone: acute high ˥, grave low ˩, no mark mid ˧ (the page: the mid tone is not represented); each vowel with its own mark, a double
+// vowel with one tone is one long vowel. ḿ ǹ carry tone too. An underlined vowel is pharyngeal. The page states no word stress.
+// Not in the spelling: the slight ŋ after a long nasal vowel. l j v w y at the start are for loans.
+// Numbers: Visser's words in Wikipedia, order of parts by S. Hasselbring in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy). There is no word
+// for hundred of its own there (ten tens): from 100 on numbers are read in Tswana one by one. In speech English numbers are common from 4 on;
+// 0 is the English word.
+name = Naro
+alias = nharo naro-bw naro-na
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tn
+
+[classes]
+// marks: H high, L low, M mid, N nasal, P pharyngeal
+A = a e i o u
+
+[pre]
+['’ʻ‘ʼ] > '
+[̱̠] > P
+á > aH
+é > eH
+í > iH
+ó > oH
+ú > uH
+à > aL
+è > eL
+ì > iL
+ò > oL
+ù > uL
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ũ > uN
+ḿ > mH
+ń > nH
+ǹ > nL
+́ > H
+̀ > L
+̃ > N
+// one order of the marks: nasal, pharyngeal, tone
+HP > PH
+LP > PL
+HN > NH
+LN > NL
+PN > NP
+0 > M / {A}_~[HLNP] | {A}N_~[HLP] | {A}P_~[HL] | {A}NP_~[HL]
+// two like vowels with one tone are one long vowel; the nasal mark is written on the first
+H > : / a[NP]*_a[NP]*H | e[NP]*_e[NP]*H | i[NP]*_i[NP]*H | o[NP]*_o[NP]*H | u[NP]*_u[NP]*H
+L > : / a[NP]*_a[NP]*L | e[NP]*_e[NP]*L | i[NP]*_i[NP]*L | o[NP]*_o[NP]*L | u[NP]*_u[NP]*L
+M > : / a[NP]*_a[NP]*M | e[NP]*_e[NP]*M | i[NP]*_i[NP]*M | o[NP]*_o[NP]*M | u[NP]*_u[NP]*M
+{A} > 0 / :_
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+N > ̃
+P > ˤ
+: > ː
+H > ˥
+L > ˩
+M > ˧
+b > b
+c > ǀ
+c' > ŋǀˀ
+cg > ǀχ
+cg' > ǀχʼ
+ch > ǀʰ
+dc > ɡǀ
+nc > ŋǀ
+q > ǃ
+q' > ŋǃˀ
+qg > ǃχ
+qg' > ǃχʼ
+qh > ǃʰ
+dq > ɡǃ
+nq > ŋǃ
+x > ǁ
+x' > ŋǁˀ
+xg > ǁχ
+xg' > ǁχʼ
+xh > ǁʰ
+dx > ɡǁ
+nx > ŋǁ
+tc > ǂ
+tc' > ŋǂˀ
+tcg > ǂχ
+tcg' > ǂχʼ
+tch > ǂʰ
+dtc > ɡǂ
+ntc > ŋǂ
+d > d
+f > f
+g > x
+gh > ɡ
+h > h
+j > d͡ʒ
+k > k
+kg > k͡χ
+kg' > k͡χʼ
+kh > kʰ
+l > l
+m > m
+n > n
+n > ŋ / _k
+n > n̩ / #_n
+p > p
+ph > pʰ
+r > ɾ
+s > s
+t > t
+tg > tχ
+th > tʰ
+ts > t͡s
+ts' > t͡sʼ
+tsg > t͡sχ
+tsh > t͡sʰ
+v > v
+w > w
+y > j
+z > d͡z
+' > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+0: siro
+1: cúí
+2: cám̀
+3: nqoanà
+4: hàka
+5: koro
+6: nqáné
+7: hõò
+8: kaisà
+9: khòesí
+10: dìsí[ >>]
+20: << dìsí[ >>]
+100: =%digits=
+%digits
+0: =%spellout=
+10: << >>
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,98 @@
+// Alekano or Gahuku (Eastern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Alekano language" (E. Deibler: table of letters and sounds, glottal stop at the end of a syllable written as an acute accent, l, tone); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Alekano" (E. Deibler: number words in IPA).
+// u is ɯ, o ɤ, a ɑ, v β, g ɣ. An accent on a vowel is a glottal stop after it: ánesí ɑʔnesiʔ. l is ɽ between vowels.
+// Tone does little work in the language and is not written; no stress is marked.
+// Numbers to ten by hands, as phrases (seven "one hand gone, from the other two jumped over"); above that in Tok Pisin.
+name = Alekano
+alias = alekano gahuku gahuku-gama
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+á > ɑʔ
+e > e
+é > eʔ
+i > i
+í > iʔ
+o > ɤ
+ó > ɤʔ
+u > ɯ
+ú > ɯʔ
+g > ɣ
+h > h
+k > k
+l > l
+l > ɽ / [aeiou]_[aeiouáéíóú]
+m > m
+n > n
+p > p
+s > s
+t > t
+v > β
+z > z
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+w > w
+x > ks
+y > j
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: hamó
+2: losi
+3: losive makole
+4: losive losive
+5: ligizani lugaloke asú igo
+6: ligizani lugaloke asú oake lugaloka hamó olío molago
+7: ligizani lugaloke asú oake lugaloka losi olío molago
+8: ligizani lugaloke asú oake lugaloka losive olío molago
+9: ligizani lugaloke asú oake lugaloka losive losive olío molago
+10: ligizani lugu lugu asú igo
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

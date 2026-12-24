@@ -1,0 +1,127 @@
+// Manam (Manam Island and the coast of Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Manam language" (after Lichtenberk 1983 and Turner 1995: sounds, glides, syllable, stress); XPF Corpus, "Manam" (letters: k = ʔ, ng = ŋ; glides); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Manam" (F. Lichtenberk).
+// k is read ʔ, as most speakers have it now (older speakers k or q). i is j between vowels; o is w between vowels, at the start of a word before a, and after b m p inside a word
+// before a final a (kulemoa). Before a the vowels e i o u, and after a the vowels i u e o, belong to the same syllable.
+// Stress: on the last syllable when it ends in a nasal, else on the one before it. It is distinctive (sára 'palm', sará 'seagull'), and suffixes such as -lo leave it in place.
+// 101 to 999 and the numbers above 1,000 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Manam
+alias = manam
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+P = p b t d ɡ ʔ s z m n ŋ l ɾ j w
+
+[map]
+a > a
+e > e
+i > i
+i > j / {V}_{V}
+o > o
+o > w / {V}_{V}
+o > w / #_a
+o > w / ({V}|{C})[bmp]_a(#|-)
+u > u
+b > b
+d > d
+g > ɡ
+k > ʔ
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+z > z
+- > X
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+w > w
+x > ks
+y > j
+
+[post]
+i > i̯ / a_
+u > u̯ / a_
+e > e̯ / a_
+o > o̯ / a_
+i > i̯ / _a
+u > u̯ / _a
+e > e̯ / _a
+o > o̯ / _a
+
+[stress]
+mono = no
+-2 / _[mnŋ]Xlo#
+-3 / _{P}?{P}?(i̯|u̯|e̯|o̯)?[aeiou](i̯|u̯|e̯|o̯)?Xlo#
+-1 / _[mnŋ]#
+penult
+
+[final]
+X > 0
+
+[words]
+// loan in 1000
+tausen tˈausen
+
+[num]
+%card
+0: siro
+1: teke
+2: rua
+3: toli
+4: oati
+5: lima
+6: lima teke
+7: lima rua
+8: lima toli
+9: lima oati
+10: kulemoa[ be >>]
+20: kulemoa <<[ be >>]
+100: tamoata lima
+101: =%none=
+1000: tausen teke
+1001: =%none=
+
+[symbols]
+& = be
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

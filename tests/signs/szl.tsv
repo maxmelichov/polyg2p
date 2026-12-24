@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/szl.tsv; number words: data/rules/szl.rules)
+1	25%	dwadzieścia piyńć procynt	rows percent
+1	8%	ôziym procynt	rows percent
+1	5 × 3	piyńć razy trzi	rows times
+1	3 & 5	trzi i piyńć	rows amp
+4	3,5	trzi kōma piyńć	rows decimal
+4	12,7	dwanŏście kōma siedym	rows decimal
+5	12-18	dwanŏście do ôziymnŏście	rows range
+5	3-5	trzi do piyńć	rows range
+9	5 €	piyńć euro	rows eur
+9	20 €	dwadzieścia euro	rows eur

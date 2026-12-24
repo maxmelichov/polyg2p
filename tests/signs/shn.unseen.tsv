@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/shn.tsv; number words: data/rules/shn.rules)
+1	8%	ပႅတ်ႇ ဝၢၵ်ႈ	rows percent
+1	25 ≥ 18	သၢဝ်းႁႃႈ ယႂ်ႇလိူဝ် ႁိုဝ် ၽဵင်ႇ သိပ်းပႅတ်ႇ	rows ge
+1	25 ≤ 40	သၢဝ်းႁႃႈ လဵၵ်ႉလိူဝ် ႁိုဝ် ၽဵင်ႇ သီႇသိပ်း	rows le
+1	−12 °C	ထွၼ် သိပ်းသွင် တီႇၵရီႇသႄးသီးယႅတ်ႉ	rows minus degc
+9	8 €	ပႅတ်ႇ ယူႇရူဝ်ႇ	rows eur

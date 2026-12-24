@@ -1,0 +1,160 @@
+// Ozumacín Chinantec (Oaxaca, Mexico; also Ayotzintepec and Santiago Progreso), a language that writes its tones after the syllable.
+// Vowels: ä = [æ], ë = [ɘ], ɨ = [ɨ], ʉ = [y], ø = [ø]; a line below = nasal (not written after a nasal consonant, where there is no contrast); doubled = long, a
+// difference that is being lost. h = [ʔ], j = [h], ch = [t͡ʃ], ll = [d͡ʒ], ds = [d͡z], ng = [ŋ], ñ = [ɲ], y = [j]; ky gy = [kʲ ɡʲ], kw gw = [kʷ ɡʷ]; hy hw jy jw are [ʔ] or [h] and a glide.
+// j before l m n ñ ng makes the consonant voiceless.
+// Tones: ˈ high ˥, ˊ middle ˧, ˉ low ˩; ꜗ ꜘ ꜙ the same heights in "ballistic" syllables, which fall away steeply (written with the same letters here, so the two
+// series sound alike); rising ꜚ ˦˥, ˜ ˧˥, ˋ ˩˧. The source names the tones; the heights of the rising ones are a reading of the names.
+// Source: Wikipedia "Chinantec of Ozumacín" (tables of letters, vowels and nine tones after J. Rupp 2017, "Propuesta de convenciones para escribir el chinanteco de
+// Ozumacín", SIL México).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
+// 11:3, Matthew 18:22, 2 Corinthians 11:24; https://ebible.org/details.php?id=chzNTps), put together by the same pattern. The forms for things, not those for
+// people. 60 to 99 are fifty and the rest (sixty is fifty and ten); mil is Spanish. 13, 17 and 19 are formed like 14, 15 and 16. Zero is read in Spanish.
+name = Ozumacín Chinantec
+alias = chinanteco-ozumacin chz-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+S = l m n ɲ ŋ
+
+[text]
+ˈ > ꜛ
+˜ > ꜝ
+́ > 0
+
+[pre]
+̲ > ̱
+ʼ > 0
+
+[map]
+a > a
+aa > aː
+a̱ > ã
+a̱a̱ > ãː
+ä > æ
+ää > æː
+ä̱ > æ̃
+ä̱ä̱ > æ̃ː
+e > e
+ee > eː
+e̱ > ẽ
+e̱e̱ > ẽː
+ë > ɘ
+ëë > ɘː
+ë̱ > ɘ̃
+ë̱ë̱ > ɘ̃ː
+i > i
+ii > iː
+i̱ > ĩ
+i̱i̱ > ĩː
+ɨ > ɨ
+ɨɨ > ɨː
+ɨ̱ > ɨ̃
+ɨ̱ɨ̱ > ɨ̃ː
+o > o
+oo > oː
+o̱ > õ
+o̱o̱ > õː
+ø > ø
+øø > øː
+ø̱ > ø̃
+ø̱ø̱ > ø̃ː
+u > u
+uu > uː
+u̱ > ũ
+u̱u̱ > ũː
+ʉ > y
+ʉʉ > yː
+ʉ̱ > ỹ
+ʉ̱ʉ̱ > ỹː
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+ds > d͡z
+f > f
+g > ɡ
+gw > ɡʷ
+gy > ɡʲ
+h > ʔ
+hw > ʔw
+hy > ʔj
+j > h
+jl > l̥
+jm > m̥
+jn > n̥
+jng > ŋ̊
+jñ > ɲ̊
+jw > hw
+jy > hj
+k > k
+kw > kʷ
+ky > kʲ
+l > l
+ll > d͡ʒ
+m > m
+n > n
+ng > ŋ
+ñ > ɲ
+p > p
+qu > k / _[ei]
+q > k
+r > ɾ
+s > s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ꜛ > ˥
+ˊ > ˧
+ˉ > ˩
+ꜗ > ˥
+ꜘ > ˧
+ꜙ > ˩
+ꜚ > ˦˥
+ꜝ > ˧˥
+ˋ > ˩˧
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: ko̱o̱ˉ
+2: to̱ꜗ
+3: hnëˉ
+4: kye̱ꜘ
+5: hñaꜘ
+6: jñiiꜘ
+7: gyiiꜗ
+8: jñaꜗ
+9: ñuꜗ
+10: gyaꜗ
+11: gyaꜙko̱o̱ꜙ
+12: gyaꜙto̱ꜘ
+13: gyaꜙ>>
+18: gyaꜙjñaaˉ
+19: gyaꜙ>>
+20: gyiiꜘ
+21/20: gyiiꜘ>>
+30: gyiiꜘgyaꜘ[ >>]
+40: to̱ꜗlooꜗ[ >>]
+50/50: to̱ꜙloꜙgyaꜘ[ dsë˜ >>]
+100: << hñaˉlooꜘ[ naˉdsë˜ >>]
+1000: << mil[ dsë˜ >>]
+1000000: =%none=

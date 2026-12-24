@@ -1,0 +1,120 @@
+// Cubeo, Pãmié (Vaupés, Colombia).
+// Letters: ʉ = [ɨ], c qu = [k], ch = [t͡ʃ], đ = [ð], j = [x], ñ = [ɲ], r = [ɽ]; v is [v] before i e and between two a, else close to [w]; y = [j] after i, else [d͡ʒ]; tilde = nasal.
+// Stress: the second syllable, unless an accent is written.
+// Hidden: nasality spreads to the right through a word and is written once.
+// Sources: "Escribamos cubeo" (López 1974, https://archive.org/details/rosettaproject_cub_ortho-1: letters and accent); N. Morse and M. Maxwell, phonology of Cubeo
+// (https://archive.org/details/rosettaproject_cub_phon-1), who call r a flap. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cubeo.htm: 1 to 4 here; published texts use Spanish words for larger ones.
+name = Cubeo
+alias = pamie
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+M = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+ã́ > ˈã
+e > e
+é > ˈe
+ẽ > ẽ
+ẽ́ > ˈẽ
+i > i
+í > ˈi
+ĩ > ĩ
+ĩ́ > ˈĩ
+o > o
+ó > ˈo
+õ > õ
+ṍ > ˈõ
+u > u
+ú > ˈu
+ũ > ũ
+ṹ > ˈũ
+ʉ > ɨ
+ʉ́ > ˈɨ
+ʉ̃ > ɨ̃
+ʉ̃́ > ˈɨ̃
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ɡ
+gu > ɡ / _[eiéí]
+j > x
+w > w
+y > d͡ʒ
+y > j / [ií]_
+m > m
+n > n
+ñ > ɲ
+b > b
+d > d
+ch > t͡ʃ
+đ > ð
+d̶ > ð
+r > ɽ
+s > s
+v > w
+v > v / _[ieíéĩẽ]
+v > v / [aá]_[aá]
+h > h
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+l > l
+ll > j
+q > k
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > e
+è > e
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+// m n ñ are the b d y of nasal words
+{M} > {N} / [mnɲ]_
+
+[stress]
+2
+
+[num]
+%card
+1: cũinárõ
+2: pʉcárõã
+3: yóbecʉrõã
+4: yóvaicʉvairõã
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjˈento
+espor poɾ
+
+[symbols]
+% = espor esciento

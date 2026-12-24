@@ -1,0 +1,82 @@
+// Gwahatike or Dahating (Saidor, Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Source: Wikipedia "Gwahatike language" (after the phonology data of 1989 and Pacific Linguistics A-23: sounds and allophones).
+// The table gives no letters; those of the New Testament are the signs of the table (ŋ ŋ, g ɡ). y and w, which the table does not list beside i and u, are j and w.
+// s and n are palatal before i; r is voiceless at the end of a word and before h.
+// Long vowels, and the glottal stop heard after a short vowel at the end of a word, are not written and not given. Stress is not described: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Gwahatike
+alias = gwahatike dahating
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+n > nʲ / _i
+ŋ > ŋ
+p > p
+r > r
+r > r̥ / _(h|#)
+s > s
+s > sʲ / _i
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

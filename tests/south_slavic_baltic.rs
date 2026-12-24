@@ -2,6 +2,10 @@
 //! abbreviations, units, acronyms and numbers read like the words they stand for.
 use polyg2p::{G2p, Lang};
 
+fn p(lang: &str, t: &str) -> String {
+    G2p::new(None).phonemize(t, Lang::parse(lang).unwrap())
+}
+
 fn same(cases: &[(&str, &str, &str)]) {
     let g = G2p::new(None);
     for (code, written, spoken) in cases {
@@ -44,7 +48,6 @@ fn abbreviations_and_units() {
 fn acronyms_are_spelled() {
     same(&[
         ("bg", "МВР и НДК", "ме́ ве́ ре́ и не́ де́ ка́"),
-        ("mk", "МВР", "ме́ ве́ ре́"),
         ("sr", "ДСС", "де́ ес ес"),
     ]);
     // a vowelled acronym is a word
@@ -76,4 +79,45 @@ fn running_text_is_read() {
         assert_eq!(out.split(' ').count(), n, "{code}: {out}");
         assert!(out.matches('ˈ').count() >= n - 4, "{code}: {out}");
     }
+}
+
+#[test]
+fn macedonian_letter_names_have_a_schwa() {
+    // Wikipedia, Macedonian phonology: МПЦ [mə.pə.t͡sə]; СССР [ɛs.ɛs.ɛs.ɛr] and МТ [ɛm.tɛ] are the exceptions
+    assert_eq!(p("mk", "МПЦ"), "mˈə pˈə tsˈə");
+    assert_eq!(p("mk", "ОН"), "ˈo nˈə");
+    assert_eq!(p("mk", "СССР"), "ˈes ˈes ˈes ˈer");
+}
+
+#[test]
+fn rulers_wars_and_lists() {
+    same(&[
+        ("hr", "tijekom I. svjetskog rata", "tijekom prvog svjetskog rata"),
+        ("hr", "za kralja Luja XVI, kraljicu", "za kralja Luja šesnaestog, kraljicu"),
+        ("hr", "Ivan, Ana i dr. (pet)", "Ivan, Ana i drugi (pet)"),
+        ("hr", "Ana i dr. Marić", "Ana i doktor Marić"),
+        // a title without a period, also as the first word
+        ("hr", "mr Ana", "magistar Ana"),
+        ("sr", "др Марић", "доктор Марић"),
+        ("hr", "Ana i dr. sc. Marić", "Ana i doktor sc. Marić"),
+        ("sr", "Ана и др. мед. Марић", "Ана и доктор мед. Марић"),
+        ("hr", "11-godišnju i 24-satni", "jedanaestogodišnju i dvadesetčetverosatni"),
+        ("hr", "u 3. godini", "u trećoj godini"),
+        ("sr", "4-годишњи", "четворогодишњи"),
+        ("sr", "у II светском рату", "у другом светском рату"),
+        ("bg", "18-и век", "осемнадесети век"),
+        ("bg", "Борис III", "Борис трети"),
+        ("mk", "II светска војна", "втора светска војна"),
+        ("sl", "II. svetovna vojna", "druga svetovna vojna"),
+        ("sl", "niz 15 zaporednih tekem", "niz petnajst zaporednih tekem"),
+        ("sl", "Ana, Miha idr.", "Ana, Miha in drugi."),
+    ]);
+    assert_eq!(p("sl", "vrh"), "ʋˈərx");
+    assert_eq!(p("sr", "САД"), "ˈɛs ˈa dˈɛ");
+}
+
+#[test]
+fn an_ending_joins_a_spelled_acronym() {
+    assert_eq!(p("hr", "BDP-a"), "bˌɛdˌɛpˈɛa");
+    assert_eq!(p("hr", "SAD-a"), "ˌɛsˌadˈɛa");
 }

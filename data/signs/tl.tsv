@@ -1,0 +1,54 @@
+# Tagalog (tl). `{}` = place of the number. CLDR = CLDR 48 fil.xml; tlwiki = Tagalog Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	dagdag bawas	names of the two operations	CLDR annotation
+ge	{} o higit pa	"… or more", after the number; CLDR mahigit sa o katumbas	tlwiki "25 o higit pang"; CLDR annotation
+le	{} o mas mababa	"… or less", after the number; CLDR mas mababa sa o katumbas	CLDR annotation
+gt	mahigit sa		CLDR annotation
+lt	mas mababa sa		CLDR annotation
+ne	hindi pantay	annotation	CLDR annotation
+approx	humigit-kumulang	before the number	tlwiki "humigit-kumulang 109"
+times	beses		program
+times_dim	beses	no example with the word found: doubtful	program
+div	hinati sa		program
+eq	katumbas		program
+plus	dagdag		program
+minus	minus		src/codes.rs of the program; CLDR has bawas for the subtraction; tlwiki "negatibong"
+hash	bilang	also numero	tlwiki "Proklamasyon bilang 109"
+percent	porsyento		program
+permille	{} sa bawat isang libo	CLDR per mille	tlwiki "9.70 bawat isang libo"
+degc	digri Selsiyus		program
+degf	digri Farenhayt		program
+deg	digri		program
+at	et		program
+amp	at		program
+slash	slash		CLDR annotation
+underscore	underscore	CLDR mababang linya	program
+dot	tuldok		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} hanggang {}		tlwiki "1965 hanggang 1986"
+range_date	mula {} hanggang {}		tlwiki "mula 1965 hanggang 1986"
+sq2	metro kwadrado	the number takes na: 30 na metro kwadrado	CLDR units fil
+cube	metro kubiko	the number takes na	CLDR units fil
+decimal	punto		program
+thousands	,		CLDR numbers fil
+date_order	mdy		CLDR dates fil
+date_form	ika-{d} ng {month}[ {year}]	month and day is said with Spanish numbers	tlwiki "ika-23 ng Enero 1945"; program
+months	Enero;Pebrero;Marso;Abril;Mayo;Hunyo;Hulyo;Agosto;Setyembre;Oktubre;Nobyembre;Disyembre		CLDR dates fil
+weekdays	Lun=Lunes;Mar=Martes;Miy=Miyerkules;Huw=Huwebes;Biy=Biyernes;Sab=Sabado;Lin=Linggo		CLDR dates fil
+time_full	unknown		program
+time_form	unknown		program
+time_zero	unknown		
+hour_word	-	alas, ala stand before the time	
+duration_form	{h} oras|na oras at {m} minuto|na minuto	one|other	CLDR units fil; tlwiki "apat na oras at"
+half	kalahati		program
+quarter	unknown		
+threequarter	tatlong kapat		program
+number_abbr	Blg.=bilang		tlwiki "Batas Republika Blg. 409"
+abbr	unknown	BK, BKP and other forms are in use; the full words were not found in a source	
+million_abbr	bn=bilyon;M=milyon	after a whole number with the ending -ng: 109 milyong	CLDR numbers fil (long); tlwiki "109 milyong"
+ext_said	unknown		
+range_cue	pahina;kabanata		ordinary word of the language
+ratio_cue	ratio;iskala		tlwiki "iskala"
+date_cue	ika;noong		tlwiki "noong"
+time_cue	alas;ala;ika		program

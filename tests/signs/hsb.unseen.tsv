@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/hsb.tsv; number words: data/rules/hsb.rules)
+1	8%	wosom procentow	rows percent
+1	25 ≥ 18	pjećadwaceći wjetše hač abo jenak wulke wosomnaće	rows ge
+1	25 ≤ 40	pjećadwaceći mjeńše hač abo jenak wulke štyrceći	rows le
+1	−12 °C	minus dwanaće stopnjow Celsiusa	rows minus degc
+4	8,3	wosom koma tři	rows decimal
+5	20-25	dwaceći do pjećadwaceći	rows range
+9	12M	dwanaće milionow	rows million_abbr
+9	8 €	wosom eurow	rows eur
+10	25 př.Chr.n.	pjećadwaceći před Chrystowym narodźenjom	rows abbr
+11	3 °C	tři stopnje Celsiusa	rows degc
+11	3°	tři stopnje	rows deg

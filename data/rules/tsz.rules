@@ -1,0 +1,141 @@
+// Purepecha (Tarascan; Michoacán, Mexico), the practical alphabet with ' for aspiration and rh, nh, x, j, ï.
+// Sources: Wikipedia "Purépecha language" (phonemes after De Wolf 1989, letters, stress, voicing after nasals, preaspiration).
+// u and i before another vowel are w and j; ku and k'u before a vowel are one sound. After a nasal stops and affricates are voiced and lose their aspiration
+// (modern texts write b d g there, older ones p t k); between vowels aspirates are preaspirated. A few texts write ŋ for nh.
+// Stress: a written acute wins; without one it is on the second syllable, where the source says it usually is (words stressed on the first are often printed
+// without their accent and are then read wrong). The whispering of final vowels, except before a pause, is not written.
+// Numbers: Kari Ranta (SIL) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy); base twenty, ireta = 400. There is no word
+// for 160,000 and above, which are read as 400 times 400.
+// 0 is read in Spanish; this is our choice, no source for the language says so.
+name = Purepecha
+alias = tarascan purhepecha pua
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+V = a e i o u ï á é í ó ú
+VP = a e i o u ɨ
+N = m n ŋ
+A = pʰ tʰ kʰ kʷʰ t͡sʰ t͡ʃʰ
+AP = hp ht hk hkʷ ht͡s ht͡ʃ
+S = p t k kʷ t͡s t͡ʃ
+Z = b d ɡ ɡʷ d͡z d͡ʒ
+
+[pre]
+[’‘ʼʻꞌ´`] > '
+kw > ku / _{V}
+k'w > k'u / _{V}
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ï > ɨ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+p > p
+p' > pʰ
+t > t
+t' > tʰ
+k > k
+k' > kʰ
+gu > ɡʷ / _[aeiïáéí]
+ku > kʷ / _[aeiïáéí]
+k'u > kʷʰ / _[aeiïáéí]
+ts > t͡s
+ts' > t͡sʰ
+ch > t͡ʃ
+ch' > t͡ʃʰ
+b > b
+d > d
+g > ɡ
+s > s
+x > ʃ
+j > x
+m > m
+n > n
+n > ŋ / _[kg]
+nh > ŋ
+ŋ > ŋ
+r > r
+rh > ɽ
+w > w
+y > j
+u > w / (#|{V})_[aeioïáéíó]
+i > j / (#|{V})_[aeouáéóú]
+// letters of Spanish names
+c > k
+c > s / _[ei]
+qu > k
+f > f
+h > 0
+l > l
+ll > j
+ñ > ɲ
+v > b
+z > s
+' > 0
+// letters that occur only in names and loanwords
+q > k
+
+[post]
+{A} > {S} / {N}_
+{S} > {Z} / {N}_
+{A} > {AP} / {VP}_{VP}
+
+[stress]
+2
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: ma
+2: tsimani
+3: tanimu
+4: t'ámu
+5: iúmu
+6: kuímu
+7: iúmu tsimani
+8: iúmu tanimu
+9: iúmu t'ámu
+10: témbini[ >>]
+20/20: << ekuatsi[ >>]
+400/20: << ireta[ >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = ube
+w = doble be
+x = ekis
+y = je
+z = seta

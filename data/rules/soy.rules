@@ -1,0 +1,216 @@
+// Miyobe (Soruba, Sola; Benin, Togo), the alphabet of the national languages of Benin.
+// Sources: French Wikipedia "Miyobé" (the letters, acute = high tone, tilde = nasal vowel) and "Alphabet des langues nationales (Bénin)" (the decree of 2008,
+// letters with IPA, long vowels); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mɛyɔ́pɛ" (U. Heyder).
+// c is t͡ʃ. Texts write ɑ for a. ḿ ń ŋ́ are syllables of their own. A vowel without a mark gets no tone.
+// Numbers agree with the noun class; here they stand in the class of the forms mɛsɛ, mɛtɛ́ of the source (10 less 1, less 2). 60 to 90 are 50 and 10 to 40;
+// that nɛ joins hundreds and thousands to the rest is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Miyobe
+alias = sola soruba meyobe
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u A E Ɛ I O Ɔ U
+NV = a e ɛ i o ɔ u
+T = 1
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[’'‘ꞌ`ʻ] > ʼ
+ɑ > a
+// tilde = nasal vowel (N), before the tone mark
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ṍ > oN1
+ũ > uN
+ṹ > uN1
+̃ > N
+// tone marks: 1 acute
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+1N > N1
+aN > A
+a > A / _{T}?A
+a > A / A{T}?_
+eN > E
+e > E / _{T}?E
+e > E / E{T}?_
+ɛN > Ɛ
+ɛ > Ɛ / _{T}?Ɛ
+ɛ > Ɛ / Ɛ{T}?_
+iN > I
+i > I / _{T}?I
+i > I / I{T}?_
+oN > O
+o > O / _{T}?O
+o > O / O{T}?_
+ɔN > Ɔ
+ɔ > Ɔ / _{T}?Ɔ
+ɔ > Ɔ / Ɔ{T}?_
+uN > U
+u > U / _{T}?U
+u > U / U{T}?_
+N > 0
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a1a > aa1 / _~{T}
+e1e1 > ee1
+e1e > ee1 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ > ɛɛ1 / _~{T}
+i1i1 > ii1
+i1i > ii1 / _~{T}
+o1o1 > oo1
+o1o > oo1 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ > ɔɔ1 / _~{T}
+u1u1 > uu1
+u1u > uu1 / _~{T}
+A1A1 > AA1
+A1A > AA1 / _~{T}
+E1E1 > EE1
+E1E > EE1 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+I1I1 > II1
+I1I > II1 / _~{T}
+O1O1 > OO1
+O1O > OO1 / _~{T}
+Ɔ1Ɔ1 > ƆƆ1
+Ɔ1Ɔ > ƆƆ1 / _~{T}
+U1U1 > UU1
+U1U > UU1 / _~{T}
+
+[map]
+1 > ˥
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+A > ã
+AA > ãː
+E > ẽ
+EE > ẽː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+O > õ
+OO > õː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+kp > k͡p
+gb > ɡ͡b
+c > t͡ʃ
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+j > d͡ʒ
+
+[stress]
+none
+
+[num]
+%card
+1: nni
+2: mɛtɛ́
+3: taani
+4: nna
+5: nnupũ
+6: kouulṹ
+7: sɛ́ɛ́i
+8: kɛpaha
+9: kɛlɛɛ́
+10: kɛfi[ nɛ >%u>]
+20: afɛɛrɛ́[ nɛ >%u>]
+30: afɛɛtaani[ nɛ >%u>]
+40: afɛɛna[ nɛ >%u>]
+50/50: kuwóó[ nɛ >%u>]
+100: pílɛ[ nɛ >%u>]
+200: pílɛ <%k<[ nɛ >%u>]
+1000: kúkotokú[ nɛ >%u>]
+2000: ákotokú <%k<[ nɛ >%u>]
+%u
+1: mɛsɛ
+2: =%card=
+%k
+2: atɛ́
+3: =%card=
+
+[symbols]
+& = nɛ
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

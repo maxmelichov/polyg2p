@@ -1,6 +1,6 @@
 // Middle English of London about 1400 (the reading pronunciation used for Chaucer), before the Great Vowel Shift.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// enm_latn_broad.
+// Letter values compared with Wikipedia "Middle English phonology" (length before ld rd, ui̯ and ɔi̯, ɛu̯ and iu̯, voiced fricatives, ng, h: [ç] after front vowels
+// there, written x here); checked against the dev part of enm_latn_broad.
 // What the spelling does not show, and what this file does:
 // - length: long before one consonant and a vowel, short before two; ee oo are long
 // - e o long close or open ([eː ɛː], [oː ɔː]): open, close for ee, oo and before n m p
@@ -39,6 +39,8 @@ v > u / {C}_{C}
 u > v / {V}_e
 y > i / {C}_{C} | #_{C}
 j > i / {C}_{C}
+// i written j before a vowel: ioye, iugge
+i > j / #_[aou]
 qu > kw
 q > k
 // spellings of [ʃ]
@@ -48,6 +50,7 @@ sh > sch
 
 [map]
 a > a
+a > a / _{C}o[wgnt]
 a > aː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
 a > aː / _{C}{V}{C}*# | _ble | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io | _{C}e(l|n|f|m)
 a > au̯ / _u
@@ -63,6 +66,7 @@ bb > b
 c > k
 c > s / _[eiy]
 cc > k
+cc > k s / _[ei]
 cch > t͡ʃ
 ch > t͡ʃ
 tch > t͡ʃ
@@ -81,7 +85,21 @@ d > d
 dd > d
 dg > d͡ʒ
 e > ɛ
-e > eː / {V}{C}+[iye]t_# | {V}{C}*{V}{C}+[nl]t_#
+e > eː / f_b
+e > ɛː / _gr
+e > eː / _f#
+e > ɛ / #(univ|div|adv|perv)_r
+e > ə / y_(n|r|s|þ)#
+e > ɛ / #ell?_v
+e > eː / (l|sch|ch)_v
+e > ɛː / h_d(e|es|en)?# | r_d(e|es|en)#
+e > eː / _ld
+e > ɛː / _r[dnl](e|es|en|ed)?#
+e > ə / {V}[iyuw]_(n|r|l|s|d)?#
+e > ə / {V}{C}+_r({C}{V}|n#|l[iy])
+e > ɛː / _sou
+e > ɛ / ff_r{V}
+e > eː / {V}{C}+[iye]t_# | {V}{C}*{V}{C}*lt_#
 e > eː / _[mnp]e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
 e > ɛː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
 e > ɛː / l_s#
@@ -92,12 +110,16 @@ e > eː / _[mnp]{V}{C}*# | #{C}*_#
 e > ɛː / _{C}{V}{C}*# | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io
 e > ɛ / {V}{C}+_(d|s|t|nt|nce|ment|l|sse|ste)#
 e > ə / [aou][iyuw]_(n|r|l|s)?#
+ea > ɛː a / _un
 ea > ɛː
 ee > eː
 ei > æi̯
 ey > æi̯
 ey > æi̯ / _#
 eu > iu̯
+// two diphthongs, ɛu̯ and iu̯ (Wikipedia "Middle English phonology"); ɛu̯ in dew, fewe, lewed, shrewe
+ew > ɛ u̯ / #(d|f|l|schr|s)_
+ewe > ɛ u̯ ə / #(d|f|l|schr|s)_#
 ew > iu̯
 ewe > iu̯ ə / _#
 eo > eː
@@ -105,6 +127,7 @@ es > ɛ s / {C}_# | {V}_#
 f > f
 ff > f
 g > ɡ
+g > d͡ʒ / a_[eiy] | {V}{C}+{V}_[eiy]
 g > d͡ʒ / {V}_[ei]# | [nr]_[ei] | #_e[aeomrs] | #_[iy][aou] | #_ent
 g > ɡ / #_[iy] | in_[eiy] | on_e
 ge > d͡ʒ / _[ao]
@@ -137,14 +160,30 @@ ng > ŋ ɡ
 nge > n d͡ʒ ə / [aue]_#
 nk > ŋ k
 o > ɔ
+o > oː / [bfhw]_rd
+o > oː / l_me
+o > u / _mau
+o > u / {V}{C}+_n{V} | #cor_n
+o > u / {C}_[kv]el
+o > u / {C}_[nd]e[iy]
+o > u / n_r[ti]
+o > u / {C}_v{V}
+o > ɔ / _l{V}{C}
 o > ɔː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
 o > ɔː / _{C}{V}{C}*# | _(ld|rd|rn) | #{C}*_# | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io
+o > u / {V}{C}+_n{V} | #cor_n
+o > u / w_m | w_rt
+o > u / #c_m[fp]
 o > u / s_m
 o > u / _(m[be]|n[gnk]|v[e]) | (w|s)_[nl]
 oa > ɔː
 oe > ɔː
+oi > ui̯ / n_ | _n
 oi > ɔi̯
+oy > ui̯ / n_ | _n
 oy > ɔi̯
+oy > ui̯ / n_ | _n
+oi > ui̯ / n_ | _n
 oo > oː
 oo > ɔː / _(n|st|k)
 ou > uː
@@ -160,6 +199,7 @@ r > r
 rr > r
 rh > r
 s > s
+s > s / #(re|m[iy])_{V}
 s > z / {V}_{V}
 ss > s
 sc > s / _[eiy]
@@ -170,6 +210,7 @@ tt > t
 þ > ð / {V}_{V} | {V}_[mr] | r_{V}
 þþ > θ
 u > u
+u > iu̯ / [tr]_[aoe]
 u > iu̯ / _{C}[eiyaou]{C}* | _#
 u > u / _(m|n|s)e
 ue > iu̯ ə / _#
@@ -194,10 +235,11 @@ zz > z
 -1 uː / {PV}{*}*_(n|r|s)#
 -1 eː / {PV}{*}*_#
 -1 / {PV}{*}*_u̯?[nt]sə#
+-1 i / {PV}{*}*_u̯#
 -2 aː / _d͡ʒə#
 -2 aː / _b(ə)?l(ə)?#
 -2 i / {PV}{*}*_u̯rə#
-2 / #(bi|bɛ|jɛ|fɔr|ɛn|ɛm|dɛ|rɛ|a){PC}+_{*}*{PC}
+2 (a|aː|ɛ|ɛː|eː|i|iː|ɔ|ɔː|oː|u|uː) / #(bi|bɛ|jɛ|fɔr|ɛn|ɛm|dɛ|rɛ|a){PC}+_{*}*{PC}
 initial
 
 [words]
@@ -243,7 +285,11 @@ for fɔr
 min mˈiːn
 thin ðˈiːn
 wif wˈiːf
+wyf wˈiːf
 lif lˈiːf
+lyf lˈiːf
+sixe sˈiksə
+six sˈiks
 whan hwˈan
 thanne ðˈanə
 ther ðˈɛːr

@@ -1,0 +1,55 @@
+# lv: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus mīnus	CLDR names the sign plusa/mīnusa zīme; the short form is the two sign words together	CLDR annotations/lv.xml
+ge	lielāks vai vienāds par	accusative or dative plural after par in careful speech; CLDR lielāks nekā vai vienāds ar	lv.wikipedia.org, Nevienādība; CLDR annotations/lv.xml
+le	mazāks vai vienāds par	as ge	lv.wikipedia.org, Nevienādība; CLDR annotations/lv.xml
+gt	lielāks par	accusative after par (lielāks par trim, dative in the plural); CLDR lielāks nekā with the nominative	lv.wikipedia.org, Nevienādība; CLDR annotations/lv.xml
+lt	mazāks par	as gt	lv.wikipedia.org, Nevienādība; CLDR annotations/lv.xml
+ne	nav vienāds ar	CLDR nav vienāds; dative plural of the number after ar	CLDR annotations/lv.xml
+approx	aptuveni	before a number; CLDR gandrīz vienāds between two numbers	lv.wikipedia.org, Gads (aptuveni 365)
+times	reiz	not found as a reading in an opened source	ordinary usage
+times_dim	reiz	not found for sizes in an opened source	ordinary usage
+div	dalīts ar	dative plural after ar (dalīts ar sešiem); reading not found in an opened source	ordinary usage
+eq	vienāds ar	dative plural after ar (vienāds ar sešiem)	CLDR annotations/lv.xml; lv.wikipedia.org, Reizināšana
+plus	plus	CLDR pluszīme is the name of the sign	CLDR annotations/lv.xml
+minus	mīnus		CLDR annotations/lv.xml; CLDR rbnf/lv.xml
+hash	numurs	the sign itself is restīte; the abbreviation is Nr. Reading of the sign not found in an opened source	CLDR annotations/lv.xml
+percent	procentu|procents|procenti	zero|one|other; right in phonemes for 5	CLDR main/lv.xml units
+permille	promiļu|promile|promiles	zero|one|other, feminine	CLDR main/lv.xml units
+degc	Celsija grādu|Celsija grāds|Celsija grādi	zero|one|other	CLDR main/lv.xml units
+degf	Fārenheita grādu|Fārenheita grāds|Fārenheita grādi	zero|one|other	CLDR main/lv.xml units
+deg	grādu|grāds|grādi	zero|one|other	CLDR main/lv.xml units
+at	et	the source names the sign komerciālais et, CLDR komerciālais a	lv.wikipedia.org, @; CLDR annotations/lv.xml
+amp	un	right in phonemes; the sign itself is ampersands	CLDR annotations/lv.xml
+slash	slīpsvītra		CLDR annotations/lv.xml; lv.wikipedia.org, Vienotais resursu vietrādis
+underscore	pasvītra	also apakšsvītra	CLDR annotations/lv.xml
+dot	punkts		CLDR annotations/lv.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	pret	accusative singular or dative plural after pret (viens pret piecdesmit tūkstošiem); not found in an opened source	ordinary usage
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	mērogs;mērogā;mēroga;attiecība;attiecībā;proporcija		lv.wikipedia.org, Attēla proporcija
+range	no … līdz	genitive after no, dative after līdz (no divpadsmit līdz astoņpadsmit; the numbers 11 to 19 do not change, no trim līdz pieciem)	lv.wiktionary.org, no; lv.wikipedia.org, Punkts (pieturzīme) (no 19.00 līdz 21.30)
+range_cue	lappuses;lappusēs;lpp;nodaļas;punkti;gadi;gados		ordinary usage
+range_date	no … līdz	day: genitive after no, dative after līdz (no pirmā jūlija līdz trīsdesmitajam septembrim)	lv.wiktionary.org, no; CLDR main/lv.xml dates
+sq2	kvadrātmetru|kvadrātmetrs|kvadrātmetri	zero|one|other	CLDR main/lv.xml units
+cube	kubikmetru|kubikmetrs|kubikmetri	zero|one|other	CLDR main/lv.xml units
+decimal	komats		CLDR rbnf/lv.xml
+thousands	space	U+00A0	CLDR main/lv.xml numbers
+months	janvāris;februāris;marts;aprīlis;maijs;jūnijs;jūlijs;augusts;septembris;oktobris;novembris;decembris	nominative; locative on that day (septembrī)	CLDR main/lv.xml dates
+weekdays	pirmd=pirmdiena;otrd=otrdiena;trešd=trešdiena;ceturtd=ceturtdiena;piektd=piektdiena;sestd=sestdiena;svētd=svētdiena		CLDR main/lv.xml dates
+date_order	dmy	dd.MM.yy; in words the year comes first	CLDR main/lv.xml dates
+date_form	[{year} gada ]{day_ord} {month}	CLDR 2026. gada 1. decembris: year = masculine ordinal genitive (divdesmit sestā gada), day = definite ordinal (pirmais). On that day locative for both (pirmajā decembrī). The program puts the year after with the nominative gads	CLDR main/lv.xml dates; lv.wikipedia.org, Datums
+date_cue	no;līdz;pēc;pirms;ap	also a weekday before it	lv.wikipedia.org, Punkts (pieturzīme)
+time_full	pulksten {h}	pulksten septiņi; in a sentence dative or locative plural (pulksten septiņos)	CLDR annotations/lv.xml
+time_form	{h} {m}	deviņpadsmit trīsdesmit; a period between hour and minutes is the norm (18.18). 19:30 right in phonemes, 19.30 is read as a decimal	lv.wikipedia.org, Datums; CLDR rbnf/lv.xml
+time_zero	nulle {m}	not found in an opened source	ordinary usage
+time_cue	plkst;pulksten;no;līdz;ap		lv.wikipedia.org, Datums (plkst. 18.18); lv.wikipedia.org, Punkts (pieturzīme)
+hour_word	-	the word stands before the time: see time_cue	lv.wikipedia.org, Datums
+duration_form	{m} minūšu|minūte|minūtes {s} sekunžu|sekunde|sekundes	zero|one|other, feminine: divas minūtes	CLDR main/lv.xml units
+half	puse		CLDR rbnf/lv.xml
+quarter	ceturtdaļa		CLDR rbnf/lv.xml
+threequarter	trīs ceturtdaļas		CLDR rbnf/lv.xml
+number_abbr	Nr.=numurs;nr.=numurs;№=numurs	full word not found in an opened source	ordinary usage
+abbr	p.m.ē.=pirms mūsu ēras;m.ē.=mūsu ērā;plkst.=pulksten;lpp.=lappuse;piem.=piemēram;utt.=un tā tālāk;u.c.=un citi;t.i.=tas ir;sk.=skatīt;dr.=doktors;prof.=profesors;g.=gads;pH=pē hā	the eras from CLDR, the others are the common orthographic ones	CLDR main/lv.xml dates
+million_abbr	M=miljonu|miljons|miljoni;bn=miljardu|miljards|miljardi;milj.=miljonu|miljons|miljoni;mljrd.=miljardu|miljards|miljardi;tūkst.=tūkstošu|tūkstotis|tūkstoši	zero|one|other; the currency word follows in the genitive plural	CLDR main/lv.xml numbers
+ext_said	unknown	no source	-
+section	paragrāfs	the word for § before a number	CLDR annotations lv

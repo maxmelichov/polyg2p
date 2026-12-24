@@ -1,5 +1,6 @@
 // Middle High German (the poets' language of about 1200), in the normalised spelling of the editions and in plain spelling.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
+// Letter values compared with German Wikipedia "Mittelhochdeutsche Sprache"; that page writes ei ou as [ɛɪ̯ ɔʊ̯] and ng as [ŋɡ], the word
+// list ei̯ ou̯ nɡ, which the file keeps. The words with an unmarked long vowel are from general knowledge. Checked against the dev part of
 // gmh_latn_broad and wikt_gmh.
 // What the spelling does not show, and what this file does:
 // - length: editions write â ê î ô û, æ œ and iu are always long. Without marks a vowel is short, except in the stems
@@ -134,6 +135,7 @@ w > w
 x > k s
 y > i
 z > t͡s
+z > t͡s / {V}_ehen | {V}_ëhen
 z > s / {V}_{V} | {V}_# | {V}_[tsldnm] | #[ui]_
 zz > s s
 zz > s / _# | _t
@@ -142,6 +144,10 @@ zz > s / _# | _t
 [stress]
 2 / #(bə|ɡə|ər|ɛr|ɛn|ɛnt|fər|t͡sər|t͡sə){PC}+_
 initial
+
+[words]
+// zëhen "ten" has the short vowel, unlike lêhen, zêhe
+zehen t͡sˈɛhən
 
 [clitics]
 unde und und der diu daz den dem des ein in ze zuo ist von mit ich er si ez
@@ -157,16 +163,16 @@ unde und und der diu daz den dem des ein in ze zuo ist von mit ich er si ez
 7: siben
 8: aht
 9: niun
-10: zehen
+10: zëhen
 11: einlif
 12: zwelf
-13: drīzehen
-14: vierzehen
-15: vünfzehen
-16: sehzehen
-17: sibenzehen
-18: ahtzehen
-19: niunzehen
+13: drīzëhen
+14: vierzëhen
+15: vünfzëhen
+16: sehzëhen
+17: sibenzëhen
+18: ahtzëhen
+19: niunzëhen
 20: [>> und ]zweinzic
 30: [>> und ]drīzic
 40: [>> und ]vierzic

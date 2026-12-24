@@ -1,5 +1,6 @@
 // Romansh: Rumantsch Grischun, the written standard of 1982, read letter by letter as in its school pronunciation.
-// Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Omniglot (number words, the RG column). What is
+// Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Wiktionary (number words, Rumantsch Grischun),
+// Romansh Wikipedia (duatschient, traimilli, milliuns, milliardas). What is
 // special to Rumantsch Grischun is from general knowledge.
 // tg and ch before a o u are t͡ɕ, ch before e i is k, g before e i d͡ʑ, tsch t͡ʃ, gl ʎ and gn ɲ, z t͡s; s before a consonant is ʃ ʒ; final voiced
 // consonants lose their voice. sch between vowels is ʒ (it is ʃ in some words). Weak a is ɐ, weak e ə; e o are open under stress.
@@ -7,6 +8,7 @@
 // Vowel length, automatic before r and voiced consonants, is not written. The five regional written languages are not modelled.
 // Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch,
 // ventg); Chan's list is of another variety. Hundreds above 200, milliun and milliarda by the same pattern.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Romansh
 alias = roh rm-ch rumantsch
 status = indicative
@@ -14,6 +16,7 @@ script = Latn
 gold = wikt_rm
 decimal = comma
 minus = minus
+dot = punct
 
 [classes]
 V = a e i o u ä ö ü é è à ê ï y ì ò ù
@@ -110,6 +113,8 @@ y > i
 z > t͡s
 zz > t͡s
 ' > 0
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 n > ŋ / _[kɡ]

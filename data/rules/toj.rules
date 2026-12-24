@@ -1,0 +1,178 @@
+// Tojolabal (Tojol-ab'al, Chiapas), the spelling of the INALI norm.
+// Sources: Wikipedia "Tojolabʼal language" (sounds, alphabet); INALI, "Norma de escritura de la lengua Tojol-ab'al" (glottal stop, hyphen);
+// C. Lenkersdorf, "Diccionario tojolabal - español" (letters: b' implosive, j as in Spanish; c v z ll of older texts).
+// j is [h] as in the Wikipedia table. A word that begins with a vowel letter begins with [ʔ]; the norm does not write it. The hyphen is a glottal stop
+// between a consonant and a vowel (x-atni). Vowel length is not written. Stress on
+// the last syllable: Lenkersdorf (note under nutij) sets the "palabras agudas del tojolabal" against loans stressed on the last syllable but one, and marks
+// that stress word by word where it occurs (jabón, tsima, mesa 'table'; mesa 'to sweep' has the last). The spelling does not show it: those loans are read wrong.
+// Numbers: Lenkersdorf's dictionary: 1 to 19, jun tajb'e' 20, chab' winike' 40, jo' winike' 100, jun xa'ane' 400, chab' xa'ane' 800, joined with sok
+// (jun tajb'e' sok june 21), not the older count towards the next twenty; from 8000 on digit by digit. Zero is the Spanish cero.
+name = Tojolabal
+alias = tojolab'al tojol-ab'al toj-mx
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = punto
+thousands = ,
+minus = menos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+bʼ > ɓ
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+ll > j / _[aeiou]
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > k
+qu > k / _[ei]
+r > ɾ
+rr > r
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+- > ʔ / _{V}
+
+[post]
+0 > ʔ / #_{V}
+ʔʔ > ʔ
+
+[stress]
+final
+
+[symbols]
+% = por ciento
+& = sok
++ = sok
+
+[num]
+%card
+0: sero
+1: june
+2: chabʼeʼ
+3: oxeʼ
+4: chaneʼ
+5: joʼeʼ
+6: wakeʼ
+7: jukeʼ
+8: waxakeʼ
+9: bʼaluneʼ
+10: lajuneʼ
+11: bʼulucheʼ
+12: lajchaweʼ
+13: oxlajuneʼ
+14: chanlajuneʼ
+15: joʼlajuneʼ
+16: waklajuneʼ
+17: juklajuneʼ
+18: waxaklajuneʼ
+19: bʼalunlajuneʼ
+20/20: jun tajbʼeʼ[ sok >>]
+40/20: chabʼ winikeʼ[ sok >>]
+60/20: ox winikeʼ[ sok >>]
+80/20: chan winikeʼ[ sok >>]
+100/20: joʼ winikeʼ[ sok >>]
+120/20: wak winikeʼ[ sok >>]
+140/20: juk winikeʼ[ sok >>]
+160/20: waxak winikeʼ[ sok >>]
+180/20: bʼalun winikeʼ[ sok >>]
+200/20: lajun winikeʼ[ sok >>]
+220/20: bʼuluch winikeʼ[ sok >>]
+240/20: lajchaw winikeʼ[ sok >>]
+260/20: oxlajun winikeʼ[ sok >>]
+280/20: chanlajun winikeʼ[ sok >>]
+300/20: joʼlajun winikeʼ[ sok >>]
+320/20: waklajun winikeʼ[ sok >>]
+340/20: juklajun winikeʼ[ sok >>]
+360/20: waxaklajun winikeʼ[ sok >>]
+380/20: bʼalunlajun winikeʼ[ sok >>]
+400/400: jun xaʼaneʼ[ sok >>]
+800/400: chabʼ xaʼaneʼ[ sok >>]
+1200/400: ox xaʼaneʼ[ sok >>]
+1600/400: chan xaʼaneʼ[ sok >>]
+2000/400: joʼ xaʼaneʼ[ sok >>]
+2400/400: wak xaʼaneʼ[ sok >>]
+2800/400: juk xaʼaneʼ[ sok >>]
+3200/400: waxak xaʼaneʼ[ sok >>]
+3600/400: bʼalun xaʼaneʼ[ sok >>]
+4000/400: lajun xaʼaneʼ[ sok >>]
+4400/400: bʼuluch xaʼaneʼ[ sok >>]
+4800/400: lajchaw xaʼaneʼ[ sok >>]
+5200/400: oxlajun xaʼaneʼ[ sok >>]
+5600/400: chanlajun xaʼaneʼ[ sok >>]
+6000/400: joʼlajun xaʼaneʼ[ sok >>]
+6400/400: waklajun xaʼaneʼ[ sok >>]
+6800/400: juklajun xaʼaneʼ[ sok >>]
+7200/400: waxaklajun xaʼaneʼ[ sok >>]
+7600/400: bʼalunlajun xaʼaneʼ[ sok >>]
+8000: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,102 @@
+// Komba (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Komba" (letters and allophones, after N. and G. Southwell 1972 and the phonology sheet of 1981); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Komba" (N. Southwell: number words in IPA, written here in the spelling).
+// â is ɐ, two like vowels a long one. b g are β ɣ between vowels; the ɾ that d becomes there is written r, so a written d between vowels (names: Yuda) stays d. gw kw are rounded consonants. h stands before a long vowel that begins without voice, and in names.
+// The stress is not described there: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
+name = Komba
+alias = komba
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a â e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+
+[map]
+a > a
+aa > aː
+â > ɐ
+ââ > ɐː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+b > β / {V}_{V}
+d > d
+g > ɡ
+g > ɣ / {V}_{V}
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: konok
+2: zagat
+3: karambut
+4: kimembut
+5: bet nambut
+6/5: namburan >>
+10: bet zagat
+11/10: kin >>
+20: a konok
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

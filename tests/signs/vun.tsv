@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/vun.tsv; number words: data/rules/vun.rules)
+1	3 & 5	shiraaru na shitaanu	rows amp
+2	15/03/2026	ikumi na shitaanu Machi shiku shiwi na makumi gawi na shirandaru	rows date_order date_form months
+2	Date: 25/12	Date: makumi gawi na shitaanu Desemba	rows date_order date_form months
+2	18/01	ikumi na nyanya Januari	rows date_order date_form months
+2	20/07/1998	makumi gawi Julyai kyiku kyimwi na magana kenda na makumi kenda na nyanya	rows date_order date_form months
+9	5 €	shitaanu Yuro	rows eur
+9	20 €	makumi gawi Yuro	rows eur

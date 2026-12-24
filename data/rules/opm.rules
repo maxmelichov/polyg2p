@@ -1,0 +1,121 @@
+// Oksapmin (Telefomin District, Sandaun Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: M. Lawrence, "Oksapmin dictionary" (1993, page "Alphabet"; Rosetta Project, archive.org); Wikipedia "Oksapmin language" (phonemes, allophones, after Loughnane 2009); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Oksapmin" (M. Lawrence, 2018).
+// p is ɸ, β between vowels, p at the end of a word or before a consonant; h is x, r a flap, ei the glide of English bite, u ʉ ("tongue forward"), uu u. b d g have a nasal before them between vowels.
+// k g h with w are rounded. a writes a and ə: a is given. Tone (one pitch pattern for a word) is not written.
+name = Oksapmin
+alias = oksapmin
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+ei > a i
+i > i
+o > o
+u > ʉ
+uu > u
+b > b
+b > mb / {V}_{V}
+d > d
+d > nd / {V}_{V}
+g > ɡ
+g > ŋɡ / {V}_{V}
+gw > ɡʷ
+gw > ŋɡʷ / {V}_{V}
+h > x
+hw > xʷ
+k > k
+kw > kʷ
+m > m
+n > n
+ng > ŋ
+p > ɸ
+p > β / {V}_{V}
+p > p / _{C}
+p > p / _#
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tipan
+2: tipnerip
+3: bumrup
+4: hatrip
+5: hathat
+6: dop
+7: bes
+8: kir
+9: towat
+10: kat
+11: gwer
+12: nat
+13: kin
+14: rum
+15: tan kin
+16: tan nat
+17: tan gwer
+18: tan kat
+19: tan towat
+20: tan kir
+21: tan bes
+22: tan dop
+23: tan tipan
+24: tan tipnerip
+25: tan bumrup
+26: tan hatrip
+27: tan hathat
+28: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

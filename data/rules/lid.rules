@@ -1,0 +1,55 @@
+// Nyindrou (Lindrou; west of Manus, Papua New Guinea).
+// Source: https://en.wikipedia.org/wiki/Nyindrou_language, read 2026-12-23: the phonemes. The letters of the published texts match them one to one: mw bw pw gw are labialised, ny ɲ,
+// ndr the prenasalised ndɾ, j d͡ʑ, y j, r ɾ, h h, a ɑ, the hyphen between vowels ʔ (la-uh "two", spelled so in Numeralbank too; ʔ is our reading). No page has a table of letters.
+// No stress is described.
+// Numbers: Numeralbank has 1 to 100, 200, 1000 and 2000, but no zero, no 300 to 900 and nothing on how a hundred is joined to the rest: digits are read in Tok Pisin (our choice, no source for the language says so).
+name = Nyindrou
+alias = lindrou nyindrou
+script = Latn
+numbers = tpi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > ɑ
+b > b
+bw > bʷ
+c > k
+ch > t͡ʃ
+d > d
+e > e
+f > f
+g > ɡ
+gw > ɡʷ
+h > h
+i > i
+j > d͡ʑ
+k > k
+l > l
+m > m
+mw > mʷ
+n > n
+ndr > ndɾ
+ng > ŋɡ
+ny > ɲ
+o > o
+p > p
+pw > pʷ
+q > k
+r > ɾ
+s > s
+t > t
+u > u
+v > v
+w > w
+x > ks
+y > j
+z > z
+[-‑] > ʔ / {V}_{V}
+[-‑] > 0
+
+[stress]
+none

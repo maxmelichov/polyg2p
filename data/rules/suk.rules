@@ -1,0 +1,155 @@
+// Sukuma (Kisukuma, Tanzania), the Latin spelling of Bible and school texts.
+// Sources: Wikipedia "Sukuma language": phonemes; ĩ ũ are ɪ ʊ; nouns in IPA (βaan̥ʊ people, haan̥ʊ place, ntɪ tree) beside the written banhu, hanhu;
+// French Wikipedia "Soukouma (langue)": alphabet with ī ū ó (Partners in Literacy Ministries 1999). No page lists the values one by one.
+// nh mh ng'h are the voiceless nasals; b is β, but b after m; c j are the stops c ɟ of the table (which may be t͡ʃ d͡ʒ, says the page).
+// Texts without ĩ ũ do not tell ɪ ʊ from i u: they are read i u. ó, whose value no source gives, is read as o. Tone is not written.
+// Numbers: H. Batibo in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sukuma", with ĩ ũ for his ɪ ʊ.
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Sukuma
+alias = kisukuma suk-tz
+script = Latn
+apostrophe = ʼ
+status = unmeasured
+thousands = ,
+numbers = sw
+
+[pre]
+[’ʼ‘ʻꞌ`] > '
+ng'h > ŋh
+ng' > ŋ
+ngw' > ŋw
+' > 0
+[īɪ] > ĩ
+[ūʊ] > ũ
+
+[map]
+a > a
+e > e
+i > i
+ĩ > ɪ
+o > o
+ó > o
+u > u
+ũ > ʊ
+aa > aː
+ee > eː
+ii > iː
+ĩĩ > ɪː
+oo > oː
+uu > uː
+ũũ > ʊː
+b > β
+b > b / m_
+bb > b
+c > c
+ch > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _j | _c | _sh
+ny > ɲ
+ŋ > ŋ
+// voiceless nasals
+mh > m̥
+nh > n̥
+nyh > ɲ̥
+nhy > ɲ̥
+ŋh > ŋ̥
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sifuri
+1: ĩmo
+2: ibĩlĩ
+3: idatũ
+4: inne
+5: itaano
+6: itaandatũ
+7: mpũngatĩ
+8: inaane
+9: keenda
+10: ikũmi[ >%na>]
+20: makũmi <%a<[ >%na>]
+100: igana[ >%na>]
+200: magana <%a<[ >%na>]
+1000: shihũmbi[ >%na>]
+2000: shihũmbi <%shi<[ >%na>]
+1000000: milioni[ >%na>]
+2000000: milioni <<[ >%na>]
+%na
+1: n'=%spellout=
+7: na =%spellout=
+8: n'=%spellout=
+9: na =%spellout=
+10: n'=%spellout=
+20: na =%spellout=
+100: n'=%spellout=
+200: na =%spellout=
+%a
+2: abĩlĩ
+3: adatũ
+4: anne
+5: ataano
+6: ataandatũ
+7: =%spellout=
+8: anaane
+9: =%spellout=
+%shi
+2: shibĩlĩ
+3: shidatũ
+4: shinne
+5: shitaano
+6: =%spellout=
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

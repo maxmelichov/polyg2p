@@ -1,0 +1,84 @@
+// Zaiwa (Atsi; Yunnan, China), the Zaiwa alphabet of China (made in 1955, changed in 1957 and 1981).
+// Sources: Chinese Wikipedia "载瓦语", sections 音系 and 文字 (新载瓦文: tables of initials and finals with their sounds, v for a tense vowel, no
+// tone letters); numbers: Dai Qingxia in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written here with these letters.
+// v after an initial makes the vowel tense, written with the retraction mark a̠ (as in hni.rules); of ai au oi ui the first part has the mark.
+// p t k q at the end of a syllable are p̚ t̚ k̚ ʔ; before a vowel they begin a syllable. ng before a vowel is taken for an initial.
+// Not in the spelling: tone (˥, ˨, ˥˩), as in the Jingpo alphabet. e i have a form ɤ under conditions the source does not give.
+// The spelling of Myanmar, with accents for tone (Gabú Danglù), and the old Lisu letters are other systems: not read here.
+// No word for 0 and the million in the sources.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
+name = Zaiwa
+alias = atsi zaiwa-cn
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = zh
+
+[classes]
+V = a e i o u
+H = a̠ e̠ i̠ o̠ u̠
+
+[pre]
+[’ʼ‘`'] > '
+' > 0
+
+[map]
+- > 0
+{V} > {V}
+{V} > {H} / v_
+v > 0
+b > p
+by > pʲ
+p > pʰ
+py > pʰʲ
+d > t
+t > tʰ
+z > t͡s
+c > t͡sʰ
+zh > t͡ʃ
+ch > t͡ʃʰ
+g > k
+j > kʲ
+k > kʰ
+q > kʰʲ
+f > f
+s > s
+sh > ʃ
+h > x
+x > xʲ
+m > m
+my > mʲ
+n > n
+ng > ŋ
+ny > ŋʲ
+w > ʋ
+l > l
+r > ɻ
+y > j
+// finals
+p > p̚ / {V}_~{V}
+t > t̚ / {V}_~{V}
+k > k̚ / {V}_~{V}
+q > ʔ / {V}_~{V}
+
+[stress]
+none
+
+[num]
+%card
+1: ra
+2: i
+3: sum
+4: myi
+5: ngo
+6: quq
+7: nyvit
+8: shit
+9: gau
+10: ce
+11: la ce >>
+20: << ce[ >>]
+100: la sho[ >>]
+200: << sho[ >>]
+1000: la cen[ >>]
+2000: << cen[ >>]

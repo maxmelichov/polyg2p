@@ -1,0 +1,112 @@
+// Wampis (Huambisa; Peru).
+// e = [ɨ]; g = [ŋ] (older spelling; the alphabet of 2013 leaves it out); sh = [ʃ], ts, ch; j = [x]; w = [w], before i [β]; r a single tap; a before u is said [o], before i [e];
+// a doubled vowel is long; n is [ɲ] after i before a vowel and [ŋ] before k; p t k ts ch are voiced after a nasal inside the word. b d g l o and z only in loans.
+// Hidden: nasal vowels, voiceless vowels at the end of words, and the accent, which can tell words apart and is written only against confusion: it is shown where written.
+// k between vowels is freely [ɣ]: written [k].
+// Sources: M. Jakway, "Vocabulario huambisa" (Instituto Lingüístico de Verano 1987; in Spanish: the letters with their sounds); D. Beasley and K. Pike, "Notes on Huambisa phonemics";
+// Ministerio de Cultura del Perú, "Wampis" (in Spanish: official alphabet).
+// Numerals: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huambisa" (IPA, put into the spelling), 1 to 39 by hands and feet; higher numbers are read
+// in Spanish. Zero is Spanish.
+name = Wampis
+alias = huambisa hub-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+a > o / _u
+a > e / _i
+aa > aː
+á > ˈa
+e > ɨ
+ee > ɨː
+é > ˈɨ
+i > i
+ii > iː
+í > ˈi
+o > o
+ó > ˈo
+u > u
+uu > uː
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+ch > d͡ʒ / m_ | n_
+d > d
+f > f
+g > ŋ
+gu > ɡ / _[eiéí]
+j > x
+k > k
+k > ɡ / n_ | g_
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _k
+n > ɲ / i_{v}
+ñ > ɲ
+p > p
+p > b / m_
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+t > d / n_
+v > b
+w > w
+w > β / _[ií]
+x > ks
+y > j
+z > s
+ʼ > 0
+- > 0
+h > 0
+sh > ʃ
+ts > t͡s
+ts > d͡z / n_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+cero seɾo
+
+[num]
+%card
+0: cero
+1: chikichik
+2: jimar
+3: kampatum
+4: aintuk aintuk
+5: chikichik uwejan amua
+6: chikichik uwejan amua iraku
+7: jimar uwejan amua iraku
+8: kampatum uwejan amua iraku
+9: ipak usumak
+10: jimara uwejan amua[ >>]
+15: jimara uwejan amua chikichik nawen amua
+16: jimara uwejan amua chikichik nawen amua iraku
+17: jimara uwejan amua jimara nawen amua iraku
+18: jimara uwejan amua kampatum nawen amua iraku
+19: jimara uwejan amua ipak usumak
+20/20: jimara uwejan amua jimara nawen amua[ nuillasha >>]
+40: =%digits=
+%digits
+0: =%card=
+10: << >>

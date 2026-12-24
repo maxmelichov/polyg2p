@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/is.tsv)
+1	Hallinn er 25 ‰.	Hallinn er tuttugu og fimm prómill.	rows permille
+2	1.5.	fyrsti maí	rows date_form months
+3	Hann kom kl. 22:10.	Hann kom klukkan tuttugu og tvö tíu.	rows time_form
+4	Það komu 25.000 manns.	Það komu tuttugu og fimm þúsund manns.	rows thousands
+5	Platan er 2 m × 3 m.	Platan er tveir metrar sinnum þrír metrar.	rows times_dim
+6	Mál AB-4471-Z	Mál A B fjórir fjórir sjö einn Z	digits one by one
+7	Hringdu í 020 7946 0018.	Hringdu í núll tveir núll sjö níu fjórir sex núll núll einn átta.	digits one by one
+8	Sjá plan_b.pdf í dag.	Sjá plan undirstrik B punktur P D F í dag.	rows underscore dot
+9	½ bolli	hálfur bolli	rows half
+10	Það er t.d. gott.	Það er til dæmis gott.	rows abbr
+11	Úti eru 2 °C.	Úti eru tvær gráður á Celsíus.	rows degc

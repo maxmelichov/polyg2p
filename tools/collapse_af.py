@@ -12,6 +12,15 @@ PAIRS = [("χ", "x"), ("ɣ", "x"), ("ɦ", "h"), ("ɑ", "a"), ("ɐ", "a"), ("ä",
          ("ɔɪ", "oəi"), ("c", "tʃ"), ("ɡ", "g")]
 
 
+def collapse_raw(s):
+    """Two spellings of one sound, folded while the glide mark is still there: the diphthong of oo as ʊə̯ or uə̯ (one phoneme; Wikipedia,
+    "Afrikaans phonology"), and [w], which is /v/ after another obstruent (same page: kwaad)."""
+    s = unicodedata.normalize("NFC", s).replace("uə̯", "ʊə̯")
+    for c in "tksd":
+        s = s.replace(c + " w", c + " v").replace(c + "w", c + "v")
+    return s
+
+
 def collapse(s):
     s = unicodedata.normalize("NFD", s)
     s = s.replace("̃", "")

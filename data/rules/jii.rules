@@ -1,0 +1,74 @@
+// Jiiddu (Af-Jiiddu, southern Somalia), in the working spelling of S. A. Ibro (1998) and the Jiiddo Youth Association (2018).
+// Sources: M. Neterer, "Somali Jiiddu Language Development" (MA thesis, Dallas International University, 2021): the consonant chart, note 103 (after
+// Banti and Ibraaw 2020: dh ɖ, j d͡ʒ, jh the implosive ʄ), and the statement that the spelling follows the Somali one of 1972; Wikipedia "Somali Latin
+// alphabet" for those Somali values.
+// Jiiddu has no pharyngeals (note 103): Somali x is said h (note 102), and c, the other pharyngeal of Somali, is not ʕ; what is
+// said for it is not stated, and it is left out as in Maay (ymm.rules). Double vowels are long. Final u and o, and weak final vowels, vary; the spelling is
+// followed. Accent and tone are not described in the source: none is given. No [num]: no source for the words.
+// Digits are read in Somali; this is our choice, no source for the language says so.
+name = Jiiddu
+alias = jiddu af-jiiddu
+script = Latn
+thousands = ,
+numbers = so
+status = unmeasured
+apostrophe = ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > 0
+d > d
+dd > dː
+dh > ɖ
+dhdh > ɖː
+ddh > ɖː
+f > f
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+jh > ʄ
+k > k
+kk > kː
+kh > χ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+q > q
+qq > qː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+w > w
+ww > wː
+x > h
+y > j
+yy > jː
+ʼ > ʔ
+- > 0
+// names and loans
+p > b
+v > f
+z > z
+
+[stress]
+none

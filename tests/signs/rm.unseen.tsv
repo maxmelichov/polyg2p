@@ -1,0 +1,14 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/rm.tsv; number words: data/rules/rm.rules)
+1	8%	otg pertschient	rows percent
+1	25 ≥ 18	ventgatschintg pli grond che u egual deschdotg	rows ge
+1	25 ≤ 40	ventgatschintg pli pitschen che u egual quaranta	rows le
+1	−12 °C	minus dudesch grads celsius	rows minus degc
+2	05/08/2019	tschintg d’avust duamilli deschnov	rows date_order date_form months
+2	12/10	dudesch d’october	rows date_order date_form months
+4	8,3	otg comma trais	rows decimal
+9	12M	dudesch milliuns	rows million_abbr
+9	8 €	otg euros	rows eur
+10	25 a.Cr.	ventgatschintg avant Cristus	rows abbr
+11	3 °C	trais grads celsius	rows degc
+11	3°	trais grads	rows deg
+11	3 m²	trais meters quadrats	rows sq2

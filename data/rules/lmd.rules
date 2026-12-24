@@ -1,0 +1,155 @@
+// Lumun (Nuba Mountains, Sudan), the orthography of the Lumun language team.
+// Source: H. J. Smits, "A Grammar of Lumun" (Leiden, 2017, open access, hdl.handle.net/1887/57165): section 1.12 with tables 2 and 3 (each letter with its sound), chapter 2 (the
+// sounds in each position), 10.4 (numerals); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lumun": tens, hundred, thousand.
+// th is dental, ꞌr the flap ɽ, ng always ŋ, ny ɲ; the dotted ï ü are the advanced vowels i u, plain i u e o the retracted ɪ ʊ ɛ ɔ.
+// p t th c k kw are voiceless at the beginning and doubled (then short), voiced after a nasal, and weak voiced sounds between vowels and after l r: β ɾ ð ʝ ɰ ɰʷ. A final t or k is not released.
+// The spelling hides tone, and the vowel ə: it is written a, or as a neighbouring vowel, or in the newer practice not at all (mpi.t, ncik), and is not restored here. Across words nothing
+// is changed. The source has no stress. b d g f h s v x y z are letters of foreign names.
+// Numbers: as in counting on the fingers (m- "fingers", k- after the word for eyes); twenties up to 199. For hundreds from 200 on kathar "road" (a hundred in the grammar, athar in the
+// plural) stands with w-, for thousands athar with k- (the list of numerals); 31 to 39 and what joins the parts are put together with ana "and". The spelling of 3, 6, 7, 8 and 9 follows
+// the sounds. From 10,001 on in Arabic. No word for 0.
+// 0 and the numbers above 10,000 are read in Arabic; this is our choice, no source for the language says so.
+name = Lumun
+alias = kuku-lumun lomon lumun-sd
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = ar
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i ï o u ü
+N = m n ny ng
+L = l r ꞌr
+
+[pre]
+[’ʼ‘`ʔꞋ] > ꞌ
+
+[map]
+a > a
+e > ɛ
+i > ɪ
+ï > i
+o > ɔ
+u > ʊ
+ü > u
+aa > aː
+ee > ɛː
+ii > ɪː
+oo > ɔː
+uu > ʊː
+p > p
+pp > p
+p > b / {N}_
+p > β / ({V}|{L})_{V}
+th > t̪
+thth > t̪
+tth > t̪
+th > d̪ / {N}_
+th > ð / ({V}|{L})_{V}
+t > t
+tt > t
+t > d / {N}_
+t > ɾ / {V}_{V}
+c > c
+cc > c
+c > ɟ / {N}_
+c > ʝ / ({V}|{L})_{V}
+k > k
+kk > k
+k > ɡ / {N}_
+k > ɰ / ({V}|{L})_{V}
+kw > kʷ
+kkw > kʷ
+kw > ɡʷ / {N}_
+kw > ɰʷ / ({V}|{L})_{V}
+m > m
+mm > mː
+n > n
+nn > nː
+n > n̪ / _th
+n > ɲ / _c
+n > ŋ / _k
+n > m / _p
+ny > ɲ
+nny > ɲː
+ng > ŋ
+nng > ŋː
+ngng > ŋ
+l > l
+ll > lː
+r > r
+r > ɾ / {V}_{V}
+rr > rː
+ꞌr > ɽ
+w > w
+ww > w
+b > b
+bb > b
+d > d
+dd > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+q > k
+s > s
+ss > s
+v > v
+x > ks
+y > j
+z > z
+ꞌ > 0
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: cculukku
+2: mmeꞌra
+3: mmaꞌrapuruk
+4: mmocoꞌrin
+5: mmukuluk
+6: mmaꞌrakkuruk
+7: mmeꞌreꞌrapuruk
+8: mmamoramor
+9: mmukullacoꞌrin
+10: mmattul
+11/10: attul ana ikken >%k>
+20/20: arrial[ ana >%z>]
+40/20: arrial <%w<[ ana >%z>]
+200: athar <%w<[ ana >%z>]
+1000: athar <%k<[ ana >%z>]
+10001: ;
+%z
+1: ikken =%k=
+10: alkaire[ ana ikken >%k>]
+20: =%card=
+%k
+1: kulukku
+2: keꞌra
+3: kaꞌrapuruk
+4: kocoꞌrin
+5: kukuluk
+6: kaꞌrakkuruk
+7: keꞌreꞌrapuruk
+8: kamoramor
+9: kukullacoꞌrin
+10: kattul[ ana ikken >>]
+20: =%card=
+%w
+2: weꞌra
+3: waꞌrapuruk
+4: wocoꞌrin
+5: wukuluk
+6: waꞌrakkuruk
+7: weꞌreꞌrapuruk
+8: wamoramor
+9: wukullacoꞌrin

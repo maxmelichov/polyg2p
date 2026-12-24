@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pap.tsv; number words: data/rules/pap.rules)
+1	7 + 8 = 15	shete mas ocho igual na diesinku	rows plus eq
+1	25%	bintisinku porshento	rows percent
+1	50%	sinkuenta porshento	rows percent
+1	3 & 5	tres i sinku	rows amp
+4	3,5	tres koma sinku	rows decimal
+4	12,7	diesdos koma shete	rows decimal
+9	5 €	sinku euro	rows eur
+9	20 €	binti euro	rows eur

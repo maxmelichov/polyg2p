@@ -1,0 +1,114 @@
+// Arosi (Makira, Solomon Islands). The spelling is phonemic (Wikipedia "Arosi language", after Lynch and Horoi 2002); ' is the glottal stop.
+// Sources: that page (consonants and vowels, long vowels written double, b d g without a nasal); R. H. Codrington, The Melanesian Languages (1885), "Wano"
+// (a dialect three miles away: hard g, glottal stop in the place of the Melanesian g).
+// Not in the spelling: the glide j next to i; books for native use often leave the glottal stop out.
+// No rule for word stress was found, so none is written. Numbers: the page above and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Arosi".
+// The rest after hundreds and thousands is joined with mana, as after the tens. Zero is Pijin siro.
+name = Arosi
+alias = arosi-makira
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+b > b
+bw > bʷ
+d > d
+g > ɡ
+h > h
+k > k
+m > m
+mw > mʷ
+n > n
+ng > ŋ
+p > p
+pw > pʷ
+r > ɾ
+s > s
+t > t
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: taʼi
+2: rua
+3: oru
+4: hai
+5: rima
+6: ono
+7: biu
+8: waru
+9: siwa
+10: tangahuru
+11: taʼi tangahuru mana >>
+20: << tangahuru[ mana >>]
+100: << arangi[ mana >>]
+1000: << meru[ mana >>]
+1000000: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = mana
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

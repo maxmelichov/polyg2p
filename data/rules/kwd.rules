@@ -1,0 +1,117 @@
+// Kwaio (Malaita, Solomon Islands), spelling with ' for the glottal stop.
+// Source: R. M. Keesing, Kwaio Dictionary (1975, Pacific Linguistics C-35), "Orthography"; Wikipedia "Kwaio language" (after Keesing 1985).
+// b d g gw have a nasal before them, strong between vowels and hardly heard at the start of a word: written between vowels only. l is r before i and u.
+// k is a velar fricative or a stop [x k]; the stop is written. Two equal vowels are two syllables. Stress on the last vowel but one.
+// Not in the spelling: of two glottal stops in a row across words, one is dropped.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kwaio" (J. Savage). After tangalau "hundred" and to'oni "thousand" the rest is joined
+// with ma, as after the tens; from 3000 on the word is to'a, as in 2000. Zero is Pijin siro.
+name = Kwaio
+alias = koio kwaio-malaita
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ʼ > ʔ
+b > b
+b > m b / {V}_
+d > d
+d > n d / {V}_
+f > f
+g > ɡ
+g > ŋ ɡ / {V}_
+gw > ɡʷ
+gw > ŋ ɡʷ / {V}_
+h > h
+k > k
+kw > kʷ
+l > r / _[iu]
+l > l
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+r > r
+s > s
+t > t
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+p > p
+q > k
+v > v
+x > k s
+y > j
+z > z
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: teʼaai
+2: rua
+3: ooru
+4: fai
+5: nima
+6: oono
+7: fiu
+8: kwaru
+9: muleai
+10: akwala[ ma >>]
+20: << akwala[ ma >>]
+100: tee tangalau[ ma >>]
+200: << tangalau[ ma >>]
+1000: toʼoni[ ma >>]
+2000: << toʼa[ ma >>]
+1000000: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

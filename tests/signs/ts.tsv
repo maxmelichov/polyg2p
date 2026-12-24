@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ts.tsv; number words: data/rules/ts.rules)
+1	7 + 8 = 15	nkombo hlanganisa nhungu ringana na khume ntlhanu	rows plus eq
+1	25%	makume mbirhi ntlhanu tiphesente	rows percent
+1	50%	makume ntlhanu tiphesente	rows percent
+4	3,5	nharhu poyinti ntlhanu	rows decimal
+4	12,7	khume mbirhi poyinti nkombo	rows decimal
+5	12-18	khume mbirhi ku ya eka khume nhungu	rows range
+5	3-5	nharhu ku ya eka ntlhanu	rows range
+9	5 €	ntlhanu tiyuro	rows eur
+9	20 €	makume mbirhi tiyuro	rows eur

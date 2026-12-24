@@ -1,0 +1,101 @@
+// Kharia (Jharkhand, Odisha, Chhattisgarh), in Devanagari.
+// Sources: Wikipedia "Kharia language" (sounds and number words after Peterson 2008: ubar, uʔfe, tibru, ekɽi); "Devanagari": the values of the letters.
+// The number words, written in Devanagari, give the reading of the inherent vowel: it is a, silent at the end (उबर ubar) and between VC and CV (एकड़ी ekɽi,
+// तिबरु tibru). ’ is ʔ, also before ब ड ज, the glottalized stops (ओर’ज). फ is f and भ is v (Peterson; for some speakers p͡f, b͡v). अ आ are one vowel, as are इ ई and उ ऊ.
+// ऐ औ are ae ao. The lax variants of the vowels are not written. No source for the stress.
+name = Kharia
+script = Deva
+status = unmeasured
+thousands = ,
+numbers = hi
+apostrophe = ʼ
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t̪ t̪ʰ d̪ d̪ʱ n p f b v m j ɾ l l w s s s h
+X = ा ि ी ु ू े ै ो ौ अ आ इ ई उ ऊ ए ऐ ओ औ A
+O = a i u e o e̯ o̯
+N = ã ĩ ũ ẽ õ ẽ̯ õ̯
+
+[text]
+[‌‍] > 0
+
+[pre]
+ड़ > ड़
+ढ़ > ढ़
+य़ > य
+0 > A / {C}_~[ािीुूेैोौृ़्]
+0 > A / {C}़_~[ािीुूेैोौृ्]
+A > 0 / {C}_# | {C}़_#
+A << 0 / {X}{C}_{C}{X} | {X}{C}_{C}़{X} | {X}{C}़_{C}{X}
+
+[map]
+{C} > {P}
+A > a
+ड़ > ɽ
+ढ़ > ɽʱ
+ज़ > d͡ʒ
+फ़ > f
+अ > a
+आ > a
+ा > a
+इ > i
+ि > i
+ई > i
+ी > i
+उ > u
+ु > u
+ऊ > u
+ू > u
+ऋ > ɾ i
+ृ > ɾ i
+ए > e
+े > e
+ऐ > a e̯
+ै > a e̯
+ओ > o
+ो > o
+औ > a o̯
+ौ > a o̯
+् > 0
+़ > 0
+ः > h
+ँ > X
+ं > ŋ
+ं > X / _[यरलवह]
+ं > m / _[पफबभम]
+ं > n / _[तथदधनस]
+ं > ɳ / _[टठडढ]
+ं > ɲ / _[चछजझ]
+ʼ > ʔ
+- > 0
+
+[post]
+n > ɳ / _(ʈ|ʈʰ|ɖ|ɖʱ)
+n > ɲ / _(t͡ʃ|d͡ʒ)
+// g at the end of a syllable is a glottal stop
+ɡ > ʔ / {O}_#
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+1: मोञ
+2: उबर
+3: उʼफे
+4: इʼफोन
+5: मोलोय
+6: तिबरु
+7: थाम
+8: थोम
+9: थोमसिङ
+10: घोल[ >>]
+20/20: एकड़ी[ >>]
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Kharia" (N. Kotian 1995), hundred and thousand from Hindi; zero is the Hindi word
+0: सुन्य
+40/20: << एकड़ी[ >>]
+100: सय[ >>]
+200: << सय[ >>]
+1000: << हजार[ >>]

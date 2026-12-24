@@ -1,0 +1,21 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ig.tsv; number words: data/rules/ig.rules)
+1	7 + 8 = 15	asaa gbakwunye asatọ bụ iri na ise	rows plus eq
+1	25%	iri abụọ na ise pasentị	rows percent
+1	50%	iri ise pasentị	rows percent
+1	20 ± 3	iri abụọ igbakota mwepụ atọ	rows pm
+1	25 < 12	iri abụọ na ise pekarịrị iri na abụọ	rows lt
+1	25 > 5	iri abụọ na ise karịrị ise	rows gt
+1	15 ÷ 3	iri na ise nkewa atọ	rows div
+1	3 & 5	atọ na ise	rows amp
+2	15/03/2026	iri na ise Maachị puku abụọ na iri abụọ na isii	rows date_order date_form months
+2	Date: 25/12	Date: iri abụọ na ise Disemba	rows date_order date_form months
+2	18/01	iri na asatọ Jenụwarị	rows date_order date_form months
+2	20/07/1998	iri abụọ Julaị otu puku na narị itoolu na iri itoolu na asatọ	rows date_order date_form months
+4	3.5	atọ ntụpọ ise	rows decimal
+4	12.7	iri na abụọ ntụpọ asaa	rows decimal
+5	12-18	iri na abụọ ruo iri na asatọ	rows range
+5	3-5	atọ ruo ise	rows range
+9	5M	ise nde	rows million_abbr
+9	3bn	atọ ijeri	rows million_abbr
+9	5 €	ise yuro	rows eur
+9	20 €	iri abụọ yuro	rows eur

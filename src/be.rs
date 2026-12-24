@@ -104,7 +104,7 @@ fn is_soft_vowel(c: char) -> bool {
 
 #[derive(Clone, Debug)]
 struct Seg {
-    p: String,
+    p: &'static str,
     vowel: bool,
     voiced: bool,
     obstruent: bool,
@@ -124,6 +124,14 @@ fn voice_pair(p: &str) -> Option<(&'static str, &'static str)> {
         "dʐ" | "tʂ" => ("dʐ", "tʂ"),
         _ => return None,
     })
+}
+
+/// The soft counterpart of a hard consonant.
+fn softened(p: &str) -> &'static str {
+    const SOFT: [&str; 21] = [
+        "bʲ", "pʲ", "dʲ", "tʲ", "ɡʲ", "kʲ", "ɣʲ", "xʲ", "zʲ", "sʲ", "ʐʲ", "ʂʲ", "vʲ", "fʲ", "dzʲ", "tsʲ", "dʐʲ", "tʂʲ", "nʲ", "lʲ", "rʲ",
+    ];
+    SOFT.into_iter().find(|s| s.strip_suffix('ʲ') == Some(p)).unwrap_or("")
 }
 
 /// `г` is the stop `ɡ` in a short list of borrowed roots (standard since the 2008 orthography allows writing `ґ` there) and
@@ -181,8 +189,8 @@ pub fn word(lw: &str) -> String {
     let n = letters.len();
     let mut segs: Vec<Seg> = vec![];
     let mut i = 0;
-    let cons = |p: &str, v: bool| Seg { p: p.into(), vowel: false, voiced: v, obstruent: true };
-    let sonor = |p: &str| Seg { p: p.into(), vowel: false, voiced: true, obstruent: false };
+    let cons = |p: &'static str, v: bool| Seg { p, vowel: false, voiced: v, obstruent: true };
+    let sonor = |p: &'static str| Seg { p, vowel: false, voiced: true, obstruent: false };
     while i < n {
         let ch = letters[i];
         let next = letters.get(i + 1).copied();
@@ -205,7 +213,7 @@ pub fn word(lw: &str) -> String {
             'д' if soft && next != Some('ь') => segs.push(cons("dzʲ", true)),
             'т' if soft && next != Some('ь') => segs.push(cons("tsʲ", false)),
             'б' => segs.push(cons(if soft { "bʲ" } else { "b" }, true)),
-            'в' => segs.push(Seg { p: if soft { "vʲ" } else { "v" }.into(), vowel: false, voiced: true, obstruent: true }),
+            'в' => segs.push(Seg { p: if soft { "vʲ" } else { "v" }, vowel: false, voiced: true, obstruent: true }),
             'г' if plosive_g(&letters, i) => segs.push(cons(if soft { "ɡʲ" } else { "ɡ" }, true)),
             'г' => segs.push(cons(if soft { "ɣʲ" } else { "ɣ" }, true)),
             'ґ' => segs.push(cons(if soft { "ɡʲ" } else { "ɡ" }, true)),
@@ -228,16 +236,16 @@ pub fn word(lw: &str) -> String {
             'ш' => segs.push(cons("ʂ", false)),
             'ў' => segs.push(sonor("w")),
             'ь' | '\'' => {}
-            'а' => segs.push(Seg { p: "a".into(), vowel: true, voiced: true, obstruent: false }),
-            'о' => segs.push(Seg { p: "o".into(), vowel: true, voiced: true, obstruent: false }),
-            'у' => segs.push(Seg { p: "u".into(), vowel: true, voiced: true, obstruent: false }),
-            'ы' => segs.push(Seg { p: "ɨ".into(), vowel: true, voiced: true, obstruent: false }),
-            'э' => segs.push(Seg { p: "ɛ".into(), vowel: true, voiced: true, obstruent: false }),
+            'а' => segs.push(Seg { p: "a", vowel: true, voiced: true, obstruent: false }),
+            'о' => segs.push(Seg { p: "o", vowel: true, voiced: true, obstruent: false }),
+            'у' => segs.push(Seg { p: "u", vowel: true, voiced: true, obstruent: false }),
+            'ы' => segs.push(Seg { p: "ɨ", vowel: true, voiced: true, obstruent: false }),
+            'э' => segs.push(Seg { p: "ɛ", vowel: true, voiced: true, obstruent: false }),
             'і' => {
                 if (i == 0 && stressed && nv > 0) || (i > 0 && (is_vowel(letters[i - 1]) || letters[i - 1] == '\'')) {
                     segs.push(sonor("j"));
                 }
-                segs.push(Seg { p: "i".into(), vowel: true, voiced: true, obstruent: false })
+                segs.push(Seg { p: "i", vowel: true, voiced: true, obstruent: false })
             }
             'е' | 'ё' | 'ю' | 'я' => {
                 // iotated after a vowel, ь, apostrophe, or word-initially; otherwise the vowel only (the consonant is soft)
@@ -250,7 +258,7 @@ pub fn word(lw: &str) -> String {
                     'ю' => "u",
                     _ => "a",
                 };
-                segs.push(Seg { p: v.into(), vowel: true, voiced: true, obstruent: false })
+                segs.push(Seg { p: v, vowel: true, voiced: true, obstruent: false })
             }
             _ => {}
         }
@@ -270,20 +278,20 @@ pub fn word(lw: &str) -> String {
         if let (Some(v), Some((vd, vl))) = (trigger_voiced, voice_pair(segs[k].p.trim_end_matches('ʲ'))) {
             let soft = segs[k].p.ends_with('ʲ');
             let base = if v { vd } else { vl };
-            segs[k].p = format!("{base}{}", if soft { "ʲ" } else { "" });
+            segs[k].p = if soft { softened(base) } else { base };
             segs[k].voiced = v;
         }
     }
     // hushers before ц and the reflexive -ся give way to it: кніжцы knʲistsɨ, дачцэ datstsɛ, смяешся smʲajɛsʲsʲa
     for k in 0..segs.len().saturating_sub(1) {
-        let nx = segs[k + 1].p.as_str();
+        let nx = segs[k + 1].p;
         if matches!(nx, "ts" | "tsʲ") || (nx == "sʲ" && k + 3 == segs.len()) {
-            let rep = match segs[k].p.as_str() {
+            let rep = match segs[k].p {
                 "ʂ" => "s",
                 "tʂ" => "ts",
                 _ => continue,
             };
-            segs[k].p = rep.into();
+            segs[k].p = rep;
         }
     }
     // the t of -сцк- is silent (турысцкі turɨskʲi)
@@ -296,33 +304,37 @@ pub fn word(lw: &str) -> String {
     }
     // з с before ж дж ш ч take their place (аб'язджае abjaʐdʐaje); з с ц н before a soft л н с з ц are soft
     // (абразлівы abrazʲlʲivɨ, адказнасць atkaznasʲtsʲ)
-    for k in 0..segs.len().saturating_sub(1) {
-        let nx = segs[k + 1].p.clone();
-        let cur = segs[k].p.clone();
-        if matches!(nx.as_str(), "ʐ" | "dʐ" | "ʂ" | "tʂ") {
+    // from the right, so that softness goes through a cluster (канцлер kanʲtsʲlʲer, ачарсцвелы atʂarsʲtsʲvʲelɨ)
+    for k in (0..segs.len().saturating_sub(1)).rev() {
+        let nx = segs[k + 1].p;
+        let cur = segs[k].p;
+        if matches!((cur, nx), ("ɫ", "lʲ") | ("d", "dzʲ")) {
+            // лл ддз before a soft vowel: one long soft consonant (вяселле vʲasʲelʲːe, суддзя sudzʲːa)
+            segs[k].p = nx.trim_end_matches('ʲ');
+        } else if matches!(nx, "ʐ" | "dʐ" | "ʂ" | "tʂ") {
             if cur == "z" {
-                segs[k].p = "ʐ".into();
+                segs[k].p = "ʐ";
             } else if cur == "s" {
-                segs[k].p = "ʂ".into();
+                segs[k].p = "ʂ";
             }
-        } else if ((matches!(nx.as_str(), "lʲ" | "nʲ" | "sʲ" | "zʲ" | "tsʲ" | "dzʲ") && matches!(cur.as_str(), "z" | "s" | "ts" | "dz" | "n"))
-            || (matches!(nx.as_str(), "vʲ" | "mʲ" | "pʲ" | "bʲ" | "fʲ") && matches!(cur.as_str(), "z" | "s" | "ts" | "dz"))
-            || (nx == "nʲ" && matches!(cur.as_str(), "d" | "t")))
+        } else if ((matches!(nx, "lʲ" | "nʲ" | "sʲ" | "zʲ" | "tsʲ" | "dzʲ") && matches!(cur, "z" | "s" | "ts" | "dz" | "n"))
+            || (matches!(nx, "vʲ" | "mʲ" | "pʲ" | "bʲ" | "fʲ") && matches!(cur, "z" | "s" | "ts" | "dz"))
+            || (nx == "nʲ" && matches!(cur, "d" | "t")))
             && cur != nx.trim_end_matches('ʲ') {
-            segs[k].p = format!("{cur}ʲ");
+            segs[k].p = softened(cur);
         }
     }
     // stress mark before the stressed vowel, geminate soft consonants written `Cʲː`
     let mut out = String::new();
     let mut vcount = 0;
     let stressed_v = stressed_letter.map(|l| vowel_idx.iter().position(|&x| x == l).unwrap_or(0));
-    let mut prev: Option<String> = None;
+    let mut prev: Option<&str> = None;
     for s in &segs {
         // a soft consonant after the same hard one is long: цц + ё -> tsʲː
-        if let Some(pv) = prev.as_deref() {
+        if let Some(pv) = prev {
             if !s.vowel && s.p.ends_with('ʲ') && s.p.trim_end_matches('ʲ') == pv {
                 out.truncate(out.len() - pv.len());
-                out.push_str(&s.p);
+                out.push_str(s.p);
                 out.push('ː');
                 prev = None;
                 continue;
@@ -334,8 +346,8 @@ pub fn word(lw: &str) -> String {
             }
             vcount += 1;
         }
-        out.push_str(&s.p);
-        prev = Some(s.p.clone());
+        out.push_str(s.p);
+        prev = Some(s.p);
     }
     out
 }
@@ -403,6 +415,9 @@ const INF_GOVERN: &[&str] = &[
 /// рукі: the genitive singular after a preposition or a feminine attribute (з рукі́, пра́вай рукі́), else ру́кі.
 fn homographs(outs: &mut [Out]) {
     for k in 0..outs.len() {
+        if !matches!(outs[k].src.as_str(), "бацькі" | "бацькам" | "рукі") && !INF_PAIRS.iter().any(|(x, ..)| *x == outs[k].src) {
+            continue;
+        }
         let w = outs[k].src.clone();
         let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.clone() } else { String::new() };
         let gen_prep = matches!(prev.as_str(), "ад" | "без" | "да" | "для" | "каля" | "ля" | "у" | "ў" | "пасля" | "з" | "са" | "замест" | "акрамя" | "вакол");
@@ -436,24 +451,24 @@ pub fn join(outs: &mut [Out]) {
         if prev.pause_after || prev.ph.is_empty() || cur.ph.is_empty() {
             continue;
         }
-        let f = first_phone(&cur.ph).to_string();
+        let f = first_phone(&cur.ph);
         let prep = PREPS_C.contains(&prev.src.as_str());
         if matches!(prev.src.as_str(), "не" | "без") && cur.ph.find('ˈ').is_some_and(|i| !cur.ph[..i].contains(['a', 'o', 'u', 'ɛ', 'i', 'ɨ'])) {
             prev.ph = prev.ph.replace('ɛ', "a");
         }
-        match voicing(&f) {
+        match voicing(f) {
             Some(v) if prep || v => prev.ph = revoice(&prev.ph, v),
             None if prep => prev.ph = revoice(&prev.ph, true),
             _ => {}
         }
         if prep && matches!(prev.src.as_str(), "з" | "без" | "праз" | "цераз") {
-            let last = if matches!(f.as_str(), "ʐ" | "dʐ") {
+            let last = if matches!(f, "ʐ" | "dʐ") {
                 "ʐ"
-            } else if matches!(f.as_str(), "ʂ" | "tʂ") {
+            } else if matches!(f, "ʂ" | "tʂ") {
                 "ʂ"
-            } else if matches!(f.as_str(), "zʲ" | "dzʲ" | "nʲ" | "lʲ" | "mʲ" | "vʲ" | "bʲ") {
+            } else if matches!(f, "zʲ" | "dzʲ" | "nʲ" | "lʲ" | "mʲ" | "vʲ" | "bʲ") {
                 "zʲ"
-            } else if matches!(f.as_str(), "sʲ" | "tsʲ" | "pʲ" | "fʲ") {
+            } else if matches!(f, "sʲ" | "tsʲ" | "pʲ" | "fʲ") {
                 "sʲ"
             } else {
                 ""

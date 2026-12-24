@@ -1,0 +1,82 @@
+// Hawrami (Hewramî, Gorani, Gurani; Hawraman in Iran and Iraq) in the Kurdish Arabic alphabet.
+// Sources, read 2026-12-23: https://ckb.wikipedia.org/wiki/ھەورامی, section on the letters: they are those of Central Kurdish and five more, each with words and with the word it is
+// told apart from: ڎ (ڎەس, دەس), ۋ (ۋەر, وەر), ڼ, by others written نگ (گەڼە, گەنە), ۊ "the same as the ۆ of Sorani" (کەرۊ, کەرۆ), ې ۍ "like ێ" (مەیمۍ, مەیمێ).
+// https://en.wikipedia.org/wiki/Gorani_language and https://fr.wikipedia.org/wiki/Gurani (after MacKenzie 1966): the sounds, with ð, v, e beside ɛ and o beside ɔ, æ.
+// So ڎ is ð (the soft d behind a vowel), ۋ v, ڼ ŋ, ۊ oː, ې ۍ eː, and ۆ ێ are oː eː as in Central Kurdish.
+// Beside ۊ ې the letters ۆ ێ are the open ɔ ɛ (the forms with -ewe); that is not shown, because most texts are in the plain letters, where ۆ ێ stand for both.
+// Writers who do not use the five letters write د و نگ ۆ ێ for them.
+// Everything else, also where the unwritten short vowel (here ɪ) stands, by the rules for Central Kurdish; for Hawrami no source for that was found.
+// Stress: no rule was found, none is shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gurani.htm (1 to 100 and 1000 in IPA), spelled here. 200 to 900 and the "and" after hundreds and thousands
+// are put together after its own twenty-one (wis-u-jæk); zero, million and milliard are the words of Central Kurdish.
+name = Hawrami
+alias = hawrami gorani gurani hewrami
+script = Arab
+status = unmeasured
+thousands = ,
+include = ckb
+
+[classes]
+A = ا ە ێ ۆ ۊ ۏ ې ۍ
+K = ب پ ت ج چ ح خ د ر ڕ ز ژ س ش ع غ ف ڤ ق ک گ ل ڵ م ن ه ئ ڎ ۋ ڼ
+P = aː æ eː ɛ oː ɔ iː uː ʊ ɪ ə
+C = b p t d͡ʒ t͡ʃ ħ x d ɾ r z ʒ s ʃ ʕ ɣ f v q k ɡ l ɫ m n h ʔ w j ŋ ð
+O = b p t d͡ʒ t͡ʃ ħ x d z ʒ s ʃ ʕ ɣ f v q k ɡ h ʔ ð
+
+[text]
+// وو is ۊ in the rules for Central Kurdish, so the ۊ of Hawrami gets a sign of its own
+ۊ > ۏ
+
+[map]
+ە > æ
+ە > ʔæ / #_
+ې > eː
+ې > ʔeː / #_
+ۍ > eː
+ۏ > oː
+ڎ > ð
+ۋ > v
+ڼ > ŋ
+نگ > ŋɡ
+
+[final]
+ə > ɪ
+
+[stress]
+none
+
+[num]
+0: سفر
+1: یەک
+2: دوې
+3: یەرې
+4: چوار
+5: پەنج
+6: شش
+7: حەوت
+8: هەشت
+9: نۏ
+10: دە
+11: یانزە
+12: دوانزە
+13: سېنزە
+14: چوارزە
+15: پانزە
+16: شانزە
+17: حەودە
+18: هەژزە
+19: نۏزە
+20: ویس[ و >>]
+30: سی[ و >>]
+40: چیل[ و >>]
+50: پەنجا[ و >>]
+60: شەش[ و >>]
+70: حەفتا[ و >>]
+80: هەشتا[ و >>]
+90: نەوەد[ و >>]
+100: سەڎ[ و >>]
+200: << سەڎ[ و >>]
+1000: هەزار[ و >>]
+2000: << هەزار[ و >>]
+1000000: << ملیۆن[ و >>]
+1000000000: << ملیار[ و >>]

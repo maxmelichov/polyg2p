@@ -9,6 +9,7 @@ use std::path::Path;
 
 use unicode_normalization::UnicodeNormalization;
 
+use crate::hg_context::Context;
 use crate::homograph;
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
@@ -64,6 +65,8 @@ pub struct English {
     tails: HashMap<&'static str, &'static str>,
     /// optional sentence-level model for the words of data/en_homograph.tsv (`en_homograph.g2p`)
     hg: Option<homograph::Model>,
+    /// the sentence encoder asked when `hg` is unsure (`en_context.g2p`)
+    context: Option<Context>,
 }
 
 /// A word with accented Latin letters spelled with their base letters (café -> cafe,
@@ -154,6 +157,19 @@ fn respell_cedilla_tilde(w: &str) -> String {
     out
 }
 
+/// iːɹ as ɪɹ, the way the lexicon writes the vowel of near and serious; not before a stressed vowel (rerun).
+fn near(p: String) -> String {
+    let mut out = String::with_capacity(p.len());
+    let mut rest = p.as_str();
+    while let Some(k) = rest.find("iːɹ") {
+        let after = &rest[k + "iːɹ".len()..];
+        out.push_str(&rest[..k]);
+        out.push_str(if after.starts_with(['ˈ', 'ˌ']) { "iːɹ" } else { "ɪɹ" });
+        rest = after;
+    }
+    out + rest
+}
+
 /// The ending a plural or possessive adds after this pronunciation.
 fn s_ending(p: &str) -> &'static str {
     match p.chars().last().unwrap_or(' ') {
@@ -165,11 +181,23 @@ fn s_ending(p: &str) -> &'static str {
 
 /// Stem + suffix, with the changes the lexicon's own derived words have at the boundary: t between a vowel (or r) and an
 /// unstressed vowel is flapped (quitted, waiter), a final r-coloured vowel links with ɹ (labouring, favourable), l + ly has
-/// one l (fearfully), consonant + le loses its ə (peddler, hurtling), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly and -ful (happily; penniless keeps it).
-fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
+/// one l (fearfully), consonant + le loses its ə (peddler, hurtling; not when the e is still written, `le_written`: handleable), -ic has s
+/// before -ism and -ist (dynamicism), -ed is a syllable before -ly and -ness when the stem ends in its stress (crackedly), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly and -ful (happily; penniless keeps it).
+pub(crate) fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str, le_written: bool) -> String {
     let vowel = |c: char| VOWEL_START.contains(c) || c == 'ː';
+    if matches!(suf, "ism" | "ist") && stem.ends_with("ic") {
+        if let Some(head) = p.strip_suffix('k') {
+            return format!("{head}s{tail}");
+        }
+    }
+    if matches!(suf, "ly" | "ness") && stem.ends_with("ed") && !p.ends_with("ᵻd") && !p.ends_with("ɪd") && !p.ends_with("əd") {
+        let last = p.rfind(['ˈ', 'ˌ']).map_or("", |k| &p[k..]);
+        if let Some(head) = p.strip_suffix(['t', 'd']).filter(|_| last.starts_with('ˈ') && last.split(|c| !vowel(c)).filter(|v| !v.is_empty()).count() == 1) {
+            return format!("{head}ᵻd{tail}");
+        }
+    }
     if tail.starts_with(|c| VOWEL_START.contains(c)) {
-        if let Some(head) = p.strip_suffix("əl").filter(|h| stem.ends_with("le") && !h.ends_with(|c| vowel(c) || c == 'ɹ')) {
+        if let Some(head) = p.strip_suffix("əl").filter(|h| stem.ends_with("le") && !le_written && !h.ends_with(|c| vowel(c) || c == 'ɹ')) {
             return match head.strip_suffix('ɾ') {
                 Some(h) => format!("{h}tl{tail}"),
                 None => format!("{head}l{tail}"),
@@ -199,7 +227,7 @@ fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str) -> String {
 }
 
 /// Prefix + word, with the lexicon's stress pattern: a one-syllable prefix right before the primary stress is unstressed
-/// (dispute, miscount, rejoice with ᵻ, reopen with i), before a later stress it takes a secondary one (unconvinced, reorganization). An
+/// (dispute, miscount; re- is ɹiː, reopen ɹi: rejoice and the like are in the lexicon), before a later stress it takes a secondary one (unconvinced, reorganization). An
 /// initial ɐ is ə inside the word (unaffected), ɚ links with ɹ (superintend) and s + s is one s (dissent; not in misspell).
 fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     let mut rest = p.strip_prefix('ɐ').map_or_else(|| p.to_string(), |r| format!("ə{r}"));
@@ -210,7 +238,7 @@ fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
         head = head.replace('ˌ', "");
         if next_primary {
             if pre == "re" {
-                head = if starts_with_vowel(p) { "ɹi" } else { "ɹᵻ" }.into();
+                head = if starts_with_vowel(p) { "ɹi" } else { "ɹiː" }.into();
             }
         } else {
             let i = head.find(|c| VOWEL_START.contains(c)).unwrap_or(0);
@@ -229,6 +257,24 @@ fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     }
     head + &rest
 }
+
+/// From this length on a word outside the lexicon is read in parts (`long_parts`). Chosen on the development words of WikiPron.
+const LONG: usize = 16;
+
+/// Combining forms of learned words: places where a long word may be cut.
+const FORMS: &[&str] = &[
+    "acetyl", "aero", "amino", "angio", "anthropo", "anti", "arterio", "arthro", "astro", "audio", "auto", "benzo", "bio", "broncho", "carbo", "carboxy", "cardio",
+    "cephalo", "cerebro", "chemo", "chloro", "cholangio", "cholecysto", "chondro", "chromato", "chromo", "chrono", "cosmo", "counter", "cranio", "cyano", "cyclo",
+    "cysto", "cyto", "dehydro", "dermato", "deoxy", "desoxy", "dextro", "dichloro", "duodeno", "electro", "encephalo", "endo", "entero", "epi", "erythro", "ethno",
+    "ethyl", "fibro", "fluoro", "gastro", "geo", "glosso", "gluco", "glyco", "gyneco", "hemato", "hemo", "hepato", "hetero", "hexa", "histo", "homo", "hydro",
+    "hydroxy", "hyper", "hypo", "hystero", "immuno", "infra", "inter", "intra", "iodo", "iso", "kerato", "labio", "laryngo", "leuko", "lipo", "litho", "lympho",
+    "macro", "magneto", "mega", "meta", "methoxy", "methyl", "methylene", "micro", "mono", "morpho", "multi", "myelo", "myo", "nano", "naso", "nephro", "neuro",
+    "nitro", "non", "octa", "oligo", "ophthalmo", "ornitho", "ortho", "osteo", "oto", "over", "oxy", "palato", "paleo", "pan", "para", "patho", "penta", "per",
+    "peri", "phenyl", "pharyngo", "philo", "phospho", "photo", "physio", "pneumo", "pneumono", "poly", "post", "pre", "propyl", "proto", "pseudo", "psycho",
+    "pyro", "quasi", "radio", "retino", "retro", "rhino", "salpingo", "sclero", "semi", "socio", "spectro", "sterno", "strepto", "stylo", "sub", "sulfo", "super",
+    "supra", "tele", "tetra", "thermo", "thio", "thoraco", "thrombo", "thyro", "tracheo", "trans", "tri", "tribo", "ultra", "under", "uretero", "vaso",
+    "ventriculo", "vesico", "xeno", "zygo",
+];
 
 /// Edit distance between two pronunciations, stress marks ignored.
 fn edit(a: &str, b: &str) -> usize {
@@ -273,10 +319,15 @@ const NOUN_TAILS: &[&str] = &[
 
 const VOWEL_START: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐ";
 
+pub(crate) fn is_vowel(c: char) -> bool {
+    VOWEL_START.contains(c)
+}
+
 /// A heteronym whose reading the words before it settle, whatever the heteronym model says: "long live the king",
 /// "they went live", "to wound" (the past of "wind" never follows "to" or a modal, but "was not wound" is one), "had better
-/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that.
-fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
+/// read" but "is better read than", "takes supplements". `prev` is the word before, `prev2` the one before that,
+/// `next` the word after.
+fn fixed_reading(prev2: &str, prev: &str, w: &str, next: &str) -> Option<&'static str> {
     let base = |x: &str| {
         matches!(
             x,
@@ -285,6 +336,14 @@ fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
         )
     };
     match w {
+        // the end: at the close of trading, by the close
+        "close" if matches!(next, "of") && matches!(prev, "the" | "a") || prev == "the" && matches!(prev2, "at" | "by" | "before" | "after" | "since" | "until") && next.is_empty() => Some("klˈoʊz"),
+        "bow" if prev == "a" && matches!(prev2, "take" | "takes" | "took" | "taking" | "taken") && next != "and" => Some("bˈaʊ"),
+        "bass" if matches!(prev, "largemouth" | "smallmouth" | "striped" | "sea" | "spotted" | "freshwater") && !matches!(next, "player" | "guitar" | "drum" | "drums" | "line") => Some("bˈæs"),
+        "lead" if matches!(next, "singer" | "singers" | "vocals" | "vocalist" | "guitar" | "guitarist" | "actor" | "actress" | "role" | "roles" | "author" | "investigator" | "prosecutor" | "attorney" | "counsel" | "negotiator" | "researcher") => {
+            Some("lˈiːd")
+        }
+        "lead" if matches!(next, "pipe" | "pipes" | "paint" | "poisoning" | "ore") => Some("lˈɛd"),
         "live" if prev == "long" => Some("lˈɪv"),
         "live" if matches!(prev, "goes" | "went" | "going") => Some("lˈaɪv"),
         "wound" if base(prev) || prev == "not" && base(prev2) => Some("wˈuːnd"),
@@ -302,12 +361,59 @@ fn fixed_reading(prev2: &str, prev: &str, w: &str) -> Option<&'static str> {
         {
             Some("sˈʌpləmənʦ")
         }
+        // the noun before a noun: an upset win
+        "upset" if matches!(prev, "a" | "an" | "the" | "another" | "big" | "major" | "huge" | "shock" | "stunning" | "first" | "his" | "her" | "their" | "its") && matches!(next, "win" | "wins" | "victory" | "victories" | "loss" | "defeat" | "bid" | "winner" | "winners") => Some("ˈʌpsˌɛt"),
         _ => None,
     }
 }
 
-fn starts_with_vowel(ph: &str) -> bool {
+/// Readings the heteronym table does not have: "two does and a buck", and names a capital tells from the word: August the month;
+/// Nice, France and "from Nice"; Reading, Pennsylvania and "lives in Reading".
+fn deer_place_or_month(outs: &[Out], k: usize) -> Option<&'static str> {
+    let src = |i: usize| outs.get(i).map_or("", |o| o.src.as_str());
+    if !outs[k].cap {
+        let deer = k > 0 && src(k) == "does" && matches!(src(k - 1), "two" | "three" | "four" | "five" | "six" | "many" | "several") && matches!(src(k + 1), "were" | "are" | "and" | "had" | "have");
+        return deer.then_some("dˈoʊz");
+    }
+    let town = |after: &[&str]| {
+        after.contains(&src(k + 1)) || k > 0 && !outs[k - 1].pause_after && matches!(src(k - 1), "in" | "from" | "near" | "to") && (outs[k].pause_after || !outs.get(k + 1).is_some_and(|o| o.cap))
+    };
+    match src(k) {
+        "august" => Some("ˈɔːɡəst"),
+        "nice" if town(&["france"]) => Some("nˈiːs"),
+        "reading" if !matches!(src(k + 1), "and" | "or") && town(&["pennsylvania", "pa", "england", "berkshire", "massachusetts", "ohio"]) => Some("ɹˈɛdɪŋ"),
+        _ => None,
+    }
+}
+
+pub(crate) fn starts_with_vowel(ph: &str) -> bool {
     ph.chars().find(|&c| c != 'ˈ' && c != 'ˌ').map_or(false, |c| VOWEL_START.contains(c))
+}
+
+/// The word that a title or another abbreviation of one part is read as. In small letters in running text (`the inc`, `the gov`) it is more
+/// likely no abbreviation without its period.
+pub(crate) fn title(w: &str, dot: bool) -> Option<&'static str> {
+    Some(match w {
+        "dr" => "doctor",
+        "mr" => "mister",
+        "mrs" => "missus",
+        "jr" => "junior",
+        "sr" => "senior",
+        "vs" => "versus",
+        "etc" => "etcetera",
+        _ if !dot => return None,
+        "prof" => "professor",
+        "mt" => "mount",
+        "rev" => "reverend",
+        "capt" => "captain",
+        "lt" => "lieutenant",
+        "sgt" => "sergeant",
+        "gov" => "governor",
+        "sen" => "senator",
+        "inc" => "incorporated",
+        "ltd" => "limited",
+        _ => return None,
+    })
 }
 
 impl English {
@@ -320,12 +426,13 @@ impl English {
             merge: table(MERGE_TSV),
             tails: table(TAILS_TSV),
             hg: None,
+            context: None,
         }
     }
 
     /// Masked logits of the heteronym model for the word at unit `target` (tools): (pronunciation, logit) in table order.
     pub fn heteronym_scores(&self, units: &[homograph::Unit], target: usize) -> Option<Vec<(&str, f32)>> {
-        self.hg.as_ref()?.scores(units, target)
+        self.hg.as_ref()?.decide(units, target, self.context.as_ref(), &mut None)
     }
 
     /// Does the loaded heteronym model decide this (lower-case) word? (tools)
@@ -336,6 +443,11 @@ impl English {
     /// Load the heteronym model (`en_homograph.g2p`); a file that does not open or does not fit the table is ignored.
     pub fn load_homograph(&mut self, path: &Path) {
         self.hg = homograph::Model::open(path, &homograph::Table::parse(HOMOGRAPH_TSV)).ok();
+    }
+
+    /// Load the sentence encoder asked when the heteronym model is unsure (`en_context.g2p`).
+    pub fn load_context(&mut self, path: &Path) {
+        self.context = Context::open(path, &homograph::Table::parse(HOMOGRAPH_TSV)).ok();
     }
 
     pub fn has_lexicon(&self) -> bool {
@@ -382,7 +494,7 @@ impl English {
     }
 
     fn lookup(&self, w: &str) -> Option<&str> {
-        self.lex.as_ref()?.get(w)
+        self.lex.as_ref()?.get(w).or_else(|| crate::en_medicine::printed(w))
     }
 
     fn spell(&self, w: &str) -> String {
@@ -409,6 +521,82 @@ impl English {
         out
     }
 
+    /// A long word the lexicon does not have, in its parts: the letter-to-sound model was trained on words of ordinary
+    /// length and loses the end of longer ones (its window is 30 letters and 39 sounds). Known words and combining forms
+    /// (electro-encephalo-graphically) first, else a piece of at most 11 letters that ends at a syllable. The last part has the primary stress.
+    fn long_parts<'a>(&self, w: &'a str) -> Option<Vec<&'a str>> {
+        let lex = self.lex.as_ref()?;
+        let (b, n) = (w.as_bytes(), w.len());
+        let vowel = |i: usize| b.get(i).is_some_and(|c| b"aeiouy".contains(c));
+        let pair = |i: usize, l: &[&str]| w.get(i..i + 2).is_some_and(|p| l.contains(&p));
+        const ONSETS: &[&str] = &["th", "sh", "ch", "ph", "tr", "dr", "br", "cr", "gr", "pr", "fr", "bl", "cl", "fl", "gl", "pl", "sl", "rh", "st", "sp", "sc"];
+        // an ending is read with the stem before it: didact-ically, not didacti-cally (a name); syllabi-fication, not -cation
+        const ENDINGS: &[&str] = &["ifications", "ification", "izations", "ization", "ations", "ation", "ically", "ationally", "ionally", "ally", "ionals", "ional", "ability", "ality", "icity", "ity", "ableness", "ness", "ments", "ment", "istic", "isms", "ism", "ists", "ist", "able", "ible", "ably", "ibly", "ively", "ive", "ous", "ingly"];
+        let least = ENDINGS.iter().find(|e| w.ends_with(*e)).map_or(4, |e| e.len() + 2);
+        // may a piece end before letter i? After a vowel before a consonant that begins a syllable, or between two consonants
+        let syllable = |i: usize| {
+            if i + 1 >= n || vowel(i) || pair(i - 1, ONSETS) || pair(i - 1, &["wh", "gh", "ck", "ng", "sk", "kn"]) {
+                return false;
+            }
+            if vowel(i - 1) { vowel(i + 1) || pair(i, ONSETS) } else { vowel(i + 1) || matches!(b[i + 1], b'h' | b'r' | b'l') }
+        };
+        let mut best: Vec<(f32, usize)> = vec![(f32::MAX, 0); n + 1];
+        best[0].0 = 0.0;
+        for j in 1..=n {
+            for i in j.saturating_sub(20)..j {
+                if best[i].0 == f32::MAX {
+                    continue;
+                }
+                let (part, k, last) = (&w[i..j], j - i, j == n);
+                if last && k < least {
+                    continue;
+                }
+                let mut cost = f32::MAX;
+                if k >= 4 && (last || !part.ends_with('s') && !part.ends_with("ed")) && lex.contains(part) {
+                    cost = if last && k > 4 { 0.8 } else { 1.0 };
+                }
+                if !last && k >= 3 && FORMS.contains(&part) {
+                    cost = cost.min(if k > 3 { 0.6 } else { 1.0 });
+                }
+                if k >= 3 && if last { k <= 14 } else { k <= 11 && syllable(j) } {
+                    cost = cost.min(1.1 + 0.09 * k as f32);
+                }
+                if cost < f32::MAX && best[i].0 + cost < best[j].0 {
+                    best[j] = (best[i].0 + cost, i);
+                }
+            }
+        }
+        let (mut parts, mut j) = (Vec::new(), n);
+        while j > 0 {
+            if best[j].0 == f32::MAX {
+                return None;
+            }
+            parts.push(&w[best[j].1..j]);
+            j = best[j].1;
+        }
+        parts.reverse();
+        (parts.len() > 1).then_some(parts)
+    }
+
+    /// The reading of `long_parts`.
+    fn long_word(&self, lw: &str) -> Option<String> {
+        if lw.len() < LONG || !lw.bytes().all(|c| c.is_ascii_lowercase()) {
+            return None;
+        }
+        self.model.as_ref()?;
+        let parts = self.long_parts(lw)?;
+        let mut out = String::new();
+        for (k, part) in parts.iter().enumerate() {
+            let p = self.lookup(part).map_or_else(|| self.oov(part, false), str::to_string);
+            let p = if k + 1 < parts.len() { p.replace('ˈ', "ˌ") } else { p };
+            // one consonant where two parts meet with the same one
+            let first = p.trim_start_matches(['ˈ', 'ˌ']).chars().next();
+            let twice = first.filter(|&c| !VOWEL_START.contains(c) && out.ends_with(c));
+            out.push_str(&twice.map_or_else(|| p.clone(), |c| p.replacen(c, "", 1)));
+        }
+        Some(out)
+    }
+
     /// `name`: the word is written with a capital (Bowness, Furness), so a 3-letter stem is not split off
     fn oov(&self, lw: &str, name: bool) -> String {
         // no word has this many letters (a hash, an encoded file): letter names, not hundreds of runs of the model
@@ -420,12 +608,12 @@ impl English {
         if let Some(p) = self.cache.lock().unwrap().get(&key) {
             return p.clone();
         }
-        let p = self.decompose(lw, name).unwrap_or_else(|| match &self.model {
+        let p = crate::en_medicine::generic(lw).or_else(|| self.decompose(lw, name)).or_else(|| crate::en_derive::pinyin(lw, name)).or_else(|| self.derive(lw, name, true)).or_else(|| self.long_word(lw)).unwrap_or_else(|| match &self.model {
             // a letter of another script glued to the word (Samsung은) is not something the model can read
             Some(m) if lw.chars().any(|c| c.is_alphabetic() && !is_latin(c)) && lw.chars().any(|c| c.is_ascii_alphabetic()) => {
                 m.predict(&lw.chars().filter(|&c| !c.is_alphabetic() || is_latin(c)).collect::<String>())
             }
-            Some(m) => m.predict(lw),
+            Some(m) => near(m.predict(lw)),
             None => self.spell(lw),
         });
         let mut c = self.cache.lock().unwrap();
@@ -549,7 +737,7 @@ impl English {
                         _ => sp,
                     }
                 };
-                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c).map(|p| join_suffix(c, p, suf, tail(p)))).collect();
+                let found: Vec<String> = cands.iter().filter_map(|c| lex.get(c).map(|p| join_suffix(c, p, suf, tail(p), c.len() + suf.len() == n))).collect();
                 let Some(first) = found.first() else { continue };
                 // the silent-e stem is certain when the plain stem cannot end an English word the
                 // same way: breathed, bathed (th + e is ð), served, traced
@@ -570,7 +758,7 @@ impl English {
         }
         const PRE: &[(&str, &str)] = &[
             ("un", "ʌn"), ("re", "ɹˌiː"), ("non", "nˌɑːn"), ("pre", "pɹˌiː"), ("over", "ˌoʊvɚ"), ("under", "ˌʌndɚ"),
-            ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌæntaɪ"), ("super", "sˌuːpɚ"),
+            ("out", "ˌaʊt"), ("mis", "mˌɪs"), ("dis", "dˌɪs"), ("anti", "ˌænti"), ("super", "sˌuːpɚ"),
             ("sub", "sˌʌb"), ("trans", "tɹˌæns"), ("hyper", "hˌaɪpɚ"), ("semi", "sˌɛmi"), ("post", "pˌoʊst"), ("inter", "ˌɪntɚ"), ("counter", "kˌaʊntɚ"), ("multi", "mˌʌlti"), ("self", "sˌɛlf"),
         ];
         for (pre, pp) in PRE {
@@ -588,10 +776,81 @@ impl English {
         self.compound(lw, name)
     }
 
+    /// Short forms the lexicon does not have: the word of a unit that stands without a number (`in cm`, `per km`), the letters of a
+    /// token without a vowel (btw, jpg) and of a few with one (omg, idk). A capitalised one is a name (Krk), unless it is listed.
+    fn shorthand(&self, w: &str, lw: &str, prev: &[Out]) -> Option<String> {
+        const UNITS: &[(&str, &str, &str)] = &[
+            ("cm", "centimeter", "centimeters"), ("km", "kilometer", "kilometers"), ("mm", "millimeter", "millimeters"), ("kg", "kilogram", "kilograms"), ("mg", "milligram", "milligrams"),
+            ("ml", "milliliter", "milliliters"), ("khz", "kilohertz", "kilohertz"), ("mhz", "megahertz", "megahertz"), ("ghz", "gigahertz", "gigahertz"),
+        ];
+        const NAMED: &[&str] = &["afaik", "api", "apis", "brb", "btw", "diy", "https", "idk", "iirc", "imho", "imo", "jpg", "mp", "ngl", "nvm", "omg", "pdf", "png", "rn", "smh", "tbh", "tldr", "ttyl", "usb", "usd", "ux"];
+        const WORDS: &[(&str, &str)] = &[("pls", "please"), ("plz", "please"), ("thx", "thanks"), ("ppl", "people"), ("msg", "message"), ("txt", "text")];
+        // (each letter once: hmmm, psst, brrrr)
+        const MURMURS: &[(&str, &str)] = &[("hm", "hm"), ("hmph", "hmf"), ("m", "m"), ("mhm", "mhˈm"), ("pst", "pst"), ("sh", "ʃ"), ("tsk", "tˈɪsk"), ("pf", "pf"), ("pft", "pft"), ("gr", "ɡˈɜː"), ("br", "bˈɜː"), ("bz", "bz"), ("z", "zˈiːz")];
+        let n = lw.len();
+        if !(2..=8).contains(&n) || !lw.bytes().all(|b| b.is_ascii_lowercase()) {
+            return None;
+        }
+        let before = prev.last().map_or("", |o| o.src.as_str());
+        if let Some((_, one, many)) = UNITS.iter().find(|u| u.0 == lw && (w == u.0 || w.ends_with("Hz")) && (lw != "mm" || matches!(before, "in" | "per" | "of"))) {
+            return self.lookup(if matches!(before, "per" | "a" | "one" | "each" | "every") { one } else { many }).map(str::to_string);
+        }
+        if let Some((_, full)) = WORDS.iter().find(|x| x.0 == lw) {
+            return self.lookup(full).map(str::to_string);
+        }
+        let mut once = lw.to_string().into_bytes();
+        once.dedup();
+        // (br, gr, pf, bz, zz are letters, and so is ssh, the program)
+        let held = n > once.len() + usize::from(once == b"z") || matches!(lw, "hm" | "hmph" | "mhm" | "pst" | "sh" | "tsk");
+        if let Some((_, ph)) = MURMURS.iter().find(|m| held && lw != "ssh" && m.0.as_bytes() == once) {
+            return Some(ph.to_string());
+        }
+        // (`5 th`: the ending of a number)
+        let small = w == lw && n <= 4 && !lw.bytes().any(|b| b"aeiouy".contains(&b)) && !matches!(lw, "th" | "nd" | "rd" | "ll");
+        (small || NAMED.contains(&lw)).then(|| self.spell(w))
+    }
+
+    /// The singular of a plural the lexicon has (cybercrimes, not cybercrime), or a word read from another one by the rules of `en_derive.rs`; with `inflected` also with -s, -ly or -ness after such a word
+    /// (psephologists, contentlessness).
+    fn derive(&self, lw: &str, name: bool, inflected: bool) -> Option<String> {
+        if lw.len() < 6 || !lw.bytes().all(|b| b.is_ascii_lowercase()) {
+            return None;
+        }
+        if let Some((p, s)) = self.lookup(&format!("{lw}s")).and_then(|p| ["ᵻz", "z", "s"].iter().find_map(|s| p.strip_suffix(s).map(|h| (h, *s)))) {
+            if !lw.ends_with('s') && s_ending(p) == s {
+                return Some(p.to_string());
+            }
+        }
+        let known = |w: &str| self.lookup(w).map(str::to_string).filter(|p| p.contains('ˈ'));
+        let word = |w: &str| known(w).or_else(|| (w.len() >= 6).then(|| self.decompose(w, false)).flatten().filter(|p| p.contains('ˈ')));
+        crate::en_derive::prefixed(lw, name, &word).or_else(|| crate::en_derive::ending(lw, name, &|w| self.lookup(w))).or_else(|| {
+            let (suf, stem) = ["ness", "ly", "s"].into_iter().find_map(|s| lw.strip_suffix(s).map(|x| (s, x)))?;
+            if !inflected || stem.len() < 6 || suf == "s" && stem.ends_with(['s', 'u', 'i']) {
+                return None;
+            }
+            let p = self.decompose(stem, name).or_else(|| self.derive(stem, name, false))?;
+            let tail = match suf {
+                "s" => s_ending(&p),
+                "ly" => "li",
+                _ => "nəs",
+            };
+            Some(join_suffix(stem, &p, suf, tail, false))
+        })
+    }
+
     /// Context-free pronunciation of one word (a heteronym gets its dictionary default here;
     /// the heteronym model, when loaded, revisits it in `join`).
     pub fn word(&self, w: &str, _prev: &[Out]) -> String {
         if let Some(l) = named_letters(w) {
+            // US-led: the letters, then the word
+            if let Some((a, b)) = l.split_once('-').filter(|x| x.1.len() >= 2 && x.1.bytes().all(|c| c.is_ascii_lowercase())) {
+                return format!("{} {}", self.spell(a), self.word(b, &[]));
+            }
+            // the U.K.'s: a letter written small is the ending
+            if let Some(base) = l.strip_suffix("'s").or_else(|| l.strip_suffix("’s")) {
+                let p = self.spell(base);
+                return format!("{p}{}", s_ending(&p));
+            }
             return self.spell(&l);
         }
         if let Some(base) = fold_accents(w) {
@@ -659,37 +918,63 @@ impl English {
             }
             return self.word(&base, _prev);
         }
+        // the plural of an acronym: MPs, ATMs, LEDs as MP, ATM, LED and the ending (HAs, YEs are slips)
+        if let Some(base) = w.strip_suffix("'s").or_else(|| w.strip_suffix('s')).filter(|b| b.len() >= 2 && b.bytes().all(|c| c.is_ascii_uppercase()) && !caps_word(&w.to_lowercase())) {
+            let p = self.word(base, _prev);
+            return format!("{p}{}", s_ending(&p));
+        }
+        // takinʼ, nothinʼ (`en_text.rs` marks the dropped g): the reading with g, its last sound an n
+        if let Some(stem) = w.strip_suffix('ʼ') {
+            let p = self.word(&format!("{stem}g"), _prev);
+            return p.strip_suffix('ŋ').map_or_else(|| self.word(stem, _prev), |h| format!("{h}n"));
+        }
         let lw = w.to_lowercase();
         if let Some(f) = self.func.get(lw.as_str()) {
             return f.to_string();
         }
-        let caps = w.chars().all(|c| !c.is_lowercase()) && w.chars().filter(|c| c.is_alphabetic()).count() >= 2;
+        let caps = !(w.contains('-') && w.split('-').any(|x| x.chars().count() >= 3)) && w.chars().all(|c| !c.is_lowercase()) && w.chars().filter(|c| c.is_alphabetic()).count() >= 2;
         if caps {
             let n = w.chars().filter(|c| c.is_alphabetic()).count();
             let known = self.lookup(&lw).is_some();
             let has_vowel = lw.chars().any(|c| "aeiouy".contains(c));
-            if n <= 3 && !caps_word(&lw) || !has_vowel || (!known && n <= 5) {
+            if n <= 3 && !caps_word(&lw) && !crate::en_text::CAPS_WORDS.contains(&w) || !has_vowel || (!known && n <= 5) {
                 return self.spell(w);
             }
         }
         if let Some(p) = self.lookup(&lw) {
             return p.to_string();
         }
+        if let Some(ph) = self.shorthand(w, &lw, _prev) {
+            return ph;
+        }
+        // a compound name written with inner capitals (WeChat, GitHub, ChatGPT, OpenAI): each part on its own when
+        // every part is a word the lexicon knows or a run of capitals (read as letter names); else read whole
+        if let Some(parts) = camel_parts(w) {
+            let known = |p: &&str| p.chars().count() >= 2 && (p.chars().all(|c| c.is_ascii_uppercase()) || self.lookup(&p.to_lowercase()).is_some());
+            // (DeShawn, LaShawn: the particle is part of the name)
+            if parts.iter().all(|p| known(p)) && !matches!(parts[0], "De" | "La" | "Le" | "Da" | "Du" | "Di" | "Mc") {
+                return parts.iter().map(|p| self.word(p, &[])).collect::<Vec<_>>().join(" ");
+            }
+        }
         // hyphenated compounds: each part on its own
         if lw.contains('-') {
-            let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(|p| self.word(p, &[])).collect();
+            // (BBC-ITV, IMF-led: capitals stay acronyms; Shenzhen-Shantou: names stay names)
+            let parts: Vec<String> = w.split('-').filter(|p| !p.is_empty()).map(|p| self.word(p, &[])).collect();
             return parts.join(" ");
         }
-        // possessive / plural 's of a known word
+        // they'd've, wouldn't've: the contraction, then have
+        if let Some(base) = lw.strip_suffix("'ve").filter(|b| b.contains('\'')) {
+            return self.word(base, _prev) + "əv";
+        }
+        // possessive / plural 's: the word (known or not) and the ending
         if let Some(base) = lw.strip_suffix("'s").or_else(|| lw.strip_suffix("s'")) {
             if let Some(p) = self.lookup(base) {
-                let last = p.chars().last().unwrap_or(' ');
-                let suf = match last {
-                    's' | 'z' | 'ʃ' | 'ʒ' | 'ʧ' | 'ʤ' => "ᵻz",
-                    'p' | 't' | 'k' | 'f' | 'θ' => "s",
-                    _ => "z",
-                };
-                return format!("{p}{suf}");
+                return format!("{p}{}", s_ending(p));
+            }
+            if base.len() >= 3 && base.bytes().all(|b| b.is_ascii_lowercase()) {
+                let plural = !lw.ends_with('s');
+                let p = self.oov(if plural { &lw[..lw.len() - 1] } else { base }, w.starts_with(char::is_uppercase));
+                return if plural { p } else { format!("{p}{}", s_ending(&p)) };
             }
         }
         if !lw.chars().any(|c| c.is_ascii_alphabetic()) {
@@ -711,32 +996,7 @@ impl English {
         for k in 0..n {
             let src = outs[k].src.as_str();
             let has_next = k + 1 < n && !outs[k + 1].src.is_empty();
-            let expanded = match src {
-                "dr" => "doctor",
-                "mr" => "mister",
-                "mrs" => "missus",
-                "ms" => "miz",
-                "jr" => "junior",
-                "sr" => "senior",
-                "prof" => "professor",
-                "mt" => "mount",
-                "rev" => "reverend",
-                "capt" => "captain",
-                "lt" => "lieutenant",
-                "sgt" => "sergeant",
-                "gov" => "governor",
-                "sen" => "senator",
-                "vs" => "versus",
-                "etc" => "etcetera",
-                "inc" => "incorporated",
-                "ltd" => "limited",
-                _ => continue,
-            };
-            // a plain lowercase word in running text ("the st") is more likely not an abbreviation
-            let abbreviated = outs[k].punct.starts_with('.') || matches!(src, "mr" | "mrs" | "dr" | "ms" | "vs" | "etc" | "jr" | "sr");
-            if !abbreviated {
-                continue;
-            }
+            let Some(expanded) = title(src, outs[k].punct.starts_with('.')).or((src == "ms").then_some("miz")) else { continue };
             let ph = match expanded {
                 "miz" => Some("mˈɪz".to_string()),
                 w => self.lookup(w).map(|p| p.to_string()),
@@ -762,11 +1022,13 @@ impl English {
             (u.iter().filter(|x| x.word).count() >= HG_MIN_WORDS).then_some((m, u, at))
         });
         if let Some((m, u, at)) = &hg {
+            let (cx, mut seen) = (self.context.as_ref(), None);
             for k in 0..n {
                 if m.covers(&outs[k].src) {
                     let prev = if k > 0 && !outs[k - 1].pause_after { outs[k - 1].src.as_str() } else { "" };
                     let prev2 = if k > 1 && !prev.is_empty() && !outs[k - 2].pause_after { outs[k - 2].src.as_str() } else { "" };
-                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src).or_else(|| m.pick(u, at[k])) {
+                    let next = if k + 1 < n && !outs[k].pause_after { outs[k + 1].src.as_str() } else { "" };
+                    if let Some(p) = fixed_reading(prev2, prev, &outs[k].src, next).or_else(|| m.pick(u, at[k], cx, &mut seen)) {
                         outs[k].ph = p.to_string();
                     }
                 } else if outs[k].src.contains('-') {
@@ -778,8 +1040,11 @@ impl English {
                     let mut pieces: Vec<String> = outs[k].ph.split(' ').map(|x| x.to_string()).collect();
                     if pieces.len() == parts.len() {
                         for (i, p) in parts.iter().enumerate() {
-                            if m.covers(p) {
-                                if let Some(ph) = m.pick(u, at[k] + 2 * i) {
+                            // live-streamed, live-action; a live-in nanny
+                            if i == 0 && *p == "live" {
+                                pieces[0] = if parts.get(1) == Some(&"in") { "lˈɪv" } else { "lˈaɪv" }.into();
+                            } else if m.covers(p) {
+                                if let Some(ph) = m.pick(u, at[k] + 2 * i, cx, &mut seen) {
                                     pieces[i] = ph.to_string();
                                 }
                             }
@@ -787,6 +1052,11 @@ impl English {
                         outs[k].ph = pieces.join(" ");
                     }
                 }
+            }
+        }
+        for k in 0..n {
+            if let Some(p) = deer_place_or_month(outs, k) {
+                outs[k].ph = p.to_string();
             }
         }
         // an auxiliary at the end of a phrase is stressed ("if you could.")
@@ -799,8 +1069,10 @@ impl English {
             }
         }
         // a capital A inside a sentence is the letter (vitamin A, Plan A), not the article
-        for k in 1..n {
-            if outs[k].src == "a" && outs[k].cap && !outs[k - 1].pause_after && (outs[k].pause_after || k + 1 == n || !outs[k + 1].cap) {
+        // (so is A before a stop: `A: yes`, and A alone)
+        for k in 0..n {
+            let inside = k > 0 && !outs[k - 1].pause_after;
+            if outs[k].src == "a" && outs[k].cap && (outs[k].pause_after || n == 1 || inside && (k + 1 == n || !outs[k + 1].cap)) {
                 outs[k].ph = letter_name("a").to_string();
             }
         }
@@ -839,10 +1111,44 @@ mod tests {
     use super::*;
     #[test]
     fn spelling() {
-        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None };
+        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None, context: None };
         assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
         assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
     }
+    /// Inner capitals cut a compound name into its parts; a run of capitals is one part.
+    #[test]
+    fn inner_capitals() {
+        assert_eq!(camel_parts("SunFlower"), Some(vec!["Sun", "Flower"]));
+        assert_eq!(camel_parts("RoadMapAI"), Some(vec!["Road", "Map", "AI"]));
+        assert_eq!(camel_parts("HTMLPage"), Some(vec!["HTML", "Page"]));
+        assert_eq!(camel_parts("eMail"), Some(vec!["e", "Mail"]));
+        assert_eq!(camel_parts("Flower"), None);
+        assert_eq!(camel_parts("HTML"), None);
+        assert_eq!(camel_parts("Sun-Flower"), None);
+    }
+}
+
+/// The parts of a word written with inner capitals, cut before each capital that follows a lower-case letter
+/// and before the last capital of a run that a lower-case letter follows (Chat|GPT, Open|AI, GPT|Chat). `None`
+/// for a word of other than ASCII letters or without such a cut.
+fn camel_parts(w: &str) -> Option<Vec<&str>> {
+    if !w.is_ascii() || !w.bytes().all(|b| b.is_ascii_alphabetic()) {
+        return None;
+    }
+    let b = w.as_bytes();
+    let mut cuts = vec![0];
+    for i in 1..b.len() {
+        let after_lower = b[i].is_ascii_uppercase() && b[i - 1].is_ascii_lowercase();
+        let run_end = b[i].is_ascii_uppercase() && b[i - 1].is_ascii_uppercase() && b.get(i + 1).is_some_and(|c| c.is_ascii_lowercase());
+        if after_lower || run_end {
+            cuts.push(i);
+        }
+    }
+    if cuts.len() < 2 {
+        return None;
+    }
+    cuts.push(b.len());
+    Some(cuts.windows(2).map(|c| &w[c[0]..c[1]]).collect())
 }
 
 /// Letter names of the dotted acronyms (p.m., U.S.) the pipeline spells without stops.

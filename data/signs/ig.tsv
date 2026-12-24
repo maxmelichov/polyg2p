@@ -1,0 +1,34 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	igbakota mwepụ		corrected: misprint; CLDR 50 common/annotations/ig.xml
+ge	karịrị ma-ọbụ nha		CLDR 50 common/annotations/ig.xml
+le	pekarịrị ma-ọbụ nhara		CLDR 50 common/annotations/ig.xml
+gt	karịrị		CLDR 50 common/annotations/ig.xml
+lt	pekarịrị		CLDR 50 common/annotations/ig.xml
+ne	nhaghị nhara		CLDR 50 common/annotations/ig.xml
+approx	ofokwa nhara		CLDR 50 common/annotations/ig.xml
+times	unknown	otutu akara is the name of the sign	CLDR 50 common/annotations/ig.xml
+div	nkewa	name of the operation	CLDR 50 common/annotations/ig.xml
+eq	bụ	CLDR: nhara	data/rules/ig.rules
+plus	gbakwunye	CLDR: igbakota	data/rules/ig.rules
+minus	mwepụ		corrected: misprint; CLDR 50 common/annotations/ig.xml
+hash	unknown	name of the sign or unclear: akara hash	CLDR 50 common/annotations/ig.xml
+percent	pasentị		data/rules/ig.rules
+deg	digrii		data/rules/ig.rules
+at	unknown	name of the sign or unclear: akara ebe	CLDR 50 common/annotations/ig.xml
+amp	na		CLDR 50 common/main/ig.xml; data/rules/ig.rules
+slash	unknown	kewa is 'divide'	CLDR 50 common/annotations/ig.xml
+underscore	akara dị ala		CLDR 50 common/annotations/ig.xml
+dot	unknown	name of the sign or unclear: mgbe	CLDR 50 common/annotations/ig.xml
+range	ruo		data/rules/ig.rules
+sq2	unknown	CLDR has English in it	-
+cube	unknown	CLDR has English in it	-
+decimal	ntụpọ		data/rules/ig.rules
+date_order	dmy		CLDR 50 common/main/ig.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Jenụwarị;Febrụwarị;Maachị;Epreel;Mee;Jun;Julaị;Ọgọọst;Septemba;Ọktoba;Novemba;Disemba		CLDR 50 common/main/ig.xml
+weekdays	Mọn=Mọnde;Tiu=Tiuzdee;Wen=Wenezdee;Tọọ=Tọọzdee;Fraị=Fraịdee;Sat=Satọdee;Sọn=Sọndee		CLDR 50 common/main/ig.xml
+duration_form	unknown	ọtụtụ awa is 'many hours'	CLDR 50 common/main/ig.xml
+million_abbr	bn=ijeri;M=nde		CLDR 50 common/main/ig.xml
+usd	dọla		data/rules/ig.rules
+eur	yuro	CLDR: euro	data/rules/ig.rules
+gbp	paụnd	CLDR: Pound British	data/rules/ig.rules

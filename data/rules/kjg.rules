@@ -1,0 +1,215 @@
+// Khmu (Kammu), Thai letters in the spelling of the Royal Society of Thailand (Western Khmu of Huai Ian, Chiang Rai).
+// Sources: Thai Wikipedia "ภาษาขมุ", which gives the letter, vowel and register tables of the Society's manual with a sound and example words for every sign, the
+// rules for ็ and ้ and the stress (last syllable; register only there); Wikipedia "Khmu language" (consonants, vowels, numerals).
+// บ ด are p t at the end of a syllable, ยฮ is s there, อย is ˀj; a short vowel without a final consonant ends in ʔ; an unwritten vowel is o.
+// The sign ้ marks the clear (tense, high) register, no sign the breathy one. The register is not written here: the manual lets writers leave ้
+// out in words without a partner. ้ also makes เ แ อ and เ–ิ short before a final consonant (เจ้ด cet), and โ before ญ จ ยฮ ฮ ร ล; the manual spells
+// some long vowels the same way (แล้บ lɛːp), which cannot be told apart; อ before ย stays long (จ้อย).
+// Khmu of Laos is written in Lao or Latin letters by several systems without a standard: not covered.
+// Numbers: Wikipedia for 1 to 10 of the counting taken from Tai; Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Khmu", third list, for the way
+// tens, hundreds and thousands are put together and for one after a ten (ʔet); written by the Society's tables. No zero and no million.
+// 0 is read in Lao; this is our choice, no source for the language says so.
+name = Khmu
+alias = kammu kmhmu khamu kjg-th
+script = Thai
+numbers = lo
+status = unmeasured
+
+[classes]
+C = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ว ฮ อ Y Z ข ฆ ฉ ฌ ส ศ ษ ถ ธ ฐ ฒ ฑ ณ ฎ ฏ ผ ภ ฝ ห ฬ
+D = ก ค ง จ ช ซ ญ ด ต ท น บ ป พ ฟ ม ย ร ล ฮ Z ข ฆ ส ศ ษ ถ ธ ฐ ฒ ฑ ณ ฎ ฏ ภ ฬ
+// written before the consonant they follow in speech
+F = เ แ โ ไ ใ
+// first consonants of a cluster, and the second ones
+K = ก ค จ ช ซ ต ท บ ป พ ฟ ข ส ผ
+Q = ร ล ว
+// vowel signs after the consonant; ฺ belongs to the vowel
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ ฺ
+
+[pre]
+// Thai words: ห before a sonorant only marks the tone
+ห > 0 / #{F}?_[งญนมยรลว]
+เเ > แ
+ํา > ำ
+์ > 0
+// ยฮ ends a syllable in s, อย begins one with ˀj
+ยฮ > Z
+อย > Y / (#|{F}|{S}|้)_(้|{S}|อ)
+// ็ stands behind the final consonant when ิ is in its way
+ิ > ิ็ / เ{C}+_{D}็
+็ > 0 / ็{D}_
+// ้ before a final consonant: a short vowel
+้ > ็ / [เแ]{C}{C}?_{D}
+้ > ็ / โ{C}{C}?_[ญจZฮรล]
+ิ้ > ิ็ / เ{C}{C}?_{D}
+้อ > ็อ / {C}_[กคงจชซญดตทนบปพฟมรลฮZ]
+้ > 0
+// a vowel sign written first goes behind its consonant, and behind a cluster when the next sign shows that this is one
+{F}{C} > {C:2}{F:1}
+{K}{F}{Q} > {K:1}{Q:3}{F:2} / _({S}|อ|{C}(#|{C}|{F}))
+// a consonant followed by another at the end of a word: unwritten o
+0 > โ็ / (#|{C}|ะ){D}_{D}#
+0 > โ็ / #อ_{D}#
+0 > โ็ / #[ฉฌผฝห]_{D}#
+
+[map]
+ก > k
+ค > kʰ
+ง > ŋ
+จ > c
+ช > cʰ
+ซ > s
+Z > s
+ญ > ɲ
+ด > d
+ด > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ต > t
+ท > tʰ
+น > n
+บ > b
+บ > p / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ป > p
+พ > pʰ
+ฟ > f
+ม > m
+ย > j
+Y > ˀj
+ร > r
+ล > l
+ว > w
+// between consonants ว is the vowel uə
+ว > uə̯ / {C}_{C}~({S}|{F}|อ)
+ฮ > h
+// letters of Thai words and names that the Society's tables for Khmu do not use, with their Thai sounds (Wikipedia "Thai script"), a stop at the end
+// of a syllable. Unwritten vowels other than o are not supplied
+ข > kʰ
+ข > k / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฆ > kʰ
+ฆ > k / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฉ > cʰ
+ฌ > cʰ
+ส > s
+ส > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ศ > s
+ศ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ษ > s
+ษ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ถ > tʰ
+ถ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ธ > tʰ
+ธ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฐ > tʰ
+ฐ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฒ > tʰ
+ฒ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฑ > tʰ
+ฑ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ณ > n
+ฎ > d
+ฎ > t / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฏ > t
+ผ > pʰ
+ภ > pʰ
+ภ > p / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
+ฝ > f
+ห > h
+ฬ > l
+// อ is a glottal stop before a vowel, a vowel after a consonant
+อ > ɔː
+อ > ʔ / #_ | _{S} | _{F} | _อ | _ว{C}
+อฺ > ʌː
+็อ > ɔ
+ะ > aʔ
+ะ > a / _{C}
+ั > a
+า > aː
+ำ > am
+ิ > i
+ี > iː
+ึ > ɨ
+ื > ɨː
+ือ > ɨː
+ุ > u
+ู > uː
+ิ > iʔ / _#
+ึ > ɨʔ / _#
+ุ > uʔ / _#
+เ > eː
+เะ > eʔ
+เ็ > e
+แ > ɛː
+แะ > ɛʔ
+แ็ > ɛ
+โ > oː
+โะ > oʔ
+โ็ > o
+ไ > aj
+ใ > aj
+ไย > aj
+เาะ > ɔʔ
+เอ > əː
+เอะ > əʔ
+เิ > əː
+เิ็ > ə
+เ็ิ > ə
+เอฺ > ʌː
+เา > aw
+เีย > iə̯
+เียะ > iə̯ʔ
+เือ > ɨə̯
+เือะ > ɨə̯ʔ
+ัว > uə̯
+ัวะ > uə̯ʔ
+ๆ > 0
+
+[stress]
+final
+
+[num]
+%main
+1: โมย
+2: ซอง
+3: ซาม
+4: ซี
+5: ฮา
+6: รก
+7: เจ้ด
+8: แป้ด
+9: เกา
+10: ซิบ[ >%u>]
+20: เซา[ >%u>]
+30: << ซิบ[ >%u>]
+100: << รอย[ >>]
+1000: << บัน[ >>]
+// one after a ten
+%u
+1: เอ็ด
+2: =%main=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = ar
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabliu
+x = ɛks
+y = wai
+z = zɛd

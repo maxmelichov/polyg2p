@@ -1,0 +1,14 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kab.tsv; number words: data/rules/kab.rules)
+1	25%	xemsa u ɛecrin ɣef meyya	rows percent
+1	8%	tmanya ɣef meyya	rows percent
+1	3 & 5	tlata d xemsa	rows amp
+2	15/03/2026	xmesṭac Meɣres alfin u setta u ɛecrin	rows date_order date_form months
+2	Date: 25/12	Date: xemsa u ɛecrin Duǧembeṛ	rows date_order date_form months
+2	18/01	tmenṭac Yennayer	rows date_order date_form months
+2	20/07/1998	ɛecrin Yulyu alef u tseɛ meyya u tmanya u tesɛin	rows date_order date_form months
+4	3,5	tlata ticert xemsa	rows decimal
+4	12,7	tnac ticert sebɛa	rows decimal
+9	5 €	xemsa uṛu	rows eur
+9	20 €	ɛecrin uṛu	rows eur
+10	50 snd. T.Ɛ	xemsin send talalit n Ɛisa	rows abbr
+10	100 sld. T.Ɛ	meyya seld talalit n Ɛisa	rows abbr

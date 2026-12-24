@@ -18,12 +18,13 @@ spellings, aspirate spelling, gemination spelled `ː` or doubled; it does NOT me
 
 | set | word acc | PER |
 |---|---|---|
-| all gold words, uniform | 99.0% | 0.2% |
+| all gold words, uniform (2026-12-23) | 99.3% | 0.1% |
 | espeak-ng | 79.9% | 3.6% |
 
 No Telugu frequency list in wordfreq. Rules tuned on this list (a few choices: `ర్ర`, `ళ్ల`, `ౘ`); no held-out
-split. Remaining misses are gold entries with a shortened vowel (`ఈసా`) and the `ౘ` letter read as `ts` in the gold
-(the rules read it `tʃ`).
+split. Remaining misses are gold entries with a shortened vowel (`ఈసా`). The letters `ౘ ౙ` are read ts, dz, as the
+gold does and te.wikipedia.org states (pages ౘ, ౙ). The same pages say that plain `చ జ` have these values too before a, u, o in words of
+Telugu origin (`చదువు`); the spelling does not show which words these are and the gold does not mark it, so they are read c, ɟ.
 
 ## Scores are in-sample
 
@@ -42,3 +43,9 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+A Roman numeral of two letters or more after a name is read as a number (`లూయిస్ XVI`, 2026-12-23).
+
+## 2026-12-23: faults of the text pass
+
+కి.గ్రా. కిలోగ్రాములు. A list of numbers with spaces stays apart (`7 12 100 205`); `2 500` is one number.

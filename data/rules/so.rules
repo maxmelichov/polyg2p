@@ -2,6 +2,9 @@
 // Source: Wikipedia "Somali phonology" and "Somali Latin alphabet".
 // Not in the spelling: the pitch accent (last or last but one mora) and the front/back set of the vowels (a [æ], e [e], i [i],
 // o [ɞ], u [ʉ] against [ɑ ɛ ɪ ɔ u]). Neither is guessed: no accent is written and the vowels are a e i o u.
+// dh after a vowel is the light dh, a flap: badh, yidhi, gabadh; never at the start of a word (Cabdalla Cumar Mansuur, Midaynta iyo
+// horumarinta Af-soomaaliga, 2.1.1). The same page lists words whose doubled consonant is said but not written (affar, magacca).
+// Ordinals and endings on digits: 1aad kowaad, 2aad labaad, 20aad labaatanaad, 1000aad kumaad (ELIAS, Harvard, "Lambarada taxan").
 // Numbers: the words and the order unit, iyo, ten from Chan's "Numeral Systems of the World's Languages" (Numeralbank
 // copy), "Somali" (M. Tosco); the same words, but the ten first (labaatan iyo kow), in UniNum, Google's table of
 // number names (Ritchie et al. 2019, Numeralbank copy), which gives 100 before a noun as boqol oo. milyan and bilyan
@@ -12,10 +15,11 @@ script = Latn
 gold = wikt_so
 status = indicative
 decimal = dhibic
-minus = kalagoo
+minus = maynas
 thousands = ,
 unit_first = no
 range = ilaa
+suffix = joined aad ka da ta kii dii tii
 
 [classes]
 V = a e i o u
@@ -23,6 +27,9 @@ D = b d g l m n r j y w f s k t q
 
 [pre]
 [’ʼ‘`] > '
+// laba + aad: labaad, kun + aad: kumaad
+aaad > aad
+kunaad > kumaad / _#
 
 [map]
 ' > ʔ
@@ -42,6 +49,7 @@ b > b
 c > ʕ
 d > d
 dh > ɖ
+dh > ɽ / {V}_ | {V}y_
 dhdh > ɖː
 f > f
 g > ɡ
@@ -82,6 +90,14 @@ qq > qː
 
 [stress]
 none
+
+[words]
+// the doubled consonant is said, not written: affar, ratti, magacca, madaxxa, gabadhdha (Mansuur, table B)
+afar ʔafːar
+rati ratːi
+magaca maɡaʕːa
+madaxa madaħːa
+gabadha ɡabaɖːa
 
 [num]
 %so

@@ -1,0 +1,93 @@
+// Mamasa, West Sulawesi, Indonesia.
+// Sources: XPF Corpus, "Mamasa" (after D. Matti, "Phonology of Mamasa", 1991): the sound of each letter; p t k s l r and the nasals can be long; two equal vowels are not a long vowel
+// but have a glottal stop between them. "Languages of South Sulawesi" (Pacific Linguistics D-78, 1987): doubled consonants are long, stress on the last syllable but one in the South Sulawesi languages. "Numeral Systems of the World's Languages" (E. Chan); data D. Matti: numbers.
+// The spelling hides k that is ʔ at the end of a stem, and enclitics that do not count for the stress.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Mamasa
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɛ ɔ ə
+L = aː eː iː oː uː ɛː ɔː
+C = p b t d k ɡ v f s z h x m n ŋ ɲ l r w j ʔ ɓ ɗ d͡ʒ t͡ʃ ʃ β
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > a ʔ a
+ee > e ʔ e
+ii > i ʔ i
+oo > o ʔ o
+uu > u ʔ u
+b > b
+d > d
+g > ɡ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+ngng > ŋː
+p > p
+pp > pː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+f > f
+h > h
+j > d͡ʒ
+ny > ɲ
+q > k
+sy > ʃ
+v > v
+z > z
+x > k s
+
+[stress]
+// each vowel is a syllable; a long vowel counts as two
+last {L} / _{C}*#
+penult
+
+[num]
+// no word for 0 was found
+1: mesa
+2: dua
+3: tallu
+4: appaʼ
+5: lima
+6: annan
+7: pitu
+8: karua
+9: kasera
+10: sapulo[ >>]
+20: << pulo[ >>]
+100: saratuʼ[ >>]
+200: << ratuʼ[ >>]
+1000: sasaʼbu[ >>]
+2000: << saʼbu[ >>]

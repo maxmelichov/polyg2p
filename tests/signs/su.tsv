@@ -1,0 +1,42 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	mineus dua belas darajat Celsius	program; program; suwiki "darajat"
+1	≥ 18	dalapan belas atawa leuwih	suwiki "30 atawa leuwih"
+1	#7	nomer tujuh	suwiki "Jalan nomer 21"
+1	≤ 30	tilu puluh atawa kurang	suwiki "dalapan atawa kurang"
+1	> 10	leuwih gedé ti sapuluh	suwiki "leuwih gedé ti 5"
+1	#21	nomer dua puluh hiji	suwiki "Jalan nomer 21"
+2	23/09	dua puluh tilu Séptémber	CLDR dates su
+2	2026-12-01	hiji Désémber dua rebu dua puluh genep	CLDR dates su
+2	15/09/2026	lima belas Séptémber dua rebu dua puluh genep	CLDR dates su
+2	01/07-30/09	hiji Juli nepi ka tilu puluh Séptémber	suwiki "1998 nepi ka 2001"; CLDR dates su
+4	v2.4.1	v dua titik opat titik hiji	suwiki "titik dua"
+4	3,5	tilu koma lima	program
+4	3.10.2	tilu titik sapuluh titik dua	suwiki "titik dua"
+5	12-18	dua belas nepi ka dalapan belas	suwiki "1998 nepi ka 2001"
+5	1:25.000	hiji ka dua puluh lima rebu	suwiki "babandingan dua ka hiji"
+6	B12	B dua belas	number words of the program; letters stay
+6	AB-0471-Z	AB nol opat tujuh hiji Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	nol tujuh tujuh nol nol salapan nol nol hiji dua tilu	digit by digit; digit words of the program
+7	020 7946 0018	nol dua nol tujuh salapan opat genep nol nol hiji dalapan	digit by digit; digit words of the program
+8	deploy.sh	deploy titik SH	suwiki "titik dua"
+8	/var/log/app	garis miring var garis miring log garis miring app	suwiki "garis miring kiri"
+9	€3.5bn	tilu koma lima milyar euro	suwiki "sababara milyar taun"; CLDR currencies (euro)
+9	$1.5M	hiji koma lima juta dolar	suwiki "sababara milyar taun"; currency word of the program
+9	½	satengah	suwiki "panjang satengah inci"
+9	Rp5 juta	lima juta rupiah	CLDR currencies su
+10	SM	saméméh Maséhi	suwiki "saméméh Maséhi"; CLDR eras su (SM)
+10	Sen 8:00	Senén tabuh dalapan	CLDR dates su; suwiki "tabuh 24.30"
+10	Reb 8:00	Rebo tabuh dalapan	CLDR dates su; suwiki "tabuh 24.30"
+11	5 menit	lima menit	ordinary words of the language
+11	ka-5	kalima	CLDR ordinals su
+1	7 + 8 = 15	tujuh tambah dalapan sarua jeung lima belas	rows plus eq
+1	25%	dua puluh lima persén	rows percent
+1	50%	lima puluh persén	rows percent
+2	15/03/2026	lima belas Maret dua rébu dua puluh genep	rows date_order date_form months
+2	Date: 25/12	Date: dua puluh lima Désémber	rows date_order date_form months
+2	18/01	dalapan belas Januari	rows date_order date_form months
+2	20/07/1998	dua puluh Juli sarébu salapan ratus salapan puluh dalapan	rows date_order date_form months
+4	12,7	dua belas koma tujuh	rows decimal
+9	5 €	lima éuro	rows eur
+9	20 €	dua puluh éuro	rows eur

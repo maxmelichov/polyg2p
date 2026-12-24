@@ -1,0 +1,122 @@
+// O'odham (Tohono O'odham and Akimel O'odham, Pima), Alvarez-Hale spelling, the official one of the Tohono O'odham Nation and of Salt River:
+// c [t͡ʃ], d [ð], ḏ [d], ḍ [ɖ], e [ɨ], ñ (nh) [ɲ], ṣ [ʂ], ' [ʔ]. A colon or a doubled vowel is long, a breve is the voiceless extra-short vowel.
+// w is [β] before a e i. Stress on the first syllable. ch and sh of the Saxton
+// spelling and of the Mexican one are read as c ṣ; the other letters of these two (th, h for length; in Sonora j [h], r [ɺ], th [ʈ]) have other values and are not read here.
+// Not written: the short schwa between consonants, and the devoicing of final vowels: Wikipedia says it of all, but transcribes [βisiɭɔ] with a voiced one
+// and keeps ʼaapi (i) apart from toobĭ (voiceless). Pima e is lower, [ʌ].
+// Sources: INALI, "Norma de escritura para la lengua O'otam" (Sonora: letters with sounds, stress on the first syllable of the root); Wikipedia "Oʼodham language" (letters with IPA, allophones); O'odham Phrase Book, Salt River Pima-Maricopa Indian Community (letter
+// table, stress, numbers); Wiktionary number list; Chan, Numeral Systems, "Tohono O'odham" (tens; the source marks 50 to 80 as uncertain).
+name = O'odham
+alias = ood-to papago pima tohono-oodham
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u
+V = a ɨ i ɔ u aː ɨː iː ɔː uː
+E = a e i
+
+[text]
+꞉ > ː
+: > ː / {letter}_{letter}
+: > ː / [aeiouAEIOU]_{space} | [aeiouAEIOU]_#
+
+[pre]
+[ʻꞌʔ] > ʼ
+ë > e
+
+[map]
+a > a
+aː > aː
+aa > aː
+ă > ḁ
+e > ɨ
+eː > ɨː
+ee > ɨː
+ĕ > ɨ̥
+i > i
+iː > iː
+ii > iː
+ĭ > i̥
+o > ɔ
+oː > ɔː
+oo > ɔː
+ŏ > ɔ̥
+u > u
+uː > uː
+uu > uː
+ŭ > u̥
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > ð
+ḏ > d
+ḍ > ɖ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > ɭ
+m > m
+n > n
+ñ > ɲ
+nh > ɲ
+ŋ > ŋ
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+q > k
+r > ɾ
+s > s
+ṣ > ʂ
+sh > ʂ
+t > t
+v > v
+w > w
+w > β / _{E}
+x > k s
+y > j
+z > s
+ʼ > ʔ
+ː > 0
+
+[stress]
+initial
+
+[clitics]
+g c k
+
+[num]
+0: pi haʼicu
+1: hemako
+2: goːk
+3: waik
+4: giʼik
+5: hetasp
+6: cuːdp
+7: wewaʼak
+8: gigiʼik
+9: humukt
+10: westmaːm
+11: gamai >>
+20: gokko westmaːm
+21: gokko >>
+30: waikko westmaːm
+31: waikko >>
+40: giʼikko westmaːm
+41: giʼikko >>
+50: hetasp westmaːm
+51: hetasp westmaːm >>
+60: cuːdp westmaːm[ >>]
+70: wewaʼakko westmaːm[ >>]
+80: gigiʼikko westmaːm[ >>]
+90: humukko westmaːm[ >>]
+100: siant[ >>]
+200: << siant[ >>]
+1000: miːl[ >>]
+2000: << miːl[ >>]
+1000000: miyon[ >>]
+2000000: << miyon[ >>]

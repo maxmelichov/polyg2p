@@ -2,8 +2,9 @@
 
 Rule file `data/rules/dum.rules`. Literary Middle Dutch of Flanders and Brabant, 13th to 15th century. Vowels in open syllables are long
 (`beter` bˈɛːtər, `maken` mˈaːkən), `ij` and `i` in open syllables [iː], `ae ee oo` aː eː oː, `oe` uə̯, `ie` iə̯, `uu ue u` yː, `sch` [sx], `g gh` [ɣ],
-final -ch -c [x k], unstressed e [ə]. Letter values written from general knowledge, no source opened; checked against
-the dev part of dum_latn_broad and wikt_dum.
+final -ch -c [x k], unstressed e [ə]. `sc` is [sx] before e and i (`scilde`), else [sk]; `oi oy` is a long o (`voir`).
+Source: Wikipedia "Middle Dutch", section "Orthography", for `ae oi ui ij qu sc`
+and s for z; the other values from general knowledge, checked against the dev part of dum_latn_broad and wikt_dum.
 
 Numbers: the Wiktionary entries (een, twee, dri / drie … tien, twintich, dertich, seventich, tachtich, negentich, hondert, dusent) and the
 descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic numerals (ellef, twalef, dertiene, viertien,

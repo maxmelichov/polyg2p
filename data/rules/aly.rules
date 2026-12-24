@@ -1,0 +1,17 @@
+// Alyawarr (Utopia, Ampilatwatja, Lake Nash; Northern Territory and Queensland, Australia).
+// Sources: M. Turpin, "Have you ever wondered why Arrernte is spelt the way it is?" (Central Land Council): much the same spelling as Arrernte, without the e at the end of the word;
+// D. Blackman in E. Chan, "Numeral Systems of the World's Languages" (number words with transcription: stress on the first vowel after a consonant).
+// Letters and sources: aer.rules. Numbers: 1 to 3 have words, "all other numbers are borrowed from English and pronounced as in English" (Blackman).
+name = Alyawarr
+alias = alyawarra alyawarre iliaura
+script = Latn
+status = unmeasured
+include = aer
+thousands = ,
+numbers = en-au
+
+[num]
+%card
+1: anyent
+2: atherr
+3: irrpety

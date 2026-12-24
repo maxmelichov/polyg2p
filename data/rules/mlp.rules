@@ -1,0 +1,91 @@
+// Bargam or Mugil (Madang Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Bargam language" (consonants p b t d k ɡ ʔ f s z h m n ŋ w r l j, five vowels, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bargam" (M. Hepner: number words in IPA; most
+// people count above five in Tok Pisin).
+// XPF Corpus, "Bargam" (after M. and C. Hepner 1989): ŋ alone is rare, n before g or k is ŋ, so ng is ŋɡ.
+// q is the glottal stop, also before and after consonants (teq, nazaqmo), y j. Stress: on the last syllable when it ends in a consonant, else on the one before it.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Bargam
+alias = bargam mugil
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ ʔ f s z h m n ŋ w r l j v
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+p > p
+q > ʔ
+r > r
+s > s
+t > t
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+v > v
+x > ks
+
+[stress]
+mono = no
+-1 / _{K}+#
+penult
+
+[num]
+%card
+1: amulik
+2: giger
+3: ezeqman
+4: aweweq
+5: abaynagin
+6: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

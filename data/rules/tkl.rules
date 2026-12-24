@@ -1,7 +1,8 @@
 // Tokelauan (gagana Tokelau).
-// Sources: Wikipedia "Tokelauan language" (phonology, stress); omniglot.com, numbers in Tokelauan; the sounds of f and h
-// after the narrow transcriptions of the gold (f: ɸ before e, i, a rounded hʷ before o, u, h before a; h: hʲ before a, o,
-// u).
+// Sources: Wikipedia "Tokelauan language" (phonology, stress); A. M. Vonen in E. Chan, "Numeral Systems of the World's
+// Languages" (Numeralbank copy), to 2000; Ministry for Pacific Peoples (New Zealand),
+// "Te Gagana Tokelau Orthography Guidelines": f is hʷ before a, o, u; h is hʲ before a, o, u; s and r only in loans. Before i and e
+// f is ɸ (Wikipedia: f is /ɸ/): the guide writes "h, more so before i and e" there, which would make f and h one sound.
 // The spelling with macrons is phonemic; g is ŋ.
 name = Tokelauan
 alias = tkl-tk tokelau
@@ -9,6 +10,7 @@ script = Latn
 gold = tkl_latn_narrow
 status = indicative
 apostrophe = ʼ
+marks = āēīōū
 decimal = poini
 thousands = ,
 minus = tōʼehe
@@ -18,6 +20,33 @@ V = a e i o u ā ē ī ō ū á é í ó ú
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
+
+[unmarked]
+// words typed without macron and glottal stop (tools/polynesian_marks.py)
+apogaleveleve > apogāleveleve
+avaga > āvaga
+fa > fā
+faititili > fāititili
+fetu > fetū
+fitiki > fītiki
+gaoioi > gāoioi
+ihihi > ihīhi
+kafai > kāfai
+kima > kimā
+kopu > kōpū
+lakau > lākau
+laulu > laūlu
+mafanafana > māfanafana
+mahina > māhina
+malulu > mālūlū
+mavava > māvava
+pae > paē
+po > pō
+susu > susū
+ta > tā
+tafao > tāfao
+tamaloa > tamāloa
+tu > tū
 
 [map]
 a > a
@@ -35,9 +64,8 @@ u > u
 í > ˈi
 ó > ˈo
 ú > ˈu
-f > ɸ
-f > hʷ / _[ouōū]
-f > h / _[aā]
+f > hʷ
+f > ɸ / _[ieīē]
 g > ŋ
 h > h
 h > hʲ / _[aouāōū]
@@ -48,7 +76,7 @@ n > n
 p > p
 t > t
 v > v
-s > h
+s > s
 b > p
 c > k
 d > t
@@ -84,17 +112,13 @@ kg kˈilo
 7: fitu
 8: valu
 9: iva
-10: hefulu[ mā >>]
-20: << hefulu[ mā >>]
-100: helau[ >%r>]
-200: << helau[ >%r>]
-1000: afe[ >%r>]
-2000: << afe[ >%r>]
-1000000: miliona[ >%r>]
-2000000: << miliona[ >%r>]
-%r
-0: mā =%main=
-10: =%main=
+10: hefulu[ >>]
+20: << hefulu[ >>]
+100: helau[ >>]
+200: << helau[ >>]
+1000: afe[ >>]
+2000: << afe[ >>]
+1000000: =%none=
 
 [symbols]
 % = pahene

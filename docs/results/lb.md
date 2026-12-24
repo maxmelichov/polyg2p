@@ -4,7 +4,8 @@
 the Lëtzebuerger Online Dictionnaire (LOD, Zenter fir d'Lëtzebuerger Sprooch, CC0) and their inflected forms, and the
 words the trees misread (`tools/lb_build_lex.py`). The reading of an inflected form keeps the sounds of its headword where
 the letters are the same; the forms without the n of the Eifeler Regel (spille, mäi, vu) are read as the full form
-without its n. The letter rules of `src/lb.rs` are used only without the files.
+without its n. The letter rules of `src/lb.rs` are used only without the files; they stress the loan suffixes `-éieren -ierung -itéit -ioun`, keep
+a short vowel in function words before one consonant (`an dat op net`) and read `c` before `e i` as `s` (`Cent`).
 
 Notation: that of LOD, which is also espeak-ng's `lb` symbol set: `ʀ`, `ɕ`/`ʑ` after front and `χ`/`ʁ` after back vowels, `ɐ` for -er,
 `ɐ̯` for r after a long vowel. Until this version the module wrote `ç` for `ɕ` and `ʁ` for `ʀ`.
@@ -42,5 +43,25 @@ list for lb), so the number is over a mostly rare-word, loan-heavy gold; read it
 
 * The eifeler Regel (n-deletion before most consonants) and the n/r assimilations.
 * Vowel quality beyond the length rule (`ë` `ə`/`ɜ`, `ä` `æ`/`ɑ`), `g`/`j` palatalisation, the `-ioun`
-  `-ieren` French loans (read letter by letter), prefix stress (`be- ge- ver-`), stress on loans.
+  `-ieren` French loans (read letter by letter), prefix stress (`be- ge- ver-`), stress on loans beyond the
+  suffixes above.
 * Compounds are read as one word (no secondary stress, no devoicing at the seam).
+
+## 2026-12-23
+
+* The article *d'* is `t` before a voiceless obstruent: *d'Kräiz* `tkʀæːɪts`, *d'Land* `dlɑnt` (Gilles & Trouvain 2013, in Wikipedia "Luxembourgish phonology").
+* *z. B., asw., d. h., a. d. R., ë. a., etc.* are read in full (Luxembourgish Wikipedia "Ofkierzung"); *NSA-Mann* and *EU-Länner* spell the acronym, also after the article (*D'EU*, *D'KI-Fuerschung*).
+* After *am, dem, vum, um, zum, beim* a number with a period before a noun is an ordinal: *am 21. Joerhonnert* eenanzwanzegsten, *um 1. Stack* éischte; a full stop before a new sentence stays (*um 3. Hie war frou*), and after *um*, mostly a clock time, only *Stack, Dag, Joresdag, Gebuertsdag, Kilometer* count as such a noun.
+  `'t` and *d'* on their own or written apart (*d' Leit*) and the letters *é ë* (both as *e*) are read.
+* `tools/collapse_lb.py` folds three spellings of one sound: `ʑ` and `ʁ` for the g of *Spigel, Fligel* (one phoneme, Gilles & Trouvain 2013 in Wikipedia "Luxembourgish phonology"), `w` and `v` after k ts ʃ (*Quell, zwee*),
+  and *-éieren* with or without the schwa. The readings are the same as before. After the first of these the g of *Spigel* equals an r, which the gold also writes `ʁ`; the source has `w` after k ts ʃ, after t and p it is the gold's way to write French *oi* (*Comptoir*).
+
+Both parts are development figures: the second was not read, but every candidate rule was scored on it too.
+
+| Development words | before | scoring fold only | now |
+|---|---|---|---|
+| 2,581, errors read | 92.21 % | 95.04 % | 95.20 % |
+| 1,312, errors not read | 92.00 % | 93.75 % | 93.75 % |
+| all 3,893 | 92.14 % | 94.61 % | 94.71 % |
+
+Nearly all of the difference is the scoring fold, not a better reading.

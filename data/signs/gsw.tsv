@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+percent	prozänt		data/rules/gsw.rules
+amp	und		CLDR 50 common/main/gsw.xml; data/rules/gsw.rules
+decimal	komma		data/rules/gsw.rules
+thousands	'		CLDR 50 common/main/gsw.xml
+date_order	dmy		CLDR 50 common/main/gsw.xml
+date_form	{day_ord} {month}[ {year}]	day as an ordinal (a period in the pattern); the file has no ordinals: the day is said as the plain number	CLDR 50 common/main/gsw.xml
+months	Januar;Februar;März;April;Mai;Juni;Juli;Auguscht;Septämber;Oktoober;Novämber;Dezämber		CLDR 50 common/main/gsw.xml
+weekdays	Mä=Määntig;Zi=Ziischtig;Mi=Mittwuch;Du=Dunschtig;Fr=Friitig;Sa=Samschtig;Su=Sunntig		CLDR 50 common/main/gsw.xml
+duration_form	{h} Schtunde {m} Minuute	hour forms: one|other Schtund|Schtunde	CLDR 50 common/main/gsw.xml
+million_abbr	bn=Milliarde;Mrd=Milliarde;M=Millioon|Millioone;Mio=Millioon|Millioone	forms: one|other	CLDR 50 common/main/gsw.xml
+usd	unknown	an abbreviation in it: US-Dollar	CLDR 50 common/main/gsw.xml
+eur	Euro		CLDR 50 common/main/gsw.xml
+gbp	Pfund Schtörling		CLDR 50 common/main/gsw.xml

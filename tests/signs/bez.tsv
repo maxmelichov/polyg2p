@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bez.tsv; number words: data/rules/bez.rules)
+1	3 & 5	dzidatu na dzihaanu	rows amp
+2	15/03/2026	nyikyumi na dzihaanu pa mwedzi gwa wudatu mbilima dzivili na makyumi gavili na mutanda	rows date_order date_form months
+2	Date: 25/12	Date: makyumi gavili na dzihaanu pa mwedzi gwa kumi na mbili	rows date_order date_form months
+2	18/01	nyikyumi na munaana pa mwedzi gwa hutala	rows date_order date_form months
+2	20/07/1998	makyumi gavili pa mwedzi gwa saba mbilima na magana mugondza na makyumi mugondza na munaana	rows date_order date_form months
+9	5 €	dzihaanu Lupila lwa Yulo	rows eur
+9	20 €	makyumi gavili Lupila lwa Yulo	rows eur

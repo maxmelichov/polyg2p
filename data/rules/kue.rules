@@ -1,0 +1,88 @@
+// Kuman (Simbu Province, Papua New Guinea), the spelling of the Bible.
+// Sources: J. A. Piau, "The verbal syntax of Kuman" (thesis, Australian National University, 1985: 1 the sounds, their letters and forms); Wikipedia "Kuman language (New Guinea)" (the sounds in IPA, allophones).
+// gl is one sound, a velar l with a stop before it: ɡʟ, at the end of a word kʟ, before a voiceless consonant a voiceless ʟ, before s ɬ. n is ŋ before g and k. k is ɡ between vowels, w β before i and e.
+// b d g begin with a nasal, which is written (mb nd ng) except at the start of a word, where it is weak. The first e of a word is ɛ, o before r ɔ, r at the end of a word a trill.
+// The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kuman
+alias = kuman chimbu simbu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ / #{C}*_
+e > e
+i > i
+o > o
+o > ɔ / _r
+u > u
+b > b
+d > d
+g > ɡ
+gl > ɡʟ
+gl > kʟ / _#
+gl > ʟ̥ / _[ptk]
+gl > ɬ / _s
+k > k
+k > ɡ / {V}_{V}
+l > l
+m > m
+n > n
+n > ŋ / _[gk]
+p > p
+r > ɾ
+r > r / _#
+s > s
+t > t
+w > w
+w > β / _[ie]
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

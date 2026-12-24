@@ -1,0 +1,29 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/af.tsv)
+1	Die lengte is 5 ± 2 meter.	Die lengte is vyf plus minus twee meter.	rows pm
+1	Ouderdom ≥ 18 jaar	Ouderdom groter as of gelyk aan agtien jaar	rows ge
+1	By −12 °C het die meer gevries.	By minus twaalf grade Celsius het die meer gevries.	rows minus degc
+1	48 ÷ 6 = 8	agt-en-veertig gedeel deur ses is gelyk aan agt	rows div eq
+1	Kamer #7 is oop.	Kamer nommer sewe is oop.	rows hash
+2	Handig in op 23/09.	Handig in op drie-en-twintig September.	rows date_form months
+2	Ons ontmoet op 31/12 in Paarl.	Ons ontmoet op een-en-dertig Desember in Paarl.	rows date_form months
+2	Geteken op 2026-12-05.	Geteken op vyf Desember tweeduisend ses-en-twintig.	rows date_form months
+3	Dit begin om 19:30.	Dit begin om negentien uur dertig.	rows time_form
+3	Die trein vertrek om 14:05.	Die trein vertrek om veertien uur vyf.	rows time_form
+4	Weergawe 3.10 is hier.	Weergawe drie punt tien is hier.	rows dot
+4	Installeer v2.4.1 nou.	Installeer V twee punt vier punt een nou.	rows dot
+4	Daar was 25 000 mense.	Daar was vyf-en-twintigduisend mense.	rows thousands
+5	Lees bladsye 12-18.	Lees bladsye twaalf tot agtien.	rows range
+5	'n Kaart met 'n skaal 1:25 000	'n Kaart met 'n skaal een tot vyf-en-twintigduisend	rows colon_scale
+5	Die plaat is 2 m × 3 m.	Die plaat is twee meter by drie meter.	rows times_dim
+6	Lêer AB-4471-Z	Lêer A B vier vier sewe een Z	digits one by one
+6	Vitamien B12	Vitamien B twaalf	rows dash
+7	Bel 021 946 0018.	Bel nul twee een nege vier ses nul nul een agt.	digits one by one, as in src/codes.rs
+7	Tel. 082 123 4567	Telefoon nul agt twee een twee drie vier vyf ses sewe	rows abbr; digits one by one
+8	Maak notas.txt weer oop.	Maak notas punt T X T weer oop.	rows dot
+8	Skryf aan anna@voorbeeld.com.	Skryf aan anna by voorbeeld punt com.	rows at dot
+9	'n Omset van € 3,5 miljard	'n Omset van drie komma vyf miljard euro	rows million_abbr decimal
+9	Dit het R2 miljoen gekos.	Dit het twee miljoen rand gekos.	rows million_abbr
+10	Kerkstraat nr. 5	Kerkstraat nommer vyf	rows number_abbr
+10	Oop Ma.-Vr.	Oop Maandag tot Vrydag	rows weekdays range
+11	Daar is nog 1 m².	Daar is nog een vierkante meter.	rows sq2
+11	Dit is 1 °C buite.	Dit is een graad Celsius buite.	rows degc

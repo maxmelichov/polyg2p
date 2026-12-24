@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ve.tsv; number words: data/rules/ve.rules)
+1	8%	malo phesenthe	rows percent
+4	8,3	malo phoindi raru	rows decimal
+5	20-25	mahumi mavhili u ya kha mahumi mavhili na ṱhanu	rows range
+9	8 €	malo yuro	rows eur

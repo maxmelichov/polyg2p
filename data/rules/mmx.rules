@@ -1,0 +1,131 @@
+// Madak (New Ireland, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Madak language" (sounds with their letters: β v, ɣ x, ŋ ng; b d g prenasalised inside a word; diphthongs ei ai iu ao au; stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Madak" (R. Lee).
+// Stress: on the second syllable; syllables with ɣ, β or r are not counted. A word with no such second syllable is stressed on the last one that is counted.
+// p t k have no release at the end of a syllable (not written). The glottal stop at the end of some words is not in the spelling.
+// Numbers: how a rest is joined to hundreds is not in the source: in Tok Pisin.
+name = Madak
+alias = madak mandak
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p b t d k ɡ s h m n ŋ l β ɣ r f v w j
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+b > m b / {V}_
+d > d
+d > n d / {V}_
+g > ɡ
+g > ŋ ɡ / {V}_
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > β
+x > ɣ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+w > w
+y > j
+z > z
+
+[post]
+i > i̯ / [ea]_
+u > u̯ / [ia]_
+o > o̯ / a_
+a > a̯ / [ɣβr]_ | _[ɣβr](#|{K})
+e > e̯ / [ɣβr]_ | _[ɣβr](#|{K})
+i > i̯ / [ɣβr]_ | _[ɣβr](#|{K})
+o > o̯ / [ɣβr]_ | _[ɣβr](#|{K})
+u > u̯ / [ɣβr]_ | _[ɣβr](#|{K})
+
+[stress]
+mono = no
+2
+last
+
+[num]
+%card
+0: siro
+1: legesara
+2: legepura
+3: lavantun
+4: lavanuet
+5: lavalimo
+6: lavanna
+7: lavanuti
+8: lavanuan
+9: lavasik
+10: sangaun[ mi >>]
+20: legepu sangaun[ mi >>]
+30: << sangaun[ mi >>]
+100: legesa sangaun kobot
+101: =%none=
+200: legepu sangaun kobot
+201: =%none=
+300: lavantun sangaun kobot
+301: =%none=
+400: lavanuet sangaun kobot
+401: =%none=
+500: lavalimo sangaun kobot
+501: =%none=
+600: lavanna sangaun kobot
+601: =%none=
+700: lavanuti sangaun kobot
+701: =%none=
+800: lavanuan sangaun kobot
+801: =%none=
+900: lavasik sangaun kobot
+901: =%none=
+
+[symbols]
+& = mi
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

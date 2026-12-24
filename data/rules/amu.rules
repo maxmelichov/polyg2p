@@ -1,0 +1,351 @@
+// Guerrero Amuzgo (Xochistlahuaca; Ñomndaa) in the alphabet of the printed texts (ILV; the school alphabet DGEI and that of Huixtepec differ in a few letters,
+// also read): a̱ = [æ] (Huixtepec e̱), o̱ = [ɔ], a raised ⁿ after a vowel = nasal, om = [õ], ei = [ei], cw = [kʷ], ty = [tʲ], ndy = [ndʲ], ts = [t͡s], ch = [t͡ʃ],
+// x = [ʃ], j = [h], ꞌ = [ʔ], w = [w].
+// Doubled vowels are the "controlled" syllables, long; a single vowel is a "ballistic" one, short, often with a slight breath after it (not shown).
+// Tone: everyday spelling does not write it, except a circumflex = falling. The dictionary of 2012 writes all: ´ high, ˉ middle, ` low, ˆ high-low, ˜ middle-high, ˇ low-middle,
+// on the second of two vowels; read as such wherever they stand (an accent in a Spanish name is then a high tone).
+// Tone marks: "Diccionario amuzgo-español" (INALI 2012; in Spanish), chapter on the spelling.
+// Sources: M. Cortés Vázquez, "El alfabeto de Santa María Ipalapa y otros procesos de escritura amuzga", Lingüística Mexicana VIII-2 (2026): table 1,
+// the phonemes and the letters of four alphabets of Guerrero, and its examples (1) to (3); Numeralbank copy of Chan's "Numeral Systems of the World's
+// Languages", "Amuzgo-Guerrero" (M. Buck); fr.wikipedia "Amuzgo de Guerrero" (the letter o̱ⁿ).
+// Numbers by twenties with a step at 15; hundreds and thousands are Spanish loans. Spelling with tones of 1 to 4, 6 to 12, 14, 15, 20 and 40: the same dictionary
+// (https://site.inali.gob.mx/publicaciones/diccionario_amuzgo.pdf). How they are put together, 5, 13, 60, 80, 100, 1000 and their tones: M. Buck in the list named above
+// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Amuzgo-Guerrero.htm), put into this spelling. What joins the rest to a hundred or a thousand is not listed
+// there: nchoǒꞌ, as below a hundred. Zero is Spanish. From a million on in Spanish (our choice).
+name = Guerrero Amuzgo
+alias = ñomndaa amuzgo amu-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ꞌ
+
+[classes]
+v = a e i o u â ê î ô û
+W = b c d f g h j k l m n ñ p q r s t v w x y z ꞌ
+
+[pre]
+[ʼʔ‘] > ꞌ
+̲ > ̱
+
+[map]
+a > a
+a̱ > æ
+aⁿ > ã
+a̱ⁿ > æ̃
+aa > aː
+a̱a̱ > æː
+aaⁿ > ãː
+a̱a̱ⁿ > æ̃ː
+e > e
+e̱ > æ
+eⁿ > ẽ
+e̱ⁿ > æ̃
+ee > eː
+eeⁿ > ẽː
+eiⁿ > ẽĩ
+i > i
+iⁿ > ĩ
+ii > iː
+iiⁿ > ĩː
+o > o
+o̱ > ɔ
+oⁿ > õ
+o̱ⁿ > ɔ̃
+oo > oː
+o̱o̱ > ɔː
+ooⁿ > õː
+o̱o̱ⁿ > ɔ̃ː
+om > õ / _{W} | _# | _-
+oom > õː / _{W} | _# | _-
+u > u
+uⁿ > ũ
+uu > uː
+um > ũ / _{W} | _# | _-
+uum > ũː / _{W} | _# | _-
+á > a˥
+áⁿ > ã˥
+aá > aː˥
+aáⁿ > ãː˥
+à > a˩
+àⁿ > ã˩
+aà > aː˩
+aàⁿ > ãː˩
+ā > a˧
+āⁿ > ã˧
+aā > aː˧
+aāⁿ > ãː˧
+â > a˥˩
+âⁿ > ã˥˩
+aâ > aː˥˩
+aâⁿ > ãː˥˩
+ã > a˧˥
+ãⁿ > ã˧˥
+aã > aː˧˥
+aãⁿ > ãː˧˥
+ǎ > a˩˧
+ǎⁿ > ã˩˧
+aǎ > aː˩˧
+aǎⁿ > ãː˩˧
+á̱ > æ˥
+á̱ⁿ > æ̃˥
+a̱á̱ > æː˥
+a̱á̱ⁿ > æ̃ː˥
+à̱ > æ˩
+à̱ⁿ > æ̃˩
+a̱à̱ > æː˩
+a̱à̱ⁿ > æ̃ː˩
+ā̱ > æ˧
+ā̱ⁿ > æ̃˧
+a̱ā̱ > æː˧
+a̱ā̱ⁿ > æ̃ː˧
+â̱ > æ˥˩
+â̱ⁿ > æ̃˥˩
+a̱â̱ > æː˥˩
+a̱â̱ⁿ > æ̃ː˥˩
+ã̱ > æ˧˥
+ã̱ⁿ > æ̃˧˥
+a̱ã̱ > æː˧˥
+a̱ã̱ⁿ > æ̃ː˧˥
+ǎ̱ > æ˩˧
+ǎ̱ⁿ > æ̃˩˧
+a̱ǎ̱ > æː˩˧
+a̱ǎ̱ⁿ > æ̃ː˩˧
+é > e˥
+éⁿ > ẽ˥
+eé > eː˥
+eéⁿ > ẽː˥
+è > e˩
+èⁿ > ẽ˩
+eè > eː˩
+eèⁿ > ẽː˩
+ē > e˧
+ēⁿ > ẽ˧
+eē > eː˧
+eēⁿ > ẽː˧
+ê > e˥˩
+êⁿ > ẽ˥˩
+eê > eː˥˩
+eêⁿ > ẽː˥˩
+ẽ > e˧˥
+ẽⁿ > ẽ˧˥
+eẽ > eː˧˥
+eẽⁿ > ẽː˧˥
+ě > e˩˧
+ěⁿ > ẽ˩˧
+eě > eː˩˧
+eěⁿ > ẽː˩˧
+é̱ > æ˥
+é̱ⁿ > æ̃˥
+e̱é̱ > æː˥
+e̱é̱ⁿ > æ̃ː˥
+è̱ > æ˩
+è̱ⁿ > æ̃˩
+e̱è̱ > æː˩
+e̱è̱ⁿ > æ̃ː˩
+ē̱ > æ˧
+ē̱ⁿ > æ̃˧
+e̱ē̱ > æː˧
+e̱ē̱ⁿ > æ̃ː˧
+ê̱ > æ˥˩
+ê̱ⁿ > æ̃˥˩
+e̱ê̱ > æː˥˩
+e̱ê̱ⁿ > æ̃ː˥˩
+ẽ̱ > æ˧˥
+ẽ̱ⁿ > æ̃˧˥
+e̱ẽ̱ > æː˧˥
+e̱ẽ̱ⁿ > æ̃ː˧˥
+ě̱ > æ˩˧
+ě̱ⁿ > æ̃˩˧
+e̱ě̱ > æː˩˧
+e̱ě̱ⁿ > æ̃ː˩˧
+í > i˥
+íⁿ > ĩ˥
+ií > iː˥
+iíⁿ > ĩː˥
+ì > i˩
+ìⁿ > ĩ˩
+iì > iː˩
+iìⁿ > ĩː˩
+ī > i˧
+īⁿ > ĩ˧
+iī > iː˧
+iīⁿ > ĩː˧
+î > i˥˩
+îⁿ > ĩ˥˩
+iî > iː˥˩
+iîⁿ > ĩː˥˩
+ĩ > i˧˥
+ĩⁿ > ĩ˧˥
+iĩ > iː˧˥
+iĩⁿ > ĩː˧˥
+ǐ > i˩˧
+ǐⁿ > ĩ˩˧
+iǐ > iː˩˧
+iǐⁿ > ĩː˩˧
+ó > o˥
+óⁿ > õ˥
+oó > oː˥
+oóⁿ > õː˥
+óm > õ˥ / _{W} | _# | _-
+oóm > õː˥ / _{W} | _# | _-
+ò > o˩
+òⁿ > õ˩
+oò > oː˩
+oòⁿ > õː˩
+òm > õ˩ / _{W} | _# | _-
+oòm > õː˩ / _{W} | _# | _-
+ō > o˧
+ōⁿ > õ˧
+oō > oː˧
+oōⁿ > õː˧
+ōm > õ˧ / _{W} | _# | _-
+oōm > õː˧ / _{W} | _# | _-
+ô > o˥˩
+ôⁿ > õ˥˩
+oô > oː˥˩
+oôⁿ > õː˥˩
+ôm > õ˥˩ / _{W} | _# | _-
+oôm > õː˥˩ / _{W} | _# | _-
+õ > o˧˥
+õⁿ > õ˧˥
+oõ > oː˧˥
+oõⁿ > õː˧˥
+õm > õ˧˥ / _{W} | _# | _-
+oõm > õː˧˥ / _{W} | _# | _-
+ǒ > o˩˧
+ǒⁿ > õ˩˧
+oǒ > oː˩˧
+oǒⁿ > õː˩˧
+ǒm > õ˩˧ / _{W} | _# | _-
+oǒm > õː˩˧ / _{W} | _# | _-
+ó̱ > ɔ˥
+ó̱ⁿ > ɔ̃˥
+o̱ó̱ > ɔː˥
+o̱ó̱ⁿ > ɔ̃ː˥
+ò̱ > ɔ˩
+ò̱ⁿ > ɔ̃˩
+o̱ò̱ > ɔː˩
+o̱ò̱ⁿ > ɔ̃ː˩
+ō̱ > ɔ˧
+ō̱ⁿ > ɔ̃˧
+o̱ō̱ > ɔː˧
+o̱ō̱ⁿ > ɔ̃ː˧
+ô̱ > ɔ˥˩
+ô̱ⁿ > ɔ̃˥˩
+o̱ô̱ > ɔː˥˩
+o̱ô̱ⁿ > ɔ̃ː˥˩
+õ̱ > ɔ˧˥
+õ̱ⁿ > ɔ̃˧˥
+o̱õ̱ > ɔː˧˥
+o̱õ̱ⁿ > ɔ̃ː˧˥
+ǒ̱ > ɔ˩˧
+ǒ̱ⁿ > ɔ̃˩˧
+o̱ǒ̱ > ɔː˩˧
+o̱ǒ̱ⁿ > ɔ̃ː˩˧
+ú > u˥
+úⁿ > ũ˥
+uú > uː˥
+uúⁿ > ũː˥
+úm > ũ˥ / _{W} | _# | _-
+uúm > ũː˥ / _{W} | _# | _-
+ù > u˩
+ùⁿ > ũ˩
+uù > uː˩
+uùⁿ > ũː˩
+ùm > ũ˩ / _{W} | _# | _-
+uùm > ũː˩ / _{W} | _# | _-
+ū > u˧
+ūⁿ > ũ˧
+uū > uː˧
+uūⁿ > ũː˧
+ūm > ũ˧ / _{W} | _# | _-
+uūm > ũː˧ / _{W} | _# | _-
+û > u˥˩
+ûⁿ > ũ˥˩
+uû > uː˥˩
+uûⁿ > ũː˥˩
+ûm > ũ˥˩ / _{W} | _# | _-
+uûm > ũː˥˩ / _{W} | _# | _-
+ũ > u˧˥
+ũⁿ > ũ˧˥
+uũ > uː˧˥
+uũⁿ > ũː˧˥
+ũm > ũ˧˥ / _{W} | _# | _-
+uũm > ũː˧˥ / _{W} | _# | _-
+ǔ > u˩˧
+ǔⁿ > ũ˩˧
+uǔ > uː˩˧
+uǔⁿ > ũː˩˧
+ǔm > ũ˩˧ / _{W} | _# | _-
+uǔm > ũː˩˧ / _{W} | _# | _-
+eíⁿ > ẽĩ˥
+eìⁿ > ẽĩ˩
+eīⁿ > ẽĩ˧
+eîⁿ > ẽĩ˥˩
+eĩⁿ > ẽĩ˧˥
+eǐⁿ > ẽĩ˩˧
+b > β
+c > k
+c > s / _[eiéíêîèìēīěǐẽĩ]
+cw > kʷ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+l > l
+m > m
+n > n
+nd > nd
+ndy > ndʲ
+ng > ŋɡ
+ñ > ɲ
+ⁿ > 0
+p > p
+qu > k / _[eiéíêîèìēīěǐẽĩ]
+q > k
+r > r
+s > s
+t > t
+ts > t͡s
+ty > tʲ
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ꞌ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: cwiī
+2: wè
+3: ndyeě
+4: ñèquieě
+5: ꞌòm
+6: yòm
+7: ntyquieěꞌ
+8: ñeěⁿ
+9: ñjeěⁿ
+10: quì
+11: cànchoǒꞌ>>
+15: nquì nꞌoǒm
+16/15: nquì nꞌoǒm nchoǒꞌ >>
+20/20: ntyquiuǔ[ nchoǒꞌ >>]
+40/20: wènꞌaǎⁿ[ nchoǒꞌ >>]
+60/20: ndyeěnꞌaǎⁿ[ nchoǒꞌ >>]
+80/20: ñèquieěnꞌaǎⁿ[ nchoǒꞌ >>]
+100/100: << siāⁿtò[ nchoǒꞌ >>]
+1000/1000: << meîⁿ[ nchoǒꞌ >>]
+1000000: =%none=

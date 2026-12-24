@@ -1,0 +1,152 @@
+// Eastern Maroon Creole (Aukan or Ndyuka, Aluku, Pamaka; Suriname, French Guiana), the present spelling; the letters of the older, Dutch-based one (oe, tj dj nj sj, j) are read too.
+// Sources: G. and M. Huttar, Notes on Djuka Phonology, and J. Grimes, Orthographies, both in Languages of the Guianas (1972; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_djk_phon-1 and .../rosettaproject_djk_ortho-1); Wikipedia "Ndyuka language" (letters of the present and the older spelling); APiCS Online, survey chapter "Nengee" (https://apics-online.info/surveys/4).
+// Five vowels, doubled when long. A nasal at the end of a word is ŋ, before a consonant it has the place of that consonant; the freely varying nasal vowel is not written.
+// sy is ʃ (also s, sj). kw and gw are read as written (some speakers have k͡p ɡ͡b). Tone: an acute accent is high ˥; it is written on few words, so an unmarked vowel gets no tone sign.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
+// 11:3, 1 Corinthians 10:8, Matthew 28:16, Luke 13:4; https://ebible.org/details.php?id=djkNT), put together by the same pattern. 1260 is twelve hundred and
+// sixty there, so 1100 to 1999 are counted in hundreds. After a ten the joining word is a, but na before feifi and aitin and after tin. Zero is read in Dutch.
+name = Eastern Maroon Creole
+alias = ndyuka djuka aukan aukaans okanisi nengee nenge aluku pamaka djk-sr
+script = Latn
+numbers = nl
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+oe > u
+tj > ty / _{V}
+dj > dy / _{V}
+nj > ny / _{V}
+sj > sy / _{V}
+j > y
+
+[map]
+a > a
+á > a ˥
+aa > aː
+áá > aː ˥
+áa > aː ˥˩
+aá > aː ˩˥
+e > e
+é > e ˥
+ee > eː
+éé > eː ˥
+ée > eː ˥˩
+eé > eː ˩˥
+i > i
+í > i ˥
+ii > iː
+íí > iː ˥
+íi > iː ˥˩
+ií > iː ˩˥
+o > o
+ó > o ˥
+oo > oː
+óó > oː ˥
+óo > oː ˥˩
+oó > oː ˩˥
+u > u
+ú > u ˥
+uu > uː
+úú > uː ˥
+úu > uː ˥˩
+uú > uː ˩˥
+ai > a i̯
+ái > a i̯ ˥˩
+ay > a i̯ / _~{V}
+áy > a i̯ ˥˩ / _~{V}
+au > a u̯
+áu > a u̯ ˥˩
+aw > a u̯ / _~{V}
+áw > a u̯ ˥˩ / _~{V}
+ei > e i̯
+éi > e i̯ ˥˩
+ey > e i̯ / _~{V}
+éy > e i̯ ˥˩ / _~{V}
+oi > o i̯
+ói > o i̯ ˥˩
+oy > o i̯ / _~{V}
+óy > o i̯ ˥˩ / _~{V}
+ou > o u̯
+óu > o u̯ ˥˩
+ow > o u̯ / _~{V}
+ów > o u̯ ˥˩ / _~{V}
+ui > u i̯
+úi > u i̯ ˥˩
+uy > u i̯ / _~{V}
+úy > u i̯ ˥˩ / _~{V}
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+kp > k͡p
+gb > ɡ͡b
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+ty > t͡ʃ
+dy > d͡ʒ
+ny > ɲ
+sy > ʃ
+ndy > n d͡ʒ
+n > ŋ / _# | _[kg]
+n > m / _[pb]
+// letters of names
+c > k
+q > k
+r > r
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: wan
+2: tu
+3: dii
+4: fo
+5: feifi
+6: sigisi
+7: seibin
+8: aitin
+9: neigin
+10: tin
+11: elufu
+12: twalufu
+13: tin na >>
+20: twenti[ >%a>]
+30: diitenti[ >%a>]
+40: fotenti[ >%a>]
+50: feifitenti[ >%a>]
+60: sigisitenti[ >%a>]
+70: seibintenti[ >%a>]
+80: aititenti[ >%a>]
+90: neigintenti[ >%a>]
+100: << ondoo[ anga >>]
+1000: wan dunsu[ anga >>]
+1100/100: << ondoo[ anga >>]
+2000/1000: << dunsu[ anga >>]
+1000000: =%none=
+%a
+1: a wan
+2: a tu
+3: a dii
+4: a fo
+5: na feifi
+6: a sigisi
+7: a seibin
+8: na aitin
+9: a neigin

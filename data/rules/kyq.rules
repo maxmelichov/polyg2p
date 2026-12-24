@@ -1,0 +1,129 @@
+// Kenga (Guéra, Chad) in the alphabet of the language association.
+// Sources: French Wikipedia "Kenga (langue)" (the 26 letters of the primer of 2013; the dictionary also has ə); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it).
+// The page on Kenga names the letters only: the sounds are those of the national alphabet. ƴ is ʄ and j d͡ʒ (the decree gives j both). n̰ is ɲ, c t͡ʃ. Doubled letters are long.
+// The apostrophe between a prefix and its word, and in front of a verb, has no sound here: no source says what it stands for. Tone is not written. No source for the stress.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kenga"; the units are joined with kaar as in printed texts (sik-kaar-dio 12; the list has kara).
+// The list has nothing between 100 and 200: 101 is joined in the same way, so that 102 and 200 differ. No word for 0.
+// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+name = Kenga
+alias = kyq-td
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ɛ ə i o ɔ u
+
+[pre]
+[’ʼ‘`ʔꞌ'] > 0
+‑ > -
+n̰ > ñ
+ṉ > ñ
+ñ̰ > ñ
+nñ > ññ
+r̰ > ř
+̍ > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+ɨ > ɨ
+ɨɨ > ɨː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+bb > bː
+ɓ > ɓ
+ɓɓ > ɓː
+c > t͡ʃ
+cc > t͡ʃː
+ch > ʃ
+d > d
+dd > dː
+ɗ > ɗ
+ɗɗ > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+ɦ > ɦ
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+kh > x
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ññ > ɲː
+ŋ > ŋ
+ŋŋ > ŋː
+ng > ŋɡ
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+ř > ɽ
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+ƴ > ʄ
+ƴƴ > ʄː
+z > z
+zz > zː
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+1: kalaŋ
+2: dio
+3: mɔtɔ
+4: sɔɔ
+5: mii
+6: mɛcɛ
+7: cili
+8: marta
+9: jɛrnaŋ
+10: sik[ kaar >>]
+20: si <<[ kaar >>]
+100: kaaru[ kaar >>]
+200: kaaru <<[ kaar >>]
+1000: dupu[ kaar >>]
+2000: dupu <<[ kaar >>]

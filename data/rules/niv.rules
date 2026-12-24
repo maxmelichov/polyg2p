@@ -1,9 +1,13 @@
 // Nivkh (Gilyak), Cyrillic spelling of 1979: ʼ is aspiration, a haček on р (р̌, also р̆, рш) the voiceless trill, ч is always
 // aspirated [cʰ], т д н are palatal [c ɟ ɲ] before и е ё ю я ь. Voicing of stops after nasals is read only where it is written.
-// No [num]: counting uses 26 sets of numerals by the class of the thing counted (Gruzdeva 2007, in Chan).
+// Numbers: counting uses 26 sets of numerals by the class of the thing counted; the set here is the one with the general classifier, Amur dialect
+// (E. Gruzdeva 2007 in Chan, Numeral Systems of the World's Languages), spelled in the letters of this file. The list has 1 to 100, 200, 1000 and
+// 2000; 300 to 900 and the joining after a hundred or a thousand are built the same way and are not from it. No word for 0.
 // Sources: Wikipedia "Nivkh languages", "Nivkh alphabets".
+// 0 is read in Russian; this is our choice, no source for the language says so.
 name = Nivkh
 script = Cyrl
+numbers = ru
 gold = niv_cyrl_broad
 apostrophe = ʼ
 
@@ -21,6 +25,13 @@ s = е ё и ю я ь
 һ > ӿ
 хʼ > ӿ
 кк > ӄ
+// the dictionary of 1970 (ru.wikipedia.org "Нивхская письменность", table)
+къ > кʼ / _~[еёюя]
+ӄъ > ӄʼ / _~[еёюя]
+пъ > пʼ / _~[еёюя]
+тъ > тʼ / _~[еёюя]
+ɧ > ғ
+ⱨ > ӻ
 
 [map]
 а > a
@@ -80,3 +91,65 @@ s = е ё и ю я ь
 
 [stress]
 initial
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр
+
+[num]
+%main
+1: няӄр
+2: меӄр
+3: тяӄр
+4: ныкр
+5: тʼоӄр
+6: ӈах
+7: ӈамк
+8: минр
+9: ньыньбен
+10: мхоӄр
+11: мхо >%unit>
+20: меӻоӄр
+21: меғ >%unit>
+30: чхоӄр
+31: чхо >%unit>
+40: нхуӄр
+41: нху >%unit>
+50: тʼоӻоӄр
+51: тʼоғ >%unit>
+60: ӈағмхоӄр
+61: ӈағмхо >%unit>
+70: ӈамгмхоӄр
+71: ӈамгмхо >%unit>
+80: минрмхоӄр
+81: минрмхо >%unit>
+90: ньыньбенмхоӄр
+91: ньыньбенмхо >%unit>
+100: ньр̌аӈӄ[ >>]
+200: мераӈӄ[ >>]
+300: <<раӈӄ[ >>]
+1000: немӄа[ >>]
+2000: << немӄа[ >>]
+%unit
+1: няӄрурк
+2: меӄрурк
+3: тяӄрурк
+4: ныкрурк
+5: тʼоӄрурк
+6: ӈағурк
+7: ӈамкурк
+8: минрурк
+9: ньыньбенурк

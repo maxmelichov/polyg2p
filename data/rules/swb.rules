@@ -1,0 +1,150 @@
+// Maore Comorian (Shimaore, Mayotte), the Latin orthography of 2006 / 2020 (ɓ ɗ v̄), and the spelling with vh or bv.
+// Sources: Wikipedia "Maore dialect" (letter, digraph and Arabic tables: j ʒ, dj d͡ʒ, tr ʈ, dr ɖ, dh ð, th θ, gh ɣ, kh χ, dy ʄ, tsh t͡ʃ),
+// "Comorian languages" (stress mostly on the penult; vh bv β), French Wikipedia "Mahorais" (ɗy ʄ, nasal ẽ).
+// bb dd are b d in the alphabet proposed in 2012, whose plain b d stand for ɓ ɗ (French Wikipedia "Mahorais"): those are read b d all the same.
+// kh is written x here. A grave accent on the last vowel (matrà, nadzì) is read as stress: the Arabic spelling beside it marks that syllable.
+// Numbers: 1 to 29 (traru, tsano, saɓa, shendra, shirini na moja) as in the numbered articles of the Universal Declaration of Human Rights;
+// tens, hundred and thousand from M.-F. Rombi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Comorian, Mayotte".
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+name = Maore Comorian
+alias = shimaore maore mahorais swb-yt
+script = Latn
+status = unmeasured
+numbers = fr
+
+[pre]
+[’ʼ‘`ꞌ] > '
+v̄ > β
+v̱ > β
+v̅ > β
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+à > ˈa
+è > ˈe
+ì > ˈi
+ò > ˈo
+ù > ˈu
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ê > ẽ
+b > b
+bb > b
+bv > β
+ɓ > ɓ
+c > t͡ʃ
+ch > ʃ
+d > d
+dd > d
+dh > ð
+dj > d͡ʒ
+dr > ɖ
+dy > ʄ
+dz > d͡z
+ɗ > ɗ
+ɗy > ʄ
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > ʒ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _dj | _tsh
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > θ
+tr > ʈ
+ts > t͡s
+tsh > t͡ʃ
+v > v
+vh > β
+β > β
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+n > n̩ / #_n
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: sifuri
+1: moja
+2: mbili
+3: traru
+4: nne
+5: tsano
+6: sita
+7: saɓa
+8: nane
+9: shendra
+10: kumi[ na >>]
+20: shirini[ na >>]
+30: thalathini[ na >>]
+40: aruɓaini[ na >>]
+50: hamusini[ na >>]
+60: sitini[ na >>]
+70: saɓwini[ na >>]
+80: thamanini[ na >>]
+90: tuswini[ na >>]
+100: mia[ na >>]
+200: miateni[ na >>]
+300: mia <<[ na >>]
+1000: alifu[ na >>]
+2000: alifu <<[ na >>]
+1000000: milioni[ na >>]
+2000000: milioni <<[ na >>]
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

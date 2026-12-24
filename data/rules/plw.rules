@@ -1,0 +1,136 @@
+// Brooke's Point Palawano (Palawan, Philippines), Latin spelling of the dictionary.
+// Sources: Wikipedia "Palawano language" (sounds after Revel-MacDonald 1979; alphabet of the Palawano B dictionary, e = schwa, dy = j); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Brooke's Point Palawano" (transcribed).
+// e is ə; dy is d͡ʒ. The glottal stop is a letter, an apostrophe or backtick, written between vowels and at the end (mangaʼan, amaʼ); none is added.
+// Stress is not described.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Brooke's Point Palawano
+alias = palawano-brookes-point palawano-b plw-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = `:ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë ã
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+dy > d͡ʒ
+a > a
+e > ə
+i > i
+o > o
+u > u
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈə
+è > ə ʔ
+ê > ˈə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+g > ɡ
+ng > ŋ
+ngg > ŋ ɡ
+r > ɾ
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+sh > ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[stress]
+none
+
+[num]
+1: isa
+2: duwa
+3: telu
+4: epat
+5: lima
+6: enem
+7: pitu
+8: walu
+9: siam
+10: sempuluʼ[ >>]
+20: duwampuluʼ[ >>]
+30: telumpuluʼ[ >>]
+40: epat na puluʼ[ >>]
+50: limampuluʼ[ >>]
+60: enem na puluʼ[ >>]
+70: pitumpuluʼ[ >>]
+80: walumpuluʼ[ >>]
+90: siam na puluʼ[ >>]
+100: seng gatus[ >>]
+200: <%n< gatus[ >>]
+1000: seng ribu[ >>]
+2000: <%n< ribu[ >>]
+%n
+2: duang
+3: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

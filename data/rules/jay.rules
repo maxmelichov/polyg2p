@@ -1,0 +1,92 @@
+// Yan-nhaŋu (Crocodile Islands, Arnhem Land, Australia), the Yolŋu spelling.
+// Source: Wikipedia "Nhangu language" (tables letter = IPA; long vowels in the first syllable only; the stress is always on the first syllable). The table writes the strong and
+// the weak stops with one voiced sign; as the text says that they contrast inside a word, th tj p t k are written voiceless here, as in the table of "Yolŋu languages".
+// Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Yan-nhaŋu
+alias = yan-nhangu nhangu
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+[̠̲] > ̱
+
+[map]
+a > a
+ä > aː
+i > i
+e > iː
+u > u
+o > uː
+b > b
+p > p
+d > d
+t > t
+ḏ > ɖ
+ṯ > ʈ
+dh > d̪
+th > t̪
+dj > ɟ
+tj > c
+g > ɡ
+k > k
+' > ʔ
+m > m
+n > n
+ṉ > ɳ
+nh > n̪
+ny > ɲ
+ŋ > ŋ
+ng > ŋ
+l > l
+ḻ > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

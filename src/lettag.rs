@@ -13,6 +13,8 @@ use std::collections::HashMap;
 
 pub const PAD: usize = 6;
 const BEAM: usize = 4;
+/// No letter has more readings than this.
+const CANDS: usize = 64;
 
 pub struct LetTag {
     pub bits: u32,
@@ -21,6 +23,59 @@ pub struct LetTag {
     pub letters: HashMap<char, (u8, Vec<u16>)>,
     pub weights: Vec<i8>,
     exceptions: HashMap<&'static str, &'static str>,
+    fast: std::sync::OnceLock<Fast>,
+}
+
+/// What `LetTag::read` needs of the letters and labels, laid out for the search.
+struct Fast {
+    /// the first letter; letter - first -> number in `letters` + 1, 0 for a letter that is not there
+    first: u32,
+    number: Vec<u8>,
+    /// class, candidate labels
+    letters: Vec<(u8, Vec<u16>)>,
+    labels: Vec<Label>,
+}
+
+/// What a label adds to `Hist`, and whether it is a consonant that lost its vowel (`bare`).
+#[derive(Clone, Copy, Default)]
+struct Label {
+    vowels: u16,
+    v1: u32,
+    v2: u32,
+    gap: u16,
+    bare: bool,
+}
+
+/// One state of the search: score, history, the state before it and its label.
+#[derive(Clone, Copy, Default)]
+struct St {
+    s: i32,
+    h: Hist,
+    from: u8,
+    lab: u16,
+}
+
+/// The `BEAM` best states, the best first and equals in the order they came.
+#[derive(Clone, Copy, Default)]
+struct Beam {
+    st: [St; BEAM],
+    n: usize,
+}
+
+impl Beam {
+    fn offer(&mut self, x: St) {
+        let mut k = self.n;
+        while k > 0 && self.st[k - 1].s < x.s {
+            k -= 1;
+        }
+        if k == BEAM {
+            return;
+        }
+        let last = self.n.min(BEAM - 1);
+        self.st.copy_within(k..last, k + 1);
+        self.st[k] = x;
+        self.n = (self.n + 1).min(BEAM);
+    }
 }
 
 #[inline]
@@ -165,11 +220,20 @@ impl Hist {
     }
 }
 
+/// A label that reads a consonant without a vowel (see `clash`).
+fn bare(l: &str) -> bool {
+    l.chars().next().is_some_and(|c| !"sjwio".contains(c)) && !l.contains(is_vowel)
+}
+
 /// Two neighbouring consonant letters without sign or virama cannot both lose their vowel (`জাগল` is not `ɟaɡl`):
 /// `false` in 99.9 % of the dictionaries' letters. `s` is left out (loans: `আলপস`), and so are glides.
 pub fn clash(k: &[u8], p: usize, prev: &str, label: &str) -> bool {
-    let bare = |l: &str| l.chars().next().is_some_and(|c| !"sjwio".contains(c)) && !l.contains(is_vowel);
-    k[p] == 2 && k[p - 1] == 2 && !matches!(k[p + 1], 3 | 4) && bare(label) && bare(prev)
+    alone(k, p) && bare(label) && bare(prev)
+}
+
+/// Is the letter at `p`, and the one before it, a consonant without sign or virama?
+fn alone(k: &[u8], p: usize) -> bool {
+    k[p] == 2 && k[p - 1] == 2 && !matches!(k[p + 1], 3 | 4)
 }
 
 #[inline]
@@ -209,7 +273,7 @@ impl LetTag {
         let n = u32_(take(4)) as usize;
         let exceptions = std::str::from_utf8(take(n)).unwrap().lines().filter_map(|l| l.split_once('\t')).collect();
         let weights = take(1 << bits).iter().map(|&x| x as i8).collect();
-        LetTag { bits, labels, letters, weights, exceptions }
+        LetTag { bits, labels, letters, weights, exceptions, fast: Default::default() }
     }
 
     /// The dictionary reading of a word the model alone gets wrong: phoneme strings per letter, space separated
@@ -223,7 +287,101 @@ impl LetTag {
         if let Some(v) = self.exception(w) {
             return Some(v);
         }
-        self.tag(&w.chars().collect::<Vec<_>>(), &|s| weight(self.weights[s])).map(|v| v.into_iter().map(|l| self.labels[l as usize].as_str()).collect())
+        let ids = self.best(&w.chars().collect::<Vec<_>>())?;
+        Some(ids.into_iter().map(|l| self.labels[l as usize].as_str()).collect())
+    }
+
+    fn fast(&self) -> &Fast {
+        self.fast.get_or_init(|| {
+            let mut ls: Vec<_> = self.letters.iter().collect();
+            ls.sort();
+            let first = ls.first().map_or(0, |(c, _)| **c as u32);
+            let mut number = vec![0u8; ls.last().map_or(0, |(c, _)| (**c as u32 - first) as usize + 1)];
+            for (i, (c, _)) in ls.iter().enumerate() {
+                number[(**c as u32 - first) as usize] = i as u8 + 1;
+            }
+            let label = |l: &String| {
+                let mut x = Label { bare: bare(l), ..Label::default() };
+                for c in l.chars() {
+                    if is_vowel(c) {
+                        (x.v2, x.v1, x.gap) = (x.v1, c as u32, 0);
+                        x.vowels += 1;
+                    } else if is_letter(c) {
+                        x.gap += 1;
+                    }
+                }
+                x
+            };
+            assert!(ls.iter().all(|(_, v)| v.1.len() <= CANDS));
+            Fast { first, number, letters: ls.into_iter().map(|(_, v)| v.clone()).collect(), labels: self.labels.iter().map(label).collect() }
+        })
+    }
+
+    /// `tag` with the stored weights: the same search in whole numbers (a weight is a signed square, a sum of them far from the
+    /// 2^24 up to which `f32` counts exactly).
+    fn best(&self, w: &[char]) -> Option<Vec<u16>> {
+        let fast = self.fast();
+        let letter = |c: char| {
+            let n = *fast.number.get((c as u32).wrapping_sub(fast.first) as usize)?;
+            fast.letters.get((n as usize).wrapping_sub(1))
+        };
+        if w.is_empty() || !w.iter().all(|&c| letter(c).is_some()) {
+            return None;
+        }
+        let ctx = Ctx::new(w, |c| letter(c).map_or(0, |l| l.0));
+        let table = &self.weights[..1 << self.bits];
+        let sum = |fs: &[u64], l: u16| fs.iter().map(|&f| table[slot(f, l, self.bits) & (table.len() - 1)] as i32).map(|q| q * q.abs()).sum::<i32>();
+        let mut trail: Vec<Beam> = Vec::with_capacity(w.len());
+        let (mut ff, mut hf) = (Vec::with_capacity(80), Vec::with_capacity(16));
+        let mut prev = Beam { n: 1, ..Beam::default() };
+        for (i, &c) in w.iter().enumerate() {
+            let cands = &letter(c)?.1;
+            let mut next = Beam::default();
+            let after = |st: &St, l: u16| {
+                let (h, x) = (&st.h, &fast.labels[l as usize]);
+                let mut n = Hist { l1: l + 1, l2: h.l1, v1: h.v1, v2: h.v2, vowels: h.vowels + x.vowels, gap: x.gap };
+                match x.vowels {
+                    0 => n.gap += h.gap,
+                    1 => (n.v2, n.v1) = (h.v1, x.v1),
+                    _ => (n.v2, n.v1) = (x.v2, x.v1),
+                }
+                n
+            };
+            if let [l] = cands[..] {
+                next = prev;
+                for (j, st) in next.st[..prev.n].iter_mut().enumerate() {
+                    *st = St { s: st.s, h: after(st, l), from: j as u8, lab: l };
+                }
+            } else {
+                ctx.fixed(i, &mut ff);
+                let lone = i > 0 && alone(&ctx.k, i + PAD);
+                let mut base = [0i32; CANDS];
+                for (b, &l) in base.iter_mut().zip(cands) {
+                    *b = sum(&ff, l);
+                }
+                for (j, st) in prev.st[..prev.n].iter().enumerate() {
+                    ctx.history(i, &st.h, &mut hf);
+                    for (&l, &b) in cands.iter().zip(&base) {
+                        if lone && fast.labels[st.lab as usize].bare && fast.labels[l as usize].bare {
+                            continue;
+                        }
+                        next.offer(St { s: st.s + b + sum(&hf, l), h: after(st, l), from: j as u8, lab: l });
+                    }
+                }
+                if next.n == 0 {
+                    return None;
+                }
+            }
+            trail.push(next);
+            prev = next;
+        }
+        let mut out = vec![0u16; w.len()];
+        let mut j = 0;
+        for (o, b) in out.iter_mut().zip(&trail).rev() {
+            *o = b.st[j].lab;
+            j = b.st[j].from as usize;
+        }
+        Some(out)
     }
 
     /// Beam search with the weights given by `wt` (the trainer passes its float table).
@@ -283,7 +441,7 @@ impl LetTag {
 /// Used by the trainer only.
 impl LetTag {
     pub fn blank(bits: u32, labels: Vec<String>, letters: HashMap<char, (u8, Vec<u16>)>) -> LetTag {
-        LetTag { bits, labels, letters, weights: Vec::new(), exceptions: HashMap::new() }
+        LetTag { bits, labels, letters, weights: Vec::new(), exceptions: HashMap::new(), fast: Default::default() }
     }
 
     pub fn to_bytes(&self, exceptions: &str) -> Vec<u8> {
@@ -315,6 +473,17 @@ mod tests {
     #[test]
     fn letters_are_those_of_the_standard_library() {
         assert!((0..0x3000).filter_map(char::from_u32).all(|c| super::is_letter(c) == c.is_alphabetic()));
+    }
+
+    #[test]
+    fn whole_numbers_choose_what_floats_choose() {
+        let t = super::LetTag::from_static(include_bytes!("../data/bn.ltag"));
+        let ls: Vec<char> = { let mut v: Vec<char> = t.letters.keys().copied().collect(); v.sort(); v };
+        let mut r = 7u64;
+        for k in 0..400 {
+            let w: Vec<char> = (0..1 + k % 14).map(|_| { r = r.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407); ls[(r >> 33) as usize % ls.len()] }).collect();
+            assert_eq!(t.best(&w), t.tag(&w, &|s| super::weight(t.weights[s])), "{w:?}");
+        }
     }
 
     #[test]

@@ -1,0 +1,11 @@
+# type	input	expected text	source
+1	5 ± 2	පහ ධන හෝ ඍණ දෙක	siwiki "0.740 ධන හෝ සෘණ 0.18"
+1	> 10	දහයට වැඩි	siwiki "450 ට වැඩි"
+2	31/12	දෙසැම්බර් තිස් එක	CLDR dates si; siwiki "4 පෙබරවාරි 1948", "ඔක්තෝබර් 24"
+4	25,000	විසි පන් දහස	CLDR numbers si; number words of the program
+5	3-2 ජයග්‍රහණය	තුන දෙක ජයග්‍රහණය	no word: the two numbers
+6	E-30-B	E තිහ B	number words of the program; hyphen silent
+7	020 881 4406	බිංදුව දෙක බිංදුව අට අට එක හතර හතර බිංදුව හය	digit by digit; digit words of the program
+8	name@site.co.uk	name ඇට් site තිත co තිත uk	program
+9	¾	තුන්කාල	program
+10	කි.මී.	කිලෝමීටර්	CLDR eras, units, currencies si

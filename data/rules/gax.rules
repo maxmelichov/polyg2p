@@ -1,0 +1,181 @@
+// Southern Oromo (Borana, Guji, Arsi; Ethiopia, Kenya), the Oromo Latin alphabet (Qubee).
+// Sources: Wikipedia "Southern Oromo language" (after H. Stroomer, A grammar of Boraana Oromo, 1995): sounds, length, vowels, stress, numbers; Wikipedia "Oromo language":
+// the sound of each Qubee letter (c q x ph ejective, dh implosive, ch sh ny j y).
+// Stroomer writes c' k' t' p' d' for the letters c q x ph dh and c for ch; texts use Qubee and that is what is read here.
+// Doubled vowels and consonants are long; a doubled digraph is written with its first letter doubled or in full. n is ŋ before k g q. The apostrophe is ʔ.
+// Not in the spelling: tone; stress, which goes with the gender of a noun and the form of a verb, so none is written; short i e a o are laxer (ɪ ɛ ʌ ɔ) before
+// two consonants, before a consonant and a last short vowel, and before ejectives and dh; a short vowel at the end of a word is voiceless; k and q may be x between vowels;
+// dh may be a flap between vowels.
+// Numbers: 1 to 400 from the first page; compounds with fi "and" and tens in -ii as in running text (dhibba sagalii fi sagaltamii shan). kuma "thousand" is the word
+// of the Oromo of Ethiopia (Numeralbank, "Oromo, West Central"); zeeroo is the loanword.
+name = Southern Oromo
+alias = boraana borana-arsi-guji southern-oromo
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = am
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+n > ŋ / _[kgq]
+ʼ > ʔ
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+ch > t͡ʃ
+cch > t͡ʃː
+chch > t͡ʃː
+d > d
+dd > dː
+dh > ɗ
+ddh > ɗː
+dhdh > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ny > ɲ
+nny > ɲː
+nyny > ɲː
+p > p
+pp > pː
+ph > pʼ
+pph > pʼː
+phph > pʼː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+ssh > ʃː
+shsh > ʃː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+- > 0
+
+[stress]
+none
+
+[num]
+%card
+0: zeeroo
+1: tokko
+2: lama
+3: sadii
+4: afuri
+5: shani
+6: jaa
+7: torba
+8: saddeeti
+9: sagali
+10: kudhani
+11: kudhanii >>
+20: diddama
+21: diddamii >>
+30: soddoma
+31: soddomii >>
+40: afurtama
+41: afurtamii >>
+50: shantama
+51: shantamii >>
+60: jaatama
+61: jaatamii >>
+70: torbaatama
+71: torbaatamii >>
+80: saddeettama
+81: saddeettamii >>
+90: sagaltama
+91: sagaltamii >>
+100: dhibba tokko
+101: dhibbaa fi >>
+200: dhibba <<
+201: dhibba <%f< fi >>
+1000: kuma tokko
+1001: kuma tokkoo fi >>
+2000: kuma <<
+2001: kuma <%f< fi >>
+1000000: =%pure=
+%f
+1: tokkoo
+2: lamaa
+3: sadii
+4: afurii
+5: shanii
+6: jaa
+7: torbaa
+8: saddeetii
+9: sagalii
+10: =%card=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = fi
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

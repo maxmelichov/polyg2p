@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bas.tsv; number words: data/rules/bas.rules)
+1	3 & 5	áâ ni tân	rows amp
+2	15/03/2026	jǒm ni tân Màtùmb dikóó díɓáa ni mǒm máa ni sámal	rows date_order date_form months
+2	Date: 25/12	Date: mǒm máa ni tân Lìbuy li ńyèe	rows date_order date_form months
+2	18/01	jǒm ni jwɛ̀m Kɔndɔŋ	rows date_order date_form months
+2	20/07/1998	mǒm máa Njèbà hikóó ni mbógôl ɓòó ni mǒm ɓòó ni jwɛ̀m	rows date_order date_form months
+9	5 €	tân Èrô	rows eur
+9	20 €	mǒm máa Èrô	rows eur
+10	50 b.Y.K	mǒm mátân bisū bi Yesù Krǐstò	rows abbr
+10	100 m.Y.K	mbógôl i mbūs Yesù Krǐstò	rows abbr

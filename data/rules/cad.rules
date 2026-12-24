@@ -1,0 +1,122 @@
+// Caddo (Hasí:nay) in the spelling of the Caddo Nation (Kiwat Hasí:nay alphabet) and the forms near it.
+// Sources: Kiwat Hasinay Foundation, "Caddo Alphabet" (letters, long vowels, accents); Wikipedia "Caddo language" (phonemes, diphthongs,
+// tones, doubled consonants, clusters); Unicode CLDR, cad.xml (ˀ for the glottal stop, ʼ after ejectives).
+// An acute accent is high tone, a grave accent the falling tone of long vowels, no accent low tone: Chao letters ˥ ˥˩ ˩ after the vowel.
+// : or ꞉ and a doubled vowel are length. The apostrophe is part of ch' k' t' ts' and elsewhere ʔ, also ÷ and ˀ. s before h of another
+// syllable cannot be told from sh. e and o have no rule: CLDR lists both letters and has o in two names (Dahó, Dahósikah), but the alphabet
+// of the Nation has only a i u, the language has three vowel qualities (Wikipedia), and no source gives their value.
+// Short i u a are kept phonemic (they are often ɪ ʊ ɐ).
+// Numbers: W. Chafe in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Caddo": 1 to 100, 200, 1000, 2000. háyú joins the
+// unit; after hundreds and thousands it is carried over from the tens. No word for zero.
+// 0 and the numbers above 999,999 are read in English; this is our choice, no source for the language says so.
+name = Caddo
+alias = hasinay hasí:nay
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en
+apostrophe = ʼ always
+typed = ÷:ʔ
+
+[classes]
+T = ˥˩ ˥ ˩
+K = b d h k m n p s t w j ʔ ʃ t͡s t͡ʃ tʼ kʼ t͡sʼ t͡ʃʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+[:꞉] > ː / {letter}_{letter}
+[:꞉] > ː / {letter}_[÷ʔˀʼ'’]
+
+[pre]
+[ˀʔ] > ʔ
+[꞉:] > ː
+
+[map]
+a > a˩
+á > a˥
+à > a˥˩
+aa > aː˩
+áa > aː˥
+áá > aː˥
+àa > aː˥˩
+àà > aː˥˩
+aː > aː˩
+áː > aː˥
+àː > aː˥˩
+i > i˩
+í > i˥
+ì > i˥˩
+ii > iː˩
+íi > iː˥
+íí > iː˥
+ìi > iː˥˩
+ìì > iː˥˩
+iː > iː˩
+íː > iː˥
+ìː > iː˥˩
+u > u˩
+ú > u˥
+ù > u˥˩
+uu > uː˩
+úu > uː˥
+úú > uː˥
+ùu > uː˥˩
+ùù > uː˥˩
+uː > uː˩
+úː > uː˥
+ùː > uː˥˩
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+h > h
+k > k
+kk > kː
+kʼ > kʼ
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+s > s
+ss > sː
+sh > ʃ
+t > t
+tt > tː
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+w > w
+y > j
+ʼ > ʔ
+ʔ > ʔ
+ʔʔ > ʔ
+hh > h
+
+[stress]
+none
+
+[num]
+%spellout
+0: ;
+1: wístsʼiʔ
+2: bit
+3: dahawʔ
+4: hiwiʔ
+5: diːsikʼan
+6: dánkih
+7: bíssikah
+8: dahàːwsikah
+9: híwìːsikah
+10: bínáyʔah[ háyú >>]
+20: bínáyʔah <<[ háyú >>]
+100: << hayshuh[ háyú >>]
+1000: << hanistiʔ[ háyú >>]
+1000000: ;
+
+[final]
+// the tone stands at the end of the syllable
+{T}{K} > {K:2}{T:1} / _# | _{K}

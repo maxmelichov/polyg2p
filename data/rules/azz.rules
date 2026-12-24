@@ -1,0 +1,58 @@
+// Highland Puebla Nahuatl (Cuetzalan, Zacapoaxtla; north-east Sierra of Puebla, Mexico): a variety with t for tl. Practical spelling: c qu = [k],
+// cu before a vowel and after one at the end of a syllable = [kʷ], hu before and uh after a vowel = [w], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The spellings with k, kw, w,
+// ts and h are read too. Stress on the last syllable but one; a written accent moves it (ijcuacón).
+// Not written: long vowels (macrons are read), the glottal stop, and the voiceless l w n at the end of a word.
+// Sources: SIL México, "Pistas ortográficas del náhuatl" (all spellings of each phoneme), "Silabación y acento en el náhuatl"; Wikipedia "Sierra
+// Puebla Nahuatl" (sounds, n before k); es.wikipedia "Náhuatl de la Sierra Norte de Puebla" (voiceless finals, h and the glottal stop).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=azzNT), put together by the same pattern. A hundred by itself is also macuilpoal, five twenties; hundreds and thousands
+// above are Spanish loans. 17 is not there: formed like 12. Zero is Spanish.
+name = Highland Puebla Nahuatl
+alias = azz-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+include = ngu
+
+[map]
+// Nahuatl has no vowel u: a single u next to a vowel is the consonant too (yejua, chiuak)
+u > w / _{v}
+u > w / {v}_~{v}
+
+[words]
+// Spanish "and" and "hundred"
+y i
+ciento sjˈento
+
+[num]
+%card
+1: se
+2: ome
+3: eyi
+4: nahui
+5: macuil
+6: chicuasen
+7: chicome
+8: chicueyi
+9: chicnahui
+10: majtacti
+11: majtactionsé
+12: majtactiomome
+13: majtactioneyi
+14: majtactionnahui
+15: caxtol
+16: caxtolonsé
+17: caxtolomome
+18: caxtolomeyi
+19: caxtolonnahui
+20/20: sempoal[ huan >>]
+40/20: omepoal[ huan >>]
+60/20: eyipoal[ huan >>]
+80/20: nahuipoal[ huan >>]
+100: macuilpoal
+101/100: se ciento huan >>
+200: << ciento[ huan >>]
+1000: se mil[ huan >>]
+2000: << mil[ huan >>]
+1000000: =%none=

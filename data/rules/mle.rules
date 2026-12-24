@@ -1,0 +1,117 @@
+// Manambu (Ambunti, East Sepik, Papua New Guinea), the spelling of the New Testament.
+// Sources: J. Allen and P. Hurd, "Manambu phonemes" (Te Reo 15, 1972, Rosetta Project: three vowels i a aa, twenty consonants p t k b d g pw kw bw gw v s j m n ny mw w l y, allophones);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Manambu" (R. and M. Farnsworth: number words in IPA).
+// The letters of the phonemes are those of the New Testament, which writes also u (the i of the phonology beside w), r (heard there as a form of l) and, in names, e and o.
+// b d g j are prenasalised, voiced in the numeral list, voiceless in the middle and at the end of words in the phonology; they are written voiced. aa is aʔa. i is ɨ, but i beside y, s, j and the
+// labials; a is e before y. p is ɸ, v β inside a word; s is t͡s at the start. Final p t k are aspirated. Stress is not described in the pages opened: none is marked.
+name = Manambu
+alias = manambu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+a > e / _y
+aa > aʔa
+e > e
+i > ɨ
+i > i / _[ysjpbvm]
+i > i / [ysjpbvm]_
+o > o
+u > u
+b > mb
+mb > mb
+bw > mbʷ
+d > nd
+nd > nd
+g > ŋɡ
+gw > ŋɡʷ
+j > nd͡ʒ
+nj > nd͡ʒ
+k > k
+k > kʰ / _#
+kw > kʷ
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+ny > ɲ
+p > ɸ
+p > p / #_
+p > p / {C}_
+p > p / _{C}
+p > pʰ / _#
+pw > pʷ
+r > ɾ
+s > s
+s > t͡s / #_
+t > t
+t > tʰ / _#
+v > β
+v > v / #_
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: nak
+2: vitiy
+3: mugwul
+4: aliy
+5: tabab
+6: abwun
+7: abitiy
+8: abamugwul
+9: abaliy
+10: tabatiy
+11: tabatiy maan >>
+20/20: duwamiy <<[ saap >>]
+400: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,95 @@
+// Garrwa (Garawa; Borroloola, Robinson River and Doomadgee, Gulf of Carpentaria, Australia).
+// Sources: C. Furby, "Garawa phonology" (1974; archive.org rosettaproject_gbc_phon-1): the sounds, with a retroflex and a prevelar series; stress on the first syllable, a weaker one
+// on the last but one in words of four syllables and more; Wikipedia "Garrwa language" (table letter = IPA: b d j k ny ng ly rr r y);
+// Wikipedia "Transcription of Australian Aboriginal languages" (rd rn rl for the retroflex; yk is given for the prevelar stop of the neighbour Yanyuwa).
+// Furby writes the word for down with the prevelar stop; the texts spell it wayka. The table in Wikipedia (after I. Mushin 2012) has no prevelar series.
+// Voice makes no difference; the letters b d j are written voiced, k voiced inside a word, where all consonants are voiced. The stresses between the first and the last but one are left out.
+// Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Garrwa
+alias = garawa garrawa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a i u
+C = b d ɖ ɟ ɡ ɡ̟ k p t m n ɳ ɲ ŋ ŋ̟ l ɭ ʎ r ɻ w j f h s v z d͡ʒ e o
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+b > b
+d > d
+rd > ɖ
+j > ɟ
+k > k / #_
+k > ɡ
+yk > ɡ̟
+ly > ʎ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[stress]
+initial
+
+[final]
+{V} > ˌ{V} / ˈ{V}{C}*{V}{C}*{*}*_{C}*{V}{C}*#
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

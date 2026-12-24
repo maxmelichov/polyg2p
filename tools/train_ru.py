@@ -12,8 +12,9 @@ of the stress supervision (every dictionary word in the sentence) is there so th
 model learns Russian stress and context cheaply.
 
 usage: train_ru.py build-data/ru_ctx.jsonl outdir [--d 192 --layers 4 ...]
-  the FIRST --heldout rows are the dev set; the best model (by homograph
-  accuracy) is exported to outdir/ru-ctx.g2p.
+  the FIRST --heldout rows are the development set: the checkpoint with the best score on them (homograph accuracy
+  + half the ё accuracy) is exported to outdir/ru-ctx.g2p, so a score on them is no test of the model. Later rows that are
+  one of them when ё = е, case and punctuation are ignored are left out of training.
 """
 from __future__ import annotations
 
@@ -31,6 +32,7 @@ import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from g2pt_common import MHA, Block  # noqa: E402,F401  (same encoder block)
+from ru_distill import fold  # noqa: E402
 
 PAD, UNK = 0, 1
 N_CONS, N_VOW = 1, 2
@@ -230,7 +232,9 @@ def main():
     os.makedirs(a.outdir, exist_ok=True)
     dev = "mps" if torch.backends.mps.is_available() else ("cuda" if torch.cuda.is_available() else "cpu")
     rows = load_rows(a.data, a.limit)
-    test, train = rows[: a.heldout], rows[a.heldout:]
+    test = rows[: a.heldout]
+    seen = {fold(r["t"]) for r in test}
+    train = [r for r in rows[a.heldout:] if fold(r["t"]) not in seen]
     vocab = build_vocab(train)
     json.dump(vocab, open(os.path.join(a.outdir, "vocab.json"), "w", encoding="utf8"), ensure_ascii=False)
     cfg = dict(d=a.d, heads=a.heads, layers=a.layers, ff=a.ff, max_len=a.max_len,
@@ -239,7 +243,7 @@ def main():
     if a.init:
         model.load_state_dict(torch.load(a.init, map_location=dev))
     nparam = sum(p.numel() for p in model.parameters())
-    print(f"train {len(train)} test {len(test)} vocab {len(vocab)} params {nparam/1e6:.2f}M dev {dev} cfg {cfg}", flush=True)
+    print(f"train {len(train)} dev {len(test)} vocab {len(vocab)} params {nparam/1e6:.2f}M dev {dev} cfg {cfg}", flush=True)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=0.01, betas=(0.9, 0.98))
     n_batches = sum(1 for _ in batches(train, vocab, a.max_len, a.tokens, shuffle=False))
     total = n_batches * a.epochs

@@ -1,0 +1,35 @@
+# type	input	expected text	source
+1	−12 °C	منفی دوازده درجهٔ سلسیوس	fawiki "منفی ۲۳ درجه سانتی‌گراد"; CLDR units
+1	≥ 18	بزرگتر یا مساوی هجده	fawiki "بیشتر یا مساوی ۳۵", "بزرگتر مساوی ۶٫۵٪"; CLDR annotation
+1	< 10	کوچکتر از ده	CLDR annotation
+1	#7	شماره هفت	fawiki "شماره ۶۳"
+1	5 ‰	پنج در هزار	CLDR annotation
+1	5 °F	پنج درجهٔ فارنهایت	CLDR units
+2	23/09	بیست و سه سپتامبر	CLDR dates fa: d LLLL y; CLDR dates fa
+2	2026-12-01	یک دسامبر دو هزار و بیست و شش	CLDR dates fa: d LLLL y; CLDR dates fa
+2	15/09/2026	پانزده سپتامبر دو هزار و بیست و شش	CLDR dates fa: d LLLL y; CLDR dates fa
+2	01/07-30/09	یک ژوئیه تا سی سپتامبر	fawiki "بین ۵۸۵ تا ۶۱۵"; CLDR dates fa
+3	19:30	ساعت نوزده و سی دقیقه	fawiki "دقیقه بامداد"
+3	8:00	ساعت هشت	fawiki "ساعت ۸ بامداد"
+3	15:00-18:00	ساعت پانزده تا ساعت هجده	fawiki "۱٬۰۰۰ تا ۳٬۰۰۰ مقاله"; fawiki "ساعت ۸ بامداد"
+4	v2.4.1	v دو نقطه چهار نقطه یک	CLDR annotation
+4	3.5	سه ممیز پنج	program
+4	3.10.2	سه نقطه ده نقطه دو	CLDR annotation
+5	12-18	دوازده تا هجده	fawiki "۱٬۰۰۰ تا ۳٬۰۰۰ مقاله"
+5	3 m × 4 m	سه متر در چهار متر	fawiki "متر در ۲"; CLDR units (metre)
+5	برد 3-2	برد سه بر دو	fawiki "۴ بر ۱"
+6	B12	B دوازده	number words of the program; letters stay
+6	AB-0471-Z	AB صفر چهار هفت یک Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	صفر هفت هفت صفر صفر نه صفر صفر یک دو سه	digit by digit; digit words of the program
+7	020 7946 0018	صفر دو صفر هفت نه چهار شش صفر صفر یک هشت	digit by digit; digit words of the program
+8	deploy.sh	deploy نقطه SH	CLDR annotation
+8	/var/log/app	اسلش var اسلش log اسلش app	fawiki "اسلش دات"
+8	report_final.pdf	report زیرخط final نقطه pdf	fawiki "زیرخط"; CLDR annotation
+9	€3.5bn	سه ممیز پنج میلیارد یورو	CLDR numbers fa (long); CLDR currencies (euro)
+9	$1.5M	یک ممیز پنج میلیون دلار	CLDR numbers fa (long); currency word of the program
+9	¾	سه چهارم	fawiki "سه چهارم"
+9	½	نیم	
+10	ق.م.	قبل از میلاد	CLDR eras fa
+10	م.	میلادی	CLDR eras fa
+11	5 ساعت	پنج ساعت	CLDR units (long)
+11	1 ساعت	یک ساعت	CLDR units (long)

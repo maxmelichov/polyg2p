@@ -20,15 +20,41 @@ pass are `am.rs`'s.
 5. Proclitics for the three stems kept from Amharic's `STEMS` list: `ን ብ ዝ ከ ዘ` (`ክልተ`, `ሽድሽተ`, `ኤርትራ`).
 6. ASCII digits are read as Tigrinya number words: the parts of a compound number each take the coordinating `-ን` (`ሱሳን ክልተን` 62, `ሽሕን ትሽዓተ ሚእትን ሰማንያን ሓደን` 1981), a one-part number none (`ዓሰርተ ሓሙሽተ` 15, `ክልተ ሽሕ` 2000); a decimal point is `ነጥቢ` and the digits after it are read one by one (`3.14` `ሰለስተ ነጥቢ ሓደ ኣርባዕተ`); the thousands separator is the comma (`25,000`), and a dot separates thousands only when there are two or more of them (`1.250.000`) or one before `000` (`5.000`), so `3.141` is a decimal; `%` `$` `€` `£` `°` are `ሚእታዊ ዶላር ዩሮ ፓውንድ ዲግሪ`. A proclitic written against the digits (`ብ13`) keeps its vowel (`bɨ`); the same letter after them (`5ን`) is the suffix and does not. Ethiopic numerals (`፭`, `፳፻፱`) are read as the numbers they stand for; other symbols are not read.
 
-Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists and none is guessed.
+Gemination is not written in fidel. It is predicted in verbs only (next section); in nouns it is missing.
 Spirantisation of `k`/`q` after a vowel is not written either and not predicted.
 
-## Parity with the reference Python implementation, and the epenthesis fix
+## Long consonants in verbs
 
-`ti_g2p.py` (v1, 2026-11-28) is the Python implementation this port followed. The first merged version (`4f5df10`), after
-the trainer's `normalize_text`, equalled it byte for byte on 1,727 sentences of running text, all 917 distinct Wiktionary
+The method is the one described in [am.md](am.md#long-consonants-in-verbs): `src/ti_verbs.tsv` lists about 540 roots with their type, and
+the forms as templates. `tools/ti_verb_table.py` makes it: roots and types are read off word counts of free text, and the templates are written
+from the conjugation described in the Wikipedia articles [Tigrinya verbs](https://en.wikipedia.org/wiki/Tigrinya_verbs) and
+[Tigrinya grammar](https://en.wikipedia.org/wiki/Tigrinya_grammar). The rules, among them the length of the object endings, were corrected after
+comparison with the output of an analyzer (HornMorpho, below); none of its data is in the table. Type A has a long middle consonant only in the present without an ending (`ይፈልጥ` jɨfɐlːɨtʼ, `ይፈልጡ` jɨfɐltʼu),
+type B in every form (`ቀጸለ` kʼɐsʼːɐlɐ, `ይቕጽሉ` jɨxʼɨsʼːɨlu). The spelling of the present shows the type (`ይፈልጥ`, `ይቕጽል`).
+
+* One spelling can be two verbs: `ሓለፈ` *passed* and *exceeded* (long `l`). A Tigrinya teacher's register of such pairs (Araya Kassa,
+  arayakt.wordpress.com, in Tigrinya) lists 51. A root found with both types gets a mark only in the forms that show the type.
+* `ኸ` and `ቐ` write a fricative, which is never long, so a reading that needs a long one is dropped.
+* Object endings are long after `-ɐ` (`ፈለጠኒ` fɐlɐtʼɐnːi) and short after a plural subject (`ይፈልጡኒ`).
+* The `ɨ` follows from the length: a long consonant has a vowel on both sides.
+
+Compared with HornMorpho 5.3.6 (Gasser, GPL; comparison only) on frequent words that it reads as verbs:
+
+| words | words with a mark: agree | words read as verbs, no mark: agree |
+|---|---|---|
+| used while the rules were corrected | 271 of 279 (97%) | 215 of 246 |
+| other words, compared once with the rules frozen | 152 of 158 (96%) | 99 of 129 |
+
+Most disagreements without a mark are type A forms such as `ገበረ` and `ሓለፈ`, for which HornMorpho lists only the type B verb, while the register
+above gives both. The object endings were added after this comparison and are not in it.
+
+Not covered: roots of four consonants, verbs that begin with a guttural in some forms, and nouns.
+
+## The first version, and the epenthesis fix
+
+The first version (`4f5df10`) was written after an earlier Python prototype, which is not part of this repository, and equalled it byte for byte on 1,727 sentences of running text, all 917 distinct Wiktionary
 words, 270,756 generated words and 20,000 random Ethiopic lines. The two error classes below were then fixed in the engine
-only, as general rules read off the dev words, so the Python is no longer the reference for them. Every other language's
+only, as general rules read off the dev words, so the prototype is no longer the reference for them. Every other language's
 output is byte-identical to `origin/main` before and after (33 languages, 3,119 lines each).
 
 Fixed: (1) a carrier after a consonant lost its stop and a sixth-order `እ` took `ɨ` where the gold keeps a coda stop;
@@ -54,8 +80,8 @@ Wiktionary's transliteration; the real pronunciation error is not measured by an
 Letter table, eval only: every one of the 298 fidel read alone against HornMorpho's `ti_conv_ipa.txt` (Gasser):
 `tools/ti_eval.py table`, 0 differ (the table writes the first order `ɛ`/`ə`, the engine `ɐ`; the Wiktionary IPA writes `ɐ`).
 
-Running text: the 1,727 sentences and 20,000 random Ethiopic lines produce no symbol outside the 256-slot
-vocabulary and no panic (`tests/ti.rs`, `tests/fuzz_panic.rs`).
+Running text: the 1,727 sentences and 20,000 random Ethiopic lines produce no symbol outside the inventory above
+and no panic (`tests/ti.rs`, `tests/fuzz_panic.rs`).
 
 ## Known misses (dev, not changed)
 

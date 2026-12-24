@@ -1,11 +1,17 @@
 // Samogitian (Žemaitija, Lithuania), North Samogitian of Telšiai in the spelling of the Samogitian Cultural Society.
-// Sources: Wikipedia "Samogitian language" (vowels with their letters, consonants, alphabet); Omniglot (numerals).
+// Sources: Wikipedia "Samogitian language" (vowels with their letters, consonants, alphabet); Wikivoyage, Samogitian phrasebook (numerals).
 // The spelling marks vowel length and quality; consonants are palatalized before front vowels and before i + back vowel.
+// A. Girdenis and J. Pabrėža, "Žemaičių rašybos pamatai" (the spelling itself, http://samogitia.mch.mii.lt/KALBA/raspamatai.lt.htm, in Lithuanian):
+// words are written by their parts, so voiced and voiceless join in speech (darbs, vargs), but a voiced consonant at the end of a word stays voiced
+// (aug, ded); j and v at the end are the glides i u; the apostrophe is a soft consonant (vel’s, gal’); aa ee ėė oo and y stand for ā ē ė̄ ō ī.
+// The Lithuanian Wikipedia article "Žemaičių tarmė" on the stress: from a short or circumflex ending to the first syllable (šaka, arklīs); it stays on
+// an acute ending (šimtáms) and inside a word (kepórė).
 // What it does not show: the pitch accent with its broken tone, and the stress. The dialect draws the stress back from the
 // ending; the file writes it on the first syllable, which is an approximation.
 name = Samogitian
 alias = bat-smg sgs-lt
 script = Latn
+apostrophe = ʼ
 status = unmeasured
 decimal = kablelis
 minus = minus
@@ -34,6 +40,7 @@ a > a
 ā > aː
 aa > aː
 ai > ai̯
+ʼ > ʲ / {*}_
 au > au̯
 b > b
 c > t͡s
@@ -60,6 +67,7 @@ i > i / #_
 io > ʲo
 iuo > ʲuɔ̯
 j > j
+j > i̯ / {*}_#
 k > k
 l > l
 m > m
@@ -80,6 +88,7 @@ u > u
 uo > uɔ̯
 ui > ui̯
 v > v
+v > u̯ / {*}_#
 w > v
 x > ks
 z > z
@@ -91,7 +100,6 @@ z > z
 {H} > {S} / _{FV}
 {H} << {S} / _{S}
 l > ɫ
-{D} > {T} / {*}_#
 {D} << {T} / _(p|t|k|s|ʃ|t͡s|t͡ʃ)
 {T} << {D} / _(b|d|ɡ|z|ʒ|d͡z|d͡ʒ)
 n > ŋ / _(k|ɡ|kʲ|ɡʲ)
@@ -125,20 +133,16 @@ initial
 18: aštouniuolėka
 19: devīniuolėka
 20: dvėdešim[ >>]
-30: trėsdešim[ >>]
-40: ketoresdešim[ >>]
-50: pėnkesdešim[ >>]
-60: šešdešim[ >>]
-70: septīndešim[ >>]
-80: aštoundešim[ >>]
-90: devīndešim[ >>]
-100: šėmts[ >>]
-200: do šėmto[ >>]
-300: << šėmtā[ >>]
-1000: tūkstontis[ >>]
-2000: do tūkstontio[ >>]
-3000: << tūkstontē[ >>]
-1000000: milijuons[ >>]
-2000000: << milijuonā[ >>]
-1000000000: milijards[ >>]
-2000000000: << milijardā[ >>]
+30: =%none=
+1000: tūkstontis
+1001: =%none=
+1000000: milijuons
+1000001: =%none=
+1000000000: milijards
+1000000001: =%none=
+
+[units]
+// words: Wiktionary, the translations of kilometre and litre
+km = kilometros, kilometrā
+m = metros, metrā
+l = lėtros, lėtrā

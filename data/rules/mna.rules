@@ -1,0 +1,126 @@
+// Mbula or Mangap-Mbula (Umboi and Sakar, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Mbula language" (list of the letters and their sounds, after Bugenhagen); S. and R. Bugenhagen, "Mbula" (Comparative Austronesian Dictionary, 1995; Rosetta Project, archive.org: allophones, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mbula-Mangap" (R. Bugenhagen, 2006).
+// mb nd ŋg are prenasalised stops, b is β between vowels, double vowels are long. Stress: on a long vowel; else last syllable but one ("in most words"); the 1995 sketch has the first syllable for simple words, the same in words of two.
+name = Mbula
+alias = mbula mangap-mbula mangap mangaaba
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+VL = aː eː iː oː uː
+VS = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+b > β / {V}_{V}
+mb > mb
+d > d
+nd > nd
+g > ɡ
+ŋg > ŋɡ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+
+[stress]
+mono = no
+1 [aː eː iː oː uː]
+penult
+
+[num]
+%card
+0: siro
+1: ta
+2: ru
+3: tel
+4: paŋ
+5: lamata
+6: lamata mi ta
+7: lamata mi ru
+8: lamata mi tel
+9: lamata mi paŋ
+10: laamuru
+11: laamuru mi ta
+12: laamuru mi ru
+13: laamuru mi tel
+14: laamuru mi paŋ
+15: lamoromata
+16: lamoromata mi ta
+17: lamoromata mi ru
+18: lamoromata mi tel
+19: lamoromata mi paŋ
+20/20: tomoota[ mi >>]
+30/20: tomoota[ >>]
+40/20: tomtooru[ mi >>]
+50/20: tomtooru[ >>]
+60/20: tomtotel[ mi >>]
+70/20: tomtotel[ >>]
+80/20: tomtopaŋ[ mi >>]
+90/20: tomtopaŋ[ >>]
+100: tomtolaamata
+101: =%none=
+200: tomtolaamuru
+201: =%none=
+1000: muŋaana
+1001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

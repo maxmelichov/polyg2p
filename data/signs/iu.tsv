@@ -1,0 +1,3 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	plus		data/rules/iu.rules
+date_order	mdy		CLDR 50 common/main/iu.xml

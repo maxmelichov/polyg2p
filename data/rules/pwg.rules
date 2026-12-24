@@ -1,0 +1,93 @@
+// Gapapaiwa (Cape Vogel, Milne Bay Province, Papua New Guinea), the spelling of the Bible.
+// Sources: XPF Corpus (cohenpr-xpf.github.io), "Gapapaiwa" (letters and sounds after E. and C. McGuckin 2008 and C. McGuckin 2001, 2011); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Gapapaiwa" (E. McGuckin).
+// gh is ɣ, ii ɨ (a glide from ɨ to i), e ɛ, r ɾ, kw gw rounded. Stress is not described in the sources: none is marked.
+// 0 and the numbers above 40 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Gapapaiwa
+alias = gapapaiwa manape
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+ii > ɨ
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+gh > ɣ
+gw > ɡʷ
+k > k
+kw > kʷ
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: sago
+2: ruwa
+3: aroba
+4: ruwa ma ruwa
+5/5: miikovi[ ma >>]
+10/10: imaruwa[ ma >>]
+15/15: imaruwa ma kaena sago irabobo[ ma >>]
+20/20: tomowina[ ma >>]
+40: tomowina ruwa
+41: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

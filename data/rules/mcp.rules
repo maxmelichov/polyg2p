@@ -1,0 +1,217 @@
+// Makaa (Mekaa, South Makaa; Cameroon), written with the general alphabet of the Cameroonian languages.
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Mekaa" (sound of each letter: ɨ is ɪ, ʉ is ɨ, sh zh ʃ ʒ; doubled vowels long, a cedilla marks a nasal ɛ or o; nasal + stop written
+// mp nt nc nk; acute high, circumflex high-low, haček low-high, low without a mark); Wikipedia "Makaa language" (sounds; [ɔ] and [o] change freely);
+// French Wikipedia "Alphabet général des langues camerounaises" (ɔ, ŋg, r, marks).
+// The low tone has no mark: a syllable without a mark gets no sign. Final ŋg is read ŋɡ.
+// Numbers: D. and T. Heath in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Makaa", in the spelling (low tone unmarked); 2 to 5 with the prefix i- of the compound numbers; 300 to 900 and 3000 up like 200 and 2000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Makaa
+alias = makaa mekaa south-makaa
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ ə i ɨ o ɔ u ʉ
+T = 1 4 5
+TL = ˥ ˩˥ ˥˩
+O = ɛ ɔ o ɛː ɔː oː
+Q = ɛ̃ ɔ̃ õ ɛ̃ː ɔ̃ː õː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+[’'ʼ‘-] > 0
+á > a1
+ǎ > a4
+â > a5
+à > a6
+é > e1
+ě > e4
+ê > e5
+è > e6
+ȩ > eN
+í > i1
+ǐ > i4
+î > i5
+ì > i6
+ó > o1
+ǒ > o4
+ô > o5
+ò > o6
+ú > u1
+ǔ > u4
+û > u5
+ù > u6
+́ > 1
+̌ > 4
+̂ > 5
+̀ > 6
+̧ > N
+1N > N1
+4N > N4
+5N > N5
+6N > N6
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+əNə > əəN
+əN{T}ə > əəN{T}
+ə{T}ə > əə{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+ɨNɨ > ɨɨN
+ɨN{T}ɨ > ɨɨN{T}
+ɨ{T}ɨ > ɨɨ{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+ʉNʉ > ʉʉN
+ʉN{T}ʉ > ʉʉN{T}
+ʉ{T}ʉ > ʉʉ{T}
+NN > N
+N1N > N1
+N4N > N4
+N5N > N5
+N6N > N6
+11 > 1
+44 > 4
+55 > 5
+66 > 6
+6 > 0
+
+[map]
+1 > ˥
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ɨ > ɪ
+ɨɨ > ɪː
+ʉ > ɨ
+ʉʉ > ɨː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+%card
+1: ŋgúd
+2: ibá
+3: ilóol
+4: inâ
+5: itóon
+6: isəman
+7: zaŋbá
+8: mwomb
+9: ibuu
+10: wúum[ nə >>]
+20: məwúum mə́ba[ nə >>]
+30: məwúum mə́lóol[ nə >>]
+40: məwúum mə́nâ[ nə >>]
+50: məwúum mə́tóon[ nə >>]
+60: məwúum mə́səman[ nə >>]
+70: məwúum <<[ nə >>]
+100: təd[ nə >>]
+200: mitəd mímbá[ nə >>]
+300: mitəd mílóol[ nə >>]
+400: mitəd mínâ[ nə >>]
+500: mitəd mítóon[ nə >>]
+600: mitəd mísəman[ nə >>]
+700: mitəd <<[ nə >>]
+1000: tóshin[ nə >>]
+2000: otóshin óbá[ nə >>]
+3000: otóshin ólóol[ nə >>]
+4000: otóshin ónâ[ nə >>]
+5000: otóshin ótóon[ nə >>]
+6000: otóshin ósəman[ nə >>]
+7000: otóshin <<[ nə >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

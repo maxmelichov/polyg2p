@@ -1,0 +1,111 @@
+// Mandjak, Manjaku (Senegal, Guinea-Bissau, the Gambia), the Senegalese orthography.
+// Sources: Senegal, decree 2005-983 on the spelling of Manjaku (letters; ë central, ñ palatal, ŋ velar, ţ retroflex, ŝ hushing; doubled vowels long; the acute
+// marks the tense vowel, on the first letter of a long one; m n before a consonant prenasalise); Wikipedia "Manjak language" (phonology).
+// The unmarked vowels are the lax ones: i u e o = ɪ ʊ ɛ ɔ, í ú é ó = i u e o; the decree does not describe the two a: both are read a.
+// c j are t͡ɕ d͡ʑ. ţ is also typed ț or ṭ. Not in the rules: b d g are weak between vowels and at the end of a word (free variation).
+// No stress is described. The numbers are read in French (our choice, no source for the language says so): no list of them was found. Letter names are the French ones, as in wo.rules.
+name = Mandjak
+alias = mfv-sn mfv-gw manjak manjaku manjaco
+script = Latn
+status = unmeasured
+thousands = .
+numbers = pt-pt
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ñ ŋ ţ ŝ
+
+[pre]
+[’ʼ‘`] > '
+[țṭ] > ţ
+s[̂] > ŝ
+t[̧̦] > ţ
+á > A
+é > E
+í > I
+ó > O
+ú > U
+
+[map]
+A > a
+Aa > aː
+E > e
+Ee > eː
+I > i
+Ii > iː
+O > o
+Oo > oː
+U > u
+Uu > uː
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > ɪ
+ii > ɪː
+o > ɔ
+oo > ɔː
+u > ʊ
+uu > ʊː
+ë > ə
+b > b
+c > t͡ɕ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+ŝ > ʃ
+t > t
+ţ > ʈ
+v > v
+w > w
+x > ks
+y > j
+z > z
+ng > ŋɡ
+nk > ŋk
+nc > ɲt͡ɕ
+nj > ɲd͡ʑ
+nţ > ɳʈ
+' > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

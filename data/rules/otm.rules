@@ -1,0 +1,128 @@
+// Eastern Highland Otomi (Hidalgo, Puebla and Veracruz, Mexico; the speech of San Antonio el Grande and San Gregorio) in the letters of the printed texts.
+// ä = [ɔ], ɛ, ø, ʉ = [ɨ]; a hook = nasal; f = [pʰ], th = [tʰ], j = [kʰ]; s = [t͡s] and z = [d͡z] (the language has no plain s); x = [ʃ]; c qu = [k]; ' = [ʔ], not written before a first vowel and added there; u before a vowel = [w];
+// hm hn hy = the voiceless m n y. A vowel after m n is nasal, not written there and added here.
+// Hidden: tone (three tones; the acute marks the high one on the small words only, shown as ˥); ų is often printed u. Stress falls on the
+// first syllable of the root, and which part is the root is not to be seen in the spelling: no mark. ø is described as unrounded, between o and e: the usual sign is kept.
+// Source: A. Voigtlander and A. Echegoyen, "Luces contemporáneas del otomí" (Instituto Lingüístico de Verano 1979; in Spanish: chapter 2, notes, numerals, table II of the
+// letters with their phonemes).
+// Numerals: the same grammar, by twenties; "ciento" is Spanish. 200, 300, 400 and 900 take the short forms yo- hyu- go-. Zero is Spanish.
+name = Eastern Highland Otomi
+alias = otomi-de-la-sierra otm-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a ä e ɛ i o ø u ʉ á é í ó ú ʉ́ ą ɛ̨ į ų
+V = a ɛ e i o u ɨ ɔ ø ɤ ɯ
+N = ã ɛ̃ ẽ ĩ õ ũ ɨ̃ ɔ̃ ø̃ ɤ̃ ɯ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+ǫ > ą
+ę > ɛ̨
+ü > u
+
+[map]
+a > a
+ä > ɔ
+e > e
+ɛ > ɛ
+i > i
+o > o
+ø > ø
+u > u
+ʉ > ɨ
+á > a˥
+é > e˥
+í > i˥
+ó > o˥
+ú > u˥
+ʉ́ > ɨ˥
+ą > ã
+ɛ̨ > ɛ̃
+į > ĩ
+ų > ũ
+ą́ > ã
+u > w / _{v}
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+f > pʰ
+g > ɡ
+gu > ɡ / _[eiéí]
+j > kʰ
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+q > k
+r > ɾ
+rr > r
+s > t͡s
+t > t
+v > b
+w > w
+x > ʃ
+y > j
+z > d͡z
+ʼ > ʔ
+- > 0
+h > h
+hm > m̥
+hn > n̥
+hy > ç
+hu > ʍ / _{v}
+th > tʰ
+ts > t͡s
+tz > t͡s
+
+[post]
+{V} > {N} / m_ | n_ | ɲ_ | m̥_ | n̥_
+0 > ʔ / #_{V} | #_{N}
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: nʼda
+2: yoho
+3: hyų
+4: goho
+5: cʉtʼa
+6: ʼdato
+7: yoto
+8: hyąto
+9: gʉto
+10: ʼdɛtʼa
+11: ʼdɛʼmaʼda
+12: ʼdɛʼma>>
+20/20: ʼdate[ ma >%s>]
+40/20: yote[ ma >%s>]
+60/20: hyąte[ ma >%s>]
+80/20: gohoʼdate[ ma >%s>]
+100: nʼda ciento[ nɛ >>]
+200: <%c<ciento[ nɛ >>]
+1000: << mahuąhi[ nɛ >>]
+%s
+1: ʼda
+2: =%card=
+%c
+2: yo
+3: hyu
+4: go
+5: =%card=

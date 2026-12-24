@@ -1,0 +1,16 @@
+# type	input	expected text	source
+1	#7	nọ́mbà èje	yowiki "Òfin Nọ́mbà 2"
+4	3.10.2	ẹ̀ta ààmì ẹ̀wá ààmì èjì	program
+6	E-30-B	E ọgbọ̀n B	number words of the program; hyphen silent
+7	020 881 4406	òdo èjì òdo ẹ̀jọ ẹ̀jọ ọ̀kan ẹ̀rin ẹ̀rin òdo ẹ̀fà	digit by digit; digit words of the program
+8	report_final.pdf	report ìlà ìsàlẹ̀ final ààmì pdf	CLDR annotation; program
+10	Ẹtì 8:00	Ọjọ́ Ẹtì aago mẹ́jọ	CLDR dates yo; yowiki "aago méjì"
+1	8%	ẹ̀jọ nínú ọgọ́rùn-ún	rows percent
+1	25 ≥ 18	àrúndínlọ́gbọ̀n tóbi ju tàbí jẹ́ èjìdínlógún	rows ge
+1	25 ≤ 40	àrúndínlọ́gbọ̀n kére sí tàbí jẹ́ ogójì	rows le
+2	05/08/2019	àrún Oṣù Ògún ẹgbẹ̀rún méjì ó lé ọ̀kàndínlógún	rows date_order date_form months
+2	12/10	èjìlá Oṣù Ọ̀wàrà	rows date_order date_form months
+4	8.3	ẹ̀jọ ààmì ẹ̀ta	rows decimal
+5	20-25	ogún sí àrúndínlọ́gbọ̀n	rows range
+9	12M	èjìlá mílíọ̀nù	rows million_abbr
+9	8 €	ẹ̀jọ yúrò	rows eur

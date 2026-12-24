@@ -1,0 +1,120 @@
+// Paresí, Haliti (Mato Grosso, Brazil), Arawakan.
+// z = [θ], x = [ʃ], ts = [t͡s], tx = [t͡ʃ], ty = [tʲ], ly = [lʲ], r = [ɾ], y = [j]; ko before a = [kʷ]; tilde = nasal; a doubled vowel is long.
+// Hidden: vowels beside an h in the last syllable are nasal and breathy; stress (none is shown: the sources opened give no simple rule).
+// Source: https://pt.wikipedia.org/wiki/L%C3%ADngua_pareci (tables of sounds with their letters, after Brandão 2014). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Paresi.htm:
+// hands and feet to 20; zero and the numbers above 20 are read in Portuguese (our choice, no source for the language says so).
+name = Paresi
+alias = parecis haliti pareci
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+b > b
+t > t
+ty > tʲ
+k > k
+ko > kʷ / _a
+m > m
+n > n
+r > ɾ
+l > l
+ly > lʲ
+f > f
+z > θ
+x > ʃ
+h > h
+ts > t͡s
+tx > t͡ʃ
+w > w
+y > j
+ʼ > 0
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+g > ɡ
+j > ʒ
+p > p
+q > k
+qu > k / _[eiéíê]
+s > s
+v > v
+á > a
+â > a
+à > a
+ä > a
+é > e
+ê > e
+è > e
+í > i
+ó > o
+ô > o
+ò > o
+ö > o
+ú > u
+ũ > ũ
+ü > u
+
+[stress]
+none
+
+[num]
+%card
+1: hatita
+2: hinama
+3: hanama
+4: zalakakoa
+5: halakoa kahe
+6: halakoa kahe zane hamaniya hahi kahitihi hiye takoa
+7: halakoa kahe zane hamaniya hinama kahitihi hiye takoa
+8: halakoa kahe zane hamaniya hanama kahitihi hiye takoa
+9: halakoa kahe zane hamaniya zalakakoa kahitihi hiye takoa
+10: hinama kahe
+11: hinama kahe zane hamaniya hahi kitxitihi hiye takoa
+12: hinama kahe zane hamaniya hinama kitxitihi hiye takoa
+13: hinama kahe zane hamaniya hanama kitxitihi hiye takoa
+14: hinama kahe zane hamaniya zalakakoa kitxitihi hiye takoa
+15: hinama kahe halakoa kitxiti
+16: hinama kahe halakoa kitxiti zane hamaniya hahi kahitihi hiye takoa
+17: hinama kahe halakoa kitxiti zane hamaniya hinama kahitihi hiye takoa
+18: hinama kahe halakoa kitxiti zane hamaniya hanama kahitihi hiye takoa
+19: hinama kahe halakoa kitxiti zane hamaniya zalakakoa kahitihi hiye takoa
+20: hinama kahe hinama kitxiti
+21: =%none=
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

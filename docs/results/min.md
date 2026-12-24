@@ -1,8 +1,9 @@
 # Minangkabau (`min`)
 
-Rules in `data/rules/min.rules`, Padang variety. `k` at the end of a syllable is ʔ; `ia ua ea oa` in the last syllable are iə uə eə oə, `uih` ujh.
+Rules in `data/rules/min.rules`, Padang variety. `k` at the end of a syllable is ʔ; `ia ua ea oa` in the last syllable are iə uə eə oə, `uih` ujh. When the two
+vowels are the whole word (`bia`, `buah`, `paik`, `bau`) they are two syllables, i a, u a, a i, a u. `abaik XX` is read with the number word, 107 `saratuih tujuah`.
 
-Sources: Wikipedia "Minangkabau language"; Omniglot, numbers in Minangkabau.
+Sources: "Pedoman Umum Ejaan Bahasa Minangkabau" (1990) and "Tata Bahasa Minangkabau", ch. 3 (id.wikisource.org); Wikipedia "Minangkabau language"; numbers: Wiktionary, appendix of Minangkabau cardinal numerals, and UniNum (Ritchie et al. 2019, CC BY 4.0) (zero, juta, milyar).
 
 ## Scores
 
@@ -18,4 +19,7 @@ Gold: Wiktionary transcriptions (few: a rough figure).
 
 ## Known gaps
 
+* The scores are from before the reading of words with two vowels only; the gold list was not at hand to score it again.
 * Stress is on the penult; the entries are split between the penult and the last syllable.
+
+2026-12-23: `k` before the hyphen of a doubled word is ʔ, and `ia ua ea oa` before it are `iə uə eə oə` (`anak-anak anaʔˈanaʔ`, `duduak-duduak`).

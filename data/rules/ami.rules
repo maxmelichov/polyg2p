@@ -1,5 +1,6 @@
 // Amis (ʼAmis, Pangcah), Central dialect, the official spelling of 2005.
-// Sources: Wikipedia "Amis language" (sounds, spelling, stress); omniglot.com, numbers in Amis; hundreds, thousands and ten thousands
+// Sources: the spelling system for the indigenous languages of Taiwan (原住民族語言書寫系統, Ministry of Education 2005, 阿美語: letters with
+// their sounds); https://zh.wikipedia.org/wiki/阿美語音系 (sounds, stress on the last syllable, number words); Wikipedia "Amis language"; hundreds, thousands and ten thousands
 // from running text of the Amis Wikipedia (cecay soʼot ato falo poloʼ a mang).
 // ʼ is the epiglottal stop ʡ, ^ the glottal stop, c t͡s, h ʜ, l ɺ; d is ð in the centre (ɮ or d elsewhere); f is v between vowels and f at the
 // edges of a word. e is ə. Vowels are split by a short voiceless release in clusters, which is not written. Stress on the last syllable.
@@ -11,7 +12,13 @@ status = indicative
 apostrophe = ʼ always
 decimal = tin
 thousands = ,
+numbers = zh-tw
 minus = caay
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -48,7 +55,7 @@ s > s
 t > t
 v > v
 w > w
-x > ʜ
+x > x
 y > j
 z > s
 ʼ > ʡ

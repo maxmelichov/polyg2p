@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	5 ± 2	pet plus-minus dva	CLDR annotations/sr.xml
+1	20 : 4 = 5	dvadeset podeljeno sa četiri jednako pet	sr.wikipedia.org, Дељење
+1	−12 °C	minus dvanaest stepeni Celzijusa	CLDR main/sr.xml units
+2	23. 9. 2026.	dvadeset trećeg septembra dve hiljade dvadeset šeste	CLDR main/sr.xml dates
+2	sastanak 9. 10.	sastanak devetog oktobra	CLDR main/sr.xml dates
+3	u 7:00	u sedam sati	CLDR annotations/sr.xml
+3	u 3:00	u tri sata	CLDR annotations/sr.xml
+4	verzija 2.4.1	verzija dva tačka četiri tačka jedan	CLDR annotations/sr.xml
+4	25.000	dvadeset pet hiljada	CLDR main/sr.xml numbers
+5	strane 12-18	strane od dvanaest do osamnaest	sr.wiktionary.org, од
+5	3 : 2	tri dva	-
+6	B12	be dvanaest	letters by their names
+6	A4	a četiri	letters by their names
+7	0700	nula sedamsto	CLDR rbnf/sr.xml
+7	123 000	sto dvadeset tri hiljade	CLDR rbnf/sr.xml
+8	ana@posta.rs	ana et posta tačka er es	CLDR annotations/sr.xml
+8	/slike/ana	kosa crta slike kosa crta ana	CLDR annotations/sr.xml
+9	3 mlrd.	tri milijarde	CLDR main/sr.xml numbers
+9	5 mil.	pet miliona	CLDR main/sr.xml numbers
+10	50. p. n. e.	pedesete pre nove ere	CLDR main/sr.xml dates
+10	sre, 5. maja	sreda, petog maja	CLDR main/sr.xml dates
+11	1 °C	jedan stepen Celzijusa	CLDR main/sr.xml units
+11	2 °C	dva stepena Celzijusa	CLDR main/sr.xml units

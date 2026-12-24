@@ -15,7 +15,9 @@ fn lexicon_overrides_by_node() {
     let ar = |code: &str, t: &str| g.phonemize(t, Lang::parse(code).unwrap());
     // the leaf entry wins over its region; a sibling leaf reads the region entry (marks in the file are ignored)
     assert_eq!(ar("ar-lb", "قَلْب"), "ˈɡalb");
-    assert_eq!(ar("ar-sy", "قَلْب"), "ˈqalb");
+    assert_eq!(ar("ar-ps-rural", "قَلْب"), "ˈqalb");
+    // (a q of the file is not the everyday sound of a word in Damascus; the formal register has it)
+    assert_eq!((ar("ar-sy", "قَلْب"), g.phonemize_code("قَلْب", "ar-sy-x-formal").unwrap()), ("ˈʔalb".into(), "ˈqalb".into()));
     // a k for ق in the file stands for a devoiced g: g where the variety has g, not read where it has ʔ
     assert_eq!((ar("ar-najd", "وَرَق"), ar("ar-eg", "وَرَق")), ("ˈwaraɡ".into(), "ˈwaraʔ".into()));
     // tāʾ marbūṭa vowel from the lexicon (the Levant default is -e)

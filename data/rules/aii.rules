@@ -1,5 +1,5 @@
 // Assyrian Neo-Aramaic (Sureth), the literary standard in vocalised East Syriac script. Letter values: the Epitran map
-// aii-Syrc (MIT) and the Wiktionary transcriptions tagged Standard; the rest is general knowledge, no description opened.
+// aii-Syrc (MIT) and the Wiktionary transcriptions tagged Standard; sounds and the usual stress on the penult: Wikipedia "Suret language".
 // Reads the vowel points: a word written without them comes out as consonants.
 // Read as in the literary standard: heth is x, ayin ʕ, the soft letters w ɣ ð x θ (Urmi and Iraqi koine speech has t d for θ ð).
 // Not written: a consonant between a short vowel and a vowel is long, and a schwa opens clusters that rise in sonority.
@@ -9,11 +9,17 @@ script = Syrc
 decimal = ܢܘܼܩܙܵܐ
 minus = ܒܨܝܼܪ
 thousands = ,
+numbers = ar
+
+[text]
+// a zero-width non-joiner inside a word
+‌ > 0 / {letter}_
 
 [classes]
 // hard letters that can be long
-GL = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܦ ܨ ܩ ܪ ܫ ܬ ǧ č ž ĉ f
-L = ܐ {GL} ܥ ḇ ḡ ḏ ḵ ṯ ɸ
+GL = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܥ ܦ ܨ ܩ ܪ ܫ ܬ ǧ č ž ĉ f
+CL = {GL} ḇ ḡ ḏ ḵ ṯ ɸ v
+L = ܐ {GL} ḇ ḡ ḏ ḵ ṯ ɸ v
 // vowel points on a consonant: below the letter, all, short
 VB = ܸ ܹ ܼ
 VM = ܲ ܵ ܸ ܹ ܰ ܳ ܶ ܺ ܽ
@@ -45,6 +51,7 @@ OB = b d ɡ p t k q tˤ f t͡ʃ d͡ʒ
 ܙ̰ > ž
 ܫ̰ > ž
 ܦ̮ > f
+ܒ̮ > v
 ܒ݂ > ḇ
 ܓ݂ > ḡ
 ܕ݂ > ḏ
@@ -52,11 +59,13 @@ OB = b d ɡ p t k q tˤ f t͡ʃ d͡ʒ
 ܦ݂ > ɸ
 ܬ݂ > ṯ
 ݂ > 0
-{GL} > {GL}{GL} / {VS}_{VM} | {VS}_ܘ[ܼܿ] | {VS}_ܝܼ | #{L}ܘܼ_ܵ~ܝ{L}ܵܐ#
+// the ayin of ʿesrē, ten, begins the second part of a teen (ܬܠܵܬ݂ܲܥܸܣܪܹܐ)
+ܥ > ʿ / ܲ_ܸܣܪ
+{GL} > {GL}{GL} / {VS}_{VM} | {VS}_ܘ[ܼܿ] | {VS}_ܝܼ | #{L}ܘܼ_ܵ~ܝ{L}ܵܐ# | #ܡ{L}ܘܼ_ܲ{L}ܬܵܐ#
 
 [map]
 ܐ > ʔ
-ܐ > 0 / [ܹܼܵܿܳܺܽ]_# | {L}_#
+ܐ > 0 / [ܹܼܵܿܳܺܽ]_# | {L}_# | ܵ_{L}#
 ܒ > b
 ܓ > ɡ
 ܕ > d
@@ -66,6 +75,7 @@ OB = b d ɡ p t k q tˤ f t͡ʃ d͡ʒ
 ܚ > x
 ܛ > tˤ
 ܝ > j
+ܝ > 0 / {CL}_#
 ܟ > k
 ܠ > l
 ܡ > m
@@ -73,6 +83,8 @@ OB = b d ɡ p t k q tˤ f t͡ʃ d͡ʒ
 ܣ > s
 ܤ > s
 ܥ > ʕ
+ʿ > ʕ
+v > v
 ܦ > p
 ܨ > sˤ
 ܩ > q
@@ -103,18 +115,24 @@ f > f
 ܿ > oː
 ܘܼ > uː
 ܘܿ > oː
+// before a waw that closes the syllable zqapha is short (ܝܵܘܢܵܐ jawnɑː), and ܹܘ is uː there
+ܵ > a / _ܘ{L}~ܼ
+ܹܘ > uː / _{L}~ܼ
 ܽܘ > uː
 ܝܼ > iː
 ܺܝ > iː
 ܝܼ > ʔ iː / #_
 ܝܼ > iː j / _{VM}
-ܝ > 0 / ܹ_~{VM}
+ܹܝ > e̝ / _~{VM}
 - > 0
 
 [post]
 uː > u / _{C}{C}
 oː > o / _{C}{C}
+// a letter yodh behind the vowel keeps it long
 eː > e / _{C}#
+e̝ > eː
+0 > j / iː_oː
 // schwa
 0 > ə / #[mnlrwjxɣðʕhb]_{C}
 0 > ə / #(d|ɡ|k|p|θ|ʒ)_({OB}|s|ʃ|z|ʒ|x|ɣ|ð|h|ʕ|m|n)
@@ -156,7 +174,7 @@ none
 70: ܫܲܒ݂ܥܝܼܢ[ ܘ>>]
 80: ܬܡܵܢܝܼܢ[ ܘ>>]
 90: ܬܸܫܥܝܼܢ[ ܘ>>]
-100: ܐܸܡܐܵܐ[ ܘ>>]
+100: ܐܸܡܵܐ[ ܘ>>]
 200: ܬܪܲܝܡܐܵܐ[ ܘ>>]
 300: ܬܠܵܬ݂ܡܐܵܐ[ ܘ>>]
 400: ܐܲܪܒܲܥܡܐܵܐ[ ܘ>>]
@@ -171,7 +189,7 @@ none
 2000000: << ܡܸܠܝܘܿܢܹܐ[ ܘ>>]
 
 [symbols]
-% = ܒܐܸܡܐܵܐ
+% = ܒܐܸܡܵܐ
 & = ܘ
 
 [clitics]

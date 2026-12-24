@@ -1,0 +1,19 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ceb.tsv; number words: data/rules/ceb.rules)
+1	7 + 8 = 15	pito dugangan og walo katumbas sa kinse	rows plus eq
+1	25%	baynte singko ka porsyento	rows percent
+1	50%	singkwenta ka porsyento	rows percent
+1	−12 °C	minus dose ka grado Celsius	rows minus degc
+2	03/15/2026	Marso kinse dos mil baynte says	rows date_order date_form months
+2	Date: 12/25	Date: Disyembre baynte singko	rows date_order date_form months
+2	01/18	Enero disiyótso	rows date_order date_form months
+2	07/20/1998	Hulyo baynte mil nuybe siyentos nobentay otso	rows date_order date_form months
+4	3.5	tulo punto lima	rows decimal
+4	12.7	dose punto pito	rows decimal
+9	5M	lima ka milyon	rows million_abbr
+9	3bn	tulo ka bilyon	rows million_abbr
+9	5 €	lima ka euro	rows eur
+9	20 €	baynte ka euro	rows eur
+11	5 °C	lima ka grado Celsius	rows degc
+11	3 °C	tulo ka grado Celsius	rows degc
+11	5 m²	lima ka metro kwadrado	rows sq2
+11	3 m²	tulo ka metro kwadrado	rows sq2

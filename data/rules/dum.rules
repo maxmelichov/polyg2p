@@ -1,6 +1,6 @@
 // Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century).
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// dum_latn_broad and wikt_dum.
+// Source: Wikipedia "Middle Dutch", section "Orthography" (table of the sounds with their spellings: a long vowel in a closed syllable is written with a second letter,
+// ae ai, oi oy; s for z; sch sc is sk or sx; qu = kw; ui uy ue are long u, ij long i; clitics written on the word). The rest from general knowledge, checked against the dev part of dum_latn_broad and wikt_dum.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long (beter, maken, over), i u in closed syllables are [ɪ ʏ]
 // - ij and i in open syllables are [iː], not yet diphthongs; ui uy uu ue are [yː], oe is [uə], ie [iə]
@@ -120,7 +120,7 @@ o > ɔː / _[mn][aeio]
 o > oː / _#
 ō > oː
 oo > oː
-oi > oː i̯
+oi > oː
 oe > u ə̯
 oei > u i̯
 oey > u i̯
@@ -137,7 +137,7 @@ s > z / #_{V} | {V}_{V} | [nlr]_{V}
 sch > s x
 sch > s x / {V}_#
 sc > s k
-sc > s / _[ei]
+sc > s x / _[ei]
 ss > s s
 t > t
 u > ʏ

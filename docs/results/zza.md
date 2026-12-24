@@ -2,7 +2,7 @@
 
 Rule file `data/rules/zza.rules`, status **indicative** (a small narrow gold by several hands). Both spellings: `ı`/`i` and the Kurdish style
 `i`/`î` (chosen per word by a written `î` or `û`; a word that shows neither is read in the first). Standard `d͡ʒ t͡ʃ` for `c ç`. Numbers.
-Sources: Todd 1985, Paul 2009, Wikipedia; numerals Omniglot and Wikivoyage.
+Sources: Todd 1985, Paul 2009, Wikipedia; numerals: Wikivoyage, Zazaki phrasebook, and L. Paul in E. Chan, "Numeral Systems of the World's Languages".
 
 | WikiPron `zza_latn_narrow` | n | word acc | PER |
 |---|---|---|---|

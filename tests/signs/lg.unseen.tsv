@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lg.tsv; number words: data/rules/lg.rules)
+1	8%	munaana ku buli kikumi	rows percent
+2	05/08/2019	ttaano Agusito enkumi bbiri mu kkumi na mwenda	rows date_order date_form months
+2	12/10	kkumi na bbiri Okitobba	rows date_order date_form months
+4	8.3	munaana akatonnyeze ssatu	rows decimal
+5	20-25	amakumi abiri okutuuka ku amakumi abiri mu ttaano	rows range
+9	8 €	munaana yuro	rows eur

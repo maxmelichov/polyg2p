@@ -1,0 +1,92 @@
+// Zia (Waria River, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Zia language" (table of letters and sounds); J. Smallhorn, "The Binanderean languages of Papua New Guinea" (Pacific Linguistics 625, 2011: nasal vowels ĩ ẽ ã õ ũ, w as β before
+// front vowels, r a tap); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Zia" (D. Wilson: number words with nasal vowels, only one to five complete).
+// ng at the end of a word or before a consonant is not a sound of its own: it makes the vowel before it, or both vowels, nasal (maung mɑ̃ũ "father", dekaongka = dekãõka, wawong = wãwõ in the two
+// other sources). z is d͡z, t dental, e o are ɛ ɔ.
+// Stress is on the last syllable but one in short nouns, but verbs follow other rules: none is marked.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Zia
+alias = zia
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ɑ
+a > ɑ̃ / _{V}?ng(#|{C})
+ã > ɑ̃
+e > ɛ
+e > ɛ̃ / _{V}?ng(#|{C})
+ẽ > ɛ̃
+i > i
+i > ĩ / _{V}?ng(#|{C})
+ĩ > ĩ
+o > ɔ
+o > ɔ̃ / _{V}?ng(#|{C})
+õ > ɔ̃
+u > u
+u > ũ / _{V}?ng(#|{C})
+ũ > ũ
+b > b
+d > d
+g > ɡ
+k > k
+m > m
+n > n
+ng > ŋɡ / _{V}
+ng > 0 / {V}_(#|{C})
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+w > β / _[ei]
+y > j
+z > d͡z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

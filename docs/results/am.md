@@ -6,9 +6,10 @@ output is plain IPA.
 ## Accuracy vs Wiktionary (WikiPron `amh_ethi_broad.tsv`, 478 entries)
 
 `tools/am_eval.py` (the gold file is CC BY-SA and is not in this repository;
-it is used for evaluation only). Fidel does not write gemination and the
-engine does not predict it, so the headline removes the length mark from the
-gold. The gold lists many vowel-initial words twice, with and without an
+it is used for evaluation only). Fidel does not write gemination and, without
+the optional packs, the engine predicts it in one form only (the second radical
+of a triradical perfective 3sg verb, three first-order letters: `ሰበረ səbːərə`),
+so the headline removes the length mark from the gold. The gold lists many vowel-initial words twice, with and without an
 initial glottal stop; the engine writes none, so the second row leaves `ʔ`
 unscored.
 
@@ -197,10 +198,65 @@ among the unjudged: if its reading is `mərh`, the `-ህ` row is 92%.
   engine, as in the other non-Latin-script languages (`Google`, `December`,
   `iPhone`); fidel written against a Latin word is split from it (`Googleን` →
   `Google ን`). Other scripts are skipped, not read. Ethiopic numerals (`፩ ፪ ፻ ፼ …`) are converted to their value and read like digits (`፬፻፸፭` → 475, `፭ኛ` → `አምስተኛ`).
-* A minus sign is not read (`-5` and `−5` → `አምስት`), like in the other
-  languages; a hyphen between numbers is a boundary (`1-2` → `አንድ ሁለት`).
-  Symbols without a word here (`+ = @`, other currency signs) are skipped.
+* A minus sign before a number is read, `-5` and `−5` → `ማይነስ አምስት` (the word:
+  Unicode CLDR, annotations of `-`); a hyphen between numbers is a boundary
+  (`1-2` → `አንድ ሁለት`). Symbols without a word here (`+ = @`, other currency signs) are skipped.
   Dates are not recognized: `12/03/2021` is read as three numbers.
+
+## Long consonants in verbs
+
+`src/eth_verbs.rs` with `src/am_verbs.tsv`, compiled in; about 440 roots. Which consonant of a verb is long depends on the type of the
+verb, and most forms do not show the type: `ይሰብራል` jɨsəbral, but `ይፈልጋል` jɨfəlːɨɡal. Other forms of the same root do: the infinitive is
+`መስበር` in type A and `መፈለግ` in type B.
+
+1. Every letter is split into consonant and vowel (as in FIDEL, Reda and Pinter, arXiv 2611.20216).
+2. Prefixes, endings and vowels are taken off, which leaves the root. A shorter root wins when it is attested and more frequent (the
+   condition of SPLINTER, arXiv 2503.14433), so `ተሰጠ` is `ሰጠ` with a prefix.
+3. The type of a root is read off the forms that show it, counted over running text (`tools/am_verb_table.py` makes the table from the
+   counts; the corrections by hand are listed there with their reasons).
+4. A template per type and tense marks the long consonants. A letter is marked only when every reading of the word marks it.
+5. The present ends in a long `l` (`እፈልጋለሁ` ɨfəlːɨɡalːəhu, `ይሰብራሉ` jɨsəbralːu), and `-አቸው` `-አችሁ` have a long `tʃ`.
+6. Words that only look like a verb are left alone: `ነገርን` *thing* (object) beside `ነገረ` *told*, `ሰላም`, `ቀናት`, `ወራት`.
+
+No root, type or word form comes from Armbruster's verb tables (GFF Data Archive, CC BY-SA 4.0). They were used, with the other marked words
+named below, to choose the thresholds for the types, to correct templates of derived stems and to score.
+
+Scored with one fifth of the roots held out and scored once. The marked words are Armbruster's conjugation tables, the hand-marked lists of
+the GFF Data Archive and Wiktionary romanisations ("by hand"), and for the larger part the Amharic Gemination Lexicon v3, which an analyzer marked:
+
+| roots | size | marks that are right | long consonants found | by hand only: right | found |
+|---|---|---|---|---|---|
+| seen while the rules were written | 6,282 marks | 96.4% | 95% | 91% of 1,337 marks | 88% |
+| held out | 2,429 words | 94.8% | 98% | 94% of 312 marks | 92% |
+
+Steps 5 and 6 and the roots `ሰጠ ቀረ ለየ ፈጀ` came after the held-out score, from the grammars and a look at the 420 most frequent marked words, and are not in it. The
+earlier optional rules (`am-verbs.tsv`) find 27% of the long consonants with 92.5% right. The word table and the verb types are used
+in this order: `am-gem.tsv`, these rules, `am-verbs.tsv`, then the suffix rules on top. `POLYG2P_AM_GEM=0` switches all of them off.
+
+### The simple stem in Praetorius 1879
+
+The 28 verb templates without a prefix or infix of a derived stem, compared with Franz Praetorius, *Die amharische Sprache*, Halle 1879
+([scan](https://archive.org/details/dieamharischespr00prae_0)). He gives the vowels of every form, but says that the script has no sign for a long
+consonant and that he can state nothing systematic about it (§ 23 e). What he says on length comes from his stem classes (type A is his
+Grundstamm, B Steigerungsstamm, C Intensivstamm) and from the spellings of Lefebvre's glossary, which he does not trust (§ 23 e).
+
+| forms | paragraph | length |
+|---|---|---|
+| A: perfect, present, jussive | § 178 a | no rule; perfect *nabbarè* § 176 f, but *thebsè* § 178 a |
+| B: perfect, present | § 178 b | the middle consonant of this stem is doubled (§ 192 c): agrees |
+| A and B: gerund | § 202 a | *guedelo*, *derso* against *lemmeno*, *fallego*: agrees |
+| A, B, C: infinitive | § 204 a | B doubled as above; nothing on A |
+| agent noun | § 205 a, c | nothing |
+| C: perfect, present, gerund | § 178 c, § 202 a | gerund *gardo* agrees; the **present differs**, see below |
+| four consonants (Q) and repeated consonant (R): perfect, present | § 178 d, § 184 a | *melekketè*, *theqelelè*, *isanatteqal* agree, *qataqetè*, *isebesebal* do not show it |
+| last consonant lost (U): perfect, gerund | § 202 f | *bakka*, *wazza*, *theffa* against *beko*, *wouzo*, *theffo*: agrees |
+| last consonant lost (U): present | § 195 a, § 200 c | one spelling **differs**: *iress* "forgets" |
+| last consonant lost: infinitive | § 204 e, h | nothing |
+| `ሰጠ` (E) | § 200 | nothing |
+
+* Type C: from forms in which two equal consonants fall together, § 193 b concludes that the middle consonant of this stem is short. The
+  templates have it long in the perfect and the present (`ማረ፟ከ`, `ይማር፟ካል`), as the marked words do.
+* No transcribed example was found that decides types W (`ለካ`) and S (`ሰናበተ`) or the gerund of four consonants.
 
 ## Optional gemination layer (`am-gem.tsv`)
 

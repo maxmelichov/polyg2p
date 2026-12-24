@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nr.tsv; number words: data/rules/nr.rules)
+1	8%	ubunane amaphesende	rows percent
+4	8,3	ubunane iphoyinti kuthathu	rows decimal
+5	20-25	amatjhumi amabili ukuya ku amatjhumi amabili nahlanu	rows range
+9	8 €	ubunane ama-yuro	rows eur

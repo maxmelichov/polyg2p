@@ -1,0 +1,37 @@
+# type	input	expected text	source
+1	−12 °C	nyuzi za selsiasi hasi kumi na mbili	program
+1	≥ 18	zaidi ya au sawa na kumi na nane	CLDR annotation; swwiki "10 au zaidi"
+1	< 10	chini ya kumi	CLDR annotation; swwiki "chini ya 5"
+1	#7	namba saba	swwiki "simu ya namba 556677"
+1	5 ‰	tano kwa kila elfu	swwiki "6.47 kwa kila elfu"
+1	5 °F	nyuzi za farenheiti tano	CLDR units sw
+2	23/09	tarehe ishirini na tatu Septemba	swwiki "tarehe 1 Mei 2025"; CLDR dates sw
+2	2026-12-01	tarehe mosi Desemba elfu mbili na ishirini na sita	swwiki "tarehe 1 Mei 2025"; CLDR dates sw
+2	15/09/2026	tarehe kumi na tano Septemba elfu mbili na ishirini na sita	swwiki "tarehe 1 Mei 2025"; CLDR dates sw
+2	01/07-30/09	kuanzia tarehe mosi Julai hadi tarehe thelathini Septemba	swwiki "kuanzia 1963 hadi 1973"; CLDR dates sw
+3	19:30	saa moja na nusu usiku	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+3	8:00	saa mbili asubuhi	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+3	15:00-18:00	saa tisa alasiri hadi saa kumi na mbili jioni	swwiki "saa sita mchana", "saa saba kamili hadi saa nane kamili mchana"; CLDR day periods sw; en.wikipedia, Swahili time
+4	v2.4.1	v mbili nukta nne nukta moja	program
+4	3.5	tatu nukta tano	program
+4	3.10.2	tatu nukta kumi nukta mbili	program
+5	12-18	kumi na mbili hadi kumi na nane	swwiki "miaka 2,000 hadi 4,000"
+5	3 m × 4 m	mita tatu kwa mita nne	swwiki "kilomita 2 kwa 2", "mita 105 kwa 68"; CLDR units (metre)
+5	alishinda 3-2	alishinda tatu kwa mbili	swwiki "bao]] 4 kwa 3"
+6	B12	B kumi na mbili	number words of the program; letters stay
+6	AB-0471-Z	AB sifuri nne saba moja Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	sifuri saba saba sifuri sifuri tisa sifuri sifuri moja mbili tatu	digit by digit; digit words of the program
+7	020 7946 0018	sifuri mbili sifuri saba tisa nne sita sifuri sifuri moja nane	digit by digit; digit words of the program
+8	deploy.sh	deploy nukta SH	program
+8	/var/log/app	mkwaju var mkwaju log mkwaju app	CLDR annotation
+8	report_final.pdf	report mstari wa chini final nukta pdf	CLDR annotation; program
+9	€3.5bn	yuro bilioni tatu nukta tano	swwiki "dola milioni 90"; CLDR numbers sw (long)
+9	$1.5M	dola milioni moja nukta tano	swwiki "dola milioni 90"; CLDR numbers sw (long)
+9	¾	robo tatu	program
+9	½	nusu	program
+10	Na. 5	namba tano	swwiki "kadi ya TANU Na. 1"
+10	KK	kabla ya Kristo	CLDR eras sw; ordinary word of the language
+10	Na.	namba	CLDR eras sw; ordinary word of the language
+10	k.m.	kwa mfano	CLDR eras sw; ordinary word of the language
+11	saa 5	saa tano	program
+11	kilomita 5	kilomita tano	CLDR units (long)

@@ -27,3 +27,10 @@ espeak-ng has no voice for the language.
 * The numbers 1 to 5 agree with the noun in speech; one form is read. English number words are common above 100.
 * `b d` in some loans stay plain (`dotolo`).
 * English month and place names keep some English letters in the gold.
+
+## 2026-12-23: foreign names
+
+`c` without `h` is no Chichewa letter: `s` before `e i y` (`Association`), else `k`; `ck` and a doubled consonant are one consonant (`satellite`, `Blacks`); the
+consonant table of Wikipedia "Chewa language" has no long ones. An acronym joined by a hyphen is spelled. The development score did not change (97.6% `lang`).
+
+The same page has `l r` as `[l]` at the start of a word and a flap inside; Wiktionary has the flap everywhere, which is kept.

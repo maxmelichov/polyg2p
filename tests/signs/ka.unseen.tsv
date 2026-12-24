@@ -1,0 +1,5 @@
+# type, input, expected words, source
+1	5 %	ხუთი პროცენტი	CLDR main/ka.xml units
+2	9 ოქტომბერი	ცხრა ოქტომბერი	CLDR main/ka.xml dates
+3	48 წთ 12 წმ	ორმოცდარვა წუთი თორმეტი წამი	CLDR main/ka.xml units
+4	3,5	სამი მძიმე ხუთი	CLDR rbnf/ka.xml

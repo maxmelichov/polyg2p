@@ -1,0 +1,106 @@
+// Korafe (Oro Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: C. Farr, "The interface between syntax and discourse in Korafe" (Pacific Linguistics C-148, 1999, section 1.5: phonemes and letters, nasal vowels, length, stress); J. and C. Farr, "Korafe phonology" (1974; Rosetta Project, archive.org); Wikipedia "Korafe language".
+// gh is ɣ, f ɸ, v β (w before a o u), j dʒ, t and k have breath. mb nd nj ng ngh are prenasalised stops; n at the end of a word only makes the vowel nasal. Double vowels are long.
+// Stress: first syllable in words of two and in words that begin with (C)VV; the second in longer words; elsewhere the spelling has an acute.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Korafe
+alias = korafe korafe-yegha yegha
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+VP = a e i o u aː eː iː oː uː ã ẽ ĩ õ ũ
+CP = b d f ɡ ɣ d͡ʒ kʰ m n ŋ ɾ s tʰ β w j ɸ h k l p t v z
+
+[map]
+a > a
+aa > aː
+an > ã / _#
+á > ˈa
+án > ˈã / _#
+e > e
+ee > eː
+en > ẽ / _#
+é > ˈe
+én > ˈẽ / _#
+i > i
+ii > iː
+in > ĩ / _#
+í > ˈi
+ín > ˈĩ / _#
+o > o
+oo > oː
+on > õ / _#
+ó > ˈo
+ón > ˈõ / _#
+u > u
+uu > uː
+un > ũ / _#
+ú > ˈu
+ún > ˈũ / _#
+b > b
+d > d
+f > ɸ
+g > ɡ
+gh > ɣ
+j > d͡ʒ
+k > kʰ
+m > m
+n > n
+ng > ŋ ɡ
+ngh > ŋ ɣ
+r > ɾ
+s > s
+t > tʰ
+v > β
+v > w / _[aouáóú]
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+l > l
+p > p
+q > k
+w > w
+x > ks
+z > z
+
+[stress]
+mono = no
+initial / _{VP}
+initial / _{CP}*{VP}{CP}*#
+2
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

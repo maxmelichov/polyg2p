@@ -98,7 +98,8 @@ of the remainder is deliberate (see below).
   Czech letter values.
 - `sh` is always `zh`; speakers from Bohemia say `sx` in some words
   (shoda, shodit).
-- Roman numerals are read only before a century word (`XX. století`).
+- Roman numerals are read before a noun (`XX. století`, `II. světová válka`) and after the names of rulers in the list of
+  `src/regnal.rs` (`Ludvík XVI.`, `Karla IV.`); `11letá` is `jedenáctiletá`, `5minut` two words.
 - Secondary stress inside merged preposition units is not recomputed.
 - `eval_acc.py` maps `cs` to `ces_latn_broad.tsv`; the gold shipped in
   `sources/` is `ces_latn_narrow.tsv` (the evaluation above used a symlink
@@ -112,6 +113,7 @@ uses U+030A (ring above), which is outside the espeak phoneme vocabulary (src/fo
 
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `2 ženy` dvě ženy, `před 3 lety` před třemi lety, `ve 21. století` ve dvacátém prvním století. Preposition, noun ending, month, year
 and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
+Before a feminine noun in the accusative 1 is `za jednu minutu`, by the words of `data/one_forms.tsv` and the nouns that the CLDR counts. The same table has the form of 1 before other nouns that Tatoeba shows with a determiner (`jeden pes`, `v jednom domě`, `jedno jméno`) and the endings of masculine nouns; before an unknown word 1 is the counting word `jedna`.
 
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
@@ -121,3 +123,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 1 484 | 71.8 % | **93.5 %** | 55.5 % |
 | spelled-out numerals | test | 391 | 72.9 % | **93.9 %** | 59.9 % |
+
+## 2026-12-23
+
+- `USA` is said by letters (`ˌuːˌesˈaː`; Czech Wiktionary).

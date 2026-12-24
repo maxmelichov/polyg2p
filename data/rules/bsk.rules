@@ -1,0 +1,164 @@
+// Burushaski (Hunza, Nagar, Yasin; Pakistan) in the Arabic letters of the Burushaski-Urdu Dictionary (alphabet of Nasiruddin Nasir Hunzai).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Burushaski, "Writing system": a sound for every letter with its place in the word, the letters with ھ, and tables of the short vowels, the long vowels with falling
+// (˥˩) and with rising tone (˨˦) at the beginning, in the middle and at the end of a word. Own letters: ݼ ڇ t͡sʰ, څ ʈ͡ʂ, ڞ ʈ͡ʂʰ, ڎ t͡s, ݽ ݜ ʂ, ݣ ŋ, ݷ ɻ.
+// و and ی are w and j at the beginning, before a vowel and behind zabar. ہ at the end is a behind a consonant, else h. خ is qʰ, غ ʁ, ج d͡ʑ, ژ ɖ͡ʐ, ف f, where the page gives several.
+// The short vowels a i u in the middle of a word are signs that a writer may leave out; then they are missing here. The four dots written as a small ۴ are not read.
+// Numbers: "Numerals" of the same page and https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Burushaski.htm (S. R. Wilson), counting by twenties, spelled with these letters here.
+// The list has hazaar for 1000 and, in the place of 2000, "alto hazaar". What follows a hundred is our guess. No word for zero was found.
+// 0 is read in Urdu; this is our choice, no source for the language says so.
+name = Burushaski
+alias = burushaski-arab mishaski
+script = Arab
+numbers = ur
+status = unmeasured
+thousands = ,
+
+[classes]
+Z = َ ُ ِ
+L = ا ݴ ݳ و ݹ ݸ ی ݶ ݵ ے ݺ ݻ
+F = و ݹ ݸ ی ݶ ݵ ݺ ݻ ے
+C = ب پ ت ٹ ث ج چ ح ݼ ڇ خ څ د ڈ ذ ڎ ر ڑ ز ژ س ش ݽ ݜ ص ض ڞ ط ظ ع غ ف ق ک ݣ گ ل م ن ہ ھ ݷ ئ
+
+[text]
+۔ > .
+، > ,
+؛ > ;
+
+[pre]
+ك > ک
+ي > ی
+ى > ی
+ه > ہ
+ة > ہ
+ۃ > ہ
+ۂ > ہ
+أ > ا
+إ > اِ
+ٔ > 0
+ْ > 0
+ٰ > ا
+// a sign written before ھ
+{Z}ھ > ھ{Z}
+// alif carries a vowel at the beginning of a word
+ا > 0 / #_{Z} | #_{F}
+ا > َ / #_{C}
+// w and j
+و > W / #_{L} | #_{Z} | َ_ | {Z}_{L} | _{Z} | {L}_{L}
+ی > Y / َ_ | {Z}_{L} | _{Z} | {L}_{L} | #_{L}
+ہ > ݳ / {C}_#
+
+[map]
+ا > aː˥˩
+آ > aː˥˩
+ݴ > aː˨˦
+ݳ > a
+َ > a
+ُ > u
+ِ > i
+و > oː˥˩
+ُو > uː˥˩
+ݹ > oː˨˦
+ُݹ > uː˨˦
+ݸ > o
+ُݸ > u
+ی > eː˥˩
+ِی > iː˥˩
+ݶ > eː˨˦
+ِݶ > iː˨˦
+ݵ > e
+ے > eː˥˩
+ݺ > e
+ݻ > eː˨˦
+اں > ãː˥˩
+آں > ãː˥˩
+ݴں > ãː˨˦
+ݳں > ã
+َں > ã
+ُں > ũ
+ِں > ĩ
+وں > õː˥˩
+ُوں > ũː˥˩
+ݹں > õː˨˦
+ُݹں > ũː˨˦
+ݸں > õ
+ُݸں > ũ
+یں > ẽː˥˩
+ِیں > ĩː˥˩
+ݶں > ẽː˨˦
+ِݶں > ĩː˨˦
+ݵں > ẽ
+ےں > ẽː˥˩
+ݺں > ẽ
+ݻں > ẽː˨˦
+ی > iː˥˩ / _#
+ݵ > i / _#
+W > w
+Y > j
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʑ
+چ > t͡ɕ
+ح > h
+ݼ > t͡sʰ
+ڇ > t͡sʰ
+خ > qʰ
+څ > ʈ͡ʂ
+د > d
+ڈ > ɖ
+ذ > z
+ڎ > t͡s
+ر > r
+ڑ > ɽ
+ز > z
+ژ > ɖ͡ʐ
+س > s
+ش > ɕ
+ݽ > ʂ
+ݜ > ʂ
+ص > s
+ض > z
+ڞ > ʈ͡ʂʰ
+ط > t
+ظ > z
+ع > 0
+غ > ʁ
+ف > f
+ق > q
+ک > k
+ݣ > ŋ
+گ > ɡ
+ل > l
+م > m
+ن > n
+ہ > h
+ھ > ʰ
+ݷ > ɻ
+ئ > ʔ
+ء > ʔ
+ّ > ː
+
+[stress]
+none
+
+[num]
+%spellout
+1: ہَن
+2: اَلتݸ
+3: اِسکݸ
+4: وَلتݸ
+5: ݼُندݸ
+6: مِشِندݸ
+7: تھَلݸ
+8: اَلتَمبݸ
+9: ہُنچݸ
+10: تورُمݸ
+11/10: تُرمݳ >>
+20/20: اَلتَر[ >>]
+40/20: << اَلتَر[ >>]
+100: تھا[ >>]
+200: << تھا[ >>]
+1000: ہَزار[ >>]
+2000: << ہَزار[ >>]

@@ -1,0 +1,174 @@
+// Maba (Bora Mabang; Ouaddaï, Chad) in the Latin and in the Arabic letters of the Chad alphabet.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Maba_language, "Orthography": a sound for every letter of the Latin alphabet, the Arabic letters with their Latin ones and the vowel signs; "Phonology": the vowels, length.
+// c j are the palatal stops c ɟ, ch ʃ, kh x, dr tr ɖ ʈ, n̰ ɲ; mb nd ndr nj ng are single prenasalised stops, given as nasal and stop. e ɛ are both ɛ, o ɔ both ɔ. A doubled vowel is long.
+// Arabic: the sign ٚ is ɛ, ٛ is ɔ; a sign with its letter (َا ٚي ِي ٛو ُو) is long; ذ is s, ق ɡ, غ x as in the table. Text without the vowel signs is read without those vowels.
+// Tone, which the number list has, is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maba.htm (J. Edgar), in IPA there, the first series, spelled with the Latin letters here: 1 to 30, the tens,
+// 100 (dàkàɡ), 200 (dàkáː mbíːr), 1000 (dɔ̀lɔɡ), 2000. What follows a hundred side by side is our guess. No word for zero was found.
+// 0 is read in Arabic: the list says that Arabic numerals are more common above ten now.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in Arabic.
+name = Maba
+alias = bora-mabang mabang maba-td
+script = Latn
+numbers = ar
+status = unmeasured
+
+[classes]
+S = َ ُ ِ ٚ ٛ
+L = â ê î ô û
+
+[pre]
+['’ʼ‘`] > 0
+آ > أâ
+// the sign of the vowel and its letter
+َا > â
+ٚي > ê
+ِي > î
+ٛو > ô
+ُو > û
+أ > 0 / #_{S} | #_{L}
+إ > 0 / #_{S} | #_{L}
+ا > 0 / #_{S} | #_{L}
+
+[map]
+a > a
+b > b
+c > c
+ch > ʃ
+d > d
+dr > ɖ
+e > ɛ
+ɛ > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > ɟ
+k > k
+kh > x
+l > l
+m > m
+n > n
+n̰ > ɲ
+ny > ɲ
+nd > nd
+ndr > ɳɖ
+nj > ɲɟ
+ŋ > ŋ
+ng > ŋɡ
+o > ɔ
+ɔ > ɔ
+p > p
+q > ɡ
+r > ɾ
+s > s
+sh > ʃ
+t > t
+tr > ʈ
+u > u
+v > v
+w > w
+x > ks
+y > j
+z > z
+aa > aː
+ee > ɛː
+ɛɛ > ɛː
+ii > iː
+oo > ɔː
+ɔɔ > ɔː
+uu > uː
+â > aː
+ê > ɛː
+î > iː
+ô > ɔː
+û > uː
+أ > ʔ
+إ > ʔ
+ؤ > ʔ
+ئ > ʔ
+ء > ʔ
+ع > ʔ
+ب > b
+پ > p
+ت > t
+ث > t
+ج > ɟ
+ڃ > ɲɟ
+چ > c
+ح > h
+خ > x
+د > d
+ڊ > nd
+ذ > s
+ر > ɾ
+ڔ > ɖ
+ز > z
+ڗ > ʈ
+ژ > ɳɖ
+س > s
+ش > ʃ
+ص > s
+ض > d
+ط > t
+ظ > z
+غ > x
+ݝ > ŋ
+ڠ > ŋɡ
+ف > f
+ق > ɡ
+ك > k
+ک > k
+ل > l
+م > m
+ݦ > mb
+ن > n
+ݧ > ɲ
+ه > h
+ة > h
+و > w
+ي > j
+ی > j
+ى > j
+َ > a
+ُ > u
+ِ > i
+ٚ > ɛ
+ٛ > ɔ
+ْ > 0
+ّ > ː
+ا > aː
+
+[stress]
+none
+
+[num]
+%spellout
+1: tɛg
+2: mbaar
+3: kuŋaal
+4: assaal
+5: tuur
+6: sittaal
+7: mɛndrii
+8: iyyaa
+9: ɔddɔyi
+10: ɔttug
+11: ɔttug tɔn
+12: ɔttug mbaraŋ
+13: ɔttug kuŋaŋ
+14: ɔttug assaŋ
+15: ɔttug turaŋ
+16: ɔttug sittaŋ
+17: ɔttug mɛndraŋ
+18: ɔttug iyyaŋ
+19: ɔttug ɔddɔi
+20: ɔttugoo mbiir[ tal >>]
+30: ɔttugoo <<[ tal >>]
+100: dakag[ >>]
+200: dakaa mbiir[ >>]
+300: dakaa <<[ >>]
+1000: dɔlɔg tɛg[ >>]
+2000: dɔlɔg <<[ >>]
+100001: =%none=
+101000/1000: dɔlɔg <<

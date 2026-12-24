@@ -22,7 +22,7 @@ espeak-ng has no voice for the language.
 ## Known gaps
 
 * The accent of about one word in five (it follows gender and word class); the breathy final vowels of verbs ([aˈbeʰ]).
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.
+* The number words are those of Wiktionary and of the list "Afar" in E. Chan, "Numeral Systems of the World's Languages"; the hundreds and thousands with units are
+  by pattern.
 
 Changed 2026-12-22 after the test score: stress is written (it was left out). Segments are unchanged, so the scores above stand.

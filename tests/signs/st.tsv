@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/st.tsv; number words: data/rules/st.rules)
+1	7 + 8 = 15	supa ho eketsa robedi e lekana le leshome le metso e mehlano	rows plus eq
+1	25%	mashome a mabedi a metso e mehlano diphesente	rows percent
+1	50%	mashome a mahlano diphesente	rows percent
+1	3 & 5	tharo le hlano	rows amp
+4	3.5	tharo ntlha hlano	rows decimal
+4	12.7	leshome le metso e mmedi ntlha supa	rows decimal
+5	12-18	leshome le metso e mmedi ho isa ho leshome le metso e robedi	rows range
+5	3-5	tharo ho isa ho hlano	rows range
+9	5 €	hlano diuro	rows eur
+9	20 €	mashome a mabedi diuro	rows eur

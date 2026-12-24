@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ca.tsv)
+1	Pes ≤ 40 kg	Pes més petit o igual que quaranta quilograms	rows le
+1	El pendent és del 25 ‰.	El pendent és del vint-i-cinc per mil.	rows permille
+2	Obert 02/07-30/09	Obert del dos de juliol al trenta de setembre	rows range_date months
+3	Va arribar a les 21:10.	Va arribar a les vint-i-una hores i deu minuts.	rows time_form
+4	La pedra pesa 3,5 kg.	La pedra pesa tres coma cinc quilograms.	rows decimal
+5	El partit va acabar 3-2.	El partit va acabar tres a dos.	rows colon_score
+6	Seient 14C	Seient catorze ce	rows dash
+7	Comanda 20261012-0417	Comanda dos zero dos sis u zero u dos zero quatre u set	digits one by one
+8	Mireu pla_nou.pdf avui.	Mireu pla guió baix nou punt pe de efa avui.	rows underscore dot
+9	Afegiu ¾ de tassa.	Afegiu tres quarts de tassa.	rows threequarter
+10	Va morir el 44 aC a Roma.	Va morir el quaranta-quatre abans de Crist a Roma.	rows abbr
+11	Fa 1 °C a fora.	Fa un grau Celsius a fora.	rows degc

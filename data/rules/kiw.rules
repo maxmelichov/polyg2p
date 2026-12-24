@@ -1,0 +1,105 @@
+// Northeast Kiwai (Gulf Province, Papua New Guinea), the spelling of the Bible texts.
+// Sources: Wikipedia "Kiwai language" (alphabet of seventeen letters, sounds and allophones; one description for the northeastern and southern dialects); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Northeast Kiwai" (J. M. Clifton).
+// Every letter is one sound. ꞌ is ʔ, r ɾ, e between e and ɛ; double vowels are two vowels in a row, written here as long. Stress is not described: none is marked.
+// Hyphens join endings to a word.
+// Numbers to fourteen go by twos and hands; higher ones are Tok Pisin.
+// 0 and the numbers above 14 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Northeast Kiwai
+alias = urama gope kope
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: gaꞌubuo
+2: netoa
+3: netoa gaꞌu
+4: netoa netoa
+5: tu-hapuo
+6: tu-hapuo gaꞌu
+7: tu-hapuo netoa
+8: tu-hapuo netoa gaꞌu
+9: tu-hapuo netoa netoa
+10: tuoti
+11: tuoti gaꞌu
+12: tuoti netoa
+13: tuoti netoa gaꞌu
+14: tuoti netoa netoa
+15: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

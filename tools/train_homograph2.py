@@ -219,7 +219,7 @@ def main():
     softs = [[(int(r), p) for r, p in o["p"].items()] for o in pool]
     ex_pool = build_ex([(o["s"], o["a"], o["b"], o["row"]) for o in pool], a.data, soft=softs)
     ex_hard, hard_items = cases(os.path.join(ROOT, "tests", "en_homograph_dev.tsv"), table, a.data)
-    ewt = "/mnt/data30/g2p_eval_1128/r2/sets/dev_ewt.tsv"
+    ewt = os.environ.get("G2P_DEV_EWT", "eval/dev_ewt.tsv")
     ex_ewt, _ = cases(ewt, table, a.data)
     log(f"examples: gold {len(ex_gold.row)} dev {len(ex_dev.row) if ex_dev else 0} silver {len(ex_sil.row)} seeds {len(ex_seed.row)} pool {len(ex_pool.row)} hard {len(ex_hard.row)} ewt {len(ex_ewt.row)} [{time.time()-t0:.0f}s]")
     dev_ = torch.device(a.device)

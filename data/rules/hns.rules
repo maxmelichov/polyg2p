@@ -1,0 +1,198 @@
+// Caribbean Hindustani in roman letters: Sarnami (Suriname and the Netherlands), the spelling of the Sarnami spelling commission (1984, official
+// since 1986), also words in the older Dutch-based spelling (doeniya, djaun, bietch).
+// Sources: "De spelling van het Sarnámi" in S. Kishna, "De fluitspeler en andere verhalen" (Paramaribo 1986): every letter
+// with its sound, the retroflex letters; "De Latijnse spelling van het Sarnami" in J. Narain, "Dal Bhat Chatni" (1977):
+// f z v q, doubled letters, n for a nasal vowel; en.wikipedia.org Caribbean_Hindustani (read 2026-12-22): Bhojpuri and Awadhi base, scripts; the word
+// list of nl.wikipedia.org Sarnami_Hindoestani (doenieja, djaan, larrka, aańkhie) for the letters of the Dutch-based spelling.
+// a is ə, á aː, c j are t͡ʃ d͡ʒ, ch jh the breathy ones, n is ŋ before k g, ng is ŋ. Retroflex t d are read only where the text marks them (ṭ ḍ ṛ
+// or the underlined ṯ ḏ ṟ): printed texts often leave the mark out, and then t d r are dental. rh is always ɽʱ. In the Dutch-based spelling
+// dj is d͡ʒ, tch tj t͡ʃ, oe u, ie i, aa aː. ch is t͡ʃʰ in the official spelling, but t͡ʃ in the older ones, which write chh for t͡ʃʰ (Narain: CHAMRA,
+// CHHURI): it is read t͡ʃ in a word with a letter group that only they use (aa oe ie dj ...), else t͡ʃʰ. A nasal vowel written with plain n is read with n, except in men "in"; n
+// with a line below (the official sign, an article on R. Baldewsingh in Onze Taal) and ń (nl.wikipedia.org) make the vowel nasal.
+// rr is the retroflex r of the Dutch-based spelling (larrka, parrhé, moerrie in the word list of nl.wikipedia.org/wiki/Sarnami_Hindoestani).
+// Numbers: the same word list has 0 to 20, the tens, 100, 1000, 100 000 and a million; 21 to 99 have a word of their own each, which it lacks, so
+// numbers with them are read digit by digit. The list writes tjau 6 and tjhaudah 14; the breath is put as in Hindi, cha- 6, caudah 14. No source states the stress.
+name = Caribbean Hindustani
+alias = sarnami sarnami-hindustani hns-sr
+script = Latn
+status = unmeasured
+
+[classes]
+V = a á e i o u
+// letters of the older spellings, not used in the official one
+O = aa oe ie ee oo dj tj ò è ì ù
+
+[pre]
+ń > ṉ
+
+[map]
+aṉ > ə̃
+áṉ > ãː
+aaṉ > ãː
+iṉ > ĩ
+ieṉ > ĩ
+uṉ > ũ
+úṉ > ũ
+oeṉ > ũ
+eṉ > ẽː
+éṉ > ẽː
+oṉ > õː
+óṉ > õː
+aiṉ > ə̃i̯
+auṉ > ə̃u̯
+ṉ > n
+rr > ɽ
+rrh > ɽʱ
+a > ə
+á > aː
+à > ə
+â > aː
+ā > aː
+aa > aː
+aá > aː
+áa > aː
+i > i
+í > i
+ì > i
+ī > i
+ie > i
+u > u
+ú > u
+ù > u
+ū > u
+oe > u
+e > eː
+é > eː
+è > eː
+ë > eː
+ee > eː
+o > oː
+ó > oː
+ò > oː
+ö > oː
+oo > oː
+// mê in the Dutch-based spelling is men, with a nasal vowel
+ê > ẽː
+ai > əi̯
+au > əu̯
+aai > aːi̯
+aau > aːu̯
+ái > aːi̯
+áu > aːu̯
+oi > oːi̯
+ui > ui̯
+ei > eːi̯
+oei > ui̯
+k > k
+kh > kʰ
+g > ɡ
+gh > ɡʱ
+ng > ŋ
+c > t͡ʃ
+ch > t͡ʃʰ
+ch > t͡ʃ / {O}{*}*_ | _{*}*{O}
+chh > t͡ʃʰ
+tj > t͡ʃ
+tch > t͡ʃ
+ttch > t t͡ʃ
+cc > t t͡ʃ
+cch > t t͡ʃʰ
+cch > t t͡ʃ / {O}{*}*_ | _{*}*{O}
+cchh > t t͡ʃʰ
+j > d͡ʒ
+jh > d͡ʒʱ
+jj > d d͡ʒ
+jjh > d d͡ʒʱ
+dj > d͡ʒ
+djh > d͡ʒʱ
+ddj > d d͡ʒ
+t > t
+th > tʰ
+d > d
+dh > dʱ
+ṭ > ʈ
+ṭh > ʈʰ
+ḍ > ɖ
+ḍh > ɖʱ
+ṛ > ɽ
+ṛh > ɽʱ
+ṯ > ʈ
+ṯh > ʈʰ
+ḏ > ɖ
+ḏh > ɖʱ
+ṟ > ɽ
+ṟh > ɽʱ
+rh > ɽʱ
+n > n
+n > ŋ / _[kg]
+ṇ > ɳ
+ñ > ɲ
+p > p
+ph > pʰ
+b > b
+bh > bʱ
+m > m
+y > j
+r > ɾ
+l > l
+w > ʋ
+v > ʋ
+sh > ʃ
+sj > ʃ
+s > s
+h > ɦ
+f > f
+z > z
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%spellout
+0: sunna
+1: ek
+2: dui
+3: tin
+4: cár
+5: páṉc
+6: chau
+7: sát
+8: áṭh
+9: nau
+10: das
+11: gyára
+12: bárah
+13: terah
+14: caudah
+15: pandrah
+16: solah
+17: sattarah
+18: aṭhárah
+19: unnis
+20: bis
+21: =%none=
+30: tis
+31: =%none=
+40: cális
+41: =%none=
+50: pacás
+51: =%none=
+60: sáṭh
+61: =%none=
+70: sattar
+71: =%none=
+80: assi
+81: =%none=
+90: nabbe
+91: =%none=
+100: << sau[ >>]
+1000: << hajár[ >>]
+100000: << lákh[ >>]
+1000000: das lákh[ >>]
+2000000: =%none=
+
+[words]
+// "in": the nasal vowel, written mê in the other spelling
+men mẽː

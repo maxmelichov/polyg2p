@@ -1,0 +1,129 @@
+// Ntcham (Bassar; Togo, Ghana).
+// Sources, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Bassar (N’tcham)", kept by the Rosetta Project, https://archive.org/details/rosettaproject_bud_ortho-1: every letter with its sound. and https://fsi-languages.yojik.eu/languages/PeaceCorps/Bassar/bassar2010.pdf (Peace Corps Togo, 2010): the same letters with English and French key words, numbers.
+// ee oo are long; the other vowels are doubled when long. High, middle and low tone are written on verbs only; a tilde is a nasal vowel (second source; the first shows a sign like it for the middle tone). l at the end of a word is r for many speakers: not shown.
+// https://fr.wikipedia.org/wiki/Ntcham, read 2026-12-24: the tone marks also stand on m n b l.
+// Numbers: the second source, 1 to 100: ten, fifteen, twenty and scores; above 100 it only counts money, so these are read in French.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Ntcham
+alias = bassar bassari-togo ncam tobote
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+aa > aː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+e > e
+ee > eː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ι > i
+ii > iː
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+p > p
+r > r
+s > s
+t > t
+u > u
+uu > uː
+w > w
+y > j
+ḿ > m˥
+m̀ > m˩
+ń > n˥
+ǹ > n˩
+b́ > b˥
+b̀ > b˩
+ĺ > l˥
+l̀ > l˩
+ã > ã
+ĩ > ĩ
+ũ > ũ
+õ > õ
+ẽ > ẽ
+ɔ̃ > ɔ̃
+áa > aː˥
+àa > aː˩
+āa > aː˧
+íi > iː˥
+ìi > iː˩
+īi > iː˧
+úu > uː˥
+ùu > uː˩
+ūu > uː˧
+óo > oː˥
+òo > oː˩
+ōo > oː˧
+ɔ́ɔ > ɔː˥
+ɔ̀ɔ > ɔː˩
+ɔ̄ɔ > ɔː˧
+ée > eː˥
+èe > eː˩
+ēe > eː˧
+á > a˥
+à > a˩
+ā > a˧
+í > i˥
+ì > i˩
+ī > i˧
+ú > u˥
+ù > u˩
+ū > u˧
+ó > o˥
+ò > o˩
+ō > o˧
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ɔ̄ > ɔ˧
+é > e˥
+è > e˩
+ē > e˧
+
+[stress]
+none
+
+[num]
+%spellout
+1: ubɔ
+2: bili
+3: bita
+4: binaa
+5: biŋmoo
+6: biluu
+7: biluli
+8: binii
+9: biwa
+10: saalaa[ ni >>]
+15/15: saalku[ ni >>]
+20/20: mmuŋku[ ni >%r>]
+40/20: imuŋku <%i<[ ni >%r>]
+100: imuŋku iŋmoo
+101: =%none=
+%i
+2: ili
+3: ita
+4: inaa
+5: iŋmoo
+%r
+1: =%spellout=
+10: saalaa[ ni >>]

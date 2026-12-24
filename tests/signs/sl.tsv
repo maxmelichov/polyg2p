@@ -1,0 +1,27 @@
+# type, input, expected words, source
+1	5 ± 2	pet plus minus dva	CLDR annotations/sl.xml
+1	starost ≥ 18	starost večje ali enako osemnajst	CLDR annotations/sl.xml
+1	7 ≠ 5	sedem ni enako pet	CLDR annotations/sl.xml
+1	–14 °C	minus štirinajst stopinj Celzija	CLDR main/sl.xml units
+2	23. 9. 2026	triindvajsetega septembra dva tisoč šestindvajset	CLDR main/sl.xml dates
+2	sestanek 9. 10.	sestanek devetega oktobra	CLDR main/sl.xml dates
+2	2026-12-01	prvega decembra dva tisoč šestindvajset	CLDR main/sl.xml dates
+3	ob 7.40	ob sedem štirideset	ordinary usage
+3	ob 17:20	ob sedemnajst dvajset	ordinary usage
+4	različica 2.4.1	različica dva pika štiri pika ena	CLDR annotations/sl.xml
+4	246.318	dvesto šestinštirideset tisoč tristo osemnajst	ordinary usage
+5	merilo 1 : 50.000	merilo ena proti petdeset tisoč	ordinary usage
+5	rezultat 8 : 5	rezultat osem proti pet	ordinary usage
+6	KV-4471	ka ve štiri tisoč štiristo enainsedemdeset	CLDR rbnf/sl.xml; letters by their names
+6	B12	be dvanajst	CLDR rbnf/sl.xml; letters by their names
+7	512 840	petsto dvanajst osemsto štirideset	ordinary usage
+7	080 120	nič osemdeset sto dvajset	CLDR rbnf/sl.xml
+8	ana@posta.si	ana afna posta pika es i	CLDR annotations/sl.xml; sl.wikipedia.org, Afna
+8	/dom/arhiv	poševnica dom poševnica arhiv	sl.wikipedia.org, Poševnica
+9	2 mio.	dva milijona	CLDR main/sl.xml numbers
+9	5 mrd.	pet milijard	CLDR main/sl.xml numbers
+10	50 pr. n. št.	petdeset pred našim štetjem	CLDR main/sl.xml dates
+10	sre., 5. maja	sreda, petega maja	CLDR main/sl.xml dates
+11	1 %	en odstotek	CLDR main/sl.xml units
+11	2 %	dva odstotka	CLDR main/sl.xml units
+11	2 °C	dve stopinji Celzija	CLDR main/sl.xml units

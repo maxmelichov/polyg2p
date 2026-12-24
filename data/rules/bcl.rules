@@ -1,5 +1,7 @@
 // Central Bikol (Bikol Naga, the standard).
-// Sources: Wikipedia "Central Bikol" (phonology, numerals); omniglot.com, numbers in Bikol (after Mintz 2004).
+// Sources: Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Bikol" (2012): letters, accents and the glottal stops of [words]; Wikipedia "Central Bikol" (phonology, numerals); Wiktionary, number list for Bikol Central; Central Bikol Wikipedia (sero, milyon, bilyon).
+// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary, and S. J. Greenhill, R. Blust and R. D. Gray, Austronesian Basic
+// Vocabulary Database (both CC BY 4.0, github.com/lexibank/acd and /abvd, read 2026-12-23): stress and glottal stop of the roots in [classes].
 // What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
 // careful texts), before a first vowel and between vowels. ty and ts of loans are t͡ʃ, dy is d͡ʒ, ly is ʎ, ny is n j.
 // h is kept (Naga); the Legazpi variety drops it.
@@ -10,6 +12,7 @@ gold = bcl_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
+numbers = tl
 minus = minus
 
 [classes]
@@ -18,6 +21,37 @@ C = b c d f g h j k l m n ñ p q r s t v w x y z
 P = b d ɡ k l m n ŋ ɲ p ɾ r s t h j w ʔ t͡s t͡ʃ d͡ʒ
 VP = a e ɛ i o u ə ɨ ɪ ʊ
 
+// roots with their stress, see [pre]; PX prefixes, SX suffixes
+PX = mag nag pag ma na ka maka naka mapa pinag pina pang mang nang i ipag pa taga
+SX = on hon an han ng
+VU = a e i o u
+VA = á é í ó ú
+VG = à è ì ò ù
+VH = â ê î ô û
+RF = abo abot agakak agom alangan alas aldawan alintataw aliwuswos alok amas ano antataro anting apa apog apos aray arnis asahan aso asod asog aswang ata ati atop atot ayaw badat bagas bagyo bahag bakbakan balad balaw balay balik balisong balo balod balos balyo banaba bangog bangos banog baog basog bato batok bias bibi bilas bilog bitik bitin bitis bubon bubong bubungan buganan bugok bugon bugrison buhis buhok buhukon buka bukas bukbokan buko bukobuko bulaw bulod bulong bunguran buni bunoan bunoon bunot buri burikbutikon burod busbuson busog buson butog dai dangdangon dangog dapan dapog darusdusan datong dikit duduwa dukot dulom dulos dungan dupa dusok gabaon gabok gabot gadot gadya gakudan gamot gatak gayak gibon girumdumon gugon gukon gunting gurang gusok haban hadam hadok hagok halat halaw halipot hamak hamis hanaw haruan hasok hatod hayopon hidam higot hilaw hiling hingkukuhon hinog hubad hugot hukay hukom hulogan hunat huri huros ian iba ibuga idas igang ikaanom ikaduwa ikapito ikatulo ikawalo ilakaw imat imon inay ingas ini inom ipahidam ipit isa isabit itaas itakod itangon itom itulod kaba kaban kabangisan kabasugan kabit kadkadan kadkadon kaduwaan kagat kagpito kaing kakaw kalan kali kaligtasan kalit kamagong kamkamon kamot kamuning kanap kanya kapinunan kapituan karay karos kasabay kasalan kasaysayan kaskasan kaskason katam katang katimbangan katok katubuan kawing kayab kiling kimay kinaskasan kino kitang kitkilat kudot kuko kukod kuno kuping kurot kusog kusot kuting labaw lagapak lagatik lagay lagong lahok lalangon laman lamaw lambanog lamoson languyan lanos laon laos latak lataw lawi lawod likod likos likudan lilip limasan limason lindongan lingawan lubos lubot lubungan lukob lumay lunit lunlunon luob luping lupis luwag luwas mabangis mabumbonan mabungaw madikloman magapat magbaton magbayo magbuga magbuhat magbungaw magbutas magdakop magdumon magdura magduwa maggakod maggubat maghangot maghawas maghayop maghilamon maginsakang magkabog magkakan magkikik magkilit magkupay magkurab maglaba maglabog maglabok maglakaw maglangoy maglapaw maglibak maglima maglimas maglimod maglingaw maglitik maglubang maglubong magluhod maglulon maglumpatan maglumpaton maglusot magpaduwa magpahidam magpait magpalong magpatod magpuhag magpuwas magrabot magsabat magsabay magsabunot magsagid magsakob magsalom magsama magsangaw magsapo magsaraw magsaysayan magsibot magsirip magsirob magsiyap magsukay magsulit magsungaw magsupot magtabas magtadak magtagboan magtaki magtakip magtakod magtakom magtanaw magtanok magtarip magtarok magtaros magtastas magtiris magtuay magtulod magtusok magtuwang magukas magwisik mahingsakit maisip makaanom makaapat makabutas makaduwa makakan makalima makamandagan makapito makatulo makawalo makidungan makilatan makilubong makisabay makiumat makubalan malaktawan malalang malamos manangsanggatos mandupa mangagat mangapot manggubat mani manok mapait mapatod mapintas mapudak mapuslitan masabatan masabit masagidan masalugsugan masampokan masilak masumpongan masurot mata mataon matay matulang matupok minasunod mohon namok namukon natong nguhod ngutngoton niyog padarusduson pagiriba paglubong pagong pagtatarok paitan pakakanon pakubkobon palakaw paling palongon palos panga pangat pantalan papudpodon paralaba parapuhag parok pasagutan pasan paspas pati patindogon patis patodon paypayan piga pikit pinangat pipingganan pira pirok pison pispis pituon piyak pukulan pula pulot puon purok puron pusit puspos putok putulon puwasan puyaton puyo rami rasok ribok rikas sabaton sabaw sabitan sabod sabogan sabsaban sabsabon sagisi sago sagop sahog sakang sakat sakay sakduon sakluton sakmalon salakab salog salop salsalon sana sanga sangay santikon sapin sarapang sarot sawa sayaw siid sikat sikoan sikop silakon simsimon singkamas singot sipak sipit siripan siripon sirom sisi sulog sulom sunod sunudan sunudon tabay tabokon tabon tabtabon tadoson tadtadan tadtadon taga tagiti tagob tagok takob takop takuri talaba talaga talaw talong tamad tambakon tanawon tangad tangoan tanog tanokon tanom taon tapilan tapon taripan tarom tastason tatao taunan tigang tigduwa tigpipito tiling timbangon timon tinapa tinga tingab tingadan tiyok tubo tubog tugtugon tukdoan tulay tuli tulisan tumbakon tungaw tunok turon tustos tutulo tuwad tuwas ubod udog ugat ugis ugom ulang ulit ulon uma unat ungis ungos unto uran usa utas uwak uway wagas wakas warak wisikan yadyadan yapit yapyapan
+RP = anoyon antataroon apostol atang bakol baol basol bawal bibingka biglaan bomba bukol bulation bulawan dao hadokan higotan hubadon hukayan ipil isago itil kagurangan kampi langitnon lungkas lusion magayon magbunot magbusogan magdaga magkaros magpukol magsago magsimba magsirang magsukol magtagal magurang makabusog maski matagal mauranan nabaha orden paluwagon pasuen pilayon pilion pinsan puonan sakayan sampok sirang tangga tangil tapal tikal tuboan
+RG = apo baka baliti bareta baya biga bilanggo bunganga buto buyo dalupani dato daya dila dita gugo hipa hiso hita hito hiwa ihi kawa kawali lagadi lako lawa liko luma luto magbawi magdapo maghubo magkasala maglapa magluha magnana magpaso magpatiti magpili magsila magsuko magtalubo makitabi manana mapaso mapili matalubo nato nguso nipa nito paho pali pana pugo puno puso sabali sala sawali silo sima suki sungka tabi tabo tama tampipi tawyo tisa titi toyo tubu turi tuto ugali uha unga
+RH = anta baba baha bakla banhi bigla bikaka buli bungi bungo busi butiki daga dana dapa dugo duko gapu gisi hababa hapdi harayo higda himsa itango itukdo langka lumpia lusi luwa madali magaba magama magbugto magbuno magdagsa magdali maggaba magina magnguya magpingki magpipi magrukmi magsubli magtahi magtampo magtingara magtupi makitagbo maliksi mama mangaba mangko mangsubli mapiga masapa masulo mataba matahi matanda matupi nangka nusaro padali pagtampo palapa pangbubo pano pinto puga pugi pupo puro puti rayo sira sukli sumpa taho takla tambo tanga tapo tiko timga tingga tubli tuldo tungka tuyo uli uto
+
+[pre]
+// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
+// The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (Bikol abó, abohón).
+0 > F / #{RF}_#
+0 > P / #{RP}_#
+0 > G / #{RG}_#
+0 > H / #{RH}_#
+0 > F / #{PX}?{RF}_{SX}?#
+0 > P / #{PX}?{RP}_{SX}?#
+0 > G / #{PX}?{RG}_{SX}?#
+0 > H / #{PX}?{RH}_{SX}?#
+G > P / _{SX}#
+H > F / _{SX}#
+F{SX} > {SX}F
+P{SX} > {SX}P
+{VU} > {VA} / _{C}*F# | _{C}*{VU}{C}*[PG]#
+{VU} > {VG} / _G#
+{VU} > {VH} / _H#
+[FPGH] > 0
 [map]
 a > a
 e > e
@@ -111,8 +145,18 @@ ly > ʎ / {V}_{V}
 0 > ʔ / #_{VP} | {VP}_{VP}
 
 [stress]
+// a closed penult leaves the stress to the last syllable: aldaw, bakla (97% of 273 such words with a last consonant in the
+// Austronesian Comparative Dictionary, 74% of 58 with a last vowel) ...
 final [o] / (j|ʎ)_n#
-penult / _{P}{P}
+final / d_d#
+final / (t͡ʃ|t͡s|d͡ʒ|ʎ)_[ptkbdɡmnjwlɾ]#
+// ... but not in loans, which end in a vowel: with e there, r, st, sp, nt or kt before it, or in -yo -ya -wa
+// (setyembre, barko, lista, tinta, hunyo, agwa)
+penult [e] / _{P}{P}+{VP}(ŋ|s)?#
+penult / _{P}{P}+[e](ŋ|s)?#
+penult / _(ɾ{P}|st|sp|nt|ntɾ|stɾ|kt){VP}(ŋ|s)?#
+penult / _{P}+[jw]{VP}(ŋ|s)?#
+final / {P}{P}_{P}*#
 final / _[lɾ]#
 penult
 
@@ -151,6 +195,21 @@ kami kamˈi
 kamo kamˈo
 sinda sindˈa
 dakula dakˈulaʔ
+// words the guide writes with a circumflex or a grave accent: a glottal stop the plain spelling leaves out
+bako bakˈoʔ
+kundi kundˈiʔ
+tano tˈaʔno
+gurano ɡuɾˈaʔno
+kinaban kinˈaʔban
+ama ʔamˈaʔ
+ina ʔinˈaʔ
+hiro hiɾˈoʔ
+dugi duɡˈiʔ
+luha lˈuhaʔ
+muta mˈutaʔ
+mati mˈatiʔ
+kalo kˈaloʔ
+gawi ɡˈawiʔ
 km kilomˈetɾo
 kg kˈilo
 
@@ -258,3 +317,13 @@ w = dobolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+km = kilometro
+m = metro
+cm = sentimetro
+mm = milimetro
+kg = kilo
+g = gramo
+l = litro

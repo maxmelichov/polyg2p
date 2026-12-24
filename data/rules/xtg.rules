@@ -3,7 +3,8 @@
 // Sounds: https://en.wikipedia.org/wiki/Gaulish : c is k, u or v before a vowel w, i before a vowel j, the vowels a e i o u long and short,
 // the diphthongs ai ei oi au ou eu, x before t the velar x (there also from labials and velars before s), the tau gallicum đ (ð, ꟈ)
 // the affricate ts, n ŋ before a velar. The page adds that b d g may have been voiceless lenis stops: read b d ɡ here.
-// Vowel length is not written. The page does not say where the stress is: none is written. Numbers are not read.
+// Vowel length is not written. The page does not say where the stress is: none is written. Numbers: 1 to 10 as in French Wikipedia "Gaulois (langue)", in part
+// reconstructed; larger ones digit by digit, with "zero", which is no Gaulish word. The page confirms the letter table and says that the place of the stress is not known.
 name = Gaulish
 alias = cel-gaulish
 script = Latn
@@ -72,3 +73,36 @@ z > z
 
 [stress]
 none
+
+[words]
+// u before a vowel after a consonant is w in these two; the letter table does not say it of other words
+petuares petwares
+suexs swexs
+
+[num]
+%main
+0: zero
+1: oinos
+2: duo
+3: treis
+4: petuares
+5: pempe
+6: suexs
+7: sextan
+8: oxtu
+9: nauan
+10: decan
+11: =%dig=
+%dig
+0: zero
+1: oinos
+2: duo
+3: treis
+4: petuares
+5: pempe
+6: suexs
+7: sextan
+8: oxtu
+9: nauan
+10/10: <%dig< zero
+11/10: <%dig< >%dig>

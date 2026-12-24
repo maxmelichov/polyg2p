@@ -1,0 +1,192 @@
+// Selee (Santrokofi, Sɛlɛɛ; Ghana), the spelling of the New Testament.
+// Source: Y. Agbetsoamedo, "Aspects of the Grammar and Lexicon of Sɛlɛɛ" (Stockholm 2014, su.diva-portal.org), section 2.1: consonants and the letters
+// that differ from their sounds (ky t͡ʃ, ny ɲ, nw ŋ, y j), vowels, nasal vowels, length, harmony, tone; numbers: A. Ring in Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), in letters.
+// The harmony of prefixes with the stem is written (o- or ɔ-). l is said d before i u, where d is written.
+// g v r h z stand in names and loans only and have their usual sounds. A nasal at the beginning of the word before a consonant is a syllable (the list has ǹk͡pé).
+// Not in the spelling: tone (four levels; the few written marks are read), and the nasal sound of vowels after m n ny nw other than ĩ ũ.
+// Hundreds and thousands above 2000 follow the pattern of 200 and 2000. No word for 0 and the million in the sources.
+// 0 and the numbers from a million are read in English; this is our choice, no source for the language says so.
+name = Selee
+alias = santrokofi sele-gh
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b d f g h k l m n p r s t v w y z
+T = 1 2 3 4 5
+
+[pre]
+[ͻᴐ] > ɔ
+[’ʼ‘`'] > 0
+á > a1
+à > a3
+ā > a2
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ē > e2
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ī > i2
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ō > o2
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ū > u2
+ǔ > u4
+û > u5
+ń > n1
+ḿ > m1
+ǹ > n3
+́ > 1
+̀ > 3
+̄ > 2
+̌ > 4
+̂ > 5
+a1a1 > aa1
+a1a > aa1
+a2a2 > aa2
+a2a > aa2
+a3a3 > aa3
+a3a > aa3
+e1e1 > ee1
+e1e > ee1
+e2e2 > ee2
+e2e > ee2
+e3e3 > ee3
+e3e > ee3
+ɛ1ɛ1 > ɛɛ1
+ɛ1ɛ > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ2ɛ > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ3ɛ > ɛɛ3
+i1i1 > ii1
+i1i > ii1
+i2i2 > ii2
+i2i > ii2
+i3i3 > ii3
+i3i > ii3
+o1o1 > oo1
+o1o > oo1
+o2o2 > oo2
+o2o > oo2
+o3o3 > oo3
+o3o > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ1ɔ > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ2ɔ > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ3ɔ > ɔɔ3
+u1u1 > uu1
+u1u > uu1
+u2u2 > uu2
+u2u > uu2
+u3u3 > uu3
+u3u > uu3
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+- > 0
+a > a
+aa > aː
+ã > ã
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ̃ > ɛ̃
+i > i
+ii > iː
+ĩ > ĩ
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ̃ > ɔ̃
+u > u
+uu > uː
+ũ > ũ
+ny > ɲ
+nw > ŋ
+n > n̩ / #_{C} | #_#
+m > m̩ / #_{C} | #_#
+b > b
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ky > t͡ʃ
+v > v
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: onwii
+2: ɔnyɔ
+3: otiɛ
+4: ɔna
+5: ɔnɔɔ
+6: okuɔ
+7: kuɛnsĩ
+8: ɔnɛ
+9: naasĩ
+10: lefosi
+11: lefosi >%o>
+20: afosi <%a<[ >%o>]
+100: kɔlafa[ >>]
+200: alafa <%a<[ >>]
+1000: kakpe[ >>]
+2000: nkpe <%n<[ >>]
+1000000: =%none=
+%o
+1: =%card=
+7: okuɛnsĩ
+8: ɔnɛ
+9: ɔnaasĩ
+%a
+2: anyɔ
+3: atiɛ
+4: ana
+5: anɔɔ
+6: akua
+7: akuɛnsĩ
+8: anɛ
+9: anaasĩ
+10: =%card=
+%n
+2: nnyɔ
+3: =%a=

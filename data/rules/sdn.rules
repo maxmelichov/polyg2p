@@ -1,0 +1,207 @@
+// Gallurese (gadduresu; northern Sardinia).
+// Sources, read 2026-12-23: https://it.wikipedia.org/wiki/Lingua_gallurese (letters with sounds: chj c, ghj ɟ, dd ɖː; for c before e i and sgi the page has the letters without a sound, and t͡ʃ ʒ are ours; -v- lost, rt written lt; au is one syllable); https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/GadduresuSardinian.htm
+// (R. Bolognesi, P. Muzzetto: 1 to 30, the tens, 100, 200, 1000, 2000 in IPA with stress). All else as in sdc.rules (Sassarese), z and gl among them.
+// Stress: the written accent, else the penult. é ó are closed, è ò open; a stressed e o without an accent is read open, e before n + consonant closed: from the number words, our reading.
+// Numbers: 300 to 900 are built like 200, and thousands like 2000: our guess. No word for zero was found. 0 is read in Italian; this is our choice, no source for the language says so.
+name = Gallurese
+alias = gadduresu sdn-it
+script = Latn
+numbers = it
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u à è é ì í ò ó ù ú
+A = a e o u à è é ò ó ù ú
+C = b c d f g h j k l m n p q r s t v w x z
+F = e i è é ì í
+
+[pre]
+// the number words lose their accent before centu and milia
+é > e / _centu | _milia
+ù > u / _ndici(centu|milia)
+ó > o / d_dici(centu|milia) | catt_ldici(centu|milia)
+é > e / _dici(centu|milia)
+ì > i / ch_ndici(centu|milia)
+' > 0
+
+[map]
+a > a
+à > ˈa
+á > ˈa
+b > b
+c > k
+c > t͡ʃ / _{F}
+ci > t͡ʃ / _{A}
+cc > kk
+cc > tt͡ʃ / _{F}
+cci > tt͡ʃ / _{A}
+ch > k
+cch > kk
+chj > c
+cchj > cc
+ghj > ɟ
+gghj > ɟɟ
+d > d
+dd > ɖɖ
+ddh > ɖɖ
+e > e
+è > ˈɛ
+é > ˈE
+f > f
+g > ɡ
+g > d͡ʒ / _{F}
+gi > d͡ʒ / _{A}
+gg > ɡɡ
+gg > dd͡ʒ / _{F}
+ggi > dd͡ʒ / _{A}
+gh > ɡ
+ggh > ɡɡ
+gn > ɲɲ / {V}_
+gn > ɲ
+gl > ʎʎ / {V}_i
+gl > ʎ / _i
+gli > ʎʎ / {V}_{A}
+gli > ʎ / _{A}
+h > 0
+i > i
+i > i / #{C}_{A}# | #{C}{C}_{A}#
+i > j / {C}_{A} | {V}_{V} | #_{A}
+ì > ˈi
+í > ˈi
+j > j
+k > k
+l > l
+m > m
+n > n
+o > o
+ò > ˈɔ
+ó > ˈO
+p > p
+q > k
+r > r
+s > s
+ŝ > s
+s > z / {V}_{V} | _[bdgmnvlr]
+ss > ss
+sc > ʃʃ / {V}_{F}
+sc > ʃ / _{F}
+sci > ʃʃ / {V}_{A}
+sci > ʃ / _{A}
+sg > ʒ / _{F}
+sgi > ʒ / _{A}
+t > t
+u > u
+u > w / q_ | g_{V} | a_{C}
+ù > ˈu
+ú > ˈu
+v > v
+w > w
+x > ks
+y > i
+z > t͡s
+z > dd͡z / {V}_{V}
+z > dd͡z / {V}_[rl]
+zz > tt͡s
+
+[post]
+n > ŋ / _[kɡ]
+
+[stress]
+penult
+
+[final]
+ˈe > ˈɛ
+ˈɛ > ˈe / _(n|ŋ)(t|d|k|ɡ|t͡s|d͡z|t͡ʃ|d͡ʒ)
+ˈo > ˈɔ
+E > e
+O > o
+
+[num]
+%spellout
+1: unu
+2: dui
+3: tré
+4: cattru
+5: cincu
+6: sei
+7: setti
+8: ottu
+9: noi
+10: deci
+11: ùndici
+12: dódici
+13: trédici
+14: cattóldici
+15: chìndici
+16: sédici
+17: diciassetti
+18: diciottu
+19: diciannoi
+20: vinti
+21: vintunu
+22: vinti>%u>
+28: vintottu
+29: vintinoi
+30: <%t<
+31: <%v<unu
+32: <%t<>%u>
+38: <%v<ottu
+39: <%t<>%u>
+40: <%t<
+41: <%v<unu
+42: <%t<>%u>
+48: <%v<ottu
+49: <%t<>%u>
+50: <%t<
+51: <%v<unu
+52: <%t<>%u>
+58: <%v<ottu
+59: <%t<>%u>
+60: <%t<
+61: <%v<unu
+62: <%t<>%u>
+68: <%v<ottu
+69: <%t<>%u>
+70: <%t<
+71: <%v<unu
+72: <%t<>%u>
+78: <%v<ottu
+79: <%t<>%u>
+80: <%t<
+81: <%v<unu
+82: <%t<>%u>
+88: <%v<ottu
+89: <%t<>%u>
+90: <%t<
+91: <%v<unu
+92: <%t<>%u>
+98: <%v<ottu
+99: <%t<>%u>
+100: centu[ >>]
+200: duigentu[ >>]
+300: <<centu[ >>]
+1000: middi[ >>]
+2000: <<milia[ >>]
+1000000: =%none=
+%u
+1: =%spellout=
+6: ŝei
+7: ŝetti
+8: =%spellout=
+%t
+3: trenta
+4: coranta
+5: cincanta
+6: sessanta
+7: settanta
+8: ottanta
+9: noanta
+%v
+3: trent
+4: corant
+5: cincant
+6: sessant
+7: settant
+8: ottant
+9: noant

@@ -1,0 +1,185 @@
+// Lunda, Chilunda (Zambia, Angola, Democratic Republic of the Congo), the orthography approved in Zambia.
+// Sources: French Wikipedia "Lunda (langue)" (alphabet, ñ or ŋ) and "Orthographe des langues de Zambie" (table of letter values);
+// Wikipedia "Lunda language" (phonology after Kawasha 2003); B. Kawasha, "Imbrication Patterns of Lunda", 2021 (ch = t͡ʃ, zh = ʒ, ny = ɲ).
+// ng' is typed for ñ. Doubled vowels are long. Not in the spelling: tone.
+// ph is a letter of the alphabet without a stated value; the phonology has one voiceless labial stop and no aspirates, so it is read p.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lunda" (B. Kawasha),
+// built on five; 300 to 900 with the prefix ji- of 200, 60 to 90 thousand like the tens.
+// No source at hand gives the million.
+// Zero: no word in the sources, the English one is read.
+// 51, 501, 5,001, the numbers that end in them and those above 10,000 are read in English; this is our choice, no source for the language says so.
+name = Lunda
+alias = lun-zm lun-ao chilunda ndembu
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+ng' > ŋ
+ñ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋɡ
+ny > ɲ
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ph > p
+zh > ʒ
+ŋ > ŋ
+m > ɱ / _[fv]
+n > ŋ / _[kq]
+' > 0
+
+[stress]
+none
+
+[words]
+zero zˈɪɹoʊ
+
+[num]
+%spellout
+0: zero
+1: kamu
+2: kayedi
+3: kasatu
+4: kawana
+5: katanu
+6: katanu nakamu
+7: katanu nakayedi
+8: katanu nakasatu
+9: katanu nakawana
+10: ikumi[ na>>]
+20: makumi <%a<[ na>>]
+51: =%none=
+52: makumi <%a<[ na>>]
+60/10: makumi <%a<[ na>>]
+100: nkulakaji[ na >>]
+200: inkulakaji <%ji<[ na >>]
+501: =%none=
+502: inkulakaji <%ji<[ na >>]
+600/100: inkulakaji <%ji<[ na >>]
+1000: ikombakaji[ na >>]
+2000: makombakaji <%a<[ na >>]
+5001: =%none=
+5002: makombakaji <%a<[ na >>]
+6000/1000: makombakaji <%a<[ na >>]
+10001: =%none=
+%a
+1: kamu
+2: ayedi
+3: asatu
+4: awana
+5: atanu
+6: atanu nakamu
+7: atanu nayedi
+8: atanu nasatu
+9: atanu nawana
+10: =%spellout=
+%ji
+1: kamu
+2: jiyedi
+3: jisatu
+4: jiwana
+5: jitanu
+6: jitanu nakamu
+7: jitanu nayedi
+8: jitanu nasatu
+9: jitanu nawana
+10: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

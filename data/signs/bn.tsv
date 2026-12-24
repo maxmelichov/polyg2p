@@ -1,0 +1,56 @@
+# Bengali (bn). `{}` = place of the number. CLDR = CLDR 48 bn.xml; bnwiki = Bengali Wikipedia (first part of the dump 2026-12).
+# NOTE for the program: a hyphen before Bengali digits is dropped: "-৫ ডিগ্রি" is read as plus five today (−12 is right).
+pm	যোগ বিয়োগ	names of the two operations; plus and minus of a value are read প্লাস, মাইনাস: doubtful which is said more	CLDR annotation যোগ-বিয়োগ
+ge	{} এর চেয়ে বড় বা সমান	said after the number; এর may be joined (আঠারোর)	bnwiki "-এর চেয়ে বড় বা সমান"; CLDR annotation
+le	{} এর চেয়ে ছোট বা সমান	said after the number	bnwiki "-এর চেয়ে ছোট বা সমান"; CLDR annotation তার চেয়ে কম বা সমান
+gt	{} এর চেয়ে বড়	with quantities বেশি	bnwiki (as ge)
+lt	{} এর চেয়ে ছোট	with quantities কম	bnwiki (as le); CLDR annotation তার চেয়ে কম
+ne	সমান নয়		CLDR annotation
+approx	প্রায়	before the number	bnwiki "প্রায় ২৪ কোটি"
+times	গুণ		CLDR annotation গুণচিহ্ন
+times_dim	গুণ	no example with the word found: doubtful	CLDR annotation
+div	ভাগ		CLDR annotation
+eq	সমান		CLDR annotation সমান চিহ্ন
+plus	প্লাস	in sums যোগ	CLDR annotation যোগ চিহ্ন; program
+minus	মাইনাস		bnwiki "মাইনাস ৬৯ দশমিক ৮ ডিগ্রি সেলসিয়াসে"
+minus_temp	মাইনাস {}	extra key; "হিমাঙ্কের নিচে" is said without a sign	bnwiki "মাইনাস ৬৯ দশমিক ৮ ডিগ্রি"
+hash	নম্বর		program (নং); bnwiki "নম্বর"
+percent	শতাংশ		CLDR units
+permille	প্রতি হাজারে {}	the CLDR word প্রতি মাইল is wrong	bnwiki "হাজারে ৫৩ জন"
+degc	ডিগ্রি সেলসিয়াস		CLDR units; bnwiki
+degf	ডিগ্রি ফারেনহাইট		CLDR units; bnwiki
+deg	ডিগ্রি		CLDR annotation
+at	অ্যাট		CLDR annotation অ্যাট-চিহ্ন
+amp	এবং		program
+slash	স্ল্যাশ	in src/codes.rs already	CLDR annotation
+underscore	আন্ডারস্কোর	in src/codes.rs already; CLDR লো লাইন	program
+dot	ডট		bnwiki "ডট কম"
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone	bnwiki "২–১ ব্যবধানে" (no word written)
+range	{} থেকে {}		bnwiki "২৮৫ থেকে ২৯৩টি"
+range_date	{} থেকে {}		bnwiki "১৯৪৭ থেকে ১৯৫২"
+sq2	বর্গমিটার		CLDR units
+cube	ঘনমিটার	CLDR কিউবিক মিটার	program
+decimal	দশমিক		bnwiki "৬৯ দশমিক ৮"
+thousands	,	groups 3-2-2	CLDR numbers bn
+date_order	dmy		CLDR dates bn
+date_form	{day_ord} {month}[ {year}]	the day has forms of its own: 1 পয়লা, 2 দোসরা, 3 তেসরা, 4 চৌঠা, 5-18 with -ই, 19-31 with -এ	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"; CLDR d MMMM, y is the written pattern
+months	জানুয়ারি;ফেব্রুয়ারি;মার্চ;এপ্রিল;মে;জুন;জুলাই;আগস্ট;সেপ্টেম্বর;অক্টোবর;নভেম্বর;ডিসেম্বর		CLDR dates bn
+weekdays	রবি=রবিবার;সোম=সোমবার;মঙ্গল=মঙ্গলবার;বুধ=বুধবার;বৃহস্পতি=বৃহস্পতিবার;শুক্র=শুক্রবার;শনি=শনিবার		CLDR dates bn
+time_full	{h}টা	the ending is written onto the number	bnwiki "সকাল ৯টা"
+time_form	{h}টা {m} মিনিট		bnwiki "টা ৩০ মিনিটে"
+time_zero	unknown		
+hour_word	টা;টায়;মিনিট		bnwiki
+duration_form	{h} ঘণ্টা {m} মিনিট		CLDR units bn (ঘণ্টা)
+half	আধা		program
+quarter	এক চতুর্থাংশ		program
+threequarter	তিন চতুর্থাংশ		program
+number_abbr	নং=নম্বর		program
+abbr	খ্রি.পূ.=খ্রিস্টপূর্ব;খ্রি.=খ্রিস্টাব্দ;কি.মি.=কিলোমিটার;মো.=মোহাম্মদ	Right: ডা. ড. পৃ.	CLDR eras bn; bnwiki "কিলোমিটার"
+million_abbr	bn=বিলিয়ন;M=মিলিয়ন	CLDR has 100 কোটি and 10 লাখ	bnwiki "বিলিয়ন মার্কিন ডলার", "মিলিয়ন মার্কিন ডলার"
+ext_said	unknown		
+range_cue	পৃষ্ঠা;অধ্যায়;নং		ordinary words of the language
+ratio_cue	অনুপাত;স্কেল		bnwiki "অনুপাত ১০০:১০০"
+date_cue	তারিখ;তারিখে		ordinary word of the language; program
+time_cue	সকাল;দুপুর;বিকাল;সন্ধ্যা;রাত		bnwiki "সকাল ৯টা"

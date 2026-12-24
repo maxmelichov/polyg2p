@@ -1,0 +1,14 @@
+# type	input	expected text	source
+1	5 ± 2	পাঁচ যোগ বিয়োগ দুই	CLDR annotation যোগ-বিয়োগ
+1	≤ 30	ত্রিশ এর চেয়ে ছোট বা সমান	bnwiki "-এর চেয়ে ছোট বা সমান"; CLDR annotation তার চেয়ে কম বা সমান
+1	> 10	দশ এর চেয়ে বড়	bnwiki (as ge)
+2	31/12	একত্রিশে ডিসেম্বর	bnwiki "একুশে ফেব্রুয়ারি", "পয়লা মে", "পনেরোই আগস্ট"
+3	12:15	বারোটা পনেরো মিনিট	bnwiki "টা ৩০ মিনিটে"
+4	25,000	পঁচিশ হাজার	CLDR numbers bn; number words of the program
+5	3-2 গোলে জয়	তিন দুই গোলে জয়	bnwiki "২–১ ব্যবধানে" (no word written)
+6	E-30-B	E ত্রিশ B	number words of the program; hyphen silent
+7	020 881 4406	শূন্য দুই শূন্য আট আট এক চার চার শূন্য ছয়	digit by digit; digit words of the program
+8	name@site.co.uk	name অ্যাট site ডট co ডট uk	CLDR annotation অ্যাট-চিহ্ন; bnwiki "ডট কম"
+9	1/4	এক চতুর্থাংশ	program
+10	খ্রি.	খ্রিস্টাব্দ	CLDR eras bn; bnwiki "কিলোমিটার"
+11	5 জন	পাঁচ জন	program

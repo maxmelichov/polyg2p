@@ -1,7 +1,8 @@
 // Makassarese (basa Mangkasaraʼ), Latin spelling with ʼ for the glottal stop; k at the end (the Indonesian-like spelling) is ʔ too.
-// Sources: Wikipedia "Makasar language" (after Jukes: sounds, syllables, stress); omniglot.com, numbers in Makassarese.
+// Sources: Wikipedia "Makasar language" (after Jukes: sounds, syllables, stress); numbers: Wiktionary, number list for Makasar (ruampulo,
+// ruambilanngang, ruassaʼbu); zero and juta: UniNum (Ritchie et al. 2019, CC BY 4.0).
 // Double consonants are long; c, j are the palatal stops c, ɟ; nc, nj are ɲc, ɲɟ. A grave or acute accent is a stress mark. Stress on the
-// penult; on the third-last syllable in words whose last syllable is the echo of a last s, l, r (ótereʼ, bótoloʼ, rántasaʼ).
+// penult, counted without the endings mako pako jako, makiʼ pakiʼ jakiʼ (naiʼmako); on the third-last syllable in words whose last syllable is the echo of a last s, l, r (ótereʼ, bótoloʼ, rántasaʼ).
 name = Makassarese
 alias = makasar makassar mak-id
 script = Latn
@@ -87,6 +88,8 @@ tt > tː
 iy > i / _[aeo]
 
 [stress]
+// the endings -mako -pako -jako, -makiʼ -pakiʼ -jakiʼ (aspect + person) do not count: naiʼmako
+-4 / _{*}*[mpɟ]ako# | _{*}*[mpɟ]akiʔ#
 antepenult / _{K}+a[slr]aʔ# | _{K}+e[slr]eʔ# | _{K}+i[slr]iʔ# | _{K}+o[slr]oʔ# | _{K}+u[slr]uʔ#
 penult
 
@@ -109,15 +112,13 @@ kg kˈilo
 8: sagantuju
 9: salapang
 10: sampulo[ >%n>]
-20: <%c< pulo[ >%n>]
-100: sibilanngang[ >%m>]
-200: <%c< bilanngang[ >%m>]
-1000: sisaʼbu[ >%m>]
-2000: <%c< saʼbu[ >%m>]
-1000000: sijuta[ >%m>]
-2000000: <%c< juta[ >%m>]
+20: <%p<pulo[ >%n>]
+100: <%p<bilanngang[ >%n>]
+1000: <%s<saʼbu[ >%n>]
+10000/1000: << saʼbu[ >%n>]
+1000000: seʼre juta[ >%n>]
+2000000: << juta[ >%n>]
 %n
-0: nolo
 1: asseʼre
 2: anrua
 3: antallu
@@ -127,20 +128,27 @@ kg kˈilo
 7: antuju
 8: assagantuju
 9: assalapang
-%m
-0: =%main=
-%c
-0: nolo
-1: si
-2: ruang
-3: tallung
-4: patang
-5: limang
-6: annang
-7: tujung
-8: sagantujung
-9: salapang
 10: =%main=
+%p
+1: si
+2: ruam
+3: tallum
+4: patam
+5: limam
+6: annam
+7: tuju
+8: sagantuju
+9: salapam
+%s
+1: si
+2: ruas
+3: tallus
+4: patas
+5: limas
+6: annas
+7: tuju
+8: sagantuju
+9: salapas
 
 [symbols]
 % = parasèng
@@ -176,3 +184,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

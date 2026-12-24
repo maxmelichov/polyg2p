@@ -4,11 +4,14 @@
 // Notation: tones after the syllable: -t ˥, -x ˧˦, no letter ˧, -p ˨˩. e is ɯ, y ɨ, ie ɛ, uo ɔ; the tight ur and yr have the
 // creaky mark (ṵ ɨ̰). u and y are fricative vowels, which is not written.
 // The mark ꀕ repeats the syllable before it.
+// 0 is read in Mandarin; this is our choice, no source for the language says so.
 name = Nuosu
 alias = iii
 script = Yiii
 thousands = ,
-status = unmeasured
+numbers = zh
+status = indicative
+gold = wikt_ii
 
 [pre]
 ꀕ > ꀀ / ꀀ_
@@ -2344,3 +2347,23 @@ status = unmeasured
 
 [stress]
 none
+
+[num]
+// 1 to 12: en.wikipedia.org "Nuosu language", Numbers (12 also in the name of the month in Unicode CLDR, which has ꊯꊪ for 11); tens, 100 and 1000: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sichuan Yi",
+// the letters for 100 and 1000 after en.wiktionary.org. The rest after a hundred or a thousand is set behind it and 10,000 is ten thousands: no source gives them.
+1: ꋍ
+2: ꑍ
+3: ꌕ
+4: ꇖ
+5: ꉬ
+6: ꃘ
+7: ꏃ
+8: ꉆ
+9: ꈬ
+10: ꊰ[>>]
+12: ꊰꑋ
+13: ꊰ>>
+20: <<ꊰ[>>]
+100: <<ꉐ[>>]
+200: <<ꉐ[>>]
+1000: <<ꄙ[>>]

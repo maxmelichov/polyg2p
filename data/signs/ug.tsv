@@ -1,0 +1,21 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	كۆپەيتىش	name of the operation	CLDR 50 common/annotations/ug.xml
+div	بۆلۈش	name of the operation	CLDR 50 common/annotations/ug.xml
+eq	تەڭ		data/rules/ug.rules
+plus	قوشۇ	CLDR: قوشۇش	data/rules/ug.rules
+minus	مىنۇس	ئېلىش is 'subtraction'	data/rules/ug.rules
+hash	نومۇر		data/rules/ug.rules
+percent	پىرسەنت		data/rules/ug.rules
+degc	سېلسىيە گرادۇس		CLDR 50 common/main/ug.xml
+degf	فارېنگېيت گرادۇس		CLDR 50 common/main/ug.xml
+deg	گرادۇس		data/rules/ug.rules
+amp	ۋە	'and' is English	data/rules/ug.rules
+sq2	كۋادرات مېتىر		CLDR 50 common/main/ug.xml
+decimal	پۈتۈن		data/rules/ug.rules
+date_order	dmy	from the long pattern	CLDR 50 common/main/ug.xml
+date_form	[{year}-يىلى ]{day_ord} {month}	the hyphen of 22-دېكابىر is the ordinal; the year first	CLDR 50 common/main/ug.xml; ug.wikipedia.org, running text
+months	يانۋار;فېۋرال;مارت;ئاپرېل;ماي;ئىيۇن;ئىيۇل;ئاۋغۇست;سېنتەبىر;ئۆكتەبىر;نويابىر;دېكابىر		CLDR 50 common/main/ug.xml
+weekdays	دۈ|د=دۈشەنبە;سە|س=سەيشەنبە;چا|چ=چارشەنبە;پە|پ=پەيشەنبە;جۈ|ج=جۈمە;شە|ش=شەنبە;يە|ي=يەكشەنبە		CLDR 50 common/main/ug.xml
+usd	دوللار	CLDR: ئامېرىكا دوللىرى	data/rules/ug.rules
+eur	ياۋرو		CLDR 50 common/main/ug.xml; data/rules/ug.rules
+gbp	فوندستېرلىڭ	CLDR: ئەنگلىيە فوند سىتېرلىڭى	data/rules/ug.rules

@@ -1,0 +1,56 @@
+# Thai (th). `{}` = place of the number. CLDR = CLDR 48 th.xml; thwiki = Thai Wikipedia (articles named, and the first part of the dump 2026-12).
+pm	บวกลบ	CLDR annotation บวกหรือลบ (plus or minus)	CLDR annotation; thwiki "บวกลบ"
+ge	มากกว่าหรือเท่ากับ		thwiki อสมการ; CLDR annotation
+le	น้อยกว่าหรือเท่ากับ		thwiki อสมการ; CLDR annotation
+gt	มากกว่า		thwiki อสมการ; CLDR annotation
+lt	น้อยกว่า		thwiki อสมการ; CLDR annotation
+ne	ไม่เท่ากับ		CLDR annotation
+approx	ประมาณ	before the number	thwiki "ประมาณ 8"
+times	คูณ		CLDR annotation
+times_dim	คูณ		thwiki "2 เมตร คูณ 0.60 เมตร"
+div	หาร		CLDR annotation
+eq	เท่ากับ		CLDR annotation
+plus	บวก		CLDR annotation
+minus	ลบ		CLDR annotation
+minus_temp	ติดลบ {}	extra key; ลบ is right too	thwiki "อากาศหนาวติดลบ"
+hash	หมายเลข		thwiki "หมายเลข 1"
+percent	เปอร์เซ็นต์		CLDR units
+permille	ต่อหนึ่งพัน	also เปอร์มิลล์	CLDR annotation; CLDR units เปอร์มิลล์
+degc	องศาเซลเซียส		CLDR units
+degf	องศาฟาเรนไฮต์		CLDR units; thwiki
+deg	องศา		CLDR annotation
+at	แอท		CLDR annotation แอทไซน์
+amp	และ		CLDR annotation เครื่องหมายและ
+slash	ทับ	in src/codes.rs already	thwiki เครื่องหมายทับ: "อ่านว่า ทับ"
+underscore	ขีดล่าง	in src/codes.rs already	thwiki "เครื่องหมายขีดล่าง"
+dot	จุด	in web addresses ดอต	program
+dot_web	ดอต	extra key	thwiki "ดูดาวดอตคอม"
+dash	-	silent; ขีด when it must be said	
+colon_scale	ต่อ	1:25 is read as a time	thwiki "4 ต่อ 1,000 คน"
+colon_score	ต่อ		thwiki "63 ต่อ 65 เสียง"
+range	{} ถึง {}		thwiki "2,000 ถึง 1,800"
+range_date	{} ถึง {}		thwiki "1952 ถึง 1990"
+sq2	ตารางเมตร		CLDR units
+cube	ลูกบาศก์เมตร		CLDR units
+decimal	จุด		program
+thousands	,		CLDR numbers th (root)
+date_order	dmy		CLDR dates th
+date_form	{d} {month}[ {year}]	before it วันที่ in running text	CLDR dates th
+months	มกราคม;กุมภาพันธ์;มีนาคม;เมษายน;พฤษภาคม;มิถุนายน;กรกฎาคม;สิงหาคม;กันยายน;ตุลาคม;พฤศจิกายน;ธันวาคม		CLDR dates th
+weekdays	unknown	CLDR: จันทร์ … without วัน; the one-letter forms จ. อ. พ. are also other abbreviations	CLDR dates th
+time_full	{h} นาฬิกา		program
+time_form	{h} นาฬิกา {m} นาที		program; thwiki "18.15 น."
+time_zero	ศูนย์นาฬิกา {m} นาที		program
+hour_word	น.;นาฬิกา		thwiki "22:00 น."
+duration_form	{h} ชั่วโมง {m} นาที		CLDR units th
+half	ครึ่ง		program
+quarter	เศษหนึ่งส่วนสี่		program
+threequarter	เศษสามส่วนสี่		program
+number_abbr	-	เลขที่, หมายเลข are written in full	
+abbr	ม.ค.=มกราคม;ก.พ.=กุมภาพันธ์;มี.ค.=มีนาคม;เม.ย.=เมษายน;พ.ค.=พฤษภาคม;มิ.ย.=มิถุนายน;ก.ค.=กรกฎาคม;ส.ค.=สิงหาคม;ก.ย.=กันยายน;ต.ค.=ตุลาคม;พ.ย.=พฤศจิกายน;ธ.ค.=ธันวาคม;กม.=กิโลเมตร;รศ.=รองศาสตราจารย์;ดร.=ดอกเตอร์	ก.ม., กม. alone, ดร. after another title	CLDR dates th (short months), units th
+million_abbr	bn=พันล้าน;M=ล้าน		CLDR numbers th (long)
+ext_said	unknown		
+range_cue	หน้า;บท;ข้อ;มาตรา		ordinary words of the language
+ratio_cue	อัตราส่วน;มาตราส่วน;สัดส่วน		thwiki อัตราส่วน
+date_cue	วันที่		ordinary word of the language
+time_cue	เวลา		thwiki "เมื่อเวลา 18.15 น."

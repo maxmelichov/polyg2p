@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	und		CLDR 50 common/main/wae.xml
+thousands	'		CLDR 50 common/main/wae.xml
+date_order	dmy	from the long pattern	CLDR 50 common/main/wae.xml
+months	unknown	CLDR: Jenner;Hornig;Märze;Abrille;Meije;Bráčet;Heiwet;Öigšte;Herbštmánet;Wímánet;Wintermánet;Chrištmánet; a letter that the rule file does not read	CLDR 50 common/main/wae.xml
+weekdays	unknown	CLDR: Män=Mäntag;Ziš=Zištag;Mit=Mittwuč;Fró=Fróntag;Fri=Fritag;Sam=Samštag;Sun=Sunntag; a letter that the rule file does not read	CLDR 50 common/main/wae.xml
+duration_form	{h} stunde {m} minüte	hour forms: one|other stund|stunde; minute forms: one|other minüta|minüte	CLDR 50 common/main/wae.xml
+usd	Dollar		CLDR 50 common/main/wae.xml
+eur	Euro		CLDR 50 common/main/wae.xml
+gbp	Pfund		CLDR 50 common/main/wae.xml

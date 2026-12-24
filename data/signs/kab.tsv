@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	d		data/rules/kab.rules
+percent	ɣef meyya		data/rules/kab.rules
+amp	d		data/rules/kab.rules
+decimal	ticert		data/rules/kab.rules
+date_order	dmy		CLDR 50 common/main/kab.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Yennayer;Fuṛar;Meɣres;Yebrir;Mayyu;Yunyu;Yulyu;Ɣuct;Ctembeṛ;Tubeṛ;Nunembeṛ;Duǧembeṛ		CLDR 50 common/main/kab.xml
+abbr	snd. T.Ɛ=send talalit n Ɛisa;sld. T.Ɛ=seld talalit n Ɛisa	eras	CLDR 50 common/main/kab.xml
+usd	idularen		data/rules/kab.rules
+eur	uṛu		CLDR 50 common/main/kab.xml; data/rules/kab.rules
+gbp	Apund Aglizi		CLDR 50 common/main/kab.xml

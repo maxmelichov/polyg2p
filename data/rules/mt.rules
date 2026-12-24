@@ -1,5 +1,7 @@
 // Maltese (standard). Letter values written from general knowledge, no source opened; checked against the dev part of
 // mlt_latn_broad. Number words: CLDR rbnf (Unicode licence).
+// Numbers before a noun (mitt, tmien, ħdax-il; plural after 2 to 10 and 102 to 110, singular after 11 and more): R. Fabri,
+// "The syntax of numerals in Maltese" (1994), table 3, and "Grammatical agreement in Maltese", ex. 8.
 // għ and h are silent: they lengthen the vowel next to them, make a glide between vowels, and are ħ at the end of a word;
 // the pharyngeal colour of the vowels (older speech) is not written. Obstruents agree in voice and are voiceless at the end.
 // Not in the spelling: vowel length and stress (from the word shape: final iC uC are long, open penults of a i o u are long),
@@ -40,9 +42,12 @@ għh > ħħ
 għ > ħ / _#
 h > ħ / _#
 għ > ʕ
+// the ending of 11 to 19 before a noun has no stress (sittax-il sɪttˈaːʃɪl)
+il > Il / ax-_#
 
 [map]
 - > -
+I > I
 a > a
 e > ɛ
 i > ɪ
@@ -93,7 +98,10 @@ iʼ > ɪ
 uʼ > u
 
 [post]
-// għi, għu
+// għi, għu: ɛj, ɔw; the ending -għu aw (jistgħu jɪstaw; aw or ow in Wikipedia "Maltese language", Phonology)
+// (W: the w of that ending, which has no stress: jistgħu jˈɪstaw, Wiktionary)
+ʕu > aW / {V}{C}*_#
+ʕu > aw / {V}{C}*_ʃ#
 ɛʕɪ > ɛː
 ʕɪj > ɛjj
 ʕɪ > ɛj
@@ -123,6 +131,7 @@ a > ˈaː / #{C}*_{C}# | -{C}*_{C}#
 ɔ > ˈɔː / #{C}*_{C}# | -{C}*_{C}#
 {A} > ˈ{AL} / #{C}*[ʕh]?_# | -{C}*[ʕh]?_#
 u > ˈuː / #{C}*_# | -{C}*_#
+a > ˈaː / _ʃ-Il#
 ɪ > ˈiː / _{C}#
 u > ˈuː / _{C}#
 a > ˈaː / {V}{C}+(u|ɪ|ɔ|ɛ){C}+_[rt]# | ɔ{C}_[rt]# | u{C}+_[bdfɡlmnprst]# | t_ʃ# | (l|{CS})j_[nrt]# | (u|ɛ|ɪ){C}{C}_n#
@@ -137,6 +146,7 @@ a > ˈaː / {V}{C}+(u|ɪ|ɔ|ɛ){C}+_[rt]# | ɔ{C}_[rt]# | u{C}+_[bdfɡlmnprst]# 
 penult
 
 [final]
+W > w
 // a long vowel is stressed or short
 %{SL} > {S}
 %ɪː > ɪ
@@ -153,6 +163,7 @@ iː > ɪː / _(ʔ|ħ)
 ʕ > 0
 h > 0
 - > 0
+I > ɪ
 d͡ʒ > d / _d͡ʒ
 t͡ʃ > t / _t͡ʃ
 t͡s > t / _t͡s
@@ -244,17 +255,18 @@ il l iċ id in ir is it ix iż iz lil bil fil mill sal mal tal għal għall bħa
 100: mitt
 101: mija u >>
 200: mitejn[ u >>]
-300: <%m< mija[ u >>]
-1000: elf[ >%u>]
-2000: elfejn[ >%u>]
-3000: <%t< elef[ >%u>]
-11000/1000: <%m< elf[ >%u>]
-1000000: miljun[ >%u>]
-2000000: <%m< miljuni[ >%u>]
-11000000/1000: <%m< miljun[ >%u>]
-1000000000: biljun[ >%u>]
-2000000000: <%m< biljuni[ >%u>]
-11000000000/1000: <%m< biljun[ >%u>]
+300: <%m< mitt
+301: <%m< mija u >>
+1000: elf[ >%mu>]
+2000: elfejn[ >%mu>]
+3000: <%t< elef[ >%mu>]
+11000/1000: <%m< elf[ >%mu>]
+1000000: miljun[ >%mu>]
+2000000: <%m< miljuni[ >%mu>]
+11000000/1000: <%m< miljun[ >%mu>]
+1000000000: biljun[ >%mu>]
+2000000000: <%m< biljuni[ >%mu>]
+11000000000/1000: <%m< biljun[ >%mu>]
 %t
 0: =%m=
 2: żewġt
@@ -271,6 +283,12 @@ il l iċ id in ir is it ix iż iz lil bil fil mill sal mal tal għal għall bħa
 %u
 1: u =%n=
 100: =%n=
+%mu
+1: u =%m=
+100: =%m=
+// before a unit: mitt metru, ħames kilometri, ħdax-il kilometru
+%counted
+0: =%m=
 
 [symbols]
 % = fil-mija
@@ -283,14 +301,15 @@ $ = dollaru
 = = daqs
 
 [units]
-km = kilometru, kilometri
-m = metru, metri
-cm = ċentimetru, ċentimetri
-mm = millimetru, millimetri
-kg = kilogramma, kilogrammi
-g = gramma, grammi
-l = litru, litri
-°C = grad Celsius, gradi Celsius
+// after 1, after 2 to 10 (and 102 to 110 ..), after the rest: singular from 11 on
+km = kilometru, kilometri, kilometru
+m = metru, metri, metru
+cm = ċentimetru, ċentimetri, ċentimetru
+mm = millimetru, millimetri, millimetru
+kg = kilogramma, kilogrammi, kilogramma
+g = gramma, grammi, gramma
+l = litru, litri, litru
+°C = grad Celsius, gradi Celsius, grad Celsius
 
 [abbrev]
 dr = dottor

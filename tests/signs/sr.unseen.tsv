@@ -1,0 +1,6 @@
+# type, input, expected words, source
+1	5 ‰	pet promila	CLDR main/sr.xml units
+2	2026-12-01	prvog decembra dve hiljade dvadeset šeste	CLDR main/sr.xml dates
+3	48 min 12 s	četrdeset osam minuta dvanaest sekundi	CLDR main/sr.xml units
+4	3,5	tri zarez pet	CLDR rbnf/sr.xml
+11	5 m²	pet kvadratnih metara	CLDR main/sr.xml units

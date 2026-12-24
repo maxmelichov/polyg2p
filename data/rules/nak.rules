@@ -1,0 +1,136 @@
+// Nakanai or Lakalai (West New Britain, Papua New Guinea), the Bileki dialect and its spelling, that of the New Testament.
+// Sources: Wikipedia "Nakanai language" (letters, sounds, rules: v = β, r flap, t = t͡s before i, i and u as glides at the start of a word); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Nakanai" (R. Johnston, Bileki, in the spelling).
+// Syllables are open (V, CV). h is dropped by younger speakers; it is kept here as it is written. The stress is not described there.
+// In the number words the prefix i- stands before a stem that begins with a glide (uolo, ualu, ualasiu): iuolo is iwolo.
+// Numbers: how a rest is joined to hundreds is not in the source: in Tok Pisin.
+name = Nakanai
+alias = nakanai lakalai bileki west-nakanai
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+// i- before uolo, ualu, ualasiu: iwolo, iwalu, iwalasiu (inferred from the bare words in 16, 18, 19; the source does not say it)
+i > i / #_u{V}
+i > j / #_{V}
+o > o
+u > u
+u > w / #_{V}
+u > w / #i_{V}
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+t > t͡s / _i
+v > β
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: isasa
+2: ilua
+3: itolu
+4: ivaa
+5: ilima
+6: iuolo
+7: ivitu
+8: iualu
+9: iualasiu
+10: savulusasa
+11: savulusa gete >%bare>
+20: savulu <%bare<[ gete >%bare>]
+100: salatu isasa
+101: =%none=
+200: salatu <<
+201: =%none=
+300: salatu <<
+301: =%none=
+400: salatu <<
+401: =%none=
+500: salatu <<
+501: =%none=
+600: salatu <<
+601: =%none=
+700: salatu <<
+701: =%none=
+800: salatu <<
+801: =%none=
+900: salatu <<
+901: =%none=
+1000: salatu savulu sasa
+1001: =%none=
+2000: salatu savulu lua
+2001: =%none=
+%bare
+1: sa
+2: lua
+3: tolu
+4: vaa
+5: lima
+6: uolo
+7: vitu
+8: ualu
+9: ualasiu
+
+[symbols]
+& = me
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

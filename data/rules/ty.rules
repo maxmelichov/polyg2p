@@ -1,22 +1,228 @@
 // Tahitian (reo Tahiti), in the spelling of the Tahitian Academy (tārava and ʼeta).
-// Sources: Wikipedia "Tahitian language" (sounds and their variants, stress); omniglot.com, numbers in Tahitian.
-// f and v are bilabial after o and u, h is ʃ between i and o, u. Stress: a long last syllable, else a long third-last before
-// a light one, else the penult; a last vowel that repeats the one before a glottal stop does not count (ariʼi, tiaʼa).
+// Sources: Wikipedia "Tahitian language" (sounds and their variants, stress); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// Wiktionary (numbers), Wikivoyage, Tahitian phrasebook (0), Tahitian Wikipedia (years: piti tauatini e hōʼē). From 1,000,000 on the digits are read.
+// Stress: Direction de la culture et du patrimoine, Polynésie française, "L'accent" (service-public.pf/dcp, in French, after T. Raʼapoto, Te
+// ʼarataʼi i te taiʼoraʼa, 1990): the last long vowel or diphthong (tāpōnē, ʼāpī, paraoa, teitei, fārerei, rūʼau), else the last but one
+// (metua); the ending -raʼa does not move it (pureraʼa). Wikipedia: a last vowel that repeats the one before a glottal stop does not count
+// (ariʼi, tiaʼa). f and v are bilabial after o and u, h is ʃ between i and o, u.
 name = Tahitian
 alias = tah ty-pf tahitian
 script = Latn
 gold = wikt_ty
 status = indicative
 apostrophe = ʼ
+marks = āēīōū ʼ
 decimal = toma
 minus = tātara
 
 [classes]
+// the letters of a word typed without marks
+Z = a b c d e f g h i j k l m n o p q r s t u v w x y z
+Q = a b c d e f g h i j k l m n o p q r s t u v w x y z ʼ
 V = a e i o u ā ē ī ō ū á é í ó ú
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 K = h k m n p r t v f ɸ β ʃ ʔ i̯ u̯ e̯ o̯
+// what may follow the last heavy syllable
+Z = a e i o u h k m n p r t v f ɸ β ʃ ʔ
+
+[unmarked]
+// words typed without macron and glottal stop (tools/polynesian_marks.py)
+aa > aʼa
+aaro > ʼāʼaro
+aau > ʼāʼau
+afaro > ʼāfaro
+afulu > ʼafulu
+ahani > ʼāhani
+ahuru > ʼahuru
+aita > ʼaita
+amaa > ʼāmaʼa
+amu > ʼamu
+aore > ʼaore
+api > ʼāpī
+arapoa > arapoʼa
+atau > ʼatau
+atea > ātea
+atepau > atepaʼu
+ati > ʼati
+atoa > atoʼa
+aui > ʼaui
+eia > ʼeiā
+eiaha > ʼeiaha
+ereere > ʼereʼere
+eru > ʼeru
+eu > ʼeu
+fa > fā
+faaa > faʼaʼā
+faahu > faʼahū
+faaroo > faʼaroʼo
+faaruai > faʼarūaʼi
+fatata > fātata
+faʼahu > faʼahū
+faʼaruaʼi > faʼarūaʼi
+faʼaʼa > faʼaʼā
+fetia > fetiʼa
+fetii > fētiʼi
+fetiʼi > fētiʼi
+fetu > fetū
+haa > haʼa
+haama > haʼamā
+haamate > haʼamate
+hamama > hāmama
+haua > hauʼa
+haʼama > haʼamā
+hio > hiʼo
+hiu > hiʼu
+hoe > hōʼē
+hoi > hoʼi
+hoo > hoʼo
+hoʼe > hōʼē
+huahua > huʼahuā
+huai > huaʼi
+huʼahua > huʼahuā
+inafea > ināfea
+ino > ʼino
+io > ʼiʼo
+ioa > iʼoa
+iore > ʼiore
+iri > ʼiri
+ite > ʼite
+itere > ʼitere
+maa > māʼa
+maariri > maʼariri
+mahanahana > māhanahana
+mahina > māhina
+mahu > māhu
+maitai > maitaʼi
+mamahu > māmahu
+manao > manaʼo
+maro > marō
+matai > mataʼi
+matau > mataʼu
+matou > mātou
+maua > māua
+maʼa > māʼa
+meumeu > meʼumeʼu
+mii > miʼi
+moemoea > moemoeā
+nafea > nāfea
+nainai > naʼinaʼi
+nia > niʼa
+ninamu > nīnamu
+nunui > nūnui
+oe > ʼoe
+ofai > ʼōfaʼi
+ofi > ʼōfī
+ohipa > ʼohipa
+oi > ʼoi
+oia > ʼoia
+ope > ʼōpē
+opu > ʼōpū
+oru > ʼoru
+orua > ʼōrua
+ote > ʼote
+outou > ʼoutou
+pa > pā
+papahia > pāpāhia
+parahi > pārahi
+patia > pātia
+patiri > pātiri
+paufifi > paʼufifi
+pauma > paʼuma
+pe > pē
+pihae > pihaʼe
+po > pō
+poromu > porōmu
+purumu > purūmu
+puu > puʼu
+raau > rāʼau
+rai > raʼi
+raoere > raoʼere
+ratou > rātou
+raua > rāua
+rauere > rauʼere
+raurau > raʼuraʼu
+raʼau > rāʼau
+rearea > reʼareʼa
+riaria > riʼariʼa
+ruau > rūʼau
+rui > ruʼi
+rupehu > rūpehu
+ruʼau > rūʼau
+taamu > taʼamu
+taata > taʼata
+taatoaraa > tāʼātoʼaraʼa
+taau > taʼau
+taio > taiʼo
+tairi > tāʼiri
+tamarii > tamariʼi
+tane > tāne
+taooto > tāʼōʼoto
+taora > tāora
+taoto > taʼoto
+taotootoa > taʼotoʼotoā
+tapea > tāpeʼa
+tapeʼa > tāpeʼa
+tapoi > tāpoʼi
+tapoʼi > tāpoʼi
+tapuni > tāpuni
+tapupu > tāpūpū
+tarava > tārava
+taria > tariʼa
+tata > tātā
+tatou > tātou
+tauma > taʼuma
+taʼatoʼaraʼa > tāʼātoʼaraʼa
+taʼiri > tāʼiri
+taʼotoʼotoa > taʼotoʼotoā
+taʼoʼoto > tāʼōʼoto
+tena > tenā
+tera > tērā
+tioi > tīoi
+tipuu > tīpuʼu
+tipuʼu > tīpuʼu
+titi > tītī
+toetoe > toʼetoʼe
+tu > tū
+tui > tuʼi
+tuitui > tuʼituʼi
+tutui > tutuʼi
+tuturahonui > tūtūrahonui
+tuu > tuʼu
+uouo > ʼuoʼuo
+upoo > upoʼo
+ura > ʼura
+ururaau > ururāʼau
+ururaʼau > ururāʼau
+uteute > ʼuteʼute
+utu > ʼutu
+uumu > ʼuʼumu
+vahi > vāhi
+ʼafaro > ʼāfaro
+ʼahani > ʼāhani
+ʼamaʼa > ʼāmaʼa
+ʼapi > ʼāpī
+ʼaʼaro > ʼāʼaro
+ʼaʼau > ʼāʼau
+ʼeia > ʼeiā
+ʼofaʼi > ʼōfaʼi
+ʼofi > ʼōfī
+ʼope > ʼōpē
+ʼopu > ʼōpū
+ʼorua > ʼōrua
+
+[pre]
+// two equal vowels in a word typed without marks have the glottal stop between them (maitaii = maitaiʼi); of three the first (faaaloalo)
+0 > W / #_{Z}+#
+aaa > aʼaA / W{Q}*_
+a > aʼ / W{Q}*_a
+e > eʼ / W{Q}*_e
+i > iʼ / W{Q}*_i
+o > oʼ / W{Q}*_o
+u > uʼ / W{Q}*_u
+W > 0
+A > a
 
 [map]
 a > a
@@ -78,10 +284,10 @@ z > t
 - > 0
 
 [stress]
-final {L}
-final / _{S}#
+last {L} / _{S}?{Z}*#
+last / _{S}
+-4 / _{K}*{N}{K}*raʔa#
 antepenult / _{K}*aʔa# | _{K}*eʔe# | _{K}*iʔi# | _{K}*oʔo# | _{K}*uʔu#
-antepenult {L} / _{K}?{N}{K}?{N}#
 penult
 
 [clitics]
@@ -104,18 +310,14 @@ kg kˈiɾo
 9: iva
 10: ʼahuru[ mā >>]
 20: << ʼahuru[ mā >>]
-100: hānere[ >%r>]
-200: << hānere[ >%r>]
-1000: tauatini[ >%r>]
-2000: << tauatini[ >%r>]
-1000000: hōʼē mirioni[ >%r>]
-2000000: << mirioni[ >%r>]
-%r
-0: mā =%main=
-10: =%main=
+100: hānere[ e >>]
+200: << hānere[ e >>]
+1000: tauatini[ e >>]
+2000: << tauatini[ e >>]
+1000000: =%none=
 
 [symbols]
-% = i nia i te hānere
+% = i niʼa i te hānere
 & = e
 + = ʼāpiti
 € = euro

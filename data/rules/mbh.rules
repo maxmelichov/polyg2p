@@ -1,0 +1,113 @@
+// Mangseng (East and West New Britain, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Mangseng language" (sounds with their letters: β v, ð th, ŋ ng; b d g as mp nt ŋk inside a word, nr as ndr; e and ɛ, o and ɔ both written e, o; stress);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mangseng" (letters: o = ɔ, th = ð, v = β, r a trill; number words).
+// e is written e here and o ɔ, as in the number words. Stress: on the last syllable but one.
+// Numbers: the Bible has "or mule pa omole pothoi or penel" for 14; from 200 on the Pidgin word handret.
+name = Mangseng
+alias = mangseng
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > ɔ
+u > u
+b > b
+b > m p / {V}_
+d > d
+d > n t / {V}_
+g > ɡ
+g > ŋ k / {V}_
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+nr > n d r
+p > p
+r > r
+s > s
+t > t
+th > ð
+v > β
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+0: siro
+1: omole
+2: or aini
+3: or me
+4: or penel
+5: or lim
+6: or limae
+7: or limai
+8: or lime
+9: or libenel
+10: or mule
+11: or mule pa omole pothoi >>
+20: or mule pa <%bare<[ pothoi >>]
+100: or mule pa mule
+101: =%none=
+200: handret <<[ >>]
+1000: =%none=
+%bare
+2: aini
+3: me
+4: penel
+5: lim
+6: limae
+7: limai
+8: lime
+9: libenel
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

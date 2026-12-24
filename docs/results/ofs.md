@@ -2,8 +2,9 @@
 
 Rule file `data/rules/ofs.rules`. The law texts of the 13th to 15th century, in editions with marked length (ā, â) or as the manuscripts write them.
 Marked length is read; without marks the long vowels come from a list of stems. `th` is θ, [ð] between vowels, `f` [v] and `g` [ɣ]
-between vowels, `ch` x, `ia iu` rising diphthongs. Letter values written from general knowledge, no source opened;
-checked against the dev part of ofs_latn_broad and wikt_ofs.
+between vowels, `ch` x, `ia iu` rising diphthongs. A final `g` is [x], `ae oi ui` of later texts are long vowels (`baem`).
+Sources: Dutch Wikipedia "Oudfries"; English Wikipedia "Old Frisian" (after Bremmer 2009 and Boutkan 2001) for the letter values, the voicing between vowels, final g
+and the stress on the stem; checked against the dev part of ofs_latn_broad and wikt_ofs.
 
 Numbers: the Wiktionary number module and the Wiktionary entries (siugun, niugun, twelif, achtatich, niguntich, ēn and twintich 21) and the
 descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic numerals (thretīne, fīftīne, sextīne); siuguntīne,

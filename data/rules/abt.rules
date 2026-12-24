@@ -1,0 +1,114 @@
+// Ambulas or Abelam (East Sepik, Papua New Guinea), the spelling of the Maprik New Testament.
+// Sources: J. Kundama, A. Sapai and P. Wilson, "Kudi Kupuk: Ambulas-Tok Pisin-English" (1987, page "Alphabet", Rosetta Project: the 24 letters and their sounds); P. Wilson, "Ambulas grammar"
+// (1980, Rosetta Project: seven vowels, seventeen consonants); Wikipedia "Ambulas language" (the sounds in IPA); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ambulas" (R. Paliak: number words in IPA).
+// b d g j are always prenasalised: mb nd ŋɡ ndʒ. ng is ŋ, ny ɲ, v β. aa is a, a the mid central ə, é the high central ɨ. ayé is ai and awu au.
+// A consonant before w is written as a rounded one. Stress is not described in the pages opened: none is marked.
+// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Ambulas
+alias = ambulas abelam abulas maprik
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ə
+aa > a
+ayé > ai
+awu > au
+aayé > ai
+aawu > au
+e > e
+é > ɨ
+i > i
+o > o
+u > u
+b > mb
+mb > mb
+bw > mbʷ
+mbw > mbʷ
+d > nd
+nd > nd
+dw > ndʷ
+g > ŋɡ
+gw > ŋɡʷ
+j > nd͡ʒ
+nj > nd͡ʒ
+k > k
+kw > kʷ
+l > l
+m > m
+mw > mʷ
+n > n
+nw > nʷ
+ng > ŋ
+ngw > ŋʷ
+ny > ɲ
+p > p
+pw > pʷ
+r > r
+s > s
+t > t
+tw > tʷ
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: nakurak
+2: vétik
+3: kupuk
+4: vétik vétik
+5: taaba
+6: taaba nakurak
+7: taaba vétik
+8: taaba kupuk
+9: taaba vétik vétik
+10: vétik taaba
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

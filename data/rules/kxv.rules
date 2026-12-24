@@ -1,0 +1,106 @@
+// Kuvi (Odisha, Andhra Pradesh), in the Odia script.
+// Sources: Wikipedia "Odia script": the values of the letters; F. V. P. Schulze, "A Grammar of the Kuvi Language" (1911): ten vowels, short and long a e i o u (pages 20,
+// 21), length in words like āba, mīnu, pēnu (page 11), the numbers by twenties (pages 99, 100); Wikipedia "Kuvi language": the sounds, and nānu, nīnu, ēdi with their long vowels.
+// ଅ, the only letter left for it, is o (ଲ଼କୁ loːku people); the "Kuvi Phonetic Reader" of the 1970s (archive.org dli.language.0553) proposed a for it, and doubled vowel letters
+// for length, which the books do not follow. In printed books a dot under a, e or o makes the vowel long, ନା଼ନୁ nānu, ଏ଼ଦି ēdi, ର଼ one; ଈ ଊ are iː uː.
+// Where the dot is left out these vowels are read short. ʔ between vowels (Schulze: "abrupt") is not in the spelling. No source for the stress.
+name = Kuvi
+alias = kuwi
+script = Orya
+status = unmeasured
+thousands = ,
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t̪ t̪ d̪ d̪ n p p b b m d͡ʒ j ɾ l l ʋ ʋ s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଉ > u
+ୁ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽ
+ଅ଼ > oː
+ଆ଼ > aː
+ଏ଼ > eː
+଼A > oː
+ା଼ > aː
+େ଼ > eː
+ଈ > iː
+ୀ > iː
+ଊ > uː
+ୂ > uː
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > n / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+// zero is the Odia word
+0: ଶୂନ
+// the Odia numbers in use (Schulze, pages 99 and 100: 25 kōḍe pāsa, 55 ri kōḍi pondro, 333 sōḍo kōḍi tēro, 10,000 doso māna)
+1: ର଼
+2: ରୀ
+3: ତୀନି
+4: ସା଼ରି
+5: ପା଼ସା
+6: ସ଼
+7: ସା଼ତା
+8: ଆ଼ଟା
+9: ନ଼
+10: ଦସ
+11: ଏଗା଼ର
+12: ବା଼ର
+13: ତେ଼ର
+14: ସ଼ଦ
+15: ପନ୍ଦ୍ର
+16: ସ଼ଡ
+17: ସତ୍ର
+18: ଅଟ୍ର
+19: ଅନେସି
+20/20: କ଼ଡ଼େ[ >>]
+40/20: << କ଼ଡ଼ି[ >>]
+1000: << ମା଼ନା[ >>]
+100000: =%none=

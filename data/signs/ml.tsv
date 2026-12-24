@@ -1,0 +1,54 @@
+# Malayalam (ml). `{}` = place of the number. CLDR = CLDR 48 ml.xml; mlwiki = Malayalam Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	പ്ലസ് മൈനസ്		CLDR annotation
+ge	{} അല്ലെങ്കിൽ അതിൽ കൂടുതൽ	"… or more", after the number; CLDR: വലുതാണ് അല്ലെങ്കിൽ സമമാണ്	mlwiki "70 അല്ലെങ്കിൽ അതിൽ കൂടുതലോ"
+le	{} അല്ലെങ്കിൽ അതിൽ കുറവ്	"… or less", after the number; CLDR: ചെറുതാണ് അല്ലെങ്കിൽ സമമാണ്	mlwiki "F2 അല്ലെങ്കിൽ അതിൽ കുറവ്"
+gt	{}ൽ കൂടുതൽ	the ending joins the number: പത്തിൽ; the words are those of the row ge	
+lt	{}ൽ കുറവ്	the ending joins the number: പത്തിൽ; the words are those of the row le	
+ne	അസമം	annotation	CLDR annotation
+approx	ഏകദേശം	before the number	mlwiki "ഏകദേശം 150 സെ.മീ"
+times	ഗുണം		program
+times_dim	ഗുണം	no example with the word found: doubtful	program
+div	ഹരണം		program
+eq	സമം		program
+plus	പ്ലസ്		program
+minus	മൈനസ്		mlwiki "മൈനസ് 3 പോയിന്റുകൾ"
+hash	നമ്പർ		mlwiki "ക്രമ നമ്പർ"
+percent	ശതമാനം		program
+permille	ആയിരം പ്രതി {}	from the annotation, order as in ശതമാനം not checked: doubtful	CLDR annotation
+degc	ഡിഗ്രി സെൽഷ്യസ്		program
+degf	ഡിഗ്രി ഫാരൻഹീറ്റ്		CLDR units ml
+deg	ഡിഗ്രി		program
+at	അറ്റ്		program
+amp	ആൻഡ്		program
+slash	സ്ലാഷ്		CLDR annotation
+underscore	അണ്ടർസ്കോർ	CLDR താഴെയുള്ള വര	program
+dot	ഡോട്ട്		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} മുതൽ {} വരെ		mlwiki "10 മുതൽ 15 മിനിറ്റ് വരെ"
+range_date	{} മുതൽ {} വരെ		mlwiki "10 മുതൽ 15 മിനിറ്റ് വരെ"
+sq2	ചതുരശ്ര മീറ്റർ		program
+cube	ഘന മീറ്റർ		program
+decimal	ദശാംശം		program
+thousands	,		CLDR numbers ml
+date_order	dmy		CLDR dates ml
+date_form	[{year} ]{month} {d}	only the short figures have the day first	CLDR dates ml: y MMMM d; mlwiki "ഡിസംബർ 25 ബുധനാഴ്ച"
+months	ജനുവരി;ഫെബ്രുവരി;മാർച്ച്;ഏപ്രിൽ;മേയ്;ജൂൺ;ജൂലൈ;ഓഗസ്റ്റ്;സെപ്റ്റംബർ;ഒക്‌ടോബർ;നവംബർ;ഡിസംബർ		CLDR dates ml
+weekdays	തിങ്കൾ=തിങ്കളാഴ്‌ച;ചൊവ്വ=ചൊവ്വാഴ്ച;ബുധൻ=ബുധനാഴ്‌ച;വ്യാഴം=വ്യാഴാഴ്‌ച;വെള്ളി=വെള്ളിയാഴ്‌ച;ശനി=ശനിയാഴ്‌ച;ഞായർ=ഞായറാഴ്‌ച		CLDR dates ml
+time_full	{h} മണി		mlwiki "രാത്രി 9 മണിക്ക്"
+time_form	unknown	only the full hour is confirmed	
+time_zero	unknown		
+hour_word	മണി;മണിക്ക്		mlwiki "രാത്രി 9 മണിക്ക്"
+duration_form	{h} മണിക്കൂർ {m} മിനിറ്റ്	plural of the units	CLDR units ml
+half	അര		program
+quarter	കാൽ		program
+threequarter	മുക്കാൽ		program
+number_abbr	നം.=നമ്പർ		ordinary word of the language
+abbr	ക്രി.മു.=ക്രിസ്തുവിന് മുമ്പ്;ബി.സി.=ബിസി;കി.മീ.=കിലോമീറ്റർ;രൂ.=രൂപ		CLDR eras, units ml; ക്രി.മു.: mlwiki "3000 ക്രി.മു"
+million_abbr	bn=ബില്യൺ;M=ദശലക്ഷം		CLDR numbers ml (long)
+ext_said	unknown		
+range_cue	പേജ്;പേജുകൾ;അധ്യായം		ordinary word of the language
+ratio_cue	അനുപാതം;അനുപാതത്തിൽ		mlwiki "3:2 എന്ന അനുപാതത്തിൽ"
+date_cue	തീയതി		ordinary word of the language
+time_cue	രാവിലെ;വൈകിട്ട്;രാത്രി;ഉച്ചയ്ക്ക്		mlwiki "വൈകിട്ട് 4 മണിക്കാണ്"

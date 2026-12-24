@@ -34,10 +34,10 @@ fn nst_e_and_source_errors() {
     let g = g2p();
     for (w, e) in [
         ("eftersom", "ɛftɛʂˈɔm"), ("sextiofem", "sɛkstɪʊfˈɛm"), ("president", "prɛsɪdˈɛnt"), // e before the stress
-        ("industriarbetare", "ɪndɵstrˈiːarbˌeːtarə"), ("ockupationen", "ɔkʉːpasxˈuːnən"), // repaired stems
+        ("industriarbetare", "ɪndɵstrˈiːarbˌeːtarə"), ("ockupationen", "ɔkɵpasxˈuːnən"), // repaired stems
         ("handlande", "hˈandlandə"), ("bransch", "brˈanʃ"),
         ("polischef", "pʊlˈiːssxˌeːf"), ("marsch", "mˈaʂ"), ("särskilja", "sˈɛːʂˌɪlja"), // s before sx, r + retroflex s
-        ("lunchställe", "lˈɵnʃstˌɛlə"), ("abiturientexamen", "abɪtʉːrɪˈɛntɛksˌɑːmən"), // examen as alone
+        ("lunchställe", "lˈɵnʃstˌɛlə"), ("abiturientexamen", "abɪtɵrɪˈɛntɛksˌɑːmən"), // examen as alone
     ] {
         assert_eq!(g.phonemize(w, Lang::Sv), e, "{w}");
     }

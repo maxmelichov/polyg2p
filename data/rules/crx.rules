@@ -4,10 +4,14 @@
 // the start of a word are syllables. The pitch accent is not written and not marked.
 // Sources: Wikipedia "Dakelh language", "Carrier syllabics" (letter table). Syllable values: the Unicode character names,
 // checked against the letter table.
-// Numbers up to 999 in the CLC spelling: languagesandnumbers.com.
+// Numbers of the Stuart Lake dialect: W. J. Poser in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Carrier" (after the
+// Central Carrier Bilingual Dictionary, 1974), and the numbers of Genesis 5 to 14 in the Carrier Bible (ebible.org), which has words and digits side by
+// side (ʼilho hooloh whunizyat whunizyai ʼon ʼat tat whunizyat, 930). 100 is Poser's whunizyai whunizyai; the Bible has whunizyat whunizyai there too. Thousand is the English loan θauzan. (lanezyi, lhukʼi are other dialects.)
+// The numbers above 999,999 are read in English; this is our choice, no source for the language says so.
 name = Carrier
 alias = caf dakelh
 script = Latn
+numbers = en-ca
 thousands = ,
 gold = crx_cans_broad
 status = indicative
@@ -20,7 +24,19 @@ C = p pʰ t tʰ tʼ k kʰ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t
 [pre]
 ̲ > 0
 ̱ > 0
+// an accent for the high tone, usual in Southern Carrier books (caf): the vowel is read, the tone is not written
+á > a
+é > e
+í > i
+ó > o
+ú > u
 [ꞌʔ] > ʼ
+// the accent of the printed Bible (dubá) marks the pitch
+[á] > a
+[é] > e
+[í] > i
+[ó] > o
+[ú] > u
 
 [map]
 ᐁ > u
@@ -244,6 +260,12 @@ gw > kʷ
 h > h
 j > t͡ʃ
 k > kʰ
+// at the end of a syllable only the plain series occurs (Wikipedia "Dakelh language", phonotactics)
+k > k / _# | _~[aeiou]
+// c, q and x only occur in foreign names
+c > kʰ
+q > kʰ
+x > k s
 kʼ > kʼ
 kh > x
 kw > kʷʰ
@@ -254,12 +276,15 @@ lh > ɬ
 m > m
 n > n
 ng > ŋ / _# | _~[aeiou]
+ngh > ŋ ɣ
 ny > nj
 p > pʰ
+p > p / _# | _~[aeiou]
 r > ɾ
 s > s
 sh > ʃ
 t > tʰ
+t > t / _# | _~[aeiou]
 tʼ > tʼ
 tl > t͡ɬʰ
 tlʼ > t͡ɬʼ
@@ -284,40 +309,43 @@ m > m̩ / #_~{V}
 [stress]
 none
 
+[words]
+thauzan θauzan
+
 [num]
 0: hooloh
-1: lhukʼi
-2: nankoh
-3: takʼih
-4: dinkʼih
-5: skwunlai
-6: lhkʼuttakʼih
-7: lhtakʼaltʼi
-8: lhkʼutdinkʼih
-9: lhukʼi hooloh
-10: lanezyi[ ʼoʼun >>]
-20: nat lanezyi[ ʼoʼun >>]
-30: tat lanezyi[ ʼoʼun >>]
-40: dit lanezyi[ ʼoʼun >>]
-50: skwunlat lanezyi[ ʼoʼun >>]
-60: lhkʼutat lanezyi[ ʼoʼun >>]
-70: lhtakʼaltʼit lanezyi[ ʼoʼun >>]
-80: lhkʼudit lanezyi[ ʼoʼun >>]
-90: lhukʼi hooloh lanezyi[ ʼoʼun >>]
-100: lhkʼutʼlanezyi[ ʼoʼun >>]
-200: <%times< lhkʼutʼlanezyi[ ʼoʼun >>]
-// no attested word above: digit by digit
-1000: =%none=
+1: ʼilho
+2: nanki
+3: ta
+4: dunghi
+5: kwulaiʼ
+6: lhkʼuta
+7: lhtakʼantʼi
+8: lhkʼudunghi
+9: ʼilho hooloh
+10: whunizyai[ ʼon ʼat >>]
+20: nat whunizyai[ ʼon ʼat >>]
+30: tat whunizyai[ ʼon ʼat >>]
+40: dit whunizyai[ ʼon ʼat >>]
+50: kwulat whunizyai[ ʼon ʼat >>]
+60: lhkʼutat whunizyai[ ʼon ʼat >>]
+70: lhtakʼantʼit whunizyai[ ʼon ʼat >>]
+80: lhkʼudit whunizyai[ ʼon ʼat >>]
+90: ʼilho hooloh whunizyai[ ʼon ʼat >>]
+100: whunizyai whunizyai[ ʼon ʼat >>]
+200: <%times< whunizyat whunizyai[ ʼon ʼat >>]
+1000: << thauzan[ ʼon ʼat >>]
+1000000: =%none=
 %times
 2: nat
 3: tat
 4: dit
-5: skwunlat
+5: kwulat
 6: lhkʼutat
-7: lhtakʼaltʼit
+7: lhtakʼantʼit
 8: lhkʼudit
-9: lhukʼi hooloh
+9: ʼilho hooloh
 
 [symbols]
 & = ʼinkʼez
-+ = ʼoʼun
++ = ʼon ʼat

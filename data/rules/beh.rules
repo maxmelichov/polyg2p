@@ -1,0 +1,153 @@
+// Biali (Byali; Benin, Burkina Faso).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Biali", kept by the Rosetta Project, https://archive.org/details/rosettaproject_beh_ortho-1: every letter with its sound. The letters stand for phonemes: k is k x ɡ ɣ, n also ɲ ŋ, s also z, l also d, i e u o also ɪ ɛ ʊ ɔ; the page does not say where, so k n s l i e u o are read. The tilde marks nasal vowels.
+// https://njas.fi/njas/article/download/238/226 (C. Sambiéni, La reconstruction interne du byali, 2008), read 2026-12-24: the ending -kə is ɡ after i e and n, ɣ after u o a, k after ə. Vowels beside m n may be nasal, not shown. The alphabet of Benin (https://fr.wikipedia.org/wiki/Biali_(langue), after LaPere and Gnarigo 2012) has c and no j v z; it marks high tone only, where a word could be mistaken.
+// Tone: ´ high, ¯ middle, ` low.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Biali.htm (B. Reineke), in IPA there, spelled here with k for ɡ ɣ; its c is read t͡ʃ: 1 to 30, the tens, 100, 200, 1000, 2000. The others are built with də̄: our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others are read in French.
+name = Biali
+alias = byali berba bjali
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+T = 1 2 3
+
+[pre]
+ṍ > õ1
+ṹ > ũ1
+ȭ > õ3
+á > a1
+à > a2
+ā > a3
+é > e1
+è > e2
+ē > e3
+í > i1
+ì > i2
+ī > i3
+ó > o1
+ò > o2
+ō > o3
+ú > u1
+ù > u2
+ū > u3
+ṍ > õ1
+ȭ > õ3
+ṹ > ũ1
+́ > 1
+̀ > 2
+̄ > 3
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+ə1ə1 > əə1
+ə2ə2 > əə2
+ə3ə3 > əə3
+ã1ã1 > ãã1
+ã2ã2 > ãã2
+ã3ã3 > ãã3
+ẽ1ẽ1 > ẽẽ1
+ẽ2ẽ2 > ẽẽ2
+ẽ3ẽ3 > ẽẽ3
+ĩ1ĩ1 > ĩĩ1
+ĩ2ĩ2 > ĩĩ2
+ĩ3ĩ3 > ĩĩ3
+õ1õ1 > õõ1
+õ2õ2 > õõ2
+õ3õ3 > õõ3
+ũ1ũ1 > ũũ1
+ũ2ũ2 > ũũ2
+ũ3ũ3 > ũũ3
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+ã > ã
+ãã > ãː
+b > b
+c > t͡ʃ
+d > d
+e > e
+ee > eː
+ẽ > ẽ
+ẽẽ > ẽː
+ə > ə
+əə > əː
+ɔ > ɔ
+f > f
+g > ɡ
+h > h
+i > i
+ii > iː
+ĩ > ĩ
+ĩĩ > ĩː
+k > k
+k > ɡ / [ieĩẽnm]{T}?_ə{T}?#
+k > ɣ / [uoaũõã]{T}?_ə{T}?#
+l > l
+m > m
+n > n
+o > o
+oo > oː
+õ > õ
+õõ > õː
+p > p
+r > ɾ
+s > s
+t > t
+u > u
+uu > uː
+ũ > ũ
+ũũ > ũː
+v > v
+w > w
+y > j
+z > z
+1 > ˥
+2 > ˩
+3 > ˧
+
+[stress]
+none
+
+[num]
+%spellout
+1: cə̄rə̄má
+2: dyā
+3: tāārə̄
+4: nààrə̄
+5: nùm
+6: hã̀dwàm
+7: pèléī
+8: nēī
+9: wáī
+10: pwíkə̄[ də̄ n >%u>]
+20: pwíkə̄ dyā
+21: pwísí dyā də̄ >%u>
+30: pwísí <<[ də̄ >%u>]
+100: kòkə̄[ də̄ >%u>]
+200: kòsí <<[ də̄ >%u>]
+1000: tùsī cə̄rí[ də̄ >%u>]
+2000: tùsá <<[ də̄ >%u>]
+10001: =%none=
+11000/1000: tùsá <<
+1000000: =%none=
+%u
+1: cə̄rə̄m
+2: =%spellout=

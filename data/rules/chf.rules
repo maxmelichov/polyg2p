@@ -1,0 +1,94 @@
+// Tabasco Chontal (Yokot'an; Tabasco, Mexico) in the spelling of its dictionary: c before a ä o u and qu before e i = [k], c' and q'u = the ejective [kʼ], p' t' ch' tz' ejectives,
+// ' elsewhere = [ʔ], j = [h], x = [ʃ], tz = [t͡s], ä = [ɨ]. The spellings with k, k' and ë for ä are read too. n is [m] before b and p.
+// Not written: the glottal stop before a first vowel, and the stress, which the dictionary says is left out of the spelling; no rule is given there, so none is marked.
+// A final b is said [ʔ] in some towns; final j before a vowel changes too; neither is shown.
+// Sources: K. Keller and P. Luciano, "Diccionario chontal de Tabasco" (1997; in Spanish: chapters "La fonología" and "Los números", https://archive.org/details/rosettaproject_chf_phon-1
+// and _number-1); Wikipedia "Chontal Maya language" and es.wikipedia "Idioma chontal de Tabasco" (sounds; ä is the high central vowel; numerals).
+// Numbers: 1 to 5 with the ending -p'e for things without a class of their own (people take -tu: untu, cha'tu); the dictionary says that the numbers above are Spanish.
+// 0 and the numbers above 5 are read in Spanish; this is our choice, no source for the language says so.
+name = Tabasco Chontal
+alias = yokotan chf-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[ꞌʔ'] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ë > ä
+
+[words]
+// Spanish "and"
+y i
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ä > ɨ
+b > b
+c > k
+cʼ > kʼ
+c > s / _[ei]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+ll > j
+m > m
+n > n
+n > m / _(p|b|v|m)
+ñ > ɲ
+p > p
+pʼ > pʼ
+qu > k / _[ei]
+qʼu > kʼ / _[ei]
+q > k
+qʼ > kʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[num]
+%main
+1: umpʼe
+2: chapʼe
+3: uxpʼe
+4: chämpʼe
+5: jopʼe
+6: =%none=

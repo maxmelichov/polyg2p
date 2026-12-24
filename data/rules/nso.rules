@@ -11,11 +11,25 @@ decimal = ntlha
 minus = ntšha
 range = go ya go
 thousands = ,
+numbers = en-gb
 unit_first = yes
 
 [classes]
 V = a e i o u ê ô
 C = b d f g h j k l m n p r s š t v w y z c q x
+
+[pre]
+// names: a doubled consonant is one (ll mm nn rr are Sepedi: a syllabic consonant and a plain one)
+bb > b
+cc > c
+dd > d
+ff > f
+gg > g
+kk > k
+pp > p
+ss > s
+tt > t
+zz > z
 
 [map]
 a > a
@@ -26,6 +40,12 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
+// before a syllable with i or u, and before the -ng of the locative (from -ini), the mid vowels are raised: mosepedi, moloki, kerekeng,
+// phoofolong (Modiba, thesis in Sepedi, University of Limpopo 2024, 5.2.2.3, after Chokoe 2021)
+e > e / _{C}*[iu] | _ng#
+o > o / _{C}*[iu] | _ng#
+ê > e / _{C}*[iu] | _ng#
+ô > o / _{C}*[iu] | _ng#
 b > β
 b > b / m_
 bj > βʒ
@@ -80,12 +100,12 @@ ck > kʼ
 q > ǃ
 x > ǁ
 // a nasal before a consonant is a syllable of its own and takes its place; so is the final ng
+m > m / _w
 m > m̩ / _{C}
 n > ŋ̩ / _g | _k | _ng | _q
+n > n / _w
 n > n̩ / _{C}
 ng > ŋ̩ / _#
-n > n / _w
-m > m / _w
 l > l̩ / _l
 r > r̩ / _r
 
@@ -168,3 +188,7 @@ cm = disentimitara
 mm = dimilimitara
 kg = dikilograma
 km/h = dikilomitara ka iri
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+km² = dikilomitara sekwere
+m² = dimitara sekwere
+cm² = disentimitara sekwere

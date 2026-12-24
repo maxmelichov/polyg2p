@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	egal		data/rules/ht.rules
+plus	plis		data/rules/ht.rules
+minus	mwens		data/rules/ht.rules
+percent	pou san		data/rules/ht.rules
+degc	degre Sèlsiyis		ht.wikipedia.org, "Degre Sèlsiyis"
+degf	degre Farennayt		ht.wikipedia.org, "Degre Farennayt"
+deg	degre		data/rules/ht.rules
+at	awobaz		data/rules/ht.rules
+amp	ak		data/rules/ht.rules
+decimal	vigil		data/rules/ht.rules
+usd	dola		data/rules/ht.rules
+eur	ewo		data/rules/ht.rules
+gbp	liv		data/rules/ht.rules

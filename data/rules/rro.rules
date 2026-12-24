@@ -1,0 +1,129 @@
+// Waima or Roro (Central Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: H. Bluhme, "The phoneme system and its distribution in Roro" (Pacific Linguistics C-13, 1970: phonemes with the letters of the mission spelling, the Waima dialect, stress);
+// Wikipedia "Waima language" (allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Roro (Waima)" (N. Kim, 1999: number words in the spelling).
+// b is β, r ɾ, the apostrophe ʔ; n is ɲ before ao and au. In Waima t stands where Roro has s or ts before i and u, and h where Roro has t.
+// Stress: first syllable in words of two; in longer words on the second, or on the first when it holds two vowels.
+// 601, 801, 1,001 to 1,999 and the numbers above 2,000 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Waima
+alias = waima roro waima-roro paitana
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ' ’ ʼ ꞌ
+VP = a e i o u
+CP = p t k ʔ β h m n ɲ ɾ w b d f ɡ l s v z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > β
+h > h
+k > k
+m > m
+n > n
+n > ɲ / _a[ou]
+p > p
+r > ɾ
+t > t
+w > w
+' > ʔ
+’ > ʔ
+ꞌ > ʔ
+ʼ > ʔ
+ṯ > t
+ṉ > n
+̱ > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+l > l
+q > k
+s > s
+v > v
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+initial / _{VP}
+initial / _{CP}*[aeo][iu]{CP}*#
+initial / _{CP}*{VP}{CP}*#
+2
+
+[num]
+%card
+0: siro
+1: hamomo
+2: rua
+3: aihau
+4: bani
+5: ima
+6: abaihau
+7: abaihau hamomo
+8: abbani
+9: abbani hamomo
+10: harauhaea[ >>]
+20: haraurua[ >>]
+30: harau aihau[ >>]
+40: harau abui[ >>]
+50: imabui[ >>]
+60: imabui harauhaea[ >>]
+70: imabui haraurua[ >>]
+80: imabui harau aihau[ >>]
+90: imabui bariabui[ >>]
+100: hinabu hamomo[ >>]
+200: hinabu <<[ >>]
+600: hinabu <<
+601: =%none=
+602: hinabu <<[ >>]
+700: hinabu <<[ >>]
+800: hinabu <<
+801: =%none=
+802: hinabu <<[ >>]
+900: hinabu <<[ >>]
+1000: hinabu hinabu
+1001: =%none=
+2000: hinabu hinabu rua
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

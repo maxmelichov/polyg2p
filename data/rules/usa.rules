@@ -1,0 +1,121 @@
+// Usarufa (Eastern Highlands, Papua New Guinea), the spelling of the Bible texts, which marks the tones.
+// Sources: XPF Corpus, "Usarufa" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (V. Chenoweth 2004, D. Bee 1965: letters, q for the glottal stop, tones, allophones); Wikipedia "Usarufa language" (the same sounds);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Usarufa" (V. Chenoweth: number words).
+// An acute accent is a high tone, a circumflex a falling one, a vowel without a mark is low (not marked in the output). q is ʔ. b and g are p and k between vowels, spoken β and ɣ.
+// Before p t k the glottal stop is left out in the spelling "because these sounds occur word medially only after the glottal stop": p t k after a vowel are ʔp ʔt ʔk. r is l after i and a. mm nn are long.
+// Numbers by hands, feet and man, up to twenty; above that in Tok Pisin.
+name = Usarufa
+alias = usarufa usurufa uturupa
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú â ê î ô û
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+á > a˥
+â > a˥˩
+e > e
+é > e˥
+ê > e˥˩
+i > i
+í > i˥
+î > i˥˩
+o > o
+ó > o˥
+ô > o˥˩
+u > u
+ú > u˥
+û > u˥˩
+b > β
+b > p / #_
+g > ɣ
+g > k / #_
+k > k
+k > ʔk / {V}_
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+p > ʔp / {V}_
+q > ʔ
+r > ɾ
+r > l / [aáâiíî]_
+t > t
+t > ʔt / {V}_
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+h > h
+j > d͡ʒ
+l > l
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: morama
+2: kaayaqa
+3: kaomomo
+4: kaayaqte kaayaqteqa
+5: mora tiyaapaqa
+6: abopake morama
+7: abopake kaayaqa
+8: abopake kaomomo
+9: abopake kaayaqte kaayaqteqa
+10: make tiyaakama
+11: tiyaaka naekama titaupake morama
+12: tiyaaka naekama titaupake kaayaqa
+13: tiyaaka naekama titaupake kaomomo
+14: tiyaaka naekama titaupake kaayaqte kaayaqteqa
+15: mora titauqa
+16: tiyaaka naekama mora titauqa abapake morama
+17: tiyaaka naekama mora titauqa abapake kaayaqa
+18: tiyaaka naekama mora titauqa abapake kaomomo
+19: tiyaaka naekama mora titauqa abapake kaayaqte kaayaqteqa
+20: mora waayukama
+21: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,283 @@
+// Silt'e (Siltʼinya; Ethiopia) in the Ethiopic script.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Silt%CA%BCe_language, "Orthography": how the seven orders of the script stand for the ten vowels, with examples: ä is a (said ə mostly, given ə here), u is u or uː,
+// i is iː and i at the end of a word, a is aː, e is e or eː, the sixth order is i or no vowel, o is o or oː; "Phonology": the consonants with the letters of the transcription.
+// Where the script does not tell the length (u e o) the short vowel is given. i of a noun stem before an ending is short too, but cannot be seen (መሪከ marika).
+// Where the sixth order has no vowel is our own rule: at the end of a word, also behind st ʃt, and between VC and CV.
+// ሐ ኀ ኸ h, ሠ s, ዐ ʔ, ጸ ፀ sʼ, ጰ pʼ, ቨ v, not sounds of the article's table, are the common values of the letters in names and loans. Long consonants are not in the script.
+// Numbers: no list was found: digits are read in Amharic (our choice, no source for the language says so).
+name = Silt'e
+alias = silte siltigna siltʼe
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = h l m r s ʃ kʼ b v t t͡ʃ n ɲ ʔ k w z ʒ j d d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ f p kʷ ɡʷ kʼʷ
+V = ə u iː i aː e o I
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሀ > hə
+ሁ > hu
+ሂ > hiː
+ሃ > haː
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > lə
+ሉ > lu
+ሊ > liː
+ላ > laː
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > hə
+ሑ > hu
+ሒ > hiː
+ሓ > haː
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > mə
+ሙ > mu
+ሚ > miː
+ማ > maː
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > sə
+ሡ > su
+ሢ > siː
+ሣ > saː
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > rə
+ሩ > ru
+ሪ > riː
+ራ > raː
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > sə
+ሱ > su
+ሲ > siː
+ሳ > saː
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃə
+ሹ > ʃu
+ሺ > ʃiː
+ሻ > ʃaː
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼə
+ቁ > kʼu
+ቂ > kʼiː
+ቃ > kʼaː
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > bə
+ቡ > bu
+ቢ > biː
+ባ > baː
+ቤ > be
+ብ > bI
+ቦ > bo
+ቨ > və
+ቩ > vu
+ቪ > viː
+ቫ > vaː
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ተ > tə
+ቱ > tu
+ቲ > tiː
+ታ > taː
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃə
+ቹ > t͡ʃu
+ቺ > t͡ʃiː
+ቻ > t͡ʃaː
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ኀ > hə
+ኁ > hu
+ኂ > hiː
+ኃ > haː
+ኄ > he
+ኅ > hI
+ኆ > ho
+ነ > nə
+ኑ > nu
+ኒ > niː
+ና > naː
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲə
+ኙ > ɲu
+ኚ > ɲiː
+ኛ > ɲaː
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+አ > ʔə
+ኡ > ʔu
+ኢ > ʔiː
+ኣ > ʔaː
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > kə
+ኩ > ku
+ኪ > kiː
+ካ > kaː
+ኬ > ke
+ክ > kI
+ኮ > ko
+ኸ > hə
+ኹ > hu
+ኺ > hiː
+ኻ > haː
+ኼ > he
+ኽ > hI
+ኾ > ho
+ወ > wə
+ዉ > wu
+ዊ > wiː
+ዋ > waː
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʔə
+ዑ > ʔu
+ዒ > ʔiː
+ዓ > ʔaː
+ዔ > ʔe
+ዕ > ʔI
+ዖ > ʔo
+ዘ > zə
+ዙ > zu
+ዚ > ziː
+ዛ > zaː
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዠ > ʒə
+ዡ > ʒu
+ዢ > ʒiː
+ዣ > ʒaː
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+የ > jə
+ዩ > ju
+ዪ > jiː
+ያ > jaː
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > də
+ዱ > du
+ዲ > diː
+ዳ > daː
+ዴ > de
+ድ > dI
+ዶ > do
+ጀ > d͡ʒə
+ጁ > d͡ʒu
+ጂ > d͡ʒiː
+ጃ > d͡ʒaː
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡə
+ጉ > ɡu
+ጊ > ɡiː
+ጋ > ɡaː
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼə
+ጡ > tʼu
+ጢ > tʼiː
+ጣ > tʼaː
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጨ > t͡ʃʼə
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼiː
+ጫ > t͡ʃʼaː
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼə
+ጱ > pʼu
+ጲ > pʼiː
+ጳ > pʼaː
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼə
+ጹ > sʼu
+ጺ > sʼiː
+ጻ > sʼaː
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፀ > sʼə
+ፁ > sʼu
+ፂ > sʼiː
+ፃ > sʼaː
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fə
+ፉ > fu
+ፊ > fiː
+ፋ > faː
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > pə
+ፑ > pu
+ፒ > piː
+ፓ > paː
+ፔ > pe
+ፕ > pI
+ፖ > po
+ኳ > kʷaː
+ጓ > ɡʷaː
+ቋ > kʼʷaː
+
+[post]
+iː > i / {K}_#
+// the sixth order
+I > 0 / {V}[sʃ]_tI#
+I > 0 / {V}[sʃ]t_#
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > i
+
+[stress]
+none

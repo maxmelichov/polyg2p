@@ -20,3 +20,29 @@ fn every_character_in_several_languages() {
     }
     assert!(g.phonemize("He lives in 北京 now.", Lang::En).contains("pe"), "{}", g.phonemize("He lives in 北京 now.", Lang::En));
 }
+
+/// The same with the Japanese dictionary, which reads every word with kana inside other text (`POLYG2P_JA_DATA`; skipped without it):
+/// every kana and Han character alone, doubled, next to a kana and in a sentence, for Japanese and for languages that hand such words over.
+#[test]
+fn every_character_with_the_japanese_dictionary() {
+    let Some(d) = std::env::var_os("POLYG2P_JA_DATA") else { return };
+    let g = G2p::new(Some(std::path::Path::new(&d)));
+    assert!(g.missing_data(Lang::Ja).is_none(), "{:?}", g.missing_data(Lang::Ja));
+    let mut chars: Vec<char> = (0x21..0x3000).step_by(5).filter_map(char::from_u32).collect();
+    chars.extend((0x3000..0xa000).filter_map(char::from_u32));
+    chars.extend((0xf900..0x10000).filter_map(char::from_u32));
+    chars.extend((0x10000..0x32400).step_by(11).filter_map(char::from_u32));
+    for code in ["ja", "en", "de", "id", "zh", "ko", "ru", "hi", "th", "sw"] {
+        let l = Lang::parse(code).unwrap();
+        let lines: Vec<String> = chars.chunks(20).map(|c| c.iter().map(|c| format!("{c} {c}{c} の{c} {c}ー")).collect::<Vec<_>>().join(" ")).collect();
+        assert_eq!(g.phonemize_batch(&lines, l).len(), lines.len());
+    }
+    // each kana alone gives a sound in Japanese and in English text; the marks that only change the sound before them need one
+    for c in (0x3041..=0x3096u32).chain(0x30a1..=0x30fa).filter_map(char::from_u32) {
+        let s = c.to_string();
+        for (t, l) in [(s.clone(), Lang::Ja), (format!("the letter {c} here"), Lang::En)] {
+            let p = g.phonemize(&t, l);
+            assert!(if l == Lang::Ja { !p.is_empty() } else { p.split(' ').count() == 4 }, "{c} {l:?}: {p:?}");
+        }
+    }
+}

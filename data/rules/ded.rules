@@ -1,0 +1,91 @@
+// Dedua (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Dedua language" (sounds with the letter of each: ʔ h/c, k͡p kp, ɡ͡b gb, ŋ ng, dʑ dz, j y); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Dedua" (S. Cedar: from five up the
+// Pidgin numbers are used).
+// XPF Corpus, "Dedua" (after S. and B. Ceder 2003): the same letters; the ʔ written h is heard as h.
+// The glottal stop is h before a vowel, where it sounds h, and c after one. ng is ŋ, also before a vowel; ngg is ŋɡ. Stress is not described in the sources opened.
+// 0 and the numbers above 4 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Dedua
+alias = dedua
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+c > ʔ
+d > d
+dz > d͡ʑ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+nk > ŋ k
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: mocgu
+2: yohockang
+3: harebec
+4: neakpac
+5: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

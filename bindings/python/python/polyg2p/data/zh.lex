@@ -122938,7 +122938,7 @@ zuo5	咗
 说明会	140
 说明性	156
 说明文	153
-说服	115	shui4 fu2
+说服	115
 说服力	127
 说来	107
 说来话长	137	shuo1 lai2 hua4 chang2
@@ -142552,6 +142552,7 @@ zuo5	咗
 似	shi4 si4
 佝	gou1 kou4
 侍	shi5 shi4
+俄	e2 e4
 倏	shu1 shu4
 候	hou5 hou4
 傅	fu5 fu4
@@ -143256,7 +143257,6 @@ zuo5	咗
 便宜行事	pian2 yi2 xing2 shi4
 便溺	bian4 ni4
 便秘	bian4 bi4
-俄亥俄州	e4 hai4 e4 zhou1
 俏皮话	qiao4 pi2 hua4
 保不住	bao3 bu2 zhu4
 信不过	xin4 bu2 guo4
@@ -144028,7 +144028,6 @@ zuo5	咗
 瘴疠	zhang1 li4
 癞蛤蟆	lai4 ge2 ma5
 登高一呼	deng1 gao1 yi4 hu1
-白俄罗斯	bai2 e4 luo2 si1
 百年不遇	bai3 nian2 bu2 yu4
 百看不厌	bai3 kan4 bu2 yan4
 百褶裙	bai3 zhe2 qun2
@@ -144215,7 +144214,6 @@ zuo5	咗
 芫荽	yuan2 sui1
 花子	hua1 zi3
 苍穹	cang1 qiong1
-苏俄	su1 e4
 苏辙	su1 che4
 苜蓿	mu4 su4
 苯并芘	ben3 bing4 bi4
@@ -144308,6 +144306,7 @@ zuo5	咗
 说不定	shuo1 bu2 ding4
 说不过去	shuo1 bu2 guo4 qu4
 说得过去	shuo1 de2 guo4 qu4
+说服	shui4 fu2
 说服力	shui4 fu2 li4
 诸葛	zhu1 ge2
 读数	du2 shu3

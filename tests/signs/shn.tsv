@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/shn.tsv; number words: data/rules/shn.rules)
+1	7 + 8 = 15	ၸဵတ်း လေႃး ပႅတ်ႇ ၽဵင်ႇ သိပ်းႁႃႈ	rows plus eq
+1	25%	သၢဝ်းႁႃႈ ဝၢၵ်ႈ	rows percent
+1	50%	ႁႃႈသိပ်း ဝၢၵ်ႈ	rows percent
+1	20 ± 3	သၢဝ်း လေႃး ထွၼ် သၢမ်	rows pm
+1	25 < 12	သၢဝ်းႁႃႈ လဵၵ်ႉလိူဝ် သိပ်းသွင်	rows lt
+1	25 > 5	သၢဝ်းႁႃႈ ယႂ်ႇလိူဝ် ႁႃႈ	rows gt
+1	5 × 3	ႁႃႈ ၵုၼ်း သၢမ်	rows times
+1	15 ÷ 3	သိပ်းႁႃႈ ၸႅၵ်ႇ သၢမ်	rows div
+1	#7	မၢႆ ၸဵတ်း	rows hash
+1	3 & 5	သၢမ် လႄႈ ႁႃႈ	rows amp
+9	5 €	ႁႃႈ ယူႇရူဝ်ႇ	rows eur
+9	20 €	သၢဝ်း ယူႇရူဝ်ႇ	rows eur

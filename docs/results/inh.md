@@ -4,8 +4,8 @@ Rule file `data/rules/inh.rules`. Variety: literary standard, Cyrillic. **Status
 Chechen (`ce.md`): vowel length and most diphthongs are not written. оа is `oa`, аь `æ`, ий уй `iː`, ув `uː`; е о at the
 end of a word are `ie uo`. The palatal `kʲ ɡʲ` and the ultra-short vowels are not written either and are left out.
 
-Sources: Wikipedia "Ingush language" (after Nichols 2011); numerals: the article on numerals of the Ingush Wikipedia. The number
-tables of Omniglot and languagesandnumbers.com have р misread as п (бапхӏ, эзап) and were corrected with it.
+Sources: Wikipedia "Ingush language" (after Nichols 2011); numerals: the article on numerals of the Ingush Wikipedia. The
+Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0) agrees for the words it has.
 
 WikiPron `inh_cyrl_broad`, split by sha256(word) % 5; test scored once, 2026-12-22. No espeak-ng voice.
 

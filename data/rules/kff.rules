@@ -1,0 +1,173 @@
+// Koya, a language of the Gondi group (Telangana, Andhra Pradesh, Odisha, Chhattisgarh), in the Telugu script and in the Odia script.
+// Sources: Wikipedia "Koya language" (written in Telugu, Odia, Devanagari or Latin letters), "Telugu script" and "Odia script": the values of the
+// letters;
+// "Phonology and Morphology of Koya Language" (archive.org in.gov.tribals.74251): ten vowels, no aspirates and no ɭ, also not in borrowed words (భూమి with b, ళ is l), one s, no h of
+// its own; before back vowels c j are the dental affricates t͡s d͡z, before front vowels s is ʃ; ɖ is a flap ɽ between vowels and next to a consonant, but not after ɳ.
+// Books of Malkangiri are in Odia letters. They write five vowels, ଅ ଆ ଇ ଉ ଏ, without length; ଅ is o, the one left for it, as in Mundari in this
+// script (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ), and ଡ଼ is ɽ. Telugu letters show the length, Odia letters do not. No source for the stress.
+name = Koya
+script = Telu
+status = unmeasured
+thousands = ,
+numbers = te
+
+[classes]
+T = క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ఱ ల ళ వ శ ష స హ
+TP = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t t d d n p p b b m j ɾ ɾ l l ʋ s s s h
+// signs that take the place of the inherent vowel
+TS = ా ి ీ ు ూ ృ ె ే ై ొ ో ౌ ్
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t t d d n p p b b m d͡ʒ j ɾ l l ʋ ʋ s s s h
+O = a i u e o
+N = ã ĩ ũ ẽ õ
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{T} > {TP}
+{T} > {TP} a / _~{TS}
+అ > a
+ఆ > aː
+ఇ > i
+ఈ > iː
+ఉ > u
+ఊ > uː
+ఋ > ɾ u
+ఎ > e
+ఏ > eː
+ఐ > a i̯
+ఒ > o
+ఓ > oː
+ఔ > a u̯
+ా > aː
+ి > i
+ీ > iː
+ు > u
+ూ > uː
+ృ > ɾ u
+ె > e
+ే > eː
+ై > a i̯
+ొ > o
+ో > oː
+ౌ > a u̯
+్ > 0
+ం > m
+ం > n / _[తథదధనస]
+ం > ɳ / _[టఠడఢ]
+ం > ɲ / _[చఛజఝ]
+ం > ŋ / _[కఖగఘ]
+// ంఙ్ is one sound
+ం > 0 / _ఙ
+ఁ > 0
+ః > h
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପବମ]
+ଂ > n / _[ତଦନସ]
+ଂ > ɳ / _[ଟଡ]
+ଂ > n / _[ଚଜ]
+// ଂଙ୍କ୍ is one nasal
+ଂ > 0 / _ଙ
+ଃ > h
+- > 0
+
+[post]
+t͡ʃ > t͡s / _(t͡ʃ)?(a|aː|u|uː|o|oː)
+d͡ʒ > d͡z / _(d͡ʒ)?(a|aː|u|uː|o|oː)
+s > ʃ / _s?(i|iː|e|eː)
+ɖ > ɽ / (a|aː|i|iː|u|uː|e|eː|o|oː)_(a|aː|i|iː|u|uː|e|eː|o|oː)
+ɖ > ɽ / _(k|ɡ|t|d|p|b|m|n|s|ʃ|t͡ʃ|d͡ʒ|t͡s|d͡z|l|j|ʋ)
+{O}X > {N}
+X > 0
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+ʋʋ > ʋː
+ss > sː
+ʃʃ > ʃː
+t͡st͡s > tt͡s
+d͡zd͡z > dd͡z
+ɳɳ > ɳː
+ɾɾ > ɾː
+
+[stress]
+none
+
+[num]
+1: ఒర్రొ
+2: రొండు
+3: మూండు
+4: నాలు
+5: ఆయ్డు
+6: ఆరు
+7: ఏడు
+8: ఎన్నిమిది
+9: తొమ్మిది
+10: పది
+11: పదకొండ
+12: పనెండు
+13: పదిమూండు
+14: పద్నాలుగు
+15: పదిహేను
+16: పదహారు
+17: పదిహేడు
+18: పదెన్నిమిది
+19: పద్తొమ్మిది
+20: ఇరవాయ్[ >>]
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Koya" (M. Andronov 1995); zero is the Telugu word
+0: సున్నా
+30: ముప్పాయ్[ >>]
+40: నలబాయ్[ >>]
+50: యాబాయ్[ >>]
+60: ఆరువాయ్[ >>]
+70: డెబ్బాయ్[ >>]
+80: ఎన్నబాయ్[ >>]
+90: తొంబాయ్[ >>]
+100: నూరు[ >>]
+200: << నూరు[ >>]
+1000: వేయి[ >>]
+2000: << వేయి[ >>]

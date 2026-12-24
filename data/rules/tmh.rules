@@ -1,0 +1,188 @@
+// Tamashek (Tuareg) in the Latin alphabets of Mali (DNAFLA) and Niger (1999); the reading is that of Mali.
+// Sources: Wikipedia "Tuareg languages" (alphabet table, sounds, after Sudlow 2001) and "Tamasheq language" (sounds, after Heath).
+// a is always [ɑː], ă [æ]; the circumflex of Niger (ê î ô û) marks a long vowel (Enguehard et al. 2012, ACL W12-1303, in
+// French; ǰ ǧ write other dialects, as that of Ayr); no other vowel is told apart by length. Letters before 1982: French Wikipedia "Langues touarègues". j is the palatal stop ɟ, š ʃ, ž (Niger ǧ) ʒ, ɣ ʁ, x χ, ɣɣ qː; a dot
+// below marks an emphatic consonant, in Burkina Faso a hook (ɗ ƭ). əw is said u and əy i. Double consonants are long.
+// The accent is lexical in nouns and is not written: none is given.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tamasheq, Mali" (W. Wolthuis), 1 to 2000; the rest by
+// the same pattern (tens with the feminine unit, 3000 like 2000).
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Tamashek
+alias = tamasheq tamajaq tuareg tamashek taq thv thz
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = b d f g h j k l m n q r s t w x y z ɣ š ž ḍ ṭ ṣ ẓ ḷ ŋ
+
+[pre]
+// the letters of Mali before 1982 (sh gh, an apostrophe before d l s t z for the dot)
+ʼd > ḍ
+ʼl > ḷ
+ʼs > ṣ
+ʼt > ṭ
+ʼz > ẓ
+gh > ɣ
+sh > š
+ǝ > ə
+æ > ă
+ӑ > ă
+ǎ > ă
+â > a
+γ > ɣ
+ɗ > ḍ
+ƭ > ṭ
+ʃ > š
+ʒ > ž
+ǧ > ž
+ɛ > ʕ
+ʿ > ʕ
+
+[map]
+a > ɑː
+ă > æ
+e > e
+ə > ə
+i > i
+o > o
+u > u
+ê > eː
+î > iː
+ô > oː
+û > uː
+// əw əy before a consonant and at the end
+əw > u / _{C} | _#
+əy > i / _{C} | _#
+əww > ə wː
+əyy > ə jː
+b > b
+bb > bː
+ḅ > bˤ
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+ḍ > dˤ
+ḍḍ > dˤː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+ḥ > ħ
+ḥḥ > ħː
+j > ɟ
+jj > ɟː
+k > k
+kk > kː
+l > l
+ll > lː
+ḷ > lˤ
+ḷḷ > lˤː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+ŋ > ŋ
+ŋŋ > ŋː
+p > p
+q > q
+qq > qː
+r > r
+rr > rː
+s > s
+ss > sː
+ṣ > sˤ
+ṣṣ > sˤː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+ṭ > tˤ
+ṭṭ > tˤː
+w > w
+ww > wː
+x > χ
+xx > χː
+y > j
+yy > jː
+z > z
+zz > zː
+ẓ > zˤ
+ẓẓ > zˤː
+ž > ʒ
+žž > ʒː
+ɣ > ʁ
+ɣɣ > qː
+ʕ > ʕ
+ʼ > ʔ
+- > 0
+// loans
+v > v
+
+[stress]
+none
+
+[num]
+%main
+1: iyən
+2: əsin
+3: kăraḍ
+4: ăkkoẓ
+5: səmmos
+6: səḍis
+7: əssa
+8: əttam
+9: təẓẓa
+10: măraw[ >%d>]
+20: <%f< təmərwen[ >%d>]
+100: temeḍe[ >%d>]
+200: <%f< temaḍ[ >%d>]
+1000: efăḍ[ >%d>]
+2000: << afăḍăn[ >%d>]
+// joined with d before iyən and əsin, else əd
+%d
+1: d =%main=
+3: əd =%main=
+%f
+2: sănatət
+3: kăraḍăt
+4: ăkkoẓăt
+5: səmmosăt
+6: səḍisət
+7: əssayət
+8: əttamăt
+9: təẓẓayət
+
+[letters]
+// the French names of the letters
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dubləve
+x = iks
+y = iɡrɛk
+z = zɛd

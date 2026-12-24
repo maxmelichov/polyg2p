@@ -1,0 +1,245 @@
+// Ngiemboon (Batcham and others; West Cameroon), the orthography on the general alphabet.
+// Sources: Wikipedia "Ngiemboon language" (after S. Anderson: letters and the sounds they stand for by place in the word, ẅ ɥ, ÿ ɰ, ʉ ɯ, nasal vowels, tones);
+// R. Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), "Ngyemboon" (phonemes and letters, low tone unmarked, examples).
+// g is ɣ at the start and between vowels, q at the end; b d are p t at the end; t n l are retroflex before u ʉ; p l ʼ c sh j are the letters of allophones and are
+// read as such (j d͡ʒ after n). A long vowel + n at the end of a word (or before m) is a long nasal vowel; a vowel before ŋ is nasal.
+// The voiceless release of consonants before a glide + e o ("aspiration") and the uvular ʁ between vowels are not written.
+// A written tone mark is read (the double grave of the falling low tone as ˩); a syllable without a mark is low by Hartell and gets no sign.
+// Numbers: S. Anderson, E. Lonfo in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ngiemboon", in the orthography. Behind 100 and 1000 the list has no example: lé, which joins unit and ten
+// (ntsɔ̀b tá lé legém), is taken there too; hundreds and thousands from 3 on follow the pattern of 200 and 2000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Ngiemboon
+alias = nnh-cm ngiembɔɔn ngyemboon
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ɛ i o ɔ u ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[pre]
+[’'‘ꞌ`] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ȁ > a3
+ȅ > e3
+ȉ > i3
+ȍ > o3
+ȕ > u3
+̏ > 3
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+ʉ{T}ʉ > ʉʉ{T}
+11 > 1
+33 > 3
+[ε] > ɛ
+ẅ > ɥ
+ẅ > ɥ
+ÿ > ɰ
+ÿ > ɰ
+// n that only marks the long vowel as nasal
+n > N / (aa|ee|ɛɛ|ii|oo|ɔɔ|uu|ʉʉ){T}*_(#|m)
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ʉ > ɯ
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ɯː
+a > ã / _{T}*ŋ
+aa > ãː / _{T}*ŋ | _{T}*N
+e > ẽ / _{T}*ŋ
+ee > ẽː / _{T}*ŋ | _{T}*N
+ɛ > ɛ̃ / _{T}*ŋ
+ɛɛ > ɛ̃ː / _{T}*ŋ | _{T}*N
+i > ĩ / _{T}*ŋ
+ii > ĩː / _{T}*ŋ | _{T}*N
+o > õ / _{T}*ŋ
+oo > õː / _{T}*ŋ | _{T}*N
+ɔ > ɔ̃ / _{T}*ŋ
+ɔɔ > ɔ̃ː / _{T}*ŋ | _{T}*N
+u > ũ / _{T}*ŋ
+uu > ũː / _{T}*ŋ | _{T}*N
+ʉ > ɯ̃ / _{T}*ŋ
+ʉʉ > ɯ̃ː / _{T}*ŋ | _{T}*N
+N > 0
+ʼ > ʔ
+ʼ > 0 / #_
+b > b
+b > p / _# | _t
+c > t͡ʃ
+d > d
+d > t / _#
+f > f
+g > ɡ
+g > ɣ / #_
+g > ɣ / {V}{T}*_{V}
+g > q / _# | _t
+h > h
+j > ʒ
+j > d͡ʒ / n{T}*_
+k > k
+l > l
+l > ɭ / _[uʉ]
+m > m
+m > ɱ / _{T}*[fv] | _{T}*pf
+n > n
+n > ŋ / _{T}*[kg]
+n > ɳ / _[uʉ] | _{T}*t[uʉ]
+ŋ > ŋ
+p > p
+pf > p͡f
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+t > ʈ / _[uʉ]
+ts > t͡s
+v > v
+w > w
+ɥ > ɥ
+x > ks
+y > j
+ɰ > ɰ
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: mmɔ́ʼɔ́
+2: mbʉ́a
+3: ntá
+4: lekùa
+5: ntʉ̂a
+6: ntɔgɔ́
+7: sɔɔn mbʉ́a
+8: lefɔ̌ɔn
+9: lepfwɔʼɔ́
+10: legém
+11: ntsɔ̀b >%s> lé legém
+20/10: móm <<
+21: ntsɔ̀b >%s> lé móm mbʉ́a
+30/10: móm <%p<
+31: ntsɔ̀b >%s> lé móm tá
+40/10: móm <<
+41: ntsɔ̀b >%s> lé móm lekùa
+50/10: móm <<
+51: ntsɔ̀b >%s> lé móm ntʉ̂a
+60/10: móm <<
+61: ntsɔ̀b >%s> lé móm ntɔgɔ́
+70/10: móm <<
+71: ntsɔ̀b >%s> lé móm sɔɔn mbʉ́a
+80/10: móm <<
+81: ntsɔ̀b >%s> lé móm lefɔ̌ɔn
+90/10: móm <<
+91: ntsɔ̀b >%s> lé móm lepfwɔʼɔ́
+100: nkÿo[ lé >>]
+200: nkÿo <%p<[ lé >>]
+1000: ntsáʼ[ lé >>]
+2000/1000: ntsáʼ <%p<[ lé >>]
+%s
+1: wémɔʼɔ́
+2: pʉ́a
+3: tá
+4: lekùa
+5: tʉ̂a
+6: =%spellout=
+%p
+2: pʉ́a
+3: tá
+4: lekùa
+5: tʉ̂a
+6: =%spellout=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

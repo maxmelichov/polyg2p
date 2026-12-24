@@ -1,0 +1,128 @@
+// Kaitag (Dagestan), Cyrillic.
+// Source: Wikipedia "Kaitag language" (alphabet with IPA after Temirbulatova 2006, sounds, word list with transcription).
+// Plain stops and affricates are aspirated, doubled ones long (fortis), those with ӏ ejective; хъ is qʰ, къ qː, кь qʼ, гъ ʁ, гь h, хь ç, ъ ʔ. в after a consonant is
+// rounding (чӏве t͡ʃʷʼɛ), else β. аӏ and я are æ. The palochka is accepted as Ӏ ӏ, Latin I i l, |, and 1.
+// Russian Wikipedia "Кайтагский язык": я is the pharyngealised a, letters of the phrase book of 2020 (гӏ хӏ хьхь; their values are those of
+// Dargwa, the literary language of the Kaitags, гӏ a stop after Moroz) and of the alphabet of 2024 (ғ ҡ ҳ). Values of the new letters:
+// Gasanova and Magomedov, Успехи гуманитарных наук 2025 no. 10: ғ ʁ, ҳ x~ç, ҡҡ qː, and ь as the sign of the ejectives (ть ць кь; ҡь qʼ). кь is qʼ
+// in the older spelling and kʼ in the new one, which is told by another letter of it in the word.
+// Stress: G. Moroz, Именное ударение в даргинских языках: words of three syllables on the second, of two on the second when it is closed
+// (q'adár, irc'ála); open ones have it on the first (cúla, úli). Not found: the plurals and participles with a stressed ending (qilbí).
+// Numbers are read in Russian (our choice, no source for the language says so): the units and tens are known (ru.wikipedia), 11 to 19 and 21 are not.
+name = Kaitag
+alias = kaytak kaidak haidak xdq-ru
+script = Cyrl
+numbers = ru
+status = unmeasured
+typed = 1:ӏ |:ӏ
+
+[classes]
+N = ɑ æ ɛ ɪ u o ə
+C = b β ɡ ɡʷ ʁ ʁʷ h ʡ hʷ d ʒ ʒʷ z j kʰ kʷʰ kː kʷː kʼ kʷʼ qʰ qʷʰ qː qʷː qʼ qʷʼ l m n pʰ pː pʼ r s sː tʰ tː tʼ χ χʷ χː χʷː ħ ç çʷ çː çʷː t͡sʰ t͡sː t͡sʼ t͡ʃʰ t͡ʃʷʰ t͡ʃː t͡ʃʷː t͡ʃʼ t͡ʃʷʼ ʃ ʃʷ ʃː ʃʷː ʔ f
+VL = а е ё и о у ы э ю я
+// Latin letters typed for Cyrillic ones
+HL = a e o p c x y k m h
+HC = а е о р с х у к м н
+
+[pre]
+[iіlı|1ǀӀ] > ӏ
+{HL} > {HC}
+́ > 0
+// the ejectives of the alphabet of 2024
+кь > кӏ / [ғҡҳ]{*}*_ | _{*}*[ғҡҳ] | [тцчп]ь{*}*_ | _{*}*[тцчп]ь
+ҡь > кь
+ть > тӏ
+ць > цӏ
+чь > чӏ
+пь > пӏ
+ғ > гъ
+ҡҡ > къ
+ҡ > хъ
+ҳ > хь
+хьхь > ххь
+
+[map]
+а > ɑ
+аӏ > æ
+б > b
+в > β
+г > ɡ
+гв > ɡʷ
+гъ > ʁ
+гъв > ʁʷ
+гь > h
+гӏ > ʡ
+гьв > hʷ
+д > d
+е > ɛ
+ж > ʒ
+жв > ʒʷ
+з > z
+и > ɪ
+й > j
+к > kʰ
+кв > kʷʰ
+кк > kː
+ккв > kʷː
+кӏ > kʼ
+кӏв > kʷʼ
+хъ > qʰ
+хъв > qʷʰ
+къ > qː
+къв > qʷː
+кь > qʼ
+кьв > qʷʼ
+л > l
+м > m
+н > n
+п > pʰ
+пп > pː
+пӏ > pʼ
+р > r
+с > s
+сс > sː
+т > tʰ
+тт > tː
+тӏ > tʼ
+у > u
+х > χ
+хв > χʷ
+хх > χː
+ххв > χʷː
+хӏ > ħ
+хь > ç
+хьв > çʷ
+ххь > çː
+ххьв > çʷː
+ц > t͡sʰ
+цц > t͡sː
+цӏ > t͡sʼ
+ч > t͡ʃʰ
+чв > t͡ʃʷʰ
+чч > t͡ʃː
+ччв > t͡ʃʷː
+чӏ > t͡ʃʼ
+чӏв > t͡ʃʷʼ
+ш > ʃ
+шв > ʃʷ
+шш > ʃː
+шшв > ʃʷː
+ъ > ʔ
+- > 0
+// letters of Russian words
+ё > jo
+о > o
+ф > f
+щ > ʃː
+ы > ɪ
+ь > 0
+э > ɛ
+ю > ju
+я > æ
+ӏ > 0
+
+[stress]
+mono = yes
+2 / #{C}*{N}{C}*_{C}*{N}
+2 / _{C}+#
+initial

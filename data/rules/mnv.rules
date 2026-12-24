@@ -1,0 +1,113 @@
+// Rennellese and Bellonese (a Polynesian language of the Solomon Islands). g is ŋɡ, gh ɣ, b the fricative β, ' the glottal stop.
+// Sources: Wikipedia "Rennellese language" (consonants with their letters); D. T. Tryon and B. D. Hackman, Solomon Islands Languages (1983, Pacific
+// Linguistics C-72), note: b in the practical orthography is a voiced bilabial fricative (Elbert 1975). Doubled vowels are read long: length is distinctive (Wikipedia).
+// Not in the spelling: vowel length where the writer leaves it out. No description of word stress was found, so none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Rennellese": to 99, 100, 200 and 1000; others are read in Pijin. Zero is Pijin siro.
+name = Rennellese
+alias = rennell-bellona munggiki munggava bellonese
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+b > β
+g > ŋ ɡ
+gh > ɣ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+j > d͡ʒ
+q > k
+r > r
+v > v
+w > w
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tasi
+2: gua
+3: togu
+4: haa
+5: gima
+6: ono
+7: hitu
+8: bagu
+9: iba
+10: katoa[ tumaʼa >>]
+20: << angahugu[ tumaʼa >>]
+100: gau
+101: =%pure=
+200: guanga gau
+201: =%pure=
+1000: noa
+1001: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

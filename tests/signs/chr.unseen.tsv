@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/chr.tsv; number words: data/rules/chr.rules)
+1	8%	ᏧᏁᎳ ᏓᎬᏩᎶᏛ	rows percent
+1	25 ≥ 18	ᏔᎵᏍᎪ ᎯᏍᎩ ᏭᏔᏅ ᎠᎴᏱᎩ ᎢᏧᎳᎭ ᏁᎳᏚ	rows ge
+1	25 ≤ 40	ᏔᎵᏍᎪ ᎯᏍᎩ ᏩᎦᏲᏢ ᎠᎴᏱᎩ ᎢᏧᎳᎭ ᏅᎩᏍᎪᎯ	rows le
+1	3 & 5	ᏦᎢ ᎠᎴ ᎯᏍᎩ	rows amp
+2	08/05/2019	ᎯᏍᎩ ᎦᎶᏂ ᏔᎵ ᎢᏯᎦᏴᎵ ᏐᏁᎳᏚ	rows date_order date_form months
+2	10/12	ᏔᎵᏚ ᏚᏂᏅᏗ	rows date_order date_form months
+4	8.3	ᏧᏁᎳ ᎪᏍᏓᏱ ᏦᎢ	rows decimal
+9	12M	ᏔᎵᏚ ᎢᏳᏆᏗᏅᏛ	rows million_abbr
+9	8 €	ᏧᏁᎳ ᏳᎳᏛ ᎠᏕᎳ	rows eur
+11	20 °C	ᏔᎵᏍᎪᎯ ᎢᎦᎢ ᎢᏗᎦᏘ ᎠᏤ ᎠᏟᎶᏍᏙᏗ	rows degc
+11	20°	ᏔᎵᏍᎪᎯ ᎢᎦᎢ ᎢᏗᎦᏘ	rows deg
+11	20 m²	ᏔᎵᏍᎪᎯ ᏅᎩ ᏧᏅᏏᏱ ᏗᏟᎶᏍᏗ	rows sq2

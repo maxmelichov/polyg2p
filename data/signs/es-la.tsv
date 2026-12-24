@@ -1,0 +1,56 @@
+# Spanish of Latin America (es-la): as es, but decimal point, thousands comma and the first of the month.
+key	words	note	source
+pm	más menos		es.wikipedia Signo más-menos (signo más menos); CLDR annotations es
+ge	mayor o igual que		CLDR annotations es-419 (mayor o igual que); es has mayor que o igual
+le	menor o igual que		CLDR annotations es-419 (menor o igual que); es has menor que o igual
+gt	mayor que		CLDR annotations es
+lt	menor que		CLDR annotations es
+ne	no igual a	schoolbook form: distinto de	CLDR annotations es (no igual a)
+approx	aproximadamente		CLDR annotations es (aproximado); es.wiktionary aprox.
+times	por		es.wikipedia Signo de multiplicación
+times_dim	por	10 × 12 = diez por doce	es.wikipedia Signo de multiplicación (generalmente se lee por)
+div	entre	also: dividido por	CLDR annotations es (dividir)
+eq	igual a		CLDR annotations es
+plus	más		CLDR annotations es
+minus	menos		CLDR annotations es
+hash	número	before a number; before a word: hashtag	CLDR annotations es (número, numeral, almohadilla)
+percent	por ciento	after the number	CLDR units es; es.wikipedia Porcentaje (léase cuarenta y cinco por ciento)
+permille	por mil	after the number	CLDR units es
+degc	grado Celsius|grados Celsius	one|other, after the number	CLDR units es
+degf	grado Fahrenheit|grados Fahrenheit	one|other, after the number	CLDR units es
+deg	grado|grados	one|other, after the number	CLDR units es
+at	arroba		CLDR annotations es
+amp	y		CLDR annotations es (y)
+slash	barra		CLDR annotations es
+underscore	guion bajo		CLDR annotations es
+dot	punto		CLDR annotations es
+dash	-	silent in codes; named guion when an address or a file name is spelled out	CLDR annotations es (guion)
+colon_scale	a	doubtful: 1:50.000 = uno a cincuenta mil is the usual reading; the source for ratios has "es a"	es.wikipedia Razón (matemáticas): X es a Y
+colon_score	a		ordinary usage
+range	a	no word before the first number is needed; de … a in full sentences	CLDR numbers es, range pattern
+range_date	del … al	del primero de julio al treinta de septiembre; without del when the text has it already	CLDR dates es, interval Md; ordinary grammar
+range_cue	página;páginas;capítulo;capítulos;línea;líneas;número;números;artículo;artículos;puesto;puestos;tomo;tomos;semana;semanas;años;versículos	nouns that number things	ordinary usage
+ratio_cue	escala;proporción;razón;formato;relación;ratio		es.wikipedia Escala (cartografía), Razón (matemáticas)
+sq2	metro cuadrado|metros cuadrados	one|other	CLDR units es
+cube	metro cúbico|metros cúbicos	one|other	CLDR units es
+decimal	punto	point in Mexico, Central America, Peru and the Caribbean; Argentina, Chile, Colombia and others write and say coma: read the mark that is written	CLDR numbers es-419 (decimal .)
+thousands	,	also a space; a point in the countries with a decimal comma: three digits after a single point stay a whole number only there	CLDR numbers es-419
+date_order	dmy		CLDR dates es-419, es-MX (d/M)
+date_form	{d} de {month}[ de {year}]	day one: primero de enero	CLDR dates es (d 'de' MMMM 'de' y)
+day_one	primero	uno is correct too	ordinary usage in America
+months	enero;febrero;marzo;abril;mayo;junio;julio;agosto;septiembre;octubre;noviembre;diciembre		CLDR dates es
+weekdays	lun|lu=lunes;mar|ma=martes;mié|mie|mi=miércoles;jue|ju=jueves;vie|vi=viernes;sáb|sab|sa=sábado;dom|do=domingo		CLDR dates es
+date_cue	el;del;al;día;desde el;hasta el		ordinary usage
+time_full	{h} horas	feminine: una, veintiuna; after "a las" the word horas can fall away; 12:00 = doce	CLDR units es (hour, feminine)
+time_form	{h} y {m}	hours are feminine: la una y diez, las veintiuna y diez; the bare "diecinueve treinta" is heard too	CLDR dates es-419 (h:mm a, HH:mm); model of twelve hours: las dos y diez
+time_zero	cero horas {m} minutos	doubtful: also cero y quince, doce y cuarto de la noche	ordinary usage
+time_cue	a las;las;a la;desde las;hasta las;de las		ordinary usage
+hour_word	h;horas;hs;hrs	the point is a correct separator too: 19.30 h; after minutes the h itself is not said	ordinary usage
+duration_form	{m} minutos {s} segundos	one: minuto, segundo; hours: hora, horas (feminine)	CLDR units es
+half	un medio	after a whole number: y medio, y media	ordinary usage
+quarter	un cuarto		ordinary usage
+threequarter	tres cuartos		ordinary usage
+number_abbr	n.º=número;N.º=número;nº=número;n°=número;núm.=número;núms.=números;№=número		es.wiktionary n.º; es.wikipedia Abreviatura
+abbr	Sr.=señor;Sra.=señora;Srta.=señorita;Dr.=doctor;Dra.=doctora;Prof.=profesor;Profa.=profesora;Ud.=usted;Uds.=ustedes;Lic.=licenciado;Ing.=ingeniero;dpto.=departamento;depto.=departamento;avda.=avenida;av.=avenida;c/=calle;pág.=página;págs.=páginas;art.=artículo;cap.=capítulo;vol.=volumen;etc.=etcétera;p. ej.=por ejemplo;aprox.=aproximadamente;tel.=teléfono;máx.=máximo;mín.=mínimo;izq.=izquierda;dcha.=derecha;Sto.=santo;Sta.=santa;EE. UU.=Estados Unidos;a. C.=antes de Cristo;d. C.=después de Cristo;a. m.=a eme;p. m.=pe eme	pH is read by letters: pe hache	es.wiktionary (Sr., Ud., aprox., a. C., EE. UU., art., cap., a. m.); es.wikipedia Abreviatura (av., avda., c/, dcha.); Fundéu, abreviaturas de títulos
+million_abbr	M=millón|millones;mill.=millón|millones;MM=millón|millones;bn=mil millones;mM=mil millones;k=mil	de before the money name: tres coma cinco mil millones de euros	CLDR numbers es, long compact forms; es.wikipedia Mil millones
+ext_said	unknown	exe, zip and gif are said as words by many, no page found that says so	-

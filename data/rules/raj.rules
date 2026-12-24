@@ -1,21 +1,27 @@
 // Rajasthani, the Marwari-based written language, Devanagari.
 // Sources: en.wikipedia.org Marwari_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that and
-// the stress are not from a source. Number words: omniglot.com (0 to 20, tens, 100 and up) and the Mewari, Malvi and
-// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 are checked against the Marwari
-// lists of UniNum (Ritchie et al. 2019) and of the South Asian Numeral Database (SAND), which give 29, 39, 49, 83 and
+// the stress are not from a source. Number words: the Mewari, Malvi and
+// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 are checked against, and the
+// numbers from 100 up taken from, the Marwari lists of UniNum (Ritchie et al. 2019) and of the South Asian Numeral Database (SAND), which give 29, 39, 49, 83 and
 // 89. Decimal,
 // minus and the symbols are the Hindi words of Unicode CLDR.
-// ळ is ɭ and ण ɳ (both phonemes), श ष are s, ऐ औ are ɛː ɔː. Not written: the dropped inherent vowels (as in Hindi). Also
-// not written, and not added here: the implosives of Marwari (word-initial b d ɡ) and the high tone left by a lost h.
+// ळ is ɭ and ण ɳ (both phonemes), श ष are s, ऐ औ are ɛː ɔː. Not written: the dropped inherent vowels (as in Hindi).
+// K. Mukherjee, "Marwari", Linguistic Survey of India, Rajasthan part I (Census of India; read 2026-12-23), 2.1 to 2.3:
+// words with sounds. ह after the inherent vowel and before a consonant is lost here and the vowel is ɛː: inferred from pElo "first" and bEN "sister" there,
+// which gives the words but no rule. Its ɓ and ɗ at the start
+// of a word stand in contrast with b and d (ɓal "hair", bəɭ "strength"; ɗai "midwife", dɪl "heart"), and the spelling is
+// the same: they belong to single words, no rule gives them, and they are not written here. It names no tone.
 name = Rajasthani
-alias = mwr raj-in rajasthani marwari
+alias = mwr rwr raj-in rajasthani marwari
 script = Deva
-status = unmeasured
+status = indicative
 decimal = दशमलव
 thousands = ,
 minus = ऋण
 
 [classes]
+// the h that Marwari loses after the inherent vowel (पहलो pɛːlo); files that include this one and have no source for it set HL = ‡
+HL = ɦ
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
 P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n n p pʰ b bʱ m j ɾ ɾ l ɭ ʋ s s s ɦ k kʰ ɡ d͡ʒ ɽ ɽʱ f j ɡ d͡ʒ ɖ b
 // signs that take the place of the inherent vowel
@@ -59,10 +65,10 @@ U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
 ऒ > o
 ॲ > ɛː
 ऽ > ː
-इ > ɪ̯ / {C}_ | [अआाोे]_
-उ > ʊ̯ / {C}_ | [अआाोे]_
 इ > ɪ / {C}_[ँं]
+इ > ɪ̯ / {C}_ | [अआाोे]_
 उ > ʊ / {C}_[ँं]
+उ > ʊ̯ / {C}_ | [अआाोे]_
 ा > aː
 ि > ɪ
 ी > iː
@@ -112,6 +118,7 @@ d͡ʒd͡ʒʱ > dd͡ʒʱ
 ə > 0 / {V}[nmŋɳɾlsʃʂkptʈdbɡ]{E}_# | {V}(nn|mm|ll|ɾm|lm|ɾn)_#
 // ... and inside the word between VC and CV, from the right (करना kəɾnaː, निकलना nɪkəlnaː)
 ə << 0 / {V}{K}_{K}{V}
+ə{HL} > ɛː / _{K}{V}
 
 [stress]
 // by weight, as in Hindi: a long final syllable, else the last heavy one before it, else the first
@@ -143,7 +150,7 @@ initial
 16: सोळा
 17: सतरा
 18: अठारा
-19: उगणीस
+19: गुणीस
 20: बीस
 21: इक्कीस
 22: बाईस
@@ -239,3 +246,13 @@ $ = डॉलर
 £ = पाउंड
 ¥ = येन
 ° = डिग्री
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

@@ -1,0 +1,286 @@
+// Eastern Karaboro (Kar; Burkina Faso, Côte d'Ivoire).
+// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Karaboro" (archive.org, rosettaproject_xrb_ortho-1: every letter with its phoneme, tone signs); the phonology in French in
+// rosettaproject_xrb_phon-1 (sounds and variants); French Wikipedia "Karaboro oriental"; numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Eastern Karaboro".
+// c j are kʲ ɡʲ, h is the glottal stop ʔ, tilde = nasal vowel, double vowels are long. e stands for /e/ and for the more central /ə/: e is written.
+// Tone signs before the word: ʼ high, - low, no sign mid or rising. The tone goes on the first vowel. A sign at the end of a word is not read.
+// Numbers go by twenties and two hundreds; those between the round ones above 100 are put together from the same parts.
+// 0 and the numbers above 19,999 are read in French; this is our choice, no source for the language says so.
+name = Eastern Karaboro
+alias = karaboro kar-xrb
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u A E Ɛ I O Ɔ U
+NV = a e ɛ i o ɔ u
+T = 1 3
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[text]
+['’ʼ] > ǃ / ~{letter}_{letter}
+[-‑−˗] > ǀ / ~{letter}_{letter}
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[’'‘ꞌ`ʻ] > ʼ
+// tilde = nasal vowel (N), before the tone mark
+ã > aN
+ẽ > eN
+ĩ > iN
+õ > oN
+ṍ > oN1
+ũ > uN
+ṹ > uN1
+̃ > N
+// tone marks: 1 acute, 3 grave
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+1N > N1
+3N > N3
+aN > A
+a > A / _{T}?A
+a > A / A{T}?_
+eN > E
+e > E / _{T}?E
+e > E / E{T}?_
+ɛN > Ɛ
+ɛ > Ɛ / _{T}?Ɛ
+ɛ > Ɛ / Ɛ{T}?_
+iN > I
+i > I / _{T}?I
+i > I / I{T}?_
+oN > O
+o > O / _{T}?O
+o > O / O{T}?_
+ɔN > Ɔ
+ɔ > Ɔ / _{T}?Ɔ
+ɔ > Ɔ / Ɔ{T}?_
+uN > U
+u > U / _{T}?U
+u > U / U{T}?_
+N > 0
+// signs before a word: the tone of its first vowel
+0 > 1 / #ǃ{C}*{V}_
+0 > 1 / #ǃ(ŋ|n|m|mm)_(#|[ǁǃǀ])
+0 > 3 / #ǀ{C}*{V}_
+0 > 3 / #ǀ(ŋ|n|m|mm)_(#|[ǁǃǀ])
+ǃ > 0
+ǀ > 0
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a3a3 > aa3
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a3a > aa3 / _~{T}
+e1e1 > ee1
+e3e3 > ee3
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e3e > ee3 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ3ɛ3 > ɛɛ3
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+i1i1 > ii1
+i3i3 > ii3
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i3i > ii3 / _~{T}
+o1o1 > oo1
+o3o3 > oo3
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o3o > oo3 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ3ɔ3 > ɔɔ3
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+u1u1 > uu1
+u3u3 > uu3
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u3u > uu3 / _~{T}
+A1A1 > AA1
+A3A3 > AA3
+A1A3 > AA5
+A3A1 > AA4
+A1A > AA1 / _~{T}
+A3A > AA3 / _~{T}
+E1E1 > EE1
+E3E3 > EE3
+E1E3 > EE5
+E3E1 > EE4
+E1E > EE1 / _~{T}
+E3E > EE3 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ3Ɛ3 > ƐƐ3
+Ɛ1Ɛ3 > ƐƐ5
+Ɛ3Ɛ1 > ƐƐ4
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+Ɛ3Ɛ > ƐƐ3 / _~{T}
+I1I1 > II1
+I3I3 > II3
+I1I3 > II5
+I3I1 > II4
+I1I > II1 / _~{T}
+I3I > II3 / _~{T}
+O1O1 > OO1
+O3O3 > OO3
+O1O3 > OO5
+O3O1 > OO4
+O1O > OO1 / _~{T}
+O3O > OO3 / _~{T}
+Ɔ1Ɔ1 > ƆƆ1
+Ɔ3Ɔ3 > ƆƆ3
+Ɔ1Ɔ3 > ƆƆ5
+Ɔ3Ɔ1 > ƆƆ4
+Ɔ1Ɔ > ƆƆ1 / _~{T}
+Ɔ3Ɔ > ƆƆ3 / _~{T}
+U1U1 > UU1
+U3U3 > UU3
+U1U3 > UU5
+U3U1 > UU4
+U1U > UU1 / _~{T}
+U3U > UU3 / _~{T}
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+A > ã
+AA > ãː
+E > ẽ
+EE > ẽː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+O > õ
+OO > õː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+b > b
+d > d
+f > f
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+gb > ɡ͡b
+c > kʲ
+j > ɡʲ
+h > ʔ
+ŋ > ŋ
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: nɔni
+2: syãŋ
+3: tãa
+4: tesyar
+5: bwa
+6: kway
+7: kwasĩi
+8: kwatãa
+9: kwaresyar
+10: sẽnsye[ >>]
+20/20: gbey[ >%r>]
+40/20: gbee<%t<[ >%r>]
+200/200: kurɛɛ[ >%r>]
+400/200: yĩi<%t<[ >%r>]
+2000/2000: naha[ >%r>]
+4000/2000: naha <<[ >%r>]
+20000: =%none=
+%r
+1: tesẽ =%card= ne
+10: =%card=
+%t
+2: sĩi
+3: tãa
+4: resyaar
+5: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,0 +1,107 @@
+// Wantoat (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
+// Sources: D. Davis, "The distinctive features of Wantoat phonemes" (Rosetta Project pages, archive.org: seven vowels, fourteen consonants, their variants); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wantoat" (D. and L. Davis: words);
+// E. Quigley (Pacific Linguistics 629) on the same way of writing in the neighbouring Awara (mb nd ngg nz inside a word).
+// b d g gw z are prenasalised: written with the nasal inside a word (unzing, sanggin), without it at the start of a word (zitnong, gwendu) and after p t k (kuupbam), where it is added here: Davis has these consonants prenasalised everywhere. ng is ŋ, ngw ŋʷ, kw kʷ.
+// i is ɪ before ŋ; e is ɛ after s, z and y. a stands for a, for the higher central vowel and for æ, which the texts do not part; it is read a. Two equal vowels are read as one long one.
+// Stress is not described in the pages opened.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Wantoat
+alias = wantoat
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+e > ɛ / [szy]_
+ee > eː
+i > i
+i > ɪ / _ng
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+b > m b / #_
+b > m b / {V}_
+b > m b / [ptk]_
+d > d
+d > n d / #_
+d > n d / {V}_
+d > n d / [ptk]_
+g > ɡ
+g > ŋ ɡ / #_
+g > ŋ ɡ / {V}_
+g > ŋ ɡ / [ptk]_
+gw > ɡʷ
+gw > ŋ ɡʷ / #_
+gw > ŋ ɡʷ / {V}_
+gw > ŋ ɡʷ / [ptk]_
+z > z
+z > n z / #_
+z > n z / {V}_
+z > n z / [ptk]_
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+ngg > ŋ ɡ
+nggw > ŋ ɡʷ
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

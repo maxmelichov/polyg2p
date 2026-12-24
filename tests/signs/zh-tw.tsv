@@ -1,0 +1,30 @@
+# type	input	expected text	source
+# spaces between the words are not significant
+# 10: not applicable: no abbreviations with a point in the language
+1	#7	井字號七	CLDR annotation; zhwiki 井号 (zh-tw: 井字號); CLDR 井字號
+1	5 ± 2	五正負二	CLDR annotation; program
+1	5‰	千分之五	program
+1	−12 °C	零下十二度	zhwiki; program
+2	2026-12-01	二零二六年十二月一日	CLDR dates zh_Hant
+2	2026/9/5	二零二六年九月五日	CLDR dates zh_Hant
+3	19:30	十九點三十分	CLDR; program
+3	14:00-16:00	十四點到十六點	program
+4	v2.4.1	v 二點四點一	CLDR annotation 句點; program (二點四點一)
+4	25,000	兩萬五千	; number words of the program
+4	3.5	三點五	program
+4	v3.10	v 三點一零	program
+5	3 m × 4 m	三公尺乘四公尺	CLDR annotation 乘號; CLDR units (metre)
+5	1:25,000	一比兩萬五千	program (3:2 = 三比二); zhwiki 比例尺
+5	12-18	十二到十八	program
+6	B12	B十二	number words of the program; letters stay
+6	AB-0471-Z	AB 零四七一 Z	a group that begins with zero digit by digit; hyphen silent
+6	CS-2026-0813	CS 二零二六 零八一三	digit by digit, as every number in a code; hyphen silent
+7	07700 900123	零七七零零 九零零一二三	digit by digit; digit words of the program
+7	020 7946 0018	零二零 七九四六 零零一八	digit by digit; digit words of the program
+8	deploy.sh	deploy 點 SH	CLDR annotation 句點; program (二點四點一)
+8	/var/log/app	斜線 var 斜線 log 斜線 app	CLDR annotation
+8	report_final.pdf	report 底線 final 點 pdf	zhwiki; CLDR annotation 句點; program (二點四點一)
+9	1/4	四分之一	program
+9	¾	四分之三	program
+11	2個人	兩個人	program (两 before a measure word)
+11	第2	第二	program

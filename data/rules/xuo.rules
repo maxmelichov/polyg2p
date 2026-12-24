@@ -1,0 +1,188 @@
+// Kuo (Koh; Cameroon, Chad), the spelling of the literacy committees of both countries.
+// Sources: Wikipedia "Kuo language" (each sound with its letters: z d͡ʒ, nz nd͡ʒ, ŋg ŋɡ, mgb ŋɡ͡b, vb ⱱ, r ɾ; four tones); French Wikipedia "Kuo (langue)" (alphabet, tilde below for
+// a nasal vowel, tone accents); French Wikipedia "Alphabet général des langues camerounaises" (doubled vowel for a contour or length, ʼ a glottal stop).
+// Tones: ˥ acute, ˩ grave, ˩˥ haček; the mid tone has no mark and gets no sign.
+// Numbers: B. Ulfers in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Koh": 7 to 9 with tò nɔ́, tens with síŋ, 1000 is ten hundreds (ísɔ́ɗ dùɔ zàɗ). The list writes the glottal stop of
+// ʼísɔ́ɗ. 300 and 3000 up follow 200 and 2000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Kuo
+alias = koh-kuo
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 4
+TL = ˥ ˩ ˩˥
+O = a e ɛ i o ɔ u aː eː ɛː iː oː ɔː uː
+Q = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ ãː ẽː ɛ̃ː ĩː õː ɔ̃ː ũː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’'‘ꞌ] > ʼ
+- > 0
+á > a1
+à > a3
+ǎ > a4
+é > e1
+è > e3
+ě > e4
+ḛ > eN
+í > i1
+ì > i3
+ǐ > i4
+ḭ > iN
+ó > o1
+ò > o3
+ǒ > o4
+ú > u1
+ù > u3
+ǔ > u4
+ṵ > uN
+ń > n1
+ǹ > n3
+ň > n4
+ẃ > w1
+ẁ > w3
+́ > 1
+̀ > 3
+̌ > 4
+̰ > N
+1N > N1
+3N > N3
+4N > N4
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+NN > N
+N1N > N1
+N3N > N3
+N4N > N4
+11 > 1
+33 > 3
+44 > 4
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mgb > ŋɡ͡b
+n > n
+nz > nd͡ʒ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+vb > ⱱ
+w > w
+x > ks
+y > j
+z > d͡ʒ
+ʼ > ʔ
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+%card
+1: mbḭ́w
+2: síɗè
+3: say
+4: nìŋ
+5: ndeɓe
+6: yíè
+7: tò nɔ́ say
+8: tò nɔ́ síɗè
+9: tò nɔ́ mbḭ́w
+10: dùɔ[ fàle >>]
+20: síŋ <<[ fàle >>]
+100: ʼísɔ́ɗ <<[ fàle >>]
+1000: ʼísɔ́ɗ dùɔ zàɗ <<[ fàle >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

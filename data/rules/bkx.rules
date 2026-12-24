@@ -1,0 +1,37 @@
+// Baikeno (Uab Meto of Oecusse), Timor-Leste.
+// Sources: O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021), chapter 2: consonants p t k ʔ b ʤ f s h m n l and five vowels, open e and o closed before high
+// vowels, doubled vowels long, stress on the last vowel but one, as in the other dialects of Uab Meto. "Numeral Systems of the World's Languages" (E. Chan; data G. Hull): numbers; it has no 0 and no million, which are read in Tetum (our choice).
+// The spelling hides the open and closed values of e and o, and the glottal stop at the beginning of words.
+include = aoz
+name = Baikeno
+alias = baikenu
+script = Latn
+numbers = tet
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+ꞌ > ʼ
+
+[num]
+1: meseʼ
+2: nua
+3: teun
+4: haa
+5: niim
+6: nee
+7: hiut
+8: faun
+9: sio
+10: boʼes[ am >>]
+20: boʼnua[m >>]
+30: boʼteun[ am >>]
+40: boʼhaa[m >>]
+50: boʼniim[ am >>]
+60: boʼnee[m >>]
+70: boʼhiut[ am >>]
+80: boʼfaun[ am >>]
+90: boʼsio[ am >>]
+100: natun <<[ >>]
+1000: nifun <<[ >>]
+1000000: =%none=

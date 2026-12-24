@@ -1,0 +1,9 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	e		data/rules/ewo.rules
+date_order	dmy		CLDR 50 common/main/ewo.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ewo.xml
+months	ngɔn osú;ngɔn bɛ̌;ngɔn lála;ngɔn nyina;ngɔn tána;ngɔn saməna;ngɔn zamgbála;ngɔn mwom;ngɔn ebulú;ngɔn awóm;ngɔn awóm ai dziá;ngɔn awóm ai bɛ̌		CLDR 50 common/main/ewo.xml
+weekdays	mɔ́n=mɔ́ndi;smb=sɔ́ndɔ məlú mə́bɛ̌;sml=sɔ́ndɔ məlú mə́lɛ́;smn=sɔ́ndɔ məlú mə́nyi;fúl=fúladé;sér=séradé;sɔ́n=sɔ́ndɔ		CLDR 50 common/main/ewo.xml
+usd	Dolár yá amɛ́rəkə		CLDR 50 common/main/ewo.xml
+eur	əró		CLDR 50 common/main/ewo.xml
+gbp	Lívə́lə Sətərəlíŋ		CLDR 50 common/main/ewo.xml

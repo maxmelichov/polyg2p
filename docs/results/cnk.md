@@ -15,4 +15,6 @@ none.** The letter values were worked out on the development half of the gold. S
 
 ## Known gaps
 
-* No tones, no numbers.
+* No tones. Numbers follow one list of Paletwa Khumi, spelled here from its transcription; no word for zero.
+* 0, 101 to 199 (2,101 to 2,199 and so on too), 1,001 to 1,999 and the numbers above 10,000 are read in Burmese; this is our choice, no source for the language says so.
+* The list has nothing between 100 and 200. The word for hundred stands before its number, so without a link 102 would be 200: 101 to 199, 1,001 to 1,999 and the numbers above 10,000 are read in Burmese.

@@ -3,10 +3,14 @@
 `src/lo.rs`, Vientiane. The spelling is phonetic but has no spaces: a run of letters is cut into the fewest words of
 `data/lo_words.txt`, and each word is read by a syllable grammar (onset, vowel frame, final, tone).
 
+`ຉ` (Pali cha) is given the high class of ສ by analogy; no source states its tone class.
+
 Notation: Chao letters after the syllable: no mark `˩˧` (high and mid class) or `˧˥` (low class), `່` `˧`, `້` `˥˨` (`˧˩` in the
 high class), stopped long `˧˩` / `˥˨`, stopped short `˧˥` / `˧`. ວ is `ʋ` before the vowel, ຍ `ɲ`, ຢ `j`, ຣ `l`.
 
-Text: Lao digits, numbers, units, months and symbols after CLDR, `ໆ`, clock times, `₭`. Latin words go to the English engine.
+Text: Lao digits, numbers, units, months and symbols after CLDR, `ໆ`, clock times, `₭`. Latin words go to the English engine, unit symbols after a number (`5 km`)
+are the unit names of CLDR. A thousands sign may be the point (CLDR) or the comma (glibc `lo_LA`): `7.000` and `7,000`; `3,14` is a decimal. The words on both
+sides of a hyphen are read.
 
 ## Data and licences
 
@@ -31,6 +35,8 @@ espeak-ng has no Lao voice.
 ## Known gaps
 
 * Segmentation is not measured: no segmented Lao text with a known licence was at hand.
+* `໊` is ˧˥ here, as in the word list (two loans). The Lao Wikipedia (ອັກສອນລາວ, table of tones) gives it the tone of `ຂ້າ` ˧˩ in open and nasal
+  syllables and ˧ in stopped ones; the mark is rare (16 words of the word list).
 * Loans keep a stop where speakers may say `s` (`ອີສເຕີ`).
 * `ຊມ` is both centimetre and hour in CLDR; it is read as centimetre.
 * Ranges (`5-10`) have no word for the hyphen.

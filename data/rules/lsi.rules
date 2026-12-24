@@ -1,0 +1,138 @@
+// Lacid (Lashi, Leqi; Kachin State, Myanmar; Yunnan), the Latin orthography of the Lacid literature and culture committee.
+// Sources: https://kachinportal.aa-ken.jp/en/languages/ (letter table: initials, clusters with y, rhymes, tone signs);
+// Hkaw Luk, "A Grammatical Sketch of Lacid" (Payap University 2017: the sounds in examples, numbers).
+// Notation: b d g z j are plain p t k t͡s t͡ʃ, ph th kh x c aspirated; p t k zh jh and the letters with h (mh nh ngh lh rh yh nyh)
+// give the vowel creaky voice (a̰). oo is o, o ɔ (Luk mo: and mɔ); final b d g are p t k. aid oid ain oin are at ot an on.
+// Tones: only a written sign is read: ' after the syllable high falling ˥˩ (with ʔ behind a vowel and comma: a,' aʔ). The other
+// signs, : (low) and " (high), are taken for punctuation, and a syllable without a sign (falling in the table) stands in the word
+// list for every tone; no tone is written for it.
+// Numbers: Luk's tables 21-24 in the spelling of the portal, to a hundred thousand.
+// 0 is read in Burmese; this is our choice, no source for the language says so.
+name = Lacid
+alias = lashi lachid leqi
+script = Latn
+thousands = ,
+numbers = my
+status = indicative
+gold = lsi_latn_narrow
+
+[classes]
+V = a e i o u ø ɔ ə ɛ
+VK = a̰ ḛ ḭ o̰ ṵ ø̰ ɔ̰ ə̰ ɛ̰
+O = b p d t g k z x j c v f s h m n l r y w
+
+[pre]
+,(’|'|ʼ) > ʔ’ / _#
+(ʼ|') > ’
+
+[map]
+i > i
+e > e
+a > a
+o > ɔ
+oo > o
+u > u
+ei > ə
+eu > ə
+ai > ai
+ain > an / _(#|{O}|’)
+au > au
+oi > oi
+oin > on / _(#|{O}|’)
+oe > ø
+ou > o
+ui > wi
+ue > we
+oid > ot / _(#|{O}|’)
+aid > at / _(#|{O}|’)
+b > p
+by > pj
+p > pK
+py > pjK
+ph > pʰ
+phy > pʰj
+d > t
+t > tK
+th > tʰ
+g > k
+gy > kj
+k > kK
+ky > kjK
+kh > kʰ
+khy > kʰj
+z > t͡s
+zh > t͡sK
+x > t͡sʰ
+j > t͡ʃ
+jh > t͡ʃK
+c > t͡ʃʰ
+v > v
+f > f
+s > s
+sh > ʃ
+h > h
+m > m
+m > m̩ / #_#
+my > mj
+mh > mK
+myh > mjK
+n > n
+nh > nK
+ny > ɲ
+nyh > ɲK
+ng > ŋ
+ngh > ŋK
+r > ɹ
+rh > ɹK
+l > l
+lh > lK
+y > j
+yh > jK
+w > w
+q > k
+ʔ > ʔ
+’ > ˥˩
+
+[post]
+// creaky voice is on the vowel
+{V} > {VK} / K_
+K > 0
+// a syllable that begins with a vowel has ʔ
+0 > ʔ / #_({V}|{VK})
+
+[stress]
+none
+
+[num]
+%main
+1: da
+2: eig
+3: soem
+4: myid
+5: m
+6: khyug
+7: nyhed
+8: shed
+9: gau
+10: da xi
+11: da xe >>
+20: eig xi
+21: eig xe >>
+30: soem xi
+31: soem xe >>
+40: myid xi
+41: myid xe >>
+50: m xi
+51: m xe >>
+60: khyug xi
+61: khyug xe >>
+70: nyhed xi
+71: nyhed xe >>
+80: shed xi
+81: shed xe >>
+90: gau xi
+91: gau xe >>
+100: << sho[ >>]
+1000: << khyeing[ >>]
+10000: << moin[ >>]
+100000: << sen[ >>]

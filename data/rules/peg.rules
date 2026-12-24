@@ -1,0 +1,109 @@
+// Pengo (Nabarangpur and Kalahandi, Odisha), in the Odia script of its printed books.
+// Source: Wikipedia "Pengo language" (table of sounds after Burrow and Bhattacharya 1970): a e i o u, short and long, z beside the stop ɟ, ʋ, ɽ, no aspirates.
+// The books write five vowels, ଅ ଆ ଇ ଉ ଏ; the letter ଅ is o, the one left, as in the books of its neighbour
+// Kuvi and in Mundari (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ). ଜ଼ is z. A consonant without a vowel has the sign ୍. Length is not written. No source for the stress.
+name = Pengo
+script = Orya
+status = unmeasured
+thousands = ,
+numbers = or
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ʃ t͡ʃ d͡ʒ d͡ʒ n ʈ ʈ ɖ ɖ ɳ t̪ t̪ d̪ d̪ n p p b b m d͡ʒ j ɾ l l ʋ ʋ s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽ
+ଜ଼ > z
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > n / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Pengo" (after Burrow and Bhattacharya 1970): the Odia numbers in use, by twenties; ro and ri are the
+// Pengo words for one and two, said alone or before a noun, ek and dui stand in the larger numbers
+%main
+// zero is the Odia word
+0: ଶୂନ
+1: ର
+2: ରି
+3: =%tw=
+1001: =%none=
+%tw
+1: ଏକ୍
+2: ଦୁଇ
+3: ତିନ୍
+4: ଚାର୍
+5: ପାଁଚ୍
+6: ଚ
+7: ସାତ୍
+8: ଆଟ୍
+9: ନୱ୍
+10: ଦାସ୍
+11: ଏଗାର
+12: ବାର
+13: ତେର
+14: ଚୱ୍ଦ
+15: ପାନ୍ଦ୍ର
+16: ସଡ଼
+17: ସାତର
+18: ଆଟ୍ର
+19: ଉଣିସ୍
+20/20: କଡ଼େକ୍[ >>]
+30: ଡେଟ୍ କଡ଼ି
+31/20: କଡ଼େକ୍ >>
+40/20: << କଡ଼ି[ >>]
+100: ସ[ >>]
+200: << ସ[ >>]
+1000: ଦାସ୍ ସ

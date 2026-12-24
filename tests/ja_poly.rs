@@ -30,3 +30,17 @@ fn rust_matches_recorded_python_int8() {
     }
     assert!(n >= 30);
 }
+
+/// In a data directory without `ja-reader.g2p` this file answers `readings` for a text with its codes.
+#[test]
+fn the_older_model_in_a_data_directory() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data");
+    let g = polyg2p::G2p::new(Some(&dir));
+    let bytes = std::fs::read(dir.join("ja-poly.g2p")).unwrap();
+    let hl = u32::from_le_bytes(bytes[4..8].try_into().unwrap()) as usize;
+    let h: serde_json::Value = serde_json::from_slice(&bytes[8..8 + hl]).unwrap();
+    let txt = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/tests/ja_poly_cases.tsv")).unwrap();
+    let f: Vec<&str> = txt.lines().next().unwrap().split('\t').collect();
+    let coded = f[0].replacen(f[2], h["pu"][f[2]].as_str().unwrap(), 1);
+    assert!(!g.readings(&coded, "ja").is_empty(), "{}", f[0]);
+}

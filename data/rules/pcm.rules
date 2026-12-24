@@ -1,0 +1,283 @@
+// Nigerian Pidgin (Naijá), the Standard Naijá Orthography of the Naijá Langwej Akedemi; its phonological form with ẹ ọ is read too.
+// Most texts mix it with English spelling, word by word: a word of the English dictionary that the lists of this file do not have is read in
+// British English with the sounds of [english]; all others are read by the letters.
+// Sources: Ofulue and Esizimetor, "Guide to Standard Naijá Orthography" (ifra-nigeria.org: table of letters and IPA, tone mark, ẹ ọ);
+// APiCS Online, survey chapter "Nigerian Pidgin" by Faraclas (seven vowels, consonants, ny ng, words with ɛ ɔ in [words]; tone language with a
+// stress of the phrase only, so none is written); Wikivoyage "Nigerian Pidgin phrasebook" (diphthongs, number words);
+// Unicode CLDR 50, common/main/pcm.xml (names with ẹ ọ: the vowels of [english]).
+// The spelling writes e for e and ɛ, o for o and ɔ: read e o, with ɛ ɔ in the words where Faraclas marks them.
+// High tone has a mark only where it tells two words apart (fó four, fo for): written ˥ after the vowel when the text has the mark.
+name = Nigerian Pidgin
+alias = naija nigerian-pidgin
+script = Latn
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+english = en-gb
+
+[classes]
+V = a e i o u ẹ ọ
+A = á é í ó ú ẹ́ ọ́
+G = à è ì ò ù ẹ̀ ọ̀
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+['’ʼ] > 0
+// a digit after the vowel holds the tone mark: 1 high, 3 low
+{A} > {V}1
+{G} > {V}3
+{V}́ > {V}1
+{V}̀ > {V}3
+ɛ > ẹ
+ɔ > ọ
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+e > e
+ẹ > ɛ
+i > i
+o > o
+ọ > ɔ
+u > u
+ai > a i̯
+ay > a i̯ / _~{V}
+au > a u̯
+aw > a u̯ / _~{V}
+oi > o i̯
+oy > o i̯ / _~{V}
+ei > e i̯
+ey > e i̯ / _~{V}
+// a doubled vowel is the drawn-out one of soteé
+aa > aː
+ee > eː
+oo > oː
+b > b
+bb > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+ck > k
+d > d
+dd > d
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kk > k
+kp > k͡p
+l > l
+ll > l
+m > m
+mm > m
+m > ŋ m / #_(kp|gb)
+n > n
+nn > n
+n > ŋ / _[kg]
+ng > ŋ / _# | _{C}
+ny > ɲ
+p > p
+pp > p
+ph > f
+q > k
+r > r
+rr > r
+s > s
+ss > s
+sh > ʃ
+t > t
+tt > t
+th > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+zh > ʒ
+- > 0
+
+[stress]
+none
+
+[english]
+// F = Faraclas (APiCS), G = the Guide: word forms behind the line. W = spellings counted in 29 pages of the Pidgin Wikipedia.
+// C = the names of languages, countries, units and calendar words in the Unicode CLDR 50 (common/main/pcm.xml, spelled with ẹ ọ), beside the
+// English ones of the same file set: those of two thirds of the words were looked at.
+// The step from these words to all words with the sound is ours.
+θ > t                       // F tink, klo̱t
+ð > d                       // F di, de̱m, o̱da
+ɹ > r
+ʦ > t s
+ʣ > d z
+// an unstressed ə is said as it is spelled; it comes as its letters in capitals, L E in a final -le
+L E > u / _l                // G pipul, C tebul, midul
+E > u / _nz?#               // G ivun, opun, W hapun (but C givẹn)
+// the plural: G bois, W rekods, awods, membas, odas, C awas, spesis, inchis
+z > s / (b|d|ɡ|v|m|n|ŋ|l|R|ə)_# | (s|z|ʃ|ʒ|ʧ|ʤ)(ᵻ|ɪ)_#
+// ɜː comes with the first letter of its spelling in capitals
+ɜː [OU] > ɔ                 // F wo̱d, G wok, C chọch, tọki, kọsiv, fọlọng
+ɜː [AEIY] > ɛ               // F fe̱st, te̱d, G len, C mẹkuri, jẹsi (but also sach, dizat, tamal)
+ɜː > ɛ
+// diphthongs
+ə ʊ > o                     // F go, folo
+e ɪ > e                     // F mek, tek
+ə > a / a(ɪ|ʊ)_             // F awa
+ɔ ɪ > ɔ i̯                   // F spo̱yl
+ɪ ə > i / _r                // period
+e ə > ɛ / _r                // G Meri
+(ɪ ə|e ə) > i a             // G dia, wie, nie, W shia, wia, karia; F hyar, fyar [fja]
+ʊ ə > u / _r
+ʊ ə > ɔ
+(I E R|I A R|I R|Y R) > a   // W solja
+(I O U R|I O R|I O U|I O) > ɔ       // C nashọnal, miliọn, rijọn
+(I A|E A|Y A|A W) > a       // G spesha
+(O U R|O U) > ɔ             // C mọrishọs
+(E R|A R) > a               // F o̱da, wo̱ta, G hama, togeda, W govament, popula
+(O R|U R) > ɔ               // C kọnẹktọ, G foget, mezho, W akto, govno
+E > a / _#                  // centre
+A > a                       // W abaut, akaunt, lokal, nachonal (but G ospitul)
+E > ɛ                       // C piksẹl, sẹntẹns, G kworel, W govment
+U > u / j_                  // W popula
+O > ɔ                       // C sẹkọn, galọn, amazọn, F bo̱di (but se̱kond)
+U > ɔ                       // C saiprọs, midiọm, W sopot
+(I|Y) > i                   // G famili, W prezident
+a ɪ > a j / _(a|o|i|u|ɛ)    // G faya
+a ʊ > a w / _(a|o|i|u|ɛ)    // F awa
+a ɪ > a i̯                   // F layk, nayf
+a ʊ > a u̯                   // F haws, tawn
+%ɪ ʤ > e d͡ʒ / _#           // G vilej, langwej, W kolej (but F manij)
+%ɪ ŋ > i n / _s?#           // W akauntin, folowin, raitin; a stressed one stays: G bring
+ʧ > t͡ʃ
+ʤ > d͡ʒ
+æ > a                       // F blak, kari, pas
+ʌ > ɔ                       // F so̱m, ko̱m, do̱n
+ɒ > ɔ                       // F bo̱di
+ɔː > ɔ                      // F o̱l, wo̱ta, fo̱
+ɑː > a                      // F pas
+iː > i                      // F gri
+uː > u                      // F tu
+ɪ > i                       // F big, rich
+ᵻ > i
+ʊ > u                       // F kuk
+ə > a / _#                  // one without a letter: Mr
+ə > i                       // W torizim
+
+[clitics]
+// words of Pidgin, Nigerian places and the naira that look like another English word: read by the letters
+// (G and F; W: rait, fait, du, stet, muzik, bes, industri, kapital, ait)
+bi naim tek mit koret bois awa tri tu nie luk nau spie pas eke kuk haws naw kari fain kain sup lait waka
+rait fait du stet muzik bes industri kapital ait
+benue edo enugu imo kaduna lagos benin yoruba naira eko
+
+[words]
+// words of Pidgin in the spellings of English-like texts
+di di
+the di
+dey de
+de de
+wey wɛ
+sey se
+say se
+to tu
+of ɔf
+wan wan
+make mek
+with wit
+and an
+must mɔs
+want wan
+person pɛsin
+again eɡɛn
+every ɛvri
+women wimɛn
+agree ɡri
+tomorrow tumoro
+// a verb has one form (F), so these are read as the verb and not as the noun, the adjective or the past (W yuz)
+use juz
+live liv
+motor moto
+read rid
+lead lid
+close kloz
+better bɛta
+beta bɛta
+una una
+sef sɛf
+don dɔn
+dem dɛm
+nomba nɔmba
+fest fɛst
+// our judgement: the pronoun, as in 34 of 39 places of three texts; in the Guide's spelling the pronoun is wi and *we* the relative (F we̱)
+we wi
+kom kɔm
+yo jɔ
+chop t͡ʃɔp
+kot kɔt
+wetin wɛtin
+fo fɔ
+for fɔr
+som sɔm
+bot bɔt
+seven sɛvɛn
+eni ɛni
+wod wɔd
+mos mɔs
+komot kɔmɔt
+comot kɔmɔt
+tel tɛl
+neva nɛva
+plenti plɛnti
+sekond sɛkɔnd
+ted tɛd
+yelo jɛlo
+oda ɔda
+anoda anɔda
+sombodi sɔmbɔdi
+enibodi ɛnibɔdi
+wota wɔta
+ol ɔl
+from frɔm
+hed hɛd
+pesin pɛsin
+eg ɛɡ
+
+[num]
+// the connector between hundreds and tens is not in the source: the parts are put side by side
+0: ziro
+1: wan
+2: tu
+3: tri
+4: fó
+5: faiv
+6: siks
+7: seven
+8: eit
+9: nain
+10: ten
+11: eleven
+12: twef
+13: tatin
+14: fotin
+15: fiftin
+16: sikstin
+17: seventin
+18: eitin
+19: naintin
+20: twenti[ >>]
+30: tati[ >>]
+40: foti[ >>]
+50: fifti[ >>]
+60: siksti[ >>]
+70: seventi[ >>]
+80: eiti[ >>]
+90: nainti[ >>]
+100: << hondred[ >>]
+1000: << tausand[ >>]
+1000000: << mili[ >>]
+
+[symbols]
+& = an

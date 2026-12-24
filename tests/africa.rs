@@ -21,13 +21,15 @@ fn abbreviations() {
 
 #[test]
 fn clock_with_the_ethiopic_word_space() {
-    same(Lang::Am, &[("10፡30", "10:30"), ("ከ10፡30", "ከ10:30")]);
-    same(Lang::Ti, &[("10፡30", "10:30")]);
+    same(Lang::Am, &[("ከሌሊቱ 10፡30", "ከሌሊቱ 10:30"), ("ከ10፡30", "ከ10:30")]);
+    same(Lang::Ti, &[("ሰዓት 10፡30", "ሰዓት 10:30")]);
 }
 
 #[test]
 fn numbers() {
-    same(Lang::Rw, &[("9,000", "ibihumbi icyenda"), ("3.5", "gatatu n'ibice gatanu")]);
+    same(Lang::Rw, &[("9,000", "ibihumbi cyenda"), ("3.5", "gatatu n'ibice gatanu")]);
     same(Lang::Zu, &[("-5", "minus 5"), ("120 km/h", "amakhilomitha ngehora 120")]);
     same(Lang::Om, &[("-5", "minus 5")]);
+    same(Lang::Am, &[("-5", "ማይነስ 5"), ("ሙቀቱ −12 °C ነው", "ሙቀቱ ማይነስ 12 ዲግሪ ሴንቲግሬድ ነው"), ("10-12", "ከ10 እስከ 12")]);
+    same(Lang::Ti, &[("-5", "ኣሉታ 5"), ("−12 °C", "ኣሉታ 12 ዲግሪ ሰንቲግሬድ"), ("10-12", "ካብ 10 ክሳብ 12")]);
 }

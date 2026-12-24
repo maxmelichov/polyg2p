@@ -1,0 +1,148 @@
+// Nganasan, Cyrillic spelling of 1995 (school books) and its variants: ӱ = ү, ё or ө for the diphthong [ua], і for i after a hard consonant,
+// ӡ or plain з for з̌ [ð] (between vowels), ҫ for the soft s (read so by elimination: no source gives its value). ˮ (also typed ” or '' after the letter) is [ʔ].
+// т д н before a front vowel letter: soft [c ɟ ɲ] at the start of a word, and before я ю е ь everywhere; inside a word ти ди ни are left hard, since
+// и there also stands for the older і. [ə ɨ u] do not follow soft consonants, so чу ню are [cy ɲy]. х is [h], [hʷ] before а ә.
+// ч is the palatal stop [c], the same sound as soft т (INEL Nganasan Corpus, table of characters; Russian Wikipedia: c, c͡ç).
+// Stress: the last but one mora; if that is ə or ɨ and the vowel before is neither, that one. Weaker secondary stresses are not written.
+// Sources: Wikipedia "Nganasan language" (letter table, phonemes, allophones); Russian Wikipedia "Нганасанский язык" (history of the
+// spelling, numerals and how they are joined, paradigms with і); M. Vaysman, Segmental Alternations and Metrical Theory (ROA 1011), stress.
+name = Nganasan
+alias = nganasan
+script = Cyrl
+status = unmeasured
+decimal = запятая
+minus = минус
+
+[classes]
+v = а е ё и і о ө у ү ы э ә ю я
+c = б в г д ж з ð к л м н ӈ п р с ҫ т ф х ц ч ш щ
+s = е и і ь ю я ү
+N = a e ə i ɨ o u y æ aː iː ɨː uː yː əː oː eː
+L = aː iː ɨː uː yː əː oː eː
+F = a e i o u y aː iː uː yː oː eː
+W = ə ɨ əː ɨː
+C = p b t d c ɟ k ɡ ʔ m n ɲ ŋ f v s sʲ z ð ʃ ʒ ɕː h hʷ l lʲ r j t͡s t͡ʃ i̯ u̯ bʲ
+
+[text]
+” > ˮ / {letter}_
+’’ > ˮ / {letter}_
+'' > ˮ / {letter}_
+̆ > ̌ / (з|З)_
+
+[pre]
+[ʼ’'] > ˮ
+ӱ > ү
+ӫ > ө
+ң > ӈ
+ç > ҫ
+ə > ә
+i > і
+з̌ > ð
+ӡ > ð
+з > ð / {v}_{v}
+
+[map]
+а > a
+аа > aː
+б > b
+б > p / _[пткхсцчшщф]
+в > v
+г > ɡ
+д > d
+д > ɟ / _[еьюя] | #_[иіү]
+е > e
+е > j e / #_ | {v}_ | ъ_
+ё > u̯ a
+ж > ʒ
+з > z
+ð > ð
+и > i
+и > j i / ъ_
+ии > iː
+і > i
+іі > iː
+й > j
+ˮ > ʔ
+к > k
+л > l
+л > lʲ / _[еиіьюя]
+м > m
+н > n
+н > ɲ / _[еьюя] | #_[иіү]
+ӈ > ŋ
+о > o
+оо > oː
+ө > u̯ a
+п > p
+р > r
+с > s
+с > sʲ / _[еиіьюя]
+ҫ > sʲ
+т > t
+т > c / _[еьюя] | #_[иіү]
+у > u
+у > y / ч_
+уу > uː
+ү > y
+үү > yː
+ф > f
+х > h
+х > hʷ / _[аә]
+ц > t͡s
+ч > c
+ш > ʃ
+щ > ʃ t͡ʃ
+ъ > 0
+ы > ɨ
+ы > i / [чҫ]_
+ыы > ɨː
+ь > 0
+э > e
+ә > ə
+әә > əː
+ю > j u
+ю > y / [тднлсч]_
+я > j a
+я > a / [тднлсчҫ]_
+я > i̯ a / [бпмвгкхӈр]_
+
+[stress]
+last {L} / _{C}*#
+-2 {F}
+-3 {F}
+-2
+last
+
+[num]
+0: ноль
+1: ӈуоиˮ
+2: сити
+3: нагүр
+4: четә
+5: сәӈхоляӈкә
+6: мәтүˮ
+7: сяйбә
+8: ситиз̌әтә
+9: ӈамяйчумә
+10: бииˮ[ >>]
+20: <<бииˮ[ >>]
+50: сәӈхобииˮ[ >>]
+60: <<бииˮ[ >>]
+100: дир[ >>]
+// дир keeps its soft first sound when joined (Chan: dʲir, sʲitɪ dʲir, bʲiʔ dʲir), which the spelling only shows with ь
+200: <<дьир[ >>]
+500: сәӈходьир[ >>]
+600: <<дьир[ >>]
+1000/100: <<дьир[ >>]
+10000/1000: << тысяча[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+kg = килограмм
+кг = килограмм

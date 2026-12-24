@@ -1,8 +1,10 @@
 # Saterland Frisian (`stq`)
 
+w after u is [w] (`Kiuwe`; German Wikipedia "Saterfriesische Sprache", after M. Fort).
+
 Rule file `data/rules/stq.rules`. Seeltersk in the spelling of Marron C. Fort: accents tell long `íe úu` from short `ie uu`, `oa ää öä` are ɔː ɛː œː,
 `ou au äi` diphthongs, `g` [ɣ], `w v` [v], `z s` [s], unstressed e [ə]. Stress on the first syllable, on the stem after be- fer- ou-.
-Letter values written from general knowledge, no source opened; checked against the dev part of stq_latn_broad and
+Letter values: German Wikipedia "Saterfriesische Sprache" (after M. Fort); checked against the dev part of stq_latn_broad and
 wikt_stq.
 
 Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saterland Frisian" (M. C. Fort), to 2000; Million, Milliarde

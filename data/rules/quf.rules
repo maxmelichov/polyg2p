@@ -1,0 +1,133 @@
+// Lambayeque Quechua (Inkawasi-Kañaris; Peru) in the official alphabet: three vowels a i u, k = [k], q = [q], w = [w], ĉ (ĉh in printed texts) = the retroflex [t͡ʂ], ch = [t͡ʃ],
+// sh = [ʃ], ll = [ʎ], ñ = [ɲ]. q is [χ] at the end of a syllable; beside q the vowels i u are lowered to [e o].
+// The spelling hides: this [χ] and the lowered vowels; stops that some places voice after a consonant (not shown).
+// Stress is not described in the sources: no mark.
+// Sources: D. and G. Shaver, "Un bosquejo de la metátesis en el quechua de Incahuasi" (1989; in Spanish: phonemes, how q sounds, lowered vowels); de.wikipedia "Inkawasi-Kañaris"
+// (the spelling: three vowels, k q w, ĉ and ĉh; numbers).
+// Numbers: one to three native, from four on Spanish: by the same article only these three are still said in Quechua and people count in Spanish; the New Testament of 2004 does the
+// same and writes the Spanish words in its own letters, as here (kwatru, dyisi-uchu 18, binti-kwatru 24, kwarintay-dus 42, dusyintus sitintay-saysi 276; https://ebible.org/details.php?id=qufNT), from where the three words are.
+name = Lambayeque Quechua
+alias = quechua-inkawasi-kanaris ferrenafe quf-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u á é í ó ú
+
+[map]
+a > a
+aa > aː
+á > a
+e > e
+é > e
+i > i
+í > i
+o > o
+ó > o
+u > u
+ú > u
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+ĉ > t͡ʂ
+ĉh > t͡ʂ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _[kgq]
+ñ > ɲ
+p > p
+q > q
+q > χ / _# | _~{v}
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+v > b
+w > w
+x > ks
+y > j
+z > s
+' > 0
+- > 0
+
+[post]
+u > o / _[qχ] | q_
+i > e / _[qχ] | q_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: uk
+2: ishkay
+3: kimsa
+4: kwatru
+5: sinku
+6: saysi
+7: syiti
+8: uchu
+9: nwibi
+10: dyis
+11: unsi
+12: dusi
+13: trisi
+14: katursi
+15: kinsi
+16: dyisi >>
+20: binti[ >%u>]
+30: trinta
+31: trintay >%u>
+40: kwarinta
+41: kwarintay >%u>
+50: sinkwinta
+51: sinkwintay >%u>
+60: sisinta
+61: sisintay >%u>
+70: sitinta
+71: sitintay >%u>
+80: uchinta
+81: uchintay >%u>
+90: nubinta
+91: nubintay >%u>
+100: syin
+101: syintu >%u>
+200: dusyintus[ >%u>]
+300: trisyintus[ >%u>]
+400: kwatru syintus[ >%u>]
+500: kinyintus[ >%u>]
+600: saysyintus[ >%u>]
+700: sitisyintus[ >%u>]
+800: uchusyintus[ >%u>]
+900: nubisyintus[ >%u>]
+1000: mil[ >%u>]
+2000: <%t< mil[ >%u>]
+1000000: =%none=
+// one, two and three inside a larger number
+%u
+1: unu
+2: dus
+3: tris
+4: =%card=
+20: =%card=
+%t
+1: un
+2: dus
+3: tris
+4: =%card=

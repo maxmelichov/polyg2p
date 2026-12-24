@@ -2,12 +2,17 @@
 // [ʃ], f = [ɸ],
 // v = [w], r = [ɾ]. The nasals are read as nasals everywhere; beside oral vowels they are also said [mb nd ŋɡ, bm dn].
 // ã is written [ã] ([ɔ̃] in part of the dialects). Stress on the last syllable.
-// Sources: Wikipedia "Kaingang language" (vowels after Jolkesky 2009). No [num]: no list with a clear source was found.
+// Sources: Wikipedia "Kaingang language" (vowels after Jolkesky 2009). Letter table: Portuguese Wikipedia "Língua caingangue" (after Wiesemann), which also
+// has the mb nd ŋɡ, bm dn of nasals beside oral vowels. ä ë ï ü ÿ stand for the tilde where it could not be typed. Numbers: tũ 0, pir 1, régre 2, tãgtũ 3 (the same page); above three Portuguese
+// is used (U. Wiesemann in Chan's "Numeral Systems of the World's Languages").
 name = Kaingang
 script = Latn
 gold = kgp_latn_broad
 status = indicative
 apostrophe = ʼ
+decimal = vírgula
+numbers = pt
+minus = ménos
 
 [classes]
 V = a ʌ e ɛ i ɨ o ɔ u ã ẽ ĩ ũ ʌ̃ õ
@@ -15,6 +20,11 @@ C = p t k ʔ m n ɲ ŋ ɸ ɾ ʃ w h j
 
 [pre]
 [ꞌʔꞋ] > ʼ
+ä > ã
+ë > ẽ
+ï > ĩ
+ü > ũ
+ÿ > ỹ
 
 [map]
 a > a
@@ -81,3 +91,20 @@ m² = mẽturo pénogno, mẽturo pénogno ag
 km² = kiromẽturo pénogno
 km/h = kiromẽturo óra ki, kiromẽturo ag óra ki
 °C = grav Celsius
+
+[words]
+// Portuguese signs, as in Brazil
+cénto sˈẽtu
+vírgula vˈiɾɡula
+ménos mˈenus
+pôr poɾ
+
+[symbols]
+% = pôr cénto
+
+[num]
+%main
+0: tũ
+1: pir
+2: régre
+3: tãgtũ

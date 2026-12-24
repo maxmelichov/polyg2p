@@ -1,0 +1,4 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+minus	منفی		pnb.wikipedia.org, "نیگیٹو نمبر": "منفی عدد"
+deg	ڈگری		pnb.wikipedia.org, "فارن ہائٹ": "32 ڈگری"
+decimal	اِعشَارِیَہ		data/rules/pnb.rules

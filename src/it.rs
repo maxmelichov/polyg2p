@@ -8,7 +8,6 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use crate::lexicon::Lexicon;
-use crate::Out;
 
 const SUFFIX_TSV: &str = include_str!("../data/it_suffix.tsv");
 const OPEN_TSV: &str = include_str!("../data/it_open.tsv");
@@ -24,10 +23,14 @@ const OPEN_WORDS: &[&str] = &["chiesa", "chiese", "rosa", "rose"];
 /// Closed stressed vowel where the ending statistics say open (articulated prepositions).
 const CLOSED_WORDS: &[&str] = &[
     "della", "delle", "dello", "degli", "nella", "nelle", "nello", "negli", "stella", "stelle", "nascosto", "nascosta",
-    "nascosti", "nascoste", "veloce", "veloci", "venti", "tre", "segreto", "segreta", "segreti", "segrete",
+    "nascosti", "nascoste", "veloce", "veloci", "venti", "tre", "sereno", "sereni", "veleno", "veleni", "almeno", "perlomeno", "quantomeno", "tantomeno", "nientemeno", "reggiseno",
+    "segreto", "segreta", "segreti", "segrete",
 ];
 /// Stems whose stressed e/o is open in every form (giòco, chièdere) or closed (scégliere).
-const OPEN_STEMS: &[&str] = &["gioc", "chied", "richied"];
+const OPEN_STEMS: &[&str] = &[
+    "gioc", "chied", "richied", "preg", "lev", "accett", "proiett", "progett", "invecchi", "pistol", "nicol",
+    "ingegner",
+];
 
 /// Frequent words with their open/closed e and o and stress, for use without
 /// `it.lex` (function words, -ìa hiatus nouns, 3rd-person verbs). Hand-written.
@@ -79,7 +82,7 @@ const FIXED: &[(&str, &str)] = &[
     ("buono", "bwˈɔno"),
     ("capelli", "kapˈellɪ"),
     ("capita", "kˈapita"),
-    ("capitano", "kˈapitano"),
+    ("capitano", "kapitˈano"),
     ("carabinieri", "karabinjˈɛrɪ"),
     ("categoria", "kateɡorˈia"),
     ("categorie", "kateɡorˈie"),
@@ -546,7 +549,12 @@ const FIXED: &[(&str, &str)] = &[
     ("zona", "ʣˈɔna"),
     ("zone", "ʣˈɔne"),
 ];
-const CLOSED_STEMS: &[&str] = &["scegli", "scelg"];
+const CLOSED_STEMS: &[&str] = &[
+    "scegli", "scelg", "mett", "immett", "annett", "connett", "permett", "smett", "scommett", "commett",
+    "emett", "dimett", "ammett", "promett", "rimett", "trasmett", "sottomett", "compromett", "fott", "sfott",
+    "ricev", "scaten", "sorg", "risorg", "insorg", "partecip", "collegh", "collega", "svegli", "sorvegli",
+    "risvegli", "rientr",
+];
 /// Stems (before -ia/-ie) of the learned suffixes stressed on the i: -logìa, -grafìa, -nomìa, -terapìa, … . Only
 /// endings without unstressed -ia words: not -opia (còpia, Etiòpia), -odia (custòdia), -demia (accadèmia), -mania (Germània).
 const STRESSED_IA: &[&str] = &[
@@ -596,48 +604,402 @@ const SDRUCCIOLE: &[&str] = &[
     "esima", "esimi", "esime", "agine", "agini", "igine", "igini", "udine", "udini", "logo", "loga", "logi",
     "loghe", "grafo", "grafa", "grafi", "grafe", "fono", "fona", "foni", "metro", "metri", "ico", "ica",
     "ici", "iche", "fugo", "fuga", "colo", "cola", "coli", "cole", "avano", "evano", "ivano", "ebbero",
-    "arono", "erono", "irono", "assero", "essero", "issero", "gliere",
+    "arono", "erono", "irono", "sero", "gliere",
+    // third person plural of -izzare (organizzano)
+    "izzano",
 ];
 /// Common proparoxytone words not covered by an ending rule (hand-written).
 const SDRUCCIOLE_WORDS: &[&str] = &[
     "autobus", "togliti", "alzati", "sbrigati", "siediti", "muoviti", "fermati", "calmati", "svegliati",
     "vogliono", "devono", "debbono", "sogliono", "muoiono", "siano", "vadano", "facciano", "dicano", "vengano",
-    "abbiano", "sappiano", "possano", "vogliano", "debbano", "diano", "stiano",
-    "ultimo", "ultima", "ultimi", "ultime", "utile", "utili", "facile", "facili", "difficile", "difficili",
-    "simile", "simili", "debole", "deboli", "nobile", "nobili", "mobile", "mobili", "stupido", "stupida",
-    "rapido", "rapida", "solido", "timido", "lucido", "umido", "valido", "valida", "pallido", "tiepido",
-    "limpido", "splendido", "splendida", "candido", "morbido", "morbida", "tavolo", "tavoli", "popolo",
-    "popoli", "secolo", "secoli", "titolo", "titoli", "angolo", "angoli", "numero", "numeri", "camera",
-    "camere", "opera", "opere", "epoca", "epoche", "pagina", "pagine", "macchina", "macchine", "monaco",
-    "napoli", "genova", "padova", "modena", "taranto", "brindisi", "essere", "prendere", "vendere", "credere",
-    "scrivere", "leggere", "chiudere", "perdere", "vivere", "ridere", "decidere", "chiedere", "rispondere",
-    "correre", "muovere", "nascere", "piangere", "scegliere", "cogliere", "togliere", "spegnere", "mettere",
-    "battere", "permettere", "promettere", "conoscere", "crescere", "piovere", "rompere", "scendere",
-    "spendere", "accendere", "attendere", "difendere", "dipendere", "offendere", "pretendere", "rendere",
-    "sorridere", "uccidere", "dividere", "giungere", "aggiungere", "raggiungere", "spingere", "dipingere",
-    "fingere", "vincere", "convincere", "torcere", "cuocere", "nuocere", "tessere", "mungere", "ungere",
-    "parlano", "mangiano", "lavorano", "abitano", "amano", "cantano", "giocano", "pensano", "guardano",
-    "aspettano", "cercano", "trovano", "portano", "chiamano", "lasciano", "prendono", "vendono", "credono",
-    "scrivono", "leggono", "vivono", "dormono", "partono", "sentono", "aprono", "offrono", "seguono",
-    "vengono", "tengono", "dicono", "fanno", "vanno", "sanno", "conoscono", "mettono", "chiedono", "perdono",
-    "erano", "furono", "ebbero", "dissero", "fecero", "vennero", "presero", "misero", "videro", "vollero",
-    "sabato", "domenica", "lunedì", "medico", "medici", "tecnico", "tecnici", "subito", "abito", "abiti",
-    "merito", "debito", "spirito", "limite", "limiti", "ospite", "ospiti", "giovane", "giovani", "ordine",
-    "ordini", "immagine", "immagini", "origine", "margine", "termine", "termini", "polvere", "cenere",
-    "lettera", "lettere", "regola", "regole", "favola", "isola", "isole", "nuvola", "parola", "tavola",
-    "fragola", "pentola", "scatola", "vipera", "zucchero", "albero", "alberi", "fegato", "orfano", "sindaco",
-    "stomaco", "cronaca", "dialogo", "catalogo", "monologo", "prologo", "piccolo", "piccola", "piccoli",
-    "piccole", "povero", "povera", "poveri", "libero", "libera", "liberi", "tenero", "tenera", "celebre",
-    "lacrima", "lacrime", "anima", "anime", "musica", "musiche", "fabbrica", "fabbriche", "replica",
-    "unico", "unica", "pubblico", "pubblica", "politico", "politica", "economico", "economica", "storico",
-    "storica", "pratico", "pratica", "classico", "classica", "magico", "magica", "tragico", "comico",
-    "critico", "critica", "fisico", "fisica", "chimico", "chimica", "logico", "logica",
+    "abbiano", "sappiano", "possano", "vogliano", "debbano", "diano", "stiano", "ultimo", "ultima", "ultimi",
+    "ultime", "utile", "utili", "facile", "facili", "difficile", "difficili", "simile", "simili", "debole",
+    "deboli", "nobile", "nobili", "mobile", "mobili", "stupido", "stupida", "rapido", "rapida", "solido",
+    "timido", "lucido", "umido", "valido", "valida", "pallido", "tiepido", "limpido", "splendido", "splendida",
+    "candido", "morbido", "morbida", "tavolo", "tavoli", "popolo", "popoli", "secolo", "secoli", "titolo",
+    "titoli", "angolo", "angoli", "numero", "numeri", "camera", "camere", "opera", "opere", "epoca", "epoche",
+    "pagina", "pagine", "macchina", "macchine", "monaco", "napoli", "genova", "padova", "modena", "taranto",
+    "brindisi", "essere", "prendere", "vendere", "credere", "scrivere", "leggere", "chiudere", "perdere",
+    "vivere", "ridere", "decidere", "chiedere", "rispondere", "correre", "muovere", "nascere", "piangere",
+    "scegliere", "cogliere", "togliere", "spegnere", "mettere", "battere", "permettere", "promettere",
+    "conoscere", "crescere", "piovere", "rompere", "scendere", "spendere", "accendere", "attendere",
+    "difendere", "dipendere", "offendere", "pretendere", "rendere", "sorridere", "uccidere", "dividere",
+    "giungere", "aggiungere", "raggiungere", "spingere", "dipingere", "fingere", "vincere", "convincere",
+    "torcere", "cuocere", "nuocere", "tessere", "mungere", "ungere", "parlano", "mangiano", "lavorano",
+    "abitano", "amano", "cantano", "giocano", "pensano", "guardano", "aspettano", "cercano", "trovano",
+    "portano", "chiamano", "lasciano", "prendono", "vendono", "credono", "scrivono", "leggono", "vivono",
+    "dormono", "partono", "sentono", "aprono", "offrono", "seguono", "vengono", "tengono", "dicono", "fanno",
+    "vanno", "sanno", "conoscono", "mettono", "chiedono", "perdono", "erano", "furono", "ebbero", "fecero",
+    "vennero", "videro", "vollero", "estero", "estera", "esteri", "estere", "sabato", "domenica", "lunedì",
+    "medico", "medici", "tecnico", "tecnici", "subito", "abito", "abiti", "merito", "debito", "spirito",
+    "limite", "limiti", "ospite", "ospiti", "giovane", "giovani", "ordine", "ordini", "immagine", "immagini",
+    "origine", "margine", "termine", "termini", "polvere", "cenere", "lettera", "lettere", "regola", "regole",
+    "favola", "isola", "isole", "nuvola", "parola", "tavola", "fragola", "pentola", "scatola", "vipera",
+    "zucchero", "albero", "alberi", "fegato", "orfano", "sindaco", "stomaco", "cronaca", "dialogo", "catalogo",
+    "monologo", "prologo", "piccolo", "piccola", "piccoli", "piccole", "povero", "povera", "poveri", "libero",
+    "libera", "liberi", "tenero", "tenera", "celebre", "lacrima", "lacrime", "anima", "anime", "musica",
+    "musiche", "fabbrica", "fabbriche", "replica", "unico", "unica", "pubblico", "pubblica", "politico",
+    "politica", "economico", "economica", "storico", "storica", "pratico", "pratica", "classico", "classica",
+    "magico", "magica", "tragico", "comico", "critico", "critica", "fisico", "fisica", "chimico", "chimica",
+    "logico", "logica", "udine", "editor", "resina", "resine", "vetroresina", "grandine", "rondine", "rondini",
+    "tendine", "tendini", "culmine", "culmini", "glicine", "glicini", "ricino", "acino", "acini", "polline",
+    "pollini", "libidine", "libidini", "salsedine", "raucedine", "torpedine", "pinguedine", "putredine",
+    "acredine", "lesina", "lesine", "pristina", "pristino", "pristini", "elemosina", "elemosine", "carpino",
+    "carpini", "endocrino", "endocrina", "endocrini", "endocrine", "salvemini", "console", "consoli",
+    "proconsole", "proconsoli", "viceconsole", "viceconsoli", "patina", "patine", "giovine", "pettine",
+    "pettini", "diamine", "nocciolo", "noccioli", "inquina", "lamina", "lamine", "intercapedine", "canederlo",
+    "canederli", "torpedini", "intercapedini", "rimini", "redine", "redini", "serotino", "serotina", "serotini",
+    "serotine", "razzola", "razzolo", "razzoli", "altera", "tirannide", "tirannidi", "rieccoci", "rieccomi",
+    "rieccolo", "rieccola",
+];
+/// Stems whose u is stressed after a (paùra, baùle, balaùstra, bautta, cadaùno, centoùndici), against the falling diphthong of càusa.
+const HIATUS_U: &[&str] = &[
+    "ciausc", "bausc", "monous", "aungh", "paur", "spaur", "baul", "balaustr", "bautt", "cadaun", "undic",
+    "centoun",
+];
+
+/// Stems (the word without its last vowel) stressed on the third syllable from the end (hand-written, frequent words).
+const STEM_SDR: &[&str] = &[
+    "diavol", "cavol", "capezzol", "spazzol", "puzzol", "bozzol", "corbezzol", "cazzol", "gozzol", "tavol",
+    "favol", "bambol", "simbol", "bussol", "pentol", "gondol", "mensol", "penisol", "nespol", "tegol",
+    "pettegol", "angel", "princip", "lampad", "crimin", "giudic", "complic", "pollic", "cimic", "calic",
+    "duplic", "triplic", "forbic", "lattic", "farmac", "sigar", "tartar", "bulgar", "inutil", "util", "fragil",
+    "umil", "agil", "vigil", "abil", "futil", "volatil", "versatil", "fertil", "missil", "fossil", "verosimil",
+    "inverosimil", "vendit", "nascit", "crescit", "perdit", "rendit", "bibit", "orbit", "incognit", "ipocrit",
+    "cartilagin", "fulmin", "domin", "platin", "frassin", "mascher", "coller", "tesser", "ulcer", "camer",
+    "gamber", "zenzer", "suocer", "papaver", "passer", "cerber", "burber", "lazzar", "baratr", "rabarbar",
+    "biscar", "vertebr", "cattedr", "algebr", "veneral", "gaspar", "lecit", "illecit", "esplicit", "implicit",
+    "esercit", "solit", "insolit", "debit", "addebit", "dibattit", "prestit", "stomac", "sindac", "vicesindac",
+    "cronac", "tonac", "monac", "parroc", "equivoc", "centim", "attim", "intim", "infim", "cosim", "biasim",
+    "balsam", "sesam", "talam", "cinnamom", "cinam", "arbitr", "sandal", "scandal", "mandal", "cabal",
+    "amigdal", "metafor", "porpor", "forfor", "formul", "cellul", "capsul", "molecol", "autonom", "aureol",
+    "ocean", "origan", "evoc", "caric", "incaric", "scaric", "dimentic", "indic", "modific", "signific",
+    "specific", "valic", "analis", "psicanalis", "estas", "oas", "enfas", "eside", "elen", "pilol", "pillol",
+    "cucciol", "lucciol", "donnol", "sogliol", "fragol", "nuvol", "briciol", "ricciol", "pargol", "scricciol",
+    "ciondol", "embol", "rotol", "scivol", "sagom", "panam", "aure", "canap", "zingar", "araba", "arab",
+    "acrobat", "dispar", "partecip", "coniug", "spiffer", "capper", "rimprover", "nause", "cune", "nucle",
+    "osse", "mete", "corpore", "calibr", "macabr", "lugubr", "integr", "microb", "martir", "prote",
+    "metamorfos", "fenomen", "meteor", "inaugur", "augur", "naufrag", "depauper", "alib", "esod", "revoc",
+    "deleg", "vener", "penetr", "polizz", "celib", "decad", "termit", "interpret", "canon", "letton", "demon",
+    "senap", "forcip", "antilop", "incit", "vincit", "incolum", "annibal", "cannibal", "pulpit", "veget",
+    "impet", "tacit", "lascit", "fremit", "decrepit", "aneddot", "scorbut", "sugher", "acer", "icar",
+    "ippopotam", "giacom", "regol", "sudici", "fradici", "filosof", "subacque", "tetan", "oner", "eter",
+    "cener", "paper", "agat", "fegat", "sabat", "gemin", "sinod", "metod", "zigom", "vomit", "satellit",
+    "tramit", "superstit", "caspit", "incub", "macedon", "abit", "agit", "evit", "imit", "limit", "merit",
+    "occup", "preoccup", "visit", "medit", "esit", "deposit", "indag", "telefon", "comunic", "pubblic",
+    "applic", "vescov", "monic", "clausol", "stimol", "valvol", "idol", "prezzemol", "ebol", "lucertol",
+    "spigol", "subdol", "chiocciol", "manipol", "cedol", "bossol", "gocciol", "semol", "spicciol", "lucignol",
+    "bertol", "seggiol", "amarognol", "cordol", "raperonzol", "nugol", "bietol", "giallognol", "ugol",
+    "giuggiol", "miagol", "tremol", "isol", "truciol", "codol", "pantofol", "casupol", "mussol", "rigagnol",
+    "pergol", "sagol", "cenerentol", "scrofol", "allodol", "mutol", "tomol", "temol", "zigol", "pizzicagnol",
+    "romol", "apostol", "imol", "iperbol", "cupol", "ossol", "provol", "scapol", "discepol", "scrupol",
+    "trespol", "fiesol", "termol", "mobilit", "milit", "auspic", "androgin", "riordin", "preordin", "lentiggin",
+    "lungaggin", "stronzaggin", "ruggin", "coglionaggin", "sfacciataggin", "timpan", "argan", "stupidaggin",
+    "propaggin", "cardin", "sventol", "arzigogol", "sdrucciol", "turacciol", "fronzol", "gironzol", "pegol",
+    "pampin", "neurolog", "autodrom", "nautil", "abbever", "riabilit", "debilit", "acceler", "amalgam",
+    "annover", "blater", "celebr", "chiacchier", "coabit", "colloc", "commiser", "confeder", "cumul", "accumul",
+    "decapit", "deliber", "digit", "dubit", "eccit", "emul", "cogit", "escogit", "esager", "estrapol",
+    "facilit", "felicit", "gravit", "iter", "reiter", "lacer", "latit", "lievit", "litig", "macer", "mitig",
+    "mutil", "navig", "necessit", "numer", "obblig", "obliter", "ospit", "palpit", "persever", "precipit",
+    "postul", "pullul", "recit", "refriger", "remuner", "suscit", "ricover", "riverber", "scalpit", "sgomber",
+    "sgretol", "specul", "stritol", "strepit", "simul", "toller", "transit", "irrit", "dissip", "assimil",
+    "legittim", "fustig", "astronom", "agronom", "gastronom", "egemon", "anemon",
+];
+
+/// Stems stressed on the last but one syllable although an ending rule or the ending statistics say otherwise.
+const STEM_PIANE: &[&str] = &[
+    "opal", "afragol", "sorvol", "rivol", "invol", "immol", "mentol", "ombelic", "bolscevic", "houdin", "amic",
+    "nemic", "antic", "fic", "pudic", "impudic", "mendic", "lombric", "formic", "vescic", "ortic", "fatic",
+    "mollic", "rubric", "lettic", "federic", "enric", "ludovic", "portoric", "benedic", "maledic", "cammin",
+    "vitamin", "cortil", "sottil", "porcil", "lumac", "amac", "malvag", "randag", "presag", "orolog", "parol",
+    "pistol", "nicol", "tritol", "pianol", "girasol", "pallavol", "assol", "paracetamol", "cupid", "sigfrid",
+    "anidrid", "aid", "carmel", "decan", "urban", "profan", "baul", "sultan", "spartan", "castellan", "uman",
+    "roman", "poder", "clister", "quesit", "acquisit", "perit", "motoscaf", "ingegner", "affog", "propag",
+    "approd", "tifon", "scansafatic", "sanguisug", "evangel", "vangel", "spedit", "squisit", "asil", "soggol",
+    "mannitol", "sorbitol", "inositol", "xilitol", "maltitol", "eritritol", "lattitol", "salbutamol",
+    "pirazzol", "moscardin", "claudin", "caudin", "comacin", "forbit", "svolazzar", "sollazzar", "appag",
+    "allag", "ripag", "genocid", "armen",
+];
+
+/// Endings stressed on their first vowel.
+const PIANE_ENDS: &[&str] = &[
+    "eno", "ena", "eni", "ellino", "ellina", "ellini", "elline", "ettino", "ettina", "ettini", "ettine", "nome",
+    "nomi", "one", "oni", "ace", "aci", "oce", "oci", "atrice", "atrici", "itrice", "itrici", "utrice",
+    "utrici", "ottrice", "ottrici",
+];
+
+/// Endings of words stressed on the third syllable from the end.
+const SDR_ENDS: &[&str] = &[
+    "aneo", "anea", "anei", "anee", "ineo", "inea", "inei", "inee", "oneo", "onea", "onei", "onee", "ssimo",
+    "ssima", "ssimi", "ssime", "ttimo", "ttima", "ttimi", "ttime", "ifero", "ifera", "iferi", "ifere", "ettero",
+    "nnero", "ppero", "cquero", "ndero", "idero", "plice", "plici", "efice", "efici", "geno", "gena", "geni",
+    "gene", "aggine", "iggine", "uggine", "agine",
+];
+
+/// Endings that are nearly always a third person plural in -ano (aspettano, mandano, sognano): it keeps the stress of the
+/// singular (Fornaciari 1882, part 1, chapter 8: sémino, séminano). Unlike -iano, -cano, -dano, -tano, which are adjectives too.
+const PL3_ENDS: &[&str] = &[
+    "ettano", "attano", "uttano", "ittano", "iccano", "occano", "eccano", "accano", "uccano", "ppano", "endano",
+    "ondano", "andano", "erdano", "mbiano", "ischiano", "icchiano", "ecchiano", "ancano", "uncano", "ercano",
+    "iscano", "escano", "ergano", "olgano", "ungano", "ompano", "ampano", "olvano", "ervano", "entano",
+    "ontano", "antano", "untano", "izzano", "eggiano", "onano", "ificano", "nnano", "ordano", "ultano",
+    "altano", "oltano", "ottano",
+];
+
+/// Adjectives, nouns and places with one of those endings.
+const PL3_NOT: &[&str] = &[
+    "mondano", "lontano", "montano", "artigliano", "giordano", "lanciano", "colombiano", "bolzano", "insano",
+    "pantano", "hawaiano", "marano", "veterano", "luterano", "soprano", "estrano", "urano", "murano",
+    "zafferano", "villano", "romagnano", "ottano", "americano", "africano", "messicano", "domenicano",
+    "repubblicano", "vaticano", "anglicano", "gallicano", "sudafricano", "nordamericano", "sudamericano",
+    "dominicano", "panamericano", "afroamericano", "latinoamericano", "italoamericano", "padovano", "mantovano",
+    "germano", "birmano", "ortolano", "portolano", "milano", "catalano", "alano", "capitano", "palermitano",
+    "napolitano", "samaritano", "metropolitano", "salernitano", "puritano", "amalfitano", "anconitano",
+    "tripolitano", "gitano", "toledano", "lucano", "urbano", "suburbano", "pagano", "uragano", "tulipano",
+    "sciamano", "floridano", "venezolano", "toscano", "isolano", "fulano", "pellicano", "arcano", "nostrano",
+    "pastrano", "campano", "reggiano", "silvano", "montesilvano", "balzano", "mezzano", "carcano", "gargano",
+    "baccano", "pacchiano", "marchiano", "laterano", "merano", "verano", "celentano", "cusano", "ercolano",
+    "popolano", "grossolano", "angolano", "ergastolano", "cagliaritano", "carmelitano", "occitano", "lusitano",
+    "gaditano", "portoricano", "armoricano", "danzicano", "corsicano", "venezuelano", "friulano", "teramano",
+    "cubano", "talebano", "galano", "extraurbano", "interurbano", "bresciano", "cappellano", "magnano",
+    "mignano", "cordovano", "musulmano", "catamarano", "casertano", "ozzano", "rozzano", "bazzano", "lizzano",
+    "gavorrano", "ceprano", "casarano", "ceccano", "brentano", "ascolano", "marsicano", "galvano", "burano",
+    "beneventano", "nordafricano", "filoamericano", "antiamericano", "frentano", "valentano", "regiomontano",
+    "pedemontano", "oltremontano", "ultramontano", "parrocchiano", "vecchiano", "rizzano", "sizzano",
+    "casalbuttano", "barlettano", "puttano", "nietzschiano", "precolombiano", "marrano", "caspiano",
+    "correggiano", "cordano", "altano", "baraccano",
+];
+
+/// More third persons plural stressed on the third syllable from the end, with endings that are mostly not verbs.
+const PL3_WORDS: &[&str] = &[
+    "cadano", "accadano", "pesano", "indichino", "giudichino", "dedichino", "studiano", "odiano", "copiano",
+    "soffiano", "scoppiano", "invidiano", "variano", "raddoppiano", "gonfiano", "chiamino", "usino", "alzino",
+    "parlino", "tornino", "trovino", "pensino", "lascino", "sembrino", "diventino", "aspettino", "preparino",
+    "attacchino", "guardino", "mandino", "cerchino", "ascoltino", "portino", "restino", "integrano",
+    "effettuano", "adeguano", "finanziano", "ringraziano", "distanziano", "divorano", "scaldano", "cavalcano",
+    "trapano", "allarghino", "divorino", "votino", "fermino", "formino", "osservino", "abbino", "confermino",
+    "trasformino", "risultino", "guadagnino", "desiderino", "assicurino", "derivino", "saltino", "soddisfino",
+    "sveglino", "taglino", "sparino", "pattino", "imparino", "ripristino", "seguano", "vivano", "vergognano",
+    "abbaiano", "degradano", "abituano", "rallegrano", "abbiano", "arrabbiano", "muoiano", "incazzano",
+    "scagliano", "mozzano", "davano", "bevano", "devano",
+];
+
+/// The other verbs in -are whose plural is read as one (lavorano, considerano): stems before -ano. The endings alone do not tell
+/// them from names and adjectives (Triggiano, Camerano, toscano).
+const PL3_ARE: &[&str] = &[
+    "abbagli", "abbai", "abbandon", "abbass", "abbever", "abbi", "abbin", "abbracci", "abdic", "aberr",
+    "abilit", "abit", "abitu", "abrog", "abus", "accad", "accalc", "accarezz", "accartocci", "accasci",
+    "acceler", "accentr", "accentu", "acclam", "accomod", "accompagn", "accoppi", "accost", "accredit",
+    "accumul", "accus", "addebit", "addens", "addestr", "addit", "addorm", "adegu", "adocchi", "ador",
+    "affacci", "affascin", "afferm", "afferr", "affid", "affin", "affog", "affumic", "agevol", "agghiacci",
+    "aggir", "aggrad", "aggrav", "aggrovigli", "agit", "aguzz", "aiut", "alien", "allacci", "allag", "allarg",
+    "allarm", "alleg", "allen", "allev", "alloggi", "allontan", "allud", "allung", "alter", "alz", "am",
+    "amalgam", "ammal", "ammass", "ammazz", "amministr", "ammir", "ampli", "amput", "analis", "anel", "anim",
+    "annas", "annid", "annod", "annoi", "annot", "annover", "annus", "anticip", "appag", "appai", "apparecchi",
+    "appian", "applaud", "applic", "appoggi", "apprezz", "approcci", "approv", "apr", "arbitr", "archiv",
+    "argin", "arm", "arrabbi", "arrampic", "arrangi", "arrec", "arred", "arrest", "arretr", "arricci", "arriv",
+    "arrog", "arrotol", "articol", "asciug", "ascolt", "aspett", "aspir", "asport", "assaggi", "assalt",
+    "assapor", "assassin", "assegn", "assicur", "assill", "assimil", "associ", "assomigli", "assorb",
+    "assottigli", "assum", "attanagli", "atterr", "attest", "attir", "attiv", "attorcigli", "attu", "augur",
+    "autentic", "avanz", "avvall", "avvelen", "avventur", "avver", "avvicin", "avvis", "azzard", "azzer",
+    "baci", "bad", "bagn", "ball", "balz", "barcoll", "bas", "bast", "bazzic", "biforc", "bilanci", "bisbigli",
+    "bisticci", "blater", "bombard", "bonific", "boss", "bram", "brancol", "brill", "bruci", "brulic", "cacci",
+    "cad", "cal", "calc", "calci", "calcol", "calm", "calz", "cambi", "cammin", "cant", "carezz", "caric",
+    "casc", "castig", "cattur", "cav", "cavalc", "ced", "cel", "celebr", "cen", "censur", "centr", "cerc",
+    "cess", "chiacchier", "chiam", "chiud", "cib", "ciondol", "circol", "cit", "coabit", "coccol", "cogit",
+    "coincid", "collabor", "colleg", "collid", "colloc", "colp", "combaci", "combin", "cominci", "commiser",
+    "commuov", "compai", "compar", "compass", "compens", "compil", "complic", "comport", "compr", "comprov",
+    "comput", "comunic", "conced", "concentr", "concili", "conclud", "condens", "condivid", "condon", "conduc",
+    "confeder", "conferm", "confess", "conficci", "confid", "configur", "confin", "conform", "confut", "congel",
+    "congiur", "coniug", "consegn", "consegu", "consider", "consigli", "consol", "consolid", "constat",
+    "consum", "cont", "contamin", "contest", "continu", "contrassegn", "controll", "conturb", "convalid",
+    "convoc", "convogli", "cooper", "coordin", "copi", "copr", "coric", "corred", "corrod", "corrucci",
+    "cospir", "cost", "costum", "cov", "cred", "critic", "croll", "cucin", "culmin", "cumul", "cuoc", "cur",
+    "curv", "danneggi", "danz", "decapit", "decid", "declam", "declin", "decor", "decret", "dedic", "deduc",
+    "deform", "degener", "degn", "degrad", "deleg", "deliber", "delimit", "delir", "delud", "denomin", "depil",
+    "deposit", "depred", "depur", "derid", "deriv", "derog", "descriv", "desider", "design", "desol", "destin",
+    "dichiar", "diffam", "differenzi", "diffid", "digit", "dilag", "dilat", "dilegu", "dimen", "dimentic",
+    "dimostr", "dirad", "disapprov", "disarm", "disciplin", "discrimin", "disdegn", "disegn", "disintegr",
+    "dispens", "disprezz", "disput", "dissemin", "dissip", "dissoci", "distanzi", "distill", "distingu",
+    "disturb", "divag", "divid", "divor", "divulg", "domin", "don", "doppi", "dorm", "dren", "dubit", "duplic",
+    "dur", "eccit", "educ", "effettu", "eguagli", "elabor", "elenc", "elev", "elid", "elimin", "elud", "eman",
+    "emancip", "emargin", "emul", "entr", "equipaggi", "equipar", "equivalg", "eredit", "erod", "err", "esager",
+    "esal", "esalt", "esamin", "esclam", "esclud", "escogit", "esercit", "esib", "esit", "esoner", "esplic",
+    "esplicit", "esplod", "esplor", "esport", "esprim", "estingu", "estirp", "estrapol", "esult", "evacu",
+    "evad", "evapor", "evit", "evoc", "fabbric", "facci", "facilit", "fasci", "fatic", "fattur", "felicit",
+    "ferm", "fid", "figur", "fil", "filtr", "finanz", "finanzi", "firm", "fiss", "fluttu", "form", "formicol",
+    "formul", "forn", "fotocopi", "freg", "fregi", "fren", "fum", "gel", "gener", "germin", "germogli", "gest",
+    "ghiacci", "giacci", "gioc", "giov", "gir", "giudic", "giur", "god", "gonfi", "gongol", "gravit", "guadagn",
+    "guid", "gust", "ignor", "illud", "illumin", "illustr", "imbarazz", "imbarc", "imbottigli", "imbrogli",
+    "imit", "immagin", "impar", "impazz", "impegn", "impiant", "impicci", "impieg", "implic", "implor",
+    "import", "impost", "imput", "inal", "inaugur", "incalz", "incant", "incaric", "incasin", "incass",
+    "incazz", "incens", "incentr", "inchin", "incid", "incit", "inclin", "includ", "incoll", "incontr",
+    "incoraggi", "incorpor", "incrimin", "incrin", "incroci", "incub", "inculc", "incurv", "indag", "indebit",
+    "indic", "individu", "indoss", "indovin", "induc", "indulg", "inebri", "inerpic", "infam", "infil",
+    "influenz", "inforc", "inform", "ingabbi", "ingaggi", "ingess", "inginocchi", "ingoi", "ingrazi", "ingross",
+    "inizi", "innalz", "innov", "inquiet", "inquin", "inscen", "insegn", "insemin", "insinu", "inspir",
+    "install", "instaur", "insult", "intan", "intas", "integr", "interess", "interrog", "intim", "intitol",
+    "intossic", "intrecci", "introduc", "invad", "invalid", "invecchi", "investig", "invidi", "invit", "invoc",
+    "invogli", "invol", "irrad", "irrig", "irrit", "iscriv", "ispir", "iter", "lacer", "lagn", "lasci", "latit",
+    "laud", "lav", "lavor", "leg", "legittim", "lev", "liber", "licenzi", "lievit", "lim", "limit", "liquid",
+    "lisci", "litig", "lubric", "luccic", "macchi", "macer", "macin", "mand", "mang", "mangi", "manifest",
+    "manipol", "marc", "marit", "massaggi", "mastic", "medic", "medit", "men", "meravigli", "merit", "mescol",
+    "miagol", "miglior", "milit", "min", "minacci", "mir", "misur", "mitig", "mobilit", "moder", "modific",
+    "modul", "moll", "moltiplic", "mont", "mostr", "motiv", "mozz", "muoi", "muov", "mut", "mutil", "narr",
+    "navig", "necessit", "neg", "negozi", "nevic", "noleggi", "nomin", "not", "numer", "nuot", "nutr", "obblig",
+    "obliter", "occup", "odi", "olezz", "oltraggi", "omaggi", "ondul", "onor", "oper", "orbit", "ordin",
+    "origin", "oscill", "oscur", "ospit", "ostacol", "ostin", "palp", "palpit", "paragon", "paralis", "parl",
+    "partecip", "pass", "pedal", "peggior", "penetr", "pens", "perdon", "perdur", "perfor", "pericol", "permut",
+    "perpetu", "persegu", "persever", "perturb", "pes", "pesc", "pettin", "piacci", "piant", "piazz", "picchi",
+    "pieg", "pigli", "pilot", "pisci", "pizzic", "poggi", "ponder", "port", "pos", "poss", "posticip", "postul",
+    "potenzi", "pranz", "pratic", "preced", "precipit", "precis", "preclud", "predic", "predomin", "prefigur",
+    "preg", "prelev", "prem", "prenot", "preoccup", "prepar", "presenzi", "prest", "presum", "prevalg",
+    "prevaric", "priv", "procacci", "proced", "proclam", "procur", "produc", "profan", "profess", "profil",
+    "profum", "prolifer", "prolung", "promuov", "propag", "propal", "propin", "prosciug", "prosegu", "protest",
+    "prov", "provoc", "pubblic", "pullul", "puzz", "querel", "quiet", "racchiud", "raccont", "rad", "raddoppi",
+    "radic", "raffigur", "raffin", "raffredd", "raggir", "ragion", "rammaric", "rapin", "rassegn", "rassicur",
+    "rassomigli", "razzol", "rec", "recit", "reclam", "reclut", "recuper", "refriger", "regal", "registr",
+    "regn", "regol", "reiter", "releg", "remuner", "replic", "reput", "respir", "rest", "restaur", "resuscit",
+    "revoc", "riabilit", "riafferm", "riallacci", "rialz", "rianim", "riapr", "riassum", "riattiv", "ricad",
+    "ricalc", "ricam", "ricaric", "ricav", "ricerc", "ricev", "richiam", "ricolleg", "ricompens", "riconcili",
+    "riconferm", "ricopr", "ricover", "ricus", "rid", "riduc", "rientr", "rievoc", "rifiut", "riform", "rigir",
+    "riguard", "rilanci", "rilass", "rileg", "rilev", "rimarc", "rimargin", "rimbalz", "rimescol", "rimir",
+    "rimont", "rimpiazz", "rimprover", "rimuov", "rinchiud", "rincontr", "rinfacci", "ringrazi", "rinneg",
+    "rinnov", "rintracci", "rintuzz", "ripag", "ripar", "ripass", "ripes", "ripieg", "riport", "ripos",
+    "ripristin", "riproduc", "riprov", "risan", "riscald", "riscontr", "rispecchi", "rispett", "ristagn",
+    "risult", "risuon", "risuscit", "risvegli", "risvolt", "ritagli", "ritard", "ritir", "ritrov", "rivalut",
+    "rivel", "rivendic", "riverber", "rivol", "rod", "ronz", "rosic", "rotol", "rovesci", "rovin", "rub",
+    "ruot", "sal", "sald", "salg", "salp", "salt", "salut", "salv", "san", "sanguin", "sazi", "sbagli",
+    "sbandier", "sbarazz", "sbarc", "sbarr", "sbilanci", "sbracci", "sbran", "sbriciol", "scacci", "scad",
+    "scagli", "scal", "scalc", "scald", "scalp", "scalpit", "scalz", "scans", "scarabocchi", "scaric", "scaten",
+    "scav", "scelg", "schiacci", "schiar", "schier", "schiv", "scintill", "sciup", "scivol", "scocci",
+    "scompai", "scompigli", "scomunic", "sconfin", "sconsigli", "scont", "scontr", "scoppi", "scopr",
+    "scoraggi", "scorrazz", "scov", "scricchiol", "scriv", "scroll", "scrut", "scus", "sdegn", "sdrai", "seduc",
+    "seg", "segn", "segnal", "segu", "seguit", "sembr", "semin", "separ", "serr", "setacci", "sfald", "sfam",
+    "sfasci", "sferr", "sfid", "sfigur", "sfil", "sfog", "sfoggi", "sfogli", "sfrecci", "sfregi", "sfum",
+    "sgam", "sgomber", "sgozz", "sgretol", "sgrid", "sguazz", "sied", "simul", "situ", "slanci", "sleg",
+    "sloggi", "smont", "snod", "sobbalz", "sofferm", "soffi", "soffoc", "soggiog", "sogn", "solc", "sollecit",
+    "solletic", "sollev", "somigli", "sopport", "sopravviv", "sorg", "sorpass", "sorrid", "sorvegli", "sorvol",
+    "sospir", "sostanzi", "sotterr", "sottovalut", "spacci", "spalm", "spar", "sparpagli", "spazz", "specul",
+    "sper", "spettegol", "spezz", "spian", "spiant", "spiazz", "spicci", "spieg", "spir", "spogli", "spos",
+    "sprec", "spruzz", "sput", "squagli", "sradic", "srotol", "stagli", "stanzi", "starnazz", "starnut",
+    "sternut", "stil", "stim", "stimol", "stir", "stracci", "strangol", "strapacci", "strapazz", "strazi",
+    "strepit", "stress", "strill", "strisci", "stritol", "strofin", "studi", "stuzzic", "sublim", "subordin",
+    "succed", "sud", "suon", "super", "supplic", "support", "surriscald", "surrog", "suscit", "sussurr",
+    "svalut", "svegli", "svel", "sven", "sventol", "svincol", "svuot", "tacci", "tagli", "tard", "tass",
+    "telefon", "tem", "temper", "termin", "test", "tir", "titol", "toller", "tortur", "toss", "tost", "traduc",
+    "traffic", "trafor", "tralasci", "tram", "tramut", "transit", "trapass", "trascin", "trascur", "trasfigur",
+    "trasform", "trasmut", "traspir", "trasport", "travalic", "trem", "tremol", "tribut", "triplic", "tronc",
+    "trov", "trucid", "turb", "uccid", "uguagli", "umili", "urin", "url", "us", "usurp", "vaccin", "vacill",
+    "vagli", "valg", "valic", "valut", "vant", "var", "varc", "vari", "veget", "vegli", "veicol", "vendic",
+    "vener", "vergogn", "viaggi", "viet", "vigil", "vincol", "vir", "visit", "vituper", "viv", "vogli", "volt",
+    "vomit", "vot", "zoppic",
+];
+
+/// Third persons plural in -ino follow their singular; -ino is mostly a noun ending (telefonino), so only these verbs.
+const PL3_INO: &[&str] = &[
+    "partecip", "merit", "evit", "limit", "visit", "esit", "deposit", "occup", "preoccup", "medit", "agit",
+    "imit",
+];
+
+/// What stands before an unstressed -olo, -ola (tavola, muscolo, gomitolo); not -zz, -nz, -s (gorgonzola, piazzola, casola).
+const OLO: &[&str] = &[
+    "ic", "ev", "nd", "cc", "ac", "uf", "ng", "gg", "tt", "it", "ab", "sc", "op", "av", "am", "mb", "nc", "at",
+    "rc", "uc", "ib", "pp", "bb", "iv", "ff",
+];
+
+/// Words that end like an infinitive with a pronoun (vederci) and are none.
+const NOT_CLITIC: &[&str] = &[
+    "concerne", "discerne", "scerne", "cisterne", "autocisterne", "concerti", "sconcerti", "incerti", "asserti",
+    "lamperti", "osservi", "zamperla",
+];
+
+/// Words in -óre without their e (maggior, signor); names in -or (Connor, Victor) are not stressed there.
+const APOCOPE_OR: &[&str] = &[
+    "amor", "cuor", "fior", "onor", "dolor", "color", "valor", "calor", "rumor", "favor", "sapor", "odor",
+    "umor", "timor", "terror", "error", "motor", "autor", "tenor", "dottor", "signor", "ancor", "allor",
+    "maggior", "miglior", "peggior", "ascensor", "professor", "senator", "direttor", "fattor", "splendor",
+    "vigor", "furor", "tremor", "pastor", "cantor", "attor", "lettor", "scrittor",
+];
+
+/// Stems of STEM_SDR and others whose stressed e / o is closed; the rest of STEM_SDR has an open one.
+const STEM_CLOSED: &[&str] = &[
+    "vendit", "crescit", "vergin", "disordin", "debit", "indebit", "addebit", "lecit", "illecit", "partecip",
+    "zenzer", "ciondol", "porpor", "forfor", "cener", "vescov", "semin", "insemin", "ordin", "subordin",
+    "contrordin", "giovin", "pentol", "prezzemol", "gondol", "tegol", "gocciol", "semol", "raperonzol",
+    "giallognol", "pettegol", "corbezzol", "codol", "tomol", "boccol", "gironzol", "fronzol", "pegol",
+    "dimentic", "vendic", "rivendic", "solletic", "mozzic",
+];
+
+/// Words in -ono that are not a third person plural.
+const ONO_NOT: &[&str] = &[
+    "abbandono", "perdono", "condono", "patrono", "colono", "ozono", "intono",
+];
+
+/// Stems of the closed class of verbs in stressed -ére (avere, vedere, tacere); all others are stressed on the stem (leggere).
+const ERE_PIANE: &[&str] = &[
+    "av", "sap", "pot", "dov", "vol", "ved", "sed", "ten", "val", "par", "cad", "god", "tem", "tac", "piac",
+    "giac", "riman", "persuad", "dissuad", "dol", "sol", "cal", "suad",
+];
+
+/// How the stems of the other verbs in -ere end (leggere, mettere, prendere, nascere, vincere, correre, scrivere).
+const ERE_STEMS: &[&str] = &[
+    "gg", "tt", "nd", "ng", "nc", "sc", "gli", "gn", "mp", "lg", "rg", "rr", "rd", "ist", "ss", "cid", "lv",
+    "scriv", "viv", "uov", "cev", "chied", "cred", "sied", "ced", "vid", "uoc", "ipet", "rt", "pi", "uot",
+    "lud", "clud", "chiud", "rig", "im", "ig", "mpi", "sum", "rid", "rad", "rod", "vad", "torc", "cut", "lid",
+    "prem", "ngu",
+];
+
+/// Stems in -id- stressed on the i (uccide, divide, omicida, fida); the adjectives are not (rapido, timida).
+const IDO_PIANE: &[&str] = &[
+    "uccid", "decid", "incid", "icid", "divid", "rrid", "derid", "assid", "collid", "fid", "guid", "grid",
+    "annid", "corrid", "eclid", "euclid",
+];
+
+/// Ends of stems in -in- stressed before the i (termine, pagina, elimina); -ino is a suffix otherwise (bambino, cucina).
+const IN_SDR: &[&str] = &[
+    "culmin", "contamin", "disamin", "germin", "macin", "stamin", "vimin", "termin", "nomin", "domin", "esamin",
+    "semin", "elimin", "illumin", "crimin", "femmin", "disordin", "subordin", "coordin", "margin", "origin",
+    "vertigin", "caligin", "immagin", "pagin", "macchin", "pettin", "fulmin", "uomin", "frassin", "platin",
+    "glutin", "turbin", "fascin", "sanguin", "tudin", "vergin", "argin", "contrordin", "indagin", "voragin",
+    "compagin", "cartilagin", "propagin", "incardin", "scardin", "centellin",
+];
+
+/// Words in stressed -ìa outside the suffixes of STRESSED_IA; the plural in -ìe follows.
+const IA_WORDS: &[&str] = &[
+    "eutanasia", "neuropsichiatria", "autoironia", "invia", "avvia", "devia", "rinvia", "travia", "mania",
+    "fantasia", "pazzia", "follia", "bugia", "signoria", "maestria", "sartoria", "avaria", "bulgaria",
+    "editoria", "euforia", "armonia", "agonia", "tirannia", "malinconia", "albania", "scrivania", "pulizia",
+    "diplomazia", "abbazia", "supremazia", "profezia", "amnesia", "afasia", "frenesia", "borghesia",
+    "schizofrenia", "psichiatria", "alchimia", "aritmia", "didascalia", "turchia", "microspia", "foschia",
+    "malia", "cortesia", "gelosia", "ipocrisia", "autopsia", "eresia", "dinastia", "carestia", "amnistia",
+    "garantia", "ferrovia", "crocevia", "suvvia", "arpia", "enciclopedia",
+];
+
+/// Words in -eria that are not the suffix -erìa.
+const IA_SDR: &[&str] = &[
+    "miseria", "arteria", "liberia", "siberia", "materia",
+];
+
+/// Words in stressed -ìo.
+const IO_WORDS: &[&str] = &[
+    "mormorio", "brusio", "fruscio", "luccichio", "formicolio", "ronzio", "leggio", "pendio", "oblio", "rinvio",
+    "invio", "avvio", "calpestio", "tintinnio", "scintillio", "cigolio", "restio", "natio", "stantio", "iddio",
+    "riavvio",
 ];
 /// Words that look like they take an antepenultimate ending but are paroxytone.
 const PIANE: &[&str] = &[
     "amico", "amica", "amici", "amiche", "nemico", "nemica", "nemici", "nemiche", "antico", "antica", "antichi",
     "antiche", "fico", "fichi", "pudico", "mendico", "lombrico", "formica", "formiche", "vescica", "ortica",
-    "fatica", "fatiche", "lettica", "barbabietola", "colui", "ciascuno", "pacifica", "avere", "dopodomani", "veloce", "veloci",
+    "fatica", "fatiche", "lettica", "colui", "ciascuno", "avere", "dopodomani", "veloce", "veloci", "edifici",
+    "uffici", "sacrifici", "artifici", "orifici", "catene", "concerti", "sincere", "auguri", "guinea",
+    "universi", "turbina", "vagina", "georgina", "consola", "consolo", "indiano", "alici", "direttrici",
+    "stamani", "stamane", "indomani", "immane", "immani", "coreano", "sudcoreano", "nordcoreano", "selvaggina",
+    "messaggini", "formaggini", "vagine", "birrifici", "panifici", "caseifici", "pastifici", "fascine",
+    "fascina", "macchini", "fenici", "cementifici", "oleifici", "mobilifici", "cotonifici", "calzaturifici",
+    "lanifici", "offici", "pernici", "disdici", "disdico", "contraddico", "contraddici", "intrico",
+    "trombamico", "trombamica", "scopamico", "neuropeptide", "neuropeptidi", "movida", "patemi", "patema",
+    "perineo", "peritoneo",
 ];
 
 pub struct Italian {
@@ -935,25 +1297,47 @@ impl Italian {
             return p;
         }
         let n = c.len();
+        let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
         if PIANE.contains(&lw) {
-            let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
             return if syl.len() >= 2 { syl[syl.len() - 2] } else { vp[nv - 1] };
         }
+        if let Some(p) = self.by_word(c, lw, &syl) {
+            return p;
+        }
         if nv >= 3 && SDRUCCIOLE_WORDS.contains(&lw) {
-            let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
             return if syl.len() >= 3 { syl[syl.len() - 3] } else { vp[nv - 3] };
         }
         if !PIANE.contains(&lw) && nv >= 3 && SDRUCCIOLE.iter().any(|e| lw.len() > e.len() + 1 && lw.ends_with(e)) {
-            let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
             return if syl.len() >= 3 { syl[syl.len() - 3] } else { vp[nv - 3] };
         }
         if let Some(p) = self.verb_3pl(c, lw, vp) {
+            return p;
+        }
+        if let Some(p) = self.by_ending(c, lw, &syl) {
             return p;
         }
         // pizzeria, birrerie, pasticceria: the productive -eria suffix is stressed on its i;
         // the few -eria words stressed on the e (serie, materie) are in the lexicon
         if nv >= 4 && (lw.ends_with("eria") || lw.ends_with("erie")) && self.lex.as_ref().is_none_or(|l| !l.contains(lw)) {
             return vp[nv - 2];
+        }
+        // attacca, capisci, tempesta: a closed last but one syllable is stressed (Fornaciari, part 1, chapter 8; the exceptions
+        // Taranto, polizza are listed)
+        if let Some(&p) = syl.iter().rev().nth(1).filter(|&&p| is_v(c[n - 1]) && closed_syllable(c, p)) {
+            return p;
+        }
+        // andar, signor, nessun, ragion, voler: the last vowel has dropped, the stress stays
+        if !is_v(c[n - 1]) {
+            if ["radar", "sponsor", "monitor", "kashmir", "vladimir"].contains(&lw) {
+                return syl[0];
+            }
+            if ["edgar", "nascar", "nectar", "hangar"].contains(&lw) {
+                return syl[0];
+            }
+            let or = APOCOPE_OR.iter().any(|e| lw == *e || (e.len() > 3 && lw.ends_with(e)));
+            if or || ends(lw, &["ar", "ir", "cun", "sun", "gion", "zion"]) || lw.strip_suffix("er").is_some_and(ere_piana) {
+                return vp[nv - 1];
+            }
         }
         for k in (2..=7).rev() {
             if n > k {
@@ -976,12 +1360,216 @@ impl Italian {
             }
         }
         // default: penultimate syllabic vowel (skip glide / silent letters)
-        let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
         if syl.len() >= 2 {
             syl[syl.len() - 2]
         } else {
             *syl.last().unwrap_or(&vp[nv - 1])
         }
+    }
+
+    /// Stressed letter of the words whose stress follows from a small class: the listed stems, -ìa / -ìo / -ìaco, a verb with an
+    /// enclitic pronoun. `syl` holds the syllabic vowels. Classes after R. Fornaciari, Grammatica italiana dell'uso moderno
+    /// (1882), which prints the accent of every example, and C. Trabalza, Dal dialetto alla lingua (1917).
+    fn by_word(&self, c: &[char], lw: &str, syl: &[usize]) -> Option<usize> {
+        let n = c.len();
+        let pen = *syl.iter().rev().nth(1).or(syl.last())?;
+        let ant = syl.iter().rev().nth(2).copied();
+        let nv = c.iter().filter(|&&x| is_v(x)).count();
+        // direttrici, attrici; conduce, produci (not elettrici, psichiatrici)
+        if (ends(lw, &["atrici", "itrici", "utrici", "otrici", "attrici", "ittrici", "uttrici", "ottrici"]) && !ends(lw, &["chiatrici", "pediatrici", "geriatrici", "toiatrici", "foniatrici"]))
+            || (ends(lw, &["duca", "duce", "duci", "duco"]) && !["educa", "educo", "rieduca", "reduci"].contains(&lw))
+        {
+            return Some(pen);
+        }
+        if lw.strip_prefix("ecco").is_some_and(|cl| ENCLITIC.contains(&cl)) {
+            return Some(0);
+        }
+        if let Some(stem) = lw.strip_suffix(['a', 'e', 'i', 'o']) {
+            let stem = stem.strip_suffix('h').unwrap_or(stem);
+            if STEM_PIANE.contains(&stem) {
+                return Some(pen);
+            }
+            let listed = |e: &&str| stem == *e || (e.len() > 4 && stem.ends_with(*e) && !stem.ends_with("vangel"));
+            if ant.is_some() && STEM_SDR.iter().any(listed) {
+                return ant;
+            }
+        }
+        if let Some(stem) = lw.strip_suffix(['a', 'e']) {
+            let sg = format!("{stem}a");
+            if IA_SDR.contains(&sg.as_str()) {
+                return Some(pen);
+            }
+            if IA_WORDS.contains(&sg.as_str()) {
+                return Some(n - 2);
+            }
+        }
+        // pia, trio, prua, scia: the only full vowel is the last, the i / u before it is stressed (not in qua, chi-, gli-, nor in più, può
+        // typed without their accent)
+        if syl == [n - 1] && nv == 2 && !["piu", "puo"].contains(&lw) && matches!(c[n - 2], 'i' | 'u') && !ends(lw, &["glia", "glie", "glio"]) {
+            if n == 2 || !matches!(c[n - 3], 'c' | 'g' | 'q' | 'h') || lw.starts_with("sci") {
+                return Some(n - 2);
+            }
+        }
+        // zii, addii; buio, alleluia (not reliquia); ambedue, trentadue
+        if n > 3 && lw.ends_with("ii") && !is_v(c[n - 3]) {
+            return Some(n - 2);
+        }
+        if n > 3 && ends(lw, &["uia", "uio", "uie"]) && c[n - 4] != 'q' {
+            return Some(n - 3);
+        }
+        if lw.ends_with("due") || IO_WORDS.contains(&lw) {
+            return Some(n - 2);
+        }
+        // maniaco, cardiaca, austriache
+        if nv >= 4 && !lw.starts_with("ubriac") {
+            for e in ["iaco", "iaca", "iaci", "iache"] {
+                if lw.strip_suffix(e).is_some_and(|s| !s.ends_with(['c', 'g'])) {
+                    return Some(n - e.len());
+                }
+            }
+        }
+        for cl in ENCLITIC {
+            let Some(verb) = lw.strip_suffix(cl) else { continue };
+            let k = verb.chars().count();
+            // andiamocene; andandosene, dicendolo; aiutatemi, prendetevi
+            if ant.is_some() && verb.ends_with("iamo") {
+                return Some(k - 3);
+            }
+            if nv >= 3 && n > 5 && !ends(lw, &["tela", "tele"]) {
+                if ends(verb, &["ando", "endo"]) {
+                    return Some(k - 4);
+                }
+                if ends(verb, &["ate", "ete", "ite"]) {
+                    return Some(k - 3);
+                }
+            }
+            // andarsene, portarglielo, dormirsela
+            if cl.len() > 3 && ends(verb, &["ar", "ir"]) {
+                return Some(k - 2);
+            }
+            // vederlo, averne; prenderlo, esserci, mettertelo
+            if let Some(stem) = verb.strip_suffix("er").filter(|s| s.chars().any(is_v) && !NOT_CLITIC.contains(&lw)) {
+                if ere_piana(stem) {
+                    return Some(k - 2);
+                }
+                if ends(stem, ERE_STEMS) {
+                    if let Some(&p) = syl.iter().rev().find(|&&p| p + 2 < k) {
+                        return Some(p);
+                    }
+                }
+            }
+        }
+        // dammelo, fattela, vattene, diglielo
+        for pre in ["da", "fa", "di", "va", "sta", "rida", "rifa", "ridi", "riva", "rista"] {
+            let Some(rest) = lw.strip_prefix(pre) else { continue };
+            let two = |s: &str| ENCLITIC.contains(&s) && s.len() > 3;
+            let mut r = rest.chars();
+            if two(rest) || (r.next() == r.next() && two(&rest[rest.chars().next().map_or(0, char::len_utf8)..])) {
+                return Some(pre.len() - 1);
+            }
+        }
+        if ["zaino", "zaini", "daino", "daini", "daina", "traino", "traini", "traina", "trainano"].contains(&lw) {
+            return c.iter().position(|&x| x == 'a');
+        }
+        // periodo, miope, etiope, triade: the i before a vowel is stressed
+        if ["periodo", "periodi", "miope", "miopi", "etiope", "etiopi", "triade", "triadi", "miriade", "miriadi"].contains(&lw)
+            || ["inviano", "avviano", "deviano", "rinviano", "traviano", "sciano", "spiano"].contains(&lw)
+        {
+            return Some(n - 4);
+        }
+        // circuito, gratuito, fortuito, fluido
+        if ends(lw, &["circuito", "circuiti", "gratuito", "gratuita", "gratuiti", "gratuite", "fortuito", "fortuita", "fortuiti", "fortuite",
+            "fluido", "fluida", "fluidi", "fluide", "druido", "druidi"])
+        {
+            return Some(n - 4);
+        }
+        // consigliere, bersagliere (not togliere, scegliere, svegliere)
+        if lw.ends_with("gliere") && !ends(lw, &["ogliere", "scegliere", "svegliere"]) {
+            return Some(pen);
+        }
+        None
+    }
+
+    /// Stressed letter from the ending. Same sources as `by_word`.
+    fn by_ending(&self, c: &[char], lw: &str, syl: &[usize]) -> Option<usize> {
+        let pen = *syl.iter().rev().nth(1)?;
+        let ant = syl.iter().rev().nth(2).copied();
+        if let Some(ant) = ant {
+            if ends(lw, &["iscono", "iscano"]) {
+                return Some(ant);
+            }
+            let root = lw.strip_suffix("ano").unwrap_or("");
+            // causano, restaurano, applaudano
+            let after_au = root.trim_end_matches(|x: char| !matches!(x, 'a' | 'e' | 'i' | 'o' | 'u'));
+            let after_au = after_au.len() < root.len() && after_au.ends_with("au");
+            if PL3_NOT.contains(&lw) {
+                return Some(pen);
+            }
+            // partecipino, funzionino, colleghino, organizzino
+            if let Some(root) = lw.strip_suffix("ino") {
+                if PL3_INO.contains(&root) || ends(root, &["ion", "legh", "regh", "agh"]) || (root.ends_with("izz") && syl.len() > 3) {
+                    return Some(self.singular(c, lw, 'a').unwrap_or(ant));
+                }
+            }
+            if PL3_WORDS.contains(&lw) || PL3_ARE.contains(&root) {
+                return Some(self.singular(c, lw, 'a').unwrap_or(ant));
+            }
+            if ends(lw, PL3_ENDS) || after_au {
+                return Some(self.singular(c, lw, 'a').unwrap_or(ant));
+            }
+            // prendono, piacciono, scompaiono, vogliono (not ragiono, suono, abbandono)
+            if ONO_NOT.contains(&lw) {
+                return Some(pen);
+            }
+            let noun = lw.ends_with("uono")
+                || (lw.ends_with("iono") && !ends(lw, &["cciono", "gliono", "aiono", "oiono", "uciono", "iaciono"]));
+            if lw.ends_with("ono") && !noun {
+                return Some(self.singular(c, lw, 'e').unwrap_or(ant));
+            }
+            if ends(lw, SDR_ENDS) {
+                return Some(ant);
+            }
+        }
+        if ends(lw, PIANE_ENDS) || lw.ends_with("iano") {
+            return Some(pen);
+        }
+        let ant = ant?;
+        let stem = lw.strip_suffix(['a', 'e', 'i', 'o'])?;
+        if stem.ends_with("in") {
+            let sdr = ["ordin", "asin", "inguin"].contains(&stem) || (ends(stem, IN_SDR) && !stem.ends_with("cammin"));
+            return Some(if sdr { ant } else { pen });
+        }
+        // angolo, tavola, muscoli, ciondolo (not parola, viola, spagnolo, controllo)
+        if let Some(s) = stem.strip_suffix("ol") {
+            if ends(s, OLO) {
+                return Some(ant);
+            }
+        }
+        if stem.ends_with("id") {
+            return Some(if stem == "elid" || ends(stem, IDO_PIANE) { pen } else { ant });
+        }
+        if let Some(s) = lw.strip_suffix("ere") {
+            let iere = lw.ends_with("iere") && !["empiere", "adempiere", "riempiere", "compiere"].contains(&lw);
+            if !iere && ere_piana(s) {
+                return Some(pen);
+            }
+            if !iere && ends(s, ERE_STEMS) {
+                return Some(ant);
+            }
+        }
+        None
+    }
+
+    /// causano, inaugurano: the stressed letter of the singular the third person plural is made from (causa, inaugura).
+    fn singular(&self, c: &[char], lw: &str, last: char) -> Option<usize> {
+        let root = &lw[..lw.len() - 3];
+        // indichino, indica
+        let root = if last == 'a' { root.strip_suffix('h').unwrap_or(root) } else { root };
+        let sg = format!("{root}{last}");
+        let sc: Vec<char> = sg.chars().collect();
+        let vp: Vec<usize> = (0..sc.len()).filter(|&i| is_v(sc[i])).collect();
+        let (st, op, _) = self.lex_info(&sg);
+        Some(self.stress_pos(&sc, &sg, &vp, st, op == Some(false))).filter(|&p| p + 3 < c.len())
     }
 
     /// Third-person-plural present forms (ricordano, prendono, finiscono) are
@@ -1009,6 +1597,13 @@ impl Italian {
         };
         if !infs.iter().any(|i| l.contains(i)) {
             return None;
+        }
+        // the plural keeps the stress of the singular (inaugura, inaugurano; desidera, desiderano)
+        if !lw.ends_with("iscono") {
+            let last = if lw.ends_with("ano") { 'a' } else { 'e' };
+            if let Some(p) = self.singular(c, lw, last) {
+                return Some(p);
+            }
         }
         let syl: Vec<usize> = vp.iter().copied().filter(|&p| syllabic(c, p)).collect();
         if syl.len() >= 3 { Some(syl[syl.len() - 3]) } else { None }
@@ -1047,9 +1642,8 @@ impl Italian {
             return true;
         }
         let tail: String = c[sp..].iter().collect();
-        // viene, tiene, appartiene, contiene (but pieno/piene is closed)
-        if tail == "ene" && sp > 0 && c[sp - 1] == 'i' && !lw.starts_with("pien") {
-            return true;
+        if let Some(o) = quality_by_class(c, &lw, sp, &tail) {
+            return o;
         }
         // posto, risposto, proposta, imposte, rispose, propose: the p-os- participle family is closed
         if sp >= 2 && c[sp - 1] == 'p' && matches!(tail.as_str(), "osto" | "osta" | "osti" | "oste" | "ose") {
@@ -1305,23 +1899,96 @@ fn front_after(c: &[char], p: usize) -> bool {
 fn syllabic(c: &[char], p: usize) -> bool {
     let b = base(c[p]);
     let next_v = c.get(p + 1).map_or(false, |&x| is_v(x));
-    if !next_v || accented(c[p]) {
+    if accented(c[p]) {
         return true;
+    }
+    if !next_v {
+        // au eu ou before a consonant are falling diphthongs, the u is no syllable of its own (càusa, làurea, nèutro;
+        // Fornaciari 1882: "dittonghi distesi"), except in a few stems (paùra) and in -ùccio (reùccio)
+        let after_vowel = p > 0 && matches!(base(c[p - 1]), 'a' | 'e' | 'o');
+        return !(b == 'u' && after_vowel && p + 1 < c.len()) || hiatus_u(c, p);
     }
     match b {
         'i' => false,
-        // eu is a falling diphthong (Europa, neutro), au/ou keep the u (paura, pausa)
         'u' => p > 0 && base(c[p - 1]) == 'e',
         _ => true,
     }
+}
+
+/// Is the u at p the stressed second vowel of paura, baule, reuccio?
+fn hiatus_u(c: &[char], p: usize) -> bool {
+    let w: String = c.iter().collect();
+    let tail: String = c[p..].iter().collect();
+    tail.starts_with("ucci")
+        || HIATUS_U.iter().any(|h| w.find(h).is_some_and(|b| {
+            let k = w[..b].chars().count();
+            k <= p && p < k + h.len()
+        }))
+}
+
+fn ends(w: &str, list: &[&str]) -> bool {
+    list.iter().any(|e| w.ends_with(e))
+}
+
+/// Open (true) or closed e / o where a class decides it. Classes after Fornaciari 1882, part 1, chapter 2, paragraphs 4 to 17.
+fn quality_by_class(c: &[char], lw: &str, sp: usize, tail: &str) -> Option<bool> {
+    // abbandonano, funzionino; the 3rd person of -onare
+    if matches!(tail, "onano" | "onino") {
+        return Some(false);
+    }
+    if let Some(st) = lw.strip_suffix(|x: char| x.is_alphabetic()) {
+        let of = |list: &[&str]| list.iter().any(|e| st == *e || (e.len() > 4 && st.ends_with(e)));
+        if of(STEM_CLOSED) {
+            return Some(false);
+        }
+        if ends(lw, &["a", "e", "i", "o"]) && of(STEM_SDR) && !st.ends_with("vangel") {
+            return Some(true);
+        }
+    }
+    // signor(e), feroce, artefice (not benefici, malefici); volessimo (not pessimo)
+    let efice = matches!(tail, "efice" | "efici") && !ends(lw, &["benefici", "malefici", "venefici"]);
+    if tail == "or" || (sp >= 2 && matches!(tail, "oce" | "oci")) || efice || (tail == "essimo" && !lw.starts_with("pess")) {
+        return Some(false);
+    }
+    // avere, aver, vederci
+    if let Some(cl) = tail.strip_prefix("er") {
+        let stem: String = c[..sp].iter().collect();
+        if (cl.is_empty() || cl == "e" || ENCLITIC.contains(&cl)) && ere_piana(&stem) {
+            return Some(false);
+        }
+    }
+    // piede, siedono, pieno (the i of cielo, consigliera is only a spelling), not vecchietto, ateniese; the suffix -iere always
+    if c[sp] == 'e' && sp > 0 && c[sp - 1] == 'i' {
+        let silent = sp >= 2 && (matches!(c[sp - 2], 'c' | 'g') || (sp >= 3 && c[sp - 2] == 'l' && c[sp - 3] == 'g'));
+        let ese = sp >= 3 && matches!(tail, "ese" | "esi") && c[sp - 2] != 'h';
+        if (!silent && !ese && !tail.starts_with("ett") && !tail.starts_with("ezz")) || matches!(tail, "ere" | "eri" | "era" | "ero") {
+            return Some(true);
+        }
+    }
+    None
+}
+
+/// avere, vedere, possedere: a verb of the closed class in stressed -ére
+fn ere_piana(stem: &str) -> bool {
+    ERE_PIANE.iter().any(|e| stem == *e || (e.len() > 2 && stem.ends_with(e)))
+}
+
+/// Does the syllable of the vowel at p end in a consonant (a double one, or a cluster other than stop / f / v + l r)?
+fn closed_syllable(c: &[char], p: usize) -> bool {
+    let k: String = c[p + 1..].iter().take_while(|&&x| !is_v(x)).collect();
+    if p + 1 + k.chars().count() == c.len() || k.chars().count() < 2 {
+        return false;
+    }
+    let mut it = k.chars();
+    let (a, b, more) = (it.next().unwrap_or('#'), it.next().unwrap_or('#'), it.next().is_some());
+    let liquid = !more && matches!(a, 'b' | 'c' | 'd' | 'f' | 'g' | 'p' | 't' | 'v') && matches!(b, 'l' | 'r');
+    !liquid && !matches!(k.as_str(), "ch" | "gh" | "ph" | "th" | "chr" | "ghr" | "phr" | "chl")
 }
 
 fn spell(w: &str) -> String {
     // vowel-less tokens (tv, mp) are passed through; foreign letters and symbols are dropped
     w.chars().filter(|c| c.is_ascii_alphabetic()).collect()
 }
-
-pub fn join(_w: &mut [Out]) {}
 
 #[cfg(test)]
 mod tests {
@@ -1354,6 +2021,100 @@ mod tests {
         ] {
             assert_eq!(it.word(w), p, "{w}");
         }
+    }
+    /// `p`: the stress mark with its neighbours
+    fn at(w: &str, p: &str) {
+        let o = Italian::load(None).word(w);
+        assert!(o.contains(p), "{w}: {o}, wanted {p}");
+    }
+    #[test]
+    fn au_eu_are_falling_diphthongs() {
+        for (w, p) in [
+            ("causa", "kˈaʊ"), ("Laura", "lˈaʊ"), ("pausa", "pˈaʊ"), ("aula", "ˈaʊla"), ("auto", "ˈaʊto"), ("fauna", "fˈaʊ"),
+            ("Mauro", "mˈaʊ"), ("cauto", "kˈaʊ"), ("restauro", "restˈaʊ"), ("causano", "kˈaʊ"), ("pausano", "pˈaʊ"),
+            ("restaurano", "restˈaʊ"), ("inaugurano", "inˈaʊ"), ("inaugura", "inˈaʊ"), ("applaudono", "lˈaʊ"),
+            ("nausea", "nˈaʊ"), ("naufrago", "nˈaʊ"), ("causava", "zˈava"), ("astronauta", "nˈaʊ"),
+        ] {
+            at(w, p);
+        }
+        // the u is stressed
+        for w in ["paura", "paure", "baule", "bauli", "balaustra", "reuccio", "auguri", "centoundici"] {
+            at(w, "ˈu");
+        }
+        at("esaudiscono", "dˈisk");
+        at("impaurito", "rˈito");
+        for w in ["cocaina", "eroina", "proibito", "egoista", "ateismo"] {
+            at(w, "ˈi");
+        }
+        for w in ["zaino", "daini", "laico"] {
+            at(w, "ˈa");
+        }
+    }
+    #[test]
+    fn third_syllable_from_the_end() {
+        for (w, p) in [
+            ("lampada", "lˈam"), ("angelo", "ˈan"), ("principe", "prˈin"), ("diavolo", "djˈa"), ("singolo", "sˈi"),
+            ("distruggere", "strˈu"), ("smettere", "zmˈ"), ("aspettano", "aspˈ"), ("mandano", "mˈan"), ("finiscono", "nˈisk"),
+            ("chiederti", "kjˈ"), ("dammelo", "dˈam"), ("andarsene", "dˈar"), ("acido", "ˈa"), ("fragile", "frˈa"),
+            ("estraneo", "strˈa"), ("maniaco", "nˈi"), ("circuito", "kˈu"),
+        ] {
+            at(w, p);
+        }
+        // the stress stays on the last but one syllable
+        for (w, p) in [
+            ("lontano", "tˈano"), ("italiano", "ˈano"), ("abbandono", "dˈ"), ("vedere", "dˈere"),
+            ("consigliere", "ʎˈ"), ("divide", "vˈide"), ("parola", "rˈ"), ("cucina", "ʧˈina"), ("attacca", "tːˈakː"),
+            ("fantasia", "zˈia"), ("vederlo", "dˈ"), ("signor", "ɲˈ"), ("pacifica", "ʧˈi"),
+        ] {
+            at(w, p);
+        }
+    }
+    #[test]
+    fn plural_of_verbs_and_quality() {
+        for (w, p) in [
+            ("partecipano", "tˈeʧ"), ("partecipino", "tˈeʧ"), ("funzionino", "iˈonino"), ("complicano", "kˈ"), ("invitano", "vˈi"),
+            ("trovano", "trˈ"), ("Milano", "lˈa"), ("toscano", "kˈa"), ("americano", "kˈa"), ("capitano", "tˈa"), ("bambino", "bˈi"),
+            ("aver", "vˈer"), ("maggior", "ʤːˈor"), ("almeno", "mˈeno"), ("mettere", "mˈetː"), ("piede", "pjˈɛ"), ("vecchietto", "ˈetːo"),
+        ] {
+            at(w, p);
+        }
+    }
+    /// The letter in capitals carries the stress.
+    fn stressed_letter(words: &[&str]) {
+        let it = Italian::load(None);
+        for w in words {
+            let c: Vec<char> = w.to_lowercase().chars().collect();
+            let lw: String = c.iter().collect();
+            let vp: Vec<usize> = (0..c.len()).filter(|&i| super::is_v(c[i])).collect();
+            let want = w.chars().position(char::is_uppercase).unwrap();
+            assert_eq!(it.stress_pos(&c, &lw, &vp, None, false), want, "{w}");
+        }
+    }
+    /// Words the rules for -in-, -ol-, -ano, a verb with a pronoun, a dropped last vowel and au must leave alone
+    #[test]
+    fn words_no_stress_rule_may_touch() {
+        stressed_letter(&[
+            "cAmion", "sEnior", "Editor", "tUtor", "hOrror", "vIctor", "Igor", "omAr", "fIction", "fAshion",
+            "stAtion", "Union", "sEnsor", "hEctor", "rImini", "vagIna", "turbIna", "telefonIno", "selvaggIna",
+            "medicIna", "cucIna", "giardIno", "bambIno", "messaggIni", "mattIna", "gorgonzOla", "piazzOla",
+            "sorvOla", "consOla", "viOla", "pistOla", "spagnOla", "cortisOlo", "mentOlo", "piazzOle", "scuOla",
+            "teresIna", "sorpresIna", "regIna", "concErne", "cistErne", "ossErvi", "incErti", "concErti",
+            "supErni", "toscAno", "ocEano", "indiAno", "balzAno", "campAno", "gabbiAno", "metAno", "divAno",
+            "vulcAno", "sultAno", "nostrAno", "triggiAno", "celentAno", "mezzAno", "autOnomo", "monoUso",
+            "paUra", "fenIci", "uffIci", "sacrifIci", "amIci", "antIchi", "stupEndo", "stabilIto",
+            "prestabilIto", "uscIta", "altEro", "movIda", "condUce", "genocIdi",
+        ]);
+    }
+    #[test]
+    fn listed_stems_and_verbs() {
+        stressed_letter(&[
+            "cUlmina", "contAmina", "gErmina", "disAmina", "grAndine", "rOndine", "mAcina", "riOrdina", "Udine",
+            "Acino", "rIdersi", "rAdersi", "rOdersi", "tOrcersi", "discUterne", "prEmerlo", "invAderlo",
+            "distInguersi", "lavOrano", "consIderano", "trOvano", "aspEttano", "Indicano", "consIgliano",
+            "cAmbiano", "stUdiano", "Indichino", "vAlvola", "prezzEmolo", "stImolo", "capEzzolo", "tOllerano",
+            "Ospitano", "rEcitano", "dAvano", "adOttano", "Obbligano", "nAvigano", "cOllocano", "allAgano",
+            "Inquinano", "Educano", "astrOnomi",
+        ]);
     }
     /// FIXED is read by binary search: an entry out of order is silently never found
     #[test]

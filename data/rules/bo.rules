@@ -6,8 +6,16 @@
 // numbers https://en.wikipedia.org/wiki/Tibetan_numerals. The order from 10 000 on (ཁྲི་གཉིས) and the words for the decimal point,
 // the minus sign and the symbols come from no source that was opened and need a native check.
 // Notation: tones after the syllable: ˥˥ and ˩˨, before a lost or glottal stop or s ˥˨ and ˩˧˨; ʔ for final ག.
-// Not shown by the spelling: where a word ends. Each syllable is read by itself, so what happens inside a word (the
-// second syllable high and without aspiration, vowel harmony) is not there.
+// Words of two syllables: Kuo-ming Sung and Lha Byams Rgyal, "Colloquial Lhasa Tibetan" (draft), lesson 4, "Beyond the Syllable",
+// https://www.lawrence.edu/fast/sungk/Lhasa_L4new-2010.pdf (copy on web.archive.org): the first syllable has a level tone, high or low as it is
+// spelled, the second a high one, level or falling; the second loses its aspiration. The same: Shirai Satoko on the -b- between two
+// syllables in Lhasa (Kyoto University repository 2433/88011), and "Central Tibetan (Lhasa)", Journal of the IPA. The numbers 11 14 15 19 40 with the
+// consonants heard between their syllables are from these three; 50 is made as 40.
+// Not shown by the spelling: where a word ends. Two syllables between case particles, shads or spaces are taken for a word, four for two
+// words. The rising tone of a long second syllable after a low one, vowel harmony are not there.
+// The nasals between syllables ("leftward liaison", 4.3.3 there, from མ འ ལ) and the short vowel before a lost ད or ས, whose tones are the short
+// ones (4.1.1): i e; ɛ ø y are written long everywhere, for the
+// word list has no short form of them.
 name = Tibetan
 alias = bod tib bo-cn
 script = Tibt
@@ -30,9 +38,27 @@ P = གཅ གཉ གཏ གད གན གཙ གཞ གཟ གཡ གཤ གས
 // low register by itself, and low also after a silent letter
 LO = ག ང ཇ ཉ ད ན བ མ ཛ ཝ ཞ ཟ འ ཡ ར ལ
 VL = ག ཇ ད བ ཛ ཞ ཟ
+// aspirates and the plain letters of the same place
+AS = ཁ ཆ ཐ ཕ ཚ
+PL = ཀ ཅ ཏ པ ཙ
 V = A ི ུ ེ ོ
+// case particles and conjunctions, which stand outside the word before them; the same before the end of the syllable
+PT = གི ཀྱི གྱི གིས ཀྱིས གྱིས ལ ནས ལས དང དུ ཏུ ཀྱང ཡང ནི
+PE = གི་ ཀྱི་ གྱི་ གིས་ ཀྱིས་ གྱིས་ ལ་ ནས་ ལས་ དང་ དུ་ ཏུ་ ཀྱང་ ཡང་ ནི་ གི། ཀྱི། གྱི། གིས། ཀྱིས། གྱིས། ལ། ནས། ལས། དང། དུ། ཏུ། ཀྱང། ཡང། ནི།
 // how a syllable can end
-E = a i u e o aː iː uː yː eː øː oː ɛː ĩ ỹ ẽ ø̃ ɛ̃ ŋ m p ʔ
+E = a i u e o aː iː uː yː eː øː oː ɛː ĩ ỹ ẽ ø̃ ɛ̃ ŋ m n p ʔ
+
+[text]
+// མི་འདུག is said as one word (Sung and Lha Byams Rgyal, 4.3.3)
+མི་འདུག > མི༷འདུག / ~{letter}_~{letter}
+// Two syllables that stand alone, or between case particles, shads and spaces, are one word, and four are two words of two; so is a
+// syllable with the nominal ending པ པོ བ བོ མོ. The tsheg inside a word becomes the sign ༷
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+~(་{PT})_~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+~(་{PT})_~{PE}{letter}+་~{PE}{letter}+་~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+(་|༷){letter}+་{letter}+~(་{PT})_~{PE}{letter}+་?(#|།|༑|{space}|་{PT}(་|།|༑|{space}|#))
+// the genitive འི ends a word (རྒྱ་མཚོའི་ངོས)
+་ > ༷ / (#|།|༑|{space}|་{PT}་|འི་){letter}+~(་{PT})_~{PE}{letter}+འི་
+་ > ༷ / {letter}_(པ|པོ|བ|བོ|མོ)(འི|ར|ས)?(་|།|༑|{space}|#)
 
 [pre]
 (་|༌|ཿ|༔) > 0
@@ -52,38 +78,56 @@ E = a i u e o aː iː uː yː eː øː oː ɛː ĩ ỹ ẽ ø̃ ɛ̃ ŋ m p ʔ
 འི > Y / {*}_
 འུ > W / {*}_
 འོ > O / {*}_
-འ > 0 / {*}_(ང|མ)#
+འ > 0 / {*}_(ང|མ)(#|༷)
 // the vowel that is not written
 0 > A / {S}_~{SU}
-0 > A / #{B}_#
-0 > A / #{B}_[YWO]
-0 > A / #{B}{B}_[YWO]
-0 > A / #{B}_{B}#
-0 > A / #(བ|མ)_(ག|ང)ས#
-0 > A / #{P}_{B}{B}?#
-0 > A / #{B}_{B}{B}#
+0 > A / (#|༷){B}_(#|༷)
+0 > A / (#|༷){B}_[YWO]
+0 > A / (#|༷){B}{B}_[YWO]
+0 > A / (#|༷){B}_{B}(#|༷)
+0 > A / (#|༷)(བ|མ)_(ག|ང)ས(#|༷)
+0 > A / (#|༷){P}_{B}{B}?(#|༷)
+0 > A / (#|༷){B}_{B}{B}(#|༷)
 0 > A / {B}_ཱ
 ཱ > 0
+// Inside a word the silent མ འ ལ before a stop is heard as a nasal at the end of the syllable before it, when that one ends in a vowel or a
+// silent ད ས ལ (དགའ་ལྡན kan-, བོད་ལྗོངས pʰø̃-). འ before an aspirate is not heard in the list (གཟའ་འཁོར). The signs ༸ and ༺
+// stand for the nasal, m from མ (ཨ་མདོ ʔam-) and n from the others, ŋ before k (ས་འགུལ saŋ-)
+མ > ༺X / {V}[དསལའ]?༷_[ཇདཛཆཐཚ]
+མ > ༸X / {V}[དསལའ]?༷_[གཁ]
+འ > ༸X / {V}[དསལའ]?༷_[གཇདབཛ]
+ལ > ༸X / {V}[དསལའ]?༷_[ྐྒྕྗྟྡྤྦ]
 // superscripts, then prefixes
-(ར|ལ|ས) > X / #{B}?_{R}
+(ར|ལ|ས) > X / (#|༷){B}?_{R}
 {R} > {RB} / X_
-(ཀ|ག|བ|ར|ས) > X / #{B}?_ླ
-དབྱ > Xཡ / #_
-དབ > XཨA / #_[ིེོུ]
-དབ > Xཝ / #_
-[གདབམའ] > X / #_(X|{B})
+(ཀ|ག|བ|ར|ས) > X / (#|༷){B}?_ླ
+དབྱ > Xཡ / (#|༷)_
+དབ > XཨA / (#|༷)_[ིེོུ]
+དབ > Xཝ / (#|༷)_
+[གདབམའ] > X / (#|༷)_(X|{B})
 X > 0 / _X
 X > 0 / X_
 ླ > ལ / X_
 A > 0 / _[ིེོུ]
 // silent suffixes
-ད > 0 / [ནརལ]_#
-འ > 0 / {V}_#
-ས > 0 / [གབ]_#
-ས > F / [ངམ]_#
-0 > F / {V}[གདབས]_#
+ད > 0 / [ནརལ]_(#|༷)
+འ > 0 / {V}_(#|༷)
+ས > 0 / [གབ]_(#|༷)
+ས > F / [ངམ]_(#|༷)
+0 > F / {V}[གདབས]_(#|༷)
 ྭ > 0
+F?༷༸ > ༸༷
+F?༷༺ > ༺༷
+// the ending བ བོ inside a word is wa wo
+བ > ཝ / ༷_(A|ོ)(#|༷)
+བ > ཝ / ༷_AY(#|༷)
+བ > ཝ / ༷_A[རF](#|༷)
 // register
+// inside a word a syllable after the first is high, and a low stop there has no aspiration (X)
+0 > HX / ༷_{VL}
+0 > H / ༷_~[HL]
+// the aspirates lose their aspiration there as well (ཁ་ཆུ kʰa˥˥tɕu˥˥)
+{AS} > {PL} / ༷HX?_
 0 > H / #_ལྷ
 0 > L / #_{LO}
 0 > L / #_X{VL}
@@ -94,6 +138,7 @@ H > 1
 L > 2
 F > 3
 X > 0
+༷ > ·
 ཀ > k
 ཁ > kʰ
 ག > kʰ
@@ -169,9 +214,11 @@ Aང > aŋ
 ེང > eŋ
 ོང > oŋ
 A(ད|ས|ལ) > ɛː
-ི(ད|ས|ལ|ར) > iː
+ི(ད|ས) > i
+ི(ལ|ར) > iː
 ུ(ད|ས|ལ) > yː
-ེ(ད|ས|ལ|ར) > eː
+ེ(ད|ས) > e
+ེ(ལ|ར) > eː
 ོ(ད|ས|ལ) > øː
 Aར > aː
 ུར > uː
@@ -191,6 +238,13 @@ Aམ > am
 ུམ > um
 ེམ > em
 ོམ > om
+༸ > n
+༺ > m
+A(ད|ས|ལ)[༸༺] > ɛ̃
+ི(ད|ས|ལ)[༸༺] > ĩ
+ུ(ད|ས|ལ)[༸༺] > ỹ
+ེ(ད|ས|ལ)[༸༺] > ẽ
+ོ(ད|ས|ལ)[༸༺] > ø̃
 AY > ɛː
 ིY > iː
 ུY > yː
@@ -209,12 +263,17 @@ AO > ao
 
 
 [post]
+n > m / _·[123]p
+n > ŋ / _·[123](k|c)
 // the tone goes behind the syllable
-3 > ˥˨ / #1{*}*_#
+// inside a word the falling tones are left to the last syllable
+3 > 0 / _·
+3 > ˥˨ / 1{*}*_#
 3 > ˩˧˨ / #2{*}*_#
-0 > ˥˥ / #1{*}*{E}_#
-0 > ˩˨ / #2{*}*{E}_#
-[123] > 0
+0 > ˥˥ / ·1{*}*{E}_(#|·)
+0 > ˥˥ / #1{*}*{E}_(#|·)
+0 > ˩˨ / #2{*}*{E}_(#|·)
+[123·] > 0
 
 [words]
 // the nominal ending (ཟླ་བ, བདེ་བ) and its cases; the noun བ 'cow' is rare
@@ -244,22 +303,25 @@ none
 7: བདུན
 8: བརྒྱད
 9: དགུ
-10: བཅུ[ >>]
-15: བཅོ >>
-16: བཅུ >>
-18: བཅོ >>
-19: བཅུ >>
-20: ཉི ཤུ[ རྩ >>]
-30: སུམ ཅུ[ སོ >>]
-40: བཞི བཅུ[ ཞེ >>]
-50: ལྔ བཅུ[ ང >>]
-60: དྲུག ཅུ[ རེ >>]
-70: བདུན ཅུ[ དོན >>]
-80: བརྒྱད ཅུ[ གྱ >>]
-90: དགུ བཅུ[ གོ >>]
+10: བཅུ
+11: བཅུག༷གཅིག
+12: བཅུ༷>>
+14: བཅུབ༷བཞི
+15: བཅོན༷ལྔ
+16: བཅུ༷>>
+18: བཅོ༷>>
+19: བཅུར༷དགུ
+20: ཉི༷ཤུ[ རྩ༷>>]
+30: སུམ༷ཅུ[ སོ༷>>]
+40: བཞིབ༷བཅུ[ ཞེ༷>>]
+50: ལྔབ༷བཅུ[ ང༷>>]
+60: དྲུག༷ཅུ[ རེ༷>>]
+70: བདུན༷ཅུ[ དོན༷>>]
+80: བརྒྱད༷ཅུ[ གྱ༷>>]
+90: དགུ༷བཅུ[ གོ༷>>]
 100: བརྒྱ[ དང >>]
-200: <%times< བརྒྱ[ དང >>]
-1000: <%times< སྟོང[ >>]
+200: <%times<༷བརྒྱ[ དང >>]
+1000: <%times<༷སྟོང[ >>]
 10000: ཁྲི <<[ >>]
 100000: འབུམ <<[ >>]
 1000000: ས ཡ <<[ >>]
@@ -278,3 +340,10 @@ none
 + = སྣོན
 $ = ཨ སྒོར
 € = ཡུ རོ
+
+[units]
+// words: Wiktionary, the translations of kilometre, centimetre, kilogram, gram
+km = སྤྱི༷ལེ
+cm = ལི༷སྨིད
+kg = ཀི༷ལོ
+g = གྷ༷རམ

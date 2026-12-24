@@ -1,0 +1,57 @@
+# Korean (ko). `{}` = place of the number; {a} {b} = the first and the second number where the order turns round. The numbers are Sino-Korean. CLDR = CLDR 48 ko.xml; kowiki = Korean Wikipedia (articles named, and the first part of the dump 2026-12).
+pm	플러스마이너스		CLDR annotation; kowiki 플러스마이너스 기호
+ge	{} 이상	said after the number; between two numbers in a formula: "a는 b보다 크거나 같다"	CLDR annotation 이상; kowiki 부등식 (table of readings)
+le	{} 이하	said after the number; in a formula "a는 b보다 작거나 같다"	CLDR annotation 이하; kowiki 부등식
+gt	{} 초과	said after the number; in a formula "a는 b보다 크다"	CLDR annotation 초과; kowiki 부등식
+lt	{} 미만	said after the number; in a formula "a는 b보다 작다"	CLDR annotation 미만; kowiki 부등식
+ne	같지 않음	in a formula "a와 b는 같지 않다"	CLDR annotation; kowiki 부등식
+approx	약	before the number	kowiki "약 80가지"
+times	곱하기		program
+times_dim	곱하기	no example with the word found: doubtful	program (×)
+div	나누기		program
+eq	이퀄	the text keeps the sign; CLDR 같음	program
+plus	플러스	the text keeps the sign; CLDR 더하기	program
+minus	마이너스		kowiki "마이너스 1 이하"
+minus_temp	영하 {}	extra key: "영하 12도"	kowiki "섭씨 영하 10도"
+hash	샵	also 우물정자	kowiki 번호 기호
+percent	퍼센트		program
+permille	퍼밀		kowiki 퍼밀; CLDR annotation 천분율
+degc	섭씨 {}도	which is common too	CLDR units
+degf	화씨 {}도		CLDR units
+deg	도		CLDR annotation
+at	골뱅이	앳 is the English reading	kowiki 골뱅이표; en.wiktionary 골뱅이
+amp	앤드	the text keeps the sign	program
+slash	슬래시	in src/codes.rs already	CLDR annotation
+underscore	언더바	in src/codes.rs already; CLDR 밑줄	program
+dot	점	in web addresses 닷	CLDR annotation; program
+dot_web	닷	extra key	kowiki "조선닷컴"
+dash	-	silent	
+colon_scale	{b}분의 {a}	1:25,000 = 이만오천분의 일	kowiki 축척: "1/10,000 또는 1:10,000, 1만분의 1"
+colon_score	대	3-2 is read with 에서	kowiki "1대 0으로 승리"
+range	{}에서 {}		kowiki "280에서 290 사이"
+range_date	{}부터 {}까지		kowiki "1963년부터 1967년까지"
+sq2	제곱미터		CLDR units
+cube	세제곱미터		CLDR units
+decimal	점		program
+thousands	,		CLDR numbers ko (root)
+date_order	mdy	with a year first: ymd. 23/09 is not a Korean date	CLDR dates ko
+date_form	[{year}년 ]{month} {d}일	9/23 without a cue is read as a fraction	CLDR dates ko
+months	일월;이월;삼월;사월;오월;유월;칠월;팔월;구월;시월;십일월;십이월	유월 and 시월 are irregular	program
+weekdays	월=월요일;화=화요일;수=수요일;목=목요일;금=금요일;토=토요일;일=일요일	(월) alone is not expanded	CLDR dates ko
+time_full	{h}시	native hours 1-12	program
+time_form	{h}시 {m}분		CLDR dates ko (h시 m분)
+time_zero	영시 {m}분		program
+hour_word	시		CLDR dates ko
+duration_form	{h}시간 {m}분		CLDR units ko (root)
+half	이분의 일	also 절반	program
+quarter	사분의 일		program
+threequarter	사분의 삼		program
+number_abbr	No.=넘버;№=넘버		
+abbr	㈜=주식회사;(주)=주식회사;Dr.=닥터		ordinary words of the language: confirm
+million_abbr	bn=십억;M=백만	the number itself changes: 3.5bn = 삼십오억, 1.5M = 백오십만	arithmetic; CLDR numbers ko (만, 억)
+ext_said	unknown		
+range_cue	쪽;페이지;장;조	the words follow the numbers	ordinary words of the language
+ratio_cue	비율;축척;비		kowiki 축척, 비 (수학)
+date_cue	-		
+time_cue	오전;오후;새벽;밤		ordinary words of the language
+section	단락	the word for § before a number	CLDR annotations ko

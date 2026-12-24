@@ -1,0 +1,115 @@
+// Ata or Pele-Ata (West New Britain, Papua New Guinea), the spelling of the New Testament.
+// Sources: XPF Corpus, "Pele-Ata" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (C. and K. Hashimoto and N. Kume 2003: each letter with its sound, allophones, glides); Wikipedia "Ata language" (the same);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Pele-Ata" (P. and L. McIlwain: number words in IPA).
+// a is ɑ, e ɛ, v β, x a velar fricative (ɣ between vowels), ng ŋ, double vowels are long, the apostrophe is ʔ. s before i is ɕ. i and u at the start of a word before o or a are j and w;
+// inside a word a j or w is heard between i or u and o or a. Stress is not described there: none is marked.
+// Numbers: decimal, six to nine are "five and" (muxatela); ten as the Bible spells it (mavulovexa).
+name = Pele-Ata
+alias = ata pele-ata peleata wasi uase
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > ɑ
+aa > ɑː
+e > ɛ
+ee > ɛː
+i > i
+i > j / #_[ao]
+i > ij / _[ao]
+ii > iː
+o > o
+oo > oː
+u > u
+u > w / #_[ao]
+u > uw / _[ao]
+uu > uː
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+s > ɕ / _i
+t > t
+v > β
+x > x
+x > ɣ / {V}_{V}
+ʻ > ʔ
+j > i
+w > u
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+q > k
+r > ɾ
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: vile
+2: tamei
+3: tatalu
+4: tamiꞌa
+5: taꞌuve
+6/5: muxatela >>
+7/5: muxatela >>
+8/5: muxatela >>
+9/5: muxatela >>
+10: mavulovexa[ mo >>]
+20: mavulovexa <<[ mo >>]
+100: mavulovexa mavulovexa[ mo >>]
+200: anteti <<[ mo >>]
+1000: tausen[ mo >>]
+2000: tauseni <<[ mo >>]
+1000000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

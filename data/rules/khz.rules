@@ -1,0 +1,47 @@
+// Keapara (Keopara, Kalo, Aroma; Central Province, Papua New Guinea).
+// Source: https://en.wikipedia.org/wiki/Keapara_language, read 2026-12-23: the phonemes of the Kalo dialect. The letters of the published texts match them: g is the only velar
+// fricative ɣ (there is no ɡ in the inventory), v v, r ɾ, kw kʷ. No page has a table of letters.
+// The uvular q qʷ of Kalo have no letter of their own in the texts, k kw may stand for them there. b d f h s stand in names and loans.
+// Two equal vowels are read as two. No stress is described.
+// Numbers: Numeralbank, Keapara has 1 to 100, 200 and 1000, but no zero and nothing on how a hundred is joined to the rest: digits are read in English (our choice, no source for the language says so).
+name = Keapara
+alias = keopara kerepunu
+script = Latn
+numbers = tpi
+status = unmeasured
+thousands = ,
+
+[map]
+a > a
+b > b
+c > k
+ch > t͡ʃ
+d > d
+e > e
+f > f
+g > ɣ
+h > h
+i > i
+j > d͡ʒ
+k > k
+kw > kʷ
+l > l
+m > m
+n > n
+ng > ŋɡ
+o > o
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+u > u
+v > v
+w > w
+x > ks
+y > j
+z > z
+[-‑] > 0
+
+[stress]
+none

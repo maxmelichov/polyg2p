@@ -1,0 +1,154 @@
+// Marba (Azumeina; Chad), Latin alphabet as in the books since 2014, and the older spellings b' d' tch dj.
+// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Marba_(langue), "Les développements actuels dans l'orthographe": table of the consonant letters by kind of sound (hl ɬ, zl ɮ, ɓ ɗ, tch → c, ndj nd͡ʒ, ŋ "pronounced in various ways, ŋ or ŋɡ"), tilde for nasal vowels; https://fr.wikipedia.org/wiki/Alphabet_national_du_Tchad:
+// the values of the letters of the national alphabet of 2009 (c t͡ʃ, j d͡ʒ, ə, ɨ).
+// The page is not sure about ɦ; ɦ is read. ng is ŋɡ before a vowel and ŋ elsewhere, as the page has it for the old spelling. In the spelling before 2000 the diaeresis marks the long vowels and the circumflex the nasal ones. ʼ keeps two vowels apart.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Marba.htm (A. Melis), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. yám after a hundred or thousand is our guess, made after the teens.
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Marba
+alias = azumeina azumeina-marba
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+LV = a e ɛ ə i ɨ o ɔ u ã ẽ ĩ õ ũ á é í ó ú à è ì ò ù ā ē ī ō ū
+
+[pre]
+b[’'] > ɓ
+d[’'] > ɗ
+[’'] > ʼ / {LV}_{LV}
+ng > ŋg / _{LV}
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+e > e
+ɛ > ɛ
+ə > ə
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ɨ > ɨ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+nj > nd͡ʒ
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+v > v
+w > w
+y > j
+z > z
+aa > aː
+ee > eː
+ɛɛ > ɛː
+əə > əː
+ii > iː
+ɨɨ > ɨː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+hl > ɬ
+zl > ɮ
+ɦ > ɦ
+ndj > nd͡ʒ
+dj > d͡ʒ
+tch > t͡ʃ
+ŋg > ŋɡ
+ng > ŋ
+ä > aː
+ë > eː
+ö > oː
+ü > uː
+â > ã
+ê > ẽ
+î > ĩ
+ô > õ
+û > ũ
+ï > iː
+ã > ã
+ẽ > ẽ
+ĩ > ĩ
+õ > õ
+ũ > ũ
+ə̃ > ə̃
+ʼ > 0
+á > a˥
+ā > a˧
+à > a˩
+é > e˥
+ē > e˧
+è > e˩
+ə́ > ə˥
+ə̄ > ə˧
+ə̀ > ə˩
+í > i˥
+ī > i˧
+ì > i˩
+ɨ́ > ɨ˥
+ɨ̄ > ɨ˧
+ɨ̀ > ɨ˩
+ó > o˥
+ō > o˧
+ò > o˩
+ú > u˥
+ū > u˧
+ù > u˩
+ã́ > ã˥
+ã̄ > ã˧
+ã̀ > ã˩
+ẽ́ > ẽ˥
+ẽ̄ > ẽ˧
+ẽ̀ > ẽ˩
+ĩ́ > ĩ˥
+ĩ̄ > ĩ˧
+ĩ̀ > ĩ˩
+ṍ > õ˥
+ȭ > õ˧
+õ̀ > õ˩
+ṹ > ũ˥
+ũ̄ > ũ˧
+ũ̀ > ũ˩
+
+[stress]
+none
+
+[num]
+%spellout
+1: tù
+2: mbà
+3: ɦìndí
+4: fíɗí
+5: vàhl
+6: kàragàyà
+7: sìdìzìyá
+8: klàvàndì
+9: zlèèŋà
+10: dògò[ yám >>]
+20: dòk <<[ yám >>]
+100: kís[ yám >>]
+200: kís <<[ yám >>]
+1000: sák[ yám >>]
+2000: sák <<[ yám >>]
+10001: =%none=
+11000/1000: sák <<

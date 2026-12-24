@@ -1,0 +1,118 @@
+// North-East Ambae (Ambae, Vanuatu), the mission spelling, in which g is k, k is ŋɡ and q is ŋɡʷ.
+// Source: C. Hyslop, The Lolovoli dialect of the North-East Ambae language, Vanuatu (2001, Pacific Linguistics 515), §2.3 orthography, §2.4 sounds, §2.6.2 stress.
+// r is mostly a tap (ɾ). b is mb, d nd (texts also write mb nd, read the same), v β, ng ŋ (older n with a bar), mw labialised, j tʃ in loans (§2.8.1). Stress on the last syllable but one.
+// Not in the spelling: the last vowel of many words is not pronounced in connected speech; it is written here as spelt.
+// Numbers: §4.9 and table 4.25 of the same book (forms used before and after nouns), domwagi "plus" before units, avigi before what follows a hundred or thousand.
+// Zero is Bislama siro.
+name = East Ambae
+alias = lolovoli northeast-ambae aoba omba
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > m b
+mb > m b
+d > n d
+nd > n d
+g > k
+h > h
+k > ŋ ɡ
+l > l
+m > m
+mw > mʷ
+m̃ > mʷ
+m̄ > mʷ
+n > n
+n̄ > ŋ
+ng > ŋ
+q > ŋ ɡʷ
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > t͡ʃ
+p > p
+x > k s
+y > j
+z > z
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: gatawale
+2: gairue
+3: gaitolu
+4: gaivesi
+5: gailime
+6: gaiono
+7: gaibitu
+8: gaiwelu
+9: gaisiwo
+10: hangavulu[ domwagi >>]
+20: ngavulu <<[ domwagi >>]
+100: vudolue[ avigi >>]
+200: vudolue <%v<[ avigi >>]
+1000: teri[ avigi >>]
+2000: teri <%v<[ avigi >>]
+1000000: =%none=
+%v
+1: vagatigale
+2: vagarue
+3: vagatolu
+4: vagavesi
+5: vagalime
+6: vagaono
+7: vagabitu
+8: vagawelu
+9: vagasiwo
+10: vagahangavulu[ domwagi >%card>]
+20: vagangavulu <%card<[ domwagi >%card>]
+100: vaga=%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

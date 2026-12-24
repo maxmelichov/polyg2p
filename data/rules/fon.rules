@@ -1,0 +1,180 @@
+// Fon (Fɔngbe; Benin), alphabet of the national languages of Benin.
+// Sources: Wikipedia "Fon language" (phonemes, alphabet with sounds, tone marks); French Wikipedia "Fon (langue)" (nasal vowels, en on = ɛ̃ ɔ̃);
+// Wikipedia "Gbe languages" (nasal vowels after nasal consonants).
+// Ordinary text marks tone on a few words only; a written mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex, ˧ macron), nothing is guessed.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Fon-Gbe", without the tones: 5, 10, 15, 20, 30, 40 = kan,
+// 200 = afɔ are the counting units, nukun adds 1 to 4.
+// 0 and the numbers above 3,000 are read in French; this is our choice, no source for the language says so.
+name = Fon
+alias = fongbe fon-bj
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+NV = a ɛ i ɔ u e o
+NP = ã ɛ̃ ĩ ɔ̃ ũ ɛ̃ ɔ̃
+AV = a ɛ i ɔ u
+AP = ã ɛ̃ ĩ ɔ̃ ũ
+// consonants that may follow a syllable-final n; not y, which makes ny
+K = b c d ɖ f g ɣ h j k l m n ŋ p r s t v ʋ w x z ʒ
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+[đð] > ɖ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+['’ʼ] > 0
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+// Vn is a nasal vowel; so is a vowel after m n ny (Capo: a nasal consonant is always followed by a nasal vowel)
+{NV} > {NP} / _{T}*n# | _{T}*n{K}
+{AV} > {AP} / [mn]_ | ny_
+n > 0 / {V}{T}*_# | {V}{T}*_{K}
+n > n̩ / _{T} | #_# | #_{K}
+m > m̩ / _{T} | #_[bp]
+m > m
+n > n
+ny > ɲ
+b > b
+c > t͡ʃ
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > ɣ
+hw > ɣʷ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+p > p
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > x
+xw > xʷ
+y > j
+// y before a nasal vowel is ɲ
+y > ɲ / _{NV}{T}*n# | _{NV}{T}*n{K}
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: ɖokpo
+2: we
+3: atɔn
+4: ɛnɛ
+5: atɔɔn
+6: ayizɛn
+7: tɛnwe
+8: tantɔn
+9: tɛnnɛ
+10: wo[ >>]
+15: afɔtɔn
+16/5: afɔtɔn nukun >>
+20: ko
+21: ko >%add>
+30: gban
+31: gban >%add>
+40/40: kan <%k<[ >%r>]
+80/40: kan <<[ >%r>]
+200/200: afɔ <%k<[ >%r>]
+400/200: afɔ <<[ >%r>]
+3001: =%none=
+%k
+1: ɖe
+2: =%spellout=
+%r
+1: =%add=
+10: =%spellout=
+%add
+1: nukun =%spellout=
+5: atɔɔn
+6/5: atɔɔn >>
+
+[symbols]
+& = kpo
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

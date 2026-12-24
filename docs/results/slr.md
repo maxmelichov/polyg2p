@@ -16,3 +16,7 @@ which only some authors write, and reads `ʝ` as the affricate `d͡ʑ` of the ph
 
 Known gaps: medial d and g vary between voiced and voiceless; the pinyin-based spelling of the Mengda dialect is not read. The words for ordinals
 and decimals were not found in the sources, so ordinals are not read.
+
+2026-12-23: the development errors were read again (91 of 475 words of the seen part); no rule was changed. About ten entries give only the stem of a verb for its infinitive (`solağusı` sola,
+`dadığusı`), a dozen write a voiced b d g at the start or a voiceless one inside where most write the opposite (`bel`, `baldur`), nine have u for ü, and the suffix -qusı -güsi after a
+voiceless consonant is q k in half of the entries and ʁ ɣ in the other half (`basqusı`, `daşqusı`). None of these follows from the spelling or a published rule.

@@ -1,0 +1,139 @@
+// San Juan Colorado Mixtec (Oaxaca, Mexico).
+// h = [ʔ]; ts = [t͡s]; ty = [tʲ]; ny = [ntʲ]; x = [ʃ]; ɨ; mb nd begin with a nasal; c qu = [k]; v = [β]. A final n makes the vowels of the last syllables nasal, also across h.
+// Vowels after m n ñ are nasal up to the next consonant that is not h: not written, added here.
+// Tone: acute = high, a line below (grave in the dictionary) = low, no mark = middle or not marked: no sign is given for that.
+// Hidden: stress, on the first vowel of the two-part root, which the spelling does not show: no mark. Some speakers say [t͡ʃ] for ts. b f g k ll z only in loans.
+// Sources: Oto-Manguean Inflectional Class Database (University of Surrey), "San Juan Colorado Mixtec", Orthography (the letters of the dictionary with their sounds: n
+// nasality, h ʔ, x ʃ, y j, ñ ɲ, c qu k, ty, ny = n and ty, v b, three tones); S. Stark, A. Johnson and F. Lorenzo, "Diccionario mixteco de San Juan Colorado" (Instituto Lingüístico de Verano 1986; in Spanish: grammar, chapter on the sounds; the
+// numerals 1 to 100).
+// Numerals: by twenties; "cientu" and "mil" are Spanish (hundreds above one and thousands are built on the Spanish pattern, not given in the source). 0 and the numbers from a million are read in Spanish.
+name = San Juan Colorado Mixtec
+alias = mixteco-colorado mjc-mx
+script = Latn
+numbers = es-419
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú a̱ e̱ i̱ o̱ u̱
+V = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+T = ˥ ˩
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+̲ > ̱
+à > a̱
+è > e̱
+ì > i̱
+ò > o̱
+ù > u̱
+
+[map]
+a > a
+á > a˥
+a̱ > a˩
+an > ã / _#
+án > ã˥ / _#
+a̱n > ã˩ / _#
+e > e
+é > e˥
+e̱ > e˩
+en > ẽ / _#
+én > ẽ˥ / _#
+e̱n > ẽ˩ / _#
+i > i
+í > i˥
+i̱ > i˩
+in > ĩ / _#
+ín > ĩ˥ / _#
+i̱n > ĩ˩ / _#
+o > o
+ó > o˥
+o̱ > o˩
+on > õ / _#
+ón > õ˥ / _#
+o̱n > õ˩ / _#
+u > u
+ú > u˥
+u̱ > u˩
+un > ũ / _#
+ún > ũ˥ / _#
+u̱n > ũ˩ / _#
+ɨ > ɨ
+ɨ́ > ɨ˥
+ɨ̱ > ɨ˩
+ɨn > ɨ̃ / _#
+ɨ́n > ɨ̃˥ / _#
+ɨ̱n > ɨ̃˩ / _#
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéíɨ]
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíɨ]
+q > k
+r > ɾ
+r > r / #_
+rr > r
+s > s
+t > t
+v > β
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > 0
+- > 0
+cu > kw / _{v}
+h > ʔ
+ny > ntʲ
+ts > t͡s
+ty > tʲ
+
+[post]
+{V} > {N} / m_ | n_ | ɲ_
+{V} > {N} / {N}_ | {N}{T}_ | {N}ʔ_ | {N}{T}ʔ_
+{V} > {N} / {N}_ | {N}{T}_ | {N}ʔ_ | {N}{T}ʔ_
+{V} > {N} / _{T}?ʔ?{N}{T}?#
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: iin
+2: uvi
+3: uñi
+4: cumi
+5: uhun
+6: iñu
+7: utsa
+8: una
+9: ɨɨn
+10: utsi[ >>]
+15: tsahun
+16/5: tsahun >>
+20: oco[ >>]
+40/20: << xico[ >>]
+100: cientu[ >>]
+200: << cientu[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: =%none=

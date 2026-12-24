@@ -1,0 +1,7 @@
+# type	input	expected text	source
+1	#7	inombolo isikhombisa	zuwiki "nombolo 9"
+2	31/12	mhla zingamashumi amathathu nanye kuDisemba	zuwiki "mhla zingama-24 kuSepthemba"
+4	25,000	izinkulungwane ezingamashumi amabili nanhlanu	CLDR numbers zu; number words of the program
+6	E-30-B	E amashumi amathathu B	number words of the program; hyphen silent
+7	020 881 4406	iqanda kubili iqanda isishiyagalombili isishiyagalombili kunye kune kune iqanda isithupha	digit by digit; digit words of the program
+8	name@site.co.uk	name at site ichashazi co ichashazi uk	program

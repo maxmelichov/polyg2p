@@ -1,0 +1,39 @@
+// Amarasi (Uab Meto of the south-west of Timor), Indonesia.
+// Sources: Wikipedia "Amarasi language" (table of letters with sounds, clusters); O. Edwards, "Metathesis and unmetathesis" (thesis, Australian National University,
+// 2016), table of the practical spelling: the letters of Indonesian, the straight apostrophe is ʔ, r where the other dialects have l; stress on the last vowel but one,
+// ɛ ɔ closed before a high vowel. "Numeral Systems of the World's Languages" (E. Chan): numbers.
+// The spelling hides the open and closed values of e and o, and the glottal stop at the beginning of words.
+include = aoz
+name = Amarasi
+alias = kotos
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+numbers = id
+
+[pre]
+ꞌ > ʼ
+
+[num]
+0: nol
+1: meseʼ
+2: nua
+3: teun
+4: haa
+5: niim
+6: nee
+7: hiut
+8: faun
+9: seo
+10: boʼes[ am >>]
+20: boʼnua[m >>]
+30: boʼteun[ am >>]
+40: boʼhaa[m >>]
+50: boʼniim[ am >>]
+60: boʼnee[m >>]
+70: boʼhiut[ am >>]
+80: boʼfaun[ am >>]
+90: boʼseo[ am >>]
+100: natun <<[ >>]
+1000: nifun <<[ >>]
+1000000: juta <<[ >>]

@@ -1,0 +1,242 @@
+// Kusaal (Ghana, Burkina Faso), Agolle dialect, spelling in use since 2013 (and the older one).
+// Sources: D. Eddyshaw, "Kusaal Grammar: Agolle Dialect" (doi 10.5281/zenodo.1136235), sections 2.1 to 2.4 (values, diphthongs, how the standard
+// spelling differs) and 9.5.1 (numbers); Wikipedia "Kusaal language" (nasal n before a vowel sign ', final nn).
+// An n before ' or before s makes the vowel nasal; nw and ny are nasalised w̃ and j̃. ' is a glottalised vowel, written ʔ.
+// The million as in articles of the Kusaal Wikipedia (miliyɔn yinne, tusa kɔbiga nɛ pisi nɛ awai ...: thousands follow without nɛ).
+// Tone is not in the spelling; a written mark is read, nothing is guessed.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Kusaal
+alias = kusasi kusaasi kus-gh
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+NP = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v x z
+
+[pre]
+// the tilde of the spelling of Burkina Faso (French Wikipedia "Kusaal") is written like the nasal n of the Ghanaian one
+ã > a9
+ẽ > e9
+ĩ > i9
+õ > o9
+ũ > u9
+̃ > 9
+[ͻᴐ] > ɔ
+[εԑ] > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+a9a9 > aa9
+a9a > aa9
+e9e9 > ee9
+e9e > ee9
+ɛ9ɛ9 > ɛɛ9
+ɛ9ɛ > ɛɛ9
+i9i9 > ii9
+i9i > ii9
+ɩ9ɩ9 > ɩɩ9
+ɩ9ɩ > ɩɩ9
+o9o9 > oo9
+o9o > oo9
+ɔ9ɔ9 > ɔɔ9
+ɔ9ɔ > ɔɔ9
+u9u9 > uu9
+u9u > uu9
+ʋ9ʋ9 > ʋʋ9
+ʋ9ʋ > ʋʋ9
+{V}9n > {V}9 / _['s]
+ι > ɩ
+[υʊ] > ʋ
+[’ʼ‘`ꞌ] > '
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+// a nasal before a consonant at the beginning of the word, or alone, is a syllable
+n > ŋ̩ / #_[kg]
+m > m̩ / #_{C} | #_# | _{T}
+n > n̩ / #_{C} | #_# | _{T}
+// letters
+a > a
+aa > aː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʋ > ʊ
+ʋʋ > ʊː
+e > e
+ee > eː
+o > o
+oo > oː
+// second part of a diphthong
+e > ɪ / [aɔuʋ]_
+o > ʊ / [aɛi]_
+e > ə / i_{C}
+o > ɵ / u_{C}
+o > ʊ / #_#
+// nasal vowels
+{V} > {NP} / _{T}?9 | _{V}9 | _n' | _{V}n' | _ns | _{V}ns | _nn# | _{V}nn#
+aa > ãː / _9 | _n' | _ns | _nn#
+ɛɛ > ɛ̃ː / _9 | _n' | _ns | _nn#
+ii > ĩː / _9 | _n' | _ns | _nn#
+ɔɔ > ɔ̃ː / _9 | _n' | _ns | _nn#
+uu > ũː / _9 | _n' | _ns | _nn#
+ʋʋ > ʊ̃ː / _9 | _n' | _ns | _nn#
+9 > 0
+n > 0 / {V}_['s]
+nn > 0 / {V}_#
+' > ʔ
+' > 0 / #_
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kk > k
+kp > k͡p
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+nw > w̃
+ny > j̃
+ŋ > ŋ
+ŋŋ > ŋ
+ŋm > ŋ͡m
+p > p
+pp > p
+q > k
+r > ɾ
+s > s
+t > t
+tt > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: yinni
+2: ayi
+3: atan'
+4: anaasi
+5: anu
+6: ayuobʋ
+7: ayɔpɔi
+8: anii
+9: awai
+10: piiga
+11: pii nɛ >%b>
+20: pisi[ nɛ >%b>]
+30: pis <%b<[ nɛ >%b>]
+100: kɔbiga[ nɛ >%b>]
+200: kɔbisi[ nɛ >%b>]
+300: kɔbis <%b<[ nɛ >%b>]
+1000: tusir[ nɛ >%b>]
+2000: tusa <<[ nɛ >%b>]
+1000000: miliyɔn yinni[ >%c>]
+2000000: miliyɔn <<[ >%c>]
+%b
+1: yinni
+2: yi
+3: tan'
+4: naasi
+5: nu
+6: yuobʋ
+7: yɔpɔi
+8: nii
+9: wai
+10: =%card=
+%c
+1: nɛ =%b=
+1000: =%card=
+
+[symbols]
+& = nɛ
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

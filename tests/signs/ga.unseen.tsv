@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ga.tsv; number words: data/rules/ga.rules)
+1	8%	a hocht faoin gcéad	rows percent
+1	25 ≥ 18	fiche a cúig níos mó ná nó cothrom le a hocht déag	rows ge
+1	25 ≤ 40	fiche a cúig níos lú ná nó cothrom le daichead	rows le
+1	−12 °C	míneas a dó dhéag céim Celsius	rows minus degc
+4	8.3	a hocht pointe a trí	rows decimal

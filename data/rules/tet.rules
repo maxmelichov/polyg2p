@@ -1,14 +1,17 @@
 // Tetum (Tetun Dili), the official spelling of the INL (2004) and common variants (boot / bot, senhor / señór).
-// Sources: Wikipedia "Tetum language" (sounds, spelling); omniglot.com, numbers in Tetum.
+// Sources: Wikipedia "Tetum language" (sounds, spelling); G. Hull in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// Wiktionary (numbers), Tetum Wikipedia (miliaun). 0 is the Portuguese word.
 // Portuguese loans are written phonemically: x ʃ, j ʒ, ñ ɲ, ll ʎ, rr r. Double vowels are long, ʼ is the glottal stop. Stress on the
 // penult, on a written accent, and on -aun (edukasaun). Numbers are the Tetum ones; the Portuguese ones are also in daily use.
 name = Tetum
 alias = tetun tet-tl
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʼ
+numbers = pt-pt
 decimal = vírgula
 minus = menus
+gold = concept_tet
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -18,6 +21,9 @@ S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 K = ɾ v ʒ ʎ p b t d k ɡ m n ŋ ɲ l r s h f x ʃ w j ʔ z c ɟ t͡ʃ d͡ʒ mː nː ŋː ɲː pː tː cː kː sː lː rː
 LV = aː eː iː oː uː
+
+[pre]
+ꞌ > ʼ
 
 [map]
 
@@ -83,8 +89,9 @@ oi > o j
 eu > e w
 ui > u j / _#
 iu > i w / _#
-i > j / {C}_[aeouáéóú]
+// of two rules that fit the first counts: lian, bondia keep the vowel i
 i > i / #{C}_{V} | _a#
+i > j / {C}_[aeouáéóú]
 u > w / [kg]_[aeiáéí]
 
 [stress]
@@ -120,7 +127,9 @@ kg kˈilu
 20: << nulu[ resin >>]
 100: atus <<[ >%r>]
 1000: rihun <<[ >%r>]
+10001: =%none=
 1000000: miliaun <<[ >%r>]
+10000001: =%none=
 %r
 0: resin =%main=
 10: =%main=
@@ -158,3 +167,12 @@ w = dubleve
 x = ʃis
 y = ipsilon
 z = ze
+
+[units]
+// words: no source found for this language, borrowed: the Portuguese words in the Tetum spelling
+km = kilómetru
+m = metru
+cm = sentímetru
+kg = kilograma
+g = grama
+l = litru

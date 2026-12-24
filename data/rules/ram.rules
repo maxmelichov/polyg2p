@@ -1,0 +1,133 @@
+// Canela and Krahô, Timbira (Maranhão and Tocantins, Brazil), Jê, in the spelling of published texts.
+// c qu = [k], k = [kʰ], x = [t͡s], g = [ŋ], r = a flap like l [ɺ], [l] at the end; w = [v], [w] at the end of a syllable; h = [h], [ʔ] before a consonant after a vowel, [x] before i u y ỳ and close vowels.
+// Vowels: ê ô close, e o open [ɛ ɔ], y = [ɯ], ỳ = [ɤ], à = [ʌ]; tilde = nasal, ẽ õ open; a doubled vowel is long.
+// Stress: the last syllable.
+// Hidden: ã stands for [ã] and [ʌ̃]; length is written only against confusion; an unwritten short vowel follows most final consonants. The school spelling agreed in the 1990s (k, kh) is another one.
+// Sources: J. and J. Popjes, "Canela-Krahô" (1986, sounds with letters; https://archive.org/details/rosettaproject_ram_phon-1); F. Alves, "O Timbira falado pelos Canela Apãniekrá"
+// (Unicamp 2004, table of letters; https://www.etnolinguistica.org/tese:alves-2004). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Canela.htm: three own words, then te with the Portuguese ones, plain Portuguese from 13 on.
+name = Canela
+alias = canela krahô timbira
+script = Latn
+numbers = pt
+thousands = .
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ e i ɯ ɤ ʌ ɔ o u ã ɛ̃ ĩ ɯ̃ ɔ̃ ũ
+C = p t k kʰ t͡s m n ŋ v ɺ j h l
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+aa > aː
+à > ʌ
+àà > ʌː
+ã > ã
+e > ɛ
+ee > ɛː
+ê > e
+êê > eː
+ẽ > ɛ̃
+i > i
+ii > iː
+ĩ > ĩ
+o > ɔ
+oo > ɔː
+ô > o
+ôô > oː
+õ > ɔ̃
+u > u
+uu > uː
+ũ > ũ
+y > ɯ
+yy > ɯː
+ỳ > ɤ
+ỳỳ > ɤː
+ỹ > ɯ̃
+p > p
+t > t
+c > k
+qu > k / _[eiêẽĩéí]
+k > kʰ
+x > t͡s
+m > m
+n > n
+g > ŋ
+w > v
+r > ɺ
+j > j
+h > h
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+b > b
+ç > s
+d > d
+f > f
+l > l
+lh > ʎ
+q > k
+s > s
+v > v
+z > z
+á > ˈa
+â > a
+ä > a
+é > ˈɛ
+è > ɛ
+í > ˈi
+ó > ˈɔ
+ò > ɔ
+ö > ɔ
+ú > ˈu
+ü > u
+
+[post]
+h > ʔ / {V}_{C}
+h > x / _[iuɯ]
+v > w / {V}_(#|{C})
+ɺ > l / _#
+
+[stress]
+final
+
+[num]
+%card
+1: pyxit
+2: ipijakrut
+3: incrê
+4: te =%pt=
+13: =%none=
+%pt
+4: ptquatro
+5: ptcinco
+6: ptseis
+7: ptsete
+8: ptoito
+9: ptnove
+10: ptdez
+11: ptonze
+12: ptdoze
+
+[words]
+// Portuguese number words, Brazilian sounds; the letters pt keep them apart from words of the language
+ptquatro kwˈatɾu
+ptcinco sˈĩku
+ptseis sˈejs
+ptsete sˈɛt͡ʃi
+ptoito ˈojtu
+ptnove nˈɔvi
+ptdez dˈɛs
+ptonze ˈõzi
+ptdoze dˈozi
+
+[symbols]
+% = ptpor ptcento

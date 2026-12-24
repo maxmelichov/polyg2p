@@ -1,5 +1,5 @@
 // Saterland Frisian (Seeltersk), the East Frisian of the Saterland, in the spelling of Marron C. Fort.
-// Letter values written from general knowledge, no source opened; checked against the dev part of
+// Letter values: German Wikipedia "Saterfriesische Sprache" (after M. Fort). Checked against the dev part of
 // stq_latn_broad and wikt_stq.
 // The spelling is close to phonemic: long and short ie uu are told apart by the accent (íe úu long, ie uu short), oa ää öä are
 // long open vowels, ou au äi are the diphthongs. What it does not show: vowels in open syllables are long; final b d g v z keep
@@ -151,6 +151,8 @@ uu > uː / _r#
 v > v
 v > f / _#
 w > v
+// after u it is the w of English: Kiuwe (German Wikipedia "Saterfriesische Sprache", after M. Fort)
+w > w / u_
 wr > v r
 x > k s
 y > y
@@ -224,7 +226,8 @@ z = tsɛt
 200: << hunnert[ >>]
 1000: duusend[ >>]
 2000: << duusend[ >>]
-1000000: << millione[ >>]
+1000000: een million[ >>]
+2000000: << millione[ >>]
 1000000000: << milliarde[ >>]
 
 [symbols]
@@ -238,3 +241,13 @@ $ = dollar
 [abbrev]
 z.b. = tou'n biespil
 usw. = un so wieder
+
+[units]
+// words: no source found for this language, borrowed: the German words, the language of the country
+km = Kilometer
+m = Meter
+cm = Zentimeter
+mm = Millimeter
+kg = Kilogram
+g = Gram
+l = Liter

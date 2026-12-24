@@ -1,0 +1,7 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/vai.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/vai.xml
+months	ꖨꖕ ꕪꕴ ꔞꔀꕮꕊ;ꕒꕡꖝꖕ;ꕾꖺ;ꖢꖕ;ꖑꕱ;ꖱꘋ;ꖱꕞꔤ;ꗛꔕ;ꕢꕌ;ꕭꖃ;ꔞꘋꕔꕿ ꕸꖃꗏ;ꖨꖕ ꕪꕴ ꗏꖺꕮꕊ		CLDR 50 common/main/vai.xml
+usd	ꕶꕱ ꕜꕞ		CLDR 50 common/main/vai.xml
+eur	ꖳꖄ		CLDR 50 common/main/vai.xml
+gbp	ꔛꔟꔻ ꗁꖻꘋ ꔻꗳꔷꘋ		CLDR 50 common/main/vai.xml

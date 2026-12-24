@@ -1,0 +1,175 @@
+// Dangaura Tharu (western Nepal), Devanagari.
+// Sources: en.wikipedia.org Tharu_languages (read 2026-12-22), a table of sounds "mostly of the Dangaura and Rana dialects": six vowels without length,
+// əi əu, ə as ɐ next to velars and h; A. D. Chaudhary, "Phonological study of the Sonaha language" (Contemporary Research 4(1), 2020), on E. Boehm's
+// phonology of 2003: Dangaura has no separate dental stops; Boehm's number words in E. Chan, "Numeral Systems of the World's Languages": sɑt "7", ɑtʰ
+// "8", tis "30".
+// From them: त थ द ध and ट ठ ड ढ are the same alveolar t tʰ d dʱ (writers put ट for त: चैट, करबाटि); the inherent vowel is dropped at the end of a word
+// after a consonant, also when के, मे or से is written on the word (नेपाल nepal, नेपालके nepalke); elsewhere inside it is kept, since the texts
+// write a virama where there is none (लिख्ना, सेक्बी). ण ञ श ष, letters of loans, are n n s s.
+// Numbers: the new words of Boehm's list (he has the old count by twenties beside them); 31 to 99 without the tens are not in it and are read digit by digit. Zero is the Nepali word. No stress rule stated.
+name = Dangaura Tharu
+alias = dangauli dangora-tharu dangaura tharu-dangaura thl-np
+script = Deva
+status = unmeasured  // no public word list with transcriptions
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n t tʰ d dʱ n t tʰ d dʱ n p pʰ b bʱ m j ɾ l l w s s s h k kʰ ɡ d͡ʒ d dʱ pʰ j
+// vowel signs, then all signs that take the place of the inherent vowel
+M = ा ि ी ु ू े ै ो ौ
+S = ा ि ी ु ू ृ ॄ े ै ो ौ ॅ ॉ ॆ ॊ ॏ ॖ ॗ ऺ ऻ ् ़
+O = ə a i u e o æ ɔ i̯ u̯ ɪ̯ ʊ̯
+N = ə̃ ã ĩ ũ ẽ õ æ̃ ɔ̃ ĩ̯ ũ̯ ɪ̯̃ ʊ̯̃
+V = {O} {N}
+K = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ n t tʰ d dʱ p pʰ b bʱ m j ɾ l w s h mʱ nʱ lʱ rʱ ɾʱ ɳ
+// second consonants of the clusters that end a word
+E = k kʰ ɡ ɡʱ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ t tʰ d dʱ p pʰ b bʱ s
+H = kʰ ɡʱ t͡ʃʰ d͡ʒʱ tʰ dʱ pʰ bʱ
+U = k ɡ t͡ʃ d͡ʒ t d p b
+
+[text]
+// joiners; a colon typed for visarga
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+// a nukta typed after the vowel sign
+{M}़ > ़{M}
+ॐ > ओम
+
+[map]
+अ > ə
+आ > a
+इ > i
+ई > i
+उ > u
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ə i̯
+ओ > o
+औ > ə u̯
+ऍ > æ
+ऑ > ɔ
+ऎ > e
+ऒ > o
+ॲ > æ
+// a second vowel letter that glides
+इ > i / {C}_[ँं]
+इ > i̯ / {C}_ | [अआाोे]_
+उ > u / {C}_[ँं]
+उ > u̯ / {C}_ | [अआाोे]_
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+ॄ > ri
+े > e
+ै > ə i̯
+ो > o
+ौ > ə u̯
+ॅ > æ
+ॉ > ɔ
+ॆ > e
+ॊ > o
+् > 0
+// ऽ keeps the vowel before it
+ऽ > Y
+ः > h
+ँ > X
+// anusvara: the nasal of the next stop, else a nasal vowel
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधन]
+ं > n / _[टठडढण]
+ं > m / _[पफबभम]
+ञ > n / _्[चछजझ]
+क्ष > k s
+क्ष > k s ə / _~{S}
+ज्ञ > ɡ j
+ज्ञ > ɡ j ə / _~{S}
+{C} > {P}
+{C} > {P} ə / _~{S}
+
+[post]
+{O}X > {N}
+X > 0
+{H}{H} > {U}{H}
+t͡ʃt͡ʃʰ > tt͡ʃʰ
+t͡ʃt͡ʃ > tt͡ʃ
+d͡ʒd͡ʒ > dd͡ʒ
+d͡ʒd͡ʒʱ > dd͡ʒʱ
+// the inherent vowel: dropped at the end after one consonant, and after a cluster a syllable can end with (not before y, r, v
+// and nasals)
+ə > 0 / {V}{K}_#
+ə > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_# | {V}(nn|mm|ll)_#
+// the same before a postposition written on the word (not before -क, which needs the vowel after a consonant)
+ə > 0 / {V}{K}_(k|m|s)e#
+ə > 0 / {V}[nmŋɳɾlsʃkptʈdbɡ]{E}_(k|m|s)e# | {V}(nn|mm|ll)_(k|m|s)e#
+// next to a velar or h
+ə > ɐ / [kɡŋh]_ | (kʰ|ɡʱ)_ | _[kɡŋh] | _(kʰ|ɡʱ)
+
+Y > 0
+
+[stress]
+none
+
+[num]
+0: शुन्य
+1: एक
+2: दुइ
+3: तिन
+4: चार
+5: पाँच
+6: छ
+7: सात
+8: आठ
+9: नौ
+10: दस
+11: ग्यारऽ
+12: बारऽ
+13: तेरऽ
+14: चौदऽ
+15: पन्द्रऽ
+16: सोरऽ
+17: सत्रऽ
+18: अठारऽ
+19: उन्निस
+20: बिस
+21: एक्काइस
+22: बाइस
+23: त्याइस
+24: चौबिस
+25: पच्चिस
+26: छब्बिस
+27: सत्ताइस
+28: अट्ठाइस
+29: उन्तिस
+30: तिस
+31: =%none=
+40: चालिस
+41: =%none=
+50: पचास
+51: =%none=
+60: साठि
+61: =%none=
+70: सहत्तर
+71: =%none=
+80: असि
+81: =%none=
+90: नब्बे
+91: =%none=
+100: सयऽ[ >>]
+200/100: <%n< सयऽ[ >>]
+1000: << हजार[ >>]
+%n
+1: एक
+2: दु
+3: =%main=
+
+[symbols]
+// the Nepali word, Unicode CLDR
+% = प्रतिशत

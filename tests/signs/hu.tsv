@@ -1,0 +1,27 @@
+# type, input, expected words, source
+1	5 ± 2	öt plusz-mínusz kettő	CLDR annotations/hu.xml
+1	2 + 2 = 4	kettő plusz kettő egyenlő négy	hu.wikipedia.org, Matematikai szimbólumok listája
+1	48 %	negyvennyolc százalék	CLDR main/hu.xml units
+1	5 ‰	öt ezrelék	CLDR main/hu.xml units
+2	2026. szeptember 23.	kétezer-huszonhat szeptember huszonharmadika	CLDR main/hu.xml dates
+2	2026-03-01	kétezer-huszonhat március elseje	ordinary usage
+3	9.40	kilenc óra negyven perc	ordinary usage
+3	8:50-kor	nyolc óra ötven perckor	ordinary usage
+3	48 perc 12 mp	negyvennyolc perc tizenkét másodperc	CLDR main/hu.xml units
+4	2.4.1-es verzió	kettő pont négy pont egyes verzió	CLDR annotations/hu.xml
+4	27,4	huszonhét egész négy tized	ordinary usage
+4	3,45	három egész negyvenöt század	ordinary usage
+5	11-től 16-ig	tizenegytől tizenhatig	ordinary usage
+5	11–16	tizenegytől tizenhatig	ordinary usage
+6	B6-vitamin	bé hat-vitamin	ordinary usage
+6	M3-as	em hármas	ordinary usage
+7	88 410 227 3	nyolcvannyolc négyszáztíz kétszázhuszonhét három	CLDR rbnf/hu.xml
+7	06 30	nulla hat harminc	CLDR rbnf/hu.xml
+8	anna@posta.hu	anna kukac posta pont hu	CLDR annotations/hu.xml
+8	/otthon/kép	per otthon per kép	ordinary usage
+9	6 M	hat millió	CLDR main/hu.xml numbers
+9	3 mrd	három milliárd	CLDR main/hu.xml numbers
+10	i. e. 50	időszámításunk előtt ötven	CLDR main/hu.xml dates
+10	kb. 100	körülbelül száz	hu.wiktionary.org, körülbelül
+11	3 m²	három négyzetméter	CLDR main/hu.xml units
+11	2 m³	két köbméter	CLDR main/hu.xml units

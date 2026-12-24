@@ -1,0 +1,18 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/aii.tsv; number words: data/rules/aii.rules)
+1	25%	ܥܸܣܪܝܼܢ ܘܚܲܡܫܵܐ ܒܐܸܡܵܐ	rows percent
+1	8%	ܬܡܵܢܝܵܐ ܒܐܸܡܵܐ	rows percent
+1	−12 °C	ܒܨܝܼܪ ܬܪܸܥܣܲܪ ܕܪ̈ܓܐ ܡܐܢܝܐ	rows minus degc
+2	15/03/2026	ܚܲܡܫܲܥܣܲܪ ܒܐܕܪ ܬܪܹܝܢ ܐܲܠܦܹܐ ܘܥܸܣܪܝܼܢ ܘܐܸܫܬܵܐ	rows date_order date_form months
+2	Date: 25/12	Date: ܥܸܣܪܝܼܢ ܘܚܲܡܫܵܐ ܒܟܢܘܢ ܩܕܡܝܐ	rows date_order date_form months
+2	18/01	ܬܡܵܢܸܥܣܲܪ ܒܟܢܘܢ ܐܚܪܝܐ	rows date_order date_form months
+2	20/07/1998	ܥܸܣܪܝܼܢ ܒܬܡܘܙ ܐܲܠܦܵܐ ܘܬܫܲܥܡܐܵܐ ܘܬܸܫܥܝܼܢ ܘܬܡܵܢܝܵܐ	rows date_order date_form months
+4	3.5	ܬܠܵܬ݂ܵܐ ܢܘܼܩܙܵܐ ܚܲܡܫܵܐ	rows decimal
+4	12.7	ܬܪܸܥܣܲܪ ܢܘܼܩܙܵܐ ܫܲܒ݂ܥܵܐ	rows decimal
+9	5 €	ܚܲܡܫܵܐ ܐܘܪ̈ܘܣ	rows eur
+9	20 €	ܥܸܣܪܝܼܢ ܐܘܪ̈ܘܣ	rows eur
+11	5 °C	ܚܲܡܫܵܐ ܕܪ̈ܓܐ ܡܐܢܝܐ	rows degc
+11	3 °C	ܬܠܵܬ݂ܵܐ ܕܪ̈ܓܐ ܡܐܢܝܐ	rows degc
+11	5°	ܚܲܡܫܵܐ ܕܪ̈ܓܐ	rows deg
+11	3°	ܬܠܵܬ݂ܵܐ ܕܪ̈ܓܐ	rows deg
+11	5 m²	ܚܲܡܫܵܐ ܡܝܬܪ̈ܐ ܡܪܒܥܐ	rows sq2
+11	3 m²	ܬܠܵܬ݂ܵܐ ܡܝܬܪ̈ܐ ܡܪܒܥܐ	rows sq2

@@ -2,7 +2,7 @@
 // Sources: en.wikipedia.org Meitei_language and Meitei_script (read 2026-12-22): letter values, the vowel ɐ,
 // "transcribed as <ə> in recent linguistic work" but "never [ə]" in sound. The place of the stress is not from a
 // source. Number words: AI4Bharat indic-numtowords (MIT), agreeing with E. Chan, "Numeral Systems of the World's
-// Languages". Symbols: Unicode CLDR, from its Bengali letters.
+// Languages". Symbols: Unicode CLDR, from its Bengali letters; ₹ and %, said before the number: running text of mni.wikipedia.org (ꯂꯨꯄꯥ 10188 ꯀ꯭ꯔꯣꯔ, ꯆꯥꯗ ꯵꯳).
 // A consonant letter carries ɐ, also at the end (ꯑꯃ ɐmɐ); syllable-final consonants have letters of their own (ꯛ ꯟ ꯡ ...).
 // The two tones are not written and are not added. The Bengali
 // spelling of older print is not covered: it leaves out most of the vowel killers, so its final and inner consonants need
@@ -10,6 +10,7 @@
 name = Meitei
 alias = mni-mtei mni-in manipuri meithei
 script = Mtei
+unit_first = yes
 thousands = ,
 
 [classes]
@@ -158,7 +159,7 @@ initial
 96: ꯃꯧꯗ꯭ꯔꯥ ꯇꯔꯨꯛ
 97: ꯃꯧꯗ꯭ꯔꯥ ꯇꯔꯦꯠ
 98: ꯃꯧꯗ꯭ꯔꯥ ꯅꯤꯄꯥꯟ
-99: ꯃꯔꯤꯐꯨ ꯃꯥꯄꯟ
+99: ꯃꯧꯗ꯭ꯔꯥ ꯃꯥꯄꯟ
 100: ꯆꯥꯝꯃ[ꯒ >>]
 200: ꯆꯅꯤ[ꯒ >>]
 300: ꯆꯍꯨꯝ[ꯒ >>]
@@ -174,7 +175,12 @@ initial
 
 [symbols]
 & = ꯑꯃꯁꯨꯡ
-₹ = ꯔꯨꯄꯤ
+₹ = ꯂꯨꯄꯥ
+% = ꯆꯥꯗ
 € = ꯌꯨꯔꯣ
 £ = ꯄꯥꯎꯟꯗ
 ¥ = ꯌꯦꯟ
+
+[units]
+% = ꯆꯥꯗ
+₹ = ꯂꯨꯄꯥ

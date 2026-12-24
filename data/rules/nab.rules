@@ -1,0 +1,145 @@
+// Southern Nambikuara (Mato Grosso, Brazil).
+// Tone is written with raised numbers after the syllable: ¹ falling, ² rising, ³ low. x = [ʔ] (after a consonant the consonant is glottalised: tx kx = [tʔ kʔ]), j = [t͡ʃ], y = [j], h; a letter with h after it has no voice or is aspirated: nh = [n̥], lh = [l̥], th kh; wh = [ʍ].
+// l = [ɾ] after i e, else [l]. n at the end of a syllable follows the vowel: after an oral vowel [dn], before k [ɡŋ], after au [bm]; after a nasal vowel [n], before k [ŋ], after ãu [m].
+// Tilde = nasal; a line or tilde under a vowel = creaky voice.
+// Hidden: stress; the last l of a verb is [ɾ] whatever vowel stands before it. Pronunciation differs from village to village.
+// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_nambiquara (tones, tables of letters and sounds; after Kroeker 1996, 2001), https://en.wikipedia.org/wiki/Nambikwara_language (f, h after stops, x).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nambikuara-Southern.htm: one and two; "all the Portuguese numbers are used and pronounced as they are in Portuguese".
+name = Nambikuara
+alias = nambikwara
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[classes]
+O = a e i o u ə
+N = ã ẽ ĩ õ ũ ə̃
+L = i e ĩ ẽ ḭ ḛ
+S = ¹ ² ³
+T = ꜛ ꜜ ꜝ
+Q = p t k ʔ s h f m n l w j t͡ʃ ɸ b d ɡ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+{S} > {T} / {letter}_
+1 > ꜛ / {letter}_{letter}
+2 > ꜜ / {letter}_{letter}
+3 > ꜝ / {letter}_{letter}
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+ai > aj
+au > aw
+ãi > ãj
+ãu > ãw
+a > a
+a̱ > a̰
+ã > ã
+ã̱ > ã̰
+e > e
+e̱ > ḛ
+ẽ > ẽ
+ẽ̱ > ḛ̃
+i > i
+i̱ > ḭ
+ĩ > ĩ
+ĩ̱ > ḭ̃
+o > o
+o̱ > o̰
+õ > õ
+õ̱ > õ̰
+u > u
+u̱ > ṵ
+ũ > ũ
+ũ̱ > ṵ̃
+n > bm / au_(#|[pbtdkgshwxyjlfmnꜛꜜꜝ])
+n > m / ãu_(#|[pbtdkgshwxyjlfmnꜛꜜꜝ])
+n > ɡŋ / [aeiou]_[ꜛꜜꜝ]?k
+n > ŋ / [ãẽĩõũ]_[ꜛꜜꜝ]?k
+n > ɡŋ / [aeiou]̱_[ꜛꜜꜝ]?k
+n > ŋ / [ãẽĩõũ]̱_[ꜛꜜꜝ]?k
+n > dn / [aeiou]_(#|[pbtdkgshwxyjlfmnꜛꜜꜝ])
+n > dn / [aeiou]̱_(#|[pbtdkgshwxyjlfmnꜛꜜꜝ])
+n > n
+nh > n̥
+nyh > ɲ̥
+ny > ɲ
+l > ɾ / [ieĩẽ]_
+l > ɾ / [ieĩẽ][ꜛꜜꜝ]_
+l > l
+lh > ɾ̥ / [ieĩẽ]_
+lh > ɾ̥ / [ieĩẽ][ꜛꜜꜝ]_
+lh > l̥
+p > p
+ph > pʰ
+t > t
+th > tʰ
+k > k
+kh > kʰ
+kw > kʷ
+kwh > kʷʰ
+x > ʔ
+j > t͡ʃ
+f > ɸ
+s > s
+h > h
+m > m
+w > w
+wh > ʍ
+y > j
+ꜛ > ˥˩
+ꜜ > ˩˥
+ꜝ > ˩
+ʼ > 0
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+g > ɡ
+q > k
+qu > k / _[eiéíê]
+r > ɾ
+v > v
+z > z
+á > a
+â > a
+à > a
+ä > a
+é > e
+ê > e
+è > e
+í > i
+ó > o
+ô > o
+ò > o
+ö > o
+ú > u
+ü > u
+
+[stress]
+none
+
+[num]
+%card
+// tones in the signs of [text]: ꜝ low, ꜜ rising, ꜛ falling
+1: kaꜝnaꜝgiꜜ
+2: haꜜliꜛ
+3: =%none=
+
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

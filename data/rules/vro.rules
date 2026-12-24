@@ -1,0 +1,149 @@
+// Võro (South Estonian), spelling of the Võro Institute (1995, revised 2005) and the common one without q.
+// q is the glottal stop, y the high [ɨ] (since 2005 written õ), b d g are voiceless lenis stops, double letters are long. An acute, or an
+// apostrophe after the letter, marks a soft consonant and stands on the last letter of a soft cluster; before i and j softness is regular and
+// not written. Vowel harmony is spelled out. Stress on the first syllable (Finnic; the transcriptions of the sources).
+// Not in the spelling: soft final consonants of nouns (kiil, kuul, üts), the third length, õ for [ɨ], the unwritten glottal stops.
+// Sources: Wikipedia "Võro language" (letter table, kiil' [kʲiːlʲ]), Võro Wikipedia "Võro kiräviis" and "Võro kiil", Estonian Wikipedia
+// "Võru keel" and "Võru kirjakeel" (spelling rules); S. Iva, "Glottal stop in Võro South Estonian" (2005); numbers: synaq.org dictionary.
+name = Võro
+alias = fiu-vro voro seto
+script = Latn
+status = unmeasured
+decimal = koma
+minus = miinus
+apostrophe = ʼ
+typed = ´:ʼ ′:ʼ
+
+[classes]
+v = a e i o u õ ä ö ü y
+N = ɑ e i o u ɤ æ ø y ɨ ɑː eː iː oː uː ɤː æː øː yː ɨː
+H = p t k b̥ d̥ ɡ̥ m n ŋ f v s ʃ h l r t͡s pː tː kː mː nː ŋː fː vː sː ʃː hː lː rː t͡sː
+S = pʲ tʲ kʲ b̥ʲ d̥ʲ ɡ̥ʲ mʲ nʲ ŋʲ fʲ vʲ sʲ ʃʲ hʲ lʲ rʲ t͡sʲ pʲː tʲː kʲː mʲː nʲː ŋʲː fʲː vʲː sʲː ʃʲː hʲː lʲː rʲː t͡sʲː
+C = {H} {S} j jː ʔ ʲ i̯ u̯ y̯ e̯ o̯ ɑ̯ æ̯ ø̯ ɤ̯ ɨ̯
+
+[pre]
+[’‘′´ˊ] > ʼ
+ǵ > gʼ
+ḱ > kʼ
+ĺ > lʼ
+ḿ > mʼ
+ń > nʼ
+ṕ > pʼ
+ŕ > rʼ
+ś > sʼ
+ź > zʼ
+́ > ʼ
+ć > cʼ
+
+[map]
+a > ɑ
+aa > ɑː
+a > ɑ̯ / [iuüeoõy]_
+b > b̥
+c > t͡s
+d > d̥
+e > e
+ee > eː
+e > e̯ / [aioäuüöõ]_
+f > f
+ff > fː
+g > ɡ̥
+h > h
+hh > hː
+i > i
+ii > iː
+// j is not written after i inside a word, and a long j may be written i: maia = majja (Estonian Wikipedia "Võru kirjakeel")
+i > jː / {v}_{v}
+i > i̯ / {v}_
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kg]
+o > o
+oo > oː
+o > o̯ / [aeiuõäü]_
+p > p
+pp > pː
+q > ʔ
+r > r
+rr > rː
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+t > t
+tt > tː
+ts > t͡s
+tts > t͡sː
+u > u
+uu > uː
+u > u̯ / [aeioõä]_
+v > v
+vv > vː
+w > v
+x > k s
+z > s
+ž > ʃ
+õ > ɤ
+õõ > ɤː
+õ > ɤ̯ / [aiou]_
+ä > æ
+ää > æː
+ä > æ̯ / [iüeö]_
+ö > ø
+öö > øː
+ö > ø̯ / [iüeä]_
+ü > y
+üü > yː
+ü > y̯ / [aäeiöõ]_
+y > ɨ
+yy > ɨː
+ʼ > ʲ
+
+[post]
+{H} > {S} / _ʲ
+ʲ > 0
+{H} > {S} / _(i|iː|j|jː)
+{H} << {S} / _{S}
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[clitics]
+ja ni
+
+[num]
+0: null
+1: ütś
+2: katś
+3: kolm
+4: nelli
+5: viiś
+6: kuuś
+7: säidse
+8: katõssa
+9: ütessä
+10: kümme
+11: >>tõist
+20: <<kümmend[ >>]
+100: sada[ >>]
+200: <<sada[ >>]
+1000: tuhat[ >>]
+2000: << tuhat[ >>]
+1000000: miljon[ >>]
+2000000: << miljonit[ >>]
+
+[symbols]
+% = protsenti
+& = ja
++ = pluss

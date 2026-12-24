@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	गुणा		mag.wikipedia.org, "गुणा"
+div	भाग	विभाजन is the name of the operation	ordinary usage
+plus	जोड़		mag.wikipedia.org, "जोड़"
+minus	ऋण		data/rules/mag.rules
+percent	प्रतिशत		data/rules/mag.rules
+deg	डिग्री		data/rules/mag.rules
+amp	आउ	और is Hindi	ordinary usage
+decimal	दशमलव		data/rules/mag.rules
+usd	डॉलर		data/rules/mag.rules
+eur	यूरो		data/rules/mag.rules
+gbp	पाउंड		data/rules/mag.rules

@@ -1,18 +1,25 @@
 // Norwegian Nynorsk, read with an East Norwegian sound system (the usual "talemål nært skrift" of the broadcasters);
-// notation as in Bokmål (nb). Letter values written from general knowledge, no description opened; checked against the
-// dev part of nno_latn_broad. Data used: NB Uttale (CC0) for [words], Unicode CLDR for the numbers.
+// notation as in Bokmål (nb). Letter values checked against the dev part of nno_latn_broad and against Wikipedia in Nynorsk "Norsk fonologi"
+// (sounds of the east, retroflexes, stress on the first part of a compound) and Wiktionary "Appendix:Norwegian Nynorsk pronunciation" (ò open, ó close). Data used: NB Uttale (CC0) for [words], Unicode CLDR for the numbers.
 // What the spelling does not show, and what this file does:
 // - long o is [uː] or [oː], short o is [ɔ] or [ʊ]: [uː] and [ɔ], exceptions by context and in [words]
 // - vowel length: long before at most one consonant in the stressed syllable, short before two
 // - silent d in -ld -nd -rd and after a long vowel in some nouns, silent t in the definite -et, silent g in -ig
 // - the two tone accents are not written (the voice needs a dictionary for them)
 // Numbers: Unicode CLDR (common/rbnf/nn.xml); milliardar as in the FLORES-200 sentences.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Norwegian Nynorsk
+months = januar februar mars april mai juni juli august september oktober november desember
 alias = nno nn-no
 script = Latn
+// words are read by the Bokmål list and letter model (NB Uttale, CC0); those of [own], [words] and [clitics], and all without those files, by this file
+lexicon = nb
 gold = nno_latn_broad
 decimal = komma
 minus = minus
+dot = punktum
+times = gonger
+over = delt på
 
 [classes]
 V = a e i o u y æ ø å é è ê ó ò ô ə á í ú ǿ
@@ -32,6 +39,38 @@ SB = b d f ɡ j k l m n ŋ p r s t v ç ʃ
 SV = ɑ e i u ɔ ʉ y æ ø o
 SS = ɑ ɛ ɪ ʊ ɔ ʉ y æ œ ɔ
 
+[own]
+// spellings of Nynorsk that Bokmål does not have: ikkje, tenkje, byggje; verbs in -ja and -je, eg and -leg, ikkje and -kka, -ande, the passive in -ast; ò ó ô
+gj
+kj
+tj
+g / _[eiy]
+j[ae] / _#
+eg / _#
+kka / _#
+ande / _#
+ast / {V}{C}+_#
+hovu
+[òóôèêùá]
+// the same letters in Bokmål, but read otherwise: et (eats), de (you), or (out of), vidare, stoda, eld, stad, endar; halde and held without d;
+// hjarte; køyre with [ç]; -nad without d; høg- not as Bokmål høy-; Noregs; -legaste
+et / #_#
+de / #_#
+or / #_#
+vidare / #_#
+stoda / #_
+eld / #_#
+stad / #_#
+endar / #_#
+h[ae]ld / _# | _[ae]# | _ar# | _ast#
+hjart / #_
+køy / #_
+køyr
+nad / _#
+høg / #_[nftr] | #_sk
+noreg / #_
+legast
+
 [pre]
 ' > 0
 // the prefixes for- and be- (forstå, begynne) are unstressed, unlike for- in forslag, fordel: marked with ô
@@ -50,7 +89,9 @@ i > í / (er|rat|log|graf|nom|fon|trop|sof|kop|met)_(en|ar)?#
 u > ú / {V}{C}*[tgdslk]_(r|ren|rar|rane|ll)#
 ø > ǿ / {V}{C}+_(r|ren|rar|rane|s)#
 a > á / {V}{C}*[iontrd]_(l|le|lt|nt|ntar|nse|nsen)# | {V}{C}*[ts]_sje(n|ar)?#
-[óò] > o
+ó > o
+// ò is the open o, read as å (kòs, fòr)
+ò > å
 à > a
 ä > æ
 ö > ø
@@ -101,6 +142,8 @@ g > j / #_[iy] | #_(ei|øy)
 gg > ɡ ɡ
 gj > j
 ggj > j j
+// høgnorsk: two parts
+gn > ɡ n / hø_
 gn > ŋ n / {V}_
 h > h
 i > i
@@ -145,6 +188,8 @@ rs > ʂ
 s > s
 ss > s s
 sj > ʃ
+// slag, slik, slutt: [ʃl] in 13 of 20 readings of nno_latn_broad (dev part)
+sl > ʃ l / #_
 sj > s j / _o~n
 sk > s k
 sk > ʃ / #_[iy] | #_(ei|øy)
@@ -196,6 +241,9 @@ initial
 {DB} > {SB}
 
 [words]
+// New York, New Zealand (Store norske leksikon, "New York": nju:jå:k)
+new njˈʉː
+york jˈɔrk
 er æːr
 det deː
 dei dæɪ̯
@@ -677,7 +725,6 @@ skjørt ʃˈøːʈ
 skogen skˈuːɡən
 skorne skˈuːɳə
 skrivebordet skrˈiːvəbˌuːrə
-slitne ʃlˈiːtnə
 smart smˈɑːʈ
 smilte smˈiːltə
 snart snˈɑːʈ
@@ -767,6 +814,245 @@ væsker vˈɛskər
 yngre ˈyŋrə
 åleine ɔlˈæɪnə
 øl ˈœl
+// more frequent words (loans, compounds, long vowels) as the Bokmål reader gives them: word list and letter model made from NB Uttale (CC0);
+// avdelinga, avdelingar, openbert, utanom after avdeling, openberr and utenom; lovnad, motsetnad, søknad without the d of Bokmål
+lovnad lˈoːvnɑ
+motsetnad mˈuːtsˌɛtnɑ
+søknad sˈøːknɑ
+administrasjonsbygg ɑdmɪnɪstrɑʃˈuːnsbˌyɡ
+administrasjonsspråk ɑdmɪnɪstrɑʃˈuːnsprˌoːk
+akvariet ɑkvˈɑːrɪə
+aldersgruppa ˈɑldəʂɡrˌʉpɑ
+allierte ɑlɪˈeːʈə
+amfibium ɑmfˈiːbɪʉm
+anatomi ɑnɑtʊmˈiː
+anatomien ɑnɑtʊmˈiːən
+anestesi ɑnəstəsˈiː
+areal ɑrəˈɑːl
+assosiert ɑsʊsɪˈeːʈ
+atom ɑtˈuːm
+austlege ˈæʉstlˌeːɡə
+avdeling ˈɑːvdˌeːlɪŋ
+avdelinga ˈɑːvdˌeːlɪŋɑ
+avdelingar ˈɑːvdˌeːlɪŋɑr
+utanom ˈʉːtɑnˌɔm
+openbert ˈoːpənbˌæʈ
+avgrensa ˈɑːvɡrˌɛnsɑ
+avgrensing ˈɑːvɡrˌɛnsɪŋ
+avhengig ˈɑːvhˌɛŋɪ
+avstanden ˈɑːvstˌɑnən
+avviste ˈɑːvˌiːstə
+bakgrunnsstoff bˈɑːkɡrʉnstˌɔf
+barentshavet bˈɑːrənʈʃhˌɑːvə
+basalt bɑsˈɑːlt
+basilika bɑsˈiːlɪkɑ
+basilikaer bɑsˈiːlɪkɑər
+bergartane bˈærɡˌɑːʈɑnə
+bergartar bˈærɡˌɑːʈɑr
+bevart bəvˈɑːʈ
+biopsi bɪɔpsˈiː
+bispedøme bˈɪspədˌøːmə
+bispesete bˈɪspəsˌeːtə
+bokmål bˈuːkmˌoːl
+bokmålet bˈuːkmˌoːlə
+borgarskap bˈɔrɡɑːʂkˌɑːp
+born bˈɔɳ
+bortimot bˈʊʈɪmˌuːt
+brukast brˈuːkɑst
+bundne bˈʉnə
+bydel bˈyːdˌeːl
+bydelen bˈyːdˌeːlən
+byfjorden bˈyːfjˌuːrən
+bygardar bˈyːɡˌɑːrɑr
+bygrensene bˈyːɡrˌɛnsənə
+bystyret bˈyːstˌyːrə
+byvåpenet bˈyːvˌoːpənə
+bøyingsmønstera bˈœyɪŋsmˌœnstərɑ
+centimeter sˈɛntɪmˌeːtər
+dagbøker dˈɑːɡbˌøːkər
+daglegtale dˈɑːɡləɡtˌɑːlə
+debatt dəbˈɑt
+delte dˈeːltə
+delvis dˈeːlvˌiːs
+dem dɛm
+demokratisk dəmʊkrˈɑːtɪsk
+derfrå dˈærfrˌoː
+determinativ dətˈærmɪnɑtˌiːv
+devontida dˈɛvɔntˌiːɑ
+diagnose dɪɑɡnˈuːsə
+diagnostikk dɪɑɡnɔstˈɪk
+diagnostiske dɪɑɡnˈɔstɪskə
+diagram dɪɑɡrˈɑm
+dialekt dɪɑlˈɛkt
+dialektane dɪɑlˈɛktɑnə
+dialektar dɪɑlˈɛktɑr
+differensiert dɪfərɑŋsɪˈeːʈ
+dimensjonar dɪmənʃˈuːnɑr
+disipliner dɪsɪplˈiːnər
+diskontinuitet dˈɪskʊntɪnʉɪtˌeːt
+djuphavet jˈʉːphˌɑːvə
+domstolane dˈɔmstʊlɑnə
+ekvator ɛkvˈɑːtʊr
+elektrolyse ɛləktrʊlˈyːsə
+elektron ɛləktrˈuːn
+elementa ɛləmˈɛntɑ
+elev ɛlˈeːv
+elevar ɛlˈeːvɑr
+energi ɛnərɡˈiː
+ettersom ˈɛtəʂˌɔm
+evangelisk ɛvɑŋɡˈeːlɪsk
+faktorar fɑktˈuːrɑr
+fjordane fjˈuːrɑnə
+fjordar fjˈuːrɑr
+forsvare fɔʂvˈɑːrə
+forum fˈuːrʉm
+fritid frˈiːtˌiː
+føreslegen fˈøːrəʃlˌeːɡən
+ført fˈøːʈ
+førte fˈøːʈə
+gammal ɡˈɑmɑl
+globale ɡlʊbˈɑːlə
+gradvis ɡrˈɑːdvˌiːs
+gradvise ɡrˈɑːdvˌiːsə
+gravlagde ɡrˈɑːvlˌɑɡdə
+grovt ɡrˈoːvt
+grunnlag ɡrˈʉnlˌɑːɡ
+grunnlaget ɡrˈʉnlˌɑːɡə
+halvkula hˈɑlkˌʉːlɑ
+havbotn hˈɑːvbˌɔtən
+havbotnen hˈɑːvbˌɔtənən
+heilag hˈæɪlˌɑːɡ
+heilage hˈæɪlˌɑːɡə
+herfrå hˈærfrˌoː
+homogen hʊmʊɡˈeːn
+hotella hʊtˈɛlɑ
+hovudgard hˈuːvʉdɡˌɑːr
+hovudmål hˈuːvʉdmˌoːl
+hovudsak hˈuːvʉdsˌɑːk
+hovudstaden hˈuːvʉdstˌɑːdən
+human hʉmˈɑːn
+hypotese hypʊtˈeːsə
+ideen ɪdˈeːən
+identifisere ɪdəntɪfɪsˈeːrə
+immunsystemet ɪmˈʉːnsystˌeːmə
+innlandsis ˈɪnlɑnsˌiːs
+innsjøar ˈɪnʃˌøːɑr
+internasjonalt ˈɪntəɳɑʃʊnˌɑːlt
+ion ɪˈuːn
+jordskorpa jˈuːrskˌɔrpɑ
+karbon kɑrbˈuːn
+karbondioksid kɑrbˈuːndɪɔksˌiːd
+kirurgi çɪrʊrɡˈiː
+kommunar kʊmˈʉːnɑr
+konserthus kɔnsˈæʈhˌʉːs
+kontinentalsokkel kɔntɪnəntˈɑːlsˌɔkəl
+kontora kʊntˈuːrɑ
+koordinatsystem kʊɔɖɪnˈɑːtsystˌeːm
+kor kˈuːr
+likskap lˈiːkskˌɑːp
+likskapar lˈiːkskˌɑːpɑr
+litosfære lɪtʊsfˈæːrə
+litosfæren lɪtʊsfˈæːrən
+lufthamn lˈʉfthˌɑmn
+lungesjukdommar lˈʊŋəʃʉːkdˌɔmɑr
+lutherske lˈʉtəʂkə
+marknaden mˈɑrknɑdən
+medfødde mˈeːfˌœdə
+meteorittar mətəʊrˈɪtɑr
+metodar mətˈuːdɑr
+midten mˈɪtən
+mikrobiologi mˈiːkrʊbɪʊlʊɡˌiː
+militære mɪlɪtˈæːrə
+milliard mɪlɪˈɑrd
+milliardar mɪlɪˈɑrdɑr
+millionar mɪlɪˈuːnɑr
+mineralet mɪnərˈɑːlə
+moglege mˈɔɡlˌeːɡə
+molekyl mʊləkˈyːl
+museum mʉsˈeːʉm
+målaren mˈoːlˌɑːrən
+målt mˈoːlt
+nettstad nˈɛtstˌɑː
+nordlegaste nˈuːrləɡˌɑstə
+nordlege nˈuːrlˌeːɡə
+nordsjøen nˈuːʂˌøːən
+normalt nʊrmˈɑːlt
+oksid ɔksˈiːd
+olivin ʊlɪvˈiːn
+omtalar ˈɔmtɑlɑr
+oppå ˈɔpˌoː
+overgangane ˈoːvərɡˌɑːŋɑnə
+pediatri pədɪɑtrˈiː
+perioden pərɪˈuːdən
+plutselege plˈʉtsəlˌeːɡə
+potensielle pʊtənsɪˈɛlə
+presis prəsˈiːs
+privat prɪvˈɑːt
+private prɪvˈɑːtə
+program prʊɡrˈɑm
+psykologi sykʊlʊɡˈiː
+reaksjonar rəɑkʃˈuːnɑr
+reglar rˈeːɡlɑr
+regn rˈæɪn
+relativt rˈɛlɑtˌɪvt
+religion rəlɪɡɪˈuːn
+representere rəprəsəntˈeːrə
+rommar rˈʊmɑr
+rådhuset rˈoːdhˌʉːsə
+sakprosa sˈɑːkprˌuːsɑ
+samarbeid sˈɑmɑrbˌæɪd
+samferdsle sˈɑmfəɖʂlə
+samsvar sˈɑmsvˌɑːr
+satellitt sɑtəlˈɪt
+sentralt səntrˈɑːlt
+silisium sɪlˈiːsɪʉm
+sivile sɪvˈiːlə
+sjukdom ʃˈʉːkdˌɔm
+sjukdomar ʃˈʉːkdˌɔmɑr
+sjukdommar ʃˈʉːkdˌɔmɑr
+sjukehus ʃˈʉːkəhˌʉːs
+skuldig skˈʉldɪɡ
+spora spˈuːrɑ
+språkvitskap sprˈoːkviːtskˌɑːp
+statue stɑtˈʉːə
+sulfid sʉlfˈiːd
+svalbard svˈɑːlbˌɑːr
+symbolisere symbʊlɪsˈeːrə
+særmerkt sˈæːrmˌærkt
+særs sˈæːʂ
+særskild sˈæːʂˌɪld
+sørlege sˈøːɭˌeːɡə
+teater təˈɑːtər
+teorien təʊrˈiːən
+tidlegare tˈiːdləɡɑrə
+tiår tˈiːˌoːr
+tradisjonar trɑdɪʃˈuːnɑr
+tradisjonelle trɑdɪʃʊnˈɛlə
+tradisjonelt trɑdɪʃʊnˈɛlt
+ulikt ˈʉːlˌiːkt
+undervisning ʉnərvˈiːsnɪŋ
+undervisninga ʉnərvˈiːsnɪŋɑ
+universet ʉnɪvˈæʂə
+universitet ʉnɪvəʂɪtˈeːt
+uttalen ˈʉːtˌɑːlən
+uttrykk ˈʉːtrˌyk
+utvida ˈʉːtvˌiːɑ
+utvidar ˈʉːtvˌiːɑr
+vennskapsbyar vˈɛnskɑːpsbˌyːɑr
+verdien vəɖˈiːən
+verdskrigen vˈæːʂkrˌiːɡən
+verkelege vˈærkəlˌeːɡə
+verknaden vˈærknɑdən
+verknader vˈærknɑdər
+vitskapar vˈiːtskˌɑːpɑr
+vulkansk vʉlkˈɑːnsk
+vulkanutbrot vʉlkˈɑːnʉːtbrˌuːt
+vulkanøyar vʉlkˈɑːnˌœyɑr
+årsak ˈoːʂˌɑːk
+årsaka ˈoːʂˌɑːkɑ
+årsakene ˈoːʂˌɑːkənə
+åtak ˈoːtˌɑːk
+øydela ˈœydəlˌɑː
 
 [clitics]
 og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var har om med frå kan skal vil ved så men
@@ -806,6 +1092,31 @@ og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var h
 2000000: << millionar[ >>]
 1000000000: éin milliard[ >>]
 2000000000: << milliardar[ >>]
+// the day of a date (Unicode CLDR, common/rbnf/no.xml and nn.xml; Wiktionary, "Norwegian Nynorsk ordinal numbers")
+%day
+1: fyrste
+2: andre
+3: tredje
+4: fjerde
+5: femte
+6: sjette
+7: sjuande
+8: åttande
+9: niande
+10: tiande
+11: ellevte
+12: tolvte
+13: trettande
+14: fjortande
+15: femtande
+16: sekstande
+17: syttande
+18: attande
+19: nittande
+20: tjuande
+21: tjue>>
+30: trettiande
+31: tretti>>
 %n
 0: null
 1: eitt

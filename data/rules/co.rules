@@ -87,10 +87,10 @@ rr > rː
 s > s
 s > z / {V}_{V} | _[bdgmnvlr]
 ss > sː
-sc > ʃ / _{F}
 sc > ʃː / {V}_{F}
-sci > ʃ / _{A}
+sc > ʃ / _{F}
 sci > ʃː / {V}_{A}
+sci > ʃ / _{A}
 sg > ʒ / _{F}
 sgi > ʒ / _{A}
 t > t
@@ -108,6 +108,8 @@ z > t͡s
 zz > t͡sː
 ' > 0
 ’ > 0
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 n > ŋ / _[kɡ]
@@ -226,3 +228,13 @@ $ = dòllari
 @ = chjòcciula
 ° = gradi
 = = uguale à
+
+[units]
+// words: no source found for this language, borrowed: the Italian words with the Corsican ending -u
+km = chilometru, chilometri
+m = metru, metri
+cm = centimetru, centimetri
+mm = millimetru, millimetri
+kg = chilogrammu, chilogrammi
+g = grammu, grammi
+l = litru, litri

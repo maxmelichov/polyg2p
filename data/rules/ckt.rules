@@ -1,13 +1,25 @@
 // Chukchi, standard Cyrillic. л and ԓ are both [ɬ]; ъ, ʼ and ь after л ԓ ч before a vowel are the glottal stop; e is also written е
 // after consonants. Men's pronunciation (р stays [r]). Stress: the last syllable but one, moved left from a schwa.
-// No [num]: the count goes by twenties and ends at 400 (Dunn, in Chan). Sources: Wikipedia "Chukchi language" (after Dunn 1999).
+// Numbers: the count goes by twenties, 15 has a word of its own, the rest is added with пароԓ "extra" (25 = 20, 5 extra; 90 = 80, 10 extra),
+// said once at the end.
+// The words are those of the table in ru.wikipedia.org "Чукотский язык" (after Скорик); 120 to 180 and the like are added to the last round
+// hundred, as 700 = 400 and 300 is there. From 800 on (twice 400) nothing is written. Zero is the Russian word.
+// Sources: Wikipedia "Chukchi language" (after Dunn 1999), Russian Wikipedia.
 name = Chukchi
 script = Cyrl
 gold = wikt_ckt
 status = indicative
 apostrophe = ʼ
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
+// Latin letters typed inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t ë A E O P C X Y K M T H B Ë ŋ
+HC = а е о р с х у к м т ё А Е О Р С Х У К М Т Н В Ё ӈ
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӧ ӱ ҥ і ӥ ӝ ӟ ӵ ӈ ӄ ӓ ҍ ҏ ӊ ӎ ӆ ҋ һ ү ө А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӧ Ӱ Ҥ І Ӥ Ӝ Ӟ Ӵ Ӈ Ӄ Һ Ү Ө
 v = а е ё и о у ы э ю я
 c = б в г д ж з й к ӄ л ԓ ԯ м н ӈ п р с т ф х ц ч ш щ
 N = a e i iː o u ə
@@ -78,3 +90,59 @@ C = p t k q b d ɡ ʔ m n ŋ w f v s z ʃ ʒ x ɣ ɬ r j t͡ɕ t͡s
 penult {F}
 last {F} / _{C}*{N}{C}*{N}
 penult
+
+[num]
+%main
+0: ноль
+1: ыннэн
+2: ӈирэӄ
+3: ӈыроӄ
+4: ӈыраӄ
+5: мытԓыӈэн
+6: ыннанмытԓыӈэн
+7: ӈэръамытԓыӈэн
+8: амӈырооткэн
+9: ӄонъачгынкэн
+10/10: мынгыткэн[ >%extra> пароԓ]
+15/15: кыԓгынкэн[ >%extra> пароԓ]
+20/20: ӄԓиккин[ >%extra> пароԓ]
+40/40: ӈирэӄӄԓиккин[ >%extra> пароԓ]
+60/60: ӈыроӄӄԓеккэн[ >%extra> пароԓ]
+80/80: ӈыраӄӄԓеккэн[ >%extra> пароԓ]
+100: мытԓыӈӄԓеккэн[ >%extra> пароԓ]
+200/200: мынгытӄԓеккэн[ >%extra> пароԓ]
+300/300: кыԓгынӄԓеккэн[ >%extra> пароԓ]
+400/400: ӄԓиӄӄԓиккин[ >%extra> пароԓ]
+800: =%none=
+%extra
+1: ыннэн
+2: ӈиръэ
+3: ӈыръо
+4: ӈыръа
+5: =%main=
+10/10: мынгыткэн[ >>]
+15/15: кыԓгынкэн[ >>]
+20/20: ӄԓиккин[ >>]
+40/40: ӈирэӄӄԓиккин[ >>]
+60/60: ӈыроӄӄԓеккэн[ >>]
+80/80: ӈыраӄӄԓеккэн[ >>]
+100/100: мытԓыӈӄԓеккэн[ >>]
+200/200: мынгытӄԓеккэн[ >>]
+300/300: кыԓгынӄԓеккэн[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

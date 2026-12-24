@@ -1,0 +1,16 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	kyenkana		data/rules/lg.rules
+plus	gattako		data/rules/lg.rules
+minus	ggyako		data/rules/lg.rules
+percent	ku buli kikumi		data/rules/lg.rules
+deg	diguli		data/rules/lg.rules
+amp	ne		data/rules/lg.rules
+range	okutuuka ku		data/rules/lg.rules
+decimal	akatonnyeze		data/rules/lg.rules
+date_order	dmy		CLDR 50 common/main/lg.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Janwaliyo;Febwaliyo;Marisi;Apuli;Maayi;Juuni;Julaayi;Agusito;Sebuttemba;Okitobba;Novemba;Desemba		CLDR 50 common/main/lg.xml
+weekdays	Bal=Balaza;Lw2=Lwakubiri;Lw3=Lwakusatu;Lw4=Lwakuna;Lw5=Lwakutaano;Lw6=Lwamukaaga;Sab=Sabbiiti		CLDR 50 common/main/lg.xml
+usd	ddoola	CLDR: Doola ey’Amerika	data/rules/lg.rules
+eur	yuro		CLDR 50 common/main/lg.xml; data/rules/lg.rules
+gbp	pawundi	CLDR: Pawundi ey’eBungereza	data/rules/lg.rules

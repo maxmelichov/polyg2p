@@ -1,0 +1,44 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+# 9: fewer than two confirmed forms (see data/signs)
+# 10: fewer than two confirmed forms (see data/signs)
+1	−12 °C	maynas laba iyo toban digrii Selsiyaas	CLDR annotation balaas-maynas; CLDR units so
+1	≥ 18	siddeed iyo toban ama ka badan	CLDR annotation; sowiki "ka badan 500"
+1	< 10	ka yar toban	CLDR annotation
+1	#7	lambarka toddoba	sowiki "lambarka 28"; CLDR afar-gees is the sign
+1	5 °F	shan digrii Faahrenheyt	CLDR units so
+1	> 10	ka badan toban	sowiki "ka badan 500"; CLDR annotation
+2	23/09	saddex iyo labaatan Sebtembar	CLDR dates so
+2	Date: 31/12	Date: kow iyo soddon Diseembar	CLDR dates so
+4	v2.4.1	v laba dhibic afar dhibic kow	program
+4	3.5	saddex dhibic shan	program
+5	12-18	laba iyo toban ilaa siddeed iyo toban	sowiki "1332 ilaa 1406"
+5	3-2 ayay ku badiyeen	saddex laba ayay ku badiyeen	sowiki "1-0 ku garaacay"
+6	B12	B laba iyo toban	number words of the program; letters stay
+6	AB-0471-Z	AB eber afar toddoba kow Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	eber toddoba toddoba eber eber sagaal eber eber kow laba saddex	digit by digit; digit words of the program
+7	020 7946 0018	eber laba eber toddoba sagaal afar lix eber eber kow siddeed	digit by digit; digit words of the program
+8	deploy.sh	deploy dhibic SH	program
+8	/var/log/app	islaash var islaash log islaash app	CLDR annotation
+9	€3.5bn	saddex dhibic shan bilyan oo yuuro	sowiki "3.5 milyan oo Yuuro"
+11	5 saacadood	shan saacadood	CLDR units (long)
+11	1 saacad	hal saacad	CLDR units (long); hal before a noun: sowiki "hal saac"
+1	7 + 8 = 15	toddoba lagu daray siddeed waa shan iyo toban	rows plus eq
+1	25%	boqolkiiba shan iyo labaatan	rows percent
+1	50%	boqolkiiba konton	rows percent
+1	20 ± 3	labaatan balaas maynas saddex	rows pm
+1	25 < 12	shan iyo labaatan ka yar laba iyo toban	rows lt
+1	25 > 5	shan iyo labaatan ka badan shan	rows gt
+1	5 × 3	shan ku dhufo saddex	rows times
+1	15 ÷ 3	shan iyo toban qaybi saddex	rows div
+1	3 & 5	saddex iyo shan	rows amp
+2	15/03/2026	shan iyo toban Maarso laba kun iyo lix iyo labaatan	rows date_order date_form months
+2	Date: 25/12	Date: shan iyo labaatan Diseembar	rows date_order date_form months
+2	18/01	siddeed iyo toban Janaayo	rows date_order date_form months
+2	20/07/1998	labaatan Luulyo kun iyo sagaal boqol iyo siddeed iyo sagaashan	rows date_order date_form months
+4	12.7	laba iyo toban dhibic toddoba	rows decimal
+5	3-5	saddex ilaa shan	rows range
+9	5M	shan Milyan	rows million_abbr
+9	3bn	saddex Bilyan	rows million_abbr
+9	5 €	shan yuuro	rows eur
+9	20 €	labaatan yuuro	rows eur

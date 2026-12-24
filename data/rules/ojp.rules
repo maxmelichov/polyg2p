@@ -4,10 +4,14 @@
 // Sounds: https://en.wikipedia.org/wiki/Old_Japanese , the reconstruction of M. H. Miyake in its tables: i₁ i, i₂ ɨ, e₁ e, e₂ əj, o₁ o, o₂ ə; syllables
 // where the two kinds are not told apart (no index) are read i e o; p is p (later f, h), and b d z g are prenasalised (written
 // mb nd nz ŋɡ) inside a word, where alone they occur. The page lists other reconstructions and says that there is no consensus.
-// The accent is mostly not recorded: none is written. Numbers are not read.
+// The accent is mostly not recorded: none is written. ja.wikipedia.org 上代日本語 agrees on the consonants
+// (p, t also before i and u, prenasalised voiced ones) and names a theory with t͡s for s, which is not followed.
+// Numbers: the same English page (after Vovin 2020): 1 to 10, 20, 30, 40, 50, 70, 80, 100, 500, 800, 1000 and 10,000 are attested; 60, 90 and the other
+// hundreds are built with -so₁ and -po like them, and a sum is said as in the one attested example, mi₁so₁ti amari putatu 32. No word for 0: it is read in modern Japanese.
 name = Old Japanese
 script = Latn
 thousands = ,
+numbers = ja
 status = unmeasured
 
 [pre]
@@ -57,3 +61,31 @@ z > z / #_
 
 [stress]
 none
+
+[num]
+%main
+1: pi₁to₂
+2: puta
+3: mi₁
+4: yo₂
+5: itu
+6: mu
+7: nana
+8: ya
+9: ko₂ko₂no
+10: to₂wo[ amari >%sum>]
+20: patati[ amari >%sum>]
+30: <<so₁ti[ amari >%sum>]
+50: iso₁ti[ amari >%sum>]
+60: <<so₁ti[ amari >%sum>]
+100: mo₁mo₁[ amari >%sum>]
+200: <<poti[ amari >%sum>]
+500: ipoti[ amari >%sum>]
+600: <<poti[ amari >%sum>]
+1000: ti[ amari >%sum>]
+2000: <<ti[ amari >%sum>]
+10000: yo₂ro₂du[ amari >%sum>]
+20000/10000: <<yo₂ro₂du[ amari >%sum>]
+%sum
+1: =%main=tu
+10: =%main=

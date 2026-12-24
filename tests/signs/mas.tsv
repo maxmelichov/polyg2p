@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mas.tsv; number words: data/rules/mas.rules)
+1	3 & 5	uni o imiet	rows amp
+9	5 €	imiet Iropiyianí e yuro	rows eur
+9	20 €	tikitam Iropiyianí e yuro	rows eur

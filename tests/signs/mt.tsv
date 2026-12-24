@@ -1,0 +1,16 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/mt.tsv; number words: data/rules/mt.rules)
+1	7 + 8 = 15	sebgħa plus tmienja daqs ħmistax	rows plus eq
+1	25%	ħamsa u għoxrin fil-mija	rows percent
+1	50%	ħamsin fil-mija	rows percent
+1	5 × 3	ħamsa immoltiplika tlieta	rows times
+1	3 & 5	tlieta u ħamsa	rows amp
+2	15/03/2026	ħmistax ta’ Marzu elfejn u sitta u għoxrin	rows date_order date_form months
+2	Date: 25/12	Date: ħamsa u għoxrin ta’ Diċembru	rows date_order date_form months
+2	18/01	tmintax ta’ Jannar	rows date_order date_form months
+2	20/07/1998	għoxrin ta’ Lulju elf disaʼ mija u tmienja u disgħin	rows date_order date_form months
+4	3.5	tlieta punt ħamsa	rows decimal
+4	12.7	tnax punt sebgħa	rows decimal
+5	12-18	tnax sa tmintax	rows range
+5	3-5	tlieta sa ħamsa	rows range
+9	5 €	ħames ewro	rows eur
+9	20 €	għoxrin ewro	rows eur

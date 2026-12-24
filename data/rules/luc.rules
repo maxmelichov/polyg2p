@@ -1,0 +1,108 @@
+// Aringa (Low Lugbara; Yumbe, north-western Uganda), the orthography approved in 2011, which writes tone.
+// Source: D. A. Angupale, "Aringa Orthography, Spelling and Writing Guide" (Here is Life, 2011, aringati.org): the 38 letters, each with its sound, the four tones, the
+// consonant clusters, the glottal stop and the apostrophe; French Wikipedia "Aringa" (the same letters and tone marks).
+// Tilde = low ˩, acute = high ˥, circumflex = falling ˥˩, no mark = mid ˧. The tilde is never nasal. With a dot below ẹ ị ọ ụ are e i o u, without one ɛ ɪ ɔ ʊ: the text of the guide says three times that the
+// dot marks the +ATR or heavy vowels and that light ones have none; the sound column of its table has them the other way round. The number words settle it:
+// ãlu 1 and aro 8 (no dot) are àlʊ àrɔ, ịrị̃ 2, sụ 4 and mụdrị́ 10 (dots) are ìrì sū mūdrí in Ma'di and Olu'bo, the nearest relatives
+// (M. Blackings, N. Fabb in Chan's "Numeral Systems of the World's Languages", Numeralbank copy). There are no long vowels.
+// c j are the palatal stops c ɟ, w is ʋ; ꞌb ꞌd are implosive. The straight glottal sign is ʕ in the table and "a quick voice pause" in the text: ʔ is written.
+// The curved apostrophe marks a dropped letter and has no sound; before b and d either sign is read as the implosive. ng is ŋɡ, not named as such in the guide: n and ŋ are
+// separate letters there, and mb ŋm nd ng nz its clusters. The spelling hides nothing that the source names; no stress is given.
+// Numbers: the guide has only the words for one, two and a hundred: none are written, figures stay silent.
+// Digits are read in English; this is our choice, no source for the language says so.
+name = Aringa
+alias = low-lugbara aringa-ug aringa-ti
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u ẹ ị ọ ụ
+T = 1 3 5
+
+[pre]
+[ʼʹ′'Ꞌ] > ꞌ
+[‘`] > ’
+á > a1
+â > a5
+ã > a3
+à > a3
+é > e1
+ê > e5
+ẽ > e3
+è > e3
+í > i1
+î > i5
+ĩ > i3
+ì > i3
+ó > o1
+ô > o5
+õ > o3
+ò > o3
+ú > u1
+û > u5
+ũ > u3
+ù > u3
+ệ > ẹ5
+ộ > ọ5
+̣̃ > ̣3
+̣́ > ̣1
+̣̂ > ̣5
+̣̀ > ̣3
+̃ > 3
+́ > 1
+̂ > 5
+̀ > 3
+0 > 2 / {V}_~{T}
+’ > ꞌ / _[bd]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+5 > ˥˩
+a > a
+e > ɛ
+ẹ > e
+i > ɪ
+ị > i
+o > ɔ
+ọ > o
+u > ʊ
+ụ > u
+b > b
+ꞌb > ɓ
+c > c
+d > d
+ꞌd > ɗ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+mgb > mɡ͡b
+n > n
+n > ŋ / _g
+ŋ > ŋ
+ŋm > ŋm
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > ʋ
+x > ks
+y > j
+z > z
+ꞌ > ʔ
+’ > 0
+- > 0
+
+[stress]
+none

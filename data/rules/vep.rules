@@ -3,15 +3,16 @@
 // Sources: Wikipedia "Veps language", Wiktionary number list; Chan, Numeral Systems (A. Künnap).
 name = Veps
 script = Latn
-status = unmeasured
+status = indicative
 apostrophe = ʹ
 minus = minus
+gold = nelex_vep // tools/cldf_gold.py
 
 [classes]
 v = a e i o u y ü ä ö
 s = e i ä ö ü y ʹ
-N = ɑ e i o u y æ ø
-C = b bʲ d dʲ f fʲ ɡ ɡʲ h hʲ j k kʲ l lʲ m mʲ n nʲ p pʲ r rʲ s sʲ ʃ z zʲ ʒ t tʲ v vʲ t͡s t͡sʲ t͡ʃ d͡ʒ bː dː ɡː kː lː lʲː mː nː nʲː pː rː sː sʲː ʃː tː tʲː
+N = ɑ e i o u y æ ø iː uː yː
+C = b bʲ d dʲ f fʲ ɡ ɡʲ h hʲ j k kʲ l lʲ m mʲ n nʲ ŋ p pʲ r rʲ s sʲ ʃ z zʲ ʒ t tʲ v vʲ t͡s t͡sʲ t͡ʃ d͡ʒ bː dː ɡː kː lː lʲː mː nː nʲː pː rː sː sʲː ʃː tː tʲː
 
 [pre]
 ['’ʼ´ˈ′] > ʹ
@@ -25,6 +26,9 @@ a > ɑ
 e > e
 i > i
 i > j / {v}_
+ii > iː
+uu > uː
+üü > yː
 o > o
 u > u
 ü > y
@@ -61,6 +65,7 @@ m > mʲ / _{s}
 mm > mː
 n > n
 n > nʲ / _{s}
+n > ŋ / _[kg]
 nn > nː
 nn > nʲː / _{s}
 p > p
@@ -116,3 +121,13 @@ initial
 [symbols]
 + = plus
 € = euro
+
+[units]
+// words: no source found for this language, borrowed: the Russian words in Latin letters
+km = kilometr
+m = metr
+cm = santimetr
+mm = millimetr
+kg = kilogramm
+g = gramm
+l = litr

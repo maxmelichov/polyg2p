@@ -30,8 +30,36 @@ C = b w v ɡ ʁ d ʒ ʑ z j k q l m n ŋ p r s t f χ h t͡s ɕ ʃ ʃɕ ʔ
 // letters of Tatar words only, and of Russian words only
 S = ә ө ү җ һ
 R = ц щ ё ф
+NC = б в г д ж з й к л м н п р с т ф ц ч ш щ ь ъ
+// before о, or before its syllable: к г х stand there in native and Arabic words too (Башкорт, гомер)
+NP = б в д ж з й л м н п р с т ф ц ч ш щ ь ъ
+NN = а б в г д е ж з и й к л м н о п р с т у ф х ч ш ы э ю я ь
+KK = б г д з к п с т ф
+// endings after a Russian noun
+SF = ы га ка да та лы лык чы чылык лар дар тар лары тары ның ны е гә кә дә тә ле лек че ләр ләре нең не
 
 [pre]
+// A Russian loan keeps its Russian vowels (en.wikipedia.org/wiki/Tatar_language, after Berta 1998: [ɨ ɛ ɔ ä] "in Russian loans"). It is known by ц щ ё,
+// a cluster at the start, -ль -ика -изм -ция -ист at the end, or by о beside vowels that harmony rules out. Q marks it.
+0 > Q / #{*}*[цщё]{*}*_# | #{KK}[рл]{NN}*_# | #[сш][тпкл]{NN}*_# | #{NN}*(ль|ика|изм|ция|ист)_# | #в[оер]{*}*_#
+0 > Q / #{NN}*[аеиу]{NC}*{NP}о{*}*_# | #{NP}*о{NC}+[еи]{*}*_# | #ко{NC}+[еи]{*}*_#
+Q > 0 / Q_
+// its stressed о е (in the last closed syllable, or before a last -а) stay, the others are said а and и; к г stay k ɡ, not in an ending
+о > O / _{CC}+{SF}?Q# | _{CC}+аQ#
+е > E / {CC}_{CC}+{SF}?Q# | {CC}_{CC}+аQ# | {CC}_(ц|)ияQ# | {CC}_яQ#
+O > о / [тзс]_р{SF}?Q#
+// е of an ending
+е > Y / [яә]{*}*_{*}*Q# | [слнтдч]_Q# | н_ңQ# | л_[кр]Q#
+о > а / _{*}*Q#
+е > йи / [ьъ]_{*}*Q#
+е > и / {CC}_{*}*Q#
+к > K / _{*}*[оеиэуаEOыюяё]{*}*Q# | _{CC}*Q#
+г > G / _{*}*[оеиэуаEOыюяё]{*}*Q# | _{CC}*Q#
+// к г of a Tatar ending: before ы, in -лык and in the dative
+K > к / _ы | ы_Q#
+G > г / _ы | {CC}_аQ#
+Q > 0
+Y > е
 нче > 0 / #_#
 нчы > 0 / #_#
 // шигъри, икътисад: the hard sign marks the uvular; кый гый before a soft syllable are [qi ʁi]
@@ -57,7 +85,7 @@ R = ц щ ё ф
 я > йа
 ю > йү / [әеөүиэ]_ | #_{CC}+[әеөүи] | #_{CC}+ь
 ю > йу
-ё > йо
+ё > йо / #_ | {L}_ | [ъь]_
 // the glide
 у > ў / {L}_
 ү > ў / {L}_
@@ -67,6 +95,12 @@ R = ц щ ё ф
 э > ъ / [аә]_{CC}
 
 [map]
+// with the stress
+O > ˈo
+E > ˈe
+K > k
+G > ɡ
+ль > lʲ
 а > ɑ
 ә > æ
 б > b
@@ -80,6 +114,7 @@ R = ц щ ё ф
 җ > ʑ
 з > z
 и > i
+и > ɤ / ц_
 й > j
 к > k / {R}{*}*_ | _{*}*{R}
 к > q / _{BV} | {BV}_~{L} | {BV}{CC}_~{L}
@@ -107,6 +142,9 @@ R = ц щ ё ф
 щ > ʃɕ
 ы > ɤ
 э > e
+// before я ю е the sign only separates: кулъяулык [quljɑwlɤq]
+ъ > 0 / _й
+ё > ʲˈɵ
 ъ > ʔ / _{CC}
 ъ > ʔ / _[әаи]
 ъ > 0
@@ -128,6 +166,8 @@ v > f / _# | _[ptkqsʃɕ]
 
 [stress]
 mono = yes
+// егерме "twenty" ends in stress like the other numerals: its -ме is not the question particle
+-1 / #jeɡerm_#
 // stress falls before these endings: -ча/-чә (татарча), the question -мы/-ме, -мын/-мен after a consonant, the negation
 // in forms that cannot be anything else
 -2 / _{C}+ɕ(ɑ|æ)#
@@ -136,7 +176,7 @@ mono = yes
 -3 / _{C}*(mɑ|mæ)(dɤ|de|dɤm|dem|dɤŋ|deŋ|dɤq|dek|ʁɑn|ɡæn)#
 -2 / _{C}+(mɑs|mæs|mɤj|mɤjm)#
 -2 / _[lrtn](mi|mim)#
--3 / _{*}*t͡sij(ɑ|æ)#
+-3 / _{*}*t͡s(i|ɤ)j(ɑ|æ)# | _{C}+ikɑ#
 final
 
 [words]
@@ -251,6 +291,13 @@ $ = доллар
 б.э = безнең эра
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

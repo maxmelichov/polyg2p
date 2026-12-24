@@ -1,0 +1,147 @@
+// Candoshi-Shapra (Kandozi-Chapra, Loreto, Peru): the alphabet of 2009 (R.D. 2553-2009-ED: mb nd ng nts nx nll) and the older one of J. Tuggy and
+// the Bible (b d g for the prenasalised stops, v for w, ll for nll).
+// Sources: Wikipedia "Candoshi-Shapra language" (sounds); Cross-linguistic Phonological Frequencies (XPF), "Candoshi-Shapra" (letter table after
+// Tuggy 1966 and SAPhon); the resolution (list of letters).
+// x is the retroflex affricate ʈ͡ʂ, z the retroflex fricative ʂ. The prenasalised sounds are voiced, as is usual between vowels: m b, n d, ŋ ɡ.
+// Double vowels are long. The accent falls on the first or second syllable, nothing in the spelling decides which: read where it is written.
+// The letter j of the 2009 list has no value in the sources; it is read h, as in Spanish names.
+// Numbers: J. Tuggy in Chan's "Numeral Systems of the World's Languages", 1 to 20 on hands and feet, with his accents; above twenty they are rare, and
+// the Spanish words stand there (borrowed: no source says so).
+name = Candoshi-Shapra
+alias = candoshi kandozi kandozi-chapra murato shapra chapra
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+decimal = púnto
+minus = ménos
+
+[classes]
+V = a e i o u á é í ó ú
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+áa > ˈaː
+ée > ˈeː
+íi > ˈiː
+óo > ˈoː
+úu > ˈuː
+b > m b
+mb > m b
+d > n d
+nd > n d
+g > ŋ ɡ
+ng > ŋ ɡ
+ch > t͡ʃ
+h > h
+j > h
+k > k
+l > l
+ll > ɲ d͡ʒ
+nll > ɲ d͡ʒ
+m > m
+n > n
+ñ > ɲ
+n > ŋ / _k
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+nts > n d͡z
+v > w
+w > w
+x > ʈ͡ʂ
+nx > ɳ ɖ͡ʐ
+y > j
+z > ʂ
+ʼ > ʔ
+- > 0
+// Spanish names and loans
+c > k
+c > s / _[eiéí]
+f > f
+q > k
+qu > k / _[eiéí]
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: mínamda
+2: tsíbonada
+3: toóchipa
+4: ipónponaro
+5: zamiátpata
+6: mínam matáyaro
+7: tsíbon matáyaro
+8: toóchipa matáyaro
+9: ipónponaro matáyaro
+10: kowíz íptaro
+11: kutsás mínam matáyaro
+12: kutsás tsíbon matáyaro
+13: kutsás toóchipa matáyaro
+14: kutsás ipónponaro matáyaro
+15: arágich kutsás matáyaro
+16: mínam arágich kutsás matáyaro
+17: tsíbon arágich kutsás matáyaro
+18: toóchipa arágich kutsás matáyaro
+19: ipónponaro arágich kutsás matáyaro
+20: arágich kutsás íptaro
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = atʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doblebe
+x = ekis
+y = je
+z = seta

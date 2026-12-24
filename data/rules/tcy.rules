@@ -1,0 +1,160 @@
+// Tulu in the Kannada script.
+// Sources: Wikipedia "Tulu language" (sounds, spelling of ɯ and ɛ), "Kannada script" (letter values); J. Brigel, "A Grammar of the Tulu
+// Language" (1872: letters, numbers up to a lakh); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; R. N. D'Souza:
+// numbers in today's pronunciation, whose forms are used here).
+// A virama at the end of a word is the vowel ɯ, also before a zero-width non-joiner; before another consonant, and before a zero-width
+// joiner, it is no vowel; before ಂಡ it is ɯ (ಮಲ್ತ್ಂಡ್). e at the end of a word is ɛ (malpuve "I make"); the third person malpuve "he makes" is spelled the same and is
+// wrongly read with ɛ. ḷ is kept apart from l, as in the southern dialect. The letters of aspirates are read with aspiration.
+// No stress is written: no source describes it.
+name = Tulu
+alias = tulu tcy-knda tcy-in
+script = Knda
+status = unmeasured
+thousands = ,
+
+[classes]
+C = ಕ ಖ ಗ ಘ ಙ ಚ ಛ ಜ ಝ ಞ ಟ ಠ ಡ ಢ ಣ ತ ಥ ದ ಧ ನ ಪ ಫ ಬ ಭ ಮ ಯ ರ ಱ ಲ ವ ಶ ಷ ಸ ಹ ಳ ೞ ಜ಼ ಫ಼
+P = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ d͡ʒ d͡ʒʱ ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ ɾ l ʋ ʃ ʂ s h ɭ ɭ z f
+S = ಾ ಿ ೀ ು ೂ ೃ ೆ ೇ ೈ ೊ ೋ ೌ ್
+
+[map]
+ಅ > a
+ಆ > aː
+ಇ > i
+ಈ > iː
+ಉ > u
+ಊ > uː
+ಋ > ɾ u
+ಎ > e
+ಏ > eː
+ಐ > a i̯
+ಒ > o
+ಓ > oː
+ಔ > a u̯
+ಾ > aː
+ಿ > i
+ೀ > iː
+ು > u
+ೂ > uː
+ೃ > ɾ u
+ೆ > e
+ೆ > ɛ / _#
+ಎ > ɛ / _#
+ೇ > eː
+ೈ > a i̯
+ೊ > o
+ೋ > oː
+ೌ > a u̯
+್ > 0
+್ > ɯ / _# | _- | _ಂ[ಟಡ]
+್‌ > ɯ
+್‍ > 0
+್‌ > ɯ / _#
+್‍ > ɯ / _#
+‌ > 0
+‍ > 0
+಼ > 0
+ಂ > m
+ಂ > ŋ / _[ಕಖಗಘ]
+ಂ > ɲ / _[ಚಛಜಝ]
+ಂ > ɳ / _[ಟಠಡಢ]
+ಂ > n / _[ತಥದಧನಸ]
+ಃ > h
+ಽ > 0
+- > 0
+{C} > {P}
+{C} > {P} a / _~{S}
+
+[post]
+n > ɲ / _(t͡ʃ|t͡ʃʰ|d͡ʒ|d͡ʒʱ)
+kk > kː
+ɡɡ > ɡː
+t͡ʃt͡ʃ > t͡ʃː
+d͡ʒd͡ʒ > d͡ʒː
+ʈʈ > ʈː
+ɖɖ > ɖː
+ɳɳ > ɳː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ɾɾ > ɾː
+ll > lː
+ɭɭ > ɭː
+ʋʋ > ʋː
+ʃʃ > ʃː
+ss > sː
+ɲɲ > ɲː
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Kannada word
+0: ಸೊನ್ನೆ
+1: ಒಂಜಿ
+2: ರಡ್ಡ್
+3: ಮೂಜಿ
+4: ನಾಲ್
+5: ಐನ್
+6: ಆಜಿ
+7: ಏಲ್
+8: ಎಣ್ಮ
+9: ಒರ್ಂಬ
+10: ಪತ್ತ್
+11: ಪತ್ತೊಂಜಿ
+12: ಪದ್ರಾಡ್
+13: ಪದ್ಮೂಜಿ
+14: ಪದ್ನಾಲ್
+15: ಪದ್ನೈನ್
+16: ಪದ್ನಾಜಿ
+17: ಪದ್ನೇಲ್
+18: ಪದ್ನೆಣ್ಮ
+19: ಪದ್ನೊರ್ಂಬ
+20: ಇರ್ವ[>%t>]
+30: ಮುಪ್ಪ[>%t>]
+40: ನಲ್ಪ[>%t>]
+50: ಐವ[>%t>]
+60: ಅಜ್ಪ[>%t>]
+70: ಎಲ್ಪ[>%t>]
+80: ಎಣ್ಪ[>%t>]
+90: ಸೊಣ್ಪ[>%t>]
+100: ನೂದು
+101: ನೂತ >>
+200: ಇರ್ನೂದು
+201: ಇರ್ನೂತ >>
+300: ಮುನ್ನೂದು
+301: ಮುನ್ನೂತ >>
+400: ನಾಲ್‍ನೂದು
+401: ನಾಲ್‍ನೂತ >>
+500: ಐನೂದು
+501: ಐನೂತ >>
+600: ಆಜಿನೂದು
+601: ಆಜಿನೂತ >>
+700: ಏಲ್‍ನೂದು
+701: ಏಲ್‍ನೂತ >>
+800: ಎಣ್ಮನೂದು
+801: ಎಣ್ಮನೂತ >>
+900: ಒರ್ಂಬನೂದು
+901: ಒರ್ಂಬನೂತ >>
+1000: ಸಾರ
+1001: ಸಾರತ >>
+2000: << ಸಾರ[ >>]
+100000: ಒಂಜಿ ಲಕ್ಷ[ >>]
+200000/100000: << ಲಕ್ಷ[ >>]
+// the unit after a ten: -t- and the unit
+%t
+0: =%main=
+1: ತೊಂಜಿ
+2: ತ್‍ರಡ್ಡ್
+3: ತ್‍ಮೂಜಿ
+4: ತ್‍ನಾಲ್
+5: ತೈನ್
+6: ತಾಜಿ
+7: ತೇಲ್
+8: ತೆಣ್ಮ
+9: ತೊರ್ಂಬ

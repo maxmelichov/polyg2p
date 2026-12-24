@@ -2,15 +2,25 @@
 // ejectives, 'm 'n 'l 'w 'y the glottalised resonants) and in the NAPA letters (ə q ǧ x̌ ƛ ꟛ c dᶻ kʷ).
 // Stress: the first heavy syllable (a full vowel, or ə before a resonant that closes the syllable), else the last vowel.
 // Sources: Wikipedia "Kwakʼwala" (stress after Zec 1994).
-// No [num]: the number words take classifiers and no complete list was found.
+// ǥ for g̱: ru.wikipedia.org Квакиутл (язык), alphabet.
+// Numbers: Chan, Numeral Systems of the World's Languages, "Kwakiutl" (P. J. Wilson 2009): 1 to 30, the tens, 100, 200, 1000, 2000 and sə before the
+// unit after 30. His ɡ̌, for which he gives ɡʲ with a question mark, is the plain g here. 300 to 900, 3000 and more and the joining after a hundred
+// are built from these words and are not from the list. The words for things counted take classifiers, which are not given. No word for 0.
+// 0 is read in English; this is our choice, no source for the language says so.
 name = Kwak'wala
 alias = kwakiutl kwakwala
 script = Latn
 thousands = ,
+numbers = en-ca
 gold = kwk_latn_broad
 status = indicative
 apostrophe = ʼ always
 typed = 7:ʔ
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
 
 [classes]
 V = a e i o u ə ɘ
@@ -23,6 +33,7 @@ C = p t k kʷ q qʷ ʔ b d ɡ ɡʷ ɢ ɢʷ pʼ tʼ kʼ kʷʼ qʼ qʷʼ t͡s d͡z
 w̱ > ̱w
 ḵ > q
 g̱ > ǧ
+ǥ > ǧ
 x̱ > x̌
 ē > e
 ō > o
@@ -121,6 +132,50 @@ final
 
 [final]
 ɘ > ə
+
+[num]
+1: nʼəm
+2: maʔɬ
+3: yudəxʷ
+4: mu
+5: səkʼa
+6: qʼəƛʼa
+7: ʔəƛəbu
+8: məʔɬgʷənəɬ
+9: nʼanʼəma
+10: ləʔəstu
+11: nʼəmagu
+12: maʔɬagu
+13: yudəxʷwəgu
+14: muwagu
+15: səkʼagu
+16: qʼəƛʼagu
+17: ʔəƛəbogu
+18: maʔɬgʷənʼaɬəgu
+19: nʼanʼəmagu
+20: məɬcəmgusto
+21: nʼənʼəmgola
+22: həmaʔɬola
+23: həyudəxola
+24: həmugola
+25: sikʼasgəmgola
+26: qʼəƛʼagola
+27: ʔəƛəbugola
+28: həmʼaʔɬgʷənʼaɬola
+29: nʼənʼanʼəmagola
+30: yudəxʷsəmgusto[ sə >>]
+40: musgəmgusto[ sə >>]
+50: sayakʼəsmgusto[ sə >>]
+60: qʼaƛʼəsgəmgusto[ sə >>]
+70: ʔəƛəbusgəmgusto[ sə >>]
+80: maʔɬgʷənʼaɬcəmgusto[ sə >>]
+90: nʼanʼəmasgəmgusto[ sə >>]
+100: lakʼənd[ sə >>]
+200: maʔɬpʼənyʼagi[ sə >>]
+300: << lakʼənd[ sə >>]
+1000: luxʷsəmxʼid[ sə >>]
+2000: maʔɬpʼənxʼid[ sə >>]
+3000: << luxʷsəmxʼid[ sə >>]
 
 [symbols]
 & = dłu'

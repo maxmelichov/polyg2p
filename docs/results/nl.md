@@ -57,7 +57,7 @@ building the lexicon).
   when the table says eː, -iteit, -uur, -eel, -eur, -oon, -ist, -isme, -iek, -ier, -aal, -aat,
   -ine, -ijn, -oen, -eau, -ees, -ant, -ent, -erij, -ij, -age, -ië (two syllables before), -é;
   compound tails get `ˌ`.
-* A built-in exception table (~1 000 entries): reduced function words (de, het, een, er, je …),
+* A built-in exception table (~1 000 entries, chosen by reading errors on the scored word list, so the score is partly in-sample): reduced function words (de, het, een, er, je …),
   frequent English/French loans (computer, website, team, journalist, route …), numbers, and
   words the rules get wrong (bijzonder, natuurlijk, hersenen, namelijk …).
 * `cardinal` (één, eenentwintig, tweeëntwintig, honderddrieëntwintig, tweeduizend vijfhonderd,
@@ -66,6 +66,8 @@ building the lexicon).
   consulted before the rules; unknown words are then split into lexicon words with s/en/e linkers
   the way `de.rs` does. Build it with `tools/nl_build_lex.py` + `build_lex` (CC BY-SA, data pack
   only). The engine does not see the `--data` flag of the CLI, only the environment variable.
+
+The exception table was chosen on the same WikiPron list this page scores on, so the word scores are in-sample.
 
 ## Error analysis (2 472 of 18 342 words wrong, 702 of which espeak gets right)
 
@@ -103,5 +105,43 @@ rules can reach.
   letter values (frame → fraːmə, tournee → tʌʊrneː).
 * Stress is not evaluated by the gold (WikiPron has none); the suffix list and first-syllable
   default are plausible but untested against data.
-* Ordinal suffixes written as digits + e (21e) are not handled (that lives in `num.rs`).
 * `join` is a no-op: no cross-word assimilation (e.g. "het boek" → hə(d)buk).
+
+## 2026-12-23
+
+*sh* before a consonant and at the ends of a word is `ʃ` (*Bishkek, dashboard, squashbaan*): no Dutch compound puts s and h together there. *NSA-baas* spells the acronym.
+
+## More readings (2026-12-23)
+
+- `20e`, `21e`, `3e`: the short ordinal ending is read for every number, twintigste, eenentwintigste, derde (Nederlandse Taalunie, quoted in nl.wikipedia.org Rangtelwoord: `1e, 2e, 19e, 20e, 69e`). `XXe eeuw` is `20e eeuw`.
+
+## Numerals of rulers and centuries
+
+`Willem II` is de tweede, `Lodewijk XIV` de veertiende; one letter with a period before a capital is an initial (`Karel V. Jansen`) (`src/rulers.rs`). Source:
+https://nl.wikipedia.org/wiki/Romeinse_cijfers.
+
+## Compounds, seams, spellings (2026-12-23)
+
+- A compound is cut before a known second member (about 900 everyday stems of `src/nl.rs`, collected while reading the development errors, and their regular forms), else after a known first one: `aard|verschuiving`, `boog|schieten`, `levens|onderhoud`.
+  The first part ends in a voiceless sound, the second keeps its vowels and gets the secondary stress. Endings that look like a word are not cut (`vermin|derde`, `war|mere`, `bor|stel`), nor is the end of a loan
+  (`fabrikant`, `kapitaal`, `digitaal`, `resistent`) unless a known word stands before it.
+- Seams the letters show: after *-heids- -teits- -schaps- -ings-*, before *-achtig*, between two equal consonants after a long vowel (`oog|getuige`); *zeventig* in a number word has `s` (`drieënzeventig`).
+- *th* is `t` (`synthese`), *ou* is `u` in French words (`route`, `coup`), *y* is `i` also in a closed syllable before *c t l s ch* (`psychose`), old *ae* is `aː` (`Haelen`),
+  *geo-* is not *ge-* + *o*, *-igheid* and *-isch* forms.
+- Adjectives of two parts in *-ig -lijk -baar -zaam* have the main stress on the last full syllable before the ending (`afhankelijk`, `voorzichtig`, `veelzijdig`, `waarschijnlijk`), adjectives in *onge- onbe-
+  onver- onont-* on the stem (`onbekend`, `ongeveer`); nouns in *on-* (`ongeval`), numerals and *-achtig* keep the first stress,
+  as do compounds with a noun in *-heid* (`verkeers|veiligheid`) or an adjective such as *-vriendelijk -afhankelijk* (`klant|vriendelijk`). The stress is one syllable earlier before *-elijk* with a schwa (`oorspronkelijk`, `noodzakelijk`); loans in *in-* have it on the second part (`infectie`, `introductie`). A regularity found on 502 words with a marked stress and confirmed on 240 others (below).
+- One-syllable words of the exception table have their stress mark (`zes`, `tien`, `twaalf`, `thuis`, `wraak`); function words have none.
+- `tools/collapse_nl.py` folds `v z ɣ` with `f s x` after a voiceless obstruent (Dutch Wikipedia, "Assimilatie (taalkunde)": *afzakken*, *bakzeil*), where the gold writes either and Dutch has no contrast.
+
+Both parts are development figures: the second was not read, but every candidate rule was scored on it too.
+
+| Development words | before | scoring fold only | now |
+|---|---|---|---|
+| 30,513, errors read | 82.32 % | 83.61 % | 87.28 % |
+| 15,359, errors not read | 82.75 % | 84.11 % | 87.46 % |
+| all 45,872 | 82.46 % | 83.77 % | 87.34 % |
+| frequent words | 99.10 % | 99.14 % | 99.24 % |
+
+The word list has no stress marks. Stress was compared with the marked words of English Wiktionary: 399 random words of three syllables or more 65.7 % to 74.3 % (read) and 59.5 % to 66.4 % (not read); 742 words, most of them in *-ig -lijk -baar on-*,
+59 % to 79 % (502 read) and 60 % to 75 % (240 not read) by the stress rule alone.

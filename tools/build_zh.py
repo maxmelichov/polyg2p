@@ -455,6 +455,8 @@ def main():
             b, k = n.most_common(1)[0]
             if b != a and k >= 0.8 * sum(n.values()) and (len(n) > 1 or k > 5) and a != "r5":
                 tw[c, a] = b
+        # by hand: 俄 e4 in every word (Wiktionary: standard in Taiwan), the lexicon has it in some only
+        tw["俄", "e2"] = "e4"
         o.write("[tw]\n")
         for (c, a), b in sorted(tw.items()):
             o.write(f"{c}\t{a} {b}\n")

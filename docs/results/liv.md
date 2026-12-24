@@ -14,3 +14,6 @@ no Livonian voice.
 
 Known gaps: the broken tone of long vowels and diphthongs (lexical, two thirds of the remaining errors); `ō` is always [ɒː],
 in loans it is [oː] (rōza); `õ` at the start of a second stem of a compound.
+
+Changed since (dev 84.4% -> 84.5% broad, 86.2% -> 86.3% lang): `ü ǖ` of the older spelling and `ȳ` had no rule and were lost (`külā`); they are y and yː
+([Latvian Wikipedia, Lībiešu valoda](https://lv.wikipedia.org/wiki/Lībiešu_valoda), after Viitso).

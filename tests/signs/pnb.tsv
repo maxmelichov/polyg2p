@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pnb.tsv; number words: data/rules/pnb.rules)
+4	3.5	تِنّ اِعشَارِیَہ پَن٘ج	rows decimal
+4	12.7	بارَہ اِعشَارِیَہ سَتّ	rows decimal

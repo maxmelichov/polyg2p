@@ -1,0 +1,229 @@
+// Ghomala' (Bandjoun and others; West Cameroon), the general alphabet of the Cameroonian languages.
+// Sources: Wikipedia "Ghomalaʼ language" (alphabet with the value of each letter: aə ɐ, c t͡ʃ, j d͡ʒ, gh ɣ, zh ʒ, ny ɲ; p b t d k before h are affricates p͡ɸ b͡β t͡θ d͡ð k͡x,
+// after Nissim 1981; tones), French Wikipedia "Ghomalaʼ" (tone marks: acute high, grave low, caron rising, circumflex falling, no mark mid).
+// A written tone mark is read; a vowel without a mark is mid (French Wikipedia) and is written so in a word that has a mark, else it gets no sign. Doubled vowels are long (general alphabet).
+// Numbers: Domché Teko in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ghomala", in the letters of the alphabet. The list has no link behind 100 and 1000: the parts follow each other;
+// a multiplier is joined to its word as in 200 and 2000, from 10,000 on too (no source).
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Ghomala'
+alias = bbj-cm ghomala ghomálá ghomalaʼ
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e ə ɛ i o ɔ u ʉ
+T = 1 2 3 4 5
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+K = b c d f g h j k l m n ŋ p q r s t v w x y z ɓ ɗ ɖ ' ʼ
+
+[pre]
+[’'‘ꞌ`] > ʼ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// the mark of a long vowel stands on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ə{T}ə > əə{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+ʉ{T}ʉ > ʉʉ{T}
+11 > 1
+33 > 3
+[ε] > ɛ
+[ǝ] > ə
+// a vowel without a mark in a word that has marks is mid
+0 > 2 / [12345]{*}*{K}{V}+_~{V}~[12345] | (#|{K}){V}+_~{V}~[12345]{*}*[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ə > ə
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+ʉ > ʉ
+aa > aː
+ee > eː
+əə > əː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ʉː
+aə > ɐ
+aəə > ɐː
+ʼ > ʔ
+ʼ > 0 / #_
+b > b
+bh > b͡β
+bv > b͡v
+c > t͡ʃ
+d > d
+dh > d͡ð
+dz > d͡z
+f > f
+g > ɡ
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kh > k͡x
+l > l
+m > m
+m > ɱ / _{T}*[fv] | _{T}*pf | _{T}*bv
+n > n
+n > ŋ / _{T}*[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+ph > p͡ɸ
+pf > p͡f
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+th > t͡θ
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+zh > ʒ
+
+[stress]
+none
+
+[num]
+%spellout
+1: yə́muʼ
+2: yə́pwə́
+3: yə́tá
+4: yápfʉə̀
+5: yə́tɔ̂
+6: ntɔ̀kə́
+7: sɔmbwə́ə
+8: hɔ̌m
+9: vʉ̀ʼʉ́
+10: ghǎm
+11: shwǎmuʼ mghǎm
+12: >%s> mghǎm
+20: m̌bʉə́ə
+21: >%s> m̌bʉə́ə
+30: m̌ntá
+31: >%s> m̌ntá
+40: m̀ghâpfʉə̀
+41: >%s> m̀ghâpfʉə̀
+50: m̌ntɔ̂
+51: >%s> m̌ntɔ̂
+60: m̀ghântɔ̀kə́
+61: >%s> m̀ghântɔ̀kə́
+70: m̀ghâmsɔ̀m
+71: >%s> m̀ghâmsɔ̀m
+80: m̀ghâmhɔ̌m
+81: >%s> m̀ghâmhɔ̌m
+90: m̀ghâmvʉ̀ʼʉ́
+91: >%s> m̀ghâmvʉ̀ʼʉ́
+100: ŋkhə̄[ >>]
+200: ŋkhə<%m<[ >>]
+1000: shàʼá[ >>]
+2000: shàʼá<%m<[ >>]
+10000/1000: shàʼá<<[ >>]
+%s
+1: shwamuʼ
+2: shwɔpwə́ə
+3: shwɔptá
+4: shwɔpfʉə̀
+5: shwɔptɔ̂
+6: shwɔpntɔkə́
+7: shwɔpsɔmbwə́
+8: shwɔp hɔ̌m
+9: shwɔpvʉ̀ʼʉ́
+%m
+2: pwə́ə
+3: tá
+4: pfʉə̀
+5: tɔ̂
+6: ntɔ̀kə́
+7: sɔmbwə́ə
+8: hɔ̌m
+9: vʉ̀ʼʉ́
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

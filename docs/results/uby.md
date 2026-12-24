@@ -10,7 +10,7 @@ from Circassian. Russian and Turkish loans with full `u i` come out as `əw əj`
 Numerals (base 20) from E. Chan's survey; 101-999 with a remainder are built after the pattern of 21-99 (…ала …ала). No words for the decimal
 point, % and currencies.
 
-Sources: Wikipedia "Ubykh phonology", "Ubykh language"; letter chart of Omniglot.
+Sources: Wikipedia "Ubykh phonology", "Ubykh language"; Wiktionary, "Ubykh transliteration" (letter table).
 
 WikiPron `uby_cyrl_narrow`, split by sha256(word) % 5; test scored once, 2026-12-22. No espeak-ng voice.
 

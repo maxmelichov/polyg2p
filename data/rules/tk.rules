@@ -4,12 +4,16 @@
 // which is always long, and in üý iý; the uvular q ʁ of back words; the stress. Length is given to the suffixes and
 // loans where the shape tells it, and to a list of frequent stems with a Common Turkic long vowel; elsewhere it is
 // missing from the output.
+// The suffixes with a long vowel, and b between vowels, are those of H. Yıldırım, "Türkmen Türkçesinde
+// Okuyuş ve Söyleyiş Kuralları" (Akademik Dil ve Edebiyat Dergisi, 2024), dergipark.org.tr/tr/download/article-file/3756506.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Turkmen
 alias = tuk tk-tm
 script = Latn
 gold = tuk_latn_broad tuk_latn_narrow
 decimal = bitin
 minus = minus
+dot = nokat
 
 [classes]
 BV = a o u y ā ō ū ȳ
@@ -19,12 +23,12 @@ CC = b ç d f g h j ž k l m n ň p r s ş t w ý z
 V = ɑ ɑː o oː u uː ɯ ɯː e eː æː i iː ø øː y yː
 C = b p t d t͡ʃ d͡ʒ f h χ ʁ ɡ q k l m n ŋ ɾ θ ð ʃ ʒ w j
 // endings that may follow a stem
-SF = lar ler y i yň iň uň üň ň ym im um üm m a e da de dan den ny ni nyň niň sy si syn sin myz miz ňyz ňiz yna ine na ne dyr dir ly li lyk lik ça çe çy çi ja je ky ki
+SF = lar ler y i yň iň uň üň ň ym im um üm m a e da de dan den ny ni nyň niň sy si syn sin myz miz ňyz ňiz yna ine na ne dyr dir ly li lyk lik ünji ça çe çy çi ja je ky ki
 // stems with a long vowel: name mountain stone narrow snow blood goose number spring side oil hungry white few moon bee
 // heavy yellow rich exists garden; fire(ot is also grass) ten road empty; four self lake blue; salt ice; girl trace;
-// one tooth work people night
-ST = ad dag daş dar gan gaz san ýaz ýan ýag aç ak az aý ary agyr sary baý bar bag ýol ýok ýog boş dört dörd öz köl gök gög duz buz gyz yz bir diş iş il gije
-SL = ād dāg dāş dār gān gāz sān ýāz ýān ýāg āç āk āz āý āry āgyr sāry bāý bār bāg ýōl ýōk ýōg bōş dȫrt dȫrd ȫz kȫl gȫk gȫg dūz būz gȳz ȳz bīr dīş īş īl gīje
+// one tooth work people night; man village history wide dry flour tip big short carpet sleep (as in Yıldırım)
+ST = ad dag daş dar gan gaz san ýaz ýan ýag aç ak az aý ary agyr sary baý bar bag ýol ýok ýog boş dört dörd öz köl gök gög duz buz gyz yz bir diş iş il gije adam oba taryh giň gury un uç iri gysga haly uky
+SL = ād dāg dāş dār gān gāz sān ýāz ýān ýāg āç āk āz āý āry āgyr sāry bāý bār bāg ýōl ýōk ýōg bōş dȫrt dȫrd ȫz kȫl gȫk gȫg dūz būz gȳz ȳz bīr dīş īş īl gīje ādam ōba tārȳh gīň gūry ūn ūç īri gȳsga hāly ūky
 
 [pre]
 // 2025-nji: the number is read as an ordinal, its ending is not read twice
@@ -40,7 +44,30 @@ an > ān / m_# | st_{SF}*# | ý_#
 // and -ban -jan -han, which no native participle in -an gives
 a > ā / {FV}{CC}+_{CC}+{SF}*#
 a > ā / [bjh]_n{SF}*#
+// the same at the end of a word of two syllables (seda, wepa), and u in Arabic participles (merhum, meşhur, maglum, mazmun)
+a > ā / #{CC}*[eiüö]{CC}+_#
+u > ū / #{CC}*e{CC}+_{CC}# | #ma{CC}{CC}_{CC}#
 a > ā / h_na{SF}*#
+// suffixes: -lap, -waç, -baz, -dar, -zar, -zat, -stan, -nama, -zada, -hor, -ýança, -agada
+a > ā / {L}{CC}+l_p# | w_ç{SF}*# | b_z{SF}*# | {L}{CC}+z_[rt]{SF}*# | st_n{SF}*# | n_ma{SF}*# | z_da{SF}*#
+a > ā / {CC}d_r{SF}*#
+a > ā / ý_nça# | ynç_#
+o > ō / {L}{CC}*h_r{SF}*#
+a > ā / _gada(n)?# | _pdyr{*}*#
+// a before p at the end of a word of two and more syllables: the converb in -ap (baglap) and loans (hasap, kitap)
+a > ā / {L}{CC}+_p#
+// Arabic short a: tarap, talap, arap
+ā > a / #t?a[rl]_p#
+// -maga "to do", -daky "that in", the long -ynça "until"; -zat of loans also after a vowel (azat)
+a > ā / {L}{CC}*m_ga# | {L}{CC}*[dt]_ky{SF}*#
+a > ā / {L}z_t{SF}*#
+// the vowel at the end of a noun is long before the possessive endings: almamyz [almaamyz]; not in ata, eje, kaka, aga, baba, mama, nor in -saňyz "if you"
+a > ā / {L}{CC}+_(myz|ňyz){SF}*#
+// one syllable with a written final g d b j (bag, zag, ýog): the consonant stayed voiced after a long vowel only
+a > ā / #{CC}*_[gdbj](y|yň|yny|ynda|yndan|lar|lary|laryň)?#
+// a before d j and a vowel in the first syllable: inside native words these come from t ç after a long vowel (ady, ajy; aty "his horse" is short);
+// not after g, where loans have a short a (gadam)
+a > ā / #~g{CC}*_[dj][aouy]
 üý > ǖ
 iý > ī / _{CC}
 
@@ -85,16 +112,25 @@ y > ɯ
 ȳ > ɯː
 ý > j
 z > ð
+// letters that occur only in names and loanwords
+c > k
+q > k
+v > v
+x > ks
 
 [post]
 // initial back g is a stop
 ʁ > ɢ / #_ | [nŋ]_
+// b between voiced sounds inside a word is a fricative
+b > β / ({V}|[ɾlwjzðʁ])_{V}
 b > p / _#
 d > t / _#
 d͡ʒ > t͡ʃ / _#
 
 [stress]
 mono = yes
+// ylmy "scientific", resmi "official": -my -mi is not the question particle
+-1 / #(ɯlm|ɾeθm)_#
 // before the question -my/-mi and the negation in forms that cannot be anything else
 -2 / _{C}m(ɯ|i)#
 -2 / _{C}+(mɑθ|mez)#
@@ -103,6 +139,9 @@ final
 
 [words]
 on ˈoːn
+üçin yt͡ʃˈyːn
+bütin bytˈyːn
+gündiz ɡynnˈyːð
 barada bɑɾɑdˈɑ
 
 [clitics]

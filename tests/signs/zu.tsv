@@ -1,0 +1,24 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+# 5: fewer than two confirmed forms (see data/signs)
+# 9: fewer than two confirmed forms (see data/signs)
+# 10: fewer than two confirmed forms (see data/signs)
+# 11: fewer than two confirmed forms (see data/signs)
+1	−12 °C	minus ishumi nambili amadigri Celsius	program; program; zuwiki "wama-Celsius"
+1	5 ± 2	kuhlanu hlanganisa susa kubili	CLDR annotation
+1	5 °F	kuhlanu amadigri Fahrenheit	program
+2	23/9	mhla zingamashumi amabili nantathu kuSepthemba	zuwiki "mhla zingama-24 kuSepthemba"
+2	2026-12-20	mhla zingamashumi amabili kuDisemba izinkulungwane ezimbili namashumi amabili nesithupha	zuwiki "mhla zingama-24 kuSepthemba"
+2	2026/9/24	mhla zingamashumi amabili nane kuSepthemba izinkulungwane ezimbili namashumi amabili nesithupha	zuwiki "mhla zingama-24 kuSepthemba"
+4	v2.4.1	v kubili ichashazi kune ichashazi kunye	program
+4	3.5	kuthathu ikhefu kuhlanu	program
+4	3.10.2	kuthathu ichashazi ishumi ichashazi kubili	program
+5	banqobe 3-2	banqobe kuthathu kubili	no word: the two numbers
+6	B12	B ishumi nambili	number words of the program; letters stay
+6	AB-0471-Z	AB iqanda kune isikhombisa kunye Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	iqanda isikhombisa isikhombisa iqanda iqanda isishiyagalolunye iqanda iqanda kunye kubili kuthathu	digit by digit; digit words of the program
+7	020 7946 0018	iqanda kubili iqanda isikhombisa isishiyagalolunye kune isithupha iqanda iqanda kunye isishiyagalombili	digit by digit; digit words of the program
+8	deploy.sh	deploy ichashazi SH	program
+8	/var/log/app	isleshi var isleshi log isleshi app	CLDR annotation
+8	report_final.pdf	report umugqa ophansi final ichashazi pdf	CLDR annotation; program
+9	½	uhhafu	program

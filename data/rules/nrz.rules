@@ -1,0 +1,129 @@
+// Lala or Nara (Central Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Lala language (Papua New Guinea)" (five vowels, consonants p t k ʔ b d g v s m n l and h in two words, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Lala" (N. Kim: ʔ for the apostrophe).
+// The apostrophe is a glottal stop. Stress: on the last syllable but one; it moves when a syllable is added.
+// Numbers: 6 is twice three, 8 twice four, 7 and 9 add one; the Bible has koinavui 30, kalakoinavui 60, sinavu ka 100.
+// The numbers without words here are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Lala
+alias = lala nara pokau
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+penult
+
+[num]
+%card
+0: siro
+1: ka
+2: lua
+3: koi
+4: vani
+5: ima
+6: kalakoi
+7: kalakoi ka
+8: kalavani
+9: kalavani ka
+10: ʻouka[ >>]
+20: luanavui[ >>]
+30: koinavui[ >>]
+40: vaninavui[ >>]
+50: imanavui[ >>]
+60: kalakoinavui[ >>]
+70: kalakoi kanavui[ >>]
+80: kalavaninavui[ >>]
+90: kalavani kanavui[ >>]
+100: sinavu <<[ >>]
+600: sinavu <<
+601: =%none=
+602: sinavu <<[ >>]
+700: sinavu <<[ >>]
+800: sinavu <<
+801: =%none=
+802: sinavu <<[ >>]
+900: sinavu <<[ >>]
+1000: sinavu ʻouka
+1001: =%none=
+2000: sinavu luanavui
+2001: =%none=
+3000: sinavu koinavui
+3001: =%none=
+4000: sinavu vaninavui
+4001: =%none=
+5000: sinavu imanavui
+5001: =%none=
+6000: sinavu kalakoinavui
+6001: =%none=
+7000: sinavu kalakoi kanavui
+7001: =%none=
+8000: sinavu kalavaninavui
+8001: =%none=
+9000: sinavu kalavani kanavui
+9001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

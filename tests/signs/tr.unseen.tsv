@@ -1,0 +1,6 @@
+# type, input, expected words, source
+1	7 ≠ 5	yedi eşit değildir beş	CLDR annotations/tr.xml
+1	-2 °C	eksi iki santigrat derece	CLDR main/tr.xml units
+3	48 dk 12 sn	kırk sekiz dakika on iki saniye	CLDR main/tr.xml units
+4	5,26	beş virgül yirmi altı	CLDR rbnf/tr.xml
+9	¾	dörtte üç	CLDR rbnf/tr.xml

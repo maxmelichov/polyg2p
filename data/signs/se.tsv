@@ -1,0 +1,20 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	lea		data/rules/se.rules
+plus	plus		data/rules/se.rules
+minus	eret		data/rules/se.rules
+percent	proseantta		data/rules/se.rules
+degc	grádat Celsius		CLDR 50 common/main/se.xml
+degf	grádat Fahrenheit		CLDR 50 common/main/se.xml
+deg	gráda	CLDR: grádat	data/rules/se.rules
+amp	ja		CLDR 50 common/main/se.xml; data/rules/se.rules
+sq2	neliömehter|neliömehtera|neliömehtera	forms: one|two|other	CLDR 50 common/main/se.xml
+decimal	rihkku		data/rules/se.rules
+date_form	{month} {day_ord}[ beaivi {year}]	geassemánu 7. beaivi 1905: the month first, in the genitive, the day as an ordinal; the file has no ordinals: the day is said as the plain number	se.wikipedia.org, Norga; the pages of the days
+months	ođđajagemánu;guovvamánu;njukčamánu;cuoŋománu;miessemánu;geassemánu;suoidnemánu;borgemánu;čakčamánu;golggotmánu;skábmamánu;juovlamánu		corrected: genitive; CLDR 50 common/main/se.xml
+weekdays	vuos=vuossárga;maŋ=maŋŋebárga;gask=gaskavahkku;duor=duorasdat;bear=bearjadat;láv=lávvardat;sotn=sotnabeaivi		CLDR 50 common/main/se.xml
+duration_form	{h} diibmur {m} minuhtta	hour forms: one|two|other diibmu|diimmur|diibmur; minute forms: one|two|other minuhta|minuhtta|minuhtta	CLDR 50 common/main/se.xml
+abbr	o.Kr.=ovdal Kristtusa;m.Kr.=maŋŋel Kristtusa	eras	CLDR 50 common/main/se.xml
+million_abbr	bn=miljardi|miljardit|miljardit;md=miljardi|miljardit|miljardit;M=miljona|miljonat|miljonat;mn=miljona|miljonat|miljonat	forms: one|two|other	CLDR 50 common/main/se.xml
+usd	dollára		data/rules/se.rules
+eur	euro		CLDR 50 common/main/se.xml; data/rules/se.rules
+gbp	punda		data/rules/se.rules

@@ -1,0 +1,108 @@
+// Kaʼapor, Urubú-Kaapor (Maranhão, Brazil), Tupi-Guarani.
+// Letters: x = [ʃ], j = [j], y = [ɨ], ʼ = [ʔ], ng = [ŋ], ngw = [ŋʷ], kw = [kʷ], r = [ɾ]; tilde = nasal; e and o are middle vowels, often open.
+// Stress: mostly the last syllable.
+// Hidden: nasal vowels are often left without the tilde: the spelling is not settled and one word is written in several ways.
+// Sources: R. Caldas, "Uma proposta de dicionário para a língua Kaʼapór" (UnB 2009: sounds, and entries with the written word, its sounds and its phonemes;
+// https://www.etnolinguistica.org/tese:caldas-2009); https://pt.wikipedia.org/wiki/L%C3%ADngua_caapor (variants of spelling with a transcription). Numbers:
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kaapor.htm: hands and feet to 20; "the Kaapor today have used Portuguese numbers": those above 20.
+name = Kaʼapor
+alias = kaapor caapor
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+i > i
+ĩ > ĩ
+o > o
+õ > õ
+u > u
+ũ > ũ
+y > ɨ
+ỹ > ɨ̃
+h > h
+j > j
+k > k
+kw > kʷ
+m > m
+n > n
+ng > ŋ
+ngw > ŋʷ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+x > ʃ
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+f > f
+g > ɡ
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+v > v
+z > z
+á > ˈa
+â > a
+à > a
+ä > a
+é > ˈe
+ê > e
+è > e
+í > ˈi
+ó > ˈo
+ô > o
+ò > o
+ö > o
+ú > ˈu
+ü > u
+
+[stress]
+final
+
+[num]
+%card
+1: peteĩ
+2: mokõi
+3: mahapyr
+4: jutumeme
+5: petei awa po pa
+6/5: awa po wajar >>
+10: jande po pa
+11/10: awa py >>
+15: awa py petei har upa
+16/15: awa py wajar >>
+20: awa py pa
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

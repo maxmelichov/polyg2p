@@ -16,6 +16,8 @@ tools/pl_err.py 20000 (unweighted)
   espeak  : 19546/20000 = 97.7%
 ```
 
+The rules and the loan words were written against these same words, so both figures are in-sample.
+
 Notation agreement with espeak-ng (`pl` voice) on the 5 000 most frequent
 words: 94.1% identical strings (after the ligature fold `lib.rs` applies),
 94.4% ignoring stress marks. Throughput: ~650 k words/s single core.
@@ -87,6 +89,10 @@ café, pub*) and single-letter tokens (*y, ż, ś*). Native Polish vocabulary is
 covered; the only native-word misses come from gold entries that look wrong
 (*nóg* → `nɔk`, *niezwykłe* → `wɛ`).
 
+## Roman numerals (2026-12-23)
+
+`Ludwik XVI`, `Jana Pawła II`, `II wojna światowa` are ordinals; `PKB-u` is the letter names with the ending.
+
 ## Known gaps
 
 * No lexicon: unpredictable loanword pronunciation beyond the small table.
@@ -101,6 +107,7 @@ covered; the only native-word misses come from gold entries that look wrong
 
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `2 kobiety` dwie kobiety, `10 policjantów` dziesięciu policjantów, `w 2020 roku` ... dwudziestym roku, `5 maja` piątego maja. Preposition, noun ending, month, year
 and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table learned from SGJP (`data/num_gender.tsv`, BSD-2-Clause).
+Before a feminine noun in the accusative 1 is `za jedną godzinę`, by the words of `data/one_forms.tsv` and the nouns that the CLDR counts. The same table has the forms after `w` and `na` (`na jednym miejscu`) and the neuters in -ę (`jedno zwierzę`).
 
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
@@ -110,3 +117,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 2 331 | 66.4 % | **93.4 %** | 59.3 % |
 | spelled-out numerals | test | 548 | 69.3 % | **92.2 %** | 62.4 % |
+
+## 2026-12-23: faults of the text pass
+
+`m.in. 3 ministrów`: między innymi governs nothing; `49,99 zł` with the grosze.

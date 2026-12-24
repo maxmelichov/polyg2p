@@ -1,0 +1,189 @@
+// Shina (Gilgiti) (Gilgit-Baltistan, Pakistan) in the Shina letters of the primers and dictionaries (M. A. Ziya, S. A. Shakeel, R. Kohistani).
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Shina_language: a sound for every letter with its place in the word, tables of the vowels: short a i u are signs, short e o the letters with a small
+// sideway noon (یࣿ وࣿ), long vowels the letters; the long ones without a sign have no tone, ٗ is the rising ˨˦, ٰ the falling tone ˥˩. The short vowels have a high tone each, which is not shown.
+// څ t͡s, ڇ ʈ͡ʂ, ڙ ʐ, ݜ ʂ, ݨ ɳ, ن٘گ ŋ, ں ن٘ nasal vowel. Stops with ھ are aspirated. ؤ ئ at the end of a word are w j. ء is silent. The sound of the letters of Arabic words is the first one the page gives.
+// The signs of the vowels may be left out in writing: then short vowels are missing here and ی و are read eː oː. The spelling of Dras in India (چْ جْ شْ نْ) is not read.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shina.htm (C. Radloff): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there without length and tone, spelled with these letters here. What follows a hundred
+// with گَہ "and" is our guess. No word for zero was found.
+// 0 is read in Urdu; this is our choice, no source for the language says so.
+name = Shina (Gilgiti)
+alias = shina gilgiti-shina sina
+script = Arab
+numbers = ur
+status = unmeasured
+thousands = ,
+
+[classes]
+Z = َ ُ ِ
+M = ٗ ٰ ࣿ
+L = ا ٲ ے و ی
+C = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ہ ء ئ څ ڇ ڙ ݜ ݨ ڱ
+
+[text]
+۔ > .
+، > ,
+؛ > ;
+
+[pre]
+ك > ک
+ي > ی
+ى > ی
+ه > ہ
+ة > ہ
+ۃ > ہ
+ۂ > ہ
+أ > ا
+إ > اِ
+ْ > 0
+آ > اا
+{Z}ھ > ھ{Z}
+ن٘گ > ڱ
+ن٘ > ں
+نگ > ڱ
+سً > ݜ
+رً > ڙ
+حٍ > ڇ
+ڡً > ڦ
+// a short vowel at the end of a word is written with its sign and ہ
+ہ > 0 / {Z}_#
+// a consonant at the end of a word carries a hamza
+ؤ > W / _#
+ئ > Y / _#
+ؤ > و
+// w and j at the beginning of a word; alif carries a vowel there
+و > W / #_
+ی > Y / #_
+ا > َ / #_{C}
+ا > 0 / #_{Z} | #_{L}
+// w and j behind zabar and before a vowel
+و > W / _{Z} | َ_~{M} | _ا | {L}_{L} | {M}_{L}
+ی > Y / _{Z} | َ_~{M} | _ا | {L}_{L} | {M}_{L}
+
+[map]
+َ > a
+ِ > i
+ُ > u
+ا > aː
+اٗ > aː˨˦
+اٰ > aː˥˩
+ی > eː
+یٗ > eː˨˦
+یٰ > eː˥˩
+ے > eː
+ےٗ > eː˨˦
+ےٰ > eː˥˩
+ِی > iː
+ِیٗ > iː˨˦
+ِیٰ > iː˥˩
+و > oː
+وٗ > oː˨˦
+وٰ > oː˥˩
+ُو > uː
+ُوٗ > uː˨˦
+ُوٰ > uː˥˩
+یࣿ > e
+ےࣿ > e
+وࣿ > o
+َں > ã
+ِں > ĩ
+ُں > ũ
+اں > ãː
+اٗں > ãː˨˦
+اٰں > ãː˥˩
+یں > ẽː
+یٗں > ẽː˨˦
+یٰں > ẽː˥˩
+ےں > ẽː
+ےٗں > ẽː˨˦
+ےٰں > ẽː˥˩
+ِیں > ĩː
+ِیٗں > ĩː˨˦
+ِیٰں > ĩː˥˩
+وں > õː
+وٗں > õː˨˦
+وٰں > õː˥˩
+ُوں > ũː
+ُوٗں > ũː˨˦
+ُوٰں > ũː˥˩
+یࣿں > ẽ
+ےࣿں > ẽ
+وࣿں > õ
+
+W > w
+Y > j
+ب > b
+پ > p
+ت > t
+ٹ > ʈ
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ڈ > ɖ
+ذ > z
+ر > r
+ڑ > ɽ
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+غ > ɣ
+ف > f
+ق > q
+ک > k
+گ > ɡ
+ل > l
+م > m
+ن > n
+ہ > h
+ء > 0
+ئ > 0
+څ > t͡s
+ڇ > ʈ͡ʂ
+ڙ > ʐ
+ݜ > ʂ
+ݨ > ɳ
+ڱ > ŋ
+ھ > ʰ
+ّ > ː
+ں > n
+
+
+[stress]
+none
+
+[num]
+1: ایࣿک
+2: دُہ
+3: ڇےࣿ
+4: چار
+5: پوࣿش
+6: ݜَہ
+7: سَت
+8: اَںݜ
+9: نَو
+10: دَئ
+11: اَکَئ
+12: بَئ
+13: ڇوࣿںئ
+14: چوࣿندےࣿئ
+15: پَنزےࣿئ
+16: ݜوࣿںئ
+17: سَتَئ
+18: اَݜٹَںئ
+19: کُنِہ
+20/20: بِہ[ گَہ >>]
+40/20: دُبِہ[ گَہ >>]
+60/20: ڇےࣿبِیوࣿ[ گَہ >>]
+80/20: چَربِیوࣿ[ گَہ >>]
+100: شَل[ گَہ >>]
+200: << شَل[ گَہ >>]
+1000: ہَزَر[ گَہ >>]
+2000: << ہَزَر[ گَہ >>]

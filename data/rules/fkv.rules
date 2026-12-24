@@ -1,0 +1,125 @@
+// Kven (Kainun kieli), written with the Finnish letters plus đ [ð] and š. Close to Finnish; the h after a consonant
+// (praatathaan, omhaan) is sounded, so ph th kh are two sounds. Double letters are long; ng is [ŋː], nk [ŋk].
+// Stress on the first syllable, with a weaker one on the third, as in Finnish and in the transcribed numerals of the source.
+// Sources: Wikipedia "Kven language" (vowels, consonants, alphabet, ng and nk, sample texts); Chan, Numeral Systems of the World's
+// Languages, "Kven Finnish" (number words with stress marks). miljoona is the Finnish word (no source for Kven).
+name = Kven
+alias = kven kvensk
+script = Latn
+status = unmeasured
+decimal = pilkku
+minus = miinus
+
+[classes]
+v = a e i o u y ä ö å æ ø
+N = ɑ e i o u y æ ø ɑː eː iː oː uː yː æː øː
+C = p b t d k ɡ m n ŋ f ʋ ð s ʃ h l r j t͡s t͡ʃ z i̯ u̯ y̯ e̯ o̯ ø̯ pː bː tː dː kː ɡː mː nː ŋː fː ʋː ðː sː ʃː hː lː rː jː
+
+[pre]
+æ > ä
+ø > ö
+ü > y
+
+[map]
+a > ɑ
+aa > ɑː
+b > b
+bb > bː
+c > k
+c > s / _[eiyäö]
+d > d
+dd > dː
+đ > ð
+đđ > ðː
+e > e
+ee > eː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+i > i
+i > i̯ / {v}_
+ii > iː
+ie > i e̯
+j > j
+jj > jː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _k
+ng > ŋː
+o > o
+oo > oː
+p > p
+pp > pː
+q > k
+r > r
+rr > rː
+s > s
+ss > sː
+š > ʃ
+šš > ʃː
+sh > ʃ / #_
+t > t
+tt > tː
+ts > t͡s
+tš > t͡ʃ
+u > u
+u > u̯ / [aeio]_
+uu > uː
+uo > u o̯
+v > ʋ
+vv > ʋː
+w > ʋ
+x > k s
+y > y
+y > y̯ / [äöei]_
+yy > yː
+yö > y ø̯
+z > s
+ž > ʃ
+å > oː
+ä > æ
+ää > æː
+ö > ø
+öö > øː
+
+[stress]
+initial
+
+[final]
+{N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
+
+[clitics]
+ja
+
+[num]
+0: nolla
+1: yksi
+2: kaksi
+3: kolme
+4: neljä
+5: viisi
+6: kuusi
+7: seittemen
+8: kahđeksen
+9: yhđeksen
+10: kymmenen
+11: >>toista
+20: <<kymmentä[ >>]
+100: sata[ >>]
+200: <<sataa[ >>]
+1000: tuhat[ >>]
+2000: <<tuhatta[ >>]
+1000000: miljoona[ >>]
+2000000: << miljoonaa[ >>]
+
+[symbols]
+& = ja

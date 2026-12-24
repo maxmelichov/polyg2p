@@ -1,0 +1,209 @@
+// Mambila of Cameroon.
+// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Mambila" (archive.org, rosettaproject_mcu_ortho-1: every letter with its phoneme, tone marks); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
+// Wikipedia "Mambila language" (sounds); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Cameroun Mambila" (Atta), spelled with these letters (its ɛ is written e, the alphabet has no ɛ).
+// c j are t͡ʃ d͡ʒ, ny ɲ. d is written r after a vowel (the page: /d/ = d, r): r is the flap ɾ. Double vowels, written where the tone glides, are long.
+// Of four tones the highest (acute) and the lowest (grave) are written, the two in the middle are not; the circumflex of texts is the fall of the General Alphabet.
+// Numbers: cuɔ̀b joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Cameroon Mambila
+alias = mambila mabila
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e i o ɔ u
+T = 1 3 4 5
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 3 grave, 4 caron, 5 circumflex
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a3a3 > aa3
+a4a4 > aa4
+a5a5 > aa5
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+a5a > aa5 / _~{T}
+e1e1 > ee1
+e3e3 > ee3
+e4e4 > ee4
+e5e5 > ee5
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+e5e > ee5 / _~{T}
+i1i1 > ii1
+i3i3 > ii3
+i4i4 > ii4
+i5i5 > ii5
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+i5i > ii5 / _~{T}
+o1o1 > oo1
+o3o3 > oo3
+o4o4 > oo4
+o5o5 > oo5
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+o5o > oo5 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ3ɔ3 > ɔɔ3
+ɔ4ɔ4 > ɔɔ4
+ɔ5ɔ5 > ɔɔ5
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+u1u1 > uu1
+u3u3 > uu3
+u4u4 > uu4
+u5u5 > uu5
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+u5u > uu5 / _~{T}
+
+[map]
+n > ɲ / _[cj]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+gb > ɡ͡b
+kp > k͡p
+c > t͡ʃ
+j > d͡ʒ
+ny > ɲ
+ŋ > ŋ
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: cén
+2: fàl
+3: tagár
+4: neà
+5: tîn
+6: ténjén
+7: tébel
+8: téndele
+9: tárèneà
+10: julà[ cùɔ̀b >>]
+20: ndètoón[ cùɔ̀b >>]
+30: julà <<[ cùɔ̀b >>]
+100: juií[ cùɔ̀b >>]
+200: juií <<[ cùɔ̀b >>]
+1000: bɔ̀rɔ̀[ cùɔ̀b >>]
+2000: bɔ̀rɔ̀ <<[ cùɔ̀b >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

@@ -1,0 +1,135 @@
+// Nigerian Fulfulde, in the Latin alphabet and in Ajami, the Arabic spelling used in print since 2003, which writes every vowel.
+// Sources: Wikipedia "Nigerian Fulfulde" (the Ajami and Latin alphabets with the IPA value of every letter, the vowel signs, long vowels, prenasalized
+// consonants), French Wikipedia "Peul nigérian" (letters). Based on ff.rules, which has the numbers too: they are those of Fula in general, no list for
+// Nigeria was found.
+// j is [ɟ] (nj ɲɟ), c [t͡ʃ]~[c], ƴ [ʄ] (the Latin table writes jˤ), x [x]. In Ajami ش is c, ط ɗ, غ g, ٻ ɓ, ڤ p, ݝ ŋ, ݧ ny, ۑ ƴ; ث ص s, ذ ز ظ j, ض l, ق خ k
+// are letters of loans; texts also have پ for p. Fatha + alif aa, dot below e, small v above o, ىٰ after e, ي after i, و after o u make the vowel long.
+// Prenasalized consonants are nasal + stop. ع and the apostrophe are the glottal stop.
+name = Nigerian Fulfulde
+alias = fulfulde-nigeria
+include = ff
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[text]
+// Arabic punctuation
+، > ,
+؛ > ;
+؟ > \?
+۔ > .
+؞ > .
+
+[pre]
+[’'‘ꞌ`ʻ] > ʼ
+// Ajami letters, written as the Latin spelling
+ـ > 0
+پ > p
+ب > b
+ٻ > ɓ
+ت > t
+ث > s
+ج > j
+ح > h
+خ > k
+د > d
+ذ > j
+ر > r
+ز > j
+س > s
+ش > c
+ص > s
+ض > l
+ط > ɗ
+ظ > j
+غ > g
+ݝ > ŋ
+ف > f
+ڤ > p
+ق > k
+ک > k
+ك > k
+ل > l
+م > m
+ن > n
+ه > h
+ۑ > ƴ
+ݧ > ɲ
+َ > a
+ٜ > e
+ِ > i
+ٛ > o
+ُ > u
+// shadda, before or after the vowel sign
+b > bb / _[aeiou]?ّ
+ɓ > ɓɓ / _[aeiou]?ّ
+t > tt / _[aeiou]?ّ
+s > ss / _[aeiou]?ّ
+j > jj / _[aeiou]?ّ
+h > hh / _[aeiou]?ّ
+k > kk / _[aeiou]?ّ
+d > dd / _[aeiou]?ّ
+r > rr / _[aeiou]?ّ
+c > cc / _[aeiou]?ّ
+l > ll / _[aeiou]?ّ
+ɗ > ɗɗ / _[aeiou]?ّ
+g > gg / _[aeiou]?ّ
+ŋ > ŋŋ / _[aeiou]?ّ
+f > ff / _[aeiou]?ّ
+p > pp / _[aeiou]?ّ
+m > mm / _[aeiou]?ّ
+n > nn / _[aeiou]?ّ
+ƴ > ƴƴ / _[aeiou]?ّ
+ɲ > ɲɲ / _[aeiou]?ّ
+و > وو / _[aeiou]?ّ
+ي > يي / _[aeiou]?ّ
+ّ > 0
+aا > aa
+eىٰ > ee
+iي > ii / _~[aeiou]
+oو > oo / _~[aeiou]
+uو > uu / _~[aeiou]
+و > w
+ي > y
+ى > y
+ٰ > 0
+ا > 0
+[عءأإ] > ʼ
+ْ > 0
+// the older letters of Nigeria
+ʼy > ƴ / #_
+ny > ɲ
+
+[map]
+jj > ɟː
+ƴƴ > ʄː
+nj > ɲ ɟ
+nng > ŋː ɡ
+nnj > ɲː ɟ
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+j > ɟ
+ƴ > ʄ
+x > x
+ɲ > ɲ
+ʼ > ʔ
+- > 0
+// letters of names
+
+[stress]
+none
+
+

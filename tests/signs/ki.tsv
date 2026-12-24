@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ki.tsv; number words: data/rules/ki.rules)
+1	7 + 8 = 15	mũgwanja na inyanya nĩ ikũmi na ithano	rows plus eq
+1	25%	mĩrongo ĩrĩ na ithano harĩ igana	rows percent
+1	50%	mĩrongo ĩtano harĩ igana	rows percent
+1	3 & 5	ithatũ na ithano	rows amp
+2	15/03/2026	ikũmi na ithano Kĩhu ngiri igĩrĩ na mĩrongo ĩrĩ na ithathatũ	rows date_order date_form months
+2	Date: 25/12	Date: mĩrongo ĩrĩ na ithano Gatumu	rows date_order date_form months
+2	18/01	ikũmi na inyanya Mũgaa	rows date_order date_form months
+2	20/07/1998	mĩrongo ĩrĩ Gathano ngiri ĩmwe na magana kenda na mĩrongo kenda na inyanya	rows date_order date_form months
+4	3.5	ithatũ kĩndoti ithano	rows decimal
+4	12.7	ikũmi na igĩrĩ kĩndoti mũgwanja	rows decimal
+5	12-18	ikũmi na igĩrĩ nginya ikũmi na inyanya	rows range
+5	3-5	ithatũ nginya ithano	rows range
+9	5 €	ithano yuro	rows eur
+9	20 €	mĩrongo ĩrĩ yuro	rows eur

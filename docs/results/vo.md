@@ -3,7 +3,7 @@
 Rule file `data/rules/vo.rules`, no lexicon. One letter, one sound; `c j z` as voiceless `tʃ ʃ ts`, ä `ɛ`, ö `ø`, ü `y`. Stress on
 the last vowel; the question clitic -li keeps the stress of its word. Numbers to 999,999,999, one word per group of three digits.
 
-Sources: Wikipedia "Volapük"; numerals from languagesandnumbers.com and the grammar at volapuk.evertype.com.
+Sources: Wikipedia "Volapük"; numerals from Wiktionary (number list for Volapük) and the grammar at volapuk.evertype.com.
 
 WikiPron `vol_latn_broad`; "lang" folds the voiced variants of c j s z that the norm allows, a/ɑ and r/ɾ (`tools/collapse_vo.py`).
 

@@ -1,0 +1,103 @@
+// Konzo (Lhukonzo, Uganda and DR Congo).
+// Sources: Wikipedia "Konjo language (Bantu)" (consonant table with the spelling: b β, bb ɓ, gh ɣ, gy ɟ, ky c, lh ɭ, th ʈ, ts, ngy ɲɟ; vowel
+// chart); French Wikipedia "Konjo (langue bantoue)" (alphabet of B. Kambale 2007, and that of the Ministry of Education with ï ü).
+// The chart has i u and ɪ ʊ, the school alphabet i u and ï ü; no source at hand says which letter is which vowel, so ï ü are read like i u.
+// Tone is not in the spelling.
+// Numbers are read in English (our choice, no source for the language says so): only 2 to 10 were found.
+name = Konzo
+alias = lhukonzo olhukonzo lukonzo koo-ug
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[pre]
+[’ʼ‘`ꞌ] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > ɛ
+i > i
+ï > i
+o > o
+u > u
+ü > u
+aa > aː
+ee > ɛː
+ii > iː
+ïï > iː
+oo > oː
+uu > uː
+üü > uː
+b > β
+bb > ɓ
+b > b / m_
+// foreign words
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gh > ɣ
+gy > ɟ
+h > h
+j > d͡ʒ
+k > k
+ky > c
+l > l
+lh > ɭ
+m > m
+n > n
+n > ɲ / _gy | _ky
+n > ŋ / _[kgq]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+th > ʈ
+ts > t͡s
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[symbols]
+& = na
++ = na
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

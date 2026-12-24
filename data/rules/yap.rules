@@ -1,0 +1,147 @@
+// Yapese (Thiin nu Waqaab), the orthography of the 1970s with q and double vowels, and the older one with an apostrophe.
+// Source: Wikipedia "Yapese language" (after J. T. Jensen 1977 and K. Ballantyne 2005: letters, sounds). q and ' alone are ʔ, ' after a consonant
+// makes it an ejective (pʼ tʼ kʼ fʼ θʼ) or glottalized (mˀ nˀ ŋˀ lˀ jˀ wˀ); double vowels, ae, ea, oe are long; b d g are β ð ɣ, stops after a nasal.
+// Older texts (without q) do not write the length and double a last vowel for ʔ; they are read by the new rules.
+// No description of word stress was found, so none is written. Number words: E. Chan, "Numeral Systems of the World's Languages"
+// (Numeralbank copy), "Yapese", spelled by the rules above with the forms of the Austronesian Basic Vocabulary Database.
+name = Yapese
+alias = waqab yap-fm
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+thousands = ,
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = ʌ ɑː aː a ɛ eː æː æ i iː ɔ ɔː œː œ ʊ ʊː
+
+[map]
+a > ʌ
+aa > ɑː
+ae > aː
+ä > a
+e > ɛ
+ee > eː
+ea > æː
+ë > æ
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+oe > œː
+ö > œ
+u > ʊ
+uu > ʊː
+b > β
+b > b / m_
+c > k
+ch > ʈ͡ʂ
+d > ð
+d > d / n_
+f > f
+fʼ > fʼ
+g > ɣ
+g > ɡ / ng_
+h > h
+j > ʐ
+j > ɖ͡ʐ / n_
+k > k
+kʼ > kʼ
+l > l
+lʼ > lˀ
+m > m
+mʼ > mˀ
+n > n
+nʼ > nˀ
+ng > ŋ
+ngʼ > ŋˀ
+p > p
+pʼ > pʼ
+q > ʔ
+r > r
+s > ʂ
+t > t
+tʼ > tʼ
+th > θ
+thʼ > θʼ
+v > β
+w > w
+wʼ > wˀ
+x > k ʂ
+y > j
+yʼ > jˀ
+z > ʂ
+ʼ > ʔ
+- > 0
+‐ > 0
+
+[post]
+// a word written with a vowel first starts with a glottal stop, and one stands between two vowels (French and Japanese Wikipedia)
+0 > ʔ / #_{V} | {V}_{V}
+
+[stress]
+none
+
+[num]
+0: dariiy
+1: taqareeb
+2: lʼagaruw
+3: dalip
+4: qaningeeg
+5: laal
+6: neelʼ
+7: meedalip
+8: meeruk
+9: meereeb
+10: ragaag
+11: ragag >%l>
+20: ruliiwʼ
+21: ruliwʼ >%l>
+30: guyeey[ >%l>]
+40: qaningeg ii ragaag[ >%l>]
+50: wugeem ii ragaag[ >%l>]
+60: nelʼ ii ragaag[ >%l>]
+70: << ii ragaag[ >%l>]
+100: raqay[ >%l>]
+200: << miraqay[ >%l>]
+1000: buyuq[ >%l>]
+2000: << buyuq[ >%l>]
+%l
+0: ngea =%main=
+6: ngee =%main=
+10: ngea =%main=
+
+[symbols]
+& = nge
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

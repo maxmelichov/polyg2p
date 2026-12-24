@@ -1,7 +1,7 @@
 # Kabyle (`kab`)
 
 Rule file `data/rules/kab.rules`: the Latin orthography of Mammeri, with the letters that people type for it (`ε σ γ ţ`). Single
-`b d g k t` are the spirants `β ð ʝ ç θ` except next to the consonants of the table in Wikipedia, Kabyle language (`tamdint` θamdˈint);
+`b d g k t` are the spirants `β ð ʝ ç θ` except next to the consonants of the table in Wikipedia, Kabyle language (`tamdint` θamðˈint);
 double ones are stops.
 Numbers are the everyday Arabic-derived ones (`tlata u ɛecrin`, `tseɛ meyya`), the words and `ticert`, `ɣef meyya` checked in Tatoeba sentences.
 
@@ -18,3 +18,10 @@ the reading of the letters, not speech. Not measured: stress (put on the last sy
 Numbers: the Wiktionary number module (xmesṭac 15, tseɛṭac 19) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
 "Kabyle"; waḥed u ṛebɛin, tseɛ meyya as in the Tatoeba sentences.
 
+
+## 2026-12-23
+
+- `r` is `rˤ` in a word that has `ḍ ṣ ṭ ẓ` or `x ɣ q`, where the spelling leaves out the dot (`aḍar` aðˤˈarˤ, `aɣrum` aʁrˤˈum, `xrez` χrˤˈəz), and
+  `g` is a stop in `ngef` and `angaẓ`: Centre de Recherche Berbère (Inalco), "La notation usuelle du berbère",
+  https://www.centrederechercheberbere.fr/tl_files/doc-pdf/bac/bac_notation.pdf . Not scored: the gold is not in this tree; `lang` folds rˤ to r,
+  so only `broad` could move.

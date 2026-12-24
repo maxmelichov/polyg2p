@@ -1,0 +1,5 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+date_order	dmy		CLDR 50 common/main/nus.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/nus.xml
+months	Tiop thar pɛt;Pɛt;Duɔ̱ɔ̱ŋ;Guak;Duät;Kornyoot;Pay yie̱tni;Tho̱o̱r;Tɛɛr;Laath;Kur;Tio̱p in di̱i̱t		CLDR 50 common/main/nus.xml
+weekdays	Jiec=Jiec la̱t;Rɛw=Rɛw lätni;Diɔ̱k=Diɔ̱k lätni;Ŋuaan=Ŋuaan lätni;Dhieec=Dhieec lätni;Bäkɛl=Bäkɛl lätni;Cäŋ=Cäŋ kuɔth		CLDR 50 common/main/nus.xml

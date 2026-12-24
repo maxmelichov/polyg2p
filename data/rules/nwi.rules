@@ -1,0 +1,124 @@
+// Southwest Tanna (Nauvhal, Vanuatu). g is ŋ; kw pw mw are labialised; ɨ and ə are the central vowels; y and w are glides.
+// Sources: J. Lynch, South-West Tanna grammar outline and vocabulary (1982, Pacific Linguistics A-64), §2 "Phonology and orthography"; L. Lindstrom, Kwamera dictionary (1986,
+// Pacific Linguistics C-95), "Orthography": the common Tanna spelling writes y and w for the glides.
+// Nasals, l, r and v before h lose their voice and h is not heard apart. Stops are voiced between vowels. v is ɰ. f is ɸ, r a tap. a is rounded next to pw mw. i u next to a vowel are glides, but not in words like nia. e is ɛ, o is ɔ in
+// closed syllables, i and u are lax there. Stress on the last vowel but one; irregular words are not marked in ordinary spelling.
+// Lynch has one central vowel phoneme (ə, after t s n l r v higher, ɨ); the Bible text writes ə and ɨ apart and is read as it stands. r of that text is l in the dialect of Lynch.
+// j is in none of the sources: it is read like the j of Bislama.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tanna, Southwest": one to five in the dialect with r;
+// from six on people use the Bislama words: they are read in Bislama. Zero is Bislama siro.
+name = Southwest Tanna
+alias = nauvhal navai-tanna nowai
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a ɛ i o u ɨ ə ɒ
+K = p t k pʷ kʷ b d ɡ bʷ ɡʷ ɸ s h m mʷ n ŋ l ɾ m̥ m̥ʷ n̥ ŋ̥ r̥ ɰ̥ ɰ l̥ j w t͡ʃ
+
+[pre]
+ǝ > ə
+
+[map]
+a > ɒ / _(pw|mw) | (pw|mw|mwh)_
+a > a
+e > ɛ
+ə > ə
+i > i
+ɨ > ɨ
+o > o
+u > u
+f > ɸ
+g > ŋ
+gh > ŋ̥
+h > h
+j > t͡ʃ
+k > k
+kw > kʷ
+l > l
+lh > l̥
+m > m
+mh > m̥
+mw > mʷ
+mwh > m̥ʷ
+n > n
+nh > n̥
+p > p
+pw > pʷ
+r > ɾ
+rh > r̥
+s > s
+t > t
+v > ɰ
+vh > ɰ̥
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+q > k
+x > k s
+z > z
+
+[post]
+i > ɩ / #{K}_{V}# | #{K}_{V}{K}#
+u > ʋ / #{K}_{V}# | #{K}_{V}{K}#
+i > j / _{V} | [aɛoɨəɒ]_
+u > w / _{V} | [aɛoɨəɒ]_
+p > b / {V}_{V} | {V}_j | {V}_w
+t > d / {V}_{V} | {V}_j | {V}_w
+k > ɡ / {V}_{V} | {V}_j | {V}_w
+pʷ > bʷ / {V}_{V}
+kʷ > ɡʷ / {V}_{V}
+o > ɔ / _{K}{K} | _{K}#
+i > ɪ / {K}_{K}{K} | {K}_{K}#
+u > ʊ / {K}_{K}{K} | {K}_{K}#
+ɩ > i
+ʋ > u
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: kɨrikianə
+2: kɨraru
+3: kɨsisɨr
+4: kuas
+5: kɨrkɨrɨp
+6: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

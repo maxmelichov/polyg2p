@@ -1,0 +1,57 @@
+# Afrikaans (af): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plus minus		CLDR annotations af (plus-minus)
+ge	groter as of gelyk aan		CLDR annotations af
+le	kleiner as of gelyk aan		CLDR annotations af
+gt	groter as		CLDR annotations af
+lt	kleiner as		CLDR annotations af
+ne	is nie gelyk aan {} nie	the second nie after the number: vyf is nie gelyk aan sewe nie	CLDR annotations af (nie gelyk)
+approx	ongeveer		CLDR annotations af (ongeveer)
+times	maal		CLDR annotations af (maal)
+times_dim	by	doubtful: no page found that spells 2 m × 3 m out	ordinary usage
+div	gedeel deur		CLDR annotations af (deel)
+eq	is gelyk aan		CLDR annotations af (gelyk aan)
+plus	plus		CLDR annotations af
+minus	minus		CLDR annotations af
+hash	nommer	before a number; the sign is called hutsmerk	CLDR annotations af (nommer, hutsmerk)
+percent	persent	after the number	CLDR units af
+permille	per duisend	after the number; also promille	CLDR units af
+degc	graad Celsius|grade Celsius	one|other, after the number; many say graad after every number	CLDR units af
+degf	graad Fahrenheit|grade Fahrenheit	one|other, after the number	CLDR units af
+deg	graad|grade	one|other, after the number	CLDR units af
+at	by	also at, aapstert	CLDR annotations af (by, aapstert)
+amp	en		CLDR annotations af (en)
+slash	skuinsstreep		CLDR annotations af
+underscore	onderstreep		CLDR annotations af (onder-streep, onderste streep)
+dot	punt	in addresses also dot, kol	CLDR annotations af
+dash	-	silent in codes; named koppelteken when an address or a file name is spelled out	CLDR annotations af (koppelteken)
+colon_scale	tot		af.wikipedia Verhouding (die verhouding van A tot B)
+colon_score	-	doubtful: a score has no word, drie twee	-
+range	tot		ordinary usage
+range_date	van … tot		CLDR dates af, interval Md; ordinary grammar
+range_cue	bladsy;bladsye;bl.;hoofstuk;hoofstukke;reël;reëls;nommer;nommers;artikel;artikels;plek;plekke;deel;dele;week;weke;jaar;vers;verse	nouns that number things	ordinary usage
+ratio_cue	skaal;verhouding;formaat		af.wikipedia Kaart, Verhouding
+sq2	vierkante meter	the same in singular and plural	CLDR units af
+cube	kubieke meter	the same in singular and plural	CLDR units af
+decimal	komma		CLDR numbers af
+thousands	space	South African English writes a comma or a space	CLDR numbers af
+date_order	dmy		CLDR dates af (dd-MM)
+date_form	{d} {month}[ {year}]		CLDR dates af (d MMMM y)
+day_one	een	doubtful: een Januarie and eerste Januarie are both heard	ordinary usage
+months	Januarie;Februarie;Maart;April;Mei;Junie;Julie;Augustus;September;Oktober;November;Desember		CLDR dates af
+weekdays	Ma=Maandag;Di=Dinsdag;Wo=Woensdag;Do=Donderdag;Vr=Vrydag;Sa=Saterdag;So=Sondag		CLDR dates af
+date_cue	op;van;tot;vanaf;teen;voor;sedert		ordinary usage
+time_full	{h} uur		CLDR units af (uur)
+time_form	{h} uur {m}	doubtful: the bare negentien dertig is heard too	CLDR units af (uur)
+time_zero	nul uur {m}	doubtful	ordinary usage
+time_cue	om;vanaf;teen;omstreeks		ordinary usage
+hour_word	uur;h	the time is written 19:30 or 19h30	ordinary usage
+duration_form	{m} minute {s} sekondes	one: minuut, sekonde; hours: uur in both numbers	CLDR units af
+half	'n half	after a whole number: en 'n half	ordinary usage
+quarter	'n kwart		ordinary usage
+threequarter	driekwart		ordinary usage
+number_abbr	nr.=nommer;no.=nommer;Nr.=nommer;№=nommer		ordinary usage; CLDR annotations af (nommer)
+abbr	mnr.=meneer;mev.=mevrou;dr.=dokter;prof.=professor;bl.=bladsy;p.=bladsy;art.=artikel;hfst.=hoofstuk;afd.=afdeling;tel.=telefoon;bv.=byvoorbeeld;ens.=ensovoorts;asb.=asseblief;d.w.s.=dit wil sê;m.a.w.=met ander woorde;a.g.v.=as gevolg van;t.o.v.=ten opsigte van;i.v.m.=in verband met;o.a.=onder andere;ca.=circa;v.C.=voor Christus;n.C.=na Christus	pH is read by letters: pee haa	af.wikipedia Afkorting (bl., bv., ens., asb., art., afd., mev., dr., a.g.v., m.a.w., t.o.v.; full words are read); CLDR dates af (v.C., n.C.); the others ordinary usage
+million_abbr	miljoen=miljoen;M=miljoen;mjd=miljard;mjd.=miljard;bn=miljard;k=duisend	no plural after a number	CLDR numbers af
+ext_said	unknown	no page found that says which are read as words	-
+section	paragraaf	the word for § before a number	CLDR annotations af

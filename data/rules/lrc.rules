@@ -1,0 +1,147 @@
+// Northern Luri (Lorestan, Hamadan, Ilam, Khuzestan in Iran; Iraq) in the Paprik alphabet, which writes every vowel but the schwa.
+// Sources: the book ڤانومنیایٛن نیسٱنن و هٱنن ڤ لٛۏری "reading and writing Lori" (Akhtar, Tabriz, 1396; archive.org/details/lori-ecriture) and the table of its 42 letters with sounds and
+// notes in the Persian Wikipedia, "زبان لری"; its sample in the speech of Khorramabad with a Latin line; Wikipedia "Luri language" (vowels).
+// ٱ is the short a (the table calls it the equivalent of fatha; its sound column has the signs of آ ٱ اٛ moved, the values of the notes and of "Luri language" are taken): آ ا ɑː, اٛ the short e.
+// ی is iː, beside a vowel j; ایٛ یٛ the majhul e; و o, ۊ u, ۏ œ, ۉ ow, ؤ y, ۋ w, ڤ ʋ. لٛ is the heavy ɫ, کٛ the southern c, ڒ the long r, نڳ one nasal. نٚ (ݩ) at the end is silent,
+// but spoken when the next word begins with a vowel, which is not done here.
+// The spelling hides the schwa ə: اْ is written only at the end (and in compounds), never inside a word (برار, کردن). It is put back in two places: after the first consonant when two
+// begin a word (or when the word is one consonant), and before a last ن م ر ل after a consonant. The places come from the examples of the table and the sample (kerden, dāšten), no
+// source gives a rule; in other clusters it stays out. The ezafe is not written either and is not restored. غ stands for ɢ and for q in the table: ɢ is written.
+// ث ح ذ ص ض ط ظ ع are only in Arabic words and sound like the Persian ones (ع is silent, as in the sample). No source for the stress.
+// Text in plain Persian spelling, without these letters, has no vowels and is not read rightly.
+// Numbers: 1 to 49 as in the chapter headings of the book; the tens from 50, 100, 200 and 1000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, Malayer) in these
+// letters. The other hundreds are put together. No word for 0, for a million (a thousand thousands) and for the decimal sign.
+// 0 is read in Persian; this is our choice, no source for the language says so.
+name = Northern Luri
+alias = luri-north lori minjayi minjai lrc-ir
+script = Arab
+status = unmeasured
+thousands = ,
+numbers = fa
+
+[classes]
+A = ا آ ٱ و ۊ ۏ ۉ ؤ
+K = ب پ ت ج چ خ د ڌ ر ڒ ز ژ س ش غ ف ق ڤ ۋ ک گ ڳ ل م ن ه ئ ث ح ذ ص ض ط ظ ݩ
+C = b p t d͡ʒ t͡ʃ x d ð ɾ rː z ʒ s ʃ ɢ f q ʋ w k c ɡ ɲ ɟ l ɫ m n h ʔ
+
+[pre]
+ي > ی
+ى > ی
+ك > ک
+ڵ > لٛ
+ڕ > ڒ
+ة > ت
+أ > ئ
+إ > ئ
+ۆ > ۏ
+ـ > 0
+‌ > 0
+({K})ّ > {K}{K}
+// the seat of a vowel that begins a word
+ا > 0 / #_(و|ۊ|ۏ|ۉ|ؤ|ی) | -_(و|ۊ|ۏ|ۉ|ؤ|ی)
+
+[map]
+آ > ɑː
+ا > ɑː
+ٱ > a
+اٛ > e
+اْ > ə
+َ > a
+ِ > e
+ُ > o
+ْ > 0
+ی > iː
+ی > ij / #{K}_{A}
+ی > j / _{A} | {A}_ | _یٛ | ٛ_{A}
+یٛ > e
+و > o
+ۊ > uː
+ۏ > œ
+ۉ > ow
+ؤ > y
+ب > b
+پ > p
+ت > t
+ث > s
+ج > d͡ʒ
+چ > t͡ʃ
+ح > h
+خ > x
+د > d
+ڌ > ð
+ذ > z
+ر > ɾ
+ڒ > rː
+ز > z
+ژ > ʒ
+س > s
+ش > ʃ
+ص > s
+ض > z
+ط > t
+ظ > z
+ع > 0
+غ > ɢ
+ف > f
+ق > q
+ڤ > ʋ
+ۋ > w
+ک > k
+کٛ > c
+گ > ɡ
+ڳ > ɟ
+نڳ > ɲ
+ل > l
+لٛ > ɫ
+م > m
+ن > n
+نٚ > 0
+ݩ > 0
+ه > h
+ئ > ʔ
+ء > ʔ
+ٛ > 0
+ٚ > 0
+- > 0
+
+[post]
+0 > ə / #{C}_{C} | #{C}_#
+0 > ə / {C}_(n|m|l|ɫ|ɾ)#
+
+[stress]
+none
+
+[num]
+%card
+1: یٱک
+2: دو
+3: ساٛ
+4: چار
+5: پٱنج
+6: شیش
+7: هٱفت
+8: هٱشت
+9: نۏ
+10: دٱ
+11: یازدٱ
+12: دٱڤازدٱ
+13: سیزٱ
+14: چاردٱ
+15: پومزٱ
+16: شومزٱ
+17: هاٛبدٱ
+18: هاٛژدٱ
+19: نۊزدٱ
+20: بیس[ و >>]
+30: سی[ و >>]
+40: چاٛل[ و >>]
+50: پٱنجا[ و >>]
+60: شٱس[ و >>]
+70: هٱفتا[ و >>]
+80: هٱشتا[ و >>]
+90: نٱڤٱد[ و >>]
+100: سٱد[ و >>]
+200: دیڤیس[ و >>]
+300: << سٱد[ و >>]
+1000: هاٛزار[ و >>]
+2000: << هاٛزار[ و >>]

@@ -1,0 +1,90 @@
+// Selaru, Tanimbar islands, Indonesia.
+// Sources: D. and N. Coward, "A phonological sketch of the Selaru language", in "Spices from the East" (Pacific Linguistics 503, 2000), with a text in the spelling and in sounds: y and w after a consonant
+// are glides that palatalise or round it, also at the end of a word; b and d lose their voice at the end of a syllable; e and o are open in closed syllables; stress on the last
+// syllable but one of the root, where a glide at the end counts as a syllable. "Numeral Systems of the World's Languages" (E. Chan); data D. Coward: numbers.
+// The spelling hides glides that spread over a word boundary, k voiced between vowels, the rare glottal stop.
+// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+name = Selaru
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɛ ɔ
+G = ʲ ʷ
+C = b t d k f h s m n ŋ l r p ɡ d͡ʒ t͡ʃ v z ʔ
+O = p t k f h s b d m n ŋ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+f > f
+h > h
+k > k
+l > l
+m > m
+n > n
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+w > ʷ / [bdfhklmnrstg]_
+y > ʲ / [bdfhklmnrstg]_
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+g > ɡ
+j > d͡ʒ
+ng > ŋ
+p > p
+v > f
+z > s
+
+[post]
+b > p / {V}_(#|{O})
+d > t / {V}_(#|{O})
+e > ɛ / _{C}(#|{C})
+o > ɔ / _{C}(#|{C})
+
+[stress]
+// a word that ends in a glide has the stress on its last vowel
+final / _{C}*[ʲʷjw]#
+penult
+
+[words]
+// number words with the stress of the numeral list
+enaru ˈenaru
+enasim ˈenasim
+ribunke rˈibunke
+
+[num]
+// no word for 0 was found
+1: sasam
+2: enaru
+3: enatelw
+4: enaat
+5: enasim
+6: nem
+7: itw
+8: walw
+9: siw
+10: hean[ akresi >>]
+20: hean ru[ akresi >>]
+30: hean <<[ akresi >>]
+100: atkwe <<[ >%h>]
+1000: ribunke <<[ >%h>]
+1000000: =%none=
+%h
+1: akresi =%main=
+10: ksala =%main=
+100: =%main=

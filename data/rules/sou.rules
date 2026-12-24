@@ -1,0 +1,267 @@
+// Southern Thai (Pak Tai; the seven-tone dialects of Songkhla and Nakhon Si Thammarat), Thai letters with the spelling of Thai: the language has no
+// spelling rules of its own, words are written as their Thai cognates (ขา ค่า) or with a high letter where the tone is high (หรอย แหลง หลาด).
+// Sources, all in Thai: Prince of Songkla University library, clib.psu.ac.th/southerninfo/content/3/3b6708c4 (after the Fine Arts Department's book on Songkhla,
+// 2002): the seven tones with examples for every class of letter, tone mark and kind of syllable, clusters ml mr; th.wikipedia.org/wiki/ภาษาไทยถิ่นใต้: IPA of every
+// letter, final and vowel; goal90antique.blogspot.com/2017/10/blog-post_54.html (an older text of that page): the pitch of the tones in numbers,
+// the 15 clusters, ทร said s. Tones: high letters ˦˥˧, with ้ and in long stopped syllables ˦, short stopped ˦˥; middle ˧˦˧, ˧, ˧˦; low ˨˧˨, with ่ and long
+// stopped ˨, with ้ and short stopped ˨˩. ่ changes nothing on high and middle letters. ˨ is "low level" in the first source, 24 in the third.
+// ญ is ɲ, ร r, ง ŋ (many speakers say h for ง and l for ร). ๊ ๋ are read as no mark: no source gives them a tone.
+// The syllables are found as in tts.rules (Isan in the same letters), from which this file differs in the clusters, ช and the tones.
+// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd number of such
+// letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai word list are respelled first.
+// ย is ɲ in part of the words (the standard keeps the Thai letter, e.g. ย่าง "walk") and j here. ๆ (say it twice) is dropped. No stress is described.
+// Digits are read in Thai; this is our choice, no source for the language says so.
+name = Southern Thai
+alias = southern-thai pak-tai dambro
+script = Thai
+// words are cut, and those of several syllables respelled, by the Thai word list (src/th.rs)
+lexicon = th
+status = unmeasured
+thousands = ,
+numbers = th
+
+[classes]
+// high, middle and low letters, after letters with the same sound are joined
+HC = ข ฉ ถ ผ ฝ ส ห
+MC = ก จ ด ต บ ป อ
+LC = ค ง ช ซ ญ ท น พ ฟ ม ย ร ล ว ฮ
+C = {HC} {MC} {LC}
+// letters that can end a syllable, and the sign of the final each of them is
+E = ข ถ ผ ส ก จ ด ต บ ป ค ง ช ซ ญ ท น พ ฟ ม ย ล ว ร
+ED = 1 3 5 3 1 3 3 3 5 5 1 2 3 3 4 3 4 5 5 6 7 4 8 4
+// resonants; those that a high or middle letter without a vowel leads
+N = ง ญ น ม ย ร ล ว
+NL = ง น ม ร ล
+// first letters of clusters with r or l, and the leading letters
+KW = ก ข ค
+KL = ก ข ค ป ผ พ บ ฟ
+K = ก ข ค ต ป ผ พ บ ด ฟ
+LD = ส ฉ ข ถ ผ ต จ
+// vowel signs written before the first consonant; above, below and behind it
+F = เ แ โ ไ
+// the same behind their consonants (Lao letters as signs)
+FL = ເ ແ ໂ ໄ
+S = ะ ั า ิ ี ึ ื ุ ู ็ ำ
+T = ่ ้ ๊ ๋
+FS = {FL} {S}
+// signs of this file. vowels: A I U W (ɯ) E X (ɛ) O Q (ɔ) Y (ɤ), Z = long, D B G = ia ɯa ua; finals: 1 k 2 ŋ 3 t 4 n 5 p 6 m 7 j 8 w, 9 ʔ, V ʔ after an a that is not written;
+// M = w, ρ λ = r l of a cluster; H = after a resonant that ห or another high letter makes high, P = made middle; J K L = place of the tone (live, long stopped, short stopped)
+SV = A I U W E X O Q Y
+VT = {SV} Z D B G
+NF = V 1 2 3 4 5 6 7 8 9
+W = M ρ λ
+MK = {FL} {S} {T} {VT} {NF} H P {W}
+RH = {VT} {NF} {W} {T}
+// left edge of a group of letters without signs
+B = {NF} I U W Z D B G
+
+[pre]
+สนทนา > สนทะนา / _~({S}|{T}|์)
+อดิเรก > อะดิเหรก / _~({S}|{T}|์)
+[​‌‍] > 0
+เเ > แ
+ใ > ไ
+ํา > ำ
+ํ{T}า > {T}ำ
+ฺร > ρ
+ฺล > λ
+ฺ > 0
+[ๆฯ] > 0
+// silent letters
+[ทตด]ร์ > 0
+[กขคฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ][ิุ]?์ > 0
+์ > 0
+// letters with the same sound and class
+ฃ > ข
+[ฅฆ] > ค
+ฌ > ช
+ฎ > ด
+ฏ > ต
+ฐ > ถ
+[ฑฒธ] > ท
+ณ > น
+ภ > พ
+[ศษ] > ส
+ฬ > ล
+ฤา > รื
+ฤ > รึ
+รร > ั / _{C}~({S}|{T}|อ)
+รร > ัน
+จริง > จิง
+ทร > ซ / _(าย|าบ|ุด|ั|ง) | เ_ิ
+สร > ส / _({T}|[าะีิ]) | เ_
+ไทย > ไท
+[ทตชด]ร > ต / {S}_#
+// not ทร after these vowels: ยโสธร has a syllable ธร
+[ตช]ร > ต / {F}{C}_#
+ทท > ท / {S}_
+ต[ิุ] > ต / [าี]_#
+// อย with middle class in the four words that have it
+อย > ยP / _(่า|ู่|าก)
+// leading ห
+{F}ห{N} > {N:2}H{FL:1}
+ห{N} > {N}H / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+// clusters with r, l and w; before a consonant alone ว is ua (กวน, ควร)
+{F}{K}ร > {K:2}ρ{FL:1} / _({S}|{T}|อ|{C}|#)
+{F}{KL}ล > {KL:2}λ{FL:1} / _({S}|{T}|อ|{C}|#)
+{K}ร > {K}ρ / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+{KL}ล > {KL}λ / _({S}|{T}|อ|ว{C}|{C}~({S}|{T}))
+{K}ร > {K}ρ / _{C}(#|{F})
+{KL}ล > {KL}λ / _{C}(#|{F})
+{F}{KW}ว > {KW:2}M{FL:1} / _({T}|{C}~({S}|{T}))
+{KW}ว > {KW}M / _({S}|{T})
+ห{N}ρ > {N}Hρ
+ห{N}λ > {N}Hλ
+{F}{C}ρ > {C:2}ρ{FL:1}
+{F}{C}λ > {C:2}λ{FL:1}
+// a letter without a vowel that leads a resonant: its a is not written
+{F}{LD}{NL} > {LD:2}AV{NL:3}{FL:1} / _(อ|({C}{C})*{C}(#|{FL}|{C}({S}|{T})))
+ไ{LD}{N} > {LD:1}AV{N:2}ໄ / _(#|{FL}|{C}({S}|{T}))
+// vowel signs and tone marks to their place behind the consonants
+{F}{C} > {C:2}{FL:1}
+{FS}{T} << {T:2}{FS:1}
+// vowels
+ເ็ > E
+ເียะ > D9
+ເีย > D
+ເือะ > B9
+ເือ > B
+ເิ > YZ
+ເอะ > Y9
+ເอ > YZ / _~({S}|{T}|{FL})
+ເาะ > Q9
+ເา > A8
+ເะ > E9
+ເย > YZ7 / _~({S}|{T}|{FL}|{VT}|H|P|อ)
+ເ > EZ
+ແ็ > X
+ແะ > X9
+ແ > XZ
+ໂะ > O9
+ໂ > OZ
+ໄย > A7 / _~({S}|{T}|{FL}|{VT}|H|P|อ)
+ໄ > A7
+ัวะ > G9
+ัว > G
+ัย > A7
+ั > A
+ก็ > ก้QZ / _~อ
+็อ > Q
+ำ > A6
+ือ > WZ
+ื > WZ
+ี > IZ
+ู > UZ
+า > AZ
+ะ > A9
+ิ > I
+ึ > W
+ุ > U
+็ > Q
+อ > QZ / {C}{T}_~({MK}|อ) | [HP]_~({MK}|อ) | [HP]{T}_~({MK}|อ) | {C}_~({MK}|อ) | {W}_~({MK}|อ) | {W}{T}_~({MK}|อ)
+ว > G / {C}{T}_{C}~{MK} | [HP]_{C}~{MK} | [HP]{T}_{C}~{MK} | {C}_{C}~{MK} | {W}_{C}~{MK} | {W}{T}_{C}~{MK}
+// finals. A letter with a tone mark or a leading ห and no vowel sign has o
+{T}{E} > {T:1}O{ED:2} / _~{MK}
+{W}{E} > {W:1}O{ED:2} / _~{MK}
+H{E} > HO{ED:1} / _~{MK}
+{E} > {ED} / [AEXQ]_~{MK}
+ง > 2 / [IUW]_~{MK}
+{E} > {ED} / [IUWZDBG]_({C}{C})*(#|{C}{MK})
+{C} > 0 / {NF}_#
+// groups of letters without signs: the first of an odd number has a, the others are pairs with o, ɔː before ร
+0 > AV / (#|{B}){C}_({C}{C})*(#|{C}{MK})
+{C}ร >> {C:1}QZ4 / (#|{B})_~{MK}
+{C}{E} >> {C:1}O{ED:2} / (#|{B})_~{MK}
+{N} > {N}H / {HC}AV_~[HP]
+{N} > {N}P / [จต]AV_~[HP]
+อAV{N} > อAV{N}P
+// kind of syllable at its end
+0 > 9 / {SV}_~({NF}|Z)
+0 > J / {SV}[24678]_ | [ZDBG][24678]_ | [ZDBG]_~{NF}
+0 > K / [ZDBG][135]_
+0 > L / [9V]_ | {SV}[135]_
+
+[map]
+ก > k
+ข > kʰ
+ค > kʰ
+ง > ŋ
+จ > t͡ɕ
+ฉ > t͡ɕʰ
+ช > t͡ɕʰ
+ซ > s
+ญ > ɲ
+ด > d
+ต > t
+ถ > tʰ
+ท > tʰ
+น > n
+บ > b
+ป > p
+ผ > pʰ
+พ > pʰ
+ฝ > f
+ฟ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ว > w
+ส > s
+ห > h
+ฮ > h
+อ > ʔ
+H > 0
+P > 0
+M > w
+ρ > r
+λ > l
+{T} > 0
+A > a
+AZ > aː
+I > i
+IZ > iː
+U > u
+UZ > uː
+W > ɯ
+WZ > ɯː
+E > e
+EZ > eː
+X > ɛ
+XZ > ɛː
+O > o
+OZ > oː
+Q > ɔ
+QZ > ɔː
+Y > ɤ
+YZ > ɤː
+D > ia
+B > ɯa
+G > ua
+1 > k
+2 > ŋ
+3 > t
+4 > n
+5 > p
+6 > m
+7 > j
+8 > w
+9 > ʔ
+V > ʔ
+J > ˦ / ({HC}|H){W}?้{RH}*_
+J > ˦˥˧ / ({HC}|H){RH}*_
+J > ˧ / ({MC}|P){W}?้{RH}*_
+J > ˧˦˧ / ({MC}|P){RH}*_
+J > ˨ / ่{RH}*_
+J > ˨˩ / ้{RH}*_
+J > ˨˧˨
+K > ˦ / ({HC}|H){RH}*_
+K > ˧ / ({MC}|P){RH}*_
+K > ˨
+L > ˦˥ / ({HC}|H){RH}*_
+L > ˧˦ / ({MC}|P){RH}*_
+L > ˨˩
+
+[stress]
+none
+

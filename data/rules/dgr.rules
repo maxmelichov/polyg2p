@@ -1,0 +1,172 @@
+// Tlicho (Tłı̨chǫ Yatıì, Dogrib; Northwest Territories) in the standard spelling of the Dogrib Dictionary: the letter ı has no dot, the ogonek is
+// a nasal vowel, the grave accent low tone; high tone is not marked. A doubled vowel is long.
+// Sources: Wikipedia "Dogrib language" (letters with IPA, vowels, tone) and French Wikipedia "Tlicho (langue)" (alphabet after Saxon and Siemens
+// 1996). Number words: Tłı̨chǫ Online Dictionary (tlichodictionary.ca) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
+// b d g dz dl j gw are plain, p t k ts tł ch kw aspirated, a letter + ' ejective, mb nd nasal + voiced stop. l is the voiced lateral fricative of the
+// source table. Tones are Chao letters at the end of the syllable: high ˥, low ˩, long vowels with both ˥˩ ˩˥. No stress is described.
+// The numbers of Genesis 5 to 11 in the Tlicho Bible (ebible.org, words with digits beside them) join every part with daatsʼǫ̀ as here: łǫǫ̀tǫakwʼeènǫ-daatsʼǫ̀-
+// hoònǫ-daatsʼǫ̀-nàke 912. It has the hundreds in -akwʼeènǫ, the dictionary in -lakwʼıènǫ.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Tlicho
+alias = dogrib tlicho-yatii
+script = Latn
+thousands = ,
+numbers = en-ca
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = p t k ʔ m n b d tʰ pʰ kʰ tʼ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ s z ʃ ʒ ɬ ɮ ɣ x h j w ʍ ɾ f v
+O = p t k ʔ m n b d tʰ pʰ kʰ tʼ kʼ kʷ kʷʰ kʷʼ t͡s t͡sʰ t͡sʼ t͡ʃ t͡ʃʰ t͡ʃʼ t͡ɬ t͡ɬʰ t͡ɬʼ s z ʃ ʒ ɬ ɮ ɣ x h ʍ ɾ f v
+T = ˥˩ ˩˥ ˥ ˩
+
+[pre]
+[ɂʔɁꞌ] > ʼ
+ı̨ > į
+ı̀ > ì
+ı́ > í
+ı > i
+
+[map]
+a > a˥
+à > a˩
+aa > aː˥
+àà > aː˩
+aà > aː˥˩
+àa > aː˩˥
+ą > ã˥
+ą̀ > ã˩
+ąą > ãː˥
+ą̀ą̀ > ãː˩
+ąą̀ > ãː˥˩
+ą̀ą > ãː˩˥
+e > e˥
+è > e˩
+ee > eː˥
+èè > eː˩
+eè > eː˥˩
+èe > eː˩˥
+ę > ẽ˥
+ę̀ > ẽ˩
+ęę > ẽː˥
+ę̀ę̀ > ẽː˩
+ęę̀ > ẽː˥˩
+ę̀ę > ẽː˩˥
+i > i˥
+ì > i˩
+ii > iː˥
+ìì > iː˩
+iì > iː˥˩
+ìi > iː˩˥
+į > ĩ˥
+į̀ > ĩ˩
+įį > ĩː˥
+į̀į̀ > ĩː˩
+įį̀ > ĩː˥˩
+į̀į > ĩː˩˥
+o > o˥
+ò > o˩
+oo > oː˥
+òò > oː˩
+oò > oː˥˩
+òo > oː˩˥
+ǫ > õ˥
+ǫ̀ > õ˩
+ǫǫ > õː˥
+ǫ̀ǫ̀ > õː˩
+ǫǫ̀ > õː˥˩
+ǫ̀ǫ > õː˩˥
+u > u˥
+ù > u˩
+uu > uː˥
+ùù > uː˩
+uù > uː˥˩
+ùu > uː˩˥
+ų > ũ˥
+ų̀ > ũ˩
+ųų > ũː˥
+ų̀ų̀ > ũː˩
+ųų̀ > ũː˥˩
+ų̀ų > ũː˩˥
+b > p
+mb > m b
+c > k
+ch > t͡ʃʰ
+chʼ > t͡ʃʼ
+d > t
+nd > n d
+dl > t͡ɬ
+dz > t͡s
+f > f
+g > k
+gh > ɣ
+gw > kʷ
+h > h
+j > t͡ʃ
+k > kʰ
+kʼ > kʼ
+kw > kʷʰ
+kwʼ > kʷʼ
+l > ɮ
+ł > ɬ
+m > m
+n > n
+p > pʰ
+q > kʰ
+r > ɾ
+s > s
+sh > ʃ
+t > tʰ
+tʼ > tʼ
+tł > t͡ɬʰ
+tłʼ > t͡ɬʼ
+ts > t͡sʰ
+tsʼ > t͡sʼ
+v > v
+w > w
+wh > ʍ
+x > x
+y > j
+z > z
+zh > ʒ
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[final]
+// a consonant before j or w begins the next syllable
+{T}{C} > {C:2}{T:1} / _# | _{O}
+
+[num]
+%card
+1: ı̨łè
+2: nàke
+3: taı
+4: dı̨
+5: sı̨làı
+6: ekʼètaı
+7: łǫ̀hdı̨
+8: ekʼèdı̨
+9: łǫǫ̀tǫ
+10: hoònǫ[ daatsʼǫ̀ >>]
+20: naènǫ[ daatsʼǫ̀ >>]
+30: taènǫ[ daatsʼǫ̀ >>]
+40: dı̨ènǫ[ daatsʼǫ̀ >>]
+50: sı̨làènǫ[ daatsʼǫ̀ >>]
+60: ekʼètaènǫ[ daatsʼǫ̀ >>]
+70: łǫ̀hdı̨ènǫ[ daatsʼǫ̀ >>]
+80: ekʼèdı̨ènǫ[ daatsʼǫ̀ >>]
+90: łǫǫ̀tǫènǫ[ daatsʼǫ̀ >>]
+100: ı̨łèlakwʼıènǫ[ daatsʼǫ̀ >>]
+200: nàkelakwʼıènǫ[ daatsʼǫ̀ >>]
+300: taèlakwʼıènǫ[ daatsʼǫ̀ >>]
+400: dı̨lakwʼıènǫ[ daatsʼǫ̀ >>]
+500: sı̨làèlakwʼıènǫ[ daatsʼǫ̀ >>]
+600: ekʼètaèlakwʼıènǫ[ daatsʼǫ̀ >>]
+700: łǫ̀hdı̨lakwʼıènǫ[ daatsʼǫ̀ >>]
+800: ekʼèdı̨lakwʼıènǫ[ daatsʼǫ̀ >>]
+900: łǫǫ̀tǫlakwʼıènǫ[ daatsʼǫ̀ >>]
+1000: << lemı̀[ daatsʼǫ̀ >>]
+1000000: << lemı̀ıyǫǫ̀[ daatsʼǫ̀ >>]

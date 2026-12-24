@@ -3,7 +3,7 @@
 Rules in `data/rules/tvl.rules`. Doubled consonants and vowels are long, `g` is ŋ, `gg` ŋː. Every vowel is a syllable; stress on a long
 last vowel, else on the penult.
 
-Sources: Wikipedia "Tuvaluan language"; Omniglot, numbers in Tuvaluan.
+Sources: Wikipedia "Tuvaluan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000 (no word for a million was found: from 1,000,000 on the digits are read).
 
 ## Scores
 

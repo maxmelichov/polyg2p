@@ -1,0 +1,6 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ug.tsv; number words: data/rules/ug.rules)
+1	8%	سەككىز پىرسەنت	rows percent
+1	15 ÷ 3	ئون بەش بۆلۈش ئۈچ	rows div
+1	3 & 5	ئۈچ ۋە بەش	rows amp
+4	8.3	سەككىز پۈتۈن ئۈچ	rows decimal
+9	8 €	سەككىز ياۋرو	rows eur

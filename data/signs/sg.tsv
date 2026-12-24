@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	ayeke		data/rules/sg.rules
+plus	na		data/rules/sg.rules
+minus	zï		data/rules/sg.rules
+percent	na ndö ngbangbo		data/rules/sg.rules
+deg	degere		data/rules/sg.rules
+amp	na		data/rules/sg.rules
+decimal	virgile		data/rules/sg.rules
+thousands	.		CLDR 50 common/main/sg.xml
+date_order	dmy		CLDR 50 common/main/sg.xml
+months	unknown	CLDR: Nyenye;Fulundïgi;Mbängü;Ngubùe;Bêläwü;Föndo;Lengua;Kükürü;Mvuka;Ngberere;Nabändüru;Kakauka; a letter that the rule file does not read	CLDR 50 common/main/sg.xml
+weekdays	Bk2=Bïkua-ûse;Bk3=Bïkua-ptâ;Bk4=Bïkua-usïö;Bk5=Bïkua-okü;Lâp=Lâpôsö;Lây=Lâyenga;Bk1=Bikua-ôko		CLDR 50 common/main/sg.xml
+usd	dolära		data/rules/sg.rules
+eur	ëro	CLDR: zoröo	data/rules/sg.rules
+gbp	lîvre	CLDR: pôndo tî Anglëe	data/rules/sg.rules

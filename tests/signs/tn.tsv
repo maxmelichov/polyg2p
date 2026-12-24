@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tn.tsv; number words: data/rules/tn.rules)
+1	7 + 8 = 15	supa tlhakanya robedi lekana le lesome le botlhano	rows plus eq
+1	25%	masome a mabedi le botlhano diperesente	rows percent
+1	50%	masome a matlhano diperesente	rows percent
+4	3.5	tharo ntlha tlhano	rows decimal
+4	12.7	lesome le bobedi ntlha supa	rows decimal
+5	12-18	lesome le bobedi go ya go lesome le borobedi	rows range
+5	3-5	tharo go ya go tlhano	rows range
+9	5 €	tlhano diuro	rows eur
+9	20 €	masome a mabedi diuro	rows eur

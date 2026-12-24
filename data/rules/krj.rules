@@ -1,0 +1,180 @@
+// Kinaray-a (Karay-a; Antique and Iloilo, Panay), the spelling of the Komisyon sa Wikang Filipino (2018) with ë, and texts with ə for it.
+// Sources: Wikipedia "Karay-a language" (sounds, spelling, numbers); Wiktionary "Module:krj-pron" (accents, stress on the syllable before the last, glottal stops, letters
+// of loans); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, M. Cardinal and K. Titrud; Spanish numbers after ten).
+// ë is ɨ (said ə too); ts is t͡ʃ. Older texts write ɨ with u or o and are read so. The stress (acute) and the last glottal stop (grave; circumflex for both)
+// are written only in careful texts: without them the stress is on the syllable before the last, and the glottal stop is missing.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Kinaray-a
+alias = karay-a kinaraya hiniraya krj-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u ë ə á é í ó ú à è ì ò ù â ê î ô û
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a e i o u ɨ
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+// other signs typed for ə
+[әǝ] > ə
+
+[map]
+a > a
+e > e
+ë > ɨ
+ə > ɨ
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+à > a ʔ
+è > e ʔ
+ì > i ʔ
+ò > o ʔ
+ù > u ʔ
+â > ˈa ʔ
+ê > ˈe ʔ
+î > ˈi ʔ
+ô > ˈo ʔ
+û > ˈu ʔ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dy > d͡ʒ
+f > p
+g > ɡ
+gu > ɡ / {C}_[eiéí] | #_[eiéí]
+h > h
+j > d͡ʒ
+k > k
+l > l
+ll > l j / {V}_{V}
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+q > k
+qu > k / _[eiéí]
+r > ɾ
+rr > ɾ
+s > s
+sh > s
+t > t
+ts > t͡ʃ
+v > b
+w > w
+x > k s
+y > j
+z > s
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+
+[post]
+0 > ʔ / #_{VP} | {VP}_{VP}
+
+[stress]
+penult
+
+[clitics]
+ang sang si ni kang ko ta mi mo ka nga daw ga ha pa pag kon kag
+
+[words]
+mga maŋˈa
+isara ʔisaɾˈa
+sara saɾˈa
+lima limˈa
+pito pitˈo
+walo walˈo
+siyam sijˈam
+
+[num]
+// 21 to 29 as Chan has them (baynte uno); 31 to 99 follow the same pattern.
+1: isara
+2: darwa
+3: tatlo
+4: apat
+5: lima
+6: anëm
+7: pito
+8: walo
+9: siyam
+10: pulù
+11: onse
+12: dose
+13: trese
+14: katorse
+15: kinse
+16: disisays
+17: disisyete
+18: disiotso
+19: disinoybe
+20: baynte[ >%s>]
+30: traynta[ >%s>]
+40: kwarenta[ >%s>]
+50: singkwenta[ >%s>]
+60: sesenta[ >%s>]
+70: setenta[ >%s>]
+80: otsenta[ >%s>]
+90: nobenta[ >%s>]
+100: sanggatos[ kag >>]
+200: << ka gatos[ kag >>]
+1000: sanglibo[ kag >>]
+2000: << ka libo[ kag >>]
+1000000: sangka milyon[ kag >>]
+2000000: << ka milyon[ kag >>]
+%s
+1: uno
+2: dos
+3: tres
+4: kwatro
+5: singko
+6: says
+7: syete
+8: otso
+9: noybe
+
+[symbols]
+& = kag
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

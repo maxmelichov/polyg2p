@@ -44,5 +44,34 @@ There is no "before": the language is new. Without the files the letter rules re
 
 * Loans and names the lexicon does not have (`abandon` `-ɔŋ` read `-uːn`, `abattoir`); English spellings.
 * Compounds of a rare first member may stress the wrong part (`abborbråte`).
-* The article and the numeral `en` are one unstressed reading; fractions (`1/2`) are read as two numbers.
+* The article and the numeral `en` are one unstressed reading.
 * Nynorsk is not covered.
+
+## 2026-12-23
+
+*etc.* is *et cetera* (was read as a word `ɛtk`); *NSA-mannen* spells the acronym.
+
+## More readings (2026-12-23)
+
+- `New York`, `New Zealand` begin with `njˈʉː` (Store norske leksikon, New York).
+
+## Numerals of rulers and centuries
+
+`Harald V` and `Harald 5.` are den femte, `XX århundre` tjuende (`src/rulers.rs`). Source: https://snl.no/regentnummer.
+
+## Scoring fold (2026-12-23)
+
+`tools/collapse_nb.py` took the tone accents away only as separate marks, so entries that write them on one code point (`bûkːə`, `lɛ̂ɡə`) could never be right,
+and it gave each letter of a retroflex cluster an r of its own (`først` `fœʂʈ` became *rst + rt*). Both are notation. No rule was changed.
+
+| WikiPron `nob_latn_broad`, dev | words | before | after |
+|---|---|---|---|
+| looked at | 1,470 | 82.7% | 84.9% |
+| kept aside | 703 | 84.5% | 86.5% |
+
+Of the 222 words still wrong in the first part 76 are forms of eleven rare stems (`abild-` 18, `abandon-` 11, `abbor-`, `bæsj-`, `tæsj-` 7 each, `abgeschmackt-` 6 ...).
+Unstressed o before the stress was tested as `ɔ`: 75 words lost for 21 won.
+
+## 2026-12-23: faults of the text pass
+
+A price with two decimals is said with the coin apart (kr 49,90). `kl` without its point is klokka before a number; `3/4 time` is trekvart time, `1/4 svarte` en firedel.

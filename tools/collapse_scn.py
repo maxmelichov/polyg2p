@@ -6,7 +6,7 @@ def collapse(s):
     for a, b in [("ɪ", "i"), ("ʊ", "u"), ("ɑ", "a"),              # unstressed i u, phonetic
                  ("c\u0327", "ʃ"),                               # ci- from Latin FL (ciuri): ç in the west, ʃ or tʃ elsewhere
                  ("dʑ", "dʒ"), ("tɕ", "tʃ"), ("ɕ", "ʃ"), ("ʲ", ""),
-                 ("ʝ", "ɡj"), ("ɟɡj", "ɡɡj"),
+                 ("ʝ", "ɡj"), ("ɟɡj", "ɡɡj"), ("ɟː", "ɡɡj"), ("cː", "kkj"),
                  ("c", "kj"), ("ɟ", "ɡj"),                        # chi, ggh(i): c ɟ or kj ɡj
                  ("ɣ", "ɡ"), ("ŋ", "n"), ("ɱ", "m"),
                  ("ɽ", "ɹ"), ("ʂ", "s"), ("ʃɹ", "sɹ"),            # tr, str: one retroflex cluster, five spellings
@@ -20,4 +20,5 @@ def collapse(s):
     s = re.sub(r"(.)ː", r"\1\1", s)
     s = re.sub(r"kjkj", "kkj", s)
     s = re.sub(r"ɡjɡj", "ɡɡj", s)
+    s = re.sub(r"^(r|ʃ|ɡ|b|t(?=ts)|d(?=dʒ))\1?(?=\1|ts|dʒ)", "", s)      # r ʃ z b soft g and gghi are long at the start of a word by rule; written in few entries
     return s.replace("ji", "i").replace("j", "i")

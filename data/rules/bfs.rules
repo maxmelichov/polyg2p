@@ -1,0 +1,128 @@
+// Southern Bai in the Latin alphabet of Yunnan in its form of 1993.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Bai_language, "Latin script": tables of the initials and finals with a sound for each, and the tone letters at the end of the syllable.
+// Dali spelling: er is əɹ, where the Jianchuan one has ai ɛ (read too). Dali has no nasal vowels.
+// b d g z j are plain, p t k c q aspirated; ss z, hh ɣ, ni ɲ; zh ch sh r stand in Chinese words. Tone letters: l b ˥, x ˧, t ˧˩, f ˧˥, d ˨˩, p ˦˨, z ˧˨, none ˦.
+// ao is ɔ in the table for this spelling; https://zh.wikipedia.org/wiki/白語 (read 2026-12-24) has ɑu, as Jianchuan Bai: ɔ is read. The same page: i after z c s ss is the vowel ɿ, here ɨ.
+// Not shown: the voice of the syllable, which the letters tell as well (t breathy, d harsh, b p and none tense, l x f z plain).
+// In words of several syllables written together the letter after a vowel is the tone when another consonant follows; a syllable without a tone letter there cannot be told
+// from one whose tone letter is the next initial, and is read ˦ only when a consonant that is no tone letter follows, or at the end.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bai-Southern.htm (Sun Hongkai), in IPA with five-step tones, spelled with the alphabet here without the nasal vowels of the list (3, 200,
+// 1000; ni53 in 12 as nit): 1 to 30, the tens, 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice, no source for the language says so.
+name = Southern Bai
+alias = dali-bai bai-dali
+script = Latn
+numbers = zh
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+T = 1 2 3 4 5 6 7 8 9
+
+[pre]
+// tone letters behind a vowel, er, v or the nasal n
+l > 1 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+b > 2 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+x > 3 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+t > 4 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+f > 5 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+d > 6 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+p > 7 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+z > 8 / {V}_({C}|#) | {V}[rn]_({C}|#) | [bcdfghjklmnpqstxyz]v_({C}|#) | #v_({C}|#)
+0 > 9 / {V}_# | {V}[rn]_# | v_# | vn_#
+
+[map]
+1 > ˥
+2 > ˥
+3 > ˧
+4 > ˧˩
+5 > ˧˥
+6 > ˨˩
+7 > ˦˨
+8 > ˧˨
+9 > ˦
+b > p
+p > pʰ
+m > m
+f > f
+d > t
+t > tʰ
+n > n
+l > l
+z > t͡s
+c > t͡sʰ
+s > s
+ss > z
+zh > ʈ͡ʂ
+ch > ʈ͡ʂʰ
+sh > ʂ
+r > ʐ
+j > t͡ɕ
+q > t͡ɕʰ
+x > ɕ
+ni > ɲi
+y > j
+g > k
+k > kʰ
+ng > ŋ
+h > x
+hh > ɣ
+w > w
+ni > ɲ / _{V}
+i > i
+i > ɨ / #(z|c|s|ss)_{T}
+ei > e
+a > ɑ
+ao > ɔ
+o > o
+ou > ou
+u > u
+e > ɯ
+ia > iɑ
+iao > iao
+io > io
+iou > iou
+ie > iɯ
+ui > ui
+ua > uɑ
+uo > uo
+ai > ɛ
+iai > iɛ
+uai > uɛ
+er > əɹ
+ier > iəɹ
+uer > uəɹ
+v > v
+v > v̩ / _{T}
+v > v̩ / ~{V}_~{V}
+
+[stress]
+none
+
+[num]
+%spellout
+1: yi
+2: nei
+3: sal
+4: xi
+5: ngvx
+6: fv
+7: qi
+8: bia
+9: jex
+10: zaip
+11: zaip jix
+12: zaip nit
+13/10: zaip >>
+20: nit xit
+21/20: nif >>
+30/10: << zaip[ >>]
+100: at bai[ >>]
+200: <%m< bai[ >>]
+1000: at qil[ >>]
+2000: <%m< qil[ >>]
+%m
+2: gox
+3: =%spellout=

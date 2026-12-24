@@ -5,18 +5,28 @@
 // is on the last full vowel. The same lesson shows the unwritten ə (սրտի səɹtˈi, քնոյ kʰənˈoj, հրոյ həɹˈoj, մտի mətˈi): put in here where
 // a word starts with two consonants (before a sibilant and stop in front of them) or ends in a consonant and r l m n, and between
 // three consonants inside a word; these places are generalised from such examples. For the modern language see hy.
+// hy.wikipedia.org Գրաբար: the stress is on the last vowel, an unwritten ə does not count; a few compounds have it earlier (the ones in [words]). Its
+// table of letters is the later school reading (յ h at the beginning, ւ v), which is not followed.
 // Numbers: https://en.wiktionary.org/wiki/Category:Old_Armenian_cardinal_numbers ; եւ "and" joins tens and units (an assumption).
 name = Classical Armenian
 alias = hy-classical grabar
 script = Armn
 thousands = ,
-status = unmeasured
+numbers = hy
+status = indicative
+gold = iecor_xcl // tools/cldf_gold.py
+
+[text]
+// the emphasis mark ՛ inside a word shows the stress (նո՛յնպէս); ՞ and ՜ are written on the vowel too and would cut the word
+՛ > ́ / {letter}_
+՞ > 0 / {letter}_{letter}
+՜ > 0 / {letter}_{letter}
 
 [classes]
 V = ա ե է ը ի ո օ
 PC = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n l ɫ r ɹ j v f
 ST = b p pʰ d t tʰ ɡ k kʰ t͡sʰ t͡ʃʰ
-SON = m n l ɫ r ɹ
+OB = b p pʰ d t tʰ ɡ k kʰ d͡z t͡s t͡sʰ d͡ʒ t͡ʃ t͡ʃʰ z ʒ s ʃ x h m n j v f
 PV = a ɛ e ə i o u
 
 [pre]
@@ -76,18 +86,46 @@ PV = a ɛ e ə i o u
 այ > aj / _{V}
 ոյ > oj / _{V}
 եա > ɛa̯
+ա́ > ˈa
+ե́ > ˈɛ
+է́ > ˈe
+ը́ > ˈə
+ի́ > ˈi
+ո́ > ˈo
+օ́ > ˈau̯
+ու́ > ˈu
+այ́ > ˈai̯
+ոյ́ > ˈoi̯
+աւ́ > ˈau̯
+եւ́ > ˈɛu̯
+իւ́ > ˈiu̯
+եա́ > ˈɛa̯
+ա́յ > ˈai̯
+ո́յ > ˈoi̯
+ա́ւ > ˈau̯
+ե́ւ > ˈɛu̯
+ի́ւ > ˈiu̯
+ո́ւ > ˈu
+́ > 0
 
 [post]
 0 > ə / #_(s|z|ʃ){ST}
 0 > ə / #{PC}_{PC}
-0 > ə / {PC}_{SON}{PC}
+0 > ə / {PC}_[nlɫrɹ]{PC} | {OB}_m{PC}
 0 > ə / {PV}{PC}{PC}_{PC}{PC}{PV}
 0 > ə / {PC}{PC}_{PC}{PV}
-0 > ə / {PC}_{SON}#
+// ... but r l and m close a word together: ջերմ dʒɛɹm, հողմ hoɫm (IE-CoR, github.com/lexibank/iecor, CC BY 4.0)
+0 > ə / {PC}_[nlɫrɹ]# | {OB}_m#
 
 [stress]
 last (a|ɛ|e|i|o|u)
 final
+
+[words]
+նոյնպէս nˈoinpes
+այսչափ ˈaistʃʰapʰ
+որչափ ˈoɹtʃʰapʰ
+ահաւասիկ ahˈawasik
 
 [clitics]
 եւ և ի առ զի

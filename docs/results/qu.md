@@ -21,3 +21,5 @@ Gold: quz_wikt. Word accuracy / phone error rate, split by sha256(word) % 5 (202
 | test | 16 | espeak | 6.2% / 46.3% | 12.5% / 34.1% |
 
 `*_wikt` sets are transcriptions from the English Wiktionary (CC BY-SA, evaluation only, not in the repo).
+
+2026-12-23: the plural `-nchik` is -nchis (`ñuqanchik ɲoqˈant͡ʃis`; es.wikipedia.org "Quechua sureño", Escritura). The gold list was not at hand to score it again. Bolivian text (`qu-bo`) goes to `quh`.

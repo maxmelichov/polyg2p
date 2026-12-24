@@ -4,8 +4,9 @@
 // Sources: Wikipedia "Inari Sámi language", Wiktionary number list, Chan, Numeral Systems (number words).
 name = Inari Sámi
 script = Latn
-status = unmeasured
+status = indicative
 minus = miinus
+gold = nelex_smn // tools/cldf_gold.py
 
 [classes]
 v = a â á ä e i o u y å ö

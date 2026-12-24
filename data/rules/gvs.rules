@@ -1,0 +1,119 @@
+// Gumawana (Amphlett Islands, Milne Bay, Papua New Guinea), the spelling of C. Olson and of the New Testament.
+// Source: C. Olson, "Gumawana (Amphlett Islands, Papua New Guinea): grammar sketch and texts" (Papers in Austronesian Linguistics 2, Pacific Linguistics A-82, 1992: 2.1 sounds, 2.6 stress, 3.1.6 numerals).
+// Letters have the sounds of the table; k is x before a and o at the start of a word and after a e o; v is w before e and i; t before i is already written s; a is ʌ outside the stress; l can also be a flap.
+// A long mark is a long vowel (the imperfective).
+// Stress: last syllable but one, or the vowel with an accent (yábana).
+// 40 to 99 and the numbers above 100 are read in English: C. Olson in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) says that people "tend to use only English for numbers greater than twenty".
+name = Gumawana
+alias = gumawana amphlett
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a e i o u á é í ó ú ā ē ī ō ū
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > ʌ
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+à > ˈa
+é > ˈe
+è > ˈe
+í > ˈi
+ì > ˈi
+ó > ˈo
+ò > ˈo
+ú > ˈu
+ù > ˈu
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+b > b
+d > d
+g > ɡ
+k > k
+k > x / #_[aoáóāō]
+k > x / [aeoáéóāēō]_[aoáóāō]
+
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+v > v
+v > w / _[eiéíēī]
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+mono = no
+penult
+
+[final]
+ˈʌ > ˈa
+
+[num]
+%card
+0: siro
+1: tayamo
+2: aiyuwo
+3: aito
+4: aivasi
+5: ainima
+6: ainima tayamo
+7: ainima aiyuwo
+8: ainima aito
+9: ainima aivasi
+10: yawou[ >>]
+20/20: koloto tayamo ikamasa[ >>]
+40: =%none=
+100: koloto ainima sikamasa
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

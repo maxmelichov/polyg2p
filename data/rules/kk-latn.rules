@@ -1,19 +1,43 @@
 // Kazakh in Latin letters: the alphabet of April 2021 (ä ğ i ı ñ ö ş u ū ü y); also read: the acute letters of 2018
-// (á ǵ ń ó ú ý, sh ch) and w ï of the older converters. Letters from en.wikipedia.org/wiki/Kazakh_alphabets (table).
+// (á ǵ ń ó ú ý, sh ch), its first form of 2017 with an apostrophe after the letter (aʼ gʼ sʼ) and w ï of the older converters. Letters from
+// en.wikipedia.org/wiki/Kazakh_alphabets and ru.wikipedia.org "Казахская письменность" (tables).
 // The words are respelled in Cyrillic and read by kk, with its numbers.
 // Not one to one: i stands for и and й (й beside a vowel), ia iu for ия ию after a consonant (Rossia, qiar) and я ю
 // elsewhere, h for х and һ (х here), e also for э.
 name = Kazakh (Latin)
 alias = kaz-latn
 script = Latn
-status = unmeasured
+status = indicative
 spelling_of = kk
+apostrophe = ʼ
+gold = pairs_kk-latn // tools/pairs_gold.py
 
 [classes]
 W = a ä e i ı o ö u ü ū y
 CC = b v g ğ d j z k q l m n ñ p r s t f h c ç ş x
 
+LT = a ä á b c ç d e f g ğ ǵ h i ı j k l m n ñ ń ŋ o ö ó p q r s ş t u ü ū ú v w x y ý z
+OA = á ǵ ń ó ú ý
 [pre]
+// э of loans is written e; they show it by their first letters or by a vowel or consonant that no Kazakh word with e has
+e > э / #_(ks|kz|lektr|lement|nerg|kran|tn|p[ios]|fi|vol)
+e > э / #_{*}*[fc] | #_{*}*ika
+// 2017: an apostrophe after the letter, in the middle of a word
+aʼ > á / _{LT}
+gʼ > ǵ / _{LT}
+nʼ > ń / _{LT}
+oʼ > ó / _{LT}
+uʼ > ú / _{LT}
+yʼ > ý / _{LT}
+sʼ > sh / _{LT}
+cʼ > ch / _{LT}
+// 2018: i is і and ı stands for и and й, u is ұ (у is ý). The word shows this alphabet by an acute, or by sh ch
+ı > J / {OA}{*}*_ | _{*}*{OA} | [sc]h{*}*_ | _{*}*[sc]h
+i > ı / {OA}{*}*_ | _{*}*{OA} | [sc]h{*}*_ | _{*}*[sc]h
+J > i
+// і stands after и й and у in the letters of 2021 (keiın, kiım, täuır), nowhere else beside a vowel
+ı > i / [aäeoöyūü]_ | _[aäeoöyūüu]
+u > ū / {OA}{*}*_ | _{*}*{OA} | [sc]h{*}*_ | _{*}*[sc]h
 á > ä
 ó > ö
 ú > ü
@@ -24,13 +48,19 @@ CC = b v g ğ d j z k q l m n ñ p r s t f h c ç ş x
 w > u
 ï > и
 // асхана "canteen", else sh is the ш of 2018
-sh > сх / #a_ana
+sh > сх / _ana
 sh > ş
 ch > ç
 ştş > щ
 tş > ç
+// ия is iia in the letters of 2021; ia inside a word is иа (material), я after l (akkumuliator), ия at the end and in a first syllable (Rossia, qiar)
+ia > я / {W}{CC}*l_{CC}
+ia > иа / {W}{CC}+_{CC} | #d_{CC}
 ia > ия / {CC}_
-iu > ию / {CC}_
+// qiu, jiu; -ium -ius of loans; else ю (absoliut, liuks)
+iu > ию / #{CC}_#
+iu > иу / {CC}_[ms](y|dy|ny|tyñ|nyñ|ı)?#
+iu > ю / {CC}_
 ia > я
 iu > ю
 i > й / {W}_ | #_{W}
@@ -68,3 +98,13 @@ c > ц
 ş > ш
 y > ы
 ı > і
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Latin letters
+km = kilometr
+m = metr
+cm = santimetr
+mm = millimetr
+kg = kilogramm
+g = gramm
+l = litr

@@ -1,0 +1,183 @@
+// Lü (Tai Lue; Xishuangbanna), New Tai Lue script. The script writes everything: each sound has a high and a low consonant, which with the two
+// tone marks give the six tones; stopped syllables have ˧˥ after a high consonant and ˧ after a low one.
+// Sources: Wikipedia "New Tai Lue alphabet" (letters, vowels, tones), "Tai Lue language" (palatal t͡ɕ ɕ before i e ɛ, length of the vowels);
+// Wiktionary for number words. The order of the parts of a number above 100 follows Lao and Thai; no description of it was found.
+// Vowels are long in open syllables and short before a final, except aː and uː, and except stopped syllables with the mark ᧈ.
+// A consonant without a vowel is a before a final, aʔ at the end of the word, and a toneless a elsewhere.
+// Not from these pages: the tone ˧˥ of short stopped syllables. "Tai Lue language" gives ˥ in its table and ˧˥ in its example "ten"; the
+// development part of the word list has ˧˥ throughout.
+name = Lü
+alias = tai-lue tai-lu xishuangbanna-dai
+script = Talu
+thousands = ,
+gold = khb_talu_broad
+
+[classes]
+H = ᦀ ᦂ ᦃ ᦄ ᦈ ᦉ ᦊ ᦎ ᦏ ᦐ ᦔ ᦕ ᦖ ᦚ ᦛ ᦜ ᦡ ᦢ ᦠ ᦦ ᦧ ᦪ
+LO = ᦁ ᦅ ᦆ ᦇ ᦋ ᦌ ᦍ ᦑ ᦒ ᦓ ᦗ ᦘ ᦙ ᦝ ᦞ ᦟ ᦤ ᦥ ᦣ ᦨ ᦩ ᦫ
+C = {H} {LO}
+VW = ᦰ ᦱ ᦲ ᦳ ᦴ ᦸ ᦹ ᦻ ᦼ ᦽ ᦾ ᦿ ᧀ ᦵ ᦶ ᦷ ᦺ ɤ
+F = ᧅ ᧆ ᧇ ᧂ ᧃ ᧄ ᧁ
+S = ᧅ ᧆ ᧇ
+M = ᧈ ᧉ
+
+[text]
+// the two abbreviations
+᧞ > ᦶᦟᦰ
+᧟ > ᦶᦟᧁᧉ
+
+[pre]
+// vowel signs written before the consonant
+ᦵ{C} > {C}ᦵ
+ᦶ{C} > {C}ᦶ
+ᦷ{C} > {C}ᦷ
+ᦺ{C} > {C}ᦺ
+ᦵᦲ > ɤ
+ᦵᧀ > ᧀ
+// ᦳ at the end of the word is stopped: uʔ; so is a bare consonant
+0 > ᦰ / ᦳ_#
+0 > ᦰ / {C}_#
+0 > a / {C}_{C}
+// tones: 7 high stopped, 8 low stopped, 1 to 6 as in the tables; the length mark L after the vowel of a stopped syllable with ᧈ
+0 > L / {C}{VW}_{S}ᧈ
+0 > 7 / {H}{VW}*L?{S}_ | {H}{VW}*ᦰ_
+0 > 8 / {LO}{VW}*L?{S}_ | {LO}{VW}*ᦰ_
+[ᧈᧉ] > 0 / [78]_
+ᧈ > 5 / {H}{VW}*{F}?_
+ᧉ > 3 / {H}{VW}*{F}?_
+ᧈ > 6 / {LO}{VW}*{F}?_
+ᧉ > 4 / {LO}{VW}*{F}?_
+0 > 1 / {H}{VW}+{F}?_~({VW}|{F}|[12345678]|L|{S})
+0 > 1 / {H}{F}_~[12345678]
+0 > 2 / {LO}{VW}+{F}?_~({VW}|{F}|[12345678]|L|{S})
+0 > 2 / {LO}{F}_~[12345678]
+
+[map]
+1 > ˥
+2 > ˥˩
+3 > ˩˧
+4 > ˩
+5 > ˧˥
+6 > ˧
+7 > ˧˥
+8 > ˧
+L > 0
+ᦀ > ʔ
+ᦂ > k
+ᦃ > x
+ᦄ > ŋ
+ᦈ > t͡s
+ᦉ > s
+ᦊ > j
+ᦎ > t
+ᦏ > tʰ
+ᦐ > n
+ᦔ > p
+ᦕ > pʰ
+ᦖ > m
+ᦚ > f
+ᦛ > v
+ᦜ > l
+ᦡ > d
+ᦢ > b
+ᦠ > h
+ᦦ > kʷ
+ᦧ > xʷ
+ᦪ > sʷ
+ᦈ > t͡ɕ / _[ᦲᦵᦶ]
+ᦉ > ɕ / _[ᦲᦵᦶ]
+ᦁ > ʔ
+ᦅ > k
+ᦆ > x
+ᦇ > ŋ
+ᦋ > t͡s
+ᦌ > s
+ᦍ > j
+ᦑ > t
+ᦒ > tʰ
+ᦓ > n
+ᦗ > p
+ᦘ > pʰ
+ᦙ > m
+ᦝ > f
+ᦞ > v
+ᦟ > l
+ᦤ > d
+ᦥ > b
+ᦣ > h
+ᦨ > kʷ
+ᦩ > xʷ
+ᦫ > sʷ
+ᦋ > t͡ɕ / _[ᦲᦵᦶ]
+ᦌ > ɕ / _[ᦲᦵᦶ]
+// vowels and finals
+a > a
+ᦲ > iː
+ᦲ > i / _({F}|ᦰ)
+ᦵ > eː
+ᦵ > e / _({F}|ᦰ)
+ᦶ > ɛː
+ᦶ > ɛ / _({F}|ᦰ)
+ᦷ > oː
+ᦷ > o / _({F}|ᦰ)
+ᦸ > ɔː
+ᦸ > ɔ / _({F}|ᦰ)
+ᦹ > ɯː
+ᦹ > ɯ / _({F}|ᦰ)
+ɤ > ɤː
+ɤ > ɤ / _({F}|ᦰ)
+ᦱ > aː
+ᦳ > u
+ᦴ > uː
+ᦰ > ʔ
+ᦰ > aʔ / {C}_
+ᦺ > aj
+ᦻ > aːj
+ᦼ > uj
+ᦽ > oj
+ᦾ > ɔj
+ᦿ > ɯj
+ᧀ > ɤj
+ᧅ > k̚
+ᧆ > t̚
+ᧇ > p̚
+ᧂ > ŋ
+ᧃ > n
+ᧄ > m
+ᧁ > w
+ᧅ > ak̚ / {C}_
+ᧆ > at̚ / {C}_
+ᧇ > ap̚ / {C}_
+ᧂ > aŋ / {C}_
+ᧃ > an / {C}_
+ᧄ > am / {C}_
+ᧁ > aw / {C}_
+
+[stress]
+none
+
+[num]
+%cardinal
+0: ᦟᦲᧃᧉ;
+1: ᦓᦹᧂᧈ;
+2: =%%tail=;
+%%tail
+1: ᦵᦀᧆ;
+2: ᦉᦸᧂ;
+3: ᦉᦱᧄ;
+4: ᦉᦲᧈ;
+5: ᦠᦱᧉ;
+6: ᦷᦠᧅ;
+7: ᦵᦈᧆ;
+8: ᦶᦔᧆᧈ;
+9: ᦂᧁᧉ;
+10: ᦉᦲᧇ[>%%tail>];
+20: ᦌᦱᧁ[>%%tail>];
+30: <<ᦉᦲᧇ[>%%tail>];
+100: <%cardinal<ᦣᦾᧉ[ >%%tail>];
+1000: <%cardinal<ᦗᧃ[ >%%tail>];
+10000: <%cardinal<ᦖᦹᧃᧈ[ >%%tail>];
+1000000: <%cardinal<ᦟᦱᧃᧉ[ >%%tail>];
+
+[symbols]
+& = ᦶᦟᦰ

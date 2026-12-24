@@ -1,0 +1,28 @@
+# type, input, expected words, source
+1	5 ± 2	pet plus minus dva	CLDR annotations/hr.xml
+1	dob ≥ 18	dob veće ili jednako osamnaest	CLDR annotations/hr.xml
+1	45 %	četrdeset pet posto	hr.wikipedia.org, Postotak
+1	5 ‰	pet promila	CLDR main/hr.xml units
+2	23.09.2026.	dvadeset trećeg rujna dvije tisuće dvadeset šeste	CLDR main/hr.xml dates
+2	sastanak 09.10.	sastanak devetog listopada	CLDR main/hr.xml dates
+2	2026-12-01	prvog prosinca dvije tisuće dvadeset šeste	CLDR main/hr.xml dates
+3	u 18:20	u osamnaest i dvadeset	CLDR annotations/hr.xml
+3	u 7:00	u sedam sati	CLDR annotations/hr.xml
+4	inačica 2.4.1	inačica dva točka četiri točka jedan	CLDR annotations/hr.xml
+4	36,6	trideset šest zarez šest	CLDR rbnf/hr.xml
+5	karta 1 : 40 000	karta jedan prema četrdeset tisuća	ordinary usage
+5	omjer 5 : 9	omjer pet prema devet	ordinary usage
+5	rezultat 3 : 1	rezultat tri prema jedan	ordinary usage
+6	KV-4471	ka ve četiri tisuće četiristo sedamdeset jedan	CLDR rbnf/hr.xml; letters by their names
+6	B12	be dvanaest	CLDR rbnf/hr.xml; letters by their names
+7	257 533 756	dvjesto pedeset sedam petsto trideset tri sedamsto pedeset šest	CLDR rbnf/hr.xml
+7	0800 120	nula osamsto sto dvadeset	CLDR rbnf/hr.xml
+8	ana@posta.hr	ana et posta točka ha er	hr.wikipedia.org, Znak @
+8	/dom/arhiv	kosa crta dom kosa crta arhiv	CLDR annotations/hr.xml
+9	5 mlrd.	pet milijardi	CLDR main/hr.xml numbers
+9	2 mil.	dva milijuna	CLDR main/hr.xml numbers
+10	50. pr. Kr.	pedeseta prije Krista	CLDR main/hr.xml dates
+10	sri, 5. svibnja	srijeda, petog svibnja	CLDR main/hr.xml dates
+11	2 °C	dva Celzijeva stupnja	CLDR main/hr.xml units
+11	1 m²	jedan kvadratni metar	CLDR main/hr.xml units
+11	21 h	dvadeset jedan sat	CLDR main/hr.xml units

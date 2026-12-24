@@ -1,0 +1,84 @@
+// Cuiba (Casanare, Vichada and Arauca, Colombia; Apure, Venezuela): c qu = [k], x (kh) = the aspirated [kʰ] (or [x]), ph = [pʰ] (or [ɸ]), th = [tʰ], ts, ch = [t͡ʃ], j (h) = [h],
+// w (hu) = [w], ʉ (ü) = [ɨ], ae = [æ], r = the [d] between vowels, a tap; s after i is [ʃ].
+// The spelling hides: which of the two sounds x and ph have. Stress is not described in the sources: no mark.
+// Sources: M. Berg and I. Kerr, "The Cuiva language: grammar" notes in "Discourse grammar" (1977: the sounds and their letters); fr.wikipedia "Cuiba" (alphabets of 1995 and 2018 with
+// sounds).
+// Numbers: one to three are native (three is a phrase), four and five are said with the Spanish word, from six on all is Spanish: I. Kerr and M. Berg in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
+// "Cuiba" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cuiba.htm). The list writes ë for ae.
+name = Cuiba
+alias = cuiva cui-co hiwi-cuiba
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u ʉ á é í ó ú
+
+[pre]
+ü > ʉ
+ɨ > ʉ
+
+[map]
+a > a
+ae > æ
+á > a
+e > e
+é > e
+i > i
+í > i
+o > o
+ó > o
+u > u
+ú > u
+ʉ > ɨ
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > pʰ
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+hu > w / _{v}
+j > h
+k > k
+kh > kʰ
+l > l
+ll > j
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+s > ʃ / i_
+t > t
+th > tʰ
+ts > t͡s
+v > b
+w > w
+x > kʰ
+y > j
+z > s
+' > 0
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: kaewa
+2: nakueyatabe
+3: akoibi xoyobe
+4: =%none=

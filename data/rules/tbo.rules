@@ -1,0 +1,140 @@
+// Tawala (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: B. Ezard, "A grammar of Tawala" (Pacific Linguistics C-137, 1997: orthography, consonants, vowels, stress, numerals); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Tawala" (B. Ezard).
+// l is ɭ, y j; kw gw (bw mw pw in the island dialects) are rounded, q, in the Labe dialect only, ʔ. a is æ in a stressed syllable before u. The apostrophe marks a vowel left out and is silent.
+// Stress: last syllable but one; when its vowel follows a lower vowel, directly or with l between, the stress is on the lower one. Weaker stress on every second syllable before it (4.5).
+// A final m is a syllable of its own (tam, two syllables).
+name = Tawala
+alias = tawala
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+VP = a e i o u aː eː iː oː uː
+M = e o
+I = i u
+L = aː eː iː oː uː
+K = p pʷ b bʷ t d k kʷ ɡ ɡʷ f v s z h m mʷ n ɭ ɾ w j ʔ d͡ʒ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > ɭ
+m > m
+mw > mʷ
+n > n
+p > p
+pw > pʷ
+q > ʔ
+s > s
+t > t
+w > w
+y > j
+’ > 0
+' > 0
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+mono = no
+last / _m#
+-3 [a] / _[eiou]~{VP}{*}*#
+-3 [eo] / _[iu]~{VP}{*}*#
+-3 [a] / _ɭ[eiou]~{VP}{*}*#
+-3 [eo] / _ɭ[iu]~{VP}{*}*#
+penult
+
+[final]
+// weaker stress on every second syllable before the main one; a long vowel is two syllables
+%{L} > ˌ{L} / _{K}*ˈ{VP}
+%{VP} << ˌ{VP} / _{K}*%{VP}{K}*ˈ{VP} | _{K}*%{VP}{K}*ˌ{VP}
+// it moves to a lower vowel just before, as the main one does
+%a > ˌa / _ɭ?ˌ[eiou]
+%{M} > ˌ{M} / _ɭ?ˌ[iu]
+ˌ{M} > %{M} / ˌaɭ?_
+ˌ{I} > %{I} / ˌ[aeo]ɭ?_
+ˈa > ˈæ / _u
+
+[num]
+%card
+0: siro
+1: emosi
+2: luwaga
+3: tonuga
+4: wohepali
+5: nimitutu
+6: nimitutu po emosi
+7: nimitutu po luwaga
+8: nimitutu po tonuga
+9: nimitutu po wohepali
+10: nima luwaga hitutu
+11: nima luwaga hitutu po >>
+15: nima luwaga hitutu po ae emosi itutu
+16: nima luwaga hitutu po ae emosi itutu po emosi
+17: nima luwaga hitutu po ae emosi itutu po luwaga
+18: nima luwaga hitutu po ae emosi itutu po tonuga
+19: nima luwaga hitutu po ae emosi itutu po wohepali
+20/20: oloto emosi ihilage[ po >>]
+40/20: oloto <%small< hihilage[ po >>]
+100: =%none=
+%small
+0: siro
+1: emosi
+2: luwaga
+3: tonuga
+4: wohepali
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

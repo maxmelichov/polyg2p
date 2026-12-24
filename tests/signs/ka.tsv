@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	5 ‰	ხუთი პრომილე	CLDR main/ka.xml units
+1	−12 °C	მინუს თორმეტი გრადუსი ცელსიუსით	CLDR main/ka.xml units
+1	6 = 6	ექვსი უდრის ექვსს	ka.wikipedia.org, შეკრება
+2	23.09.2026	ოცდასამი სექტემბერი ორი ათას ოცდაექვსი	CLDR main/ka.xml dates
+2	1 დეკემბერი	პირველი დეკემბერი	CLDR main/ka.xml dates
+3	7:30	შვიდი ოცდაათი	CLDR annotations/ka.xml
+3	7:00	შვიდი საათი	CLDR annotations/ka.xml
+4	ვერსია 2.4.1	ვერსია ორი წერტილი ოთხი წერტილი ერთი	CLDR annotations/ka.xml
+4	25 000	ოცდახუთი ათასი	CLDR main/ka.xml numbers
+5	ანგარიში 3 : 2	ანგარიში სამით ორი	ordinary usage
+5	12-18	თორმეტიდან თვრამეტამდე	-
+6	B12	ბე თორმეტი	letters by their names
+6	A4	ა ოთხი	letters by their names
+7	0700	ნული შვიდასი	CLDR rbnf/ka.xml
+7	123 000	ას ოცდასამი ათასი	CLDR rbnf/ka.xml
+8	/სახლი/ფოტო	დახრილი ხაზი სახლი დახრილი ხაზი ფოტო	CLDR annotations/ka.xml
+8	ანა@ფოსტა.გე	ანა ეთი ფოსტა წერტილი გე	CLDR annotations/ka.xml
+9	3 მლრდ	სამი მილიარდი	CLDR main/ka.xml numbers
+9	¾	სამი მეოთხედი	CLDR rbnf/ka.xml
+10	ძვ. წ. 50	ძველი წელთაღრიცხვით ორმოცდაათი	CLDR main/ka.xml dates
+10	ე. ი.	ესე იგი	ka.wikipedia.org, აბრევიატურა (ენათმეცნიერება)
+11	3 მ²	სამი კვადრატული მეტრი	CLDR main/ka.xml units
+11	5 მ³	ხუთი კუბური მეტრი	CLDR main/ka.xml units

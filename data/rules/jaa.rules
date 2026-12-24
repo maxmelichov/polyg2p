@@ -1,0 +1,97 @@
+// Jamamadí, Madí (Purus basin, Amazonas, Brazil), Arawan.
+// Letters: y = [ɟ] (close to [j] before i), f = [ɸ], r = [ɾ], ʼ = [ʔ]; o is one back vowel between [o] and [u]; doubled vowels are long.
+// Hidden: vowels beside m n h are nasal, h itself is breathed through mouth and nose; the glottal stop between vowels of two parts of a word is rarely written. Stress is not shown: the sources
+// give a rule for Jarawara and another for Banawá, "Jamamadí may share this system".
+// Source: https://en.wikipedia.org/wiki/Mad%C3%AD_language (sounds; table of spellings, the one for Jamamadí). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Jamamadi.htm: one, two and sums of them;
+// where an exact number is needed speakers use the Portuguese ones.
+name = Jamamadí
+alias = jamamadi madi
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+b > b
+d > d
+f > ɸ
+h > h
+k > k
+m > m
+n > n
+r > ɾ
+s > s
+t > t
+w > w
+u > u
+y > ɟ
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+g > ɡ
+j > ʒ
+l > l
+lh > ʎ
+p > p
+q > k
+qu > k / _[eiéíê]
+v > v
+x > ʃ
+z > z
+á > a
+â > a
+à > a
+ã > ã
+ä > a
+é > e
+ê > e
+è > e
+í > i
+ĩ > ĩ
+ó > o
+ô > o
+ò > o
+õ > õ
+ö > o
+ú > u
+ũ > ũ
+ü > u
+
+[stress]
+none
+
+[num]
+%card
+1: ohari
+2: fama
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

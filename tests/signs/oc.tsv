@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/oc.tsv)
+1	I a −12 °C dins la montanha.	I a mens dotze grases Celsius dins la montanha.	rows minus degc
+1	6 + 6 = 12	sièis mai sièis egala dotze	rows plus eq
+2	Lo 23/09	Lo vint e tres de setembre	rows date_form months
+2	Lo 31/12	Lo trenta un de decembre	rows date_form months
+3	A 19h30	A dètz e nòu oras trenta	rows time_form hour_word
+3	A 14:05	A catòrze oras cinc	rows time_form
+4	Pesa 3,5 kg.	Pesa tres virgula cinc quilogramas.	rows decimal; CLDR units oc
+4	25 000 personas	vint e cinc mila personas	rows thousands
+11	Demòra 1 m².	Demòra un mètre cairat.	rows sq2
+11	Demòra 30 m².	Demòra trenta mètres cairats.	rows sq2

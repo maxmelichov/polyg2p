@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lld.tsv; number words: data/rules/lld.rules)
+1	3 & 5	trëi y cinch	rows amp
+2	15/03/2026	chinesc de merz dui mila vint sis	rows date_order date_form months
+2	Date: 25/12	Date: vint cinch de dezëmber	rows date_order date_form months
+2	18/01	dejedot de jená	rows date_order date_form months
+2	20/07/1998	vint de messé mile nü cënt nonanta ot	rows date_order date_form months
+9	5M	cinch miliuns	rows million_abbr
+9	3bn	trëi miliarg	rows million_abbr
+9	5 €	cinch euro	rows eur
+9	20 €	vint euro	rows eur
+10	50 dan G.C.	cincanta dan Gejú Crist	rows abbr
+10	100 dan G.C.	cënt dan Gejú Crist	rows abbr

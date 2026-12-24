@@ -1,0 +1,8 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+thousands	،		CLDR 50 common/main/nqo.xml
+months	ߓߌ߲ߠߊߥߎߟߋ߲;ߞߏ߲ߞߏߜߍ;ߕߙߊߓߊ;ߞߏ߲ߞߏߘߌ߬ߓߌ;ߘߓߊ߬ߕߊ;ߥߊ߬ߛߌ߬ߥߙߊ;ߞߊ߬ߙߌߝߐ߭;ߘߓߊ߬ߓߌߟߊ;ߕߎߟߊߝߌ߲;ߞߏ߲ߓߌߕߌ߮;ߣߍߣߍߓߊ;ߞߏߟߌ߲ߞߏߟߌ߲		CLDR 50 common/main/nqo.xml
+duration_form	ߕߎ߬ߡߊ߬ߙߋ߲ {h} ߡߌ߬ߛߍ߲ {m}		CLDR 50 common/main/nqo.xml
+abbr	ߌߛ. ߡ. ߢߍ߫=ߌߛߊ߫ ߡߏߦߌ ߢߍ߫;ߌߛ. ߡ. ߞߐ߫=ߌߛߊ߫ ߡߏߦߌ ߞߐ߫	eras	CLDR 50 common/main/nqo.xml
+usd	ߊߡߋߙߌߞߌ߬߬ ߞߊ߬ߝߏ߫ ߘߍ߬ߣߍ߲ ߘߟߊ		CLDR 50 common/main/nqo.xml
+eur	ߋߙߏ		CLDR 50 common/main/nqo.xml
+gbp	ߡߊ߬ߛߊ߬ߟߊ߫-ߘߍ߬ߣߍ߲ ߔߐߣߌ߬		CLDR 50 common/main/nqo.xml

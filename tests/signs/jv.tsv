@@ -1,0 +1,46 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	min rolas derajat celsius	program
+1	≥ 18	wolulas utawa luwih	jvwiki "50,000 utawa luwih"
+1	< 10	luwih cilik saka sepuluh	CLDR annotation
+1	#7	nomer pitu	jvwiki "nomer 2"
+1	5 ‰	lima permil	CLDR units jv
+1	5 °F	lima derajat Fahrenheit	CLDR units jv
+2	23/09	telulikur Sèptèmber	CLDR dates jv
+2	Date: 31/12	Date: telung puluh siji Désèmber	CLDR dates jv
+4	v2.4.1	v loro titik papat titik siji	program
+4	3,5	telu koma lima	program
+5	12-18	rolas nganti wolulas	jvwiki "1 nganti 6"
+5	3 m × 4 m	telung meter ping patang meter	CLDR annotation; CLDR units (metre)
+6	B12	B rolas	number words of the program; letters stay
+6	AB-0471-Z	AB nol papat pitu siji Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	nol pitu pitu nol nol sanga nol nol siji loro telu	digit by digit; digit words of the program
+7	020 7946 0018	nol loro nol pitu sanga papat enem nol nol siji wolu	digit by digit; digit words of the program
+8	deploy.sh	deploy titik SH	program
+8	/var/log/app	garis miring var garis miring log garis miring app	CLDR annotation garis mireng
+9	€3.5bn	telu koma lima milyar euro	CLDR numbers jv (long); CLDR currencies (euro)
+9	$1.5M	siji koma lima yuta dolar	CLDR numbers jv (long); currency word of the program
+10	SM	sadurungé Masèhi	CLDR eras jv; jvwiki "Sadurungé Masehi|SM"
+10	Sen 8:00	Senèn jam wolu	jvwiki Senèn; jvwiki "jam 9 bengi"
+10	Rab 8:00	Rebo jam wolu	jvwiki Rebo; jvwiki "jam 9 bengi"
+11	5 menit	limang menit	binding form of the number; CLDR units jv: doubtful
+11	ping 5	ping lima	program
+1	7 + 8 = 15	pitu tambah wolu padha karo limalas	rows plus eq
+1	25%	selawé persèn	rows percent
+1	50%	sèket persèn	rows percent
+1	20 ± 3	rong puluh kurang luwih telu	rows pm
+1	25 < 12	selawé luwih cilik rolas	rows lt
+1	25 > 5	selawé luwih gedhe lima	rows gt
+1	5 × 3	lima ping telu	rows times
+1	15 ÷ 3	limalas dipara telu	rows div
+1	3 & 5	telu lan lima	rows amp
+2	15/03/2026	limalas Maret rong èwu nemlikur	rows date_order date_form months
+2	Date: 25/12	Date: selawé Désèmber	rows date_order date_form months
+2	18/01	wolulas Januari	rows date_order date_form months
+2	20/07/1998	rong puluh Juli sèwu sangang atus sangang puluh wolu	rows date_order date_form months
+4	12,7	rolas koma pitu	rows decimal
+5	3-5	telu nganti lima	rows range
+9	5M	limang milyar	rows million_abbr
+9	3bn	telung milyar	rows million_abbr
+9	5 €	limang euro	rows eur
+9	20 €	rong puluh euro	rows eur

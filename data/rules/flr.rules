@@ -1,0 +1,84 @@
+// Fuliiru (South Kivu, DR Congo), Latin spelling.
+// Sources: R. Hartell (ed.), Alphabets of Africa (UNESCO, Dakar 1993), page Fuliiru (letter table; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_flr_ortho-1); Wikipedia "Fuliiru language" (sounds after Van Otterloo 2011: variants after nasals and front vowels).
+// b is the approximant β, b after a nasal; l is ɾ after e and i. sh ʃ, j ʒ, ny ɲ; mb nd ng nj nz are a nasal and a consonant. Doubled vowels are long. Tone is not written.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Fuliiru
+alias = kifuliiru fuliru kifuliru flr-cd
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+// the mark of a dropped vowel (kwiꞌgulu)
+ꞌ > 0
+ʼ > 0
+á > a
+à > a
+â > a
+ǎ > a
+é > e
+è > e
+ê > e
+ě > e
+í > i
+ì > i
+î > i
+ǐ > i
+ó > o
+ò > o
+ô > o
+ǒ > o
+ú > u
+ù > u
+û > u
+ǔ > u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+b > b / m_
+d > d
+f > f
+g > ɡ
+h > h
+j > ʒ
+k > k
+l > l
+l > ɾ / [ei]_
+m > m
+n > n
+n > ŋ / _[gk]
+n > ɱ / _[fv]
+ny > ɲ
+nj > ɲ ʒ
+p > p
+r > ɾ
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+y > j
+z > z
+// letters of names
+c > t͡ʃ
+ch > t͡ʃ
+q > k
+x > k s
+
+[stress]
+none

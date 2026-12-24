@@ -1,0 +1,189 @@
+// Bisu (Thailand; also China, Laos, Myanmar), the spelling in Thai letters used in Thailand.
+// Sources: Wikipedia "Bisu language", section Orthography (every consonant with its Thai letters and IPA: จ t͡ɕ against จฺ t͡s, ซฺ ʃ, กง ɡ, ฮม m̥; vowels;
+// tones: no mark mid, ่ low, ้ high); Chinese Wikipedia "毕苏语" (tone heights ˧˩ ˧ ˥, finals p t k m n ŋ); numbers: Xu Shixuan in Chan's "Numeral Systems
+// of the World's Languages" (Numeralbank copy), the forms of Yunnan in Thai letters, but for one ทื่อ, as texts from Thailand have it; others may differ too.
+// Length is no contrast and is not written out: ◌ี ◌ือ ◌ู stand for any length. กง is ɡ and ฮม ฮน ฮล ... are voiceless before a vowel or a tone mark,
+// else two syllables (แกง is kɛŋ). ล ร after a stop belong to it.
+// Not in the spelling: where แ เ โ stand before two consonants without a tone mark, the second is taken for a final. Names from Thai keep
+// Thai letters (ศ ษ ส ธ ภ ข, ◌ุ ◌ะ ◌ั ◌์) with their usual sounds; no source of the Bisu spelling lists them.
+// No word for 0 and the million in the sources.
+// 0 is read in Thai; this is our choice, no source for the language says so.
+name = Bisu
+alias = mbisu bisu-th
+script = Thai
+status = unmeasured
+thousands = ,
+numbers = th
+
+[classes]
+C = ก ข ค ฆ ง จ ฉ ช ซ ฌ ญ ฎ ฏ ฐ ฑ ฒ ณ ด ต ถ ท ธ น บ ป ผ ฝ พ ฟ ภ ม ย ร ล ว ศ ษ ส ห ฬ อ ฮ B X R G
+T = ่ ้
+U = ี ื ิ ู ุ ั ะ า
+S = E A O I W D J ี ื ิ ู ุ ั ะ า S
+L = ล ย ว ร
+X = ก ข ค บ ป พ ภ ม
+F = K K K P P P P M
+Y = ง จ ด ต ท ถ น ณ ญ ฟ ย ว ล ร ช ซ ส ศ ษ ธ ฐ
+FY = N T T T T T Z Z Z P Y V Z Z T T T T T T T
+FF = K N T Z P M Y V
+
+[pre]
+[​‌‍] > 0
+ใ > ไ
+ํา > ำ
+{C}ิ์ > 0
+{C}ุ์ > 0
+{C}์ > 0
+็ > 0
+จฺ > B
+ชฺ > X
+ซฺ > R
+ฺ > 0
+่ำ > ัม่
+้ำ > ัม้
+ำ > ัม
+// ◌ั and ◌ื always have a final: the consonant after them does not begin a cluster
+{X} > {F} / [ัื]{T}?_
+กง > G / _{T} | ~[เแโไ]_{U}
+ฮ > H / _[มนญงลย]{T} | ~[เแโไ]_[มนญงลย]{U}
+// the vowels written first go behind their consonants
+เH{C} > H{C}E
+แH{C} > H{C}A
+โH{C} > H{C}O
+ไH{C} > H{C}I
+เ{C} > {C}E
+แ{C} > {C}A
+โ{C} > {C}O
+ไ{C} > {C}I
+E{L} > {L}E / _{T}
+A{L} > {L}A / _{T}
+O{L} > {L}O / _{T}
+I{L} > {L}I / _{T}
+E > W / _{T}?อ | _ิ
+W{T}อ > W{T}
+Wอ > W
+Wิ > W
+Eี > D / _{T}?ย
+D{T}ย > D{T}
+Dย > D
+E{T}า > J{T}
+Eา > J
+ะ > 0 / {S}_ | {S}{T}_
+อ > 0 / ื{T}?_
+// the tone mark behind the vowel, อ as a vowel is S
+{T}า > า{T}
+{T}อ > S{T} / {C}_
+อ > S / [กขคงจชซญดตทถนบปพฟมยรลวฮBXRGส]_~({T}|{U}|S|[EAOIWDJ])
+// อ before a vowel of its own is a consonant
+{Y} > {FY} / ({S}|{S}{T})_~({T}|{S})
+{X} > {F} / ({S}|{S}{T})_~({T}|{S}|{L}{S}|{L}{T})
+{T}K > K{T}
+{T}N > N{T}
+{T}T > T{T}
+{T}Z > Z{T}
+{T}P > P{T}
+{T}M > M{T}
+{T}Y > Y{T}
+{T}V > V{T}
+0 > 7 / {S}_~({FF}|{T}|7)
+0 > 7 / {S}{FF}_~({T}|7)
+
+[map]
+7 > ˧
+่ > ˧˩
+้ > ˥
+า > a
+ะ > a
+ั > a
+ี > i
+ิ > i
+ื > ɨ
+ู > u
+ุ > u
+E > e
+A > ɛ
+O > o
+S > ɔ
+W > ə
+D > ia
+I > ai
+J > au
+K > k̚
+T > t̚
+P > p̚
+M > m
+Z > n
+N > ŋ
+Y > i̯
+V > u̯
+ก > k
+ข > kʰ
+ค > kʰ
+ฆ > kʰ
+G > ɡ
+ง > ŋ
+จ > t͡ɕ
+B > t͡s
+ฉ > t͡ɕʰ
+ช > t͡ɕʰ
+ฌ > t͡ɕʰ
+X > t͡sʰ
+ซ > s
+ส > s
+ศ > s
+ษ > s
+R > ʃ
+ญ > ɲ
+ด > d
+ฎ > d
+ต > t
+ฏ > t
+ถ > tʰ
+ท > tʰ
+ธ > tʰ
+ฐ > tʰ
+ฑ > tʰ
+ฒ > tʰ
+น > n
+ณ > n
+บ > b
+ป > p
+ผ > pʰ
+พ > pʰ
+ภ > pʰ
+ฟ > f
+ฝ > f
+ม > m
+ย > j
+ร > r
+ล > l
+ฬ > l
+ว > w
+ห > h
+ฮ > h
+อ > ʔ
+Hม > m̥
+Hน > n̥
+Hญ > ɲ̥
+Hง > ŋ̥
+Hล > l̥
+Hย > j̥
+
+[stress]
+none
+
+[num]
+%card
+1: ทื่อ
+2: นี่
+3: ซู้ม
+4: ฮ้าน
+5: ง่า
+6: คู่
+7: ซฺี่ด
+8: เฮ่ด
+9: ก่าว
+10: เช้[ >>]
+20: << เช้[ >>]
+100: << ป้าก[ >>]
+1000: << ฮี้ง[ >>]

@@ -1,0 +1,103 @@
+// Gupapuyŋu (Milingimbi and north-east Arnhem Land, Australia), the Yolŋu spelling.
+// Sources: Wikipedia "Dhuwal language" and "Yolŋu languages" (tables letter = IPA; Gupapuyŋu is counted there as a variety of Dhuwal); N. Thieberger, "Paper and talk" (Canberra 1995), page 109: chart of the
+// Gupapuyŋu letters by place. e o ä are the long iː uː aː, in the first syllable only. A line below marks the retroflex ḏ ṯ ṉ ḻ; dh th nh are dental, dj tj ny palatal,
+// ' the glottal stop, rr a tap or trill, r an approximant. No source states a rule for the stress.
+// Numbers: 1 to 3 have words (J. Rudder in E. Chan, "Numeral Systems of the World's Languages"); 4 and 5 are names of heaps of turtle eggs. The other digits are read in English.
+name = Gupapuyŋu
+alias = gupapuyngu
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+[̠̲] > ̱
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+ä > aː
+i > i
+e > iː
+u > u
+o > uː
+b > b
+p > p
+d > d
+t > t
+ḏ > ɖ
+ṯ > ʈ
+dh > d̪
+th > t̪
+dj > ɟ
+tj > c
+g > ɡ
+k > k
+' > ʔ
+m > m
+n > n
+ṉ > ɳ
+nh > n̪
+ny > ɲ
+ŋ > ŋ
+ng > ŋ
+l > l
+ḻ > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: waŋgany
+2: märrma
+3: ḻurrkun
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,19 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/tk.tsv; number words: data/rules/tk.rules)
+1	7 + 8 = 15	ýedi goşmak sekiz deň on bäş	rows plus eq
+1	25%	ýigrimi bäş göterim	rows percent
+1	50%	elli göterim	rows percent
+1	20 ± 3	ýigrimi goşmak aýyrmak üç	rows pm
+1	25 < 12	ýigrimi bäş kiçidir on iki	rows lt
+1	25 > 5	ýigrimi bäş uludyr bäş	rows gt
+1	5 × 3	bäş köpeltmek üç	rows times
+1	15 ÷ 3	on bäş bölmek üç	rows div
+1	#7	belgi ýedi	rows hash
+1	3 & 5	üç we bäş	rows amp
+4	3,5	üç bitin bäş	rows decimal
+4	12,7	on iki bitin ýedi	rows decimal
+9	5M	bäş million	rows million_abbr
+9	3bn	üç milliard	rows million_abbr
+9	5 €	bäş ýewro	rows eur
+9	20 €	ýigrimi ýewro	rows eur
+10	50 B.e.öň	elli Isadan öň	rows abbr
+10	100 B.e.	ýüz Isadan soň	rows abbr

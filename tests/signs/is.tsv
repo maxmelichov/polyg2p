@@ -1,0 +1,24 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/is.tsv)
+1	Lengdin er 5 ± 2 metrar.	Lengdin er fimm plús mínus tveir metrar.	rows pm
+1	Það var −12 °C í nótt.	Það var mínus tólf gráður á Celsíus í nótt.	rows minus degc
+1	Herbergi #7 er laust.	Herbergi númer sjö er laust.	rows hash
+2	23.9.	tuttugasti og þriðji september	rows date_form months
+2	31.12.2026	þrítugasti og fyrsti desember tvö þúsund tuttugu og sex	rows date_form months
+3	Þetta byrjar kl. 19:30.	Þetta byrjar klukkan nítján þrjátíu.	rows time_form time_cue
+3	Lestin fer kl. 14:15.	Lestin fer klukkan fjórtán fimmtán.	rows time_form
+4	Útgáfa 2.4.1 er komin.	Útgáfa tveir punktur fjórir punktur einn er komin.	rows dot
+4	Steinninn er 3,5 kg.	Steinninn er þrjú komma fimm kílógrömm.	rows decimal
+5	Lestu bls. 12-18.	Lestu blaðsíður tólf til átján.	rows range
+5	Hlutfallið er 1:25.	Hlutfallið er einn á móti tuttugu og fimm.	rows colon_scale
+6	Vítamín B12	Vítamín B tólf	rows dash
+6	Sæti 14C	Sæti fjórtán C	rows dash
+7	Pöntun 20261012-0417	Pöntun tveir núll tveir sex einn núll einn tveir núll fjórir einn sjö	digits one by one
+7	Sími 555 1234	Sími fimm fimm fimm einn tveir þrír fjórir	digits one by one
+8	Opnaðu nota.txt aftur.	Opnaðu nota punktur T X T aftur.	rows dot
+8	Skrifaðu anna@example.is.	Skrifaðu anna hjá example punktur is.	rows at dot
+9	Þetta kostaði 5 €.	Þetta kostaði fimm evrur.	CLDR currencies is
+9	¾ úr bolla	þrír fjórðu úr bolla	rows threequarter
+10	Aðalstræti nr. 5	Aðalstræti númer fimm	rows number_abbr
+10	Rómaborg, 44 f.Kr.	Rómaborg, fjörutíu og fjögur fyrir Krist	rows abbr
+11	Eftir er 1 m².	Eftir er einn fermetri.	rows sq2
+11	Úti er 1 °C.	Úti er ein gráða á Celsíus.	rows degc

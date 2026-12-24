@@ -1,0 +1,93 @@
+// Turkana (Ngaturkana; Kenya, Ethiopia, South Sudan).
+// Source, read 2026-12-23: A. Barrett, English - Turkana Dictionary (1988), pages on spelling and sounds, kept by the Rosetta Project, https://archive.org/details/rosettaproject_tuv_ortho-1: c "as in chap", ng "as in ring", ny "as in onion", y w as in English; e i o u stand each for an open and a close vowel,
+// which the spelling does not tell apart: the close ones are read. A whispered vowel at the end of words is mostly not written. The accent is on the last syllable in words of two and of more than three syllables, on the last or the last but one in words of three, by no rule: not marked. Tone is not written.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Turkana.htm (G. J. Dimmendaal), in IPA there, without tones here; 1 to 100, from six on "five and one". Six is "five and one", so 51 to 54 would sound like 60 to 90: these are read in Swahili. Above 100 the list has no numbers built; these are read in Swahili.
+// No word for zero was found. 0 is read in Swahili; this is our choice, no source for the language says so.
+name = Turkana
+alias = ngaturkana ng’aturkana
+script = Latn
+numbers = sw
+status = unmeasured
+thousands = ,
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+aa > aː
+b > b
+c > t͡ʃ
+d > d
+e > e
+ee > eː
+g > ɡ
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngʼ > ŋ
+ny > ɲ
+o > o
+oo > oː
+p > p
+r > r
+rr > rː
+s > s
+t > t
+u > u
+uu > uː
+w > w
+y > j
+z > z
+f > f
+v > v
+ʼ > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: apei
+2: ngaarei
+3: ngauni
+4: ngaomwon
+5: ngakan
+6: ngakan kapei
+7: ngakan kaarei
+8: ngakan kauni
+9: ngakan kaomwon
+10: ngatomon[ ka >%k>]
+20: ngatomon <%t<[ ka >%k>]
+51: =%none=
+55: ngatomon kan[ ka >%k>]
+60: ngatomon <%t<[ ka >%k>]
+100: amiat apei
+101: =%none=
+%k
+1: apei
+2: arei
+3: uni
+4: omwon
+5: kan
+6: kan kapei
+7: kan kaarei
+8: kan kauni
+9: kan kaomwon
+%t
+2: arei
+3: uni
+4: omwon
+5: =%k=

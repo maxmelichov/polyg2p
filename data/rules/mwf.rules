@@ -1,0 +1,97 @@
+// Murrinh-Patha (Wadeye, Northern Territory, Australia), the spelling of the community; tj dj ny of the linguists are read as well.
+// Sources: Wikipedia "Murrinh-patha language" (table of sounds with the letters, table of the alphabet with IPA): the community writes th dh nh both for the dental and for the palatal
+// sounds; they are palatal before i and e, th nh also at the end of a word, and dental before a and u. Exceptions such as the word thu cannot be seen in the spelling.
+// ngk is ŋk; rr is a trill or tap, r a glide. Stressed vowels are hardly longer than others; no source states a rule for the stress.
+// Numbers: E. Chan, "Numeral Systems of the World's Languages" (C. Street, J. Mansfield): words for 1 to 3, higher ones are joined from them; the other digits are read in English.
+name = Murrinh-Patha
+alias = murrinhpatha murinbata
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > ɛ
+b > b
+p > p
+d > d
+t > t
+rd > ɖ
+rt > ʈ
+g > ɡ
+k > k
+th > c / _[ie] | _#
+th > t̪
+tj > c
+dh > ɟ / _[ie]
+dh > d̪
+dj > ɟ
+nh > ɲ / _[ie] | _# | _th[ie]
+nh > n̪
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+j > d͡ʒ
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: numi
+2: perrkenku
+3: perrkenkuneme
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

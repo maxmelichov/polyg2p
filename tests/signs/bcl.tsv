@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/bcl.tsv; number words: data/rules/bcl.rules)
+1	7 + 8 = 15	pito dagdagan nin walo katumbas nin kaglima	rows plus eq
+1	25%	duwang pulo may lima porsyento	rows percent
+1	50%	limang pulo porsyento	rows percent
+1	5 × 3	lima tayms tulo	rows times
+4	3.5	tulo punto lima	rows decimal
+4	12.7	kagduwa punto pito	rows decimal
+9	5 €	lima euro	rows eur
+9	20 €	duwang pulo euro	rows eur

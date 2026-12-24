@@ -28,6 +28,12 @@ fn reader() -> &'static Reader {
     R.get_or_init(|| Reader::load("nb"))
 }
 
+/// `word` for a rule file that has `lexicon = nb`; `None` without the word list and the trees.
+pub fn lent(w: &str) -> Option<String> {
+    let r = reader();
+    (r.lex.is_some() && r.l2s.is_some()).then(|| word(w)).filter(|p| !p.is_empty())
+}
+
 /// Letters folded to the Norwegian alphabet: ä ö are æ ø, accented letters lose the accent (é ò ô: allé, fòr, fôr).
 fn fold(c: char) -> char {
     match c {
@@ -57,6 +63,10 @@ pub fn word(w: &str) -> String {
     }
     if c == "kr" {
         return "krˈuːnər".into();
+    }
+    // New York, New Zealand: nju (Store norske leksikon, "New York")
+    if c == "new" {
+        return "njˈʉː".into();
     }
     let r = reader();
     // the spelling as it is first (allé, fòr are listed so), then without its accents

@@ -1,0 +1,13 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	ut		data/rules/kek.rules
+minus	menos		data/rules/kek.rules
+percent	por ciento		data/rules/kek.rules
+amp	ut		CLDR 50 common/main/kek.xml; data/rules/kek.rules
+decimal	punto		data/rules/kek.rules
+date_order	dmy		CLDR 50 common/main/kek.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/kek.xml
+months	Xbʼeen Po;Xkabʼ Po;Rox Po;Xkaa Po;Roʼ Po;Xwaq Po;Xwuuq Po;Xwaqxaq Po;Xbʼelee Po;Xlajee Po;Xjunlaj Po;Xkabʼlaj Po		CLDR 50 common/main/kek.xml
+weekdays	LU|XK=Luʼkutan;MA|RO=Markutan;MR|KA=Merkutan;ROʼ=JueʼKutan;XWA=Vierkutan;XWU=Sabʼkutan;XBʼ=Doʼkutan		CLDR 50 common/main/kek.xml
+million_abbr	bn=mil de millones;M=millones;MM=millones		CLDR 50 common/main/kek.xml
+usd	unknown	an abbreviation in it: DEEUU	CLDR 50 common/main/kek.xml
+eur	euro		data/rules/kek.rules

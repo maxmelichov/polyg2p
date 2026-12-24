@@ -1,0 +1,178 @@
+// Iñupiaq (Iñupiatun), Alaska, in the Ahmaogak alphabet of the North Slope and the Northwest Arctic, with the extra letters of the Seward
+// Peninsula and of Uummarmiutun.
+// Sources: Wikipedia "Iñupiaq language" (alphabet tables with values, assimilation after MacLean 1986, numerals), "Iñupiaq numerals";
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; L. Lanz, L. Kaplan).
+// ġ ʁ, g ɣ, ḷ ʎ, ł ɬ, ł̣ ɬʲ (the voiceless palatal lateral), ñ ɲ, sr ʂ, r ɹ; doubled letters are long. The stops k q and v before a voiceless
+// fricative are x χ f though the spelling keeps them (miqłiqtuq, siksrik, tavsi: North Slope). i u a are kept phonemic.
+// Not shown: the palatal t at the end of a word after some i, ŋ ɴ for g ġ before n. No stress is written: none is described.
+// Numbers are the old count by twenties, with -utaiḷaq "less one" for 9, 14, 19, 39, 59, 79, 99.
+name = Iñupiaq
+alias = inupiaq inupiatun esi esk ik ik-us ipk-latn
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+
+[pre]
+// other ways to type the letters
+ġ > ġ
+ḷ > ḷ
+ł̣ > ƛ
+ḷ̣ > ḷ
+ĝ > ġ
+[ɫƚ] > ł
+łł > łł
+
+[map]
+a > a
+aa > aː
+e > ə
+i > i
+ii > iː
+o > u
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+tch > t t͡ʃ
+d > d
+dj > d͡ʒ
+f > f
+g > ɣ
+ġ > ʁ
+h > h
+j > d͡ʒ
+k > k
+l > l
+ḷ > ʎ
+ł > ɬ
+ƛ > ɬʲ
+m > m
+n > n
+n > ŋ / _k
+ñ > ɲ
+ŋ > ŋ
+ng > ŋ
+p > p
+q > q
+r > ɹ
+r̂ > ʐ
+s > s
+sr > ʂ
+t > t
+v > v
+w > w
+x > k s
+y > j
+z > z
+zr > ʐ
+ʼ > ʔ
+- > 0
+
+[post]
+k > x / _(ɬ|ɬʲ|ʂ)
+q > χ / _(ɬ|ɬʲ|ʂ)
+v > f / _(ɬ|ɬʲ|ʂ|s)
+pp > pː
+tt > tː
+kk > kː
+qq > qː
+bb > bː
+ff > fː
+vv > vː
+ss > sː
+ɬɬ > ɬː
+ɬʲɬʲ > ɬʲː
+ɣɣ > ɣː
+ʁʁ > ʁː
+mm > mː
+nn > nː
+ɲɲ > ɲː
+ŋŋ > ŋː
+ll > lː
+ʎʎ > ʎː
+ɹɹ > ɹː
+jj > jː
+
+[stress]
+none
+
+[num]
+%main
+0: kisitchisaġvik
+1: atausiq
+2: malġuk
+3: piŋasut
+4: sisamat
+5: tallimat
+6: itchaksrat
+7: tallimat malġuk
+8: tallimat piŋasut
+9: quliŋŋuġutaiḷaq
+10: qulit[ >>]
+14: akimiaġutaiḷaq
+15/15: akimiaq[ >>]
+19: iñuiññaġutaiḷaq
+20/20: iñuiññaq[ >>]
+39: malġukipiaġutaiḷaq
+40/20: <%x<kipiaq[ >>]
+59: piŋasukipiaġutaiḷaq
+60/20: <%x<kipiaq[ >>]
+79: sisamakipiaġutaiḷaq
+80/20: <%x<kipiaq[ >>]
+99: tallimakipiaġutaiḷaq
+100: tallimakipiaq[ >>]
+200: qulikipiaq[ >>]
+300: akimiakipiaq[ >>]
+400/400: iḷagiññaq[ >>]
+800/400: <%x<agliaq[ >>]
+2000/2000: tallimaagliaq[ >>]
+4000/2000: quliagliaq[ >>]
+6000/2000: akimiagliaq[ >>]
+8000/8000: atausiqpak[ >>]
+16000/8000: <%x<qpak[ >>]
+40000/40000: tallimaqpak[ >>]
+80000/40000: quliqpak[ >>]
+120000/40000: akimiaqpak[ >>]
+160000/160000: iñuiññaqpak[ >>]
+320000/160000: <%x<kipiaqpak[ >>]
+800000/800000: tallimakipiaqpak[ >>]
+1600000/800000: qulikipiaqpak[ >>]
+2400000/800000: akimiakipiaqpak[ >>]
+// no word for more
+3200000: =%none=
+%x
+0: =%main=
+2: malġu
+3: piŋasu
+4: sisama
+5: tallima
+
+[letters]
+a = eɪ
+b = biː
+c = siː
+d = diː
+e = iː
+f = ɛf
+g = d͡ʒiː
+h = eɪt͡ʃ
+i = aɪ
+j = d͡ʒeɪ
+k = keɪ
+l = ɛl
+m = ɛm
+n = ɛn
+o = oʊ
+p = piː
+q = kjuː
+r = ɑɹ
+s = ɛs
+t = tiː
+u = juː
+v = viː
+w = dˈʌbəljuː
+x = ɛks
+y = waɪ
+z = ziː

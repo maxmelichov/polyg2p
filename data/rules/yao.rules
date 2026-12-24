@@ -1,0 +1,150 @@
+// Yao (Chiyao; Malawi, Mozambique, Tanzania), the Malawian spelling with ch, ng', ŵ, and the common one that writes w for ŵ.
+// Sources: Wikipedia "Yao language" (phonemes; letter table of the Malawian form: ch t͡ʃ, j and dy d͡ʒ, ly ʎ, ng' ŋ, ny ɲ, ŵ ʋ).
+// The letter table also has aspirated t and a retroflex s; the phoneme table t s, which is used here. w without the hat is read w, also where it stands for ŵ
+// (wandu for ŵandu). Long vowels only where they are written double or with a macron. Tone is not in the spelling; no word stress is written.
+// Numbers: J. Taji in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yao" (Tanzania): five is the base; from 100 on Swahili words (their tens and 3 to 9 filled in from Swahili).
+// Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
+// 51 and 54 (and 151, 154 and so on) are read in Swahili, as the hundreds are.
+name = Yao
+alias = chiyao ciyao yao-mw
+script = Latn
+numbers = sw
+status = unmeasured
+
+[pre]
+[’ʼ‘`] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ā > aː
+ē > eː
+ī > iː
+ō > oː
+ū > uː
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+dy > d͡ʒ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+ly > ʎ
+m > m
+n > n
+n > ŋ / _[kg]
+n > ɲ / _j | _c | _dy
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > ʋ
+w > w
+ŵ > ʋ
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+0: sifuri
+1: jimo
+2: sivili
+3: sitatu
+4: ncheche
+5: nsaano
+6: nsaano ni jimo
+7: nsaano ni sivili
+8: nsaano ni sitatu
+9: nsaano ni ncheche
+10: likumi limo[ ni >%u>]
+20: makumi gavili[ ni >%u>]
+30: makumi gatatu[ ni >%u>]
+40: makumi ncheche[ ni >%u>]
+50: makumi nsaano
+51: =%none=
+52: makumi nsaano[ ni >%u>]
+54: =%none=
+55: makumi nsaano[ ni >%u>]
+60/10: makumi nsaano ni jimo[ ni >%u>]
+70/10: makumi nsaano ni gavili[ ni >%u>]
+80/10: makumi nsaano ni gatatu[ ni >%u>]
+90/10: makumi nsaano ni ncheche[ ni >%u>]
+100: mia <%sw<[ ni >%u>]
+1000: elfu <%sw<[ ni >%u>]
+1000000: milioni <%sw<[ ni >%u>]
+%u
+1: =%spellout=
+%sw
+1: moja
+2: mbili
+3: tatu
+4: nne
+5: tano
+6: sita
+7: saba
+8: nane
+9: tisa
+10: kumi[ na >>]
+20: ishirini[ na >>]
+30: thelathini[ na >>]
+40: arobaini[ na >>]
+50: hamsini[ na >>]
+60: sitini[ na >>]
+70: sabini[ na >>]
+80: themanini[ na >>]
+90: tisini[ na >>]
+100: mia <<[ na >>]
+
+[symbols]
+& = ni
++ = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

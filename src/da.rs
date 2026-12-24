@@ -649,17 +649,227 @@ fn cons_plain(c: char) -> &'static str {
     }
 }
 
+/// Is the phone at `i` a vowel (`ɐ̯` is not)?
+fn vowel_at(p: &[char], i: usize) -> bool {
+    p.get(i).is_some_and(|&x| "aeiouyæøœɶɛɔɑɒəɐʌ".contains(x)) && p.get(i + 1) != Some(&'\u{32f}')
+}
+
+/// How often the spelling `a` + `b` occurs in `w`.
+fn pairs(w: &str, a: char, b: &str) -> usize {
+    w.match_indices(a).filter(|(i, _)| w[i + a.len_utf8()..].starts_with(b)).count()
+}
+
+/// The sounds NST writes broadly, with the values Basbøll 2005 and Den Danske Ordbog give the vowels (`tɕ` is Grønnum's; tables "Morphophoneme-phoneme-phone correspondence" of Wikipedia
+/// "Danish phonology" and "Comparison of transcription schemes" of its "Help:IPA/Danish"). After ʁ: /ɛ/ is `a` (ret `ʁad`), /e/ is `ɛ` (ring `ʁɛŋˀ`),
+/// /eː/ is `ɛː` (grene, tre), /ɛː/ before ð is `aː` (græde), /ø/ is `œ` (rød), and `ʌ` spelled ø, which NST has no letter for, is `ɶ` (grøn, drøv).
+/// Before the r-vowel a short /ɛ/ is `æ` (værk, stjerne, jordbær), a long one stays `ɛ` (vejr, kær, kærlig), and /œ/ is `ɶ` (gør, gøre). `tj` is `tɕ` (tjene).
+fn near_r(w: &str, p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let r_o = w.contains("ro") || w.contains("rå");
+    // rø before j and g is the ʌ of tøj and røg
+    let r_oe = !r_o && w.contains("rø") && !w.contains("røj") && !w.contains("røg");
+    let mut out = String::with_capacity(p.len() + 4);
+    for (i, &ch) in c.iter().enumerate() {
+        let after_r = c[..i].iter().rev().find(|x| !matches!(x, 'ˈ' | 'ˌ')) == Some(&'ʁ');
+        // the phone after the length and the stød of this one
+        let long = c.get(i + 1) == Some(&'ː');
+        let mut k = i + 1 + long as usize;
+        let mut stod = c.get(k) == Some(&'ˀ');
+        k += stod as usize;
+        let r_next = c.get(k) == Some(&'ɐ') && c.get(k + 1) == Some(&'\u{32f}');
+        let v = match ch {
+            'e' | 'ɛ' if after_r && long && c.get(k) == Some(&'ð') && w.contains("ræd") => 'a',
+            'e' if after_r => 'ɛ',
+            'ɛ' if after_r && !r_next && !long => 'a',
+            'ø' if after_r => 'œ',
+            'ʌ' if after_r && r_oe => 'ɶ',
+            'œ' if c.get(k) == Some(&'ɐ') => 'ɶ',
+            'ɛ' if r_next && !long => {
+                let mut j = k + 2;
+                if c.get(j) == Some(&'ˀ') {
+                    stod = true;
+                    j += 1;
+                }
+                while matches!(c.get(j), Some('ˈ' | 'ˌ')) {
+                    j += 1;
+                }
+                let own = match c.get(j) {
+                    // the end of the word: only -bær and the like are short (no stød)
+                    None => stod || !w.ends_with("ær"),
+                    // -hed and -lig begin a new part: kær-lig, svær-hed
+                    Some('h') => true,
+                    // der-for, hver-mand, hver-t keep the vowel and the stød of der, hver; -ært is the neuter of -ær (svært, primært), with stød (not vært), but lære has lært
+                    Some(_) if stod && (w.starts_with("der") || w.starts_with("hver") && !w.starts_with("hverv")) => true,
+                    Some('d') if stod && w.ends_with("ært") && (!w.ends_with("lært") || w.ends_with("ulært")) => true,
+                    Some('l') if c.get(j + 1) == Some(&'i') => w.char_indices().any(|(n, _)| n > 0 && w[n..].starts_with("ærl")),
+                    Some(_) => vowel_at(&c, j) && !w.contains("err"),
+                };
+                if own { 'ɛ' } else { 'æ' }
+            }
+            x => x,
+        };
+        out.push(v);
+    }
+    out.replace("tj", "tɕ")
+}
+
+/// Unstressed `ɐ` is the reading of -er (søster); NST's one symbol for it also stands for the o of kontakt, frokost, båndoptager, orlov, royal, written `ʌ`
+/// here. A difference of symbols more than of sound: Basbøll 2005 calls the two usually merged, Grønnum 2005 writes them alike in narrow notation. An `ɐ` is that o when its consonant follows an o or å in the spelling and no r.
+fn full_o(w: &str, p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let mut out = String::with_capacity(p.len());
+    for (i, &ch) in c.iter().enumerate() {
+        let spelled = |set: &[&str]| set.iter().any(|x| pairs(w, 'o', x) + pairs(w, 'å', x) > 0) && !set.iter().any(|x| pairs(w, 'r', x) > 0 || w.contains(&format!("re{x}")));
+        let o = ch == 'ɐ'
+            && match c.get(i + 1) {
+                Some('m') => spelled(&["m"]),
+                Some('n' | 'ŋ') => spelled(&["n"]),
+                Some('b') => spelled(&["p", "b"]),
+                Some('d') => spelled(&["d", "t"]),
+                Some('l') => spelled(&["l"]),
+                Some('s') => spelled(&["s", "c"]),
+                Some('f') => spelled(&["f"]),
+                Some('ɡ') => spelled(&["k", "g", "c", "x"]),
+                Some('w') => ["ov", "og", "ow", "åv", "åg"].iter().any(|x| w.contains(x)),
+                Some('j') => ["oy", "oj", "øj", "øy"].iter().any(|x| w.contains(x)),
+                _ => false,
+            };
+        out.push(if o { 'ʌ' } else { ch });
+    }
+    out
+}
+
+/// Soft g after a long front vowel is `j` (kage `kˈaːjə`, læge, sag `sˈaːˀj`), which NST leaves out: "/j/ is elided after /iː yː/, and possibly also after
+/// /eː øː/, and less commonly after /ɛː aː/" (Grønnum 2005: 296, in Wikipedia "Danish phonology"). dag, dage and the names of the days keep the short form.
+fn soft_g(w: &str, p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let mut out = p.to_string();
+    let day = w.contains("dage") && !w.contains("opdage");
+    for (letter, sounds) in [('a', "a"), ('æ', "ɛ"), ('e', "eɛ")] {
+        let ends: Vec<usize> = (0..c.len())
+            .filter(|&i| sounds.contains(c[i]) && c.get(i + 1) == Some(&'ː'))
+            .map(|i| i + 2 + (c.get(i + 2) == Some(&'ˀ')) as usize)
+            .filter(|&k| matches!(c.get(k), Some('ə' | 'ɐ')) && c.get(k + 1) != Some(&'\u{32f}'))
+            .collect();
+        if !day && !ends.is_empty() && ends.len() == pairs(w, letter, "ge") {
+            out = c.iter().enumerate().flat_map(|(k, &x)| ends.contains(&k).then_some('j').into_iter().chain([x])).collect();
+            break;
+        }
+    }
+    if ["ag", "æg", "eg"].iter().any(|x| w.ends_with(x)) && !w.ends_with("dag") && ["aː", "aːˀ", "ɛː", "ɛːˀ", "eː", "eːˀ"].iter().any(|x| out.ends_with(x)) {
+        out.push('j');
+    }
+    out
+}
+
+/// A numeral with og between unit and ten: femogtyve, treogtredivte, fireoghalvfjerdsindstyvende.
+fn og_numeral(w: &str) -> bool {
+    ["en", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni"].iter().any(|unit| {
+        w.strip_prefix(unit)
+            .and_then(|x| x.strip_prefix("og"))
+            .is_some_and(|ten| ["tyv", "tred", "fyrre", "halv", "tres", "firs"].iter().any(|t| ten.starts_with(t)))
+    })
+}
+
+/// The og of a numeral is the everyday `ʌ` of the word og (fireogtyve `fˈiːɐʌtˈyːvə`); NST has ʌw in most of them and ɐ in 22, 25 and 75.
+/// It is the first of these right before the t, f or h of the ten.
+fn og_in_numeral(p: &str) -> String {
+    for (i, _) in p.char_indices() {
+        for og in ["ʌw", "ɐ"] {
+            if let Some(ten) = p[i..].strip_prefix(og) {
+                if ten.starts_with(['t', 'f', 'h']) {
+                    return format!("{}ʌ{ten}", &p[..i]);
+                }
+            }
+        }
+    }
+    p.to_string()
+}
+
+/// What the spelling of a word says about its reading in NST's notation, see `near_r`, `full_o`, `soft_g`, and:
+/// a doubled r marks a short vowel (herre `hˈæɐ̯ɐ`, større `sdˈɶɐ̯ɐ`, burre), a single r before o opens the syllable (erotik `eʁotˈiɡ`), -eri keeps
+/// the ɐ of -er (rytteri), -sind- and tusind have ə, and the prefix be- keeps its e inside a word too (forberede).
+fn finish(w: &str, p: &str) -> String {
+    let mut p = p.to_string();
+    if pairs(w, 'r', "re") == 1 {
+        for (long, short) in [("ɛː", "æɐ̯"), ("œː", "œɐ̯"), ("oː", "oɐ̯"), ("uː", "uɐ̯"), ("iː", "iɐ̯"), ("yː", "yɐ̯")] {
+            for (from, to) in [(format!("{long}ɐ"), format!("{short}ɐ")), (format!("{long}ˀɐ"), format!("{short}ˀɐ"))] {
+                if p.contains(&from) && !p.contains(&format!("{from}\u{32f}")) {
+                    p = p.replacen(&from, &to, 1);
+                }
+            }
+        }
+    }
+    p = near_r(w, &p);
+    if w.contains("ro") {
+        for o in ['o', 'ɔ'] {
+            for m in ["", "ˈ", "ˌ"] {
+                p = p.replace(&format!("ɐ̯ˀ{m}{o}"), &format!("ʁ{m}{o}")).replace(&format!("ɐ̯{m}{o}"), &format!("ʁ{m}{o}"));
+            }
+        }
+    }
+    p = soft_g(w, &full_o(w, &p));
+    if og_numeral(w) {
+        p = og_in_numeral(&p);
+    } else if !w.contains("åg") {
+        // ov and ogn are ɒw (over, skov, orlov, vogn; Wiktionary: skov ˈsɡɒwˀ, vogn ˈʋɒwˀn); vågen has a long ɔː of its own, which NST shortens
+        p = p.replace("ʌw", "ɒw");
+    }
+    // the law, not a form of love, to promise (Wiktionary: lov ˈlɒw)
+    if ["loven", "lovens", "lovene", "lovenes"].iter().any(|x| w.ends_with(x)) {
+        for m in ["", "ˈ", "ˌ"] {
+            p = p.replace(&format!("l{m}ɔːˀv"), &format!("l{m}ɒw")).replace(&format!("l{m}ɔːv"), &format!("l{m}ɒw"));
+        }
+    }
+    if w.contains("eri") {
+        p = p.replace("əʁˈiː", "ɐʁˈiː");
+    }
+    if w.contains("sind") {
+        p = p.replace("sen", "sən");
+    }
+    if w.contains("forbe") {
+        p = p.replace("ɒːbə", "ɒːbe");
+    }
+    p
+}
+
 pub fn word(w: &str) -> String {
     let lw = w.to_lowercase();
     if lw.contains('-') {
         let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
         return parts.iter().enumerate().map(|(k, p)| if k == 0 { p.clone() } else { p.replace('ˈ', "ˌ") }).collect();
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    finish(&lw, &full(&lw))
+}
+
+/// The reading of one lower-case word in NST's notation: the lexicon, the trees, the letter rules.
+fn full(w: &str) -> String {
+    let c: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
         return String::new();
     }
     let plain: String = c.iter().collect();
+    // the everyday forms (Wiktionary: og ʌ, også ˈʌsə); NST lists the full ʌw
+    match plain.as_str() {
+        "og" => return "ˈʌ".into(),
+        "også" => return "ˈʌsə".into(),
+        // hour(s), not the English word NST counts more often (Wiktionary: time ˈtiːmə)
+        "time" => return "tˈiːmə".into(),
+        "timer" => return "tˈiːmɐ".into(),
+        // the conjunction, which NST gives the vowel of en; the full form of says (Wiktionary: end ɛn, siger ˈsiːɐ)
+        "end" => return "ˈɛn".into(),
+        "siger" => return "sˈiːɐ".into(),
+        // short, as the noun bær (Wikipedia "Help:IPA/Danish" gives both the same vowel)
+        "er" => return "ˈæɐ̯".into(),
+        // the noun, not the imperative of bære (Wikipedia "Help:IPA/Danish")
+        "bær" => return "bˈæɐ̯".into(),
+        // the noun, law, not the imperative of love (Wiktionary: lov ˈlɒw)
+        "lov" => return "lˈɒw".into(),
+        "lovs" => return "lˈɒws".into(),
+        // said ve-se (Wiktionary), though the letter is dobbelt-ve
+        "wc" => return "vˌesˈe".into(),
+        _ => {}
+    }
     if let Some(p) = lookup(&plain) {
         return p;
     }
@@ -669,6 +879,12 @@ pub fn word(w: &str) -> String {
             if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
                 return p;
             }
+        }
+    }
+    // letters without a vowel are read by name (cd, dvd, sms); doubled or only m h p s t they are a sound (hmm, pst)
+    if (2..=4).contains(&c.len()) && c.iter().all(|x| x.is_ascii_lowercase() && !is_v(*x)) && !c.windows(2).any(|x| x[0] == x[1]) && !matches!(plain.as_str(), "hm" | "pst" | "sh" | "tsk") {
+        if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
+            return p;
         }
     }
     // the trees read every word da.lex leaves out, NST's and unknown ones (tools/da_build_lex.py)
@@ -807,7 +1023,7 @@ mod tests {
         assert_eq!(p("bog"), "bˈɔwˀ");
         // -else, sj, stressed loan endings, unstressed prefixes
         assert_eq!(p("følelse"), "fˈøːləlsə");
-        assert_eq!(p("sjov"), "ɕˈʌw");
+        assert_eq!(p("sjov"), "ɕˈɒw");
         assert_eq!(p("nation"), "naɕˈoːˀn");
         assert_eq!(p("studere"), "sdudˈeːˀɐ");
         assert_eq!(p("betale"), "betˈaːˀlə");

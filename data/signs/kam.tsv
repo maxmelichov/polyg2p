@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/kam.rules
+amp	na		data/rules/kam.rules
+date_order	dmy		CLDR 50 common/main/kam.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/kam.xml
+months	Mwai wa mbee;Mwai wa kelĩ;Mwai wa katatũ;Mwai wa kana;Mwai wa katano;Mwai wa thanthatũ;Mwai wa muonza;Mwai wa nyaanya;Mwai wa kenda;Mwai wa ĩkumi;Mwai wa ĩkumi na ĩmwe;Mwai wa ĩkumi na ilĩ		CLDR 50 common/main/kam.xml
+weekdays	Wkw=Wa kwambĩlĩlya;Wkl=Wa kelĩ;Wtũ=Wa katatũ;Wkn=Wa kana;Wtn=Wa katano;Wth=Wa thanthatũ;Wky=Wa kyumwa		CLDR 50 common/main/kam.xml
+usd	Ndola ya Marekani		CLDR 50 common/main/kam.xml
+eur	Yuro		CLDR 50 common/main/kam.xml
+gbp	Pauni ya Uingereza		CLDR 50 common/main/kam.xml

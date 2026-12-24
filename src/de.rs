@@ -31,9 +31,40 @@ fn capitalize(s: &str) -> String {
     }
 }
 
+/// An all-capital token said as letter names. Besides the shared rule, German spells three-letter acronyms
+/// ending in two consonants (ARD, ABS, ADS), which the shared rule reads as a syllable,
+pub fn spelled_acronym(w: &str) -> bool {
+    if crate::spell::is_spelled(w, crate::Lang::De) {
+        return true;
+    }
+    let c: Vec<char> = w.chars().collect();
+    // ... and those with a doubled letter (FAA, ICC)
+    c.len() == 3 && c.iter().all(|ch| ch.is_ascii_uppercase()) && (c[1..].iter().all(|ch| !"AEIOUY".contains(*ch)) || c[1] == c[2] || c[0] == c[1])
+}
+
+/// Capitals that name a disease, the space station, a gene or a law, though they are words too (als, iss, Alk, Stag); in a line set in
+/// capitals they are words (spell::heading).
+const ALSO_WORDS: &[&str] = &["ALS", "ISS", "ALK", "ERG", "PLI", "STAG"];
+
 /// Demote every primary stress to secondary.
 fn secondary(p: &str) -> String {
     p.replace('ˈ', "ˌ")
+}
+
+/// Join a morpheme after `prev`. t + sch across a compound or prefix boundary is t followed by ʃ, not the
+/// affricate (Zeit|schrift, Gut|schein, ent|schuldigen); written `tʃ` folds into ʧ downstream, so the stress
+/// mark of the next syllable moves to its onset (ˈ before ʃ) and keeps the two apart.
+fn seam(prev: &str, next: &str) -> String {
+    if prev.ends_with('t') && next.starts_with('ʃ') {
+        if let Some(k) = next.find(['ˈ', 'ˌ']) {
+            let onset = &next[..k];
+            if onset.chars().all(|ch| matches!(ch, 'ʃ' | 'p' | 't' | 'r' | 'ɾ' | 'l' | 'm' | 'n' | 'v')) {
+                let mark = next[k..].chars().next().unwrap();
+                return format!("{mark}{onset}{}", &next[k + mark.len_utf8()..]);
+            }
+        }
+    }
+    next.to_string()
 }
 
 impl German {
@@ -73,6 +104,29 @@ impl German {
         self.lex.is_some() && (self.lookup(w).is_some() || w.split('-').all(part))
     }
 
+    /// Whether `w` (small letters) is a word: a function word or an entry of a lexicon. (`in_lexicon` takes every ASCII word.)
+    pub fn knows(&self, w: &str) -> bool {
+        self.func.contains_key(w) || self.lookup(w).is_some() || self.open.lex.as_ref().is_some_and(|l| l.get(w).or_else(|| l.get(&capitalize(w))).is_some())
+    }
+
+    /// A word of three letters or more written in capitals in a sentence (Das ist IHR Problem, NICHT, KOMMT): the list, the function words or a
+    /// regular form of a listed word have it. The abbreviations it also spells stay letters.
+    pub fn word_in_capitals(&self, w: &str) -> bool {
+        let lw = w.to_lowercase();
+        let n = lw.chars().count();
+        n > 2 && !ALSO_WORDS.contains(&w) && w.chars().all(char::is_uppercase) && lw.contains(is_v) && self.reads_as_word(&lw)
+    }
+
+    /// Whether a word in small letters is known, or a regular form of a known one (kommt, steht).
+    pub fn reads_as_word(&self, lw: &str) -> bool {
+        self.knows(lw) || matches!(lw, "ans" | "ums" | "aufs") || FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw)).is_ok() || lw.chars().count() > 3 && inflection(lw, &|x| x == "stehen" || self.listed(x).is_some())
+    }
+
+    /// `spelled_acronym` for a word of running text: UND, ICH, ORT, TEE in capitals are words.
+    pub fn is_spelled(&self, w: &str) -> bool {
+        spelled_acronym(w) && !self.word_in_capitals(w) && (crate::spell::is_spelled(w, crate::Lang::De) || ALSO_WORDS.contains(&w) || !self.knows(&w.to_lowercase()))
+    }
+
     /// Pronunciation ignoring the unstressed function-word forms.
     fn content_word(&self, w: &str) -> String {
         if let Some(p) = self.lookup(w) {
@@ -87,6 +141,11 @@ impl German {
     /// Reading without `de.lex` and the model: the frequent words, the open lexicon, a compound read part by part, the
     /// letter-to-sound trees, the letter rules.
     fn open_word(&self, w: &str) -> String {
+        let p = self.open_parts(w);
+        if self.open.l2s.is_none() { p } else { numbers_and_south(&w.to_lowercase(), voiceless(&p)) }
+    }
+
+    fn open_parts(&self, w: &str) -> String {
         let lw = w.to_lowercase();
         if self.open.l2s.is_none() {
             return rules(&lw);
@@ -94,24 +153,15 @@ impl German {
         if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
             return FREQUENT[k].1.to_string();
         }
-        let listed = |x: &str| self.open.lex.as_ref().and_then(|l| l.get(x).or_else(|| l.get(&x.to_lowercase())).or_else(|| l.get(&capitalize(x))));
-        let part = |x: &str| {
-            if SHORT_PREFIX.contains(&x) {
-                return prefix_reading(x);
-            }
-            if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(x)) {
-                return FREQUENT[k].1.to_string();
-            }
-            let read = |x: &str| listed(x).map(str::to_string).or_else(|| self.open.read(x)).unwrap_or_else(|| rules_word(x));
-            // ge|schlagen, ver|bindet: the prefix and the stem it stands before
-            if listed(x).is_none()
-                && let Some((ph, stem)) = stem_of(x, &|y| listed(y).is_some())
-            {
-                return format!("{ph}{}", read(stem));
-            }
-            read(x)
+        let listed = |x: &str| self.listed(x);
+        let part = |x: &str| self.open_part(x, 0);
+        let noun = w.starts_with(char::is_uppercase);
+        // the list has only the verb er unterschied: the noun has the stress on the prefix
+        let verb_only = noun && ["unter", "über"].iter().any(|p| lw.starts_with(p)) && !self.lists_lower(w) && {
+            let verb = |noun: bool| inseparable(&lw, noun, &|y| self.lists_lower(y)).is_some();
+            verb(false) && !verb(true)
         };
-        let known = listed(w);
+        let known = listed(w).filter(|_| !verb_only);
         if known.is_none() && (lw.chars().count() < 3 || !lw.contains(is_v)) {
             return rules_word(&lw);
         }
@@ -119,20 +169,182 @@ impl German {
         if known.is_none() && lw.starts_with("beein") {
             return rules_word(&lw);
         }
-        let join = |ps: Vec<String>| join_parts(&ps, &part);
+        if known.is_none() && let Some(p) = self.noun_ung(&lw) {
+            return p;
+        }
+        // the list has only the noun of the same letters (er unterschied, sie unterhalten)
+        let noun_only = |k: &String| !noun && place(k) == Some(0) && ["unterschied", "unterhalt", "übertrag", "widerruf"].iter().any(|x| lw.starts_with(x));
+        if let Some((ph, stem)) = inseparable(&lw, noun, &|y| self.lists_lower(y))
+            && known.as_ref().is_none_or(noun_only)
+        {
+            return format!("{}{}", before_vowel(ph, stem), self.open_part(stem, 4));
+        }
+        if known.is_none() {
+            if let Some((n, ph)) = plural(&lw) {
+                return format!("{}{ph}", self.open_parts(w.get(..n).unwrap_or(&lw[..n])));
+            }
+            if let Some(p) = self.inflected(&lw) {
+                return p;
+            }
+            // Schwanger|schaft before Schwan|gerschaft
+            if let Some((p, ph)) = derived(&lw, &|x| listed(x).is_some()).and_then(|(b, ph)| Some((listed(b)?, ph))) {
+                return format!("{p}{ph}");
+            }
+            // Arbeits|amt, Landes|ämter: the linking s is not the onset of the short word
+            if let Some((a, b)) = ["amt", "amts", "amtes", "ämter", "ämtern"].iter().find_map(|e| lw.strip_suffix(e).map(|a| (a, *e)))
+                && a != "alles"
+                && (["s", "es"].iter().any(|l| a.strip_suffix(l).is_some_and(|x| x.chars().count() > 3 && listed(x).is_some())) || a.strip_suffix('s').is_some_and(|x| FUGEN_S.iter().any(|e| x.ends_with(e))))
+            {
+                return join_parts(&[a.to_string(), b.to_string()], &|x: &str| self.open_part(x, 1));
+            }
+        }
+        let join = |ps: Vec<String>| join_parts(&ps, &|x: &str| self.open_part(x, 1));
         if let Some(p) = numeral(&lw).map(|ps| join(ps)) {
             return p;
         }
-        let has = |x: &str| listed(x).is_some();
-        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &|x| listed(x).is_some(), 0) } else { None }).map(join);
+        if known.is_none() && let Some(ps) = split_fugen_s(&lw) {
+            return join(ps);
+        }
+        let has = |x: &str| listed(x).is_some() || LOAN_PART.contains(&x);
+        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has)).map(join);
         let bare = |p: &str| p.replace(['ˈ', 'ˌ', 'ː'], "");
         match (known, split) {
             // the dictionary marks one stress in a compound: take the secondary ones of the parts
-            (Some(k), Some(s)) if bare(k) == bare(&s) => s,
-            (Some(k), _) => k.to_string(),
+            (Some(k), Some(s)) if bare(&k) == bare(&s) && (place(&k) == place(&s) || lw.starts_with("haupt")) => s,
+            (Some(k), _) => k,
             (None, Some(s)) => s,
-            _ => part(&lw),
+            // a noun of über-, unter- has the stress of the prefix (Unter|schied, Über|zug)
+            _ => match ["unter", "über"].iter().find_map(|p| lw.strip_prefix(p).map(|b| (p, b))).filter(|(_, b)| noun && b.chars().count() >= 3 && legal_onset(b)) {
+                Some((p, b)) => join(vec![p.to_string(), b.to_string()]),
+                None => part(&lw),
+            },
         }
+    }
+
+    /// The reading of the open lexicon: as written, in lower case, or as a noun.
+    fn listed(&self, x: &str) -> Option<String> {
+        let l = self.open.lex.as_ref()?;
+        // the source of 1921 writes a long final a without stress (Thema, Komma, Oma); Duden has a short one
+        l.get(x).or_else(|| l.get(&x.to_lowercase())).or_else(|| l.get(&capitalize(x))).map(|p| morphemes(&x.to_lowercase(), final_a(x, p)))
+    }
+
+    /// Whether the open lexicon has `x` in just this case (a verb in lower case).
+    fn lists_lower(&self, x: &str) -> bool {
+        self.open.lists(x)
+    }
+
+    /// A word or a part of one that is not split further by the caller.
+    fn open_part(&self, x: &str, depth: usize) -> String {
+        // Wörter|buchs, not the town of Buchs
+        if x == "buchs" {
+            return format!("{}s", self.open_part("buch", depth));
+        }
+        if SHORT_PREFIX.contains(&x) {
+            return prefix_reading(x);
+        }
+        if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(x)) {
+            return FREQUENT[k].1.to_string();
+        }
+        if let Some(p) = self.listed(x).or_else(|| self.inflected(x)) {
+            return p;
+        }
+        let part = |y: &str| self.open_part(y, depth + 1);
+        if let Some((n, ph)) = plural(x) {
+            return format!("{}{ph}", self.open_part(&x[..n], depth));
+        }
+        // Gründungs-, Qualitäts-: the word without the linking s
+        if let Some(b) = x.strip_suffix('s').filter(|b| depth < 4 && FUGEN_S.iter().any(|e| b.ends_with(e))) {
+            return format!("{}s", part(b));
+        }
+        let has = |y: &str| self.listed(y).is_some() || LOAN_PART.contains(&y);
+        // a part of a noun (Umwelt|schutz) or a noun that is no compound (Unterschied)
+        if let Some((ph, stem)) = inseparable(x, true, &|y| self.lists_lower(y)) {
+            return format!("{}{}", before_vowel(ph, stem), self.open_part(stem, 4));
+        }
+        // ver|ein|baren, ver|un|reinigen: before a vowel the listed stem is rarely found, but a word in ver- + one of these is always the prefix
+        if depth < 4 && x.strip_prefix("ver").is_some_and(|b| b != "anda" && b.chars().count() > 3 && VER_BEFORE.iter().any(|p| b.starts_with(p))) {
+            return format!("fɛɾ{}", self.open_part(&x[3..], 4));
+        }
+        // ge|schlagen, ver|bindet: the prefix and the stem it stands before
+        if let Some((ph, stem)) = stem_of(x, &has) {
+            return format!("{ph}{}", self.simple(stem));
+        }
+        if let Some((b, ph)) = derived(x, &has) {
+            return format!("{}{ph}", part(b));
+        }
+        if depth < 4 {
+            if let Some((b, ph)) = feminine(x, &has) {
+                return feminine_reading(&b, &part(&b), ph);
+            }
+            // a part is cut again (Zahnrad|bahn), but not into bits that are no words (Ste|inzeit, Me|tall, Mode|lleisen)
+            let word = |y: &String| {
+                let known = || PREFIX_STRESSED.contains(&y.as_str()) || SHORT_HEAD.contains(&y.as_str()) || y.chars().count() == 3 && (has(y) || has(&format!("{y}en")));
+                if y.chars().count() < 4 { known() } else { legal_onset(y) }
+            };
+            let inner = || separable(x, &has).or_else(|| split_compound(x)).or_else(|| split_listed(x, &has, 0)).and_then(whole_parts).filter(|ps| ps.iter().all(word) && ion_of_two(ps, &has));
+            if let Some(ps) = split_fugen_s(x).or_else(|| if depth > 0 { inner() } else { None }) {
+                return join_parts(&ps, &part);
+            }
+        }
+        self.simple(x)
+    }
+
+    /// The noun in -ung has the reading and the stress of its listed verb: Übernacht|ung, Übermittl|ung, Erinner|ung. Not where the verb is
+    /// listed with the stress of the other meaning (unterhalten).
+    fn noun_ung(&self, x: &str) -> Option<String> {
+        let b = x.strip_suffix("ung").filter(|b| b.chars().count() > 2)?;
+        let verb = |v: String, end: &str| self.listed(&v)?.strip_suffix(end).map(str::to_string);
+        let p = if let Some(p) = b.strip_suffix('l').and_then(|c| verb(format!("{c}eln"), "əln")) {
+            p + "lʊŋ"
+        } else if let Some(p) = b.strip_suffix("er").and_then(|c| verb(format!("{c}ern"), "ɜn")) {
+            p + "ərʊŋ"
+        } else if let Some(p) = verb(format!("{b}en"), "ən") {
+            p + "ʊŋ"
+        } else {
+            // Ver|stopfung, the verb without the prefix
+            return PREFIX_UNSTRESSED_PH.iter().find_map(|(q, ph)| Some(format!("{ph}{}", self.noun_ung(x.strip_prefix(q)?)?)));
+        };
+        let both = PREFIX_BOTH.iter().any(|(q, _)| x.starts_with(q));
+        (!both || place(&p) != Some(0)).then_some(p)
+    }
+
+    /// A regular form of a listed word that the trees misread: the genitive (Amerika|s), the present participle (herrsch|ende), the past
+    /// of verbs in -eln, -ern (vereinzel|te), a word with un-.
+    fn inflected(&self, x: &str) -> Option<String> {
+        if let Some(b) = x.strip_suffix('s').filter(|b| b.chars().count() > 3 && !b.ends_with(['s', 'i', 'u'])) {
+            // not Services, whose s is heard, nor nationale|s, an adjective
+            return self.listed(b).filter(|p| !p.ends_with(['s', 'z', 'ʃ', 'ʒ']) && !p.ends_with("eː")).map(|p| format!("{p}s"));
+        }
+        if let Some(p) = self.noun_ung(x) {
+            return Some(p);
+        }
+        // Un|glück, un|gern
+        if let Some(p) = x.strip_prefix("un").filter(|b| b.chars().count() > 3).and_then(|b| self.listed(b)) {
+            return Some(format!("ˈʊn{}", secondary(&p)));
+        }
+        // Legenden, before the participle of legen
+        if let Some(p) = x.strip_suffix('n').filter(|b| b.ends_with('e')).and_then(|b| self.listed(b)).filter(|p| p.ends_with('ə')) {
+            return Some(format!("{p}n"));
+        }
+        const PAST: &[(&str, &str)] = &[("t", "t"), ("te", "tə"), ("ten", "tən"), ("ter", "tɜ"), ("tes", "təs"), ("tem", "təm")];
+        if let Some(p) = PAST.iter().find_map(|(e, ph)| {
+            let b = x.strip_suffix(e).filter(|b| b.chars().count() > 3 && (b.ends_with("el") || b.ends_with("er")))?;
+            Some(format!("{}{ph}", self.listed(&format!("{b}n"))?.strip_suffix('n')?))
+        }) {
+            return Some(p);
+        }
+        const PARTICIPLE: &[(&str, &str)] = &[("end", "ənt"), ("ende", "əndə"), ("enden", "əndən"), ("ender", "əndɜ"), ("endes", "əndəs"), ("endem", "əndəm")];
+        PARTICIPLE.iter().find_map(|(e, ph)| {
+            let b = x.strip_suffix(e).filter(|b| b.chars().count() > 2)?;
+            // portieren in the list is the plural of Portier
+            let p = self.listed(&format!("{b}en")).filter(|p| !b.ends_with("ier") || p.ends_with("iːrən"))?;
+            Some(format!("{}{ph}", p.strip_suffix("ən")?))
+        })
+    }
+
+    /// The listed reading, else that of the trees.
+    fn simple(&self, x: &str) -> String {
+        self.listed(x).unwrap_or_else(|| morphemes(x, self.open.read(x).map(|p| final_a(x, &p)).unwrap_or_else(|| rules_word(x))))
     }
 
     /// Spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam.
@@ -158,9 +370,11 @@ impl German {
         if w.contains('+') {
             // number words built by num.rs: ein+und+zwanzig
             let mut out = String::new();
+            let mut before = "";
             for (k, part) in w.split('+').enumerate() {
                 let p = self.content_word(part);
-                if out.ends_with('t') && p.starts_with("ts") {
+                // achtzehn, achtzig have one t; dreiundzwanzig and hundertzehn keep theirs
+                if before == "acht" && out.ends_with('t') && p.starts_with("ts") {
                     out.pop();
                 }
                 if k == 0 {
@@ -170,10 +384,14 @@ impl German {
                 } else {
                     out.push_str(&secondary(&p));
                 }
+                before = part;
             }
             return out;
         }
         let lw = w.to_lowercase();
+        if let Some((parts, end)) = number_parts(&lw) {
+            return self.word(&parts) + end;
+        }
         if lw.contains('ß')
             && let Some(r) = reform_ss(w)
         {
@@ -200,7 +418,15 @@ impl German {
             return p;
         }
         if w.contains('-') {
-            let parts: Vec<String> = w.split('-').filter(|p| !p.is_empty()).map(|p| self.word(p)).collect();
+            // an acronym before a hyphen is spelled as in running text (US-Truppen, EU-Kommission)
+            let parts: Vec<String> = w
+                .split('-')
+                .filter(|p| !p.is_empty())
+                .map(|p| match self.is_spelled(p).then(|| crate::spell::spell(p, crate::Lang::De)).flatten() {
+                    Some(sp) => sp,
+                    None => self.word(p),
+                })
+                .collect();
             return parts.join(" ");
         }
         if self.lex.is_some() {
@@ -292,7 +518,7 @@ const PRON_ADV_PREP: &[&str] = &[
 ];
 
 const PREFIX_STRESSED: &[&str] = &[
-    "zurück", "zusammen", "weiter", "wieder", "heraus", "herein", "hinaus", "hinein", "voran", "vorbei", "über",
+    "zurück", "zusammen", "weiter", "wieder", "heraus", "herein", "herunter", "herüber", "herum", "herauf", "heran", "herab", "hinaus", "hinein", "hinunter", "hinüber", "hinauf", "hinab", "voran", "vorbei", "über",
     "unter", "durch", "nach", "ein", "aus", "auf", "mit", "vor", "weg", "her", "hin", "dar", "bei", "zu",
     "an", "ab", "um", "los", "fort", "fest", "frei", "hoch", "ur", "un",
 ];
@@ -302,13 +528,100 @@ const SUFFIX_STRESSED: &[&str] = &[
     "istin", "ist", "anten", "ant", "enten", "ent", "anz", "enz", "eur", "euse", "ös", "ell", "elle", "al",
     "ale", "alen", "är", "ie", "ien", "ei", "erei", "ur", "uren", "ik", "ikum", "abel", "ibel", "ade", "age",
     "ett", "ette", "on", "oge", "ogie", "ograf", "ograph", "ose", "iv", "ive", "ekt", "ekte", "ekten", "ept",
-    "epte", "akt", "akte", "akten", "em", "eme",
+    "epte", "akt", "akte", "akten", "em", "eme", "ierend", "ierer", "eau", "ine", "ide", "ode", "one",
 ];
-/// -ik words stressed on the suffix (Musik); the rest (Technik, Logik) are not.
-const IK_STRESSED: &[&str] = &[
-    "musik", "kritik", "physik", "politik", "fabrik", "republik", "mathematik", "statistik", "grammatik",
-    "romantik", "rhetorik", "publik", "symbolik", "akustik", "motorik", "mechanik", "elektronik", "informatik",
-];
+/// Suffixes of `SUFFIX_STRESSED` whose stress falls on their second vowel (Universit|ät, Bäcker|ei, Foto|graf).
+const SUFFIX_STRESS_SECOND: &[&str] = &["ität", "itäten", "erei", "ograf", "ograph"];
+/// Suffixes of `SUFFIX_STRESSED` not looked for under an inflectional ending: their plural or dative form is far
+/// more often a native compound head (-schaden, -laden, -lagen, -fragen, -hosen) than a loan.
+const SUFFIX_NO_INFLECTED: &[&str] = &["ade", "age", "ose", "em", "eme", "ei", "erei", "ekt", "ekte", "ekten", "akt", "akte", "akten"];
+/// Inflectional endings (and the feminine -in, -innen) a loan suffix keeps its stress under: Elemente, Studenten,
+/// nervöse, Kolonien, Journalistin (Duden: the suffix keeps the stress in every inflected form).
+const INFLECTION: &[&str] = &["innen", "in", "en", "ern", "er", "es", "em", "e", "n", "s"];
+/// -ik words stressed on the suffix (Musik, Politik); every other -ik word stresses the syllable before it
+/// (Technik, Grammatik, Statistik, Elektronik).
+const IK_STRESSED: &[&str] = &["musik", "kritik", "physik", "politik", "fabrik", "republik", "mathematik", "publik"];
+
+/// Start of each vowel nucleus of `c` (a run of vowel letters is one nucleus: ie, ei, au, eau).
+fn nuclei(c: &[char]) -> Vec<usize> {
+    (0..c.len()).filter(|&i| is_v(c[i]) && (i == 0 || !is_v(c[i - 1]))).collect()
+}
+
+/// Where a loan or Latinate word carries its main stress (index of the stressed vowel letter), from its suffix
+/// class (Duden pronunciation rules): stressed foreign suffixes (-ieren, -ität, -ion, -ent, -ismus, -eur, -ös,
+/// -ine ...), also under an inflectional ending; -tor/-sor on the syllable before (Dir|ektor), the plural -toren
+/// on the o (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the
+/// syllable before it (ägyptisch). Returns (index, the word is a loan, the stressed -ie- is followed by a plural -n).
+fn loan_stress(w: &str) -> Option<(usize, bool, bool)> {
+    let c: Vec<char> = w.chars().collect();
+    let n = c.len();
+    let mut bases: Vec<(&str, &str)> = vec![(w, "")];
+    for e in INFLECTION {
+        if let Some(b) = w.strip_suffix(e) {
+            if b.len() > 3 {
+                bases.push((b, e));
+            }
+        }
+    }
+    let ix = |byte: usize| w[..byte].chars().count();
+    for (base, ending) in &bases {
+        let bc = &c[..ix(base.len())];
+        let nb = bc.len();
+        // -tor / -sor agent nouns (Lat.): Direktor, Professor; the plural shifts the stress: Professoren
+        if (base.ends_with("tor") || base.ends_with("sor")) && nuclei(bc).len() >= 2 && !ending.starts_with('i') {
+            let nu = nuclei(bc);
+            let at = if matches!(*ending, "en" | "e" | "n") { nu[nu.len() - 1] } else { nu[nu.len() - 2] };
+            return Some((at, true, false));
+        }
+        for suf in SUFFIX_STRESSED {
+            if !(base.len() > suf.len() + 1 && base.ends_with(suf)) || (!ending.is_empty() && SUFFIX_NO_INFLECTED.contains(suf)) {
+                continue;
+            }
+            let start = nb - suf.chars().count();
+            // the loan -ie / plural -ien needs a stem syllable before it (Kolonien, Linien); schien, spien and the
+            // participle ge|schienen are native
+            let from = if base.starts_with("ge") { 2.min(start) } else { 0 };
+            if matches!(*suf, "ie" | "ien") && !bc[from..start].iter().any(|&x| is_v(x)) {
+                continue;
+            }
+            // ei / ai + -ne, -de (meine, Seide) is a diphthong, not the loan -ine, -ide
+            if matches!(*suf, "ine" | "ide" | "ode" | "one") && start > 0 && matches!(bc[start - 1], 'e' | 'a' | 'o') {
+                return None;
+            }
+            if matches!(*suf, "ik" | "ikum") {
+                if *suf == "ik" && !IK_STRESSED.contains(base) {
+                    let nu = nuclei(bc);
+                    return (nu.len() >= 2).then(|| (nu[nu.len() - 2], false, false));
+                }
+                if !IK_STRESSED.contains(base) {
+                    return None;
+                }
+            }
+            if (*suf == "em" || *suf == "eme") && !EM_LOANS.iter().any(|x| base.ends_with(x)) {
+                return None;
+            }
+            let mut at = (start..nb).find(|&i| is_v(bc[i]))?;
+            if suf.starts_with("tion") || suf.starts_with("sion") {
+                at = (start..nb).find(|&i| bc[i] == 'o')?;
+            }
+            if SUFFIX_STRESS_SECOND.contains(suf) {
+                at = nuclei(bc).into_iter().find(|&i| i > at)?;
+            }
+            let ien = *suf == "ien" || base.ends_with("ie") && *ending == "n";
+            let _ = n;
+            return Some((at, true, ien));
+        }
+        // -isch adjectives stress the syllable before -isch (ägyptisch, historisch); not the native -erisch
+        // (regnerisch, malerisch)
+        if base.ends_with("isch") && !base.ends_with("erisch") {
+            let nu = nuclei(bc);
+            if nu.len() >= 3 {
+                return Some((nu[nu.len() - 2], false, false));
+            }
+        }
+    }
+    None
+}
 
 /// Unstressed prefixes with their pronunciation.
 const PREFIX_UNSTRESSED_PH: &[(&str, &str)] = &[
@@ -332,9 +645,9 @@ const FREQUENT: &[(&str, &str)] = &[
     ("allein", "alˈaɪn"),
     ("alleine", "alˈaɪnə"),
     ("allerdings", "alɜdˈɪŋs"),
+    ("allesamt", "aləzˈamt"),
     ("also", "ˈalzoː"),
     ("alternative", "altɛɾnatˈiːvə"),
-    ("alternativen", "altɛɾnatˈiːvən"),
     ("amerika", "amˈeːriːka"),
     ("andere", "ˈandərə"),
     ("anderem", "ˈandərəm"),
@@ -347,6 +660,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("antwort", "ˈantvɔɾt"),
     ("antworten", "ˈantvɔɾtən"),
     ("app", "ˈɛp"),
+    ("apps", "ˈɛps"),
     ("april", "apɾˈɪl"),
     ("aristoteles", "arɪstˈoːteːlɛs"),
     ("armee", "aɾmˈeː"),
@@ -360,7 +674,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("australien", "aʊstɾˈɑːljən"),
     ("auto", "ˈaʊtoː"),
     ("autor", "ˈaʊtoːɾ"),
-    ("autoren", "aʊtˈoːrən"),
     ("autos", "ˈaʊtoːs"),
     ("baby", "bˈeːbiː"),
     ("bahnhof", "bˈɑːnhoːf"),
@@ -407,21 +720,34 @@ const FREQUENT: &[(&str, &str)] = &[
     ("bevor", "bəfˈoːɾ"),
     ("bezug", "bətsˈuːk"),
     ("bisher", "bɪshˈeːɾ"),
+    ("blog", "blˈɔk"),
+    ("blogs", "blˈɔks"),
     ("brasilien", "bɾazˈiːljən"),
     ("buch", "bˈuːx"),
     ("bundesliga", "bˈʊndəsliːɡa"),
     ("bus", "bˈʊs"),
+    ("business", "bˈɪsnɛs"),
+    ("byte", "bˈaɪt"),
+    ("bytes", "bˈaɪts"),
+    ("börse", "bˈœɾzə"),
+    ("börsen", "bˈœɾzən"),
     ("bücher", "bˈyːçɜ"),
     ("büro", "byːrˈoː"),
+    ("camping", "kˈɛmpɪŋ"),
     ("chance", "ʃˈɑ̃sə"),
     ("charakter", "karˈaktɜ"),
+    ("chat", "ʧˈɛt"),
+    ("chats", "ʧˈɛts"),
     ("chef", "ʃˈɛf"),
     ("china", "çˈiːna"),
     ("christian", "kɾˈɪstjan"),
     ("city", "sˈɪtiː"),
     ("club", "klˈʊp"),
+    ("comic", "kˈɔmɪk"),
+    ("comics", "kˈɔmɪks"),
     ("computer", "kɔmpjˈuːtɜ"),
     ("cool", "kˈuːl"),
+    ("cup", "kˈap"),
     ("dadurch", "dadˈʊɐç"),
     ("dagegen", "daɡˈeːɡən"),
     ("dahin", "dahˈɪn"),
@@ -441,6 +767,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("derzeit", "dˈeːɾtsaɪt"),
     ("deshalb", "dˈɛshalp"),
     ("design", "dizˈaɪn"),
+    ("designer", "dizˈaɪnɜ"),
     ("desto", "dˈɛstoː"),
     ("deswegen", "dˈɛsveːɡən"),
     ("deutsch", "dˈɔøtʃ"),
@@ -457,6 +784,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("direkten", "diːrˈɛktən"),
     ("disziplin", "dɪstsiːplˈiːn"),
     ("donnerstag", "dˈɔnɜstɑːk"),
+    ("download", "dˈaʊnloːt"),
+    ("downloads", "dˈaʊnloːts"),
     ("dran", "dɾˈan"),
     ("dresden", "dɾˈeːsdən"),
     ("drin", "dɾˈɪn"),
@@ -471,7 +800,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("einzelnen", "ˈaɪntsəlnən"),
     ("element", "eːləmˈɛnt"),
     ("emphase", "ɛmfˈɑːzə"),
-    ("emphatisch", "ɛmfˈɑːtɪʃ"),
     ("energie", "eːnɛɾɡˈiː"),
     ("englisch", "ˈɛŋlɪʃ"),
     ("enthalten", "ɛnthˈaltən"),
@@ -488,10 +816,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("erklären", "ɛɾklˈɛːrən"),
     ("erklärt", "ɛɾklˈɛːɾt"),
     ("erklärte", "ɛɾklˈɛːɾtə"),
-    ("erotik", "eːrˈoːtɪk"),
-    ("erotisch", "eːrˈoːtɪʃ"),
-    ("erotische", "eːrˈoːtɪʃə"),
-    ("erotischen", "eːrˈoːtɪʃən"),
     ("erst", "ˈeːɾst"),
     ("erste", "ˈeːɾstə"),
     ("ersten", "ˈeːɾstən"),
@@ -508,6 +832,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("facebook", "fˈɛɪsbʊk"),
     ("familie", "famˈiːljə"),
     ("familien", "famˈiːljən"),
+    ("fan", "fˈɛn"),
     ("fans", "fˈɛns"),
     ("februar", "fˈeːbɾuɑːɾ"),
     ("ferien", "fˈeːrjən"),
@@ -517,6 +842,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("flughafen", "flˈuːkhɑːfən"),
     ("foto", "fˈoːtoː"),
     ("fotos", "fˈoːtoːs"),
+    ("foul", "fˈaʊl"),
     ("fragt", "fɾˈɑːkt"),
     ("fragte", "fɾˈɑːktə"),
     ("frankfurt", "fɾˈaŋkfʊɐt"),
@@ -530,7 +856,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("für", "fˈyːɾ"),
     ("fürs", "fˈyːɾs"),
     ("gar", "ɡˈɑːɾ"),
-    ("garten", "ɡˈɑːɾtən"),
+    ("garten", "ɡˈaɾtən"),
     ("gebiet", "ɡəbˈiːt"),
     ("geburtstag", "ɡəbˈuːɾtstɑːk"),
     ("gefahr", "ɡəfˈɑːɾ"),
@@ -607,7 +933,9 @@ const FREQUENT: &[(&str, &str)] = &[
     ("hallo", "halˈoː"),
     ("hamburg", "hˈambʊɐk"),
     ("handy", "hˈɛndiː"),
+    ("handys", "hˈɛndiːs"),
     ("hannover", "hanˈoːfɜ"),
+    ("hardware", "hˈɑːɾtvɛːɾ"),
     ("heimat", "hˈaɪmɑːt"),
     ("her", "hˈeːɾ"),
     ("heraus", "hɛrˈaʊs"),
@@ -674,9 +1002,15 @@ const FREQUENT: &[(&str, &str)] = &[
     ("jahrhunderts", "jɑːɾhˈʊndɜts"),
     ("januar", "jˈanuɑːɾ"),
     ("japan", "jˈɑːpan"),
+    ("jazz", "ʤˈɛs"),
+    ("jeans", "ʤˈiːns"),
     ("jedenfalls", "jˈeːdənfals"),
     ("jedoch", "jeːdˈɔx"),
     ("job", "ʤˈɔp"),
+    ("jobben", "ʤˈɔbən"),
+    ("jobs", "ʤˈɔps"),
+    ("joggen", "ʤˈɔɡən"),
+    ("jogging", "ʤˈɔɡɪŋ"),
     ("johann", "jˈoːhan"),
     ("johannes", "johˈanəs"),
     ("jugend", "jˈuːɡənt"),
@@ -690,6 +1024,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("kanadier", "kanˈɑːdjɜ"),
     ("kanadierin", "kanˈɑːdjərɪn"),
     ("karriere", "karjˈeːrə"),
+    ("ketchup", "kˈɛʧap"),
     ("kilometer", "kiːloːmˈeːtɜ"),
     ("kino", "kˈiːnoː"),
     ("klar", "klˈɑːɾ"),
@@ -708,7 +1043,10 @@ const FREQUENT: &[(&str, &str)] = &[
     ("kurze", "kˈʊɐtsə"),
     ("kurzen", "kˈʊɐtsən"),
     ("köln", "kˈœln"),
+    ("label", "lˈɛɪbəl"),
     ("langsam", "lˈaŋzɑːm"),
+    ("laptop", "lˈɛptɔp"),
+    ("laptops", "lˈɛptɔps"),
     ("lebt", "lˈeːpt"),
     ("leer", "lˈeːɾ"),
     ("legt", "lˈeːkt"),
@@ -721,8 +1059,11 @@ const FREQUENT: &[(&str, &str)] = &[
     ("magier", "mˈɑːɡjɜ"),
     ("mai", "mˈaɪ"),
     ("mail", "mˈɛɪl"),
+    ("manager", "mˈɛnɪʤɜ"),
+    ("managerin", "mˈɛnɪʤərɪn"),
     ("manchmal", "mˈançmɑːl"),
     ("maria", "marˈiːa"),
+    ("marketing", "mˈaɾkətɪŋ"),
     ("martin", "mˈaɾtiːn"),
     ("material", "mateːrjˈɑːl"),
     ("max", "mˈaks"),
@@ -811,7 +1152,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("patienten", "patsjˈɛntən"),
     ("perfekt", "pɛɾfˈɛkt"),
     ("person", "pɛɾzˈoːn"),
-    ("personen", "pɛɾzˈoːnən"),
     ("persönlich", "pɛɾzˈøːnlɪç"),
     ("persönliche", "pɛɾzˈøːnlɪçə"),
     ("physiker", "fˈyːzɪkɜ"),
@@ -819,22 +1159,19 @@ const FREQUENT: &[(&str, &str)] = &[
     ("polen", "pˈoːlən"),
     ("politik", "poːliːtˈiːk"),
     ("politiker", "poːlˈiːtɪkɜ"),
-    ("politisch", "poːlˈiːtɪʃ"),
-    ("politische", "poːlˈiːtɪʃə"),
-    ("politischen", "poːlˈiːtɪʃən"),
     ("positiv", "poːziːtˈiːf"),
     ("posten", "pˈɔstən"),
+    ("power", "pˈaʊɜ"),
     ("praxis", "pɾˈaksɪs"),
     ("problem", "pɾoːblˈeːm"),
     ("probleme", "pɾoːblˈeːmə"),
     ("problemen", "pɾoːblˈeːmən"),
-    ("professor", "pɾoːfˈɛsoːɾ"),
     ("programm", "pɾoːɡɾˈam"),
     ("projekt", "pɾoːjˈɛkt"),
     ("projekte", "pɾoːjˈɛktə"),
     ("prozess", "pɾoːtsˈɛs"),
     ("prozesse", "pɾoːtsˈɛsə"),
-    ("qualität", "kvaliːtˈɛːt"),
+    ("pullover", "pʊlˈoːvɜ"),
     ("quelle", "kvˈɛlə"),
     ("quellen", "kvˈɛlən"),
     ("radio", "rˈɑːdioː"),
@@ -845,7 +1182,6 @@ const FREQUENT: &[(&str, &str)] = &[
     ("relativ", "reːlatˈiːf"),
     ("religion", "reːliːɡjˈoːn"),
     ("respekt", "rɛspˈɛkt"),
-    ("rhein", "rˈaɪn"),
     ("risiko", "rˈiːzikoː"),
     ("robert", "rˈoːbɛɾt"),
     ("rum", "rˈʊm"),
@@ -862,18 +1198,29 @@ const FREQUENT: &[(&str, &str)] = &[
     ("serie", "zˈeːrɪə"),
     ("service", "sˈœɾvɪs"),
     ("sex", "zˈɛks"),
+    ("shop", "ʃˈɔp"),
+    ("shops", "ʃˈɔps"),
     ("show", "ʃˈoː"),
     ("simon", "zˈiːmɔn"),
     ("situation", "ziːtuatsjˈoːn"),
+    ("ski", "ʃˈiː"),
+    ("skifahren", "ʃˈiːfˌɑːrən"),
+    ("smartphone", "smˈɑːɾtfoːn"),
+    ("smartphones", "smˈɑːɾtfoːns"),
     ("sobald", "zoːbˈalt"),
     ("sofort", "zoːfˈɔɾt"),
+    ("software", "sˈɔftvɛːɾ"),
     ("sogar", "zoːɡˈɑːɾ"),
     ("solange", "zoːlˈaŋə"),
     ("soldat", "zɔldˈɑːt"),
     ("soldaten", "zɔldˈɑːtən"),
     ("somit", "zoːmˈɪt"),
+    ("song", "sˈɔŋ"),
+    ("songs", "sˈɔŋs"),
     ("sonntag", "zˈɔntɑːk"),
     ("sorry", "sˈɔriː"),
+    ("sound", "sˈaʊnt"),
+    ("sounds", "sˈaʊnts"),
     ("soweit", "zoːvˈaɪt"),
     ("sowieso", "zoːviːzˈoː"),
     ("sowohl", "zoːvˈoːl"),
@@ -887,6 +1234,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("sprachen", "ʃpɾˈɑːxən"),
     ("stadt", "ʃtˈat"),
     ("stattdessen", "ʃtatdˈɛsən"),
+    ("steak", "stˈɛɪk"),
+    ("steaks", "stˈɛɪks"),
     ("stets", "ʃtˈeːts"),
     ("studie", "ʃtˈuːdjə"),
     ("studien", "ʃtˈuːdjən"),
@@ -899,14 +1248,16 @@ const FREQUENT: &[(&str, &str)] = &[
     ("syrien", "zˈyːrjən"),
     ("system", "zʏstˈeːm"),
     ("systeme", "zʏstˈeːmə"),
+    ("tablet", "tˈɛblət"),
+    ("tablets", "tˈɛbləts"),
     ("tatsächlich", "tˈɑːtzɛçlɪç"),
     ("team", "tˈiːm"),
+    ("teams", "tˈiːms"),
     ("technik", "tˈɛçnɪk"),
     ("teilnehmer", "tˈaɪlneːmɜ"),
     ("telefon", "tˈeːləfoːn"),
     ("telefonieren", "teːleːfoːnˈiːrən"),
     ("termin", "tɛɾmˈiːn"),
-    ("termine", "tɛɾmˈiːnə"),
     ("theater", "teːˈɑːtɜ"),
     ("theorie", "teːoːrˈiː"),
     ("top", "tˈɔp"),
@@ -932,13 +1283,15 @@ const FREQUENT: &[(&str, &str)] = &[
     ("unseren", "ˈʊnzərən"),
     ("unserer", "ˈʊnzərɜ"),
     ("unseres", "ˈʊnzərəs"),
-    ("unterschied", "ʊntɜʃˈiːt"),
     ("unterstützung", "ʊntɜʃtˈʏtsʊŋ"),
     ("unterwegs", "ʊntɜvˈeːks"),
+    ("update", "ˈapdɛɪt"),
+    ("updates", "ˈapdɛɪts"),
     ("urban", "ʊɾbˈɑːn"),
     ("urbane", "ʊɾbˈɑːnə"),
     ("urbanen", "ʊɾbˈɑːnən"),
     ("urteil", "ˈʊɾtaɪl"),
+    ("user", "jˈuːzɜ"),
     ("van", "vˈɛn"),
     ("vegetarier", "veːɡeːtˈɑːrjɜ"),
     ("verein", "fɛɾˈaɪn"),
@@ -959,6 +1312,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("viertel", "fˈɪɾtəl"),
     ("vierzehn", "fˈɪɾtseːn"),
     ("vierzig", "fˈɪɾtsɪç"),
+    ("vize", "fˈiːtsə"),
     ("vor", "fˈoːɾ"),
     ("vorbei", "foːɾbˈaɪ"),
     ("vorher", "fˈoːɾheːɾ"),
@@ -1004,7 +1358,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("österreich", "ˈøːstəraɪç"),
     ("überall", "yːbɜˈal"),
     ("überhaupt", "yːbɜhˈaʊpt"),
-    ("übrigens", "ˈyːbɾɪɡəns")
+    ("übrigens", "ˈyːbɾɪɡəns"),
 ];
 
 /// Prefixes whose vowel is short although they stand alone (an-, un-, mit-).
@@ -1187,19 +1541,210 @@ fn open_head(seg: &str) -> bool {
 
 /// acht|und|vierzig(ste): the parts of a number between 21 and 99, with an ending or a noun after it.
 fn numeral(w: &str) -> Option<Vec<String>> {
-    let (one, rest) = w.split_once("und")?;
+    let (one, rest) = w.split_once("und").unwrap_or(("", w));
     const ONE: &[&str] = &["ein", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun"];
-    const TEN: &[&str] = &["zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
-    let ten = TEN.iter().find(|t| rest.starts_with(**t)).filter(|_| ONE.contains(&one))?;
-    let mut out = vec![one.to_string(), "und".to_string()];
+    const TEN: &[&str] = &["zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig", "dreissig"];
+    let ten = TEN.iter().find(|t| rest.starts_with(**t)).filter(|_| one.is_empty() || ONE.contains(&one))?;
+    let mut out = if one.is_empty() { Vec::new() } else { vec![one.to_string(), "und".to_string()] };
     let tail = &rest[ten.len()..];
-    // -ste, -stel, -er are endings; a longer rest is a word (achtundvierzig|jährig)
-    if tail.chars().count() >= 4 && !tail.starts_with("st") {
+    // -ste, -stel, -er are endings; a longer rest is a word (achtundvierzig|jährig, einundzwanzig|mal)
+    if tail.chars().count() >= 4 && !tail.starts_with("st") || matches!(tail, "mal" | "eck") {
         out.extend([ten.to_string(), tail.to_string()]);
     } else {
         out.push(rest.to_string());
     }
+    if out.len() < 2 {
+        return None; // zwanzig, vierzigste: no compound
+    }
     Some(out)
+}
+
+/// What follows the prefix ver- before a vowel (ver|anstalten, ver|einen, ver|ursachen), not in Verona, Verismus.
+const VER_BEFORE: &[&str] = &["an", "ab", "auf", "aus", "al", "ar", "ach", "ein", "eit", "eid", "eis", "un", "um", "ur", "är", "än", "ord", "öd", "öff", "üb", "ehr", "ehe", "eng", "erb", "end"];
+
+/// After -ung -heit -keit -schaft -ion -tät -ling -tum the linking s ends the first part, whatever follows
+/// (Ordnungs|amt, Qualitäts|anforderung).
+fn split_fugen_s(w: &str) -> Option<Vec<String>> {
+    FUGEN_S.iter().filter_map(|e| {
+        let at = w.find(&format!("{e}s"))? + e.len() + 1;
+        let (a, b) = w.split_at(at);
+        (a.chars().count() >= e.chars().count() + 3 && b.chars().count() >= 3 && b.chars().any(is_v) && legal_onset(b) && !matches!(b, "ten" | "ter" | "tes" | "tem") && !b.starts_with("ch")).then(|| vec![a.to_string(), b.to_string()])
+    })
+    .min_by_key(|p| p[0].len())
+}
+
+/// A derivation of a listed word: the word keeps its reading before -schaft, -heit, -los ... (Schwanger|schaft).
+fn derived<'a>(w: &'a str, listed: &dyn Fn(&str) -> bool) -> Option<(&'a str, &'static str)> {
+    const SUFFIX: &[(&str, &str)] = &[
+        ("schaft", "ʃaft"), ("schaften", "ʃaftən"), ("heit", "haɪt"), ("heiten", "haɪtən"), ("keit", "kaɪt"), ("keiten", "kaɪtən"), ("losigkeit", "loːzɪçkaɪt"),
+        ("los", "loːs"), ("lose", "loːzə"), ("losen", "loːzən"), ("loser", "loːzɜ"), ("loses", "loːzəs"), ("bar", "bɑːɾ"), ("bare", "bɑːrə"), ("baren", "bɑːrən"),
+        ("barkeit", "bɑːɾkaɪt"), ("haft", "haft"), ("hafte", "haftə"), ("haften", "haftən"),
+    ];
+    SUFFIX.iter().find_map(|&(e, ph)| w.strip_suffix(e).filter(|b| b.chars().count() >= 4 && (listed(b) || listed_head(b, listed))).map(|b| (b, ph)))
+}
+
+/// A feminine in -in, -innen and the word it is made from (Linguist|in, Ökolog(e)|in), when that is listed or has the ending of a person.
+fn feminine(w: &str, listed: &dyn Fn(&str) -> bool) -> Option<(String, &'static str)> {
+    let (b, ph) = w.strip_suffix("innen").map(|b| (b, "ɪnən")).or_else(|| w.strip_suffix("in").map(|b| (b, "ɪn")))?;
+    // Stein, Protein; Violine without its e
+    if b.chars().count() < 4 || b.ends_with(is_v) || matches!(b, "leger" | "berger") || listed(&format!("{w}e")) {
+        return None;
+    }
+    let e = format!("{b}e");
+    if listed(&e) || ["log", "graf", "nom", "soph"].iter().any(|x| b.ends_with(x)) {
+        return Some((e, ph));
+    }
+    let person = ["er", "ist", "ant", "ent", "eur", "ör", "ator", "itor", "ektor"].iter().any(|e| b.ends_with(e)) && b.chars().count() >= 6;
+    (listed(b) || person).then(|| (b.to_string(), ph))
+}
+
+/// The reading of a feminine from that of its base `b`: Lehrer -> Lehrerin, Freund -> Freundin (d is no longer final),
+/// König -> Königin, Autor -> Autorin with the stress of the plural.
+fn feminine_reading(b: &str, p: &str, end: &str) -> String {
+    if let Some(h) = p.strip_suffix('ɜ') {
+        return format!("{h}ər{end}");
+    }
+    if let Some(h) = p.strip_suffix("toːɾ").filter(|_| b.ends_with("tor")) {
+        return format!("{}tˈoːr{end}", h.replace('ˈ', ""));
+    }
+    let p = p.strip_suffix('ə').unwrap_or(p);
+    let voiced = match (b.chars().last(), p.chars().last()) {
+        (Some('d'), Some('t')) => "d",
+        (Some('b'), Some('p')) => "b",
+        (Some('g'), Some('k' | 'ç')) => "ɡ",
+        (_, Some('ɾ')) => "r",
+        _ => return format!("{p}{end}"),
+    };
+    let cut = p.char_indices().last().map_or(0, |x| x.0);
+    format!("{}{voiced}{end}", &p[..cut])
+}
+
+/// Parts of a word that have one reading wherever they stand, which a letter-to-sound tree misses inside a long compound.
+fn morphemes(w: &str, p: String) -> String {
+    let mut p = p;
+    // -lage -frage -sage ... after a German prefix is no French -age (Anlage, Umfrage, Vorhersage; Montage has ʒ)
+    if p.contains("ɑːʒ") {
+        const PRE: &[&str] = &["an", "ab", "auf", "aus", "bei", "durch", "ein", "her", "nach", "nieder", "um", "unter", "vor", "zu", "rück", "grund"];
+        const STEM: &[&str] = &["lage", "frage", "sage", "trage", "klage", "schlage"];
+        if STEM.iter().any(|s| w.match_indices(s).any(|(i, _)| PRE.iter().any(|x| w[..i].ends_with(x)))) {
+            p = p.replace("ɑːʒ", "ɑːɡ");
+        }
+    }
+    // vor-, hoch- have a long vowel (Vorbereitung, hochgelobt; short in Vorteil, vorn, Hochzeit), so does Fuß
+    if w.starts_with("vor") && !["vorn", "vorder", "vorteil"].iter().any(|x| w.starts_with(x)) {
+        for m in ["", "ˈ"] {
+            if let Some(t) = p.strip_prefix(&format!("f{m}ɔɾ")) {
+                p = format!("f{m}oːɾ{t}");
+            }
+        }
+    }
+    for m in ["", "ˈ", "ˌ"] {
+        if w.contains("hoch") && !w.contains("hochzeit") {
+            p = p.replace(&format!("h{m}ɔx"), &format!("h{m}oːx"));
+        }
+        if w.contains("fuß") {
+            p = p.replace(&format!("f{m}ʊs"), &format!("f{m}uːs"));
+        }
+    }
+    p = orin(w, numbers_and_south(w, p));
+    // the prefix ent- after another part keeps its vowel (Hals|entzündung, Auf|enthalt)
+    if ["entz", "entsch", "entsp", "entf", "enth", "entw", "entla", "entle", "entlo"].iter().any(|x| w.find(x).is_some_and(|i| i > 1)) && !w.contains("entlich") {
+        p = p.replace("əntf", "ɛntf").replace("ənth", "ɛnth").replace("ənts", "ɛnts").replace("ənʧ", "ɛnʧ").replace("əntv", "ɛntv").replace("əntz", "ɛntz");
+    }
+    // n + k, g at a seam: ein|kaufen, An|gabe, un|gern are not Enkel, Finger
+    let first = |p: &str, a: &str, b: &str| p.replacen(a, b, 1);
+    if ["einka", "einkl", "einkn", "einko", "einga", "einge", "eingl"].iter().any(|x| w.contains(x)) {
+        p = first(&p, "aɪŋ", "aɪn");
+    } else if w.contains("angabe") || w.contains("angebot") || ["ankauf", "ankunft"].iter().any(|x| w.starts_with(x)) {
+        p = p.replace("aŋɡ", "anɡ").replace("aŋk", "ank");
+    } else if ["unkl", "unko", "unge", "ungl"].iter().any(|x| w.starts_with(x)) {
+        for m in ["ʊŋ", "ˈʊŋ"] {
+            if p.starts_with(m) {
+                // ungern was read as Hunger, without its g
+                p = first(&p, "ʊŋ", if w.starts_with("unge") && !p[m.len()..].starts_with(['ɡ', 'ˈ', 'ˌ']) { "ʊnɡ" } else { "ʊn" });
+            }
+        }
+    }
+    // st, sp open the stem after a prefix: Ein|sturz, vor|stehen, Ver|stopfung
+    if let Some(b) = ["zusammen", "wieder", "durch", "über", "unter", "nach", "auf", "aus", "ein", "vor", "ver", "zer", "her", "hin", "an", "ab", "um", "zu"].iter().find_map(|x| w.strip_prefix(x)) {
+        let b = b.strip_prefix("ge").unwrap_or(b);
+        let word = ["einst", "herst", "vorst", "zust", "unterst"].contains(&w) || ["abstin", "abstra", "abstru", "einste", "einstma", "einstw", "einstig", "unterste"].iter().any(|x| w.starts_with(x)) && !w.starts_with("einstei") && !w.starts_with("einstell") && !w.starts_with("einsteck");
+        if (b.starts_with("st") || b.starts_with("sp")) && !word {
+            let c: Vec<char> = p.chars().collect();
+            let at = c.iter().position(|x| matches!(x, 's' | 'ʃ' | 'z' | 'ʦ' | 'ʧ'));
+            if let Some(k) = at.filter(|&k| c[k] == 's' && c[k + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ')).is_some_and(|x| matches!(x, 't' | 'p'))) {
+                p = c.iter().enumerate().map(|(i, &x)| if i == k { 'ʃ' } else { x }).collect();
+            }
+        }
+    }
+    voiceless(&p)
+}
+
+/// über-, unter-, wieder- before a vowel: überˈarbeiten.
+fn before_vowel(ph: &str, stem: &str) -> String {
+    match ph.strip_suffix('ɜ') {
+        Some(h) if stem.starts_with(is_v) => format!("{h}ər"),
+        _ => ph.to_string(),
+    }
+}
+
+/// A noun in -ion is no compound when the cut leaves a Latin prefix or no word before a part that is only the end of it: Inter|aktion,
+/// Kon|notation, Integ|ration, Identifi|kation; but Tages|ration, Not|ration, Satelliten|position, Tele|kommunikation.
+fn ion_of_two(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
+    let last = ps.last().map_or("", |x| x.strip_suffix("en").unwrap_or(x));
+    let prefix = match ps[0].as_str() {
+        "inter" | "kon" | "trans" | "prä" | "per" | "pro" | "dis" | "des" | "dys" | "ex" => true,
+        "tele" | "super" | "sub" => matches!(last, "vision" | "position" | "mission" | "version" | "tension"),
+        _ => false,
+    };
+    // a word before the cut may have the linking s or n
+    let word = |x: &str| x.ends_with(['s', 'n']) || has(x);
+    !last.ends_with("ion") || !prefix && ps.windows(2).all(|p| !(p[1].starts_with("ration") || p[1].starts_with("kation")) || word(&p[0]))
+}
+
+/// How many vowels are before the main stress.
+fn place(p: &str) -> Option<usize> {
+    p.find('ˈ').map(|i| p[..i].chars().filter(|c| "aɑeɛiɪoɔuʊyʏøœəɜ".contains(*c)).count())
+}
+
+/// Direktˈorin, Professˈorinnen: the feminine of -tor, -sor has the stress on the o.
+fn orin(w: &str, p: String) -> String {
+    let end = [("orin", "oːrɪn"), ("orinnen", "oːrɪnən")].iter().find_map(|(e, ph)| w.strip_suffix(e).filter(|b| b.ends_with(['t', 's'])).and_then(|_| p.strip_suffix(ph)).map(|h| (h, *ph)));
+    match end {
+        Some((h, ph)) if !h.ends_with('ˈ') => format!("{}ˈ{ph}", h.replace('ˈ', "").trim_end_matches('ˌ')),
+        _ => p,
+    }
+}
+
+/// vier, but vierzehn, vierzig, Viertel with a short vowel; Süd|afrika with the t of the end of a word.
+fn numbers_and_south(w: &str, p: String) -> String {
+    let four = ["vierzehn", "vierzig", "viertel"].iter().any(|x| w.contains(x));
+    let south = w.contains("süd") && !w.contains("süde");
+    let mut p = p;
+    for m in ["", "ˈ", "ˌ"] {
+        if four {
+            p = p.replace(&format!("f{m}iːɾt"), &format!("f{m}ɪɾt"));
+        }
+        if south {
+            p = p.replace(&format!("z{m}yːd"), &format!("z{m}yːt"));
+        }
+    }
+    p
+}
+
+/// b d g before a voiceless consonant are p t k, also at a seam (Süd|staaten, Halb|kreis, Ab|zählreim, siebzig).
+fn voiceless(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    (0..c.len()).map(|i| {
+        let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
+        let voiceless = next.is_some_and(|x| "ptkfsʃʦʧçxh".contains(*x));
+        match c[i] {
+            'b' if voiceless => 'p',
+            'd' if voiceless => 't',
+            'ɡ' if voiceless => 'k',
+            x => x,
+        }
+    }).collect()
 }
 
 /// Endings of an inflected head whose stem or infinitive is listed (steigt: steigen).
@@ -1216,6 +1761,34 @@ fn inflection(x: &str, listed: &dyn Fn(&str) -> bool) -> bool {
     })
 }
 
+/// The plural of a noun in -ung -heit -keit -schaft -ion -tät -nis has the reading of the singular: where the singular ends, and the ending.
+/// Not the participles gezwungen, gesprungen.
+fn plural(x: &str) -> Option<(usize, &'static str)> {
+    let end = |e: &str, nouns: &[&str]| x.strip_suffix(e).filter(|b| b.chars().count() > 5 && nouns.iter().any(|n| b.ends_with(n)));
+    if let Some(b) = end("en", &["ung", "heit", "keit", "schaft", "ion", "tät"]) {
+        let participle = ["zwung", "drung", "schlung", "schwung", "sprung", "klung", "wrung"].iter().any(|e| b.ends_with(e)) || matches!(b, "gerung" | "errung" | "gelung" | "gesung" | "besung");
+        return (!participle).then_some((b.len(), "ən"));
+    }
+    end("se", &["nis"]).map(|b| (b.len(), "ə")).or_else(|| end("sen", &["nis"]).map(|b| (b.len(), "ən")))
+}
+
+/// Newer loans that are parts of compounds (Jazz|musik, Song|text), and a verb the dictionary lacks (vor|stehen).
+const LOAN_PART: &[&str] = &["blog", "chat", "comic", "hardware", "jazz", "laptop", "manager", "smartphone", "software", "song", "sound", "stehen", "tablet", "team"];
+/// Words of three letters that are the last or first part of a compound.
+const SHORT_HEAD: &[&str] = &["amt", "arm", "art", "bad", "bau", "eis", "fuß", "gas", "gut", "hof", "hut", "jahr", "not", "ort", "rad", "rat", "see", "tag", "tal", "tee", "tod", "ton", "tor", "tür", "uhr", "weg", "zug"];
+
+/// Mends a cut: an ending is no part (Schalt|ungen, wahrschein|liche, Mini|steriums, tau|sendste, kommun|istisch), and the st after a prefix
+/// belongs to the stem (ver|stopfung, vor|stehen, not Verst|opfung).
+fn whole_parts(mut ps: Vec<String>) -> Option<Vec<String>> {
+    let ending = |x: &str| matches!(x, "ung" | "ungen" | "ungs" | "liche" | "lichen" | "licher" | "liches" | "lichem" | "lich" | "sendste" | "sendsten" | "ismus" | "ernisse" | "ernissen") || x.starts_with("steri") || x.starts_with("istisch");
+    while ps.len() > 1 && ps.last().is_some_and(|x| ending(x)) {
+        let e = ps.pop()?;
+        ps.last_mut()?.push_str(&e);
+    }
+    let prefix = |x: &str| ["ver", "veran", "vor", "ab", "an", "auf", "aus", "ein", "her", "hin", "um", "zer", "zu", "unter", "über"].contains(&x);
+    (ps.len() > 1 && !ps[0].strip_suffix("st").is_some_and(prefix)).then_some(ps)
+}
+
 /// A compound head: a word of five letters or more that is listed or an inflected form of a listed one, or one with a
 /// stem of the stem list. Not the ending -ende(n) of a participle.
 fn listed_head(x: &str, listed: &dyn Fn(&str) -> bool) -> bool {
@@ -1229,6 +1802,95 @@ fn stem_of<'a>(w: &'a str, listed: &dyn Fn(&str) -> bool) -> Option<(&'static st
         let b = w.strip_prefix(p)?;
         ((!b.starts_with(is_v) || matches!(p, "ver" | "zer" | "ent")) && listed_head(b, listed)).then_some((ph, b))
     })
+}
+
+/// Prefixes that form both separable verbs (stress on the prefix: untergehen, umziehen) and inseparable ones (stress on
+/// the stem: unterschreiben, umarmen), with the unstressed reading.
+const PREFIX_BOTH: &[(&str, &str)] =
+    &[("hinter", "hɪntɜ"), ("wieder", "viːdɜ"), ("wider", "viːdɜ"), ("unter", "ʊntɜ"), ("über", "yːbɜ"), ("durch", "dʊɐç"), ("voll", "fɔl"), ("um", "ʊm")];
+/// Stems that `über-`, `unter-`, `wider-` are separable before: the prefix has its plain sense of place (nach unten, unter etwas).
+const STEM_SEPARABLE: &[(&str, &[&str])] = &[
+    ("unter", &["bring", "bracht", "geh", "ging", "komm", "kam", "käm", "tauch", "ordn", "kriech", "kroch", "krieg", "schlüpf", "misch", "rühr", "hak", "mogel", "pflüg", "schieb"]),
+    ("über", &["koch", "schwapp", "hang", "häng", "quell", "wechsel", "leit", "geh", "ging", "fließ", "floss", "kipp", "greif", "griff", "sprudel", "strömt"]),
+    ("wider", &["hall", "spiegel", "schein"]),
+];
+/// Stems that `um-` (around), `durch-` (all through), `voll-` (to the end), `wieder-` are inseparable before.
+const STEM_INSEPARABLE: &[(&str, &[&str])] = &[
+    ("um", &["arm", "fass", "kreis", "ring", "hüll", "klammer", "rund", "zingel", "rand", "rahm", "geben", "gebung", "gibt", "gab", "gehung", "gangen", "schließ", "schloss", "schlossen", "jubel", "säum", "schling", "schlang", "schlungen", "zäun", "werb", "worben"]),
+    ("durch", &["quer", "such", "leucht", "bohr", "dring", "drang", "drungen", "kreuz", "löcher", "schau", "stöber", "streif", "zog", "leb", "lauf", "lief", "wander", "wühl", "forst"]),
+    ("voll", &["end", "bring", "brach", "zieh", "zieht", "zog", "streck", "führ"]),
+    ("wieder", &["hol"]),
+];
+/// Adjectives and adverbs of über-, unter- that look like a prefix and a one-syllable verb form.
+const NOT_A_VERB: &[&str] = &["groß", "lang", "voll", "reif", "breit", "hoch", "satt", "all", "aus", "wegs", "haupt", "halb", "tags", "dies", "ein", "ste", "hin", "dem", "tan", "lich", "ends", "gang", "kreis", "zug", "fluss", "schuss", "sicht", "schrift"];
+
+/// A word-final a (or the plural -as) without the stress is short.
+fn final_a(w: &str, p: &str) -> String {
+    // Erd|gas, Fern|glas, See|gras are no plurals in -as
+    if ["gas", "glas", "gras"].iter().any(|x| w.ends_with(x)) {
+        return p.to_string();
+    }
+    let tail = if w.ends_with(['a', 'A']) { "ɑː" } else if w.ends_with("as") { "ɑːs" } else { return p.to_string() };
+    match p.strip_suffix(tail) {
+        Some(h) if h.contains('ˈ') && !h.ends_with(['ˈ', 'ˌ']) => format!("{h}{}", tail.replace("ɑː", "a")),
+        _ => p.to_string(),
+    }
+}
+
+/// An inseparable verb of a prefix that can also be separable, its participle or its noun in -ung or -er: the reading of
+/// the prefix and the stem, which has the stress (über|setzen, über|nommen, Unter|stützung). `über-`, `unter-`, `hinter-`,
+/// `wider-` are inseparable but for a few stems, the other prefixes the reverse; a participle without ge- (über|nommen)
+/// is always inseparable, a form with ge- or zu after the prefix (unter|gebracht, unter|zubringen) never.
+/// `lower`: whether a word is listed in lower case (a verb, an adjective), or as given.
+fn inseparable<'a>(w: &'a str, noun: bool, lower: &dyn Fn(&str) -> bool) -> Option<(&'static str, &'a str)> {
+    const FINITE: &[&str] = &["e", "st", "t", "est", "et", "te", "ten", "test", "tet", "ete", "eten", "end", "ende", "enden", "ender", "endes", "endem", "ter", "tes", "tem", "eter", "etes", "bar", "bare", "baren", "barer", "bares", "sam", "same", "samen", "samer", "sames"];
+    let (p, ph, b) = PREFIX_BOTH.iter().find_map(|&(p, ph)| w.strip_prefix(p).map(|b| (p, ph, b)))?;
+    if b.chars().count() < 3 || !legal_onset(b) {
+        return None;
+    }
+    // verbs the list does not have, some of them no words without a prefix (übermitteln)
+    const BOUND: &[&str] = &["mitteln", "nachten", "fremden", "queren", "stehen"];
+    let adjective = |x: &str| ["lichen", "igen", "ischen", "baren", "samen"].iter().any(|e| x.ends_with(e));
+    let infinitive = |x: &str| (x.ends_with("en") || x.ends_with("eln") || x.ends_with("ern")) && (lower(x) || !adjective(x) && lower(&format!("{p}{x}")) || BOUND.contains(&x));
+    // Übermittl|ung, Umwandl|ung: the e of -eln is lost
+    let without_e = |x: &str| ['l', 'r'].iter().any(|&l| x.strip_suffix(l).is_some_and(|b| !b.ends_with(is_v) && infinitive(&format!("{b}e{l}n"))));
+    let of_stem = |x: &str| x.chars().count() >= 2 && (infinitive(&format!("{x}en")) || infinitive(&format!("{x}n")) || without_e(x));
+    let finite = |x: &str| infinitive(x) || FINITE.iter().any(|e| x.strip_suffix(e).is_some_and(of_stem));
+    let participle = |x: &str| {
+        let x = ["e", "er", "es", "em", "en"].iter().find_map(|e| x.strip_suffix(e).filter(|y| y.ends_with("en"))).unwrap_or(x);
+        x.ends_with("en") && !infinitive(x) && lower(&format!("ge{x}"))
+    };
+    // unter|ge|bracht, unter|zu|bringen; über|be|werten, unter|er|nährt: a prefix before another one keeps the stress
+    let give_or_go = ["geb", "geh"].iter().any(|x| b.strip_prefix(x).is_some_and(|y| y.starts_with(['e', 's', 't', 'u'])));
+    if b.starts_with("ge") && !(give_or_go && (finite(b) || b.ends_with("ung"))) || !finite(b) && b.strip_prefix("zu").is_some_and(finite) {
+        return None;
+    }
+    if ["be", "ver", "er", "ent"].iter().any(|q| b.strip_prefix(q).is_some_and(|x| x.chars().count() >= 4 && (finite(x) || finite(b) || b.strip_suffix("ung").is_some_and(of_stem)))) {
+        return None;
+    }
+    // übermäßige, not a form of mäßigen; übermorgen
+    if ["mäßig", "morgen"].iter().any(|x| b.starts_with(x)) {
+        return None;
+    }
+    let has = |t: &[(&str, &[&str])]| t.iter().any(|(q, stems)| *q == p && stems.iter().any(|x| b.starts_with(x)));
+    let mostly = matches!(p, "über" | "unter" | "hinter" | "wider");
+    if if mostly { has(STEM_SEPARABLE) } else { !has(STEM_INSEPARABLE) && !(participle(b) && !noun) } {
+        return None;
+    }
+    let ung = ["ung", "ungen", "ungs"].iter().any(|e| b.strip_suffix(e).is_some_and(of_stem));
+    let verb = if noun {
+        let er = ["er", "ers", "ern", "erin", "erinnen"].iter().any(|e| b.strip_suffix(e).is_some_and(of_stem));
+        // the infinitive as a noun (das Überleben), not the plural of a noun (Über|stunden, Unter|hosen)
+        // a verb at the start of a sentence (Überwachte), by an ending no noun of two parts has
+        let past = ["te", "ten", "tem", "ter", "tes", "end", "ende", "enden", "ender"].iter().any(|e| b.strip_suffix(e).is_some_and(|x| x.chars().count() > 2 && !x.ends_with(is_v) && of_stem(x)));
+        ung || past || er && mostly || infinitive(b.strip_suffix('s').unwrap_or(b)) && (lower(w) || !b.trim_end_matches('s').strip_suffix('n').is_some_and(|x| lower(x) || lower(&capitalize(x))))
+    } else {
+        let one = |x: &str| nuclei(&x.chars().collect::<Vec<_>>()).len() == 1;
+        // a strong present or past form: über|nimmt, unter|schrieb, über|fielen
+        let strong = (mostly || has(STEM_INSEPARABLE)) && !NOT_A_VERB.iter().any(|x| b.starts_with(x)) && (one(b) || ["en", "ene", "enen", "ener", "enes", "enem"].iter().any(|e| b.strip_suffix(e).is_some_and(one)));
+        ung || finite(b) || participle(b) || strong
+    };
+    verb.then_some((ph, b))
 }
 
 /// A separable prefix before a listed verb or noun, or an inflected form of one: ein|gestellt, auf|steigst.
@@ -1265,7 +1927,7 @@ fn split_listed(w: &str, listed: &dyn Fn(&str) -> bool, depth: usize) -> Option<
         PREFIX_STRESSED.contains(&a) && (head(b) || SEPARABLE.contains(&a) && !b.starts_with(is_v) && legal_onset(b) && b.chars().any(is_v) && !LOAN_END.iter().any(|e| w.ends_with(e)))
     };
     // an unstressed prefix belongs to its stem: ver|brennen, not Verb|rennen
-    if inflection(w, listed) || stem_of(w, listed).is_some() {
+    if inflection(w, listed) || stem_of(w, listed).is_some() || w.starts_with("mittag") && n < 9 {
         return None;
     }
     // wieder|sehen, not wied|ersehen
@@ -1286,8 +1948,8 @@ fn split_listed(w: &str, listed: &dyn Fn(&str) -> bool, depth: usize) -> Option<
         if b.starts_with("er") && first(&format!("{a}er")) && head(&b[2..]) {
             continue;
         }
-        // the end of -ung is not a head: Vorstellung, not Vorstel|lung
-        if len(b) == 4 && b.ends_with("ung") {
+        // the end of -ung is not a head: Vorstellung, not Vorstel|lung, Stel|lungen, Kristal|lisierer
+        if len(b) == 4 && b.ends_with("ung") || a.ends_with('l') && (b.starts_with("lung") || b.starts_with("lis")) {
             continue;
         }
         // du soll|test: a past form, not a Test; stems in t and d take -etest (Blut|test)
@@ -1376,7 +2038,11 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
             } else {
                 for (link, _) in LINKS {
                     if let Some(stem) = piece.strip_suffix(link) {
-                        if stem.chars().count() >= 3 && (part_stem_x(stem, 0, !before_open).is_some()) {
+                        // a part before another one carries no verb ending -st: Schirm|ständer, not Schirmst|änder
+                        let st_ending = stem.ends_with("st")
+                            && !stems().contains(stem)
+                            && part_stem(&stem[..stem.len() - 2], 0).is_some();
+                        if stem.chars().count() >= 3 && !st_ending && (part_stem_x(stem, 0, !before_open).is_some()) {
                             ok = true;
                             break;
                         }
@@ -1505,7 +2171,8 @@ fn join_parts(parts: &[String], read: &dyn Fn(&str) -> String) -> String {
         if k == 0 {
             out.push_str(&p);
         } else {
-            out.push_str(&secondary(&p));
+            let p = seam(&out, &secondary(&p));
+            out.push_str(&p);
         }
     }
     out
@@ -1521,8 +2188,9 @@ fn rules_word(w: &str) -> String {
         || NOT_PREFIXED_STEM.iter().any(|x| w.starts_with(x));
     // a foreign stressed suffix (Generation, Erosion, Animation): the word is a loan,
     // not prefix + stem, unless the stem is short and native-looking (geplant, vereist)
-    let loan_any = SUFFIX_STRESSED.iter().any(|suf| w.len() > suf.len() + 3 && w.ends_with(suf) && !matches!(*suf, "ei" | "erei" | "en" | "ung" | "em" | "eme"));
-    let loan_suf = !w.ends_with("eisten") && !w.ends_with("eist") && SUFFIX_STRESSED.iter().any(|suf| {
+    let inflected_loan = loan_stress(w).is_some_and(|x| x.1) && n >= 7;
+    let loan_any = inflected_loan || SUFFIX_STRESSED.iter().any(|suf| w.len() > suf.len() + 3 && w.ends_with(suf) && !matches!(*suf, "ei" | "erei" | "en" | "ung" | "em" | "eme"));
+    let loan_suf = inflected_loan || !w.ends_with("eisten") && !w.ends_with("eist") && SUFFIX_STRESSED.iter().any(|suf| {
         w.len() > suf.len() + 3
             && w.ends_with(suf)
             && !(*suf == "ien" && w.ends_with("eien"))
@@ -1551,7 +2219,7 @@ fn rules_word(w: &str) -> String {
         if rest_vowels == 0 || !legal_onset(rest) {
             continue;
         }
-        return format!("{ph}{}", core(rest, true));
+        return format!("{ph}{}", seam(ph, &core(rest, true)));
     }
     for p in PREFIX_STRESSED {
         if !w.starts_with(p) || n < p.chars().count() + 4 || not_prefixed {
@@ -1561,7 +2229,15 @@ fn rules_word(w: &str) -> String {
         let doubled = rest.starts_with(p.chars().last().unwrap_or('#')) && loan_any; // annektieren, annullieren
         if !(loan_any && rest.starts_with(is_v)) && legal_onset(rest) && !doubled {
             let rest = &w[p.len()..];
-            return format!("{}{}", prefix_reading(p), secondary(&core(rest, true)));
+            // two-syllable particles keep their own stress (zur|ück, her|aus); the rest is read with its own
+            // prefixes (her|ge|stellt, zurück|ge|kommen)
+            let head = match FREQUENT.binary_search_by(|(k, _)| (*k).cmp(p)) {
+                Ok(k) if SHORT_PREFIX.contains(&p) => FREQUENT[k].1.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
+                Ok(k) => FREQUENT[k].1.to_string(),
+                Err(_) => prefix_reading(p),
+            };
+            let tail = seam(&head, &secondary(&rules_word(rest)));
+            return format!("{head}{tail}");
         }
     }
     core(w, true)
@@ -1582,25 +2258,10 @@ fn core(w: &str, stem_initial: bool) -> String {
     if n == 0 {
         return String::new();
     }
-    let mut stress_at: Option<usize> = None;
-    let mut loan = false;
-    for suf in SUFFIX_STRESSED {
-        if w.len() > suf.len() + 1 && w.ends_with(suf) {
-            if matches!(*suf, "ik" | "ikum") && !IK_STRESSED.contains(&w) {
-                break;
-            }
-            if (*suf == "em" || *suf == "eme") && !EM_LOANS.iter().any(|x| w.ends_with(x)) {
-                break;
-            }
-            let start = n - suf.chars().count();
-            stress_at = (start..n).find(|&i| is_v(c[i]));
-            if suf.starts_with("tion") || suf.starts_with("sion") {
-                stress_at = (start..n).find(|&i| c[i] == 'o');
-            }
-            loan = true;
-            break;
-        }
-    }
+    let ls = loan_stress(w);
+    let stress_at = ls.map(|x| x.0);
+    let loan = ls.is_some_and(|x| x.1);
+    let ien = ls.is_some_and(|x| x.2);
     let sp = stress_at.or_else(|| (0..n).find(|&i| is_v(c[i]) && !(c[i] == 'u' && i > 0 && c[i - 1] == 'q'))).unwrap_or(0);
     // morpheme boundary before a derivational suffix
     let mut bound = n;
@@ -1626,8 +2287,17 @@ fn core(w: &str, stem_initial: bool) -> String {
             // diphthongs and digraph vowels
             let two: String = [ch, nx].iter().collect();
             let n3 = at(i as isize + 3);
+            if ch == 'e' && nx == 'a' && n2 == 'u' {
+                out.push_str("oː"); // French -eau (Niveau, Plateau)
+                i += 3;
+                continue;
+            }
             let (ph, used) = match two.as_str() {
+                // ou is a loan spelling of u (Tourist, Route, Journal); short before two consonants
+                "ou" if !is_v(n2) && !is_v(n3) && n3 != '#' => ("ʊ", 2),
+                "ou" => ("uː", 2),
                 "ie" if (n2 == 'l' && n3 == 'l') || (n2 == 'n' && matches!(n3, 't' | 'z') && at(i as isize - 1) != 'd') => ("", 0),
+                "ie" if ien && i == sp && n2 == 'n' && i + 3 == n => ("iːə", 2), // Kolonien: -ie + plural -n
                 "ie" => ("iː", 2),
                 "ei" | "ai" | "ey" | "ay" => ("aɪ", 2),
                 "eu" | "äu" => ("ɔø", 2),
@@ -1647,7 +2317,7 @@ fn core(w: &str, stem_initial: bool) -> String {
             }
             let long = if nx == 'h' && !is_v(n2) {
                 true
-            } else if stressed && loan && i == sp && !is_v(nx) && i + 2 == n && matches!(ch, 'a' | 'o' | 'u' | 'i' | 'ü' | 'ä') {
+            } else if stressed && loan && i == sp && !is_v(nx) && (i + 2 == n || nx == 'p' && n2 == 'h' && i + 3 == n) && matches!(ch, 'a' | 'o' | 'u' | 'i' | 'ü' | 'ä') {
                 true // final-stressed loan: Person, normal, Natur, aktiv
             } else if ch == 'i' && nx == 'g' && is_v(n2) && !stressed && !loan && (matches!(n2, 'e' | 'u') || n2 == 'i' && n3 == 'n' || n2 == 'a' && n3 == 'm') {
                 false // native -ig- suffix: heiligen, bestätigen, Königin (not korrigieren, digital)
@@ -1723,7 +2393,8 @@ fn core(w: &str, stem_initial: bool) -> String {
                     i += 3;
                     continue;
                 }
-                if i == 0 && matches!(nx, 'p' | 't') {
+                if i == 0 && matches!(nx, 'p' | 't') && !(nx == 'p' && n2 == 'h') {
+                    // (sph- is s + f in Greek loans: Sphäre)
                     out.push('ʃ');
                 } else if nx == 's' && n2 == 'c' && at(i as isize + 3) == 'h' && !c[i + 2..].iter().collect::<String>().starts_with("chen") {
                     out.push('s'); // s|sch at a joint: Bremsschwelle, Ausschuss
@@ -1829,7 +2500,7 @@ fn core(w: &str, stem_initial: bool) -> String {
                 out.push(if i > 0 && is_v(c[i - 1]) && is_v(nx) && !native { 'v' } else { 'f' });
             }
             'w' => out.push('v'),
-            'j' => out.push('j'),
+            'j' => out.push(if i == 0 && nx == 'o' && n2 == 'u' { 'ʒ' } else { 'j' }), // French jou- (Journal)
             'b' => out.push(if last || (!is_v(nx) && !matches!(nx, 'l' | 'r') && nx != 'b') { 'p' } else { 'b' }),
             'd' if nx == 't' && !(matches!(n2, 'ä' | 'ö' | 'ü') || matches!(n2, 'a' | 'e' | 'i') && matches!(at(i as isize + 3), 'u' | 'i' | 'e')) => {} // Stadt, Städte, städtisch: dt is one t (not mildtätig, sündteuer, abgrundtief)
             'd' => out.push(if last || (!is_v(nx) && !matches!(nx, 'l' | 'r') && nx != 'd') { 't' } else { 'd' }),
@@ -1871,6 +2542,11 @@ fn core(w: &str, stem_initial: bool) -> String {
                 }
             }
             'h' => {
+                // word-initial rh- in Greek loans: the h is silent (Rhein, Rhythmus, Rhetorik)
+                if i == 1 && c[0] == 'r' {
+                    i += 1;
+                    continue;
+                }
                 if is_v(nx) && (i == 0 || !prev_v || i == bound) {
                     out.push('h');
                 }
@@ -2010,9 +2686,80 @@ fn long_vowel(c: &[char], i: usize) -> bool {
     cons <= 1
 }
 
+/// A number written in words, cut as num.rs writes the digits: einundzwanzig `ein+und+zwanzig`, neunzehnhundertfünfte
+/// `neunzehn+hundert+fünfte`. Whole words only, with the endings of an ordinal or of a decade (einundsechziger); `None` for a word of
+/// one part and for any other word (Achtung, zweiundzwanzigjährig). The ending -ste comes back in phonemes: tausendste as tausend.
+fn number_parts(lw: &str) -> Option<(String, &'static str)> {
+    if !(lw.contains("hundert") || lw.contains("tausend") || lw.contains("zigst") || lw.contains("ßigst") || lw.contains("und") && (lw.contains("zig") || lw.contains("ßig"))) {
+        return None;
+    }
+    // u 1-9, s eins, o the ordinal stems, t 10-19, z the tens, d und, h, k; the longer one of two that begin alike first
+    const PARTS: &[(&str, u8)] = &[
+        ("dreizehn", b't'), ("vierzehn", b't'), ("fünfzehn", b't'), ("sechzehn", b't'), ("siebzehn", b't'), ("achtzehn", b't'), ("neunzehn", b't'),
+        ("zwanzig", b'z'), ("dreißig", b'z'), ("vierzig", b'z'), ("fünfzig", b'z'), ("sechzig", b'z'), ("siebzig", b'z'), ("achtzig", b'z'), ("neunzig", b'z'),
+        ("hundert", b'h'), ("tausend", b'k'), ("zehn", b't'), ("elf", b't'), ("zwölf", b't'), ("und", b'd'), ("eins", b's'), ("ein", b'u'), ("zwei", b'u'),
+        ("dritt", b'o'), ("drei", b'u'), ("vier", b'u'), ("fünf", b'u'), ("sechs", b'u'), ("sieben", b'u'), ("siebt", b'o'), ("acht", b'u'), ("neun", b'u'), ("erst", b'o'),
+    ];
+    fn below_100(k: &[u8]) -> bool {
+        matches!(k, b"udz" | b"t" | b"z" | b"u" | b"s" | b"o")
+    }
+    // what stands before `scale` counts it, what stands after it is added, with und or without
+    fn scaled(k: &[u8], scale: u8, part: fn(&[u8]) -> bool) -> bool {
+        let Some(i) = k.iter().position(|&c| c == scale) else { return part(k) };
+        let (n, rest) = (&k[..i], &k[i + 1..]);
+        (n.is_empty() || part(n) && !matches!(n.last(), Some(b's' | b'o'))) && (rest.is_empty() || part(rest) || rest[0] == b'd' && part(&rest[1..]))
+    }
+    let cut = |stem: &str| -> Option<(Vec<&'static str>, Vec<u8>)> {
+        let (mut rest, mut parts, mut kinds) = (stem, Vec::new(), Vec::new());
+        while !rest.is_empty() {
+            let (p, k) = PARTS.iter().find(|(p, _)| rest.starts_with(p))?;
+            parts.push(*p);
+            kinds.push(*k);
+            rest = &rest[p.len()..];
+        }
+        Some((parts, kinds))
+    };
+    const ENDS: &[&str] = &["", "ste", "sten", "ster", "stes", "stem", "te", "ten", "ter", "tes", "tem", "e", "en", "er", "es", "em", "ern", "ers"];
+    ENDS.iter().find_map(|end| {
+        let (parts, kinds) = cut(lw.strip_suffix(end)?)?;
+        let last = *kinds.last()?;
+        let fits = match *end {
+            "" => last != b'o',
+            "ern" | "ers" => last == b'z',
+            "er" => last == b'z' || last == b'o' || parts.last() == Some(&"acht"),
+            e if e.starts_with('s') => matches!(last, b'z' | b'h' | b'k'),
+            e if e.starts_with('t') => last == b't' || last == b'u' && !matches!(parts.last(), Some(&("ein" | "drei" | "sieben" | "acht"))),
+            _ => last == b'o' || parts.last() == Some(&"acht"),
+        };
+        let st = match *end {
+            "ste" => "stə",
+            "sten" => "stən",
+            "ster" => "stɜ",
+            "stes" => "stəs",
+            "stem" => "stəm",
+            _ => "",
+        };
+        (fits && (parts.len() > 1 || !st.is_empty()) && scaled(&kinds, b'k', |k| scaled(k, b'h', below_100))).then(|| (parts.join("+") + if st.is_empty() { end } else { "" }, st))
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::rules;
+    #[test]
+    fn number_words_are_cut_as_the_digits_are() {
+        for (w, e) in [
+            ("einundzwanzig", "ein+und+zwanzig"), ("neunzehnhundertvierundachtzig", "neunzehn+hundert+vier+und+achtzig"), ("hunderteins", "hundert+eins"),
+            ("zweitausendsechsundzwanzig", "zwei+tausend+sechs+und+zwanzig"), ("einundzwanzigsten", "ein+und+zwanzig"), ("tausendste", "tausend"), ("vierzigster", "vierzig"), ("hundertdritte", "hundert+dritte"),
+            ("tausendundeins", "tausend+und+eins"), ("zweiundsechziger", "zwei+und+sechziger"), ("hundertachte", "hundert+achte"), ("dreihundertfünfte", "drei+hundert+fünfte"),
+        ] {
+            assert_eq!(super::number_parts(w).unwrap().0, e, "{w}");
+        }
+        for w in ["achtung", "einheit", "zwanzig", "hundert", "tausende", "jahrhundert", "zweiundzwanzigjährig", "hunderttausende", "gesundheit", "rundzwanzig", "einhundertprozentig", "undzwanzig", "tausendfüßler"] {
+            assert_eq!(super::number_parts(w), None, "{w}");
+        }
+    }
+
     #[test]
     fn show() {
         for w in ["bundesregierung", "haus", "schule", "lesen", "entscheiden", "kindergarten", "information", "regierung", "spielen", "wasser", "sprechen", "machen", "zeitung", "freundlich", "verstehen"] {
@@ -2045,6 +2792,76 @@ mod tests {
             assert_eq!(super::reform_ss(keep), None, "{keep}");
         }
         assert_eq!(g.word("Fuß"), "fˈuːs");
+    }
+
+    #[test]
+    fn verbs_with_and_without_separable_prefix() {
+        let verbs = ["setzen", "stützen", "nehmen", "genommen", "schreiben", "geschrieben", "gehen", "bringen", "geben", "fahren", "leben", "sprechen", "holen", "armen", "unterstützen", "stütze", "werten", "bewerten", "ziehen", "stunden", "Stunde"];
+        let read = |w: &str| {
+            let l = w.to_lowercase();
+            super::inseparable(&l, l != w, &|x| verbs.contains(&x)).map(|(p, b)| format!("{p}|{b}"))
+        };
+        for (w, r) in [
+            ("übersetzen", "yːbɜ|setzen"), ("übersetzt", "yːbɜ|setzt"), ("Übersetzung", "yːbɜ|setzung"), ("Übersetzer", "yːbɜ|setzer"), ("unterstützen", "ʊntɜ|stützen"),
+            ("übernommen", "yːbɜ|nommen"), ("übernimmt", "yːbɜ|nimmt"), ("unterschrieb", "ʊntɜ|schrieb"), ("unterschriebene", "ʊntɜ|schriebene"), ("Überleben", "yːbɜ|leben"), ("Unterstützen", "ʊntɜ|stützen"),
+            ("widersprechen", "viːdɜ|sprechen"), ("wiederholen", "viːdɜ|holen"), ("umgeben", "ʊm|geben"), ("umgab", "ʊm|gab"), ("Umgehung", "ʊm|gehung"), ("unterbrach", "ʊntɜ|brach"), ("Übernachtung", "yːbɜ|nachtung"), ("Übermittlung", "yːbɜ|mittlung"), ("unterschied", "ʊntɜ|schied"), ("übergeben", "yːbɜ|geben"),
+        ] {
+            assert_eq!(read(w).as_deref(), Some(r), "{w}");
+        }
+        // separable, with ge or zu after the prefix, over another prefix, nouns and adjectives
+        for w in ["untergehen", "untergebracht", "untergegangen", "umgehen", "unterbringen", "unterzubringen", "wiedergeben", "umziehen", "umfahren", "überbewerten", "Überstunden", "übergroß", "überall", "unterhalb", "widerlich", "unterschiedlichen", "übergang"] {
+            assert_eq!(read(w), None, "{w}");
+        }
+        assert_eq!(super::orin("direktorin", "diːrˈɛktoːrɪn".into()), "diːrɛktˈoːrɪn");
+        let parts = |x: &[&str]| super::whole_parts(x.iter().map(|x| x.to_string()).collect()).map(|v| v.join("|"));
+        assert_eq!(parts(&["ketten", "schalt", "ungen"]).as_deref(), Some("ketten|schaltungen"));
+        assert_eq!(parts(&["verst", "opfung"]), None);
+        assert_eq!(parts(&["liefer", "ungen"]), None);
+        let ion = |x: &[&str]| super::ion_of_two(&x.iter().map(|x| x.to_string()).collect::<Vec<_>>(), &|x| matches!(x, "inter" | "radar" | "tele" | "not"));
+        assert!(!ion(&["inter", "aktion"]) && !ion(&["repa", "rationen"]) && ion(&["radar", "stationen"]) && ion(&["satelliten", "position"]) && ion(&["tages", "ration"]) && ion(&["not", "rationen"]) && ion(&["tele", "kommunikation"]) && !ion(&["tele", "vision"]) && !ion(&["prä", "disposition"]) && !ion(&["prä", "suppositionen"]));
+        assert_eq!(super::before_vowel("yːbɜ", "arbeiten"), "yːbər");
+        assert_eq!(super::plural("schaltungen"), Some((9, "ən")));
+        assert_eq!(super::plural("hindernisse"), Some((9, "ə")));
+        assert_eq!(super::plural("gezwungen"), None);
+        assert_eq!(super::final_a("Thema", "tˈeːmɑː"), "tˈeːma");
+        assert_eq!(super::final_a("da", "dˈɑː"), "dˈɑː");
+    }
+
+    /// The linking s after -ung, -tät closes the first part; a feminine and a derivation keep the reading of their base.
+    #[test]
+    fn suffixes_and_seams() {
+        let parts = |w: &str| super::split_fugen_s(w).map(|v| v.join("|"));
+        assert_eq!(parts("ordnungsamt").as_deref(), Some("ordnungs|amt"));
+        assert_eq!(parts("qualitätsanforderung").as_deref(), Some("qualitäts|anforderung"));
+        assert_eq!(parts("kartätsche"), None);
+        assert_eq!(parts("leistungsteil").as_deref(), Some("leistungs|teil"));
+        let listed = |x: &str| matches!(x, "linguist" | "biologe" | "schwanger" | "könig");
+        assert_eq!(super::feminine("biologin", &listed), Some(("biologe".to_string(), "ɪn")));
+        assert_eq!(super::feminine("königinnen", &listed), Some(("könig".to_string(), "ɪnən")));
+        assert_eq!(super::feminine("medizin", &listed), None);
+        assert_eq!(super::feminine("lehrstein", &listed), None);
+        assert_eq!(super::derived("schwangerschaft", &listed), Some(("schwanger", "ʃaft")));
+        for (b, p, r) in [("lehrer", "lˈeːrɜ", "lˈeːrərɪn"), ("könig", "kˈøːnɪç", "kˈøːnɪɡɪn"), ("freund", "frˈɔønt", "frˈɔøndɪn"), ("autor", "ˈaʊtoːɾ", "aʊtˈoːrɪn"), ("biologe", "biːoːlˈoːɡə", "biːoːlˈoːɡɪn")] {
+            assert_eq!(super::feminine_reading(b, p, "ɪn"), r);
+        }
+        for (w, p, r) in [
+            ("anlage", "ˈanlˌɑːʒə", "ˈanlˌɑːɡə"),
+            ("montage", "mɔntˈɑːʒə", "mɔntˈɑːʒə"),
+            ("vorschrift", "fˈɔɾʃrɪft", "fˈoːɾʃrɪft"),
+            ("vorteil", "fˈɔɾtaɪl", "fˈɔɾtaɪl"),
+            ("vierzig", "fˈiːɾtsɪç", "fˈɪɾtsɪç"),
+            ("viertausend", "fˈiːɾtaʊzənt", "fˈiːɾtaʊzənt"),
+            ("südafrika", "zˈyːdˌafriːka", "zˈyːtˌafriːka"),
+            ("süden", "zˈyːdən", "zˈyːdən"),
+            ("einkaufen", "ˈaɪŋkaʊfən", "ˈaɪnkaʊfən"),
+            ("halsentzündung", "hˈalsəntsˌʏndʊŋ", "hˈalsɛntsˌʏndʊŋ"),
+            ("wesentlich", "vˈeːzəntlɪç", "vˈeːzəntlɪç"),
+            ("einsturz", "ˈaɪnstʊɐts", "ˈaɪnʃtʊɐts"),
+            ("einstmals", "ˈaɪnstmɑːls", "ˈaɪnstmɑːls"),
+            ("werkzeugkiste", "vˈɛɾktsɔøɡkˌɪstə", "vˈɛɾktsɔøkkˌɪstə"),
+        ] {
+            assert_eq!(super::morphemes(w, p.to_string()), r, "{w}");
+        }
     }
 
     /// Compounds split on the hand-written stem list: each part keeps its own st/sp, final devoicing
@@ -2083,7 +2900,7 @@ mod tests {
         assert_eq!(super::split_compound("buntsandsteinbruch").map(|v| v[0].clone()), Some("bunt".to_string()));
         for (w, p) in [
             ("holzstuhl", "hˈɔltsʃtˌuːl"),
-            ("gartenstuhl", "ɡˈɑːɾtənʃtˌuːl"),
+            ("gartenstuhl", "ɡˈaɾtənʃtˌuːl"),
             ("tagesspiegel", "tˈɑːɡəsʃpˌiːɡəl"),
             ("rindsbraten", "rˈɪntsbɾˌɑːtən"),
             ("achtzehn", "ˈaxtsˌeːn"),
@@ -2148,4 +2965,54 @@ mod tests {
             assert_eq!(super::OVERRIDE[k].1, p, "{w}");
         }
     }
+
+    /// Loan suffix stress (Duden pronunciation rules), also under inflectional endings and the feminine -in;
+    /// -tor/-sor on the syllable before, -toren on the o; unlisted -ik on the syllable before; -isch likewise.
+    #[test]
+    fn loan_suffix_stress() {
+        for (w, p) in [
+            ("studierte", "ʃtuːdˈiːɾtə"),
+            ("elemente", "eːleːmˈɛntə"),
+            ("konferenzen", "kɔnfeːrˈɛntsən"),
+            ("nervöse", "nɛɾfˈøːzə"),
+            ("universitäten", "uːniːfɛɾziːtˈɛːtən"),
+            ("direktor", "diːrˈɛktoːɾ"),
+            ("direktoren", "diːrɛktˈoːrən"),
+            ("maschine", "maʃˈiːnə"),
+            ("kolonien", "koːloːnˈiːən"),
+            // -ien without a stem syllable before it is native (schien), also under a prefix
+            ("schien", "ʃˈiːn"),
+            ("geschienen", "ɡəʃˈiːnən"),
+        ] {
+            assert_eq!(rules(w), p, "{w}");
+        }
+        // stress position only for the rest
+        let stressed = |w: &str| rules(w).split('ˈ').nth(1).map(|x| x.chars().take(2).collect::<String>()).unwrap_or_default();
+        assert!(stressed("pianistin").starts_with('ɪ'), "{}", rules("pianistin"));
+        assert!(stressed("elektronik").starts_with("oː"), "{}", rules("elektronik"));
+        assert!(stressed("historische").starts_with("oː"), "{}", rules("historische"));
+        assert!(rules("regnerisch").starts_with("rˈ"), "{}", rules("regnerisch"));
+    }
+
+    /// Two-syllable particles keep their stress; the rest keeps its own prefixes; t|sch across a boundary is not
+    /// the affricate; st/sp open every compound part; rh-, sph-, -eau, jou- in loans; acronyms spelled.
+    #[test]
+    fn particles_seams_loans() {
+        assert_eq!(rules("zurückgeben"), "tsuːrˈʏkɡˌeːbən");
+        assert_eq!(rules("hergestellt"), "hˈeːɾɡəʃtˌɛlt");
+        for w in ["gutschein", "zeitschrift", "entschuldigen", "nachtschicht"] {
+            let p = rules(w);
+            assert!(!crate::fold::fold(&p).contains('ʧ'), "{w} {p}");
+        }
+        assert!(crate::fold::fold(&rules("deutsche")).contains('ʧ'));
+        assert!(rules("schirmständer").contains("ʃtˌɛ"), "{}", rules("schirmständer"));
+        assert!(rules("rhetorik").starts_with("reː"));
+        assert!(rules("sphäre").starts_with("sf"));
+        assert!(rules("niveau").ends_with("ˈoː"));
+        assert!(rules("journal").starts_with('ʒ'));
+        for (a, sp) in [("ARD", true), ("FAA", true), ("BMW", true), ("NATO", false), ("UNO", false)] {
+            assert_eq!(super::spelled_acronym(a), sp, "{a}");
+        }
+    }
+
 }

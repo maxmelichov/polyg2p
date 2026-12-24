@@ -1,0 +1,55 @@
+# Indonesian (id). `{}` = place of the number. CLDR = CLDR 48 id.xml; idwiki = Indonesian Wikipedia (articles named, and the first part of the dump 2026-12).
+pm	plus minus		CLDR annotation plus-minus; idwiki "plus minus"
+ge	lebih besar dari atau sama dengan		idwiki "lebih besar dari atau sama dengan E"; Pertidaksamaan "lebih besar atau sama dengan"; CLDR annotation
+le	kurang dari atau sama dengan		idwiki; CLDR annotation
+gt	lebih besar dari	also lebih dari	idwiki Pertidaksamaan; CLDR annotation lebih dari
+lt	kurang dari		idwiki Pertidaksamaan; CLDR annotation
+ne	tidak sama dengan		CLDR annotation
+approx	sekitar	before the number	idwiki "sekitar 220 juta"
+times	kali		CLDR annotation (perkalian)
+times_dim	kali		CLDR annotation (perkalian)
+div	dibagi		CLDR annotation (pembagian)
+eq	sama dengan		CLDR annotation
+plus	plus		CLDR annotation
+minus	minus		idwiki "minus 4 °C"
+hash	nomor		idwiki "nomor 116 dari 180 negara"; Tanda pagar "tanda nomor"
+percent	persen		CLDR units
+permille	permil		CLDR units; idwiki Permil
+degc	derajat Celsius		CLDR units
+degf	derajat Fahrenheit		CLDR units
+deg	derajat		CLDR units
+at	et	both are heard	CLDR annotation tanda et
+amp	dan		program
+slash	garis miring	in src/codes.rs already	CLDR annotation; idwiki
+underscore	garis bawah	in src/codes.rs already	CLDR annotation
+dot	titik		CLDR annotation
+dash	-	silent; strip when it must be said	
+colon_scale	banding		ordinary usage
+colon_score	-	the two numbers alone; no source for a word	idwiki "skor 4-0" (no word written)
+range	{} sampai {}	also hingga	idwiki "dari 3.300 sampai 49.000"
+range_date	dari {} sampai {}		idwiki
+sq2	meter persegi		CLDR units
+cube	meter kubik		CLDR units
+decimal	koma		CLDR numbers id: decimal ","
+thousands	.		CLDR numbers id
+date_order	dmy		CLDR dates id
+date_form	{d} {month}[ {year}]	right with a year	CLDR dates id
+months	Januari;Februari;Maret;April;Mei;Juni;Juli;Agustus;September;Oktober;November;Desember		CLDR dates id
+weekdays	Sen=Senin;Sel=Selasa;Rab=Rabu;Kam=Kamis;Jum=Jumat;Sab=Sabtu;Min=Minggu		CLDR dates id
+time_full	pukul {h}		idwiki
+time_form	pukul {h} {m}		idwiki "pukul 15.00–18.00 WITA"; CLDR times HH.mm
+time_zero	nol {m}		program
+hour_word	WIB;WITA;WIT	time zones after the time	idwiki "15.00–18.00 WITA"
+duration_form	{h} jam {m} menit		CLDR units id
+half	setengah		program
+quarter	seperempat		program
+threequarter	tiga perempat		program
+number_abbr	No.=nomor		program
+abbr	SM=sebelum Masehi	M alone is not read: it is Masehi after a year and juta after a sum	CLDR eras id
+million_abbr	bn=miliar;M=juta	in Indonesian text M can also stand for miliar	CLDR numbers id (long)
+ext_said	unknown		
+range_cue	halaman;bab;nomor;pasal;ayat		ordinary words of the language
+ratio_cue	skala;rasio;perbandingan		idwiki "rasio 16:9"
+date_cue	tanggal;tgl;pada		idwiki
+time_cue	pukul;jam		idwiki "pukul 10.00"
+section	paragraf	the word for § before a number	CLDR annotations id

@@ -1,0 +1,93 @@
+// Ajyíninka Apurucayali (Axininca; Peru) in the official alphabet of 2019 (a ch e g i j k m n ñ o p r s sh t th ts ty tz w y): ch = [t͡ʃʰ], ty = [t͡ʃ], jy = [ç] (the name Ajyíninka;
+// other varieties have sh there); three vowels a i o, e only in loans; w = [β] before i and e.
+// Doubled vowels are long; py ky my ry wy = palatalised before a vowel; g = [ɰ], j = [h], tz = [t͡s] and ts = [t͡sʰ], th = [tʰ]. n is [ŋ] before k. v b (older texts) are read as w.
+// Stress is not written; the sources read do not state its rule: no mark.
+// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Asheninka" (alphabet, RM 199-2019-MINEDU), one for this and the
+// neighbouring varieties; es.wikipedia "Idioma ashéninka" and Wikipedia "Axininca language" (sounds after Payne 1981 and Payne, Payne and Sánchez:
+// [tʰ t͡sʰ t͡ʃ t͡ʃʰ ç ɰ], three vowels, length); ch ty tz ts th as in cpu.rules (the Pichis variety, after J. Payne).
+// Numbers: as the New Testament in this language writes them in words (as Matthew 6:24, 12:40, Galatians 1:18; https://ebible.org/details.php?id=cpcNT), put
+// together by the same pattern. Larger numbers stand there in figures; they are read in Spanish, which is our choice.
+// u stands in Spanish names only and is read o.
+name = Ajyíninka Apurucayali
+alias = axininca asheninka-apurucayali cpc-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > o
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈo
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃʰ
+d > d
+f > f
+g > ɰ
+h > h
+j > h
+jy > ç / _{v}
+k > k
+ky > kʲ / _{v}
+l > l
+m > m
+my > mʲ / _{v}
+n > n
+ñ > ɲ
+p > p
+py > pʲ / _{v}
+qu > k / _[ei]
+q > k
+r > ɾ
+ry > ɾʲ / _{v}
+s > s
+sh > ʃ
+t > t
+th > tʰ
+ts > t͡sʰ
+ty > t͡ʃ
+tz > t͡s
+v > w
+vy > βʲ / _{v}
+w > w
+w > β / _[eiéí]
+wy > βʲ / _{v}
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _k | _kʲ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: apaani
+2: apiti
+3: mawa
+4: =%none=

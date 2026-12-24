@@ -1,0 +1,54 @@
+# Lao (lo). `{}` = place of the number. CLDR = CLDR 48 lo.xml; lowiki = Lao Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	ບວກ ລົບ		CLDR annotation
+ge	ໃຫຍ່ກວ່າ ຫຼື ເທົ່າກັບ	as gt	CLDR annotation
+le	ນ້ອຍກວ່າ ຫຼື ເທົ່າກັບ		CLDR annotation
+gt	ໃຫຍ່ກວ່າ	with quantities ຫຼາຍກວ່າ	CLDR annotation
+lt	ນ້ອຍກວ່າ		CLDR annotation
+ne	ບໍ່ເທົ່າກັບ		CLDR annotation
+approx	ປະມານ	before the number	lowiki "ປະມານ 300,000"
+times	ຄູນ		program
+times_dim	ຄູນ	no example with the word found: doubtful	program
+div	ຫານ		program
+eq	ເທົ່າກັບ		program
+plus	ບວກ		program
+minus	ລົບ		CLDR annotation ບວກລົບ
+hash	ໝາຍເລກ		lowiki "ໝາຍເລກ 13"
+percent	ເປີເຊັນ		program
+permille	ຕໍ່ພັນ		CLDR units lo
+degc	ອົງສາເຊວຊຽສ		CLDR units lo
+degf	ອົງສາຟາເຣນຮາຍ		CLDR units lo
+deg	ອົງສາ		lowiki "90 ອົງສາ"; CLDR units lo
+at	ແອັດ		program
+amp	ແລະ		program
+slash	unknown	CLDR describes the sign	
+underscore	ຂີດກ້ອງ	from the annotation ໝາຍຂີດກ້ອງ	CLDR annotation
+dot	ຈຸດ		program
+dash	-	silent	
+colon_scale	ຕໍ່	word from the unit "per thousand": doubtful	CLDR units lo ຕໍ່ພັນ
+colon_score	-	the two numbers alone; no source for a word	
+range	{} ຫາ {}		lowiki "1763 ຫາ 1769"
+range_date	{} ຫາ {}		lowiki "1763 ຫາ 1769"
+sq2	ຕາແມັດ		program
+cube	ແມັດກ້ອນ		program
+decimal	ຈຸດ		program
+thousands	.		CLDR numbers lo
+date_order	dmy		CLDR dates lo
+date_form	{d} {month}[ {year}]		CLDR dates lo
+months	ມັງກອນ;ກຸມພາ;ມີນາ;ເມສາ;ພຶດສະພາ;ມິຖຸນາ;ກໍລະກົດ;ສິງຫາ;ກັນຍາ;ຕຸລາ;ພະຈິກ;ທັນວາ		CLDR dates lo
+weekdays	ຈັນ=ວັນຈັນ;ອັງຄານ=ວັນອັງຄານ;ພຸດ=ວັນພຸດ;ພະຫັດ=ວັນພະຫັດ;ສຸກ=ວັນສຸກ;ເສົາ=ວັນເສົາ;ອາທິດ=ວັນອາທິດ		CLDR dates lo
+time_full	{h} ໂມງ		lowiki "07 ໂມງ 30 ນາທີ"
+time_form	{h} ໂມງ {m} ນາທີ		lowiki "07 ໂມງ 30 ນາທີ"
+time_zero	unknown		
+hour_word	ໂມງ		lowiki "07 ໂມງ 30 ນາທີ"
+duration_form	{h} ຊົ່ວໂມງ {m} ນາທີ	plural of the units	CLDR units lo
+half	ເຄິ່ງ		program
+quarter	unknown		
+threequarter	unknown		
+number_abbr	-	ເລກທີ, ໝາຍເລກ are written in full	
+abbr	ກ່ອນ ຄ.ສ.=ກ່ອນຄຣິດສັກກະລາດ;ຄ.ສ.=ຄຣິດສັກກະລາດ;ກ.ມ.=ກິໂລແມັດ;ກມ=ກິໂລແມັດ		CLDR eras, units lo
+million_abbr	bn=ຕື້;M=ລ້ານ		lowiki "5.722 ຕື້ກີບ"; CLDR numbers lo (long) for ລ້ານ
+ext_said	unknown		
+range_cue	ໜ້າ;ບົດ;ຂໍ້		ordinary word of the language
+ratio_cue	ອັດຕາສ່ວນ;ສັດສ່ວນ		lowiki "ອັດຕາສ່ວນ"
+date_cue	ວັນທີ		ordinary word of the language
+time_cue	ເວລາ		lowiki "ໃນເວລາ 07 ໂມງ"

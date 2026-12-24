@@ -1,0 +1,125 @@
+// Hadiyya (Hadiyyisa; Hadiya Zone, Ethiopia) in the official Latin orthography.
+// Sources, read 2026-12-23: https://ru.wikipedia.org/wiki/Хадия_(язык): the alphabet with a sound for every letter: c x q ph ts are the ejectives t͡ʃʼ tʼ kʼ pʼ sʼ. https://en.wikipedia.org/wiki/Hadiyya_language: the same alphabet with example words, the consonants, five vowels, short and long; consonants can be long.
+// p, v, ny, ts and zh stand in borrowed words only. ʼm ʼn ʼl are glottal stop and consonant. Doubled digraphs are read long (cch, shsh).
+// Ethiopic letters, which older and religious books use, are not read here: the page has only the general table of the script, whose first and sixth order (ə, ɨ) are vowels Hadiyya has not.
+// Not in the spelling: the pitch accent.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Hadiyya.htm (G. Hudson, D. Hankore), in IPA there, spelled with the alphabet here: 1 to 29, the tens, 100, 200, 1000,
+// 2000. That the unit follows the word of the ten up to 99 is said in the English article. Above 100 the parts are set side by side, and 300 and more have the counting word: our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Hadiyya
+alias = hadiya hadiyyisa hadya
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+typed = 7:ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[map]
+ʼ > ʔ
+ʼʼ > ʔː
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+ts > sʼ
+tsts > sʼː
+tts > sʼː
+
+[stress]
+none
+
+[num]
+1: mato
+2: lamo
+3: saso
+4: sooro
+5: onto
+6: loho
+7: lamara
+8: sadeento
+9: honso
+10: tommo[ >>]
+20: lamiyye[ >>]
+30: sade[ >>]
+40: sore[ >>]
+50: ontayye[ >>]
+60: lahayye[ >>]
+70: lamarayye[ >>]
+80: sadeentayye[ >>]
+90: honsayye[ >>]
+100: xibe[ >>]
+200: lamxibe[ >>]
+300: << xibe[ >>]
+1000: kuma[ >>]
+2000: lamkuma[ >>]
+3000: << kuma[ >>]

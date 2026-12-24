@@ -1,0 +1,120 @@
+// Barasana-Eduria, Southern Barasano (Vaupés, Colombia).
+// Letters: s = [t͡s], ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], v = [w] (vãme is wãmẽ in the numeral page); b d g begin with a slight nasal before oral vowels: [mb nd ŋɡ]; r = [ɾ], like l at the start of a word before i o, nearer n after a nasal vowel; tilde = nasal.
+// Hidden: nasality runs from its first vowel to the end of the word except over some endings; tone or stress is not written.
+// Source: how the letters sound, in Barasano texts of 1974: https://archive.org/details/rosettaproject_bsn_ortho-1. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Barasano.htm: 1 to 5; "they also used Spanish
+// numerals after five".
+name = Barasana
+alias = barasano eduria
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+M = a e i o u ɨ
+N = ã ẽ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+[ɨʉ] > ʉ
+
+[map]
+a > a
+á > a
+ã > ã
+ã́ > ã
+e > e
+é > e
+ẽ > ẽ
+ẽ́ > ẽ
+i > i
+í > i
+ĩ > ĩ
+ĩ́ > ĩ
+o > o
+ó > o
+õ > õ
+ṍ > õ
+u > u
+ú > u
+ũ > ũ
+ṹ > ũ
+ʉ > ɨ
+ʉ́ > ɨ
+ʉ̃ > ɨ̃
+ʉ̃́ > ɨ̃
+p > p
+t > t
+c > k
+c > s / _[eiéí]
+k > k
+qu > k / _[eiéíẽĩ]
+g > ŋɡ
+gu > ŋɡ / _[eiéí]
+j > h
+w > w
+y > j
+m > m
+n > n
+ñ > ɲ
+b > mb
+d > nd
+s > t͡s
+g > ŋ / _[ãẽĩõũ]
+g > ŋ / _ʉ̃
+ng > ŋɡ
+nd > nd
+mb > mb
+h > h
+v > w
+r > ɾ
+r > ɺ / #_[ioíó]
+ʼ > 0
+- > 0
+// letters of Spanish names
+f > f
+l > l
+ll > j
+q > k
+x > ks
+z > s
+â > a
+à > a
+ä > a
+ê > e
+è > e
+ô > o
+ò > o
+ö > o
+ü > u
+
+[post]
+// m n ñ are the b d y of nasal words
+{M} > {N} / [mnɲ]_
+
+[stress]
+none
+
+[num]
+%card
+1: cojo
+2: jʉa
+3: idia
+4: babari
+5: cojomocõrõ
+[words]
+// Spanish "and"
+y i
+// Spanish words of the signs, American sounds; the letters es keep them apart from words of the language
+esciento sjento
+espor poɾ
+
+[symbols]
+% = espor esciento

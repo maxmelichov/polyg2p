@@ -1,0 +1,20 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/or.tsv; number words: data/rules/or.rules)
+1	7 + 8 = 15	ସାତ ଯୁକ୍ତ ଆଠ ସମାନ ପନ୍ଦର	rows plus eq
+1	25%	ପଚିଶ ପ୍ରତିଶତ	rows percent
+1	50%	ପଚାଶ ପ୍ରତିଶତ	rows percent
+1	20 ± 3	କୋଡ଼ିଏ ପ୍ଲସ୍ ବିଯୁକ୍ତ ତିନି	rows pm
+1	25 < 12	ପଚିଶ ବାର ଅପେକ୍ଷା କମ୍	rows lt
+1	25 > 5	ପଚିଶ ପାଞ୍ଚ ଠାରୁ ବଡ	rows gt
+1	5 × 3	ପାଞ୍ଚ ଗୁଣନ ତିନି	rows times
+1	15 ÷ 3	ପନ୍ଦର ହରଣ ତିନି	rows div
+1	#7	ସଂଖ୍ୟା ସାତ	rows hash
+1	3 & 5	ତିନି ଓ ପାଞ୍ଚ	rows amp
+2	03/15/2026	ପନ୍ଦର ମାର୍ଚ୍ଚ ଦୁଇ ହଜାର ଛବିଶ	rows date_order date_form months
+2	12/25	ପଚିଶ ଡିସେମ୍ବର	rows date_order date_form months
+2	01/18	ଅଠର ଜାନୁଆରୀ	rows date_order date_form months
+2	07/20/1998	କୋଡ଼ିଏ ଜୁଲାଇ ଏକ ହଜାର ନଅ ଶହ ଅଠାନବେ	rows date_order date_form months
+4	3.5	ତିନି ଦଶମିକ ପାଞ୍ଚ	rows decimal
+4	12.7	ବାର ଦଶମିକ ସାତ	rows decimal
+9	3bn	ତିନି ଶହକୋଟି	rows million_abbr
+9	5 €	ପାଞ୍ଚ ୟୁରୋ	rows eur
+9	8 €	ଆଠ ୟୁରୋ	rows eur

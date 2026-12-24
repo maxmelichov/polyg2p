@@ -1,0 +1,132 @@
+// Lendu (Bbadha; Ituri, DR Congo).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Lendu", kept by the Rosetta Project, https://archive.org/details/rosettaproject_led_ortho-1: every letter with its sound. ɨ is i and i is ɪ, ø ʊ, e o ɛ ɔ, ʉ the middle vowel (the sign there is ɵ; ə as in https://en.wikipedia.org/wiki/ISO_639:led); bb dd ɓ ɗ; 'b d' d'y are "ʔp ʔt ʔc", written ʔp ʔt ʔc here; dy ʄ; th dh θ ð, j ʒ, dj d͡ʒ.
+// High, low and rising tone are marked ´ ` ˇ, middle tone is not; as many texts have no marks, no sign is shown for a vowel without one.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lendu.htm (C. Kutsch Lojenga; the count in tens by N. M. Mpanzu), in the spelling of this page: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Lendu
+alias = bbadha baledha kilendu batha
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[’ʻ‘ꞌ`´'] > ʼ
+
+[map]
+a > a
+b > b
+ʼb > ʔp
+bʼ > ʔp
+bb > ɓ
+ch > t͡ʃ
+d > d
+dʼ > ʔt
+dʼy > ʔc
+dd > ɗ
+dh > ð
+dj > d͡ʒ
+dy > ʄ
+dz > d͡z
+e > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+hw > hʷ
+i > ɪ
+ɨ > i
+j > ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngb > ŋɡ͡b
+nj > nd͡ʒ
+ny > ɲ
+nz > nd͡z
+o > ɔ
+ø > ʊ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+th > θ
+ts > t͡s
+u > u
+ʉ > ə
+v > v
+w > w
+ʼw > ʔw
+y > j
+z > z
+ʼ > ʔ
+á > a˥
+à > a˩
+ǎ > a˩˥
+é > ɛ˥
+è > ɛ˩
+ě > ɛ˩˥
+í > ɪ˥
+ì > ɪ˩
+ǐ > ɪ˩˥
+ɨ́ > i˥
+ɨ̀ > i˩
+ɨ̌ > i˩˥
+ó > ɔ˥
+ò > ɔ˩
+ǒ > ɔ˩˥
+ǿ > ʊ˥
+ø̀ > ʊ˩
+ø̌ > ʊ˩˥
+ú > u˥
+ù > u˩
+ǔ > u˩˥
+ʉ́ > ə˥
+ʉ̀ > ə˩
+ʉ̌ > ə˩˥
+
+[stress]
+none
+
+[num]
+%spellout
+1: ddɨ
+2: aro
+3: gbo
+4: tho
+5: mbʉ
+6: aza
+7: arøgbo
+8: arø
+9: ddredhɨ
+10: ddre
+11: ddre ndidjo >%r>
+20: dredrenga <<[ ndidjo >%r>]
+100: mia <<[ ndidjo >%r>]
+1000: lufu <<[ ndidjo >%r>]
+10001: =%none=
+11000/1000: lufu <<
+%r
+1: ddɨrina
+2: arorina
+3: gborina
+4: thorina
+5: mbʉrina
+6: azarina
+7: arøgborina
+8: arørina
+9: ddredhɨrina
+10: =%spellout=

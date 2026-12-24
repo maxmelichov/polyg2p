@@ -1,0 +1,154 @@
+// Nande (Kinande, Olhuyira; Beni and Lubero, DR Congo).
+// Source, read 2026-12-24: N. M. Mutaka, Kinande: A Grammar Sketch, https://afranaphproject.afranaphdatabase.com/images/stories/downloads/casefiles/KinandeGS.pdf: the letters whose sound is not that of the letter: b is the fricative, bh b,
+// g the fricative (g only after a nasal), t alveolar, th dental, lh the flap before a o u, l the same flap before e and i, ny. Nine vowels: i̧ u̧ (tense) against i u, and e o, which are ɛ ɔ but e o when i̧ or u̧ follows in the word.
+// https://en.wikipedia.org/wiki/Nande_language names the sounds: β ɣ, ɾ for the flap, t͡s, ɪ ʊ for plain i u. The alphabet with i̧ u̧ ts: https://fr.wikipedia.org/wiki/Kinande. į ų are read as i̧ u̧. c j sh are found in loans only. gh tsh kh of the everyday spelling (proverbs on that English page) are read ɣ t͡ʃ k: our reading.
+// Tone: ´ high, ^ falling, ˇ rising; low has no mark and is not shown. The long vowel of the syllable before the last is left to the reader: it depends on the phrase.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nande.htm (N. M. Mutaka): 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 are built like 30 to 90 and what follows a hundred or a thousand like 11: our guess. From 3000 on numbers are read in French.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Nande
+alias = kinande yira olhuyira ndandi
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+F = e i į
+I = į ų
+L = a b c d e f g h i j k l m n ŋ o p r s t u v w y z 1 2 3 4
+
+[pre]
+[’ʼ‘ʻꞌ`´'] > 0
+í̧ > į1
+į́ > į1
+ì̧ > į2
+į̀ > į2
+î̧ > į3
+į̂ > į3
+ǐ̧ > į4
+į̌ > į4
+ú̧ > ų1
+ų́ > ų1
+ù̧ > ų2
+ų̀ > ų2
+û̧ > ų3
+ų̂ > ų3
+ǔ̧ > ų4
+ų̌ > ų4
+i̧ > į
+u̧ > ų
+á > a1
+à > a2
+â > a3
+ǎ > a4
+é > e1
+è > e2
+ê > e3
+ě > e4
+í > i1
+ì > i2
+î > i3
+ǐ > i4
+ó > o1
+ò > o2
+ô > o3
+ǒ > o4
+ú > u1
+ù > u2
+û > u3
+ǔ > u4
+į́ > į1
+į̀ > į2
+į̂ > į3
+į̌ > į4
+ų́ > ų1
+ų̀ > ų2
+ų̂ > ų3
+ų̌ > ų4
+́ > 1
+̀ > 2
+̂ > 3
+̌ > 4
+
+[map]
+a > a
+i > ɪ
+u > ʊ
+i̧ > i
+u̧ > u
+į > i
+ų > u
+e > ɛ
+e > e / _{L}*{I}
+o > ɔ
+o > o / _{L}*{I}
+1 > ˥
+2 > ˩
+3 > ˥˩
+4 > ˩˥
+b > β
+bh > b
+mb > mb
+bb > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɣ
+gh > ɣ
+ng > ŋɡ
+h > h
+j > d͡ʒ
+k > k
+kh > k
+l > l
+l > ɾ / _[1234]?{F}
+lh > ɾ
+m > m
+n > n
+n > ŋ / _k
+ny > ɲ
+ŋ > ŋ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+th > t̪
+ts > t͡s
+tsh > t͡ʃ
+v > v
+w > w
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: ekíguma
+2: ébibiri
+3: ébisátu
+4: ebhíni
+5: ébitánu
+6: éndatu
+7: erirínda
+8: omúnani
+9: omwénda
+10: eríkúmi[ n’>>]
+20/10: amákumi <%m<[ n’>>]
+100: erigána[ n’>>]
+200/100: amagan’ <%m<[ n’>>]
+1000: olufu[ n’>>]
+2000: ólufu ibiri[ n’>>]
+3000: =%none=
+%m
+2: abiri
+3: asátu
+4: áni
+5: atánu
+6: ndatu
+7: irínda
+8: múnani
+9: mwénda

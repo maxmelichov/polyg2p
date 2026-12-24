@@ -1,0 +1,128 @@
+// Guambiano, Misak (Namtrik, Wampi-misamera-wam; Cauca, Colombia). Two spellings are read: the present one, one letter for one phoneme (p t k tr ts ch s sr sh m n ñ l ll r w y, a e i
+// ø u; ø also typed ɵ ѳ), and the one of printed texts, which writes the voiced variants (b d g gu, rr for the voiced tr).
+// tr = [ʈ͡ʂ], sr = [ʂ], sh = [ʃ], ts = [t͡s], ll = [ʎ], ø = [ə], kw and cu gu before a = [kʷ ɡʷ].
+// The voiceless letters p t k tr ch ts are voiced after a nasal; p k tr ch are voiced fricatives between vowels, p k voiceless ones at the end of a word, where r is voiceless.
+// k is palatal before i and e. [t] between vowels stays. The spelling hides these variants and the stress, for which no rule was found: only a written accent is marked.
+// Sources: es.wikipedia "Idioma guambiano" (letters with sounds, variants by position); T. Branks and J. Branks, "Fonología del guambiano" (Sistemas fonológicos de idiomas
+// colombianos 2, 1973; in Spanish: chapter 9, the older spelling, https://archive.org/details/rosettaproject_gum_ortho-1); Wikipedia "Guambiano language" ([ə]).
+// Numbers: 1 to 5 before a noun, and Spanish from 6 on, after T. Branks in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Guambiano").
+// 0 and the numbers above 5 are read in Spanish; this is our choice, no source for the language says so.
+name = Guambiano
+alias = misak namtrik gum-co
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+
+[classes]
+V = a e i ə u ˈa ˈe ˈi ˈə ˈu o ˈo
+N = m n ɲ
+
+[pre]
+[ɵѳʘ] > ø
+cu > k / _[eiéí]
+c > k / _[aoøuáóú]~#
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ø > ə
+ǿ > ˈə
+b > b
+bb > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+cch > t͡ʃ
+cu > kʷ / _[aá]
+d > d
+f > f
+g > ɡ
+gu > ɣ / [aeiouøáéíóúǿ]_[eiéí]
+gu > ɡ / _[eiéí]
+gu > ɡʷ / _[aá]
+gw > ɡʷ
+h > h
+j > h
+k > k
+ku > kʷ / _[aá]
+kw > kʷ
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+q > k
+r > ɾ
+rr > ʐ
+rr > ɖ͡ʐ / n_ | m_ | #_
+s > s
+sh > ʃ
+sr > ʂ
+š > ʂ
+t > t
+tr > ʈ͡ʂ
+ts > t͡s
+v > b
+w > w
+x > ks
+y > j
+z > s
+zh > ʒ
+' > 0
+’ > 0
+- > 0
+// variants by position; a doubled letter is one that does not change (the Spanish number words below are written so)
+b > β / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+b > ɸ / _#
+g > ɣ / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+g > x / _#
+p > b / [nmñ]_
+p > β / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+p > ɸ / _#
+pp > p
+t > d / [nmñ]_
+tt > t
+ttr > tɾ
+k > ɡ / [nmñ]_
+k > ɣ / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+k > x / _#
+kk > k
+kku > kw / _[aá]
+kw > ɡʷ / [nmñ]_
+ch > d͡ʒ / [nmñ]_
+ch > ʒ / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+tr > ɖ͡ʐ / [nmñ]_
+tr > ʐ / [aeiouøáéíóúǿ]_[aeiouøáéíóúǿ]
+ts > d͡z / [nmñ]_
+
+[post]
+n > m / _(b|p)
+k > kʲ / _(e|i|ˈe|ˈi)
+ɾ > r̥ / _#
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: kan
+2: pa
+3: pøn
+4: pip
+5: tratrø
+6: =%none=

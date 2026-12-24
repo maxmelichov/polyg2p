@@ -1,0 +1,9 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	nda		data/rules/ses.rules
+date_order	dmy		CLDR 50 common/main/ses.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/ses.xml
+months	Žanwiye;Feewiriye;Marsi;Awiril;Me;Žuweŋ;Žuyye;Ut;Sektanbur;Oktoobur;Noowanbur;Deesanbur		CLDR 50 common/main/ses.xml
+weekdays	Ati=Atinni;Ata=Atalaata;Ala=Alarba;Alm=Alhamiisa;Alz=Alzuma;Asi=Asibti;Alh=Alhadi		CLDR 50 common/main/ses.xml
+usd	Ameriki Dollar		CLDR 50 common/main/ses.xml
+eur	Eero		CLDR 50 common/main/ses.xml
+gbp	Britin Pund		CLDR 50 common/main/ses.xml

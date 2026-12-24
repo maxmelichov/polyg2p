@@ -1,0 +1,236 @@
+// Bokobaru (Zogbẽ, Kaiama Busa; Nigeria, Benin).
+// Sources: Wikipedia "Busa language (Mande)" (the page covers Busa and Bokobaru: sounds with their letters, 7 vowels, "length is represented with a double vowel and everything else is
+// written the way it is in the IPA"; tilde nasal; prenasalised mb nd ng nz); French Wikipedia "Alphabet des langues nationales (Bénin)" (Boo: tone acute high, grave low;
+// tilde with a tone mark; ↄ is a printed form of ɔ).
+// The apostrophe between vowels is a glottal stop (awɛɛ'aagↄ̃; the numeral list has ʔ there). r is ɾ. ny is n and y. c j x occur in names only.
+// Tone (three levels) is written on some words: a mark is read, a syllable without one gets no sign.
+// Numbers: R. Jones in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bokobaru", by twenties with subtraction (19 "twenty less one"). From 31 on units are added with awɛɛ
+// as after 20, without subtraction. Thousands with the Fula loan bↄrↄ; the list has waa sↄↄro (five two hundreds) as well.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Bokobaru
+alias = bokobaru zogbe busa-bokobaru
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 3 4 5
+TL = ˥ ˩ ˩˥ ˥˩
+O = a e ɛ i o ɔ u aː eː ɛː iː oː ɔː uː
+Q = ã ẽ ɛ̃ ĩ õ ɔ̃ ũ ãː ẽː ɛ̃ː ĩː õː ɔ̃ː ũː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’ʼ‘ꞌ] > '
+- > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+ã > aN
+ẫ > aN5
+é > e1
+è > e3
+ě > e4
+ê > e5
+ẽ > eN
+ễ > eN5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ĩ > iN
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+õ > oN
+ỗ > oN5
+ṍ > oN1
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ũ > uN
+ṹ > uN1
+ń > n1
+ǹ > n3
+ň > n4
+ñ > nN
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+̃ > N
+1N > N1
+3N > N3
+4N > N4
+5N > N5
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+NN > N
+N1N > N1
+N3N > N3
+N4N > N4
+N5N > N5
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+' > ʔ
+' > 0 / #_ | _#
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+q > k
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+m > m̩ / _{T}
+n > n̩ / _{T}
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[clitics]
+// a word of one letter, also at the start of a sentence: not the name of the letter
+n
+
+[num]
+%card
+1: do
+2: plaa
+3: aagↄ̃
+4: siigↄ̃
+5: sↄↄro
+6: swɛɛdo
+7: swɛɛplaa
+8: sↄraagↄ̃
+9: kɛ̃ndo
+10: kuri
+11: kuri awɛɛ>%q>
+14: gɛ̃ro do sai
+15: gɛ̃ro
+16: gɛ̃ro awɛɛdo
+17: gɛ̃ro awɛɛplaa
+18: gɛ̃ro plaa sai
+19: baro do sai
+20: baro
+21: baro awɛɛ>%q>
+25: barasↄↄro
+26: barasↄↄro awɛɛdo
+27: barasↄↄro awɛɛplaa
+28: barakuri plaa sai
+29: barakuri do sai
+30: barakuri[ awɛɛ>%q>]
+40/20: ba<<[>%r>]
+200/200: waa <<[ >%s>]
+1000: bↄrↄ <<[ >%s>]
+%q
+1: do
+2: plaa
+3: ʼaagↄ̃
+4: =%card=
+%r
+1: ' awɛɛ=%q=
+10: kuri[ awɛɛ>%q>]
+%s
+1: awɛɛ=%q=
+10: =%card=
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

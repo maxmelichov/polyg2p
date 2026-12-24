@@ -1,0 +1,110 @@
+// Enlhet (Enlhet Norte, Northern Lengua; Paraguayan Chaco), in the spelling of E. Unruh and H. Kalisch, the alphabet of its schools.
+// Sources: E. Unruh and H. Kalisch, "Escribir en Idioma Enlhet para Hacer Crecer lo Propio" (table of the 22 sounds with IPA and letters; old and new
+// spelling); the same, "Enlhet-Enenlhet. Una familia lingüística chaqueña" (2003, letters); Wikipedia "Enlhet language" (sounds).
+// Three vowels a ɛ ɔ (the first of the ranges a~æ~ɐ, ɛ~ə~ɪ, ɔ~ʊ of the table), doubled letters are long, consonants too. c qu k are one k; j is x, v w,
+// lh ɬ, ng ŋ, ’ ʔ. m’ n’ ng’ v’ y’ at the end of a word are one glottalised sound. A word written with a vowel first begins with ʔ.
+// i is in emphatic words and in the older spelling (i for e, one letter for long and short, j also for h), which cannot be told apart: e.g. "najan".
+// Stress is not described: none. Numbers: above three nearly everyone uses Spanish words, for three mostly (H. Kalisch in
+// numeralbank/channumerals): 1 and 2 are Enlhet here, the rest Spanish.
+name = Enlhet
+alias = enlhet-norte northern-lengua lengua-norte
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ ɔ i u
+N = m n ŋ w j
+
+[pre]
+á > a
+é > e
+í > i
+ó > o
+ú > u
+(´|’|ꞌ) > ʼ
+
+[map]
+a > a
+e > ɛ
+o > ɔ
+i > i
+u > u
+ʼ > ʔ
+h > h
+j > x
+k > k
+c > k
+qu > k
+q > k
+l > l
+lh > ɬ
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+v > w
+y > j
+// Spanish names
+b > b
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+ñ > ɲ
+r > ɾ
+rr > r
+w > w
+x > ks
+z > s
+
+[post]
+{N}ʔ > {N}ˀ / _#
+0 > ʔ / #_{V}
+a a > aː
+ɛ ɛ > ɛː
+ɔ ɔ > ɔː
+i i > iː
+p p > pː
+t t > tː
+k k > kː
+m m > mː
+n n > nː
+ŋ ŋ > ŋː
+s s > sː
+h h > hː
+x x > xː
+l l > lː
+ɬ ɬ > ɬː
+w w > wː
+j j > jː
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: lhama
+2: aʼnet

@@ -1,0 +1,106 @@
+// Huallaga Quechua (Huánuco, Peru) in the alphabet of 1984 and 1994 (a b c ch d e f g i j l ll m n ñ o p qu r rr s sh t u w y and ä ë ï ö ü): c qu = [k],
+// g = the uvular stop [ɢ], j = [h] or the uvular [χ] at the end of a syllable, rr = [ʐ], two dots (or a doubled vowel) = long. The older k h q are read too.
+// The spelling hides: j at the end of a syllable stands for q (pusaj = pusaq [pusaχ]); u beside g and before j is said [o] when it is not written so.
+// gui gue are read [ɡ] as the table of the alphabet has it. Stress on the last syllable but one, in every form that the sources give in IPA; no other rule is stated there.
+// Sources: es.wikipedia "Quechua del Huallaga" (alphabet, letters by place of sound, g = [q] and j = [h], long vowels, number words with IPA); Wikipedia "Huallaga Quechua"
+// (sounds after Weber 1989, syllables, length).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huallaga Quechua"
+// (1 to 30, the tens, 100, 200, 1000, 2000), here in the alphabet above; the others follow the same order. Zero is Spanish.
+name = Huallaga Quechua
+alias = quechua-huallaga qub-pe huanuco-quechua
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+
+[classes]
+v = a e i o u ä ë ï ö ü á é í ó ú
+
+[map]
+a > a
+aa > aː
+ä > aː
+á > ˈa
+e > e
+ee > eː
+ë > eː
+é > ˈe
+i > i
+ii > iː
+ï > iː
+í > ˈi
+o > o
+oo > oː
+ö > oː
+ó > ˈo
+u > u
+// after a vowel it closes or opens a syllable (Chaura)
+u > w / [aeiäëï]_
+uu > uː
+ü > uː
+ú > ˈu
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɢ
+gu > ɡ / _[eiéíëï]
+h > h
+j > h
+j > χ / _# | _~{v}
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+n > ŋ / _[kcgq]~h
+n > ɲ / _ch
+ñ > ɲ
+p > p
+qu > k / _[eiéíëï]
+q > q
+q > χ / _# | _~{v}
+r > ɾ
+rr > ʐ
+s > s
+sh > ʃ
+t > t
+v > b
+w > w
+x > ks
+y > j
+z > s
+' > 0
+- > 0
+
+[post]
+u > o / _[ɢχq] | [ɢq]_
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: sero
+1: juc
+2: ishcay
+3: quimsa
+4: chuscu
+5: pichga
+6: sojta
+7: ganchis
+8: pusaj
+9: isgun
+10: chunca[ >>]
+20: << chunca[ >>]
+100: pachac[ >>]
+200: << pachac[ >>]
+1000: waranga[ >>]
+2000: << waranga[ >>]
+1000000: =%none=

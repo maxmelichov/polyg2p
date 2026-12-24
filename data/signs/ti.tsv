@@ -1,0 +1,55 @@
+# Tigrinya (ti). `{}` = place of the number. Sources: CLDR 48 ti.xml; Gaim & Tesfamariam 2026, Tigrinya Number Verbalization, arXiv 2601.03403 (CC BY-SA 4.0; facts only) = GT; Tigrinya Wikipedia (dump 2026-12).
+pm	ምድማር ምጉዳል	annotation	CLDR annotations ti "ምድማር-ምጉዳል"
+ge	{} ወይ ንላዕሊ	said after the number; the name of the sign is "ንላዕሊ ወይ ማዕረ"	CLDR annotations ti (name); tiwiki "ካብ 1,2 ሜ. ንላዕሊ"
+le	{} ወይ ንታሕቲ	built like ge; the name of the sign is "ይንእስ ወይ ማዕረ": doubtful	CLDR annotations ti (name); tiwiki "ካብ ዘሮ ንታሕቲ"
+gt	ካብ {} ንላዕሊ	name of the sign: ይዓቢ	tiwiki "ካብ ፩፭°C ንላዕሊ"
+lt	ካብ {} ንታሕቲ	name of the sign: ይንእስ	tiwiki "ካብ ዘሮ ንታሕቲ"
+ne	ልክዕ ዘይኮነ	annotation	CLDR annotations ti
+approx	ኣስታት	before the number	tiwiki "ኣስታት 579 ሽሕ"
+times	ምርባሕ	already so; the name of the operation, no spoken example	CLDR annotations ti
+times_dim	ብ{}	the word for scores and measures; attested for scores only: doubtful	tiwiki "4ብ2"
+div	ምምቃል	already so; the name of the operation	CLDR annotations ti
+eq	ልክዕ	already so	CLDR annotations ti
+plus	ምድማር	already so	CLDR annotations ti
+minus	ኣሉታ	before a number	GT section 2.1: negative numbers are prefixed with ኣሉታ
+minus_temp	ኣሉታ {}	extra key; "ትሕቲ ዜሮ" (below zero) is only a page title that nobody has written yet	GT 2.1; tiwiki Requested pages "ትሕቲ ዚሮ ዲግሪ"
+hash	ቁጽሪ		tiwiki "ቤት ምኽሪ … ቁጽሪ 321"
+percent	ሚእታዊት	GT and the CLDR annotation have ሚእታዊት	GT 2.1; CLDR annotations ti
+permille	unknown	CLDR gives only "አብ ሚሌ" (from per mille)	
+degc	ዲግሪ ሴንቲግሬድ	already right (spelt ሰንቲግሬድ)	CLDR units ti
+degf	ዲግሪ ፋረንሃይት		CLDR units ti
+deg	ዲግሪ	already right	CLDR units ti
+at	ኣብ ምልክት	annotation: doubtful	CLDR annotations ti
+amp	ከምኡ’ውን	"and also"	CLDR annotations ti (keyword)
+slash	ስላሽ		CLDR annotations ti
+underscore	ታሕተዋይ መስመር	annotation	CLDR annotations ti
+dot	ነጥቢ	already right	GT 2.1 (decimals)
+dash	-	silent	
+colon_scale	ብ{}	as for scores: doubtful	tiwiki
+colon_score	ብ{}	also for 3-2 as a score	tiwiki "0ብ0", "4ብ2"
+range	ካብ {} ክሳብ {}	ክሳዕ is also said	tiwiki "ካብ 17 ክሳዕ 50 ዓመት", "ካብ 2011 ክሳብ 2014"
+range_date	ካብ {} ክሳብ {}		tiwiki "ካብ 2011 ክሳብ 2014"
+sq2	ትርብዒት ሜተር	already right	tiwiki "ትርብዒት ኪ.ሜ."
+cube	ሜተር ኪዩብ		CLDR units ti "ሜትር ኪዩብ"
+decimal	ነጥቢ	already right; the digits after it one by one	GT 2.1
+thousands	,		CLDR numbers ti (root)
+date_order	dmy		CLDR dates ti: Md d/M
+date_form	{month} {d}[ {year}]		GT 3.4 "ታሕሳስ ዕስራን ሓሙሽተን"; CLDR long date MMMM d, y
+months	ጥሪ;ለካቲት;መጋቢት;ሚያዝያ;ግንቦት;ሰነ;ሓምለ;ነሓሰ;መስከረም;ጥቅምቲ;ሕዳር;ታሕሳስ	May: CLDR ጉንበት	GT table 2; CLDR dates ti
+weekdays	ሰኑ=ሰኑይ;ሰሉ=ሰሉስ;ረቡ=ረቡዕ;ሓሙ=ሓሙስ;ዓር=ዓርቢ;ቀዳ=ቀዳም;ሰን=ሰንበት		CLDR dates ti
+time_full	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 8:00 ሰዓት ክልተ	GT 3.4; en.wikipedia, Date and time notation in Ethiopia
+time_form	unknown	the hour is counted from six o'clock; the program shifts it (src/sign_words.rs, six_hour) where the time is certainly of the clock from midnight, so there is no pattern here: 19:30 ሰዓት ሓደን ሰላሳን	GT 3.4 "ሰዓት ሰለስተን ሰላሳን"; en.wikipedia, Date and time notation in Ethiopia
+time_zero	unknown		
+hour_word	-	ሰዓት stands before the time	GT 3.4
+duration_form	{h} ሰዓትን {m} ደቒቕን	doubtful	GT 3.4 (the unit takes ን)
+half	ፍርቂ		tiwiki "ፍርቂ ስዓት"
+quarter	ርብዒ		tiwiki "ርብዒ ስዓት"
+threequarter	unknown		
+number_abbr	unknown		
+abbr	-	already right: the list of the program	src/ti_abbr.tsv
+million_abbr	bn=ቢልዮን;M=ሚልዮን	after the number	CLDR numbers ti (long); GT table 1
+ext_said	unknown		
+range_cue	ገጽ;ምዕራፍ;ቁጽሪ		ordinary words of the language
+ratio_cue	unknown		
+date_cue	ዕለት;ብዕለት;ኣብ		tiwiki "ብዕለት 22 ጥሪ"
+time_cue	ሰዓት;ስዓት		GT 3.4; tiwiki "ሰዓት 7፡45"

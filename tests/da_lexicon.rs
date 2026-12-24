@@ -14,20 +14,20 @@ fn sentences() {
     let p = |t: &str| g.phonemize(t, Lang::Da);
     assert_eq!(p("jeg spiser hjemme i dag"), "jˈɑj sbˈiːsɐ jˈɛmə ˈi dˈaːˀ");
     assert_eq!(p("hun fortalte en historie"), "hˈun fɒtˈalˀdə ˈen hisdˈoɐ̯ˀjə");
-    assert_eq!(p("det er rigtig godt"), "dˈe ˈɛɐ̯ ʁˈeɡdi ɡˈʌd");
+    assert_eq!(p("det er rigtig godt"), "dˈe ˈæɐ̯ ʁˈɛɡdi ɡˈʌd");
 }
 
 #[test]
 fn lexicon_words() {
     let g = g2p();
     for (w, ipa) in [
-        ("sjov", "ɕˈʌwˀ"),
+        ("sjov", "ɕˈɒwˀ"),
         ("bord", "bˈoɐ̯ˀ"),
-        ("over", "ˈʌwˀɐ"),
+        ("over", "ˈɒwˀɐ"),
         ("sol", "sˈoːˀl"),
         ("mad", "mˈað"),
         ("hvad", "vˈað"),
-        ("universitet", "univɛɐ̯sitˈeːˀd"),
+        ("universitet", "univæɐ̯sitˈeːˀd"),
     ] {
         assert_eq!(g.phonemize(w, Lang::Da), ipa, "{w}");
     }
@@ -45,7 +45,7 @@ fn genitive_and_compounds() {
 
 #[test]
 fn text_pass_ordinals_dates_amounts() {
-    let t = |s: &str| polyg2p::text_pass(s, Lang::Da);
+    let t = |s: &str| polyg2p::text_pass_digits(s, Lang::Da);
     assert_eq!(t("den 24. december"), "den fireogtyvende december");
     assert_eq!(t("Det 21. århundrede"), "Det enogtyvende århundrede");
     assert_eq!(t("d. 12.3.2021 i"), "den tolvte marts 2021 i");
@@ -67,7 +67,7 @@ fn abbreviation_rows_are_not_words() {
 
 #[test]
 fn text_pass_den_seconds_hundredth() {
-    let t = |s: &str| polyg2p::text_pass(s, Lang::Da);
+    let t = |s: &str| polyg2p::text_pass_digits(s, Lang::Da);
     assert_eq!(t("født d. 24.12.1985 i"), "født den fireogtyvende december 1985 i");
     assert_eq!(t("den 100. gang"), "den hundrede gang");
     assert_eq!(t("og 30 sek. senere"), "og 30 sekunder senere");
@@ -92,4 +92,59 @@ fn multi_word_rows_are_not_words() {
     assert!(!p("if").contains("øl"), "{}", p("if"));
     assert!(!p("XI").contains("ləv"), "{}", p("XI"));
     assert!(!p("kgm").contains("kilo"), "{}", p("kgm"));
+}
+
+fn all(cases: &[(&str, &str)]) {
+    let g = g2p();
+    for (w, ipa) in cases {
+        assert_eq!(g.phonemize(w, Lang::Da), *ipa, "{w}");
+    }
+}
+
+#[test]
+fn vowels_next_to_r() {
+    // after r: e and æ long, ø, and the ø of grøn, which NST writes like the vowel of tøj
+    all(&[("tre", "tʁˈɛːˀ"), ("græde", "ɡʁˈaːðə"), ("brede", "bʁˈɛːðə"), ("rød", "ʁˈœðˀ"), ("grøn", "ɡʁˈɶnˀ"), ("drøj", "dʁˈʌjˀ")]);
+    // before r: short æ is lowered, long æ is not
+    all(&[("stjerne", "sdjˈæɐ̯nə"), ("værk", "vˈæɐ̯ɡ"), ("vejr", "vˈɛɐ̯ˀ"), ("kær", "kˈɛɐ̯ˀ"), ("kærlighed", "kˈɛɐ̯lihˌeðˀ"), ("svært", "svˈɛɐ̯ˀd"), ("vært", "vˈæɐ̯d"), ("er", "ˈæɐ̯")]);
+    // ø before r; the ø of frøer has no r after it
+    all(&[("gør", "ɡˈɶɐ̯"), ("gøre", "ɡˈɶːɐ"), ("først", "fˈɶɐ̯sd"), ("frøer", "fʁˈœːˀɐ"), ("jordbær", "jˈoɐ̯bˌæɐ̯"), ("bær", "bˈæɐ̯")]);
+    // a doubled r after a short vowel
+    all(&[("herre", "hˈæɐ̯ɐ"), ("større", "sdˈɶɐ̯ɐ")]);
+}
+
+#[test]
+fn soft_g_is_j_after_a_long_vowel() {
+    all(&[("kage", "kˈaːjə"), ("læge", "lˈɛːjə"), ("sag", "sˈaːˀj"), ("dag", "dˈaːˀ"), ("dage", "dˈaːə"), ("sige", "sˈiːə")]);
+}
+
+#[test]
+fn unstressed_o_is_not_er() {
+    all(&[("kontakt", "kʌntˈɑɡd"), ("frokost", "fʁˈɔɡʌsd"), ("orlov", "ˈɒːlɒw"), ("søster", "sˈøsdɐ")]);
+}
+
+#[test]
+fn tj_letter_names_and_hours() {
+    all(&[("tjene", "tɕˈɛːnə"), ("cd", "sˌedˈe"), ("wc", "vˌesˈe"), ("time", "tˈiːmə"), ("timer", "tˈiːmɐ"), ("tusind", "tˈuːˀsən")]);
+    let g = g2p();
+    assert_eq!(g.phonemize("hmm", Lang::Da), "hmm");
+}
+
+#[test]
+fn ov_and_everyday_words() {
+    all(&[("skov", "sɡˈɒwˀ"), ("vogn", "vˈɒwˀn"), ("bog", "bˈɔwˀ"), ("end", "ˈɛn"), ("siger", "sˈiːɐ")]);
+}
+
+#[test]
+fn law_and_the_og_of_numerals() {
+    all(&[("lov", "lˈɒw"), ("loven", "lˈɒwən"), ("grundloven", "ɡʁˈɔnlˌɒwən"), ("love", "lˈɔːvə")]);
+    // og has one form in all of them, that of the word og
+    all(&[("fireogtyve", "fˈiːɐʌtˈyːvə"), ("femogtyve", "fˈɛmˀʌtˌyːvə"), ("femoghalvfjerds", "fˈɛmˀʌhalfjˈæɐ̯s"), ("otteogfyrre", "ˈɔːdəʌfˈɶɐ̯ɐ")]);
+    let g = g2p();
+    for unit in ["en", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni"] {
+        for ten in ["tyve", "tredive", "fyrre", "halvtreds", "tres", "halvfjerds", "firs", "halvfems"] {
+            let p = g.phonemize(&format!("{unit}og{ten}"), Lang::Da);
+            assert!(!p.contains("ʌw") && !p.contains("ɒw") && ["ʌt", "ʌf", "ʌh"].iter().any(|x| p.contains(x)), "{unit}og{ten}: {p}");
+        }
+    }
 }

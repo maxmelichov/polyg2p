@@ -1,0 +1,15 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ln.tsv; number words: data/rules/ln.rules)
+1	7 + 8 = 15	nsambo kobakisa mwambe ekokani na zomi na mitano	rows plus eq
+1	25%	ntuku mibale na mitano likolo ya nkama	rows percent
+1	50%	ntuku mitano likolo ya nkama	rows percent
+1	3 & 5	misato mpe mitano	rows amp
+2	15/03/2026	zomi na mitano sánzá ya mísáto nkoto mibale na ntuku mibale na motoba	rows date_order date_form months
+2	Date: 25/12	Date: ntuku mibale na mitano sánzá ya zómi na míbalé	rows date_order date_form months
+2	18/01	zomi na mwambe sánzá ya yambo	rows date_order date_form months
+2	20/07/1998	ntuku mibale sánzá ya nsambo nkoto mɔkɔ na nkama libwa na ntuku libwa na mwambe	rows date_order date_form months
+4	3,5	misato virgile mitano	rows decimal
+4	12,7	zomi na mibale virgile nsambo	rows decimal
+5	12-18	zomi na mibale kino na zomi na mwambe	rows range
+5	3-5	misato kino na mitano	rows range
+9	5 €	mitano ero	rows eur
+9	20 €	ntuku mibale ero	rows eur

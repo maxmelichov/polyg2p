@@ -1,0 +1,104 @@
+// Yanomamö (Yanomamɨ), the practical spelling of Venezuela (as in the UDHR translation): ë [ə], ɨ (also ö) [ɨ], th [tʰ], sh [ʃ], y [j], a tilde
+// or a hook is a nasal vowel. Many texts, the UDHR too, print i for ɨ, which cannot be undone here.
+// The value of each consonant letter is taken from the phoneme table of the family (one aspirated stop, one postalveolar fricative): no page with a
+// letter table for Venezuela could be opened. Nasal vowels are read as written, and all vowels
+// after one in the word are nasal too (Wikipedia, for the whole family).
+// Stress: no source. Numbers: moni 1 and porakapɨ 2 (E. Migliazza in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy)); the language has no more.
+// Above two Spanish, the language of the schools of Venezuela, is read: our choice, no source on this language says it.
+// Sources: Wikipedia "Yanomaman languages" (vowels with the letters y/ö and ë/ä, consonants), "Yanomamö language"; SAPhon, "Yanomámi".
+name = Yanomamö
+alias = guu-ve yanomamo
+script = Latn
+status = unmeasured
+decimal = púnto
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e ə i ɨ o u
+N = ã ẽ ə̃ ĩ ɨ̃ õ ũ
+
+[pre]
+[’'ʼ] > 0
+ą > ã
+ę > ẽ
+į > ĩ
+ǫ > õ
+ų > ũ
+ɨ̃ > ɨ̨
+ö > ɨ
+ä > ë
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+ã > ã
+e > e
+ẽ > ẽ
+ë > ə
+ë̃ > ə̃
+ə > ə
+i > i
+ĩ > ĩ
+ɨ > ɨ
+ɨ̨ > ɨ̃
+o > o
+õ > õ
+u > u
+ũ > ũ
+b > b
+c > k
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+l > ɾ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+th > tʰ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+// letters that occur only in names and loanwords
+q > k
+
+[post]
+// after a nasal vowel every vowel of the word is nasal
+{V} >> {N} / {N}{*}*_
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: moni
+2: porakapɨ

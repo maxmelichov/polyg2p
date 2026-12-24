@@ -1,0 +1,124 @@
+// Tenharim, Parintintin and Jiahui, Kagwahiva (Amazonas and Rondônia, Brazil), Tupi-Guarani.
+// Letters: g̃ = [ŋ], ng = [ŋɡ], nh = [ɲ], nj = [nd͡ʒ], mb nd = [mb nd], gw kw g̃w ngw with rounded lips, v = [β], x = [t͡ʃ], r = [ɾ], y = [ɨ], ʼ = [ʔ]; j = [d͡ʒ], in the middle of a word in syllables without stress [j].
+// e = [ɛ], [e] before i; o = [ɔ]; k g h are palatal after i. Tilde = nasal, and a vowel beside m n nh g̃ is nasal too.
+// Stress: the last syllable of the stem; the accent is written only where it stands elsewhere. Endings are not told apart: the last syllable of the word is stressed.
+// Source: L. Betts, "Dicionário parintintín-português" (1981), key to the spelling: https://archive.org/details/rosettaproject_pah_ortho-1; H. Pease and L. Betts, phonology (…_pah_phon-1).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tenharim.htm: one, two, three; "they are using the Portuguese numbers now".
+name = Tenharim
+alias = tenharin parintintin kagwahiva
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a ɛ e i ɔ u ɨ
+O = a ɛ i ɔ u ɨ
+N = ã ɛ̃ ĩ ɔ̃ ũ ɨ̃
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+g̃ > ŋ
+G̃ > ŋ
+
+[map]
+a > a
+á > ˈa
+ã > ã
+e > ɛ
+e > e / _i
+é > ˈɛ
+ẽ > ɛ̃
+i > i
+í > ˈi
+ĩ > ĩ
+o > ɔ
+ó > ˈɔ
+õ > ɔ̃
+u > u
+ú > ˈu
+ũ > ũ
+y > ɨ
+ý > ˈɨ
+ỹ > ɨ̃
+g > ɡ
+gw > ɡʷ
+ŋ > ŋ
+ŋw > ŋʷ
+h > h
+j > d͡ʒ
+k > k
+kw > kʷ
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋɡ
+ngw > ŋɡʷ
+nh > ɲ
+nj > nd͡ʒ
+p > p
+r > ɾ
+t > t
+v > β
+x > t͡ʃ
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+f > f
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+s > s
+w > w
+z > z
+â > a
+à > a
+ä > a
+ê > ɛ
+è > ɛ
+ô > ɔ
+ò > ɔ
+ö > ɔ
+ü > u
+
+[post]
+{O} > {N} / [mnŋɲ]_
+
+[stress]
+final
+
+[final]
+d͡ʒ > j / {V}_{V}
+d͡ʒ > j / {V}_{N}
+k > kʲ / i_
+ɡ > ɡʲ / i_
+h > hʲ / i_
+
+[num]
+%card
+1: ojipeji
+2: mokonha
+3: mbohapyra
+4: =%none=
+
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	plui		data/rules/fur.rules
+minus	mancul		data/rules/fur.rules
+percent	par cent		data/rules/fur.rules
+amp	e		CLDR 50 common/main/fur.xml; data/rules/fur.rules
+decimal	virgule		data/rules/fur.rules
+thousands	.		CLDR 50 common/main/fur.xml
+date_order	dmy		CLDR 50 common/main/fur.xml
+date_form	{d} di {month}[ dal {year}]		data/dates.txt
+months	Zenâr;Fevrâr;Març;Avrîl;Mai;Jugn;Lui;Avost;Setembar;Otubar;Novembar;Dicembar		CLDR 50 common/main/fur.xml
+weekdays	lun=lunis;mar=martars;mie=miercus;joi=joibe;vin=vinars;sab=sabide;dom=domenie		CLDR 50 common/main/fur.xml
+duration_form	{h} oris {m} minûts	hour forms: one|other ore|oris; minute forms: one|other minût|minûts	CLDR 50 common/main/fur.xml
+usd	dolar|dolars	forms: one|other	corrected: word after a number; data/rules/fur.rules
+eur	euro|euros	forms: one|other	CLDR 50 common/main/fur.xml; data/rules/fur.rules
+gbp	sterline britaniche|sterlinis britanichis	forms: one|other	CLDR 50 common/main/fur.xml

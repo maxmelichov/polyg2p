@@ -1,0 +1,66 @@
+// Melpa (Medlpa, Hagen; Western Highlands, Papua New Guinea).
+// Source: https://ru.wikipedia.org/wiki/Мелпа, read 2026-12-23: the present alphabet with the sounds of every letter, and three other alphabets. mb mp are both mb, nd nt
+// both nd (one sound in the source, written with two signs here), ngg ŋɡ, ng ŋɡ or ŋ, ld lt l + d, ⱡ the velar lateral ʟ, ʉ ʉ.
+// https://en.wikipedia.org/wiki/Melpa_language: stops and laterals have no voice at the end of a word; so mp nt lt lk ngk are read there with p t k, and l ⱡ as l̥ ʟ̥.
+// g is ŋɡ, the letter of the prenasalised stop at the beginning of a word; so ng is ŋ there, and between vowels, where the texts keep it apart from ngg. At the end of a word it may be either.
+// i is i or ɪ and u is u or ʊ, t n nd are dental or alveolar: the spelling does not tell, and i u t n d are given.
+// b d without a nasal, f v j c h and the like stand in names and loans only. No stress and no tone is described.
+// Numbers: only 1 to 10 were found (https://en.wikipedia.org/wiki/Melpa_language, in an older spelling), so digits are read in Tok Pisin (our choice, no source for the language says so).
+name = Melpa
+alias = medlpa
+script = Latn
+numbers = tpi
+status = unmeasured
+thousands = ,
+
+[pre]
+ł > ⱡ
+
+[map]
+a > a
+b > b
+c > k
+ch > t͡ʃ
+d > d
+e > e
+f > f
+g > ŋɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l̥ / _#
+l > l
+ld > ld
+lt > lt / _#
+lt > ld
+ⱡ > ʟ̥ / _#
+ⱡ > ʟ
+m > m
+mb > mb
+mp > mp / _#
+mp > mb
+n > n
+nd > nd
+nt > nt / _#
+nt > nd
+ng > ŋ
+ngg > ŋɡ
+ngk > ŋk / _#
+ngk > ŋɡ
+o > o
+p > p
+q > k
+r > r
+s > s
+t > t
+u > u
+ʉ > ʉ
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none

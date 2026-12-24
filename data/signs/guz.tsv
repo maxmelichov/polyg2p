@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	na		data/rules/guz.rules
+amp	na		data/rules/guz.rules
+date_order	dmy		CLDR 50 common/main/guz.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/guz.xml
+months	Chanuari;Feburari;Machi;Apiriri;Mei;Juni;Chulai;Agosti;Septemba;Okitoba;Nobemba;Disemba		CLDR 50 common/main/guz.xml
+weekdays	Ctt=Chumatato;Cmn=Chumaine;Cmt=Chumatano;Ars=Aramisi;Icm=Ichuma;Est=Esabato;Cpr=Chumapiri		CLDR 50 common/main/guz.xml
+usd	Dola ya Marekani		CLDR 50 common/main/guz.xml
+eur	Yuro		CLDR 50 common/main/guz.xml
+gbp	Pauni ya Uingereza		CLDR 50 common/main/guz.xml

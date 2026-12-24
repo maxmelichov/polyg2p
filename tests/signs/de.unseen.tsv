@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/de.tsv)
+1	Gewicht ≤ 40 kg	Gewicht kleiner gleich vierzig Kilogramm	rows le
+1	Das Gefälle beträgt 25 ‰.	Das Gefälle beträgt fünfundzwanzig Promille.	rows permille
+2	Der Kurs läuft vom 01.07. bis 30.09.	Der Kurs läuft vom ersten Juli bis dreißigsten September.	rows range_date months
+3	Sprechzeit 14:00-16:00 Uhr	Sprechzeit vierzehn bis sechzehn Uhr	rows time_full range
+4	Der Stein wiegt 3,5 kg.	Der Stein wiegt drei Komma fünf Kilogramm.	rows decimal
+5	Das Spiel endete 3:2.	Das Spiel endete drei zu zwei.	rows colon_score
+6	Raum B12	Raum B zwölf	rows dash
+7	Ticket 20261012-0417	Ticket zwei null zwei sechs eins null eins zwei null vier eins sieben	digits one by one
+8	Öffne plan_neu.pdf bitte.	Öffne plan Unterstrich neu Punkt P D F bitte.	rows underscore dot ext_said
+9	Nimm ¾ Liter Milch.	Nimm drei Viertel Liter Milch.	rows threequarter
+10	Rom, 44 v. Chr.	Rom, vierundvierzig vor Christus	rows abbr
+11	Dauer: 1 Std.	Dauer: eine Stunde	CLDR units de (hour, feminine)

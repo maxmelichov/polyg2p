@@ -1,0 +1,108 @@
+// Western Huasteca Nahuatl (Mexicano; Tamazunchale, San Luis Potosí, Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable = [kʷ],
+// hu = [w], tl = [t͡ɬ], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], s z = [s], j = [h]. The spellings of the schools and of INALI (k, ku kw, u w, ts, h) are read too.
+// The spelling hides: long vowels (read when a macron is written) and, in some words, the [h] at the end (ome = omeh).
+// Stress on the last syllable but one; a written accent moves it.
+// Sources: Wikipedia "Huasteca Nahuatl" (sounds; what the four spellings use for each of them, with one sentence in all four); es.wikipedia "Náhuatl"
+// (letters and phonemes, classical and modern; stress), "Mexicano de la Huasteca" (sounds of the eastern variety).
+// Numbers by fives and twenties to 100: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Western Huasteca Nahuatl", in this
+// spelling, without the final h that it leaves out; above 100 Spanish, as in the source (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nahuatl-Huasteca.htm). Zero is Spanish.
+name = Western Huasteca Nahuatl
+alias = nhw-mx mexicano-huasteca-potosina
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú ā ē ī ō ū
+E = e i é í ē ī
+
+[pre]
+[ꞌʔ] > ʼ
+hu > w / _{v}
+uh > w / {v}_~{v}
+
+[map]
+a > a
+á > ˈa
+ā > aː
+e > e
+é > ˈe
+ē > eː
+i > i
+í > ˈi
+ī > iː
+o > o
+ó > ˈo
+ō > oː
+u > u
+u > w / {v}_{v}
+ú > ˈu
+ū > uː
+b > b
+c > k
+c > s / _{E}
+ch > t͡ʃ
+cu > kʷ / _[aeiáéíāēī]
+cu > kʷ / {v}_~{v}
+d > d
+f > f
+g > ɡ
+gu > ɡ / _{E}
+h > h
+j > h
+k > k
+kw > kʷ
+ku > kʷ / _[aeiáéíāēī]
+l > l
+ll > l
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _{E}
+qu > kʷ / _[aáā]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+tl > t͡ɬ
+ts > t͡s
+tz > t͡s
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: se
+2: ome
+3: eyi
+4: nahui
+5: macuili
+6: chicuase
+7: chicome
+8: chicueyi
+9: chicnahui
+10: majtlactli[ huan >>]
+15/15: caxtoli[ huan >>]
+20/20: sempohuali[ huan >>]
+40/20: ompohuali[ huan >>]
+60/20: expohuali[ huan >>]
+80/20: napohuali[ huan >>]
+100: macuilpohuali
+101: =%none=

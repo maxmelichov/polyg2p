@@ -1,6 +1,9 @@
 // Limbu (Nepal, Sikkim) in the Limbu (Sirijonga) script. Every letter has the vowel ɔ in it until a vowel sign or ◌᤻ takes
 // it away; the finals have signs of their own.
 // Source: https://en.wikipedia.org/wiki/Limbu_script.
+// Numbers: E. Chan, "Numeral Systems of the World's Languages", "Limbu": U. Singh for 1 to 10, T. R. Kansakar for the short forms, the tens,
+// 100 and 1000; the South Asian Numeral Database (sand). Zero is
+// the word of Nepali.
 // Notation: ɦ for ᤜ; ◌᤺ a long vowel, also in a syllable closed by a full letter with ◌᤻; ◌᤹ is ʔ. No stress mark: the sources
 // that were used give none.
 name = Limbu
@@ -84,3 +87,41 @@ V = a i u e o ɛ ɔ
 
 [stress]
 none
+
+[num]
+0: ᤙᤢᤴᤕᤠ
+1: ᤌᤡᤰ
+2: ᤏᤧᤳᤆᤡ
+3: ᤛᤢᤶᤛᤡ
+4: ᤗᤡᤛᤡ
+5: ᤅᤠᤛᤡ
+6: ᤋᤢᤰᤛᤡ
+7: ᤏᤢᤛᤡ
+8: ᤕᤧᤳᤇᤡ
+9: ᤑᤠᤱᤛᤡ
+10: ᤌᤡᤒᤥᤅ᤻[ >%unit>]
+20: ᤏᤡᤒᤥᤅ᤻[ >%unit>]
+30: ᤛᤢᤶᤒᤥᤅ᤻[ >%unit>]
+40: ᤗᤡᤒᤥᤅ᤻[ >%unit>]
+50: ᤅᤠᤒᤥᤅ᤻[ >%unit>]
+60: ᤋᤢᤰᤒᤥᤅ᤻[ >%unit>]
+70: ᤏᤢᤒᤥᤅ᤻[ >%unit>]
+80: ᤕᤧᤳᤒᤥᤅ᤻[ >%unit>]
+90: ᤑᤠᤱᤒᤥᤅ᤻[ >%unit>]
+100: ᤁᤡᤵ<%stem<[ >>]
+1000: ᤜᤧᤴᤇᤡᤱ[ >>]
+2000/1000: ᤜᤧᤴᤇᤡᤱ <%stem<[ >>]
+10000: =%none=
+// the units have their short forms after a ten
+%unit
+0: =%stem=
+%stem
+1: ᤌᤡᤰ
+2: ᤏᤧᤳ
+3: ᤛᤢᤶ
+4: ᤗᤡ
+5: ᤅᤠ
+6: ᤋᤢᤰ
+7: ᤏᤢ
+8: ᤕᤧᤳ
+9: ᤑᤠᤱ

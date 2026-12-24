@@ -1,0 +1,128 @@
+// Huaylla Wanca Quechua (Junín, Peru) in the spelling of the texts and in that of the school books: ćh (ĉ, tr) = [ʈ͡ʂ], śh (ŝ) = [ʂ], ch = [t͡ʃ], sh = [ʃ]; a diaeresis or a doubled
+// vowel = long; ' = [ʔ], the old q, which the school books write q; c qu k = [k], j h = [h].
+// l stands where other Quechua has r: written so in the texts.
+// Stress: a written accent, else the last syllable but one.
+// Sources: de.wikipedia "Wanka-Quechua" (the letters of SIL texts, of Cerrón-Palomino and of the 2014 agreement with their sounds, q = the glottal stop in Huaylla, long
+// vowels), Wikipedia "Wanka Quechua" (sounds, n before k), "Quechuan languages" (stress on the penult).
+// Not shown: [ɡ] for k between vowels. ch before ü ï and in Spanish words is read alike.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18;
+// https://ebible.org/details.php?id=qvwNT), put together by the same pattern. The unit after a ten takes -yu, -niyu: 12, 27, 36, 38, 76, 99 and 666 are there, the
+// other units follow. Zero is Spanish.
+// ĉ stands for ćh in the number words below.
+name = Huaylla Wanca Quechua
+alias = wanka huanca qvw-pe
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u aː eː iː oː uː
+
+[text]
+ćh > ĉ
+Ćh > ĉ
+ĆH > ĉ
+śh > ŝ
+Śh > ŝ
+ŚH > ŝ
+
+[pre]
+[ꞌʔ‘] > ʼ
+
+[map]
+a > a
+á > ˈa
+ä > aː
+aa > aː
+e > e
+é > ˈe
+ë > eː
+i > i
+í > ˈi
+ï > iː
+ii > iː
+o > o
+ó > ˈo
+ö > oː
+u > u
+ú > ˈu
+ü > uː
+uu > uː
+b > b
+c > k
+c > s / _[eiéíëï]
+ch > t͡ʃ
+ćh > ʈ͡ʂ
+ĉ > ʈ͡ʂ
+tr > ʈ͡ʂ
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > h
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiéíëï]
+q > ʔ
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+śh > ʂ
+ŝ > ʂ
+t > t
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _k
+
+[stress]
+penult
+initial
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: juc
+2: ishcay
+3: quimsa
+4: tawa
+5: picha
+6: süta
+7: anĉish
+8: pusä
+9: isun
+10: ĉunca[ >%u>]
+20: << ĉunca[ >%u>]
+100: paĉac[ >>]
+200: << paĉac[ >>]
+1000: juc walanga[ >>]
+2000: << walanga[ >>]
+1000000: =%none=
+%u
+1: jucniyu
+2: ishcayniyu
+3: quimsayu
+4: tawayu
+5: pichayu
+6: sütayu
+7: anĉishniyu
+8: pusäniyu
+9: isunniyu

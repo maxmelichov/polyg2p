@@ -22,6 +22,12 @@ PAIRS = [("ɑ", "a"), ("ä", "a"), ("ɛ", "e"), ("æ", "e"), ("ə", "e"), ("ɐ",
 
 
 def collapse(s):
+    # Gilles & Trouvain 2013 (in Wikipedia, "Luxembourgish phonology"): [ʑ] and [ʁ] are one phoneme /ʁ/ before a vowel, and the gold
+    # writes both for the g of Spigel, Fligel, eegen; [w] is /v/ after k, ts, ʃ (Quell, zwee, schwaarz; Droit)
+    s = re.sub("ʑ(?=ː?[aɑeɛæəɐɜiɪoɔuʊyøœ])", "ʁ", s)
+    s = re.sub("(?<=[ksʃtp])w", "v", s)
+    # -éieren is written with and without the schwa after the diphthong (eɪ̯ʀen, ɜɪ̯əʀən)
+    s = re.sub("(?<=[eɛɜə][iɪ])[əeɐ](?=[ʀrʁ][əe]n?$)", "", s)
     for a, b in PAIRS:
         s = s.replace(a, b)
     s = re.sub(r"(.)\1", r"\1", s)

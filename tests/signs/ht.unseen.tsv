@@ -1,0 +1,5 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ht.tsv; number words: data/rules/ht.rules)
+1	8%	uit pou san	rows percent
+1	−12 °C	mwens douz degre Sèlsiyis	rows minus degc
+4	8,3	uit vigil twa	rows decimal
+9	8 €	uit ewo	rows eur

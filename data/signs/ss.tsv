@@ -1,0 +1,12 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	kulingana		data/rules/ss.rules
+plus	kuhlanganisa		data/rules/ss.rules
+minus	susa		data/rules/ss.rules
+percent	emaphesenti		data/rules/ss.rules
+deg	emadigri		data/rules/ss.rules
+amp	ne		data/rules/ss.rules
+range	kuya ku		data/rules/ss.rules
+decimal	liphuzu		data/rules/ss.rules
+usd	emadola		data/rules/ss.rules
+eur	emayuro		data/rules/ss.rules
+gbp	emaphawondi		data/rules/ss.rules

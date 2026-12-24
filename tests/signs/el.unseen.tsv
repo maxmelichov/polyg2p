@@ -1,0 +1,9 @@
+# type, input, expected words, source
+1	4 × 3 = 12	τέσσερα επί τρία ίσον δώδεκα	el.wikipedia.org, Πολλαπλασιασμός; CLDR annotations/el.xml
+1	−12 °C	μείον δώδεκα βαθμοί Κελσίου	CLDR main/el.xml units
+2	1/7/2026	πρώτη Ιουλίου δύο χιλιάδες είκοσι έξι	CLDR main/el.xml dates
+3	διάρκεια 48 λεπτά 12 δευτ.	διάρκεια σαράντα οκτώ λεπτά δώδεκα δευτερόλεπτα	CLDR main/el.xml units
+4	3,5	τρία κόμμα πέντε	CLDR rbnf/el.xml
+5	12-18 ετών	δώδεκα έως δεκαοκτώ ετών	el.wiktionary.org, από
+9	¾	τρία τέταρτα	CLDR rbnf/el.xml
+11	3 m²	τρία τετραγωνικά μέτρα	CLDR main/el.xml units

@@ -1,0 +1,153 @@
+// Tataltepec Chatino (Oaxaca, Mexico) in the SIL spelling: c qu = [k], cu before a vowel = [kʷ], ꞌ = [ʔ] (at the start of a word also h: hitya), j = [h], x = [ʃ],
+// ty ly ny = palatal consonants, a line below = nasal vowel, doubled vowels long. Consonants pile up at the start of a word and are all said.
+// Stress always on the last syllable. Tone is not written; an accent marks a high tone, and only where two words would look alike.
+// Sources: "Aclaraciones sobre la ortografía", in "Historia de sucesos antiguos seleccionadas del Antiguo Testamento en chatino de Tataltepec y español" (1969; in
+// Spanish: letters, stress, saltillo, nasal vowels, tone); Wikipedia "Tataltepec Chatino" (sounds after Sullivant 2011); Numeralbank copy of Chan's "Numeral Systems
+// of the World's Languages", "Tataltepec Chatino" (L. Pride: numerals, given in IPA, here in the spelling of the book).
+// Numbers by twenties: those of the list, 1 to 30, the tens, 100, 1000 and 2000; all others in Spanish. Zero is Spanish.
+name = Tataltepec Chatino
+alias = cta-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o á é í ó a̱ e̱ i̱ o̱
+V = a e i o u ã ẽ ĩ õ ũ
+
+[pre]
+[ꞌʔ‘] > ʼ
+̲ > ̱
+ü > w
+
+[map]
+a > a
+a̱ > ã
+á > a˥
+á̱ > ã˥
+aa > aː
+a̱a̱ > ãː
+aa̱ > ãː
+e > e
+e̱ > ẽ
+é > e˥
+ee > eː
+e̱e̱ > ẽː
+i > i
+i̱ > ĩ
+í > i˥
+í̱ > ĩ˥
+ii > iː
+i̱i̱ > ĩː
+o > o
+o̱ > õ
+ó > o˥
+oo > oː
+o̱o̱ > õː
+u > u
+u̱ > ũ
+ú > u˥
+ú̱ > ũ˥
+uu > uː
+u̱u̱ > ũː
+u > w / _{v}
+b > b
+c > k
+c > s / _[eiéí] | _e̱ | _i̱
+cu > kʷ / _{v}
+ch > t͡ʃ
+d > d
+dy > dʲ
+f > f
+g > ɡ
+gu > ɡʷ / _[aoáó] | _a̱ | _o̱
+gu > ɡ / _[eiéí] | _e̱ | _i̱
+h > ʔ / #_
+h > 0
+j > h
+k > k
+l > l
+ly > lʲ
+ll > j
+m > m
+n > n
+n > ŋ / _[cgqk]~h
+ny > nʲ
+ñ > nʲ
+p > p
+qu > k / _[eiéí] | _e̱ | _i̱
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+ts > t͡s
+ty > tʲ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+
+[stress]
+last
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: cero
+1: chaca
+2: tucua
+3: sna̱
+4: jacua
+5: caʼyu
+6: scua
+7: cati
+8: snu̱ʼ
+9: caa
+10: tii
+11: tichaca
+12: tityucua
+13: tixna̱
+14: tijlyacua
+15: tiñu̱
+16: tiñu̱ chaca
+17: tiñu̱ tyucua
+18: tiñu̱ xna̱
+19: tiñu̱ jlyacua
+20: cala
+21: cala nducua chaca
+22: cala nducua tucua
+23: cala nducua sna̱
+24: cala nducua jacua
+25: cala ngaʼyu
+26: cala scua
+27: cala cati
+28: cala snu̱ʼ
+29: cala caa
+30: cala tyii
+31: =%none=
+40: tuʼba
+41: =%none=
+50: tuʼba tyii
+51: =%none=
+60: sna̱ yala
+61: =%none=
+70: sna̱ yala tyii
+71: =%none=
+80: jacua yala
+81: =%none=
+90: jacua yala tyii
+91: =%none=
+100: sca siento
+101: =%none=
+1000: tii siento
+1001: =%none=
+2000: cala siento
+2001: =%none=

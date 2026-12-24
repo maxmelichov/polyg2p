@@ -1,0 +1,422 @@
+// Tepo Krumen (Côte d'Ivoire, Liberia), the practical spelling of the languages of Côte d'Ivoire.
+// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Kroumen tépo" (archive.org, rosettaproject_ted_ortho-1: every letter with its phoneme, nasal vowels, tone signs);
+// French Wikipedia "Kroumen (langue)" (alphabet, tone signs) and "Orthographe pratique des langues ivoiriennes" (value of every letter, the signs for tone); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tepo Krumen" (P. Thalmann).
+// c j are c ɟ. A vowel + n is nasal; after m n ny ŋ ŋm every vowel is nasal and that is not written.
+// Tone signs before the word or syllable: ' high, - low, = low-high, no sign mid. They go on the first vowel. A sign after the word is the end of a glide on the last
+// vowel ("Orthographe pratique": sɛ- mid to low, to' mid to high).
+// Numbers go by twenties up to 99, then hɔtrʋ (from English) and mɩlo (from French); the source gives both ways for the hundred.
+// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+name = Tepo Krumen
+alias = tepo krumen kroumen
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+SL = a b c d e ɛ f g h i ɩ j k l m n ŋ o ɔ p r s t u ʋ v w y z ɓ
+V = a e ɛ i ɩ o ɔ u ʋ A E Ɛ I Ɩ O Ɔ U Ʋ
+NV = a e ɛ i ɩ o ɔ u ʋ
+T = 1 2 3 4
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+O = a e ɛ i ɪ o ɔ u ʊ aː eː ɛː iː ɪː oː ɔː uː ʊː
+N = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃ ãː ẽː ɛ̃ː ĩː ɪ̃ː õː ɔ̃ː ũː ʊ̃ː
+
+[text]
+// a point inside a word parts syllables: ka.in is ka + in, kan.i kan + i
+. > ʘ / {letter}_{SL}
+['’ʼ] > ǃ / ~{letter}_{letter}
+[-‑−˗] > ǀ / ~{letter}_{letter}
+[=꞊] > ǂ / ~{letter}_{letter}
+['’ʼ] > ǃ / {letter}_~{letter}
+[-‑−˗] > ǀ / {letter}_~{letter}
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[ɪι] > ɩ
+[ʊυ] > ʋ
+[’'‘ꞌ`ʻ] > ʼ
+// tone marks: 1 acute, 2 macron, 3 grave, 4 caron
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+// a vowel + n that no vowel follows is a nasal vowel
+n > N / {NV}{T}?_~({V}|y)
+1N > N1
+2N > N2
+3N > N3
+4N > N4
+aN > A
+a > A / _{T}?A
+a > A / A{T}?_
+eN > E
+e > E / _{T}?E
+e > E / E{T}?_
+ɛN > Ɛ
+ɛ > Ɛ / _{T}?Ɛ
+ɛ > Ɛ / Ɛ{T}?_
+iN > I
+i > I / _{T}?I
+i > I / I{T}?_
+ɩN > Ɩ
+ɩ > Ɩ / _{T}?Ɩ
+ɩ > Ɩ / Ɩ{T}?_
+oN > O
+o > O / _{T}?O
+o > O / O{T}?_
+ɔN > Ɔ
+ɔ > Ɔ / _{T}?Ɔ
+ɔ > Ɔ / Ɔ{T}?_
+uN > U
+u > U / _{T}?U
+u > U / U{T}?_
+ʋN > Ʋ
+ʋ > Ʋ / _{T}?Ʋ
+ʋ > Ʋ / Ʋ{T}?_
+N > 0
+// signs before a word: the tone of its first vowel
+0 > 1 / #ǃ{C}*{V}_
+0 > 1 / #ǃ(ŋ|n|m|mm)_(#|[ǁǃǀ])
+0 > 3 / #ǀ{C}*{V}_
+0 > 3 / #ǀ(ŋ|n|m|mm)_(#|[ǁǃǀ])
+0 > 4 / #ǂ{C}*{V}_
+0 > 4 / #ǂ(ŋ|n|m|mm)_(#|[ǁǃǀ])
+0 > 1 / {V}{T}_ǃ#
+0 > 21 / {V}_ǃ#
+0 > 3 / {V}{T}_ǀ#
+0 > 23 / {V}_ǀ#
+ǃ > 0
+ǀ > 0
+ǂ > 0
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a2a2 > aa2
+a3a3 > aa3
+a4a4 > aa4
+a1a3 > aa5
+a3a1 > aa4
+a1a > aa1 / _~{T}
+a2a > aa2 / _~{T}
+a3a > aa3 / _~{T}
+a4a > aa4 / _~{T}
+e1e1 > ee1
+e2e2 > ee2
+e3e3 > ee3
+e4e4 > ee4
+e1e3 > ee5
+e3e1 > ee4
+e1e > ee1 / _~{T}
+e2e > ee2 / _~{T}
+e3e > ee3 / _~{T}
+e4e > ee4 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ2ɛ2 > ɛɛ2
+ɛ3ɛ3 > ɛɛ3
+ɛ4ɛ4 > ɛɛ4
+ɛ1ɛ3 > ɛɛ5
+ɛ3ɛ1 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ2ɛ > ɛɛ2 / _~{T}
+ɛ3ɛ > ɛɛ3 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+i1i1 > ii1
+i2i2 > ii2
+i3i3 > ii3
+i4i4 > ii4
+i1i3 > ii5
+i3i1 > ii4
+i1i > ii1 / _~{T}
+i2i > ii2 / _~{T}
+i3i > ii3 / _~{T}
+i4i > ii4 / _~{T}
+ɩ1ɩ1 > ɩɩ1
+ɩ2ɩ2 > ɩɩ2
+ɩ3ɩ3 > ɩɩ3
+ɩ4ɩ4 > ɩɩ4
+ɩ1ɩ3 > ɩɩ5
+ɩ3ɩ1 > ɩɩ4
+ɩ1ɩ > ɩɩ1 / _~{T}
+ɩ2ɩ > ɩɩ2 / _~{T}
+ɩ3ɩ > ɩɩ3 / _~{T}
+ɩ4ɩ > ɩɩ4 / _~{T}
+o1o1 > oo1
+o2o2 > oo2
+o3o3 > oo3
+o4o4 > oo4
+o1o3 > oo5
+o3o1 > oo4
+o1o > oo1 / _~{T}
+o2o > oo2 / _~{T}
+o3o > oo3 / _~{T}
+o4o > oo4 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ2ɔ2 > ɔɔ2
+ɔ3ɔ3 > ɔɔ3
+ɔ4ɔ4 > ɔɔ4
+ɔ1ɔ3 > ɔɔ5
+ɔ3ɔ1 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ2ɔ > ɔɔ2 / _~{T}
+ɔ3ɔ > ɔɔ3 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+u1u1 > uu1
+u2u2 > uu2
+u3u3 > uu3
+u4u4 > uu4
+u1u3 > uu5
+u3u1 > uu4
+u1u > uu1 / _~{T}
+u2u > uu2 / _~{T}
+u3u > uu3 / _~{T}
+u4u > uu4 / _~{T}
+ʋ1ʋ1 > ʋʋ1
+ʋ2ʋ2 > ʋʋ2
+ʋ3ʋ3 > ʋʋ3
+ʋ4ʋ4 > ʋʋ4
+ʋ1ʋ3 > ʋʋ5
+ʋ3ʋ1 > ʋʋ4
+ʋ1ʋ > ʋʋ1 / _~{T}
+ʋ2ʋ > ʋʋ2 / _~{T}
+ʋ3ʋ > ʋʋ3 / _~{T}
+ʋ4ʋ > ʋʋ4 / _~{T}
+A1A1 > AA1
+A2A2 > AA2
+A3A3 > AA3
+A4A4 > AA4
+A1A3 > AA5
+A3A1 > AA4
+A1A > AA1 / _~{T}
+A2A > AA2 / _~{T}
+A3A > AA3 / _~{T}
+A4A > AA4 / _~{T}
+E1E1 > EE1
+E2E2 > EE2
+E3E3 > EE3
+E4E4 > EE4
+E1E3 > EE5
+E3E1 > EE4
+E1E > EE1 / _~{T}
+E2E > EE2 / _~{T}
+E3E > EE3 / _~{T}
+E4E > EE4 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ2Ɛ2 > ƐƐ2
+Ɛ3Ɛ3 > ƐƐ3
+Ɛ4Ɛ4 > ƐƐ4
+Ɛ1Ɛ3 > ƐƐ5
+Ɛ3Ɛ1 > ƐƐ4
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+Ɛ2Ɛ > ƐƐ2 / _~{T}
+Ɛ3Ɛ > ƐƐ3 / _~{T}
+Ɛ4Ɛ > ƐƐ4 / _~{T}
+I1I1 > II1
+I2I2 > II2
+I3I3 > II3
+I4I4 > II4
+I1I3 > II5
+I3I1 > II4
+I1I > II1 / _~{T}
+I2I > II2 / _~{T}
+I3I > II3 / _~{T}
+I4I > II4 / _~{T}
+Ɩ1Ɩ1 > ƖƖ1
+Ɩ2Ɩ2 > ƖƖ2
+Ɩ3Ɩ3 > ƖƖ3
+Ɩ4Ɩ4 > ƖƖ4
+Ɩ1Ɩ3 > ƖƖ5
+Ɩ3Ɩ1 > ƖƖ4
+Ɩ1Ɩ > ƖƖ1 / _~{T}
+Ɩ2Ɩ > ƖƖ2 / _~{T}
+Ɩ3Ɩ > ƖƖ3 / _~{T}
+Ɩ4Ɩ > ƖƖ4 / _~{T}
+O1O1 > OO1
+O2O2 > OO2
+O3O3 > OO3
+O4O4 > OO4
+O1O3 > OO5
+O3O1 > OO4
+O1O > OO1 / _~{T}
+O2O > OO2 / _~{T}
+O3O > OO3 / _~{T}
+O4O > OO4 / _~{T}
+Ɔ1Ɔ1 > ƆƆ1
+Ɔ2Ɔ2 > ƆƆ2
+Ɔ3Ɔ3 > ƆƆ3
+Ɔ4Ɔ4 > ƆƆ4
+Ɔ1Ɔ3 > ƆƆ5
+Ɔ3Ɔ1 > ƆƆ4
+Ɔ1Ɔ > ƆƆ1 / _~{T}
+Ɔ2Ɔ > ƆƆ2 / _~{T}
+Ɔ3Ɔ > ƆƆ3 / _~{T}
+Ɔ4Ɔ > ƆƆ4 / _~{T}
+U1U1 > UU1
+U2U2 > UU2
+U3U3 > UU3
+U4U4 > UU4
+U1U3 > UU5
+U3U1 > UU4
+U1U > UU1 / _~{T}
+U2U > UU2 / _~{T}
+U3U > UU3 / _~{T}
+U4U > UU4 / _~{T}
+Ʋ1Ʋ1 > ƲƲ1
+Ʋ2Ʋ2 > ƲƲ2
+Ʋ3Ʋ3 > ƲƲ3
+Ʋ4Ʋ4 > ƲƲ4
+Ʋ1Ʋ3 > ƲƲ5
+Ʋ3Ʋ1 > ƲƲ4
+Ʋ1Ʋ > ƲƲ1 / _~{T}
+Ʋ2Ʋ > ƲƲ2 / _~{T}
+Ʋ3Ʋ > ƲƲ3 / _~{T}
+Ʋ4Ʋ > ƲƲ4 / _~{T}
+
+[map]
+ʘ > 0
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʋ > ʊ
+ʋʋ > ʊː
+A > ã
+AA > ãː
+E > ẽ
+EE > ẽː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+Ɩ > ɪ̃
+ƖƖ > ɪ̃ː
+O > õ
+OO > õː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+Ʋ > ʊ̃
+ƲƲ > ʊ̃ː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+gb > ɡ͡b
+kp > k͡p
+c > c
+j > ɟ
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+
+[post]
+{O} > {N} / (m|n|ɲ|ŋ|ŋ͡m)[wlrj]?_
+
+[stress]
+none
+
+[num]
+%card
+1: ǀdo
+2: ǃhɔn
+3: ta
+4: ǀhɛn
+5: ǂhun
+6: ǀhuonnɔ
+7: ǃnɩpata
+8: ǃnɩpahɔn
+9: seledo
+10: ǀpu[ ǂtu ǃo >>]
+20/20: ǀwlʋ[ ǂtu ǃo >>]
+40/20: ǀwlɩɩ <<[ ǂtu ǃo >>]
+100: ǀhɔtrʋ[ ǂtu ǃo >>]
+200: ǀhɔtrʋwɩɩ <<[ ǂtu ǃo >>]
+1000: ǃmɩlo[ ǂtu ǃo >>]
+2000: ǃmɩlowɩ <<[ ǂtu ǃo >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

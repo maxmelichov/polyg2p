@@ -1,0 +1,108 @@
+// Goemai (Plateau State, Nigeria), the spelling of B. Hellwig's grammar.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:ank, which gives letter and sound side by side: p t k f s sh are aspirated, p' t' k' f' s' sh' plain, b' d' the implosives, u̲ ʉ, oe ə, o̲o̲ ɔː, j ʒ, ng and ngh ŋ, doubled vowels long.
+// p t k after a vowel at the end of a word are plain: our reading, for the source has aspiration before vowels only as a contrast.
+// Tone is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Goemai.htm (B. Hellwig), in IPA there, spelled here: twenties, 1 to 30, the tens, 100, 200, 1000. 41 to 219 are built like 21; 201 to 219 would sound like 220 and more, so all from 220 on but 1000 are read in English.
+// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+name = Goemai
+alias = ankwe ankwai
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+VV = a e i o u ʉ ọ
+
+[pre]
+u̲ > ʉ
+u̱ > ʉ
+o̲ > ọ
+o̱ > ọ
+[ʼ’ʻ‘ꞌ`´] > '
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+p > p' / {VV}_#
+t > t' / {VV}_#
+k > k' / {VV}_#
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+ọọ > ɔː
+oe > ə
+u > u
+uu > uː
+ʉ > ʉ
+ʉʉ > ʉː
+b > b
+b' > ɓ
+d > d
+d' > ɗ
+f > fʰ
+f' > f
+g > ɡ
+h > h
+j > ʒ
+k > kʰ
+k' > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngh > ŋ
+p > pʰ
+p' > p
+r > r
+s > sʰ
+s' > s
+sh > ʃʰ
+sh' > ʃ
+t > tʰ
+t' > t
+v > v
+w > w
+y > j
+z > z
+' > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: mee
+2: voel
+3: k'un
+4: f'oer
+5: paat
+6: poemoe
+7: poevoel
+8: puk'un
+9: poef'ar
+10: s'ar
+11: s'ar sh'ik'a >%u>
+20/20: yagurum[ sh'ik'a >%u>]
+40/20: yagurum <<[ sh'ik'a >%u>]
+220: =%none=
+1000: dubu
+1001: =%none=
+%u
+1: goemee
+2: =%spellout=

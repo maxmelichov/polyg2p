@@ -31,8 +31,8 @@ use crate::Out;
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "komma";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
-    "ɑː", "beː", "seː", "deː", "iə", "ɛf", "xeː", "hɑː", "i", "jeː", "kɑː", "ɛl", "ɛm", "ɛn", "ʊə", "peː", "ky", "ɛr",
-    "ɛs", "teː", "y", "veː", "vɑː", "ɛks", "əi", "zɛt",
+    "ɑː", "biə", "siə", "diə", "iə", "ɛf", "xiə", "hɑː", "i", "jiə", "kɑː", "ɛl", "ɛm", "ɛn", "ʊə", "piə", "ky", "ɛr",
+    "ɛs", "tiə", "y", "fiə", "viə", "ɛks", "əi", "zɛt",
 ]);
 
 /// Function words read without a stress mark.
@@ -286,11 +286,157 @@ pub fn word(w: &str) -> String {
     }
     match c.as_str() {
         "mnr" => return "mənˈiər".into(),
-        "mev" => return "məfrˈœu".into(),
+        "mev" | "mevrou" => return "məfrˈœu".into(),
         _ => {}
     }
     // sj is one sound (Sjina, sjokolade)
-    r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w))
+    let p = r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w));
+    // dj at the start is one sound (djy, djou), too rare for the trees
+    let p = if c.starts_with("dj") { p.replacen("dj", "dʒ", 1) } else { p };
+    stress_loan(&c, &voiceless(&p))
+}
+
+/// Voice of b, d before a voiceless consonant, also at the seam of a compound: aandklok ɑːntklɔk, veldfliek fɛltflik,
+/// subsidie sœpsidi.
+fn voiceless(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let mut out = String::with_capacity(p.len());
+    for (i, &ch) in c.iter().enumerate() {
+        let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
+        out.push(match (ch, next) {
+            ('b', Some('p' | 't' | 'k' | 'f' | 's' | 'x' | 'h')) => 'p',
+            ('d', Some('p' | 't' | 'k' | 'f' | 's' | 'x' | 'h')) => 't',
+            _ => ch,
+        });
+    }
+    out
+}
+
+/// Loan endings with the stress, and the syllable that has it, counted from the end of the word.
+const LOAN_END: &[(&str, usize)] = &[
+    // Afrikaans, Amerikaner; publikasie, polisie, vakansie, diskussie; Januarie; televisies
+    ("aans", 1), ("aanse", 2), ("kaner", 2), ("kaners", 2), ("iaan", 1), ("iane", 2), ("asie", 2), ("asies", 2), ("isie", 2), ("isies", 2), ("usie", 2), ("usies", 2), ("nsie", 2), ("nsies", 2), ("missie", 2), ("kussie", 2),
+    ("fessie", 2), ("ressie", 2), ("missies", 2), ("kussies", 2), ("ksie", 2), ("ksies", 2), ("arie", 2), ("aries", 2), ("orie", 2), ("ories", 2), ("teorie", 1), ("kategorie", 1), ("allegorie", 1),
+    // ekonomie, biologie, fotografie, demokrasie, filosofie
+    ("nomie", 1), ("logie", 1), ("grafie", 1), ("krasie", 1), ("plomasie", 1), ("sofie", 1),
+    // ekonomies, logies, histories, prakties, tipies; universele has the second e
+    ("omies", 2), ("ogies", 2), ("ities", 2), ("aties", 2), ("eties", 2), ("aliese", 3), ("istiese", 3), ("isties", 2), ("fies", 2),
+    // politiek, fabriek, musiek, republiek; positief; kultuur, figuur; direkteur
+    ("tiek", 1), ("tieke", 2), ("briek", 1), ("brieke", 2), ("bliek", 1), ("blieke", 2), ("niek", 1), ("nieke", 2), ("musiek", 1), ("fisiek", 1), ("fisieke", 2), ("tief", 1), ("tiewe", 2), ("sief", 1), ("siewe", 2),
+    ("tuur", 1), ("ture", 2), ("guur", 1), ("gure", 2), ("natuurlik", 2), ("natuurlike", 3), ("teur", 1), ("teurs", 1), ("sseur", 1), ("nieur", 1), ("nieurs", 1),
+    // biblioteek, telefoon, mikroskoop, bioloog, fotograaf, sosialisme, museum, gimnasium
+    ("teek", 1), ("teke", 2), ("foon", 1), ("fone", 2), ("foons", 1), ("skoop", 1), ("skope", 2), ("oloog", 1), ("oloë", 2), ("ograaf", 1), ("ograwe", 2), ("isme", 2), ("ismes", 2), ("ium", 3), ("eum", 2),
+    ("neel", 1), ("ieel", 1), ("iele", 2), ("ueel", 1), ("uele", 2), ("ikant", 1), ("ikante", 2), ("uut", 1), ("ute", 2), ("ese", 2), ("iese", 3), ("presiese", 2), ("verliese", 2), ("adviese", 2), ("serviese", 2), ("deviese", 2), ("markiese", 2), ("kommiese", 2), ("esies", 2), ("tika", 3), ("rika", 3), ("ment", 1), ("mente", 2),
+    // arriveer, fouteer, fassineer; kalkoen, pampoen, miljoen; majoor; intiem; neutraal; dokumentêr
+    ("teer", 1), ("neer", 1), ("deer", 1), ("iveer", 1), ("loen", 1), ("koen", 1), ("poen", 1), ("joen", 1), ("ioen", 1), ("joor", 1), ("tiem", 1), ("traal", 1), ("naal", 1), ("iaal", 1),
+    ("têr", 1), ("lêr", 1),
+];
+
+/// Native words with such letters, and compounds of them (see|steek, honde|huisie).
+const NOT_LOAN: &[&str] = &["winskoop", "piekniek", "stuur", "sture", "bestuur", "steek", "steke", "duur", "rusie", "uisie", "eisie", "uisies", "eisies", "storie", "stories", "oksie", "oksies", "oomies", "straal", "skoen", "gese", "wese", "lese", "vrese", "genese"];
+
+/// Verbs after mis- (miskˈen, mishˈandel); nouns and adjectives keep the stress on it (misdaad, misdryf, mistig, mislik).
+const MIS_VERB: &[&str] = &["ken", "lei", "handel", "vorm", "reken", "plaas", "gun", "deel", "tas", "agt", "vat", "loop", "moedig", "bruikte", "kien"];
+/// Nouns in on- with be-, ver-.
+const ON_NOUN: &[&str] = &["onvermoë", "onverstand", "onbegrip", "onbenul", "onbehae"];
+/// Loans that are the last part of compounds (trein|stasie, water|temperatuur): the first part keeps the stress.
+const LOAN_HEAD: &[&str] = &[
+    "stasie", "biblioteek", "temperatuur", "produksie", "republiek", "museum", "musiek", "materiaal", "ekonomie", "teorie", "kategorie", "offensief", "miljoen", "medium", "federasie", "posisie", "anneksasie",
+    "transaksie", "struktuur", "element", "lokomotief", "ingenieur", "universiteit", "fabriek", "politiek", "kultuur", "literatuur", "toneel", "organisasie", "administrasie", "operasie", "situasie", "polisie",
+    "tegnologie", "funksie", "instituut", "dokument", "instrument", "direkteur", "redakteur", "telefoon", "televisie", "departement", "argitektuur", "generaal", "liniaal", "massief", "tektoniek", "nasie", "vlies", "bries",
+];
+/// First parts that belong to the loan: kon|federasie, trans|aksie, dis|posisie.
+const LOAN_PREFIX: &[&str] = &["kon", "kom", "inter", "trans", "dis", "des", "sub", "sup", "super", "supra", "eks", "per", "her", "pre", "ver", "ge", "on"];
+
+/// The first part of a compound with a loan as its last part. A first part in -o, -i, -a is a Greek or Latin one (fotobiblioteek is left alone).
+fn loan_compound(w: &str) -> Option<&str> {
+    let singular = [("ieke", "iek"), ("iese", "ies"), ("ture", "tuur"), ("iewe", "ief"), ("iale", "iaal"), ("ente", "ent"), ("fone", "foon"), ("s", ""), ("", "")];
+    singular.iter().find_map(|(pl, sg)| {
+        let b = w.strip_suffix(pl)?;
+        let one = format!("{b}{sg}");
+        LOAN_HEAD.iter().find_map(|h| {
+            let l = one.strip_suffix(h)?;
+            let own = l.chars().count() > 2 && l.contains(['a', 'e', 'i', 'o', 'u', 'y']) && !l.ends_with(['o', 'i', 'a']) && !LOAN_PREFIX.contains(&l);
+            let two = match *h {
+                // not mani|festasie, stag|nasie
+                "stasie" => own && !["fe", "te", "ge", "ve"].iter().any(|x| l.ends_with(x) && !l.ends_with("mte")),
+                "nasie" => own && (l.ends_with('s') || l.ends_with("oog") || l == "vyf"),
+                _ => own,
+            };
+            two.then(|| &w[..l.len()])
+        })
+    })
+}
+
+/// A loan has the stress on its Romance or Greek ending (Dutch and Afrikaans alike: universiteit, fabriek, polisie),
+/// which the dictionaries, having no stress, do not say: move the mark there.
+fn stress_loan(w: &str, p: &str) -> String {
+    // on- or mis- before a verb or before be-, ver-, ont-: the stem has the stress (onbekend, onverhoeds, misken)
+    let stem = if let Some(b) = w.strip_prefix("on").filter(|b| !ON_NOUN.contains(&w) && ["be", "ver", "ont", "her"].iter().any(|x| b.strip_prefix(x).is_some_and(|y| y.starts_with(cons)))) {
+        (b.len() > 4).then_some(2)
+    } else if w.starts_with("misverstaan") || w.strip_prefix("misge").is_some_and(|b| MIS_VERB.iter().any(|x| b.starts_with(x))) {
+        Some(2)
+    } else if w.strip_prefix("mis").is_some_and(|b| !b.starts_with("rekening") && MIS_VERB.iter().any(|x| b.starts_with(x))) {
+        Some(1)
+    } else {
+        None
+    };
+    if let Some(k) = stem
+        && let Some(p) = stress_nucleus(p, |n| (n > k).then_some(k))
+    {
+        return p;
+    }
+    // regerings|struktuur, telekommunikasie|tegnologie: the stress of the first part
+    if let Some(l) = loan_compound(w) {
+        let k = word(l).split_once('ˈ').map_or(0, |(h, _)| nuclei(&h.chars().filter(|x| *x != 'ˌ').collect::<Vec<_>>()).len());
+        let p = if w.contains("museum") { p.replace("iøm", "iəœm") } else { p.to_string() };
+        return stress_nucleus(&p, |n| (n > k).then_some(k)).unwrap_or(p);
+    }
+    let Some(&(end, from_end)) = LOAN_END.iter().filter(|(e, _)| w.ends_with(e)).max_by_key(|(e, _)| e.len()) else {
+        return p.to_string();
+    };
+    let head = &w[..w.len() - end.len()];
+    // streek|literatuur, misdaad|toneel: a doubled vowel is Afrikaans spelling, so this is a compound with the stress on its first part
+    let compound = ["aa", "ee", "oo"].iter().any(|x| head.contains(x)) && nuclei(&p.chars().collect::<Vec<_>>()).len() > from_end + 2;
+    if compound || !p.contains('ˈ') || !head.is_empty() && !head.contains(['a', 'e', 'i', 'o', 'u', 'y']) || NOT_LOAN.iter().any(|x| w.ends_with(x)) {
+        return p.to_string();
+    }
+    // museum: e and u are two vowels
+    let p = if end == "eum" { p.replace("iøm", "iəœm") } else { p.to_string() };
+    stress_nucleus(&p, |n| n.checked_sub(from_end)).unwrap_or(p)
+}
+
+fn cons(c: char) -> bool {
+    !"aeiouyêôëïûéè".contains(c)
+}
+
+/// The reading with its one stress mark on the vowel that `at` picks from the number of vowels.
+fn stress_nucleus(p: &str, at: impl Fn(usize) -> Option<usize>) -> Option<String> {
+    let c: Vec<char> = p.chars().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect();
+    let v = nuclei(&c);
+    let k = v[at(v.len())?];
+    Some(format!("{}ˈ{}", c[..k].iter().collect::<String>(), c[k..].iter().collect::<String>()))
+}
+
+/// The start of each vowel or diphthong of a reading.
+fn nuclei(c: &[char]) -> Vec<usize> {
+    const TWO: &[&str] = &["iə", "ʊə", "iø", "œu", "œy", "əi", "ɛi", "ɑi", "ɐi", "ui", "oə", "iu"];
+    let vowel = |x: char| "ɑɐaæeəɛiɪoɔøœuʊy".contains(x);
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < c.len() {
+        if !vowel(c[i]) {
+            i += 1;
+            continue;
+        }
+        out.push(i);
+        let two: String = c[i..c.len().min(i + 2)].iter().collect();
+        i += if TWO.contains(&two.as_str()) { 2 } else { 1 };
+        while i < c.len() && c[i] == 'ː' {
+            i += 1;
+        }
+    }
+    out
 }
 
 /// The letter rules, for an installation without the data files.
@@ -312,7 +458,8 @@ fn rules(w: &str) -> String {
     // unstressed prefix
     let mut prefix: Option<(usize, &'static str)> = None;
     if !NOT_PREFIX.contains(&ws.as_str()) {
-        for (p, ph, k) in [("ver", "fər", 3usize), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
+        // on- + ge- (ongelukkig, ongeveer, ongewoon): both unstressed, the stem carries the stress
+        for (p, ph, k) in [("onge", "ɔnxə", 4usize), ("ver", "fər", 3), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
             if ws.starts_with(p) && ws.chars().count() >= k + 2 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
                 let chars: Vec<char> = ws.chars().collect();
                 // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
@@ -326,7 +473,9 @@ fn rules(w: &str) -> String {
                     || matches!(on.as_str(), "str" | "skr" | "spr" | "spl" | "skl" | "sch");
                 // ver- her- before a vowel other than e are prefixes too (veral, verander, herinner)
                 let v_start = nv == 0 && matches!(p, "ver" | "her") && chars.len() >= 5 && rest.first().is_some_and(|c| "aiou".contains(*c));
-                if (nv > 0 && legal && rest.len() >= 3) || (nv > 0 && legal && rest.len() == 2 && rest[1] == 'y') || v_start || p == "ont" {
+                // a one-syllable stem after ge-/be- is enough (gesê, gedoen, besê)
+                let short_stem = rest.len() == 2 && "yêôaeiou".contains(rest[1]);
+                if (nv > 0 && legal && rest.len() >= 3) || (nv > 0 && legal && short_stem) || v_start || p == "ont" {
                     prefix = Some((k, ph));
                     break;
                 }
@@ -337,7 +486,7 @@ fn rules(w: &str) -> String {
     let mut toks = tokens(&body);
     // syllable nuclei
     let nucl: Vec<usize> = toks.iter().enumerate().filter(|(_, x)| x.k != K::C).map(|(i, _)| i).collect();
-    let stress_syl = if prefix.is_some() { 0 } else { 0 };
+    let stress_syl = loan_stress(&body).unwrap_or(0);
     let stressed = |idx: usize| -> bool { nucl.get(stress_syl) == Some(&idx) };
     // resolve single vowel letters
     for &ix in nucl.iter() {
@@ -408,7 +557,7 @@ fn rules(w: &str) -> String {
     if let Some((_, ph)) = prefix {
         out.push_str(ph);
     }
-    let stress_at = if prefix.is_some() { nucl.first().copied() } else { nucl.first().copied() };
+    let stress_at = nucl.get(stress_syl).copied();
     for (j, tk) in toks.iter().enumerate() {
         if Some(j) == stress_at && mark && (nucl.len() > 1 || prefix.is_some() || true) && !UNSTRESSED.contains(&ws2) {
             out.push('ˈ');
@@ -417,6 +566,47 @@ fn rules(w: &str) -> String {
         out.push_str(ph);
     }
     out
+}
+
+/// Stressed loan suffixes (Afrikaans follows Dutch: the Romance suffix carries the main stress): -eer and its
+/// forms (regeer, regering, studeerde), -iteit (on -teit), -ent (student, parlement), and -aal, -ant, -ier
+/// (hospitaal, interessant, rivier). Except -iteit, only after one consonant (a doubled letter is one) after a vowel,
+/// which keeps native compounds out (moeder|taal, oor|kant); -aal, -ant, -ier also need a full vowel before that
+/// consonant, not the e of a compound joint (binne|kant), and -ier is not a native monosyllable dier, hier, vier,
+/// bier after a consonant (plaas|dier; ri|vier is the loan).
+/// Returns the index of the stressed syllable.
+fn loan_stress(body: &[char]) -> Option<usize> {
+    const SUF: &[(&str, bool)] = &[
+        ("iteite", false), ("iteit", false), ("eerders", false), ("eerder", false), ("eerde", false), ("ering", false),
+        ("eringe", false), ("eer", false), ("ente", false), ("ent", false),
+        ("ale", true), ("aal", true), ("ante", true), ("ant", true), ("iere", true), ("ier", true),
+    ];
+    let w: String = body.iter().collect();
+    let n = body.len();
+    let is_v = |c: char| "aeiouyêôëïû".contains(c);
+    for (suf, strict) in SUF {
+        if !w.ends_with(suf) {
+            continue;
+        }
+        let start = n - suf.chars().count();
+        if start < 2 {
+            return None;
+        }
+        let iteit = suf.starts_with("iteit");
+        // the vowel letter before the one consonant (a doubled consonant counts as one: interes|sant)
+        let vpos = if start >= 3 && body[start - 1] == body[start - 2] { start - 3 } else { start - 2 };
+        if !iteit && (is_v(body[start - 1]) || !is_v(body[vpos])) {
+            return None;
+        }
+        let native_head = ["dier", "hier", "vier", "bier"].iter().any(|x| w.strip_suffix(x).is_some_and(|h| h.chars().last().is_some_and(|c| !is_v(c))));
+        if *strict && (body[vpos] == 'e' || native_head) {
+            return None;
+        }
+        let before: Vec<char> = body[..start].to_vec();
+        let k = tokens(&before).iter().filter(|t| t.k != K::C).count() + usize::from(iteit);
+        return (k >= 1).then_some(k);
+    }
+    None
 }
 
 pub fn join(_outs: &mut [Out]) {}
@@ -535,7 +725,7 @@ mod tests {
             ("'n", "ə"),
             // o and u keep their long value in an open unstressed syllable; ŋ closes a syllable
             ("hobo", "hˈʊəbʊə"),
-            ("dokument", "dˈʊəkymənt"),
+            ("dokument", "dʊəkymˈɛnt"),
             ("honger", "hˈɔŋər"),
             // i glide after a before -tjie/-djie; -ige; e before r/l + a final consonant
             ("katjie", "kˈɐiki"),
@@ -564,4 +754,71 @@ mod tests {
         assert_eq!(cardinal(101).join(" "), "honderd en een");
         assert_eq!(cardinal(2024).join(" "), "twee duisend en vier en twintig");
     }
+
+    /// The mark of the reading moves to the Romance ending; voice before a voiceless consonant.
+    #[test]
+    fn loans_and_seams() {
+        for (w, p, q) in [
+            ("afrikaans", "ˈɐfrikɑːns", "ɐfrikˈɑːns"),
+            ("biblioteek", "bˈəbliʊətiək", "bəbliʊətˈiək"),
+            ("situasie", "sˈityɑːsi", "sityˈɑːsi"),
+            ("polisie", "pˈʊəlisi", "pʊəlˈisi"),
+            ("vakansie", "fˈɑːkɐnsi", "fɑːkˈɐnsi"),
+            ("ekonomie", "ˈiəkʊənʊəmi", "iəkʊənʊəmˈi"),
+            ("museum", "mˈysiøm", "mysˈiəœm"),
+            ("grammatika", "xrˈɐmɐtikɐ", "xrɐmˈɐtikɐ"),
+            ("misken", "mˈəskɛn", "məskˈɛn"),
+            ("onbekend", "ˈɔnbəkɛnt", "ɔnbəkˈɛnt"),
+            ("streekliteratuur", "strˈiəklitərɐtyr", "strˈiəklitərɐtyr"),
+            // native compounds and words
+            ("aandag", "ˈɑːndɐx", "ˈɑːndɐx"),
+            ("seesteek", "sˈiəstiək", "sˈiəstiək"),
+            ("miskien", "mˈəskin", "məskˈin"),
+            ("misverstaan", "mˈəsfərstɑːn", "məsfərstˈɑːn"),
+            ("mistig", "mˈəstəx", "mˈəstəx"),
+            ("mislik", "mˈəslək", "mˈəslək"),
+            ("onvermoë", "ˈɔnfərmʊəə", "ˈɔnfərmʊəə"),
+            // -iese has the stress before it, -ese on it
+            ("ekonomiese", "ˈɛkunʊəmisə", "ɛkunˈʊəmisə"),
+            ("politiese", "pˈulitisə", "pulˈitisə"),
+            ("etniese", "ˈɛtnisə", "ˈɛtnisə"),
+            ("presiese", "prˈəsisə", "prəsˈisə"),
+            ("verliese", "fˈərlisə", "fərlˈisə"),
+            ("adviese", "ˈɐtfisə", "ɐtfˈisə"),
+            ("kommiese", "kˈɔmisə", "kɔmˈisə"),
+            ("trommelvliese", "trɔməlflˈisə", "trˈɔməlflisə"),
+            ("misrekening", "mˈəsriəkənəŋ", "mˈəsriəkənəŋ"),
+            ("kanadese", "kˈɐnɐdiəsə", "kɐnɐdˈiəsə"),
+            ("teorie", "tˈiuri", "tiurˈi"),
+            // a loan as the last part of a compound
+            ("treinstasie", "trˈəinstɑːsi", "trˈəinstɑːsi"),
+            ("watertemperatuur", "vˈɑːtərtəmpərɐtyr", "vˈɑːtərtəmpərɐtyr"),
+            ("piekniek", "pˈiknik", "pˈiknik"),
+        ] {
+            assert_eq!(stress_loan(w, p), q, "{w}");
+        }
+        assert_eq!(voiceless("ˈɑːndklɔk"), "ˈɑːntklɔk");
+        assert_eq!(voiceless("sœbsˈidi"), "sœpsˈidi");
+    }
+
+    /// Stressed loan suffixes (-eer, -ering, -iteit, -ent, -aal, -ier) and on-ge- / one-syllable ge- stems.
+    #[test]
+    fn loan_stress_prefixes() {
+        for (w, p) in [
+            ("regering", "rəxˈiərəŋ"),
+            ("studeer", "stydˈiər"),
+            ("kwaliteit", "kvɑːlitˈɛit"),
+            ("student", "stydˈɛnt"),
+            ("hospitaal", "hɔspitˈɑːl"),
+            ("gesê", "xəsˈɛː"),
+            ("ongelukkig", "ɔnxəlˈœkəx"),
+            // native compounds keep the first syllable
+            ("moedertaal", "mˈudərtɑːl"),
+            ("binnekant", "bˈənəkɐnt"),
+            ("plaasdier", "plˈɑːsdir"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
 }

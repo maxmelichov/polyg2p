@@ -23,7 +23,7 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
 
 const TR: UnitLang = UnitLang {
     units: &[
-        "km/sa=kilometre bölü saat,kilometre bölü saat",
+        "km/sa=saatte {} kilometre",
         "km/saat=kilometre bölü saat,kilometre bölü saat",
         "km/h=kilometre bölü saat,kilometre bölü saat",
         "m/s=metre bölü saniye,metre bölü saniye",
@@ -79,10 +79,16 @@ const TR: UnitLang = UnitLang {
         "kPa=kilopaskal,kilopaskal",
         "bar=bar,bar",
         "dB=desibel,desibel",
-        "‰=binde,binde",
+        "‰=binde {},binde {}",
         "V=volt,volt",
         "W=vat,vat",
         "°F=Fahrenheit derece,Fahrenheit derece",
+        // (tools/cldr_unit_rows.py)
+        "t=ton,ton",
+        "mbar=milibar,milibar",
+        "kbit=kilobit,kilobit",
+        "Mbit=megabit,megabit",
+        "Gbit=gigabit,gigabit",
     ],
     range: "ila",
     times: "çarpı",
@@ -91,6 +97,7 @@ const TR: UnitLang = UnitLang {
 
 const HU: UnitLang = UnitLang {
     units: &[
+        "kB=kilobájt",
         "°C=Celsius-fok,Celsius-fok",
         "km/h=kilométer per óra,kilométer per óra",
         "m/s=méter per szekundum,méter per szekundum",
@@ -145,6 +152,15 @@ const HU: UnitLang = UnitLang {
         "t=tonna,tonna",
         "°F=Fahrenheit-fok,Fahrenheit-fok",
         "Mbit/s=megabit per szekundum,megabit per szekundum",
+        // (tools/cldr_unit_rows.py)
+        "ha=hektár,hektár",
+        "s=másodperc,másodperc",
+        "ms=ezredmásodperc,ezredmásodperc",
+        "mbar=millibar,millibar",
+        "dB=decibel,decibel",
+        "kbit=kilobit,kilobit",
+        "Mbit=megabit,megabit",
+        "Gbit=gigabit,gigabit",
     ],
     range: "",
     times: "",
@@ -153,12 +169,16 @@ const HU: UnitLang = UnitLang {
 
 const EL: UnitLang = UnitLang {
     units: &[
+        "m/s=μέτρο ανά δευτερόλεπτο,μέτρα ανά δευτερόλεπτο",
+        "°C=βαθμός Κελσίου,βαθμοί Κελσίου",
+        "kWh=κιλοβατώρα,κιλοβατώρες",
         "km/h=χιλιόμετρο την ώρα,χιλιόμετρα την ώρα",
         "km=χιλιόμετρο,χιλιόμετρα",
         "cm=εκατοστό,εκατοστά",
         "mm=χιλιοστό,χιλιοστά",
         "m=μέτρο,μέτρα",
         "kg=κιλό,κιλά",
+        "kcal=χιλιοθερμίδα,χιλιοθερμίδες",
         "mg=χιλιοστόγραμμο,χιλιοστόγραμμα",
         "g=γραμμάριο,γραμμάρια",
         "ml=χιλιοστόλιτρο,χιλιοστόλιτρα",
@@ -186,9 +206,21 @@ const EL: UnitLang = UnitLang {
         "GB=γιγαμπάιτ,γιγαμπάιτ",
         "TB=τεραμπάιτ,τεραμπάιτ",
         "‰=τοις χιλίοις,τοις χιλίοις",
+        // (tools/cldr_unit_rows.py)
+        "dl=δεκατόλιτρο,δεκατόλιτρα",
+        "µg=μικρογραμμάριο,μικρογραμμάρια",
+        "t=τόνος,τόνοι",
+        "h=ώρα,ώρες",
+        "ms=χιλιοστό του δευτερολέπτου,χιλιοστά του δευτερολέπτου",
+        "kJ=κιλοτζάουλ,κιλοτζάουλ",
+        "mbar=μιλιμπάρ,μιλιμπάρ",
+        "hPa=εκτοπασκάλ,εκτοπασκάλ",
+        "kbit=kilobit,kilobit",
+        "Mbit=megabit,megabit",
+        "Gbit=gigabit,gigabit",
     ],
     range: "",
-    times: "",
+    times: "επί",
     form: one_many,
 };
 
@@ -255,6 +287,12 @@ const ET: UnitLang = UnitLang {
         "dB=detsibell,detsibelli",
         "‰=promill,promilli",
         "mg/l=milligramm liitris,milligrammi liitris",
+        // (tools/cldr_unit_rows.py)
+        "t=tonn,tonni",
+        "mbar=millibaar,millibaari",
+        "kbit=kilobitt,kilobitti",
+        "Mbit=megabitt,megabitti",
+        "Gbit=gigabitt,gigabitti",
     ],
     range: "kuni",
     times: "korda",
@@ -309,6 +347,7 @@ const LV: UnitLang = UnitLang {
         "nm=nanometrs,nanometri,nanometru",
         "m=metrs,metri,metru",
         "kg=kilograms,kilogrami,kilogramu",
+        "kcal=kilokalorija,kilokalorijas,kilokaloriju",
         "mg=miligrams,miligrami,miligramu",
         "µg=mikrograms,mikrogrami,mikrogramu",
         "g=grams,grami,gramu",
@@ -341,6 +380,17 @@ const LV: UnitLang = UnitLang {
         "bar=bārs,bāri,bāru",
         "dB=decibels,decibeli,decibelu",
         "kJ=kilodžouls,kilodžouli,kilodžoulu",
+        // (tools/cldr_unit_rows.py)
+        "t=tonna,tonnas,tonnu",
+        "h=stunda,stundas,stundu",
+        "min=minūte,minūtes,minūšu",
+        "s=sekunde,sekundes,sekunžu",
+        "ms=milisekunde,milisekundes,milisekunžu",
+        "kWh=kilovatstunda,kilovatstundas,kilovatstundu",
+        "mbar=milibārs,milibāri,milibāru",
+        "kbit=kilobits,kilobiti,kilobitu",
+        "Mbit=megabits,megabiti,megabitu",
+        "Gbit=gigabits,gigabiti,gigabitu",
     ],
     range: "",
     times: "",
@@ -352,6 +402,10 @@ const LV: UnitLang = UnitLang {
 /// is then wrong, which is the engine's.
 const SQ: UnitLang = UnitLang {
     units: &[
+        "kB=kilobajt",
+        "MB=megabajt",
+        "GB=gigabajt",
+        "TB=terabajt",
         "km/h=kilometër në orë,kilometra në orë",
         "m/s=metër në sekondë,metra në sekondë",
         "km²=kilometër katror,kilometra katrorë",
@@ -402,6 +456,7 @@ const SQ: UnitLang = UnitLang {
 /// denominator first (`saatda yüz kilometr`).
 const AZ: UnitLang = UnitLang {
     units: &[
+        "km/h=saatda {} kilometr",
         "km²=kvadrat kilometr",
         "m²=kvadrat metr",
         "cm²=kvadrat santimetr",
@@ -464,6 +519,7 @@ const AZ: UnitLang = UnitLang {
 /// comes first); `г` and `с` are left out (`2020 г.`, `с` the Russian preposition).
 const KK: UnitLang = UnitLang {
     units: &[
+        "km/h=сағатына {} километр",
         "km²=шаршы километр",
         "м²=шаршы метр",
         "m²=шаршы метр",
@@ -547,6 +603,7 @@ const KK: UnitLang = UnitLang {
 /// Uzbek (Latin): the noun stays in the singular after a number. `km/h` is left out (the denominator comes first).
 const UZ: UnitLang = UnitLang {
     units: &[
+        "km/h=soatiga {} kilometr",
         "km²=kvadrat kilometr",
         "m²=kvadrat metr",
         "cm²=kvadrat santimetr",
@@ -606,6 +663,13 @@ const UZ: UnitLang = UnitLang {
 /// temperature (`°C` is spoken before the number) are left out; `г` is left out (`г.`).
 const MN: UnitLang = UnitLang {
     units: &[
+        "km/h=цагт {} километр",
+        "m/s=секундэд {} метр",
+        "°C=Цельсийн хэм",
+        "км²=квадрат километр",
+        "km²=квадрат километр",
+        "м²=квадрат метр",
+        "m²=квадрат метр",
         "км=километр",
         "km=километр",
         "см=сантиметр",
@@ -669,6 +733,8 @@ const MN: UnitLang = UnitLang {
 /// after a number. `km/h` is left out (the denominator comes first: `ժամում`).
 const HY: UnitLang = UnitLang {
     units: &[
+        "km/h=կիլոմետր ժամում",
+        "m/s=մետր վայրկյանում",
         "km²=քառակուսի կիլոմետր",
         "կմ²=քառակուսի կիլոմետր",
         "m²=քառակուսի մետր",
@@ -738,6 +804,8 @@ const HY: UnitLang = UnitLang {
 /// singular after a number. `km/h` is left out (`საათში` follows the number).
 const KA: UnitLang = UnitLang {
     units: &[
+        "km/h=კილომეტრი საათში",
+        "m/s=მეტრი წამში",
         "km²=კვადრატული კილომეტრი",
         "კმ²=კვადრატული კილომეტრი",
         "m²=კვადრატული მეტრი",
@@ -834,6 +902,7 @@ const LT: UnitLang = UnitLang {
         "nm=nanometras,nanometrai,nanometrų,nanometro",
         "m=metras,metrai,metrų,metro",
         "kg=kilogramas,kilogramai,kilogramų,kilogramo",
+        "kcal=kilokalorija,kilokalorijos,kilokalorijų,kilokalorijos",
         "mg=miligramas,miligramai,miligramų,miligramo",
         "µg=mikrogramas,mikrogramai,mikrogramų,mikrogramo",
         "g=gramas,gramai,gramų,gramo",
@@ -856,6 +925,20 @@ const LT: UnitLang = UnitLang {
         "GHz=gigahercas,gigahercai,gigahercų,gigaherco",
         "dB=decibelas,decibelai,decibelų,decibelo",
         "°C=laipsnis Celsijaus,laipsniai Celsijaus,laipsnių Celsijaus,laipsnio Celsijaus",
+        // (tools/cldr_unit_rows.py)
+        "t=tona,tonos,tonų,tonos",
+        "h=valanda,valandos,valandų,valandos",
+        "min=minutė,minutės,minučių,minutės",
+        "s=sekundė,sekundės,sekundžių,sekundės",
+        "ms=milisekundė,milisekundės,milisekundžių,milisekundės",
+        "kWh=kilovatvalandė,kilovatvalandės,kilovatvalandžių,kilovatvalandės",
+        "kJ=kilodžaulis,kilodžauliai,kilodžaulių,kilodžaulio",
+        "bar=baras,barai,barų,baro",
+        "mbar=milibaras,milibarai,milibarų,milibaro",
+        "hPa=hektopaskalis,hektopaskaliai,hektopaskalių,hektopaskalio",
+        "kbit=kilobitas,kilobitai,kilobitų,kilobito",
+        "Mbit=megabitas,megabitai,megabitų,megabito",
+        "Gbit=gigabitas,gigabitai,gigabitų,gigabito",
     ],
     range: "iki",
     times: "kartus",

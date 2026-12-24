@@ -1,0 +1,410 @@
+// Sebat Bet Gurage (Chaha, Ezha, Gumer, Muher, Inor …; Ethiopia), the Ethiopic script with the letters of 2019 (𞟠 ቐ ኸ ጘ and labial m b f p) and the older ones (ⷐ ⷀ ⷈ ⷘ).
+// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Gouragué_sebat_bet, "Écriture": a table of all syllable letters with their sounds for ə u i a e ɨ o and the labial ones, and the letters replaced in 2019: ሐ for ኸ (h), 𞟠 for ⷐ (xʲ), ቐ for ⷀ (kʼʲ),
+// ኸ for ⷈ (kʲ), ጘ for ⷘ (ɡʲ).
+// ኸ is kʲ as in the new spelling; in older text it was h, which cannot be told apart here. The sixth order is ɨ or no vowel; where it has none is our own rule: at the end of a word and between VC and CV. st at the end stays together (number list).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chaha.htm (S. Rose), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Sebat Bet Gurage
+alias = gurage chaha sebatbeit
+script = Ethi
+numbers = am
+status = unmeasured
+thousands = ,
+
+[classes]
+K = h l m r s ʃ kʼ b v t t͡ʃ n ɲ ʔ k w ʕ z ʒ j d d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ f p kʲ ɡʲ kʼʲ xʲ kʷ ɡʷ kʼʷ mʷ bʷ fʷ pʷ hʷ sʷ tʷ
+V = ə u i a e o I
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+
+[pre]
+['’ʼ‘"] > 0
+
+[map]
+ሀ > hə
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > lə
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሏ > lʷa
+ሐ > hə
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > mə
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሟ > mʷa
+ሠ > sə
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ሧ > sʷa
+ረ > rə
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሯ > rʷa
+ሰ > sə
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሷ > sʷa
+ሸ > ʃə
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ሿ > ʃʷa
+ቀ > kʼə
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > bə
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቧ > bʷa
+ቨ > və
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ቯ > vʷa
+ተ > tə
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቷ > tʷa
+ቸ > t͡ʃə
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ቿ > t͡ʃʷa
+ነ > nə
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኗ > nʷa
+ኘ > ɲə
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+ኟ > ɲʷa
+አ > ʔə
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > kə
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ወ > wə
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʕə
+ዑ > ʕu
+ዒ > ʕi
+ዓ > ʕa
+ዔ > ʕe
+ዕ > ʕI
+ዖ > ʕo
+ዘ > zə
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዟ > zʷa
+ዠ > ʒə
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+ዧ > ʒʷa
+የ > jə
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > də
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ዷ > dʷa
+ጀ > d͡ʒə
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ጇ > d͡ʒʷa
+ገ > ɡə
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼə
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጧ > tʼʷa
+ጨ > t͡ʃʼə
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጯ > t͡ʃʼʷa
+ጰ > pʼə
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጷ > pʼʷa
+ጸ > sʼə
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ጿ > sʼʷa
+ፀ > sʼə
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fə
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፏ > fʷa
+ፐ > pə
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ፗ > pʷa
+ቐ > kʼʲə
+ቑ > kʼʲu
+ቒ > kʼʲi
+ቓ > kʼʲa
+ቔ > kʼʲe
+ቕ > kʼʲI
+ቖ > kʼʲo
+ኸ > kʲə
+ኹ > kʲu
+ኺ > kʲi
+ኻ > kʲa
+ኼ > kʲe
+ኽ > kʲI
+ኾ > kʲo
+ጘ > ɡʲə
+ጙ > ɡʲu
+ጚ > ɡʲi
+ጛ > ɡʲa
+ጜ > ɡʲe
+ጝ > ɡʲI
+ጞ > ɡʲo
+ቈ > kʼʷə
+ቊ > kʼʷi
+ቋ > kʼʷa
+ቌ > kʼʷe
+ቍ > kʼʷI
+ኰ > kʷə
+ኲ > kʷi
+ኳ > kʷa
+ኴ > kʷe
+ኵ > kʷI
+ጐ > ɡʷə
+ጒ > ɡʷi
+ጓ > ɡʷa
+ጔ > ɡʷe
+ጕ > ɡʷI
+ዀ > hʷə
+ዂ > hʷi
+ዃ > hʷa
+ዄ > hʷe
+ዅ > hʷI
+𞟠 > xʲə
+𞟡 > xʲu
+𞟢 > xʲi
+𞟣 > xʲa
+𞟤 > xʲe
+𞟥 > xʲI
+𞟦 > xʲo
+ⷐ > xʲə
+ⷑ > xʲu
+ⷒ > xʲi
+ⷓ > xʲa
+ⷔ > xʲe
+ⷕ > xʲI
+ⷖ > xʲo
+ⷀ > kʼʲə
+ⷁ > kʼʲu
+ⷂ > kʼʲi
+ⷃ > kʼʲa
+ⷄ > kʼʲe
+ⷅ > kʼʲI
+ⷆ > kʼʲo
+ⷈ > kʲə
+ⷉ > kʲu
+ⷊ > kʲi
+ⷋ > kʲa
+ⷌ > kʲe
+ⷍ > kʲI
+ⷎ > kʲo
+ⷘ > ɡʲə
+ⷙ > ɡʲu
+ⷚ > ɡʲi
+ⷛ > ɡʲa
+ⷜ > ɡʲe
+ⷝ > ɡʲI
+ⷞ > ɡʲo
+𞟨 > hʷə
+𞟩 > hʷi
+ሗ > hʷa
+𞟪 > hʷe
+𞟫 > hʷI
+ᎀ > mʷə
+ᎃ > mʷI
+ᎁ > mʷi
+ᎂ > mʷe
+ᎄ > bʷə
+ᎇ > bʷI
+ᎅ > bʷi
+ᎆ > bʷe
+ᎈ > fʷə
+ᎋ > fʷI
+ᎉ > fʷi
+ᎊ > fʷe
+ᎌ > pʷə
+ᎏ > pʷI
+ᎍ > pʷi
+ᎎ > pʷe
+
+[post]
+I > 0 / {V}s_tI#
+I > 0 / {V}st_#
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > ɨ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ኣት
+2: 𞟨ት
+3: ሶስት
+4: ኣርበት
+5: ኣምስት
+6: ስድስት
+7: ሰባት
+8: ስᎃት
+9: ዠጠ
+10: ኣስር
+11: ኣስራት
+12: ኣስረም>>
+20: ኵያ[ም >>]
+30: ሳሳ[ም >>]
+40: ኣርባ[ም >>]
+50: ኣምሳ[ም >>]
+60: ስርሳ[ም >>]
+70: ስባ[ም >>]
+80: ስምራ[ም >>]
+90: ዝጥራ[ም >>]
+100: በቅር[ >>]
+200: << በቅር[ >>]
+1000: ዅም[ >>]
+2000: << ዅም[ >>]

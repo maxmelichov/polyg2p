@@ -4,9 +4,9 @@ NAPA alphabet of Hess and Hilbert, ejectives and laryngealised resonants with a 
 
 Notation (`tools/collapse_lut.py`): a/ɑ, order of ʼ and ʷ, l̰ = lˀ, o/u (one phoneme).
 
-Numbers: 0 to 9,999 are the published forms (thousands count hundreds: padac sbək̓ʷačiʔ 1,000); larger ones continue the same pattern and are ours.
+Numbers: 1 to 9,999 follow the published forms (thousands count hundreds: padac sbək̓ʷačiʔ 1,000); from 10,000 on the digits are read. No word for zero was found: `xʷiʔ` "no, none" is read.
 
-Sources: Wikipedia (Lushootseed), languagesandnumbers.com.
+Sources: Wikipedia (Lushootseed), M. D. Kinkade in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), Wiktionary (number list).
 
 ## Scores
 

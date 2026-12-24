@@ -1,0 +1,56 @@
+# Italian (it): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	più o meno		CLDR annotations it; it.wikipedia Più o meno
+ge	maggiore o uguale a		CLDR annotations it
+le	minore o uguale a		CLDR annotations it
+gt	maggiore di		CLDR annotations it
+lt	minore di		CLDR annotations it
+ne	diverso da		CLDR annotations it (disuguale, diverso)
+approx	circa		CLDR annotations it has quasi uguale a; circa is the ordinary word before a number
+times	per		CLDR annotations it (per); it.wikipedia Moltiplicazione
+times_dim	per		CLDR annotations it (per)
+div	diviso		CLDR annotations it (dividere)
+eq	uguale a		it.wikipedia Uguale (si legge uguale a); CLDR annotations it
+plus	più		CLDR annotations it
+minus	meno		CLDR annotations it
+hash	numero	before a number; before a word: hashtag	CLDR annotations it (numero, cancelletto, hashtag)
+percent	per cento	after the number; also written percento	it.wikipedia Percentuale (pronunciato quarantacinque per cento); CLDR units it (percento)
+permille	per mille	after the number	CLDR units it
+degc	grado Celsius|gradi Celsius	one|other, after the number	CLDR units it
+degf	grado Fahrenheit|gradi Fahrenheit	one|other, after the number	CLDR units it
+deg	grado|gradi	one|other, after the number	CLDR units it
+at	chiocciola		CLDR annotations it
+amp	e		CLDR annotations it (e)
+slash	barra	also slash	CLDR annotations it
+underscore	trattino basso	also underscore	CLDR annotations it
+dot	punto		CLDR annotations it
+dash	-	silent in codes; named trattino when an address or a file name is spelled out	CLDR annotations it (trattino)
+colon_scale	a	doubtful: 1:25.000 = uno a venticinquemila is the usual reading; the source for ratios has "sta a"	it.wikipedia Rapporto (matematica): a sta a b
+colon_score	a		ordinary usage
+range	da … a	da stands before the first number (le pagine da dodici a diciotto)	ordinary usage
+range_date	dal … al	dal primo luglio al trenta settembre; before otto and undici: dall', all' (dall'otto, all'undici)	CLDR dates it, interval Md; ordinary grammar
+range_cue	pagina;pagine;pagg;capitolo;capitoli;riga;righe;numero;numeri;articolo;articoli;posto;posti;volume;volumi;settimana;settimane;anni	nouns that number things	ordinary usage
+ratio_cue	scala;rapporto;proporzione;formato		it.wikipedia Scala di rappresentazione, Rapporto (matematica)
+sq2	metro quadrato|metri quadrati	one|other	CLDR units it
+cube	metro cubo|metri cubi	one|other	CLDR units it
+decimal	virgola		CLDR numbers it
+thousands	.	also a space	CLDR numbers it
+date_order	dmy		CLDR dates it (dd/MM); it.wikipedia Formato della data
+date_form	{d} {month}[ {year}]	day one: primo	CLDR dates it (d MMMM y)
+day_one	primo	written 1°; uno is possible too	ordinary usage
+months	gennaio;febbraio;marzo;aprile;maggio;giugno;luglio;agosto;settembre;ottobre;novembre;dicembre		CLDR dates it
+weekdays	lun=lunedì;mar=martedì;mer=mercoledì;gio=giovedì;ven=venerdì;sab=sabato;dom=domenica		CLDR dates it
+date_cue	il;dal;al;del;entro il;giorno;l';dall';all';dell'		it.wikipedia Formato della data (l' before 8 and 11)
+time_full	{h}	after "alle" the bare number: alle diciannove; without article: ore diciannove; 1:00 = una; 12:00 = dodici	it.wikipedia Sistema orario a 24 ore
+time_form	{h} e {m}	hours: una, then plain numbers (ventuno)	ordinary usage
+time_zero	zero e {m}	also mezzanotte e {m}	ordinary usage
+time_cue	alle;dalle;ore;le;all';dall';delle		ordinary usage
+hour_word	h	ore stands before the time	it.wikipedia Sistema orario a 24 ore
+duration_form	{m} minuti {s} secondi	one: minuto, secondo; hours: ora, ore (feminine)	CLDR units it
+half	un mezzo	after a whole number: e mezzo	ordinary usage
+quarter	un quarto		ordinary usage
+threequarter	tre quarti		ordinary usage
+number_abbr	n.=numero;N.=numero;n°=numero;N°=numero;nº=numero;n.º=numero;nn.=numeri;№=numero		it.wikipedia Abbreviazione (n.º, nº per numero)
+abbr	sig.=signor;sig.ra=signora;sig.na=signorina;sigg.=signori;dott.=dottor;dott.ssa=dottoressa;dr.=dottor;prof.=professor;prof.ssa=professoressa;avv.=avvocato;ing.=ingegner;geom.=geometra;arch.=architetto;on.=onorevole;pag.=pagina;pagg.=pagine;cap.=capitolo;capp.=capitoli;art.=articolo;artt.=articoli;vol.=volume;ecc.=eccetera;es.=esempio;ad es.=ad esempio;cfr.=confronta;ca.=circa;tel.=telefono;c.so=corso;p.za=piazza;p.zza=piazza;f.lli=fratelli;mons.=monsignor;sg.=seguente;sgg.=seguenti;a.C.=avanti Cristo;d.C.=dopo Cristo	signor, dottor, professor, ingegner before a name; alone signore, dottore, professore, ingegnere; pH by letters: pi acca	it.wikipedia Abbreviazione; CLDR dates it (a.C., d.C.)
+million_abbr	mln=milione|milioni;mld=miliardo|miliardi;M=milione|milioni;bn=miliardo|miliardi;k=mila	di before the money name: tre virgola cinque miliardi di euro	CLDR numbers it, long compact forms
+ext_said	zip=zip	exe and gif as words: no page found that says so	it.wiktionary zip

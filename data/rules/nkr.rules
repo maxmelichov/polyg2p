@@ -1,0 +1,119 @@
+// Nukuoro (a Polynesian language of Pohnpei State, Micronesia). b d g are p t k; p t k are the long pp tt kk; doubled letters are long.
+// Source: Wikipedia "Nukuoro language", "Orthography", "Vowels" and "Consonants" (after V. Carroll and R. Drummond): all letter values here; l is a flap, nng is long ŋ.
+// b d g may be voiced in speech; aa is often æ. No description of word stress was found, so none is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nukuoro" (N. Daams), written with the letters above:
+// to 100 and 1000; others are read in English. No word for zero was found; the English word is written (siro).
+name = Nukuoro
+alias = nukuoro-atoll
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-us
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > p
+d > t
+g > k
+h > h
+hh > hː
+k > kː
+l > ɾ
+ll > ɾː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+nng > ŋː
+p > pː
+s > s
+ss > sː
+t > tː
+v > v
+vv > vː
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > r
+w > w
+x > k s
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: dahi
+2: lua
+3: dolu
+4: haa
+5: lima
+6: ono
+7: hidu
+8: valu
+9: siva
+10: madangahulu[ maa >>]
+20: madalua[ maa >>]
+30: motolu[ maa >>]
+40: madahaa[ maa >>]
+50: madalima[ maa >>]
+60: modoono[ maa >>]
+70: madahidu[ maa >>]
+80: madavalu[ maa >>]
+90: madasiva[ maa >>]
+100: lau
+101: =%pure=
+1000: mana
+1001: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

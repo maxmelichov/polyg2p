@@ -1,0 +1,54 @@
+# pl: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	plus minus	number in the nominative after it	CLDR annotations/pl.xml; pl.wikipedia.org, Znak plus-minus
+ge	większe lub równe	number unchanged; CLDR większe niż lub równe	pl.wikipedia.org, Lista symboli matematycznych; CLDR annotations/pl.xml
+le	mniejsze lub równe	number unchanged; CLDR mniejsze niż lub równe	pl.wikipedia.org, Lista symboli matematycznych; CLDR annotations/pl.xml
+gt	większe niż	nominative after niż (większe od would need the genitive)	CLDR annotations/pl.xml; pl.wikipedia.org, Lista symboli matematycznych
+lt	mniejsze niż	nominative after niż	CLDR annotations/pl.xml; pl.wikipedia.org, Lista symboli matematycznych
+ne	różne od	genitive after od (różne od siedmiu); CLDR gives the bare różne	CLDR annotations/pl.xml
+approx	w przybliżeniu	needs no case; około needs the genitive	pl.wikipedia.org, Lista symboli matematycznych
+times	razy	nominative after it (trzy razy cztery); which is right only for sizes	pl.wikipedia.org, Lista symboli matematycznych
+times_dim	na	dwa metry na jeden metr: accusative, which equals the nominative here; Not found in an opened source	ordinary usage
+div	podzielić przez	accusative	pl.wikipedia.org, Lista symboli matematycznych
+eq	równa się	nominative	pl.wikipedia.org, Lista symboli matematycznych
+plus	plus		CLDR annotations/pl.xml
+minus	minus		CLDR annotations/pl.xml; CLDR rbnf/pl.xml
+hash	numer	#1 is said numer jeden; the bare sign is kratka, in social media hasztag	pl.wikipedia.org, Kratka (symbol)
+percent	procent|procent|procent|procent	one|few|many|other; does not change after a number	CLDR main/pl.xml units
+permille	promil|promile|promili|promila	one|few|many|other	CLDR main/pl.xml units
+degc	stopień Celsjusza|stopnie Celsjusza|stopni Celsjusza|stopnia Celsjusza	one|few|many|other	CLDR main/pl.xml units
+degf	stopień Fahrenheita|stopnie Fahrenheita|stopni Fahrenheita|stopnia Fahrenheita	one|few|many|other	CLDR main/pl.xml units
+deg	stopień|stopnie|stopni|stopnia	one|few|many|other	CLDR main/pl.xml units
+at	małpa	in addresses; not in --text	CLDR annotations/pl.xml; pl.wikipedia.org, Małpa (znak pisarski)
+amp	i	the sign itself is called et	pl.wikipedia.org, Et; pl.wikipedia.org, Lista symboli matematycznych
+slash	ukośnik	paths and web addresses. In house numbers przez or łamane przez (sto dwa przez jedenaście)	CLDR annotations/pl.xml; pl.wikipedia.org, Ukośnik
+underscore	podkreślenie	CLDR znak podkreślenia, shortened	CLDR annotations/pl.xml; pl.wikipedia.org, Znak podkreślenia
+dot	kropka		CLDR annotations/pl.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	do	genitive after it (jeden do stu tysięcy)	zpe.gov.pl, geography lesson on the scale of a map (1 : 100 000 odczytujemy jako jeden do stu tysięcy)
+colon_score	-	two numbers with nothing between (trzy dwa); As a ratio: do	-
+ratio_cue	skala;skali;skalę;stosunek;stosunku;stosunkiem;proporcja;proporcji;proporcje;format;formacie		pl.wikipedia.org, Skala mapy; pl.wikipedia.org, Stosunek (matematyka)
+range	od … do	both numbers genitive (od dwunastu do osiemnastu)	pl.wikipedia.org, Mnożenie (od 0 do 10)
+range_cue	strony;stronach;str;rozdziały;rozdziałach;wiersze;numery;punkty;miejsca;lata;latach		ordinary usage
+range_date	od … do	both days genitive ordinals (od pierwszego lipca do trzydziestego września)	pl.wikipedia.org, Mnożenie (od 0 do 10); CLDR main/pl.xml dates
+sq2	metr kwadratowy|metry kwadratowe|metrów kwadratowych|metra kwadratowego	one|few|many|other	CLDR main/pl.xml units
+cube	metr sześcienny|metry sześcienne|metrów sześciennych|metra sześciennego	one|few|many|other	CLDR main/pl.xml units
+decimal	przecinek	trzy przecinek pięć	CLDR rbnf/pl.xml
+thousands	space	U+00A0; 25.000 is met too	CLDR main/pl.xml numbers; pl.wikipedia.org, Separator dziesiętny
+months	stycznia;lutego;marca;kwietnia;maja;czerwca;lipca;sierpnia;września;października;listopada;grudnia	genitive	CLDR main/pl.xml dates
+weekdays	pn|pon=poniedziałek;wt|wto=wtorek;śr|śro=środa;czw=czwartek;pt|pią=piątek;sob|sb=sobota;niedz|nie|nd=niedziela	sb and nd are common in timetables but not in CLDR	CLDR main/pl.xml dates
+date_order	dmy	d.MM.y	CLDR main/pl.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal in the genitive (dwudziestego trzeciego) as the date of an event; as a subject nominative masculine (dwudziesty trzeci września); year = ordinal in the genitive (dwa tysiące dwudziestego szóstego); 23.09. and 23/09 are not	CLDR main/pl.xml dates
+date_cue	od;do;dnia;z;dniu;na;w dniu	also a weekday before it	ordinary usage
+time_full	{h_ord}	hours are feminine ordinals: ósma, dziewiętnasta; after o, od, do, po, przed in the case of the preposition (o ósmej, od ósmej); CLDR says godzina before the figure (godzina ósma)	CLDR annotations/pl.xml
+time_form	{h_ord} {m}	dziewiętnasta trzydzieści, o dziewiętnastej trzydzieści: ordinal hour + cardinal minutes; 01 to 09 with zero (ósma zero pięć)	ordinary usage
+time_zero	zero {m}	zero piętnaście; The form with an ordinal was not found in an opened source	ordinary usage
+time_cue	o;od;do;po;przed;około;godz;godzina;godzinie;godziny	o and po + locative (ósmej), od do około + genitive (ósmej), przed + instrumental (ósmą)	ordinary usage
+hour_word	-	godz. and godzina stand before the time	CLDR annotations/pl.xml
+duration_form	{m} minuta|minuty|minut|minuty {s} sekunda|sekundy|sekund|sekundy	feminine numbers: jedna minuta, dwie sekundy; hours: godzina|godziny|godzin|godziny	CLDR main/pl.xml units
+half	jedna druga	pół before a noun	CLDR rbnf/pl.xml
+quarter	jedna czwarta		CLDR rbnf/pl.xml
+threequarter	trzy czwarte		CLDR rbnf/pl.xml
+number_abbr	nr=numer;Nr=numer;№=numer		pl.wikipedia.org, Kratka (symbol)
+abbr	p.n.e.=przed naszą erą;n.e.=naszej ery;s.=strona;str.=strona;np.=na przykład;itd.=i tak dalej;itp.=i tym podobne;tzn.=to znaczy;dr=doktor;prof.=profesor;ul.=ulica;godz.=godzina;pH=pe ha	the era from CLDR, the others are the common orthographic ones	CLDR main/pl.xml dates; pl.wikipedia.org, Skrót
+million_abbr	M=milion|miliony|milionów|miliona;bn=miliard|miliardy|miliardów|miliarda;mln=milion|miliony|milionów|miliona;mld=miliard|miliardy|miliardów|miliarda;tys.=tysiąc|tysiące|tysięcy|tysiąca	one|few|many|other; after a decimal = other; the currency word follows in the genitive plural (miliona dolarów)	CLDR main/pl.xml numbers
+ext_said	unknown	no source	-

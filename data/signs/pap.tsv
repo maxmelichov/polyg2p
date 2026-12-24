@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	igual na		data/rules/pap.rules
+plus	mas		data/rules/pap.rules
+minus	ménos		data/rules/pap.rules
+percent	porshento		data/rules/pap.rules
+deg	grado		data/rules/pap.rules
+at	arroba		data/rules/pap.rules
+amp	i		data/rules/pap.rules
+decimal	koma		data/rules/pap.rules
+date_form	{d} di {month}[ {year}]		pap.wikipedia.org, the pages of the days
+months	Yanüari;Febrüari;Mart;Aprel;Mei;Yüni;Yüli;Ougùstùs;Sèptèmber;Òktober;Novèmber;Desèmber		CLDR 50 common/main/pap.xml
+usd	dòler		data/rules/pap.rules
+eur	euro		data/rules/pap.rules
+gbp	pònt		data/rules/pap.rules

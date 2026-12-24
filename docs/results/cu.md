@@ -7,5 +7,9 @@ and after a vowel. Cyrillic and Glagolitic; superscript letters and the commones
 Sources: Wikipedia "Old Church Slavonic", Wiktionary "Appendix:Old Church Slavonic pronunciation"; the letter shapes of the manuscripts
 from general knowledge; numerals from Wiktionary's list.
 
-**Not measured**: WikiPron has no Old Church Slavonic file and espeak-ng no voice. The segment values are the reconstruction
+**Score.** Reference: IE-CoR and the English Wiktionary (evaluation only). Words with sha256 % 5 = 0 were kept apart and scored once
+(2026-12-22): **78.1%** of 32 words, 4.1% phone errors (without the folds of `tools/collapse_cu.py`: 18.8%). On the other 165 (development
+part): 87.3%.
+
+The segment values are the reconstruction
 the article describes; the accent is unknown and not written. This is not the reading of modern Church Slavonic services.

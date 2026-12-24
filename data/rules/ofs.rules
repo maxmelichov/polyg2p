@@ -1,6 +1,8 @@
 // Old Frisian (the law texts of the 13th to 15th century, Old East and Old West Frisian).
-// Letter values written from general knowledge, no source opened; checked against the dev part of
-// ofs_latn_broad and wikt_ofs.
+// Sources: Dutch Wikipedia "Oudfries" (k before e i became an affricate, written tz: tzise; long vowels at the end); English Wikipedia "Old Frisian", which reports
+// R. H. Bremmer, "An Introduction to Old Frisian" (2009), and D. Boutkan (2001): th for θ and ð, voiced fricatives between vowels, g is [x] at the end, h only
+// before a stressed vowel, l, r, w, sch is sk, the rising diphthongs iā iū, stress on the stem, and e or i after a long vowel in later texts (baem).
+// The words with a long vowel that the spelling does not mark come from the dev part of ofs_latn_broad and wikt_ofs.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it with ā or â, manuscripts do not. Without marks the vowel of a word is short before two
 // consonants and in the short stems, long in the stems listed as long (us, wif, bam, ded, thu)
@@ -41,6 +43,10 @@ a > a / #(th|m|f|st|h|s|w|n|b)_n# | #(f|g|sk|st|b|w)_(r|t|k|l)a# | #(w|b|th|d)_[
 a > aː / #(th|t|k|l|h|b|r|s|br|bl|br|dr|str|kl|n|g|str|f|d|wr|j|gr|lj|st|fr|w|m|p)_(m|n|f|th|d|r|s|p|t|g|l|k|ch|v|w)(e|a|em|es|er|en|ar|um|ere|on)?# | #(tw|dw|h|s|f|w)_# | #_(g|th|ft|n|i|st|rst|s)(e|a|um|om|em|ne|ich)?# | _s[tk](a|e|er|ere|em)?#
 ā > aː
 ai > aː i̯
+// later manuscripts write e or i after a long vowel (baem)
+ae > aː
+oi > oː
+ui > uː
 aththa > a ðː a
 aw > aː w
 au > aː u̯
@@ -62,7 +68,8 @@ f > f
 f > v / {V}_{V}
 ff > f f
 g > ɡ
-g > ɣ / {V}_{V} | {V}_#
+g > ɣ / {V}_{V}
+g > x / {V}_#
 gg > ɡ ɡ
 ng > ŋ ɡ
 nk > ŋ k

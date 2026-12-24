@@ -1,0 +1,29 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	liesaat	name of the operation	CLDR 50 common/annotations/br.xml
+div	rannañ	name of the operation	CLDR 50 common/annotations/br.xml
+eq	a zo par da		data/rules/br.rules
+plus	ha	CLDR: mui	data/rules/br.rules
+minus	nemet		CLDR 50 common/annotations/br.xml; data/rules/br.rules
+hash	unknown	name of the sign or unclear: diezenn	CLDR 50 common/annotations/br.xml
+percent	dre gant		CLDR 50 common/main/br.xml; data/rules/br.rules
+permille	dre vil		CLDR 50 common/main/br.xml
+degc	derez Celsius|zerez Celsius|derez Celsius|a zerezioù Celsius|derez Celsius	forms: one|two|few|many|other	CLDR 50 common/main/br.xml
+degf	derez Fahrenheit|zerez Fahrenheit|derez Fahrenheit|a zerezioù Fahrenheit|derez Fahrenheit	forms: one|two|few|many|other	CLDR 50 common/main/br.xml
+deg	derez|zerez|derez|a zerezioù|derez	forms: one|two|few|many|other	CLDR 50 common/main/br.xml; data/rules/br.rules
+at	da	CLDR: krogenn	data/rules/br.rules
+amp	ha		CLDR 50 common/main/br.xml; data/rules/br.rules
+slash	beskell		CLDR 50 common/annotations/br.xml
+underscore	barrennig-izel		CLDR 50 common/annotations/br.xml
+dot	pik		CLDR 50 common/annotations/br.xml
+sq2	metr karrez|vetr karrez|metr karrez|a vetroù garrez|metr karrez	forms: one|two|few|many|other	CLDR 50 common/main/br.xml
+cube	metr diñs|vetr diñs|metr diñs|a vetroù diñs|metr diñs	forms: one|two|few|many|other	CLDR 50 common/main/br.xml
+decimal	skej		data/rules/br.rules
+date_order	dmy		CLDR 50 common/main/br.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Genver;Cʼhwevrer;Meurzh;Ebrel;Mae;Mezheven;Gouere;Eost;Gwengolo;Here;Du;Kerzu		CLDR 50 common/main/br.xml
+duration_form	{h} eur {m} munut	hour forms: one|two|few|many|other eur|eur|eur|a eurioù|eur; minute forms: one|two|few|many|other munut|vunut|munut|a vunutoù|munut	CLDR 50 common/main/br.xml
+abbr	a-raok J.K.=a-raok Jezuz-Krist;goude J.K.=goude Jezuz-Krist	eras	CLDR 50 common/main/br.xml
+million_abbr	bn=miliard|viliard|miliard|a viliardoù|miliard	forms: one|two|few|many|other	CLDR 50 common/main/br.xml
+usd	dollar		data/rules/br.rules
+eur	euro	CLDR: a euroioù	data/rules/br.rules
+gbp	lur	CLDR: a lurioù Breizh-Veur	data/rules/br.rules

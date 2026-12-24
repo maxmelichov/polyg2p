@@ -1,0 +1,15 @@
+# type	input	expected text	source
+1	5 ± 2	lima plus minus dua	CLDR annotation plus-minus; idwiki "plus minus"
+1	≤ 30	kurang dari atau sama dengan tiga puluh	idwiki; CLDR annotation
+1	> 10	lebih besar dari sepuluh	idwiki Pertidaksamaan; CLDR annotation lebih dari
+2	31/12	tiga puluh satu Desember	CLDR dates id
+3	12.15	pukul dua belas lima belas	idwiki "pukul 15.00–18.00 WITA"; CLDR times HH.mm
+4	25.000	dua puluh lima ribu	CLDR numbers id; number words of the program
+5	1:25.000	satu banding dua puluh lima ribu	ordinary usage
+6	E-30-B	E tiga puluh B	number words of the program; hyphen silent
+7	020 881 4406	nol dua nol delapan delapan satu empat empat nol enam	digit by digit; digit words of the program
+8	name@site.co.uk	name et site titik co titik uk	CLDR annotation tanda et; CLDR annotation
+9	1/4	seperempat	program
+10	50 SM	lima puluh sebelum Masehi	CLDR eras id
+10	500 SM	lima ratus sebelum Masehi	CLDR eras id
+11	1 jam	satu jam	CLDR units (long)

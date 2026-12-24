@@ -1,0 +1,163 @@
+// Nyungwe (Cinyungwe, Mozambique, province of Tete), the Mozambican standard spelling, which the Bible texts also use.
+// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.7 (every letter and digraph, prenasalised
+// and syllabic nasals, no tone, stress on the penult); Portuguese Wikipedia "Língua nhúngue" (letters with examples); V. Courtois, Elementos de
+// grammatica tetense (1899), chapters 2 and 3 (stress, ch read tch, Portuguese j in loans).
+// b d are implosive, bh dh plain; after the nasal of the same syllable (mb nd) they are plain. m' n' are syllables and leave the implosive (m'bale).
+// c is t͡ʃ (the standard calls it a palatal stop; the numeral list and Courtois have t͡ʃ), j likewise d͡ʒ; ch is c with aspiration.
+// sv zv are retroflex. The penult is a little longer than other vowels; the source calls it predictable and small, it is not written here.
+// Numbers: M. Bister in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyungwe", in the standard spelling; 300 to 900 and
+// the thousands from 3 on with the prefixes ma- and pi- of the tens and of 2000. Zero and the million are the Portuguese words, not in that source.
+// From 10,001 on in Portuguese, but for round millions: 10,005 and 15,000 would be the same words.
+name = Nyungwe
+alias = cinyungwe nyungwe chinyungwe nhungue tetense
+script = Latn
+status = unmeasured
+thousands = .
+numbers = pt-pt
+
+[classes]
+V = a e i o u
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > ɓ
+b > b / m_
+bh > b
+bv > b͡v
+bz > b͡z
+c > t͡ʃ
+ch > t͡ʃʰ
+d > ɗ
+d > d / n_
+dh > d
+dj > d͡ʒ
+dz > d͡z
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+kh > kʰ
+l > l
+m > m
+m > ɱ / _[fv]
+m' > m̩
+n > n
+n > ŋ / _[kg]
+n' > n̩
+n' > ŋ̩ / _[kg]
+ng' > ŋ
+ny > ɲ
+p > p
+ph > pʰ
+pf > p͡f
+ps > p͡s
+q > k
+r > ɾ
+s > s
+sh > ʃ
+sv > ʂ
+t > t
+th > tʰ
+ts > t͡s
+v > v
+w > w
+x > ʃ
+xj > ʒ
+y > j
+z > z
+zh > ʒ
+zv > ʐʷ
+
+[stress]
+mono = no
+penult
+
+[num]
+%spellout
+0: zero
+1: posi
+2: piri
+3: tatu
+4: nai
+5: xanu
+6: tanthatu
+7: cinomwe
+8: sere
+9: pfemba
+10: khumi[ na >>]
+20: makumi <%ma<[ na >>]
+100: dzana[ na >>]
+200: madzana <%ma<[ na >>]
+1000: culu[ na >>]
+2000/1000: pitculu <%pi<[ na >>]
+10001: =%pure=
+1000000: miliyawu posi[ na >>]
+2000000/1000000: miliyawu <<[ na >>]
+10000001: =%pure=
+%ma
+1: posi
+2: mawiri
+3: matatu
+4: manai
+5: maxanu
+6: matanthatu
+7: manomwe
+8: masere
+9: mapfemba
+10: =%spellout=
+%pi
+1: posi
+2: piwiri
+3: pitatu
+4: pinai
+5: pixanu
+6: pitanthatu
+7: pinomwe
+8: pisere
+9: pipfemba
+10: =%spellout=
+%pure
+// in Portuguese
+0: =%spellout=
+10: <%pure< >%pure>
+
+[symbols]
+& = na
++ = na
+
+[letters]
+// the names of the letters are the consonant + e
+a = a
+b = ɓe
+c = t͡ʃe
+d = ɗe
+e = e
+f = fe
+g = ɡe
+h = he
+i = i
+j = d͡ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = ke
+r = re
+s = se
+t = te
+u = u
+v = ve
+w = we
+x = ʃe
+y = je
+z = ze

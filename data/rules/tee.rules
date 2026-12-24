@@ -1,0 +1,127 @@
+// Huehuetla Tepehua (Lhimaʼalhʼamaʼ; Hidalgo, Mexico) in the norm of INALI and in the older texts (c qu for k, v for w): lh = [ɬ], x = [ʃ], j = [h], ch ts (tz), y = [j], ' after a stop makes it an
+// ejective, elsewhere it is [ʔ]; doubled vowels long. A vowel with a line below is voiceless.
+// The spelling hides: q is [q] in the speech of old people only; younger ones say [ʔ], and the norm writes ' there. Older texts with q are read [q]. They also leave out length.
+// Stress moves with the sentence in the sources and is not written: no mark.
+// Sources: INALI, "Norma de escritura de la lengua Lhimaʼalhʼamaʼ/Lhimasipij" (Tepehua and Spanish: letters, q and ', voiceless vowels); Wikipedia "Huehuetla Tepehua" (letters
+// with sounds after Kung 2007, q and [ʔ]); es.wikipedia "Tepehua de Huehuetla".
+// Numbers by twenties, 1 to 30: Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
+// "Huehuetla Tepehua", in this spelling; from 31 on Spanish: by the same list even the older speakers use
+// Spanish in counting beyond 20 (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tepehua-Huehuetla.htm). Not read: its forms for the tens, as tʼupʼuxam 40. Zero is Spanish.
+name = Huehuetla Tepehua
+alias = tepehua-huehuetla tee-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o u á é í ó ú
+
+[text]
+' > ʼ / _{letter}
+
+[pre]
+[ꞌʔ] > ʼ
+̲ > ̱
+
+[map]
+a > a
+aa > aː
+a̱ > ḁ
+e > e
+ee > eː
+e̱ > e̥
+i > i
+ii > iː
+i̱ > i̥
+o > o
+oo > oː
+o̱ > o̥
+u > u
+uu > uː
+u̱ > u̥
+á > a
+é > e
+í > i
+ó > o
+ú > u
+b > b
+p > p
+pʼ > pʼ
+t > t
+tʼ > tʼ
+k > k
+kʼ > kʼ
+c > k
+cʼ > kʼ
+q > q
+qʼ > qʼ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+ts > t͡s
+tsʼ > t͡sʼ
+tz > t͡s
+tzʼ > t͡sʼ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+quʼ > kʼ / _[eiéí]
+qʼu > kʼ / _[eiéí]
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+h > 0
+hu > w / _{v}
+j > h
+l > l
+ll > j
+lh > ɬ
+m > m
+n > n
+ñ > ɲ
+r > ɾ
+rr > r
+s > s
+v > w
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: lakatam
+2: lakatʼui
+3: lakatʼutu
+4: lakatʼatʼi
+5: lakakis
+6: lakachaxan
+7: lakatujun
+8: lakatsʼajin
+9: lakanajats
+10: lakakau
+11: lakakau>%b>
+20: lakapʼuxam
+21: lakapʼuxam>%b>
+30: lakapʼuxamkau
+31: =%none=
+%b
+1: tam
+2: tʼui
+3: tʼutu
+4: tʼatʼi
+5: kis
+6: chaxan
+7: tujun
+8: tsʼajin
+9: najats

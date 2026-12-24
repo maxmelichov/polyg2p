@@ -1,0 +1,55 @@
+# uk: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плюс-мінус	number in the nominative after it	CLDR annotations/uk.xml
+ge	більше або дорівнює	the number after it in the dative (вісімнадцяти)	CLDR annotations/uk.xml; uk.wikipedia.org, Таблиця математичних символів
+le	менше або дорівнює	as ge	CLDR annotations/uk.xml; uk.wikipedia.org, Таблиця математичних символів
+gt	більше ніж	nominative after ніж	CLDR annotations/uk.xml
+lt	менше ніж	nominative after ніж	CLDR annotations/uk.xml
+ne	не дорівнює	number unchanged; CLDR names the sign нерівність	CLDR annotations/uk.xml; uk.wikipedia.org, Таблиця математичних символів
+approx	приблизно	adverb, no case needed	CLDR annotations/uk.xml; uk.wikipedia.org, Таблиця математичних символів
+times	помножити на	accusative = nominative (три помножити на чотири)	uk.wikipedia.org, Множення
+times_dim	на	два метри на один метр, accusative. Not found in an opened source	ordinary usage
+div	поділити на	accusative	uk.wikipedia.org, Ділення
+eq	дорівнює	nominative (дорівнює чотири)	uk.wikipedia.org, Ділення
+plus	плюс		CLDR annotations/uk.xml
+minus	мінус		CLDR annotations/uk.xml; CLDR rbnf/uk.xml
+hash	номер	before a number; the sign itself is решітка (CLDR символ решітки)	CLDR annotations/uk.xml; uk.wikipedia.org, Символ номера
+percent	відсоток|відсотки|відсотків|відсотка	one|few|many|other	CLDR main/uk.xml units
+permille	проміле	does not change	CLDR main/uk.xml units
+degc	градус Цельсія|градуси Цельсія|градусів Цельсія|градуса Цельсія	one|few|many|other; also good Ukrainian	CLDR main/uk.xml units
+degf	градус Фаренгейта|градуси Фаренгейта|градусів Фаренгейта|градуса Фаренгейта	one|few|many|other	CLDR main/uk.xml units
+deg	градус|градуси|градусів|градуса	one|few|many|other	CLDR main/uk.xml units
+at	собачка	everyday names in the source: песик, равлик, собачка	uk.wikipedia.org, @
+amp	і	the sign itself is амперсанд	CLDR annotations/uk.xml
+slash	скісна риска	CLDR name and article title; слеш is common in speech, not in an opened source	CLDR annotations/uk.xml; uk.wikipedia.org, Скісна риска
+underscore	підкреслення	нижнє підкреслення is common in speech, not in an opened source	CLDR annotations/uk.xml
+dot	крапка		CLDR annotations/uk.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	до	genitive after it (один до двадцяти п'яти тисяч)	uk.wikipedia.org, Співвідношення (вісім до шести = 8:6)
+colon_score	-	two numbers with nothing between; As a ratio: до	-
+ratio_cue	масштаб;масштабі;масштабу;співвідношення;співвідношенні;відношення;відношенні;пропорція;пропорції		uk.wikipedia.org, Масштаб; uk.wikipedia.org, Співвідношення
+range	від … до	both numbers genitive (від дванадцяти до вісімнадцяти)	uk.wikipedia.org, Дата (від 1 до 9)
+range_cue	сторінки;сторінках;стор;розділи;розділах;рядки;пункти;номери;місця;роки		ordinary usage
+range_date	з … до	both days genitive ordinals (з першого липня до тридцятого вересня); з … по with the accusative is also met	CLDR main/uk.xml dates
+sq2	квадратний метр|квадратні метри|квадратних метрів|квадратного метра	one|few|many|other	CLDR main/uk.xml units
+cube	кубічний метр|кубічні метри|кубічних метрів|кубічного метра	one|few|many|other	CLDR main/uk.xml units
+decimal	ціла|цілих	one|other: три цілих п'ять десятих, одна ціла п'ять десятих; the number before is feminine; which is common in quick speech	CLDR rbnf/uk.xml
+thousands	space	U+00A0; 25.000 is met too	CLDR main/uk.xml numbers
+months	січня;лютого;березня;квітня;травня;червня;липня;серпня;вересня;жовтня;листопада;грудня	genitive	CLDR main/uk.xml dates
+weekdays	пн=понеділок;вт=вівторок;ср=середа;чт=четвер;пт=п'ятниця;сб=субота;нд=неділя		CLDR main/uk.xml dates
+date_order	dmy	dd.MM.yy	CLDR main/uk.xml dates
+date_form	{day_ord} {month}[ {year} року]	day = ordinal genitive neuter (двадцять третього), as a subject nominative (двадцять третє); year = ordinal genitive; 23.09. and 23/09 are not	CLDR main/uk.xml dates
+date_cue	з;до;від;на;по;після	also a weekday before it	ordinary usage
+time_full	{h_ord} година	the hour is a feminine ordinal: сьома година; after о the locative (о сьомій годині), after до the genitive (до сьомої години)	CLDR annotations/uk.xml
+time_form	{h_ord} {m}	дев'ятнадцята тридцять, о дев'ятнадцятій тридцять: ordinal hour (CLDR сьома година) + cardinal minutes; the join without година was not found in an opened source	CLDR annotations/uk.xml
+time_zero	нуль {m}	нуль годин п'ятнадцять хвилин from CLDR units is the full form	CLDR main/uk.xml units
+time_cue	о;об;до;з;від;після;перед;близько	CLDR pattern `{1} о {0}`; о + locative, об before a vowel (об одинадцятій)	CLDR main/uk.xml dates
+hour_word	год;година;години;годин;годині		CLDR main/uk.xml units
+duration_form	{m} хвилина|хвилини|хвилин|хвилини {s} секунда|секунди|секунд|секунди	feminine numbers: одна хвилина, дві секунди; hours: година|години|годин|години	CLDR main/uk.xml units
+half	одна друга	alone: половина	CLDR rbnf/uk.xml
+quarter	одна четверта		CLDR rbnf/uk.xml
+threequarter	три четвертих	the source has the pattern дві третини for thirds	uk.wikipedia.org, Дріб
+number_abbr	№=номер;№№=номери		uk.wikipedia.org, Символ номера
+abbr	до н. е.=до нашої ери;н. е.=нашої ери;стор.=сторінка;с.=сторінка;рр.=роки;т. д.=так далі;ін.=інші;ім.=імені;проф.=професор;вул.=вулиця;pH=пе аш	с. only before a number (с. Іванівка is село); the era from CLDR; the others are the common orthographic ones, pH not in an opened source	CLDR main/uk.xml dates
+million_abbr	M=мільйон|мільйони|мільйонів|мільйона;bn=мільярд|мільярди|мільярдів|мільярда;млн=мільйон|мільйони|мільйонів|мільйона;млрд=мільярд|мільярди|мільярдів|мільярда;тис.=тисяча|тисячі|тисяч|тисячі	one|few|many|other; after a decimal = other; the currency word follows in the genitive plural (мільйона доларів)	CLDR main/uk.xml numbers
+ext_said	unknown	no source	-
+section	параграф	the word for § before a number	uk.wikipedia, Символ параграфа

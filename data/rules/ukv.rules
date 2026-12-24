@@ -1,0 +1,91 @@
+// Kuku (Uganda, South Sudan), the orthography of 2025; close to Bari.
+// Sources, read 2026-12-23: https://ncdc.go.ug/wp-content/uploads/2025/06/Orthography-of-Kuku-Book-Updated-21.05.2025-Web-file.pdf, rules 2, 3 (letters, implosives 'b 'd 'y, a chart with phonetic signs) and 7 (numbers); for ö and 'y, which the chart does not show, bfa.rules (R. C. R. Owen, R. Vossen: ö is ə).
+// The apostrophe behind or between vowels (a', a'a) and before one ('a) marks a "constricted" vowel; it is written ʔ here, our reading. 'm 'n are m n. j is d͡ʒ as in the chart.
+// Doubled consonants are held; they are written twice. Tone is not described.
+// Numbers: rule 7: 1 to 21, 31, 40, 100, 1000, a million and the example 1,450,209. The count follows the word for thousand or million, and in the source only a comma stands behind it, no ko: so 10,001 and 11,000 differ.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Kuku
+alias = kutuk-na-kuku
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[’'‘ʻꞌ`´] > ʼ
+
+[map]
+a > a
+aa > aː
+b > b
+ʼb > ɓ
+c > t͡ʃ
+d > d
+ʼd > ɗ
+e > e
+ee > eː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+ii > iː
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+ʼm > m
+n > n
+ʼn > n
+ʼngb > ŋɡ͡b
+ʼng > ŋɡ
+ny > ɲ
+ŋ > ŋ
+ŋg > ŋɡ
+ŋgb > ŋɡ͡b
+o > o
+oo > oː
+ö > ə
+öö > əː
+p > p
+r > r
+s > s
+t > t
+u > u
+uu > uː
+v > v
+w > w
+y > j
+ʼy > ʄ
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[num]
+%spellout
+1: geleŋ
+2: murek
+3: musala
+4: ʼngban
+5: mukanat
+6: bukiiyen
+7: buryoʼ
+8: budök
+9: buŋan
+10: puwök[ ko >>]
+20: meriiya <<[ ko >>]
+100: miiya geleŋ[ ko >>]
+200: miiyajin <<[ ko >>]
+1000: alipu geleŋ[ >>]
+2000: alipuwan <<[ >>]
+1000000: miliyon <<[ >>]

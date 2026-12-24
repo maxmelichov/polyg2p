@@ -1,0 +1,17 @@
+// Anmatyerr (Ti Tree, Laramba; Northern Territory, Australia).
+// Sources: M. Turpin, "Have you ever wondered why Arrernte is spelt the way it is?" (Central Land Council): much the same spelling as Arrernte;
+// Wikipedia "Transcription of Australian Aboriginal languages": the palatal sounds are written ty ny ly or tj nj lj; some Anmatyerr texts have tj, both are read;
+// D. Strickland in E. Chan, "Numeral Systems of the World's Languages" (number words with transcription).
+// Letters and sources: aer.rules. Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English" (Strickland).
+name = Anmatyerr
+alias = anmatyerre anmatjirra
+script = Latn
+status = unmeasured
+include = aer
+thousands = ,
+numbers = en-au
+
+[num]
+%card
+1: anyent
+2: atherr

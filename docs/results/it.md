@@ -41,3 +41,87 @@ en.wiktionary lists trovati first as the imperative "find yourself" (ˈtrɔvati)
 the first entry. An entry glossed as a second-person singular imperative, alone or with a clitic, now decides only when the word has
 no other reading (trovati, lasciati, preparati, abituati, stivali, servili). Word table: averla (the verb, not the bird), messe,
 ponga, pongo, gregge, greggi, amatori, avevate, desidero.
+
+## Verb endings, elided articles (2026-12-23)
+
+The third person plural in *-sero* (rimˈasero, distrˈussero) and of *-izzare* (organˈizzano), and *estero -a -i -e*, are stressed on the
+third syllable from the end (Wikipedia "Italian conjugation": *dissero*, *che amassero* aˈmassero; en.wiktionary *èstero*). `l'80%`,
+`dell'11` and `dell'FBI` keep the elided article and join it to the number or the first letter name (`lotːˈanta`, `dellˌɛffebˌiˈi`); in capitals
+only before a consonant, *UE* and *IA* (`L'FBI`, `L'UE`), since `L'ALTRO`, `D'UN` are words.
+
+## 2026-12-23
+
+- Ordinals above ten: `il 50º` cinquantesimo, `il 1.000º` millesimo (Unicode CLDR, number spelling); without an article, a counted noun or a name (`un angolo di 90º`) the sign is that of degrees. `l'1,5%`, `l'8,25%`: the article joins the whole number, the decimals follow.
+* OMS, ONG are spelled; INPS, CISL, ASL, FIAT, INAIL are words, CGIL `ʧˌiʤˌiˈɛlle`. Source: Olivetti, dizionario-italiano.it (entries OMS, ONG, INPS ...).
+
+## 2026-12-23: faults of the text pass
+
+`3,50 €` is tre euro cinquanta.
+
+## Stress without `it.lex` (2026-12-24)
+
+What the Python package does by default. Italian spelling writes the accent only on a final stressed vowel. For every other word the stress rests,
+in this order, on: a written accent; a table of frequent words; lists of stems and small classes written by hand (`diavol-`, `cortil-`,
+*fantasia*, *formicolio*, *maniaco*); verb forms with a pronoun (*chiederti*, *andarsene*, *dammelo*); endings (*-abile*, *-issimo*, *-iscono*, *-aneo*, *-ellino*);
+the third person plural, which keeps the stress of its singular (*inaugura*, *inaugurano*; *partecipa*, *partecipano*). It is known by its ending where names do not share it (*-ettano*, *-eggiano*), else
+by a list of about 1,100 verbs: *-rano*, *-gnano*, *-gliano*, *-itano* are also names and adjectives (*Triggiano*, *Camerano*, *toscano*). Then: a last but one syllable that ends in a consonant is stressed
+(*attacca*); counts of endings (`data/it_suffix.tsv`); else the last but one syllable. With `it.lex` its entry comes first, and the same rules read the words it lacks.
+
+*au* and *eu* before a consonant are falling diphthongs: *causa* `kˈaʊza`, *Laura*, *pausa*, *restaurano*, *applaudono*, *nausea*. The u is stressed in
+*paura*, *baule*, *balaustra*, *bautta*, *cadauno*, *centoundici*, *auguri* and before *-cci* (*reuccio*). Before, the u was stressed in all words with *au* outside the table.
+*ai*, *ei*, *oi* before a consonant keep the i as the stressed vowel (*cocaina*, *proibito*, *egoista*), except in *zaino*, *daino*, *traino* and before *-co* (*laico*).
+
+The classes and the diphthong rule are those of R. Fornaciari, *Grammatica italiana dell'uso moderno* (1882; part 1, chapters 2 and 8), which prints the accent of all its examples, and
+of C. Trabalza, *Dal dialetto alla lingua* (1917). Part of the listed stems were also found there or in the dictionaries of P. Fanfani (1879) and
+H. Edgren (1901) with the same accent; the others, and the list of verbs, are common words written from knowledge of the language.
+
+*Saul* is *Sàul* (Treccani); *Raul* is used with both stresses and read *Ràul*.
+
+Stress on the right vowel, words of two syllables or more, against the stress marks of English Wiktionary (reference only, nothing of it is in the rules); output of the built program
+without `it.lex`. "Before" is the program before 2026-12-24. A fifth of the words, the test part of the word lists, was left out.
+
+| words | n | before | after |
+|---|---|---|---|
+| **new words, never read, scored once with the final program** (rarer than all lists below) | 8,546 | 91.2 % | **94.6 %** |
+| of these stressed on the third syllable from the end | 1,174 | 62.8 % | **78.2 %** |
+
+All figures below are development figures: errors of these words were read, or the words were scored more than once.
+
+| development | n | before | after |
+|---|---|---|---|
+| 5,000 most frequent (subtitles) | 2,696 | 93.9 % | 99.1 % |
+| 5,000 most frequent, first kept aside | 1,299 | 94.5 % | 98.2 % |
+| the next 15,000 | 8,243 | 90.2 % | 98.5 % |
+| the next 15,000, first kept aside | 4,071 | 91.1 % | 96.8 % |
+| words outside these lists, first kept aside | 5,805 | 91.4 % | 96.0 % |
+| each word taken out of `it.lex` in turn (computed with a Python copy of the rule, not with the program) | 10,939 | 93.4 % | 98.4 % |
+
+By class, the 1,500 most frequent words each (`wordfreq`), those with a reference (development):
+
+| class | n | before | after | moved, with / without reference | moved to a reading the reference does not have |
+|---|---|---|---|---|---|
+| *-ina -ino -ine -ini* | 603 | 82.4 % | 97.2 % | 103 / 67 | *sanguina*, *creino*, *velino*, *pelino*, *flamini*, *rivelino*, *notino* |
+| *-ola -olo -ole -oli* | 559 | 71.4 % | 97.9 % | 150 / 238 | *consoli* |
+| *-ano -ana -ane -ani* | 491 | 62.9 % | 97.8 % | 179 / 222 | *fermano*, *pubblicano*, *spiano* |
+| verb in *-er* with a pronoun, *-ersi*, *-erne* | 191 | 72.8 % | 100.0 % | 52 / 889 | none |
+| *-ico -ica -ici -iche* | 963 | 95.0 % | 99.8 % | 46 / 35 | none |
+| *au eu ou* before a consonant | 362 | 77.9 % | 98.1 % | 83 / 501 | *cauti*, *cauta*, *caute*, *laudano*, *ausa* |
+
+The words of the last column have two readings (*rivelìno* the noun, *rivèlino* the verb), or the mark of the reference is doubtful (*cauti*). The words without a reference were read by eye.
+A class is a rule only where nearly all its unlisted words follow it; *-ola* after *z*, *s* or a vowel (*gorgonzola*, *piazzola*) and the other endings of *-ano* are left to the lists and the counts.
+
+Open and closed e and o, where the stress is right, against the same reference:
+
+| | n | before | after |
+|---|---|---|---|
+| new words, stress as before | 2,684 | 86.0 % | 86.9 % |
+| new words, stress corrected | 76 | - | 84.2 % |
+
+Running text (2,000 sentences, 26,589 words; half from the UD Italian PUD treebank, half from Tatoeba; used to correct the rules): without `it.lex` 540 words (385 different ones) are read
+differently. 146 of the 385 could be compared with the reference: 145 better, none worse, one the same. Of the others, read by eye, *yazidi* is worse and some foreign names are neither.
+With `it.lex` 99 words changed.
+
+*capitano* is always the noun `kapitˈano`. It is the noun in 180 of the 233 Tatoeba sentences with the word; the verb `kˈapitano` (*mi capitano cose strane*) needs the optional context model.
+
+Still wrong or open: a word with two readings gets one (*fermati*, *svegliati* as the imperative; *desidero*; *benefici* as the adjective); words stressed on the third syllable from the end
+that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*); rarer verbs in *-ano*; *ou* in foreign words (*Louvre*, *coupon*) is read `ɔʊ`; foreign names.

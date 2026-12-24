@@ -1,0 +1,187 @@
+// Shughni (Tajikistan, Afghanistan) in Cyrillic and Latin letters.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:sgh: a table of all letters with sounds, one alphabet beside the other.
+// е and э are e; i и ɪ (the source has ɛ to ɪ). ҳ h is silent for many speakers; read h. The Persian letters of Afghanistan leave the short vowels out and are not read here.
+// https://ru.wikipedia.org/wiki/Шугнанский_язык, read 2026-12-24 (after Parker 2023, Edelman and Dodykhudoeva 2009): e ɛ ɔ ø ɑ iː uː are the long vowels; ɪ ʊ are ɛ ɔ at the end of a word and e o in a closed last syllable; n is ŋ before k g; дь is ð in common spelling.
+// Stress (the same page): on the last syllable of the stem; endings, enclitics and postpositions do not take it, na- and ma- (not, do not) draw it to themselves. The rules do not know the endings: the last syllable of the word is stressed, unless an acute accent is written; -u of the numbers has no stress.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shughni.htm (K. Olson, K. Mueller), in IPA there, spelled here: 1 to 10 Shughni, from 11 on the Tajik words that "everybody uses"; the numbers between the tens after 30, 300 and more and the joining -u are built like 21: our guess.
+// No word for zero was found. 0 is read in Tajik; this is our choice, no source for the language says so.
+name = Shughni
+alias = shughnani xughni shugni
+script = Cyrl
+numbers = tg
+status = unmeasured
+thousands = .
+
+[classes]
+CN = p b t d k ɡ q f θ s ʃ x χ v ð z ʒ ɣ ʁ h t͡s t͡ʃ d͡z d͡ʒ m n r l w j
+
+[pre]
+ё > йо
+γ > ɣ
+ϑ > θ
+ȇ > ê
+ә > a
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+ā > ɑː
+á > ˈa
+ā́ > ˈɑː
+ē > eː
+í > ˈɪ
+ī́ > ˈiː
+ó > ˈɔː
+ú > ˈʊ
+ū́ > ˈuː
+b > b
+v > v
+w > w
+g > ɡ
+ɣ > ʁ
+ɣ̌ > ɣ
+d > d
+δ > ð
+e > eː
+ê > ɛː
+ž > ʒ
+z > z
+ʒ > d͡z
+i > ɪ
+ī > iː
+y > j
+k > k
+q > q
+l > l
+m > m
+n > n
+o > ɔː
+p > p
+r > r
+s > s
+t > t
+θ > θ
+u > ʊ
+ū > uː
+ů > øː
+f > f
+x > χ
+x̌ > x
+h > h
+c > t͡s
+č > t͡ʃ
+ǰ > d͡ʒ
+š > ʃ
+j > d͡ʒ
+а > a
+а̄ > ɑː
+а́ > ˈa
+о́ > ˈɔː
+и́ > ˈɪ
+у́ > ˈʊ
+е̄ > eː
+е̂ > ɛː
+б > b
+в > v
+в̌ > w
+г > ɡ
+ғ > ʁ
+г̌ > ɣ
+д > d
+д̌ > ð
+дь > ð
+е > eː
+э > eː
+ӗ > ɛː
+ě > ɛː
+ж > ʒ
+з > z
+з̌ > d͡z
+ҙ > d͡z
+и > ɪ
+ӣ > iː
+й > j
+к > k
+қ > q
+л > l
+м > m
+н > n
+о > ɔː
+п > p
+р > r
+с > s
+т > t
+т̌ > θ
+у > ʊ
+ӯ > uː
+у̊ > øː
+ф > f
+х > χ
+х̌ > x
+ҳ > h
+ц > t͡s
+ч > t͡ʃ
+ҷ > d͡ʒ
+ш > ʃ
+ъ > ʔ
+ё > jɔː
+ю > jʊ
+я > ja
+
+[stress]
+final
+
+[final]
+ɪ > ɛ / _#
+ʊ > ɔ / _#
+ɪ > e / _{CN}+#
+ʊ > o / _{CN}+#
+n > ŋ / _[kɡ]
+
+[num]
+%spellout
+1: yīw
+2: δuyůn
+3: aray
+4: cavor
+5: pīnʒ
+6: xoɣ̌
+7: wūvd
+8: wax̌t
+9: now
+10: δis
+11: yozda
+12: dwozda
+13: sezda
+14: čorda
+15: půnzda
+16: šůnzda
+17: avda
+18: ažda
+19: nuzda
+20: bīst
+21: bī́stu >%t>
+30: sī́[yu >%t>]
+40: číl[u >%t>]
+50: pinǰó[yu >%t>]
+60: šášt[u >%t>]
+70: aftód[u >%t>]
+80: aštód[u >%t>]
+90: nawád[u >%t>]
+100: sád[u >%t>]
+200: <%t< sád[u >%t>]
+1000: hazór[u >%t>]
+2000: <%t< hazór[u >%t>]
+1000000: =%none=
+%t
+1: yak
+2: du
+3: se
+4: čor
+5: panǰ
+6: šaš
+7: aft
+8: ašt
+9: nu
+10: da
+11: =%spellout=

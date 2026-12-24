@@ -1,0 +1,93 @@
+// Gamit (Tapi, Surat, Nandurbar), in the Gujarati script.
+// Sources: "Numeral Systems of the World's Languages" (E. Chan), "Gamit" (2020, words in phonetic letters: t͡ʃ t͡ʃʰ d͡ʒ, ʋ, ɖ, ɭ, h where Gujarati has s, the lost last vowel in ek, t͡ʃaɾ, ʈʰ in aʈʰ); G. A. Grierson, "Linguistic Survey of India" IX part 3,
+// pages 118 to 121 (Gamit goes with Chodri: r between vowels is often lost, no hardening of g d b); Wikipedia "Gujarati script" for the values of the letters.
+// The other letters and the loss of the inherent vowel are those of bhb.rules (as in Gujarati). One length of each vowel. The books write ઓ where the inherent vowel is
+// said o (પોરમેહેર). No source for the stress.
+name = Gamit
+alias = gamta gamti gbl-gujr
+script = Gujr
+status = unmeasured
+include = bhb
+thousands = ,
+numbers = gu
+
+[map]
+ચ > t͡ʃ
+ચ > t͡ʃ ə / _~{S}
+છ > t͡ʃʰ
+છ > t͡ʃʰ ə / _~{S}
+જ > d͡ʒ
+જ > d͡ʒ ə / _~{S}
+ઝ > d͡ʒʱ
+ઝ > d͡ʒʱ ə / _~{S}
+
+[post]
+// t͡ʃ t͡ʃʰ d͡ʒʱ are not among the consonants of bhb.rules: the vowel is lost next to them too
+ə > 0 / {V}(t͡ʃ|t͡ʃʰ|d͡ʒʱ)_#
+ə << 0 / {V}(t͡ʃ|t͡ʃʰ|d͡ʒʱ)_{K}{V} | {V}{K}_(t͡ʃ|t͡ʃʰ|d͡ʒʱ){V}
+w > ʋ
+v > ʋ
+r > ɾ
+
+[stress]
+none
+
+[words]
+// ten: the last vowel is said (the number list)
+દહ dəhə
+
+[num]
+%main
+// zero is the Gujarati word
+0: શૂન્ય
+1: એક
+2: બેન
+3: તીન
+4: ચાર
+5: પાચ
+6: છ
+7: હાત
+8: આઠ
+9: નઉ
+10: દહ
+11: અગ્યાર
+12: બાર
+13: તેર
+14: ચઉદ
+15: પંદર
+16: સોળ
+17: સત્તર
+18: અડાર
+19: ઓગણીસ
+20: વીહી
+21: એકવી
+22: બાવી
+23: તેવી
+24: ચોવી
+25: પાચી
+26: છવી
+27: સતાવી
+28: અઠાવી
+29: ઓગણતીહી
+30: તીહી
+31: =%none=
+40: ચાલીહી
+41: =%none=
+50: પચાહા
+51: =%none=
+60: હાઁઠ
+61: =%none=
+70: હીત્તેર
+71: =%none=
+80: એંસીં
+81: =%none=
+90: નેવું
+91: =%none=
+100: હ
+101: =%none=
+200: બેહેં
+201: =%none=
+1000: હજાર
+1001: =%none=
+2000: બેન હજાર
+2001: =%none=

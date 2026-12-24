@@ -1,0 +1,30 @@
+// Jumli (Jumli Khas, Karnali Province of Nepal), Devanagari.
+// Sources: https://en.wikipedia.org/wiki/Jumli_language (a letter beside every consonant sound, six vowels, अ is ʌ), read 2026-12-23;
+// https://www.nepjol.info/index.php/shabdasadhana/article/view/75099 (in Nepali, 2024: the sounds of the Khas of Sinja in Jumla).
+// The unwritten vowel: the article writes each entry a second time as it is said, and there the last letter has no vowel,
+// after one consonant (खाट खाट्, डाक डाक्) and after a doubled one (टनक्क टनक्क्). It gives no rule for the inside of a word: there the vowel is kept,
+// as in Doteli, whose rules have the same sounds for the same letters and are used here.
+// A colon after a vowel, in the article's spelling, makes it long; length tells words apart, but common texts do not write it.
+// स is स्ह or ह in Sinja: not done, the Wikipedia table for Jumli has s.
+// Numbers: no source for the Jumli words; those of Nepali, the language of the schools, are read (Unicode CLDR, through the Doteli file).
+name = Jumli
+alias = jumla jumli-khas
+script = Deva
+numbers = ne
+status = unmeasured
+thousands = ,
+include = dty
+
+[pre]
+ः > L
+
+[map]
+L > Q
+
+[post]
+Q > ː / {V}_
+Q > 0
+ʌ > 0 / {V}ː{K}_#
+
+[stress]
+none

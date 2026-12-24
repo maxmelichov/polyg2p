@@ -1,0 +1,159 @@
+// Kambaata (Kambaatissa; Kambata-Tembaro Zone, Ethiopia) in the official Latin orthography.
+// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Камбата_(язык): the alphabet with a sound for every letter (after the Oxford Handbook of Ethiopian Languages, 2023):
+// c x q ph are the ejectives t͡ʃʼ tʼ kʼ pʼ, a doubled vowel is long, a vowel with a macron is nasal, ʼl and ʼr are the glottalised l and r. The glottal stop between two unlike
+// vowels is not written (sau is saʔu), only between like ones (saʼa). lˀ rˀ and the consonants again: https://en.wikipedia.org/wiki/Kambaata_language
+// Doubled consonants are read long, the digraph twice or its first letter twice.
+// Ethiopic letters, used before it, are not read here: the page has only the general table of the script, whose first and sixth order (ə, ɨ) are vowels Kambaata has not.
+// Not in the spelling: the accent (mato is máto).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kambaata.htm, in IPA there, spelled with the alphabet here: 1 to 30, the tens, 46, 55, 73, 91, 100, 102, 200, 1000,
+// 2000. The other numbers below 100 follow 46 and 91, those above 102 are set side by side like it. For 300 and more only 200 lamita xibbita shows the form; the counting word is used.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+name = Kambaata
+alias = kambata kambaatissa kembata
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+Na = e eː i iː o oː u uː
+Ne = a aː i iː o oː u uː
+Ni = a aː e eː o oː u uː
+No = a aː e eː i iː u uː
+Nu = a aː e eː i iː o oː
+
+[map]
+ʼ > ʔ
+ʼʼ > ʔː
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+t > t
+tt > tː
+v > v
+vv > vː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+ā > ã
+ē > ẽ
+ī > ĩ
+ō > õ
+ū > ũ
+ʼl > lˀ
+ʼr > rˀ
+
+[post]
+// the glottal stop between unlike vowels
+aː > ʔaː / {Na}_
+a > ʔa / {Na}_
+eː > ʔeː / {Ne}_
+e > ʔe / {Ne}_
+iː > ʔiː / {Ni}_
+i > ʔi / {Ni}_
+oː > ʔoː / {No}_
+o > ʔo / {No}_
+uː > ʔuː / {Nu}_
+u > ʔu / {Nu}_
+
+[stress]
+none
+
+[num]
+1: mato
+2: lamo
+3: saso
+4: shoolo
+5: onto
+6: leho
+7: lamala
+8: hezzeeto
+9: honso
+10: torduma
+11: toona >>
+20: lamooduma
+21: lameena >>
+30: sajjaaduma
+31: sajjaana >>
+40: shoolaaduma
+41: shoolaana >>
+50: ontaaduma
+51: ontaana >>
+60: lehaaduma
+61: lehaana >>
+70: lamalaaduma
+71: lamalaana >>
+80: hezzeettaaduma
+81: hezzeettaana >>
+90: honsaaduma
+91: honsaana >>
+100: xibbita[ >>]
+200: lamita xibbita[ >>]
+300: << xibbita[ >>]
+1000: kumita[ >>]
+2000: lamita kumita[ >>]
+3000: << kumita[ >>]

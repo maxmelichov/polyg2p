@@ -1,0 +1,118 @@
+// Agarabi (Eastern Highlands Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Agarabi language" (phonemes m n ʔ p t k r w j, i u e ə o a; between vowels p t k w are also ɸ s x β; b d as voiced p t; ŋ before k); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Agarabi" (number words in the spelling;
+// words end in a vowel, a glottal stop or a nasal).
+// The spelling writes these sounds with letters of their own: f ɸ, s s, kh x, v β, b, d. n is ŋ before k and kh.
+// The acute accent (vá, kanú) is not explained in the sources opened: the vowel is read without a mark. The glottal stop is not written.
+// Numbers from eleven are the English ones in Agarabi form (ereveni), as people count now; how units join the tens is taken from English.
+name = Agarabi
+alias = agarabi bare
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+á > a
+e > e
+é > e
+i > i
+í > i
+o > o
+ó > o
+u > u
+ú > u
+b > b
+d > d
+f > ɸ
+k > k
+kh > x
+m > m
+n > n
+n > ŋ / _k
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+g > ɡ
+h > h
+j > d͡ʒ
+l > l
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: mana
+2: kan
+3: kanú manaú
+4: kamí kamí
+5: dan manápá
+6: dan manápá ifo mana un kádan
+7: dan manápá ifo kan un kádan
+8: dan manápá ifo kanú manaú un kádan
+9: dan manápá ifo kamí kamí un kádan
+10: tiyan mikan
+11: ereveni
+12: tuelfi
+13: tetini
+14: fotini
+15: fiftini
+16: sikistini
+17: seventini
+18: eitini
+19: naintini
+20: mana vanta[ >>]
+30: teti[ >>]
+40: foti[ >>]
+50: fifti[ >>]
+60: sikisti[ >>]
+70: seventi[ >>]
+80: eiti[ >>]
+90: nainti[ >>]
+100: << antareti[ >>]
+1000: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

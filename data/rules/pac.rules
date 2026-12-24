@@ -1,0 +1,172 @@
+// Pacoh (Pa Kô, Paco; Vietnam and Laos), the Latin spelling of the Vietnamese side.
+// Sources: R. and S. Watson, Pacoh Dictionary (1979), "Orthography" (archive.org, rosettaproject_pac_ortho-1: table of 30 vowels and 21 consonants with IPA,
+// acute, breve, hyphen, stress on the second syllable); R. Watson, "Pacoh Phonemes" (Mon-Khmer Studies 1, 1964: vowels, w y behind a vowel, final wʔ jʔ);
+// Wikipedia "Pacoh language" (after M. Alves, A grammar of Pacoh, 2006: ʃ, creaky vowels).
+// A vowel is long, with an acute short. A breve on e ơ o is the third register: tongue root drawn back, "tense"; written here as creaky (ḛ ə̰ o̰), as
+// Alves has it, also in the glides ea ơa oa. a before u and y is short, before o and i long.
+// The Bible text writes ớ for the short ơ, where the dictionary has â; v for w; ie uo beside ia ua: read as ia ua, a guess from the shape
+// (Watson: a glide ends in a neutral central vowel). s is ʃ, x s. b d dy are implosive.
+// The glottal stop is q at the end and a hyphen inside a word. Not in the spelling: the nasal at the start of ngki, ntúq, mmo is a syllable (Alves); not marked.
+// Numbers: R. Watson in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Pacoh", in these letters, to ten thousand;
+// 0 is the Vietnamese word, the source has none.
+name = Pacoh
+alias = pa-ko paco pacoh-vn
+script = Latn
+status = unmeasured
+thousands = .
+numbers = vi
+
+[classes]
+// marks: S acute = short, R breve = retracted
+V = a e ê i o ô ơ u ư
+C = b c d g h j k l m n p q r s t v w x y ʔ
+
+[text]
+- > ʔ / {letter}_[aeêioôơuưáéíóúếốớứĕŏAEÊIOÔƠUƯÁÉÍÓÚẾỐỚỨĔŎ]
+
+[pre]
+ĕ > eR
+ơ̆ > ơR
+ŏ > oR
+á > aS
+é > eS
+í > iS
+ó > oS
+ú > uS
+ế > êS
+ố > ôS
+ớ > ơS
+ứ > ưS
+ấ > ơS
+â > ơS
+ắ > aS
+ă > aS
+̆ > R
+́ > S
+SR > RS
+qu > kw
+// length does not count in the first syllable
+0 > S / #{C}*{V}_{C}+{V}
+0 > S / {C}a_[uy] | #a_[uy]
+
+[map]
+a > aː
+aS > a
+e > ɛː
+eS > ɛ
+ê > eː
+êS > e
+i > iː
+iS > i
+o > ɔː
+oS > ɔ
+ô > oː
+ôS > o
+ơ > əː
+ơS > ə
+u > uː
+uS > u
+ư > ɨː
+ưS > ɨ
+eR > ḛː
+eRS > ḛ
+ơR > ə̰ː
+ơRS > ə̰
+oR > o̰ː
+oRS > o̰
+ia > iə̯
+ie > iə̯
+ua > uə̯
+uo > uə̯
+ưa > ɨə̯
+ươ > ɨə̯
+ea > ḛa̯
+eRa > ḛa̯
+ơa > ə̰a̯
+ơRa > ə̰a̯
+oa > o̰a̯
+oRa > o̰a̯
+i > j / {V}_ | {V}S_ | {V}R_ | {V}RS_
+o > w / a_# | aS_# | e_# | eS_# | a_q# | a_h#
+u > w / {V}_ | {V}S_ | {V}R_ | {V}RS_
+b > ɓ
+c > k
+ch > c
+k > k
+kh > kʰ
+d > ɗ
+dy > ʄ
+đ > ɗ
+f > f
+g > ɡ
+h > h
+j > ʄ
+l > l
+m > m
+n > n
+ng > ŋ
+nh > ɲ
+p > p
+ph > pʰ
+q > ʔ
+r > ɾ
+s > ʃ
+t > t
+th > tʰ
+v > w
+w > w
+x > s
+y > j
+z > z
+ʔ > ʔ
+
+[stress]
+final
+
+[num]
+0: không
+1: mui
+2: bar
+3: pe
+4: poan
+5: sông
+6: tupát
+7: tupul
+8: ticol
+9: tikeah
+10: muchít[ la >>]
+20: << chít[ la >>]
+100: mớh culám[ la >>]
+200: << culám[ la >>]
+1000: mớh ngin[ la >>]
+2000: << ngin[ la >>]
+10000/1000: << ngin[ la >>]
+1000000: << ngin ngin[ la >>]
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

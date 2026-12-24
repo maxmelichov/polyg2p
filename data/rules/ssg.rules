@@ -1,0 +1,107 @@
+// Seimat (Ninigo Islands, Manus Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Seimat language" (after Wozna and Wilson 2005: sounds in IPA, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Seimat" (T. Wilson).
+// The table of sounds gives no letters. The alphabet of the New Testament matches it one to one: ng is ŋ, all other letters, also x, are the signs of the table. e o are ɛ ɔ.
+// Vowels can be nasal (hũõhu "two"); the New Testament does not write this (huohu), so it is not given. Stress is not described: none is marked.
+// The numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Seimat
+alias = seimat ninigo
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+s > s
+t > t
+w > w
+x > x
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tehu
+2: huohu
+3: toluhu
+4: hinalo
+5: tepanim
+6: tepanim tehu
+7: tepanim huohu
+8: tepanim toluhu
+9: tepanim hinalo
+10: huopanim
+11: huopanim tehu
+12: huopanim huohu
+13: huopanim toluhu
+14: huopanim hinalo
+15: tolupa
+16: tolupa tehu
+17: tolupa huohu
+18: tolupa toluhu
+19: tolupa hinalo
+20/20: seilon tel[ >>]
+40/20: seilon huhua[ >>]
+60/20: seilon tolu[ >>]
+80/20: seilon hinalo[ >>]
+100: seilon tepanim
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

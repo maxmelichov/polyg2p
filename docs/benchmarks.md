@@ -24,6 +24,78 @@ The table is in the [README](../README.md#word-accuracy): the 20,000 most freque
 frequency, and every word with the same weight, for all built-in languages with a comparable reference. It was measured on 2026-12-22 with the data in the
 wheel. The languages read by rule files are in [languages.md](languages.md).
 
+Both tables are written by `uv run tools/readme_table.py` from [word_accuracy.tsv](word_accuracy.tsv); `--score` scores again.
+
+### The same words with one coarse fold
+
+The collapse rules above were written while looking at polyg2p's output, so for a language where espeak-ng writes other symbols they
+can count notation as an error of espeak-ng (Estonian: 24.1% in the README, Danish 10.0%). The table below repeats "all words" with a single fold that is
+the same for every language and both systems ([tools/wide_fold.py](../tools/wide_fold.py)): no stress, length, tone or
+diacritics, one letter for neighbouring vowels, one r, one l, one series of hushing sounds. It is too coarse to judge a system alone, and what
+only one notation writes out still counts as an error: Spanish ð for d, German ʁ and the vocalised r, the n after a Portuguese nasal vowel.
+
+| Language | Code | Words | polyg2p | espeak-ng | phone errors, polyg2p | phone errors, espeak-ng |
+|---|---|---|---|---|---|---|
+| English | `en` | 80,995 | **54.7%** | 50.0% | 11.2% | 12.6% |
+| Spanish | `es` | 132,191 | **54.4%** | 54.1% | 6.2% | 6.3% |
+| Italian | `it` | 82,280 | 97.6% | **97.9%** | 0.3% | 0.3% |
+| German | `de` | 53,011 | **36.1%** | 32.6% | 11.6% | 13.2% |
+| French | `fr` | 85,516 | **94.6%** | 91.2% | 1.1% | 2.2% |
+| Portuguese | `pt` | 57,900 | **51.9%** | 51.5% | 10.0% | 10.1% |
+| Dutch | `nl` | 45,872 | **78.6%** | 63.9% | 3.5% | 6.2% |
+| Swedish | `sv` | 5,082 | **63.7%** | 54.3% | 8.8% | 11.5% |
+| Norwegian Bokmål | `nb` | 2,726 | **66.6%** | 36.2% | 6.5% | 16.6% |
+| Danish | `da` | 7,139 | **75.9%** | 42.1% | 5.5% | 15.9% |
+| Afrikaans | `af` | 2,076 | **78.7%** | 69.6% | 4.8% | 6.7% |
+| Luxembourgish | `lb` | 3,893 | **56.3%** | 45.6% | 13.2% | 17.0% |
+| Catalan | `ca` | 42,559 | **94.5%** | 92.3% | 0.8% | 1.2% |
+| Romanian | `ro` | 8,978 | **96.5%** | 96.1% | 0.6% | 0.7% |
+| Latin | `la` | 41,851 | **70.8%** | 69.8% | 3.9% | 4.1% |
+| Greek | `el` | 19,108 | **89.1%** | 80.2% | 1.5% | 2.7% |
+| Albanian | `sq` | 4,900 | **89.9%** | 84.4% | 1.9% | 2.9% |
+| Russian | `ru` | 403,873 | **95.9%** | 20.0% | 0.6% | 15.1% |
+| Ukrainian | `uk` | 51,646 | **53.7%** | 42.4% | 7.1% | 10.6% |
+| Belarusian | `be` | 7,229 | **99.8%** | 99.2% | 0.0% | 0.2% |
+| Polish | `pl` | 148,992 | **82.8%** | 82.0% | 2.3% | 2.5% |
+| Czech | `cs` | 64,350 | **98.6%** | 96.5% | 0.3% | 0.6% |
+| Slovak | `sk` | 15,894 | **95.9%** | 79.2% | 0.8% | 3.8% |
+| Slovenian | `sl` | 5,177 | **88.7%** | 85.6% | 1.8% | 3.1% |
+| Croatian | `hr` | 26,486 | **99.6%** | 95.7% | 0.1% | 0.8% |
+| Serbian | `sr` | 23,501 | **99.7%** | 96.0% | 0.0% | 0.8% |
+| Macedonian | `mk` | 63,024 | **99.6%** | 92.1% | 0.1% | 1.0% |
+| Bulgarian | `bg` | 46,174 | **84.5%** | 81.0% | 1.9% | 2.4% |
+| Lithuanian | `lt` | 15,302 | **74.3%** | 42.7% | 2.8% | 9.1% |
+| Latvian | `lv` | 1,657 | **86.8%** | 81.2% | 2.8% | 3.9% |
+| Estonian | `et` | 2,773 | **98.4%** | 83.2% | 0.4% | 2.9% |
+| Finnish | `fi` | 168,814 | 98.2% | 98.2% | 0.2% | 0.2% |
+| Hungarian | `hu` | 64,286 | **56.3%** | 52.6% | 8.4% | 9.3% |
+| Turkish | `tr` | 11,582 | **75.7%** | 70.7% | 4.5% | 5.9% |
+| Azerbaijani | `az` | 4,034 | **82.8%** | 82.1% | 3.2% | 3.4% |
+| Kazakh | `kk` | 1,736 | **61.7%** | 32.7% | 7.5% | 19.3% |
+| Uzbek | `uz` | 330 | **97.9%** | 27.9% | 0.6% | 24.2% |
+| Georgian | `ka` | 20,865 | **84.8%** | 75.2% | 2.1% | 3.6% |
+| Armenian | `hy` | 17,736 | **88.3%** | 76.6% | 1.8% | 3.7% |
+| Arabic (MSA) | `ar` | 14,272 | **79.6%** | 59.6% | 5.0% | 11.9% |
+| Hindi | `hi` | 30,377 | **75.4%** | 63.0% | 4.4% | 7.4% |
+| Marathi | `mr` | 4,268 | **55.6%** | 52.2% | 8.8% | 11.1% |
+| Nepali | `ne` | 2,081 | **62.6%** | 35.9% | 10.4% | 22.5% |
+| Bengali | `bn` | 6,520 | **86.6%** | 67.7% | 2.8% | 7.4% |
+| Punjabi | `pa` | 1,360 | **79.6%** | 41.7% | 5.5% | 18.7% |
+| Gujarati | `gu` | 4,086 | **60.9%** | 48.5% | 8.2% | 12.4% |
+| Tamil | `ta` | 10,095 | **83.0%** | 76.7% | 2.7% | 4.0% |
+| Telugu | `te` | 5,110 | **98.5%** | 91.1% | 0.3% | 2.2% |
+| Kannada | `kn` | 1,707 | **98.4%** | 98.3% | 0.5% | 0.7% |
+| Malayalam | `ml` | 9,455 | **87.5%** | 38.7% | 2.0% | 13.6% |
+| Sinhala | `si` | 378 | **45.5%** | 40.5% | 14.8% | 15.4% |
+| Cantonese | `yue` | 106,231 | **97.3%** | 13.8% | 0.6% | 37.6% |
+| Korean | `ko` | 30,421 | **55.2%** | 29.9% | 8.9% | 16.3% |
+| Vietnamese | `vi` | 5,954 | **53.9%** | 52.1% | 22.4% | 24.4% |
+| Indonesian | `id` | 17,967 | **90.4%** | 77.8% | 1.6% | 3.7% |
+| Malay | `ms` | 4,887 | **90.6%** | 69.7% | 2.0% | 6.2% |
+| Swahili | `sw` | 307 | **53.1%** | 52.1% | 11.4% | 12.4% |
+| Esperanto | `eo` | 41,245 | 99.8% | 99.8% | 0.0% | 0.0% |
+
+
 The unknown-word model does the work for most of the English list: it is mostly rare words, names and acronyms. CMUdict and
 Wiktionary disagree mostly on how reduced vowels are written; with unstressed ɪ = ə (`--lenient`) the frequent words score higher
 for both systems.

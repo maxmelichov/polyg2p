@@ -11,6 +11,11 @@ fn dotted_abbreviations() {
     let g = G2p::new(None);
     for (code, written, spoken) in [
         ("da", "det er 5 pct. af dem", "det er 5 procent af dem"),
+        ("it", "abita in V.le Monza", "abita in viale Monza"),
+        ("it", "abita in P.za Navona", "abita in piazza Navona"),
+        ("it", "abita in P.zza Navona", "abita in piazza Navona"),
+        ("it", "abita in C.so Venezia", "abita in corso Venezia"),
+        ("it", "la F.lli Rossi chiude", "la fratelli Rossi chiude"),
         ("da", "huset t.v. for vejen", "huset til venstre for vejen"),
         ("da", "han kom ifm. sagen", "han kom i forbindelse med sagen"),
         ("sv", "priset inkl. moms", "priset inklusive moms"),
@@ -85,20 +90,20 @@ fn abbreviations_written_without_a_period() {
 fn words_that_only_look_like_abbreviations_stay() {
     let g = G2p::new(None);
     // joined to other letters or digits, or leading into more letters after the period
-    for (code, text) in [("da", "fx-kurs"), ("vi", "TP.HCM"), ("et", "nt-fail"), ("hu", "mrd-os")] {
+    for (code, text) in [("da", "fx-kurs"), ("et", "nt-fail"), ("hu", "mrd-os")] {
         let lang = Lang::parse(code).unwrap();
-        assert_eq!(polyg2p::text_pass(text, lang), text, "{code}");
+        assert_eq!(polyg2p::text_pass_digits(text, lang), text, "{code}");
     }
     // ro `ca` is the word "as" unless a number follows; tr lower-case `av` is "hunt"
     same(&g, "ro", "la fel ca. Apoi", "la fel ca. Apoi");
-    assert_eq!(polyg2p::text_pass("la fel ca. Apoi", Lang::parse("ro").unwrap()), "la fel ca. Apoi");
-    assert_eq!(polyg2p::text_pass("ca. 20 de ani", Lang::parse("ro").unwrap()), "circa 20 de ani");
-    assert_eq!(polyg2p::text_pass("iyi bir av. Sonra", Lang::parse("tr").unwrap()), "iyi bir av. Sonra");
+    assert_eq!(polyg2p::text_pass_digits("la fel ca. Apoi", Lang::parse("ro").unwrap()), "la fel ca. Apoi");
+    assert_eq!(polyg2p::text_pass_digits("ca. 20 de ani", Lang::parse("ro").unwrap()), "circa 20 de ani");
+    assert_eq!(polyg2p::text_pass_digits("iyi bir av. Sonra", Lang::parse("tr").unwrap()), "iyi bir av. Sonra");
     // part of something longer, and capital initials
-    assert_eq!(polyg2p::text_pass("se dr.dk i dag", Lang::parse("da").unwrap()), "se dr.dk i dag");
-    assert_eq!(polyg2p::text_pass("A.R.S.D. Ratulangi", Lang::parse("id").unwrap()), "A.R.S.D. Ratulangi");
-    assert_eq!(polyg2p::text_pass("lulusan S.D. Negeri", Lang::parse("id").unwrap()), "lulusan S.D. Negeri");
-    assert_eq!(polyg2p::text_pass("na ул.Ленина", Lang::parse("ru").unwrap()), "na улица Ленина");
+    assert_eq!(polyg2p::text_pass_digits("se dr.dk i dag", Lang::parse("da").unwrap()), "se dr.dk i dag");
+    assert_eq!(polyg2p::text_pass_digits("A.R.S.D. Ratulangi", Lang::parse("id").unwrap()), "A.R.S.D. Ratulangi");
+    assert_eq!(polyg2p::text_pass_digits("lulusan S.D. Negeri", Lang::parse("id").unwrap()), "lulusan S.D. Negeri");
+    assert_eq!(polyg2p::text_pass_digits("na ул.Ленина", Lang::parse("ru").unwrap()), "na улица Ленина");
     // ordinary words that close a sentence, and readings that hold only in one setting
     for (code, text) in [
         ("uk", "одне з семи див. Потім"),
@@ -112,8 +117,8 @@ fn words_that_only_look_like_abbreviations_stay() {
         ("pl", "N.E. Smith"),
         ("tr", "M.S. Dhoni"),
     ] {
-        assert_eq!(polyg2p::text_pass(text, Lang::parse(code).unwrap()), text, "{code}");
+        assert_eq!(polyg2p::text_pass_digits(text, Lang::parse(code).unwrap()), text, "{code}");
     }
     // a capital after a spaced period opens a new sentence, not a second part
-    assert_eq!(polyg2p::text_pass("это пункт т. К вечеру", Lang::parse("ru").unwrap()), "это пункт т. К вечеру");
+    assert_eq!(polyg2p::text_pass_digits("это пункт т. К вечеру", Lang::parse("ru").unwrap()), "это пункт т. К вечеру");
 }

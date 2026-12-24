@@ -17,6 +17,11 @@ KL = k k q g g ng c c j j ny ny th th dh dh n t t d d n p p b b m y r r l w ś �
 VS = ꦴ ꦶ ꦷ ꦸ ꦹ ꦺ ꦻ ꦼ ꦽ ꦾ ꦿ ꧀ ꦵ
 F  = f v z sy '
 
+[map]
+// one sign (taling) stands for é and è: it is ɛ before an open syllable with i, u and before ə (mɛri; id.wikipedia.org "Bahasa Jawa", Vokal)
+é > ɛ / _{ON}[iu]# | _{ON}[iu]{ON}{V} | _{ON}ê
+o > ɔ / _{ON}ê
+
 [pre]
 // letters for foreign sounds (cecak telu)
 ꦏ꦳ > ꦏ꧀ꦲ

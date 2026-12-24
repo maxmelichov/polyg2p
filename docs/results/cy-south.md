@@ -9,7 +9,9 @@ Rule file `data/rules/cy-south.rules`; it includes `cy.rules` (see `cy.md`) and 
 
 The register is formal: *-au* `ai` (spoken `ɛ`), *oes* `ɔis` (spoken `oːs`).
 
-Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_sw_broad.
+Sources: Wikipedia "Welsh phonology" (*u* merged with *i*, the half-long vowel of the second-last syllable, short vowel in *gwallt, Pasg*, long in
+*llall, pell, heb*: the other way about in the north), Welsh Wikipedia "Cymraeg" (stress). Checked against the dev part of cym_latn_sw_broad.
+*gwybod* `ɡwˈiːbɔd` is written out: `cy.rules` reads the short spoken form.
 Numbers as in `cy`.
 
 ## Accuracy (2026-12-22), WikiPron `cym_latn_sw_broad`
@@ -18,10 +20,12 @@ Test = words with sha256 % 5 = 0, scored once.
 
 | set | words | broad acc / PER | lang acc / PER |
 |---|---|---|---|
-| dev | 11 885 | 74.8% / 4.8% | 88.5% / 2.2% |
+| dev | 11 885 | 74.8% / 4.8% | 88.6% / 2.2% |
 | **test** | 2 842 | 75.3% / 5.0% | **88.0% / 2.5%** |
 
 espeak-ng has one Welsh voice (northern vowels); against the southern gold it gets 25.8% / 21.4% on the same test words.
+
+The test line was scored before the lengths before *ll* and *s* were changed (dev was 88.5%); it was not run again.
 
 ## Known gaps
 

@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	ne		data/rules/lub.rules
+thousands	.		CLDR 50 common/main/lu.xml
+date_order	dmy		CLDR 50 common/main/lu.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/lu.xml
+months	Ciongo;Lùishi;Lusòlo;Mùuyà;Lumùngùlù;Lufuimi;Kabàlàshìpù;Lùshìkà;Lutongolo;Lungùdi;Kaswèkèsè;Ciswà		CLDR 50 common/main/lu.xml
+weekdays	Nko=Nkodya;Ndy=Ndàayà;Ndg=Ndangù;Njw=Njòwa;Ngv=Ngòvya;Lub=Lubingu;Lum=Lumingu		CLDR 50 common/main/lu.xml
+abbr	unknown	cut short in CLDR	CLDR 50 common/main/lu.xml
+usd	Ndola wa Ameriki		CLDR 50 common/main/lu.xml
+eur	Iro		CLDR 50 common/main/lu.xml
+gbp	Pauni wa Angeletele		CLDR 50 common/main/lu.xml

@@ -188,3 +188,11 @@ none
 + = plus
 € = euro
 $ = dollari
+
+[units]
+// words: no source found for this language, borrowed: the Danish words in the Greenlandic spelling
+km = kilometeri, kilometerit
+m = meteri, meterit
+cm = centimeteri, centimeterit
+kg = kiilu, kiilut
+l = literi, literit

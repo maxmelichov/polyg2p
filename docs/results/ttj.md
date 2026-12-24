@@ -20,5 +20,6 @@ espeak-ng has no voice for the language.
 
 * The accent moves in phrases; every word is written as said alone.
 * A few numerals and pronouns have a long first vowel that the rules miss (`isatu`, `ibiri`).
-* The number words come from Wiktionary's numeral entries where it has them and from general knowledge elsewhere, the compounds
-  too; no grammar was opened. They need a native speaker's check.
+* The number words are those of Wiktionary's entries and number list (to 100,000: `kakaaga` 6,000, `omutwaro gumu` 10,000, `emitwaro ebiri` 20,000, hundreds after a thousand without `bikumi`;
+  `akakaikuru` a million, which is not used because its plural is not listed: `milioni` is from general knowledge; 11 and 21 are written `na emu` where the list contracts to `n'emu`) and of the list "Tooro" in E. Chan, "Numeral Systems of the World's Languages"; compounds they do not list are by pattern. Numbers from 100,001 to 999,999
+  and from two million on are read digit by digit. They need a native speaker's check.

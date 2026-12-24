@@ -20,9 +20,10 @@
 
 use std::path::Path;
 
-use crate::ja_mecab::Mecab;
+use crate::ja_mecab::{Mecab, Morph};
 use crate::ja_njd::Njd;
 use crate::ja_tables::{JPCOMMON_MORA_LIST, TEXT2MECAB_CONV_LIST};
+use crate::ja_reader::{Reader, Target};
 
 /// The files of the dictionary pack (`ja-dic/`) the engine reads.
 pub const DIC_FILES: [&str; 4] = ["sys.dic", "unk.dic", "matrix.bin", "char.bin"];
@@ -33,6 +34,8 @@ pub const DOWNSTEP: char = '↓';
 /// The Japanese engine (needs the `ja-dic/` directory of the data pack).
 pub struct Japanese {
     mecab: Mecab,
+    /// chooses among the dictionary's readings of a word by the sentence (`ja-reader.g2p`)
+    poly: Option<Reader>,
 }
 
 /// One word after the NJD passes (for checking against Open JTalk's `run_frontend`).
@@ -40,6 +43,9 @@ pub struct Japanese {
 pub struct Word {
     pub string: String,
     pub pos: String,
+    /// second level of the part of speech (接尾, 非自立, ...) and the dictionary form
+    pub kind: String,
+    pub base: String,
     pub pron: String,
     pub acc: i32,
     pub mora_size: i32,
@@ -62,19 +68,36 @@ struct Phrase {
     pause_after: Option<String>,
 }
 
+/// The ASCII form of a full-width letter, digit or sign.
+fn narrow(c: char) -> char {
+    match c {
+        '！'..='～' => char::from_u32(c as u32 - 0xfee0).unwrap_or(c),
+        '\u{3000}' => ' ',
+        c => c,
+    }
+}
+
 /// `text2mecab`: ASCII and half-width katakana to their full-width forms; ASCII control characters dropped.
 fn text2mecab(text: &str) -> String {
+    text2mecab_from(text, |_, _| {})
+}
+
+/// The same; `from` gets the byte offset in `text` and the text written for it, piece by piece.
+fn text2mecab_from(text: &str, mut from: impl FnMut(usize, &str)) -> String {
     let mut out = String::with_capacity(text.len() * 3);
     let mut rest = text;
     'outer: while let Some(c) = rest.chars().next() {
+        let at = text.len() - rest.len();
         for r in TEXT2MECAB_CONV_LIST.chunks(2) {
             if rest.starts_with(r[0]) {
+                from(at, r[1]);
                 out.push_str(r[1]);
                 rest = &rest[r[0].len()..];
                 continue 'outer;
             }
         }
         if !c.is_ascii() {
+            from(at, c.encode_utf8(&mut [0; 4]));
             out.push(c);
         }
         rest = &rest[c.len_utf8()..];
@@ -170,6 +193,17 @@ fn geminate_ipa(next: Option<&Mora>) -> String {
     }
 }
 
+/// The pronunciation field of a dictionary entry, empty for an unknown word.
+fn pron(f: &str) -> String {
+    f.split(',').nth(8).map(|p| p.replace(':', "")).unwrap_or_default()
+}
+
+/// What follows 日本 in names that are officially ニッポン (the articles of the Japanese Wikipedia give the reading).
+const NIPPON: &[&str] = &["放送協会", "郵便", "郵政", "郵船", "維新の会", "製鉄", "社会党"];
+
+/// Nouns of an action with which 人 is ジン: not who does it, but who belongs to that world (Nomura 1977: 読書人).
+const JIN: &[&str] = &["生活", "組織", "読書", "放送", "報道", "出版", "教育", "経営", "研究", "創作", "表現", "旅行", "帰化", "渡来"];
+
 impl Japanese {
     /// Opens the dictionary in `dir` (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`). The error names
     /// the directory or the files that are missing, or the file that is not a valid dictionary and why.
@@ -181,21 +215,206 @@ impl Japanese {
         if !missing.is_empty() {
             return Err(format!("{}: incomplete Japanese dictionary, missing {}", dir.display(), missing.join(", ")));
         }
-        Ok(Japanese { mecab: Mecab::open(dir).map_err(|e| format!("bad Japanese dictionary: {e}"))? })
+        Ok(Japanese { mecab: Mecab::open(dir).map_err(|e| format!("bad Japanese dictionary: {e}"))?, poly: None })
+    }
+
+    /// Opens the compact form of the dictionary, one file ([`crate::ja_dic`]).
+    pub fn load_compact(file: &Path) -> Result<Japanese, String> {
+        Ok(Japanese { mecab: Mecab::open_compact(file).map_err(|e| format!("bad Japanese dictionary: {e}"))?, poly: None })
+    }
+
+    /// The compact form of a dictionary opened with [`Japanese::load`]; `licence`: the text of its `COPYING`.
+    pub fn pack(&self, licence: &[u8]) -> std::io::Result<Vec<u8>> {
+        self.mecab.pack(licence)
+    }
+
+    /// [`Mecab::compare`].
+    pub fn compare(&self, other: &Japanese) -> Result<usize, String> {
+        self.mecab.compare(&other.mecab)
+    }
+
+    /// Whether [`Japanese::with_readings`] gave it a model.
+    pub fn has_reader(&self) -> bool {
+        self.poly.is_some()
+    }
+
+    /// Adds the model that chooses among the readings of a word (`ja-reader.g2p` of the data directory).
+    pub fn with_readings(mut self, model: Option<Reader>) -> Japanese {
+        self.poly = model;
+        self
+    }
+
+    /// The words of `text` (after [`text2mecab`]) with the reading the sentence asks for: the dictionary route takes the reading
+    /// with the lowest cost (日本 ニッポン, 市場 シジョー), the model replaces it by another one of the same word when it is sure.
+    fn read(&self, t: &str) -> Vec<Morph> {
+        let mut morphs = self.mecab.parse(t);
+        self.split_hane(&mut morphs);
+        self.choose_readings(t, &mut morphs);
+        for m in morphs.iter_mut() {
+            match m.surface.as_str() {
+                "日本" if NIPPON.iter().any(|n| t[m.begin..].strip_prefix("日本").is_some_and(|r| r.starts_with(n))) => self.set_reading(m, "ニッポン"),
+                // the cost of ニッポン is the lower one, but speakers say ニホン in all but a few percent of the cases
+                "日本" if self.poly.is_none() => self.set_reading(m, "ニホン"),
+                "日本人" => self.set_reading(m, "ニホンジン"),
+                _ => {}
+            }
+        }
+        self.fix_suffixes(&mut morphs);
+        morphs
+    }
+
+    /// Gives a word the most frequent dictionary entry with this pronunciation, of its own part of speech if there is one.
+    fn set_reading(&self, m: &mut Morph, reading: &str) {
+        let kind = |f: &str| f.split(',').take(2).map(str::to_string).collect::<Vec<_>>();
+        let own = kind(&m.feature);
+        if let Some((f, _)) = self.mecab.entries(&m.surface).into_iter().filter(|(f, _)| pron(f) == reading).min_by_key(|(f, c)| (kind(f) != own, *c)) {
+            m.feature = f;
+        }
+    }
+
+    /// Suffixes whose reading follows from the word before them. 人 is ニン after the noun of an action (相続人, 受取人) and ジン after
+    /// the noun of a quality (自由人) or of a field (`JIN`); 山 after a foreign name is サン; 中 after a place is ジュー; 角形
+    /// after a number カッケー.
+    fn fix_suffixes(&self, morphs: &mut Vec<Morph>) {
+        // 四角形 シカッケー is one word, also written with a digit or after と
+        for i in (1..morphs.len()).rev() {
+            let number = morphs[i].surface == "角形" && matches!(morphs[i - 1].surface.as_str(), "四" | "４") && (i < 2 || !morphs[i - 2].feature.starts_with("名詞,数"));
+            // 正四角形の: the dictionary route can cut it 正, 四角, 形
+            let regular = i >= 2 && morphs[i].surface == "形" && morphs[i - 1].surface == "四角" && morphs[i - 2].surface == "正";
+            if number || regular {
+                if let Some((f, _)) = self.mecab.entries("四角形").into_iter().min_by_key(|e| e.1) {
+                    let begin = morphs[i - 1].begin;
+                    morphs.splice(i - 1..=i, [Morph { surface: "四角形".into(), begin, feature: f }]);
+                }
+            }
+        }
+        let action = |p: &Morph| p.surface == "受取" || p.feature.starts_with("名詞,サ変接続") && !JIN.contains(&p.surface.as_str());
+        // the dictionary has ハチカッケー; はっかっけい in 精選版 日本国語大辞典
+        for m in morphs.iter_mut().filter(|m| m.surface == "八角形") {
+            m.feature = m.feature.replace("ハチカ", "ハッカ");
+        }
+        for i in 1..morphs.len() {
+            let (before, m) = morphs.split_at_mut(i);
+            let (p, m) = (&before[i - 1], &mut m[0]);
+            let reading = match m.surface.as_str() {
+                "人" if action(p) => "ニン",
+                "人払い" if action(p) => {
+                    m.feature = m.feature.replace("ヒト", "ニン");
+                    continue;
+                }
+                "人" if JIN.contains(&p.surface.as_str()) || p.feature.starts_with("名詞,形容動詞語幹") => "ジン",
+                "山" if p.surface.chars().count() > 1 && p.surface.chars().all(|c| matches!(c, 'ァ'..='ヶ' | 'ー' | '・')) && (p.feature.starts_with("名詞,固有名詞") || pron(&p.feature).is_empty()) => "サン",
+                "中" if p.feature.starts_with("名詞,固有名詞,地域") => "ジュー",
+                "角形" if p.feature.starts_with("名詞,数") => {
+                    // the dictionary has it only in whole words, 五角形 ゴカッケー
+                    let mut f: Vec<&str> = m.feature.split(',').collect();
+                    if f.len() > 9 {
+                        (f[2], f[7], f[8], f[9]) = ("助数詞", "カクケイ", "カッケー", "1/4");
+                        m.feature = f.join(",");
+                    }
+                    continue;
+                }
+                _ => continue,
+            };
+            self.set_reading(m, reading);
+        }
+    }
+
+    fn choose_readings(&self, t: &str, morphs: &mut [Morph]) {
+        let Some(poly) = &self.poly else { return };
+        // numbers and the counters after them have their own rules
+        let numeral = |c: char| "一二三四五六七八九十百千万億兆〇何数幾０１２３４５６７８９".contains(c);
+        let targets: Vec<usize> = (0..morphs.len())
+            .filter(|&i| {
+                let m = &morphs[i];
+                poly.knows(&m.surface) && !(t[..m.begin].ends_with(numeral) && self.mecab.entries(&m.surface).iter().any(|(f, _)| f.split(',').nth(2) == Some("助数詞")))
+            })
+            .collect();
+        if targets.is_empty() {
+            return;
+        }
+        // the model reads ASCII letters and digits, the dictionary full-width ones
+        let chars: Vec<char> = t.chars().map(narrow).collect();
+        let mut at = Vec::with_capacity(targets.len());
+        let (mut byte, mut n) = (0, 0);
+        for &i in &targets {
+            let b = morphs[i].begin;
+            n += t[byte..b].chars().count();
+            byte = b;
+            at.push((n, morphs[i].surface.clone()));
+        }
+        let ask: Vec<Target> = at.iter().map(|(n, w)| Target { start: *n, len: w.chars().count(), word: w }).collect();
+        for (&i, r) in targets.iter().zip(poly.readings(&chars, &ask)) {
+            let m = &mut morphs[i];
+            let mut pos = m.feature.split(',');
+            let pos = match (pos.next(), pos.next()) {
+                (_, Some(g @ ("接尾" | "非自立" | "固有名詞"))) => g,
+                (Some(p), _) => p,
+                _ => "",
+            };
+            let Some(reading) = poly.choose(&r, &pron(&m.feature), pos) else { continue };
+            self.set_reading(m, reading);
+        }
+    }
+
+    /// 今日はね、: right after a noun and with nothing that belongs to it はね is not 羽 or 跳ね but は and ね.
+    fn split_hane(&self, morphs: &mut Vec<Morph>) {
+        let mut i = 1;
+        while i < morphs.len() {
+            let after = |p: &str| morphs.get(i + 1).is_some_and(|m| m.feature.starts_with(p));
+            if morphs[i].surface == "はね" && !morphs[i].feature.starts_with("助") && morphs[i - 1].feature.starts_with("名詞") && !after("助詞") && !after("助動詞") && !after("動詞") {
+                let entry = |w: &str, kind: &str| self.mecab.entries(w).into_iter().map(|e| e.0).find(|f| f.starts_with(kind));
+                if let (Some(ha), Some(ne)) = (entry("は", "助詞,係助詞"), entry("ね", "助詞,終助詞")) {
+                    let begin = morphs[i].begin;
+                    let ne = Morph { surface: "ね".into(), begin: begin + "は".len(), feature: ne };
+                    morphs.splice(i..=i, [Morph { surface: "は".into(), begin, feature: ha }, ne]);
+                }
+            }
+            i += 1;
+        }
     }
 
     fn njd(&self, text: &str) -> Njd {
         let t = text2mecab(text.trim());
-        let features = self.mecab.parse(&t).into_iter().map(|m| format!("{},{}", m.surface, m.feature));
+        let features = self.read(&t).into_iter().map(|m| format!("{},{}", m.surface, m.feature));
         let mut njd = Njd::from_features(features);
         njd.set_pronunciation();
         njd.set_iu_pronunciation();
         njd.set_digit();
+        njd.fix_numbers();
         njd.fix_readings();
         njd.set_accent_phrase();
         njd.join_accent_phrases();
+        njd.fix_word_accents();
         njd.set_accent_type();
         njd
+    }
+
+    /// The words of `text` that have several readings, with the one the sentence asks for: (character index, katakana as it is
+    /// pronounced). Empty without the model.
+    pub fn readings(&self, text: &str) -> Vec<(usize, String)> {
+        let Some(poly) = &self.poly else { return Vec::new() };
+        // character index in `text` by byte offset in the full-width text
+        let mut index = Vec::new();
+        let (mut byte, mut n) = (0, 0);
+        let t = text2mecab_from(text, |at, new| {
+            n += text[byte..at].chars().count();
+            byte = at;
+            index.resize(index.len() + new.len(), n);
+        });
+        let words = self.read(&t).into_iter().filter(|m| poly.knows(&m.surface));
+        words.filter_map(|m| Some((*index.get(m.begin)?, m.feature.split(',').nth(8)?.to_string()))).collect()
+    }
+
+    /// The words of the dictionary route before any of the later passes: surface and feature string
+    /// (part of speech, ..., reading, pronunciation, accent).
+    pub fn morphs(&self, text: &str) -> Vec<(String, String)> {
+        self.mecab.parse(&text2mecab(text.trim())).into_iter().map(|m| (m.surface, m.feature)).collect()
+    }
+
+    /// Feature strings and costs of the dictionary entries written exactly `surface`.
+    pub fn entries(&self, surface: &str) -> Vec<(String, i16)> {
+        self.mecab.entries(&text2mecab(surface))
     }
 
     /// The word chain after the NJD passes (what Open JTalk's `run_frontend` returns, without devoicing marks).
@@ -205,7 +424,7 @@ impl Japanese {
             .into_iter()
             .map(|i| {
                 let n = &njd.nodes[i];
-                Word { string: n.string().to_string(), pos: n.pos().to_string(), pron: n.pron().to_string(), acc: n.acc, mora_size: n.mora_size, chain_flag: n.chain_flag }
+                Word { string: n.string().to_string(), pos: n.pos().to_string(), kind: n.pos_group1().to_string(), base: n.orig().to_string(), pron: n.pron().to_string(), acc: n.acc, mora_size: n.mora_size, chain_flag: n.chain_flag }
             })
             .collect()
     }

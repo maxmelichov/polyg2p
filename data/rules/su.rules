@@ -22,9 +22,11 @@ d > d
 dh > d
 e > ə
 // at the start of a word a plain e is mostly the e of loans (efek, ekonomi, energi)
-e > e / #_ | _#
 e > ə / ism_#
-e > ə / #_(mas|mp|nd|ng|nya|num|nem|ntong)
+e > ə / #_(mas|mp[lru]|nd[aeu]|ngg|ngk|nya|num|nem|ntong)
+e > e / #_ | _#
+// loans: -ens-, -ento- (sensor, frekuensi)
+e > e / _ns | _{C}ia#
 e > e / #_(mpir|nerg)
 eu > ɤ
 éu > e u
@@ -43,8 +45,8 @@ l > l
 m > m
 n > n
 n > ɲ / _[cj]
-n > ŋ / _k
 n > n / _keun
+n > ŋ / _k
 ng > ŋ
 ngg > ŋ ɡ
 ny > ɲ
@@ -63,6 +65,7 @@ x > k s
 x > s / #_
 y > j
 z > z
+kk > k
 ll > l
 mm > m
 nn > n
@@ -294,3 +297,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre (méter, miliméter, léter)
+km = kilométer
+m = méter
+cm = séntiméter
+mm = miliméter
+kg = kilogram
+g = gram
+l = léter

@@ -1,0 +1,11 @@
+# type	input	expected text	source
+1	≥ 18	大于等于十八	CLDR annotation; program
+2	2026-09-23	二零二六年九月二十三日	CLDR dates zh
+3	0:15	零点十五分	program
+4	3.10.2	三点十点二	CLDR annotation 句点; program (二点四点一)
+5	3-2获胜	三比二获胜	program
+6	E-30-B	E 三十 B	number words of the program; hyphen silent
+7	020 881 4406	零二零八八幺四四零六	program (yao for 1 in telephone numbers); no other source read
+8	name@site.co.uk	name at site 点 co 点 uk	zhwiki @: 一般读作英文单词“at”; CLDR annotation 句点; program (二点四点一)
+9	€3.5bn	三十五亿欧元	arithmetic; CLDR currencies
+11	2小时	两小时	program

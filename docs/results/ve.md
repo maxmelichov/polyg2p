@@ -5,7 +5,7 @@ spelling and is not written.
 
 Numbers: 1 to 10 as on the page "Dzinomboro" of the Venda Wikipedia (rathi, sumbe, malo, ṱahe; Chan's "Numeral Systems of the World's
 Languages" (Numeralbank copy), "Venda" (M. J. Mafela), has ṱhanu na nthihi … for 6 to 9), the tens and hundreds as in Chan; maḓana mavhili,
-mavunḓu a ṱahe, milioni in the Venda Wikipedia. From 10⁹ on the digits are read.
+mavunḓu a ṱahe, milioni in the Venda Wikipedia. From 10⁹ on numbers are read in English.
 
 ## Accuracy
 
@@ -26,3 +26,7 @@ espeak-ng has no voice.
 * The agreement of 6 to 9 after mahumi, maḓana and zwigidi, and the thousands above 2000, need a native speaker's check.
 * A labialised `bw pw` is said with a velar (`bɡw`) by some speakers.
 * English names inside a sentence are read with the letters of the language.
+
+## 2026-12-23: sources in the language itself
+
+`R50` is dzirannda, km² tshikwea tsha khilomitha (Department of Basic Education, mathematics glossary).

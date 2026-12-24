@@ -1,0 +1,98 @@
+// Dazaga (Daza, Gorane; Chad, Niger).
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Daza", kept by the Rosetta Project, https://archive.org/details/rosettaproject_dzg_ortho-1: every letter with its sound. ẹ ọ are ɪ ʊ, š ʃ. The signs of c and j are hardly legible there; they are t͡ʃ d͡ʒ as in the table of sounds of https://en.wikipedia.org/wiki/ISO_639:dzg. g is in the alphabet without a sound: ɡ.
+// ḍ is given for d and for r; it is read as the tap ɾ, which is the change of d between vowels: our reading. There is no single standard spelling; sh, ɩ ʋ and plain n for ŋ before k g are read too.
+// Tone is not in the table; marks are dropped.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Daza.htm (K. Walters), in IPA there: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Dazaga
+alias = daza gorane dazagada toubou-daza
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[pre]
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+ə > ə
+əə > əː
+ẹ > ɪ
+ẹẹ > ɪː
+ọ > ʊ
+ọọ > ʊː
+ɩ > ɪ
+ʋ > ʊ
+b > b
+c > t͡ʃ
+d > d
+ḍ > ɾ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+ḷ > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+rr > r
+s > s
+š > ʃ
+sh > ʃ
+t > t
+w > w
+y > j
+z > z
+ã > ã
+ãã > ãː
+n > ŋ / _[gk]
+
+[stress]
+none
+
+[num]
+%spellout
+1: tərɔn
+2: cuu
+3: agọzọọ
+4: tọzɔɔ
+5: fou
+6: disi
+7: turusu
+8: wọssọ
+9: yisii
+10: mọrdəm[ sãã >>]
+20: digirəm[ sãã >>]
+30: mọrta <<[ sãã >>]
+100: kidiri[ sãã >>]
+200: kadara <<[ sãã >>]
+1000: dubu[ sãã >>]
+2000: dubu <<[ sãã >>]
+10001: =%none=
+11000/1000: dubu <<

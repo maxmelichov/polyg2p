@@ -1,17 +1,21 @@
 // Chickasaw in the spelling of Munro & Willmond: aa ii oo long, an underlined vowel nasal (and long), lh [ɬ], ꞌ or ' the
 // glottal stop. An acute accent is the pitch accent and gives the stress; words without one take it on a long vowel of
 // the last two syllables, else on the last syllable.
-// Sources: Wikipedia "Chickasaw language" (vowels after Gordon, Munro & Ladefoged 2001). The lengthening of short vowels
-// in even open
-// syllables (pisali [pɪsəˑlɪ]) is automatic and not written out. Numbers: languagesandnumbers.com.
+// Sources: Wikipedia "Chickasaw language" (vowels after Gordon, Munro & Ladefoged 2001). Short vowels in even open
+// syllables are half long (pisali [pɪsəˑlɪ]), not at the end of a word; the article adds that some word parts and speakers do without.
+// Numbers: P. Munro in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 100, 101 (čaffacǎ čaffa: the number of the
+// hundreds takes -cha before the rest), 200, 2000. The other hundreds and thousands follow; a million is the English word.
 name = Chickasaw
 script = Latn
 thousands = ,
+numbers = en-us
 gold = cic_latn_broad
 apostrophe = ʼ
 
 [classes]
 V = a i o aː iː oː ãː ĩː õː
+S = a i o
+H = aˑ iˑ oˑ
 L = aː iː oː ãː ĩː õː
 C = p b t k ʔ t͡ʃ f s ɬ ʃ h m n l w j ŋ d ɡ ɾ v
 
@@ -79,6 +83,10 @@ n > ŋ / _[kɡ]
 -2 {L}
 final
 
+[final]
+// the second of two open syllables with short vowels is half long, not at the end of the word: pisali
+{S} >> {H} / {S}{C}_{C}{V}
+
 [num]
 %card
 0: iksho
@@ -94,9 +102,9 @@ final
 10: pokkóʼli
 11: awa >>
 20: pokkóʼli <<[ awa >>]
-100: talhipaʼ <<[ awa >>]
-1000: talhipaʼ sipokniʼ <<[ awa >>]
-1000000: million <<[ awa >>]
+100: talhipaʼ <<[cha >>]
+1000: talhipaʼ sipokniʼ <<[cha >>]
+1000000: million <<[cha >>]
 
 [symbols]
 & = micha

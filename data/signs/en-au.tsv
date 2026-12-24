@@ -1,0 +1,55 @@
+# Australian English (en-au): signs, dates, times, codes and file names as they are spoken. Dates are day first.
+key	words	note	source
+pm	plus or minus		CLDR annotations en (plus-minus); en.wikipedia Plus–minus sign
+ge	greater than or equal to		CLDR annotations en
+le	less than or equal to		CLDR annotations en
+gt	greater than		CLDR annotations en
+lt	less than		CLDR annotations en
+ne	not equal to		CLDR annotations en
+approx	approximately		CLDR annotations en (approximate)
+times	times		en.wikipedia Multiplication sign (read as times or multiplied by); CLDR annotations en
+times_dim	by		en.wikipedia Multiplication sign
+div	divided by		CLDR annotations en (divide)
+eq	equals		CLDR annotations en
+plus	plus		CLDR annotations en
+minus	minus		CLDR annotations en
+hash	number	before a number; before a word: hash, hashtag; never pound in Australia	CLDR annotations en; en.wikipedia Number sign
+percent	per cent	after the number; percent in American spelling	CLDR annotations en
+permille	per mille	after the number; also per thousand	CLDR annotations en
+degc	degree Celsius|degrees Celsius	one|other, after the number	CLDR units en
+degf	degree Fahrenheit|degrees Fahrenheit	one|other, after the number	CLDR units en
+deg	degree|degrees	one|other, after the number	CLDR units en
+at	at		CLDR annotations en
+amp	and		CLDR annotations en
+slash	slash	also forward slash; in units per	CLDR annotations en; en.wikipedia Slash (punctuation)
+underscore	underscore		en.wikipedia Underscore
+dot	dot		CLDR annotations en
+dash	-	silent in codes; named dash or hyphen when an address or a file name is spelled out	CLDR annotations en
+colon_scale	to		en.wikipedia Ratio
+colon_score	to	as in the program; British results are also said without a word (three two)	program
+range	to		en.wikipedia Dash
+range_date	from … to		CLDR dates en-AU, interval Md
+range_cue	page;pages;pp.;chapter;chapters;line;lines;number;numbers;article;articles;place;places;volume;volumes;week;weeks;year;years;aged;ages;verse;verses	nouns that number things	ordinary usage
+ratio_cue	ratio;scale;aspect;odds;format;proportion		en.wikipedia Ratio, Scale (map)
+sq2	square metre|square metres	one|other	CLDR units en-AU
+cube	cubic metre|cubic metres	one|other	CLDR units en-AU
+decimal	point	the digits after it one by one	CLDR numbers en; en.wikipedia Decimal separator
+thousands	,		CLDR numbers en
+date_order	dmy		CLDR dates en-AU (dd/MM); en.wikipedia Date and time notation in Australia
+date_form	the {day_ord} of {month}[ {year}]	no second "the" when the text has it	en.wikipedia Date and time notation in the United Kingdom (the thirty-first of December)
+months	January;February;March;April;May;June;July;August;September;October;November;December		CLDR dates en
+weekdays	Mon|Mo=Monday;Tue|Tues|Tu=Tuesday;Wed|We=Wednesday;Thu|Thur|Thurs|Th=Thursday;Fri|Fr=Friday;Sat|Sa=Saturday;Sun|Su=Sunday		CLDR dates en
+date_cue	on;by;until;till;since;due;from;dated;before;after;the		ordinary usage
+time_full	{h} hundred	from thirteen on; one to twelve: {h} o'clock	en.wikipedia Date and time notation in the United Kingdom (the fifteen hundred service)
+time_form	{h} {m}	20:15 = twenty fifteen; minutes under ten with oh: fourteen oh five	en.wikipedia Date and time notation in the United Kingdom (twenty fifteen; six oh five)
+time_zero	zero {m}	doubtful: also oh oh fifteen, quarter past midnight; 08:30 = oh eight thirty	en.wikipedia Date and time notation in the United Kingdom (leading zero read oh)
+time_cue	at;until;till;by;around;about	the time may be written with a point: at 11.59 p.m.	en.wikipedia Date and time notation in the United Kingdom
+hour_word	hours;hrs;a.m.;p.m.;am;pm;o'clock		en.wikipedia Date and time notation in the United Kingdom
+duration_form	{m} minutes {s} seconds	one: minute, second; hours: hour, hours	CLDR units en
+half	a half	after a whole number: and a half	ordinary usage
+quarter	a quarter	after a whole number: and a quarter	ordinary usage
+threequarter	three quarters		ordinary usage
+number_abbr	No.=number;Nos.=numbers;no.=number;nos.=numbers;№=number	before a digit only	ordinary usage
+abbr	Mr=mister;Mrs=missus;Ms=miz;Dr=doctor;Prof.=professor;St=saint;Rd=road;Ave=avenue;Dept=department;dept.=department;approx.=approximately;etc.=et cetera;e.g.=for example;i.e.=that is;vs=versus;max.=maximum;min.=minimum;tel.=telephone;p.=page;pp.=pages;vol.=volume;BC=B C;AD=A D	BC, AD and pH are said by letters; St is street after a name	ordinary usage; CLDR dates en (BC, AD)
+million_abbr	m=million;bn=billion;tn=trillion;M=million;B=billion;k=thousand	£3.5bn = three point five billion pounds	CLDR numbers en, long compact forms; short forms m, bn: ordinary usage
+ext_said	exe=exe;zip=zip;gif=gif	doubtful for exe, also by letters; jpg = jay peg	ordinary usage

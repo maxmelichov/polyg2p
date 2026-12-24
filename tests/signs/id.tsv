@@ -1,0 +1,37 @@
+# type	input	expected text	source
+1	−12 °C	minus dua belas derajat Celsius	idwiki "minus 4 °C"; CLDR units
+1	≥ 18	lebih besar dari atau sama dengan delapan belas	idwiki "lebih besar dari atau sama dengan E"; Pertidaksamaan "lebih besar atau sama dengan"; CLDR annotation
+1	< 10	kurang dari sepuluh	idwiki Pertidaksamaan; CLDR annotation
+1	#7	nomor tujuh	idwiki "nomor 116 dari 180 negara"; Tanda pagar "tanda nomor"
+1	5 ‰	lima permil	CLDR units; idwiki Permil
+1	5 °F	lima derajat Fahrenheit	CLDR units
+2	23/09	dua puluh tiga September	CLDR dates id
+2	2026-12-01	satu Desember dua ribu dua puluh enam	CLDR dates id
+2	15/09/2026	lima belas September dua ribu dua puluh enam	CLDR dates id
+2	01/07-30/09	dari satu Juli sampai tiga puluh September	idwiki; CLDR dates id
+3	19.30	pukul sembilan belas tiga puluh	idwiki "pukul 15.00–18.00 WITA"; CLDR times HH.mm
+3	8.00	pukul delapan	idwiki
+3	15.00-18.00	pukul lima belas sampai pukul delapan belas	idwiki "dari 3.300 sampai 49.000"; idwiki
+4	v2.4.1	v dua titik empat titik satu	CLDR annotation
+4	3,5	tiga koma lima	CLDR numbers id: decimal ","
+4	3.10.2	tiga titik sepuluh titik dua	CLDR annotation
+5	12-18	dua belas sampai delapan belas	idwiki "dari 3.300 sampai 49.000"
+5	3 m × 4 m	tiga meter kali empat meter	CLDR annotation (perkalian); CLDR units (metre)
+5	menang 3-2	menang tiga dua	idwiki "skor 4-0" (no word written)
+6	B12	B dua belas	number words of the program; letters stay
+6	AB-0471-Z	AB nol empat tujuh satu Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	nol tujuh tujuh nol nol sembilan nol nol satu dua tiga	digit by digit; digit words of the program
+7	020 7946 0018	nol dua nol tujuh sembilan empat enam nol nol satu delapan	digit by digit; digit words of the program
+8	deploy.sh	deploy titik SH	CLDR annotation
+8	/var/log/app	garis miring var garis miring log garis miring app	CLDR annotation; idwiki
+8	report_final.pdf	report garis bawah final titik pdf	CLDR annotation
+9	€3.5bn	tiga koma lima miliar euro	CLDR numbers id (long); CLDR currencies (euro)
+9	$1.5M	satu koma lima juta dolar	CLDR numbers id (long); currency word of the program
+9	¾	tiga perempat	program
+9	½	setengah	program
+10	No. 5	nomor lima	program
+10	SM	sebelum Masehi	CLDR eras id
+10	Sen 8:00	Senin pukul delapan	CLDR dates id; idwiki
+10	hlm. 5	halaman lima	program
+11	5 jam	lima jam	CLDR units (long)
+11	ke-5	kelima	CLDR ordinals id

@@ -57,7 +57,7 @@ fn letters() {
 /// (h ħ ʕ ʔ x included), ʼ ʷ, the folded affricates ʧ ʤ, kept punctuation. No ʦ ʣ, no length mark.
 #[test]
 fn output_symbols() {
-    const OK: &str = "ɐuiaeɨo hlmsrʃkbvtnɲʔwzʒjdɡŋpfxħʕʧʤʼʷ.,?!:";
+    const OK: &str = "ɐuiaeɨo hlmsrʃkbvtnɲʔwzʒjdɡŋpfxħʕʧʤʼʷː.,?!:";
     let g = G2p::new(None);
     for c in rows("ti_cases.tsv").iter().filter(|c| !c[1].contains('[')) {
         let got = g.phonemize(&c[1], Lang::Ti);
@@ -72,14 +72,14 @@ fn output_symbols() {
 }
 
 /// Regression guard on the Wiktionary dev set (tests/ti_kaikki_dev.tsv: word, gold phones, source): the gold
-/// is read without length. 95.2% of the words matched when this was written; the locked test is not read here.
+/// is read without length, so a wrong long consonant is not seen here. 95.2% of the words matched when this was written; the locked test is not read here.
 #[test]
 fn wiktionary_dev_word_accuracy() {
     let g = G2p::new(None);
     let gold = rows("ti_kaikki_dev.tsv");
     let ok = gold
         .iter()
-        .filter(|r| g.phonemize(&r[0], Lang::Ti) == r[1].replace("tʃ", "ʧ").replace("dʒ", "ʤ"))
+        .filter(|r| g.phonemize(&r[0], Lang::Ti).replace('ː', "") == r[1].replace("tʃ", "ʧ").replace("dʒ", "ʤ"))
         .count();
     assert!(ok * 100 >= gold.len() * 94, "{ok} of {} dev words match", gold.len());
 }
@@ -93,10 +93,9 @@ fn numbers_are_read() {
                    ("3.141", "ሰለስተ ነጥቢ ሓደ ኣርባዕተ ሓደ"), ("1.609", "ሓደ ነጥቢ ሽድሽተ ዜሮ ትሽዓተ"), ("10.000", "ዓሰርተ ሽሕ")] {
         assert_eq!(g.phonemize(n, Lang::Ti), g.phonemize(w, Lang::Ti), "{n}");
     }
-    for s in ["абв", "ሰላም ="] {
-        let got = g.phonemize(s, Lang::Ti);
-        assert!(got.is_empty() || got == "sɐlam", "{s} -> {got}");
-    }
+    assert_eq!(g.phonemize("ሰላም =", Lang::Ti), "sɐlam");
+    // a word of another script is read by its own language
+    assert_eq!(g.phonemize("Москва", Lang::Ti), g.phonemize("Москва", Lang::Ru).trim_end_matches('.'));
 }
 
 #[test]

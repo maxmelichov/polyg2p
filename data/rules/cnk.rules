@@ -2,12 +2,17 @@
 // vowel of the minor syllables. The orthography does not write the tones (three levels), so the output has none.
 // Source: the correspondences were worked out on the development half of the gold (no description of this orthography
 // was at hand); the language: https://en.wikipedia.org/wiki/Khumi_language.
+// Numbers: Statezni and Nan in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Khumi Chin" (Paletwa), whose sounds are written here with
+// the letters below; the list has no spelling. The word for hundred and thousand stands before its number. 31 and more after the pattern of 21, more
+// than 2000 after that of 2000. The list has no number between 100 and 200: without a link 102 would be 200, so 101 to 199 and 1001 to 1999 have no words here. No word for zero.
 // Notation: a vowel before ng that closes the syllable is nasal (aeng ɛ̃); ʔ before a vowel at the beginning of a word and
 // for a final h; c is s, s is sʰ, q and x are the uvular q qʰ, y the central ɘ.
+// 0, 101 to 199 (2,101 to 2,199 and so on too), 1,001 to 1,999 and the numbers above 10,000 are read in Burmese; this is our choice, no source for the language says so.
 name = Khumi
 alias = khumi
 script = Latn
 thousands = ,
+numbers = my
 gold = cnk_latn_broad
 status = indicative
 
@@ -75,3 +80,25 @@ z > z
 
 [stress]
 none
+
+[num]
+1: ha
+2: hnüng
+3: thung
+4: pälü
+5: pang
+6: täreuh
+7: cärüh
+8: tärja
+9: täkaw
+10: ho[ lai >>]
+20: äpong[ lai >>]
+30: phai[ lai >>]
+40: wi <<[ lai >>]
+100: cung waih
+101: ;
+200: cung waih <<[ >>]
+1000: sang
+1001: ;
+2000: sang <<[ >>]
+10001: ;

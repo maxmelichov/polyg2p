@@ -1,0 +1,307 @@
+// Anyin (Agni; Côte d'Ivoire, Ghana), the spelling of Agni Sanvi and Morofou.
+// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Agni Sanvi" (archive.org, rosettaproject_any_ortho-1: every letter with its
+// phoneme, nasal vowels, tone marks); French Wikipedia "Agni (langue)" (the alphabets of Burmeister and Koffi, sounds of Morofou), Wikipedia
+// "Anyin language" (sounds, tone); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Anyin" (J. Burmeister).
+// c j are t͡ʃ d͡ʒ, hy ç, nw ŋw; ɩ ʋ are ɪ ʊ. A vowel + n that no vowel follows is nasal. The French table has ɛ̃ ɔ̃ (Morofou), the Sanvi page does not;
+// they are read nasal; e o + n keep the n. The apostrophe of the articles and of elision (kulo'n) has no sound of its own.
+// Tone is written on a few words only (acute high, circumflex falling, caron rising); a word without a mark gets none.
+// Numbers: nʋn joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Anyin
+alias = agni anyi
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ A Ɛ I Ɩ Ɔ U Ʋ
+NV = a ɛ i ɩ ɔ u ʋ
+T = 1 5 4
+C = b c d f g h j k l m n p q r s t v w x y z ŋ ƴ ɓ ɗ ɲ ʼ
+
+[pre]
+[ͻᴐↄ] > ɔ
+[εԑ] > ɛ
+[ɪι] > ɩ
+[ʊυ] > ʋ
+[’'‘ꞌ`ʻ] > ʼ
+ä > a
+// tone marks: 1 acute, 5 circumflex, 4 caron
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+ň > n4
+̌ > 4
+// a vowel + n that no vowel follows is a nasal vowel
+n > N / {NV}{T}?_~({V}|y|w)
+1N > N1
+5N > N5
+4N > N4
+aN > A
+a > A / _{T}?A
+a > A / A{T}?_
+ɛN > Ɛ
+ɛ > Ɛ / _{T}?Ɛ
+ɛ > Ɛ / Ɛ{T}?_
+iN > I
+i > I / _{T}?I
+i > I / I{T}?_
+ɩN > Ɩ
+ɩ > Ɩ / _{T}?Ɩ
+ɩ > Ɩ / Ɩ{T}?_
+ɔN > Ɔ
+ɔ > Ɔ / _{T}?Ɔ
+ɔ > Ɔ / Ɔ{T}?_
+uN > U
+u > U / _{T}?U
+u > U / U{T}?_
+ʋN > Ʋ
+ʋ > Ʋ / _{T}?Ʋ
+ʋ > Ʋ / Ʋ{T}?_
+N > 0
+// a long vowel carries its tone at the end
+a1a1 > aa1
+a5a5 > aa5
+a4a4 > aa4
+a1a > aa1 / _~{T}
+a5a > aa5 / _~{T}
+a4a > aa4 / _~{T}
+e1e1 > ee1
+e5e5 > ee5
+e4e4 > ee4
+e1e > ee1 / _~{T}
+e5e > ee5 / _~{T}
+e4e > ee4 / _~{T}
+ɛ1ɛ1 > ɛɛ1
+ɛ5ɛ5 > ɛɛ5
+ɛ4ɛ4 > ɛɛ4
+ɛ1ɛ > ɛɛ1 / _~{T}
+ɛ5ɛ > ɛɛ5 / _~{T}
+ɛ4ɛ > ɛɛ4 / _~{T}
+i1i1 > ii1
+i5i5 > ii5
+i4i4 > ii4
+i1i > ii1 / _~{T}
+i5i > ii5 / _~{T}
+i4i > ii4 / _~{T}
+ɩ1ɩ1 > ɩɩ1
+ɩ5ɩ5 > ɩɩ5
+ɩ4ɩ4 > ɩɩ4
+ɩ1ɩ > ɩɩ1 / _~{T}
+ɩ5ɩ > ɩɩ5 / _~{T}
+ɩ4ɩ > ɩɩ4 / _~{T}
+o1o1 > oo1
+o5o5 > oo5
+o4o4 > oo4
+o1o > oo1 / _~{T}
+o5o > oo5 / _~{T}
+o4o > oo4 / _~{T}
+ɔ1ɔ1 > ɔɔ1
+ɔ5ɔ5 > ɔɔ5
+ɔ4ɔ4 > ɔɔ4
+ɔ1ɔ > ɔɔ1 / _~{T}
+ɔ5ɔ > ɔɔ5 / _~{T}
+ɔ4ɔ > ɔɔ4 / _~{T}
+u1u1 > uu1
+u5u5 > uu5
+u4u4 > uu4
+u1u > uu1 / _~{T}
+u5u > uu5 / _~{T}
+u4u > uu4 / _~{T}
+ʋ1ʋ1 > ʋʋ1
+ʋ5ʋ5 > ʋʋ5
+ʋ4ʋ4 > ʋʋ4
+ʋ1ʋ > ʋʋ1 / _~{T}
+ʋ5ʋ > ʋʋ5 / _~{T}
+ʋ4ʋ > ʋʋ4 / _~{T}
+A1A1 > AA1
+A5A5 > AA5
+A4A4 > AA4
+A1A > AA1 / _~{T}
+A5A > AA5 / _~{T}
+A4A > AA4 / _~{T}
+Ɛ1Ɛ1 > ƐƐ1
+Ɛ5Ɛ5 > ƐƐ5
+Ɛ4Ɛ4 > ƐƐ4
+Ɛ1Ɛ > ƐƐ1 / _~{T}
+Ɛ5Ɛ > ƐƐ5 / _~{T}
+Ɛ4Ɛ > ƐƐ4 / _~{T}
+I1I1 > II1
+I5I5 > II5
+I4I4 > II4
+I1I > II1 / _~{T}
+I5I > II5 / _~{T}
+I4I > II4 / _~{T}
+Ɩ1Ɩ1 > ƖƖ1
+Ɩ5Ɩ5 > ƖƖ5
+Ɩ4Ɩ4 > ƖƖ4
+Ɩ1Ɩ > ƖƖ1 / _~{T}
+Ɩ5Ɩ > ƖƖ5 / _~{T}
+Ɩ4Ɩ > ƖƖ4 / _~{T}
+Ɔ1Ɔ1 > ƆƆ1
+Ɔ5Ɔ5 > ƆƆ5
+Ɔ4Ɔ4 > ƆƆ4
+Ɔ1Ɔ > ƆƆ1 / _~{T}
+Ɔ5Ɔ > ƆƆ5 / _~{T}
+Ɔ4Ɔ > ƆƆ4 / _~{T}
+U1U1 > UU1
+U5U5 > UU5
+U4U4 > UU4
+U1U > UU1 / _~{T}
+U5U > UU5 / _~{T}
+U4U > UU4 / _~{T}
+Ʋ1Ʋ1 > ƲƲ1
+Ʋ5Ʋ5 > ƲƲ5
+Ʋ4Ʋ4 > ƲƲ4
+Ʋ1Ʋ > ƲƲ1 / _~{T}
+Ʋ5Ʋ > ƲƲ5 / _~{T}
+Ʋ4Ʋ > ƲƲ4 / _~{T}
+
+[map]
+n > ŋ / _k
+1 > ˥
+5 > ˥˩
+4 > ˩˥
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+ɩ > ɪ
+ɩɩ > ɪː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʋ > ʊ
+ʋʋ > ʊː
+A > ã
+AA > ãː
+Ɛ > ɛ̃
+ƐƐ > ɛ̃ː
+I > ĩ
+II > ĩː
+Ɩ > ɪ̃
+ƖƖ > ɪ̃ː
+Ɔ > ɔ̃
+ƆƆ > ɔ̃ː
+U > ũ
+UU > ũː
+Ʋ > ʊ̃
+ƲƲ > ʊ̃ː
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+kp > k͡p
+gb > ɡ͡b
+c > t͡ʃ
+j > d͡ʒ
+hy > ç
+ny > ɲ
+nw > ŋw
+ŋ > ŋ
+ng > ŋ ɡ
+ʼ > 0
+- > 0
+// letters of names
+q > k
+x > k s
+
+[stress]
+none
+
+[num]
+%card
+1: ɛkʋn
+2: =%u=
+10: bulu[ nʋn >%u>]
+20: abula[ nʋn >%u>]
+30/10: abula<%t<[ nʋn >%u>]
+100: ɛja <%u<[ nʋn >%u>]
+1000: akpɩɩ <%u<[ nʋn >%u>]
+%u
+1: kʋn
+2: nnyuan
+3: nsan
+4: nnan
+5: nnun
+6: nsian
+7: nsʋ
+8: mɔcuɛ
+9: ngʋanlan
+10: =%card=
+%t
+3: san
+4: nan
+5: nun
+6: sian
+7: sʋ
+8: ɔcuɛ
+9: hʋanlan
+
+[symbols]
+& = nʋn
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

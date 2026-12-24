@@ -20,3 +20,5 @@ Indicative only: a handful of Wiktionary entries. There is no collapse file. The
 
 * Texts that write `e` for é get ə.
 * The Lontara script leaves out final consonants and length; it is not covered.
+
+2026-12-23: doubled `b d g j` are written long (`bː dː ɡː ɟː`) as the other doubled consonants are.

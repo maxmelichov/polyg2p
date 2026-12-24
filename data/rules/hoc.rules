@@ -1,0 +1,106 @@
+// Ho (Jharkhand, Odisha), in the Odia script.
+// Sources: Wikipedia "Odia script": the values of the letters, the sign ୍ for a consonant without a vowel; Wikipedia "Ho language", also in Hindi "हो भाषा": five
+// vowels a e i o u, no aspirates; ଅ is o, as in Mundari, its neighbour, in this script (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ); b and ɖ at the end of a word have a ʔ before them; ɳ is n before ʈ ɖ.
+// Length is not in this alphabet and is not written here. No description of word stress was found.
+// Warang Citi, the script made for Ho, is not read: its inherent vowel is a, ɔ or ɛ and is not said in every place, with no sign that tells
+// (Everson, N4259). No source was found for the spelling of Ho in Devanagari.
+name = Ho
+alias = hoc-orya
+script = Orya
+status = unmeasured
+thousands = ,
+numbers = hi
+
+[classes]
+C = କ ଖ ଗ ଘ ଙ ଚ ଛ ଜ ଝ ଞ ଟ ଠ ଡ ଢ ଣ ତ ଥ ଦ ଧ ନ ପ ଫ ବ ଭ ମ ଯ ୟ ର ଲ ଳ ଵ ୱ ଶ ଷ ସ ହ
+P = k k ɡ ɡ ŋ t͡ɕ t͡ɕ d͡ʑ d͡ʑ ɲ ʈ ʈ ɖ ɖ ɳ t̪ t̪ d̪ d̪ n p p b b m d͡ʑ j ɾ l l w w s s s h
+// signs that take the place of the inherent vowel, which is written A here
+S = ା ି ୀ ୁ ୂ ୃ େ ୈ ୋ ୌ ୍
+O = a i u e o aː iː uː eː oː
+N = ã ĩ ũ ẽ õ ãː ĩː ũː ẽː õː
+
+[text]
+[‌‍] > 0
+
+[pre]
+ଡ଼ > ଡ଼
+ଢ଼ > ଢ଼
+0 > A / {C}_~[ାିୀୁୂୃେୈୋୌ଼୍]
+0 > A / {C}଼_~[ାିୀୁୂୃେୈୋୌ୍]
+
+[map]
+{C} > {P}
+A > o
+ଅ > o
+ଆ > a
+ା > a
+ଇ > i
+ି > i
+ଈ > i
+ୀ > i
+ଉ > u
+ୁ > u
+ଊ > u
+ୂ > u
+ଋ > ɾ u
+ୃ > ɾ u
+ଏ > e
+େ > e
+ଐ > o i
+ୈ > o i
+ଓ > o
+ୋ > o
+ଔ > o u
+ୌ > o u
+ଡ଼ > ɽ
+ଢ଼ > ɽ
+଼ > 0
+୍ > 0
+ଁ > X
+ଂ > ŋ
+ଂ > m / _[ପଫବଭମ]
+ଂ > n / _[ତଥଦଧନସ]
+ଂ > ɳ / _[ଟଠଡଢ]
+ଂ > ɲ / _[ଚଛଜଝ]
+ଃ > ʔ
+- > 0
+
+[post]
+b > ʔ b / _#
+ɖ > ʔ ɖ / _#
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Ho" (A. Pucilowski 2012): the full forms, the short
+// ones before hisi; hundred and thousand from Hindi.
+%main
+// zero is the Odia word
+0: ଶୂନ
+1: ମିୟେଡ୍
+2: ବାରିୟେ
+3: ଆପିୟେ
+4: ଉପୁୟେ
+5: ମୟା
+6: ତୁରୁଇୟେ
+7: ଆଇୟେ
+8: ଇର୍ଲେୟା
+9: ଆରେୟା
+10: ଗେଲେୟା
+11: ଗେଲ୍ >>
+20: ହିସି
+21/20: ହିସି >>
+30: ଦଁସି
+31/20: ହିସି >>
+40/20: <%tw< ହିସି[ >>]
+100: <%tw< ସାଓ[ >>]
+1000: <%tw< ହାଜାର୍[ >>]
+%tw
+1: ମି
+2: ବାର୍
+3: ଆପେ
+4: ଉପୁନ୍
+5: =%main=

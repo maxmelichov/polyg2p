@@ -1,0 +1,22 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+times	whakarea	name of the operation	CLDR 50 common/annotations/mi.xml
+div	whakawehe	name of the operation	CLDR 50 common/annotations/mi.xml
+eq	rite		data/rules/mi.rules
+plus	tāpiri		CLDR 50 common/annotations/mi.xml; data/rules/mi.rules
+minus	tango	tango is 'take away'	data/rules/mi.rules
+percent	ōrau		data/rules/mi.rules
+deg	putu		data/rules/mi.rules
+amp	me		data/rules/mi.rules
+range	ki te	pattern of intervals	CLDR 50 common/main/mi.xml
+range_date	ki te	pattern of intervals	CLDR 50 common/main/mi.xml
+sq2	mita pūrua		CLDR 50 common/main/mi.xml
+cube	mita pūtoru		CLDR 50 common/main/mi.xml
+decimal	ira		data/rules/mi.rules
+date_order	dmy		CLDR 50 common/main/mi.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Hānuere;Pēpuere;Māehe;Āperira;Mei;Hune;Hūrae;Ākuhata;Hepetema;Oketopa;Noema;Tīhema		CLDR 50 common/main/mi.xml
+weekdays	Man=Mane;Tūr=Tūrei;Wen=Wenerei;Tāi=Tāite;Par=Paraire;Rāh=Rāhoroi;Rāt=Rātapu		CLDR 50 common/main/mi.xml
+duration_form	{h} haora {m} meneti		CLDR 50 common/main/mi.xml
+usd	tāra		data/rules/mi.rules
+eur	euro		CLDR 50 common/main/mi.xml; data/rules/mi.rules
+gbp	pāuna	CLDR: pāuna Piritene	data/rules/mi.rules

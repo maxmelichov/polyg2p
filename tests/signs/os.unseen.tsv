@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/os.tsv; number words: data/rules/os.rules)
+1	50%	фӕндзай процент	rows percent
+4	8,3	аст къӕдзыг ӕртӕ	rows decimal
+9	8 €	аст евройы	rows eur

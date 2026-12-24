@@ -17,4 +17,20 @@ The broad score is low because the gold writes e as ɛ, o as ɔ, i as ɪ, ʃ as 
 `tools/collapse_cv.py`.
 
 Numbers: Unicode CLDR; the full forms (пиллӗк) are read, although before a noun the short form (пилӗк) is usual.
-Known gaps: Russian loans (stress, final devoicing), palatal colouring next to front vowels.
+Known gaps: stress of Russian loans other than -ика, palatal colouring next to front vowels, ӗ said [e̞] in part of the entries (`ӗне`).
+
+## 2026-12-23: Russian loans, palatal consonants
+
+A voiced consonant in a Russian loan is voiceless at the end and before a voiceless one (`араб` ɑrˈɑp, `юбка` jupkˈɑ), и after ц is ɯ (`операци`), -изм has a
+short vowel (`туризм` turˈizəm), words in -ика are read as loans, without the voicing between vowels and with their stress (`политика` polˈitikɑ); я ю after
+a consonant mark it as palatal and have no j (`ням` nʲɑm). `б г д ж з` stand only in loans (en.wikipedia.org/wiki/Chuvash_language, "the voiced consonants
+occurring in Russian are used in modern Russian-language loans"), so these rules do not touch native words.
+
+The fold now takes ɾ for r, ʎ for l, c ɟ for k ɡ and a half-voiced consonant (s̬) for a voiced one: notation of single transcribers.
+The list has grown to 302 development words (the Wiktionary category of today). A third of them was kept unseen while the rules were made.
+
+| dev, 302 words | broad acc / PER | lang acc / PER |
+|---|---|---|
+| before | 26.8% / 32.0% | 74.8% / 7.1% |
+| rules before, fold of today | 26.8% / 32.0% | 80.5% / 5.2% |
+| after | 28.1% / 31.4% | 83.1% / 4.4% |

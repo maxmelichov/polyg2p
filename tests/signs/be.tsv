@@ -1,0 +1,26 @@
+# type, input, expected words, source
+1	5 ± 2	пяць плюс-мінус два	CLDR annotations/be.xml
+1	7 > 5	сем больш за пяць	CLDR annotations/be.xml
+1	5 ‰	пяць праміле	CLDR main/be.xml units
+1	−12 °C	мінус дванаццаць градусаў Цэльсія	CLDR main/be.xml units
+2	23.09.2026	дваццаць трэцяга верасня дзве тысячы дваццаць шостага года	CLDR main/be.xml dates
+2	сустрэча 09.10.	сустрэча дзявятага кастрычніка	CLDR main/be.xml dates
+3	зараз 7:00	зараз сем гадзін	CLDR annotations/be.xml
+3	зараз 2:00	зараз дзве гадзіны	CLDR main/be.xml units
+4	версія 2.4.1	версія два кропка чатыры кропка адзін	CLDR annotations/be.xml
+4	3,5	тры коска пяць	CLDR rbnf/be.xml
+5	ад 12 да 18	ад дванаццаці да васемнаццаці	be.wikipedia.org, Год (ад аднаго … да наступнага)
+5	2 м × 3 м	два метры на тры метры	be.wikipedia.org, Множанне; CLDR main/be.xml units
+6	КВ-4471	ка вэ чатыры тысячы чатырыста семдзесят адзін	CLDR rbnf/be.xml; letters by their names
+6	B12	бэ дванаццаць	CLDR rbnf/be.xml; letters by their names
+7	88 410 227	восемдзесят восем чатырыста дзесяць дзвесце дваццаць сем	CLDR rbnf/be.xml
+7	017 120	нуль семнаццаць сто дваццаць	CLDR rbnf/be.xml
+8	anna@poshta.by	анна слімак пошта кропка бай	CLDR annotations/be.xml
+8	/дом/архіў	касая рыса дом касая рыса архіў	CLDR annotations/be.xml
+9	3 млрд	тры мільярды	CLDR main/be.xml numbers
+9	5 млн	пяць мільёнаў	CLDR main/be.xml numbers
+10	№ 5	нумар пяць	-
+10	пт, 5 мая	пятніца, пятага мая	CLDR main/be.xml dates
+11	1 %	адзін працэнт	CLDR main/be.xml units
+11	2 %	два працэнты	CLDR main/be.xml units
+11	3 м²	тры квадратныя метры	CLDR main/be.xml units

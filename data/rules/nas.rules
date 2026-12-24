@@ -1,0 +1,148 @@
+// Naasioi (Bougainville, Papua New Guinea), the spelling with double vowels and glottal stops.
+// Sources: C. and P. Hurd, "The New Nasioi Alphabet" (Summer Institute of Linguistics, in the ANU repository: each letter, double and triple vowels, glottal stop, stress);
+// XPF Corpus, "Naasioi" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (C. Hurd 2004: v, s and r are the b, t and d inside a word, j l only in names); Wikipedia "Naasioi language";
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Naasioi" (C. Hurd: number words).
+// b is hard at the start of a word, after a glottal stop and after a nasal, a soft β between vowels; v is the same β. ng is ŋ, n before k is ŋ. t before i is s.
+// Vowels are short, long (aa) or extra long (aaa). A nasal that is not next to a vowel is a syllable of its own.
+// Stress: first syllable of words of two syllables, second syllable of longer words; every written vowel counts as a syllable. The weaker second stress on the sixth is not marked.
+// Numbers count by fives and tens; above a hundred the rest is put after it without a link word, a guess.
+name = Naasioi
+alias = naasioi nasioi kieta
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+K = p t k b d ɡ m n ŋ s h r l β ɾ ʔ w j f z v d͡ʒ
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+b > β / {V}_{V}
+d > d
+d > ɾ / {V}_{V}
+k > k
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+t > s / _i
+ts > s
+v > β
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+l > l
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+1 / #(n|m|ŋ){K}+_
+1 / #{K}*_{K}*{V}{K}*#
+1 a / #{K}*_a
+1 e / #{K}*_e
+1 i / #{K}*_i
+1 o / #{K}*_o
+1 u / #{K}*_u
+2
+
+[final]
+// a long vowel has its mark before it, also when the stress falls on its second half
+a > ˈa / _ˈa
+e > ˈe / _ˈe
+i > ˈi / _ˈi
+o > ˈo / _ˈo
+u > ˈu / _ˈu
+a > %ː / a_
+e > %ː / e_
+i > %ː / i_
+o > %ː / o_
+u > %ː / u_
+
+[num]
+%card
+0: siro
+1: narung
+2: kenaanka
+3: beenaumo
+4: karenaumo
+5/5: paꞌnokoꞌ[ keta >> taa]
+10: kivora
+11: kivoraita >%rem> taa
+20/10: << kivora
+21/10: << kivoraita >%rem> taa
+30/10: << kivora
+31/10: << kivoraita >%rem> taa
+40/10: << kivora
+41/10: << kivoraita >%rem> taa
+50/10: << kivora
+51/10: << kivoraita >%rem> taa
+60/10: << kivora
+61/10: << kivoraita >%rem> taa
+70/10: << kivora
+71/10: << kivoraita >%rem> taa
+80/10: << kivora
+81/10: << kivoraita >%rem> taa
+90/10: << kivora
+91/10: << kivoraita >%rem> taa
+100: << daakuꞌ[ >>]
+1000: << kokoreiꞌ[ >>]
+%rem
+1: narung
+2: kenaanka
+3: beenaumo
+4: karenaumo
+5/5: paꞌnokoꞌ[ keta >>]
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

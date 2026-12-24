@@ -1,0 +1,180 @@
+// Duala (Cameroon), the general alphabet of the Cameroonian languages (ɓ ɗ ɛ ɔ ŋ ɲ) and the older one of Meinhof (e̱ o̱ ń ṅ, ñ of the French spelling).
+// Sources: French Wikipedia "Duala (langue)" (both alphabets with the sound of each letter, tone marks); Wikipedia "Duala language" (phonology).
+// b and d are ɓ ɗ before every vowel but i u (French Wikipedia), also in texts that write b d for them; mb nd stay as written, since mb and mɓ differ.
+// A written tone mark is read (˥ acute, ˧ macron, ˩˥ caron, ˥˩ circumflex); a low tone has no mark: a vowel without one is ˩ in a word that has marks, else it
+// gets no tone letter.
+// The grave is no tone mark of Duala: texts typed on a French keyboard write è ò for ɛ ɔ (kotomè = kotomɛ); on a i u it is dropped.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) with the spelling of French Wikipedia (-nɛí 4); 300 to 900 and
+// 3000 to 9000 follow 200 and 2000 with the class forms of French Wikipedia. na joins the parts.
+// No source at hand gives the million: 1,000,000 is read as a thousand thousands.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Duala
+alias = dua-cm douala
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+V = a e ɛ i o ɔ u
+C = b c d f g h j k l m n p q r s t v w x y z ɓ ɗ ŋ
+K = b c d f g h j k l m n ŋ ɲ p q r s t v w x y z ɓ ɗ ɖ ' ʼ
+
+[pre]
+[’ʼ‘`] > '
+[ε] > ɛ
+[ͻᴐ] > ɔ
+e[̱̠] > ɛ
+o[̱̠] > ɔ
+ḛ > ɛ
+ń > ɲ
+ñ > ɲ
+ṅ > ŋ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ḿ > m1
+́ > 1
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+̄ > 2
+è > ɛ
+ò > ɔ
+à > a
+ì > i
+ù > u
+̀ > 0
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+̌ > 4
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+̂ > 5
+// a vowel without a mark in a word that has marks is low
+0 > 3 / [12345]{*}*{K}{V}+_~{V}~[12345] | (#|{K}){V}+_~{V}~[12345]{*}*[12345]
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+b > b
+b > ɓ / (#|{V}|[12345])_[aeɛoɔ]
+ɓ > ɓ
+c > t͡ʃ
+d > d
+d > ɗ / (#|{V}|[12345])_[aeɛoɔ]
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ɲ > ɲ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+mb > mb
+nd > nd
+ng > ŋɡ
+ŋg > ŋɡ
+nj > ɲd͡ʒ
+q > k
+x > ks
+z > z
+m > ɱ / _[12345]?[fv]
+n > ŋ / _[12345]?[kq]
+' > 0
+
+[stress]
+none
+
+[num]
+%spellout
+1: ewɔ́
+2: ɓéɓǎ
+3: ɓélálo
+4: ɓénɛ́i
+5: ɓétánu
+6: mutóɓá
+7: sǎmbá
+8: lɔmbi
+9: dibuá
+10: ɗôm[ na >>]
+20: mwáɓā[ na >>]
+30: mwalálo[ na >>]
+40: mwánɛ́i[ na >>]
+50: mwatánu[ na >>]
+60: mǔmutóɓá[ na >>]
+70: mǔsǎmbá[ na >>]
+80: mǔlɔmbi[ na >>]
+90: mǔdibuá[ na >>]
+100: eɓwéa[ na >>]
+200: ɓebwéa <<[ na >>]
+1000: ikólí[ na >>]
+2000: lokólí <%l<[ na >>]
+%l
+2: lóɓǎ
+3: lólálo
+4: lónɛ́i
+5: lótánu
+6: =%spellout=
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

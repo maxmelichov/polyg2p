@@ -1,0 +1,144 @@
+// Zande (Central African Republic, DR Congo, South Sudan), the spelling of the Central African Republic.
+// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Zande", kept by the Rosetta Project, https://archive.org/details/rosettaproject_zne_ortho-1: every letter with its sound. i e u o are the lax ɪ ɛ ʊ ɔ; a j after the first vowel makes all vowels of the word tense: i e u o, a ʌ. mb mv nd nz ng ngb have a nasal before them, ny is ɲ.
+// https://en.wikipedia.org/wiki/ISO_639:zne: the tilde marks nasal vowels; tense a is ʌ. d z s t before tense i may be d͡ʒ ʒ ʃ t͡ʃ, not shown. In books of Congo and South Sudan nothing marks the tense vowels, so they are read lax there; l is l; ɨ ʉ of the spelling of 2014 are read ɪ ʊ, our reading.
+// Tone: ^ high, ¨ middle; low tone has no mark and is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Zande.htm (R. Boyd), in IPA there without lax and tense, spelled here: 1 to 30, 40, 50, 60, 80, 100. The rest up to 999 is our guess, 70 and 90 like 50; larger numbers are read in French.
+// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+name = Zande
+alias = azande pazande kizande
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+W = a e i o u A E I O U 1 3
+
+[pre]
+ɲ > ny
+â > a1
+ä > a3
+ê > e1
+ë > e3
+î > i1
+ï > i3
+ô > o1
+ö > o3
+û > u1
+ü > u3
+ṏ > õ3
+̂ > 1
+̈ > 3
+a1a1 > aa1
+a3a3 > aa3
+e1e1 > ee1
+e3e3 > ee3
+i1i1 > ii1
+i3i3 > ii3
+o1o1 > oo1
+o3o3 > oo3
+u1u1 > uu1
+u3u3 > uu3
+ã1ã1 > ãã1
+ã3ã3 > ãã3
+ẽ1ẽ1 > ẽẽ1
+ẽ3ẽ3 > ẽẽ3
+ĩ1ĩ1 > ĩĩ1
+ĩ3ĩ3 > ĩĩ3
+õ1õ1 > õõ1
+õ3õ3 > õõ3
+ũ1ũ1 > ũũ1
+ũ3ũ3 > ũũ3
+a > A / _j | _{W}j | _{W}{W}j | {W}j{*}*_ | _{*}*{W}j
+e > E / _j | _{W}j | _{W}{W}j | {W}j{*}*_ | _{*}*{W}j
+i > I / _j | _{W}j | _{W}{W}j | {W}j{*}*_ | _{*}*{W}j
+o > O / _j | _{W}j | _{W}{W}j | {W}j{*}*_ | _{*}*{W}j
+u > U / _j | _{W}j | _{W}{W}j | {W}j{*}*_ | _{*}*{W}j
+j > 0 / {W}_
+[’ʻ‘ꞌ`´'] > 0
+
+[map]
+a > a
+aa > aː
+ã > ã
+ãã > ãː
+A > ʌ
+AA > ʌː
+b > b
+d > d
+e > ɛ
+ee > ɛː
+ẽ > ɛ̃
+ẽẽ > ɛ̃ː
+E > e
+EE > eː
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > ɪ
+ii > ɪː
+ĩ > ɪ̃
+ĩĩ > ɪ̃ː
+ɨ > ɪ
+I > i
+II > iː
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ng > ŋɡ
+ngb > ŋɡ͡b
+o > ɔ
+oo > ɔː
+õ > ɔ̃
+õõ > ɔ̃ː
+O > o
+OO > oː
+p > p
+r > ɾ
+s > s
+t > t
+u > ʊ
+uu > ʊː
+ũ > ʊ̃
+ũũ > ʊ̃ː
+ʉ > ʊ
+U > u
+UU > uː
+v > v
+w > w
+y > j
+z > z
+1 > ˥
+3 > ˧
+
+[stress]
+none
+
+[num]
+%spellout
+1: sâ
+2: ûê
+3: bîâtâ
+4: bïangi
+5: bïsue
+6: bïsue batĩ sâ
+7: bïsue batĩ ûê
+8: bïsue batĩ bîâtâ
+9: bïsue batĩ bïangi
+10: bawë[ näa >>]
+15/15: irä[ näa >>]
+20/20: aboroô sâ[ näa kpakpâ >>]
+40/20: aboroo kâsaâ <<[ näa kpakpâ >>]
+50/20: aboroo kâsaâ <<[ näa >>]
+60/20: aboroo kâsaâ <<[ näa kpakpâ >>]
+70/20: aboroo kâsaâ <<[ näa >>]
+80/20: aboroo kâsaâ <<[ näa kpakpâ >>]
+90/20: aboroo kâsaâ <<[ näa >>]
+100: ngbangbu[ näa >>]
+200: ngbangbu <<[ näa >>]
+1000: =%none=

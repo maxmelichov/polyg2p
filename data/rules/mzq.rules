@@ -1,0 +1,50 @@
+// Mori Atas (Upper Mori, West Mori), Central Sulawesi, Indonesia.
+// Source: "Voice in transition: a diachronic-typological study of Mori Atas" (thesis, Australian National University), section 2.1: table of the phonemes with their spelling.
+// w is β, ʼ is ʔ inside a word (the glottal stop at the beginning of a word is not written), ng is ŋ, ngg and ngk are ŋɡ and ŋk. The source does not describe the stress.
+// The spelling hides the glottal stop at the beginning of words, and the stress.
+// Digits are read in Indonesian; this is our choice, no source for the language says so.
+name = Mori Atas
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+ngk > ŋ k
+p > p
+r > r
+s > s
+t > t
+w > β
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+c > t͡ʃ
+f > f
+j > d͡ʒ
+ny > ɲ
+q > k
+v > f
+y > j
+z > s
+x > k s
+
+[stress]
+none

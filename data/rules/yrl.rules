@@ -2,10 +2,10 @@
 // [ʃ], nh = [ɲ], w = [w], mb nd ng prenasalised, a vowel before n or m and a consonant nasal. Older spellings with c, ç, i
 // for y are read only in part. t d before i are [tʃ dʒ] for many speakers under Portuguese influence; [t d] here.
 // Stress: written accent or tilde; else the last syllable but one; words that end in a diphthong on the last.
-// Letter values written from general knowledge, no source opened (of Wikipedia "Nheengatu" only sample sentences were
-// read); checked against the dev part of yrl_latn_broad and yrl_latn_narrow. Numbers: 1 to 10 after Omniglot, the
-// hand-based words to 24 formed from them; above that speakers use the
-// Portuguese numbers, which are written here in Nheengatu letters.
+// Sources: Portuguese Wikipedia "Língua nheengatu", section "Nova ortografia" (letters, accents: words stressed on the last syllable have an acute, so do all final diphthongs
+// and those on the third last; k for qu, s never z, r always ɾ, w y before and u i after a vowel, ã ẽ ĩ ũ; nt at the beginning of a word is t) and "Vogais", "Consoantes"; the same page for the
+// numbers 1 to 10. Above ten the Portuguese numbers, which speakers use from five on (S. Floyd in Chan's "Numeral Systems of the World's Languages"), written here in Nheengatu letters.
+// o of older spellings is read o; the modern language has only u.
 name = Nheengatu
 alias = nheengatu lga
 script = Latn
@@ -69,6 +69,7 @@ rr > ɾ
 s > s
 ss > s
 t > t
+nt > t / #_
 v > v
 w > w
 x > ʃ
@@ -76,6 +77,8 @@ y > j
 z > z
 ʼ > ʔ
 - > 0
+// letters that occur only in names and loanwords
+q > k
 
 [post]
 {O} > {N} / _[mn]{P}
@@ -89,6 +92,9 @@ final / _[wj]#
 final / _[wj]s#
 penult
 
+[clitics]
+i
+
 [num]
 %card
 0: zéru
@@ -96,27 +102,13 @@ penult
 2: mukũi
 3: musapíri
 4: irundí
-5: pú
-6: pú yepé
-7: pú mukũi
-8: pú musapíri
-9: pú irundí
-10: mukũi pú
-11: mukũi pú yepé
-12: mukũi pú mukũi
-13: mukũi pú musapíri
-14: mukũi pú irundí
-15: musapíri pú
-16: musapíri pú yepé
-17: musapíri pú mukũi
-18: musapíri pú musapíri
-19: musapíri pú irundí
-20: irundí pú
-21: irundí pú yepé
-22: irundí pú mukũi
-23: irundí pú musapíri
-24: irundí pú irundí
-25: =%pt=
+5: yepepú
+6: puyepé
+7: pumukũi
+8: pumusapíri
+9: puirundí
+10: mukũipú
+11: =%pt=
 %pt
 1: ũ
 2: dóys
@@ -137,7 +129,7 @@ penult
 17: dizeséti
 18: dizóytu
 19: dizenóvi
-20: víti[ i >>]
+20: vĩti[ i >>]
 30: trĩta[ i >>]
 40: kuarẽta[ i >>]
 50: sĩkuẽta[ i >>]

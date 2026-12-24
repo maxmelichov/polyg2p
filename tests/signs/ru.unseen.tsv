@@ -1,0 +1,10 @@
+# type, input, expected words, source
+1	6 × 3 = 18	шесть умножить на три равно восемнадцать	ru.wikipedia.org, Умножение
+1	−12 °C	минус двенадцать градусов Цельсия	CLDR main/ru.xml units
+2	с 05.04. по 20.06.	с пятого апреля по двадцатое июня	ordinary usage
+3	в 00:15	в ноль часов пятнадцать минут	CLDR main/ru.xml units
+4	25 000	двадцать пять тысяч	CLDR main/ru.xml numbers
+5	соотношение 4:3	соотношение четыре к трём	ru.wikipedia.org, Соотношение
+9	¾	три четвёртых	CLDR rbnf/ru.xml
+10	50 г. до н. э.	пятидесятый год до нашей эры	CLDR main/ru.xml dates
+11	21 °C	двадцать один градус Цельсия	CLDR main/ru.xml units

@@ -3,7 +3,9 @@
 // The spelling leaves out most schwas: before a word-initial cluster (gta'n əktaːn) and between a stop and l, n (amalignoq
 // amaliɡənox); a doubled consonant before another one ends in schwa. The rules add them.
 // Sources: Wikipedia "Miꞌkmaq language". No agreed description of word stress: none is marked.
-// Numbers: Francis-Smith forms, built with jel "and" (languagesandnumbers.com).
+// Numbers: Wikipedia "Miꞌkmaq language", Number system (1 to 10, tens, hundred, thousand, jel "and" between all parts: 3452 siꞌst pituimtlnaqn jel neꞌw
+// gasgꞌptnnaqan jel naꞌnisgaq jel taꞌpu), in Francis-Smith letters; the count agrees with Chan, "Micmac" (D. Cyr). No word for a million was found: digit by
+// digit from there. No list has a zero: moqwe is the word for "no".
 name = Mi'kmaq
 alias = micmac
 script = Latn
@@ -99,12 +101,11 @@ none
 40: newiskaʼq[ jel >>]
 50: naniskaʼq[ jel >>]
 60: << teʼsiskaʼq[ jel >>]
-100: kaskimtlnaqn[ teʼsiskaʼq jel >>]
-200: << kaskimtlnaqn[ teʼsiskaʼq jel >>]
-1000: pituimtlnaqn[ teʼsiskaʼq jel >>]
-2000: << pituimtlnaqn[ teʼsiskaʼq jel >>]
-1000000: kji-pituimtlnaqn[ teʼsiskaʼq jel >>]
-2000000: << kji-pituimtlnaqn[ teʼsiskaʼq jel >>]
+100: kaskʼptnnaqan[ jel >>]
+200: << kaskʼptnnaqan[ jel >>]
+1000: pituimtlnaqn[ jel >>]
+2000: << pituimtlnaqn[ jel >>]
+1000000: =%none=
 0: moqwe
 
 [symbols]

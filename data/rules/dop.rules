@@ -1,0 +1,163 @@
+// Lukpa (Lokpa, Dompago; Benin, Togo), the alphabet of the national languages of Benin.
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Lokpa (Dompago)" (sound of each letter, doubled vowels long); French Wikipedia "Lokpa (langue)" (alphabet of 2008: acute for
+// a high tone on vowels and m n; ʊ also printed ʋ) and "Alphabet des langues nationales (Bénin)" (values).
+// ɑ is a. There are no voiced stops. A written high tone is read; the other tones have no mark and get no sign.
+// Numbers: H. Poidi-Gblem in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lukpa", in the spelling: by twenties, 18 and 19 are two and one missing to twenty. 120 to 199 are 100 and the rest,
+// 400 up are counted in two hundreds, 3000 follows 2000 (not in the list).
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Lukpa
+alias = lokpa lukpa dompago ləkpa
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ ə
+T = 1
+
+[pre]
+[ɑα] > a
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[ʋυ] > ʊ
+[γ] > ɣ
+[’'ʼ‘-] > 0
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+ə{T}ə > əə{T}
+i{T}i > ii{T}
+ɩ{T}ɩ > ɩɩ{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+ʊ{T}ʊ > ʊʊ{T}
+11 > 1
+
+[map]
+1 > ˥
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+ɣ > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+m > m̩ / _1
+n > n̩ / _1
+
+[stress]
+none
+
+[clitics]
+// a word of one letter, also at the start of a sentence: not the name of the letter
+n
+
+[num]
+%card
+1: kʋlʋm
+2: naalɛ
+3: tóósó
+4: naasá
+5: kakpásɩ
+6: náátoso
+7: náátosompɔɣɔlaɣá
+8: pǝ́lé fɛ́yɩ́
+9: pɔɣɔláɣáfɛ́yɩ́
+10: náánʋ́á[ na >>]
+18: naalɛ fɛ́yɩ́ híú
+19: kʋlʋm fɛ́yɩ́ híú
+20: híú[ na >>]
+30: híú náánʋ́á[ na >>]
+40: níílɛ[ na >>]
+50: níílɛ náánʋ́á[ na >>]
+60: níítoso[ na >>]
+70: níítoso náánʋ́á[ na >>]
+80: níínáásá[ na >>]
+90: níínáásá náánʋ́á[ na >>]
+100: níínʋ́á[ na >>]
+200/200: ŋmʋ́nʋ́ɣʋ[ na >>]
+400/200: ŋmʋ́nʋ́ɣʋ <<[ na >>]
+1000: kpotokú[ na >>]
+2000: kpotokúŋ <<[ na >>]
+
+[symbols]
+& = na
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

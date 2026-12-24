@@ -1,0 +1,106 @@
+// Nyangumarta (Eighty Mile Beach and the Pilbara, Western Australia), the practical spelling.
+// Source: J. Sharp, "Nyangumarta: a language of the Pilbara region of Western Australia" (Pacific Linguistics 556, 2004): table 2.1 (letter = sound), table 2.3 (stops are voiceless
+// at the start of a word, voiced between vowels and after a nasal), section 2.6 (stress on the first syllable and on every second one after it, never on the last).
+// rnt is ɳʈ. Vowel length tells no words apart; the double vowels of words of one syllable are written long. The shades of the vowels are not written.
+// Numbers: 1 to 3 have words (B. Geytenbeek in E. Chan, "Numeral Systems of the World's Languages"; the grammar has the first two); the other digits are read in English.
+name = Nyangumarta
+alias = nyangumata njangumarda
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = a i u aː iː uː
+C = p t ʈ c k b d ɖ ɟ ɡ m n ɳ ɲ ŋ l ɭ ʎ r ɻ w j f h s v z d͡ʒ e o
+S = p t ʈ c k
+Z = b d ɖ ɟ ɡ
+N = m n ɳ ɲ ŋ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+p > p
+t > t
+rt > ʈ
+rnt > ɳ ʈ
+j > c
+k > k
+ly > ʎ
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[post]
+{S} > {Z} / {V}_{V} | {N}_{V}
+
+[stress]
+initial
+
+[final]
+{V} > ˌ{V} / #{C}*ˈ{V}{C}*{V}{C}*_{C}*{V} | #{C}*ˈ{V}{C}*{V}{C}*{V}{C}*{V}{C}*_{C}*{V} | #{C}*ˈ{V}{C}*{V}{C}*{V}{C}*{V}{C}*{V}{C}*{V}{C}*_{C}*{V}
+
+[num]
+%card
+1: waraja
+2: kujarra
+3: kujarrapa waraja
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

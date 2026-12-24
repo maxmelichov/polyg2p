@@ -8,4 +8,5 @@ def collapse(s):
                  ("dʒ", "ʒ"), ("tʃ", "ʃ"), ("ts", "s"), ("dz", "z"),             # affricates before / after about 1200
                  ("θ", ""), ("ð", "")]:                             # early dental fricatives, lost by the period
         s = s.replace(a, b)
+    s = s.replace("ii", "i")                                        # loial: oi̯j or oj
     return re.sub("̃", "", s)                                       # vowel nasality, automatic before n m

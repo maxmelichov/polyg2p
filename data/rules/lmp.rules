@@ -1,0 +1,195 @@
+// Limbum (Cameroon), Latin alphabet.
+// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Limbum, "Écriture": the letters, "as recommended by the General Alphabet of Cameroon Languages", ny, long vowels doubled, tone marks (grave low, caron rising, circumflex falling, high without a mark);
+// https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises: the sound of every letter (c t͡ʃ, j d͡ʒ, y j, ʼ ʔ, ʉ, sh ʃ, zh ʒ, gh ɣ); https://en.wikipedia.org/wiki/Limbum_language: the sounds (ʉ is ɨ there); https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Limbum.htm: c is t͡ʃ and j is d͡ʒ in the spelling.
+// A vowel without a mark has no tone sign here, because most text has no marks at all. The number words have a macron for mid, which is read.
+// Numbers: the same number list (V. Bradley), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, and what follows a hundred or thousand, are our guess.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in English.
+name = Limbum
+alias = llimbum wimbum
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+LV = a e ɛ i o ɔ u ʉ
+CC = b t d f ɡ h k l m n ŋ p r s v w j ʔ ɲ ʃ ʒ ɣ t͡ʃ d͡ʒ ʧ ʤ
+
+[pre]
+[’'] > ʼ
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+d > d
+e > e
+ɛ > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+o > o
+ɔ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ʉ > ɨ
+v > v
+w > w
+y > j
+ʼ > ʔ
+ny > ɲ
+sh > ʃ
+zh > ʒ
+gh > ɣ
+kp > k͡p
+gb > ɡ͡b
+ng > ŋɡ
+nk > ŋk
+nkf > ŋkf
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʉʉ > ɨː
+á > a˥
+ā > a˧
+à > a˩
+ǎ > a˩˥
+â > a˥˩
+é > e˥
+ē > e˧
+è > e˩
+ě > e˩˥
+ê > e˥˩
+ɛ́ > ɛ˥
+ɛ̄ > ɛ˧
+ɛ̀ > ɛ˩
+ɛ̌ > ɛ˩˥
+ɛ̂ > ɛ˥˩
+í > i˥
+ī > i˧
+ì > i˩
+ǐ > i˩˥
+î > i˥˩
+ó > o˥
+ō > o˧
+ò > o˩
+ǒ > o˩˥
+ô > o˥˩
+ɔ́ > ɔ˥
+ɔ̄ > ɔ˧
+ɔ̀ > ɔ˩
+ɔ̌ > ɔ˩˥
+ɔ̂ > ɔ˥˩
+ú > u˥
+ū > u˧
+ù > u˩
+ǔ > u˩˥
+û > u˥˩
+ʉ́ > ɨ˥
+ʉ̄ > ɨ˧
+ʉ̀ > ɨ˩
+ʉ̌ > ɨ˩˥
+ʉ̂ > ɨ˥˩
+
+[post]
+a˥˩a > aː˥˩ / _# | _{CC}
+a˩˥a > aː˩˥ / _# | _{CC}
+a˥a > aː˥ / _# | _{CC}
+a˧a > aː˧ / _# | _{CC}
+a˩a > aː˩ / _# | _{CC}
+e˥˩e > eː˥˩ / _# | _{CC}
+e˩˥e > eː˩˥ / _# | _{CC}
+e˥e > eː˥ / _# | _{CC}
+e˧e > eː˧ / _# | _{CC}
+e˩e > eː˩ / _# | _{CC}
+ɛ˥˩ɛ > ɛː˥˩ / _# | _{CC}
+ɛ˩˥ɛ > ɛː˩˥ / _# | _{CC}
+ɛ˥ɛ > ɛː˥ / _# | _{CC}
+ɛ˧ɛ > ɛː˧ / _# | _{CC}
+ɛ˩ɛ > ɛː˩ / _# | _{CC}
+i˥˩i > iː˥˩ / _# | _{CC}
+i˩˥i > iː˩˥ / _# | _{CC}
+i˥i > iː˥ / _# | _{CC}
+i˧i > iː˧ / _# | _{CC}
+i˩i > iː˩ / _# | _{CC}
+o˥˩o > oː˥˩ / _# | _{CC}
+o˩˥o > oː˩˥ / _# | _{CC}
+o˥o > oː˥ / _# | _{CC}
+o˧o > oː˧ / _# | _{CC}
+o˩o > oː˩ / _# | _{CC}
+ɔ˥˩ɔ > ɔː˥˩ / _# | _{CC}
+ɔ˩˥ɔ > ɔː˩˥ / _# | _{CC}
+ɔ˥ɔ > ɔː˥ / _# | _{CC}
+ɔ˧ɔ > ɔː˧ / _# | _{CC}
+ɔ˩ɔ > ɔː˩ / _# | _{CC}
+u˥˩u > uː˥˩ / _# | _{CC}
+u˩˥u > uː˩˥ / _# | _{CC}
+u˥u > uː˥ / _# | _{CC}
+u˧u > uː˧ / _# | _{CC}
+u˩u > uː˩ / _# | _{CC}
+ɨ˥˩ɨ > ɨː˥˩ / _# | _{CC}
+ɨ˩˥ɨ > ɨː˩˥ / _# | _{CC}
+ɨ˥ɨ > ɨː˥ / _# | _{CC}
+ɨ˧ɨ > ɨː˧ / _# | _{CC}
+ɨ˩ɨ > ɨː˩ / _# | _{CC}
+
+[stress]
+none
+
+[num]
+%spellout
+1: mòʼsír
+2: báā
+3: táar
+4: kyèe
+5: tâ
+6: ntūunfú
+7: sàambâ
+8: wāamé
+9: bʉ̀ʼʉ̂
+10: rʉ̂ʉ
+11: ncɔ̀p >> à rʉ̀ʉ
+20: [ncòp >> à ]mmbáā
+30: [ncòp >> à ]mmtāar
+40: [ncòp >> à ]mmkyèe
+50: [ncòp >> à ]mmtâ
+60: [ncòp >> à ]mntūunfú
+70: [ncòp >> à ]mmsàambâ
+80: [ncòp >> à ]mmwāamé
+90: [ncòp >> à ]mmbʉ̀ʼʉ̂
+100: rjèe[ >>]
+200: mjèe <%m<[ >>]
+1000: ncʉ̀kì[ mòʼsír >>]
+2000: ncʉ̀kì <<[ >>]
+100001: =%none=
+101000/1000: ncʉ̀kì <<
+%m
+2: mmbáā
+3: mmtāar
+4: mmkyèe
+5: mmtâ
+6: mntūunfú
+7: mmsàambâ
+8: mmwāamé
+9: mmbʉ̀ʼʉ̂

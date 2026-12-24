@@ -1,0 +1,129 @@
+// Lampung Nyo (dialect O; sounds and spelling of Abung), Latin letters.
+// Sources: Masitoh, M. Rachmatia, E. Susanti, D. S. Kuning, N. Zatadini, "A comparative analysis of phonological elements in Lampung language:
+// Dialect A Peminggir and dialect O Abung", English Review 11/2 (2023): sounds with words in the spelling and in phonetic symbols; Wikipedia "Lampung
+// language" (Nyo vowels, long consonants, stress after Walker 1976). Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
+// copy), "Lampung-Nyo" (K. Anderbeck), in this spelling.
+// e is ə (Abung has no e); the last vowels ai au ei eu ui are aj aw əj əw uj. gh, also written kh, is the uvular fricative ʁ, r the trill. k at the end of a
+// syllable is ʔ in most words (akuk, tinuk, dakwo) and k in some (balak), which the spelling does not show. Double consonants are long.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Lampung Nyo
+alias = lampung-nyo abung abl-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+é > e
+è > ɛ
+ai > a j / _# | _-
+au > a w / _# | _-
+ei > ə j / _# | _-
+eu > ə w / _# | _-
+ui > u j / _# | _-
+b > b
+bb > bː
+c > t͡ʃ
+cc > t͡ʃː
+d > d
+dd > dː
+f > f
+g > ɡ
+gg > ɡː
+gh > ʁ
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+k > ʔ / _# | _- | _{C}
+kk > kː
+kh > ʁ
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+n > ŋ / _k
+n > ɲ / _[cj]
+nn > nː
+ng > ŋ
+ngg > ŋ ɡ
+ny > ɲ
+p > p
+pp > pː
+q > k
+r > r
+s > s
+ss > sː
+sy > s
+t > t
+tt > tː
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+final
+
+[num]
+1: sai
+2: wo
+3: tego
+4: pak
+5: lemo
+6: nem
+7: piteu
+8: waleu
+9: sewo
+10: puluh
+11: sebelas
+12: >> belas
+20: << ngepuluh
+21: >> likur
+30: << ngepuluh[ >>]
+100: segatus[ >>]
+200: << gatus[ >>]
+1000: segibeu[ >>]
+2000: << gibeu[ >>]
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

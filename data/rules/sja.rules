@@ -1,0 +1,106 @@
+// Epena (Eperara, Saija; Pacific coast of Colombia, also Ecuador and Panama). Two spellings are read: that of Colombia (Harms), pʼ tʼ kʼ aspirated and a hyphen
+// between two vowels = [ʔ], ë = [ə]; and that of Ecuador (epera siapedee 2017), ph th kh aspirated, doubled vowels long, ʼ = [ʔ]. ɨ = [ɨ], j = [h], r = [ɾ], rr = [r],
+// ch = [t͡ʃ], a tilde = nasal.
+// Nasality spreads to the right, as a rule; the texts write the nasal vowels, and only what is written is read.
+// Tone: the language has high, low and falling syllables; the texts write only some high ones, with an acute accent: ˥. No mark means that nothing is known.
+// Sources: fr.wikipedia "Epena saija" (alphabets of Harms 1993 and of Ecuador, letters with sounds), Wikipedia "Eperara language" (sounds, length, tones, harmony).
+// Not shown: [ɸ x ɣ β] for pʰ kʰ g w inside a word.
+// Numbers: 1 to 5 native, from 6 on Spanish, which speakers prefer: P. L. Harms in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
+// "Epena-Saija" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Epena-Saija.htm), put into the letters of Colombia.
+name = Epena
+alias = epera eperara saija siapedee
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+v = a e i o u ɨ ë ã ẽ ĩ õ ũ ɨ̃ á é í ó ú ɨ́
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+ã > ã
+á > a˥
+aa > aː
+e > e
+ẽ > ẽ
+é > e˥
+ee > eː
+i > i
+ĩ > ĩ
+í > i˥
+ii > iː
+o > o
+õ > õ
+ó > o˥
+oo > oː
+u > u
+ũ > ũ
+ú > u˥
+uu > uː
+ɨ > ɨ
+ɨ̃ > ɨ̃
+ɨ́ > ɨ˥
+ɨɨ > ɨː
+ë > ə
+ë̃ > ə̃
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > h
+k > k
+kh > kʰ
+kʼ > kʰ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+ph > pʰ
+pʼ > pʰ
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+t > t
+th > tʰ
+tʼ > tʰ
+v > b
+w > w
+x > ks
+y > j
+z > s
+ʼ > ʔ
+- > 0
+- > ʔ / {v}_{v}
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: aba
+2: omé
+3: õpée
+4: kʼĩmãrĩ
+5: joisomá
+6: =%none=

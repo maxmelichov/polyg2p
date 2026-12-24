@@ -24,3 +24,14 @@ espeak-ng has no voice.
 
 * `e o` stand for three vowels each; one value is written.
 * English names inside a sentence are read with the letters of the language.
+
+## 2026-12-23: foreign names
+
+A doubled consonant is one (`Philippines`, `Massif`), except `ll mm nn rr`, which Sepedi has itself (a syllabic consonant and a plain one); the consonant table of
+Wikipedia "Northern Sotho" has no long consonants. An acronym joined by a hyphen is spelled: `US-China`, `Super-G`.
+
+## 2026-12-23: sources in the language itself
+
+`e o` are closed (`e o`, not `ɛ ɔ`) before a syllable with `i u` and before final `-ng`: Modiba, thesis in Sepedi, University of Limpopo 2024, 5.2.2.3, after Chokoe 2021. Not scored
+again: the word list was not at hand. `R50` is diranta, km² dikilomitara sekwere (Department of Basic Education,
+mathematics glossary). No Sepedi source was found for `d` before `i u`.

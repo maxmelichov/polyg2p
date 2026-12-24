@@ -45,18 +45,19 @@ fn q_keep_reads_q_everywhere() {
 fn mag_g_only_in_the_maghreb() {
     for d in Dialect::ALL {
         for w in MAG_G {
-            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else { d.qaf() };
+            // (the Palestinian towns: ʔ in everyday words)
+            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else if d == Dialect::PalUrban { "ʔ" } else { d.qaf() };
             assert_eq!(reflex(d, w).qaf, want, "{} {w}", d.code());
         }
     }
 }
 
-/// GULF_J: j for generic Gulf and Bahrain only; the other varieties keep their own ج.
+/// GULF_J: j for generic Gulf and Bahrain only; the other varieties keep their own ج (Tunis has z next to ز: ʕzūz).
 #[test]
 fn gulf_j_only_in_gulf_and_bahrain() {
     for d in Dialect::ALL {
         for w in GULF_J {
-            let want = if matches!(d, Dialect::Gulf | Dialect::Bahraini) { "j" } else { d.jim() };
+            let want = if matches!(d, Dialect::Gulf | Dialect::Bahraini) { "j" } else if d == Dialect::Tunisian && w.contains('ز') { "z" } else { d.jim() };
             assert_eq!(reflex(d, w).jim, want, "{} {w}", d.code());
         }
     }

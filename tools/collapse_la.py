@@ -16,6 +16,8 @@ def collapse_raw(s):
     s = re.sub("([aeiouɛɔɪʊy])\u0303(ː?)(ˈ?)(?=[sf])", r"\1\2n\3", s)
     # cui, huic: ʊj and ʊɪ are one diphthong; h between vowels is written ɦ
     s = re.sub("([ʊu])j(?![aeiouɛɔɪʊy])", r"\1ɪ", s).replace("ɦ", "h")
+    # co-incido: a stress mark or a full stop between two vowels says that they are not a diphthong
+    s = re.sub("([aɔoɛeʊu])[.ˈ]+[ɪi]", r"\1.i", s)
     s = s.replace("͡", "").replace("̯", "").replace("̃", "").replace(" ", "")
     for m in ("̟", "̠", "̪", "̥", "̬", "̝", "̞", "̆", "̈", "̚", "̩"):
         s = s.replace(m, "")
@@ -30,6 +32,7 @@ PAIRS = [("aɪ", "ae"), ("aʊ", "au"), ("ɔɪ", "oe"), ("ɛʊ", "eu"), ("ʊɪ", 
 def collapse(s):
     for a, b in PAIRS:
         s = s.replace(a, b)
+    s = s.replace(".", "")
     s = re.sub(r"(.)\1", r"\1", s)  # gemination
     # a word-final m is a nasalised vowel in the gold (abacum -> abakũ) and an m in espeak: dropped on both sides
     s = re.sub("m$", "", s)

@@ -45,7 +45,7 @@ r-sounds, aspirate spelling and dental marks; keeps aspiration, nasal vowels, re
 | set | word acc | PER |
 |---|---|---|
 | top 11 385 frequent gold words (wordfreq-weighted) | 99.4% | 0.7% |
-| all 30 377 gold words, uniform | 96.1% | 0.7% |
+| all 30 377 gold words, uniform (2026-12-23) | 96.3% | 0.7% |
 | espeak-ng, frequent / all | 93.3% / 73.6% | 4.2% / 5.2% |
 
 The final-cluster rule and the anusvara places were tuned on this same gold, so the numbers are
@@ -72,3 +72,14 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23
+
+- `1995में` is said like `1995 में`: the case word stays a word of its own and the year is said in hundreds (Punjabi `1995ਵਿੱਚ` too).
+- `ऐ` before `य` is `əi` and `औ` before `व` is `əu` (`भैया bʰəijaː`, `तैयार təijaːɾ`, `कौवा kəuʋaː`); elsewhere they stay `ɛː ɔː` (`है`, `और`).
+  79, 87, 88 are `उनासी सतासी अठासी`. Both as in the standard of the Central Hindi Directorate, "देवनागरी लिपि एवं हिंदी वर्तनी का मानकीकरण", 3.11.1 and 4.1
+  (chd.education.gov.in, in Hindi, read 2026-12-23). Wiktionary, development part, `tools/eval_rules.py`: 81.8% -> 81.9% of words, phone errors 3.2% both times.
+
+## 2026-12-23: faults of the text pass
+
+कि.ग्रा. किलोग्राम; a list with spaces stays apart (`7 12 100 205`), a number with spaces between its groups is one (`2 500`, `1 000 2 000`, `2 000-3 000`).

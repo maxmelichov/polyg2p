@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ht.tsv; number words: data/rules/ht.rules)
+1	7 + 8 = 15	sèt plis uit egal kenz	rows plus eq
+1	25%	vennsenk pou san	rows percent
+1	50%	senkant pou san	rows percent
+1	3 & 5	twa ak senk	rows amp
+4	3,5	twa vigil senk	rows decimal
+4	12,7	douz vigil sèt	rows decimal
+9	5 €	senk ewo	rows eur
+9	20 €	ven ewo	rows eur

@@ -1,0 +1,11 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	d		data/rules/shi.rules
+percent	ɣ miya		data/rules/shi.rules
+amp	d		data/rules/shi.rules
+date_order	dmy		CLDR 50 common/main/shi_Latn.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/shi_Latn.xml
+months	innayr;bṛayṛ;maṛṣ;ibrir;mayyu;yunyu;yulyuz;ɣuct;cutanbir;ktubr;nuwanbir;dujanbir		CLDR 50 common/main/shi_Latn.xml
+weekdays	ayn=aynas;asi=asinas;akṛ=akṛas;akw=akwas;asim=asimwas;asiḍ=asiḍyas;asa=asamas		CLDR 50 common/main/shi_Latn.xml
+usd	dulaṛ	CLDR: adular n iwunak imunn	data/rules/shi.rules
+eur	uṛu		CLDR 50 common/main/shi_Latn.xml; data/rules/shi.rules
+gbp	ajnih astrlini n nngliz		CLDR 50 common/main/shi_Latn.xml

@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lub.tsv; number words: data/rules/lub.rules)
+1	3 & 5	isatu ne itano	rows amp
+2	15/03/2026	dikumi ne itano Lusòlo elefu ibindi ne makumi abindi ne isamba	rows date_order date_form months
+2	Date: 25/12	Date: makumi abindi ne itano Ciswà	rows date_order date_form months
+2	18/01	dikumi ne mwanda Ciongo	rows date_order date_form months
+2	20/07/1998	makumi abindi Kabàlàshìpù elefu imo ne tutwa kitema ne makumi kitema ne mwanda	rows date_order date_form months
+9	5 €	itano Iro	rows eur
+9	20 €	makumi abindi Iro	rows eur

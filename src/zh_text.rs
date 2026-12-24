@@ -180,6 +180,7 @@ const MONEY: &[(&str, &str)] = &[
 /// Words before a number that make it a string of digits.
 const ID_BEFORE: &[&str] = &[
     "编号", "尾号", "代码", "股票", "代号", "学号", "工号", "证号", "单号", "车牌", "账号", "帐号", "卡号", "密码", "验证码", "邮编", "邮政编码", "房间", "区号", "货号", "型号", "批号", "序列号", "流水号", "分辨率",
+    "QQ群", "微信群", "群号", "微信", "群號",
     "QQ", "qq", "ID", "id", "编码", "编號", "編號", "尾號", "代碼", "帳號", "密碼", "房號", "驗證碼", "郵編", "分機", "分机",
 ];
 const PHONE_BEFORE: &[&str] = &[
@@ -208,7 +209,7 @@ fn dash(c: char) -> bool {
 
 /// `text` with everything written in digits and signs spelled out in Chinese characters.
 pub fn normalize(text: &str, v: Variety) -> String {
-    let c = widths(text);
+    let c = widths(text, v);
     let mut s = Scan { c: &c, v, out: String::with_capacity(text.len() * 2) };
     let mut i = 0;
     while i < c.len() {
@@ -218,7 +219,7 @@ pub fn normalize(text: &str, v: Variety) -> String {
 }
 
 /// Full-width ASCII, enclosed and squared forms as plain characters.
-fn widths(text: &str) -> Vec<char> {
+fn widths(text: &str, v: Variety) -> Vec<char> {
     let mut o = Vec::with_capacity(text.len());
     for c in text.chars() {
         match c as u32 {
@@ -226,6 +227,8 @@ fn widths(text: &str) -> Vec<char> {
             0xFF01 | 0xFF0C | 0xFF1B | 0xFF1F => o.push(c),
             0xFF01..=0xFF5E => o.push(char::from_u32(c as u32 - 0xFEE0).unwrap_or(c)),
             0xFFE5 => o.push('¥'),
+            // 〇, the zero of written-out years (二〇二五年), is read 零
+            0x3007 if v != Variety::Yue => o.push('零'),
             0xFFE1 => o.push('£'),
             0x3000 | 0xA0 | 0x202F | 0x2009 => o.push(' '),
             0x2460..=0x2473 => o.extend((c as u32 - 0x245F).to_string().chars()),
@@ -345,6 +348,11 @@ impl Scan<'_> {
     /// Reads what starts at `i` and returns where to go on.
     fn step(&mut self, i: usize) -> usize {
         let c = self.c[i];
+        // (its neighbours are over all the spaces beside it)
+        if c == ' ' {
+            self.out.push(c);
+            return i + 1;
+        }
         let prev = i.checked_sub(1).and_then(|k| self.at(k));
         if c.is_ascii_digit() {
             return self.digits_at(i);
@@ -472,6 +480,16 @@ impl Scan<'_> {
             t.push_str(&decimal(&self.s(e2 + 1, f), true));
             e2 = f;
         }
+        // NT$500元, US$500元: the money is said once
+        let e3 = self.skip(e2);
+        if self.at(e3) == Some('元') {
+            t = match w.strip_suffix('元') {
+                Some(_) => format!("{t}{w}"),
+                None => format!("{w}{t}元"),
+            };
+            self.push(&t);
+            return e3 + 1;
+        }
         t.push_str(w);
         self.push(&t);
         e2
@@ -547,7 +565,7 @@ impl Scan<'_> {
         let mut k = e;
         let mut all = a.clone();
         let mut groups = 1;
-        while self.at(k).is_some_and(|c| matches!(c, '-' | ' ' | '－')) && dig(self.c.get(k + 1)) {
+        while all.len() <= 16 && self.at(k).is_some_and(|c| matches!(c, '-' | ' ' | '－')) && dig(self.c.get(k + 1)) {
             let f = self.run(k + 1);
             if f - k - 1 < 3 {
                 break;
@@ -569,7 +587,8 @@ impl Scan<'_> {
             self.push(&t);
             return e;
         }
-        if plain && (self.before(i, ID_BEFORE) || a.starts_with('0') && a.len() > 1 || a.len() >= 7 && !self.counted(e)) {
+        // (1000000, 1234567: a long number that no word calls a telephone or a code is a quantity)
+        if plain && (self.before(i, ID_BEFORE) || a.starts_with('0') && a.len() > 1 || a.len() >= 12 && !a.ends_with("0000") && !self.counted(e)) {
             let t = digits(&a, yao && a.len() >= 3 && self.before(i, ID_BEFORE));
             self.push(&t);
             return e;
@@ -649,6 +668,10 @@ impl Scan<'_> {
             Some('‰') => Some("千分之"),
             _ => None,
         };
+        // (`50 %`)
+        if self.at(n) == Some(' ') && pct(self.at(n + 1)).is_some() {
+            n += 1;
+        }
         if let Some(w) = pct(self.at(n)) {
             let t = format!("{w}{}", decimal(&num, true));
             self.push(&t);
@@ -820,6 +843,25 @@ mod tests {
     use super::*;
     fn n(s: &str) -> String {
         normalize(s, Variety::Zh)
+    }
+    #[test]
+    fn long_bare_numbers() {
+        assert_eq!(n("人口1234567"), n("人口一百二十三万四千五百六十七"));
+        assert_ne!(n("手机13800138000"), n("人口13800138000"));
+    }
+    #[test]
+    fn money_said_once() {
+        for (a, b) in [("NT$500元", "新台币五百元"), ("NT$500", "五百新台币"), ("US$500元", "五百美元"), ("$500", "五百美元")] {
+            assert_eq!(n(a), b, "{a}");
+        }
+    }
+    #[test]
+    fn long_bare_numbers_in_full() {
+        for (a, b) in [
+            ("1000000", "一百万"), ("QQ群123456789", "QQ群幺二三四五六七八九"), ("12000000", "一千二百万"), ("1234567", "一百二十三万四千五百六十七"), ("100000000000", "一千亿"), ("110101199001", "一一零一零一一九九零零一"), ("01000000", "零一零零零零零零"), ("13800000000", "幺三八零零零零零零零零"),
+        ] {
+            assert_eq!(n(a), b, "{a}");
+        }
     }
     #[test]
     fn cardinals() {

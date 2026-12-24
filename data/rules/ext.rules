@@ -1,0 +1,193 @@
+// Extremaduran (estremeñu), High Extremaduran, in the usual spellings close to Spanish; the etymological ç z x ss of some writers is read too.
+// Sources: Spanish Wikipedia "Idioma extremeño" (alphabet, digraphs, phonemes, aspiration); Wikipedia "Extremaduran language" (examples with
+// IPA); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Extremaduran" (J. J. Camisón), for the numbers
+// (300 to 900 by the pattern of doscientus; millonis, por cientu as in the Extremaduran Wikipedia).
+// h, j, g before e i and x are h. s, x and z at the end of a syllable are h (estal ehtˈal). c before e i, ç and z are θ, ll ʎ, y ʝ, ch t͡ʃ, v b.
+// The voiced ð and z that some places keep (hazel haˈðel) are left out: the usual spelling does not mark them and they are dying out.
+// aa, íi, úu at the end are said as one vowel, a little long (cansaa, tallúu), ii and uu without an accent are one syllable (especii, antiguu):
+// I. Carmona García, "Ortografía del extremeño" (Comisión de Lengua del OSCEC, 2017), paragraphs 57 and 68; the letter names are its paragraph 4.
+// That norm also has z for ð and one s between vowels for z; the texts at hand mix it with the Spanish use of z, so both stay voiceless.
+// Written as phonemes: b d ɡ also where they are spirants. Stress and accents as in Spanish.
+name = Extremaduran
+alias = ext-es estremenu
+script = Latn
+status = unmeasured
+
+[classes]
+V = a e i o u á é í ó ú ü ê ô
+A = a e o á é ó ê ô
+C = b c ç d f g h j k l m n ñ p q r s t v w x y z
+F = e i é í ê
+K = p t k b d ɡ f θ s h ʝ ʎ ɲ t͡ʃ m n ŋ l ɾ r w j
+
+[pre]
+ḥ > h
+aa > á / _#
+aa > á / _s#
+íi > í
+úu > ú
+áa > á
+ii > i
+uu > u
+
+[map]
+a > a
+á > ˈa
+b > b
+bb > b
+c > k
+c > θ / _{F}
+ç > θ
+ch > t͡ʃ
+d > d
+e > e
+é > ˈe
+ê > ˈe
+f > f
+g > ɡ
+g > h / _{F}
+gu > ɡ / _{F}
+gu > ɡw / _[aoáó]
+gü > ɡw / _{V}
+h > h
+i > i
+i > i / #{C}_a# | #{C}_as#
+i > j / _{A} | {A}_ | {V}{C}+_u# | {V}{C}+_us#
+i > j / _[uú]{C}
+í > ˈi
+j > h
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+o > o
+ó > ˈo
+ô > ˈo
+p > p
+q > k
+qu > k / _{F}
+qu > kw / _[aoáó]
+r > ɾ
+r > r / #_ | [lns]_
+rr > r
+s > s
+s > h / _# | _{C}
+ss > s
+t > t
+u > u
+u > w / _{A} | [aeoáéó]_
+u > w / _[ií]
+ú > ˈu
+ü > u
+v > b
+w > w
+x > h
+y > ʝ
+y > j / {V}_# | {V}_{C}
+y > i / #_#
+z > θ
+z > h / _# | _{C}
+' > 0
+
+[post]
+n > m / _[bp]
+n > ŋ / _[kɡ]
+
+[stress]
+-1 / _~(h|n){K}+#
+-1 / _[jw]{K}?#
+penult
+
+[words]
+y i
+i i
+ventiunu bentiˈunu
+diehiochu djehiˈot͡ʃu
+
+[clitics]
+el la lu los las lus a al ala alas de del dela en ena enas enos nel i u que se me te le mos vus por pol pa con cona sin un una mi tu su
+
+[num]
+0: ceru
+1: unu
+2: dos
+3: tres
+4: quatru
+5: cincu
+6: seis
+7: sieti
+8: ochu
+9: nuevi
+10: diez
+11: onci
+12: doci
+13: treci
+14: catorci
+15: quinci
+16: diehiséis
+17: diehisieti
+18: diehiochu
+19: diehinuevi
+20: venti
+21: ventiunu
+22: ventidós
+23: ventitrés
+24: venti>>
+26: ventiséis
+27: venti>>
+30: trenta[ i >>]
+40: quarenta[ i >>]
+50: cincuenta[ i >>]
+60: sesenta[ i >>]
+70: setenta[ i >>]
+80: ochenta[ i >>]
+90: noventa[ i >>]
+100: cien
+101: cientu >>
+200: doscientus[ >>]
+300: trescientus[ >>]
+400: quatrucientus[ >>]
+500: quinientus[ >>]
+600: seiscientus[ >>]
+700: setecientus[ >>]
+800: ochucientus[ >>]
+900: novecientus[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: un millón[ >>]
+2000000: << millonis[ >>]
+
+[symbols]
+% = por cientu
+& = i
+
+[letters]
+// k and w are not letters of the alphabet of the OSCEC; their names are the Spanish ones
+a = a
+b = be
+c = ke
+d = de
+e = e
+f = ˈefi
+g = ɡe
+h = ˈhat͡ʃi
+i = i
+j = ˈhota
+k = ka
+l = ˈeli
+m = ˈemi
+n = ˈeni
+o = o
+p = pe
+q = ku
+r = ˈeri
+s = ˈesi
+t = te
+u = u
+v = ˈubi
+w = ˈube dˈoble
+x = ˈekih
+y = ʝe
+z = ˈθeta

@@ -1,0 +1,27 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+ge	prus mannu o uguale		CLDR 50 common/annotations/sc.xml
+times	pro		CLDR 50 common/annotations/sc.xml
+div	divisione	name of the operation	CLDR 50 common/annotations/sc.xml
+eq	uguale a		data/rules/sc.rules
+plus	prus		CLDR 50 common/annotations/sc.xml; data/rules/sc.rules
+minus	mancu		CLDR 50 common/annotations/sc.xml; data/rules/sc.rules
+percent	pro chentu		CLDR 50 common/main/sc.xml; data/rules/sc.rules
+permille	pro milli		CLDR 50 common/main/sc.xml
+degc	gradu Cèlsius|grados Cèlsius	forms: one|other	CLDR 50 common/main/sc.xml
+degf	gradu Fahrenheit|grados Fahrenheit	forms: one|other	CLDR 50 common/main/sc.xml
+deg	gradu|grados	forms: one|other	CLDR 50 common/main/sc.xml; data/rules/sc.rules
+at	chiòtzula		data/rules/sc.rules
+amp	e		CLDR 50 common/main/sc.xml; data/rules/sc.rules
+sq2	metru cuadradu|metros cuadrados	forms: one|other	CLDR 50 common/main/sc.xml
+cube	metru cùbicu|metros cùbicos	forms: one|other	CLDR 50 common/main/sc.xml
+decimal	vìrgula		data/rules/sc.rules
+thousands	.		CLDR 50 common/main/sc.xml
+date_order	dmy		CLDR 50 common/main/sc.xml
+date_form	{d} de {month}[ de su {year}]		data/dates.txt
+months	ghennàrgiu;freàrgiu;martzu;abrile;maju;làmpadas;trìulas;austu;cabudanni;santugaine;santandria;nadale		CLDR 50 common/main/sc.xml
+weekdays	lun=lunis;mar=martis;mèr=mèrcuris;giò=giòbia;che=chenàbura;sàb=sàbadu;dom=domìniga		CLDR 50 common/main/sc.xml
+abbr	a.C.=in antis de Cristu;p.C.=a pustis de Cristu	eras	CLDR 50 common/main/sc.xml
+million_abbr	bn=milliardu|milliardos;Mrd=milliardu|milliardos;M=millione|milliones;Mln=millione|milliones	forms: one|other	CLDR 50 common/main/sc.xml
+usd	dòllaru|dòllaros	forms: one|other	corrected: word after a number; data/rules/sc.rules
+eur	èuro|èuros	forms: one|other	CLDR 50 common/main/sc.xml; data/rules/sc.rules
+gbp	isterlina|isterlinas	forms: one|other	corrected: word after a number; data/rules/sc.rules

@@ -1,0 +1,101 @@
+// Bantawa (Rai; eastern Nepal, Sikkim), Devanagari as it is taught in the schools of Nepal.
+// Source: https://en.wikipedia.org/wiki/Bantawa_language (vowels and consonants with their Devanagari letters, words with IPA).
+// The dot below is the vowel ɨ: उ़ by itself, ◌़ on a consonant (छ़ना t͡sʰɨna, ब़वा bɨwa); the colon is ʔ (चा:वा t͡saʔwa).
+// Notation: अ and the vowel in a consonant letter ʌ; it is dropped at the end of a word (कोक kok, खान kʰan) and between VC and CV
+// (फेकवा, हेङमावा, in the page without a vowel there), not in the first letter of a word. ट and त are both t: the
+// page says that there is no difference in speech. आ is a (ä), ह ɦ. No stress and no tone in the source.
+// The page's other script, Kirat (Sirijunga), is not read here.
+// Numbers: the decimal words of Sikkim, the list of U. Singh in E. Chan, "Numeral Systems of the World's Languages", "Bantawa" (1 to 20 and the tens); 21 to 99 are joined
+// like 11 to 19. In Nepal most count in Nepali from
+// four on and other words are recorded. Zero is the Nepali word; from 100 on digit by digit.
+name = Bantawa
+alias = bantawa
+script = Deva
+thousands = ,
+status = unmeasured
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़
+P = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n t tʰ d dʱ n t tʰ d dʱ n p pʰ b bʱ m j r l l w s s s ɦ r r
+M = ा ि ी ु ू े ै ो ौ
+S = {M} ृ ॅ ॉ ् ़
+K = k kʰ ɡ ɡʱ ŋ t͡s t͡sʰ d͡z d͡zʱ n t tʰ d dʱ p pʰ b bʱ m j r l w s ɦ ʔ
+O = ʌ a i u e o ɨ
+N = ʌ̃ ã ĩ ũ ẽ õ ɨ̃
+
+[text]
+[‌‍] > 0
+: > ः / {letter}_{letter}
+
+[pre]
+{M}़ > ़{M}
+़[ुू] > ़
+
+[map]
+अ > ʌ
+आ > a
+इ > i
+ई > i
+उ > u
+उ़ > ɨ
+ऊ > u
+ऋ > ri
+ए > e
+ऐ > ʌi̯
+ओ > o
+औ > ʌu̯
+ा > a
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+े > e
+ै > ʌi̯
+ो > o
+ौ > ʌu̯
+़ > ɨ
+् > 0
+ः > ʔ
+ऽ > 0
+ँ > X
+ं > X
+ं > ŋ / _[कखगघङ]
+ं > n / _[चछजझतथदधनटठडढण]
+ं > m / _[पफबभम]
+{C} > {P}
+{C} > {P}A / _~{S}
+
+[post]
+A > 0 / ({O}|A|X|ː){K}_#
+// inside a word: between a written vowel with one consonant and a consonant with a written vowel
+A > 0 / ({O}|X){K}_{K}{O}
+A > ʌ
+{O}X > {N}
+X > 0
+
+[stress]
+none
+
+[num]
+0: शुन्य
+1: अक
+2: हवा
+3: सुम
+4: लु
+5: ङा
+6: तुक
+7: ए
+8: रे
+9: भौ
+10: पौ
+11: पौ >>
+20: हिचि[ >>]
+30: सुक्कि[ >>]
+40: लुक्कि[ >>]
+50: ङाक्कि[ >>]
+60: तुक्कि[ >>]
+70: एक्कि[ >>]
+80: रेक्कि[ >>]
+90: भौक्कि[ >>]
+100: =%none=

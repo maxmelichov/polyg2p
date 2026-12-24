@@ -109,8 +109,6 @@ s > z / _[bdgmnvlrz]
 ss > sː
 sc > ʃ / _{F}
 sci > ʃ / _{A}
-sc > ʃː / {V}_{F}
-sci > ʃː / {V}_{A}
 scc > ʃt͡ʃ / _{F}
 scci > ʃt͡ʃ / _{A}
 t > t
@@ -128,6 +126,9 @@ y > i
 z > z
 zz > zː
 ' > 0
+// letters that occur only in names and loanwords
+q > k
+w > w
 
 [post]
 j > 0 / _i
@@ -137,6 +138,16 @@ last (ɛː|ɔː|aː|eː|iː|uː|yː)
 -1 / _{K}+#
 -1 øː / _#
 penult
+
+[final]
+// a stressed vowel before x in the last syllable but one is long (bixo, voxe): "a parma. Regole di lettura" (Le Mani, 1996), "di norma lunghe davanti a x"
+ˈa > ˈaː / _ʒ{V}#
+ˈe > ˈeː / _ʒ{V}#
+ˈi > ˈiː / _ʒ{V}#
+ˈu > ˈuː / _ʒ{V}#
+ˈy > ˈyː / _ʒ{V}#
+ˈø > ˈøː / _ʒ{V}#
+ˈɔ > ˈɔː / _ʒ{V}#
 
 [words]
 un yŋ
@@ -236,3 +247,13 @@ $ = dòlari
 @ = ciòcciola
 ° = gràddi
 = = pægio a
+
+[units]
+// words: no source found for this language, borrowed: the Italian words in the Ligurian spelling
+km = chilòmetro, chilòmetri
+m = mêtro, mêtri
+cm = çentìmetro, çentìmetri
+mm = milìmetro, milìmetri
+kg = chillo, chilli
+g = grammo, grammi
+l = lîtro, lîtri

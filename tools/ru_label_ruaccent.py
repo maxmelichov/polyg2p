@@ -13,7 +13,7 @@ any more (src/ru.rs never asks the student about them): they are labelled for st
 
 --sentences FILE:COLUMN (tab separated, 0-based column of the text), repeatable. Needs `pip install ruaccent onnxruntime-gpu`
 (CPU works, about 20x slower). Output: OUT.jsonl (rows) and OUT.jsonl.aug (copies where the writer's ё is spelled е and
-labelled ё; append them behind the rows, so the first --heldout rows of train_ru.py are never an augmented copy).
+labelled ё; append them behind the rows; train_ru.py leaves out the copies of its first --heldout rows).
 """
 import sys, re, json, gzip, random, hashlib, unicodedata, bz2, collections
 import argparse

@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/es.tsv)
+1	Peso ≤ 40 kg	Peso menor o igual que cuarenta kilogramos	rows le
+1	La pendiente es del 25 ‰.	La pendiente es del veinticinco por mil.	rows permille
+2	Abierto 02/07-30/09	Abierto del dos de julio al treinta de septiembre	rows range_date months
+3	Llegó a las 21:10.	Llegó a las veintiuna y diez.	rows time_form
+4	La piedra pesa 3,5 kg.	La piedra pesa tres coma cinco kilogramos.	rows decimal
+5	El partido terminó 3-2.	El partido terminó tres a dos.	rows colon_score
+6	Asiento 14C	Asiento catorce ce	rows dash
+7	Pedido 20261012-0417	Pedido dos cero dos seis uno cero uno dos cero cuatro uno siete	digits one by one
+8	Mira plan_nuevo.pdf hoy.	Mira plan guion bajo nuevo punto pe de efe hoy.	rows underscore dot
+9	Añade ¾ de taza.	Añade tres cuartos de taza.	rows threequarter
+10	Murió en el 44 a. C. en Roma.	Murió en el cuarenta y cuatro antes de Cristo en Roma.	rows abbr
+11	Hay 1 °C fuera.	Hay un grado Celsius fuera.	rows degc

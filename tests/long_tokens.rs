@@ -1,10 +1,57 @@
 //! A token no language can have as a word (50,000 letters, 50,000 digits) is read in pieces: time grows with the
-//! length, not with its square, nothing panics and the output is not empty. `POLYG2P_LONG=all` adds every rule file
+//! length, not with its square (a quarter of the text is timed too), nothing panics and the output is not empty. `POLYG2P_LONG=all` adds every rule file
 //! and prints the slowest, `POLYG2P_LONG=ru,ar` takes these languages; `POLYG2P_DATA` adds the models.
 use polyg2p::{G2p, Lang};
 use std::time::Instant;
 
 const N: usize = 50_000;
+
+/// Does the time of `read` grow faster than the text? Seconds alone say little: a build without optimisation or a busy machine takes
+/// many times longer. Four times the text takes four times as long, or sixteen times where a scan stands inside a loop.
+fn squares(long: f64, mut quarter: impl FnMut() -> f64) -> bool {
+    !cfg!(debug_assertions) && long > 0.2 && long > 8.0 * (0..3).map(|_| quarter()).fold(0.0, f64::max)
+}
+
+fn seconds(read: impl Fn() -> String) -> f64 {
+    let t0 = Instant::now();
+    std::hint::black_box(read());
+    t0.elapsed().as_secs_f64()
+}
+
+/// Texts of short pieces, where something is looked for from every piece on: the rest of a sum, the word before a number, the end of a
+/// comment, the character before the spaces.
+#[test]
+fn time_is_linear_in_many_short_pieces() {
+    let g = G2p::new(None);
+    let n = if cfg!(debug_assertions) { 2_000 } else { N };
+    let many = |s: &str, n: usize| s.chars().cycle().take(n).collect::<String>();
+    // before the pieces, the piece, after them
+    let texts = [
+        ("", "1=1+", "1"), ("", "1*", "1"), ("", "1 - ", "1"), ("", "1 : 2 : ", "1"), ("", "1 / 2 / ", "1"), ("", "1 x 2 x ", "1"), ("", "1 − 2 + ", "1 = 3"),
+        ("", "5 a ", ""), ("", "±5≥3 ", ""), ("", "5 € ", ""), ("1", " 234", " €"), ("", "-½ ", ""), ("", "5. ", ""),
+        ("5 % ", " ", "5"), ("-5 $ ", " ", "-5 $"), ("b.c ", "a~", ""), ("b.c ", "-/a", ""), ("5 ", "a@", ""), ("b.c ", "กข", ""), ("see www.a.com/", "a.com/", ""),
+        ("5", "⁵", ""), ("5", "ᵗ", ""), ("<b> ", "<!--", ""), ("", "<script>", ""), ("", "<SCRIPT></SCRIPT>", ""), ("a", "\"\n", "a"),
+        ("", "(5", ""), ("", "5%-", ""), ("a", " ", "5"), ("", "A1", ""), ("", "A.B.", ""), ("", "23/09/2025 ", ""),
+    ];
+    let mut slow = Vec::new();
+    for code in ["en", "de", "es", "hu", "pl", "lt", "ru", "ar", "ar-eg", "th", "hi", "sw", "ga", "zh", "gan", "ja", "ko", "vi"] {
+        let l = Lang::parse(code).unwrap();
+        // the tables of a language are built on its first word
+        g.phonemize("a 1-2", l);
+        for (before, piece, after) in texts {
+            let read = |n: usize| {
+                let t = format!("{before}{}{after}", many(piece, n));
+                seconds(|| polyg2p::text_pass(&t, l) + &g.phonemize(&t, l))
+            };
+            let s = read(n);
+            // (twice: the first time may have loaded a table)
+            if squares(s, || read(n / 4)) && squares(read(n), || read(n / 4)) {
+                slow.push(format!("{code} {before}{piece}…: {s:.2} s"));
+            }
+        }
+    }
+    assert!(slow.is_empty(), "{slow:#?}");
+}
 
 /// Letters the language reads, in no particular order.
 fn letters(l: Lang) -> &'static str {
@@ -34,6 +81,27 @@ fn letters(l: Lang) -> &'static str {
         ("ja" | "zh" | "zh-tw" | "yue", _) => "的一是不了人我在有他这中大来上国",
         _ if l.ar_dialect().is_some() => "بتجدرزسعفقكلمنهوي",
         _ => "abdefghiklmnoprstuvz",
+    }
+}
+
+/// Signs inside a long token: every place that may start an address or a weekday is looked at in bounded time.
+#[test]
+fn time_is_linear_with_signs_in_a_long_token() {
+    let g = G2p::new(None);
+    let n = if cfg!(debug_assertions) { 5_000 } else { N };
+    let kana = "あ".repeat(n) + " 3-4";
+    let han = "国".repeat(n) + " 3-4";
+    let address = format!("see x.y {}", "a:".repeat(n / 2));
+    let query = format!("see x.y {}", "a=".repeat(n / 2));
+    for code in ["de", "vi", "es", "ja"] {
+        let l = Lang::parse(code).unwrap();
+        g.phonemize("a 1-2", l);
+        for (what, t) in [("kana", &kana), ("han", &han), ("colons", &address), ("equals", &query)] {
+            let t0 = Instant::now();
+            polyg2p::text_pass_digits(t, l);
+            let s = t0.elapsed().as_secs_f64();
+            assert!(cfg!(debug_assertions) || s < 1.0, "{code} {what}: {s:.2} s");
+        }
     }
 }
 
@@ -80,7 +148,12 @@ fn time_is_linear_in_the_length_of_a_token() {
             if all && s > 0.1 {
                 eprintln!("{} {what} {s:.2}", l.code());
             }
-            if s > limit {
+            // (another text than the first quarter, whose words are remembered)
+            let quarter = || {
+                let part: String = t.chars().skip(1 + next() % 100).take(n / 4).collect();
+                seconds(|| g.phonemize(&part, l))
+            };
+            if s > limit && squares(s, quarter) {
                 slow.push(format!("{} {what}: {s:.2} s", l.code()));
             }
             let read = match what {

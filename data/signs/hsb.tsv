@@ -1,0 +1,39 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plus a minus		CLDR 50 common/annotations/hsb.xml
+ge	wjetše hač abo jenak wulke		CLDR 50 common/annotations/hsb.xml
+le	mjeńše hač abo jenak wulke		CLDR 50 common/annotations/hsb.xml
+gt	wjetše hač		CLDR 50 common/annotations/hsb.xml
+lt	mjeńše hač		CLDR 50 common/annotations/hsb.xml
+ne	unknown	name of the sign or unclear: znak njerunosće	CLDR 50 common/annotations/hsb.xml
+approx	přibližnje		CLDR 50 common/annotations/hsb.xml
+times	króć		CLDR 50 common/annotations/hsb.xml; data/rules/hsb.rules
+div	přez		CLDR 50 common/annotations/hsb.xml
+eq	je runja	CLDR: runja	data/rules/hsb.rules
+plus	plus		CLDR 50 common/annotations/hsb.xml; data/rules/hsb.rules
+minus	minus		CLDR 50 common/annotations/hsb.xml; data/rules/hsb.rules
+hash	čisło		CLDR 50 common/annotations/hsb.xml
+percent	procent|procentaj|procenty|procentow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml; data/rules/hsb.rules
+permille	promil|promilej|promile|promilow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+degc	stopjeń Celsiusa|stopnjej Celsiusa|stopnje Celsiusa|stopnjow Celsiusa	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+degf	stopjeń Fahrenheita|stopnjej Fahrenheita|stopnje Fahrenheita|stopnjow Fahrenheita	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+deg	stopjeń|stopnjej|stopnje|stopnjow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml; data/rules/hsb.rules
+at	et		CLDR 50 common/annotations/hsb.xml
+amp	a		CLDR 50 common/main/hsb.xml; data/rules/hsb.rules
+slash	nakósna smužka		CLDR 50 common/annotations/hsb.xml
+underscore	delnja smužka		CLDR 50 common/annotations/hsb.xml
+dot	dypk		CLDR 50 common/annotations/hsb.xml
+range	do		data/rules/hsb.rules
+sq2	kwadratny meter|kwadratnej metraj|kwadratne metry|kwadratnych metrow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+cube	kubikny meter|kubiknej metraj|kubikne metry|kubiknych metrow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+decimal	koma		data/rules/hsb.rules
+thousands	.		CLDR 50 common/main/hsb.xml
+date_order	dmy		CLDR 50 common/main/hsb.xml
+date_form	{day_ord} {month}[ {year}]	day as an ordinal (a period in the pattern); the file has no ordinals: the day is said as the plain number	data/dates.txt
+months	januara;februara;měrca;apryla;meje;junija;julija;awgusta;septembra;oktobra;nowembra;decembra		CLDR 50 common/main/hsb.xml
+weekdays	pón|pó=póndźela;wut|wu=wutora;srj|sr=srjeda;štw|št=štwórtk;pja|pj=pjatk;sob|so=sobota;nje|nj=njedźela		CLDR 50 common/main/hsb.xml
+duration_form	{h} hodźinow {m} minutow	hour forms: one|two|few|other hodźina|hodźinje|hodźiny|hodźinow; minute forms: one|two|few|other minuta|minuće|minuty|minutow	CLDR 50 common/main/hsb.xml
+abbr	př.Chr.n.=před Chrystowym narodźenjom;po Chr.n.=po Chrystowym narodźenju	eras	CLDR 50 common/main/hsb.xml
+million_abbr	bn=miliarda|miliardźe|miliardy|miliardow;mrd=miliarda|miliardźe|miliardy|miliardow;M=milion|milionaj|miliony|milionow;mio=milion|milionaj|miliony|milionow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml
+usd	dolar|dolaraj|dolary|dolarow	forms: one|two|few|other; CLDR has them with ameriski	corrected: word after a number; CLDR 50 common/main/hsb.xml
+eur	euro|euraj|eura|eurow	forms: one|two|few|other	CLDR 50 common/main/hsb.xml; data/rules/hsb.rules
+gbp	punt|puntaj|punty|puntow	forms: one|two|few|other; CLDR has them with britiski	corrected: word after a number; CLDR 50 common/main/hsb.xml

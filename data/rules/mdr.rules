@@ -1,0 +1,165 @@
+// Mandar (basa Mandar), Latin spelling of the 1975 workshop on the regional languages of South Sulawesi, with q for the glottal stop.
+// Source: "Kamus Bahasa Mandar-Indonesia" (A. Muthalib, Pusat Pembinaan dan Pengembangan Bahasa), introduction, part I: sounds, spelling, how to say
+// it, stress; the number words are entries of the dictionary.
+// e is the e of Indonesian enak, sate; there is no ə. Double consonants are long. Between two vowels b d g j are fricatives: v, ð (the book: "between d
+// and r"), ɣ, ʝ. Stress on the penult, also with affixes; on the last syllable in amessa, arrua, arabaq and in verbs with the ending -i written on
+// (alai "keep"), which the spelling does not show and the file does not do. A last ng is taken into the first consonant of the next word (diang toqo
+// diattoqo); this is written within a word only. f, v, x, z stand in loans: the Indonesian values.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Mandar
+alias = mandar mdr-id
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u á é í ó ú
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+q > ʔ
+r > r
+s > s
+t > t
+v > f
+w > w
+x > k s
+y > j
+z > z
+ʼ > ʔ
+- > 0
+nn > nː
+ngng > ŋː
+nyny > ɲː
+nng > ŋː
+nny > ɲː
+bb > b b
+cc > cː
+dd > d d
+gg > ɡ ɡ
+hh > hː
+jj > ɟ ɟ
+kk > kː
+ll > lː
+mm > mː
+pp > pː
+rr > rː
+ss > sː
+tt > tː
+ww > w w
+yy > j j
+b > v / {V}_{V}
+d > ð / {V}_{V}
+g > ɣ / {V}_{V}
+j > ʝ / {V}_{V}
+n > ŋ / _k | _g
+n > ɲ / _c | _j
+ngb > m b
+ngp > pː
+ngd > n d
+ngt > tː
+ngc > cː
+ngk > kː
+ngj > ɲ ɟ
+ngs > sː
+
+[stress]
+penult
+
+[words]
+amessa amesːˈa
+arrua arːuˈa
+arabaq arabˈaʔ
+
+[num]
+// 11 and up as sappulo pitu 17; hundreds with ngatus (sangatus, duangatus, patangatus, limangatus, pitungatus) and thousands with lessorang as in the
+// dictionary's examples; 300 and 600, 800, 900 follow them. The book gives no word for 0.
+1: mesa
+2: daqdua
+3: tallu
+4: appeq
+5: lima
+6: annang
+7: pitu
+8: arrua
+9: amessa
+10: sappulo[ >>]
+20: duappulo[ >>]
+30: talluppulo[ >>]
+40: patappulo[ >>]
+50: limappulo[ >>]
+60: annappulo[ >>]
+70: pituppulo[ >>]
+80: arrua pulona[ >>]
+90: amessa pulona[ >>]
+100: sangatus[ >>]
+200: <%c<ngatus[ >>]
+1000: sallessorang[ >>]
+2000: <%c< lessorang[ >>]
+1000000: mesa juta[ >>]
+2000000: << juta[ >>]
+%c
+1: sa
+2: dua
+3: tallu
+4: pata
+5: lima
+6: anna
+7: pitu
+8: arrua
+9: amessa
+10: =%main=
+
+[letters]
+a = a
+b = be
+c = ce
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = ɟe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

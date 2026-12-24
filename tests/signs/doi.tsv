@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/doi.tsv; number words: data/rules/doi.rules)
+1	25%	पंʼजी प्रतिशत	rows percent
+1	8%	अट्ठ प्रतिशत	rows percent
+1	−12 °C	ऋण बारां डिग्री सेल्सियस	rows minus degc
+1	3 & 5	त्रै ते पंज	rows amp
+2	15/03/2026	पंदरां मार्च दो ज्हार छब्बी	rows date_order date_form months
+2	Date: 25/12	Date: पंʼजी दिसंबर	rows date_order date_form months
+2	18/01	ठारां जनवरी	rows date_order date_form months
+2	20/07/1998	बीह् जुलाई इक ज्हार नौ सौ ठानुए	rows date_order date_form months
+4	3.5	त्रै दशमलव पंज	rows decimal
+4	12.7	बारां दशमलव सत्त	rows decimal
+9	5 €	पंज यूरो	rows eur
+9	20 €	बीह् यूरो	rows eur

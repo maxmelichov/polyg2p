@@ -39,6 +39,7 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
         Lang::Kn => &KN,
         Lang::Ml => &ML,
         Lang::Pa => &PA,
+        Lang::Si => &SI,
         Lang::Ne => &NE,
         Lang::Am => &AM,
         Lang::Sw => &SW,
@@ -49,6 +50,10 @@ pub(super) fn lang(l: Lang) -> Option<&'static UnitLang> {
         Lang::Rw => &RW,
         Lang::Sn => &SN,
         Lang::Ti => &TI,
+        Lang::Th => &TH,
+        Lang::Lo => &LO,
+        Lang::Km => &KM,
+        Lang::My => &MY,
         _ => return None,
     })
 }
@@ -118,6 +123,15 @@ const HI: UnitLang = UnitLang {
         "ft=फ़ुट",
         "h=घंटा,घंटे",
         "s=सेकंड",
+        // (tools/cldr_unit_rows.py)
+        "dl=डेसीलीटर,डेसीलीटर",
+        "t=टन,टन",
+        "bar=बार,बार",
+        "mbar=मिलीबार,मिलीबार",
+        "hPa=हेक्टोपास्कल,हेक्टोपास्कल",
+        "kbit=किलोबिट,किलोबिट",
+        "Mbit=मेगाबिट,मेगाबिट",
+        "Gbit=गीगाबिट,गीगाबिट",
     ],
     range: "से",
     times: "गुणा",
@@ -127,6 +141,11 @@ const HI: UnitLang = UnitLang {
 /// Indonesian: no plural after a number. `km kg cm mm` agree with the abbreviation list in `id.rs`.
 const ID: UnitLang = UnitLang {
     units: &[
+        "°C=derajat Celsius",
+        "kB=kilobait",
+        "MB=megabait",
+        "GB=gigabait",
+        "TB=terabait",
         "km/jam=kilometer per jam",
         "km/h=kilometer per jam",
         "m/s=meter per detik",
@@ -170,6 +189,18 @@ const ID: UnitLang = UnitLang {
         "s=detik",
         "V=volt",
         "W=watt",
+        // (tools/cldr_unit_rows.py)
+        "dl=desiliter",
+        "µg=mikrogram",
+        "t=ton",
+        "ms=milidetik",
+        "kJ=kilojoule",
+        "bar=bar",
+        "mbar=milibar",
+        "hPa=hektopascal",
+        "kbit=kilobit",
+        "Mbit=megabit",
+        "Gbit=gigabit",
     ],
     range: "sampai",
     times: "kali",
@@ -179,6 +210,10 @@ const ID: UnitLang = UnitLang {
 /// Malay: no plural after a number; `sejam` for "per hour", `padu` for cubic, `minit` for minutes.
 const MS: UnitLang = UnitLang {
     units: &[
+        "m/s=meter sesaat",
+        "°C=darjah Celsius",
+        "kB=kilobait",
+        "TB=terabait",
         "km/j=kilometer sejam",
         "km/h=kilometer sejam",
         "km=kilometer",
@@ -215,6 +250,18 @@ const MS: UnitLang = UnitLang {
         "W=watt",
         "MB=megabait",
         "GB=gigabait",
+        // (tools/cldr_unit_rows.py)
+        "dl=desiliter",
+        "µg=mikrogram",
+        "t=tan",
+        "ms=milisaat",
+        "kJ=kilojoule",
+        "bar=bar",
+        "mbar=milibar",
+        "hPa=hektopascal",
+        "kbit=kilobit",
+        "Mbit=megabit",
+        "Gbit=gigabit",
     ],
     range: "hingga",
     times: "darab",
@@ -261,6 +308,26 @@ const VI: UnitLang = UnitLang {
         "s=giây",
         "V=vôn",
         "W=oát",
+        // (tools/cldr_unit_rows.py)
+        "dl=đề-xi-lít",
+        "µg=mi-crô-gam",
+        "t=tấn",
+        "ms=mi-li-giây",
+        "kHz=ki-lô-héc",
+        "MHz=mê-ga-héc",
+        "GHz=gi-ga-héc",
+        "kB=ki-lô-bai",
+        "MB=mê-ga-bai",
+        "GB=gi-ga-bai",
+        "TB=tê-ra-bai",
+        "kJ=ki-lô-jun",
+        "bar=ba",
+        "mbar=mi-li-ba",
+        "hPa=héc-tô-pát-can",
+        "dB=đề-xi-ben",
+        "kbit=ki-lô-bít",
+        "Mbit=mê-ga-bít",
+        "Gbit=gi-ga-bít",
     ],
     range: "đến",
     times: "nhân",
@@ -324,6 +391,16 @@ const KO: UnitLang = UnitLang {
         "MB=메가바이트",
         "GB=기가바이트",
         "TB=테라바이트",
+        // (tools/cldr_unit_rows.py)
+        "dl=데시리터",
+        "h=시간",
+        "bar=바",
+        "mbar=밀리바",
+        "Mbit/s=초당 {} 메가비트",
+        "m/s=초속 {} 미터",
+        "kbit=킬로비트",
+        "Mbit=메가비트",
+        "Gbit=기가비트",
     ],
     range: "-에서",
     times: "곱하기",
@@ -333,6 +410,7 @@ const KO: UnitLang = UnitLang {
 /// Bengali: the noun does not change after a number.
 const BN: UnitLang = UnitLang {
     units: &[
+        "kWh=কিলোওয়াট ঘন্টা",
         "km/h=কিলোমিটার প্রতি ঘণ্টা",
         "m/s=মিটার প্রতি সেকেন্ড",
         "km=কিলোমিটার",
@@ -384,6 +462,12 @@ const BN: UnitLang = UnitLang {
 /// Tamil: the singular is usual after a numeral with measure words.
 const TA: UnitLang = UnitLang {
     units: &[
+        "kB=கிலோபைட்கள்",
+        "MB=மெகாபைட்கள்",
+        "GB=கிகாபைட்கள்",
+        "TB=டெராபைட்கள்",
+        "kWh=கிலோவாட் மணிநேரம்",
+        "km/h=மணிக்கு {} கிலோமீட்டர்",
         "km=கிலோமீட்டர்",
         "கிமீ=கிலோமீட்டர்",
         "m=மீட்டர்",
@@ -421,6 +505,13 @@ const TA: UnitLang = UnitLang {
 /// Telugu: singular after 1, plural after every other number (`ఒక కిలోమీటరు`, `ఐదు కిలోమీటర్లు`).
 const TE: UnitLang = UnitLang {
     units: &[
+        "km/h=గంటకు {} కిలోమీటరు,గంటకు {} కిలోమీటర్లు",
+        "m/s=సెకనుకు {} మీటరు,సెకనుకు {} మీటర్లు",
+        "kB=కిలోబైట్,కిలోబైట్లు",
+        "MB=మెగాబైట్,మెగాబైట్లు",
+        "GB=గిగాబైట్,గిగాబైట్లు",
+        "TB=టెరాబైట్,టెరాబైట్లు",
+        "kWh=కిలోవాట్ గంట,కిలోవాట్ గంటలు",
         "km=కిలోమీటరు,కిలోమీటర్లు",
         "కిమీ=కిలోమీటరు,కిలోమీటర్లు",
         "m=మీటరు,మీటర్లు",
@@ -454,6 +545,13 @@ const TE: UnitLang = UnitLang {
 /// Marathi: masculine loan nouns do not change after a number; the neuter `मिनिट` does (`एक मिनिट`, `पाच मिनिटे`).
 const MR: UnitLang = UnitLang {
     units: &[
+        "km/h=किलोमीटर प्रति तास",
+        "m/s=मीटर प्रति सेकंद",
+        "kB=किलोबाइट",
+        "MB=मेगाबाइट",
+        "GB=गिगाबाइट",
+        "TB=टेराबाइट,टेराबाइट्स",
+        "kWh=किलोवॉट तास",
         "km=किलोमीटर",
         "किमी=किलोमीटर",
         "m=मीटर",
@@ -492,6 +590,13 @@ const MR: UnitLang = UnitLang {
 /// Gujarati: loan measure nouns do not change after a number.
 const GU: UnitLang = UnitLang {
     units: &[
+        "km/h=કિલોમીટર પ્રતિ કલાક",
+        "m/s=મીટર પ્રતિ સેકન્ડ",
+        "kB=કિલોબાઇટ",
+        "MB=મેગાબાઇટ",
+        "GB=ગીગાબાઇટ",
+        "TB=ટેરાબાઇટ",
+        "kWh=કિલોવૉટ કલાક",
         "km=કિલોમીટર",
         "કિમી=કિલોમીટર",
         "m=મીટર",
@@ -530,6 +635,13 @@ const GU: UnitLang = UnitLang {
 /// numeral (`ಐದರಿಂದ ಹತ್ತು`).
 const KN: UnitLang = UnitLang {
     units: &[
+        "km/h=ಕಿಲೋಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಗಂಟೆಗೆ",
+        "m/s=ಮೀಟರ್‌ಗಳು ಪ್ರತಿ ಸೆಕೆಂಡ್‌ಗೆ",
+        "kB=ಕಿಲೋಬೈಟ್‌ಗಳು",
+        "MB=ಮೆಗಾಬೈಟ್‌ಗಳು",
+        "GB=ಗಿಗಾಬೈಟ್‌ಗಳು",
+        "TB=ಟೆರಾಬೈಟ್‌ಗಳು",
+        "kWh=ಕಿಲೋವ್ಯಾಟ್‌ ಗಂಟೆಗಳು",
         "km=ಕಿಲೋಮೀಟರ್",
         "ಕಿಮೀ=ಕಿಲೋಮೀಟರ್",
         "m=ಮೀಟರ್",
@@ -567,6 +679,11 @@ const KN: UnitLang = UnitLang {
 /// (`അഞ്ച് മുതൽ പത്ത് കിലോമീറ്റർ വരെ`).
 const ML: UnitLang = UnitLang {
     units: &[
+        "kB=കിലോബൈറ്റ്",
+        "MB=മെഗാബൈറ്റ്",
+        "GB=ഗിഗാബൈറ്റ്",
+        "TB=ടെറാബൈറ്റ്",
+        "km/h=മണിക്കൂറിൽ {} കിലോമീറ്റർ",
         "km=കിലോമീറ്റർ",
         "കിമീ=കിലോമീറ്റർ",
         "m=മീറ്റർ",
@@ -602,6 +719,12 @@ const ML: UnitLang = UnitLang {
 /// Punjabi (Gurmukhi): loan measure nouns do not change after a number; `ਘੰਟਾ` does (`ਇੱਕ ਘੰਟਾ`, `ਪੰਜ ਘੰਟੇ`).
 const PA: UnitLang = UnitLang {
     units: &[
+        "m/s=ਮੀਟਰ ਪ੍ਰਤਿ ਸਕਿੰਟ",
+        "kB=ਕਿਲੋਬਾਇਟ",
+        "MB=ਮੈਗਾਬਾਇਟ",
+        "GB=ਗੀਗਾਬਾਇਟ",
+        "TB=ਟੈਰਾਬਾਇਟ",
+        "kWh=ਕਿਲੋਵਾਟ ਘੰਟਾ,ਕਿਲੋਵਾਟ ਘੰਟੇ",
         "km/h=ਕਿਲੋਮੀਟਰ ਪ੍ਰਤੀ ਘੰਟਾ",
         "km=ਕਿਲੋਮੀਟਰ",
         "ਕਿਮੀ=ਕਿਲੋਮੀਟਰ",
@@ -638,6 +761,12 @@ const PA: UnitLang = UnitLang {
 /// Nepali: the noun does not change after a number.
 const NE: UnitLang = UnitLang {
     units: &[
+        "m/s=मिटर प्रति सेकेण्ड",
+        "kB=किलोबाइट",
+        "MB=मेगाबाइट",
+        "GB=गिगाबाइट",
+        "TB=टेराबाइट",
+        "kWh=किलोवाट घण्टा",
         "km/h=किलोमिटर प्रतिघण्टा",
         "km=किलोमिटर",
         "किमि=किलोमिटर",
@@ -678,6 +807,7 @@ const NE: UnitLang = UnitLang {
 /// listed here is silent after its number.
 const AM: UnitLang = UnitLang {
     units: &[
+        "m/s=ሜትር በሰከንድ",
         "km=ኪሎ ሜትር",
         "ኪሜ=ኪሎ ሜትር",
         "m=ሜትር",
@@ -730,10 +860,37 @@ const AM: UnitLang = UnitLang {
     form: invariant,
 };
 
+/// Sinhala (unit first), names and order of the CLDR (common/main/si.xml).
+const SI: UnitLang = UnitLang {
+    units: &[
+        "°C=සෙල්සියස් අංශක",
+        "km/h=පැයට කිලෝමීටර්",
+        "km=කිලෝමීටර්",
+        "m=මීටර්",
+        "cm=සෙන්ටිමීටර්",
+        "mm=මිලිමීටර්",
+        "kg=කිලෝග්\u{200D}රෑම්",
+        "g=ග්\u{200D}රෑම්",
+        "mg=මිලිග්\u{200D}රෑම්",
+        "l=ලීටර්",
+        "L=ලීටර්",
+        "ml=මිලිලීටර්",
+        "mL=මිලිලීටර්",
+    ],
+    range: "",
+    times: "",
+    form: invariant,
+};
+
 /// Swahili (unit first): class 9/10 loan nouns, the same after every number. No `h` (`saa mbili` is eight o'clock),
 /// no range word (`kilomita tano hadi kumi` has the unit in front of both numbers).
 const SW: UnitLang = UnitLang {
     units: &[
+        "m/s=mita {} kwa sekunde",
+        "°C=nyuzi za selsiasi",
+        "MB=megabaiti",
+        "GB=gigabaiti",
+        "kWh=kilowati {} kwa saa",
         "km/h=kilomita kwa saa",
         "km=kilomita",
         "m=mita",
@@ -769,6 +926,8 @@ const SW: UnitLang = UnitLang {
 /// (`kilomita biyar zuwa goma`).
 const HA: UnitLang = UnitLang {
     units: &[
+        "m/s=mitoci {} a daƙiƙa",
+        "°C=digiri Selsiyas",
         "km/h=kilomita a awa",
         "km=kilomita",
         "m=mita",
@@ -830,8 +989,10 @@ const ZU: UnitLang = UnitLang {
         "h=amahora",
         "min=imizuzu",
         "s=imizuzwana",
-        "km²=amakhilomitha skwele",
-        "m²=amamitha skwele",
+        // Department of Basic Education, isiZulu mathematics glossary, "area": amaskwesentimetha, amaskwekhilomitha
+        "km²=amaskwekhilomitha",
+        "m²=amaskwemitha",
+        "cm²=amaskwesentimitha",
     ],
     range: "kuya ku",
     times: "",
@@ -852,6 +1013,10 @@ const XH: UnitLang = UnitLang {
         "h=iiyure",
         "min=imizuzu",
         "s=imizuzwana",
+        // Department of Basic Education, mathematics glossary, "area": izikwere zeesentimitha, zeemitha, zeekhilomitha
+        "km²=izikwere zeekhilomitha",
+        "m²=izikwere zeemitha",
+        "cm²=izikwere zeesentimitha",
     ],
     range: "ukuya ku",
     times: "",
@@ -917,6 +1082,139 @@ const TI: UnitLang = UnitLang {
         "m²=ትርብዒት ሜተር",
         "km²=ትርብዒት ኪሎ ሜተር",
         "°C=ዲግሪ ሰንቲግሬድ",
+    ],
+    range: "",
+    times: "",
+    form: invariant,
+};
+
+/// Thai: the long forms of the Unicode CLDR.
+const TH: UnitLang = UnitLang {
+    units: &[
+        "km/h=กิโลเมตรต่อชั่วโมง",
+        "m/s=เมตรต่อวินาที",
+        "km=กิโลเมตร",
+        "m=เมตร",
+        "cm=เซนติเมตร",
+        "mm=มิลลิเมตร",
+        "kg=กิโลกรัม",
+        "g=กรัม",
+        "mg=มิลลิกรัม",
+        "l=ลิตร",
+        "L=ลิตร",
+        "ml=มิลลิลิตร",
+        "mL=มิลลิลิตร",
+        "m²=ตารางเมตร",
+        "km²=ตารางกิโลเมตร",
+        "m³=ลูกบาศก์เมตร",
+        "kW=กิโลวัตต์",
+        "MW=เมกะวัตต์",
+        "Hz=เฮิรตซ์",
+        "kHz=กิโลเฮิรตซ์",
+        "MHz=เมกะเฮิรตซ์",
+        "GHz=กิกะเฮิรตซ์",
+        "MB=เมกะไบต์",
+        "GB=กิกะไบต์",
+        "TB=เทราไบต์",
+        "°C=องศาเซลเซียส",
+    ],
+    range: "",
+    times: "",
+    form: invariant,
+};
+
+/// Lao: the long forms of the Unicode CLDR.
+const LO: UnitLang = UnitLang {
+    units: &[
+        "km/h=ກິໂລແມັດຕໍ່ຊົ່ວໂມງ",
+        "m/s=ແມັດຕໍ່ວິນາທີ",
+        "km=ກິໂລແມັດ",
+        "m=ແມັດ",
+        "cm=ຊັງຕີແມັດ",
+        "mm=ມິນລິແມັດ",
+        "kg=ກິໂລ ກຣາມ",
+        "g=ກຣາມ",
+        "mg=ມິນລີ ກຣາມ",
+        "l=ລິດ",
+        "L=ລິດ",
+        "ml=ມິນລີລິດ",
+        "mL=ມິນລີລິດ",
+        "m²=ຕາແມັດ",
+        "km²=ກິໂລຕາແມັດ",
+        "m³=ແມັດກ້ອນ",
+        "ha=ເຮັກຕາ",
+        "kW=ກິໂລວັດ",
+        "MW=ເມກາວັດ",
+    ],
+    range: "",
+    times: "",
+    form: invariant,
+};
+
+/// Khmer: the long forms of the Unicode CLDR.
+const KM: UnitLang = UnitLang {
+    units: &[
+        "km/h=គីឡូម៉ែត្រ ក្នុង មួយ ម៉ោង",
+        "m/s=ម៉ែត្រ ក្នុង មួយ វិនាទី",
+        "km=គីឡូម៉ែត្រ",
+        "m=ម៉ែត្រ",
+        "cm=សង់ទីម៉ែត្រ",
+        "kg=គីឡូក្រាម",
+        "g=ក្រាម",
+        "mg=មិល្លីក្រាម",
+        "l=លីត្រ",
+        "L=លីត្រ",
+        "ml=មិល្លីលីត្រ",
+        "mL=មិល្លីលីត្រ",
+        "m²=ម៉ែត្រ ការ៉េ",
+        "km²=គីឡូម៉ែត្រ ការ៉េ",
+        "m³=ម៉ែត្រ គូប",
+        "ha=ហិកតា",
+        "kW=គីឡូវ៉ាត់",
+        "MW=មេកាវ៉ាត់",
+        "Hz=ហឺត",
+        "kHz=គីឡូហឺត",
+        "GHz=ជីកាហឺត",
+        "MB=មេកាបៃ",
+        "GB=ជីកាបៃ",
+        "TB=តេរ៉ាបៃ",
+        "°C=អង្សាសេ",
+    ],
+    range: "",
+    times: "",
+    form: invariant,
+};
+
+/// Burmese: the long forms of the Unicode CLDR.
+const MY: UnitLang = UnitLang {
+    units: &[
+        "km/h=တစ်နာရီလျှင် {} ကီလိုမီတာ",
+        "m/s=တစ်စက္ကန့်လျှင် {} မီတာ",
+        "km=ကီလိုမီတာ",
+        "m=မီတာ",
+        "cm=စင်တီမီတာ",
+        "mm=မီလီမီတာ",
+        "kg=ကီလိုဂရမ်",
+        "g=ဂရမ်",
+        "mg=မီလီဂရမ်",
+        "l=လီတာ",
+        "L=လီတာ",
+        "ml=မီလီလီတာ",
+        "mL=မီလီလီတာ",
+        "m²=စတုရန်းမီတာ",
+        "km²=စတုရန်းကီလိုမီတာ",
+        "m³=ကုဗမီတာ",
+        "ha=ဟက်တာ",
+        "kW=ကီလိုဝပ်",
+        "MW=မီဂါဝပ်",
+        "Hz=ဟတ်ဇ်",
+        "kHz=ကီလိုဟတ်ဇ်",
+        "MHz=မီဂါဟတ်ဇ်",
+        "GHz=ဂီဂါဟတ်ဇ်",
+        "MB=မီဂါဘိုက်",
+        "GB=ဂစ်ဂါဘိုက်",
+        "TB=တယ်ရာဘိုက်",
+        "°C=ဒီဂရီ စင်တီဂရိတ်",
     ],
     range: "",
     times: "",

@@ -1,0 +1,37 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	goşmak aýyrmak		CLDR 50 common/annotations/tk.xml
+ge	uludyr ýa-da deňdir		CLDR 50 common/annotations/tk.xml
+le	kiçidir ýa-da deňdir		CLDR 50 common/annotations/tk.xml
+gt	uludyr		CLDR 50 common/annotations/tk.xml
+lt	kiçidir		CLDR 50 common/annotations/tk.xml
+ne	deň däldir		CLDR 50 common/annotations/tk.xml
+approx	takmynan deňdir		CLDR 50 common/annotations/tk.xml
+times	köpeltmek	name of the operation	CLDR 50 common/annotations/tk.xml
+div	bölmek	name of the operation	CLDR 50 common/annotations/tk.xml
+eq	deň	CLDR: deňdir	data/rules/tk.rules
+plus	goşmak		CLDR 50 common/annotations/tk.xml; data/rules/tk.rules
+minus	minus		CLDR 50 common/annotations/tk.xml; data/rules/tk.rules
+hash	belgi		data/rules/tk.rules
+percent	göterim		CLDR 50 common/main/tk.xml; data/rules/tk.rules
+permille	promille		CLDR 50 common/main/tk.xml
+degc	Selsiý gradusy		CLDR 50 common/main/tk.xml
+degf	Farengeýt gradusy		CLDR 50 common/main/tk.xml
+deg	gradus	CLDR: dereje	data/rules/tk.rules
+at	itjagaz		CLDR 50 common/annotations/tk.xml
+amp	we		CLDR 50 common/main/tk.xml; data/rules/tk.rules
+slash	ýapgyt çyzyk		CLDR 50 common/annotations/tk.xml
+underscore	aşaky çyzyk		CLDR 50 common/annotations/tk.xml
+dot	nokat		CLDR 50 common/annotations/tk.xml
+sq2	inedördül metr		CLDR 50 common/main/tk.xml
+cube	kub metr		CLDR 50 common/main/tk.xml
+decimal	bitin		data/rules/tk.rules
+date_order	dmy		CLDR 50 common/main/tk.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	ýanwar;fewral;mart;aprel;maý;iýun;iýul;awgust;sentýabr;oktýabr;noýabr;dekabr		CLDR 50 common/main/tk.xml
+weekdays	duş|db=duşenbe;siş|sb=sişenbe;çar|çb=çarşenbe;pen|pb=penşenbe;ann|an=anna;şen|şb=şenbe;ýek|ýb=ýekşenbe		CLDR 50 common/main/tk.xml
+duration_form	{h} sagat {m} minut		CLDR 50 common/main/tk.xml
+abbr	B.e.öň=Isadan öň;B.e.=Isadan soň	eras	CLDR 50 common/main/tk.xml
+million_abbr	bn=milliard;mlrd=milliard;M=million;mln=million		CLDR 50 common/main/tk.xml
+usd	dollar		data/rules/tk.rules
+eur	ýewro		CLDR 50 common/main/tk.xml; data/rules/tk.rules
+gbp	funt	CLDR: britan funt sterlingi	data/rules/tk.rules

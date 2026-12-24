@@ -1,0 +1,35 @@
+# type	input	expected text	source
+1	−12 °C	மைனஸ் பன்னிரண்டு டிகிரி செல்சியஸ்	tawiki "மைனஸ் 80 செல்சியஸ்"; CLDR units
+1	≥ 18	பதினெட்டை விட அதிகம் அல்லது சமம்	CLDR annotation
+1	< 10	பத்தை விடக் குறைவு	CLDR annotation இதைவிடக் குறைவாக
+1	#7	எண் ஏழு	tawiki "அறை எண் 305"
+1	5 ‰	ஆயிரத்தில் ஐந்து	tawiki "ஆயிரத்தில் ஒன்றுக்கும்"
+1	5 °F	ஐந்து டிகிரி ஃபாரன்ஹீட்	CLDR units
+2	23/09	இருபத்து மூன்று செப்டம்பர்	CLDR dates ta
+2	2026-12-01	ஒன்று டிசம்பர் இரண்டாயிரத்து இருபத்தாறு	CLDR dates ta
+2	15/09/2026	பதினைந்து செப்டம்பர் இரண்டாயிரத்து இருபத்தாறு	CLDR dates ta
+2	01/07-30/09	ஒன்று ஜூலை முதல் முப்பது செப்டம்பர் வரை	tawiki "985 முதல் 1070 வரை"; CLDR dates ta
+3	19:30	பத்தொன்பது மணி முப்பது நிமிடம்	tawiki "21 மணி 36 நிமிடங்களின்"
+3	8:00	எட்டு மணி	tawiki "21 மணி 36"
+3	15:00-18:00	பதினைந்து மணி முதல் பதினெட்டு மணி வரை	tawiki "985 முதல் 1070 வரை"; tawiki "21 மணி 36"
+4	v2.4.1	v இரண்டு புள்ளி நான்கு புள்ளி ஒன்று	program
+4	3.5	மூன்று புள்ளி ஐந்து	program
+4	3.10.2	மூன்று புள்ளி பத்து புள்ளி இரண்டு	program
+5	12-18	பன்னிரண்டு முதல் பதினெட்டு வரை	tawiki "985 முதல் 1070 வரை"
+5	3 m × 4 m	மூன்று மீட்டர் பெருக்கல் நான்கு மீட்டர்	CLDR annotation; CLDR units (metre)
+6	B12	B பன்னிரண்டு	number words of the program; letters stay
+6	AB-0471-Z	AB பூஜ்ஜியம் நான்கு ஏழு ஒன்று Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	பூஜ்ஜியம் ஏழு ஏழு பூஜ்ஜியம் பூஜ்ஜியம் ஒன்பது பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று இரண்டு மூன்று	digit by digit; digit words of the program
+7	020 7946 0018	பூஜ்ஜியம் இரண்டு பூஜ்ஜியம் ஏழு ஒன்பது நான்கு ஆறு பூஜ்ஜியம் பூஜ்ஜியம் ஒன்று எட்டு	digit by digit; digit words of the program
+8	deploy.sh	deploy புள்ளி SH	program
+8	/var/log/app	சாய்கோடு var சாய்கோடு log சாய்கோடு app	tawiki "சாய்கோடு (/)"; CLDR annotation
+8	report_final.pdf	report அடிக்கோடு final புள்ளி pdf	tawiki "அடிக்கோடு (_)"; program
+9	€3.5bn	மூன்று புள்ளி ஐந்து பில்லியன் யூரோக்கள்	CLDR numbers ta (long); CLDR currencies (euro)
+9	$1.5M	ஒன்று புள்ளி ஐந்து மில்லியன் டாலர்	CLDR numbers ta (long); currency word of the program
+9	¾	முக்கால்	program
+9	½	அரை	program
+10	கி.மு.	கிறிஸ்துவுக்கு முன்	CLDR eras ta (கிறிஸ்துவுக்கு முன்), units ta; the word for கி.பி.: tawiki "கிறிஸ்துவுக்குப் பின்"
+10	கி.பி.	கிறிஸ்துவுக்குப் பின்	CLDR eras ta (கிறிஸ்துவுக்கு முன்), units ta; the word for கி.பி.: tawiki "கிறிஸ்துவுக்குப் பின்"
+10	ரூ.	ரூபாய்	CLDR eras ta (கிறிஸ்துவுக்கு முன்), units ta; the word for கி.பி.: tawiki "கிறிஸ்துவுக்குப் பின்"
+11	1 நிமிடம்	ஒரு நிமிடம்	CLDR units ta (one); ஒரு before a noun
+11	5 நிமிடங்கள்	ஐந்து நிமிடங்கள்	CLDR units ta (other)

@@ -1,0 +1,113 @@
+// Francisco León Zoque (Chiapas, Mexico) in the spelling of the dictionary and the texts: ø = [ɨ], ṉ = [ŋ], c qu = [k], j = [h], v = [w], tz = [t͡s], dz = [d͡z],
+// sy = [ʃ], ch = [t͡ʃ], ' = [ʔ]. The norm of 2011 is read too: ä = [ɨ], nh = [ŋ], k, w.
+// The raised ⁿ at the start of a word (a nasal prefix before a vowel or v y) is left out, as in the source. A consonant and y are read one after the other.
+// Stress: the last syllable but one; a written accent moves it.
+// Sources: XPF Corpus, "Francisco León Zoque" (letters and sounds after Engel 1987 and Bartholomew 1987); es.wikipedia "Idioma zoque chiapaneco" (stress after
+// Faarlund and Herrera Zendejas; the norm of INALI 2011 with IPA); fr.wikipedia "Zoque du Chiapas" (alphabet of Francisco León).
+// Numbers by twenties: "Otetza'manhwajkuyis 'yanhmayokyuy. Metza'omopä anhmakyuy" (INALI and SEP Chiapas 2013; in Zoque, one book for the Zoque of Chiapas, Francisco León
+// among them; https://site.inali.gob.mx/pdf/gramatica_otetzame.pdf): the numbers of its pages, 7 to 124 in words, and page 67. 125 to 139 are formed by its rule; from 140 on Spanish, our choice.
+// Zero is Spanish.
+name = Francisco León Zoque
+alias = zoque-francisco-leon zos-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ
+
+[pre]
+[ꞌʔ‘] > ʼ
+ⁿ > 0
+
+[map]
+a > a
+á > ˈa
+ä > ɨ
+e > e
+é > ˈe
+i > i
+í > ˈi
+o > o
+ó > ˈo
+ø > ɨ
+ǿ > ˈɨ
+u > u
+// ü has a value of its own too: a letter that is only known inside gü would be read as a plain u everywhere
+ü > u
+ú > ˈu
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+d > d
+dz > d͡z
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+gü > ɡw
+h > 0
+j > h
+k > k
+l > l
+ll > j
+m > m
+n > n
+nh > ŋ
+ñ > ɲ
+ṉ > ŋ
+p > p
+qu > k / _[eiéíø]
+q > k
+r > r
+s > s
+sy > ʃ
+t > t
+ts > t͡s
+tz > t͡s
+v > w
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+initial
+
+[words]
+// the Spanish word
+y i
+
+[num]
+%card
+1: tumä
+2: metza
+3: tukay
+4: majksykuy
+5: mojsay
+6: tujtay
+7: kuyay
+8: tukutujtay
+9: majkstujtay
+10: majkay
+11: majktumä
+12: majkustäjkay
+13: majktukay
+14: majkmajktaskuy
+15: yäjtay
+16: yäjtkotumä
+17: yäjtkometza
+18: yäjtkotukay
+19: yäjtkomajksykuy
+20/20: ips[ ko >>]
+40/20: wästäjkis[ ko >>]
+60/20: tukis[ ko >>]
+80/20: majktasis[ ko >>]
+100/20: mojsis[ ko >>]
+120/20: tujtis[ ko >>]
+140: =%none=

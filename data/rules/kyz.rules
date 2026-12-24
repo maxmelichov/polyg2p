@@ -1,0 +1,111 @@
+// Kawaiwete, Kayabí (Xingu and Teles Pires, Brazil), Tupi-Guarani.
+// Letters: y = [ɨ], o = [ɔ], g̃ = [ŋ], kw = [kʷ], j = [j], r = [ɾ], ʼ = [ʔ]; tilde = nasal, also on y. e is [e] or [ɛ]: one value is given. Some authors write a grave accent on the second letter of a diphthong (ajepeì): read as a glide.
+// Stress: the last syllable.
+// Source: https://pt.wikipedia.org/wiki/L%C3%ADngua_caiabi (alphabet with sounds, stress; after Dobson 1997 and Souza 2004). Numbers: the same page and
+// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kayabi.htm: the language has words for one to four only (ajepeì, mukũì, muapyt, irũpãwẽ), and no source says what speakers
+// read for more: the Portuguese words are an assumption.
+// Printed texts leave out the tilde of g̃: g after ʼ (ʼga is the ʼg̃a of the grammar) and at the end of a word, where g cannot stand, is read ŋ.
+// read for more: digits are read in Portuguese (our choice, no source for the language says so).
+name = Kayabí
+alias = kaiabi kawaiwete caiabi
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i ɔ u ɨ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+g̃ > ŋ
+G̃ > ŋ
+
+[map]
+a > a
+à > a
+ã > ã
+e > e
+è > e
+ẽ > ẽ
+i > i
+ì > i̯
+ĩ > ĩ
+o > ɔ
+ò > ɔ
+õ > ɔ̃
+u > u
+ù > u̯
+ũ > ũ
+y > ɨ
+ỳ > ɨ
+ỹ > ɨ̃
+f > f
+g > ɡ
+g > ŋ / ʼ_ | _#
+ŋ > ŋ
+j > j
+k > k
+kw > kʷ
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+ʼ > ʔ
+- > 0
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[eiéíê]
+ç > s
+ch > ʃ
+d > d
+h > 0
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+v > v
+x > ʃ
+z > z
+á > ˈa
+â > a
+ä > a
+é > ˈe
+ê > e
+í > ˈi
+ó > ˈɔ
+ô > ɔ
+ö > ɔ
+ú > ˈu
+ü > u
+
+[stress]
+mono = no
+final
+
+[num]
+%card
+1: ajepeì
+2: mukũì
+3: muapyt
+4: irũpãwẽ
+5: =%none=
+
+[words]
+// Portuguese number words, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptduzentos duzˈẽtus
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

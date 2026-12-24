@@ -1,0 +1,25 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sc.tsv; number words: data/rules/sc.rules)
+1	7 + 8 = 15	sete prus oto uguale a bìndighi	rows plus eq
+1	25%	bintichimbe pro chentu	rows percent
+1	50%	chimbanta pro chentu	rows percent
+1	25 ≥ 18	bintichimbe prus mannu o uguale degheoto	rows ge
+1	15 ÷ 3	bìndighi divisione tres	rows div
+1	−12 °C	mancu dòighi grados Cèlsius	rows minus degc
+2	15/03/2026	bìndighi de martzu de su duamìgia e bintises	rows date_order date_form months
+2	Date: 25/12	Date: bintichimbe de nadale	rows date_order date_form months
+2	18/01	degheoto de ghennàrgiu	rows date_order date_form months
+2	20/07/1998	binti de trìulas de su milli e noighentos e norantaoto	rows date_order date_form months
+4	3,5	tres vìrgula chimbe	rows decimal
+4	12,7	dòighi vìrgula sete	rows decimal
+9	5M	chimbe milliones	rows million_abbr
+9	3bn	tres milliardos	rows million_abbr
+9	5 €	chimbe èuros	rows eur
+9	20 €	binti èuros	rows eur
+10	50 a.C.	chimbanta in antis de Cristu	rows abbr
+10	100 p.C.	chentu a pustis de Cristu	rows abbr
+11	1 °C	unu gradu Cèlsius	rows degc
+11	5 °C	chimbe grados Cèlsius	rows degc
+11	1°	unu gradu	rows deg
+11	5°	chimbe grados	rows deg
+11	1 m²	unu metru cuadradu	rows sq2
+11	5 m²	chimbe metros cuadrados	rows sq2

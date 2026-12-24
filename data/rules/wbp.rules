@@ -1,0 +1,94 @@
+// Warlpiri (Northern Territory, Australia), the practical spelling.
+// Source: Wikipedia "Warlpiri language" (table letter = IPA, spelling rules, stress; consonants after D. Nash, "Topics in Warlpiri Grammar", 1980).
+// rt rn rl are ʈ ɳ ɭ, rd ɽ, rr r, r ɻ, j c. At the start of a word t n l stand for the retroflex sounds, as no native word begins with an alveolar
+// (tari 'foot'); loans such as tala 'dollar' are read the same way. nj is ɲc and rnt is ɳʈ, because y and r are dropped where the next letter shows them.
+// p t k j are usually voiced inside a word; this is not written. Stress on the first syllable; the weaker stresses later in the word are not marked.
+// Numbers are read in English (our choice, no source for the language says so): the traditional words are one, two and few or many only.
+name = Warlpiri
+alias = walpiri wbp-au
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`] > '
+
+[map]
+a > a
+aa > aː
+i > i
+ii > iː
+u > u
+uu > uː
+p > p
+t > t
+t > ʈ / #_
+t > ʈ / (rn|rl)_
+rt > ʈ
+j > c
+k > k
+m > m
+n > ɳ / #_
+n > ɲ / _j
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+l > ɭ / #_
+rl > ɭ
+ly > ʎ
+r > ɻ
+rr > r
+rd > ɽ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+b > b
+c > k
+d > d
+e > e
+f > f
+g > ɡ
+h > h
+o > o
+q > k
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+initial
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

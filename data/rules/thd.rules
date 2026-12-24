@@ -1,0 +1,94 @@
+// Kuuk Thaayorre (Pormpuraaw, Cape York, Queensland).
+// Sources: Wikipedia "Kuuk Thaayorre language" (table of sounds with the letters; every vowel has a long counterpart); A. Gaby in E. Chan, "Numeral Systems of the World's Languages", "Thayore"
+// (th dental, ng velar, rr a tap or trill, aa long; number words). ŋ is written for ng in some texts; both are read. r after rr is a sound of its own (rrr = rr + r).
+// No source states a rule for the stress. Numbers: 1 to 3 have words, more is "many": the other digits are read in English.
+name = Kuuk Thaayorre
+alias = thaayorre thayore
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+e > e
+o > o
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+p > p
+t > t
+th > t̪
+c > c
+ch > c
+k > k
+' > ʔ
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ng > ŋ
+ŋ > ŋ
+l > l
+rr > r
+r > ɻ
+w > w
+y > j
+- > 0
+// letters of names from English
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+s > s
+v > v
+x > k s
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: thono
+2: kuthirr
+3: pinalam
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,128 @@
+// Miahuatlán Zapotec, Di'zté (southern Oaxaca, Mexico) in the spelling of its teachers (school books of the Mibes programme): ch = [t͡ʃ], after n the weak [d͡ʒ],
+// x = [ʃ], j = [x] ([θ] in other towns), g = [ɡ] also before e and i, ' = the creaky end of a vowel, given as [ʔ], w, y, ts of the valley towns.
+// t is [t] or [θ]; the printed spelling does not tell them apart: only tib "one, a" is read with [θ].
+// Tone: acute = high, grave = low, circumflex = falling; a rising tone is not written, and texts often leave all marks out: no mark, no sign.
+// Sources: "Procesos fonológicos en el texto oral dí'ztè" (Káñina, Univ. of Costa Rica, 48-1, 2024; in Spanish: tone marks, sounds, a story in the spelling with its
+// phonetic form line by line, from which the values of the letters are read).
+// Not shown (same article): l at the end of a word said [a], x said [ʂ] before i, k g with a glide before front and rounded vowels, long vowels.
+// Stress: on the last root of the word, no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18, Luke 13:4,
+// 15:4; https://ebible.org/details.php?id=zamNT), put together by the same pattern. By twenties with a step at 15; mil is Spanish. Nine is in Revelation
+// 21:20. 13, 14, 16 and 17 are formed like 11, 12, 18 and 19; after twenty, forty and sixty ten and a unit are joined without the step at 15, as in 38, 53 and 76. Zero is read in Spanish.
+name = Miahuatlán Zapotec
+alias = dizte miahuatec zam-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+v = a e i o á é í ó à è ì ò â ê î ô
+
+[pre]
+[ꞌʔ‘] > ʼ
+
+[map]
+a > a
+á > a˥
+à > a˩
+â > a˥˩
+e > e
+é > e˥
+è > e˩
+ê > e˥˩
+i > i
+í > i˥
+ì > i˩
+î > i˥˩
+o > o
+ó > o˥
+ò > o˩
+ô > o˥˩
+u > u
+ú > u˥
+ù > u˩
+û > u˥˩
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+ch > d͡ʒ / n_
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[eiéí]
+gu > ɡw / _[aoáó]
+h > 0
+j > x
+k > k
+l > l
+ll > j
+m > m
+n > n
+n > ŋ / _[gk]
+ñ > ɲ
+p > p
+qu > k / _[eiéí]
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > θ
+ts > t͡s
+u > w / _{v}
+v > b
+w > w
+x > ʃ
+y > j
+z > z
+ʼ > ʔ
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+tib θib
+
+[num]
+%card
+1: thìb
+2: chop
+3: son
+4: thap
+5: ga'y
+6: xop
+7: gaz
+8: xon
+9: yè'
+10: si'
+11: si' fthìb
+12: si' >%r>
+15: si'n
+16: si'n fthib
+17: si'n fchop
+18: si'n pson
+19: si'n thap
+20/20: gal[ >%r>]
+40/20: cho'[ >%r>]
+60/20: ayon[ >%r>]
+80/20: thap gal[ nzo >>]
+100: << ayo[ nzo >>]
+1000: << mil[ nzo >>]
+1000000: =%none=
+%r
+1: thìb
+2: fchop
+3: pson
+4: fthap
+5: ga'y
+6: fxop
+7: gaz
+8: pxon
+9: yè'
+10: psi'[ >%r>]

@@ -1,0 +1,99 @@
+// Kasua (Mount Bosavi, Western and Southern Highlands Provinces, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Kasua language" (table of letters and sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kasua" (count of the body parts).
+// a: and o: are vowels of their own, æ and ɔ, against a ɑ and o o; the sign is a colon. e is ɛ, l a lateral flap ɺ. Stress is not described: none is marked.
+// Numbers: the decimal use of the old count by parts of the body (P. Dwyer and M. Minnegal, "Counting systems of the Strickland-Bosavi languages", Language and Linguistics in Melanesia 34, 2016, tables 10 and 11, after the Logans).
+// 0 and the numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Kasua
+alias = kasua
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[text]
+: > ː / [aoAO]_
+
+[map]
+a > ɑ
+aː > æ
+a꞉ > æ
+e > ɛ
+i > i
+o > o
+oː > ɔ
+o꞉ > ɔ
+u > u
+f > f
+h > h
+k > k
+l > ɺ
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+g > ɡ
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: semetei
+2: elipei
+3: usulupe
+4: pinipe
+5: piipe
+6: tekapeipe
+7: tomoipe
+8: oloipe
+9: akotaipe
+10: talo <<[ epelaː >>]
+100: sakopolo
+101: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

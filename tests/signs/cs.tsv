@@ -1,0 +1,30 @@
+# type, input, expected words, source
+1	5 ± 2	pět plus minus dva	CLDR annotations/cs.xml
+1	věk ≥ 18	věk větší nebo rovno osmnáct	CLDR annotations/cs.xml
+1	7 ≠ 5	sedm nerovná se pět	CLDR annotations/cs.xml
+1	5 ‰	pět promile	CLDR main/cs.xml units
+2	schůze 5.11.	schůze pátého listopadu	ordinary usage
+2	dne 23. 9. 2026	dne dvacátého třetího září dva tisíce dvacet šest	CLDR main/cs.xml dates
+2	2026-12-01	prvního prosince dva tisíce dvacet šest	CLDR main/cs.xml dates
+3	v 8:00	v osm hodin	CLDR annotations/cs.xml
+3	v 18.45 hod.	v osmnáct čtyřicet pět hodin	ordinary usage
+3	v čase 3:08:41	v čase tři hodiny osm minut čtyřicet jedna sekund	ordinary usage
+4	verze 2.4.1	verze dva tečka čtyři tečka jedna	CLDR annotations/cs.xml
+4	0,7	nula celá sedm	ordinary usage
+4	25 000	dvacet pět tisíc	CLDR main/cs.xml numbers
+5	16–19 °C	šestnáct až devatenáct stupňů Celsia	ordinary usage
+5	poměr 3 : 1	poměr tři ku jedné	cs.wikipedia.org, Poměr
+5	strana 41–48	strana čtyřicet jedna až čtyřicet osm	ordinary usage
+6	KV-4471	ká vé čtyři tisíce čtyři sta sedmdesát jedna	CLDR rbnf/cs.xml; letters by their names
+6	B12	bé dvanáct	CLDR rbnf/cs.xml; letters by their names
+7	257 533 756	dvě stě padesát sedm pět set třicet tři sedm set padesát šest	CLDR rbnf/cs.xml
+7	800 120 021	osm set sto dvacet nula dvacet jedna	CLDR rbnf/cs.xml
+8	jana@posta.cz	jana zavináč posta tečka cé zet	ordinary usage
+8	/domov/archiv	lomítko domov lomítko archiv	ordinary usage
+9	300 Kč	tři sta korun	ordinary usage
+9	5 mld.	pět miliard	CLDR main/cs.xml numbers
+10	č. 5	číslo pět	CLDR annotations/cs.xml
+10	v pá 5. května	v pátek pátého května	CLDR main/cs.xml dates
+11	2 °C	dva stupně Celsia	CLDR main/cs.xml units
+11	1 °C	jeden stupeň Celsia	CLDR main/cs.xml units
+11	5 m³	pět metrů krychlových	CLDR main/cs.xml units

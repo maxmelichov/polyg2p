@@ -1,0 +1,107 @@
+// Gela (Nggela, Florida Islands, Solomon Islands), the present spelling with ng ŋ, gh ɣ, g ŋɡ.
+// Sources: Wikipedia "Gela language" (phonemes, vowels never long, stress on the last syllable but one);
+// R. H. Codrington, The Melanesian Languages (1885), "Florida", §I: b is always mb, d always nd, the hard g never stands alone but is ngg, and a
+// second g is the "peculiar Melanesian sound" (the voiced velar fricative); accent on the penultimate. The books of the mission wrote the two g with two
+// kinds of type; the words he cites with the second one (gai tree, gahu blood) are written with gh today.
+// h is z or ð in some villages; z stands for that sound in older prayer books.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gela" (C. Wegener, after Miller 1974), and Wikipedia. Tens and units follow
+// each other; hundreds and thousands are treated in the same way here. Zero is Pijin siro.
+name = Gela
+alias = nggela florida-islands ngela
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = pis
+
+[classes]
+V = a e i o u
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > m b
+d > n d
+g > ŋ ɡ
+gh > ɣ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+x > k s
+
+[stress]
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: sakai
+2: rua
+3: tolu
+4: vati
+5: lima
+6: ono
+7: vitu
+8: alu
+9: hiua
+10: hangavulu[ >>]
+20: << hangavulu[ >>]
+100: << na hangalatu[ >>]
+1000: << na togha[ >>]
+1000000: =%pure=
+// digit by digit
+%pure
+0: =%card=
+10: <%pure< >%pure>
+
+[symbols]
+& = ma
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

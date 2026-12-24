@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ig.tsv; number words: data/rules/ig.rules)
+1	8%	asatọ pasentị	rows percent
+1	25 ≥ 18	iri abụọ na ise karịrị ma-ọbụ nha iri na asatọ	rows ge
+1	25 ≤ 40	iri abụọ na ise pekarịrị ma-ọbụ nhara iri anọ	rows le
+2	05/08/2019	ise Ọgọọst puku abụọ na iri na itoolu	rows date_order date_form months
+2	12/10	iri na abụọ Ọktoba	rows date_order date_form months
+4	8.3	asatọ ntụpọ atọ	rows decimal
+5	20-25	iri abụọ ruo iri abụọ na ise	rows range
+9	12M	iri na abụọ nde	rows million_abbr
+9	8 €	asatọ yuro	rows eur

@@ -1,0 +1,108 @@
+// Saint Lucian Creole (Kwéyòl) in the standard spelling of Saint Lucia, shared with Dominica: 24 letters for 32 sounds, one spelling a sound.
+// Sources: Kwéyòl Dictionary (D. Frank ed., Ministry of Education of Saint Lucia, 2001), chapter "The Kwéyòl Writing System" and the entries of
+// the number words; Wikipedia "Saint Lucian Creole" (letter table with IPA). Stress: APiCS Online, survey 50, for the Creole of
+// Guadeloupe and Martinique: always on the last syllable.
+// an en on are the nasal vowels ã ẽ õ, but not before a vowel; a true n after a nasal vowel is written nn (sonn sõn). i é è ou ò are never
+// nasal. ng is ŋ. r occurs in English loans only (ɹ). j is ʒ (many speakers: h).
+// Numbers: units follow the tens (ven kat); 100 yan san (san after a number or before a noun); from 200 on by multiplication (dé san, senk mil).
+name = Saint Lucian Creole
+alias = acf-lc acf-dm kweyol
+script = Latn
+thousands = ,
+status = unmeasured
+
+[classes]
+V = a e i o u é è ò
+C = b c d f g h j k l m n p q r s t v x z w y
+
+[map]
+a > a
+à > a
+b > b
+c > k
+c > s / _[ei]
+ch > ʃ
+d > d
+dj > d͡ʒ
+e > ɛ
+é > e
+è > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > ʒ
+k > k
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ng > ŋ / _#
+ngng > ŋ / _#
+o > o
+ò > ɔ
+ou > u
+u > u
+p > p
+q > k
+r > ɹ
+s > s
+ss > s
+t > t
+tj > t͡ʃ
+v > v
+w > w
+x > ks
+y > j
+z > z
+' > 0
+an > ã / _{C} | _#
+en > ẽ / _{C} | _#
+on > õ / _{C} | _#
+
+[stress]
+final
+
+[clitics]
+i ou nou yo mwen on yon an la a sé ka té kay ki pou épi èk èvèk pa ni si sa kon
+
+[num]
+0: zéwo
+1: yonn
+2: dé
+3: twa
+4: kat
+5: senk
+6: sis
+7: sèt
+8: wit
+9: nèf
+10: dis
+11: wonz
+12: douz
+13: twèz
+14: katòz
+15: kenz
+16: sèz
+17: disèt
+18: dizwit
+19: diznèf
+20: ven[ >>]
+30: twant[ >>]
+40: kawant[ >>]
+50: senkant[ >>]
+60: swasant[ >>]
+70/60: swasant >>
+80: katwiven[ >>]
+90/80: katwiven >>
+100: yan san[ >>]
+200: << san[ >>]
+1000: mil[ >>]
+2000: << mil[ >>]
+1000000: yon milyon[ >>]
+2000000: << milyon[ >>]
+
+[symbols]
+& = épi

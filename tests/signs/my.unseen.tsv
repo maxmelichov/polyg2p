@@ -1,0 +1,12 @@
+# type	input	expected text	source
+1	5 ± 2	ငါး အပေါင်း အနုတ် နှစ်	CLDR annotation
+1	≤ 30	သုံး-ဆယ် နှင့် အောက်	mywiki "အဆင့် ၆ နှင့် အောက်"
+1	> 10	တစ်-ဆယ် ထက် ကြီးသော	CLDR annotation ပိုကြီးသော
+2	31/12	ဒီဇင်ဘာ သုံး-ဆယ့်တစ် ရက်	program; CLDR dates my
+3	12:15	ဆယ့်နှစ် နာရီ ဆယ့်ငါး မိနစ်	mywiki "၁၂ နာရီ ၁၀မိနစ်"
+4	25,000	နှစ်-သောင်း ငါး-ထောင်	CLDR numbers my; number words of the program
+5	3-2 ဖြင့် အနိုင်ရ	သုံး နှစ် ဖြင့် အနိုင်ရ	no word: the two numbers
+6	E-30-B	E သုံး-ဆယ် B	number words of the program; hyphen silent
+7	020 881 4406	သုည နှစ် သုည ရှစ် ရှစ် တစ် လေး လေး သုည ခြောက်	digit by digit; digit words of the program
+8	name@site.co.uk	name အက် site ဒေါ့ co ဒေါ့ uk	program
+9	½	တစ်ဝက်	program

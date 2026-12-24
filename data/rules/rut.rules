@@ -1,6 +1,9 @@
-// Rutul, Cyrillic orthography of 1990 (Mukhad dialect).
-// Sources: Wikipedia "Rutul language" (inventory), letter chart of Omniglot, the table of the Russian "Рутульская письменность" (гӏ ɣ);
-// numbers: Omniglot (after Ismailova 2011, Alisultanov & Suleymanova 2019; 35 хьибцӏыр на хьуд is its example, the larger ones follow it).
+// Rutul, Cyrillic orthography of 1990 (Mukhad dialect) and the Latin alphabet of Azerbaijan of 2013, letter by letter after the table in
+// ru.wikipedia.org "Рутульская письменность".
+// Sources: Wikipedia "Rutul language" (inventory), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Rutul (Shinaz dialect)" and "Rutul" (letters
+// beside sounds), the table of the Russian "Рутульская письменность" (гӏ ɣ);
+// numbers: the same series (to 12, 15, 20, 100, 1000) and E. Yurkova and S. Kodzasov in E. Chan, Numeral systems of the world (13 to 19,
+// tens, 200, 2000); the units after 30 and up follow 21 къанна са.
 // The palochka after a vowel is the pharyngealised vowel. Long vowels are not shown by the spelling.
 // Stress is not written; in the numerals transcribed by E. Chan's informants it is on the first syllable when that is closed, else on
 // the second, which is the rule used here.
@@ -8,12 +11,15 @@
 name = Rutul
 alias = rut-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
+apostrophe = ʼ
+dotless_i = yes
 
 [classes]
+CY = а б в г д е ё ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я
 VL = а е ё и о у ы э ю я
 CL = б в г д ж з к л м н п р с т ф х ц ч ш щ ӏ ь ъ
 CW = ɡ ɢ ʁ k kː kʼ q qː qʼ χ x s t͡s t͡sʼ ʒ d͡ʒ t͡ʃ t͡ʃː t͡ʃʼ ʃ ʃː
@@ -25,8 +31,9 @@ HL = a e o p c x y k m t h á é ó ý
 HC = а е о р с х у к м т н а е о у
 
 [pre]
-[iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
+// only inside words with a Cyrillic letter: the same signs are letters of the Latin alphabet
+[iіlı|1ǀӀ] > ӏ / {CY}{*}*_ | _{*}*{CY}
+{HL} > {HC} / {CY}{*}*_ | _{*}*{CY}
 ́ > 0
 
 [map]
@@ -99,6 +106,52 @@ HC = а е о р с х у к м т н а е о у
 уӏ > uˤ
 иӏ > iˤ
 ыӏ > ɨˤ
+// Latin alphabet of Azerbaijan (2013)
+a > a
+aӏ > aˤ
+ə > æ
+b > b
+c > d͡ʒ
+ç > t͡ʃ
+çʼ > t͡ʃʼ
+d > d
+e > e
+f > f
+g > ɡ
+gh > ɣ
+ğ > ʁ
+h > h
+x > χ
+xh > x
+ı > ɨ
+ıӏ > ɨˤ
+i > i
+j > ʒ
+k > k
+kʼ > kʼ
+q > ɢ
+qʼ > qʼ
+qh > q
+l > l
+m > m
+n > n
+o > o
+p > p
+pʼ > pʼ
+r > r
+s > s
+ş > ʃ
+t > t
+tʼ > tʼ
+ts > t͡s
+tsʼ > t͡sʼ
+u > u
+uӏ > uˤ
+ü > y
+v > w
+y > j
+z > z
+ʼ > ʔ
 
 [post]
 // labialised consonants
@@ -112,9 +165,13 @@ HC = а е о р с х у к м т н а е о у
 [clitics]
 на
 
+[words]
+// the Russian word for the decimal sign: я is ja here, not the front vowel
+запятая zapjatˈaja
+
 [num]
 %main
-0: нул
+0: сифир
 1: са
 2: кьваӏд
 3: хьибыд
@@ -141,17 +198,33 @@ HC = а е о р с х у к м т н а е о у
 50: хьуцӏур[ на >>]
 60: рыхьцӏыр[ на >>]
 70: йийцӏыр[ на >>]
-80: мыйцӏыр[ на >>]
-90: гьуджур[ на >>]
+80: мыйчӏыр[ на >>]
+90: гьучӏчӏыр[ на >>]
 100: веш[ на >>]
 200: << веш[ на >>]
 1000: гьагъзыр[ на >>]
 2000: << гьагъзыр[ на >>]
-1000000: миллион[ на >>]
-2000000: << миллион[ на >>]
+1000000: =%none=
 
 [symbols]
 % = процент
 + = плюс
 € = евро
 $ = доллар
+
+[units]
+// words: no source found for this language, borrowed: the Russian words, as is the practice in the country
+km = километр
+км = километр
+m = метр
+м = метр
+cm = сантиметр
+см = сантиметр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр

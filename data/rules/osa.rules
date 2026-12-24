@@ -3,11 +3,15 @@
 // ą į ǫ nasal vowels, macron or double letter long. e is [ɛ], u the front rounded to central [ʉ].
 // Marks of the script: dot = nasal, acute = high, macron = long, double acute = high and long. The stress (high pitch) is
 // marked only where the spelling writes it. Letters e + in: the nasal diphthongs [ɑ̃ĩ ɛ̃ĩ õĩ].
-// Sources: Wikipedia "Osage language", "Osage script" (letter table); Unicode names. Numbers: Omniglot, only those
-// attested (1 to 10, round tens, 100, 1000); others are read digit by digit.
+// Sources: Wikipedia "Osage language", "Osage script" (letter table); Unicode names. Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Osage" (C. Quintero): 1 to 29 (ten "ali" unit, twenty unit), round tens, 100, 200, 1000, 2000; 300 to 900 and 3000 to 9000 follow these. The list shows no rest
+// after a hundred or a thousand; put behind it, two hundred and a hundred and two would be alike, so 101-199 and thousands with a rest of a hundred
+// or more are read in English.
+// The numbers without words here are read in English; this is our choice, no source for the language says so.
 name = Osage
 script = Latn
 thousands = ,
+numbers = en
 gold = osa_wikt
 status = indicative
 apostrophe = ʼ
@@ -369,25 +373,30 @@ none
 7: 𐓄𐒷𐓍𐓂͘𐓄𐒰
 8: 𐒼𐒻𐒷𐓈𐓂𐓄𐒰
 9: 𐒿𐒷𐒴𐒰͘ 𐓊𐒷 𐓏𐒻͘𐒼𐒷
-10: 𐒿𐒷𐒴𐒰͘
-11: =%none=
-20: 𐒿𐒷𐒴𐒰͘ 𐓍𐓂͘𐓄𐒰
-21: =%none=
-30: 𐒿𐒷𐒴𐒰͘ 𐓍𐒰𐒴𐒻͘
-31: =%none=
-40: 𐒿𐒷𐒴𐒰͘ 𐓈𐓂𐓄𐒰
-41: =%none=
-50: 𐒿𐒷𐒴𐒰͘ 𐓆𐒰𐓈𐒰͘
-51: =%none=
-60: 𐒿𐒷𐒴𐒰͘ 𐓇𐒰𐓄𐒷
-61: =%none=
-70: 𐒿𐒷𐒴𐒰͘ 𐓄𐒷𐓍𐓂͘𐓄𐒰
-71: =%none=
-80: 𐒿𐒷𐒴𐒰͘ 𐒼𐒻𐒷𐓈𐓂𐓄𐒰
-81: =%none=
-90: 𐒿𐒷𐒴𐒰͘ 𐒿𐒷𐒴𐒰͘ 𐓊𐒷 𐓏𐒻͘𐒼𐒷
-91: =%none=
+10: 𐒿𐒷𐒴𐒰͘[ 𐒰𐒿𐒻 >%u>]
+20: 𐒿𐒷𐒴𐒰͘ <<[ >%u>]
 100: 𐒿𐒷𐒴𐒰͘ 𐒹𐓎𐓓𐒻͘
 101: =%none=
+200: 𐒿𐒷𐒴𐒰͘ 𐒹𐓎𐓓𐒻͘ <<[ >%u>]
 1000: 𐓓𐒰͘𐒼𐓂𐒼𐒷
 1001: =%none=
+2000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+2100: =%none=
+3000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+3100: =%none=
+4000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+4100: =%none=
+5000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+5100: =%none=
+6000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+6100: =%none=
+7000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+7100: =%none=
+8000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+8100: =%none=
+9000: 𐓓𐒰͘𐒼𐓂𐒼𐒷 <<[ >%u>]
+9100: =%none=
+10000: =%none=
+%u
+1: 𐓏𐒻͘𐓐𐓊𐒷
+2: =%card=

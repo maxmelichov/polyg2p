@@ -1,0 +1,15 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	плюс		data/rules/ce.rules
+minus	минус		data/rules/ce.rules
+percent	процент		data/rules/ce.rules
+amp	а		data/rules/ce.rules
+decimal	цӏоьмалг		data/rules/ce.rules
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	январь;февраль;март;апрель;май;июнь;июль;август;сентябрь;октябрь;ноябрь;декабрь		CLDR 50 common/main/ce.xml
+weekdays	ор=оршот;ши=шинара;кха=кхаара;еа=еара;пӀе=пӀераска;шуо=шуот;кӀи=кӀира		CLDR 50 common/main/ce.xml
+duration_form	{h} сахьт {m} минот		CLDR 50 common/main/ce.xml
+abbr	в. э. тӀ. я=Ӏийса пайхамар вина де кхачале;в. э=Ӏийса пайхамар вина дийнахь дуьйна	eras	CLDR 50 common/main/ce.xml
+million_abbr	bn=миллиард;млрд=миллиард;M=миллион;млн=миллион		CLDR 50 common/main/ce.xml
+usd	доллар	CLDR: АЦШн доллар|АЦШн долларш	data/rules/ce.rules
+eur	евро	the singular after a numeral	corrected: word after a number; CLDR 50 common/main/ce.xml; data/rules/ce.rules
+gbp	фунт	the singular after a numeral; in full Англин фунт	corrected: word after a number; CLDR 50 common/main/ce.xml

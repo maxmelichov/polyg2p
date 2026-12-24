@@ -1,0 +1,130 @@
+// Nawdm (Togo, Ghana), the standard spelling (dialect of Koka).
+// Sources, read 2026-12-24: Dictionnaire nawdm – français (ASDN and SIL Togo, 2013), https://www.nawdmasdn.com/sites/www.nawdmasdn.com/files/uploads/Dictionnaire.pdf, "Esquisse grammaticale" 1.1 to 1.6 and annex: seven vowels, doubled when long; ɦ (capital Ĥ) "a sharp cut of the air", the ʔ that older books write q;
+// kw is k and gw is ɡ in Koka, Baga and Niamtougou; two dots part two letters that are no digraph (n̈y, ŋ̈m, g̈b, g̈w). R. L. Hartell (ed.), Alphabets of Africa (1993), page "Nawdm", kept by the Rosetta Project, https://archive.org/details/rosettaproject_nmz_ortho-1: every letter with its sound, q ʔ among them.
+// m before a consonant at the start of a word is a syllable, after the number list.
+// Tone: two tones, written on pronouns only (´ high, ` low); the marks are dropped. The short vowel heard after a consonant at the end of a word is never written and not shown.
+// Numbers: the annex of the dictionary, 1 to 10,000 and 1,000,000; the units that count thousands agree with the noun (ɦiriɦ, ɦitaɦ; kuyen as with other nouns in -gu, our reading). Zero is the entry kɔkɔku.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in French.
+name = Nawdm
+alias = naoudem nawdam losso
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+C = b c d f g h j k l n p r s t v w y z
+
+[pre]
+ĥ > ɦ
+g̈ > g|
+n̈ > n|
+ŋ̈ > ŋ|
+[áàâǎāă] > a
+[éèêěē] > e
+[íìîǐī] > i
+[óòôǒō] > o
+[úùûǔū] > u
+[́̀̄̂̌] > 0
+[’ʻ‘ꞌ`´'] > 0
+m > M / #_{C}
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ɛ > ɛ
+ɛɛ > ɛː
+ɔ > ɔ
+ɔɔ > ɔː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡ
+h > h
+ɦ > ʔ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > k
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋm > ŋ͡m
+p > p
+q > ʔ
+r > ɾ
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+M > m̩
+\| > 0
+
+[stress]
+none
+
+[num]
+%spellout
+0: kɔkɔku
+1: myen
+2: mreɦ
+3: mtaɦ
+4: mnaa
+5: mnu
+6: mroond
+7: mlbleɦ
+8: mniind
+9: mwɛɦ
+10: kwiɦr[ n >>]
+20: kwɛɛrɛɦ[ n >>]
+30: kwɛɛtaɦ[ n >>]
+40: kwɛɦnaa[ n >>]
+50: kwɛɦnu[ n >>]
+60: kwɛɦroond[ n >>]
+70: kwɛɛlbleɦ[ n >>]
+80: kwɛɦniind[ n >>]
+90: kwɛɛwɛɦ[ n >>]
+100: lɛmu[ n >>]
+200: lɛmi <%i<[ n >>]
+1000: ruugu[ n >>]
+2000: ruuni <%i<[ n >>]
+100001: =%none=
+101000/1000: ruuni <%i<
+1000000: rubermgu[ n >>]
+2000000: =%none=
+%i
+1: kuyen
+2: ɦiriɦ
+3: ɦitaɦ
+4: ɦinaa
+5: ɦinu
+6: ɦiroond
+7: ɦilbleɦ
+8: ɦiniind
+9: ɦiwɛɦ
+10: kwiɦr[ n >>]
+20: kwɛɛrɛɦ[ n >>]
+30: kwɛɛtaɦ[ n >>]
+40: kwɛɦnaa[ n >>]
+50: kwɛɦnu[ n >>]
+60: kwɛɦroond[ n >>]
+70: kwɛɛlbleɦ[ n >>]
+80: kwɛɦniind[ n >>]
+90: kwɛɛwɛɦ[ n >>]
+100: lɛmu[ n >>]
+200: lɛmi <%i<[ n >>]

@@ -1,0 +1,163 @@
+// Malba Birifor (Northern Birifor; Burkina Faso), Latin alphabet of the national languages of Burkina Faso.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Northern_Birifor_language: a sound for every letter; ʹl and ƴ are the glottalised l and y, a tilde is nasality, a doubled vowel is long and carries the
+// tilde once (ẽe is ẽː). Where a text has tone accents they are read ˥ and ˩ as in Dagara, whose spelling has them; the page does not speak of them.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Birifor-Malba.htm: 1 to 30, the tens, 100, 200, 1000, 2000, counting by twenties; nɪ and ʊ there are nɩ and ʋ here, its accents,
+// which are not regular, are left out. How a hundred and a thousand take the rest, and the hundreds above 200, are our guess (nɩ; kɔɔrɔ with the number).
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Malba Birifor
+alias = northern-birifor malba
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʋ
+T = 1 3
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+[ʹ′] > '
+ε > ɛ
+a1a1 > aa1
+a3a3 > aa3
+e1e1 > ee1
+e3e3 > ee3
+ɛ1ɛ1 > ɛɛ1
+ɛ3ɛ3 > ɛɛ3
+i1i1 > ii1
+i3i3 > ii3
+ɩ1ɩ1 > ɩɩ1
+ɩ3ɩ3 > ɩɩ3
+o1o1 > oo1
+o3o3 > oo3
+ɔ1ɔ1 > ɔɔ1
+ɔ3ɔ3 > ɔɔ3
+u1u1 > uu1
+u3u3 > uu3
+ʋ1ʋ1 > ʋʋ1
+ʋ3ʋ3 > ʋʋ3
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+ɩ > ɪ
+o > o
+ɔ > ɔ
+u > u
+ʋ > ʊ
+b > b
+ɓ > ɓ
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+'l > ˀl
+m > m
+n > n
+ny > ɲ
+ŋm > ŋ͡m
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+ƴ > ˀj
+'y > ˀj
+z > z
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+ɩɩ > ɪː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ʋʋ > ʊː
+ã > ã
+ãa > ãː
+ãã > ãː
+ẽ > ẽ
+ẽe > ẽː
+ẽẽ > ẽː
+ɛ̃ > ɛ̃
+ɛ̃ɛ > ɛ̃ː
+ɛ̃ɛ̃ > ɛ̃ː
+ĩ > ĩ
+ĩi > ĩː
+ĩĩ > ĩː
+ɩ̃ > ɪ̃
+ɩ̃ɩ > ɪ̃ː
+ɩ̃ɩ̃ > ɪ̃ː
+õ > õ
+õo > õː
+õõ > õː
+ɔ̃ > ɔ̃
+ɔ̃ɔ > ɔ̃ː
+ɔ̃ɔ̃ > ɔ̃ː
+ũ > ũ
+ũu > ũː
+ũũ > ũː
+ʋ̃ > ʊ̃
+ʋ̃ʋ > ʊ̃ː
+ʋ̃ʋ̃ > ʊ̃ː
+' > 0
+
+[stress]
+none
+
+[num]
+1: bõƴen
+2: ayi
+3: ata
+4: anãan
+5: anũun
+6: ayʋɔb
+7: anũu nɩ ayi
+8: anũu nɩ ata
+9: pie for bir
+10: pie[ nɩ >>]
+19: lijɛr for bir
+20: lijɛr
+21/20: lijɛr ĩ >>
+40/40: lij aayi[ nɩ >>]
+60/60: lij aata[ nɩ >>]
+80/80: lij aanãan[ nɩ >>]
+100: kʋbaa[ nɩ >>]
+200: kɔɔrɔ yi[ nɩ >>]
+300: kɔɔrɔ <<[ nɩ >>]
+1000: tur[ nɩ >>]
+2000: tur aayi[ nɩ >>]
+3000: tur <<[ nɩ >>]
+10001: =%none=
+11000/1000: tur <<

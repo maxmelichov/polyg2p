@@ -3,7 +3,8 @@
 Status: indicative (25 words of gold). Rule file `data/rules/rm.rules`: Rumantsch Grischun, the common written standard: *tg* and *ch* before a, o, u `tɕ`,
 *g* before e, i `dʑ`, *tsch* `ʧ`, *gl gn* `ʎ ɲ`, s before a consonant `ʃ ʒ`, final devoicing, weak a `ɐ`, weak e `ə`.
 
-Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Omniglot (number words, the RG column). What is special to
+Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Wiktionary (number words, Rumantsch Grischun), Romansh
+Wikipedia (duatschient, traimilli, milliuns, milliardas). What is special to
 Rumantsch Grischun is from general knowledge.
 
 Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch, ventg); Chan's list is of

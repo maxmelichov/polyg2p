@@ -1,0 +1,90 @@
+// Tinputz or Vasuii (Bougainville, Papua New Guinea), the spelling of the New Testament.
+// Source: "Tinputz phonology" (Workpapers in Papua New Guinea Languages, 1975; Rosetta Project, archive.org: table of phonemes, sounds and letters), whose suggested spelling the texts follow, with r for the flap of /l/, long vowels doubled and ꞌ for the glottal stop.
+// v is β, ë æ, ö ɔ, ai one sound with a short i. Stress and pitch tell words apart in the language and are not written.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Tinputz
+alias = tinputz vasuii vasui
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ꞌ
+
+[classes]
+V = a e ë i o ö u
+C = b c d f g h j k l m n p q r s t v w x y z ꞌ '
+
+[map]
+a > a
+e > e
+ë > æ
+i > i
+o > o
+ö > ɔ
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ëë > æː
+öö > ɔː
+ai > aj
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+r > ɾ
+s > s
+t > t
+v > β
+w > w
+y > j
+ꞌ > ʔ
+ꞌꞌ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+j > d͡ʒ
+q > k
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

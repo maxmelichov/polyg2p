@@ -7,6 +7,7 @@ script = Latn
 gold = wikt_sg
 status = indicative
 decimal = virgile
+numbers = fr
 minus = zï
 
 [classes]
@@ -83,13 +84,15 @@ z > z
 none
 
 [num]
+// Sources: English Wiktionary, Sango entries (1 to 5, 7 to 10, balë, ngbangbo); articles of Sango Wikipedia (Bangî: omenë, sâki; Ködörösêse tî Bêafrîka: kûtu otâ three
+// million). Zero is the French word.
 %spellout
-0: sioni
+0: zero
 1: ôko
 2: ûse
 3: otâ
-4: osiö
-5: okü
+4: usïö
+5: ukü
 6: omenë
 7: mbâsâmbâlâ
 8: miombe

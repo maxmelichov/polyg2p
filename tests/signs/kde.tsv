@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/kde.tsv; number words: data/rules/kde.rules)
+1	3 & 5	nnatu na mwanu	rows amp
+2	15/03/2026	likumi limo na mwanu Mwedi wa Tatu dyalupu mbili na makumi mavili na mwanu na imo	rows date_order date_form months
+2	Date: 25/12	Date: makumi mavili na mwanu Mwedi wa Nnyano na Nnyano na Mivili	rows date_order date_form months
+2	18/01	likumi limo na mwanu na natu Mwedi Ntandi	rows date_order date_form months
+2	20/07/1998	makumi mavili Mwedi wa Nnyano na Mivili alupu na dimia mwanu na ncheche na makumi mwanu na makumi ncheche na mwanu na natu	rows date_order date_form months
+9	5 €	mwanu Yuro	rows eur
+9	20 €	makumi mavili Yuro	rows eur

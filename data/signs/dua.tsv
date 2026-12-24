@@ -1,0 +1,7 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+amp	na		data/rules/dua.rules
+date_order	dmy		CLDR 50 common/main/dua.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/dua.xml
+months	dimɔ́di;ŋgɔndɛ;sɔŋɛ;diɓáɓá;emiasele;esɔpɛsɔpɛ;madiɓɛ́díɓɛ́;diŋgindi;nyɛtɛki;mayésɛ́;tiníní;eláŋgɛ́		CLDR 50 common/main/dua.xml
+weekdays	mɔ́s=mɔ́sú;kwa=kwasú;muk=mukɔ́sú;ŋgi=ŋgisú;ɗón=ɗónɛsú;esa=esaɓasú;ét=éti		CLDR 50 common/main/dua.xml
+abbr	ɓ.Ys=ɓoso ɓwá yáɓe lá;mb.Ys=mbúsa kwédi a Yés	eras	CLDR 50 common/main/dua.xml

@@ -1,6 +1,6 @@
 // Classical Syriac, vocalised (East Syriac points; the West Syriac vowels are accepted too), in the traditional eastern
-// pronunciation that keeps ā apart from ō. Letter values written from general knowledge, no source
-// opened; checked against the dev part of the gold (kaikki.org extract). Reads the vowel points: a word written without
+// pronunciation that keeps ā apart from ō. Letter values, vowel points and the soft letters: Wikipedia "Syriac alphabet";
+// checked against the dev part of the gold (kaikki.org extract). Reads the vowel points: a word written without
 // them comes out as consonants.
 // Added: soft b g d k p t after a vowel when the dots are missing, long consonants after short vowels, vocal schwa.
 // Numbers: the Wiktionary entries and the Wiktionary translations, Classical Syriac and Aramaic in Syriac script
@@ -11,6 +11,7 @@ script = Syrc
 status = indicative
 decimal = ܢܘܼܩܙܵܐ
 thousands = ,
+numbers = ar
 
 [classes]
 GL = ܒ ܓ ܕ ܗ ܘ ܙ ܚ ܛ ܝ ܟ ܠ ܡ ܢ ܣ ܤ ܦ ܨ ܩ ܪ ܫ ܬ
@@ -43,6 +44,8 @@ FV = a ɛ e i o u ɑ
 {VB}{DM} > {DM:2}{VB:1}
 {BGL}݁ > {BGH}
 ݁ > 0
+// the t behind a silent n is hard and long (ܡܕ݂ܝܼܢ݇ܬܵܐ məðittɑ, ܫܲܢ݇ܬܵܐ ʃattɑ)
+ܢ݇ܬ > ƭƭ / _{VM} | _ܘ[ܼܿ] | _ܝܼ | _ܹܝ
 // a letter under the line of occultation is silent
 {L}{DM}݇ > 0
 {L}݇ > 0

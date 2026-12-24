@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ff.tsv; number words: data/rules/ff.rules)
+1	7 + 8 = 15	jeeɗiɗi e jeetati woni sappo e jowi	rows plus eq
+1	25%	noogas e jowi e nder teemedere	rows percent
+1	50%	cappanɗe jowi e nder teemedere	rows percent
+1	3 & 5	tati e jowi	rows amp
+2	15/03/2026	sappo e jowi mbooy ujunaaje ɗiɗi e noogas e jeego'o	rows date_order date_form months
+2	Date: 25/12	Date: noogas e jowi bowte	rows date_order date_form months
+2	18/01	sappo e jeetati siilo	rows date_order date_form months
+2	20/07/1998	noogas morso ujunere e teemedde jeenayi e cappanɗe jeenayi e jeetati	rows date_order date_form months
+4	3,5	tati poofirgel jowi	rows decimal
+4	12,7	sappo e ɗiɗi poofirgel jeeɗiɗi	rows decimal
+9	5 €	jowi eroo	rows eur
+9	20 €	noogas eroo	rows eur

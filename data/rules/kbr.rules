@@ -1,0 +1,133 @@
+// Kafa (Kafi Noonoo, Ethiopia) in the Latin orthography of the schools: double letters are long, c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
+// ch is t͡ʃ, ʼ the glottal stop, e o are ɛ ɔ; ny zh ts only in borrowed words.
+// Sources: K. Leikola, "Talking Manjo" (University of Helsinki 2014), Table 1: the letters of Kafa beside the IPA (after Theil 2007 and Bender 2000);
+// "Morphology based spell checker for Kafi Noonoo" (Addis Ababa University thesis: the letters, which consonants are doubled, number words, Annex A);
+// Wikipedia "Kafa language" (r is a tap). Number words also: K. Meshesha, S. Cheru and R. Cremer in Chan's "Numeral Systems of the World's Languages"
+// (Numeralbank copy), whose long consonants are written here (Annex A has aabo, uuchoo for aabboo, uuchchoo).
+// Not in the spelling: the tones (high and low), so none is written. Textbooks do not all spell alike (Leikola).
+// Numbers: attested are 0 to 30, the tens, 100, 200, 1000, 2000, 3000 and 4000 (gutte, keejje, awudde before ballo and humo). The same ending on 5 to 9, and
+// putting the parts above 30 one after the other, are carried on from there.
+// Ethiopic letters, in books up to the late 1990s: ru.wikipedia.org "Каффа (язык)", syllable table. Five orders (u i a e o); a letter of the row ዐ after a
+// syllable makes its vowel long (ማዓ maa). Long consonants are not written there and so not read; the sixth order is not in the table.
+name = Kafa
+alias = kaffa kafi-noonoo kafinoonoo
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+ET = ሁ ሂ ሃ ሄ ሆ ሉ ሊ ላ ሌ ሎ ሙ ሚ ማ ሜ ሞ ሩ ሪ ራ ሬ ሮ ሱ ሲ ሳ ሴ ሶ ሹ ሺ ሻ ሼ ሾ ቁ ቂ ቃ ቄ ቆ ቡ ቢ ባ ቤ ቦ ቱ ቲ ታ ቴ ቶ ቹ ቺ ቻ ቼ ቾ ኑ ኒ ና ኔ ኖ ኣ ኩ ኪ ካ ኬ ኮ ዉ ዊ ዋ ዌ ዎ ዑ ዒ ዓ ዔ ዖ ዙ ዚ ዛ ዜ ዞ ዩ ዪ ያ ዬ ዮ ዱ ዲ ዳ ዴ ዶ ጁ ጂ ጃ ጄ ጆ ጉ ጊ ጋ ጌ ጎ ጡ ጢ ጣ ጤ ጦ ጩ ጪ ጫ ጬ ጮ ጱ ጲ ጳ ጴ ጶ ፉ ፊ ፋ ፌ ፎ ፑ ፒ ፓ ፔ ፖ
+LT = hu hi ha he ho lu li la le lo mu mi ma me mo ru ri ra re ro su si sa se so shu shi sha she sho qu qi qa qe qo bu bi ba be bo tu ti ta te to chu chi cha che cho nu ni na ne no ʼa ku ki ka ke ko wu wi wa we wo u i a e o zu zi za ze zo yu yi ya ye yo du di da de do ju ji ja je jo gu gi ga ge go xu xi xa xe xo cu ci ca ce co phu phi pha phe pho fu fi fa fe fo pu pi pa pe po
+
+[pre]
+{ET} > {LT}
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+ʼ > ʔ
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+d > d
+dd > dː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+p > p
+pp > pː
+q > kʼ
+qq > kʼː
+r > ɾ
+rr > ɾː
+s > s
+ss > sː
+t > t
+tt > tː
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+v > v
+// in borrowed words
+ny > ɲ
+zh > ʒ
+ts > t͡sʼ
+
+[stress]
+none
+
+[num]
+%card
+0: hulloo
+1: ikkoo
+2: guttoo
+3: keemo
+4: awuddoo
+5: uuchchoo
+6: shirittoo
+7: shabaattoo
+8: shimittoo
+9: yiixiyoo
+10: aashiroo
+11: aaraa >>
+20: hiyoo
+21: hiyaa >>
+30: shaashoo[ >>]
+40: aabboo[ >>]
+50: aachchoo[ >>]
+60: shichchoo[ >>]
+70: shaboo[ >>]
+80: shinnoo[ >>]
+90: yixanoo[ >>]
+100: ballo[ >>]
+200: <%attr< ballo[ >>]
+1000: humo[ >>]
+2000: <%attr< humo[ >>]
+%attr
+1: ikke
+2: gutte
+3: keejje
+4: awudde
+5: uuchche
+6: shiritte
+7: shabaatte
+8: shimitte
+9: yiixiye
+10: =%card=

@@ -3,12 +3,15 @@
 // The spelling does not show: ё ю я after a consonant are the front vowels ø y æ, elsewhere jo ju ja (гюн ɡyn, юрт jurt),
 // or jø jy before a front vowel (юрек jyrek);
 // къ is ɢ at the start of a word and q elsewhere; нг is ŋ (and ŋɡ over a suffix boundary, which cannot be seen).
-// Stress: last syllable. Russian loans keep the Kumyk rules.
+// Stress: last syllable, but not on the endings that [stress] lists: N. K. Dmitriev, Grammatika kumykskogo jazyka (1940, altaica.ru, read
+// 2026-12-23), pp. 44-46 ("the predicative affixes are unstressed": ишчи́мен, аварлы́сан, ишчи́дир), 93-109 (tenses), 119 (imperative).
+// Russian loans keep the Kumyk rules.
 name = Kumyk
 alias = qumuq kum-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 minus = минус
+gold = concept_kum
 
 [classes]
 L = а е ё и о у ы э ю я ә
@@ -16,6 +19,7 @@ L = а е ё и о у ы э ю я ә
 F = е и э ё ю ә
 CC = б в г д ж з й к л м н п р с т ф х ц ч ш щ
 V = ɑ æ e i o ø u y ɯ
+C = b β d ʤ d͡ʒ f ɡ ʁ h j k χ l m n ŋ p q ɢ r s ʃ t t͡s t͡ʃ v w z ʒ ɕ
 
 [text]
 // 3-чю, 21-чи: the short spelling of the ordinal ending
@@ -90,6 +94,27 @@ V = ɑ æ e i o ø u y ɯ
 
 [stress]
 mono = yes
+// the negation -ма in the past and the imperative: ба́рмадым, ге́лмесин, а́лмагъыз
+-3 / _{C}*(mɑ|me)d(ɯ|i)(m|ŋ|q|k)?#
+-4 / _{C}*(mɑ|me)d(ɯ|i)(lɑr|ler|ʁɯz|ɡiz)#
+-3 / _{C}*(mɑ|me)(sɯn|sin|ʁɯz|ɡiz)#
+-4 / _{C}*(mɑ|me)(sɯn|sin)(lɑr|ler)#
+// in the present and the future it is on the negation, also in the plural: барма́йман, барма́слар
+-2 / m_(j|s)(lɑr|ler)#
+// nouns in -ман (мусулман)
+final / (usulm|usurm|lejm|nɑrim|tjɑlm|kzɑm|ɑhrɑm)_n#
+// the predicative endings -ман -сан -быз -сыз, with the question particle -мы and without: бара́ман, бара́рсан, къуму́къбуз. Words of two
+// syllables are nouns (душман, инсан), -быз after a vowel may be "our" and -сыз after others than the tenses "without"
+-3 / {V}{C}+_{C}*(mɑn|men|sɑn|sen)m(ɯ|i|u|y)#
+-3 / {V}{C}+_{C}+b(ɯ|i|u|y)zm(ɯ|i|u|y)#
+-3 / {V}{C}+_[jsnqk]s(ɯ|i|u|y)zm(ɯ|i|u|y)# | {V}{C}+_s(ɯ|i|u|y)zm(ɯ|i|u|y)#
+-2 / {V}{C}+_{C}*(mɑn|men|sɑn|sen)#
+-2 / {V}{C}+_{C}+b(ɯ|i|u|y)z#
+-2 / m_[js]s(ɯ|i|u|y)z# | ʒ_[qk]s(ɯ|i|u|y)z# | (ʁ|ɡ)_ns(ɯ|i|u|y)z#
+final / hɑd_r#
+-2 / {V}{C}+_{C}*d(ɯ|i|u|y)r#
+// the question particle alone
+-2 / _[nqkjrŋtpβʃ]m(ɯ|i|u|y)# | {C}d_m(ɯ|i|u|y)# | m_sm(ɯ|i|u|y)# | {V}{C}+_lm(ɯ|i|u|y)#
 final
 
 [clitics]
@@ -106,6 +131,13 @@ $ = доллар
 № = номер
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

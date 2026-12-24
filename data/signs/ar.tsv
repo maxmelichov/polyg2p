@@ -1,0 +1,57 @@
+# Arabic (ar, Modern Standard). Words with vowel marks as in src/ar_text.rs. `{}` = place of the number. CLDR = CLDR 48 ar.xml; arwiki = Arabic Wikipedia (first part of the dump 2026-12). "right today" = the program says it already.
+pm	زَائِد أَوْ نَاقِص		arwiki (Group theory article reads the formula: "سالب b زائد أو ناقص الجذر التربيعي"); CLDR annotation زائد-ناقص
+ge	أَكْبَر مِنْ أَوْ يُسَاوِي		arwiki "أكبر من أو يساوي 1.000"; CLDR annotation أكبر من أو يعادل
+le	أَصْغَر مِنْ أَوْ يُسَاوِي	also أَقَلّ مِنْ أَوْ يُسَاوِي	arwiki متباينة "أصغر أو يساوي", "الأصغر من أو تساوي"; CLDR annotation أقل من أو يعادل
+gt	أَكْبَر مِنْ		arwiki متباينة; CLDR annotation
+lt	أَصْغَر مِنْ	also أَقَلّ مِنْ (CLDR)	arwiki متباينة
+ne	لَا يُسَاوِي		CLDR annotation; arwiki
+approx	حَوَالَيْ	before the number	arwiki "حوالي 99%"
+times	ضَرْب		CLDR annotation علامة الضرب
+times_dim	فِي		arwiki "20 مترا في 24 مترا", "9 أمتار في 7 أمتار"
+div	عَلَى	also مَقْسُوم عَلَى	arwiki "مقسوم على", "قسمة … على"
+eq	يُسَاوِي		arwiki
+plus	زَائِد		arwiki
+minus	سَالِب		arwiki "سالب b"
+minus_temp	{} تَحْتَ الصِّفْر	extra key: natural in weather reports, after the number and the unit; سَالِب is right too	arwiki "6,1° درجة مئوية تحت الصفر", "50 تحت الصفر"
+hash	رَقْم		arwiki "الدولي رقم 1559"
+percent	بِالْمِئَة		CLDR units بالمائة
+permille	فِي الْأَلْف		CLDR units and annotation ar
+degc	دَرَجَة مِئَوِيَّة	with agreement	CLDR units ar
+degf	دَرَجَة فَهْرَنْهَايْت		CLDR units ar; arwiki
+deg	دَرَجَة	with agreement	CLDR annotation
+at	آتْ		CLDR annotation علامة آت
+amp	وَ		arwiki
+slash	شَرْطَة مَائِلَة	in the table of src/codes.rs already; CLDR annotation شرطة	program; CLDR
+underscore	شَرْطَة سُفْلِيَّة	in the table of src/codes.rs already; CLDR annotation خط تحت السطر	program
+dot	نُقْطَة	in web addresses دُوت is as common	CLDR annotation
+dot_web	دُوت	extra key	arwiki "بي بي سي أرابك دوت كوم"
+dash	-	silent	
+colon_scale	إِلَى		arwiki "بنسبة 2 إلى 1"
+colon_score	مُقَابِل	also for 3-2 after a word for a match or a result	arwiki "بثلاثة أهداف مقابل هدفين", "336 مقابل 321"
+range	مِنْ {} إِلَى {}		arwiki "من 40 إلى 70"
+range_date	مِنْ {} إِلَى {}		arwiki "من 1920 إلى 1945"
+sq2	مِتْر مُرَبَّع		CLDR units ar
+cube	مِتْر مُكَعَّب		CLDR units ar
+decimal	فَاصِلَة		program
+thousands	,	Arabic digits: ٬; the Maghreb writes a point	CLDR numbers ar
+date_order	dmy		CLDR dates ar
+date_form	{day_ord} مِنْ {month}[ {year}]	23/09 is read "23 على 9"	program (dates with a year); arwiki "الخامس من آذار"
+months	يَنَايِر;فِبْرَايِر;مَارِس;أَبْرِيل;مَايُو;يُونِيُو;يُولِيُو;أُغُسْطُس;سِبْتَمْبِر;أُكْتُوبِر;نُوفَمْبِر;دِيسَمْبِر		CLDR dates ar
+weekdays	-	no short forms	CLDR dates ar
+time_full	السَّاعَة {hour_ord}		arwiki "الساعة التاسعة"
+time_form	السَّاعَة {hour_ord} وَ{m} دَقِيقَة	with quarter and half	arwiki "الساعة التاسعة وخمسين دقيقة"
+time_zero	السَّاعَة الثَّانِيَة عَشْرَة وَ{m} دَقِيقَة		arwiki "الساعة الثانية عشرة والنصف بعد منتصف الليل"
+hour_word	-	السَّاعَة stands before	
+duration_form	{h} سَاعَة وَ{m} دَقِيقَة	with agreement: ساعة, ساعتان, ساعات	CLDR units ar
+half	نِصْف		arwiki
+quarter	رُبْع		arwiki
+threequarter	ثَلَاثَة أَرْبَاع		program
+number_abbr	-	رقم is written in full	
+abbr	-	م after a year=مِيلَادِي	CLDR eras: م = ميلادي
+million_abbr	bn=مِلْيَار;M=مِلْيُون	plural after 3-10 مَلَايِين, مِلْيَارَات	CLDR numbers ar (long)
+ext_said	unknown		
+range_cue	صَفْحَة;الصَّفَحَات;الْفَصْل;الْأَرْقَام;الْمَادَّة		ordinary words of the language
+ratio_cue	نِسْبَة;بِنِسْبَة;مِقْيَاس;بِمِقْيَاس		arwiki "بنسبة 3:2"
+date_cue	يَوْم;فِي;مِنْ;إِلَى;حَتَّى		arwiki
+time_cue	السَّاعَة		arwiki "الساعة 19:00"
+section	قسم	the word for § before a number	CLDR annotations ar

@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	ringana na		data/rules/ts.rules
+plus	hlanganisa		data/rules/ts.rules
+minus	susa		data/rules/ts.rules
+percent	tiphesente		data/rules/ts.rules
+deg	tidigiri		data/rules/ts.rules
+amp	na		data/rules/ts.rules
+range	ku ya eka		data/rules/ts.rules
+decimal	poyinti		data/rules/ts.rules
+months	Sunguti;Nyenyenyani;Nyenyankulu;Dzivamisoko;Mudyaxihi;Khotavuxika;Mawuwani;Mhawuri;Ndzhati;Nhlangula;Hukuri;N’wendzamhala		CLDR 50 common/main/ts.xml
+weekdays	Mus=Musumbhunuku;Bir=Ravumbirhi;Har=Ravunharhu;Ne=Ravumune;Tlh=Ravuntlhanu;Mug=Mugqivela;Son=Sonta		CLDR 50 common/main/ts.xml
+usd	tidolara		data/rules/ts.rules
+eur	tiyuro		data/rules/ts.rules
+gbp	tiphawundi		data/rules/ts.rules

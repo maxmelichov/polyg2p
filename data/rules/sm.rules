@@ -1,5 +1,6 @@
 // Samoan (Gagana Sāmoa), the formal register (t, n, ŋ; the colloquial one has k and ŋ for t and n).
-// Sources: Wikipedia "Samoan language" (alphabet, phonology, stress, numbers); omniglot.com, numbers in Samoan.
+// Sources: Wikipedia "Samoan language" (alphabet, phonology, stress, numbers); A. Pawley in
+// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (ma le before the units), and UniNum (Ritchie et al. 2019, CC BY 4.0) (million, billion).
 // The spelling with the glottal stop (ʻ) and macrons is phonemic; many texts leave both out, and then the glottal stops and
 // long vowels are lost. g is ŋ; l is a tap between a, o, u and i.
 name = Samoan
@@ -8,15 +9,286 @@ script = Latn
 gold = wikt_sm
 status = indicative
 apostrophe = ʻ
+marks = āēīōū ʻ
 decimal = pine
 thousands = ,
 minus = tōʻese
 
 [classes]
+// the letters of a word typed without marks
+Z = a b c d e f g h i j k l m n o p q r s t u v w x y z
+Q = a b c d e f g h i j k l m n o p q r s t u v w x y z ʻ
 V = a e i o u ā ē ī ō ū á é í ó ú
 L = aː eː iː oː uː
 S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
+
+[unmarked]
+// words typed without macron and glottal stop (tools/polynesian_marks.py)
+aai > ʻaʻai
+aano > ʻaʻano
+aapu > ʻaʻapu
+aasi > ʻaʻasi
+aasia > ʻaʻasia
+aati > ʻaʻati
+aave > ʻaʻave
+afai > ʻafai
+afu > āfu
+aisa > ʻaisā
+aisola > ʻaisola
+anea > ānea
+anufe > ʻanufe
+aoa > āoa
+apa > ʻapa
+apaapa > ʻapaʻapa
+apaau > ʻapaʻau
+apogaleveleve > ʻapogāleveleve
+asi > ʻasi
+ateatea > āteatea
+ati > ʻati
+atoa > ʻātoa
+atopau > ʻatopaʻu
+atotupe > ʻatotupe
+aue > auē
+aufia > ʻaʻufia
+auona > auʻona
+ave > ʻave
+eleelea > ʻeleʻelea
+elemutu > ʻelemutu
+eli > ʻeli
+emo > ʻemo
+ese > ʻese
+eseesega > ʻeseʻesega
+faaesea > faʻaesea
+faafana > faʻafana
+faafanua > faʻafanua
+faafoa > faʻafoa
+faafoe > faʻafoe
+faaifo > faʻaifo
+faaiteite > faʻaʻiteʻite
+faalagi > faʻalagi
+faalalo > faʻalalo
+faalata > faʻalata
+faalima > faʻalima
+faalogo > faʻalogo
+faalogoga > faʻalogoga
+faalua > faʻalua
+faamafulifuli > faʻamāfulifuli
+faamai > faʻamaʻi
+faamaimai > faʻamaʻimaʻi
+faamalamalama > faʻamālamalama
+faamalu > faʻamalu
+faamamai > faʻamamaʻi
+faamanifi > faʻamanifi
+faamata > faʻamata
+faamatamata > faʻamatamata
+faamatau > faʻamataʻu
+faamate > faʻamate
+faamatuatagata > faʻamātuatagata
+faamaulu > faʻamaulu
+faamutu > faʻamutu
+faanifo > faʻanifo
+faaoge > faʻaoge
+faaono > faʻaono
+faapefea > faʻapēfea
+faapiopio > faʻapiʻopiʻo
+faaputu > faʻaputu
+faasala > faʻasala
+faasalaga > faʻasalaga
+faasiusiu > faʻasiʻusiʻu
+faasu > fāʻasu
+faasusu > faʻasusu
+faataa > faʻataʻa
+faatafa > faʻatafa
+faataliga > faʻataliga
+faatapulaa > faʻatapulaʻa
+faatau > faʻatau
+faatilotilo > faʻatilotilo
+faatolu > faʻatolu
+faatuai > faʻatuai
+faatuatuai > faʻatuatuai
+faatulutulu > faʻatulutulu
+faavalu > faʻavalu
+fagua > fāgua
+faititili > fāititili
+fali > falī
+faliu > fāliu
+fanau > fānau
+faʻamafulifuli > faʻamāfulifuli
+faʻamalamalama > faʻamālamalama
+faʻamatuatagata > faʻamātuatagata
+faʻapefea > faʻapēfea
+faʻasu > fāʻasu
+feaveai > feʻaveaʻi
+felau > felaʻu
+fetu > fetū
+fonofono > fōnofono
+fotuai > fōtuaʻi
+fotuaʻi > fōtuaʻi
+fuaiupu > fuaiʻupu
+fuamoa > fuāmoa
+gaau > gāʻau
+gao > gaʻo
+gaʻau > gāʻau
+gu > gū
+iato > ʻiato
+ieie > ʻieʻie
+iila > ʻiʻila
+iite > ʻiʻite
+iliola > ʻiliola
+imoa > ʻimoa
+inai > inaʻi
+ini > ʻini
+inoino > ʻinoʻino
+iole > ʻiole
+isa > ʻisa
+ite > ʻite
+itea > ʻitea
+iu > iʻu
+laa > laʻa
+laalaa > laʻalaʻa
+laasia > laʻasia
+laau > lāʻau
+lafalafa > lafalafā
+lagia > lagiā
+lagilagia > lagilagiā
+lalaa > lalaʻa
+lalau > lalaʻu
+latou > lātou
+laua > lāʻua
+laʻau > lāʻau
+laʻua > lāʻua
+lii > liʻi
+lilii > liliʻi
+lio > liʻo
+lofia > lōfia
+maa > maʻa
+maai > maʻai
+maalili > maʻalili
+maamaa > maʻamaʻa
+mafana > māfana
+mafaufau > māfaufau
+mafine > māfine
+magalafu > magālafu
+magalima > magālima
+magamaga > māgamaga
+maiaitu > maʻiaitu
+mailasi > maʻilasi
+mailili > maʻilili
+maimai > maʻimaʻi
+maimanatu > maʻimanatu
+maimasina > maʻimāsina
+maito > maʻitō
+malou > maloʻu
+malulu > malūlū
+manifinifi > mānifinifi
+manua > manuʻa
+masaga > māsaga
+masima > māsima
+masina > māsina
+mataa > mataʻa
+matafa > matafā
+matalilii > mataliliʻi
+matasele > matāsele
+matasusu > matāsusu
+matatalo > matātalo
+mataua > matāua
+mataupega > matāʻupega
+matautia > mataʻutia
+matavana > matāvana
+mataʻupega > matāʻupega
+matou > mātou
+matuaoti > mātuaoti
+mavava > māvava
+maʻimasina > maʻimāsina
+maʻito > maʻitō
+oe > ʻoe
+ofu > ʻofu
+olo > ʻolo
+oomi > ʻoʻomi
+opa > ʻopa
+oulua > ʻoulua
+outou > ʻoutou
+pa > pā
+paaa > paʻaʻa
+paepae > paʻepaʻe
+paupau > paʻupaʻu
+pepea > pepeʻa
+pii > piʻi
+pio > piʻo
+pu > pū
+puai > puaʻi
+pupu > pūpū
+puupuu > puʻupuʻu
+saa > saʻa
+saasaa > saʻasaʻa
+samasama > sāmasama
+saula > saʻulā
+saʻula > saʻulā
+sio > siʻo
+siu > siʻu
+siusiu > siʻusiʻu
+su > sū
+suaga > sūaga
+suiga > suʻiga
+suisuiga > suʻisuʻiga
+susue > susuʻe
+taa > taʻa
+taefee > taefeʻe
+taeoti > taeʻoti
+tafeaga > tāfeaga
+taiva > tāiva
+taligaimoa > taligaʻimoa
+tamalau > tāmalau
+tane > tāne
+taoto > taʻoto
+tapaa > tapaʻa
+tatou > tātou
+tauau > tauʻau
+tauo > taʻuo
+taupou > tāupou
+teaia > teaiʻa
+ti > tī
+tia > tiʻa
+tietie > tiʻetiʻe
+tilatu > tilatū
+timuga > tīmuga
+tina > tinā
+toatoa > toʻatoʻa
+toelau > toʻelau
+too > toʻo
+totoa > totoʻa
+tu > tū
+tuaa > tuaʻā
+tuaʻa > tuaʻā
+tuitui > tuʻituʻi
+tuuu > tuʻuʻu
+umi > ʻumi
+utua > ʻutua
+utufiti > ʻutufiti
+uu > ʻuʻu
+vaa > vaʻa
+vaai > vaʻai
+vaalele > vaʻalele
+vaea > vāea
+vaega > vāega
+vaevae > vāevae
+valata > vālata
+ʻaisa > ʻaisā
+ʻapogaleveleve > ʻapogāleveleve
+ʻatoa > ʻātoa
+
+[pre]
+// two equal vowels in a word typed without marks have the glottal stop between them (faamatai = faʻamatai); of three the first (faaaloalo)
+0 > W / #_{Z}+#
+aaa > aʻaA / W{Q}*_
+a > aʻ / W{Q}*_a
+e > eʻ / W{Q}*_e
+i > iʻ / W{Q}*_i
+o > oʻ / W{Q}*_o
+u > uʻ / W{Q}*_u
+W > 0
+A > a
 
 [map]
 a > a
@@ -153,3 +425,12 @@ w = dabolju
 x = eks
 y = waj
 z = zi
+
+[units]
+// words: no source found for this language, borrowed: the English words in the Samoan spelling
+km = kilomita
+m = mita
+cm = senitimita
+kg = kilokalama
+g = kalama
+l = lita

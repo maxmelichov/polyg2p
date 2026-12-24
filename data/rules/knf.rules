@@ -1,0 +1,139 @@
+// Mankanya, Mankaañ (Senegal, Guinea-Bissau), the Senegalese orthography.
+// Sources: Senegal, decree 2005-984 on the spelling of Mankaañ (letters; ŧ the interdental fricative, ţ ş the retroflex stop and fricative; ë central; doubled
+// vowels long; plain u is the lax, ú the tense vowel); Wikipedia "Mankanya language" (phonology, after T. Gaved 2020).
+// h is the velar fricative x (the only back fricative of the phonology). ţ ş are also typed ț ș. Wikipedia: the stress is on the first syllable of
+// the root, which the spelling does not show: none is written.
+// Numbers: 1 to 999 as the Mankanya Bible writes them (Genesis: iñeen-week ŋyaaş ŋtëb na ŋşubal kañeen 205, iñeen-paaj na kañeen 65). A 1 after tens and hundreds is ŋi lolen, from the list
+// of Guinea-Bissau in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): with na, 61 would be 70. oŋkont 1000 is from the same list.
+// No source at hand gives the million.
+// M. Trifkovic, Le mancagne, étude phonologique et morphologique (Dakar 1969): no tone; a predictable stress that lengthens its syllable; e o u i a and a sixth vowel.
+// Zero: no word in the sources, the French one is read.
+name = Mankanya
+alias = knf-sn knf-gw mankaañ mancagne
+script = Latn
+status = unmeasured
+thousands = .
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ñ ŋ ţ ş ŧ
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+ț > ţ
+ș > ş
+t[̧̦] > ţ
+s[̧̦] > ş
+á > a
+é > e
+í > i
+ó > o
+ú > U
+
+[map]
+U > u
+Uu > uː
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > ʊ
+uu > ʊː
+ë > ə
+b > b
+c > c
+d > d
+f > f
+g > ɡ
+h > x
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+ş > ʂ
+t > t
+ţ > ʈ
+ŧ > θ
+v > v
+w > w
+x > ks
+y > j
+z > z
+ng > ŋɡ
+nk > ŋk
+nj > ɲɟ
+nc > ɲc
+nţ > ɳʈ
+nş > ɳʂ
+m > ɱ / _f
+' > 0
+
+[stress]
+none
+
+[words]
+zero zeʁˈo
+
+[num]
+%spellout
+0: zero
+1: uloŋ
+2: ŋtëb
+3: ŋwajanţ
+4: ŋbaakër
+5: kañeen
+6: paaj
+7: paaj na uloŋ
+8: bakreŋ
+9: kañeen kaloŋ
+10: iñeen[ na >>]
+20: iñeen <<[ >%n>]
+100: iñeen week[ >%n>]
+200: iñeen week ŋyaaş <<[ >%n>]
+1000: oŋkont[ >%n>]
+2000: oŋkont <<[ >%n>]
+10001: =%none=
+%n
+1: ŋi lolen
+2: na =%spellout=
+
+[symbols]
+& = në
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

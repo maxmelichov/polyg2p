@@ -7,4 +7,6 @@ PAIRS = [
     ("ɾ", "r"),
     ("ʂ", "ʃ"), ("ɕ", "ʃ"),
     ("β", "b"),
+    ("χ", "x"),  # х of back words; one fricative
+    ("ɛ", "e"), ("œ", "ø"), ("ʏ", "y"),  # one front open-mid vowel, one ө, one ү; the lax signs are those of single entries
 ]

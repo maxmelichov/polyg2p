@@ -416,6 +416,36 @@ fn match_lit(cs: &[char], i: usize, lit: &str) -> Option<usize> {
     if cs.get(j).is_some_and(|c| c.is_alphabetic()) { None } else { Some(j) }
 }
 
+/// A number written with letters and the sign ʹ or ΄ after them (κεʹ 25, ͵αωκγʹ 1823, στʹ 6), and where it ends. One letter
+/// alone (Αʹ) is more often an ordinal or a label and stays.
+fn letter_number(cs: &[char], i: usize) -> Option<(u32, usize)> {
+    let low = |k: usize| cs.get(k).and_then(|c| c.to_lowercase().next());
+    let value = |k: usize| -> Option<(u32, usize)> {
+        let c = low(k)?;
+        if c == 'σ' && low(k + 1) == Some('τ') {
+            return Some((6, 2));
+        }
+        let at = |s: &str| s.chars().position(|x| x == c).map(|p| p as u32 + 1);
+        let v = at("αβγδεϛζηθ").or(if c == 'ς' { Some(6) } else { None }).or(at("ικλμνξοπϟ").map(|v| v * 10)).or(at("ρστυφχψωϡ").map(|v| v * 100))?;
+        Some((v, 1))
+    };
+    let (mut k, mut n, mut last) = (i, 0, u32::MAX);
+    if cs.get(k) == Some(&'͵') {
+        let (v, l) = value(k + 1)?;
+        (k, n, last) = (k + 1 + l, v * 1000, 1000);
+    }
+    while let Some((v, l)) = value(k) {
+        // hundreds, then tens, then units
+        let size = if v >= 100 { 100 } else if v >= 10 { 10 } else { 1 };
+        if size >= last {
+            return None;
+        }
+        (k, n, last) = (k + l, n + v, size);
+    }
+    let end = cs.get(k).is_some_and(|c| matches!(c, 'ʹ' | '΄')) && !cs.get(k + 1).is_some_and(|c| c.is_alphanumeric());
+    (end && k > i + 1).then_some((n, k + 1))
+}
+
 fn acronym(cs: &[char], i: usize, key: &str, dotted: bool, last: &mut usize) -> Option<String> {
     if let Some(&(_, nom, gen_, acc)) = FULL.iter().find(|f| f.0 == key) {
         let pv = prev_words(cs, i, 2);
@@ -449,8 +479,142 @@ fn acronym(cs: &[char], i: usize, key: &str, dotted: bool, last: &mut usize) -> 
     None
 }
 
+/// Letter numerals that are ordinals: after a name (`Λουδοβίκος ΙΔʹ` 14ος, `του Γεωργίου Αʹ` 1ου) and before a noun in -ος (`Βʹ Παγκόσμιος Πόλεμος`)
+/// the numeral takes the ending of that word. `None` when the text has none.
+fn letter_ordinals(text: &str) -> Option<String> {
+    if !text.contains(['\u{374}', 'ʹ', '΄']) {
+        return None;
+    }
+    let c: Vec<char> = text.nfc().collect();
+    let mut out = String::with_capacity(text.len());
+    let (mut i, mut changed) = (0, false);
+    let mut prev = String::new();
+    while i < c.len() {
+        // (the numeral sign ʹ is a letter in Unicode; a word ends before it)
+        if !c[i].is_alphabetic() || c[i] == 'ʹ' {
+            if !c[i].is_whitespace() {
+                prev.clear();
+            }
+            out.push(c[i]);
+            i += 1;
+            continue;
+        }
+        let e = (i..c.len()).find(|&k| !c[k].is_alphabetic() || c[k] == 'ʹ').unwrap_or(c.len());
+        let w: String = c[i..e].iter().collect();
+        let sign = c.get(e).is_some_and(|x| matches!(x, 'ʹ' | '΄')) && !c.get(e + 1).is_some_and(|x| x.is_alphanumeric());
+        // (letter_number leaves one letter alone)
+        let n = letter_number(&c, i).map(|n| n.0).or_else(|| {
+            let one = sign && e == i + 1;
+            "αβγδεϛζηθ".chars().position(|x| one && Some(x) == c[i].to_lowercase().next()).map(|p| p as u32 + 1)
+        });
+        if let Some(n) = n.filter(|_| sign) {
+            let next: String = c[e + 1..].iter().skip_while(|x| **x == ' ').take_while(|x| x.is_alphabetic()).collect();
+            let p = bare(&prev);
+            let ends = |e: &[&str]| prev.starts_with(char::is_uppercase) && p.chars().count() > 3 && e.iter().any(|x| p.ends_with(x));
+            let end = if ends(&["οσ", "ησ", "ασ", "ευσ"]) || bare(&next).ends_with("οσ") {
+                "ος"
+            } else if ends(&["ου"]) {
+                "ου"
+            } else if ends(&["ο"]) {
+                "ο"
+            } else if ends(&["α", "η"]) {
+                "η"
+            } else {
+                ""
+            };
+            if !end.is_empty() {
+                out.push_str(&format!("{n}{end}"));
+                (i, changed) = (e + 1, true);
+                prev.clear();
+                continue;
+            }
+        }
+        out.push_str(&w);
+        prev = w;
+        i = e;
+    }
+    changed.then_some(out)
+}
+
+/// After the feminine article (στις, τις, στη, την) 1, 3 and 4 are feminine whatever is counted, hours or days: στις 14:30, τις 4 Ιουλίου, μετά τις 3.
+/// So are they after ώρα (ώρα 3:00), where the `η ώρα` of the full hour (data/signs/el.tsv) is not said again. In `στις 3 και 4 Ιουλίου` the article goes for both numbers.
+fn feminine_after_article(text: &str) -> Option<String> {
+    if !text.bytes().any(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let c: Vec<char> = text.chars().collect();
+    let run = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_ascii_digit()).count();
+    let word = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect::<String>();
+    // a whole number below 100, in the feminine; `None` where it is part of a longer one or has a sign
+    let number = |i: usize| -> Option<(String, usize)> {
+        let e = i + run(i);
+        let more = matches!(c.get(e), Some('.' | ',' | '/')) && run(e + 1) > 0 || c.get(e).is_some_and(|x| x.is_alphabetic() || matches!(x, '%' | '°' | '€' | '$'));
+        let n: u128 = c[i..e].iter().collect::<String>().parse().ok()?;
+        if more || e - i > 2 || c[i] == '0' {
+            return None;
+        }
+        let mut w = crate::num::cardinal(n, crate::Lang::El);
+        let last = w.last_mut()?;
+        *last = match last.as_str() { "ένα" => "μία", "τρία" => "τρεις", "τέσσερα" => "τέσσερις", "δεκατρία" => "δεκατρείς", "δεκατέσσερα" => "δεκατέσσερις", _ => return None }.into();
+        Some((w.join(" "), e))
+    };
+    let mut out = String::with_capacity(text.len() + 32);
+    let (mut i, mut done, mut changed) = (0, 0, false);
+    while i < c.len() {
+        if !c[i].is_ascii_digit() || i < 2 || c[i - 1] != ' ' {
+            i += 1;
+            continue;
+        }
+        let b = c[..i - 1].iter().rposition(|x| !x.is_alphabetic()).map_or(0, |k| k + 1);
+        let article = c[b..i - 1].iter().collect::<String>().to_lowercase();
+        let singular = matches!(article.as_str(), "στη" | "στην" | "τη" | "την");
+        let hour = article == "ώρα";
+        if !(hour || matches!(article.as_str(), "στις" | "τις") || singular && run(i) == 1 && c[i] == '1') {
+            i += run(i);
+            continue;
+        }
+        let (first, e) = match number(i) {
+            Some((w, e)) => (Some(w), e),
+            None => (None, i + run(i)),
+        };
+        // 3 και 4 Ιουλίου, 3-4 Ιουλίου
+        let sep = [" και ", " έως ", " ως ", "-", "–", " - ", " – ", ", "].iter().find(|s| s.chars().enumerate().all(|(k, x)| c.get(e + k) == Some(&x))).map_or(0, |s| s.chars().count());
+        let second = (sep > 0 && run(e + sep) > 0).then(|| number(e + sep)).flatten().filter(|(_, z)| c.get(*z) == Some(&' ') && MONTHS_OF.contains(&bare(&word(z + 1)).as_str()));
+        // the full hour: στις 7:00
+        let full = if first.is_none() { 0 } else { [":00", " η ώρα"][..1 + usize::from(hour)].iter().find(|s| s.chars().enumerate().all(|(k, x)| c.get(e + k) == Some(&x)) && !c.get(e + s.chars().count()).is_some_and(|x| x.is_alphanumeric() || *x == ':')).map_or(0, |s| s.chars().count()) };
+        if first.is_none() && second.is_none() {
+            i = e;
+            continue;
+        }
+        out.extend(&c[done..i]);
+        match first {
+            Some(w) => out.push_str(&w),
+            None => out.extend(&c[i..e]),
+        }
+        (i, done, changed) = (e, e, true);
+        if full > 0 {
+            (i, done) = (e + full, e + full);
+        } else if c.get(e) == Some(&':') && run(e + 1) == 2 {
+            out.push_str(" και ");
+            (i, done) = (e + 3, e + 1);
+        } else if let Some((w, z)) = second {
+            out.extend(&c[e..e + sep]);
+            out.push_str(&w);
+            (i, done) = (z, z);
+        }
+    }
+    out.extend(&c[done..]);
+    changed.then_some(out)
+}
+
+/// The months in the genitive, without accents (`bare`).
+const MONTHS_OF: &[&str] = &["ιανουαριου", "φεβρουαριου", "μαρτιου", "απριλιου", "μαιου", "ιουνιου", "ιουλιου", "αυγουστου", "σεπτεμβριου", "οκτωβριου", "νοεμβριου", "δεκεμβριου"];
+
 /// The text with abbreviations, Greek-capital acronyms, ranges, small fractions and °C written out.
 pub fn prenormalize(text: &str) -> String {
+    let numerals = letter_ordinals(text);
+    let hours = feminine_after_article(numerals.as_deref().unwrap_or(text)).or(numerals);
+    let text = hours.as_deref().unwrap_or(text);
     let cs: Vec<char> = text.nfc().collect();
     let head = headline(&cs);
     let mut out = String::with_capacity(text.len() + 16);
@@ -508,8 +672,17 @@ pub fn prenormalize(text: &str) -> String {
                 }
             }
         }
+        // κεʹ, ͵αωκγʹ, ΙΔ΄
+        if boundary && (c == '͵' || c.is_alphabetic()) {
+            if let Some((n, e)) = letter_number(&cs, i) {
+                out.push_str(&n.to_string());
+                i = e;
+                continue;
+            }
+        }
         if boundary && c.is_alphabetic() {
-            let after_num = prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit());
+            // (not a letter glued to a dotted name: 802.11g)
+            let after_num = prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit()) && !crate::norm::dotted_name_before(&cs, i);
             // σελ. 45-67 -> σελίδες, σελ. 45 -> σελίδα
             if let Some(j) = match_at(&cs, i, "σελ.") {
                 let range = next_non_space(&cs, j).and_then(|(k, _)| digits(&cs, k, 4)).and_then(|(_, e)| next_non_space(&cs, e)).is_some_and(|(_, c)| "-–".contains(c));
@@ -600,12 +773,21 @@ mod tests {
     use super::prenormalize as p;
 
     #[test]
+    fn numbers_in_letters() {
+        for (a, b) in [("κεφάλαιο κεʹ", "κεφάλαιο 25"), ("το ͵αωκγʹ,", "το 1823,"), ("ΙΔ΄ και στʹ", "14 και 6"), ("Αʹ και εκʹ", "Αʹ και εκʹ"), ("και", "και")] {
+            assert_eq!(p(a), b);
+        }
+    }
+
+    #[test]
     fn abbreviations() {
         assert_eq!(p("καλλιτέχνες κ.ά. στην εκδήλωση"), "καλλιτέχνες και άλλα στην εκδήλωση");
         assert_eq!(p("το 438 π.Χ. και το 476 μ.Χ."), "το 438 προ Χριστού και το 476 μετά Χριστόν.");
         assert_eq!(p("στις 7:00 μ.μ. στην αίθουσα"), "στις 7:00 μετά μεσημβρίας στην αίθουσα");
         assert_eq!(p("περίπου 500 χλμ. μέσω"), "περίπου 500 χιλιόμετρα μέσω");
         assert_eq!(p("στα 50 χλμ./ώρα εντός"), "στα 50 χιλιόμετρα την ώρα εντός");
+        assert_eq!(p("Λουδοβίκος ΙΔʹ, του Γεωργίου Αʹ, κεφάλαιο ιγʹ, Βʹ Παγκόσμιος Πόλεμος, σελ. κεʹ"), "Λουδοβίκος 14ος, του Γεωργίου 1ου, κεφάλαιο 13, 2ος Παγκόσμιος Πόλεμος, σελίδα 25");
+        assert_eq!(p("στις 14:30"), "στις δεκατέσσερις και 30");
         assert_eq!(p("εμβαδόν 80 τ.μ. και βάθος 12 μ. εδώ"), "εμβαδόν 80 τετραγωνικά μέτρα και βάθος 12 μέτρα εδώ");
         assert_eq!(p("περίπου 10,5 εκ. κατοίκους, ύψος 30 εκ."), "περίπου 10,5 εκατομμύρια κατοίκους, ύψος 30 εκατοστά.");
         assert_eq!(p("βλ. σελ. 45-67 της έκδοσης"), "βλέπε σελίδες 45 έως 67 της έκδοσης");

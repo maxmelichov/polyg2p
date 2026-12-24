@@ -7,37 +7,62 @@
 // A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
 // ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics;
 // verbs have it on می- نمی- نـ بـ.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Persian
 alias = fas pes per fa-ir
 script = Arab
 gold = fas_arab_broad fas_arab_narrow
 decimal = مُمَيِّز
-minus = مَنفې
+minus = مَنفْی
 thousands = ,
+dot = نُقطِه
+times = ضَرب دَر
+over = تَقسیم بَر
 
 [classes]
 A = َ ِ ُ
 K = ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن ه ڤ ي ء
 N = ٲ ې ۇ ۆ
 P = a e o ɑ i u
-C = b p t s d͡ʒ t͡ʃ h x d z r ʒ ʃ ʔ ɢ f k ɡ l m n v j ŋ
+C = b p t s d͡ʒ t͡ʃ h x d z r ʒ ʃ ʔ ɢ q ɣ f k ɡ l m n v j ŋ
 // past stems, whose personal endings have no stress
 PS = کَرد رَفت شُد بۇد گُفت دٲشت دٲد زَد دېد خُرد خۇرد ٲمَد آمَد نِشَست گِرِفت تَڤٲنِست خٲست خٮٲست دٲنِست پُرسېد رِسېد کِشېد خَرېد فَهمېد شِنېد گُذَشت گُزَشت بُرد نِڤِشت سٲخت ٲڤَرد آڤَرد اُفتٲد فِرِستٲد
 // nouns that end in am, not "my"
-AM = مُنَزز مُهتَر قَد آد ٲد قَل مَري مَرْي ءٲل عٲل هَر حَر مُسلِ مُجَسس مُسَمم مُقَدد مُءَزز شِک دِره خُرر رُست سِت مُهَرر مُهک مُستَهک سَن مٲت خٲت هٲت پَرچ اَءز ءَءز عَز بَلق
+AM = مُنَزز مُهتَر قَد آد ٲد قَل مَري مَرْي ءٲل عٲل هَر حَر مُسلِ مُجَسس مُسَمم مُقَدد مُءَزز شِک دِره خُرر رُست سِت مُهَرر مُهک مُستَهک سَن مٲت خٲت هٲت پَرچ اَءز ءَءز عَز بَلق رَق شَلغ بَلغ
 // nouns that end in eman
 MAN = سٲخت پٲرت پٲرل پٲنس مُبل چېد زٲي پُرس
 // present and past stems that take the negative and the subjunctive prefix
 VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad dɑn dɑd deh dah ɑmad ɑj xɑst xɑh tavɑn xord xor ɡereft ɡir zad zan ɡozɑʃt ɡozɑr res fahm neveʃt nevis xun xɑn ferest baxʃ kɑr ʃen mɑn mir juft oft parid par porsid pors ʃo ro de ɡi koʃ bar bord xar xarid
+
+[text]
+// God: allāh, -ollāh in names and phrases (عبدالله abdollāh, آیت‌الله), -ʔallāh after hamza (ان‌شاءالله), vallāh; not اللهم
+والله > وَلّاه / (#|~{letter})_(#|~{letter})
+عبدالله > عَبْدُلّاه
+آیت‌?الله > آیَتُلّاه
+‌الله > ُ‌لّاه / ~ء{letter}_
+الله > اَلّاه / (#|~{letter})_~م | ء_~م
+الله > ُلّاه / {letter}_~م
 
 [pre]
 // the word و: the reading o or va
 ۆ{A} > ۆ / #_#
 ڤ > ڤَ / #_#
 ي > ی / #_#
-(ي|ى) > ی / _##
+// (not the consonant after a long vowel of the sounded spelling: برای, روی alone)
+(ي|ى) > ی / ~(ٲ|ۇ|ۆ|ۏ|ُ)_##
 ك > ک
 ة > ت
+// the patterns taCaCCoC, motaCaCCeC (تشدد متفکر)
+[ُِ] > َ / #تَ{K}_{K}{A}?ّ | #مُت_{K}{A}?ّ | #مُتَ{K}_{K}{A}?ّ
+[ُِ] > َ / #مُت_{K}َ{K}{A}?ّ
+// a doubled consonant stands after a vowel (مدرس)
+0 > َ / {K}~ل_{K}{A}?ّ
+// -ije, -ijat: one j after i (شخصیت); ay before a doubled j is no long vowel (معین سیاح)
+ّ > 0 / ېي{A}?_
+ې > 0 / َ_يّ
+َې > َي / _ّ
+// ای and وی at the end are one syllable (جای بوی)
+ې > ي / ٲ_# | #{K}ۇ_#
 // the doubling mark stands after the vowel mark in canonical order
 {A}ّ > ّ{A}
 {K}ّ > {K}{K}
@@ -49,7 +74,11 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 0 > · / {*}{*}*{K}_َش# | {K}~{AM}_َم# | {*}{*}*ٮِ_‌?(ء|ٮ)?َم#
 0 > · / {*}{*}*{K}~{MAN}_ِمٲن# | {*}{*}*{K}_ِ(تٲن|شٲن)#
 0 > · / {PS}_(َم|َند|ېم|ېد)#
-// adverbs in -an (لطفاً)
+// adverbs in -an: the tanwin of the author and what is read for its alef are one ending, on either side (لطفاً, لطفًا); the hamza before it is heard (ابتداءً)
+ٮ > ء / _[ٱٲا]?ً
+(ٱ|ٲ|ا)ً > ٱ
+ً(ٱ|ٲ|ا) > ٱ
+ً > ٱ / {K}_# | [أئؤ]_#
 0 > · / _ٱ#
 0 > · / {*}{*}*ٲ_ي(َم|َش|ِمٲن|ِتٲن|ِشٲن)#
 ‌ > 0
@@ -114,10 +143,10 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 ا > 0 / #_[َُِ] | #_[ویې]
 ا > a / #_{K}
 اً > an
-و > v / #_ | _{A} | [ای]_ | _[ای]
+و > v / #_ | _{A} | _·?ٱ | [ای]_ | _[ای]
 و > u
 ی > i
-ی > j / #_ | _{A} | [اوی]_ | _[او]
+ی > j / #_ | _{A} | _·?ٱ | [اوی]_ | _[او]
 ه > e / {K}_#
 
 [post]

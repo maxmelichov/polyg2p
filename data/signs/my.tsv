@@ -1,0 +1,54 @@
+# Burmese (my). `{}` = place of the number. CLDR = CLDR 48 my.xml; mywiki = Burmese Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
+pm	အပေါင်း အနုတ်	names of the two operations	CLDR annotation
+ge	{} နှင့် အထက်	"… and more", after the number; CLDR ပိုကြီးသော (သို့) ညီမျှသော	mywiki "၀.၉၅၀ နှင့် အထက်"
+le	{} နှင့် အောက်	"… and less", after the number; CLDR ပိုငယ်သော (သို့) ညီမျှသော	mywiki "အဆင့် ၆ နှင့် အောက်"
+gt	{} ထက် ကြီးသော	after the number; from the annotation: doubtful	CLDR annotation ပိုကြီးသော
+lt	{} ထက် ငယ်သော	after the number; from the annotation: doubtful	CLDR annotation ပိုငယ်သော
+ne	မညီမျှခြင်း	annotation	CLDR annotation
+approx	{} ခန့်	after the number	mywiki "ဘီစီ ၄၀၀ ခန့်"
+times	အမြှောက်		program
+times_dim	အမြှောက်	no example with the word found: doubtful	program
+div	အစား		program
+eq	ညီမျှခြင်း		program
+plus	အပေါင်း		program
+minus	အနုတ်		mywiki "အနုတ် ၈၉ ဒီဂရီ စင်တီဂရိတ်"
+hash	နံပါတ်		mywiki "နံပါတ် ၂၂"
+percent	ရာခိုင်နှုန်း		program
+permille	တစ်ထောင်လျှင် {}	CLDR ထောင်လီစိတ်	mywiki "လူတစ်ထောင်လျှင်"
+degc	ဒီဂရီ စင်တီဂရိတ်		program
+degf	ဒီဂရီ ဖာရင်ဟိုက်		CLDR units my
+deg	ဒီဂရီ		program
+at	အက်		program
+amp	နှင့်		program
+slash	မျဉ်းစောင်း	annotation	CLDR annotation
+underscore	အောက်မျဉ်း	annotation	CLDR annotation
+dot	ဒေါ့		program
+dash	-	silent	
+colon_scale	unknown		
+colon_score	-	the two numbers alone; no source for a word	
+range	{} မှ {}	then အထိ	mywiki "၁၂ မှ ၁၃ အထိ"
+range_date	{} မှ {} အထိ		mywiki "၁၂ မှ ၁၃ အထိ"
+sq2	စတုရန်းမီတာ		program
+cube	ကုဗမီတာ		program
+decimal	ဒသမ		program
+thousands	,		CLDR numbers my
+date_order	dmy		CLDR dates my
+date_form	[{year} ခုနှစ် ]{month}လ {d} ရက်		mywiki "ခုနှစ်၊ ဖေဖော်ဝါရီလ ၂၆ ရက်"; CLDR dates my: y MMMM d
+months	ဇန်နဝါရီ;ဖေဖော်ဝါရီ;မတ်;ဧပြီ;မေ;ဇွန်;ဇူလိုင်;ဩဂုတ်;စက်တင်ဘာ;အောက်တိုဘာ;နိုဝင်ဘာ;ဒီဇင်ဘာ		CLDR dates my
+weekdays	-	no short forms	CLDR dates my
+time_full	{h} နာရီ		mywiki "မနက် ၁၂ နာရီ"
+time_form	{h} နာရီ {m} မိနစ်		mywiki "၁၂ နာရီ ၁၀မိနစ်"
+time_zero	unknown		
+hour_word	နာရီ		mywiki "၁၂ နာရီ ၁၀မိနစ်"
+duration_form	unknown		
+half	တစ်ဝက်		program
+quarter	unknown		
+threequarter	လေးပုံသုံးပုံ		program
+number_abbr	-	နံပါတ် is written in full	
+abbr	-	no abbreviations with a point found	
+million_abbr	M=သန်း	10⁹: CLDR has 000 ကုဋေ (1000 × ten million): bn has no single word	CLDR numbers my (long)
+ext_said	unknown		
+range_cue	စာမျက်နှာ;အခန်း		ordinary word of the language
+ratio_cue	အချိုး		mywiki "အချိုးအစား"
+date_cue	-	the word ရက် stands after the day	
+time_cue	မနက်;ညနေ;ည;နေ့လယ်		mywiki "မနက် ၁၂ နာရီ"

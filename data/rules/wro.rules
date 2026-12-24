@@ -1,0 +1,105 @@
+// Worrorra (north-west Kimberley, Western Australia), the spelling published by the Kimberley Language Centre.
+// Source: M. Clendon, "Worrorra: a language of the north-west Kimberley coast" (University of Adelaide Press 2014): tables 2.1 and 2.2 (letter = sound), pages 24 and 25
+// (the stops are voiceless, voiced after a nasal; rr is t at the end of a word and before b), pages 38 to 41 (stress: on the last syllable but one; words of three syllables
+// mostly on the first, or on a long last vowel). Wikipedia "Worrorra language" has the same sounds.
+// ee oo are the long iː uː, e o the long ɛː ɔː. rr is voiceless before a consonant; this is not written. The stress moves with the sentence.
+// The spelling of the Gospel of J. R. B. Love (ŋ ą ḁ) is another one and is not read.
+// Numbers: no list of number words was found; digits are read in English, the language of the schools.
+name = Worrorra
+alias = worora worrora
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[classes]
+V = ɑ i ʊ ɑː iː uː ɛː ɔː
+C = p t ʈ c k b d ɖ ɟ ɡ m n ɳ ɲ ŋ l ɭ ʎ r ɻ w j f h s v z d͡ʒ
+S = p t ʈ c k
+Z = b d ɖ ɟ ɡ
+N = m n ɳ ɲ ŋ
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > ɑ
+aa > ɑː
+i > i
+ee > iː
+u > ʊ
+oo > uː
+e > ɛː
+o > ɔː
+b > p
+d > t
+rd > ʈ
+j > c
+k > k
+g > k
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+nj > ɲ c
+rnd > ɳ ʈ
+rld > ɭ ʈ
+l > l
+rl > ɭ
+ly > ʎ
+rr > r
+rr > t / _(b|#)
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+f > f
+h > h
+p > p
+q > k
+s > s
+t > t
+v > v
+x > k s
+z > z
+
+[post]
+{S} > {Z} / {N}_
+
+[stress]
+last [ɑː iː uː ɛː ɔː] / #{C}*{V}{C}*{V}{C}*_{C}*#
+initial / #{C}*_{C}*{V}{C}*{V}{C}*#
+penult
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

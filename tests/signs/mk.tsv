@@ -1,0 +1,24 @@
+# type, input, expected words, source
+1	4 · 3	четири по три	mk.wikipedia.org, Множење
+1	12 : 3	дванаесет поделено со три	mk.wikipedia.org, Множење
+1	−12 °C	минус дванаесет целзиусови степени	CLDR main/mk.xml units
+2	23.9.2026 г.	дваесет и трети септември две илјади дваесет и шеста година	CLDR main/mk.xml dates
+2	на 9.10.2026	на деветти октомври две илјади дваесет и шеста	CLDR main/mk.xml dates
+3	во 7:00	во седум часот	CLDR annotations/mk.xml
+3	во 3:00	во три часот	CLDR annotations/mk.xml
+4	верзија 2.4.1	верзија два точка четири точка еден	CLDR annotations/mk.xml
+4	25.000	дваесет и пет илјади	CLDR main/mk.xml numbers
+5	сооднос 2 : 3	сооднос два спрема три	mk.wikipedia.org, Сооднос
+5	размер 1:50.000	размер еден спрема педесет илјади	mk.wikipedia.org, Сооднос
+6	B12	бе дванаесет	letters by their names
+6	А4	а четири	letters by their names
+7	0700	нула седумстотини	CLDR rbnf/mk.xml
+7	02 410	нула два четиристотини и десет	CLDR rbnf/mk.xml
+8	ана@пошта.мк	ана на пошта точка ем ка	mk.wikipedia.org, @
+8	/слики/ана	коса црта слики коса црта ана	mk.wikipedia.org, Коса црта
+9	3 млрд.	три милијарди	CLDR main/mk.xml numbers
+9	1 мил.	еден милион	CLDR main/mk.xml numbers
+10	№ 100	број сто	mk.wikipedia.org, Знак за нумеро
+10	сре., 5 мај	среда, петти мај	CLDR main/mk.xml dates
+11	1 %	еден процент	CLDR main/mk.xml units
+11	2 %	два проценти	CLDR main/mk.xml units

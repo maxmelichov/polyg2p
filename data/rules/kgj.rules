@@ -1,0 +1,130 @@
+// Gamale Kham (Rolpa, Nepal), Devanagari.
+// Source, read 2026-12-23: C. P. Wilde, Gamale Kham Phonology Revisited, with Devanagari-based Orthography and Lexicon, JSEALS 9 (2016), http://hdl.handle.net/1885/109195
+// (Creative Commons Attribution): tables 5 and 6 give the letter of every sound, section 3 the rules. It is the spelling a workshop of speakers proposed in 2012, not an official one; the author knows of no use since.
+// आ ɐ, अ and the vowel in the letter ə, इ ई both i, ए e (also for ɛ, which the spelling does not tell apart). ई behind a vowel closes the syllable, j; so does उ, w (चाउ tsɐw).
+// ज़ z, व़ ɥ, ह्व ʍ, ह्व़ ɥ̊, ह्ल ɬ, म्ह m̥, न्ह n̥. ः is breathy voice of the vowel, and so are घ झ झ़ ध भ. ँ ं are the nasal vowel; before ङ they belong to it and add nothing.
+// ॱ before a syllable is the glottal stop at its end: ॱको koʔ. ट ठ ड ढ ण श ष of Nepali words are t tʰ d d n s s (section 4.3).
+// The vowel in the letter: inside a word it is always read, for groups of consonants are written as conjuncts. At the end a syllable of Kham can close in m n ŋ j w l r and ʔ only (section
+// 2.4), so it is read after the other letters (गाद ɡɐdə), but not after स and प, which end words like उदुस udus. Wrong for the endings -lə -rə -sə, written without a sign too.
+// Tone is rare and not written.
+// Numbers: only 1, 2, 3 are Kham in the Numeralbank list, the rest is Nepali: digits are read in Nepali (our choice, no source for the language says so).
+name = Gamale Kham
+alias = gamale gamal-kham
+script = Deva
+numbers = ne
+status = unmeasured
+thousands = ,
+
+[classes]
+C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह
+P = k kʰ ɡ ɡH ŋ t͡s t͡sʰ d͡z d͡zH n t tʰ d dH n t tʰ d dH n p pʰ b bH m j r l l w s s s h
+S = ा ि ी ु ू ृ े ै ो ौ ् ॅ ॉ
+K = k kʰ ɡ ŋ t͡s t͡sʰ d͡z n t tʰ d p pʰ b m j r l w s h z ɥ ɬ ʍ n̥ m̥ ɥ̊
+F = ŋ n m j r l w s p ʍ ɥ ɬ n̥ m̥ ɥ̊
+O = ə ɐ i u e o
+OA = ə ɐ i u e o A
+B = ə̤ ɐ̤ i̤ ṳ e̤ o̤
+N = ə̃ ɐ̃ ĩ ũ ẽ õ
+BN = ə̤̃ ɐ̤̃ ĩ̤ ṳ̃ ẽ̤ õ̤
+OQ = əʔ ɐʔ iʔ uʔ eʔ oʔ
+BQ = ə̤ʔ ɐ̤ʔ i̤ʔ ṳʔ e̤ʔ o̤ʔ
+NQ = ə̃ʔ ɐ̃ʔ ĩʔ ũʔ ẽʔ õʔ
+BNQ = ə̤̃ʔ ɐ̤̃ʔ ĩ̤ʔ ṳ̃ʔ ẽ̤ʔ õ̤ʔ
+
+[text]
+[‌‍] > 0
+
+[pre]
+क़ > क
+ख़ > ख
+ग़ > ग
+ज़ > ज़
+ड़ > ड
+ढ़ > ढ
+फ़ > फ
+य़ > य
+ऴ > ळ
+ऩ > न
+ऱ > र
+
+[map]
+अ > ə
+आ > ɐ
+इ > i
+ई > i
+[इई] > j / [अआउऊएओािीुूेो][ँंः]*_
+उ > u
+ऊ > u
+[उऊ] > w / [अआइईएओािीेो][ँंः]*_
+ऋ > ri
+ए > e
+ऐ > əj
+ओ > o
+औ > əw
+ा > ɐ
+ि > i
+ी > i
+ु > u
+ू > u
+ृ > ri
+े > e
+ै > əj
+ो > o
+ौ > əw
+ॉ > o
+ॅ > e
+् > 0
+़ > 0
+ः > H
+ॱ > L
+ऽ > 0
+ॽ > ʔ
+ँ > X
+ं > X
+ँ > 0 / _ङ
+ं > 0 / _ङ
+{C} > {P}
+{C} > {P}A / _~{S}
+ज़ > z
+ज़ > zA / _~{S}
+झ़ > zH
+झ़ > zHA / _~{S}
+व़ > ɥ
+व़ > ɥA / _~{S}
+न्ह > n̥
+न्ह > n̥A / _~{S}
+म्ह > m̥
+म्ह > m̥A / _~{S}
+ह्ल > ɬ
+ह्ल > ɬA / _~{S}
+ह्व > ʍ
+ह्व > ʍA / _~{S}
+ह्व़ > ɥ̊
+ह्व़ > ɥ̊A / _~{S}
+क्ष > t͡sʰ
+क्ष > t͡sʰA / _~{S}
+ज्ञ > ɡj
+ज्ञ > ɡjA / _~{S}
+
+[post]
+// the vowel in the last letter
+A > 0 / {OA}[jwXH]*{F}_#
+A > ə
+// breathiness goes to the vowel, over j w l r and the other marks
+{O} > {B} / H[wjlrɥ]*_
+{O} > {B} / _[Xjw]*H
+H > 0
+jX > Xj
+wX > Xw
+{B}X > {BN}
+{O}X > {N}
+X > 0
+// the dot before the syllable
+{BN} > {BNQ} / L{K}*_
+{B} > {BQ} / L{K}*_
+{N} > {NQ} / L{K}*_
+{O} > {OQ} / L{K}*_
+L > 0
+
+[stress]
+none

@@ -9,8 +9,8 @@ Rule file `data/rules/dv.rules`, Malé standard, Thaana script. Every vowel is w
 
 Sources: en.wikipedia.org Maldivian_language and Thaana (read 2026-12-22): sounds, the prenasalised stops, the dotted
 letters. އް and the stress are checked only on the dev part of the gold (which has no stress). Number words:
-omniglot.com, and C. Reynolds and B. Cain in E. Chan, "Numeral Systems of the World's Languages" for the decimal 60
-to 90; 31 and up are put together as tens and units. އަދި and ޑޮލަރު as in the UDHR and Wiktionary.
+C. Reynolds and B. Cain in E. Chan, "Numeral Systems of the World's Languages" (the decimal 60 to 90), Wiktionary for the
+spelling; 31 and up are put together as tens and units. އަދި and ޑޮލަރު as in the UDHR and Wiktionary.
 
 | WikiPron `div_thaa_broad`, 2026-12-22 | n | word acc broad / lang | PER broad / lang |
 |---|---|---|---|
@@ -21,7 +21,8 @@ to 90; 31 and up are put together as tens and units. އަދި and ޑޮލަރު a
 mark on `s z`, `ʋ v w`, the three ways to write a long consonant, and the raised nasals. espeak-ng has no Dhivehi voice.
 
 Known gaps: final `ށް ތް` are often a glottal stop in speech (general knowledge, no source read), which the file does not do
-because the gold does not; there is no word for the decimal point, minus, % and for 10 000 000, for want of a source;
+because the gold does not; the decimal point (`ޕޮއިންޓް`) and per cent (`އިންސައްތަ`) follow
+dv.wikipedia.org, which writes 5.4% out; there is no word for minus and for 10 000 000, for want of a source;
 the older counting words (base 12) are not used; not checked by a native speaker.
 
 Scored once at commit 4c61ac6; changed since: 70 is read `haiddiha` (Reynolds and Cain in Chan) and the word for 10 000 000 is gone; words for symbols, decimal and minus that had been written

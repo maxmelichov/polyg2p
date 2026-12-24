@@ -1,7 +1,12 @@
 // Gagauz (standard, Moldova), Latin alphabet of 1996. Written from published descriptions:
 // en.wikipedia.org/wiki/Gagauz_language, en.wikipedia.org/wiki/Gagauz_alphabet (Pokrovskaja 1964, 1997 cited there).
 // Double vowels are long. The spelling does not show: the glide before a word-initial e o ö ü, palatal c ɟ for k g next to
-// front vowels, dark ɫ in back words, final devoicing, stress (final; question words on the first syllable).
+// front vowels, dark ɫ in back words, final devoicing, stress (final; question words on the first syllable; before the negation -ma- -mä- -me- and on the
+// long vowel of the present: baarmasın bˈɑːɾmɑsɯn, isteerim istˈeːɾim: a study of the speech of Kıpçak in Turkish, Hacettepe Üniversitesi
+// Türkiyat Araştırmaları Dergisi, dergipark.org.tr article-file/829452).
+// The school grammar for grade 10 (in Gagauz, Ukraine; bukrek.net, gaga10.pdf), spelling chapters: e is "said with y" at the start of a word (er, ek,
+// edi), final and pre-voiceless devoicing is not written, ä stays before y only under stress (geläydi, gecäydi: the past endings -ydi -ymiş have no
+// stress), the particle of nezamansa, nekadarsa has none. It gives eev as [yef] and a glide to ibrik, ün too; neither is written here (the study of Kıpçak has [ytʃ-] [i-]).
 // Gold: Wiktionary (Wiktextract), about 480 words; there is no WikiPron list.
 name = Gagauz
 alias = gagauz gag-md
@@ -18,6 +23,7 @@ LL = a ı o u ê ä e i ö ü
 CL = b c ç d f g h j k l m n p r s ş t ţ v y z
 BP = ɑ ɑː ɯ ɯː o oː u uː ə əː
 V = ɑ ɑː ɯ ɯː o oː u uː ə əː æ æː e eː i iː ø øː y yː
+LE = eː əː
 C = b d͡ʒ t͡ʃ d f ɡ ɟ h ʒ k c l ɫ m n p ɾ s ʃ t t͡s v j z w
 
 [pre]
@@ -90,8 +96,18 @@ z > s / _(p|t|k|c|s|ʃ|t͡ʃ)
 [stress]
 mono = yes
 -2 / _~m{C}m(ɯ|i|u|y)#
--2 / _{C}+(mɑz|mæz|mɑs|mæs)#
--3 / _{C}*(mɑ|mæ)(dɯ|di|dɯm|dim|dɯk|dic|dɯn|din)#
+-2 / _{C}+(mɑz|mæz|mez|mɑs|mæs|mes)#
+-3 / _{C}*(mɑ|mæ|me)(sɯn|sin|jɑn|jæn)#
+-4 / _{C}*(mɑ|mæ|me)(sɯn|sin)(nɑɾ|næɾ|lɑɾ|læɾ)#
+-3 / _{C}*(mɑː|mæː|meː)(ɾɯm|ɾim|ɾɯz|ɾiz)#
+-2 {LE} / _ɾ(ɯ|i)(m|z)#
+// the past tense of "to be" after a vowel; kaydı, duydu are verbs of one syllable + -dı
+-2 / _j(di|dy)#
+-2 / {V}{C}+_j(dɯ|du)#
+-2 / {V}{C}+_j(dɯm|dim|dum|dym|dɯn|din|dun|dyn|dɯk|dic|duk|dyc|mɯʃ|miʃ|muʃ|myʃ)#
+-3 / {V}{C}+_j(dɯ|di|du|dy)(ɫɑɾ|lɑɾ|læɾ)#
+-3 / _{C}*(mɑ|mæ|me)(dɯ|di|dɯm|dim|dɯk|dic|dɯn|din)#
+-4 / _{C}*(mɑ|mæ|me)(dɯ|di)(ɫɑɾ|lɑɾ|læɾ)#
 final
 
 [words]
@@ -101,6 +117,10 @@ nesä nˈesæ
 neçin nˈet͡ʃin
 nicä nˈid͡ʒæ
 nerdä nˈeɾdæ
+irmi jiɾmˈi
+nezamansa nezɑmˈɑnsɑ
+nekadarsa nekɑdˈɑɾsɑ
+nesoysa nesˈojsɑ
 nereyä nˈeɾejæ
 angı ˈɑnɡɯ
 angısı ˈɑnɡɯsɯ
@@ -112,6 +132,8 @@ sän sˈæn
 hem da dä ta tä ama ki
 
 [num]
+// Source: A. Menz in E. Chan, "Numeral Systems of the World's Languages", "Gagauz" (1 to 1000, in phonetic letters: jedi, jiɾmi, jetmiʃ, jyz, written edi, irmi, etmiş, üz). Zero and the words
+// from a million on are loans, the ordinals are by rule.
 %cardinal
 0: nul
 1: bir

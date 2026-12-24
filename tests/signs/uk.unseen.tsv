@@ -1,0 +1,10 @@
+# type, input, expected words, source
+1	6 > 5	шість більше ніж п'ять	CLDR annotations/uk.xml
+1	−12 %	мінус дванадцять відсотків	CLDR main/uk.xml units
+2	з 01.07. до 30.09.	з першого липня до тридцятого вересня	CLDR main/uk.xml dates
+3	о 19:30	о дев'ятнадцятій тридцять	CLDR annotations/uk.xml; CLDR main/uk.xml dates
+4	25 000	двадцять п'ять тисяч	CLDR main/uk.xml numbers
+5	співвідношення 8:6	співвідношення вісім до шести	uk.wikipedia.org, Співвідношення
+9	¾	три четвертих	CLDR rbnf/uk.xml
+10	до н. е.	до нашої ери	CLDR main/uk.xml dates
+11	5 %	п'ять відсотків	CLDR main/uk.xml units

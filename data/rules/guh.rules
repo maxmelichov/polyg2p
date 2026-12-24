@@ -1,0 +1,93 @@
+// Guahibo or Sikuani (Orinoco plains of Colombia and Venezuela), in the unified alphabet of 1986 and in the older one of the printed texts:
+// ü (older ë) = [ɨ], tj (older th) = [tʰ], j = [h], j̈ (older x) = [x], k (older c qu) = [k], f = [ɸ], w (v in the texts) = [w], ts = [t͡s]; a tilde is a nasal
+// vowel.
+// Stress: every root has its own pattern, long-short or short-long, with the main stress on the last foot that is not final. The spelling does
+// not show it: only a written accent is read. Not shown: w said [β] inside words, a and e said [ə ɛ], the preglottalised b and d.
+// Sources: Wikipedia "Guahibo language" (letters with sounds, both alphabets, stress), fr.wikipedia "Sikuani" (both alphabets with
+// sounds: after Kondo 1985 and Queixalós 1988; tj is aspirated there, a dental [t̪] on the English page); M. Cain in Numeralbank's copy of
+// Chan's "Numeral Systems of the World's Languages" (the letters x, j, c).
+// v is not a letter of the alphabets; it is read like w.
+// Numbers: one to three are native and change with the noun; here in the form for things not named (-jawa, -j̈uabeje). From four on Spanish: M. Cain in the same list,
+// "Guahibo" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Guahibo.htm).
+name = Guahibo
+alias = sikuani guahibo-co jivi
+script = Latn
+thousands = .
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u ɨ ã ẽ ĩ õ ũ ɨ̃
+
+[pre]
+[ꞌʔ] > ʼ
+ë̃ > ü̃
+
+[map]
+a > a
+á > ˈa
+ã > ã
+e > e
+é > ˈe
+ẽ > ẽ
+i > i
+í > ˈi
+ĩ > ĩ
+o > o
+ó > ˈo
+õ > õ
+u > u
+ú > ˈu
+ũ > ũ
+ü > ɨ
+ü̃ > ɨ̃
+ü̈ > ɨ
+ë > ɨ
+b > b
+c > k
+c > s / _[ií]
+ch > t͡ʃ
+d > d
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > h
+j̈ > x
+k > k
+l > l
+ll > ʎ
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiëüéí]
+q > k
+r > r
+s > s
+t > t
+th > tʰ
+tj > tʰ
+ts > t͡s
+v > w
+w > w
+x > x
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+1: kaejawa
+2: anijajawabeje
+3: akueyabi j̈uabeje
+4: =%none=

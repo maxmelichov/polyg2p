@@ -301,7 +301,7 @@ const LEX: &[(&str, &str)] = &[
     ("svenska", "svˈɛnska"), ("danska", "dˈanska"), ("norska", "nˈɔʂka"), ("finska", "fˈɪnska"), ("ryska", "rˈyska"),
     ("franska", "frˈanska"), ("spanska", "spˈanska"), ("isländska", "ˈiːslɛnska"), ("grekiska", "ɡrˈeːkɪska"),
     ("arabiska", "arˈɑːbɪska"), ("latin", "latˈiːn"), ("asiatisk", "asɪˈɑːtɪsk"), ("afrikansk", "afrɪkˈɑːnsk"),
-    ("amerikansk", "amɛrɪkˈɑːnsk"), ("amerikanska", "amɛrɪkˈɑːnska"), ("europeisk", "ɛʉrʊpˈeːɪsk"),
+    ("amerikansk", "amɛrɪkˈɑːnsk"), ("amerikanska", "amɛrɪkˈɑːnska"), ("amerikanske", "amɛrɪkˈɑːnskə"), ("europeisk", "ɛʉrʊpˈeːɪsk"),
     ("europeiska", "ɛʉrʊpˈeːɪska"), ("internationell", "ɪntɛrnasxʊnˈɛl"), ("internationella", "ɪntɛrnasxʊnˈɛla"),
     ("nationell", "nasxʊnˈɛl"), ("nationella", "nasxʊnˈɛla"), ("global", "ɡlʊbˈɑːl"), ("globala", "ɡlʊbˈɑːla"),
     ("lokal", "lʊkˈɑːl"), ("lokala", "lʊkˈɑːla"), ("normal", "nɔrmˈɑːl"), ("normalt", "nɔrmˈɑːlt"), ("total", "tʊtˈɑːl"),
@@ -401,6 +401,11 @@ const G_SOFT: &[&str] = &["genom", "genast", "gensvar", "gentemot", "genväg", "
 /// the stem-final -sk of fisk-e, risk-en, sliskiga; -ske- stays hard.
 fn sk_stem_start(c: &[char], i: usize) -> bool {
     i > 0 && matches!(c.get(i + 2), Some('i' | 'y' | 'ä' | 'ö')) && c.get(i + 3).map_or(false, |&x| x != 'g' && !(c[i + 2] == 'i' && x == '#'))
+}
+
+/// The `sk` at `i` before the last -e of an adjective in -nsk: spansk-e, amerikansk-e, with `sk`. Not kanske.
+fn adjective_e(lw: &str, c: &[char], i: usize) -> bool {
+    i + 3 == c.len() && lw.ends_with("nske") && lw != "kanske"
 }
 
 /// Medial "sk" + front vowel read as the sj-sound (not after a prefix).
@@ -820,7 +825,7 @@ fn segment(c: &[char], parts: &[Part], lw: &str) -> Vec<Seg> {
                 } else if r.starts_with("sh") {
                     segs.push(cons("ʃ", 1, p));
                     i += 2;
-                } else if nx == 'k' && is_front(nx2) && (initial || SK_SOFT.iter().any(|s| lw.contains(s)) || sk_stem_start(c, i)) {
+                } else if nx == 'k' && is_front(nx2) && (initial || SK_SOFT.iter().any(|s| lw.contains(s)) || sk_stem_start(c, i)) && !adjective_e(lw, c, i) {
                     segs.push(cons("sx", 1, p));
                     i += 2;
                 } else if r.starts_with("sion") && i > 0 {
@@ -1239,12 +1244,23 @@ pub fn word(w: &str) -> String {
 /// length is decided here from the cluster that follows. Left long: a cluster that starts with `r` (ur-, sorl) or `t`
 /// (the particle prefix ut-: utredning, utsikt), a stop + l/r onset (rubrik, publik), -sn- (frusna, tjusning), hus-,
 /// `ʉ` right after the sj / dj / lj / hj onsets (sjukdom, djupt: WikiPron has the long vowel), and a two-consonant run that ends at the next compound part (`ˌ`: hus-djur; kunskap has three).
+///
+/// A syllable without stress has a short vowel (Garlén, in sv.wikipedia.org "Svenska"), so before the main stress it is `ɵ`:
+/// kusin `kɵsˈiːn`, neutral. Not nu-mera, ut-över, compounds.
 fn long_u(p: &str) -> String {
     let c: Vec<char> = p.chars().collect();
     let mut out = String::with_capacity(p.len() + 4);
+    let main = c.iter().position(|&x| x == 'ˈ').filter(|_| !["nʉmˈeː", "nʉːmˈeː", "ʉtˈøː", "ʉːtˈøː"].iter().any(|x| p.starts_with(x))).unwrap_or(0);
     for (i, &ch) in c.iter().enumerate() {
+        if ch == 'ː' && i > 0 && c[i - 1] == 'ʉ' && out.ends_with('ɵ') {
+            continue;
+        }
         if ch != 'ʉ' {
             out.push(ch);
+            continue;
+        }
+        if i < main && c.get(i.wrapping_sub(1)) != Some(&'ˌ') {
+            out.push('ɵ');
             continue;
         }
         let mut k = i + 1;
@@ -1407,6 +1423,13 @@ fn compound(lw: &str) -> Option<String> {
             let right: String = c[i + link.len()..].iter().collect();
             // -tion is the Romance suffix (lek-tion), never the numeral tio + n
             if right.starts_with("tion") {
+                continue;
+            }
+            // endings that are also words: flumm-ig, akademi-sk-a, amerikan-sk-e, tryck-t-a (not del-ta), Hanin-ge
+            if matches!(right.as_str(), "mig" | "dig" | "sig" | "ska" | "ske")
+                || right == "ta" && !matches!(left.as_str(), "del" | "upp" | "åter" | "över" | "mot" | "fram" | "till" | "efter" | "bort" | "från" | "under" | "sam")
+                || right == "ge" && left.ends_with("in")
+            {
                 continue;
             }
             // a two-letter right part needs a real word on the left: vän+ta is vänta, not vän + ta
@@ -1573,6 +1596,16 @@ mod tests {
             // stress: loan suffixes, unstressed prefixes, particles, compounds
             ("studera", "stɵdˈeːra"),
             ("musik", "mɵsˈiːk"),
+            ("kusin", "kɵsˈiːn"),
+            ("tatuera", "tatɵˈeːra"),
+            // endings, not second words
+            ("flummig", "flˈɵmɪɡ"),
+            ("tryckta", "trˈykta"),
+            // the e-form of -nsk
+            ("amerikanske", "amɛrɪkˈɑːnskə"),
+            ("spanske", "spˈanskə"),
+            ("kanske", "kˈanʃə"),
+            ("återta", "ˈoːtəʈˌɑː"),
             ("hotell", "hʊtˈɛl"),
             ("natur", "natˈʉːr"),
             ("telefon", "tɛlɛfˈoːn"),

@@ -1,0 +1,4 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/dz.tsv; number words: data/rules/dz.rules)
+2	2019-08-05	སྤྱི་ལོ་ཉིས སྟོང བཅུ དགུ ཟླ་བརྒྱད་པ་ ཚེས་ ལྔ	rows date_order date_form months
+2	10/12	ཟླ་བཅུ་པ་ ཚེས་ བཅུ གཉིས	rows date_order date_form months
+9	8 €	བརྒྱད ཡུ་རོ༌དངུལ་	rows eur

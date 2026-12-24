@@ -1,0 +1,6 @@
+# type, input, expected words, source
+1	5 ‰	pesë për mijë	CLDR annotations/sq.xml
+2	5 maj 2026	pesë maj dy mijë e njëzet e gjashtë	CLDR main/sq.xml dates
+3	48 min 12 s	dyzet e tetë minuta dymbëdhjetë sekonda	CLDR main/sq.xml units
+4	3,5	tre presje pesë	CLDR rbnf/sq.xml
+11	2 min	dy minuta	CLDR main/sq.xml units

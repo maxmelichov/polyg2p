@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/shi.tsv; number words: data/rules/shi.rules)
+1	25%	xmsa w ɛcrin ɣ miya	rows percent
+1	8%	tam ɣ miya	rows percent
+1	3 & 5	kraḍ d smmus	rows amp
+2	15/03/2026	smmus d mraw maṛṣ sin walfiwn w stta w ɛcrin	rows date_order date_form months
+2	Date: 25/12	Date: xmsa w ɛcrin dujanbir	rows date_order date_form months
+2	18/01	tam d mraw innayr	rows date_order date_form months
+2	20/07/1998	ɛcrin yulyuz alf w tẓat id miya w tmnya w tsɛin	rows date_order date_form months
+9	5 €	smmus uṛu	rows eur
+9	20 €	ɛcrin uṛu	rows eur

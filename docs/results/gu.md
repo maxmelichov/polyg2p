@@ -23,6 +23,15 @@ words in `-ાંત-` (`શાંતિ`).
 
 `tools/collapse_gu.py` writes the aspiration of a vowel as `h`; old and new numbers use it. No independent list with an open licence was found.
 
+## 2026-12-23: postpositions after a cluster, ઍ and ૅ
+
+* The postpositions written together with a word (`માં થી ને ના ની નું નો નાં`) do not bring back its last schwa: `ફિલ્ડમાં pʰilɖmã`, `વર્ષની ʋəɾʂni`, `વર્ગમાં`;
+  after a cluster in a sonorant it stays, as in the word alone (`રાજ્યના ɾaɟjəna`). They also join a number in digits (`2010નો`).
+  Source: en.wikipedia.org Gujarati_grammar, "Postpositions" (read 2026-12-23): words of their own that are only bound in spelling.
+* `ઍ` and `ૅ` are `ɛ` (`ક્રૅશ kɾɛʃ`), only `ઑ ૉ` are `ɔ`; both were `ɔ` by mistake. Source: Gujarati_script (`æ`), Wiktionary (`બૅટ bɛʈ`, `ફ્લૅટ`).
+
+Wiktionary list: 91.8% -> 91.9%.
+
 ## Accuracy vs Wiktionary (WikiPron `guj_gujr_broad.tsv`, 4 086 words after the letters-only filter)
 
 `tools/collapse_gu.py` is the Hindi collapse (length, `ɑ/a`, `ʌ/ə`, `ɪ/i`, `ʊ/u`, `h/ɦ`, `c/tʃ`, `ɟ/dʒ`, r-sounds, aspirate
@@ -56,3 +65,7 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+## 2026-12-23: faults of the text pass
+
+દા.ત. દાખલા તરીકે; a list of numbers with spaces stays apart (`7 12 100 205`); `2 500` is one number.

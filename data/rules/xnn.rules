@@ -1,0 +1,155 @@
+// Northern Kankanay (Sagada and Besao, Mountain Province, Philippines), Latin spelling.
+// Sources: L. Reid, Philippine Minor Languages (1971), sounds of Northern Kankanay (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_xnn_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Northern Kankanay" (transcribed); Wikipedia "Filipino orthography" (ng, hyphen).
+// Four vowels: a, i, o, and e for ə (esa, epat, enem; the language has no e of its own). The glottal stop is a hyphen after a consonant; before a first vowel and between two vowels it is not written and is added (simpoo).
+// Stress distinguishes words and is not written. The guide of the Komisyon sa Wikang Filipino is for the Kankanaey of Benguet, which writes ë.
+// 0 is read in Tagalog; this is our choice, no source for the language says so.
+name = Northern Kankanay
+alias = sagada-igorot western-bontoc kankanaey-northern xnn-ph
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = ,
+numbers = tl
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù â ê î ô û ā ē ī ō ū ë
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+VP = a ə i o u
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > ə
+i > i
+o > o
+u > u
+ë > ə
+á > ˈa
+à > a ʔ
+â > ˈa ʔ
+é > ˈə
+è > ə ʔ
+ê > ˈə ʔ
+í > ˈi
+ì > i ʔ
+î > ˈi ʔ
+ó > ˈo
+ò > o ʔ
+ô > ˈo ʔ
+ú > ˈu
+ù > u ʔ
+û > ˈu ʔ
+b > b
+d > d
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+// letters of loans and names, as in Filipino
+c > k
+ch > t͡ʃ
+f > p
+j > d͡ʒ
+ñ > ɲ
+q > k
+v > b
+x > k s
+z > s
+ts > t͡ʃ
+c > s / _[eiéí]
+qu > k / _[eiéí]
+- > 0
+- > ʔ / {C}_{V}
+ʼ > ʔ
+ʼ > 0 / #_
+
+[post]
+0 > ʔ / #_{VP}
+0 > ʔ / {VP}_{VP}
+
+[stress]
+none
+
+[num]
+1: esa
+2: dowa
+3: tolo
+4: epat
+5: lima
+6: enem
+7: pito
+8: walo
+9: siyam
+10: simpoo[ ya >>]
+20: dowampoo[ ya >>]
+30: tolompoo[ ya >>]
+40: epatpoo[ ya >>]
+50: limampoo[ ya >>]
+60: enempoo[ ya >>]
+70: pitompoo[ ya >>]
+80: walompoo[ ya >>]
+90: siyampoo[ ya >>]
+100: sin gasot[ ya >>]
+200: <%l<gasot[ ya >>]
+1000: sinlibo[ ya >>]
+2000: <%k< libo[ ya >>]
+%k
+2: doway
+3: toloy
+4: epat a
+5: limay
+6: enem a
+7: pitoy
+8: waloy
+9: siyam a
+10: =%main=
+%l
+2: dowang
+3: tolong
+4: epat a 
+5: limang
+6: enem a 
+7: pitong
+8: walong
+9: siyam a 
+10: =%main=
+
+[letters]
+a = ej
+b = bi
+c = si
+d = di
+e = i
+f = ef
+g = d͡ʒi
+h = ejt͡ʃ
+i = aj
+j = d͡ʒej
+k = kej
+l = el
+m = em
+n = en
+o = ow
+p = pi
+q = kju
+r = ar
+s = es
+t = ti
+u = ju
+v = vi
+w = dabolju
+x = eks
+y = waj
+z = zi

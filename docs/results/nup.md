@@ -18,4 +18,5 @@ espeak-ng has no voice for the language.
 ## Known gaps
 
 * Text without tone marks gets mid tones.
-* Numbers are not read: no source for the compound numerals was found.
+* Numbers (Chan, "Nupe"; Banfield and Macintyre 1915): 33 to 39 and the units above 40 are built on the tens after the pattern of 31 and 32; the sources only say that
+  33 and 34 count back from 35, without the word. From 300 on Hausa words, tones not marked.

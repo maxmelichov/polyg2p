@@ -1,0 +1,110 @@
+// Adzera (Markham valley, Morobe Province, Papua New Guinea), the spelling of 2015, where ng stands for the older ŋ.
+// Sources: Wikipedia "Adzera language" (table of the letters with their sounds, after Holzknecht 1989 and Howard 2010; the change from ŋ to ng); K. G. Holzknecht, "The phonemes of the Adzera language"
+// (Pacific Linguistics A-38, 1973: sounds, long vowels); S. Holzknecht, "A morphology and grammar of Adzera (Amari dialect)" (Pacific Linguistics A-70, 1986: glides between vowels, stress, numerals); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Adzera" (D. Howard).
+// ts dz are t͡ʃ d͡ʒ, a nasal before a stop is one sound with it, a glottal stop is written with an apostrophe. A glide is heard after i and u before another vowel.
+// Stress: first syllable, then every second one, more weakly (S. Holzknecht 1986, 2.5); ai au are one syllable, i u before another vowel are syllables of their own.
+// 0 and the numbers above 2 are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Adzera
+alias = adzera atzera acira
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+P = a i o u e aː iː oː uː
+K = p b t d k ɡ f v s z h m n ŋ l r j w ʔ t͡ʃ d͡ʒ i̯ u̯
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+i > i
+i > ij / _[au]
+ii > iː
+o > o
+oo > oː
+u > u
+u > uw / _[ai]
+b > b
+d > d
+dz > d͡ʒ
+f > f
+g > ɡ
+h > h
+k > k
+m > m
+n > n
+ng > ŋ
+ngg > ŋɡ
+ŋ > ŋ
+p > p
+r > r
+s > s
+t > t
+ts > t͡ʃ
+w > w
+y > j
+ꞌ > ʔ
+ʼ > ʔ
+' > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+e > e
+j > d͡ʒ
+l > l
+q > k
+v > v
+x > ks
+z > z
+
+[post]
+// ai au are one syllable
+i > i̯ / a_~j
+u > u̯ / a_~w
+
+[stress]
+mono = no
+initial
+
+[final]
+// then every second syllable
+%{P} >> ˌ{P} / ˈ{P}{K}*%{P}{K}*_ | ˌ{P}{K}*%{P}{K}*_
+
+[num]
+%card
+1: bitsintaꞌ
+2: iruꞌ
+3: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

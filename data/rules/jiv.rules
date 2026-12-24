@@ -1,0 +1,135 @@
+// Shuar (Ecuador), Latin spelling: a e i u, ch j k m n p r s sh t ts w y.
+// Sources: Wikipedia "Shuar language" and "Idioma shuar" (es; sounds after Turner 1958, e for ɨ); native-languages.org, "Shuar
+// Pronunciation and Spelling Guide" (letter values: e is ɨ, j is h, r as in Spanish pero).
+// n before k and ng are ŋ. A line under a vowel is a nasal vowel, which most texts do not write. Doubled vowels are long.
+// Stops after a nasal are left voiceless: the sources have both (páŋgi, but uncúri).
+// The accent is set where it is written (é), else no mark: no source gives a rule.
+// Letter names: Spanish.
+// Numbers: 1 to 4 from the traditional count to ten in R. H. Gleason (Chan's "Numeral Systems of the World's Languages"); he says that Spanish
+// numbers are used now, so from 5 on they are Spanish.
+name = Shuar
+alias = jivaro shuar-chicham jiv-ec
+status = unmeasured
+script = Latn
+decimal = cóma
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u á é í ó ú
+
+[pre]
+̠ > ̱
+// a nasal vowel typed with a tilde, as in Awajún texts
+ã > a̱
+ẽ > e̱
+ĩ > i̱
+ũ > u̱
+qu > k / _[ei]
+
+[map]
+a > a
+á > ˈa
+a̱ > ã
+á̱ > ˈã
+aa > aː
+áa > ˈaː
+à > a
+b > b
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+d > d
+e > ɨ
+é > ˈɨ
+e̱ > ɨ̃
+é̱ > ˈɨ̃
+ee > ɨː
+ée > ˈɨː
+f > f
+g > ɡ
+h > h
+i > i
+í > ˈi
+i̱ > ĩ
+í̱ > ˈĩ
+ii > iː
+íi > ˈiː
+j > h
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _k
+ng > ŋ
+ñ > ɲ
+o > o
+ó > ˈo
+p > p
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+u > u
+ú > ˈu
+u̱ > ũ
+ú̱ > ˈũ
+uu > uː
+úu > ˈuː
+v > b
+w > w
+x > ks
+y > j
+z > s
+' > 0
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: chikíchik
+2: jímiar
+3: menáintiu
+4: áintiuk áintiuk
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

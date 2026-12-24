@@ -2,10 +2,11 @@
 
 Rule file `data/rules/non.rules`. Old West Norse of about 1200 in the normalised spelling of the editions (á é í ó ú ý æ œ
 long, ǫ, þ ð). `f` is [v] and `g` [ɣ] inside words, `hl hr hn hv` l̥ r̥ n̥ ʍ, `v` [w], double consonants long, stress on the
-first syllable. Letter values written from general knowledge, no source opened; checked against the dev part of
-non_latn_broad.
+first syllable. Sources: Wikipedia "Old Norse" (values, g as [ɣ k ɡ], stress); Store norske
+leksikon "norrønt" (accent = long vowel, þ ð); checked against the dev part of non_latn_broad.
 
-Numbers: the Wiktionary number module (1 to 99, þrír tigir 30); hundrað is read as 100, in the sources also 120.
+Numbers: the Wiktionary number module (1 to 99, þrír tigir 30); hundrað is read as 100, in the sources also 120. þúsund is feminine (tvær, þrjár, fjórar þúsundir);
+0 is read ekki "nothing", ours.
 
 ## Accuracy
 

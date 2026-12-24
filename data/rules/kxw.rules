@@ -1,0 +1,87 @@
+// Konai (Western Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Konai language" (tables of the letters, after B. and S. Årsjö 2005); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Konai" (B. Årsjö, 2016: the values of the vowels and y).
+// o and u under one arc are the vowel o, plain o is ɔ and plain ou a diphthong, e is ɛ. A line under a vowel makes it nasal. n and l are variants of one sound, both written.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Konai
+alias = konai
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > ɛ
+i > i
+o > ɔ
+u > u
+a̱ > ã
+e̱ > ɛ̃
+i̱ > ĩ
+o̱ > ɔ̃
+u̱ > ũ
+o͡u > o
+o̱͡u > õ
+o͟͡u > õ
+o͡u̱ > õ
+o̱͡u̱ > õ
+o͟͡u̱ > õ
+b > b
+d > d
+f > f
+g > ɡ
+h > h
+k > k
+l > l
+m > m
+n > n
+p > p
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+j > d͡ʒ
+q > k
+r > ɾ
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

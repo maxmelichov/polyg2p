@@ -1,0 +1,130 @@
+// Arbëresh (southern Italy, Sicily), in the Albanian alphabet.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Arbëresh_language, a table of letters and sounds: gj ɡʲ, q kʲ, gh and ll ɣ, h x, χ at the end of a syllable, hj ç, x d͡z, xh d͡ʒ, ç t͡ʃ, nj ɲ; ë ə (ɯ in some places). y of standard Albanian is i.
+// https://it.wikipedia.org/wiki/Lingua_arbëreshë, read 2026-12-24, a table of the letters beside Albanian: y is i. l is ʎ (Italian gl) in part of Calabria, l in the words of the first page: l is read. ll is ɣ in Sicily and many villages of Calabria, Molise and Apulia, a long l elsewhere; ɣ is read.
+// b d g gj x xh dh ll v z zh lose their voice at the end of a word and before another stop or fricative (thelb with p, gozhda with ʃ); before l r m n j they are left as they are: our reading. j at the end of a word is ç.
+// The stress is "usually on the penultimate syllable", but every word whose stress the first page marks has it on the last (arbëresh, pagëzim, fugatjar, garazh): a closed last syllable takes it unless it is an ending, and ə never does, as in Albanian: our reading. The spelling differs from village to village.
+// Numbers: the same page has 1 to 10, 20, 40, 50, 100 and 1000; all others are read in Italian (our choice, no source for the language says so). The stress of njëzet and njëqind is that of Albanian: our reading.
+name = Arbëresh
+alias = arberisht arbërisht italo-albanian
+script = Latn
+numbers = it
+status = unmeasured
+thousands = .
+
+[classes]
+V = a e i o u ɛ ə ɔ
+W = a ɛ i ɔ u
+N = p b t d k ɡ kʲ ɡʲ t͡s d͡z t͡ʃ d͡ʒ f v θ ð s z ʃ ʒ x ɣ χ ç m n ɲ l ɾ r j
+O = p b t d k ɡ kʲ ɡʲ t͡s d͡z t͡ʃ d͡ʒ f v θ ð s z ʃ ʒ x ɣ ç
+
+[pre]
+// a written accent, grave or acute, is the stress
+à > á
+è > é
+ì > í
+ò > ó
+ù > ú
+
+[map]
+a > a
+b > b
+c > t͡s
+ç > t͡ʃ
+d > d
+dh > ð
+e > ɛ
+é > ˈɛ
+á > ˈa
+ó > ˈɔ
+ú > ˈu
+í > ˈi
+ë > ə
+f > f
+g > ɡ
+gh > ɣ
+gj > ɡʲ
+h > x
+hj > ç
+i > i
+j > j
+k > k
+l > l
+ll > ɣ
+m > m
+n > n
+nj > ɲ
+o > ɔ
+p > p
+q > kʲ
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+th > θ
+u > u
+v > v
+w > v
+x > d͡z
+xh > d͡ʒ
+y > i
+z > z
+zh > ʒ
+
+[post]
+b > p / _# | _{O}
+d > t / _# | _{O}
+ɡ > k / [sz]_l
+ɡ > k / _# | _{O}
+ɡʲ > kʲ / _# | _{O}
+d͡z > t͡s / _# | _{O}
+d͡ʒ > t͡ʃ / _# | _{O}
+ð > θ / _# | _{O}
+ɣ > χ / _# | _{O}
+v > f / _# | _{O}
+z > s / _# | _{O}
+ʒ > ʃ / _# | _{O}
+x > χ / _# | _{O}
+j > ç / _#
+
+[stress]
+mono = no
+// two vowels side by side: the first (bekuar, qiell)
+penult u / _[aɛ]
+penult i / _ɛ(ɣ|χ)
+// a closed last syllable (arbëresh, pagëzim, fugatjar), but not the endings -at -et -it -ut -in -un -em -es -ur -ull
+final a / _{N}*([bdfɡklmnɲprɾszçxɣʃʒθðχ]|t͡s|t͡ʃ|d͡ʒ|d͡z|kʲ|ɡʲ)#
+final ɛ / _({N}{N}+|[bdfɡklnɲprɾçxɣʃʒθðχ]|t͡s|t͡ʃ|d͡ʒ|kʲ|ɡʲ)#
+final i / _({N}{N}+|[bdfɡklmɲprɾszçxɣʃʒθðχ]|t͡s|t͡ʃ|d͡ʒ|kʲ|ɡʲ)#
+final u / _({N}{N}+|[bdfɡklmɲpszçxʃʒθðχ]|t͡s|t͡ʃ|d͡ʒ|kʲ|ɡʲ)#
+final ɔ / _{N}+#
+// never on ə
+penult {W}
+antepenult {W}
+final {W}
+penult
+
+[num]
+%spellout
+0: =%none=
+1: një
+2: dy
+3: tre
+4: katër
+5: pesë
+6: gjashtë
+7: shtatë
+8: tetë
+9: nëntë
+10: dhjetë
+11: =%none=
+20: njëzét
+21: =%none=
+40: dyzetë
+41: =%none=
+50: pesëdhjetë
+51: =%none=
+100: njëqínd
+101: =%none=
+1000: njëmijë
+1001: =%none=

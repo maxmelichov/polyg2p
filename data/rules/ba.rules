@@ -4,12 +4,14 @@
 // the allophones after the vowel class (ɫ ʂ ʐ in back words), β between vowels, the stress (final).
 // The near-close vowels е ы о ө are written ɪ ɯ ʊ ʏ, the close ones и у ү as i u y.
 // Numbers: Unicode CLDR rbnf.
+// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Bashkir
 alias = bak ba-ru
 script = Cyrl
 gold = bak_cyrl_broad bak_cyrl_narrow
 decimal = бөтөн
 minus = минус
+dot = нөктә
 
 [text]
 // 21-се, 10-сы: the number is an ordinal, its ending is not read twice
@@ -20,13 +22,36 @@ BV = а о у ы ё
 FV = ә е и ө ү э
 L = а о у ы ё ә е и ө ү э ю я
 CC = б в г ғ д ж з ҙ й к ҡ л м н ң п р с ҫ т ф х һ ц ч ш щ ъ ь
-R = ц щ ё ф
+// letters of Russian loans only; letters of Bashkir words only
+R = ц щ ё
+N = ә ө ү ҡ ғ ҙ ҫ һ ң
+NC = б в г д ж з й к л м н п р с т ф х ц ч ш щ ь ъ
+NN = а б в г д е ж з и й к л м н о п р с т у ф х ч ш ы э ю я ь
+KK = б г д з к п с т ф
+// endings after a Russian noun
+SF = ы ға ҡа ҙа да та лы лыҡ сы сылыҡ лар ҙар дар тар ҙары лары тары дары ҙың дың тың ның ҙы ды ты е гә кә ҙә дә тә ле лек се ләр ҙәр дәр тәр ҙәре ләре тәре дәре ҙең дең тең ҙе де те
 C = b w v ɡ ʁ d ð ʒ ʐ z j k q l ɫ m n ŋ p r s θ t f χ h t͡s t͡ɕ ʃ ʂ ɕː ʔ β
 BP = ɑ ʊ u ɯ o
 FP = æ ɪ i ʏ y e
 V = ɑ ʊ u ɯ o æ ɪ i ʏ y e
 
 [pre]
+// A Russian loan keeps its Russian reading and stress (М. Г. Усманова, Грамматика башкирского языка, § 8: ударение сохраняется). It is known by ц щ ё,
+// a cluster at the start, -ль at the end, or by о beside vowels that harmony rules out. Q marks it.
+0 > Q / #{*}*{R}{*}*_# | #{KK}[рл]{NN}*_# | #[сш][тпкл]{NN}*_# | #{NN}*(ль|ика|изм|ция|ист)_# | #в[оиелр]{*}*_#
+0 > Q / #{NN}*[аеиу]{NC}+о{*}*_# | #{NC}*о{NC}+[еи]{*}*_#
+Q > 0 / Q_
+// its stressed о е (in the last closed syllable, or before a last -а) stay, the others are said а and и
+о > O / _{CC}+{SF}?Q# | _{CC}+аQ#
+е > E / {CC}_{CC}+{SF}?Q# | {CC}_{CC}+аQ# | {CC}_(ц|)ияQ# | {CC}_яQ#
+O > о / [тзс]_р{SF}?Q#
+// е of an ending
+е > Y / [яә]{*}*_{*}*Q# | [слнтд]_Q# | н_ңQ# | л_[кр]Q#
+о > а / _{*}*Q#
+е > йи / [ьъ]_{*}*Q#
+е > и / {CC}_{*}*Q#
+Q > 0
+Y > е
 нсе > 0 / #_#
 нсы > 0 / #_#
 нсө > 0 / #_#
@@ -54,21 +79,25 @@ h > һ
 д > d
 ҙ > ð
 е > ɪ
-е > e / {R}{*}*_ | _{*}*{R}
+E > ˈe
 ё > jo
+ё > ʲˈɵ / {CC}_
 ж > ʒ
 з > z
 и > i
+и > ɯ / ц_
 й > j
 к > k
 ҡ > q
 л > l
+ль > lʲ
+л > lʲ / _ё
 м > m
 н > n
 ң > ŋ
 о > ʊ
-// Russian loans
-о > o / {R}{*}*_ | _{*}*{R}
+// with the stress
+O > ˈo
 ө > ʏ
 п > p
 р > r
@@ -93,24 +122,31 @@ h > һ
 ь > 0
 
 [post]
-l > ɫ / {BP}_ | {BP}{C}_ | _{BP} | _{C}{BP}
+l > ɫ / {BP}_~{FP} | {BP}{C}_~{FP} | _{BP} | _{C}{BP}
 ʃ > ʂ / {BP}_ | #_{BP} | {C}_{BP}
 ʒ > ʐ / {BP}_ | #_{BP} | {C}_{BP}
-b > β / {V}_{V}
+b > β / {V}_{V} | j_{V}
 // таңға [tɑŋɢɑ]
 ʁ > ɢ / ŋ_
 b > p / {*}_#
 d > t / {*}_#
-v > f / {*}_#
+v > f / {*}_# | _[ptkqsʃʂχ]
 
 [stress]
 mono = yes
+// егерме "twenty" ends in stress like the other numerals: its -ме is not the question particle
+-1 / #jɪɡɪrm_#
 // before the question -мы/-ме, -мын/-мен after a consonant, and the negation in forms that cannot be anything else
 -2 / _~m{C}m(ɯ|ɪ)#
 -2 / _~m{C}m(ɯn|ɪn)#
 -2 / _{C}+(mɑj|mæj|mɑθ|mæθ)#
+// the predicate endings -мын -һың -быҙ (after a vowel -быҙ may be "our"), "probably" -дыр -лыр, "like" -дай
+// (М. Г. Усманова, Грамматика башкирского языка, 2006, § 8, altaica.ru)
+-2 / _{C}*m(ɯn|ɪn)# | _{C}*h(ɯŋ|ɪŋ)# | _{C}+(bɯð|bɪð)#
+-2 / {V}{C}*_{C}*[dðtɫl](ɯr|ɪr)#
+-2 / _{C}*[dð](ɑj|æj)#
 -3 / _{C}*(mɑ|mæ)(nɯ|nɪ|nɯm|nɪm|nɯŋ|nɪŋ|nɯq|nɪk|ʁɑn|ɡæn)#
--3 / _{*}*t͡sij(ɑ|æ)#
+-3 / _{*}*t͡sɯj(ɑ|æ)# | _{C}+ik(ɑ|æ)#
 final
 
 [words]
@@ -123,6 +159,11 @@ final
 нимә nˈimæ
 ниңә nˈiŋæ
 ләкин lˈækin
+нисә nˈisæ
+күпме kˈypmɪ
+ҡайһыһы qˈɑjhɯhɯ
+химия χˈimijɑ
+алгебра ˈɑɫɡɪbrɑ
 
 [clitics]
 да дә та тә ҙа ҙә ла лә ғына генә ҡына кенә уҡ үк мы ме бит һәм
@@ -214,6 +255,13 @@ $ = доллар
 һ.б = һәм башҡалар
 
 [units]
+km = километр
+m = метр
+cm = сантиметр
+mm = миллиметр
+kg = килограмм
+g = грамм
+l = литр
 км = километр
 м = метр
 см = сантиметр

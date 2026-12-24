@@ -1,0 +1,117 @@
+// Golin (Simbu Province, Papua New Guinea), the spelling of the New Testament; also with the tone marks of the linguists.
+// Sources: G. and R. Bunn, "Golin Phonology" (Pacific Linguistics A-23, 1970: consonants p t k kw b d g gw s w y m n r l, five vowels, allophones, tone);
+// Wikipedia "Golin language" (vowels ɪ ɛ ɑ ɔ ʊ and long ones, marks for tone after Evans et al. 2005); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Golin" (G. Bunn).
+// n is ŋ before k and g, so ng is ŋɡ. l is a flap ɺ between vowels, r a tap. i is a close i at the end of a word, next to a vowel and after kw and gw, ɪ elsewhere.
+// Tone is not written in the New Testament. Where it is marked, ´ is high, ` low. Stress falls on the last high syllable of the word, so it cannot be read from the
+// plain spelling and is not marked.
+name = Golin
+alias = golin gumine marigl
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u á é í ó ú à è ì ò ù
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ɑ
+aa > ɑː
+e > ɛ
+ee > ɛː
+i > ɪ
+i > i / _#
+i > i / _{V}
+i > i / {V}_
+i > i / (gw|kw)_
+o > ɔ
+oo > ɔː
+u > ʊ
+uu > ʊː
+á > ɑ˥
+à > ɑ˩
+é > ɛ˥
+è > ɛ˩
+í > ɪ˥
+ì > ɪ˩
+í > i˥ / _#
+ì > i˩ / _#
+ó > ɔ˥
+ò > ɔ˩
+ú > ʊ˥
+ù > ʊ˩
+b > b
+d > d
+g > ɡ
+gw > ɡʷ
+k > k
+kw > kʷ
+l > l
+l > ɺ / {V}_{V}
+m > m
+n > n
+n > ŋ / _[kg]
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ta
+2: sutan
+3: sutakobe
+4: sui sui
+5: anan kole muru
+6: anan kole muru kole taran
+7: anan kole muru kole sutan
+8: anan kole muru kole sutakobe
+9: anan kole muru kole sui sui
+10: anan kole kole muru
+11: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

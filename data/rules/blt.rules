@@ -1,0 +1,197 @@
+// Tai Dam (Black Tai; Vietnam, Laos), Tai Viet script. Every sound has a low and a high consonant, which with two tone marks give the six
+// tones. There is no inherent vowel.
+// Sources: Wikipedia "Tai Viet script" (letters, vowels, which letter and mark write which tone), "Tai Dam language" (sounds); the pitch of the
+// tones and ʔ for a final k follow the transcriptions of Wiktionary, which name Gedney's description (in Hudak 2008) as their source.
+// Tones: low letters ˨, with the first mark ˦˥, with the second ˨˩; high letters ˥, ˦, ˧˩. Stopped syllables ˦˥ (low), ˦ (high).
+// Vowels are long at the end of a syllable; before a final only aː is.
+// Numbers: 1 to 9 and 100 in the Vietnamese Wiktionary (Tiếng Thái Đen); 1, 10, 20, 100 (with 1 behind it) to a million in "Bài 15 - Phép đếm",
+// tailingo.lichsuvanhoathai.com/skills-15.html (copy of 2024 in web.archive.org), which writes 1998 as thousand … nine … nine …, so the multiplier stands
+// first. No zero was found. The 1 of 11 and 21 is inferred: vi.wikipedia.org/wiki/Tiếng_Thái_Đen says that the numbers are in the main those of
+// Northeastern and Central Thai, which have et there.
+// 0 is read in Vietnamese; this is our choice, no source for the language says so.
+name = Tai Dam
+alias = tai-dam black-tai tai-viet
+script = Tavt
+thousands = .
+numbers = vi
+gold = blt_tavt_narrow
+status = indicative
+
+[classes]
+LO = ꪀ ꪂ ꪄ ꪆ ꪈ ꪊ ꪌ ꪎ ꪐ ꪒ ꪔ ꪖ ꪘ ꪚ ꪜ ꪞ ꪠ ꪢ ꪤ ꪦ ꪨ ꪪ ꪬ ꪮ
+HI = ꪁ ꪃ ꪅ ꪇ ꪉ ꪋ ꪍ ꪏ ꪑ ꪓ ꪕ ꪗ ꪙ ꪛ ꪝ ꪟ ꪡ ꪣ ꪥ ꪧ ꪩ ꪫ ꪭ ꪯ
+C = {LO} {HI}
+KC = ꪀ ꪁ ꪂ ꪃ ꪄ ꪅ ꪆ ꪇ ꪈ ꪉ
+VW = ꪰ ꪱ ꪲ ꪳ ꪴ ꪵ ꪶ ꪷ ꪸ ꪹ ꪺ ꪻ ꪼ ꪽ ꪾ ɔ
+F = ꪀ ꪒ ꪚ ꪉ ꪙ ꪣ ꪥ ꪫ
+S = ꪀ ꪒ ꪚ
+MK = ꪿ ꫁ ꫀ ꫂ
+D = 1 2 3 4 5 6 7 8
+
+[pre]
+// the signs for "person" and "one"
+ꫛ > ꪶꪁꪙ
+ꫜ > ꪙꪳ꪿ꪉ
+// ap: b with the sign for am, in either order
+// ꪾ is am: an m written behind it is not said twice (ꪩꪾꪣ)
+ꪣ > 0 / ꪾ_~{VW}
+ꪚꪾ > ꪰꪚ
+ꪾꪚ > ꪰꪚ
+// vowel signs written before the consonant
+ꪵ{KC}ꪫ > {KC}ꪫꪵ / _({C}|{MK}|ꪱ|ꪷ|ꪸ)
+ꪵ{C} > {C}ꪵ
+ꪶ{KC}ꪫ > {KC}ꪫꪶ / _({C}|{MK}|ꪱ|ꪷ|ꪸ)
+ꪶ{C} > {C}ꪶ
+ꪹ{KC}ꪫ > {KC}ꪫꪹ / _({C}|{MK}|ꪱ|ꪷ|ꪸ)
+ꪹ{C} > {C}ꪹ
+ꪻ{KC}ꪫ > {KC}ꪫꪻ / _({C}|{MK}|ꪱ|ꪷ|ꪸ)
+ꪻ{C} > {C}ꪻ
+ꪼ{KC}ꪫ > {KC}ꪫꪼ / _({C}|{MK}|ꪱ|ꪷ|ꪸ)
+ꪼ{C} > {C}ꪼ
+// ꪮ after a consonant and without a vowel sign is the vowel ɔ
+ꪮ > ɔ / {C}{MK}?_~({VW}|{MK})
+// W: the second part of kʷ xʷ ŋʷ
+ꪫ > W / {KC}_{MK}?{VW}
+// the tone mark goes to the end of the syllable
+꪿{VW} > {VW}꪿
+꫁{VW} > {VW}꫁
+꪿{VW} > {VW}꪿
+꫁{VW} > {VW}꫁
+꪿{F} > {F}꪿ / _~({VW}|{MK}{VW}|W)
+꫁{F} > {F}꫁ / _~({VW}|{MK}{VW}|W)
+{MK} > 7 / {LO}W?{VW}+{S}_
+{MK} > 8 / {HI}W?{VW}+{S}_
+[꪿ꫀ] > 2 / {LO}W?{VW}+{F}?_
+[꪿ꫀ] > 5 / {HI}W?{VW}+{F}?_
+[꫁ꫂ] > 3 / {LO}W?{VW}+{F}?_
+[꫁ꫂ] > 6 / {HI}W?{VW}+{F}?_
+0 > 7 / {LO}W?{VW}+{S}_~({VW}|{D}|W)
+0 > 8 / {HI}W?{VW}+{S}_~({VW}|{D}|W)
+0 > 1 / {LO}W?{VW}+{F}_~({VW}|{D}|W)
+0 > 4 / {HI}W?{VW}+{F}_~({VW}|{D}|W)
+0 > 1 / {LO}W?{VW}+_({C}W?{VW}|#)
+0 > 4 / {HI}W?{VW}+_({C}W?{VW}|#)
+
+[map]
+1 > ˨
+2 > ˦˥
+3 > ˨˩
+4 > ˥
+5 > ˦
+6 > ˧˩
+7 > ˦˥
+8 > ˦
+W > ʷ
+ꪀ > k
+ꪂ > kʰ
+ꪄ > x
+ꪆ > ɡ
+ꪈ > ŋ
+ꪊ > t͡ɕ
+ꪌ > t͡ɕʰ
+ꪎ > s
+ꪐ > ɲ
+ꪒ > d
+ꪔ > t
+ꪖ > tʰ
+ꪘ > n
+ꪚ > b
+ꪜ > p
+ꪞ > pʰ
+ꪠ > f
+ꪢ > m
+ꪤ > j
+ꪦ > r
+ꪨ > l
+ꪪ > v
+ꪬ > h
+ꪮ > ʔ
+ꪁ > k
+ꪃ > kʰ
+ꪅ > x
+ꪇ > ɡ
+ꪉ > ŋ
+ꪋ > t͡ɕ
+ꪍ > t͡ɕʰ
+ꪏ > s
+ꪑ > ɲ
+ꪓ > d
+ꪕ > t
+ꪗ > tʰ
+ꪙ > n
+ꪛ > b
+ꪝ > p
+ꪟ > pʰ
+ꪡ > f
+ꪣ > m
+ꪥ > j
+ꪧ > r
+ꪩ > l
+ꪫ > v
+ꪭ > h
+ꪯ > ʔ
+// finals
+ꪀ > ʔ / {VW}_{D}
+ꪒ > t̚ / {VW}_{D}
+ꪚ > p̚ / {VW}_{D}
+ꪫ > w / {VW}_{D}
+// vowels
+ꪰ > a
+ꪱ > aː
+ꪲ > i
+ꪲ > iː / _{D}
+ꪳ > ɨ
+ꪳ > ɨː / _{D}
+ꪴ > u
+ꪴ > uː / _{D}
+ꪵ > ɛ
+ꪵ > ɛː / _{D}
+ꪶ > o
+ꪶ > oː / _{D}
+ꪷ > ɔ
+ꪷ > ɔː / _{D}
+ɔ > ɔ
+ɔ > ɔː / _{D}
+ꪹꪷ > ə
+ꪹꪷ > əː / _{D}
+ꪹꪸ > e
+ꪹꪸ > eː / _{D}
+ꪸ > iə̯
+ꪹ > ɨə̯
+ꪺ > uə̯
+ꪻ > aɰ
+ꪼ > aj
+ꪽ > an
+ꪾ > am
+ꪹꪱ > aw
+
+[stress]
+none
+
+[num]
+%main
+1: ꪙꪳ꪿ꪉ
+2: ꪎꪮꪉ
+3: ꪎꪱꪣ
+4: ꪎꪲ꪿
+5: ꪬ꫁ꪱ
+6: ꪶꪬꪀ
+7: ꪹꪊꪸꪒ
+8: ꪵꪜꪒ
+9: ꪹꪀ꫁ꪱ
+10: ꪎꪲꪚ[ >%%unit>]
+20: ꪏꪱꪫ[ >%%unit>]
+30: << ꪎꪲꪚ[ >%%unit>]
+100: ꪭ꫁ꪮꪥ ꪙꪳ꪿ꪉ[ >>]
+200: << ꪭ꫁ꪮꪥ[ >>]
+1000: ꪝꪽ ꪙꪳ꪿ꪉ[ >>]
+2000: << ꪝꪽ[ >>]
+10000: ꪢꪳ꪿ꪙ ꪙꪳ꪿ꪉ[ >>]
+20000: << ꪢꪳ꪿ꪙ[ >>]
+100000: ꪵꪎꪙ ꪙꪳ꪿ꪉ[ >>]
+200000: << ꪵꪎꪙ[ >>]
+1000000: ꪩ꫁ꪱꪙ ꪙꪳ꪿ꪉ[ >>]
+2000000: << ꪩ꫁ꪱꪙ[ >>]
+%%unit
+1: ꪹꪮꪸꪒ
+2: =%main=

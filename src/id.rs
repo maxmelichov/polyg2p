@@ -40,7 +40,7 @@ const UNSTRESSED: &[&str] = &["yang", "dan", "di", "ke", "si", "sang", "per", "p
 const SECONDARY: &[&str] = &["dari", "untuk", "adalah", "pada", "atau", "sebagai", "bahwa", "suatu", "daripada", "ialah"];
 
 /// Common abbreviations read as their full words.
-const ABBREV: &[(&str, &str)] = &[
+pub(crate) const ABBREV: &[(&str, &str)] = &[
     ("yg", "yang"), ("dgn", "dengan"), ("dll", "dan lain-lain"), ("dsb", "dan sebagainya"), ("tsb", "tersebut"),
     ("tdk", "tidak"), ("krn", "karena"), ("spt", "seperti"), ("sdh", "sudah"), ("blm", "belum"), ("jl", "jalan"),
     ("jln", "jalan"), ("rp", "rupiah"), ("km", "kilometer"), ("kg", "kilogram"), ("cm", "sentimeter"), ("mm", "milimeter"),
@@ -215,9 +215,36 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
                 j += 1;
             }
             let context = matches!(before.as_str(), "dunia" | "abad" | "bab" | "jilid" | "ke" | "kelas" | "bagian" | "bahagian" | "pasal" | "tahap" | "seri" | "babak" | "semester" | "triwulan");
-            if context && !at(j).is_alphanumeric() {
+            // Paus Yohanes Paulus II, Ratu Elizabeth II, Hamengkubuwono X: the number of a ruler is an ordinal
+            // (gramedia.com/literasi/angka-romawi); only after a title at most four words before, with capitalised words between them
+            let regnal = !context && {
+                // from the back, at most five words of the same clause
+                let mut words: Vec<&str> = Vec::new();
+                for w in out.split_whitespace().rev().take(5) {
+                    if w.ends_with(['.', ',', ';', ':']) {
+                        break;
+                    }
+                    words.push(w.trim_start_matches('('));
+                    if w.starts_with('(') {
+                        break;
+                    }
+                }
+                let name = words.first().is_some_and(|w| w.starts_with(|x: char| x.is_uppercase()));
+                let capitals = words.iter().take_while(|w| w.starts_with(|x: char| x.is_uppercase())).count();
+                name && words.iter().enumerate().any(|(k, w)| {
+                    let w = w.to_lowercase();
+                    (k > 0 && k <= capitals && ["paus", "raja", "ratu", "kaisar", "sultan", "tsar", "pangeran"].contains(&w.as_str()))
+                        || (k == 0 && ["hamengkubuwono", "hamengkubuwana", "pakubuwono", "pakubuwana", "mangkunegara", "mangkunegoro"].contains(&w.as_str()))
+                })
+            };
+            if (context || regnal) && !at(j).is_alphanumeric() {
                 if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
-                    out.push_str(&n.to_string());
+                    // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua (Indonesian Wikipedia, "Angka Romawi")
+                    if regnal || !ms && matches!(before.as_str(), "dunia" | "abad") {
+                        out.push_str(&if n == 1 { "pertama".to_string() } else { format!("ke{}", cardinal(n as u128).join(" ")) });
+                    } else {
+                        out.push_str(&n.to_string());
+                    }
                     i = j;
                     continue;
                 }
@@ -233,9 +260,9 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
 /// of the key, `ə` or `e`. Sorted for binary search. Keys are what is left
 /// after stripping `-nya`, one suffix (`-kan -an -i`) and the derivational
 /// prefixes, so `kesehatan` finds `sehat`; keys starting with `=` match the
-/// whole word only (`=beri` is `bɛri`, but `berikan` is `bərikan`).
+/// whole word only (`=desak` is `dɛsak`).
 const E_TABLE: &[(&str, &str)] = &[
-    ("=belerang", "əe"), ("=beri", "e"), ("=desak", "e"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"),
+    ("=belerang", "əe"), ("=desak", "e"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"),
     ("=esai", "ə"), ("=gerai", "e"), ("=ke", "ə"), ("=kelewat", "əə"), ("=kemoterapi", "ee"), ("=kepri", "ə"),
     ("=lebaran", "ə"), ("=lempar", "e"), ("=letak", "e"), ("=menetes", "eee"), ("=meneteskan", "eee"),
     ("=menstruasi", "e"), ("=penembak", "əe"), ("=periode", "eə"), ("=perkemahan", "ee"), ("=se", "ə"),
@@ -271,14 +298,14 @@ const E_TABLE: &[(&str, &str)] = &[
     ("gebet", "ee"), ("geger", "ee"), ("geledah", "əe"), ("gema", "e"), ("gender", "əe"), ("generas", "eə"),
     ("generator", "eə"), ("genesis", "ee"), ("genosida", "e"), ("genus", "e"), ("gepeng", "ee"), ("gereja", "əe"),
     ("gese", "ee"), ("gesek", "ee"), ("geser", "ee"), ("globe", "ə"), ("gresik", "ə"), ("halte", "ə"),
-    ("helikopter", "eə"), ("hendra", "e"), ("herbal", "e"), ("heroik", "e"), ("herpes", "ee"), ("hostel", "ə"),
+    ("hebat", "e"), ("helikopter", "eə"), ("hendra", "e"), ("herbal", "e"), ("heroik", "e"), ("herpes", "ee"), ("hostel", "ə"),
     ("identik", "e"), ("imperial", "e"), ("implementas", "əe"), ("impotens", "e"), ("independen", "əeə"),
     ("indonesia", "e"), ("infanter", "ə"), ("instrumental", "e"), ("integral", "ə"), ("integras", "ə"),
     ("internet", "eə"), ("intolerans", "e"), ("jahtera", "ə"), ("jateng", "ə"), ("jeli", "e"), ("jember", "əə"),
     ("jenazah", "ə"), ("jendela", "əe"), ("jenderal", "eə"), ("jenewa", "ee"), ("jengkel", "ee"), ("jerman", "e"),
     ("kalender", "eə"), ("kalteng", "ə"), ("kangen", "ə"), ("karaoke", "e"), ("karate", "e"), ("katedral", "ə"),
     ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"), ("kerang", "e"),
-    ("keren", "əə"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
+    ("keren", "əə"), ("keretapi", "əe"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
     ("kompatibel", "ə"), ("kompetens", "əe"), ("kompetis", "e"), ("kompetitif", "ə"), ("kompresor", "e"),
     ("konsentras", "e"), ("koroner", "e"), ("kristen", "ə"), ("kriteria", "e"), ("kudeta", "e"), ("kuel", "ə"),
     ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebam", "e"), ("lebar", "e"), ("lebaran", "e"),
@@ -292,7 +319,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("mekkah", "e"), ("meksiko", "e"), ("memang", "e"), ("memberes", "əee"), ("meme", "ee"), ("mene", "əə"),
     ("menel", "əə"), ("mengaktif", "ə"), ("mengedar", "əe"), ("mengejek", "əəə"), ("mengemb", "əə"),
     ("menghafal", "ə"), ("menghela", "əe"), ("menghemat", "əe"), ("mengklarifikas", "ə"), ("menkes", "əə"),
-    ("mental", "e"), ("mentok", "e"), ("mentor", "e"), ("menu", "e"), ("menyeret", "əee"), ("merauke", "ee"),
+    ("mental", "e"), ("mentok", "e"), ("mentor", "e"), ("menu", "e"), ("menyeret", "əee"), ("merah", "e"), ("merauke", "ee"),
     ("merek", "eə"), ("merkur", "e"), ("mesir", "ə"), ("mesjid", "ə"), ("meski", "ə"), ("meskipun", "ə"),
     ("mesra", "ə"), ("mesta", "ə"), ("met", "ə"), ("metabolisme", "eə"), ("metafora", "ə"), ("metana", "e"),
     ("meter", "eə"), ("minimarket", "ə"), ("mode", "ə"), ("momen", "ə"), ("momentum", "e"), ("negosias", "e"),
@@ -303,7 +330,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("pedesa", "əe"), ("peka", "e"), ("pelat", "e"), ("pelet", "ee"), ("pena", "e"), ("penalt", "e"),
     ("pencet", "əə"), ("pende", "ee"), ("pendek", "ee"), ("pengedar", "əe"), ("pengen", "ee"), ("penggeledah", "əəe"),
     ("pengin", "e"), ("penguin", "e"), ("penis", "e"), ("pensil", "e"), ("perak", "e"), ("perancis", "ə"),
-    ("perang", "e"), ("peron", "e"), ("persik", "e"), ("peru", "e"), ("pesimis", "e"), ("peta", "e"), ("petak", "e"),
+    ("perang", "ə"), ("peron", "e"), ("persik", "e"), ("peru", "e"), ("pesimis", "e"), ("peta", "e"), ("petak", "e"),
     ("petrokimia", "ə"), ("petrus", "ə"), ("peziarah", "ə"), ("pike", "ə"), ("piksel", "ə"), ("polimer", "e"),
     ("ponpes", "ə"), ("portabel", "ə"), ("pose", "ə"), ("preferens", "eəe"), ("prem", "ə"), ("premier", "ee"),
     ("presentas", "ee"), ("primer", "e"), ("problem", "e"), ("proses", "e"), ("proyektil", "ə"), ("puskesmas", "ə"),
@@ -315,7 +342,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("reserve", "əeə"), ("reses", "ee"), ("residen", "ee"), ("residu", "e"), ("resimen", "ee"), ("resistens", "ee"),
     ("resmi", "ə"), ("resume", "ee"), ("reta", "e"), ("retail", "e"), ("retina", "e"), ("retorika", "e"),
     ("revolusioner", "ee"), ("rezek", "əə"), ("rezeki", "əə"), ("ribet", "ə"), ("sampel", "ə"), ("sebelas", "əə"),
-    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selsius", "e"), ("semak", "e"),
+    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selesa", "əe"), ("selsius", "e"), ("semak", "e"),
     ("semarang", "ə"), ("semest", "əə"), ("sempet", "əə"), ("sendok", "e"), ("senegal", "ee"), ("sensas", "e"),
     ("sense", "ee"), ("sensei", "ee"), ("sensus", "e"), ("senter", "eə"), ("sentra", "e"), ("sentral", "e"),
     ("september", "eeə"), ("sera", "e"), ("serah", "e"), ("serak", "e"), ("serbia", "e"), ("seri", "e"),
@@ -325,7 +352,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("swedia", "e"), ("tabel", "ə"), ("talenta", "e"), ("tangsel", "ə"), ("tante", "ə"), ("tarekat", "e"),
     ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telan", "e"), ("telegram", "ee"),
     ("telekomunikas", "ee"), ("telepat", "ee"), ("telepon", "ee"), ("teleskop", "ee"), ("telkom", "e"),
-    ("telpon", "e"), ("tembok", "e"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
+    ("telpon", "e"), ("tembok", "e"), ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
     ("tender", "eə"), ("tengger", "ee"), ("tengok", "e"), ("tenis", "e"), ("tensi", "e"), ("tentakel", "eə"),
     ("terkes", "əə"), ("termal", "e"), ("terong", "e"), ("tesis", "e"), ("tetes", "ee"), ("titel", "ə"),
     ("token", "ə"), ("traged", "e"), ("tumpeng", "ə"), ("universal", "ə"), ("universitas", "ə"), ("venezuela", "ee"),
@@ -348,7 +375,7 @@ fn ascii_letters(w: &str) -> Vec<u8> {
         let m = match c {
             'a'..='z' => c as u8,
             'à' | 'á' | 'â' | 'ä' | 'ã' | 'å' => b'a',
-            'è' | 'é' | 'ê' | 'ë' => b'e',
+            'è' | 'é' | 'ê' | 'ë' | 'ĕ' => b'e',
             'ì' | 'í' | 'î' | 'ï' => b'i',
             'ò' | 'ó' | 'ô' | 'ö' | 'õ' => b'o',
             'ù' | 'ú' | 'û' | 'ü' => b'u',
@@ -395,7 +422,26 @@ pub fn word(w: &str) -> String {
     if nv(&lw) == 0 {
         return spell_consonants(&lw);
     }
-    let schwa = e_pattern(&spelled);
+    let mut schwa = e_pattern(&spelled);
+    // a written accent decides: ê pepet (EYD V, "Huruf Vokal": têras; KBBI pêpêt), ĕ pepet (Kamus Dewan), é è taling (PUEBI)
+    let marks: Vec<Option<bool>> = w
+        .chars()
+        .filter_map(|c| match c {
+            'e' => Some(None),
+            'ê' | 'ĕ' => Some(Some(true)),
+            'é' | 'è' => Some(Some(false)),
+            'ë' => Some(None),
+            _ => None,
+        })
+        .collect();
+    if marks.iter().any(Option::is_some) {
+        let es: Vec<usize> = (0..spelled.len()).filter(|&i| spelled[i] == b'e').collect();
+        for (&i, m) in es.iter().zip(&marks) {
+            if let (Some(m), Some(s)) = (m, schwa.get_mut(i)) {
+                *s = *m;
+            }
+        }
+    }
     let stress = if UNSTRESSED.contains(&s) {
         Stress::None
     } else if SECONDARY.contains(&s) {
@@ -778,6 +824,13 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
                 }
                 ph.push(c("b"));
             }
+            // c before a stop, a nasal or s is k: names only (Auckland, Rockhampton); cr, cl are tʃ (kinclong)
+            b'c' if matches!(nx, b'b' | b'c' | b'd' | b'f' | b'g' | b'j' | b'k' | b'm' | b'n' | b'p' | b'q' | b's' | b't' | b'v' | b'z') && w.iter().any(|&x| is_vowel(x)) => {
+                if nx == b'k' {
+                    i += 1;
+                }
+                ph.push(c("k"));
+            }
             b'c' => {
                 if nx == b'h' {
                     i += 1; // ch: English loans (chat) and old spelling
@@ -1006,6 +1059,9 @@ mod tests {
             ("video", "vidˈɛo"),
             ("film", "fˈilm"),
             ("quran", "kˈuran"),
+            ("auckland", "ˈaʊkland"),
+            ("rockhampton", "rokhˈampton"),
+            ("kinclong", "kˈintʃloŋ"),
             ("mary", "mˈari"),
             ("tommy", "tˈomi"),
             ("monkey", "mˈonkɛj"),
@@ -1018,6 +1074,29 @@ mod tests {
             ("hobby", "hˈobi"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn written_e_accents() {
+        // EYD V: ê is ə; é and è are the two e sounds
+        for (w, p) in [("têras", "tərˈas"), ("sêrang", "sərˈaŋ"), ("sĕrang", "sərˈaŋ")] {
+            assert_eq!(word(w), p, "{w}");
+        }
+        assert_eq!(word("apél").replace('ɛ', "e"), "ˈapel");
+    }
+
+    #[test]
+    fn rulers() {
+        for (t, r) in [
+            ("Paus Yohanes Paulus II wafat", Some("Paus Yohanes Paulus kedua wafat")),
+            ("Ratu Elizabeth II", Some("Ratu Elizabeth kedua")),
+            ("Sultan Hamengkubuwono X", Some("Sultan Hamengkubuwono kesepuluh")),
+            ("Raja Karl I", Some("Raja Karl pertama")),
+            ("Bab II", Some("Bab 2")),
+            ("Pelabuhan Dumai II", None),
+        ] {
+            assert_eq!(super::prenormalize(t, false).as_deref(), r, "{t}");
         }
     }
 
@@ -1061,7 +1140,7 @@ mod tests {
             ("Rp 2,5 juta", false, "2,5 juta rupiah"),
             ("US$100", false, "100 dolar Amerika"),
             ("buku2 dan anak2nya", false, "buku-buku dan anak-anaknya"),
-            ("Perang Dunia II", false, "Perang Dunia 2"),
+            ("Perang Dunia II", false, "Perang Dunia kedua"),
             ("25°C", false, "25 derajat Celsius"),
             ("1/2, 3/4", false, "setengah, 3 per 4"),
             ("5-10 orang", false, "5 sampai 10 orang"),

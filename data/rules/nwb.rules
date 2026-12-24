@@ -1,0 +1,161 @@
+// Nyabwa (Niaboua; Côte d'Ivoire).
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Niaboua" (sound of each letter: bh ɓ, c j are palatal stops c ɟ, ng ŋ, ny ɲ, r a form of l; vowel + n nasal but for e and o;
+// tone signs before the syllable); J. Bentinck, "Etude phonologique du Niaboua" (Abidjan 1978, tables); French Wikipedia "Nyabwa (langue)" (alphabet, tone signs).
+// Tone signs before a syllable: ˮ or two apostrophes very high ˥, one apostrophe high ˦, no sign mid (no sign here either), - low ˨.
+// The sign is written after the vowels of its syllable. A hyphen inside a word is the low sign of the next syllable.
+// Numbers: J. Bentinck in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyabwa", in the spelling with the tones of the list: fives, tens, twenties, a word for 400 (1000 is twice 400, twice 100).
+// 101 to 199 go by twenties (100 is five twenties), 201 to 399 are 200 (ten twenties) and the rest, or 220 (eleven twenties) would sound like 201; from 400 up by four hundreds. The numbers 6 to 9 in the twenties are as after ten.
+// 0 and the numbers above 8,000 are read in French; this is our choice, no source for the language says so.
+name = Nyabwa
+alias = niaboua nyaboa nyabwa
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ
+W = a ɛ i ɩ ɔ u ʊ
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+TL = ˥ ˦ ˨
+O = a ɛ i ɪ ɔ u ʊ aː ɛː iː ɪː ɔː uː ʊː
+Q = ã ɛ̃ ĩ ɪ̃ ɔ̃ ũ ʊ̃ ãː ɛ̃ː ĩː ɪ̃ː ɔ̃ː ũː ʊ̃ː
+
+[text]
+[-‑˗] > ǂ / (#|{space}|ꞌ|«|“|\()_{letter}
+[-‑˗] > ǂ / {letter}_{letter}
+[ˮ"] > ǀ / (#|{space})_{letter}
+ꞌꞌ > ǀ
+[’ʼ'‘] > ꞌ / _{letter}
+
+[pre]
+ꞌꞌ > ǀ
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+ι > ɩ
+[ʋυ] > ʊ
+ã > an
+ĩ > in
+ũ > un
+̃ > n
+// a tone sign goes behind the vowels of its syllable
+0 > 1 / ǀ{C}*{V}+_~{V}
+0 > 2 / ꞌ{C}*{V}+_~{V}
+0 > 4 / ǂ{C}*{V}+_~{V}
+0 > 1 / ǀ{C}+_#
+0 > 2 / ꞌ{C}+_#
+0 > 4 / ǂ{C}+_#
+[ǀꞌǂ] > 0
+n > N / {W}[124]?_~({V}|y|g)
+n > N / {W}[124]?_#
+
+[map]
+1 > ˥
+2 > ˦
+4 > ˨
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+bh > ɓ
+c > c
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+// ǂ is the low sign, ꞌꞌ very high, ꞌ high
+%card
+1: ǂdo
+2: ꞌsɔn
+3: tan
+4: nyiɛ
+5: ǂmuꞌꞌu
+6: ǂmɛꞌꞌɛǂlo
+7: ǂmɛꞌꞌɛꞌsɔn
+8: ǂmɛꞌꞌɛtan
+9: ǂmɛꞌꞌɛnyiɛ
+10: ǂbue
+11: ǂbueꞌyʋꞌꞌɛ ǂluꞌe
+12: ǂbueꞌyɔ >>
+20/20: ǂgwlʋ ǂluꞌe[ >%a>]
+40/20: ǂgwlʋ <<[ >%a>]
+200/200: ǂgwlʋ ǂbue[ >%a>]
+400/400: ꞌꞌdu ǂluꞌe[ >%a>]
+800/400: ꞌꞌdui <<[ >%a>]
+8001: =%none=
+%a
+1: ꞌyʋꞌꞌɛ ǂluꞌe
+2: ꞌyɔ =%card=
+20: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

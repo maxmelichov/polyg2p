@@ -1,6 +1,6 @@
 // Chechen, literary standard (Lowland), Cyrillic orthography of 1938 and of 2020 (йа йу for я ю).
-// Sources: Wikipedia "Chechen language" (after Nichols) and its letter table; numbers: Omniglot (after the Russian-Chechen
-// dictionaries) and E. Chan, Numeral systems of the world.
+// Sources: Wikipedia "Chechen language" (after Nichols) and its letter table; numbers: Wiktionary (number list for
+// Chechen, миллион), E. Chan, Numeral systems of the world, and the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 // Not shown by the spelling: vowel length (а is a or aː, и у likewise), the diphthongs (о is o or uo, е is e or ie, оь ø or yø),
 // the nasal vowel of the genitive and the infinitive (written -н). The file writes short vowels, uo and ie in the positions
 // where they are the rule (most words of one syllable, final syllables), and a nasal vowel for the final -н of longer words.
@@ -14,6 +14,10 @@ decimal = цӏоьмалг
 minus = минус
 typed = 1:ӏ |:ӏ
 
+[text]
+{HL} >> {HC} / {CYR}_
+{HL} << {HC} / _{CYR}
+
 [classes]
 VL = а е ё и о у ы э ю я
 CL = б в г д ж з й к л м н п р с т ф х ц ч ш щ ъ ӏ ь
@@ -23,13 +27,13 @@ GEM = бб дд кк лл мм нн пп рр сс тт цц чч ккх ккъ
 C = b v ɡ ʁ d d͡ʒ d͡z ʒ z j k q qʼ kʼ l m n p pʼ r r̥ s t tʼ f x ħ h t͡s t͡sʼ t͡ʃ t͡ʃʼ ʃ ʔ ʕ w kː qː pː tː sː lː mː nː rː bː dː t͡sː t͡ʃː
 VS = a æ e i o u y ø
 VN = ã æ̃ ẽ ĩ õ ũ ỹ ø̃
-// Latin lookalikes met inside Cyrillic words
-HL = a e o p c x y k m t h
-HC = а е о р с х у к м т н
+// Latin lookalikes met inside Cyrillic words; a word all in Latin letters stays Latin
+HL = a e o p c x y k m t h A E O P C X Y K M T H B
+HC = а е о р с х у к м т н А Е О Р С Х У К М Т Н В
+CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш щ ъ ы ь э ю я ё ӏ і ӕ ә ӡ ҩ ҭ ҵ ҟ қ ӷ ӄ ԥ ҧ ҕ ҳ ҷ ҽ ҿ џ ҫ ҙ А Б В Г Д Е Ж З И Й К Л М Н О П Р С Т У Ф Х Ц Ч Ш Щ Ъ Ы Ь Э Ю Я Ё Ӏ І Ӕ Ә Ӡ Ҩ Ҭ Ҵ Ҟ Қ Ӷ Ӄ Ԥ Ҧ Ҕ Ҳ Ҷ Ҽ Ҿ Џ Ҫ Ҙ
 
 [pre]
 [iіlı|1ǀӀ] > ӏ
-{HL} > {HC}
 яь > йаь
 юь > йуь
 я > йа
@@ -153,7 +157,7 @@ initial
 16: ялхитта
 17: вуьрхӏитта
 18: берхӏитта
-19: ткъайесна
+19: ткъоьсна
 20: ткъа
 21/20: ткъе >>
 40/20: шовзткъа
@@ -194,6 +198,16 @@ initial
 $ = доллар
 
 [units]
+m = метр
+м = метр
+mm = миллиметр
+мм = миллиметр
+kg = килограмм
+кг = килограмм
+g = грамм
+г = грамм
+l = литр
+л = литр
 // words: Unicode CLDR, common/main (Unicode-3.0)
 km = километр
 км = километр

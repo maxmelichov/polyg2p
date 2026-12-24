@@ -1,0 +1,130 @@
+// Kakataibo (Cashibo-Cacataibo, Peru), in the SIL spelling (c qu cu x ë ') and the official alphabet of 2009 (k ku x ë ').
+// Sources: Wikipedia "Kakataibo language" (sounds after Zariquiey 2018); native-languages.org, "Cashibo Pronunciation and Spelling Guide" (letter
+// by letter); C. González, "Laryngeals and prosody in Panoan" (' is a phoneme at the start of a word); R. Zariquiey, "The interaction of tone and
+// stress in Kashibo-Kakataibo" (abstract).
+// Zariquiey finds no rounded vowels: o is ɤ and u is ɯ; ë is ɨ. b is β, x is ʂ, cu before a vowel is kʷ.
+// n after a vowel and not before one: the vowel is nasal (guide).
+// Stress depends on weight, on the word class and on suffixes with a tone of their own, so it is marked only where an accent is written.
+// Numbers: 1 achúshi and 2 rabë́ (R. Zariquiey in Chan's "Numeral Systems of the World's Languages"); from three on the Spanish words, which speakers have taken over.
+name = Kakataibo
+alias = cashibo cashibo-cacataibo cacataibo
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+decimal = púnto
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+O = a e i ɨ ɤ ɯ
+N = ã ẽ ĩ ɨ̃ ɤ̃ ɯ̃
+V = {O} {N}
+C = p t k kʷ ʔ m n ɲ ɾ t͡s t͡ʃ s ʂ ʃ β j w d f ɡ h l r
+
+[pre]
+[ꞌʔ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+ë > ɨ
+o > ɤ
+u > ɯ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈɤ
+ú > ˈɯ
+b > β
+c > k
+cu > kʷ / _[aeiëáéí]
+ch > t͡ʃ
+k > k
+ku > kʷ / _[aeiëáéí]
+kw > kʷ
+hu > w / _[aeiëáéí]
+m > m
+n > n
+ñ > ɲ
+p > p
+qu > k / _[eiëéí]
+q > k
+r > ɾ
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+w > w
+x > ʂ
+y > j
+ʼ > ʔ
+- > 0
+// loans
+d > d
+f > f
+g > ɡ
+gu > ɡ / _[ei]
+h > 0
+j > h
+l > l
+rr > r
+v > β
+z > s
+
+[post]
+{O}n > {N} / _(#|{C})
+
+[stress]
+none
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+rabë́ ɾaβˈɨ
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: achúshi
+2: rabë́
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈefe
+g = xe
+h = ˈat͡ʃe
+i = i
+j = xˈota
+k = ka
+l = ˈele
+m = ˈeme
+n = ˈene
+o = o
+p = pe
+q = ku
+r = ˈere
+s = ˈese
+t = te
+u = u
+v = be
+w = dˈoble u
+x = ˈekis
+y = je
+z = sˈeta

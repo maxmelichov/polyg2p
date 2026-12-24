@@ -13,7 +13,7 @@ fn engine() -> G2p {
 
 /// Pinyin with surface tones, without word boundaries and punctuation.
 fn py(g: &G2p, text: &str, lang: Lang) -> String {
-    let s = g.mandarin_status().unwrap().pinyin(&polyg2p::text_pass(text, lang), lang == Lang::ZhTw, true, false);
+    let s = g.mandarin_status().unwrap().pinyin(&polyg2p::text_pass_digits(text, lang), lang == Lang::ZhTw, true, false);
     s.split(' ').filter(|w| w.ends_with(|c: char| c.is_ascii_digit())).collect::<Vec<_>>().join(" ")
 }
 
@@ -128,6 +128,12 @@ fn taiwan_readings() {
     assert_eq!(py(&g, "星期", Lang::Zh), "xing1 qi1");
     assert_eq!(py(&g, "垃圾", Lang::ZhTw), "le4 se4");
     assert_eq!(py(&g, "我們", Lang::ZhTw), "wo3 men5");
+    for t in ["俄国", "俄國"] {
+        assert_eq!((py(&g, t, Lang::Zh), py(&g, t, Lang::ZhTw)), ("e2 guo2".into(), "e4 guo2".into()), "{t}");
+    }
+    for t in ["说服", "說服"] {
+        assert_eq!((py(&g, t, Lang::Zh), py(&g, t, Lang::ZhTw)), ("shuo1 fu2".into(), "shui4 fu2".into()), "{t}");
+    }
 }
 
 #[test]

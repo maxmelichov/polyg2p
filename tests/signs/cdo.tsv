@@ -1,0 +1,3 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/cdo.tsv; number words: data/rules/cdo.rules)
+1	5 × 3	ngô sìng săng	rows times
+1	15 ÷ 3	sĕk-ngô dṳ̀ săng	rows div

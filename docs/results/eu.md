@@ -4,8 +4,7 @@ Rule file `data/rules/eu.rules`: standard Basque (batua) in the southern pronunc
 contracted: *zahar* `s̻ar`; the h of *dihoa, zihoazen* is `x`). `s̺` apical (s), `s̻` laminal (z), `ʦ̺ ʦ̻ ʧ` (ts tz tx), `c ɟ`
 (tt dd), `ɲ ʎ` also for in/il between vowels, trill `r` against tap `ɾ`.
 
-Letter values written from general knowledge, no source opened; checked against the dev part of eus_latn_broad and
-eus_latn_narrow.
+Sources: Spanish Wikipedia "Euskera" (letters, diphthongs, accent); J. I. Hualde, "Euskararen azentuerak" (1997; accent of the standard language). Checked against the dev part of eus_latn_broad and eus_latn_narrow.
 
 Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary number module and Chan's "Numeral
 Systems of the World's Languages" (Numeralbank copy), "Basque".
@@ -23,8 +22,11 @@ Most of the gold is inflected verb forms, so the score says little about loans.
 
 ## Known gaps
 
-* Stress: second syllable throughout (the common standard pattern). Loans and some stems with initial stress (*basoa,
-  leku*) are not marked in the spelling; the gold has no stress.
+* Stress: second syllable (the common standard pattern), `ai ei oi ui au eu` counted as one syllable; the first in words of two syllables that end in a vowel
+  or in *-ak* (*mendi, lurra, lurrak*), as speakers of the standard language say them (Hualde 1997), and in about thirty stems with their case forms (*seme, kale, liburu, denbora*).
+  Hualde describes young speakers of the standard language who have no marked words at all; the marked stems here follow the western pattern, after the lists of the
+  Spanish Wikipedia and of a course handout ("Ahoskera", unsigned, https://docs.google.com/document/d/17QO0VDyx2eu55K3XOR-B8oNn1f0lS5TzF1W9WhtSIO4). Other marked stems (*basoa*) and loans are not known. The weaker second accent on the last syllable is not written. Many dialects differ; the gold has no stress.
+* *ez* before a verb changes its first sound (*ez da* [es̻ta]); words are read one by one here.
 * Loans in foreign spelling (*collage, squash, skater*) are read with Basque letter values.
 * Numbers with a case ending (*2024ko*) are read as two words, number and ending.
 * A percent sign after the number is read after it (`25%`: *hogeita bost ehuneko*); written `%25` it is read in the Basque order.

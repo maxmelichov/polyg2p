@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/sat.tsv; number words: data/rules/sat.rules)
+1	25%	ᱵᱟᱨ ᱜᱮᱞ ᱢᱚᱬᱮ ᱥᱟᱭᱠᱚᱲᱟ	rows percent
+1	8%	ᱤᱨᱟᱹᱞ ᱥᱟᱭᱠᱚᱲᱟ	rows percent
+1	5 × 3	ᱢᱚᱬᱮ ᱜᱟᱵᱟᱬ ᱯᱮ	rows times
+1	15 ÷ 3	ᱜᱮᱞ ᱢᱚᱬᱮ ᱦᱟᱴᱟᱬ ᱯᱮ	rows div
+2	15/03/2026	ᱜᱮᱞ ᱢᱚᱬᱮ ᱢᱟᱨᱪ ᱵᱟᱨ ᱦᱟᱡᱟᱨ ᱵᱟᱨ ᱜᱮᱞ ᱛᱩᱨᱩᱭ	rows date_order date_form months
+2	Date: 25/12	Date: ᱵᱟᱨ ᱜᱮᱞ ᱢᱚᱬᱮ ᱫᱤᱥᱟᱢᱵᱟᱨ	rows date_order date_form months
+2	18/01	ᱜᱮᱞ ᱤᱨᱟᱹᱞ ᱡᱟᱱᱣᱟᱨᱤ	rows date_order date_form months
+2	20/07/1998	ᱵᱟᱨ ᱜᱮᱞ ᱡᱩᱞᱟᱭ ᱢᱤᱫ ᱦᱟᱡᱟᱨ ᱟᱨᱮ ᱥᱟᱭ ᱟᱨᱮ ᱜᱮᱞ ᱤᱨᱟᱹᱞ	rows date_order date_form months
+9	5 €	ᱢᱚᱬᱮ ᱭᱩᱨᱚ	rows eur
+9	20 €	ᱵᱟᱨ ᱜᱮᱞ ᱭᱩᱨᱚ	rows eur

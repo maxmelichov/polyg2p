@@ -42,3 +42,18 @@ The same dictionary and scoring as for Zulu ([zu.md](zu.md)), `tools/africa_eval
 
 541 dev words gained, none lost: `tsh` is aspirated `tʃʰ` (`utshaba`) except after `n`, and a doubled vowel (`iibhodi`) is one long
 vowel, not two syllables. WikiPron development words: 98.6% before, 98.7% after. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Mnu. Nksz. Gq. Njing. njl.`.
+
+## 2026-12-23: foreign names and acronyms
+
+As in Zulu ([zu.md](zu.md)): `c q x` before another consonant or at the end of a word are no clicks (`Antarctic` `antˈarktik`), `ck` and a doubled
+consonant are one consonant (`iSatellite`), `y` with no vowel behind it is `i`; a `k` from `c` is no part of `kr` (`Croatia` `kroatˈia`); `ty dy ny` before `w` stay palatal (`utywala`). An acronym after a prefix is
+spelled: `yi-NSA`, `iMS`.
+
+## 2026-12-23: sources in the language itself
+
+Nine is `ithoba` (`alithoba`, `zilithoba`), not isithoba: Department of Basic Education, "Izibalo ngesiXhosa", grades 2 and 3; Unisa, Xhosa course, theme 3. A prefix joined to digits is one word
+(`ama-6` amathandathu, `engama-60` engamashumi amathandathu), `R50` amarandi, km² izikwere zeekhilomitha (the Department's mathematics glossary). WikiPron development words unchanged (`tools/africa_eval.py`: 79.46%).
+
+## 2026-12-23: faults of the text pass
+
+A date with a prefix (`we-15/03/2025`) has the name of the month.

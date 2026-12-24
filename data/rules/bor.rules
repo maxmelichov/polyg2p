@@ -1,0 +1,120 @@
+// Bororo, Boe Wadáru (Mato Grosso, Brazil).
+// Letters: c = [t͡ʃ], j = [d͡ʒ], r = [ɾ], y = [j], ü = [ɯ], ö = [ɤ]; w before a e i = [ʋ], g between vowels = [ɣ].
+// Stress: the mora before the last: every written vowel counts as one, so a final diphthong (ai ae au ao ei eo ea oi oe ou) or a doubled vowel carries it itself.
+// Hidden: published texts leave the dots of ü ö out and write u o; k is aspirated before a e i, and k g are rounded before u o.
+// Source: https://en.wikipedia.org/wiki/Bororo_language (sounds with letters, stress; after Nonato 2008). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bororo.htm: hands and feet to 20; above that Portuguese
+// words, as published texts do (catorze, quarenta).
+name = Bororo
+alias = bororo wadaru
+script = Latn
+thousands = .
+numbers = pt
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u ɯ ɤ
+
+[pre]
+[ꞌʔ‘’'] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+ü > ɯ
+ö > ɤ
+p > p
+t > t
+c > t͡ʃ
+č > t͡ʃ
+k > k
+kw > kʷ
+b > b
+d > d
+j > d͡ʒ
+g > ɡ
+gw > ɡʷ
+m > m
+n > n
+r > ɾ
+w > w
+y > j
+ʼ > 0
+- > 0
+// letters of Portuguese names
+ç > s
+f > f
+h > 0
+l > l
+lh > ʎ
+q > k
+qu > k / _[eiéíê]
+s > s
+v > v
+x > ʃ
+z > z
+á > ˈa
+â > a
+à > a
+ã > ã
+ä > a
+é > ˈe
+ê > e
+è > e
+í > ˈi
+ĩ > ĩ
+ó > ˈo
+ô > o
+ò > o
+õ > õ
+ú > ˈu
+ũ > ũ
+
+[post]
+w > ʋ / _(a|e|i)
+ɡ > ɣ / {V}_{V}
+
+[stress]
+penult
+
+[final]
+// a long vowel has its mark before it, also when the stress falls on its second half
+a > ˈa / _ˈa
+e > ˈe / _ˈe
+i > ˈi / _ˈi
+o > ˈo / _ˈo
+u > ˈu / _ˈu
+a > %ː / a_
+e > %ː / e_
+i > %ː / i_
+o > %ː / o_
+u > %ː / u_
+
+[num]
+%card
+1: mito
+2: pobe
+3: pobe metuila bokware
+4: pobe puibiji
+5: ikera aobodure
+6/5: ikera aobodure mare iare >>
+10: ikera pudogidure
+11/10: ikera pudogidure mare iare >>
+15: ikera pudogidure mare ikera aobodu
+16/15: ikera pudogidure mare ikera aobodu mare iare >>
+20: ikera pudogidure jore iwure pobedu todu
+[words]
+// Portuguese words of the signs, Brazilian sounds; the letters pt keep them apart from words of the language
+ptcento sˈẽtu
+ptpor poɾ
+
+[symbols]
+% = ptpor ptcento

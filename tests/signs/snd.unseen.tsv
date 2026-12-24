@@ -1,0 +1,7 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/snd.tsv; number words: data/rules/snd.rules)
+1	8%	اٺ سيڪِڙو	rows percent
+1	25 ≥ 18	پَنجَوِيهه کان-وڏو يا برابر اَرِڙَنهَن	rows ge
+1	25 ≤ 40	پَنجَوِيهه کان-ننڍو يا برابر چالِيهه	rows le
+1	−12 °C	ڪاٽو ٻارَنهَن ڊگري سيلسيس	rows minus degc
+4	8.3	اٺ اَعشارِيو ٽي	rows decimal
+9	8 €	اٺ يورو	rows eur

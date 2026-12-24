@@ -1,7 +1,7 @@
 // Akan (Asante and Akuapem Twi, Ghana), unified orthography of 1978.
 // Source: Wikipedia "Akan language" (consonants, orthography).
-// Numbers: the table of omniglot.com (Twi), checked against the Akan number module of Wiktionary and the Asante list
-// of UniNum (Ritchie et al. 2019), from which ɔpepepem 10⁹ comes; the words for the decimal point and minus from the
+// Numbers: the second Akan list (J. Essegbey) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy; du mmienu 12, du nkron 19), checked
+// against the Akan number module of Wiktionary (dumienu, dunkron) and the Asante list of UniNum (Ritchie et al. 2019), from which ɔpepepem 10⁹ comes; the words for the decimal point and minus from the
 // Unicode CLDR (common/rbnf/ak.xml, Unicode licence); ne "and" between the parts and mpem / ɔpepem as in the
 // FLORES-200 sentences.
 // Not in the spelling: tone, and the tongue-root set of e o (e is [e ɪ], o is [o ʊ]); e o are written.
@@ -14,6 +14,7 @@ decimal = pɔw
 minus = kaw
 range = kɔsi
 thousands = ,
+numbers = en-gb
 
 [classes]
 V = a e ɛ i o ɔ u
@@ -150,9 +151,8 @@ none
 11: =%spellout=
 
 [symbols]
-% = ɔha mu nkyekyɛm
 $ = dɔla
-€ = euro
+€ = yuro
 £ = pɔn
 & = ne
 + = ka ho

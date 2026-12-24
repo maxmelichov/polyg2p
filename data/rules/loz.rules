@@ -1,0 +1,141 @@
+// Lozi (Silozi; Zambia, Namibia), standard orthography; ng' of the older spelling is read as ñ.
+// Sources: L. Bickmore and K. Riedel, "Silozi Phrasal Tonology" (Nordic Journal of African Studies 34, 2025), section 1 (consonants and
+// letters: ñ ŋ, ny ɲ, b β but b after m, n takes the place of the next consonant); Wikipedia "Lozi language" (alphabet, c ch t͡ʃ, j d͡ʒ, vowels).
+// The alphabet table of Wikipedia has x for g and ɲ for ñ; ɡ and ŋ here follow its consonant table and the article. e and o are not split.
+// Not in the spelling: tone. No source for a word stress was found, so none is marked.
+// Numbers: Wikipedia "Lozi language" (1 to 5, 10 to 50, 100) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
+// "Lozi" (M. Wakumelo): the system by five, 200, 1000, 2000. 600 to 900 and 6000 to 9000 repeat the noun as 60 to 90
+// do (500 and 100), else 600 and 501 would be one phrase. Above ten thousand by the same pattern.
+// Letters also: German Wikipedia "Lozi (Sprache)" (spelling of 1977).
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Lozi
+alias = loz-zm loz-na silozi rozi
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[pre]
+[’ʼ‘`] > '
+ñ > ñ
+ng' > ñ
+n' > ñ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+b > b / m_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ñ > ŋ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%spellout
+1: kalikamu
+2: totubeli
+3: totulalu
+4: totune
+5: ketalizoho
+6: ketalizoho ni kalikamu
+7: ketalizoho ni totubeli
+8: ketalizoho ni totulalu
+9: ketalizoho ni totune
+10: lishumi[ ni >>]
+20: mashumi a mabeli[ ni >>]
+30: mashumi a malalu[ ni >>]
+40: mashumi a mane[ ni >>]
+50: mashumi a ketalizoho[ ni >>]
+60/50: mashumi a ketalizoho ni >%li>
+100: mwanda[ ni >>]
+200: mianda ye <%mi<[ ni >>]
+600/500: mianda ye ketalizoho ni >>
+1000: sikiti[ ni >>]
+2000/1000: likiti ze <%ze<[ ni >>]
+6000/5000: likiti ze ketalizoho ni >>
+10000/1000: likiti ze <<[ ni >>]
+%li
+10: lishumi le liñwi[ ni >%spellout>]
+20: mashumi a mabeli[ ni >%spellout>]
+30: mashumi a malalu[ ni >%spellout>]
+40: mashumi a mane[ ni >%spellout>]
+%mi
+2: mibeli
+3: milalu
+4: mine
+5: ketalizoho
+6: =%spellout=
+%ze
+2: peli
+3: talu
+4: ne
+5: =%spellout=
+
+[symbols]
+& = ni
+
+[letters]
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

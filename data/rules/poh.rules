@@ -1,0 +1,243 @@
+// Poqomchi' (Guatemala, the Verapaces), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: French Wikipedia "Poqomchi'" (letters with IPA) and Wikipedia "Poqomchiʼ language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
+// with IPA after Malchic Nicolás et al. 2000, aspiration, final stress in the K'ichean languages, glottal stop before a first vowel);
+// the Academy's grammar (final stress).
+// Stops are aspirated at the end of a word and before a consonant; r is a tap inside a word. Stress on the last syllable.
+// b' is [ɓ]; in the west it is a glottalized w, read only where it is written w' (also m'). The voiceless l after a glottal sound is left out.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Poqomchi', section 3.1 (almg.org.gt/gramatica): 1 to 39, counted towards the next twenty (jenaj rukab'winaq 21);
+// its Diccionario Poqomchi' (almg.org.gt/vocabulario): 40 to 99, the twenties to 380, the four-hundreds to 7,600, 8000, and lajk'ahl roxiq'ob' 1000 (200 of the third 400). The numbers between them from
+// 101 on are not listed there, they are formed by the same rule. Many speakers use the Spanish words above 20 (L. Morcom in Chan's "Numeral Systems of the World's Languages"); they are read from
+// 7,601 on. Zero, per cent, units and letter names are the Spanish ones.
+name = Poqomchi'
+alias = pocomchi pokomchi poqomchii'
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > qʼ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+wʼ > wʼ
+mʼ > mʼ
+
+[post]
+r > ɾ / {V}_ | {C}_ | ʔ_
+{P} > {PH} / _# | _{C}
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+[num]
+%main
+1: jenaj
+2: kiʼibʼ
+3: ixibʼ
+4: kijibʼ
+5: hoʼoobʼ
+6: waqiibʼ
+7: wuquubʼ
+8: waxaqiibʼ
+9: bʼelejeebʼ
+10: lajeebʼ
+11: junlaj
+12: kabʼlaj
+13: oxlaj
+14: kajlaj
+15: hoʼlajuuj
+16: waqlaj
+17: wuqlaj
+18: waxaqlaj
+19: bʼelejlaj
+20: junwinaq
+21/20: >> rukabʼwinaq
+40: kaʼwinaq
+41/20: >> roxkʼahl
+60: oxkʼahl
+61/20: >> rukajwinaq
+80: kajwinaq
+81/20: >> roʼkʼahl
+100: hoʼkʼahl
+101/20: >> ruwaqkʼahl
+120: waqkʼahl
+121/20: >> ruwuqkʼahl
+140: wuqkʼahl
+141/20: >> ruwaxaqkʼahl
+160: waxaqkʼahl
+161/20: >> rubʼelejkʼahl
+180: bʼelejkʼahl
+181/20: >> rulajkʼahl
+200: lajkʼahl
+201/20: >> rujunlajkʼahl
+220: junlajkʼahl
+221/20: >> rukabʼlajkʼahl
+240: kabʼlajkʼahl
+241/20: >> roxlajkʼahl
+260: oxlajkʼahl
+261/20: >> rukajlajkʼahl
+280: kajlajkʼahl
+281/20: >> ruhoʼlajuujkʼahl
+300: hoʼlajuujkʼahl
+301/20: >> ruwaqlajkʼahl
+320: waqlajkʼahl
+321/20: >> ruwuqlajkʼahl
+340: wuqlajkʼahl
+341/20: >> ruwaxaqlajkʼahl
+360: waxaqlajkʼahl
+361/20: >> rubʼelejlajkʼahl
+380: bʼelejlajkʼahl
+381/20: >> rujuniqʼobʼ
+400: juniqʼobʼ
+401/400: >> rukaʼiqʼobʼ
+800: kaʼiqʼobʼ
+801/400: >> roxiqʼobʼ
+1200: oxiqʼobʼ
+1201/400: >> rukajiqʼobʼ
+1600: kajiqʼobʼ
+1601/400: >> ruhoʼiqʼobʼ
+2000: hoʼiqʼobʼ
+2001/400: >> ruwaqiqʼobʼ
+2400: waqiqʼobʼ
+2401/400: >> ruwuqiqʼobʼ
+2800: wuqiqʼobʼ
+2801/400: >> ruwaxaqiqʼobʼ
+3200: waxaqiqʼobʼ
+3201/400: >> rubʼelejiqʼobʼ
+3600: bʼelejiqʼobʼ
+3601/400: >> rulajiqʼobʼ
+4000: lajiqʼobʼ
+4001/400: >> rujunlajiqʼobʼ
+4400: junlajiqʼobʼ
+4401/400: >> rukabʼlajiqʼobʼ
+4800: kabʼlajiqʼobʼ
+4801/400: >> roxlajiqʼobʼ
+5200: oxlajiqʼobʼ
+5201/400: >> rukajlajiqʼobʼ
+5600: kajlajiqʼobʼ
+5601/400: >> ruhoʼlajuujiqʼobʼ
+6000: hoʼlajuujiqʼobʼ
+6001/400: >> ruwaqlajiqʼobʼ
+6400: waqlajiqʼobʼ
+6401/400: >> ruwuqlajiqʼobʼ
+6800: wuqlajiqʼobʼ
+6801/400: >> ruwaxaqlajiqʼobʼ
+7200: waxaqlajiqʼobʼ
+7201/400: >> rubʼelejlajiqʼobʼ
+7600: bʼelejlajiqʼobʼ
+7601: =%none=
+8000: jun chʼuʼy
+8001: =%none=
+
+[symbols]
+% = por ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

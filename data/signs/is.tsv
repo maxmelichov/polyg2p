@@ -1,0 +1,55 @@
+# Icelandic (is): signs, dates, times, codes and file names as they are spoken.
+key	words	note	source
+pm	plús mínus		CLDR annotations is (plús-mínus)
+ge	stærra en eða jafnt og	also stærra en eða jafnt	CLDR annotations is (stærra en eða jafnt)
+le	minna en eða jafnt og	also minna en eða jafnt	CLDR annotations is
+gt	stærra en		CLDR annotations is
+lt	minna en		CLDR annotations is
+ne	ekki jafnt og		CLDR annotations is (ekki jafnt)
+approx	um það bil		CLDR annotations is has nálgun, næstum jafnt; um það bil is the ordinary word before a number
+times	sinnum		CLDR annotations is (sinnum)
+times_dim	sinnum		CLDR annotations is (sinnum)
+div	deilt með		CLDR annotations is (deila)
+eq	jafnt og	also er sama sem	CLDR annotations is (jafnt, samasem)
+plus	plús		CLDR annotations is
+minus	mínus		CLDR annotations is
+hash	númer	before a number; before a word: myllumerki	CLDR annotations is (númer, myllumerki)
+percent	prósent	after the number	CLDR units is; is.wikipedia Prósent
+permille	prómill	after the number	CLDR units is
+degc	gráða á Celsíus|gráður á Celsíus	one|other, after the number; feminine: ein gráða, tvær gráður	CLDR units is
+degf	gráða á Fahrenheit|gráður á Fahrenheit	one|other, after the number	CLDR units is
+deg	gráða|gráður	one|other, after the number; feminine	CLDR units is
+at	hjá	also att, vistmerki	CLDR annotations is (hjá, at-merki, vistmerki)
+amp	og		CLDR annotations is (og)
+slash	skástrik		CLDR annotations is
+underscore	undirstrik	also lágstrik, niðurstrik	CLDR annotations is
+dot	punktur		CLDR annotations is
+dash	-	silent in codes; named bandstrik when an address or a file name is spelled out	CLDR annotations is (bandstrik)
+colon_scale	á móti	einn á móti tuttugu og fimm þúsund	is.wikipedia Hlutfall (n á móti m)
+colon_score	-	doubtful: a score has no word, þrjú tvö (neuter)	-
+range	til		is.wikipedia Prósent (1 til 2 %)
+range_date	frá … til	doubtful: the cases after frá and til (dative, genitive) change the ordinal	CLDR dates is, interval Md
+range_cue	síða;síður;bls.;kafli;kaflar;lína;línur;númer;grein;greinar;sæti;bindi;vika;vikur;ár;vers	nouns that number things	ordinary usage
+ratio_cue	mælikvarði;mælikvarða;hlutfall;hlutföll;hlutfallið;kvarði		is.wikipedia Hlutfall
+sq2	fermetri|fermetrar	one|other; masculine	CLDR units is
+cube	rúmmetri|rúmmetrar	one|other; masculine	CLDR units is
+decimal	komma		CLDR numbers is
+thousands	.		CLDR numbers is
+date_order	dmy		CLDR dates is (d.M.)
+date_form	{day_ord} {month}[ {year}]	masculine weak ordinal: tuttugasti og þriðji september; after þann: þriðja	CLDR dates is (d. MMMM y)
+months	janúar;febrúar;mars;apríl;maí;júní;júlí;ágúst;september;október;nóvember;desember		CLDR dates is
+weekdays	mán|má=mánudagur;þri|þr=þriðjudagur;mið|mi=miðvikudagur;fim|fi=fimmtudagur;fös|fö=föstudagur;lau|la=laugardagur;sun|su=sunnudagur		CLDR dates is
+date_cue	þann;þ.;frá;til;fyrir;eftir		ordinary usage
+time_full	{h}	klukkan nítján; numbers in the neuter: eitt, tvö, þrjú, fjögur	ordinary usage
+time_form	{h} {m}	klukkan nítján þrjátíu; neuter	ordinary usage
+time_zero	núll {m}	doubtful	ordinary usage
+time_cue	kl;kl.;klukkan		ordinary usage
+hour_word	unknown	klukkan stands before the time	-
+duration_form	{m} mínútur {s} sekúndur	one: mínúta, sekúnda; hours: klukkustund, klukkustundir; all feminine	CLDR units is
+half	hálfur	agrees with its noun; after a whole number: og hálfur, og hálf, og hálft	is.wikipedia Hlutfall (hálfur)
+quarter	einn fjórði		ordinary vocabulary
+threequarter	þrír fjórðu		ordinary vocabulary
+number_abbr	nr.=númer;Nr.=númer;№=númer		CLDR annotations is (númer); ordinary usage
+abbr	t.d.=til dæmis;o.fl.=og fleira;a.m.k.=að minnsta kosti;o.s.frv.=og svo framvegis;þ.e.=það er;þ. á m.=þar á meðal;u.þ.b.=um það bil;m.a.=meðal annars;ca=sirka;bls.=blaðsíða;kl.=klukkan;dr.=doktor;próf.=prófessor;f.Kr.=fyrir Krist;e.Kr.=eftir Krist	pH by letters: pé há	is.wikipedia Skammstöfun (t.d., o.fl., a.m.k., þ. á m., f.Kr., ca); CLDR dates is (f.Kr., e.Kr.); the others ordinary usage
+million_abbr	m.kr.=milljón króna|milljónir króna;ma.kr.=milljarður króna|milljarðar króna;M=milljón|milljónir;bn=milljarður|milljarðar;þús.=þúsund		CLDR numbers is, long and short compact forms
+ext_said	unknown	no page found	-

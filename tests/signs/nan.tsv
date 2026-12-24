@@ -1,0 +1,8 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nan.tsv; number words: data/rules/nan.rules)
+1	7 + 8 = 15	chhit ka peh téng-î cha̍p-gō͘	rows plus eq
+1	25%	jī-cha̍p-gō͘ phă-siàn-tò͘	rows percent
+1	50%	gō͘-cha̍p phă-siàn-tò͘	rows percent
+1	5 × 3	gō͘ sêng saⁿ	rows times
+1	3 & 5	saⁿ kap gō͘	rows amp
+4	3.5	saⁿ tiám gō͘	rows decimal
+4	12.7	cha̍p-jī tiám chhit	rows decimal

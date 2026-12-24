@@ -1,0 +1,191 @@
+// Achi (Guatemala, Baja Verapaz), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Achi language" (letters with IPA and allophones) and Spanish Wikipedia "Idioma achí" (alphabet); q' = [ʕ] also in Bennett et al., "Glottalized stops and
+// affricates in Eastern Mayan languages" (after López and Sis Iboy, Gramática del idioma Achi, 1992); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: final stress in the K'ichean languages,
+// glottal stop before a first vowel); numbers: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 4, item 546.
+// Stops are aspirated before a consonant and at the end of a word; l r y are voiceless at the end of a word and before a voiceless consonant; n is [ŋ] before k q.
+// Stress on the last syllable. Numbers: 1 to 120, 200 and 300 as in Academia de Lenguas Mayas de Guatemala, Gramática pedagógica Achi (almg.org.gt), which counts towards the next twenty (jun re kawinaq 21);
+// the others are the Spanish words (borrowed). Zero, per cent, units and letter names are the Spanish ones.
+name = Achi
+alias = achí rabinal-achi cubulco-achi
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u aː eː iː oː uː
+C = p t k kʲ q pʰ tʰ kʰ kʲʰ qʰ t͡s t͡ʃ t͡ɕ ʈ͡ʂ pʼ tʼ kʼ kʲʼ qʼ t͡sʼ t͡ʃʼ t͡ɕʼ ʈ͡ʂʼ ɓ ɗ ʛ b d f ɡ h s ʃ ɕ ʂ χ x ʕ m n ɲ ŋ l r ɾ w β v j l̥ r̥ ɾ̥ w̥ j̥
+P = p t k q
+PH = pʰ tʰ kʰ qʰ
+S = l r j
+SH = l̥ r̥ j̥
+U = p t k q pʰ tʰ kʰ qʰ t͡s t͡ʃ pʼ tʼ kʼ t͡sʼ t͡ʃʼ s ʃ χ f h
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+b > b
+bʼ > ɓ
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+// older spelling: c, qu for k with the glottalized cʼ, qʼu, quʼ
+cʼ > kʼ
+qʼu > kʼ / _[ei]
+quʼ > kʼ / _[ei]
+d > d
+f > f
+g > ɡ
+h > h
+j > χ
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+ñ > ɲ
+p > p
+pʼ > pʼ
+q > q
+qu > k / _[ei]
+qʼ > ʕ
+r > r
+rr > r
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+v > b
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+n > ŋ / _(k|kʼ|kʲ|kʰ|q|qʰ|qʼ|ɡ)
+{P} > {PH} / _# | _{C}
+{S} > {SH} / _# | _{U}
+0 > ʔ / #_{V}
+
+[stress]
+final
+
+[words]
+// Spanish "and"
+y i
+// Spanish signs
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+
+// "n" is a word, also as a capital at the start of a sentence, and not the name of the letter
+[clitics]
+// articles i (Cubulco) ri la, prepositions pa chi, conjunctions xaq (xak) man, plural taq (tak), negation na ... ta, the written u- "his, her":
+// Academia de Lenguas Mayas de Guatemala, Gramática descriptiva Achi, "Partículas"; n: one consonant
+i ri la pa chi xaq xak man taq tak na ta u n
+
+[num]
+%card
+1: jun
+2: kaʼiibʼ
+3: oxibʼ
+4: kajibʼ
+5: woʼoobʼ
+6: waqiibʼ
+7: wuquubʼ
+8: wajxaqiibʼ
+9: bʼelejeebʼ
+10: lajuuj
+11: junlajuuj
+12: kabʼlajuuj
+13: oxlajuuj
+14: kajlajuuj
+15: woʼlajuuj
+16: waqlajuuj
+17: wuqlajuuj
+18: wajxaqlajuuj
+19: bʼelejlajuuj
+20: juwinaq
+21/20: >> re kawinaq
+40: kawinaq
+41/20: >> re oxwinaq
+60: oxwinaq
+61/20: >> re kajwinaq
+80: kajwinaq
+81/20: >> re woʼwinaq
+100: woʼwinaq
+101/20: >> re waqwinaq
+120: waqwinaq
+121: =%none=
+200: lajuuj winaq
+201: =%none=
+300: woʼlajuuj winaq
+301: =%none=
+
+[symbols]
+% = pór ciénto
+€ = éuro
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta
+
+[units]
+// words: no source found for this language, borrowed: the Spanish words
+km = kilómetro
+m = métro
+cm = centímetro
+mm = milímetro
+kg = kílo
+g = grámo
+l = lítro

@@ -211,11 +211,13 @@ fn phrases_numbers_and_counters() {
         ("３月１日に２０人が来た？", "saŋ↓ɡatsɯ tsɯitatɕi↓ni nidʑɯː↓niŋɡa ki↓ta?"),
         ("１２３４５円です。", "itɕimaɴ↓ niseɴ↓ sam↓bʲakɯ jon↓dʑɯː ɡo↓endesɯ."),
         // the mark of a heavy syllable goes after its second mora; geminates and the moraic nasal assimilate
+        ("１箱", "c\u{327}ito↓hako"),
+        ("８棟", "hatɕi↓mɯne"),
         ("本を読んだ。", "hoɴ↓o jon↓da."),
         ("シューズを買った。", "ɕɯː↓zɯo katta."),
         ("学校に行った。", "ɡakkoːni itta."),
         // 言う is spoken ユー (its dictionary pronunciation is the spelling イウ); 言った keeps i
-        ("彼は何も言う気がなかった。", "ka↓ɾewa na↓nimo jɯː kiɡa na↓katta."),
+        ("彼は何も言う気がなかった。", "ka↓ɾewa nanimo jɯː kiɡa na↓katta."),
         ("それは猫という動物だ。", "soɾewa ne↓kotojɯː doːbɯtsɯda."),
     ];
     for (text, want) in cases {
@@ -232,10 +234,48 @@ fn joined_phrases_and_readings() {
         ("女の子は母親を探していた。", "^オ[ンナ]ノコワ#ハ[ハオヤヲ#サ[ガシテイタ$"),
         ("会議が終了した。", "^カ]イギガ#シュ[ーリョーシタ$"),
         ("何の本ですか。", "^ナ]ンノ#ホ]ンデスカ$"),
-        ("他の人に聞く。", "^ホ[カノ#ヒ[トニ#キ[ク$"),
+        ("これは何なのか。", "^コ[レワ#ナ]ンナノカ$"),
+        ("他の人に聞く。", "^ホ[カノ#ヒ[ト]ニ#キ[ク$"),
     ] {
         assert_eq!(ja.prosody_kana(text), want, "{text}");
     }
+}
+
+/// Suffixes read by the word before them, 日本 without a model, shapes, 停まる.
+#[test]
+fn suffixes_and_written_forms() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    let kana = |t: &str| ja.prosody_kana(t).replace(['^', '[', ']', '#', '$'], "");
+    for (text, want) in [
+        ("相続人", "ソーゾクニン"),
+        ("受取人払い", "ウケトリニンバライ"),
+        ("自由人", "ジユージン"),
+        ("外国人", "ガイコクジン"),
+        ("読書人", "ドクショジン"),
+        ("放送人", "ホーソージン"),
+        ("この人", "コノヒト"),
+        ("三人", "サンニン"),
+        ("ヴィンソン山", "ビンソンサン"),
+        ("富士山", "フジサン"),
+        ("日本中", "ニホンジュー"),
+        ("日本人は日本で", "ニホンジンワニホンデ"),
+        ("日本銀行", "ニッポンギンコー"),
+        ("日本放送協会", "ニッポンホーソーキョーカイ"),
+        ("日本郵便", "ニッポンユービン"),
+        ("日本大学", "ニホンダイガク"),
+        ("5角形と4角形", "ゴカッケートシカッケー"),
+        ("正四角形の面積と正四角形", "セーシカッケーノメンセキトセーシカッケー"),
+        ("6角形と六角形", "ロッカッケートロッカッケー"),
+        ("8角形と八角形", "ハッカッケートハッカッケー"),
+        ("10角形", "ジュッカッケー"),
+        ("100角形", "ヒャッカッケー"),
+        ("バス停まで", "バステーマデ"),
+    ] {
+        assert_eq!(kana(text), want, "{text}");
+    }
+    // rewritten before the analysis
+    assert_eq!(g.phonemize("駅に停まる", Lang::Ja), g.phonemize("駅に止まる", Lang::Ja));
 }
 
 #[test]

@@ -1,0 +1,113 @@
+// Attié (Akyé; Côte d'Ivoire), Latin orthography.
+// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Attié_language: the alphabet, the sounds, n behind a vowel as nasality, and the tone signs before and behind the syllable;
+// https://fr.wikipedia.org/wiki/Orthographe_pratique_des_langues_ivoiriennes: the sound of the letters in the spelling of the country's languages: c c, j ɟ, dzh d͡ʒ, ts t͡s, tsh t͡ʃ, sh ʃ, ë ə.
+// ö has several values there (ɤ ø ʊ); in Attié it is read ɨ, the one vowel of the language left without a letter.
+// Tone signs: ˗ before a word ˩, ʼ ˥, ˮ very high, given as ˥˥, ˗ behind it falling, ˥˩; without a sign the tone is mid and gets no letter. A plain hyphen or apostrophe
+// is taken for the sign at the edge of a word only, a plain quotation mark is not read. The sign stands for the first syllable.
+// h̃, and ɥ for w behind t͡ʃ d͡ʒ ɟ, are not given.
+// Numbers: only a list in IPA was found (Numeralbank, Attie), with sounds outside this inventory: digits are read in French (our choice, no source for the language says so).
+name = Attié
+alias = attie akye atie
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+// ǀ ǃ ǂ stand for the signs ˗ ʼ ˮ
+[-˗‑] > ǀ / ~{letter}_{letter}
+[-˗‑] > ǀ / {letter}_~{letter}
+ˮ > ǂ / ~{letter}_{letter}
+[ʼ'’] > ǃ / ~{letter}_{letter}
+
+[classes]
+V = a e ë ɛ i o ö ɔ u
+T = 1 3
+NV = a ɛ i ɔ u ë
+NP = ã ɛ̃ ĩ ɔ̃ ũ ə̃
+Z = b c d d͡ʒ f ɡ ɡ͡b h ɟ k k͡p l m n p r s ʃ t t͡s t͡ʃ v w j z ɲ
+X = a e ə ɛ i o ɨ ɔ u ã ɛ̃ ĩ ɔ̃ ũ ə̃
+K = b c d f g h j k l m n p r s t v w y z ǀ
+
+[pre]
+[’ʼ‘`] > '
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+ń > n1
+ḿ > m1
+́ > 1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ǹ > n3
+̀ > 3
+ε > ɛ
+
+[map]
+1 > ˥
+3 > ˩
+a > a
+b > b
+c > c
+d > d
+dzh > d͡ʒ
+e > e
+ë > ə
+ɛ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+i > i
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+o > o
+ö > ɨ
+ɔ > ɔ
+p > p
+r > r
+s > s
+sh > ʃ
+t > t
+ts > t͡s
+tsh > t͡ʃ
+u > u
+v > v
+w > w
+y > j
+z > z
+ny > ɲ
+ǀ > ǀ
+ǃ > ǃ
+ǂ > ǂ
+{NV} > {NP} / _{T}*n# | _{T}*n{K}
+n > 0 / {NV}{T}*_# | {NV}{T}*_{K}
+
+[post]
+// the sign before the word goes behind its first vowel
+{X} > {X}L / #ǀ{Z}*_
+{X} > {X}H / #ǃ{Z}*_
+{X} > {X}E / #ǂ{Z}*_
+{X} > {X}F / _ǀ#
+ǀ > 0
+ǃ > 0
+ǂ > 0
+L > ˩
+H > ˥
+E > ˥˥
+F > ˥˩
+
+[stress]
+none

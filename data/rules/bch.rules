@@ -1,0 +1,115 @@
+// Bariai or Kabana (West New Britain, Papua New Guinea), the spelling of the New Testament.
+// Sources: R. Goulden, "The Maleu and Bariai languages of West New Britain" (Pacific Linguistics C-134, 1996: consonants p t k b d g s m n ŋ r l with their orthography, r a trill, g a stop on the way to ɣ,
+// the glides written with the vowels i and u); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bariai" (S. Wiebe and S. Gallagher: number words in IPA, g is ɣ between vowels, ng ŋ).
+// i and u before a vowel at the start of a word or between vowels are j and w. The sources give stress for single words only: none is marked.
+// Numbers count by fives and tens (sangalima 50, sangalima sangaul ede 60); the hundreds and what follows them as in Genesis (buno pange igegea tol 403, buno lima buno ede 600,
+// buno lima buno pange sangaul ede igegea rua 912).
+name = Bariai
+alias = bariai kabana
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+e > e
+i > i
+i > j / #_[aeo]
+i > j / {V}_{V}
+o > o
+u > u
+u > w / #_{V}
+u > w / {V}_{V}
+b > b
+d > d
+g > ɡ
+g > ɣ / {V}_{V}
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > r
+s > s
+t > t
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+h > h
+j > d͡ʒ
+q > k
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: ede
+2: rua
+3: tol
+4: pange
+5/5: lima[ ga >>]
+10: sangaul[ igegea >>]
+20: sangaul <<[ igegea >>]
+50: sangalima[ igegea >>]
+60: sangalima sangaul ede[ igegea >>]
+70: sangalima sangaul rua[ igegea >>]
+80: sangalima sangaul tol[ igegea >>]
+90: sangalima sangaul pange[ igegea >>]
+100: buno[ ede >%r>]
+200: buno <<[ >%r>]
+600/100: buno lima buno <%f<[ >%r>]
+1000: bunoringring[ >%r>]
+2000: bunoringring <<[ >%r>]
+6000: =%none=
+%f
+6: ede
+7: rua
+8: tol
+9: pange
+%r
+1: igegea =%card=
+10: sangaul ede[ igegea >%card>]
+20: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

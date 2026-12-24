@@ -1,0 +1,95 @@
+// Baruya or Yipma (Eastern Highlands, Papua New Guinea), the spelling of the New Testament.
+// Sources: J. A. Lloyd, "A Baruya-Tok Pisin-English dictionary" (Pacific Linguistics C-82, 1992, introduction: the 27 symbols of the alphabet, each with its sound);
+// Wikipedia "Yipma language" (the same sounds in IPA; the central vowels are fronted by y and i and backed by w u o).
+// aa is a, a the short ʌ (ɛ beside y, ɔ beside w), ɨ a central vowel (ɪ beside y, ʊ beside w). b d g j are prenasalised: mb nd ŋɡ nd͡ʑ. s is t͡ɕ, z ʑ, h ɣ, v β, th ð, ng ŋ, the apostrophe ʔ.
+// Pitch and stress are not written, and the dictionary gives no rule: none is marked. The number words are phrases that change with gender: left out.
+// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+name = Baruya
+alias = baruya barua yipma
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+apostrophe = ʻ always
+
+[classes]
+V = a e i ɨ o u
+C = b c d f g h j k l m n p q r s t v w x y z ʻ
+
+[pre]
+ꞌ > ʻ
+
+[map]
+a > ʌ
+a > ɛ / y_
+a > ɛ / _y
+a > ɔ / w_
+a > ɔ / _w
+aa > a
+e > e
+i > i
+ɨ > ɨ
+ɨ > ɪ / y_
+ɨ > ɪ / _y
+ɨ > ʊ / w_
+ɨ > ʊ / _w
+o > o
+u > u
+b > mb
+d > nd
+g > ŋɡ
+h > ɣ
+j > nd͡ʑ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+p > p
+r > ɾ
+s > t͡ɕ
+t > t
+th > ð
+v > β
+w > w
+y > j
+z > ʑ
+ʻ > ʔ
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+q > k
+x > ks
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

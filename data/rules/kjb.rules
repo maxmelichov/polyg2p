@@ -1,0 +1,191 @@
+// Q'anjob'al (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Qʼanjobʼal language" (table letter = IPA, stress) and French Wikipedia "Q'anjob'al" (alphabet); the letter h: XPF Corpus, page kjb, after Lichtman et al. 2010;
+// Academia de Lenguas Mayas de Guatemala (numbers).
+// x is ʂ, xh ʃ, tx ʈʂ, j x. Stress on the last syllable, as in a word alone or at the end of a phrase; inside a phrase it is on the first (not done here).
+// w is [w], for some speakers [v]. The letter h has no sound: it shows that a word begins with a vowel and not with the glottal stop.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Descriptiva Q'anjob'al, section 4.5, and Gramática Pedagógica Q'anjob'al, pages 55 to 57 (almg.org.gt/gramatica): 1 to 300 and 400, 360 also in the Gramática Práctica; 320, 340, 380 and the numbers between are formed by the same rule. Counted
+// towards the next twenty (jun skak'al 21, uqlajoneb' swaqk'al 117), with k'al, the form for persons, animals and things (winaq counts days and years). The sources write lajon- and lajun-.
+// 381 to 399 and 401 to 999 are the Spanish words, borrowed; thousands with mil (P. Mateo in Chan's "Numeral Systems of the World's Languages"). Zero is the Spanish cero.
+name = Q'anjob'al
+alias = qanjobal kanjobal q'anjob'al kjb-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+bʼ > ɓ
+b > b
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+h > 0
+j > x
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+pʼ > ɓ
+q > q
+qʼ > qʼ
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tx > ʈ͡ʂ
+txʼ > ʈ͡ʂʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʂ
+xh > ʃ
+ẍ > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+qu > k / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+// Spanish words, stressed as in Spanish
+sero sˈeɾo
+ciento sjˈento
+punto pˈunto
+menos mˈenos
+
+[symbols]
+% = pór ciénto
+
+[num]
+%card
+1: jun
+2: kabʼ
+3: oxebʼ
+4: kanebʼ
+5: oyebʼ
+6: waqebʼ
+7: uqebʼ
+8: waxaqebʼ
+9: bʼalonebʼ
+10: lajonebʼ
+11: uslukʼebʼ
+12: lajkawebʼ
+13: oxlajonebʼ
+14: kanlajonebʼ
+15: olajonebʼ
+16: waqlajonebʼ
+17: uqlajonebʼ
+18: waxaqlajonebʼ
+19: bʼalonlajonebʼ
+20: junkʼal
+21/20: >> skakʼal
+40: kakʼal
+41/20: >> yoxkʼal
+60: oxkʼal
+61/20: >> skankʼal
+80: kankʼal
+81/20: >> sokʼal
+100: okʼal
+101/20: >> swaqkʼal
+120: waqkʼal
+121/20: >> suqkʼal
+140: uqkʼal
+141/20: >> swaxaqkʼal
+160: waxaqkʼal
+161/20: >> sbʼalonkʼal
+180: bʼalonkʼal
+181/20: >> slajonkʼal
+200: lajonkʼal
+201/20: >> suslukʼkʼal
+220: uslukʼkʼal
+221/20: >> slajkawkʼal
+240: lajkawkʼal
+241/20: >> yoxlajonkʼal
+260: oxlajonkʼal
+261/20: >> skanlajonkʼal
+280: kanlajonkʼal
+281/20: >> solajonkʼal
+300: olajonkʼal
+301/20: >> swaqlajonkʼal
+320: waqlajonkʼal
+321/20: >> suqlajonkʼal
+340: uqlajonkʼal
+341/20: >> swaxaqlajonkʼal
+360: waxaqlajonkʼal
+361/20: >> sbʼalonlajonkʼal
+380: bʼalonlajonkʼal
+381: =%none=
+400: junkʼalkʼal
+401: =%none=
+1000: << mil[ >>]
+1000000: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,151 @@
+// Yurakaré (Yuracaré, Bolivia) in the alphabet of 2007 (a b ch d dy e ë i j k l m n ñ o p r s sh t u ü w y) and the older Spanish-like one of
+// Ribera, Rivero and Rocha 1991 (c qu for k, hu and a final u for w).
+// Sources: Wikipedia, "Yuracaré language" (sounds) and "Idioma yuracaré" (alphabet); Cross-linguistic Phonological Frequencies (XPF), "Yuracare"
+// (letter table, after van Gijn 2006, "A Grammar of Yurakaré").
+// ë is the low front vowel æ, ü ɨ, j h, dy dʲ; r is the fricated ɹ̝, written ɹ. Double consonants are long; two equal vowels are two syllables.
+// Stress has its own chapter in the grammar, which could not be opened: read only where an accent is written.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yurakaré" (R. van Gijn; S. Gipper): 1 to 4 are native, 5 to 15
+// Spanish with the suffix -tti; above that speakers go over to Spanish, and the Spanish words are given in the letters of the language.
+// 0 and the numbers above 15 are read in Spanish; this is our choice, no source for the language says so.
+name = Yurakaré
+alias = yuracare yurakare yuracaré yurujare
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+decimal = koma
+numbers = es-419
+
+[classes]
+V = a e i o u ë ü á é í ó ú
+C = b c d f g h j k l m n ñ p q r s t v w x y z
+
+[pre]
+// the saltillo letter and the phonetic sign for the glottal stop
+[ꞌʔ] > ʼ
+// ä in older word lists
+ä > ë
+// older spelling: hu is w, and so is u after a vowel at the end of a syllable
+hu > w / ~[sc]_{V}
+u > w / [aeioëü]_# | [aeioëü]_{C}
+
+[map]
+a > a
+e > e
+ë > æ
+i > i
+o > o
+u > u
+ü > ɨ
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+ǘ > ˈɨ
+b > b
+bb > bː
+c > k
+cc > kː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+tch > t͡ʃː
+d > d
+dd > dː
+dy > dʲ
+ddy > dʲː
+j > h
+jj > hː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+n > ŋ / _[kq] | _c~h
+ñ > ɲ
+ññ > ɲː
+nñ > ɲː
+p > p
+pp > pː
+qu > k / _[eiéí]
+q > k
+r > ɹ
+rr > ɹː
+s > s
+ss > sː
+sh > ʃ
+shsh > ʃː
+ssh > ʃː
+t > t
+tt > tː
+w > w
+ww > wː
+y > j
+yy > jː
+ʼ > ʔ
+- > 0
+// Spanish names and loans: f is said p, g h
+c > s / _[eiéí]
+f > p
+g > h
+v > b
+x > h
+z > s
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%main
+1: lëtta
+2: lëshie
+3: liwi
+4: lëpsha
+5: sinkutti
+6: seisti
+7: sietetti
+8: ochotti
+9: nuebetti
+10: diesetti
+11: onsetti
+12: dosetti
+13: tresetti
+14: katorsetti
+15: kinsetti
+16: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = atʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doblebe
+x = ekis
+y = je
+z = seta

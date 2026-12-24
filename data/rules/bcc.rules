@@ -1,0 +1,14 @@
+// Southern Balochi (Makrani, Kechi; Pakistan, Iran, Oman), in the Latin alphabet of Modern Standard Balochi: the letters, numbers and rules of bgn.
+// Sources: C. Jahani, "A Grammar of Modern Standard Balochi" (Acta Universitatis Upsaliensis, 2019, open access): the standard language and its Latin alphabet start from
+// the Southern dialects between Bampur, Nikshahr, Sarbaz and the Kech valley (1.3); letters with their sounds (2.1.2, 2.2, 2.3), stress on the last syllable (2.5),
+// numbers (table 45). The Southern Balochi number list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) agrees in the number words.
+// f kh gh occur in loans only; many speakers have p, k or h, g for them. A long vowel before a final n is often nasal; it is read with the n that is written.
+// Text in the Arabic script leaves the short vowels out and is not read by this file.
+name = Southern Balochi
+alias = makrani makurani kechi bcc-latn
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = ur
+include = bgn
+

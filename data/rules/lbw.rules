@@ -1,0 +1,118 @@
+// Tolaki (Southeast Sulawesi).
+// Sources: Wikipedia "Tolaki language" (consonants, vowels; b d may be implosive, w is β or a glide) and French Wikipedia "Tolaki" (the letters: w is β, mb nd ngg
+// are the prenasalized stops, ng is ŋ). The apostrophe is the ʔ of their tables, as in the name of the language, Toʼolaki.
+// Stress on the penult and more weakly on every second syllable before it (O. Edwards, "Grammatical functions in Tolaki", 2012, 5.4.1.1: máte, masína, ìkambómu), counted with the written suffixes; the first suffix
+// after a and ke joins the word before it (áku, kéu) when it is written with it. c j y are the letters of Indonesian loans.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tolaki" (D. Mead); the tens give the short forms for hundreds and thousands from
+// 300 on, of which the list has 100, 200, 1000 and 2000. No zero and no million there.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Tolaki
+alias = toolaki toʼolaki konawe mekongga lbw-id
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+thousands = .
+numbers = id
+
+[classes]
+P = a e i o u
+K = p b t d k ɡ f s z h m n ŋ ɲ mb nd l r β j ʔ t͡ʃ d͡ʒ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+mb > mb
+n > n
+nd > nd
+ng > ŋ
+ngg > ŋɡ
+nj > ɲd͡ʒ
+ny > ɲ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > f
+w > β
+x > ks
+y > j
+z > z
+ʼ > ʔ
+- > 0
+
+[stress]
+penult
+
+[final]
+// every second syllable before it
+%{P} << ˌ{P} / _{K}*%{P}{K}*ˈ{P} | _{K}*%{P}{K}*ˌ{P}
+
+[num]
+%card
+1: oʼaso
+2: oruo
+3: otolu
+4: oʼomba
+5: olimo
+6: oʼono
+7: opitu
+8: hoalu
+9: osio
+10: hopulo[ >>]
+20: <%x<mbulo[ >>]
+100: asoʼetu[ >>]
+200: <%x<ʼetu[ >>]
+1000: asosowu[ >>]
+2000: <%x< sowu[ >>]
+%x
+2: rua
+3: tolu
+4: pato
+5: lima
+6: nomo
+7: pitu
+8: halu
+9: sio
+10: =%card=
+
+[letters]
+a = a
+b = be
+c = t͡ʃe
+d = de
+e = e
+f = ef
+g = ɡe
+h = ha
+i = i
+j = d͡ʒe
+k = ka
+l = el
+m = em
+n = en
+o = o
+p = pe
+q = ki
+r = er
+s = es
+t = te
+u = u
+v = fe
+w = we
+x = eks
+y = je
+z = zet

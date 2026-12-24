@@ -1,0 +1,56 @@
+// Ambai, islands south of Yapen, Papua, Indonesia.
+// Sources: A. Gutman, "A short description of Ambai grammar" (Ambai Language Documentation, ambai.digitalwords.net), section 2: each letter with its sound (f ɸ, c ç, j ʝ, y j, ng ŋ, e ɛ,
+// o ɔ); n is ŋ at the end of a word and before k and g; stress on the last vowel but one. P. Silzer, "Ambai: an Austronesian language of Irian Jaya" (thesis, Australian National University, 1983):
+// i and u are glides between vowels and before a vowel at the beginning; a diphthong is one syllable and takes the stress at the end of a word. "Numeral Systems of the World's Languages" (E. Chan): numbers.
+// The spelling hides the glides i and u inside a word, and ħ.
+// Digits are read in Indonesian; this is our choice, no source for the language says so.
+name = Ambai
+script = Latn
+numbers = id
+status = unmeasured
+
+[classes]
+V = a ɛ i ɔ u
+C = p b t d k ɡ m n ŋ r ɸ s ç ʝ h w j l
+
+[map]
+a > a
+b > b
+c > ç
+d > d
+e > ɛ
+f > ɸ
+g > ɡ
+h > h
+i > i
+j > ʝ
+k > k
+m > m
+n > n
+ng > ŋ
+o > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+w > w
+y > j
+// letters of names and loans, as in Indonesian
+l > l
+ny > ɲ
+q > k
+v > f
+z > s
+x > k s
+
+[post]
+n > ŋ / _(#|[kɡ])
+i > j / #_{V} | {V}_{V}
+u > w / #_{V} | {V}_{V}
+i > i̯ / [aɛɔ]_#
+u > u̯ / [aɛɔ]_#
+
+[stress]
+final / _[i̯u̯]#
+penult

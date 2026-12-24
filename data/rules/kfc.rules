@@ -1,0 +1,152 @@
+// Konda or Kubi, the language of the Konda Dora (Araku and Srikakulam, Andhra Pradesh; Koraput, Odisha), in the Telugu script.
+// Sources: Wikipedia "Telugu script": the values of the letters; English and Telugu Wikipedia, "Konda language" (sounds: z, ŋ, ʔ, no affricates); Global
+// Lexicostatistical Database (starling.rinet.ru), Gondi-Kui group, the Konda list after Krishnamurti 1969: viz-u all (విజు), muːnzi nose (మూంజి), so జ is z; suɽ- see
+// (సుడ్ః), so ః after డ marks ɽ; ɾiʔ-er two men (రిఎర్) and the negative -ʔ- (సొన్ఏన్), so a vowel letter inside a word has a glottal stop before it.
+// A letter without a sign has a, also at the end of a word; ఙ్ is ŋ. The letters of borrowed words have their Telugu value.
+// The two r-sounds r and ɾ and the voiceless one are not told apart in the spelling: ɾ, and h where హ is written. No source for the stress.
+// Numbers: "Numeral Systems of the World's Languages" (E. Chan), "Konda-Dora" (V. Matthew 2007); the units after twenty are the Telugu ones.
+name = Konda-Dora
+alias = konda kubi kondadora
+script = Telu
+status = unmeasured
+thousands = ,
+numbers = te
+
+[classes]
+T = క ఖ గ ఘ ఙ చ ఛ జ ఝ ఞ ట ఠ డ ఢ ణ త థ ద ధ న ప ఫ బ భ మ య ర ఱ ల ళ వ శ ష స హ
+TP = k kʰ ɡ ɡʱ ŋ t͡ʃ t͡ʃʰ z z ɲ ʈ ʈʰ ɖ ɖʱ ɳ t tʰ d dʱ n p pʰ b bʱ m j ɾ ɾ l ɭ w ʃ ʂ s h
+// signs that take the place of the inherent vowel
+TS = ా ి ీ ు ూ ృ ె ే ై ొ ో ౌ ్
+
+[text]
+[‌‍] > 0
+
+[pre]
+// ః after డ is written behind the vowel sign or the ్
+్ః > ః్
+{TS}ః > ః{TS}
+
+[map]
+{T} > {TP}
+{T} > {TP} a / _~{TS}
+డః > ɽ
+డః > ɽ a / _~{TS}
+అ > a
+ఆ > aː
+ఇ > i
+ఈ > iː
+ఉ > u
+ఊ > uː
+ఋ > ɾ u
+ఎ > e
+ఏ > eː
+ఐ > a i̯
+ఒ > o
+ఓ > oː
+ఔ > a u̯
+అ > ʔ a / ~#_
+ఆ > ʔ aː / ~#_
+ఇ > ʔ i / ~#_
+ఈ > ʔ iː / ~#_
+ఉ > ʔ u / ~#_
+ఊ > ʔ uː / ~#_
+ఎ > ʔ e / ~#_
+ఏ > ʔ eː / ~#_
+ఐ > ʔ a i̯ / ~#_
+ఒ > ʔ o / ~#_
+ఓ > ʔ oː / ~#_
+ా > aː
+ి > i
+ీ > iː
+ు > u
+ూ > uː
+ృ > ɾ u
+ె > e
+ే > eː
+ై > a i̯
+ొ > o
+ో > oː
+ౌ > a u̯
+్ > 0
+ం > m
+ం > n / _[తథదధనసజ]
+ం > ɳ / _[టఠడఢ]
+ం > ŋ / _[కఖగఘ]
+ం > 0 / _ఙ
+ఁ > 0
+ః > h
+- > 0
+
+[post]
+kk > kː
+ɡɡ > ɡː
+ʈʈ > ʈː
+ɖɖ > ɖː
+tt > tː
+dd > dː
+nn > nː
+pp > pː
+bb > bː
+mm > mː
+jj > jː
+ll > lː
+ww > wː
+ss > sː
+zz > zː
+ŋŋ > ŋː
+ɳɳ > ɳː
+ɾɾ > ɾː
+
+[stress]
+none
+
+[num]
+%main
+// zero is the Telugu word
+0: సున్నా
+1: ఉండ్రి
+2: రుండి
+3: మూండ్రి
+4: నల్గి
+5: ఐదు
+6: ఆరు
+7: ఏడు
+8: ఎనిమిది
+9: తొమిది
+10: పది
+11: పదకొండు
+12: పన్నెండు
+13: పదమూడు
+14: పద్నల్గు
+15: పదిహేను
+16: పదహారు
+17: పదిహేడు
+18: పదెనిమితి
+19: పంతొమితి
+20: ఇరవై[ >%unit>]
+30: ముప్పై[ >%unit>]
+40: నలభై[ >%unit>]
+50: యాభై[ >%unit>]
+60: అరవై[ >%unit>]
+70: డెబ్బై[ >%unit>]
+80: ఎనభై[ >%unit>]
+90: తొంభై[ >%unit>]
+100: వంద
+// how a hundred and a unit are joined is not in the source: read in Telugu
+101: =%none=
+200: రండువందలు
+201: =%none=
+1000: వెయ్యి
+1001: =%none=
+2000: రండివేలు
+2001: =%none=
+%unit
+1: ఒకటి
+2: రండు
+3: మూడు
+4: నాల్గు
+5: ఐదు
+6: ఆరు
+7: ఏడు
+8: ఎనిమిది
+9: తొమిది

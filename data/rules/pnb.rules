@@ -1,0 +1,224 @@
+// Punjabi in Shahmukhi, the Perso-Arabic script of Pakistan (Gurmukhi is `pa`, src/pa.rs; the notation of the tones is the same).
+// Sources: Wikipedia "Shahmukhi" (letter values, vowel signs, aspirates), "Punjabi language" (tones and where they come from, doubling);
+// number words: English Wiktionary, number list for Western Punjabi. The common part (letters, vowels that are not written) is in hnd.rules.
+// Q. Hussain et al., "Punjabi (Lyallpuri variety)", Journal of the IPA 50 (2020), doi 10.1017/S0025100319000021: tones, stress by weight, doubling after central vowels
+// only, n before palatals and velars, ɳ and ɭ never at the start. The WikiPron list pan_arab_broad (dev part): the infinitive in ɳaː, naː after ر ڑ ن, doubling.
+// Tone: گھ جھ ڈھ دھ بھ at the start of a word are k t͡ʃ ʈ t p with the low tone ˩ on the vowel, elsewhere they are plain and the vowel before
+// has the high tone ˥, as before a lost ہ.
+name = Western Punjabi
+alias = pa-arab pa-pk punjabi-shahmukhi lah
+script = Arab
+gold = pan_arab_broad
+status = indicative
+decimal = اِعشَارِیَہ  // the Urdu word, no source for Punjabi
+include = hnd
+thousands = ,
+numbers = ur
+
+[classes]
+KS = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م
+KI = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م
+H0 = bʱ dʱ ɖʱ d͡ʒʱ ɡʱ
+P0 = p t ʈ t͡ʃ k
+H1 = b d ɖ d͡ʒ ɡ
+LV = aː iː uː eː ɛː oː ɔː ãː ĩː ũː ẽː ɛ̃ː õː ɔ̃ː
+SV = ə ɪ ʊ ə̃ ɪ̃ ʊ̃
+G1 = p pʰ t tʰ ʈ ʈʰ t͡ʃ t͡ʃʰ k kʰ b d ɖ d͡ʒ ɡ s m n l
+G2 = p p t t ʈ ʈ t͡ʃ t͡ʃ k k b d ɖ d͡ʒ ɡ s m n l
+
+// stops that are double after a short vowel at the end of a word or before -ɳā
+D1 = p pʰ t tʰ ʈ ʈʰ t͡ʃ t͡ʃʰ k kʰ b d ɖ d͡ʒ ɡ
+D2 = p p t t ʈ ʈ t͡ʃ t͡ʃ k k b d ɖ d͡ʒ ɡ
+E1 = p pʰ t tʰ ʈ ʈʰ t͡ʃ t͡ʃʰ k kʰ b d ɖ d͡ʒ ɡ s m
+E2 = p p t t ʈ ʈ t͡ʃ t͡ʃ k k b d ɖ d͡ʒ ɡ s m
+
+[pre]
+// ع between a first consonant and another one lengthens the a, as Gurmukhi writes it (تعریف ਤਾਰੀਫ਼, وعدہ ਵਾਅਦਾ)
+ع > ا / #{KS}_{KS}
+ع > ا / #[ونم]_{KS}
+// number words without their signs read as the list below has them: اُنّیہہ, اِکتالیہہ, اِکہتر
+0 > ِ / #ا_ک(یہہ|تیہہ|تالیہہ|ونجاہ|اہٹھ|ہتر|یاسی|انوے)#
+0 > ُ / #ا_[نݨ](یہہ|تیہہ|تالیہہ|نجاہ|اہٹھ|ہتر|اسی|انوے)#
+ک > کک / #اِ_یہہ#
+ن > نن / #اُ_یہہ#
+ب > بب / #چھ_یہہ#
+تیہہ > َتتیہہ / #(اِک|ا[ُ]ن|اُݨ|ب|چھ|اٹھ)_#
+ی > ِی / {K}_ہہ#
+ہتر > ہَتتَر / {K}_# | [اویِ]_#
+نجاہ > َنجاہ / (اُن|اُݨ|چھپ|{K}و|ھو|او|وو)_#
+// the infinitive: -ɳaː on the stem, -naː after r and ṛ; a stem of three consonants keeps the vowel before the last one
+0 > َ / #{K}(ھ)?{KS}_{K}(ھ)?نا#
+نا > ݨا / {KS}{KI}_# | ن{KI}_# | [اویئؤہ]{KI}_# | َ{KI}_# | ھ{KI}_# | [اویآئؤہ]_# | {K}(ا|و|ی)?{K}ھ_#
+
+[post]
+˥˩ > ˥
+{H0}{V} > {P0}{V}˩ / #_
+{H1}{H0} > ˥{H1}{H1} / {V}_
+əhə > ɛː˥ / {C}_{C}#
+əhʊ > ɔː˥ / _{C}
+əh > ɛː˥ / {C}_{C} | #_{C}
+h > ˥ / {V}_# | {V}_{C}
+h > ɦ
+// a voiced aspirate behind a nasal: plain, the tone on the vowel before
+{V}n{H0} > {V}˥n{H1}
+{V}m{H0} > {V}˥m{H1}
+{V}ŋ{H0} > {V}˥ŋ{H1}
+{V}ɳ{H0} > {V}˥ɳ{H1}
+{V}ɲ{H0} > {V}˥ɲ{H1}
+n > ɳ / _(ʈ|ʈʰ|ɖ)
+n > ɲ / _(t͡ʃ|t͡ʃʰ|d͡ʒ|d͡ʒʱ)
+// a word of two syllables with a short first vowel and a long last one has a double consonant between them (kutta, billi); the script does not say so
+{G1} > {G2}{G1} / #{C}*{SV}_{LV}#
+// so has a stop that closes a word of one syllable (rakkh, satt), and the last consonant of a stem before -ɳā (rakkhɳā, vassɳā)
+{D1} > {D2}{D1} / #{C}*[əɪʊ](˥|˩)?_#
+{E1} > {E2}{E1} / #{C}*[əɪʊ](˥|˩)?_ɳaː#
+// -yā after a consonant is ɪjaː in the participle (likhɪā, gɪā), iːjãː in the feminine plural (kuṛīāṃ), as Gurmukhi writes them
+ə > ɪ / #{C}(˥|˩)?_j(aː|ãː)#
+j > ɪj / {V}{TN}*{C}+_aː#
+j > iːj / {V}{TN}*{C}+_ãː#
+// a last -o behind a short vowel is ū (laḍḍū, gurū)
+oː > uː / #{C}*[əɪʊ]{TN}*{C}+_#
+
+[stress]
+// a syllable with tone is always stressed
+first / _(˥|˩)
+// two syllables: the first superheavy one (long vowel and consonant, short vowel and two), else the first
+1 {LV} / #{C}*_{C}{C}+{V}{C}*#
+2 {LV} / #{C}*{V}{C}+_{C}+#
+2 {SV} / #{C}*{V}{C}+_{C}{C}+#
+1 / #{C}*_{C}*{V}{C}*#
+// more: the third from the end if it is superheavy, else the penult if it is heavy, else the third from the end; never the last
+-3 {LV} / _{C}{C}
+-2 {LV}
+-2 {SV} / _{C}{C}
+antepenult
+
+[words]
+پانی pˈaːɳiː
+اک ˈɪkk
+اللہ ˈəllaː˥
+الله ˈəllaː˥
+دعا dʊˈaː
+وچ ʋˈɪt͡ʃ
+وِچ ʋˈɪt͡ʃ
+وچّ ʋˈɪt͡ʃ
+وِچّ ʋˈɪt͡ʃ
+// loan words with one consonant (sab, bāad in Gurmukhi)
+سب sˈəb
+بعد bˈaːəd
+نوں nˈũː
+توں tˈũː
+میں mˈɛ̃ː
+ہے ɦˈɛː
+کہ kˈɪ
+بہت bˈɔː˥t
+
+[num]
+0: صِفَر
+1: اک
+2: دو
+3: تِنّ
+4: چار
+5: پَن٘ج
+6: چھے
+7: سَتّ
+8: اَٹّھ
+9: نَوں
+10: دَس
+11: گْیارَہ
+12: بارَہ
+13: تیرَہ
+14: چَودَہ
+15: پَن٘درَہ
+16: سولَہ
+17: سَتارَہ
+18: اَٹھارَہ
+19: اُنِّیہہ
+20: وِیہہ
+21: اِکِّیہہ
+22: بائِیہہ
+23: تیئِیہہ
+24: چَووِیہہ
+25: پَن٘جِیہہ
+26: چَھبِّیہہ
+27: سَتائِیہہ
+28: اَٹھائِیہہ
+29: اُݨَتِّیہہ
+30: تِیہہ
+31: اِکَتِّیہہ
+32: بَتِّیہہ
+33: تیتِیہہ
+34: چَوتِیہہ
+35: پَین٘تِیہہ
+36: چَھتِّیہہ
+37: سَین٘تِیہہ
+38: اَٹَھتِّیہہ
+39: اُݨتالِیہہ
+40: چالِیہہ
+41: اِکتالِیہہ
+42: باتالِیہہ
+43: تْرَیتالِیہہ
+44: چَوتالِیہہ
+45: پَین٘تالِیہہ
+46: چَھتالِیہہ
+47: سَین٘تالِیہہ
+48: اَٹھتالِیہہ
+49: اُݨَن٘جاہ
+50: پَن٘جاہ
+51: اِکوَن٘جاہ
+52: باوَن٘جاہ
+53: تْرِوَن٘جاہ
+54: چَووَن٘جاہ
+55: پَچوَن٘جاہ
+56: چَھپَن٘جاہ
+57: سَتوَن٘جاہ
+58: اَٹھوَن٘جاہ
+59: اُݨاہَٹھ
+60: سَٹّھ
+61: اِکاہَٹھ
+62: باہَٹھ
+63: تِہَٹھ
+64: چَوہَٹھ
+65: پَین٘ہَٹھ
+66: چھیاہَٹھ
+67: سَتاہَٹھ
+68: اَٹھاہَٹھ
+69: اُݨہَتَّر
+70: سَتَّر
+71: اِکہَتَّر
+72: باہَتَّر
+73: تِہَتَّر
+74: چَوہَتَّر
+75: پَجہَتَّر
+76: چِھہَتَّر
+77: سَتہَتَّر
+78: اَٹھہَتَّر
+79: اُݨاسِی
+80: اَسِّی
+81: اِکْیاسِی
+82: بْیاسِی
+83: تْرْیاسِی
+84: چَوراسِی
+85: پَچاسِی
+86: چھیاسِی
+87: سَتاسِی
+88: اَٹھاسِی
+89: اُݨانوے
+90: نَوّے
+91: اِکانوے
+92: بانوے
+93: تْرْیانوے
+94: چَورانوے
+95: پَچانوے
+96: چھیانوے
+97: سَتانوے
+98: اَٹھانوے
+99: نَڑنَوے
+100: << سَو[ >>]
+1000: << ہَزار[ >>]
+100000: << لَکّھ[ >>]
+10000000: << کَروڑ[ >>]
+
+[units]
+// the word as in Punjabi Wikipedia
+km = کِلومیٹر

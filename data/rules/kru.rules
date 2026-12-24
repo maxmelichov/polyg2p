@@ -1,6 +1,6 @@
-// Kurukh (Kurux, Oraon), Devanagari, the North Dravidian language of Jharkhand, Chhattisgarh and Odisha.
+// Kurukh (Kurux, Oraon), Devanagari and Tolong Siki, the North Dravidian language of Jharkhand, Chhattisgarh and Odisha.
 // Sources: en.wikipedia.org Kurukh_language (read 2026-12-22): sounds; ख़ is x, five vowels short and long. Number words:
-// M. S. Andronov in E. Chan, "Numeral Systems of the World's Languages" (1 to 30, tens, 100, 1000). The loss of the inherent
+// M. S. Andronov and R. Thomas in E. Chan, "Numeral Systems of the World's Languages" (1 to 30, tens, 100, 1000). The loss of the inherent
 // vowel follows Hindi; that, the length of e and o and the glottal stop between vowels are checked only on the dev part of
 // the gold; the stress (first syllable) is not from a source.
 // Not written: the lost inherent vowels; ए ओ are long, but short before two consonants, except in infinitives in -ना.
@@ -8,6 +8,7 @@ name = Kurukh
 alias = kurukh kurux oraon kru-deva
 script = Deva
 thousands = ,
+numbers = hi
 gold = kru_deva_narrow
 status = indicative
 
@@ -23,8 +24,90 @@ V = {O} {N}
 
 [text]
 [‌‍] > 0
+// Tolong Siki, the script of the language (Unicode 17), an alphabet: every vowel is written, 𑷙 makes it long, 𑷚 is the glottal stop, a dot above is the
+// nasal of the next consonant, a tilde the nasal vowel, a tilde below an r after the consonant. Letters and values: A. Pandey, "Proposal to encode
+// Tolong Siki in Unicode" (unicode.org L2/23-024). It is turned into Devanagari with signs that Kurukh does not use otherwise.
+𑶰 > इ
+𑶱 > ऎ
+𑶲 > उ
+𑶳 > ऒ
+𑶴 > ऄ
+𑶵 > ॴ
+𑷙 > ॱ
+𑷚 > ॽ
+𑶶 > प्
+𑶷 > फ्
+𑶸 > ब्
+𑶹 > भ्
+𑶺 > म्
+𑶻 > त्
+𑶼 > थ्
+𑶽 > द्
+𑶾 > ध्
+𑶿 > न्
+𑷀 > ट्
+𑷁 > ठ्
+𑷂 > ड्
+𑷃 > ढ्
+𑷄 > ण्
+𑷅 > च्
+𑷆 > छ्
+𑷇 > ज्
+𑷈 > झ्
+𑷉 > ञ्
+𑷊 > क्
+𑷋 > ख्
+𑷌 > ग्
+𑷍 > घ्
+𑷎 > ङ्
+𑷏 > य्
+𑷐 > र्
+𑷑 > ल्
+𑷒 > व्
+𑷔 > स्
+𑷕 > ह्
+𑷖 > ख़्
+𑷗 > ड़्
+𑷘 > ढ़्
+्̰ > ्र्
+̇ > ं
+̃ > ँ
+[̣̤̱̄̈̆] > 0
+𑷡 > 1
+𑷢 > 2
+𑷣 > 3
+𑷤 > 4
+𑷥 > 5
+𑷦 > 6
+𑷧 > 7
+𑷨 > 8
+𑷩 > 9
+𑷠 > \0
 
 [map]
+// the signs for the vowels of Tolong Siki; Z keeps e o from the length rules of Devanagari
+ऄ > a
+ऄॱ > aː
+ऄँ > ã
+ऄॱँ > ãː
+ॴ > aː
+ॴॱ > aː
+ॴँ > ãː
+ॴॱँ > ãː
+इॱ > iː
+इॱँ > ĩː
+उॱ > uː
+उॱँ > ũː
+ऎ > e Z
+ऎॱ > eː Z
+ऎँ > ẽ
+ऎॱँ > ẽː
+ऒ > o Z
+ऒॱ > oː Z
+ऒँ > õ
+ऒॱँ > õː
+ॱ > 0
+ॽ > ʔ
 अ > a
 आ > aː
 इ > i
@@ -87,12 +170,15 @@ e > eː / _~n{K}naː#
 o > oː / _~n{K}naː#
 eː > e / _j
 oː > o / _j
+Z > 0
 
 [stress]
 initial
 
 [num]
-1: ओंड
+// zero is the Hindi word
+0: शून्य
+1: ओंद
 2: एंड
 3: मूंद
 4: नाख़
@@ -112,3 +198,13 @@ initial
 90: नायदोय[ >>]
 100: << दयदोय[ >>]
 1000: << हजार[ >>]
+
+[units]
+// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+km = किलोमीटर
+m = मीटर
+cm = सेंटीमीटर
+mm = मिलीमीटर
+kg = किलोग्राम
+g = ग्राम
+l = लीटर

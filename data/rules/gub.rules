@@ -1,0 +1,98 @@
+// Guajajara (Tenetehara, Brazil), the spelling used in the schools: p t k kw ʼ m n g gw z x h r w, a e i o u y à.
+// Letter values: Wikipedia "Tenetehara language" (table of sounds and letters after Duarte, Menezes and da Silva 2022); A. C. Menezes Araujo,
+// "Anticausativas em Tenetehára-Guajajára" (UFMG, section 2.2.2.2, orthography); Duarte et al., "O fonema /z/ camaleão na língua
+// Tenetehára" (RBLA 14, 2022): z is [j] before a consonant and at the end of a word, stress always on the last syllable.
+// g is ŋ and gw ŋʷ; à is ə, y is ɨ. x is s (ts, tʃ and ʃ for other speakers); z is z (d, dʒ, ʒ by region).
+// Exceptions of stress before endings (T. Fernandes da Silva, UnB 2010, negation in -i) are not shown.
+// Numbers: 1 to 4 (N. da Silva and C. Harrison in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy)); above that the numbers
+// of Brazilian Portuguese, which Harrison says are in use. Not read: the school count with sums of 1, 2 and 3 (up to 20).
+name = Guajajara
+alias = guajajara guajajára
+script = Latn
+status = unmeasured
+apostrophe = ʼ always
+decimal = vírgula
+numbers = pt
+minus = ménos
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+C = p t k kʷ ʔ s z h m n ŋ ŋʷ w ɾ b d f l v ʃ
+
+[pre]
+[ꞌʔ] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+ý > y
+
+[map]
+a > a
+à > ə
+e > e
+i > i
+o > o
+u > u
+y > ɨ
+ɨ > ɨ
+p > p
+t > t
+k > k
+kw > kʷ
+ʼ > ʔ
+m > m
+n > n
+g > ŋ
+gw > ŋʷ
+z > z
+x > s
+h > h
+r > ɾ
+w > w
+// letters of Portuguese names
+b > b
+c > k
+c > s / _[ei]
+ç > s
+ch > ʃ
+d > d
+f > f
+j > ʒ
+l > l
+q > k
+s > s
+v > v
+ã > ɐ̃
+õ > õ
+â > ɐ
+ê > e
+ô > o
+
+[post]
+z > j / _(#|{C})
+
+[stress]
+final
+
+[words]
+// Portuguese signs, as in Brazil
+cénto sˈẽtu
+vírgula vˈiɾɡula
+ménos mˈenus
+pôr poɾ
+
+[symbols]
+% = pôr cénto
+
+[num]
+%main
+1: pitài
+2: mokoz
+3: naʼiruz
+4: zeirugatu

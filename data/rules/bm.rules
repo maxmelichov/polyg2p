@@ -10,6 +10,7 @@ script = Latn
 gold = wikt_bm
 status = indicative
 decimal = tomi
+numbers = fr
 minus = dɔgɔya
 
 [classes]

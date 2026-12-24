@@ -1,0 +1,4 @@
+# type, input, expected words, source
+1	6 = 6	altı bərabərdir altı	az.wikipedia.org, Bərabər işarəsi
+2	2026-10-09	doqquz oktyabr iki min iyirmi altı	CLDR main/az.xml dates
+4	3,5	üç tam beş	CLDR rbnf/az.xml

@@ -1,0 +1,104 @@
+// Selepet (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of K. and N. McElhanon and of the New Testament.
+// Sources: K. and N. McElhanon, "Selepet-English dictionary" (Pacific Linguistics C-15, 1970: the letters); K. McElhanon, "Selepet phonology" (Pacific Linguistics B-14, 1970: the sounds and their forms), both pages in the
+// Rosetta Project; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Selepet" (K. McElhanon: number words).
+// â is ɔ. Between vowels w is β, h ɣ and r a flap. e is ɛ at the end of a word and before a vowel, s, h, y, l and r. Between vowels b d g have a full nasal before them, which the New Testament writes (mb nd ŋg).
+// No source opened states the stress: none is marked. Numbers by twenties up to 119, higher ones in Tok Pisin; the word for 0 is the Tok Pisin one.
+name = Selepet
+alias = selepet
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a â e i o u
+C = b c d f g h j k l m n p q r s t v w x y z ŋ
+
+[map]
+a > a
+â > ɔ
+e > e
+e > ɛ / _(#|{V}|[shylr])
+i > i
+o > o
+u > u
+b > b
+d > d
+g > ɡ
+h > h
+h > ɣ / {V}_{V}
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+p > p
+r > ɾ
+s > s
+t > t
+w > w
+w > β / {V}_{V}
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: konok
+2: yohâk
+3: kalimbu
+4: imbât
+5: bâtnombot
+6/5: bât nombolân >>
+10: bâlâk ŋerek
+11: kâiân >>
+15: kâi nombolâk ŋerek
+16/5: kâi nombolâk >>
+20/20: lok <%lok< ŋerek[, lok âlâhât >>]
+120: =%none=
+%lok
+1: konok
+2: yâhâp
+3: kalimbu
+4: imbât
+5: bâtnombot
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

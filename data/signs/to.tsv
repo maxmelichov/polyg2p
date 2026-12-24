@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	tānaki kole		CLDR 50 common/annotations/to.xml
+ge	lahihake pe tatau		CLDR 50 common/annotations/to.xml
+le	siʻihifo pe tatau		CLDR 50 common/annotations/to.xml
+gt	lahihake		CLDR 50 common/annotations/to.xml
+lt	siʻihifo		CLDR 50 common/annotations/to.xml
+ne	taʻetatau		CLDR 50 common/annotations/to.xml
+approx	meimeitatau		CLDR 50 common/annotations/to.xml
+times	liunga		CLDR 50 common/annotations/to.xml
+div	vahevahe		CLDR 50 common/annotations/to.xml
+eq	tatau mo e	CLDR: tatau	data/rules/to.rules
+plus	tānaki		CLDR 50 common/annotations/to.xml; data/rules/to.rules
+minus	toʻo	CLDR: kole	data/rules/to.rules
+hash	unknown	name of the sign or unclear: fetāʻoaki	CLDR 50 common/annotations/to.xml
+percent	peseti ʻe {}	the number follows with ʻe	corrected: place of the number; CLDR 50 common/main/to.xml
+permille	pemili ʻe {}		CLDR 50 common/main/to.xml
+degc	tikili selisiasi ʻe {}		CLDR 50 common/main/to.xml
+degf	tikili felenihaiti ʻe {}		CLDR 50 common/main/to.xml
+deg	tikili ʻe {}	the number follows with ʻe	corrected: place of the number; CLDR 50 common/main/to.xml
+at	hiku vilovilo		CLDR 50 common/annotations/to.xml
+amp	mo e	CLDR: mo	data/rules/to.rules
+slash	kohimuʻa		CLDR 50 common/annotations/to.xml
+underscore	kohi hifo		CLDR 50 common/annotations/to.xml
+dot	toti		CLDR 50 common/annotations/to.xml
+sq2	mita sikuea ʻe {}		CLDR 50 common/main/to.xml
+cube	mita kiupiki ʻe {}		CLDR 50 common/main/to.xml
+decimal	poini		data/rules/to.rules
+date_order	dmy		CLDR 50 common/main/to.xml
+date_form	{d} {month}[ {year}]		data/dates.txt
+months	Sānuali;Fēpueli;Maʻasi;ʻEpeleli;Mē;Sune;Siulai;ʻAokosi;Sēpitema;ʻOkatopa;Nōvema;Tīsema		CLDR 50 common/main/to.xml
+weekdays	Mōn=Mōnite;Tūs=Tūsite;Pul=Pulelulu;Tuʻa=Tuʻapulelulu;Fal=Falaite;Tok=Tokonaki;Sāp=Sāpate		CLDR 50 common/main/to.xml
+duration_form	houa ʻe {h} miniti ʻe {m}		CLDR 50 common/main/to.xml
+million_abbr	bn=piliona;P=piliona;M=miliona		CLDR 50 common/main/to.xml
+usd	paʻanga		data/rules/to.rules
+eur	ʻeulo		CLDR 50 common/main/to.xml; data/rules/to.rules
+gbp	pāuni		data/rules/to.rules

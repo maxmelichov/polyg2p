@@ -1,5 +1,6 @@
 // Middle Low German (the written language of the Hanse, 13th to 16th century, Lübeck standard).
-// Letter values and number words written from general knowledge, no source opened; checked against the dev part of
+// Letter values: English Wikipedia "Middle Low German" (after A. Lasch, 1914), which confirms the values below; the vowels of single stems and the number
+// words are from general knowledge. Checked against the dev part of
 // gml_latn_broad and wikt_gml.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long: old short e o lengthened are [ɛː ɔː], a [aː]
@@ -31,10 +32,14 @@ ck > kk
 gh > g
 th > t
 dh > d
+y > j / #_{V}
 y > i / {V}_ | {C}_ | #_
 aa > ae
 ē > e / _#
 vv > w
+
+// v for u in the manuscripts: vnde, vp, vth; before r and l it is v (vrouwe, vlesch)
+v > u / #_~[rl]{C}
 
 [map]
 a > a
@@ -56,6 +61,9 @@ dd > d d
 e > ɛ
 e > ɛː / #n_n# | #vorg_t
 e > eː / #schr_f# | #(br|l)_f#
+// the stem after ge- be-: gewesen, beleven, gesecht
+e > ɛː / #(b|g)e{C}_{C}{V}
+e > ɛ / #(b|g)e{C}+_{C}{C}
 e > ə / {V}{C}+_{C}{V} | #g_{C}{V}{C}+ | {V}{C}+_{C}+# | #(b|g)_{C}{V}{C}+{V}
 e > ɛː / _{C}{V}
 e > e / _n{C} | _l{C} | _r{C} | _ng | _ck
@@ -86,10 +94,10 @@ l > l
 m > m
 n > n
 o > ɔ
+o > œː / #sch_ne? | _ver | #k_kene
+o > øː / #(v|gr|s|kr|bl|sp)_(g|n|d|k)(e|en|er|et)#
 o > ɔː / _{C}{V}
 // umlaut: schone, over, kokene, vogen, grone
-o > œː / #sch_ne? | _ver | #k_ken
-o > øː / #(v|gr|s|kr|bl|sp)_(g|n|d|k)(e|en|er|et)#
 o > ɔ / #[vf]_r | #g_d# | #(b|l)_t#
 o > oː / #(b|g|m|r|bl|br|fl|h|d|kr|gr|n|sch|st|br)_(k|t|d|f|s|n|sen|m)(e|en|er)?# | b_k# | _#
 ō > oː
@@ -108,10 +116,14 @@ s > z / {V}_{V}
 sch > s k
 t > t
 u > ʊ
+u > yː / #(l|d)_d(e|en)# | nt_re | #s_# | #h_ser# | #d_re# | #d_vel
 u > uː / _{C}{V} | _# | #(h|t|m|r|l|br|kr|b|s)_(s|t|n|k|p|d)# | #_[tp]#
 u > ʏ / _kk | #(l|br|st|m|dr|d|n|k|h|r)_(tt|gg|dd|ck|nn) | #j_k | dr_k
-u > yː / #(l|d)_d(e|en)# | nt_re | #s_# | #h_s(er|e)# | #d_(r|v)
 ū > uː
+ä > ɛ
+ä > ɛː / _{C}{V}
+ö > œ
+ö > øː / _{C}{V}
 ü > ʏ
 ü > yː / _{C}{V}
 uw > uː w
@@ -126,6 +138,10 @@ z > s
 [stress]
 2 / #(ɣə|bə|fər|fɔr|ɛnt|tə|ər){PC}+_{*}*{PC}
 initial
+
+[words]
+// "give", not ge- + ven
+geven ɣˈɛːvən
 
 [clitics]
 de dat den der des en ene unde vnde in van to mit he se is dar

@@ -1,0 +1,139 @@
+// Acatepec Me'phaa (Tlapanec; Guerrero, Mexico) in the Me'pjaa alphabet: ' = [ʔ], b d dx [d͡ʒ] g voiced, ph th kh (new: pj tj kj) aspirated, ch (tx) = [t͡ʃ], f = [ɸ], j = [x], x = [ʃ],
+// ts = [t͡s], ñ, ŋ, w, y = [j]; doubled vowels are long. v is read [v] (the poster has it; no sound given).
+// Tone is written: acute = high ˥, a line below = low ˩, no mark = the middle tone, which gets no sign, since many texts leave the marks out.
+// The spelling hides nothing else of note but the nasal vowels: how they are written is not in the sources, so n at the end of a syllable stays [n].
+// Sources: INALI, "Alfabeto de la lengua Me'pjaa" (poster, in Spanish, agreed in Malinaltepec and Acatepec: letters, the doublets pj/ph, tone marks); Wikipedia "Tlapanec
+// language" (letter by letter with sounds, of Malinaltepec, after Carrasco Zúñiga and Weathers 1988 and Black 2004).
+// [ʃ] is a retroflex [ʂ] except before i in Malinaltepec; not shown. No [num]: only the numerals of Azoyú, another variety, were found; digits are read in Spanish (our choice, no source for the language says so).
+name = Acatepec Me'phaa
+alias = mephaa-acatepec tpx-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in ‘ ’: the marks are no letters; '...' may be a word that begins and ends with ʔ
+’ > ” / (#|{space})‘({letter}|[’'])+_(#|{space}|[.,;:!?])
+‘ > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+[ꞌʔ'] > ʼ
+[̲̠] > ̱
+à > a̱
+è > e̱
+ì > i̱
+ò > o̱
+ù > u̱
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+á > a˥
+áá > aː˥
+a̱ > a˩
+a̱a̱ > aː˩
+aá > aː˧˥
+áa > aː˥˧
+aa̱ > aː˧˩
+a̱a > aː˩˧
+áa̱ > aː˥˩
+a̱á > aː˩˥
+ee > eː
+é > e˥
+éé > eː˥
+e̱ > e˩
+e̱e̱ > eː˩
+eé > eː˧˥
+ée > eː˥˧
+ee̱ > eː˧˩
+e̱e > eː˩˧
+ée̱ > eː˥˩
+e̱é > eː˩˥
+ii > iː
+í > i˥
+íí > iː˥
+i̱ > i˩
+i̱i̱ > iː˩
+ií > iː˧˥
+íi > iː˥˧
+ii̱ > iː˧˩
+i̱i > iː˩˧
+íi̱ > iː˥˩
+i̱í > iː˩˥
+oo > oː
+ó > o˥
+óó > oː˥
+o̱ > o˩
+o̱o̱ > oː˩
+oó > oː˧˥
+óo > oː˥˧
+oo̱ > oː˧˩
+o̱o > oː˩˧
+óo̱ > oː˥˩
+o̱ó > oː˩˥
+uu > uː
+ú > u˥
+úú > uː˥
+u̱ > u˩
+u̱u̱ > uː˩
+uú > uː˧˥
+úu > uː˥˧
+uu̱ > uː˧˩
+u̱u > uː˩˧
+úu̱ > uː˥˩
+u̱ú > uː˩˥
+b > b
+c > k
+c > s / _[eiéí]
+ch > t͡ʃ
+tx > t͡ʃ
+d > d
+dx > d͡ʒ
+f > ɸ
+g > ɡ
+gu > ɡ / _[eiéí]
+h > h
+j > x
+k > k
+kh > kʰ
+kj > kʰ
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+ph > pʰ
+pj > pʰ
+qu > k
+q > k
+r > r
+rr > r
+s > s
+t > t
+th > tʰ
+tj > tʰ
+ts > t͡s
+v > v
+w > w
+x > ʃ
+y > j
+z > s
+ʼ > ʔ
+- > 0
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+0: =%none=

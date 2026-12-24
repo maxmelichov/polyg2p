@@ -1,0 +1,187 @@
+// Southern Nuni (Nʋnɩ; Burkina Faso, Ghana), the alphabet of Burkina Faso.
+// Source: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Nʋnɩ" (sound of each letter; doubled vowels long, vowel + n nasal; acute high, grave low, mid without a mark).
+// Written tones are read (˥ ˩); a syllable without a mark is mid, or its tone is not written, and gets no sign.
+// Numbers: C. A. Kadio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Nuni", in the spelling: tens and twenties mixed (40 sapwilə, 70 sapwɩtwa də fugə). 300 to 900 are formed like 2000
+// (noun + unit); the list has only 100 and 200.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Southern Nuni
+alias = nuni nouni nʋnɩ
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u ʊ ə
+T = 1 3 4 5
+TL = ˥ ˩
+O = a e ɛ i ɪ o ɔ u ʊ ə aː eː ɛː iː ɪː oː ɔː uː ʊː əː
+Q = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃ ə̃ ãː ẽː ɛ̃ː ĩː ɪ̃ː õː ɔ̃ː ũː ʊ̃ː ə̃ː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[ʋυ] > ʊ
+[’'ʼ‘-] > 0
+ny > ɲ / _{V}
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ń > n1
+ǹ > n3
+ň > n4
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+ɛ{T}ɛ > ɛɛ{T}
+ɔ{T}ɔ > ɔɔ{T}
+ɩ{T}ɩ > ɩɩ{T}
+ʊ{T}ʊ > ʊʊ{T}
+ə{T}ə > əə{T}
+n > N / {V}{T}?_~({V}|{T})
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ə > ə
+əə > əː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ɲ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+n > n̩ / _{T}
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[clitics]
+// a word of one letter, also at the start of a sentence: not the name of the letter
+n
+
+[num]
+%card
+1: nə̀dʋ̀
+2: bə̀lə̀
+3: bàtwà
+4: bànɩan
+5: bònu
+6: bàrdʋ̀
+7: bàrpɛ̀
+8: nana
+9: nʋ̀gʋ́
+10: fúgə́[ də́ >>]
+20: sapʋa[ də́ >>]
+30: fítwà[ də́ >>]
+40: sapwilə̀[ də́ >>]
+50: fínu[ də́ >>]
+60: sapwɩtwà[ də́ >>]
+70/20: sapwɩtwà də́ >>
+80: sapwɩnɩan[ də́ >>]
+90/20: sapwɩnɩan də́ >>
+100: bíí[ də́ >>]
+200: bíélè[ də́ >>]
+300: bíí <<[ də́ >>]
+1000: mʋ̀rʋ̀[ də́ >>]
+2000: mʋ̀rʋ̀ <<[ də́ >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

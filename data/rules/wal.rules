@@ -1,0 +1,461 @@
+// Wolaytta (Wolaitta, Ethiopia) in the Latin orthography. Double letters are long; c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
+// ch is t͡ʃ, dh ɗ. The glottal stop is the apostrophe, 7 in older texts.
+// Source: https://en.wikipedia.org/wiki/Wolaytta_language (consonant table with the letters, after Wakasa 2008; vowels). The alphabet
+// of 1992-93 with a value for every letter: ru.wikipedia.org "Уолайта" (f as f; v, ny, ts only in borrowed words).
+// th is t͡s and 7 between vowels the glottal stop: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
+// (Woldemariam 2014, the orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter).
+// Ethiopic letters (used before the 1990s and by the churches): the table of the same Russian page, orders ə u i a e ɨ/- o and -wa. Wolaytta has the vowels a e i o u only, so ə is
+// a and ɨ is i here. The rows ḥ ḫ are read h, ś s, ʿ ʔ, ṣ ṣ́ sʼ, dʼ ɗ. Where the sixth order has no vowel is our own rule: at the end of a word and between VC and CV. They show neither
+// long vowels nor long consonants.
+// dh: the page gives ɗ and says that Wakasa calls the sound glottalized, not implosive. m7 n7 l7 are clusters with ʔ.
+// Not in the spelling: the tone accent (Wakasa writes it; high tone on one or more syllables of a word). No stress is marked.
+// Numbers: the English Wiktionary's number list for Wolaytta (0 to 100,000), checked against Chan's "Numeral Systems of the World's
+// Languages" (github.com/numeralbank/channumerals, "Wolaitta"), which has the forms before xeeta and sha'a (naa'u, heezzu)
+// and istta as the 1 of 21. -nne "and" behind xeeta, sha'a and miiloone is by analogy with tammanne. miiloone "million": the language note of the same entry.
+name = Wolaytta
+alias = wolaitta welayta wolaytta
+script = Latn
+thousands = ,
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʼ
+
+[text]
+። > .
+፡፡ > .
+፣ > ,
+፥ > ,
+፤ > ;
+፦ > :
+// two glottal stops typed as digits
+77 > ʼʼ / {letter}_{letter}
+
+[classes]
+K = h l m r s ʃ kʼ b v t t͡ʃ n ɲ ʔ k w z ʒ j d ɗ d͡ʒ ɡ tʼ t͡ʃʼ pʼ sʼ f p
+V = a e i o u I
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ʼ > ʔ
+ʼʼ > ʔː
+b > b
+bb > bː
+c > t͡ʃʼ
+cc > t͡ʃʼː
+ch > t͡ʃ
+chch > t͡ʃː
+cch > t͡ʃː
+d > d
+dd > dː
+dh > ɗ
+dhdh > ɗː
+ddh > ɗː
+f > f
+ff > fː
+g > ɡ
+gg > ɡː
+h > h
+hh > hː
+nh > h̃
+j > d͡ʒ
+jj > d͡ʒː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ny > ɲ
+nyny > ɲː
+nny > ɲː
+p > p
+pp > pː
+ph > pʼ
+phph > pʼː
+pph > pʼː
+q > kʼ
+qq > kʼː
+r > r
+rr > rː
+s > s
+ss > sː
+sh > ʃ
+ts > sʼ
+tsts > sʼː
+tts > sʼː
+th > t͡s
+thth > t͡sː
+tth > t͡sː
+shsh > ʃː
+ssh > ʃː
+t > t
+tt > tː
+v > v
+w > w
+ww > wː
+x > tʼ
+xx > tʼː
+y > j
+yy > jː
+z > z
+zz > zː
+zh > ʒ
+zhzh > ʒː
+zzh > ʒː
+// Ethiopic letters
+ሀ > ha
+ሁ > hu
+ሂ > hi
+ሃ > ha
+ሄ > he
+ህ > hI
+ሆ > ho
+ለ > la
+ሉ > lu
+ሊ > li
+ላ > la
+ሌ > le
+ል > lI
+ሎ > lo
+ሐ > ha
+ሑ > hu
+ሒ > hi
+ሓ > ha
+ሔ > he
+ሕ > hI
+ሖ > ho
+መ > ma
+ሙ > mu
+ሚ > mi
+ማ > ma
+ሜ > me
+ም > mI
+ሞ > mo
+ሠ > sa
+ሡ > su
+ሢ > si
+ሣ > sa
+ሤ > se
+ሥ > sI
+ሦ > so
+ረ > ra
+ሩ > ru
+ሪ > ri
+ራ > ra
+ሬ > re
+ር > rI
+ሮ > ro
+ሰ > sa
+ሱ > su
+ሲ > si
+ሳ > sa
+ሴ > se
+ስ > sI
+ሶ > so
+ሸ > ʃa
+ሹ > ʃu
+ሺ > ʃi
+ሻ > ʃa
+ሼ > ʃe
+ሽ > ʃI
+ሾ > ʃo
+ቀ > kʼa
+ቁ > kʼu
+ቂ > kʼi
+ቃ > kʼa
+ቄ > kʼe
+ቅ > kʼI
+ቆ > kʼo
+በ > ba
+ቡ > bu
+ቢ > bi
+ባ > ba
+ቤ > be
+ብ > bI
+ቦ > bo
+ቨ > va
+ቩ > vu
+ቪ > vi
+ቫ > va
+ቬ > ve
+ቭ > vI
+ቮ > vo
+ተ > ta
+ቱ > tu
+ቲ > ti
+ታ > ta
+ቴ > te
+ት > tI
+ቶ > to
+ቸ > t͡ʃa
+ቹ > t͡ʃu
+ቺ > t͡ʃi
+ቻ > t͡ʃa
+ቼ > t͡ʃe
+ች > t͡ʃI
+ቾ > t͡ʃo
+ኀ > ha
+ኁ > hu
+ኂ > hi
+ኃ > ha
+ኄ > he
+ኅ > hI
+ኆ > ho
+ነ > na
+ኑ > nu
+ኒ > ni
+ና > na
+ኔ > ne
+ን > nI
+ኖ > no
+ኘ > ɲa
+ኙ > ɲu
+ኚ > ɲi
+ኛ > ɲa
+ኜ > ɲe
+ኝ > ɲI
+ኞ > ɲo
+አ > ʔa
+ኡ > ʔu
+ኢ > ʔi
+ኣ > ʔa
+ኤ > ʔe
+እ > ʔI
+ኦ > ʔo
+ከ > ka
+ኩ > ku
+ኪ > ki
+ካ > ka
+ኬ > ke
+ክ > kI
+ኮ > ko
+ኸ > ha
+ኹ > hu
+ኺ > hi
+ኻ > ha
+ኼ > he
+ኽ > hI
+ኾ > ho
+ወ > wa
+ዉ > wu
+ዊ > wi
+ዋ > wa
+ዌ > we
+ው > wI
+ዎ > wo
+ዐ > ʔa
+ዑ > ʔu
+ዒ > ʔi
+ዓ > ʔa
+ዔ > ʔe
+ዕ > ʔI
+ዖ > ʔo
+ዘ > za
+ዙ > zu
+ዚ > zi
+ዛ > za
+ዜ > ze
+ዝ > zI
+ዞ > zo
+ዠ > ʒa
+ዡ > ʒu
+ዢ > ʒi
+ዣ > ʒa
+ዤ > ʒe
+ዥ > ʒI
+ዦ > ʒo
+የ > ja
+ዩ > ju
+ዪ > ji
+ያ > ja
+ዬ > je
+ይ > jI
+ዮ > jo
+ደ > da
+ዱ > du
+ዲ > di
+ዳ > da
+ዴ > de
+ድ > dI
+ዶ > do
+ዸ > ɗa
+ዹ > ɗu
+ዺ > ɗi
+ዻ > ɗa
+ዼ > ɗe
+ዽ > ɗI
+ዾ > ɗo
+ጀ > d͡ʒa
+ጁ > d͡ʒu
+ጂ > d͡ʒi
+ጃ > d͡ʒa
+ጄ > d͡ʒe
+ጅ > d͡ʒI
+ጆ > d͡ʒo
+ገ > ɡa
+ጉ > ɡu
+ጊ > ɡi
+ጋ > ɡa
+ጌ > ɡe
+ግ > ɡI
+ጎ > ɡo
+ጠ > tʼa
+ጡ > tʼu
+ጢ > tʼi
+ጣ > tʼa
+ጤ > tʼe
+ጥ > tʼI
+ጦ > tʼo
+ጨ > t͡ʃʼa
+ጩ > t͡ʃʼu
+ጪ > t͡ʃʼi
+ጫ > t͡ʃʼa
+ጬ > t͡ʃʼe
+ጭ > t͡ʃʼI
+ጮ > t͡ʃʼo
+ጰ > pʼa
+ጱ > pʼu
+ጲ > pʼi
+ጳ > pʼa
+ጴ > pʼe
+ጵ > pʼI
+ጶ > pʼo
+ጸ > sʼa
+ጹ > sʼu
+ጺ > sʼi
+ጻ > sʼa
+ጼ > sʼe
+ጽ > sʼI
+ጾ > sʼo
+ፀ > sʼa
+ፁ > sʼu
+ፂ > sʼi
+ፃ > sʼa
+ፄ > sʼe
+ፅ > sʼI
+ፆ > sʼo
+ፈ > fa
+ፉ > fu
+ፊ > fi
+ፋ > fa
+ፌ > fe
+ፍ > fI
+ፎ > fo
+ፐ > pa
+ፑ > pu
+ፒ > pi
+ፓ > pa
+ፔ > pe
+ፕ > pI
+ፖ > po
+ሏ > lwa
+ሟ > mwa
+ሯ > rwa
+ሷ > swa
+ሿ > ʃwa
+ቋ > kʼwa
+ቧ > bwa
+ቷ > twa
+ቿ > t͡ʃwa
+ኗ > nwa
+ኳ > kwa
+ዟ > zwa
+ዧ > ʒwa
+ዷ > dwa
+ጇ > d͡ʒwa
+ጓ > ɡwa
+ጧ > tʼwa
+ጯ > t͡ʃʼwa
+ፏ > fwa
+ፗ > pwa
+ኋ > hwa
+ጿ > sʼwa
+ዿ > ɗwa
+
+[post]
+// the sixth order of the Ethiopic letters
+I > 0 / {V}{K}_#
+I >> 0 / {V}{K}_{K}{V}
+I > i
+
+[stress]
+none
+
+[num]
+%spellout
+0: mela
+1: issuwa
+2: naaʼa
+3: heezza
+4: oydda
+5: ichchasha
+6: usuppuna
+7: laappuna
+8: hosppuna
+9: uddufuna
+10: tamma
+11: tammanne isiino
+12: tammanne >%u>
+20: laatama
+21: laatamanne >%u>
+30: hasttama
+31: hasttamanne >%u>
+40: oytama
+41: oytamanne >%u>
+50: ishatama
+51: ishatamanne >%u>
+60: <%m< tamma[nne >%u>]
+100: xeeta[nne >%u>]
+200: <%m< xeeta[nne >%u>]
+1000: shaʼa[nne >%u>]
+2000: <%m< shaʼa[nne >%u>]
+1000000: miiloone[nne >%u>]
+2000000: <%m< miiloone[nne >%u>]
+%u
+1: istta
+2: =%spellout=
+// before xeeta, shaʼa, tamma
+%m
+1: issi
+2: naaʼu
+3: heezzu
+4: oyddu
+5: ichchashu
+6: usuppun
+7: laappun
+8: hosppun
+9: uddufun
+10: tammu
+11: tammanne >>
+20: laatamu
+21: laatamanne >>
+30: hasttamu
+31: hasttamanne >>
+40: oytamu
+41: oytamanne >>
+50: ishatamu
+51: ishatamanne >>
+60: << tammu
+61: << tammanne >>
+70: << tammu
+71: << tammanne >>
+80: << tammu
+81: << tammanne >>
+90: << tammu
+91: << tammanne >>
+100: xeetu
+101: xeetanne >>
+200: << xeetu
+201: << xeetanne >>
+1000: << shaʼu

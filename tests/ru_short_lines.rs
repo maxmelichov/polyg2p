@@ -20,11 +20,12 @@ fn short_lines_without_a_stop() {
         ("Она уже ушла", "Она уже ушла.", "ɐnˈa ʊʐˈɛ ʊʂɫˈa."),
     ] {
         assert_eq!(p(stopped), ipa, "{stopped}");
-        assert_eq!(p(bare).trim_end_matches(['.', '!']), ipa.trim_end_matches(['.', '!']), "{bare}");
+        // the line ends as it was written
+        assert_eq!(p(bare), ipa.trim_end_matches(['.', '!']), "{bare}");
     }
     // pronouns and short words are lexicon words, not first-syllable guesses
     assert_eq!(p("Она."), "ɐnˈa.");
-    assert_eq!(p("Оно"), "ɐnˈo.");
+    assert_eq!(p("Оно"), "ɐnˈo");
     assert_eq!(p("Они?"), "ɐnʲˈi?");
     assert_eq!(p("Нет."), "nʲet.");
 }
@@ -33,12 +34,12 @@ fn short_lines_without_a_stop() {
 fn hyphenated_particles() {
     let g = g2p();
     let p = |t: &str| g.phonemize(t, Lang::Ru);
-    assert_eq!(p("когда-либо"), "kɐɡdˈa lʲɪbə.");
-    assert_eq!(p("всё-таки"), "fsʲˈɵ təkʲɪ.");
-    assert_eq!(p("скажи-ка"), "skɐʐˈɨ kə.");
-    assert_eq!(p("кое-что"), "kˈojɪ ʂto.");
-    assert_eq!(p("Тут либо-либо."), "tut lʲˈibə lʲˈibə.");
-    assert_eq!(p("что-то"), "ʂto tə.");
+    assert_eq!(p("когда-либо"), "kɐɡdˈa lʲɪbə");
+    assert_eq!(p("всё-таки"), "fsʲˈɵ təkʲɪ");
+    assert_eq!(p("скажи-ка"), "skɐʐˈɨ kə");
+    assert_eq!(p("кое-что"), "kˈojɪ ʂto");
+    assert_eq!(p("Тут либо-либо"), "tut lʲˈibə lʲˈibə");
+    assert_eq!(p("что-то"), "ʂto tə");
     // free-standing words keep their stress
-    assert_eq!(p("Либо да, либо нет."), "lʲˈibə da, lʲˈibə nʲet.");
+    assert_eq!(p("Либо да, либо нет"), "lʲˈibə da, lʲˈibə nʲet");
 }

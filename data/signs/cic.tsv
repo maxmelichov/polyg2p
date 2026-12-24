@@ -1,0 +1,5 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	awa		data/rules/cic.rules
+amp	micha		data/rules/cic.rules
+months	Hashiʼ Ammoʼnaʼ;Hashiʼ Atokloʼ;Hashiʼ Atochchíʼnaʼ;Iiplal;Mih;Choon;Choola;Akaas;Siptimpaʼ;Aaktopaʼ;Nofimpaʼ;Tiisimpaʼ		CLDR 50 common/main/cic.xml
+duration_form	unknown	the words name one hour	CLDR 50 common/main/cic.xml

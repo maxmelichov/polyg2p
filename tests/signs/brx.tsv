@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/brx.tsv; number words: data/rules/brx.rules)
+1	3 & 5	थाम आरो बा	rows amp
+2	15/03/2026	जिबा मार्च रोजानै नैजिदʼ	rows date_order date_form months
+2	Date: 25/12	Date: नैजिबा डिसेम्बर	rows date_order date_form months
+2	18/01	जिदाइन जानुवारी	rows date_order date_form months
+2	20/07/1998	नैजि जुलाई रोजासे जौगु गुजिदाइन	rows date_order date_form months
+9	5 €	बा इउरʼ	rows eur
+9	20 €	नैजि इउरʼ	rows eur
+10	50 बि.सि.	बाजि ख्राइष्तनि सिगां	rows abbr
+10	100 ए.दि	जौसे आन्न’ दामिनि	rows abbr

@@ -1,0 +1,172 @@
+// Nuer (Thok Naath; South Sudan, Ethiopia), the practical spelling.
+// Sources: Wikipedia "Nuer language" (sounds after Faust and Grossman, letters, breathy voice) and French Wikipedia "Nuer (langue)" (letters with two dots);
+// "The Sounds of the Nuer Language" (Nuer Field Project, Indiana University, archived copy): chart of the consonants, vowels ï ë ɛ̈ ö ä, breathy ä and u, final i, diphthongs;
+// numbers: Takkele Taddese in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written with these letters.
+// th dh nh are dental, c j are c ɟ. A line below is breathy voice (a̱ = a̤); ä, u and i at the end of a word are always breathy. Doubled vowels are long.
+// ï is as in bit, ö as in put, ɛ̈ as in bat (the field project). i and u between a consonant and a vowel are j w, as in the numbers (diɔk, ŋuan).
+// ɣ is ɣ as in the field project's chart; Faust and Grossman hear h. Tone is not written. No stress mark: none is described.
+// Numbers: up to 99, 100, 200, 1000 and 2000; others digit by digit. Zero is the English word.
+name = Nuer
+alias = naath thok-naath nus-ss nus-et
+script = Latn
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u ɛ ɔ ä ë ï ö ɛ̈
+E = a e o ɛ ɔ ä ë ö ɛ̈
+C = b c d dh g ɣ h j k l m n nh ny ŋ p r s t th w y
+
+[pre]
+[’ʼ‘`] > '
+̲ > ̱
+ɤ > ɣ
+ʌ > ä
+ε > ɛ
+ng > ŋ / _#
+// the line below only on one of two vowels
+aa̱ > a̱a̱
+a̱a > a̱a̱
+ee̱ > e̱e̱
+e̱e > e̱e̱
+ii̱ > i̱i̱
+i̱i > i̱i̱
+oo̱ > o̱o̱
+o̱o > o̱o̱
+ɛɛ̱ > ɛ̱ɛ̱
+ɛ̱ɛ > ɛ̱ɛ̱
+ɔɔ̱ > ɔ̱ɔ̱
+ɔ̱ɔ > ɔ̱ɔ̱
+
+[map]
+a > a
+aa > aː
+a̱ > a̤
+a̱a̱ > a̤ː
+ä > ə̤
+ää > ə̤ː
+ä̱ > ə̤
+e > e
+ee > eː
+e̱ > e̤
+e̱e̱ > e̤ː
+ë > e
+ëë > eː
+ë̱ > e̤
+ɛ > ɛ
+ɛɛ > ɛː
+ɛ̱ > ɛ̤
+ɛ̱ɛ̱ > ɛ̤ː
+ɛ̈ > æ
+ɛ̈ɛ̈ > æː
+ɛ̱̈ > æ̤
+i > i
+i > i̤ / _#
+i > j / {C}_{E}
+ii > iː
+i̱ > i̤
+i̱ > j / {C}_{E}
+i̱i̱ > i̤ː
+ï > ɪ
+ïï > ɪː
+o > o
+oo > oː
+o̱ > o̤
+o̱o̱ > o̤ː
+ö > ʊ
+öö > ʊː
+ɔ > ɔ
+ɔɔ > ɔː
+ɔ̱ > ɔ̤
+ɔ̱ɔ̱ > ɔ̤ː
+u > ṳ
+u > w / {C}_({E}|i)
+uu > ṳː
+u̱ > ṳ
+u̱u̱ > ṳː
+ü > ṳ
+b > b
+c > c
+d > d
+dh > d̪
+g > ɡ
+ɣ > ɣ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+nh > n̪
+ny > ɲ
+ŋ > ŋ
+p > p
+r > ɾ
+t > t
+th > t̪
+w > w
+y > j
+' > 0
+- > 0
+// letters of names
+f > f
+q > k
+s > s
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: zero
+1: kɛɛl
+2: rɛw
+3: diɔk
+4: ŋuan
+5: dhie̱c
+6: bäkɛl
+7: bärɔw
+8: bäda̱k
+9: bäŋuan
+10: wa̱l[ >>]
+20: jen <<[ wi̱dɛ >>]
+100: kuɔ̱r kɛɛl
+101: =%none=
+200: kuɔ̱r rɛw
+201: =%none=
+1000: ki̱th kɛɛl
+1001: =%none=
+2000: ki̱th rɛw
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

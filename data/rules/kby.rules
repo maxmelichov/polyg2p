@@ -1,0 +1,175 @@
+// Manga Kanuri (Niger, Nigeria), the Latin alphabet of Niger.
+// Source: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Kanuri" of Niger (sound of each letter; "this orthography represents the dialects Dagara, Manga, Mobeur and
+// Tumari"): c j sh are t͡ɕ d͡ʑ ɕ, ə is ɨ, ɍ is ɽ. d is a weak [ð] or [d], w also stands for [β]: read d and w. a is [ɐ] or [a]: read a.
+// n before k g is ŋ (Wikipedia "Kanuri language"). Doubled letters are long. Tone is not in the spelling; a mark an author writes is read.
+// Numbers: E. G. Fields in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Manga Kanuri": what follows a ten ends in -n or -i (mewun tilon 11, findi deri 24). The same form after a hundred and a
+// thousand is not in the list; it follows the pattern. 1001 to 1999 are read "dəwu tilo ..." (one thousand), or 1011 would sound like 11000.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Manga Kanuri
+alias = manga kanuri-manga
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e i o u ə
+T = 1 3 4 5
+
+[pre]
+[ǝәǝ] > ə
+[’'ʼ‘-] > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+é > e1
+è > e3
+ě > e4
+ê > e5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+u{T}u > uu{T}
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+ə{T}ə > əə{T}
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+ə > ɨ
+əə > ɨː
+b > b
+c > t͡ɕ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʑ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+p > p
+q > k
+r > r
+ɍ > ɽ
+s > s
+sh > ɕ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+none
+
+[num]
+%card
+1: tilo
+2: yindi
+3: yakku
+4: dewu
+5: uwu
+6: arakku
+7: tulur
+8: wusku
+9: ləgar
+10: mewu
+11: mewun >%n>
+14: mewu >%n>
+16: mewun >%n>
+17: mewu >%n>
+18: mewun >%n>
+19: mewu >%n>
+20: findi[ >%n>]
+30: fiakku[ >%n>]
+40: fidewu[ >%n>]
+50: fiwu[ >%n>]
+60: firakku[ >%n>]
+70: fitulur[ >%n>]
+80: fisku[ >%n>]
+90: filəgar[ >%n>]
+100: yer[ >%n>]
+200: yer <<[ >%n>]
+1000: dəwu
+1001: dəwu tilo >%n>
+2000: dəwu <<[ >%n>]
+%n
+1: tilon
+2: yindin
+3: yakkun
+4: deri
+5: wuri
+6: arakkun
+7: tuluri
+8: wuskun
+9: ləgari
+10: mewun
+11: =%card=
+100: yern
+101: =%card=
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

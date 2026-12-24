@@ -1,0 +1,145 @@
+// Khoekhoe (Khoekhoegowab, Nama, Damara; Namibia, South Africa), in the standard spelling of the Khoekhoegowab dictionary.
+// Sources: Wikipedia "Khoekhoe language" (letters in the consonant and click tables, vowels, phonotactics, stress, spelling);
+// German Wikipedia "Khoekhoegowab"; numbers: numeralbank/channumerals "Nama" (R. Hagman; CC BY 4.0), written in the standard spelling;
+// six is ǃnani after English Wiktionary (Khoekhoe cardinal numbers), the list has ǃnaná.
+// Clicks: ǃg plain ǃ, ǃkh ǃʰ, ǃn ŋǃ, ǃh voiceless nasal with aspiration ŋ̥ǃʰ, bare ǃ glottalised ŋ̥ǃˀ; the same for ǀ ǁ ǂ.
+// b d g and p t k are the same sounds: the letters show the lower and the higher tone melodies. p and t are β ɾ between vowels.
+// Tone: only the melody class is spelled, the source does not give a tone for each word class: no tones are written.
+// â î û are nasal and long; ā ē ī ō ū long. a is ə before i and u. A word cannot begin with a vowel: ʔ. The hyphen before a vowel is ʔ.
+// Stress: the first syllable has the most (Wikipedia). ! | || and # typed before a letter for ǃ ǀ ǁ ǂ are read as clicks.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Khoekhoe
+alias = nama damara khoekhoegowab naq-na naq-za
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-gb
+
+[classes]
+K = ǀ ǁ ǃ ǂ
+V = a e i o u ā ē ī ō ū â ê î ô û
+O = a e i o u aː eː iː oː uː ə ã ẽ ĩ õ ũ ãː ẽː ĩː õː ũː ə̃
+N = ã ĩ õ ũ ə̃
+L = ãː ĩː õː ũː
+
+[text]
+\|\| > ǁ / _{letter}
+\| > ǀ / _{letter}
+! > ǃ / _{letter}
+\# > ǂ / _{letter}
+- > ʔ / {letter}_[aeiouāēīōūâîôûAEIOUĀĒĪŌŪÂÎÔÛ]
+- > 0 / {letter}_{letter}
+
+[pre]
+ã > â
+ẽ > ê
+ĩ > î
+õ > ô
+ũ > û
+á > a
+é > e
+í > i
+ó > o
+ú > u
+à > a
+è > e
+ì > i
+ò > o
+ù > u
+
+[map]
+{K}g > {K}
+{K}k > {K}ʰ
+{K}kh > {K}ʰ
+{K}n > ŋ{K}
+{K}h > ŋ̥{K}ʰ
+{K} > ŋ̥{K}ˀ
+a > a
+a > ə / _[iu]
+ā > aː
+â > ãː
+â > ə̃ / _[iu]
+â > ã / _o
+e > e
+ē > eː
+ê > ẽː
+i > i
+ī > iː
+î > ĩː
+o > o
+ō > oː
+ô > õː
+ô > õ / _a
+oâ > õã
+u > u
+ū > uː
+û > ũː
+û > ũ / _i
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > p
+b > β / {V}_{V}
+p > p
+p > β / {V}_{V}
+w > β
+d > t
+d > ɾ / {V}_{V}
+t > t
+t > ɾ / {V}_{V}
+r > ɾ
+k > k
+kh > k͡xʰ
+g > k
+s > s
+ts > t͡sʰ
+x > x
+h > h
+m > m
+n > n
+ʔ > ʔ
+ʼ > ʔ
+’ > ʔ
+' > ʔ
+// Afrikaans, German and English names
+c > k
+f > f
+j > j
+l > l
+v > v
+y > j
+z > z
+
+[post]
+0 > ʔ / #_{O}
+// the second part of a nasal vowel sequence is nasal too: âi âu ôa ûi
+a > ã / õ_
+i > ĩ / (ə̃|ũ)_
+u > ũ / ə̃_
+
+[stress]
+initial
+
+[clitics]
+ge ra da ta ti tsî ka ke kha ko du di gu ro ga hîa xa xu ǃnâ ai ǀkha
+
+[num]
+// 12 = "ten two full"; the word disi at the start of 11 to 19 may be left out
+1: ǀgui
+2: ǀgam
+3: ǃnona
+4: haka
+5: koro
+6: ǃnani
+7: hû
+8: ǁkhaisa
+9: khoese
+10: disi
+11: disi >> ǀā
+20: << disi[ >> ǀā]
+100: kai disi[ >>]
+200: << kai disi[ >>]
+1000: ǀoa disi[ >>]
+2000: << ǀoa disi[ >>]

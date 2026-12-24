@@ -1,0 +1,33 @@
+# type	input	expected text	source
+# 3: fewer than two confirmed forms (see data/signs)
+1	−12 °C	മൈനസ് പന്ത്രണ്ട് ഡിഗ്രി സെൽഷ്യസ്	mlwiki "മൈനസ് 3 പോയിന്റുകൾ"; program
+1	≥ 18	പതിനെട്ട് അല്ലെങ്കിൽ അതിൽ കൂടുതൽ	mlwiki "70 അല്ലെങ്കിൽ അതിൽ കൂടുതലോ"
+1	#7	നമ്പർ ഏഴ്	mlwiki "ക്രമ നമ്പർ"
+1	≤ 30	മുപ്പത് അല്ലെങ്കിൽ അതിൽ കുറവ്	mlwiki "F2 അല്ലെങ്കിൽ അതിൽ കുറവ്"
+1	5 °F	അഞ്ച് ഡിഗ്രി ഫാരൻഹീറ്റ്	CLDR units ml
+2	23/09	സെപ്റ്റംബർ ഇരുപത്തിമൂന്ന്	CLDR dates ml
+2	2026-12-01	രണ്ടായിരത്തി ഇരുപത്തിയാറ് ഡിസംബർ ഒന്ന്	CLDR dates ml
+2	15/09/2026	രണ്ടായിരത്തി ഇരുപത്തിയാറ് സെപ്റ്റംബർ പതിനഞ്ച്	CLDR dates ml
+2	01/07-30/09	ജൂലൈ ഒന്ന് മുതൽ സെപ്റ്റംബർ മുപ്പത് വരെ	mlwiki "10 മുതൽ 15 മിനിറ്റ് വരെ"; CLDR dates ml
+4	v2.4.1	v രണ്ട് ഡോട്ട് നാല് ഡോട്ട് ഒന്ന്	program
+4	3.5	മൂന്ന് ദശാംശം അഞ്ച്	program
+4	3.10.2	മൂന്ന് ഡോട്ട് പത്ത് ഡോട്ട് രണ്ട്	program
+5	12-18	പന്ത്രണ്ട് മുതൽ പതിനെട്ട് വരെ	mlwiki "10 മുതൽ 15 മിനിറ്റ് വരെ"
+5	3 m × 4 m	മൂന്ന് മീറ്റർ ഗുണം നാല് മീറ്റർ	program; CLDR units (metre)
+6	B12	B പന്ത്രണ്ട്	number words of the program; letters stay
+6	AB-0471-Z	AB പൂജ്യം നാല് ഏഴ് ഒന്ന് Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	പൂജ്യം ഏഴ് ഏഴ് പൂജ്യം പൂജ്യം ഒൻപത് പൂജ്യം പൂജ്യം ഒന്ന് രണ്ട് മൂന്ന്	digit by digit; digit words of the program
+7	020 7946 0018	പൂജ്യം രണ്ട് പൂജ്യം ഏഴ് ഒൻപത് നാല് ആറ് പൂജ്യം പൂജ്യം ഒന്ന് എട്ട്	digit by digit; digit words of the program
+8	deploy.sh	deploy ഡോട്ട് SH	program
+8	/var/log/app	സ്ലാഷ് var സ്ലാഷ് log സ്ലാഷ് app	CLDR annotation
+8	report_final.pdf	report അണ്ടർസ്കോർ final ഡോട്ട് pdf	program
+9	€3.5bn	മൂന്ന് ദശാംശം അഞ്ച് ബില്യൺ യൂറോ	CLDR numbers ml (long); CLDR currencies (euro)
+9	$1.5M	ഒന്ന് ദശാംശം അഞ്ച് ദശലക്ഷം ഡോളർ	CLDR numbers ml (long); currency word of the program
+9	¾	മുക്കാൽ	program
+9	½	അര	program
+10	നം. 5	നമ്പർ അഞ്ച്	ordinary word of the language
+10	ക്രി.മു.	ക്രിസ്തുവിന് മുമ്പ്	CLDR eras, units ml; ക്രി.മു.: mlwiki "3000 ക്രി.മു"
+10	കി.മീ.	കിലോമീറ്റർ	CLDR eras, units ml; ക്രി.മു.: mlwiki "3000 ക്രി.മു"
+10	രൂ.	രൂപ	CLDR eras, units ml; ക്രി.മു.: mlwiki "3000 ക്രി.മു"
+11	5 മണിക്കൂർ	അഞ്ച് മണിക്കൂർ	CLDR units (long)
+11	5-ാം	അഞ്ചാം	CLDR ordinals ml

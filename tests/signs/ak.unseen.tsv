@@ -1,0 +1,11 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ak.tsv; number words: data/rules/ak.rules)
+1	8%	nwɔtwe ɔha mu nkyekyɛm	rows percent
+1	25 ≥ 18	aduonu num so sene anaa yɛ dunwɔtwe	rows ge
+1	25 ≤ 40	aduonu num sua sene anaa yɛ aduanan	rows le
+1	#7	nɔma nson	rows hash
+2	05/08/2019	enum Ɔsanaa mpem mmienu ne du nkron	rows date_order date_form months
+2	12/10	dummienu Ahinime	rows date_order date_form months
+4	8.3	nwɔtwe pɔw mmiɛnsa	rows decimal
+5	20-25	aduonu kɔsi aduonu num	rows range
+9	12M	ɔpepem dummienu	rows million_abbr
+9	8 €	nwɔtwe euro	rows eur

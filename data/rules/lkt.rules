@@ -2,13 +2,14 @@
 // (ph) / with velar friction (pȟ) / ejective (pʼ). ƞ, n at the end of a syllable and ogonek vowels of older spellings are
 // nasal vowels as well. A short [ə] stands between b, g and l, m (automatic, not written). The accent is written; a word
 // without one is stressed on the second syllable. dak.rules (Dakota) builds on this file.
-// Sources: Wikipedia "Lakota language". Numbers: languagesandnumbers.com (wikčémna núŋpa aké waŋží, opáwiŋǧe sáŋm
-// ...), checked to 2000 against Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lakota" (B.
-// Ingham). No source was found for a word for a million: from 1,000,000 on the digits are read.
+// Sources: Wikipedia "Lakota language". Numbers: Wiktionary, translations and category of Lakota numerals (wikčémna
+// núŋpa aké waŋží), and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lakota" (B. Ingham), to 2000; sáŋm "more"
+// joins the rest above 100 (in both it is used above 20). No source was found for a word for a million: from 1,000,000 on numbers are read in English.
 name = Lakota
 alias = lak lakhota
 script = Latn
 thousands = ,
+numbers = en-us
 status = indicative
 apostrophe = ʼ
 
@@ -103,6 +104,9 @@ f > f
 r > ɾ
 v > v
 - > 0
+// letters that occur only in names and loanwords
+q > k
+x > ks
 
 [post]
 0 > ə̯ / b_[lm] | ɡ_[lm]
@@ -121,7 +125,7 @@ initial
 5: záptaŋ
 6: šákpe
 7: šakówiŋ
-8: šaglógaŋ
+8: šaglóǧaŋ
 9: napčíyuŋka
 10: wikčémna
 11: akéwaŋži
@@ -131,7 +135,7 @@ initial
 15: akézaptaŋ
 16: akéšakpe
 17: akéšakowiŋ
-18: akéšaglogaŋ
+18: akéšagloǧaŋ
 19: akénapčiyuŋka
 20: wikčémna <<[ aké >>]
 100: opáwiŋǧe[ sáŋm >>]

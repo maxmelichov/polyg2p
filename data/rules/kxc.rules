@@ -1,0 +1,101 @@
+// Konso (southern Ethiopia), the Latin alphabet of the regional education bureau.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Konso_language, "Orthography": a sound for every letter: b ɓ, d ɗ, j ʄ, q (also g) ʛ, c c, x χ; long vowels are doubled. Doubled consonants are long.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Konso.htm (M. Uusitalo), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000; the list has ɡ in nine (saɡal), a sound
+// without a letter, spelled k. What follows a hundred with ka is our guess.
+// No word for zero was found.
+// 0 is read in Amharic; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Amharic.
+name = Konso
+alias = afaa-xonso komso
+script = Latn
+numbers = am
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[pre]
+['’‘`ʼꞌ] > ʼ
+
+[map]
+a > a
+b > ɓ
+c > c
+d > ɗ
+e > e
+f > f
+h > h
+i > i
+j > ʄ
+k > k
+l > l
+m > m
+n > n
+ny > ɲ
+o > o
+p > p
+q > ʛ
+g > ʛ
+r > r
+s > s
+sh > ʃ
+t > t
+u > u
+w > w
+x > χ
+y > j
+ʼ > ʔ
+v > v
+z > z
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+bb > ɓː
+cc > cː
+dd > ɗː
+ff > fː
+jj > ʄː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+pp > pː
+qq > ʛː
+rr > rː
+ss > sː
+tt > tː
+ww > wː
+xx > χː
+yy > jː
+ssh > ʃː
+nny > ɲː
+
+[stress]
+none
+
+[num]
+1: takka
+2: lakki
+3: sessa
+4: afur
+5: ken
+6: lehi
+7: tappa
+8: sette
+9: sakal
+10: kudan[ ka >>]
+20: kudan <<
+21: kunda <<[ >>]
+30: kunda <<[ >>]
+100: dippa[ ka >>]
+200: dippa <<[ ka >>]
+1000: kuma[ ka >>]
+2000: kuma <<[ ka >>]
+10001: =%none=
+11000/1000: kuma <<

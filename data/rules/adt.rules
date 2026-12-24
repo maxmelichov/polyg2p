@@ -1,0 +1,103 @@
+// Adnyamathanha (Yura Ngawarla; Flinders Ranges, South Australia).
+// Sources: N. Thieberger, "Paper and talk" (Canberra 1995), page 106: chart of the letters by place (stops p th t rt ty k, voiced b dh d rd dy, fricative v, flaps d rd, trill rr, glides w r y, vowels a aa i u);
+// Wikipedia "Adnyamathanha language" (table of sounds: long vowels, flaps ɾ ɽ, most nasals and laterals may have a stop before them).
+// d and rd stand for a voiced stop and for a flap; they are read as the flap between vowels, since the table of sounds has voiced stops there in loans only.
+// The table has no h: an h that belongs to no pair of letters (as in ngh) is silent.
+// No source states a rule for the stress. Numbers: no source with number words was found; digits are read in English, the language of the schools.
+name = Adnyamathanha
+alias = adnyamathana yura-ngawarla
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = en-au
+
+[pre]
+[’ʼ‘`ʻꞌ] > '
+
+[map]
+a > a
+i > i
+u > u
+aa > aː
+ii > iː
+uu > uː
+p > p
+b > b
+v > v
+th > t̪
+dh > d̪
+t > t
+d > ɾ / [aiu]_[aiu]
+d > d
+rt > ʈ
+rd > ɽ / [aiu]_[aiu]
+rd > ɖ
+rdn > ɖ ɳ
+rdl > ɖ ɭ
+ty > c
+dy > ɟ
+dny > ɟ ɲ
+dnh > d̪ n̪
+dly > ɟ ʎ
+dlh > d̪ l̪
+k > k
+nh > n̪
+lh > l̪
+ly > ʎ
+h > 0
+m > m
+n > n
+rn > ɳ
+ny > ɲ
+ng > ŋ
+l > l
+rl > ɭ
+rr > r
+r > ɻ
+w > w
+y > j
+' > 0
+- > 0
+// letters of names from English
+c > k
+e > e
+f > f
+g > ɡ
+j > d͡ʒ
+o > o
+q > k
+s > s
+x > k s
+z > z
+
+[stress]
+none
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

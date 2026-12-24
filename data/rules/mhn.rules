@@ -1,0 +1,170 @@
+// Mòcheno (Bernstolerisch, Fersentalerisch), the Bavarian dialect of the Fersina valley in Trentino.
+// Source: A. R. Rowley, "Deskriptive Grammatik des Deutsch-Fersentalerischen (Mòcheno)", part II (phonetics, phonology and the
+// proposal for the spelling, letter by letter), University Library Frankfurt.
+// A vowel is short before a doubled consonant, before ch sch ng and before a cluster, elsewhere long; a in weak syllables and
+// weak e are ɐ and ə; an apostrophe after a long vowel or a diphthong makes it nasal (mai' mãɪ); p t k have no breath, kh is the
+// affricate; s is voiced before a vowel at the start of the word and after a long vowel or a diphthong.
+// What the spelling does not show: the retracted s of sp st sk (a sound between s and ʃ, written s here), the long i e o u of some
+// words before r and a consonant (birt, port), the centralised short vowels of Palai and Eichleit, stress in Italian loans.
+// Digits are read in Italian; this is our choice, no source for the language says so.
+name = Mòcheno
+alias = mocheno bernstolerisch bersntolerisch fersentalerisch
+script = Latn
+numbers = it
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u è ò ə ɐ á é í ó ú ê ô î û â
+C = b c d f g h j k l m n p q r s t v w x z ʃ χ ŋ ñ ʒ
+KO = {C} bl br dr fl fr gl gr kl kn kr kh khl khn khr pf pfl pfr pl pr tr ʃl ʃm ʃn ʃr ʃb ʃbr sp st sk spr str skl tʃ gʃ gsch
+FV = a aː e eː ɛ ɛː i iː ɔ ɔː o oː u uː ã ãː ẽ ẽː ĩ ĩː õ ũ ũː
+
+[pre]
+[’'] > ʼ
+sch > ʃ
+tsch > tʃ
+ckh > kkh
+ck > kk
+tz > zz
+zh > ʒ
+ch > χ
+gn > ñ / {V}_{V} | #_
+// Italian gi; gea' gia' go, geat, gearn, giatla slow have a plain g
+gi > dʒ / _[ouòè] | _a[ck]
+ng > ŋ
+nk > ŋk
+qu > kw
+// the weak prefixes der- ga- pa- var- zar-, also written ver- zer-
+ga > gɐ / #_{KO}{V}
+pa > pɐ / #_{KO}{V}
+der > dər / #_{KO}{V} | #_r{V}
+var > vɐr / #_{KO}{V} | #_r{V}
+zar > zɐr / #_{KO}{V} | #_r{V}
+ver > vər / #_{KO}{V} | #_r{V}
+zer > zər / #_{KO}{V} | #_r{V}
+// weak e in the ending of a word
+e > ə / {V}ʼ?{C}+_[rnlt]# | {V}ʼ?{C}+_(rn|st|ns|rt|nt)# | {V}ʼ?_[rnt]#
+
+[map]
+a > aː
+a > a / _{C}{C} | _[χʃŋ] | {V}ʼ?{C}+_{C}# | #_[fs]#
+a > ɐ / {V}ʼ?{C}+_#
+ɐ > ɐ
+ai > a ɪ̯
+au > a ʊ̯
+á > ˈa
+e > eː
+e > e / _{C}{C} | _[χʃŋ] | {V}ʼ?{C}+_ | #_n# | #_{C}?#
+é > ˈe
+è > ɛ
+ə > ə
+ei > ɛ ɪ̯
+ea > e ɐ̯
+i > iː
+i > i / _{C}{C} | _[χʃŋ] | {V}ʼ?{C}+_ | #_#
+í > ˈi
+ia > i ɐ̯
+o > oː
+o > o / _{C}{C} | _[χʃŋ] | {V}ʼ?{C}+_
+ó > ˈo
+ò > ɔ
+oi > o ɪ̯
+ou > ɔ ʊ̯
+oa > o ɐ̯
+u > uː
+u > u / _{C}{C} | _[χʃŋ] | {V}ʼ?{C}+_ | #_{C}#
+ú > ˈu
+ua > u ɐ̯
+â > aː
+ê > eː
+î > iː
+ô > oː
+û > uː
+// nasal vowels
+aʼ > ãː
+eʼ > ẽː
+iʼ > ĩː
+uʼ > ũː
+aiʼ > ã ɪ̯
+auʼ > ã ʊ̯
+oiʼ > õ ɪ̯
+iaʼ > ĩ ɐ̯
+eaʼ > ẽ ɐ̯
+oaʼ > õ ɐ̯
+uaʼ > ũ ɐ̯
+b > b
+bb > b
+c > k
+d > d
+dd > d
+dʒ > d͡ʒ
+f > f
+ff > f
+g > ɡ
+gg > ɡ
+h > h
+h > 0 / {V}_{C} | {V}_#
+j > j
+k > k
+kk > k
+kh > k͡x
+kkh > k͡x
+l > l
+ll > l
+m > m
+mm > m
+n > n
+nn > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+pp > p
+pf > p͡f
+ppf > p͡f
+q > k
+r > r
+rr > r
+s > s
+ss > s
+s > z / #_{V} | (ai|au|ei|ou|oi|ia|ea|oa|ua)ʼ?_{V} | (ai|au|ei|ou|oi|ia|ea|oa|ua)_[nl]# | {V}_{V} | [aeiouôêîû]_[nl]#
+t > t
+tt > t
+tʃ > t͡ʃ
+v > v
+v > f / _#
+w > v
+w > w / k_
+x > k s
+y > i
+z > t͡s
+zz > t͡s
+ʃ > ʃ
+ʒ > ʒ
+χ > x
+ʼ > 0
+
+[stress]
+first {FV}
+
+[words]
+pin pin
+va vɐ
+pa pɐ
+ka kɐ
+za t͡sɐ
+van van
+kan kan
+pan pan
+zan t͡san
+men men
+mer mer
+der dər
+ver vər
+pet pet
+dòs dɔs
+// plural of dorf: der- is no prefix here
+derver dˈervər
+
+[clitics]
+der de dòs s en ont oder pet um ver as af men mer nèt hòn hòt pin i va za ka pa van zan kan pan

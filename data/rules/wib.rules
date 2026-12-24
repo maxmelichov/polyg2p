@@ -1,0 +1,217 @@
+// Southern Toussian (Win; Burkina Faso, Côte d'Ivoire), the alphabet of Burkina Faso.
+// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Toussian" (sound of each letter: h is a glottal stop, gb one sound, tilde nasal; grave low, no mark mid, acute high, circumflex falling, haček
+// rising); "Langues voltaïques", chapter "Le toussian" (in French: ny is ɲ, consonant + w or y; no z, no ʃ).
+// ɩ, not in the book of 1993, has the value it has on the pages of the other languages of Burkina Faso, ɪ. A syllable without a mark is mid and gets no sign.
+// Numbers: T. Pleis in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Toussian", in the spelling: fives and twenties, words for 100, 200, 1000, 2000. 300 is 200 and 100; 400 up are counted
+// in two hundreds, 3000 up in thousands (not in the list).
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Southern Toussian
+alias = toussian tusia
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i ɩ o ɔ u
+T = 1 3 4 5
+TL = ˥ ˩ ˩˥ ˥˩
+O = a e ɛ i ɪ o ɔ u aː eː ɛː iː ɪː oː ɔː uː
+Q = ã ẽ ɛ̃ ĩ ɪ̃ õ ɔ̃ ũ ãː ẽː ɛ̃ː ĩː ɪ̃ː õː ɔ̃ː ũː
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’'ʼ‘ꞌ‑-] > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+ã > aN
+ẫ > aN5
+é > e1
+è > e3
+ě > e4
+ê > e5
+ẽ > eN
+ễ > eN5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ĩ > iN
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+õ > oN
+ỗ > oN5
+ṍ > oN1
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ũ > uN
+ṹ > uN1
+ń > n1
+ǹ > n3
+ň > n4
+ñ > nN
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+̃ > N
+1N > N1
+3N > N3
+4N > N4
+5N > N5
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+ɩNɩ > ɩɩN
+ɩN{T}ɩ > ɩɩN{T}
+ɩ{T}ɩ > ɩɩ{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+NN > N
+N1N > N1
+N3N > N3
+N4N > N4
+N5N > N5
+11 > 1
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > k
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > ʔ
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+n > ŋ̩ / _{T}[kg]
+n > ŋ / _[kg]
+m > m̩ / _{T}
+n > n̩ / _{T}
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[num]
+%card
+1: núkú
+2: nínɔ́
+3: tɔ̃́nɔ́
+4: ńyã́h
+5: kwlɔ
+6: kénúkò
+7: kwǎrninɔ
+8: kwǎrtɔ̃́nɔ
+9: kwǎryã́h
+10: gbãm
+11: gbɔ̃>>
+20: túkúrí[ pɔ >>]
+30: yõgbãm[ pɔ >>]
+40/20: tikininí[ pɔ >>]
+60/20: tikitɔ̃ní[ pɔ >>]
+80/20: tikiyẽ̌h[ pɔ >>]
+100: lèkwɛ̌[ pɔ >>]
+200/100: lègbãm[ pɔ >>]
+300/100: lègbãm pɔ lèkwɛ̌[ pɔ >>]
+400/200: lègbãm <<[ pɔ >>]
+1000: kyɛgbãm[ pɔ >>]
+2000: kèyõ[ pɔ >>]
+3000: kyɛgbãm <<[ pɔ >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

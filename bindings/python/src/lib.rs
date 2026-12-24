@@ -46,6 +46,11 @@ impl Engine {
         Ok(py.allow_threads(|| self.inner.readings(&text, lang_code)))
     }
 
+    /// Chinese characters of `text` that `hak` or `cdo` has no reading for; `phonemize` leaves them out.
+    fn unread(&self, text: &str, lang_code: &str) -> PyResult<String> {
+        Ok(self.inner.unread(text, lang(lang_code)?).into_iter().collect())
+    }
+
     /// Phonemize many texts in one call (cheaper per item than repeated calls).
     fn phonemize_batch(&self, py: Python<'_>, texts: Vec<String>, lang_code: &str) -> PyResult<Vec<String>> {
         let l = lang(lang_code)?;
@@ -109,6 +114,7 @@ fn _polyg2p(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_function(wrap_pyfunction!(ipa_decode, m)?)?;
     let core: Vec<&str> = polyg2p::Lang::every().into_iter().filter(|l| l.implemented()).map(|l| l.code()).collect();
     m.add("CORE_LANGS", core)?;
+    m.add("HTML_NAMES", polyg2p::html_names().collect::<Vec<_>>())?;
     let all: Vec<&str> = polyg2p::Lang::every().into_iter().map(|l| l.code()).collect();
     m.add("ALL_LANGS", all)?;
     Ok(())

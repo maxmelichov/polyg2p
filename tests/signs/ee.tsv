@@ -1,0 +1,17 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/ee.tsv; number words: data/rules/ee.rules)
+1	7 + 8 = 15	adre kpe ɖe eŋu enyi nye wuiatɔ̃	rows plus eq
+1	25%	blaeve vɔ atɔ̃ le alafa me	rows percent
+1	50%	blaatɔ̃ le alafa me	rows percent
+1	3 & 5	etɔ̃ kple atɔ̃	rows amp
+2	03/15/2026	tedoxe wuiatɔ̃ lia akpe eve kple blaeve vɔ ade	rows date_order date_form months
+2	Date: 12/25	Date: dzome blaeve vɔ atɔ̃ lia	rows date_order date_form months
+2	01/18	dzove wuienyi lia	rows date_order date_form months
+2	07/20/1998	siamlɔm blaeve lia akpe ɖeka alafa asieke blaasieke vɔ enyi	rows date_order date_form months
+4	3.5	etɔ̃ kple kakɛ atɔ̃	rows decimal
+4	12.7	wuieve kple kakɛ adre	rows decimal
+5	12-18	wuieve vaseɖe wuienyi	rows range
+5	3-5	etɔ̃ vaseɖe atɔ̃	rows range
+9	5M	miliɔn atɔ̃	rows million_abbr
+9	3bn	biliɔn etɔ̃	rows million_abbr
+9	5 €	atɔ̃ euro	rows eur
+9	20 €	blaeve euro	rows eur

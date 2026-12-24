@@ -5,6 +5,7 @@
 //! many), [`invariant`] (always form 0) or a function of its own. Symbols are case-sensitive and the longest one that
 //! matches wins; in the text `²` and `³` may also be written `2` and `3` (`m2`), and `µ` as the Greek `μ`.
 //! Compound symbols (`km/h`, `m/s²`, `l/100 km`) are listed as they are written; nothing is composed.
+//! A form with `{}` puts the number inside it (`km/h=గంటకు {} కిలోమీటర్లు`).
 //! A form that starts with `*` is the whole phrase, number included: `h=*eine Stunde,Stunden` reads `1 h` as
 //! `eine Stunde` (the word for "one" depends on the unit's gender) and `2 h` as `2 Stunden`; when another number
 //! picks that form (fr `1,5 h`), the first word of the phrase is dropped: `1,5 heure`.
@@ -12,6 +13,9 @@
 //! A unit is read only directly after a number, with one space, a no-break space or nothing between them, and only when
 //! the symbol ends there (no letter or digit follows). One-letter symbols are refused in the places `norm.rs` lists
 //! (`2021 l'Italia`, `20 с лишним`, `$5 m`).
+//!
+//! The words for speeds, bytes, watt-hours and degrees that the tables of the smaller languages lacked are those of the Unicode
+//! CLDR (common/main, units, long forms; Unicode-3.0).
 //!
 //! Families: `germanic.rs`, `romance.rs`, `slavic.rs`, `asia_africa.rs` (South and East Asian and African
 //! languages), `other.rs` (everything else).
@@ -48,12 +52,22 @@ pub fn unit_first(l: Lang) -> bool {
     if let Some(e) = l.rule_file() {
         return e.rules().unit_first;
     }
-    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn)
+    matches!(l.base(), Lang::Sw | Lang::Ha | Lang::Om | Lang::Zu | Lang::Xh | Lang::Rw | Lang::Sn | Lang::Si)
 }
 
 /// Form 0 after `1`, form 1 after every other number (decimals included).
 pub fn one_many(num: &str, forms: usize) -> usize {
     usize::from(num != "1").min(forms.saturating_sub(1))
+}
+
+/// The forms of a rule file. Form 0 after `1`; form 1 after every other number, or, when a third form is given, after 2 to 10
+/// and numbers over 100 that end in 02 to 10 (and decimals); form 2 after the rest (mt `5 kilometri`, `105 kilometri`, `11-il kilometru`).
+pub fn counted(num: &str, forms: usize) -> usize {
+    let few = |n: u128| n == 0 || (2..=10).contains(&(n % 100));
+    if forms > 2 && num != "1" && num.parse().is_ok_and(|n| !few(n)) {
+        return 2;
+    }
+    one_many(num, forms)
 }
 
 /// Always form 0 (languages where the noun does not change after a number).

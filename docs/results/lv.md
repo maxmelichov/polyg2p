@@ -23,7 +23,7 @@ Open vs closed `e/ē` (`æ` vs `ɛ`): the module uses a stand-in rule (open befo
 the next syllable, closed otherwise; the quality is lexical in Latvian). Against the gold
 words with exactly one `e`: 82% on 587 words, 77% on the 48 held-out ones. This is below the 92%
 the plan wanted reported as a target; it is not part of the G1 PER because the collapse merges the two.
-Native `o` is written `uo`, loan-shaped words keep `o`; this choice is not scored either.
+Native `o` is written `uo`, loan-shaped words keep `o` (a loan letter, a vowel hiatus, an international prefix or ending, a `-ēt` verb, `-isks` adjective or `-ika` noun outside the native prefix `no-`); this choice is not scored either.
 
 `j` between a consonant and a consonant or the end of the word is the consonant's palatalization
 (`rupjš` `rupʲʃ`, `skumjš` `skumʲʃ`), as in all six such gold words (2026-12-15: all gold words
@@ -44,3 +44,58 @@ scoring; test was scored once.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 370 | 51.4 % | **86.8 %** | 48.6 % |
 | spelled-out numerals | test | 92 | 47.8 % | **82.6 %** | 45.6 % |
+
+## 2026-12-23
+
+* More loan stems with `o`: *kom-, sport-, metod-, modern-, mobil-, oper-, anatom-, eiro-, kilo-, termo-* and the endings *-metrs, -tīvs* (*Eiropa* `ɛiropa`, *komentārs*,
+  *termometrs*). Wikipedia "Latvian phonology": /ɔ/ is found only in loans; WikiPron has `ɔ` in *Eiropa, komats, moderns, sportisks, termometrs*. In the 175 WikiPron words with
+  one *o* (sha256 % 5 != 0) the vowel is right in 147, before in 138.
+* *ck* of names is `k` (*Blacks*), but *Trockis* keeps `tsk`.
+* *u. c.* un citi, *u. tml., utml.* un tamlīdzīgi (tezaurs.lv); *NSA-na* spells the acronym.
+* *Roma* has `uo` in Wiktionary.
+
+## More readings (2026-12-23)
+
+- `krona`, `simbols` have o, not uo (Wiktionary krōːna, simbɔls).
+
+## o in loans (2026-12-23)
+
+* The length is written now (`oː`): before one consonant and a case ending (*autors, dialogs, telefons*), before *-ija* (*harmonija*), *-isks -ika* (*erotika*).
+* WikiPron words with one *o* (sha256 % 5 != 0, 174): `uo` against `o` right in 149, with the length in 144. The table above folds both.
+
+### Loans known from other languages
+
+*kino, romāns, tomāts, despots* have no mark of their own, but many languages share them. `data/lv_intl.txt` has 5,137 stems with an *o* that stand in
+at least three of eleven groups of languages (`tools/lv_intl.py`; Wikidata lexemes CC0, Common Voice sentences CC0, CMUdict); a Latvian word whose stem,
+without ending and suffix, is in the list keeps its `o`. That such a word is a loan with a plain `o` is a guess, not a reading from a dictionary; no word is
+taken out of the list by hand. What limits it are classes:
+
+* A stem of one syllable is not used: *koks, skola, tornis* are shared as widely as *bloks, tosts*, but are old in Latvian and have `uo`.
+* The *o* of a native suffix (*matots, degošs, mironis, -ojums, -ošana, -otājs*) asks for five groups; the diminutive *-iņ-*, *-oņ-* and the participle *-īt-*
+  are taken off first; gerunds in *-ot*, *no-* with no other *o*, *šo-* before a time (*šorīt*) and the conjunction *tomēr* are native.
+* New endings and first parts: *-itāte, -ācija, -oze*; *kino-, neiro-, person-* (25 first parts, a list by hand). Agent nouns in *-ējs*, nouns in *-one* and *-nieciska* are native (`uo`).
+
+Known to be wrong still: loans of one syllable (*bloks, joga, zona*), loans in *no-* (*novele, notārs*), the verb form *melo* (read like *kino*), old loans of two
+syllables that have `uo` (*balkons, patrona, matrozis*), *tetovējums* and other nouns in *-ējums* from loan verbs.
+
+Development figures of 2026-12-23, `uo` against `o` in words with one *o*, verbs left out. The gold is the *Mūsdienu latviešu valodas vārdnīca* (CLARIN-LV
+20.500.12574/163, CC BY-SA 4.0: scoring only), which writes `uo` or a long `õ` for a part of its words. They belong to an earlier version, which also had about
+50 exceptions picked from the errors of these very words; those are gone, and **the figures of the version described here are still to be measured** (they will
+be lower). The third that was not looked at (sha256 of `m` + word, % 3 = 0) was scored with every version too, so it is no test.
+
+| words | n | before | earlier version |
+|---|---|---|---|
+| `uo`, looked at | 2243 | 93.2% | 97.4% |
+| `uo`, not looked at | 1170 | 92.6% | 95.1% |
+| `o`, looked at | 355 | 70.7% | 83.4% |
+| `o`, not looked at | 158 | 66.5% | 77.8% |
+| WikiPron, one *o*, looked at | 116 | 86.2% | 89.7% |
+| WikiPron, one *o*, not looked at | 59 | 84.7% | 91.5% |
+
+Tēzaurs, the MLVV and the LLVV are CC BY-SA 4.0 and the phonetic corpus fonLATE is for academic use (CLARIN ACA), so none of them can be used for a list. The
+Database of Latvian Morphemes (DLMDM, CC BY 4.0) marks roots as borrowed, but covers few letters of the alphabet yet: 49 borrowed roots with an *o*.
+
+## Numerals of rulers and centuries
+
+`Pēteris I` is pirmais, `Pētera I` pirmā, `II Pasaules karš` otrais, `2. pasaules kara` otrā (`src/rulers.rs`). Source: https://lv.wikipedia.org/wiki/Pēteris_I
+("Pēteris Pirmais"), "Otrais pasaules karš".

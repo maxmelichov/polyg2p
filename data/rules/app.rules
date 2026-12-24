@@ -1,0 +1,119 @@
+// Apma (Abma, Pentecost Island, Vanuatu), Latin spelling with bw mw ng ts and doubled long vowels.
+// Source: C. Schneider, A grammar of Abma (2010, Pacific Linguistics 608): §2.2 sounds, table 2.5 letters, §2.7 stress; Wikipedia "Apma language".
+// b is p at the end of a syllable; Wikipedia adds that v and w are p there. ts is t͡ʃ before u; inland speakers say t͡ʃ also before i and write j.
+// iu is a long front rounded yː. Stress: a long vowel, else a closed last syllable, else the last syllable but one.
+// Not in the spelling: the nasal that northern speakers have before b d g. b d g are plain here, as in the dialect described.
+// Numbers: §4.9, table 4.36 of the grammar (100, 101, 110, 200, 201, 1000); the source says that people use Bislama for large numbers. From 2000 on they
+// are read in Bislama. Zero is Bislama siro.
+name = Apma
+alias = abma pentecost
+script = Latn
+numbers = bi
+status = unmeasured
+thousands = ,
+
+[classes]
+V = a e i o u
+B = b d g h j k l m n r s t v w
+L = aː eː iː oː uː yː
+K = b bʷ d ɡ h k l m mʷ n ŋ p ɾ s t t͡s t͡ʃ β w
+
+[map]
+a > a
+e > e
+i > i
+iu > yː
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > p / _{B} | _#
+b > b
+bw > bʷ
+d > d
+g > ɡ
+h > h
+j > t͡ʃ
+k > k
+l > l
+m > m
+mw > mʷ
+n > n
+ng > ŋ
+r > ɾ
+s > s
+t > t
+ts > t͡ʃ / _u
+ts > t͡s
+v > p / _{B} | _#
+v > β
+w > p / _{B} | _#
+w > w
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+p > p
+q > k
+x > k s
+y > j
+z > z
+
+[stress]
+last {L}
+final / _{K}#
+penult
+mono = no
+
+[num]
+%card
+0: siro
+1: bwaleh
+2: karu
+3: katsil
+4: kavet
+5: kalim
+6: labwaleh
+7: lavru
+8: labtsil
+9: labet
+10: sangwul[ vebnan >>]
+20: ngawul <<[ vebnan >>]
+100: ngawul sangwul[ vebnan >>]
+200: ngawul sangwul va <<[ bi >>]
+2000: =%none=
+
+[symbols]
+& = bi
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

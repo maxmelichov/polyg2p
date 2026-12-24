@@ -1,0 +1,56 @@
+# Hindi (hi). `{}` = place of the number. CLDR = CLDR 48 hi.xml; hiwiki = Hindi Wikipedia (first part of the dump 2026-12).
+pm	प्लस माइनस	the CLDR annotation has धन-ऋण: doubtful which is said more	CLDR annotations hi (प्लस, माइनस चिह्न)
+ge	{} से अधिक या उसके बराबर	said after the number	hiwiki "0.80 से अधिक या उसके बराबर", "एक से अधिक या उसके बराबर"
+le	{} से कम या उसके बराबर	said after the number	hiwiki "35% से कम या बराबर", "से कम या उसके बराबर"
+gt	{} से अधिक	between numbers also "से बड़ा" (CLDR इस से बड़ा)	hiwiki; CLDR annotation
+lt	{} से कम	between numbers also "से छोटा" (CLDR इससे छोटा)	hiwiki; CLDR annotation
+ne	बराबर नहीं		CLDR annotation
+approx	लगभग	before the number	hiwiki "लगभग 150"
+times	गुणा		CLDR annotation
+times_dim	गुणा	as for ×; no example with the word found: doubtful	CLDR annotation
+div	भाग	already so	CLDR annotation
+eq	बराबर		CLDR annotation
+plus	प्लस		CLDR annotation
+minus	माइनस		CLDR annotation
+minus_temp	शून्य से {} नीचे	extra key, with the unit after the number: "शून्य से 12 डिग्री नीचे"; माइनस is right too	hiwiki "शून्य से नीचे"
+hash	नंबर		hiwiki "नंबर 5"
+percent	प्रतिशत		CLDR units
+permille	प्रति हज़ार		CLDR units hi (the annotation प्रति मील is wrong)
+degc	डिग्री सेल्सियस		CLDR units
+degf	डिग्री फ़ारेनहाइट		hiwiki; CLDR units फ़ेरनहाइट
+deg	डिग्री		CLDR annotation
+at	ऐट	CLDR ऐट द रेट	CLDR annotation
+amp	और		program
+slash	स्लैश	in src/codes.rs already	CLDR annotation; hiwiki "GNU स्लैश लिनक्स"
+underscore	अंडरस्कोर	in src/codes.rs already	hiwiki
+dot	डॉट		hiwiki "विकिपीडिया डॉट कॉम"
+dash	-	silent	
+colon_scale	अनुपात	between the numbers: "एक अनुपात दो"; the text form is "२:१ के अनुपात में": doubtful	hiwiki
+colon_score	-	the two numbers alone	hiwiki "24-1 से हराया" (no word written)
+range	{} से {}	12-18 has no word	hiwiki "६०६ से ६४७ तक"
+range_date	{} से {}		hiwiki "1901 से 1927 तक"
+sq2	वर्ग मीटर		CLDR units
+cube	घन मीटर		CLDR units
+decimal	दशमलव		program
+thousands	,	groups 3-2-2: 1,50,000	CLDR numbers hi
+date_order	dmy		CLDR dates hi
+date_form	{d} {month}[ {year}]	right with a year	CLDR dates hi
+months	जनवरी;फ़रवरी;मार्च;अप्रैल;मई;जून;जुलाई;अगस्त;सितंबर;अक्टूबर;नवंबर;दिसंबर		CLDR dates hi
+weekdays	सोम=सोमवार;मंगल=मंगलवार;बुध=बुधवार;गुरु=गुरुवार;शुक्र=शुक्रवार;शनि=शनिवार;रवि=रविवार		CLDR dates hi
+time_full	{h} बजे		hiwiki "रात 9 बजे"
+time_form	{h} बजकर {m} मिनट	before बजे the two numbers alone ("9:30 बजे")	hiwiki "रात 9 बजकर 30 मिनट पर"
+time_zero	unknown		
+hour_word	बजे		hiwiki
+duration_form	{h} घंटा {m} मिनट|{h} घंटे {m} मिनट	one|other	CLDR units hi
+half	आधा		program
+quarter	एक चौथाई		program
+threequarter	तीन चौथाई		program
+number_abbr	नं.=नंबर;क्र.=क्रमांक;सं.=संख्या		hiwiki "संख्या", "क्रमांक"
+abbr	डॉ.=डॉक्टर;प्रो.=प्रोफ़ेसर;ई.पू.=ईसा पूर्व;कि.मी.=किलोमीटर;रु.=रुपये;पृ.=पृष्ठ		CLDR eras hi (ईसा-पूर्व), units hi; hiwiki
+million_abbr	bn=अरब;M=मिलियन	अरब = 10⁹; CLDR has no word for 10⁶ (10 लाख)	CLDR numbers hi (long): 0 अरब
+ext_said	unknown		
+range_cue	पृष्ठ;अध्याय;संख्या;क्रमांक		ordinary words of the language
+ratio_cue	अनुपात;पैमाना	the word follows the ratio: "२:१ के अनुपात"	hiwiki
+date_cue	दिनांक;तारीख		program; ordinary words
+time_cue	सुबह;शाम;रात;दोपहर;प्रातः		hiwiki "रात 9 बजकर 30 मिनट", "सुबह ८ बजकर"
+section	सेक्शन	the word for § before a number	CLDR annotations hi

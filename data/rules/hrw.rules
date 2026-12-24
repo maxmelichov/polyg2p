@@ -1,0 +1,111 @@
+// Warwar Feni or Anir (New Ireland Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: words in phonetic notation in the ASJP Database, "Tangga (Feni)", beside the same words in the texts: kaltu man, balbalu ear, dan water, met die; iau I and asou name are written yau and asow, ŋisŋisa teeth ngisngis-;
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Warwar-Feni" (M. Doerksen, 2017: number words in IPA; in the texts sangful, fet, fis).
+// ng is ŋ, ngg ŋɡ, y j. The texts double only i and u; the number list has short [ɪ ʊ] there (tikii [tɪkɪʔ], tuul [tʊl]), so ii uu are read i u, not long. The number words have ɪ ʊ ɛ in some closed syllables (tʊl, fɛt) and a glottal stop between and after vowels (tɪkɪʔ), which the texts do not write.
+// Stress is on the first syllable of saŋful and tɪkɪʔ alone and on the last in longer numbers; no rule is stated and none is given.
+name = Warwar Feni
+alias = warwar-feni feni anir
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > i
+o > o
+oo > oː
+u > u
+uu > u
+b > b
+d > d
+f > f
+g > ɡ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ngg > ŋ ɡ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+h > h
+j > d͡ʒ
+q > k
+v > v
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: tikii
+2: u
+3: tuul
+4: fet
+5: lim
+6: on
+7: fis
+8: wal
+9: siu
+10: sangful[ ma e >>]
+20: e << e sangful[ ma e >>]
+100: tikii atis[ ma >%r>]
+200: e << e atis[ ma >%r>]
+1000: tikii mar[ ma >%r>]
+2000: e << e mar[ ma >%r>]
+// e before a number once only
+%r
+1: e =%card=
+20: =%card=
+100: e =%card=
+200: =%card=
+1000: e =%card=
+2000: =%card=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

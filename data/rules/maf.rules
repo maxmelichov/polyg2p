@@ -1,0 +1,204 @@
+// Mafa (northern Cameroon, Nigeria) in the General Alphabet of Cameroonian Languages: ʉ (also typed ü) = [ʉ], œ, ə, hooked ɓ ɗ, sl zl laterals, gh = [ɣ].
+// Sources: the 1984 alphabet of Barreteau and Le Bléis in Wikipedia "Mafa language" and French Wikipedia "Mafa (langue)" (letters with IPA); the reference
+// document and the notice of 2024 on spelling at dayimafa.net (both spellings, tone marks).
+// Two spellings are read: the older one with ts dz sh zh and the newer one that has only c j s z. The palatal and the plain series go with the vowels, front
+// i ʉ e œ and the others; so c j s z are palatal before (or, before a consonant, after) a front vowel, as the notice says, and plain elsewhere.
+// Acute = high tone ˥, no mark (or a grave) = low tone ˩; ń ḿ and a lone n m are syllables of their own. Tone follows the vowel, or the final consonant. No stress is described.
+// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mafa" (H. Tourneux). Hundreds and thousands above two follow the pattern.
+// Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Mafa
+alias = matakam
+script = Latn
+numbers = fr
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+C = p b ɓ t d ɗ k ɡ kʷ ɡʷ ʔ m n ŋ f v s z ʃ ʒ ɬ ɮ x ɣ ɣʷ h hʷ t͡s d͡z t͡ʃ d͡ʒ l r w j
+O = p b ɓ t d ɗ k ɡ kʷ ɡʷ ʔ m n ŋ f v s z ʃ ʒ ɬ ɮ x ɣ ɣʷ h hʷ t͡s d͡z t͡ʃ d͡ʒ l r
+T = ˥˩ ˩˥ ˥ ˩
+F = i ü e œ í ǘ é œ́ ì è
+K = b ɓ d ɗ f g h k l m n p r t v w y ʼ
+
+[pre]
+ꞌ > ʼ
+ǝ > ə
+ʉ́ > ǘ
+ʉ̀ > ü
+ʉ̌ > ǚ
+ʉ > ü
+[-] > 0
+
+[map]
+i > i˩
+ii > iː˩
+í > i˥
+íi > iː˥˩
+íí > iː˥
+ií > iː˩˥
+ü > ʉ˩
+üü > ʉː˩
+ǘ > ʉ˥
+ǘü > ʉː˥˩
+ǘǘ > ʉː˥
+üǘ > ʉː˩˥
+u > u˩
+uu > uː˩
+ú > u˥
+úu > uː˥˩
+úú > uː˥
+uú > uː˩˥
+œ > œ˩
+œœ > œː˩
+œ́ > œ˥
+œ́œ > œː˥˩
+œ́œ́ > œː˥
+œœ́ > œː˩˥
+e > e˩
+ee > eː˩
+é > e˥
+ée > eː˥˩
+éé > eː˥
+eé > eː˩˥
+ə > ə˩
+əə > əː˩
+ə́ > ə˥
+ə́ə > əː˥˩
+ə́ə́ > əː˥
+əə́ > əː˩˥
+a > a˩
+aa > aː˩
+á > a˥
+áa > aː˥˩
+áá > aː˥
+aá > aː˩˥
+o > o˩
+oo > oː˩
+ó > o˥
+óo > oː˥˩
+óó > oː˥
+oó > oː˩˥
+ì > i˩
+î > i˥˩
+ǐ > i˩˥
+ù > u˩
+û > u˥˩
+ǔ > u˩˥
+è > e˩
+ê > e˥˩
+ě > e˩˥
+ü̂ > ʉ˥˩
+ǚ > ʉ˩˥
+à > a˩
+â > a˥˩
+ǎ > a˩˥
+ò > o˩
+ô > o˥˩
+ǒ > o˩˥
+ə̀ > ə˩
+ə̂ > ə˥˩
+ə̌ > ə˩˥
+ǹ > n˩ / #_
+ń > n˥ / #_
+ḿ > m˥ / #_
+n > n˩ / #_#
+m > m˩ / #_#
+ń > n
+ḿ > m
+p > p
+b > b
+ɓ > ɓ
+t > t
+d > d
+ɗ > ɗ
+k > k
+g > ɡ
+kw > kʷ
+gw > ɡʷ
+ʼ > ʔ
+mb > m b
+nd > n d
+ng > ŋ / _#
+ng > ŋ ɡ
+ngw > ŋ ɡʷ
+f > f
+v > v
+sl > ɬ
+zl > ɮ
+s > ʃ / _{F} | {F}_(#|{K})
+z > ʒ / _{F} | {F}_(#|{K})
+c > t͡ʃ / _{F} | {F}_(#|{K})
+j > d͡ʒ / _{F} | {F}_(#|{K})
+s > s
+z > z
+c > t͡s
+j > d͡z
+sh > ʃ
+zh > ʒ
+ts > t͡s
+dz > d͡z
+h > h
+hw > hʷ
+gh > ɣ
+ghw > ɣʷ
+m > m
+n > n
+l > l
+r > r
+w > w
+y > j
+q > k
+x > k s
+
+[stress]
+none
+
+[final]
+// a consonant before j or w begins the next syllable
+{T}{C} > {C:2}{T:1} / _# | _{O}
+
+[num]
+1: sə́táɗ
+2: cew
+3: makár
+4: fáɗ
+5: zlám
+6: mokwa
+7: tsáraɗ
+8: tsamakaɗ
+9: cœ́ɗ
+10: kula[ aagiɗe >>]
+20: kulə-kulə́ <<[ aagiɗe >>]
+100: teméré[ aagiɗe >>]
+200: temére <<[ aagiɗe >>]
+1000: gwezhem[ aagiɗe >>]
+2000: gwezhem <<[ aagiɗe >>]
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = d͡ʒe
+h = aʃ
+i = i
+j = d͡ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

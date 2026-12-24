@@ -4,9 +4,9 @@ Community spelling, tones only where accents are written (most texts have none).
 
 Notation (`tools/collapse_srs.py`): the gold leaves aspiration of affricates out in half of the entries, and has tones in a few whose headwords have none. It reads j as ʒ in several words; the letter table in Wikipedia has t͡ʃ, so we keep that.
 
-No numbers: no checked list.
+Numbers: E.-D. Cook in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 100, 200 and 1000; the others digit by digit, 0 with the English word. é è ē are read as i, as Cook says.
 
-Sources: Wikipedia (Tsuutʼina language).
+Sources: Wikipedia (Tsuutʼina language; French "Tsuut'ina (langue)": the middle tone is the unmarked one).
 
 ## Scores
 

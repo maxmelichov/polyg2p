@@ -1,0 +1,213 @@
+// Mokole (Mokollé, Féri; Benin), the alphabet of the national languages of Benin.
+// Sources: French Wikipedia "Alphabet des langues nationales (Bénin)" (the alphabet of 2008 names Mokole with Yoruba and its relatives; value of each letter: c t͡ʃ, j d͡ʒ,
+// kp gb one sound, ŋ, ɑ or a a; doubled vowels long; tilde nasal, also under a tone mark; acute high, grave low, no mark or macron mid); French Wikipedia "Mokolé (langue)".
+// A syllable without a mark gets no sign. n before a consonant at the beginning of a word is a syllable of its own only when it has a tone mark.
+// No numbers: no source gives the number words; digits are read in French (our choice, no source for the language says so).
+name = Mokole
+alias = mokole mokolle feri monkole
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ ə i ɩ o ɔ u ʊ
+T = 1 2 3 4 5
+TL = ˥ ˧ ˩ ˩˥ ˥˩
+O = a e ɛ ə i ɪ o ɔ u ʊ aː eː ɛː əː iː ɪː oː ɔː uː ʊː
+Q = ã ẽ ɛ̃ ə̃ ĩ ɪ̃ õ ɔ̃ ũ ʊ̃ ãː ẽː ɛ̃ː ə̃ː ĩː ɪ̃ː õː ɔ̃ː ũː ʊ̃ː
+
+[pre]
+[ɑα] > a
+[ɡ] > g
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+ʋ > ʊ
+[’'ʼ‘-] > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+ā > a2
+ã > aN
+ẫ > aN5
+é > e1
+è > e3
+ě > e4
+ê > e5
+ē > e2
+ẽ > eN
+ễ > eN5
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ī > i2
+ĩ > iN
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ō > o2
+õ > oN
+ỗ > oN5
+ṍ > oN1
+ȭ > oN2
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ū > u2
+ũ > uN
+ṹ > uN1
+ń > n1
+ǹ > n3
+ň > n4
+ñ > nN
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+̄ > 2
+̃ > N
+1N > N1
+2N > N2
+3N > N3
+4N > N4
+5N > N5
+// the marks of a long vowel stand on its first letter
+aNa > aaN
+aN{T}a > aaN{T}
+a{T}a > aa{T}
+eNe > eeN
+eN{T}e > eeN{T}
+e{T}e > ee{T}
+ɛNɛ > ɛɛN
+ɛN{T}ɛ > ɛɛN{T}
+ɛ{T}ɛ > ɛɛ{T}
+iNi > iiN
+iN{T}i > iiN{T}
+i{T}i > ii{T}
+oNo > ooN
+oN{T}o > ooN{T}
+o{T}o > oo{T}
+ɔNɔ > ɔɔN
+ɔN{T}ɔ > ɔɔN{T}
+ɔ{T}ɔ > ɔɔ{T}
+uNu > uuN
+uN{T}u > uuN{T}
+u{T}u > uu{T}
+əNə > əəN
+əN{T}ə > əəN{T}
+ə{T}ə > əə{T}
+ɩNɩ > ɩɩN
+ɩN{T}ɩ > ɩɩN{T}
+ɩ{T}ɩ > ɩɩ{T}
+ʊNʊ > ʊʊN
+ʊN{T}ʊ > ʊʊN{T}
+ʊ{T}ʊ > ʊʊ{T}
+NN > N
+N1N > N1
+N2N > N2
+N3N > N3
+N4N > N4
+N5N > N5
+11 > 1
+22 > 2
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+N > ⁿ
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+ə > ə
+əə > əː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+ʊ > ʊ
+ʊʊ > ʊː
+ɩ > ɪ
+ɩɩ > ɪː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+m > m̩ / _{T}
+n > n̩ / _{T}
+
+[post]
+{O} > {Q} / _{TL}*ⁿ
+ⁿ > 0
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

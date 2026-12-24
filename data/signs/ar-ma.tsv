@@ -1,0 +1,20 @@
+# Moroccan Arabic (ar-ma). Only the rows that differ from ar.tsv; every other row as there. partial. arywiki = Moroccan Arabic Wikipedia (dump 2026-12). Words with vowel marks.
+minus	نَاقِص		program
+minus_temp	{} تَحْت الصِّفْر	extra key; after the number and the unit	arywiki "كتهبط تحت الصفر"
+percent	فَالْمِيَّة		arywiki "خمسين ف المية"
+approx	تَقْرِيبًا	before the number	arywiki "تقريبا 290 ملم"
+gt	كْتَر مَن		arywiki "كتر من 10"
+lt	قَلّ مَن		arywiki "قل من 6"
+ge	كْتَر مَن وَلَّا كَيْسَاوِي	built from the two words: doubtful	arywiki "لي كيساوي 3,26"
+le	قَلّ مَن وَلَّا كَيْسَاوِي	built from the two words: doubtful	arywiki "لي كيساوي 3,26"
+range	مَن {} لَ{}		arywiki "من 1971 ل 1979"
+range_date	مَن {} لَ{}		arywiki "من 2006 ل 2016"
+hash	رَقْم	also نِمْرَة	arywiki "الطريق الوطنية رقم 10", "الطريق الوطنية نمرة 9"
+months	يَنَايِر;فِبْرَايِر;مَارِس;أَبْرِيل;مَاي;يُونْيُو;يُولْيُوز;غُشْت;شُتَنْبِر;أُكْتُوبَر;نُوَنْبِر;دُجَنْبِر	the forms differ from the East	CLDR dates ar_MA
+decimal	فَاصِلَة		CLDR numbers ar_MA: decimal ","
+thousands	.		CLDR numbers ar_MA
+date_form	{d} {month}[ {year}]	cardinal, no "of": right with a year	program
+half	نُصّ		program
+time_form	unknown	hours by the twelve-hour clock, never above twelve: the program counts so (src/ar_text.rs); 19:30 السَّبْعَة وْنُصّ	ordinary usage
+permille	فَالْأَلْف	as فَالْمِيَّة	arywiki "ف الألف"
+section	قسم	the word for § before a number	CLDR annotations ar

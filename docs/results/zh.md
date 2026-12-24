@@ -18,7 +18,8 @@ exits 2 and Python raises (`G2p::missing_data`).
    `zh-poly.g2p`, the neural polyphone pack of docs/polyphones.md, is not used here.
 4. Tones: third-tone sandhi by feet built from the word structure (小 / 老虎 21 35 21, 展览馆 35 35 21), 一 and 不, the neutral tone
    (word list `packs/zh-neutral.txt`, suffixes, V一V), erhua.
-5. Latin words go to the English engine. `zh-tw`: 447 character readings and 1,526 words of McBopomofo that differ (期 qi2, 垃圾 le4 se4).
+5. Latin words go to the English engine. `zh-tw`: 448 character readings and 1,524 words of McBopomofo that differ (期 qi2, 垃圾 le4 se4),
+   俄 e4; the neutral tone of the mainland word list is not applied (學生 sheng1), and 1 in a telephone number is yi1, not yao1.
 
 ## Notation
 
@@ -27,7 +28,7 @@ exits 2 and Python raises (`G2p::missing_data`).
   WikiPron gold. The digits of espeak-ng's `cmn` are not used: espeak-ng 1.52 writes the first and the fourth tone both as `5`
   in its IPA (妈 and 骂 are `mˈɑ5`), so its IPA cannot be told apart by tone.
 * zh ch sh r `ʈʂ ʈʂʰ ʂ ʐ`, j q x `tɕ tɕʰ ɕ`, z c s `ts tsʰ s`, h `x`; the vowel of zi `ɹ̩`, of zhi `ɻ̩`; erhua ends in `ɻ`; glides
-  `j w ɥ`. No stress marks. Words are separated by a space. Every symbol is in the 256-symbol vocabulary.
+  `j w ɥ`. No stress marks. Words are separated by a space.
 
 ## Accuracy (2026-12-22)
 
@@ -70,3 +71,7 @@ the training file; this engine is not. Neither was run here.
 * 塞 in unknown foreign names is read sai1; 个, 过 and the locative 上 里 keep a full tone where many speakers have a neutral one.
 * `985`, `930` and other codes without a cue are read as cardinals; `1-2` between two teams is a range unless a score word is near.
 * The Taiwan readings come from one input-method lexicon and were not measured against a Taiwan gold.
+
+## 2026-12-23: faults of the text pass
+
+〇 is 零; 说服 is shuōfú (shuìfú in zh-tw); a bare number of 7 to 11 digits is a cardinal unless a word for a telephone, a mobile or an identity number stands before it. So does a number after QQ群 or 微信.

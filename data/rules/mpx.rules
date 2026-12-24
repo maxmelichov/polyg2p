@@ -1,0 +1,110 @@
+// Misima-Panaeati (Louisiade Archipelago, Milne Bay, Papua New Guinea), the spelling of the Bible.
+// Sources: Wikipedia "Misima language" (letters and sounds); B. Callister, "Misiman Phonology" (1993, Rosetta Project: allophones, stress); XPF Corpus, "Misima-Panaeati" (letters, after the same);
+// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Misima-Paneati" (B. and S. Callister: number words in IPA, written here in the spelling).
+// t d n s are dental, l is ɭ, v β. e o are ɛ ɔ. a is normally ʌ; it is lower, a, in stressed syllables beside v w k g, and higher, ə, in unstressed ones beside s n l m.
+// Stress is distinctive and not written: none is marked, and a is always ʌ.
+name = Misima
+alias = misima misima-panaeati misima-paneati panaeati misiman
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[map]
+a > ʌ
+aa > ʌː
+e > ɛ
+i > i
+o > ɔ
+u > u
+b > b
+bw > bʷ
+d > d
+g > ɡ
+gw > ɡʷ
+h > h
+k > k
+kw > kʷ
+l > ɭ
+m > m
+mw > mʷ
+n > n
+n > ŋ / _[kg]
+p > p
+pw > pʷ
+s > s
+t > t
+v > β
+w > w
+y > j
+- > 0
+// letters that occur only in names and loanwords
+c > k
+f > f
+j > d͡ʒ
+q > k
+r > ɾ
+x > ks
+z > z
+
+[stress]
+none
+
+[num]
+%card
+0: siro
+1: maisena
+2: eluwa
+3: eton
+4: epat
+5: enima
+6: esiwa
+7: ewon
+8: epit
+9: ewata
+10: elulutega[ >>]
+20: eluluwa[ >>]
+30: eluluton[ >>]
+40: elulupat[ >>]
+50: elulunima[ >>]
+60: elulusiwa[ >>]
+70: eluluwon[ >>]
+80: elulupit[ >>]
+90: eluluwata[ >>]
+100: elulubwagabwaga
+101: =%none=
+200: elulubwagabwaga paeluwa
+201: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

@@ -1,0 +1,115 @@
+// Luchazi (Chiluchazi; Angola, Zambia), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Luchazi_language, "Orthography": a sound for every letter and letter combination: c t͡ʃ, v β, nc ɲt͡ʃʰ, mp mpʰ, nt ntʰ, nk ŋkʰ, ng ŋɡ, nj ɲd͡ʒ, ts t͡s, and i u
+// before a vowel i̯ u̯. The table gives several values for the vowels and t d l; the first plain one is taken: a ɛ i ɔ u, t d l.
+// "Vowels": a vowel is long when it is accented or doubled; the accent is not written, so only the doubled ones are long here.
+// b d g j r sh stand in borrowed words. Tone is not written.
+// https://pt.wikipedia.org/wiki/Língua_luchazi, read 2026-12-24: t is tʲ or t͡s before i (t͡s is read), n is ŋ before k and g.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Luchazi.htm (A. Fleisch): 1 to 30, the tens, 100, 200, 1000, 2000; the units there have no prefix and are given with vi-, as in "vihita
+// vivali" 200. 300 and more are our guess; so is what follows a hundred: na and the units with ka- tu-, as Mbunda has them, else 501 would be 600.
+// No word for zero was found.
+// 0 is read in Portuguese; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in Portuguese.
+name = Luchazi
+alias = chiluchazi lucazi ngangela-lch
+script = Latn
+numbers = pt-pt
+status = unmeasured
+
+[classes]
+V = a e i o u
+
+[pre]
+['’ʼ‘`] > 0
+
+[map]
+a > a
+b > b
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+e > ɛ
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+o > ɔ
+p > p
+r > ɹ
+s > s
+sh > ʃ
+t > t
+t > t͡s / _i
+u > u
+v > β
+w > w
+y > j
+z > z
+kh > kʰ
+ph > pʰ
+th > tʰ
+mb > mb
+mp > mpʰ
+nc > ɲt͡ʃʰ
+nd > nd
+ng > ŋɡ
+nj > ɲd͡ʒ
+nk > ŋkʰ
+nt > ntʰ
+nts > nt͡s
+ny > ɲ
+ts > t͡s
+aa > aː
+ee > ɛː
+ii > iː
+oo > ɔː
+uu > uː
+i > i̯ / _{V}
+u > u̯ / _{V}
+ai > aɪ̯
+au > aʊ̯
+ei > eɪ̯
+
+[stress]
+none
+
+[num]
+%spellout
+1: cimo
+2: vivali
+3: vitatu
+4: viuana
+5: vitanu
+6/5: vitanu na >>
+10: likumi[ na >>]
+20: makumi <%a<[ na >>]
+100: cihita[ na >%t>]
+200: vihita <<[ na >%t>]
+1000: likulukazi[ na >%t>]
+2000: makulukazi mavali[ na >%t>]
+3000: makulukazi <%a<[ na >%t>]
+100001: =%none=
+101000/1000: makulukazi <%a<
+%a
+1: limo
+2: avali
+3: atatu
+4: auana
+5: atanu
+6/5: atanu na >>
+10: =%spellout=
+%t
+1: kamo
+2: tuvali
+3: tutatu
+4: tuuana
+5: tutanu
+6/5: tutanu na >>
+10: likumi[ na >>]
+20: makumi <%a<[ na >>]
+100: =%spellout=

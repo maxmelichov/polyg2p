@@ -1,0 +1,133 @@
+// Khanty, the Kazym dialect of the north, in the 29 letters of the 2023 rules, one letter for one sound; older books are read too.
+// Source: Е. А. Немысова, Н. Б. Кошкарева, В. Н. Соловар, "Правила орфографии и пунктуации хантыйского языка (казымский диалект)", 2023
+// (ouipiir.ru): the sound of each letter (§ 1 to 28), long а э є ө о and short и ы ў у ӑ, ә in later syllables only, stress on the first
+// syllable, final нш њщ without the nasal (§ 31), ӑ of older books in later syllables is ә (§ 2), number words (§ 40 to 44).
+// я ю ё after a consonant are the older spelling of а ө о у after њ љ ԏ щ (the notes to § 1, 2, 14, 21, 22).
+// ш is a flat [ʂ] (the table of consonants: "плоскощелевые"). Slight voicing of с ш т between vowels is not written, as in the source.
+name = Khanty
+alias = kca-kaz
+script = Cyrl
+status = unmeasured
+decimal = запятой
+numbers = ru
+minus = минус
+
+[classes]
+V = а ӑ о ө у ў и ы э є ә е ё ю я
+Y = я ю ё ь
+L = a aː o ɔː oː u i ɪ eː ɛː ə
+
+[pre]
+// the many signs in use for one letter
+ǝ > ә
+ə > ә
+ӛ > ә
+ɵ > ө
+ң > ӈ
+ԯ > ԓ
+ӆ > ԓ
+ԡ > љ
+ԉ > љ
+ԣ > њ
+ԋ > њ
+ᲊ > ԏ
+ŏ > у
+ӱ > ў
+ɛ > є
+// older spelling: ӑ after the first syllable
+ӑ > ә / {V}{*}*_
+нш > ш / _#
+њщ > щ / _#
+
+[map]
+а > aː
+ӑ > a
+б > b
+в > w
+г > ɡ
+д > d
+е > ɛː
+е > j ɛː / #_ | {V}_ | [ъь]_
+ё > ɔː
+ё > j ɔː / #_ | {V}_ | [ъь]_
+ж > ʐ
+з > z
+и > i
+и > ɪ / ш_
+й > j
+к > k
+л > l
+л > ɬʲ / _[яюё]
+л > lʲ / _ь
+ԓ > ɬ
+ԓ > ɬʲ / _{Y}
+љ > ɬʲ
+м > m
+н > n
+н > ɲ / _{Y}
+њ > ɲ
+ӈ > ŋ
+о > ɔː
+ө > oː
+п > p
+р > r
+с > s
+т > t
+т > tʲ / _{Y}
+ԏ > tʲ
+у > o
+ў > u
+ф > f
+х > χ
+ц > t͡s
+ч > t͡ɕ
+ш > ʂ
+щ > ɕ
+ъ > 0
+ы > ɪ
+ь > 0
+э > eː
+є > ɛː
+ә > ə
+ю > u
+ю > j u / #_ | {V}_ | [ъь]_
+я > aː
+я > j aː / #_ | {V}_ | [ъь]_
+- > 0
+
+[stress]
+initial
+
+[num]
+%main
+// zero, the million and the word for the comma are the Russian ones
+0: ноль
+1: и
+2: кӑт
+3: хөԓәм
+4: њӑԓ
+5: вэт
+6: хөт
+7: ԓапәт
+8: њивәԓ
+9: йӑртйаӈ
+10: йаӈ
+11: >>хущйаӈ
+18: њивәԓ хөс
+19: йӑртхөс
+20: хөс[ >>]
+30: << йаӈ[ >>]
+// eighty is the small eight hundred (§ 44)
+80: ай њивәԓ сот[ >>]
+90: йӑртсот[ >>]
+100: сот[ >>]
+200: << сот[ >>]
+800: вөн њивәԓ сот[ >>]
+900: << сот[ >>]
+1000: щурәс[ >>]
+2000: << щурәс[ >>]
+1000000: миллион[ >>]
+2000000: << миллион[ >>]
+
+[symbols]
++ = плюс

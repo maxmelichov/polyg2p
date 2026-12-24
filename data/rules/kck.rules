@@ -1,0 +1,105 @@
+// Kalanga (Ikalanga, TjiKalanga; Botswana, Zimbabwe), the spelling of Botswana.
+// Source: R. Letsholo, Ikalanga: A Grammar Sketch, table "Orthographic convention" (a grapheme for every sound, after Mathangwane 1999),
+// https://afranaphproject.afranaphdatabase.com/images/stories/downloads/casefiles/IkalangaGS.pdf, read 2026-12-23.
+// https://en.wikipedia.org/wiki/Kalanga_language: the same sounds in IPA.
+// Written alike, and read in one way here: ph th khw tsh aspirated (also breathy), ch t͡ʃ (also breathy), b b (also β̞), h h (also ɦ), ng ŋɡ (also ŋ), ngw ŋɡʷ (also ŋʷ).
+// The apostrophe in ngʼ is not in the source; it is read as in the neighbouring languages, ŋ.
+// n and m before a consonant other than those of nd nj ng ny mb at the beginning of a word are a syllable of their own (n-nda).
+// The letters of the spelling of Zimbabwe that the table does not have are not described there: tj, as in TjiKalanga, is read t͡ʃ by the name of the language
+// (chi- in Botswana), dl bh dh are read letter by letter.
+// Tone is not written; a mark is read (á ˥, à ˩).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kalanga.htm has 1 to 100, 200 and 1000 in IPA, but no zero, nothing on how a hundred is
+// joined to the rest and no 2000: digits are read in English (our choice, no source for the language says so).
+name = Kalanga
+alias = ikalanga tjikalanga
+script = Latn
+thousands = ,
+numbers = en-gb
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n p q r s t v w x y z
+
+[pre]
+á > a1
+à > a3
+é > e1
+è > e3
+í > i1
+ì > i3
+ó > o1
+ò > o3
+ú > u1
+ù > u3
+́ > 1
+̀ > 3
+
+[map]
+1 > ˥
+3 > ˩
+p > p
+ph > pʰ
+pkh > pkʰ
+ps > p͡s
+bg > bɡ
+bz > b͡z
+b > b
+t > t
+th > tʰ
+thw > tʰʷ
+ts > t͡s
+tsh > t͡sʰ
+tshw > t͡sʰʷ
+d > d
+dw > dʷ
+dz > d͡z
+dzw > d͡zʷ
+k > k
+kh > kʰ
+kw > kʷ
+khw > kʰʷ
+g > ɡ
+gw > ɡʷ
+j > d͡ʒ
+f > f
+v > v
+s > s
+sw > sʷ
+z > z
+zw > zʷ
+sh > ʃ
+shw > ʃʷ
+zh > ʒ
+ch > t͡ʃ
+h > h
+m > m
+mb > mb
+n > n
+nj > nd͡ʒ
+nd > nd
+ng > ŋɡ
+ny > ɲ
+ngw > ŋɡʷ
+r > r
+l > l
+y > j
+w > w
+wh > wʱ
+i > i
+u > u
+e > e
+o > o
+a > a
+ngʼ > ŋ
+tj > t͡ʃ
+c > k
+q > k
+x > ks
+ʼ > 0
+n > n̩ / #_(n|t|s|z|l|k|p|b|f|v|r|h|m)
+m > m̩ / #_(p|t|s|z|l|k|n|m|f|v|r|h|d|g|j|c)
+
+[stress]
+none

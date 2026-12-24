@@ -1,0 +1,54 @@
+# mk: how signs, dates, times, versions, ranges and codes are said. key, words, note, source. CLDR = Unicode CLDR (Unicode License v3).
+pm	плус-минус		CLDR annotations/mk.xml
+ge	поголемо или еднакво на	CLDR поголемо од или еднакво; number unchanged	CLDR annotations/mk.xml
+le	помало или еднакво на	CLDR помало од или еднакво	CLDR annotations/mk.xml
+gt	поголемо од	number unchanged	CLDR annotations/mk.xml
+lt	помало од	number unchanged	CLDR annotations/mk.xml
+ne	не е еднакво на	CLDR нееднакво; the source reads = as е еднакво на	CLDR annotations/mk.xml; mk.wikipedia.org, Делење
+approx	приближно	CLDR приближно еднакво between two numbers	CLDR annotations/mk.xml
+times	по	четири по три is the reading of the source; which is the counting word	mk.wikipedia.org, Множење (4 по 3 дава 12)
+times_dim	на	not found in an opened source; по is the sourced reading of the sign	ordinary usage
+div	поделено со	number unchanged; врз in fractions	mk.wikipedia.org, Множење; mk.wikipedia.org, Делење
+eq	е еднакво на	CLDR еднакво	mk.wikipedia.org, Делење; CLDR annotations/mk.xml
+plus	плус		CLDR annotations/mk.xml
+minus	минус		CLDR annotations/mk.xml; CLDR rbnf/mk.xml
+hash	број	the bare sign is тараба; № 100 is број 100 in the source	mk.wikipedia.org, Знак за нумеро; CLDR annotations/mk.xml
+percent	процент|проценти	one|other; which is WRONG	CLDR main/mk.xml units
+permille	промил|промили	one|other; CLDR has промили for one too	CLDR main/mk.xml units
+degc	целзиусов степен|целзиусови степени	one|other; also met	CLDR main/mk.xml units; mk.wikipedia.org, Целзиусов степен
+degf	фаренхајтов степен|фаренхајтови степени	one|other	CLDR main/mk.xml units
+deg	степен|степени	one|other	CLDR main/mk.xml units
+at	на	the source: the sign is read на, often et, and is called мајмунче	mk.wikipedia.org, @
+amp	и	right in phonemes; the sign itself is амперсанд	CLDR annotations/mk.xml
+slash	коса црта	km/h = километри на час	CLDR annotations/mk.xml; mk.wikipedia.org, Коса црта
+underscore	долна црта		CLDR annotations/mk.xml
+dot	точка		CLDR annotations/mk.xml
+dash	-	silent in codes and telephone numbers	-
+colon_scale	спрема	a : b is read a спрема b: number unchanged	mk.wikipedia.org, Сооднос
+colon_score	-	two numbers, the sign is not said	-
+ratio_cue	размер;размерот;сооднос;соодносот;однос;односот		mk.wikipedia.org, Сооднос
+range	од … до	numbers unchanged; not found in an opened source	ordinary usage
+range_cue	страници;стр;поглавја;точки;броеви;години		ordinary usage
+range_date	од … до	од први јули до триесетти септември; not found in an opened source	CLDR main/mk.xml dates
+sq2	квадратен метар|квадратни метри	one|other	CLDR main/mk.xml units
+cube	кубен метар|кубни метри	one|other	CLDR main/mk.xml units
+decimal	кома	CLDR rule; the name of the comma, not found as a reading in an opened source	CLDR rbnf/mk.xml
+thousands	.		CLDR main/mk.xml numbers
+months	јануари;февруари;март;април;мај;јуни;јули;август;септември;октомври;ноември;декември	one form	CLDR main/mk.xml dates
+weekdays	пон=понеделник;вто=вторник;сре=среда;чет=четврток;пет=петок;саб=сабота;нед=недела		CLDR main/mk.xml dates
+date_order	dmy	d.M.y г.	CLDR main/mk.xml dates
+date_form	{day_ord} {month}[ {year}]	day = ordinal masculine (дваесет и трети), year = ordinal feminine (две илјади дваесет и шеста), година may follow; 23.09. is not read as a date	CLDR main/mk.xml dates
+date_cue	на;од;до;по;пред	also a weekday before it	ordinary usage
+time_full	{h} часот	седум часот	CLDR annotations/mk.xml
+time_form	{h} и {m}	CLDR седум и пол; 19:30 is said деветнаесет и триесет, the program leaves и out	CLDR annotations/mk.xml
+time_zero	нула часот и {m} минути	minutes: минута|минути	CLDR main/mk.xml units
+time_cue	во;од;до;по;пред;околу	CLDR pattern `{1}, во {0}`	CLDR main/mk.xml dates
+hour_word	ч;час;часа;часот		CLDR annotations/mk.xml; CLDR main/mk.xml units
+duration_form	{m} минута|минути {s} секунда|секунди	one|other, feminine: две минути	CLDR main/mk.xml units
+half	половина		CLDR rbnf/mk.xml
+quarter	една четвртина		CLDR rbnf/mk.xml
+threequarter	три четвртини		CLDR rbnf/mk.xml
+number_abbr	бр.=број;№=број		mk.wikipedia.org, Знак за нумеро; mk.wikipedia.org, Коса црта
+abbr	пр. н. е.=пред нашата ера;н. е.=од нашата ера;г.=година;стр.=страница;ул.=улица;на пр.=на пример;итн.=и така натаму;т.е.=то ест;д-р=доктор;проф.=професор;pH=пе ха	the eras from CLDR, the others are the common orthographic ones	CLDR main/mk.xml dates
+million_abbr	M=милион|милиони;bn=милијарда|милијарди;мил.=милион|милиони;млрд.=милијарда|милијарди	one|other	CLDR main/mk.xml numbers
+ext_said	unknown	no source	-

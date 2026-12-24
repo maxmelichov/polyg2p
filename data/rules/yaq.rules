@@ -1,0 +1,120 @@
+// Yaqui (Jiak noki, Hiak noki; Sonora, Mexico and Arizona) in the alphabet of the Mexican norm (j = [h], ch, y, ' = [ʔ]); the spelling of Arizona, with h for j and v beside b, is read too.
+// bw = [bʷ], b = [β] between vowels, r = the tap, doubled vowels and consonants are long; vowels otherwise as in Spanish.
+// The spelling hides the stress and the tone that goes with it: the sources say that most words have one stress but give no rule, so none is marked.
+// Sources: INALI, "Norma de escritura de la lengua Jiak noki (yaqui)" (letter by letter with sounds, long vowels, doubled consonants) and the poster of this alphabet;
+// L. Crumrine, "The Phonology of Arizona Yaqui" (1961: variants of b, n before k and w, https://archive.org/details/rosettaproject_yaq_phon-1); Wikipedia "Yaqui language" (Arizona spelling).
+// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Yaqui" (M. Bejipone Cruz, Z. Estrada): twenties to 2000 = ten times ten twenties,
+// in the Mexican spelling. 200 is ten twenties, 1000 five and 2000 ten of that; numbers between these examples are built
+// in the same way. From 2200 on in Spanish. Zero is Spanish.
+name = Yaqui
+alias = yoeme jiak-noki yaq-mx
+script = Latn
+thousands = ,
+numbers = es-419
+status = unmeasured
+apostrophe = ʼ always
+
+[text]
+// a single word in quotation marks: the marks are no letters
+[’'] > ” / (#|{space})[‘']({letter}|[’'])+_(#|{space}|[.,;:!?])
+[‘'] > 0 / (#|{space})_({letter}|[’'])+”
+
+[classes]
+V = a e i o u aː eː iː oː uː
+
+[pre]
+[ꞌʔ'] > ʼ
+á > a
+é > e
+í > i
+ó > o
+ú > u
+
+[map]
+a > a
+aa > aː
+e > e
+ee > eː
+i > i
+ii > iː
+o > o
+oo > oː
+u > u
+uu > uː
+b > b
+bb > bː
+bw > bʷ
+bwbw > bʷː
+c > k
+c > s / _[ei]
+ch > t͡ʃ
+chch > t͡ʃː
+d > d
+f > f
+g > ɡ
+h > h
+hh > hː
+j > h
+jj > hː
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ñ > ɲ
+p > p
+pp > pː
+qu > k
+q > k
+r > ɾ
+rr > r
+s > s
+ss > sː
+t > t
+tt > tː
+v > b
+vv > bː
+bv > bː
+vb > bː
+w > w
+ww > wː
+x > ks
+y > j
+yy > jː
+z > s
+ʼ > ʔ
+- > 0
+
+[post]
+b > β / {V}_{V}
+n > ŋ / _(k|ɡ|w)
+
+[stress]
+none
+
+[words]
+// Spanish "and"
+y i
+
+[num]
+%card
+0: sero
+1: senu
+2: woi
+3: baji
+4: naiki
+5: mamni
+6: busani
+7: woobusani
+8: wojnaiki
+9: batani
+10: wojmamni[ ama >>]
+20/20: senu takaa[ ama >>]
+40/20: woi takaa[ ama >>]
+60/20: bai takaa[ ama >>]
+80/20: << takaa[ ama >>]
+400/200: << wojmamni takaa[ ama >>]
+2200: =%none=

@@ -1,0 +1,103 @@
+// Bade (Gidgid; Yobe State, Nigeria), the standardized orthography of 1974.
+// Sources, read 2026-12-23: https://aflang.humanities.ucla.edu/language-materials/chadic-languages/yobe/bade/bade-course/ , R. Schuh, Handout 02 "Overview of Bade and Ngizim Phonology" (2002): the table of the sounds in IPA and the letters for those that
+// differ: c t͡ʃ, j d͡ʒ, sh ʃ, zh ʒ, tl ɬ, dl or jl ɮ, gh ɦ, n before a velar ŋ, Cw labialised; ə is ɨ; and "Western Bade Phonology" on https://aflang.humanities.ucla.edu/language-materials/chadic-languages/yobe/bade/ : tone and vowel
+// length are not marked in the standard spelling, e o are long in open syllables (not shown here). The alphabet: https://en.wikipedia.org/wiki/Bade_language .
+// ʼy is the glottalised y, ʔj here. Western Bade has h and gh where Gashua Bade has k and g, and writes so. r̃ of the handout is the tap or trill, the only r of the west; its plain r, a flap in Gashua, is not told apart: both are r.
+// Doubled vowels, as grammars write them, are long. Tone is not shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bade.htm (C. H. Kraft; "the data need checking"): 1 to 25, the tens, 100; spelled with the alphabet here. 200 and more, and
+// dubu "thousand", a loan, are our guess. No word for zero was found.
+// 0 is read in Hausa; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in Hausa.
+name = Bade
+alias = gidgid bedde bade-ng
+script = Latn
+numbers = ha
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+K = k g
+
+[pre]
+['’‘`] > ʼ
+r̃ > R
+ǝ > ə
+gh > G
+ng > ŋg
+n > ŋ / _{K} | _G
+bʼ > ɓ
+dʼ > ɗ
+
+[map]
+a > a
+b > b
+ɓ > ɓ
+c > t͡ʃ
+d > d
+ɗ > ɗ
+e > e
+f > f
+g > ɡ
+h > h
+i > i
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ŋ > ŋ
+ny > ɲ
+o > o
+p > p
+s > s
+sh > ʃ
+t > t
+tl > ɬ
+u > u
+v > v
+w > w
+y > j
+ʼy > ʔj
+ɗy > ʔj
+z > z
+zh > ʒ
+ə > ɨ
+aa > aː
+ii > iː
+uu > uː
+kw > kʷ
+gw > ɡʷ
+hw > hʷ
+r > r
+R > r
+G > ɦ
+Gw > ɦʷ
+dl > ɮ
+jl > ɮ
+ʼ > 0
+q > k
+x > ks
+
+[stress]
+none
+
+[num]
+%spellout
+1: gaɗi
+2: sərən
+3: kwan
+4: fəɗu
+5: vaɗi
+6: əzdu
+7: gatkasa
+8: tlədaakwa
+9: waraya
+10: guuma[ vərau >>]
+20: guumo <<[ aa vəro >>]
+100: miya[ a >>]
+200: miya <<[ a >>]
+1000: dubu[ a >>]
+2000: dubu <<[ a >>]
+100001: =%none=
+101000/1000: dubu <<

@@ -9,7 +9,7 @@ Known gap: the traditional spelling leaves most long and nasal vowels out (ahli 
 Sources: Wikipedia (Choctaw language).
 
 Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Choctaw" (E. Kickham): auah in the teens, akucha after tens
-and hundreds, tahlepa sipokni 1000. From 1,000,000 on the digits are read.
+and hundreds, tahlepa sipokni 1000. From 1,000,000 on numbers are read in English.
 
 ## Scores
 

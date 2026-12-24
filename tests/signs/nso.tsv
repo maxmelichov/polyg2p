@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nso.tsv; number words: data/rules/nso.rules)
+1	7 + 8 = 15	šupa hlakanya seswai lekana le lesomehlano	rows plus eq
+1	25%	masomepedi hlano dipersente	rows percent
+1	50%	masomehlano dipersente	rows percent
+4	3.5	tharo ntlha hlano	rows decimal
+4	12.7	lesomepedi ntlha šupa	rows decimal
+5	12-18	lesomepedi go ya go lesomeseswai	rows range
+5	3-5	tharo go ya go hlano	rows range
+9	5 €	hlano diuro	rows eur
+9	20 €	masomepedi diuro	rows eur

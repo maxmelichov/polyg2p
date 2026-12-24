@@ -1,0 +1,37 @@
+# type	input	expected text	source
+1	−12 °C	माइनस बारह डिग्री सेल्सियस	CLDR annotation; CLDR units
+1	≥ 18	अठारह से अधिक या उसके बराबर	hiwiki "0.80 से अधिक या उसके बराबर", "एक से अधिक या उसके बराबर"
+1	< 10	दस से कम	hiwiki; CLDR annotation
+1	#7	नंबर सात	hiwiki "नंबर 5"
+1	5 ‰	पाँच प्रति हज़ार	CLDR units hi (the annotation प्रति मील is wrong)
+1	5 °F	पाँच डिग्री फ़ारेनहाइट	hiwiki; CLDR units फ़ेरनहाइट
+2	23/09	तेईस सितंबर	CLDR dates hi
+2	2026-12-01	एक दिसंबर दो हज़ार छब्बीस	CLDR dates hi
+2	15/09/2026	पंद्रह सितंबर दो हज़ार छब्बीस	CLDR dates hi
+2	01/07-30/09	एक जुलाई से तीस सितंबर	hiwiki "1901 से 1927 तक"; CLDR dates hi
+3	19:30	उन्नीस बजकर तीस मिनट	hiwiki "रात 9 बजकर 30 मिनट पर"
+3	8:00	आठ बजे	hiwiki "रात 9 बजे"
+3	15:00-18:00	पंद्रह बजे से अठारह बजे	hiwiki "६०६ से ६४७ तक"; hiwiki "रात 9 बजे"
+4	v2.4.1	v दो डॉट चार डॉट एक	hiwiki "विकिपीडिया डॉट कॉम"
+4	3.5	तीन दशमलव पाँच	program
+4	3.10.2	तीन डॉट दस डॉट दो	hiwiki "विकिपीडिया डॉट कॉम"
+5	12-18	बारह से अठारह	hiwiki "६०६ से ६४७ तक"
+5	3 m × 4 m	तीन मीटर गुणा चार मीटर	CLDR annotation; CLDR units (metre)
+5	भारत 3-2 से जीता	भारत तीन दो से जीता	hiwiki "24-1 से हराया" (no word written)
+6	B12	B बारह	number words of the program; letters stay
+6	AB-0471-Z	AB शून्य चार सात एक Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	शून्य सात सात शून्य शून्य नौ शून्य शून्य एक दो तीन	digit by digit; digit words of the program
+7	020 7946 0018	शून्य दो शून्य सात नौ चार छह शून्य शून्य एक आठ	digit by digit; digit words of the program
+8	deploy.sh	deploy डॉट SH	hiwiki "विकिपीडिया डॉट कॉम"
+8	/var/log/app	स्लैश var स्लैश log स्लैश app	CLDR annotation; hiwiki "GNU स्लैश लिनक्स"
+8	report_final.pdf	report अंडरस्कोर final डॉट pdf	hiwiki; hiwiki "विकिपीडिया डॉट कॉम"
+9	€3.5bn	तीन दशमलव पाँच अरब यूरो	CLDR numbers hi (long): 0 अरब; CLDR currencies (euro)
+9	$1.5M	एक दशमलव पाँच मिलियन डॉलर	CLDR numbers hi (long): 0 अरब; currency word of the program
+9	¾	तीन चौथाई	program
+9	½	आधा	program
+10	नं. 5	नंबर पाँच	hiwiki "संख्या", "क्रमांक"
+10	क्र. 5	क्रमांक पाँच	hiwiki "संख्या", "क्रमांक"
+10	डॉ.	डॉक्टर	CLDR eras hi (ईसा-पूर्व), units hi; hiwiki
+10	प्रो.	प्रोफ़ेसर	CLDR eras hi (ईसा-पूर्व), units hi; hiwiki
+11	1 घंटा	एक घंटा	CLDR units (long)
+11	5 घंटे	पाँच घंटे	CLDR units (long)

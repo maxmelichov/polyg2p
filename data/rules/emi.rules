@@ -1,0 +1,122 @@
+// Mussau-Emira (St Matthias Islands, New Ireland Province, Papua New Guinea), the spelling of the New Testament.
+// Sources: Wikipedia "Mussau-Emira language" (sounds in IPA, stress, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mussau-Emira" (J. Brownie: number words in IPA).
+// XPF Corpus, "Mussau-Emira" (table of letters and sounds after Brownie and Brownie 2007 and 2009: v β, gh ɣ, ng ŋ, a ɑ, e ɛ, o ɔ, doubled letters long).
+// r is a tap.
+// Stress: last vowel but one, so a long vowel at the end of a word has it (maloo).
+name = Mussau-Emira
+alias = mussau-emira mussau emira musau
+script = Latn
+status = unmeasured
+thousands = ,
+numbers = tpi
+
+[classes]
+V = a e i o u
+C = b c d f g h j k l m n ŋ p q r s t v w x y z
+LV = ɑː ɛː iː ɔː uː
+
+[map]
+a > ɑ
+aa > ɑː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+b > b
+gh > ɣ
+k > k
+kk > kː
+l > l
+ll > lː
+m > m
+mm > mː
+n > n
+nn > nː
+ng > ŋ
+p > p
+pp > pː
+r > ɾ
+rr > ɾː
+s > s
+ss > sː
+t > t
+tt > tː
+v > β
+- > 0
+// letters that occur only in names and loanwords
+c > k
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+q > k
+w > w
+x > ks
+y > j
+z > z
+
+[stress]
+mono = no
+final {LV}
+penult
+
+[num]
+%card
+0: siro
+1: kateva
+2: ghalua
+3: kotolu
+4: ghaata
+5: ghalima
+6: ghaonomo
+7: ghaitu
+8: ghaoalu
+9: ghasio
+10: kasangaulu[ >>]
+20: ghaluengaulu[ >>]
+30: kotolungaulu[ >>]
+40: ghaatingaulu[ >>]
+50: ghalimangaulu[ >>]
+60: ghaonomongaulu[ >>]
+70: ghaitungaulu[ >>]
+80: ghaoalungaulu[ >>]
+90: ghasiongaulu[ >>]
+100: << ai[ >>]
+1000: kateva airare
+1001: =%none=
+2000: ghalua airare
+2001: =%none=
+
+[letters]
+// the English names of the letters, the language of the schools
+a = ei
+b = bi
+c = si
+d = di
+e = i
+f = ɛf
+g = d͡ʒi
+h = eit͡ʃ
+i = ai
+j = d͡ʒei
+k = kei
+l = ɛl
+m = ɛm
+n = ɛn
+o = ou
+p = pi
+q = kiu
+r = a
+s = ɛs
+t = ti
+u = iu
+v = vi
+w = dabuliu
+x = ɛks
+y = wai
+z = zɛt

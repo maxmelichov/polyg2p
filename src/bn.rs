@@ -33,8 +33,12 @@ const FINITE_OR_PARTICIPLE: [&str; 13] = ["করে", "বলে", "ধরে",
 /// question particle, else the participle (কাজ করে বাড়ি যায় koɾe; কাজ করে। kɔɾe). A word on its own is the finite form.
 pub fn join(outs: &mut [Out]) {
     for i in 0..outs.len() {
-        let w = outs[i].src.replace("ড\u{09BC}", "\u{09DC}");
-        if !FINITE_OR_PARTICIPLE.iter().any(|v| v.replace("ড\u{09BC}", "\u{09DC}") == w) {
+        // (ড় is one character or two)
+        let same = |v: &str| {
+            let one = |s: &str| if s.contains("ড\u{09BC}") { s.replace("ড\u{09BC}", "\u{09DC}") } else { s.to_string() };
+            v.chars().next() == outs[i].src.chars().next() && one(v) == one(&outs[i].src)
+        };
+        if !outs[i].src.ends_with('ে') || !FINITE_OR_PARTICIPLE.iter().any(|v| same(v)) {
             continue;
         }
         let finite = outs[i].pause_after || !outs[i].punct.is_empty() || outs.get(i + 1).is_none_or(|n| matches!(n.src.as_str(), "না" | "নাকি" | "কি" | "তো" | "কেন"));
@@ -185,8 +189,17 @@ fn letters(w: &str) -> (Vec<char>, Vec<bool>) {
 }
 
 /// Native stems whose স is ʃ. The source writes s in some of their most frequent words (সময়, সে, সদস্য, সমস্যা) and ʃ in
-/// nearly all their relatives (সম-: 362 of 379), as Wiktionary does everywhere; s stays in loans (সিস্টেম, সালফার).
-const NATIVE_S: [&str; 18] = ["সম", "সং", "সন্ধ", "সন্ত", "সন্দ", "সত", "সব", "সর্ব", "সকাল", "সকল", "সদর", "সদস্য", "সঙ্গ", "সাধ", "সাথ", "সুন্দ", "সূর্য", "সেখান"];
+/// nearly all their relatives (সম-: 362 of 379; সরকারী but সরকার, সরকারি), as Wiktionary does everywhere; s stays in loans (সিস্টেম, সালফার).
+/// The first two rows: native words the tagger reads with s in one form and ʃ in the others (সাংবাদিক, সপ্তাহে, সোনা, সৌন্দর্য; শোউন্‌দোর্‌জো in the
+/// school list of docs/results/bn.md).
+const NATIVE_S: [&str; 45] = [
+    "সপ্ত", "সাংব", "সারাদ", "সোনা", "সুনাম", "সৌন্দ", "সৌজন্য", "সৌম্য", "সাম্প্র", "সন্ন", "সহ্য", "সহবাস", "সাশ্র", "সৈনিক", "সুবর্ণ", "সুপারিশ", "সাভার", "সাজা",
+    "সার্থক", "সেহেতু", "সি\u{09DC}ি", "সি\u{09DC}ী", "সুব্রত", "সুলভ", "সুদূর", "সাতান",
+    "সম", "সরকার", "সং", "সন্ধ", "সন্ত", "সন্দ", "সত", "সব", "সর্ব", "সকাল", "সকল", "সদর", "সদস্য", "সঙ্গ", "সাধ", "সাথ", "সুন্দ", "সূর্য", "সেখান",
+];
+
+/// The same inside a word, after another word or a prefix (একসাথে, এসময়, অসংখ্য, আত্মসমর্পণ, মানবসম্পদ); not মিসকল.
+const NATIVE_S_INSIDE: [&str; 9] = ["সম\u{09DF}", "সমর্প", "সংখ্য", "সাথে", "সকল", "সহা\u{09DF}", "সন্ত", "সম্ম", "সম্প"];
 
 /// Frequent words the source reads against the standard pronunciation, or by the rarer of two readings (হলে "if it is",
 /// not "in the hall").
@@ -200,12 +213,221 @@ fn frequent(w: &str) -> Option<&'static str> {
         "হন" => "hɔn",
         "একই" => "ækoj",
         "নিশ্চিত" => "niʃtʃito",
+        "ব্যতীত" => "betito", // NCTB grammar: ব্যতীত [বেতিতো]
         _ => return None,
     })
 }
 
+/// Forms of verbs in -এ- that have æ: present tense, and গেছ- গেল- (দেয় দ্যায়্, দেন দ্যান্, গেছে গ্যাছে, গেল and গেলো গ্যালো, গেলেন গ্যালেন্, দেখো দ্যাখো, ফেলেন ফ্যালেন্; খেলা খ্যালা).
+/// bn.wikipedia.org, বাংলা ধ্বনিতত্ত্ব, section on vowel change. খেলেন, খেলো, দেখে, ফেলে are also forms with e and are left as they are.
+const OPEN_E: [&str; 14] = ["দে\u{09DF}", "নে\u{09DF}", "দেন", "নেন", "গেছ", "গেছে", "গেছেন", "গেলো", "গেলেন", "ফেলেন", "বেচেন", "খেলা", "খেলার", "খেলা\u{09DF}"];
+
 fn native_s(w: &str) -> bool {
     matches!(w, "সে" | "সেই" | "সাত") || (NATIVE_S.iter().any(|p| w.starts_with(p)) && !w.starts_with("সমার"))
+}
+
+/// Loans whose first vowel stays ɔ before the letters that raise it in Bengali words (হল্যান্ড, কম্যান্ডার, ফর্মুলা).
+const LOANS: [&str; 12] = ["র\u{09DF}্য", "হল্য", "কম্য", "স্ক\u{09DF}্য", "কম্প্য", "মর্গ্য", "টম্য", "কম্ব্য", "ফর্ম", "ডকু", "পপু", "কম্পু"];
+
+/// Stems whose first অ is o: before i of the next syllable (rule 1 of the source; loans like কমিটি keep ɔ, so the stems are named),
+/// the ra-phala words of rule 8, and the words it lists apart (মন্দ মন্ত্র নখ মঙ্গল ব্রহ্ম, মন্বন্তর ধন্বন্তরি অন্বেষণ).
+const RAISED: [&str; 38] = [
+    "সরু", "জঙ্গি", "জঙ্গী", "জয়ী", "কতিপ", "ফণী", "ফড়ি", "ছড়ি", "চড়ি", "গড়ি", "রঙ্গি", "রঙ্গী", "রক্তি", "ধর্মী", "কনিষ্ঠ", "বঙ্গী", "স্থলী",
+    "ক্রম", "শ্রম", "শ্রব", "ভ্রম", "ভ্রষ্ট", "ব্রত", "ব্রজ", "গ্রহ", "ত্রস্ত", "মন্দ", "মন্ত্র", "নখ", "মঙ্গল", "ব্রহ্ম", "মন্ব", "ধন্ব", "অন্বেষ",
+    "অক্ষর", "অক্ষি", "অগ্নি", "অধ্য",
+];
+
+fn is_cons(c: char) -> bool {
+    matches!(c, 'ক'..='হ' | '\u{09DC}' | '\u{09DD}' | '\u{09DF}' | 'ৎ')
+}
+
+/// The first অ of a word is o before ু ূ ৃ of the next syllable, before a ya-phala, ক্ষ and জ্ঞ, and in some words of their own; a
+/// negative অ- and the prefix স- keep ɔ. R. Tagore, "বাংলা উচ্চারণ" (rabindra-rachanabali.nltr.org/print/6712 and 6690); the school
+/// grammar of Bangladesh has the same rules (পক্ষ পোক্‌খো, বন্যা বোন্‌না, মর্যাদা মোর্‌জাদা).
+fn raised(w: &str, l: &[char]) -> bool {
+    if RAISED.iter().any(|p| w.starts_with(p)) || w == "অক্ষ" {
+        return true;
+    }
+    // two letters before ন ণ (rule 6), with their endings
+    let stem = ["ের", "কে", "টা", "টি", "ে"].iter().find_map(|e| w.strip_suffix(e)).unwrap_or(w);
+    if ["বন", "ধন", "জন", "মন", "পণ", "ক্ষণ"].contains(&stem) {
+        return true;
+    }
+    if l[0] == 'অ' {
+        return ["অদ্য", "অত্য", "অন্য", "অভ্য"].iter().any(|p| w.starts_with(p));
+    }
+    if !is_cons(l[0]) || LOANS.iter().any(|p| w.starts_with(p)) {
+        return false;
+    }
+    let cluster = |mut i: usize| {
+        while l.get(i + 1) == Some(&'্') && l.get(i + 2).is_some_and(|c| is_cons(*c)) {
+            i += 2;
+        }
+        i
+    };
+    let a = cluster(0) + 1; // the first letter of the second syllable
+    if !l.get(a).is_some_and(|c| is_cons(*c)) {
+        return false;
+    }
+    let b = cluster(a);
+    if b > a && l[b] == 'য' {
+        return true;
+    }
+    let ksha = l[a..].starts_with(&['ক', '্', 'ষ']) || l[a..].starts_with(&['জ', '্', 'ঞ']);
+    let sign = matches!(l.get(b + 1), Some('ু' | 'ূ' | 'ৃ')) || l[b + 1..].starts_with(&['ি', '\u{09DF}', 'ে']);
+    l[0] != 'স' && (ksha || sign)
+}
+
+/// The conjuncts the tagger misreads (its dictionary has few of them), as the school grammar reads them: হ্ম হ্ন হ্ণ হ্ল have the h last (ব্রাহ্মণ
+/// ব্রাম্‌হোন্, চিহ্ন চিন্‌হো, আহ্লাদ আল্‌হাদ), হ্ব is a vowel and bʰ (আহ্বান আওভান্, জিহ্বা জিউ্ভা), ক্ব দ্ম and দ্ব of বিদ্বান are doubled (পক্ব পক্‌কো,
+/// পদ্ম পদ্‌দো), জ্ঞান has æ (বিজ্ঞান বিগ্‌গ্যান্), শ্র শ্ল have s (শ্রমিক স্রোমিক), an অ before র্য is o (সৌন্দর্য শোউন্‌দোর্‌জো), and ঃ doubles the next consonant
+/// (অতঃপর অতোপ্‌পর্). Sources in docs/results/bn.md.
+fn conjuncts(w: &str, l: &[char], ph: &mut [String]) {
+    let n = l.len();
+    let vow = |s: &str| s.char_indices().find(|(_, c)| lettag::is_vowel(*c)).map_or(String::new(), |(k, _)| s[k..].to_string());
+    // the vowel after a conjunct whose last letter is k: what the tagger read, and never nothing unless a sign follows
+    let after = |ph: &[String], k: usize| {
+        let v = vow(&ph[k]);
+        let sign = l.get(k + 1).is_some_and(|c| !is_cons(*c));
+        if v.is_empty() && !sign { "o".to_string() } else { v }
+    };
+    for i in 0..n {
+        if l[i] == 'ঃ' && i > 0 && l.get(i + 1).is_some_and(|c| is_cons(*c)) && l.get(i + 2) != Some(&'্') {
+            let next = ph[i + 1].clone();
+            let c: String = next.chars().take_while(|c| !lettag::is_vowel(*c)).collect();
+            let first = c.chars().next();
+            let doubled = c.chars().filter(|x| Some(*x) == first).count() > 1 || ph[i].chars().last().is_some_and(|x| !lettag::is_vowel(x));
+            if !doubled {
+                ph[i].extend(first);
+            }
+            if i + 2 == n {
+                ph[i + 1] = c + &after(ph, i + 1); // দুঃখ
+            }
+        }
+        if i + 2 >= n || l[i + 1] != '্' {
+            continue;
+        }
+        let v = after(ph, i + 2);
+        let free = i > 0 && l[i - 1] != '্';
+        let pair = match (l[i], l[i + 2]) {
+            ('হ', 'ম') if i > 0 => ("m", "h"),
+            ('হ', 'ন' | 'ণ') if i > 0 => ("n", "h"),
+            ('হ', 'ল') if i > 0 => ("l", "h"),
+            ('হ', 'ব') if i > 0 => (if l[i - 1] == 'ি' { "u" } else { "o" }, "bʰ"),
+            ('ক', 'ব') if free => ("k", "k"),
+            ('দ', 'ম') if free => ("d", "d"),
+            ('দ', 'ব') if w.starts_with("বিদ্ব") && i == 2 || w.starts_with("অদ্বি") || w.starts_with("অদ্বৈ") => ("d", "d"),
+            // নিজস্ব, রাজস্ব: the letter before keeps its vowel and the conjunct is doubled (not in compounds, উদাহরণস্বরূপ)
+            ('স', 'ব') if free && is_cons(l[i - 1]) && vow(&ph[i - 1]).is_empty() && matches!(l[i + 3..], [] | ['ে'] | ['ে', 'র'] | ['ক', 'ে'] | ['ত', 'া'] | ['ল', ..]) => {
+                ph[i - 1].push('o');
+                ("ʃ", "ʃ")
+            }
+            _ => ("", ""),
+        };
+        if !pair.0.is_empty() {
+            ph[i] = pair.0.to_string();
+            ph[i + 1].clear();
+            ph[i + 2] = format!("{}{v}", pair.1);
+            // the h of চিহ্নিত may stand with the vowel sign
+            if let Some(rest) = ph.get(i + 3).and_then(|p| p.strip_prefix('h')).map(str::to_string) {
+                ph[i + 3] = rest;
+            }
+            continue;
+        }
+        match (l[i], l[i + 2]) {
+            ('শ', 'র' | 'ল') => ph[i] = ph[i].replace('ʃ', "s"),
+            ('জ', 'ঞ') if i > 0 && l[i + 3..].starts_with(&['া', 'ন']) => ph[i + 3] = ph[i + 3].replace('a', "æ"),
+            // the root of খ্যাতি keeps its æ after a prefix (বিখ্যাত like প্রখ্যাত)
+            ('খ', 'য') if i > 0 && l[i + 3..].starts_with(&['া', 'ত']) => ph[i + 3] = ph[i + 3].replace('a', "æ"),
+            ('র', 'য') if i > 0 => {
+                if l[i - 1] != 'অ' {
+                    ph[i - 1] = ph[i - 1].replace('ɔ', "o");
+                }
+                // বিপর্যয়: the vowel before a last য় is read
+                if vow(&ph[i + 2]).is_empty() && l[i + 3..] == ['\u{09DF}'] {
+                    ph[i + 2].push('ɔ');
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Readings the tagger picks although the spelling rules them out: an inherent vowel read as a, ɔ at the end of a longer word, ৌ without its u,
+/// a syllable left without a vowel. অ after the first letter is mostly ও, always at the end of a word
+/// (ছিলো, রুক্‌খো), and so is অ with a ra-phala (শ্রোম্): bn.wikipedia.org, বাংলা ধ্বনিতত্ত্ব, section on vowel change.
+fn impossible(l: &[char], ph: &mut [String]) {
+    let n = l.len();
+    let vowel = |s: &str| s.contains(lettag::is_vowel);
+    let bare = |i: usize| is_cons(l[i]) && l[i] != 'ৎ' && l.get(i + 1).is_none_or(|c| is_cons(*c) || matches!(c, 'ং' | 'ঃ'));
+    // a nasal and the stop of its own place: no syllable begins with them
+    let nasal = |i: usize| {
+        l.get(i + 1) == Some(&'্')
+            && l.get(i + 2).is_some_and(|c| match l[i] {
+                'ঙ' => ('ক'..='ঘ').contains(c),
+                'ঞ' => ('চ'..='ঝ').contains(c),
+                'ণ' => ('ট'..='ঢ').contains(c),
+                'ন' => ('ত'..='ধ').contains(c),
+                'ম' => ('প'..='ভ').contains(c),
+                _ => false,
+            })
+    };
+    // the last অ of a word of two syllables or more (যুদ্ধ, উগ্র, দৃঢ়)
+    let vowels = ph.iter().flat_map(|p| p.chars()).filter(|c| lettag::is_vowel(*c)).count();
+    if let Some(p) = ph.iter_mut().rev().find(|p| !p.is_empty()).filter(|p| vowels > 1 && p.ends_with('ɔ')) {
+        p.pop();
+        p.push('o');
+    }
+    // some words of the dictionary are stored whole, not letter by letter
+    if ph[1..].iter().all(|p| p.is_empty()) {
+        return;
+    }
+    // ওই is oj (ওইখানে), উই- wi
+    if l.starts_with(&['ও', 'ই']) && l.get(2).is_none_or(|c| is_cons(*c)) {
+        ph[0] = "o".into();
+        ph[1] = "j".into();
+    }
+    for i in 0..n {
+        // অ্যা inside a word (হোয়াটসঅ্যাপ)
+        if l[i..].starts_with(&['অ', '্', 'য', 'া']) {
+            for p in &mut ph[i..i + 3] {
+                p.clear();
+            }
+            ph[i + 3] = "æ".into();
+            if i > 0 && is_cons(l[i - 1]) {
+                ph[i - 1] = ph[i - 1].trim_end_matches(['o', 'ɔ']).into();
+            }
+        }
+        if l[i] == 'ৌ' && !ph[i].contains('u') && ph.get(i + 1).is_none_or(|p| !p.starts_with(['u', 'w'])) {
+            ph[i] = "ou".into();
+        }
+        if l[i] == 'অ' && l.get(i + 1).is_some_and(|c| is_cons(*c)) || bare(i) && !matches!(l[i], 'য' | '\u{09DF}') {
+            ph[i] = ph[i].replace('a', if i > 0 && i + 1 == n { "" } else { "ɔ" }); // রসুল, অগ্রপথিক
+        }
+        if !bare(i) || i == 0 || i + 1 == n {
+            continue;
+        }
+        let before = l[i - 1];
+        let first = i < 2 || before != '্' || !vowel(&ph[i - 2]) && !vowel(&ph[i - 1]); // the vowel may stand with the first letter of a conjunct
+        if l[i] == '\u{09DF}' {
+            // নিয়তি nioti, প্রিয়তম, দ্বিতীয়ত; জয়ন্ত, ভয়ঙ্কর, বয়স্ক
+            if matches!(before, 'ি' | 'ী') {
+                ph[i] = ph[i].replace('j', "");
+                if !vowel(&ph[i]) && !ph[i - 1].ends_with(['o', 'ɔ']) {
+                    ph[i].push('o');
+                }
+            } else if is_cons(before) && (nasal(i + 1) || l[i + 1] == 'ং' || l[i + 1..].starts_with(&['স', '্', 'ক'])) && !ph[i].contains(['o', 'ɔ']) {
+                ph[i] = "jo".into();
+                if !vowel(&ph[i - 1]) {
+                    ph[i - 1].push('ɔ');
+                }
+            }
+        } else if first && !vowel(&ph[i]) && nasal(i + 1) {
+            ph[i].push('ɔ'); // অন্তরঙ্গ, আরম্ভ
+        } else if first && !vowel(&ph[i]) && l[i] == 'র' && before == '্' && i > 1 && l[i - 2] != 'র' && is_cons(l[i + 1]) {
+            ph[i].push('o'); // আশ্রমে, পথভ্রষ্ট
+        }
+    }
 }
 
 /// One word: the tagger's reading, or the rules for a word with a letter the tagger does not know.
@@ -216,11 +438,27 @@ pub fn word(lw: &str) -> String {
     }
     let spelled = ls.iter().collect::<String>();
     let Some(ph) = tagger().read(&spelled) else { return rules(lw) };
+    let mut ph: Vec<String> = ph.iter().map(|p| p.to_string()).collect();
+    conjuncts(&spelled, &ls, &mut ph);
+    impossible(&ls, &mut ph);
+    if raised(&spelled, &ls) {
+        if let Some(p) = ph.iter_mut().find(|p| p.chars().any(lettag::is_vowel)) {
+            if let Some(k) = p.find(lettag::is_vowel).filter(|k| p[*k..].starts_with('ɔ')) {
+                p.replace_range(k..k + 'ɔ'.len_utf8(), "o");
+            }
+        }
+    }
+    if OPEN_E.contains(&spelled.as_str()) {
+        if let Some(p) = ph.iter_mut().find(|p| p.contains(lettag::is_vowel)) {
+            *p = p.replacen('e', "æ", 1);
+        }
+    }
     if let Some(fixed) = frequent(&spelled) {
         return indic::mark_stress(fixed);
     }
     // how many letters from the start read স as ʃ
     let native = if spelled.starts_with("সদস্য") { 3 } else { native_s(&spelled) as usize };
+    let inside = |i: usize| i > 0 && !spelled.starts_with("মিস") && NATIVE_S_INSIDE.iter().any(|s| ls[i..].iter().copied().take(s.chars().count()).eq(s.chars()));
     let mut out = String::with_capacity(lw.len() + 4);
     for (i, ((p, c), n)) in ph.iter().zip(&ls).zip(&nasal).enumerate() {
         // the source writes ড় ঢ় as r
@@ -230,7 +468,7 @@ pub fn word(lw: &str) -> String {
             // বিষয় keeps its ɔ before every ending (বিষয়ে biʃɔe, বিষয়টি)
             'ষ' if i == 2 && spelled.starts_with("বিষ\u{09DF}") => out.push_str("ʃɔ"),
             'ষ' => out.push_str(&p.replace('s', "ʃ")),
-            'স' if i < native => out.push_str(&p.replace('s', "ʃ")),
+            'স' if i < native || inside(i) => out.push_str(&p.replace('s', "ʃ")),
             _ => out.push_str(p),
         }
         // and leaves out nasal vowels: the tilde of a chandrabindu goes on the vowel before it
@@ -310,18 +548,35 @@ fn rules(lw: &str) -> String {
                             }
                             segs.push(c("kʰ"));
                             i += 3;
+                            // a ya-phala after the cluster is silent (লক্ষ্য lokkʰo)
+                            if u.get(i) == Some(&U::Vir) && matches!(u.get(i + 1), Some(U::C { off: 0x2F, nukta: false })) {
+                                i += 2;
+                            }
                             continue;
                         }
+                        // জ্ঞ: one ɡ word-initially, ɡɡ inside; a following া is æ (জ্ঞান ɡæn, বিজ্ঞান biɡɡæn)
                         if *off == 0x1C && o2 == 0x1E {
-                            segs.push(c("ɡ"));
+                            if !segs.is_empty() {
+                                segs.push(c("ɡ"));
+                            }
                             segs.push(c("ɡ"));
                             i += 3;
+                            if matches!(u.get(i), Some(U::V(0x13E))) {
+                                segs.push(Seg { ph: "æ".into(), vowel: true, inh: false });
+                                i += 1;
+                            }
                             continue;
                         }
                         // ya-phala: the consonant doubles (word-initially it does not, and the vowel is æ)
                         if o2 == 0x2F && *off == 0x30 {
                             segs.push(c("ɾ"));
                             segs.push(c("ɟ"));
+                            i += 3;
+                            continue;
+                        }
+                        // after a cluster (স্থ্য, ন্ধ্যা) the ya-phala is silent: no doubling, া stays a
+                        if o2 == 0x2F && i >= 1 && u[i - 1] == U::Vir {
+                            segs.push(c(cons(*off, false)));
                             i += 3;
                             continue;
                         }
@@ -496,6 +751,33 @@ mod tests {
     }
 
     #[test]
+    fn school_grammar() {
+        // the pronunciations of the school grammar and of Tagore's rules (see raised, conjuncts)
+        for (w, e) in [
+            ("পক্ষ", "pˈokkʰo"), ("লক্ষ", "lˈokkʰo"), ("বক্তৃতা", "bˈoktɾita"), ("বন্যা", "bˈonna"), ("মর্যাদা", "mˈoɾɟada"), ("অধ্যক্ষ", "ˈoddʰokkʰo"), ("মন", "mˈon"),
+            ("পড়ুন", "pˈoɽun"), ("সৌন্দর্য", "ʃˈoundoɾɟo"), ("ব্রাহ্মণ", "bɾˈamhon"), ("চিহ্ন", "ʧˈinho"), ("চিহ্নিত", "ʧˈinhito"), ("আহ্বান", "ˈaobʰan"), ("জিহ্বা", "ɟˈiubʰa"), ("বিদ্বান", "bˈiddan"),
+            ("পদ্ম", "pˈɔddo"), ("বিজ্ঞান", "bˈiɡɡæn"), ("প্রতিজ্ঞা", "pɾˈotiɡɡa"), ("শ্রমিক", "sɾˈomik"), ("অতঃপর", "ˈɔtoppɔɾ"), ("দুঃখ", "dˈukkʰo"), ("নিজস্ব", "nˈiɟoʃʃo"),
+            // a negative অ-, the prefix স-, a য় after a ra-phala and loans keep ɔ
+            ("অক্ষম", "ˈɔkkʰɔm"), ("সক্ষম", "ʃˈɔkkʰom"), ("ক্রয়", "kɾˈɔj"), ("কমিটি", "kˈɔmiʈi"), ("হল্যান্ড", "hˈɔlænɖ"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    /// Readings the tagger gives and the spelling rules out (see `impossible`).
+    #[test]
+    fn impossible_readings() {
+        for (w, e) in [
+            ("ওই", "ˈoj"), ("ওইখানে", "ˈojkʰane"), ("যুদ্ধ", "ɟˈuddʰo"), ("উগ্র", "ˈuɡɾo"), ("নিয়তি", "nˈioti"), ("প্রিয়তম", "pɾˈiotɔm"), ("জয়ন্ত", "ɟˈɔjonto"), ("ভয়ঙ্কর", "bʰˈɔjoŋkɔɾ"),
+            ("আশ্রমে", "ˈasɾome"), ("গেছে", "ɡˈæʧʰe"), ("গেলো", "ɡˈælo"), ("বিখ্যাত", "bˈikkʰæto"), ("খেলা", "kʰˈæla"), ("দেখে", "dˈekʰe"), ("হোয়াটসঅ্যাপ", "hˈoaʈsæp"), ("সাংবাদিক", "ʃˈaŋbadik"), ("সোনা", "ʃˈona"), ("সিঁড়ি", "ʃˈi\u{303}ɽi"), ("একসাথে", "ˈækʃatʰe"),
+            // the first অ and a word of one syllable keep ɔ; loans keep their own first letters
+            ("স্ব", "ʃˈɔ"), ("উইকি", "wˈiki"), ("সিলেট", "sˈileʈ"), ("সালাম", "sˈalam"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
     fn hyphens() {
         assert_eq!(p("ধন-সম্পদ"), format!("{} {}", p("ধন"), p("সম্পদ")));
         // a suffix stays on its word
@@ -508,11 +790,20 @@ mod tests {
             ("হয়", "hˈɔj"),
             ("নয়", "nˈɔj"),
             ("সময়", "ʃˈɔmɔj"),
-            ("দেয়", "dˈej"),
+            ("দেয়", "dˈæj"),
             ("প্রিয়", "pɾˈio"),
             ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈoɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbohaɾ"), ("নিয়ে", "nˈie"), ("পাওয়া", "pˈawa"),
-            ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("অটল", "ˈɔʈol")] {
+            ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("সরকারী", "ʃˈoɾkaɾi"), ("অটল", "ˈɔʈol")] {
             assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    /// The letter rules (used for a word with a letter the tagger does not know): a ya-phala after a cluster is silent;
+    /// জ্ঞ is ɡ word-initially, ɡɡ inside, and makes a following া æ.
+    #[test]
+    fn letter_rules() {
+        for (w, e) in [("স্বাস্থ্য", "ʃˈastʰo"), ("সন্ধ্যা", "ʃˈɔndʰa"), ("দক্ষ্য", "dˈɔkkʰo"), ("জ্ঞান", "ɡˈæn"), ("বিজ্ঞান", "bˈiɡɡæn")] {
+            assert_eq!(crate::fold::fold(&super::rules(w)), e, "{w}");
         }
     }
 

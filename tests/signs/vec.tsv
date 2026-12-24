@@ -1,0 +1,18 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/vec.tsv; number words: data/rules/vec.rules)
+1	25%	vintisincue par sento	rows percent
+1	8%	oto par sento	rows percent
+1	3 & 5	tre e sincue	rows amp
+2	15/03/2026	cuìndeze de marso do miła vintisìe	rows date_order date_form months
+2	Date: 25/12	Date: vintisincue de dezenbre	rows date_order date_form months
+2	18/01	dizdoto de jenaro	rows date_order date_form months
+2	20/07/1998	vinti de lujo miłe novesento novantaoto	rows date_order date_form months
+4	3,5	tre vìrgoła sincue	rows decimal
+4	12,7	dódeze vìrgoła sete	rows decimal
+9	5M	sincue milioni	rows million_abbr
+9	3bn	tre miliardi	rows million_abbr
+9	5 €	sincue euro	rows eur
+9	20 €	vinti euro	rows eur
+10	50 v.C.	sincuanta vanti Cristo	rows abbr
+10	100 d.C.	sento daspò Cristo	rows abbr
+11	1 m²	ùno metro cuadrà	rows sq2
+11	5 m²	sincue metri cuadrài	rows sq2

@@ -4,7 +4,7 @@ Rule file `data/rules/dsb.rules`, no lexicon. Notation: `ɪ` ě, `ɨ` y and ó (
 before i ě j, `vʲ` soft w, `ɲ` ń nj, `ɕ ʑ tɕ` ś ź ć/tś, `ʃ ʒ tʃ` š ž č. Initial stress, secondary stress on the penult from
 four syllables on, `-ija` words stressed before the ending.
 
-Sources: Wikipedia "Lower Sorbian language", "Sorbian alphabet"; Omniglot (numerals).
+Sources: Wikipedia "Lower Sorbian language", "Sorbian alphabet"; German Wikipedia "Niedersorbische Sprache" (stress of loans: september, internat, kontrola); the table of numerals in Wikipedia "Lower Sorbian language".
 
 | WikiPron `dsb_latn_broad`, uniform | n | word acc broad / lang | PER broad / lang |
 |---|---|---|---|

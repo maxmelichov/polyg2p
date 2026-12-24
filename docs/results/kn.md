@@ -22,8 +22,7 @@ gemination spelled `ː` or doubled; vowel length is kept).
 
 The list is small (1 707 words) and the rules are close to a letter table, so the number is mostly a check
 that the table is right. No Kannada frequency list in wordfreq; no held-out split.
-Weak: final `ɐ` after a consonant is `ə` in some gold entries (merged by the collapse), `ಕ್ಷ` is `kʂ` in the
-gold and `kʂ` here.
+Weak: final `ɐ` after a consonant is `ə` in some gold entries (merged by the collapse).
 
 ## Scores are in-sample
 
@@ -42,3 +41,14 @@ standard references for the language and are covered by `numbers` unit tests; a 
 Native-script digits are converted to ASCII digits before tokenizing, and the sentence-final danda is read as a full stop.
 
 `LETTERS` holds the English letter names as read in running text (ए बी सी style, spelled in the language's script and phonemized by its own rules), for acronyms.
+
+The ordinal ending written after a space (`15 ನೇ`) is read with the numeral, as `15ನೇ` is (2026-12-23). So are ರ and ರಲ್ಲಿ after a space. Before
+the case endings ರ, ರಲ್ಲಿ, ರಿಂದ, ರವರೆಗೆ, ಕ್ಕೆ the final u of the numeral drops (`5ರ` ಐದರ, `2010 ರಲ್ಲಿ` ...ಹತ್ತರಲ್ಲಿ) and ಸಾವಿರ, ಲಕ್ಷ take ದ, as in their genitive ಸಾವಿರದ (`2000ರಲ್ಲಿ` ಎರಡು ಸಾವಿರದಲ್ಲಿ).
+
+## 2026-12-23
+
+- `1,000 ನೇ`: the ordinal ending joins a grouped number, with or without a space.
+
+## 2026-12-23: faults of the text pass
+
+ರಂದು joins a number.

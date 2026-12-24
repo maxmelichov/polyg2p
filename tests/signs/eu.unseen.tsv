@@ -1,0 +1,10 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/eu.tsv; number words: data/rules/eu.rules)
+1	8%	ehuneko zortzi	rows percent
+1	25 ≥ 18	hogeita bost hau baino handiagoa edo berdina hemezortzi	rows ge
+1	25 ≤ 40	hogeita bost hau baino txikiagoa edo berdina berrogei	rows le
+1	−12 °C	minus hamabi Celsius gradu	rows minus degc
+2	2019-08-05	bi mila eta hemeretziko abuztuaren bosta	rows date_order date_form months
+2	10/12	urriaren hamabia	rows date_order date_form months
+4	8,3	zortzi koma hiru	rows decimal
+9	5 €	bost euro	rows eur
+10	25 K.a.	hogeita bost Kristo aurretik	rows abbr

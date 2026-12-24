@@ -4,6 +4,7 @@ Kept: vowel quality and the length of stressed vowels where the gold writes it. 
 doubled consonants, retroflexes (ʈ ɖ ɳ ɭ ʂ ɽ = r + consonant), r variants, a/ɑ, the reduced vowel against e/ɛ, v/ʋ, the sj and
 kj spellings, ʏ/y, short u/ʊ, the glide or vowel second element of the diphthongs, final -ig with or without ɡ."""
 import re
+import unicodedata
 
 PAIRS = [("¹", ""), ("²", ""), ("͡", ""), ("ˑ", ""), ("̩", ""), ("̯", ""), ("̂", ""), ("̌", ""), ("́", ""), ("̀", ""), ("ʰ", ""),
          ("ʉ̟", "ʉ"), ("ʏ", "y"), ("ə", "ɛ"), ("e", "ɛ"), ("a", "ɑ"), ("ɐ", "ɑ"), ("ɒ", "ɔ"), ("ɘ", "ɛ"),
@@ -13,6 +14,10 @@ VOW = "ɑɛæiɪoɔuʊʉyøœ"
 
 
 def collapse(s):
+    # the tone accents also on one code point (bûkːə, mòː)
+    s = unicodedata.normalize("NFC", re.sub("[\u0300\u0301\u0302\u030c]", "", unicodedata.normalize("NFD", s)))
+    # one r colours a whole cluster (først fœʂʈ is r + st)
+    s = re.sub("([ʂʈɖɳɭ])([ʂʈɖɳɭ]+)", lambda m: m[1] + m[2].translate(str.maketrans("ʂʈɖɳɭ", "stdnl")), s)
     for a, b in PAIRS:
         s = s.replace(a, b)
     s = s.replace("rrt", "rt").replace("rrd", "rd").replace("rrn", "rn").replace("rrl", "rl").replace("rʃ", "ʃ").replace("rs", "ʃ")

@@ -1,0 +1,36 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+pm	plus minus		CLDR 50 common/annotations/gd.xml
+ge	nas motha no co-ionnann		CLDR 50 common/annotations/gd.xml
+le	nas lugha no co-ionnann		CLDR 50 common/annotations/gd.xml
+gt	nas motha na		CLDR 50 common/annotations/gd.xml
+lt	nas lugha na	as gt; CLDR has lost the na	corrected: misprint; CLDR 50 common/annotations/gd.xml
+ne	neo-ionnann		CLDR 50 common/annotations/gd.xml
+approx	mu	before a number; CLDR cha mhòr co-ionnann names the sign	ordinary usage
+times	iomadaich	name of the operation	CLDR 50 common/annotations/gd.xml
+div	roinn	name of the operation	CLDR 50 common/annotations/gd.xml
+eq	co-ionann ri	CLDR: co-ionnann	data/rules/gd.rules
+plus	agus	CLDR: plus	data/rules/gd.rules
+minus	mionas	CLDR: minus	data/rules/gd.rules
+hash	àireamh		CLDR 50 common/annotations/gd.xml
+percent	às a' cheud	CLDR: sa cheud	data/rules/gd.rules
+permille	sa mhìle		CLDR 50 common/main/gd.xml
+degc	cheum Celsius|cheum Celsius|ceuman Celsius|ceum Celsius	forms: one|two|few|other	CLDR 50 common/main/gd.xml
+degf	cheum Fahrenheit|cheum Fahrenheit|ceuman Fahrenheit|ceum Fahrenheit	forms: one|two|few|other	CLDR 50 common/main/gd.xml
+deg	cheum|cheum|ceuman|ceum	forms: one|two|few|other	CLDR 50 common/main/gd.xml; data/rules/gd.rules
+at	aig		CLDR 50 common/annotations/gd.xml; data/rules/gd.rules
+amp	agus		CLDR 50 common/main/gd.xml; data/rules/gd.rules
+slash	slais		CLDR 50 common/annotations/gd.xml
+underscore	fo-loidhne		CLDR 50 common/annotations/gd.xml
+dot	puing		CLDR 50 common/annotations/gd.xml
+sq2	mheatair ceàrnagach|mheatair ceàrnagach|meatairean ceàrnagach|meatair ceàrnagach	forms: one|two|few|other	CLDR 50 common/main/gd.xml
+cube	mheatair ciùbach|mheatair ciùbach|meatairean ciùbach|meatair ciùbach	forms: one|two|few|other	CLDR 50 common/main/gd.xml
+decimal	puing		data/rules/gd.rules
+date_order	dmy		CLDR 50 common/main/gd.xml
+date_form	{day_ord} {month}[ {year}]	the day as an ordinal (CLDR d + mh); the file has no ordinals: the day is said as the plain number	corrected: order and endings; CLDR 50 common/main/gd.xml
+months	dhen Fhaoilleach;dhen Ghearran;dhen Mhàrt;dhen Ghiblean;dhen Chèitean;dhen Ògmhios;dhen Iuchar;dhen Lùnastal;dhen t-Sultain;dhen Dàmhair;dhen t-Samhain;dhen Dùbhlachd		CLDR 50 common/main/gd.xml
+weekdays	DiL|Lu=DiLuain;DiM|Mà=DiMàirt;DiC|Ci=DiCiadain;Dia|Da=DiarDaoin;Dih|hA=DihAoine;DiS|Sa=DiSathairne;DiD|Dò=DiDòmhnaich		CLDR 50 common/main/gd.xml
+duration_form	{h} uair a thìde {m} mionaid	hour forms: one|two|few|other uair a thìde|uair a thìde|uairean a thìde|uair a thìde; minute forms: one|two|few|other mhionaid|mhionaid|mionaidean|mionaid	CLDR 50 common/main/gd.xml
+million_abbr	bn=bhillean|bhillean|billeanan|billean;B=bhillean|bhillean|billeanan|billean;M=mhillean|mhillean|milleanan|millean	forms: one|two|few|other	CLDR 50 common/main/gd.xml
+usd	dolair	CLDR: dholar nan Stàitean Aonaichte|dolaran nan Stàitean Aonaichte|dolar nan Stàitean Aonaichte	data/rules/gd.rules
+eur	iùro	CLDR: Eòrothan	data/rules/gd.rules
+gbp	not	CLDR: phunnd Sasannach|phunnd Sasannach|puinnd Shasannach|punnd Sasannach	data/rules/gd.rules

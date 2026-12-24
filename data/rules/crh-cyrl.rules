@@ -4,7 +4,7 @@
 name = Crimean Tatar (Cyrillic)
 alias = crh-cyrl-ua crh-ru
 script = Cyrl
-status = unmeasured
+status = indicative
 include = crh
 decimal = бутюн
 minus = минус

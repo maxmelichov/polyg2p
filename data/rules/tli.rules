@@ -3,8 +3,9 @@
 // aa ee oo ei the long [aː iː uː eː]. Acute = high tone, no mark = low. The Canadian letters are read too (khʼ xh gh, and
 // á â à = short high, long high, long low), but there a single plain letter e i u stays short.
 // Stops at the end of a word are written with t k ḵ and said without aspiration; y̱ (ÿ) is [ɰ].
-// Sources: Wikipedia "Tlingit language" (final stops after Maddieson, Smith & Bessell 2001). Numbers: Omniglot and
-// languagesandnumbers.com, published to 999; thousands are counted in hundreds here.
+// Sources: Wikipedia "Tlingit language" (final stops after Maddieson, Smith & Bessell 2001). Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tlingit"
+// (J. Crippen): the newer way of counting, by tens (30 násʼk jinkaat); 40 to 90 follow 30. Older speakers count by twenties
+// (40 déix̱ ḵáa, 50 déix̱ ḵáa ḵa jinkaat). Spelling: Wiktionary; 0 is "no, not".
 name = Tlingit
 script = Latn
 thousands = ,
@@ -13,7 +14,7 @@ status = indicative
 apostrophe = ʼ
 
 [classes]
-V = ʌ ɪ ʊ ɛ aː iː uː eː o
+V = ʌ ɪ ʊ ɛ aː ɒː iː uː eː o
 C = t tʰ tʼ t͡s t͡sʰ t͡sʼ t͡ɬ t͡ɬʰ t͡ɬʼ t͡ʃ t͡ʃʰ t͡ʃʼ k kʰ kʼ kʷ kʷʰ kʷʼ q qʰ qʼ qʷ qʷʰ qʷʼ ʔ s sʼ ɬ ɬʼ ʃ x xʼ xʷ xʷʼ χ χʼ χʷ χʷʼ h m n l j w ɰ p b
 T = ˥ ˩
 CH = tʰ t͡sʰ t͡ɬʰ t͡ʃʰ kʰ kʷʰ qʰ qʷʰ
@@ -125,6 +126,8 @@ z > s
 
 [post]
 0 > ʔ / #_{V}
+// aa is said back after the uvular consonants (French Wikipedia "Tlingit (langue)")
+aː > ɒː / (q|qʰ|qʼ|qʷ|qʷʰ|qʷʼ|χ|χʼ|χʷ|χʷʼ)_
 {CH} > {CP} / _#
 
 [stress]
@@ -144,13 +147,14 @@ none
 4: daaxʼoon
 5: keijín
 6: tleidooshú
-7: dax̱adooshú
+7: dax̱ʔadooshú
 8: nasʼgadooshú
 9: gooshúḵ
 10: jinkaat[ ḵa >>]
 20: tleiḵáa[ ḵa >>]
 30: << jinkaat[ ḵa >>]
 100/100: << hándit[ ḵa >>]
+1000/1000: << táawsan[ ḵa >>]
 
 [symbols]
 & = ḵa

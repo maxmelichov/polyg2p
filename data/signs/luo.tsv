@@ -1,0 +1,10 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	gi		data/rules/luo.rules
+amp	gi		data/rules/luo.rules
+date_order	dmy		CLDR 50 common/main/luo.xml
+date_form	{d} {month}[ {year}]		CLDR 50 common/main/luo.xml
+months	Dwe mar Achiel;Dwe mar Ariyo;Dwe mar Adek;Dwe mar Ang’wen;Dwe mar Abich;Dwe mar Auchiel;Dwe mar Abiriyo;Dwe mar Aboro;Dwe mar Ochiko;Dwe mar Apar;Dwe mar Apar gi achiel;Dwe mar Apar gi ariyo		corrected: misprint; CLDR 50 common/main/luo.xml
+weekdays	WUT=Wuok Tich;TAR=Tich Ariyo;TAD=Tich Adek;TAN=Tich Ang’wen;TAB=Tich Abich;NGS=Ngeso;JMP=Jumapil		CLDR 50 common/main/luo.xml
+usd	Dola		CLDR 50 common/main/luo.xml
+eur	Yuro		CLDR 50 common/main/luo.xml
+gbp	Pauni mar Uingereza		CLDR 50 common/main/luo.xml

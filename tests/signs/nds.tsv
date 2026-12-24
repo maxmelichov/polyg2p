@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/nds.tsv; number words: data/rules/nds.rules)
+1	7 + 8 = 15	söven plus acht is föffteihn	rows plus eq
+1	25%	fief un twintig Perzent	rows percent
+1	50%	föfftig Perzent	rows percent
+1	3 & 5	dree un fief	rows amp
+4	3,5	dree komma fief	rows decimal
+4	12,7	twölf komma söven	rows decimal
+9	5 €	fief Euro	rows eur
+9	20 €	twintig Euro	rows eur

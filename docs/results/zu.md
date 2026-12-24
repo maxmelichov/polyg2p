@@ -1,7 +1,7 @@
 # Zulu (`zu`)
 
 Rules only (`src/zu.rs`), no lexicon or model. espeak-ng has no Zulu voice, so there is no espeak baseline. Symbols are
-IPA from the project vocabulary (clicks `ǀ ǃ ǁ`, implosives `ɓ ɠ`, laterals `ɬ ɮ`, aspiration `ʰ`, breathy `ʱ`).
+IPA (clicks `ǀ ǃ ǁ`, implosives `ɓ ɠ`, laterals `ɬ ɮ`, aspiration `ʰ`, breathy `ʱ`).
 
 ## What is not predicted
 
@@ -43,3 +43,20 @@ marks, `ɠ`/`k`, `ɦ`/`h`, `ɛ ɔ`/`e o`, the place of a nasal, the stop between
 | test, 3,084 words, scored once | 99.90%, PER 0.01% | 99.90%, PER 0.01% |
 
 `hh` is `ɦ` (`ihhashi`), was `h`. Clock times, `-5`, `5–10 kg`, thousands and units (`5 km`, `120 km/h`) are read; so are `Mnu. uMnu. Nks. Nkk. Dkt. njll.`.
+
+## 2026-12-23: foreign names and acronyms
+
+Zulu syllables are open, (N)C(w)V (Wikipedia "Zulu language", Phonotactics), so `c q x` before another consonant or at the end of a word are no
+clicks: `Arctic` `ˈarktik`, `Iraq` `ˈirak`. In such names `ck` and a doubled consonant are one consonant (`Auckland`, `uMiller`), `y` with no vowel
+behind it is `i` (`Gypsy`), and `k` before a consonant is `k`. A `k` that comes from `c` or `ck` joins no digraph
+(`Clinton` `klˈinton`, `Auckland` `aˈukland`): loanwords have a plain `k` (same page, note 2). `cc` is `k`, `ks` before `e i y` (`Mecca` `mˈeka`). An acronym after a prefix is spelled: `i-NHK`, `iMS`, `Super-G`.
+
+## 2026-12-23: sources in the language itself
+
+A prefix joined to digits is one word: `angama-40` angamashumi amane, `ngele-11` ngeleshumi nanye, `we-1945` wenkulungwane ..., `ngu-30` ngamashumi amathathu; `R50` amarandi angamashumi amahlanu;
+abbreviations `Mnz. Nksz. Slz. Dkt.` and others: Umkhandlu WesiZulu KaZwelonke, "Ukuvamisa imithetho yokubhala nobhalomagama lwesiZulu", 2021, rules 6.1 and 19; number forms from the Department of Basic
+Education's isiZulu mathematics books, grades 2 and 3. The council writes Nks. for Nkosana; nkosazana is kept here. Dates (`ziyi-10 kuNhlolanja`) are not special. WikiPron development words unchanged (94.41%).
+
+## 2026-12-23: faults of the text pass
+
+A date with a prefix (`ka-15/03/2025`) has the name of the month. Capitals with a vowel are names and words (DAR ES SALAAM); letters are for those without one and for a short list of parties and unions (ANC, EFF, EAC).

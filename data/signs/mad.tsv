@@ -1,0 +1,9 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	padhâ sarèng	also sama dengan	mad.wikipedia.org, "Tambâ'ân": "3 ètambâ 2 padhâ sarèng 5"
+plus	ètambâ		mad.wikipedia.org, "Tambâ'ân": "3 ètambâ 2 padhâ sarèng 5"
+minus	korang		data/rules/mad.rules
+percent	persèn		data/rules/mad.rules
+amp	bân		data/rules/mad.rules
+decimal	koma		data/rules/mad.rules
+usd	dolar		data/rules/mad.rules
+eur	èuro		data/rules/mad.rules

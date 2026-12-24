@@ -1,0 +1,168 @@
+// Dendi (Benin, Niger), orthography of the Alphabet des langues nationales of Benin (CENALA).
+// Source: https://en.wikipedia.org/wiki/Dendi_language (consonants, vowels, alphabet; ´ ` ¯ mark tones).
+// c and j are the palatal stops c ɟ of the page. Double vowels are long. Tones are hardly ever written: ´ ˥, ` ˩, ¯ ˧, and the contour marks
+// ˆ ˥˩ and ˇ ˩˥ are read where they stand; nothing is guessed. The tilde is a nasal vowel, as in the other languages of Benin.
+// Numbers: J. Rowe in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dendi": tens, zɔnfɔ 100, zɔnhayinka 200, dubufɔ 1000, dubuhayinka 2000;
+// spelled as the ordinals 1 to 30 of the Universal Declaration of Human Rights (weicini hinkantɛ 12, waranka cini iyaakuntɛ 28). 300 and up follow the pattern of
+// 200; nna "and" between hundreds and the rest is put there as Zarma does with nda, the list has no such number.
+// 0 is read in French; this is our choice, no source for the language says so.
+name = Dendi
+alias = dendi dandawa ddn-bj
+script = Latn
+numbers = fr
+status = unmeasured
+
+[classes]
+V = a e ɛ i o ɔ u
+
+[pre]
+[ͻᴐ] > ɔ
+ε > ɛ
+á > a1
+é > e1
+í > i1
+ó > o1
+ú > u1
+à > a3
+è > e3
+ì > i3
+ò > o3
+ù > u3
+ā > a2
+ē > e2
+ī > i2
+ō > o2
+ū > u2
+â > a5
+ê > e5
+î > i5
+ô > o5
+û > u5
+ǎ > a4
+ě > e4
+ǐ > i4
+ǒ > o4
+ǔ > u4
+́ > 1
+̀ > 3
+̄ > 2
+̂ > 5
+̌ > 4
+
+[map]
+// one-character ũ õ with the acute
+ṹ > ũ˥
+ṍ > õ˥
+ṹũ > ũː˥
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+e > e
+ɛ > ɛ
+i > i
+o > o
+ɔ > ɔ
+u > u
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+ã > ã
+ẽ > ẽ
+ɛ̃ > ɛ̃
+ĩ > ĩ
+õ > õ
+ɔ̃ > ɔ̃
+ũ > ũ
+b > b
+c > c
+d > d
+ɖ > ɖ
+f > f
+g > ɡ
+gb > ɡ͡b
+h > h
+j > ɟ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+ny > ɲ
+ŋ > ŋ
+ŋw > ŋʷ
+ŋm > ŋ͡m
+p > p
+r > r
+s > s
+t > t
+v > v
+w > w
+y > j
+z > z
+// double consonants are long
+bb > bː
+dd > dː
+gg > ɡː
+kk > kː
+ll > lː
+mm > mː
+nn > nː
+rr > rː
+ss > sː
+tt > tː
+(’|'|-) > 0
+
+[stress]
+none
+
+[num]
+%card
+1: afɔ
+2: ahinka
+3: ahinza
+4: ataaci
+5: agu
+6: ayidu
+7: ayiye
+8: ayiyaaku
+9: ayiga
+10: awei
+11: weicini >%u>
+20: waranka[ cini >%u>]
+30: waranza[ cini >%u>]
+40: weitaaci[ cini >%u>]
+50: weigu[ cini >%u>]
+60: weidu[ cini >%u>]
+70: weihiye[ cini >%u>]
+80: waaku[ cini >%u>]
+90: weiga[ cini >%u>]
+100: zɔn<%h<[ nna >>]
+1000: dubu<%h<[ nna >>]
+10000/1000: dubu <<[ nna >>]
+%u
+1: fɔ
+2: hinka
+3: hinza
+4: taaci
+5: gu
+6: idu
+7: iye
+8: iyaaku
+9: ɛga
+%h
+1: fɔ
+2: hayinka
+3: hinza
+4: taaci
+5: gu
+6: idu
+7: iye
+8: iyaaku
+9: ɛga

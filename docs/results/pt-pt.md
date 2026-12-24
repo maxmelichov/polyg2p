@@ -54,3 +54,7 @@ was counted on Brazilian transcriptions of words from both parts.
 * `ele`-type homographs (almoço, jogo) follow `pt`.
 * No elision of `ɨ` or of final vowels before vowels in running text.
 * No second benchmark: running text was only checked for crashes and unread symbols.
+
+## 2026-12-23
+
+* ONG is spelled. Source: Ciberdúvidas, question 25109, after the dictionary of the Academia das Ciências. Brazilian `pt` keeps the word (manual of the Senate: "ongue").

@@ -14,8 +14,8 @@
 //!   cluster word list and the perfective endings do not apply and are not carried over.
 //! * `STEMS` keeps three stems whose `ɨ` stands next to a long consonant the script does not write.
 //!
-//! Gemination is not written in fidel and is not predicted: no sourced Tigrinya table exists, and none is
-//! guessed. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
+//! Gemination is not written in fidel. It is predicted for the forms of listed verb roots only ([`crate::eth_verbs`]);
+//! in nouns it is missing. `POLYG2P_TI_GEM=0` switches it off. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
 //! digits and Ethiopic numerals are read as Tigrinya number words ([`cardinal`]) and `%` `$` `€` `£` `°` as
 //! words; other symbols are not read.
 
@@ -130,13 +130,36 @@ pub fn proclitic(w: &str) -> Option<&'static str> {
     PROCLITICS.iter().find(|(k, _)| *k == c).map(|(_, p)| *p)
 }
 
+/// The long consonants of a verb form ([`crate::eth_verbs`]); a guttural and a labialized letter are never long.
+fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
+    static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    if *OFF.get_or_init(|| std::env::var_os("POLYG2P_TI_GEM").is_some_and(|v| v == "0")) {
+        return Vec::new();
+    }
+    let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_default();
+    for (x, s) in m.iter_mut().zip(seg) {
+        *x &= !s.1 && !matches!(s.0, "h" | "ħ" | "ʔ" | "ʕ");
+    }
+    if let Some(x) = m.first_mut() {
+        *x = false;
+    }
+    m
+}
+
 /// Context-free phonemes of one word: its fidel letters as one run (anything else in the token is skipped).
 pub fn word(lw: &str) -> String {
     let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
     let bare = |i: usize| seg[i].2.is_empty();
-    let (k0, mut ph) = stem(&letters);
+    let long = long_letters(&letters, &seg);
+    let g = |i: usize| long.get(i).copied().unwrap_or(false);
+    let (mut k0, mut ph) = stem(&letters);
+    // a long letter in or right after a listed stem: not that stem
+    if (0..=k0).any(g) {
+        k0 = 0;
+        ph.clear();
+    }
     // consonants since the last vowel
     let mut coda = u8::from(ph.last().is_some_and(|p| !is_vowel(p)));
     // may the last two consonants end the word as a cluster?
@@ -155,15 +178,24 @@ pub fn word(lw: &str) -> String {
             if lab {
                 ph.push("ʷ");
             }
+            if g(i) {
+                ph.push("ː");
+            }
             ph.push(v);
             coda = 0;
         } else if !last && (ph.is_empty() || coda > 0) {
             // opens a syllable
             ph.push(c);
+            if g(i) {
+                ph.push("ː");
+            }
             ph.push("ɨ");
             coda = 0;
         } else if !last
             && ((i + 3 == n && fin)
+                // a long consonant has a vowel on both sides: ይፈልጥ jɨfɐlːɨtʼ, ምውሳኽ mɨwɨsːax
+                || g(i)
+                || g(i + 1)
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || (seg[i + 1].0 == "x" && !seg[i + 1].1)
                 // a velar fricative (spirantised k) does not close a syllable before a bare guttural that opens one:
@@ -174,6 +206,9 @@ pub fn word(lw: &str) -> String {
             // after a vowel, but it still opens a syllable: the final cluster comes first (ስምንት sɨmɨnt),
             // ɲ is long before a vowel (ማንኛው manɨɲaw) and x takes the vowel before it (ንስኻ nɨsɨxa), t + ʃ must not read as the affricate (ቤትሻ betɨʃa)
             ph.push(c);
+            if g(i) {
+                ph.push("ː");
+            }
             ph.push("ɨ");
             coda = 0;
         } else if !last || coda == 0 {

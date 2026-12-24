@@ -1,7 +1,7 @@
 // Svan, Upper Bal, in the Mkhedruli of linguistic editions: ჲ j, ჴ qʰ, ჷ ə, ჸ ʔ, ჱ ɛː, უ̂ or ჳ w; two dots for the front vowels ა̈ ო̈ უ̈,
 // a macron for the long ones.
-// Sources: Wikipedia "Svan language" (inventory, alphabet), checked with the letter chart of Omniglot; numbers: Omniglot and E. Chan,
-// Numeral systems of the world (decimal system).
+// Sources: Wikipedia "Svan language" (inventory, alphabet), with its letters beside the sounds; numbers: V. Chirikba in E. Chan,
+// Numeral systems of the world (decimal system), and Wiktionary, category of Svan numerals (spelling); 0 is the Georgian word.
 // Everyday spelling leaves out the dots and macrons; then æ œ y and the length are lost. ჳი ჳე are y œ, as in the Lower Bal spelling.
 // Stress is not described; it is put on the first syllable, where the few marked Wiktionary entries have it.
 name = Svan
@@ -95,17 +95,16 @@ initial
 20: ჲერუ̂ეშდ[ი>>]
 30: სემეშდ[ი>>]
 40: უ̂ოშთხუ̂ეშდ[ი>>]
-50: უ̂ოხუშდეშდ[ი>>]
+50: უ̂ოხუ̂შდაშდ[ი>>]
 60: უსგუ̂აშდ[ი>>]
-70: იშგუ̂იდაშდ[ი>>]
+70: იშგუ̂დაშდ[ი>>]
 80: არაშდ[ი>>]
-90: ჩხარაშდ[ი>>]
+90: ჩხაშდ[ი>>]
 100: აშირ[ ი >>]
 200: << აშირ[ ი >>]
 1000: ათას[ >>]
 2000: << ათას[ >>]
-1000000: მილიონ[ >>]
-2000000: << მილიონ[ >>]
+1000000: =%none=
 
 [symbols]
 % = პროცენტ
@@ -113,3 +112,13 @@ initial
 + = პლუს
 € = ევრო
 $ = დოლარ
+
+[units]
+// words: Wiktionary, the translations of centimetre and gram (Mingrelian); the Georgian words, which these languages use
+km = კილომეტრი
+m = მეტრი
+cm = სანტიმეტრი
+mm = მილიმეტრი
+kg = კილოგრამი
+g = გრამი
+l = ლიტრი

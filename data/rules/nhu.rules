@@ -1,0 +1,154 @@
+// Noone (Noni; Cameroon), written with the general alphabet of the Cameroonian languages.
+// Sources: French Wikipedia "Noone (langue)" (alphabet: a b c d e ɛ f g gb gh i j k kp l m n ny ŋ o s sh t u v w y ʼ); French Wikipedia "Alphabet général des langues camerounaises"
+// (value of each letter for all languages of the country: c t͡ʃ, j d͡ʒ, gh ɣ, sh ʃ, ʼ a glottal stop; acute high, grave low, macron mid, haček rising, circumflex falling).
+// bv dv kf, not in the alphabet of the language, are read letter by letter. Doubled vowels are long. A syllable without a mark gets no sign.
+// No numbers: no source gives the number words; digits are read in English (our choice, no source for the language says so).
+name = Noone
+alias = noone noni nooni
+script = Latn
+numbers = en-gb
+status = unmeasured
+apostrophe = ʼ
+
+[classes]
+V = a e ɛ i o ɔ u
+T = 1 2 3 4 5
+
+[pre]
+[εԑ] > ɛ
+[ͻᴐↄ] > ɔ
+[ǝә] > ə
+ι > ɩ
+[’'‘ꞌ] > ʼ
+- > 0
+á > a1
+à > a3
+ǎ > a4
+â > a5
+ā > a2
+é > e1
+è > e3
+ě > e4
+ê > e5
+ē > e2
+í > i1
+ì > i3
+ǐ > i4
+î > i5
+ī > i2
+ó > o1
+ò > o3
+ǒ > o4
+ô > o5
+ō > o2
+ú > u1
+ù > u3
+ǔ > u4
+û > u5
+ū > u2
+ń > n1
+ǹ > n3
+ň > n4
+ḿ > m1
+́ > 1
+̀ > 3
+̌ > 4
+̂ > 5
+̄ > 2
+// the marks of a long vowel stand on its first letter
+a{T}a > aa{T}
+e{T}e > ee{T}
+ɛ{T}ɛ > ɛɛ{T}
+i{T}i > ii{T}
+o{T}o > oo{T}
+ɔ{T}ɔ > ɔɔ{T}
+u{T}u > uu{T}
+11 > 1
+22 > 2
+33 > 3
+44 > 4
+55 > 5
+
+[map]
+1 > ˥
+2 > ˧
+3 > ˩
+4 > ˩˥
+5 > ˥˩
+a > a
+aa > aː
+e > e
+ee > eː
+ɛ > ɛ
+ɛɛ > ɛː
+i > i
+ii > iː
+o > o
+oo > oː
+ɔ > ɔ
+ɔɔ > ɔː
+u > u
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+gb > ɡ͡b
+gh > ɣ
+h > h
+j > d͡ʒ
+k > k
+kp > k͡p
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+ʼ > ʔ
+m > m̩ / _{T}
+n > n̩ / _{T}
+ŋ > ŋ̩ / _{T}
+
+[stress]
+none
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

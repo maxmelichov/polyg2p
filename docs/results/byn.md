@@ -1,6 +1,6 @@
 # Blin (`byn`)
 
-Rule file `data/rules/byn.rules`: Blin (Eritrea) in the Latin orthography of 1997. `e é` are `ə ɨ`, `c x` `ʕ ħ`, `ch th q` `tʃʼ tʼ kʼ`, `ñ` `ŋ`; a word that begins with a vowel begins with `ʔ`.
+Rule file `data/rules/byn.rules`: Blin (Eritrea) in the Latin orthography of 1997. `e é` are `ə ɨ`, `c x` `ʕ ħ`, `ch th q` `t͡ʃʼ tʼ kʼ`, `ñ` `ŋ`; a word that begins with a vowel begins with `ʔ`.
 
 ## Accuracy
 
@@ -17,4 +17,7 @@ espeak-ng has no voice for the language.
 
 * Long consonants are often written single (`sesa` [səsːa]).
 * Text in Ethiopic script is not covered.
-* Numbers are not read: no checked source for the compound numerals was found.
+* The rest after hundreds and thousands is set beside them by pattern; no word for 0 or a million. Numbers: D. Appleyard in Chan's "Numeral Systems of the
+  World's Languages" (Numeralbank copy).
+
+0 is read in Tigrinya; this is our choice, no source for the language says so.

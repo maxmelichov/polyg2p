@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/pms.tsv; number words: data/rules/pms.rules)
+1	7 + 8 = 15	set pì eut ugual a quìndes	rows plus eq
+1	25%	vintesinch për sent	rows percent
+1	50%	sinquanta për sent	rows percent
+1	3 & 5	tre e sinch	rows amp
+4	3,5	tre vìrgola sinch	rows decimal
+4	12,7	dódes vìrgola set	rows decimal
+9	5 €	sinch euro	rows eur
+9	20 €	vint euro	rows eur

@@ -1,0 +1,22 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+eq	katumbas sa		data/rules/ceb.rules
+plus	dugangan og		data/rules/ceb.rules
+minus	minus		data/rules/ceb.rules
+percent	ka porsyento	ka links the number and the noun	corrected: linker; CLDR 50 common/main/ceb.xml
+permille	unknown	CLDR has the English word	-
+degc	ka grado Celsius	ka links the number and the noun	ordinary usage
+degf	ka grado Fahrenheit	ka links the number and the noun	ordinary usage
+deg	ka grado	ka links the number and the noun	ordinary usage
+amp	ug		CLDR 50 common/main/ceb.xml; data/rules/ceb.rules
+sq2	ka metro kwadrado	ka links the number and the noun	corrected: plural after a number; CLDR 50 common/main/ceb.xml
+cube	ka metro kubiko	ka links the number and the noun	ordinary usage
+decimal	punto		data/rules/ceb.rules
+date_order	mdy		CLDR 50 common/main/ceb.xml
+date_form	{month} {d}[ {year}]		data/dates.txt
+months	Enero;Pebrero;Marso;Abril;Mayo;Hunyo;Hulyo;Agosto;Septiyembre;Oktubre;Nobyembre;Disyembre		CLDR 50 common/main/ceb.xml
+weekdays	Lun=Lunes;Mar=Martes;Miy=Miyerkules;Huw=Huwebes;Biy=Biyernes;Sab=Sabado;Dom=Dominggo		corrected: spelling; CLDR 50 common/main/ceb.xml
+duration_form	{h} ka oras {m} ka minuto	ka links the number and the noun; no mga after a number	corrected: plural after a number; CLDR 50 common/main/ceb.xml
+million_abbr	bn=ka bilyon;B=ka bilyon;M=ka milyon		CLDR 50 common/main/ceb.xml
+usd	ka dolyar	ka links the number and the noun	ordinary usage
+eur	ka euro	ka links the number and the noun	ordinary usage
+gbp	ka libra	ka links the number and the noun	ordinary usage

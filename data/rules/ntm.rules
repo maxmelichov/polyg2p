@@ -1,0 +1,109 @@
+// Nateni (Benin), Latin alphabet.
+// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Naténi, "Écriture": the letters after the alphabet of Benin, acute high, grave low, tilde under the vowel for nasal ones, tone also on n; https://en.wikipedia.org/wiki/Nateni_language, "Phonology": the sounds with their letters (kp, y, a̰ ɛ̰ ḭ ɔ̰ ṵ, syllabic n).
+// c is c in the sound table. n and m are syllables of their own where they have a tone mark.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nateni.htm (J. Rowe), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. nà after a hundred or thousand is our guess, made after the teens. A second list there has other forms (l for d).
+// No word for zero was found.
+// 0 is read in French; this is our choice, no source for the language says so.
+// The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
+name = Nateni
+alias = naténi natemba
+script = Latn
+numbers = fr
+status = unmeasured
+thousands = .
+
+[map]
+a > a
+b > b
+c > c
+d > d
+e > e
+ɛ > ɛ
+f > f
+h > h
+i > i
+k > k
+kp > k͡p
+m > m
+n > n
+o > o
+ɔ > ɔ
+p > p
+s > s
+t > t
+u > u
+w > w
+y > j
+a̰ > ã
+ɛ̰ > ɛ̃
+ḭ > ĩ
+ɔ̰ > ɔ̃
+ṵ > ũ
+aa > aː
+ee > eː
+ɛɛ > ɛː
+ii > iː
+oo > oː
+ɔɔ > ɔː
+uu > uː
+á > a˥
+à > a˩
+é > e˥
+è > e˩
+ɛ́ > ɛ˥
+ɛ̀ > ɛ˩
+í > i˥
+ì > i˩
+ó > o˥
+ò > o˩
+ɔ́ > ɔ˥
+ɔ̀ > ɔ˩
+ú > u˥
+ù > u˩
+á̰ > ã˥
+à̰ > ã˩
+ɛ̰́ > ɛ̃˥
+ɛ̰̀ > ɛ̃˩
+ḭ́ > ĩ˥
+ḭ̀ > ĩ˩
+ɔ̰́ > ɔ̃˥
+ɔ̰̀ > ɔ̃˩
+ṵ́ > ũ˥
+ṵ̀ > ũ˩
+ń > n̩˥
+ǹ > n̩˩
+ḿ > m̩˥
+m̀ > m̩˩
+
+[stress]
+none
+
+[num]
+%spellout
+1: màcɔ̰́
+2: dɛ́ɛ́
+3: ta̰di
+4: nàhì
+5: nùm̀
+6: kɔ̀dì
+7: yehì
+8: niì
+9: wɔ́ì
+10: píta[ nà mà>%ma>]
+20: pú<<[ nà mà>%ma>]
+100: kɔ̀ta[ nà >>]
+200: kɔna <<[ nà >>]
+1000: tòhèdi[ nà >>]
+2000: tòhèka kà<<[ nà >>]
+10001: =%none=
+11000/1000: tòhèka kà<<
+%ma
+1: cɔ̰́
+2: dɛ́ɛ́
+3: ta̰di
+4: nàhì
+5: nùm̀
+6: kɔ̀dì
+7: yehì
+8: niì
+9: wɔ́ì

@@ -1,0 +1,62 @@
+# Tigrinya verbs: which consonant is long. Written from the conjugation tables of the grammars; the roots and their types are read off word forms.
+# T name, types, prefix set, slots (radical and vowel, _ none, ! long), endings
+P	I	እንተዘይት እንተዘይን ክሳብዘይት ክሳብዘይን ምስዘይት ምስዘይን ምእንቲክ ስለዘይት ስለዘይን ነቲዘይት ነቲዘይን ናብዘይት ናብዘይን ናይዘይት ናይዘይን ኣብዘይት ኣብዘይን እቲዘይት እቲዘይን እንተዘይ እንዘይት እንዘይን ከምዘይት ከምዘይን ካብዘይት ካብዘይን ክሳብዘይ ምስዘይ ስለዘይ ብዘይት ብዘይን ነቲዘይ ናብዘይ ናይዘይ ንዘይት ንዘይን ኣብዘይ እቲዘይ እንተዝ እንክት እንዘይ ከምዘይ ካብዘይ ክሳብዝ ምስዝ ስለዝ ብእት ብዘይ ነቲዝ ናብዝ ናይዝ ንእት ንከይ ንክት ንክን ንኽት ንኽን ንዘይ ኣብዝ እቲዝ እንክ እንዝ ከምዝ ከይት ከይን ካብዝ ዘይት ዘይን ብዚ ብዝ ንኪ ንክ ንኽ ንዚ ንዝ እት እን ከይ ክት ክን ኽት ኽን ዘይ ኪ ክ ኽ ዚ ዝ
+P	J	ኣይት ኣይን ኣይ ት እ ይ
+P	Y	እንተዘይት እንተዘይን ክሳብዘይት ክሳብዘይን ምስዘይት ምስዘይን ምእንቲክ ስለዘይት ስለዘይን ነቲዘይት ነቲዘይን ናብዘይት ናብዘይን ናይዘይት ናይዘይን ኣብዘይት ኣብዘይን እቲዘይት እቲዘይን እንተዘይ እንዘይት እንዘይን ከምዘይት ከምዘይን ካብዘይት ካብዘይን ክሳብዘይ ምስዘይ ስለዘይ ብዘይት ብዘይን ነቲዘይ ናብዘይ ናይዘይ ንዘይት ንዘይን ኣብዘይ እቲዘይ እንተዝ እንክት እንዘይ ከምዘይ ካብዘይ ክሳብዝ ምስዝ ስለዝ ብእት ብዘይ ነቲዝ ናብዝ ናይዝ ንእት ንከይ ንክት ንክን ንኽት ንኽን ንዘይ ኣብዝ ኣይት ኣይን እቲዝ እንክ እንዝ ከምዝ ከይት ከይን ካብዝ ዘይት ዘይን ብዚ ብዝ ንኪ ንክ ንኽ ንዚ ንዝ ኣይ እት እን ከይ ክት ክን ኽት ኽን ዘይ ት እ ኪ ክ ኽ ዚ ዝ ይ
+P	i	እንተዘይተ እንተዘይነ ክሳብዘይተ ክሳብዘይነ ምስዘይተ ምስዘይነ ስለዘይተ ስለዘይነ ነቲዘይተ ነቲዘይነ ናብዘይተ ናብዘይነ ናይዘይተ ናይዘይነ ኣብዘይተ ኣብዘይነ እቲዘይተ እቲዘይነ እንተዘየ እንዘይተ እንዘይነ ከምዘይተ ከምዘይነ ካብዘይተ ካብዘይነ ክሳብዘየ ምስዘየ ስለዘየ ብዘይተ ብዘይነ ነቲዘየ ናብዘየ ናይዘየ ንዘይተ ንዘይነ ኣብዘየ እቲዘየ እንተዘ እንዘየ ከምዘየ ካብዘየ ክሳብዘ ምስዘ ስለዘ ብዘየ ነቲዘ ናብዘ ናይዘ ንከተ ንከነ ንዘየ ኣብዘ እቲዘ እንከ እንዘ ከምዘ ከይተ ከይነ ካብዘ ዘይተ ዘይነ ብዘ ንከ ንኸ ንዘ እተ እነ ከተ ከነ ከየ ኸተ ኸነ ዘየ ከ ኸ ዘ
+P	j	ኣይተ ኣይነ ኣየ ተ ነ የ
+P	y	እንተዘይተ እንተዘይነ ክሳብዘይተ ክሳብዘይነ ምስዘይተ ምስዘይነ ስለዘይተ ስለዘይነ ነቲዘይተ ነቲዘይነ ናብዘይተ ናብዘይነ ናይዘይተ ናይዘይነ ኣብዘይተ ኣብዘይነ እቲዘይተ እቲዘይነ እንተዘየ እንዘይተ እንዘይነ ከምዘይተ ከምዘይነ ካብዘይተ ካብዘይነ ክሳብዘየ ምስዘየ ስለዘየ ብዘይተ ብዘይነ ነቲዘየ ናብዘየ ናይዘየ ንዘይተ ንዘይነ ኣብዘየ እቲዘየ እንተዘ እንዘየ ከምዘየ ካብዘየ ክሳብዘ ምስዘ ስለዘ ብዘየ ነቲዘ ናብዘ ናይዘ ንከተ ንከነ ንዘየ ኣብዘ ኣይተ ኣይነ እቲዘ እንከ እንዘ ከምዘ ከይተ ከይነ ካብዘ ዘይተ ዘይነ ብዘ ንከ ንኸ ንዘ ኣየ እተ እነ ከተ ከነ ከየ ኸተ ኸነ ዘየ ተ ነ ከ ኸ ዘ የ
+P	P	እንተዘይ ስለዘይ እንተይ ከምዘይ ምስዝ ስለዝ ብዘይ ናይዝ ኣብዝ እንተ ከምዝ ካብዝ ብዝ ንዝ ኣይ እና ከም ዘይ ም ዝ -
+P	n	ን
+P	G	ብ ን -
+P	N	ብዘይ ናይ ከም ካብ ዘይ ብ ን -
+E	P	ə: ə:ት u: _:ኩ _:ካ _:ኪ _:ና _:ኩም _:ክን o: o:ም ə:ን
+E	T	ə: ə:ት u: o: o:ም
+E	G	u: a: ə: o:ም ə:ን _:ና _:ካ _:ኪ _:ኩም _:ክን
+E	0	_:
+E	V	u: i: a: o: ə:ኒ ə:ና ə:ካ o:ም ə:ኩም
+E	I	_: u: i: a: o: ə:ኒ ə:ና ə:ካ o:ም ə:ኩም
+E	N	_: u: a: o:ም ə:ን _:ና ə: _:ካ
+E	A	i: i:ት _:ቲ i:ነት
+S	- ን ኒ ና ካ ኩም ዎ ዋ ዎም ለይ ሉ ላ ሎም ልና ልካ ሉን ኒን ናን ካን ዎን ዋን ኩምን ኪ ክን ለን ወን ሎምን ላን
+L	ə	ኒ ና ካ ኪ ኩም ክን ሉ ላ ሎም ለን ለይ ዎ ዋ ዎም ወን
+X	ዓለምና ዓለምኩም ዓለምካ ንዓለምና መጋቢት ብመጋቢት ንመጋቢት ተኣምር
+T	perf	A	P	1ə 2ə 3	P
+T	ger	A	G	1ə 2i 3	G
+T	impf	A	Y	1ə 2_! 3	0
+T	impf	A	n	1ə 2_! 3	0
+T	impf_s	A	Y	1ə 2_ 3	V
+T	impf_t	A	I	1_ 2ə! 3	0
+T	juss_t	A	J	1ə! 2ə 3	I
+T	impf_a	A	i	1_ 2_! 3	0
+T	perf_a	A	P	ኣ 1_ 2ə 3	P
+T	ger_a	A	G	ኣ 1_ 2i 3	G
+T	perf_t	A	P	ተ 1ə 2_ 3	T
+T	ger_t	A	G	ተ 1ə 2i 3	G
+T	inf	A	N	ም 1_ 2a 3	N
+T	ag	A	N	1ə 2a 3	A
+T	perf	B	P	1ə 2ə! 3	P
+T	ger	B	G	1ə 2i! 3	G
+T	impf	B	Y	1_ 2_! 3	I
+T	juss	B	J	1ə 2_! 3	I
+T	perf_t	B	P	ተ 1ə 2ə! 3	P
+T	ger_t	B	G	ተ 1ə 2i! 3	G
+T	impf_t	B	Y	1_ 2ə! 3	I
+T	juss_t	B	J	1ə! 2ə! 3	I
+T	perf_a	B	P	ኣ 1ə 2ə! 3	P
+T	ger_a	B	G	ኣ 1ə 2i! 3	G
+T	impf_a	B	y	1_ 2_! 3	I
+T	juss_a	B	j	1ə 2_! 3	I
+T	inf	B	N	ም 1_ 2a! 3	N
+T	ag	B	N	1ə 2a! 3	A
+T	rec	AB	Y	1a! 2ə 3	I
+T	rec_a	AB	P	ኣ 1a! 2ə 3	P
+T	rec_ag	AB	G	ኣ 1a! 2i 3	G
+T	rec_ai	AB	y	1a! 2_ 3	I
+T	frq	AB	Y	1ə! 2a 2ə 3	I
+T	frq_a	AB	P	ኣ 1ə! 2a 2ə 3	P
+T	frq_ag	AB	G	ኣ 1ə! 2a 2i 3	G
+T	frq_ai	AB	y	1ə! 2a 2_ 3	I
+R	A	b.k.j b.kʼ.ʕ b.l.sʼ b.n.n b.r.h b.r.kʼ b.r.r b.r.s b.s.l b.s.ʕ b.sʼ.ħ b.t.k b.z.ħ d.f.n d.f.r d.f.ʔ d.k.m d.l.j d.l.n d.m.kʼ d.n.n d.r.f d.r.kʼ d.r.s d.r.z d.ɡ.m f.l.s f.l.tʼ f.l.ħ f.r.h f.r.j f.r.n f.r.s f.r.ħ f.s.s f.t.w f.tʼ.r f.ʃ.l h.d.m h.d.n h.d.ʔ h.dʒ.m h.f.f h.l.k h.l.kʼ h.m.m h.n.sʼ h.r.f h.r.m h.s.s h.t.f h.tʼ.m k.b.d k.d.n k.d.ʕ k.f.l k.f.ʔ k.j.d k.r.r k.s.b k.s.r k.s.t k.t.r k.t.t kʼ.b.sʼ kʼ.b.ʔ kʼ.d.ħ kʼ.l.l kʼ.n.ʔ kʼ.n.ʕ kʼ.r.f kʼ.s.m kʼ.s.n kʼ.tʼ.n kʼ.z.f l.b.s l.m.ʕ m.k.k m.k.n m.k.r m.kʼ.l m.l.k m.n.k m.r.r m.r.sʼ m.sʼ.ʔ m.t.r m.w.t m.z.n n.b.r n.b.ʕ n.d.d n.d.kʼ n.f.r n.f.s n.f.sʼ n.f.ħ n.f.ɡ n.f.ʕ n.k.s n.kʼ.f n.kʼ.l n.kʼ.sʼ n.kʼ.ħ n.tʼ.f n.tʼ.r n.w.ħ n.z.ħ n.ɡ.r n.ɡ.s r.b.ħ r.k.b r.kʼ.kʼ r.s.n r.ɡ.f r.ɡ.sʼ r.ɡ.ʔ s.b.k s.f.n s.f.r s.f.ħ s.k.r s.l.b s.m.j s.m.r s.n.kʼ s.r.r s.r.sʼ s.r.ħ s.t.j s.t.n s.t.r s.tʼ.m s.tʼ.ħ s.ɡ.d s.ɡ.r s.ɡ.ʔ sʼ.d.f sʼ.d.kʼ sʼ.f.ʕ sʼ.kʼ.tʼ sʼ.l.l sʼ.l.w sʼ.l.ʔ sʼ.m.d sʼ.n.t sʼ.n.ħ sʼ.r.b sʼ.r.ɡ sʼ.w.r sʼ.ɡ.b t.b.ʕ t.k.k t.k.l t.r.f t.r.r t.ɡ.h tʼ.b.kʼ tʼ.b.s tʼ.f.ʔ tʼ.kʼ.s tʼ.l.b tʼ.l.kʼ tʼ.l.m tʼ.m.r tʼ.n.s tʼ.r.ʕ tʼ.w.j w.d.j w.d.kʼ w.f.r w.kʼ.r w.kʼ.s w.l.d w.r.d w.r.s w.s.d w.sʼ.ʔ w.ɡ.ħ z.l.kʼ z.l.l z.m.t z.n.b z.r.ɡ ħ.b.tʼ ħ.d.r ħ.d.ɡ ħ.f.r ħ.f.s ħ.k.k ħ.kʼ.kʼ ħ.l.b ħ.l.f ħ.l.k ħ.l.m ħ.m.kʼ ħ.m.m ħ.n.k ħ.n.kʼ ħ.n.n ħ.r.d ħ.r.kʼ ħ.r.s ħ.s.b ħ.sʼ.b ħ.w.j ɡ.b.r ɡ.d.f ɡ.f.ħ ɡ.f.ʕ ɡ.l.b ɡ.l.h ɡ.l.sʼ ɡ.n.n ɡ.n.z ɡ.r.f ɡ.t.ʔ ɡ.tʼ.m ɡ.z.f ʃ.k.l ʔ.k.l ʔ.l.k ʔ.l.m ʔ.m.r ʔ.r.ɡ ʔ.t.w ʕ.b.d ʕ.b.j ʕ.b.n ʕ.b.s ʕ.b.tʼ ʕ.l.b ʕ.n.w ʕ.r.b ʕ.r.d ʕ.r.ɡ ʕ.s.l ʕ.sʼ.d ʕ.sʼ.w ʕ.t.r ʕ.w.r ʕ.z.r ʕ.z.z ʕ.ɡ.b ʕ.ɡ.t
+R	AB	b.l.j b.l.ħ b.l.ʕ d.n.kʼ d.r.b d.r.ʕ f.kʼ.d f.l.j f.l.kʼ f.l.n f.r.d f.t.ħ h.b.l h.l.l h.s.j k.b.b k.b.r k.f.t k.l.l k.l.ʔ k.s.s k.s.ʕ k.t.b k.t.m k.w.l k.ʃ.ħ kʼ.b.r kʼ.d.d kʼ.j.d kʼ.j.r kʼ.l.b kʼ.l.ʕ kʼ.m.tʼ kʼ.r.b kʼ.r.sʼ kʼ.sʼ.ʕ kʼ.t.l l.b.m l.k.f l.kʼ.kʼ l.kʼ.ħ l.m.d l.m.n l.m.sʼ l.ɡ.b l.ɡ.s m.k.ħ m.l.s m.l.ʔ m.r.kʼ m.r.ħ m.s.l m.tʼ.tʼ m.z.z n.b.b n.d.f n.s.ʔ n.sʼ.f n.sʼ.ɡ n.ɡ.d r.d.ʔ r.s.ʕ r.t.ʕ r.ɡ.m s.b.r s.d.d s.j.m s.k.f s.k.m s.k.ħ s.kʼ.l s.l.l s.l.tʼ s.l.ʕ s.m.ʕ s.n.d s.n.f s.n.j s.n.ʕ s.r.b s.r.kʼ s.r.ʕ s.w.ʔ sʼ.b.b sʼ.b.j sʼ.b.kʼ sʼ.l.j sʼ.m.m sʼ.n.ʕ sʼ.r.f sʼ.w.ʕ sʼ.ɡ.ʕ t.f.ʔ t.k.ʔ t.r.ʔ t.s.ʔ tʃʼ.b.tʼ tʃʼ.n.kʼ tʃʼ.r.ħ tʼ.dʒ.ʔ tʼ.kʼ.m tʼ.kʼ.ʕ w.d.ʔ w.kʼ.tʼ w.kʼ.ʕ w.l.ʕ w.r.r w.r.ħ w.sʼ.ʕ w.tʼ.ħ w.z.ʕ w.ɡ.ʔ z.r.b z.r.f z.r.ʔ z.w.r ħ.b.ʔ ħ.l.n ħ.r.j ħ.r.m ħ.r.r ħ.s.m ħ.sʼ.j ħ.sʼ.r ħ.t.m ħ.t.t ħ.z.l ħ.z.n ħ.z.ʔ ɡ.d.d ɡ.d.s ɡ.f.f ɡ.r.m ɡ.z.ʔ ʃ.m.m ʃ.r.b ʔ.l.j ʔ.m.n ʔ.s.r ʕ.dʒ.b ʕ.j.j ʕ.l.l ʕ.l.w ʕ.m.m ʕ.n.d ʕ.r.f ʕ.r.j ʕ.r.kʼ ʕ.sʼ.f ʕ.tʼ.kʼ
+R	B	b.d.h b.d.l b.dʒ.w b.j.n b.k.l b.s.r b.t.n b.ɡ.s d.b.s d.j.b d.kʼ.s d.l.b d.r.k d.r.t d.w.l d.w.n d.ɡ.f dʒ.m.r f.k.r f.l.m f.n.w f.r.m f.sʼ.m f.t.n f.t.ʃ f.w.s h.kʼ.n h.l.w h.w.k k.t.l k.z.n k.ʃ.n kʼ.b.l kʼ.d.m kʼ.l.s kʼ.n.j kʼ.n.s kʼ.s.b kʼ.sʼ.l l.k.m l.k.ʕ l.tʼ.f l.w.tʼ m.d.b m.d.r m.k.t m.kʼ.r m.r.z m.r.ʃ m.s.tʼ m.tʼ.n m.tʼ.w m.w.l m.ɡ.b m.ʃ.tʼ n.d.r n.k.j n.sʼ.l n.sʼ.r r.b.sʼ r.b.ʃ r.m.s r.ʃ.n s.l.f s.r.t s.r.z s.s.n s.w.r sʼ.l.m sʼ.ɡ.m sʼ.ɡ.n t.k.z t.l.m t.r.k tʃʼ.d.r tʃʼ.k.n tʃʼ.l.tʼ tʼ.b.r tʼ.m.kʼ tʼ.m.t tʼ.r.r tʼ.tʼ.ʕ w.d.b w.d.s w.f.j w.k.l w.k.s w.kʼ.b w.n.n w.s.k w.s.n w.t.f w.tʃʼ.tʃʼ w.tʼ.n w.tʼ.r w.tʼ.tʼ w.ɡ.n z.j.m z.k.r z.m.r z.t.j ħ.b.n ħ.b.r ħ.d.s ħ.j.k ħ.j.l ħ.k.m ħ.l.w ħ.m.s ħ.w.s ħ.ɡ.z ɡ.b.t ɡ.l.f ɡ.m.t ɡ.t.r ʃ.f.n ʃ.kʼ.tʼ ʃ.l.m ʃ.m.t ʃ.t.t ʃ.ɡ.r ʔ.d.b ʔ.k.b ʔ.m.m ʔ.m.t ʔ.r.m ʔ.w.dʒ ʔ.z.z ʔ.ɡ.d ʔ.ɡ.m ʕ.d.l ʕ.d.m ʕ.d.ɡ ʕ.f.n ʕ.kʼ.b ʕ.kʼ.n ʕ.l.m ʕ.m.r ʕ.m.sʼ ʕ.w.t ʕ.z.b ʕ.ʃ.ɡ

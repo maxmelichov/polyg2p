@@ -1,0 +1,12 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/lb.tsv)
+1	D'Zëmmer #7 ass fräi.	D'Zëmmer Nummer siwen ass fräi.	rows hash
+2	den 3.5.	den drëtte Mee	rows date_form months
+3	um 00:15 Auer	um null Auer fofzéng	rows time_zero
+4	25.000 Leit	fënnefanzwanzegdausend Leit	rows thousands
+5	2 m × 3 m	zwee Meter mol dräi Meter	rows times_dim
+6	Dossier AB-4471-Z	Dossier A B véier véier siwen eent Z	digits one by one
+7	Telefon 020 7946 0018	Telefon null zwee null siwen néng véier sechs null null eent aacht	digits one by one, as in src/codes.rs
+8	plang_nei.pdf	plang Ënnerstréch nei Punkt P D F	rows underscore dot
+9	¾ Liter	dräi Véierel Liter	rows threequarter
+10	S. 12	Säit zwielef	rows abbr
+11	21 °C	eenanzwanzeg Grad Celsius	rows degc

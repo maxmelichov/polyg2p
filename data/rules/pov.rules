@@ -1,0 +1,190 @@
+// Upper Guinea Crioulo (Guinea-Bissau, Casamance; Kriol). There is no fixed spelling; the file reads the k spelling of the present
+// (tx dj x j nh lh ñ, é ó open) and the older Portuguese-like one (qui, cu, ç, ss, tch).
+// Sources: Wikipedia (pt) "Crioulo da Guiné-Bissau" (letter table after Silva 2023, examples with stress, numbers after
+// Scantamburlo); APiCS survey 33 "Guinea-Bissau Kriyol" (nasal vowels, glides). Letter names: Portuguese.
+// j: the letter table gives ʒ, as in beju. The k spelling of the Universal Declaration also writes it where the older text
+// has dj (jinti = djintis, minjer = mindjer), so it is d͡ʒ at the start of a word and after n, ʒ elsewhere. H. H. do Couto, "O crioulo português da
+// Guiné-Bissau" (1994): the traditional Crioulo has d͡ʒ only (janta, juntu), ʒ is a sound of the Portuguese-like variety.
+// Vowels before a nasal in the same syllable are nasal; at the end of a word the consonant is not pronounced (irã, bõ).
+// Stress: from the examples of the page: penult after a vowel (kuma, papia, nomi) and in plurals in -s, last after a
+// consonant (kriol, purtugis) and in a word written with a final n, whose vowel is nasal (korson), else the accent (nundé). Verbs with a final stress that is not written are read by the general rule.
+name = Upper Guinea Crioulo
+alias = pov-gw pov-sn guineense
+status = unmeasured
+script = Latn
+decimal = vírgula
+minus = menus
+
+[classes]
+V = a e i o u á é í ó ú ê ô ã õ
+W = i u í ú
+F = e i é í ê
+N = ã ẽ ĩ õ ũ
+O = a e i o u
+K = p b t d k ɡ f v s z ʃ ʒ t͡ʃ d͡ʒ l ʎ m n ɲ ŋ ɾ r h
+
+[pre]
+gu > ǥ / _{F}
+qu > k / _{F}
+ão > on
+ção > son
+tch > tx
+tc > tx
+ch > tx
+
+[map]
+a > a
+á > ˈa
+â > ˈa
+ã > ã
+b > b
+c > k
+c > s / _{F}
+ç > s
+d > d
+dj > d͡ʒ
+e > e
+é > ˈɛ
+ê > ˈe
+f > f
+g > ɡ
+ǥ > ɡ
+h > 0
+i > i
+i > i / [kgqc]u_
+i > j / [aeouáéóú]_ | {V}(b|c|d|f|g|k|l|m|n|p|r|s|t|v|x|z)+_{V}
+í > ˈi
+j > ʒ
+j > d͡ʒ / #_ | n_
+k > k
+l > l
+lh > ʎ
+m > m
+n > n
+nh > ɲ
+n̈ > ŋ
+ñ > ɲ
+o > o
+ó > ˈɔ
+ô > ˈo
+õ > õ
+p > p
+r > ɾ
+rr > r
+q > k
+s > s
+ss > s
+t > t
+tx > t͡ʃ
+u > u
+u > w / [aeoáéó]_ | [kgqc]_{V}
+ú > ˈu
+v > v
+w > w
+x > ʃ
+y > j
+z > z
+' > 0
+
+[post]
+n > ŋ / _[kɡ]
+n > m / _[pb]
+{O} > {N} / _[mnŋ](p|b|t|d|k|ɡ|f|v|s|z|ʃ|ʒ|t͡ʃ|d͡ʒ|l)
+{O}[mn] > {N} / _#
+ˈɛ[mn] > ˈẽ / _#
+ˈɔ[mn] > ˈõ / _#
+
+[stress]
+-1 / _[jw]s?#
+-1 / _[lɾrbdkɡptfvzʃʒnmŋ]#
+-1 / _[mnŋ]s#
+-1 {N} / _#
+penult
+
+[words]
+n ŋ
+n' ŋ
+kriol kɾiˈol
+crioulo kɾiˈolu
+abo aˈbo
+ami aˈmi
+purtugis puɾtuˈɡis
+
+[clitics]
+i e o ku di na pa ta ka ca bu un ki se si nha no bo cu qui
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = e
+f = ˈɛfi
+g = ʒe
+h = ɐɡˈa
+i = i
+j = ʒˈɔta
+k = kˈapa
+l = ˈɛli
+m = ˈɛmi
+n = ˈɛni
+o = o
+p = pe
+q = ke
+r = ˈɛri
+s = ˈɛsi
+t = te
+u = u
+v = ve
+w = dˈabliu
+x = ʃis
+y = ˈipsilon
+z = ze
+
+[num]
+0: zeru
+1: un
+2: dus
+3: tris
+4: kuatru
+5: sinku
+6: seis
+7: seti
+8: oitu
+9: novi
+10: des
+11: onzi
+12: dozi
+13: trezi
+14: katorzi
+15: kinzi
+16: disaseis
+17: disaseti
+18: disaoitu
+19: disanovi
+20: vinti[ i >>]
+30: trinta[ i >>]
+40: korenta[ i >>]
+50: sinkuenta[ i >>]
+60: sesenta[ i >>]
+70: setenta[ i >>]
+80: oitenta[ i >>]
+90: noventa[ i >>]
+100: sen
+101: sentu i >>
+200: duzentus[ i >>]
+300: trizentus[ i >>]
+400: kuatrusentus[ i >>]
+500: kinhentus[ i >>]
+600: seisentus[ i >>]
+700: setisentus[ i >>]
+800: oitusentus[ i >>]
+900: novesentus[ i >>]
+1000: mil[ i >>]
+2000: << mil[ i >>]
+1000000: un milhon[ i >>]
+2000000: << milhon[ i >>]
+
+[symbols]
+% = pur sentu
+& = ku

@@ -1,0 +1,121 @@
+// Ibani (Bonny, Rivers State, Nigeria), Latin orthography.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kalabari_language, the page of the group: table of the consonants and vowels of Ibani and Kirike with the letters (after Ngulube 2011), and both alphabets: ẹ ọ ị ụ are ɛ ɔ ɪ ʊ,
+// ḅ ḍ the implosives, kp gb kw gw k͡p ɡ͡b kʷ ɡʷ. nw is ŋʷ; gh, whose value the page calls unclear, is ɣ here.
+// Tone is not written in ordinary text and not shown. Nasal vowels are not marked in the alphabets.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ibani.htm (E. F. Obikudo), in IPA there: 1 to 30, the tens, 100, 200, 400, 1000, 2000; 14 is broken there and built like 13. A system of twenties: what is
+// added stands before findi, what is taken off before fa. 31 to 39, 41 and more, all but the numbers of the list, are built with findi: our guess.
+// findi stands once, at the end of the whole number: our reading.
+// No word for zero was found.
+// 0 is read in English; this is our choice, no source for the language says so.
+name = Ibani
+alias = bonny ibani-ijo ubani
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+
+[classes]
+K = k g
+
+[pre]
+['’ʼ‘`] > 0
+n > ŋ / _{K}
+
+[map]
+a > a
+b > b
+ḅ > ɓ
+d > d
+ḍ > ɗ
+e > e
+ẹ > ɛ
+f > f
+g > ɡ
+gb > ɡ͡b
+gw > ɡʷ
+h > h
+i > i
+ị > ɪ
+j > d͡ʒ
+k > k
+kp > k͡p
+kw > kʷ
+l > l
+m > m
+n > n
+ny > ɲ
+o > o
+ọ > ɔ
+p > p
+r > r
+s > s
+t > t
+u > u
+ụ > ʊ
+v > v
+w > w
+y > j
+z > z
+q > k
+x > ks
+ch > t͡ʃ
+sh > ʃ
+ŋ > ŋ
+nw > ŋʷ
+gh > ɣ
+ñ > ŋ
+
+[stress]
+none
+
+[num]
+%spellout
+1: ngịẹ
+2: mmẹẹ
+3: tẹrẹ
+4: ini
+5: sọnọ
+6: soniẹ
+7: sọnọma
+8: inine
+9: esenie
+10: oji
+11/10: oji >> findi
+15: jee
+16: ini fa si
+17: tẹrẹ fa si
+18: mmẹẹ fa si
+19: ngịẹ fa si
+20: si
+21/20: si >> findi
+25: sọnọ fa so
+26: ini fa so
+27: tẹrẹ fa so
+28: mmẹẹ fa so
+29: ngịẹ fa so
+30: so
+31/30: so >%in> findi
+40/20: mmẹ si[ >%in> findi]
+60/20: tesi[ >%in> findi]
+80/20: inia si[ >%in> findi]
+100/100: sọnọa si[ >%in> findi]
+200/200: ojia si[ >%in> findi]
+400/400: ndẹẹ[ >%in> findi]
+800/400: << ndẹẹ[ >%in> findi]
+2000/400: sọnọa ndẹẹ[ >%in> findi]
+2400/400: << ndẹẹ[ >%in> findi]
+%in
+1: ngịẹ
+2: =%spellout=
+11/10: oji >>
+15: =%spellout=
+21/20: si >>
+25: =%spellout=
+31/30: so >%in>
+40/20: mmẹ si[ >%in>]
+60/20: tesi[ >%in>]
+80/20: inia si[ >%in>]
+100/100: sọnọa si[ >%in>]
+200/200: ojia si[ >%in>]
+400/400: ndẹẹ[ >%in>]
+800/400: <%spellout< ndẹẹ[ >%in>]

@@ -1,5 +1,7 @@
 // Minangkabau (baso Minang), Padang variety, usual Latin spelling.
-// Sources: Wikipedia "Minangkabau language" (sounds, spelling); omniglot.com, numbers in Minangkabau.
+// Sources: "Pedoman Umum Ejaan Bahasa Minangkabau" (Pusat Pembinaan dan Pengembangan Bahasa, 1990) and "Tata Bahasa Minangkabau", both on id.wikisource.org;
+// Wikipedia "Minangkabau language" (sounds, spelling); numbers: Wiktionary, appendix of Minangkabau cardinal numerals, and UniNum (Ritchie et al. 2019, CC BY 4.0)
+// (zero, juta, milyar).
 // k at the end of a syllable is ʔ; ia, ua, ea, oa in the last syllable are the diphthongs iə uə eə oə; ui, ai, au are uj aj aw. e is e.
 // Stress on the penult as in Indonesian (descriptions and entries differ; some have it on the last syllable).
 name = Minangkabau
@@ -10,6 +12,7 @@ status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = kurang
+roman = yes
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -59,13 +62,22 @@ y > j
 z > z
 kh > x
 - > 0
-k > ʔ / _# | _[bcdgjlmnprstwy]
+k > ʔ / _# | _- | _[bcdgjlmnprstwy]
 gh > ɣ
 ʼ > ʔ
-ia > i ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
-ua > u ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
-ea > e ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
-oa > o ə̯ / {C}_# | {C}_[hkn]# | {C}_ng#
+// two vowels that make up the whole word are two syllables (bia, buah, paik, bau: Tata Bahasa Minangkabau, 3.1.1.1.2; Pedoman Umum Ejaan, C)
+ia > i a / #{C}*_{C}*#
+ua > u a / #{C}*_{C}*#
+ea > e a / #{C}*_{C}*#
+oa > o a / #{C}*_{C}*#
+ai > a i / #{C}*_{C}*#
+au > a u / #{C}*_{C}*#
+ui > u i / #{C}*_{C}*#
+au > a w / _{C}{V}
+ia > i ə̯ / {C}_# | {C}_[hkn]# | {C}_ng# | {C}_- | {C}_[hkn]- | {C}_ng-
+ua > u ə̯ / {C}_# | {C}_[hkn]# | {C}_ng# | {C}_- | {C}_[hkn]- | {C}_ng-
+ea > e ə̯ / {C}_# | {C}_[hkn]# | {C}_ng# | {C}_- | {C}_[hkn]- | {C}_ng-
+oa > o ə̯ / {C}_# | {C}_[hkn]# | {C}_ng# | {C}_- | {C}_[hkn]- | {C}_ng-
 i > j / [aou]_# | [aou]_[hktn]#
 u > w / a_# | a_[hktn]#
 aa > a ʔ a
@@ -95,6 +107,8 @@ kg kˈilo
 11: sabaleh
 12: >> baleh
 20: << puluah[ >%s>]
+80: lapan puluah[ >%s>]
+90: << puluah[ >%s>]
 100: saratuih[ >%s>]
 200: << ratuih[ >%s>]
 1000: saribu[ >%s>]
@@ -142,3 +156,13 @@ w = we
 x = eks
 y = je
 z = zet
+
+[units]
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+km = kilometer
+m = meter
+cm = sentimeter
+mm = milimeter
+kg = kilogram
+g = gram
+l = liter

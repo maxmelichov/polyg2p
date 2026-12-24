@@ -1,0 +1,10 @@
+# type, input, expected words, source
+1	6 × 3 = 18	sześć razy trzy równa się osiemnaście	pl.wikipedia.org, Lista symboli matematycznych
+1	−12 °C	minus dwanaście stopni Celsjusza	CLDR main/pl.xml units
+2	od 01.07. do 30.09.	od pierwszego lipca do trzydziestego września	CLDR main/pl.xml dates
+3	godz. 7:00	godzina siódma	CLDR annotations/pl.xml
+4	25 000	dwadzieścia pięć tysięcy	CLDR main/pl.xml numbers
+5	stosunek 5:3	stosunek pięć do trzech	pl.wikipedia.org, Stosunek (matematyka)
+9	¾	trzy czwarte	CLDR rbnf/pl.xml
+10	50 r. p.n.e.	pięćdziesiąty rok przed naszą erą	CLDR main/pl.xml dates
+11	22 m²	dwadzieścia dwa metry kwadratowe	CLDR main/pl.xml units

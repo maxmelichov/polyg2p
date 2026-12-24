@@ -1,0 +1,33 @@
+# type	input	expected text	source
+1	−12 °C	ಮೈನಸ್ ಹನ್ನೆರಡು ಡಿಗ್ರಿ ಸೆಲ್ಸಿಯಸ್	program
+1	≥ 18	ಹದಿನೆಂಟು ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು	knwiki "10,000 ಅಥವಾ ಅದಕ್ಕಿಂತ ಹೆಚ್ಚು"
+1	#7	ನಂಬರ್ ಏಳು	knwiki "ನಂಬರ್ 1"
+1	≤ 30	ಮೂವತ್ತು ಅಥವಾ ಅದಕ್ಕಿಂತ ಕಡಿಮೆ	CLDR annotation ಕಡಿಮೆ ಅಥವಾ ಸಮಾನ
+1	5 °F	ಐದು ಡಿಗ್ರಿ ಫ್ಯಾರೆನ್‌ಹಿಟ್	CLDR units kn
+2	23/09	ಸೆಪ್ಟೆಂಬರ್ ಇಪ್ಪತ್ತಮೂರು	CLDR dates kn
+2	2026-12-01	ಡಿಸೆಂಬರ್ ಒಂದು ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತಾರು	CLDR dates kn
+2	15/09/2026	ಸೆಪ್ಟೆಂಬರ್ ಹದಿನೈದು ಎರಡು ಸಾವಿರದ ಇಪ್ಪತ್ತಾರು	CLDR dates kn
+3	19:30	ಹತ್ತೊಂಬತ್ತು ಗಂಟೆ ಮೂವತ್ತು ನಿಮಿಷ	knwiki "6 ಗಂಟೆ 24 ನಿಮಿಷ"
+3	8:00	ಎಂಟು ಗಂಟೆ	CLDR units kn
+4	v2.4.1	v ಎರಡು ಡಾಟ್ ನಾಲ್ಕು ಡಾಟ್ ಒಂದು	program
+4	3.5	ಮೂರು ದಶಮಾಂಶ ಐದು	program
+4	3.10.2	ಮೂರು ಡಾಟ್ ಹತ್ತು ಡಾಟ್ ಎರಡು	program
+5	3 m × 4 m	ಮೂರು ಮೀಟರ್ ಗುಣಿಸು ನಾಲ್ಕು ಮೀಟರ್	program; CLDR units (metre)
+5	3-2 ಗೆಲುವು	ಮೂರು ಎರಡು ಗೆಲುವು	no word: the two numbers
+6	B12	B ಹನ್ನೆರಡು	number words of the program; letters stay
+6	AB-0471-Z	AB ಸೊನ್ನೆ ನಾಲ್ಕು ಏಳು ಒಂದು Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	ಸೊನ್ನೆ ಏಳು ಏಳು ಸೊನ್ನೆ ಸೊನ್ನೆ ಒಂಬತ್ತು ಸೊನ್ನೆ ಸೊನ್ನೆ ಒಂದು ಎರಡು ಮೂರು	digit by digit; digit words of the program
+7	020 7946 0018	ಸೊನ್ನೆ ಎರಡು ಸೊನ್ನೆ ಏಳು ಒಂಬತ್ತು ನಾಲ್ಕು ಆರು ಸೊನ್ನೆ ಸೊನ್ನೆ ಒಂದು ಎಂಟು	digit by digit; digit words of the program
+8	deploy.sh	deploy ಡಾಟ್ SH	program
+8	/var/log/app	ಸ್ಲ್ಯಾಶ್ var ಸ್ಲ್ಯಾಶ್ log ಸ್ಲ್ಯಾಶ್ app	CLDR annotation
+8	report_final.pdf	report ಅಂಡರ್‌ಸ್ಕೋರ್ final ಡಾಟ್ pdf	program
+9	€3.5bn	ಮೂರು ದಶಮಾಂಶ ಐದು ಬಿಲಿಯನ್ ಯೂರೊ	CLDR numbers kn (long); CLDR currencies (euro)
+9	$1.5M	ಒಂದು ದಶಮಾಂಶ ಐದು ಮಿಲಿಯನ್ ಡಾಲರ್	CLDR numbers kn (long); currency word of the program
+9	¾	ಮುಕ್ಕಾಲು	program
+9	½	ಅರ್ಧ	program
+10	ನಂ. 5	ನಂಬರ್ ಐದು	knwiki "ನಂಬರ್ 1"
+10	ಕ್ರಿ.ಪೂ.	ಕ್ರಿಸ್ತ ಪೂರ್ವ	CLDR eras, units, currencies kn
+10	ಕಿ.ಮೀ.	ಕಿಲೋಮೀಟರ್	CLDR eras, units, currencies kn
+10	ರೂ.	ರೂಪಾಯಿ	CLDR eras, units, currencies kn
+11	1 ಗಂಟೆ	ಒಂದು ಗಂಟೆ	CLDR units (long)
+11	5 ಗಂಟೆಗಳು	ಐದು ಗಂಟೆಗಳು	CLDR units (long)

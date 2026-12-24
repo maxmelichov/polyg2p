@@ -1,0 +1,13 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/it.tsv)
+1	Peso ≤ 40 kg	Peso minore o uguale a quaranta chilogrammi	rows le
+1	La pendenza è del 25 ‰.	La pendenza è del venticinque per mille.	rows permille
+2	Aperto 01/07-30/09	Aperto dal primo luglio al trenta settembre	rows range_date months
+3	È arrivato alle 00:15.	È arrivato alle zero e quindici.	rows time_zero
+4	La pietra pesa 3,5 kg.	La pietra pesa tre virgola cinque chilogrammi.	rows decimal
+5	La partita è finita 3-2.	La partita è finita tre a due.	rows colon_score
+6	Posto 14C	Posto quattordici ci	rows dash
+7	Ordine 20261012-0417	Ordine due zero due sei uno zero uno due zero quattro uno sette	digits one by one
+8	Guarda piano_nuovo.pdf oggi.	Guarda piano trattino basso nuovo punto pi di effe oggi.	rows underscore dot
+9	Aggiungi ¾ di tazza.	Aggiungi tre quarti di tazza.	rows threequarter
+10	Morì nel 44 a.C. a Roma.	Morì nel quarantaquattro avanti Cristo a Roma.	rows abbr
+11	Manca 1 ora.	Manca un'ora.	CLDR units it (hour, feminine)

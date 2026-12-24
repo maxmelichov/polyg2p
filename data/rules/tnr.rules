@@ -1,0 +1,109 @@
+// Ménik, Bédik (south-eastern Senegal), the Senegalese orthography.
+// Sources: Senegal, decree 2005-985 on the spelling of Ménik (letters; ŝ hushing; é ó are the closed vowels, e o the open ones; ë the strong and è or ė the weak
+// central vowel; m before b and n before d j g prenasalise); French Wikipedia "Bédik (langue)" (alphabet).
+// Both central vowels are written ə. c and j are the palatal stops c ɟ, as in Chan's list for Ménik and Bassari; ƴ is ʔʲ (the value of the letter
+// in Wikipedia "General Alphabet of Cameroon Languages"). No stress is described.
+// No number words: Chan's "Numeral Systems of the World's Languages" ("Budik") counts in fives inside the tens and has nothing between the round
+// numbers above 30; the forms built from it are ambiguous (54 = 90, 503 = 800). x is his letter for [x], not one of the decree.
+// Digits are read in French; this is our choice, no source for the language says so.
+name = Ménik
+alias = tnr-sn menik bedik budik
+script = Latn
+status = unmeasured
+thousands = .
+numbers = fr
+
+[classes]
+C = b c d f g h j k l m n p q r s t v w x y z ɓ ɗ ƴ ñ ŋ ŝ
+
+[pre]
+[’ʼ‘`ꞌ] > '
+s[̂] > ŝ
+é > E
+ó > O
+[èė] > ë
+á > a
+í > i
+ú > u
+
+[map]
+E > e
+Ee > eː
+O > o
+Oo > oː
+a > a
+aa > aː
+e > ɛ
+ee > ɛː
+i > i
+ii > iː
+o > ɔ
+oo > ɔː
+u > u
+uu > uː
+ë > ə
+b > b
+ɓ > ɓ
+c > c
+d > d
+ɗ > ɗ
+f > f
+g > ɡ
+h > h
+j > ɟ
+k > k
+l > l
+m > m
+n > n
+ñ > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > r
+s > s
+ŝ > ʃ
+t > t
+v > v
+w > w
+x > x
+y > j
+ƴ > ʔʲ
+z > z
+ng > ŋɡ
+nj > ɲɟ
+n > ŋ / _k
+' > 0
+
+[stress]
+none
+
+[symbols]
+& = ngë
+
+[letters]
+a = a
+b = be
+c = se
+d = de
+e = ə
+f = ɛf
+g = ʒe
+h = aʃ
+i = i
+j = ʒi
+k = ka
+l = ɛl
+m = ɛm
+n = ɛn
+o = o
+p = pe
+q = ky
+r = ɛr
+s = ɛs
+t = te
+u = y
+v = ve
+w = dublve
+x = iks
+y = iɡrɛk
+z = zɛd

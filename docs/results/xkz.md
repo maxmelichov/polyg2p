@@ -17,4 +17,7 @@ The broad row is low because the gold writes the tone as an accent on the first 
 ## Known gaps
 
 * Only the first syllable of a word has a tone of its own; as the script does not show words, every syllable gets one.
-* No numbers.
+* Numbers: the native count by twenties after G. Hyslop (Chan's "Numeral Systems of the World's Languages", Numeralbank copy). 31 to 39 and the like, 120 to 399 and the
+  hundreds from 400 are by pattern; many speakers use the Dzongkha words from 20 on, which are not produced. No word for 0.
+
+0, 201 to 399, 1,201 to 1,399 and 2,201 to 2,399 are read in Dzongkha; this is our choice, no source for the language says so.

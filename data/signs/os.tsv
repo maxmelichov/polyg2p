@@ -1,0 +1,14 @@
+# key	words	note	source. CLDR 50 = Unicode CLDR 50 (Unicode License v3), rows made by tools/cldr_signs.py; rows of other sources are written by hand
+plus	плюс		data/rules/os.rules
+minus	минус		data/rules/os.rules
+percent	процент		data/rules/os.rules
+amp	ӕмӕ		CLDR 50 common/main/os.xml; data/rules/os.rules
+decimal	къӕдзыг		data/rules/os.rules
+date_order	dmy		CLDR 50 common/main/os.xml
+date_form	{d} {month}[ {year} аз]		CLDR 50 common/main/os.xml
+months	январы;февралы;мартъийы;апрелы;майы;июны;июлы;августы;сентябры;октябры;ноябры;декабры		CLDR 50 common/main/os.xml
+weekdays	крс=къуырисӕр;дцг=дыццӕг;ӕрт=ӕртыццӕг;цпр=цыппӕрӕм;мрб=майрӕмбон;сбт=сабат;хцб=хуыцаубон		CLDR 50 common/main/os.xml
+duration_form	{h} сахаты {m} минуты	hour forms: one|other сахат|сахаты; minute forms: one|other минут|минуты	CLDR 50 common/main/os.xml
+usd	доллар		data/rules/os.rules
+eur	евро|евройы	forms: one|other	CLDR 50 common/main/os.xml; data/rules/os.rules
+gbp	бритайнаг фунт|бритайнаг фунты	forms: one|other	CLDR 50 common/main/os.xml

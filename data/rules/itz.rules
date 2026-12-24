@@ -1,0 +1,149 @@
+// Itzaʼ (Petén, Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
+// Sources: Wikipedia "Itzaʼ language" (sounds, letters that differ from the IPA, word list with ä); E. Boot, "A Short Itza Maya Vocabulary" (1995, famsi.org), the chart of
+// letters after Hofling 1991: ä is the central vowel above a, the only one without a long partner; stress: R. Bennett, "Mayan phonology" (2016) section 6.1, after Hofling
+// 2000: the last syllable of a word at the end of a phrase (inside a phrase the first; not done here).
+// h (Hofling) and j (jaʼ 'water', as the Academy writes it) are both h. Doubled vowels are long. d g f v r rr ñ are letters of Spanish words.
+// Numbers: 1 to 20 with the general classifier -p'eel, because the number roots do not stand alone (Academia de Lenguas Mayas de Guatemala, Gramática normativa Maya Itzaj,
+// section 6, almg.org.gt); from 21 on the Spanish words (borrowed).
+name = Itzaʼ
+alias = itzaj itza itz-gt
+script = Latn
+status = unmeasured
+apostrophe = ʼ
+typed = 7:ʔ
+decimal = púnto
+thousands = ,
+numbers = es-419
+minus = ménos
+
+[classes]
+V = a e i o u
+
+[pre]
+[ʔꞌ] > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+á > ˈa
+é > ˈe
+í > ˈi
+ó > ˈo
+ú > ˈu
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+ä > ə
+b > b
+bʼ > ɓ
+ch > t͡ʃ
+chʼ > t͡ʃʼ
+d > d
+h > h
+j > h
+k > k
+kʼ > kʼ
+l > l
+m > m
+n > n
+p > p
+pʼ > pʼ
+q > k
+r > ɾ
+s > s
+t > t
+tʼ > tʼ
+tz > t͡s
+tzʼ > t͡sʼ
+w > w
+x > ʃ
+y > j
+ʼ > ʔ
+- > 0
+// letters of Spanish words and of the older spellings
+c > k
+cʼ > kʼ
+c > s / _[ei]
+qu > k / _[ei]
+f > f
+g > ɡ
+ñ > ɲ
+rr > r
+v > b
+z > s
+
+[stress]
+final
+
+[words]
+// Spanish signs and "and"
+y i
+ciénto sjˈento
+púnto pˈunto
+cóma kˈoma
+ménos mˈenos
+pór poɾ
+// Spanish words, stressed as in Spanish
+punto pˈunto
+menos mˈenos
+
+[symbols]
+% = pór ciénto
+
+[num]
+%main
+1: junpʼeel
+2: kaʼpʼeel
+3: oxpʼeel
+4: känpʼeel
+5: joʼpʼeel
+6: wakpʼeel
+7: wukpʼeel
+8: waxakpʼeel
+9: bʼolonpʼeel
+10: lajpʼeel
+11: junlajpʼeel
+12: kaʼlajpʼeel
+13: oxlajpʼeel
+14: känlajpʼeel
+15: joʼlajpʼeel
+16: waklajpʼeel
+17: wuklajpʼeel
+18: waxaklajpʼeel
+19: bʼolonlajpʼeel
+20: winjunlajpʼeel
+21: =%none=
+
+[letters]
+// the Spanish names of the letters
+a = a
+b = be
+c = se
+d = de
+e = e
+f = efe
+g = xe
+h = at͡ʃe
+i = i
+j = xota
+k = ka
+l = ele
+m = eme
+n = ene
+o = o
+p = pe
+q = ku
+r = ere
+s = ese
+t = te
+u = u
+v = be
+w = doble u
+x = ekis
+y = je
+z = seta

@@ -1,0 +1,125 @@
+// Nyoro (Runyoro; Uganda), the spelling of 1947 that Nyoro and Tooro share.
+// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Nyoro-Tooro_language: b β, bb b, c ch t͡ʃ, j d͡ʒ, ny ɲ, r ɾ, rr r, doubled vowels long. The map is that of ttj.rules.
+// Tone is not written, and no source says how it falls in Nyoro: neither tone nor stress is shown.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nyoro.htm (R. Nzogi) has 1 to 30, the tens, 100, 200, 1000, 2000; the words are the same as in Tooro, and the forms between and above are those of ttj.rules (English Wiktionary, Tooro). Zero is the English word. A number with a sign (-5, 3.5, 50 %) is read in English: no source has the words.
+name = Nyoro
+alias = runyoro lunyoro nyo-ug
+script = Latn
+numbers = en-gb
+status = unmeasured
+thousands = ,
+apostrophe = ʼ
+
+[classes]
+P = b β c d f ɡ h j k l m n ɲ ŋ p r ɾ s t v z t͡ʃ d͡ʒ
+
+[pre]
+[’ʼ‘ʻꞌ`´] > '
+ng' > ŋ
+' > 0
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > β
+bb > b
+b > b / m_ | _b | b_
+c > t͡ʃ
+ch > t͡ʃ
+d > d
+f > f
+g > ɡ
+gy > d͡ʒ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+n > ŋ / _[kg]
+ny > ɲ
+ŋ > ŋ
+p > p
+q > k
+r > ɾ
+rr > r
+s > s
+sh > ʃ
+t > t
+v > v
+w > w
+x > ks
+y > j
+z > z
+
+[post]
+m > m̩ / #_{P}
+n > n̩ / #_{P}
+ŋ > ŋ̩ / #_[kɡ]
+
+[stress]
+none
+
+[num]
+%spellout
+0: zero
+1: emu
+2: ibiri
+3: isatu
+4: ina
+5: itaano
+6: mukaaga
+7: musanju
+8: munaana
+9: mwenda
+10: ikumi[ na >>]
+20: makumi abiri[ na >>]
+30: makumi asatu[ na >>]
+40: makumi ana[ na >>]
+50: makumi ataano[ na >>]
+60: nkaaga[ na >>]
+70: nsanju[ na >>]
+80: kinaana[ na >>]
+90: kyenda[ na >>]
+100: kikumi[ na >>]
+200: bikumi bibiri[ na >>]
+300: bikumi bisatu[ na >>]
+400: bikumi bina[ na >>]
+500: bikumi bitaano[ na >>]
+600: rukaaga[ na >>]
+700: rusanju[ na >>]
+800: runaana[ na >>]
+900: rwenda[ na >>]
+1000: rukumi[ na >%h>]
+2000: nkumi <<[ na >%h>]
+6000/1000: kakaaga[ na >%h>]
+7000/1000: kasanju[ na >%h>]
+8000/1000: kanaana[ na >%h>]
+9000/1000: kenda[ na >%h>]
+10000: omutwaro gumu[ na >%h>]
+20000/10000: emitwaro <%mi<[ na >%h>]
+100001: =%none=
+1000000: akakaikuru[ na >>]
+2000000: =%none=
+// hundreds after a thousand
+%h
+1: =%spellout=
+200: bibiri[ na >>]
+300: bisatu[ na >>]
+400: bina[ na >>]
+500: bitaano[ na >>]
+600: =%spellout=
+%mi
+2: ebiri
+3: esatu
+4: ena
+5: etaano
+6: =%spellout=

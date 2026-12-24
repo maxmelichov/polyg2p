@@ -1,0 +1,81 @@
+// Helong, western tip of Timor and Semau, Indonesia.
+// Sources: M. Balle and S. Cameron, "The interplay of quantifiers and number in Helong grammar", in "Number and quantity in East Nusantara" (Australian National University, 2014): table of the
+// consonants and vowels with their letters (ng ŋ, ʼ ʔ, y j; r w c j ny in loans), long and short vowels, the numbers. Wikipedia "Helong language": the numbers.
+// No source opened describes the stress.
+// The spelling hides the stress, and glottal stops that writers leave out.
+// 0 is read in Indonesian; this is our choice, no source for the language says so.
+name = Helong
+script = Latn
+numbers = id
+status = unmeasured
+apostrophe = ʼ
+
+[pre]
+ꞌ > ʼ
+
+[map]
+a > a
+e > e
+i > i
+o > o
+u > u
+aa > aː
+ee > eː
+ii > iː
+oo > oː
+uu > uː
+b > b
+c > t͡ʃ
+d > d
+f > f
+g > ɡ
+h > h
+j > d͡ʒ
+k > k
+l > l
+m > m
+n > n
+ng > ŋ
+ny > ɲ
+p > p
+r > r
+s > s
+t > t
+w > w
+y > j
+ʼ > ʔ
+// letters of names and loans, as in Indonesian
+q > k
+v > f
+z > s
+x > k s
+
+[stress]
+none
+
+[num]
+// no word for 0 was found
+1: mesa
+2: =%e=
+10: hngulu
+11: hngul >%e>
+20: buk <<[ beas >%e>]
+100: ngatus mesa[ >%r>]
+200: ngatus <<[ >%r>]
+1000: lihu mesa[ >%r>]
+2000: lihu <<[ >%r>]
+1000000: juta <<[ >%r>]
+%e
+1: esa
+2: dua
+3: tilu
+4: aat
+5: lima
+6: eneng
+7: itu
+8: palu
+9: sipa
+10: =%main=
+%r
+1: beas =%e=
+10: =%main=

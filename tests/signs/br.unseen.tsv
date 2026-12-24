@@ -1,0 +1,9 @@
+# type	input	expected	source (rows: the source of these rows in data/signs/br.tsv; number words: data/rules/br.rules)
+1	8%	eizh dre gant	rows percent
+1	15 ÷ 3	pemzek rannañ tri	rows div
+4	8,3	eizh skej tri	rows decimal
+9	20 €	ugent euro	rows eur
+10	25 a-raok J.K.	pemp warn ugent a-raok Jezuz-Krist	rows abbr
+11	12 °C	daouzek derez Celsius	rows degc
+11	12°	daouzek derez	rows deg
+11	12 m²	daouzek metr karrez	rows sq2

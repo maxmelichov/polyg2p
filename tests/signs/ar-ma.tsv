@@ -1,0 +1,32 @@
+# type	input	expected text	source
+# 10: as ar.tsv (MSA words)
+# 11: as ar.tsv
+1	−12 °C	نَاقِص طْنَاش دَرَجَة مِئَوِيَّة	program; CLDR units ar
+1	≥ 18	كْتَر مَن وَلَّا كَيْسَاوِي تْمَنْطَاش	arywiki "لي كيساوي 3,26"
+1	< 10	قَلّ مَن عَشْرَة	arywiki "قل من 6"
+1	#7	رَقْم سَبْعَة	arywiki "الطريق الوطنية رقم 10", "الطريق الوطنية نمرة 9"
+1	5 ‰	خَمْسَة فَالْأَلْف	CLDR units and annotation ar
+1	5 °F	خَمْس دَرَجَات فَهْرَنْهَايْت	CLDR units ar; arwiki
+2	23/09	تْلَاتَة وعَشْرِين شُتَنْبِر	program; CLDR dates ar_MA
+2	2026-12-01	وَاحِد دُجَنْبِر أَلْفِيْن وسَتَّة وعَشْرِين	program; CLDR dates ar_MA
+2	15/09/2026	خْمَسْطَاش شُتَنْبِر أَلْفِيْن وسَتَّة وعَشْرِين	program; CLDR dates ar_MA
+2	01/07-30/09	مَن وَاحِد يُولْيُوز لَتْلَاتِين شُتَنْبِر	arywiki "من 2006 ل 2016"; CLDR dates ar_MA
+3	19:30	السَّبْعَة وْنُصّ	ordinary usage (twelve-hour clock)
+3	15:30	التْلَاتَة وْنُصّ	ordinary usage (twelve-hour clock)
+4	v2.4.1	v جُوج نُقْطَة رَبْعَة نُقْطَة وَاحِد	CLDR annotation
+4	3,5	تْلَاتَة فَاصِلَة خَمْسَة	CLDR numbers ar_MA: decimal ","
+4	3.10.2	تْلَاتَة نُقْطَة عَشْرَة نُقْطَة جُوج	CLDR annotation
+5	12-18	مَن طْنَاش لَتْمَنْطَاش	arywiki "من 1971 ل 1979"
+5	3 m × 4 m	تَلْت أَمْتَار فِي رَبْع أَمْتَار	arwiki "20 مترا في 24 مترا", "9 أمتار في 7 أمتار"; CLDR units (metre)
+5	فاز 3-2	فَاز تْلَاتَة مُقَابِل جُوج	arwiki "بثلاثة أهداف مقابل هدفين", "336 مقابل 321"
+6	B12	B طْنَاش	number words of the program; letters stay
+6	AB-0471-Z	AB صِفْر رَبْعَة سَبْعَة وَاحِد Z	a group that begins with zero digit by digit; hyphen silent
+7	07700 900123	صِفْر سَبْعَة سَبْعَة صِفْر صِفْر تْسْعُود صِفْر صِفْر وَاحِد جُوج تْلَاتَة	digit by digit; digit words of the program
+7	020 7946 0018	صِفْر جُوج صِفْر سَبْعَة تْسْعُود رَبْعَة سَتَّة صِفْر صِفْر وَاحِد تْمَنْيَة	digit by digit; digit words of the program
+8	deploy.sh	deploy نُقْطَة SH	CLDR annotation
+8	/var/log/app	شَرْطَة مَائِلَة var شَرْطَة مَائِلَة log شَرْطَة مَائِلَة app	program; CLDR
+8	report_final.pdf	report شَرْطَة سُفْلِيَّة final نُقْطَة pdf	program; CLDR annotation
+9	€3.5bn	تْلَاتَة فَاصِلَة خَمْسَة مِلْيَار يُورُو	CLDR numbers ar (long); CLDR currencies (euro)
+9	$1.5M	وَاحِد فَاصِلَة خَمْسَة مِلْيُون دُولَار	CLDR numbers ar (long); currency word of the program
+9	¾	تْلَاتَة أَرْبَاع	program
+9	½	نُصّ	program
