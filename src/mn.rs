@@ -118,8 +118,8 @@ pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
             }
             // и before another vowel is the palatalisation of the consonant; the vowel is long (шуугиан ɕʊːɡʲaːŋ)
             if c == 'и' && !loan && prev_cons && n.is_some_and(|x| matches!(x, 'а' | 'о' | 'у' | 'ү' | 'ө' | 'э')) {
-                let l = u.last_mut().unwrap();
-                if !l.s.ends_with('ʲ') && !l.s.contains('ɕ') {
+                // (none after a letter that Mongolian does not have: ґиа)
+                if let Some(l) = u.last_mut().filter(|l| !l.s.ends_with('ʲ') && !l.s.contains('ɕ')) {
                     l.s.push('ʲ');
                 }
                 let (_, long) = quality(n.unwrap(), back);
@@ -475,6 +475,7 @@ mod tests {
         for (w, p) in [
             ("монгол", "mˈɔŋɢəɮ"),
             ("хүн", "xˈuŋ"),
+            ("ґиа", "ˈaː"),
             ("ном", "nˈɔm"),
             ("гэр", "ɡˈer"),
             ("сайн", "sˈæːŋ"),

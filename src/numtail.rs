@@ -139,10 +139,14 @@ pub fn is_word(lang: Lang, before: &str, numeral: &str, after: &str) -> bool {
 
 /// The text with its Roman numerals from II to XXXIX as digits: capitals I V X, two and more, in the usual form.
 fn roman_numbers(text: &str, lang: Lang) -> Option<String> {
+    let numeral = |b: &u8| matches!(b, b'I' | b'V' | b'X');
+    if !text.as_bytes().windows(2).any(|w| w.iter().all(numeral)) {
+        return None;
+    }
     let mut out = String::new();
     let mut from = 0;
     for w in text.split(|c: char| !c.is_alphanumeric()) {
-        if w.len() < 2 || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
+        if w.len() < 2 || !w.as_bytes().iter().all(numeral) {
             continue;
         }
         let Some(n) = crate::regnal::value(w) else { continue };

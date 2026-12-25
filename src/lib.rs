@@ -2516,7 +2516,7 @@ impl G2p {
     /// nothing reads the others.
     fn other_script(&self, w: &str, lang: Lang) -> Option<String> {
         let own = own_scripts(lang);
-        if !w.chars().any(|c| !neutral(c) && !own.contains(&script_id(c))) {
+        if !w.chars().any(|c| !own.contains(&script_id(c)) && !neutral(c)) {
             return None;
         }
         let parts = script_parts(w);
@@ -2901,7 +2901,7 @@ impl G2p {
         let ph = if ph.chars().any(|c| chars::letter(c) && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')) { ph } else { String::new() };
         let cap = w.chars().next().is_some_and(char::is_uppercase);
         // (a word of another script that came this far was not read: its engine's data is missing, or it is being handed over already)
-        if repeats && written.chars().all(|c| neutral(c) || script_id(c) == 0 || own_scripts(lang).contains(&script_id(c))) {
+        if repeats && written.chars().all(|c| script_id(c) == 0 || own_scripts(lang).contains(&script_id(c)) || neutral(c)) {
             memo::keep_read(lang.code(), written, (ph.clone(), lw.clone(), cap));
         }
         outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap });
@@ -3040,11 +3040,11 @@ fn by_alphabet(text: &str, lang: Lang) -> Lang {
 /// The script of a word that is written wholly in one that `lang` does not read (Latin letters are looked at elsewhere).
 fn foreign_id(w: &str, lang: Lang) -> Option<u8> {
     let mut ids = w.chars().filter(|&c| !neutral(c)).map(script_id);
-    let id = ids.next().filter(|&id| id != 0)?;
+    let id = ids.next().filter(|&id| id != 0 && !own_scripts(lang).contains(&id))?;
     if id == 2 && w.chars().filter(|c| c.is_alphabetic()).count() == 1 {
         return None; // α β γ are symbols
     }
-    (ids.all(|x| x == id) && !own_scripts(lang).contains(&id) && !lang.rule_file().is_some_and(|e| e.rules().reads(w))).then_some(id)
+    (ids.all(|x| x == id) && !lang.rule_file().is_some_and(|e| e.rules().reads(w))).then_some(id)
 }
 
 /// The first run of words (of two letters or more) in one script that `lang` does not read, with the spaces between them.

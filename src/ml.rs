@@ -188,11 +188,10 @@ pub fn word(lw: &str) -> String {
     // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (Wiktionary writes it in 380 of its 416
     // words with ിക്കു and all 49 with യ്ക്കു; ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of അടിക്കുറിപ്പ് is not
     let mut lw = lw;
-    for tail in ["ക", "ം", "ന്ന", "മ്പ", "വാ", "മോ"] {
-        for before in ["ി", "യ്"] {
-            let from = format!("{before}ക്കു{tail}");
-            if lw.contains(&from) {
-                lw = lw.replace(&from, &format!("{}ക്ക്യു{tail}", before.trim_end_matches("യ്")));
+    if lw.contains("ക്കു") {
+        for tail in ["ക", "ം", "ന്ന", "മ്പ", "വാ", "മോ"] {
+            for before in ["ി", "യ്"] {
+                lw = lw.replace(&format!("{before}ക്കു{tail}"), &format!("{}ക്ക്യു{tail}", before.trim_end_matches("യ്")));
             }
         }
     }
@@ -202,14 +201,18 @@ pub fn word(lw: &str) -> String {
     // ത് that opens a cluster is read l unless a vowel or a semivowel follows (ഉത്പത്തി, സത്കാരം are also spelled ഉൽപ്പത്തി, സൽക്കാരം);
     // not before the nasals (ആത്മ, രത്നം) or another dental
     let mut lw = lw;
-    for c in "കഖഗഘപഫബഭസശ".chars() {
-        lw = lw.replace(&format!("ത\u{0D4D}{c}"), &format!("ൽ{c}"));
+    if lw.contains("ത\u{0D4D}") {
+        for c in "കഖഗഘപഫബഭസശ".chars() {
+            lw = lw.replace(&format!("ത\u{0D4D}{c}"), &format!("ൽ{c}"));
+        }
     }
     // ര after a consonant is the trill of റ, but not after ഗ ഘ ഢ ദ ധ ഭ (പ്രിയം prijɐm, യന്ത്രം jɐn̪drɐm, but ഗ്രാമം ɡɾaːmɐm, ഇന്ദ്രൻ)
-    for c in "കഖചഛജഝടഠഡതഥപഫബമവശഷസഹ".chars() {
-        lw = lw.replace(&format!("{c}\u{0D4D}ര"), &format!("{c}\u{0D4D}റ"));
-        // before യ it stays a tap (സ്വാതന്ത്ര്യം)
-        lw = lw.replace(&format!("{c}\u{0D4D}റ\u{0D4D}യ"), &format!("{c}\u{0D4D}ര\u{0D4D}യ"));
+    if lw.contains("\u{0D4D}ര") || lw.contains("\u{0D4D}റ\u{0D4D}യ") {
+        for c in "കഖചഛജഝടഠഡതഥപഫബമവശഷസഹ".chars() {
+            lw = lw.replace(&format!("{c}\u{0D4D}ര"), &format!("{c}\u{0D4D}റ"));
+            // before യ it stays a tap (സ്വാതന്ത്ര്യം)
+            lw = lw.replace(&format!("{c}\u{0D4D}റ\u{0D4D}യ"), &format!("{c}\u{0D4D}ര\u{0D4D}യ"));
+        }
     }
     // ന is dental at the start of a word, except before യ (നല്ല, but ന്യായം), and doubled; elsewhere alveolar (വനം, അവൻ).
     // The doubled letter stands for the alveolar nn as well (എന്നെ, മിന്നൽ): the pronouns and three stems
