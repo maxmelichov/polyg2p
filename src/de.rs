@@ -124,7 +124,7 @@ impl German {
 
     /// Whether a word in small letters is known, or a regular form of a known one (kommt, steht).
     pub fn reads_as_word(&self, lw: &str) -> bool {
-        self.knows(lw) || matches!(lw, "ans" | "ums" | "aufs") || FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw)).is_ok() || lw.chars().count() > 3 && inflection(lw, &|x| x == "stehen" || self.listed(x).is_some())
+        self.knows(lw) || matches!(lw, "ans" | "ums" | "aufs") || FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw)).is_ok() || lw.chars().count() > 3 && inflection(lw, &|x| x == "stehen" || self.entry(x).is_some())
     }
 
     /// `spelled_acronym` for a word of running text: UND, ICH, ORT, TEE in capitals are words.
@@ -192,13 +192,13 @@ impl German {
                 return p;
             }
             // Schwanger|schaft before Schwan|gerschaft
-            if let Some((p, ph)) = derived(&lw, &|x| listed(x).is_some()).and_then(|(b, ph)| Some((listed(b)?, ph))) {
+            if let Some((p, ph)) = derived(&lw, &|x| self.entry(x).is_some()).and_then(|(b, ph)| Some((listed(b)?, ph))) {
                 return format!("{p}{ph}");
             }
             // Arbeits|amt, Landes|ämter: the linking s is not the onset of the short word
             if let Some((a, b)) = ["amt", "amts", "amtes", "ämter", "ämtern"].iter().find_map(|e| lw.strip_suffix(e).map(|a| (a, *e)))
                 && a != "alles"
-                && (["s", "es"].iter().any(|l| a.strip_suffix(l).is_some_and(|x| x.chars().count() > 3 && listed(x).is_some())) || a.strip_suffix('s').is_some_and(|x| FUGEN_S.iter().any(|e| x.ends_with(e))))
+                && (["s", "es"].iter().any(|l| a.strip_suffix(l).is_some_and(|x| x.chars().count() > 3 && self.entry(x).is_some())) || a.strip_suffix('s').is_some_and(|x| FUGEN_S.iter().any(|e| x.ends_with(e))))
             {
                 return join_parts(&[a.to_string(), b.to_string()], &|x: &str| self.open_part(x, 1));
             }
@@ -210,7 +210,7 @@ impl German {
         if known.is_none() && let Some(ps) = split_fugen_s(&lw) {
             return join(ps);
         }
-        let has = |x: &str| listed(x).is_some() || LOAN_PART.contains(&x);
+        let has = |x: &str| self.entry(x).is_some() || LOAN_PART.contains(&x);
         let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has)).map(join);
         let bare = |p: &str| p.replace(['ˈ', 'ˌ', 'ː'], "");
         match (known, split) {
@@ -228,9 +228,14 @@ impl German {
 
     /// The reading of the open lexicon: as written, in lower case, or as a noun.
     fn listed(&self, x: &str) -> Option<String> {
-        let l = self.open.lex.as_ref()?;
         // the source of 1921 writes a long final a without stress (Thema, Komma, Oma); Duden has a short one
-        l.get(x).or_else(|| l.get(&x.to_lowercase())).or_else(|| l.get(&capitalize(x))).map(|p| morphemes(&x.to_lowercase(), final_a(x, p)))
+        self.entry(x).map(|p| morphemes(&x.to_lowercase(), final_a(x, p)))
+    }
+
+    /// The entry `listed` reads.
+    fn entry(&self, x: &str) -> Option<&str> {
+        let l = self.open.lex.as_ref()?;
+        l.get(x).or_else(|| if x.chars().all(char::is_lowercase) { None } else { l.get(&x.to_lowercase()) }).or_else(|| l.get(&capitalize(x)))
     }
 
     /// Whether the open lexicon has `x` in just this case (a verb in lower case).
@@ -261,7 +266,7 @@ impl German {
         if let Some(b) = x.strip_suffix('s').filter(|b| depth < 4 && FUGEN_S.iter().any(|e| b.ends_with(e))) {
             return format!("{}s", part(b));
         }
-        let has = |y: &str| self.listed(y).is_some() || LOAN_PART.contains(&y);
+        let has = |y: &str| self.entry(y).is_some() || LOAN_PART.contains(&y);
         // a part of a noun (Umwelt|schutz) or a noun that is no compound (Unterschied)
         if let Some((ph, stem)) = inseparable(x, true, &|y| self.lists_lower(y)) {
             return format!("{}{}", before_vowel(ph, stem), self.open_part(stem, 4));
@@ -355,6 +360,9 @@ impl German {
     /// Spelling before 1901: Mittheilung, Hintertheil, Schalthier, Thür, vermuthen have a plain t, not t + h at a seam.
     /// Selbst-heilung, Welt-hierarchie, Prozent-hürde do have the seam and stay.
     fn reform_th(&self, w: &str) -> Option<String> {
+        if !w.contains("th") && !w.contains("Th") {
+            return None;
+        }
         let mut new = w.to_string();
         for (a, b) in OLD_TH {
             // from the right, so the offsets found stay valid
@@ -1448,11 +1456,12 @@ const NOT_PREFIXED: &[&str] = &[
 
 /// Hand-written stems that open or close a compound (`data/de_stems.txt`).
 const STEMS_TXT: &str = include_str!("../data/de_stems.txt");
-static STEMS: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+type Stems = std::collections::HashSet<String, crate::memo::Seed>;
+static STEMS: std::sync::OnceLock<Stems> = std::sync::OnceLock::new();
 
-fn stems() -> &'static std::collections::HashSet<String> {
+fn stems() -> &'static Stems {
     STEMS.get_or_init(|| {
-        let mut h = std::collections::HashSet::new();
+        let mut h = Stems::default();
         for l in STEMS_TXT.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')) {
             // Schule -> Schul- (Schulhof), Sprache -> Sprach- (Sprachkurs)
             if l.ends_with('e') && l.chars().count() >= 5 {
@@ -1465,11 +1474,11 @@ fn stems() -> &'static std::collections::HashSet<String> {
 }
 
 /// The stems listed under the adjective sections of `data/de_stems.txt`.
-static ADJ_STEMS: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+static ADJ_STEMS: std::sync::OnceLock<Stems> = std::sync::OnceLock::new();
 
-fn adj_stems() -> &'static std::collections::HashSet<String> {
+fn adj_stems() -> &'static Stems {
     ADJ_STEMS.get_or_init(|| {
-        let mut h = std::collections::HashSet::new();
+        let mut h = Stems::default();
         let mut adj = false;
         for l in STEMS_TXT.lines().map(str::trim).filter(|l| !l.is_empty()) {
             if let Some(head) = l.strip_prefix("# ---") {

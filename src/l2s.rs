@@ -13,6 +13,7 @@
 
 use std::io;
 use std::path::Path;
+use std::sync::LazyLock;
 
 use unicode_normalization::UnicodeNormalization;
 
@@ -21,6 +22,8 @@ use unicode_normalization::UnicodeNormalization;
 /// last two letters of the word (16, 17).
 pub const NF: usize = 18;
 const BEAM: usize = 6;
+/// The probability a byte of `L2s::probs` stands for.
+static ODDS: LazyLock<[f32; 256]> = LazyLock::new(|| std::array::from_fn(|p| (-(p as f32) / 16.0).exp2()));
 
 #[derive(Clone, Copy)]
 pub struct Node {
@@ -146,53 +149,74 @@ impl L2s {
         if w.is_empty() {
             return String::new();
         }
-        // beam entries: cost, chunk ids so far, primary stresses
-        let mut beam: Vec<(f32, Vec<u16>, u8)> = vec![(0.0, Vec::new(), 0)];
+        // a reading so far: cost, primary stresses, its last step in `steps`
+        let mut steps: Vec<(u16, u32)> = Vec::with_capacity(w.len() * 2 * BEAM); // chunk, step before it
+        let spell = |steps: &[(u16, u32)], mut at: u32| -> String {
+            let mut ids = Vec::with_capacity(w.len());
+            while let Some(&(c, before)) = steps.get(at as usize) {
+                ids.push(c);
+                at = before;
+            }
+            ids.iter().rev().map(|&c| self.chunks[c as usize].as_str()).collect()
+        };
+        const START: u32 = u32::MAX;
+        let mut beam: Vec<(f32, u8, u32)> = vec![(0.0, 0, START)];
+        let mut next: Vec<(f32, u8, u32, u16)> = Vec::new();
+        // the chunks of a position with their costs, by what the trees see of the reading so far
+        let mut seen: Vec<([u16; 3], usize, usize)> = Vec::new();
+        let mut acc: Vec<(u16, f32)> = Vec::new();
         for i in 0..w.len() {
-            let base = self.static_feats(&w, i);
-            let mut next: Vec<(f32, Vec<u16>, u8)> = Vec::new();
-            for (cost, seq, st) in &beam {
-                let mut f = base;
-                f[11] = seq.last().map_or(0, |&c| c + 1);
-                f[12] = if seq.len() > 1 { seq[seq.len() - 2] + 1 } else { 0 };
-                f[13] = *st as u16;
-                let mut acc: Vec<(u16, f32)> = Vec::new();
-                if let Some(&Some(c)) = forced.get(i) {
-                    acc.push((c, self.trees as f32));
-                }
-                for t in 0..if acc.is_empty() { self.trees } else { 0 } {
-                    for &(c, p) in self.dist(w[i] - 1, t, &f) {
-                        match acc.iter_mut().find(|x| x.0 == c) {
-                            Some(x) => x.1 += (-(p as f32) / 16.0).exp2(),
-                            None => acc.push((c, (-(p as f32) / 16.0).exp2())),
+            let mut f = self.static_feats(&w, i);
+            next.clear();
+            seen.clear();
+            acc.clear();
+            for &(cost, st, at) in &beam {
+                let last = steps.get(at as usize);
+                let state = [last.map_or(0, |l| l.0 + 1), last.and_then(|l| steps.get(l.1 as usize)).map_or(0, |l| l.0 + 1), st as u16];
+                let (from, to) = match seen.iter().find(|x| x.0 == state) {
+                    Some(x) => (x.1, x.2),
+                    None => {
+                        let from = acc.len();
+                        f[11..14].copy_from_slice(&state);
+                        if let Some(&Some(c)) = forced.get(i) {
+                            acc.push((c, self.trees as f32));
+                        } else {
+                            for t in 0..self.trees {
+                                for &(c, p) in self.dist(w[i] - 1, t, &f) {
+                                    match acc[from..].iter_mut().find(|x| x.0 == c) {
+                                        Some(x) => x.1 += ODDS[p as usize],
+                                        None => acc.push((c, ODDS[p as usize])),
+                                    }
+                                }
+                            }
                         }
+                        acc[from..].iter_mut().for_each(|x| x.1 = (x.1 / self.trees as f32).log2());
+                        seen.push((state, from, acc.len()));
+                        (from, acc.len())
                     }
-                }
-                for (c, p) in acc {
-                    let s = self.chunks[c as usize].contains('ˈ') as u8;
-                    if st + s > 1 {
-                        continue;
+                };
+                for &(c, p) in &acc[from..to] {
+                    let st = st + self.chunks[c as usize].contains('ˈ') as u8;
+                    if st < 2 {
+                        next.push((cost - p, st, at, c));
                     }
-                    let mut q = seq.clone();
-                    q.push(c);
-                    next.push((cost - (p / self.trees as f32).log2(), q, st + s));
                 }
             }
             if next.is_empty() {
-                return beam.first().map(|b| b.1.iter().map(|&c| self.chunks[c as usize].as_str()).collect()).unwrap_or_default();
+                return beam.first().map(|b| spell(&steps, b.2)).unwrap_or_default();
             }
             // keep the best of both stress states
             next.sort_by(|a, b| a.0.total_cmp(&b.0));
-            let mut kept: Vec<(f32, Vec<u16>, u8)> = Vec::new();
-            for e in next {
-                if kept.iter().filter(|k| k.2 == e.2).count() < BEAM {
-                    kept.push(e);
+            beam.clear();
+            for &(cost, st, at, c) in &next {
+                if beam.iter().filter(|b| b.1 == st).count() < BEAM {
+                    beam.push((cost, st, steps.len() as u32));
+                    steps.push((c, at));
                 }
             }
-            beam = kept;
         }
-        let best = beam.iter().filter(|b| b.2 == 1).chain(beam.iter().filter(|b| b.2 == 0)).next();
-        best.map(|b| b.1.iter().map(|&c| self.chunks[c as usize].as_str()).collect()).unwrap_or_default()
+        let best = beam.iter().find(|b| b.1 == 1).or(beam.first());
+        best.map(|b| spell(&steps, b.2)).unwrap_or_default()
     }
 
     pub fn parse(b: &[u8]) -> io::Result<L2s> {

@@ -268,7 +268,7 @@ def score():
     for line in open(os.path.join(DIR, "speed.tsv"), encoding="utf8"):
         x, code, r = line.split("\t")
         times[code, x].append(float(r))
-    rows += [(c, "speed", "", x, len(v), f"{max(v):.0f}", "") for (c, x), v in sorted(times.items(), key=lambda t: codes.index(t[0][0])) if x in SYSTEMS]
+    rows += [(c, "speed", "", x, len(v[-3:]), f"{max(v[-3:]):.0f}", "") for (c, x), v in sorted(times.items(), key=lambda t: codes.index(t[0][0])) if x in SYSTEMS]
     with open(TSV, "w", encoding="utf8") as f:
         f.write("code\tset\tfold\tsystem\twords or runs\tpercent right or sentences per second\twrong sounds per 100\n")
         f.writelines("\t".join(map(str, r)) + "\n" for r in rows)
