@@ -348,6 +348,10 @@ Raw text can go straight in:
 - **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`, `l'ADN`,
   `КГБ`, `ΔΝΤ` → Διεθνές Νομισματικό Ταμείο,
   `www.example.com` → double-u double-u double-u dot example dot com.
+- **English inside another language** of the Latin script (not those read by a rule file): a passage of three words or
+  more is read as English (`Aku bilang, I don't know what you mean.`), and common words
+  and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
+  (`data/names.txt`), also with an ending (`podcastu`).
 - **Tags** in square brackets pass through unchanged: sounds and actions
   (`[laughs]`, `[clears throat]`), a few moods (`[excited]`), speakers and
   pauses (`[S1]`, `[speaker 2]`, `[pause 0.5]`) and any word with an underscore
@@ -373,6 +377,7 @@ Raw text can go straight in:
 | `ru_*.lex` | RUAccent dictionaries | MIT | yes | stress falls back to suffix rules |
 | `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
 | `ru-ctx.g2p` | distilled from RUAccent | MIT | compiled in | |
+| `ru-glance.g2p` (in `data/`) | distilled from `ru-ctx.g2p` on sentences of Tatoeba and Wikinews ([docs](docs/russian.md#the-first-look)) | MIT; CC BY 2.0 FR, CC BY 4.0; attribution in NOTICE | compiled in | |
 | `es_loans.tsv` (in `data/`) | foreign words in Spanish, written for this project ([rules and sources](docs/results/es.md#foreign-words)) | Apache-2.0 | compiled in | |
 | `hak_han.tsv` (in `data/`) | Hakka in Chinese characters: word lists of the Hakka Affairs Council (Taiwan), Hànyǔ fāngyīn zìhuì (1962, lexibank/beidazihui), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | Open Government Data License 1.0 (Taiwan), CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
 | `cdo_han.tsv` (in `data/`) | Eastern Min in Chinese characters: index of the *Dictionary of the Foochow Dialect* (1929, only3km/ciklinbekin), Hànyǔ fāngyīn zìhuì and cíhuì (1962, 1964, lexibank), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | the index: public domain in the United States, its transcription MIT; CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
@@ -385,7 +390,7 @@ Raw text can go straight in:
 | `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
 | `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin, Gan, Xiang and Jin need it, Hakka and Eastern Min for text in Chinese characters |
 | `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
-| `fa.g2p` | trained on HomoRich-G2P-Persian | CC0 | yes | Persian vowels are not restored |
+| `fa.g2p` | trained on HomoRich-G2P-Persian and Tatoeba text | CC0, CC BY 2.0 FR | yes | Persian vowels are not restored |
 | `fa-read.tsv` | HomoRich-G2P-Persian (`tools/fa_read_words.py`) | CC0 | yes | some Persian words that stand alone are misread |
 | `prs-read.tsv` | HomoRich-G2P-Persian, Tajik words of HPLT 2.0 (`tools/tg_words.py`; its CC0 covers the packaging), `ur-read.tsv` (`tools/prs_words.py`); Dari also needs `fa.g2p` | CC0 | yes | Dari has the vowels of Tehran |
 | `ur.g2p`, `ur-read.tsv` | trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text; own readings | CC0 | yes | Urdu vowels are not restored |

@@ -58,6 +58,12 @@ const LOAN: &[&str] = &[
     "ter$", "teru$", "terom$", "terov$", "terk", "terstv",
     // vowel sequences native words do not have
     "ié", "ió",
+    // frequent loans and names without such a mark
+    "medic", "medit", "médi", "^medi", "^model", "model$", "modern", "^video", "^videá", "^videa", "^videu", "^videí", "^videj", "^test", "otest", "protest", "termín", "titul", "^temp", "motiv", "motív", "terap", "hotel", "motel", "detail", "^diam", "^diag",
+    "^dialó", "^dialek", "^dekád", "^depres", "^demo", "^degrad", "^dividend", "^ideá", "^idea", "^ideol", "^indi", "liter", "archite", "septemb", "decemb", "^tím", "terén", "^tenis", "stereot",
+    "aktiv", "autenti", "investi", "tradič", "tradíc", "kritiz", "kritic", "politi", "tendenc", "inštit", "inštin", "stimul", "katedr", "charakter", "koordin", "pesticíd", "palestín", "latin", "tender",
+    "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
+    "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet",
 ];
 
 #[derive(Clone, Copy, PartialEq)]
@@ -126,8 +132,12 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 }
 
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
-/// numeral `jeden jedenásť` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
-const HARD_WORDS: &[&str] = &["^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk"];
+/// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
+const HARD_WORDS: &[&str] = &[
+    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
+    // the prefix od- pred- before a vowel: odísť, odišiel, predíde
+    "^odíd", "^odís", "^odíď", "^odiš", "^predíd", "^predís", "^predíď", "^predišl",
+];
 
 fn short_vowel(c: char) -> bool {
     matches!(c, 'a' | 'ä' | 'e' | 'i' | 'o' | 'u' | 'y')
@@ -151,6 +161,9 @@ fn loan(w: &[char]) -> bool {
         return true;
     }
     let anchored = format!("^{s}$");
+    if s.starts_with("podnik") {
+        return false;
+    }
     if LOAN.iter().any(|m| anchored.contains(m)) || (anchored.contains("ektor") && !anchored.contains("iektor")) {
         return true;
     }
@@ -179,7 +192,10 @@ fn loan(w: &[char]) -> bool {
 fn adj_ending(w: &[char], i: usize) -> bool {
     let s: String = w.iter().collect();
     let n = w.len();
-    (n >= 6 && i + 3 == n && s.ends_with("ej") && !s.ends_with("ádej"))
+    (n >= 5 && i + 3 == n && s.ends_with("ej") && !["ádej", "menej", "matej", "zlodej", "ďalej"].iter().any(|e| s.ends_with(e)))
+        // the plural of persons, schopní ostatní; not dní, sní, plní, verbs (umožní) and nouns (úrovní)
+        || (n >= 5 && i + 2 == n && s.ends_with("ní") && !is_vowel_letter(w[n - 3]) && !matches!(w[n - 3], 'd' | 'h' | 'l' | 'ĺ' | 'ŕ')
+            && !["skutoční", "plyvní", "umožní", "emožní", "erejní", "častní", "uvoľní", "ozorní", "uplatní", "úrovní", "iesní", "ťovní", "arní"].iter().any(|e| s.ends_with(e)))
         || (n >= 6 && i + 4 == n && (s.ends_with("eho") || s.ends_with("emu")))
 }
 
@@ -229,7 +245,7 @@ fn soft_here(c: &[char], i: usize) -> bool {
     let a = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
     let w = part(c, i);
     let j = i - a;
-    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !w.starts_with(&['n', 'e', 'o']) && !w.starts_with(&['n', 'e', 'u']) {
+    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !w.starts_with(&['n', 'e', 'o']) && !w.starts_with(&['n', 'e', 'u']) && !covered(w, 0, &["^nerv", "^negat", "^negác"]) {
         return true;
     }
     // the plural ending -i of persons is native and soft in loans too: študenti, turisti, partizáni (not martini, bikini)
@@ -599,10 +615,17 @@ pub fn join(outs: &mut [Out]) {
             continue;
         }
         // keep the next word's own stress when the preposition has no vowel; otherwise one unit
-        let merged = glued(src, &cur.src);
-        cur.ph = merged;
+        // v Googli: the name in its Slovak spelling; one given in phonemes stays a word of its own
+        let name = crate::names::find(&cur.src, crate::Lang::Sk);
+        let word = match name {
+            Some((spelling, _)) if spelling.starts_with('/') => continue,
+            Some((spelling, ending)) => format!("{spelling}{ending}"),
+            None => cur.src.clone(),
+        };
+        cur.ph = glued(src, &word);
         prev.ph.clear();
     }
+    crate::voicing(outs, PREPS, false);
     for k in 0..n.saturating_sub(1) {
         let (a, b) = outs.split_at_mut(k + 1);
         let prev = &mut a[k];

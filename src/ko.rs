@@ -347,6 +347,8 @@ fn lexical(sy: &mut [Syl]) {
             '과' if long && matches!(sy[i - 1].co, ('ㄹ' | 'ㅁ', '\0')) => !matches!(c[i - 1], '실' | '결' | '람' | '감'),
             '집' if long && sy[i - 1].co == ('ㄹ', '\0') => !matches!(c[i - 1], '필' | '설' | '줄' | '돌'),
             '대' if long && sy[i - 1].co == ('ㄹ', '\0') => !matches!(c[i - 1], '뿔' | '벌' | '활' | '결' | '물' | '갈'),
+            // popularity 인끼 (not 인기척)
+            '기' if i == 1 && c[0] == '인' => c.get(2) != Some(&'척'),
             '값' => !matches!(c[i - 1], '반' | '싼' | '제' | '은' | '운' | '른' | '던' | '는'),
             '빛' => !(matches!(c[i - 1], '른' | '운' | '던' | '는' | '한' | '긴') || i >= 2 && c[i - 1] == '은'),
             '길' => end && sonorant && !matches!(c[i - 1], '한' | '은' | '른' | '는' | '운' | '던' | '킬' | '먼' | '큰'),
@@ -707,7 +709,7 @@ fn syllables(w: &str) -> Vec<Syl> {
 }
 
 /// Nouns that end in 의; elsewhere a final 의 before another word is the genitive.
-const UI_NOUNS: &str = "회의 주의 의의 논의 정의 합의 동의 결의 강의 문의 협의 토의 건의 항의 모의 고의 편의 유의 본의 성의 호의 예의 거의 무의 심의 열의 창의 발의 명의 적의 임의 경의 악의 선의 제의 상의 하의 탈의 수의 신의 자의 타의 축의 조의 혐의 이의 재의 저의 진의 도의 유의";
+const UI_NOUNS: &str = "회의 주의 의의 논의 정의 합의 동의 결의 강의 문의 협의 토의 건의 항의 모의 고의 편의 유의 본의 성의 호의 예의 거의 무의 심의 열의 창의 발의 명의 적의 임의 경의 악의 선의 제의 상의 하의 탈의 수의 신의 자의 타의 축의 조의 혐의 이의 재의 진의 도의 유의";
 
 /// Does the word end in the adnominal ending -ㄹ (할, 있을, 만들어질)? The object particle 을 / 를 does not count.
 fn adnominal_l(w: &[Syl]) -> bool {

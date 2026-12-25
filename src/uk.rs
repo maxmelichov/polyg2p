@@ -932,6 +932,9 @@ fn tail(w: &str, n: usize) -> &str {
     w.char_indices().rev().nth(n - 1).map_or(w, |(b, _)| &w[b..])
 }
 
+/// Prepositions, conjunctions and particles that lean on the next word (the last two are Latin letters typed for і and а).
+const WEAK: &[&str] = &["і", "та", "а", "на", "до", "не", "від", "по", "за", "із", "зі", "при", "для", "без", "під", "над", "про", "але", "що", "як", "чи", "бо", "ні", "i", "a"];
+
 /// The stress a word takes from its sentence.
 pub fn join(outs: &mut [Out]) {
     let set = |o: &mut Out, w: &str, st: usize| {
@@ -991,6 +994,8 @@ pub fn join(outs: &mut [Out]) {
             set(&mut outs[i], w, best.1);
         }
     }
+    crate::voicing(outs, &["з", "із", "без", "через"], false);
+    crate::unstress(outs, WEAK, false);
 }
 
 const ONES: [&str; 20] = [
@@ -1236,7 +1241,7 @@ mod tests {
     #[test]
     fn pronoun_after_preposition() {
         let g = crate::G2p::new(None);
-        assert_eq!(g.phonemize("до мене", crate::Lang::Uk), "dˈo mˈɛnɛ");
+        assert_eq!(g.phonemize("до мене", crate::Lang::Uk), "do mˈɛnɛ");
         assert_eq!(g.phonemize("бачить мене", crate::Lang::Uk).split(' ').next_back(), Some("mɛnˈɛ"));
     }
 

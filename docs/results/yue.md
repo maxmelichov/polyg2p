@@ -46,3 +46,7 @@ the same letters (1 3 6). espeak-ng's `yue` writes Jyutping letters with digits 
 ## 2026-12-23: faults of the text pass
 
 A bare number of 7 to 11 digits is a cardinal unless a word for a telephone stands before it.
+
+## 2026-12-25: frequent words
+
+- 重 and 近 after an adverb of degree are cung5 and kan5 (好重, 好近); 啱 is ngaam1.

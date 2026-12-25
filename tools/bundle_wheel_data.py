@@ -43,7 +43,7 @@ ALLOW = {
     "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
     "zh.lex": "Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC (Unicode, MIT, Apache-2.0; tools/build_zh.py)",
     "yue.lex": "rime-cantonese, HKCanCor (CC BY 4.0), ToJyutping (BSD-2), Unihan, OpenCC; tools/build_yue.py",
-    "fa.g2p": "trained on HomoRich-G2P-Persian (CC0), tools/train_reader.py",
+    "fa.g2p": "trained on HomoRich-G2P-Persian (CC0) and Tatoeba (CC BY 2.0 FR) text, tools/train_reader.py, tools/distill_reader.py",
     "fa-read.tsv": "HomoRich-G2P-Persian (CC0), tools/fa_read_words.py",
     "prs-read.tsv": "HomoRich-G2P-Persian (CC0), Tajik words of HPLT 2.0 (packaging CC0), ur-read.tsv (CC0), tools/prs_words.py",
     "ur.g2p": "trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text (CC0), tools/train_reader.py",

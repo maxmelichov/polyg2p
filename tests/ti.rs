@@ -109,7 +109,7 @@ fn amharic_is_untouched() {
 /// panic, and nothing outside the symbols above where the line has no Latin letter.
 #[test]
 fn ethiopic_fuzz_never_panics() {
-    const OK: &str = "ɐuiaeɨo hlmsrʃkbvtnɲʔwzʒjdɡŋpfxħʕʧʤʼʷ.,?!:";
+    const OK: &str = "ɐuiaeɨo hlmsrʃkbvtnɲʔwzʒjdɡŋpfxħʕʧʤʼʷː.,?!:";
     let g = G2p::new(None);
     let mut pool: Vec<char> = (0x1200u32..=0x139F).chain(0x2D80..=0x2DDF).chain(0xAB00..=0xAB2F).filter_map(char::from_u32).collect();
     pool.extend("።፣፤፥፦፧፡፠፨.,?!:;()-–—\"'«»…   0123456789abcXYZ%$&@[]\u{301}".chars());

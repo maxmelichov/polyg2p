@@ -173,3 +173,7 @@ Remaining disagreements with Wiktionary (`tools/en_diff.py` → `build-data/en_d
 medial *-i-* before *-ty/-ster/-lar*, where Wiktionary writes `ə`), 1.5% where
 neither does (largely Wiktionary notation: `feəmli`, `θeɪŋk`, `bɪdnɪs`), 1.7%
 where espeak is wrong and we are right.
+
+## 2026-12-25: frequent words
+
+- `Rs 500` is five hundred rupees.

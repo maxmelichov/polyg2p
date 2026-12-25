@@ -70,9 +70,9 @@ epenthesis-medial-contact	አፍንጫ	afɨnʧʼa
 epenthesis-medial-contact	እግርጌ	ɨɡɨrɡe
 epenthesis-medial-contact	ንግሥቶች	nɨɡɨstoʧ
 epenthesis-medial-contact	እርምጃ	ɨrmɨʤa
-epenthesis-final-cc-first	ስምንት	sɨmɨnt
+epenthesis-final-cc-first	ስምንት	sɨmːɨnt
 epenthesis-final-cc-first	አምስት	amɨst
-epenthesis-final-cc-first	ስድስት	sɨdɨst
+epenthesis-final-cc-first	ስድስት	sɨdːɨst
 epenthesis-final-cc-first	ንግሥት	nɨɡɨst
 epenthesis-before-long-nj	ማንኛው	manɨɲaw
 epenthesis-before-long-nj	አማርኛ	amarɨɲa
@@ -86,9 +86,9 @@ punct-preface-colon	ለምሳሌ፦ፖሊስ፣ሚሊሻ	ləmsale: polis, miliʃ
 punct-question	ማን ነህ፧	man nəh?
 punct-wordspace	ሰላም፡ዓለም	səlam aləm
 punct-doubled	እንዴት ነህ?.	ɨndet nəh?
-punct-quotes	«ሰላም» አለ።	səlam alə.
+punct-quotes	«ሰላም» አለ።	səlam alːə.
 punct-exclamation	ዋው! ሲያምር!	waw! sijamɨr!
-spacing	  አዲስ   አበባ  	adis abəba
+spacing	  አዲስ   አበባ  	adːis abəba
 number	3 ሰዎች	sost səwoʧ
 number	11	asra and
 number	21 ቀን	haja and kʼən
@@ -97,7 +97,7 @@ number	2015	hulət ʃih asra amɨst
 number-decimal	2.5	hulət nətʼb amɨst
 number-leading-zero	09	zero zətʼəɲ
 percent	50%	hamsa bəməto
-sentence	አዲስ አበባ የኢትዮጵያ ዋና ከተማ ናት።	adis abəba jəʔitjopʼja wana kətəma nat.
+sentence	አዲስ አበባ የኢትዮጵያ ዋና ከተማ ናት።	adːis abəba jəʔitjopʼja wana kətəma nat.
 sentence	እንኳን ደህና መጡ።	ɨnkʷan dəhna mətʼːu.
 sentence	አመሰግናለሁ፣ ደህና ሁን።	aməsəɡːɨnalːəhu, dəhna hun.
 sentence	ስሜ አበበ ነው።	sɨme abəbə nəw.
@@ -215,8 +215,8 @@ stem-numeral	6ቱ	sɨdɨstu
 stem-numeral	8ቱ	sɨmɨntu
 stem-numeral	ስድስተኛ	sɨdɨstəɲa
 stem-numeral	ስምንተኛ	sɨmɨntəɲa
-stem-numeral	ከስድስት	kəsɨdɨst
-stem	ትልቅ	tɨlɨkʼ
+stem-numeral	ከስድስት	kəsɨdːɨst
+stem	ትልቅ	tɨlːɨkʼ
 stem	ትልቁ	tɨlɨkʼu
 stem	ክርስቶስ	kɨrɨstos
 stem	ክርስቲያን	kɨrɨstijan

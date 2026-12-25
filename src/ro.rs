@@ -49,7 +49,7 @@ const UNSTRESSED: &[&str] = &[
 ];
 /// Function words that carry a secondary stress only (espeak: `kˌaɾe`).
 const SECONDARY: &[&str] = &[
-    "care", "pentru", "dacă", "fie", "unui", "unei", "îi", "ceea", "orice", "unor", "ori", "îmi", "îți", "unele",
+    "care", "pentru", "dacă", "fie", "unui", "unei", "îi", "ceea", "unor", "ori", "îmi", "îți", "unele",
     "niște", "tocmai", "aceștia", "unii", "acești", "multor", "căreia", "căruia", "căror", "cărora", "fiecărui",
     "fiecărei", "alea", "acelor", "anumitor", "unuia", "uneia",
 ];
@@ -57,6 +57,8 @@ const SECONDARY: &[&str] = &[
 /// Words whose pronunciation is given outright (clitic groups, `e-` → `je-`,
 /// abbreviations, foreign words). Unstressed ones carry no mark.
 const FIXED: &[(&str, &str)] = &[
+    ("anti", "ˈanti"), ("site", "sˈaɪt"), ("online", "onlˈaɪn"), ("offline", "oflˈaɪn"), ("software", "sˈoftwer"), ("live", "lˈaɪv"), ("show", "ʃˈoʊ"),
+    ("feedback", "fˈidbek"), ("job", "ʤˈob"),
     ("e", "je"), ("el", "jˈel"), ("ea", "jˈa"), ("ei", "jˈeɪ"), ("ele", "jˈele"), ("eu", "jˈeʊ"),
     ("este", "jˈeste"), ("ești", "jˈeʃtʲ"), ("era", "jeɾˈa"), ("eram", "jeɾˈam"), ("erai", "jeɾˈaɪ"),
     ("erați", "jeɾˈatsʲʲ"), ("erau", "jeɾˈaʊ"), ("ești", "jˈeʃtʲ"),
@@ -241,7 +243,7 @@ const INFINITIVES_A: &str = "abandona aborda abrevia accelera accentua accepta a
 
 /// More stressed vowels (upper case): pronouns and determiners, nouns and names off the default syllable, and
 /// 3sg present forms with a stressed stem.
-const STRESS2: &str = "unUl Unui Unei Unor Unele Unii Unora Unuia Uneia Altui Altei Altor Altora Altuia Alteia cĂrui cĂruia cĂreia cĂror \
+const STRESS2: &str = "adIcă isUs marIa cântA orIce unUl Unui Unei Unor Unele Unii Unora Unuia Uneia Altui Altei Altor Altora Altuia Alteia cĂrui cĂruia cĂreia cĂror \
     cĂrora fiecĂrui fiecĂrei fiecĂruia fiecĂreia mUltor mUltora acElași acElorași acEluiași acEleiași acEiași acEi acEa \
     acEl Însuși Însăși Înșiși Înseși Însele Însumi Însămi Însuți Însăți Înșine Înșivă cElelalte cElorlalte ceIlalți \
     cElălalt ceAlaltă cElorlalți cEluilalt cEleilalte Altceva Altcineva Altundeva Altcuiva Altcumva cuivA oricE oricIne \
@@ -339,6 +341,17 @@ fn word_raw(w: &str) -> String {
         if parts.is_empty() {
             return String::new();
         }
+        // an English loan with its article: site-ul, feedback-ul, show-uri
+        if let (2, Some(p), "ul" | "ului" | "uri" | "urile" | "urilor") = (parts.len(), fixed().get(parts[0]), parts[parts.len() - 1]) {
+            return format!("{p}{}", word(parts[1]).replace(['ˈ', 'ˌ'], ""));
+        }
+        // the verb keeps its stress before a pronoun: făcându-se, spune-mi, uitați-vă
+        if parts.len() == 2 && matches!(parts[1], "mă" | "te" | "se" | "ne" | "vă" | "mi" | "ți" | "și" | "i" | "le" | "o") {
+            let verb: Vec<char> = norm(parts[0]).chars().collect();
+            if verb.iter().filter(|c| is_v(**c)).count() > 1 {
+                return read(&norm(&parts.concat()), Some(stress_letter(&verb, &segment(&verb))));
+            }
+        }
         if parts.len() == 2 && (clitic_part(parts[0]) || clitic_part(parts[1])) {
             return word(&parts.concat());
         }
@@ -352,7 +365,11 @@ fn word_raw(w: &str) -> String {
         let outs: Vec<String> = parts.iter().map(|p| word(p)).filter(|p| !p.is_empty()).collect();
         return outs.join(" ");
     }
-    let lw = norm(&w);
+    read(&norm(&w), None)
+}
+
+/// One word of letters only; `at` is the stressed letter where it is known.
+fn read(lw: &str, at: Option<usize>) -> String {
     if lw.is_empty() {
         return String::new();
     }
@@ -360,9 +377,9 @@ fn word_raw(w: &str) -> String {
     if !chars.iter().any(|&c| is_v(c)) {
         return spell_consonants(&chars);
     }
-    let level = if UNSTRESSED.contains(&lw.as_str()) {
+    let level = if UNSTRESSED.contains(&lw) {
         Level::None
-    } else if SECONDARY.contains(&lw.as_str()) {
+    } else if SECONDARY.contains(&lw) {
         Level::Secondary
     } else {
         Level::Primary
@@ -372,7 +389,7 @@ fn word_raw(w: &str) -> String {
     if nuclei.is_empty() {
         return segs.iter().map(|s| s.ph).collect();
     }
-    let letter = stress_letter(&chars, &segs);
+    let letter = at.unwrap_or_else(|| stress_letter(&chars, &segs));
     let stressed = nucleus_at(&segs, &nuclei, letter);
     // an unstressed hiatus i before a final u is a glide (mˈedju); stressed it stays (tɨrzˈiʊ)
     let mut primary = stressed;

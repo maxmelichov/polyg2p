@@ -121,3 +121,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 ## 2026-12-23: faults of the text pass
 
 `m.in. 3 ministrów`: między innymi governs nothing; `49,99 zł` with the grosze.
+
+## Small words (2026-12-25)
+
+More prepositions and conjunctions (`na do po za przez że ale` …, `WEAK` in `src/pl.rs`) lose their stress before another word of the phrase. Alone they keep it.

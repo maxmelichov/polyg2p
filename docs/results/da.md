@@ -154,7 +154,7 @@ a 256-slot IPA inventory built on the Piper phoneme set (after NFD normalisation
 ordinals up to 100 (`24. december` fireogtyvende, `100. gang` hundrede), `d.` before a date as den,
 `sek.`, `m.v.`, `pt.`/`p.t.`, and numeric dates with an ordinal day (`12.3.2021` tolvte marts).
 
-Not modelled: weak forms of function words in running speech, stød in derived and inflected words outside the
+Not modelled: stød in derived and inflected words outside the
 lexicon.
 
 ## 2026-12-23
@@ -177,3 +177,13 @@ https://da.wikipedia.org/wiki/Christian_4. ("Christian den Fjerde").
 ## 2026-12-23: faults of the text pass
 
 frk. frøken; `3,50 kr.` with the coin apart. `kl` without its point is klokken before a number; `1/4 liter` is en kvart liter, `1/4 svarede` en fjerdedel.
+
+## Small words (2026-12-25)
+
+Articles, pronouns, prepositions, conjunctions and auxiliaries (`WEAK` in `src/da.rs`) have no stress, stød or length before another word of the phrase
+(`jeg er i byen` jɑ æɐ̯ i …); alone and at the end of a phrase they keep them (`hvad ser du på?`). Before, every word had a full stress. In 250 sentences
+63% of the words are now stressed, 67% in espeak-ng. Not done: stressed `den` and `det` (`den mand`), `en` as a number written as a word.
+
+## 2026-12-25: frequent words
+
+- `at` before an infinitive is `ʌ`; `podcast` has English sounds.

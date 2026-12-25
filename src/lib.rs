@@ -12,6 +12,7 @@ pub mod en_accent;
 mod en_medicine;
 mod en_derive;
 pub mod en_text;
+mod english_run;
 pub mod es;
 pub mod fold;
 pub mod hetero;
@@ -51,6 +52,7 @@ pub mod norm;
 mod slavic_num;
 mod num_gender;
 mod ru_case;
+pub mod ru_glance;
 mod codes;
 mod marks;
 mod short;
@@ -772,6 +774,41 @@ pub struct Out {
     pub cap: bool,
 }
 
+/// Takes the stress off the small words of `weak` inside a phrase. A word alone keeps it, and the last word of a phrase unless `at_end`
+/// (a preposition before its noun is weak, `hvad ser du på` is not; the postpositions of Hindi are weak there too).
+pub(crate) fn unstress(outs: &mut [Out], weak: &[&str], at_end: bool) {
+    for i in 0..outs.len() {
+        let last = |k: usize| k + 1 == outs.len() || outs[k].pause_after;
+        let alone = last(i) && (i == 0 || last(i - 1));
+        if !alone && (at_end || !last(i)) && weak.contains(&outs[i].src.as_str()) {
+            outs[i].ph = outs[i].ph.replace('ˈ', "");
+        }
+    }
+}
+
+/// The last consonant of a word before the next word of the phrase. A preposition of `preps` is one with its noun: z vodo, but s before
+/// sestro. With `all` the end of every word is voiced before a voiced stop or fricative (mož dela mˈɔʒ dˈɛla).
+pub(crate) fn voicing(outs: &mut [Out], preps: &[&str], all: bool) {
+    const PAIRS: [(&str, &str); 10] = [("f", "v"), ("tʃ", "dʒ"), ("tɕ", "dʑ"), ("ts", "dz"), ("p", "b"), ("t", "d"), ("k", "ɡ"), ("s", "z"), ("ʃ", "ʒ"), ("t̪", "d̪")];
+    for k in 1..outs.len() {
+        let (a, b) = outs.split_at_mut(k);
+        let (word, next) = (&mut a[k - 1], b[0].ph.trim_start_matches(['ˈ', 'ˌ']));
+        let prep = preps.contains(&word.src.as_str());
+        if word.pause_after || next.is_empty() || !(prep || all) {
+            continue;
+        }
+        let voiced = next.starts_with(['b', 'd', 'ɡ', 'z', 'ʒ']);
+        let voiceless = next.starts_with(['p', 't', 'k', 'f', 's', 'ʃ', 'x', 'h', 'c']);
+        // before a vowel, m or r a preposition sounds as it is written
+        let voice = voiced || prep && !voiceless && word.src.ends_with(['b', 'd', 'g', 'z', 'ž', 'б', 'д', 'з']);
+        let pair = PAIRS.map(|(l, v)| if voice { (l, v) } else { (v, l) });
+        if let Some((end, to)) = pair.into_iter().find(|(end, _)| (voice || prep && voiceless) && word.ph.ends_with(end)) {
+            word.ph.truncate(word.ph.len() - end.len());
+            word.ph.push_str(to);
+        }
+    }
+}
+
 /// The G2P engine. Language resources load lazily on first use.
 pub struct G2p {
     data_dir: Option<PathBuf>,
@@ -1234,6 +1271,9 @@ impl G2p {
                 return out;
             }
         }
+        if let Some(out) = self.phonemize_with_english(text, lang) {
+            return out;
+        }
         if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy) {
             // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
             let en = |s: &str| self.phonemize_decoded(s, Lang::En);
@@ -1369,6 +1409,28 @@ impl G2p {
         parts.join(" ")
     }
 
+    /// The passages of English in a text of another Latin-script language are read as English (english_run.rs).
+    fn phonemize_with_english(&self, text: &str, lang: Lang) -> Option<String> {
+        if lang.is_non_latin() || lang.base() == Lang::En || lang.rule_file().is_some() || !english_run::likely(text) {
+            return None;
+        }
+        let runs = english_run::find(text, &|w| self.english().has_word(w));
+        if runs.is_empty() {
+            return None;
+        }
+        let (mut parts, mut from) = (Vec::new(), 0);
+        for (a, b) in runs {
+            // the marks after the passage close it
+            let b = b + text[b..].len() - text[b..].trim_start_matches(text::KEPT_PUNCT).len();
+            parts.push(self.phonemize_text(text[from..a].trim(), lang));
+            parts.push(self.phonemize_text(&text[a..b], Lang::En));
+            from = b;
+        }
+        parts.push(self.phonemize_text(text[from..].trim(), lang));
+        parts.retain(|p| !p.is_empty());
+        Some(parts.join(" "))
+    }
+
     /// Split around `[tag]` spans, phonemize the text between them, keep the tags.
     fn phonemize_with_tags(&self, text: &str, lang: Lang) -> Option<String> {
         let spans = clean::tag_spans(text);
@@ -1424,6 +1486,8 @@ impl G2p {
         // telephone numbers, versions, sums, web addresses (codes.rs)
         let codes = signs(text, lang);
         let text = codes.as_deref().unwrap_or(text);
+        let joined = names::joined(text, lang);
+        let text = joined.as_deref().unwrap_or(text);
         // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
         // sign and the symbols below see ASCII digits
         let arn;
@@ -1556,7 +1620,8 @@ impl G2p {
                     en_accent::apply(self.english(), &mut outs, a);
                 }
             }
-            Lang::De | Lang::Ru | Lang::It => {}
+            Lang::De | Lang::Ru => {}
+            Lang::It => it::join(&mut outs),
             Lang::Fr => fr::join(&mut outs),
             Lang::Pt | Lang::PtPt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
@@ -2526,7 +2591,10 @@ impl G2p {
             };
             let ending = ending.trim_start_matches(['\'', '-']);
             if !ending.is_empty() {
-                ph.extend(self.read_word(ending, ending, lang, outs).chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')));
+                let read = self.read_word(ending, ending, lang, outs);
+                // (a lone s is the ending, not the letter's name)
+                let read = if ending == "s" && read.chars().count() > 1 { "s" } else { &*read };
+                ph.extend(read.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')));
             }
             return Some(ph);
         }
@@ -2735,9 +2803,9 @@ impl G2p {
                 }
             }
         }
-        // the plural or the genitive of an acronym that could be read as a word: es ONGs, da USAs
-        if matches!(lang, Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::Pt | Lang::PtPt | Lang::Da | Lang::Nb | Lang::Sv) && w.len() <= 5 {
-            if let Some(ph) = w.strip_suffix('s').filter(|h| h.len() > 1 && spell::is_spelled(h, lang)).and_then(|h| spell::spell(h, lang)) {
+        // the plural or the genitive of an acronym that could be read as a word: es ONGs, da USAs (but DAs, WAs: a shift held too long)
+        if matches!(lang, Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::Pt | Lang::PtPt | Lang::Da | Lang::Nb | Lang::Sv | Lang::De | Lang::Nl | Lang::Af | Lang::Cs | Lang::Sk | Lang::Tr | Lang::Id) && w.len() <= 5 {
+            if let Some(ph) = w.strip_suffix('s').filter(|h| (h.len() > 2 || h.len() == 2 && (*h == "EU" || !h.contains(['A', 'E', 'I', 'O', 'U']))) && spell::is_spelled(h, lang)).and_then(|h| spell::spell(h, lang)) {
                 outs.push(Out { ph: format!("{ph}{}", if matches!(lang, Lang::Pt | Lang::PtPt) && pt::is_european() { "ʃ" } else { "s" }), punct: String::new(), pause_after: false, src: lw, cap: true });
                 return;
             }

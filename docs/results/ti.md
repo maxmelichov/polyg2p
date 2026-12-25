@@ -122,3 +122,7 @@ word, so it checks that the rule does not damage the other guttural contexts; it
 
 No letter rule changed. Tigrinya has its own abbreviation list (`src/ti_abbr.tsv`: `ዶ/ር`, `ቤ/ት`, `እ.ኤ.አ.`, `ኪ.ሜ.`); it read them letter by
 letter before. `10፡30` is read as a clock time, `5 km` with the unit after the number.
+
+## 2026-12-25: frequent words
+
+- ክልተ, ኣሎ and ሽዱሽተ have their long consonants; ንእሽቶ is `nɨʔɨʃto`.

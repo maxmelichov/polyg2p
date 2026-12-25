@@ -94,14 +94,18 @@ real use. The `g2p` command says so on stderr when it finds no `ru_accents.lex`.
 
 ## Cost and switches
 
-The student runs only on sentences that contain a homograph. Over ordinary text (Tatoeba) Russian costs about 1 ms per sentence on
-one core with the int8 kernel. `POLYG2P_RU_CTX=0` is the fast option, at the price of the homographs.
+The student is needed only in sentences that contain a homograph (17% of Tatoeba, 37% of news), but one pass takes 0.2 to 0.3 ms per
+letter on one core of a Ryzen 7950X, a hundred times the rest of the work. So a small model looks first, and the student is asked only for
+the words that one is not sure of ([The first look](#the-first-look)). On that core Russian reads about 4,600 Tatoeba sentences per second, 530 without
+the first look; long news sentences 220, before 70.
 
-- A line longer than the model takes (320 characters) is read sentence by sentence, one pass for all words of a sentence.
+- A line of more than 120 characters is read sentence by sentence, one pass for all words of a sentence that are still open.
 - An int8 copy of `ru-ctx.g2p` (15 MB) is compiled into the
   crate, so Russian works with no data folder.
 - A `ru-ctx.g2p` in the data folder overrides the built-in copy.
-- `POLYG2P_RU_CTX=0` turns the student off. Homographs then take the
+  The first look was trained on the built-in copy, so with a file of your own it is not used: a copy of `data/ru-ctx.g2p` there is the
+  way to have every question answered by the student.
+- `POLYG2P_RU_CTX=0` turns both off. Homographs then take the
   dictionary's first candidate; все/всё keeps the dictionary spelling (no neighbour-word rule).
 
 On aarch64 CPUs with the dot-product extension, Apple Silicon included, the
@@ -112,6 +116,29 @@ f32.
 Building with `RUSTFLAGS="--cfg polyg2p_portable"` removes both the int8 kernel
 and the NEON f32 tiles, so arm64 output matches x86_64 bit for bit (see
 [Speed](../README.md#speed) in the README).
+
+### The first look
+
+`ru-glance.g2p` (1.1 MB, compiled in, `src/ru_glance.rs`) is an encoder of two layers over whole words: ten words on each side of the word in
+question, each as itself, its endings and its beginning. It repeats the student (`tools/train_ru_glance.py`; sources in `NOTICE`). From the word, the length of the sentence and the lead of the best
+reading over the next it knows the odds of an error, and it answers only where they are small. 107 words that the student reads one way in 99.8 %
+of 300 and more sentences (Тома, деньги, потом) always get that reading.
+
+How often its answers are the student's, on sentences in none of the training rows (equal sentences removed, with ё = е and case and
+punctuation ignored):
+
+| text | sentences | questions | answered | the student's answer | sentences whose phonemes change |
+|---|---|---|---|---|---|
+| Tatoeba | 80,650 | 15,644 | 93.1% | **99.68%** (14,522 of 14,568) | 0.06% |
+| Wikinews | 60,000 | 28,351 | 80.7% | **99.51%** (22,775 of 22,888) | 0.24% |
+| Common Voice (a source not trained on) | 14,926 | 3,941 | 87.7% | 99.59% (3,442 of 3,456) | 0.09% |
+
+The bar for an answer was raised once after a look at such counts, so the rows are close to unseen, not fully.
+
+Of the changed sentences 60 were read (not by a native speaker): the new reading is right in 41, the old in 18, one word has both.
+
+On sentences with a person's choice ([heteronyms](heteronyms.md#russian-measured-no-change)) nothing is lost: stress 170 of 191 (the student
+alone 169), ё 592 of 679 (593).
 
 ## Data
 
@@ -233,3 +260,7 @@ scoring; test was scored once.
 |---|---|---|---|---|---|
 | spelled-out numerals | dev | 3 824 | 73.1 % | **97.4 %** | 25.8 % |
 | spelled-out numerals | test | 959 | 72.6 % | **96.9 %** | 28.5 % |
+
+## 2026-12-25: frequent words
+
+- ё: `полет подъем объем козел наем` always, `звезды сестры` in a sentence of one or two words, `все` before a closing predicate in -о (Все понятно).

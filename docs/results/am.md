@@ -340,3 +340,7 @@ outside the table are not marked at all; the layer adds no guess for them.
 
 No letter rule changed. A clock time typed with the Ethiopic word space (`10፡30`) is read like `10:30`; `እ.ኤ.አ.`, `ኪ.ሜ.` and a few
 more abbreviations are read. The abbreviations of place names (`ቅ.ቀ.`) are not.
+
+## 2026-12-25: frequent words
+
+- Everyday words have their long consonants without the optional table (እኛ, ሁሉ, ስድስት, አዲስ, አለ, አይደለም).

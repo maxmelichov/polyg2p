@@ -15,6 +15,7 @@ use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::stress::Accents;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -224,7 +225,8 @@ const EXC: &[(&str, &str)] = &[
     ("logisch", "lˈoːxis"), ("logische", "lˈoːxisə"), ("cover", "kˈɔvər"), ("special", "spˈɛʃɑl"), ("initiatief", "inisjaːtˈif"),
     ("initiatieven", "inisjaːtˈivən"), ("initiatiefnemer", "inisjaːtˈifneːmər"), ("initieel", "iniʃˈeːl"), ("regering", "rəɣˈeːrɪŋ"),
     ("regeringen", "rəɣˈeːrɪŋən"), ("regeren", "rəɣˈeːrən"), ("religie", "rəlˈiɣi"), ("religies", "rəlˈiɣis"), ("reserve", "rəzˈɛrvə"),
-    ("agenda", "aːɣˈɛndaː"), ("assistent", "ɑsistˈɛnt"), ("assistente", "ɑsistˈɛntə"), ("systeem", "sistˈeːm"), ("zichzelf", "zɪxzˈɛlf"),
+    ("agenda", "aːɣˈɛndaː"), ("tantes", "tˈɑntəs"), ("vertel", "vərtˈɛl"), ("degene", "dəɣˈeːnə"), ("degenen", "dəɣˈeːnən"), ("chauffeur", "ʃoːfˈøːr"), ("jury", "ʒˈyri"), ("dankjewel", "dɑŋkjəʋˈɛl"),
+    ("teleurgesteld", "təlˈøːrɣəstɛlt"), ("teleurgestelde", "təlˈøːrɣəstɛldə"), ("teleurstelling", "təlˈøːrstɛlɪŋ"), ("teleurstellen", "təlˈøːrstɛlən"), ("teleurstellend", "təlˈøːrstɛlənt"), ("assistent", "ɑsistˈɛnt"), ("assistente", "ɑsistˈɛntə"), ("systeem", "sistˈeːm"), ("zichzelf", "zɪxzˈɛlf"),
     ("nieuw", "nˈiw"), ("nieuws", "niws"), ("eeuw", "eːw"), ("eeuwen", "ˈeːwən"), ("leeuw", "lˈeːw"),
     ("sneeuw", "sneːw"), ("schuw", "sxyw"), ("ruw", "ryw"), ("duw", "dyw"), ("zwaluw", "zʋˈaːlyw"), ("kieuw", "kiw"),
 ];
@@ -249,6 +251,13 @@ fn eren_table() -> &'static HashMap<&'static str, (u32, u32)> {
 
 /// Is the `e` of -eren a schwa after these two letters (vergad-eren vs stud-eren)?
 fn eren_schwa(before: &str) -> bool {
+    // bevorderen, marmeren; blokkeren, presteren
+    if ["vord", "marm", "bet", "huiv", "oud"].iter().any(|x| before.ends_with(x)) {
+        return true;
+    }
+    if ["blokk", "prest", "rest", "pret", "loss", "publiek"].iter().any(|x| before.ends_with(x)) {
+        return false;
+    }
     let t = eren_table();
     let key: String = before.chars().rev().take(2).collect::<Vec<_>>().into_iter().rev().collect();
     if let Some(&(s, e)) = t.get(key.as_str()) {
@@ -643,7 +652,7 @@ const PREFIX_STRESSED: &[&str] = &[
 const PREFIX_VOWEL_OK: &[&str] =
     &["on", "uit", "in", "af", "aan", "om", "bij", "achter", "onder", "boven", "binnen", "buiten", "tussen", "tegen", "voor", "over"];
 /// Native words in -ele whose e is a schwa (the rest are inflected loans in -eel).
-const ELE_NATIVE: &[&str] = &["enkele", "edele", "dubbele", "wankele", "ijdele", "vele", "hele", "stekele", "nevele", "regele"];
+const ELE_NATIVE: &[&str] = &["enkele", "edele", "dubbele", "wankele", "ijdele", "vele", "hele", "stekele", "nevele", "regele", "ibele", "nozele"];
 const TIE_HEADS: &[(&str, &str)] = &[
     ("politie", "poːlˈitsi"), ("actie", "ˈɑksi"), ("informatie", "ɪnfɔrmˈaːtsi"), ("vakantie", "vaːkˈɑnsi"), ("relatie", "reːlˈaːtsi"),
     ("organisatie", "ɔrɣaːnizˈaːtsi"), ("communicatie", "kɔmynikˈaːtsi"), ("administratie", "ɑtministrˈaːtsi"),
@@ -1049,6 +1058,31 @@ fn plain_seam(w: &str) -> Option<usize> {
 const FUNC: &[&str] = &["de", "het", "een", "er", "je", "ze", "we", "me", "te", "en", "u", "ge", "op", "in", "om", "aan", "uit", "bij", "na", "mee", "toe", "af", "weg", "voor", "door", "over", "onder", "tegen"];
 
 fn analyze(w: &str, depth: usize) -> String {
+    let p = parts(w, depth);
+    static T: OnceLock<Accents> = OnceLock::new();
+    let Some(k) = T.get_or_init(|| Accents::parse(include_str!("../data/nl_stress.txt"), syllables)).word(w) else { return p };
+    // counted from the end: the i of patiënt has no sound of its own
+    let after = syllables(&w.chars().collect::<Vec<_>>()).len() - k;
+    let mut p = p.replace(['ˈ', 'ˌ'], "");
+    // voltooid: ooi is written with two signs
+    let at = nuclei(&p);
+    let Some(&at) = at.get(if at.len() > k + after { k } else { at.len().saturating_sub(after) }) else { return p };
+    // a weak e is full under the stress: ellˈɛndig, volˈeːdig
+    if let Some(rest) = p[at..].strip_prefix('ə') {
+        let open = rest.chars().nth(1).is_some_and(|c| "aeiouyɑɛɔɪəø".contains(c));
+        p = format!("{}{}{rest}", &p[..at], if open { "eː" } else { "ɛ" });
+    }
+    p.insert(at, 'ˈ');
+    p
+}
+
+/// Where the vowels of a word begin.
+fn syllables(c: &[char]) -> Vec<usize> {
+    let u = units(c);
+    (0..u.len()).filter(|&i| u[i].v).map(|i| unit_start(&u, i)).collect()
+}
+
+fn parts(w: &str, depth: usize) -> String {
     if let Some(p) = exc().get(w) {
         if depth == 0 || !FUNC.contains(&w) {
             return p.to_string();
@@ -1094,8 +1128,12 @@ fn analyze(w: &str, depth: usize) -> String {
             if *p == "er" && !ER_STEMS.iter().any(|s| rem.starts_with(s)) {
                 continue;
             }
-            if *p == "be" && matches!(rem, "ker" | "kers" | "kertje" | "kertjes") {
-                continue; // beker
+            // beker, beter, bezig, bevend; on|tevreden
+            if *p == "be" && (matches!(rem, "ker" | "kers" | "kertje" | "kertjes" | "ven" | "vend" | "vende") || rem.starts_with("ter") || rem.starts_with("zig"))
+                || *p == "ge" && matches!(rem, "vend" | "vende")
+                || *p == "ont" && rem.starts_with("evred")
+            {
+                continue;
             }
             if *p == "ge" && (rem.starts_with("ving") || rem.starts_with("ner")) {
                 continue; // om-geving, wet-geving
@@ -1134,6 +1172,7 @@ fn analyze(w: &str, depth: usize) -> String {
                 continue;
             }
             let head = match (*p, rem.chars().next().unwrap_or('#')) {
+                ("terug", _) => "tərˈɵx".to_string(),
                 ("mis", 'd') => "mˈɪz".to_string(),
                 ("af", 'd') => "ˈɑv".to_string(),
                 ("aan", 'k') => "ˈaːŋ".to_string(),
@@ -1358,8 +1397,9 @@ fn open_before(cl: &str, next_vowel: bool) -> bool {
 const STRESS_SUFFIX: &[(&str, usize)] = &[
     ("erings", 2), ("erne", 2), ("elle", 2), ("ette", 2), ("esse", 2), ("enne", 2),
     ("ië", 3), ("iteiten", 2), ("iteit", 1), ("aties", 2), ("atie", 2), ("ische", 3), ("isch", 2), ("ismen", 2), ("isme", 2),
+    ("ect", 1), ("ecten", 2), ("uct", 1), ("ucten", 2), ("ict", 1), ("icten", 2), ("iëren", 2), ("ures", 2), ("fases", 2), ("kanen", 2), ("ianen", 2), ("biel", 1), ("fiel", 1), ("tiel", 1),
     ("isten", 2), ("ist", 1), ("uren", 2), ("uur", 1), ("eringen", 3), ("ering", 2), ("eren", 2), ("erijen", 2), ("erij", 1),
-    ("ties", 2), ("tie", 2), ("sies", 2), ("sie", 2), ("cie", 2), ("ieën", 2), ("ieuze", 2), ("ieus", 1), ("ieke", 2),
+    ("cratieën", 2), ("cratie", 1), ("ties", 2), ("tie", 2), ("sies", 2), ("sie", 2), ("cie", 2), ("ieën", 2), ("ieuze", 2), ("ieus", 1), ("ieke", 2),
     ("iek", 1), ("iers", 1), ("ier", 1), ("eel", 1), ("ele", 2), ("eurs", 1), ("eur", 1), ("euse", 2), ("euze", 2),
     ("eus", 1), ("onen", 2), ("oon", 1), ("aal", 1), ("ale", 2), ("aten", 2), ("aat", 1), ("ine", 2), ("ijnen", 2),
     ("ijn", 1), ("ein", 1), ("oenen", 2), ("oen", 1), ("eau", 1), ("ese", 2), ("ees", 1), ("eten", 2), ("eet", 1),
@@ -1407,6 +1447,7 @@ fn rewrite(w: &str) -> String {
                 || after.starts_with('o')
                 || after.starts_with("ee")
                 || after.starts_with("eu")
+                || after.starts_with("ël")
                 || (c[i] == 't' && after.starts_with("ënt"));
             // but not -tie(s)/-cie(s) and not ti + vowel digraphs like "tieu(w)"
             if sh && !after.starts_with("ieu") {
@@ -2131,7 +2172,7 @@ mod tests {
             ("ontwikkeling", "ɔntʋˈɪkəlɪŋ"), ("onafhankelijk", "ˌɔnˌɑfhˈɑŋkələk"), ("ongeveer", "ˌɔnɣəvˈeːr"), ("aangeven", "ˈaːnɣˌeːvən"),
             ("interessant", "ɪntərɛsˈɑnt"), ("universiteit", "ˌynivɛrsitˈɛɪt"), ("telefoon", "teːləfˈoːn"),
             ("generaal", "ɣeːnərˈaːl"), ("materiaal", "maːteːriˈaːl"), ("student", "stydˈɛnt"), ("energie", "eːnərʒˈi"),
-            ("economie", "eːkoːnoːmˈi"), ("familie", "fˈaːmili"), ("regering", "rəɣˈeːrɪŋ"), ("verandering", "vərˈɑndərɪŋ"),
+            ("economie", "eːkoːnoːmˈi"), ("familie", "faːmˈili"), ("regering", "rəɣˈeːrɪŋ"), ("verandering", "vərˈɑndərɪŋ"),
             ("eenentwintig", "ˈeːnəntʋˌɪntəx"), ("zevenentwintig", "zˈeːvənəntʋˌɪntəx"),
         ] {
             assert_eq!(word(w), p, "{w}");

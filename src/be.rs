@@ -176,7 +176,12 @@ pub fn word(lw: &str) -> String {
             marked = letters.len().checked_sub(1);
             continue;
         }
-        letters.push(if ch == '’' || ch == 'ʼ' { '\'' } else { ch });
+        // (и щ ъ are Russian letters, for a Russian word in the text)
+        letters.push(match ch {
+            '’' | 'ʼ' => '\'',
+            'и' => 'і',
+            _ => ch,
+        });
     }
     let vowel_idx: Vec<usize> = letters.iter().enumerate().filter(|(_, x)| is_vowel(**x)).map(|(i, _)| i).collect();
     let nv = vowel_idx.len();
@@ -234,8 +239,12 @@ pub fn word(lw: &str) -> String {
             'ц' => segs.push(cons(if soft { "tsʲ" } else { "ts" }, false)),
             'ч' => segs.push(cons("tʂ", false)),
             'ш' => segs.push(cons("ʂ", false)),
+            'щ' => {
+                segs.push(cons("ʂ", false));
+                segs.push(cons("tʂ", false));
+            }
             'ў' => segs.push(sonor("w")),
-            'ь' | '\'' => {}
+            'ь' | 'ъ' | '\'' => {}
             'а' => segs.push(Seg { p: "a", vowel: true, voiced: true, obstruent: false }),
             'о' => segs.push(Seg { p: "o", vowel: true, voiced: true, obstruent: false }),
             'у' => segs.push(Seg { p: "u", vowel: true, voiced: true, obstruent: false }),

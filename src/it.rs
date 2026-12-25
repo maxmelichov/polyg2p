@@ -49,7 +49,7 @@ const FIXED: &[(&str, &str)] = &[
     ("altrove", "altrˈove"),
     ("amatori", "amatˈorɪ"),
     ("ambiente", "ambjˈɛnte"),
-    ("ancora", "aŋkˈora"),
+    ("ancora", "ankˈora"),
     ("anni", "ˈannɪ"),
     ("anno", "ˈanno"),
     ("appena", "apːˈena"),
@@ -405,6 +405,7 @@ const FIXED: &[(&str, &str)] = &[
     ("queste", "kwˈeste"),
     ("questi", "kwˈestɪ"),
     ("questo", "kwˈesto"),
+    ("razzi", "rˈaʣːɪ"),
     ("record", "rˈɛkord"),
     ("reddito", "rˈɛdːito"),
     ("resti", "rˈɛstɪ"),
@@ -482,6 +483,9 @@ const FIXED: &[(&str, &str)] = &[
     ("strategia", "strateʤˈia"),
     ("studente", "stʊdˈɛnte"),
     ("studenti", "stʊdˈɛntɪ"),
+    ("subita", "subˈita"),
+    ("subite", "subˈite"),
+    ("subiti", "subˈiti"),
     ("sufficiente", "sʊffiʧˈɛnte"),
     ("svizzera", "zvˈitːsera"),
     ("tecnologia", "teknoloʤˈia"),
@@ -570,7 +574,11 @@ const ENCLITIC: &[&str] = &[
 const IMPERFECT: &[&str] = &["evo", "evi", "eva", "evamo", "evate", "evano"];
 const U_NUCLEUS: &[&str] = &["suo", "sua", "sue", "tuo", "tua", "tue", "due", "bue", "lui", "cui", "fui"];
 /// zz that is voiced (mèzzo, azzurro); the default for zz is voiceless.
-const VOICED_ZZ: &[&str] = &["mezz", "azzurr", "rozz", "brezz", "bizzarr", "razz", "zizzan", "gazz", "olezz", "orzz"];
+const VOICED_ZZ: &[&str] = &["mezz", "azzurr", "rozz", "brezz", "bizzarr", "razzo", "zizzan", "gazz", "olezz", "orzz", "azzard", "dozzin", "magazzin", "lazzar", "amazzon",
+    "buzzurr", "azzer", "frizz", "azzim", "ghiribizz"];
+/// z after n or r that is voiced (pranzo, orzo); it is voiceless in the others (stanza, forza).
+const VOICED_Z: &[&str] = &["pranz", "bronz", "abbronz", "sbronz", "bonz", "romanz", "manz", "ronz", "gonz", "donzell", "garz", "benzin", "arzill", "barzellett",
+    "gorgonzol", "penzol", "melanzan", "verz", "orz", "zanzar", "zenzer"];
 /// English and other loanwords in everyday Italian (hand-written).
 const LOAN: &[(&str, &str)] = &[
     ("computer", "kompjˈuter"), ("internet", "ˈinternet"), ("john", "ʤɔn"), ("york", "jˈɔrk"),     ("sushi", "sˈuʃi"), ("weekend", "wˈikɛnd"), ("baseball", "bˈɛizbol"), ("sandwich", "sˈɛndwiʧ"),
@@ -1854,7 +1862,7 @@ impl Italian {
                     }
                     // negozi, servizi, grazie: a single z before i is voiceless
                     let before_i = base(nx) == 'i';
-                    let voiced = lex_z.unwrap_or(i == 0 || (is_v(pv) && is_v(nx) && !before_i));
+                    let voiced = lex_z.unwrap_or_else(|| i == 0 || (is_v(pv) && is_v(nx) && !before_i) || VOICED_Z.iter().any(|z| lw.starts_with(z)));
                     out.push_str(if voiced { "ʣ" } else { "ts" });
                 }
                 'h' => {}
@@ -1887,6 +1895,20 @@ impl Italian {
             i += 1;
         }
         out
+    }
+}
+
+/// `subito` after avere is the participle of subire (ho subito un danno), the adverb where a participle follows (ha subito detto).
+pub fn join(outs: &mut [crate::Out]) {
+    const AVERE: &[&str] = &["ho", "hai", "ha", "abbiamo", "avete", "hanno", "avevo", "avevi", "aveva", "avevamo", "avevate", "avevano", "abbia", "abbiano", "avrà", "avranno", "avrebbe", "avrebbero", "avere", "aver", "avendo", "avesse", "avessero"];
+    for i in 1..outs.len() {
+        if outs[i].src != "subito" || !AVERE.contains(&outs[i - 1].src.as_str()) {
+            continue;
+        }
+        let next = outs.get(i + 1).filter(|_| !outs[i].pause_after).map_or("", |o| o.src.as_str());
+        if !["ato", "uto", "ito", "tto", "sto", "so", "rto", "nto", "lto"].iter().any(|e| next.ends_with(e)) {
+            outs[i].ph = "subˈito".into();
+        }
     }
 }
 

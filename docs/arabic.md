@@ -561,3 +561,7 @@ the learned word.
 - Phrase level: the article after a vowel and the MSA linking alif are handled; cross-word epenthesis (bint
   kbīre → binit kbīre) and the Egyptian assimilation of the article to ج ك are not.
 - Homographs the context does not settle are read with the commoner vowelling (وكتب as wa-katab or wa-kutub).
+
+## 2026-12-25: frequent words
+
+- A final ى after the article is read as ي (المصرى, الدورى, as Egyptian print writes it) but in the words that do end in -ā (المستشفى, الكبرى). بكره is bukra in the Levant and the Gulf.

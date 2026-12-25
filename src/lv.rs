@@ -2,10 +2,10 @@
 //!
 //! Rules (Wikipedia, "Latvian phonology", and the Wiktionary Latvian pronunciation appendix,
 //! both CC BY-SA, read 2026-11-28):
-//! * stress is on the first syllable of a word (the pitch accent is not marked: tier A);
+//! * stress is on the first syllable of a word, in some compounds and adverbs on the second (`second_stress`; the pitch accent is not marked: tier A);
 //! * `ā ē ī ū` are long (`ː`), `ie` is a diphthong, native `o` is `uo` (loans keep `o`, `loan_shape`, `et_loan`);
 //! * `e ē` are open `æ` before a back vowel in the next syllable, otherwise closed `ɛ`; the
-//!   quality is lexical in the language, this rule is a stand-in without a lexicon;
+//!   quality is lexical in the language, this rule is a stand-in without a lexicon (`broad`: common nominatives with `æ`);
 //! * `ķ ģ ļ ņ` are the palatals `c ɟ ʎ ɲ`; `c č dz dž š ž` are `ts tʃ dz dʒ ʃ ʒ`; `h` is `x`;
 //! * loans without a mark of their own are known by being shared with other languages (`data/lv_intl.txt`, `shared_stem`);
 //! * a doubled consonant is long; `n` before `k g` is `ŋ`;
@@ -23,6 +23,31 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "aː", "beː", "tseː", "deː", "eː", "ef", "ɡeː", "xaː", "iː", "jɔt", "kaː", "el", "em", "en", "oː", "peː", "kuː",
     "er", "es", "teː", "uː", "veː", "dubultveː", "iks", "iɡrek", "zeː",
 ]);
+
+/// Words stressed on the second syllable: compounds with ne- jeb- ik- vis- (neviens, jebkurš, vislabāk) and some adverbs and greetings.
+fn second_stress(w: &str) -> bool {
+    const WORDS: &[&str] = &[
+        "kāpēc", "tāpēc", "tāpat", "tepat", "turpat", "tikpat", "šepat", "paldies", "uzreiz", "mazliet", "vismaz", "nemaz", "nekā", "joprojām", "pavisam", "vienalga", "patiešām", "arvien", "aizvien",
+        "labdien", "labrīt", "labvakar", "pagalam", "diemžēl", "nevienmēr",
+    ];
+    let form = |x: &str| {
+        ["kas", "kad", "kur", "ko", "kam", "kurš", "kura", "kuru", "kuras", "kuram", "kurai", "kurā", "kuri", "kāds", "kāda", "kādu", "kādas", "kādam", "kādai", "kādā", "kādi", "kādus", "kādiem", "kādos", "kādām", "kādīgi"].contains(&x)
+            || ["viens", "viena", "vienu", "vienas", "vienam", "vienai", "vienā", "vien", "vieni", "vienus"].contains(&x)
+    };
+    WORDS.contains(&w)
+        || ["ne", "jeb", "ik"].iter().any(|p| w.strip_prefix(p).is_some_and(form))
+        || w.strip_prefix("vis").is_some_and(|x| ["āk", "ākais", "ākā", "āko", "ākie", "ākās", "ākajā", "ākajam", "ākajiem"].iter().any(|e| x.ends_with(e)) || ["pirms", "kaut", "apkārt", "notaļ", "beidzot", "kārtībā"].contains(&x))
+        || w.starts_with("pusotr")
+}
+
+/// Is the e of this nominative in -s open, as in its other forms (cilvēks as cilvēka)? Not mežs, ūdens, piemērs.
+fn broad(w: &str) -> bool {
+    const STEMS: &[&str] = &[
+        "tēv", "bērn", "dēl", "spēk", "zēn", "vec", "cilvēk", "jēl", "lēn", "lepn", "meln", "sen", "ret", "resn", "zem", "zelt", "vesel", "ezer", "grēk", "pelēk", "krēsl", "zvēr", "vēder", "mezgl", "sekl",
+        "bebr", "dzelten", "pulksten", "spilven", "gredzen", "īlen", "ērt", "met", "skolēn", "vērt", "svēt", "grezn", "dzestr",
+    ];
+    w.strip_suffix('s').is_some_and(|x| STEMS.iter().any(|s| x == *s || x.ends_with(s) && s.chars().count() > 3)) || ["laikmets", "priekšmets", "diemžēl"].contains(&w)
+}
 
 /// Function words read without a stress mark.
 const UNSTRESSED: &[&str] = &[
@@ -81,7 +106,7 @@ const LOAN_PARTS: &[&str] = &["skop", "drom", "olog", "oloģ", "katalog", "epilo
 fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
     // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
-    if w.starts_with("simbol") || w.strip_prefix("kron").is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) {
+    if w.starts_with("simbol") || ["kron", "zon", "kod"].iter().find_map(|p| w.strip_prefix(p)).is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) || w == "kods" {
         return true;
     }
     // native: kantoris, Madona, kopējs (but kopēt), projām
@@ -144,7 +169,7 @@ fn loan_shape(c: &[char]) -> bool {
 /// `personvārds`). A list by hand, without a source of its own.
 const LOAN_FIRST: &[&str] = &[
     "kino", "velo", "moto", "foto", "neiro", "vibro", "mikro", "makro", "hidro", "narko", "mono", "pseido", "orto", "turbo", "porno", "retro", "person",
-    "norm", "projekt", "romān", "motor", "robot", "protest", "produkt", "protokol",
+    "norm", "projekt", "romān", "motor", "robot", "protest", "produkt", "protokol", "likumprojekt",
 ];
 
 /// The word in one spelling for all languages: no length and palatal marks, one letter for the sounds of c s z, of i j y, of v w.
@@ -291,9 +316,12 @@ pub fn word(w: &str) -> String {
             'a' => segs.push(seg("a", K::V)),
             'ā' => segs.push(seg("aː", K::V)),
             'e' | 'ē' => {
-                // first vowel of the following syllable
-                let fv = c[i + 1..].iter().copied().find(|x| BACK.contains(*x) || FRONT.contains(*x));
-                let open = fv.is_some_and(|x| BACK.contains(x)) && !loan;
+                // the vowel of the following syllable
+                let next = |i: usize| (i + 1..n).find(|&k| BACK.contains(c[k]) || FRONT.contains(c[k]));
+                let before_back = |i: usize| next(i).map_or_else(|| broad(&lw), |k| BACK.contains(c[k]));
+                // an open e opens the one before it in vesels, ezera, pelēks
+                let both = ["vesel", "ezer", "pelēk", "vēder", "dzelten", "gredzen"].iter().any(|s| lw.starts_with(s));
+                let open = (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
                 let (s, l) = if open { ("æ", "æː") } else { ("ɛ", "ɛː") };
                 segs.push(seg(if ch == 'ē' { l } else { s }, K::V));
             }
@@ -369,8 +397,13 @@ pub fn word(w: &str) -> String {
         i += 1;
     }
     // -šs / -žs at the end of a word: one sibilant (ašs, ciešs)
-    if segs.len() >= 2 && segs[segs.len() - 1].ph == "s" && matches!(segs[segs.len() - 2].ph.as_str(), "ʃ" | "ʒ") {
-        segs.pop();
+    if let [.., b, s] = &mut segs[..] {
+        if s.ph == "s" && matches!(b.ph.as_str(), "ʃ" | "ʒ" | "ts" | "tʃ") {
+            if b.ph == "ʒ" {
+                b.ph = "ʃ".into();
+            }
+            segs.pop();
+        }
     }
     // j between a consonant and a consonant or the end is the consonant's palatalization: rupjš rupʲʃ,
     // skumjš skumʲʃ (every such word in the Wiktionary pronunciations); the palatalized stop then takes the
@@ -400,11 +433,16 @@ pub fn word(w: &str) -> String {
         }
     }
     let mut out = String::new();
-    let mut stressed = !UNSTRESSED.contains(&lw.as_str());
-    for sg in &segs {
-        if sg.k == K::V && stressed {
-            out.push('ˈ');
-            stressed = false;
+    // 0: the next vowel is stressed
+    let mut wait = if UNSTRESSED.contains(&lw.as_str()) { segs.len() } else { usize::from(second_stress(&lw)) };
+    for (i, sg) in segs.iter().enumerate() {
+        // (ai, au, ei are two of these)
+        if sg.k == K::V && !(i > 0 && segs[i - 1].k == K::V) {
+            if wait == 0 {
+                out.push('ˈ');
+                wait = segs.len();
+            }
+            wait = wait.saturating_sub(1);
         }
         out.push_str(&sg.ph);
     }
@@ -493,9 +531,9 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("māja", "mˈaːja"), ("ļoti", "ʎˈuoti"), ("ziema", "zˈiema"), ("jūra", "jˈuːra"),
-            ("ģimene", "ɟˈimɛnɛ"), ("pulkstenis", "pˈulkstɛnis"), ("ceļš", "tsˈɛʎʃ"), ("cilvēks", "tsˈilvɛːks"),
-            ("un", "un"), ("dzeltens", "ʣˈɛltɛns"), ("rupjš", "rˈupʲʃ"), ("skumjš", "skˈumʲʃ"), ("dobjš", "dˈuopʲʃ"),
-            ("kurpju", "kˈurpju"),
+            ("ģimene", "ɟˈimɛnɛ"), ("pulkstenis", "pˈulkstɛnis"), ("ceļš", "tsˈɛʎʃ"), ("cilvēks", "tsˈilvæːks"),
+            ("un", "un"), ("dzeltens", "ʣˈæltæns"), ("rupjš", "rˈupʲʃ"), ("skumjš", "skˈumʲʃ"), ("dobjš", "dˈuopʲʃ"),
+            ("kurpju", "kˈurpju"), ("neviens", "nɛvˈiens"), ("nekad", "nækˈad"), ("vislabāk", "vislˈabaːk"), ("aizvien", "aizvˈien"), ("mežs", "mˈɛʃ"), ("vecs", "vˈæʦ"), ("vesela", "vˈæsæla"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

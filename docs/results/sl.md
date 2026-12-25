@@ -74,3 +74,20 @@ scoring; test was scored once.
 ## 2026-12-23: faults of the text pass
 
 `ol` before a consonant is ou̯ in the roots with an old syllabic l (volk, dolg, poln, solza, jabolko; en.wikipedia "Slovene phonology" states the change and that it is not predictable, so the roots are listed; the WikiPron list agrees with 38 of its 42 words of these roots, a count made on the whole list); °C is read; tel. pribl. t. j.; SŽ by letter names. spolni, spolnost have another root and keep the l. evro is masculine (en evro). min and kWh are read (dve minuti, ena kilovatna ura); 101 agrees too (sto en kilometer).
+
+## Voicing between words (2026-12-25)
+
+A preposition is one with the next word (`z vodo` z ʋˈɔdɔ, `iz hiše` is xˈiʃɛ, `k bratu` ɡ brˈatu), and the end of any word is voiced before a voiced stop or
+fricative (`mož dela` mˈɔʒ dˈɛla); shared code: `voicing` in `src/lib.rs`. Before, `z` was read `s` everywhere.
+
+## Stress without the optional files (2026-12-25)
+
+`data/sl_stress.txt`: endings and frequent words, written by hand and checked against Sloleks 3.0. Words of two or more syllables in the FLEURS test
+sentences and other running text, right stress by token: 64% -> 90%. A fleeting e is `ə` (`konec` kˈɔnəts, `pomemben` pɔmˈɛmbən, `sem` səm).
+The list was written while looking at the same running text, so new text will do somewhat worse; over all 313,000 forms with 100 or more uses in Gigafida,
+weighted by use, it is right for 90%.
+`tools/sl_lex.py` builds the optional `sl.lex` from Sloleks again (891,618 forms).
+
+## 2026-12-25: frequent words
+
+- `g.` `ga.` `dr.` `prof.` before a name.

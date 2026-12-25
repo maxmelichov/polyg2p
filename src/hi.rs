@@ -19,7 +19,14 @@ pub const DECIMAL: &str = "दशमलव";
 /// English letter names as spoken in hi text (ए बी सी style), phonemized by this module's own rules.
 pub const LETTERS: Option<&[&str; 26]> = Some(&["ˈeː", "bˈi", "sˈi", "ɖˈi", "ˈi", "ˈeːpʰ", "ɟˈi", "ˈeːc", "ˈaːi", "ɟˈeː", "kˈeː", "ˈeːl", "ˈeːm", "ˈeːn", "ˈoː", "pˈi", "kjˈuː", "ˈaːɾ", "ˈeːs", "ʈˈi", "jˈuː", "ʋˈi", "ɖˈʌbljuː", "ˈeːks", "ʋˈaːi", "zˈeːɖ"]);
 
-pub fn join(_outs: &mut [Out]) {}
+/// Postpositions, particles, conjunctions and forms of "to be": they lean on the word before them.
+const WEAK: &[&str] = &[
+    "ने", "को", "से", "में", "पर", "तक", "का", "के", "की", "ही", "भी", "तो", "और", "कि", "है", "हैं", "हूँ", "हूं", "हो", "था", "थे", "थी", "थीं",
+];
+
+pub fn join(outs: &mut [Out]) {
+    crate::unstress(outs, WEAK, true);
+}
 
 const NUM: indic::Indian = indic::Indian {
     ones: "शून्य एक दो तीन चार पाँच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस \
@@ -172,11 +179,18 @@ pub(crate) fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
 /// Elements that open a new word inside a compound or derivative: the schwa rules read what stands before them and
 /// the element itself as two words (एकीकरण eːkiːkəɾəɳ, गाँधीनगर ɡaːndʰiːnəɡəɾ, मूर्खपन muːɾkʰpən).
 const ELEMENTS: &[&str] = &[
-    "करण", "करणों", "जनक", "नगर", "पन", "हीन", "भूमि", "पात", "वचन", "क्रम", "पहिया",
+    "करण", "करणों", "जनक", "नगर", "पन", "हीन", "भूमि", "पात", "वचन", "क्रम", "पहिया", "चारी", "चारियों",
 ];
 
 /// Unit index where the last element of a compound starts, if the word ends in one of [`ELEMENTS`] and enough stands before it.
 fn boundary(lw: &str, u: &[U]) -> Option<usize> {
+    // असफलता, हमसफर: a prefix, then the word
+    if lw.starts_with("असफल") {
+        return Some(1);
+    }
+    if lw.starts_with("हमसफ") {
+        return Some(4);
+    }
     let e = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3)?;
     let at = u.len() - indic::decode(e, indic::DEVA).len();
     // a virama before the element joins it to the word (संस्करण)
@@ -298,7 +312,43 @@ fn schwas(u: &[U]) -> Vec<bool> {
     keep
 }
 
+/// Loan words as they are written with the dot; the dot is mostly left out in print (हजार, जरूरत), the sound is not.
+/// The first stem a word starts with counts (`*` anywhere in the word, `=` the whole word), so the ones without a dot stand first.
+const DOTTED_Z: &str = "गुजरात गुजरांवाला बाजरा बाजरे मेजर मेज़बान नाजी जिलेबी जोरू जोरहाट अजीब दर्जन तेजस =तेजा तेजाजी तेजप आवाजाही =बाजा =बाजे =बाजों बाजप बाजीराव यूजी *ज़्याद *ज़ादा चीज़ हज़ार आवाज़ ज़रूर ज़रुर नज़र ज़मीन ज़मीद ज़मींद रोज़ तेज़ मज़बूत मज़दूर बाज़ार बज़ार ज़िंद ज़िन्द इंतज़ार इन्तज़ार ज़ोर मज़ा मज़ाक =सज़ा दरवाज़ दर्वाज़ कमज़ोर आज़ाद नाराज़ मरीज़ अंदाज़ अन्दाज़ कागज़ इजाज़त मंज़ूर मंज़िल मन्ज़िल मन्ज़ल ज़िद जहाज़ ज़हर ज़हरील ज़िक्र ज़िम्म ज़रिए ज़रिये ज़रिया ज़रा ज़ंजीर ज़माने ज़माना ज़मानत ज़बान ज़ुबान ज़बरदस्त ज़ाहिर नाजायज़ नाज़ साज़िश सब्ज़ी सब्ज़िय दर्ज़ी कर्ज़ मर्ज़ी मरज़ी फर्ज़ आज़म हाज़िर वज़ीर गज़ल परहेज़ नमाज़ लिहाज़ लफ्ज़ मेज़ हुज़ूर लाज़मी इज्ज़त ज़िल अर्ज़ी बाज़ी बाज़ जनाज़ तराज़ू ज़ख्म ज़ुल्म ज़मीर ज़ेवर ज़ुकाम ज़कात इज़ाफ मिज़ाज जायज़ एतराज़ ऐतराज़ अफज़ल अज़ान परवाज़ आगाज़ खज़ान तमीज़ लज़ीज़ गज़ब पुर्ज़ा कब्ज़ा कब्ज़े नवाज़ गुज़र गुज़ार वज़न वज़नी अज़ीज़ ज़ीरो न्यूज़ बिज़नेस बिज़नस सीरीज़ रिलीज़ ज़ोन साइज़ म्यूज़ि डिज़ाइन प्लीज़ रिज़ल्ट रिज़र्व यूज़ क्विज़ सरप्राइज़ डीज़ल पॉज़िटिव मैगज़ीन अमेज़न ब्राज़ील वीज़ा सीज़न एक्सरसाइज़ मूवीज़ एक्ज़ाम प्रेज़ेंट डेज़र्ट टीज़र ब्राउज़र फ्रीज़ बिज़ी =राज़ी ताज़ा ताज़ी ताज़े तरोताज़ कमीज़ इज़हार औज़ार";
+/// फ without its dot is f (फिल्म, सिर्फ, काफी) but in the native stems: at the start of a word, but for loans that look alike, and inside one.
+const PH_START: &str = "फिर फांस फाँस फल फूल फट फैल फेंक फंस फँस फसा फसे फूट फेर फालत फूं फूँ फुँ फुं फेफड फुर्त फिसल फाड फोड फीक फाटक फूस फफूंद फड फावड फुहार फांक फाँक फुफ फूफ फुला फुलि फुल्क फुलक फुस फेन फाल्गुन फागुन फंद फांद फाँद फक्कड फुटकर फूहड फन फब फदक फली";
+const F_START: &str = "फिराक फिरोज फिरदौस फिरंग फलस्तीन फलान फलाँ फलां फेरारी फंड फुलटाइम फंक फंग फंग्शन फटीग";
+const PH_INSIDE: &str = "सफल विफल त्रिफल प्रतिफल श्रीफल मूंगफल मूँगफल गुफा उफान उफन हेरफेर हेराफेर उलटफेर तोड़फोड तोडफोड कानफोड भंडाफोड राशिफल क्षेत्रफल सीताफल सुफल कुफल गुणनफल कर्मफल हांफ हाँफ फडफ लतफ बरफी";
+
+/// The word as it is said: dots that print leaves out, सिंह as सिंघ, the silent visarga of दुःख.
+fn respell(lw: &str) -> String {
+    let mut w = lw.replace("ःख", "ख");
+    if let Some(head) = w.strip_suffix("सिंह") {
+        w = format!("{head}सिंघ");
+    }
+    if w.contains('ज') && !w.contains("ज\u{93C}") {
+        for e in DOTTED_Z.split(' ') {
+            let stem = e.trim_start_matches(['*', '=']);
+            let plain = stem.replace('\u{93C}', "");
+            if if e.starts_with('=') { w == plain } else if e.starts_with('*') { w.contains(&plain) } else { w.starts_with(&plain) } {
+                w = w.replacen(&plain, stem, 1);
+                break;
+            }
+        }
+    }
+    let starts = |l: &str| l.split(' ').any(|s| w.starts_with(s));
+    let native = starts(PH_START) && !starts(F_START) || PH_INSIDE.split(' ').any(|s| w.contains(s));
+    if w.contains('फ') && !w.contains("फ\u{93C}") && !native {
+        w = w.replace('फ', "फ\u{93C}");
+    }
+    w
+}
+
 pub fn word(lw: &str) -> String {
+    if lw == "यह" {
+        return "jˈeː".into();
+    }
+    let lw = &*respell(lw);
     let mut u = indic::decode(lw, indic::DEVA);
     if !u.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) {
         return String::new();
@@ -385,6 +435,16 @@ pub fn word(lw: &str) -> String {
         }
     }
     stress(&mut segs);
+    // the inherent vowel is ɛ before an h that closes its syllable or has the same vowel after it (पहला, कहना, शहर, बहन; not कहा, बहुत)
+    for i in 0..segs.len().saturating_sub(1) {
+        let (coda, same) = segs.get(i + 2).map_or((false, false), |x| (x.k == K::C, x.schwa));
+        if segs[i].schwa && segs[i + 1].ph == "h" && (coda || same) {
+            segs[i].ph = if segs[i].ph.starts_with('ˈ') { "ˈɛ".into() } else { "ɛ".into() };
+            if same {
+                segs[i + 2].ph = segs[i + 2].ph.replace(['ə', 'ʌ'], "ɛ");
+            }
+        }
+    }
     segs.iter().map(|s| s.ph.as_str()).collect()
 }
 
@@ -451,7 +511,7 @@ mod tests {
             ("करना", "kˈʌɾnaː"),         // VC_CV: the ra schwa goes
             ("निकलना", "nɪkˈʌlnaː"),      // right to left: the stem keeps its second schwa
             ("समझने", "səmˈʌɟʰneː"),
-            ("सहनशील", "səhənʃˈiːl"),
+            ("सहनशील", "sɛhɛnʃˈiːl"),
             ("लोकसभा", "lˈoːksəbʰaː"),   // a final two-syllable element keeps its schwa, the first part loses its own
             ("खुशखबरी", "kʰʊʃkʰˈʌbɾi"),   // three deletable schwas in a row: plain right to left, no element boundary
             ("एकतरफ़ा", "eːktˈʌɾfaː"),

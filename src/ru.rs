@@ -36,6 +36,7 @@ use std::collections::HashMap;
 use std::path::Path;
 
 use super::lexicon::Lexicon;
+use super::ru_glance::Glance;
 use super::tagger::{Logits, Tagger};
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -43,6 +44,8 @@ use std::rc::Rc;
 /// The context student shipped with the crate (int8, 15 MB; see `tools/train_ru.py`).
 /// A `ru-ctx.g2p` in the data directory overrides it; `POLYG2P_RU_CTX=0` disables both.
 const RU_CTX_BUILTIN: &[u8] = include_bytes!("../data/ru-ctx.g2p");
+/// Its first look (`ru_glance.rs`).
+pub(crate) const RU_GLANCE: &[u8] = include_bytes!("../data/ru-glance.g2p");
 
 // ===========================================================================
 // tables (generated from the Python modules; dict order kept where it matters)
@@ -1477,6 +1480,10 @@ fn py_split(s: &str) -> Vec<String> {
 // ===========================================================================
 
 const YO_LITERARY_E: &[&str] = &["далеко", "недалеко"];
+/// Words whose last е is ё, whatever the sentence.
+const YO_ALWAYS: &[&str] = &["полет", "подъем", "объем", "козел", "наем", "съем", "заем"];
+/// Nouns that are far more often the form in ё, where the sentence is too short to tell (Звезды сияют).
+const YO_ALONE: &[&str] = &["звезды", "слезы", "сестры", "жены", "белье", "жилье", "сырье", "чутье", "питье"];
 
 fn is_ru_vowel(c: char) -> bool {
     matches!(c, 'а' | 'е' | 'ё' | 'и' | 'о' | 'у' | 'ы' | 'э' | 'ю' | 'я')
@@ -1517,17 +1524,22 @@ pub trait ContextModels {
     fn has_homograph_model(&self) -> bool;
     /// ё-tagger over `sentence` (lower case, words space-separated, punctuation
     /// glued to the preceding word): word-start char offset -> YO (true) / NO_YO.
-    /// `words`/`offsets` are the tokens and their offsets in `sentence`.
+    /// `words`/`offsets` are the tokens and their offsets in `sentence`, `asked` the numbers of those whose label is wanted.
     /// Called once per text, only if it has >= 3 words and one of them is a
     /// ё-homograph.
-    fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize]) -> HashMap<usize, bool>;
+    fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize], asked: &[usize]) -> HashMap<usize, bool>;
     /// Pick one of `hypotheses` ('+'-forms) for token `word_index`; `marked` is the
     /// sentence with that word wrapped in `<w></w>`.
     fn choose_stress(&self, word_index: usize, marked: &str, hypotheses: &[String]) -> String;
-    /// A cheap first look at one question: `yo`: is it е (0) or ё (1), else which of `options` stresses. `None`: not sure.
-    /// When every question of a text gets an answer here, the two functions above are not called.
-    fn glance(&self, words: &[String], word_index: usize, yo: bool, options: usize) -> Option<usize> {
-        let _ = (words, word_index, yo, options);
+    /// The words the two functions above will be asked about, before they are: offset and length in the sentence. Not called for a
+    /// text so long that `marked` holds a part of it.
+    fn will_ask(&self, spans: &[(usize, usize)]) {
+        let _ = spans;
+    }
+    /// A cheap first look at one question: which of `forms` ('+'-forms) is the word `word_index`; without forms: is it е (0) or
+    /// ё (1). `None`: not sure, and the two functions above are asked.
+    fn glance(&self, words: &[String], word_index: usize, forms: &[String]) -> Option<usize> {
+        let _ = (words, word_index, forms);
         None
     }
 }
@@ -1549,7 +1561,7 @@ impl ContextModels for Overrides {
     fn has_homograph_model(&self) -> bool {
         !self.stress.is_empty()
     }
-    fn yo_labels(&self, _sentence: &str, _words: &[String], offsets: &[usize]) -> HashMap<usize, bool> {
+    fn yo_labels(&self, _sentence: &str, _words: &[String], offsets: &[usize], _asked: &[usize]) -> HashMap<usize, bool> {
         self.yo.iter().filter_map(|(&i, &v)| offsets.get(i).map(|&o| (o, v))).collect()
     }
     fn choose_stress(&self, word_index: usize, _marked: &str, hypotheses: &[String]) -> String {
@@ -1560,18 +1572,29 @@ impl ContextModels for Overrides {
     }
 }
 
+type Rows = (Vec<usize>, Logits);
+
 /// The native context student (`ru-ctx.g2p`, trained by `tools/train_ru.py`): a
 /// character-level encoder distilled from RUAccent's homograph classifier and
 /// ё-tagger. One pass per sentence serves both decisions; the pass is cached so
 /// every homograph in the sentence reuses it.
 pub struct TaggerCtx<'a> {
     model: &'a Tagger,
-    cache: RefCell<HashMap<String, (Vec<usize>, Logits)>>,
+    first: Option<&'a Glance>,
+    /// the characters of the sentence whose answer is wanted (`will_ask`); empty: not known, all
+    asked: RefCell<Vec<(usize, usize)>>,
+    /// by start and text of a window: its characters that were asked for and their logits
+    cache: RefCell<HashMap<(usize, String), Rows>>,
 }
 
 impl<'a> TaggerCtx<'a> {
     pub fn new(model: &'a Tagger) -> Self {
-        TaggerCtx { model, cache: RefCell::new(HashMap::new()) }
+        TaggerCtx { model, first: None, asked: RefCell::default(), cache: RefCell::new(HashMap::new()) }
+    }
+
+    /// With a small model that is asked first (`ContextModels::glance`); the large one then reads only what that one is not sure of.
+    pub fn after(self, first: Option<&'a Glance>) -> Self {
+        TaggerCtx { first, ..self }
     }
 
     /// The window of at most `max_len` characters that `focus` is read in: (start offset, window text). A longer text is cut into
@@ -1579,8 +1602,10 @@ impl<'a> TaggerCtx<'a> {
     /// (with the next one when it is short: `в г. `), and a sentence that is too long itself in windows that overlap by a quarter.
     fn window(&self, sc: &[char], focus: usize) -> (usize, String) {
         const SHORT: usize = 40;
+        /// A text up to this long is read whole.
+        const WHOLE: usize = 120;
         let max = self.model.cfg.max_len;
-        if sc.len() <= max {
+        if sc.len() <= WHOLE.min(max) {
             return (0, sc.iter().collect());
         }
         // the first word that starts at `p` or later, before `to`
@@ -1589,7 +1614,12 @@ impl<'a> TaggerCtx<'a> {
         let (mut start, mut own) = (0, 0);
         loop {
             let end = (start + max).min(sc.len());
-            let stop = (own + SHORT..end).find(|&k| sc[k - 1] == ' ' && matches!(sc[k - 2], '.' | '!' | '?' | '…'));
+            // (А. С. Пушкин, ул. Мира, т. е.: no end behind a word of one to three letters and a full stop)
+            let ends = |k: usize| match sc[k - 1] {
+                '.' => sc[..k - 1].iter().rev().take(4).all(|c| c.is_alphabetic()),
+                c => matches!(c, '!' | '?' | '…'),
+            };
+            let stop = (own + SHORT..end).find(|&k| sc[k - 1] == ' ' && ends(k - 1));
             let (next, end) = match stop {
                 Some(k) => (k, k),
                 None if end == sc.len() => (end, end),
@@ -1608,8 +1638,11 @@ impl<'a> TaggerCtx<'a> {
     fn with_logits<R>(&self, sc: &[char], focus: usize, f: impl FnOnce(&dyn Fn(usize) -> Option<usize>, &Logits) -> R) -> R {
         let (start, text) = self.window(sc, focus);
         let mut cache = self.cache.borrow_mut();
-        let (at, lg) = cache.entry(text).or_insert_with_key(|text| {
-            let at: Vec<usize> = text.chars().enumerate().filter(|(_, c)| is_ru_vowel(*c)).map(|(p, _)| p).collect();
+        let asked = self.asked.borrow();
+        let known = asked.iter().any(|&(a, _)| a == focus);
+        let wanted = |p: usize| !known || asked.iter().any(|&(a, n)| (a..a + n).contains(&p));
+        let (at, lg) = cache.entry((start, text)).or_insert_with_key(|(_, text)| {
+            let at: Vec<usize> = text.chars().enumerate().filter(|&(p, c)| is_ru_vowel(c) && wanted(start + p)).map(|(p, _)| p).collect();
             let lg = if at.is_empty() { Logits::default() } else { self.model.forward_at(&self.model.encode(text), &at) };
             (at, lg)
         });
@@ -1643,10 +1676,9 @@ impl ContextModels for TaggerCtx<'_> {
     fn has_homograph_model(&self) -> bool {
         true
     }
-    fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize]) -> HashMap<usize, bool> {
+    fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize], asked: &[usize]) -> HashMap<usize, bool> {
         let sc: Vec<char> = sentence.chars().collect();
-        let asked = words.iter().zip(offsets).filter(|(w, _)| w.contains('е') && !w.contains('ё'));
-        asked.map(|(w, &off)| (off, self.yo_margin(&sc, w, off).is_some_and(|m| m > 0.0))).collect()
+        asked.iter().map(|&k| (offsets[k], self.yo_margin(&sc, &words[k], offsets[k]).is_some_and(|m| m > 0.0))).collect()
     }
     fn choose_stress(&self, _word_index: usize, marked: &str, hypotheses: &[String]) -> String {
         let mut best = (f32::MIN, 0usize);
@@ -1656,6 +1688,12 @@ impl ContextModels for TaggerCtx<'_> {
             }
         }
         hypotheses[best.1].clone()
+    }
+    fn will_ask(&self, spans: &[(usize, usize)]) {
+        *self.asked.borrow_mut() = spans.to_vec();
+    }
+    fn glance(&self, words: &[String], word_index: usize, forms: &[String]) -> Option<usize> {
+        self.first?.answer(words, word_index, forms)
     }
 }
 
@@ -1705,6 +1743,8 @@ pub struct Russian {
     latin: Option<LatinFn>,
     /// `ru-ctx.g2p`: the native homograph / ё context student, if present
     ctx_model: Option<Tagger>,
+    /// the first look for the copy of it that is built in (a file of the data directory may answer otherwise)
+    glance: Option<Glance>,
 }
 
 impl Russian {
@@ -1714,6 +1754,7 @@ impl Russian {
     /// penultimate vowel).
     pub fn load(dir: Option<&Path>) -> Russian {
         static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+        let (ctx_model, glance) = Self::load_ctx(dir);
         Russian {
             id: COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             acc: Tier::open(dir, "ru_accents.lex"),
@@ -1722,15 +1763,23 @@ impl Russian {
             suf: Tier::open(dir, "ru_suffix.lex"),
             yo_hom: Tier::open(dir, "ru_yo_homographs.lex"),
             latin: None,
-            ctx_model: Self::load_ctx(dir),
+            ctx_model,
+            glance,
         }
     }
 
-    fn load_ctx(dir: Option<&Path>) -> Option<Tagger> {
+    fn load_ctx(dir: Option<&Path>) -> (Option<Tagger>, Option<Glance>) {
         if matches!(std::env::var("POLYG2P_RU_CTX").as_deref(), Ok("0") | Ok("off") | Ok("false")) {
-            return None;
+            return (None, None);
         }
-        dir.and_then(|d| Tagger::open(&d.join("ru-ctx.g2p")).ok()).or_else(|| Tagger::from_bytes(RU_CTX_BUILTIN).ok())
+        match dir.and_then(|d| Tagger::open(&d.join("ru-ctx.g2p")).ok()) {
+            Some(own) => (Some(own), None),
+            None => (Tagger::from_bytes(RU_CTX_BUILTIN).ok(), Glance::from_bytes(RU_GLANCE).ok()),
+        }
+    }
+
+    fn context<'a>(&'a self, model: &'a Tagger) -> TaggerCtx<'a> {
+        TaggerCtx::new(model).after(self.glance.as_ref())
     }
 
     /// Whether the native context student (`ru-ctx.g2p`) is loaded.
@@ -1753,7 +1802,7 @@ impl Russian {
     /// Russian text -> IPA.
     pub fn phonemize(&self, text: &str) -> String {
         match &self.ctx_model {
-            Some(m) => self.run(text, Some(&TaggerCtx::new(m)), None),
+            Some(m) => self.run(text, Some(&self.context(m)), None),
             None => self.run(text, None, None),
         }
     }
@@ -1766,7 +1815,7 @@ impl Russian {
     /// As [`phonemize`](Self::phonemize); `other` reads the words of other scripts (北京, Київ, café).
     pub fn phonemize_with_others(&self, text: &str, other: &dyn Fn(&str) -> String) -> String {
         match &self.ctx_model {
-            Some(m) => self.run_with(text, Some(&TaggerCtx::new(m)), None, Some(other)),
+            Some(m) => self.run_with(text, Some(&self.context(m)), None, Some(other)),
             None => self.run_with(text, None, None, Some(other)),
         }
     }
@@ -1780,7 +1829,7 @@ impl Russian {
     pub fn stress_report(&self, text: &str) -> Report {
         let mut r = Vec::new();
         match &self.ctx_model {
-            Some(m) => self.run(text, Some(&TaggerCtx::new(m)), Some(&mut r)),
+            Some(m) => self.run(text, Some(&self.context(m)), Some(&mut r)),
             None => self.run(text, None, Some(&mut r)),
         };
         r
@@ -1792,7 +1841,7 @@ impl Russian {
         // explicit decisions win; otherwise the native student, if loaded
         let s = match (models, &self.ctx_model) {
             (Some(m), _) => self.run(text, Some(m), Some(&mut r)),
-            (None, Some(t)) => self.run(text, Some(&TaggerCtx::new(t)), Some(&mut r)),
+            (None, Some(t)) => self.run(text, Some(&self.context(t)), Some(&mut r)),
             (None, None) => self.run(text, None, Some(&mut r)),
         };
         (s, r)
@@ -1840,7 +1889,9 @@ impl Russian {
     fn stress_word(&self, tok: &str, yo: bool) -> (String, &'static str, Vec<String>) {
         let mut w: String = tok.to_string();
         let no_yo = !w.contains('ё');
-        if no_yo && self.yo_hom.has(&w) && !YO_LITERARY_E.contains(&w.as_str()) {
+        if let Some(i) = w.rfind('е').filter(|_| YO_ALWAYS.contains(&tok)) {
+            w.replace_range(i..i + 'е'.len_utf8(), "ё");
+        } else if no_yo && self.yo_hom.has(&w) && !YO_LITERARY_E.contains(&w.as_str()) {
             if yo && let Some(v) = self.yo_hom.get(&w) {
                 w = v.to_string();
             }
@@ -1964,6 +2015,8 @@ impl Russian {
 
     /// The questions of a sentence, put to the context models: `asks_yo(i)`, and the '+'-forms of a word whose stress is asked for.
     fn ask<'a>(&self, m: &dyn ContextModels, words: &[String], asks_yo: &dyn Fn(usize) -> bool, forms: &dyn Fn(usize) -> Option<&'a [String]>, yo: &mut [bool], stress: &mut [Option<usize>]) {
+        // (a longer text is cut around each word that is asked for, and the offsets of the words with it)
+        const AROUND: usize = 2000;
         // the sentence as the context models saw it in RUAccent
         let mut sentence = String::new();
         let mut offsets: Vec<usize> = Vec::new();
@@ -1983,16 +2036,20 @@ impl Russian {
         if sentence.chars().last().is_some_and(char::is_alphanumeric) {
             sentence.push('.');
         }
-        if (0..words.len()).any(asks_yo) {
-            let lab = m.yo_labels(&sentence, words, &offsets);
-            for k in (0..words.len()).filter(|&k| asks_yo(k)) {
+        let asked: Vec<usize> = (0..words.len()).filter(|&k| asks_yo(k)).collect();
+        let spans = (0..words.len()).filter(|&k| asks_yo(k) || forms(k).is_some()).map(|k| (offsets[k], words[k].chars().count()));
+        if pos <= AROUND {
+            m.will_ask(&spans.collect::<Vec<_>>());
+        }
+        if !asked.is_empty() {
+            let lab = m.yo_labels(&sentence, words, &offsets, &asked);
+            for k in asked {
                 yo[k] = lab.get(&offsets[k]).copied().unwrap_or(false);
             }
         }
         // (the text around the word, well past what the student reads: a long text is not copied for every word)
         let sc: Vec<char> = sentence.chars().collect();
         let marked_for = |k: usize| -> String {
-            const AROUND: usize = 2000;
             let a = offsets[k];
             let wl = words[k].chars().count();
             let from = if a > AROUND { (a - AROUND..a).find(|&i| sc[i] == ' ').map_or(a, |i| i + 1) } else { 0 };
@@ -2005,13 +2062,10 @@ impl Russian {
             s
         };
         for k in 0..words.len() {
-            stress[k] = match forms(k) {
-                Some(hyps) if !yo[k] => {
-                    let best = m.choose_stress(k, &marked_for(k), hyps);
-                    hyps.iter().position(|h| *h == best)
-                }
-                _ => None,
-            };
+            if let Some(hyps) = forms(k).filter(|_| !yo[k]) {
+                let best = m.choose_stress(k, &marked_for(k), hyps);
+                stress[k] = hyps.iter().position(|h| *h == best);
+            }
         }
     }
 
@@ -2054,21 +2108,30 @@ impl Russian {
         let mut yo = vec![false; n];
         let mut stress: Vec<Option<usize>> = vec![None; n];
         if let Some(m) = models.filter(|_| (0..n).any(|i| asks_yo(i) || asks_stress(i))) {
-            let mut sure = true;
+            // what the first look leaves open: ё, the stress
+            let mut open = vec![(false, false); n];
             for i in 0..n {
                 if asks_yo(i) {
-                    let a = m.glance(&words, i, true, 2);
+                    let a = m.glance(&words, i, &[]);
                     yo[i] = a == Some(1);
-                    sure &= a.is_some();
+                    open[i].0 = a.is_none();
                 }
                 if asks_stress(i) && !yo[i] {
-                    stress[i] = m.glance(&words, i, false, entries[i].as_ref().map_or(0, |e| e.hyps.len()));
-                    sure &= stress[i].is_some();
+                    stress[i] = m.glance(&words, i, entries[i].as_ref().map_or(&[], |e| &e.hyps));
+                    open[i].1 = stress[i].is_none();
                 }
             }
-            if !sure {
-                self.ask(m, &words, &asks_yo, &|i| asks_stress(i).then(|| entries[i].as_ref().map_or(&[][..], |e| &e.hyps)), &mut yo, &mut stress);
+            if open.iter().any(|&(yo, stress)| yo || stress) {
+                self.ask(m, &words, &|i| open[i].0, &|i| open[i].1.then(|| entries[i].as_ref().map_or(&[][..], |e| &e.hyps)), &mut yo, &mut stress);
             }
+        }
+
+        for i in 0..n {
+            // всё before a predicate in -о that ends the clause (Все понятно. Все хорошо, спасибо) and after ну, вот и, это (Ну все.)
+            let end = |k: usize| k >= n || is_p[k];
+            let predicate = || i + 1 < n && words[i + 1].ends_with('о') && !matches!(words[i + 1].as_str(), "его" | "много" | "до" | "по" | "со" | "во" | "что") && end(i + 2);
+            let closing = || end(i + 1) && i > 0 && (words[i - 1] == "ну" || words[i - 1] == "это" || i > 1 && words[i - 1] == "и" && words[i - 2] == "вот");
+            yo[i] |= words[i] == "все" && (predicate() || closing()) || n_words < 3 && YO_ALONE.contains(&words[i].as_str());
         }
 
         let mut out: Vec<String> = Vec::with_capacity(n);
@@ -2434,6 +2497,46 @@ mod tests {
         assert_eq!(py_digit('a'), None);
         assert!(py_word('ж') && py_word('_') && !py_word(' ') && !py_word('-'));
         assert_eq!(normalize_text("tsa ts"), "tsa ʦ");
+    }
+
+    /// What the first look answers stands, and only the rest is put to the large models.
+    #[test]
+    fn only_open_questions_are_asked() {
+        struct Half(RefCell<Vec<usize>>);
+        impl ContextModels for Half {
+            fn has_yo_model(&self) -> bool {
+                false
+            }
+            fn has_homograph_model(&self) -> bool {
+                true
+            }
+            fn yo_labels(&self, _: &str, _: &[String], _: &[usize], _: &[usize]) -> HashMap<usize, bool> {
+                HashMap::new()
+            }
+            fn choose_stress(&self, word: usize, _: &str, forms: &[String]) -> String {
+                self.0.borrow_mut().push(word);
+                forms[0].clone()
+            }
+            fn glance(&self, words: &[String], word: usize, _: &[String]) -> Option<usize> {
+                (words[word] == "замок").then_some(1)
+            }
+        }
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+        let (ru, half) = (Russian::load(Some(&dir)), Half(RefCell::default()));
+        let (_, said) = ru.phonemize_report("Замок и руки", Some(&half));
+        assert_eq!(*half.0.borrow(), [2]);
+        let hyps = |w: &str| ru.entry(w).stresses.clone();
+        assert_eq!((&said[0].2, &said[2].2), (&hyps("замок")[1], &hyps("руки")[0]));
+    }
+
+    /// The windows of a text answer what the whole text did, also when one sentence stands in it twice.
+    #[test]
+    fn a_sentence_twice() {
+        let dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+        let ru = Russian::load(Some(&dir));
+        let one = "Как что узнаю, сразу напишу вам большое письмо из города.";
+        let read = ru.phonemize(one);
+        assert_eq!(ru.phonemize(&[one; 4].join(" ")), [read.as_str(); 4].join(" "));
     }
 
     /// All words of a long text are answered by a few windows, each a word's own and no longer than the model takes.

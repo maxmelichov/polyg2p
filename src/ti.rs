@@ -54,10 +54,11 @@ const PROCLITICS: [(char, &str); 5] = [('ን', "nɨ"), ('ብ', "bɨ"), ('ዝ', "
 
 /// Stems read as listed when one of the letters in `.1` follows: (letters, next letter, phonemes, also after
 /// a proclitic). `ክልተ` *two* (Wiktionary `kɨlɨtːɐ`), `ሽድሽተ` *six* (`ʃɨdːɨʃtɐ`), `ኤርትራ` Eritrea (`ʔerɨtra`).
-const STEMS: [(&str, &str, &[&str], bool); 3] = [
+const STEMS: [(&str, &str, &[&str], bool); 4] = [
     ("ክል", "ተቲታቴ", &["k", "ɨ", "l", "ɨ"], true),
     ("ሽድሽ", "ተቲታ", &["ʃ", "ɨ", "d", "ɨ", "ʃ"], true),
     ("ኤር", "ት", &["ʔ", "e", "r", "ɨ"], false),
+    ("ንእ", "ሽ", &["n", "ɨ", "ʔ", "ɨ"], true),
 ];
 
 fn starts(w: &[char], p: &str) -> bool {
@@ -136,6 +137,14 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     if *OFF.get_or_init(|| std::env::var_os("POLYG2P_TI_GEM").is_some_and(|v| v == "0")) {
         return Vec::new();
     }
+    // two, there is, six (kɨlɨtːɐ, ʔalːo, ʃɨdːuʃtɐ)
+    let long = [("ክልተ", 2), ("ኣሎ", 1), ("ኣላ", 1), ("ኣለዉ", 1), ("ሽዱሽተ", 1)].into_iter().find_map(|(w, at)| {
+        let skip = usize::from(PROCLITICS.iter().any(|p| letters.first() == Some(&p.0)) && letters.len() > w.chars().count());
+        w.chars().eq(letters[skip..].iter().copied()).then_some(at + skip)
+    });
+    if let Some(at) = long {
+        return (0..letters.len()).map(|i| i == at).collect();
+    }
     let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_default();
     for (x, s) in m.iter_mut().zip(seg) {
         *x &= !s.1 && !matches!(s.0, "h" | "ħ" | "ʔ" | "ʕ");
@@ -155,8 +164,8 @@ pub fn word(lw: &str) -> String {
     let long = long_letters(&letters, &seg);
     let g = |i: usize| long.get(i).copied().unwrap_or(false);
     let (mut k0, mut ph) = stem(&letters);
-    // a long letter in or right after a listed stem: not that stem
-    if (0..=k0).any(g) {
+    // a long letter in a listed stem: not that stem
+    if (0..k0).any(g) {
         k0 = 0;
         ph.clear();
     }

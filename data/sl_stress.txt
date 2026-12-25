@@ -1,0 +1,74 @@
+# Slovene stress: endings and frequent words. Format: see src/stress.rs. The number behind an ending: 0 is its last vowel, 1 the one
+# before it, and so on back into the word. A word no line covers is stressed on the vowel before the last.
+@0 -
+@F a e i o ah am ama ami
+@M - a u e i om ov ih em ev ema oma ama
+@N o e a u om em ih i ema oma
+@A - i a o e ega emu em im ih imi ima
+@L l la lo li le
+@J m š mo te ta va -
+0 b0 nc0 d0 og0 eh0 ej0 vanj0 oj0 ak0 lk0 nk0 ok0 nal0 stal0 val0 jel0 mel0 nel0 ol0 rl0 ovan0 in0 on0 un0 p0 ir0 ur0 pis0 at0
+0 et0 it0 kt0 nt0 ot0 ist0 av0 iv0 z0 ač0 oč0 šč0 až0
+0
+0 ica2 ega2 ija2 telja2 anja2 rjenja2 čenja2 orja2 ika2 niška2 ala2 avila2 ama2 ima2 oma2 irana2 isana2 jena2 tvena2 čena2
+0 ščina2 ična2 ata2 jeta2 ova2 iča2 nejša2 ice2 neje2 cije2 telje2 anje2 enje2 torje2 ike2 niške2 jale2 irale2 šale2 avile2
+0 irane2 jene2 tvene2 ščine2 ične2 ate2 jete2 avite2 ajte2 aste2 kove2 nejše2 icah2 cijah2 nikih2 iških2 anih2 enih2 ičnih2
+0 nostih2 ovih2 ici2 iji2 telji2 orji2 iki2 niški2 ali2 avili2 mi2 irani2 eni2 ščini2 ostni2 ični2 ati2 niti2 aviti2 čiti2
+0 osti2 kovi2 nejši2 icam2 cijam2 ijem2 teljem2 anjem2 enjem2 orjem2 enem2 ičnem2 ovem2 anim2 enim2 ičnim2 nikom2 ičen2 ico2
+0 jo2 iko2 niško2 jalo2 kalo2 iralo2 avilo2 mo2 irano2 eno2 ščino2 ično2 asto2 ovo2 nejšo2 enost2 iju2 telju2 nju2 orju2 niku2
+0 emu2 iču2 ijev2 eljev2 orjev2 ežev2 ikov2 vić2 ovič2
+0 eljica3 iškega3 anega3 enega3 inega3 ičnega3 evega3 ovega3 nejšega3 jeva3 čeva3 nikova3 ića3 viča3 jeve3 setih3 ejših3
+0 icami3 cijami3 animi3 enimi3 ičnimi3 ejšimi3 enosti3 jevi3 evem3 evo3 set3
+# frequent words
+0 ^lahkO ^takO ^kakO ^zelO ^zatO ^samO ^potEm ^predvsEm ^celO ^natO ^povsEm ^dovOlj ^šelE ^mordA ^medtEm ^domA ^zakAj ^nazAj ^sedAj ^tedAj ^težkO ^lepO
+0 ^močnO ^slabO ^hudO ^nihčE ^obA ^obE ^nekdO ^doklEr ^mendA ^zvečEr ^nadvsE ^zatEm ^odkAr ^nekjE ^domOv ^gledE ^prevEč ^imE ^telO ^desEt ^denAr
+0 ^tOrej ^Ampak ^tIsoč ^tOkrat ^nAjprej ^Enkrat ^dvAkrat ^trIkrat ^vEčkrat ^zAkon ^rAzlog ^prEdlog ^jAnez ^dAvid ^trIglav ^rAzred ^vIdez ^zOpet
+0 ^posEbej ^velIko ^gotOvo ^zagotOvo ^denImo ^recImo ^kasnEje ^poznEje ^kOlikor ^bOdisi ^nEhote
+L ^dobIva ^igrA ^hotE ^mIsli ^vIde ^vEde ^povEda ^mOra ^dEla ^govorI ^dejA ^začE ^želE ^dodA ^končA ^pokazA ^ostA ^nastA ^postA ^poslA ^prevzE ^uspE
+L ^zadE ^odpeljA ^poskrbE
+# conjugated: imam, veljam, igram
+J ^imA ^nIma ^veljA ^skrbI ^živI ^želI ^trdI ^sledI ^stojI ^držI ^drobI ^naredI ^zgodI ^dobI ^začnE ^povE ^prIde ^nAjde ^mOre ^glEda ^čAka ^poznA
+J ^ostAne ^nastAne ^postAne ^bojI ^hodi1 ^prosi1 ^nosi1 ^kupi1 ^mudi0 ^boli0 ^pusti0
+0 ^imAjo ^igrAjo ^veljAjo ^končAjo ^poznAjo ^vedO ^gredO ^želIjo ^živIjo ^govorIjo ^dobIjo ^stojIjo ^držIjo ^trdIjo ^skrbIjo ^naredIjo ^zgodIjo ^bojIjo
+0 ^ležIjo ^začnEjo ^mIsliti ^vIdeti ^vEdeti ^pričakovAti ^igrAti ^postAti ^ostAti ^nastAti ^ustvAriti
+# nouns
+F ^občin2 ^slovEnij ^nedElj ^polovIc ^razlIk ^oblIk ^pravIc ^resnIc ^gorIc ^letAl0 ^zdravIl ^pravIl ^ocEn ^oprEm ^obnOv ^zahtEv ^prodAj ^ustanOv
+F ^hitrost0 ^jugoslAvij ^amErik ^rUsij ^nEmčij ^Anglij ^Avstrij
+M ^mEsec ^dOlarj ^tOlarj ^mAribor ^lOndon ^jAnuar ^jAnuarj ^fEbruar ^fEbruarj ^aprIl ^jUlij ^avgUst ^dElavec ^dElavc ^novInarj ^svEtnik ^igrAlc
+M ^tekmovAlc ^prOračun ^pOlčas ^dvOboj ^pogOvor ^odgOvor ^učItelj ^progrAm ^primEr ^sistEm ^problEm ^naslOv ^namEn ^pomEn ^nadzOr ^odnOs ^odbOr
+M ^izbOr ^načrt0 ^procEs ^koncErt ^motOr ^kapitAl ^festivAl ^pokAl ^rezultAt ^avtomobIl
+0 ^ljudjE ^ljudI ^ljudEm ^ljudmI ^očI ^močI ^pomočI ^pomočjO ^stvarI ^stvarEm ^vasI ^svetA ^možA ^možjE ^srcE ^srcA ^nebO ^nebA ^razmEr ^stopinj0
+0 ^dejanj0 ^vprašanj0 ^snovI ^oblasti0 ^krvI
+N ^življEnj ^vprašAnj ^dejAnj ^stanovAnj ^sredIšč ^podjEtj ^Združenj ^zdrUženj ^podrOčj ^obmOčj ^obdObj
+# adjectives and pronouns
+A ^njegOv ^nAjbolj ^nAjboljš ^nAjvečj ^nAjmanjš ^nAjlepš ^nAjvišj ^mEdnaroden ^mEdnarodn ^nArodn ^amErišk ^pOzitivn ^nEposredn ^nEdavn ^lEtošnj
+A ^dElovn ^dElavn ^posAmezn ^olImpijsk ^razlIčn ^nOtranj ^nekdAnj ^edIn ^znAnstven ^zdrAvstven ^drUžben ^sEvern ^mAriborsk
+0 ^njIhove ^njIhovi ^njIhovim ^njIhovimi ^nobEnega ^nobEn
+# more frequent words
+0 ^tisoč9 ^pravzaprav9 ^nedvomno9 ^marsikaj9 ^skorajda9 ^rešiti9 ^video9 ^največkrat9 ^nekajkrat9 ^nemogoče9 ^vselej9 ^najverjetneje9 ^občin9
+0 ^zdravljenja9
+0 ^zarEs ^živAli ^večEr ^obEnem ^zapOred ^zapisAli ^rečEno ^poštEno ^zelEno ^jesEni ^jesEn
+M ^predsEdnik ^lastnIk ^sodnIk ^voznIk ^zdravnIk ^bolnIk ^župAn ^minUt ^obIsk ^modEl ^prenOs ^orgAn ^portAl ^obsEg ^pritIsk ^poskUs ^sprejEm ^vratAr
+M ^kandidAt ^sekretAr ^režisEr ^mEdij ^kIlogram ^cEntimeter ^cEntimetr ^jezIk ^učEnc
+F ^zadEv ^hitrOst ^energIj ^kategorIj ^tehnologIj ^televizIj ^zakonodAj ^sErij ^rEgij ^dEdiščin ^proizvOdnj ^oddAj ^izdAj
+N ^sodelovAnj ^delovAnj ^poslovAnj ^tekmovAnj ^nadaljevAnj ^izobraževAnj ^zavarovAnj ^oblikovAnj ^pričakovAnj ^dovoljEnj ^reševAnj ^priznAnj ^ravnAnj
+N ^iskAnj ^minIstrstv ^premožEnj
+L ^bi ^priš ^odš ^izš ^sodelovA ^nadaljevA ^pričakovA ^potrebovA ^zahtEva ^obiskA ^poudArI ^izbrA ^prodA ^podA ^zapisA ^živE
+A ^prihOdnj ^naslEdnj ^zunAnj ^zaposlEn ^včErajšnj ^nEnavadn ^glAsben ^starEjš
+0 ^prišEl ^odšEl ^mirU ^oblAst ^lastnOsti ^velikOsti ^nOtranjost ^skrivnOst ^glasOv ^rastI ^desEtih ^seznAm ^napOvedi ^napOved ^alEš ^boštjAn ^zAgreb
+0 ^zAgrebu ^bEograd ^bEogradu ^dUnaju ^sImon ^sObota ^nAjraje ^gospA ^deklE ^močAn ^vesEl ^očmI ^jedI ^petnAjst ^dvanAjst ^enAjst ^trinAjst ^štirinAjst
+0 ^šestnAjst ^sedemnAjst ^osemnAjst ^devetnAjst ^devEtdeset ^nasplOh ^navzgOr ^nEverjetno ^tOvrstnih ^nAjpomembnejših ^zaEnkrat
+F ^olImpij ^marIj ^idEj ^postAj ^jesenIc
+A ^odlIčn ^smIseln ^resnIčn ^povEzan ^dolOčen ^prepRičan ^smiseln2 ^kakOvostn
+L ^ustvAri ^iskA ^spoznA ^izdA ^razkrI ^rodI ^izkorIsti ^pripeljA ^izvEde ^dogovorI ^odigrA ^prispEva ^odločI ^opozorI
+F ^policIj ^agencIj ^komisIj ^industrIj ^demokracIj ^fotografIj ^strategIj ^galerIj ^itAlij ^pojAsnil ^nEpremičnin ^novOst
+M ^nArod ^dElež ^interEs ^sEver ^gOvor ^okUs ^materiAl ^nogometAš ^sindikAt ^Internet
+L ^podpisA ^delovA
+A ^vArnostn ^tOvrstn ^novInarsk
+0 ^spremenIti ^izognIti ^delovAti ^sodelovAti ^priznAti ^prodAti ^vrnIti ^spremenI ^povzročI ^govorImo ^velIkokrat ^dobIl
+0 ^velikOst ^blagO ^srebrO ^atOmi ^kongrEs ^dodAn ^zgrajEn ^rAdio ^učIjo ^delIjo ^povzročIjo ^vozIl
+N ^potovAnj ^vedEnj
+M ^jEzer ^tokOv ^finAl
+F ^kAnad ^obAl
+A ^zelEn
+0 sega1

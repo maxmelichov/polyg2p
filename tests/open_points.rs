@@ -16,7 +16,7 @@ fn readings() {
         // decimals after an elided article
         ("ca", "l'1,5", "luŋ kˈomə sˈiŋ"), ("it", "l'8,5", "lˈɔtːo vˈirɡola ʧˈinkwe"),
         // thousands and endings after digits
-        ("ky", "1000", "mˈiŋ"), ("uz", "1000", "mˈiŋ"), ("ta", "5-வது 10-ம்", "ˈaɪn̪daːʋʌdʉ pˈʌtːaːm"), ("hi", "1995में", "ʊnnˈiːs sˈɔː pəcˈaːnʋeː mˈe\u{303}"),
+        ("ky", "1000", "mˈiŋ"), ("uz", "1000", "mˈiŋ"), ("ta", "5-வது 10-ம்", "ˈaɪn̪daːʋʌdʉ pˈʌtːaːm"), ("hi", "1995में", "ʊnnˈiːs sˈɔː pəcˈaːnʋeː me\u{303}"),
         // abbreviations
         ("af", "afb. 3", "ˈɐfbiəldəŋ drˈi"),
         // words

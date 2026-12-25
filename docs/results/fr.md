@@ -103,3 +103,7 @@ main evaluation): polyg2p 98.9% / PER 0.7%, espeak-ng 97.7% / PER 1.9%.
 ## 2026-12-23: faults of the text pass
 
 USA and URSS are said by their letters; `3,50 €` is trois euros cinquante.
+
+## 2026-12-25: frequent words
+
+- `Twitter` twitœʁ.

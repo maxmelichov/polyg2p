@@ -108,3 +108,10 @@ a756d0bcd027389a9f425fd045073a193c0dce252466d17f913a74ea19ed87d7	tests/ordinary_
 0e4b5786e604a301a5ad22af4fff3ce42633284cecd5a1e98fa9f33a7a4f2881	tests/ordinary_lines.tsv	unit	2026-12-24	years after password, codes 100 and 200, rivers with their case
 3c26a6fe8f3568d77e0cd217153afcb4e3ab168d1878d714598a312cb3fc596e	tests/ordinary_lines.tsv	unit	2026-12-24	numbers with both separators
 c9970a1e3038879fd02cccba941f8a04ff9e5d723687bdbcdc19ef3ebb66daf7	tests/ordinary_lines.tsv	unit	2026-12-24	standard Roman numerals, a day at the end
+bdfd7c0b833578114eb53290d65f673a32a8dc097266236c5d470b125748eeb5	tests/am_cases.tsv	unit	2026-12-25	readings corrected in the round of frequent words
+11398153af40cc4a9557f09bc134a9bf94d9267bd9551567c1940c4cc65f4fdb	tests/hetero_fixture.tsv	unit	2026-12-25	readings corrected in the round of frequent words
+09a25418238face713d056750be68374208076746e2db38906bc5e301716fd03	tests/left_alone.tsv	unit	2026-12-25	readings corrected in the round of frequent words
+76f1db766550e862363c95b92df0c15248a1baab2a458a82f61d5024413f1769	tests/ti_cases.tsv	unit	2026-12-25	readings corrected in the round of frequent words
+c67b5f1dcc09534d6f031f345bdea3a680993e05912ebb0f2512f3a57f247bed	tests/left_alone.tsv	unit	2026-12-25	names, e-mail, spelled acronyms, voiced z of Italian
+4a718e5d6bd56aaa0bf782e012b642b08f48e95e4a41db8b23d003db6ed4f6ea	tests/left_alone.tsv	unit	2026-12-25	readings corrected after the review
+16f9701cf73ca8f233f24114b21ff625dd2b4685f09cbd2fc1810a4609d85b5c	tests/left_alone.tsv	unit	2026-12-25	readings corrected after the second look

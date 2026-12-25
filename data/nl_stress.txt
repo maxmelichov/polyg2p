@@ -1,0 +1,42 @@
+# Dutch stress: words whose main stress the endings do not show. Format: see src/stress.rs.
+@0 -
+@N - s en e n t te je jes tje tjes
+@A - e er ere st ste heid en s
+@V - t en de den te ten d dt end ende ing ingen
+# loans
+N ^famIlie ^advIes ^natUur ^progrAmma ^kantOor ^kantOr ^kolonEl ^kolonEll ^majOor ^lichAam ^secretAris ^notAris ^commissAris ^portrEt ^portrEtt
+N ^salOn ^barOn ^barOnn ^horlOge ^minUut ^minUt ^contrOle ^kabinEt ^kabinEtt ^japOn ^artIkel ^artIkele ^periOde ^opInie ^kamerAad ^kamerAd ^domineE ^patiËnt ^cliËnt ^romAn ^oceAan ^oceAn
+N ^pistOol ^pistOl ^matrOos ^matrOz ^balkOn ^kartOn ^cartOn ^rakEt ^rakEtt ^buffEt ^buffEtt ^biljEt ^biljEtt ^vulkAan ^vulkAn ^orkAan ^orkAn ^tapIjt ^terrEin ^gordIjn ^markIes ^compagnOn ^rumOer ^moerAs ^moerAss
+N ^projEct ^prodUct ^contrAct ^effEct ^objEct ^subjEct ^debAt ^debAtt ^formAat ^resultAat ^advocAat ^soldAat ^soldAt ^apparAat ^apparAt ^klimAat ^problEem ^problEm ^systEem ^systEm ^condItie
+N ^atOom ^atOm ^methOde ^valUta ^corOna ^gorIlla ^commAndo ^libEl ^libEll ^archipEl ^filosOof ^filosOf ^kastEel ^kastEl ^hotEl ^hotEll ^motEl ^modEl ^modEll ^personEel
+N ^kapitEin ^tonEel ^tonEl ^juwEel ^juwEl ^concErt ^concErn ^conflIct ^contAct ^aspEct ^respEct ^insEct ^archIef ^archIev ^telescOop ^telescOp ^microscOop ^microscOp ^horoscOop ^bioscOop ^bioscOp
+N ^kalEnder ^rebEl ^karwEi ^sigAar ^sigAr ^sigarEt ^sigarEtt ^barbAar ^barbAr ^augUstus ^septEmber ^oktOber ^novEmber ^decEmber ^kanAal ^kanAl ^ideE ^orkEst ^protEst ^succEs ^succEss
+N ^getUig ^bedrIjf ^bedrIjv ^gazOn ^kapOt ^balAns ^kwartIer ^rapPort ^rappOrt ^transpOrt ^importAnt ^plafOnd ^pensiOen ^miljOen ^miljArd ^persOon ^persOn ^patrOon ^patrOn
+N ^affAire ^crapUul ^carriÈre ^carriEre ^tafereEl ^taferEel ^taferEl ^amAndel ^fabrIek ^muzIek ^praktIjk ^publIek ^republIek ^hallO
+# names
+N ^nikolAas ^parIjs ^rebEcca ^louIsa ^barcelOna ^marOkko ^casablAnca ^mendOza ^suzAnna ^elIza ^dorothEa ^bElgië ^singapOre ^corInthe ^johAnnes ^helEna ^marIa ^sofIa ^arizOna
+A ^unEsco ^amerikAans ^amerikAan ^amerikAn ^afrikAan ^afrikAn ^afrikAans ^mexicAan ^mexicAn ^mexicAans ^bengAals ^bastiAan
+# adjectives
+A ^enOrm ^extrEem ^extrEm ^algemEen ^algemEn ^divErs ^stabIel ^mobIel ^modErn ^intErn ^extErn ^concrEet ^concrEt ^absolUut ^absolUt ^privÉ ^flexIbel ^flexIbele ^interessAnt ^elegAnt ^ellEndig ^volwAssen ^volkOmen ^volmAakt
+A ^volmAakt ^voldAan ^volstrEkt ^complEet ^complEt ^discrEet ^discrEt ^financiEel ^financiËl ^officiEel ^officiËl ^speciAal ^speciAl ^sociAal ^sociAl ^populAir ^onnOzel ^onnOoz ^vollEdig ^bijzOnder ^afzOnderlijk
+A ^zogenAamd ^onmIddellijk ^onEens ^bruTaal ^brutAal ^brutAl ^jalOers ^kapOt ^perfEct ^corrEct ^dirEct ^indirEct ^exAct ^abstrAct ^intAct ^efficiËnt ^patiËnt ^intelligEnt
+# adverbs
+0 ^wannEer ^helAas ^alwEer ^inEens ^opEens ^evenEens ^omhOog ^omlAag ^omhEen ^omtrEnt ^bijEen ^zowEl ^zoowEl ^vaarwEl ^jawEl ^vrijwEl ^evenwEl ^altOos ^aldUs ^alzOo ^alzO ^vandAan ^vanAf ^vandAar ^tevOren ^tevEel ^tevergEefs
+0 ^zodrA ^zolAng ^zozEer ^zoozEer ^zovEr ^zovEel ^hoezEer ^hoevEel ^hoewEl ^overEen ^overEind ^overdAg ^overAl ^overmOrgen ^achterEen ^achternA ^naderhAnd ^naderbIj ^langzamerhAnd ^allerlIefst ^nogmAals ^meermAals ^meermAlen
+0 ^doorgAans ^omstrEeks ^terstOnd ^voorAl ^voortAan ^voorhEen ^voorgOed ^vooruIt ^voldOende ^tesAmen ^vannAcht ^vanmOrgen ^vanmIddag ^vanavOnd ^vanAvond ^vandAag ^vanwEge ^allEen ^allEenig ^oftewEl ^rechtstrEeks ^heelhUids
+0 ^sowIeso ^geenszIns ^enigszIns ^eenmAal ^allemAal ^helemAal ^althAns ^evengOed ^goedkOop ^daarentEgen ^desondAnks ^omgEving ^omgEvingen ^omstAndigheid ^omstAndigheden
+0 ^daarmEe ^daarmEde ^daarvOor ^daardOor ^daarAan ^daarhEen ^daarbOven ^daartEgen ^daarbIj ^daarvAn ^daarnA ^daarnAast ^daarOm ^daarOp ^daarIn ^daarUit ^daartOe ^daarOver ^daarOnder ^daarAf ^daartUssen ^daarbInnen ^daarbUiten
+0 ^waarmEe ^waarmEde ^waarvOor ^waardOor ^waarAan ^waarhEen ^waarbIj ^waarvAn ^waarnA ^waarOm ^waarOp ^waarIn ^waarUit ^waartOe ^waarOver ^waarOnder ^waartUssen ^waartEgen ^waarlAngs
+0 ^hiermEe ^hiermEde ^hiervOor ^hierdOor ^hierAan ^hierhEen ^hierbIj ^hiervAn ^hiernA ^hiernAast ^hierOm ^hierOp ^hierIn ^hierUit ^hiertOe ^hierOver ^hierOnder ^hierbOven ^hierbInnen
+# over-, onder-, door-, voor-, om-, weer-: verbs that do not separate, and their nouns
+V ^overlEev ^overlEv ^overlEef ^overlEefd ^overlEde ^overlEden ^overlEed ^overlIjd ^overtUig ^overtUigd ^overwIn ^overwInn ^overwOn ^overwOnn ^overwOnnen ^overwEeg ^overwEg ^overwOog ^overwOgen ^overtrEf ^overtrEff ^overtrOf ^overtrOffen ^overhEers ^overhAndig
+V ^overstrOom ^overstrOm ^overschrIjd ^overschrEden ^overschAduw ^overschAt ^overschAtt ^overvAll ^overvIel ^overdrIjv ^overdrIjf ^overdrEven ^overwEldig ^overwEldigend ^overrEed ^overrEd ^overtrEed ^overtrEd ^overtrAd ^overkOm ^overkwAm ^overnAcht ^overbrUg ^overbrUgg ^overbOdig
+V ^onderzOek ^onderzOcht ^ondervInd ^ondervOnd ^ondervOnden ^onderbrEek ^onderbrEk ^onderbrAk ^onderbrOken ^onderbrEking ^ondernEem ^ondernEm ^ondernAm ^ondernOmen ^ondernEming ^onderschEid ^onderstEun ^onderhAndel ^ondertEken ^ondervrAag ^ondervrAg ^onderwIjz ^onderwEzen ^onderdrUk ^onderdrUkk ^onderstrEep ^ondergAan
+V ^voorkOmen ^voorspEll ^voorzIe ^voorzIen ^voorzIeningen ^voorzIening ^doorstAan ^doorstOnd ^doorbOor ^doorzOek ^doorzOcht ^omArm ^omhEls ^omhElz ^omrIng ^omsIngel ^omvAt ^omvAtt ^omgEv ^omschrIjv ^omschrEven ^weerstAan ^weerspIegel ^weerlEgg ^weerhOud ^mislUk ^mislUkk ^mishAndel ^aanvAard ^volbrEng ^volbrAcht ^voltOoi ^volhArd ^voldOe ^voldEed ^voldOen
+# more
+0 ^Onderzoek ^Onderzoeks ^intEgendeel ^overhEen ^doorhEen ^onvoldOende ^onvolkOmen ^onvoltOoid ^onvoltOoide ^probEer ^controlEer ^creËer ^reagEer ^fantasIe ^professOren ^overlEggen ^overlEgde ^voorspEllen
+N ^catAlogus ^profEssor ^juliAan ^jerUzalem ^intellEct ^charlOtte ^michIel
+A ^onEindig ^ontevrEden ^bevrEdigend
+N ^pakkEt ^pakkEtt ^spiOn ^spiOnn ^viOol ^viOl ^atmosfEer ^atmosfEr ^paradIjs ^paradIjz ^exAct ^gouvernAnte ^napOleon ^johAnna ^lichAm ^signAal ^signAl ^sardIn ^granAat ^granAt ^tomAat ^tomAt ^salAde ^milIeu ^tribUne
+0 ^tewEeg ^alhoewEl ^inEen ^uitEen ^polItici ^volslAgen
+A ^particulIer

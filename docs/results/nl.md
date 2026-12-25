@@ -145,3 +145,10 @@ Both parts are development figures: the second was not read, but every candidate
 
 The word list has no stress marks. Stress was compared with the marked words of English Wiktionary: 399 random words of three syllables or more 65.7 % to 74.3 % (read) and 59.5 % to 66.4 % (not read); 742 words, most of them in *-ig -lijk -baar on-*,
 59 % to 79 % (502 read) and 60 % to 75 % (240 not read) by the stress rule alone.
+
+## Word stress (2026-12-25)
+
+- `data/nl_stress.txt`: loans, adverbs and verbs in *over- onder- voor- om- weer-* whose main stress the endings do not show (`familie` faːmˈili, `natuur`, `controle`, `wanneer`, `waarom`,
+  `overtuigen`), written by hand while reading the words where polyg2p and espeak-ng differ; a compound uses it for its parts (`familieleden`). Words with both readings keep the noun (`onderzoek` ˈɔndərzuk, `onderzoeken` ɔndərzˈukən).
+- *terug-* is tərˈɵx- (`terugkomen`); it was tˈeːrɵx-. *beter, bezig, bevend, gevend* are no *be-* and *ge-* words. *-ciële* has `ʃ` (`financiële`). Endings `-ect -uct -ict -cratie -iëren -biel -fiel -tiel`.
+- 1.7% of the words of running text changed.

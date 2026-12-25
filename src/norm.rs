@@ -245,7 +245,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
         ],
         Lang::Sl => &[
             ("npr", "na primer"), ("tj", "to je"), ("itd", "in tako dalje"), ("ipd", "in podobno"), ("idr", "in drugi"), ("oz", "oziroma"),
-            ("tel", "telefon"), ("pribl", "približno"), ("t.j", "to je"),
+            ("tel", "telefon"), ("pribl", "približno"), ("t.j", "to je"), ("g", "gospod"), ("ga", "gospa"), ("dr", "doktor"), ("prof", "profesor"),
             ("pr.n.št", "pred našim štetjem"), ("n.št", "našega štetja"),
         ],
         Lang::Lv => &[
@@ -432,6 +432,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Hr | Lang::Sr | Lang::Bs => matches!(crate::dates::latin(key).as_str(), "dr" | "prof" | "mr" | "gosp" | "sv" | "ul" | "ing" | "inž"),
         Lang::Lt => matches!(key, "dr" | "prof" | "doc" | "šv" | "kun"),
         Lang::Af => matches!(key, "dr" | "mnr" | "mev" | "genl"),
+        Lang::Sl => matches!(key, "g" | "ga" | "dr" | "prof"),
         Lang::Ca => matches!(key, "dr" | "srs"),
         Lang::Cs => matches!(key, "dr" | "ing" | "mgr" | "bc" | "prof"),
         Lang::Da => matches!(key, "dr" | "frk" | "prof"),
@@ -2713,7 +2714,9 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         }
         // hu: the day after a month name is a possessive ordinal (`április 1.` -> április elseje, `március 15-én` ->
         // március tizenötödikén, `május 3-ig` -> május harmadikáig). The ordinal dot is dropped only inside a sentence.
-        if base == Lang::Hu && e == e1 && e1 - i <= 2 && MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&word_before(&chars, i).as_str())) {
+        // (`15-én`, `3-án` are days without a month too)
+        let day = || matches!(chars[e1..].iter().take_while(|c| **c == '-' || c.is_alphabetic()).collect::<String>().as_str(), "-án" | "-én" | "-ától" | "-étől" | "-áig" | "-éig");
+        if base == Lang::Hu && e == e1 && e1 - i <= 2 && (day() || MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&word_before(&chars, i).as_str()))) {
             if let Some((w, end)) = d1.parse::<u32>().ok().filter(|v| (1..=31).contains(v)).and_then(|v| hu_month_day(v, &chars, e1)) {
                 out.push_str(&w);
                 i = end;

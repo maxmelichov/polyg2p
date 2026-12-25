@@ -62,3 +62,7 @@ pasaulinis karas". The definite form after a ruler's name follows that of the wa
 ## 2026-12-23: faults of the text pass
 
 1 and 2 agree with the noun (dvi knygos) by `data/num_gender.tsv`.
+
+## 2026-12-25: frequent words
+
+- Stress of frequent words that the model misses (`šiandien`, `galiu`, `panašiai`; list in `src/lt.rs`). `JAV` is read by letter.

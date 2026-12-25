@@ -128,3 +128,7 @@ A written second accent before a clitic was already read; an unwritten one is ma
 ## 2026-12-23: faults of the text pass
 
 Letter numerals with the keraia are read: `κεʹ` 25, `Λουδοβίκος ΙΔʹ` δέκατος τέταρτος (the ending follows the noun). The hour after στις is feminine (στις 14:30 στις δεκατέσσερις και τριάντα). So are 1, 3 and 4 after τις, στη and την, and the second number of `στις 3 και 4 Ιουλίου`; before a masculine noun in the accusative 1 is έναν (`τους 41 βαθμούς` σαράντα έναν).
+
+## 2026-12-25: frequent words
+
+- `της τις μας σας τους` are unstressed; `γγ` before ν is `ɣ` (συγγνώμη).

@@ -17,7 +17,7 @@
 //!   (`əi` unstressed), `eë ië oë oeë` -> `iə iə oə u`, `y ij` -> `əi`, `ou au` -> `œu`, `ooi oei eeu` -> `ʊəi ui iəu`; `ê ô` -> `ɛː ɔː`;
 //! * consonants: `g ch` -> `x`, `v` -> `f`, `w` -> `v`, `sj` -> `ʃ`, `tj` -> `c`, `ng` -> `ŋ`, `nk` -> `ŋk`, `r` -> `r`,
 //!   `h` -> `h`, doubled consonants are one; word-final (and pre-consonant) `b d` are devoiced to `p t`;
-//! * stress: first syllable, or the one after an unstressed prefix `be- ge- ver- her- ont-`; marked `ˈ` before
+//! * stress: `data/af_stress.txt`, else the first syllable or the one after an unstressed prefix `be- ge- ver- her- ont-`; marked `ˈ` before
 //!   the vowel as espeak does, function words are unmarked; `'n` is `ə`.
 //!
 //! Gaps: no morphology beyond the five prefixes (a prefix-like start such as `beter` is a wrong read of
@@ -293,7 +293,75 @@ pub fn word(w: &str) -> String {
     let p = r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w));
     // dj at the start is one sound (djy, djou), too rare for the trees
     let p = if c.starts_with("dj") { p.replacen("dj", "dʒ", 1) } else { p };
-    stress_loan(&c, &voiceless(&p))
+    let p = stress_loan(&c, &voiceless(&p));
+    stress_nucleus(&p, |n| Some(stressed(&c, &p, n)?.min(n.checked_sub(1)?))).unwrap_or(p)
+}
+
+/// The syllable of `data/af_stress.txt`: of the word itself (`=`), or of its longest listed beginning.
+fn listed(w: &str, whole: bool) -> Option<usize> {
+    static T: OnceLock<Vec<(&str, usize)>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        let lines = include_str!("../data/af_stress.txt").lines().filter(|l| !l.starts_with('#'));
+        lines.flat_map(|l| l.split_once(' ').into_iter().flat_map(|(k, ws)| ws.split(' ').map(move |w| (w, k.parse().unwrap_or(0))))).collect()
+    });
+    if whole {
+        return t.iter().find(|(s, _)| s.strip_suffix('=') == Some(w)).map(|&(_, k)| k);
+    }
+    t.iter().filter(|(s, _)| w.starts_with(s)).max_by_key(|(s, _)| s.len()).map(|&(_, k)| k)
+}
+
+/// The syllable with the stress where the trees, which learned from dictionaries without stress, are not to be trusted.
+/// `n`: the number of vowels of the reading `p`.
+fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
+    let c: Vec<char> = p.chars().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect();
+    let at = nuclei(&c);
+    let weak = |k: usize| c[at[k]] == 'ə' && c.get(at[k] + 1) != Some(&'i');
+    let now = nuclei(&p.split_once('ˈ')?.0.chars().filter(|x| *x != 'ˌ').collect::<Vec<_>>()).len();
+    if let Some(k) = listed(w, true) {
+        return Some(k);
+    }
+    // verbs in -eer (adviseer, geregistreer), not terugkeer, beheer, kopseer, onweer
+    for (end, back) in [("eerders", 2), ("eerder", 2), ("erende", 3), ("iteite", 2), ("eerde", 2), ("iteit", 1), ("eerd", 1), ("eer", 1)] {
+        if let Some(head) = w.strip_suffix(end) {
+            let native = ["verk", "terugk", "gek", "afk", "ink", "onw", "h", "kops", "harts", "tands", "m", "w", "v"].iter().any(|x| head.ends_with(x));
+            if n > back && head.contains(|x| !cons(x)) && (end == "erende" || end.starts_with("it") || !native) {
+                return Some(n - back);
+            }
+            break;
+        }
+    }
+    if let Some(k) = listed(w, false) {
+        return Some(k);
+    }
+    // adjectives in -ig, -end: the syllable before the ending (eenvoudig, uitstekende), one more before -el- -er- -en- (wandelend)
+    for (end, back) in [("igheid", 3), ("ighede", 4), ("igste", 3), ("endste", 3), ("ende", 3), ("iges", 3), ("iger", 3), ("ige", 3), ("end", 2), ("ig", 2)] {
+        if let Some(head) = w.strip_suffix(end) {
+            if n >= back && (n >= 5 || !["ge", "be", "ver", "ont"].iter().any(|x| w.starts_with(x))) {
+                let k = n - back;
+                return Some(if k > 0 && weak(k) && ["el", "er", "en"].iter().any(|x| head.ends_with(x)) { k - 1 } else { k });
+            }
+            break;
+        }
+    }
+    // the prefix her- (herhaal), not herder, herfs, hertog
+    if w.chars().count() > 5 && w.starts_with("her") && !["here", "herd", "herf", "hert", "hers", "herber", "herit", "hero"].iter().any(|x| w.starts_with(x)) {
+        return Some(now.max(1));
+    }
+    // a separable prefix has the stress (opstaan, afgaan, nadeel); not insig, individu, inspekteur
+    let split = |x: &&str| w.strip_prefix(*x).is_some_and(|r| r.starts_with(cons));
+    let loan = ["insig", "indiw", "indus", "intel", "inter", "insek", "inten", "inval", "inst", "infl", "infr", "infil", "insp"].iter().any(|x| w.starts_with(x));
+    if now == 1 && n <= 3 && !loan && ["op", "af", "uit", "na", "toe", "in"].iter().any(|x| split(&x)) {
+        return Some(0);
+    }
+    // -ie of diminutives (koppie, dorpie) and the endings -e -em -en -er -el -es are weak
+    let letters: Vec<char> = w.chars().collect();
+    if now == 1 && n == 2 {
+        let small = matches!(letters[..], [.., a, b, 'i', 'e'] if cons(a) && cons(b)) && !w.ends_with("sie") && !w.ends_with("trie");
+        if small || weak(1) && w.ends_with(['e', 'm', 'n', 'r', 'l', 's']) && !["be", "ge", "ver"].iter().any(|x| w.starts_with(x)) {
+            return Some(0);
+        }
+    }
+    (now == 1 && n == 3 && weak(1) && ["ere", "else", "erde", "ste", "se", "ende"].iter().any(|x| w.ends_with(x))).then_some(0)
 }
 
 /// Voice of b, d before a voiceless consonant, also at the seam of a compound: aandklok ɑːntklɔk, veldfliek fɛltflik,
@@ -414,7 +482,7 @@ fn cons(c: char) -> bool {
 fn stress_nucleus(p: &str, at: impl Fn(usize) -> Option<usize>) -> Option<String> {
     let c: Vec<char> = p.chars().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect();
     let v = nuclei(&c);
-    let k = v[at(v.len())?];
+    let k = *v.get(at(v.len())?)?;
     Some(format!("{}ˈ{}", c[..k].iter().collect::<String>(), c[k..].iter().collect::<String>()))
 }
 

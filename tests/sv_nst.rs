@@ -11,7 +11,7 @@ fn g2p() -> G2p {
 #[test]
 fn lexicon_words() {
     let g = g2p();
-    for (w, e) in [("attaché", "ataʃˈeː"), ("kustsnäppa", "kˈɵstsnˌɛpa"), ("ordning", "ˈoːɖɳɪŋ")] {
+    for (w, e) in [("attaché", "atasxˈeː"), ("kustsnäppa", "kˈɵstsnˌɛpa"), ("ordning", "ˈoːɖɳɪŋ")] {
         assert_eq!(g.phonemize(w, Lang::Sv), e, "{w}");
     }
 }

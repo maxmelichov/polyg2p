@@ -713,10 +713,14 @@ fn render(segs: &[Seg], lw: &str, stressed: bool) -> String {
     out
 }
 
+/// More prepositions and conjunctions that lean on the next word.
+const WEAK: &[&str] = &["na", "do", "ze", "po", "za", "przez", "przy", "pod", "nad", "bez", "o", "u", "ku", "że", "bo", "lub", "oraz", "ani", "ale", "gdy"];
+
 /// Sentence pass: a word-final obstruent is voiced before a word starting with a
 /// voiced obstruent (other than w/rz), and the prepositions w/z take the voicing
 /// of the next word's first consonant.
 pub fn join(words: &mut [Out]) {
+    crate::unstress(words, WEAK, false);
     for k in 1..words.len() {
         let (a, b) = words.split_at_mut(k);
         let prev = &mut a[k - 1];
@@ -956,7 +960,7 @@ mod tests {
         let mut outs = vec![mk("w"), mk("szkole"), mk("jak"), mk("dobrze"), mk("bez"), mk("ciebie"), mk("w"), mk("domu")];
         super::join(&mut outs);
         let got: Vec<&str> = outs.iter().map(|o| o.ph.as_str()).collect();
-        assert_eq!(got, ["f", "ʃkˈɔlɛ", "jˈaɡ", "dˈɔbʒɛ", "bˈɛs", "tɕˈɛbjɛ", "v", "dˈɔmu"]);
+        assert_eq!(got, ["f", "ʃkˈɔlɛ", "jˈaɡ", "dˈɔbʒɛ", "bɛs", "tɕˈɛbjɛ", "v", "dˈɔmu"]);
     }
 
     #[test]

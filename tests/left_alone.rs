@@ -1,5 +1,6 @@
 //! Ordinary sentences that the rules for single classes of words must not change, 40 for each rule, with near misses of the rule in them:
 //! German nouns in -ion and words in capitals, Dutch in-, Afrikaans -iese -vlies -bries, Spanish sh, sch, unstressed words and names.
+//! Then frequent words and phrases that were read wrong before, one line for each rule or list that corrects them.
 //! tests/left_alone.tsv: language, sentence, reading.
 use polyg2p::{G2p, Lang};
 
@@ -12,5 +13,5 @@ fn sentences_keep_their_reading() {
         assert_eq!(g.phonemize(c[1], Lang::parse(c[0]).unwrap()), c[2], "{l}");
         n += 1;
     }
-    assert_eq!(n, 240);
+    assert_eq!(n, 359);
 }

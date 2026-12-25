@@ -12,9 +12,11 @@ fn g2p() -> G2p {
 fn sentences() {
     let g = g2p();
     let p = |t: &str| g.phonemize(t, Lang::Da);
-    assert_eq!(p("jeg spiser hjemme i dag"), "jˈɑj sbˈiːsɐ jˈɛmə ˈi dˈaːˀ");
-    assert_eq!(p("hun fortalte en historie"), "hˈun fɒtˈalˀdə ˈen hisdˈoɐ̯ˀjə");
-    assert_eq!(p("det er rigtig godt"), "dˈe ˈæɐ̯ ʁˈɛɡdi ɡˈʌd");
+    assert_eq!(p("jeg spiser hjemme i dag"), "jɑ sbˈiːsɐ jˈɛmə i dˈaːˀ");
+    assert_eq!(p("hun fortalte en historie"), "hun fɒtˈalˀdə en hisdˈoɐ̯ˀjə");
+    assert_eq!(p("det er rigtig godt"), "de æɐ̯ ʁˈɛɡdi ɡˈʌd");
+    // alone and at the end of a phrase a small word keeps its stress
+    assert_eq!(p("hvad ser du på? og"), "vˈað sˈeɐ̯ˀ du pˈɔːˀ? ˈʌ");
 }
 
 #[test]
@@ -79,7 +81,7 @@ fn multi_word_rows_are_not_words() {
     // those rows are left out, so the second word is not read as the whole phrase again
     let g = g2p();
     let p = |t: &str| g.phonemize(t, Lang::Da);
-    for (a, b) in [("New", "Zealand"), ("de", "facto"), ("Buenos", "Aires"), ("San", "Francisco"), ("Homo", "sapiens")] {
+    for (a, b) in [("New", "Zealand"), ("facto", "de"), ("Buenos", "Aires"), ("San", "Francisco"), ("Homo", "sapiens")] {
         let (pa, pb) = (p(a), p(b));
         let first = pa.chars().find(|c| c.is_alphabetic()).unwrap();
         assert!(!pb.starts_with(first) && !pb.contains(pa.trim_start_matches(['ˈ', 'ˌ'])), "{a} {b}: {pa} {pb}");

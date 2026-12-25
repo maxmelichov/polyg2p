@@ -99,3 +99,7 @@ false length on 86 of 9 819 (before 48); on test 112 of 289 (before 47), false 2
 ## 2026-12-23: faults of the text pass
 
 tel. telefon, yak. yaklaşık.
+
+## 2026-12-25: frequent words
+
+- The final l of loans whose endings are front is clear (`rol`, `normal`, `kabul`, `hayal`; list `CLEAR_L`), and so is l after a first consonant (`plan`, `klasik`), before â (`hâlâ`) and in `İslam`. `kk` before â is palatal (`dükkân`). Foreign `sca sco` has k (`disco`).

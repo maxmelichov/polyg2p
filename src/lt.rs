@@ -99,6 +99,19 @@ fn settled(c: &[char], nu: &[(usize, usize)], code: Option<&str>, at: bool) -> b
     (at || one || code.is_some()) && code.map_or(0, |v| v.chars().count().saturating_sub(2)) >= o
 }
 
+/// The stress code of a listed word.
+fn code(w: &str) -> Option<&'static str> {
+    // aš, pats, visas with a short vowel, šiañdien, galiù, panãšiai ...
+    const SHORT_FIRST: &[&str] = &["aš", "pats", "pat", "ta", "na", "va", "šiandien", "šiandieną", "šiandienos", "visas"];
+    const SHORT_SECOND: &[&str] = &["galiu", "lytis", "taksi", "sergi", "indeksas", "indeksą", "indekso"];
+    const LONG_SECOND: &[&str] = &["panašiai", "įvairiai", "specialiai", "nuostabiai", "nuoširdžiai", "maloniai", "patogiai", "formaliai", "narė", "septynios"];
+    [(SHORT_FIRST, "0s"), (SHORT_SECOND, "1s"), (LONG_SECOND, "1l")]
+        .into_iter()
+        .find(|(l, _)| l.contains(&w))
+        .map(|(_, c)| c)
+        .or_else(|| res().lex.as_ref()?.get(w))
+}
+
 /// Replaces the tagger's reading with a stress code: `<nucleus><l|s>`, then optionally `l` or `s` for each `o`.
 fn apply_code(a: &mut Accent, code: &str, c: &[char], nu: &[(usize, usize)]) {
     let mut v = code.chars();
@@ -153,7 +166,7 @@ fn read(w: &str, tagger: bool) -> String {
     let mut a = Accent { at: None, long: false, short_o: vec![false; c.len()] };
     let written = written.and_then(|(p, l)| Some((nu.iter().position(|n| (n.0..=n.1).contains(&p))?, l)));
     if !nu.is_empty() {
-        let code = res().lex.as_ref().and_then(|l| l.get(&plain));
+        let code = code(&plain);
         a = if !tagger || settled(&c, &nu, code, written.is_some() || UNSTRESSED.contains(&plain.as_str())) { Accent { at: Some(0), ..a } } else { tagged(&c, &nu) };
         if let Some(code) = code {
             apply_code(&mut a, code, &c, &nu);
@@ -410,7 +423,7 @@ mod tests {
         let mut asked = 0;
         for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas"] {
             let c: Vec<char> = w.chars().collect();
-            let (nu, code) = (nuclei(&c), res().lex.as_ref().and_then(|l| l.get(w)));
+            let (nu, code) = (nuclei(&c), code(w));
             if !settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
                 asked += 1;
                 continue;

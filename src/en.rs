@@ -853,6 +853,14 @@ impl English {
             }
             return self.spell(&l);
         }
+        // names the lexicon and the letter rules miss
+        match w {
+            "Lexi" => return "lˈɛksi".into(),
+            "Rohit" => return "ɹˈoʊhɪt".into(),
+            "Bhagavan" => return "bˈʌɡəvˌɑːn".into(),
+            "Pradyumna" => return "pɹədjˈuːmnə".into(),
+            _ => {}
+        }
         if let Some(base) = fold_accents(w) {
             // a lexicon that carries the accented spelling wins
             let lw: String = w.to_lowercase().nfc().collect();
