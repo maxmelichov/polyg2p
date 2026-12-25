@@ -18,7 +18,6 @@ use std::sync::OnceLock;
 include!(concat!(env!("OUT_DIR"), "/signs_list.rs"));
 
 pub struct Table {
-    code: &'static str,
     /// by key
     rows: Vec<(&'static str, &'static str)>,
     /// the abbreviations of `abbr` and `number_abbr` (which stand before a number) and their words
@@ -40,8 +39,8 @@ fn pairs(v: &'static str) -> impl Iterator<Item = (&'static str, &'static str)> 
 }
 
 impl Table {
-    fn parse(code: &'static str, text: &'static str) -> Table {
-        let mut t = Table { code, rows: Vec::new(), short: Vec::new(), days: Vec::new(), week: Vec::new(), words: Vec::new() };
+    fn parse(text: &'static str) -> Table {
+        let mut t = Table { rows: Vec::new(), short: Vec::new(), days: Vec::new(), week: Vec::new(), words: Vec::new() };
         for l in text.lines().filter(|l| !l.starts_with('#')) {
             let mut f = l.split('\t');
             let (Some(k), Some(v)) = (f.next().map(str::trim), f.next().map(str::trim)) else { continue };
@@ -94,35 +93,38 @@ impl Table {
     }
 }
 
-fn tables() -> &'static [Table] {
-    static ALL: OnceLock<Vec<Table>> = OnceLock::new();
+/// Every table by its code: the text, and the table once a text has asked for it.
+fn tables() -> &'static [(&'static str, &'static str, OnceLock<Table>)] {
+    static ALL: OnceLock<Vec<(&'static str, &'static str, OnceLock<Table>)>> = OnceLock::new();
     ALL.get_or_init(|| {
-        let mut v: Vec<Table> = match std::env::var_os("POLYG2P_SIGNS").filter(|d| !d.is_empty()) {
-            None => FILES.iter().map(|(c, t)| Table::parse(c, t)).collect(),
+        let mut v: Vec<_> = match std::env::var_os("POLYG2P_SIGNS").filter(|d| !d.is_empty()) {
+            None => FILES.iter().map(|(c, t)| (*c, *t, OnceLock::new())).collect(),
             Some(dir) => {
                 let files = std::fs::read_dir(dir).into_iter().flatten().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "tsv"));
-                files.filter_map(|p| Some((p.file_stem()?.to_str()?.to_string().leak() as &str, std::fs::read_to_string(&p).ok()?.leak() as &str))).map(|(c, t)| Table::parse(c, t)).collect()
+                files.filter_map(|p| Some((p.file_stem()?.to_str()?.to_string().leak() as &str, std::fs::read_to_string(&p).ok()?.leak() as &str, OnceLock::new()))).collect()
             }
         };
-        // the tables of the Arabic dialects have only the rows in which they differ
-        if let Some(ar) = v.iter().find(|t| t.code == "ar").map(|t| (t.rows.clone(), t.short.clone())) {
-            for t in v.iter_mut().filter(|t| t.code.starts_with("ar-")) {
-                let more: Vec<_> = ar.0.iter().filter(|r| !t.rows.iter().any(|o| o.0 == r.0)).copied().collect();
-                t.rows.extend(more);
-                t.rows.sort_by_key(|r| r.0);
-                if t.short.is_empty() {
-                    t.short.clone_from(&ar.1);
-                }
-            }
-        }
-        v.sort_by_key(|t| t.code);
+        v.sort_by_key(|t| t.0);
         v
     })
 }
 
 fn by_code(code: &str) -> Option<&'static Table> {
-    let t = tables();
-    t.binary_search_by_key(&code, |t| t.code).ok().map(|k| &t[k])
+    let all = tables();
+    let (code, text, table) = &all[all.binary_search_by_key(&code, |t| t.0).ok()?];
+    Some(table.get_or_init(|| {
+        let mut t = Table::parse(text);
+        // the tables of the Arabic dialects have only the rows in which they differ
+        if let Some(ar) = code.starts_with("ar-").then(|| by_code("ar")).flatten() {
+            let more: Vec<_> = ar.rows.iter().filter(|r| !t.rows.iter().any(|o| o.0 == r.0)).copied().collect();
+            t.rows.extend(more);
+            t.rows.sort_by_key(|r| r.0);
+            if t.short.is_empty() {
+                t.short.clone_from(&ar.short);
+            }
+        }
+        t
+    }))
 }
 
 /// The table of a language, its own or that of its main variety (es-419: es).
@@ -199,7 +201,7 @@ struct Pass<'a> {
     by: [Option<&'static Table>; 2],
 }
 
-static EMPTY: Table = Table { code: "", rows: Vec::new(), short: Vec::new(), days: Vec::new(), week: Vec::new(), words: Vec::new() };
+static EMPTY: Table = Table { rows: Vec::new(), short: Vec::new(), days: Vec::new(), week: Vec::new(), words: Vec::new() };
 
 /// The parts of a date without a year.
 struct Day {
@@ -2883,17 +2885,17 @@ mod tests {
             "colon_score", "range", "range_date", "sq2", "cube", "decimal", "thousands", "date_order", "date_form", "day_one", "minus_temp", "dot_web", "usd", "eur", "gbp", "months", "weekdays", "date_cue", "time_full", "time_form", "time_zero", "time_cue", "hour_word", "duration_form",
             "half", "quarter", "threequarter", "number_abbr", "abbr", "million_abbr", "ext_said", "range_cue", "ratio_cue", "section",
         ];
-        for t in tables() {
+        for (code, t) in tables().iter().filter_map(|t| Some((t.0, by_code(t.0)?))) {
             for (k, v) in &t.rows {
-                assert!(KEYS.contains(k), "{}: {k}", t.code);
+                assert!(KEYS.contains(k), "{}: {k}", code);
                 let n = match *k {
                     "months" => 12,
                     "weekdays" if *v != "-" => 7,
                     _ => continue,
                 };
-                assert_eq!(list(v).count(), n, "{}: {k}", t.code);
+                assert_eq!(list(v).count(), n, "{}: {k}", code);
             }
-            assert!(t.rows.windows(2).all(|w| w[0].0 != w[1].0), "{}: a key twice", t.code);
+            assert!(t.rows.windows(2).all(|w| w[0].0 != w[1].0), "{}: a key twice", code);
         }
     }
 

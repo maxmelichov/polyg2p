@@ -30,8 +30,7 @@ pub struct Node {
     /// feature tested, or 0xff for a leaf
     pub feat: u8,
     pub value: u16,
-    /// child when the feature equals `value` / leaf: index of its distribution
-    pub yes: u32,
+    /// child when the feature differs from `value` (when it is equal: the next node) / leaf: index of its distribution
     pub no: u32,
 }
 
@@ -130,10 +129,10 @@ impl L2s {
         loop {
             let n = self.nodes[k];
             if n.feat == 0xff {
-                let (a, c) = self.dists[n.yes as usize];
+                let (a, c) = self.dists[n.no as usize];
                 return &self.probs[a as usize..a as usize + c as usize];
             }
-            k = if f[n.feat as usize] == n.value { n.yes } else { n.no } as usize;
+            k = if f[n.feat as usize] == n.value { k + 1 } else { n.no as usize };
         }
     }
 
@@ -245,16 +244,11 @@ impl L2s {
         }
         // a node is feat u8, value u16, no-child (u24); the yes-child follows its parent. A leaf is 0xff + dist u24.
         let nn = u32_(&mut at)?;
-        for k in 0..nn {
+        for _ in 0..nn {
             let [feat] = rd::<1>(b, &mut at)?;
-            if feat == 0xff {
-                let x = rd::<3>(b, &mut at)?;
-                m.nodes.push(Node { feat, value: 0, yes: u32::from_le_bytes([x[0], x[1], x[2], 0]), no: 0 });
-            } else {
-                let v = rd::<2>(b, &mut at)?;
-                let x = rd::<3>(b, &mut at)?;
-                m.nodes.push(Node { feat, value: u16::from_le_bytes(v), yes: k + 1, no: u32::from_le_bytes([x[0], x[1], x[2], 0]) });
-            }
+            let value = if feat == 0xff { 0 } else { u16::from_le_bytes(rd(b, &mut at)?) };
+            let [x, y, z] = rd(b, &mut at)?;
+            m.nodes.push(Node { feat, value, no: u32::from_le_bytes([x, y, z, 0]) });
         }
         let nd = u32_(&mut at)?;
         for _ in 0..nd {
@@ -269,7 +263,7 @@ impl L2s {
         let (nn, nd, nc) = (m.nodes.len() as u32, m.dists.len() as u32, m.chunks.len());
         let ok = m.roots.iter().all(|&r| r < nn)
             && m.nodes.iter().enumerate().all(|(k, n)| {
-                if n.feat == 0xff { n.yes < nd } else { (n.feat as usize) < NF && n.yes < nn && n.no < nn && n.no > k as u32 }
+                if n.feat == 0xff { n.no < nd } else { (n.feat as usize) < NF && n.no < nn && n.no > k as u32 }
             })
             && m.probs.iter().all(|&(c, _)| (c as usize) < nc)
             && m.dists.iter().all(|d| d.1 > 0);

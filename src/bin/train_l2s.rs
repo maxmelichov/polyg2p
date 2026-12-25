@@ -166,7 +166,7 @@ fn main() {
     for c in &model.chunks { o.push(c.len() as u8); o.extend(c.as_bytes()); }
     for r in &model.roots { o.extend(r.to_le_bytes()); }
     o.extend((model.nodes.len() as u32).to_le_bytes());
-    for n in &model.nodes { o.push(n.feat); if n.feat == 0xff { o.extend(&n.yes.to_le_bytes()[..3]) } else { o.extend(n.value.to_le_bytes()); o.extend(&n.no.to_le_bytes()[..3]) } }
+    for n in &model.nodes { o.push(n.feat); if n.feat != 0xff { o.extend(n.value.to_le_bytes()) } o.extend(&n.no.to_le_bytes()[..3]); }
     o.extend((model.dists.len() as u32).to_le_bytes());
     for &(a, c) in &model.dists { o.push(c as u8); for &(x, p) in &model.probs[a as usize..a as usize + c as usize] { o.extend(x.to_le_bytes()); o.push(p); } }
     std::fs::File::create(&a[2]).unwrap().write_all(&o).unwrap();
@@ -244,7 +244,7 @@ fn leaf(rs: &[([u16; NF], u16)], idx: &[u32], m: &mut L2s, dists: &mut HashMap<V
     let mut d: Vec<(u16, u8)> = v.iter().map(|&(c, k)| (c, (-(k as f64 / n).log2() * 16.0).round().clamp(0.0, 255.0) as u8)).collect();
     if d.is_empty() { d.push((0, 255)); }
     let id = *dists.entry(d.clone()).or_insert_with(|| { m.dists.push((m.probs.len() as u32, d.len() as u16)); m.probs.extend(&d); m.dists.len() as u32 - 1 });
-    m.nodes.push(l2s::Node { feat: 0xff, value: 0, yes: id, no: 0 });
+    m.nodes.push(l2s::Node { feat: 0xff, value: 0, no: id });
 }
 
 fn xlogx(x: f64) -> f64 { if x <= 0.0 { 0.0 } else { x * x.log2() } }
@@ -285,7 +285,7 @@ fn grow(rs: &[([u16; NF], u16)], idx: Vec<u32>, m: &mut L2s, dists: &mut HashMap
     let (yes, no): (Vec<u32>, Vec<u32>) = idx.iter().partition(|&&i| rs[i as usize].0[best.1] == best.2);
     drop(idx);
     let at = m.nodes.len();
-    m.nodes.push(l2s::Node { feat: best.1 as u8, value: best.2, yes: at as u32 + 1, no: 0 });
+    m.nodes.push(l2s::Node { feat: best.1 as u8, value: best.2, no: 0 });
     match rng {
         None => { grow(rs, yes, m, dists, gain, topk, None, feats); m.nodes[at].no = m.nodes.len() as u32; grow(rs, no, m, dists, gain, topk, None, feats); }
         Some(r) => { grow(rs, yes, m, dists, gain, topk, Some(r), feats); m.nodes[at].no = m.nodes.len() as u32; grow(rs, no, m, dists, gain, topk, Some(r), feats); }
