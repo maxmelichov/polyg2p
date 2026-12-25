@@ -200,3 +200,7 @@ Left: vowel length in names and loans, wrong about equally often in both directi
 ## 2026-12-23: faults of the text pass
 
 `21:a` is an ordinal; `1 249,90 kr` with the öre apart. `den 1/2 liter` is a half, `den 3/4` a date. `kl` without its point is klockan before a number; `1/4 liter` is a fjärdedels liter, `1/4 svarade` en fjärdedel.
+
+## 2026-12-25: frequent words
+
+- The sj sound before a vowel is `sx`, as in the other words (`chef`, `station`, `energi`). `general`, `generation`, `naturligtvis`.

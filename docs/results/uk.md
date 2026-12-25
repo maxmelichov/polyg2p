@@ -188,7 +188,7 @@ Stress (vowel index from the end), first hit wins:
 Both tables are pruned to entries that change the prediction of the next shorter
 key (2.2k endings, 5.1k stems, 150 KB of TSV). They hold aggregate counts only.
 The mark goes directly before the stressed vowel (`ukrajˈiːna`), as espeak's.
-Monosyllables are stressed except the proclitics в з й ж б у.
+Monosyllables are stressed except the proclitics в з й ж б у, and before another word the small words below.
 
 Numbers: `cardinal` gives nominative masculine forms with feminine agreement for
 тисяча (одна тисяча, дві тисячі, п'ять тисяч) and the мільйон/мільярд/трильйон
@@ -272,3 +272,12 @@ first version; test was not scored again.
 ## 2026-12-23: faults of the text pass
 
 After 2, 3, 4 a noun in -и -а -я has the stress of its genitive singular (два ро́ки, дві жі́нки, два вікна́), but only when the tables have its singular: most words in -и that they do not know are imperatives, infinitives, adverbs and adjectives, and these keep their own stress (два нові́ буди́нки, два завжди́ ра́зом). Nouns in -і keep the stress of their plural, right or wrong. The particles and prepositions б ж й в з at the end of a sentence are words (`Я хотіла б.`), not letter names; `пункт б.` is not told from them; ЗСУ США СБУ КМУ are said by letter names.
+
+## Small words (2026-12-25)
+
+Prepositions, conjunctions and particles (`і на до не що як` …, `WEAK` in `src/uk.rs`) have no stress before another word of the phrase. Alone they keep it.
+espeak-ng stresses them.
+
+## Voicing between words (2026-12-25)
+
+`з із без через` are voiceless before a voiceless consonant (`з тобою` s t̪obˈoju), as з- inside a word; `від` and `під` keep their д.

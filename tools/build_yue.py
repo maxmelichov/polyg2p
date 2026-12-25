@@ -233,6 +233,10 @@ def main():
         r, c = read.get(w), compose(w)
         if r or freq.get(w, 0) >= 400:
             vocab[w] = (f, r or c)
+    # by hand: heavy and near after an adverb of degree keep the spoken readings cung5, kan5; 啱 is ngaam1 as in 啱啱
+    for w, r in {"好重": "hou2 cung5", "太重": "taai3 cung5", "咁重": "gam3 cung5", "几重": "gei2 cung5", "好近": "hou2 kan5", "太近": "taai3 kan5", "咁近": "gam3 kan5", "几近": "gei2 kan5"}.items():
+        vocab[w] = (vocab[w][0] if w in vocab else 400, tuple(r.split()))
+    single["啱"] = "ngaam1"
     sf = {c: max(freq.get(c, 0), 1) + 20 * (sum(spoken[c].values()) if c in spoken else 0) for c in default}
     lt = math.log(sum(f for f, _ in vocab.values()) + sum(sf.values()))
     n_read = 0

@@ -228,7 +228,12 @@ fn render(c: &[char], st: Option<usize>) -> String {
 }
 
 /// Voicing across the word boundary is not written.
-pub fn join(_outs: &mut [Out]) {}
+pub fn join(outs: &mut [Out]) {
+    const PREPS: &[&str] = &[
+        "z", "s", "iz", "od", "pod", "nad", "pred", "bez", "kod", "kroz", "uz", "niz", "k", "с", "из", "од", "под", "над", "пред", "без", "код", "кроз", "уз", "низ", "к",
+    ];
+    crate::voicing(outs, PREPS, false);
+}
 
 const ONES: [&str; 20] = [
     "nula", "jedan", "dva", "tri", "četiri", "pet", "šest", "sedam", "osam", "devet", "deset", "jedanaest", "dvanaest",

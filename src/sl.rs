@@ -11,14 +11,14 @@
 //!   lexical. With the optional data pack, `sl.lex` (word -> finished IPA), `sl.sfx` (ending -> stressed
 //!   vowel counted from the end) and `sl.vq` (context -> vowel symbol) supply them; the lexicon wins,
 //!   `sfx` and `vq` guess for words outside it; an optional character-level stress tagger (`sl_stress.g2p`)
-//!   replaces the ending statistics for the stress of those words. Without the pack the stress is on the penultimate vowel
-//!   (before the endings `-ami -imi -ega` and the suffix `-nica`, on the stem: `no_pack_stress`),
-//!   every `e o` is open and nothing is long. The pitch accent is not written.
+//!   replaces the ending statistics for the stress of those words. Without the pack the stress follows a
+//!   table of endings and frequent words (`data/sl_stress.txt`), a fleeting `e` is `ə`, every other `e o` is open and nothing is long. The pitch accent is not written.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::stress::Accents;
 use crate::tagger::{load_g2pt, Encoder, Lin};
 use crate::Out;
 
@@ -34,7 +34,8 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 const UNSTRESSED: &[&str] = &[
     "in", "a", "k", "s", "z", "v", "o", "u", "na", "za", "od", "do", "po", "pri", "ob", "iz", "ali", "da", "je", "so",
     "se", "si", "sem", "sva", "smo", "ste", "bi", "bo", "ne", "ni", "pa", "naj", "le", "mi", "ti", "ga", "jo", "ju",
-    "mu", "ji", "nam", "vam", "jim", "me", "te", "nas", "vas", "jih",
+    "mu", "ji", "nam", "vam", "jim", "me", "te", "nas", "vas", "jih", "ki", "ko", "kot", "če", "ker", "ter", "med", "pod", "nad", "pred",
+    "čez", "brez", "proti", "zaradi",
 ];
 
 /// Character-level stress tagger (data pack file `sl_stress.g2p`, G2PT container, trained on accented forms of
@@ -211,6 +212,7 @@ fn vowel_sym(c: &[char], i: usize, stressed: bool, fin: bool) -> String {
         }
     }
     match ch {
+        'e' if fleeting_e(c, i) && (!stressed && fin && i > 1 || c.len() == 3) => "ə".into(),
         'e' => "ɛ".into(),
         'o' => "ɔ".into(),
         x => x.to_string(),
@@ -270,38 +272,35 @@ fn final_l_glide(c: &[char]) -> bool {
     true
 }
 
-/// Stress without the data pack: the penultimate syllable, except that the inflectional endings `-ami -imi
-/// -ega` (two syllables, unstressed in the regular paradigms) and the derivational `-nica` (any case) keep
-/// the stress where the base form has it, on the stem (`drugimi` like `drugi`, `pogodbami` like `pogodba`,
-/// `predsednica` like `predsednik`).
-fn no_pack_stress(c: &[char], nuc: &[usize]) -> usize {
-    let nv = nuc.len();
+/// Letter positions of the syllable nuclei.
+fn nuclei(c: &[char]) -> Vec<usize> {
+    (0..c.len()).filter(|&i| is_v(c[i]) || syllabic_r(c, i)).collect()
+}
+
+/// Stress without the data pack, by `data/sl_stress.txt`.
+fn no_pack_stress(c: &[char], n: usize) -> usize {
+    static T: OnceLock<Accents> = OnceLock::new();
+    let t = T.get_or_init(|| Accents::parse(include_str!("../data/sl_stress.txt"), nuclei));
     let w: String = c.iter().collect();
-    if nv < 3 {
-        return nv - 2;
+    t.word(&w).filter(|&i| i < n).or_else(|| t.suffix(&w, n)).unwrap_or(n - 2)
+}
+
+/// An e before the last consonant that falls out in the other forms is a schwa: konec, torek, pomemben, socializem.
+fn fleeting_e(c: &[char], i: usize) -> bool {
+    let w: String = c.iter().collect();
+    match (&w[w.len() - c[i..].iter().map(|x| x.len_utf8()).sum::<usize>()..], c[i.max(1) - 1]) {
+        _ if c.len() == 3 => matches!(w.as_str(), "sem" | "pes" | "ves"),
+        _ if w == "mesec" => false,
+        ("ec" | "ek", _) | ("em", 'z') | ("ev", 't') => true,
+        ("en", b) => matches!(b, 'b' | 'd' | 'l' | 'p' | 'r' | 's' | 't' | 'v' | 'z' | 'č'),
+        ("er", b) => matches!(b, 'b' | 'd' | 't'),
+        _ => false,
     }
-    // (-emu is left out: it is also -u after the many nouns in -em, `sistemu`, `problemu`)
-    // (-sega is the verb stem -seg-: `dosega`, `presega`)
-    let two = ["ami", "imi"].iter().any(|e| w.ends_with(e)) || (w.ends_with("ega") && !w.ends_with("sega"));
-    if two {
-        return nv - 3;
-    }
-    for e in ["a", "e", "i", "o", "ah", "am", "ami", "ama", "o", ""] {
-        let suf = format!("nic{e}");
-        if w.ends_with(&suf) {
-            // the nucleus before the `i` of -nic-
-            let i_pos = c.len() - suf.chars().count() + 1;
-            if let Some(k) = nuc.iter().rposition(|&p| p < i_pos - 1) {
-                return k;
-            }
-        }
-    }
-    nv - 2
 }
 
 fn render(c: &[char], clitic: bool) -> String {
     let n = c.len();
-    let nuc: Vec<usize> = (0..n).filter(|&i| is_v(c[i]) || syllabic_r(c, i)).collect();
+    let nuc = nuclei(c);
     let nv = nuc.len();
     let r = res();
     let st = if clitic || nv == 0 {
@@ -309,7 +308,7 @@ fn render(c: &[char], clitic: bool) -> String {
     } else if nv == 1 {
         Some(0)
     } else {
-        let mut g = if r.tag.is_none() && r.sfx.is_empty() { no_pack_stress(c, &nuc) } else { nv - 2 };
+        let mut g = if r.tag.is_none() && r.sfx.is_empty() { no_pack_stress(c, nv) } else { nv - 2 };
         let tagged = r.tag.as_ref().and_then(|t| t.predict(c, &nuc)).filter(|&i| i < nv);
         if let Some(i) = tagged {
             g = i;
@@ -421,7 +420,9 @@ fn render(c: &[char], clitic: bool) -> String {
     out
 }
 
-pub fn join(_outs: &mut [Out]) {}
+pub fn join(outs: &mut [Out]) {
+    crate::voicing(outs, &["z", "s", "iz", "od", "pod", "nad", "pred", "brez", "ob", "čez", "k"], true);
+}
 
 const ONES: [&str; 20] = [
     "nič", "ena", "dva", "tri", "štiri", "pet", "šest", "sedem", "osem", "devet", "deset", "enajst", "dvanajst",

@@ -15,7 +15,7 @@ fn readings() {
         ("sv", "FN-hus", "ˌɛfˈɛnhˌʉːs"), ("sv", "EU-val", "ˌeːˈʉːvˌɑːl"), ("sv", "SMS-et", "ˌɛsˌɛmˈɛseːt"), ("nl", "EU-top", "ˌeːˈytˌɔp"), ("lb", "NSA-Mann", "ˌænˌæsˈaːmˌɑn"),
         ("lb", "D'EU d'EU-Länner D'KI-Fuerschung", "dˌeːˈuː dˌeːˈuːlˌænɐ tkˌaːˈiːfˌuːɐ̯ʃuŋ"),
         // ordinals and abbreviations
-        ("af", "4de", "fˈirdə"), ("af", "bv. dit", "bˈəifʊərbiəlt dət"), ("ga", "7ú", "ʃˈaxt̪ˠuː"), ("cy", "6ed", "χwˈɛχɛd"), ("lv", "u.c. valstis", "un tsˈiti vˈalstis"),
+        ("af", "4de", "fˈirdə"), ("af", "bv. dit", "bəifˈʊərbiəlt dət"), ("ga", "7ú", "ʃˈaxt̪ˠuː"), ("cy", "6ed", "χwˈɛχɛd"), ("lv", "u.c. valstis", "un tsˈiti vˈalstis"),
         // sounds
         ("et", "panga pank", "pˈɑŋɡɑ pˈɑŋk"), ("da", "ret ring og", "ʁˈad ʁˈɛŋˀ ˈʌ"), ("lb", "d'Kräiz d'Land", "tkʀˈæːɪʦ dlˈɑnt"),
         ("lv", "Eiropa Trockis Blacks", "ˈɛiropa trˈuotskis blˈaks"), ("ga", "bhfear aghaidh", "vʲˈaɾˠ ˈai"), ("cy", "yw'n", "ˈɨun"), ("gsw", "slowàkisch", "slˈoʋɑkiʃ"),

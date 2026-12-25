@@ -59,6 +59,7 @@ pub(crate) const ABBREV: &[(&str, &str)] = &[
 
 /// Historical name spellings and other words the rules cannot read.
 const PHON: &[(&str, &str)] = &[
+    ("pech", "pˈɛxː"),
     ("kossuth", "kˈoʃut"), ("batthyány", "bˈɑcːaːɲ"), ("thököly", "tˈøkøji"), ("dessewffy", "dˈɛʒøːfi"),
     ("weöres", "vˈørøʃ"), ("eötvös", "ˈøtvøʃ"), ("gaál", "ɡˈaːl"), ("soós", "ʃˈoːʃ"), ("kiss", "kˈiʃ"),
     ("papp", "pˈɑp"), ("vass", "vˈɑʃ"), ("tóth", "tˈoːt"), ("horváth", "hˈorvaːt"), ("németh", "nˈeːmɛt"),
@@ -428,6 +429,12 @@ fn is_sib_fric(ph: &str) -> bool {
 /// Consonant sandhi inside the word: j-assimilation, sibilant assimilation,
 /// regressive voicing, identical-cluster merge and degemination.
 fn assimilate(segs: &mut Vec<Seg>) {
+    // n before p b is m (különböző, azonban)
+    for i in 1..segs.len() {
+        if segs[i - 1].ph == "n" && matches!(segs[i].ph, "p" | "b") {
+            segs[i - 1].ph = "m";
+        }
+    }
     // j-assimilation: tj dj gyj tyj nyj nj lj
     let mut i = 0;
     while i + 1 < segs.len() {

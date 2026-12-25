@@ -317,6 +317,7 @@ fn render(c: &[char], st: Option<usize>) -> String {
 
 /// `в` and `с` join the next word and take its voicing.
 pub fn join(outs: &mut [Out]) {
+    crate::voicing(outs, &["от", "без", "под", "над", "пред", "зад", "из", "след", "през", "чрез"], false);
     for k in 0..outs.len().saturating_sub(1) {
         let (a, b) = outs.split_at_mut(k + 1);
         let (prep, cur) = (&mut a[k], &mut b[0]);

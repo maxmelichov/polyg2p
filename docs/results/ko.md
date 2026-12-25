@@ -78,3 +78,7 @@ espeak's inventory: `ɐ ʌ ɯ ɛ e o u i`, `ɕ`, `dʑ`, onset `ɾ` / final `ɫ`,
 * Counter choice is by the counter alone: `번`, `대`, `장` with two readings follow short context lists.
 * Running text has no gold here; sentence-level errors (phrase breaks that block the sound changes) are not measured.
 * Numbers with spaces between their groups are one number each, in a list and on both sides of a range (`2 000-3 000원` 이천에서 삼천원).
+
+## 2026-12-25: frequent words
+
+- `인기` has a tense k (not `인기척`). `저의` before a noun is *my*, `tɕˈʌe`.

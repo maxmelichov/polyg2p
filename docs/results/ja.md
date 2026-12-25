@@ -101,3 +101,7 @@ Classes of Open JTalk that gave wrong forms, changed in `tools/ja_gen_tables.py`
 | 8棟, 10棟 | ハッムネ ジュッムネ | ハチムネ ジュームネ | https://ja.wiktionary.org/wiki/棟 (むね); no geminate stands before ム |
 
 3羽 is サンワ or サンバ in the sources and was left. 一部屋 is read イチヘヤ (ヒトヘヤ expected); no source was opened.
+
+## 2026-12-25: frequent words
+
+- っていう is `tte jɯː`; この間 konoaida, 明後日 asatte, 方 after あの the person `kata`; 被る is kabuɾu but for harm (損害を被る); 空く is aku of a seat, room or time.

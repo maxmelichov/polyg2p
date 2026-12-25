@@ -52,6 +52,7 @@ fn persian() {
         ("رفتی", "raftˈi"),
         ("من به خانه رفتم.", "mˈan be xɑnˈe rˈaftam."),
         ("۱۲/۵/۲۰۲۰", "davɑzdˈah mˈeh dˈo hezˈɑr o bˈist"),
+        ("5/5/2020", "pˈanʤ mˈeh dˈo hezˈɑr o bˈist"),
         // a minus, before both kinds of digits; not between two numbers
         ("-4", "manfˈi ʧahˈɑr"),
         ("دمای هوا -۴ درجه است", "damˈɑje havˈɑ manfˈi ʧahˈɑr daraʤˈe ast"),
@@ -165,7 +166,7 @@ fn pashto() {
 fn tanwin() {
     let g = engine();
     for (code, t, want) in [
-        ("fa", "الله عبدالله آیت‌الله نصرالله", "allˈɑh abdollˈɑhe ɑjatollˈɑhe nosrollˈɑh"),
+        ("fa", "الله، عبدالله، آیت‌الله، نصرالله", "allˈɑh, abdollˈɑh, ɑjatollˈɑh, nasrollˈɑh"),
         ("fa", "لطفاً لطفًا حتماً اساسًا نسبةً سهواً ثانیاً", "lˈotfan lˈotfan hˈatman asˈɑsan nesbˈatan sˈahvan sɑnˈijan"),
         ("prs", "لطفاً لطفًا ابتداءً", "lˈʊtfan lˈʊtfan ɪbtɪdˈɑːʔan"),
         ("ur", "پانچ اونٹ چاند", "pˈãc ˈũʈ cˈaːnd"),

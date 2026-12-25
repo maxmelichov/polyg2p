@@ -532,6 +532,17 @@ pub struct Gem {
     roots: Option<&'static crate::eth_verbs::EthVerbs>,
 }
 
+/// The long letters of an everyday word, with or without a preposition (ከስድስት); the optional table does not list them all.
+fn everyday(w: &str) -> Option<Vec<bool>> {
+    const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አለ፟ አሉ፟ የለ፟ም አይደለ፟ም ትል፟ቅ";
+    static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
+    let words = M.get_or_init(|| Gem::parse_table(&WORDS.split(' ').map(|w| format!("\t{w}\n")).collect::<String>()));
+    words.get(w).cloned().or_else(|| {
+        let f = words.get(w.strip_prefix(['የ', 'በ', 'ለ', 'ከ'])?)?;
+        Some(std::iter::once(false).chain(f.iter().copied()).collect())
+    })
+}
+
 impl Gem {
     pub fn load(data_dir: Option<&std::path::Path>) -> Self {
         if std::env::var_os("POLYG2P_AM_GEM").is_some_and(|v| v == "0") {
@@ -590,8 +601,8 @@ impl Gem {
                 let l: Vec<char> = w.chars().filter(|&c| fidel(c).is_some()).collect();
                 let key: String = l.iter().map(|&c| fold(c)).collect();
                 // a word the table lists keeps the table's marks (even none); the verb and suffix rules only see the others
-                let mut f = match self.table.as_ref().and_then(|t| t.get(&key)) {
-                    Some(f) => f.clone(),
+                let mut f = match everyday(&key).or_else(|| self.table.as_ref()?.get(&key).cloned()) {
+                    Some(f) => f,
                     None => {
                         let kl: Vec<char> = key.chars().collect();
                         let mut f = (self.roots.and_then(|r| r.marks(&kl)))

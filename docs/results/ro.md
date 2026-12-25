@@ -158,3 +158,8 @@ Speed: 20k words in 0.04 s (CLI, single core).
 ## 2026-12-23: faults of the text pass
 
 -chii, -ghii end in kiɪ, ɡiɪ (ochii); `dă-mi-l` in two words; 1 and 2 agree with the noun (două case) by `data/num_gender.tsv` (nouns that the text shows with an article; before any other word, a month too, the number stays as it is); dvs. dumneavoastră.
+
+## 2026-12-25: frequent words
+
+- A verb keeps its stress before a pronoun: `făcându-se` fəkˈɨnduse, `spune-mi`, `uitați-vă`. Stress of `adică`, `orice`, `Maria`, `Isus`, `cânta`.
+- `site`, `online`, `live`, `show`, `software`, `job`, `feedback` have their English sounds, also with an article (`site-ul`).

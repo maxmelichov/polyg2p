@@ -74,10 +74,16 @@ const STRESSED_ENDINGS: &[&str] = &["ell", "ett", "ull", "oll", "ess", "iss", "e
 
 const CASES: &[&str] = &["", "d", "l", "lt", "le", "s", "st", "sse", "ga", "ks", "ni", "na", "ta", "de", "del", "dele", "delt", "dest", "desse", "des", "dega", "deni", "deks", "dena", "deta", "id", "ke", "kest", "kese", "kesed"];
 
+/// Loans that the rules below miss, the stressed vowel in capitals.
+const LOANS: &[&str] = &["aitÄh", "profEssor", "polIitik", "polIitil", "politsEi", "šokolAad", "progrAmm", "materjAl", "pensiOn", "restorAn", "miljOn", "telefOn", "režIim", "talEnt"];
+
 /// Byte offset where the stressed syllable's vowel starts: the first vowel, or a later one in a loan.
 fn stress_at(lw: &str) -> usize {
     // seitsekümmend: a compound, not a loan in -end
     let lw = lw.strip_suffix("kümmend").filter(|h| !h.is_empty()).unwrap_or(lw);
+    if let Some(l) = LOANS.iter().find(|l| lw.starts_with(&l.to_lowercase())) {
+        return l.find(char::is_uppercase).unwrap_or(0);
+    }
     let c: Vec<(usize, char)> = lw.char_indices().collect();
     let v = |i: usize| c.get(i).is_some_and(|x| vowel(x.1).is_some());
     let first = (0..c.len()).find(|&i| v(i)).unwrap_or(0);
@@ -125,7 +131,7 @@ fn stress_at(lw: &str) -> usize {
 /// Nouns in an old -i whose final consonant keeps its palatalisation in the nominative.
 #[rustfmt::skip]
 const PALATAL_NOMINATIVES: &[&str] = &[
-    "kott", "kass", "palk", "hunt", "pall", "sall", "kunst", "loss", "klass", "kast", "mast", "plats", "müts", "kutt", "nutt", "jutt", "rott", "pott", "tort", "kett", "vatt", "mutt", "nett", "lill", "pill", "müll", "tüll", "null", "rull", "vall", "sell", "tell",
+    "kott", "kass", "tass", "palk", "hunt", "pall", "sall", "kunst", "loss", "klass", "kast", "mast", "plats", "müts", "kutt", "jutt", "rott", "pott", "tort", "kett", "vatt", "mutt", "nett", "lill", "pill", "müll", "tüll", "null", "rull", "vall", "sell", "tell",
     "pann", "kann", "vann", "konn", "punn", "tünn", "süst", "test", "post", "rist", "tants", "kants", "sants", "film", "pilt", "sült", "silt", "salk", "talk", "tolk", "pulk", "valss", "kents", "poiss", "sort", "käsn",
 ];
 
@@ -526,7 +532,7 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("kool", "kˈoːl"), ("maa", "mˈɑː"), ("kapp", "kˈɑpː"), ("õde", "ˈɤde"), ("jäätis", "jˈæːtis"), ("tütar", "tˈytɑr"),
-            ("linn", "lˈinː"), ("hing", "hˈiŋɡ"), ("pank", "pˈɑŋk"), ("seitsekümmend", "sˈeitsekymːend"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃˈokolɑːd"),
+            ("linn", "lˈinː"), ("hing", "hˈiŋɡ"), ("pank", "pˈɑŋk"), ("seitsekümmend", "sˈeitsekymːend"), ("tänav", "tˈænɑv"), ("ülikool", "ˈylikoːl"), ("šokolaad", "ʃokolˈɑːd"),
             ("ja", "jɑ"), ("tere", "tˈere"),
         ] {
             assert_eq!(p(w), e, "{w}");
@@ -537,7 +543,7 @@ mod tests {
     fn loan_stress_and_palatalisation() {
         for (w, e) in [
             ("baleriin", "bɑlerˈiːn"), ("operatsioon", "operɑtsiˈoːn"), ("hotell", "hotˈelː"), ("devalveerima", "devɑlvˈeːrimɑ"), ("raudtee", "rˈɑudteː"), ("keskkool", "kˈeskːoːl"),
-            ("restoran", "rˈestorɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋɡi"),
+            ("restoran", "restorˈɑn"), ("tegemist", "tˈeɡemist"), ("kotti", "kˈotʲːi"), ("palk", "pˈɑlʲk"), ("tantsima", "tˈɑnʲtsimɑ"), ("kasti", "kˈɑsʲti"), ("hani", "hˈɑni"), ("ringi", "rˈiŋɡi"),
         ] {
             assert_eq!(super::word(w), e, "{w}");
         }

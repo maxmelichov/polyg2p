@@ -457,12 +457,18 @@ def main():
                 tw[c, a] = b
         # by hand: 俄 e4 in every word (Wiktionary: standard in Taiwan), the lexicon has it in some only
         tw["俄", "e2"] = "e4"
+        # rare or bookish readings that the table lists first (怎 ze3, 么 mo5)
+        for k in [("怎", "zen3"), ("么", "me5"), ("午", "wu5"), ("亲", "qing4"), ("杳", "yao3")]:
+            tw.pop(k, None)
+        # a word whose sounds and not only tones differ counts only from this list: the table also puts rare readings first (大家 da4 gu1, 五行 wu3 hang2)
+        keep = set("说服 说服力 露出 崭露头角 初露头角 削弱 削减 削发 削平 削价 削足适履 混淆 混淆视听 混淆不清 混淆是非 脉冲 诊脉 来龙去脉 阿弥陀佛 喀麦隆 喀布尔 新喀里多尼亚 巴尔喀什 馄饨 天秤座 干隆 干坤 扭转干坤 里长 车长 大都 塞北 塞纳河 苜蓿 玳瑁 咖哩".split())
+        toneless = lambda r: [x[:-1] for x in r]
         o.write("[tw]\n")
         for (c, a), b in sorted(tw.items()):
             o.write(f"{c}\t{a} {b}\n")
         n_tw = 0
         for w, rs in sorted(MB.items()):
-            if w in vocab and len(rs[0]) == len(w) and rs[0] != tuple(tw.get(x, x[1]) for x in zip(w, vocab[w][1])) and "r5" not in vocab[w][1]:
+            if w in vocab and len(rs[0]) == len(w) and rs[0] != tuple(tw.get(x, x[1]) for x in zip(w, vocab[w][1])) and "r5" not in vocab[w][1] and (w in keep or toneless(rs[0]) == toneless(vocab[w][1])):
                 n_tw += 1
                 o.write(f"{w}\t{' '.join(rs[0])}\n")
     print(len(tw), "characters and", n_tw, "words read differently in Taiwan", file=sys.stderr)

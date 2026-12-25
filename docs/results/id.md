@@ -31,13 +31,14 @@ is right about three times out of four.
 
 ## What the module does
 
-- **Consonants**: `c j ny ng ngg sy kh` -> `tʃ dʒ ɲ ŋ ŋɡ ç x` (espeak's
-  symbols; `ç` is what espeak writes for sy), `y` -> `j`, `q` -> `k`,
+- **Consonants**: `c j ny ng ngg sy kh` -> `tʃ dʒ ɲ ŋ ŋɡ ʃ x` (espeak's
+  symbols; espeak writes `ç` for sy), `y` -> `j`, `q` -> `k`,
   `x` -> `ks`, `v f z` kept (`vˈidɛo`, `zˈaman`), `sh ch th dh bh gh ph`
-  -> `ç tʃ t d b ɡ f` (loans and old spelling: Yudhoyono, Thamrin, Soekarno
+  -> `ʃ tʃ t d b ɡ f` (loans and old spelling: Yudhoyono, Thamrin, Soekarno
   with `oe` -> `u`), `c` before a stop, a nasal or `s`, and `ck` -> `k` (names: Auckland, Rockhampton; EYD V,
   "Serapan Umum", rule 11: English c before a consonant is k; `cr cl` stay `tʃ`), doubled consonants -> one (`ˈalah`), `nny` keeps
-  the n (`laɪnɲa`). Final k stays `k` (espeak); the gold's `ʔ` is folded.
+  the n (`laɪnɲa`). Final k stays `k` (espeak), except in 14 everyday words with a
+  glottal stop (tidak tˈidaʔ, gak, banyak, bapak, kakak); the gold's `ʔ` is folded.
 - **Vowels**: `ai au` -> `aɪ aʊ` (one syllable, as espeak counts them;
   `oi` is two), other sequences are hiatus (`dˈia`, `kəluˈarɡa`, `sˈaat`),
   `o` -> `ɔ` before r (`ˈɔraŋ`, `nˈomɔr`), taling e -> `ɛ`, pepet -> `ə`.
@@ -117,3 +118,7 @@ is right about three times out of four.
 ## 2026-12-23: faults of the text pass
 
 E table checked against Wiktionary: beri and perang have ə (they stood as e); merah, hebat, tempe have e.
+
+## 2026-12-25: frequent words
+
+- `sy` and `sh` are `ʃ`, the sound of the language (espeak-ng writes `ç`), and only before a vowel (`system`, `jessy` have `s`). `dekat` ə, `tema` `metode` `mode` e, `keren` kərˈɛn.

@@ -1432,6 +1432,11 @@ fn assimilate_nasals(s: &str) -> String {
                 _ => {}
             }
         }
+        // gn is ŋn (magneetti, signaali)
+        if c == 'ɡ' && i > 0 && ch.get(i + 1) == Some(&'n') {
+            out.push('ŋ');
+            continue;
+        }
         out.push(c);
     }
     out

@@ -89,3 +89,8 @@ Both parts are development figures: the second was not read, but every candidate
 | all 2,076 | 86.03 % | 86.42 % | 87.24 % |
 
 The word list has no stress marks. Main stress against the marked words of English Wiktionary (1,256 words): 76.9 % to 80.5 % (817 read), 82.5 % to 82.9 % (439 not read): nearly all of the gain is on the words that were read.
+
+## 2026-12-25: frequent words
+
+- `data/af_stress.txt`: loans (`regering`, `president`, `minister`), adverbs and verbs with *oor- onder- om- af- uit-* whose main stress the endings do not show, written by hand. Main stress on the words of za_lex (a fifth of them kept aside), weighted by use: 9.95% wrong to 2.0%.
+- `ANC EFF` are read as Afrikaans letters.

@@ -77,7 +77,8 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 ## Known limits
 
 - Pitch accent and vowel length are not written.
-- Voicing that the spelling leaves out (`iz kuće`, `kanadski`) and voicing across words are left as spelled.
+- A preposition takes the voice of the next word (`iz kuće` is kˈutɕɛ, `s bratom` z brˈatom; 2026-12-25). Other voicing that the spelling leaves out
+  (`kanadski`, `muž pije`) is left as spelled.
 - An ordinal takes its gender from the ending of the next noun; an unlisted noun can get the wrong ending.
 
 ## 2026-12-23

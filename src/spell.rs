@@ -177,7 +177,17 @@ pub fn heading(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Option<S
 /// de: Duden ([uːʔɛsˈʔaː], [aːʔoːˈkaː], [iːʔoːˈkaː]); fr: Wiktionnaire (OMS o.ɛm.ɛs, OCDE ɔ.se.de.ø, IRM i.ɛ.ʁɛm, USA y.ɛs.a ...); es: Fundéu
 /// (las ONG, /las oenejés/); pt: Wiktionary (OMS, Brazil), ONG in Portugal: Ciberdúvidas after the dictionary of the Academia das Ciências (the
 /// manual of the Brazilian Senate has the word "ongue"); it: Olivetti (dizionario-italiano.it); ca: ésAdir, EUA: en.wiktionary; ro: DOOM 3 [omese], [oenge], [imeme]; cs, da: the Czech and the Danish Wiktionary; hr: pravopis.hr, "Pokrate".
+/// URL, HIV, CIA, SUV: they would make a word (German suf, Dutch hif) that nobody says.
 fn said_by_letter(w: &str, lang: Lang) -> bool {
+    use Lang::*;
+    let common = match w {
+        "URL" => true,
+        "HIV" => matches!(lang, De | Nl | Fr | Pt | PtPt | It | Ca | Cs | Sk | Da | Nb | Sv | Tr | Id | Af | Vi),
+        "CIA" => matches!(lang, Nl | Fr | Pl | Cs | Sk | Da | Nb | Sv | Fi | Et | Tr | Lt | Id | Af | Vi),
+        "SUV" => matches!(lang, De | Nl | Fr | PtPt | Da | Nb | Id | Af | Vi),
+        "CEO" => matches!(lang, Sv | Nb | Af | Ms),
+        _ => false,
+    };
     let list: &[&str] = match lang {
         Lang::De => &["USA", "AOK", "IOK"],
         Lang::Fr => &["OMS", "ONG", "OCDE", "IRM", "ENS", "ISS", "ARN", "UMP", "AOC", "IUT", "AMP", "USA", "URSS"],
@@ -189,11 +199,12 @@ fn said_by_letter(w: &str, lang: Lang) -> bool {
         Lang::Ro => &["OMS", "ONG", "IMM"],
         Lang::Cs | Lang::Da | Lang::Lb => &["USA"],
         // parties and unions of southern and eastern Africa that have a vowel; other capitals with a vowel are names and words (DAR ES SALAAM)
-        l if matches!(l.code(), "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "umb") => &["ANC", "EFF", "IFP", "EAC", "IEC", "ICC"],
+        l if matches!(l.code(), "af" | "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "umb") => &["ANC", "EFF", "IFP", "EAC", "IEC", "ICC"],
         Lang::Hr | Lang::Bs | Lang::Sr => &["SAD", "BiH", "FBiH"],
+        Lang::Lt => &["JAV"],
         _ => &[],
     };
-    list.contains(&w)
+    common || list.contains(&w)
 }
 
 /// Acronyms with a reading of their own, neither the word the letters make nor all their names. it: Olivetti, dizionario-italiano.it;
@@ -208,6 +219,15 @@ pub(crate) fn fixed(w: &str, lang: Lang) -> Option<&'static str> {
         (Lang::It, "FIAT") => "fˈiat",
         (Lang::It, "ISEE") => "izˈɛe",
         (Lang::Ca, "OMS") => "ˈɔms",
+        // the English names of the letters
+        (Lang::De | Lang::Cs | Lang::Sk | Lang::Hu | Lang::Lt | Lang::Lv, "CEO") => "sˌiːiːˈoː",
+        (Lang::Fi | Lang::Et, "CEO") => "sˌiːiːˈou",
+        (Lang::Nl, "CEO") => "sˌiiˈoː",
+        (Lang::Pl | Lang::Sl | Lang::Tr, "CEO") => "sˌiiˈɔ",
+        (Lang::Fr | Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::It | Lang::Pt | Lang::PtPt | Lang::Ca | Lang::Hr | Lang::Ro | Lang::Da | Lang::Id, "CEO") => "sˌiiˈo",
+        (Lang::De, "CIA") => "sˌiːaɪˈɛɪ",
+        (Lang::Tr, "VIP") => "vˈip",
+        (Lang::Vi, "CEO") => "sˌi1ˌi1ˈə7w",
         (Lang::Az, "SSRİ") => "ˌesˌesˌerˈi",
         (Lang::Ro, "ONG") => "ˌoˌenʤˈe",
         (Lang::Ro, "PC") => "pˌisˈi",

@@ -338,6 +338,9 @@ impl Njd {
                 if let Some(rest) = node.pron().strip_prefix("イウ") {
                     node.pron = Some(format!("ユー{rest}"));
                 }
+            } else if node.string().ends_with("ていう") && node.pron().ends_with("イウ") {
+                // っていう ッテユー
+                node.pron = Some(node.pron().replace("イウ", "ユー"));
             } else if node.pos() == "連体詞" && node.read().ends_with("イウ") {
                 // そういう ソーユー, as the verb
                 if let Some(rest) = node.pron().strip_suffix("ユウ") {
@@ -1180,8 +1183,9 @@ impl Njd {
         }
     }
 
-    /// Two readings the dictionary's costs get wrong in running text: 何 before の な だ です とか でも なら is ナン (何の ナンノ),
-    /// and 他の is ホカノ.
+    /// Readings the dictionary's costs get wrong in running text: 何 before の な だ です とか でも なら is ナン (何の ナンノ), 他の is
+    /// ホカノ, この間 コノアイダ, 明後日 アサッテ, 方 after あの (この その before は に を です) the person カタ, 被る カブル but for harm
+    /// (損害を被る コームル), 空く アク of a seat or time.
     pub fn fix_readings(&mut self) {
         // は は は at the start is laughter, not the particle
         let first: Vec<usize> = self.order().into_iter().take_while(|&i| self.s(i) == "は" && self.pos(i) == "助詞").collect();
@@ -1192,18 +1196,40 @@ impl Njd {
         }
         for i in self.order() {
             let next = self.next(i).map(|x| self.s(x).to_string()).unwrap_or_default();
+            let prev = self.prev(i).map(|x| self.s(x).to_string()).unwrap_or_default();
+            // the noun before the particle: 帽子 of 帽子を被る
+            let object = self.prev(i).and_then(|x| self.prev(x)).map(|x| self.s(x).to_string()).unwrap_or_default();
             let pron = self.nodes[i].pron().to_string();
+            let harm = matches!(object.as_str(), "損害" | "被害" | "迷惑" | "影響" | "恩恵" | "損失" | "不利益" | "打撃" | "ダメージ" | "責任" | "罪");
+            if let Some(end) = pron.strip_prefix("コーム").filter(|_| self.nodes[i].orig() == "被る" && !harm) {
+                let n = &mut self.nodes[i];
+                n.pron = Some(format!("カブ{end}"));
+                n.read = n.pron.clone();
+                n.set_acc(2);
+                n.set_mora_size(3);
+                continue;
+            }
+            if let Some(end) = pron.strip_prefix('ス').filter(|_| self.nodes[i].orig() == "空く" && matches!(object.as_str(), "席" | "時間" | "穴" | "間" | "部屋" | "店" | "予定" | "枠" | "座席")) {
+                let n = &mut self.nodes[i];
+                n.pron = Some(format!("ア{end}"));
+                n.read = n.pron.clone();
+                continue;
+            }
             let new = match (self.s(i), pron.as_str(), next.as_str()) {
-                ("何", "ナニ", "の" | "な" | "だ" | "だっ" | "だろ" | "です" | "でしょ" | "とか" | "でも" | "なら") => Some(("ナン", 1)),
-                ("他", "タ", "の") => Some(("ホカ", 0)),
+                ("何", "ナニ", "の" | "な" | "だ" | "だっ" | "だろ" | "です" | "でしょ" | "とか" | "でも" | "なら") => Some(("ナン", 1, 2)),
+                ("他", "タ", "の") => Some(("ホカ", 0, 2)),
+                ("この間", "コノカン", _) => Some(("コノアイダ", 0, 5)),
+                ("明後日", _, _) => Some(("アサッテ", 2, 4)),
+                ("方", "ホー", _) if prev == "あの" => Some(("カタ", 2, 2)),
+                ("方", "ホー", "は" | "に" | "を" | "です") if matches!(prev.as_str(), "この" | "その") => Some(("カタ", 2, 2)),
                 _ => None,
             };
-            if let Some((r, acc)) = new {
+            if let Some((r, acc, size)) = new {
                 let n = &mut self.nodes[i];
                 n.pron = Some(r.into());
                 n.read = Some(r.into());
                 n.set_acc(acc);
-                n.set_mora_size(2);
+                n.set_mora_size(size);
             }
         }
     }

@@ -148,3 +148,7 @@ No gold here scores running text and espeak does not do it, so it is unmeasured;
 ## 2026-12-23: faults of the text pass
 
 A case ending after a currency sign or % joins the noun (`25 $-ért` huszonöt dollárért); its vowels are the ones the author wrote.
+
+## 2026-12-25: frequent words
+
+- n before p b is m (`különböző`); `15-én` is the day of the month without a month name too.

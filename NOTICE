@@ -263,6 +263,11 @@ data/ru-ctx.g2p (Russian context model for stress homographs and ё, compiled in
     and to news, web and Wikipedia sentences of the Leipzig Corpora Collection (https://wortschatz-leipzig.de; Wikipedia:
     CC BY-SA). See docs/russian.md. RUAccent's models and the sentences are not included.
 
+data/ru-glance.g2p (the model that is asked before data/ru-ctx.g2p, compiled into the library)
+    Trained by the polyg2p authors on the answers of data/ru-ctx.g2p to sentences of Tatoeba (licence and attribution as above)
+    and of Russian Wikinews (https://ru.wikinews.org; CC BY 4.0; attribution: Wikinews contributors). See docs/russian.md. The
+    sentences are not included.
+
 data/ru_hom_single.tsv (stressed vowel of 2,582 Russian word forms)
     Forms of RUAccent's homograph table that RUAccent's context model (turbo3.1; MIT, same notice as above) read with one stress
     in nearly all of 1.29 million sentences, of the same sources as for data/ru-ctx.g2p (tools/ru_single_stress.py). The
@@ -643,7 +648,9 @@ lt-stress.g2p, lt-stress.lex - Lithuanian stress tagger and the list of its exce
     stress marks. The CC BY-SA review configurations of that dataset are not used. Changes: the stressed syllable and
     the vowel length of each word were extracted, and a model was trained on them.
 
-bg_stress.txt, hr_stress.txt, mk_stress.txt - accent tables of Bulgarian, Croatian / Serbian / Bosnian and Macedonian,
+names.txt - readings of common English words and names inside other languages, compiled into the crate: written by the polyg2p authors.
+
+af_stress.txt, bg_stress.txt, hr_stress.txt, mk_stress.txt, nl_stress.txt, sl_stress.txt - accent tables of Afrikaans, Bulgarian, Croatian / Serbian / Bosnian, Macedonian, Dutch and Slovene,
     compiled into the crate: suffix classes and frequent stems written by the polyg2p authors.
 
 lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel: made by tools/lb_build_lex.py from
@@ -716,7 +723,9 @@ data/tl_stress.tsv (Tagalog stress classes), compiled in
 fa.g2p - Persian reading model, in the wheel: trained by tools/train_reader.py on HomoRich-G2P-Persian (Mahta Fetrat Qharabagh
     et al., CC0 1.0, https://huggingface.co/datasets/MahtaFetrat/HomoRich-G2P-Persian), whose sentences come from Common Voice
     (CC0), ManaTTS (CC0), the dataset's own annotators and GPT-4o. SentenceBench and KaamelDict (GPL) and WikiPron / Wiktionary
-    (CC BY-SA) were not used for it; SentenceBench and WikiPron are evaluation only.
+    (CC BY-SA) were not used for it; SentenceBench and WikiPron are evaluation only. The model is a smaller one that learned the readings
+    of that one (tools/distill_reader.py), on the same text and on sentences of Tatoeba (https://tatoeba.org, CC BY 2.0 FR,
+    attribution: Tatoeba contributors).
 
 data/rules/snd.rules (Sindhi), compiled in
     The vowels of fifteen verb forms and pronouns are those of the Sindhi lexemes of Wikidata (CC0 1.0,

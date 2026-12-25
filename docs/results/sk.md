@@ -70,3 +70,7 @@ scoring; test was scored once. The ending table was learned without the test sen
 ## 2026-12-23: faults of the text pass
 
 The letter of `od D1` keeps its name; ŽSR, ČSR are said by letter names; 1 000 000 is jeden milión in two words.
+
+## 2026-12-25: frequent words
+
+- More loan stems keep a hard d t n l before e i (`hotel`, `termín`, `test`, `model`, `partner`), and so do `teraz`, `tie`, `žiaden`, prefixes in *od- pred-* before i (`odísť`), feminine endings in *-ej* (`peknej`) and persons' plurals in *-ní*; `videl`, `ďalej`, `umožní` stay soft.

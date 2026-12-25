@@ -852,6 +852,9 @@ fn full(w: &str) -> String {
     // the everyday forms (Wiktionary: og ʌ, også ˈʌsə); NST lists the full ʌw
     match plain.as_str() {
         "og" => return "ˈʌ".into(),
+        "podcast" => return "pˈʌdkˌasd".into(),
+        "podcasts" => return "pˈʌdkˌasds".into(),
+        "podcasten" => return "pˈʌdkˌasdən".into(),
         "også" => return "ˈʌsə".into(),
         // hour(s), not the English word NST counts more often (Wiktionary: time ˈtiːmə)
         "time" => return "tˈiːmə".into(),
@@ -918,7 +921,34 @@ fn full(w: &str) -> String {
     letters(&c)
 }
 
-pub fn join(_outs: &mut [Out]) {}
+/// Articles, pronouns, prepositions, conjunctions and auxiliaries: no stress before another word.
+const WEAK: &[&str] = &[
+    "og", "at", "i", "er", "af", "en", "et", "til", "på", "der", "de", "det", "den", "dem", "som", "for", "med", "jeg", "du", "vi", "han", "hun", "man", "mig", "dig",
+    "ham", "os", "jer", "sig", "min", "din", "sin", "mit", "dit", "sit", "kan", "har", "var", "blev", "havde", "skal", "vil", "må", "fra", "om", "ved", "hos", "mod", "eller", "men",
+    "hvis", "når", "da", "end",
+];
+
+/// The weak forms are short and have no stød (har hɑ, på pɔ).
+pub fn join(outs: &mut [Out]) {
+    crate::unstress(outs, WEAK, false);
+    // `at` before an infinitive is ʌ, as og (at være, at gå); the conjunction is a
+    const SHORT: &[&str] = &["gå", "stå", "få", "se", "ske", "dø", "bo", "tro", "sy", "le", "te", "slå", "nå", "forstå", "opnå", "foregå", "undgå", "bestå", "opstå", "gro", "spå", "flå", "ty", "fly", "si"];
+    const NO_VERB: &[&str] = &["alle", "ikke", "denne", "disse", "mange", "nogle", "både", "hele", "deres", "første", "sidste", "samme", "andre", "enkelte", "egne", "kvinde", "mine", "dine", "sine", "vore", "hende", "måske"];
+    for k in 1..outs.len() {
+        let v = outs[k].src.to_lowercase();
+        let verb = SHORT.contains(&v.as_str()) || v.chars().count() > 3 && v.ends_with('e') && !v.ends_with("ede") && !NO_VERB.contains(&v.as_str());
+        if outs[k - 1].src == "at" && verb && !outs[k - 1].pause_after {
+            outs[k - 1].ph = "ʌ".into();
+        }
+    }
+    for o in outs.iter_mut().filter(|o| !o.ph.contains('ˈ') && o.ph != "ʌ" && WEAK.contains(&o.src.as_str())) {
+        o.ph = match o.src.as_str() {
+            "at" => "a".into(),
+            "jeg" => "jɑ".into(),
+            _ => o.ph.replace(['ˀ', 'ː'], ""),
+        };
+    }
+}
 
 const ONES: [&str; 20] = [
     "nul", "en", "to", "tre", "fire", "fem", "seks", "syv", "otte", "ni", "ti", "elleve", "tolv", "tretten", "fjorten",

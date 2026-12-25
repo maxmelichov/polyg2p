@@ -1612,6 +1612,8 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("امبارح", "EG", "i m b aː r i ħ"),
     ("بكرة", "EG", "b u k r a"),
     ("بكره", "EG", "b u k r a"),
+    ("بكره", "LEV", "b u k r a"),
+    ("بكره", "GULF", "b u k r a"),
     ("لسه", "EG", "l i s s a"),
     ("هنا", "EG", "h i n a"),
     ("هناك", "EG", "h i n aː k"),
@@ -3089,7 +3091,37 @@ pub fn normalize(text: &str) -> String {
             _ => push_folded(&mut out, c),
         }
     }
-    out
+    final_ya(out)
+}
+
+/// Egyptian print leaves the dots off a final ي (المصرى, العربى, الدورى). After the article they are put back, but in the words
+/// that do end in -ā: those listed, and any word in م that is not listed (المستشفى, المعنى).
+fn final_ya(text: String) -> String {
+    const A: &str = "كبرى صغرى عظمى وسطى قصوى أولى اولى أخرى اخرى يمنى يسرى مرضى قتلى جرحى أسرى اسرى موتى غرقى أعلى اعلى أدنى ادنى أقصى اقصى أقوى اقوى \
+        ذكرى شورى فتوى دعوى شكوى بلوى جدوى عدوى تقوى نجوى سلوى حلوى هوى هدى مدى رؤى قوى قرى ضحى حمى ندى صدى فتى ردى أذى اذى غنى رضا رضى عمى ثرى حسنى \
+        بشرى سكنى أفعى افعى أنثى انثى فوضى نصارى يتامى أسارى سكارى كسالى قدامى فصحى أحلى احلى أغلى اغلى أسمى اسمى أرقى ارقى حصى عصى نهى سرى";
+    const I: &str = "مصرى مغربى مدنى محلى ملكى مالى ماضى مركزى مسيحى منطقى مهنى معمارى معنوى ميدانى مبدئى مائى مادى موضوعى ميلادى مجتمعى مؤسسى";
+    if !text.contains('ى') {
+        return text;
+    }
+    text.split_inclusive(|c: char| !(c.is_alphabetic() || is_mark(c)))
+        .map(|t| {
+            let w = t.trim_end_matches(|c: char| !(c.is_alphabetic() || is_mark(c)));
+            let stem = ["ال", "وال", "بال", "فال", "كال", "لل", "ولل"].iter().find_map(|a| w.strip_prefix(a)).and_then(|s| s.strip_suffix('ى'));
+            match stem {
+                Some(s) if s.chars().count() >= 2 && !s.contains(is_mark) => {
+                    let full = format!("{s}ى");
+                    let listed = |l: &str| l.split_whitespace().any(|x| x == full);
+                    if if s.starts_with('م') { listed(I) } else { !listed(A) } {
+                        return format!("{}ي{}", &w[..w.len() - 'ى'.len_utf8()], &t[w.len()..]);
+                    }
+                    t.to_string()
+                }
+                _ if w == "دى" => t.replace('ى', "ي"),
+                _ => t.to_string(),
+            }
+        })
+        .collect()
 }
 
 /// Controls that only steer rendering: tatweel, zero-width (non-)joiners and spaces, bidi marks and

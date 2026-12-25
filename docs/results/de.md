@@ -74,3 +74,7 @@ Both parts are development figures: the second was not read, but every candidate
 | frequent words | 98.05 % | 98.08 % | 98.17 % |
 
 The word list has no stress marks. The stress of 156 words with *über- unter- um-* and the like agrees with German Wiktionary in 99.0 % (102 read, 75.5 % before) and 94.4 % (54 not read, 77.8 % before).
+
+## 2026-12-25: frequent words
+
+- `werde`, `werden` have `eː`.

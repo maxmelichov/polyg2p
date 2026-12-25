@@ -441,8 +441,19 @@ impl Chinese {
             if w.fixed {
                 continue;
             }
-            let Some(m) = self.ctx.get(&c) else { continue };
             let (p, n) = (text(i.checked_sub(1).and_then(|p| items.get(p))), text(items.get(i + 1)));
+            // the surname Zeng (曾先生, 姓曾), and the adverb mark after a doubled word or 然 (慢慢地, 突然地)
+            let twice = p.chars().count() == 2 && p.chars().next() == p.chars().last();
+            let hand = match c {
+                '曾' if p == "姓" || matches!(n.as_str(), "先生" | "小姐" | "女士" | "老师" | "教授" | "医生" | "太太" | "经理" | "律师" | "同学") => self.syl("zeng1"),
+                '地' if twice || p.ends_with('然') => self.syl("de5"),
+                _ => None,
+            };
+            if let (Some(s), Item::Word(w)) = (hand, &mut items[i]) {
+                w.syl[0] = s;
+                continue;
+            }
+            let Some(m) = self.ctx.get(&c) else { continue };
             let clause = |it: &&Item| !matches!(it, Item::Punct(_));
             // the two characters before and after, inside the clause
             let mut left: Vec<char> = Vec::new();

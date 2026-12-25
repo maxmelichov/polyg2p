@@ -125,3 +125,7 @@ With `it.lex` 99 words changed.
 
 Still wrong or open: a word with two readings gets one (*fermati*, *svegliati* as the imperative; *desidero*; *benefici* as the adjective); words stressed on the third syllable from the end
 that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*); rarer verbs in *-ano*; *ou* in foreign words (*Louvre*, *coupon*) is read `ɔʊ`; foreign names.
+
+## 2026-12-25: frequent words
+
+- `ho subito` is the participle subìto unless a participle follows (`ha subito detto` has the adverb); `subita subite subiti` are participles. `ancora` has n before k as the other words.

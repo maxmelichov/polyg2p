@@ -96,3 +96,7 @@ Acronyms of two consonants and a vowel are said by letter names (БДУ бэ-д�
 
 г. в. с. р. п. вул. вобл. before a name with a capital are горад, вёска, сяло, рака, пасёлак, вуліца, вобласць, in the case that the preposition or the noun before
 them asks for (у горадзе Мінск, герб горада Мінска), else in the nominative. п. is пасёлак by a count: 3 of 3 in 850 articles of be.wikipedia. `г. п.` and `р. п.` are still letter names.
+
+## 2026-12-25: frequent words
+
+- The Russian letters и щ ъ are read in a Russian word.

@@ -83,3 +83,14 @@ Native-script digits are converted to ASCII digits before tokenizing, and the se
 ## 2026-12-23: faults of the text pass
 
 कि.ग्रा. किलोग्राम; a list with spaces stays apart (`7 12 100 205`), a number with spaces between its groups is one (`2 500`, `1 000 2 000`, `2 000-3 000`).
+
+## Small words (2026-12-25)
+
+Postpositions, particles, `और`, `कि` and the forms of `होना` in `WEAK` (`src/hi.rs`) have no stress inside a phrase; alone they keep it. 72% of the words of
+250 sentences are stressed, 73% in espeak-ng, 100% before.
+
+## 2026-12-25: frequent words
+
+- The dot that print leaves out is put back before reading: फ is `f` but in native stems (फिर, फल, फूल, गुफा keep `pʰ`), and about 130 loan stems have `z` for ज (हजार, चीज, जरूरत).
+- The inherent vowel is `ɛ` next to an h that closes its syllable or stands before another inherent vowel (पहला `pˈɛhlaː`, शहर `ʃˈɛhɛɾ`); espeak-ng keeps `ʌ ə`. यह is `jˈeː`.
+- सिंह at the end of a name is `sˈɪŋɡʰ`; the visarga of दुःख is silent; *-चारी* is a word of its own (कर्मचारी `kəɾmcˈaːɾi`).

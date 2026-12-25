@@ -99,3 +99,7 @@ Database of Latvian Morphemes (DLMDM, CC BY 4.0) marks roots as borrowed, but co
 
 `Pēteris I` is pirmais, `Pētera I` pirmā, `II Pasaules karš` otrais, `2. pasaules kara` otrā (`src/rulers.rs`). Source: https://lv.wikipedia.org/wiki/Pēteris_I
 ("Pēteris Pirmais"), "Otrais pasaules karš".
+
+## 2026-12-25: frequent words
+
+- Stress on the second syllable of `labdien`, `paldies`, `aizvien`, *vis- jeb- ne-* adverbs and pronouns; open e `æ` before a back vowel and by the e of the next syllable (`cilvēks`, `dzeltens`); *-žs -čs -cs* are one sibilant.

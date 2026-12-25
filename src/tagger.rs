@@ -1,7 +1,8 @@
 //! Pure-Rust inference for the character-level transformer **encoder tagger**
 //! used by the Russian and heteronym models. Mirrors it
 //! exactly: learned positions, pre-LayerNorm blocks, ReLU FFN, final LayerNorm,
-//! three linear heads per position (consonant / vowel / stress).
+//! three linear heads per position (consonant / vowel / stress). A small model may have tables added to its input: of the letters
+//! around each letter (`near.weight`) and of whole words (`words.weight`, `side.weight`); looking a row up costs next to nothing.
 //!
 //! Weight file (`G2PT`): b"G2PT" | u32 header_len | JSON header | tensors.
 //! Tensors are little-endian f32, or int8 with a per-output-row f32 scale
@@ -33,6 +34,9 @@ pub struct Cfg {
     /// width of the variety embedding of a FiLM-conditioned model (0 = none)
     #[serde(default)]
     pub cond: usize,
+    /// letters to each side whose tables are added to the input of a letter (0 = none)
+    #[serde(default)]
+    pub near: usize,
 }
 
 #[derive(serde::Deserialize)]
@@ -51,6 +55,9 @@ struct Header {
     cons_vocab: Vec<String>,
     vow_vocab: Vec<String>,
     letter_cons: HashMap<String, Vec<usize>>,
+    /// words with an embedding of their own (row order of `words.weight`)
+    #[serde(default)]
+    words: Vec<String>,
     /// node names of a FiLM-conditioned model's variety tree (row order of `emb_dialect.weight`)
     #[serde(default)]
     dialect_nodes: Vec<String>,
@@ -397,6 +404,8 @@ pub struct Tagger {
     /// legal consonant classes per letter
     pub letter_cons: HashMap<char, Vec<usize>>,
     emb: Vec<f32>,
+    near: Option<Rows>,
+    words: Option<Words>,
     enc: Encoder,
     h_cons: Lin,
     h_vow: Lin,
@@ -407,6 +416,67 @@ pub struct Tagger {
     trained_nodes: Vec<String>,
     emb_dialect: Vec<f32>,
     film: Vec<Lin>,
+}
+
+/// Embeddings of whole words. A letter gets the one of its word, and those of the words before and after it times `side`
+/// (`2d` numbers). A word is a run of characters that have a row in `letter_cons`.
+struct Words {
+    id: HashMap<Box<[usize]>, usize>,
+    letter: Vec<bool>,
+    emb: Rows,
+    side: Vec<f32>,
+}
+
+impl Words {
+    /// Adds them to the rows `x` of the characters `ids`.
+    fn add(&self, ids: &[usize], x: &mut [f32]) {
+        let d = self.emb.d;
+        let is_letter = |&i: &usize| self.letter.get(i) == Some(&true);
+        // the words of the window: where, and the embedding if it has one
+        let (mut words, mut k) = (Vec::new(), 0);
+        for run in ids.chunk_by(|a, b| is_letter(a) == is_letter(b)) {
+            if is_letter(&run[0]) {
+                let e = self.id.get(run).map(|&i| {
+                    let mut e = vec![0f32; d];
+                    self.emb.read(i, &mut e);
+                    e
+                });
+                words.push((k..k + run.len(), e));
+            }
+            k += run.len();
+        }
+        let mut sum = vec![0f32; d];
+        for (n, (at, own)) in words.iter().enumerate() {
+            sum.fill(0.0);
+            if let Some(e) = own {
+                sum.copy_from_slice(e);
+            }
+            let beside = [n.checked_sub(1), Some(n + 1)].map(|m| words.get(m?)?.1.as_ref());
+            for (e, side) in beside.into_iter().zip(self.side.chunks_exact(d)) {
+                if let Some(e) = e {
+                    (0..d).for_each(|j| sum[j] += e[j] * side[j]);
+                }
+            }
+            for row in x[at.start * d..at.end * d].chunks_exact_mut(d) {
+                (0..d).for_each(|j| row[j] += sum[j]);
+            }
+        }
+    }
+}
+
+/// Adds to the row of every character in `x` those of the `near` characters before and after it: one table of `t` per place, from the
+/// farthest before to the farthest after.
+fn add_near(t: &Rows, near: usize, ids: &[usize], x: &mut [f32]) {
+    let rows = t.n / (2 * near);
+    let mut e = vec![0f32; t.d];
+    for (j, by) in (-(near as isize)..=near as isize).filter(|&by| by != 0).enumerate() {
+        for (p, x) in x.chunks_exact_mut(t.d).enumerate() {
+            if let Some(&id) = p.checked_add_signed(by).and_then(|q| ids.get(q)) {
+                t.read(j * rows + id, &mut e);
+                x.iter_mut().zip(&e).for_each(|(x, e)| *x += e);
+            }
+        }
+    }
 }
 
 type Tensors = HashMap<String, (Vec<usize>, Vec<f32>)>;
@@ -473,11 +543,7 @@ pub(crate) fn load_g2pt(bytes: &[u8]) -> io::Result<(serde_json::Value, Bag)> {
                 q8.insert(m.name.clone(), Q8 { w: raw.to_vec(), scale });
                 t.insert(m.name.clone(), (m.shape.clone(), Vec::new()));
             } else {
-                let mut v = vec![0f32; n];
-                for ((v, raw), s) in v.chunks_exact_mut(cols.max(1)).zip(raw.chunks_exact(cols.max(1))).zip(&scale) {
-                    v.iter_mut().zip(raw).for_each(|(v, &b)| *v = b as i8 as f32 * s);
-                }
-                t.insert(m.name.clone(), (m.shape.clone(), v));
+                t.insert(m.name.clone(), (m.shape.clone(), widened(raw, &scale)));
             }
         } else if !m.name.ends_with(".scale") {
             t.insert(m.name.clone(), (m.shape.clone(), f32s(m.offset, n)?));
@@ -486,15 +552,22 @@ pub(crate) fn load_g2pt(bytes: &[u8]) -> io::Result<(serde_json::Value, Bag)> {
     Ok((hv, Bag { t, q8 }))
 }
 
+/// Int8 rows with their scales as f32.
+fn widened(raw: &[u8], scale: &[f32]) -> Vec<f32> {
+    let rows = raw.chunks_exact((raw.len() / scale.len()).max(1));
+    rows.zip(scale).flat_map(|(r, s)| r.iter().map(move |&b| b as i8 as f32 * s)).collect()
+}
+
 impl Bag {
     fn take(&mut self, name: &str) -> io::Result<(Vec<usize>, Vec<f32>, Option<Q8>)> {
         let (s, v) = self.t.remove(name).ok_or_else(|| bad(&format!("missing tensor {name}")))?;
         Ok((s, v, self.q8.remove(name)))
     }
 
-    /// An f32 tensor (embedding table, positions, ...), as stored.
+    /// A tensor as f32 (embedding table, positions, ...), also where the int8 kernel runs.
     pub(crate) fn tensor(&mut self, name: &str) -> io::Result<Vec<f32>> {
-        Ok(self.take(name)?.1)
+        let (_, v, q) = self.take(name)?;
+        Ok(q.map_or(v, |q| widened(&q.w, &q.scale)))
     }
 
     /// A table read by rows; int8 tables stay int8 where the kernel runs.
@@ -797,7 +870,7 @@ impl Tagger {
         }
         let enc = Encoder::from_bag(&mut bag, cfg.d, cfg.heads, cfg.layers, cfg.ff)?;
         let vocab: HashMap<char, usize> = h.vocab.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
-        let letter_cons = h.letter_cons.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
+        let letter_cons: HashMap<char, Vec<usize>> = h.letter_cons.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
         let (emb_dialect, film) = if h.dialect_nodes.is_empty() {
             (Vec::new(), Vec::new())
         } else {
@@ -808,7 +881,22 @@ impl Tagger {
             }
             (e, film)
         };
+        let near = (cfg.near > 0).then(|| bag.rows("near.weight")).transpose()?;
+        let words = if h.words.is_empty() {
+            None
+        } else {
+            let mut letter = vec![false; vocab.values().max().map_or(0, |m| m + 1)];
+            HashMap::keys(&letter_cons).filter_map(|c| vocab.get(c)).for_each(|&i| letter[i] = true);
+            let ids = |w: &String| w.chars().map(|c| *vocab.get(&c).unwrap_or(&1)).collect();
+            Some(Words { id: h.words.iter().map(ids).zip(0..).collect(), letter, emb: bag.rows("words.weight")?, side: bag.tensor("side.weight")? })
+        };
+        let rows = vocab.values().max().map_or(2, |m| m + 1);
+        if near.as_ref().is_some_and(|t| t.dims() != (2 * cfg.near * rows, cfg.d)) || words.as_ref().is_some_and(|w| w.emb.dims() != (h.words.len(), cfg.d) || w.side.len() != 2 * cfg.d) {
+            return Err(bad("the tables of the neighbours or of the words do not match the config"));
+        }
         let tg = Tagger {
+            near,
+            words,
             dialect_nodes: h.dialect_nodes,
             trained_nodes: h.trained_nodes,
             emb_dialect,
@@ -885,6 +973,12 @@ impl Tagger {
             x[p * d..(p + 1) * d].copy_from_slice(&self.emb[id * d..(id + 1) * d]);
         }
         self.enc.add_pos(&mut x, l);
+        if let Some(t) = &self.near {
+            add_near(t, self.cfg.near, ids, &mut x);
+        }
+        if let Some(w) = &self.words {
+            w.add(ids, &mut x);
+        }
         let film = (!self.film.is_empty()).then(|| {
             let k = self.cfg.cond;
             let mut c = vec![0f32; k];
@@ -945,6 +1039,32 @@ mod tests {
                 assert!((out[r * 10 + 3 + c] - want).abs() < 1e-4);
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tables {
+    use super::*;
+
+    #[test]
+    fn neighbours_by_place() {
+        // four characters, one number each: 10, 11, 12, 13 one before; 20 to 23 one after
+        let t = Rows { w: vec![10.0, 11.0, 12.0, 13.0, 20.0, 21.0, 22.0, 23.0], q: None, n: 8, d: 1 };
+        let mut x = vec![0.0; 3];
+        add_near(&t, 1, &[3, 1, 2], &mut x);
+        assert_eq!(x, [21.0, 13.0 + 22.0, 11.0]);
+    }
+
+    #[test]
+    fn a_word_and_the_words_beside_it() {
+        // 2 and 3 are letters; the words 2 and 3 2 have a row
+        let id = [(vec![2].into(), 0), (vec![3, 2].into(), 1)].into_iter().collect();
+        let w = Words { id, letter: vec![false, false, true, true], emb: Rows { w: vec![1.0, 100.0], q: None, n: 2, d: 1 }, side: vec![0.5, 0.25] };
+        let mut x = vec![0.0; 7];
+        // "2 32 3": the last word has no row, it gets the one before it
+        w.add(&[2, 1, 3, 2, 1, 1, 3], &mut x);
+        assert_eq!(x, [1.0 + 25.0, 0.0, 100.5, 100.5, 0.0, 0.0, 50.0]);
+        w.add(&[], &mut []);
     }
 }
 

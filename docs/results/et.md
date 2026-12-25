@@ -76,3 +76,7 @@ Degree 3 stays unmarked: the spelling does not show it (kooli is the genitive in
 `Karl XII` is kaheteistkümnes, `XXI sajandil` kahekümne esimesel sajandil, `I peatükk` esimene peatükk (`src/rulers.rs`); an ordinal agrees with aasta, sajand, klass,
 peatükk, kuupäev, the months and other counted nouns in case, and stands in the genitive before -ni -na -ta -ga (`8. märtsini` kaheksanda, `2005. aastani` viienda;
 it was read viiendani). Source, with these readings: Institute of the Estonian Language, "Arvukirjutus", https://www.eki.ee/wp-content/uploads/2024/03/Arvukirjutus.pdf.
+
+## 2026-12-25: frequent words
+
+- More loans have their stress on a later syllable (`professor`, `poliitika`, `politsei`, `šokolaad`, `restoran`, `programm`, `miljon`); list `LOANS`.

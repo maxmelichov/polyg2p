@@ -75,3 +75,8 @@ the training file; this engine is not. Neither was run here.
 ## 2026-12-23: faults of the text pass
 
 〇 is 零; 说服 is shuōfú (shuìfú in zh-tw); a bare number of 7 to 11 digits is a cardinal unless a word for a telephone, a mobile or an identity number stands before it. So does a number after QQ群 or 微信.
+
+## 2026-12-25: frequent words
+
+- `zh-tw`: a reading of the Taiwan table whose sounds, not only tones, differ from the mainland one counts only from a short list in `tools/build_zh.py`; the table puts rare readings first (大家 was da4 gu1, 怎麼 ze3 mo5).
+- 地 after a doubled word or 然 is the adverb mark (慢慢地); 曾 before a title is the surname Zeng.

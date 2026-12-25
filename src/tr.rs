@@ -476,9 +476,23 @@ fn spell_consonants(chars: &[char]) -> String {
     out
 }
 
+/// Loans whose last l is clear although a back vowel stands before it, as their endings show (rolü, kabulü, normali).
+const CLEAR_L: &[&str] = &[
+    "rol", "gol", "petrol", "kontrol", "protokol", "sembol", "alkol", "normal", "festival", "final", "sosyal",
+    "sinyal", "ideal", "general", "amiral", "moral", "kabul", "hayal", "ihtimal", "ihmal", "iptal", "ithal", "istiklal", "istikbal", "misal",
+    "emsal", "helal", "celal", "bilal", "cemal", "kemal", "hilal", "meşgul", "mahsul", "usul", "hal", "liberal", "federal", "illegal", "legal",
+    "radikal", "orijinal", "global", "islam",
+];
+
 /// Letters -> phones with espeak's allophones and stress marks.
 fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
     let n = chars.len();
+    // where the clear l of CLEAR_L stands in this word (before the endings that take a front vowel: haller, not halı, Haldun)
+    let w: String = if chars.contains(&'l') { chars.iter().collect() } else { String::new() };
+    let loan = CLEAR_L.iter().find(|r| {
+        w.strip_prefix(**r).is_some_and(|rest| rest.is_empty() || rest.starts_with(['i', 'ü', 'e']) || ["le", "de"].iter().any(|e| rest.starts_with(e)) || **r == "islam" || r.len() > 4 && !rest.starts_with(['a', 'ı', 'o', 'u']))
+    });
+    let clear = loan.and_then(|r| chars[..r.chars().count()].iter().rposition(|c| *c == 'l'));
     let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { chars[i as usize] } };
     let mut ph: Vec<Ph> = Vec::with_capacity(n + 2);
     let mut i = 0usize;
@@ -554,6 +568,8 @@ fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
                 }
             }
             'b' => ph.push(c("b")),
+            // disko, unesko in foreign spelling
+            'c' if pv == 's' && matches!(nx, 'a' | 'o' | 'u') => ph.push(c("k")),
             'c' => ph.push(c("ʤ")),
             'ç' => ph.push(c("ʧ")),
             'd' => ph.push(c("d")),
@@ -567,11 +583,13 @@ fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
             'h' => ph.push(c("h")),
             'j' => ph.push(c("ʒ")),
             // palatal before a circumflex: kâr cˈar, mahkûm mahcˈum
-            'k' if matches!(nx, 'â' | 'û') => ph.push(c("c")),
+            'k' if matches!(if gem { at(i as isize + 2) } else { nx }, 'â' | 'û') => ph.push(c("c")),
             'k' => ph.push(c("k")),
             'q' => ph.push(c("k")),
             // clear in loans: at the start of a word before a (lale, lazım) and after a front vowel before a back one
             // (selam, ilaç, reklam); native words have neither
+            // and in plan klasik blok, before â, and in the loans of CLEAR_L (rol, normal, kabul)
+            'l' if nx == 'â' || i == 1 && matches!(chars[0], 'p' | 'b' | 'k' | 'g' | 'f') || clear == Some(i) => ph.push(c("lʲ")),
             'l' if nx != 'ı' && i == 0 && matches!(nx, 'a' | 'â') || is_front(pv) && pv != 'â' && matches!(nx, 'a' | 'â' | 'o' | 'u') => ph.push(c("lʲ")),
             'l' => ph.push(c("l")), // dark/clear decided below
             'm' => ph.push(c("m")),
@@ -885,7 +903,7 @@ mod tests {
             ("millî", "mɪllˈiː"),
             ("hikâye", "hicaːjˈɛ"),
             ("tv", "tˌɛvˈɛ"),
-            ("türk-islam", "tˈʏrk ɪsɫˈam"),
+            ("türk-islam", "tˈʏrk ɪslˈam"),
         ] {
             assert_eq!(word(w), p, "{w}");
         }

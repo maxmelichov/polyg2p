@@ -21,12 +21,13 @@ const WEEKDAY: [(&str, &str); 14] = [
     ("thurs", "Thursday"), ("fri", "Friday"), ("sat", "Saturday"), ("sun", "Sunday"), ("tu", "Tuesday"), ("th", "Thursday"), ("we", "Wednesday"),
 ];
 /// Currency signs: (sign, one, many, one cent, many cents).
-const MONEY: [(&str, &str, &str, &str, &str); 19] = [
+const MONEY: [(&str, &str, &str, &str, &str); 21] = [
     ("US$", "U S dollar", "U S dollars", "cent", "cents"), ("USD", "U S dollar", "U S dollars", "cent", "cents"), ("C$", "Canadian dollar", "Canadian dollars", "cent", "cents"),
     ("CA$", "Canadian dollar", "Canadian dollars", "cent", "cents"), ("A$", "Australian dollar", "Australian dollars", "cent", "cents"),
     ("AU$", "Australian dollar", "Australian dollars", "cent", "cents"), ("NZ$", "New Zealand dollar", "New Zealand dollars", "cent", "cents"),
     ("HK$", "Hong Kong dollar", "Hong Kong dollars", "cent", "cents"), ("S$", "Singapore dollar", "Singapore dollars", "cent", "cents"), ("R$", "real", "reais", "centavo", "centavos"),
     ("$", "dollar", "dollars", "cent", "cents"), ("€", "euro", "euros", "cent", "cents"), ("£", "pound", "pounds", "penny", "pence"), ("¥", "yen", "yen", "", ""),
+    ("Rs.", "rupee", "rupees", "paisa", "paise"), ("Rs", "rupee", "rupees", "paisa", "paise"),
     ("₹", "rupee", "rupees", "paisa", "paise"), ("₩", "won", "won", "", ""), ("₽", "ruble", "rubles", "kopeck", "kopecks"), ("₪", "shekel", "shekels", "agora", "agorot"),
     ("₿", "bitcoin", "bitcoins", "", ""),
 ];
@@ -1704,8 +1705,8 @@ impl Scan<'_> {
         if let Some(r) = self.month_first(i) {
             return Some(r);
         }
-        // US$5, C$20
-        if caps && (nxt == '$' || w == "USD") {
+        // US$5, C$20, Rs 500
+        if caps && (nxt == '$' || w == "USD") || w == "Rs" {
             if let Some(r) = self.money(i) {
                 return Some(r);
             }

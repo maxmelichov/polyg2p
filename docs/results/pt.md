@@ -149,3 +149,7 @@ Roughly in order of frequency:
 ## 2026-12-23: faults of the text pass
 
 `21º` is an ordinal also without its point; 1 and 2 agree with the noun (duas casas) by `data/num_gender.tsv` (nouns that the text shows with an article; before any other word the number stays as it is). With a bare º above twelve a number is an ordinal only where something says so: an article (`o 50º`), a noun counted that way (`21º batalhão`), a name, a place in a table (`Posição: 21º`), or a line with nothing else; `Fez 35º aqui` and `Virou 180º` are degrees, and so are small numbers beside words of temperature. Nouns in -grama are masculine: dois quilogramas.
+
+## 2026-12-25: frequent words
+
+- `esse nesse desse` end in `y` as every other final e; `topo` has a closed o.

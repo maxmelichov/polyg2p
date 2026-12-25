@@ -1,18 +1,16 @@
 //! Malay (Malaysia/Brunei/Singapore, standard `baku`) grapheme-to-phoneme.
 //!
 //! The Malay and Indonesian spellings agree to the letter for the sounds and for the one real ambiguity
-//! (`e` pepet / taling), so the word reading is [`crate::id::word`] with the one place Malay differs in
-//! notation and sound: `sy` is `ʃ` (the Indonesian module writes espeak's `ç`). Everything else is shared:
+//! (`e` pepet / taling), so the word reading is [`crate::id::word`]. Shared with it:
 //! `ɛ ə`, `aɪ aʊ`, `ŋ ɲ x`, `tʃ dʒ`, penultimate stress (`ˈ` before the vowel of the penultimate
-//! syllable, or the last when the penult has schwa), final `k` as `k`, final `a` as `a`.
+//! syllable, or the last when the penult has schwa).
 //!
-//! Where it differs from espeak-ng's `ms` voice, on purpose: espeak reads Johor-Riau Malay (word-final
-//! open `a` is `ə`: `bahasa` bahˈasə, final `k` is `ʔ`: `anak` ˈanaʔ); standard Malay and the broad
-//! Wiktionary transcription keep `a` and `k`. The number words and symbol names are Malay
+//! The end of a word is that of Johor-Riau Malay, the usual speech of Malaysia and Singapore: open `a` is `ə` (`bahasa`
+//! bahˈasə), `k` after a vowel is `ʔ` (`anak` ˈanaʔ). The number words and symbol names are Malay
 //! (`sifar`, `lapan`, `seratus`, `peratus`), not Indonesian.
 //!
 //! Not modelled: the e/ə choices that differ between the two languages (the stem table is built from
-//! Indonesian data), Johor-Riau pronunciation, borrowed Arabic `q`/`kh` details.
+//! Indonesian data), the silent final r of Johor-Riau, borrowed Arabic `q`/`kh` details.
 
 use crate::Out;
 
@@ -25,8 +23,21 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 pub fn word(lw: &str) -> String {
     // gh is a fricative in Malay (baligh, loghat; Indonesian has a stop)
-    let w = crate::id::word(lw).replace('ç', "ʃ");
-    if lw.replace("ngh", "").contains("gh") { w.replacen('ɡ', "ɣ", 1) } else { w }
+    let w = crate::id::word(lw);
+    let w = if lw.replace("ngh", "").contains("gh") { w.replacen('ɡ', "ɣ", 1) } else { w };
+    w.split(' ').map(ending).collect::<Vec<_>>().join(" ")
+}
+
+/// The end of a word: kita kˈitə, anak ˈanaʔ (ya jˈa and bank bˈaŋk stay).
+fn ending(p: &str) -> String {
+    match p.strip_suffix('a') {
+        Some(s) if !s.ends_with('ˈ') => return format!("{s}ə"),
+        _ => {}
+    }
+    match p.strip_suffix('k') {
+        Some(s) if s.ends_with(['a', 'ɛ', 'ə', 'i', 'o', 'ɔ', 'u', 'ɪ', 'ʊ']) => format!("{s}ʔ"),
+        _ => p.into(),
+    }
 }
 
 pub fn join(_outs: &mut [Out]) {}
@@ -112,8 +123,11 @@ mod tests {
         for (w, p) in [
             ("selamat", "səlˈamat"),
             ("syarikat", "ʃarˈikat"),
-            ("bahasa", "bahˈasa"),
-            ("anak", "ˈanak"),
+            ("bahasa", "bahˈasə"),
+            ("anak", "ˈanaʔ"),
+            ("anak-anak", "ˈanaʔ ˈanaʔ"),
+            ("ya", "jˈa"),
+            ("bank", "bˈaŋk"),
             ("khabar", "xˈabar"),
             ("melayu", "məlˈaju"),
             ("sekolah", "səkˈolah"),

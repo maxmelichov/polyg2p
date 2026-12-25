@@ -11,14 +11,19 @@
 
 /// Outputs computed together: eight vectors of eight, as many sums as two additions per cycle keep busy.
 const PANEL: usize = 64;
-/// Rows that go over one part of the weights while it is in the first-level cache.
-const ROWS: usize = 16;
+/// Rows that go over one part of the weights before the next part is read.
+const ROWS: usize = 40;
+
+/// The weights of one input for the outputs of a panel. On the boundary of a cache line: a load across one costs two.
+#[derive(Clone, Copy)]
+#[repr(align(64))]
+struct Line([[f32; 8]; PANEL / 8]);
 
 /// Weights in the order `product` reads them: panels of 64 outputs; in a panel the inputs 0, 4, 8, ..., then 1, 5, 9, ..., 2, ...,
 /// 3, ..., and the last `k % 4`; for each input its 64 weights. Missing outputs of the last panel are zero.
 #[derive(Default)]
 pub struct Packed {
-    w: Vec<[[f32; 8]; PANEL / 8]>,
+    w: Vec<Line>,
     inputs: usize,
     outputs: usize,
 }
@@ -47,13 +52,13 @@ impl Packed {
     fn fill(&mut self, inputs: usize, outputs: usize, row: impl Fn(usize, usize, &mut [f32])) {
         (self.inputs, self.outputs) = (inputs, outputs);
         self.w.clear();
-        self.w.resize(outputs.div_ceil(PANEL) * inputs, [[0.0; 8]; PANEL / 8]);
+        self.w.resize(outputs.div_ceil(PANEL) * inputs, Line([[0.0; 8]; PANEL / 8]));
         if inputs == 0 {
             return;
         }
         for (p, panel) in self.w.chunks_exact_mut(inputs).enumerate() {
             let order = runs(inputs).into_iter().flat_map(|(first, step, n)| (0..n).map(move |i| first + i * step));
-            panel.iter_mut().zip(order).for_each(|(to, k)| row(k, p * PANEL, to.as_flattened_mut()));
+            panel.iter_mut().zip(order).for_each(|(to, k)| row(k, p * PANEL, to.0.as_flattened_mut()));
         }
     }
 }
@@ -149,10 +154,10 @@ fn product_in<const WIDE: usize>(a: &[f32], sa: usize, m: usize, w: &Packed, bia
 /// Adds one run's sums for the `V` vectors of outputs from vector `FIRST` of a panel on to `y`, the outputs of the panel.
 /// (Plain indices here and below: a function of an iterator that is not inlined costs a call per input.)
 #[inline(always)]
-fn add_run<const V: usize, const FIRST: usize>(list: &[(u32, f32)], panel: &[[[f32; 8]; PANEL / 8]], y: &mut [f32]) {
+fn add_run<const V: usize, const FIRST: usize>(list: &[(u32, f32)], panel: &[Line], y: &mut [f32]) {
     let mut sum = [[0f32; 8]; V];
     for &(place, x) in list {
-        let w = &panel[place as usize];
+        let w = &panel[place as usize].0;
         for v in 0..V {
             for j in 0..8 {
                 sum[v][j] += x * w[FIRST + v][j];

@@ -87,3 +87,11 @@ which running text does not have, and writes unstressed first а now `a`, now `�
 ## 2026-12-23: faults of the text pass
 
 1 and 2 agree with the noun (две книги, два стола) by `data/num_gender.tsv`. Units, money and signs take the gender of the table they come from (един километър, едно евро, две евро).
+
+## Voicing between words (2026-12-25)
+
+`от без под над пред зад из след през` take the voice of the next word (`от брат` od brˈat, `под масата` pod mˈasɐtɐ); before, they always ended voiceless.
+
+## 2026-12-25: frequent words
+
+- About 390 frequent words were added to `data/bg_stress.txt` by hand; wrong stress in running text 2.1% to 1.1%.

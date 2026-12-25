@@ -18,7 +18,7 @@
 //! has the sounded spelling they wrote and the one of the variety, so homographs stay the model's, and غ keeps its letter. A
 //! word in plain letters in it (names) is read as listed whatever the model wrote.
 
-use crate::tagger::Tagger;
+use crate::tagger::{Logits, Tagger};
 use std::{collections::HashMap, path::Path};
 
 pub struct Reader {
@@ -73,6 +73,7 @@ impl Reader {
 }
 
 const SHADDA: char = '\u{0651}';
+const SUKUN: char = '\u{0652}';
 /// The stress sign in the sounded spelling of Pashto (data/rules/ps.rules).
 const STRESS: char = '\u{0657}';
 /// The silent letter of that spelling.
@@ -175,10 +176,13 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
     // (not when the author marked it, nor a part after a ZWNJ: می‌رود miravad, رود rud)
     let (mut word, mut from, mut tail, mut marked) = (String::new(), 0, 0, false);
     let alone = plain.split(|c| !tg.letter_cons.contains_key(c)).filter(|w| !w.is_empty()).count() == 1;
-    let close = |word: &mut String, from: usize, tail: usize, marked: bool, out: &mut String| {
+    let listed = |word: &str, marked: bool| {
         // (Pashto: ي and ګ are also typed ی and گ)
         let typed = || rd.words.get(respell(word)?.as_str());
-        match rd.words.get(word.as_str()).or_else(typed).filter(|e| !marked && (alone || !e.2)) {
+        rd.words.get(word).or_else(typed).filter(|e| !marked && (alone || !e.2))
+    };
+    let close = |word: &mut String, from: usize, tail: usize, marked: bool, out: &mut String| {
+        match listed(word, marked) {
             Some((s, None, _)) => {
                 out.truncate(from);
                 out.push_str(s);
@@ -224,10 +228,27 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             start = end;
             continue;
         }
-        let lg = tg.forward(&tg.encode(&plain[start..end].iter().collect::<String>()));
+        // the letters whose reading the model is asked for: not those of a word the list writes (of one with an open end, the last)
+        let ids = tg.encode(&plain[start..end].iter().collect::<String>());
+        let read = |k: usize| k < start + ids.len() && !written[k] && tg.letter_cons.contains_key(&plain[k]);
+        let mut ask: Vec<usize> = Vec::with_capacity(ids.len());
+        let mut k = start;
+        while k < end {
+            let to = (k..end).find(|&i| !read(i)).unwrap_or(end);
+            if to > k {
+                let marked = if k > start { plain[k - 1] == ZWNJ } else { joined } || given[k..to].iter().any(|g| !g.is_empty());
+                match listed(&plain[k..to].iter().collect::<String>(), marked) {
+                    Some((_, last, _)) => ask.extend((last.is_some() && !alone).then_some(to - 1 - start)),
+                    None => ask.extend(k - start..to - start),
+                }
+            }
+            k = to + 1;
+        }
+        let lg = if ask.is_empty() { Logits::default() } else { tg.forward_at(&ids, &ask) };
+        let mut row = 0;
         for (k, &c) in plain[start..end].iter().enumerate() {
             let g = &given[start + k];
-            let Some(legal) = tg.letter_cons.get(&c).filter(|_| k < lg.len && !written[start + k]) else {
+            let Some(legal) = tg.letter_cons.get(&c).filter(|_| read(start + k)) else {
                 close(&mut word, from, tail, marked, &mut out);
                 joined = c == ZWNJ;
                 out.push(orig[start + k]);
@@ -240,11 +261,18 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             tail = out.len();
             word.push(c);
             marked |= !g.is_empty();
+            if ask.get(row) != Some(&k) {
+                continue;
+            }
+            let r = row;
+            row += 1;
             let first = word.chars().nth(1).is_none();
             let last = plain.get(start + k + 1).is_none_or(|n| !tg.letter_cons.contains_key(n));
             let next = plain.get(start + k + 1).copied();
-            let barred = |j: usize| rd.urdu && barred_in_urdu(c, first, last, next, &tg.cons_vocab[j]);
-            let row = &lg.cons[k * nc..(k + 1) * nc];
+            // (a letter with the sign for "no vowel after it" is a consonant that is heard)
+            let heard = g.contains(SUKUN);
+            let barred = |j: usize| heard && tg.cons_vocab[j].starts_with(SILENT) || rd.urdu && barred_in_urdu(c, first, last, next, &tg.cons_vocab[j]);
+            let row = &lg.cons[r * nc..(r + 1) * nc];
             // a letter that would have been a long vowel keeps a short one
             let short = first && c == 'ا' && !matches!(next, Some('و' | 'ی' | 'ے')) && argmax(row, &mut legal.iter().copied()).is_some_and(&barred);
             let cons = argmax(row, &mut legal.iter().copied().filter(|&j| !barred(j))).and_then(|j| tg.cons_vocab.get(j)).map_or("=", String::as_str);
@@ -259,10 +287,10 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
                     continue;
                 }
             }
-            let vow = argmax(&lg.vow[k * nv..(k + 1) * nv], &mut (0..nv).filter(|&j| !short || !tg.vow_vocab[j].is_empty())).and_then(|j| tg.vow_vocab.get(j)).map_or("", String::as_str);
+            let vow = argmax(&lg.vow[r * nv..(r + 1) * nv], &mut (0..nv).filter(|&j| !short || !tg.vow_vocab[j].is_empty())).and_then(|j| tg.vow_vocab.get(j)).map_or("", String::as_str);
             // canonical order: the vowel mark, then the doubling
             out.push_str(vow);
-            if g.is_empty() && lg.stress[k * 2 + 1] > lg.stress[k * 2] {
+            if g.is_empty() && lg.stress[r * 2 + 1] > lg.stress[r * 2] {
                 out.push(SHADDA);
             }
         }

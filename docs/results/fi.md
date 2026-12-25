@@ -314,3 +314,7 @@ are ordinals, https://fi.wikipedia.org/wiki/Roomalaiset_numerot.
 ## 2026-12-23: faults of the text pass
 
 A case ending after a currency sign joins the noun: `25 $:lla` 25 dollarilla.
+
+## 2026-12-25: frequent words
+
+- `gn` is `ŋn` (`signaali`).

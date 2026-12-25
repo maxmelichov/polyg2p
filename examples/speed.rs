@@ -16,6 +16,6 @@ fn main() {
         let n: usize = t.iter().map(|t| g.phonemize(t, l).len()).sum();
         let time = s.elapsed().as_secs_f64();
         assert!(n > 0);
-        println!("{code} {:.1}k sentences/s on one thread", t.len() as f64 / time / 1000.0);
+        println!("{code} {:.2}k sentences/s on one thread", t.len() as f64 / time / 1000.0);
     }
 }

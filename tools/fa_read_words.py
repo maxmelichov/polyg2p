@@ -23,6 +23,8 @@ import fa_align as F
 
 
 WENT = re.compile("(ن|می|نمی)?رفت(م|ی|یم|ید|ند)?")
+# read this way in every sentence too; the last letter is open for the ezafe
+UNITS = {"کیلومتر": "کېلۆمِت\tر", "کیلوگرم": "کېلۆگَر\tم", "سلسیوس": "سِلسېيۇ\tس"}
 
 
 def readings(path):
@@ -65,7 +67,8 @@ def main():
     say = lambda xs: subprocess.run([a.cli, "fa", "--data", a.data], input="\n".join(xs), capture_output=True, text=True, check=True).stdout.rstrip("\n").split("\n")
     out = [(w, s) for (w, s), x, y in zip(rows, say([r[0] for r in rows]), say([r[1] for r in rows])) if x != y or WENT.fullmatch(w)]
     with open(a.out, "w", encoding="utf8") as f:
-        f.writelines(f"{w}\t{s}\n" if WENT.fullmatch(w) else f"{w}\t{s}\t\t1\n" for w, s in sorted(out))
+        f.writelines(f"{w}\t{s}\n" if WENT.fullmatch(w) else f"{w}\t{s}\t\t1\n" for w, s in sorted(out) if w not in UNITS)
+        f.writelines(f"{w}\t{s}\n" for w, s in UNITS.items())
     print(len(rows), "words,", len(out), "read otherwise alone", file=sys.stderr)
 
 

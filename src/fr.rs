@@ -33,7 +33,7 @@ const LEX: &[(&str, &str)] = &[
     ("les", "le"), ("des", "de"), ("mes", "me"), ("tes", "te"), ("ses", "se"), ("ces", "se"),
     ("monsieur", "məsjø"), ("messieurs", "mesjø"), ("femme", "fam"), ("femmes", "fam"), ("fils", "fis"),
     // names and loans the rules misread (Tatoeba, WikiPron)
-    ("ken", "kɛn"), ("bill", "bil"), ("facebook", "fɛsbuk"), ("covid", "kɔvid"), ("saïd", "said"), ("taïwan", "tajwan"),
+    ("ken", "kɛn"), ("bill", "bil"), ("facebook", "fɛsbuk"), ("twitter", "twitœʁ"), ("covid", "kɔvid"), ("saïd", "said"), ("taïwan", "tajwan"),
     ("michael", "mikaɛl"), ("mouloud", "mulud"), ("hichem", "iʃɛm"), ("short", "ʃɔʁt"), ("shorts", "ʃɔʁt"),
     ("venezuela", "venezɥela"), ("confucius", "kɔ̃fysjys"), ("mucus", "mykys"), ("canoë", "kanɔe"), ("canoës", "kanɔe"),
     ("pleuve", "pløv"), ("pleuvent", "pløv"), ("spaghetti", "spaɡeti"), ("spaghettis", "spaɡeti"), ("amazighe", "amaziɡ"),

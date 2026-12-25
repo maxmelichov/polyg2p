@@ -18,8 +18,8 @@
 //!   The table was derived from aggregate statistics over WikiPron.
 //!
 //! Notation follows espeak's `id` voice: `ɛ` for taling e, `ɔ` for o before
-//! r, `aɪ aʊ` for the diphthongs ai/au (one syllable), `ŋ ɲ ç x` for ng ny sy
-//! kh (espeak writes sy as `ç`), `tʃ dʒ` for c j (folded to ligatures at the
+//! r, `aɪ aʊ` for the diphthongs ai/au (one syllable), `ŋ ɲ ʃ x` for ng ny sy
+//! kh (espeak writes sy as `ç`, the sound is `ʃ`), `tʃ dʒ` for c j (folded to ligatures at the
 //! end), final k as `k`, stress `ˈ` right before the vowel of the penultimate
 //! syllable, or the last one when the penult has schwa (`təlˈah`); secondary
 //! `ˌ` every second non-schwa syllable before it (`mˌanusˈia`).
@@ -56,8 +56,11 @@ const NAMES: &[(&str, &str)] = &[
     ("android", "andrid"), ("apple", "apel"), ("celsius", "selsius"), ("chat", "cet"), ("facebook", "fesbuk"), ("game", "gem"), ("gmail", "jimel"), ("google", "gugel"),
     ("iphone", "aifon"), ("laptop", "leptop"), ("like", "laik"), ("live", "laif"), ("microsoft", "maikrosof"), ("mobile", "mobail"), ("offline", "oflain"),
     ("online", "onlain"), ("software", "sofwer"), ("tiktok", "tiktok"), ("twitter", "twiter"), ("website", "websait"), ("whatsapp", "wotsap"),
-    ("wifi", "waifai"), ("windows", "windos"), ("youtube", "yutub"),
+    ("wifi", "waifai"), ("windows", "windos"), ("youtube", "yutub"), ("you", "yu"), ("the", "de"), ("my", "mai"), ("okay", "oke"),
 ];
+
+/// Everyday words whose final k is a glottal stop for most speakers; in other words (baik, musik) it is a k that is not released.
+const GLOTTAL: &[&str] = &["gak", "nggak", "enggak", "tidak", "tak", "kayak", "banyak", "agak", "kok", "pak", "bapak", "kak", "kakak", "mbak"];
 
 /// Text pass for Indonesian and (`ms`) Malay: money with its unit after the amount, dates, times, ranges, fractions, phone
 /// numbers, degrees, titles, Roman numerals and `buku2`.
@@ -282,7 +285,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("bet", "ə"), ("beta", "e"), ("bimbel", "ə"), ("biner", "e"), ("boneka", "e"), ("brebes", "əə"),
     ("brengsek", "əə"), ("brunei", "e"), ("ceko", "e"), ("cendol", "e"), ("ceta", "e"), ("cetak", "e"),
     ("chelsea", "e"), ("cilegon", "e"), ("cirebon", "ə"), ("dapet", "ə"), ("dateng", "ə"), ("debat", "e"),
-    ("dekan", "e"), ("dekat", "e"), ("dekoratif", "ə"), ("delegas", "eə"), ("demensia", "ee"), ("demo", "e"),
+    ("dekan", "e"), ("dekat", "ə"), ("dekoratif", "ə"), ("delegas", "eə"), ("demensia", "ee"), ("demo", "e"),
     ("demokrat", "e"), ("demonstr", "e"), ("denah", "e"), ("denpasar", "e"), ("densus", "e"), ("depok", "e"),
     ("depot", "e"), ("deput", "e"), ("deret", "ee"), ("desa", "e"), ("desainer", "eə"), ("desember", "eeə"),
     ("desentralisas", "ee"), ("deta", "e"), ("dewi", "e"), ("dimens", "e"), ("dipes", "ə"), ("dokumentas", "e"),
@@ -305,7 +308,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("jenazah", "ə"), ("jendela", "əe"), ("jenderal", "eə"), ("jenewa", "ee"), ("jengkel", "ee"), ("jerman", "e"),
     ("kalender", "eə"), ("kalteng", "ə"), ("kangen", "ə"), ("karaoke", "e"), ("karate", "e"), ("katedral", "ə"),
     ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"), ("kerang", "e"),
-    ("keren", "əə"), ("keretapi", "əe"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
+    ("keren", "əe"), ("keretapi", "əe"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
     ("kompatibel", "ə"), ("kompetens", "əe"), ("kompetis", "e"), ("kompetitif", "ə"), ("kompresor", "e"),
     ("konsentras", "e"), ("koroner", "e"), ("kristen", "ə"), ("kriteria", "e"), ("kudeta", "e"), ("kuel", "ə"),
     ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebam", "e"), ("lebar", "e"), ("lebaran", "e"),
@@ -322,7 +325,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("mental", "e"), ("mentok", "e"), ("mentor", "e"), ("menu", "e"), ("menyeret", "əee"), ("merah", "e"), ("merauke", "ee"),
     ("merek", "eə"), ("merkur", "e"), ("mesir", "ə"), ("mesjid", "ə"), ("meski", "ə"), ("meskipun", "ə"),
     ("mesra", "ə"), ("mesta", "ə"), ("met", "ə"), ("metabolisme", "eə"), ("metafora", "ə"), ("metana", "e"),
-    ("meter", "eə"), ("minimarket", "ə"), ("mode", "ə"), ("momen", "ə"), ("momentum", "e"), ("negosias", "e"),
+    ("meter", "eə"), ("metode", "ee"), ("minimarket", "ə"), ("mode", "e"), ("momen", "ə"), ("momentum", "e"), ("negosias", "e"),
     ("nempel", "ee"), ("nenek", "ee"), ("nepal", "e"), ("netra", "ə"), ("nikel", "ə"), ("nirkabel", "ə"),
     ("november", "eə"), ("obesitas", "e"), ("orde", "ə"), ("otoriter", "e"), ("oven", "ə"), ("overdosis", "ə"),
     ("palembang", "e"), ("pamer", "e"), ("pandem", "e"), ("panger", "e"), ("paramedis", "e"), ("parameter", "eə"),
@@ -352,7 +355,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("swedia", "e"), ("tabel", "ə"), ("talenta", "e"), ("tangsel", "ə"), ("tante", "ə"), ("tarekat", "e"),
     ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telan", "e"), ("telegram", "ee"),
     ("telekomunikas", "ee"), ("telepat", "ee"), ("telepon", "ee"), ("teleskop", "ee"), ("telkom", "e"),
-    ("telpon", "e"), ("tembok", "e"), ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
+    ("telpon", "e"), ("tema", "e"), ("tembok", "e"), ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
     ("tender", "eə"), ("tengger", "ee"), ("tengok", "e"), ("tenis", "e"), ("tensi", "e"), ("tentakel", "eə"),
     ("terkes", "əə"), ("termal", "e"), ("terong", "e"), ("tesis", "e"), ("tetes", "ee"), ("titel", "ə"),
     ("token", "ə"), ("traged", "e"), ("tumpeng", "ə"), ("universal", "ə"), ("universitas", "ə"), ("venezuela", "ee"),
@@ -411,11 +414,10 @@ pub fn word(w: &str) -> String {
         }
     }
     // a final y after a consonant is the vowel i: names and loans (Henry, Mary, Tommy, Lily); native words never end so
-    // (a final sy stays the digraph ʃ)
     // the e/ə pattern is read off the spelling as written (Kelly, Henry keep the e of their first syllable)
     let spelled = lw.clone();
     let n = lw.len();
-    if n >= 3 && lw[n - 1] == b'y' && !is_vowel(lw[n - 2]) && !matches!(lw[n - 2], b'y' | b's') && lw[..n - 2].iter().any(|&c| is_vowel(c)) {
+    if n >= 3 && lw[n - 1] == b'y' && !is_vowel(lw[n - 2]) && lw[n - 2] != b'y' && lw[..n - 2].iter().any(|&c| is_vowel(c)) {
         lw[n - 1] = b'i';
     }
     let s = std::str::from_utf8(&lw).unwrap_or("");
@@ -449,7 +451,11 @@ pub fn word(w: &str) -> String {
     } else {
         Stress::Primary
     };
-    realize(&lw, &schwa, stress)
+    let p = realize(&lw, &schwa, stress);
+    match p.strip_suffix('k') {
+        Some(p) if GLOTTAL.contains(&s) => format!("{p}ʔ"),
+        _ => p,
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -874,7 +880,8 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
                     ph.push(c("ɲ"));
                     i += 1;
                 } else {
-                    ph.push(c("n"));
+                    // bank, tank
+                    ph.push(c(if nx == b'k' && i + 2 == w.len() { "ŋ" } else { "n" }));
                 }
             }
             b'p' => {
@@ -888,8 +895,9 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
             b'q' => ph.push(c("k")),
             b'r' => ph.push(c("r")),
             b's' => {
-                if nx == b'y' || nx == b'h' {
-                    ph.push(c("ç"));
+                // sy only before a vowel (syarat; not system, jessy)
+                if nx == b'h' || nx == b'y' && w.get(i + 2).is_some_and(|x| b"aeiou".contains(x)) {
+                    ph.push(c("ʃ"));
                     i += 1;
                 } else {
                     ph.push(c("s"));
@@ -1045,14 +1053,14 @@ mod tests {
         for (w, p) in [
             ("cara", "tʃˈara"),
             ("juga", "dʒˈuɡa"),
-            ("banyak", "bˈaɲak"),
+            ("banyak", "bˈaɲaʔ"),
             ("orang", "ˈɔraŋ"),
             ("menggunakan", "məŋɡunˈakan"),
             ("bangun", "bˈaŋun"),
-            ("syarat", "çˈarat"),
+            ("syarat", "ʃˈarat"),
             ("khusus", "xˈusus"),
             ("saya", "sˈaja"),
-            ("tidak", "tˈidak"),
+            ("tidak", "tˈidaʔ"),
             ("allah", "ˈalah"),
             ("taksi", "tˈaksi"),
             ("zaman", "zˈaman"),
@@ -1160,7 +1168,7 @@ mod tests {
         for (w, p) in [
             ("mereka", "mərˈɛka"),
             ("memang", "mˈɛmaŋ"),
-            ("dekat", "dˈɛkat"),
+            ("dekat", "dəkˈat"),
             ("kesehatan", "kəsɛhˈatan"),
             ("sehingga", "səhˈiŋɡa"),
             ("memperoleh", "məmpərˈolɛh"),
@@ -1171,7 +1179,7 @@ mod tests {
             ("empat", "əmpˈat"),
             ("enam", "ənˈam"),
             ("lewat", "lˈɛwat"),
-            ("keren", "kˈərən"),
+            ("keren", "kərˈɛn"),
             ("teknologi", "tˌɛknolˈoɡi"),
             ("sepeda", "səpˈɛda"),
             ("proses", "prˈosɛs"),

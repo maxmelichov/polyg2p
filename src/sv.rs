@@ -65,6 +65,9 @@ const FUNC: &[(&str, &str)] = &[
 
 /// Irregular words and frequent loans (stressed), in espeak notation.
 const LEX: &[(&str, &str)] = &[
+    ("duken", "dˈʉːkən"), ("dukens", "dˈʉːkəns"), ("naturligtvis", "natˈʉːrlɪktvˌiːs"),
+    ("general", "jɛnɛrˈɑːl"), ("generalen", "jɛnɛrˈɑːlən"), ("generaler", "jɛnɛrˈɑːlər"), ("generell", "jɛnɛrˈɛl"), ("generella", "jɛnɛrˈɛla"), ("generellt", "jɛnɛrˈɛlt"),
+    ("generation", "jɛnɛrasxˈuːn"), ("generationen", "jɛnɛrasxˈuːnən"), ("generationer", "jɛnɛrasxˈuːnər"), ("generationerna", "jɛnɛrasxˈuːnəɳa"),
     ("säga", "sˈɛja"), ("säger", "sˈɛjər"), ("sagt", "sˈakt"), ("sade", "sˈɑː"), ("sa", "sˈɑː"), ("säg", "sˈɛj"),
     ("någon", "nˈoːɡɔn"), ("något", "nˈoːɡɔt"), ("några", "nˈoːɡra"), ("sådan", "sˈoːdan"), ("sådant", "sˈoːdant"),
     ("mycket", "mˈykə"), ("sedan", "sˈeːdan"), ("sen", "sˈɛn"), ("igen", "ɪjˈɛn"), ("också", "ˈɔksoː"),
@@ -78,7 +81,7 @@ const LEX: &[(&str, &str)] = &[
     ("morgon", "mˈɔrɔn"), ("morgonen", "mˈɔrɔnən"), ("kväll", "kvˈɛl"), ("år", "ˈoːr"), ("året", "ˈoːrət"),
     ("tillbaka", "tɪlbˈɑːka"), ("tillsammans", "tɪlsˈamans"), ("tillräckligt", "tɪlrˈɛklɪkt"),
     ("tillräcklig", "tɪlrˈɛklɪɡ"), ("tillbaks", "tɪlbˈɑːks"), ("alldeles", "ˈaldeːləs"), ("särskilt", "sˈɛːʂɪlt"),
-    ("särskild", "sˈɛːʂɪld"), ("särskilda", "sˈɛːʂɪlda"), ("kanske", "kˈanʃə"), ("människa", "mˈɛnɪʃa"),
+    ("särskild", "sˈɛːʂɪld"), ("särskilda", "sˈɛːʂɪlda"), ("kanske", "kˈansxə"), ("människa", "mˈɛnɪʃa"),
     ("människor", "mˈɛnɪʃʊr"), ("människan", "mˈɛnɪʃan"), ("människors", "mˈɛnɪʃʊʂ"), ("bort", "bˈɔrt"),
     ("borta", "bˈɔrta"), ("kort", "kˈɔrt"), ("ort", "ˈuːrt"), ("art", "ˈɑːrt"), ("fart", "fˈɑːrt"),
     ("part", "pˈɑːrt"), ("snart", "snˈɑːrt"), ("karta", "kˈɑːrta"), ("arton", "ˈɑːrtɔn"), ("sort", "sˈɔrt"),
@@ -152,8 +155,8 @@ const LEX: &[(&str, &str)] = &[
     ("kör", "ɕˈøːr"), ("köra", "ɕˈøːra"), ("köpa", "ɕˈøːpa"), ("köpte", "ɕˈœptə"), ("köp", "ɕˈøːp"),
     ("kött", "ɕˈœt"), ("kök", "ɕˈøːk"), ("kind", "ɕˈɪnd"), ("kina", "ɕˈiːna"), ("kinesisk", "ɕɪnˈeːsɪsk"),
     ("kex", "kˈɛks"), ("kiss", "kˈɪs"), ("keps", "kˈɛps"), ("kenya", "kˈeːnya"), ("gel", "ɡˈeːl"), ("gen", "ɡˈeːn"),
-    ("gener", "ɡˈeːnər"), ("genetik", "ɡɛnɛtˈiːk"), ("general", "ɡɛnɛrˈɑːl"), ("generell", "ɡɛnɛrˈɛl"),
-    ("generation", "ɡɛnɛrasxˈuːn"), ("genre", "ʃˈaŋər"), ("gelé", "ʃɛlˈeː"), ("geni", "ʃɛnˈiː"),
+    ("gener", "ɡˈeːnər"), ("genetik", "ɡɛnɛtˈiːk"),
+    ("genre", "ʃˈaŋər"), ("gelé", "ʃɛlˈeː"), ("geni", "ʃɛnˈiː"),
     ("gest", "ʃˈɛst"), ("gin", "jˈɪn"), ("gigant", "jɪɡˈant"), ("gigantisk", "jɪɡˈantɪsk"), ("gymnasium", "jymnˈɑːsɪɵm"),
     ("gäst", "jˈɛst"), ("gäster", "jˈɛstər"), ("regering", "rɛjˈeːrɪŋ"), ("regeringen", "rɛjˈeːrɪŋən"),
     ("regera", "rɛjˈeːra"), ("begära", "bɛjˈɛːra"), ("begärde", "bɛjˈɛːrdə"), ("begär", "bɛjˈɛːr"),
@@ -1233,7 +1236,15 @@ fn spread_retroflex(ph: String) -> String {
 }
 
 pub fn word(w: &str) -> String {
-    long_u(&spread_retroflex(retroflex(word_plain(w))))
+    sj(&long_u(&spread_retroflex(retroflex(word_plain(w)))))
+}
+
+/// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
+fn sj(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let vowel = |i: usize| c.get(i).is_some_and(|x| "aɛeiouyøæœɪʏʊɵʉɑɔəɐ".contains(*x));
+    let onset = |i: usize| vowel(i) || matches!(c.get(i), Some('ˈ' | 'ˌ')) && vowel(i + 1);
+    c.iter().enumerate().map(|(i, x)| if *x == 'ʃ' && !(i > 0 && c[i - 1] == 't') && onset(i + 1) { "sx".into() } else { x.to_string() }).collect()
 }
 
 /// Swedish `u` is always long (`ʉː`; the short one is `ɵ`), and every other long vowel carries `ː`: espeak's bare `ʉ`
@@ -1604,7 +1615,7 @@ mod tests {
             // the e-form of -nsk
             ("amerikanske", "amɛrɪkˈɑːnskə"),
             ("spanske", "spˈanskə"),
-            ("kanske", "kˈanʃə"),
+            ("kanske", "kˈansxə"),
             ("återta", "ˈoːtəʈˌɑː"),
             ("hotell", "hʊtˈɛl"),
             ("natur", "natˈʉːr"),
