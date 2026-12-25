@@ -78,7 +78,7 @@ def main():
         lang = lambda s: E.broad(own(E.broad(raw(unicodedata.normalize("NFD", s)))))  # noqa: E731
         out = {
             "polyg2p": E.run([E.CLI, code, "--words", "--data", DATA], words, dict(os.environ, POLYG2P_RULES=E.RULES)),
-            "espeak": EspeakBackend(voice, with_stress=True, language_switch="remove-flags").phonemize([for_espeak(w) for w in words], separator=Separator(phone="", word=" "), strip=True, njobs=2),
+            "espeak": EspeakBackend(voice, with_stress=True, language_switch="remove-flags").phonemize([for_espeak(w) for w in words], separator=Separator(phone="", word=" "), strip=True, njobs=1),
         }
         cell = {}
         for who, o in out.items():

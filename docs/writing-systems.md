@@ -28,13 +28,13 @@ A feature that only some texts leave out (accents, macrons, glottal stops) does 
 
 ## By kind
 
-The score is the median of the word accuracies measured on at least 50 words ([rule files](languages.md), test words; [built-in languages](../README.md#word-accuracy), all words). These scores mostly leave out stress and tone.
+The score is the median of the word accuracies measured on at least 50 words ([rule files](languages.md), test words; [built-in languages](../README.md#accuracy-and-speed), all words). These scores mostly leave out stress and tone.
 
 | Kind | Languages | Most often not shown | Context 0 / 1 / 2 / 3 | Typical score | What works |
 |---|---|---|---|---|---|
-| Alphabets | 1530 | stress (710), tone (483), vowel quality (237), consonant quality (226) | 9 / 290 / 428 / 803 | 94.4% (215) | Letter rules, a stress rule, and a word list for what is left. |
+| Alphabets | 1530 | stress (710), tone (483), vowel quality (237), consonant quality (226) | 9 / 290 / 428 / 803 | 94.3% (215) | Letter rules, a stress rule, and a word list for what is left. |
 | Abjads | 22 | short vowels (22), long consonants (12), stress (9), consonant quality (2) | 0 / 1 / 3 / 18 | 70.0% (7) | A model that reads the sentence and puts the vowels back, then letter rules. Without a model, words need their vowel marks. |
-| Abugidas | 134 | inherent vowel (53), tone (30), consonant quality (30), stress (27) | 0 / 21 / 31 / 82 | 92.2% (26) | A syllable reader, a rule for the vowel that is dropped, consonant classes for tone; for scripts without spaces a word list to find the words. |
+| Abugidas | 134 | inherent vowel (53), tone (30), consonant quality (30), stress (27) | 0 / 21 / 31 / 82 | 93.1% (26) | A syllable reader, a rule for the vowel that is dropped, consonant classes for tone; for scripts without spaces a word list to find the words. |
 | Syllabaries | 8 | pitch accent (5), word signs (5), vowel length (2), tone (2) | 0 / 1 / 0 / 7 | none | A table of signs. |
 | Characters | 5 | word signs (5), word limits (5) | 0 / 0 / 0 / 5 | 93.7% (2) | A lexicon, a search for word limits, and the sentence for signs with two readings. |
 | Mixed | 25 | vowel length (13), stress (9), pitch accent (8), long consonants (8) | 0 / 2 / 6 / 17 | 90.8% (1) | A dictionary for the word signs; one set of rules for each script. |

@@ -10,7 +10,7 @@ from wordfreq import top_n_list
 out = sys.argv[1]; n = int(sys.argv[2]) if len(sys.argv) > 2 else 20000
 words = [w for w in top_n_list("fr", n * 2) if w.isalpha() or "'" in w or "-" in w][:n]
 b = EspeakBackend("fr-fr", preserve_punctuation=False, with_stress=True, language_switch="remove-flags")
-res = b.phonemize(words, separator=Separator(phone="", word=" ", syllable=""), njobs=4, strip=True)
+res = b.phonemize(words, separator=Separator(phone="", word=" ", syllable=""), njobs=1, strip=True)
 with open(out, "w", encoding="utf8") as f:
     for w, p in zip(words, res):
         f.write(f"{w}\t{unicodedata.normalize('NFC', p)}\n")

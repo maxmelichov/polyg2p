@@ -15,7 +15,7 @@ for line in open(inp, encoding='utf8'):
     seen.add(w); words.append(w)
 random.seed(0); random.shuffle(words); words = words[:n]
 b = EspeakBackend(lang, preserve_punctuation=False, with_stress=True, language_switch='remove-flags')
-res = b.phonemize(words, separator=Separator(phone='', word=' ', syllable=''), njobs=2, strip=True)
+res = b.phonemize(words, separator=Separator(phone='', word=' ', syllable=''), njobs=1, strip=True)
 with open(out, 'w', encoding='utf8') as f:
     for w, p in zip(words, res):
         f.write(f"{w}\t{normalize_text(p).rstrip('.')}\n")
