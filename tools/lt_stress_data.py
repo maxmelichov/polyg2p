@@ -2,7 +2,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyarrow"]
 # ///
-"""Training data of the Lithuanian stress tagger and its exception list, from two CC BY 4.0 sources (see NOTICE).
+r"""Training data of the Lithuanian stress tagger and its exception list, from two CC BY 4.0 sources (see NOTICE).
 
 usage: lt_stress_data.py LEXICON.tsv CORPUS.parquet OUTDIR
 
@@ -17,6 +17,15 @@ Then:
   train_stress.py OUTDIR/train.tsv data/lt-stress.g2p --dev OUTDIR/dev.tsv --epochs 20
   cargo run --release --bin lt_stress -- OUTDIR/codes_train.tsv > exceptions.tsv   # and dev, test; join the three
   cargo run --release --bin build_lex -- exceptions.tsv data/lt-stress.lex
+
+The list also holds the readings of frequent words (`frequent.txt`: three times or more in those sentences), so that the
+tagger is not asked for them. Every reading stays the one of the machine that makes the list. `lt_stress` must be built with
+the list of the exceptions alone, from the step before; it leaves out words that are already listed:
+
+  (cut -f1 exceptions.tsv; cat OUTDIR/frequent.txt) | sort -u > words.txt
+  cargo run --release --bin lt_stress -- words.txt > full.tsv
+  awk -F'\t' '!seen[$1]++' full.tsv exceptions.tsv > list.tsv
+  cargo run --release --bin build_lex -- list.tsv data/lt-stress.lex
 """
 import collections
 import hashlib
@@ -105,6 +114,8 @@ def main():
         (k, lng), n = c.most_common(1)[0]
         if w not in words or n > 1:
             words[w] = (k, lng, lex.get(w, (0, 0, None))[2])
+    with open(f"{out}/frequent.txt", "w", encoding="utf8") as g:
+        g.writelines(f"{w}\n" for w, c in sorted(corp.items()) if sum(c.values()) >= 3)
     f = {(p, s): open(f"{out}/{p}{s}.tsv", "w", encoding="utf8") for p in ("", "codes_") for s in ("train", "dev", "test")}
     for w, (k, lng, o) in sorted(words.items()):
         n = nuclei(w)

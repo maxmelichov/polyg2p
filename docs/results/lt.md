@@ -1,8 +1,9 @@
 # Lithuanian (`lt`)
 
-Rules (`src/lt.rs`), a character-level stress tagger (`data/lt-stress.g2p`, 0.6 MB) and the list of the words it gets wrong
-(`data/lt-stress.lex`, 5 495 words). Both come from two CC BY 4.0 sources (NOTICE): a pronunciation lexicon made from LIEPA-3 and EMO,
-and the LT Stressed Corpus (MATAS, ALKSNIS). `tools/lt_stress_data.py` and `tools/train_stress.py` rebuild them.
+Rules (`src/lt.rs`), a character-level stress tagger (`data/lt-stress.g2p`, 0.6 MB) and a list of words (`data/lt-stress.lex`): 5 495
+that the tagger gets wrong, and 35 973 frequent ones, only so that the tagger need not be asked. All come from two CC BY 4.0 sources
+(NOTICE): a pronunciation lexicon made from LIEPA-3 and EMO, and the LT Stressed Corpus (MATAS, ALKSNIS). `tools/lt_stress_data.py` and
+`tools/train_stress.py` rebuild them.
 
 ## Accuracy
 
@@ -30,7 +31,7 @@ language was not implemented. Scripts: `tools/eval_stress.py`, `tools/eval_acc.p
 **The WikiPron test rows are not clean**: the segment rules started from an earlier draft of this language that was tuned on 90% of the same
 WikiPron file under another split.
 
-**Words the model has never seen**: the tagger alone, without the exception list, puts the stress on the right syllable in 92.5% of
+**Words the model has never seen**: the tagger alone, without the list, puts the stress on the right syllable in 92.5% of
 11 557 held-out dev words and 92.8% of 22 932 held-out test words (split by sha256 of the word, so other forms of the same lemma can
 be in training). The accented Wiktionary forms are an independent list, but many of them are also in the training sources.
 
@@ -63,6 +64,6 @@ pasaulinis karas". The definite form after a ruler's name follows that of the wa
 
 1 and 2 agree with the noun (dvi knygos) by `data/num_gender.tsv`.
 
-## 2026-12-25: frequent words
+## 2026-12-25: frequent words that were read wrong
 
 - Stress of frequent words that the model misses (`šiandien`, `galiu`, `panašiai`; list in `src/lt.rs`). `JAV` is read by letter.
