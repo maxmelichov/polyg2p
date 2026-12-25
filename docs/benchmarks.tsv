@@ -1,0 +1,1049 @@
+code	set	fold	system	words or runs	percent right or sentences per second	wrong sounds per 100
+en	all	own	polyg2p	80995	70.6	7.2
+en	all	own	espeak-ng	80995	61.8	9.7
+en	all	own	goruut	80995	46.5	18.9
+en	all	own	gruut	80995	53.9	12.7
+en	all	own	epitran	80995	37.6	17.0
+en	all	own	misaki	80995	65.0	8.7
+en	all	own	g2p_en	80995	53.8	16.5
+en	all	coarse	polyg2p	80995	55.8	10.6
+en	all	coarse	espeak-ng	80995	50.0	12.6
+en	all	coarse	goruut	80995	39.9	20.6
+en	all	coarse	gruut	80995	49.3	14.6
+en	all	coarse	epitran	80995	44.7	13.8
+en	all	coarse	misaki	80995	52.2	12.9
+en	all	coarse	g2p_en	80995	49.8	17.9
+en	frequent	own	polyg2p	20000	98.0	0.6
+en	frequent	own	espeak-ng	20000	96.7	1.0
+en	frequent	own	goruut	20000	68.2	13.2
+en	frequent	own	gruut	20000	97.4	0.8
+en	frequent	own	epitran	20000	76.2	7.3
+en	frequent	own	misaki	20000	95.7	1.3
+en	frequent	own	g2p_en	20000	95.8	1.4
+en	frequent	coarse	polyg2p	20000	88.7	3.7
+en	frequent	coarse	espeak-ng	20000	88.6	3.8
+en	frequent	coarse	goruut	20000	67.7	13.8
+en	frequent	coarse	gruut	20000	93.7	2.2
+en	frequent	coarse	epitran	20000	86.9	4.1
+en	frequent	coarse	misaki	20000	86.7	6.0
+en	frequent	coarse	g2p_en	20000	92.8	2.5
+es	all	own	polyg2p	132191	97.6	0.3
+es	all	own	espeak-ng	132191	97.1	0.4
+es	all	own	goruut	132191	68.5	6.3
+es	all	own	gruut	132191	95.7	0.6
+es	all	own	epitran	132191	64.7	4.4
+es	all	coarse	polyg2p	132191	54.4	6.2
+es	all	coarse	espeak-ng	132191	54.1	6.3
+es	all	coarse	goruut	132191	42.8	9.6
+es	all	coarse	gruut	132191	80.4	2.6
+es	all	coarse	epitran	132191	84.2	1.9
+es	frequent	own	polyg2p	20000	99.6	0.1
+es	frequent	own	espeak-ng	20000	99.3	0.2
+es	frequent	own	goruut	20000	64.9	14.0
+es	frequent	own	gruut	20000	99.2	0.3
+es	frequent	own	epitran	20000	88.7	3.0
+es	frequent	coarse	polyg2p	20000	85.7	3.8
+es	frequent	coarse	espeak-ng	20000	85.7	3.8
+es	frequent	coarse	goruut	20000	58.8	15.6
+es	frequent	coarse	gruut	20000	88.8	3.1
+es	frequent	coarse	epitran	20000	95.2	1.2
+it	all	own	polyg2p	82280	91.5	1.1
+it	all	own	espeak-ng	82280	89.2	1.3
+it	all	own	goruut	82280	59.5	6.6
+it	all	own	gruut	82280	82.3	2.3
+it	all	own	epitran	82280	70.3	4.3
+it	all	coarse	polyg2p	82280	97.8	0.3
+it	all	coarse	espeak-ng	82280	97.9	0.3
+it	all	coarse	goruut	82280	75.3	3.5
+it	all	coarse	gruut	82280	96.2	0.5
+it	all	coarse	epitran	82280	87.1	2.3
+it	frequent	own	polyg2p	20000	99.0	0.3
+it	frequent	own	espeak-ng	20000	87.1	3.0
+it	frequent	own	goruut	20000	71.5	8.1
+it	frequent	own	gruut	20000	94.3	1.6
+it	frequent	own	epitran	20000	86.4	3.6
+it	frequent	coarse	polyg2p	20000	99.7	0.1
+it	frequent	coarse	espeak-ng	20000	99.8	0.1
+it	frequent	coarse	goruut	20000	85.8	3.6
+it	frequent	coarse	gruut	20000	98.2	0.5
+it	frequent	coarse	epitran	20000	96.7	1.1
+de	all	own	polyg2p	53011	88.9	1.9
+de	all	own	espeak-ng	53011	72.3	4.5
+de	all	own	goruut	53011	42.1	15.1
+de	all	own	gruut	53011	40.0	13.1
+de	all	own	epitran	53011	36.6	12.7
+de	all	coarse	polyg2p	53011	36.5	11.4
+de	all	coarse	espeak-ng	53011	32.6	13.2
+de	all	coarse	goruut	53011	22.4	20.0
+de	all	coarse	gruut	53011	40.9	13.4
+de	all	coarse	epitran	53011	23.3	17.9
+de	frequent	own	polyg2p	17703	98.1	0.8
+de	frequent	own	espeak-ng	17703	96.6	1.3
+de	frequent	own	goruut	17703	61.7	19.4
+de	frequent	own	gruut	17703	87.9	4.4
+de	frequent	own	epitran	17703	75.3	8.4
+de	frequent	coarse	polyg2p	17703	80.6	6.6
+de	frequent	coarse	espeak-ng	17703	80.2	7.0
+de	frequent	coarse	goruut	17703	51.3	20.7
+de	frequent	coarse	gruut	17703	79.9	7.3
+de	frequent	coarse	epitran	17703	70.2	12.3
+fr	all	own	polyg2p	85516	94.5	1.2
+fr	all	own	espeak-ng	85516	89.9	2.6
+fr	all	own	goruut	85516	40.4	20.3
+fr	all	own	gruut	85516	90.6	1.9
+fr	all	own	epitran	85516	57.9	9.3
+fr	all	coarse	polyg2p	85516	94.6	1.1
+fr	all	coarse	espeak-ng	85516	91.2	2.2
+fr	all	coarse	goruut	85516	43.4	16.7
+fr	all	coarse	gruut	85516	87.4	2.3
+fr	all	coarse	epitran	85516	28.8	18.4
+fr	frequent	own	polyg2p	20000	99.1	0.3
+fr	frequent	own	espeak-ng	20000	97.7	1.0
+fr	frequent	own	goruut	20000	65.5	18.0
+fr	frequent	own	gruut	20000	98.0	1.6
+fr	frequent	own	epitran	20000	69.5	13.3
+fr	frequent	coarse	polyg2p	20000	99.7	0.1
+fr	frequent	coarse	espeak-ng	20000	98.5	0.6
+fr	frequent	coarse	goruut	20000	67.3	16.2
+fr	frequent	coarse	gruut	20000	98.2	1.5
+fr	frequent	coarse	epitran	20000	56.7	19.8
+pt	all	own	polyg2p	57900	94.7	0.9
+pt	all	own	espeak-ng	57900	93.2	1.2
+pt	all	own	goruut	57900	34.9	15.6
+pt	all	own	gruut	57900	88.8	1.9
+pt	all	own	epitran	57900	29.3	17.5
+pt	all	coarse	polyg2p	57900	51.8	10.0
+pt	all	coarse	espeak-ng	57900	51.5	10.1
+pt	all	coarse	goruut	57900	23.6	21.4
+pt	all	coarse	gruut	57900	94.2	1.1
+pt	all	coarse	epitran	57900	36.2	12.9
+pt	frequent	own	polyg2p	20000	99.6	0.1
+pt	frequent	own	espeak-ng	20000	96.9	2.9
+pt	frequent	own	goruut	20000	52.1	17.9
+pt	frequent	own	gruut	20000	93.0	2.0
+pt	frequent	own	epitran	20000	49.4	19.3
+pt	frequent	coarse	polyg2p	20000	62.0	12.8
+pt	frequent	coarse	espeak-ng	20000	59.8	15.4
+pt	frequent	coarse	goruut	20000	46.6	19.6
+pt	frequent	coarse	gruut	20000	97.3	0.9
+pt	frequent	coarse	epitran	20000	66.2	11.4
+nl	all	own	polyg2p	45872	87.5	2.7
+nl	all	own	espeak-ng	45872	69.7	6.0
+nl	all	own	goruut	45872	39.5	18.3
+nl	all	own	gruut	45872	29.4	15.2
+nl	all	own	epitran	45872	23.7	21.5
+nl	all	coarse	polyg2p	45872	81.7	2.9
+nl	all	coarse	espeak-ng	45872	63.9	6.2
+nl	all	coarse	goruut	45872	49.2	10.4
+nl	all	coarse	gruut	45872	73.6	4.8
+nl	all	coarse	epitran	45872	33.1	13.0
+nl	frequent	own	polyg2p	18341	99.3	0.4
+nl	frequent	own	espeak-ng	18341	96.9	1.4
+nl	frequent	own	goruut	18341	53.1	21.1
+nl	frequent	own	gruut	18341	69.7	10.9
+nl	frequent	own	epitran	18341	60.3	21.9
+nl	frequent	coarse	polyg2p	18341	97.4	0.8
+nl	frequent	coarse	espeak-ng	18341	94.4	1.9
+nl	frequent	coarse	goruut	18341	58.8	14.4
+nl	frequent	coarse	gruut	18341	95.4	1.9
+nl	frequent	coarse	epitran	18341	67.3	11.6
+sv	all	own	polyg2p	5082	85.3	3.9
+sv	all	own	espeak-ng	5082	58.9	12.4
+sv	all	own	goruut	5082	42.0	18.7
+sv	all	own	gruut	5082	21.9	20.2
+sv	all	own	epitran	5082	26.8	24.9
+sv	all	coarse	polyg2p	5082	64.1	8.9
+sv	all	coarse	espeak-ng	5082	54.3	11.5
+sv	all	coarse	goruut	5082	45.7	14.6
+sv	all	coarse	gruut	5082	76.2	5.7
+sv	all	coarse	epitran	5082	65.6	9.0
+sv	frequent	own	polyg2p	3442	98.8	0.6
+sv	frequent	own	espeak-ng	3442	95.7	2.4
+sv	frequent	own	goruut	3442	61.2	17.3
+sv	frequent	own	gruut	3442	72.9	11.4
+sv	frequent	own	epitran	3442	63.2	18.8
+sv	frequent	coarse	polyg2p	3442	89.3	4.7
+sv	frequent	coarse	espeak-ng	3442	91.3	4.1
+sv	frequent	coarse	goruut	3442	66.4	14.1
+sv	frequent	coarse	gruut	3442	94.3	3.0
+sv	frequent	coarse	epitran	3442	83.4	8.1
+nb	all	own	polyg2p	2726	86.2	2.5
+nb	all	own	espeak-ng	2726	44.8	11.9
+nb	all	own	goruut	2726	43.1	14.1
+nb	all	coarse	polyg2p	2726	66.6	6.5
+nb	all	coarse	espeak-ng	2726	36.2	16.6
+nb	all	coarse	goruut	2726	34.4	18.0
+nb	frequent	own	polyg2p	1241	93.4	2.7
+nb	frequent	own	espeak-ng	1241	69.4	16.2
+nb	frequent	own	goruut	1241	65.9	21.7
+nb	frequent	coarse	polyg2p	1241	89.9	4.6
+nb	frequent	coarse	espeak-ng	1241	68.2	14.3
+nb	frequent	coarse	goruut	1241	75.8	17.0
+da	all	own	polyg2p	7139	86.9	3.0
+da	all	own	espeak-ng	7139	11.6	35.9
+da	all	own	goruut	7139	87.4	4.7
+da	all	coarse	polyg2p	7139	80.8	4.3
+da	all	coarse	espeak-ng	7139	42.1	15.9
+da	all	coarse	goruut	7139	89.1	4.1
+da	frequent	own	polyg2p	4295	89.5	4.2
+da	frequent	own	espeak-ng	4295	47.9	27.4
+da	frequent	own	goruut	4295	81.6	9.8
+da	frequent	coarse	polyg2p	4295	87.3	5.4
+da	frequent	coarse	espeak-ng	4295	72.8	12.2
+da	frequent	coarse	goruut	4295	86.7	5.8
+af	all	own	polyg2p	2076	87.3	3.3
+af	all	own	espeak-ng	2076	84.2	4.7
+af	all	own	goruut	2076	26.0	26.1
+af	all	own	epitran	2076	0.4	40.4
+af	all	coarse	polyg2p	2076	79.4	4.5
+af	all	coarse	espeak-ng	2076	69.6	6.7
+af	all	coarse	goruut	2076	26.4	24.3
+af	all	coarse	epitran	2076	0.4	40.7
+lb	all	own	polyg2p	3893	94.7	1.2
+lb	all	own	espeak-ng	3893	71.5	6.4
+lb	all	own	goruut	3893	26.5	23.0
+lb	all	own	gruut	3893	91.6	1.9
+lb	all	coarse	polyg2p	3893	56.3	13.2
+lb	all	coarse	espeak-ng	3893	45.6	17.0
+lb	all	coarse	goruut	3893	13.8	32.5
+lb	all	coarse	gruut	3893	55.0	14.0
+ca	all	own	polyg2p	42559	95.8	0.6
+ca	all	own	espeak-ng	42559	92.5	1.2
+ca	all	own	goruut	42559	4.8	35.0
+ca	all	own	epitran	42559	7.6	28.6
+ca	all	coarse	polyg2p	42559	94.5	0.8
+ca	all	coarse	espeak-ng	42559	92.3	1.2
+ca	all	coarse	goruut	42559	7.0	32.3
+ca	all	coarse	epitran	42559	8.7	29.7
+ca	frequent	own	polyg2p	20000	94.1	1.6
+ca	frequent	own	espeak-ng	20000	93.2	1.8
+ca	frequent	own	goruut	20000	28.1	35.1
+ca	frequent	own	epitran	20000	29.8	27.3
+ca	frequent	coarse	polyg2p	20000	93.7	1.7
+ca	frequent	coarse	espeak-ng	20000	93.2	1.8
+ca	frequent	coarse	goruut	20000	32.6	31.5
+ca	frequent	coarse	epitran	20000	47.2	22.2
+ro	all	own	polyg2p	8978	98.7	0.3
+ro	all	own	espeak-ng	8978	97.3	0.5
+ro	all	own	goruut	8978	81.0	3.7
+ro	all	own	epitran	8978	98.9	0.2
+ro	all	coarse	polyg2p	8978	96.5	0.6
+ro	all	coarse	espeak-ng	8978	96.1	0.7
+ro	all	coarse	goruut	8978	81.2	3.5
+ro	all	coarse	epitran	8978	92.4	1.2
+ro	frequent	own	polyg2p	4101	98.1	0.6
+ro	frequent	own	espeak-ng	4101	97.8	0.7
+ro	frequent	own	goruut	4101	78.9	9.4
+ro	frequent	own	epitran	4101	97.5	0.7
+ro	frequent	coarse	polyg2p	4101	97.5	0.8
+ro	frequent	coarse	espeak-ng	4101	97.5	0.8
+ro	frequent	coarse	goruut	4101	81.3	8.6
+ro	frequent	coarse	epitran	4101	94.7	1.6
+la	all	own	polyg2p	41851	97.9	0.3
+la	all	own	espeak-ng	41851	95.6	0.6
+la	all	own	goruut	41851	73.5	3.6
+la	all	coarse	polyg2p	41851	70.8	3.9
+la	all	coarse	espeak-ng	41851	69.8	4.1
+la	all	coarse	goruut	41851	74.3	3.4
+el	all	own	polyg2p	19108	98.6	0.3
+el	all	own	espeak-ng	19108	93.1	1.0
+el	all	own	goruut	19108	46.2	10.4
+el	all	coarse	polyg2p	19108	90.2	1.4
+el	all	coarse	espeak-ng	19108	80.2	2.7
+el	all	coarse	goruut	19108	47.7	9.7
+el	frequent	own	polyg2p	4640	99.3	0.2
+el	frequent	own	espeak-ng	4640	81.0	13.4
+el	frequent	own	goruut	4640	57.7	16.5
+el	frequent	coarse	polyg2p	4640	97.1	0.9
+el	frequent	coarse	espeak-ng	4640	77.3	14.6
+el	frequent	coarse	goruut	4640	60.3	14.7
+sq	all	own	polyg2p	4900	90.9	2.1
+sq	all	own	espeak-ng	4900	75.8	4.7
+sq	all	own	goruut	4900	79.1	4.8
+sq	all	own	epitran	4900	91.1	2.0
+sq	all	coarse	polyg2p	4900	89.7	1.9
+sq	all	coarse	espeak-ng	4900	84.4	2.9
+sq	all	coarse	goruut	4900	86.3	3.0
+sq	all	coarse	epitran	4900	92.0	1.5
+ru	all	own	polyg2p	403873	94.5	0.7
+ru	all	own	espeak-ng	403873	31.2	11.0
+ru	all	own	goruut	403873	6.4	23.3
+ru	all	own	gruut	403873	8.2	20.5
+ru	all	own	epitran	403873	7.3	21.9
+ru	all	coarse	polyg2p	403873	95.8	0.6
+ru	all	coarse	espeak-ng	403873	20.0	15.1
+ru	all	coarse	goruut	403873	15.9	17.4
+ru	all	coarse	gruut	403873	11.7	21.5
+ru	all	coarse	epitran	403873	13.6	19.7
+ru	frequent	own	polyg2p	20000	99.0	0.3
+ru	frequent	own	espeak-ng	20000	62.4	9.3
+ru	frequent	own	goruut	20000	32.3	23.5
+ru	frequent	own	gruut	20000	50.0	16.1
+ru	frequent	own	epitran	20000	47.8	17.6
+ru	frequent	coarse	polyg2p	20000	99.3	0.3
+ru	frequent	coarse	espeak-ng	20000	58.2	11.6
+ru	frequent	coarse	goruut	20000	49.1	15.2
+ru	frequent	coarse	gruut	20000	52.8	16.5
+ru	frequent	coarse	epitran	20000	55.3	14.9
+uk	all	own	polyg2p	51646	98.9	0.2
+uk	all	own	espeak-ng	51646	61.3	6.0
+uk	all	own	goruut	51646	79.0	3.6
+uk	all	own	epitran	51646	21.1	17.3
+uk	all	coarse	polyg2p	51646	53.7	7.1
+uk	all	coarse	espeak-ng	51646	42.4	10.6
+uk	all	coarse	goruut	51646	83.8	2.5
+uk	all	coarse	epitran	51646	52.4	7.3
+uk	frequent	own	polyg2p	20000	99.3	0.2
+uk	frequent	own	espeak-ng	20000	79.5	5.4
+uk	frequent	own	goruut	20000	61.3	12.1
+uk	frequent	own	epitran	20000	44.3	18.5
+uk	frequent	coarse	polyg2p	20000	82.2	4.5
+uk	frequent	coarse	espeak-ng	20000	77.0	6.5
+uk	frequent	coarse	goruut	20000	70.7	7.9
+uk	frequent	coarse	epitran	20000	82.1	4.6
+be	all	own	polyg2p	7229	94.6	0.8
+be	all	own	espeak-ng	7229	91.7	1.3
+be	all	own	goruut	7229	87.3	2.2
+be	all	coarse	polyg2p	7229	99.8	0.0
+be	all	coarse	espeak-ng	7229	99.2	0.2
+be	all	coarse	goruut	7229	90.3	1.8
+pl	all	own	polyg2p	148992	99.0	0.2
+pl	all	own	espeak-ng	148992	97.5	0.4
+pl	all	own	goruut	148992	95.3	0.9
+pl	all	own	epitran	148992	97.5	0.5
+pl	all	coarse	polyg2p	148992	82.8	2.3
+pl	all	coarse	espeak-ng	148992	82.0	2.5
+pl	all	coarse	goruut	148992	95.7	0.7
+pl	all	coarse	epitran	148992	89.0	1.5
+pl	frequent	own	polyg2p	20000	99.9	0.1
+pl	frequent	own	espeak-ng	20000	91.5	2.1
+pl	frequent	own	goruut	20000	79.3	11.0
+pl	frequent	own	epitran	20000	91.6	2.1
+pl	frequent	coarse	polyg2p	20000	91.3	2.2
+pl	frequent	coarse	espeak-ng	20000	83.4	4.3
+pl	frequent	coarse	goruut	20000	81.6	8.4
+pl	frequent	coarse	epitran	20000	88.0	3.1
+cs	all	own	polyg2p	64350	97.9	0.4
+cs	all	own	espeak-ng	64350	94.2	0.9
+cs	all	own	goruut	64350	78.3	3.6
+cs	all	own	gruut	64350	96.5	0.8
+cs	all	own	epitran	64350	67.1	6.5
+cs	all	coarse	polyg2p	64350	98.6	0.3
+cs	all	coarse	espeak-ng	64350	96.5	0.6
+cs	all	coarse	goruut	64350	87.2	2.2
+cs	all	coarse	gruut	64350	97.8	0.6
+cs	all	coarse	epitran	64350	69.9	6.0
+cs	frequent	own	polyg2p	18879	99.9	0.1
+cs	frequent	own	espeak-ng	18879	96.4	1.0
+cs	frequent	own	goruut	18879	83.8	4.3
+cs	frequent	own	gruut	18879	94.8	3.0
+cs	frequent	own	epitran	18879	81.5	6.3
+cs	frequent	coarse	polyg2p	18879	99.9	0.1
+cs	frequent	coarse	espeak-ng	18879	96.9	0.8
+cs	frequent	coarse	goruut	18879	89.2	3.0
+cs	frequent	coarse	gruut	18879	95.6	3.0
+cs	frequent	coarse	epitran	18879	82.3	5.9
+sk	all	own	polyg2p	15894	92.2	1.4
+sk	all	own	espeak-ng	15894	72.6	6.9
+sk	all	own	goruut	15894	71.8	4.7
+sk	all	coarse	polyg2p	15894	95.8	0.8
+sk	all	coarse	espeak-ng	15894	79.2	3.8
+sk	all	coarse	goruut	15894	81.7	3.2
+sk	frequent	own	polyg2p	6008	94.2	1.7
+sk	frequent	own	espeak-ng	6008	70.4	14.9
+sk	frequent	own	goruut	6008	85.1	4.7
+sk	frequent	coarse	polyg2p	6008	94.8	1.6
+sk	frequent	coarse	espeak-ng	6008	74.0	9.0
+sk	frequent	coarse	goruut	6008	88.1	4.0
+sl	all	own	polyg2p	5177	98.1	0.3
+sl	all	own	espeak-ng	5177	88.9	2.6
+sl	all	own	goruut	5177	23.5	22.4
+sl	all	own	epitran	5177	91.6	1.4
+sl	all	coarse	polyg2p	5177	94.8	0.9
+sl	all	coarse	espeak-ng	5177	85.6	3.1
+sl	all	coarse	goruut	5177	92.1	1.4
+sl	all	coarse	epitran	5177	83.8	2.8
+sl	frequent	own	polyg2p	3052	97.2	1.1
+sl	frequent	own	espeak-ng	3052	85.7	7.8
+sl	frequent	own	goruut	3052	68.3	20.0
+sl	frequent	own	epitran	3052	95.6	1.7
+sl	frequent	coarse	polyg2p	3052	97.6	0.9
+sl	frequent	coarse	espeak-ng	3052	85.2	5.3
+sl	frequent	coarse	goruut	3052	93.5	2.3
+sl	frequent	coarse	epitran	3052	94.4	2.0
+hr	all	own	polyg2p	26486	98.7	0.2
+hr	all	own	espeak-ng	26486	96.9	0.6
+hr	all	own	goruut	26486	95.7	0.7
+hr	all	own	epitran	26486	98.6	0.2
+hr	all	coarse	polyg2p	26486	99.6	0.1
+hr	all	coarse	espeak-ng	26486	95.7	0.8
+hr	all	coarse	goruut	26486	97.6	0.4
+hr	all	coarse	epitran	26486	99.5	0.1
+hr	frequent	own	polyg2p	9037	98.9	0.3
+hr	frequent	own	espeak-ng	9037	98.7	0.4
+hr	frequent	own	goruut	9037	85.6	6.7
+hr	frequent	own	epitran	9037	98.9	0.3
+hr	frequent	coarse	polyg2p	9037	100.0	0.0
+hr	frequent	coarse	espeak-ng	9037	97.7	0.7
+hr	frequent	coarse	goruut	9037	94.0	1.9
+hr	frequent	coarse	epitran	9037	100.0	0.0
+sr	all	own	polyg2p	23501	98.9	0.1
+sr	all	own	espeak-ng	23501	97.0	0.6
+sr	all	own	goruut	23501	97.9	0.3
+sr	all	own	epitran	23501	75.7	3.2
+sr	all	coarse	polyg2p	23501	99.7	0.0
+sr	all	coarse	espeak-ng	23501	96.0	0.8
+sr	all	coarse	goruut	23501	98.8	0.2
+sr	all	coarse	epitran	23501	99.7	0.0
+mk	all	own	polyg2p	63024	99.7	0.0
+mk	all	own	espeak-ng	63024	94.6	0.8
+mk	all	own	goruut	63024	96.7	0.5
+mk	all	coarse	polyg2p	63024	99.6	0.1
+mk	all	coarse	espeak-ng	63024	92.1	1.0
+mk	all	coarse	goruut	63024	97.2	0.4
+mk	frequent	own	polyg2p	19262	99.7	0.1
+mk	frequent	own	espeak-ng	19262	91.7	2.6
+mk	frequent	own	goruut	19262	86.1	4.6
+mk	frequent	coarse	polyg2p	19262	99.7	0.1
+mk	frequent	coarse	espeak-ng	19262	89.7	3.0
+mk	frequent	coarse	goruut	19262	87.1	4.2
+bg	all	own	polyg2p	46174	89.0	1.6
+bg	all	own	espeak-ng	46174	52.9	7.9
+bg	all	own	goruut	46174	64.1	5.3
+bg	all	coarse	polyg2p	46174	85.2	1.8
+bg	all	coarse	espeak-ng	46174	81.0	2.4
+bg	all	coarse	goruut	46174	73.3	3.6
+bg	frequent	own	polyg2p	8459	83.0	4.9
+bg	frequent	own	espeak-ng	8459	76.9	7.9
+bg	frequent	own	goruut	8459	73.0	9.7
+bg	frequent	coarse	polyg2p	8459	91.9	2.4
+bg	frequent	coarse	espeak-ng	8459	95.7	1.3
+bg	frequent	coarse	goruut	8459	91.2	2.7
+lt	all	own	polyg2p	15302	92.9	0.8
+lt	all	own	espeak-ng	15302	24.7	16.6
+lt	all	own	goruut	15302	66.9	4.9
+lt	all	own	epitran	15302	41.8	8.8
+lt	all	coarse	polyg2p	15302	74.3	2.8
+lt	all	coarse	espeak-ng	15302	42.7	9.1
+lt	all	coarse	goruut	15302	87.8	1.5
+lt	all	coarse	epitran	15302	67.3	4.1
+lt	frequent	own	polyg2p	3457	97.7	0.6
+lt	frequent	own	espeak-ng	3457	78.3	7.1
+lt	frequent	own	goruut	3457	65.2	10.2
+lt	frequent	own	epitran	3457	89.8	2.7
+lt	frequent	coarse	polyg2p	3457	93.8	1.8
+lt	frequent	coarse	espeak-ng	3457	86.4	3.8
+lt	frequent	coarse	goruut	3457	78.6	5.7
+lt	frequent	coarse	epitran	3457	92.6	2.3
+lv	all	own	polyg2p	1657	92.7	1.4
+lv	all	own	espeak-ng	1657	73.9	4.9
+lv	all	own	goruut	1657	81.7	4.1
+lv	all	own	epitran	1657	89.3	2.5
+lv	all	coarse	polyg2p	1657	87.8	2.6
+lv	all	coarse	espeak-ng	1657	81.2	3.9
+lv	all	coarse	goruut	1657	79.2	4.7
+lv	all	coarse	epitran	1657	67.3	7.0
+lv	frequent	own	polyg2p	1079	93.6	2.0
+lv	frequent	own	espeak-ng	1079	81.9	5.8
+lv	frequent	own	goruut	1079	77.7	7.6
+lv	frequent	own	epitran	1079	93.9	2.5
+lv	frequent	coarse	polyg2p	1079	96.5	1.2
+lv	frequent	coarse	espeak-ng	1079	93.3	2.5
+lv	frequent	coarse	goruut	1079	81.8	6.2
+lv	frequent	coarse	epitran	1079	89.4	3.7
+et	all	own	polyg2p	2773	99.0	0.3
+et	all	own	espeak-ng	2773	24.2	19.7
+et	all	own	goruut	2773	92.4	1.7
+et	all	own	epitran	2773	56.2	9.5
+et	all	coarse	polyg2p	2773	99.0	0.3
+et	all	coarse	espeak-ng	2773	83.2	2.9
+et	all	coarse	goruut	2773	96.1	1.1
+et	all	coarse	epitran	2773	62.5	6.8
+fi	all	own	polyg2p	168814	99.2	0.1
+fi	all	own	espeak-ng	168814	99.2	0.1
+fi	all	own	goruut	168814	65.8	3.7
+fi	all	own	epitran	168814	37.7	8.2
+fi	all	coarse	polyg2p	168814	98.1	0.2
+fi	all	coarse	espeak-ng	168814	98.2	0.2
+fi	all	coarse	goruut	168814	97.2	0.4
+fi	all	coarse	epitran	168814	93.8	0.7
+fi	frequent	own	polyg2p	14638	99.5	0.2
+fi	frequent	own	espeak-ng	14638	99.5	0.2
+fi	frequent	own	goruut	14638	65.5	7.8
+fi	frequent	own	epitran	14638	63.5	8.9
+fi	frequent	coarse	polyg2p	14638	99.6	0.2
+fi	frequent	coarse	espeak-ng	14638	99.6	0.1
+fi	frequent	coarse	goruut	14638	86.2	3.1
+fi	frequent	coarse	epitran	14638	98.1	0.5
+hu	all	own	polyg2p	64286	98.8	0.2
+hu	all	own	espeak-ng	64286	91.3	1.2
+hu	all	own	goruut	64286	82.6	3.5
+hu	all	own	epitran	64286	88.1	1.8
+hu	all	coarse	polyg2p	64286	56.5	8.3
+hu	all	coarse	espeak-ng	64286	52.6	9.3
+hu	all	coarse	goruut	64286	87.6	2.2
+hu	all	coarse	epitran	64286	87.7	1.8
+hu	frequent	own	polyg2p	20000	99.8	0.1
+hu	frequent	own	espeak-ng	20000	95.2	1.0
+hu	frequent	own	goruut	20000	66.5	10.3
+hu	frequent	own	epitran	20000	92.1	2.0
+hu	frequent	coarse	polyg2p	20000	67.3	8.8
+hu	frequent	coarse	espeak-ng	20000	65.8	9.3
+hu	frequent	coarse	goruut	20000	77.6	5.9
+hu	frequent	coarse	epitran	20000	94.6	1.4
+tr	all	own	polyg2p	11582	98.8	0.3
+tr	all	own	espeak-ng	11582	98.7	0.3
+tr	all	own	goruut	11582	67.6	7.8
+tr	all	own	epitran	11582	96.5	0.7
+tr	all	coarse	polyg2p	11582	75.8	4.5
+tr	all	coarse	espeak-ng	11582	70.7	5.9
+tr	all	coarse	goruut	11582	51.9	11.5
+tr	all	coarse	epitran	11582	73.3	5.0
+tr	frequent	own	polyg2p	6399	99.7	0.1
+tr	frequent	own	espeak-ng	6399	99.7	0.1
+tr	frequent	own	goruut	6399	60.9	13.8
+tr	frequent	own	epitran	6399	99.6	0.1
+tr	frequent	coarse	polyg2p	6399	82.1	4.9
+tr	frequent	coarse	espeak-ng	6399	78.5	6.6
+tr	frequent	coarse	goruut	6399	50.2	17.4
+tr	frequent	coarse	epitran	6399	81.3	5.2
+az	all	own	polyg2p	4034	93.7	1.2
+az	all	own	espeak-ng	4034	88.7	2.1
+az	all	own	goruut	4034	89.8	1.9
+az	all	own	epitran	4034	80.0	3.4
+az	all	coarse	polyg2p	4034	82.7	3.1
+az	all	coarse	espeak-ng	4034	82.1	3.4
+az	all	coarse	goruut	4034	85.9	3.0
+az	all	coarse	epitran	4034	70.0	5.5
+kk	all	own	polyg2p	1736	88.0	2.3
+kk	all	own	espeak-ng	1736	57.5	12.1
+kk	all	own	goruut	1736	80.3	4.6
+kk	all	own	epitran	1736	41.9	18.6
+kk	all	coarse	polyg2p	1736	62.8	7.2
+kk	all	coarse	espeak-ng	1736	32.7	19.3
+kk	all	coarse	goruut	1736	74.2	5.7
+kk	all	coarse	epitran	1736	35.3	17.5
+uz	all	own	polyg2p	330	95.2	1.4
+uz	all	own	espeak-ng	330	39.1	16.5
+uz	all	own	goruut	330	43.9	14.7
+uz	all	own	epitran	330	95.2	1.2
+uz	all	coarse	polyg2p	330	97.0	1.1
+uz	all	coarse	espeak-ng	330	27.9	24.2
+uz	all	coarse	goruut	330	50.3	12.9
+uz	all	coarse	epitran	330	97.0	0.8
+mn	all	own	polyg2p	3528	91.6	2.1
+mn	all	own	goruut	3528	65.1	10.1
+mn	all	own	epitran	3528	85.8	4.0
+mn	all	coarse	polyg2p	3528	39.6	15.4
+mn	all	coarse	goruut	3528	21.0	25.3
+mn	all	coarse	epitran	3528	43.9	14.0
+ka	all	own	polyg2p	20865	99.9	0.0
+ka	all	own	espeak-ng	20865	86.9	1.7
+ka	all	own	goruut	20865	96.7	0.4
+ka	all	own	epitran	20865	4.8	29.6
+ka	all	coarse	polyg2p	20865	84.8	2.1
+ka	all	coarse	espeak-ng	20865	75.2	3.6
+ka	all	coarse	goruut	20865	97.3	0.4
+ka	all	coarse	epitran	20865	75.7	3.4
+hy	all	own	polyg2p	17736	95.6	0.7
+hy	all	own	espeak-ng	17736	82.1	2.9
+hy	all	own	goruut	17736	9.3	14.1
+hy	all	coarse	polyg2p	17736	88.3	1.8
+hy	all	coarse	espeak-ng	17736	76.6	3.7
+hy	all	coarse	goruut	17736	92.9	1.1
+ar	all	own	polyg2p	14272	77.5	5.1
+ar	all	own	espeak-ng	14272	42.4	14.9
+ar	all	own	goruut	14272	10.4	28.9
+ar	all	own	gruut	14272	45.9	14.8
+ar	all	own	epitran	14272	4.8	29.3
+ar	all	coarse	polyg2p	14272	80.9	4.7
+ar	all	coarse	espeak-ng	14272	59.6	11.9
+ar	all	coarse	goruut	14272	19.9	25.3
+ar	all	coarse	gruut	14272	58.6	11.7
+ar	all	coarse	epitran	14272	13.0	25.8
+ar	frequent	own	polyg2p	7096	94.3	1.7
+ar	frequent	own	espeak-ng	7096	73.3	8.1
+ar	frequent	own	goruut	7096	33.4	29.5
+ar	frequent	own	gruut	7096	66.3	12.2
+ar	frequent	own	epitran	7096	19.3	30.3
+ar	frequent	coarse	polyg2p	7096	95.3	1.5
+ar	frequent	coarse	espeak-ng	7096	83.1	6.3
+ar	frequent	coarse	goruut	7096	52.2	20.5
+ar	frequent	coarse	gruut	7096	79.0	7.4
+ar	frequent	coarse	epitran	7096	28.6	24.9
+hi	all	own	polyg2p	30377	94.2	1.1
+hi	all	own	espeak-ng	30377	73.6	5.2
+hi	all	own	goruut	30377	27.7	24.2
+hi	all	own	epitran	30377	58.1	8.3
+hi	all	coarse	polyg2p	30377	74.3	4.7
+hi	all	coarse	espeak-ng	30377	63.0	7.4
+hi	all	coarse	goruut	30377	35.0	21.2
+hi	all	coarse	epitran	30377	67.0	7.0
+hi	frequent	own	polyg2p	11385	98.3	0.6
+hi	frequent	own	espeak-ng	11385	93.3	2.1
+hi	frequent	own	goruut	11385	47.5	21.7
+hi	frequent	own	epitran	11385	74.1	7.9
+hi	frequent	coarse	polyg2p	11385	76.6	6.9
+hi	frequent	coarse	espeak-ng	11385	75.9	7.6
+hi	frequent	coarse	goruut	11385	54.2	17.5
+hi	frequent	coarse	epitran	11385	78.6	7.0
+mr	all	own	polyg2p	4268	95.5	0.9
+mr	all	own	espeak-ng	4268	69.1	7.1
+mr	all	own	goruut	4268	30.2	26.6
+mr	all	own	epitran	4268	59.3	9.0
+mr	all	coarse	polyg2p	4268	55.6	8.8
+mr	all	coarse	espeak-ng	4268	52.2	11.1
+mr	all	coarse	goruut	4268	35.3	22.5
+mr	all	coarse	epitran	4268	67.3	7.8
+ne	all	own	polyg2p	2081	85.3	3.8
+ne	all	own	espeak-ng	2081	44.7	20.3
+ne	all	own	goruut	2081	87.8	5.6
+ne	all	own	epitran	2081	73.3	6.5
+ne	all	coarse	polyg2p	2081	65.9	9.4
+ne	all	coarse	espeak-ng	2081	35.9	22.5
+ne	all	coarse	goruut	2081	88.3	5.2
+ne	all	coarse	epitran	2081	73.7	6.9
+bn	all	own	polyg2p	6520	76.8	4.8
+bn	all	own	espeak-ng	6520	50.8	12.1
+bn	all	own	goruut	6520	53.4	22.7
+bn	all	own	epitran	6520	30.0	22.9
+bn	all	coarse	polyg2p	6520	87.1	2.7
+bn	all	coarse	espeak-ng	6520	67.7	7.4
+bn	all	coarse	goruut	6520	56.6	19.1
+bn	all	coarse	epitran	6520	51.2	11.7
+bn	frequent	own	polyg2p	4557	88.7	2.6
+bn	frequent	own	espeak-ng	4557	73.0	8.0
+bn	frequent	own	goruut	4557	67.5	16.9
+bn	frequent	own	epitran	4557	50.2	19.4
+bn	frequent	coarse	polyg2p	4557	93.3	1.7
+bn	frequent	coarse	espeak-ng	4557	80.0	5.5
+bn	frequent	coarse	goruut	4557	71.9	13.6
+bn	frequent	coarse	epitran	4557	63.5	11.6
+pa	all	own	polyg2p	1360	89.5	3.0
+pa	all	own	espeak-ng	1360	32.8	26.6
+pa	all	own	goruut	1360	26.8	38.6
+pa	all	own	epitran	1360	69.0	8.9
+pa	all	coarse	polyg2p	1360	80.4	5.2
+pa	all	coarse	espeak-ng	1360	41.7	18.7
+pa	all	coarse	goruut	1360	26.6	37.8
+pa	all	coarse	epitran	1360	63.6	10.3
+gu	all	own	polyg2p	4086	91.9	1.6
+gu	all	own	espeak-ng	4086	65.8	7.6
+gu	all	own	goruut	4086	51.4	24.8
+gu	all	coarse	polyg2p	4086	61.0	8.1
+gu	all	coarse	espeak-ng	4086	48.5	12.4
+gu	all	coarse	goruut	4086	54.4	22.7
+ta	all	own	polyg2p	10095	80.3	4.9
+ta	all	own	espeak-ng	10095	45.5	11.7
+ta	all	own	goruut	10095	29.5	22.3
+ta	all	own	epitran	10095	43.7	10.3
+ta	all	coarse	polyg2p	10095	80.2	3.2
+ta	all	coarse	espeak-ng	10095	76.7	4.0
+ta	all	coarse	goruut	10095	25.6	22.7
+ta	all	coarse	epitran	10095	56.2	8.0
+ta	frequent	own	polyg2p	5427	84.9	4.5
+ta	frequent	own	espeak-ng	5427	54.3	11.2
+ta	frequent	own	goruut	5427	32.1	22.3
+ta	frequent	own	epitran	5427	53.6	10.0
+ta	frequent	coarse	polyg2p	5427	85.0	3.2
+ta	frequent	coarse	espeak-ng	5427	87.5	2.7
+ta	frequent	coarse	goruut	5427	37.4	20.0
+ta	frequent	coarse	epitran	5427	62.9	8.4
+te	all	own	polyg2p	5110	99.3	0.1
+te	all	own	espeak-ng	5110	79.9	3.6
+te	all	own	goruut	5110	31.1	24.8
+te	all	own	epitran	5110	59.5	6.5
+te	all	coarse	polyg2p	5110	98.5	0.3
+te	all	coarse	espeak-ng	5110	91.1	2.2
+te	all	coarse	goruut	5110	37.5	22.9
+te	all	coarse	epitran	5110	29.6	18.1
+kn	all	own	polyg2p	1707	99.4	0.2
+kn	all	own	espeak-ng	1707	62.8	6.9
+kn	all	own	goruut	1707	85.5	7.0
+kn	all	own	epitran	1707	83.9	2.6
+kn	all	coarse	polyg2p	1707	98.4	0.5
+kn	all	coarse	espeak-ng	1707	98.3	0.7
+kn	all	coarse	goruut	1707	86.8	6.1
+kn	all	coarse	epitran	1707	84.0	3.1
+ml	all	own	polyg2p	9455	87.4	1.9
+ml	all	own	espeak-ng	9455	60.1	6.9
+ml	all	own	goruut	9455	12.9	33.6
+ml	all	own	epitran	9455	48.1	9.0
+ml	all	coarse	polyg2p	9455	88.6	1.8
+ml	all	coarse	espeak-ng	9455	38.7	13.6
+ml	all	coarse	goruut	9455	14.6	34.2
+ml	all	coarse	epitran	9455	61.6	7.5
+si	all	own	polyg2p	378	93.7	1.5
+si	all	own	espeak-ng	378	88.1	2.3
+si	all	own	goruut	378	78.0	10.8
+si	all	own	epitran	378	95.2	1.2
+si	all	coarse	polyg2p	378	45.5	14.8
+si	all	coarse	espeak-ng	378	40.5	15.4
+si	all	coarse	goruut	378	67.2	15.5
+si	all	coarse	epitran	378	61.1	12.9
+zh	all	own	polyg2p	147267	94.9	1.0
+zh	all	coarse	polyg2p	147267	81.9	3.5
+zh	all	coarse	espeak-ng	147267	20.2	32.2
+zh	all	coarse	goruut	147267	13.7	63.5
+zh	frequent	own	polyg2p	17119	98.8	0.4
+zh	frequent	coarse	polyg2p	17119	74.7	7.5
+zh	frequent	coarse	espeak-ng	17119	38.7	30.0
+zh	frequent	coarse	goruut	17119	43.4	31.5
+yue	all	own	polyg2p	106231	92.4	1.2
+yue	all	own	espeak-ng	106231	78.8	6.1
+yue	all	own	goruut	106231	54.7	11.4
+yue	all	coarse	polyg2p	106231	97.3	0.6
+yue	all	coarse	espeak-ng	106231	13.8	37.6
+yue	all	coarse	goruut	106231	71.9	9.5
+ko	all	own	polyg2p	30421	96.0	0.6
+ko	all	own	espeak-ng	30421	59.1	10.0
+ko	all	own	goruut	30421	67.3	16.8
+ko	all	own	epitran	30421	80.9	3.0
+ko	all	coarse	polyg2p	30421	55.3	8.9
+ko	all	coarse	espeak-ng	30421	29.9	16.3
+ko	all	coarse	goruut	30421	62.6	18.9
+ko	all	coarse	epitran	30421	30.3	16.7
+ko	frequent	own	polyg2p	11666	99.3	0.2
+ko	frequent	own	espeak-ng	11666	88.2	5.8
+ko	frequent	own	goruut	11666	61.2	19.3
+ko	frequent	own	epitran	11666	93.8	2.0
+ko	frequent	coarse	polyg2p	11666	83.8	6.0
+ko	frequent	coarse	espeak-ng	11666	56.4	16.6
+ko	frequent	coarse	goruut	11666	62.6	17.5
+ko	frequent	coarse	epitran	11666	74.3	9.6
+vi	all	own	polyg2p	5954	96.6	2.2
+vi	all	own	espeak-ng	5954	72.7	11.5
+vi	all	own	goruut	5954	21.1	33.5
+vi	all	own	epitran	5954	0.0	38.2
+vi	all	coarse	polyg2p	5954	53.9	22.4
+vi	all	coarse	espeak-ng	5954	52.1	24.4
+vi	all	coarse	goruut	5954	75.7	12.9
+vi	all	coarse	epitran	5954	73.9	14.7
+vi	frequent	own	polyg2p	4207	99.9	0.0
+vi	frequent	own	espeak-ng	4207	74.5	5.2
+vi	frequent	own	goruut	4207	17.6	35.9
+vi	frequent	own	epitran	4207	0.0	37.0
+vi	frequent	coarse	polyg2p	4207	53.3	24.0
+vi	frequent	coarse	espeak-ng	4207	53.3	24.0
+vi	frequent	coarse	goruut	4207	78.3	10.6
+vi	frequent	coarse	epitran	4207	74.4	14.0
+id	all	own	polyg2p	17967	91.6	1.5
+id	all	own	espeak-ng	17967	78.8	3.5
+id	all	own	goruut	17967	65.4	7.8
+id	all	own	epitran	17967	68.3	6.4
+id	all	coarse	polyg2p	17967	90.8	1.5
+id	all	coarse	espeak-ng	17967	77.8	3.7
+id	all	coarse	goruut	17967	66.8	7.0
+id	all	coarse	epitran	17967	77.5	4.6
+id	frequent	own	polyg2p	8247	99.6	0.1
+id	frequent	own	espeak-ng	8247	88.4	2.4
+id	frequent	own	goruut	8247	72.1	7.9
+id	frequent	own	epitran	8247	87.4	2.7
+id	frequent	coarse	polyg2p	8247	97.6	0.5
+id	frequent	coarse	espeak-ng	8247	85.0	3.2
+id	frequent	coarse	goruut	8247	71.1	7.7
+id	frequent	coarse	epitran	8247	91.6	1.8
+ms	all	own	polyg2p	4887	91.3	1.8
+ms	all	own	espeak-ng	4887	78.7	4.3
+ms	all	own	goruut	4887	54.9	12.0
+ms	all	own	epitran	4887	61.5	8.1
+ms	all	coarse	polyg2p	4887	80.6	3.7
+ms	all	coarse	espeak-ng	4887	69.7	6.2
+ms	all	coarse	goruut	4887	55.5	11.0
+ms	all	coarse	epitran	4887	61.1	8.4
+ms	frequent	own	polyg2p	3310	98.5	0.4
+ms	frequent	own	espeak-ng	3310	95.5	1.1
+ms	frequent	own	goruut	3310	68.6	9.7
+ms	frequent	own	epitran	3310	75.3	5.8
+ms	frequent	coarse	polyg2p	3310	84.0	3.5
+ms	frequent	coarse	espeak-ng	3310	82.6	3.9
+ms	frequent	coarse	goruut	3310	71.4	8.9
+ms	frequent	coarse	epitran	3310	75.2	6.0
+tl	all	own	polyg2p	25861	94.3	1.2
+tl	all	own	goruut	25861	62.1	7.3
+tl	all	own	epitran	25861	83.6	3.2
+tl	all	coarse	polyg2p	25861	96.6	0.6
+tl	all	coarse	goruut	25861	80.7	3.9
+tl	all	coarse	epitran	25861	91.3	1.8
+tl	frequent	own	polyg2p	8353	99.2	0.3
+tl	frequent	own	goruut	8353	81.9	7.2
+tl	frequent	own	epitran	8353	89.5	4.8
+tl	frequent	coarse	polyg2p	8353	99.5	0.2
+tl	frequent	coarse	goruut	8353	90.7	3.3
+tl	frequent	coarse	epitran	8353	92.8	4.0
+sw	all	own	polyg2p	307	97.4	0.6
+sw	all	own	espeak-ng	307	96.1	1.4
+sw	all	own	goruut	307	73.9	6.0
+sw	all	own	gruut	307	92.5	1.6
+sw	all	own	epitran	307	98.0	0.4
+sw	all	coarse	polyg2p	307	52.8	11.6
+sw	all	coarse	espeak-ng	307	52.1	12.4
+sw	all	coarse	goruut	307	71.0	8.3
+sw	all	coarse	gruut	307	76.5	5.9
+sw	all	coarse	epitran	307	73.0	6.0
+ha	all	own	polyg2p	1857	99.1	0.2
+ha	all	own	goruut	1857	50.1	13.0
+ha	all	own	epitran	1857	80.0	3.8
+ha	all	coarse	polyg2p	1857	98.9	0.2
+ha	all	coarse	goruut	1857	48.1	13.1
+ha	all	coarse	epitran	1857	95.9	1.0
+zu	all	own	polyg2p	1754	99.3	0.1
+zu	all	own	goruut	1754	99.4	0.2
+zu	all	own	epitran	1754	91.0	1.4
+zu	all	coarse	polyg2p	1754	89.1	2.2
+zu	all	coarse	goruut	1754	99.3	0.2
+zu	all	coarse	epitran	1754	71.8	5.0
+xh	all	own	polyg2p	874	98.7	0.2
+xh	all	own	epitran	874	83.6	3.4
+xh	all	coarse	polyg2p	874	53.5	9.8
+xh	all	coarse	epitran	874	60.1	9.3
+eo	all	own	polyg2p	41245	99.8	0.0
+eo	all	own	espeak-ng	41245	99.8	0.0
+eo	all	own	goruut	41245	97.1	0.4
+eo	all	own	epitran	41245	99.7	0.1
+eo	all	coarse	polyg2p	41245	99.8	0.0
+eo	all	coarse	espeak-ng	41245	99.8	0.0
+eo	all	coarse	goruut	41245	98.2	0.3
+eo	all	coarse	epitran	41245	99.8	0.0
+en	speed		polyg2p	6	107380	
+en	speed		epitran	4	204	
+en	speed		misaki	4	956	
+en	speed		g2p_en	4	5689	
+en	speed		espeak-ng	4	20326	
+en	speed		gruut	3	1292	
+en	speed		goruut	3	970	
+es	speed		polyg2p	6	135720	
+es	speed		goruut	4	1066	
+es	speed		espeak-ng	4	40028	
+es	speed		gruut	3	1732	
+es	speed		epitran	3	12970	
+it	speed		polyg2p	6	57050	
+it	speed		epitran	4	14615	
+it	speed		goruut	4	931	
+it	speed		espeak-ng	4	33078	
+it	speed		gruut	3	994	
+de	speed		polyg2p	6	20310	
+de	speed		epitran	4	6602	
+de	speed		goruut	4	1148	
+de	speed		espeak-ng	4	24598	
+de	speed		gruut	3	1601	
+fr	speed		polyg2p	6	92600	
+fr	speed		epitran	4	5581	
+fr	speed		goruut	4	1178	
+fr	speed		espeak-ng	4	23469	
+fr	speed		gruut	3	1321	
+pt	speed		polyg2p	6	80540	
+pt	speed		epitran	4	10383	
+pt	speed		goruut	4	942	
+pt	speed		espeak-ng	4	24031	
+pt	speed		gruut	3	1892	
+nl	speed		polyg2p	6	91620	
+nl	speed		epitran	4	14798	
+nl	speed		goruut	4	961	
+nl	speed		espeak-ng	4	37710	
+nl	speed		gruut	3	423	
+sv	speed		polyg2p	6	158710	
+sv	speed		epitran	4	16597	
+sv	speed		goruut	4	1100	
+sv	speed		espeak-ng	4	46164	
+sv	speed		gruut	3	1400	
+nb	speed		polyg2p	3	35070	
+nb	speed		espeak-ng	3	48152	
+nb	speed		goruut	3	1254	
+da	speed		polyg2p	3	36400	
+da	speed		espeak-ng	3	9751	
+da	speed		goruut	3	907	
+af	speed		polyg2p	3	63960	
+af	speed		espeak-ng	3	24969	
+af	speed		epitran	3	17466	
+af	speed		goruut	3	1424	
+lb	speed		polyg2p	3	25800	
+lb	speed		espeak-ng	3	68028	
+lb	speed		gruut	3	1876	
+lb	speed		goruut	3	929	
+ca	speed		polyg2p	6	119980	
+ca	speed		epitran	4	10100	
+ca	speed		goruut	4	740	
+ca	speed		espeak-ng	4	25698	
+ro	speed		polyg2p	6	113160	
+ro	speed		epitran	4	12329	
+ro	speed		goruut	4	1032	
+ro	speed		espeak-ng	4	35529	
+la	speed		polyg2p	3	170510	
+la	speed		espeak-ng	3	42769	
+la	speed		goruut	3	600	
+el	speed		polyg2p	6	48660	
+el	speed		goruut	4	1078	
+el	speed		espeak-ng	4	22942	
+sq	speed		polyg2p	3	123340	
+sq	speed		espeak-ng	3	51329	
+sq	speed		epitran	3	18588	
+sq	speed		goruut	3	727	
+ru	speed		polyg2p	6	4300	
+ru	speed		epitran	4	9381	
+ru	speed		goruut	4	1391	
+ru	speed		espeak-ng	4	31795	
+ru	speed		gruut	3	1982	
+uk	speed		polyg2p	6	110070	
+uk	speed		epitran	4	17887	
+uk	speed		goruut	4	1071	
+uk	speed		espeak-ng	4	53542	
+be	speed		polyg2p	3	60480	
+be	speed		espeak-ng	3	44114	
+be	speed		goruut	3	762	
+pl	speed		polyg2p	6	132940	
+pl	speed		epitran	4	12081	
+pl	speed		goruut	4	851	
+pl	speed		espeak-ng	4	38720	
+cs	speed		polyg2p	6	87590	
+cs	speed		epitran	4	16586	
+cs	speed		goruut	4	536	
+cs	speed		espeak-ng	4	52816	
+cs	speed		gruut	3	585	
+sk	speed		polyg2p	3	90040	
+sk	speed		espeak-ng	3	48472	
+sk	speed		goruut	3	633	
+sl	speed		polyg2p	3	40620	
+sl	speed		espeak-ng	3	53457	
+sl	speed		epitran	3	19157	
+sl	speed		goruut	3	816	
+hr	speed		polyg2p	3	112640	
+hr	speed		espeak-ng	3	45274	
+hr	speed		epitran	3	21985	
+hr	speed		goruut	3	808	
+sr	speed		polyg2p	3	92820	
+sr	speed		espeak-ng	3	44178	
+sr	speed		epitran	3	18351	
+sr	speed		goruut	3	869	
+mk	speed		polyg2p	3	139030	
+mk	speed		espeak-ng	3	45376	
+mk	speed		goruut	3	1436	
+bg	speed		polyg2p	3	107370	
+bg	speed		espeak-ng	3	44527	
+bg	speed		goruut	3	1604	
+lt	speed		polyg2p	3	9480	
+lt	speed		espeak-ng	3	51527	
+lt	speed		epitran	3	10968	
+lt	speed		goruut	3	598	
+lv	speed		polyg2p	3	81210	
+lv	speed		espeak-ng	3	37396	
+lv	speed		epitran	3	13392	
+lv	speed		goruut	3	653	
+et	speed		polyg2p	3	156250	
+et	speed		espeak-ng	3	54347	
+et	speed		epitran	3	19356	
+et	speed		goruut	3	724	
+fi	speed		polyg2p	6	71370	
+fi	speed		epitran	4	13961	
+fi	speed		goruut	4	578	
+fi	speed		espeak-ng	4	49904	
+hu	speed		polyg2p	6	120280	
+hu	speed		epitran	4	14062	
+hu	speed		goruut	4	978	
+hu	speed		espeak-ng	4	17258	
+tr	speed		polyg2p	6	75940	
+tr	speed		epitran	4	18673	
+tr	speed		goruut	4	948	
+tr	speed		espeak-ng	4	44264	
+az	speed		polyg2p	3	88260	
+az	speed		espeak-ng	3	56119	
+az	speed		epitran	3	18568	
+az	speed		goruut	3	630	
+kk	speed		polyg2p	3	32600	
+kk	speed		espeak-ng	3	38203	
+kk	speed		epitran	3	8502	
+kk	speed		goruut	3	365	
+uz	speed		polyg2p	3	75380	
+uz	speed		espeak-ng	3	52103	
+uz	speed		epitran	3	25084	
+uz	speed		goruut	3	570	
+mn	speed		polyg2p	3	29410	
+mn	speed		epitran	3	17687	
+mn	speed		goruut	3	734	
+ka	speed		polyg2p	3	81270	
+ka	speed		espeak-ng	3	62450	
+ka	speed		epitran	3	24014	
+ka	speed		goruut	3	761	
+hy	speed		polyg2p	3	45430	
+hy	speed		espeak-ng	3	56364	
+hy	speed		goruut	3	864	
+ar	speed		polyg2p	6	500	
+ar	speed		epitran	4	25440	
+ar	speed		espeak-ng	4	46610	
+ar	speed		goruut	4	950	
+ar	speed		gruut	5	113	
+hi	speed		polyg2p	6	122020	
+hi	speed		epitran	4	12864	
+hi	speed		espeak-ng	4	45397	
+hi	speed		goruut	4	1215	
+mr	speed		polyg2p	3	123880	
+mr	speed		espeak-ng	3	45803	
+mr	speed		epitran	3	13033	
+mr	speed		goruut	3	1148	
+ne	speed		polyg2p	3	68360	
+ne	speed		espeak-ng	3	14908	
+ne	speed		epitran	3	14773	
+ne	speed		goruut	3	801	
+bn	speed		polyg2p	6	48410	
+bn	speed		epitran	4	8113	
+bn	speed		espeak-ng	4	38142	
+bn	speed		goruut	3	613	
+pa	speed		polyg2p	3	19790	
+pa	speed		espeak-ng	3	35361	
+pa	speed		epitran	3	10897	
+pa	speed		goruut	3	1110	
+ta	speed		polyg2p	3	33730	
+ta	speed		espeak-ng	3	7874	
+ta	speed		epitran	3	13807	
+ta	speed		goruut	3	868	
+te	speed		polyg2p	3	37120	
+te	speed		espeak-ng	3	51231	
+te	speed		epitran	3	14869	
+te	speed		goruut	3	715	
+kn	speed		polyg2p	3	25120	
+kn	speed		espeak-ng	3	50658	
+kn	speed		epitran	3	14053	
+kn	speed		goruut	3	580	
+ml	speed		polyg2p	3	23090	
+ml	speed		espeak-ng	3	40585	
+ml	speed		epitran	3	11010	
+ml	speed		goruut	3	975	
+zh	speed		polyg2p	3	115870	
+zh	speed		espeak-ng	3	20972	
+zh	speed		goruut	3	139	
+yue	speed		polyg2p	3	15770	
+yue	speed		espeak-ng	3	8411	
+yue	speed		goruut	3	74	
+ko	speed		polyg2p	6	87960	
+ko	speed		epitran	4	8121	
+ko	speed		espeak-ng	4	52962	
+ko	speed		goruut	4	684	
+vi	speed		polyg2p	6	46910	
+vi	speed		epitran	4	7877	
+vi	speed		espeak-ng	4	26729	
+vi	speed		goruut	4	1169	
+id	speed		polyg2p	6	167610	
+id	speed		epitran	4	18301	
+id	speed		espeak-ng	4	49529	
+id	speed		goruut	4	1277	
+ms	speed		polyg2p	3	25050	
+ms	speed		espeak-ng	3	34131	
+ms	speed		epitran	3	13246	
+ms	speed		goruut	3	1557	
+tl	speed		polyg2p	3	122320	
+tl	speed		epitran	3	6287	
+tl	speed		goruut	3	755	
+sw	speed		polyg2p	3	130360	
+sw	speed		espeak-ng	3	41562	
+sw	speed		gruut	3	1519	
+sw	speed		epitran	3	11377	
+sw	speed		goruut	3	1110	
+ha	speed		polyg2p	3	155190	
+ha	speed		epitran	3	12769	
+ha	speed		goruut	3	581	
+xh	speed		polyg2p	3	41530	
+xh	speed		epitran	3	21079	
+eo	speed		polyg2p	3	178150	
+eo	speed		espeak-ng	3	39986	
+eo	speed		epitran	3	13014	
+eo	speed		goruut	3	1092	

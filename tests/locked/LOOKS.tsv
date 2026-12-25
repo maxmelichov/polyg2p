@@ -460,3 +460,4 @@
 2026-12-23	mn WikiPron list, all 3528 words	-	-	-	mn: 91.6%, PER 2.1%; the loan rule follows the published loan list, not this score
 2026-12-23	WikiPron lists of the built-in languages of docs/word_accuracy.tsv, all words	-	-	-	README table scored again (tools/readme_table.py --score, 37 languages); nothing was tuned on it
 2026-12-24	English word list, the fifth held out by hash, 16,411 words	-	-	-	scored several times on 2026-12-23 while the rules were being chosen: development words from now on
+2026-12-25	WikiPron lists of the 64 languages of docs/benchmarks.tsv, all words	-	-	-	tables of README.md and docs/benchmarks.md, seven systems (tools/benchmark.py score); nothing was tuned on it

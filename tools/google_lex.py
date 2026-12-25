@@ -221,7 +221,7 @@ def main():
         EspeakWrapper.set_data_path(espeakng_loader.get_data_path())
         from phonemizer.backend import EspeakBackend
         from phonemizer.separator import Separator
-        pe = EspeakBackend(a.lang, with_stress=True, language_switch="remove-flags").phonemize(words, separator=Separator(phone="", word=" "), strip=True, njobs=2)
+        pe = EspeakBackend(a.lang, with_stress=True, language_switch="remove-flags").phonemize(words, separator=Separator(phone="", word=" "), strip=True, njobs=1)
         _, x, y = score(pe)
         print(f"[{a.lang}] google {a.split} espeak word acc {x:.1%} PER {y:.1%}")
     if a.diff:

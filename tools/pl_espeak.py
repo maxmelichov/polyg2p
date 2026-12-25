@@ -17,6 +17,6 @@ if sys.argv[1] == '-':
 else:
     words = top_n_list('pl', int(sys.argv[1]))
 b = EspeakBackend('pl', with_stress=True, language_switch='remove-flags', preserve_punctuation=False)
-res = b.phonemize(words, separator=Separator(phone='', word=' '), strip=True, njobs=2)
+res = b.phonemize(words, separator=Separator(phone='', word=' '), strip=True, njobs=1)
 for w, p in zip(words, res):
     print(f"{w}\t{p}")

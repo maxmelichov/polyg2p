@@ -38,7 +38,7 @@ po = subprocess.run(cmd, input="\n".join(sents) + "\n", capture_output=True, tex
 tp = time.time() - t
 b = EspeakBackend(e.ESPEAK[lang], with_stress=True, language_switch="remove-flags", preserve_punctuation=False)
 t = time.time()
-pe = b.phonemize(sents, separator=Separator(phone="", word=" "), strip=True, njobs=4)
+pe = b.phonemize(sents, separator=Separator(phone="", word=" "), strip=True, njobs=1)
 te = time.time() - t
 strip = lambda s: re.sub(r"[.,!?;:…«»\"“”„()\-–—]", " ", s)
 toks = lambda s: [x for x in strip(s).split() if x]

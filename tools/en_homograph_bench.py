@@ -191,9 +191,9 @@ def run_espeak(items):
     b = EspeakBackend("en-us", with_stress=True, language_switch="remove-flags", preserve_punctuation=False)
     sep = Separator(phone="", word=" ")
     words = lambda s: [w for w in s.split() if re.search(r"\w", w)]
-    full = b.phonemize([s for _, _, s, _, _ in items], separator=sep, strip=True, njobs=8)
+    full = b.phonemize([s for _, _, s, _, _ in items], separator=sep, strip=True, njobs=1)
     # the sentence up to and including the word: used when the word counts differ (numbers, symbols)
-    pre = b.phonemize([s.encode("utf8")[:int(e)].decode("utf8") for _, _, s, _, e in items], separator=sep, strip=True, njobs=8)
+    pre = b.phonemize([s.encode("utf8")[:int(e)].decode("utf8") for _, _, s, _, e in items], separator=sep, strip=True, njobs=1)
     out, direct = [], 0
     for (_, _, s, a, _), f, p in zip(items, full, pre):
         k = len(words(s.encode("utf8")[:int(a)].decode("utf8")))

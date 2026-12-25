@@ -156,7 +156,8 @@ def ours(words, lang, data):
 
 def espeak(words, lang):
     b = EspeakBackend(ESPEAK[lang], with_stress=True, language_switch="remove-flags")
-    return b.phonemize(words, separator=Separator(phone="", word=" "), strip=True, njobs=2)
+    # one job: the workers of a second one load the espeak-ng of the system, which may be another version
+    return b.phonemize(words, separator=Separator(phone="", word=" "), strip=True, njobs=1)
 
 
 def score(words, preds, gold, lang, weights):

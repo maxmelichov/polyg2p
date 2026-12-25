@@ -2,7 +2,7 @@
 
 The rows are in docs/writing-systems.tsv: code, name, script, kind, hidden, context, reads, gap, basis. Name, script and reads are empty where
 the rule file says them (data/rules/*.rules); they are filled for the built-in languages and for files that read a second script.
-Scores are those of docs/languages.md (tests/locked/LOOKS.tsv) and of the word table in the README.
+Scores are those of docs/languages.md (tests/locked/LOOKS.tsv) and of docs/benchmarks.tsv.
 Usage: uv run tools/writing_systems.py [--check]   (every rule file and every built-in language must have one row)"""
 import collections
 import csv
@@ -143,10 +143,10 @@ def scores():
         p = RULES / f"{c}.rules"
         if p.exists() and header(p).get("status", "measured") == "measured":
             out[c] = float(next(x for x in seen if x["sha"] == seen[-1]["sha"])["polyg2p"][0])
-    for line in (ROOT / "README.md").read_text(encoding="utf-8").splitlines():
-        cells = [x.strip(" *%") for x in line.split("|")]
-        if len(cells) > 8 and (m := re.fullmatch(r"`([a-z]+)`", cells[2])) and re.fullmatch(r"[\d.]+", cells[5]):
-            out[m[1]] = float(cells[5])
+    for line in (ROOT / "docs/benchmarks.tsv").read_text(encoding="utf-8").splitlines():
+        code, part, fold, system, _, right, _ = line.split("\t")
+        if (part, fold, system) == ("all", "own", "polyg2p"):
+            out[code] = float(right)
     return out
 
 
@@ -178,7 +178,7 @@ def page(rows):
         "the accent or the stress is missing.", "",
         "## By kind", "",
         "The score is the median of the word accuracies measured on at least 50 words ([rule files](languages.md), test words; "
-        "[built-in languages](../README.md#word-accuracy), all words). These scores mostly leave out stress and tone.", "",
+        "[built-in languages](../README.md#accuracy-and-speed), all words). These scores mostly leave out stress and tone.", "",
         "| Kind | Languages | Most often not shown | Context 0 / 1 / 2 / 3 | Typical score | What works |", "|---|---|---|---|---|---|",
     ]
     for k, (h, _, works) in KINDS.items():

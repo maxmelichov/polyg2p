@@ -4,7 +4,7 @@ Rules only (`src/es.rs`, `src/es_text.rs`), no lexicon beyond a list of foreign 
 
 ## Accuracy
 
-Word accuracy and phone errors on WikiPron's `spa_latn_ca_broad`, `tools/eval_acc.py`; the numbers are those of docs/word_accuracy.tsv.
+Word accuracy and phone errors on WikiPron's `spa_latn_ca_broad`, `tools/eval_acc.py`; the numbers are those of docs/benchmarks.tsv.
 
 | set | words | polyg2p | phone errors | espeak-ng | phone errors |
 |---|---|---|---|---|---|

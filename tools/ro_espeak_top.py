@@ -17,7 +17,7 @@ from wordfreq import top_n_list
 n, out = int(sys.argv[1]), sys.argv[2]
 words = [w for w in top_n_list("ro", n) if w.isalpha()]
 b = EspeakBackend("ro", preserve_punctuation=False, with_stress=True, language_switch="remove-flags")
-res = b.phonemize(words, separator=Separator(phone="", word=" ", syllable=""), njobs=2, strip=True)
+res = b.phonemize(words, separator=Separator(phone="", word=" ", syllable=""), njobs=1, strip=True)
 with open(out, "w", encoding="utf8") as f:
     for w, p in zip(words, res):
         f.write(f"{w}\t{p}\n")
