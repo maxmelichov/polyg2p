@@ -381,7 +381,7 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 | Serbian | `sr` | **92,820** | 44,178 | 869 |  | 18,351 |
 | Macedonian | `mk` | **139,030** | 45,376 | 1,436 |  |  |
 | Bulgarian | `bg` | **107,370** | 44,527 | 1,604 |  |  |
-| Lithuanian | `lt` | 9,480 | **51,527** | 598 |  | 10,968 |
+| Lithuanian | `lt` | 19,350 | **51,527** | 598 |  | 10,968 |
 | Latvian | `lv` | **81,210** | 37,396 | 653 |  | 13,392 |
 | Estonian | `et` | **156,250** | 54,347 | 724 |  | 19,356 |
 | Finnish | `fi` | **71,370** | 49,904 | 578 |  | 13,961 |

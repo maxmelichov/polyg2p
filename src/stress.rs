@@ -104,7 +104,7 @@ pub struct Stress {
     pub nucleus: usize,
     /// class of the stressed vowel (Lithuanian: 1 is short)
     pub class: usize,
-    /// the third output, one per letter
+    /// the third output, one per letter, false where no nucleus begins
     pub flag: Vec<bool>,
 }
 
@@ -134,9 +134,13 @@ impl StressNet {
         Some(StressNet { vocab, emb, enc, out, d, max_len })
     }
 
-    /// `nuclei`: position of the first letter of each nucleus.
+    /// `nuclei`: position of the first letter of each nucleus, ascending.
     pub fn predict(&self, chars: &[char], nuclei: &[usize]) -> Option<Stress> {
         let l = chars.len().min(self.max_len);
+        let nuclei = &nuclei[..nuclei.partition_point(|&p| p < l)];
+        if nuclei.is_empty() {
+            return None;
+        }
         let d = self.d;
         let mut x = vec![0f32; l * d];
         for (p, ch) in chars.iter().take(l).enumerate() {
@@ -144,20 +148,21 @@ impl StressNet {
             x[p * d..(p + 1) * d].copy_from_slice(&self.emb[id * d..(id + 1) * d]);
         }
         self.enc.add_pos(&mut x, l);
-        let h = self.enc.run(x, l);
+        // one row of the output per nucleus
+        let h = self.enc.run_at(x, l, None, Some(nuclei));
         let od = self.out.out_dim();
-        let mut logits = vec![0f32; l * od];
-        self.out.apply(&h, l, &mut logits);
+        let mut logits = vec![0f32; nuclei.len() * od];
+        self.out.apply(&h, nuclei.len(), &mut logits);
         let mut best: Option<(f32, usize, usize)> = None;
-        for (k, &p) in nuclei.iter().enumerate().filter(|(_, p)| **p < l) {
-            for class in 0..2 {
-                let v = logits[p * od + class];
+        let mut flag = vec![false; chars.len()];
+        for (k, (row, &p)) in logits.chunks_exact(od).zip(nuclei).enumerate() {
+            for (class, &v) in row[..2].iter().enumerate() {
                 if best.is_none_or(|b| v > b.0) {
                     best = Some((v, k, class));
                 }
             }
+            flag[p] = row.get(2).is_some_and(|&v| v > 0.0);
         }
-        let flag = (0..chars.len()).map(|p| od > 2 && p < l && logits[p * od + 2] > 0.0).collect();
         best.map(|(_, nucleus, class)| Stress { nucleus, class, flag })
     }
 }

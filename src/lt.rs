@@ -1,4 +1,4 @@
-//! Lithuanian grapheme-to-phoneme: rules, a character-level stress tagger and the list of its exceptions.
+//! Lithuanian grapheme-to-phoneme: rules, a character-level stress tagger and a list of words.
 //!
 //! * `ą ę ė į y ų ū` are long (`aː ɛː eː iː iː uː uː`); `ai au ei eu ui ie uo` are diphthongs; `o` is `oː`, and short
 //!   (`ɔ`) in many loans, which the tagger decides.
@@ -7,8 +7,8 @@
 //! * `ch` = `x`, `h` = `ɣ`, `dž dz` = `dʒ dz`, `n` = `ŋ` before `k g`; obstruents take the voicing of the next one.
 //! * Stress is free and mobile and not written. `data/lt-stress.g2p` (`tools/train_stress.py`, trained on the LIEPA
 //!   lexicon and a stressed corpus, both CC BY 4.0, see NOTICE) finds the syllable and whether a stressed `a e` is
-//!   lengthened (nãmas `nˈaːmas`, màno `mˈanoː`); `data/lt-stress.lex` holds the words it gets wrong. An accent
-//!   written in the text wins. The pitch accent is not written.
+//!   lengthened (nãmas `nˈaːmas`, màno `mˈanoː`); `data/lt-stress.lex` holds the words it gets wrong, and
+//!   frequent ones, for which it is then not asked. An accent written in the text wins. The pitch accent is not written.
 
 use std::sync::OnceLock;
 
@@ -131,6 +131,24 @@ pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
     let t = render(&c, &nu, &a);
     apply_code(&mut a, code, &c, &nu);
     (t, render(&c, &nu, &a))
+}
+
+/// The whole stress code `w` is read by, if the tagger is asked for it: the list has it for frequent words, which then are not asked.
+pub fn full_code(w: &str) -> Option<String> {
+    let c: Vec<char> = w.chars().collect();
+    let nu = nuclei(&c);
+    let code = code(w);
+    if nu.is_empty() || settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
+        return None;
+    }
+    let mut a = tagged(&c, &nu);
+    if let Some(code) = code {
+        apply_code(&mut a, code, &c, &nu);
+    }
+    let size = |long| if long { 'l' } else { 's' };
+    let o = nu.iter().filter(|n| c[n.0] == 'o').map(|n| size(!a.short_o[n.0]));
+    let k = a.at.filter(|&k| k < 10)?;
+    Some(format!("{k}{}{}", size(a.long), o.collect::<String>()))
 }
 
 pub fn word(w: &str) -> String {
@@ -421,11 +439,15 @@ mod tests {
     #[test]
     fn settled_words_do_not_need_the_tagger() {
         let mut asked = 0;
-        for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas"] {
+        for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas", "blukštaras", "monokolis"] {
             let c: Vec<char> = w.chars().collect();
             let (nu, code) = (nuclei(&c), code(w));
             if !settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
                 asked += 1;
+                // its whole code reads it alike without the tagger
+                let mut a = Accent { at: None, long: false, short_o: vec![false; c.len()] };
+                apply_code(&mut a, &full_code(w).unwrap(), &c, &nu);
+                assert_eq!(render(&c, &nu, &a), word(w), "{w}");
                 continue;
             }
             let mut a = tagged(&c, &nu);
@@ -437,7 +459,7 @@ mod tests {
             }
             assert_eq!(render(&c, &nu, &a), word(w), "{w}");
         }
-        assert!((1..16).contains(&asked), "{asked}");
+        assert!((1..18).contains(&asked), "{asked}");
     }
 
     #[test]
