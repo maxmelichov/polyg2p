@@ -964,7 +964,7 @@ ka	speed		polyg2p	3	165290
 ka	speed		espeak-ng	3	62450	
 ka	speed		epitran	3	24014	
 ka	speed		goruut	3	761	
-hy	speed		polyg2p	3	46650	
+hy	speed		polyg2p	3	60950	
 hy	speed		espeak-ng	3	56364	
 hy	speed		goruut	3	864	
 ar	speed		polyg2p	3	480	
@@ -1026,7 +1026,7 @@ id	speed		polyg2p	3	166060
 id	speed		epitran	3	18301	
 id	speed		espeak-ng	3	49529	
 id	speed		goruut	3	1277	
-ms	speed		polyg2p	3	24330	
+ms	speed		polyg2p	3	63410	
 ms	speed		espeak-ng	3	34131	
 ms	speed		epitran	3	13246	
 ms	speed		goruut	3	1557	

@@ -186,6 +186,8 @@ pub struct Rules {
     pub numbers: Option<&'static str>,
     /// `spelling_of = az`: `[pre]` writes the word in the spelling of this language, which reads the text
     pub spelling_of: Option<&'static str>,
+    /// `shown_by = ساي تيدق`: words that show a text to be in this file's language when all its letters are also those of Arabic
+    pub shown_by: Vec<&'static str>,
     /// `reader = fa`: the reading model of this language is used, and `<code>-read.tsv` changes the words it wrote (reader.rs)
     pub reader: Option<&'static str>,
     /// `english = en-gb`: words of the English dictionary that the file does not list are read in that English, and `[english]`
@@ -829,6 +831,7 @@ impl Rules {
                                     }
                                     p.r.numbers = p.r.numbers.filter(|_| included).or(Some(v));
                                 }
+                                "shown_by" => p.r.shown_by = v.split_whitespace().collect(),
                                 "jamo" => p.r.jamo = v == "yes",
                                 "dotless_i" => p.r.dotless_i = v == "yes",
                                 "marks" if included && !p.r.marks.is_empty() => {}

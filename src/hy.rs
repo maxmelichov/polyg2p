@@ -154,8 +154,9 @@ fn respell(w: &mut Vec<char>, root: &str, by: &str) {
 /// Does the pattern (`^` start, `$` end) cover position `at` of the word?
 fn covers(w: &[char], pat: &str, at: usize) -> bool {
     let (start, end) = (pat.starts_with('^'), pat.ends_with('$'));
-    let r: Vec<char> = pat.chars().filter(|c| !matches!(c, '^' | '$')).collect();
-    (at.saturating_sub(r.len() - 1)..=at).any(|i| w.len() >= i + r.len() && w[i..i + r.len()] == r[..] && !(start && i > 0) && !(end && i + r.len() != w.len()))
+    let r = pat.trim_matches(['^', '$']);
+    let n = r.chars().count();
+    (at.saturating_sub(n - 1)..=at).any(|i| w.len() >= i + n && !(start && i > 0) && !(end && i + n != w.len()) && w[i..i + n].iter().copied().eq(r.chars()))
 }
 
 fn starts(w: &str, list: &[&str]) -> bool {
