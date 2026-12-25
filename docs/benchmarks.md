@@ -339,7 +339,7 @@ The Portuguese lexicon stores only the open or closed e and o of words the rules
 
 ## Speed
 
-Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the fastest of three to six runs, as other programs use the machine, over up to
+Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the fastest of the last three runs, as other programs use the machine, over up to
 20,000 Tatoeba sentences (the same for every system; Sinhala, Gujarati and Zulu have fewer than 200 and are left out). A system that needs more than
 5 seconds is timed on the sentences it has read by then.
 
@@ -355,16 +355,16 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 |---|---|---|---|---|---|---|
 | English | `en` | **107,380** | 20,326 | 970 | 1,292 | 204 |
 | Spanish | `es` | **135,720** | 40,028 | 1,066 | 1,732 | 12,970 |
-| Italian | `it` | **57,050** | 33,078 | 931 | 994 | 14,615 |
-| German | `de` | 20,310 | **24,598** | 1,148 | 1,601 | 6,602 |
+| Italian | `it` | **56,770** | 33,078 | 931 | 994 | 14,615 |
+| German | `de` | **25,720** | 24,598 | 1,148 | 1,601 | 6,602 |
 | French | `fr` | **92,600** | 23,469 | 1,178 | 1,321 | 5,581 |
 | Portuguese | `pt` | **80,540** | 24,031 | 942 | 1,892 | 10,383 |
 | Dutch | `nl` | **91,620** | 37,710 | 961 | 423 | 14,798 |
 | Swedish | `sv` | **158,710** | 46,164 | 1,100 | 1,400 | 16,597 |
-| Norwegian Bokmål | `nb` | 35,070 | **48,152** | 1,254 |  |  |
-| Danish | `da` | **36,400** | 9,751 | 907 |  |  |
-| Afrikaans | `af` | **63,960** | 24,969 | 1,424 |  | 17,466 |
-| Luxembourgish | `lb` | 25,800 | **68,028** | 929 | 1,876 |  |
+| Norwegian Bokmål | `nb` | **52,850** | 48,152 | 1,254 |  |  |
+| Danish | `da` | **51,540** | 9,751 | 907 |  |  |
+| Afrikaans | `af` | **79,580** | 24,969 | 1,424 |  | 17,466 |
+| Luxembourgish | `lb` | 34,810 | **68,028** | 929 | 1,876 |  |
 | Catalan | `ca` | **119,980** | 25,698 | 740 |  | 10,100 |
 | Romanian | `ro` | **113,160** | 35,529 | 1,032 |  | 12,329 |
 | Latin | `la` | **170,510** | 42,769 | 600 |  |  |
@@ -406,7 +406,7 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 | Mandarin | `zh` | **115,870** | 20,972 | 139 |  |  |
 | Cantonese | `yue` | **15,770** | 8,411 | 74 |  |  |
 | Korean | `ko` | **87,960** | 52,962 | 684 |  | 8,121 |
-| Vietnamese | `vi` | **46,910** | 26,729 | 1,169 |  | 7,877 |
+| Vietnamese | `vi` | **46,450** | 26,729 | 1,169 |  | 7,877 |
 | Indonesian | `id` | **167,610** | 49,529 | 1,277 |  | 18,301 |
 | Malay | `ms` | 25,050 | **34,131** | 1,557 |  | 13,246 |
 | Tagalog | `tl` | **122,320** |  | 755 |  | 6,287 |
