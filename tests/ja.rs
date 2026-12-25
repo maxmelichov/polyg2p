@@ -219,6 +219,7 @@ fn phrases_numbers_and_counters() {
         // 言う is spoken ユー (its dictionary pronunciation is the spelling イウ); 言った keeps i
         ("彼は何も言う気がなかった。", "ka↓ɾewa nanimo jɯː kiɡa na↓katta."),
         ("それは猫という動物だ。", "soɾewa ne↓kotojɯː doːbɯtsɯda."),
+        ("猫っていう動物", "ne↓kotte jɯː doːbɯtsɯ"),
     ];
     for (text, want) in cases {
         assert_eq!(g.phonemize(text, Lang::Ja), want, "{text}");

@@ -211,8 +211,9 @@ struct Res {
     suffix: HashMap<String, u8>,
     /// word start -> stress index from the start (stems with fixed stress)
     stem: HashMap<String, u8>,
-    /// single forms (hand-written, Hrinchenko) -> stress index from the end
-    fix: HashMap<String, u8>,
+    /// single forms -> stress index from the end: hand-written, and Hrinchenko's of 1909
+    hand: HashMap<String, u8>,
+    hrinchenko: HashMap<String, u8>,
     lex: Option<Lexicon>,
     /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
     ctx: Option<Vec<u8>>,
@@ -237,8 +238,6 @@ fn res() -> &'static Res {
     RES.get_or_init(|| {
         let suffix = load_table(SUFFIX_TSV);
         let stem = load_table(STEM_TSV);
-        let mut fix = load_table(HRINCHENKO_TSV);
-        fix.extend(load_table(HAND_TSV));
         // neither is shipped: uk_accents.lex is built by the user, uk.lex is the CC BY-SA pack
         let lex = crate::data_dir()
             .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
@@ -248,7 +247,7 @@ fn res() -> &'static Res {
             let bits = u32::from_le_bytes(b.get(..4)?.try_into().ok()?);
             (bits < 28 && b.len() == 8 + (1 << bits)).then(|| b[8..].to_vec())
         });
-        Res { suffix, stem, lex, ctx, fix }
+        Res { suffix, stem, hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
     })
 }
 
@@ -266,13 +265,19 @@ fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     if let Some(st) = listed(CLOSED) {
         return Some(st);
     }
-    if let Some(v) = r.lex.as_ref().and_then(|l| l.get(lw))
-        && let Ok(st) = v.split(',').next().unwrap_or(v).parse::<usize>()
-        && st < nv
-    {
-        return Some(st);
+    let get = |t: &HashMap<String, u8>| t.get(lw).map(|&st| st as usize).filter(|&st| st < nv);
+    let hand = || listed(COMMON).or_else(|| get(&r.hand));
+    if let Some(v) = r.lex.as_ref().and_then(|l| l.get(lw)) {
+        let all: Vec<usize> = v.split(',').filter_map(|x| x.parse().ok()).filter(|&st| st < nv).collect();
+        // of several stresses the one written by hand here; ро́бить, пла́тить he does, pays, not роби́ть, a dialect form of робити
+        let ending = ["ить", "иться"].iter().position(|e| lw.ends_with(e)).filter(|e| all.first() == Some(e));
+        let verb = |st: &&usize| ending.is_some_and(|e| **st == e + 1);
+        let own = if all.len() > 1 { hand() } else { None };
+        if let Some(&st) = all.iter().find(|&&st| Some(st) == own).or_else(|| all.iter().find(verb)).or(all.first()) {
+            return Some(st);
+        }
     }
-    listed(COMMON).or_else(|| r.fix.get(lw).map(|&st| st as usize).filter(|&st| st < nv))
+    hand().or_else(|| get(&r.hrinchenko))
 }
 
 /// Stress as vowel index from the end for a word with `nv` vowel letters.

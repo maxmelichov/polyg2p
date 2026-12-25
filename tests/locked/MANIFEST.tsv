@@ -115,3 +115,6 @@ bdfd7c0b833578114eb53290d65f673a32a8dc097266236c5d470b125748eeb5	tests/am_cases.
 c67b5f1dcc09534d6f031f345bdea3a680993e05912ebb0f2512f3a57f247bed	tests/left_alone.tsv	unit	2026-12-25	names, e-mail, spelled acronyms, voiced z of Italian
 4a718e5d6bd56aaa0bf782e012b642b08f48e95e4a41db8b23d003db6ed4f6ea	tests/left_alone.tsv	unit	2026-12-25	readings corrected after the review
 16f9701cf73ca8f233f24114b21ff625dd2b4685f09cbd2fc1810a4609d85b5c	tests/left_alone.tsv	unit	2026-12-25	readings corrected after the second look
+608144455884aadc305b22f00b59d6e4a902ad08f4259071fbeff0bc92dd0b09	tests/left_alone.tsv	unit	2026-12-25	seven more readings; one of them corrected
+f4765168f8c7234204bbc3ed43cdee989eb78a7450d87a934c1e4cadbccded7f	tests/hetero_fixture.tsv	unit	2026-12-25	in seguito is the noun
+8b95f99a1dea7c2a0cd5cbbfdca786a82f1e2d1aca2d723478817671714ad1d5	tests/left_alone.tsv	unit	2026-12-25	one more Ukrainian form

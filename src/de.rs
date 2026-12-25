@@ -88,7 +88,12 @@ impl German {
         if let Ok(k) = OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
             return Some(OVERRIDE[k].1.to_string());
         }
-        let p = l.get(w).or_else(|| l.get(&capitalize(&lw))).or_else(|| l.get(&lw))?;
+        let all = l.get_all(w).or_else(|| l.get_all(&capitalize(&lw))).or_else(|| l.get_all(&lw))?;
+        let mut p = all.split('\t').next()?;
+        // of two stresses the one on the stem in an inseparable verb: übersetzt, unterhalten
+        if all.contains('\t') && inseparable(&lw, false, &|x| l.contains(x)).is_some() {
+            p = all.split('\t').find(|q| place(q) != Some(0)).unwrap_or(p);
+        }
         // the lexicon marks level stress on some compounds (deshalb, irgendwie):
         // keep the first primary, the rest become secondary
         if p.matches('ˈ').count() > 1 {

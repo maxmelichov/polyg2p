@@ -333,6 +333,10 @@ impl Njd {
     pub fn set_iu_pronunciation(&mut self) {
         let mut n = self.head;
         while let Some(i) = n {
+            // なっていう感じ: the dictionary has an adjective いう (= いい) that wins before a noun
+            if self.nodes[i].pos() == "形容詞" && self.nodes[i].string() == "いう" {
+                self.load(i, "いう,動詞,自立,*,*,五段・ワ行促音便,基本形,いう,イウ,イウ,0/2,*");
+            }
             let node = &mut self.nodes[i];
             if node.pos() == "動詞" && matches!(node.orig(), "言う" | "いう" | "云う") {
                 if let Some(rest) = node.pron().strip_prefix("イウ") {

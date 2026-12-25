@@ -1902,6 +1902,14 @@ impl Italian {
 pub fn join(outs: &mut [crate::Out]) {
     const AVERE: &[&str] = &["ho", "hai", "ha", "abbiamo", "avete", "hanno", "avevo", "avevi", "aveva", "avevamo", "avevate", "avevano", "abbia", "abbiano", "avrà", "avranno", "avrebbe", "avrebbero", "avere", "aver", "avendo", "avesse", "avessero"];
     for i in 1..outs.len() {
+        // in seguito, il seguito: the noun; averci seguito, è seguito: the participle
+        if outs[i].src == "seguito" {
+            match outs[i - 1].src.as_str() {
+                "in" | "di" | "a" | "al" | "il" | "un" | "del" | "nel" | "dal" => outs[i].ph = "sˈɛɡwito".into(),
+                x if x.starts_with("aver") || matches!(x, "avendo" | "è" | "era" | "stato") => outs[i].ph = "seɡwˈito".into(),
+                _ => {}
+            }
+        }
         if outs[i].src != "subito" || !AVERE.contains(&outs[i - 1].src.as_str()) {
             continue;
         }

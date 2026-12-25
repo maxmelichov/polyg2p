@@ -193,7 +193,7 @@ pub fn word(w: &str) -> String {
     if !clitic {
         if let Some(l) = &r.lex {
             if let Some(v) = l.get(&plain) {
-                return v.split('\t').next().unwrap_or(v).to_string();
+                return ol_glide(&c, v.split('\t').next().unwrap_or(v));
             }
         }
     }
@@ -253,6 +253,25 @@ fn old_syllabic_l(c: &[char], i: usize) -> bool {
     !from.starts_with("molka") && OL_ROOTS.iter().any(|r| from.starts_with(r)) || jabolk.starts_with("jabolk") || jabolk.starts_with("jabolč")
 }
 
+/// A reading of the lexicon, which writes the l of dolg, poln, volk as it is spelled, with the glide.
+fn ol_glide(c: &[char], ipa: &str) -> String {
+    if !(0..c.len()).any(|i| c[i] == 'l' && old_syllabic_l(c, i)) {
+        return ipa.to_string();
+    }
+    let mut out = String::new();
+    let mut rest = ipa;
+    while let Some(at) = rest.find('l') {
+        let (head, tail) = (&rest[..at], &rest[at + 1..]);
+        let before_consonant = !tail.starts_with(['a', 'ɛ', 'e', 'i', 'ɔ', 'o', 'u', 'ə', 'j', 'ˈ']) && !tail.is_empty();
+        match head.strip_suffix("ɔː").map(|h| (h, "oːu̯")).or_else(|| head.strip_suffix('ɔ').map(|h| (h, "ɔu̯"))) {
+            Some((h, glide)) if before_consonant => out.extend([h, glide]),
+            _ => out.extend([head, "l"]),
+        }
+        rest = tail;
+    }
+    out + rest
+}
+
 fn final_l_glide(c: &[char]) -> bool {
     let n = c.len();
     if n < 2 || !(is_v(c[n - 2]) || syllabic_r(c, n - 2)) || c[n - 2] == 'u' {
@@ -290,7 +309,8 @@ fn fleeting_e(c: &[char], i: usize) -> bool {
     let w: String = c.iter().collect();
     match (&w[w.len() - c[i..].iter().map(|x| x.len_utf8()).sum::<usize>()..], c[i.max(1) - 1]) {
         _ if c.len() == 3 => matches!(w.as_str(), "sem" | "pes" | "ves"),
-        _ if w == "mesec" => false,
+        _ if matches!(w.as_str(), "mesec" | "človek") => false,
+        _ if matches!(w.as_str(), "danes" | "sedem" | "osem") => true,
         ("ec" | "ek", _) | ("em", 'z') | ("ev", 't') => true,
         ("en", b) => matches!(b, 'b' | 'd' | 'l' | 'p' | 'r' | 's' | 't' | 'v' | 'z' | 'č'),
         ("er", b) => matches!(b, 'b' | 'd' | 't'),
