@@ -1,0 +1,593 @@
+// Malay in Arabic letters (Jawi). Letters from en.wikipedia.org/wiki/Jawi_script; the vowels that are not written from the spelling guide
+// of 1986 (Pedoman Umum Ejaan Jawi Bahasa Melayu): the schwa inside a word, a in the last closed syllable and after a last ک ݢ.
+// The words are respelled in Latin letters and read by ms. و is u or o and ي is i or e: u and i unless a rule or the list below knows better.
+name = Malay (Arabic)
+alias = msa-arab zsm-arab zlm-arab
+script = Arab
+status = indicative
+spelling_of = ms
+// (common words that no Arabic text has)
+shown_by = ساي تيدق اداله اداكه سوده بوكن ددالم دالم مريك بوسوق سكوله
+
+[text]
+، > ,
+⹁ > ,
+؛ > ;
+؟ > \?
+
+[classes]
+C = b t s j c h x d z r ʃ ɣ p f k q g l m n ŋ ɲ v ʔ w y
+V = a i u e o
+A = ا و ي
+// first consonants whose closed syllable has a before a nasal: landak, kantor, ganjil (menteri, pencil, sembunyi have e)
+L = l k j r d g h f x ʔ c
+
+[pre]
+[ـًٌٍَُِّْ] > 0
+// other codes of the same letters
+[كڪ] > ک
+[ڬگ] > ݢ
+[یې] > ي
+[ۀەہ] > ه
+پ > ڤ
+[آأإ] > ا / #_
+آ > ا
+// frequent words with vowels that the rules cannot know, alone
+ساي > saya / #_#
+اين > ini / #_#
+دري > dari / #_#
+کيت > kita / #_#
+اد > ada / #_#
+مان > mana / #_#
+ايت > itu / #_#
+دي > dia / #_#
+کڤد > kepada / #_#
+اي > ia / #_#
+اياله > ialah / #_#
+درڤد > daripada / #_#
+سڤرتي > seper·ti / #_#
+تياد > tiada / #_#
+کات > kata / #_#
+برکات > ber·kata / #_#
+ماس > masa / #_#
+سماس > semasa / #_#
+دنيا > dunia / #_#
+ميمڠ > memaŋ / #_#
+برسام > ber·sama / #_#
+ببراڤ > beberapa / #_#
+کناڤ > kenapa / #_#
+مڠاڤ > meŋapa / #_#
+لام > lama / #_#
+اوليه > oleh / #_#
+اوله > oleh / #_#
+جک > jika / #_#
+جيک > jika / #_#
+ڤرتام > per·tama / #_#
+اوتام > utama / #_#
+مسئله > masalah / #_#
+ڤرمڤوان > perem·puan / #_#
+ايه > ayah / #_#
+ايم > ayam / #_#
+اير > air / #_#
+وقتو > wak·tu / #_#
+سهيڠݢ > sehiŋ·ga / #_#
+براڤ > berapa / #_#
+ممڤو > mam·pu / #_#
+اول > awal / #_#
+رعيت > rak·yat / #_#
+فيلم > filem / #_#
+راج > raja / #_#
+براد > berada / #_#
+دکت > dekat / #_#
+دڤن > depan / #_#
+دمي > demi / #_#
+دڠکي > deŋ·ki / #_#
+دندا > den·da / #_#
+دبو > debu / #_#
+سهاج > sahaja / #_#
+سان > sana / #_#
+دسان > di sana / #_#
+دسيني > di sini / #_#
+ليم > lima / #_#
+انم > enam / #_#
+کأنم > keenam / #_#
+ياءيت > iaitu / #_#
+يايت > iaitu / #_#
+قوم > kaum / #_#
+مک > maka / #_#
+امڤت > em·pat / #_#
+باڤ > bapa / #_#
+امس > emas / #_#
+امق > emaq / #_#
+سموݢ > semoga / #_#
+ڠکاو > eŋ·kau / #_#
+اڠکاو > eŋ·kau / #_#
+جوم > jom / #_#
+سوڤاي > supaya / #_#
+کاي > kaya / #_#
+جاي > jaya / #_#
+برجاي > ber·jaya / #_#
+راي > raya / #_#
+ݢاي > gaya / #_#
+داي > daya / #_#
+اتارا > utara / #_#
+اوتار > utara / #_#
+رمبت > ram·but / #_#
+نبي > nabi / #_#
+صفة > sifat / #_#
+باݢايمان > bagaimana / #_#
+سباݢايمان > sebagaimana / #_#
+سوڠي > suŋai / #_#
+علمو > il·mu / #_#
+عمور > umur / #_#
+امام > imam / #_#
+بايي > bayi / #_#
+نصيب > nasib / #_#
+يقين > yakin / #_#
+ڤرتي > par·ti / #_#
+کتيک > ketika / #_#
+اڤ > apa / #_#
+بهاس > bahasa / #_#
+سوات > suatu / #_#
+دو > dua / #_#
+سمو > semua / #_#
+ميريک > mereka / #_#
+مريک > mereka / #_#
+مستي > mes·ti / #_#
+ممهمي > memahami / #_#
+رحم > rahim / #_#
+اعلان > ik·lan / #_#
+اشارت > iʃarat / #_#
+رات > rata / #_#
+موت > maut / #_#
+کوس > kos / #_#
+تيه > teh / #_#
+بوم > bom / #_#
+کيم > kem / #_#
+س > se / #_#
+تمت > tamat / #_#
+تڠݢ > taŋ·ga / #_#
+لاين > lain / #_#
+ڤلاوت > pelaut / #_#
+بڠکاي > baŋ·kai / #_#
+مچ > mac· / #_#
+برأݢام > beragama / #_#
+کأݢاماءن > keagamaan / #_#
+دوکتور > dok·tor / #_#
+توڤي > topi / #_#
+کوڤي > kopi / #_#
+قدر > kadar / #_#
+کورونا > korona / #_#
+کريتا > kereta / #_#
+کڤال > kepala / #_#
+ريسو > risau / #_#
+سياڤ > siapa / #_#
+بڠک > ban·q / #_#
+باڠک > ban·q / #_#
+مندي > man·di / #_#
+لاوت > laut / #_#
+د > di / #_#
+ک > ke / #_#
+سام > sama / #_#
+نام > nama / #_#
+جاوه > jauh / #_#
+مأنسي > manusia / #_#
+مليسيا > malay·sia / #_#
+جمعة > jumaat / #_#
+اثنين > is·nin / #_#
+ثلاث > selasa / #_#
+خميس > k·hamis / #_#
+سبتو > sab·tu / #_#
+مات > mata / #_#
+لاکي > lelaki / #_#
+اسلام > is·lam / #_#
+إسلام > is·lam / #_#
+قرءان > kuran / #_#
+تنڤا > tan·pa / #_#
+تنڤ > tan·pa / #_#
+انيله > inilah / #_#
+دهولو > dahulu / #_#
+دهولوڽ > dahuluɲa / #_#
+ڤدڽ > padaɲa / #_#
+دمانکه > dimanakah / #_#
+براڤکه > berapakah / #_#
+باڤڽ > bapaɲa / #_#
+مراس > merasa / #_#
+سبله > sebelah / #_#
+راس > rasa / #_#
+دمان > dimana / #_#
+کتاب > kitab / #_#
+کواس > kuasa / #_#
+ڤميمڤين > pemim·pin / #_#
+حديث > hadis / #_#
+درجه > dar·jah / #_#
+دعاء > doa / #_#
+هلو > halo / #_#
+مستحيل > mus·tahil / #_#
+خصوص > xusus / #_#
+ݢيڠ > geŋ / #_#
+ميل > mel / #_#
+جوهن > johan / #_#
+کيمڤين > kem·pen / #_#
+ملائکة > malaikat / #_#
+برارتي > berer·ti / #_#
+مڠرتي > meŋer·ti / #_#
+ڤڠرتين > peŋer·tian / #_#
+سکيتيک > seketika / #_#
+ماءنسي > manusia / #_#
+انچيق > en·ciq / #_#
+بيݢ > beg· / #_#
+کيک > keq / #_#
+عين > ain / #_#
+اون > awan / #_#
+اڠݢن > eŋ·gan / #_#
+ميت > mayat / #_#
+سين > sen / #_#
+زون > zon / #_#
+اسيت > aset / #_#
+لوڠ > loŋ / #_#
+لمبو > lem·bu / #_#
+رنچان > ren·cana / #_#
+بنچان > ben·cana / #_#
+ڤردان > per·dana / #_#
+ترڽات > ter·ɲata / #_#
+اڠکاس > aŋ·kasa / #_#
+ليسين > lesen / #_#
+ميتر > meter / #_#
+ستله > setelah / #_#
+اينچق > en·ciq / #_#
+بربݢاي > ber·bagai / #_#
+ڤاد > pada / #_#
+ڤد > pada / #_#
+کارن > kerana / #_#
+کران > kerana / #_#
+سڠت > saŋat / #_#
+کمبالي > kem·bali / #_#
+هندق > hen·daq / #_#
+// and also inside longer words
+سکوله > sekolah
+تولوڠ > toloŋ
+تيڠوق > teŋoq
+بودوه > bodoh
+تيليفون > telefon
+ايسوق > esoq
+نݢري > negeri
+بهاݢين > bahagian
+بهاݢي > bahagi
+مڠالم > meŋalam
+فهم > faham
+برايکن > berikan
+دبري > diberi
+ممبري > mem·beri
+عوام > awam
+حرمت > hor·mat
+مرديک > mer·deka
+لمبوت > lem·but
+دندم > den·dam
+تولق > tolaq
+بوسن > bosan
+حکوم > hukum
+حرام > haram
+جدوال > jadual
+سلطان > sul·tan
+ڤلسو > pal·su
+شيطان > ʃaitan
+ريستورن > res·toran
+سلساي > selesai
+سلاساي > selesai
+چوکلت > cok·lat
+دوسا > dosa
+سورة > surah
+عموم > umum
+خبر > xabar
+لومڤت > lom·pat
+ݢرق > geraq
+ڤرينسيڤ > p·rin·sip
+ڤروفيسور > p·rofesor
+ميسين > mesin
+ڤرليمن > par·limen
+ڤرلمين > par·limen
+تيمڤوه > tem·poh
+چوميل > comel
+ستيسين > s·tesen
+ڤوليس > polis
+ۏيديو > video
+هيدوڤ > hidup
+اݢام > agama
+داءير > daera
+نومبور > nom·bor
+سوءال > soal
+بيذا > beza
+تندا > tan·da
+ڤريسيدن > p·residen
+لاکون > lakon
+سيستم > sis·tem
+سلامت > selamat
+ڤوکوق > pokoq
+هرݢ > har·ga
+اوسها > usaha
+ڤنجڠ > pan·jaŋ
+بيبس > bebas
+تينڠ > tenaŋ
+تنڠ > tenaŋ
+ڤورنا > pur·na
+ورنا > war·na
+چالون > calon
+هيبت > hebat
+ڤندڠر > pen·deŋar
+ڤندڠ > pan·daŋ
+ڤوليتيک > politiq
+چونتوه > con·toh
+بڠسا > baŋ·sa
+ڤنداي > pan·dai
+هوسڤيتل > hos·pital
+اڠݢوتا > aŋ·gota
+لوکاسي > lokasi
+سيريوس > serius
+اوتق > otaq
+ڤڠݢيل > paŋ·gil
+سڠݢوڤ > saŋ·gup
+اينترنيت > in·ter·net
+حيوان > haiwan
+کوسوڠ > kosoŋ
+جواڤن > jawapan
+کهوين > kah·win
+ڤينديق > pen·deq
+ورݢ > war·ga
+ڤنتاي > pan·tai
+سرونوق > seronoq
+موزيک > muziq
+سومبر > sum·ber
+ݢمبيرا > gem·bira
+ڤروݢرم > p·rog·ram
+هرتا > har·ta
+صبر > sabar
+ميجا > meja
+جينرل > jeneral
+اورڠ > oraŋ
+بڠکڠ > baŋ·kaŋ
+سمبه > sem·bah
+دأيره > daerah
+دائره > daerah
+مسکيڤون > mes·kipun
+سماکين > semakin
+کمنترين > kemen·terian
+باڠون > baŋun
+بڠون > baŋun
+ماشارکت > maʃarakat
+بلاڠ > belaŋ
+کبايقن > kebaikan
+بندر > ban·dar
+مسلم > mus·lim
+ڤلباݢاي > pel·bagai
+سأورڠ > seoraŋ
+بولا > bola
+هنتي > hen·ti
+معنا > mak·na
+سهاروس > seharus
+بڠکيت > baŋ·kit
+براوبه > berubah
+هنتر > han·tar
+سبنتر > seben·tar
+چندرامات > cen·deramata
+اميريکا > amerika
+امريکا > amerika
+ننتي > nan·ti
+کمبر > kem·bar
+نونتون > non·ton
+سرنده > seren·dah
+رنده > ren·dah
+بيجقسان > bijak·sana
+لنچوڠ > lan·coŋ
+سمڤه > sam·pah
+هدڤن > hadapan
+دميکين > demikian
+صبوح > subuh
+ڤسنن > pesanan
+بلاکڠ > belakaŋ
+دوکچيتا > dukacita
+سوهور > sohor
+سباليق > sebaliq
+بارڠکالي > baraŋ·kali
+کونسڤيراسي > kon·s·pirasi
+حقيقت > hakikat
+تينيس > tenis
+صحابت > sahabat
+تندس > tan·das
+نولوڠ > noloŋ
+تڠکڤ > taŋ·kap
+ترجمه > ter·jemah
+ڤنوه > penuh
+انيه > aneh
+انجين > en·jin
+اينجين > en·jin
+جابت > jabat
+ڤندميک > pan·demiq
+انيمي > anime
+سمڤاي > sam·pai
+محمد > muham·mad
+تلهڤون > telefon
+کبڽقکن > kebaɲak·kan
+کباڽقن > kebaɲakan
+سدميکين > sedemikian
+ليفتنن > lef·tenan
+اينق > enaq
+ݢرقن > gerakan
+سواستا > s·was·ta
+جاوتنکواس > jawatan·kuasa
+ڤروتوکول > p·rotokol
+سترات > s·t·rat
+کاريا > kar·ya
+ڤرمات > per·mata
+حروف > huruf
+قاعده > kaedah
+سمبوڠ > sam·buŋ
+اوبت > ubat
+نمڤق > nam·paq
+بوليه > boleh
+بوله > boleh
+بوکن > bukan
+چهاي > cahaya
+بهاي > bahaya
+بوداي > budaya
+ڤرچاي > per·caya
+مسجد > mas·jid
+فکتا > fak·ta
+محکمه > mah·kamah
+تڠݢوڠ > taŋ·guŋ
+ڤرمايسوري > per·maisuri
+ڤيڠسن > peŋ·san
+تيمبوق > tem·boq
+قبور > kubur
+بڠست > baŋ·sat
+واجب > wajib
+چمبورو > cem·buru
+ڤيستول > pis·tol
+دولر > dolar
+لوݢم > logam
+نصيحة > nasihat
+سيکشن > sek·ʃen
+فيشن > feʃen
+اوکسيݢن > ok·sigen
+اݢينسي > agen·si
+ايدينتيتي > iden·titi
+بدمينتون > bad·min·ton
+ستاديوم > s·tadium
+سيوا > sewa
+کيجو > keju
+تربڠ > ter·baŋ
+ايندونيسيا > in·donesia
+ڤيندا > pin·da
+تمبه > tam·bah
+جواب > jawab
+ڤروجيک > p·rojeq
+ݢرجا > gereja
+ݢريجا > gereja
+مخلوق > max·luq
+کڤتن > kap·ten
+سوسيال > sosial
+ليوات > lewat
+ريسيکو > risiko
+سوکوڠ > sokoŋ
+ڽوکوڠ > ɲokoŋ
+نينيق > neneq
+کريتاڤي > keretapi
+بنديرا > ben·dera
+ايکور > ekor
+کومونيکاسي > komunikasi
+کوڠسي > koŋ·si
+کوتق > kotaq
+استاذ > us·taz
+موڽيت > moɲet
+کولم > kolam
+لڠکڤ > leŋ·kap
+ݢوريڠ > goreŋ
+ايموسي > emosi
+ديسا > desa
+سيمبول > sim·bol
+رودا > roda
+بوتول > botol
+روکوق > rokoq
+ݢلومبڠ > gelom·baŋ
+ليهير > leher
+ريلا > rela
+انسان > in·san
+ايستيميوا > is·timewa
+کرجا > ker·ja
+مڠسا > maŋ·sa
+مشارکت > maʃarakat
+ڤيستا > pes·ta
+تورون > turun
+انتارا > an·tara
+چينتا > cin·ta
+سنديري > sen·diri
+بنتوق > ben·tuq
+کوتا > kota
+ايلوق > eloq
+بيسوق > besoq
+روسق > rosaq
+ڤوهون > pohon
+کوتور > kotor
+سوڤن > sopan
+بوهوڠ > bohoŋ
+روتي > roti
+موتور > motor
+راديو > radio
+فوتو > foto
+ايکونومي > ekonomi
+ڤروسيس > p·roses
+تيکنولوݢي > tek·nologi
+// consonants
+ب > b
+[تط] > t
+[ثسص] > s
+ج > j
+چ > c
+[حه] > h
+خ > x
+[دض] > d
+[ذزظ] > z
+ر > r
+ش > ʃ
+غ > ɣ
+ڠ > ŋ
+ڤ > p
+ف > f
+ق > q
+ک > k
+ݢ > g
+ل > l
+م > m
+ن > n
+ڽ > ɲ
+ۏ > v
+ع > ʔ
+ʔ > a / #_{C}
+ة > t
+ى > e
+// و and ي as consonants; a vowel after a hamza is no diphthong
+أ > ia / #d_{C}
+أ > ea / {C}_{C}
+أ > e / {C}_
+[ءئؤأٴ] > ʼ
+و > w / #_ | ا_[اي] | ي_ا
+ي > y / #_ | ا_[او] | و_ا
+او > u / #_{C}
+اي > i / #_{C}
+اي > aia / ({A}|{C}){C}_n#
+او > awa / {C}_{C}# | {C}_{C}n#
+اي > aya / {C}_{C}
+ي > ia / #[pk]{C}{*}*{C}_n# | [اوu][rlj]_n#
+وي > oi / _#
+يو > io / _[mnk](#|{C})
+ا > a
+و > u
+ي > i
+// the vowels that are not written: at the end of a word, before an ending, in the first syllable, inside
+0 > a / [gɲc]_# | [aueo]k_# | {C}k_#
+0 > a / {C}_{C}# | ʼ_{C}#
+0 > a / {C}_{C}(kan|ɲa|kah|lah|ku|mu)#
+0 > i / #d_[bdhkmprtlsjcg]
+0 > e / #k_h
+0 > e / #k_ʔ{V}
+0 > a / #{C}_[hʔ] | #[pmhwn]_s{C} | #[hw]_r{C}
+0 > a / #{L}_[nmŋ]{C}
+0 > e / #{C}_{C}
+0 > a / #[btp]er{C}_[mnŋ]{C}
+0 > e / #memp_r | #dip_r
+0 > a / #{C}[ei]{C}_(m[bp]|n[tdjcs]|ŋ[gkq]){V}
+0 > e / #{C}em_~[bpfv]{C}{V} | #{C}en_~[tdjcszʃk]{C}{V} | #{C}eŋ_~[gkqhxs]{C}{V} | #{C}eɲ_{C}{V}
+0 > a / {C}{C}_{C}an# | {V}[bcdfghjklpqrstvwyzxʃɲ]_~k{C}an# | {V}n_~[tdjcsk]{C}an# | {V}m_~[bpk]{C}an# | {V}ŋ_~[gks]{C}an#
+0 > e / #{C}e[btdkgpjclfz]_{C}{V} | #{C}es_[lmnbg]{V}
+0 > e / {V}{C}{C}_{C}{V}
+0 > e / {V}t_~[ɲkl]{C}{V}
+// to the letters of the Latin spelling
+[ʼ·] > 0
+ʔ > k / _{C} | _#
+ʔ > 0
+q > k
+ʃ > sy
+ɣ > gh
+x > kh
+ŋ > ng
+ɲ > ny

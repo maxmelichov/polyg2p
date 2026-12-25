@@ -1012,6 +1012,7 @@ mrh			alphabet	tone~	1		value of y, tones	source
 mrj			alphabet	stress~	2		a list of exceptions to the stress rule	source
 mro			alphabet	tone	3		a word list with tone	source
 ms	Malay	Latn	alphabet	schwa, stress=	3	rules with stress and word list	e or ə where Malay differs from Indonesian	file
+ms-arab			abjad	short vowels, vowel quality, stress=	3		a longer list of words with their Latin spelling	source
 msb			alphabet	stress~, glottal stop	3		a word list with the glottal stop	source
 msc			alphabet	tone	3		a word list with tone	source
 msk			alphabet	glottal stop, short vowels, stress	3		a word list with the glottal stop and the short vowels	source

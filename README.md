@@ -3,7 +3,7 @@
 Grapheme-to-phoneme conversion for TTS in more than 1,600 languages, varieties and scripts, written in Rust.
 It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
 On the Wiktionary word lists used while its rules were written, it scores higher than espeak-ng in 56 of the 58 built-in languages with a
-comparable score and the same in Finnish and Esperanto ([table and limits](#accuracy-and-speed)); on single Persian words espeak-ng is ahead. On one core it is faster in 48 of the 57 languages timed, up to 8 times, and level in Punjabi. Apache-2.0, with no espeak code or data.
+comparable score and the same in Finnish and Esperanto ([table and limits](#accuracy-and-speed)); on single Persian words espeak-ng is ahead. On one core it is faster in 50 of the 57 languages timed, up to 8 times, and level in Punjabi. Apache-2.0, with no espeak code or data.
 
 ```python
 from polyg2p import Phonemizer
@@ -111,9 +111,9 @@ of writing it has (alphabet, abjad, abugida, syllabary, characters) and how much
 
 **Built in.** 75 languages have their own Rust module. The [table](#accuracy-and-speed) scores 64 of them.
 
-**Rule files.** 1645 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
+**Rule files.** 1646 more languages and scripts are plain-text files in `data/rules/` that anyone can read and correct
 ([format](docs/rule-files.md)). [docs/languages.md](docs/languages.md) lists every one with its score: 187 are measured on at
-least 50 test words, 234 have only a small or mixed reference, and 1224 have none, so nobody has checked them.
+least 50 test words, 235 have only a small or mixed reference, and 1224 have none, so nobody has checked them.
 
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](docs/results/ja.md) `ja`,
 [Thai](docs/results/th.md) `th`, [Lao](docs/results/lo.md) `lo`, [Burmese](docs/results/my.md) `my`, [Khmer](docs/results/km.md) `km`,
@@ -172,7 +172,7 @@ the system does not read the language, or that there is no list or text for it.
 <tr><td><a href="docs/results/uz.md">Uzbek</a></td><td><code>uz</code></td><td align="right">330</td><td align="right"><b>95.2</b></td><td align="right">39.1</td><td align="right">43.9</td><td align="right"></td><td align="right"><b>95.2</b></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>97k</b></td><td align="right">52k</td><td align="right">0.6k</td><td align="right"></td><td align="right">25k</td></tr>
 <tr><td><a href="docs/results/mn.md">Mongolian</a></td><td><code>mn</code></td><td align="right">3,528</td><td align="right"><b>91.6</b></td><td align="right"></td><td align="right">65.1</td><td align="right"></td><td align="right">85.8</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>31k</b></td><td align="right"></td><td align="right">0.7k</td><td align="right"></td><td align="right">18k</td></tr>
 <tr><td><a href="docs/results/ka.md">Georgian</a></td><td><code>ka</code></td><td align="right">20,865</td><td align="right"><b>99.9</b></td><td align="right">86.9</td><td align="right">96.7</td><td align="right"></td><td align="right">4.8</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>165k</b></td><td align="right">62k</td><td align="right">0.8k</td><td align="right"></td><td align="right">24k</td></tr>
-<tr><td><a href="docs/results/hy.md">Armenian</a></td><td><code>hy</code></td><td align="right">17,736</td><td align="right"><b>95.6</b></td><td align="right">82.1</td><td align="right">9.3</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right">47k</td><td align="right"><b>56k</b></td><td align="right">0.9k</td><td align="right"></td><td align="right"></td></tr>
+<tr><td><a href="docs/results/hy.md">Armenian</a></td><td><code>hy</code></td><td align="right">17,736</td><td align="right"><b>95.6</b></td><td align="right">82.1</td><td align="right">9.3</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>61k</b></td><td align="right">56k</td><td align="right">0.9k</td><td align="right"></td><td align="right"></td></tr>
 <tr><td><a href="docs/arabic.md">Arabic (MSA)</a></td><td><code>ar</code></td><td align="right">14,272</td><td align="right"><b>77.5</b></td><td align="right">42.4</td><td align="right">10.4</td><td align="right">45.9</td><td align="right">4.8</td><td align="right"><b>94.3</b></td><td align="right">73.3</td><td align="right">33.4</td><td align="right">66.3</td><td align="right">19.3</td><td align="right">0.5k</td><td align="right"><b>47k</b></td><td align="right">0.9k</td><td align="right">0.1k</td><td align="right">25k</td></tr>
 <tr><td><a href="docs/results/hi.md">Hindi</a></td><td><code>hi</code></td><td align="right">30,377</td><td align="right"><b>94.2</b></td><td align="right">73.6</td><td align="right">27.7</td><td align="right"></td><td align="right">58.1</td><td align="right"><b>98.3</b></td><td align="right">93.3</td><td align="right">47.5</td><td align="right"></td><td align="right">74.1</td><td align="right"><b>144k</b></td><td align="right">45k</td><td align="right">1.2k</td><td align="right"></td><td align="right">13k</td></tr>
 <tr><td><a href="docs/results/mr.md">Marathi</a></td><td><code>mr</code></td><td align="right">4,268</td><td align="right"><b>95.5</b></td><td align="right">69.1</td><td align="right">30.2</td><td align="right"></td><td align="right">59.3</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>183k</b></td><td align="right">46k</td><td align="right">1.1k</td><td align="right"></td><td align="right">13k</td></tr>
@@ -190,7 +190,7 @@ the system does not read the language, or that there is no list or text for it.
 <tr><td><a href="docs/results/ko.md">Korean</a></td><td><code>ko</code></td><td align="right">30,421</td><td align="right"><b>96.0</b></td><td align="right">59.1</td><td align="right">67.3</td><td align="right"></td><td align="right">80.9</td><td align="right"><b>99.3</b></td><td align="right">88.2</td><td align="right">61.2</td><td align="right"></td><td align="right">93.8</td><td align="right"><b>95k</b></td><td align="right">53k</td><td align="right">0.7k</td><td align="right"></td><td align="right">8.1k</td></tr>
 <tr><td><a href="docs/results/vi.md">Vietnamese</a></td><td><code>vi</code></td><td align="right">5,954</td><td align="right"><b>96.6</b></td><td align="right">72.7</td><td align="right">21.1</td><td align="right"></td><td align="right">0.0</td><td align="right"><b>99.9</b></td><td align="right">74.5</td><td align="right">17.6</td><td align="right"></td><td align="right">0.0</td><td align="right"><b>47k</b></td><td align="right">27k</td><td align="right">1.2k</td><td align="right"></td><td align="right">7.9k</td></tr>
 <tr><td><a href="docs/results/id.md">Indonesian</a></td><td><code>id</code></td><td align="right">17,967</td><td align="right"><b>91.6</b></td><td align="right">78.8</td><td align="right">65.4</td><td align="right"></td><td align="right">68.3</td><td align="right"><b>99.6</b></td><td align="right">88.4</td><td align="right">72.1</td><td align="right"></td><td align="right">87.4</td><td align="right"><b>166k</b></td><td align="right">50k</td><td align="right">1.3k</td><td align="right"></td><td align="right">18k</td></tr>
-<tr><td><a href="docs/results/ms.md">Malay</a></td><td><code>ms</code></td><td align="right">4,887</td><td align="right"><b>91.3</b></td><td align="right">78.7</td><td align="right">54.9</td><td align="right"></td><td align="right">61.5</td><td align="right"><b>98.5</b></td><td align="right">95.5</td><td align="right">68.6</td><td align="right"></td><td align="right">75.3</td><td align="right">24k</td><td align="right"><b>34k</b></td><td align="right">1.6k</td><td align="right"></td><td align="right">13k</td></tr>
+<tr><td><a href="docs/results/ms.md">Malay</a></td><td><code>ms</code></td><td align="right">4,887</td><td align="right"><b>91.3</b></td><td align="right">78.7</td><td align="right">54.9</td><td align="right"></td><td align="right">61.5</td><td align="right"><b>98.5</b></td><td align="right">95.5</td><td align="right">68.6</td><td align="right"></td><td align="right">75.3</td><td align="right"><b>63k</b></td><td align="right">34k</td><td align="right">1.6k</td><td align="right"></td><td align="right">13k</td></tr>
 <tr><td><a href="docs/results/tl.md">Tagalog</a></td><td><code>tl</code></td><td align="right">25,861</td><td align="right"><b>94.3</b></td><td align="right"></td><td align="right">62.1</td><td align="right"></td><td align="right">83.6</td><td align="right"><b>99.2</b></td><td align="right"></td><td align="right">81.9</td><td align="right"></td><td align="right">89.5</td><td align="right"><b>120k</b></td><td align="right"></td><td align="right">0.8k</td><td align="right"></td><td align="right">6.3k</td></tr>
 <tr><td><a href="docs/results/sw.md">Swahili</a></td><td><code>sw</code></td><td align="right">307</td><td align="right">97.4</td><td align="right">96.1</td><td align="right">73.9</td><td align="right">92.5</td><td align="right"><b>98.0</b></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>148k</b></td><td align="right">42k</td><td align="right">1.1k</td><td align="right">1.5k</td><td align="right">11k</td></tr>
 <tr><td><a href="docs/results/ha.md">Hausa</a></td><td><code>ha</code></td><td align="right">1,857</td><td align="right"><b>99.1</b></td><td align="right"></td><td align="right">50.1</td><td align="right"></td><td align="right">80.0</td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"></td><td align="right"><b>161k</b></td><td align="right"></td><td align="right">0.6k</td><td align="right"></td><td align="right">13k</td></tr>
@@ -274,8 +274,8 @@ in nouns they are missing, except for the words of an optional Amharic table (be
 
 The table [above](#accuracy-and-speed) is for one core. The CLI and the batch API use all cores: 176,000 to 481,000 sentences per second on a laptop with ten, where no model runs
 ([Apple M5](docs/benchmarks.md#an-apple-m5-laptop-one-core-and-ten)). Russian, Persian, Urdu and Arabic run a neural model over the sentence and are much slower than
-espeak-ng, about 400 to 4,000 sentences per second on one core; that is far below the cost of speech synthesis. Six more languages are slower than espeak-ng,
-most of all Lithuanian, Malay and Luxembourgish; the slowest of them still reads 19,000 sentences per second.
+espeak-ng, about 400 to 4,000 sentences per second on one core; that is far below the cost of speech synthesis. Lithuanian, Luxembourgish, Slovenian and
+Kazakh are slower than espeak-ng too; the slowest of them still reads 19,000 sentences per second.
 
 On aarch64 CPUs with the dot-product extension the neural models use an int8 kernel; `POLYG2P_INT8=0` forces f32.
 
@@ -445,6 +445,10 @@ The small Italian tables compiled into the crate, `data/it_suffix.tsv` and
 statistics are generally not copyrightable. Delete them if you want no
 Wiktionary-derived material at all, and Italian falls back to its
 hand-written rules.
+
+The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
+at Wiktionary's pairs of Malay spellings. How a single word is spelled is a
+fact and generally not copyrightable.
 
 The British English word list compiled into the crate, `data/en_gb_lex.tsv`,
 comes from Britfone (MIT; full notice in `NOTICE`). Britfone's author states

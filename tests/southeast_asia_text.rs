@@ -69,3 +69,30 @@ fn mon_rimes() {
         assert_eq!(p("mnw", w), r, "{w}");
     }
 }
+
+#[test]
+fn malay_in_arabic_letters() {
+    // read as the same words in Latin letters
+    for (a, l) in [
+        ("اداکه اندا تاهو دمان رومه ساي؟", "Adakah anda tahu di mana rumah saya?"),
+        ("کامي ڤرݢي ک سکوله ڤد هاري اين", "Kami pergi ke sekolah pada hari ini"),
+        ("ڤمبڠونن کبودايان دان ڤنديديقن", "pembangunan kebudayaan dan pendidikan"),
+        ("بوکو٢ يڠ باڽق", "buku-buku yang banyak"),
+        ("بکرجا برورنا ممبنتوق ڤراوبتن مڠالمي", "bekerja berwarna membentuk perubatan mengalami"),
+        ("ڤد ١٥ ۏيديو", "pada 15 video"),
+        // only letters that Arabic has too: ساي and اداله show that it is Malay
+        ("ساي تيدق ماهو.", "Saya tidak mahu."),
+        ("اداله 3 بولن", "adalah 3 bulan"),
+    ] {
+        assert_eq!(p("ms", a).replace(' ', ""), p("ms", l).replace(' ', ""), "{a}");
+        assert_eq!(p("ms", a), p("ms-arab", a), "{a}");
+    }
+    // Arabic in a Malay text stays Arabic
+    for t in ["السلام عليكم", "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "قال رسول الله ﷺ", "ﻻ إله إلا الله", "جماعة بوكو حرام"] {
+        for l in ["ms", "pa", "ku", "kk"] {
+            assert_eq!(p(l, t), p("ar", t), "{l} {t}");
+        }
+    }
+    // the digits of a text in a second script
+    assert_eq!(p("kk", "٣ سالەم"), p("kk", "3 сәлем"));
+}

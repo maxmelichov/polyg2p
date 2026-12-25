@@ -1262,7 +1262,7 @@ impl G2p {
         if let Some((r, l)) = lang.rule_file().map(|e| e.rules()).and_then(|r| Some((r, r.spelling_target()?))) {
             // its own [units] first: the other alphabet's symbols (км) are not known to that language
             let units = r.measures.as_ref().and_then(|_| norm::prenormalize(&text, lang));
-            return self.phonemize_decoded(&r.respell(units.as_deref().unwrap_or(&text)), l);
+            return self.phonemize_decoded(&norm::ascii_digits(&r.respell(units.as_deref().unwrap_or(&text)), l), l);
         }
         self.phonemize_text(&text, lang)
     }
@@ -3027,10 +3027,12 @@ fn alphabet_file(id: u8, lang: Lang) -> Option<Lang> {
 /// letter that names in English, German or French (Windows XP, Café Müller) and Arabic do not have.
 fn by_alphabet(text: &str, lang: Lang) -> Lang {
     use unicode_normalization::UnicodeNormalization;
-    let plain = |c: char| neutral(c) || c != 'ë' && matches!(c, '\0'..='\u{FF}' | '\u{621}'..='\u{64A}');
+    let plain = |c: char| neutral(c) || c != 'ë' && matches!(c, '\0'..='\u{FF}' | '\u{621}'..='\u{64A}' | 'ٱ' | '\u{FB50}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFF}');
     let letters = || text.chars().filter(|&c| !neutral(c));
     let Some(id) = letters().next().map(script_id).filter(|id| !own_scripts(lang).contains(id)) else { return lang };
-    if letters().any(|c| script_id(c) != id) || text.nfc().all(plain) {
+    // (or a word that its file names as one Arabic does not have: ms-arab ساي)
+    let shown = || alphabet_file(id, lang).and_then(|l| l.rule_file()).is_some_and(|e| text.split(|c: char| !c.is_alphabetic()).any(|w| e.rules().shown_by.contains(&w)));
+    if letters().any(|c| script_id(c) != id) || text.nfc().all(plain) && !(id == 17 && shown()) {
         return lang;
     }
     // (tiếng Việt in a Kazakh text is not Kazakh)

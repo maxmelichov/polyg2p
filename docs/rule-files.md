@@ -47,7 +47,7 @@ the language; see below), `jamo = yes` (Hangul syllables are split into letters)
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
 `include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
 script's language. A text that is wholly in the second alphabet of a language is read by the file of that alphabet when there is one (`tt` with Latin letters:
-`tt-latn`, `kk` with Arabic ones: `kk-arab`); a line of plain ASCII letters in a language of another alphabet is English.
+`tt-latn`, `kk` with Arabic ones: `kk-arab`), unless all its letters are also those of Arabic and none of its words is in the header `shown_by = ساي تيدق` of that file; a line of plain ASCII letters in a language of another alphabet is English.
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a
 definition inserts another class.

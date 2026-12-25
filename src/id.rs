@@ -94,8 +94,9 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
     while i < c.len() {
         let prev = if i > 0 { c[i - 1] } else { ' ' };
         if prev.is_alphanumeric() {
-            // buku2, anak2nya: the word said twice
-            if !ms && c[i] == '2' && prev.is_lowercase() && !dig(i + 1) {
+            // buku2, anak2nya: the word said twice; not Web2.0, win2k
+            let other = at(i + 1) == '.' && dig(i + 2) || at(i + 1).is_alphabetic() && !at(i + 2).is_alphabetic();
+            if c[i] == '2' && prev.is_lowercase() && !dig(i + 1) && !other {
                 let w: String = out.chars().rev().take_while(|x| x.is_alphabetic()).collect::<Vec<_>>().into_iter().rev().collect();
                 if w.chars().count() >= 3 {
                     out.push('-');
@@ -1148,6 +1149,8 @@ mod tests {
             ("Rp 2,5 juta", false, "2,5 juta rupiah"),
             ("US$100", false, "100 dolar Amerika"),
             ("buku2 dan anak2nya", false, "buku-buku dan anak-anaknya"),
+            ("buku2 dan orang2", true, "buku-buku dan orang-orang"),
+            ("Web2.0 win2k beruang2", true, "Web2.0 win2k beruang-beruang"),
             ("Perang Dunia II", false, "Perang Dunia kedua"),
             ("25°C", false, "25 derajat Celsius"),
             ("1/2, 3/4", false, "setengah, 3 per 4"),
