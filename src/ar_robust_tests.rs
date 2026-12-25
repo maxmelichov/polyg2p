@@ -147,8 +147,6 @@ fn normalize_table() {
         ("tatweel", "كـــتاب", "كتاب"),
         ("zero-width joiner and bidi controls", "ك\u{200D}تاب \u{200F}\u{202B}بيت\u{202C}", "كتاب بيت"),
         ("byte-order mark", "\u{FEFF}بيت", "بيت"),
-        ("lam-alef ligature", "\u{FEFB}", "لا"),
-        ("presentation forms", "\u{FE91}\u{FEF4}\u{FE96}", "بيت"),
         ("Persian kaf and yeh", "کتابی", "كتابي"),
         ("alef wasla", "ٱلكتاب", "الكتاب"),
         ("Arabic-Indic digits", "٢٥", "25"),

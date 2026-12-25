@@ -93,7 +93,8 @@ pub fn word(lw: &str) -> String {
 pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
     let s: Vec<char> = lw.chars().flat_map(|c| c.to_lowercase()).filter(|c| c.is_alphabetic()).collect();
     let loan = loan_stress.is_some() || loan_shape(&lw.to_lowercase());
-    let back = s.iter().any(|c| matches!(c, 'а' | 'о' | 'у' | 'я' | 'ё' | 'ы'));
+    // (and in юм)
+    let back = s.iter().any(|c| matches!(c, 'а' | 'о' | 'у' | 'я' | 'ё' | 'ы')) || !s.iter().any(|&c| is_vowel(c) && c != 'ю');
     let mut u: Vec<U> = vec![];
     let push = |u: &mut Vec<U>, p: &str, nucleus: bool, long: bool, at: usize| u.push(U { s: p.into(), nucleus, long, at });
     let mut i = 0;
@@ -480,6 +481,7 @@ mod tests {
             ("баярлалаа", "pɐjərɮəɮˈaː"),
             ("ямар", "jˈɐmər"),
             ("юу", "jˈʊː"),
+            ("юм", "jˈʊm"),
             ("улаанаар", "ʊɮˈaːnaːr"),
         ] {
             assert_eq!(word(w), p, "{w}");

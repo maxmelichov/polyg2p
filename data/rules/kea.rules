@@ -19,7 +19,6 @@ script = Latn
 gold = wikt_kea
 decimal = vírgula
 minus = ménus
-roman = yes
 
 [classes]
 V = a e i o u á é ê í ó ô ú â

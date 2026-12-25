@@ -240,6 +240,8 @@ $ = доллар
 
 [units]
 // words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+млн = миллион
+млрд = миллиард
 km = километр
 км = километр
 m = метр

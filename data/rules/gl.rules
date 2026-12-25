@@ -15,7 +15,6 @@ script = Latn
 gold = glg_latn_broad glg_latn_narrow
 decimal = coma
 minus = menos
-roman = yes
 dot = punto
 times = por
 over = entre

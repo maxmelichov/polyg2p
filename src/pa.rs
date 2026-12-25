@@ -144,16 +144,15 @@ fn prep(w: &str) -> String {
 }
 
 /// The vowel before or after a medial `ਹ` that has no long vowel of its own changes with it: `-ਹਿ` after the inherent vowel
-/// is ɛː (ਸ਼ਹਿਰ ʃɛːɾ, ਕਹਿਣਾ), `-ਹੁ` ɔː (ਬਹੁਤ bɔːt), `ਿਹ` eː (ਇਹ eː, ਕਿਹੜਾ keːɽaː), `ੁਹ` oː (ਉਹ oː), each with the HIGH tone
-/// (`U::Other('˥')`) that the lost ਹ leaves. A ਹ before a doubled consonant or tippi is read (ਮੁਹੰਮਦ).
+/// is ɛː (ਸ਼ਹਿਰ ʃɛːɾ, ਅਹਿਮਦ), `-ਹੁ` ɔː (ਬਹੁਤ bɔːt), `ਿਹ` eː (ਇਹ eː, ਕਿਹੜਾ keːɽaː), `ੁਹ` oː (ਉਹ oː), each with the HIGH tone
+/// (`U::Other('˥')`) that the lost ਹ leaves. A ਹ before a doubled consonant or tippi is read (ਮੁਹੰਮਦ, ਮੁਹਿੰਮ).
 fn lower_before_h(u: Vec<U>) -> Vec<U> {
     let mut out: Vec<U> = Vec::with_capacity(u.len());
     let mut i = 0;
     while i < u.len() {
         let h = out.iter().any(|x| matches!(x, U::C { .. } | U::V(_))) && matches!(u[i], U::C { off: 0x39, nukta: false });
         let new = match (out.last(), u.get(i + 1)) {
-            (Some(U::Inh), Some(U::V(0x13F))) if h => Some(0x10),
-            (Some(U::Inh), Some(U::V(0x141))) if h => Some(0x14),
+            (Some(U::Inh | U::V(0x05)), Some(U::V(v @ (0x13F | 0x141)))) if h && u.get(i + 3) != Some(&U::Vir) => Some(if *v == 0x13F { 0x10 } else { 0x14 }),
             (Some(U::V(v @ (0x07 | 0x13F | 0x09 | 0x141))), Some(U::Inh)) if h && !matches!(u.get(i + 2), Some(U::Anu | U::Cand)) && u.get(i + 3) != Some(&U::Vir) => {
                 Some(if matches!(v, 0x07 | 0x13F) { 0x0F } else { 0x13 })
             }
@@ -281,8 +280,14 @@ pub fn word(lw: &str) -> String {
     if n >= 5 && u[n - 1] == U::Inh && !keep[n - 1] && u[n - 3] == U::Inh && u[n - 4] == (U::C { off: 0x39, nukta: false }) && matches!(u[n - 5], U::V(v) if vowel(v).ends_with('ː')) {
         keep[n - 3] = false;
     }
+    // ਸਤ and ਸ਼ਤ end a word without a vowel between them after a short vowel or ੋ (ਦੋਸਤ doːst, ਮਸਤ məst; not ਰਿਆਸਤ)
+    if let [.., before, U::C { off: 0x36 | 0x38, .. }, U::Inh, U::C { off: 0x24, .. }, U::Inh] = &u[..] {
+        if *before == U::Inh || matches!(before, U::V(v) if matches!(vowel(*v), "ə" | "ɪ" | "ʊ" | "oː")) {
+            keep[n - 3] = false;
+        }
+    }
     for i in 1..n {
-        if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {
+        if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) || crate::hi::after_int(&u, i) {
             continue;
         }
         if !(0..i).any(|j| nuc(&u, &keep, j)) {
@@ -341,7 +346,8 @@ pub fn word(lw: &str) -> String {
                 // it is read before a long vowel, but not after ੁ (ਬਿਹਾਰ bɪɦaːɾ, ਚਾਹੀਦਾ, ਮਸ਼ਹੂਰ; ਤੁਹਾਡਾ tʊaːɖaː), and before a
                 // vowel that a long consonant or tippi closes (ਮੁਹੰਮਦ)
                 let read = match u.get(i + 1) {
-                    Some(U::V(v)) => !matches!(v, 0x13F | 0x141) && !matches!(u[i - 1.min(i)], U::V(0x141 | 0x09) | U::Vir),
+                    Some(U::V(0x13F | 0x141)) => u.get(i + 3) == Some(&U::Vir),
+                    Some(U::V(_)) => !matches!(u[i - 1.min(i)], U::V(0x141 | 0x09) | U::Vir),
                     Some(U::Inh) => keep[i + 1] && (matches!(u.get(i + 2), Some(U::Anu)) || u.get(i + 3) == Some(&U::Vir)),
                     _ => false,
                 };
@@ -456,6 +462,9 @@ mod tests {
     fn rules() {
         for (w, e) in [
             ("ਕ਼ਿਸਮ", "qˈɪsəm"),
+            ("ਦੋਸਤ", "dˈoːst"),
+            ("ਅਗਸਤ", "əɡˈəst"),
+            ("ਰਿਆਸਤ", "ɾɪˈaːsət"),
             ("ਪਰ", "pˈəɾ"),
             ("ਸਚ", "sˈəʧ"),
             ("ਅੱਖ", "ˈəkʰː"),
@@ -467,6 +476,9 @@ mod tests {
             ("ਉਹ", "ˈoː˥"),
             ("ਸ਼ਹਿਰ", "ʃˈɛː˥ɾ"),
             ("ਬਹੁਤ", "bˈɔː˥t"),
+            ("ਅਹਿਮਦ", "ˈɛː˥məd"),
+            ("ਇੰਤਜ਼ਾਰ", "ɪntəzˈaːɾ"),
+            ("ਮੁਹਿੰਮ", "mʊɦˈɪmː"),
             ("ਕਿਹੜਾ", "kˈeː˥ɽaː"),
             ("ਬਿਹਾਰ", "bɪɦˈaːɾ"),
             // the seven days have the stress in the first part: by weight, no rule for ਵਾਰ

@@ -15,6 +15,11 @@ decimal = bitin
 minus = minus
 dot = nokat
 
+[text]
+// 2 nji, 1995 -nji: the ending is written apart too
+{space} > - / {digit}_nj(i|y)~{letter}
+{space} > 0 / {digit}_-nj(i|y)~{letter}
+
 [classes]
 BV = a o u y ā ō ū ȳ
 FV = e ä i ö ü ī ȫ ǖ
@@ -238,3 +243,31 @@ t = tonna
 1000001: <%cardinal< million >>
 1000000000: <%cardinal< milliardynjy
 1000000001: <%cardinal< milliard >>
+
+[letters]
+a = ɑː
+b = beː
+c = t͡ʃeː
+d = deː
+e = eː
+f = ef
+g = ɡeː
+h = heː
+i = iː
+j = ʒeː
+k = kɑː
+l = el
+m = em
+n = en
+o = oː
+p = peː
+q = kuː
+r = eɾ
+s = eθ
+t = teː
+u = uː
+v = βeː
+w = βeː
+x = ikθ
+y = jeː
+z = ðeː

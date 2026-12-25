@@ -49,6 +49,6 @@ half	половина		CLDR rbnf/mk.xml
 quarter	една четвртина		CLDR rbnf/mk.xml
 threequarter	три четвртини		CLDR rbnf/mk.xml
 number_abbr	бр.=број;№=број		mk.wikipedia.org, Знак за нумеро; mk.wikipedia.org, Коса црта
-abbr	пр. н. е.=пред нашата ера;н. е.=од нашата ера;г.=година;стр.=страница;ул.=улица;на пр.=на пример;итн.=и така натаму;т.е.=то ест;д-р=доктор;проф.=професор;pH=пе ха	the eras from CLDR, the others are the common orthographic ones	CLDR main/mk.xml dates
-million_abbr	M=милион|милиони;bn=милијарда|милијарди;мил.=милион|милиони;млрд.=милијарда|милијарди	one|other	CLDR main/mk.xml numbers
+abbr	пр. н. е.=пред нашата ера;н. е.=од нашата ера;г.=година;стр.=страница;ул.=улица;на пр.=на пример;итн.=и така натаму;т.е.=то ест;д-р=доктор;проф.=професор;pH=пе ха;п.н.е.=пред нашата ера	the eras from CLDR, the others are the common orthographic ones	CLDR main/mk.xml dates
+million_abbr	M=милион|милиони;bn=милијарда|милијарди;мил.=милион|милиони;млрд.=милијарда|милијарди;млрд=милијарда|милијарди;млн.=милион|милиони;млн=милион|милиони	one|other	CLDR main/mk.xml numbers
 ext_said	unknown	no source	-

@@ -3023,6 +3023,7 @@ pub fn cardinal_in(n: u128, d: Dialect) -> Vec<String> {
 /// `normalize`, then numbers, dates, times, money, units and written abbreviations as vowelled words.
 pub fn prepare(text: &str, d: Dialect) -> String {
     let t = normalize(text);
+    let t = if matches!(d, Dialect::Egyptian | Dialect::Saidi) { egyptian_ya(&t) } else { t };
     text::expand(text::construct_as(&t, false).as_deref().unwrap_or(&t), d).into_owned()
 }
 
@@ -3047,8 +3048,7 @@ pub fn minus_word(d: Dialect) -> &'static str {
 /// Input normalisation for every Arabic code, run before the tagger and the rules (`G2p::phonemize`).
 ///
 /// - tatweel, zero-width and bidi controls are removed; ٱ (alif wasla) is ا;
-/// - presentation forms (U+FB50–FDFF, U+FE70–FEFF) are folded to the base letters (NFKC on those ranges
-///   only: ﻻ → لا, ﷲ → الله); a decomposed hamza or madda is composed onto its carrier (ا + ٔ → أ);
+/// - a decomposed hamza or madda is composed onto its carrier (ا + ٔ → أ);
 /// - Persian, Urdu and Kurdish letters become the Arabic ones: ک → ك, ی ې ێ ے → ي, ہ ە ھ → ه, ۃ → ة, ۆ → و,
 ///   ٹ ڈ ڑ ڕ ڵ ں → ت د ر ر ل ن. ۀ is ة at the end of a word (Persian keyboards type it for tāʾ marbūṭa),
 ///   ه inside one. پ چ ڤ گ keep their consonants (p tʃ v g); the Maghrebi g letters ڨ ڭ ݣ fold to گ, the
@@ -3059,7 +3059,6 @@ pub fn minus_word(d: Dialect) -> &'static str {
 ///
 /// Arabic punctuation (، ؛ ؟) is left for the tagger, which reads it; `punct` folds it after.
 pub fn normalize(text: &str) -> String {
-    use unicode_normalization::UnicodeNormalization;
     let cs: Vec<char> = text.chars().collect();
     let mut out = String::with_capacity(text.len());
     // is the character at `k` (after any marks and removed controls) a letter of the word?
@@ -3071,16 +3070,6 @@ pub fn normalize(text: &str) -> String {
             _ if ignorable(c) => {}
             // a vowel mark or shadda with no letter before it (start of text, after a space or a digit) is dropped
             _ if is_mark(c) && !out.chars().next_back().is_some_and(|p| is_mark(p) || ('\u{0621}'..='\u{064A}').contains(&p) || matches!(p, 'پ' | 'چ' | 'ڤ' | 'گ')) => {}
-            '\u{FB50}'..='\u{FDFF}' | '\u{FE70}'..='\u{FEFE}' => {
-                // isolated and tatweel forms of the marks (U+FE70–FE7F) decompose with a space or a tatweel
-                let marks_only = ('\u{FE70}'..='\u{FE7F}').contains(&c);
-                for f in std::iter::once(c).nfkc() {
-                    if marks_only && (f == ' ' || f == TATWEEL) {
-                        continue;
-                    }
-                    push_folded(&mut out, f);
-                }
-            }
             '۰'..='۹' => out.push(char::from(b'0' + (c as u32 - 0x06F0) as u8)),
             '٠'..='٩' => out.push(char::from(b'0' + (c as u32 - 0x0660) as u8)),
             '٫' | '٬' if out.ends_with(|p: char| p.is_ascii_digit()) && cs.get(k + 1).is_some_and(|n| n.is_ascii_digit() || ('٠'..='٩').contains(n) || ('۰'..='۹').contains(n)) => {
@@ -3120,6 +3109,28 @@ fn final_ya(text: String) -> String {
                 _ if w == "دى" => t.replace('ى', "ي"),
                 _ => t.to_string(),
             }
+        })
+        .collect()
+}
+
+/// The same in Egyptian words without the article: after a long vowel and a consonant (تانى, حوالى, انجليزى; not the verbs اشترى, بقى)
+/// and in the listed words.
+fn egyptian_ya(text: &str) -> String {
+    const A: &str = "موسى عيسى موسيقى تعالى يتامى سكارى كسالى نصارى قدامى أسارى اسارى شورى طوبى عانى ليلى فوضى صحارى عذارى حيارى معافى";
+    const I: &str = "زى اى أى انى يعنى جاى حى لى بى ازاى إزاى اوى أوى دلوقتى كوبرى مصرى عربى عسكرى رسمى حلمى لطفى زكى قبطى مرعى شلبى عبرى كوردى كردى \
+        علمى شعبى وطنى مرسى صبرى صدقى مكى شخصى اصلى أصلى غربى شرقى حربى ذهبى محلى مدنى ملكى مركزى مسيحى بييجى ييجى بيبتدى يبتدى بينتمى بتنتمى بيغطى بتغطى يغطى تجارى تراثى اتحادى اتصالى اتفاقى";
+    text.split_inclusive(|c: char| !(c.is_alphabetic() || is_mark(c)))
+        .map(|t| {
+            let w = t.trim_end_matches(|c: char| !(c.is_alphabetic() || is_mark(c)));
+            if !w.ends_with('ى') {
+                return t.to_string();
+            }
+            let listed = |l: &str| l.split_whitespace().any(|x| x == w);
+            let back: Vec<char> = w.chars().rev().collect();
+            let long = matches!(back[..], ['ى', c, 'ا' | 'و' | 'ي', x, ..] if !matches!(c, 'ا' | 'و' | 'ي') && !(matches!(x, 'ا' | 'أ') && back.len() == 4));
+            // (اتوفى, اتولى, استولى; الاولى; يتفادى, اتعافى, تلاشى)
+            let verb = ["توفى", "تولى", "اولى", "أولى"].iter().any(|e| w.ends_with(e)) || matches!(back[..], [_, _, 'ا', _, 'ت'] | [_, _, 'ا', _, 'ت', 'ي' | 'ا' | 'ت'] | [_, _, 'ا', _, 'ت', 'ي' | 'ت', 'ب']);
+            if listed(I) || long && !verb && !listed(A) { t.replace('ى', "ي") } else { t.to_string() }
         })
         .collect()
 }
@@ -3429,6 +3440,11 @@ mod robust_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn egyptian_final_ya() {
+        assert_eq!(egyptian_ya("زى نادى مصرى، تانى يوم اشترى موسيقى على بقى اوصى اتوفى الاولى ليلى يتقاضى"), "زي نادي مصري، تاني يوم اشترى موسيقى على بقى اوصى اتوفى الاولى ليلى يتقاضى");
+    }
 
     #[test]
     fn msa_closed_class_behind_proclitics() {

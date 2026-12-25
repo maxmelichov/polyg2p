@@ -1,0 +1,41 @@
+// Sundanese in Aksara Sunda (the standard of 1996). The rules turn it into the Latin spelling, which su reads, with its numbers and its stress.
+// Sources: Wikipedia "Sundanese script"; the character names of the Unicode block Sundanese.
+name = Sundanese (Aksara Sunda)
+alias = sun-sund
+script = Sund
+status = unmeasured
+spelling_of = su
+
+[classes]
+K = ᮊ ᮋ ᮌ ᮍ ᮎ ᮏ ᮐ ᮑ ᮒ ᮓ ᮔ ᮕ ᮖ ᮗ ᮘ ᮙ ᮚ ᮛ ᮜ ᮝ ᮞ ᮟ ᮠ ᮮ ᮯ
+KL = k q g ng c j z ny t d n p f v b m y r l w s x h kh sy
+// what replaces the vowel a of a letter, or stands before it
+VS = ᮡ ᮢ ᮣ ᮤ ᮥ ᮦ ᮧ ᮨ ᮩ ᮪ ᮫
+
+[pre]
+{K} > {KL}a / _~{VS}
+{K} > {KL}
+ᮡ > ya / _~{VS}
+ᮡ > y
+ᮢ > ra / _~{VS}
+ᮢ > r
+ᮣ > la / _~{VS}
+ᮣ > l
+ᮤ > i
+ᮥ > u
+ᮦ > é
+ᮧ > o
+ᮨ > e
+ᮩ > eu
+᮪ > 0
+᮫ > 0
+ᮀ > ng
+ᮁ > r
+ᮂ > h
+ᮃ > a
+ᮄ > i
+ᮅ > u
+ᮆ > é
+ᮇ > o
+ᮈ > e
+ᮉ > eu

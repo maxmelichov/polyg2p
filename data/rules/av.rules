@@ -157,6 +157,8 @@ CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш
 $ = доллар
 
 [units]
+млн = миллион
+млрд = миллиард
 // words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
 km = километр
 км = километр

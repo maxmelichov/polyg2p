@@ -169,6 +169,8 @@ $ = доллар
 
 [units]
 // words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+млн = миллион
+млрд = миллиард
 km = километр
 км = километр
 m = метр

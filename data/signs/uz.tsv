@@ -45,8 +45,8 @@ half	yarim		program
 quarter	chorak		program
 threequarter	toʻrtdan uch		program
 number_abbr	№=raqam		ordinary word of the language
-abbr	mil. av.=miloddan avvalgi;km=kilometr;m.a.=miloddan avvalgi		uzwiki "mil. av."; CLDR eras uz (m.a.), units uz
-million_abbr	bn=milliard;M=million		CLDR numbers uz (long)
+abbr	mil. av.=miloddan avvalgi;km=kilometr;m.a.=miloddan avvalgi;mil.avv.=miloddan avvalgi		uzwiki "mil. av."; CLDR eras uz (m.a.), units uz
+million_abbr	bn=milliard;M=million;mln=million;mlrd=milliard;trln=trillion		CLDR numbers uz (long)
 ext_said	unknown		
 range_cue	sahifa;bet;bob		ordinary word of the language
 ratio_cue	nisbat;nisbati;masshtab;masshtabi		uzwiki "nisbat"

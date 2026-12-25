@@ -50,5 +50,5 @@ quarter	dörddə bir		CLDR rbnf/az.xml
 threequarter	dörddə üç		CLDR rbnf/az.xml
 number_abbr	№=nömrə	not found in an opened source	ordinary usage
 abbr	e.ə.=eramızdan əvvəl;b.e.ə.=bizim eradan əvvəl;b.e.=bizim era;səh.=səhifə;və s.=və sair;məs.=məsələn;pH=pe haş	the eras from CLDR, the others are the common orthographic ones; pH not in an opened source	CLDR main/az.xml dates
-million_abbr	M=milyon;bn=milyard;mln.=milyon;mlrd.=milyard	does not change	CLDR main/az.xml numbers
+million_abbr	M=milyon;bn=milyard;mln.=milyon;mlrd.=milyard;mln=milyon;mlrd=milyard	does not change	CLDR main/az.xml numbers
 ext_said	unknown	no source	-

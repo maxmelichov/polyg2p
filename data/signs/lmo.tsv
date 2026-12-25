@@ -9,3 +9,4 @@ date_form	{d} de {month}[ {year}]		lmo.wikipedia.org, the pages of the days
 months	sginer;fevrer;marz;avril;masg;sgiugn;luj;avost;setember;otover;november;dicember		CLDR 50 common/main/lmo.xml
 usd	dollar		data/rules/lmo.rules
 eur	euro		data/rules/lmo.rules
+abbr	a.C.=prima de Crist;d.C.=dopo Crist;ecc.=eccetera		ordinary usage

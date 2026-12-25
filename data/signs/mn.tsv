@@ -45,7 +45,7 @@ half	хагас		program
 quarter	unknown		
 threequarter	дөрөвний гурав		program
 number_abbr	№=дугаар		mnwiki "дугаар 4"
-abbr	МЭӨ=манай эриний өмнөх;МЭ=манай эриний;км=километр;₮=төгрөг		CLDR eras, units, currencies mn
+abbr	МЭӨ=манай эриний өмнөх;МЭ=манай эриний;км=километр;₮=төгрөг;г.м.=гэх мэт		CLDR eras, units, currencies mn
 million_abbr	bn=тэрбум;M=сая		CLDR numbers mn (long)
 ext_said	unknown		
 range_cue	хуудас;бүлэг		ordinary word of the language

@@ -16,7 +16,6 @@ script = Latn
 gold = oci_latn_broad oci_latn_narrow
 decimal = virgula
 minus = mens
-roman = yes
 
 [classes]
 V = a e i o u y ɔ ɛ

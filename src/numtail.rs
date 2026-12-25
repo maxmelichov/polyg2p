@@ -40,6 +40,12 @@ fn century(lang: Lang) -> (&'static [&'static str], &'static str) {
         "hy" | "hyw" => (&["դար"], "#-րդ"),
         "kk" => (&["ғасыр"], "#-шы"),
         "ky" => (&["кылым"], "#-"),
+        "tt" => (&["гасыр"], "#-"),
+        "ba" => (&["быуат"], "#-"),
+        "sah" => (&["үйэ"], "#-"),
+        "cv" => (&["ӗмӗр", "ĕмĕр"], "#-"),
+        "tk" => (&["asyr"], "#-"),
+        "crh" => (&["asır"], "#-"),
         "mn" => (&["зуун"], ""),
         "uz" => (&["asr"], "#-"),
         "az" => (&["əsr"], ""),
@@ -98,7 +104,7 @@ fn joined(c: &[char], i: usize, e: usize, lang: Lang) -> Option<(String, usize)>
         Lang::Ml if hyphen || at(e) != ' ' || matches!(x.as_str(), "ൽ" | "ലെ") => ml::with_ending(n, &x).map(|w| (w, end)),
         // 15 ನೇ is written with and without the space
         Lang::Kn if at(e) == ' ' && matches!(x.as_str(), "ನೇ" | "ನೆಯ" | "ರಲ್ಲಿ" | "ರ" | "ರಿಂದ" | "ರವರೆಗೆ") => Some((format!("{n}{x}"), end)),
-        _ if lang.code() == "ky" && x == "ж" && at(end) == '.' && (3..=4).contains(&(e - i)) => {
+        _ if lang.code() == "ky" && x == "ж" && at(end) == '.' && !at(end + 1).is_alphabetic() && (3..=4).contains(&(e - i)) => {
             // the abbreviation of жыл after a year
             let mut k = end + 1;
             while at(k) == ' ' && k < c.len() {
@@ -109,6 +115,46 @@ fn joined(c: &[char], i: usize, e: usize, lang: Lang) -> Option<(String, usize)>
         }
         _ => None,
     }
+}
+
+/// The other Roman numerals as digits (gl `século XVIII`), for the rule files with number words and the languages that have no table of
+/// the words around one (`norm::roman_pass`).
+pub fn romans(text: &str, lang: Lang) -> Option<String> {
+    let all = lang.rule_file().is_some_and(|e| e.rules().has_numbers()) || matches!(lang, Lang::Eo | Lang::Lb | Lang::Sw | Lang::Ha | Lang::Zu | Lang::Xh | Lang::Om | Lang::Rw | Lang::Km | Lang::Lo | Lang::My | Lang::Am | Lang::Ti
+        | Lang::Ne | Lang::Si | Lang::Bn | Lang::Pa | Lang::Gu | Lang::Mr | Lang::Ta | Lang::Kn | Lang::Ml);
+    if all { roman_numbers(text, lang) } else { None }
+}
+
+/// Is the numeral a word of a line in capitals? VI is a pronoun or a noun in some languages (LA VI A BÈL, KION VI FARAS?), XI in Maltese.
+pub fn is_word(lang: Lang, before: &str, numeral: &str, after: &str) -> bool {
+    let next_in_capitals = after.strip_prefix(' ').is_some_and(|a| a.starts_with(char::is_uppercase) && !a.chars().nth(1).is_some_and(char::is_lowercase));
+    // (a look at five characters: a long word is not read to its start)
+    let short = before.trim_end().chars().rev().take(5).take_while(|c| !c.is_whitespace()).count() <= 4;
+    match (lang.code(), numeral) {
+        ("eo" | "vec" | "co" | "sc" | "scn" | "lmo" | "ht", "VI") | ("mt", "XI") => next_in_capitals && short,
+        (_, "VI") => norm::word_in_capitals(before, numeral, after),
+        _ => false,
+    }
+}
+
+/// The text with its Roman numerals from II to XXXIX as digits: capitals I V X, two and more, in the usual form.
+fn roman_numbers(text: &str, lang: Lang) -> Option<String> {
+    let mut out = String::new();
+    let mut from = 0;
+    for w in text.split(|c: char| !c.is_alphanumeric()) {
+        if w.len() < 2 || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
+            continue;
+        }
+        let Some(n) = crate::regnal::value(w) else { continue };
+        let at = w.as_ptr() as usize - text.as_ptr() as usize;
+        if is_word(lang, &text[..at], w, &text[at + w.len()..]) {
+            continue;
+        }
+        out.push_str(&text[from..at]);
+        out.push_str(&n.to_string());
+        from = at + w.len();
+    }
+    (from > 0).then(|| out + &text[from..])
 }
 
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
@@ -133,7 +179,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':' | '_' | '&' | '+'));
+        let free = i == 0 || i > 1 && c[i - 1] == '-' && matches!(c[i - 2], 'I' | 'V' | 'X') || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':' | '_' | '&' | '+'));
         let run = |ok: fn(char) -> bool| (i..c.len()).find(|&k| !ok(c[k])).unwrap_or(c.len());
         let mut found = None;
         if free && matches!(c[i], 'I' | 'V' | 'X') {
@@ -148,6 +194,13 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                         let k = if w.ends_with('-') { e + 1 } else { e };
                         (w, k)
                     });
+                } else if matches!(at(e), '-' | '–' | '—') && {
+                    // XVI—XVII asrlar; the hyphen as a dash (16—17-asrlar)
+                    let f = (e + 1..c.len()).find(|&k| !matches!(c[k], 'I' | 'V' | 'X')).unwrap_or(c.len());
+                    let w: String = c[(f + 1).min(c.len())..].iter().take_while(|c| c.is_alphabetic()).collect();
+                    f > e + 1 && at(f) == ' ' && words.iter().any(|s| is_century(lang, s, &w))
+                } {
+                    found = Some((spoken(lang, v as u128).unwrap_or_else(|| v.to_string()) + if at(e) == '-' { "—" } else { "" }, if at(e) == '-' { e + 1 } else { e }));
                 } else if lang == Lang::Te && (named || i > 2 && c[i - 1] == ' ' && !c[i - 2].is_ascii() && c[i - 2] != '।' && e - i > 1) {
                     found = Some((v.to_string(), e));
                 } else if lang == Lang::Ka && at(e) == '-' && ka::ordinal_with_ending(v as u128, &next).is_some() {
@@ -222,6 +275,19 @@ mod tests {
     use crate::Lang;
 
     #[test]
+    fn roman_numerals_as_digits() {
+        let r = |t| super::roman_numbers(t, Lang::parse("gl").unwrap());
+        assert_eq!(r("século XVIII, Luís XIV").as_deref(), Some("século 18, Luís 14"));
+        assert_eq!(r("X V IIII XM XIX. XXXX").as_deref(), Some("X V IIII XM 19. XXXX"));
+        assert_eq!(r("EU VI O MAR"), None);
+        assert_eq!(r("FELIPE VI E O PAPA PIO VI EN ROMA").as_deref(), Some("FELIPE 6 E O PAPA PIO 6 EN ROMA"));
+        assert_eq!(r("O capítulo VI O VII congreso").as_deref(), Some("O capítulo 6 O 7 congreso"));
+        for (l, t) in [("vec", "VI SALUDO"), ("ht", "LA VI A"), ("eo", "KION VI FARAS")] {
+            assert_eq!(super::roman_numbers(t, Lang::parse(l).unwrap()), None);
+        }
+    }
+
+    #[test]
     fn endings_and_roman_numerals() {
         for (l, t, e) in [
             ("ka", "36-მა", "ოცდათექვსმეტმა"),
@@ -247,6 +313,9 @@ mod tests {
             ("ky", "1767-ж. күзүндө", "бир миң жети жүз алтымыш жетинчи жылы күзүндө"),
             ("ky", "1767-ж. Ал", "бир миң жети жүз алтымыш жетинчи жылы. Ал"),
             ("ky", "XX кылым", "жыйырманчы кылым"),
+            ("tt", "XIX гасырда", "унтугызынчы гасырда"),
+            ("uz", "XVI—XVII asrlar", "16—17-asrlar"),
+            ("cv", "XIX ӗмӗр", "вун тӑххӑрмӗш ӗмӗр"),
             ("az", "1978-ci ilin", "min doqquz yüz yetmiş səkkizinci ilin"),
             ("az", "24-cü", "iyirmi dördüncü"),
             ("az", "6-cı, 7-ci, 10-cu", "altıncı, yeddinci, onuncu"),

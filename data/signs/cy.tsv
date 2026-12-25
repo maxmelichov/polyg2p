@@ -33,3 +33,4 @@ million_abbr	bn=biliwn;B=biliwn;M=miliwn		CLDR 50 common/main/cy.xml
 usd	doler		data/rules/cy.rules
 eur	ewro		CLDR 50 common/main/cy.xml; data/rules/cy.rules
 gbp	punt	CLDR: bunt Prydain|bunt Prydain|punt Prydain	data/rules/cy.rules
+abbr	CC=Cyn Crist;OC=Oed Crist		ordinary usage

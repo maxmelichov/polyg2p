@@ -1,0 +1,27 @@
+// Buginese (and Makassarese) in the Lontara script. The rules turn it into the Latin spelling, which bug reads, with its numbers and its stress.
+// The script does not write a consonant at the end of a syllable, a long consonant or the glottal stop (ᨅᨔ basa); they are lost here.
+// Sources: Wikipedia "Lontara script"; the character names of the Unicode block Buginese.
+name = Buginese (Lontara)
+alias = bug-lontara
+script = Bugi
+status = unmeasured
+spelling_of = bug
+
+[classes]
+K = ᨀ ᨁ ᨂ ᨃ ᨄ ᨅ ᨆ ᨇ ᨈ ᨉ ᨊ ᨋ ᨌ ᨍ ᨎ ᨏ ᨐ ᨑ ᨒ ᨓ ᨔ ᨖ
+KL = k g ng ngk p b m mp t d n nr c j ny nyc y r l w s h
+VS = ᨗ ᨘ ᨙ ᨚ ᨛ
+
+[pre]
+{K} > {KL}a / _~{VS}
+{K} > {KL}
+// the letter ᨕ only carries a vowel
+ᨕ > a / _~{VS}
+ᨕ > 0
+ᨗ > i
+ᨘ > u
+ᨙ > é
+ᨚ > o
+ᨛ > e
+᨞ > ,
+᨟ > .

@@ -50,5 +50,5 @@ quarter	četvrtina		CLDR rbnf/bs.xml
 threequarter	tri četvrtine		CLDR rbnf/bs.xml
 number_abbr	br.=broj;№=broj	not found in an opened source	ordinary usage
 abbr	p. n. e.=prije nove ere;n. e.=nove ere;str.=strana;npr.=na primjer;itd.=i tako dalje;tj.=to jest;dr.=doktor;prof.=profesor;ul.=ulica;god.=godine;pH=pe ha	the eras from CLDR, the others are the common orthographic ones	CLDR main/bs.xml dates
-million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi	one|few|other	CLDR main/bs.xml numbers
+million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi;mlrd=milijarda|milijarde|milijardi;mil=milion|miliona|miliona	one|few|other	CLDR main/bs.xml numbers
 ext_said	unknown	no source	-

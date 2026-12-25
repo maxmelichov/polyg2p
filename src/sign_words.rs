@@ -50,7 +50,11 @@ impl Table {
             }
             t.rows.push((k, v));
             match k {
-                "abbr" | "number_abbr" => t.short.extend(pairs(v).map(|(a, w)| (a.chars().collect(), w, k != "abbr"))),
+                // (a.C. is also written a. C.)
+                "abbr" | "number_abbr" => t.short.extend(pairs(v).flat_map(|(a, w)| {
+                    let apart: String = a.split_inclusive('.').enumerate().flat_map(|(i, p)| [if i > 0 && p.starts_with(letter) { " " } else { "" }, p]).collect();
+                    std::iter::once(a.to_string()).chain((apart != a).then_some(apart)).map(move |a| (a.chars().collect(), w, k != "abbr"))
+                })),
                 "weekdays" => {
                     for (k, (short, w)) in pairs(v).enumerate() {
                         t.week.push(w);
@@ -911,7 +915,7 @@ impl<'a> Pass<'a> {
             let money = before || coin(self.c.at(self.c.skip(end))) || crowns || self.after(end) == "kr";
             let one = s.trim_end_matches('.').chars().count() == 1;
             // (5 m, 3 k: metres, and a letter)
-            if k - e > 1 || one && !money && !(rules && k == e && s != "m") || !one && !money && !rules && crate::norm::knows_abbreviation(self.lang, s.trim_end_matches('.')) {
+            if k - e > 1 || one && !money && !(rules && k == e && s != "m") || !one && !money && !rules && (s.ends_with('.') || self.c.at(z) == '.') && crate::norm::knows_abbreviation(self.lang, s.trim_end_matches('.')) {
                 continue;
             }
             let n = self.c.text(i, e);
@@ -2387,6 +2391,10 @@ impl<'a> Pass<'a> {
             let k = self.c.skip(e);
             // (`Tel Aviv`)
             if s.last().is_some_and(|c| letter(*c)) && s[0] != first {
+                continue;
+            }
+            // A. C. Francisco, Washington D. C.: initials; 300 A.C. is the era
+            if s[0] != first && s[1..].iter().all(|c| !c.is_lowercase()) && s.iter().filter(|c| c.is_alphabetic()).count() == 2 && !(self.c.trim(i) > 0 && self.c.digit(self.c.trim(i) - 1)) {
                 continue;
             }
             // `с. 5` but not `с. Ивановка`; `Me Dupont` but not `Me voici`

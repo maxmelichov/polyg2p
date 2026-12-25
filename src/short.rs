@@ -393,11 +393,12 @@ impl Pass<'_> {
                 }
             }
         }
-        // ca s. XXI: segle
-        if self.code == "ca" && self.c.at(i) == 's' && self.c.at(i + 1) == '.' && self.c.sp(i + 2) && matches!(self.c.at(i + 3), 'I' | 'V' | 'X') {
-            let e = (i + 3..).find(|&k| !matches!(self.c.at(k), 'I' | 'V' | 'X')).unwrap_or(i);
-            if !self.c.at(e).is_alphanumeric() {
-                return Some(("segle ".into(), i + 3));
+        for &(_, key, w) in CENTURY.iter().filter(|x| x.0 == self.code) {
+            let Some(v) = self.starts(i, key) else { continue };
+            let e = (v..).find(|&k| !matches!(self.c.at(k), 'I' | 'V' | 'X')).unwrap_or(v);
+            // (5 s.: seconds)
+            if e > v && !self.c.at(e).is_alphanumeric() && !(i > 1 && digit(self.c.at(i - 2))) {
+                return Some((w.into(), v));
             }
         }
         for (key, w) in table(BEFORE, self.code).unwrap_or(&[]) {
@@ -682,13 +683,16 @@ impl Pass<'_> {
     }
 }
 
+/// The century before its number (es s. XIX, it sec. XIX).
+const CENTURY: &[(&str, &str, &str)] = &[("ca", "s. ", "segle "), ("es", "s. ", "siglo "), ("gl", "s. ", "século "), ("ast", "s. ", "sieglu "), ("an", "s. ", "sieglo "), ("it", "sec. ", "secolo ")];
+
 /// The text with these in words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let lang = if lang == Lang::ZhTw { lang } else { lang.base() };
     let code = if lang.ar_dialect().is_some() { "ar" } else if lang.code() == "pbu" { "ps" } else { lang.code() };
     let digits = text.bytes().any(|b| b.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
-    let any = table(ANY, code).or((code == "ca").then_some(&[("s. ", "")][..]));
-    if !digits && any.is_none_or(|t| !t.iter().any(|(k, _)| text.contains(k))) && !(lang == Lang::De && text.contains("str.")) {
+    let century = CENTURY.iter().any(|x| x.0 == code && text.contains(x.1));
+    if !digits && !century && table(ANY, code).is_none_or(|t| !t.iter().any(|(k, _)| text.contains(k))) && !(lang == Lang::De && text.contains("str.")) {
         return None;
     }
     let c: Vec<char> = text.chars().collect();

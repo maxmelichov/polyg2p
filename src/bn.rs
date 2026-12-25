@@ -206,8 +206,21 @@ const NATIVE_S_INSIDE: [&str; 9] = ["সম\u{09DF}", "সমর্প", "সং
 fn frequent(w: &str) -> Option<&'static str> {
     Some(match w {
         "এমন" => "æmon",
+        "প্রা\u{09DF}শ" => "pɾajʃo",
         "কেন" => "kæno",
         "হলে" => "hole",
+        "হল" => "holo", // হলো "became", far more frequent than the hall
+        "মত" => "mɔto", // মতো
+        "হতো" => "hoto",
+        "হ\u{09DF}তো" => "hɔjto",
+        "হ\u{09DF}নি" => "hɔjni",
+        "এটাই" => "eʈaj",
+        "এবারই" => "ebaɾi",
+        "সরকারী" => "ʃɔɾkaɾi",
+        "যেসব" => "ɟeʃɔb",
+        "সরাসরি" => "ʃɔɾaʃoɾi",
+        "আও\u{09DF}ামী" => "awami",
+        "যাও\u{09DF}ার" => "ɟawaɾ",
         "সঙ্গে" => "ʃɔŋɡe",
         "দলের" => "dɔleɾ",
         "হন" => "hɔn",
@@ -216,6 +229,26 @@ fn frequent(w: &str) -> Option<&'static str> {
         "ব্যতীত" => "betito", // NCTB grammar: ব্যতীত [বেতিতো]
         _ => return None,
     })
+}
+
+/// Nouns the source reads against the standard pronunciation; [`ENDINGS`] may follow.
+const NOUNS: [(&str, &str); 42] = [
+    ("হও\u{09DF}া", "hɔwa"), ("এলাকা", "elaka"), ("কেবল", "kebol"), ("ব\u{09DF}স", "bɔjoʃ"), ("আগস্ট", "aɡosʈ"), ("কাপ\u{09DC}", "kapoɽ"), ("বেগম", "beɡom"),
+    ("অর্জন", "ɔɾɟon"), ("আ\u{09DF}োজন", "ajoɟon"), ("অপরাধ", "ɔpoɾadʰ"), ("উত্তর", "uttoɾ"), ("শিক্ষক", "ʃikkʰok"), ("অধ্যাপক", "oddʰapok"), ("কৃষক", "kɾiʃok"),
+    ("যুবক", "ɟubok"), ("প্রশিক্ষণ", "pɾoʃikkʰon"), ("সংরক্ষণ", "ʃɔŋɾokkʰon"), ("উন্ন\u{09DF}ন", "unnɔjon"), ("মন্তব্য", "montobbo"), ("বৈঠক", "bojʈʰok"),
+    ("ডলার", "ɖɔlaɾ"), ("আপন", "apon"), ("আচরণ", "aʧoɾon"), ("দুজন", "duɟon"), ("তিনজন", "tinɟon"), ("চারজন", "ʧaɾɟon"), ("কৌশল", "kouʃol"), ("দর্শন", "dɔɾʃon"),
+    ("প্রদর্শন", "pɾodɔɾʃon"), ("আগমন", "aɡomon"), ("বন্ধন", "bɔndʰon"), ("বিবরণ", "bibɔɾon"), ("ধরন", "dʰɔɾon"), ("বেলা", "bæla"), ("মেলা", "mæla"), ("লেখা", "lekʰa"),
+    ("সমর্থক", "ʃɔmoɾtʰok"), ("বন্দর", "bɔndoɾ"), ("সম্পর্ক", "ʃɔmpɔɾko"), ("বিতর্ক", "bitɔɾko"), ("বঙ্গবন্ধু", "boŋɡobondʰu"), ("বিপর্য\u{09DF}", "bipoɾɟɔj"),
+];
+
+/// Case endings. The source changes ɔ and o at random between a word and its forms (নির্বাচন -tʃon,
+/// নির্বাচনের -tʃɔneɾ: one inflected word in ten), so `word` reads the noun as well.
+const ENDINGS: [(&str, &str); 8] = [("দের", "deɾ"), ("ের", "eɾ"), ("কে", "ke"), ("টি", "ʈi"), ("টা", "ʈa"), ("রা", "ɾa"), ("ে", "e"), ("র", "ɾ")];
+
+/// The noun of three letters or more and its ending.
+fn noun(w: &str) -> Option<(&str, &'static str, &'static str)> {
+    let fits = |s: &str, e: &str| s.chars().count() > 2 && !s.ends_with('্') && (e != "র" || !s.ends_with(is_cons));
+    ENDINGS.iter().find_map(|(e, ph)| w.strip_suffix(e).filter(|s| fits(s, e)).map(|s| (s, *e, *ph)))
 }
 
 /// Forms of verbs in -এ- that have æ: present tense, and গেছ- গেল- (দেয় দ্যায়্, দেন দ্যান্, গেছে গ্যাছে, গেল and গেলো গ্যালো, গেলেন গ্যালেন্, দেখো দ্যাখো, ফেলেন ফ্যালেন্; খেলা খ্যালা).
@@ -437,10 +470,58 @@ pub fn word(lw: &str) -> String {
         return rules(lw);
     }
     let spelled = ls.iter().collect::<String>();
+    if let Some(fixed) = frequent(&spelled) {
+        return indic::mark_stress(fixed);
+    }
+    // the particles -ই and -ও follow the finished word (হলেও holeo); before them করে is the participle (করেই koɾej)
+    let own = ["বই", "চই", "কসই", "নসই", "তসই"].iter().any(|e| lw.ends_with(e)) || lw.ends_with("াই") && !lw.ends_with("টাই") || lw.ends_with("ঁই");
+    if let Some(w) = lw.strip_suffix(['ই', 'ও']).filter(|w| !own && w.chars().count() > 2) {
+        let mut ph = word(w);
+        if FINITE_OR_PARTICIPLE.contains(&w) {
+            ph = ph.replacen('ɔ', "o", 1);
+        }
+        let end = if lw.ends_with('ও') { &"o"[ph.ends_with('o') as usize..] } else if ph.ends_with(lettag::is_vowel) { "j" } else { "i" };
+        return ph + end;
+    }
     let Some(ph) = tagger().read(&spelled) else { return rules(lw) };
     let mut ph: Vec<String> = ph.iter().map(|p| p.to_string()).collect();
     conjuncts(&spelled, &ls, &mut ph);
     impossible(&ls, &mut ph);
+    let form = noun(&spelled);
+    if let Some((stem, ending, _)) = form {
+        // the first vowel is the noun's (before an ending that nothing else ends in), and o in a later syllable of either reading is right
+        let whole = |p: &[String]| p[1..].iter().all(|p| p.is_empty()); // stored as a word, not letter by letter
+        let base: Vec<String> = tagger().read(stem).unwrap_or_default().iter().map(|p| p.to_string()).collect();
+        let base = if base.is_empty() || whole(&base) || whole(&ph) { Vec::new() } else { base };
+        let (mut first, sure) = (true, matches!(ending, "ের" | "দের" | "কে" | "টা") || ending == "টি" && stem.ends_with(is_cons));
+        for (p, b) in ph.iter_mut().zip(&base).take(stem.chars().count() - 1) {
+            if p.contains('ɔ') && b.contains('o') && (!first || sure) {
+                *p = p.replace('ɔ', "o");
+            } else if first && sure && p.contains('o') && b.contains('ɔ') {
+                *p = p.replace('o', "ɔ");
+            }
+            first &= !p.contains(lettag::is_vowel);
+        }
+    }
+    // -অয় of a later syllable is ɔj (অভিনয়, বিদ্যালয়ের), and -ায় always has its j
+    let end = form.map_or(spelled.as_str(), |(s, ..)| s).chars().count();
+    if end > 2 && ls[end - 1] == '\u{09DF}' {
+        if is_cons(ls[end - 2]) && ph[..end - 2].iter().any(|p| p.contains(lettag::is_vowel)) {
+            // the vowel may stand with an earlier letter (সমন্বয়, stored as one word)
+            let k = (0..end - 1).rev().find(|k| !ph[*k].is_empty()).unwrap_or(0);
+            let at = ph[k].trim_end_matches('j').len();
+            if ph[k][..at].ends_with('o') {
+                ph[k].replace_range(at - 1..at, "ɔ");
+            } else if !ph[k][..at].ends_with('ɔ') {
+                ph[k].insert(at, 'ɔ');
+            }
+            if ls.get(end) == Some(&'ে') {
+                ph[end - 1].clear();
+            }
+        } else if ls[end - 2] == 'া' && end == ls.len() && ph[end - 1].is_empty() && ph[end - 2].ends_with('a') {
+            ph[end - 1].push('j');
+        }
+    }
     if raised(&spelled, &ls) {
         if let Some(p) = ph.iter_mut().find(|p| p.chars().any(lettag::is_vowel)) {
             if let Some(k) = p.find(lettag::is_vowel).filter(|k| p[*k..].starts_with('ɔ')) {
@@ -453,8 +534,9 @@ pub fn word(lw: &str) -> String {
             *p = p.replacen('e', "æ", 1);
         }
     }
-    if let Some(fixed) = frequent(&spelled) {
-        return indic::mark_stress(fixed);
+    let hand = |w: &str| NOUNS.iter().find(|(n, _)| *n == w).map(|(_, p)| *p);
+    if let Some(fixed) = hand(&spelled).map(str::to_string).or_else(|| form.and_then(|(s, _, e)| hand(s).map(|p| if e.starts_with('e') { p.trim_end_matches(['o', 'j']).to_string() + e } else { p.to_string() + e }))) {
+        return indic::mark_stress(&fixed);
     }
     // how many letters from the start read স as ʃ
     let native = if spelled.starts_with("সদস্য") { 3 } else { native_s(&spelled) as usize };
@@ -468,6 +550,8 @@ pub fn word(lw: &str) -> String {
             // বিষয় keeps its ɔ before every ending (বিষয়ে biʃɔe, বিষয়টি)
             'ষ' if i == 2 && spelled.starts_with("বিষ\u{09DF}") => out.push_str("ʃɔ"),
             'ষ' => out.push_str(&p.replace('s', "ʃ")),
+            // অস্ত্রের, স্ট্রিট
+            'স' if ls[i + 1..].starts_with(&['্', 'ত']) || ls[i + 1..].starts_with(&['্', 'ট']) => out.push_str(&p.replace('ʃ', "s")),
             'স' if i < native || inside(i) => out.push_str(&p.replace('s', "ʃ")),
             _ => out.push_str(p),
         }
@@ -778,6 +862,17 @@ mod tests {
     }
 
     #[test]
+    fn endings() {
+        // an ending keeps the vowels of its noun, -অয় is ɔj, and -ই -ও follow the finished word
+        for (w, e) in [
+            ("নির্বাচনের", "nˈiɾbaʧoneɾ"), ("শিক্ষকদের", "ʃˈikkʰokdeɾ"), ("আনন্দের", "ˈanondeɾ"), ("সময়টা", "ʃˈɔmɔjʈa"), ("কমিটি", "kˈɔmiʈi"), ("অভিনয়", "ˈobʰinɔj"),
+            ("বিদ্যালয়ে", "bˈiddalɔe"), ("সমন্বয়", "ʃˈɔmonnɔj"), ("তালিকায়", "tˈalikaj"), ("হলেও", "hˈoleo"), ("করেই", "kˈoɾej"), ("সময়ই", "ʃˈɔmɔji"), ("লড়াই", "lˈɔɽaj"), ("অস্ত্রের", "ˈɔstɾeɾ"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
+
+    #[test]
     fn hyphens() {
         assert_eq!(p("ধন-সম্পদ"), format!("{} {}", p("ধন"), p("সম্পদ")));
         // a suffix stays on its word
@@ -793,7 +888,7 @@ mod tests {
             ("দেয়", "dˈæj"),
             ("প্রিয়", "pɾˈio"),
             ("অ্যাপ", "ˈæp"),("আগ", "ˈaɡ"), ("ছিল", "ʧʰˈilo"), ("করতে", "kˈoɾte"), ("এই", "ˈej"), ("ব্যবহার", "bˈæbohaɾ"), ("নিয়ে", "nˈie"), ("পাওয়া", "pˈawa"),
-            ("আরও", "ˈaɾo"), ("হয়তো", "hˈojto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("সরকারী", "ʃˈoɾkaɾi"), ("অটল", "ˈɔʈol")] {
+            ("আরও", "ˈaɾo"), ("হয়তো", "hˈɔjto"), ("বিশ্ব", "bˈiʃʃo"), ("দ্বারা", "dˈaɾa"), ("সর্ব", "ʃˈɔɾbo"), ("গরম", "ɡˈɔɾom"), ("সরকারী", "ʃˈɔɾkaɾi"), ("অটল", "ˈɔʈol")] {
             assert_eq!(p(w), e, "{w}");
         }
     }

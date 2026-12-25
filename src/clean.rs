@@ -317,8 +317,8 @@ fn power(lang: Lang, negative: bool) -> Option<&'static str> {
 fn special(c: char) -> bool {
     matches!(c as u32,
         0xB2 | 0xB3 | 0xB9 | 0x132 | 0x133 | 0x13F | 0x140 | 0x17F | 0x1C4..=0x1CC | 0x1F1..=0x1F3 | 0x2070..=0x2079 | 0x207B | 0x2080..=0x2089 | 0x2102..=0x2134 | 0x2139 | 0x2150..=0x217F
-        | 0x2189 | 0x2460..=0x249B | 0x24B6..=0x24EA | 0x2776..=0x2793 | 0x3000 | 0x3251..=0x325F | 0x32B1..=0x32BF | 0x3371..=0x33DF | 0xFB00..=0xFB17 | 0xFE50..=0xFE6B
-        | 0xFF01..=0xFF5E | 0xFFE0..=0xFFE2 | 0xFFE4..=0xFFE6 | 0x1D400..=0x1D7FF)
+        | 0x2189 | 0x2460..=0x249B | 0x24B6..=0x24EA | 0x2776..=0x2793 | 0x3000 | 0x3251..=0x325F | 0x32B1..=0x32BF | 0x3371..=0x33DF | 0xFB00..=0xFB17 | 0xFB50..=0xFDFF | 0xFE50..=0xFE6B
+        | 0xFE70..=0xFEFC | 0xFF01..=0xFF5E | 0xFFE0..=0xFFE2 | 0xFFE4..=0xFFE6 | 0x1D400..=0x1D7FF)
 }
 
 /// ᵉ ʳ ˢ ᵗ: raised small letters.
@@ -327,8 +327,8 @@ fn raised_letter(c: char) -> bool {
 }
 
 /// Characters that Unicode has twice for their look, as the plain ones: ligatures (ﬁ), full-width forms (Ａ), letters of formulas
-/// (𝐁), numbers in circles (②), squared units (㎏), Roman numerals (Ⅳ), raised and lowered digits (10⁵, CO₂). A character with a
-/// reading of its own stays: ½ ² of m², ™, №, ª, º, and so do the forms that belong to a script (Arabic, half-width kana, jamo).
+/// (𝐁), numbers in circles (②), squared units (㎏), Roman numerals (Ⅳ), raised and lowered digits (10⁵, CO₂),
+/// the joined forms of Arabic letters (ﻛﺘﺎب). A character with a reading of its own stays: ½ ² of m², ™, №, ª, º, and so do half-width kana and jamo.
 fn compatible(text: &str, lang: Lang) -> Option<String> {
     if text.is_ascii() || !text.chars().any(|c| special(c) || raised_letter(c)) {
         return None;
@@ -446,6 +446,8 @@ fn compatible(text: &str, lang: Lang) -> Option<String> {
                 }
                 out.push_str(&s);
             }
+            // ---- the marks of Arabic stand on a space or a tatweel there
+            0xFE70..=0xFE7F => out.extend(std::iter::once(x).nfkc().filter(|y| !matches!(y, ' ' | '\u{640}'))),
             // ---- full-width forms: Chinese and Japanese read them
             0x3000 | 0xFE50..=0xFE6B | 0xFF01..=0xFF5E | 0xFFE0..=0xFFE6 if han => out.push(x),
             _ => plain(&mut out),
@@ -809,8 +811,9 @@ mod tests {
         assert_eq!(p("3² + 4² = 25, in 20¹ Ländern", Lang::De), "3 hoch 2 + 4 hoch 2 = 25, in 20¹ Ländern");
         assert_eq!(p("10⁵ 10² 10⁻³", Lang::En), "10^5 10² 10 to the power of minus 3");
         assert_eq!(p("5ᵗʰ 1ᵉʳ Mᵐᵉ", Lang::Fr), "5th 1er Mᵐᵉ");
+        assert_eq!(p("ﻛﺘﺎب ﻻ ﷲ \u{FE76}", Lang::Es), "كتاب لا الله \u{64E}");
         // readings of their own, letters of a script
-        for t in ["™ № ª º ½ m²", "ﷺ ﻻ", "ｶﾞ ﾡ", "½ kg"] {
+        for t in ["™ № ª º ½ m²", "ｶﾞ ﾡ", "½ kg"] {
             assert_eq!(p(t, Lang::Es), t);
         }
         for t in ["Ａ４ １２％ ㎏ ℃"] {

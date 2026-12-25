@@ -12,7 +12,6 @@ status = indicative
 apostrophe = ʼ
 decimal = koma
 minus = kurang
-roman = yes
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú
@@ -62,6 +61,7 @@ y > j
 z > z
 kh > x
 - > 0
+k > k / #_
 k > ʔ / _# | _- | _[bcdgjlmnprstwy]
 gh > ɣ
 ʼ > ʔ

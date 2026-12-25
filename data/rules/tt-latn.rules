@@ -97,6 +97,8 @@ $ = dollar
 ° = gradus
 
 [units]
+mln = million
+mlrd = milliard
 km = kilometr
 m = metr
 sm = santimetr

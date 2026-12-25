@@ -859,6 +859,7 @@ pub fn text_pass(text: &str, lang: Lang) -> String {
 /// or ordinal words, minus signs and some symbols become words; plain numbers stay digits and `%` and the signs of money may stay. For
 /// callers that read the numbers themselves.
 pub fn text_pass_digits(text: &str, lang: Lang) -> String {
+    let lang = by_alphabet(text, lang);
     let text = cleaned(text, lang);
     let text = clean::lines(&text, lang);
     in_variety(lang, || clean::around_tags(&text, |t| Some(written(t, lang)))).unwrap_or_default()
@@ -1009,6 +1010,7 @@ fn signs(text: &str, lang: Lang) -> Option<String> {
     let text = words.as_deref().unwrap_or(text);
     let t = numtail::pass(text, lang);
     let t = short::pass(t.as_deref().unwrap_or(text), lang).or(t);
+    let t = numtail::romans(t.as_deref().unwrap_or(text), lang).or(t);
     let t = codes::pass(t.as_deref().unwrap_or(text), lang).or(t);
     let t = marks::pass(t.as_deref().unwrap_or(text), lang).or(t);
     days::pass(t.as_deref().unwrap_or(text), lang).or(t).or_else(|| words.clone()).or(native).or(spaced)
@@ -1236,6 +1238,7 @@ impl G2p {
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`, `[S1]`) pass through unchanged, other words in brackets are
     /// read; an empty line ends a sentence.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        let lang = by_alphabet(text, lang);
         self.phonemize_decoded(&self.one_line(&cleaned(text, lang), lang), lang)
     }
 
@@ -1488,7 +1491,7 @@ impl G2p {
         let text = codes.as_deref().unwrap_or(text);
         let joined = names::joined(text, lang);
         let text = joined.as_deref().unwrap_or(text);
-        // Arabic: letter variants, presentation forms and both digit sets first (ar::normalize), so the minus
+        // Arabic: letter variants and both digit sets first (ar::normalize), so the minus
         // sign and the symbols below see ASCII digits
         let arn;
         let text = if let Some(d) = lang.ar_dialect() {
@@ -1518,7 +1521,7 @@ impl G2p {
             });
         }
         let spelled;
-        let text = if matches!(lang, Lang::Uk | Lang::Be | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs | Lang::Kk | Lang::Hy | Lang::Mn) {
+        let text = if matches!(lang, Lang::Uk | Lang::Be | Lang::Bg | Lang::Mk | Lang::Sr | Lang::Hr | Lang::Bs | Lang::Kk | Lang::Hy | Lang::Mn) || lang.rule_file().is_some_and(|e| e.script == "Cyrl") {
             spelled = spell::spell_cyrillic_acronyms(text, lang);
             &*spelled
         } else {
@@ -1550,6 +1553,7 @@ impl G2p {
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
+        let lang = by_alphabet(text, lang);
         let text = cleaned(text, lang);
         let text = self.one_line(&text, lang);
         let text = composed(&text, lang);
@@ -1573,7 +1577,7 @@ impl G2p {
 
     /// The sentence pass of `lang` over the words of `text` (`token_outs`).
     fn plain_outs(&self, text: &str, lang: Lang, accent: Option<en_accent::Accent>) -> Vec<Out> {
-        // Arabic: letter variants, presentation forms, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
+        // Arabic: letter variants, Arabic-Indic digits (٢٥, ۱۲) and separators (ar::normalize)
         let digits;
         let text = if let Some(d) = lang.ar_dialect() {
             // the per-word lexicon is read by the rules, so it is installed here too: an Arabizi (`-Latn`) or
@@ -1848,6 +1852,15 @@ impl G2p {
                     if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
                         found = None;
                     }
+                    // es gl ast an: D. is don (D. José), but a letter among initials (J. D. Salinger, D. H. Lawrence)
+                    if lw == "d" && found.as_ref().is_some_and(|f| f.0 == "don") {
+                        let initial = |w: &str| w.chars().count() == 1 && w.chars().all(char::is_uppercase);
+                        let mut before = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
+                        let after = matches!((before.next(), before.next()), (Some(Tok::Punct('.')), Some(Tok::Word(p))) if initial(p));
+                        if after || next_word(ti + 2).is_some_and(|n| initial(n)) {
+                            found = None;
+                        }
+                    }
                     // fr vol, art, ex are words too (son dernier vol. / l'histoire de l'art. / mon ex.): abbreviations before
                     // a number, ex. also before a lower-case word
                     if lang.base() == Lang::Fr && matches!(lw.as_str(), "vol" | "art" | "ex") {
@@ -1897,11 +1910,16 @@ impl G2p {
                     // a multi-part hit written as initials, or an era marker (a. C., d. C., J.-C.) with no year before it
                     if found.as_ref().is_some_and(|f| f.2.contains('.')) {
                         let era = matches!(found.as_ref().map(|f| f.2.as_str()), Some("a.c" | "d.c" | "j.-c" | "j.c"));
-                        let era_bad = era && !toks[..ti].iter().rev().find(|t| !matches!(t, Tok::Sep)).is_some_and(|t| match t {
+                        let mut before = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
+                        let era_bad = era && !before.next().is_some_and(|t| match t {
                             Tok::Num(_) => true,
-                            // `apr. J.-C.`, `av. J.-C.`: the era follows its own abbreviation
-                            Tok::Punct('.') => true,
-                            Tok::Word(r) => r.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'M')),
+                            // `apr. J.-C.`, `III sec. a.C.`: the era follows an abbreviation, not an initial (A. C. Francisco)
+                            Tok::Punct('.') => !matches!(before.next(), Some(Tok::Word(p)) if p.chars().count() == 1 && p.chars().all(char::is_uppercase)),
+                            // terzo secolo a.C., século terceiro a.C.
+                            Tok::Word(r) => {
+                                let century = |w: &str| ["secol", "sécul", "millenn", "milén", "milên"].iter().any(|s| w.to_lowercase().starts_with(s));
+                                r.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'M')) || century(r) || matches!(before.next(), Some(Tok::Word(p)) if century(p))
+                            }
                             _ => false,
                         });
                         // (dotted letter acronyms U.S.A. stay when written without spaces)
@@ -2516,9 +2534,8 @@ impl G2p {
             } else if id == 2 && w.chars().filter(|c| c.is_alphabetic()).count() == 1 {
                 return None;
             } else {
-                // Cyrillic text of a language that has a file for it: az-cyrl, ku-cyrl
-                let own_file = if id == 1 { Lang::parse(&format!("{}-cyrl", lang.code())).filter(|&l| l != lang) } else { None };
-                let by = if id == 0 { Some(Lang::En) } else { own_file.or_else(|| script_reader(id, part)) };
+                // Cyrillic words of a language that has a file for them: az-cyrl, ku-cyrl (Arabic ones in a Kazakh text are Arabic)
+                let by = if id == 0 { Some(Lang::En) } else { alphabet_file(id, lang).filter(|_| id == 1).or_else(|| script_reader(id, part)) };
                 let Some(by) = by.filter(|&l| l.implemented() && self.missing_data(l).is_none()) else { continue };
                 handed_over(|| self.phonemize(part, by)).unwrap_or_default()
             };
@@ -2977,7 +2994,8 @@ const OTHER_SCRIPTS: &[(u32, u32, &str, &str)] = &[
     (0x1C50, 0x1C7F, "Olck", "sat"), (0x2C00, 0x2C5F, "Glag", "cu"), (0x2C80, 0x2CFF, "Copt", "cop"), (0x2D30, 0x2D7F, "Tfng", "zgh"), (0xA000, 0xA4CF, "Yiii", "ii"),
     (0xA4D0, 0xA4FF, "Lisu", "lis"), (0xA800, 0xA82F, "Sylo", "syl"), (0xA900, 0xA92F, "Kali", "kyu"), (0xA980, 0xA9DF, "Java", "jv-java"), (0xABC0, 0xABFF, "Mtei", "mni"),
     (0xAAE0, 0xAAFF, "Mtei", "mni"), (0x16A0, 0x16FF, "Runr", "non-runr"), (0x10000, 0x100FF, "Linb", "gmy"), (0x10300, 0x1032F, "Ital", "ett"), (0x10330, 0x1034F, "Goth", "got"),
-    (0x104B0, 0x104FF, "Osge", "osa"), (0x10B00, 0x10B3F, "Avst", "ae"),
+    (0x104B0, 0x104FF, "Osge", "osa"), (0x10B00, 0x10B3F, "Avst", "ae"), (0x1A00, 0x1A1F, "Bugi", "bug-bugi"), (0x1B00, 0x1B7F, "Bali", "ban-bali"), (0x1B80, 0x1BBF, "Sund", "su-sund"),
+    (0x1E900, 0x1E95F, "Adlm", "ff-adlm"),
 ];
 
 /// A character that belongs to the script of its neighbours: marks, modifier letters (ʼ in Ukrainian), hyphens.
@@ -2992,6 +3010,31 @@ fn own_scripts(lang: Lang) -> [u8; 2] {
     // Serbian, Croatian and Bosnian share one engine for both alphabets; every other reader of a non-Latin script leaves
     // Latin words to `push_word`
     [id, if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) || !lang.is_non_latin() && !matches!(lang, Lang::Ru | Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy) { 0 } else { id }]
+}
+
+/// The rule file of `lang` in another alphabet: az-cyrl, kk-arab, tt-latn.
+fn alphabet_file(id: u8, lang: Lang) -> Option<Lang> {
+    let tag = match id {
+        0 => "latn",
+        1 => "cyrl",
+        17 => "arab",
+        _ => return None,
+    };
+    Lang::parse(&format!("{}-{tag}", lang.code())).filter(|&l| l != lang && l.rule_file().is_some())
+}
+
+/// `lang`, or its rule file for the alphabet that the whole text is in: Tatar in Latin letters is read by tt-latn. The text must have a
+/// letter that names in English, German or French (Windows XP, Café Müller) and Arabic do not have.
+fn by_alphabet(text: &str, lang: Lang) -> Lang {
+    use unicode_normalization::UnicodeNormalization;
+    let plain = |c: char| neutral(c) || c != 'ë' && matches!(c, '\0'..='\u{FF}' | '\u{621}'..='\u{64A}');
+    let letters = || text.chars().filter(|&c| !neutral(c));
+    let Some(id) = letters().next().map(script_id).filter(|id| !own_scripts(lang).contains(id)) else { return lang };
+    if letters().any(|c| script_id(c) != id) || text.nfc().all(plain) {
+        return lang;
+    }
+    // (tiếng Việt in a Kazakh text is not Kazakh)
+    alphabet_file(id, lang).filter(|l| id != 0 || l.rule_file().is_some_and(|e| e.rules().reads(text))).unwrap_or(lang)
 }
 
 /// The script of a word that is written wholly in one that `lang` does not read (Latin letters are looked at elsewhere).

@@ -50,6 +50,6 @@ quarter	ceturtdaļa		CLDR rbnf/lv.xml
 threequarter	trīs ceturtdaļas		CLDR rbnf/lv.xml
 number_abbr	Nr.=numurs;nr.=numurs;№=numurs	full word not found in an opened source	ordinary usage
 abbr	p.m.ē.=pirms mūsu ēras;m.ē.=mūsu ērā;plkst.=pulksten;lpp.=lappuse;piem.=piemēram;utt.=un tā tālāk;u.c.=un citi;t.i.=tas ir;sk.=skatīt;dr.=doktors;prof.=profesors;g.=gads;pH=pē hā	the eras from CLDR, the others are the common orthographic ones	CLDR main/lv.xml dates
-million_abbr	M=miljonu|miljons|miljoni;bn=miljardu|miljards|miljardi;milj.=miljonu|miljons|miljoni;mljrd.=miljardu|miljards|miljardi;tūkst.=tūkstošu|tūkstotis|tūkstoši	zero|one|other; the currency word follows in the genitive plural	CLDR main/lv.xml numbers
+million_abbr	M=miljonu|miljons|miljoni;bn=miljardu|miljards|miljardi;milj.=miljonu|miljons|miljoni;mljrd.=miljardu|miljards|miljardi;tūkst.=tūkstošu|tūkstotis|tūkstoši;milj=miljonu|miljons|miljoni;mljrd=miljardu|miljards|miljardi	zero|one|other; the currency word follows in the genitive plural	CLDR main/lv.xml numbers
 ext_said	unknown	no source	-
 section	paragrāfs	the word for § before a number	CLDR annotations lv

@@ -29,7 +29,7 @@ date_order	dmy		CLDR 50 common/main/rm.xml
 date_form	{d} {month}[ {year}]		data/dates.txt
 months	da schaner;da favrer;da mars;d’avrigl;da matg;da zercladur;da fanadur;d’avust;da settember;d’october;da november;da december		CLDR 50 common/main/rm.xml
 weekdays	gli=glindesdi;ma=mardi;me=mesemna;gie=gievgia;ve=venderdi;so=sonda;du=dumengia		CLDR 50 common/main/rm.xml
-abbr	a.Cr.=avant Cristus;s.C.=suenter Cristus	eras	CLDR 50 common/main/rm.xml
+abbr	a.Cr.=avant Cristus;s.C.=suenter Cristus;s.Cr.=suenter Cristus;etc.=et cetera	eras	CLDR 50 common/main/rm.xml
 million_abbr	bn=milliarda|milliardas;mia=milliarda|milliardas;M=milliun|milliuns;miu=milliun|milliuns	forms: one|other	CLDR 50 common/main/rm.xml
 usd	dollar|dollars	forms: one|other	corrected: word after a number; data/rules/rm.rules
 eur	euro|euros	forms: one|other	CLDR 50 common/main/rm.xml; data/rules/rm.rules

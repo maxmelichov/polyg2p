@@ -30,8 +30,8 @@ date_form	[{year}-жыл ]{day_ord} {month}	the hyphen of 15-март is the ord
 months	январь;февраль;март;апрель;май;июнь;июль;август;сентябрь;октябрь;ноябрь;декабрь		CLDR 50 common/main/ky.xml
 weekdays	дш=дүйшөмбү;шш=шейшемби;шр=шаршемби;бш=бейшемби;жм=жума;иш=ишемби;жш=жекшемби		CLDR 50 common/main/ky.xml
 duration_form	{h} саат {m} мүнөт		CLDR 50 common/main/ky.xml
-abbr	б.з.ч.=биздин заманга чейин;б.з.=биздин заман	eras	CLDR 50 common/main/ky.xml
-million_abbr	bn=миллиард;млд=миллиард;M=миллион;млн=миллион		CLDR 50 common/main/ky.xml
+abbr	б.з.ч.=биздин заманга чейин;б.з.=биздин заман;ж.б.=жана башкалар	eras	CLDR 50 common/main/ky.xml
+million_abbr	bn=миллиард;млд=миллиард;M=миллион;млн=миллион;млрд=миллиард;трлн=триллион		CLDR 50 common/main/ky.xml
 usd	доллар		data/rules/ky.rules
 eur	евро		CLDR 50 common/main/ky.xml; data/rules/ky.rules
 gbp	фунт	CLDR: британия фунт стерлинги	data/rules/ky.rules

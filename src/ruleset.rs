@@ -224,8 +224,6 @@ pub struct Rules {
     suffix: bool,
     /// the endings `suffix = joined` is for; any short one when none is named
     endings: Vec<&'static str>,
-    /// `roman = yes`: capitals I V X of two letters and more are a number (gl `século XVIII`)
-    roman: bool,
     /// `[units]`, in the form of `units.rs`
     pub measures: Option<crate::units::UnitLang>,
     pub unit_first: bool,
@@ -782,7 +780,6 @@ impl Rules {
                                     p.r.suffix = w.next() == Some("joined");
                                     p.r.endings = w.collect();
                                 }
-                                "roman" => p.r.roman = v == "yes",
                                 "minus" => p.r.minus = p.r.minus.filter(|_| included).or(Some(v)),
                                 "thousands" => p.r.comma_thousands = *thousands.get_or_insert(v == ","),
                                 "ties" => p.r.keep_ties = v == "yes",
@@ -838,6 +835,8 @@ impl Rules {
                                 "marks" => p.r.marks = v.split_whitespace().collect(),
                                 "lexicon" if matches!(v, "nb" | "th") => p.r.lexicon = p.r.lexicon.or(Some(v)),
                                 "lexicon" => return Err("the word lists for lexicon are nb and th".into()),
+                                // (before 0.3: Roman numerals were read only with this key)
+                                "roman" => {}
                                 _ => return Err(format!("unknown key {k}")),
                             }
                         }
@@ -1442,13 +1441,8 @@ impl Rules {
         let colon = self.colon_length && text.contains('\u{A789}');
         let colons = if colon { text.replace('\u{A789}', ":") } else { String::new() };
         let text = if colon { colons.as_str() } else { text };
-        let romans = if self.roman { roman_numbers(text) } else { None };
-        let text = romans.as_deref().unwrap_or(text);
         if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
-            return match romans {
-                Some(s) => s.into(),
-                None => original.into(),
-            };
+            return original.into();
         }
         let mut cs: Vec<char> = text.chars().collect();
         if !self.text.is_empty() {
@@ -2233,26 +2227,6 @@ pub fn punct(text: &str, comma: bool) -> std::borrow::Cow<'_, str> {
     if text.chars().any(|c| to(c).is_some()) { text.chars().map(|c| to(c).unwrap_or(c)).collect::<String>().into() } else { text.into() }
 }
 
-/// The text with its Roman numerals from II to XXXIX as digits: capitals I V X, two and more, in the usual form.
-fn roman_numbers(text: &str) -> Option<String> {
-    let mut out = String::new();
-    let mut from = 0;
-    for w in text.split(|c: char| !c.is_alphanumeric()) {
-        if w.len() < 2 || !w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X')) {
-            continue;
-        }
-        let Some(n) = crate::regnal::value(w) else { continue };
-        let at = w.as_ptr() as usize - text.as_ptr() as usize;
-        if w == "VI" && crate::norm::word_in_capitals(&text[..at], w, &text[at + w.len()..]) {
-            continue;
-        }
-        out.push_str(&text[from..at]);
-        out.push_str(&n.to_string());
-        from = at + w.len();
-    }
-    (from > 0).then(|| out + &text[from..])
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -2269,9 +2243,6 @@ mod tests {
 
     #[test]
     fn numerals_in_capitals() {
-        assert_eq!(roman_numbers("EU VI O MAR"), None);
-        assert_eq!(roman_numbers("FELIPE VI E O PAPA PIO VI EN ROMA").as_deref(), Some("FELIPE 6 E O PAPA PIO 6 EN ROMA"));
-        assert_eq!(roman_numbers("O capítulo VI O VII congreso").as_deref(), Some("O capítulo 6 O 7 congreso"));
     }
 
     #[test]
@@ -2566,10 +2537,8 @@ mod tests {
 
     #[test]
     fn roman_numerals_and_gendered_ordinals() {
-        let r = rules("roman = yes\n[map]\na > a\n[num]\n1: un\n5: cinco\n%º:\n1: primeiro\n5: quinto\n15: décimo quinto\n%ª:\n1: primeira\n5: quinta\n15: décima quinta\n");
+        let r = rules("[map]\na > a\n[num]\n1: un\n5: cinco\n%º:\n1: primeiro\n5: quinto\n15: décimo quinto\n%ª:\n1: primeira\n5: quinta\n15: décima quinta\n");
         for (a, b) in [
-            ("século XVIII, Luís XIV", "século 18, Luís 14"),
-            ("X V IIII XM XIX. XXXX", "X V IIII XM 19. XXXX"),
             ("5.º posto, 5ª vez", "quinto posto, quinta vez"),
             ("15 x5º 5.ªa 0º", "15 x5º 5.ªa 0º"),
             ("15º 15.º 15ª", "15º décimo quinto décima quinta"),
