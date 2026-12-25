@@ -50,6 +50,17 @@ def house(ipa):
     return re.sub("ˈ([^aeiouəɛɔ]*(?:u̯[^aeiouəɛɔ]*)*)(?=[aeiouəɛɔ])", r"\1ˈ", ipa)
 
 
+# schwas that no other form tells
+SCHWA = {"danes": "dˈaːnəs", "sedem": "sˈeːdəm", "osem": "ˈoːsəm", "ves": "ʋˈəs", "vendar": "ʋˈəndar"}
+
+
+def fleeting(word, words):
+    """Is the e before the last consonant gone in the other forms (konec, konca; kakšen, kakšna), and so a schwa?"""
+    m = re.fullmatch("(.*[bcčdfghjklmnprsštvzž])e([bcčdfghjklmnprsštvzž])", word)
+    ends = ["a", "e", "i", "u", "o", "ega", "emu", "ih"]
+    return m and sum(m[1] + m[2] + e in words for e in ends) >= 2 and not any(word + e in words for e in ends)
+
+
 def main():
     path, out = sys.argv[1:]
     files = [n for n in zipfile.ZipFile(path).namelist() if n.endswith(".xml")]
@@ -61,7 +72,10 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         for w, c in sorted(words.items()):
             best = max(c, key=c.get)
-            f.write(f"{w}\t{house(best)}\n")
+            ipa = SCHWA.get(w) or house(best)
+            if fleeting(w, words):
+                ipa = re.sub("(ˈ.*[^ˈ])ɛ(?=u̯$|[^aeiouəɛɔː]+$)", r"\1ə", ipa)
+            f.write(f"{w}\t{ipa}\n")
     print(len(words), "forms", file=sys.stderr)
 
 

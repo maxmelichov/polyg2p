@@ -286,6 +286,7 @@ pub fn word(w: &str) -> String {
     }
     match c.as_str() {
         "mnr" => return "mənˈiər".into(),
+        "jesus" => return "jˈiəsœs".into(),
         "mev" | "mevrou" => return "məfrˈœu".into(),
         _ => {}
     }
