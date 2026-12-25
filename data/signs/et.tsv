@@ -50,6 +50,6 @@ quarter	veerand		CLDR rbnf/et.xml
 threequarter	kolmveerand	also correct	CLDR rbnf/et.xml
 number_abbr	nr=number;nr.=number;№=number	full word not in the source	ordinary usage
 abbr	eKr=enne Kristust;pKr=pärast Kristust;e.m.a=enne meie ajaarvamist;m.a.j=meie ajaarvamise järgi;lk=lehekülg;ptk=peatükk;nt=näiteks;jne=ja nii edasi;jm=ja muud;st=see tähendab;vt=vaata;tel=telefon;dr=doktor;pH=pee haa;kl=kell	the eras from the sources, the others are the common orthographic ones	CLDR main/et.xml dates; et.wikipedia.org, PKr
-million_abbr	M=miljon|miljonit;bn=miljard|miljardit;mln=miljon|miljonit;mld=miljard|miljardit	one|other; the currency word follows in the partitive	CLDR main/et.xml numbers
+million_abbr	M=miljon|miljonit;bn=miljard|miljardit;mln=miljon|miljonit;mld=miljard|miljardit;mlrd=miljard|miljardit	one|other; the currency word follows in the partitive	CLDR main/et.xml numbers
 ext_said	unknown	no source	-
 section	paragrahv	the word for § before a number	CLDR annotations et

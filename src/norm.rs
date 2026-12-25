@@ -277,7 +277,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
         // the Kazakh Wikipedia, "Қысқарған сөздер"
         Lang::Kk => &[("т.с.с", "тағы сол сияқты"), ("мыс", "мысалы")],
         // en.wiktionary, "Latin abbreviations"; the praenomina before a name: `bare_pass`
-        Lang::La => &[("etc", "et cetera"), ("i.e", "id est"), ("e.g", "exempli gratia")],
+        Lang::La => &[("etc", "et cetera"), ("a.c.n", "ante Christum natum"), ("p.c.n", "post Christum natum"), ("a.d", "anno Domini"), ("i.e", "id est"), ("e.g", "exempli gratia")],
         Lang::Sq => &[("dmth", "domethënë"), ("tel", "telefon")],
         Lang::Tl => &[("n.u", "ng umaga"), ("n.h", "ng hapon"), ("n.g", "ng gabi")],
         // the Luxembourgish Wikipedia, "Ofkierzung"
@@ -438,7 +438,8 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Da => matches!(key, "dr" | "frk" | "prof"),
         Lang::Eo => matches!(key, "dr" | "prof"),
         Lang::Kk => key == "др",
-        _ => key == "dr",
+        // (gl, ast, an: D. Xosé)
+        _ => key == "dr" || key == "d" && lang.rule_file().is_some(),
     }
 }
 
@@ -1933,7 +1934,7 @@ const ROMAN_AFTER: &[(Lang, &str, bool)] = &[
     (Lang::Es, "fase", true), (Lang::Es, "parte", true), (Lang::Es, "libro", false), (Lang::Es, "volumen", false), (Lang::Es, "artículo", false),
     (Lang::Pt, "século", false), (Lang::Pt, "capítulo", false), (Lang::Pt, "tomo", false), (Lang::Pt, "ato", false), (Lang::Pt, "título", false),
     (Lang::Pt, "fase", true), (Lang::Pt, "parte", true), (Lang::Pt, "livro", false), (Lang::Pt, "volume", false), (Lang::Pt, "artigo", false),
-    (Lang::It, "capitolo", false), (Lang::It, "atto", false), (Lang::It, "titolo", false), (Lang::It, "fase", true), (Lang::It, "parte", true),
+    (Lang::It, "secolo", false), (Lang::It, "capitolo", false), (Lang::It, "atto", false), (Lang::It, "titolo", false), (Lang::It, "fase", true), (Lang::It, "parte", true),
     (Lang::It, "libro", false), (Lang::It, "volume", false), (Lang::It, "tomo", false), (Lang::It, "articolo", false), (Lang::It, "canto", false),
 ];
 
@@ -2287,7 +2288,7 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
                 let w = IT_ORD[v as usize - 1];
                 if fem { format!("{}a", &w[..w.len() - 1]) } else { w.to_string() }
             };
-            if next_adjacent && matches!(next_lc.as_str(), "secolo" | "millennio") {
+            if next_adjacent && matches!(next_lc.as_str(), "secolo" | "sec" | "millennio") {
                 Some((ord(false), e))
             } else if lone_i && !(clause_end || matches!(next_lc.as_str(), "di" | "d")) {
                 // `il libro I promessi sposi`: the article

@@ -13,3 +13,4 @@ duration_form	{h} oris {m} minûts	hour forms: one|other ore|oris; minute forms:
 usd	dolar|dolars	forms: one|other	corrected: word after a number; data/rules/fur.rules
 eur	euro|euros	forms: one|other	CLDR 50 common/main/fur.xml; data/rules/fur.rules
 gbp	sterline britaniche|sterlinis britanichis	forms: one|other	CLDR 50 common/main/fur.xml
+abbr	p.d.C.=prin di Crist;d.d.C.=dopo di Crist;d.C.=dopo di Crist;e v.i.=e vie indevant		ordinary usage

@@ -1,0 +1,53 @@
+// Fulah in the Adlam alphabet. Each letter stands for one letter of the Latin spelling, which ff reads, with its numbers and its stress.
+// Sources: Wikipedia "Adlam script"; the character names of the Unicode block Adlam.
+name = Fulah (Adlam)
+alias = ful-adlm
+script = Adlm
+status = unmeasured
+spelling_of = ff
+
+[classes]
+V = a e i o u
+C = b ɓ c d ɗ f g h j k l m n ŋ ñ p q r s t v w x y ƴ z
+
+[pre]
+𞤢 > a
+𞤣 > d
+𞤤 > l
+𞤥 > m
+𞤦 > b
+𞤧 > s
+𞤨 > p
+𞤩 > ɓ
+𞤪 > r
+𞤫 > e
+𞤬 > f
+𞤭 > i
+𞤮 > o
+𞤯 > ɗ
+𞤰 > ƴ
+𞤱 > w
+𞤲 > n
+𞤳 > k
+𞤴 > y
+𞤵 > u
+𞤶 > j
+𞤷 > c
+𞤸 > h
+𞤹 > q
+𞤺 > g
+𞤻 > ñ
+𞤼 > t
+𞤽 > ŋ
+𞤾 > v
+𞤿 > x
+𞥀 > gb
+𞥁 > z
+𞥂 > kp
+𞥃 > sh
+// the signs: a long vowel, a long consonant, the glottal stop; the others are not read
+𞥄 > a / a_
+{V}𞥅 > {V}{V}
+{C}𞥆 > {C}{C}
+𞥇 > '
+[𞥊𞥄𞥅𞥆𞥈𞥉𞥋] > 0

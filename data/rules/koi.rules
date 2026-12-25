@@ -65,6 +65,8 @@ z > ʒ / _(ʃ|ʒ|t͡ʃ|d͡ʒ|t͡ɕ|d͡ʑ)
 2000000: << миллион[ >>]
 
 [units]
+млн = миллион
+млрд = миллиард
 // words: no source found for this language, borrowed: the Russian words, as is the practice in the country
 km = километр
 км = километр

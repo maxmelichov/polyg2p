@@ -13,3 +13,4 @@ duration_form	{h} Stünnen {m} Minuten		CLDR 50 common/main/nds.xml
 usd	Dollar		data/rules/nds.rules
 eur	Euro		data/rules/nds.rules
 gbp	Pund		data/rules/nds.rules
+abbr	v.Chr.=vör Christus;n.Chr.=na Christus;Jh.=Johrhunnert;z.B.=to’n Bispeel		ordinary usage

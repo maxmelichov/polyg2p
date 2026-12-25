@@ -20,7 +20,7 @@ date_form	{d} de {month}[ {year}]		data/dates.txt
 months	januario;februario;martio;april;maio;junio;julio;augusto;septembre;octobre;novembre;decembre		CLDR 50 common/main/ia.xml
 weekdays	lun|lu=lunedi;mar|ma=martedi;mer|me=mercuridi;jov|jo=jovedi;ven|ve=venerdi;sab|sa=sabbato;dom|do=dominica		CLDR 50 common/main/ia.xml
 duration_form	{h} horas {m} minutas	hour forms: one|other hora|horas; minute forms: one|other minuta|minutas	CLDR 50 common/main/ia.xml
-abbr	a.Chr.=ante Christo;p.Chr.=post Christo	eras	CLDR 50 common/main/ia.xml
+abbr	a.Chr.=ante Christo;p.Chr.=post Christo;a.C.=ante Christo;p.C.=post Christo	eras	CLDR 50 common/main/ia.xml
 million_abbr	bn=milliardo|milliardos;mld=milliardo|milliardos;M=million|milliones;mln=million|milliones	forms: one|other	CLDR 50 common/main/ia.xml
 usd	dollar|dollares	forms: one|other	corrected: word after a number; data/rules/ia.rules
 eur	euro|euros	forms: one|other	CLDR 50 common/main/ia.xml; data/rules/ia.rules

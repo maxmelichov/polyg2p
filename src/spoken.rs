@@ -261,6 +261,7 @@ pub(crate) fn bare() -> &'static G2p {
 }
 
 pub(crate) fn pass(text: &str, lang: Lang) -> String {
+    let lang = crate::by_alphabet(text, lang);
     let cleaned = crate::cleaned(text, lang);
     let line = bare().one_line(&cleaned, lang);
     let line = crate::composed(&line, lang);

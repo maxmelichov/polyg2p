@@ -16,3 +16,4 @@ weekdays	Tne=It-Tnejn;Tli=It-Tlieta;Erb=L-Erbgħa;Ħam=Il-Ħamis;Ġim=Il-Ġimgħ
 usd	dollaru		data/rules/mt.rules
 eur	ewro		CLDR 50 common/main/mt.xml; data/rules/mt.rules
 gbp	lira		data/rules/mt.rules
+abbr	QK=qabel Kristu;WK=wara Kristu		ordinary usage

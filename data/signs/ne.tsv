@@ -45,7 +45,7 @@ half	आधा		program
 quarter	unknown		
 threequarter	तीन चौथाई		program
 number_abbr	नं.=नम्बर		newiki "वडा नं. १२"
-abbr	ई.पू.=ईसा पूर्व;वि.सं.=विक्रम संवत्;कि.मी.=किलोमिटर;रु.=रुपैयाँ		CLDR eras, units, currencies ne; वि.सं.: O
+abbr	ई.पू.=ईसा पूर्व;वि.सं.=विक्रम संवत्;कि.मी.=किलोमिटर;रु.=रुपैयाँ;ई.सं.=ईस्वी संवत्;प्रा.लि.=प्राइभेट लिमिटेड		CLDR eras, units, currencies ne; वि.सं.: O
 million_abbr	bn=अरब	M: ten lakhs, no single word; the number itself changes (1.5M = 15 lakhs)	CLDR numbers ne (long)
 ext_said	unknown		
 range_cue	पृष्ठ;अध्याय;पाना		ordinary word of the language

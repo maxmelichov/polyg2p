@@ -189,6 +189,8 @@ $ = доллар
 & = ва
 
 [units]
+млн = миллион
+млрд = миллиард
 // words: no source found for this language, borrowed: the Russian words, as is the practice in the country
 km = километр
 км = километр

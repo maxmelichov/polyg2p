@@ -168,6 +168,8 @@ $ = доллар
 & = ва
 
 [units]
+млн = миллион
+млрд = миллиард
 // words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
 km = километр
 км = километр

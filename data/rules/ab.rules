@@ -56,6 +56,9 @@ CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш
 ӡ > d͡z
 ӡә > d͡ʑʷ
 и > i
+// уи wəj, ииз jəjz; -ии of Russian names: абхазии
+и > əj / #[иу]_
+и > i / {CYR}_и#
 и > j / #_{V} | {V}_
 // between a consonant and a vowel it is ы + й (ақьаҳиа akʲʰaħəja), as у is ы + у
 и > əj / _{V}
@@ -207,6 +210,7 @@ CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш
 $ = доллар
 
 [units]
+млн = миллион
 // words: no source found for this language, borrowed: the Russian words, as is the practice in the country
 km = километр
 км = километр

@@ -156,9 +156,11 @@ pub fn heading(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Option<S
         if line.contains(|c: char| c.is_ascii_uppercase()) && !line.contains(small) && words().nth(1).is_some() {
             let mut rest = 0;
             for w in words() {
-                let roman = w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X'));
+                let at = w.as_ptr() as usize - line.as_ptr() as usize;
+                // (mt XI TRID?: xi is a word)
+                let word = lang.rule_file().is_some() && crate::numtail::is_word(lang, &line[..at], w, &line[at + w.len()..]);
+                let roman = !word && w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X'));
                 if (is_acronym(w) || lang.base() == Lang::De && crate::de::spelled_acronym(w)) && w.contains(['A', 'E', 'I', 'O', 'U', 'Y']) && !roman && !said_by_letter(w, lang) && fixed(w, lang).is_none() && known(&lower(w)) {
-                    let at = w.as_ptr() as usize - line.as_ptr() as usize;
                     out.push_str(&line[rest..at]);
                     out.push_str(&lower(w));
                     rest = at + w.len();
@@ -470,9 +472,13 @@ pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
         }
         return Some(letters.iter().map(|&c| balkan_letter(c, lang)).collect::<Option<Vec<_>>>()?.join(" "));
     }
-    // be: the vowelless ones (СССР) and БДУ; ЗША is a word [ʂːa] (Wiktionary)
-    if lang == Lang::Be {
-        let vowel = |c: char| "АЕЁІОУЫЭЮЯ".contains(c);
+    // be: the vowelless ones (СССР) and БДУ; ЗША is a word [ʂːa] (Wiktionary). The same names in the languages of the rule files that
+    // read them (not Church Slavonic); ХХ is a Roman numeral there
+    if lang.rule_file().is_some_and(|e| !e.rules().reads("э") || letters.iter().all(|&c| c == 'Х')) {
+        return None;
+    }
+    if lang == Lang::Be || lang.rule_file().is_some() {
+        let vowel = |c: char| "АЕЁИІОУЫЭЮЯӘӨҮӐӖӲӦ".contains(c);
         if !shouted && consonant_pair(&letters, &vowel, lang) {
             return Some(letters.iter().map(|&c| if vowel(c) { Some(c.to_lowercase().to_string()) } else { be_letter(c).map(String::from) }).collect::<Option<Vec<_>>>()?.join(" "));
         }

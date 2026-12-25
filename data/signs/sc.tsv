@@ -20,7 +20,7 @@ date_order	dmy		CLDR 50 common/main/sc.xml
 date_form	{d} de {month}[ de su {year}]		data/dates.txt
 months	ghennàrgiu;freàrgiu;martzu;abrile;maju;làmpadas;trìulas;austu;cabudanni;santugaine;santandria;nadale		CLDR 50 common/main/sc.xml
 weekdays	lun=lunis;mar=martis;mèr=mèrcuris;giò=giòbia;che=chenàbura;sàb=sàbadu;dom=domìniga		CLDR 50 common/main/sc.xml
-abbr	a.C.=in antis de Cristu;p.C.=a pustis de Cristu	eras	CLDR 50 common/main/sc.xml
+abbr	a.C.=in antis de Cristu;p.C.=a pustis de Cristu;d.C.=a pustis de Cristu;ecc.=etzètera;etc.=etzètera	eras	CLDR 50 common/main/sc.xml
 million_abbr	bn=milliardu|milliardos;Mrd=milliardu|milliardos;M=millione|milliones;Mln=millione|milliones	forms: one|other	CLDR 50 common/main/sc.xml
 usd	dòllaru|dòllaros	forms: one|other	corrected: word after a number; data/rules/sc.rules
 eur	èuro|èuros	forms: one|other	CLDR 50 common/main/sc.xml; data/rules/sc.rules

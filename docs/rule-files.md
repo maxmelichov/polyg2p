@@ -43,10 +43,11 @@ file names, and no further: `numbers = en-au` in `tpi.rules` serves all files th
 one (`thousand ten one` for 10,001 and 11,000) is lent too, and the larger one keeps the words. From the square of the largest unit on (a thousand thousands) a number has no word. English, Mandarin and Japanese
 numbers need the data files of those languages), `english = en-gb` (texts that mix the language's own spelling with English spelling,
 word by word: a word of the English dictionary is read in that English, `en` or an accent code, and `[english]` writes it in the sounds of
-the language; see below), `roman = yes` (capitals I V X of two letters and more are a cardinal number: `século XVIII`), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
+the language; see below), `jamo = yes` (Hangul syllables are split into letters), `ties = yes` (keep tie bars in the output), `include = xx` (start from another
 file: its rewrites run first, its `[map]` rules lose against this file's, single entries here replace its entries; the other file may have an
 `include` itself). A word in another script is read by the file when its rules cover all its letters, else by that
-script's language.
+script's language. A text that is wholly in the second alphabet of a language is read by the file of that alphabet when there is one (`tt` with Latin letters:
+`tt-latn`, `kk` with Arabic ones: `kk-arab`); a line of plain ASCII letters in a language of another alphabet is English.
 
 **`[classes]`** `V = a e i o u`. Members are separated by spaces and may be longer than one letter; `{FV}` inside a
 definition inserts another class.
@@ -108,6 +109,7 @@ the remainder, `<%set<` `>%set>` `=%set=` by another rule set, `[...]` only when
 of its own starts a set; the first set is the cardinal. The CLDR data (Unicode licence) has these rules for many
 languages (common/rbnf); its arrows `←← →→` are accepted. A set named `%ordinal` reads a number joined to a word by a
 hyphen (ky `19-кылым`, not `5-ке`), sets named `%º` and `%ª` a number with that sign (gl `9.º posto`, `15ª vez`; a bare º only up to ten, `30º` is a temperature). Write every number word so that `[map]` reads it.
+A file with number words also reads Roman numerals from II to XXXIX (`século XVIII`), capitals of two letters and more.
 
 **`[symbols]`** `% = per cent`, also `& + @ ° = $ € £ ¥`. **`[abbrev]`** `dr = doctor` (read when a period follows).
 **`[units]`** `km = kilometre, kilometres` (read directly after a number: the form after 1, then the form after any other

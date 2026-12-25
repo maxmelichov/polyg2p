@@ -18,6 +18,8 @@ minus = مَنٛفی // both are the Urdu words; their vowel signs are ours
 [classes]
 // consonant letters, vowel signs, long-vowel phones
 K = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ہ ھ ع
+// (ھ is the breath of the letter before it)
+B = ب پ ت ٹ ث ج چ ح خ د ڈ ذ ر ڑ ز ژ س ش ص ض ط ظ غ ف ق ک گ ل م ن ہ ع
 S = َ ِ ُ ٔ ٕ ٟ
 L = aː eː iː oː uː əː ɨː
 P = a e i o u ɔ ə ɨ aː eː iː oː uː əː ɨː ã ẽ ĩ õ ũ ɔ̃ ə̃ ɨ̃ ãː ẽː ĩː õː ũː ə̃ː ɨ̃ː
@@ -46,6 +48,16 @@ PV = a e i o u ɔ ə ɨ aː eː iː oː uː ɔː əː ɨː əi̯
 ِٛ > ِ
 ٕٛ > ٕ
 ٔٛ > ٔ
+// typed in the order of the sound: مٗوجٗود; ۅ for ۄ
+ٗو > وٗ
+ٖی > یٖ
+ۅ > ۄ
+ێ > یٚ
+// a last ہ without a mark after a consonant: تہ, کرنہ
+0 > ٕ / {K}ہ_#
+// words written with consonants only: نگر naɡar, رحمت rahmat
+0 > َ / #(و|ی|{B}ھ?)_{B}ھ?({B}ھ?)?({B}ھ?)?(ہٕ)?#
+0 > َ / #(و|ی|{B}ھ?)َ{B}ھ?_{B}ھ?# | #(و|ی|{B}ھ?)َ{B}ھ?{B}ھ?_{B}ھ?#
 
 [map]
 ب > b
@@ -263,6 +275,29 @@ initial
 [words]
 // the Urdu word for the decimal sign: its last ہ is silent there
 اَعشارِیَہ aʃˈaːrija
+// frequent words written without their vowels
+چھ t͡ʃʰu
+چھہ t͡ʃʰu
+کہ ki
+محمد muhˈamad
+علم ˈilim
+فلم fˈilim
+ملک mˈuluk
+تم tˈim
+یم jˈim
+یس jˈus
+ہنز hˈɨnz
+ہنٛز hˈɨ̃z
+ہنٛد hˈund
+ہند hˈund
+مںز mˈãz
+منز mˈãz
+مختلف mukʰtˈalif
+متعلق mutˈalik
+کمپیوٹر kampjˈuːʈar
+یوسف jˈuːsuf
+مذہب mˈazhab
+دیو dˈeːʋ
 
 [clitics]
 تہٕ

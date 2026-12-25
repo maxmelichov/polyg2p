@@ -49,6 +49,6 @@ half	jedna polovina	půl before a noun	CLDR rbnf/cs.xml
 quarter	jedna čtvrtina	čtvrt before a noun	CLDR rbnf/cs.xml
 threequarter	tři čtvrtiny		CLDR rbnf/cs.xml
 number_abbr	č.=číslo;č. j.=číslo jednací;№=číslo		ordinary usage
-abbr	př. n. l.=před naším letopočtem;n. l.=našeho letopočtu;př. Kr.=před Kristem;str.=strana;např.=například;atd.=a tak dále;apod.=a podobně;tj.=to jest;odst.=odstavec;tel.=telefon;ul.=ulice;pH=pé há	the era from CLDR, the others are the common orthographic ones	CLDR main/cs.xml dates
+abbr	př. n. l.=před naším letopočtem;n. l.=našeho letopočtu;př. Kr.=před Kristem;str.=strana;např.=například;atd.=a tak dále;apod.=a podobně;tj.=to jest;t. j.=to jest;odst.=odstavec;tel.=telefon;ul.=ulice;pH=pé há	the era from CLDR, the others are the common orthographic ones	CLDR main/cs.xml dates
 million_abbr	M=milion|miliony|milionu|milionů;bn=miliarda|miliardy|miliardy|miliard;mil.=milion|miliony|milionu|milionů;mld.=miliarda|miliardy|miliardy|miliard;tis.=tisíc|tisíce|tisíce|tisíc	one|few|many|other; many = after a decimal (10,548 milionu); the currency word follows in the genitive plural	CLDR main/cs.xml numbers
 ext_said	unknown	no source	-

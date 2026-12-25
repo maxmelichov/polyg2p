@@ -11,7 +11,7 @@ date_form	{d} de {month}[ {year}]		vec.wikipedia.org, the pages of the days
 months	jenaro;febraro;marso;aprile;majo;jugno;lujo;agosto;setenbre;otobre;novenbre;dezenbre		CLDR 50 common/main/vec.xml
 weekdays	lun=luni;mar=marti;mer=mèrcore;zob=zoba;vèn=vènare;sab=sabo;dom=doménega		CLDR 50 common/main/vec.xml
 duration_form	{h} ore {m} menuti	hour forms: one|other ora|ore; minute forms: one|other menuto|menuti	CLDR 50 common/main/vec.xml
-abbr	v.C.=vanti Cristo;d.C.=daspò Cristo	eras	CLDR 50 common/main/vec.xml
+abbr	v.C.=vanti Cristo;d.C.=daspò Cristo;a.C.=vanti Cristo;ecc.=eccetera	eras	CLDR 50 common/main/vec.xml
 million_abbr	bn=miliardo|miliardi;mld=miliardo|miliardi;M=milion|milioni;mln=milion|milioni	forms: one|other	CLDR 50 common/main/vec.xml
 usd	dołaro|dołari	forms: one|other	corrected: word after a number; data/rules/vec.rules
 eur	euro		CLDR 50 common/main/vec.xml; data/rules/vec.rules

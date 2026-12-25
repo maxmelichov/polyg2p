@@ -114,6 +114,7 @@ azg			alphabet	tone	3		a word list with tone	source
 azz			alphabet	vowel length, glottal stop	3		a word list with vowel length and the glottal stop	source
 ba			alphabet	vowel quality=, consonant quality=, stress=	2		-	file
 ban			alphabet	schwa~, stress=	1		the prefixes ma- pa- da- with a or ə	file
+ban-bali			abugida	word limits, stress=	2		word splitting for running aksara	file
 bao			alphabet	tone, stress	3		a word list with tone	source
 bap			abugida	consonant quality, vowel length	3		the Kirat Rai script	source
 bar			alphabet	vowel length, spelling not fixed	3		a word list with vowel length	file
@@ -230,7 +231,8 @@ btx			alphabet	e and ɯ in plain spelling, stress	2		a list of numbers above ten
 bua			alphabet	stress~, short vowels~	2		a source for э after ү in later syllables	source
 buc			alphabet	stress=, consonant quality=	2		a source for the stress	source
 bud			alphabet	tone	3		a word list with tone	source
-bug			alphabet	schwa~, stress=	1		the Lontara script, which leaves out final and long consonants	file
+bug			alphabet	schwa~, stress=	1		measured words	file
+bug-bugi			abugida	final consonants, long consonants, stress=	3		a word list with the full spelling	file
 buk			alphabet	tone, nasality, stress~	3		a word list with tone and nasal vowels	source
 bum			alphabet	tone, spelling not fixed	3		a word list with tone	source
 bus			alphabet	tone	3		a word list with tone	source
@@ -440,6 +442,7 @@ fan			alphabet	tone, spelling not fixed	3		a word list with tone	source
 fax			alphabet	stress=	2		a source for the stress	source
 fbl			alphabet	stress=	2		number words	source
 ff			alphabet	glottal stop=, stress?	2		number words by region	file
+ff-adlm			alphabet	stress?	2		as the Latin file	file
 ffm			alphabet	nothing	1		regional tens	source
 fi	Finnish	Latn	alphabet	stress=, long consonants~	2	rules with stress and word lists	the consonant doubled between words; compounds	file
 fia			alphabet	tone, spelling not fixed	3		a word list with tone	source
@@ -1414,6 +1417,7 @@ stq			alphabet	nothing	2		-	source
 stv			abugida	unwritten vowels=, vowel length~, long consonants	3		number words; a word list with length	source
 sty			alphabet	stress	2		a word list; number words	source
 su			alphabet	schwa~, stress=	2		words written without the accent of é	file
+su-sund			abugida	stress=	2		as the Latin file	file
 suc			alphabet	stress?	2		a rule or list for stress	source
 sue			alphabet	tone, stress~	3		a word list with tone	source
 suk			alphabet	tone, vowel quality	3		a word list with tone and vowel quality	source

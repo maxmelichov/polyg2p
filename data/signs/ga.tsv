@@ -33,3 +33,4 @@ million_abbr	bn=bhilliún|bhilliún|bhilliún|mbilliún|billiún;B=bhilliún|bhi
 usd	dollar		data/rules/ga.rules
 eur	euro		CLDR 50 common/main/ga.xml; data/rules/ga.rules
 gbp	punt	CLDR: phunt steirling|phunt steirling|phunt steirling|bpunt steirling|punt steirling	data/rules/ga.rules
+abbr	r.C.=roimh Chríost;i.C.=iar gCríost		ordinary usage

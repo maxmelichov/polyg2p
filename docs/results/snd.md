@@ -3,14 +3,14 @@
 Rules in `data/rules/snd.rules`: the Arabic script of 52 letters and, in the same file, the Devanagari spelling of India. Implosives,
 aspirates, ʂ, nasal vowels from ن.
 **The short vowels are a guess.** The Arabic script leaves out ə ɪ ʊ and does not tell iː from eː or oː from uː. The file puts ə where two
-consonants need a vowel, nothing at the end of a word (but ʊ in the infinitive), iː for ي and oː for و; about 55 frequent words are listed. Written
+consonants need a vowel, nothing at the end of a word (but ʊ in the infinitive), iː for ي and oː for و; about 860 words are listed, 560 of them with the vowels that their Devanagari or vowelled spelling has in Wikidata (CC0). Written
 marks are read, and Devanagari has all vowels.
 
 `جي` is `ʤeː`, the form of all oblique masculines and before `اندر`, `باري ۾` (only the feminine is jī); `ملڪ mʊlkʊ`, `هجڻ hʊʤəɳʊ`, `ڪڏهن kəɗəhɪ̃`, `جيڪڏهن`,
 `اهي ɪheː` are in the word list (E. Trumpp, Grammar of the Sindhi Language, 1872: jēkaḍehē, huje, nouns in -u; Wikipedia "Sindhi language").
 
 **Score.** Reference: WikiPron `snd_arab_narrow` and `snd_arab_broad` (CC BY-SA, evaluation only). Development part, 472 words,
-with the folds of `tools/collapse_snd.py` (notation, final short vowel): **60.0%**, 13.0% phone errors (58.5%, 13.6% before the rules for Arabic words). Most errors are ə for ɪ or ʊ.
+with the folds of `tools/collapse_snd.py` (notation, final short vowel): **60.0%**, 13.0% phone errors (58.5%, 13.6% before the rules for Arabic words). With the word list of 2026-12-25 **63.8%**, 12.0%. Most errors are ə for ɪ or ʊ.
 
 Arabic words have their vowels from their shape: `شاعر عالم` -ɪ-, `مشهور` -uː-, `انتظام استعمال` ɪ-ɪ-, `مستقبل` mʊsta-ɪ-, `مطالعو` mʊ-, -ɪstaːn, and no vowel in the last cluster of `لفظ فرش گوشت`. The two thirds of the words the rules
 were written on went from 57.1% to 59.4%; the third that was not looked at stays at 61.1% (11.6% to 11.5% phone errors), as few such words are in it. In running text (137 000 words of Wikipedia) 1.6% of the words change.

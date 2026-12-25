@@ -13,5 +13,5 @@ fn sentences_keep_their_reading() {
         assert_eq!(g.phonemize(c[1], Lang::parse(c[0]).unwrap()), c[2], "{l}");
         n += 1;
     }
-    assert_eq!(n, 364);
+    assert_eq!(n, 439);
 }

@@ -1,0 +1,58 @@
+// Balinese in Aksara Bali. The rules turn it into the Latin spelling, which ban reads, with its numbers and its stress.
+// The aspirated, retroflex and long letters of Sanskrit and Kawi words are read as the plain ones; ᬳ starts a word or a syllable without a sound (ᬳᬦ ana).
+// Sources: Wikipedia "Balinese script"; the character names of the Unicode block Balinese.
+name = Balinese (Aksara Bali)
+alias = ban-aksara
+script = Bali
+status = unmeasured
+spelling_of = ban
+
+[classes]
+K = ᬓ ᬔ ᬕ ᬖ ᬗ ᬘ ᬙ ᬚ ᬛ ᬜ ᬝ ᬞ ᬟ ᬠ ᬡ ᬢ ᬣ ᬤ ᬥ ᬦ ᬧ ᬨ ᬩ ᬪ ᬫ ᬬ ᬭ ᬮ ᬯ ᬰ ᬱ ᬲ ᬳ
+KL = k k g g ng c c j j ny t t d d n t t d d n p p b b m y r l w s s s h
+// what replaces the vowel a of a letter, or stands before it
+VS = ᬵ ᬶ ᬷ ᬸ ᬹ ᬺ ᬻ ᬼ ᬽ ᬾ ᬿ ᭀ ᭁ ᭂ ᭃ ᭄
+
+[pre]
+᬴ > 0
+ᬳ > 0 / _{VS}
+ᬳ > a
+{K} > {KL}a / _~{VS}
+{K} > {KL}
+ᬵ > a
+ᬶ > i
+ᬷ > i
+ᬸ > u
+ᬹ > u
+ᬺ > re
+ᬻ > re
+ᬼ > le
+ᬽ > le
+ᬾ > é
+ᬿ > ai
+ᭀ > o
+ᭁ > au
+ᭂ > e
+ᭃ > e
+᭄ > 0
+ᬀ > m
+ᬁ > ng
+ᬂ > ng
+ᬃ > r
+ᬄ > h
+ᬅ > a
+ᬆ > a
+ᬇ > i
+ᬈ > i
+ᬉ > u
+ᬊ > u
+ᬋ > re
+ᬌ > re
+ᬍ > le
+ᬎ > le
+ᬏ > é
+ᬐ > ai
+ᬑ > o
+ᬒ > o
+᭞ > ,
+᭟ > .

@@ -126,6 +126,8 @@ $ = dollar
 № = nomer
 
 [units]
+mln = million
+mlrd = milliard
 km = kilometr
 m = metr
 sm = santimetr
@@ -208,3 +210,31 @@ t = tonna
 1000001: <%cardinal< million >>
 1000000000: <%cardinal< milliardıncı
 1000000001: <%cardinal< milliard >>
+
+[letters]
+a = ɑ
+b = be
+c = d͡ʒe
+d = de
+e = e
+f = fe
+g = ɡe
+h = he
+i = i
+j = ʒe
+k = ke
+l = le
+m = me
+n = ne
+o = o
+p = pe
+q = qɑ
+r = re
+s = se
+t = te
+u = u
+v = ve
+w = ve
+x = iks
+y = je
+z = ze

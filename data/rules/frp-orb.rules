@@ -11,7 +11,6 @@ name = Arpitan (ORB spelling)
 alias = arpitan-orb
 script = Latn
 status = unmeasured
-roman = yes
 
 [classes]
 V = a e i o u y à â á é è ê ë î ï ô ö ù û ü œ

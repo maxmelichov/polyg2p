@@ -13,7 +13,6 @@ decimal = koma
 minus = min
 dot = titik
 range = nganti
-roman = yes
 
 [classes]
 V = a e i o u é è ê ĕ å

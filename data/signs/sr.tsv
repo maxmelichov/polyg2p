@@ -51,5 +51,5 @@ quarter	četvrtina		CLDR rbnf/sr.xml
 threequarter	tri četvrtine		CLDR rbnf/sr.xml
 number_abbr	br.=broj;№=broj;бр.=broj	not found in an opened source	ordinary usage
 abbr	p. n. e.=pre nove ere;n. e.=nove ere;str.=strana;npr.=na primer;itd.=i tako dalje;tj.=to jest;dr=doktor;prof.=profesor;ul.=ulica;god.=godine;pH=pe ha;п. н. е.=pre nove ere;н. е.=nove ere;стр.=strana;нпр.=na primer;итд.=i tako dalje;тј.=to jest;др=doktor;проф.=profesor;ул.=ulica;год.=godine	the eras from CLDR, the others are the common orthographic ones	CLDR main/sr.xml dates
-million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi;мил.=milion|miliona|miliona;млрд.=milijarda|milijarde|milijardi	one|few|other; the currency word follows in the genitive plural	CLDR main/sr.xml numbers
+million_abbr	M=milion|miliona|miliona;bn=milijarda|milijarde|milijardi;mil.=milion|miliona|miliona;mlrd.=milijarda|milijarde|milijardi;мил.=milion|miliona|miliona;млрд.=milijarda|milijarde|milijardi;mlrd=milijarda|milijarde|milijardi;млрд=milijarda|milijarde|milijardi;mil=milion|miliona|miliona;мил=milion|miliona|miliona	one|few|other; the currency word follows in the genitive plural	CLDR main/sr.xml numbers
 ext_said	unknown	no source	-

@@ -50,6 +50,6 @@ quarter	ketvirtis	also ketvirtadalis	CLDR rbnf/lt.xml
 threequarter	trys ketvirčiai		CLDR rbnf/lt.xml
 number_abbr	Nr.=numeris;nr.=numeris;№=numeris	full word not found in an opened source	ordinary usage
 abbr	pr. Kr.=prieš Kristų;po Kr.=po Kristaus;pr. m. e.=prieš mūsų erą;m.=metai;d.=diena;val.=valanda;p.=puslapis;psl.=puslapis;pvz.=pavyzdžiui;t. y.=tai yra;ir t. t.=ir taip toliau;dr.=daktaras;prof.=profesorius;g.=gatvė;pH=pė ha	the eras from CLDR, the others are the common orthographic ones	CLDR main/lt.xml dates
-million_abbr	M=milijonas|milijonai|milijono|milijonų;bn=milijardas|milijardai|milijardo|milijardų;mln.=milijonas|milijonai|milijono|milijonų;mlrd.=milijardas|milijardai|milijardo|milijardų;tūkst.=tūkstantis|tūkstančiai|tūkstančio|tūkstančių	one|few|many|other; the currency word follows in the genitive plural	CLDR main/lt.xml numbers
+million_abbr	M=milijonas|milijonai|milijono|milijonų;bn=milijardas|milijardai|milijardo|milijardų;mln.=milijonas|milijonai|milijono|milijonų;mlrd.=milijardas|milijardai|milijardo|milijardų;tūkst.=tūkstantis|tūkstančiai|tūkstančio|tūkstančių;mln=milijonas|milijonai|milijono|milijonų;mlrd=milijardas|milijardai|milijardo|milijardų	one|few|many|other; the currency word follows in the genitive plural	CLDR main/lt.xml numbers
 ext_said	unknown	no source	-
 section	paragrafas	the word for § before a number	CLDR annotations lt

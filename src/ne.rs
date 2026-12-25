@@ -191,9 +191,11 @@ fn read_stem(lw: &str) -> String {
             _ => None,
         };
         match next {
-            Some(&c @ ('क'..='घ' | 'च'..='झ' | 'ट'..='ढ' | 'त'..='ध' | 'प'..='भ')) if matches!(p.as_str(), "n" | "m" | "ŋ" | "ɳ" | "ɲ") => {
+            Some(&c @ ('क'..='घ' | 'च'..='झ' | 'ट'..='ढ' | 'त'..='ध' | 'प'..='भ')) if matches!(p.as_str(), "n" | "m" | "ŋ" | "ɳ" | "ɲ") || p.is_empty() && s.ends_with(lettag::is_vowel) && !s.trim_end_matches(['i', 'u']).ends_with('\u{0303}') => {
                 s.push_str(nasal_of(place(c as u32 - indic::DEVA)))
             }
+            // the nasal is on the vowel already (सांस्कृतिक)
+            None | Some(_) if p == "m" && cs[i] == '\u{0902}' && s.ends_with('\u{0303}') => {}
             _ => s.push_str(p),
         }
     }
@@ -402,7 +404,7 @@ mod tests {
             // a nasal vowel takes the stress like any other
             ("पाँच", "pˈa\u{303}ʦ"), ("साँझ", "sˈa\u{303}ʣʰ"), ("आँखा", "ˈa\u{303}kʰa"), ("गाउँ", "ɡˈa\u{303}u"),
             // letters that the tagger misreads
-            ("पिउनु", "pˈiunu"), ("तेईस", "tˈeis"), ("पहेंलो", "pəhˈe\u{303}lo"), ("पैंसट्ठी", "pəi\u{303}sˈʌʈʈʰi"), ("भनें", "bʰˈʌne\u{303}"), ("गैंडा", "ɡˈʌ\u{303}iɽa"), ("मौर्य", "mˈʌuɾjə"), ("बैंक", "bˈʌiŋk"), ("केंद्र", "kˈendɾə"), ("स्वतन्त्रता", "swətˈʌntɾəta"), ("आआआआआआ", "ˈaaaaaa"),
+            ("पिउनु", "pˈiunu"), ("तेईस", "tˈeis"), ("पहेंलो", "pəhˈe\u{303}lo"), ("पैंसट्ठी", "pəi\u{303}sˈʌʈʈʰi"), ("भनें", "bʰˈʌne\u{303}"), ("गैंडा", "ɡˈʌ\u{303}iɽa"), ("मौर्य", "mˈʌuɾjə"), ("बैंक", "bˈʌiŋk"), ("केंद्र", "kˈendɾə"), ("इंग्ल्यान्ड", "iŋɡljˈaɳɖ"), ("स्वतन्त्रता", "swətˈʌntɾəta"), ("आआआआआआ", "ˈaaaaaa"),
             // ड ढ: flaps after a vowel only
             ("पहाड", "pˈʌhaɽ"), ("गाडी", "ɡˈaɽi"), ("डाँडा", "ɖˈa\u{303}ɽa"), ("पढ्नु", "pˈʌɽʰnu"), ("झन्डा", "ʣʰˈʌɳɖa"), ("अड्डा", "ˈʌɖɖa"),
         ] {

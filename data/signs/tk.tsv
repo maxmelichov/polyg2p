@@ -30,7 +30,7 @@ date_form	{d} {month}[ {year}]		data/dates.txt
 months	ýanwar;fewral;mart;aprel;maý;iýun;iýul;awgust;sentýabr;oktýabr;noýabr;dekabr		CLDR 50 common/main/tk.xml
 weekdays	duş|db=duşenbe;siş|sb=sişenbe;çar|çb=çarşenbe;pen|pb=penşenbe;ann|an=anna;şen|şb=şenbe;ýek|ýb=ýekşenbe		CLDR 50 common/main/tk.xml
 duration_form	{h} sagat {m} minut		CLDR 50 common/main/tk.xml
-abbr	B.e.öň=Isadan öň;B.e.=Isadan soň	eras	CLDR 50 common/main/tk.xml
+abbr	B.e.öň=Isadan öň;B.e.=Isadan soň;b.e.öň=Isadan öň	eras	CLDR 50 common/main/tk.xml
 million_abbr	bn=milliard;mlrd=milliard;M=million;mln=million		CLDR 50 common/main/tk.xml
 usd	dollar		data/rules/tk.rules
 eur	ýewro		CLDR 50 common/main/tk.xml; data/rules/tk.rules

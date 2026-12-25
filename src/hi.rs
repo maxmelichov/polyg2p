@@ -247,6 +247,11 @@ fn nasal_place(lw: &str, u: &[U], i: usize) -> u8 {
     place(*off)
 }
 
+/// The first vowel after इंत- in Arabic loan words is read (इंतज़ार ɪntəzaːɾ, ਇੰਤਕਾਲ).
+pub(crate) fn after_int(u: &[U], i: usize) -> bool {
+    i == 3 && matches!(u[..3], [U::V(0x07), U::Anu, U::C { off: 0x24, nukta: false }])
+}
+
 /// Which inherent vowels are pronounced. Pass 1: the word-final schwa. Pass 2: medial, right to left, so a verb stem or
 /// the first part of a compound keeps its own vowel (निकलना nɪkəlnaː, पकड़ने pəkəɽneː, मोहनदास).
 fn schwas(u: &[U]) -> Vec<bool> {
@@ -286,7 +291,7 @@ fn schwas(u: &[U]) -> Vec<bool> {
         if beat.is_some_and(|b| b + 2 == i) {
             continue;
         }
-        if u[i] != U::Inh || !keep[i] || i == n - 1 {
+        if u[i] != U::Inh || !keep[i] || i == n - 1 || after_int(u, i) {
             continue;
         }
         if !has_nucleus_before(u, &keep, i) || !matches!(u[i - 1], U::C { .. }) {
@@ -504,6 +509,7 @@ mod tests {
             ("है", "hˈɛː"),
             ("हँसना", "hˈʌ̃snaː"),
             ("संयम", "sˈʌ̃jəm"),
+            ("इंतज़ार", "ɪntəzˈaːɾ"),
             ("कमल", "kˈʌməl"),          // final schwa dropped, medial kept (next C has no vowel)
             ("जंगल", "ɟˈʌŋɡəl"),         // anusvara = velar nasal before ग
             ("अंगूर", "əŋɡˈuːɾ"),

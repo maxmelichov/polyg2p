@@ -66,6 +66,8 @@ VS = kon kard raft rav bud bɑʃ dɑʃt dɑr ʃod ʃav did bin ɡoft ɡu ɡujad 
 // the doubling mark stands after the vowel mark in canonical order
 {A}ّ > ّ{A}
 {K}ّ > {K}{K}
+// می‌کنی: you do (the other verb کندن, to dig, is far rarer)
+َ > ُ / #مې‌?ک_نې# | #نِمې‌?ک_نې#
 // the prefixes of the verb
 0 > · / #مې_‌ | #نِمې_‌
 0 > · / #مې_{K}{*}*(َم|َد|ېم|ېد|َند)#

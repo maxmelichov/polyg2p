@@ -338,6 +338,8 @@ $ = dollar
 ° = graad
 
 [abbrev]
+v.chr = veur Christus
+n.chr = nao Christus
 dr = dokter
 nr = nómmer
 
@@ -349,3 +351,31 @@ cm = centimeter
 kg = kilogram
 g = gram
 l = liter
+
+[letters]
+a = aː
+b = beː
+c = seː
+d = deː
+e = eː
+f = ɛf
+g = ɣeː
+h = haː
+i = iː
+j = jeː
+k = kaː
+l = ɛl
+m = ɛm
+n = ɛn
+o = oː
+p = peː
+q = ky
+r = ɛʁ
+s = ɛs
+t = teː
+u = y
+v = veː
+w = weː
+x = ɪks
+y = ɛi
+z = zɛt

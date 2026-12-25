@@ -50,6 +50,6 @@ quarter	една четвърт		CLDR rbnf/bg.xml
 threequarter	три четвърти		CLDR rbnf/bg.xml
 number_abbr	№=номер;№№=номера		bg.wikipedia.org, Номер (знак)
 abbr	пр.н.е.=преди новата ера;пр.Хр.=преди Христа;сл.Хр.=след Христа;н.е.=новата ера;стр.=страница;с.=страница;г.=година;т.е.=тоест;и т.н.=и така нататък;напр.=например;д-р=доктор;проф.=професор;ул.=улица;pH=пе ха	с. only before a number (с. Баня is село); the era from CLDR, the others are the common orthographic ones	CLDR main/bg.xml dates
-million_abbr	M=милион|милиона;bn=милиард|милиарда;млн.=милион|милиона;млрд.=милиард|милиарда;хил.=хиляда|хиляди	one|other; the currency word follows	CLDR main/bg.xml numbers
+million_abbr	M=милион|милиона;bn=милиард|милиарда;млн.=милион|милиона;млрд.=милиард|милиарда;хил.=хиляда|хиляди;млн=милион|милиона;млрд=милиард|милиарда	one|other; the currency word follows	CLDR main/bg.xml numbers
 ext_said	unknown	no source	-
 section	параграф	the word for § before a number	CLDR annotations bg

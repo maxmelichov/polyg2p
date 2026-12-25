@@ -50,6 +50,6 @@ quarter	četrtina		CLDR rbnf/sl.xml
 threequarter	tri četrtine		CLDR rbnf/sl.xml
 number_abbr	št.=številka;№=številka		sl.wikipedia.org, Številski znak
 abbr	pr. n. št.=pred našim štetjem;pr. Kr.=pred Kristusom;po Kr.=po Kristusu;str.=stran;npr.=na primer;itd.=in tako dalje;ipd.=in podobno;tj.=to je;gl.=glej;prim.=primerjaj;dr.=doktor;ul.=ulica;pH=pe ha	the era from CLDR, the others are the common orthographic ones	CLDR main/sl.xml dates
-million_abbr	M=milijon|milijona|milijoni|milijonov;bn=milijarda|milijardi|milijarde|milijard;mio.=milijon|milijona|milijoni|milijonov;mrd.=milijarda|milijardi|milijarde|milijard	one|two|few|other; the currency word follows in the genitive plural	CLDR main/sl.xml numbers
+million_abbr	M=milijon|milijona|milijoni|milijonov;bn=milijarda|milijardi|milijarde|milijard;mio.=milijon|milijona|milijoni|milijonov;mrd.=milijarda|milijardi|milijarde|milijard;mio=milijon|milijona|milijoni|milijonov;mrd=milijarda|milijardi|milijarde|milijard	one|two|few|other; the currency word follows in the genitive plural	CLDR main/sl.xml numbers
 ext_said	unknown	no source	-
 section	člen	the word for § before a number	CLDR annotations sl

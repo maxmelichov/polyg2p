@@ -12,3 +12,4 @@ million_abbr	bn=Milliarde;Mrd=Milliarde;M=Millioon|Millioone;Mio=Millioon|Millio
 usd	unknown	an abbreviation in it: US-Dollar	CLDR 50 common/main/gsw.xml
 eur	Euro		CLDR 50 common/main/gsw.xml
 gbp	Pfund Schtörling		CLDR 50 common/main/gsw.xml
+abbr	v.Chr.=vor Christus;n.Chr.=noch Christus;z.B.=zum Byspiil;usw.=und so wyter		ordinary usage

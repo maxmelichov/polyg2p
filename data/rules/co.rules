@@ -116,7 +116,7 @@ n > ŋ / _[kɡ]
 n > m / _[pb]
 
 [stress]
-antepenult / _~j{K}+u(l|ɾ)[uai]#           // anghjulu, isula (figliulu keeps the penult)
+antepenult / _~j{K}+ul[uai]#              // anghjulu, isula (figliulu keeps the penult)
 antepenult / _{K}+ik[uaiɛ]#               // musica, publicu
 antepenult / _{K}+it͡ʃ[iɛ]#
 antepenult / _{K}+im[uaiɛ]#               // ultimu
@@ -142,6 +142,11 @@ amica amˈika
 amichi amˈiki
 anticu antˈiku
 antica antˈika
+più pjˈu
+repubblica repˈubːlika
+musica mˈuzika
+nascita nˈaʃːita
+nascite nˈaʃːite
 
 [clitics]
 u a i e l' un una di da in à è cù cun per chì chi si ci mi ti ne n' o s' d' lu la li le sò mo to ma
@@ -238,3 +243,36 @@ mm = millimetru, millimetri
 kg = chilogrammu, chilogrammi
 g = grammu, grammi
 l = litru, litri
+
+[abbrev]
+a.c = nanzu à Cristu
+d.c = dopu à Cristu
+ecc = eccetera
+
+[letters]
+a = a
+b = bi
+c = t͡ʃi
+d = di
+e = e
+f = ˈɛfːe
+g = d͡ʒi
+h = ˈakːa
+i = i
+j = iˈluŋɡa
+k = ˈkapːa
+l = ˈɛlːe
+m = ˈɛmːe
+n = ˈɛnːe
+o = o
+p = pi
+q = ku
+r = ˈɛrːe
+s = ˈɛsːe
+t = ti
+u = u
+v = vu
+w = vuˈdopːja
+x = iks
+y = ˈipsilon
+z = ˈd͡zeta

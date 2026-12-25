@@ -13,7 +13,6 @@ script = Latn
 gold = ast_latn_broad ast_latn_narrow
 decimal = coma
 minus = menos
-roman = yes
 
 [classes]
 V = a e i o u á é í ó ú ü ï

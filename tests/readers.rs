@@ -173,7 +173,7 @@ fn tanwin() {
         ("ur", "لطفاً لطفًا نسبۃً سہواً", "lˈʊtfən lˈʊtfən nˈɪsbətən sˈʌhʋən"),
         ("ps", "لطفاً لطفًا نسبةً", "lutfˈan lutfˈan nisbˈatan"),
         ("snd", "مثلاً مثلًا", "məslən məslən"),
-        ("snd", "عالم انتظام مشهور لفظ گوشت", "aːlɪm ɪntɪzaːm məʂhuːr ləfz ɡoːʂt"),
+        ("snd", "عالم انتظام مشهور لفظ گوشت", "aːlɪmʊ ɪntɪzaːm məʂhuːrʊ ləfz ɡoːʂt"),
         ("skr", "اکتی چتالی پینتی اٹھتر", "ˈɪkkəttiː ʧʊtˈaːliː pˈɛːntiː ˈəʈʈʰəttəɾ"),
         ("skr", "مثلاً مثلًا نسبۃً", "mˈəslən mˈəslən nˈəsbətən"),
     ] {
@@ -190,9 +190,9 @@ fn shahmukhi() {
         ("pnb", "اللہ الله عبداللہ", "ˈəllaː˥ ˈəllaː˥ əbdˈʊllaː"),
         ("pnb", "1 اک", "ˈɪkk ˈɪkk"),
         // the shapes of Arabic words; stops doubled at the end of a syllable; -yā
-        ("pnb", "شاعر تعلیم انتظام پاکستان", "ʃˈaːɪɾ taːlˈiːm ˈɪntɪzaːm paːkˈɪstaːn"),
+        ("pnb", "شاعر تعلیم انتظام پاکستان", "ʃˈaːɪɾ taːlˈiːm ˈɪntəzaːm paːkˈɪstaːn"),
         ("pnb", "کشمیر حقیقت دستور وعدہ فائدہ دوست", "kəʃmˈiːɾ ɦəqˈiːqət dəstˈuːɾ ʋˈaːdaː fˈaːɪdaː dˈoːst"),
-        ("pnb", "رکھنا ہتھ گیا لکھیا کڑیاں", "ɾˈəkkʰɳaː ɦˈəttʰ ɡˈɪjaː lˈəkʰɪjaː kəɽˈiːjãː"),
+        ("pnb", "رکھنا ہتھ گیا لکھیا کڑیاں", "ɾˈəkkʰɳaː ɦˈəttʰ ɡˈɪjaː lˈɪkʰɪjaː kʊɽˈiːjãː"),
         ("hnd", "اللہ الله", "əllaː əllaː"),
         ("hno", "اللہ الله", "əllaː əllaː"),
         ("skr", "اللہ الله", "ˈəllaː ˈəllaː"),
