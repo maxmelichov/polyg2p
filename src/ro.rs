@@ -329,11 +329,33 @@ pub fn word(w: &str) -> String {
     word_raw(w).replace("ʲʲ", "ʲ")
 }
 
+const PHONE_VOWELS: [char; 8] = ['a', 'e', 'i', 'o', 'u', 'ɪ', 'ʊ', 'ə'];
+
+/// r as a tap where `segments` has one, for a word given in phones.
+fn tapped(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    let tap = |k: usize| {
+        let next = c[k + 1..].iter().find(|x| **x != 'ˈ');
+        c[k] == 'r' && k > 0 && PHONE_VOWELS.contains(&c[k - 1]) && next.is_some_and(|x| PHONE_VOWELS.contains(x) || matches!(x, 'j' | 'ʲ'))
+    };
+    (0..c.len()).map(|k| if tap(k) { 'ɾ' } else { c[k] }).collect()
+}
+
 fn word_raw(w: &str) -> String {
     let w = w.trim_matches(|c: char| !c.is_alphanumeric());
     let w = w.replace('ş', "ș").replace('ţ', "ț");
     if let Some(p) = fixed().get(w.as_str()) {
         return (*p).to_string();
+    }
+    // an English word, also with its article or plural: job, jobul, joburi
+    if let Some(p) = crate::loans::romanian(&w) {
+        return tapped(&p);
+    }
+    for end in ["urile", "urilor", "ului", "uri", "ul", "ii", "ilor", "i"] {
+        if let Some(p) = w.strip_suffix(end).and_then(crate::loans::romanian) {
+            let glide = end == "i" && !p.ends_with(PHONE_VOWELS);
+            return tapped(&(p + &if glide { "ʲ".into() } else { word(end).replace(['ˈ', 'ˌ'], "") }));
+        }
     }
     // hyphen / apostrophe: a clitic group fuses into one word, a compound is read in parts
     if w.contains('-') || w.contains('\'') {

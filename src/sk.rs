@@ -279,7 +279,15 @@ pub fn word(w: &str) -> String {
     if c.is_empty() {
         return String::new();
     }
+    if let Some(r) = crate::loans::respell("sk", &lw) {
+        return hard(&word(&r));
+    }
     render(&segments(&c), !UNSTRESSED.contains(&lw.as_str()))
+}
+
+/// d t n l stay hard in the words of `loans`.
+fn hard(ph: &str) -> String {
+    ph.replace('ʎ', "l").replace('ɲ', "n").replace('ɟ', "d").replace('c', "t")
 }
 
 /// Letters of two words glued with a `|` boundary (blocks palatalisation, syllabic and glide rules).
@@ -622,7 +630,10 @@ pub fn join(outs: &mut [Out]) {
             Some((spelling, ending)) => format!("{spelling}{ending}"),
             None => cur.src.clone(),
         };
-        cur.ph = glued(src, &word);
+        cur.ph = match crate::loans::respell("sk", &word) {
+            Some(r) => hard(&glued(src, &r)),
+            None => glued(src, &word),
+        };
         prev.ph.clear();
     }
     crate::voicing(outs, PREPS, false);

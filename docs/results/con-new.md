@@ -1,6 +1,6 @@
-# Cofán (`con`)
+# Cofán (`con`, `con-new`)
 
-Rules in `data/rules/con.rules`. The community's spelling (ph th kh, û [ɨ], u [o]). Prenasalised stops, nasal spreading, stress by the glottal stop. Numbers to 99, then Spanish, as speakers count.
+Rules in `data/rules/con-new.rules`. The community's spelling (ph th kh, û [ɨ], u [o]). Prenasalised stops, nasal spreading, stress by the glottal stop. Numbers to 99, then Spanish, as speakers count.
 
 **Which code.** The New Testament and other older texts (`cc qqu pp tt tss`, `c` before a, o, u) need `con-old`. `con` and its aliases `cofan`, `aingae` read the spelling of the community only.
 

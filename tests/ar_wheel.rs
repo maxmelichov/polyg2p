@@ -73,6 +73,7 @@ fn egyptian_final_ya() {
         ("وتعالى", "wtaˈʕaːla"),
         ("وموسى", "wˈmuːsa"),
         ("والمرعى", "wilˈmarʕa"),
+        ("بالمرعى", "bilˈmarʕa"),
         ("ايوه", "ˈajwa"),
         ("هدى", "ˈhuda"),
     ] {

@@ -84,7 +84,7 @@ and `data/en_brit_words.tsv`, at the "rules only" accuracy below.
 
 Word accuracy against WikiPron's UK list (Wiktionary, CC BY-SA; not shipped; any listed variant counts; stress, length of unstressed
 vowels and e/ɛ, a/æ spelling differences ignored). `tools/en_accent_eval.py`. This is a count over
-dictionary words, not the frequency-weighted top-20,000 figure the README gives for other
+dictionary words, not the frequency-weighted top-20,000 figure the [table](built-in-languages.md#accuracy-and-speed) gives for other
 languages.
 
 | | words in the list (834) | other Britfone words (11,003) | words Britfone lacks (53,859) |

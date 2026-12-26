@@ -377,6 +377,9 @@ pub fn word(w: &str) -> String {
     if let Some((_, r)) = RESPELL.iter().find(|(k, _)| *k == lw) {
         return word(r);
     }
+    if let Some(r) = crate::loans::respell("cs", &lw) {
+        return word(&r);
+    }
     if !c.iter().any(|&x| is_vowel_letter(x)) {
         if let Some((_, r)) = ABBREV.iter().find(|(k, _)| *k == lw) {
             return r.split(' ').map(word).collect::<Vec<_>>().join(" ");

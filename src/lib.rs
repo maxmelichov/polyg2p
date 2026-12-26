@@ -54,6 +54,7 @@ mod num_gender;
 mod ru_case;
 pub mod ru_glance;
 mod codes;
+mod loans;
 mod marks;
 mod short;
 mod short_forms;

@@ -222,6 +222,9 @@ pub fn word(w: &str) -> String {
             return re.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }
     }
+    if let Some(r) = crate::loans::respell("pl", &lw) {
+        return word(&r);
+    }
     let c: Vec<char> = lw.chars().collect();
     // a lone consonant letter (abbreviations: r., s., m) is read by its name
     if c.len() == 1 && (!is_vowel_letter(c[0]) || c[0] == 'y') && !matches!(c[0], 'w' | 'z') && c[0].is_ascii_alphabetic() {

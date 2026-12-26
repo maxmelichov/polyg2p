@@ -322,7 +322,7 @@ locale. A second script of a language (`spelling_of`) is read by that language a
 | cof | Tsafiki | point | EC: CLDR `es_EC` | point / comma |
 | cok | Santa Teresa Cora | comma | MX: CLDR `es_MX` | comma / point |
 | con-old | Cofán (Borman spelling) | point | EC: CLDR `es_EC` | point / comma |
-| con | Cofán | point | EC: CLDR `es_EC` | point / comma |
+| con-new | Cofán | point | EC: CLDR `es_EC` | point / comma |
 | cop | Coptic (Bohairic, church) | comma | no longer spoken |  |
 | cor | Cornish | comma | GB: CLDR `en_GB` | comma / point |
 | cot | Caquinte | comma | PE: CLDR `es_PE` | comma / point |

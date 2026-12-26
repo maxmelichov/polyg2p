@@ -7,7 +7,7 @@ alias = con-borman cofan-old
 script = Latn
 status = unmeasured
 numbers = es-419
-include = con
+include = con-new
 
 [classes]
 v = a e i o u û á é í ó ú û́

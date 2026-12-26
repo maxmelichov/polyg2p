@@ -49,7 +49,7 @@ WikiPron file under another split.
 
 The Serbian accented list is the Croatian one in Cyrillic, so its stress numbers are the same by construction; the speech sets are
 different recordings. Bosnian shares the rules and has not been scored on its own: Wiktionary has one
-list for the three, and the README row of Croatian is that list.
+list for the three, and the row of Croatian in the [table](../built-in-languages.md#accuracy-and-speed) is that list.
 
 The first-syllable default alone gives 62.2% of the accented dev forms, 77.6% of the Croatian and 80.6% of the Serbian dev tokens; no
 rule can pass 96.4% (Croatian) and 97.6% (Serbian) of the dev tokens, because speakers differ on the same word.
@@ -88,3 +88,8 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 ## 2026-12-23: faults of the text pass
 
 1 and 2 agree with the noun (jedna knjiga, dvije žene; sr dve) by `data/num_gender.tsv`, 1 also with a feminine accusative (za jednu minutu, `data/one_forms.tsv`); gđa, gđica, `g.` before a name. Nouns that the list does not have leave 1 and 2 as they are; euro (sr evro) is masculine.
+
+## 2026-12-26: English names and loans
+
+- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Michelle` miʃˈɛl, `Jacksona`; not `time`, `make`. A word that is also a word of the
+  language is left out.

@@ -5,13 +5,37 @@ build-backend = "maturin"
 [project]
 name = "polyg2p"
 version = "0.3.0"
-description = "Fast multilingual grapheme-to-phoneme for TTS (en, es, it, de, ru and more in Rust; Hebrew and Yiddish are not supported), espeak-compatible output, Apache-2.0"
+description = "Text to phonemes (IPA) for speech synthesis in more than 1,600 languages, written in Rust"
 license = { text = "Apache-2.0" }
+readme = "README.md"
 requires-python = ">=3.9"
-classifiers = ["License :: OSI Approved :: Apache Software License", "Programming Language :: Rust"]
+keywords = ["g2p", "grapheme-to-phoneme", "phonemizer", "ipa", "tts", "text-to-speech"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Rust",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+[project.urls]
+Homepage = "https://github.com/maxmelichov/polyg2p"
+Documentation = "https://github.com/maxmelichov/polyg2p/blob/main/docs/README.md"
+Issues = "https://github.com/maxmelichov/polyg2p/issues"
 
 [tool.maturin]
 python-source = "python"
 module-name = "polyg2p._polyg2p"
 features = []
-include = [{ path = "python/polyg2p/data/*", format = "wheel" }]
+include = [{ path = "python/polyg2p/data/*", format = ["sdist", "wheel"] }]

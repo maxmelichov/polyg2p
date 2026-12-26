@@ -146,7 +146,7 @@ Speed: 20k words in 0.04 s (CLI, single core).
   consonant class, not lexically (`diavol`, `ziar`, `societate` get a hiatus,
   as the gold wants; labial-initial `pia- fie- via-` are always glided, so
   `viabil`, `pian` come out as `vja-`, `pjan`).
-* English loans are read with Romanian letter values.
+* English loans that neither `src/ro.rs` nor `data/english_loans.txt` has are read with Romanian letter values.
 * The `-ii` genitive/plural of `-ie` nouns with stressed `i` (`bucătării`) is
   only right for the suffixes in `ie_suffix_stressed` and the `-ării` ending.
 
@@ -163,3 +163,8 @@ Speed: 20k words in 0.04 s (CLI, single core).
 
 - A verb keeps its stress before a pronoun: `făcându-se` fəkˈɨnduse, `spune-mi`, `uitați-vă`. Stress of `adică`, `orice`, `Maria`, `Isus`, `cânta`.
 - `site`, `online`, `live`, `show`, `software`, `job`, `feedback` have their English sounds, also with an article (`site-ul`).
+
+## 2026-12-26: English names and loans
+
+- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈon, `jobul` ʤˈobul, `chipsuri`; not `face`, `pace`. A word that is also a word of the
+  language is left out.

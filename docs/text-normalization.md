@@ -1,6 +1,21 @@
 # Text normalization
 
-What polyg2p reads when raw text goes straight in:
+Raw text can go straight in.
+
+| Written | Read as |
+|---|---|
+| `am 3. Oktober` (de) | am dritten Oktober |
+| `1939–1945` (de) | the two years with *bis* between them |
+| `2 km`, `5 km` (pl) | dwa kilometry, pięć kilometrów |
+| `Louis XIV`, `Chapter IV` | the number, not the letters |
+| `z. B.`, `e.g.`, `av. J.-C.` | the words they stand for |
+| `www.example.com` | double-u double-u double-u dot example dot com |
+| `50 €/kg`, `±5`, `v2.10.3` | the signs in words, in 273 languages |
+| `Aku bilang, I don't know what you mean.` | the English passage as English |
+| `[laughs]`, `[pause 0.5]`, `[my_tag]` | passed through unchanged |
+| `&amp;`, `<br>` | HTML is decoded, tags are left out |
+
+## In detail
 
 - **Numbers** in most languages (449 rule files have no number words yet; [the page of the language](languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
@@ -63,7 +78,7 @@ What polyg2p reads when raw text goes straight in:
 - **English inside another language** of the Latin script (not those read by a rule file): a passage of three words or
   more is read as English (`Aku bilang, I don't know what you mean.`), and common words
   and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
-  (`data/names.txt`), also with an ending (`podcastu`).
+  (`data/names.txt`, and `data/english_loans.txt` for seven languages of central and eastern Europe), also with an ending (`podcastu`).
 - **Tags** in square brackets pass through unchanged: sounds and actions
   (`[laughs]`, `[clears throat]`), a few moods (`[excited]`), speakers and
   pauses (`[S1]`, `[speaker 2]`, `[pause 0.5]`) and any word with an underscore

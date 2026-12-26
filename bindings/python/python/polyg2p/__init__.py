@@ -14,6 +14,8 @@ its own engine. Asking for ``he`` or ``yi`` raises ``ValueError``.
 
 Output uses espeak-ng's symbols (NFD, with ``ʧ ʤ ʦ ʣ`` ligatures) and stays
 inside the usual 256-symbol espeak phoneme vocabulary (see ``unknown_symbols``).
+A voice trained on espeak-ng's own output needs ``ipa_to_raw_espeak``; how close the two are in
+each language is in docs/espeak-compatibility.md.
 """
 
 from __future__ import annotations
@@ -27,14 +29,15 @@ from typing import Callable, Optional
 
 from ._polyg2p import ALL_LANGS, CORE_LANGS, HTML_NAMES, Engine
 from .ipa import (
-    IpaSymbol, ipa_decode, ipa_encode, ipa_normalize, ipa_parse, ipa_symbols, ipa_to_espeak_vocab, ipa_tokenize, ipa_unknown,
+    IpaSymbol, ipa_decode, ipa_encode, ipa_normalize, ipa_parse, ipa_symbols, ipa_to_espeak_vocab, ipa_to_raw_espeak,
+    ipa_tokenize, ipa_unknown,
 )
 from .japanese import fetch_japanese
 from .vocab import unknown_symbols, VOCAB
 
 __all__ = [
     "Phonemizer", "Engine", "unknown_symbols", "VOCAB", "SUPPORTED_LANGS", "default_data_dir", "fetch_japanese",
-    "IpaSymbol", "ipa_symbols", "ipa_tokenize", "ipa_normalize", "ipa_to_espeak_vocab", "ipa_unknown", "ipa_parse", "ipa_encode", "ipa_decode",
+    "IpaSymbol", "ipa_symbols", "ipa_tokenize", "ipa_normalize", "ipa_to_espeak_vocab", "ipa_to_raw_espeak", "ipa_unknown", "ipa_parse", "ipa_encode", "ipa_decode",
 ]
 
 SUPPORTED_LANGS = tuple(CORE_LANGS)
@@ -45,6 +48,8 @@ _UNSUPPORTED = {
 }
 _ALIASES = {
     "ge": "de", "en-us": "en", "eng": "en", "heb": "he", "iw": "he", "he-il": "he", "hep": "he", "rus": "ru", "yid": "yi", "ji": "yi",
+    # Windows has no file con.rules
+    "con": "con-new",
     # English accents: the aliases the Rust core accepts
     "en-uk": "en-gb", "en-gb-x-rp": "en-gb", "en-gb-scotland": "en-sc", "en-scotland": "en-sc",
     # Amharic: the codes Lang::parse accepts (am_ET arrives here as am-et)

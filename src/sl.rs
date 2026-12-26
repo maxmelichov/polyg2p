@@ -183,6 +183,12 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
+    if let Some(r) = crate::loans::respell("sl", &lw) {
+        let (before, after) = r.split_once('\u{301}').unwrap_or((&r, ""));
+        let c: Vec<char> = before.chars().chain(after.chars()).collect();
+        let ph = render(&c, false, nuclei(&c).iter().position(|&i| i + 1 == before.chars().count()));
+        return if r.ends_with('l') { ph.replace("u̯", "l") } else { ph };
+    }
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
         return String::new();
@@ -197,7 +203,7 @@ pub fn word(w: &str) -> String {
             }
         }
     }
-    render(&c, clitic)
+    render(&c, clitic, None)
 }
 
 fn vowel_sym(c: &[char], i: usize, stressed: bool, fin: bool) -> String {
@@ -318,13 +324,16 @@ fn fleeting_e(c: &[char], i: usize) -> bool {
     }
 }
 
-fn render(c: &[char], clitic: bool) -> String {
+/// `at`: the stressed vowel of the word where it is known.
+fn render(c: &[char], clitic: bool, at: Option<usize>) -> String {
     let n = c.len();
     let nuc = nuclei(c);
     let nv = nuc.len();
     let r = res();
     let st = if clitic || nv == 0 {
         None
+    } else if at.is_some() {
+        at
     } else if nv == 1 {
         Some(0)
     } else {

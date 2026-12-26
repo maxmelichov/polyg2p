@@ -127,3 +127,8 @@ scoring; test was scored once. The ending table was learned without the test sen
 ## 2026-12-23
 
 - `USA` is said by letters (`ˌuːˌesˈaː`; Czech Wiktionary).
+
+## 2026-12-26: English names and loans
+
+- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Smith` smˈit, `Jane` ʤˈeɪn, `Smithem`; not `jim`. A word that is also a word of the
+  language is left out.

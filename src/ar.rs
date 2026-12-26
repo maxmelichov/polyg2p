@@ -3156,7 +3156,7 @@ fn final_ya(text: String) -> String {
 /// and in the listed words.
 fn egyptian_ya(text: &str) -> String {
     const A: &str = "موسى عيسى موسيقى تعالى يتامى سكارى كسالى نصارى قدامى أسارى اسارى شورى طوبى عانى ليلى فوضى صحارى عذارى حيارى معافى \
-        المرسى المرعى"; // (the anchorage, the pasture; without the article مرسى and مرعى are surnames)
+        المرسى المرعى بالمرسى بالمرعى للمرسى للمرعى"; // (the anchorage, the pasture; without the article مرسى and مرعى are surnames)
     const I: &str = "زى اى أى انى يعنى جاى حى لى بى ازاى إزاى اوى أوى دلوقتى كوبرى مصرى عربى عسكرى رسمى حلمى لطفى زكى قبطى مرعى شلبى عبرى كوردى كردى \
         علمى شعبى وطنى مرسى صبرى صدقى مكى شخصى اصلى أصلى غربى شرقى حربى ذهبى محلى مدنى ملكى مركزى مسيحى بييجى ييجى بيبتدى يبتدى بينتمى بتنتمى بيغطى بتغطى يغطى تجارى تراثى اتحادى اتصالى اتفاقى";
     text.split_inclusive(|c: char| !(c.is_alphabetic() || is_mark(c)))

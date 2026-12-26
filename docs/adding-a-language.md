@@ -47,7 +47,7 @@ The output is consumed by TTS models trained on espeak-ng phonemes (NFD,
    only real pronunciation differences count. The target: beat espeak's
    word accuracy on the 20k most frequent words, and never be far below it.
 4. `cargo test --release` must pass; add unit tests with ~20 words covering every rule.
-5. Update the language table and results in `README.md`.
+5. Update the language table and results in `docs/built-in-languages.md` (`tools/benchmark.py`).
 
 Finnish departs from espeak's notation on purpose: long consonants are written
 `Cː` everywhere (espeak doubles sonorants and fricatives), so length is one mark;
