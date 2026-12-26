@@ -137,7 +137,7 @@ Vowels by region:
 - **Yemen**: keeps the diphthongs ay / aw (bayt, yawm), as Sanaa and Ḥaḍramawt do. Najd, Oman and the Bedouin
   read ē ō like their neighbours (bēt, yōm, baʕdēn).
 
-Closed-class words (pronouns, demonstratives, a few particles) come from a small table whose entries are
+Everyday words (pronouns, demonstratives, particles, "I want", the most frequent verbs) come from `data/ar_colloquial.tsv`, whose entries are
 tagged with a scope: every dialect, a region, or one code. A word is looked up most specific first:
 هو is huwwe in the Levant, huwwa in Egypt and Iraq, huwa in the Gulf and the Maghreb; كانت is kānet in the
 Levant but kānit for `ar-jo` and `ar-ps-rural`, whose own entries win over the region's. The table also has
@@ -587,5 +587,17 @@ of معاه, ابوه and شافوه, so "they saw him" sounded like "they saw".
 has q in every variety; شيء is ši in the Levant; ليه is lē in the Levant and the Hijaz; دايما has two syllables; عبدالله
 has ʕabdalla; ابو, اخو and their pronoun forms have a- without a hamza too.
 
-Still open without the optional files: a word in -يه of four letters or more (سوريه, خليه) ends in a short -i, and the
-present tense keeps the ya- of MSA (yaṣīr, where the Levant says yṣīr).
+Without the optional files a dialect was read with the vowels of MSA, so its commonest words were wrong: هون was hawan, مين mēn, بدك badak.
+About 120 of them are now in `data/ar_colloquial.tsv` for the Levant, Egypt, Iraq and the Gulf, and verbs with ي have yi- in the Levant,
+Egypt and Iraq (yirūḥ, biyiktub; not yamīn, yahūd). Word accuracy / PER on the WikiPron development words, before and after the changes of this day
+(most of the gain is on words of the new table):
+
+| Code | n | before | after |
+|---|---|---|---|
+| `ar-ps` | 2513 | 42.1% / 14.9% | 42.9% / 14.5% |
+| `ar-eg` | 590 | 42.9% / 18.1% | 44.4% / 17.6% |
+| `ar-hijz` | 1891 | 54.4% / 11.5% | 54.8% / 11.4% |
+| `ar-ma` | 1833 | 37.2% / 16.7% | 37.4% / 16.6% |
+
+Still open without the optional files: a word in -يه of four letters or more (سوريه, خليه) ends in a short -i, the present tense with ت and ن
+keeps the ta-, na- of MSA, and the Gulf keeps ya-, which its speakers vary with yi-.

@@ -29,16 +29,51 @@ const SPELLINGS: &[Spelling] = &[
     Spelling { code: "hr", letters: &[("w", "v")], endings: &["a", "u", "e", "i", "om", "em", "ova", "ovi", "ove", "ima", "ov", "ovog", "ovom"] },
     Spelling { code: "sl", letters: &[("w", "v")], endings: &["a", "u", "e", "i", "om", "em", "ov", "ih", "ova", "ovi", "ove"] },
 ];
+/// Languages that read only the names of the list (marked @) in the English way: their letters for the sounds, and the endings
+/// that they join to a name without an apostrophe (Estonian `Maryle`, Albanian `Maryn`).
+const NAMES: &[(&[&str], &[(&str, &str)], &str)] = &[
+    (&["tr"], &[("j", "y"), ("dž", "c"), ("ž", "j"), ("š", "ş"), ("č", "ç"), ("w", "v")], ""),
+    (&["az"], &[("j", "y"), ("dž", "c"), ("ž", "j"), ("š", "ş"), ("č", "ç"), ("w", "v"), ("g", "q")], ""),
+    (&["id", "ms"], &[("ej", "ei"), ("aj", "ai"), ("oj", "oi"), ("j", "y"), ("dž", "j"), ("ž", "z"), ("š", "sy"), ("č", "c"), ("e", "é")], ""),
+    (&["lv", "lt"], &[("ej", "ei"), ("aj", "ai"), ("oj", "oi"), ("w", "v")], ""),
+    (
+        &["et"],
+        &[("ej", "ei"), ("aj", "ai"), ("oj", "oi"), ("č", "tš"), ("w", "v")],
+        "i s l t d st le lt ga ni na ta ks sse is il it id ist ile ilt iga ini ina ita iks isse",
+    ),
+    (&["sq"], &[("dž", "xh"), ("š", "sh"), ("č", "ç"), ("ž", "zh"), ("w", "u")], "i n t s u a in it un ja jen jes ën ës"),
+];
+
+/// A name of the list in the spelling of one of the languages of [`NAMES`], and what follows it. `w` is in small letters.
+pub fn name<'a>(code: &str, w: &'a str) -> Option<(String, &'a str)> {
+    let (_, letters, endings) = NAMES.iter().find(|n| n.0.contains(&code))?;
+    let known = |n: &str| entry(n).filter(|(_, marks)| marks.contains('@') && !not_in(marks, code));
+    let stems = endings.split(' ').filter_map(|e| w.strip_suffix(e));
+    let stem = w.split(['\'', '’', '-']).take(1).chain(stems).find(|s| known(s).is_some())?;
+    let sounds = known(stem)?.0.to_lowercase();
+    Some((letters.iter().fold(sounds, |s, (a, b)| s.replace(a, b)), &w[stem.len()..]))
+}
+
 const CZECH: &[(&str, &str)] = &[("w", "v"), ("di", "dy"), ("ti", "ty"), ("ni", "ny"), ("li", "ly")];
 
-/// The sounds of a listed word for `code`, without its languages of their own.
-fn listed(code: &str, w: &str) -> Option<&'static str> {
+/// The sounds of a listed word and its marks.
+fn entry(w: &str) -> Option<(&'static str, &'static str)> {
     static M: OnceLock<HashMap<&'static str, (&'static str, &'static str)>> = OnceLock::new();
     let m = M.get_or_init(|| {
         let lines = include_str!("../data/english_loans.txt").lines().filter(|l| !l.starts_with('#'));
         lines.filter_map(|l| l.split_once(' ')).map(|(w, r)| (w, r.split_once(' ').unwrap_or((r, "")))).collect()
     });
-    m.get(w).filter(|(_, not)| !not.split([' ', '-']).any(|x| x == code)).map(|(s, _)| *s)
+    m.get(w).copied()
+}
+
+/// Is the word one of the language's own?
+fn not_in(marks: &str, code: &str) -> bool {
+    marks.split([' ', '-']).any(|x| x == code)
+}
+
+/// The sounds of a listed word for `code`, without its languages of their own.
+fn listed(code: &str, w: &str) -> Option<&'static str> {
+    entry(w).filter(|(_, marks)| !not_in(marks, code)).map(|(s, _)| s)
 }
 
 /// The place of the stressed vowel in the sounds of a word.

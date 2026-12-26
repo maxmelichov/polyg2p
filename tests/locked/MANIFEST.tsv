@@ -119,3 +119,5 @@ c67b5f1dcc09534d6f031f345bdea3a680993e05912ebb0f2512f3a57f247bed	tests/left_alon
 f4765168f8c7234204bbc3ed43cdee989eb78a7450d87a934c1e4cadbccded7f	tests/hetero_fixture.tsv	unit	2026-12-25	in seguito is the noun
 8b95f99a1dea7c2a0cd5cbbfdca786a82f1e2d1aca2d723478817671714ad1d5	tests/left_alone.tsv	unit	2026-12-25	one more Ukrainian form
 78e4f6ae546cbec6601776633e201c55b2b4f2b2d941e0b42021e11a3757f11b	tests/left_alone.tsv	unit	2026-12-25	more sentences: eras, short forms, second alphabets, Roman numerals, own scripts
+068badae87a8f07d32d91030ce3fe74d5b4893e8acb6aa22e529045b213f96a8	tests/left_alone.tsv	unit	2026-12-25	Egyptian زى is zayy
+2eb97348c25270c89207a22f1827ee3316bc3f11d84c0df2f1fe28eddda1cebe	tests/left_alone.tsv	unit	2026-12-25	Arabic verb reading corrected

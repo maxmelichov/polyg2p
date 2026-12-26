@@ -6,7 +6,7 @@ follow Central Standard Swedish as transcribed by Wiktionary, and beat
 espeak where the two disagree. An optional lexicon `sv.lex` (WikiPron,
 CC BY-SA, built by `tools/sv_lex.py`) is loaded lazily from `$POLYG2P_DATA`.
 
-The package also ships `sv-nst.lex`, about 761 000 word forms of the NST Pronunciation
+The package also ships `sv-nst.lex`, about 761 000 word forms and 43 000 names (Boston `bˈɔstɔn`, John `jˈɔn`) of the NST Pronunciation
 Lexicon for Swedish (Språkbanken, National Library of Norway, CC0 1.0), converted to this
 notation by `tools/sv_nst_lex.py`. It is consulted after the built-in table and `sv.lex`, and
 gives the compound splitter its parts. The conversion:

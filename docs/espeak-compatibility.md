@@ -25,6 +25,8 @@ from polyg2p import Phonemizer, ipa_to_raw_espeak
 ipa_to_raw_espeak(Phonemizer()("Charles", "en"))  # 'tʃˈɑːɹlz'
 ```
 
+Polish `trz` and `drz` are `t̺ʃ` and `d̺ʒ`, apart from `cz` `ʧ` and `dż` `ʤ`; espeak-ng writes `tʃ dʒ` for both, and so does the function.
+
 In Latvian and Belarusian espeak-ng writes a tie, `t͡s`, which the function does not restore.
 
 The output is NFD: `ç` and `ɔ̃` are a letter and a mark. If your voice was trained on NFC, or on phonemes that another program changed on the way, change them in the same way.
@@ -43,21 +45,21 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Swahili | `sw` | 0.5 | 32.8 | 87.2 | close | m̩ → m, l → ∅, n̩ → n, u → w, j → i |  |
 | Spanish | `es` | 0.9 | 78.8 | 82.7 | close | m → n, ð → d, r → ɾ, x → ʝ, ɛ → e |  |
 | Spanish (Latin America) | `es-419` | 1.5 | 71.0 | 74.6 | close | j → ∅, j → ʝ, m → n, ð → d, r → ɾ |  |
-| Polish | `pl` | 1.9 | 41.1 | 67.8 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
+| Polish | `pl` | 1.9 | 41.1 | 67.7 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
 | Georgian | `ka` | 1.9 | 68.0 | 69.8 | known differences | v → f, d → tʰ, b → pʰ, n → ŋ, ɡ → kʰ | f ŋ |
-| German | `de` | 2.1 | 39.9 | 58.1 | close | ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː |  |
+| German | `de` | 2.1 | 39.8 | 58.1 | close | ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː |  |
 | Latin | `la` | 2.1 | 33.0 | 67.2 | close | a → aː, ɔ → oː, ɛ → eː, ɪ → iː, ɾ → r |  |
-| Hungarian | `hu` | 2.1 | 11.1 | 48.1 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
-| Czech | `cs` | 2.4 | 37.8 | 52.4 | known differences | r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z | ◌̥ |
+| Hungarian | `hu` | 2.1 | 11.1 | 48.0 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
+| Czech | `cs` | 2.4 | 37.5 | 52.0 | known differences | r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z | ◌̥ |
 | French | `fr` | 2.5 | 33.7 | 54.6 | close | z → ∅, o → ɔ, t → ∅, ɛ → e, ø → œ |  |
 | English (US) | `en` | 2.7 | 40.3 | 56.4 | close | ɪ → i, ɔ → ɔː, ɐ → æ, ɾ → t, ᵻ → ɪ |  |
 | Greek | `el` | 2.9 | 36.8 | 65.2 | known differences | ∅ → n, k → c, i → ç, s → z, i → j | ɟ |
-| Turkish | `tr` | 2.9 | 16.1 | 57.0 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
 | Portuguese (Brazil) | `pt` | 3.0 | 5.8 | 42.6 | close | j → y, w → ʊ, ɾ → r, u → ũ, i → y |  |
-| Indonesian | `id` | 3.1 | 36.7 | 37.9 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
-| Romanian | `ro` | 3.5 | 9.5 | 37.0 | close | j → i, sʲʲ → sʲ, w → u, i → j, r → ɾ |  |
+| Indonesian | `id` | 3.1 | 36.5 | 37.7 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
+| Turkish | `tr` | 3.2 | 15.8 | 55.9 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
+| Romanian | `ro` | 3.5 | 9.5 | 37.0 | close | j → i, sʲʲ → sʲ, r → ɾ, w → u, i → j |  |
 | Armenian | `hy` | 3.5 | 36.6 | 60.4 | close | ∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r |  |
-| Dutch | `nl` | 3.9 | 17.4 | 42.8 | close | h → ∅, ɪː → eː, ɔː → oː, ∅ → d, d → t |  |
+| Dutch | `nl` | 3.9 | 17.4 | 42.7 | close | h → ∅, ɪː → eː, ɔː → oː, ∅ → d, d → t |  |
 | Italian | `it` | 4.0 | 20.2 | 36.4 | close | e → ɛ, ʊ → u, o → ɔ, ɛ → e, ɾ → r |  |
 | Catalan | `ca` | 4.8 | 29.9 | 30.1 | close | ə → ∅, j → i, w → u, ɾ → r, s → ∅ |  |
 | Malay | `ms` | 5.1 | 17.5 | 23.6 | known differences | o → u, e → i, ə → a, ɾ → ∅, e → ɛ |  |
@@ -66,11 +68,11 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Finnish | `fi` | 6.7 | 33.6 | 39.5 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
 | Western Armenian | `hyw` | 7.7 | 47.8 | 56.5 | known differences | n → ∅, ə → ∅, eː → e, iː → ∅, m → ∅ | ʏ |
 | Bulgarian | `bg` | 7.8 | 5.5 | 12.8 | known differences | iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə | ŋ |
-| Slovak | `sk` | 7.9 | 14.3 | 21.9 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
-| Azerbaijani | `az` | 8.0 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
+| Slovak | `sk` | 8.0 | 14.2 | 21.7 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
+| Azerbaijani | `az` | 8.1 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
 | Kazakh | `kk` | 8.1 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
 | Ukrainian | `uk` | 8.2 | 3.5 | 21.4 | known differences | s → sʲ, f → β, s → ∅, j → sʲ, d → dʲ |  |
-| Swedish | `sv` | 8.6 | 10.2 | 19.6 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
+| Swedish | `sv` | 8.8 | 10.2 | 19.4 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
 | Portuguese (Portugal) | `pt-pt` | 10.1 | 0.9 | 7.0 | known differences | ɹ → ɾ, ə → ∅, e → ɨ, w → ʊ, u → o |  |
 | Vietnamese | `vi` | 10.5 | 5.3 | 5.3 | known differences | ∅ → 1, ∅ → 7, ∅ → aː, ∅ → i, ə → 1 |  |
 | Afrikaans | `af` | 11.0 | 6.2 | 17.4 | known differences | ɪ → i, ɛ → ə, ʊ → u, ə → œ, ø → œ |  |

@@ -28,10 +28,12 @@ Notation (NST SAMPA -> src/sv.rs):
 * NST repeats a consonant across a syllable boundary (handlande `hand$land$de`): two equal consonants in a row are
   one, unless the spelling doubles that letter.
 
-Left out: proper names (part of speech PM), acronyms (ACR), abbreviations (ABBR, and the untagged ones, read longer
+Proper names (part of speech PM) are taken where no other word has the spelling (Jack is read as jack
+is), with a capital, so that src/sv.rs makes no compounds of them.
+Left out: acronyms (ACR), abbreviations (ABBR, and the untagged ones, read longer
 than they are spelled: rows without a part of speech, words without a vowel letter, and words of up to five letters
 read two or more sounds longer: mag `majɪstər`, utb, tis, kl, lörd, hr), entries marked GARB or not SWE,
-capitalised spellings, multi-word entries, words with digits, hyphens or other non-letters, and transcriptions
+other capitalised spellings, multi-word entries, words with digits, hyphens or other non-letters, and transcriptions
 with symbols outside the table.
 
 NST source errors, found by aligning each spelling with its transcription (`mismatches`: a consonant letter with no
@@ -337,16 +339,16 @@ def abbreviation(w, pos, tag, p):
     return (pos == "" and excess >= 1) or (len(w) <= 5 and excess >= 2)
 
 
-def read(path):
+def read(path, names):
     """word -> [(part of speech, ABBR/ACR field, transcription, compound members of field 4)] in file order"""
     rows = {}
     with open(path, encoding="latin-1") as f:
         for line in f:
             fld = line.rstrip("\r\n").split(";")
-            # names, acronyms (ID read i:de:), entries marked garbage or not Swedish, and capitalised spellings
-            if len(fld) < 12 or fld[1].startswith("PM") or fld[9] == "ACR" or fld[7] == "GARB" or fld[6] != "SWE":
+            # the names or the other words; acronyms (ID read i:de:), entries marked garbage or not Swedish, and capitalised spellings
+            if len(fld) < 12 or fld[1].startswith("PM") != names or fld[9] == "ACR" or fld[7] == "GARB" or fld[6] != "SWE":
                 continue
-            if not fld[0][:1].islower():
+            if not names and not fld[0][:1].islower():
                 continue
             w = unicodedata.normalize("NFC", fld[0]).lower()
             if not w.isalpha():
@@ -358,8 +360,9 @@ def read(path):
 
 def build(path, report=None):
     note = (lambda k, w: report.setdefault(k, set()).add(w)) if report is not None else (lambda k, w: None)
+    words = read(path, False)
     seen = {}
-    for w, rows in read(path).items():
+    for w, rows in itertools.chain(words.items(), ((w, r) for w, r in read(path, True).items() if w not in words)):
         cands = []
         abbr = False
         for pos, tag, t, parts in rows:
@@ -387,7 +390,11 @@ def build(path, report=None):
         if onset_drop(best[2]):
             note("left out: a consonant letter with no sound", w)
             continue
-        seen[w] = best[1]
+        if w in words:
+            seen[w] = best[1]
+        # (names left out: read by their letters as EMI, and the genitive of a word, Dags: src/sv.rs reads it from the word)
+        elif not (len(w) <= 3 and phone_count(best[1]) > len(w) + w.count("x") or w[-1] == "s" and best[1] == seen.get(w[:-1], "") + "s"):
+            seen[w.capitalize()] = best[1]
     return seen
 
 

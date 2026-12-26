@@ -43,7 +43,8 @@ Sorted by frequency-weighted impact:
 
 ## Rules implemented
 
-* Digraphs `sz cz rz dz dź dż ch`; `trz`/`drz` written `tʃ`/`dʒ` as espeak does.
+* Digraphs `sz cz rz dz dź dż ch`; `trz`/`drz` are a stop and a separate `ʃ`/`ʒ`, written `t̺ʃ`/`d̺ʒ` (trzy `t̺ʃˈɨ`, czy `ʧɨ`; espeak writes both alike), and so are
+  `t`+`sz` and a prefix before `ż` (krótszy, odżywka). Source: Wikipedia, "Polish phonology" (czysta, trzysta; dżem, drzem).
 * Soft series: `ś ź ć ń dź` and `si zi ci ni dzi` + vowel → `ɕ ʑ tɕ ɲʲ dʑ`;
   before a consonant `si` → `ɕi` etc.
 * Palatalization before `i` + vowel: `pʲ bj vʲ fj mʲ/mj kʲ ɡʲ` (espeak's
@@ -128,5 +129,5 @@ More prepositions and conjunctions (`na do po za przez że ale` …, `WEAK` in `
 
 ## 2026-12-26: English names and loans
 
-- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈɔn, `Jackson` ʤˈɛksɔn, `lunchu`; not `Jacka`. A word that is also a word of the
+- `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈɔn, `Jackson` ʤˈɛksɔn, `lunchu`; not `Jacka`. A word that is also a word of the
   language is left out.

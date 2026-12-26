@@ -132,7 +132,8 @@ fn loan_shape(c: &[char]) -> bool {
         "trans", "inter", "auto", "tele", "elektr", "prog", "proj", "proc", "prod", "prob", "prof", "eiro", "termo", "kilo", "sport", "modern", "metod",
         "mobil", "anatom",
     ];
-    if starts.iter().any(|p| w.starts_with(p))
+    // no native word begins with dž (džokejs, Džons)
+    if starts.iter().any(|p| w.starts_with(p)) || w.starts_with("dž")
         || LOAN_PARTS.iter().any(|p| w.contains(p) && !(*p == "skop" && w.starts_with("skop")))
         || LOAN_FIRST.iter().any(|p| w.starts_with(p) && w.len() > p.len())
         || loan_ending(&w)
@@ -264,23 +265,24 @@ fn no_prefix(before: &[char]) -> bool {
 }
 
 /// The `o` of a native ending, `uo` in loans too: the definite adjectives and participles in `-o` (`ārējo`, `aktuālāko`,
-/// `politisko`) and the participles in `-jot -joties -jošs` (`nekavējoties`, `organizējot`).
+/// `politisko`), the participles in `-jot -joties -jošs` (`nekavējoties`, `organizējot`) and the locative `džungļos`.
 fn ending_o(c: &[char], k: usize) -> bool {
     let (before, after): (String, String) = (c[..k].iter().collect(), c[k + 1..].iter().collect());
     after.is_empty() && ["āk", "isk", "ēj", "īg", "āl", "īv", "oš", "uš", "am", "ām", "ēt", "āt", "īt"].iter().any(|e| before.ends_with(e))
+        || before.ends_with(['ļ', 'ņ']) && after == "s"
         || before.ends_with('j') && (after == "t" || after == "ties" || after.starts_with('š'))
 }
 
 /// Is the `o` of a loan long? Before one consonant and a case ending it is, by the consonant (telefons, autors, dialogs,
 /// ekonoms), before `-ija` (harmonija, melodija, not kopija), `-isks -ika -iķis` (elektronisks, erotika, not tropisks) and at the
-/// end (radio). Short: doktors, humors, marmors, dons, gotika and the short `-droms -hroms -broms`.
+/// end (radio). Short: doktors, humors, marmors, Džona, dons, gotika and the short `-droms -hroms -broms`.
 fn long_o(c: &[char], k: usize) -> bool {
     let after: String = c[k + 1..].iter().collect();
     let before: String = c[..k].iter().collect();
     let Some(x) = after.chars().next() else { return c.len() > 3 };
     let rest = &after[x.len_utf8()..];
     let ending = ["s", "a", "u", "ā", "i", "ī", "as", "ai", "am", "ām", "ās", "us", "os", "iem", "e", "es", "ē", "ei", "ēm"].contains(&rest);
-    if ["dokt", "hum", "marm"].iter().any(|p| before.ends_with(p)) || ["d", "g", "p"].contains(&before.as_str()) && !after.starts_with('z') {
+    if ["dokt", "hum", "marm", "dž"].iter().any(|p| before.ends_with(p)) || ["d", "g", "p"].contains(&before.as_str()) && !after.starts_with('z') {
         return false;
     }
     match x {

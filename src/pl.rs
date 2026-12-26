@@ -7,7 +7,7 @@
 //! devoicing, and penultimate stress with the regular exceptions.
 //!
 //! Notation follows espeak-ng's `pl` voice: vowels `a ɛ i ɔ u ɨ`, nasals `ɛ̃ ɔ̃`,
-//! sz/ż/cz/dż as `ʃ ʒ tʃ dʒ`, trz/drz as `tʃ dʒ`, the soft series as
+//! sz/ż/cz/dż as `ʃ ʒ tʃ dʒ`, trz/drz as `t̺ʃ d̺ʒ`, the soft series as
 //! `ɕ ʑ tɕ dʑ ɲ`, `ł` as `w`, h/ch as `x` (`ç` before i), and the primary stress
 //! mark `ˈ` immediately before the stressed vowel.
 
@@ -144,6 +144,7 @@ fn voiced_of(ph: &str) -> &'static str {
     match ph {
         "p" => "b",
         "t" => "d",
+        "t̺" | "d̺" => "d̺",
         "k" => "ɡ",
         "f" => "v",
         "s" => "z",
@@ -172,6 +173,7 @@ fn voiceless_of(ph: &str) -> &'static str {
     match ph {
         "b" => "p",
         "d" => "t",
+        "d̺" | "t̺" => "t̺",
         "ɡ" => "k",
         "v" => "f",
         "z" => "s",
@@ -242,6 +244,15 @@ pub fn word(w: &str) -> String {
             segs.remove(i);
         } else {
             i += 1;
+        }
+    }
+    // a stop before a separate sz, rz or ż is no affricate: trzy [t̺ʃɨ], czy [ʧɨ]; drzem, dżem (Wikipedia, "Polish phonology"). The mark
+    // of the apical stop keeps the two sounds apart where `tʃ` is written for the affricate
+    for i in 1..segs.len() {
+        match (segs[i - 1].ph, segs[i].ph) {
+            ("t", "ʃ") => segs[i - 1].ph = "t̺",
+            ("d", "ʒ") => segs[i - 1].ph = "d̺",
+            _ => {}
         }
     }
     let stressed = !UNSTRESSED.contains(&lw.as_str());
@@ -461,7 +472,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                     segs.push(obs("dʑ"));
                     i += 2;
                     continue;
-                } else if nx == 'ż' {
+                } else if nx == 'ż' && (at(i + 2) == 'i' || !matches!(&c[..i], ['o'] | ['p', 'o'] | ['n', 'a'] | ['n', 'i', 'e', 'o'])) {
+                    // (od-żywka, pod-żegać, nad-żerka: the prefix and the next sound stay two)
                     segs.push(obs("dʒ"));
                     i += 2;
                     continue;
@@ -761,7 +773,7 @@ fn first_phone(s: &str) -> &str {
 /// Re-voice (or devoice) the final run of obstruents of a phoneme string.
 fn revoice_final(ph: &str, voiced: bool) -> String {
     const OBS: &[&str] = &[
-        "dz", "dʒ", "dʑ", "ts", "tʃ", "tɕ", "p", "b", "t", "d", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "ɕ", "ʑ", "x", "ɣ", "ç",
+        "dz", "dʒ", "dʑ", "ts", "tʃ", "tɕ", "p", "b", "t", "d", "t̺", "d̺", "k", "ɡ", "f", "v", "s", "z", "ʃ", "ʒ", "ɕ", "ʑ", "x", "ɣ", "ç",
     ];
     let mut rest = ph;
     let mut tail: Vec<&'static str> = Vec::new();
@@ -918,7 +930,13 @@ mod tests {
             ("wszystko", "fʃˈɨstkɔ"),
             ("twój", "tfˈuj"),
             ("przez", "pʃˈɛs"),
-            ("trzeba", "tʃˈɛba"),
+            ("trzeba", "t̺ʃˈɛba"),
+            ("trzy", "t̺ʃˈɨ"),
+            ("czy", "tʃɨ"),
+            ("drzewo", "d̺ʒˈɛvɔ"),
+            ("dżem", "dʒˈɛm"),
+            ("patrz", "pˈat̺ʃ"),
+            ("krótszy", "krˈut̺ʃɨ"),
             ("jakże", "jˈaɡʒɛ"),
             ("prośba", "prˈɔʑba"),
             ("trwać", "trfˈatɕ"),

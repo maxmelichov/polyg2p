@@ -1,0 +1,322 @@
+# Everyday words of the Arabic dialects whose vowels the spelling does not show, for src/ar.rs.
+# word (أ إ آ as ا), where it is said (colloquial = every dialect; LEV EG GULF IQ MAG ... = a region; a code), its sounds.
+# The nearest scope wins: the code, then the region, then colloquial. ق ج ث ذ ظ ض stand for the sound the dialect has for that letter.
+انا	colloquial	a n a
+او	colloquial	a w
+كل	colloquial	k u l l
+احنا	colloquial	i ħ n a
+انت	colloquial	i n t a
+انتي	colloquial	i n t i
+انتو	colloquial	i n t u
+انتوا	colloquial	i n t u
+# baʕdēn "later" (Wikipedia, "Hejazi Arabic": baʕdeːn); Yemen keeps ay
+بعدين	colloquial	b a ʕ d eː n
+بعدين	YE	b a ʕ d a j n
+# father and brother, which the tagger reads with i- when the alif has no hamza
+ابو	colloquial	a b u
+ابي	LEV,EG	a b i
+اخي	LEV,EG	a x i
+ابوه	colloquial	a b uː
+ابوه	MAG	a b uː h
+ابوها	colloquial	a b uː h a
+ابوهم	colloquial	a b uː h u m
+ابوك	colloquial	a b uː k
+ابوي	colloquial	a b uː j
+ابونا	colloquial	a b uː n a
+ابوكم	colloquial	a b uː k u m
+ابوكي	colloquial	a b uː k i
+ابويا	colloquial	a b uː j a
+اخو	colloquial	a x u
+اخوه	colloquial	a x uː
+اخوه	MAG	a x uː h
+اخوها	colloquial	a x uː h a
+اخوهم	colloquial	a x uː h u m
+اخوك	colloquial	a x uː k
+اخوي	colloquial	a x uː j
+اخونا	colloquial	a x uː n a
+اخوكم	colloquial	a x uː k u m
+اخوكي	colloquial	a x uː k i
+اخويا	colloquial	a x uː j a
+# the relative (Wikipedia, "Levantine Arabic grammar"; Arabic Wikipedia, "لهجة تونسية": إلّي)
+اللي	colloquial	i l l i
+# Levant
+هي	LEV	h i j j e
+هو	LEV	h u w w e
+# ʃlōn 'how' of the Syrian east and north, as in Iraq and the Gulf
+شلون	LEV	ʃ l oː n
+شلونك	LEV	ʃ l oː n a k
+شلونكم	LEV	ʃ l oː n k u m
+شلونكن	LEV	ʃ l oː n k o n
+شلونه	LEV	ʃ l oː n u
+شلونها	LEV	ʃ l oː n h a
+شلونهم	LEV	ʃ l oː n h u m
+كانت	LEV	k aː n e t
+كانت	ar-jo	k aː n i t
+كانت	ar-ps-rural	k aː n i t
+# (Wikipedia, "Levantine Arabic grammar"; lebanese-arabic.com, question words)
+شو	LEV	ʃ uː
+بدي	LEV	b i d d i
+بكرا	LEV	b u k r a
+كمان	LEV	k a m aː n
+# Egypt
+هي	EG	h i j j a
+هو	EG	h u w w a
+كانت	EG	k aː n i t
+ده	EG	d a
+دول	EG	d oː l
+ازاي	EG	i z z aː j
+كده	EG	k i d a
+مش	colloquial	m i ʃ
+عشان	EG	ʕ a ʃ aː n
+# Cairo's adverbs and question words (elon.io, Egyptian Arabic, "Basic Time and Place Adverbs", "Questions",
+# "Negation"; libretexts.org, "WH Question words in MSA and CA", for ēh; the last h is not heard, as in the Wiktionary transcriptions)
+دلوقتي	EG	d i l w a ʔ t i
+دلوقتي	ar-said	d i l w a g t i
+النهارده	EG	i n n a h aː r d a
+النهاردة	EG	i n n a h aː r d a
+امبارح	EG	i m b aː r i ħ
+بكرة	EG	b u k r a
+بكره	EG	b u k r a
+بكره	LEV	b u k r a
+بكره	GULF	b u k r a
+لسه	EG	l i s s a
+هنا	EG	h i n a
+هناك	EG	h i n aː k
+بره	EG	b a r r a
+جوه	EG	g u w w a
+ايه	EG	eː
+ليه	EG	l eː
+ليه	LEV	l eː
+ليه	ar-hijz	l eː
+امتى	EG	i m t a
+مفيش	EG	m a f iː ʃ
+# Gulf and Iraq
+هي	GULF	h i j a
+هو	GULF	h u w a
+كانت	GULF	k aː n a t
+شلون	GULF	ʃ l oː n
+شلونك	GULF	ʃ l oː n a k
+شلونج	GULF	ʃ l oː n i tʃ
+شلونكم	GULF	ʃ l oː n k u m
+شلونه	GULF	ʃ l oː n a
+شلونها	GULF	ʃ l oː n h a
+شلونهم	GULF	ʃ l oː n h u m
+وايد	GULF	w aː j i d
+الحين	GULF	a l ħ iː n
+هي	IQ	h i j j a
+هو	IQ	h u w w a
+كانت	IQ	k aː n a t
+شلون	IQ	ʃ l oː n
+شلونك	IQ	ʃ l oː n a k
+شلونج	IQ	ʃ l oː n i tʃ
+شلونكم	IQ	ʃ l oː n k u m
+شلونه	IQ	ʃ l oː n a
+شلونها	IQ	ʃ l oː n h a
+شلونهم	IQ	ʃ l oː n h u m
+اكو	IQ	a k u
+ماكو	IQ	m aː k u
+# Baghdad: kulliʃ 'very', ʃgadd 'how much', xōʃ 'good', hassa 'now', timman 'rice', hwāya 'a lot'
+كلش	IQ	k u l l i ʃ
+شگد	IQ	ʃ g a d d
+شكد	IQ	ʃ g a d d
+شقد	IQ	ʃ g a d d
+خوش	IQ	x oː ʃ
+هسه	IQ	h a s s a
+هسة	IQ	h a s s a
+هسا	IQ	h a s s a
+تمن	IQ	t i m m a n
+هواي	IQ	h w aː j
+هواية	IQ	h w aː j a
+# 'I want', 'I know' of the Gulf and Iraq: first-person a-
+ابي	GULF	a b i
+ابغى	GULF	a b ɣ a
+ابغي	GULF	a b ɣ i
+ابا	GULF	a b a
+ادري	GULF	a d r i
+ادري	IQ	a d r i
+# Baghdad's "I"
+اني	IQ	aː n i
+# Maghreb
+هي	MAG	h i j a
+هو	MAG	h u w a
+انت	MAG	n t a
+انتي	MAG	n t i
+احنا	MAG	ħ n a
+عليه	MAG	ʕ l iː h
+ديال	MAG	d j aː l
+واش	MAG	w aː ʃ
+كيفاش	MAG	k iː f aː ʃ
+بزاف	ar-ma	b z z aː f
+بزاف	ar-dz	b z z aː f
+دابا	ar-ma	d aː b a
+برشا	ar-tn	b a r ʃ a
+# industryarabic.com, "Moroccan Arabic"; Arabic Wikipedia, "لهجة جزائرية", "لهجة تونسية", "لهجة مغربية" (question words, pronouns, adverbs)
+شكون	ar-ma	ʃ k uː n
+شكون	ar-dz	ʃ k uː n
+شكون	ar-tn	ʃ k uː n
+شنو	ar-ma	ʃ n u
+شحال	ar-dz	ʃ ħ aː l
+شحال	ar-ma	ʃ ħ aː l
+منين	ar-dz	m n iː n
+منين	ar-ma	m n iː n
+هنا	ar-dz	h n a
+حنا	ar-dz	ħ n a
+حنا	ar-ma	ħ n a
+هما	ar-dz	h uː m a
+هما	ar-tn	h uː m a
+هوما	ar-dz	h uː m a
+هوما	ar-ma	h uː m a
+هوما	ar-tn	h uː m a
+هو	ar-tn	h u w w a
+هي	ar-tn	h i j j a
+زوز	ar-tn	z uː z
+بغيت	ar-ma	b ɣ iː t
+وخا	ar-ma	w a x x a
+واخا	ar-ma	w a x x a
+غدا	ar-ma	ɣ d d a
+هاد	ar-ma	h aː d
+# Everyday words, by the dialects that use them (the towns of the Levant and Cairo first): the packaged vowels are those of
+# Standard Arabic, which these words do not have. From the usual descriptions of each variety.
+انه	LEV,EG,ar-hijz	ʔ i n n u
+انه	GULF,IQ	i n n a
+انو	LEV,EG,ar-hijz	ʔ i n n u
+انها	LEV	i n n h a
+انها	EG	i n n a h a
+لانه	LEV,EG	l i ʔ a n n u
+لانو	LEV,EG	l i ʔ a n n u
+علشان	EG	ʕ a l a ʃ aː n
+عشان	LEV	ʕ a ʃ aː n
+هون	LEV	h oː n
+هيك	LEV	h eː k
+هيدا	LEV	h a j d a
+هيدي	LEV	h a j d i
+هدول	LEV	h a d oː l
+هلق	LEV	h a l l a ʔ
+هسا	LEV	h a s s a
+لسا	LEV	l i s s a
+لسه	LEV	l i s s a
+ايمتى	LEV	eː m t a
+امتى	LEV	i m t a
+ايش	colloquial	eː ʃ
+شو	colloquial	ʃ uː
+مين	colloquial	m iː n
+مين	GULF	m i n
+مين	ar-hijz	m iː n
+منين	EG	m i n eː n
+منين	LEV	m n eː n
+فين	EG,ar-hijz	f eː n
+قديش	LEV	ق a d d eː ʃ
+كمان	EG	k a m aː n
+كتير	LEV	k t iː r
+كتير	EG	k i t iː r
+شوي	LEV,GULF,IQ	ʃ w a j j
+شوية	LEV	ʃ w a j j e
+شوية	EG	ʃ u w a j j a
+شوية	GULF,IQ	ʃ w a j j a
+منيح	LEV	m n iː ħ
+منيحة	LEV	m n iː ħ a
+كويس	LEV	k w a j j i s
+كويس	EG	k u w a j j i s
+كويسة	LEV	k w a j j s e
+كويسة	EG	k u w a j j i s a
+حلو	LEV,GULF,IQ	ħ i l u
+حلو	EG	ħ i l w
+حلوة	LEV	ħ i l w e
+حلوة	EG,GULF,IQ	ħ i l w a
+برضه	LEV,EG	b a r ض u
+برضو	LEV,EG	b a r ض u
+يلا	colloquial	j a l l a
+معلش	colloquial	m a ʕ l i ʃ
+برا	colloquial	b a r r a
+جوا	colloquial	ج u w w a
+سوا	LEV,EG	s a w a
+زي	LEV,EG,ar-hijz	z a j j
+متل	LEV	m i t l
+قدام	LEV,EG	ق u d d aː m
+مبارح	LEV	m b aː r i ħ
+بكير	LEV	b a k k iː r
+فيش	LEV,EG	f iː ʃ
+مفيش	LEV	m a f iː ʃ
+اهو	EG	a h u
+زلمة	LEV	z a l a m e
+شغل	colloquial	ʃ u ɣ l
+سكر	colloquial	s u k k a r
+تعبان	colloquial	t a ʕ b aː n
+جوعان	LEV	ج uː ʕ aː n
+جعان	EG	ج a ʕ aː n
+حاجات	EG,LEV,ar-hijz	ħ a ج aː t
+بتاع	EG	b i t aː ʕ
+بتاعة	EG	b i t aː ʕ i t
+بتاعت	EG	b i t aː ʕ i t
+بتاعتي	EG	b i t a ʕ t i
+عايز	EG	ʕ aː j i z
+عايزة	EG	ʕ a j z a
+عاوز	EG	ʕ aː w i z
+عاوزة	EG	ʕ a w z a
+# I want, you want; at, with and to with their pronouns
+بدك	LEV	b i d d a k
+بدو	LEV	b i d d u
+بده	LEV	b i d d u
+بدها	LEV	b i d d h a
+بدنا	LEV	b i d n a
+بدكم	LEV	b i d k u m
+بدهم	LEV	b i d h u m
+عندي	EG	ʕ a n d i
+عندك	EG	ʕ a n d a k
+عنده	EG	ʕ a n d u
+عندها	EG	ʕ a n d a h a
+عندنا	EG	ʕ a n d i n a
+عندهم	EG	ʕ a n d u h u m
+عنده	LEV	ʕ i n d u
+عندو	LEV	ʕ i n d u
+عندها	LEV	ʕ i n d h a
+عندنا	LEV	ʕ i n d n a
+عندهم	LEV	ʕ i n d h u m
+معها	LEV	m a ʕ h a
+معنا	LEV	m a ʕ n a
+الك	LEV	i l a k
+الها	LEV	i l h a
+النا	LEV	i l n a
+# verbs
+اجا	LEV	i ج a
+اجت	LEV	i ج a t
+رحت	LEV,EG,IQ,ar-hijz	r u ħ t
+راحت	LEV	r aː ħ e t
+راحت	EG	r aː ħ i t
+قالت	LEV	ق aː l e t
+قالت	EG	ق aː l i t
+قلت	LEV,EG,IQ,ar-hijz	ق u l t
+كنت	LEV,EG,ar-hijz	k u n t
+كنت	GULF,IQ	k i n t
+كنا	LEV,EG,ar-hijz	k u n n a
+كنا	GULF,IQ	k i n n a
+شفت	LEV,EG,ar-hijz	ʃ u f t
+شفت	GULF,IQ	ʃ i f t
+شفنا	LEV,EG,ar-hijz	ʃ u f n a
+شفنا	GULF,IQ	ʃ i f n a
+حكيت	LEV	ħ a k eː t
+فهمت	LEV	f h i m t
+فهمت	EG	f i h i m t
+عرفت	LEV	ʕ r i f t
+عرفت	EG	ʕ i r i f t
+عملت	LEV	ʕ m i l t
+عملت	EG	ʕ a m a l t
+بعرف	LEV	b a ʕ r i f
+بحب	LEV,EG	b a ħ i b b
+باكل	LEV,EG	b aː k u l
+بشرب	LEV	b a ʃ r a b
+بشرب	EG	b a ʃ r a b
+بدرس	LEV	b a d r u s
+بحكي	LEV	b a ħ k i
+روح	colloquial	r uː ħ
+شوف	colloquial	ʃ uː f
+قولي	colloquial	ق uː l i
+اسمع	colloquial	i s m a ʕ
+احكي	LEV,EG,GULF,IQ	i ħ k i
+استنى	LEV,EG	i s t a n n a
+خد	LEV,EG	x u d
+خذ	LEV,GULF	x u ذ
+# formal or fixed words that keep ya-
+يعني	LEV,EG,GULF,IQ	j a ʕ n i
+يجب	LEV,EG,GULF,IQ	j a ج i b
+يسطا	EG	j a s tˤ a

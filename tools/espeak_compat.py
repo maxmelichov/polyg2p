@@ -154,6 +154,7 @@ def text_id(folder, iso):
 
 
 def clean(t):
+    t = t.replace("t̺ʃ", "tʃ").replace("d̺ʒ", "dʒ")  # Polish trz, drz
     t = unicodedata.normalize("NFD", "".join(RAW.get(c, c) for c in t))
     return " ".join(PUNCTUATION.sub(" ", t).split())
 

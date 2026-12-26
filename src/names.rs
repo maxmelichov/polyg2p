@@ -1,6 +1,7 @@
 //! The names and words of `data/names.txt`: English words that everybody writes in the English way, in the spelling of the language.
 
 use crate::Lang;
+use std::borrow::Cow;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -37,7 +38,17 @@ fn of(lang: Lang) -> Option<&'static [Name]> {
 }
 
 /// The name in the spelling of the language and the ending after it: `iPhone'a`, `Facebooku`, `Googles`.
-pub fn find(w: &str, lang: Lang) -> Option<(&'static str, String)> {
+/// A name that is not listed there may be one of the shared list of English names.
+pub fn find(w: &str, lang: Lang) -> Option<(Cow<'static, str>, String)> {
+    own(w, lang).map(|(s, end)| (Cow::Borrowed(s), end)).or_else(|| {
+        // (with a capital: Estonian `kate` is a cover, Albanian `mike` a friend)
+        let low = Some(w).filter(|w| w.starts_with(char::is_uppercase))?.to_lowercase();
+        let (name, ending) = crate::loans::name(lang.code(), &low)?;
+        Some((Cow::Owned(name), ending.replace('’', "'")))
+    })
+}
+
+fn own(w: &str, lang: Lang) -> Option<(&'static str, String)> {
     // (the first letters decide for nearly every word)
     let first = w.bytes().next().filter(|b| b.is_ascii_alphabetic() && w.len() > 1)?.to_ascii_lowercase();
     let names = of(lang)?;
@@ -49,8 +60,8 @@ pub fn find(w: &str, lang: Lang) -> Option<(&'static str, String)> {
     if low.starts_with("chatgpt") {
         return None;
     }
-    // in small letters `ok` is a word of its own in Hungarian and Turkish (cause, arrow)
-    if w == "ok" && matches!(lang, Lang::Hu | Lang::Tr) {
+    // in small letters `ok` is a word of its own in Hungarian and Turkish (cause, arrow), and `mary` in Polish (a bier)
+    if w == "ok" && matches!(lang, Lang::Hu | Lang::Tr) || w == "mary" && lang == Lang::Pl {
         return None;
     }
     for n in names {

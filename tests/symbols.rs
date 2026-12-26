@@ -10,7 +10,7 @@ fn file(name: &str) -> String {
 
 /// The letters and marks of a reading: affricates in two symbols, no punctuation, as `clean` of tools/espeak_compat.py has them.
 fn symbols(ipa: &str) -> BTreeSet<char> {
-    let raw = ipa.replace('ʧ', "tʃ").replace('ʤ', "dʒ").replace('ʦ', "ts").replace('ʣ', "dz");
+    let raw = ipa.replace('ʧ', "tʃ").replace('ʤ', "dʒ").replace('ʦ', "ts").replace('ʣ', "dz").replace("t̺ʃ", "tʃ").replace("d̺ʒ", "dʒ");
     raw.nfd().filter(|&c| c.is_alphanumeric() || ('\u{300}'..='\u{36f}').contains(&c) || "˞˥˦˧˨˩↑↓→↗↘".contains(c)).collect()
 }
 
