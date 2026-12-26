@@ -1,7 +1,7 @@
 # Benchmarks
 
 Accuracy and speed of polyg2p and six other text-to-IPA systems, on the same words and the same sentences, for the 64 built-in languages that have a word
-list to compare with. The table in the [README](../README.md#accuracy-and-speed) is the short form of this page. The languages read by rule files are
+list to compare with. [Languages, accuracy and speed](built-in-languages.md#accuracy-and-speed) has the short form of this page. The languages read by rule files are
 in [languages.md](languages.md).
 
 | System | Version | Kind | Languages here |
@@ -100,7 +100,7 @@ Other limits:
 | Croatian | `hr` | **98.7% (0.2)** | 96.9% (0.6) | 95.7% (0.7) |  | 98.6% (0.2) |
 | Serbian | `sr` | **98.9% (0.1)** | 97.0% (0.6) | 97.9% (0.3) |  | 75.7% (3.2) |
 | Macedonian | `mk` | **99.7% (0.0)** | 94.6% (0.8) | 96.7% (0.5) |  |  |
-| Bulgarian | `bg` | **89.0% (1.6)** | 52.9% (7.9) | 64.1% (5.3) |  |  |
+| Bulgarian | `bg` | **90.5% (1.4)** | 52.9% (7.9) | 64.1% (5.3) |  |  |
 | Lithuanian | `lt` | **92.9% (0.8)** | 24.7% (16.6) | 66.9% (4.9) |  | 41.8% (8.8) |
 | Latvian | `lv` | **92.7% (1.4)** | 73.9% (4.9) | 81.7% (4.1) |  | 89.3% (2.5) |
 | Estonian | `et` | **99.0% (0.3)** | 24.2% (19.7) | 92.4% (1.7) |  | 56.2% (9.5) |
@@ -166,7 +166,7 @@ Other limits:
 | Slovenian | `sl` | **97.2% (1.1)** | 85.7% (7.8) | 68.3% (20.0) |  | 95.6% (1.7) |
 | Croatian | `hr` | **98.9% (0.3)** | 98.7% (0.4) | 85.6% (6.7) |  | **98.9% (0.3)** |
 | Macedonian | `mk` | **99.7% (0.1)** | 91.7% (2.6) | 86.1% (4.6) |  |  |
-| Bulgarian | `bg` | **83.0% (4.9)** | 76.9% (7.9) | 73.0% (9.7) |  |  |
+| Bulgarian | `bg` | **83.4% (4.7)** | 76.9% (7.9) | 73.0% (9.7) |  |  |
 | Lithuanian | `lt` | **97.7% (0.6)** | 78.3% (7.1) | 65.2% (10.2) |  | 89.8% (2.7) |
 | Latvian | `lv` | 93.6% (2.0) | 81.9% (5.8) | 77.7% (7.6) |  | **93.9% (2.5)** |
 | Finnish | `fi` | **99.5% (0.2)** | **99.5% (0.2)** | 65.5% (7.8) |  | 63.5% (8.9) |
@@ -534,7 +534,4 @@ reading.
 
 ## Notation agreement with espeak
 
-On 30k random words, the share of words where polyg2p writes exactly what
-espeak writes: Spanish 98.6%, Italian 78%, English 45%, German 42%. The rest
-are mostly words where espeak is wrong, as the tables above show, or
-secondary-stress placement.
+How close polyg2p is to what espeak-ng writes, for each language and on whole sentences, is on [its own page](espeak-compatibility.md).

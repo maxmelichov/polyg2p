@@ -51,6 +51,14 @@ def ipa_to_espeak_vocab(text: str) -> str:
     return _core.ipa_to_espeak_vocab(text)
 
 
+_RAW_ESPEAK = str.maketrans({"ʧ": "tʃ", "ʤ": "dʒ", "ʦ": "ts", "ʣ": "dz"})
+
+
+def ipa_to_raw_espeak(text: str) -> str:
+    """The affricates in two symbols (``tʃ``), as espeak-ng itself writes them, for a voice trained on its raw output."""
+    return text.translate(_RAW_ESPEAK)
+
+
 def ipa_unknown(text: str) -> list[tuple[str, Optional[str]]]:
     """Characters outside the inventory, each with the symbol probably meant (or None)."""
     return _core.ipa_unknown(text)

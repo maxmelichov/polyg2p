@@ -115,7 +115,7 @@ f32.
 
 Building with `RUSTFLAGS="--cfg polyg2p_portable"` removes both the int8 kernel
 and the NEON f32 tiles, so arm64 output matches x86_64 bit for bit (see
-[Speed](../README.md#speed) in the README).
+[Platforms](platforms.md#differences-between-processors)).
 
 ### The first look
 

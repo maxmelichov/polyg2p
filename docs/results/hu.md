@@ -152,3 +152,8 @@ A case ending after a currency sign or % joins the noun (`25 $-ért` huszonöt d
 ## 2026-12-25: frequent words
 
 - n before p b is m (`különböző`); `15-én` is the day of the month without a month name too.
+
+## 2026-12-26: English names and loans
+
+- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈon, `night` nˈɑjt, `hackerek`, `ketchupot`. A word that is also a word of the
+  language is left out.

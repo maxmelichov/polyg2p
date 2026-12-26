@@ -125,3 +125,8 @@ scoring; test was scored once. The ending table was learned without the test sen
 ## Small words (2026-12-25)
 
 More prepositions and conjunctions (`na do po za przez że ale` …, `WEAK` in `src/pl.rs`) lose their stress before another word of the phrase. Alone they keep it.
+
+## 2026-12-26: English names and loans
+
+- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈɔn, `Jackson` ʤˈɛksɔn, `lunchu`; not `Jacka`. A word that is also a word of the
+  language is left out.

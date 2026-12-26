@@ -1,0 +1,68 @@
+# The wheels of every platform and the source package, each one installed and tried. Used by ci.yml and release.yml.
+name: wheels
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  wheel:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x86_64, os: ubuntu-24.04, target: x86_64, manylinux: "2_17" }
+          - { name: linux-arm64, os: ubuntu-24.04-arm, target: aarch64, manylinux: "2_17" }
+          - { name: musl-x86_64, os: ubuntu-24.04, target: x86_64, manylinux: musllinux_1_2, image: "python:3.13-alpine" }
+          - { name: musl-arm64, os: ubuntu-24.04-arm, target: aarch64, manylinux: musllinux_1_2, image: "python:3.13-alpine" }
+          - { name: macos-x86_64, os: macos-15-intel, target: x86_64 }
+          - { name: macos-arm64, os: macos-15, target: aarch64 }
+          - { name: windows-x86_64, os: windows-2025, target: x64 }
+          - { name: windows-arm64, os: windows-11-arm, target: aarch64 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          working-directory: bindings/python
+          target: ${{ matrix.target }}
+          manylinux: ${{ matrix.manylinux }}
+          args: --release --out dist
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: smoke test on the oldest and the newest Python
+        if: ${{ !matrix.image }}
+        shell: bash
+        run: |
+          for v in ${{ matrix.name == 'windows-arm64' && '3.11' || '3.9' }} 3.14; do
+            uv venv --clear --python $v smoke
+            uv pip install --python smoke bindings/python/dist/*.whl
+            uv run --no-project --python smoke bindings/python/tests/smoke.py
+          done
+      - name: smoke test in Alpine
+        if: matrix.image
+        run: docker run --rm -v "$PWD:/repo" ${{ matrix.image }} sh -c "pip install /repo/bindings/python/dist/*.whl && python /repo/bindings/python/tests/smoke.py"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: wheel-${{ matrix.name }}
+          path: bindings/python/dist
+  sdist:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: PyO3/maturin-action@e83996d129638aa358a18fbd1dfb82f0b0fb5d3b # v1
+        with:
+          working-directory: bindings/python
+          command: sdist
+          args: --out dist
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: build from it and try it
+        env:
+          CARGO_PROFILE_RELEASE_LTO: "off"
+        run: |
+          uv venv --python 3.13 smoke
+          uv pip install --python smoke bindings/python/dist/*.tar.gz
+          uv run --no-project --python smoke bindings/python/tests/smoke.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sdist
+          path: bindings/python/dist

@@ -199,6 +199,9 @@ pub fn word(w: &str) -> String {
     if let Some((_, full)) = ABBREV.iter().find(|(k, _)| *k == lw) {
         return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
     }
+    if let Some(r) = crate::loans::respell("hu", &lw) {
+        return word(&r);
+    }
     let c: Vec<char> = lw.chars().collect();
     // a lone letter is read by its name (s = és is a letter name too: ɛʃ)
     if c.len() == 1 {

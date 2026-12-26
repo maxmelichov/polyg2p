@@ -26,7 +26,7 @@ INVENTED = {"io": "eo", "nov": "eo", "vo": "eo", "lfn": "eo", "jbo": "en", "tlh"
 # languages CLDR has under another code
 LOCALE = {"prs": "fa_AF", "lmp": "en_CM"}
 # languages for which likelySubtags.xml has no country
-REGION = {"mnk": "SN", "bcc": "PK", "con": "EC", "con-old": "EC", "cul": "PE", "lbk": "PH", "mup": "IN", "quh": "BO", "spy": "KE", "ttq": "NE", "wlc": "KM", "bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN", "rmy": "RO", "pbu": "AF", "mvi": "JP", "rys": "JP", "xug": "JP", "yoi": "JP", "ryu": "JP", "ain": "JP", "wuu": "CN"}
+REGION = {"mnk": "SN", "bcc": "PK", "con-new": "EC", "con-old": "EC", "cul": "PE", "lbk": "PH", "mup": "IN", "quh": "BO", "spy": "KE", "ttq": "NE", "wlc": "KM", "bxk": "KE", "hea": "CN", "emk": "GN", "jii": "SO", "nmy": "CN", "sjs": "MA", "zyb": "CN", "rmy": "RO", "pbu": "AF", "mvi": "JP", "rys": "JP", "xug": "JP", "yoi": "JP", "ryu": "JP", "ain": "JP", "wuu": "CN"}
 # the language most text of a country is written in, for the countries the rule files need
 COUNTRY = {
     "TD": "fr_TD", "CG": "fr_CG", "CF": "fr_CF", "PA": "es_PA", "CR": "es_CR", "SK": "sk", "BW": "en_BW",

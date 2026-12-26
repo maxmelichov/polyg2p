@@ -649,7 +649,7 @@ lt-stress.g2p, lt-stress.lex - Lithuanian stress tagger and the list of its exce
     the vowel length of each word were extracted, and a model was trained on them; frequent words of (2) are
     listed with the reading polyg2p gives them.
 
-names.txt - readings of common English words and names inside other languages, compiled into the crate: written by the polyg2p authors.
+names.txt, english_loans.txt - readings of common English words and names inside other languages, compiled into the crate: written by the polyg2p authors.
 
 af_stress.txt, bg_stress.txt, hr_stress.txt, mk_stress.txt, nl_stress.txt, sl_stress.txt - accent tables of Afrikaans, Bulgarian, Croatian / Serbian / Bosnian, Macedonian, Dutch and Slovene,
     compiled into the crate: suffix classes and frequent stems written by the polyg2p authors.

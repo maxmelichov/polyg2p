@@ -2,7 +2,7 @@
 
 Rules (`src/fi.rs`), no lexicon. One small optional model, `fi-ctx.g2p`, decides
 whether the verb forms that are ambiguous in the sentence (antaa, käy, tee, halua ...) lengthen
-the next consonant; it is not in the wheel (share-alike chain, see the README), and
+the next consonant; it is not in the wheel (share-alike chain, see [data files](../data-files.md)), and
 without it these forms never do. Notation follows espeak-ng's `fi` voice
 with one deliberate exception: length is written `ː` on every long vowel and
 every long consonant (see "Notation change" below); pronunciations follow the

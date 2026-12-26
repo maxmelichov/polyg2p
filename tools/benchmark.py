@@ -2,7 +2,7 @@
 # requires-python = ">=3.9"
 # dependencies = ["phonemizer", "espeakng-loader", "wordfreq[cjk]", "epitran", "gruut[ar,cs,de,es,fr,it,lb,nl,pt,ru,sv,sw]", "pygoruut", "misaki[en]", "g2p-en"]
 # ///
-"""Every table of accuracy and speed in README.md and docs/benchmarks.md: polyg2p, espeak-ng, goruut, gruut, epitran, misaki and g2p_en on the
+"""Every table of accuracy and speed in docs/built-in-languages.md and docs/benchmarks.md: polyg2p, espeak-ng, goruut, gruut, epitran, misaki and g2p_en on the
 same words and the same sentences.
 
     benchmark.py words SYSTEM [CODE ...]    1. read the word lists; the answers go to $BENCH_DIR/SYSTEM.CODE.json, and words answered before are kept:
@@ -276,7 +276,7 @@ def score():
 
 def link(name, code):
     doc = DOC.get(code, f"docs/results/{code}.md")
-    return f'<a href="{doc}">{name}</a>' if os.path.exists(os.path.join(ROOT, doc)) else name
+    return f'<a href="{doc[len("docs/"):]}">{name}</a>' if os.path.exists(os.path.join(ROOT, doc)) else name
 
 
 def short(rate):
@@ -295,7 +295,7 @@ def grid(cell, show, systems=SYSTEMS[:5]):
 
 
 def whole(cells):
-    """The table of README.md: every language, system, score and speed."""
+    """The table of docs/built-in-languages.md: every language, system, score and speed."""
     many = SYSTEMS[:5]
     groups = [("All words, % right", cells["all", "own"], "{:.1f}".format), ("Frequent words, % right", cells["frequent", "own"], "{:.1f}".format), ("Sentences per second", cells["speed", ""], short)]
     out = ["<table>", '<tr><th rowspan="2">Language</th><th rowspan="2">Code</th><th rowspan="2">Words</th>' + "".join(f'<th colspan="{len(many)}">{t}</th>' for t, _, _ in groups) + "</tr>"]
@@ -337,12 +337,12 @@ def tables(check):
         **{f"{p} words, {f} fold": grid(cells[p, f], right) for p, f in sets},
     }
     stale = []
-    for name in ("README.md", "docs/benchmarks.md"):
+    for name in ("docs/built-in-languages.md", "docs/benchmarks.md"):
         path = os.path.join(ROOT, name)
         old = text = open(path, encoding="utf8").read()
         for k, t in blocks.items():
             text = re.sub(rf"(<!-- {k} -->\n).*?(<!-- /{k} -->)", lambda m: f"{m[1]}\n{t}\n\n{m[2]}", text, flags=re.S)
-        if name == "README.md":  # the counts of the rule files
+        if name == "docs/built-in-languages.md":  # the counts of the rule files
             lang = open(os.path.join(ROOT, "docs", "languages.md"), encoding="utf8").read()
             n = {k: int(re.search(rf"## {k.capitalize()} \((\d+)\)", lang)[1]) for k in ("measured", "indicative", "unmeasured")}
             text = re.sub(r"\d+( more languages and scripts are plain-text files)", rf"{sum(n.values())}\1", text)

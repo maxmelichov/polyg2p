@@ -320,7 +320,7 @@ co			alphabet	vowel quality, stress~, consonant quality=	3		a word list with vow
 coe			alphabet	tone, nasality~	3		a word list with tone	source
 cof			alphabet	stress?	2		a source for the stress	source
 cok			alphabet	stress?, tone	3		a word list with tone	source
-con			alphabet	stress~	2		a word list to measure it	source
+con-new			alphabet	stress~	2		a word list to measure it	source
 con-old			alphabet	stress~	2		a word list to measure it	source
 cop			alphabet	word signs, stress~	3		a list of the Greek words of the liturgy	source
 cor			alphabet	vowel length~	1		a word list labelled by variety	source

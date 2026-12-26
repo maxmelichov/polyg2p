@@ -335,6 +335,15 @@ fn word_raw(w: &str) -> String {
     if let Some(p) = fixed().get(w.as_str()) {
         return (*p).to_string();
     }
+    // an English word, also with its article or plural: job, jobul, joburi
+    if let Some(p) = crate::loans::romanian(&w) {
+        return p;
+    }
+    for end in ["urile", "urilor", "ului", "uri", "ul", "ii", "ilor", "i"] {
+        if let Some(p) = w.strip_suffix(end).and_then(crate::loans::romanian) {
+            return p + &word(end).replace(['ˈ', 'ˌ'], "");
+        }
+    }
     // hyphen / apostrophe: a clitic group fuses into one word, a compound is read in parts
     if w.contains('-') || w.contains('\'') {
         let parts: Vec<&str> = w.split(['-', '\'']).filter(|p| p.chars().any(|c| c.is_alphabetic())).collect();

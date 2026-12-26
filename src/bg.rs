@@ -38,6 +38,7 @@ const SCHWA_A: &[&str] = &[
     "града", "света", "часа", "мъжа", "гърба", "гласа", "носа", "съда", "духа", "снега", "меда", "ума", "върха", "гнева", "двора", "хляба", "леда",
     "чета", "прочета", "пека", "тека", "бера", "избера", "разбера", "събера", "пера", "кова", "зова", "дада", "спра", "умра", "сека", "влека", "крада",
     "плета", "греба", "преведа", "доведа", "заведа", "изведа",
+    "брега", "врага", "страха", "дъжда",
 ];
 
 /// The same by the end of the word: the first person of the first conjugation (отвлека, вплета, замра). Only when the stress is on it: not говеда.
@@ -125,6 +126,10 @@ pub fn word(w: &str) -> String {
     if let Some(full) = title(&lw) {
         return word(full);
     }
+    // (the drink, not the car: кола́)
+    if let Some(end) = lw.strip_prefix("кока-кол") {
+        return word("кока") + &word(&format!("ко\u{301}л{end}"));
+    }
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
@@ -165,13 +170,15 @@ fn schwa_ending(c: &[char], i: usize) -> bool {
     let n = c.len();
     let w: String = c.iter().collect();
     match (c[i], n - i) {
+        _ if matches!(w.as_str(), "спя" | "спят" | "бдя" | "бдят" | "ща") => true,
+        _ if w == "занаят" => false,
         // краят, вървят; четат, държат, but богат, познат
         ('я', 2) => c[n - 1] == 'т' && nuclei(c).len() > 1,
         ('а', 2) => c[n - 1] == 'т' && nuclei(c).len() > 1 && SCHWA_AT.iter().any(|e| w[..w.len() - 4].ends_with(e)) && !NOUN_AT.iter().any(|e| w.ends_with(e)),
         // умря, завря: the past
         ('я', 1) if i > 1 && c[i - 1] == 'р' && matches!(c[i - 2], 'п' | 'м' | 'в' | 'з' | 'т') => false,
         ('я', 1) => !matches!(w.as_str(), "земя" | "змия" | "съдия" | "шия" | "роля" | "дъщеря" | "свиня" | "вечеря" | "коя" | "чия" | "тая" | "цветя" | "моря" | "поля" | "лозя" | "магия") && nuclei(c).len() > 1,
-        ('а', 1) if i > 0 => SCHWA_A.contains(&w.as_str()) || !matches!(w.as_str(), "река" | "свобода") && SCHWA_ENDS.iter().any(|e| w.ends_with(e)) || matches!(c[i - 1], 'ж' | 'ч') && w.len() > 6 && !matches!(w.as_str(), "лъжа" | "свеча"),
+        ('а', 1) if i > 0 => SCHWA_A.contains(&w.as_str()) || !matches!(w.as_str(), "река" | "свобода") && SCHWA_ENDS.iter().any(|e| w.ends_with(e)) || matches!(c[i - 1], 'ж' | 'ч') && w.len() > 6 && !matches!(w.as_str(), "лъжа" | "свеча" | "госпожа" | "можа"),
         _ => false,
     }
 }
@@ -480,6 +487,15 @@ mod tests {
             // a written accent wins, also on a word of one letter
             ("а́", "ˈa"),
             ("па́ра", "pˈarɐ"), ("пара̀", "pɐrˈa"),
+            ("приоритет", "prioritˈet"),
+            ("кола", "koɫˈa"),
+            ("кока-кола", "kˈokɐkˈoɫɐ"),
+            ("врага", "vrɐɡˈə"),
+            ("правейки", "prˈavejki"),
+            ("спят", "spʲˈət"),
+            ("госпожа", "ɡospoʒˈa"),
+            ("скамейки", "skɐmˈejki"),
+            ("щат", "ʃtˈat"),
         ] {
             assert_eq!(p(w), e, "{w}");
         }

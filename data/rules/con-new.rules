@@ -1,13 +1,13 @@
 // Cofán (A'ingae; Ecuador, Colombia) in the community's present spelling: ph th kh tsh chh aspirated, û = [ɨ], u = [o], ' = [ʔ], j = [h],
 // g between vowels = [ɰ], mb nd ndz ndy ng prenasalised (at the start of a word b d dz dy g), v = [ʋ]; a vowel with n before another consonant or at the end is nasal.
-// The older spelling of the printed texts (Borman), where u is [ɨ], is con-old.rules: one text is in one of the two.
+// The older spelling of the printed texts (Borman), where u is [ɨ], is con-old.rules: one text is in one of the two (this file is not con.rules because Windows has no such name).
 // Vowels are nasal next to a nasal consonant and before mb nd ng; nasality also passes ' and j. ae is [ai].
 // Stress: the syllable but one from the end; with a ' in the word, the syllable that holds the second mora before the '.
 // Sources: es.wikipedia "Idioma cofán" (table of both spellings with IPA, nasal vowels, stress after Dąbkowski 2020 with examples), Wikipedia "Cofán language".
 // Numbers to 99: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Cofan" (R. Fischer, in IPA), put into the present spelling; from 100 on
 // Spanish is used (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cofan.htm).
 name = Cofán
-alias = cofan aingae a'ingae
+alias = con cofan aingae a'ingae
 script = Latn
 thousands = .
 numbers = es-419

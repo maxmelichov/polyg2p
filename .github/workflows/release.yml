@@ -1,0 +1,38 @@
+# A published GitHub release goes to PyPI (docs/development.md).
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: git merge-base --is-ancestor HEAD origin/main # tested there
+      - run: "! grep -q 'until it is released' README.md bindings/python/README.md"
+      - name: the tag is the version of the package
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          for f in Cargo.toml bindings/python/Cargo.toml bindings/python/pyproject.toml; do
+            grep -Fqx "version = \"${TAG#v}\"" $f || { echo "$f does not have the version ${TAG#v}"; exit 1; }
+          done
+  wheels:
+    needs: version
+    uses: ./.github/workflows/wheels.yml
+  publish:
+    needs: wheels
+    runs-on: ubuntu-24.04
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

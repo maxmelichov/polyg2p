@@ -279,7 +279,15 @@ pub fn word(w: &str) -> String {
     if c.is_empty() {
         return String::new();
     }
+    if let Some(r) = crate::loans::respell("sk", &lw) {
+        return hard(&word(&r));
+    }
     render(&segments(&c), !UNSTRESSED.contains(&lw.as_str()))
+}
+
+/// d t n l stay hard in the words of `loans`.
+fn hard(ph: &str) -> String {
+    ph.replace('ʎ', "l").replace('ɲ', "n").replace('ɟ', "d").replace('c', "t")
 }
 
 /// Letters of two words glued with a `|` boundary (blocks palatalisation, syllabic and glide rules).
@@ -616,6 +624,11 @@ pub fn join(outs: &mut [Out]) {
         }
         // keep the next word's own stress when the preposition has no vowel; otherwise one unit
         // v Googli: the name in its Slovak spelling; one given in phonemes stays a word of its own
+        if let Some(r) = crate::loans::respell("sk", &cur.src) {
+            cur.ph = hard(&glued(src, &r));
+            prev.ph.clear();
+            continue;
+        }
         let name = crate::names::find(&cur.src, crate::Lang::Sk);
         let word = match name {
             Some((spelling, _)) if spelling.starts_with('/') => continue,

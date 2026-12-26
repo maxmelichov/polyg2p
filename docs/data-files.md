@@ -1,5 +1,22 @@
 # Data files
 
+The wheel has everything it needs except Japanese, which reads through the Open JTalk dictionary (NAIST-jdic with Open JTalk's additions,
+modified BSD; the notice is in `NOTICE`). Put `open_jtalk_dic_utf_8-1.11` as `ja-dic/` in the data
+directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin` and the dictionary's `COPYING` (its licence, which must ship with it). Without it, or with a missing or damaged file,
+`g2p ja` exits with status 2 and Python raises `RuntimeError`, both naming the file.
+
+These optional files are not in the wheel, because their licence is share-alike. `G2p::new(data_dir)` and `Phonemizer(data_dir=...)` load them when present:
+
+| File | What it adds |
+|---|---|
+| `de.lex`, `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | word lists; the [table of the languages](built-in-languages.md#accuracy-and-speed) has the gain |
+| `uk.lex` | the stress of Ukrainian words |
+| `pt-ctx.g2p`, `it-ctx.g2p`, `fi-ctx.g2p` | words that the sentence decides ([heteronyms](heteronyms.md)) |
+| `ar-dialect.g2p`, `ar-lex.tsv` | vowels and consonants of the Arabic dialects ([Arabic](arabic.md)) |
+| `am-gem.tsv`, `am-verbs.tsv` | long consonants of Amharic |
+
+## Every file
+
 `G2p::new(data_dir)` and `Phonemizer(data_dir=...)` load these when present.
 
 | File | Source | License | In the wheel | Without it |

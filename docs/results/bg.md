@@ -95,3 +95,12 @@ which running text does not have, and writes unstressed first а now `a`, now `�
 ## 2026-12-25: frequent words
 
 - About 390 frequent words were added to `data/bg_stress.txt` by hand; wrong stress in running text 2.1% to 1.1%.
+
+## 2026-12-26: frequent words
+
+- The 14,500 most frequent words were read with their stress, and about 750 entries were added to `data/bg_stress.txt` by hand: single words, stems, and the families -итет, -етика -истика -матика,
+  -слав, -скоп, and the adverbs in -ейки (`правейки`, `знаейки`). Before, every word in -итет but a few had the stress on и.
+- `спя`, `спят`, `бдя`, `ща` and the short article of `брега`, `врага`, `страха` end in `ə` as `вървят` does; `госпожа`, `можа` and `занаят` do not.
+- WikiPron, development words (their misses were read for the last entries): 89.0% to 90.5%, phone errors 1.6% to 1.4%; the 8,459 frequent ones, weighted by
+  frequency, 83.0% to 83.4%, phone errors 4.9% to 4.7% (1.8% to 0.8% with each word counted once).
+  Most of what is left by weight is the citation form of `на`, `в`, `към`, `съм`, which a sentence does not have.

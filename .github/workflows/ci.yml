@@ -1,0 +1,44 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  # quick builds: the output is the same
+  CARGO_PROFILE_RELEASE_LTO: "off"
+  CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+  CARGO_PROFILE_RELEASE_OPT_LEVEL: "1"
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tests/locked_manifest.rs compares with origin/main
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - run: cargo test --release
+      - run: |
+          python3 tools/benchmark.py tables --check
+          python3 tools/writing_systems.py --check
+          python3 tools/languages_table.py --check
+  espeak:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_PROFILE_RELEASE_OPT_LEVEL: "3" # it reads 200,000 sentences
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: cargo build --release --bin g2p
+      - uses: actions/cache@v6 # the sentences
+        with:
+          path: bench/tatoeba
+          key: tatoeba-${{ hashFiles('tools/espeak_compat.py') }}
+      - run: uv run tools/espeak_compat.py --check
+  wheels:
+    uses: ./.github/workflows/wheels.yml

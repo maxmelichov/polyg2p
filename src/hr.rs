@@ -141,6 +141,9 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
+    if let Some(r) = crate::loans::respell("hr", &lw) {
+        return word(&r);
+    }
     // an accent written on a letter wins; `ć ś ź` are letters of their own
     let mut plain = String::with_capacity(lw.len());
     let mut written = None;
