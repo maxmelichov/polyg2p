@@ -64,6 +64,31 @@ fn an_on_a_silent_alif() {
     assert_eq!(g.phonemize("شكراً", Lang::ArSy), "ˈʃukran");
 }
 
+/// Egyptian print writes ى for ي too; the words that do end in -a keep it after "and" and the article.
+#[test]
+fn egyptian_final_ya() {
+    let g = g2p();
+    for (t, e) in [
+        ("الموسيقى", "ilmuˈsiːqa"),
+        ("وتعالى", "wtaˈʕaːla"),
+        ("وموسى", "wˈmuːsa"),
+        ("والمرعى", "wilˈmarʕa"),
+        ("ايوه", "ˈajwa"),
+        ("هدى", "ˈhuda"),
+    ] {
+        assert_eq!(g.phonemize(t, Lang::ArEg), e, "{t}");
+    }
+}
+
+/// The marks of an Arabic sentence in the text of another language.
+#[test]
+fn arabic_punctuation_in_other_languages() {
+    let g = g2p();
+    for l in [Lang::En, Lang::De, Lang::Ru, Lang::Hi] {
+        assert_eq!(g.phonemize("نعم، لا؟", l), "ˈnaʕam, ˈlaː?", "{l:?}");
+    }
+}
+
 #[test]
 fn dialects_drop_the_msa_final_vowels() {
     let g = g2p();

@@ -80,6 +80,9 @@ fn malay_in_arabic_letters() {
         ("بوکو٢ يڠ باڽق", "buku-buku yang banyak"),
         ("بکرجا برورنا ممبنتوق ڤراوبتن مڠالمي", "bekerja berwarna membentuk perubatan mengalami"),
         ("ڤد ١٥ ۏيديو", "pada 15 video"),
+        ("اوبت٢ن دان بواه٢نڽ يڠ باڽق", "ubat-ubatan dan buah-buahannya yang banyak"),
+        ("دري سلاڠور ک جوهر دان ڤيراق", "dari Selangor ke Johor dan Perak"),
+        ("کومڤوتر، اورݢانيساسي دان ڤروتيس", "komputer, organisasi dan protes"),
         // only letters that Arabic has too: ساي and اداله show that it is Malay
         ("ساي تيدق ماهو.", "Saya tidak mahu."),
         ("اداله 3 بولن", "adalah 3 bulan"),

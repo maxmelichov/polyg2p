@@ -2772,6 +2772,8 @@ const NOT_A_NOUN: &[&str] = &[
     // the other pronouns and demonstratives, the question words
     "انا", "انت", "انتي", "احنا", "نحنا", "هم", "هن", "هاي", "هدول", "هذول", "دول", "شو", "ايش", "وين", "كيف", "ليش", "ليه", "فين",
     "ازاي", "شنو", "متى",
+    // "very", "also", "now", "there it is"
+    "اوي", "أوي", "بردو", "دلوقتي", "اهو", "اهي",
 ];
 /// Prepositions that take a pronoun suffix (fīha, minnu, ʕalēk, maʕi, ʕindu), and the suffixes.
 const PREP_STEMS: &[&str] = &["في", "من", "علي", "عن", "مع", "عند", "بين", "قبل", "بعد", "تحت", "فوق", "جنب", "مثل", "متل", "زي", "ورا", "قدام"];
@@ -3153,21 +3155,28 @@ fn final_ya(text: String) -> String {
 /// The same in Egyptian words without the article: after a long vowel and a consonant (تانى, حوالى, انجليزى; not the verbs اشترى, بقى)
 /// and in the listed words.
 fn egyptian_ya(text: &str) -> String {
-    const A: &str = "موسى عيسى موسيقى تعالى يتامى سكارى كسالى نصارى قدامى أسارى اسارى شورى طوبى عانى ليلى فوضى صحارى عذارى حيارى معافى";
+    const A: &str = "موسى عيسى موسيقى تعالى يتامى سكارى كسالى نصارى قدامى أسارى اسارى شورى طوبى عانى ليلى فوضى صحارى عذارى حيارى معافى \
+        المرسى المرعى"; // (the anchorage, the pasture; without the article مرسى and مرعى are surnames)
     const I: &str = "زى اى أى انى يعنى جاى حى لى بى ازاى إزاى اوى أوى دلوقتى كوبرى مصرى عربى عسكرى رسمى حلمى لطفى زكى قبطى مرعى شلبى عبرى كوردى كردى \
         علمى شعبى وطنى مرسى صبرى صدقى مكى شخصى اصلى أصلى غربى شرقى حربى ذهبى محلى مدنى ملكى مركزى مسيحى بييجى ييجى بيبتدى يبتدى بينتمى بتنتمى بيغطى بتغطى يغطى تجارى تراثى اتحادى اتصالى اتفاقى";
     text.split_inclusive(|c: char| !(c.is_alphabetic() || is_mark(c)))
         .map(|t| {
             let w = t.trim_end_matches(|c: char| !(c.is_alphabetic() || is_mark(c)));
-            if !w.ends_with('ى') {
-                return t.to_string();
+            match w {
+                "ايوه" | "أيوه" => return t.replace(w, "أَيْوَا"),
+                "هدى" => return t.replace("هدى", "هُدى"),
+                _ if !w.ends_with('ى') => return t.to_string(),
+                _ => {}
             }
-            let listed = |l: &str| l.split_whitespace().any(|x| x == w);
+            // (also after wa- fa- and the article: وتعالى, الموسيقى)
+            let word = w.strip_prefix(['و', 'ف']).unwrap_or(w);
+            let stem = ["ال", "بال", "لل"].iter().find_map(|a| word.strip_prefix(a)).unwrap_or(word);
+            let listed = |l: &str| l.split_whitespace().any(|x| [w, word, stem].contains(&x));
             let back: Vec<char> = w.chars().rev().collect();
             let long = matches!(back[..], ['ى', c, 'ا' | 'و' | 'ي', x, ..] if !matches!(c, 'ا' | 'و' | 'ي') && !(matches!(x, 'ا' | 'أ') && back.len() == 4));
             // (اتوفى, اتولى, استولى; الاولى; يتفادى, اتعافى, تلاشى)
             let verb = ["توفى", "تولى", "اولى", "أولى"].iter().any(|e| w.ends_with(e)) || matches!(back[..], [_, _, 'ا', _, 'ت'] | [_, _, 'ا', _, 'ت', 'ي' | 'ا' | 'ت'] | [_, _, 'ا', _, 'ت', 'ي' | 'ت', 'ب']);
-            if listed(I) || long && !verb && !listed(A) { t.replace('ى', "ي") } else { t.to_string() }
+            if (listed(I) || long && !verb) && !listed(A) { t.replace('ى', "ي") } else { t.to_string() }
         })
         .collect()
 }
