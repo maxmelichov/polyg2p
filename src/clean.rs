@@ -81,6 +81,10 @@ pub fn pass<'t>(text: &'t str, lang: Lang) -> Cow<'t, str> {
     step(seen & APOSTROPHE != 0, &|s| apostrophes(s, lang));
     step(seen & MINUS != 0 && seen & AMOUNT != 0, &|s| minus(s, lang));
     step(seen & GENDER != 0 && lang == Lang::De, &gender_forms);
+    // ، ؛ ؟ ۔ of an Arabic sentence in an English text; the readers of Arabic letters take them as written
+    if !crate::own_scripts(lang).contains(&17) && let Cow::Owned(s) = crate::ar::punct(&t) {
+        t = s.into();
+    }
     t
 }
 

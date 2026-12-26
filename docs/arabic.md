@@ -573,3 +573,6 @@ the learned word.
 - About 120 everyday nouns that the tagger took for a verb, or read with another first vowel, when they were the whole text (`ALONE`): تونس *tūnis* (was *tawnus*), كرة *kura*, ثلاث
   *thalāth*, سبب *sabab*. In a sentence the tagger still decides.
 - WikiPron, development words, one word at a time: 77.5% to 78.4%, weighted by frequency 94.3% to 96.0%. The misses on this list showed which words to add.
+- Egyptian: a word that ends in -a and not -i keeps it after "and" and the article too (الموسيقى *il-musīqa*, وتعالى *wi-taʕāla*), ايوه is *aywa*, هدى *huda*, and no -it before
+  a following اوي or دلوقتي (كتيرة اوي *kitīra awi*).
+- The marks ، ؛ ؟ ۔ of an Arabic sentence inside a text of another language are kept as , ; ? . there; they were lost.
