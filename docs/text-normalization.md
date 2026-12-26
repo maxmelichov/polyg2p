@@ -78,7 +78,7 @@ Raw text can go straight in.
 - **English inside another language** of the Latin script (not those read by a rule file): a passage of three words or
   more is read as English (`Aku bilang, I don't know what you mean.`), and common words
   and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
-  (`data/names.txt`, and `data/english_loans.txt` for seven languages of central and eastern Europe), also with an ending (`podcastu`).
+  (`data/names.txt`, and `data/english_loans.txt` for seven languages of central and eastern Europe; the names of people and places in it for eight more), also with an ending (`podcastu`).
 - **Tags** in square brackets pass through unchanged: sounds and actions
   (`[laughs]`, `[clears throat]`), a few moods (`[excited]`), speakers and
   pauses (`[S1]`, `[speaker 2]`, `[pause 0.5]`) and any word with an underscore

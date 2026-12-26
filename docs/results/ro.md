@@ -166,5 +166,5 @@ Speed: 20k words in 0.04 s (CLI, single core).
 
 ## 2026-12-26: English names and loans
 
-- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈon, `jobul` ʤˈobul, `chipsuri`; not `face`, `pace`. A word that is also a word of the
+- `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈon, `jobul` ʤˈobul, `chipsuri`; not `face`, `pace`. A word that is also a word of the
   language is left out.

@@ -2601,7 +2601,7 @@ impl G2p {
         if let Some((name, ending)) = names::find(w, lang) {
             let mut ph = match name.strip_prefix('/') {
                 Some(ph) => ph.to_string(),
-                None if ending.is_empty() || ending.starts_with(['\'', '-']) => self.read_word(name, name, lang, outs),
+                None if ending.is_empty() || ending.starts_with(['\'', '-']) => self.read_word(&name, &name, lang, outs),
                 None => {
                     let whole = format!("{name}{ending}");
                     return Some(self.read_word(&whole, &whole, lang, outs));

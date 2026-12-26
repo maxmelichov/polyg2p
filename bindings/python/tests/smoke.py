@@ -15,4 +15,5 @@ assert g2p.phonemize_batch(["Hola.", "Hola."], "es") == ["ˈola."] * 2
 for lang, text in {"zh": "你好", "ar": "مرحبا بالعالم", "fa": "سلام دنیا", "hi": "नमस्ते", "th": "สวัสดี", "tt": "Сәлам"}.items():
     assert g2p(text, lang).strip(), lang
 assert ipa_to_raw_espeak("ʧˈɑːɹlz") == "tʃˈɑːɹlz"
+assert ipa_to_raw_espeak("t̺ʃˈɨ") == "tʃˈɨ"
 print("ok")

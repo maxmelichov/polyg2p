@@ -14,6 +14,7 @@
 //!   final long vowels are short in the dialects; a word-initial glottal stop is dropped.
 
 use crate::Out;
+use std::collections::HashMap;
 
 #[path = "ar_text.rs"]
 pub(crate) mod text;
@@ -1374,9 +1375,9 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             "لله" => Some("l i l l aː h"),
             "ولله" => Some("w l i l l aː h"),
             "يالله" => Some("j a l l a"),
-            "عبدالله" => Some("ʕ a b d a l l a"),
-            "وعبدالله" => Some("w ʕ a b d a l l a"),
-            "لعبدالله" => Some("l i ʕ a b d a l l a"),
+            "عبدالله" if d.region() != Region::Mag => Some("ʕ a b d a l l a"),
+            "وعبدالله" if d.region() != Region::Mag => Some("w ʕ a b d a l l a"),
+            "لعبدالله" if d.region() != Region::Mag => Some("l i ʕ a b d a l l a"),
             "ايوه" => Some("a j w a"),
             _ => None,
         };
@@ -1390,18 +1391,28 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         };
         // (a tagger that writes surface vowels has learned these words from fully vowelled rows, but not those
         // written with a bare alif, which its rows spell with hamza: انا انت ازاي)
-        if let Some(p) = lex_colloquial(core, d).filter(|_| !surface(d) || !w_pre && w.starts_with('ا') && !opt("nolexalif") || opt("lexsurface")) {
+        // (with أ these are "I hear", "I tell", "I wait", not the imperatives of the table)
+        let first_person = matches!(core, "اسمع" | "احكي" | "استنى") && w.contains('أ');
+        if let Some(p) = lex_colloquial(core, d).filter(|_| !first_person).filter(|_| !surface(d) || !w_pre && w.starts_with('ا') && !opt("nolexalif") || opt("lexsurface")) {
             let mut out: Vec<String> = Vec::new();
             if w_pre {
                 out.push("w".into());
             }
             out.extend(p.split(' ').map(String::from));
-            // ك in these words follows the word's own reflex (Iraqi tʃānat by the word list, kānat by the lexicon)
-            let kaf = Reflex::new(d, &skeleton).kaf;
-            if kaf != "k" && skeleton.contains('ك') {
-                for x in out.iter_mut().filter(|x| x.as_str() == "k") {
-                    *x = kaf.into();
+            let r = Reflex::new(d, &skeleton);
+            for x in out.iter_mut() {
+                *x = match x.as_str() {
+                    "ق" => r.qaf,
+                    "ج" => r.jim,
+                    "ث" => r.th,
+                    "ذ" => r.dh,
+                    "ظ" => r.zah,
+                    "ض" => r.dad,
+                    // the word's own reflex (Iraqi tʃānat by the word list, kānat by the lexicon)
+                    "k" if skeleton.contains('ك') => r.kaf,
+                    _ => continue,
                 }
+                .into();
             }
             return out;
         }
@@ -1416,6 +1427,14 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
                 out.remove(k);
             }
             k += 1;
+        }
+        // the packaged tagger gives verbs the ya-, yu- of MSA: yiktub, biyiktub in the Levant, Egypt and Iraq
+        if MSA_VOWELS.load(std::sync::atomic::Ordering::Relaxed) && !surface(d) && matches!(d.region(), Region::Lev | Region::Eg | Region::Iq) && ya_verb(&skeleton) {
+            if let Some(k) = out.iter().take(4).position(|p| p == "j") {
+                if out.get(k + 2).is_some_and(|p| !is_vowel(p)) && matches!(out[k + 1].as_str(), "a" | "u") {
+                    out[k + 1] = "i".into();
+                }
+            }
         }
         let core = skeleton.trim_start_matches('و');
         // ktīr 'much' has t where ث can be a stop (a stop of the colloquial word, not the MSA ṯ); the varieties
@@ -1580,187 +1599,24 @@ fn maghrebi(s: &mut Vec<String>) {
     }
 }
 
-/// Colloquial pronouns and particles (skeleton with أ/إ/آ folded to ا, phonemes separated by spaces), each
-/// tagged with the scope it holds for: `colloquial`, a region node (`LEV`, `EG`, `GULF`, `IQ`, `MAG`, ...)
-/// or a sub-dialect code. `lex_colloquial` resolves a word most specific first: sub-dialect, region,
-/// then every dialect. Common words only, written from the standard dialect descriptions.
-const COLLOQ_LEX: &[(&str, &str, &str)] = &[
-    ("انا", "colloquial", "a n a"),
-    ("او", "colloquial", "a w"),
-    ("كل", "colloquial", "k u l l"),
-    ("احنا", "colloquial", "i ħ n a"),
-    ("انت", "colloquial", "i n t a"),
-    ("انتي", "colloquial", "i n t i"),
-    ("انتو", "colloquial", "i n t u"),
-    ("انتوا", "colloquial", "i n t u"),
-    // baʕdēn "later" (Wikipedia, "Hejazi Arabic": baʕdeːn); Yemen keeps ay
-    ("بعدين", "colloquial", "b a ʕ d eː n"),
-    ("بعدين", "YE", "b a ʕ d a j n"),
-    // father and brother, which the tagger reads with i- when the alif has no hamza
-    ("ابو", "colloquial", "a b u"),
-    ("ابوه", "colloquial", "a b uː"),
-    ("ابوه", "MAG", "a b uː h"),
-    ("ابوها", "colloquial", "a b uː h a"),
-    ("ابوهم", "colloquial", "a b uː h u m"),
-    ("ابوك", "colloquial", "a b uː k"),
-    ("ابوي", "colloquial", "a b uː j"),
-    ("ابونا", "colloquial", "a b uː n a"),
-    ("ابوكم", "colloquial", "a b uː k u m"),
-    ("ابوكي", "colloquial", "a b uː k i"),
-    ("ابويا", "colloquial", "a b uː j a"),
-    ("اخو", "colloquial", "a x u"),
-    ("اخوه", "colloquial", "a x uː"),
-    ("اخوه", "MAG", "a x uː h"),
-    ("اخوها", "colloquial", "a x uː h a"),
-    ("اخوهم", "colloquial", "a x uː h u m"),
-    ("اخوك", "colloquial", "a x uː k"),
-    ("اخوي", "colloquial", "a x uː j"),
-    ("اخونا", "colloquial", "a x uː n a"),
-    ("اخوكم", "colloquial", "a x uː k u m"),
-    ("اخوكي", "colloquial", "a x uː k i"),
-    ("اخويا", "colloquial", "a x uː j a"),
-    // the relative (Wikipedia, "Levantine Arabic grammar"; Arabic Wikipedia, "لهجة تونسية": إلّي)
-    ("اللي", "colloquial", "i l l i"),
-    // Levant
-    ("هي", "LEV", "h i j j e"),
-    ("هو", "LEV", "h u w w e"),
-    // ʃlōn 'how' of the Syrian east and north, as in Iraq and the Gulf
-    ("شلون", "LEV", "ʃ l oː n"),
-    ("شلونك", "LEV", "ʃ l oː n a k"),
-    ("شلونكم", "LEV", "ʃ l oː n k u m"),
-    ("شلونكن", "LEV", "ʃ l oː n k o n"),
-    ("شلونه", "LEV", "ʃ l oː n u"),
-    ("شلونها", "LEV", "ʃ l oː n h a"),
-    ("شلونهم", "LEV", "ʃ l oː n h u m"),
-    ("كانت", "LEV", "k aː n e t"),
-    ("كانت", "ar-jo", "k aː n i t"),
-    ("كانت", "ar-ps-rural", "k aː n i t"),
-    // (Wikipedia, "Levantine Arabic grammar"; lebanese-arabic.com, question words)
-    ("شو", "LEV", "ʃ uː"),
-    ("بدي", "LEV", "b i d d i"),
-    ("بكرا", "LEV", "b u k r a"),
-    ("كمان", "LEV", "k a m aː n"),
-    // Egypt
-    ("هي", "EG", "h i j j a"),
-    ("هو", "EG", "h u w w a"),
-    ("كانت", "EG", "k aː n i t"),
-    ("ده", "EG", "d a"),
-    ("دول", "EG", "d oː l"),
-    ("ازاي", "EG", "i z z aː j"),
-    ("كده", "EG", "k i d a"),
-    ("مش", "colloquial", "m i ʃ"),
-    ("عشان", "EG", "ʕ a ʃ aː n"),
-    // Cairo's adverbs and question words (elon.io, Egyptian Arabic, "Basic Time and Place Adverbs", "Questions",
-    // "Negation"; libretexts.org, "WH Question words in MSA and CA", for ēh; the last h is not heard, as in the Wiktionary transcriptions)
-    ("دلوقتي", "EG", "d i l w a ʔ t i"),
-    ("دلوقتي", "ar-said", "d i l w a g t i"),
-    ("النهارده", "EG", "i n n a h aː r d a"),
-    ("النهاردة", "EG", "i n n a h aː r d a"),
-    ("امبارح", "EG", "i m b aː r i ħ"),
-    ("بكرة", "EG", "b u k r a"),
-    ("بكره", "EG", "b u k r a"),
-    ("بكره", "LEV", "b u k r a"),
-    ("بكره", "GULF", "b u k r a"),
-    ("لسه", "EG", "l i s s a"),
-    ("هنا", "EG", "h i n a"),
-    ("هناك", "EG", "h i n aː k"),
-    ("بره", "EG", "b a r r a"),
-    ("جوه", "EG", "g u w w a"),
-    ("ايه", "EG", "eː"),
-    ("ليه", "EG", "l eː"),
-    ("ليه", "LEV", "l eː"),
-    ("ليه", "ar-hijz", "l eː"),
-    ("امتى", "EG", "i m t a"),
-    ("مفيش", "EG", "m a f iː ʃ"),
-    // Gulf and Iraq
-    ("هي", "GULF", "h i j a"),
-    ("هو", "GULF", "h u w a"),
-    ("كانت", "GULF", "k aː n a t"),
-    ("شلون", "GULF", "ʃ l oː n"),
-    ("شلونك", "GULF", "ʃ l oː n a k"),
-    ("شلونج", "GULF", "ʃ l oː n i tʃ"),
-    ("شلونكم", "GULF", "ʃ l oː n k u m"),
-    ("شلونه", "GULF", "ʃ l oː n a"),
-    ("شلونها", "GULF", "ʃ l oː n h a"),
-    ("شلونهم", "GULF", "ʃ l oː n h u m"),
-    ("وايد", "GULF", "w aː j i d"),
-    ("الحين", "GULF", "a l ħ iː n"),
-    ("هي", "IQ", "h i j j a"),
-    ("هو", "IQ", "h u w w a"),
-    ("كانت", "IQ", "k aː n a t"),
-    ("شلون", "IQ", "ʃ l oː n"),
-    ("شلونك", "IQ", "ʃ l oː n a k"),
-    ("شلونج", "IQ", "ʃ l oː n i tʃ"),
-    ("شلونكم", "IQ", "ʃ l oː n k u m"),
-    ("شلونه", "IQ", "ʃ l oː n a"),
-    ("شلونها", "IQ", "ʃ l oː n h a"),
-    ("شلونهم", "IQ", "ʃ l oː n h u m"),
-    ("اكو", "IQ", "a k u"),
-    ("ماكو", "IQ", "m aː k u"),
-    // Baghdad: kulliʃ 'very', ʃgadd 'how much', xōʃ 'good', hassa 'now', timman 'rice', hwāya 'a lot'
-    ("كلش", "IQ", "k u l l i ʃ"),
-    ("شگد", "IQ", "ʃ g a d d"),
-    ("شكد", "IQ", "ʃ g a d d"),
-    ("شقد", "IQ", "ʃ g a d d"),
-    ("خوش", "IQ", "x oː ʃ"),
-    ("هسه", "IQ", "h a s s a"),
-    ("هسة", "IQ", "h a s s a"),
-    ("هسا", "IQ", "h a s s a"),
-    ("تمن", "IQ", "t i m m a n"),
-    ("هواي", "IQ", "h w aː j"),
-    ("هواية", "IQ", "h w aː j a"),
-    // 'I want', 'I know' of the Gulf and Iraq: first-person a-
-    ("ابي", "GULF", "a b i"),
-    ("ابغى", "GULF", "a b ɣ a"),
-    ("ابغي", "GULF", "a b ɣ i"),
-    ("ابا", "GULF", "a b a"),
-    ("ادري", "GULF", "a d r i"),
-    ("ادري", "IQ", "a d r i"),
-    // Baghdad's "I"
-    ("اني", "IQ", "aː n i"),
-    // Maghreb
-    ("هي", "MAG", "h i j a"),
-    ("هو", "MAG", "h u w a"),
-    ("انت", "MAG", "n t a"),
-    ("انتي", "MAG", "n t i"),
-    ("احنا", "MAG", "ħ n a"),
-    ("عليه", "MAG", "ʕ l iː h"),
-    ("ديال", "MAG", "d j aː l"),
-    ("واش", "MAG", "w aː ʃ"),
-    ("كيفاش", "MAG", "k iː f aː ʃ"),
-    ("بزاف", "ar-ma", "b z z aː f"),
-    ("بزاف", "ar-dz", "b z z aː f"),
-    ("دابا", "ar-ma", "d aː b a"),
-    ("برشا", "ar-tn", "b a r ʃ a"),
-    // industryarabic.com, "Moroccan Arabic"; Arabic Wikipedia, "لهجة جزائرية", "لهجة تونسية", "لهجة مغربية" (question words, pronouns, adverbs)
-    ("شكون", "ar-ma", "ʃ k uː n"),
-    ("شكون", "ar-dz", "ʃ k uː n"),
-    ("شكون", "ar-tn", "ʃ k uː n"),
-    ("شنو", "ar-ma", "ʃ n u"),
-    ("شحال", "ar-dz", "ʃ ħ aː l"),
-    ("شحال", "ar-ma", "ʃ ħ aː l"),
-    ("منين", "ar-dz", "m n iː n"),
-    ("منين", "ar-ma", "m n iː n"),
-    ("هنا", "ar-dz", "h n a"),
-    ("حنا", "ar-dz", "ħ n a"),
-    ("حنا", "ar-ma", "ħ n a"),
-    ("هما", "ar-dz", "h uː m a"),
-    ("هما", "ar-tn", "h uː m a"),
-    ("هوما", "ar-dz", "h uː m a"),
-    ("هوما", "ar-ma", "h uː m a"),
-    ("هوما", "ar-tn", "h uː m a"),
-    ("هو", "ar-tn", "h u w w a"),
-    ("هي", "ar-tn", "h i j j a"),
-    ("زوز", "ar-tn", "z uː z"),
-    ("بغيت", "ar-ma", "b ɣ iː t"),
-    ("وخا", "ar-ma", "w a x x a"),
-    ("واخا", "ar-ma", "w a x x a"),
-    ("غدا", "ar-ma", "ɣ d d a"),
-    ("هاد", "ar-ma", "h aː d"),
-];
+/// A word that begins with ي (also after w-, f- and b-) and is none of the nouns and names that do.
+fn ya_verb(skeleton: &str) -> bool {
+    const NOUNS: &[&str] = &["يمين", "يسار", "يهود", "يتيم", "يتام", "يعقوب", "يناير", "يقين", "يسوع", "ينبوع", "ينابيع", "يدوي", "يوم", "يمني", "يقظ", "يقطين", "يخت", "يمام", "يرقان", "يرموك", "يثرب"];
+    let w = skeleton.trim_start_matches(['و', 'ف']);
+    let w = w.strip_prefix('ب').unwrap_or(w);
+    w.starts_with('ي') && w.chars().count() > 2 && !NOUNS.iter().any(|n| w.starts_with(n))
+        && !matches!(w, "يمن" | "يدي" | "يدك" | "يده" | "يدها" | "يدهم" | "يدنا" | "يدين" | "يديه" | "يداه" | "ياس" | "يزن" | "يسرا" | "يمنى" | "يسرى")
+        && !skeleton.contains("فيضان")
+}
 
+/// The everyday words of `data/ar_colloquial.tsv`, by the most specific scope: the sub-dialect, the region, every dialect.
 fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
-    d.path().iter().rev().find_map(|scope| COLLOQ_LEX.iter().find(|(k, s, _)| *k == w && s == scope).map(|e| e.2))
+    static M: std::sync::OnceLock<HashMap<(&'static str, &'static str), &'static str>> = std::sync::OnceLock::new();
+    let m = M.get_or_init(|| {
+        let rows = include_str!("../data/ar_colloquial.tsv").lines().filter(|l| !l.starts_with('#')).map(|l| l.split('\t').collect::<Vec<_>>());
+        rows.flat_map(|r| r[1].split(',').map(move |scope| ((r[0], scope), r[2]))).collect()
+    });
+    d.path().iter().rev().find_map(|&scope| m.get(&(w, scope)).copied())
 }
 
 /// The definite article at the start of a word: (the proclitics before it, the index of the first letter after
@@ -2305,8 +2161,8 @@ pub fn word_in(lw: &str, d: Dialect) -> String {
     }
     // the article vowel is never stressed (the Maghreb article has none to skip), nor are ʕa- / ha- before it
     let l = letters(lw);
-    // illi 'that' is not the article and a word: ˈilli
-    let illi = d.colloquial() && l.iter().map(|x| x.c).collect::<String>() == "اللي";
+    // the ال of an everyday word is part of it: ˈilli 'that', ˈilak 'to you'
+    let listed = d.colloquial() && lex_colloquial(&fold_hamza(&l.iter().map(|x| x.c).collect::<String>()), d).is_some();
     let skip = match contraction(&l).filter(|_| d.colloquial() && article(&l).is_none() && !opt("nocontraction")) {
         Some((pre, _)) => proclitics(&l, pre).iter().filter(|p| is_vowel(p)).count(),
         None => (article(&l).is_some() && !(d.colloquial() && d.article_vowel().is_empty())) as usize,
@@ -2314,7 +2170,7 @@ pub fn word_in(lw: &str, d: Dialect) -> String {
     let seg = segments(lw, d);
     // a last long vowel before the silent pronoun -h has the stress: ʕaˈleː, ʃaˈfuː
     let pronoun = d.colloquial() && l.last().is_some_and(|x| x.c == 'ه') && seg.last().is_some_and(|p| p.ends_with('ː'));
-    let skip = if illi { 0 } else if pronoun { seg.iter().filter(|p| is_vowel(p)).count() - 1 } else { skip };
+    let skip = if listed && !pronoun { 0 } else if pronoun { seg.iter().filter(|p| is_vowel(p)).count() - 1 } else { skip };
     stressed_from_in(&seg, skip, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
 }
 

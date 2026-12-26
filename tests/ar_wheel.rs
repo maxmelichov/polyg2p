@@ -235,3 +235,53 @@ fn frequent_dialect_words() {
         assert_eq!(g.phonemize(t, l), e, "{l:?} {t}");
     }
 }
+
+/// Everyday words of the dialects (`data/ar_colloquial.tsv`) and their verbs, which have none of the vowels of MSA.
+#[test]
+fn everyday_words_and_verbs() {
+    let g = g2p();
+    for (l, t, e) in [
+        (Lang::ArSy, "بدك تروح معنا؟", "ˈbiddak taˈruːħ ˈmaʕna?"),
+        (Lang::ArSy, "مين هون", "ˈmiːn ˈhoːn"),
+        (Lang::ArSy, "الك", "ˈilak"),
+        (Lang::ArSy, "اللي", "ˈilli"),
+        // each variety's own ق and ج
+        (Lang::ArSy, "قلت", "ˈʔult"),
+        (Lang::ArIq, "قلت", "ˈɡult"),
+        (Lang::ArSy, "جوا", "ˈʒuwwa"),
+        (Lang::ArEg, "جوا", "ˈɡuwwa"),
+        (Lang::ArEg, "عايزة شوية", "ˈʕajza ʃuˈwajja"),
+        (Lang::ArSy, "يروح", "jiˈruːħ"),
+        (Lang::ArEg, "الولد بيلعب", "ilˈwalad biˈjilʕab"),
+        (Lang::ArEg, "ويشرب", "wˈjiʃrab"),
+        (Lang::ArSy, "يمين", "jaˈmiːn"),
+        (Lang::ArSy, "يعني", "ˈjaʕni"),
+        (Lang::ArSy, "يومي", "ˈjawmi"),
+        (Lang::ArSy, "يأس", "ˈjaʔs"),
+        (Lang::ArHijz, "كنت", "ˈkunt"),
+        // "I hear", and "listen!"
+        (Lang::ArSy, "أسمع", "ˈasmaʕ"),
+        (Lang::ArSy, "وأسمع", "wˈʔasmaʕ"),
+        (Lang::ArSy, "اسمع", "ˈismaʕ"),
+        (Lang::ArMa, "عبدالله", "ʕəbˈdəlla"),
+    ] {
+        assert_eq!(g.phonemize(t, l), e, "{l:?} {t}");
+    }
+    assert_eq!(g.phonemize("يروح", Lang::Ar), "jaˈruːħ");
+}
+
+/// Every row of the table has three columns, a known scope, and sounds that are a known letter or in the output of the engine.
+#[test]
+fn everyday_words_table() {
+    let mut seen = std::collections::HashSet::new();
+    for l in include_str!("../data/ar_colloquial.tsv").lines().filter(|l| !l.starts_with('#')) {
+        let r: Vec<&str> = l.split('\t').collect();
+        assert_eq!(r.len(), 3, "{l}");
+        assert!(!r[0].contains(['أ', 'إ', 'آ']), "{l}");
+        for s in r[1].split(',') {
+            assert!(["colloquial", "LEV", "EG", "GULF", "IQ", "YE", "SD", "MAG"].contains(&s) || s.starts_with("ar-"), "{l}");
+            assert!(seen.insert((r[0], s)), "twice: {l}");
+        }
+        assert!(r[2].split(' ').all(|p| !p.is_empty() && p.chars().all(|c| "abdefhijklmnoqrstuwxzðħŋɡɣʃʒʔʕθːˤgɛəقجثذظض".contains(c))), "{l}");
+    }
+}

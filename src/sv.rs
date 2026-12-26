@@ -1334,6 +1334,11 @@ fn word_plain(w: &str) -> String {
     if let Some(p) = lex_get(&lw) {
         return p;
     }
+    // a name of the lexicon, which has them with a capital: no compound is made of one
+    let name: String = lw.chars().next().into_iter().flat_map(char::to_uppercase).chain(lw.chars().skip(1)).collect();
+    if let Some(p) = nst_lex().and_then(|l| l.get(&name)) {
+        return p.to_string();
+    }
     if !c.iter().any(|&x| is_v(x)) {
         return spell(&c);
     }

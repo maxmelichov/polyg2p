@@ -77,5 +77,5 @@ The letter of `od D1` keeps its name; ŽSR, ČSR are said by letter names; 1 000
 
 ## 2026-12-26: English names and loans
 
-- `data/english_loans.txt` (561 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Jack` ʤˈek, `trailer` trˈejler with a hard l. A word that is also a word of the
+- `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Jack` ʤˈek, `trailer` trˈejler with a hard l. A word that is also a word of the
   language is left out.

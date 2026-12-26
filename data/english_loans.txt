@@ -1,25 +1,25 @@
 # English names and loans that keep their English sounds in other languages, written by hand for src/loans.rs.
 # word, its sounds (š č ž dž j as in Czech, w as in English; a capital is the stressed vowel, else the first one),
-# then -xx for a language where the word is one of its own.
+# then -xx for a language where the word is one of its own, and @ for a name of a person or place: more languages (`NAMES` in src/loans.rs) read these.
 airbag erbeg
 airline erlajn
 airlines erlajns
 airways ervejs
-alice alis -cs -sk
-andrew endru
-andy endi -pl
-anthony entoni
+alice alis -cs -sk @
+andrew endru @
+andy endi -pl -id -ms @
+anthony entoni @
 apple epl
-archie arči
-arthur artur
-ashley ešli
+archie arči @
+arthur artur @
+ashley ešli @
 ashton ešton
 baby bejbi -pl -cs -sk
 babysitter bejbisiter
 background bekgraund
 backstage bekstejdž
 backup bekap
-barry beri
+barry beri @
 baseball bejzbol
 basketball basketbol
 beach bič
@@ -27,12 +27,12 @@ beat bit -ro
 beatles bitls
 benchmark benčmark
 bestseller bestseler
-beth bet
+beth bet @
 biden bajden
 bike bajk -hr -sl
 biker bajker
 billboard bilbord
-billy bili
+billy bili @
 bishop bišop
 black blek
 blackberry blekberi
@@ -42,7 +42,7 @@ blake blejk
 blogger bloger
 blues blus
 bluetooth blutut
-bobby bobi
+bobby bobi @
 bodyguard bodigard
 boeing boing
 booking buking
@@ -52,19 +52,19 @@ boss bos
 bowling bouling
 brand brend
 branding brending
-brandon brendon
+brandon brendon @
 brandt brant
 brandy brendi
 break brejk
-brian brajan
+brian brajan @
 british britiš
 broadway brodvej
 brooklyn bruklin
 brownie brauni
 browser brauser
-bruce brus
+bruce brus @
 brunch branč
-bryan brajan
+bryan brajan @
 bryant brajant
 bungee bandži
 burger burger
@@ -73,7 +73,7 @@ business biznis
 businessman biznismen
 buzz baz
 bye baj
-byron bajron
+byron bajron @
 byte bajt -sk
 cake kejk
 cambridge kejmbridž
@@ -82,8 +82,8 @@ cartoon kartUn
 cash keš
 casting kasting
 catering kejtering
-catherine ketrin
-cathy keti
+catherine ketrin @
+cathy keti @
 celebrity selEbriti
 challenge čelendž
 champion čempion
@@ -93,33 +93,33 @@ chanel šanEl
 chang čang
 change čejndž
 channel čenel
-charles čarls
-charlie čarli
-charlotte šarlot
+charles čarls @
+charlie čarli @
+charlotte šarlot @
 chase čejs
 chat čet -pl
 cheat čit
 check ček
 cheeseburger čizburger
-chelsea čelsi
+chelsea čelsi @
 cherry čeri
-chester čester
+chester čester @
 chevrolet ševrolE
 chicago šikAgo
 chips čips
 chipset čipset
-chris kris
+chris kris @
 christ krist
-christine kristIn
-christopher kristofer
+christine kristIn @
+christopher kristofer @
 chrysler krajsler
 chuck čak
 church čerč
-churchill čerčil
+churchill čerčil @
 citroen sitroEn
 city siti -cs -sk
-clarence klerens
-clinton klinton
+clarence klerens @
+clinton klinton @
 cluster klaster
 clyde klajd
 coach kouč
@@ -143,7 +143,7 @@ crowdfunding kraudfanding
 cupcake kapkejk
 cyber sajber
 cyborg sajborg
-danny deni
+danny deni @
 dating dejting
 deadline dedlajn
 deborah debora
@@ -154,16 +154,16 @@ desktop desktop
 disney dizni
 disneyland diznilend
 display displEj
-dorothy doroti
+dorothy doroti @
 download daunlod
-doyle dojl
+doyle dojl @
 duke djuk
-dwight dwajt
-dylan dilan
+dwight dwajt @
+dylan dilan @
 ebay ibej
 edith edit
-elizabeth elIzabet
-emily emili
+elizabeth elIzabet @
+emily emili @
 english ingliš
 face fejs -ro
 facebook fejsbuk
@@ -178,7 +178,7 @@ feeling filing
 firewall fajervol
 fisher fišer
 flash fleš
-floyd flojd
+floyd flojd @
 food fud
 football futbol
 freak frik
@@ -189,10 +189,10 @@ gameplay gejmplej
 gamer gejmer
 games gejms
 gaming gejming
-gary geri -pl
+gary geri -pl @
 gentleman džentlmen
-george džordž -ro
-georgia džordža
+george džordž -ro @
+georgia džordža -et @
 ghostwriter goustrajter
 google gugl
 grace grejs
@@ -206,19 +206,19 @@ hampshire hempšir
 hannah hana
 happy hepi
 hardware hardver
-harry heri
+harry heri @
 hashtag hešteg
 headline hedlajn
 heavy hevi
 hello helOu
-henry henri
+henry henri @
 high haj
 highlight hajlajt
 hobby hobi
 hollywood holivud
 house haus
-howard hauard
-hughes hjuz
+howard hauard @
+hughes hjuz @
 hyde hajd
 image imidž
 influencer influEnser
@@ -227,93 +227,94 @@ interview intervju
 ipad ajped
 iphone ajfon
 isaac ajzak -hu
-jack džek
+jack džek @
 jacket džeket
-jackie džeki
+jackie džeki @
 jackpot džekpot
-jackson džekson
+jackson džekson @
 jacques žak
-jake džejk
-james džejms
-jameson džejmson
-jane džejn
-jason džejson
+jake džejk @
+james džejms @
+jameson džejmson @
+jane džejn -sq @
+janet dženet @
+jason džejson @
 jazz džez
 jazzman džezmen
 jeans džins
 jeep džip
-jeff džef
-jefferson džeferson
-jeffrey džefri
-jenkins dženkins
-jennifer dženifer
-jenny dženi
-jeremy džeremi
-jerry džeri
+jeff džef @
+jefferson džeferson @
+jeffrey džefri @
+jenkins dženkins @
+jennifer dženifer @
+jenny dženi @
+jeremy džeremi @
+jerry džeri @
 jersey džersi
-jessica džesika
+jessica džesika @
 jet džet -cs -ro
-jill džil
-jim džim -cs -sk -sl -hr
-jimmy džimi
+jill džil @
+jim džim -cs -sk -sl -hr @
+jimmy džimi @
 jingle džingl
 job džob
-joe džou
-joey džoi
+joe džou -et @
+joey džoi @
 jogging džoging
-john džon
-johnny džoni
-johnson džonson
-johnston džonston
+john džon @
+johnny džoni @
+johnson džonson @
+johnston džonston @
 joint džojnt
 joker džoker
-jones džouns
+jones džouns @
 jordans džordans
-joseph džozef
-josh džoš
-joshua džošua
-joyce džojs
+joseph džozef @
+josh džoš @
+joshua džošua @
+joyce džojs @
 joystick džojstik
-judy džudi
-julie džuli -cs -hu
+judy džudi @
+julie džuli -cs -hu @
 jungle džangl -ro
-justin džastin
+justin džastin @
 justina justina
-justine džastIn
-kate kejt
-katherine ketrin
-kathy keti
-keith kit
-kelly keli
-kennedy kenedi
-kenneth kenet
+justine džastIn @
+kate kejt @
+katherine ketrin @
+kathy keti @
+keith kit @
+kelly keli @
+kennedy kenedi @
+kenneth kenet @
 ketchup kečup
-kevin kevin
+kevin kevin @
 keyboard kibord
 knight najt
 knockout nokaut
-kyle kajl
+kyle kajl @
 lady lejdi
 laptop leptop
-larry leri
-lawrence lorens
+larry leri @
+lawrence lorens @
 layout lejaut
 leader lider
 leadership lideršip
 leak lik
 leasing lizing
-lewis luis
+lewis luis @
 life lajf
 lifestyle lajfstajl
 light lajt
 like lajk -hr -sl
 live lajv -hr
 liverpool liverpul
-lloyd lojd
+lloyd lojd @
 lobby lobi
 look luk
 love lav -hr
-lucy lusi
+lucy lusi @
 luke luk -hr -sl
 lunch lanč
 lynch linč
@@ -322,41 +323,42 @@ make mejk -hr -sl
 makeup mejkap
 management menadžment
 manager menadžer
-manchester menčester
+manchester menčester @
 marsh marš
-marsha marša
+marsha marša @
 marshall maršal
 martha marta
+mary meri -pl @
 massachusetts mesačUsets
 match meč
 matcha mača
-matthew metju
+matthew metju @
 mcdonald mekdOnald
 mcdonalds mekdOnalds
 meeting miting
-melbourne melburn
+melbourne melburn @
 message mesidž
 michael majkl -cs -sk
 michelin mišlEn
-michelle mišEl
-michigan mišigan
+michelle mišEl @
+michigan mišigan @
 microsoft majkrosoft
-mike majk
+mike majk @
 milkshake milkšejk
 miller miler
-mitchell mičel
+mitchell mičel @
 moon mun
-moore mur
+moore mur @
 mouse maus
-murphy merfi
-murray marej
-nancy nensi
+murphy merfi @
+murray marej @
+nancy nensi @
 netflix netfliks
 new nju
-newcastle njukasl
+newcastle njukasl @
 news njus
 newsletter njusleter
-newton njuton
+newton njuton @
 night najt
 nike najk
 nintendo nintEndo
@@ -374,10 +376,10 @@ pancake penkejk
 party parti
 peeling piling
 penalty penalti
-perry peri
+perry peri @
 peugeot pežO
-phil fil
-philip filip
+phil fil @
+philip filip @
 pipeline pajplajn
 play plej
 playback plejbek
@@ -396,37 +398,37 @@ queen kwin
 queens kwins
 quiz kwiz
 race rejs -sl -hr -ro -pl
-rachel rejčel
+rachel rejčel @
 rafting rafting
-ralph ralf
-randy rendi
+ralph ralf @
+randy rendi -id -ms @
 rating rejting
-reagan rejgan
+reagan rejgan @
 renault renO
 research risErč
 rich rič
-richard ričard -cs -sk
-richards ričards
-richardson ričardson
-ricky riki
+richard ričard -cs -sk @
+richards ričards @
+richardson ričardson @
+ricky riki @
 right rajt
 roaming rouming
 rock rok
-roosevelt ruzvelt
+roosevelt ruzvelt @
 router ruter
 royalty rojalti
 rugby ragbi
 ruth rut
-ryan rajan
+ryan rajan @
 ryder rajder
-samantha samAnta
+samantha samAnta @
 sandwich sendvič
 sandwiches sendvičes
-sandy sendi
+sandy sendi -id -ms @
 sarah sara
 school skul
 science sajens
-scott skot
+scott skot @
 scotty skoti
 scratch skreč
 screen skrin
@@ -438,18 +440,18 @@ server server
 service servis
 sexy seksi
 shake šejk
-shakespeare šekspir
-shane šejn
+shakespeare šekspir @
+shane šejn @
 shanghai šangAj
-shannon šenon
-sharon šeron
-shaw šo
-shawn šon
-sheffield šefild
+shannon šenon @
+sharon šeron @
+shaw šo @
+shawn šon @
+sheffield šefild @
 sheriff šerif
-sherlock šerlok
-sherman šerman
-shirley šerli
+sherlock šerlok @
+sherman šerman @
+shirley šerli @
 shop šop
 shopping šoping
 shorts šorts
@@ -460,13 +462,13 @@ skateboard skejtbord
 sketch skeč
 smartphone smartfon
 smash smeš
-smith smit
+smith smit @
 smoothie smuti
 snack snek
 snackbar snekbar
 snowboard snoubord
 software softver
-sophie sofi
+sophie sofi @
 sorry sori
 soul soul
 sound saund
@@ -478,55 +480,55 @@ spiderman spajdermen
 spoiler spojler
 spray sprej
 squash skwoš
-stanley stenli
+stanley stenli @
 starbucks starbaks
 startup startap
 steak stejk
-stephanie stefani
-stephen stiven
-steve stiv
-steven stiven
-stevens stivens
-stevenson stivenson
-stewart stjuart
+stephanie stefani @
+stephen stiven @
+steve stiv @
+steven stiven @
+stevens stivens @
+stevenson stivenson @
+stewart stjuart @
 story stori
 stream strim
 streaming striming
 street strit
-stuart stjuart
+stuart stjuart @
 style stajl -ro
 summit samit
 superman supermen
 sweatshirt swetšert
-sydney sidni
-taylor tejlor
+sydney sidni @
+taylor tejlor @
 team tim
 teenager tinEjdžer
-terry teri
+terry teri @
 thanks tenks
-thompson tompson
-thomson tomson
+thompson tompson @
+thomson tomson @
 thriller triler
 time tajm -hr -sl
 timeline tajmlajn
 times tajms
 timing tajming
-timothy timoti
-tommy tomi
-tony toni -pl
+timothy timoti @
+tommy tomi @
+tony toni -pl @
 touch tač
 touchscreen tačskrin
-tracy trejsi
+tracy trejsi @
 trading trejding
 trailer trejler
 training trejning
 trucker traker
-trump tramp
+trump tramp @
 tshirt tišert
 tweet twit
 twitter twiter
-tyler tajler
-tyson tajson
+tyler tajler @
+tyson tajson @
 underground andergraund
 university junivErsiti
 update apdejt
@@ -535,19 +537,19 @@ upload aplod
 vince vins -hu
 vlogger vloger
 volleyball volejbol
-walker woker
-wallace wolas
-washington wošington
-wayne wejn
+walker woker @
+wallace wolas @
+washington wošington @
+wayne wejn @
 website websajt
 weekend wikend
 whiskey wiski
 whisky wiski
 white wajt
 wifi wajfaj -pl -cs -sk -hu
-william wilijam
-williams wilijams
-wilson wilson
+william wilijam @
+williams wilijams @
+wilson wilson @
 wimbledon wimbldon
 windows windous
 wireless wajerles
@@ -556,7 +558,7 @@ wright rajt
 xbox iksboks
 yes jes
 york jork
-yorkshire jorkšir
+yorkshire jorkšir @
 young jang
 youtube jUtjub
 youtuber jUtjuber

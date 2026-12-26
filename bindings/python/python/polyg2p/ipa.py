@@ -56,7 +56,8 @@ _RAW_ESPEAK = str.maketrans({"ʧ": "tʃ", "ʤ": "dʒ", "ʦ": "ts", "ʣ": "dz"})
 
 def ipa_to_raw_espeak(text: str) -> str:
     """The affricates in two symbols (``tʃ``), as espeak-ng itself writes them, for a voice trained on its raw output."""
-    return text.translate(_RAW_ESPEAK)
+    # (the mark that keeps Polish trz apart from cz is polyg2p's own)
+    return text.replace("t̺ʃ", "tʃ").replace("d̺ʒ", "dʒ").translate(_RAW_ESPEAK)
 
 
 def ipa_unknown(text: str) -> list[tuple[str, Optional[str]]]:
