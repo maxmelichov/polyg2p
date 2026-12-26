@@ -1,9 +1,7 @@
 # polyg2p
 
-Grapheme-to-phoneme conversion for TTS in more than 1,600 languages, varieties and scripts, written in Rust.
-It writes espeak-ng's IPA notation, so models trained on espeak phonemes can switch without retraining.
-On the Wiktionary word lists used while its rules were written, it scores higher than espeak-ng in 56 of the 58 built-in languages with a
-comparable score and the same in Finnish and Esperanto ([table and limits](#accuracy-and-speed)); on single Persian words espeak-ng is ahead. On one core it is faster in 50 of the 57 languages timed, up to 8 times, and level in Punjabi. Apache-2.0, with no espeak code or data.
+polyg2p turns text into phonemes (IPA) for speech synthesis, in more than 1,600 languages, varieties and scripts. It is written in Rust, with a
+Python package and a command line tool. The symbols are those of espeak-ng, so a voice trained on espeak phonemes can use it without retraining.
 
 ```python
 from polyg2p import Phonemizer
@@ -17,19 +15,22 @@ g2p("Всё хорошо, дверь закрыта.", "ru")
 # 'fsʲˈɵ xərɐʂˈo, dvʲerʲ zɐkrˈɨtə.'
 ```
 
-## Why
+## What to expect
 
-- **Accurate.** Against espeak-ng, Greek goes from 81.0% to 99.3% of frequent words and Russian from 62.4% to 99.0%. Every score has a page that says how it was measured.
-- **Broad.** More than 1,600 languages, varieties and scripts, with a status for each: measured, indicative or unmeasured. Most of the rule
-  files are unmeasured: they follow a published description of the spelling, and no reference pronunciations were found to check them.
-- **Context-aware.** Homographs are read from the sentence: *read*, *record*,
-  *live*, Russian замо́к / за́мок and все / всё.
-  Sandhi, elision and liaison apply across words.
-- **Fast.** English reads at 109,000 sentences per second on one core against 20,000 for espeak-ng, Spanish at 137,000 against 40,000. Russian, Persian,
-  Urdu and Arabic use a neural model and are slower than espeak-ng: up to 2.5 ms per sentence. The CLI and the batch API use all cores.
-- **Drop-in.** Same symbols as espeak-ng: NFD, `ʧ ʤ ʦ ʣ` ligatures, and every
-  symbol inside the usual 256-token espeak phoneme vocabulary.
-- **Small.** 18 MB of memory for English, 82 MB for Russian with its dictionaries and context model. Lexicons are memory-mapped.
+- **Accuracy.** Measured on the Wiktionary word lists used while the rules were written, polyg2p scores higher than espeak-ng in 56 of the 58 built-in
+  languages with a comparable score, and the same in Finnish and Esperanto. Greek goes from 81.0% to 99.3% of frequent words, Russian from 62.4% to 99.0%.
+  On single Persian words espeak-ng is ahead. The [tables](#accuracy-and-speed) link to a page for every
+  language that says how it was measured.
+- **Speed.** On one core it is faster than espeak-ng in 50 of the 57 languages timed, up to 8 times, and level in Punjabi. English reads at 109,000 sentences per
+  second against 20,000. Russian, Persian, Urdu and Arabic run a neural model and are slower than espeak-ng, up to 2.5 ms per sentence.
+- **Coverage.** 75 languages have their own Rust code. The others are rule files that follow a published description of the spelling, and for most of them no
+  reference pronunciations were found, so nobody has checked them. Every language has a status: measured, indicative or unmeasured.
+- **Context.** Words with two readings are decided by the sentence: *read*, *record*, *live*, Russian замо́к / за́мок and все / всё. Sandhi, elision and liaison
+  apply across words.
+- **Output.** NFD, with the ligatures `ʧ ʤ ʦ ʣ`. Every symbol is in the usual 256-token espeak phoneme vocabulary.
+- **Memory.** 18 MB for English, 82 MB for Russian with its dictionaries and context model.
+
+The code is Apache-2.0 and has no code or data from espeak-ng.
 
 ## Install
 
@@ -268,7 +269,7 @@ standard language: on Levantine speech (SHAMS, development part) 18.4% of charac
 trained on dialect text; [docs/arabic.md](docs/arabic.md) has its scores.
 
 Long consonants are not written in the Amharic and Tigrinya script. They are predicted for the forms of about 440 Amharic and 540 Tigrinya verb roots ([Amharic](docs/results/am.md), [Tigrinya](docs/results/ti.md));
-in nouns they are missing, except for the words of an optional Amharic table (below).
+in nouns they are missing, except for the words of an optional Amharic table ([data files](#data-files)).
 
 ## Speed
 
@@ -294,140 +295,41 @@ The flag has no effect on other architectures.
 
 ## Text normalization
 
-Raw text can go straight in:
+Raw text can go straight in. [docs/text-normalization.md](docs/text-normalization.md) says which languages read what, and where the rules leave the text alone.
 
-- **Numbers** in most languages (449 rule files have no number words yet; [the page of the language](docs/languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
-  language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
-  languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
-  list the uncertain forms.
-- **Signs, scales, scores, short dates, versions, telephone numbers, file names, web addresses and codes** in the languages with a table in
-  `data/signs/` (273): `≥ 18`, `±5`, `1:25 000`, `5–10`, `50 €/kg`, `v2.10.3`, `+39 333 1234567`, `A4`. A date, a score or a time is read as one only
-  where the text shows it (`am 15/3`, `won 3:2`); otherwise the two numbers are said (`Müllerstraße 15/3`). Which sign groups thousands is
-  in [docs/number-separators.md](docs/number-separators.md).
-- **Years, decades, times and dates** in English, German, Spanish, Italian,
-  Portuguese and French: `1990s` → nineteen nineties, `14:30 Uhr`,
-  `12/03/2021`, `2021-03-12`, `am 3. Oktober` → am dritten Oktober. Danish,
-  Swedish and Dutch count the hundreds of 1100 to 1999 (`1959` → nitten hundrede
-  og nioghalvtreds, nitton hundra femtionio, negentien honderd negenenvijftig). A span of
-  years (`1939–1945`) is read with the word for "to" in English, German, Danish,
-  Swedish, Dutch, French, Spanish, Portuguese, Polish, Czech, Slovak, Slovene,
-  Estonian, Indonesian and Vietnamese (`1939 bis 1945`). Numeric
-  dates (`12.3.2021`) and clock times are also read in Dutch, Swedish, Danish,
-  Polish, Czech, Romanian, Turkish, Finnish, Indonesian, Russian, Ukrainian
-  and Greek; clock times also in Hungarian. These rules look at the words around the number and leave the text
-  alone when the context is unclear.
-- **Units** after a number in 51 languages (`src/units/`, plus Finnish in its
-  own reader): `5 km`, `20°C`, `3 m²`, `5 m2`, `16 GB`, `100 km/h`, with the
-  form the number asks for (pl `2 kilometry`, `5 kilometrów`; sl dual;
-  lv, ro, et rules) and, in Swahili, Hausa and Oromo, the unit before the
-  number. A range in front of a unit takes the language's word (`5–10 km` →
-  fünf bis zehn Kilometer; ko `5~10 km`), and `2×3`, `5x10 cm` are read as a
-  product. `1` takes the word the unit's gender asks for in German, French,
-  Spanish, Italian and Portuguese (`1 h` → eine Stunde, une heure). One-letter
-  symbols are listed only where the letter is not a common word of the
-  language, and are refused before an apostrophe or a hyphenated clitic
-  (it `2021 l'Italia`, ro `2020 s-a născut`); a few short symbols can still
-  coincide with a word (sv `min`). Languages whose numbers must agree with the noun class (zu, xh,
-  rw, sn), si and tl have no unit table yet.
-- **Ordinals written with digits**: de `3.`, es `1.º`, it `1°`, sv `3:e`,
-  ru/uk `1990-х`, `3-го`, `2-га`.
-- **Roman numerals** where the text shows they are numbers (en de fr es pt it
-  ru pl): `siglo XX`, `XXe siècle`, `w XVI wieku`, `в XX веке`, `Henry VIII`,
-  `Louis XIV`, `Chapter IV`, `Section V`. A numeral needs a context word:
-  a century or heading word, or a regnal name. A single `I` is the English
-  pronoun far more often, so it is read only at the end of a clause
-  (`Part I.`), after a capitalized heading word inside a sentence
-  (`World War I began`, `Phase I trial`) or between a regnal name and `of`
-  (`Henry I of England`); `After the war I went home` and
-  `I told Mary I would come` keep the pronoun, and initials
-  (`John V. Smith`) stay letters. A numeral this rule does not recognise
-  (`Henry I was king`) is left as written.
-- **Abbreviations** written with a period: `Dr.`, `z.B.`, `z. B.`, `bzw.`,
-  `e.g.`, `p.m.`, `Sr.`, `dott.`, `sig.ra`, `Mme`, `av. J.-C.`; tables also
-  for Dutch, Turkish, Danish, Swedish, Russian, Polish, Czech, Slovak, Slovene,
-  Latvian, Finnish, Hungarian, Romanian, Ukrainian, Indonesian and Greek. Eras
-  are read with or without a space (`f.Kr.`, `f. Kr.`, `př. n. l.`, `до н. е.`).
-  A few abbreviations written without a period are read too: Danish `fx`,
-  Estonian `nt`, `jne`, `eKr`, Czech and Slovak `cca`, and Vietnamese titles and
-  institution names (`TS.`, `TP`, `UBND`). Capital initials before a name
-  (`D. H. Lawrence`) stay letters.
-- **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`, `l'ADN`,
-  `КГБ`, `ΔΝΤ` → Διεθνές Νομισματικό Ταμείο,
-  `www.example.com` → double-u double-u double-u dot example dot com.
-- **English inside another language** of the Latin script (not those read by a rule file): a passage of three words or
-  more is read as English (`Aku bilang, I don't know what you mean.`), and common words
-  and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
-  (`data/names.txt`), also with an ending (`podcastu`).
-- **Tags** in square brackets pass through unchanged: sounds and actions
-  (`[laughs]`, `[clears throat]`), a few moods (`[excited]`), speakers and
-  pauses (`[S1]`, `[speaker 2]`, `[pause 0.5]`) and any word with an underscore
-  (`[my_tag]`). Other words in brackets are read: `[the king]`, `[Smith 2020]`.
-  The mark of a note after a word is left out: `grew[1]`, `[a]`, `[nb 2]`.
-- **HTML** in every text and every language: character references are read as
-  their characters (`&amp;`, `&lt;`, `&#39;`, `&nbsp;`), once, so `&amp;lt;` is
-  `&lt;`. Tags are left out, a block tag or `<br>` is a pause. An empty line is
-  a pause too, a single line break a space. `<tr>`, `<th>`, `<li>`, `<br>` and
-  `<hr>` are HTML too, unless each is closed and nothing else in the text is
-  HTML: in Python `<tr>Merhaba</tr>` is then Turkish.
+| Written | Read as |
+|---|---|
+| `am 3. Oktober` (de) | am dritten Oktober |
+| `1939–1945` (de) | the two years with *bis* between them |
+| `2 km`, `5 km` (pl) | dwa kilometry, pięć kilometrów |
+| `Louis XIV`, `Chapter IV` | the number, not the letters |
+| `z. B.`, `e.g.`, `av. J.-C.` | the words they stand for |
+| `www.example.com` | double-u double-u double-u dot example dot com |
+| `50 €/kg`, `±5`, `v2.10.3` | the signs in words, in 273 languages |
+| `Aku bilang, I don't know what you mean.` | the English passage as English |
+| `[laughs]`, `[pause 0.5]`, `[my_tag]` | passed through unchanged |
+| `&amp;`, `<br>` | HTML is decoded, tags are left out |
+
+449 rule files have no number words yet; [the page of the language](docs/languages.md) says so.
 
 ## Data files
 
-`G2p::new(data_dir)` and `Phonemizer(data_dir=...)` load these when present.
+The wheel has everything it needs except Japanese, which reads through the Open JTalk dictionary (NAIST-jdic with Open JTalk's additions,
+modified BSD; the notice is in `NOTICE`). Put `open_jtalk_dic_utf_8-1.11` as `ja-dic/` in the data
+directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin` and the dictionary's `COPYING` (its licence, which must ship with it). Without it, or with a missing or damaged file,
+`g2p ja` exits with status 2 and Python raises `RuntimeError`, both naming the file.
 
-| File | Source | License | In the wheel | Without it |
-|---|---|---|---|---|
-| `en.lex` | CMUdict; words it lacks from Moby Pronunciator; hand-written corrections and newer words (`tools/en_fix.tsv`, `tools/en_new.tsv`) | BSD-style, public domain, Apache-2.0 | yes | English needs it |
-| medicine names ([docs](docs/en-medicine.md)) | pronunciations printed on US drug labels (openFDA), `tools/en_medicine.py`; endings of generic names written by hand | public domain, CC0 | yes (compiled in) | read like any unknown word |
-| `en.g2p` | trained on `en.lex` | BSD-style, public domain | yes | unknown words are spelled out |
-| `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
-| `ru_*.lex` | RUAccent dictionaries | MIT | yes | stress falls back to suffix rules |
-| `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
-| `ru-ctx.g2p` | distilled from RUAccent | MIT | compiled in | |
-| `ru-glance.g2p` (in `data/`) | distilled from `ru-ctx.g2p` on sentences of Tatoeba and Wikinews ([docs](docs/russian.md#the-first-look)) | MIT; CC BY 2.0 FR, CC BY 4.0; attribution in NOTICE | compiled in | |
-| `es_loans.tsv` (in `data/`) | foreign words in Spanish, written for this project ([rules and sources](docs/results/es.md#foreign-words)) | Apache-2.0 | compiled in | |
-| `hak_han.tsv` (in `data/`) | Hakka in Chinese characters: word lists of the Hakka Affairs Council (Taiwan), Hànyǔ fāngyīn zìhuì (1962, lexibank/beidazihui), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | Open Government Data License 1.0 (Taiwan), CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
-| `cdo_han.tsv` (in `data/`) | Eastern Min in Chinese characters: index of the *Dictionary of the Foochow Dialect* (1929, only3km/ciklinbekin), Hànyǔ fāngyīn zìhuì and cíhuì (1962, 1964, lexibank), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | the index: public domain in the United States, its transcription MIT; CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
-| `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](docs/en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
-| `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`; names, acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
-| `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
-| `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
-| `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
-| `af.lex`, `af.l2s` | NCHLT-inlang and Lwazi dictionaries | CC BY 3.0, CC BY 2.5 ZA | yes | Afrikaans uses rules |
-| `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
-| `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin, Gan, Xiang and Jin need it, Hakka and Eastern Min for text in Chinese characters |
-| `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
-| `fa.g2p` | trained on HomoRich-G2P-Persian and Tatoeba text | CC0, CC BY 2.0 FR | yes | Persian vowels are not restored |
-| `fa-read.tsv` | HomoRich-G2P-Persian (`tools/fa_read_words.py`) | CC0 | yes | some Persian words that stand alone are misread |
-| `prs-read.tsv` | HomoRich-G2P-Persian, Tajik words of HPLT 2.0 (`tools/tg_words.py`; its CC0 covers the packaging), `ur-read.tsv` (`tools/prs_words.py`); Dari also needs `fa.g2p` | CC0 | yes | Dari has the vowels of Tehran |
-| `ur.g2p`, `ur-read.tsv` | trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text; own readings | CC0 | yes | Urdu vowels are not restored |
-| `ps.g2p`, `ps-read.tsv` | trained on, and with readings from, the Open Pashto-English Dictionary (Milanova, Bradley, Kreidl) | CC BY 4.0, CC0 | yes | Pashto vowels are not restored |
-| `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
-| `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
-| `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |
-| `pt-ctx.g2p`, `it-ctx.g2p` | Tatoeba sentences labelled by Stanza models trained on CC BY-SA / CC BY treebanks ([heteronyms](docs/heteronyms.md)) | CC BY-SA chain | no | the word list in `data/hetero_<lang>.tsv` keeps the rules' reading |
-| `fi-ctx.g2p` (in `data/`) | free running text labelled by a Stanza Finnish model trained on CC BY-SA treebanks ([heteronyms](docs/heteronyms.md#finnish-boundary-gemination)) | CC BY-SA chain | no | the forms it decides (antaa, käy, tee, halua, ...) keep the dictionary default: no gemination |
-| `am-gem.tsv` | hand-marked Amharic gemination lists and Armbruster verb tables (GFF Data Archive), Wiktionary romanisations, CC BY-SA 4.0; heteronym rows from a CC BY 4.0 lexicon | CC BY-SA 4.0 | no | the long consonants of the listed words, before the built-in verb table (`src/am_verbs.tsv`); without the file the built-in table and the suffix rules remain |
-| `am-verbs.tsv` | verb rules (root list and templates) learnt from the Armbruster verb tables (GFF Data Archive), CC BY-SA 4.0 | CC BY-SA 4.0 | no | unwritten long consonants in the forms of listed verb roots, for words `am-gem.tsv` does not list; without the file the built-in verb table |
-| `am-suffix.tsv` (`packs/`) | hand-written suffix rules (plural -očč and its clitics, possessive -aččäw / -aččɨn, conjunction -nna, -ñña, -nnät), no third-party data in the file | Apache-2.0 | yes | unwritten long consonants carried by a suffix, for words `am-gem.tsv` does not list; none without the file |
-| `ar-dialect.g2p` | tagger for the vowel marks and the word-dependent consonants of every Arabic code ([docs/arabic.md](docs/arabic.md); attributions in NOTICE) | CC BY-SA 4.0 | no | every Arabic code reads through `ar-msa.g2p` |
-| `ar-lex.tsv` | per-word consonant reflexes for the Arabic dialects (attributions in NOTICE) | CC BY-SA 4.0 | no | the rules' defaults and word lists |
-| `ar-lev.g2p` | older Levantine tagger | GPLv2 / CC BY-SA chain | no (superseded by `ar-dialect.g2p`, not in the pack) | the Levantine codes read through `ar-msa.g2p` |
-| `ar-msa.g2p` | own training on UN, CC BY, CC0 and public-domain text, vowel marks from CATT (Apache-2.0) | Apache-2.0 | yes | Arabic vowels are not restored |
+These optional files are not in the wheel, because their licence is share-alike. `G2p::new(data_dir)` and `Phonemizer(data_dir=...)` load them when present:
 
-Rebuild from the public sources in `sources/`:
+| File | What it adds |
+|---|---|
+| `de.lex`, `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | word lists; the [table above](#accuracy-and-speed) has the gain |
+| `uk.lex` | the stress of Ukrainian words |
+| `pt-ctx.g2p`, `it-ctx.g2p`, `fi-ctx.g2p` | words that the sentence decides ([heteronyms](docs/heteronyms.md)) |
+| `ar-dialect.g2p`, `ar-lex.tsv` | vowels and consonants of the Arabic dialects ([Arabic](docs/arabic.md)) |
+| `am-gem.tsv`, `am-verbs.tsv` | long consonants of Amharic |
 
-```console
-uv run tools/build_data.py --out data-out            # English
-uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
-uv run tools/sv_nst_lex.py swe030224NST.pron build-data/sv_nst.tsv && target/release/build_lex build-data/sv_nst.tsv data-out/sv-nst.lex
-uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
-uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
-uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
-uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
-```
-
-The build is deterministic and reproduces the lexicons byte for byte. Scripts
-that need packages declare them inline, so `uv run` installs them.
+[docs/data-files.md](docs/data-files.md) lists every file with its source and licence, and says how to rebuild them.
 
 ## Licensing
 
@@ -440,32 +342,9 @@ they are an optional pack that the wheel leaves out. Without them every
 language still works from its rules and hand-written tables, at the "polyg2p"
 accuracy in the table above.
 
-The small Italian tables compiled into the crate, `data/it_suffix.tsv` and
-`data/it_open.tsv`, hold per-ending counts derived from Wiktionary. Aggregate
-statistics are generally not copyrightable. Delete them if you want no
-Wiktionary-derived material at all, and Italian falls back to its
-hand-written rules.
+[docs/data-files.md](docs/data-files.md#facts-taken-from-other-sources) says what a few small tables took from Wiktionary and Britfone, and how to leave it out.
 
-The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
-at Wiktionary's pairs of Malay spellings. How a single word is spelled is a
-fact and generally not copyrightable.
-
-The British English word list compiled into the crate, `data/en_gb_lex.tsv`,
-comes from Britfone (MIT; full notice in `NOTICE`). Britfone's author states
-that its transcriptions started from CMUdict and that published dictionaries
-were consulted rather than included; polyg2p relies on that statement. An
-entry is kept when Wiktionary's UK pronunciations, if they have the word, give
-the same form; words they lack are kept on a stress check alone (a check, no
-Wiktionary text is copied). Empty the file down to its header line if you
-want none of it, and `en-gb` falls back to its rules
-([docs/english-accents.md](docs/english-accents.md)).
-
-Japanese needs the Open JTalk dictionary (`open_jtalk_dic_utf_8-1.11`: NAIST-jdic with
-Open JTalk's additions, modified BSD; the notice is in `NOTICE`) as `ja-dic/` in the data
-directory: `sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`, and the dictionary's `COPYING`
-(its licence, which must ship with the pack). It is not in the wheel. Without it, or with a
-missing or damaged file, `g2p ja` exits with status 2 and Python raises `RuntimeError`, both
-naming the file.
+The dictionary for Japanese is a separate download under a modified BSD licence ([data files](#data-files)).
 
 The evaluation scripts call espeak-ng through `phonemizer`, which is GPL. They
 are development tools, not part of the package.

@@ -1,0 +1,82 @@
+# Data files
+
+`G2p::new(data_dir)` and `Phonemizer(data_dir=...)` load these when present.
+
+| File | Source | License | In the wheel | Without it |
+|---|---|---|---|---|
+| `en.lex` | CMUdict; words it lacks from Moby Pronunciator; hand-written corrections and newer words (`tools/en_fix.tsv`, `tools/en_new.tsv`) | BSD-style, public domain, Apache-2.0 | yes | English needs it |
+| medicine names ([docs](en-medicine.md)) | pronunciations printed on US drug labels (openFDA), `tools/en_medicine.py`; endings of generic names written by hand | public domain, CC0 | yes (compiled in) | read like any unknown word |
+| `en.g2p` | trained on `en.lex` | BSD-style, public domain | yes | unknown words are spelled out |
+| `en-large.g2p` | trained on CMUdict | BSD-style | no | `POLYG2P_EN_MODEL=large` uses it |
+| `ru_*.lex` | RUAccent dictionaries | MIT | yes | stress falls back to suffix rules |
+| `da.lex` | NST pronunciation lexicon for Danish (Språkbanken, National Library of Norway), `tools/da_build_lex.py` | CC0 | yes | letter rules (no compound splitting) |
+| `ru-ctx.g2p` | distilled from RUAccent | MIT | compiled in | |
+| `ru-glance.g2p` (in `data/`) | distilled from `ru-ctx.g2p` on sentences of Tatoeba and Wikinews ([docs](russian.md#the-first-look)) | MIT; CC BY 2.0 FR, CC BY 4.0; attribution in NOTICE | compiled in | |
+| `es_loans.tsv` (in `data/`) | foreign words in Spanish, written for this project ([rules and sources](results/es.md#foreign-words)) | Apache-2.0 | compiled in | |
+| `hak_han.tsv` (in `data/`) | Hakka in Chinese characters: word lists of the Hakka Affairs Council (Taiwan), Hànyǔ fāngyīn zìhuì (1962, lexibank/beidazihui), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | Open Government Data License 1.0 (Taiwan), CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
+| `cdo_han.tsv` (in `data/`) | Eastern Min in Chinese characters: index of the *Dictionary of the Foochow Dialect* (1929, only3km/ciklinbekin), Hànyǔ fāngyīn zìhuì and cíhuì (1962, 1964, lexibank), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | the index: public domain in the United States, its transcription MIT; CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
+| `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
+| `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`; names, acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
+| `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
+| `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
+| `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
+| `af.lex`, `af.l2s` | NCHLT-inlang and Lwazi dictionaries | CC BY 3.0, CC BY 2.5 ZA | yes | Afrikaans uses rules |
+| `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
+| `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin, Gan, Xiang and Jin need it, Hakka and Eastern Min for text in Chinese characters |
+| `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
+| `fa.g2p` | trained on HomoRich-G2P-Persian and Tatoeba text | CC0, CC BY 2.0 FR | yes | Persian vowels are not restored |
+| `fa-read.tsv` | HomoRich-G2P-Persian (`tools/fa_read_words.py`) | CC0 | yes | some Persian words that stand alone are misread |
+| `prs-read.tsv` | HomoRich-G2P-Persian, Tajik words of HPLT 2.0 (`tools/tg_words.py`; its CC0 covers the packaging), `ur-read.tsv` (`tools/prs_words.py`); Dari also needs `fa.g2p` | CC0 | yes | Dari has the vowels of Tehran |
+| `ur.g2p`, `ur-read.tsv` | trained on Wikidata, IndicCorpV2, Common Voice and HomoRich text; own readings | CC0 | yes | Urdu vowels are not restored |
+| `ps.g2p`, `ps-read.tsv` | trained on, and with readings from, the Open Pashto-English Dictionary (Milanova, Bradley, Kreidl) | CC BY 4.0, CC0 | yes | Pashto vowels are not restored |
+| `de.lex` | ipa-dict, Wiktionary | CC BY-SA | no | German uses rules |
+| `it.lex`, `nl.lex`, `sv.lex`, `pt.lex` | WikiPron, Wiktionary (`it.lex` also from the stress-marked IPA in the kaikki.org extract, `tools/it_kaikki.py`) | CC BY-SA | no | rules only |
+| `uk.lex` | Wiktionary stress marks (kaikki.org extract, `tools/uk_kaikki.py`) + WikiPron | CC BY-SA 4.0 / GFDL | no | stress from endings and word starts |
+| `pt-ctx.g2p`, `it-ctx.g2p` | Tatoeba sentences labelled by Stanza models trained on CC BY-SA / CC BY treebanks ([heteronyms](heteronyms.md)) | CC BY-SA chain | no | the word list in `data/hetero_<lang>.tsv` keeps the rules' reading |
+| `fi-ctx.g2p` (in `data/`) | free running text labelled by a Stanza Finnish model trained on CC BY-SA treebanks ([heteronyms](heteronyms.md#finnish-boundary-gemination)) | CC BY-SA chain | no | the forms it decides (antaa, käy, tee, halua, ...) keep the dictionary default: no gemination |
+| `am-gem.tsv` | hand-marked Amharic gemination lists and Armbruster verb tables (GFF Data Archive), Wiktionary romanisations, CC BY-SA 4.0; heteronym rows from a CC BY 4.0 lexicon | CC BY-SA 4.0 | no | the long consonants of the listed words, before the built-in verb table (`src/am_verbs.tsv`); without the file the built-in table and the suffix rules remain |
+| `am-verbs.tsv` | verb rules (root list and templates) learnt from the Armbruster verb tables (GFF Data Archive), CC BY-SA 4.0 | CC BY-SA 4.0 | no | unwritten long consonants in the forms of listed verb roots, for words `am-gem.tsv` does not list; without the file the built-in verb table |
+| `am-suffix.tsv` (`packs/`) | hand-written suffix rules (plural -očč and its clitics, possessive -aččäw / -aččɨn, conjunction -nna, -ñña, -nnät), no third-party data in the file | Apache-2.0 | yes | unwritten long consonants carried by a suffix, for words `am-gem.tsv` does not list; none without the file |
+| `ar-dialect.g2p` | tagger for the vowel marks and the word-dependent consonants of every Arabic code ([docs/arabic.md](arabic.md); attributions in NOTICE) | CC BY-SA 4.0 | no | every Arabic code reads through `ar-msa.g2p` |
+| `ar-lex.tsv` | per-word consonant reflexes for the Arabic dialects (attributions in NOTICE) | CC BY-SA 4.0 | no | the rules' defaults and word lists |
+| `ar-lev.g2p` | older Levantine tagger | GPLv2 / CC BY-SA chain | no (superseded by `ar-dialect.g2p`, not in the pack) | the Levantine codes read through `ar-msa.g2p` |
+| `ar-msa.g2p` | own training on UN, CC BY, CC0 and public-domain text, vowel marks from CATT (Apache-2.0) | Apache-2.0 | yes | Arabic vowels are not restored |
+
+## Building them
+
+Rebuild from the public sources in `sources/`:
+
+```console
+uv run tools/build_data.py --out data-out            # English
+uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
+uv run tools/sv_nst_lex.py swe030224NST.pron build-data/sv_nst.tsv && target/release/build_lex build-data/sv_nst.tsv data-out/sv-nst.lex
+uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
+uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
+uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
+uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
+```
+
+The build is deterministic and reproduces the lexicons byte for byte. Scripts
+that need packages declare them inline, so `uv run` installs them.
+
+## Facts taken from other sources
+
+The small Italian tables compiled into the crate, `data/it_suffix.tsv` and
+`data/it_open.tsv`, hold per-ending counts derived from Wiktionary. Aggregate
+statistics are generally not copyrightable. Delete them if you want no
+Wiktionary-derived material at all, and Italian falls back to its
+hand-written rules.
+
+The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
+at Wiktionary's pairs of Malay spellings. How a single word is spelled is a
+fact and generally not copyrightable.
+
+The British English word list compiled into the crate, `data/en_gb_lex.tsv`,
+comes from Britfone (MIT; full notice in `NOTICE`). Britfone's author states
+that its transcriptions started from CMUdict and that published dictionaries
+were consulted rather than included; polyg2p relies on that statement. An
+entry is kept when Wiktionary's UK pronunciations, if they have the word, give
+the same form; words they lack are kept on a stress check alone (a check, no
+Wiktionary text is copied). Empty the file down to its header line if you
+want none of it, and `en-gb` falls back to its rules
+([docs/english-accents.md](english-accents.md)).

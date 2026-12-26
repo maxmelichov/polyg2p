@@ -157,7 +157,7 @@ en_homograph.g2p (English heteronym model, in the wheel)
 data/it_suffix.tsv, data/it_open.tsv (Italian stress / vowel-openness statistics)
     Aggregate counts computed from WikiPron's Italian data, which is extracted
     from Wiktionary (CC BY-SA). The tables hold only per-ending statistics, not
-    pronunciations; see "Data licensing" in README.md before redistributing.
+    pronunciations; see docs/data-files.md before redistributing.
 
 data/ca_open.tsv, data/pt_open.tsv, data/nl_eren.tsv (Catalan and Portuguese open / closed e and o, Dutch -eren)
     Aggregate counts per word ending, computed from pronunciations extracted from the English Wiktionary (CC BY-SA 4.0 / GFDL):
