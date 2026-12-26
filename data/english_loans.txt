@@ -87,7 +87,7 @@ cathy keti
 celebrity selEbriti
 challenge čelendž
 champion čempion
-chan čan
+chan čan -pl
 chandler čendler
 chanel šanEl
 chang čang
@@ -184,7 +184,7 @@ football futbol
 freak frik
 freelancer frilenser
 funk fank
-game gejm
+game gejm -ro
 gameplay gejmplej
 gamer gejmer
 games gejms
@@ -391,11 +391,11 @@ prime prajm -ro -hr -sl
 pub pab
 pubs pabs
 punk pank
-quad kwod
+quad kwod -pl
 queen kwin
 queens kwins
 quiz kwiz
-race rejs -sl -hr -ro
+race rejs -sl -hr -ro -pl
 rachel rejčel
 rafting rafting
 ralph ralf

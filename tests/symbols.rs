@@ -32,9 +32,12 @@ fn nothing_outside_the_list() {
     let mut read = 0;
     for l in kept.lines() {
         let Some((code, rest)) = l.split_once('\t') else { continue };
-        let Some((&code, known)) = known.get_key_value(code) else { continue };
+        let Some((&code, own)) = known.get_key_value(code) else { continue };
         let text = rest.split('\t').next().unwrap();
-        let new: BTreeSet<char> = symbols(&g.phonemize(text, Lang::parse(code).unwrap())).difference(known).copied().collect();
+        // a passage in English, or in Arabic letters, brings its symbols
+        let arabic = text.contains(|c| ('\u{600}'..='\u{6ff}').contains(&c));
+        let lent = |c: &char| known["en"].contains(c) || arabic && known["ar"].contains(c);
+        let new: BTreeSet<char> = symbols(&g.phonemize(text, Lang::parse(code).unwrap())).difference(own).copied().filter(|c| !lent(c)).collect();
         read += 1;
         if !new.is_empty() {
             left.entry(code).or_default().extend(new);

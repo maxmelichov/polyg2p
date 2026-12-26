@@ -1,14 +1,15 @@
 # Platforms
 
-| System | Processor | Wheel | Tested |
-|---|---|---|---|
-| Linux, glibc 2.17 or newer | x86_64, arm64 | yes | yes |
-| Linux, musl (Alpine) | x86_64, arm64 | yes | yes |
-| macOS 11 or newer | arm64 | yes | yes |
-| macOS 10.12 or newer | x86_64 | yes | yes |
-| Windows | x86_64, arm64 | yes | yes |
+| System | Processor | Wheel |
+|---|---|---|
+| Linux, glibc 2.17 or newer | x86_64, arm64 | yes |
+| Linux, musl (Alpine) | x86_64, arm64 | yes |
+| macOS 11 or newer | arm64 | yes |
+| macOS 10.12 or newer | x86_64 | yes |
+| Windows | x86_64, arm64 | yes |
 
-"Tested" means that GitHub builds the wheel for every pull request, installs it on one version of that system (macOS 15, Windows 11 or Server 2025, Ubuntu 24.04, Alpine) and runs `bindings/python/tests/smoke.py` (`.github/workflows/wheels.yml`). The Rust tests run on
+**What is tested.** So far version 0.3.0 has been tested on Linux x86_64, and an earlier state of it on an Apple M5 laptop. The other rows are what the workflow for the wheels is written to do, and its first run on GitHub is still to come: for every
+pull request it builds each wheel, installs it on one version of that system (macOS 15, Windows 11 or Server 2025, Ubuntu 24.04, Alpine) and runs `bindings/python/tests/smoke.py` (`.github/workflows/wheels.yml`). The Rust tests run on
 Linux x86_64.
 
 Version 0.1.0 on PyPI has fewer wheels: Linux (glibc) and macOS on x86_64 and arm64, and Windows on x86_64.

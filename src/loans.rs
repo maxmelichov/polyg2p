@@ -79,13 +79,13 @@ pub fn respell(code: &str, w: &str) -> Option<String> {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
-
     #[test]
     fn readings() {
         for (got, want) in [
             (crate::ro::word("john"), "ʤˈon"),
             (crate::ro::word("jobul"), "ʤˈobul"),
+            (crate::ro::word("manageri"), "mˈenaʤeɾʲ"),
+            (crate::ro::word("game"), "ɡˈame"),
             (crate::ro::word("face"), "fˈaʧe"),
             (crate::hu::word("night"), "nˈɑjt"),
             (crate::hu::word("hackerek"), "hˈɛkɛrɛk"),

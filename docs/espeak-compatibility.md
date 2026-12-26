@@ -43,19 +43,19 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Swahili | `sw` | 0.5 | 32.8 | 87.2 | close | m̩ → m, l → ∅, n̩ → n, u → w, j → i |  |
 | Spanish | `es` | 0.9 | 78.8 | 82.7 | close | m → n, ð → d, r → ɾ, x → ʝ, ɛ → e |  |
 | Spanish (Latin America) | `es-419` | 1.5 | 71.0 | 74.6 | close | j → ∅, j → ʝ, m → n, ð → d, r → ɾ |  |
-| Polish | `pl` | 1.9 | 41.4 | 68.0 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
+| Polish | `pl` | 1.9 | 41.1 | 67.8 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
 | Georgian | `ka` | 1.9 | 68.0 | 69.8 | known differences | v → f, d → tʰ, b → pʰ, n → ŋ, ɡ → kʰ | f ŋ |
-| Hungarian | `hu` | 2.0 | 11.2 | 48.5 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
 | German | `de` | 2.1 | 39.9 | 58.1 | close | ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː |  |
 | Latin | `la` | 2.1 | 33.0 | 67.2 | close | a → aː, ɔ → oː, ɛ → eː, ɪ → iː, ɾ → r |  |
-| Czech | `cs` | 2.3 | 38.0 | 52.6 | known differences | r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z | ◌̥ |
+| Hungarian | `hu` | 2.1 | 11.1 | 48.1 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
+| Czech | `cs` | 2.4 | 37.8 | 52.4 | known differences | r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z | ◌̥ |
 | French | `fr` | 2.5 | 33.7 | 54.6 | close | z → ∅, o → ɔ, t → ∅, ɛ → e, ø → œ |  |
 | English (US) | `en` | 2.7 | 40.3 | 56.4 | close | ɪ → i, ɔ → ɔː, ɐ → æ, ɾ → t, ᵻ → ɪ |  |
 | Greek | `el` | 2.9 | 36.8 | 65.2 | known differences | ∅ → n, k → c, i → ç, s → z, i → j | ɟ |
 | Turkish | `tr` | 2.9 | 16.1 | 57.0 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
 | Portuguese (Brazil) | `pt` | 3.0 | 5.8 | 42.6 | close | j → y, w → ʊ, ɾ → r, u → ũ, i → y |  |
 | Indonesian | `id` | 3.1 | 36.7 | 37.9 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
-| Romanian | `ro` | 3.5 | 9.7 | 37.5 | close | j → i, sʲʲ → sʲ, w → u, i → j, r → ɾ |  |
+| Romanian | `ro` | 3.5 | 9.5 | 37.0 | close | j → i, sʲʲ → sʲ, w → u, i → j, r → ɾ |  |
 | Armenian | `hy` | 3.5 | 36.6 | 60.4 | close | ∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r |  |
 | Dutch | `nl` | 3.9 | 17.4 | 42.8 | close | h → ∅, ɪː → eː, ɔː → oː, ∅ → d, d → t |  |
 | Italian | `it` | 4.0 | 20.2 | 36.4 | close | e → ɛ, ʊ → u, o → ɔ, ɛ → e, ɾ → r |  |
@@ -65,8 +65,8 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Hindi | `hi` | 6.4 | 4.1 | 23.5 | known differences | ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k | ɽ |
 | Finnish | `fi` | 6.7 | 33.6 | 39.5 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
 | Western Armenian | `hyw` | 7.7 | 47.8 | 56.5 | known differences | n → ∅, ə → ∅, eː → e, iː → ∅, m → ∅ | ʏ |
-| Slovak | `sk` | 7.8 | 14.6 | 22.1 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
 | Bulgarian | `bg` | 7.8 | 5.5 | 12.8 | known differences | iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə | ŋ |
+| Slovak | `sk` | 7.9 | 14.3 | 21.9 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
 | Azerbaijani | `az` | 8.0 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
 | Kazakh | `kk` | 8.1 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
 | Ukrainian | `uk` | 8.2 | 3.5 | 21.4 | known differences | s → sʲ, f → β, s → ∅, j → sʲ, d → dʲ |  |
@@ -88,10 +88,10 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Sinhala | `si` | 18.3 | 9.3 | 13.3 | another transcription | w → ʋ, ə → ɐ, ɹ → r, n → nː, m → ŋ | ʋ |
 | Kannada | `kn` | 18.4 | 5.8 | 9.6 | another transcription | ɹ → ɾ, v → ʋ, n → nː, n → ∅, t → tː | ɾ ʋ |
 | Serbian | `sr` | 19.0 | 0.6 | 1.1 | another transcription | ɐ → a, ɪ → i, ʊ → u, e → ɛ, ɑ → a |  |
-| Slovenian | `sl` | 21.3 | 0.0 | 0.0 | another transcription | aː → a, iː → i, eː → ɛ, oː → ɔ, w → u̯ | ◌̯ |
+| Slovenian | `sl` | 21.4 | 0.0 | 0.0 | another transcription | aː → a, iː → i, eː → ɛ, oː → ɔ, w → u̯ | ◌̯ |
 | Estonian | `et` | 22.7 | 1.2 | 1.6 | another transcription | a → ɑ, ɛ → e, ɵ → ɤ, ɪ → i, ʊ → u | ɤ ʲ |
-| Bosnian | `bs` | 22.9 | 0.8 | 1.8 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
-| Croatian | `hr` | 23.0 | 0.3 | 1.0 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
+| Bosnian | `bs` | 23.0 | 0.8 | 1.8 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
+| Croatian | `hr` | 23.1 | 0.3 | 0.9 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
 | Vietnamese (centre) | `vi-vn-x-central` | 24.5 | 0.4 | 0.4 | another transcription | ∅ → 1, h → ∅, 5 → 4, ∅ → ə, c → k | ʈ |
 | Gujarati | `gu` | 24.8 | 10.1 | 11.3 | another transcription | aː → a, ə → ʌ, ʌ → ∅, ɪ → i, ʌ → ə | ɭ ɽ |
 | Tigrinya | `ti` | 26.0 | 0.0 | 0.1 | another transcription | ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅ | ħ ɐ ʷ ʼ |
@@ -121,7 +121,8 @@ border of what a listener hears. The files are [espeak_compat.tsv](espeak_compat
 
 [symbols.tsv](symbols.tsv) has a row for each built-in language and accent: the symbols that polyg2p wrote for 10,000 sentences (without punctuation), the rare ones (less than one symbol in
 10,000, mostly from names and from passages in another language), and those that espeak-ng does not write in this language. It is a list of what was seen, not a proof. A test
-(`tests/symbols.rs`) fails when polyg2p writes a symbol outside it, and so does the check below. Text in another script is read by the language of that script and brings its symbols.
+(`tests/symbols.rs`) fails when polyg2p writes a symbol outside it, and so does the check below. **A passage in English inside another language is read as
+English and brings English symbols** (`æ ð ʌ` in German), and text in another script brings those of the language of that script.
 
 All symbols are in the shared vocabulary of 256 (`polyg2p.VOCAB`), but that says nothing about one language: a voice may never have seen `ʂ` in English.
 
@@ -133,4 +134,4 @@ uv run tools/espeak_compat.py               # writes the two files and the table
 uv run tools/espeak_compat.py --check en de # fails when a language has moved away from espeak-ng
 ```
 
-The check runs on GitHub for every pull request.
+The check is part of the workflow for pull requests (`.github/workflows/ci.yml`).
