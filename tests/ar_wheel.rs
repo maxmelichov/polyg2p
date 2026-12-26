@@ -186,3 +186,52 @@ fn levantine_with_the_packaged_file() {
         assert_eq!(g.phonemize(t, l).replace('ˈ', ""), e, "{t}");
     }
 }
+
+/// The pronoun -h after a long vowel is silent (said in the Maghreb), the vowel before it long and stressed; the h of a root is said.
+#[test]
+fn last_h_of_the_dialects() {
+    let g = g2p();
+    for (l, t, e) in [
+        (Lang::ArSy, "معاه", "maˈʕaː"),
+        (Lang::ArEg, "معاه", "maˈʕaː"),
+        (Lang::ArMa, "معاه", "mˈʕaːh"),
+        (Lang::ArEg, "عليه", "ʕaˈleː"),
+        (Lang::ArMa, "عليه", "ʕˈliːh"),
+        // "they saw him" and "they saw"
+        (Lang::ArSy, "شافوه", "ʃaˈfuː"),
+        (Lang::ArSy, "شافوا", "ˈʃaːfu"),
+        (Lang::ArSy, "ابوه", "aˈbuː"),
+        (Lang::ArSy, "أبوه", "aˈbuː"),
+        (Lang::ArSy, "فيه", "ˈfiː"),
+        (Lang::ArSy, "فيها", "ˈfiha"),
+        (Lang::ArSy, "ليه", "ˈleː"),
+        (Lang::ArSy, "انتباه", "intiˈbaːh"),
+        (Lang::ArEg, "المياه", "ilmiˈjaːh"),
+        (Lang::ArSy, "تنبيه", "tanˈbiːh"),
+        (Lang::ArSy, "وجوه", "wuˈʒuːh"),
+        (Lang::ArEg, "تاه", "ˈtaːh"),
+        (Lang::ArSy, "قهوه", "ˈʔahwa"),
+    ] {
+        assert_eq!(g.phonemize(t, l), e, "{l:?} {t}");
+    }
+}
+
+#[test]
+fn frequent_dialect_words() {
+    let g = g2p();
+    for (l, t, e) in [
+        (Lang::ArSy, "فقط", "ˈfaqatˤ"),
+        (Lang::ArEg, "فقط", "ˈfaqatˤ"),
+        (Lang::ArSy, "شيء", "ˈʃi"),
+        (Lang::ArSy, "وشي", "wˈʃi"),
+        (Lang::ArSy, "الشيء", "iʃˈʃi"),
+        (Lang::ArEg, "شيء", "ˈʃeːʔ"),
+        (Lang::ArSy, "ايوه", "ˈajwa"),
+        (Lang::ArSy, "ابوكم", "aˈbuːkum"),
+        (Lang::ArSy, "دايما", "ˈdaːjman"),
+        (Lang::ArSy, "عبدالله", "ʕabˈdalla"),
+        (Lang::ArEg, "اخوك", "aˈxuːk"),
+    ] {
+        assert_eq!(g.phonemize(t, l), e, "{l:?} {t}");
+    }
+}

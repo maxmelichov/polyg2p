@@ -85,7 +85,10 @@ after every consonant. The colloquial codes also apply: ay → ē before a conso
 three letters (yōm, mōt; ū in Morocco, Algeria and Tunisia; Wikipedia "Varieties of Arabic", "Levantine Arabic phonology", "Egyptian Arabic phonology"), kasra + يْ /
 damma + وْ → ē / ō, no word-initial glottal stop (except ʾinnu), final long vowels shortened in words of more
 than one syllable, the ending -iyy of MSA read -i (maṣri, tūnsi; Wikipedia "Egyptian Arabic", "Tunisian Arabic", "Levantine Arabic"), the article vowel dropped after a vowel (fi l-bēt), short fi- before pronouns, and -an on
-a list of adverbs (ṭabʿan, masalan). The contractions with the article are read as such: ʕa-l- (ʕala + il-:
+a list of adverbs (ṭabʿan, masalan, dāyman). The pronoun -h after a long vowel is silent, and that vowel stays long and takes
+the stress: معاه maʕā, عليه ʕalē, شافوه šafū "they saw him" beside šāfu "they saw" (Wikibooks "Levantine Arabic/Personal
+pronouns"); the Maghreb says the h (mʕāh, ʕlīh). The silent h is described for the Levant, Egypt, Iraq and the Hijaz; the Gulf, Najd, Oman and Yemen follow the
+same rule without a source, and may say it. The h of a root is said everywhere, from a list of nouns (intibāh, miyāh, tanbīh). The contractions with the article are read as such: ʕa-l- (ʕala + il-:
 عالبيت ʕa-l-bēt, عالسوق ʕa-s-sūʔ) and the demonstrative ha-l- (هالبيت ha-l-bēt), also behind b- l- w- f-
 (بهالشكل bi-ha-ʃ-ʃakil), with a short a, the usual assimilation and the stress on the noun; a lam with a vowel
 of its own belongs to a word (ʕālam, ʕāli, hālik). The thousands written with a bare alif are numerals, not
@@ -576,3 +579,13 @@ the learned word.
 - Egyptian: a word that ends in -a and not -i keeps it after "and" and the article too (الموسيقى *il-musīqa*, وتعالى *wi-taʕāla*), ايوه is *aywa*, هدى *huda*, and no -it before
   a following اوي or دلوقتي (كتيرة اوي *kitīra awi*).
 - The marks ، ؛ ؟ ۔ of an Arabic sentence inside a text of another language are kept as , ; ? . there; they were lost.
+
+## 2026-12-26: the last h, and frequent words
+
+Every dialect code dropped the last h of nouns such as انتباه, مياه and تنبيه, and shortened the vowel before the silent pronoun
+of معاه, ابوه and شافوه, so "they saw him" sounded like "they saw". Both are fixed, with and without the optional files. فقط
+has q in every variety; شيء is ši in the Levant; ليه is lē in the Levant and the Hijaz; دايما has two syllables; عبدالله
+has ʕabdalla; ابو, اخو and their pronoun forms have a- without a hamza too.
+
+Still open without the optional files: a word in -يه of four letters or more (سوريه, خليه) ends in a short -i, and the
+present tense keeps the ya- of MSA (yaṣīr, where the Levant says yṣīr).
