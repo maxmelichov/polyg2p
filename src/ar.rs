@@ -903,7 +903,7 @@ const K_OLD: &[&str] = &[
     "باكر", "حكي", "حكى", "يحكي", "كثير", "كثيرة", "كبش", "كتف", "كبس", "فك", "يبكي", "بكى", "مكان", "شباك", "بركة",
 ];
 
-const Q_FIXED: &[&str] = &["قران", "قاهرة", "قطر", "عراق", "عراقي", "عراقية", "قدس", "قداسة", "مقدس"];
+const Q_FIXED: &[&str] = &["فقط", "قران", "قاهرة", "قطر", "عراق", "عراقي", "عراقية", "قدس", "قداسة", "مقدس"];
 
 /// Consonant reflexes forced for every word, whatever the variety and the word lists say (`segments_forced`).
 #[derive(Clone, Copy, Default)]
@@ -1172,6 +1172,13 @@ const TANWIN: &[&str] = &[
     "رسميا", "عالميا", "شخصيا", "تلقائيا", "حرفيا", "عمليا", "ماديا", "معنويا", "اخيرا", "اولا", "ثانيا", "ثالثا",
 ];
 
+/// Nouns whose last h belongs to the root: it is said, unlike the pronoun -h after a long vowel.
+const ROOT_H: &[&str] = &[
+    "مياه", "شياه", "شفاه", "جباه", "جاه", "اتجاه", "تجاه", "انتباه", "اشتباه", "اكراه", "رفاه", "افواه", "اشباه",
+    "وجوه", "مكروه", "مشبوه", "معتوه", "شبيه", "تشبيه", "تنبيه", "نبيه", "توجيه", "وجيه", "ترفيه", "فقيه", "سفيه", "نزيه",
+    "كريه", "تمويه", "تشويه", "تنويه", "تنزيه", "تسفيه", "تاليه", "مشدوه", "تاه", "شاه", "هاه",
+];
+
 /// Verbal nouns of the form iltiCāC, from roots that begin with l: their ال is never the article, whatever
 /// marks the tagger put on it (iltihāb, not at-tihāb).
 const ROOT_LAM: &[&str] = &[
@@ -1359,7 +1366,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         }
     }
     if d.colloquial() {
-        // allāh and its common compounds
+        // allāh and its common compounds; aywa 'yes'
         let god = match skeleton.as_str() {
             "الله" => Some("i l l aː h"),
             "والله" => Some("w a l l aː h"),
@@ -1367,6 +1374,10 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             "لله" => Some("l i l l aː h"),
             "ولله" => Some("w l i l l aː h"),
             "يالله" => Some("j a l l a"),
+            "عبدالله" => Some("ʕ a b d a l l a"),
+            "وعبدالله" => Some("w ʕ a b d a l l a"),
+            "لعبدالله" => Some("l i ʕ a b d a l l a"),
+            "ايوه" => Some("a j w a"),
             _ => None,
         };
         if let Some(g) = god {
@@ -1414,6 +1425,13 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
                 *p = "t".into();
             }
         }
+        // ši 'thing' of the Levant, also in the standard spelling شيء and behind a prefix (Wiktionary, شي)
+        if (core == "شي" || skeleton.ends_with("شيء")) && d.region() == Region::Lev && register() != Register::Formal {
+            if let Some(k) = out.iter().rposition(|p| p == "ʃ") {
+                out.truncate(k + 1);
+                out.push("i".into());
+            }
+        }
         // ši 'thing' is short
         if core == "شي" && out.last().is_some_and(|p| p == "iː") {
             *out.last_mut().unwrap() = "i".into();
@@ -1426,8 +1444,14 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             *out.last_mut().unwrap() = "a".into();
             out.push("n".into());
         }
+        // dāyman has two syllables (Wiktionary, دايما)
+        if core == "دايما" {
+            if let Some(k) = out.windows(2).position(|p| p[0] == "j" && p[1] == "i") {
+                out.remove(k + 1);
+            }
+        }
         // fi- 'in' before a pronoun is short: fiha, fik, fina
-        if matches!(skeleton.as_str(), "في" | "فيه" | "فيها" | "فيك" | "فيكي" | "فيكم" | "فيكو" | "فيهم" | "فيهن" | "فينا" | "فيني") {
+        if matches!(skeleton.as_str(), "في" | "فيها" | "فيك" | "فيكي" | "فيكم" | "فيكو" | "فيهم" | "فيهن" | "فينا" | "فيني") {
             if let Some(p) = out.iter_mut().find(|p| p.as_str() == "iː") {
                 *p = "i".into();
             }
@@ -1572,6 +1596,29 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     // baʕdēn "later" (Wikipedia, "Hejazi Arabic": baʕdeːn); Yemen keeps ay
     ("بعدين", "colloquial", "b a ʕ d eː n"),
     ("بعدين", "YE", "b a ʕ d a j n"),
+    // father and brother, which the tagger reads with i- when the alif has no hamza
+    ("ابو", "colloquial", "a b u"),
+    ("ابوه", "colloquial", "a b uː"),
+    ("ابوه", "MAG", "a b uː h"),
+    ("ابوها", "colloquial", "a b uː h a"),
+    ("ابوهم", "colloquial", "a b uː h u m"),
+    ("ابوك", "colloquial", "a b uː k"),
+    ("ابوي", "colloquial", "a b uː j"),
+    ("ابونا", "colloquial", "a b uː n a"),
+    ("ابوكم", "colloquial", "a b uː k u m"),
+    ("ابوكي", "colloquial", "a b uː k i"),
+    ("ابويا", "colloquial", "a b uː j a"),
+    ("اخو", "colloquial", "a x u"),
+    ("اخوه", "colloquial", "a x uː"),
+    ("اخوه", "MAG", "a x uː h"),
+    ("اخوها", "colloquial", "a x uː h a"),
+    ("اخوهم", "colloquial", "a x uː h u m"),
+    ("اخوك", "colloquial", "a x uː k"),
+    ("اخوي", "colloquial", "a x uː j"),
+    ("اخونا", "colloquial", "a x uː n a"),
+    ("اخوكم", "colloquial", "a x uː k u m"),
+    ("اخوكي", "colloquial", "a x uː k i"),
+    ("اخويا", "colloquial", "a x uː j a"),
     // the relative (Wikipedia, "Levantine Arabic grammar"; Arabic Wikipedia, "لهجة تونسية": إلّي)
     ("اللي", "colloquial", "i l l i"),
     // Levant
@@ -1621,6 +1668,8 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("جوه", "EG", "g u w w a"),
     ("ايه", "EG", "eː"),
     ("ليه", "EG", "l eː"),
+    ("ليه", "LEV", "l eː"),
+    ("ليه", "ar-hijz", "l eː"),
     ("امتى", "EG", "i m t a"),
     ("مفيش", "EG", "m a f iː ʃ"),
     // Gulf and Iraq
@@ -1675,6 +1724,7 @@ const COLLOQ_LEX: &[(&str, &str, &str)] = &[
     ("انت", "MAG", "n t a"),
     ("انتي", "MAG", "n t i"),
     ("احنا", "MAG", "ħ n a"),
+    ("عليه", "MAG", "ʕ l iː h"),
     ("ديال", "MAG", "d j aː l"),
     ("واش", "MAG", "w aː ʃ"),
     ("كيفاش", "MAG", "k iː f aː ʃ"),
@@ -1868,6 +1918,8 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
         }
     }
     let start = i;
+    let root_h = n > 0 && l[n - 1].c == 'ه' && cores(&base).iter().any(|c| ROOT_H.contains(&c.as_str()));
+    let mut silent_h = false;
 
     while i < n {
         let c = l[i].c;
@@ -1960,6 +2012,20 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                 } else {
                     let v = r.taa.unwrap_or(if backing(prev_v) { "a" } else { d.taa_vowel() });
                     out.push(v.into());
+                }
+                i += 1;
+                continue;
+            }
+            // After a long vowel the pronoun -h is silent, and the vowel stays long and takes the stress (ʕalēh ʕaˈleː,
+            // šāfūh ʃaˈfuː 'they saw him' but ˈʃaːfu 'they saw': Wikibooks, "Levantine Arabic/Personal pronouns"). The
+            // Maghreb says it (ʕliːh), as every variety does the h of a root (intibāh). Without surface vowels -īh in a
+            // longer word is mostly the feminine -iyya (سوريه)
+            'ه' if last && d.colloquial() && i > start && prev_v.ends_with('ː') && l[i].vowel().is_none() && !l[i].has(SHADDA)
+                && (surface(d) || prev_v != "iː" || i < 3 || root_h) => {
+                if root_h || d.region() == Region::Mag {
+                    out.push("h".into());
+                } else {
+                    silent_h = true;
                 }
                 i += 1;
                 continue;
@@ -2110,13 +2176,16 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
             && l.first().is_some_and(|x| x.vowel() == Some("a")) && l.get(1).is_none_or(|x| x.c != 'ا') && (opt("oldwa") || !root_w && !surface(d)) {
             out.remove(1);
         }
-        // final long vowels are short, except in one-syllable words (mā, yā, šū)
+        // final long vowels are short, except before the silent pronoun and in one-syllable words (mā, yā, šū)
         let monosyllable = out.iter().filter(|p| is_vowel(p)).count() == 1;
-        if let Some(lastp) = out.last_mut().filter(|_| !monosyllable) {
+        if let Some(lastp) = out.last_mut().filter(|_| !monosyllable && !silent_h) {
             match lastp.as_str() {
                 "aː" => *lastp = "a".into(),
                 "iː" => *lastp = "i".into(),
                 "uː" => *lastp = "u".into(),
+                // "my" and the plural verb, which the tagger may write with a diphthong: risālti, banu
+                "eː" => *lastp = "i".into(),
+                "oː" if matches!(d.region(), Region::Lev | Region::Eg) => *lastp = "u".into(),
                 _ => {}
             }
         }
@@ -2242,7 +2311,11 @@ pub fn word_in(lw: &str, d: Dialect) -> String {
         Some((pre, _)) => proclitics(&l, pre).iter().filter(|p| is_vowel(p)).count(),
         None => (article(&l).is_some() && !(d.colloquial() && d.article_vowel().is_empty())) as usize,
     };
-    stressed_from_in(&segments(lw, d), if illi { 0 } else { skip }, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
+    let seg = segments(lw, d);
+    // a last long vowel before the silent pronoun -h has the stress: ʕaˈleː, ʃaˈfuː
+    let pronoun = d.colloquial() && l.last().is_some_and(|x| x.c == 'ه') && seg.last().is_some_and(|p| p.ends_with('ː'));
+    let skip = if illi { 0 } else if pronoun { seg.iter().filter(|p| is_vowel(p)).count() - 1 } else { skip };
+    stressed_from_in(&seg, skip, d.region() == Region::Eg, d == Dialect::Saidi, d.region() == Region::Lev && !opt("nolevshort"))
 }
 
 pub fn word(lw: &str) -> String {
@@ -3163,7 +3236,6 @@ fn egyptian_ya(text: &str) -> String {
         .map(|t| {
             let w = t.trim_end_matches(|c: char| !(c.is_alphabetic() || is_mark(c)));
             match w {
-                "ايوه" | "أيوه" => return t.replace(w, "أَيْوَا"),
                 "هدى" => return t.replace("هدى", "هُدى"),
                 _ if !w.ends_with('ى') => return t.to_string(),
                 _ => {}
@@ -3573,7 +3645,7 @@ mod tests {
     #[test]
     fn final_ha_after_long_vowel() {
         assert_eq!(lev("عَلَيه", Dialect::Syrian), "ʕaleː");
-        assert_eq!(lev("فِيه", Dialect::Lebanese), "fi");
+        assert_eq!(lev("فِيه", Dialect::Lebanese), "fiː");
         assert_eq!(lev("إِلُه", Dialect::Lebanese), "ilu");
     }
 
