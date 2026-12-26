@@ -24,6 +24,28 @@ fn msa_final_vowels() {
     }
 }
 
+/// Names of one reading, in a sentence and after a proclitic, and nouns that are the whole text (tūnis, not tawnus).
+#[test]
+fn names_and_single_nouns() {
+    let g = g2p();
+    for (t, e) in [
+        ("المحادثات بين فرنسا وكندا", "almuħaːdaˈθaːt ˈbajna faˈransaː waˈkanadaː"),
+        // a cup, and Cuba when it is the whole text
+        ("شربت كوبا من الماء", "ʃaˈribtu ˈkuːban ˈmina lˈmaːʔ"),
+        ("كوبا", "ˈkuːbaː"),
+        ("قابل بوتين الوفد في بكين.", "ˈqaːbil buːˈtiːn alˈwafd ˈfiː biˈkiːn."),
+        ("بكندا", "biˈkanadaː"),
+        ("أبوظبي", "ʔabuːˈðˤabj"),
+        ("تونس", "ˈtuːnis"),
+        ("كرة", "ˈkura"),
+        ("ثلاث", "θaˈlaːθ"),
+        // the writer's own marks stay
+        ("كَنْدا", "ˈkandaː"),
+    ] {
+        assert_eq!(g.phonemize(t, Lang::Ar), e, "{t}");
+    }
+}
+
 /// The -an of an adverb is read once, whether it is typed on the silent alif (شكراً) or before it (شكرًا, which the
 /// orthography asks for), and is a case ending in both: the rest of the word is still read by the model.
 #[test]

@@ -565,3 +565,11 @@ the learned word.
 ## 2026-12-25: frequent words
 
 - A final ى after the article is read as ي (المصرى, الدورى, as Egyptian print writes it) but in the words that do end in -ā (المستشفى, الكبرى). بكره is bukra in the Levant and the Gulf.
+
+## 2026-12-26: names, and nouns on their own
+
+- About 60 names and loans that the MSA tagger missed inside a sentence are read by a table (`NAMES` in `src/ar.rs`), also after one of wa- fa- bi- li- ka- (not after two, nor after لل): فرنسا *faransā* (was
+  *faransan*), الأرجنتين *al-arjantīn*, بكين *bikīn*, بوتين *būtīn*, كاميرا *kāmīrā*. A name that carries the writer's own marks is read by those.
+- About 120 everyday nouns that the tagger took for a verb, or read with another first vowel, when they were the whole text (`ALONE`): تونس *tūnis* (was *tawnus*), كرة *kura*, ثلاث
+  *thalāth*, سبب *sabab*. In a sentence the tagger still decides.
+- WikiPron, development words, one word at a time: 77.5% to 78.4%, weighted by frequency 94.3% to 96.0%. The misses on this list showed which words to add.

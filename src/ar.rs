@@ -2535,6 +2535,20 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
                 given[b - 1] = SHADDA.to_string();
             }
         }
+        if d == Dialect::Msa && (a..b).all(|k| given[k].is_empty()) {
+            // a name of one reading, also after one of wa- fa- bi- li- ka-
+            let name = |at: usize| NAMES.iter().find(|n| n.chars().filter(|&c| !is_mark(c)).eq(plain[at..b].iter().copied()));
+            let at = a + usize::from(name(a).is_none() && matches!(plain[a], 'و' | 'ف' | 'ب' | 'ل' | 'ك'));
+            if let Some(n) = name(at) {
+                if at > a {
+                    given[a].push(if matches!(plain[a], 'ب' | 'ل') { KASRA } else { FATHA });
+                }
+                let mut k = at;
+                for c in n.chars().skip(1) {
+                    if is_mark(c) { given[k].push(c) } else { k += 1 }
+                }
+            }
+        }
         // the last letter does not count: its mark is a case or pronoun vowel the writer added to an otherwise
         // bare word (يدكِ كتبَ), and a vowelled word leaves it bare (pausal)
         // (the same holds for the -an before a silent alif: جدًا, أولًا)
@@ -2579,7 +2593,7 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         // one only if that has it (جدًا, not أمًا)
         let bare = given.iter().all(String::is_empty);
         let w: String = plain.iter().copied().filter(|&c| is_ar(c)).collect();
-        if let Some(v) = PARTICLES.iter().find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars()) && (bare || v.contains(TAN_F))) {
+        if let Some(v) = PARTICLES.iter().chain(ALONE).find(|v| v.chars().filter(|&c| !is_mark(c)).eq(w.chars()) && (bare || v.contains(TAN_F))) {
             return plain.iter().collect::<String>().replacen(&w, v, 1);
         }
         // a letter on its own is read by its name
@@ -2713,6 +2727,29 @@ const PARTICLES: &[&str] = &[
     "تَحْتَ", "فَوْقَ", "خِلَالَ", "حَوْلَ", "دُونَ", "مُنْذُ", "حَيْثُ", "نَحْنُ", "هُمْ", "هُنَا", "هُنَاكَ", "ثُمَّ",
     "مَعَ", "مِثْل", "كَانَ", "لَيْسَ", "كَيْفَ", "أَيْنَ", "مَتَى", "أَنْتَ", "غَيْر", "نَفْس", "الآنَ", "جِدًّا",
     "مَعًا", "أَيْضًا", "ضِدّ", "سَوْفَ", "أَمَّا", "إِمَّا", "إِلَّا", "عَمَّا", "مِمَّا", "كَمَا",
+];
+
+/// Everyday nouns that the tagger reads as a verb or with another first vowel when they are all it gets; inside a sentence it knows them.
+const ALONE: &[&str] = &[
+    "أَبْيَض", "أَحْمَد", "أَحْمَر", "أَخ", "أَخْضَر", "أَدَاء", "أَزْرَق", "أَسْفَل", "أَسْهَل", "أَشْرَف", "أَشْهُر", "أَلْبُوم", "أَلَم", "أَمْس",
+    "أُنَاس", "أَوَّل", "بِضْعَة", "بِلَال", "بَدْر", "بُرْج", "تَاج", "تُرَاث", "تِسْع", "تَفَضَّلْ", "تَمَامًا", "تَنَاوُل", "تَنَقُّل", "تُونِس",
+    "ثَلَاث", "جِرَاحَة", "جَعْفَر", "حَارّ", "حَبَّة", "حَبِيبِي", "حَبِيبَتِي", "حُرَّاس", "حُسَام", "حَسَن", "حَقًّا", "خُبَرَاء", "خَطَأ",
+    "خَلْفِيّ", "دِفَاع", "دِمَاء", "دَوْلِيّ", "ذِي", "رَبّ", "رِضَا", "رُكَّاب", "رُوح", "رُؤُوس", "رِيَاح", "زِرَاعَة", "زِفَاف", "زَمَن",
+    "سِبَاق", "سَبَب", "سَجِين", "سَرَاح", "سُفُن", "سُكَّر", "سَلَامَة", "سَمَك", "سَنَة", "شِعْر", "شُعَرَاء", "شِفَاء", "شِقَق", "صُحُف", "صِفَة",
+    "صَفّ", "صِفْر", "صُوَر", "طُرُق", "طَلَبَة", "طُنّ", "عُذْرًا", "عِطْر", "عُلَمَاء", "عُلُوم", "غَد", "غَدًا", "غَرَام", "فَاس", "فَتَى",
+    "فَهْد", "فِيتَامِين", "قَاع", "قُصُور", "قِطَار", "قُلُوب", "قَمَر", "كُرَة", "كِلَاب", "كَمَان", "كَنْز", "لَقَب", "مُدُن", "مَرَاحِل",
+    "مَرْكَب", "مَزِيج", "مَسَار", "مَشَاعِر", "مَطَاعِم", "مَطْعَم", "مَظَاهِر", "مُعْجِزَة", "مَكَاتِب", "مُنْتَدَى", "مُهَاجِم", "مِنِّي",
+    "مِيَاه", "نَاس", "نَصّ", "نَفْط", "نِقَاش", "نِقَاط", "نَمَط", "هَدَف", "وَرَق", "يَاسِر", "دَرْعَا", "كُوبَا", "الشَّام", "الوَدَاع",
+];
+
+/// Names and loans with one reading that the tagger misses inside a sentence too (faransan, al-arjanatayn).
+const NAMES: &[&str] = &[
+    "أَبُوظَبْي", "إِدْلِب", "الأَرْجَنْتِين", "الدَّنْمَارْك", "السِّنِغَال", "الفِلِبِّين", "المَجَر", "أَرْسِنَال", "أَمَازُون", "أُوبَامَا",
+    "أُوتَاوَا", "بَايْدِن", "بَرَاغ", "بِرُوكْسِل", "بَرْشَلُونَة", "بَرْلِين", "بِكِين", "بَنَمَا", "بَنْغَازِي", "بُوتِين", "بِيرُو", "تِرَامْب",
+    "تِشِيلِي", "تِشِيلْسِي", "تُوِيتَر", "جُوجِل", "غُوغِل", "جُورْجِيَا", "جِنِيف", "حَلَب", "دُبَيّ", "دِلْهِي", "دِمَشْق", "زِيُورِخ",
+    "سُوِيسْرَا", "سِيدْنِي", "شَنْغَهَاي", "صِرْبِيَا", "طَهْرَان", "فَرَنْسَا", "فِنِزْوِيلَا", "فِيتْنَام", "فِيدْيُو", "فِيسْبُوك",
+    "كَالِيفُورْنِيَا", "كَامِيرَا", "كَمْبِيُوتَر", "كَنَدَا", "كِيِيف", "لِشْبُونَة", "لِيفَرْبُول", "مَاكْرُون", "مَالِيزِيَا",
+    "مَرَّاكُش", "مَرْيَم", "مَسْقَط", "مِيرْكِل", "مِيلَان", "نِتَنْيَاهُو", "نُوَاكْشُوط", "وَاتْسَاب",
 ];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
