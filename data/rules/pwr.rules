@@ -35,6 +35,11 @@ HL = ‡
 [stress]
 none
 
+[words]
+// said दुद, जिब (source)
+दूध dʊd
+जीभ d͡ʒɪb
+
 [num]
 // no numbers: an empty text, so that those of raj.rules are not taken
 0:

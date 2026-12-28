@@ -8,5 +8,5 @@ Source: "पोवारी आणि बुंदेली", in Marathi, 2021 (
 Not measured: no word list with transcriptions was found.
 
 Known gaps: numbers are read in Hindi (our choice, no source for the language says so), no list was found; the source says that व is said b, the file reads ʋ, since the books keep both letters;
-the source also shortens the vowel in दुद, जिब (दूध, जीभ), which is not done;
+the short vowel of दुद, जिब (दूध, जीभ) is read in these two words only;
 ऐ औ have the value of `raj`; the loss of the inherent vowel follows Hindi; no source for the stress.

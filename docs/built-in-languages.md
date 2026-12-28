@@ -9,6 +9,9 @@ of writing it has (alphabet, abjad, abugida, syllabary, characters) and how much
 ([format](rule-files.md)). [docs/languages.md](languages.md) lists every one with its score: 187 are measured on at
 least 50 test words, 235 have only a small or mixed reference, and 1224 have none, so nobody has checked them.
 
+Together they are 1,697 languages of ISO 639-3 (December 2026): 1,655 single ones and 42 groups such as Quechua. Dialects, second scripts and
+reconstructed languages have codes too and are not in that number.
+
 **Without a comparable word score.** These are scored in other ways on their own pages: [Japanese](results/ja.md) `ja`,
 [Thai](results/th.md) `th`, [Lao](results/lo.md) `lo`, [Burmese](results/my.md) `my`, [Khmer](results/km.md) `km`,
 [Hakka](results/hak.md) `hak` and [Eastern Min](results/cdo.md) `cdo` in Chinese characters,
