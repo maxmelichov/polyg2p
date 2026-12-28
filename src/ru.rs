@@ -1860,8 +1860,29 @@ impl Russian {
     }
 
     fn normalize_input(text: &str) -> String {
+        let t = Self::normalize_marked(text);
+        if t.contains('\u{301}') { t.replace('\u{301}', "") } else { t }
+    }
+
+    /// The normalized text with the stress marks of the writer.
+    fn normalize_marked(text: &str) -> String {
         let t = expand_numbers(&spoken_signs(crate::chars::nfc(text).into_owned()), true);
-        if t.contains(['…', '\u{301}']) { t.replace('…', ".").replace('\u{301}', "") } else { t }
+        if t.contains('…') { t.replace('…', ".") } else { t }
+    }
+
+    /// The bytes of the normalized text where a vowel starts that the writer marked as stressed: замо́к.
+    fn typed_stress(text: &str) -> Vec<usize> {
+        if !text.contains('\u{301}') {
+            return Vec::new();
+        }
+        let t = Self::normalize_marked(text);
+        let mut at = 0;
+        let mut found = Vec::new();
+        for c in t.chars() {
+            if c == '\u{301}' { found.push(at) } else { at += c.len_utf8() }
+        }
+        // (from the end of the vowel to its start; Cyrillic letters have two bytes)
+        found.into_iter().filter_map(|e| e.checked_sub(2)).collect()
     }
 
     fn suffix_stress(&self, w: &str) -> Option<usize> {
@@ -2085,6 +2106,14 @@ impl Russian {
                 before.next() == Some('-') && before.next().is_some_and(is_tok_cyr)
             })
             .collect();
+        let marks = Self::typed_stress(text);
+        let typed: Vec<Option<usize>> = raw
+            .iter()
+            .map(|t| {
+                let at = t.as_ptr() as usize - norm.as_ptr() as usize;
+                marks.iter().find(|&&m| (at..at + t.len()).contains(&m)).map(|m| m - at).filter(|&k| t.get(k..).is_some_and(|v| v.to_lowercase().starts_with(is_ru_vowel)))
+            })
+            .collect();
         let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
         let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
         let n = words.len();
@@ -2164,7 +2193,11 @@ impl Russian {
             src.resize(out.len(), None);
             let prv = prev_w[i].map(|k| words[k].as_str());
             let Some(e) = &entries[i] else { continue };
+            // по-мо́ему, по-тво́ему, по-сво́ему: adverbs; по моему́ мнению
+            let adverb = || hyphen_before[i] && prv == Some("по") && matches!(tok.as_str(), "моему" | "твоему" | "своему");
+            let marked = typed[i].or_else(|| tok.find('о').filter(|_| adverb()));
             let (mut ipa, tier) = match (&e.yo, stress[i]) {
+                _ if marked.is_some() => (word_to_ipa(&insert_plus(tok, marked.unwrap_or(0)), None), "typed"),
                 // the numeral 1, not the god Odin that the lexicon lists beside it
                 _ if tok == "один" && from_digits[i] => (word_to_ipa(&insert_plus(tok, vowel_offsets(tok)[1]), None), "dict"),
                 (Some(p), _) if yo[i] => (p.clone(), "yo"),

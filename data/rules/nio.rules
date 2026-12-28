@@ -24,6 +24,8 @@ W = ə ɨ əː ɨː
 C = p b t d c ɟ k ɡ ʔ m n ɲ ŋ f v s sʲ z ð ʃ ʒ ɕː h hʷ l lʲ r j t͡s t͡ʃ i̯ u̯ bʲ
 
 [text]
+// (the closing quote of a quoted word is no letter)
+” > 0 / “{letter}+_
 ” > ˮ / {letter}_
 ’’ > ˮ / {letter}_
 '' > ˮ / {letter}_

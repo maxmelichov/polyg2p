@@ -422,7 +422,7 @@ fn clean(lw: &str) -> String {
             '’' | 'ʼ' | '`' | 'ъ' => out.push('\''),
             'ё' | 'э' => out.push('е'),
             'ы' => out.push('и'),
-            _ if is_cyr(c) || matches!(c, 'ь' | '\'' | '-') => out.push(c),
+            _ if is_cyr(c) || matches!(c, 'ь' | '\'' | '-' | '\u{301}') => out.push(c),
             _ if c.is_ascii_alphabetic() => out.push_str(latin_to_cyr(c)),
             _ => {}
         }
@@ -439,17 +439,27 @@ pub fn word(lw: &str) -> String {
     let clean = clean(lw);
     // hyphenated compounds: each part keeps its own stress (будь-який, по-перше)
     if clean.contains('-') {
-        return clean.split('-').filter(|p| !p.is_empty()).map(word).collect();
+        // (the prefix of по-українськи has no stress; по-мо́єму, not моє́му)
+        return match clean.strip_prefix("по-") {
+            Some(rest) if !rest.contains('-') => {
+                let own = [("моєму", "мо\u{301}єму"), ("твоєму", "тво\u{301}єму"), ("своєму", "сво\u{301}єму")];
+                realize("по", 1, 0, 0) + &word(own.iter().find(|(w, _)| *w == rest).map_or(rest, |(_, m)| m))
+            }
+            _ => clean.split('-').filter(|p| !p.is_empty()).map(word).collect(),
+        };
     }
     if clean.chars().all(|c| !is_cyr(c)) {
         return String::new();
     }
+    // замо́к: the stress the writer marked
+    let typed = clean.find('\u{301}').map(|at| vowels(&clean[at..]));
+    let clean = clean.replace('\u{301}', "");
     if let Some(&(_, full)) = ABBREV.iter().find(|(a, _)| *a == clean) {
         return word(full);
     }
     let nv = vowels(&clean);
-    let st = stress_from_end(&clean, nv);
-    let level = if nv == 1 && CLITICS.contains(&clean.as_str()) { 0 } else { 2 };
+    let st = typed.unwrap_or_else(|| stress_from_end(&clean, nv));
+    let level = if nv == 1 && typed.is_none() && CLITICS.contains(&clean.as_str()) { 0 } else { 2 };
     realize(&clean, nv, st, level)
 }
 
@@ -952,7 +962,7 @@ pub fn join(outs: &mut [Out]) {
     let (mut toks, mut at) = (Vec::with_capacity(outs.len() + 8), Vec::with_capacity(outs.len()));
     for o in outs.iter() {
         at.push(toks.len());
-        toks.push(clean(&o.src));
+        toks.push(clean(&o.src).replace('\u{301}', ""));
         toks.extend(o.punct.chars().filter(|c| !c.is_whitespace()).map(String::from));
     }
     let tok = |i: usize, d: isize| i.checked_add_signed(d).and_then(|k| toks.get(k)).map_or("#", |s| s.as_str());

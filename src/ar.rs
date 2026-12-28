@@ -2303,6 +2303,8 @@ pub fn join(outs: &mut [Out], d: Dialect) {
             if !prev.pause_after && head && !prev.ph.ends_with("ata") {
                 // (13 to 19 are fixed in -a: θalaːθata ʕaʃar)
                 prev.ph.push_str(if bare(&out.src) == "عشر" { "ta" } else { "t" });
+                // the stress stays on the third syllable from the end
+                prev.ph = prev.ph.replace("ˈʔarbaʕata", "ʔarˈbaʕata").replace("ˈmaːnijata", "maːˈnijata");
             }
             // ʕabdu llaːh, written in two words
             if !prev.pause_after && prev.ph.ends_with("bd") && bare(&out.src) == "الله" && bare(&prev.src).ends_with("عبد") {
@@ -2361,6 +2363,12 @@ pub fn join(outs: &mut [Out], d: Dialect) {
 /// Restore the vowel marks and shadda of undiacritized text with the tagger (`ar-msa.g2p` / `ar-lev.g2p`, see
 /// tools/train_ar.py). A letter that already carries a mark keeps the writer's marks.
 pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String {
+    // “word”, (word), *word*: a word on its own is read as one without the signs
+    let core = text.trim_matches(|c: char| c.is_whitespace() || "“”\"'«»()[]*–".contains(c));
+    if core.len() < text.len() && !core.is_empty() && !core.contains(char::is_whitespace) {
+        let at = core.as_ptr() as usize - text.as_ptr() as usize;
+        return format!("{}{}{}", &text[..at], diacritize(tg, core, d), &text[at + core.len()..]);
+    }
     // a tag-character model reads a tag character first (tools/train_ar.py TAGS)
     // (a FiLM-conditioned model reads the variety's path in the tree instead, see Dialect::path)
     let tag = match d {
@@ -2405,7 +2413,8 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
     let nc = tg.cfg.n_cons;
     // a model without this variety's tag (the MSA model read for a dialect) gets the MSA tag if it knows it
     let tag = if film { None } else { [tag, '\u{E006}', '\u{E001}'].into_iter().find(|&t| tg.knows(t) && (t != '\u{E006}' || d != Dialect::Msa)) };
-    let chars: Vec<char> = text.chars().collect();
+    // (a space around one word does not make it a sentence)
+    let chars: Vec<char> = text.trim().chars().map(|c| if c.is_whitespace() { ' ' } else { c }).collect();
     // letters without their marks, and the marks each letter came with
     let mut plain: Vec<char> = Vec::with_capacity(chars.len());
     let mut given: Vec<String> = Vec::with_capacity(chars.len());
@@ -2465,6 +2474,15 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             }
         }
         if d == Dialect::Msa && (a..b).all(|k| given[k].is_empty()) {
+            if let Some(w) = with_hamza(&plain[a..b].iter().collect::<String>()) {
+                plain.splice(a..b, w.chars());
+                // ان, انه: إن at the start of a sentence and after "said", else أن
+                let before: String = plain[a.saturating_sub(12)..a].iter().collect();
+                let said = || before.split_whitespace().next_back().is_some_and(|p| matches!(p.trim_start_matches('و'), "قال" | "قالت" | "قالوا" | "يقول" | "تقول"));
+                if matches!(w.as_str(), "أن" | "أنه" | "أنها" | "أنهم" | "أنك" | "أننا" | "أنني" | "أني") && (before.trim_end().ends_with(['.', '!', '؟', '?', ':']) || before.trim().is_empty() && plain[b..].contains(&' ') || said()) {
+                    plain[a] = 'إ';
+                }
+            }
             // a name of one reading, also after one of wa- fa- bi- li- ka-
             let name = |at: usize| NAMES.iter().find(|n| n.chars().filter(|&c| !is_mark(c)).eq(plain[at..b].iter().copied()));
             let at = a + usize::from(name(a).is_none() && matches!(plain[a], 'و' | 'ف' | 'ب' | 'ل' | 'ك'));
@@ -2669,7 +2687,50 @@ const ALONE: &[&str] = &[
     "فَهْد", "فِيتَامِين", "قَاع", "قُصُور", "قِطَار", "قُلُوب", "قَمَر", "كُرَة", "كِلَاب", "كَمَان", "كَنْز", "لَقَب", "مُدُن", "مَرَاحِل",
     "مَرْكَب", "مَزِيج", "مَسَار", "مَشَاعِر", "مَطَاعِم", "مَطْعَم", "مَظَاهِر", "مُعْجِزَة", "مَكَاتِب", "مُنْتَدَى", "مُهَاجِم", "مِنِّي",
     "مِيَاه", "نَاس", "نَصّ", "نَفْط", "نِقَاش", "نِقَاط", "نَمَط", "هَدَف", "وَرَق", "يَاسِر", "دَرْعَا", "كُوبَا", "الشَّام", "الوَدَاع",
+    "بِن", "يُمْكِن", "كُنْتُ", "تَكُون", "لِي", "بِي", "يَتِمّ", "تَقُول", "بِكُلّ", "لَكُم", "تَقُوم", "تَعْمَل", "بِاسْم", "أَبِي", "وَسَط", "عَشْر",
+    "الاتِّحَاد", "وَلَد", "عَبْرَ", "دُوَل", "وَهُم", "قِسْم", "نَفْسِي", "مِنَّا", "قُلْتُ", "تُرِيد", "قَدَم", "قَطَر", "وَكُلّ", "أُرِيد", "أُحِبّ", "أَخِي", "أُولَى", "أَمَاكِن", "تُوم", "إِنَّكَ", "وَتَمّ",
+    "لِذَا", "مَرَّات", "سِجِلّ", "مَعِي", "أُمِّي", "أَنِّي", "قَطْع", "سِنّ", "قِصَص", "وَفْق", "لِأَيّ", "كُنَّا", "أَيُّهَا", "قُلْ", "كُنْ", "قُمْ", "نُور",
+    "تَبْدَأ", "تَعْنِي", "تُصْبِح", "تَظْهَر", "تَبْقَى", "تَعِيش", "تَعُود", "تَعْرِف", "تَأْتِي", "تُسَبِّب", "تُمَثِّل", "مَقْتَل", "أَرْبَع", "عَنِّي",
+    "تَقَع", "يَقَع", "يُعْتَبَر", "تَحْمِل",
 ];
+
+/// Common words that are often typed without the hamza on their first letter; the vowels are the tagger's.
+const HAMZA: &[&str] = &[
+    "أن", "أنا", "أنت", "أنتم", "أنه", "أنها", "أنهم", "أنني", "أني", "أنك", "أننا", "إذا", "إذ", "إذن", "إلى", "إليه", "إليها", "إليهم", "إلينا", "إليك",
+    "إلا", "أو", "أي", "أية", "أم", "أما", "إنما", "أين", "أمام", "أمس", "أول", "أولى", "أولا", "أولئك", "آخر", "أخرى", "أخيرا", "آخرين", "أحد", "أحمد",
+    "إبراهيم", "إسماعيل", "أبو", "أبي", "أخي", "أمي", "أخت", "إخوة", "أمير", "أهل", "أهلا", "أسرة", "أولاد", "أطفال", "أشخاص", "أفراد", "أصدقاء", "أعضاء", "أطباء",
+    "إنسان", "إنسانية", "إنساني", "أمل", "أمن", "أمر", "أمور", "أمم", "أسف", "أجل", "أيضا", "أكبر", "أكثر", "أقل", "أفضل", "أحسن", "أعلى", "أقصى", "أدنى",
+    "أقرب", "أسرع", "أجمل", "أصغر", "أهم", "أهمية", "أغلب", "أغلبية", "أساس", "أساسي", "أساسية", "أثناء", "أثر", "آثار", "آلاف", "أسبوع", "أسابيع", "أشهر",
+    "أيام", "أوقات", "أغسطس", "أبريل", "أكتوبر", "أيلول", "أحداث", "أخبار", "أسعار", "أسواق", "أسباب", "أعمال", "أموال", "أهداف", "أفكار", "أفلام", "أغنية",
+    "أغاني", "أقسام", "أماكن", "أنواع", "أوراق", "أشياء", "أرقام", "أرض", "أراضي", "أزمة", "أصل", "أربعة", "أربع", "أربعون", "أربعين", "إدارة", "إرادة", "إضافة", "إعادة", "إقامة", "إنتاج",
+    "إنجاز", "إصابة", "إزالة", "إشارة", "إجراء", "إجراءات", "إعلان", "إعلام", "إسلام", "إسلامي", "إسلامية", "إطار", "إمكانية", "إلكتروني", "إلكترونية",
+    "إمارات", "أكد", "أكدت", "أعلن", "أعلنت", "أضاف", "أضافت", "أشار", "أشارت", "أصبح", "أصبحت", "أصدر", "أصدرت", "أجرى", "أطلق", "أعرب", "أوضح", "أدى",
+    "أراد", "أعرف", "أريد", "أحب", "أستطيع", "أخذ", "أكل", "أرسل", "إيران", "إيراني", "إسرائيل", "إسرائيلي", "إسرائيلية", "إيطاليا", "إسبانيا", "أفريقيا",
+    "آسيا", "أوروبا", "أوروبي", "أوروبية", "أمريكا", "أمريكي", "أمريكية", "أميركا", "أميركي", "أميركية", "أردن", "أوكرانيا", "ألمانيا", "ألماني", "ألمانية",
+    "أستراليا",
+];
+
+/// The word with the hamza of [`HAMZA`] on its first letter, also after wa- fa- bi- li- and the article; `w` has no vowel marks.
+fn with_hamza(w: &str) -> Option<String> {
+    static BARE: std::sync::LazyLock<HashMap<String, char>> =
+        std::sync::LazyLock::new(|| HAMZA.iter().map(|h| (h.chars().map(|c| if matches!(c, 'أ' | 'إ' | 'آ') { 'ا' } else { c }).collect(), h.chars().next().unwrap())).collect());
+    // one, understanding, luxurious, ballet, Lao, Powell: the و ف ب ل is theirs
+    const OWN: &str = " واحد واو لام بام بان فان فاهم فاصل واصل باصل فاخر لازمة لامس لاذ لاين فاي واي باي باليه لانا لالا لالالا بانت باولا باين باو فام لاو بانا وام فاو فاول باول وادى بالا باني فاني بابو بالاو لاما باية بابي ";
+    if !w.contains('ا') || OWN.split(' ').any(|o| o == w) {
+        return None;
+    }
+    let rest = |at: usize| w.get(at..).filter(|r| r.starts_with('ا')).and_then(|r| BARE.get(r)).map(|h| (at, h));
+    // (الان is الآن, not the article and ان; الامام is the imam)
+    for (typed, full) in [("للان", "للآن"), ("الان", "الآن"), ("للامام", "للإمام"), ("الامام", "الإمام"), ("الاية", "الآية"), ("للاية", "للآية")] {
+        if let Some(p) = w.strip_suffix(typed).filter(|p| p.chars().count() < 2) {
+            return Some(format!("{p}{full}"));
+        }
+    }
+    let after = if w.starts_with(['و', 'ف', 'ب', 'ل']) { 2 } else { 0 };
+    let article = |at: usize| if w[at..].starts_with("ال") || at == 0 && w.starts_with("لل") { at + 4 } else { usize::MAX };
+    let (at, h) = rest(0).or_else(|| rest(after)).or_else(|| rest(article(0))).or_else(|| rest(article(after)))?;
+    Some(format!("{}{h}{}", &w[..at], &w[at + 2..]))
+}
 
 /// Names and loans with one reading that the tagger misses inside a sentence too (faransan, al-arjanatayn).
 const NAMES: &[&str] = &[
@@ -2678,7 +2739,7 @@ const NAMES: &[&str] = &[
     "تِشِيلِي", "تِشِيلْسِي", "تُوِيتَر", "جُوجِل", "غُوغِل", "جُورْجِيَا", "جِنِيف", "حَلَب", "دُبَيّ", "دِلْهِي", "دِمَشْق", "زِيُورِخ",
     "سُوِيسْرَا", "سِيدْنِي", "شَنْغَهَاي", "صِرْبِيَا", "طَهْرَان", "فَرَنْسَا", "فِنِزْوِيلَا", "فِيتْنَام", "فِيدْيُو", "فِيسْبُوك",
     "كَالِيفُورْنِيَا", "كَامِيرَا", "كَمْبِيُوتَر", "كَنَدَا", "كِيِيف", "لِشْبُونَة", "لِيفَرْبُول", "مَاكْرُون", "مَالِيزِيَا",
-    "مَرَّاكُش", "مَرْيَم", "مَسْقَط", "مِيرْكِل", "مِيلَان", "نِتَنْيَاهُو", "نُوَاكْشُوط", "وَاتْسَاب",
+    "مَرَّاكُش", "مَرْيَم", "مَسْقَط", "مِيرْكِل", "مِيلَان", "نِتَنْيَاهُو", "نُوَاكْشُوط", "وَاتْسَاب", "العَالَم", "جُورْج",
 ];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,

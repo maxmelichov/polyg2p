@@ -171,7 +171,6 @@ o > u / {C}_v{V}
 o > ɔ / _l{V}{C}
 o > ɔː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
 o > ɔː / _{C}{V}{C}*# | _(ld|rd|rn) | #{C}*_# | _{C}e({C}|ss|st)+(e|y)?# | _(c|t)io
-o > u / {V}{C}+_n{V} | #cor_n
 o > u / w_m | w_rt
 o > u / #c_m[fp]
 o > u / s_m
@@ -182,8 +181,6 @@ oi > ui̯ / n_ | _n
 oi > ɔi̯
 oy > ui̯ / n_ | _n
 oy > ɔi̯
-oy > ui̯ / n_ | _n
-oi > ui̯ / n_ | _n
 oo > oː
 oo > ɔː / _(n|st|k)
 ou > uː
@@ -227,7 +224,6 @@ y > j / #_{V} | {V}_{V}
 y > iː
 y > i / _{C}{C} | _{C}(er|el|y) | {V}{C}+_te#
 y > iː / _{C}e?(nes|nesse|les|ly|ful|schipe|hed|hede|yng|ing|ynge|inge)#
-y > i / _ng
 z > z
 zz > z
 

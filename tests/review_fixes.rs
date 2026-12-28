@@ -535,3 +535,57 @@ fn small_romance_languages_and_creoles() {
         assert_eq!(p(l, w), ph, "{l} {w}");
     }
 }
+
+/// Number words in the grammar of the language: the gender of thousand, the "and" of a last hundred, the stress of compounds.
+#[test]
+fn number_words_of_eight_languages() {
+    for (l, t, want) in [
+        // tjueett tusen: tusen is a neuter
+        ("nb", "21000", "tjueett tusen"),
+        ("nb", "101000", "hundre og ett tusen"),
+        ("it", "1903", "mille novecentotré"),
+        ("it", "ventitre", "ventitré"),
+        ("mt", "1500", "elf u ħames mija"),
+        ("mt", "1984", "elf disaʼ mija u erbgħa u tmenin"),
+        ("vec", "22", "vintidó"),
+        ("be", "18", "васямнаццаць"),
+        ("be", "800", "восемсот"),
+        ("ff-adlm", "1⹁000", "1000"),
+        ("kk-arab", "1,000", "1000"),
+        ("ky-arab", "1,000", "1000"),
+    ] {
+        assert_eq!(p(l, t), p(l, want), "{l} {t}");
+    }
+    assert_eq!(p("it", "103"), "ʧentotrˈe");
+    assert_eq!(p("vec", "33"), "treŋtatrˈɛ");
+    // jeden keeps its hard d in a compound
+    assert_eq!(p("sk", "dvadsaťjeden"), "dvˈatsacjeden");
+    // cent un, cent onze: no link; cent ans has one
+    assert_eq!(p("fr", "cent un, cent onze, cent ans"), "sˈɑ̃ ˈœ̃, sˈɑ̃ ˈɔ̃z, sˈɑ̃t ˈɑ̃");
+    assert_eq!(p("fr", "LA"), "ɛlˈa");
+    // digit by digit only as a telephone number
+    assert_eq!(p("en", "call 999"), p("en", "call nine nine nine"));
+    assert_eq!(p("en", "page 999"), p("en", "page nine hundred ninety nine"));
+}
+
+/// The stress a writer marks wins over the tables and the homographs.
+#[test]
+fn a_typed_stress_mark_is_read() {
+    for (l, t, want) in [("uk", "за́мок, замо́к", "zˈamok, zamˈok"), ("uk", "му́ка, мука́", "mˈuka, mukˈa"), ("ru", "за́мок, замо́к", "zˈamək, zɐmˈok"), ("ru", "А́тлас, атла́с", "ˈatɫəs, ɐtɫˈas"), ("be", "вада́", "vadˈa"), ("ru", "по-моему", "pɐ mˈojɪmʊ"), ("uk", "по-моєму", "pomˈojɛmu")] {
+        assert_eq!(p(l, t), want, "{l} {t}");
+    }
+}
+
+/// ” after a Nganasan letter is a glottal stop, but not where it closes a quoted word.
+#[test]
+fn nganasan_closing_quote() {
+    assert_eq!((p("nio", "“нә”"), p("nio", "нә”")), (p("nio", "нә"), "nˈəʔ".into()));
+}
+
+/// A letter of the other alphabet that looks the same does not cut a word.
+#[test]
+fn letters_typed_for_their_look() {
+    for (l, typed, want) in [("ru", "мoлоко", "молоко"), ("uk", "Украïна", "Україна"), ("be", "мiнск", "мінск"), ("bg", "Coфия", "София"), ("mk", "Jас", "Јас"), ("ru", "Безцвѣтныя", "Безцветныя"), ("ru", "міръ", "миръ"), ("ru", "A\u{301}нна", "А\u{301}нна"), ("en", "c\u{430}t", "cat"), ("pl", "k\u{43E}t", "kot")] {
+        assert_eq!(p(l, typed), p(l, want), "{l} {typed}");
+    }
+}

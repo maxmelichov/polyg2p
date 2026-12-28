@@ -39,7 +39,6 @@ e > ə / {V}{C}+_# | {V}{C}+_(n|l|r|s|t|m|st|ns|ls|rs|nd|lt|rt|rn|ln|lk)# | {V}{
 // a vowel is long when doubled, before h, and before one consonant and a vowel
 a > a
 a > ɔː / _{C1}{V}
-a > ɔː / _j{V}
 a > aː / _r{C}
 // words that lost their -e: all, long and clear (Schreibregeln, II f)
 a > aː / #_ll#

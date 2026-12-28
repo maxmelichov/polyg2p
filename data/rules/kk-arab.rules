@@ -12,6 +12,8 @@ spelling_of = kk
 gold = pairs_kk-arab // tools/pairs_gold.py
 
 [text]
+// 1,000 is a thousand, as in the Uyghur and Chinese texts around it
+[,،٬] > 0 / {digit}_{digit}{digit}{digit}~{digit}
 ، > ,
 ؛ > ;
 ؟ > \?

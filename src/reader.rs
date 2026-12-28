@@ -28,6 +28,8 @@ pub struct Reader {
     respell: Option<HashMap<Box<str>, Box<str>>>,
     /// the Urdu model (ur.g2p)
     urdu: bool,
+    /// the Persian model (fa.g2p)
+    persian: bool,
 }
 
 /// A word of the list: its spelling up to the last letter, the last letter (`None`: the spelling is whole), and whether
@@ -44,7 +46,7 @@ impl Reader {
         let read = |p: &Path| std::fs::read_to_string(p).ok();
         let list = words.and_then(read).unwrap_or_default();
         let respell = respell.and_then(read).map(|t| t.lines().filter_map(|l| l.split_once('\t')).map(|(a, b)| (a.into(), b.into())).collect());
-        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(entry).collect(), respell, urdu: model.file_stem().is_some_and(|s| s == "ur") })
+        Some(Reader { tg: Tagger::open(model).ok()?, words: list.lines().filter_map(entry).collect(), respell, urdu: model.file_stem().is_some_and(|s| s == "ur"), persian: model.file_stem().is_some_and(|s| s == "fa") })
     }
 
     /// The end of `out`, a word as the model's language reads it, in the reading of the variety. The ezafe is not part of the listed words.
@@ -116,6 +118,7 @@ fn letter(tg: &Tagger, c: char) -> char {
         '?' => "\u{061F}",
         ',' => "\u{060C}",
         ';' => "\u{061B}",
+        _ if c.is_whitespace() => " ",
         _ => "",
     };
     alt.chars().find(|&a| tg.knows(a)).unwrap_or(c)
@@ -195,6 +198,11 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             }
             None => {}
         }
+        // صبح sobh, وجه vajh: a heard h after a consonant, where the rules read a ه without a vowel before it as the ending -e
+        if rd.persian && out[from..].strip_suffix('ه').is_some_and(|w| w.ends_with(|c| "بپتثجچحخدذرزژسشصضطظعغفقکگلمن".contains(c))) {
+            out.pop();
+            out.push('ح');
+        }
         if !word.is_empty() {
             rd.respell(word, out, from);
         }
@@ -229,8 +237,15 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             continue;
         }
         // the letters whose reading the model is asked for: not those of a word the list writes (of one with an open end, the last)
-        let ids = tg.encode(&plain[start..end].iter().collect::<String>());
-        let read = |k: usize| k < start + ids.len() && !written[k] && tg.letter_cons.contains_key(&plain[k]);
+        // What the model does not know (“ ( * in one or another) and spaces at the start are not shown to it: («حق») is read as حق.
+        let is_letter = |k: usize| tg.letter_cons.contains_key(&plain[k]);
+        let shown: Vec<usize> = (start..end)
+            .skip_while(|&k| plain[k] == ' ')
+            .filter(|&k| plain[k].is_alphanumeric() || tg.knows(plain[k]) || k > start && k + 1 < end && is_letter(k - 1) && is_letter(k + 1))
+            .collect();
+        let ids = tg.encode(&shown.iter().map(|&k| plain[k]).collect::<String>());
+        let at = |k: usize| shown.binary_search(&k).ok().filter(|&i| i < ids.len());
+        let read = |k: usize| !written[k] && is_letter(k) && at(k).is_some();
         let mut ask: Vec<usize> = Vec::with_capacity(ids.len());
         let mut k = start;
         while k < end {
@@ -238,8 +253,8 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             if to > k {
                 let marked = if k > start { plain[k - 1] == ZWNJ } else { joined } || given[k..to].iter().any(|g| !g.is_empty());
                 match listed(&plain[k..to].iter().collect::<String>(), marked) {
-                    Some((_, last, _)) => ask.extend((last.is_some() && !alone).then_some(to - 1 - start)),
-                    None => ask.extend(k - start..to - start),
+                    Some((_, last, _)) => ask.extend((last.is_some() && !alone).then(|| at(to - 1)).flatten()),
+                    None => ask.extend((k..to).filter_map(at)),
                 }
             }
             k = to + 1;
@@ -261,7 +276,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
             tail = out.len();
             word.push(c);
             marked |= !g.is_empty();
-            if ask.get(row) != Some(&k) {
+            if ask.get(row).copied() != at(start + k) {
                 continue;
             }
             let r = row;
@@ -325,7 +340,7 @@ mod tests {
         b.extend((head.len() as u32).to_le_bytes());
         b.extend(head.as_bytes());
         b.extend(w.iter().flat_map(|x| x.to_le_bytes()));
-        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: ["بوب\tX", "وبب\tY\tZ", "ببب\tY\tZ\t1"].into_iter().filter_map(entry).collect(), respell: None, urdu: false }
+        Reader { tg: Tagger::from_bytes(&b).unwrap(), words: ["بوب\tX", "وبب\tY\tZ", "ببب\tY\tZ\t1"].into_iter().filter_map(entry).collect(), respell: None, urdu: false, persian: false }
     }
 
     #[test]

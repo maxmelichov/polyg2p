@@ -11,7 +11,7 @@ fn latin_words_in_greek_and_ukrainian_are_english() {
         }
     }
     // a Cyrillic word with a Latin look-alike letter stays Ukrainian
-    assert_ne!(g.phonemize("мiсто", Lang::Uk), g.phonemize("мiсто", Lang::En));
+    assert_eq!(g.phonemize("мiсто", Lang::Uk), g.phonemize("місто", Lang::Uk));
 }
 
 /// Names stay English word by word, the Greek words next to them keep their own reading, and a one-letter

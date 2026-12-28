@@ -13,6 +13,8 @@ Raw text can go straight in.
 | `50 €/kg`, `±5`, `v2.10.3` | the signs in words, in 273 languages |
 | `Aku bilang, I don't know what you mean.` | the English passage as English |
 | `[laughs]`, `[pause 0.5]`, `[my_tag]` | passed through unchanged |
+| `замо́к` (ru, uk, be, bg, sr, mk) | the stress mark is obeyed |
+| `мoлоко` with a Latin o; in a language with Latin letters also `cаt` with a Cyrillic а | the word it looks like |
 | `&amp;`, `<br>` | HTML is decoded, tags are left out |
 
 ## In detail

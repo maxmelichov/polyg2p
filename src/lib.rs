@@ -1513,11 +1513,11 @@ impl G2p {
         if lang == Lang::Ru {
             return self.russian().phonemize_with_others(&spell::spell_russian_acronyms(text, &|w| self.russian().is_word(w)), &|w| {
                 // (Київ, Ђорђе: words of the other Cyrillic alphabets)
-                let by = script_lang(w).filter(|&l| l != Lang::Ru && script_of(l) == 1 && l.implemented());
+                let by = script_lang(w).filter(|&l| l != Lang::Ru && script_of(l) == 1 && l.implemented() && !w.ends_with('ъ'));
                 by.and_then(|l| handed_over(|| self.phonemize(w, l))).or_else(|| self.other_script(w, lang)).unwrap_or_else(|| {
-                    // Твоë, чтó: a Latin letter typed for the Cyrillic one it looks like
-                    let c: String = w.chars().map(|c| "aeopcxyëóáéAEOPCXYËÓÁÉTHKMB".chars().position(|l| l == c).and_then(|k| "аеорсхуёоаеАЕОРСХУЁОАЕТНКМВ".chars().nth(k)).unwrap_or(c)).collect();
-                    if c.chars().any(|c| script_id(c) != 1 && c.is_alphabetic()) { String::new() } else { self.russian().phonemize(&c) }
+                    // Безцвѣтныя: letters of the spelling before 1918
+                    let new: String = w.chars().map(|c| "ѣіѳѵѢІѲѴ".chars().position(|l| l == c).and_then(|k| "еифиЕИФИ".chars().nth(k)).unwrap_or(c)).collect();
+                    if new != w { self.russian().phonemize(&new) } else { String::new() }
                 })
             });
         }

@@ -75,8 +75,8 @@ e > ə / {V}{C}+_ | {V}{C}+_{C}+ | #(g|b)_{C}{V}
 e > ə / {V}[eiou]_#
 e > ə / #ont{C}*_
 e > ɛː / #(g|b)_(v|n|t|d|k|r)(e|en|er|et|ec)#
-e > eː / #{C}_# | #{C}{C}_#
 e > ə / #(d|t|n)_#
+e > eː / #{C}_# | #{C}{C}_#
 ē > eː
 ee > eː
 eeu > e u̯
@@ -116,7 +116,6 @@ n > n
 o > ɔ
 o > ɔː / _{C}{V} | _ch{V}
 o > o / _m | _n | _l{C}
-o > ɔː / _[mn][aeio]
 o > oː / _#
 ō > oː
 oo > oː
