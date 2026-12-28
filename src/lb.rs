@@ -95,6 +95,13 @@ pub fn article(text: &str) -> Option<String> {
 pub fn word(lw: &str) -> String {
     let w: String = lw.to_lowercase().replace('’', "'");
     let r = reader();
+    // eenansechzeg: the unit, an, the ten; a consonant at the end of the unit is voiced before an
+    const UNITS: [&str; 9] = ["ˈeːn", "tswˈeː", "dʀˈæːɪ", "fˈɜɪəʀ", "fˈənəv", "zˈæɡz", "zˈiːvən", "ˈaːʁd", "nˈeŋ"];
+    let unit = |t: &str| w.strip_suffix(t)?.strip_suffix("an").and_then(|u| if u == "een" { Some(1) } else { (2..10).find(|&k| ONES[k] == u) });
+    if let Some((u, ten)) = TENS[2..].iter().find_map(|t| Some((unit(t)?, *t))) {
+        let ten = word(ten).replace('ˈ', "ˌ");
+        return format!("{}ɑ{}{ten}", UNITS[u - 1], if ten.starts_with('n') { "" } else { "n" });
+    }
     if let Some(p) = r.lex.as_ref().and_then(|l| l.get(&w)) {
         return p.to_string();
     }

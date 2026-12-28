@@ -285,3 +285,21 @@ fn everyday_words_table() {
         assert!(r[2].split(' ').all(|p| !p.is_empty() && p.chars().all(|c| "abdefhijklmnoqrstuwxzðħŋɡɣʃʒʔʕθːˤgɛəقجثذظض".contains(c))), "{l}");
     }
 }
+
+/// Common words typed without the hamza of their first letter, also after a proclitic and the article.
+#[test]
+fn words_typed_without_hamza() {
+    let g = g2p();
+    for (typed, written) in [("انا هنا", "أنا هنا"), ("قال انه اكثر", "قال إنه أكثر"), ("ان الله غفور", "إن الله غفور"), ("اعرف ان", "أعرف أن"), ("الامام", "الإمام"), ("اذا", "إذا"), ("احمد", "أحمد"), ("بالاضافة الى ذلك", "بالإضافة إلى ذلك"), ("الان", "الآن"), ("للاسف", "للأسف")] {
+        assert_eq!(g.phonemize(typed, Lang::Ar), g.phonemize(written, Lang::Ar), "{typed}");
+    }
+    // the و and ف of these words are their own
+    for (w, want) in [("واحد", "ˈwaːħid"), ("فاهم", "ˈfaːhim"), ("فاخر", "ˈfaːxir"), ("لازمة", "ˈlaːzima"), ("لامس", "ˈlaːmasa")] {
+        assert_eq!(g.phonemize(w, Lang::Ar), want, "{w}");
+    }
+    assert_eq!(g.phonemize("اربعة عشر", Lang::Ar), g.phonemize("14", Lang::Ar));
+    // a word on its own reads the same between quotes and brackets
+    for t in ["“توم”", "(توم)", "*توم*"] {
+        assert_eq!(g.phonemize(t, Lang::Ar), g.phonemize("توم", Lang::Ar), "{t}");
+    }
+}

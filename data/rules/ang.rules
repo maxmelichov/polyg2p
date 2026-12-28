@@ -87,6 +87,8 @@ e > e / #(g|b)_{C}+{V} | {V}{C}+_(þ|st|n|s|d|de|þa|m)?#
 a > ɑ / {V}{C}+_(þ|n|s|st)?#
 u > u / {V}{C}+_(m|n)?#
 o > o / {V}{C}+_(n|d|de|dest|don|den)?# | #_(n|f){C}
+i > i / #w_þinnan#
+i > iː / #w_þi
 i > i / #w_þ
 i > j / [eiyæ]r_[ae]
 b > b
@@ -2423,8 +2425,8 @@ c > t͡ʃ / [iī]_# | l[iī]_ | r[iī]_[eau] | (ǣ|ē|æ|e)_# | m[iy]_
 c > t͡ʃ / (læ|tæ|spræ|ræ|bræ|se|re)_{V} | ({C}|#|ge)e_e
 c > t͡ʃ / (y|æ|e|i|hwi|hwe|swe|swi)l_~{C} | yr_{V} | wær_{V}
 c > k
-cc > t t͡ʃ / [eæiy]_{V}
 cc > k k / (st|sn|hn|bl|sm|thr)[eiæ]_{V}
+cc > t t͡ʃ / [eæiy]_{V}
 cc > t͡ʃ / [eæiy]_
 cc > k k
 cg > d d͡ʒ / {V}_{V}
@@ -5857,7 +5859,6 @@ eo > e o̯ / #_tend#
 eo > e o̯ː / #abr_þ#
 eo > e o̯ː / #ac_s#
 eo > e o̯ː / #acl_f#
-eo > e o̯ː / #ah_ld#
 eo > e o̯ː / #ah_w#
 eo > e o̯ / #ascr_p#
 eo > e o̯ː / #asl_p#
@@ -5871,7 +5872,6 @@ eo > e o̯ / #betw_n#
 eo > e o̯ / #betw_nan#
 eo > e o̯ː / #betw_num#
 eo > e o̯ː / #bew_w#
-eo > e o̯ː / #bih_ld#
 eo > e o̯ː / #bih_w#
 eo > e o̯ / #bitw_n#
 eo > e o̯ / #bitw_num#
@@ -5905,18 +5905,13 @@ eo > e o̯ː / #gemenigf_ld#
 eo > e o̯ː / #getw_g#
 eo > e o̯ː / #h_#
 eo > e o̯ː / #h_f#
-eo > e o̯ː / #h_ld#
 eo > e o̯ː / #hr_þ#
 eo > e o̯ː / #l_f#
 eo > e o̯ː / #m_#
 eo > e o̯ː / #m_t#
-eo > e o̯ː / #mish_ld#
 eo > e o̯ / #muscfl_t#
 eo > e o̯ː / #n_n#
-eo > e o̯ː / #oferw_ld#
-eo > e o̯ː / #ofh_ld#
 eo > e o̯ː / #onsl_p#
-eo > e o̯ː / #oþh_ld#
 eo > e o̯ː / #p_#
 eo > e o̯ / #pl_h#
 eo > e o̯ / #r_p#
@@ -5931,14 +5926,11 @@ eo > e o̯ː / #tocl_f#
 eo > e o̯ː / #toh_w#
 eo > e o̯ː / #tw_g#
 eo > e o̯ː / #w_c#
-eo > e o̯ː / #w_ld#
 eo > e o̯ː / #w_w#
 eo > e o̯ː / #wiþc_s#
 eo > e o̯ / #wr_g#
-eo > e o̯ː / #ymbh_ld#
 eo > e o̯ / #~l_ht#
 eo > e o̯ː / #~n_rþ#
-eo > e o̯ː / #æth_ld#
 eo > e o̯ː / #ætsc_f#
 eo > e o̯ː / #þ_#
 eo > e o̯ː / #þ_r#
@@ -6131,7 +6123,6 @@ eo > e o̯ː / ef_ll
 eo > e o̯ː / ef_rþ
 eo > e o̯ː / eg_ng
 eo > e o̯ː / eh_fi
-eo > e o̯ː / eh_ld
 eo > e o̯ / eh_pi
 eo > e o̯ː / eh_re
 eo > e o̯ː / eh_we
@@ -6193,7 +6184,6 @@ eo > e o̯ / nd_rf
 eo > e o̯ / nd_rn
 eo > e o̯ː / nf_ld
 eo > e o̯ː / ng_ng
-eo > e o̯ː / nh_ld
 eo > e o̯ː / nh_re
 eo > e o̯ː / nh_rl
 eo > e o̯ː / nl_f#
@@ -6208,7 +6198,6 @@ eo > e o̯ / oþ_de
 eo > e o̯ / ps_no
 eo > e o̯ː / rf_ll
 eo > e o̯ / rg_to
-eo > e o̯ː / rh_ld
 eo > e o̯ː / rl_f#
 eo > e o̯ː / rl_fe
 eo > e o̯ / rl_þu
@@ -6696,7 +6685,6 @@ i > iː / #unwr_þ#
 i > iː / #w_d#
 i > iː / #w_h#
 i > iː / #w_r#
-i > i / #w_þinnan#
 i > iː / #wiþdr_f#
 i > iː / #wiþfl_t#
 i > iː / #wiþg_n#
@@ -7464,7 +7452,6 @@ i > iː / #w_sw
 i > iː / #w_te
 i > iː / #w_tg
 i > iː / #w_tn
-i > iː / #w_þi
 i > iː / #þ_fe
 i > iː / #þ_fþ
 i > iː / #þ_na

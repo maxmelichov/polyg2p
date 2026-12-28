@@ -92,6 +92,12 @@ impl Lexicon {
         self.get_all(word).map(|s| s.split('\t').next().unwrap_or(s))
     }
 
+    /// Every word with its pronunciations, in byte order.
+    pub fn entries(&self) -> Vec<(String, String)> {
+        let words = self.map.stream().into_str_keys().expect("words are UTF-8");
+        words.into_iter().map(|w| (w.clone(), self.get_all(&w).unwrap_or_default().to_string())).collect()
+    }
+
     pub fn contains(&self, word: &str) -> bool {
         self.map.contains_key(word.as_bytes())
     }
@@ -152,5 +158,6 @@ mod tests {
         assert_eq!(l.get_all("a"), Some("ɐ\tˈeɪ"));
         assert_eq!(l.get("b"), Some("bˈiː"));
         assert_eq!(l.get("c"), None);
+        assert_eq!(l.entries(), [("a".to_string(), "ɐ\tˈeɪ".to_string()), ("b".to_string(), "bˈiː".to_string())]);
     }
 }

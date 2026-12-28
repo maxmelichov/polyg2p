@@ -69,6 +69,7 @@ uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
 uv run tools/sv_nst_lex.py swe030224NST.pron build-data/sv_nst.tsv && target/release/build_lex build-data/sv_nst.tsv data-out/sv-nst.lex
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
 uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
+target/release/build_lex --fix tools/lex_fix.tsv nb data-out/nb.lex fixed/nb.lex   # corrected entries; also en, lb, da, de-vietor, sv-nst
 uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
 uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
 ```

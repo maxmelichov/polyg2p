@@ -134,7 +134,7 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
 /// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
 const HARD_WORDS: &[&str] = &[
-    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "^jedenás", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
+    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
     // the prefix od- pred- before a vowel: odísť, odišiel, predíde
     "^odíd", "^odís", "^odíď", "^odiš", "^predíd", "^predís", "^predíď", "^predišl",
 ];

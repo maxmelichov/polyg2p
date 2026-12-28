@@ -61,7 +61,6 @@ e > ɛ
 e > ə / {V}{C}+_{C}*# | {V}{C}+_{C}+{V} | {V}{C}+_{C}+(je|ge|st|sk) | (äi|oai|au|uu|ee|oo)_{C}*# | #(d|j|z|n|h|m)_# | #_r#
 e > ə / #(b|f)_r?{C}+{V}{C}+{V} | #g_{C}{V}{C}+{V} | #f_r{C}+ | #kn?_nt
 e > eː / _{C}{V}
-e > ə / #(b|f)_r?{C}+{V}{C}+{V} | #g_{C}{V}{C}+{V} | #f_r{C}+
 e > ə / [aeou][iu]_ | {V}w_
 é > eː
 ee > eː

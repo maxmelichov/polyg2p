@@ -6,6 +6,10 @@ script = Adlm
 status = unmeasured
 spelling_of = ff
 
+[text]
+// the thousands sign of Adlam numbers (Unicode CLDR, ff_Adlm)
+[⹁٬] > 0 / {digit}_{digit}{digit}{digit}~{digit}
+
 [classes]
 V = a e i o u
 C = b ɓ c d ɗ f g h j k l m n ŋ ñ p q r s t v w x y ƴ z

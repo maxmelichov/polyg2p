@@ -65,12 +65,12 @@ o > o
 u > u
 // nasal before a syllable-final n and after m n ny
 {NV} > {NP} / _{T}*n# | _{T}*n{C} | [mn]_ | ny_
+n > n / {NV}{T}*_y{V}
 n > 0 / {NV}{T}*_# | {NV}{T}*_{C}
 n > ŋ̩ / _{T}
 m > m̩ / _{T}
 m > m
 n > n
-n > n / {NV}{T}*_y{V}
 ny > ɲ
 b > b
 c > t͡ʃ

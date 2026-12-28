@@ -33,16 +33,16 @@ Bulgarian	bg	bg	2000	5.5	12.8	7.8	iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ �
 Lithuanian	lt	lt	2000	0.2	1.5	26.9	e → ɛ, i → ɪ, u → ʊ, e → eː, e → ∅
 Latvian	lv	lv	2000	5.0	7.5	13.3	ʋ → v, e → ɛ, t͡s → s, e → æ, ∅ → t
 Estonian	et	et	2000	1.2	1.6	22.7	a → ɑ, ɛ → e, ɵ → ɤ, ɪ → i, ʊ → u
-Finnish	fi	fi	2000	33.6	39.5	6.7	l → lː, l → ∅, s → sː, s → ∅, n → nː
+Finnish	fi	fi	2000	33.6	39.4	6.7	l → lː, l → ∅, s → sː, s → ∅, n → nː
 Hungarian	hu	hu	2000	11.1	48.0	2.1	ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː
 Turkish	tr	tr	2000	15.8	55.9	3.2	ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ
 Azerbaijani	az	az	2000	4.5	24.1	8.1	r → ɾ, ∅ → a, aː → ɣ, b → p, c → k
-Kazakh	kk	kk	2000	4.0	30.3	8.1	ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j
+Kazakh	kk	kk	2000	4.0	30.3	8.2	ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j
 Uzbek	uz	uz	1267	0.0	0.1	46.9	æ → a, y → i, ɑ → ɒ, ɾ → r, ʊ → u
 Georgian	ka	ka	2000	68.0	69.8	1.9	v → f, d → tʰ, b → pʰ, n → ŋ, ɡ → kʰ
 Armenian	hy	hy	2000	36.6	60.4	3.5	∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r
 Arabic (MSA)	ar	ar	2000	0.0	2.6	30.5	∅ → a, ∅ → i, ʔ → ∅, ∅ → u, a → ∅
-Persian	fa	fa	2000	0.2	6.0	11.8	eː → e, ∅ → e, uː → u, 1 → ɢ, q → ∅
+Persian	fa	fa	2000	0.3	6.2	11.8	eː → e, ∅ → e, uː → u, 1 → ɢ, q → ∅
 Urdu	ur	ur	2000	0.6	1.2	26.3	r → ɾ, i → iː, a → ʌ, ɛ → ɛː, a → ə
 Hindi	hi	hi	2000	4.1	23.5	6.4	ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k
 Marathi	mr	mr	2000	0.5	0.5	45.1	aː → a, eː → e, oː → o, v → ʋ, ə → ʌ

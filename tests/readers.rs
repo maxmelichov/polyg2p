@@ -209,3 +209,20 @@ fn persian_long_sentence() {
     let s = say(&g, "fa", long);
     assert!(s.ends_with("be ʃˈahr mˈiɑjand") && s.contains("kˈɑr mˈikonand"), "{s}");
 }
+
+/// ح and a heard ه at the end after a consonant are /h/, not the ending -e; quotes and spaces around a word change nothing.
+#[test]
+fn persian_final_h_and_signs_around_a_word() {
+    let g = engine();
+    for (t, want) in [("صبح", "sˈobh"), ("سطح", "sˈath"), ("وجه", "vˈaʤh"), ("خانه", "xɑnˈe"), ("کوه", "kˈuh"), ("به در", "be dar"), ("هفده", "hefdˈah"), ("چهار نفر", "ʧahˈɑr nafˈar")] {
+        assert_eq!(say(&g, "fa", t), want, "{t}");
+    }
+    assert_eq!(say(&g, "prs", "سطح"), "sˈath");
+    for l in ["fa", "ur", "ps"] {
+        for w in ["کتاب", "صبح"] {
+            for t in [format!("«{w}»"), format!("“{w}”"), format!("*{w}*"), format!("\u{a0}{w} ")] {
+                assert_eq!(say(&g, l, &t).trim_matches(|c: char| !c.is_alphabetic()), say(&g, l, w), "{l} {t}");
+            }
+        }
+    }
+}

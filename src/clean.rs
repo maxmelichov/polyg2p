@@ -82,10 +82,62 @@ pub fn pass<'t>(text: &'t str, lang: Lang) -> Cow<'t, str> {
     step(seen & MINUS != 0 && seen & AMOUNT != 0, &|s| minus(s, lang));
     step(seen & GENDER != 0 && lang == Lang::De, &gender_forms);
     // ، ؛ ؟ ۔ of an Arabic sentence in an English text; the readers of Arabic letters take them as written
+    if let Some(s) = one_alphabet(&t, lang) {
+        t = s.into();
+    }
     if !crate::own_scripts(lang).contains(&17) && let Cow::Owned(s) = crate::ar::punct(&t) {
         t = s.into();
     }
     t
+}
+
+// ---------------------------------------------------------------- look-alike letters
+
+const LATIN: &str = "aeopcxyAEOPCXYKMTHBiIjJ";
+const CYRILLIC: &str = "аеорсхуАЕОРСХУКМТНВіІјЈ";
+
+/// `мoлоко` with a Latin o, `cаt` with a Cyrillic а: a word in two alphabets, whose letters of one all look like letters of the other,
+/// is a word of that other one (of the language's own first).
+fn one_alphabet(text: &str, lang: Lang) -> Option<String> {
+    // Latin and Cyrillic letters side by side, in bytes (C3 starts é, CC an accent of its own); most texts have none
+    let latin = |b: u8| b.is_ascii_alphabetic() || b == 0xC3;
+    let cyrillic = |b: u8| matches!(b, 0xD0..=0xD3);
+    let b = text.as_bytes();
+    if !(0..b.len()).any(|i| cyrillic(b[i]) && (i > 0 && b[i - 1].is_ascii_alphabetic() || i > 1 && matches!(b[i - 2], 0xC3 | 0xCC) || b.get(i + 2).is_some_and(|&n| latin(n)))) {
+        return None;
+    }
+    let own = crate::own_scripts(lang)[0] == 1;
+    // (і and ј are letters of a few alphabets only: I in Avar магIарул is a palochka)
+    let known = |c: char| match c {
+        // (in Russian the і of the old spelling)
+        'i' => matches!(lang, Lang::Uk | Lang::Be | Lang::Kk | Lang::Ru),
+        'I' => matches!(lang, Lang::Uk | Lang::Be | Lang::Kk),
+        'j' | 'J' => matches!(lang, Lang::Sr | Lang::Mk),
+        _ => true,
+    };
+    let to = |w: &str, from: &str, into: &str, id: u8| -> Option<String> {
+        let part = |c: char| crate::script_id(c) == id && c.is_alphabetic();
+        // PCшный: an acronym with an ending
+        let first: Vec<char> = w.chars().filter(|&c| part(c)).collect();
+        if first.len() > 1 && first.iter().all(|c| c.is_uppercase()) && w.chars().any(char::is_lowercase) {
+            return None;
+        }
+        w.nfd().map(|c| if part(c) { from.chars().position(|x| x == c && (!own || known(c))).and_then(|k| into.chars().nth(k)) } else { Some(c) }).collect::<Option<String>>().map(|s| s.nfc().collect())
+    };
+    let mut out = String::with_capacity(text.len() + 8);
+    let mut changed = false;
+    for w in text.split_inclusive(|c: char| !c.is_alphabetic() && !is_script_mark(c) && !crate::text::is_mark(c)) {
+        let of = |id: u8| w.chars().filter(|&c| c.is_alphabetic() && crate::script_id(c) == id).count();
+        let new = if of(0) > 0 && of(1) > 0 {
+            let (cyr, lat) = (|| to(w, LATIN, CYRILLIC, 0), || to(w, CYRILLIC, LATIN, 1));
+            if own { cyr() } else { lat().or_else(|| cyr().filter(|_| of(1) > of(0))) }
+        } else {
+            None
+        };
+        changed |= new.is_some();
+        out.push_str(new.as_deref().unwrap_or(w));
+    }
+    changed.then_some(out)
 }
 
 // ---------------------------------------------------------------- HTML
@@ -789,6 +841,17 @@ mod tests {
         assert_eq!(p(&format!("a <img src=\"data:image/png;base64,{}\"> b", "Qk0=".repeat(5000)), Lang::En), "a  b");
         // one layer: what an entity stands for is text
         assert_eq!(p("&lt;b&gt;", Lang::En), "<b>");
+    }
+
+    #[test]
+    fn letters_of_the_wrong_alphabet() {
+        // (Latin c, o, i, ï in Cyrillic words, a Cyrillic а in a Latin one)
+        assert_eq!(p("cон мoлоко Moсква", Lang::Ru), "сон молоко Москва");
+        assert_eq!(p("кiт, Украïна", Lang::Uk), "кіт, Україна");
+        assert_eq!(p("a c\u{430}t", Lang::En), "a cat");
+        for t in ["PCшный iPhoneом", "магIарул", "CO и HTML", "да, no"] {
+            assert_eq!(p(t, Lang::Ru), t);
+        }
     }
 
     #[test]

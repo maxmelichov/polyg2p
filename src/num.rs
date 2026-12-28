@@ -251,8 +251,10 @@ pub(crate) fn expand_before(tok: &str, lang: Lang, prev: &str, next: &str, count
         out.extend(d);
         return;
     }
-    if lang == Lang::En && matches!(tok, "911" | "411" | "311" | "999") {
-        // emergency and service numbers are spoken digit by digit
+    if lang == Lang::En && matches!(tok, "911" | "411" | "311" | "999")
+        && (tok == "911" || matches!(prev.to_lowercase().as_str(), "call" | "called" | "calling" | "calls" | "dial" | "dialed" | "dialled" | "dialing" | "dialling" | "ring" | "rang" | "phone" | "phoned") || matches!(next.to_lowercase().as_str(), "call" | "calls" | "operator" | "operators"))
+    {
+        // emergency and service numbers are spoken digit by digit; 999 dollars is a number
         for d in tok.chars() {
             out.extend(cardinal(d as u128 - '0' as u128, lang));
         }
@@ -1101,7 +1103,8 @@ fn it_below_1000(g: u32) -> String {
         if h > 0 && (r / 10 == 8) {
             s.pop(); // cent'ottanta
         }
-        s.push_str(&tail);
+        // centotré, like ventitré
+        s.push_str(if tail == "tre" && h > 0 { "tré" } else { &tail });
     }
     s
 }

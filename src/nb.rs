@@ -287,6 +287,10 @@ pub fn cardinal(n: u128) -> Vec<String> {
         if g > 0 {
             if g > 1 {
                 below_1000(g, &mut out);
+                // tjueett tusen, hundre og ett tusen: tusen is a neuter
+                if let Some(w) = out.last_mut().filter(|w| div == 1_000 && g % 10 == 1 && g % 100 != 11 && w.ends_with("en")) {
+                    w.replace_range(w.len() - 1.., "tt");
+                }
             } else if div > 1_000 {
                 out.push("en".into());
             }
@@ -359,6 +363,7 @@ mod tests {
         assert_eq!(c(21), "tjueen");
         assert_eq!(c(117), "hundre og sytten");
         assert_eq!(c(2003), "to tusen og tre");
+        assert_eq!((c(21_000), c(101_000), c(11_000), c(21_000_000)), ("tjueett tusen".into(), "hundre og ett tusen".into(), "elleve tusen".into(), "tjueen millioner".into()));
         assert_eq!(c(2350), "to tusen tre hundre og femti");
         assert_eq!(c(1_000_001), "en million og en");
         assert_eq!(c(3_000_000_000), "tre milliarder");

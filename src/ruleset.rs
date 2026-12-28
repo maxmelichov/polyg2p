@@ -2513,7 +2513,7 @@ mod tests {
             ("11 km", "ħdˈaːʃɪl kɪlˈɔːmɛtru"),
             ("105 km", "mˈiːja u ħˈamɛs kɪlˈɔːmɛtrɪ"),
             ("300 km", "tlˈɪːt mˈɪt kɪlˈɔːmɛtru"),
-            ("1,500 m", "ˈɛlf ħˈamɛs mˈɪt mˈɛːtru"),
+            ("1,500 m", "ˈɛlf u ħˈamɛs mˈɪt mˈɛːtru"),
             ("350 m", "tlˈɪːt mˈiːja u ħamsˈiːn mˈɛːtru"),
             ("300", "tlˈɪːt mˈiːja"),
             ("007 m", "zˈɛrɔ zˈɛrɔ sˈɛba mˈɛːtrɪ"),

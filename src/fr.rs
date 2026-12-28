@@ -2163,7 +2163,7 @@ pub fn join(outs: &mut [Out]) {
         let next_cons = !phrase_final && !next_ph.is_empty() && !next_vowel;
         // function words get their stress back at the end of a phrase
         if phrase_final && unstressed().contains(src.as_str()) && !never_stressed().contains(src.as_str()) {
-            let bare: String = outs[k].ph.chars().filter(|&c| c != 'ˌ').collect();
+            let bare: String = outs[k].ph.chars().filter(|&c| !matches!(c, 'ˌ' | 'ˈ')).collect();
             outs[k].ph = apply_stress(&bare, Stress::Primary);
         }
         // number and quantifier sandhi
@@ -2232,7 +2232,8 @@ pub fn join(outs: &mut [Out]) {
             }
         }
         if next_vowel && !outs[k].ph.is_empty() {
-            if let Some(cons) = liaison(&src) {
+            // (cent un, cent onze: no link)
+            if let Some(cons) = liaison(&src).filter(|_| src != "cent" || !matches!(next_src.as_str(), "un" | "une" | "onze")) {
                 if !(src == "et") && !next_src.starts_with("et") || next_src.len() > 2 {
                     if !outs[k].ph.ends_with(cons) {
                         outs[k].ph.push_str(cons);

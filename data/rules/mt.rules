@@ -282,10 +282,44 @@ il l iċ id in ir is it ix iż iz lil bil fil mill sal mal tal għal għall bħa
 
 %u
 1: u =%n=
-100: =%n=
+100: u =%n=
+101: =%n=
+200: u =%n=
+201: =%n=
+300: u =%n=
+301: =%n=
+400: u =%n=
+401: =%n=
+500: u =%n=
+501: =%n=
+600: u =%n=
+601: =%n=
+700: u =%n=
+701: =%n=
+800: u =%n=
+801: =%n=
+900: u =%n=
+901: =%n=
 %mu
 1: u =%m=
-100: =%m=
+100: u =%m=
+101: =%m=
+200: u =%m=
+201: =%m=
+300: u =%m=
+301: =%m=
+400: u =%m=
+401: =%m=
+500: u =%m=
+501: =%m=
+600: u =%m=
+601: =%m=
+700: u =%m=
+701: =%m=
+800: u =%m=
+801: =%m=
+900: u =%m=
+901: =%m=
 // before a unit: mitt metru, ħames kilometri, ħdax-il kilometru
 %counted
 0: =%m=

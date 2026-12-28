@@ -1061,6 +1061,10 @@ impl Italian {
         if lw.is_empty() {
             return String::new();
         }
+        // ventitre, centotre, typed without the accent
+        if let Some(h) = lw.strip_suffix("tre").filter(|h| h.ends_with("cento") || matches!(*h, "venti" | "trenta" | "quaranta" | "cinquanta" | "sessanta" | "settanta" | "ottanta" | "novanta")) {
+            return self.word(&format!("{h}tré"));
+        }
         if !w.contains('\'') {
             if let Some((_, p)) = LOAN.iter().find(|(k, _)| *k == lw) {
                 return p.to_string();

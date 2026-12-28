@@ -1,11 +1,29 @@
 //! build_lex in.tsv out.lex — TSV of `word<TAB>value[<TAB>value...]`; values are
 //! stored tab-joined (the first is the default pronunciation).
+//! build_lex --fix FIX.tsv NAME in.lex out.lex — a packed list with the lines of NAME in FIX.tsv
+//! (`NAME<TAB>word<TAB>value`, `-` takes the word out) applied.
 use std::io::{BufRead, BufReader, BufWriter};
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    if a.len() == 6 && a[1] == "--fix" {
+        let mut words: std::collections::BTreeMap<String, String> = polyg2p::lexicon::Lexicon::open(a[4].as_ref()).expect("open list").entries().into_iter().collect();
+        let mut n = 0;
+        for l in std::fs::read_to_string(&a[2]).expect("open fixes").lines() {
+            let mut f = l.splitn(3, '\t');
+            if let (Some(name), Some(w), Some(v)) = (f.next(), f.next(), f.next()) {
+                if name == a[3] {
+                    if v == "-" { words.remove(w) } else { words.insert(w.to_string(), v.to_string()) };
+                    n += 1;
+                }
+            }
+        }
+        polyg2p::lexicon::build(words.into_iter().collect(), BufWriter::new(std::fs::File::create(&a[5]).expect("create output"))).expect("build");
+        eprintln!("{n} fixes -> {}", a[5]);
+        return;
+    }
     if a.len() != 3 {
-        eprintln!("usage: build_lex in.tsv out.lex");
+        eprintln!("usage: build_lex in.tsv out.lex | build_lex --fix FIX.tsv NAME in.lex out.lex");
         std::process::exit(2);
     }
     let f = BufReader::new(std::fs::File::open(&a[1]).expect("open input"));

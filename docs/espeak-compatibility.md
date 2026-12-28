@@ -65,18 +65,18 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Malay | `ms` | 5.1 | 17.5 | 23.6 | known differences | o → u, e → i, ə → a, ɾ → ∅, e → ɛ |  |
 | English (UK) | `en-gb` | 6.1 | 17.1 | 23.3 | known differences | a → æ, ɐ → ə, ɒ → ə, i → ɪ, ɪ → i | æ |
 | Hindi | `hi` | 6.4 | 4.1 | 23.5 | known differences | ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k | ɽ |
-| Finnish | `fi` | 6.7 | 33.6 | 39.5 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
+| Finnish | `fi` | 6.7 | 33.6 | 39.4 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
 | Western Armenian | `hyw` | 7.7 | 47.8 | 56.5 | known differences | n → ∅, ə → ∅, eː → e, iː → ∅, m → ∅ | ʏ |
 | Bulgarian | `bg` | 7.8 | 5.5 | 12.8 | known differences | iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə | ŋ |
 | Slovak | `sk` | 8.0 | 14.2 | 21.7 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
 | Azerbaijani | `az` | 8.1 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
-| Kazakh | `kk` | 8.1 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
 | Ukrainian | `uk` | 8.2 | 3.5 | 21.4 | known differences | s → sʲ, f → β, s → ∅, j → sʲ, d → dʲ |  |
+| Kazakh | `kk` | 8.2 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
 | Swedish | `sv` | 8.8 | 10.2 | 19.4 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
 | Portuguese (Portugal) | `pt-pt` | 10.1 | 0.9 | 7.0 | known differences | ɹ → ɾ, ə → ∅, e → ɨ, w → ʊ, u → o |  |
 | Vietnamese | `vi` | 10.5 | 5.3 | 5.3 | known differences | ∅ → 1, ∅ → 7, ∅ → aː, ∅ → i, ə → 1 |  |
 | Afrikaans | `af` | 11.0 | 6.2 | 17.4 | known differences | ɪ → i, ɛ → ə, ʊ → u, ə → œ, ø → œ |  |
-| Persian | `fa` | 11.8 | 0.2 | 6.0 | known differences | eː → e, ∅ → e, uː → u, 1 → ɢ, q → ∅ | ŋ ɢ |
+| Persian | `fa` | 11.8 | 0.3 | 6.2 | known differences | eː → e, ∅ → e, uː → u, 1 → ɢ, q → ∅ | ŋ ɢ |
 | Latvian | `lv` | 13.3 | 5.0 | 7.5 | known differences | ʋ → v, e → ɛ, t͡s → s, e → æ, ∅ → t | v w x ɛ |
 | Bengali | `bn` | 13.9 | 2.3 | 8.8 | known differences | ɔ → ∅, ɔ → o, i → j, ʒ → ɟ, ∅ → o | ɽ |
 | Korean | `ko` | 15.2 | 1.3 | 1.9 | another transcription | q → ɡ, ɡ → k, t → t͈, s → s͈, d → t | ◌͈ |
