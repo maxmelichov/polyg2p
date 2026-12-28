@@ -576,6 +576,22 @@ fn a_typed_stress_mark_is_read() {
     }
 }
 
+/// What sets a language apart from the relative whose file it starts from.
+#[test]
+fn languages_that_start_from_a_relative() {
+    for (code, relative, word, want) in [
+        ("bcc", "bgn", "fotbál", "potbˈaːl"),
+        ("bcc", "bgn", "khomár", "homˈaːɾ"),
+        ("bcc", "bgn", "bálegh", "baːlˈeɡ"),
+        ("aly", "aer", "iylkwa", "iːlkʷˈa"),
+        ("pwr", "raj", "दूध", "dʊd"),
+    ] {
+        assert_eq!(p(code, word), want, "{code} {word}");
+        assert_ne!(p(relative, word), want, "{relative} {word}");
+    }
+    assert_eq!(p("aly", "ilkwa"), "ilkʷˈa");
+}
+
 /// ” after a Nganasan letter is a glottal stop, but not where it closes a quoted word.
 #[test]
 fn nganasan_closing_quote() {
