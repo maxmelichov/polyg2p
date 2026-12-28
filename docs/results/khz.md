@@ -10,4 +10,4 @@ Source: English Wikipedia "Keapara language" (phonemes of the Kalo dialect). No 
 
 * The sounds are those of one dialect, Kalo; the dialect of the texts is not established.
 * Kalo has the uvular q and qʷ, for which the texts have no letter; `k kw` are read k kʷ.
-* Digits are read in English (our choice, no source for the language says so): Numeralbank has 1 to 100, 200 and 1000, but no zero and no compound above 100.
+* Numbers have words of the language where the source has them: 1 to 20, the tens, 100, 200 and 1000. All others, zero too, are read in Tok Pisin (our choice, no source for the language says so).

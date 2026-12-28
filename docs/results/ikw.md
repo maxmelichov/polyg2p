@@ -9,7 +9,7 @@ Wikipedia in French "Ikwere" (nasal vowels with examples, tone marks).
 
 ## Known gaps
 
-* Digits are read in English (our choice, no source for the language says so): Numeralbank has 1 to 199, 200, 1000 and 2000, but no zero and nothing between 201 and 999.
+* Numbers have words of the language where the source has them: 1 to 119, 200, 1000 and 2000 (31 to 119 beside the tens are put together like 21 to 30). All others, zero too, are read in English (our choice, no source for the language says so).
 * Tone is shown only where it is written.
 * The dialects differ (24 of them); the spelling follows those of Obio and Alụu.
 * Vowels after m, n, ny, nw are also nasal in speech (French Wikipedia); that is not shown.

@@ -8,8 +8,10 @@ const N: usize = 50_000;
 
 /// Does the time of `read` grow faster than the text? Seconds alone say little: a build without optimisation or a busy machine takes
 /// many times longer. Four times the text takes four times as long, or sixteen times where a scan stands inside a loop.
-fn squares(long: f64, mut quarter: impl FnMut() -> f64) -> bool {
-    !cfg!(debug_assertions) && long > 0.2 && long > 8.0 * (0..3).map(|_| quarter()).fold(0.0, f64::max)
+/// `first` is a time already taken, `read` reads a new text of a length; the least of a few times counts, for a busy machine only adds to them.
+fn squares(first: f64, n: usize, mut read: impl FnMut(usize) -> f64) -> bool {
+    let mut least = |n: usize| (0..4).map(|_| read(n)).fold(f64::MAX, f64::min);
+    !cfg!(debug_assertions) && first > 0.2 && least(n) > 8.0 * least(n / 4)
 }
 
 fn seconds(read: impl Fn() -> String) -> f64 {
@@ -44,8 +46,7 @@ fn time_is_linear_in_many_short_pieces() {
                 seconds(|| polyg2p::text_pass(&t, l) + &g.phonemize(&t, l))
             };
             let s = read(n);
-            // (twice: the first time may have loaded a table)
-            if squares(s, || read(n / 4)) && squares(read(n), || read(n / 4)) {
+            if squares(s, n, read) {
                 slow.push(format!("{code} {before}{piece}…: {s:.2} s"));
             }
         }
@@ -148,12 +149,12 @@ fn time_is_linear_in_the_length_of_a_token() {
             if all && s > 0.1 {
                 eprintln!("{} {what} {s:.2}", l.code());
             }
-            // (another text than the first quarter, whose words are remembered)
-            let quarter = || {
-                let part: String = t.chars().skip(1 + next() % 100).take(n / 4).collect();
+            // (another text than the first, whose words are remembered)
+            let part = |n: usize| {
+                let part: String = t.chars().cycle().skip(1 + next() % 100).take(n).collect();
                 seconds(|| g.phonemize(&part, l))
             };
-            if s > limit && squares(s, quarter) {
+            if s > limit && squares(s, n, part) {
                 slow.push(format!("{} {what}: {s:.2} s", l.code()));
             }
             let read = match what {

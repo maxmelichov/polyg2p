@@ -8,5 +8,5 @@ Source: English Wikipedia "Nyindrou language" (phonemes). No source pairs the le
 
 ## Known gaps
 
-* Digits are read in Tok Pisin (our choice, no source for the language says so): Numeralbank has 1 to 100, 200, 1000 and 2000, but no zero and no 300 to 900.
+* Numbers have words of the language where the source has them: 1 to 100, 200, 1000 and 2000 (31 to 99 are put together like 21 to 29). All others, zero too, are read in Tok Pisin (our choice, no source for the language says so).
 * The sound of the hyphen (ʔ) follows from the inventory, no source says it.

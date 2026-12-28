@@ -592,6 +592,24 @@ fn languages_that_start_from_a_relative() {
     assert_eq!(p("aly", "ilkwa"), "ilkʷˈa");
 }
 
+/// Number words up to where the source has them; the rest is lent as a whole.
+#[test]
+fn number_words_with_gaps() {
+    for (code, digits, words) in [
+        ("kck", "27", "makumi mabili ana tendeka"),
+        ("ikw", "30", "ọ́gwnụ́ nù ǹrí"),
+        ("ikw", "75", "ọ́gwnụ́ ẹ̀tọ́ nù ǹrí nù ìsnê"),
+        ("lid", "38", "tonoh ndro la-uh"),
+        ("alw", "26", "ለሞዲሚኔ ሌሁ"),
+        ("nal", "21", "sangaflu varauru ma zaxei"),
+        ("khz", "12", "gagalana luala"),
+        ("ife", "50", "maá lé nógóòdzì"),
+    ] {
+        assert_eq!(p(code, digits), p(code, words), "{code} {digits}");
+    }
+    assert_eq!((p("lid", "345"), p("khz", "21")), (p("tpi", "345"), p("tpi", "21")));
+}
+
 /// ” after a Nganasan letter is a glottal stop, but not where it closes a quoted word.
 #[test]
 fn nganasan_closing_quote() {

@@ -7,7 +7,7 @@
 // (the common value of the script; no source for Alaba gives it), with i for ɨ, which Alaba does not have. Where it is nothing is our own rule: at the end of a word, and between VC and CV.
 // አ, also missing, is ʔ as there; ኘ ɲ, ሐ ሠ ኸ ኀ h s h h, ጸ ፀ sʼ, ቨ v, in names and loans, are the common values of the script.
 // Not in the spelling: the pitch accent.
-// Numbers: the list has 1 to 29, the tens, 100, 200, 1000 and 2000, but not how 31 to 99 and the rest of a hundred are joined, and no zero: digits are read in Amharic (our choice, no source for the language says so).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Alaba.htm: 1 to 29, the tens, 100, 200, 1000 and 2000; written in the letters that give the sounds of the list, for 4 and 100 not those of the texts (ሾሎ, ጥብተ). Everything else, zero too, is read in Amharic (our choice, no source for the language says so).
 name = Alaba
 alias = halaba alaaba kabeena
 script = Ethi
@@ -278,3 +278,41 @@ I > i
 
 [stress]
 none
+
+[num]
+%card
+1: መቱ
+2: ለሙ
+3: ሰሱ
+4: ሾሉ
+5: ኦንቱ
+6: ሌሁ
+7: ለመለ
+8: ሂዜቱ
+9: ሆንሱ
+10: ቶንሱ
+11: ቶነ >>
+20: ለሞዲመ
+21: ለሞዲሚኔ >>
+30: ሰጁ
+31: =%none=
+40: ሸሂሉ
+41: =%none=
+50: ኦንተሁ
+51: =%none=
+60: ሌሀሁ
+61: =%none=
+70: ለመለሁ
+71: =%none=
+80: ሂዜተሁ
+81: =%none=
+90: ሆንሰሁ
+91: =%none=
+100: ጤቢተ
+101: =%none=
+200: ለሚ ጤቢተ
+201: =%none=
+1000: ኩሚተ
+1001: =%none=
+2000: ለሚ ኩሚተ
+2001: =%none=

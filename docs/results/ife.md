@@ -10,5 +10,4 @@ Sources: Peace Corps Togo, "Ife O.P.L. Workbook" (2010); French Wikipedia "Ifè 
 
 * `ts` is ts in some regions.
 * Words without any mark get no tone letter.
-* No numbers: the sources give 1 to 139 and a few round hundreds, not how the numbers from 140 on are put together.
-* Digits are read in French; this is our choice, no source for the language says so.
+* Numbers have words of the language where the source has them: 1 to 30, the tens to 100, 41 to 47, 61 to 67, 81 to 87, 200, 1000 and 2000. All others, zero too, are read in French (our choice, no source for the language says so).

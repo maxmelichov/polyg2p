@@ -4,7 +4,7 @@
 // After a vowel f p s k become β β z ɣ; the spelling shows it (a vaal, a xulau).
 // The texts write i for the glide j (iaa); so i before a vowel, at the beginning of a word or behind a vowel, is j; the letter j stands in names only, d͡ʒ.
 // aa is read long: the page writes it (faal, naan) without a word on it. The glottal stop of the inventory has no letter in the texts. No stress is described.
-// Numbers: the pages have 1 to 100 and 200, but no zero, nothing between 101 and 199 and no 1000: digits are read in Tok Pisin (our choice, no source for the language says so).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nalik.htm: 1 to 30, the tens, 100 and 200; 31 to 99 are put together like 21 to 29; zanaflu in the list is zangaflu here, as in its note (zaŋaaflu), urul in 12 and kavimit in 15 are uru and kavitmit. Everything else, zero too, is read in Tok Pisin (our choice, no source for the language says so).
 name = Nalik
 alias = nal-pg
 script = Latn
@@ -54,3 +54,31 @@ i > j / #_{V} | {V}_{V}
 
 [stress]
 none
+
+[num]
+%card
+1: azaxe
+2: uru
+3: orol
+4: orolavaat
+5: kavitmit
+6: kaviziksaxei
+7: kavizikuru
+8: kaviziktal
+9: kavizikfaat
+10: sangaflu[ ma >%r>]
+20: sangaflu varauru[ ma >%r>]
+30: sangaflu varaorol[ ma >%r>]
+40: sangaflu varalavaat[ ma >%r>]
+50: ka zangaflu vavitmit[ ma >%r>]
+60: ka zangaflu vavizikisaxei[ ma >%r>]
+70: ka zangaflu vavizikuru[ ma >%r>]
+80: ka zangaflu vaviziktal[ ma >%r>]
+90: ka zangaflu vavikafaat[ ma >%r>]
+100: ka zangaflu vara zuai
+101: =%none=
+200: ka zangaflu vara zuai uru
+201: =%none=
+%r
+1: zaxei
+2: =%card=

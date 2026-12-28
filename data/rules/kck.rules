@@ -8,8 +8,7 @@
 // The letters of the spelling of Zimbabwe that the table does not have are not described there: tj, as in TjiKalanga, is read t͡ʃ by the name of the language
 // (chi- in Botswana), dl bh dh are read letter by letter.
 // Tone is not written; a mark is read (á ˥, à ˩).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kalanga.htm has 1 to 100, 200 and 1000 in IPA, but no zero, nothing on how a hundred is
-// joined to the rest and no 2000: digits are read in English (our choice, no source for the language says so).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kalanga.htm: 1 to 30, the tens, 100, 200 and 1000 (the second of three words); 31 to 99 are put together like 21 to 29; in the letters of the spelling, without ku- and tone. Everything else, zero too, is read in English (our choice, no source for the language says so).
 name = Kalanga
 alias = ikalanga tjikalanga
 script = Latn
@@ -103,3 +102,30 @@ m > m̩ / #_(p|t|s|z|l|k|n|m|f|v|r|h|d|g|j|c)
 
 [stress]
 none
+
+[num]
+%card
+1: ngʼompela
+2: bili
+3: tatu
+4: nna
+5: shanu
+6: tathatu
+7: tendeka
+8: janakadzi
+9: janalume
+10: gumi[ ne >>]
+20: makumi mabili[ ana >>]
+30: makumi matatu[ ana >>]
+40: makumi manna[ ana >>]
+50: makumi mashanu[ ana >>]
+60: makumi matathatu[ ana >>]
+70: makumi matendeka[ ana >>]
+80: makumi majanakadzi[ ana >>]
+90: makumi majanalume[ ana >>]
+100: gulu
+101: =%none=
+200: makulu mabili
+201: =%none=
+1000: chigidi
+1001: =%none=

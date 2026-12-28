@@ -2,7 +2,7 @@
 // Source: https://en.wikipedia.org/wiki/Nyindrou_language, read 2026-12-23: the phonemes. The letters of the published texts match them one to one: mw bw pw gw are labialised, ny ɲ,
 // ndr the prenasalised ndɾ, j d͡ʑ, y j, r ɾ, h h, a ɑ, the hyphen between vowels ʔ (la-uh "two", spelled so in Numeralbank too; ʔ is our reading). No page has a table of letters.
 // No stress is described.
-// Numbers: Numeralbank has 1 to 100, 200, 1000 and 2000, but no zero, no 300 to 900 and nothing on how a hundred is joined to the rest: digits are read in Tok Pisin (our choice, no source for the language says so).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nyindrou.htm: 1 to 29, the tens, 100, 200, 1000 and 2000; 31 to 99 are put together like 21 to 29; 19, printed like 29 there, is ten and nine here; 20 is luŋui there, and the spelling has no letter for ŋ alone. Everything else, zero too, is read in Tok Pisin (our choice, no source for the language says so).
 name = Nyindrou
 alias = lindrou nyindrou
 script = Latn
@@ -53,3 +53,33 @@ z > z
 
 [stress]
 none
+
+[num]
+%card
+1: ari
+2: la-uh
+3: taloh
+4: hahuw
+5: limeh
+6: onoh
+7: ndro taloh
+8: ndro la-uh
+9: ndro ari
+10: ronoh[ >>]
+20: lungui
+21: lunoh >>
+30: tonoh[ >>]
+40: hanoh[ >>]
+50: lomonoh[ >>]
+60: ndro hanoh[ >>]
+70: ndro tonoh[ >>]
+80: ndro lunoh[ >>]
+90: ndro ronoh[ >>]
+100: rinek
+101: =%none=
+200: lunek
+201: =%none=
+1000: rawa
+1001: =%none=
+2000: luwa
+2001: =%none=
