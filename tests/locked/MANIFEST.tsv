@@ -121,3 +121,5 @@ f4765168f8c7234204bbc3ed43cdee989eb78a7450d87a934c1e4cadbccded7f	tests/hetero_fi
 78e4f6ae546cbec6601776633e201c55b2b4f2b2d941e0b42021e11a3757f11b	tests/left_alone.tsv	unit	2026-12-25	more sentences: eras, short forms, second alphabets, Roman numerals, own scripts
 068badae87a8f07d32d91030ce3fe74d5b4893e8acb6aa22e529045b213f96a8	tests/left_alone.tsv	unit	2026-12-25	Egyptian زى is zayy
 2eb97348c25270c89207a22f1827ee3316bc3f11d84c0df2f1fe28eddda1cebe	tests/left_alone.tsv	unit	2026-12-25	Arabic verb reading corrected
+4182178d8d64ff5308d7761e1f7a250a332bb8cade4ac336f7c9be8476ece9a9	tests/left_alone.tsv	unit	2026-12-25	vor in left_alone.tsv is read long (Duden)
+b24962d8a37cc6a0a41e0169a00e75bf6489102c08643dc5d9c414cb9ab9f8f0	tests/left_alone.tsv	unit	2026-12-25	vor in left_alone.tsv is read long (Duden), eventuálne soft

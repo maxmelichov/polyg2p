@@ -49,7 +49,7 @@ fn abbreviations_sv_cs() {
     assert_eq!(p("cs", "Tzv. nové věci."), p("cs", "Takzvaný nové věci."));
     assert_eq!(p("cs", "Koupil chleba, mléko atd. Pak šel."), p("cs", "Koupil chleba, mléko a tak dále. Pak šel."));
     assert!(p("sv", "Tom är här.").starts_with("tˈɔm "));
-    assert!(p("sv", "en tom flaska").contains("tˈuːm"));
+    assert!(p("sv", "en tom flaska").contains("tˈʊm"));
 }
 
 /// Turkish -ca/-ce takes no stress, -ınca/-ince stresses its own first vowel; stems that merely end in them keep final stress.

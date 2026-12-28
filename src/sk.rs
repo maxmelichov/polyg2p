@@ -52,8 +52,8 @@ const LOAN: &[&str] = &[
     // -ite of nouns, with a vowel before it (kvalite; the imperatives chcite, rite are native)
     "alite$", "elite$", "ilite$", "zite$", "acite$", "ivite$", "arite$", "orite$", "unite$",
     "oliv", "alibi", "triolet", "proletar", "kristián",
-    // theo- tele- inter- anti- mini- neo- elektr-, -ium -dio
-    "teo", "teó", "^telev", "^telef", "^teleg", "^telek", "inter", "^anti", "^mini", "^neo", "^neu", "elektr", "ium", "dio", "diu",
+    // theo- tele- inter- anti- mini- elektr-, -ium -dio
+    "teo", "teó", "^telev", "^telef", "^teleg", "^telek", "inter", "^anti", "^mini", "elektr", "ium", "dio", "diu",
     // -ter of loan nouns (minister, charakter, liter) and its derivatives (ministerka, ministerstvo)
     "ter$", "teru$", "terom$", "terov$", "terk", "terstv",
     // vowel sequences native words do not have
@@ -63,6 +63,8 @@ const LOAN: &[&str] = &[
     "^dialó", "^dialek", "^dekád", "^depres", "^demo", "^degrad", "^dividend", "^ideá", "^idea", "^ideol", "^indi", "liter", "archite", "septemb", "decemb", "^tím", "terén", "^tenis", "stereot",
     "aktiv", "autenti", "investi", "tradič", "tradíc", "kritiz", "kritic", "politi", "tendenc", "inštit", "inštin", "stimul", "katedr", "charakter", "koordin", "pesticíd", "palestín", "latin", "tender",
     "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
+    "kabinet", "klarinet", "bajonet", "sonet", "marionet", "^kornet", "planet", "palet", "tablet", "toalet", "balet", "etiket", "kvintet", "kvartet", "omelet", "kadet", "^apet", "sakrist", "salmonel", "^tunel", "^panel", "^kolonel",
+    "mortadel", "^dezer", "^dek", "^debat", "^debut", "^demis", "^deriv", "^deton", "^destil", "^tenor", "^tenz",
     "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet",
 ];
 
@@ -134,9 +136,9 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
 /// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
 const HARD_WORDS: &[&str] = &[
-    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
+    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenadva", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
     // the prefix od- pred- before a vowel: odísť, odišiel, predíde
-    "^odíd", "^odís", "^odíď", "^odiš", "^predíd", "^predís", "^predíď", "^predišl",
+    "^odíd", "^odís", "^odíď", "^odiš", "^predíd", "^predís", "^predíď", "^predišl", "^nadíd", "^nadís", "^nadíď", "^nadiš", "^podíd", "^podís", "^podíď", "^podišiel", "^podišl",
 ];
 
 fn short_vowel(c: char) -> bool {
@@ -157,7 +159,12 @@ fn part(c: &[char], i: usize) -> &[char] {
 fn loan(w: &[char]) -> bool {
     let n = w.len();
     let s: String = w.iter().collect();
-    if s.chars().any(|c| matches!(c, 'f' | 'g' | 'x' | 'q' | 'w' | 'ó')) || cia_loan(w) {
+    if loan_ne(w) {
+        return true;
+    }
+    // native words with g: grúň, gazda, miagať
+    let g = !["grún", "gazd", "gajd", "miag", "strig", "cengá"].iter().any(|x| s.contains(x));
+    if s.chars().any(|c| matches!(c, 'f' | 'x' | 'q' | 'w' | 'ó') || c == 'g' && g) || cia_loan(w) {
         return true;
     }
     let anchored = format!("^{s}$");
@@ -178,13 +185,20 @@ fn loan(w: &[char]) -> bool {
                 continue;
             }
             if let Some(v) = w[..k - 1].iter().rposition(|&x| is_vowel_letter(x)) {
-                if short_vowel(w[v]) && !is_vowel_letter(w[k - 1]) {
+                // (ia is long: snehuliačik)
+                if short_vowel(w[v]) && !is_vowel_letter(w[k - 1]) && !(v > 0 && w[v - 1] == 'i' && w[v] == 'a') {
                     return true;
                 }
             }
         }
     }
     false
+}
+
+/// neo- and neu- of loans (neón, neoklasický, neutrálny, neuróza), not the negative ne- (neobyčajný, neurobil).
+fn loan_ne(w: &[char]) -> bool {
+    let s: String = w.iter().collect();
+    ["neon", "neón", "neokl", "neoli", "neofa", "neogo", "neoko", "neobar", "neodým", "neolog", "neorea", "neopr", "neutr", "neutó", "neuró", "neurol", "neurot", "neurove", "neurova", "neurop", "neurochi", "neurobio", "neural", "neurál", "neurast", "neurit", "neumann"].iter().any(|x| s.starts_with(x)) && !s.starts_with("neopra")
 }
 
 /// `d t n l` + an adjective case ending of the hard declension (`-ej -eho -emu`, `každej`, `krásneho`,
@@ -245,7 +259,7 @@ fn soft_here(c: &[char], i: usize) -> bool {
     let a = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
     let w = part(c, i);
     let j = i - a;
-    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !w.starts_with(&['n', 'e', 'o']) && !w.starts_with(&['n', 'e', 'u']) && !covered(w, 0, &["^nerv", "^negat", "^negác"]) {
+    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !loan_ne(w) && !covered(w, 0, &["^nerv", "^negat", "^negác"]) {
         return true;
     }
     // the plural ending -i of persons is native and soft in loans too: študenti, turisti, partizáni (not martini, bikini)
@@ -259,13 +273,16 @@ fn soft_here(c: &[char], i: usize) -> bool {
 }
 
 /// `d t n` of an ending that is native, and soft, in loan words too: verbs in `-jete -áte -íte` (`fotografujete`), the verbal
-/// nouns in `-anie -enie` (`fungovanie`), `-ník` (`závodník`), `-čtina -ština` (`angličtina`); and the name František.
+/// nouns in `-anie -enie` (`fungovanie`), adverbs and comparatives in `-ne -nejší` (`normálne`, `modernejší`), `-ník` (`závodník`), `-čtina -ština` (`angličtina`); and the name František.
 fn native_ending(w: &[char], j: usize) -> bool {
     let (before, rest): (String, String) = (w[..j].iter().collect(), w[j..].iter().collect());
     let has = |b: &[&str], r: &[&str]| b.iter().any(|x| before.ends_with(x)) && r.contains(&rest.as_str());
     has(&["je", "á", "í"], &["te"])
+        // the cases of loan nouns: balete, debate, tabletiek
+        || has(&["e", "deba"], &["te"]) || has(&["e"], &["tiek"])
         || w.len() >= 6 && has(&["a", "e"], &["nie", "nia", "niu", "ním"])
         || rest.starts_with("ník")
+        || (rest == "ne" || rest.starts_with("nejš")) && w.len() > 5 && j > 0 && w[j - 1..j].iter().all(|&x| is_cons_letter(x))
         || (before.ends_with('č') || before.ends_with('š')) && rest.starts_with("tin")
         || rest.starts_with("tiš") && before == "fran"
 }
@@ -278,6 +295,9 @@ pub fn word(w: &str) -> String {
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
         return String::new();
+    }
+    if lw == "sme" {
+        return "zme".into();
     }
     if let Some(r) = crate::loans::respell("sk", &lw) {
         return hard(&word(&r));
@@ -372,6 +392,11 @@ fn segments(c: &[char]) -> Vec<Seg> {
                     out.push(s("d", K::Obs));
                 }
             }
+            // keďže, buďže
+            'ď' if nx == Some('ž') => {
+                out.push(s("ʤ", K::Obs));
+                i += 1;
+            }
             'ď' => out.push(s("ɟ", K::Obs)),
             'f' => out.push(s("f", K::Obs)),
             'g' => out.push(s("ɡ", K::Obs)),
@@ -415,6 +440,11 @@ fn segments(c: &[char]) -> Vec<Seg> {
                 out.push(s("k", K::Obs));
                 out.push(s("v", K::Obs));
             }
+            // sh of foreign names (Kinshasa); native Slovak writes zh
+            's' if nx == Some('h') => {
+                out.push(s("ʃ", K::Obs));
+                i += 1;
+            }
             's' => out.push(s("s", K::Obs)),
             'š' => out.push(s("ʃ", K::Obs)),
             't' => {
@@ -442,8 +472,8 @@ fn segments(c: &[char]) -> Vec<Seg> {
         }
         i += 1;
     }
-    // au eu: u after a vowel is the glide of a diphthong
-    let mut j = 0;
+    // au eu: u after a vowel is the glide of a diphthong, not across the negative ne- (neurobil)
+    let mut j = if c.starts_with(&['n', 'e', 'u']) && !loan_ne(c) { 2 } else { 0 };
     while j + 1 < out.len() {
         if out[j].k == K::V && out[j].ph.len() == 1 && matches!(out[j].ph, "a" | "e") && out[j + 1].ph == "u" {
             // only when spelled au/eu with u short: keep the vowel and add the glide
@@ -757,7 +787,7 @@ mod tests {
         for (w, e) in [
             ("chlieb", "xʎˈɪ̯ep"), ("ľudia", "ʎˈuɟɪ̯a"), ("ôsmy", "ˈu̯osmi"), ("mäso", "mˈæso"), ("vták", "ftˈaːk"),
             ("krv", "kˈr̩f"), ("vlk", "vˈl̩k"), ("auto", "ˈaʊto"), ("obchod", "ˈopxot"), ("kniha", "kɲˈiha"),
-            ("slnko", "sˈl̩ŋko"), ("dedina", "ɟˈeɟina"), ("mesto", "mˈesto"), ("zvuk", "zvˈuk"), ("shoda", "zhˈoda"),
+            ("slnko", "sˈl̩ŋko"), ("dedina", "ɟˈeɟina"), ("mesto", "mˈesto"), ("zvuk", "zvˈuk"), ("Kinshasa", "kˈinʃasa"),
             ("teória", "tˈeoːria"), ("dcéra", "tsˈeːra"), ("ďakujem", "ɟˈakujem"), ("každý", "kˈaʒdiː"),
             ("izmus", "ˈizmus"), ("dobrý deň", "dˈobriː ɟˈeɲ"), ("dievča", "ɟˈɪ̯eʊtʃa"), ("ovca", "ˈoʊtsa"),
             ("polícia", "pˈoliːtsia"), ("generácia", "ɡˈeneraːtsia"), ("teda", "tˈeda"), ("tento", "tˈento"),

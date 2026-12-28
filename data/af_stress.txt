@@ -1,6 +1,6 @@
 # The stressed syllable (from 0) of Afrikaans words that begin so; = the whole word only. Written by hand.
 0 daar= daarvan daarom daarvoor daarmee= daarna= daarop daarin daaruit= daarby= daartoe daaraan daaroor daardie psalm
-0 waarom waarvoor waarmee waarop waarvan waarna waarin waaruit waarby waaraan waaroor hiervan hierin hierop
+0 versie= versies= waarom waarvoor waarmee waarop waarvan waarna waarin waaruit waarby waaraan waaroor hiervan hierin hierop
 0 hiervoor hierna= hiermee= hieruit hieroor hieraan hierheen hierdie hierby= soveel media video radio risiko
 0 beide area olifant christen model= vaardig stilstaan bekie= studies= studie= kopie= opera= senior junior
 0 kamera= grondvat lidmaat lidmate weggaan blootstel nederland aankondig omgaan deelname deelneem deelgeneem jubel union=
@@ -17,7 +17,7 @@
 1 jyself homself haarself onsself julself myself hulself omself probleem= probleme alleen idee ervaar ervar
 1 erken karakter herinner herken herhaal herhal herstel hervorm herwin herbou herleef herlewing herskryf hersien
 1 herroep herenig onmiddel aanvaar aanbid aanbed natuur= pretoria byvoorbeeld indien= intussen inteendeel insluitend
-1 hoewel verby= sowel sodra omtrent omring omhels omskryf omhul omsingel omstreeks omwenteling omliggend omvat=
+1 hoewel veral= verby= sowel sodra omtrent omring omhels omskryf omhul omsingel omstreeks omwenteling omliggend omvat=
 1 omstandig geweld= europa normaal normale kontak kontrak= vriendin prinses oorwin oorleef oorlewe oorleed oorlede
 1 oortuig oorkom oortree oorheers oorweeg oorweg oorreed oordink oorval oorspoel oorboord oorweldig oorhandig oorskry
 1 oornag oorwel oortrok oorbodig ooreenkoms ooreenstem ooreengekom voorkom= voorkoming voorsien voorspel voorwaar= vooruit voortdurend

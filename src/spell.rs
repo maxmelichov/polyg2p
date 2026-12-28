@@ -92,7 +92,7 @@ fn names(lang: Lang) -> Option<&'static [&'static str; 26]> {
     }
 }
 
-const V: &str = "aeiouɛɔɪʊʏyø";
+const V: &str = "aeiouɛɔɪʊʏyøʌ";
 
 /// Is `w` an acronym to spell out? (all caps, 2–5 letters, not pronounceable as a word)
 pub fn is_acronym(w: &str) -> bool {
@@ -175,6 +175,9 @@ pub fn heading(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Option<S
     (out != text).then_some(out)
 }
 
+/// Dutch ones, also written in small letters (apk, cao).
+pub(crate) const NL_BY_LETTER: &[&str] = &["ADHD", "AOW", "APK", "CAO", "EEG", "EHBO", "ICT", "ROC", "VWO", "WAO", "WIA"];
+
 /// Acronyms that could be read as words but are said letter by letter, per language (the capitals SAD are no word, OMS is not `om`).
 /// de: Duden ([uːʔɛsˈʔaː], [aːʔoːˈkaː], [iːʔoːˈkaː]); fr: Wiktionnaire (OMS o.ɛm.ɛs, OCDE ɔ.se.de.ø, IRM i.ɛ.ʁɛm, USA y.ɛs.a ...); es: Fundéu
 /// (las ONG, /las oenejés/); pt: Wiktionary (OMS, Brazil), ONG in Portugal: Ciberdúvidas after the dictionary of the Academia das Ciências (the
@@ -199,6 +202,7 @@ fn said_by_letter(w: &str, lang: Lang) -> bool {
         Lang::It => &["OMS", "ONG"],
         Lang::Ca => &["ONG", "EUA"],
         Lang::Ro => &["OMS", "ONG", "IMM"],
+        Lang::Nl => NL_BY_LETTER,
         Lang::Cs | Lang::Da | Lang::Lb => &["USA"],
         // parties and unions of southern and eastern Africa that have a vowel; other capitals with a vowel are names and words (DAR ES SALAAM)
         l if matches!(l.code(), "af" | "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "umb") => &["ANC", "EFF", "IFP", "EAC", "IEC", "ICC"],

@@ -260,19 +260,21 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
     (out != text).then_some(out)
 }
 
+pub(crate) type Stems = &'static [(&'static str, &'static str)];
+
 /// Stems whose `e` readings the rules get wrong: one letter per written `e`
 /// of the key, `ə` or `e`. Sorted for binary search. Keys are what is left
 /// after stripping `-nya`, one suffix (`-kan -an -i`) and the derivational
 /// prefixes, so `kesehatan` finds `sehat`; keys starting with `=` match the
-/// whole word only (`=desak` is `dɛsak`).
-const E_TABLE: &[(&str, &str)] = &[
-    ("=belerang", "əe"), ("=desak", "e"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"),
+/// whole word only (`=teras` is `tɛras`).
+const E_TABLE: Stems = &[
+    ("=belerang", "əe"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"),
     ("=esai", "ə"), ("=gerai", "e"), ("=ke", "ə"), ("=kelewat", "əə"), ("=kemoterapi", "ee"), ("=kepri", "ə"),
-    ("=lebaran", "ə"), ("=lempar", "e"), ("=letak", "e"), ("=menetes", "eee"), ("=meneteskan", "eee"),
+    ("=lebaran", "ə"), ("=lempar", "e"), ("=menetes", "eee"), ("=meneteskan", "eee"),
     ("=menstruasi", "e"), ("=penembak", "əe"), ("=periode", "eə"), ("=perkemahan", "ee"), ("=se", "ə"),
     ("=sedimen", "ee"), ("=seismik", "e"), ("=sekertaris", "eə"), ("=sekretariat", "eə"), ("=sekretaris", "eə"),
     ("=selo", "e"), ("=senator", "e"), ("=senior", "e"), ("=sensasional", "e"), ("=sensitivitas", "e"),
-    ("=sentimen", "ee"), ("=sentimental", "ee"), ("=serang", "e"), ("=serap", "e"), ("=seret", "əə"),
+    ("=sentimen", "ee"), ("=sentimental", "ee"), ("=serang", "e"), ("=seret", "əə"),
     ("=sertifikat", "e"), ("=tembak", "e"), ("=tempel", "ee"), ("=tempelkan", "əə"), ("=terapi", "e"),
     ("=terapis", "e"), ("=teras", "e"), ("=terminator", "e"), ("=terminologi", "e"), ("=terorisme", "eə"),
     ("=tersier", "ee"), ("abetes", "eə"), ("ace", "ə"), ("agens", "e"), ("akadem", "e"), ("akreditas", "ə"),
@@ -305,14 +307,14 @@ const E_TABLE: &[(&str, &str)] = &[
     ("hebat", "e"), ("helikopter", "eə"), ("hendra", "e"), ("herbal", "e"), ("heroik", "e"), ("herpes", "ee"), ("hostel", "ə"),
     ("identik", "e"), ("imperial", "e"), ("implementas", "əe"), ("impotens", "e"), ("independen", "əeə"),
     ("indonesia", "e"), ("infanter", "ə"), ("instrumental", "e"), ("integral", "ə"), ("integras", "ə"),
-    ("internet", "eə"), ("intolerans", "e"), ("jahtera", "ə"), ("jateng", "ə"), ("jeli", "e"), ("jember", "əə"),
+    ("internet", "eə"), ("intolerans", "e"), ("isteri", "ə"), ("jahtera", "ə"), ("jateng", "ə"), ("jeli", "e"), ("jember", "əə"),
     ("jenazah", "ə"), ("jendela", "əe"), ("jenderal", "eə"), ("jenewa", "ee"), ("jengkel", "ee"), ("jerman", "e"),
     ("kalender", "eə"), ("kalteng", "ə"), ("kangen", "ə"), ("karaoke", "e"), ("karate", "e"), ("katedral", "ə"),
-    ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"), ("kerang", "e"),
+    ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"),
     ("keren", "əe"), ("keretapi", "əe"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
     ("kompatibel", "ə"), ("kompetens", "əe"), ("kompetis", "e"), ("kompetitif", "ə"), ("kompresor", "e"),
     ("konsentras", "e"), ("koroner", "e"), ("kristen", "ə"), ("kriteria", "e"), ("kudeta", "e"), ("kuel", "ə"),
-    ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebam", "e"), ("lebar", "e"), ("lebaran", "e"),
+    ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebar", "e"), ("lebaran", "e"),
     ("leceh", "əə"), ("legal", "e"), ("legalitas", "e"), ("legenda", "əe"), ("legendaris", "əe"), ("legiun", "e"),
     ("leher", "ee"), ("lelang", "e"), ("lele", "ee"), ("leleh", "ee"), ("lendang", "e"), ("lengah", "e"),
     ("lengket", "ee"), ("lensa", "e"), ("lentera", "əe"), ("lereng", "ee"), ("les", "ə"), ("lesi", "e"),
@@ -338,7 +340,7 @@ const E_TABLE: &[(&str, &str)] = &[
     ("petrokimia", "ə"), ("petrus", "ə"), ("peziarah", "ə"), ("pike", "ə"), ("piksel", "ə"), ("polimer", "e"),
     ("ponpes", "ə"), ("portabel", "ə"), ("pose", "ə"), ("preferens", "eəe"), ("prem", "ə"), ("premier", "ee"),
     ("presentas", "ee"), ("primer", "e"), ("problem", "e"), ("proses", "e"), ("proyektil", "ə"), ("puskesmas", "ə"),
-    ("ransel", "ə"), ("real", "e"), ("reda", "e"), ("region", "e"), ("regional", "e"), ("register", "eə"),
+    ("ransel", "ə"), ("real", "e"), ("region", "e"), ("regional", "e"), ("register", "eə"),
     ("regulator", "e"), ("reguler", "ee"), ("reka", "e"), ("rekening", "eə"), ("rekomendas", "ee"),
     ("rekonsilias", "e"), ("rekonstruks", "e"), ("rekrutmen", "eə"), ("reksa", "ə"), ("rela", "e"), ("relaksas", "e"),
     ("relas", "e"), ("relaw", "e"), ("relev", "eə"), ("reli", "e"), ("relokas", "e"), ("remeh", "ee"), ("remis", "e"),
@@ -346,15 +348,15 @@ const E_TABLE: &[(&str, &str)] = &[
     ("reserve", "əeə"), ("reses", "ee"), ("residen", "ee"), ("residu", "e"), ("resimen", "ee"), ("resistens", "ee"),
     ("resmi", "ə"), ("resume", "ee"), ("reta", "e"), ("retail", "e"), ("retina", "e"), ("retorika", "e"),
     ("revolusioner", "ee"), ("rezek", "əə"), ("rezeki", "əə"), ("ribet", "ə"), ("sampel", "ə"), ("sebelas", "əə"),
-    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selesa", "əe"), ("selsius", "e"), ("semak", "e"),
+    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selesa", "əe"), ("selsius", "e"),
     ("semarang", "ə"), ("semest", "əə"), ("sempet", "əə"), ("sendok", "e"), ("senegal", "ee"), ("sensas", "e"),
     ("sense", "ee"), ("sensei", "ee"), ("sensus", "e"), ("senter", "eə"), ("sentra", "e"), ("sentral", "e"),
-    ("september", "eeə"), ("sera", "e"), ("serah", "e"), ("serak", "e"), ("serbia", "e"), ("seri", "e"),
-    ("sero", "e"), ("serum", "e"), ("sesi", "e"), ("setan", "e"), ("simpel", "ə"), ("sinerg", "e"), ("singel", "ə"),
+    ("september", "eeə"), ("sera", "e"), ("serak", "e"), ("serbia", "e"), ("seri", "e"),
+    ("serius", "e"), ("sero", "e"), ("serum", "e"), ("sesi", "e"), ("setan", "e"), ("simpel", "ə"), ("sinerg", "e"), ("singel", "ə"),
     ("sintesis", "e"), ("spektakuler", "ee"), ("stempel", "eə"), ("strateg", "e"), ("subyek", "ə"), ("sukarela", "e"),
     ("sukarelaw", "e"), ("sulsel", "ə"), ("sumsel", "ə"), ("supervis", "ə"), ("suplemen", "əe"), ("suvenir", "ə"),
     ("swedia", "e"), ("tabel", "ə"), ("talenta", "e"), ("tangsel", "ə"), ("tante", "ə"), ("tarekat", "e"),
-    ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telan", "e"), ("telegram", "ee"),
+    ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telegram", "ee"),
     ("telekomunikas", "ee"), ("telepat", "ee"), ("telepon", "ee"), ("teleskop", "ee"), ("telkom", "e"),
     ("telpon", "e"), ("tema", "e"), ("tembok", "e"), ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
     ("tender", "eə"), ("tengger", "ee"), ("tengok", "e"), ("tenis", "e"), ("tensi", "e"), ("tentakel", "eə"),
@@ -395,14 +397,19 @@ fn ascii_letters(w: &str) -> Vec<u8> {
 
 /// Phonemize one lower-case word (no context).
 pub fn word(w: &str) -> String {
+    word_with(w, &[])
+}
+
+/// `word` with stems of its own that go before `E_TABLE` (Malay).
+pub(crate) fn word_with(w: &str, own: Stems) -> String {
     if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == w) {
         if r != &w {
-            return word(r);
+            return word_with(r, own);
         }
     }
     // hyphenated compounds and reduplications: each part on its own
     if w.contains('-') && w.chars().any(|c| c.is_alphabetic()) {
-        let parts: Vec<String> = w.split('-').map(word).filter(|p| !p.is_empty()).collect();
+        let parts: Vec<String> = w.split('-').map(|p| word_with(p, own)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
     let mut lw = ascii_letters(w);
@@ -411,7 +418,7 @@ pub fn word(w: &str) -> String {
     }
     if let Some(&(_, full)) = ABBREV.iter().find(|&&(a, _)| a.as_bytes() == lw.as_slice()) {
         if full.as_bytes() != lw.as_slice() {
-            return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
+            return full.split(' ').map(|p| word_with(p, own)).collect::<Vec<_>>().join(" ");
         }
     }
     // a final y after a consonant is the vowel i: names and loans (Henry, Mary, Tommy, Lily); native words never end so
@@ -425,7 +432,7 @@ pub fn word(w: &str) -> String {
     if nv(&lw) == 0 {
         return spell_consonants(&lw);
     }
-    let mut schwa = e_pattern(&spelled);
+    let mut schwa = e_pattern(&spelled, own);
     // a written accent decides: ê pepet (EYD V, "Huruf Vokal": têras; KBBI pêpêt), ĕ pepet (Kamus Dewan), é è taling (PUEBI)
     let marks: Vec<Option<bool>> = w
         .chars()
@@ -697,8 +704,24 @@ fn stem_rule(stem: &[u8], i: usize, prefixed: bool) -> u8 {
     SCHWA
 }
 
+/// Malay vowel harmony: before a full e or an o in the last syllable the e is full too (leher, elok, nenek; kecil and betul have a schwa).
+/// Indonesian has many words from Javanese with a schwa there (beres, kebo).
+fn harmonic(stem: &[u8], i: usize, prefixed: bool) -> bool {
+    // the e of menge-, penge-, ber-, ter- before a root of one syllable is a schwa (mengebom, berkod)
+    if i == 0 && prefixed || i == 1 && [b"ber", b"ter"].iter().any(|p| stem.starts_with(*p)) && stem.get(3).is_some_and(|&c| !is_vowel(c)) {
+        return false;
+    }
+    let rest = &stem[i + 1..];
+    let next = rest.iter().position(|&c| is_vowel(c)).filter(|_| nv(rest) == 1);
+    next.is_some_and(|k| rest[k] == b'o' || rest[k] == b'e' && stem_rule(stem, i + 1 + k, prefixed) == b'e')
+}
+
+fn listed(key: &[u8], own: Stems) -> Option<&'static str> {
+    [own, E_TABLE].iter().find_map(|t| Some(t[t.binary_search_by(|&(k, _)| k.as_bytes().cmp(key)).ok()?].1))
+}
+
 /// For each byte of `w`: true where a written `e` is schwa (other bytes false).
-fn e_pattern(w: &[u8]) -> Vec<bool> {
+fn e_pattern(w: &[u8], own: Stems) -> Vec<bool> {
     let mut schwa = vec![false; w.len()];
     let es: Vec<usize> = (0..w.len()).filter(|&i| w[i] == b'e').collect();
     if es.is_empty() {
@@ -708,8 +731,8 @@ fn e_pattern(w: &[u8]) -> Vec<bool> {
     let mut exact = Vec::with_capacity(w.len() + 1);
     exact.push(b'=');
     exact.extend_from_slice(w);
-    if let Ok(k) = E_TABLE.binary_search_by(|&(key, _)| key.as_bytes().cmp(&exact[..])) {
-        let pat: Vec<bool> = E_TABLE[k].1.chars().map(|c| c == 'ə').collect();
+    if let Some(p) = listed(&exact, own) {
+        let pat: Vec<bool> = p.chars().map(|c| c == 'ə').collect();
         if pat.len() == es.len() {
             for (&i, &s) in es.iter().zip(&pat) {
                 schwa[i] = s;
@@ -720,9 +743,9 @@ fn e_pattern(w: &[u8]) -> Vec<bool> {
     for &end in &suffix_forms(w) {
         for &off in &peel_all(&w[..end]) {
             let stem = &w[off..end];
-            let Ok(k) = E_TABLE.binary_search_by(|&(key, _)| key.as_bytes().cmp(stem)) else { continue };
+            let Some(p) = listed(stem, own) else { continue };
             let stem_es: Vec<usize> = es.iter().copied().filter(|&i| i >= off && i < end).collect();
-            let pat_chars: Vec<bool> = E_TABLE[k].1.chars().map(|c| c == 'ə').collect();
+            let pat_chars: Vec<bool> = p.chars().map(|c| c == 'ə').collect();
             if pat_chars.len() != stem_es.len() {
                 continue;
             }
@@ -742,8 +765,10 @@ fn e_pattern(w: &[u8]) -> Vec<bool> {
         off = 0;
     }
     let stem = &base[off..];
+    // (ber|kes|an: without the -an the prefix would stand before the last syllable)
+    let harmony = !own.is_empty() && (off > 0 || base.len() == w.len());
     for &i in &es {
-        schwa[i] = i < off || (i < base.len() && stem_rule(stem, i - off, off > 0) == b'@');
+        schwa[i] = i < off || i < base.len() && stem_rule(stem, i - off, off > 0) == b'@' && !(harmony && harmonic(stem, i - off, off > 0));
     }
     schwa
 }
@@ -896,8 +921,8 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
             b'q' => ph.push(c("k")),
             b'r' => ph.push(c("r")),
             b's' => {
-                // sy only before a vowel (syarat; not system, jessy)
-                if nx == b'h' || nx == b'y' && w.get(i + 2).is_some_and(|x| b"aeiou".contains(x)) {
+                // sy before a vowel, and in Arabic words before a consonant (syarat, masyhur; not system, jessy)
+                if nx == b'h' || nx == b'y' && w.get(i + 2).is_some_and(|x| b"aeiou".contains(x) || i > 0 && !is_vowel(*x) && at(i + 3) != b's') {
                     ph.push(c("ʃ"));
                     i += 1;
                 } else {

@@ -70,7 +70,7 @@ const LEX: &[(&str, &str)] = &[
     ("generation", "jɛnɛrasxˈuːn"), ("generationen", "jɛnɛrasxˈuːnən"), ("generationer", "jɛnɛrasxˈuːnər"), ("generationerna", "jɛnɛrasxˈuːnəɳa"),
     ("säga", "sˈɛja"), ("säger", "sˈɛjər"), ("sagt", "sˈakt"), ("sade", "sˈɑː"), ("sa", "sˈɑː"), ("säg", "sˈɛj"),
     ("någon", "nˈoːɡɔn"), ("något", "nˈoːɡɔt"), ("några", "nˈoːɡra"), ("sådan", "sˈoːdan"), ("sådant", "sˈoːdant"),
-    ("mycket", "mˈykə"), ("sedan", "sˈeːdan"), ("sen", "sˈɛn"), ("igen", "ɪjˈɛn"), ("också", "ˈɔksoː"),
+    ("mycket", "mˈykə"), ("sedan", "sˈeːdan"), ("sen", "sˈɛn"), ("igen", "ɪjˈɛn"), ("också", "ˈɔksɔ"),
     ("hade", "hˈadə"), ("gjorde", "jˈʊrdə"), ("gjort", "jˈʊrt"), ("gör", "jˈøːr"), ("göra", "jˈøːra"),
     ("ge", "jˈeː"), ("ger", "jˈeːr"), ("gav", "ɡˈɑːv"), ("gett", "jˈɛt"), ("gick", "jˈɪk"), ("gå", "ɡˈoː"),
     ("mer", "mˈeːr"), ("mera", "mˈeːra"), ("mest", "mˈɛst"), ("fler", "flˈeːr"), ("flera", "flˈeːra"),
@@ -92,13 +92,13 @@ const LEX: &[(&str, &str)] = &[
     ("lejon", "lˈeːjɔn"), ("kamera", "kˈɑːmɛra"), ("opera", "ˈuːpɛra"), ("resultat", "rɛsɵltˈɑːt"),
     ("gammal", "ɡˈamal"), ("gamla", "ɡˈamla"), ("antal", "ˈantɑːl"), ("tiotal", "tˈiːʊtɑːl"),
     ("hundratal", "hˈɵndratɑːl"), ("tusental", "tˈʉsəntɑːl"), ("paket", "pakˈeːt"), ("raket", "rakˈeːt"),
-    ("planet", "planˈeːt"), ("budget", "bˈɵdjɛt"), ("hotell", "hʊtˈɛl"), ("och", "ˈɔk"), ("orm", "ˈuːrm"),
+    ("planet", "planˈeːt"), ("budget", "bˈɵdjɛt"), ("hotell", "hʊtˈɛl"), ("och", "ˈɔk"),
     ("son", "sˈoːn"), ("sova", "sˈoːva"), ("sov", "sˈoːv"), ("sover", "sˈoːvər"), ("lov", "lˈoːv"), ("lova", "lˈoːva"), ("lovar", "lˈoːvar"), ("kol", "kˈoːl"),
     ("ost", "ˈʊst"), ("ond", "ˈʊnd"), ("onda", "ˈʊnda"), ("bott", "bˈʊt"), ("onsdag", "ˈʊnsdɑːɡ"),
-    ("blomma", "blˈʊma"), ("blommor", "blˈʊmʊr"), ("tom", "tˈuːm"), ("rolig", "rˈuːlɪɡ"), ("roligt", "rˈuːlɪkt"),
+    ("blomma", "blˈʊma"), ("blommor", "blˈʊmʊr"), ("rolig", "rˈuːlɪɡ"), ("roligt", "rˈuːlɪkt"),
     ("bo", "bˈuː"), ("bor", "bˈuːr"), ("bodde", "bˈʊdə"), ("bott", "bˈʊt"), ("dom", "dˈɔm"), ("kom", "kˈɔm"),
     ("komma", "kˈɔma"), ("kommer", "kˈɔmər"), ("hem", "hˈɛm"), ("hemma", "hˈɛma"), ("rum", "rˈɵm"),
-    ("dum", "dˈɵm"), ("fram", "frˈam"), ("sam", "sˈam"), ("kam", "kˈam"), ("dam", "dˈɑːm"), ("lim", "lˈiːm"),
+    ("dum", "dˈɵm"), ("fram", "frˈam"), ("sam", "sˈam"), ("kam", "kˈam"), ("dam", "dˈɑːm"),
     ("vän", "vˈɛn"), ("män", "mˈɛn"), ("mun", "mˈɵn"), ("nån", "nˈɔn"), ("nåt", "nˈɔt"), ("nåra", "nˈɔra"),
     ("energi", "ɛnɛrʃˈiː"), ("allergi", "alɛrʃˈiː"), ("kirurgi", "ɕɪrɵrʃˈiː"), ("orgel", "ˈɔrɡəl"),
     ("organ", "ɔrɡˈɑːn"), ("borgare", "bˈɔrjarə"), ("medborgare", "mˈeːdbɔrjarə"), ("sverige", "svˈɛrjə"),
@@ -142,7 +142,7 @@ const LEX: &[(&str, &str)] = &[
     ("sju", "sxˈʉ"), ("sjuk", "sxˈʉk"), ("sjukhus", "sxˈʉkhʉs"), ("kyrka", "ɕˈyrka"), ("kyrkan", "ɕˈyrkan"),
     ("djur", "jˈʉr"), ("djuret", "jˈʉrət"), ("ljus", "jˈʉs"), ("ljud", "jˈʉd"), ("hjul", "jˈʉl"),
     ("och", "ˈɔk"), ("brev", "brˈeːv"), ("liv", "lˈiːv"), ("livet", "lˈiːvət"), ("sol", "sˈuːl"), ("mor", "mˈuːr"),
-    ("far", "fˈɑːr"), ("bror", "brˈuːr"), ("syster", "sˈystər"), ("vatten", "vˈatːən"), ("kvinna", "kvˈɪna"),
+    ("far", "fˈɑːr"), ("bror", "brˈuːr"), ("syster", "sˈystər"), ("kvinna", "kvˈɪna"),
     ("kvinnor", "kvˈɪnʊr"), ("hus", "hˈʉs"), ("ord", "ˈuːrd"), ("orden", "ˈuːrdən"), ("ordet", "ˈuːrdət"),
     ("jord", "jˈuːrd"), ("jorden", "jˈuːrdən"), ("bord", "bˈuːrd"), ("bordet", "bˈuːrdət"), ("barn", "bˈɑːrn"),
     ("barnen", "bˈɑːrnən"), ("barnet", "bˈɑːrnət"), ("karl", "kˈɑːrl"), ("världen", "vˈɛːrdən"), ("värld", "vˈɛːrd"),
@@ -154,12 +154,11 @@ const LEX: &[(&str, &str)] = &[
     ("kilo", "ɕˈiːlʊ"), ("kemi", "ɕɛmˈiː"), ("kedja", "ɕˈeːdja"), ("kö", "kˈøː"), ("kön", "ɕˈøːn"),
     ("kör", "ɕˈøːr"), ("köra", "ɕˈøːra"), ("köpa", "ɕˈøːpa"), ("köpte", "ɕˈœptə"), ("köp", "ɕˈøːp"),
     ("kött", "ɕˈœt"), ("kök", "ɕˈøːk"), ("kind", "ɕˈɪnd"), ("kina", "ɕˈiːna"), ("kinesisk", "ɕɪnˈeːsɪsk"),
-    ("kex", "kˈɛks"), ("kiss", "kˈɪs"), ("keps", "kˈɛps"), ("kenya", "kˈeːnya"), ("gel", "ɡˈeːl"), ("gen", "ɡˈeːn"),
-    ("gener", "ɡˈeːnər"), ("genetik", "ɡɛnɛtˈiːk"),
+    ("kex", "kˈɛks"), ("kiss", "kˈɪs"), ("keps", "kˈɛps"), ("kenya", "kˈeːnya"),
     ("genre", "ʃˈaŋər"), ("gelé", "ʃɛlˈeː"), ("geni", "ʃɛnˈiː"),
     ("gest", "ʃˈɛst"), ("gin", "jˈɪn"), ("gigant", "jɪɡˈant"), ("gigantisk", "jɪɡˈantɪsk"), ("gymnasium", "jymnˈɑːsɪɵm"),
     ("gäst", "jˈɛst"), ("gäster", "jˈɛstər"), ("regering", "rɛjˈeːrɪŋ"), ("regeringen", "rɛjˈeːrɪŋən"),
-    ("regera", "rɛjˈeːra"), ("begära", "bɛjˈɛːra"), ("begärde", "bɛjˈɛːrdə"), ("begär", "bɛjˈɛːr"),
+    ("regera", "rɛjˈeːra"),
     ("angelägen", "ˈanjɛlɛːɡən"), ("angående", "ˈanɡoːəndə"), ("fågel", "fˈoːɡəl"), ("fåglar", "fˈoːɡlar"),
     ("mage", "mˈɑːɡə"), ("magen", "mˈɑːɡən"), ("lugn", "lˈɵŋn"), ("lugnt", "lˈɵŋt"), ("lugna", "lˈɵŋna"),
     ("vagn", "vˈaŋn"), ("regn", "rˈɛŋn"), ("ugn", "ˈɵŋn"), ("signal", "sɪŋnˈɑːl"), ("magnet", "maŋnˈeːt"),
@@ -188,7 +187,7 @@ const LEX: &[(&str, &str)] = &[
     ("tisdag", "tˈiːsdɑːɡ"), ("torsdag", "tˈuːʂdɑːɡ"), ("fredag", "frˈeːdɑːɡ"), ("lördag", "lˈœːrdɑːɡ"),
     ("söndag", "sˈœndɑːɡ"), ("vecka", "vˈɛka"), ("veckan", "vˈɛkan"), ("veckor", "vˈɛkʊr"), ("månad", "mˈoːnad"),
     ("timme", "tˈɪmə"), ("timmar", "tˈɪmar"), ("minut", "mɪnˈʉt"), ("minuter", "mɪnˈʉtər"), ("sekund", "sɛkˈɵnd"),
-    ("natt", "nˈat"), ("natten", "nˈatːən"), ("vinter", "vˈɪntər"), ("sommar", "sˈɔmar"), ("höst", "hˈœst"),
+    ("natt", "nˈat"), ("vinter", "vˈɪntər"), ("sommar", "sˈɔmar"), ("höst", "hˈœst"),
     ("vår", "vˈoːr"), ("kväll", "kvˈɛl"), ("kvällen", "kvˈɛlən"), ("eftermiddag", "ˈɛftərmɪdɑːɡ"),
     ("förmiddag", "fˈœrmɪdɑːɡ"), ("middag", "mˈɪdɑːɡ"), ("frukost", "frˈʉkɔst"), ("mat", "mˈɑːt"),
     ("kaffe", "kˈafə"), ("te", "tˈeː"), ("öl", "ˈøːl"), ("vin", "vˈiːn"), ("mjölk", "mjˈœlk"), ("bröd", "brˈøːd"),
@@ -197,7 +196,7 @@ const LEX: &[(&str, &str)] = &[
     ("äpple", "ˈɛplə"), ("frukt", "frˈɵkt"), ("grönsaker", "ɡrˈøːnsɑːkər"), ("restaurang", "rɛstʊrˈaŋ"),
     ("hotell", "hʊtˈɛl"), ("sjö", "sxˈøː"), ("skog", "skˈuːɡ"), ("skogen", "skˈuːɡən"), ("träd", "trˈɛːd"),
     ("blommor", "blˈʊmʊr"), ("hund", "hˈɵnd"), ("katt", "kˈat"), ("häst", "hˈɛst"), ("ko", "kˈuː"),
-    ("fågel", "fˈoːɡəl"), ("människa", "mˈɛnɪʃa"), ("pojke", "pˈɔjkə"), ("flicka", "flˈɪkːa"), ("mamma", "mˈama"),
+    ("fågel", "fˈoːɡəl"), ("människa", "mˈɛnɪʃa"), ("pojke", "pˈɔjkə"), ("mamma", "mˈama"),
     ("pappa", "pˈapa"), ("dotter", "dˈɔtər"), ("fru", "frˈʉ"), ("herr", "hˈɛr"), ("fröken", "frˈøːkən"),
     ("student", "stʉdˈɛnt"), ("lärare", "lˈɛːrarə"), ("läkare", "lˈɛːkarə"), ("polis", "pʊlˈiːs"),
     ("doktor", "dˈɔktɔr"), ("professor", "prʊfˈɛsɔr"), ("direktör", "dɪrɛktˈøːr"), ("ingenjör", "ɪnʃɛnjˈøːr"),
@@ -230,17 +229,17 @@ const LEX: &[(&str, &str)] = &[
     ("kilometer", "ɕɪlʊmˈeːtər"), ("meter", "mˈeːtər"), ("liter", "lˈiːtər"), ("huvud", "hˈʉvɵd"), ("huvudet", "hˈʉvɵdət"),
     ("egentligen", "ɛjˈɛntlɪɡən"), ("egentlig", "ɛjˈɛntlɪɡ"), ("egen", "ˈeːɡən"), ("eget", "ˈeːɡət"), ("egna", "ˈɛŋna"),
     ("igenom", "ɪjˈeːnɔm"), ("ihjäl", "ɪjˈɛːl"), ("ihåg", "ɪhˈoːɡ"), ("gratis", "ɡrˈɑːtiːs"), ("artikel", "artˈiːkəl"),
-    ("artiklar", "artˈiːklar"), ("musiker", "mʉsˈiːkər"), ("telefon", "tɛlɛfˈoːn"), ("ledsen", "lˈɛsən"),
-    ("from", "frˈʊm"), ("order", "ˈɔrdər"), ("smart", "smˈɑːrt"), ("rakt", "rˈɑːkt"), ("klart", "klˈɑːrt"),
+    ("artiklar", "artˈiːklar"), ("telefon", "tɛlɛfˈoːn"), ("ledsen", "lˈɛsən"),
+    ("from", "frˈʊm"), ("smart", "smˈɑːrt"), ("rakt", "rˈɑːkt"), ("klart", "klˈɑːrt"),
     ("jätte", "jˈɛtə"), ("bibliotek", "bɪblɪʊtˈeːk"), ("princip", "prɪnsˈiːp"), ("reklam", "rɛklˈɑːm"),
-    ("period", "pɛrɪˈuːd"), ("perioden", "pɛrɪˈuːdən"), ("rejäl", "rɛjˈɛːl"), ("inse", "ˈɪnseː"), ("japan", "japˈɑːn"),
+    ("period", "pɛrɪˈuːd"), ("perioden", "pɛrɪˈuːdən"), ("rejäl", "rɛjˈɛːl"), ("inse", "ˈɪnseː"), ("kvart", "kvˈɑːrt"), ("tvärtom", "tvˈɛːrtɔm"), ("japan", "jˈɑːpan"), ("tom", "tˈʊm"), ("portfolio", "pɔʈfˈuːlɪʊ"), ("vitgump", "vˈiːtɡˌɵmp"),
     ("irak", "ɪrˈɑːk"), ("iran", "ɪrˈɑːn"), ("agenda", "aɡˈɛnda"), ("miljö", "mɪljˈøː"), ("miljön", "mɪljˈøːn"),
-    ("israel", "ˈɪsraɛːl"), ("idiot", "ɪdɪˈuːt"), ("hallå", "halˈoː"), ("ändå", "ɛndˈoː"), ("alltså", "ˈaltsoː"),
+    ("israel", "ˈɪsraɛːl"), ("idiot", "ɪdɪˈuːt"), ("hallå", "halˈoː"), ("ändå", "ɛndˈoː"), ("alltså", "ˈaltsɔ"),
     ("låtsas", "lˈɔtsas"), ("hänsyn", "hˈɛːnsyːn"), ("cup", "kˈɵp"), ("usch", "ˈɵʃ"), ("maria", "marˈiːa"),
     ("sofia", "sʊfˈiːa"), ("linköping", "lɪnɕˈøːpɪŋ"), ("jönköping", "jœnɕˈøːpɪŋ"), ("norrköping", "nɔrɕˈøːpɪŋ"),
-    ("växjö", "vˈɛksxøː"), ("gotland", "ɡˈɔtland"), ("polen", "pˈoːlən"), ("örebro", "ˈœrɛbruː"), ("västerås", "vɛstɛrˈoːs"),
+    ("växjö", "vˈɛksxøː"), ("gotland", "ɡˈɔtland"), ("polen", "pˈoːlən"), ("västerås", "vɛstɛrˈoːs"),
     ("borås", "bʊrˈoːs"), ("island", "ˈiːsland"), ("oscar", "ˈɔskar"), ("oskar", "ˈɔskar"), ("robert", "rˈoːbɛrt"),
-    ("johan", "jˈuːan"), ("tvärtom", "tvˈɛːrtɔm"), ("frukt", "frˈɵkt"), ("lukt", "lˈɵkt"), ("bukt", "bˈɵkt"), ("fukt", "fˈɵkt"),
+    ("johan", "jˈuːan"), ("frukt", "frˈɵkt"), ("lukt", "lˈɵkt"), ("bukt", "bˈɵkt"), ("fukt", "fˈɵkt"),
     ("vikt", "vˈɪkt"), ("sikt", "sˈɪkt"), ("dikt", "dˈɪkt"), ("plikt", "plˈɪkt"), ("skikt", "ʃˈɪkt"), ("strikt", "strˈɪkt"),
     ("sent", "sˈeːnt"), ("rent", "rˈeːnt"), ("fint", "fˈiːnt"), ("brunt", "brˈʉnt"), ("runt", "rˈɵnt"), ("tunt", "tˈɵnt"),
     ("ont", "ˈʊnt"), ("vilt", "vˈɪlt"), ("salt", "sˈalt"), ("halt", "hˈalt"), ("valt", "vˈɑːlt"), ("cykel", "sˈykəl"),
@@ -272,7 +271,7 @@ const LEX: &[(&str, &str)] = &[
     ("varor", "vˈɑːrʊr"), ("ljus", "jˈʉs"), ("ljuset", "jˈʉsət"), ("båt", "bˈoːt"), ("båten", "bˈoːtən"),
     ("fisk", "fˈɪsk"), ("fisken", "fˈɪskən"), ("fiskar", "fˈɪskar"), ("sjö", "sxˈøː"), ("hund", "hˈɵnd"),
     ("hunden", "hˈɵndən"), ("hundar", "hˈɵndar"), ("gård", "ɡˈoːrd"), ("gården", "ɡˈoːrdən"), ("barn", "bˈɑːrn"),
-    ("kort", "kˈɔrt"), ("kortet", "kˈɔrtət"), ("boll", "bˈɔl"), ("lek", "lˈeːk"), ("leken", "lˈeːkən"),
+    ("kort", "kˈɔrt"), ("boll", "bˈɔl"), ("lek", "lˈeːk"), ("leken", "lˈeːkən"),
     ("skog", "skˈuːɡ"), ("träd", "trˈɛːd"), ("trädet", "trˈɛːdət"), ("mjölk", "mjˈœlk"), ("bröd", "brˈøːd"),
     ("brödet", "brˈøːdət"), ("stor", "stˈuːr"), ("små", "smˈoː"), ("ny", "nˈyː"), ("nya", "nˈyːa"), ("nytt", "nˈyt"),
     ("hel", "hˈeːl"), ("halv", "hˈalv"), ("halva", "hˈalva"), ("halvt", "hˈalft"), ("hem", "hˈɛm"), ("hemmet", "hˈɛmət"),
@@ -335,13 +334,13 @@ const LEX: &[(&str, &str)] = &[
     ("kommunal", "kɔmʉnˈɑːl"), ("fortsätta", "fˈʊrtsɛta"), ("fortsätter", "fˈʊrtsɛtər"), ("fortsatte", "fˈʊrtsatə"),
     ("fortsatt", "fˈʊrtsat"), ("fortfarande", "fˈʊrtfɑːrandə"), ("fort", "fˈʊrt"), ("okej", "ɔkˈɛj"), ("ort", "ˈʊrt"),
     ("orter", "ˈʊrtər"), ("von", "fˈɔn"), ("allvarlig", "ˈalvɑːrlɪɡ"), ("allvar", "ˈalvɑːr"), ("allvarligt", "ˈalvɑːrlɪkt"),
-    ("sven", "svˈɛn"), ("solna", "sˈoːlna"), ("kvart", "kvˈɑːrt"), ("museum", "mɵsˈeːɵm"), ("museet", "mɵsˈeːət"),
+    ("sven", "svˈɛn"), ("solna", "sˈoːlna"), ("museum", "mɵsˈeːɵm"), ("museet", "mɵsˈeːət"),
     ("österrike", "ˈœstɛrˌriːkə"), ("portugal", "pˈɔrtɵɡal"), ("förening", "fœrˈeːnɪŋ"), ("föreningen", "fœrˈeːnɪŋən"),
     ("föreningar", "fœrˈeːnɪŋar"), ("förälder", "fœrˈɛldər"), ("föräldrar", "fœrˈɛldrar"), ("föräldrarna", "fœrˈɛldrarna"),
     ("förändra", "fœrˈɛndra"), ("förändring", "fœrˈɛndrɪŋ"), ("förändringar", "fœrˈɛndrɪŋar"), ("föremål", "fˈøːrɛmoːl"),
     ("företag", "fˈøːrɛtɑːɡ"), ("företaget", "fˈøːrɛtɑːɡət"), ("företagen", "fˈøːrɛtɑːɡən"), ("företagare", "fˈøːrɛtɑːɡarə"),
     ("föreställning", "fˈøːrɛstɛlnɪŋ"), ("föredrag", "fˈøːrɛdrɑːɡ"), ("fördel", "fˈøːrdeːl"), ("fördelar", "fˈøːrdeːlar"),
-    ("förlag", "fˈœrlɑːɡ"), ("förord", "fˈøːruːrd"), ("förnamn", "fˈøːrnamn"), ("förbund", "fœrbˈɵnd"), ("förbundet", "fœrbˈɵndət"),
+    ("förord", "fˈøːruːrd"), ("förnamn", "fˈøːrnamn"), ("förbund", "fœrbˈɵnd"), ("förbundet", "fœrbˈɵndət"),
     ("förr", "fˈœr"), ("förut", "fœrˈʉt"), ("förutom", "fœrˈʉtɔm"), ("förorter", "fˈøːrʊrtər"), ("förort", "fˈøːrʊrt"),
     ("förare", "fˈøːrarə"), ("föraren", "fˈøːrarən"), ("förmån", "fˈœrmoːn"),
     ("förråd", "fœrˈoːd"), ("förbud", "fœrbˈʉd"), ("förlust", "fœrlˈɵst"), ("förslag", "fœʂlˈɑːɡ"), ("förslaget", "fœʂlˈɑːɡət"),
@@ -361,8 +360,8 @@ const LEX: &[(&str, &str)] = &[
     ("universitet", "ɵnɪvɛʂɪtˈeːt"), ("universitetet", "ɵnɪvɛʂɪtˈeːtət"), ("januari", "janɵˈɑːrɪ"), ("februari", "fɛbrɵˈɑːrɪ"),
     ("situation", "sɪtɵasxˈuːn"), ("situationen", "sɪtɵasxˈuːnən"), ("student", "stɵdˈɛnt"), ("studenter", "stɵdˈɛntər"),
     ("studera", "stɵdˈeːra"), ("studerar", "stɵdˈeːrar"), ("studerade", "stɵdˈeːradə"), ("studerat", "stɵdˈeːrat"),
-    ("musik", "mɵsˈiːk"), ("musiken", "mɵsˈiːkən"), ("musiker", "mɵsˈiːkər"), ("kultur", "kɵltˈʉr"), ("kulturen", "kɵltˈʉrən"),
-    ("låtsas", "lˈɔsas"), ("alkohol", "alkʊhˈoːl"), ("åtminstone", "oːtmˈɪnstʊnə"), ("yes", "jˈɛs"), ("allihopa", "alɪhˈuːpa"),
+    ("musik", "mɵsˈiːk"), ("musiken", "mɵsˈiːkən"), ("kultur", "kɵltˈʉr"), ("kulturen", "kɵltˈʉrən"),
+    ("låtsas", "lˈɔsas"), ("alkohol", "alkʊhˈoːl"), ("yes", "jˈɛs"), ("allihopa", "alɪhˈuːpa"),
     ("såvida", "soːvˈiːda"), ("moskva", "mˈʊskva"), ("slogs", "slˈuːks"), ("olle", "ˈʊlə"), ("journalistik", "ʃʊrnalɪstˈiːk"),
     ("journalister", "ʃʊrnalˈɪstər"), ("journalisten", "ʃʊrnalˈɪstən"), ("arbets", "ˈarbeːts"), ("euro", "ˈɛʉrʊ"),
     ("med", "mˈeːd"), ("till", "tˈɪl"), ("mot", "mˈuːt"), ("när", "nˈɛːr"), ("här", "hˈɛːr"), ("där", "dˈɛːr"),
@@ -376,8 +375,8 @@ const LEX: &[(&str, &str)] = &[
     ("patient", "pasɪˈɛnt"), ("patienter", "pasɪˈɛntər"), ("set", "sˈɛt"), ("anonym", "anʊnˈyːm"), ("muslim", "mɵslˈiːm"),
     ("civil", "sɪvˈiːl"), ("apotek", "apʊtˈeːk"), ("ordentlig", "ɔrdˈɛntlɪɡ"), ("ordentligt", "ɔrdˈɛntlɪkt"), ("race", "rˈɛjs"),
     ("varann", "varˈan"), ("mona", "mˈoːna"), ("passagerare", "pasaʃˈeːrarə"), ("religiös", "rɛlɪʃˈøːs"), ("religiösa", "rɛlɪʃˈøːsa"),
-    ("fult", "fˈʉlt"), ("gult", "ɡˈʉlt"), ("sålt", "sˈoːlt"), ("skylt", "sxˈylt"), ("plan", "plˈɑːn"), ("planen", "plˈɑːnən"),
-    ("planer", "plˈɑːnər"), ("port", "pˈɔrt"), ("porten", "pˈɔrtən"), ("dusch", "dˈɵʃ"), ("duscha", "dˈɵʃa"),
+    ("fult", "fˈʉlt"), ("gult", "ɡˈʉlt"), ("skylt", "sxˈylt"), ("plan", "plˈɑːn"), ("planen", "plˈɑːnən"),
+    ("planer", "plˈɑːnər"), ("dusch", "dˈɵʃ"), ("duscha", "dˈɵʃa"),
     ("aktuell", "aktɵˈɛl"), ("aktuella", "aktɵˈɛla"), ("aktuellt", "aktɵˈɛlt"), ("eventuell", "ɛvɛntɵˈɛl"), ("eventuellt", "ɛvɛntɵˈɛlt"),
     ("intellektuell", "ɪntɛlɛktɵˈɛl"), ("individuell", "ɪndɪvɪdɵˈɛl"), ("manuell", "manɵˈɛl"), ("visuell", "vɪsɵˈɛl"),
     ("sexuell", "sɛksɵˈɛl"), ("sexuella", "sɛksɵˈɛla"), ("sexuellt", "sɛksɵˈɛlt"), ("ritual", "rɪtɵˈɑːl"), ("manual", "manɵˈɑːl"),
@@ -1236,7 +1235,8 @@ fn spread_retroflex(ph: String) -> String {
 }
 
 pub fn word(w: &str) -> String {
-    sj(&long_u(&spread_retroflex(retroflex(word_plain(w)))))
+    // NST has a long u in fokusera, which has no stress on it
+    sj(&long_u(&spread_retroflex(retroflex(word_plain(w))).replace("fuːkʉsˈeː", "fʊkʉsˈeː")))
 }
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
@@ -1415,17 +1415,23 @@ fn inflected(lw: &str) -> Option<String> {
 /// Two-letter words allowed as the second part of a compound.
 const SHORT_WORDS: &[&str] = &["gå", "se", "ta", "ge", "bo", "by", "ko", "ro", "så", "nå", "må", "dö", "le", "sy", "tå", "ny", "bi", "te", "ö", "å"];
 
-/// Two lexicon words (optionally joined by -s-): primary stress on the first.
+/// Two to four lexicon words (optionally joined by -s-), as few as possible: primary stress on the first.
 fn compound(lw: &str) -> Option<String> {
+    // (three parts or more: the first has four letters, so not vin|nar|skalle)
+    split(lw, 3, 0).or_else(|| (1..3).find_map(|more| split(lw, 4, more)))
+}
+
+/// `min`: letters of the first word; `more`: words the second may be cut into itself (gullmar|s|plan), each of four letters or more.
+fn split(lw: &str, min: usize, more: usize) -> Option<String> {
     let c: Vec<char> = lw.chars().collect();
     let n = c.len();
-    if n < 5 {
+    if n < 5 || n > 64 && more > 0 {
         return None;
     }
-    for i in (3..=n - 2).rev() {
+    for i in (min..=n - 2).rev() {
         let left: String = c[..i].iter().collect();
         let Some(lp) = lex_get(&left) else { continue };
-        if !left.chars().any(is_v) || matches!(left.as_str(), "be" | "för" | "er") {
+        if !left.chars().any(is_v) || matches!(left.as_str(), "be" | "för" | "er" | "mig" | "dig" | "sig") || more > 0 && matches!(left.as_str(), "avin" | "kris" | "patri") {
             continue;
         }
         for (link, lph) in [("", ""), ("s", "s")] {
@@ -1441,8 +1447,12 @@ fn compound(lw: &str) -> Option<String> {
             if right.starts_with("tion") {
                 continue;
             }
-            // endings that are also words: flumm-ig, akademi-sk-a, amerikan-sk-e, tryck-t-a (not del-ta), Hanin-ge
-            if matches!(right.as_str(), "mig" | "dig" | "sig" | "ska" | "ske")
+            // endings that are also words: ming-el, flumm-ig, akademi-sk-a, amerikan-sk-e, tryck-t-a (not del-ta), Hanin-ge
+            if matches!(right.as_str(), "mig" | "dig" | "sig" | "ska" | "ske" | "ister")
+                // hälso|fördelar
+                || left.ends_with("häls") && right.starts_with('o')
+                || matches!(right.as_str(), "gel" | "gen") && left.ends_with('n')
+                || right.chars().count() < 4 && min > 3
                 || right == "ta" && !matches!(left.as_str(), "del" | "upp" | "åter" | "över" | "mot" | "fram" | "till" | "efter" | "bort" | "från" | "under" | "sam")
                 || right == "ge" && left.ends_with("in")
             {
@@ -1458,7 +1468,8 @@ fn compound(lw: &str) -> Option<String> {
                     continue;
                 }
             }
-            let rp = lex_get(&right).or_else(|| inflected(&right));
+            // the u before the stress of the second word is short (näst|kusin)
+            let rp = lex_get(&right).or_else(|| inflected(&right)).or_else(|| split(&right, 4, more.checked_sub(1)?)).map(|p| long_u(&p));
             if let Some(rp) = rp {
                 return Some(format!("{lp}{lph}{}", rp.replace('ˈ', "ˌ")));
             }

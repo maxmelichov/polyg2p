@@ -24,7 +24,7 @@ pub const DECIMAL: &str = "komma";
 /// Letter names for acronyms (a, be, se, de, e, æf, ge, hå, i, jåd, kå, æl, æm, æn, o, pe, ku, ær, æs, te, u, ve, dobbelt-ve, æks, y, sæt).
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "a", "be", "se", "de", "e", "ɛf", "ɡe", "hɔ", "i", "jɔd", "kɔ", "ɛl", "ɛm", "ɛn", "o", "pe", "ku", "ɛʁ", "ɛs", "te", "u",
-    "ve", "dobbeltve", "ɛks", "y", "sɛt",
+    "ve", "dʌbəlve", "ɛks", "y", "sɛt",
 ]);
 
 struct Res {
@@ -100,9 +100,10 @@ fn split_compound(w: &[char], depth: u8) -> Option<String> {
     None
 }
 
+const ENDS: [(&str, &str); 7] = [("erne", "ɐnə"), ("ene", "ənə"), ("ens", "əns"), ("ets", "əðs"), ("et", "əð"), ("en", "ən"), ("er", "ɐ")];
+
 /// Definite / plural endings after a listed stem, the stem's final consonant possibly doubled (virus-set).
 fn inflected(c: &[char]) -> Option<String> {
-    const ENDS: [(&str, &str); 7] = [("erne", "ɐnə"), ("ene", "ənə"), ("ens", "əns"), ("ets", "əðs"), ("et", "əð"), ("en", "ən"), ("er", "ɐ")];
     let w: String = c.iter().collect();
     for (end, ph) in ENDS {
         let Some(stem) = w.strip_suffix(end) else { continue };
@@ -830,6 +831,10 @@ fn finish(w: &str, p: &str) -> String {
     if w.contains("forbe") {
         p = p.replace("ɒːbə", "ɒːbe");
     }
+    // -re after a consonant is ʁɐ (hindre, as andre, ændre)
+    if let Some(b) = p.strip_suffix("ʁə").filter(|_| w.strip_suffix("re").is_some_and(|b| !b.ends_with(is_v))) {
+        p = format!("{b}ʁɐ");
+    }
     p
 }
 
@@ -838,6 +843,10 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
         return parts.iter().enumerate().map(|(k, p)| if k == 0 { p.clone() } else { p.replace('ˈ', "ˌ") }).collect();
+    }
+    // an ending after an apostrophe, unless the list has the whole (cd'er): ragout'er, tv'et
+    if let Some((stem, end)) = lw.split_once(['\'', '’']).and_then(|(a, b)| Some((a, ENDS.iter().find(|e| e.0 == b)?.1))).filter(|x| x.0.chars().count() > 1 && lookup(&lw.replace(['\'', '’'], "")).is_none()) {
+        return word(stem) + end;
     }
     finish(&lw, &full(&lw))
 }

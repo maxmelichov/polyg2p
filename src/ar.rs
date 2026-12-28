@@ -1253,6 +1253,8 @@ fn msa_closed(w: &str, skeleton: &str) -> Option<String> {
             "السموات" => "a s s a m aː w aː t",
             "سموات" => "s a m aː w aː t",
             "داود" => "d aː w uː d",
+            // the و is only a letter: ʔuːrubbaː
+            "اوروبا" => "ʔ uː r u b b aː",
             "طه" if pre.is_empty() => "tˤ aː h aː",
             // the و of the name is silent
             "عمرو" => "ʕ a m r",
@@ -2485,7 +2487,9 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
             }
             // a name of one reading, also after one of wa- fa- bi- li- ka-
             let name = |at: usize| NAMES.iter().find(|n| n.chars().filter(|&c| !is_mark(c)).eq(plain[at..b].iter().copied()));
-            let at = a + usize::from(name(a).is_none() && matches!(plain[a], 'و' | 'ف' | 'ب' | 'ل' | 'ك'));
+            // (بلوط oak and فهود cheetahs are words of their own)
+            let own = ["بلوط", "فهود"].iter().any(|w| w.chars().eq(plain[a..b].iter().copied()));
+            let at = a + usize::from(name(a).is_none() && !own && matches!(plain[a], 'و' | 'ف' | 'ب' | 'ل' | 'ك'));
             if let Some(n) = name(at) {
                 if at > a {
                     given[a].push(if matches!(plain[a], 'ب' | 'ل') { KASRA } else { FATHA });
@@ -2732,7 +2736,7 @@ fn with_hamza(w: &str) -> Option<String> {
     Some(format!("{}{h}{}", &w[..at], &w[at + 2..]))
 }
 
-/// Names and loans with one reading that the tagger misses inside a sentence too (faransan, al-arjanatayn).
+/// Names, loans and everyday nouns with one reading that the tagger misses, in a sentence (faransan, al-arjanatayn) or alone (ʕanaba).
 const NAMES: &[&str] = &[
     "أَبُوظَبْي", "إِدْلِب", "الأَرْجَنْتِين", "الدَّنْمَارْك", "السِّنِغَال", "الفِلِبِّين", "المَجَر", "أَرْسِنَال", "أَمَازُون", "أُوبَامَا",
     "أُوتَاوَا", "بَايْدِن", "بَرَاغ", "بِرُوكْسِل", "بَرْشَلُونَة", "بَرْلِين", "بِكِين", "بَنَمَا", "بَنْغَازِي", "بُوتِين", "بِيرُو", "تِرَامْب",
@@ -2740,6 +2744,12 @@ const NAMES: &[&str] = &[
     "سُوِيسْرَا", "سِيدْنِي", "شَنْغَهَاي", "صِرْبِيَا", "طَهْرَان", "فَرَنْسَا", "فِنِزْوِيلَا", "فِيتْنَام", "فِيدْيُو", "فِيسْبُوك",
     "كَالِيفُورْنِيَا", "كَامِيرَا", "كَمْبِيُوتَر", "كَنَدَا", "كِيِيف", "لِشْبُونَة", "لِيفَرْبُول", "مَاكْرُون", "مَالِيزِيَا",
     "مَرَّاكُش", "مَرْيَم", "مَسْقَط", "مِيرْكِل", "مِيلَان", "نِتَنْيَاهُو", "نُوَاكْشُوط", "وَاتْسَاب", "العَالَم", "جُورْج",
+    "أَرْنَب", "أَلُمِنْيُوم", "بَبَّغَاء", "بَرَاشُوت", "بَصَل", "بَطَّارِيَّة", "بَطَّانِيَّة", "بَقْشِيش", "بُورُنْدِي", "بُوصَلَة", "بِيتْزَا",
+    "تَعْبَان", "تِنِّين", "ثَلَّاجَة", "جُحَا", "جُرَذ", "خُرَافَة", "دَبَّابَة", "دَلْو", "ذِئْب", "زُجَاج", "زُكَام", "سَامِي", "سُلَحْفَاة",
+    "سِمْسِم", "شَامْبُو", "صَفَّارَة", "ضِفْدَع", "ضَخْم", "عُشْب", "عِنَب", "غُبَار", "فَأْر", "فَأْس", "فُرْشَاة", "فِلْفِل", "قُبَّعَة",
+    "قُبْطَان", "قَرْطَاج", "قُرُوش", "قِطَط", "قُفَّازَات", "قُمَاش", "كَبْش", "كَرَاسِيّ", "لَقَاح", "لِصّ", "لَنْدَن", "لُوط", "مُؤَخَّرَة", "مُشْط",
+    "مِقَصّ", "مَعْكَرُونَة", "نَانْسِي", "نُحَاس", "النُّرْوِيج", "نُرْوِيج", "نُوح", "هُود", "بُورْتْسُودَان", "بِسَاط", "تِلِفِزْيُون", "التِّلِفِزْيُون", "قَطَّارَة", "هِنْد", "هَيَّا", "وِيكِيبِيدِيَا", "بَطَاطَا", "بَذْرَة", "بِدْعَة", "خَشِن", "زَهْرَة",
+    "سُجُق", "لُجُوء", "لُكْنَة",
 ];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
