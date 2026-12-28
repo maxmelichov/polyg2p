@@ -2,10 +2,9 @@
 
 `src/ms.rs` is [`id::word`](id.md) with the one Malay difference in the word reading (`sy` is `ʃ`; the
 Indonesian module writes espeak's `ç`), the ends of words (below), Malay number words (`sifar`, `lapan`, `seratus`, `sebilion`),
-symbol names (`peratus`, `paun sterling`) and English-style letter names for acronyms. Malay and
-Indonesian share the spelling to the letter for every sound and for the e / ə ambiguity, so the
-rules, the stress (penultimate, or the last syllable when the penult is a schwa) and the e-table
-are Indonesian's. See `docs/results/id.md` for the rule list.
+symbol names (`peratus`, `paun sterling`) and English-style letter names for acronyms. The two languages
+spell every sound alike, so the rules, the stress (penultimate, or the last syllable when the penult is a
+schwa) and the e-table are Indonesian's, after the Malay rule and table for e / ə below. See `docs/results/id.md` for the rule list.
 
 ## Accuracy vs Wiktionary (WikiPron `msa_latn_broad.tsv`)
 
@@ -31,9 +30,15 @@ vowel is `ʔ` (`anak` ˈanaʔ). The narrow Wiktionary list has `ə` for 454 of i
 recordings of Malaysian speakers a phone recogniser heard `k` in 11 of 275 such words. Until that date the module wrote `a` and `k`, as the older
 "baku" norm. Names and loans get the same ends (`Amerika`, `projek`), where Wiktionary often has `a` and `k`. Unlike espeak, stress is never on a schwa penult.
 
+## e and ə (2026-12-28)
+
+An e before a full e or an o in the last syllable of the stem is full too (`leher` lˈɛhɛr, `tempoh` tˈɛmpoh, `lesen` lˈɛsɛn). A table of
+Malay stems goes before the Indonesian one (`mesin` mˈɛsin, `kesan` kəsˈan, `sepak` sˈɛpaʔ). An open `a` at the end is `ə` after a schwa as
+well (`kena` kənˈə). The scores above are from before this change: some of these words were found through the same word list.
+
 ## Known gaps
 
-* e / ə stems that differ between Malay and Indonesian (the table is Indonesian's).
+* e / ə in rarer stems that the Malay table does not have.
 * The final `r` that Johor-Riau drops is written; `k` before a suffix (`anaknya`) is not glottalised.
 
 ## 2026-12-23: faults of the text pass

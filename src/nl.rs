@@ -42,10 +42,10 @@ const EXC: &[(&str, &str)] = &[
     ("toch", "tɔx"), ("nu", "ny"), ("zo", "zoː"), ("ja", "jaː"), ("nee", "neː"), ("hé", "heː"), ("oké", "oːkˈeː"),
     // irregular / loans
     ("bijzonder", "bizˈɔndər"), ("bijzondere", "bizˈɔndərə"), ("bijzonders", "bizˈɔndərs"), ("meteen", "mɛtˈeːn"),
-    ("beneden", "bənˈeːdən"), ("bevel", "bəvˈɛl"), ("benzine", "bɛnzˈinə"), ("generaal", "ɣeːnərˈaːl"), ("versie", "vˈɛrzi"),
+    ("beneden", "bənˈeːdən"), ("bevel", "bəvˈɛl"), ("benzine", "bɛnzˈinə"), ("sandwich", "sˈɛntʋɪtʃ"), ("sandwiches", "sˈɛntʋɪtʃəs"), ("ingrediënt", "ɪnɣreːdiˈɛnt"), ("ingrediënten", "ɪnɣreːdiˈɛntən"), ("genie", "ʒənˈi"), ("villa", "vˈilaː"), ("generaal", "ɣeːnərˈaːl"), ("versie", "vˈɛrzi"),
     ("versies", "vˈɛrzis"), ("baby", "bˈeːbi"), ("baby's", "bˈeːbis"), ("inderdaad", "ɪndərdˈaːt"), ("afrika", "ˈaːfrikaː"),
     ("amerika", "ɑmˈeːrikaː"), ("europa", "øːrˈoːpaː"), ("ingenieur", "ɪnʒeːnjˈøːr"), ("internet", "ˈɪntərnɛt"),
-    ("computer", "kɔmpjˈutər"), ("computers", "kɔmpjˈutərs"), ("team", "tim"), ("teams", "tims"), ("manager", "mˈɛnədʒər"),
+    ("computer", "kɔmpjˈutər"), ("computers", "kɔmpjˈutərs"), ("team", "tim"), ("teams", "tims"), ("magazine", "mɛɡəzˈin"), ("sloerie", "slˈuri"), ("magazines", "mɛɡəzˈins"), ("backpacker", "bˈɛkpɛkər"), ("backpackers", "bˈɛkpɛkərs"), ("manager", "mˈɛnədʒər"),
     ("weekend", "ʋˈikɛnt"), ("online", "ɔnlˈɑin"), ("website", "ʋˈɛpsɑit"), ("websites", "ʋˈɛpsɑits"), ("show", "ʃoː"),
     ("shows", "ʃoːs"), ("design", "dizˈɑɪn"), ("game", "ɡeːm"), ("games", "ɡeːms"), ("email", "ˈimeːl"), ("e-mail", "ˈimeːl"),
     ("mail", "meːl"), ("mails", "meːls"), ("club", "klɵp"), ("clubs", "klɵps"), ("jazz", "dʒɛs"), ("jeans", "dʒins"),
@@ -405,6 +405,22 @@ fn reform_sch(w: &str) -> String {
     out
 }
 
+/// Endings written after an apostrophe.
+const APOSTROPHE_END: &[(&str, &str)] = &[
+    ("er", "ər"), ("ers", "ərs"), ("en", "ən"), ("t", "t"), ("te", "tə"), ("ten", "tən"), ("de", "də"), ("den", "dən"), ("je", "jə"), ("jes", "jəs"),
+    ("tje", "tjə"), ("tjes", "tjəs"), ("etje", "ətjə"), ("etjes", "ətjəs"),
+];
+
+/// An abbreviation in small letters with a vowel that is read letter by letter: no word is made as hbo, vwo, vmbo are; apk and cao are listed (spell.rs).
+fn letter_names(w: &str) -> Option<String> {
+    if !w.is_ascii() {
+        return None;
+    }
+    let unreadable = w.len() <= 4 && w.find(['a', 'e', 'i', 'o', 'u']).is_some_and(|k| k > 1 && k + 1 == w.len()) && !valid_onset(w) && !w[1..].starts_with(['h', 'j', 'r', 'l', 's', 'w', 'z']);
+    let listed = crate::spell::NL_BY_LETTER.contains(&w.to_ascii_uppercase().as_str());
+    (unreadable || listed).then(|| crate::spell::spell(w, crate::Lang::Nl)).flatten()
+}
+
 pub fn word(lw: &str) -> String {
     let w: String = lw.chars().filter(|c| c.is_alphabetic() || matches!(c, '\'' | '-' | '’')).collect::<String>().replace('’', "'");
     if !w.chars().any(|c| c.is_alphabetic()) {
@@ -429,7 +445,16 @@ pub fn word(lw: &str) -> String {
         if b == "s" || b.is_empty() {
             return format!("{}s", word(a));
         }
+        // an ending after letters that are read by name (sms'en, hbo'er, cd'tje), or after a word (baby'tje, havo'er)
+        if let Some((_, end)) = APOSTROPHE_END.iter().find(|(e, _)| *e == b) {
+            let a = letter_names(a).unwrap_or_else(|| word(a));
+            let glide = if a.ends_with("eː") && end.starts_with('ə') { "j" } else { "" };
+            return format!("{a}{glide}{end}");
+        }
         return word(&format!("{a}{b}"));
+    }
+    if let Some(p) = letter_names(&w) {
+        return p;
     }
     if let Some(p) = lookup(&w) {
         return p;
@@ -469,7 +494,7 @@ const IN_LOAN: &[&str] = &[
     "inductie", "infectie", "inflectie", "infractie", "infusie", "injectie", "inspectie", "instantie", "instructie", "intentie", "introductie", "introspectie", "invasie", "inventie", "intolerantie", "incontinentie", "incompetentie",
     "incongruentie", "inconsistentie", "indifferentie", "indulgentie", "insolventie", "insurgentie",
     "inadvertentie", "incandescentie", "incidentie", "incoherentie", "inconsequentie", "inconstantie", "indecentie", "indictie", "indigentie", "indolentie", "inductantie", "inferentie", "influentie", "inherentie", "injunctie", "insistentie", "insolentie",
-    "intransigentie",
+    "intransigentie", "infanterie",
 ];
 
 /// Adjectives of two parts have the main stress on the last full syllable before -ig, -lijk, -baar, -zaam (afhˈankelijk, veelzˈijdig), and those in
@@ -775,7 +800,7 @@ const MEMBERS: &str = "\
     naam nacht nagel nat natuur nek nerf nest neus nieuws nood noot norm nummer oester oever offer olie olifant onderwijs onderzoek oogst oord oordeel \
     oorlog oost orde organisatie orgel paal paar paard pad pak paleis pan pand papier park partij pas patroon patrouille paus pers persoon pest pet \
     pijl pijn pijp pin plaat plaats plan plank plant plas plein plek ploeg poes pol polder pomp pont poort poot pop post pot praat prent prijs prik \
-    prins proef punt put raad raam rad ramp rand rat rechten rechter reeks regel regen reis rek reken rekening rest reus rib ridder riem riet rif rijk \
+    prins proef punt put raad raam rad ramp rand rat rechten rechter reeks regel regen reis rek reken rekenaar rekening rest reus rib ridder riem riet rif rijk \
     rijst ritme roede roem roer rok roman romp rood rook room roos rots rug ruim ruimte ruiter rust saus schaal schaap schade schaduw schakel schat \
     scheiding scheld scherm scherp schild schilder schip schoen school schoot schot schotel schouw schrift schrijf schrijver schuld schuur slaaf slaap \
     slag slager slak slang slecht slee sleutel slijm sloot slot smaak smid snede sneeuw snel snelheid snoep soep soldaat soort spaar span spanning spek \
@@ -790,7 +815,7 @@ const MEMBERS: &str = "\
     wapen warm warmte was water weg weide wereld werk werken werker werp werper wesp west wet wetenschap wezen wiel wier wijf wijk wijn wijs wind \
     winkel winter wit woede woestijn wolf wolk woning woord worm worst wortel woud wraak zaad zaag zaak zaal zacht zak zalf zalm zand zang zanger \
     zee zeep zeer zegel zeil zelf zender zenuw zetel zetting ziek ziekte ziel zijde zin zoeker zoen zon zonde zone zoon zorg zout zucht zuid zuil \
-    zuivel zus zuster zwaan zwaar zwam zwart zweer zweet zwem zwemmer baby foto drone bliksem klimaat seizoen termijn garnizoen automaat kapitaal hospitaal fabrikant muzikant predikant diamant chauffeur redacteur procedure syndroom limonade brigadier lokaal portaal kwartaal prostaat promenade gaard contact";
+    zuivel zus zuster zwaan zwaar zwam zwart zweer zweet zwem zwemmer baby foto drone bliksem klimaat seizoen termijn garnizoen automaat kapitaal hospitaal lantaarn fabrikant muzikant predikant diamant chauffeur redacteur procedure syndroom limonade brigadier lokaal portaal kwartaal prostaat promenade gaard contact";
 /// Short ones whose letters are also the end of many a simple word (hamster, handel, zadel, winkel): only after a member.
 const MEMBERS_SHORT: &str = "aard beer bel bes bol bot ding eet eeuw erf eter geweer haan haar hel hol hop ijs kers laan leer les maag mes net oog oom oor oven peer pil recht rechts rem rit rol \
     stal steel ster tang tel term uur vel zuur";
@@ -889,7 +914,7 @@ fn members() -> &'static HashMap<String, u8> {
         }
         // the words of the table: koffie|machine, thuis|computer
         for (w, _) in EXC {
-            if w.chars().count() >= 5 && w.chars().all(char::is_alphabetic) && !FUNC.contains(w) && !matches!(*w, "lijken" | "lijkt" | "thuis" | "tabel" | "tabellen") {
+            if w.chars().count() >= 5 && w.chars().all(char::is_alphabetic) && !FUNC.contains(w) && !matches!(*w, "lijken" | "lijkt" | "thuis" | "tabel" | "tabellen" | "genie") {
                 m.entry(w.to_string()).or_insert(1);
             }
         }
@@ -917,7 +942,8 @@ fn left_ok(l: &str, r: &str) -> bool {
     let r0 = r.chars().next().unwrap_or('#');
     // sch is one onset (boog|schieten); a stop + r, l may be the onset of the second member (slaap|gebrek, not slaapgeb|rek)
     let cluster = matches!(r0, 'r' | 'l') && matches!(last, 'b' | 'd' | 'g' | 'k' | 'p' | 't' | 'f' | 'v' | 'c');
-    if last == 's' && r.starts_with("ch") || cluster && n < 4 {
+    // (zak|lamp, dak|raam: both are listed words; not matroos)
+    if last == 's' && r.starts_with("ch") || cluster && n < 4 && (members().get(l) != Some(&2) || l == "mat" && r.starts_with("ro")) {
         return false;
     }
     // the endings of past forms, comparatives and nouns: vermin|derde, war|mere, kerst|ening; schap|pers, ge|vers
@@ -1138,6 +1164,10 @@ fn parts(w: &str, depth: usize) -> String {
             if *p == "ge" && (rem.starts_with("ving") || rem.starts_with("ner")) {
                 continue; // om-geving, wet-geving
             }
+            // heren|boer, heren|huis are no her-, nor is herberg; genitief, geniaal, genius have the Latin gen-
+            if *p == "her" && (rem.starts_with("en") && !rem.starts_with("enig") || rem.starts_with("berg") && !rem.starts_with("bergi")) || *p == "ge" && ["nia", "nit", "niu"].iter().any(|x| rem.starts_with(x)) {
+                continue;
+            }
             // geologie, geografie, geometrie: the Greek geo-, not ge- + o (geopend, geordend)
             if *p == "ge" && rem.strip_prefix('o').is_some_and(|x| ["log", "graf", "metr", "poli", "fys", "ther", "centr", "morf", "magn", "dri"].iter().any(|y| x.starts_with(y))) {
                 continue;
@@ -1149,8 +1179,8 @@ fn parts(w: &str, depth: usize) -> String {
         }
         for p in PREFIX_STRESSED {
             let Some(rem) = w.strip_prefix(p) else { continue };
-            // meester|schap is no mee + ster
-            if !valid_onset(rem) || *p == "mee" && rem.starts_with("ster") {
+            // meester|schap is no mee + ster, naderen no na + deren
+            if !valid_onset(rem) || *p == "mee" && rem.starts_with("ster") || *p == "na" && rem.starts_with("der") || *p == "af" && rem.starts_with("fiche") {
                 continue;
             }
             let rc = rem.chars().next().unwrap_or('#');
@@ -1395,7 +1425,7 @@ fn open_before(cl: &str, next_vowel: bool) -> bool {
 
 /// Stress-attracting suffixes: (suffix, index of the stressed vowel group counted from the end).
 const STRESS_SUFFIX: &[(&str, usize)] = &[
-    ("erings", 2), ("erne", 2), ("elle", 2), ("ette", 2), ("esse", 2), ("enne", 2),
+    ("iches", 2), ("iche", 2), ("erings", 2), ("erne", 2), ("elle", 2), ("ette", 2), ("esse", 2), ("enne", 2),
     ("ië", 3), ("iteiten", 2), ("iteit", 1), ("aties", 2), ("atie", 2), ("ische", 3), ("isch", 2), ("ismen", 2), ("isme", 2),
     ("ect", 1), ("ecten", 2), ("uct", 1), ("ucten", 2), ("ict", 1), ("icten", 2), ("iëren", 2), ("ures", 2), ("fases", 2), ("kanen", 2), ("ianen", 2), ("biel", 1), ("fiel", 1), ("tiel", 1),
     ("isten", 2), ("ist", 1), ("uren", 2), ("uur", 1), ("eringen", 3), ("ering", 2), ("eren", 2), ("erijen", 2), ("erij", 1),
@@ -1410,6 +1440,10 @@ const STRESS_SUFFIX: &[(&str, usize)] = &[
     // Romance -es (proces, adres, succes) and the stressed feminine -es (prinses, lerares), with the plural -essen
     ("essen", 2), ("es", 1),
 ];
+
+/// Nouns in -rie with the stress on the vowel before it (serie, historie), without the -ie; the others have it on the ending (galerie, theorie).
+const PENULT_RIE: &[&str] = &["ser", "mater", "bacter", "arter", "inister", "myster", "mister", "histor", "sistor", "glor", "memor", "victor", "por"];
+const FINAL_SERIE: &[&str] = &["tisser", "rasser", "rosser", "fiser"];
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum K {
@@ -1612,7 +1646,12 @@ fn stem(w: &str) -> String {
     // -- stress
     let mut stress: Option<usize> = None;
     let wb: String = c.iter().map(|&x| if x == 'ë' { x } else { base(x) }).collect();
-    for (suf, from_end) in STRESS_SUFFIX {
+    // galerˈie, hysterˈie, theorˈie, but sˈerie, histˈorie
+    let penult = |b: &str| PENULT_RIE.iter().any(|x| b.ends_with(x)) && !FINAL_SERIE.iter().any(|x| b.ends_with(x));
+    if m >= 2 && wb.strip_suffix('s').unwrap_or(&wb).strip_suffix("ie").is_some_and(penult) {
+        stress = Some(m - 2);
+    }
+    for (suf, from_end) in STRESS_SUFFIX.iter().filter(|_| stress.is_none()) {
         // compounds of brief, dief, lief (liefdesbrief)
         if *suf == "ief" && ["brief", "dief", "elief"].iter().any(|x| w.ends_with(x)) && w != "relief" {
             continue;
@@ -1641,8 +1680,7 @@ fn stem(w: &str) -> String {
             if !(letters(m - 1) == "ie" || (*suf == "ieën" && m >= 2 && letters(m - 2) == "ie")) {
                 break;
             }
-            let b = before(m - 1);
-            if b.ends_with('l') || b.ends_with("er") {
+            if before(m - 1).ends_with('l') {
                 break;
             }
         } else if kind[cand] != K::Full {
@@ -1725,7 +1763,11 @@ fn stem(w: &str) -> String {
                         let r: String = c[unit_start(&u, idx) + 2..].iter().collect();
                         ["isch", "isme", "ist", "iek"].iter().any(|x| r.starts_with(x))
                     };
-                    if hiatus || romance && k > 0 && k + 1 < m && !stressed {
+                    if l == "e" && k + 2 == m && k > 0 && stress == m - 1 && letters(m - 1) == "ie" && coda(m - 1).is_empty() && cd == "r" {
+                        "ə".to_string() // galerie, hysterie
+                    } else if cd == "rg" && w.ends_with("bergen") {
+                        "ɛ".to_string() // Albergen, as berg
+                    } else if hiatus || romance && k > 0 && k + 1 < m && !stressed {
                         "eː".to_string()
                     } else {
                         // a Latin prefix is not a stem: no linker after con-/com-/dis-/ex-/pro-/trans- (consensus, condensator)
@@ -1736,6 +1778,8 @@ fn stem(w: &str) -> String {
                     "u".to_string()
                 } else if l == "y" && (matches!(cd, "c" | "t" | "l" | "sc" | "s") || ["ch", "cl", "ss", "st"].iter().any(|x| cd.starts_with(x)) && cd != "st") {
                     "i".to_string() // y is i in a closed syllable too: psychose, systeem, acryl
+                } else if l == "i" && cd == "ch" && ["iche", "iches"].iter().any(|x| wb.ends_with(x)) {
+                    "i".to_string() // affiche, cliché
                 } else if l == "ai" && cd.starts_with('r') {
                     "ɛː".to_string()
                 } else if l == "i" && cd.starts_with("sch") && (!has_next || (k + 2 == m && kind[k + 1] == K::Schwa)) {
@@ -1940,8 +1984,8 @@ fn cons(s: &str, cx: Ctx) -> String {
                     if cx.first && i == 0 {
                         // chl-/chr- (chloor, chronisch) are Greek x; christ- is rewritten to krist- in `rewrite`
                         out.push(if matches!(n2, 'r' | 'l') { 'x' } else { 'ʃ' });
-                    } else if i > 0 && c[i - 1] == 't' {
-                        out.push('ʃ');
+                    } else if i > 0 && c[i - 1] == 't' || n == 2 && cx.prev_letters == "i" && matches!(cx.after, "e" | "es") {
+                        out.push('ʃ'); // match; affiche, postiche
                     } else {
                         out.push('x');
                     }
@@ -1972,8 +2016,8 @@ fn cons(s: &str, cx: Ctx) -> String {
             'n' => {
                 if nx == 'g' {
                     out.push('ŋ');
-                    // loans: congres, mango, Hongarije keep the g
-                    if i + 2 == n && cx.next_letters.starts_with(|x: char| matches!(x, 'a' | 'o' | 'u')) {
+                    // loans: congres, mangrove, mango, Hongarije keep the g
+                    if i + 2 == n && cx.next_letters.starts_with(|x: char| matches!(x, 'a' | 'o' | 'u')) || n2 == 'r' && matches!(cx.before, "co" | "ko" | "ma") {
                         out.push('ɣ');
                     }
                     i += 2;

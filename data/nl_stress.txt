@@ -14,7 +14,7 @@ N ^kalEnder ^rebEl ^karwEi ^sigAar ^sigAr ^sigarEt ^sigarEtt ^barbAar ^barbAr ^a
 N ^getUig ^bedrIjf ^bedrIjv ^gazOn ^kapOt ^balAns ^kwartIer ^rapPort ^rappOrt ^transpOrt ^importAnt ^plafOnd ^pensiOen ^miljOen ^miljArd ^persOon ^persOn ^patrOon ^patrOn
 N ^affAire ^crapUul ^carriÈre ^carriEre ^tafereEl ^taferEel ^taferEl ^amAndel ^fabrIek ^muzIek ^praktIjk ^publIek ^republIek ^hallO
 # names
-N ^nikolAas ^parIjs ^rebEcca ^louIsa ^barcelOna ^marOkko ^casablAnca ^mendOza ^suzAnna ^elIza ^dorothEa ^bElgië ^singapOre ^corInthe ^johAnnes ^helEna ^marIa ^sofIa ^arizOna
+N ^nikolAas ^parIjs ^rebEcca ^louIsa ^barcelOna ^marOkko ^casablAnca ^mendOza ^suzAnna ^elIza ^dorothEa ^bElgië ^singapOre ^corInthe ^johAnnes ^helEna ^marIa ^sofIa ^arizOna ^terschElling
 A ^unEsco ^amerikAans ^amerikAan ^amerikAn ^afrikAan ^afrikAn ^afrikAans ^mexicAan ^mexicAn ^mexicAans ^bengAals ^bastiAan
 # adjectives
 A ^enOrm ^extrEem ^extrEm ^algemEen ^algemEn ^divErs ^stabIel ^mobIel ^modErn ^intErn ^extErn ^concrEet ^concrEt ^absolUut ^absolUt ^privÉ ^flexIbel ^flexIbele ^interessAnt ^elegAnt ^ellEndig ^volwAssen ^volkOmen ^volmAakt

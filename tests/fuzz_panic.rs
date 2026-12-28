@@ -101,6 +101,15 @@ fn fr_never_panics() {
     assert!(bad.is_empty(), "{} panicking lines, first: {:?}", bad.len(), &bad[..bad.len().min(5)]);
 }
 
+/// A letter with another length in lower case shifted the ss of a Swiss spelling.
+#[test]
+fn de_swiss_ss_after_a_dotted_capital() {
+    let g = engine();
+    for w in ["İzmİrgrosshandel", "İİgrosses", "GROẞSTRASSE", "İẞstrasse"] {
+        g.phonemize(w, Lang::De);
+    }
+}
+
 /// Word-initial `tient…`: `ti_is_s` looked at the letter before the word start.
 #[test]
 fn fr_word_initial_tient() {

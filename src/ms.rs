@@ -9,8 +9,9 @@
 //! bahˈasə), `k` after a vowel is `ʔ` (`anak` ˈanaʔ). The number words and symbol names are Malay
 //! (`sifar`, `lapan`, `seratus`, `peratus`), not Indonesian.
 //!
-//! Not modelled: the e/ə choices that differ between the two languages (the stem table is built from
-//! Indonesian data), the silent final r of Johor-Riau, borrowed Arabic `q`/`kh` details.
+//! The e/ə choice has a rule and a table of its own (`STEMS`) before those of Indonesian.
+//!
+//! Not modelled: the silent final r of Johor-Riau, borrowed Arabic `q`/`kh` details.
 
 use crate::Out;
 
@@ -21,17 +22,33 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "dabəlju", "ɛks", "wai", "zɛd",
 ]);
 
+/// Malay stems whose e the rules or the Indonesian table get wrong, as `E_TABLE` in id.rs. Sorted.
+const STEMS: crate::id::Stems = &[
+    ("=endah", "e"), ("=kewangan", "ə"), ("=serang", "ə"), ("=teras", "ə"), ("antelop", "ə"), ("beca", "e"), ("bentong", "ə"), ("betong", "ə"),
+    ("bolasepak", "e"), ("canselor", "ə"), ("cereka", "əe"), ("cerpen", "əe"), ("dekad", "e"), ("ehwal", "e"), ("elak", "e"), ("elemen", "eəe"),
+    ("elus", "ə"), ("empayar", "e"), ("engkaulah", "ə"), ("enjin", "e"), ("eram", "ə"), ("esah", "ə"), ("esak", "ə"), ("gabenor", "ə"), ("hela", "e"),
+    ("helah", "e"), ("hemah", "e"), ("hemat", "e"), ("herba", "e"), ("jeda", "e"), ("jerteh", "əe"), ("justeru", "ə"), ("kamera", "e"),
+    ("kaunselor", "ə"), ("kepong", "ə"), ("kerteh", "əe"), ("kesan", "ə"), ("khemah", "e"), ("kolesom", "ə"), ("kompeten", "əe"), ("kontena", "e"),
+    ("leceh", "ee"), ("leka", "e"), ("lepak", "e"), ("melodi", "e"), ("memesan", "əə"), ("mengendah", "əe"), ("menyemak", "əe"), ("menyewa", "əe"),
+    ("merbok", "ə"), ("mesin", "e"), ("mesti", "ə"), ("nescaya", "ə"), ("pandemik", "e"), ("peha", "e"), ("pemesan", "əə"), ("penyemak", "əe"),
+    ("penyewa", "əe"), ("peta", "ə"), ("reda", "e"), ("regu", "e"), ("sedekah", "əe"), ("selebriti", "ee"), ("semak", "e"), ("sepak", "e"),
+    ("seremban", "əə"), ("seri", "ə"), ("setem", "əe"), ("tekak", "ə"), ("tekan", "ə"), ("temenggong", "əə"), ("temerloh", "əə"),
+];
+
 pub fn word(lw: &str) -> String {
+    if lw == "umno" {
+        return "ˈamno".into();
+    }
     // gh is a fricative in Malay (baligh, loghat; Indonesian has a stop)
-    let w = crate::id::word(lw);
+    let w = crate::id::word_with(lw, STEMS);
     let w = if lw.replace("ngh", "").contains("gh") { w.replacen('ɡ', "ɣ", 1) } else { w };
     w.split(' ').map(ending).collect::<Vec<_>>().join(" ")
 }
 
-/// The end of a word: kita kˈitə, anak ˈanaʔ (ya jˈa and bank bˈaŋk stay).
+/// The end of a word: kita kˈitə, kena kənˈə, anak ˈanaʔ (ya jˈa and bank bˈaŋk stay).
 fn ending(p: &str) -> String {
     match p.strip_suffix('a') {
-        Some(s) if !s.ends_with('ˈ') => return format!("{s}ə"),
+        Some(s) if !s.ends_with('ˈ') || s.contains('ə') => return format!("{s}ə"),
         _ => {}
     }
     match p.strip_suffix('k') {
@@ -128,6 +145,7 @@ mod tests {
             ("anak-anak", "ˈanaʔ ˈanaʔ"),
             ("ya", "jˈa"),
             ("bank", "bˈaŋk"),
+            ("kena", "kənˈə"),
             ("khabar", "xˈabar"),
             ("melayu", "məlˈaju"),
             ("sekolah", "səkˈolah"),
@@ -135,6 +153,11 @@ mod tests {
         ] {
             assert_eq!(word(w), p, "{w}");
         }
+    }
+
+    #[test]
+    fn table_sorted() {
+        assert!(super::STEMS.windows(2).all(|w| w[0].0 < w[1].0));
     }
 
     #[test]

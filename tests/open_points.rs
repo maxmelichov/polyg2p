@@ -94,3 +94,28 @@ fn html_references_are_the_characters() {
     assert_eq!(polyg2p::text::entities("a &foo; b & c;"), "a &foo; b & c;");
     polyg2p::text_pass_digits("R&D; AT&T;", Lang::En);
 }
+
+/// Words one of the sources of each language contradicted, each next to a word that a wider rule would spoil (Reispass, neutrálny, betul, kebo).
+#[test]
+fn words_read_against_a_dictionary() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
+    let g = G2p::new(Some(&dir));
+    let words: &[(&str, &[(&str, &str)])] = &[
+        ("sv", &[("också", "ˈɔksɔ"), ("japan", "jˈɑːpan"), ("vitgumpsnäppa", "vˈiːtɡˌɵmpsnˌɛpa"), ("fokusera", "fʊkɵsˈeːra"), ("gullmarsplan", "ɡˈɵlmˌaʂplˌɑːn"), ("avinstallera", "ˈɑːvɪnstalˌeːra")]),
+        ("da", &[("W", "dˈʌbəlve"), ("hindre", "hˈendʁɐ"), ("ragout'er", "ʁɑɡˈuɐ"), ("cd'er", "sˈeːˀdˌeːˀɐ")]),
+        ("nl", &[("hbo", "hˌaːbˌeːˈoː"), ("sms'en", "ɛsɛmˈɛsən"), ("cd'tje", "seːdˈeːtjə"), ("herenboer", "hˈeːrənbˌur"), ("genitief", "ɣeːnitˈif"), ("affiche", "ɑfˈiʃə"), ("serie", "sˈeːri"), ("historie", "hɪstˈoːri"), ("materie", "maːtˈeːri"), ("galerie", "ɣaːlərˈi"), ("congres", "kɔŋɣrˈɛs"), ("rekenaar", "rˈeːkənaːr"), ("genie", "ʒənˈi"), ("nadert", "nˈaːdərt"), ("EHBO", "ˌeːhˌaːbˌeːˈoː"), ("baby", "bˈeːbi"), ("zaklamp", "zˈɑklˌɑmp"), ("matroos", "maːtrˈoːs"), ("sloerie", "slˈuri"), ("magazine", "mɛɡəzˈin")]),
+        ("af", &[("Theo", "tˈiu"), ("prinses", "prənsˈɛs"), ("koraalrif", "kurˈɑːlrˌəf"), ("vermy", "fərmˈəi"), ("gely", "xəlˈəi"), ("versie", "fˈɛrsi"), ("jellie", "ʤˈæli"), ("bergie", "bˈærxi"), ("prinsessie", "prənsˈɛsi"), ("gebruik", "xəbrˈœyk")]),
+        ("de", &[("'ne", "nə"), ("’nen", "nən"), ("Strasse", "ʃtɾˈɑːsə"), ("Reispass", "rˈaɪspˌas"), ("unanständig", "ˈʊnˌanʃtˌɛndɪç"), ("Gigabyte", "ɡˈiːɡabˌaɪt"), ("Weggabelung", "vˈeːkɡˌɑːbəlʊŋ"), ("Wegfall", "vˈɛkfˌal"), ("gebracht", "ɡəbɾˈaxt"), ("blubb", "blˈʊp"), ("Kreißsaal", "kɾˈaɪszˌɑːl"), ("Sitten", "zˈɪtən"), ("königlich", "kˈøːnɪklɪç"), ("Königreich", "kˈøːnɪkrˌaɪç"), ("Tennisclub", "tˈɛnɪsklʊp"), ("Influencer", "ˈɪnfluːɛnsɜ"), ("vor", "fˌoːɾ"), ("Vorstoss", "fˈoːɾʃtˌoːs"), ("Weggefährte", "vˈeːkɡəfˌɛːɾtə"), ("Großeinsatz", "ɡɾˈoːsˌaɪnzˌaʦ"), ("süßeste", "zˈyːsəstə"), ("Fußballerin", "fˈuːsbˌalərɪn")]),
+        ("sk", &[("kabinet", "kˈabinet"), ("dekan", "dˈekan"), ("jedenadvadsať", "jˈedenadvatsac"), ("normálne", "nˈormaːlɲe"), ("modernejší", "mˈoderɲejʃiː"), ("neobyčajný", "ɲˈeobiʧajniː"), ("neurobil", "ɲˈeurobil"), ("neutrálny", "nˈeʊtraːlni"), ("gazda", "ɡˈazda"), ("Kinshasa", "kˈinʃasa"), ("sme", "zme"), ("keďže", "kˈeʤe"), ("nadísť", "nˈadiːsc"), ("podiel", "pˈoɟɪ̯el"), ("periodika", "pˈeriodika"), ("neurochirurg", "nˈeʊroxirurk"), ("debate", "dˈebace")]),
+        ("ms", &[("letak", "lətˈaʔ"), ("mesin", "mˈɛsin"), ("UMNO", "ˈamno"), ("isteri", "istərˈi"), ("leher", "lˈɛhɛr"), ("betul", "bətˈul"), ("tempoh", "tˈɛmpoh"), ("bersekolah", "bərsəkˈolah"), ("kecil", "kəʧˈil"), ("peta", "pətˈə"), ("masyhur", "mˈaʃhur"), ("system", "sjstˈɛm"), ("mengebom", "məŋəbˈom"), ("terendah", "tərəndˈah"), ("cerpen", "ʧərpˈɛn")]),
+        ("id", &[("letak", "lətˈak"), ("serius", "sɛrˈius"), ("beres", "bərˈɛs"), ("mesin", "məsˈin")]),
+        ("nb", &[("Molde", "mˈɔldə"), ("Skien", "ʃˈeːən"), ("date", "dˈæɪt"), ("bilde", "bˈɪldə"), ("flekkhyene", "flˈɛkhyˌeːnə"), ("bæsj", "bˈæʃ"), ("væske", "vˈɛskə")]),
+        ("en", &[("d'you", "ʤuː"), ("chaiwallah", "ʧˈaɪwˌɑːlɑː"), ("butene", "bjˈuːtiːn"), ("onocentaur", "ˌɑːnoʊsˈɛntɔːɹ"), ("bexarotene", "bɛksˈɛɹoʊtˌiːn"), ("contretemps", "kˈɑːntɹətˌɑːn"), ("Droitwich", "dɹˈɔɪtwɪʧ")]),
+        ("ar", &[("هند", "ˈhind"), ("نوح", "ˈnuːħ"), ("لندن", "ˈlandan"), ("في أوروبا", "ˈfiː ʔuːˈrubbaː"), ("قماش", "quˈmaːʃ"), ("عنب", "ˈʕinab"), ("شامبو", "ˈʃaːmbuː"), ("ولندن", "waˈlandan"), ("بلوط", "balˈluːtˤ"), ("بساط", "biˈsaːtˤ"), ("تلفزيون", "tilifizˈjuːn")]),
+    ];
+    for (l, rows) in words {
+        for (w, want) in *rows {
+            assert_eq!(g.phonemize(w, Lang::parse(l).unwrap()), *want, "{l} {w}");
+        }
+    }
+}

@@ -147,6 +147,8 @@ impl German {
     /// letter-to-sound trees, the letter rules.
     fn open_word(&self, w: &str) -> String {
         let p = self.open_parts(w);
+        // blubb
+        let p = p.strip_suffix("pp").map(|b| format!("{b}p")).unwrap_or(p);
         if self.open.l2s.is_none() { p } else { numbers_and_south(&w.to_lowercase(), voiceless(&p)) }
     }
 
@@ -169,6 +171,26 @@ impl German {
         let known = listed(w).filter(|_| !verb_only);
         if known.is_none() && (lw.chars().count() < 3 || !lw.contains(is_v)) {
             return rules_word(&lw);
+        }
+        // un|anständig: no word begins with u|nan
+        if known.is_none() && let Some(b) = lw.strip_prefix("un").filter(|b| b.starts_with("an") && !b.starts_with("anim")) {
+            return format!("ˈʊn{}", secondary(&self.open_parts(b)));
+        }
+        // Giga|byte
+        if let Some((a, s)) = lw.strip_suffix("byte").map(|a| (a, "")).or_else(|| Some((lw.strip_suffix("bytes")?, "s"))).filter(|(a, _)| a.len() > 2) {
+            return format!("{}bˌaɪt{s}", self.open_parts(a));
+        }
+        // the noun Weg (Weg|gabelung), not weg- (Wegfall)
+        const WAY: &[&str] = &[
+            "gabelung", "genosse", "gefährt", "begleiter", "bereiter", "beschreibung", "biegung", "führung", "kreuz", "marke", "markierung", "netz", "rand", "ränd", "strecke", "stück", "weiser", "zehrung",
+        ];
+        if known.is_none() && noun && let Some(b) = lw.strip_prefix("weg").filter(|b| WAY.iter().any(|x| b.starts_with(x))) {
+            return format!("vˈeːk{}", secondary(&self.open_parts(&capitalize(b))));
+        }
+        // Groß|einsatz, größt|möglich, Fußball|profi
+        const HEADS: &[(&str, &str, &str)] = &[("groß", "ein", "ɡɾˈoːs"), ("größt", "mög", "ɡɾˈøːst"), ("fußball", "", "fˈuːsbˌal")];
+        if known.is_none() && let Some((b, p)) = HEADS.iter().find_map(|(a, next, p)| Some((lw.strip_prefix(a).filter(|b| b.len() > 3 && b.starts_with(next) && !b.starts_with("er"))?, p))) {
+            return format!("{p}{}", secondary(&self.open_parts(&if noun { capitalize(b) } else { b.to_string() })));
         }
         // be|eindrucken, be|einträchtigen: neither Bee- nor a compound
         if known.is_none() && lw.starts_with("beein") {
@@ -401,6 +423,10 @@ impl German {
             }
             return out;
         }
+        // 'ne, 'nen: eine, einen (the list has them without the sign)
+        if let Some(b) = w.strip_prefix(['\'', '’']).filter(|b| ["ne", "nem", "nen", "ner"].contains(b)) {
+            return self.word(b);
+        }
         let lw = w.to_lowercase();
         if let Some((parts, end)) = number_parts(&lw) {
             return self.word(&parts) + end;
@@ -408,6 +434,9 @@ impl German {
         if lw.contains('ß')
             && let Some(r) = reform_ss(w)
         {
+            return self.word(&r);
+        }
+        if let Some(r) = swiss_ss(w) {
             return self.word(&r);
         }
         if let Some(f) = self.func.get(lw.as_str()) {
@@ -1135,7 +1164,9 @@ const FREQUENT: &[(&str, &str)] = &[
     ("nazis", "nˈɑːtsiːs"),
     ("ne", "nə"),
     ("negativ", "neːɡatˈiːf"),
-    ("nem", "nˈeːm"),
+    ("nem", "nəm"),
+    ("nen", "nən"),
+    ("ner", "nɜ"),
     ("nichts", "nˈɪçts"),
     ("niemals", "nˈiːmɑːls"),
     ("nix", "nˈɪks"),
@@ -1398,15 +1429,28 @@ fn th_seam(before: &str, rest: &str) -> bool {
 }
 
 const OVERRIDE: &[(&str, &str)] = &[
+    ("appendices", "apˈɛndiːtseːs"),
     ("cafe", "kafˈeː"),
     ("cafes", "kafˈeːs"),
     ("café", "kafˈeː"),
     ("cafés", "kafˈeːs"),
     ("dagegen", "daɡˈeːɡən"),
     ("heutzutage", "hˈɔøtsuːtˌɑːɡə"),
+    ("indices", "ˈɪndiːtseːs"),
+    ("influencer", "ˈɪnfluːɛnsɜ"),
+    ("influencerin", "ˈɪnfluːɛnsərɪn"),
+    ("influencern", "ˈɪnfluːɛnsɜn"),
+    ("influencers", "ˈɪnfluːɛnsɜs"),
+    ("julfest", "jˈuːlfˌɛst"),
+    ("matrices", "matɾˈiːtseːs"),
+    ("matrix", "mˈɑːtɾɪks"),
     ("offenherzigkeit", "ˈɔfənhˌɛɾtsɪçkaɪt"),
+    ("puthenne", "pˈuːthˌɛnə"),
+    ("puthennen", "pˈuːthˌɛnən"),
     ("rene", "rənˈeː"),
     ("rené", "rənˈeː"),
+    ("süßeste", "zˈyːsəstə"),
+    ("süßesten", "zˈyːsəstən"),
     ("unproblematisch", "ˈʊnpɾoːbleːmˌɑːtɪʃ"),
     ("unproblematische", "ˈʊnpɾoːbleːmˌɑːtɪʃə"),
     ("unproblematischen", "ˈʊnpɾoːbleːmˌɑːtɪʃən"),
@@ -1741,6 +1785,17 @@ fn numbers_and_south(w: &str, p: String) -> String {
         }
         if south {
             p = p.replace(&format!("z{m}yːd"), &format!("z{m}yːt"));
+        }
+        // brachten, angebracht, not brach
+        if w.contains("bracht") {
+            p = p.replace(&format!("bɾ{m}ɑːxt"), &format!("bɾ{m}axt"));
+        }
+        if w.contains("club") {
+            p = p.replace(&format!("kl{m}uːp"), &format!("kl{m}ʊp"));
+        }
+        // -ig before another ich-sound is ɪk: lediglich, Königreich
+        if w.contains("iglich") || w.contains("königreich") {
+            p = p.replace("ɪçlɪç", "ɪklɪç").replace(&format!("ɪçr{m}aɪç"), &format!("ɪkr{m}aɪç"));
         }
     }
     p
@@ -2652,6 +2707,19 @@ fn reform_ss(w: &str) -> Option<String> {
         }
     }
     changed.then_some(out)
+}
+
+/// Switzerland writes ss for ß: the stems with a long vowel that no other word has (Strasse, Grösse; not Masse, Schloss).
+fn swiss_ss(w: &str) -> Option<String> {
+    const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab"];
+    let lw = w.to_lowercase();
+    // (not Reis|pass, Fussel)
+    let (at, x) = LONG.iter().find_map(|x| Some((lw.find(x)?, x))).filter(|&(at, x)| !x.starts_with("sp") || at == 0)?;
+    // (a letter before it can have another length in lower case: İ)
+    let ss = at + x.find("ss")?;
+    w.get(ss..ss + 2).filter(|x| x.eq_ignore_ascii_case("ss"))?;
+    let new = format!("{}ß{}", w.get(..ss)?, w.get(ss + 2..)?);
+    (!["grossist", "grosso", "fussel", "strasser"].iter().any(|x| lw.contains(x)) && reform_ss(&new).is_none()).then_some(new)
 }
 
 fn is_diph(a: char, b: char) -> bool {

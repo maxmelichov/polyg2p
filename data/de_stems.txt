@@ -308,6 +308,7 @@ kraut
 krebs
 kreide
 kreis
+kreiß
 kreuz
 krieg
 krone

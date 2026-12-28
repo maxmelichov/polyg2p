@@ -279,12 +279,22 @@ pub fn word(w: &str) -> String {
         return "ə".into();
     }
     let c: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+    // th- is t (Theo, Themba)
+    if let Some(b) = c.strip_prefix("th").filter(|b| b.starts_with(|x| !cons(x))) {
+        return word(&format!("t{b}"));
+    }
+    // koraal|rif, tema|lied: a loan as the first part keeps its reading
+    if let Some((a, b)) = LOAN_FIRST.iter().find_map(|x| Some((x, c.strip_prefix(x)?))).filter(|(_, b)| b.len() > 2 && !["tjie", "tie", "sie"].iter().any(|x| b.starts_with(x)) && b.starts_with(cons) && b.contains(|x| !cons(x))) {
+        return format!("{}{}", word(a), word(b).replace('ˈ', "ˌ"));
+    }
     // the dictionaries hold too few words with the foreign letters for the trees to learn them
     let r = reader();
-    if c.chars().count() < 2 || c.contains(['c', 'q', 'x', 'z']) && !r.lists(&c) {
+    if c.chars().count() < 2 || c.contains(['c', 'q', 'x', 'z']) && !r.lists(&c) || c.contains("uï") {
         return rules(w);
     }
     match c.as_str() {
+        "opeet" => return "ˈɔpiət".into(),
+        "amerika" => return "ɑːmˈiərikɐ".into(),
         "mnr" => return "mənˈiər".into(),
         "jesus" => return "jˈiəsœs".into(),
         "mev" | "mevrou" => return "məfrˈœu".into(),
@@ -293,9 +303,19 @@ pub fn word(w: &str) -> String {
     // sj is one sound (Sjina, sjokolade)
     let p = r.read(&c).map(|p| if c.contains("sj") { p.replace("sʃ", "ʃ") } else { p }).unwrap_or_else(|| rules(w));
     // dj at the start is one sound (djy, djou), too rare for the trees
-    let p = if c.starts_with("dj") { p.replacen("dj", "dʒ", 1) } else { p };
+    let p = if c.starts_with("jellie") { p.replacen('j', "dʒ", 1) } else if c.starts_with("dj") { p.replacen("dj", "dʒ", 1) } else { p };
     let p = stress_loan(&c, &voiceless(&p));
-    stress_nucleus(&p, |n| Some(stressed(&c, &p, n)?.min(n.checked_sub(1)?))).unwrap_or(p)
+    full_e(&c, stress_nucleus(&p, |n| Some(stressed(&c, &p, n)?.min(n.checked_sub(1)?))).unwrap_or(p))
+}
+
+/// The letter e of a closed syllable is ɛ under the stress, never ə (prinses, kolonel); i is ə there too (kind).
+fn full_e(w: &str, p: String) -> String {
+    let Some((head, tail)) = p.split_once("ˈə").filter(|(_, t)| !t.starts_with('i')) else { return p };
+    let k = nuclei(&head.chars().filter(|x| *x != 'ˌ').collect::<Vec<_>>()).len();
+    let groups: Vec<&str> = w.split(cons).filter(|x| !x.is_empty()).collect();
+    let after = groups.get(k).map_or("", |g| &w[g.as_ptr() as usize - w.as_ptr() as usize + g.len()..]);
+    let closed = after.starts_with(cons) && !after.chars().nth(1).is_some_and(|x| !cons(x));
+    if closed && groups[k] == "e" && groups.len() == nuclei(&p.chars().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect::<Vec<_>>()).len() { format!("{head}ˈɛ{tail}") } else { p }
 }
 
 /// The syllable of `data/af_stress.txt`: of the word itself (`=`), or of its longest listed beginning.
@@ -339,7 +359,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
         if let Some(head) = w.strip_suffix(end) {
             if n >= back && (n >= 5 || !["ge", "be", "ver", "ont"].iter().any(|x| w.starts_with(x))) {
                 let k = n - back;
-                return Some(if k > 0 && weak(k) && ["el", "er", "en"].iter().any(|x| head.ends_with(x)) { k - 1 } else { k });
+                return Some(if k > 0 && weak(k) && ["el", "er", "en", "erl"].iter().any(|x| head.ends_with(x)) { k - 1 } else { k });
             }
             break;
         }
@@ -353,6 +373,17 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
     let loan = ["insig", "indiw", "indus", "intel", "inter", "insek", "inten", "inval", "inst", "infl", "infr", "infil", "insp"].iter().any(|x| w.starts_with(x));
     if now == 1 && n <= 3 && !loan && ["op", "af", "uit", "na", "toe", "in"].iter().any(|x| split(&x)) {
         return Some(0);
+    }
+    // vermy, gely, bewys: the prefix is weak before a long vowel or a diphthong
+    // (one consonant, or two as in gebruik; not berg|ie, geld|nood, bessie)
+    let long = |r: &str| {
+        let v = r.trim_start_matches(cons);
+        let onset: Vec<char> = r[..r.len() - v.len()].chars().collect();
+        let begins = matches!(onset[..], [_]) || matches!(onset[..], [a, 'r' | 'l' | 'w'] if !matches!(a, 'r' | 'l' | 'm' | 'n'));
+        begins && !matches!(v, "ie" | "ies") && ["y", "aa", "ee", "oo", "ie", "oe", "ui", "ou"].iter().any(|x| v.starts_with(x))
+    };
+    if now == 0 && n == 2 && ["be", "ge", "ver"].iter().any(|x| w.strip_prefix(x).is_some_and(long)) {
+        return Some(1);
     }
     // -ie of diminutives (koppie, dorpie) and the endings -e -em -en -er -el -es are weak
     let letters: Vec<char> = w.chars().collect();
@@ -397,12 +428,12 @@ const LOAN_END: &[(&str, usize)] = &[
     ("teek", 1), ("teke", 2), ("foon", 1), ("fone", 2), ("foons", 1), ("skoop", 1), ("skope", 2), ("oloog", 1), ("oloë", 2), ("ograaf", 1), ("ograwe", 2), ("isme", 2), ("ismes", 2), ("ium", 3), ("eum", 2),
     ("neel", 1), ("ieel", 1), ("iele", 2), ("ueel", 1), ("uele", 2), ("ikant", 1), ("ikante", 2), ("uut", 1), ("ute", 2), ("ese", 2), ("iese", 3), ("presiese", 2), ("verliese", 2), ("adviese", 2), ("serviese", 2), ("deviese", 2), ("markiese", 2), ("kommiese", 2), ("esies", 2), ("tika", 3), ("rika", 3), ("ment", 1), ("mente", 2),
     // arriveer, fouteer, fassineer; kalkoen, pampoen, miljoen; majoor; intiem; neutraal; dokumentêr
-    ("teer", 1), ("neer", 1), ("deer", 1), ("iveer", 1), ("loen", 1), ("koen", 1), ("poen", 1), ("joen", 1), ("ioen", 1), ("joor", 1), ("tiem", 1), ("traal", 1), ("naal", 1), ("iaal", 1),
+    ("teer", 1), ("neer", 1), ("deer", 1), ("iveer", 1), ("oen", 1), ("joor", 1), ("toor", 1), ("pedie", 1), ("tiem", 1), ("traal", 1), ("naal", 1), ("iaal", 1),
     ("têr", 1), ("lêr", 1),
 ];
 
 /// Native words with such letters, and compounds of them (see|steek, honde|huisie).
-const NOT_LOAN: &[&str] = &["winskoop", "piekniek", "stuur", "sture", "bestuur", "steek", "steke", "duur", "rusie", "uisie", "eisie", "uisies", "eisies", "storie", "stories", "oksie", "oksies", "oomies", "straal", "skoen", "gese", "wese", "lese", "vrese", "genese"];
+const NOT_LOAN: &[&str] = &["winskoop", "piekniek", "stuur", "sture", "bestuur", "steek", "steke", "duur", "rusie", "uisie", "eisie", "uisies", "eisies", "storie", "stories", "oksie", "oksies", "oomies", "straal", "skoen", "groen", "doen", "gese", "wese", "lese", "vrese", "genese"];
 
 /// Verbs after mis- (miskˈen, mishˈandel); nouns and adjectives keep the stress on it (misdaad, misdryf, mistig, mislik).
 const MIS_VERB: &[&str] = &["ken", "lei", "handel", "vorm", "reken", "plaas", "gun", "deel", "tas", "agt", "vat", "loop", "moedig", "bruikte", "kien"];
@@ -410,10 +441,12 @@ const MIS_VERB: &[&str] = &["ken", "lei", "handel", "vorm", "reken", "plaas", "g
 const ON_NOUN: &[&str] = &["onvermoë", "onverstand", "onbegrip", "onbenul", "onbehae"];
 /// Loans that are the last part of compounds (trein|stasie, water|temperatuur): the first part keeps the stress.
 const LOAN_HEAD: &[&str] = &[
-    "stasie", "biblioteek", "temperatuur", "produksie", "republiek", "museum", "musiek", "materiaal", "ekonomie", "teorie", "kategorie", "offensief", "miljoen", "medium", "federasie", "posisie", "anneksasie",
+    "stasie", "biblioteek", "temperatuur", "produksie", "republiek", "museum", "musiek", "kantoor", "lemoen", "seisoen", "materiaal", "ekonomie", "teorie", "kategorie", "offensief", "miljoen", "medium", "federasie", "posisie", "anneksasie",
     "transaksie", "struktuur", "element", "lokomotief", "ingenieur", "universiteit", "fabriek", "politiek", "kultuur", "literatuur", "toneel", "organisasie", "administrasie", "operasie", "situasie", "polisie",
     "tegnologie", "funksie", "instituut", "dokument", "instrument", "direkteur", "redakteur", "telefoon", "televisie", "departement", "argitektuur", "generaal", "liniaal", "massief", "tektoniek", "nasie", "vlies", "bries",
 ];
+/// Loans that are the first part of compounds.
+const LOAN_FIRST: &[&str] = &["kantoor", "kapitaal", "katoen", "kolonel", "koraal", "lemoen", "pampoen", "pastoor", "prinses", "seisoen", "sitroen", "tema"];
 /// First parts that belong to the loan: kon|federasie, trans|aksie, dis|posisie.
 const LOAN_PREFIX: &[&str] = &["kon", "kom", "inter", "trans", "dis", "des", "sub", "sup", "super", "supra", "eks", "per", "her", "pre", "ver", "ge", "on"];
 
