@@ -8,5 +8,5 @@ Source: English Wikipedia "Nalik language" (phonemes, with the letters v, x and 
 
 ## Known gaps
 
-* Digits are read in Tok Pisin (our choice, no source for the language says so): 1 to 100 and 200 were found, but no zero, nothing between 101 and 199 and no 1000.
+* Numbers have words of the language where the source has them: 1 to 100 and 200 (31 to 99 are put together like 21 to 29). All others, zero too, are read in Tok Pisin (our choice, no source for the language says so).
 * That `aa` is long and `i` a glide is our reading of the spelling; the page does not say it.

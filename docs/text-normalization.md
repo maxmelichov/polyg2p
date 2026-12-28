@@ -19,7 +19,7 @@ Raw text can go straight in.
 
 ## In detail
 
-- **Numbers** in most languages (449 rule files have no number words yet; [the page of the language](languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
+- **Numbers** in most languages (233 rule files have no number words of their own and most of these read digits in another language; [the page of the language](languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
   languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
   list the uncertain forms.

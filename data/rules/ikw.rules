@@ -7,8 +7,7 @@
 // m n before a consonant at the beginning of a word are a syllable of their own and take its place ("homorganic").
 // Hidden: tone. A written mark is read (á ˥, à ˩, ā ˧ for the downstep, â ˥˩, ǎ ˩˥); without one there is no sign. The dialects differ; the spelling follows
 // those of Obio and Alụu.
-// Number words with a source, in IPA (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikwere.htm): 1 to 199 by twenties, 200, 1000, 2000;
-// no zero and nothing for 201 to 999: digits are read in English (our choice, no source for the language says so).
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikwere.htm: 1 to 30, the tens to 100, 200, 1000 and 2000; the others to 119 are put together like 21 to 30. Everything else, zero too, is read in English (our choice, no source for the language says so).
 name = Ikwerre
 alias = ikwere iwhuruohna
 script = Latn
@@ -130,3 +129,27 @@ n > n̩ / #_ny{V} | #_nw{V} | #_[bcdfhjlmnprstvz] | _[123]
 
 [stress]
 none
+
+[num]
+%card
+1: ótù
+2: ẹ̀bọ̀
+3: ẹ̀tọ́
+4: ẹ̀nộ
+5: ìsnê
+6: ìsínù
+7: ẹ̀sâ
+8: ẹ̀sátọ́
+9: tólú
+10: ǹrí[ nù >>]
+20/20: ọ́gwnụ́[ nù >>]
+40/20: ọ́gwnụ́ lâ[ nù >>]
+60/20: ọ́gwnụ́ <<[ nù >>]
+100: ọ́gwnụ́ ìsnê[ nù >>]
+120: =%none=
+200: ǹrí ọ́gwnụ́
+201: =%none=
+1000: ótù púkwú
+1001: =%none=
+2000: púkwú lâ
+2001: =%none=

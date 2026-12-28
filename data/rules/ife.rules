@@ -3,9 +3,7 @@
 // region, ny, gb, nasal vowels with a tilde, acute and grave tone), "Numbers"; French Wikipedia "Ifè (langue)" (alphabet) and "Alphabet des langues
 // nationales (Bénin)" (ɖ, r, kp); Wikipedia "Ifè language" (three tones).
 // ts is read t͡ʃ, the partner of dz d͡ʒ. The mid tone is not marked: a vowel without a mark is ˧ in a word that has marks, else it gets no sign.
-// No numbers: 1 to 139 are known (twenties; the workbook, and Chan's "Numeral Systems of the World's Languages", Numeralbank copy, "Ifè"), and single words for 200
-// (igboó), 400, 800, 1000 and 2000, but no source says how 140 to 199 or the numbers between the hundreds are put together. alafá is a sum of 100 francs, not a numeral.
-// Digits are read in French; this is our choice, no source for the language says so.
+// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ife.htm: 1 to 30, the tens to 100, 200, 1000 and 2000 (the list of J. Rowe); 41 to 47, 61 to 67 and 81 to 87 are put together like 21 to 27 and 50, 70, 90. Everything else, zero too, is read in French (our choice, no source for the language says so).
 name = Ifè
 alias = ifɛ ifɛ̀ ana-ife ede-ife
 script = Latn
@@ -343,3 +341,54 @@ w = dublve
 x = iks
 y = iɡrɛk
 z = zɛd
+
+[num]
+%card
+1: ɛ̀nɛ
+2: méèdzì
+3: mɛ́ɛta
+4: mɛ́ɛrɛ̃
+5: mɛ́ɛrú
+6: mɛ́ɛfà
+7: méedze
+8: mɛ́ɛdzɔ
+9: mɛsã́
+10: maá[ >%r>]
+15: medógú
+16: maá mɛ́ɛfà
+17: maá méedze
+18: maá mɛ́ɛdzɔ
+19: maá mɛsã́
+20: ogú
+21: >%r> lé nógú
+27: mɛ́ɛta dí nɔ́gbãwó
+28: méèdzì dí nɔ́gbãwó
+29: ɔ̀kɔ̃̀ dí nɔ́gbãwó
+30: ɔ́gbãwó
+31: =%none=
+40: ogóòdzì
+41/20: >%r> lé nógóòdzì
+48: =%none=
+50: maá lé nógóòdzì
+51: =%none=
+60: ogóòta
+61/20: >%r> lé nógóòta
+68: =%none=
+70: maá lé nógóòta
+71: =%none=
+80: ogóòrɛ̃
+81/20: >%r> lé nógóòrɛ̃
+88: =%none=
+90: maá lé nógóòrɛ̃
+91: =%none=
+100: ogóòrú
+101: =%none=
+200: igbóo
+201: =%none=
+1000: ɛgbɛ̀rú
+1001: =%none=
+2000: ɛgbɛ̀rú méèdzì
+2001: =%none=
+%r
+1: ɔ̀kɔ̃̀
+2: =%card=

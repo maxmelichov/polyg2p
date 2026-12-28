@@ -265,8 +265,9 @@ fn tags(text: &str) -> Option<String> {
         match name.as_str() {
             "script" | "style" if !close => {
                 if last(format!("</{name}")) > at {
-                    let end = rest.find(&format!("</{name}")).or_else(|| rest.find(&format!("</{}", name.to_ascii_uppercase())));
-                    rest = &rest[end.unwrap_or(0)..];
+                    // (in small letters or capitals, whichever comes first)
+                    let end = rest.match_indices("</").find(|(i, _)| rest.get(i + 2..i + 2 + name.len()).is_some_and(|n| n.eq_ignore_ascii_case(&name)));
+                    rest = &rest[end.map_or(0, |e| e.0)..];
                 }
             }
             "sup" | "sub" if !close => {
@@ -828,6 +829,7 @@ mod tests {
         assert_eq!(p("<b>bold</b> word<br/>next &amp; more&nbsp;text", Lang::En), "bold word . next & more\u{a0}text");
         assert_eq!(p("<h1>Title</h1>\n<p class=\"x > y\">One <a href='a.html'>link</a>.</p><p>Two</p>", Lang::En), "Title . One link. Two");
         assert_eq!(p("w<i>o</i>rd <!-- note --> <script>var a = 1 < 2;</script>end", Lang::En), "word  end");
+        assert_eq!(p("<script>x</SCRIPT>hello <script>y</Script>end", Lang::En), "hello end");
         assert_eq!(p("10<sup>2</sup> CO<sub>2</sub> 10<sup>−7</sup>", Lang::En), "10² CO₂ 10 to the power of minus 7");
         assert_eq!(p("CO<sub>3</sub><sup>2–</sup> H<sup>+</sup> <sup>14</sup>C 1<sup>st</sup>", Lang::De), "CO3²⁻ H⁺ 14 C 1st");
         // no tags
@@ -928,7 +930,7 @@ mod tests {
     /// Twice the length takes about twice the time.
     #[test]
     fn long_runs() {
-        for (unit, lang) in [("²", Lang::De), ("ʰ", Lang::De), ("5ʰ", Lang::De), ("<!--", Lang::En), ("<script>", Lang::En), ("<b>", Lang::En), ("<a x=\"", Lang::En), (" ", Lang::En), ("$", Lang::En), ("[", Lang::En), ("[a]", Lang::En), ("- ", Lang::En)] {
+        for (unit, lang) in [("²", Lang::De), ("ʰ", Lang::De), ("5ʰ", Lang::De), ("<!--", Lang::En), ("<script>", Lang::En), ("<SCRIPT></SCRIPT>", Lang::En), ("<b>", Lang::En), ("<a x=\"", Lang::En), (" ", Lang::En), ("$", Lang::En), ("[", Lang::En), ("[a]", Lang::En), ("- ", Lang::En)] {
             let t = format!("-5% x{}>", unit.repeat(200_000));
             let from = std::time::Instant::now();
             p(&t, lang);
