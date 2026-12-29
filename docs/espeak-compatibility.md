@@ -55,14 +55,14 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | English (US) | `en` | 2.7 | 40.3 | 56.4 | close | ɪ → i, ɔ → ɔː, ɐ → æ, ɾ → t, ᵻ → ɪ |  |
 | Greek | `el` | 2.9 | 36.8 | 65.2 | known differences | ∅ → n, k → c, i → ç, s → z, i → j | ɟ |
 | Portuguese (Brazil) | `pt` | 3.0 | 5.8 | 42.6 | close | j → y, w → ʊ, ɾ → r, u → ũ, i → y |  |
-| Indonesian | `id` | 3.1 | 36.5 | 37.7 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
+| Indonesian | `id` | 3.2 | 36.4 | 37.5 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
 | Turkish | `tr` | 3.2 | 15.8 | 55.9 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
 | Romanian | `ro` | 3.5 | 9.5 | 37.0 | close | j → i, sʲʲ → sʲ, r → ɾ, w → u, i → j |  |
 | Armenian | `hy` | 3.5 | 36.6 | 60.4 | close | ∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r |  |
 | Dutch | `nl` | 3.9 | 17.4 | 42.7 | close | h → ∅, ɪː → eː, ɔː → oː, ∅ → d, d → t |  |
 | Italian | `it` | 4.0 | 20.2 | 36.4 | close | e → ɛ, ʊ → u, o → ɔ, ɛ → e, ɾ → r |  |
 | Catalan | `ca` | 4.8 | 29.9 | 30.1 | close | ə → ∅, j → i, w → u, ɾ → r, s → ∅ |  |
-| Malay | `ms` | 5.1 | 17.5 | 23.6 | known differences | o → u, e → i, ə → a, ɾ → ∅, e → ɛ |  |
+| Malay | `ms` | 9.7 | 3.5 | 5.1 | known differences | ə → a, o → u, e → i, ɾ → ∅, e → ɛ |  |
 | English (UK) | `en-gb` | 6.1 | 17.1 | 23.3 | known differences | a → æ, ɐ → ə, ɒ → ə, i → ɪ, ɪ → i | æ |
 | Hindi | `hi` | 6.4 | 4.1 | 23.5 | known differences | ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k | ɽ |
 | Finnish | `fi` | 6.7 | 33.6 | 39.4 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
