@@ -2592,6 +2592,10 @@ impl G2p {
                     return Some(self.read_word(&whole, &whole, lang, outs));
                 }
             };
+            // the s of the plural is silent in French
+            if ending == "s" && lang == Lang::Fr {
+                return Some(ph);
+            }
             let ending = ending.trim_start_matches(['\'', '-']);
             if !ending.is_empty() {
                 let read = self.read_word(ending, ending, lang, outs);

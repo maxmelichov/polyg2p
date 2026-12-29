@@ -788,6 +788,10 @@ pub fn join(outs: &mut [Out]) {
         if !is_prep || PREPS.contains(&cur.src.as_str()) && cur.src.chars().count() <= 2 {
             continue;
         }
+        // do Black Friday: English keeps its stress
+        if cur.src.contains(crate::english_run::is_lent) && src.chars().count() > 1 {
+            continue;
+        }
         let p = prev.ph.replace(['ˈ', 'ˌ'], "");
         let merged = if matches!(src, "v" | "k" | "s" | "z") {
             let rest = cur.ph.clone();

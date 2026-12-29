@@ -81,7 +81,7 @@ Raw text can go straight in.
   are read as English (`by the way`), in Malay and Indonesian a single one too (`phone`, `partnernya`), in the sounds that
   the speakers of the language say it with: Malay `fˈon`, `wˈet`, German `baɪ də vˈeː`. `data/english_words.txt` tells what is
   English: it marks the words that the language has too (Malay `main`, `air`, `jam` stay Malay), and one of the two words must
-  be one that the language cannot have (German `Der Idiot war intelligent` stays German). French, Norwegian, Luxembourgish and the
+  be one that the language cannot have (German `Der Idiot war intelligent` stays German). French, Luxembourgish and the
   languages without marks (Swahili, Tagalog) read only a passage of three words or more as English. Common words
   and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
   (`data/names.txt`, and `data/english_loans.txt` for seven languages of central and eastern Europe; the names of people and places in it for eight more), also with an ending (`podcastu`).
