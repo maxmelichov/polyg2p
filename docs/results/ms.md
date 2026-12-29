@@ -33,8 +33,7 @@ recordings of Malaysian speakers a phone recogniser heard `k` in 11 of 275 such 
 ## e and ə (2026-12-28)
 
 An e before a full e or an o in the last syllable of the stem is full too (`leher` lˈɛhɛr, `tempoh` tˈɛmpoh, `lesen` lˈɛsɛn). A table of
-Malay stems goes before the Indonesian one (`mesin` mˈɛsin, `kesan` kəsˈan, `sepak` sˈɛpaʔ). An open `a` at the end is `ə` after a schwa as
-well (`kena` kənˈə). The scores above are from before this change: some of these words were found through the same word list.
+Malay stems goes before the Indonesian one (`mesin` mˈɛsin, `kesan` kəsˈan, `sepak` sˈɛpaʔ). The scores above are from before this change: some of these words were found through the same word list.
 
 ## Known gaps
 

@@ -126,3 +126,6 @@ b24962d8a37cc6a0a41e0169a00e75bf6489102c08643dc5d9c414cb9ab9f8f0	tests/left_alon
 4c54e875506486d37ab3ba087a9c2ea09f64f6ad367173952c39b6d2de95e1f3	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages
 d9549cc9dbcd355c8ea3a86b2bd0195686c57697c2a64658a316de18cde576ba	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages
 1f6d341620e438dfe5c1fe84a65061a041a3cf6570eaa7e764b6dd881dd05ebf	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages
+630ae0d3252655514cd317fce95dda7259fa5a12e7e22c9b43c55440e4b63649	tests/left_alone.tsv	unit	2026-12-25	Norwegian and Luxembourgish English, weekdays, French loans
+e383f8543ffa064649fcb5755cbf3c511548cee79e84c8ab6142dd5d09a683e0	tests/left_alone.tsv	unit	2026-12-25	Norwegian English, weekdays, French loans
+80f543416ca722341d0260e9d85175ea85ada6d6bf1f268c6e435417226930bd	tests/left_alone.tsv	unit	2026-12-25	Norwegian English, weekdays, French loans

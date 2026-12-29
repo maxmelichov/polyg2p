@@ -19,7 +19,7 @@ fn listed(w: &str) -> Option<&'static str> {
 /// The languages that the list has marks for, in the order of its letters after `~`. The others read only longer passages as English; French
 /// too, whose speakers say two or three English words (Big Brother, Drama Queens) by the French rules.
 const MARKED: &[&str] =
-    &["af", "ca", "cs", "da", "de", "es", "et", "fi", "hr", "hu", "it", "lt", "lv", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi", "id", "ms"];
+    &["af", "ca", "cs", "da", "de", "es", "et", "fi", "hr", "hu", "it", "lt", "lv", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi", "id", "ms", "nb"];
 
 fn marked(lang: Lang) -> Option<usize> {
     let code = if matches!(lang.base(), Lang::Bs | Lang::Sr) { "hr" } else { lang.base().code() };
@@ -40,6 +40,13 @@ const SHORT: &str = " a i is it in of to on we he my me do so no go if or as at 
 
 /// What has a number: no phone, no plate.
 const NUMBERED: &str = " phone account plate tracking order serial invoice card page ticket flight passport parcel room booking reference bill ";
+
+/// What follows the pronoun I in a title (I Love You). Before another capital at the start of a clause it is the word of the language:
+/// Swedish I Big Brother, "in".
+const AFTER_I: &str = " love am will have want can don't was need know do did think like hate feel got could would should wish see hope never just still miss believe can't won't wanna gotta say ";
+
+/// The days are English by themselves: Super Tuesday.
+const DAYS: &str = " monday tuesday wednesday thursday friday saturday sunday fridays sundays ";
 
 /// Words that never end a phrase.
 const LEADS: &str = " the of and with from your this these our their ";
@@ -180,15 +187,17 @@ pub fn find(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<(usize,
             b += 1;
         }
         (a, b) = (if inside(a) { first } else { a }, if inside(b) { last + 1 } else { b });
-        // by the way: though the language has a word `by`; but A happy hour, I Rolling Stones, where that is its article
+        // by the way: though the language has a word `by`; but A happy hour, I Rolling Stones, Do Black Friday, where the first word is its own
+        let spaced = |k: usize| format!(" {} ", text[words[k].start..words[k].end].to_lowercase());
+        let capital = |k: usize| text[words[k].start..].starts_with(char::is_uppercase);
         let is = |k: usize, w: &str| text[words[k].start..words[k].end].eq_ignore_ascii_case(w);
         if a > from && inside(a) && is(a, "the") && is(a - 1, "by") {
             a -= 1;
-        } else if a < first && words[a].shared && (is(a, "a") || lang == Lang::It && is(a, "i") && text[words[a + 1].start..].starts_with(char::is_uppercase)) {
+        } else if a < first && words[a].shared && (is(a, "a") || capital(a + 1) && !many && !singles(lang) && !is(a + 1, "i") && !(is(a, "i") && AFTER_I.contains(&spaced(a + 1)))) {
             a += 1;
         }
         // behind the scenes: the word after it belongs to an article or a preposition
-        if b < to && inside(b) && LEADS.contains(&format!(" {} ", text[words[b - 1].start..words[b - 1].end].to_lowercase())) {
+        if b < to && inside(b) && LEADS.contains(&spaced(b - 1)) {
             b += 1;
         }
         if a > 0 && part(gap(a).chars().last()) || b < words.len() && part(gap(b).chars().next()) {
@@ -200,7 +209,8 @@ pub fn find(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<(usize,
         let clear = count(&|w| w.kind == Kind::Clear);
         let two = (a + 1..b).any(|k| strong(k) && inside(k) && (strong(k - 1) || k > a + 1 && strong(k - 2) && !words[k - 1].shared && inside(k - 1)));
         let pair = marked(lang).is_some() && two && clear > 0 && count(&|w| w.kind >= Kind::Strong) >= count(&|w| w.shared);
-        if singles(lang) || clear > 1 && b >= a + 3 || pair {
+        let day = marked(lang).is_some() && (a..b).any(|k| DAYS.contains(&spaced(k)));
+        if singles(lang) || clear > 1 && b >= a + 3 || pair || day {
             out.push((words[a].start, words[b - 1].end));
         }
     }
@@ -332,6 +342,10 @@ mod tests {
             (Lang::Ms, "partnernya", &["partner"]),
             (Lang::Ms, "tanah merekah, warkah itu, mereka rebut", &[]),
             (Lang::Pl, "I Love You to film", &["I Love You"]),
+            (Lang::Sv, "I Big Brother är det fest", &["Big Brother"]),
+            (Lang::Sv, "I mean, keep it", &["I mean, keep it"]),
+            (Lang::Pl, "Do Black Friday dwa dni", &["Black Friday"]),
+            (Lang::De, "am Super Tuesday war", &["Tuesday"]),
             (Lang::Nl, "Ik ben, by the way, twee updates verder by the way hoor", &["by the way", "by the way"]),
             (Lang::Hu, "A happy hour este van", &["happy hour"]),
             (Lang::De, "Der Idiot war intelligent, die Demo illegal", &[]),

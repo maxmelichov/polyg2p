@@ -46,10 +46,10 @@ pub fn word(lw: &str) -> String {
     w.split(' ').map(ending).collect::<Vec<_>>().join(" ")
 }
 
-/// The end of a word: kita kˈitə, kena kənˈə, anak ˈanaʔ (ya jˈa and bank bˈaŋk stay).
+/// The end of a word: kita kˈitə, anak ˈanaʔ (ya jˈa, kena kənˈa and bank bˈaŋk stay).
 fn ending(p: &str) -> String {
     match p.strip_suffix('a') {
-        Some(s) if !s.ends_with('ˈ') || s.contains('ə') => return format!("{s}ə"),
+        Some(s) if !s.ends_with('ˈ') => return format!("{s}ə"),
         _ => {}
     }
     match p.strip_suffix('k') {
@@ -146,7 +146,7 @@ mod tests {
             ("anak-anak", "ˈanaʔ ˈanaʔ"),
             ("ya", "jˈa"),
             ("bank", "bˈaŋk"),
-            ("kena", "kənˈə"),
+            ("kena", "kənˈa"),
             ("khabar", "xˈabar"),
             ("melayu", "məlˈaju"),
             ("sekolah", "səkˈolah"),
