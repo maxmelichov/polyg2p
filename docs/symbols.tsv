@@ -1,13 +1,13 @@
 code	symbols	rare symbols	symbols espeak-ng does not write	text
 en	a b d e f h i j k l m n o p s t u v w z æ ð ŋ ɐ ɑ ɔ ə ɚ ɛ ɜ ɡ ɪ ɹ ɾ ʃ ʊ ʌ ʒ ʔ ˈ ˌ ː ̩ θ ᵻ			4addc497301d
 en-gb	a b d e f h i j k l m n p s t u v w z æ ð ŋ ɑ ɒ ɔ ə ɛ ɜ ɡ ɪ ɹ ʃ ʊ ʌ ʒ ˈ ˌ ː θ		æ	4addc497301d
-es	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʎ ʝ ˈ ˌ β θ			15581db32d83
+es	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʎ ʝ ˈ ˌ β θ	ʒ		15581db32d83
 es-419	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʝ ˈ ˌ β			15581db32d83
 it	a b d e f i j k l m n o p r s t u v w z ŋ ɔ ɛ ɡ ɪ ɲ ɾ ʃ ʊ ʎ ʒ ˈ ˌ ː	h		54d5b1eb6c21
 de	a b c d e f h i j k l m n o p r s t u v x y z ø ŋ œ ɐ ɑ ɔ ə ɛ ɜ ɡ ɪ ɾ ʃ ʊ ʏ ʒ ˈ ˌ ː ̃ ̧	w		b89f278cbde6
 fr	a b d e f i j k l m n o p s t u v w y z ø œ ɑ ɔ ə ɛ ɡ ɲ ʁ ʃ ʒ ˈ ˌ ː ̃	x ŋ		f4be5dd664f2
 pt	a b d e f i j k l m n o p r s t u v w x y z æ ŋ ɐ ɔ ə ɛ ɡ ɪ ɲ ɾ ʃ ʊ ʎ ʒ ˈ ˌ ̃			43b79019ca24
-pt-pt	a b d e f i j k l m n o p s t u v w z ŋ ɐ ɔ ɛ ɡ ɨ ɪ ɲ ɾ ʁ ʃ ʊ ʎ ʒ ˈ ˌ ̃			43b79019ca24
+pt-pt	a b d e f i j k l m n o p s t u v w z ŋ ɐ ɔ ɛ ɡ ɨ ɪ ɲ ɾ ʁ ʃ ʊ ʎ ʒ ˈ ˌ ̃	ə		43b79019ca24
 nl	a b d e f h i j k l m n o p r s t u v w x y z ø ŋ œ ɑ ɔ ə ɛ ɣ ɪ ɵ ʃ ʊ ʋ ʌ ʒ ˈ ˌ ː	ɡ		971d2c8a8e56
 sv	a b d e f h i j k l m n o p r s t u v x y ø ŋ œ ɑ ɔ ɕ ɖ ə ɛ ɡ ɪ ɳ ɵ ʂ ʃ ʈ ʉ ʊ ˈ ˌ ː	ɭ	ɖ ɳ ʈ	1c69a80471de
 nb	b c d e f h i j k l m n o p r s t u v y æ ø ŋ œ ɑ ɔ ɖ ə ɛ ɡ ɪ ɭ ɳ ʂ ʃ ʈ ʉ ʊ ˈ ˌ ː ̧		c æ ɖ ɭ ɳ ʈ ̧	16f3630b20dd
@@ -58,9 +58,9 @@ si	a b d e f h i j k l m n o p r s t u æ ŋ ɐ ɖ ə ɡ ʃ ʈ ʋ ʒ ˈ ː		ʋ	3
 zh	a d e f i j k l m n o p s t u w x y ŋ ɑ ɕ ə ɛ ɤ ɥ ɪ ɹ ɻ ʂ ʈ ʊ ʐ ʒ ʰ ˈ ː ˥ ˦ ˧ ˨ ˩ ̩	b h v z æ ɐ ɔ ɚ ɜ ɡ ɾ ʃ ʌ ˌ ̃ θ	x ɤ ɥ ɻ ʂ ʈ ʰ ˥ ˦ ˧ ˨ ˩ ̩	a8afd32a4d78
 yue	a b d e f h i j k l m n o p s t u w y ŋ œ ɐ ɑ ɔ ə ɛ ɪ ɵ ɹ ʊ ʰ ʷ ˈ ˌ ː ˥ ˧ ˨ ˩ ̩	r v x z æ ð ɕ ɚ ɜ ɡ ɨ ɾ ʂ ʃ ʌ ʒ ʔ ʲ θ ᵻ	œ ɵ ʰ ʷ ˥ ˧ ˨ ˩ ̩	90be9ddeb42c
 ko	b d e h i j k m n o p s t u w ŋ ɐ ɕ ɛ ɡ ɫ ɯ ɾ ʌ ʑ ˈ ˌ ͈	f l v æ ɑ ə ɚ ɜ ɪ ɹ ʃ ʊ ː θ	͈	b6de76e396d9
-vi	1 2 4 5 6 7 a b c e f h i j k l m n o p s t u v w x y z ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ʃ ˈ ˌ ː ̪	d ð ɡ ʐ		ab9411ede728
+vi	1 2 4 5 6 7 a b c e f h i j k l m n o p s t u v w x y z ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ʃ ˈ ˌ ː ̪	d r ð ɡ ʐ		ab9411ede728
 id	a b d e f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ		ʔ	4b3ddfcb1eee
-ms	a b d f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ ː	e q æ ð ɑ ɚ ɣ ɹ ʌ ʕ		5ddadf917233
+ms	a b d f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ ː	e q ɣ ʕ		5ddadf917233
 sw	a b d e f h i j k l m n o p r s t u v w z ð ŋ ɟ ɡ ɣ ɲ ʃ ˈ ˌ ̩ θ	x ɛ		40c25895706c
 eo	a b d e f h i j k l m n o p r s t u v z ɡ ɪ ʃ ʊ ʒ ˈ ˌ	x		512f2ab4d5ae
 en-sc	a b d e f h i j k l m n o p s t u v w z ð ŋ ɐ ɔ ə ɚ ɛ ɡ ɪ ɹ ʃ ʊ ʌ ʍ ʒ ˈ ˌ ː θ ᵻ		u ɚ ʊ ᵻ	4addc497301d

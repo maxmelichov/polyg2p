@@ -39,6 +39,7 @@ pub fn word(lw: &str) -> String {
     if lw == "umno" {
         return "ˈamno".into();
     }
+    let lw = if lw == "no" { "nombor" } else { lw };
     // gh is a fricative in Malay (baligh, loghat; Indonesian has a stop)
     let w = crate::id::word_with(lw, STEMS);
     let w = if lw.replace("ngh", "").contains("gh") { w.replacen('ɡ', "ɣ", 1) } else { w };

@@ -123,3 +123,6 @@ f4765168f8c7234204bbc3ed43cdee989eb78a7450d87a934c1e4cadbccded7f	tests/hetero_fi
 2eb97348c25270c89207a22f1827ee3316bc3f11d84c0df2f1fe28eddda1cebe	tests/left_alone.tsv	unit	2026-12-25	Arabic verb reading corrected
 4182178d8d64ff5308d7761e1f7a250a332bb8cade4ac336f7c9be8476ece9a9	tests/left_alone.tsv	unit	2026-12-25	vor in left_alone.tsv is read long (Duden)
 b24962d8a37cc6a0a41e0169a00e75bf6489102c08643dc5d9c414cb9ab9f8f0	tests/left_alone.tsv	unit	2026-12-25	vor in left_alone.tsv is read long (Duden), eventuálne soft
+4c54e875506486d37ab3ba087a9c2ea09f64f6ad367173952c39b6d2de95e1f3	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages
+d9549cc9dbcd355c8ea3a86b2bd0195686c57697c2a64658a316de18cde576ba	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages
+1f6d341620e438dfe5c1fe84a65061a041a3cf6570eaa7e764b6dd881dd05ebf	tests/left_alone.tsv	unit	2026-12-25	English words inside Malay, Indonesian and other languages

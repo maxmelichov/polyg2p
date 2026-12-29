@@ -33,6 +33,6 @@ az covid=/kovˈid iphon(e)=ayfon youtub(e)=yutub facebook=feysbuk whatsapp=vatsa
 uz covid=kovid iphon(e)=ayfon youtub(e)=yutub facebook=feysbuk whatsapp=vatsap googl(e)=gugl
 sq covid=kovid iphon(e)=ajfon youtub(e)=jutub facebook=fejsbuk whatsapp=uatsap googl(e)=gugëll chatgpt=çet washington!=uashington
 eo covid=kovid iphon(e)=ajfon youtub(e)=jutub facebook=fejsbuk whatsapp=ŭatsap googl(e)=gugl chatgpt=ĉat
-id,ms covid=kovid chatgpt=cet podcast=podkes ok!=oke feedback=fidbek startup=startap design=disain manager=/mˈɛnɛʤər team!=tim event!=iven streaming=striming smartphon(e)=smartfon liverpool=liverpul weekend=wiken influencer=influenser email=imel apple=/ˈɛpəl spotify=spotifai trump!=/trˈamp biden=baiden michael=/mˈaikəl new!=/njˈu
+id,ms covid=kovid handphone=hénfon chatgpt=cet podcast=podkes ok!=oke feedback=fidbek startup=startap design=disain manager=/mˈɛnɛʤər team!=tim event!=iven streaming=striming smartphon(e)=smartfon liverpool=liverpul weekend=wiken influencer=influenser email=imel apple=/ˈɛpəl spotify=spotifai trump!=/trˈamp biden=baiden michael=/mˈaikəl new!=/njˈu
 sw iphon(e)=aifon youtub(e)=yutub facebook=feisbuk whatsapp=watsap googl(e)=gugo
 vi email=email chile!=/ʧˈi1lˈe7 kobe!=/kˈo1bˈe7 pele!=/pˈe1lˈe7
