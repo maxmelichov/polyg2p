@@ -104,8 +104,8 @@ is right about three times out of four.
   few (`klup`, `ɡaip`) but keeps most, and espeak keeps all.
 - Schwa deletion in fast speech (`karna`, `məntri`, `filəm` epenthesis)
   is not modelled; the gold lists both forms for some words.
-- English loanwords (`real`, `break`, `sound`, `dealer`) are read with
-  Indonesian letter values, like espeak.
+- English words (`break`, `sound`, `weight`) are read as English in the sounds of Indonesian (`brˈek`, `sˈaʊnd`, `wˈet`;
+  `src/english_run.rs`); a loan that Indonesian has in the same spelling (`area`, `diet`, `episode`) keeps its letter values.
 - Stress on `-nya`/`-lah` forms follows the whole word (`rumˈahɲa`), as
   espeak does; some speakers keep the stem stress.
 

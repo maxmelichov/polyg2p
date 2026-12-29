@@ -123,8 +123,8 @@ border of what a listener hears. The files are [espeak_compat.tsv](espeak_compat
 
 [symbols.tsv](symbols.tsv) has a row for each built-in language and accent: the symbols that polyg2p wrote for 10,000 sentences (without punctuation), the rare ones (less than one symbol in
 10,000, mostly from names and from passages in another language), and those that espeak-ng does not write in this language. It is a list of what was seen, not a proof. A test
-(`tests/symbols.rs`) fails when polyg2p writes a symbol outside it, and so does the check below. **A passage in English inside another language is read as
-English and brings English symbols** (`æ ð ʌ` in German), and text in another script brings those of the language of that script.
+(`tests/symbols.rs`) fails when polyg2p writes a symbol outside it, and so does the check below. **English inside another language is read in
+the sounds of that language** where polyg2p has a table for it (`SOUNDS` in `src/english_run.rs`); in the others (Swahili, Tagalog) a passage brings English symbols (`æ ð ʌ`), and text in another script brings those of the language of that script.
 
 All symbols are in the shared vocabulary of 256 (`polyg2p.VOCAB`), but that says nothing about one language: a voice may never have seen `ʂ` in English.
 

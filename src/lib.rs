@@ -1275,9 +1275,6 @@ impl G2p {
                 return out;
             }
         }
-        if let Some(out) = self.phonemize_with_english(text, lang) {
-            return out;
-        }
         if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy) {
             // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
             let en = |s: &str| self.phonemize_decoded(s, Lang::En);
@@ -1413,28 +1410,6 @@ impl G2p {
         parts.join(" ")
     }
 
-    /// The passages of English in a text of another Latin-script language are read as English (english_run.rs).
-    fn phonemize_with_english(&self, text: &str, lang: Lang) -> Option<String> {
-        if lang.is_non_latin() || lang.base() == Lang::En || lang.rule_file().is_some() || !english_run::likely(text) {
-            return None;
-        }
-        let runs = english_run::find(text, &|w| self.english().has_word(w));
-        if runs.is_empty() {
-            return None;
-        }
-        let (mut parts, mut from) = (Vec::new(), 0);
-        for (a, b) in runs {
-            // the marks after the passage close it
-            let b = b + text[b..].len() - text[b..].trim_start_matches(text::KEPT_PUNCT).len();
-            parts.push(self.phonemize_text(text[from..a].trim(), lang));
-            parts.push(self.phonemize_text(&text[a..b], Lang::En));
-            from = b;
-        }
-        parts.push(self.phonemize_text(text[from..].trim(), lang));
-        parts.retain(|p| !p.is_empty());
-        Some(parts.join(" "))
-    }
-
     /// Split around `[tag]` spans, phonemize the text between them, keep the tags.
     fn phonemize_with_tags(&self, text: &str, lang: Lang) -> Option<String> {
         let spans = clean::tag_spans(text);
@@ -1563,7 +1538,7 @@ impl G2p {
         in_variety(lang, outs)
             .into_iter()
             .filter(|o| !o.src.is_empty())
-            .map(|o| (o.src, fold::fold(o.ph.trim_start_matches('\u{0}'))))
+            .map(|o| (if o.src.starts_with(english_run::is_lent) { english_run::unlend(&o.src).to_lowercase() } else { o.src }, fold::fold(o.ph.trim_start_matches('\u{0}'))))
             .collect()
     }
 
@@ -1615,7 +1590,17 @@ impl G2p {
             }
             None => text,
         };
-        let mut outs = self.token_outs(text, lang);
+        // (its code points are private: a text that has them itself loses them)
+        let typed;
+        let text = if text.contains(english_run::is_lent) {
+            typed = text.replace(english_run::is_lent, "");
+            &*typed
+        } else {
+            text
+        };
+        // the English in a text of another Latin-script language goes through the rest as words that are read as English (english_run.rs)
+        let lent = (!lang.is_non_latin() && lang != Lang::En && lang.rule_file().is_none()).then(|| english_run::lend(text, lang, &|w| self.english().has_word(w)));
+        let mut outs = self.token_outs(lent.flatten().as_deref().unwrap_or(text), lang);
         hetero::apply(self, lang, &mut outs);
         match lang {
             Lang::Es | Lang::EsLa | Lang::EsIn(_) => es::join(&mut outs),
@@ -2659,6 +2644,30 @@ impl G2p {
             }
         }
         let written = w;
+        // English (english_run.rs), perhaps with a part of this language: di-share, partnernya
+        if let Some(at) = w.find(english_run::is_lent) {
+            let end = at + w[at..].find(|c| !english_run::is_lent(c)).unwrap_or(w.len() - at);
+            let said = english_run::unlend(&w[at..end]);
+            let ph = memo::word(lang.code(), &w[at..end], || match english_run::sounds(lang) {
+                Some(own) => english_run::native(&self.phonemize(&said, Lang::EnSc), own),
+                None => self.phonemize(&said, Lang::En),
+            });
+            let part = |outs: &mut Vec<Out>, p: &str| if !p.is_empty() { self.push_word(outs, p, lang) };
+            part(outs, w[..at].trim_end_matches('-'));
+            outs.push(Out { ph: ph.trim_end_matches('.').to_string(), punct: String::new(), pause_after: false, src: w[at..end].to_string(), cap: false });
+            if w[end..].starts_with('-') {
+                part(outs, w[end..].trim_start_matches('-'));
+            } else if end < w.len() {
+                let mut tail = Vec::new();
+                part(&mut tail, &w[end..]);
+                let tail: String = tail.iter().flat_map(|o| o.ph.chars()).filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
+                if let Some(o) = outs.last_mut() {
+                    o.ph += &tail;
+                    o.src += &w[end..];
+                }
+            }
+            return;
+        }
         // a sign in the words of another language
         if w.starts_with(sign_words::is_lent) {
             for (said, by) in w.chars().filter_map(|c| sign_words::lent(c, lang)) {

@@ -11,7 +11,7 @@ Raw text can go straight in.
 | `z. B.`, `e.g.`, `av. J.-C.` | the words they stand for |
 | `www.example.com` | double-u double-u double-u dot example dot com |
 | `50 €/kg`, `±5`, `v2.10.3` | the signs in words, in 273 languages |
-| `Aku bilang, I don't know what you mean.` | the English passage as English |
+| `Aku bilang, I don't know what you mean.` | the English as English, in the sounds of Indonesian |
 | `[laughs]`, `[pause 0.5]`, `[my_tag]` | passed through unchanged |
 | `замо́к` (ru, uk, be, bg, sr, mk) | the stress mark is obeyed |
 | `мoлоко` with a Latin o; in a language with Latin letters also `cаt` with a Cyrillic а | the word it looks like |
@@ -77,8 +77,12 @@ Raw text can go straight in.
 - **Letters, acronyms and web addresses**: `la h y la ñ`, `FBI`, `l'ADN`,
   `КГБ`, `ΔΝΤ` → Διεθνές Νομισματικό Ταμείο,
   `www.example.com` → double-u double-u double-u dot example dot com.
-- **English inside another language** of the Latin script (not those read by a rule file): a passage of three words or
-  more is read as English (`Aku bilang, I don't know what you mean.`), and common words
+- **English inside another language** of the Latin script (not those read by a rule file): two or more English words side by side
+  are read as English (`by the way`), in Malay and Indonesian a single one too (`phone`, `partnernya`), in the sounds that
+  the speakers of the language say it with: Malay `fˈon`, `wˈet`, German `baɪ də vˈeː`. `data/english_words.txt` tells what is
+  English: it marks the words that the language has too (Malay `main`, `air`, `jam` stay Malay), and one of the two words must
+  be one that the language cannot have (German `Der Idiot war intelligent` stays German). French, Norwegian, Luxembourgish and the
+  languages without marks (Swahili, Tagalog) read only a passage of three words or more as English. Common words
   and names such as `podcast`, `online`, `E-Mail`, `Spotify` are read as speakers say them
   (`data/names.txt`, and `data/english_loans.txt` for seven languages of central and eastern Europe; the names of people and places in it for eight more), also with an ending (`podcastu`).
 - **Tags** in square brackets pass through unchanged: sounds and actions
