@@ -24,7 +24,7 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 /// Malay stems whose e the rules or the Indonesian table get wrong, as `E_TABLE` in id.rs. Sorted.
 const STEMS: crate::id::Stems = &[
-    ("=endah", "e"), ("=kewangan", "ə"), ("=serang", "ə"), ("=teras", "ə"), ("antelop", "ə"), ("beca", "e"), ("bentong", "ə"), ("betong", "ə"),
+    ("=endah", "e"), ("=kewangan", "ə"), ("=serang", "ə"), ("=teras", "ə"), ("antelop", "ə"), ("beca", "e"), ("bentong", "ə"), ("betol", "ə"), ("betong", "ə"),
     ("bolasepak", "e"), ("canselor", "ə"), ("cereka", "əe"), ("cerpen", "əe"), ("dekad", "e"), ("ehwal", "e"), ("elak", "e"), ("elemen", "eəe"),
     ("elus", "ə"), ("empayar", "e"), ("engkaulah", "ə"), ("enjin", "e"), ("eram", "ə"), ("esah", "ə"), ("esak", "ə"), ("gabenor", "ə"), ("hela", "e"),
     ("helah", "e"), ("hemah", "e"), ("hemat", "e"), ("herba", "e"), ("jeda", "e"), ("jerteh", "əe"), ("justeru", "ə"), ("kamera", "e"),
@@ -32,7 +32,7 @@ const STEMS: crate::id::Stems = &[
     ("leceh", "ee"), ("leka", "e"), ("lepak", "e"), ("melodi", "e"), ("memesan", "əə"), ("mengendah", "əe"), ("menyemak", "əe"), ("menyewa", "əe"),
     ("merbok", "ə"), ("mesin", "e"), ("mesti", "ə"), ("nescaya", "ə"), ("pandemik", "e"), ("peha", "e"), ("pemesan", "əə"), ("penyemak", "əe"),
     ("penyewa", "əe"), ("peta", "ə"), ("reda", "e"), ("regu", "e"), ("sedekah", "əe"), ("selebriti", "ee"), ("semak", "e"), ("sepak", "e"),
-    ("seremban", "əə"), ("seri", "ə"), ("setem", "əe"), ("tekak", "ə"), ("tekan", "ə"), ("temenggong", "əə"), ("temerloh", "əə"),
+    ("seremban", "əə"), ("seri", "ə"), ("setem", "əe"), ("tekak", "ə"), ("tekan", "ə"), ("telor", "ə"), ("temenggong", "əə"), ("temerloh", "əə"),
 ];
 
 pub fn word(lw: &str) -> String {

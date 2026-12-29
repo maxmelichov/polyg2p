@@ -2600,7 +2600,7 @@ impl G2p {
             if !ending.is_empty() {
                 let read = self.read_word(ending, ending, lang, outs);
                 // (a lone s is the ending, not the letter's name)
-                let read = if ending == "s" && read.chars().count() > 1 { "s" } else { &*read };
+                let read = if ending == "s" && read.chars().count() > 1 { "s" } else if ending == "t" && lang == Lang::Hu { "t" } else { &*read };
                 ph.extend(read.chars().filter(|c| !matches!(c, 'ˈ' | 'ˌ')));
             }
             return Some(ph);
@@ -2653,7 +2653,7 @@ impl G2p {
             let end = at + w[at..].find(|c| !english_run::is_lent(c)).unwrap_or(w.len() - at);
             let said = english_run::unlend(&w[at..end]);
             let ph = memo::word(lang.code(), &w[at..end], || match english_run::sounds(lang) {
-                Some(own) => english_run::native(&self.phonemize(&said, Lang::EnSc), own),
+                Some(own) => english_run::native(&said, own, |t| self.phonemize(t, Lang::EnSc)),
                 None => self.phonemize(&said, Lang::En),
             });
             let part = |outs: &mut Vec<Out>, p: &str| if !p.is_empty() { self.push_word(outs, p, lang) };
@@ -2858,6 +2858,7 @@ impl G2p {
                     let mut tail: Vec<Out> = Vec::new();
                     self.push_word(&mut tail, end, lang);
                     let tail: String = tail.iter().flat_map(|o| o.ph.chars()).filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
+                    let tail = if end == "t" && lang == Lang::Hu { "t".into() } else { tail }; // EU-t
                     outs.push(Out { ph: ph + &tail, punct: String::new(), pause_after: false, src: lw, cap: true });
                     return;
                 }
@@ -3357,12 +3358,12 @@ fn ordinal_tokens(lang: Lang, n: &str, toks: &[Tok], ti: usize, out: &mut Vec<St
     }
 }
 
-/// Capital one-letter prepositions/conjunctions that open a sentence (Wiktionary: pl `w`, `z`; cs `s`, `z`, `k`, `v`; sl `v`, `s`, `z`, `k`, `h`).
+/// Capital one-letter prepositions/conjunctions that open a sentence (Wiktionary: pl `w`, `z`; cs and sk `s`, `z`, `k`, `v`; sl `v`, `s`, `z`, `k`, `h`).
 /// Anywhere else a lone capital (vitamín K, bod Z) stays a letter name.
 fn prep_capital(lang: Lang, w: &str) -> bool {
     match lang {
         Lang::Pl => matches!(w, "W" | "Z"),
-        Lang::Cs => matches!(w, "S" | "Z" | "K" | "V"),
+        Lang::Cs | Lang::Sk => matches!(w, "S" | "Z" | "K" | "V"),
         // hu "S" = "s", the short form of "és" (and)
         Lang::Hu => w == "S",
         // sl `v`, `s`, `z`, `k`, `h`

@@ -1236,7 +1236,12 @@ fn spread_retroflex(ph: String) -> String {
 
 pub fn word(w: &str) -> String {
     // NST has a long u in fokusera, which has no stress on it
-    sj(&long_u(&spread_retroflex(retroflex(word_plain(w))).replace("fuːkʉsˈeː", "fʊkʉsˈeː")))
+    let p = sj(&long_u(&spread_retroflex(retroflex(word_plain(w))).replace("fuːkʉsˈeː", "fʊkʉsˈeː")));
+    // transkriberats as transkriberat
+    match w.strip_suffix('s').filter(|b| b.ends_with("erat") && !p.contains("ˈeːrat")).map(word).filter(|b| b.ends_with("ˈeːrat")) {
+        Some(base) => base + "s",
+        None => p,
+    }
 }
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
