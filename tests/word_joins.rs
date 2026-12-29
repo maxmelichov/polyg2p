@@ -13,7 +13,7 @@ fn phrases() {
         ("uk", "з водою, з тобою, від тебе", "z βodˈoju, s t̪obˈoju, βiːd t̪ˈɛbɛ"),
         ("pl", "na stole, do domu", "na stˈɔlɛ, dɔ dˈɔmu"),
         ("hi", "घर में है", "ɡʰˈʌɾ me\u{303} hɛː"),
-        ("ms", "kita tidak naik bank, ya", "kˈitə tˈidaʔ nˈaɪʔ bˈaŋk, jˈa"),
+        ("ms", "kita tidak naik bank, ya", "kˈita tˈidaʔ nˈaɪʔ bˈaŋk, jˈa"),
         ("id", "kita tidak naik", "kˈita tˈidaʔ nˈaɪk"),
         // alone: as before
         ("sl", "z", "s"), ("pl", "na", "nˈa"), ("hi", "में", "mˈe\u{303}"), ("da", "og", "ˈʌ"), ("uk", "на", "nˈa"),

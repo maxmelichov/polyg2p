@@ -5,13 +5,13 @@
 //! `ɛ ə`, `aɪ aʊ`, `ŋ ɲ x`, `tʃ dʒ`, penultimate stress (`ˈ` before the vowel of the penultimate
 //! syllable, or the last when the penult has schwa).
 //!
-//! The end of a word is that of Johor-Riau Malay, the usual speech of Malaysia and Singapore: open `a` is `ə` (`bahasa`
-//! bahˈasə), `k` after a vowel is `ʔ` (`anak` ˈanaʔ). The number words and symbol names are Malay
+//! The end of a word: `k` after a vowel is `ʔ` (`anak` ˈanaʔ), open `a` stays `a` (`bahasa` bahˈasa), as most speakers say it when
+//! they speak to an audience; the `ə` of Johor-Riau conversation is not written. The number words and symbol names are Malay
 //! (`sifar`, `lapan`, `seratus`, `peratus`), not Indonesian.
 //!
 //! The e/ə choice has a rule and a table of its own (`STEMS`) before those of Indonesian.
 //!
-//! Not modelled: the silent final r of Johor-Riau, borrowed Arabic `q`/`kh` details.
+//! Not modelled: the final `ə` and the silent final r of Johor-Riau, borrowed Arabic `q`/`kh` details.
 
 use crate::Out;
 
@@ -46,12 +46,8 @@ pub fn word(lw: &str) -> String {
     w.split(' ').map(ending).collect::<Vec<_>>().join(" ")
 }
 
-/// The end of a word: kita kˈitə, anak ˈanaʔ (ya jˈa, kena kənˈa and bank bˈaŋk stay).
+/// The end of a word: anak ˈanaʔ (bank bˈaŋk stays).
 fn ending(p: &str) -> String {
-    match p.strip_suffix('a') {
-        Some(s) if !s.ends_with('ˈ') => return format!("{s}ə"),
-        _ => {}
-    }
     match p.strip_suffix('k') {
         Some(s) if s.ends_with(['a', 'ɛ', 'ə', 'i', 'o', 'ɔ', 'u', 'ɪ', 'ʊ']) => format!("{s}ʔ"),
         _ => p.into(),
@@ -141,7 +137,7 @@ mod tests {
         for (w, p) in [
             ("selamat", "səlˈamat"),
             ("syarikat", "ʃarˈikat"),
-            ("bahasa", "bahˈasə"),
+            ("bahasa", "bahˈasa"),
             ("anak", "ˈanaʔ"),
             ("anak-anak", "ˈanaʔ ˈanaʔ"),
             ("ya", "jˈa"),
