@@ -789,7 +789,7 @@ pub fn join(outs: &mut [Out]) {
             continue;
         }
         // do Black Friday: English keeps its stress
-        if cur.src.contains(crate::english_run::is_lent) && src.chars().count() > 1 {
+        if cur.src.contains(crate::english_run::is_lent) && !matches!(src, "v" | "k" | "s" | "z") {
             continue;
         }
         let p = prev.ph.replace(['ˈ', 'ˌ'], "");

@@ -45,6 +45,12 @@ const NUMBERED: &str = " phone account plate tracking order serial invoice card 
 /// Swedish I Big Brother, "in".
 const AFTER_I: &str = " love am will have want can don't was need know do did think like hate feel got could would should wish see hope never just still miss believe can't won't wanna gotta say ";
 
+/// What follows the verb do. Before anything else at the start of a clause it is the word of the language: Polish do happy hour, "until".
+const AFTER_DO: &str = " you we they i it not this that the these those your my people a as something anything nothing what whatever ";
+
+/// Names and phrases of words that some languages have too.
+const PHRASES: &str = " wall street | golden gate | black friday | central park | big brother | made in | of course | high noon | black box | open source ";
+
 /// The days are English by themselves: Super Tuesday.
 const DAYS: &str = " monday tuesday wednesday thursday friday saturday sunday fridays sundays ";
 
@@ -131,6 +137,19 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
     // I: before an English word, but not at the start of a clause where it is a word of the language (Italian I Beatles), nor a
     // number after a name (Perang Dunia I); in Malay before any word
     // no: number too (Malay no telefon, no phone)
+    if marked(lang).is_some() {
+        for i in 1..out.len() {
+            let (a, b) = (&out[i - 1], &out[i]);
+            let phrase = text[a.start..b.end].to_lowercase();
+            let capital = |k: usize| out.get(k).is_some_and(|w| text[w.start..].starts_with(char::is_uppercase));
+            // Swedish en central park; German die Made in der Kirsche
+            let own = phrase == "central park" && !(capital(i - 1) && capital(i)) || phrase == "made in" && matches!(lang, Lang::De | Lang::Nl | Lang::Af) && !capital(i + 1);
+            if !own && PHRASES.contains(&format!(" {phrase} ")) {
+                (out[i - 1].kind, out[i].kind) = (Kind::Clear, Kind::Clear);
+                (out[i - 1].shared, out[i].shared) = (false, false);
+            }
+        }
+    }
     let own_i = marked(lang).is_some_and(|at| listed("i").is_some_and(|m| m.split(' ').any(|m| m == MARKED[at])));
     for i in 0..out.len() {
         let w = &text[out[i].start..out[i].end];
@@ -193,7 +212,7 @@ pub fn find(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<(usize,
         let is = |k: usize, w: &str| text[words[k].start..words[k].end].eq_ignore_ascii_case(w);
         if a > from && inside(a) && is(a, "the") && is(a - 1, "by") {
             a -= 1;
-        } else if a < first && words[a].shared && (is(a, "a") || capital(a + 1) && !many && !singles(lang) && !is(a + 1, "i") && !(is(a, "i") && AFTER_I.contains(&spaced(a + 1)))) {
+        } else if a < first && words[a].shared && (is(a, "a") || is(a, "do") && !AFTER_DO.contains(&spaced(a + 1)) || capital(a + 1) && !many && !singles(lang) && !is(a + 1, "i") && !(is(a, "i") && AFTER_I.contains(&spaced(a + 1)))) {
             a += 1;
         }
         // behind the scenes: the word after it belongs to an article or a preposition
@@ -280,9 +299,20 @@ pub fn sounds(lang: Lang) -> Option<&'static str> {
     SOUNDS.iter().find(|s| s.0.contains(&lang.base().code())).map(|s| s.1)
 }
 
-/// The phones of English in the Scottish accent in the sounds of a language.
-pub fn native(ph: &str, own: &str) -> String {
-    let mut s = ph.to_string();
+/// The English `said` in the sounds of a language; `say` reads it in the Scottish accent.
+pub fn native(said: &str, own: &str, say: impl Fn(&str) -> String) -> String {
+    let mut s = say(said).trim_end_matches('.').to_string();
+    // camera, pizza: the last a is said as it is written
+    let a = if own.split(' ').any(|p| p == "aɛ") { "ɑ" } else { "a" };
+    let bare = |p: &str| p.trim_end_matches(|c: char| !c.is_alphabetic()).replace(['ˈ', 'ˌ'], "");
+    for w in said.split(|c: char| !c.is_alphabetic()).filter(|w| w.len() > 1 && w.ends_with('a')) {
+        let alone = bare(&say(w));
+        let last = |p: &str| match p.rfind(['ə', 'ɐ']) {
+            Some(at) if bare(p) == alone && alone.ends_with(['ə', 'ɐ']) => format!("{}{a}{}", &p[..at], &p[at + 'ə'.len_utf8()..]),
+            _ => p.to_string(),
+        };
+        s = s.split(' ').map(last).collect::<Vec<_>>().join(" ");
+    }
     for (a, b) in [("ɚ", "əɹ"), ("ɹɹ", "ɹ"), ("aɹ", "R"), ("eː", "E"), ("oː", "O"), ("ː", ""), ("aɪ", "A"), ("aʊ", "B"), ("ɔɪ", "C"), ("ʍ", "w"), ("ɐ", "ə"), ("ᵻ", "ɪ"), ("ʌɹ", "əɹ"), ("ʌ", "V"), ("θ", "t"), ("ð", "d")] {
         s = s.replace(a, b);
     }
@@ -346,6 +376,11 @@ mod tests {
             (Lang::Sv, "I mean, keep it", &["I mean, keep it"]),
             (Lang::Pl, "Do Black Friday dwa dni", &["Black Friday"]),
             (Lang::De, "am Super Tuesday war", &["Tuesday"]),
+            (Lang::De, "an der Wall Street war", &["Wall Street"]),
+            (Lang::Nl, "de Golden Gate zag", &["Golden Gate"]),
+            (Lang::De, "die Made in der Kirsche", &[]),
+            (Lang::Pl, "Do happy hour dwie minuty", &["happy hour"]),
+            (Lang::Pl, "do you know what", &["do you know what"]),
             (Lang::Nl, "Ik ben, by the way, twee updates verder by the way hoor", &["by the way", "by the way"]),
             (Lang::Hu, "A happy hour este van", &["happy hour"]),
             (Lang::De, "Der Idiot war intelligent, die Demo illegal", &[]),

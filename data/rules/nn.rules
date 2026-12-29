@@ -241,6 +241,18 @@ initial
 {DB} > {SB}
 
 [words]
+// the stress of 21-29 is on the unit, as in Bokmål
+tjueein çʉəˈæɪn
+tjueéin çʉəˈæɪn
+tjueeitt çʉəˈæɪt
+tjueto çʉətˈuː
+tjuetre çʉətrˈeː
+tjuefire çʉəfˈiːrə
+tjuefem çʉəfˈɛm
+tjueseks çʉəsˈɛks
+tjuesju çʉəʃˈʉː
+tjueåtte çʉəˈɔtə
+tjueni çʉənˈiː
 // New York, New Zealand (Store norske leksikon, "New York": nju:jå:k)
 new njˈʉː
 york jˈɔrk
@@ -1076,7 +1088,7 @@ og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var h
 17: sytten
 18: atten
 19: nitten
-20: tjue[ >>]
+20: tjue[>>]
 30: tretti[ >>]
 40: førti[ >>]
 50: femti[ >>]

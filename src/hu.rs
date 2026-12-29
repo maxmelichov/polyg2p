@@ -174,6 +174,11 @@ pub fn word(w: &str) -> String {
     if w.contains('-') {
         let mut out = String::new();
         for part in w.split('-') {
+            // Mary-t: the ending of the object
+            if part == "t" && !out.is_empty() {
+                out += if out.ends_with('t') { "" } else { "t" }; // croissant-t
+                continue;
+            }
             let p = word(part);
             if p.is_empty() {
                 continue;

@@ -64,6 +64,10 @@ pub fn word(w: &str) -> String {
     if c == "kr" {
         return "krˈuːnər".into();
     }
+    // as tjueto, tjuesju
+    if c == "tjuefem" {
+        return "çʉəfˈɛm".into();
+    }
     // New York, New Zealand: nju (Store norske leksikon, "New York")
     if c == "new" {
         return "njˈʉː".into();
