@@ -579,4 +579,23 @@ mod tests {
         assert_eq!(super::symbol('%'), Some("प्रतिशत"));
         assert!(p("3.14").split(' ').count() >= 3);
     }
+
+    /// -ति keeps the schwa before it (not the verb in -ती), अ and आ after a word drop it, गणित and कार are words of their own.
+    #[test]
+    fn schwas_of_joined_words() {
+        for (w, e) in [
+            ("प्रगति", "pɾˈʌɡətɪ"),
+            ("राष्ट्रपति", "ɾˈaːʂʈɾəpətɪ"),
+            ("राष्ट्रपतियों", "ɾˈaːʂʈɾəpətɪjõ"),
+            ("करती", "kˈʌɾti"),
+            ("दरअसल", "dˈʌɾəsəl"),
+            ("मेकअप", "mˈeːkəp"),
+            ("कई", "kˈʌi"),
+            ("गई", "ɡˈʌi"),
+            ("बीजगणित", "bˈiːɟɡəɳɪt"),
+            ("शिल्पकार", "ʃɪlpkˈaːɾ"),
+        ] {
+            assert_eq!(p(w), e, "{w}");
+        }
+    }
 }

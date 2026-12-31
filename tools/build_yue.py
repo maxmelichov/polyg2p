@@ -27,8 +27,8 @@ SYL = re.compile(r"[a-z]+[1-6]")
 MAX_LEN = 8
 
 # simplified form and reading: 咁樣 "this way", 左邊 右邊, 會見到 "will see", and words whose reading the sources get wrong
-HAND = """咁样 gam2 joeng2,左边 zo2 bin1,右边 jau6 bin1,会见到 wui5 gin3 dou2,全名 cyun4 ming4,诽谤 fei2 pong3,上将 soeng6 zoeng3,
-操守 cou3 sau2,丧志 song3 zi3,挖苦 waat3 fu2,相救 soeng1 gau3,驯良 seon4 loeng4,肃贪倡廉 suk1 taam1 coeng3 lim4,节省 zit3 saang2,
+HAND = """咁样 gam2 joeng2,左边 zo2 bin1,右边 jau6 bin1,会见到 wui5 gin3 dou2,全名 cyun4 ming4,上将 soeng6 zoeng3,
+操守 cou3 sau2,丧志 song3 zi3,相救 soeng1 gau3,驯良 seon4 loeng4,肃贪倡廉 suk1 taam1 coeng3 lim4,节省 zit3 saang2,
 直上 zik6 soeng5,想话 soeng2 waa6""".replace("\n", "")
 
 

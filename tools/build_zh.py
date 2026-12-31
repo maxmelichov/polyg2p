@@ -132,7 +132,9 @@ def unsandhi(c, p):
 
 
 # where the table has another reading than the dictionary of the Ministry of Education of Taiwan
-TAIWAN_HAND = {"差点": ("cha4", "dian3"), "逮捕": ("dai4", "bu3"), "家伙": ("jia1", "huo3"), "柬埔寨": ("jian3", "pu3", "zhai4")}
+TAIWAN_HAND = {"差点": ("cha4", "dian3"), "逮捕": ("dai4", "bu3"), "家伙": ("jia1", "huo3"), "柬埔寨": ("jian3", "pu3", "zhai4"), "数不胜数": ("shu3", "bu4", "sheng1", "shu3"),
+    # the reading of Taiwan where packs/zh-words.tsv has the mainland one (checked against the dictionary of the Ministry)
+    "光栅": ("guang1", "zha4"), "巷道": ("xiang4", "dao4"), "当月": ("dang1", "yue4"), "扎营": ("zha2", "ying2"), "抹布": ("mo3", "bu4"), "湮灭": ("yin1", "mie4"), "藤蔓": ("teng2", "man4"), "衣甲": ("yi1", "jia3"), "说客": ("shui4", "ke4"), "零散": ("ling2", "san4"), "亟须": ("ji2", "xu1"), "衣草": ("yi1", "cao3"), "粘合": ("zhan1", "he2"), "粘合力": ("zhan1", "he2", "li4")}
 
 
 # entries of the character table that go: words with these characters have the mainland reading in the table too (参与 yu4, 强劲, 挨打, 什么, 谢谢).
@@ -144,7 +146,7 @@ def taiwan_words(MB, reading, tw, keep):
     """Words that the character table of Taiwan gets wrong. McBopomofo lists all readings of a word in the order of the alphabet: the one the
     table gives, or else the mainland one, is taken when it is among them (教授 jiao4 shou4 beside jiao1 shou4, 种子 zhong3 zi5 beside zi3)."""
     toneless = lambda r: [x[:-1] for x in r]
-    for w, rs in sorted(MB.items()):
+    for w, rs in sorted({**{w: [r] for w, r in TAIWAN_HAND.items()}, **MB}.items()):
         if w not in reading or len(rs[0]) != len(w) or "r5" in reading[w]:
             continue
         rs = [tuple(unsandhi(c, p) if c in "一不" else p for c, p in zip(w, r)) for r in rs if len(r) == len(w)]
@@ -432,6 +434,8 @@ def main():
             if c in default:
                 k = round((lt - math.log(max(freq.get(c, 1), 1))) * 10)
                 o.write(f"{c}\t{k}" + (f"\t{single[c]}" if c in single else "") + "\n")
+        counted = {c for c in set(single) | {w for w in freq if len(w) == 1 and freq[w] > 1} if c in default}
+        poly = {}
         o.write("[poly]\n")
         for c in sorted(cchar):
             t = sum(cchar[c].values())
@@ -441,6 +445,7 @@ def main():
                     rs.append(r)
             if len(rs) > 1:
                 o.write(f"{c}\t{' '.join(rs)}\n")
+                poly[c] = rs[0]
         o.write("[trad]\n")
         for a in sorted(set(t2s) | set(t2s.values())):
             s = t2s.get(a, a)
@@ -497,7 +502,13 @@ def main():
         for (c, a), b in sorted(tw.items()):
             o.write(f"{c}\t{a} {b}\n")
         n_tw = 0
-        for w, r in taiwan_words(MB, {w: v[1] for w, v in vocab.items()}, tw, keep):
+        # The readings that are compared with McBopomofo: the word's own; without one, the first of `[poly]` for each character. A word
+        # with a character that has one reading only (no line in `[poly]`, a count in `[single]`) is left to the table of characters.
+        def compared(w):
+            _, r, _, d = vocab[w]
+            return r if r != d else tuple(poly.get(c) or ("?" if c in counted else x) for c, x in zip(w, d))
+
+        for w, r in taiwan_words(MB, {w: compared(w) for w in vocab}, tw, keep):
             n_tw += 1
             o.write(f"{w}\t{' '.join(r)}\n")
     print(len(tw), "characters and", n_tw, "words read differently in Taiwan", file=sys.stderr)

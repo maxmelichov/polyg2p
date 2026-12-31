@@ -299,3 +299,58 @@ fn closed_symbol_inventory() {
         assert!(allowed.contains(&c), "unexpected symbol {c:?} in {out}");
     }
 }
+
+/// Accents that the chain rules of the dictionary do not give (`joined_accent`, `move_accents`, `data/ja_accents.tsv`), 今 不足 描く.
+#[test]
+fn accents_of_joined_words() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese_status().unwrap();
+    let bad: Vec<String> = [
+        // negatives, volitional, copula, ざる, ず
+        ("使わなかった", "^ツ[カワナ]カッタ$"),
+        ("使わなければ", "^ツ[カワナ]ケレバ$"),
+        ("行こう", "^イ[コ]ー$"),
+        ("学生だった", "^ガ[クセーダ]ッタ$"),
+        ("止まらざるを得ない", "^ト[マラザ]ルヲ#エ]ナイ$"),
+        ("吸わずに", "^ス[ワ]ズニ$"),
+        // two verbs, a verb with an accent before て, たり, しまう
+        ("知り始めて", "^シ[リハジ]メテ$"),
+        ("持っています", "^モ]ッテイマス$"),
+        ("動いたり", "^ウ[ゴ]イタリ$"),
+        ("食べてしまう", "^タ]ベテシマウ$"),
+        ("使ってしまう", "^ツ[カッテシマウ$"),
+        // particles
+        ("家には", "^イ[エ]ニワ$"),
+        ("乗っても", "^ノ[ッテ]モ$"),
+        ("部屋への", "^ヘ[ヤ]エノ$"),
+        ("利用するが", "^リ[ヨースル]ガ$"),
+        ("行くと", "^イ[ク]ト$"),
+        // adjectives, 一番
+        ("高い", "^タ[カ]イ$"),
+        ("高く", "^タ]カク$"),
+        ("高かった", "^タ[カ]カッタ$"),
+        ("一番高い", "^イ[チバン#タ[カ]イ$"),
+        // nouns
+        ("共産主義", "^キョ[ーサンシュ]ギ$"),
+        ("交通事故", "^コ[ーツージ]コ$"),
+        ("自動車会社", "^ジ[ドーシャガ]イシャ$"),
+        ("日本語", "^ニ[ホンゴ$"),
+        ("芸術家", "^ゲ[ージュツカ$"),
+        ("千円", "^セ[ンエン$"),
+        ("お座りください", "^オ[スワリクダサ]イ$"),
+        // never on ー ン ッ
+        ("何度も", "^ナ]ンドモ$"),
+        // readings
+        ("今", "^イ]マ$"),
+        ("今は", "^イ]マワ$"),
+        ("今年度", "^コ[ンネ]ンド$"),
+        ("睡眠不足", "^ス[イミンブ]ソク$"),
+        ("不足する", "^フ[ソクスル$"),
+        ("絵を描く", "^エ]ヲ#カ]ク$"),
+        ("小説を描く", "^ショ[ーセツヲ#エ[ガ]ク$"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(ja.prosody_kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}
