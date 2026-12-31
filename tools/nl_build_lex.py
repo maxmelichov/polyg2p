@@ -1,77 +1,117 @@
-"""Build the optional Dutch lexicon (nl.lex, CC BY-SA) from WikiPron's nld_latn_broad.tsv.
+#!/usr/bin/env python3
+"""nl.lex: Dutch words with the main stress (and some vowels) of the Instituut voor de Nederlandse Taal.
 
-    POLYG2P_SRC=sources python tools/nl_build_lex.py WORK/nl_lex.tsv && target/release/build_lex WORK/nl_lex.tsv data-out/nl.lex
+Source: data/nl.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict), provided by the Instituut voor de Nederlandse Taal under a CC BY
+licence. The sounds are those of the rules (src/nl.rs); from the list come the place of the main stress, and the vowel where the spelling hides it
+and the list is the better source (VOWELS). English Wiktionary's marks were used to choose what to take, not as a source of any reading.
 
-WikiPron has no stress marks and uses ɦ ʏ ɛi̯ œy̯ ɑu̯; the entries are rewritten to the espeak-ng
-`nl` notation polyg2p's rules produce (h ɵ ɛɪ œy ʌʊ, ˈ before the stressed vowel). Where the rule
-engine agrees with Wiktionary on the broad phones, its output (which carries stress) is stored; otherwise
-the Wiktionary phones get the stress on the vowel group the rules stressed, or the first one.
+usage: nl_build_lex.py nl.txt G2P_BINARY OUT.tsv [--differ]     (then: build_lex OUT.tsv nl.lex; the binary runs without nl.lex)
 """
-import os, re, subprocess, sys, unicodedata
+import collections, os, re, subprocess, sys, tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..")
-SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
-sys.path.insert(0, HERE)
-from collapse_nl import collapse
+NUCLEUS = re.compile(r"ɛi|ɛɪ|œy|œʏ|ʌu|ʌʊ|ɑu|ɔu|[aeiouyøɑɛɪɔʏœəɐʉɵ]ː?")
+SAME = {"ʉ": "ʏ", "ɵ": "ʏ", "a": "aː", "e": "eː", "o": "oː", "ø": "øː", "iː": "i", "uː": "u", "yː": "y", "ɔu": "ʌu", "ʌʊ": "ʌu", "ɑu": "ʌu", "ɛɪ": "ɛi", "œʏ": "œy"}
+# (vowel of the rules, vowel of the list) that the list has right much more often
+VOWELS = {("eː", "ə"), ("ə", "ɛ"), ("ɛ", "ə"), ("ə", "eː"), ("ɪ", "i"), ("oː", "ɔ"), ("ɔ", "oː"), ("ɑ", "aː"), ("ɑ", "ɛ"), ("i", "ɪ"), ("eː", "ɛ"),
+          ("øː", "œy"), ("ɛ", "eː"), ("aː", "eː"), ("i", "ə"), ("oː", "u"), ("eː", "i")}
+# both stresses are usual in daarom, hiermee, waarvoor
+KEEP = re.compile(r"^(daar|hier|waar|er)(aan|achter|af|bij|binnen|boven|door|heen|in|langs|mee|na|naar|naast|om|omheen|onder|op|over|tegen|toe|tussen|uit|van|vandaan|voor)$")
 
-VOWEL = re.compile(r"(aː|eː|oː|øː|ɛɪ|œy|ʌʊ|ɛː|[aeiouyəɑɛɔɵɪœ]ː?)")
+FAR = 0.35  # from this share of different sounds on, the whole reading of the list is taken
 
 
-def to_espeak(p):
-    p = unicodedata.normalize("NFC", p.replace(" ", ""))
-    for a, b in [("ɦ", "h"), ("ʏ", "ɵ"), ("ɛi̯", "ɛɪ"), ("œy̯", "œy"), ("ɑu̯", "ʌʊ"), ("ɔu̯", "ʌʊ"), ("i̯", "i"), ("u̯", "w"), ("y̯", "y"),
-                 ("iː", "i"), ("yː", "y"), ("uː", "u"), ("ɡ", "ɡ"), ("ʃ", "ʃ")]:
+def vowels(p):
+    return [SAME.get(m, m) for m in NUCLEUS.findall(re.sub("[ˈˌ.]", "", p))]
+
+
+def stress(p):
+    """index of the stressed vowel"""
+    i = p.find("ˈ")
+    return None if i < 0 else len(NUCLEUS.findall(p[:i]))
+
+
+def convert(w, p):
+    """a reading of the list in the signs of the rules"""
+    p = p.replace("͡", "").replace("̯", "")
+    p = re.sub("ˈ([^aeiouyøɑɛɪɔʏœəɐʉɒæ]*)", r"\1ˈ", p).replace("ˌ", "").replace(".", "")
+    for a, b in (("ɑu", "ʌʊ"), ("ɛi", "ɛɪ"), ("œy", "œʏ"), ("iː", "i"), ("uː", "u"), ("yː", "y"), ("ʉ", "ɵ"), ("ɒː", "ɔː"), ("ɒ", "ɔ"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("g", "ɡ")):
         p = p.replace(a, b)
-    return p
+    p = re.sub("(?<=[aeiouyøɑɛɪɔʏœəɵʊː])ʋ(?![aeiouyøɑɛɪɔʏœəɵˈr])", "w", p)
+    if w.startswith("g") and p.lstrip("ˈ").startswith("x"):
+        p = p.replace("x", "ɣ", 1)
+    return p + "n" if w.endswith("en") and p.endswith("ə") else p
 
 
-def stress_index(ours):
-    k = 0
-    for m in re.finditer(r"ˈ|" + VOWEL.pattern, ours):
-        if m.group(0) == "ˈ":
-            return k
-        k += 1
-    return 0
+def far(a, b):
+    """how many sounds differ, as a share of the longer one"""
+    f = lambda p: re.sub("[ˈˌː]", "", p)
+    a, b = f(a), f(b)
+    row = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        last, row[0] = row[0], i
+        for j, y in enumerate(b, 1):
+            last, row[j] = row[j], min(row[j] + 1, row[j - 1] + 1, last + (x != y))
+    return row[-1] / max(len(a), len(b), 1)
 
 
-def add_stress(p, k):
-    parts = list(VOWEL.finditer(p))
-    if not parts:
-        return p
-    k = min(k, len(parts) - 1)
-    s = parts[k].start()
-    return p[:s] + "ˈ" + p[s:]
+def merge(ours, theirs):
+    """our reading with their stress and vowels"""
+    if "." in theirs or "ˈ" in theirs:
+        a, b = vowels(ours), vowels(theirs)
+        k = stress(theirs)
+        if k is None or k >= len(b) or len(a) < 2:
+            return ours
+        plain = ours.replace("ˌ", "").replace("ˈ", "")
+        at = list(NUCLEUS.finditer(plain))
+        new = [m.group() for m in at]
+        if len(a) == len(b):
+            for i, (x, y) in enumerate(zip(a, b)):
+                if (x, y) in VOWELS and not (y == "ə" and i == k):
+                    new[i] = "œʏ" if y == "œy" else y
+        else:  # one of them counts a glide as a vowel: the same vowel at the same distance from the end, or from the beginning
+            e = len(b) - k
+            if e <= len(a) and a[-e] == b[k]:
+                k = len(a) - e
+            elif k >= len(a) or a[k] != b[k]:
+                return None
+        if new[k] == "ə":
+            return ours
+        same = k == stress(ours)
+        if same and new == [m.group() for m in at]:
+            return ours
+        out, pos = [], 0
+        marks = [] if not same else [len(NUCLEUS.findall(ours[:m.start()])) for m in re.finditer("ˌ", ours)]
+        for i, m in enumerate(at):
+            out += [plain[pos:m.start()], "ˈ" if i == k else "ˌ" if i in marks and new[i] != "ə" else "", new[i]]
+            pos = m.end()
+        return "".join(out) + plain[pos:]
+    return ours
 
 
 def main():
-    out = sys.argv[1]
-    words, prons = [], {}
-    for line in open(os.path.join(SRC, "nld_latn_broad.tsv"), encoding="utf8"):
-        w, p = line.rstrip("\n").split("\t")
-        w = unicodedata.normalize("NFC", w)
-        if " " in w or not w.isalpha():
-            continue
-        if w not in prons:
-            words.append(w)
-            prons[w] = []
-        prons[w].append(p)
-    lw = [w.lower() for w in words]
-    res = subprocess.run([os.path.join(ROOT, "target", "release", "g2p"), "nl"], input="\n".join(lw) + "\n",
-                         capture_output=True, text=True, check=True).stdout.split("\n")
-    n_rules = 0
-    with open(out, "w", encoding="utf8") as f:
-        for w, ours in zip(words, res):
-            ours = ours.rstrip(".")
-            gold = [to_espeak(p) for p in prons[w]]
-            cg = {collapse(g) for g in gold}
-            if collapse(ours) in cg:
-                f.write(f"{w.lower()}\t{ours}\n")
-                n_rules += 1
-            else:
-                k = stress_index(ours)
-                f.write(f"{w.lower()}\t" + "\t".join(dict.fromkeys(add_stress(g, k) for g in gold)) + "\n")
-    print(f"{len(words)} entries, {n_rules} from the rules", file=sys.stderr)
+    lines = collections.OrderedDict()
+    rows = [l.rstrip("\n").split("\t") for l in open(sys.argv[1], encoding="utf8")]
+    for w, p in sorted(rows, key=lambda r: not r[0].islower()):  # rus before Rus
+        if w.isalpha() and len(w) > 1 and not w.isupper() and (w.islower() or w.lower() not in lines):
+            lines.setdefault(w.lower(), []).extend(x.strip(" /") for x in p.split(","))
+    words = sorted(lines)
+    with tempfile.TemporaryDirectory() as d:
+        env = {**os.environ, "POLYG2P_DATA": d}
+        ours = subprocess.run([sys.argv[2], "nl"], input="\n".join(words) + "\n", capture_output=True, text=True, env=env).stdout.split("\n")
+    n = 0
+    with open(sys.argv[3], "w", encoding="utf8") as f:
+        for w, p in zip(words, ours):
+            if not p or " " in p:
+                continue
+            marked = [x for x in lines[w] if "ˈ" in x]
+            # two readings (voorkomen): the one the rules have, when they have one of them
+            new = p if KEEP.search(w) or not marked or stress(p) in [stress(x) for x in marked if len(vowels(x)) == len(vowels(p))][1:] else merge(p, marked[0])
+            if new is None or marked and len(w) > 3 and far(new, convert(w, marked[0])) >= FAR:
+                new = convert(w, marked[0])  # a loan the rules do not know (management, oeuvre)
+            n += new != p
+            if new != p or "--differ" not in sys.argv:
+                print(w, new, sep="\t", file=f)
+    print(len(words), "words,", n, "changed", file=sys.stderr)
 
 
 if __name__ == "__main__":

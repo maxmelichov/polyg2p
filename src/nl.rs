@@ -45,11 +45,11 @@ const EXC: &[(&str, &str)] = &[
     ("beneden", "bənˈeːdən"), ("bevel", "bəvˈɛl"), ("benzine", "bɛnzˈinə"), ("sandwich", "sˈɛntʋɪtʃ"), ("sandwiches", "sˈɛntʋɪtʃəs"), ("ingrediënt", "ɪnɣreːdiˈɛnt"), ("ingrediënten", "ɪnɣreːdiˈɛntən"), ("genie", "ʒənˈi"), ("villa", "vˈilaː"), ("generaal", "ɣeːnərˈaːl"), ("versie", "vˈɛrzi"),
     ("versies", "vˈɛrzis"), ("baby", "bˈeːbi"), ("baby's", "bˈeːbis"), ("inderdaad", "ɪndərdˈaːt"), ("afrika", "ˈaːfrikaː"),
     ("amerika", "ɑmˈeːrikaː"), ("europa", "øːrˈoːpaː"), ("ingenieur", "ɪnʒeːnjˈøːr"), ("internet", "ˈɪntərnɛt"),
-    ("computer", "kɔmpjˈutər"), ("computers", "kɔmpjˈutərs"), ("team", "tim"), ("teams", "tims"), ("magazine", "mɛɡəzˈin"), ("sloerie", "slˈuri"), ("magazines", "mɛɡəzˈins"), ("backpacker", "bˈɛkpɛkər"), ("backpackers", "bˈɛkpɛkərs"), ("manager", "mˈɛnədʒər"),
+    ("computer", "kɔmpjˈutər"), ("computers", "kɔmpjˈutərs"), ("team", "tim"), ("teams", "tims"), ("plannen", "plˈɑnən"), ("manchester", "mˈɛnʧɛstər"), ("magazine", "mɛɡəzˈin"), ("sloerie", "slˈuri"), ("magazines", "mɛɡəzˈins"), ("backpacker", "bˈɛkpɛkər"), ("backpackers", "bˈɛkpɛkərs"), ("manager", "mˈɛnədʒər"),
     ("weekend", "ʋˈikɛnt"), ("online", "ɔnlˈɑin"), ("website", "ʋˈɛpsɑit"), ("websites", "ʋˈɛpsɑits"), ("show", "ʃoː"),
     ("shows", "ʃoːs"), ("design", "dizˈɑɪn"), ("game", "ɡeːm"), ("games", "ɡeːms"), ("email", "ˈimeːl"), ("e-mail", "ˈimeːl"),
     ("mail", "meːl"), ("mails", "meːls"), ("club", "klɵp"), ("clubs", "klɵps"), ("jazz", "dʒɛs"), ("jeans", "dʒins"),
-    ("juice", "dʒus"), ("jungle", "dʒˈɵŋəl"), ("jury", "ʒyːrˈi"), ("journalist", "ʒurnaːlˈɪst"), ("journalisten", "ʒurnaːlˈɪstən"),
+    ("juice", "dʒus"), ("jungle", "dʒˈɵŋəl"), ("jury", "ʒˈyri"), ("journalist", "ʒurnaːlˈɪst"), ("journalisten", "ʒurnaːlˈɪstən"),
     ("journaal", "ʒurnˈaːl"), ("route", "rˈutə"), ("routes", "rˈutəs"), ("retour", "rətˈur"), ("tour", "tur"), ("douche", "duʃ"),
     ("douane", "duʋˈaːnə"), ("souvenir", "suvənˈir"), ("coach", "koːtʃ"), ("lunch", "lɵnʃ"), ("match", "mɛtʃ"), ("check", "tʃɛk"),
     ("chat", "tʃɛt"), ("chips", "ʃɪps"), ("chef", "ʃɛf"), ("chaos", "xˈaːɔs"), ("chemie", "xeːmˈi"), ("chemisch", "xˈeːmis"),
@@ -66,7 +66,7 @@ const EXC: &[(&str, &str)] = &[
     ("negentien", "nˈeːɣəntin"), ("zeventig", "zˈeːvəntəx"), ("negentig", "nˈeːɣəntəx"), ("zeventiende", "zˈeːvəntində"),
     ("negentiende", "nˈeːɣəntində"), ("zeventigste", "zˈeːvəntəxstə"), ("negentigste", "nˈeːɣəntəxstə"),
     ("opent", "ˈoːpənt"), ("oefent", "ˈufənt"), ("wapent", "ˈʋaːpənt"), ("ordent", "ˈɔrdənt"), ("tekent", "tˈeːkənt"),
-    ("rekent", "rˈeːkənt"), ("betekent", "bətˈeːkənt"), ("zegent", "zˈeːɣənt"), ("regent", "rˈeːɣənt"),
+    ("rekent", "rˈeːkənt"), ("betekent", "bətˈeːkənt"), ("zegent", "zˈeːɣənt"), ("regent", "rəɣˈɛnt"),
     ("dergelijk", "dˈɛrɣələk"), ("dergelijke", "dˈɛrɣələkə"), ("pensioen", "pɛnʃˈun"), ("station", "staːʃˈɔn"),
     ("stations", "staːʃˈɔns"), ("politie", "poːlˈitsi"), ("kwestie", "kʋˈɛsti"), ("kwesties", "kʋˈɛstis"),
     ("tevreden", "təvrˈeːdən"), ("terecht", "tərˈɛxt"), ("terug", "tərˈɵx"), ("tegelijk", "təɣəlˈɛɪk"),
@@ -83,7 +83,7 @@ const EXC: &[(&str, &str)] = &[
     ("tickets", "tˈɪkəts"), ("cent", "sɛnt"), ("centen", "sˈɛntən"), ("euro", "ˈøːroː"), ("euro's", "ˈøːroːs"),
     ("dollar", "dˈɔlɑr"), ("dollars", "dˈɔlɑrs"), ("procent", "proːsˈɛnt"), ("miljoen", "mɪljˈun"), ("miljard", "mɪljˈɑrt"),
     ("miljoenen", "mɪljˈunən"), ("miljarden", "mɪljˈɑrdən"), ("biljoen", "bɪljˈun"), ("triljoen", "trɪljˈun"),
-    ("elf", "ɛlf"), ("twaalf", "tʋaːlf"), ("dertien", "dɛrtˈin"), ("veertien", "veːrtˈin"), ("dertig", "dˈɛrtəx"),
+    ("elf", "ɛlf"), ("twaalf", "tʋaːlf"), ("dertien", "dˈɛrtin"), ("veertien", "vˈeːrtin"), ("dertig", "dˈɛrtəx"),
     ("veertig", "vˈeːrtəx"), ("tachtig", "tˈɑxtəx"), ("honderd", "hˈɔndərt"), ("duizend", "dˈœyzənt"), ("nul", "nɵl"),
     ("komma", "kˈɔmaː"), ("plus", "plɵs"), ("min", "mɪn"), ("apenstaartje", "ˈaːpənstaːrtjə"), ("graden", "ɣrˈaːdən"),
     ("pond", "pɔnt"), ("iemand", "ˈimɑnt"), ("niemand", "nˈimɑnt"), ("jullie", "jˈɵli"), ("misschien", "mɪsxˈin"),
@@ -112,7 +112,7 @@ const EXC: &[(&str, &str)] = &[
     ("ergens", "ˈɛrɣəns"), ("nergens", "nˈɛrɣəns"), ("overal", "oːvərˈɑl"), ("altijd", "ˈɑltɛɪt"), ("vaak", "vaːk"),
     ("sommige", "sˈɔməɣə"), ("enige", "ˈeːnəɣə"), ("enigszins", "ˈeːnəxsɪns"), ("weinig", "ʋˈɛɪnəx"), ("weinige", "ʋˈɛɪnəɣə"),
     ("koningin", "koːnɪŋˈɪn"), ("koninklijk", "kˈoːnɪŋklək"), ("koninklijke", "kˈoːnɪŋkləkə"), ("koninkrijk", "kˈoːnɪŋkrɛɪk"),
-    ("cijfer", "sˈɛɪfər"), ("cijfers", "sˈɛɪfərs"), ("asociaal", "ˈaːsoːʃaːl"), ("ratio", "rˈaːtsijoː"), ("patio", "pˈaːtijoː"),
+    ("cijfer", "sˈɛɪfər"), ("cijfers", "sˈɛɪfərs"), ("asociaal", "aːsoːʃˈaːl"), ("ratio", "rˈaːtsijoː"), ("patio", "pˈaːtijoː"),
     ("regio", "rˈeːɣijoː"), ("regio's", "rˈeːɣijoːs"), ("vooral", "voːrˈɑl"), ("vooraf", "voːrˈɑf"), ("alleen", "ɑlˈeːn"),
     ("elkaar", "ɛlkˈaːr"), ("mekaar", "məkˈaːr"), ("sowieso", "zoːʋizˈoː"), ("überhaupt", "ybərhˈʌʊpt"),
     ("nederland", "nˈeːdərlɑnt"), ("nederlands", "nˈeːdərlɑnts"), ("nederlandse", "nˈeːdərlɑntsə"), ("amsterdam", "ɑmstərdˈɑm"),
@@ -206,15 +206,15 @@ const EXC: &[(&str, &str)] = &[
     ("datgene", "dɑtxˈeːnə"), ("hetgeen", "hətxˈeːn"), ("alsjeblieft", "ɑlsjəblˈift"), ("alstublieft", "ɑlstyblˈift"), ("machine", "mɑʃˈinə"),
     ("machines", "mɑʃˈinəs"), ("wasmachine", "ʋˈɑsmɑʃinə"), ("zoekmachine", "zˈukmɑʃinə"), ("haarlem", "hˈaːrlɛm"), ("arnhem", "ˈɑrnɛm"),
     ("recept", "rəsˈɛpt"), ("recepten", "rəsˈɛptən"), ("seconde", "səkˈɔndə"), ("seconden", "səkˈɔndən"), ("medaille", "meːdˈɑljə"),
-    ("medailles", "meːdˈɑljəs"), ("diner", "dinˈeː"), ("thailand", "tˈɑilɑnt"), ("hoogleraar", "hˈoːxleːraːr"), ("weigeren", "ʋˈɛɪɣərən"),
+    ("medailles", "meːdˈɑljəs"), ("diner", "dinˈeː"), ("thailand", "tˈɑilɑnt"), ("hoogleraar", "hoːxlˈeːraːr"), ("weigeren", "ʋˈɛɪɣərən"),
     ("weigert", "ʋˈɛɪɣərt"), ("weigerde", "ʋˈɛɪɣərdə"), ("geweigerd", "ɣəʋˈɛɪɣərt"), ("hersenen", "hˈɛrsənən"), ("hersens", "hˈɛrsəns"),
     ("high", "hɑi"), ("down", "dɑun"), ("wow", "ʋɑu"), ("live", "lɑif"), ("my", "mɑi"), ("shirt", "ʃɵrt"), ("shirts", "ʃɵrts"),
     ("nationaal", "naːʃoːnˈaːl"), ("nationale", "naːʃoːnˈaːlə"), ("natie", "nˈaːtsi"), ("naties", "nˈaːtsis"), ("ai", "ɑi"),
     ("waardering", "ʋaːrdˈeːrɪŋ"), ("waarderen", "ʋaːrdˈeːrən"), ("gewaardeerd", "ɣəʋaːrdˈeːrt"), ("desondanks", "dɛsɔndˈɑŋks"),
-    ("schiphol", "sxˈɪphɔl"), ("uitgeverij", "ˈœytxeːvərɛɪ"), ("beoordeling", "bəˈoːrdeːlɪŋ"), ("beoordelen", "bəˈoːrdeːlən"),
+    ("schiphol", "sxˈɪphɔl"), ("uitgeverij", "œytxeːvərˈɛɪ"), ("beoordeling", "bəˈoːrdeːlɪŋ"), ("beoordelen", "bəˈoːrdeːlən"),
     ("tabel", "taːbˈɛl"), ("tabellen", "taːbˈɛlən"), ("première", "prəmjˈɛːrə"), ("speech", "spitʃ"), ("douchen", "dˈuʃən"),
     ("bridge", "brɪdʒ"), ("circuit", "sɪrkʋˈi"), ("musical", "mjˈuzikəl"), ("producer", "proːdjˈusər"), ("academie", "aːkaːdˈeːmi"),
-    ("strategie", "straːteːɣˈi"), ("horeca", "hoːrˈeːkaː"), ("arena", "aːrˈeːnaː"), ("federatie", "feːdeːrˈaːtsi"),
+    ("strategie", "straːteːɣˈi"), ("horeca", "hˈoːreːkaː"), ("arena", "aːrˈeːnaː"), ("federatie", "feːdeːrˈaːtsi"),
     ("herinneren", "hɛrˈɪnərən"), ("herinnering", "hɛrˈɪnərɪŋ"), ("herinneringen", "hɛrˈɪnərɪŋən"), ("herinnerd", "hɛrˈɪnərt"),
     ("herinnert", "hɛrˈɪnərt"), ("herinnerde", "hɛrˈɪnərdə"),
     ("intelligent", "ɪntəliɣˈɛnt"), ("intelligente", "ɪntəliɣˈɛntə"), ("intelligentie", "ɪntəliɣˈɛnsi"), ("ademen", "ˈaːdəmən"),
@@ -226,7 +226,7 @@ const EXC: &[(&str, &str)] = &[
     ("initiatieven", "inisjaːtˈivən"), ("initiatiefnemer", "inisjaːtˈifneːmər"), ("initieel", "iniʃˈeːl"), ("regering", "rəɣˈeːrɪŋ"),
     ("regeringen", "rəɣˈeːrɪŋən"), ("regeren", "rəɣˈeːrən"), ("religie", "rəlˈiɣi"), ("religies", "rəlˈiɣis"), ("reserve", "rəzˈɛrvə"),
     ("agenda", "aːɣˈɛndaː"), ("tantes", "tˈɑntəs"), ("vertel", "vərtˈɛl"), ("degene", "dəɣˈeːnə"), ("degenen", "dəɣˈeːnən"), ("chauffeur", "ʃoːfˈøːr"), ("jury", "ʒˈyri"), ("dankjewel", "dɑŋkjəʋˈɛl"),
-    ("teleurgesteld", "təlˈøːrɣəstɛlt"), ("teleurgestelde", "təlˈøːrɣəstɛldə"), ("teleurstelling", "təlˈøːrstɛlɪŋ"), ("teleurstellen", "təlˈøːrstɛlən"), ("teleurstellend", "təlˈøːrstɛlənt"), ("assistent", "ɑsistˈɛnt"), ("assistente", "ɑsistˈɛntə"), ("systeem", "sistˈeːm"), ("zichzelf", "zɪxzˈɛlf"),
+    ("teleurgesteld", "təlˈøːrɣəstɛlt"), ("teleurgestelde", "təlˈøːrɣəstɛldə"), ("teleurstelling", "təlˈøːrstɛlɪŋ"), ("teleurstellen", "təlˈøːrstɛlən"), ("teleurstellend", "təløːrstˈɛlənt"), ("assistent", "ɑsistˈɛnt"), ("assistente", "ɑsistˈɛntə"), ("systeem", "sistˈeːm"), ("zichzelf", "zɪxzˈɛlf"),
     ("nieuw", "nˈiw"), ("nieuws", "niws"), ("eeuw", "eːw"), ("eeuwen", "ˈeːwən"), ("leeuw", "lˈeːw"),
     ("sneeuw", "sneːw"), ("schuw", "sxyw"), ("ruw", "ryw"), ("duw", "dyw"), ("zwaluw", "zʋˈaːlyw"), ("kieuw", "kiw"),
 ];
@@ -327,55 +327,6 @@ fn lexicon() -> Option<&'static Lexicon> {
 
 fn lookup(w: &str) -> Option<String> {
     lexicon()?.get(w).map(|p| p.to_string())
-}
-
-/// Split an unknown word into lexicon words (German-style, with s/en/e linkers).
-fn compound(lw: &str) -> Option<String> {
-    let lex = lexicon()?;
-    let c: Vec<char> = lw.chars().collect();
-    let n = c.len();
-    if n < 6 {
-        return None;
-    }
-    const LINKS: &[(&str, &str)] = &[("", ""), ("s", "s"), ("en", "ən"), ("e", "ə")];
-    let s = |a: usize, b: usize| -> String { c[a..b].iter().collect() };
-    let mut best: Vec<Option<(usize, String)>> = vec![None; n + 1];
-    best[n] = Some((0, String::new()));
-    for i in (0..n).rev() {
-        let mut cand: Option<(usize, String)> = None;
-        for j in (i + 3)..=n {
-            let Some((parts, rest)) = best[j].clone() else { continue };
-            let piece = s(i, j);
-            let mut options: Vec<(String, &str)> = Vec::new();
-            if j == n {
-                if piece.chars().count() >= 4 {
-                    options.push((piece.clone(), ""));
-                }
-            } else {
-                for (link, lp) in LINKS {
-                    if let Some(stem) = piece.strip_suffix(link) {
-                        if stem.chars().count() >= 4 || (i == 0 && stem.chars().count() >= 3) {
-                            options.push((stem.to_string(), lp));
-                        }
-                    }
-                }
-            }
-            for (stem, lp) in options {
-                let Some(p) = lex.get(&stem) else { continue };
-                if stem.chars().count() < 4 && exc().contains_key(stem.as_str()) {
-                    continue;
-                }
-                let p = p.split('\t').next().unwrap_or("").to_string();
-                let pron = format!("{}{lp}{rest}", if i == 0 { p } else { p.replace('ˈ', "ˌ") });
-                let score = parts + 1;
-                if cand.as_ref().map_or(true, |(k, _)| score < *k) {
-                    cand = Some((score, pron));
-                }
-            }
-        }
-        best[i] = cand;
-    }
-    best[0].clone().filter(|(k, _)| *k >= 2).map(|(_, p)| finalize(&p))
 }
 
 // ---------------------------------------------------------------- public API
@@ -497,7 +448,7 @@ pub fn word(lw: &str) -> String {
     if let Some(b) = w.strip_suffix('e').filter(|b| b.ends_with("lijks")) {
         return format!("{}ə", word(b));
     }
-    let p = compound(&w).unwrap_or_else(|| finalize(&analyze(&w, 0)));
+    let p = finalize(&analyze(&w, 0));
     adjective_stress(&w, &p).unwrap_or(p)
 }
 
