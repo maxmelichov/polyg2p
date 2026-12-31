@@ -1311,7 +1311,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| matches!(d, Dialect::Tunisian | Dialect::Libyan) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag | Region::Ye) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag | Region::Ye) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
     if let Some(p) = Some(d).filter(|d| (matches!(d.region(), Region::Eg | Region::Lev) || *d == Dialect::Sudanese) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
@@ -1446,7 +1446,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             k += 1;
         }
         // the packaged tagger gives verbs the ya-, yu- of MSA: yiktub, biyiktub in the Levant, Egypt and Iraq
-        if MSA_VOWELS.load(std::sync::atomic::Ordering::Relaxed) && !surface(d) && matches!(d.region(), Region::Lev | Region::Eg | Region::Iq) && ya_verb(&skeleton) {
+        if MSA_VOWELS.load(std::sync::atomic::Ordering::Relaxed) && !surface(d) && (matches!(d.region(), Region::Lev | Region::Eg | Region::Iq | Region::Ye) || d == Dialect::Hijazi) && ya_verb(&skeleton) {
             if let Some(k) = out.iter().take(4).position(|p| p == "j") {
                 if out.get(k + 2).is_some_and(|p| !is_vowel(p)) && matches!(out[k + 1].as_str(), "a" | "u") {
                     out[k + 1] = "i".into();
@@ -1671,7 +1671,7 @@ fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
 /// The present of the hollow verbs in Iraq, the Gulf and the Maghreb has no vowel in the prefix: aruːħ, truːħ, jruːħuːn (Maghreb
 /// jruːħu).
 fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
-    let west = matches!(d.region(), Region::Mag | Region::Ye);
+    let west = matches!(d.region(), Region::Mag | Region::Ye) || d == Dialect::Hijazi;
     let person = match skeleton.chars().next()? {
         'ا' if d.region() != Region::Mag => "a",
         'ت' => "t",
@@ -1688,8 +1688,8 @@ fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         return None;
     }
     let r = Reflex::new(d, skeleton);
-    // Sanaa: jiguːl, tiʃuːf
-    let vowel = (d.region() == Region::Ye && person != "a").then_some("i");
+    // Sanaa and the Hijaz: jiguːl, tiʃuːf
+    let vowel = ((d.region() == Region::Ye || d == Dialect::Hijazi) && person != "a").then_some("i");
     Some(std::iter::once(person).chain(vowel).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
         "ق" => r.qaf,
         "ج" => r.jim,
