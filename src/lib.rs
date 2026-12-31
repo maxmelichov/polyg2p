@@ -1009,6 +1009,8 @@ fn signs(text: &str, lang: Lang) -> Option<String> {
     // 2015 г., 5. století with a no-break space, as Wikipedia writes them: the passes look for the space
     let spaced = number_space(text);
     let text = spaced.as_deref().unwrap_or(text);
+    let small = spell::small_capitals(text, lang);
+    let text = small.as_deref().unwrap_or(text);
     let native = days::native_dates(text);
     // the written forms of one language, before the passes all share
     let own = match lang {
@@ -1038,7 +1040,7 @@ fn signs(text: &str, lang: Lang) -> Option<String> {
     let t = numtail::romans(t.as_deref().unwrap_or(text), lang).or(t);
     let t = codes::pass(t.as_deref().unwrap_or(text), lang).or(t);
     let t = marks::pass(t.as_deref().unwrap_or(text), lang).or(t);
-    days::pass(t.as_deref().unwrap_or(text), lang).or(t).or_else(|| words.clone()).or(native).or(spaced)
+    days::pass(t.as_deref().unwrap_or(text), lang).or(t).or_else(|| words.clone()).or(native).or(small).or(spaced)
 }
 
 impl G2p {

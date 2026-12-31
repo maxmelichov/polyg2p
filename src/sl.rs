@@ -245,7 +245,28 @@ const OL_ROOTS: &[&str] = &[
     "solz", "tolč", "tolk", "tolst", "volč", "volk", "voln", "žolč", "žoln", "žolt",
 ];
 
+/// The l of the nouns in -lec before their endings (igralca, bralci, palca), of -lstvo (prebivalstvo) and of women named after what they do
+/// (igralka, bralka) is u̯: Slovenski pravopis, fran.si, igralec -lca [u̯c], prebivalstvo [u̯s], igralka [u̯k]. Things in -lka keep l (številka, svetilka).
+fn agent_l(c: &[char], i: usize) -> bool {
+    if i < 2 || !matches!(c[i - 1], 'a' | 'e' | 'i' | 'o') || i + 2 >= c.len() {
+        return false;
+    }
+    const WOMEN: &[&str] = &["igral", "gledal", "bral", "prebival", "tkal", "moril"];
+    match c[i + 1] {
+        'c' => is_v(c[i + 2]),
+        's' => c[i - 1] == 'a' && c[i + 2..].starts_with(&['t', 'v']),
+        'k' if is_v(c[i + 2]) => {
+            let stem: String = c[..=i].iter().collect();
+            WOMEN.iter().any(|w| stem.ends_with(w))
+        }
+        _ => false,
+    }
+}
+
 fn old_syllabic_l(c: &[char], i: usize) -> bool {
+    if agent_l(c, i) {
+        return true;
+    }
     if i < 2 || c[i - 1] != 'o' {
         return false;
     }
@@ -266,6 +287,9 @@ fn old_syllabic_l(c: &[char], i: usize) -> bool {
 
 /// A reading of the lexicon, which writes the l of dolg, poln, volk as it is spelled, with the glide.
 fn ol_glide(c: &[char], ipa: &str) -> String {
+    if (0..c.len()).any(|i| c[i] == 'l' && agent_l(c, i)) {
+        return ["lts", "lst", "lk"].iter().fold(ipa.to_string(), |s, x| s.replace(x, &format!("u̯{}", &x[1..])));
+    }
     if !(0..c.len()).any(|i| c[i] == 'l' && old_syllabic_l(c, i)) {
         return ipa.to_string();
     }

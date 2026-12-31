@@ -358,6 +358,37 @@ pub fn no_vowel(ph: &str) -> bool {
     !ph.is_empty() && ph.chars().any(char::is_alphabetic) && !ph.chars().any(|c| "aɑɒæɐeəɘɛɜɞiɨɪoɔøœɶuʉʊʌɤɯʏyᵻɚɝãẽĩõũỹɵ\u{0329}\u{030D}".contains(c))
 }
 
+/// Short forms that people type in small letters and that are no word of these languages: fbi, usb. dna is a word in five of them (Polish and Czech: of the bottom).
+const SMALL: &[&str] = &["abc", "cpu", "dna", "fbi", "gpu", "hbo", "ibm", "kgb", "mba", "nba", "ufc", "url", "usb"];
+
+/// The text with those in capitals, which are read letter by letter; a web or mail address keeps its letters.
+pub fn small_capitals(text: &str, lang: Lang) -> Option<String> {
+    let c = lang.code().split('-').next().unwrap_or("");
+    if !matches!(c, "es" | "ca" | "it" | "pt" | "fr" | "de" | "nl" | "sv" | "da" | "ro" | "pl" | "cs" | "sk" | "sl" | "hr" | "hu" | "fi" | "et" | "lv" | "lt" | "tr" | "af" | "id" | "ms") {
+        return None;
+    }
+    let b = text.as_bytes();
+    let part = |x: Option<&u8>| x.is_some_and(|x| x.is_ascii_alphanumeric() || !x.is_ascii() || b"@/_".contains(x));
+    let mut out: Option<String> = None;
+    let mut i = 0;
+    while i < b.len() {
+        let start = i;
+        while i < b.len() && b[i].is_ascii_lowercase() {
+            i += 1;
+        }
+        if i - start == 3 && SMALL.contains(&&text[start..i]) {
+            let before = start > 0 && (part(b.get(start - 1)) || b[start - 1] == b'.');
+            let after = part(b.get(i)) || b.get(i) == Some(&b'.') && part(b.get(i + 1));
+            let bottom = &text[start..i] == "dna" && matches!(c, "pl" | "cs" | "sk" | "sl" | "hr");
+            if !before && !after && !bottom {
+                out.get_or_insert_with(|| text.to_string())[start..i].make_ascii_uppercase();
+            }
+        }
+        i = i.max(start + 1);
+    }
+    out
+}
+
 /// Consonant letters read by their names, when the language has names for them: Latin letters as sounds, others in the language's own
 /// letters (`бэ дэ`), which are words to read (the flag). `None` for a murmur (hm, pst) and for words with an apostrophe.
 pub fn letter_names(w: &str, lang: Lang) -> Option<(String, bool)> {
