@@ -260,6 +260,13 @@ fn stress_first(name: &str) -> String {
     format!("{}ˈ{}", &name[..pos], &name[pos..])
 }
 
+// ==== dev-only block: no second source, backed only by development words; empty the lists to take them out ====
+/// cseh, éh: silent h before a consonant (éhség) and in Csehország.
+const MUTE_H_DEV: &[&str] = &["cse", "é"];
+/// Thaiföld with a long aː.
+const THAI_DEV: &[&str] = &["thai"];
+// ==== end of the dev-only block ====
+
 /// Greedy longest-match of the Hungarian (multi)graphs.
 fn letters_to_segs(c: &[char]) -> Vec<Seg> {
     let n = c.len();
@@ -277,7 +284,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         ("nny", "ɲ", true), ("nyny", "ɲ", true), ("ny", "ɲ", false),
         ("lly", "j", true), ("lyly", "j", true), ("ly", "j", false),
         ("ddz", "dz", true), ("dzdz", "dz", true), ("dz", "dz", false),
-        ("ch", "h", false), ("cz", "ts", false), ("qu", "kv", false),
+        ("sch", "ʃ", false), ("ch", "h", false), ("cz", "ts", false), ("qu", "kv", false),
     ];
     while i < n {
         let ch = c[i];
@@ -299,6 +306,30 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         }
         if ch == 'c' && at(i + 1) == 's' && at(i + 2) == 'z' {
             hit = None;
+        }
+        // harminchat, lánchíd, tánchoz: c + h over the seam, not ch (rests on development words)
+        if ch == 'c' && at(i + 1) == 'h' {
+            let rest: String = c[i + 1..].iter().collect();
+            if matches!(rest.as_str(), "hoz" | "hez" | "höz") && i > 1 && c[0] != 's' || i > 0 && c[i - 1] == 'n' && ["hat", "hét", "három", "hárm", "híd"].iter().any(|x| rest.starts_with(x)) {
+                segs.push(seg("ts"));
+                i += 1;
+                continue;
+            }
+        }
+        // the h of céh, düh, juh, méh, rüh may be silent before a consonant: méhtől [métől] (AkH. 12, point 74, https://helyesiras.mta.hu/helyesiras/default/akh12);
+        // MUTE_H_DEV has the words that point does not name. th is t in old family names and German names, Csáth [csát], Werther [verter] (same rules, the lists of old letters and of foreign names)
+        if ch == 'h' {
+            let first: String = c[..i].iter().collect();
+            let before_c = i + 1 < n && !"aáeéiíoóöőuúüűy".contains(at(i + 1));
+            let mute = before_c && (["mé", "ju", "rü", "dü", "cé"].contains(&first.as_str()) || MUTE_H_DEV.contains(&first.as_str()))
+                || MUTE_H_DEV.contains(&"cse") && first == "cse" && c[i + 1..].starts_with(&['o', 'r', 's', 'z', 'á', 'g'])
+                || first == "t"
+                || ["at", "hort", "bet", "lut", "mat", "kossut", "ort", "got"].contains(&first.as_str()) && !(first == "at" && at(i + 1) == 'a')
+                    && ["athén", "horthy", "bethlen", "luther", "math", "kossuth", "ortho", "goth"].iter().any(|x| c.iter().collect::<String>().starts_with(x));
+            if mute {
+                i += 1;
+                continue;
+            }
         }
         // superlative leg- and ország- before gy: g + gy (leggyakoribb, országgyűlés)
         if ch == 'g' && at(i + 1) == 'g' && at(i + 2) == 'y' {
@@ -327,6 +358,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             continue;
         }
         let ph: &'static str = match ch {
+            'a' if i == 2 && THAI_DEV.iter().any(|x| c.iter().collect::<String>().starts_with(x)) => "aː",
             'a' => "ɑ",
             'á' => "aː",
             'e' => "ɛ",

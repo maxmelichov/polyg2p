@@ -146,3 +146,5 @@ c0b6f117c78f81a303637e6bee12c36e5b9fd0dc8dbc774c3d2266bbd9c43692	tests/left_alon
 dbffbb5bbca04ecd2613c0d9013562864aa6d62b6da8e8a22a628c5c92cf269d	tests/left_alone.tsv	unit	2026-12-31	one row: café with æ
 5674598dcda495752cb24c835ebdcc99e8cc22365139e3c3487d119ab3d68696	tests/ti_cases.tsv	unit	2026-12-31	ti rule pins; ten rows updated: long consonants of nouns, pronouns, numbers and endings (tables of the grammar)
 5674598dcda495752cb24c835ebdcc99e8cc22365139e3c3487d119ab3d68696	tests/ti_cases.tsv	unit	2026-12-31	ti rule pins; ten rows updated: long consonants of nouns, pronouns, numbers and endings (tables of the grammar, English Wiktionary)
+0e63ba8fce07b41e3342befb1389df6f3567d286781522e5c79f8c6167561ec8	tests/hetero_fixture.tsv	unit	2026-12-31	Portuguese rows without a model: closed noun (o emprego), open first person (eu acordo)
+fc80e1c00aa893bb35f5b739dd45b57e73056dcaff9c9edbfd436e814abc26e2	tests/hetero_fixture.tsv	unit	2026-12-31	Portuguese: the row eu esforço is back as it was, no page gives the verb
