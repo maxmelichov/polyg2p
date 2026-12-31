@@ -115,7 +115,7 @@ fn catalan() {
         ("sobrepassat", "suβɾəpəsˈat"),
         ("sobretaula", "soβɾətˈawlə"),
         ("talment", "tˈalmˈen"),
-        ("solemnement", "sulˈemnəmˈen"),
+        ("lliurement", "ʎˈiwɾəmˈen"),
         ("matalàs", "mətəlˈas"),
     ]);
 }

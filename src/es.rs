@@ -401,7 +401,7 @@ fn word_inner(lw: &str, stress: Stress) -> String {
                     segs.push(s("r"));
                     i += 1;
                 } else if i == 0 || matches!(pv, 'n' | 'l' | 's') || i == 3 && c[..3] == ['s', 'u', 'b'] && nx != 'e' || i == 3 && c[..3] == ['s', 'u', 'b'] && matches!(at(i as isize + 2), 'd' | 'g') {
-                    // also after the prefix sub-: subrayar, subregional (not subrepticio)
+                    // also after the prefix sub-: subrayar, subregional (not subrepticio); rests on development words
                     segs.push(s("r"));
                 } else {
                     segs.push(s("ɾ"));

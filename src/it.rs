@@ -3,6 +3,8 @@
 //! Italian spelling fixes almost everything except stress and the open/closed
 //! quality of stressed e/o. Those come from, in order: a written accent, the
 //! optional lexicon (`it.lex`), and ending-based statistics (`data/it_*.tsv`).
+//!
+//! Rules and words with no page named beside them rest on development words; the stems added outside the dev-only block agree with the Festival IFD lexicon, STRESYL or DiPI, used as a check only.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -578,21 +580,21 @@ const U_NUCLEUS: &[&str] = &["suo", "sua", "sue", "tuo", "tua", "tue", "due", "b
 const VOICED_ZZ: &[&str] = &["mezz", "azzurr", "rozz", "brezz", "bizzarr", "razzo", "zizzan", "gazz", "olezz", "orzz", "azzard", "dozzin", "magazzin", "lazzar", "amazzon",
     "buzzurr", "azzer", "frizz", "azzim", "ghiribizz"];
 /// ... and in any part of the word (dimezzare, battezzo, nerazzurro).
-const VOICED_ZZ_IN: &[&str] = &["azzurr", "battezz", "dimezz", "ammezz", "smezz", "automezz", "termezz", "dirozz", "ribrezz", "aguzzin", "arrazz", "azzorr", "apozzem", "tramezz", "intramezz", "framezz", "motomezz", "passamezz", "sbizzarr", "zazzer", "bazzott", "bazzoff", "nazzaren", "ghiazzerin"];
-const VOICED_ZZ_WORDS: &[&str] = &["uzza", "uzzo", "uzzolo", "orezza", "orezzo", "bizza", "bizze", "bizzoso", "bizzoco", "bazza", "bazze", "zuzzurullone", "zozza"];
+const VOICED_ZZ_IN: &[&str] = &["azzurr", "battezz", "dimezz", "ammezz", "smezz", "automezz", "termezz", "dirozz", "ribrezz", "aguzzin", "azzorr", "tramezz", "intramezz", "sbizzarr", "zazzer", "bazzott", "nazzaren"];
+const VOICED_ZZ_WORDS: &[&str] = &["uzza", "uzzolo", "orezzo", "bizza", "bizzoco", "bazza", "bazze", "zuzzurullone", "zozza"];
 /// zz that is voiceless although the word ends in -izzare / -izzo.
-const VOICELESS_ZZ: &[&str] = &["raddrizz", "addirizz", "indirizz", "drizz", "guizz", "avvizz", "misirizz", "panizz", "schizz", "spizzic", "pizzic", "strizz", "stizz"];
+const VOICELESS_ZZ: &[&str] = &["raddrizz", "addirizz", "indirizz", "drizz", "guizz", "avvizz", "misirizz", "schizz", "pizzic"];
 /// z between vowels or after n that is voiced in any part of the word.
-const VOICED_Z_IN: &[&str] = &["azienda", "aziende", "aziendal", "arzigogol", "gironzol", "fronzol", "zanzar", "zanzib", "immagazzin", "enzim", "eczem", "spenzol", "tiazid", "benzil", "benzol", "benzoe", "balzac", "elzevir", "rinzel"];
+const VOICED_Z_IN: &[&str] = &["azienda", "aziende", "aziendal", "arzigogol", "gironzol", "fronzol", "zanzib", "enzim", "eczem", "spenzol", "benzol", "elzevir"];
 /// z after n or r that is voiced (pranzo, orzo); it is voiceless in the others (stanza, forza).
 const VOICED_Z: &[&str] = &["pranz", "bronz", "abbronz", "sbronz", "bonz", "romanz", "manz", "ronz", "gonz", "donzell", "garz", "benzin", "arzill", "barzellett",
     "enzim", "gorgonzol", "penzol", "melanzan", "verz", "orz", "zanzar", "zenzer"];
 /// English and other loanwords in everyday Italian (hand-written).
 const LOAN: &[(&str, &str)] = &[
-    ("paolo", "pˈaolo"), ("paola", "pˈaola"), ("glielo", "ʎˈelo"), ("gliela", "ʎˈela"), ("glieli", "ʎˈelɪ"), ("gliele", "ʎˈele"), ("gliene", "ʎˈene"), ("be", "bɛ"), ("cliché", "kliʃˈe"), ("brioche", "briˈɔʃ"), ("boutique", "butˈik"), ("équipe", "ekˈip"), ("equipe", "ekˈip"),
+    ("paolo", "pˈaolo"), ("paola", "pˈaola"), ("glielo", "ʎˈelo"), ("glieli", "ʎˈelɪ"), ("gliele", "ʎˈele"), ("cliché", "kliʃˈe"), ("brioche", "briˈɔʃ"), ("boutique", "butˈik"), ("équipe", "ekˈip"), 
     ("atelier", "atelˈje"), ("suspense", "sˈuspens"), ("roulotte", "rulˈɔt"), ("moquette", "mokˈɛt"), ("bordeaux", "bordˈo"), ("quiz", "kwiʦ"), ("coupé", "kupˈe"), ("chalet", "ʃalˈɛ"), ("macho", "mˈaʧo"), ("machete", "maʧˈɛte"), ("lingerie", "lɛnʒrˈi"), ("impasse", "ampˈas"),
-    ("boxe", "bɔks"), ("overdose", "ˌoverdˈɔze"), ("cabaret", "kabarˈɛ"), ("brochure", "broʃˈyr"), ("entourage", "anturˈaʒ"), ("escamotage", "eskamotˈaʒ"), ("fascicolo", "faʃˈikolo"), ("ultrà", "ultrˈa"), ("cachet", "kaʃˈɛ"), ("chef", "ʃɛf"), ("choc", "ʃɔk"), ("clou", "klu"), ("forfait", "forfˈɛ"),
-    ("debora", "dˈɛbora"), ("ettore", "ˈɛttore"),
+    ("overdose", "ˌoverdˈɔze"), ("cabaret", "kabarˈɛ"), ("brochure", "broʃˈyr"), ("entourage", "anturˈaʒ"), ("escamotage", "eskamotˈaʒ"), ("cachet", "kaʃˈɛ"), ("chef", "ʃɛf"), ("choc", "ʃɔk"), ("clou", "klu"), 
+    ("debora", "dˈɛbora"), 
     ("laddove", "laddˈove"), ("ove", "ˈove"), ("mediaset", "medjasˈɛt"), ("erdogan", "erdoɡˈan"), ("costui", "kostˈui"), ("chan", "ʧan"), ("cell", "ʧɛl"), ("eddie", "ˈɛddi"), ("eva", "ˈɛva"), ("ray", "rɛi"), ("telefilm", "telefˈilm"), ("confraternita", "konfratˈɛrnita"),
     ("chelsea", "ʧˈɛlsi"), ("bond", "bɔnd"), ("lost", "lɔst"), ("will", "wil"), ("company", "kˈɔmpani"), ("cross", "krɔs"), ("account", "akkˈaunt"), ("bridge", "briʤ"),
     ("service", "sˈɛrvis"), ("andrew", "ˈɛndriu"), ("world", "wɔrld"), ("nepal", "nepˈal"), ("bike", "baik"), ("unesco", "unˈɛsko"), ("boom", "bum"), ("low", "lou"),
@@ -1110,7 +1112,7 @@ impl Italian {
             return self.word(&format!("{h}tré"));
         }
         if !w.contains('\'') {
-            if let Some((_, p)) = LOAN.iter().find(|(k, _)| *k == lw) {
+            if let Some((_, p)) = LOAN.iter().chain(LOAN_DEV).find(|(k, _)| *k == lw) {
                 return p.to_string();
             }
             if let Ok(k) = FIXED.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
@@ -1591,7 +1593,7 @@ impl Italian {
         }
         let ant = ant?;
         // omogeneo, arboreo, marmorea, venerea, etereo (not corteo, europeo)
-        if ends(lw, &["geneo", "genea", "genee", "genei"]) || lw.strip_suffix(['a', 'e', 'i', 'o']).is_some_and(|s| ends(s, &["arbore", "marmore", "sculture", "scultore", "stentore", "venere", "etere", "ciner", "purpure", "funere", "corpore", "idone", "momentane", "bore"]) && s.ends_with('e') && lw != "eteree") && lw != "cerei" {
+        if ends(lw, &["geneo", "genea", "genee", "genei"]) || lw.strip_suffix(['a', 'e', 'i', 'o']).is_some_and(|s| ends(s, &["arbore", "marmore", "sculture", "scultore", "stentore", "venere", "etere", "ciner", "purpure", "funere", "corpore", "idone", "momentane", "bore"]) && s.ends_with('e') && lw != "eteree" && !(lw.ends_with("eterei") && lw != "eterei")) && lw != "cerei" {
             return Some(ant);
         }
         let stem = lw.strip_suffix(['a', 'e', 'i', 'o'])?;
@@ -1897,12 +1899,9 @@ impl Italian {
                     if nx == 'c' && matches!(base(at(i as isize + 2)), 'e' | 'i') {
                         out.push('ʃ');
                         // sciare, sciita: the i is a vowel
-                        if ["sciita", "sciiti", "sciist", "sciata", "sciate", "sciato", "sciabil", "scialpin", "sciiti", "sciin", "sciare", "sciator"].iter().any(|x| lw.starts_with(x)) && i == 0 && at(3) != 'i' {
+                        // DiPI: sciare [ʃiˈare], sciita [ʃiˈita]
+                        if i == 0 && (["sciita", "sciiti", "sciist", "sciabil", "sciare", "sciator"].iter().chain(SCI_DEV).any(|x| lw.starts_with(x)) || matches!(lw, "sciata" | "sciate" | "sciato" | "sciati")) {
                             out.push('i');
-                        } else if i == 0 && lw.starts_with("scii") {
-                            out.push('i');
-                            i += 3;
-                            continue;
                         }
                         i += 2;
                         continue;
@@ -1920,9 +1919,9 @@ impl Italian {
                     if double {
                         // -izzare verbs are voiced in espeak
                         let vowels_before = c[..i].iter().filter(|&&x| is_v(x)).count();
-                        let voiced = !VOICELESS_ZZ.iter().any(|z| lw.contains(z)) && !["aizz", "attizza", "attizzo"].iter().any(|z| lw.starts_with(z)) && lex_z.unwrap_or_else(|| {
+                        let voiced = !VOICELESS_ZZ.iter().any(|z| lw.contains(z)) && !["aizz", "attizza", "attizzo", "stizz"].iter().any(|z| lw.starts_with(z)) && lex_z.unwrap_or_else(|| {
                             (pv == 'i' && vowels_before >= 2 && !lw.starts_with("indirizz"))
-                                || VOICED_ZZ.iter().any(|z| lw.starts_with(z)) || VOICED_ZZ_IN.iter().any(|z| lw.contains(z)) || VOICED_ZZ_WORDS.contains(&lw)
+                                || VOICED_ZZ.iter().any(|z| lw.starts_with(z)) || VOICED_ZZ_IN.iter().chain(VOICED_ZZ_IN_DEV).any(|z| lw.contains(z)) || VOICED_ZZ_WORDS.contains(&lw) || VOICED_ZZ_WORDS_DEV.contains(&lw)
                         });
                         out.push_str(if voiced { "ʣː" } else { "tsː" });
                         i += 2;
@@ -1930,7 +1929,7 @@ impl Italian {
                     }
                     // negozi, servizi, grazie: a single z before i is voiceless
                     let before_i = base(nx) == 'i';
-                    let voiced = lex_z.unwrap_or_else(|| i == 0 || (is_v(pv) && is_v(nx) && !before_i) || VOICED_Z.iter().any(|z| lw.starts_with(z)) || VOICED_Z_IN.iter().any(|z| lw.contains(z)));
+                    let voiced = lex_z.unwrap_or_else(|| i == 0 || (is_v(pv) && is_v(nx) && !before_i) || VOICED_Z.iter().any(|z| lw.starts_with(z)) || VOICED_Z_IN.iter().chain(VOICED_Z_IN_DEV).any(|z| lw.contains(z)));
                     out.push_str(if voiced { "ʣ" } else { "ts" });
                 }
                 'h' => {}
@@ -1948,7 +1947,7 @@ impl Italian {
                     }
                     out.push(ch);
                 }
-                'n' if matches!(nx, 'p' | 'b') || nx == 'm' && ["gianm", "benm", "inm"].iter().any(|x| lw.starts_with(x)) => out.push('m'),
+                'n' if matches!(nx, 'p' | 'b') || nx == 'm' && (lw.starts_with("gianm") || INM_DEV.iter().any(|x| lw.starts_with(x))) => out.push('m'),
                 'n' => out.push(if nx == 'g' && !front_after(&c, i + 1) && at(i as isize + 2) != 'n' { 'ŋ' } else { 'n' }),
                 'r' => {
                     if nx == 'r' {
@@ -2029,17 +2028,17 @@ fn ends(w: &str, list: &[&str]) -> bool {
     list.iter().any(|e| w.ends_with(e))
 }
 
-/// The first part of a compound keeps the open vowel it has alone: centrosinistra, mezzanotte, elettrodomestico, fuorilegge,
-/// portacenere, novecento. The letter that is open there, when the stress (`sp`) is in the second part.
+/// The first part of a compound keeps the open vowel it has alone: mezzanotte, elettrodomestico, fuorilegge,
+/// portacenere, novecento. The letter that is open there, when the stress (`sp`) is in the second part
+/// (DiPI: centodieci [ʧɛntoˈdjɛʧi], mezzogiorno [mɛʣʣoˈʤorno], portacenere [pɔrtaˈʧenere]; IFD writes these vowels closed).
 fn open_first_part(lw: &str, sp: usize) -> Option<usize> {
-    const PARTS: &[&str] = &["cEntro", "cEnto", "elEttro", "mEzza", "mEzzo", "nEuro", "psEudo", "pOrta", "fuOri", "tOssico", "Onnipot", "nOrda", "nOrdc", "nOrdo", "nOrdi", "nOrde", "mOtoc", "mOtob", "mOtov", "tErracot", "tErrafer", "tErranov", "vOltasto", "vOltafac", "vOltagab", "sEttecent", "Ottocent", "nOvecent", "sEicent", "sEttemil", "Ottomil", "nOvemil", "sEimil", "Eco"];
-    let p = PARTS.iter().find(|p| p.len() <= lw.len() && lw.is_char_boundary(p.len()) && lw[..p.len()].eq_ignore_ascii_case(p))?;
+    const PARTS: &[&str] = &["cEnto", "elEttro", "mEzza", "mEzzo", "nEuro", "pOrta", "fuOri", "tOssico", "tErracot", "tErranov", "vOltasto", "vOltafac", "vOltagab", "sEttecent", "Ottocent", "nOvecent", "sEicent", "sEttemil", "Ottomil", "Eco"];
+    let p = PARTS.iter().chain(OPEN_PARTS_DEV).find(|p| p.len() <= lw.len() && lw.is_char_boundary(p.len()) && lw[..p.len()].eq_ignore_ascii_case(p))?;
     let at = p.find(|x: char| x.is_ascii_uppercase())?;
     let rest = &lw[p.len()..];
     let no = match *p {
         // portare, portale: endings, not second parts
         "pOrta" => rest.len() < 4 || ["t", "re", "ron", "rs", "rl", "rm", "rc", "rv", "rti", "va", "vi", "vo", "nd", "nt", "ss", "bil", "le", "li", "men", "ns", "rglie"].iter().any(|x| rest.starts_with(x)) && !["voce", "vas", "lettere", "vivande", "tessere"].iter().any(|x| rest.starts_with(x)),
-        "mOtoc" => rest.contains("ist"),
         "nOrdi" => rest.starts_with("st") || rest.starts_with("c"),
         "Eco" => rest.len() < 5 || ["no", "log", "loc", "lal", "gra"].iter().any(|x| rest.starts_with(x)) && !rest.starts_with("gra") && !rest.starts_with("lal"),
         "mEzza" => rest.starts_with("dr") || rest.len() < 4,
@@ -2053,7 +2052,7 @@ fn open_first_part(lw: &str, sp: usize) -> Option<usize> {
     (!no && sp >= p.len()).then_some(at)
 }
 
-/// Greek and English words with a hard g before li: glicemia, geroglifico, anglicano.
+/// Greek and English words with a hard g before li: glicemia, geroglifico, anglicano (DiPI: negligere [neˈɡliʤere]).
 fn hard_gli(lw: &str) -> bool {
     !lw.contains("aglific") && ["glicem", "glicer", "glicog", "glicos", "glicop", "glicol", "glicid", "glifo", "glifi", "glitto", "glittic", "anglic", "anglis", "ganglio", "gangli", "neglig"].iter().any(|x| lw.contains(x)) && !lw.starts_with("ingangli") || lw.starts_with("glic") || lw.starts_with("gliom") || lw.starts_with("glissa") && !lw.starts_with("maglif")
 }
@@ -2096,14 +2095,35 @@ fn quality_by_class(c: &[char], lw: &str, sp: usize, tail: &str) -> Option<bool>
     None
 }
 
+// ==== dev-only block: no second source, or two that disagree (centro-); backed only by development words. Empty the lists to take them out ====
+/// More of [`VOICED_ZZ_IN`].
+const VOICED_ZZ_IN_DEV: &[&str] = &["motomezz", "passamezz", "bazzoff", "ghiazzerin"];
+/// More of [`VOICED_ZZ_WORDS`].
+const VOICED_ZZ_WORDS_DEV: &[&str] = &["orezza"];
+/// More of [`VOICED_Z_IN`].
+const VOICED_Z_IN_DEV: &[&str] = &["tiazid", "benzil", "benzoe", "balzac", "rinzel"];
+/// More of [`LOAN`].
+const LOAN_DEV: &[(&str, &str)] = &[("equipe", "ekˈip"), ("boxe", "bɔks"), ("forfait", "forfˈɛ")];
+/// More first parts with an open vowel ([`open_first_part`]).
+const OPEN_PARTS_DEV: &[&str] = &["cEntro", "psEudo", "Onnipot", "nOrda", "nOrdc", "nOrdo", "nOrdi", "nOrde", "tErrafer", "nOvemil", "sEimil"];
+/// sci- with a vowel i.
+const SCI_DEV: &[&str] = &["scialpin"];
+/// n before m is m, as DiPI has it in Gianmaria.
+const INM_DEV: &[&str] = &["inm"];
+/// More of [`WORD_OPEN`].
+const WORD_OPEN_DEV: &str = " ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto idiolett obtett acatalett idrogett ";
+/// More of [`WORD_CLOSED`].
+const WORD_CLOSED_DEV: &str = " spolet pancreas intrinsec mediceo sermonet magellan televide chicchessi capofil sillog romit diod catod rosci anod lorica fobi ";
+// ==== end of the dev-only block ====
+
 /// Words without their last vowel whose stressed e / o is open (petto, perla, brevi) ...
-const WORD_OPEN: &str = " ettor apoll bosni osl vortic arizon belveder imperi venezuel rebecc ceca cech algeri orest reput vogher gettit perfid perenn strem reclut pezzent ress coev deleteri convess rifless bong rogit torrid oraf canor stol copul colon noli bora postum tols coli introit vigevan fantozz segre panace celeberrim prestanom erice bretone solleon atomic deplor porfid protone pomic poggiatest cazziaton ultraviolett ponto fodero inett provett idiolett obtett dirimpett doppiopett acatalett neglett piuccheperfett idrogett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel porn specchi rispecchi ripos brev pett verst spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
+const WORD_OPEN: &str = " apoll vortic arizon imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem reclut pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli bora postum tols introit fantozz panace celeberrim erice bretone atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel porn specchi rispecchi ripos brev pett verst spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
     veement protett segg perl parentes eg regg prefett cross sever sett protegg flor assett auror mol diabet tubercolos gett bon mor cess indirett mezz con fet cet cos os alfabet erett insett crater long prest esplor torci sonor esplos \
     compress centr pent fosfor mors intellett addom gasoli rigett affett rifless spor gor dimor chimer gorgonzol svev moquett magnet apoteos patron press strateg sedan simbios emisfer merl trombos esul congru abnorm parapett necros por \
     cosc gest contest test vers manifest arrest success concess elett corrett perfett corsic millenn minorenn onest protest laborator territor elisabett terr ent dipend tend comprend pretend ripet invest rivest espress mer dorm norm colleg \
     sorrett spol azer etern longev pos ebet stagnol fon remor fodero chios poli pecch sest spett aspett rispett effett sospett oggett soggett progett conc ";
 /// ... or closed (solo, nipote, pesce).
-const WORD_CLOSED: &str = " ravenn centesim bollett manfred spolet aven gaet pancreas goffred casett verg tancred intrinsec riconferm darsen schegg cest mediceo camerleng sermonet magellan televide belsit puledr endoven adulter alen cotenn vec nevic freghi anoress cartapest chicchessi pianterren semicerchi ferragost conc popp pagnott sfoc acquedott giallorross dirott coroll museruol cocomer insort capofil balord trifogli contagocc sillog romit infrarross diod catod rosci dogh mozz rov disott anod lorica gorg torv scolt fog autobott sozz elettrodott ossidian aspirapolver spess fobi rogg pagnott cenci battezz ribattezz paret dimentic domenic corrott tradott condott noc preser alfred tett vett fosser fossim arezz votan preved prevedon medesim commess terren cresc cipoll malapen venner tenner divenn divenner tifos dimostr temon aumentan candel lord scelt ascolt vetr colonn fett gomm besti inter dispost aument ador tocc ritorn torn fedel rott ferm conferm decret forn compromess ammess trasmess sintoni introdott interrott francoboll monet fattori \
+const WORD_CLOSED: &str = " ravenn bollett manfred aven gaet goffred casett verg tancred riconferm darsen schegg cest camerleng puledr endoven cotenn vec nevic freghi cartapest pianterren semicerchi ferragost conc popp acquedott dirott cocomer insort balord contagocc mozz rov disott gorg torv scolt fog autobott sozz elettrodott aspirapolver spess pagnott cenci battezz ribattezz paret dimentic domenic corrott tradott condott noc preser alfred tett vett fosser fossim arezz votan preved prevedon medesim commess terren cresc cipoll malapen venner tenner divenn divenner tifos dimostr temon aumentan candel lord scelt ascolt vetr colonn fett gomm besti inter dispost aument ador tocc ritorn torn fedel rott ferm conferm decret forn compromess ammess trasmess sintoni introdott interrott francoboll monet fattori \
     ghiott gozz mosci lesc fec sol nipot scherz sen pesc ross debol cort mostr credit cerchi vel tel seren cristianesim pel cod ven scem set gocc gocci scop penn sem tonn cer boll maddalen incroci toss doppi vot midoll capell sord gomit \
     costor balen felp soffi pest maremm somm sgomber sepolt rover bocc malafed comet sbocc per fermezz greggi folt pozz most attrezz schern ribrezz singhiozz rozz scol losc cedr ritocc cov ragnatel sovr feltr torbid cetr tremor fosc vezz \
     pec pom balen sord cec polver dodic sedic tredic vedov ";
@@ -2124,7 +2144,7 @@ fn by_stem(lw: &str) -> Option<bool> {
     let hard = st.strip_suffix('h').filter(|s| s.ends_with(['c', 'g']));
     // specchi, doppi, incroci: the i of the stem is the plural ending too
     let whole = lw.ends_with('i').then_some(lw);
-    [Some(st), hard, whole].into_iter().flatten().find_map(|s| if has(WORD_OPEN, s) { Some(true) } else { has(WORD_CLOSED, s).then_some(false) })
+    [Some(st), hard, whole].into_iter().flatten().find_map(|s| if has(WORD_OPEN, s) || has(WORD_OPEN_DEV, s) { Some(true) } else { (has(WORD_CLOSED, s) || has(WORD_CLOSED_DEV, s)).then_some(false) })
 }
 
 /// avere, vedere, possedere: a verb of the closed class in stressed -ére

@@ -556,7 +556,7 @@ fn number_words_of_eight_languages() {
     ] {
         assert_eq!(p(l, t), p(l, want), "{l} {t}");
     }
-    // the open e of cento stays in its compounds (WikiPron centotre, centocinque)
+    // the open e of cento stays in its compounds (DiPI: centodieci [ʧɛntoˈdjɛʧi]; STRESYL has it open in 19 of 19 compounds)
     assert_eq!(p("it", "103"), "ʧɛntotrˈe");
     assert_eq!(p("vec", "33"), "treŋtatrˈɛ");
     // jeden keeps its hard d in a compound

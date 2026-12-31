@@ -787,10 +787,10 @@ fn units(c: &[char], gem: Option<usize>) -> Vec<Unit> {
                 }
             }
             's' => {
-                // tshekki, sushi, Bangladesh; an s and an h of two parts stay (uushallitus)
+                // tshekki, sushi, Bangladesh; an s and an h of two parts stay (uushallitus); rests on development words
                 let sh_word = || {
                     let w: String = c.iter().collect();
-                    ["sushi", "sashimi", "wushu", "hiroshim", "toshib", "bangladesh", "hashis", "photoshop", "ashram"].iter().any(|x| w.contains(x))
+                    SH_DEV.iter().any(|x| w.contains(x))
                 };
                 if nx == 'h' && (i == 0 || c[i - 1] == 't' && matches!(nx2, 'e' | 'a' | 'i') || sh_word()) {
                     out.push(Unit::C("ʃ", false));
@@ -1304,6 +1304,13 @@ fn merge_geminates(s: &str) -> String {
     out
 }
 
+// ==== dev-only block: no second source, backed only by development words; empty the lists to take them out ====
+/// Loans with sh = ʃ inside the word.
+const SH_DEV: &[&str] = &["sushi", "sashimi", "wushu", "hiroshim", "toshib", "bangladesh", "hashis", "photoshop", "ashram"];
+/// Loans that stand in many compounds, respelled.
+const IN_COMPOUNDS_DEV: &[(&str, &str)] = &[("diesel", "diisel"), ("frisbee", "frisbii"), ("wien", "viin"), ("guinea", "ginea"), ("kerguel", "kergel"), ("dengue", "denge")];
+// ==== end of the dev-only block ====
+
 fn word_inner(w: &str) -> String {
     let lw = fold_letters(&w.to_lowercase());
     if lw.contains('-') {
@@ -1331,7 +1338,7 @@ fn word_inner(w: &str) -> String {
     if let Some(r) = respell_inflected(&lw) {
         return word(&r);
     }
-    // y before a back vowel at the start or between back vowels is j: yuma, Guyana (never in a Finnish word)
+    // y before a back vowel at the start or between back vowels is j: yuma, Guyana (never in a Finnish word); rests on development words
     let back = |k: usize| matches!(c.get(k), Some('a' | 'o' | 'u'));
     if let Some(k) = (0..c.len()).find(|&k| c[k] == 'y' && back(k + 1) && (k == 0 || back(k - 1))) {
         let mut j = c.clone();
@@ -1339,8 +1346,8 @@ fn word_inner(w: &str) -> String {
         return word(&j.iter().collect::<String>());
     }
     // loans that stand in many compounds and derivatives: dieselmoottori, wieniläinen, papuauusiguinealainen
-    for (k, r) in [("diesel", "diisel"), ("frisbee", "frisbii"), ("wien", "viin"), ("guinea", "ginea"), ("kerguel", "kergel"), ("dengue", "denge")] {
-        if lw.contains(k) && (k != "wien" || lw.starts_with(k)) {
+    for (k, r) in IN_COMPOUNDS_DEV {
+        if lw.contains(k) && (*k != "wien" || lw.starts_with(*k)) {
             return word(&lw.replace(k, r));
         }
     }

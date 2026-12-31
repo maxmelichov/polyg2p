@@ -260,6 +260,13 @@ fn stress_first(name: &str) -> String {
     format!("{}ˈ{}", &name[..pos], &name[pos..])
 }
 
+// ==== dev-only block: no second source, backed only by development words; empty the lists to take them out ====
+/// cseh, éh: silent h before a consonant (éhség) and in Csehország.
+const MUTE_H_DEV: &[&str] = &["cse", "é"];
+/// Thaiföld with a long aː.
+const THAI_DEV: &[&str] = &["thai"];
+// ==== end of the dev-only block ====
+
 /// Greedy longest-match of the Hungarian (multi)graphs.
 fn letters_to_segs(c: &[char]) -> Vec<Seg> {
     let n = c.len();
@@ -300,7 +307,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         if ch == 'c' && at(i + 1) == 's' && at(i + 2) == 'z' {
             hit = None;
         }
-        // harminchat, lánchíd, tánchoz: c + h over the seam
+        // harminchat, lánchíd, tánchoz: c + h over the seam, not ch (rests on development words)
         if ch == 'c' && at(i + 1) == 'h' {
             let rest: String = c[i + 1..].iter().collect();
             if matches!(rest.as_str(), "hoz" | "hez" | "höz") && i > 1 && c[0] != 's' || i > 0 && c[i - 1] == 'n' && ["hat", "hét", "három", "hárm", "híd"].iter().any(|x| rest.starts_with(x)) {
@@ -309,12 +316,13 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 continue;
             }
         }
-        // the h of cseh, éh, méh, juh, rüh, düh, céh is silent before a consonant (éhség), that of cseh also in Csehország; Greek and foreign th is t
+        // the h of céh, düh, juh, méh, rüh may be silent before a consonant: méhtől [métől] (AkH. 12, point 74, https://helyesiras.mta.hu/helyesiras/default/akh12);
+        // MUTE_H_DEV has the words that point does not name. th is t in old family names and German names, Csáth [csát], Werther [verter] (same rules, the lists of old letters and of foreign names)
         if ch == 'h' {
             let first: String = c[..i].iter().collect();
             let before_c = i + 1 < n && !"aáeéiíoóöőuúüűy".contains(at(i + 1));
-            let mute = before_c && ["cse", "é", "mé", "ju", "rü", "dü", "cé"].contains(&first.as_str())
-                || first == "cse" && c[i + 1..].starts_with(&['o', 'r', 's', 'z', 'á', 'g'])
+            let mute = before_c && (["mé", "ju", "rü", "dü", "cé"].contains(&first.as_str()) || MUTE_H_DEV.contains(&first.as_str()))
+                || MUTE_H_DEV.contains(&"cse") && first == "cse" && c[i + 1..].starts_with(&['o', 'r', 's', 'z', 'á', 'g'])
                 || first == "t"
                 || ["at", "hort", "bet", "lut", "mat", "kossut", "ort", "got"].contains(&first.as_str()) && !(first == "at" && at(i + 1) == 'a')
                     && ["athén", "horthy", "bethlen", "luther", "math", "kossuth", "ortho", "goth"].iter().any(|x| c.iter().collect::<String>().starts_with(x));
@@ -350,7 +358,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             continue;
         }
         let ph: &'static str = match ch {
-            'a' if i == 2 && c.starts_with(&['t', 'h', 'a', 'i']) => "aː",
+            'a' if i == 2 && THAI_DEV.iter().any(|x| c.iter().collect::<String>().starts_with(x)) => "aː",
             'a' => "ɑ",
             'á' => "aː",
             'e' => "ɛ",
