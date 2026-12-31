@@ -400,7 +400,8 @@ fn word_inner(lw: &str, stress: Stress) -> String {
                 if nx == 'r' {
                     segs.push(s("r"));
                     i += 1;
-                } else if i == 0 || matches!(pv, 'n' | 'l' | 's') {
+                } else if i == 0 || matches!(pv, 'n' | 'l' | 's') || i == 3 && c[..3] == ['s', 'u', 'b'] && nx != 'e' || i == 3 && c[..3] == ['s', 'u', 'b'] && matches!(at(i as isize + 2), 'd' | 'g') {
+                    // also after the prefix sub-: subrayar, subregional (not subrepticio)
                     segs.push(s("r"));
                 } else {
                     segs.push(s("ɾ"));

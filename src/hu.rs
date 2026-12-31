@@ -277,7 +277,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         ("nny", "ɲ", true), ("nyny", "ɲ", true), ("ny", "ɲ", false),
         ("lly", "j", true), ("lyly", "j", true), ("ly", "j", false),
         ("ddz", "dz", true), ("dzdz", "dz", true), ("dz", "dz", false),
-        ("ch", "h", false), ("cz", "ts", false), ("qu", "kv", false),
+        ("sch", "ʃ", false), ("ch", "h", false), ("cz", "ts", false), ("qu", "kv", false),
     ];
     while i < n {
         let ch = c[i];
@@ -299,6 +299,29 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         }
         if ch == 'c' && at(i + 1) == 's' && at(i + 2) == 'z' {
             hit = None;
+        }
+        // harminchat, lánchíd, tánchoz: c + h over the seam
+        if ch == 'c' && at(i + 1) == 'h' {
+            let rest: String = c[i + 1..].iter().collect();
+            if matches!(rest.as_str(), "hoz" | "hez" | "höz") && i > 1 && c[0] != 's' || i > 0 && c[i - 1] == 'n' && ["hat", "hét", "három", "hárm", "híd"].iter().any(|x| rest.starts_with(x)) {
+                segs.push(seg("ts"));
+                i += 1;
+                continue;
+            }
+        }
+        // the h of cseh, éh, méh, juh, rüh, düh, céh is silent before a consonant (éhség), that of cseh also in Csehország; Greek and foreign th is t
+        if ch == 'h' {
+            let first: String = c[..i].iter().collect();
+            let before_c = i + 1 < n && !"aáeéiíoóöőuúüűy".contains(at(i + 1));
+            let mute = before_c && ["cse", "é", "mé", "ju", "rü", "dü", "cé"].contains(&first.as_str())
+                || first == "cse" && c[i + 1..].starts_with(&['o', 'r', 's', 'z', 'á', 'g'])
+                || first == "t"
+                || ["at", "hort", "bet", "lut", "mat", "kossut", "ort", "got"].contains(&first.as_str()) && !(first == "at" && at(i + 1) == 'a')
+                    && ["athén", "horthy", "bethlen", "luther", "math", "kossuth", "ortho", "goth"].iter().any(|x| c.iter().collect::<String>().starts_with(x));
+            if mute {
+                i += 1;
+                continue;
+            }
         }
         // superlative leg- and ország- before gy: g + gy (leggyakoribb, országgyűlés)
         if ch == 'g' && at(i + 1) == 'g' && at(i + 2) == 'y' {
@@ -327,6 +350,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             continue;
         }
         let ph: &'static str = match ch {
+            'a' if i == 2 && c.starts_with(&['t', 'h', 'a', 'i']) => "aː",
             'a' => "ɑ",
             'á' => "aː",
             'e' => "ɛ",

@@ -787,7 +787,12 @@ fn units(c: &[char], gem: Option<usize>) -> Vec<Unit> {
                 }
             }
             's' => {
-                if nx == 'h' && i == 0 {
+                // tshekki, sushi, Bangladesh; an s and an h of two parts stay (uushallitus)
+                let sh_word = || {
+                    let w: String = c.iter().collect();
+                    ["sushi", "sashimi", "wushu", "hiroshim", "toshib", "bangladesh", "hashis", "photoshop", "ashram"].iter().any(|x| w.contains(x))
+                };
+                if nx == 'h' && (i == 0 || c[i - 1] == 't' && matches!(nx2, 'e' | 'a' | 'i') || sh_word()) {
                     out.push(Unit::C("ʃ", false));
                     i += 2;
                     continue;
@@ -1325,6 +1330,19 @@ fn word_inner(w: &str) -> String {
     }
     if let Some(r) = respell_inflected(&lw) {
         return word(&r);
+    }
+    // y before a back vowel at the start or between back vowels is j: yuma, Guyana (never in a Finnish word)
+    let back = |k: usize| matches!(c.get(k), Some('a' | 'o' | 'u'));
+    if let Some(k) = (0..c.len()).find(|&k| c[k] == 'y' && back(k + 1) && (k == 0 || back(k - 1))) {
+        let mut j = c.clone();
+        j[k] = 'j';
+        return word(&j.iter().collect::<String>());
+    }
+    // loans that stand in many compounds and derivatives: dieselmoottori, wieniläinen, papuauusiguinealainen
+    for (k, r) in [("diesel", "diisel"), ("frisbee", "frisbii"), ("wien", "viin"), ("guinea", "ginea"), ("kerguel", "kergel"), ("dengue", "denge")] {
+        if lw.contains(k) && (k != "wien" || lw.starts_with(k)) {
+            return word(&lw.replace(k, r));
+        }
     }
     if !c.iter().any(|&x| is_vowel(x)) || c.len() == 1 || SPELLED.contains(&lw.as_str()) {
         return spell(&c);
