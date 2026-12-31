@@ -665,8 +665,7 @@ nl.lex - 27,000 Dutch words, in the wheel: made by tools/nl_build_lex.py from th
     (https://www.ivdnt.org/) under a CC BY licence. Changed: the sounds are those of polyg2p's rules; from the list come the place of
     the main stress, some vowels, and whole readings of loans.
 
-data/am_stems.txt, data/am_context.bin, data/am_context.tsv - Amharic stems behind prepositions, and the model that chooses between two
-    readings of one spelling; compiled into the crate, made by tools/am_context.py and from word counts of the Amharic News Text
+data/am_stems.txt - Amharic stems behind prepositions; compiled into the crate, from word counts of the Amharic News Text
     classification dataset (Israel Abebe Azime and Nebil Mohammed 2021, https://arxiv.org/abs/2103.05639, CC BY 4.0). The text is not included.
 
 af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from

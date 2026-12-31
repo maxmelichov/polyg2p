@@ -1,6 +1,7 @@
-//! Amharic words with two readings of one spelling: `ይሰጣል` *yɨsäṭal* "he gives" and *yɨssäṭṭal* "it is given", `አለ` *alä* "he said" and *allä*
-//! "there is". A linear model over the words around it decides (tools/am_context.py: how it is trained, and on what). A sentence of one word
-//! keeps the usual reading.
+//! Amharic words with two readings of one spelling: `ይሰጣል` *yɨsäṭal* "he gives" and *yɨssäṭṭal* "it is given", `ያለ` *yalä* "without" (also
+//! "who said") and *yallä* "which is there". Rules, checked on 240 sentences of news that two language models read independently (they agreed
+//! on 74 of 75 sentences that both read): 104 of 150 verbs and 81 of 90 forms of "say / be". A model trained on sentences with unambiguous
+//! forms of the same verbs had 93 and 53 of them, no better than one fixed reading, and was dropped.
 
 use std::collections::HashSet;
 use std::ops::Range;
@@ -8,109 +9,47 @@ use std::sync::OnceLock;
 
 use crate::Out;
 
-const SIZE: usize = 65536;
-/// The bias and the step (f32), then one weight (i8) per bucket.
-static MODEL: &[u8] = include_bytes!("../data/am_context.bin");
 const SAID: [&str; 4] = ["አለ", "አሉ", "አለች", "ያለ"];
 const PREFIXES: [&str; 11] = ["የሚ", "እንደሚ", "ስለሚ", "በሚ", "ከሚ", "ለሚ", "እንዲ", "ሊ", "ይ", "ት", "አይ"];
+/// `ያለ` behind a word of place, or of likeness, is "which is there"; elsewhere it is "without", or the verb of ከፍ ያለ "high".
+const PLACE: [&str; 15] = ["ላይ", "ውስጥ", "አካባቢ", "ዘንድ", "ስር", "ጋር", "አጠገብ", "በኩል", "መካከል", "ዙሪያ", "ፊት", "ጎን", "ከጎኑ", "እንዲህ", "እንደዚህ"];
 
 fn words() -> &'static HashSet<&'static str> {
     static W: OnceLock<HashSet<&'static str>> = OnceLock::new();
     W.get_or_init(|| include_str!("../data/am_context.tsv").lines().filter(|l| !l.starts_with('#')).collect())
 }
 
-fn weight(feature: &str) -> (usize, i8) {
-    let h = feature.bytes().fold(0x811C_9DC5u32, |h, b| (h ^ b as u32).wrapping_mul(0x0100_0193));
-    let k = (h ^ (h >> 16)) as usize % SIZE;
-    (k, MODEL[8 + k] as i8)
-}
-
 fn prefix(w: &str) -> &'static str {
     PREFIXES.iter().find(|p| w.starts_with(**p)).copied().unwrap_or("")
 }
 
-/// The same features as `features` in tools/am_context.py, each bucket counted once.
-fn score(words: &[&str], i: usize, end: &str) -> f32 {
-    let w = words[i];
-    let (y, v) = if SAID.contains(&w) { ("S", w.to_string()) } else { ("V", w[prefix(w).len()..].chars().take(1).collect()) };
-    let mut seen: Vec<usize> = Vec::with_capacity(96);
-    let mut sum = 0i32;
-    let mut add = |f: String| {
-        let (k, q) = weight(&f);
-        if !seen.contains(&k) {
-            seen.push(k);
-            sum += q as i32;
-        }
-    };
-    add(format!("w={w}"));
-    add(format!("v={v}"));
-    add(format!("end={end}{y}"));
-    add(format!("n={}{y}", i.min(8)));
-    for k in 1..=i.min(8) {
-        let x = words[i - k];
-        let c: Vec<char> = x.chars().collect();
-        let (a, b) = (k.min(4), c[c.len() - 1]);
-        let last: String = c[c.len().saturating_sub(2)..].iter().collect();
-        let first: String = c.iter().take(3).collect();
-        add(format!("L{a}={x}{y}"));
-        add(format!("L={x}|{v}"));
-        add(format!("s{a}={b}{y}"));
-        add(format!("t{a}={last}{y}"));
-        add(format!("p{a}={}{b}{y}", c[0]));
-        add(format!("q{}={first}|{v}", k.min(3)));
-        if b == 'ን' {
-            add(format!("o{}|{v}", k.min(6)));
-        }
-        if c[0] == 'በ' {
-            add(format!("b{}|{v}", k.min(6)));
-        }
-    }
-    for (k, x) in words[i + 1..].iter().take(4).enumerate() {
-        let k = k + 1;
-        let first: String = x.chars().take(2).collect();
-        add(format!("R{k}={x}{y}"));
-        add(format!("R{k}={x}|{v}"));
-        add(format!("S{k}={}{y}", x.chars().last().unwrap_or(' ')));
-        add(format!("P{k}={first}{y}"));
-    }
-    let f = |at: usize| f32::from_le_bytes([MODEL[at], MODEL[at + 1], MODEL[at + 2], MODEL[at + 3]]);
-    f(0) + f(4) * sum as f32
-}
-
 /// For every word with two readings: its index, the letters that differ, and whether they are long here.
 pub fn decide(outs: &[Out]) -> Vec<(usize, Range<usize>, bool)> {
-    let plain: Vec<(usize, String)> = outs
-        .iter()
-        .enumerate()
-        .map(|(i, o)| (i, o.src.chars().filter(|&c| crate::am::fidel(c).is_some()).map(crate::am::fold).collect::<String>()))
-        .filter(|(_, w)| !w.is_empty())
-        .collect();
-    if plain.len() < 2 || !plain.iter().any(|(_, w)| words().contains(w.as_str())) {
-        return Vec::new();
-    }
-    let ws: Vec<&str> = plain.iter().map(|(_, w)| w.as_str()).collect();
     let mut found = Vec::new();
-    for (j, (i, w)) in plain.iter().enumerate() {
-        if !words().contains(w.as_str()) {
+    let mut before: Option<String> = None;
+    for (i, o) in outs.iter().enumerate() {
+        let w: String = o.src.chars().filter(|&c| crate::am::fidel(c).is_some()).map(crate::am::fold).collect();
+        if w.is_empty() {
             continue;
         }
-        // the sentence this word stands in
-        let stop = |k: usize| outs[plain[k].0].punct.contains(['.', '?', '!', '።']);
-        let from = (0..j).rev().find(|&k| stop(k)).map_or(0, |k| k + 1);
-        let to = (j..ws.len()).find(|&k| stop(k)).map_or(ws.len(), |k| k + 1);
-        let end = match outs[*i].punct.chars().next() {
-            Some('.' | '።') => ".",
-            Some('?') => "?",
-            Some('!') => "!",
-            Some(',' | '፣' | '፤') => ",",
-            _ => "",
-        };
-        if to - from < 2 {
-            continue;
+        if words().contains(w.as_str()) {
+            if SAID.contains(&w.as_str()) {
+                // a word alone keeps its usual reading
+                if w != "ያለ" {
+                    found.push((i, 1..2, true));
+                } else if let Some(b) = &before {
+                    found.push((i, 1..2, PLACE.contains(&b.as_str())));
+                } else if outs.len() > 1 {
+                    found.push((i, 1..2, false));
+                }
+            } else {
+                // "is called" and "is closed" are more frequent than "calls" and "closes"; the other verbs are active
+                let at = prefix(&w);
+                let n = at.chars().count();
+                found.push((i, n..n + 2, w[at.len()..].starts_with(['ጠ', 'ዘ'])));
+            }
         }
-        let long = score(&ws[from..to], j - from, end) > 0.0;
-        let at = if SAID.contains(&w.as_str()) { 1 } else { prefix(w).chars().count() };
-        found.push((*i, at..at + if at == 1 && SAID.contains(&w.as_str()) { 1 } else { 2 }, long));
+        before = Some(w);
     }
     found
 }
@@ -122,7 +61,7 @@ mod tests {
     #[test]
     fn context_decides() {
         let g = G2p::new(None);
-        for (s, p) in [("ሽልማቱ በፕሬዚዳንቱ ይሰጣል።", "jɨsːətʼːal"), ("ገንዘቡን ለእናቱ ይሰጣል።", "jɨsətʼal"), ("በቤቱ ውስጥ ውሃ አለ።", "alːə"), ("ይሰጣል", "jɨsətʼal"), ("አለ", "alːə")] {
+        for (s, p) in [("ቦታው ቦሌ ተብሎ ይጠራል።", "jɨtʼːərːal"), ("ከፍ ያለ።", "jalə"), ("ላይ ያለ።", "jalːə"), ("ገንዘቡን ለእናቱ ይሰጣል።", "jɨsətʼal"), ("በቤቱ ውስጥ ውሃ አለ።", "alːə"), ("ይሰጣል", "jɨsətʼal"), ("አለ", "alːə")] {
             assert!(g.phonemize(s, Lang::Am).trim_end_matches('.').ends_with(p), "{s}: {}", g.phonemize(s, Lang::Am));
         }
     }

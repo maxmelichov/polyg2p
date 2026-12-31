@@ -1,4 +1,4 @@
-# Amharic words with two readings that the context decides; built by tools/am_context.py
+# Amharic words with two readings that src/am_context.rs decides
 ለሚመሩ
 ለሚመሩት
 ለሚመራ
