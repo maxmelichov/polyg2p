@@ -163,6 +163,9 @@ impl German {
         if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
             return FREQUENT[k].1.to_string();
         }
+        if let Some(p) = english(&lw) {
+            return p.to_string();
+        }
         let listed = |x: &str| self.listed(x);
         let part = |x: &str| self.open_part(x, 0);
         let noun = w.starts_with(char::is_uppercase);
@@ -2411,9 +2414,18 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
 }
 
 /// Basic German letter-to-sound rules (used only without the lexicon/model).
+/// English words that German text has as they are (game, people, style), in German sounds: data/de_english.tsv.
+fn english(w: &str) -> Option<&'static str> {
+    static WORDS: std::sync::OnceLock<std::collections::HashMap<&'static str, &'static str>> = std::sync::OnceLock::new();
+    WORDS.get_or_init(|| include_str!("../data/de_english.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).collect()).get(w).copied()
+}
+
 pub fn rules(w: &str) -> String {
     if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
         return FREQUENT[k].1.to_string();
+    }
+    if let Some(p) = english(w) {
+        return p.to_string();
     }
     if let Some(parts) = split_compound(w).filter(|ps| !loan_tail(ps, &|_| false)) {
         return join_parts(&parts, &rules_word);
@@ -2917,7 +2929,7 @@ fn reform_ss(w: &str) -> Option<String> {
 
 /// Switzerland writes ss for ß: the stems with a long vowel that no other word has (Strasse, Grösse; not Masse, Schloss).
 fn swiss_ss(w: &str) -> Option<String> {
-    const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab"];
+    const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab", "schliess", "ausserd", "ausserh", "ausserg", "ausserst", "äusser", "scheiss", "geniess"];
     let lw = w.to_lowercase();
     // (not Reis|pass, Fussel)
     let (at, x) = LONG.iter().find_map(|x| Some((lw.find(x)?, x))).filter(|&(at, x)| !x.starts_with("sp") || at == 0)?;
@@ -3212,8 +3224,8 @@ mod tests {
             ("rechtsanwalt", "rˈɛçtsanvalt"),
             ("herrscher", "hˈɛɾʃɜ"),
             ("babys", "bˈɑːbis"),
-            ("level", "lˈeːvəl"),
-            ("travel", "tɾˈɑːvəl"),
+            ("level", "lˈɛvəl"),
+            ("travel", "tɾˈɛvəl"),
             ("hövel", "hˈøːfəl"),
             ("herrscherin", "hˈɛɾʃərɪn"),
             ("jahrespachten", "jˈɑːrəspˌaxtən"),
