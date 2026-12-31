@@ -662,7 +662,8 @@ lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel
 
 nl-int.lex - 27,000 Dutch words, in the wheel: made by tools/nl_build_lex.py from the Dutch list of ipa-dict
     (https://github.com/open-dict-data/ipa-dict, data/nl.txt), IPA data provided by the Instituut voor de Nederlandse Taal
-    (https://www.ivdnt.org/) under a CC BY licence. Changed: the sounds are those of polyg2p's rules; from the list come the place of
+    (https://www.ivdnt.org/) under a CC BY licence (no version stated). ipa-dict calls its data an automated conversion from different
+    sources; polyg2p relies on its statement. Changed: the sounds are those of polyg2p's rules; from the list come the place of
     the main stress, some vowels, and whole readings of loans.
 
 data/am_stems.txt - Amharic stems behind prepositions; compiled into the crate, from word counts of the Amharic News Text
@@ -895,7 +896,8 @@ reproduce this copyright notice and these terms of use in any such
 copy/fork.
 
 data/id_e.tsv - which e of 4,000 rarer Indonesian words is a schwa, from schwa_dict.csv of g2p-id (https://github.com/Wikidepia/g2p-id,
-    MIT License, Copyright (c) 2026 Akmal), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
+    Copyright (c) 2026 Akmal, under the MIT License, whose permission notice is given in full above for Britfone and holds here in the same
+    words; the repository does not say where the file comes from, and polyg2p relies on its licence statement), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
     contradicts; built by tools/id_e.py
 
 data/ja_accents.tsv, data/ja_readings.tsv - accents of about 1,800 and readings of about 400 Japanese words, compiled into the crate: made by

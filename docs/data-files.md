@@ -35,8 +35,13 @@ These optional files are not in the wheel, because their licence is share-alike.
 | `ja_accents.tsv` (in `data/`) | UniDic 2.1.2 as packaged in unidic-lite; `tools/ja_accents.py` | BSD (one of its three licences); text in NOTICE | compiled in | |
 | `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`, with 43,000 names; acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
-| `nl-int.lex` | 27,000 Dutch words with the main stress and some vowels of the list of the Instituut voor de Nederlandse Taal in ipa-dict, `tools/nl_build_lex.py` | CC BY 4.0 | yes | Dutch uses rules |
+| `nl-int.lex` | 27,000 Dutch words with the main stress and some vowels of the list of the Instituut voor de Nederlandse Taal in ipa-dict, `tools/nl_build_lex.py` | CC BY (version not stated by ipa-dict) | yes | Dutch uses rules |
 | `english_in.tsv` (in `data/`) | English words in 21 languages with neutral English sounds: readings of `en.lex` ([tools](../tools/english_in)), chosen by word frequency | as `en.lex` | compiled in | |
+| `de_english.tsv` (in `data/`) | English words in German sounds, from the English reading of polyg2p (`en.lex`), `tools/de_english.py`; about 200 by hand | as `en.lex`, Apache-2.0 | compiled in | |
+| `id_e.tsv` (in `data/`) | which e of 4,000 rarer Indonesian words is a schwa: g2p-id, checked with ipa-dict, `tools/id_e.py` | MIT | compiled in | |
+| `ja_readings.tsv` (in `data/`) | readings of 404 Japanese words from UniDic 2.1.2, `tools/ja_readings.py` | BSD (one of its three licences) | compiled in | |
+| `am_stems.txt` (in `data/`) | Amharic stems behind prepositions, from word counts of the Amharic News Text dataset | CC BY 4.0 | compiled in | |
+| `am_context.tsv` (in `data/`) | Amharic words with two readings, a list written for this project | Apache-2.0 | compiled in | |
 | `en_words.tsv` (in `data/`) | names and new words of English, written for this project | Apache-2.0 | compiled in | |
 | `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
 | `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
@@ -91,6 +96,17 @@ WikiPron: `it_suffix.tsv`, `it_open.tsv`, `it_open_left.tsv` (Italian),
 `uk_stem.tsv` (Ukrainian). Aggregate statistics are generally not
 copyrightable. Empty them if you want no Wiktionary-derived material at all,
 and these languages fall back to their hand-written rules.
+
+Single readings that rest on one share-alike or copyleft source stand apart, so that they can be taken out in one step. They are written by
+hand in polyg2p's own notation; no text or file of the source is included:
+
+| Where | What | Checked against |
+|---|---|---|
+| `src/de/wiktionary_only.rs` | 157 German words | Wiktionary only |
+| marked blocks in `src/nl.rs` (17 words) and `src/sv.rs` (6) | Dutch and Swedish words | Wiktionary only |
+| the rows under "WIKIPRON DEV" in `data/ar_colloquial.tsv` | 102 words of Arabic dialects | corrected after development words of WikiPron |
+| the "HornMorpho only" blocks in `src/am.rs` and `src/ti.rs` | long consonants of Amharic and Tigrinya words | the output of HornMorpho (GPL program, not included); [am](results/am.md) and [ti](results/ti.md) have the scores without them |
+| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source | development words of WikiPron |
 
 ### These tables had seen the test words
 

@@ -1294,7 +1294,8 @@ impl Njd {
     }
 
     /// Phrase boundaries that depend on whether the words before them have an accent: a phrase without one takes in the short word after it
-    /// (送るつもりだ, 分析において), one with an accent does not (駅である エ↓キデ ア↓ル). `self`: the chain after `set_accent_type`;
+    /// (送るつもりだ, 分析において), one with an accent does not (駅である エ↓キデ ア↓ル). The classes were chosen on hand-labelled read speech; no printed
+    /// source was found for each of them (docs/results/ja.md). `self`: the chain after `set_accent_type`;
     /// the answer is word -> new chain flag.
     pub fn rephrase(&self) -> Vec<(usize, i32)> {
         let order = self.order();

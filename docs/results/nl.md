@@ -160,7 +160,7 @@ The word list has no stress marks. Stress was compared with the marked words of 
 
 ## 2027-01-01: words, short forms and loans
 
-- Main stress and hidden vowels of 27,000 words from the word list of the Instituut voor de Nederlandse Taal (CC BY 4.0).
+- Main stress and hidden vowels of 27,000 words from the word list of the Instituut voor de Nederlandse Taal (CC BY; ipa-dict states no version).
 - Inflected forms and the plural in *-s* keep the reading of their word; verbs in *-eren*; voiceless b d g z at compound seams.
 - English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
 - 17 words rest on Wiktionary alone (block in the source).

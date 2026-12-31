@@ -7,15 +7,15 @@ use std::sync::OnceLock;
 
 /// Said letter by letter like their capitals. Units (cm, kg), titles (mr, st), interjections (hmm, shh), short forms of a word (pls, txt)
 /// and what is also a word or a name (est, ng, eff) are not here.
-const LETTERS: &str = "acl adhd afaik apa api atm atms aws bbc bbe bbq bca bcci bce bdo bfa bfi bma bmi bmo bmw bpa bpi bpo bsa bse bsi btc btu btw \
-cba cbe cbi cbo cbse cca ccs cda cdc cdi cdma cdna cdo cds cdu ceo cfo cia cma cme cmi cmo cna cnn cpa cpc cpe cpi cpo cpr cpu cpus csa csgo csi cso css csu csv \
-cta cti cto cve cwa dba dca dci dcu ddr dha diy djs dla dma dmca dme dmv dna doj dpa dpi dsa dva dvd dvds dvi echr edm edt efi etf eta fbi fca fco fda fdi fdny fha \
-fma fmla fmri fpga fsa fsu fta fte ftp fyi gba gcse gdi gdp gma gmo gop gpa gpo gps gpu gpus gsa gte gtfo gti gto hbo hca hci hdmi hdtv hgv hiv hla hmo hpa hpv hsa hse hsi html \
-http https ibm icu idk iis imf imho imo ipa ipcc iptv irc irs isp itv jpg jsa kda kde kfc kgb ksa ksi lapd lca led lga lgbt lgbti lgbtq lma lmfao lpga lsa lsd lse lsi lsu lte ltte lcd \
+const LETTERS: &str = "acl adhd afaik apa api atm aws bbc bbe bbq bca bcci bce bdo bfa bfi bma bmi bmo bmw bpa bpi bpo bsa bse bsi btc btu btw \
+cba cbe cbi cbo cbse cca ccs cda cdc cdi cdma cdna cdo cdu ceo cfo cia cma cme cmi cmo cna cnn cpa cpc cpe cpi cpo cpr cpu csa csgo csi cso css csu csv \
+cta cti cto cve cwa dba dca dci dcu ddr dha diy dla dma dmca dme dmv dna doj dpa dpi dsa dva dvd dvi echr edm edt efi etf fbi fca fco fda fdi fdny fha \
+fma fmla fmri fpga fsa fsu fta fte ftp fyi gba gcse gdi gdp gma gmo gop gpa gpo gps gpu gsa gte gtfo gti gto hbo hca hci hdmi hdtv hgv hiv hla hmo hpa hpv hsa hse hsi html \
+http https ibm icu idk iis imf imho ipa ipcc iptv irc irs isp itv jpg jsa kda kde kfc kgb ksa ksi lapd lca lga lgbt lgbti lgbtq lma lmfao lpga lsa lsd lse lsi lsu lte ltte lcd \
 mba mbe mbta mca mda mdma mfa mha mla mlb mls mma mmo mmorpg mna mri mrna msa mse msi msnbc msu mtdna mtv mva nba nbc nca nci ncis nco nda nfa nfl nfpa nhl nhs nme nmda npc npr nra nsa nse nsfw ntsb nwa nwo nyc nypd nyse nyt \
-ocd ocr oem omg osx otr pbs pca pci pcie pcos pcs pda pde pdf pdfs phd phds php pka pma pmi pmo pms png ppa ppe ppi ppm ppv psa psu ptsd pva pvc pvp rba rda rfid rko rna rnc rpa rpg rpi rpm rsvp rta rti rv \
-saas_ sbi sda sdi sdk sdsu seo sfa sfo sga sla sms spca ssa ssd sse ssi ssl sso std stds stfu suv suvs svp svu tba tbe tbi tca tcu tdi tfa tga tko tlc tma tmi tmo tna tpa tsa tva tvs ucl ucla ucs udp ufc ufo uhd unhcr upc url urls usa usb utc \
-vba vcr vcu vga vip vips vma vpn wba wbo wma wnba wpa wsu wta wto wvu wwe wwf xfl xl xml ie cny nyu mlk jfk nd ny cba bba pba tbh smh irl ftw gti ldl hdl ecg ekg mvp mvps ipo ipos ngo ngos";
+ocd ocr oem omg osx otr pbs pca pci pcie pcos pda pde pdf phd php pka pma pmi pmo pms png ppa ppe ppi ppm ppv psa psu ptsd pva pvc pvp rba rda rfid rko rna rnc rpa rpg rpi rpm rsvp rta rti rv \
+sbi sda sdi sdk sdsu seo sfa sfo sga sla sms spca ssa ssd sse ssi ssl sso std stfu suv svp svu tba tbe tbi tca tcu tdi tfa tga tko tlc tma tmi tmo tna tpa tsa tva ucl ucla ucs udp ufc ufo uhd unhcr upc url usa usb utc \
+vba vcr vcu vga vip vma vpn wba wbo wma wnba wpa wsu wta wto wvu wwe wwf xfl xl xml ie cny nyu mlk jfk nd ny cba bba pba tbh smh irl ftw gti ldl hdl ecg ekg mvp ipo ngo";
 
 const APOSTROPHE: &[(&str, &str)] = &[
     ("dont", "don't"), ("doesnt", "doesn't"), ("didnt", "didn't"), ("cant", "can't"), ("wont", "won't"), ("isnt", "isn't"), ("wasnt", "wasn't"),

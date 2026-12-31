@@ -5,7 +5,7 @@
 //! openness for vowel length, schwa placement for unstressed `e`, final and
 //! cluster devoicing, and a small built-in exception table for frequent loans
 //! and irregular words. `nl-int.lex` of the data directory (27,000 words with the main stress of the Instituut voor de
-//! Nederlandse Taal, CC BY 4.0) ships with the package; the optional `nl.lex` (CC BY-SA pack built from WikiPron)
+//! Nederlandse Taal, CC BY) ships with the package; the optional `nl.lex` (CC BY-SA pack built from WikiPron)
 //! takes its place when present. The lexicon also drives compound splitting the way `de.rs` does.
 //!
 //! Notation (espeak `nl`): aː eː oː øː / ɑ ɛ ɔ ɵ ɪ / i y u / ɛɪ œy ʌʊ / ə,
@@ -356,7 +356,7 @@ fn lexicon() -> Option<&'static Lexicon> {
     static L: OnceLock<Option<Lexicon>> = OnceLock::new();
     L.get_or_init(|| {
         let d = crate::data_dir()?;
-        // the optional list of Wiktionary first, then the one that ships (INT, CC BY 4.0)
+        // the optional list of Wiktionary first, then the one that ships (INT, CC BY)
         Lexicon::open(&d.join("nl.lex")).or_else(|_| Lexicon::open(&d.join("nl-int.lex"))).ok()
     })
     .as_ref()

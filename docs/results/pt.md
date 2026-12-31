@@ -24,7 +24,7 @@ does.
 
 ¹ `data/pt_open.tsv` rebuilt with `tools/pt_open.py --exclude <the 20k eval
 words>`, i.e. the open/closed statistics never saw the words they are scored
-on. The table shipped at that time used the whole gold file.
+on. The table that shipped then was counted on the whole word list, the scored words included.
 
 Notation agreement with espeak on the same words (after the ligature fold
 `tʃ dʒ → ʧ ʤ` that `fold.rs` applies): 92.7 % identical strings, 93.4 % when
