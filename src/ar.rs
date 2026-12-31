@@ -1506,7 +1506,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         Region::Eg => egyptian(&mut out, surface(d)),
         Region::Lev if !surface(d) => levantine(&mut out, &skeleton),
         Region::Mag => {
-            maghrebi(&mut out, matches!(d, Dialect::Moroccan | Dialect::Algerian));
+            maghrebi(&mut out, d);
             if matches!(d, Dialect::Moroccan | Dialect::Algerian) {
                 schwa(&mut out);
             }
@@ -1915,7 +1915,10 @@ fn schwa(s: &mut [String]) {
 /// Maghrebi vowel collapse, right to left: a short a / i / e in an open syllable is dropped, in a closed
 /// one it is ə; long vowels, u (in Morocco and Algeria only where the syllable is closed), a word-initial vowel and the last
 /// vowel of the word stay.
-fn maghrebi(s: &mut Vec<String>, west: bool) {
+fn maghrebi(s: &mut Vec<String>, d: Dialect) {
+    // Tunis drops u like the west but has a and i in a closed syllable (Wikipedia, "Tunisian Arabic phonology": three short vowels): xamsa
+    let tunis = d == Dialect::Tunisian;
+    let west = tunis || matches!(d, Dialect::Moroccan | Dialect::Algerian);
     let Some(last) = s.iter().rposition(|p| is_vowel(p)) else { return };
     for k in (1..last).rev() {
         if !matches!(s[k].as_str(), "a" | "i" | "e") && !(west && s[k] == "u") || is_vowel(&s[k - 1]) {
@@ -1924,7 +1927,7 @@ fn maghrebi(s: &mut Vec<String>, west: bool) {
         let open = k + 2 < s.len() && !is_vowel(&s[k + 1]) && is_vowel(&s[k + 2]);
         if open {
             s.remove(k);
-        } else if s[k] != "u" {
+        } else if s[k] != "u" && !tunis {
             s[k] = "ə".into();
         }
     }
