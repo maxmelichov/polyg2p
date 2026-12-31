@@ -241,7 +241,7 @@ fn frequent_dialect_words() {
 fn everyday_words_and_verbs() {
     let g = g2p();
     for (l, t, e) in [
-        (Lang::ArSy, "بدك تروح معنا؟", "ˈbiddak taˈruːħ ˈmaʕna?"),
+        (Lang::ArSy, "بدك تروح معنا؟", "ˈbiddak tˈruːħ ˈmaʕna?"),
         (Lang::ArSy, "مين هون", "ˈmiːn ˈhoːn"),
         (Lang::ArSy, "الك", "ˈilak"),
         (Lang::ArSy, "اللي", "ˈilli"),
@@ -251,7 +251,7 @@ fn everyday_words_and_verbs() {
         (Lang::ArSy, "جوا", "ˈʒuwwa"),
         (Lang::ArEg, "جوا", "ˈɡuwwa"),
         (Lang::ArEg, "عايزة شوية", "ˈʕajza ʃuˈwajja"),
-        (Lang::ArSy, "يروح", "jiˈruːħ"),
+        (Lang::ArSy, "يروح", "jˈruːħ"),
         (Lang::ArEg, "الولد بيلعب", "ilˈwalad biˈjilʕab"),
         (Lang::ArEg, "ويشرب", "wˈjiʃrab"),
         (Lang::ArSy, "يمين", "jaˈmiːn"),

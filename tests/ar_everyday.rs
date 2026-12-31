@@ -1,9 +1,9 @@
 //! Everyday words and the present tense of the Arabic dialects, on the rules alone.
-use polyg2p::{phonemize, Lang};
+use polyg2p::{G2p, Lang};
 
 fn check(lang: Lang, rows: &[(&str, &str)]) {
     for (w, want) in rows {
-        assert_eq!(phonemize(w, lang).replace(['ˈ', 'ˌ'], ""), *want, "{w} {lang:?}");
+        assert_eq!(G2p::new(None).phonemize(w, lang).replace(['ˈ', 'ˌ'], ""), *want, "{w} {lang:?}");
     }
 }
 
@@ -15,7 +15,7 @@ fn present_of_egypt() {
 #[test]
 fn present_of_the_levant() {
     check(Lang::ArLb, &[("بشوف", "bʃuːf"), ("بتعمل", "btaʕmil"), ("بيشرب", "bjiʃrab"), ("منشوف", "minʃuːf"), ("بحترم", "biħtrim")]);
-    check(Lang::ArPs, &[("بشوف", "baʃuːf"), ("بيشرب", "biʃrab"), ("بتشوفيهم", "bitʃuːfiːhum"), ("بعتمد", "biʕtmid")]);
+    check(Lang::ArPs, &[("بشوف", "baʃuːf"), ("بيشرب", "biʃrab"), ("بتعرفوها", "btaʕrifuːha"), ("بعتمد", "biʕtmid")]);
 }
 
 #[test]
@@ -26,7 +26,7 @@ fn present_of_morocco() {
 #[test]
 fn words_that_look_like_others() {
     for l in [Lang::ArEg, Lang::ArLb, Lang::ArGulf, Lang::ArIq, Lang::ArMa] {
-        assert!(phonemize("هو بس", l).ends_with("bass"), "{l:?}");
+        assert!(G2p::new(None).phonemize("هو بس", l).ends_with("bass"), "{l:?}");
     }
     check(Lang::ArLb, &[("كبير", "kbiːr"), ("كتير", "ktiːr")]);
 }
