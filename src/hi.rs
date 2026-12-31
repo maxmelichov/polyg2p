@@ -195,7 +195,7 @@ fn boundary(lw: &str, u: &[U]) -> Option<usize> {
     let at = u.len() - indic::decode(e, indic::DEVA).len();
     // a virama before the element joins it to the word (संस्करण)
     let vowels = u[..at].iter().filter(|x| matches!(x, U::V(_) | U::Inh)).count();
-    (u[at - 1] != U::Vir && u[..at].iter().any(|x| matches!(x, U::C { .. })) && vowels >= 2).then_some(at)
+    (u[at - 1] != U::Vir && u[..at].iter().any(|x| matches!(x, U::C { .. })) && (vowels >= 2 || *e == "नगर" && matches!(u[at - 1], U::V(_)))).then_some(at)
 }
 
 /// A rhyming stem `C1 C2 C3 C2` before `ा` + ending, and any `C1 C2 C1 C2` stem, is two beats: कड़कड़ाना kəɽkəɽaːnaː,
@@ -309,6 +309,10 @@ fn schwas(u: &[U]) -> Vec<bool> {
         }
         // the Sanskrit nouns in -ति keep it: प्रगति prəɡəti, सहमति, राष्ट्रपति (the verb forms have a long ती: करती kərti)
         if matches!(u[i + 1], U::C { off: 0x24, .. }) && u.get(i + 2) == Some(&U::V(0x13F)) {
+            continue;
+        }
+        // the prefix सं before a stem of two closed syllables: संगठन səŋɡəʈʰən, संकलन (but संचरण, from चरण)
+        if i == 4 && matches!(u[..3], [U::C { off: 0x38, .. }, U::Inh, U::Anu]) && !matches!(u.get(i + 1), Some(U::C { off: 0x30, .. })) && u.get(i + 2) == Some(&U::Inh) && keep[i + 2] && matches!(u.get(i + 3), Some(U::C { .. })) && i + 4 >= n - 1 {
             continue;
         }
         // VC_CV: exactly one consonant, then a pronounced vowel (a conjunct after it keeps the schwa:
@@ -519,6 +523,9 @@ mod tests {
             ("हँसना", "hˈʌ̃snaː"),
             ("संयम", "sˈʌ̃jəm"),
             ("इंतज़ार", "ɪntəzˈaːɾ"),
+            ("संगठन", "sˈʌŋɡəʈʰən"),     // सं + गठन
+            ("श्रीनगर", "ʃɾˈiːnəɡəɾ"),
+            ("संचरण", "sˈʌncɾəɳ"),
             ("कमल", "kˈʌməl"),          // final schwa dropped, medial kept (next C has no vowel)
             ("जंगल", "ɟˈʌŋɡəl"),         // anusvara = velar nasal before ग
             ("अंगूर", "əŋɡˈuːɾ"),
