@@ -395,3 +395,29 @@ fn readings_in_context() {
     .collect();
     assert!(bad.is_empty(), "{bad:#?}");
 }
+
+/// Whether a phrase takes in the word after it depends on its accent.
+#[test]
+fn phrases_by_accent() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    let bad: Vec<String> = [
+        ("駅である。", "^エ]キデ#ア]ル$"),
+        ("空港である。", "^ク[ーコーデア]ル$"),
+        ("静かではありません。", "^シ]ズカデワ#ア[リマセ]ン$"),
+        ("詳しく話した。", "^ク[ワシ]ク#ハ[ナ]シタ$"),
+        ("高くなった。", "^タ]カクナッタ$"),
+        ("送るつもりだ。", "^オ[クルツモリダ$"),
+        ("分析において", "^ブ[ンセキニオ]イテ$"),
+        ("解決できる問題", "^カ[イケツデキ]ル#モ[ンダイ$"),
+        ("たくさん食べる。", "^タ[クサン#タ[ベ]ル$"),
+        ("せっかく来た。", "^セ[ッカク#キ]タ$"),
+        ("そのままにする。", "^ソ[ノママ]ニ#ス[ル$"),
+        ("待ってください。", "^マ]ッテ#ク[ダサ]イ$"),
+        ("言ってください。", "^イ[ッテクダサ]イ$"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(ja.prosody_kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}

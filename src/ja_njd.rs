@@ -128,7 +128,7 @@ fn add(dst: &mut Option<String>, s: &str) {
 }
 
 /// The word chain of one sentence.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub struct Njd {
     pub nodes: Vec<Node>,
     head: Option<usize>,
@@ -1290,6 +1290,78 @@ impl Njd {
                 }
             }
             n = self.next(i);
+        }
+    }
+
+    /// Phrase boundaries that depend on whether the words before them have an accent: a phrase without one takes in the short word after it
+    /// (送るつもりだ, 分析において), one with an accent does not (駅である エ↓キデ ア↓ル). `self`: the chain after `set_accent_type`;
+    /// the answer is word -> new chain flag.
+    pub fn rephrase(&self) -> Vec<(usize, i32)> {
+        let order = self.order();
+        let mut out = Vec::new();
+        let (mut top, mut before) = (0, 0);
+        for (k, &i) in order.iter().enumerate() {
+            let node = &self.nodes[i];
+            if k == 0 || node.chain_flag != 1 {
+                if k > 0 {
+                    let (p, acc) = (order[k - 1], self.nodes[order[top]].acc);
+                    let flat = acc == 0 || acc >= before;
+                    if self.pos(i) != "記号" && self.pos(p) != "記号" && self.takes_in(p, i, flat, self.rest(&order[k..])) {
+                        out.push((i, 1));
+                    }
+                }
+                (top, before) = (k, node.mora_size);
+                continue;
+            }
+            let acc = self.nodes[order[top]].acc;
+            if acc != 0 && acc <= before && self.leaves(order[k - 1], i, self.rest(&order[k..])) || self.starts_anew(order[k - 1], i) {
+                out.push((i, 0));
+            }
+            before += node.mora_size;
+        }
+        out
+    }
+
+    /// Morae from the first of `words` to the end of its phrase, counted over four words at most.
+    fn rest(&self, words: &[usize]) -> i32 {
+        let more = words.iter().take(5).skip(1).take_while(|&&x| self.nodes[x].chain_flag == 1).map(|&x| self.nodes[x].mora_size).sum::<i32>();
+        self.nodes[words[0]].mora_size + more
+    }
+
+    /// Whether the phrase that ends with `p` takes in the word `i`.
+    fn takes_in(&self, p: usize, i: usize, flat: bool, rest: i32) -> bool {
+        let (pp, ps, orig, size) = (self.pos(p), self.s(p), self.nodes[i].orig(), self.nodes[i].mora_size);
+        let formal = self.pos(i) == "名詞" && self.g1(i) == "非自立" && self.s(i) != "気";
+        // そのまま, この時
+        formal && pp == "連体詞" && self.nodes[p].mora_size == 2 && size == 2
+            || flat && formal && matches!(pp, "動詞" | "助動詞") && (rest <= 3 || matches!(self.s(i), "つもり" | "わけ" | "訳"))
+            || flat && self.pos(i) == "動詞" && orig == "おく" && ps == "に"
+            || flat && self.pos(i) == "動詞" && matches!(orig, "できる" | "出来る") && self.g1(p) == "サ変接続"
+    }
+
+    /// Whether the word `i`, after a phrase with an accent, begins a phrase of its own.
+    fn leaves(&self, p: usize, i: usize, rest: i32) -> bool {
+        let (ps, orig) = (self.s(p), self.nodes[i].orig());
+        // 駅で ある, 駅で ない
+        ps == "で" && self.pos(p) == "助動詞" && self.pos(i) == "助動詞" && matches!(orig, "ある" | "ない")
+            // 立てたと いうことが
+            || ps == "と" && self.pos(i) == "動詞" && orig == "いう" && rest >= 4
+            // 待って ください
+            || self.g1(p) == "接続助詞" && self.pos(i) == "動詞" && self.g1(i) == "非自立" && rest >= 4
+    }
+
+    /// 詳しく 話す: a full verb after an adjective; 好きでは ありません.
+    fn starts_anew(&self, p: usize, i: usize) -> bool {
+        let orig = self.nodes[i].orig();
+        self.pos(p) == "形容詞" && self.pos(i) == "動詞" && self.g1(i) == "自立" && !matches!(orig, "なる" | "する")
+            || self.g1(p) == "係助詞" && self.pos(i) == "助動詞" && orig == "ある"
+    }
+
+    /// Sets the chain flags that [`Njd::rephrase`] gives.
+    pub fn set_phrases(&mut self, flags: &[(usize, i32)]) {
+        for &(i, f) in flags {
+            self.nodes[i].chain_flag = f;
+            self.nodes[i].joined = f == 1;
         }
     }
 

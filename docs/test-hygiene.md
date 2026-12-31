@@ -24,3 +24,6 @@ The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tabl
   that list is therefore not independent.
 
 Scores published earlier for these on the test words are too high by an unknown, small amount.
+* Japanese readings of 2026-12-31 (`data/ja_readings.tsv`): the script that searched Tatoeba, ROHAN and Common Voice sentences for wrong readings opened the locked odd-numbered
+  JSUT sentences (`jsut.test.tsv`, a local file) once, to leave their texts out of the search. It read the text column only; nothing was printed or scored. The plain
+  Tatoeba and Common Voice sentences of that search may include texts of `ja_cv_test`; no label of it was opened.
