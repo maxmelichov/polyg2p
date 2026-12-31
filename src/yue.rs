@@ -15,6 +15,8 @@ use crate::zh::{Chinese, Item};
 const CLASSIFIERS: &str = "个啲度样种位本件条次间只边排轮阵句份场套类座张家部段日年支把块栋层架回篇首头课代期幅对双组批队群一两二三四五六七八九十几处头件班届集名项";
 /// Verbs whose 到 means that they succeed.
 const GET_VERBS: &str = "见听睇搵揾买收做攞捉感遇受接搞学影估谂拎摸闻赚追抢租借赢食得识";
+/// Verbs that 下 "a little" follows (睇下 tai2 haa5).
+const TRY_VERBS: &str = "睇试讲倾谂问听行坐玩食饮等休唞搵查学帮估谈见识揾度量摸揭练唱读写用做理搞撩";
 
 /// The Cantonese engine (needs `yue.lex` from the data directory).
 pub struct Cantonese {
@@ -43,6 +45,8 @@ impl Cantonese {
             if w.chars.len() != 1 {
                 continue;
             }
+            let prev_one = matches!(i.checked_sub(1).map(|p| &items[p]), Some(Item::Word(p)) if p.chars.len() == 1);
+            let clause_end = |x: Option<&Item>| !matches!(x, Some(Item::Word(_) | Item::Latin(_)));
             let r = match w.chars[0] {
                 // 呢 before a measure word or a number is "this", elsewhere the particle
                 '呢' if next.is_some_and(|c| CLASSIFIERS.contains(c)) => "ni1",
@@ -50,6 +54,10 @@ impl Cantonese {
                 // 到: "manage to" after a verb of perceiving or getting, else "arrive, until"
                 '到' if prev.is_some_and(|c| GET_VERBS.contains(c)) => "dou2",
                 '到' => "dou3",
+                // a verb and 下 "a little": 睇下, 試下
+                '下' if prev_one && prev.is_some_and(|c| TRY_VERBS.contains(c)) => "haa5",
+                // 叫咩話, 邊度話: "what did you say?"
+                '话' if clause_end(items.get(i + 1)) && prev.is_some_and(|c| "咩乜".contains(c)) => "waa2",
                 _ => continue,
             };
             if let (Some(s), Item::Word(w)) = (self.lex.syl(r), &mut items[i]) {

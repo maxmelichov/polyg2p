@@ -26,6 +26,11 @@ HAN = re.compile(r"[㐀-鿿豈-﫿\U00020000-\U0003ffff〇]")
 SYL = re.compile(r"[a-z]+[1-6]")
 MAX_LEN = 8
 
+# simplified form and reading: 咁樣 "this way", 左邊 右邊, 會見到 "will see", and words whose reading the sources get wrong
+HAND = """咁样 gam2 joeng2,左边 zo2 bin1,右边 jau6 bin1,会见到 wui5 gin3 dou2,全名 cyun4 ming4,诽谤 fei2 pong3,上将 soeng6 zoeng3,
+操守 cou3 sau2,丧志 song3 zi3,挖苦 waat3 fu2,相救 soeng1 gau3,驯良 seon4 loeng4,肃贪倡廉 suk1 taam1 coeng3 lim4,节省 zit3 saang2,
+直上 zik6 soeng5,想话 soeng2 waa6""".replace("\n", "")
+
 
 def han(w):
     return bool(w) and all(HAN.match(c) for c in w)
@@ -235,7 +240,15 @@ def main():
             vocab[w] = (f, r or c)
     # by hand: heavy and near after an adverb of degree keep the spoken readings cung5, kan5; 啱 is ngaam1 as in 啱啱
     for w, r in {"好重": "hou2 cung5", "太重": "taai3 cung5", "咁重": "gam3 cung5", "几重": "gei2 cung5", "好近": "hou2 kan5", "太近": "taai3 kan5", "咁近": "gam3 kan5", "几近": "gei2 kan5"}.items():
-        vocab[w] = (vocab[w][0] if w in vocab else 400, tuple(r.split()))
+        vocab[w] = (vocab[w][0] if w in vocab else 3000, tuple(r.split()))
+    # 會唔會, 點解會: "can" here too; the changed or spoken readings of common words; frequent enough to stay one word
+    for w, (f, r) in list(vocab.items()):
+        if "会" in w and "wui3" in r:
+            vocab[w] = (f, tuple("wui5" if (c, x) == ("会", "wui3") else x for c, x in zip(w, r)))
+    for l in HAND.split(","):
+        w, *r = l.split()
+        vocab[w] = (max(vocab.get(w, (0,))[0], 3000 if len(w) < 4 else 1), tuple(r))
+    single["哗"] = "waa3"
     single["啱"] = "ngaam1"
     sf = {c: max(freq.get(c, 0), 1) + 20 * (sum(spoken[c].values()) if c in spoken else 0) for c in default}
     lt = math.log(sum(f for f, _ in vocab.values()) + sum(sf.values()))
