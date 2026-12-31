@@ -134,3 +134,4 @@ e383f8543ffa064649fcb5755cbf3c511548cee79e84c8ab6142dd5d09a683e0	tests/left_alon
 0a831d2cbc7937815b2f5bf22289c719c22c998d6c51e4917e1c56ac31208793	tests/am_cases.tsv	unit	2026-12-31	am rule pins; 37 rows updated: long consonants of the plural, ordinals, relative and everyday words (src/am.rs regular, everyday)
 713af0b2d2e3c9d3071abf2fa50324ceef22a3eaaf6727fc12d89a0a5c7a7357	tests/ti_cases.tsv	unit	2026-12-31	ti rule pins; two rows updated: the long l of there is, have (ዘለዎ, ኣለኻ)
 e4df16132e525065cefaa803fad2a8686219b02a232c6f731236e04e8ccd3497	tests/left_alone.tsv	unit	2026-12-31	Egyptian ħawāli without -aj, yitʔāḍa (form VI)
+e188ead84fca051865a6a25f9b894b9c0951b8a5bde4843d2aa652fd8a03e506	tests/left_alone.tsv	unit	2026-12-31	Egyptian il-ʔūla

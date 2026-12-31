@@ -56,3 +56,13 @@ fn algiers_and_rabat() {
 fn tunis() {
     check(Lang::ArTn, &[("خَمْسة", "xamsa"), ("نمشي", "nimʃi"), ("يكتبو", "jiktbu"), ("يمشيو", "jimʃiːw")]);
 }
+
+#[test]
+fn typed_without_the_hamza() {
+    let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
+    for l in [Lang::ArEg, Lang::ArLb, Lang::ArSy, Lang::ArGulf, Lang::ArIq, Lang::ArYe] {
+        for (w, want) in [("احسن", "ˈaħsan"), ("اول", "ˈawwal"), ("اخت", "ˈuxt"), ("احمر", "ˈaħmar")] {
+            assert_eq!(g.phonemize(w, l), want, "{w} {l:?}");
+        }
+    }
+}

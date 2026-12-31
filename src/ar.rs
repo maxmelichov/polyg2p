@@ -1311,7 +1311,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| *d == Dialect::Tunisian && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag | Region::Ye) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
     if let Some(p) = Some(d).filter(|d| (matches!(d.region(), Region::Eg | Region::Lev) || *d == Dialect::Sudanese) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
@@ -1669,9 +1669,9 @@ fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
 /// The present of the hollow verbs in Iraq, the Gulf and the Maghreb has no vowel in the prefix: aruːħ, truːħ, jruːħuːn (Maghreb
 /// jruːħu).
 fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
-    let west = d.region() == Region::Mag;
+    let west = matches!(d.region(), Region::Mag | Region::Ye);
     let person = match skeleton.chars().next()? {
-        'ا' if !west => "a",
+        'ا' if d.region() != Region::Mag => "a",
         'ت' => "t",
         'ي' => "j",
         'ن' => "n",
@@ -1686,7 +1686,9 @@ fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         return None;
     }
     let r = Reflex::new(d, skeleton);
-    Some(std::iter::once(person).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
+    // Sanaa: jiguːl, tiʃuːf
+    let vowel = (d.region() == Region::Ye && person != "a").then_some("i");
+    Some(std::iter::once(person).chain(vowel).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
         "ق" => r.qaf,
         "ج" => r.jim,
         "k" => r.kaf,
@@ -2861,6 +2863,13 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
                 given[b - 1] = SHADDA.to_string();
             }
         }
+        // the dialects too are typed without the hamza: احسن aħsan, اخت uxt
+        if d.colloquial() && (a..b).all(|k| given[k].is_empty()) {
+            let w: String = plain[a..b].iter().collect();
+            if let Some(w) = Some(&w).filter(|w| lex_colloquial(w, d).is_none()).and_then(|w| with_hamza(w)) {
+                plain.splice(a..b, w.chars());
+            }
+        }
         if d == Dialect::Msa && (a..b).all(|k| given[k].is_empty()) {
             if let Some(w) = with_hamza(&plain[a..b].iter().collect::<String>()) {
                 plain.splice(a..b, w.chars());
@@ -3098,6 +3107,10 @@ const HAMZA: &[&str] = &[
     "أراد", "أعرف", "أريد", "أحب", "أستطيع", "أخذ", "أكل", "أرسل", "إيران", "إيراني", "إسرائيل", "إسرائيلي", "إسرائيلية", "إيطاليا", "إسبانيا", "أفريقيا",
     "آسيا", "أوروبا", "أوروبي", "أوروبية", "أمريكا", "أمريكي", "أمريكية", "أميركا", "أميركي", "أميركية", "أردن", "أوكرانيا", "ألمانيا", "ألماني", "ألمانية",
     "أستراليا",
+    // colours, the family, comparatives
+    "أبيض", "أخضر", "أزرق", "أحمر", "أسود", "أصفر", "أسمر", "أشقر", "أحلى", "أطول", "أقصر", "أرخص", "أغلى", "أصعب", "أسهل", "أقوى", "أضعف", "أبعد",
+    "أكتر", "أسوأ", "أخوي", "أخوك", "أخوه", "أخوها", "أختي", "أختك", "أخته", "أختها", "أمك", "أمه", "أمها", "أبوي", "أبوك", "أبوه", "أبوها", "أهلي",
+    "أهلك", "أهله", "أهلها", "أستاذ", "أستاذة", "أسنان", "أصابع", "أكيد", "أخبارك", "أسبوعين", "أربعاء", "أربعا", "أكلة", "أغراض",
 ];
 
 /// The word with the hamza of [`HAMZA`] on its first letter, also after wa- fa- bi- li- and the article; `w` has no vowel marks.
