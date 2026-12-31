@@ -1921,6 +1921,19 @@ impl Russian {
         Some(nv.saturating_sub(2)) // penultimate
     }
 
+    /// The adverbial participles and the past active participle no dictionary lists have the stress of the infinitive:
+    /// контроли́ровать контроли́ровавши, привлека́ть привлека́в, отвлека́ть отвлека́я.
+    fn from_infinitive(&self, w: &str) -> Option<usize> {
+        const ENDS: &[&str] = &["в", "вши", "вшись", "вший", "вшая", "вшее", "вшие", "вшего", "вшему", "вшим", "вшем", "вшей", "вшую", "вших", "вшими"];
+        let plain = w.strip_suffix("ся").unwrap_or(w);
+        let stem = ENDS.iter().find_map(|e| plain.strip_suffix(e)).or_else(|| plain.strip_suffix('я').filter(|s| s.ends_with(['а', 'я'])))?;
+        if !stem.ends_with(['а', 'я', 'и', 'е', 'у', 'ы']) {
+            return None;
+        }
+        let k = [format!("{stem}ть"), format!("{stem}ться")].iter().find_map(|v| self.acc.int(v))?;
+        usize::try_from(k).ok().filter(|&k| k < vowel_offsets(stem).len())
+    }
+
     /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it.
     fn after_three(&self, w: &str, vs: &[usize]) -> Option<usize> {
         let at = w.find("трёх").or_else(|| w.find("тырёх"))?;
@@ -2012,7 +2025,7 @@ impl Russian {
         let (mut acc, mut tier, hyps) = self.stress_word(tok, false);
         if tier == "ood" {
             let vs = vowel_offsets(tok);
-            (acc, tier) = match self.suffix_stress(tok) {
+            (acc, tier) = match self.from_infinitive(tok).or_else(|| self.suffix_stress(tok)) {
                 // the numeral 1, not the god Odin: without a lexicon the guess is wrong
                 _ if tok == "один" => (insert_plus(tok, vs[1]), "dict"),
                 Some(k) if !vs.is_empty() => (insert_plus(tok, vs[k]), "ood-suffix"),
