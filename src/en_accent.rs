@@ -890,15 +890,34 @@ fn to_gb(en: &English, ph: &str, src: &str, use_lex: bool, strong: bool) -> (Str
     rules(ph, src, GB)
 }
 
-fn unstressed_i_to_schwa(toks: &mut [Tok]) {
-    // weak vowel merger (rabbit = abbot): unstressed ɪ before t d s z, not in the first syllable
+/// Canadian raising: price, mouth and writer (whose flap is a t) have a higher vowel than prize, loud and rider. Not when the consonant opens a
+/// stressed syllable (citation).
+fn canadian_raising(ph: &str, src: &str) -> String {
+    let mut toks = tokenize(ph);
+    for i in 0..toks.len() {
+        let up = match toks[i].p.as_str() {
+            "aɪ" => "ʌɪ",
+            "aʊ" => "ʌʊ",
+            _ => continue,
+        };
+        let Some(c) = toks.get(i + 1) else { continue };
+        let voiceless = matches!(c.p.as_str(), "p" | "t" | "k" | "f" | "s" | "θ" | "ʃ" | "ʧ" | "ʦ" | "ʔ") || c.p == "ɾ" && src.contains('t') && !src.contains('d');
+        if voiceless && toks.get(i + 2).is_none_or(|v| v.stress.is_none()) {
+            toks[i].p = up.into();
+        }
+    }
+    render(&toks)
+}
+
+fn unstressed_i_to_schwa(toks: &mut [Tok], src: &str) {
+    // weak vowel merger (rabbit = abbot): unstressed ɪ but before k ɡ ŋ and ʃ ʧ ʤ; in the first syllable only that of re- de- be- (remain, because)
     let has_primary = toks.iter().any(|t| t.stress == Some('ˈ'));
     if !has_primary {
         return;
     }
     let first_v = toks.iter().position(|t| is_vowel(&t.p));
     for i in 0..toks.len() {
-        if toks[i].p == "ɪ" && toks[i].stress.is_none() && Some(i) != first_v && toks.get(i + 1).is_some_and(|t| matches!(t.p.as_str(), "t" | "d" | "s" | "z")) {
+        if toks[i].p == "ɪ" && toks[i].stress.is_none() && (Some(i) != first_v || i == 1 && ["re", "de", "be"].iter().any(|x| src.starts_with(x))) && toks.get(i + 1).is_some_and(|t| !is_vowel(&t.p) && !matches!(t.p.as_str(), "k" | "ɡ" | "ŋ" | "ʃ" | "ʧ" | "ʤ")) {
             toks[i].p = "ə".into();
         }
     }
@@ -907,7 +926,7 @@ fn unstressed_i_to_schwa(toks: &mut [Tok]) {
 /// Australian and New Zealand rules on the Southern British form.
 fn antipodean(gb: &str, src: &str, a: Accent) -> String {
     let mut toks = tokenize(gb);
-    unstressed_i_to_schwa(&mut toks);
+    unstressed_i_to_schwa(&mut toks, src);
     let n = toks.len();
     for i in 0..n {
         let next = toks.get(i + 1).map(|t| t.p.clone()).unwrap_or_default();
@@ -1046,7 +1065,7 @@ pub fn word_at(en: &English, ph: &str, src: &str, a: Accent, strong: bool, use_l
             let s = if a == Accent::Sc { scottish(&s) } else { s };
             (wh(&s, src).unwrap_or(s), false)
         }
-        Accent::Ca => (rules(ph, expand_abbr(en, ph, rule_src), CA).0, false),
+        Accent::Ca => (canadian_raising(&rules(ph, expand_abbr(en, ph, rule_src), CA).0, src), false),
     }
 }
 

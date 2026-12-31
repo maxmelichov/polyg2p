@@ -137,3 +137,4 @@ e4df16132e525065cefaa803fad2a8686219b02a232c6f731236e04e8ccd3497	tests/left_alon
 e188ead84fca051865a6a25f9b894b9c0951b8a5bde4843d2aa652fd8a03e506	tests/left_alone.tsv	unit	2026-12-31	Egyptian il-ʔūla
 3f20146729cf45c3f0d286ed0647f09ace9d86df311b2626876765decde2cc7c	tests/am_cases.tsv	unit	2026-12-31	am rule pins; six rows updated: ɨ behind a preposition, before a final b, and in ምዕራብ
 56a5a71389866bebbace8c687b96865646edb2b13f24449b9617e5bf1d065d70	tests/am_cases.tsv	unit	2026-12-31	am rule pins; long consonants of ሁለቱ and ያለውን
+c2ab40a8ff8280630461f58bda334c54800e2395d708a351e30ba95e15ccfcb0	tests/en_accent_cases.tsv	unit	2026-12-31	cases written with the rules; weak ə in Australia and New Zealand, Canadian raising
