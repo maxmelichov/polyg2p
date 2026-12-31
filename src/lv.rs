@@ -118,6 +118,10 @@ fn loan_shape(c: &[char]) -> bool {
     if w.starts_with("simbol") || ["kron", "zon", "kod"].iter().find_map(|p| w.strip_prefix(p)).is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) || w == "kods" {
         return true;
     }
+    // games, months and other loans no list of shared stems has
+    if ["basketbol", "volejbol", "beisbol", "koledž", "novembr", "velo", "tonn", "boks", "šovbizn"].iter().any(|p| w.starts_with(p)) || ["šovs", "šova", "šovu", "šovā", "šovam", "šovi", "šoviem"].contains(&w.as_str()) {
+        return true;
+    }
     // native: kantoris, Madona, kopējs (but kopēt), projām
     if w.starts_with("kantor") || w.starts_with("madon") && !w.contains("nn") || w.starts_with("projām") {
         return false;
@@ -334,7 +338,11 @@ pub fn word(w: &str) -> String {
                 let both = ["vesel", "ezer", "pelēk", "vēder", "dzelten", "gredzen"].iter().any(|s| lw.starts_with(s));
                 // j and the palatals keep it closed: dejot, zvejot, ceļo (eļļa is open)
                 let palatal = matches!(nx, Some('j' | 'ļ' | 'ņ' | 'ķ' | 'ģ')) && c.get(i + 2) != Some(&'ļ');
-                let open = !palatal && (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
+                // the suffix -ē- of verbs stays closed in what is made of the infinitive stem: vēlēšana, uzvarētājs, varēšu (not mētāju)
+                let after: String = c[i + 1..].iter().collect();
+                let suffix = ch == 'ē' && c[..i].iter().any(|x| BACK.contains(*x) || FRONT.contains(*x)) && !lw.contains("mētāj")
+                    && (["šan", "tāj", "jum"].iter().any(|s| after.starts_with(s)) || after == "šu");
+                let open = !palatal && !suffix && (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
                 let (s, l) = if open { ("æ", "æː") } else { ("ɛ", "ɛː") };
                 segs.push(seg(if ch == 'ē' { l } else { s }, K::V));
             }
