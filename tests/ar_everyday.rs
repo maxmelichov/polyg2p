@@ -45,3 +45,8 @@ fn past() {
     check(Lang::ArGulf, &[("شفتي", "ʃifti")]);
     check(Lang::ArMa, &[("شفتي", "ʃəfti"), ("كتبتي", "ktəbti")]);
 }
+
+#[test]
+fn tunis() {
+    check(Lang::ArTn, &[("خَمْسة", "xamsa"), ("نمشي", "nimʃi"), ("يكتبو", "jiktbu"), ("يمشيو", "jimʃiːw")]);
+}

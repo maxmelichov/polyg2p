@@ -1308,6 +1308,9 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(&skeleton, d)) {
         return p;
     }
+    if let Some(p) = Some(d).filter(|d| *d == Dialect::Tunisian && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
+        return p;
+    }
     if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
@@ -1621,6 +1624,38 @@ fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         _ => return None,
     }
     out.extend(end.map(String::from));
+    Some(out)
+}
+
+/// The present of Tunis: nimʃi, tiʃrab; the plural in -u drops the vowel of the stem (jiktbu) and is -iːw, -aːw after a vowel
+/// (jimʃiːw).
+fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let person = match skeleton.chars().next()? {
+        'ت' => "t",
+        'ي' => "j",
+        'ن' => "n",
+        _ => return None,
+    };
+    let rest = &skeleton['ت'.len_utf8()..];
+    let get = |s: &str| verb_table().get(s).filter(|v| v[0] == "s" && v[1] != "-");
+    let plural = |s: &str| rest.strip_suffix(s).and_then(get);
+    let (v, they) = get(rest).map(|v| (v, false)).or_else(|| plural("وا").or_else(|| plural("و")).map(|v| (v, true)))?;
+    let r = Reflex::new(d, skeleton);
+    let mut out: Vec<String> = [person, "i"].into_iter().chain(v[1].split(' ')).map(|x| match x {
+        "ق" => r.qaf,
+        "ج" => r.jim,
+        x => x,
+    }.to_string()).collect();
+    if they {
+        let last = out.len() - 1;
+        if is_vowel(&out[last]) {
+            out[last].push('ː');
+            out.push("w".into());
+        } else {
+            out.remove(last - 1);
+            out.push("u".into());
+        }
+    }
     Some(out)
 }
 
