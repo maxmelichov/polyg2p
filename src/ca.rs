@@ -153,6 +153,8 @@ const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
     ("cobref", 1, "ɔ"), ("protòra", 2, "ɔ"), ("reposacap", 3, "ɔ"), ("reposabra", 3, "ɔ"), ("reposapeu", 3, "ɔ"), ("biomec", 2, "o"), ("biomass", 2, "o"), ("magnetosf", 3, "ɛ"), ("infraestr", 5, "e"),
     ("aerò", 1, "e"), ("obreampoll", 0, "ɔ"), ("obrellaun", 0, "ɔ"), ("pentad", 1, "ɛ"), ("mastegap", 4, "ɛ"),
 ];
+/// More of [`CLOSED_WORDS`].
+const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora"];
 /// More first parts before a voiceless s: dinosaure.
 const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
 /// More adjectives in -e with an adverb in -ement (infamement), and a short one (talment).
@@ -330,6 +332,7 @@ fn open_table() -> &'static HashMap<&'static str, (f32, u32)> {
 
 /// Frequent words whose stressed e/o goes against the ending statistics (hand-written).
 const OPEN_WORDS: &[&str] = &[
+    "hom", "trencaclosques",
     "cosa", "coses", "hora", "hores", "home", "homes", "dona", "dones", "bona", "bones", "bo", "bons", "nova",
     "noves", "nou", "nous", "pot", "poden", "lloc", "llocs", "com", "sort", "fort", "forts", "forta", "fortes",
     "mort", "morts", "morta", "cor", "cors", "flor", "flors", "escola", "escoles", "obra", "obres", "porta",
@@ -378,6 +381,7 @@ const OPEN_WORDS: &[&str] = &[
     "estrena", "estrenes", "lenin", "emma", "interessos", "gremi", "gremis", "planeta", "planetes", "vicent", "previs", "open", "mor", "moren", "recorda", "recorden", "recordes", "enhorabona", "olga", "boi", "exposa", "exposen", "suposa", "suposen", "apropa", "apropen", "vegin", "sen",
 ];
 const CLOSED_WORDS: &[&str] = &[
+    "on", "foren", "ramon",
     "molt", "molts", "molta", "moltes", "tot", "tots", "tota", "totes", "dos", "no", "fou", "pou", "pous", "fons",
     "forma", "formes", "cotxe", "cotxes", "pols", "ona", "ones", "persona", "persones", "corona", "gola", "conte",
     "contes", "compte", "comptes", "ell", "ella", "ells", "elles", "gent", "temps", "sempre", "mes", "neu", "paper",
@@ -421,7 +425,7 @@ fn is_open(letters: &[char], si: usize) -> bool {
     if OPEN_WORDS.contains(&w.as_str()) {
         return true;
     }
-    if CLOSED_WORDS.contains(&w.as_str()) {
+    if CLOSED_WORDS.contains(&w.as_str()) || CLOSED_WORDS_DEV.contains(&w.as_str()) {
         return false;
     }
     if let Some(open) = open_by_ending(&w, si, letters) {

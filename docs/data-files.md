@@ -80,11 +80,50 @@ that need packages declare them inline, so `uv run` installs them.
 
 ## Facts taken from other sources
 
-The small Italian tables compiled into the crate, `data/it_suffix.tsv` and
-`data/it_open.tsv`, hold per-ending counts derived from Wiktionary. Aggregate
-statistics are generally not copyrightable. Delete them if you want no
-Wiktionary-derived material at all, and Italian falls back to its
-hand-written rules.
+Some small tables compiled into the crate hold counts per ending or stem
+(never words with their transcriptions) derived from Wiktionary, partly through
+WikiPron: `it_suffix.tsv`, `it_open.tsv`, `it_open_left.tsv` (Italian),
+`pt_open.tsv`, `pt_open_left.tsv`, `pt_pt_open_left.tsv` (Portuguese),
+`ca_open.tsv` (Catalan), `nl_eren.tsv` (Dutch), `uk_suffix.tsv` and
+`uk_stem.tsv` (Ukrainian). Aggregate statistics are generally not
+copyrightable. Empty them if you want no Wiktionary-derived material at all,
+and these languages fall back to their hand-written rules.
+
+### These tables had seen the test words
+
+Until 2027-01-01 the tables for Italian, Portuguese, Catalan, Dutch and
+Ukrainian were counted on all words of the source, including the test words
+(sha256(word) % 5 = 0). **All scores published before that date for Italian,
+Portuguese (Brazil and Portugal), Catalan, Dutch and Ukrainian, test scores
+included, were made with a table that had seen the test words, and can be too
+high.** They are not held-out scores, whatever the table they stand in calls
+them. The three `*_open_left.tsv` tables are newer and were never published in
+that state.
+
+Now the tools leave the test words out, and
+
+    uv run tools/count_tables.py --check --left --kaikki-uk FILE
+
+builds every table again without them and fails if a shipped table differs.
+
+How much it matters, on words that are not test words, families of words kept
+apart, the table counted once with and once without the words it is scored on
+(share of words right in the point the table decides; all words alike | by
+frequency):
+
+| table | words | had seen them | had not |
+|---|---|---|---|
+| Italian open or closed e, o | 23,823 | 93.1 \| 98.0 | **92.8 \| 97.3** |
+| Italian stress by ending | 14,041 | 91.6 \| 88.8 | **90.9 \| 89.3** |
+| Portuguese, Brazil, open or closed | 7,358 | 92.2 \| 96.5 | **91.5 \| 95.4** |
+| Portuguese, Portugal, open or closed | 6,505 | 90.4 \| 92.8 | **89.5 \| 84.6** |
+| Catalan open or closed | 7,338 | 88.6 \| 84.6 | **88.0 \| 87.5** |
+| Dutch -eren | 1,585 | 83.9 \| 87.7 | **85.2 \| 92.4** |
+| Ukrainian stress | 278,365 | 88.1 \| 77.5 | **70.0 \| 70.7** |
+
+Ukrainian loses most: its table counted the other forms of the same word.
+The words here are those the program does not list by hand; the figures by
+frequency rest on few common words.
 
 The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
 at Wiktionary's pairs of Malay spellings. How a single word is spelled is a

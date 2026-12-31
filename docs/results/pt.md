@@ -1,5 +1,10 @@
 # Brazilian Portuguese (`pt`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/pt_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 Rules-only engine in `src/pt.rs`, espeak-ng `pt-br` notation. Measured with
 `tools/eval_acc.py pt` against WikiPron's Brazilian gold
 (`por_latn_bz_broad.tsv`, 188k entries) on the 20 000 most frequent words
@@ -19,7 +24,7 @@ does.
 
 ¹ `data/pt_open.tsv` rebuilt with `tools/pt_open.py --exclude <the 20k eval
 words>`, i.e. the open/closed statistics never saw the words they are scored
-on. The shipped table uses the whole gold file.
+on. The table shipped at that time used the whole gold file.
 
 Notation agreement with espeak on the same words (after the ligature fold
 `tʃ dʒ → ʧ ʤ` that `fold.rs` applies): 92.7 % identical strings, 93.4 % when

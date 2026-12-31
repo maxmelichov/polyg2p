@@ -17,6 +17,8 @@ Outputs (in the current directory unless --out is given):
 Lookup order in uk.rs: built-in table, lexicon, longest word start in uk_stem.tsv,
 longest ending in uk_suffix.tsv, penult.
 
+Test words (tools/test_words.py) are in uk_lex.tsv but not in the two statistics.
+
 With --eval WORDS, holds the listed words out of the suffix statistics and reports
 how well the ending rule predicts their stress (what rules-only mode will do).
 """
@@ -24,6 +26,9 @@ import os
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sources"))
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 import argparse, collections, re, sys, unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import is_test
 
 VL = "аеєиіїоуюя"
 FULL = {"a": "а", "ɛ": "е", "ɪ": "и", "u": "у"}  # stressed-only vowel qualities
@@ -115,7 +120,7 @@ def main():
     held = set()
     if a.eval:
         held = {l.strip() for l in open(a.eval, encoding="utf8")}
-    train = {w: st for w, st in known.items() if w not in held}
+    train = {w: st for w, st in known.items() if w not in held and not is_test(w)}
     stats = collections.defaultdict(collections.Counter)
     for w, st in train.items():
         for k in range(1, a.maxlen + 1):

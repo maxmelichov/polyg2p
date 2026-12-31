@@ -22,12 +22,12 @@ const UNSTRESSED: &[&str] = &[
 ];
 /// Short words whose u before a final vowel is the stressed nucleus (sˈuo), not a glide.
 /// Open stressed vowel where the ending statistics say closed.
-const OPEN_WORDS: &[&str] = &["chiesa", "chiese", "rosa", "rose"];
+const OPEN_WORDS: &[&str] = &["chiesa", "chiese", "rosa", "rose", "vecchie", "portano", "provano", "benevole", "benevoli", "malevole", "malevoli"];
 /// Closed stressed vowel where the ending statistics say open (articulated prepositions).
 const CLOSED_WORDS: &[&str] = &[
     "della", "delle", "dello", "degli", "nella", "nelle", "nello", "negli", "stella", "stelle", "nascosto", "nascosta",
     "nascosti", "nascoste", "veloce", "veloci", "venti", "tre", "sereno", "sereni", "veleno", "veleni", "almeno", "perlomeno", "quantomeno", "tantomeno", "nientemeno", "reggiseno",
-    "segreto", "segreta", "segreti", "segrete",
+    "segreto", "segreta", "segreti", "segrete", "insomma", "siccome", "mosca", "mela",
 ];
 /// Stems whose stressed e/o is open in every form (giòco, chièdere) or closed (scégliere).
 const OPEN_STEMS: &[&str] = &[
@@ -653,6 +653,7 @@ const SDRUCCIOLE: &[&str] = &[
 ];
 /// Common proparoxytone words not covered by an ending rule (hand-written).
 const SDRUCCIOLE_WORDS: &[&str] = &[
+    "virgola", "sciopero",
     "alveo", "alvei", "ceruleo", "cerulea", "niveo", "nivea", "igneo", "ignea", "plumbeo", "plumbea", "carneo", "carnea", "nettareo", "acqueo", "acquea", "acquei", "acquee",
     "autobus", "togliti", "alzati", "sbrigati", "siediti", "muoviti", "fermati", "calmati", "svegliati",
     "vogliono", "devono", "debbono", "sogliono", "muoiono", "siano", "vadano", "facciano", "dicano", "vengano",
@@ -1042,7 +1043,7 @@ const IO_WORDS: &[&str] = &[
 ];
 /// Words that look like they take an antepenultimate ending but are paroxytone.
 const PIANE: &[&str] = &[
-    "costui",
+    "costui", "monastero", "anteprima", "spostato",
     "amico", "amica", "amici", "amiche", "nemico", "nemica", "nemici", "nemiche", "antico", "antica", "antichi",
     "antiche", "fico", "fichi", "pudico", "mendico", "lombrico", "formica", "formiche", "vescica", "ortica",
     "fatica", "fatiche", "lettica", "colui", "ciascuno", "avere", "dopodomani", "veloce", "veloci", "edifici",
@@ -1775,7 +1776,7 @@ impl Italian {
         };
         // a grave accent spells the open vowel even on an unstressed clitic (è, c'è, ciò)
         let open = matches!(c[sp], 'è' | 'ò')
-            || (level > 0 && matches!(base(c[sp]), 'e' | 'o') && self.is_open(&oc, sp, oop));
+            || (level > 0 && matches!(base(c[sp]), 'e' | 'o') && crate::endings::said(sp, self.is_open(&oc, sp, oop)));
         let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { c[i as usize] } };
         let first_part = open_first_part(lw, sp);
         let mut out = String::with_capacity(n * 2);
