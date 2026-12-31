@@ -1302,6 +1302,9 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         'أ' | 'إ' | 'آ' => 'ا',
         c => c,
     }).collect();
+    if let Some(p) = Some(d).filter(|&d| d == Dialect::Moroccan).and_then(|_| moroccan_present(&skeleton, d)) {
+        return p;
+    }
     if let Some(m) = root_lam_marked(w, &skeleton).filter(|_| !opt("noroot_lam")) {
         return segments(&m, d);
     }
@@ -1465,6 +1468,15 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             *out.last_mut().unwrap() = "a".into();
             out.push("n".into());
         }
+        // no other word ends in the -an of the formal language: mšīna "we went", baṭāṭa
+        if skeleton.ends_with('ا') && !TANWIN.contains(&core) && out.last().is_some_and(|p| p == "an") {
+            *out.last_mut().unwrap() = "a".into();
+        }
+        // "my" and "you (f.)" after a consonant: xālti, ʕamalti; not a word of three letters (zayy, ʕalayy)
+        if out.len() > 4 && skeleton.chars().count() > 3 && skeleton.ends_with('ي') && out[out.len() - 2..] == ["a", "j"] && !skeleton.ends_with("اي") && !matches!(core, "شوي" | "لوي" | "بني") {
+            out.truncate(out.len() - 2);
+            out.push("i".into());
+        }
         // dāyman has two syllables (Wiktionary, دايما)
         if core == "دايما" {
             if let Some(k) = out.windows(2).position(|p| p[0] == "j" && p[1] == "i") {
@@ -1495,6 +1507,40 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         _ => {}
     }
     out
+}
+
+/// The Moroccan present: ka- and the person before the stem (Harrell 1962, "A Short Reference Grammar of Moroccan Arabic"): kənšūf,
+/// kətmši, kəyʕrəf; three consonants without a vowel take ə before the last, or after the first when a vowel follows (kəyšərbu).
+fn moroccan_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    const NOUNS: &[&str] = &["كتاب", "كتف", "كتب", "كتان", "كتلة", "كتيب", "كنيس", "كنز", "كندا", "كنتي", "كنتو", "كنبة", "كيف", "كيلو", "كيس", "كيمي", "كيبور", "كتبي", "كتبو", "كتير"];
+    let mut l = skeleton.chars();
+    let person = match (l.next()?, l.next()?) {
+        ('ك', 'ن') => "n",
+        ('ك', 'ت') => "t",
+        ('ك', 'ي') => "j",
+        _ => return None,
+    };
+    let stem: String = l.collect();
+    if stem.chars().count() < 3 || NOUNS.iter().any(|n| skeleton.starts_with(n)) || stem.starts_with(['ا', 'و', 'ي']) {
+        return None;
+    }
+    let mut s = segments_raw(&stem, d);
+    let vowel = s.iter().position(|p| is_vowel(p));
+    match vowel.unwrap_or(s.len()) {
+        3 if vowel.is_none() => s.insert(2, "ə".into()),
+        3 => s.insert(1, "ə".into()),
+        0..=2 if vowel.is_some() => {}
+        _ => return None,
+    }
+    // a final vowel is short: kənmši, kəyšərbu
+    if s.len() > 2 || vowel != Some(s.len() - 1) {
+        if let Some(v) = s.last_mut().filter(|v| v.ends_with('ː')) {
+            v.pop();
+        }
+    }
+    let mut out: Vec<String> = ["k", "ə", person].map(String::from).to_vec();
+    out.append(&mut s);
+    Some(out)
 }
 
 /// Tunis raises long ā to ē (bēb, klēm, wēħid) unless an emphatic, r, q or ɣ stands next to it, or x before it
@@ -1610,6 +1656,9 @@ fn ya_verb(skeleton: &str) -> bool {
         && !matches!(w, "يمن" | "يدي" | "يدك" | "يده" | "يدها" | "يدهم" | "يدنا" | "يدين" | "يديه" | "يداه" | "ياس" | "يزن" | "يسرا" | "يمنى" | "يسرى")
         && !skeleton.contains("فيضان")
 }
+
+/// Nouns in -a of the shape of kōsa that keep the diphthong of the formal language: dawla, sawra, ʕawda.
+const AW_NOUNS: &[&str] = &["دول", "ثور", "جول", "عود", "روع", "جود", "دور", "حوز", "زوج", "سور", "قول", "دوح"];
 
 /// The everyday words of `data/ar_colloquial.tsv`, by the most specific scope: the sub-dialect, the region, every dialect.
 fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
@@ -1962,7 +2011,9 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                     // longer ones (mawjūd: ō is less regular on dev); Morocco, Algeria and Tunisia have ū in all of them
                     // (/aw/ /aj/ > /uː/ /iː/, the Hilali vowels: French Wikipedia, "Arabe tunisien")
                     let hilali = matches!(d, Dialect::Moroccan | Dialect::Algerian | Dialect::Tunisian);
-                    if (!u || hilali || i == start + 1 && i + 2 == n) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
+                    // and in the everyday nouns of the shape كوسة kōsa, روضة rōḍa, موزة mōza; formal words keep aw (dawla)
+                    let noun = i == start + 1 && i + 3 == n && matches!(l[n - 1].c, 'ة' | 'ه') && !AW_NOUNS.iter().any(|w| base.trim_end_matches(['ة', 'ه']).ends_with(w));
+                    if (!u || hilali || i == start + 1 && i + 2 == n || noun) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
                         mid_vowel(&mut out);
                         i += 1;
                         continue;
