@@ -1,14 +1,22 @@
-//! Common words that were read wrong until 2026-12-31: Russian short forms in small letters and words with a wrong stress or ё, Cantonese 里.
+//! Common words that were read wrong until 2026-12-31: Russian short forms in small letters and words with a wrong stress or ё, Cantonese 里, Portuguese
+//! short forms with w, Catalan sr.
 use polyg2p::{G2p, Lang};
 
 #[test]
-fn russian_and_cantonese() {
+fn words_and_short_forms() {
     let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
     for (l, t, p) in [
         ("ru", "сша и рф", "sɛ ʂɛ ˈa i ɛr ɛf"),
         ("ru", "намного лучше", "nɐmnˈoɡə ɫˈuʧʂɨ"),
         ("ru", "левой рукой", "lʲˈevəj rʊkˈoj"),
         ("ru", "смеси", "smʲˈesʲɪ"),
+        ("pt", "bmw", "bˌeˌemedˈabljʊ"),
+        ("pt", "show", &g.phonemize("Show", Lang::Pt)),
+        ("ca", "sr. Puig", "səɲˈo pˈuʧ"),
+        // words of the language itself, not the English ones
+        ("pl", "was", "vˈas"),
+        ("tr", "say", "sˈaj"),
+        ("fr", "lies", "lˈi"),
         ("yue", "阿里", "aː˧lei˩˧"),
         ("yue", "裡面", "lɵy˩˧miːn˨"),
         ("yue", "家里", "kaː˥lɵy˩˧"),

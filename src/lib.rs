@@ -2941,7 +2941,9 @@ impl G2p {
         // consonants alone are an abbreviation the language has no entry for (et lk, rw tel is a word): its letters by name.
         // One letter alone is a word in the Slavic languages and in Hungarian (v, k, z, s)
         let lone = w.chars().count() == 1;
-        if spell::no_vowel(&ph) && !(lone && (lang == Lang::Hu || lang.is_non_latin() || matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Ro))) {
+        // (Portuguese reads w as u: bmw, gw, vw have no written vowel)
+        let w_only = matches!(lang, Lang::Pt | Lang::PtPt) && !lone && lw.contains('w') && lw.chars().all(|c| c.is_ascii_lowercase() && !"aeiouy".contains(c));
+        if (w_only || spell::no_vowel(&ph)) && !(lone && (lang == Lang::Hu || lang.is_non_latin() || matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Ro))) {
             if self.push_names(false, outs, w, lang) {
                 return;
             }
