@@ -75,7 +75,10 @@ Against HornMorpho 5.3.6 (none of its files is included), words for which it has
 | frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
 |---|---|---|---|---|---|---|
 | looked at while the rules were written | 1,574 | 74.8% | 85.5% | 14% | 52% | 96% |
-| not looked at, compared once at the end | 1,613 | 73.4% | 80.7% | 14.5% | 40.9% | 92.9% |
+| not looked at, not used for the rules | 1,613 | 73.4% | 80.7% | 14.5% | 40.7% | 93.7% |
+
+The words taken from HornMorpho are part of this score: without them and the rules resting on it alone the two rows are 80.1% and 78.2%. The second row was scored a second time
+after words without a source had been taken out.
 
 For verbs (905 words not looked at) 69.3% before and 73.4% now. HornMorpho reads many type A verbs only as type B (`ነበረ` with a long b), against the grammar, so this number has a low ceiling.
 

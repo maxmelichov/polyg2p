@@ -359,6 +359,9 @@ consonants, nouns, adjectives, numbers and other small classes:
 | frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
 |---|---|---|---|---|---|---|
 | looked at while the rules were written | 2,012 | 76.1% | 82% | 55% | 66% | 94% |
-| not looked at, compared once at the end | 2,068 | 75.9% | 79.2% | 54.2% | 60.7% | 93.3% |
+| not looked at, not used for the rules | 2,068 | 75.9% | 79.1% | 54.2% | 60.5% | 93.4% |
+
+The words and rules taken from HornMorpho are part of this score: without them the two rows are 76.7% and 76.3%. The second row was scored a second time after words without a source
+had been taken out.
 
 HornMorpho writes a long consonant also at the end of a word (`-ም`, `ሁለት`, `-ዋል`), where this reading has none; many of the remaining differences are these.
