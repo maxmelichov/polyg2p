@@ -258,6 +258,17 @@ fn eren_schwa(before: &str) -> bool {
     if ["blokk", "prest", "rest", "pret", "loss", "publiek"].iter().any(|x| before.ends_with(x)) {
         return false;
     }
+    // whole roots, before the counts of two letters: native verbs and plurals in -eren (luisteren, herinneren, kinderen) ...
+    const NATIVE: &str = " vergad blad nad vad badd fladd klodd lied goed broed held schild pold verand dend kind vlind mind zind dond wond afzond uitzond blund meerd oud buld kaff off cijf schilf beleg bagg trigg peig weig zuig zwang sling ving hong erg burg sjach schui kui slui banj bak blak stick woek zek suik spijk wakk kikk knikk imk klink fonk vonk jok pok mask wiel schem emm lemm komm lomm numm zoom zom inn kiep pamp wapp knisp fat wat miet foet ploet toet acht slecht nucht treit filt ent kent wint klont count belast godslast geest meest koest gist knist luist fluist bijst glinst monst roost schett knett tett kwett bitt schitt twitt tott klaut leut peut comput zev huiv snuiv zuiv ijv zilv cov tov ijz wijz verov hamm stott stutt hap jamm timm sluim folt lui voed volk hoend kalv lamm rund beend geled jong gemoed ";
+    // ... and loans, which stress the ending (protesteren, garanderen, debatteren)
+    const LOAN: &str = " test sist dat asfalt contrast debat debut decret disput amput ecut epat essay expand fecund fest fing formatt fund fung garand halt halv innov renov promov konvooi lut mank marchand pirat portrett programm prolong rang relat repet result rok scand schak sond spend torped tutoy complet command correspond crem conced acced barricad bivakk blasfem budgett charg constat bombard deklar notit dicteer rapport ment sent port ct pt ";
+    let ends = |l: &str| l.split_whitespace().filter(|r| before.ends_with(r) && (r.chars().count() > 2 || before == *r || matches!(*r, "ct" | "pt"))).map(|r| r.len()).max();
+    match (ends(NATIVE), ends(LOAN)) {
+        (Some(a), Some(b)) => return a >= b,
+        (Some(_), None) => return true,
+        (None, Some(_)) => return false,
+        _ => {}
+    }
     let t = eren_table();
     let key: String = before.chars().rev().take(2).collect::<Vec<_>>().into_iter().rev().collect();
     if let Some(&(s, e)) = t.get(key.as_str()) {
@@ -398,6 +409,18 @@ fn reform_sch(w: &str) -> String {
                 i += 3;
                 continue;
             }
+        }
+        // the Greek -soof, -somen keep a voiceless s: filosoof, filosofie, chromosoom
+        if i > 0 && c[i] == 's' && ["oof", "ofi", "ofe", "oom", "ome"].iter().any(|r| rest[1..].starts_with(r)) && ["filo", "chromo", "ribo", "lyso", "theo"].iter().any(|b| out.ends_with(b)) {
+            out.push('ç');
+            i += 1;
+            continue;
+        }
+        // academie, pandemie, epidemie
+        if rest.starts_with("demi") && ["pan", "epi", "aca", "aka", "en", "ende"].contains(&out.as_str()) {
+            out.push_str("dee");
+            i += 2;
+            continue;
         }
         out.push(c[i]);
         i += 1;
@@ -1204,7 +1227,8 @@ fn parts(w: &str, depth: usize) -> String {
             let head = match (*p, rem.chars().next().unwrap_or('#')) {
                 ("terug", _) => "tərˈɵx".to_string(),
                 ("mis", 'd') => "mˈɪz".to_string(),
-                ("af", 'd') => "ˈɑv".to_string(),
+                // afdeling with v, else f: afdalen, afdrukken (Wiktionary 32 f, 8 v)
+                ("af", 'd') if rem.starts_with("deling") => "ˈɑv".to_string(),
                 ("aan", 'k') => "ˈaːŋ".to_string(),
                 ("in", 'k') => "ˈɪŋ".to_string(),
                 ("on", 'k') => "ˈɔŋ".to_string(),
@@ -1439,6 +1463,7 @@ const STRESS_SUFFIX: &[(&str, usize)] = &[
     ("ieven", 2), ("ieve", 2), ("ief", 1), ("eerden", 2), ("eerde", 2), ("eerd", 1), ("eert", 1),
     // Romance -es (proces, adres, succes) and the stressed feminine -es (prinses, lerares), with the plural -essen
     ("essen", 2), ("es", 1),
+    ("çoof", 1), ("çofen", 2), ("çoom", 1), ("çomen", 2),
 ];
 
 /// Nouns in -rie with the stress on the vowel before it (serie, historie), without the -ie; the others have it on the ending (galerie, theorie).

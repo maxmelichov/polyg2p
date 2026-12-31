@@ -149,7 +149,7 @@ impl German {
         let p = self.open_parts(w);
         // blubb
         let p = p.strip_suffix("pp").map(|b| format!("{b}p")).unwrap_or(p);
-        if self.open.l2s.is_none() { p } else { numbers_and_south(&w.to_lowercase(), voiceless(&p)) }
+        if self.open.l2s.is_none() { p } else { linking_s(&w.to_lowercase(), numbers_and_south(&w.to_lowercase(), voiceless(&p))) }
     }
 
     fn open_parts(&self, w: &str) -> String {
@@ -682,6 +682,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("aktuell", "aktuˈɛl"),
     ("aktuelle", "aktuˈɛlə"),
     ("aktuellen", "aktuˈɛlən"),
+    ("alchemie", "alçeːmˈiː"),
     ("alexander", "alɛksˈandɜ"),
     ("alkohol", "ˈalkohoːl"),
     ("allein", "alˈaɪn"),
@@ -699,6 +700,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("anders", "ˈandɜs"),
     ("andreas", "andɾˈeːas"),
     ("angebot", "ˈanɡəboːt"),
+    ("annemarie", "anəmarˈiː"),
     ("antwort", "ˈantvɔɾt"),
     ("antworten", "ˈantvɔɾtən"),
     ("app", "ˈɛp"),
@@ -714,6 +716,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("aufgrund", "aʊfɡɾˈʊnt"),
     ("august", "aʊɡˈʊst"),
     ("australien", "aʊstɾˈɑːljən"),
+    ("ausweg", "ˈaʊsveːk"),
     ("auto", "ˈaʊtoː"),
     ("autor", "ˈaʊtoːɾ"),
     ("autos", "ˈaʊtoːs"),
@@ -838,6 +841,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("ehrlich", "ˈeːɾlɪç"),
     ("einfach", "ˈaɪnfax"),
     ("einmal", "ˈaɪnmɑːl"),
+    ("einweg", "ˈaɪnveːk"),
     ("einzelne", "ˈaɪntsəlnə"),
     ("einzelnen", "ˈaɪntsəlnən"),
     ("element", "eːləmˈɛnt"),
@@ -865,6 +869,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("erstes", "ˈeːɾstəs"),
     ("erstmal", "ˈeːɾstmɑːl"),
     ("erstmals", "ˈeːɾstmɑːls"),
+    ("ethnie", "ɛtnˈiː"),
     ("euro", "ˈɔøroː"),
     ("europa", "ɔørˈoːpa"),
     ("europäische", "ɔøroːpˈɛːɪʃə"),
@@ -1096,6 +1101,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("literatur", "lɪtəratˈuːɾ"),
     ("live", "lˈaɪf"),
     ("london", "lˈɔndɔn"),
+    ("lotterie", "lɔtərˈiː"),
     ("lust", "lˈʊst"),
     ("machst", "mˈaxst"),
     ("magier", "mˈɑːɡjɜ"),
@@ -1105,6 +1111,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("managerin", "mˈɛnɪʤərɪn"),
     ("manchmal", "mˈançmɑːl"),
     ("maria", "marˈiːa"),
+    ("marie", "marˈiː"),
     ("marketing", "mˈaɾkətɪŋ"),
     ("martin", "mˈaɾtiːn"),
     ("material", "mateːrjˈɑːl"),
@@ -1113,6 +1120,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("meer", "mˈeːɾ"),
     ("mehr", "mˈeːɾ"),
     ("mehrheit", "mˈeːɾhaɪt"),
+    ("mehrweg", "mˈeːɾveːk"),
+    ("melanie", "mˈɛlaniː"),
     ("michael", "mˈɪçaeːl"),
     ("milliarde", "mɪljˈaɾdə"),
     ("milliarden", "mɪljˈaɾdən"),
@@ -1158,6 +1167,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("nachrichten", "nˈɑːxrɪçtən"),
     ("nachttisch", "nˈaxttˌɪʃ"),
     ("nahezu", "nˈɑːətsuː"),
+    ("natalie", "nˈatalˌiː"),
     ("natur", "natˈuːɾ"),
     ("natürlich", "natˈyːɾlɪç"),
     ("nazi", "nˈɑːtsiː"),
@@ -1238,6 +1248,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("schlussendlich", "ʃlˈʊsəntlɪç"),
     ("schweiz", "ʃvˈaɪts"),
     ("sehr", "zˈeːɾ"),
+    ("selfie", "sˈɛlfiː"),
+    ("selfies", "sˈɛlfiːs"),
     ("september", "zɛptˈɛmbɜ"),
     ("serie", "zˈeːrɪə"),
     ("service", "sˈœɾvɪs"),
@@ -1316,6 +1328,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("türkei", "tʏɾkˈaɪ"),
     ("uhr", "ˈuːɾ"),
     ("umgebung", "ʊmɡˈeːbʊŋ"),
+    ("umweg", "ˈʊmveːk"),
     ("unbedingt", "ˈʊnbədɪŋt"),
     ("unfall", "ˈʊnfal"),
     ("ungefähr", "ˈʊnɡəfɛːɾ"),
@@ -1385,6 +1398,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("wow", "vˈaʊ"),
     ("youtube", "jˈuːtjuːp"),
     ("zeremonie", "tseːreːmoːnˈiː"),
+    ("zombie", "tsˈɔmbiː"),
+    ("zombies", "tsˈɔmbiːs"),
     ("zudem", "tsuːdˈeːm"),
     ("zuerst", "tsuːˈeːɾst"),
     ("zufolge", "tsuːfˈɔlɡə"),
@@ -1426,6 +1441,37 @@ fn th_seam(before: &str, rest: &str) -> bool {
         && !first.ends_with("nacht")
         && !first.ends_with("mitt")
         && (first.ends_with("selbst") || first.char_indices().any(|(i, _)| part(&first[i..]) && (i == 0 || first[..i].chars().count() >= 3)))
+}
+
+/// The linking s before a second part that begins with a vowel is voiceless: Rechts|anwalt, Geburts|urkunde, Gehalts|erhöhung; not Wort|sinn,
+/// Zeit|soldat. Also the ordinals in -zigstel (ˈɪçstəl).
+fn linking_s(w: &str, p: String) -> String {
+    const SECOND: &[&str] = &[
+        "amt", "ämt", "anw", "anga", "angeb", "angel", "angr", "angst", "ansp", "anst", "anla", "anna", "antr", "anz", "arbeit", "archiv", "art", "arzt", "ärzt", "ärm", "akt", "alt", "abt", "abg", "abs", "abl", "abw", "abk",
+        "assess", "assist", "ausschu", "ausschü", "ausg", "ausr", "ausw", "ausb", "auff", "aufg", "aufs", "auft", "autor", "eid", "einh", "einr", "eink", "eing", "eint", "einf", "einb", "einw", "erh", "erf", "erg", "erklär", "erz", "erb", "erl",
+        "entsch", "entw", "empf", "elit", "ideal", "ideol", "industr", "inhab", "institut", "interess", "ober", "opfer", "ordn", "organ", "ort", "übung", "über", "uhr", "umg", "umw", "umst", "unf", "unt", "ungl", "unw", "urkund", "urt", "urs",
+    ];
+    let c: Vec<char> = w.chars().collect();
+    // the letters s that can be z: before a vowel, no ss
+    let at: Vec<usize> = (0..c.len()).filter(|&i| c[i] == 's' && c.get(i + 1).copied().is_some_and(is_v) && (i == 0 || c[i - 1] != 's')).collect();
+    let link = |i: usize| {
+        let rest: String = c[i + 1..].iter().collect();
+        i > 2 && !is_v(c[i - 1]) && SECOND.iter().any(|x| rest.starts_with(x)) && !["eide", "orte"].iter().any(|x| rest.starts_with(x))
+    };
+    let p = if w.contains("zigst") { p.replace("sɪkst", "sɪçst").replace("sˌɪkst", "sˌɪçst") } else { p };
+    if !at.iter().any(|&i| link(i)) || p.matches('z').count() != at.len() {
+        return p;
+    }
+    let mut k = 0;
+    p.chars()
+        .map(|x| {
+            if x != 'z' {
+                return x;
+            }
+            k += 1;
+            if link(at[k - 1]) { 's' } else { 'z' }
+        })
+        .collect()
 }
 
 const OVERRIDE: &[(&str, &str)] = &[
@@ -2828,6 +2874,15 @@ fn number_parts(lw: &str) -> Option<(String, &'static str)> {
 #[cfg(test)]
 mod tests {
     use super::rules;
+    #[test]
+    fn linking_s_is_voiceless() {
+        use super::linking_s;
+        assert_eq!(linking_s("rechtsanwalt", "rˈɛçtzanvˌalt".into()), "rˈɛçtsanvˌalt");
+        assert_eq!(linking_s("wortsinn", "vˈɔɾtzˌɪn".into()), "vˈɔɾtzˌɪn");
+        assert_eq!(linking_s("kunstseide", "kˈʊnstzˌaɪdə".into()), "kˈʊnstzˌaɪdə");
+        assert_eq!(linking_s("vierzigstel", "fˈɪɾtsˌɪkstəl".into()), "fˈɪɾtsˌɪçstəl");
+    }
+
     #[test]
     fn number_words_are_cut_as_the_digits_are() {
         for (w, e) in [

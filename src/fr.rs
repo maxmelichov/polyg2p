@@ -413,6 +413,10 @@ enum Stress {
 
 /// Phonemize one lower-case token (may contain apostrophes and hyphens).
 pub fn word(lw: &str) -> String {
+    // milliseconde, microsecondes: the second part as the word seconde
+    if let Some(a) = lw.strip_suffix('s').unwrap_or(lw).strip_suffix("seconde").filter(|a| a.chars().count() > 3 && a.ends_with(['a', 'i', 'o'])) {
+        return word(a).replace('ˈ', "") + "səɡˈɔ̃d";
+    }
     let w: String = lw.chars().filter(|c| c.is_alphabetic() || *c == '\'' || *c == '-' || *c == '’').map(|c| if c == '’' { '\'' } else { c }).collect();
     let w = w.trim_matches(|c| c == '\'' || c == '-').to_string();
     if !w.chars().any(|c| c.is_alphabetic()) {
