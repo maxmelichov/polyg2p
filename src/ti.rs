@@ -131,6 +131,25 @@ pub fn proclitic(w: &str) -> Option<&'static str> {
     PROCLITICS.iter().find(|(k, _)| *k == c).map(|(_, p)| *p)
 }
 
+/// The long letter of a grammatical word or an everyday noun. There is, have (ኣሎ, ኣለዎ ʔalːɐwo, ዘለዉ, የለን jɐlːɐn), the copula (እዩ ʔɨjːu), he, she, they (ንሱ nɨsːu), all (ኩሎም kulːom) and the nouns below, bare or after a proclitic.
+fn closed_class(l: &[char]) -> Option<usize> {
+    const WORDS: &[(&str, usize)] = &[
+        ("እዩ", 1), ("እያ", 1), ("እዮም", 1), ("እየን", 1), ("እየ", 1),
+        ("ንሱ", 1), ("ንሳ", 1), ("ንሶም", 1), ("ንሰን", 1), ("ኩሉ", 1), ("ኩላ", 1), ("ኩሎም", 1), ("ኩለን", 1), ("ኩሉም", 1), ("ሕዚ", 1), ("ሓቂ", 1), ("ደቂ", 1), ("ወዲ", 1), ("ዓዲ", 1), ("ልቢ", 1), ("ሕጊ", 1),
+        ("ሕጋዊ", 1), ("ክሲ", 1), ("ደገ", 1), ("መገዲ", 2), ("ጉዳይ", 1), ("ክልል", 1), ("ውሱን", 1), ("ውድድር", 2), ("ፍልልይ", 2), ("ምልክት", 2), ("ምልክታት", 2),
+    ];
+    let is = |w: &str, l: &[char]| w.chars().eq(l.iter().copied());
+    if l.len() >= 2 && matches!(l[0], 'ኣ' | 'ዘ' | 'ከ' | 'የ') && (matches!(l[1], 'ሎ' | 'ላ') && l.len() <= 3 || l[1] == 'ለ' && l.len() >= 3) {
+        let rest: String = l[2..].iter().collect();
+        if matches!(rest.as_str(), "" | "ን" | "ው" | "ዉ" | "ዋ" | "ዎ" | "ዎም" | "ወን" | "ኒ" | "ና" | "ካ" | "ኪ" | "ኩም" | "ክን" | "ኹ" | "ኻ" | "ኺ" | "ኹም" | "ኽን" | "ዎን" | "ዋን" | "ዉን" | "ምን") {
+            return Some(1);
+        }
+    }
+    let bare = WORDS.iter().find(|(w, _)| is(w, l)).map(|&(_, at)| at);
+    let after = || WORDS.iter().find(|(w, _)| l.len() > 2 && is(w, &l[1..])).map(|&(_, at)| at + 1);
+    bare.or_else(|| PROCLITICS.iter().any(|p| l.first() == Some(&p.0)).then(after).flatten())
+}
+
 /// The long consonants of a verb form ([`crate::eth_verbs`]); a guttural and a labialized letter are never long.
 fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -143,6 +162,9 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
         w.chars().eq(letters[skip..].iter().copied()).then_some(at + skip)
     });
     if let Some(at) = long {
+        return (0..letters.len()).map(|i| i == at).collect();
+    }
+    if let Some(at) = closed_class(letters) {
         return (0..letters.len()).map(|i| i == at).collect();
     }
     let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_default();
@@ -410,4 +432,14 @@ pub fn symbol(c: char) -> Option<&'static str> {
 /// Sentence pass: Amharic's (a mark never stands alone).
 pub fn join(outs: &mut Vec<Out>) {
     am::join(outs);
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn long_consonants_of_grammatical_words() {
+        for (w, p) in [("ኣለዎ", "ʔalːɐwo"), ("ዘሎ", "zɐlːo"), ("የለን", "jɐlːɐn"), ("እዩ", "ʔɨjːu"), ("ንሱ", "nɨsːu"), ("ኩሎም", "kulːom"), ("ምልክት", "mɨlɨkːɨt"), ("እቲ", "ʔɨti"), ("ሰላም", "sɐlam")] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
+    }
 }

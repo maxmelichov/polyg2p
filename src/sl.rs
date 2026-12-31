@@ -404,6 +404,8 @@ fn render(c: &[char], clitic: bool, at: Option<usize>) -> String {
             'š' => ("ʃ", K::Obs, 1),
             't' => ("t", K::Obs, 1),
             // before the ə of a syllabic r it stands before a vowel: vrh ʋˈərx, vrt, čvrst
+            // before j it is not the glide: zdravje, divji, deževje (all 14 such words of the reference)
+            'v' if nx == Some('j') => ("ʋ", K::Son, 1),
             'v' => if nx.is_none() || cons_next && !syllabic_r(c, i + 1) { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
             'z' => ("z", K::Obs, 1),
             'ž' => ("ʒ", K::Obs, 1),

@@ -32,10 +32,12 @@ fn perfect_forms_of_a_known_root_get_the_long_second_radical() {
     let want = vec![false, true, false]; // ሰ በ ረ: long በ
     assert_eq!(long_flags(&g, "ሰበረ"), want);
     // person endings of the last radical, a prefix chain and a clitic keep the mark
-    for w in ["ሰበረች", "ሰበሩ", "ሰበርኩ", "በሰበረ"] {
+    for w in ["ሰበሩ", "ሰበርኩ", "በሰበረ"] {
         let f = long_flags(&g, w);
         assert_eq!(f.iter().filter(|&&x| x).count(), 1, "{w}");
     }
+    // she broke: səbːərəʧː
+    assert_eq!(long_flags(&g, "ሰበረች"), vec![false, true, false, true]);
     assert_eq!(long_flags(&g, "ሰበረና")[1], true);
     // passive perfect marks the second radical of the stem (ተ ሰ በ ረ: letter 2)
     assert_eq!(long_flags(&g, "ተሰበረ"), vec![false, false, true, false]);

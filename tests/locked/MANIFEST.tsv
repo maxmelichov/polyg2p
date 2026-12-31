@@ -131,3 +131,5 @@ e383f8543ffa064649fcb5755cbf3c511548cee79e84c8ab6142dd5d09a683e0	tests/left_alon
 80f543416ca722341d0260e9d85175ea85ada6d6bf1f268c6e435417226930bd	tests/left_alone.tsv	unit	2026-12-25	Norwegian English, weekdays, French loans
 67e631983a91f5a1bcf391ff6c7a882787ceaf3eb54b030eee5be6d402f57455	tests/left_alone.tsv	unit	2026-12-25	Malay final a
 49d880c2b7b03ba92ab0e45deb39aaf0f5f130fed471a3210f7df14a137093b6	tests/left_alone.tsv	unit	2026-12-25	names, Dutch loans, Hungarian -t, English names (2026-12-30)
+0a831d2cbc7937815b2f5bf22289c719c22c998d6c51e4917e1c56ac31208793	tests/am_cases.tsv	unit	2026-12-31	am rule pins; 37 rows updated: long consonants of the plural, ordinals, relative and everyday words (src/am.rs regular, everyday)
+713af0b2d2e3c9d3071abf2fa50324ceef22a3eaaf6727fc12d89a0a5c7a7357	tests/ti_cases.tsv	unit	2026-12-31	ti rule pins; two rows updated: the long l of there is, have (ዘለዎ, ኣለኻ)

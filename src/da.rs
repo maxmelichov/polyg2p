@@ -880,6 +880,28 @@ fn full(w: &str) -> String {
         "lovs" => return "lˈɒws".into(),
         // said ve-se (Wiktionary), though the letter is dobbelt-ve
         "wc" => return "vˌesˈe".into(),
+        // loans the lexicon gives a Danish spelling reading or none, and short forms said as the word
+        "smiley" => return "smˈɑjli".into(),
+        "smileys" => return "smˈɑjlis".into(),
+        "facebook" => return "fˈɛjsbuɡ".into(),
+        "facebooks" => return "fˈɛjsbuɡs".into(),
+        "browser" => return "bʁˈɑwsɐ".into(),
+        "browseren" => return "bʁˈɑwsɐən".into(),
+        "gamer" => return "ɡˈɛjmɐ".into(),
+        "gamere" => return "ɡˈɛjmɐə".into(),
+        "eagle" => return "ˈiːɡəl".into(),
+        "league" => return "lˈiːɡ".into(),
+        "blues" => return "blˈuːs".into(),
+        "usa" => return "uɛsˈaːˀ".into(),
+        "kr" => return "kʁˈoːnɐ".into(),
+        "mr" => return "mˈisdɐ".into(),
+        "stk" => return "sdˈøɡɐ".into(),
+        "evt" => return "evəntuˈɛlˀd".into(),
+        // the old mile, not the English word
+        "mile" => return "mˈiːlə".into(),
+        "blinke" => return "blˈeŋɡə".into(),
+        "blinker" => return "blˈeŋɡɐ".into(),
+        "blinkede" => return "blˈeŋɡəðə".into(),
         _ => {}
     }
     if let Some(p) = lookup(&plain) {
