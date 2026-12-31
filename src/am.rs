@@ -517,7 +517,7 @@ fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool], at_stem: bool,
     contact && match c2.0 {
         "n" | "m" | "ɲ" | "w" => true, // ሳምንታት samɨntat, አፍንጫ afɨntʃʼa, አግኝቶ aɡɨɲto, ህልውና hɨlɨwna
         "s" | "ʃ" | "tʃʼ" | "dʒ" => c3.0 == "t", // ንግሥቶች nɨɡɨstotʃ, አክስቴ akɨste like አክስት akɨst
-        // እግርጌ ɨɡɨrɡe, ባህርዳር bahɨrdar, but ግብርና ɡɨbrɨna, ትውልዱ tɨwlɨdu
+        // እግርጌ ɨɡɨrɡe, ባህርዳር bahɨrdar, but ግብርና ɡɨbrɨnːa, ትውልዱ tɨwlɨdu
         "r" | "l" => {
             (matches!(c1.0, "h" | "w") || matches!(prev, "ɨ" | "i") || matches!(c3.0, "w" | "j"))
                 && c3.0 != "h"
@@ -581,7 +581,7 @@ fn everyday(w: &str) -> Option<Vec<bool>> {
         ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
     let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
-    const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነት ነቱ ዋ ዋን ዬ";
+    const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነ፟ት ነ፟ቱ ዋ ዋን ዬ";
     // a preposition, and an ending behind a word of three letters or more (ከውሳኔው, የሁለተኛው)
     ["", "የ", "በ", "ለ", "ከ", "እንደ", "ስለ"].iter().find_map(|p| {
         let rest = w.strip_prefix(p)?;
@@ -631,6 +631,24 @@ fn regular(l: &[char]) -> Vec<usize> {
     let plural = if n >= 3 && matches!(l[n - 1], 'ም' | 'ና' | 'ን') && l[n - 2] == 'ች' { n - 2 } else { n - 1 };
     if plural >= 2 && l[plural] == 'ች' && order(l[plural - 1]) == "o" {
         long.push(plural);
+    }
+    // "and", and nouns in -ና behind a consonant: ሰላምና səlamɨnːa, ትምህርትና, ብልፅግና, ሙስና; ፖለቲካዊና, ኢትዮጵያና
+    if n >= 3 && l[n - 1] == 'ና' && (order(l[n - 2]).is_empty() || l[n - 2] == 'ዊ' || l[n - 2] == 'ያ' && n >= 5) {
+        const SHORT: [&str; 7] = ["አምና", "ደህና", "ደሕና", "ጀግና", "ኩሽና", "ቻይና", "ሳውና"];
+        let w: String = l.iter().collect();
+        if !SHORT.iter().any(|s| w.ends_with(s)) {
+            long.push(n - 1);
+        }
+    }
+    // -(ɨ)nːət makes abstract nouns (FSI Amharic Basic Course, unit 26): መሪነት mərinːət, አንድነት andɨnːət; not in words of a root with n
+    let w: String = l.iter().collect();
+    if let Some(b) = ["", "ን", "ም", "ና", "ንም", "ንና"].iter().find_map(|e| w.strip_suffix(e).filter(|b| b.ends_with("ነት"))).or_else(|| ["ነቱ", "ነቱን", "ነቷ", "ነታቸው", "ነታቸውን", "ነታችን", "ነታችንን"].iter().find(|e| w.ends_with(**e)).map(|_| w.as_str())) {
+        const ROOTS: [&str; 13] = ["ፍጥነት", "እምነት", "እውነት", "አይነት", "ዓይነት", "ሁነት", "ኩነት", "ገነት", "ጭነት", "ክህነት", "ብክነት", "ሆነት", "ኮነት"];
+        let at = b.chars().rev().position(|c| c == 'ነ').map_or(0, |k| b.chars().count() - 1 - k);
+        let root: String = l[..at].iter().collect::<String>() + "ነት";
+        if at >= 2 && !ROOTS.iter().any(|r| root.ends_with(r)) {
+            long.push(at);
+        }
     }
     // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their: -ቸው -aʧːəw, and them after a verb (ነገርኳቸው nä́ggärhw-áččäw,
     // Voigt 2019, Aethiopica 22, on stress in Amharic)

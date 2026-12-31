@@ -5,7 +5,7 @@ use polyg2p::{G2p, Lang, am};
 fn no_table_is_the_plain_reading() {
     let plain = G2p::new(None);
     let empty = G2p::new(None).with_amharic(am::Gem::from_table(None));
-    for s in ["ምሽት አምስት ሀብታምነት።", "ሰላም ነው! እንዴት ነህ?"] {
+    for s in ["ምሽት አምስት ከተማ።", "ሰላም ነው! እንዴት ነህ?"] {
         assert_eq!(plain.phonemize(s, Lang::Am), empty.phonemize(s, Lang::Am));
         assert!(!plain.phonemize(s, Lang::Am).contains('ː'));
     }
