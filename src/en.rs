@@ -501,7 +501,8 @@ impl English {
             "barack" => return Some("bəɹˈɑːk"),
             _ => {}
         }
-        self.lex.as_ref()?.get(w).or_else(|| crate::en_medicine::printed(w))
+        self.lex.as_ref()?;
+        crate::en_small::word(w).or_else(|| self.lex.as_ref()?.get(w)).or_else(|| crate::en_medicine::printed(w))
     }
 
     fn spell(&self, w: &str) -> String {
@@ -859,6 +860,13 @@ impl English {
                 return format!("{p}{}", s_ending(&p));
             }
             return self.spell(&l);
+        }
+        // gpa, hdmi; dont, shouldnt
+        if crate::en_small::lettered(w) {
+            return self.spell(w);
+        }
+        if let Some(full) = crate::en_small::apostrophe(w) {
+            return self.word(full, _prev);
         }
         // names the lexicon and the letter rules miss
         match w {

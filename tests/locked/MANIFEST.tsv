@@ -143,3 +143,4 @@ c2ab40a8ff8280630461f58bda334c54800e2395d708a351e30ba95e15ccfcb0	tests/en_accent
 c0b6f117c78f81a303637e6bee12c36e5b9fd0dc8dbc774c3d2266bbd9c43692	tests/left_alone.tsv	unit	2026-12-31	one German row: Shirts with œ (Duden)
 431e665deb5d267bc30886c0b9bd8efebc47132e0845815c0561dcee46c001c9	tests/left_alone.tsv	unit	2026-12-31	two rows with English words: Big Brother in French, reality show in Polish
 2e7095b1be06623413703c8829660be5274d8994a12692f2c0f8acc2ede74dcc	tests/left_alone.tsv	unit	2026-12-31	one German row: GEMA has a long first e
+dbffbb5bbca04ecd2613c0d9013562864aa6d62b6da8e8a22a628c5c92cf269d	tests/left_alone.tsv	unit	2026-12-31	one row: café with æ

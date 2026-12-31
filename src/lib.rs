@@ -26,6 +26,7 @@ pub mod polyphone;
 mod cursor;
 mod per;
 mod english_in;
+mod en_small;
 mod money_once;
 mod prices;
 mod regnal;
