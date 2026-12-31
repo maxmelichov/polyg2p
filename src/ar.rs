@@ -1305,7 +1305,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|&d| d == Dialect::Moroccan).and_then(|_| moroccan_present(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(w, &skeleton, d)) {
         return p;
     }
     if let Some(p) = Some(d).filter(|d| matches!(d, Dialect::Tunisian | Dialect::Libyan) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
@@ -1580,8 +1580,9 @@ fn verb_table() -> &'static HashMap<&'static str, [&'static str; 3]> {
 }
 
 /// The past with -ti, -na, -tu (ruħti, katabna, ʃribtu; Egypt ʃiribtu; Iraq and the Gulf ʃifti; Morocco ʃəfti, ktəbti), and "they"
-/// of the hollow verbs (ʃāfu). The bare -t is "I", "you" or "she" and stays with the tagger.
-fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+/// of the hollow verbs (ʃāfu). The bare -t is "I" and "you" (ʃiribt) or "she" (ʃirbit): the tagger's mark on the letter before it
+/// tells which.
+fn colloquial_past(w: &str, skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     // verbs with i in the past; the others of three consonants have a
     const I: &[&str] = &["شرب", "عرف", "فهم", "سمع", "نزل", "رجع", "لبس", "ركب", "ضحك", "كره", "طلع", "قدر"];
     const A: &[&str] = &["كتب", "دخل", "خرج", "فتح", "قعد", "غسل", "طبخ", "شكر", "سأل", "سال"];
@@ -1607,6 +1608,22 @@ fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     }
     let eg = d.region() == Region::Eg;
     let west = matches!(d, Dialect::Moroccan | Dialect::Algerian);
+    if let Some(s) = skeleton.strip_suffix('ت').filter(|_| eg || d.region() == Region::Lev) {
+        let v = if I.contains(&s) || s == "عمل" && !eg { "i" } else if A.contains(&s) || matches!(s, "عمل" | "اكل" | "اخد") { "a" } else { return None };
+        let l: Vec<char> = s.chars().collect();
+        let c = |k: usize| if l[k] == 'ا' { Some(String::new()) } else { sound(l[k]) };
+        let marks: Vec<char> = w.chars().rev().skip_while(|c| is_mark(*c)).skip(1).take_while(|c| is_mark(*c)).collect();
+        let she = marks.contains(&FATHA) || marks.contains(&KASRA);
+        let e = if d == Dialect::Jordanian { "a" } else if eg { "i" } else { "e" };
+        let form: Vec<&str> = match (she, v) {
+            (false, "i") if !eg => vec!["0", "1", "i", "2", "t"],
+            (false, _) => vec!["0", v, "1", v, "2", "t"],
+            (true, "i") => vec!["0", "i", "1", "2", e, "t"],
+            (true, _) => vec!["0", "a", "1", "a", "2", e, "t"],
+        };
+        let out: Option<Vec<String>> = form.into_iter().map(|x| x.parse::<usize>().map_or(Some(x.to_string()), c)).collect();
+        return out.map(|o| o.into_iter().filter(|x| !x.is_empty()).collect());
+    }
     let (s, end) = [("توا", ["t", "u"]), ("تو", ["t", "u"]), ("تي", ["t", "i"]), ("نا", ["n", "a"])].into_iter().find_map(|(e, p)| skeleton.strip_suffix(e).map(|s| (s, p)))?;
     let l: Vec<char> = s.chars().collect();
     let mut out: Vec<String> = Vec::new();
@@ -1692,7 +1709,7 @@ fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     }
     let r = Reflex::new(d, skeleton);
     // Sanaa, the Hijaz, Najd and Muscat: jiguːl, tiʃuːf
-    let vowel = ((d.region() == Region::Ye || matches!(d, Dialect::Hijazi | Dialect::Najdi | Dialect::Omani)) && person != "a").then_some("i");
+    let vowel = ((d.region() == Region::Ye || matches!(d, Dialect::Hijazi | Dialect::Najdi | Dialect::Omani | Dialect::Bedouin)) && person != "a").then_some("i");
     Some(std::iter::once(person).chain(vowel).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
         "ق" => r.qaf,
         "ج" => r.jim,

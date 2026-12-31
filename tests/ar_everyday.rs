@@ -66,3 +66,9 @@ fn typed_without_the_hamza() {
         }
     }
 }
+
+#[test]
+fn i_drank_and_she_drank() {
+    check(Lang::ArEg, &[("شَرِبْت", "ʃiribt"), ("شَرِبَت", "ʃirbit"), ("كَتَبَت", "katabit")]);
+    check(Lang::ArLb, &[("شَرِبْت", "ʃribt"), ("شَرِبَت", "ʃirbet")]);
+}

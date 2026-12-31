@@ -295,12 +295,6 @@
 شفنا	LEV,EG,ar-hijz	ʃ u f n a
 شفنا	GULF,IQ	ʃ i f n a
 حكيت	LEV	ħ a k eː t
-فهمت	LEV	f h i m t
-فهمت	EG	f i h i m t
-عرفت	LEV	ʕ r i f t
-عرفت	EG	ʕ i r i f t
-عملت	LEV	ʕ m i l t
-عملت	EG	ʕ a m a l t
 بعرف	LEV	b a ʕ r i f
 بحب	LEV,EG	b a ħ i b b
 باكل	LEV,EG	b aː k u l
@@ -355,11 +349,7 @@
 جيت	EG	ج eː t
 خدت	EG	x a d t
 كلت	EG	k a l t
-شربت	EG	ʃ i r i b t
-شربت	LEV	ʃ r i b t
 عملتوا	EG	ʕ a m a l t u
-سمعت	EG	s i m i ʕ t
-سمعت	LEV	s m i ʕ t
 هناك	GULF	h n aː k
 هني	GULF	h n iː
 جبن	GULF	ج i b i n
@@ -1042,3 +1032,51 @@
 ظفر	ar-hijz	dˤ i f i r
 ثانية	ar-hijz	t aː n j a
 جنب	ar-hijz	ج a m b
+# Bedouin and Bahraini
+مين	ar-bdw	m iː n
+قديش	ar-bdw	ɡ a d d eː ʃ
+هو	ar-bdw	h u w w a
+هي	ar-bdw	h i j j a
+حنا	ar-bdw	ħ i n n a
+هن	ar-bdw	h i n n a
+قدام	ar-bdw	ɡ i d d aː m
+احدعش	ar-bdw	i ħ d a ʕ a ʃ
+اربعطعش	ar-bdw	a r b a ʕ tˤ a ʕ a ʃ
+خمسطعش	ar-bdw	x a m a s tˤ a ʕ a ʃ
+الجمعة	ar-bdw	a l ج u m ʕ a
+رحت	ar-bdw	r u ħ t
+رحنا	ar-bdw	r u ħ n a
+اخذ	ar-bdw	a x a ð
+شرب	ar-bdw	ʃ i r i b
+ضرب	ar-bdw	ðˤ a r a b
+يجي	ar-bdw	j i ج i
+تجي	ar-bdw	t i ج i
+رجال	ar-bdw	r i ج ج aː l
+رجل	ar-bdw	r i ج i l
+رز	ar-bdw	r u z z
+شباك	ar-bdw	ʃ i b b aː k
+كتف	ar-bdw	k i t i f
+عظم	ar-bdw	ʕ a ðˤ i m
+جدي	ar-bdw	ج i d d i
+جم	GULF	tʃ a m
+شحقه	ar-bh	ʃ ħ a ɡ ɡ a
+ثنتعش	ar-bh	θ i n a ʕ a ʃ
+اربعتعش	ar-bh	a r b a ʕ t a ʕ a ʃ
+خمستعش	ar-bh	x a m i s t a ʕ a ʃ
+ثمنتعش	ar-bh	θ a m a n t a ʕ a ʃ
+تسعتعش	ar-bh	t i s a ʕ t a ʕ a ʃ
+اليمعة	GULF	i l j u m ʕ a
+ييي	GULF	j i j i
+كلا	GULF	k a l a
+سويت	GULF	s a w w eː t
+خذيت	GULF	x a ð eː t
+كليت	GULF	k a l eː t
+شريت	GULF	ʃ a r eː t
+ريلي	GULF	r eː l i
+مرتي	GULF	m a r t i
+سجين	GULF	s i tʃ tʃ iː n
+حلج	GULF	ħ a l ج
+سمج	GULF	s i m a tʃ
+شكر	GULF	ʃ a k a r
+ويه	GULF	w eː h
+صبع	GULF	sˤ i b i ʕ
