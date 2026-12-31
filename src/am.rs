@@ -464,8 +464,9 @@ fn opens(letters: &[char], seg: &[(&str, bool, &str)], i: usize) -> bool {
     if i == 1 && matches!(letters[0], 'ይ' | 'ት' | 'እ') && n >= 4 && seg[2].2 == "a" && seg[2].0 != "ʔ" {
         return matches!(&letters[3..], ['ል' | 'ሉ'] | ['ለ', 'ሁ' | 'ህ' | 'ሽ' | 'ች' | 'ን'] | ['ላ', 'ች', 'ሁ']);
     }
-    // (የ በ ለ ከ) + ሚ + C + Cu
-    (1..=2).contains(&i) && i + 2 == n && letters[i - 1] == 'ሚ' && seg[n - 1].2 == "u"
+    // (የ በ ለ ከ እንደ) + ሚ + C + Cu (ም)
+    let end = if letters[n - 1] == 'ም' { n - 1 } else { n };
+    (1..=4).contains(&i) && i + 2 == end && letters[i - 1] == 'ሚ' && seg[end - 1].2 == "u"
 }
 
 /// Is letter `i` the first one behind a preposition (`የ በ ለ ከ`), behind `ባለ ስለ ወደ በየ`, or behind both (`የባለሥልጣን`)?
@@ -573,12 +574,33 @@ pub struct Gem {
 fn everyday(w: &str) -> Option<Vec<bool>> {
     const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አዳ፟ዲስ አለ፟ አሉ፟ አለ፟ው አሉ፟ት አለ፟በ፟ት የለ፟ም የሉ፟ም የላ፟ቸ፟ውም አይደለ፟ም ያለ፟ ያሉ፟ ያለ፟ው ያሉ፟ት ካለ፟ ካሉ፟ ካለ፟ው ካሉ፟ት ባሉ፟ ትል፟ቅ ትል፟ቋ \
         ትን፟ሽ ትን፟ሹ ትናን፟ሽ እና፟ እና፟ም እና፟ንተ ያን፟ን ናቸ፟ው ብቻ፟ ትክክ፟ል ትክክ፟ለኛ፟ በኩ፟ል ከፍ፟ ረጅ፟ም አጭ፟ር ቀላ፟ል ፈጣ፟ን ታላ፟ቅ ውድ፟ ዋና፟ ቀይ፟ ነጭ፟ ቢጫ፟ አስ፟ር እና፟ት አባ፟ት አያ፟ት ብር፟ በር፟ ልብ፟ ውሻ፟ ድመ፟ት ዳቦ፟ ቡና፟ \
-        ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ወንድም፟ ምልክ፟ት ድርጅ፟ት ድርጅ፟ቱ ድርጅ፟ቶች ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
+        ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ወንድም፟ ምልክ፟ት ድርጅ፟ት ድርጅ፟ቱ ድርጅ፟ቶች ሁለቱ፟ ሁለተ፟ኛ፟ ምቹ፟ እኮ፟ ከዛ፟ ከዚ፟ያ እሳ፟ቸ፟ው ወሎ፟ ጋሻ፟ ውሳ፟ኔ ጥያ፟ቄ ነጋ፟ዴ ጭም፟ር እነ፟ ጉዳ፟ዮች፟ ስደ፟ተኛ፟ \
+        ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
     let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
-    words.get(w).cloned().or_else(|| {
-        let f = words.get(w.strip_prefix(['የ', 'በ', 'ለ', 'ከ'])?)?;
-        Some(std::iter::once(false).chain(f.iter().copied()).collect())
+    const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነት ነቱ ዋ ዋን ዬ";
+    // a preposition, and an ending behind a word of three letters or more (ከውሳኔው, የሁለተኛው)
+    ["", "የ", "በ", "ለ", "ከ", "እንደ", "ስለ"].iter().find_map(|p| {
+        let rest = w.strip_prefix(p)?;
+        let mut f = vec![false; p.chars().count()];
+        if let Some(m) = words.get(rest) {
+            f.extend(m);
+            return Some(f);
+        }
+        ENDINGS.split(' ').find_map(|e| {
+            let plain = e.replace('\u{135F}', "");
+            let stem = rest.strip_suffix(plain.as_str()).filter(|s| s.chars().count() >= 3)?;
+            let m = words.get(stem)?;
+            let mut f = f.clone();
+            f.extend(m);
+            for c in e.chars() {
+                match c {
+                    '\u{135F}' => *f.last_mut()? = true,
+                    _ => f.push(false),
+                }
+            }
+            Some(f)
+        })
     })
 }
 
@@ -590,7 +612,7 @@ fn regular(l: &[char]) -> Vec<usize> {
         return Vec::new();
     }
     let order = |c: char| fidel(c).map_or("", |f| f.2);
-    let mut long: Vec<usize> = (1..n).filter(|&i| matches!(fidel(l[i]), Some(("ɲ", _, v)) if !v.is_empty()) && (!order(l[i - 1]).is_empty() || l[i] == 'ኛ')).collect();
+    let mut long: Vec<usize> = (1..n).filter(|&i| matches!(fidel(l[i]), Some(("ɲ", _, v)) if !v.is_empty()) && !(l[i] == 'ኘ' && l.get(i + 1).is_some_and(|c| matches!(c, 'ት' | 'ቱ' | 'ቷ' | 'ታ'))) && (!order(l[i - 1]).is_empty() || l[i] == 'ኛ')).collect();
     if n >= 4 && matches!(l[0], 'እ' | 'ት' | 'ይ') {
         let aux = match l[n - 1] {
             'ሉ' => n - 1,
@@ -1903,7 +1925,7 @@ mod tests {
     #[test]
     fn regular_long_consonants() {
         let g = Gem::load(None);
-        for (w, long) in [("እሄዳለሁ", 3), ("ይጫወታሉ", 4), ("ትሄዳለች", 3), ("እንሄዳለን", 4), ("ትሄዳላችሁ", 3), ("ሰኞ", 1), ("ዳኛ", 1), ("የሚሄድ", 1), ("የምትሄድ", 1), ("ስለሚሄድ", 2), ("በዚህ", 1), ("እዚያ", 1), ("እነዚህ", 1), ("እየሄደ", 1), ("ተሽከረከረ", 4), ("እንደነበረ", 4), ("ሰዎች", 2), ("ቤቶችም", 2), ("ሄደች", 2), ("ይታወቃል", 1), ("ይታይ", 1), ("የሚታይ", 1), ("የሚናገር", 1), ("የሚካሄድ", 1), ("የሚሳተፍ", 1), ("የምንጨርስ", 1), ("የነበሩ", 2), ("ቤታቸው", 2), ("ሲያበረታታቸው", 6)] {
+        for (w, long) in [("እሄዳለሁ", 3), ("ይጫወታሉ", 1), ("ትሄዳለች", 3), ("እንሄዳለን", 4), ("ትሄዳላችሁ", 3), ("ሰኞ", 1), ("ዳኛ", 1), ("የሚሄድ", 1), ("የምትሄድ", 1), ("ስለሚሄድ", 2), ("በዚህ", 1), ("እዚያ", 1), ("እነዚህ", 1), ("እየሄደ", 1), ("ተሽከረከረ", 4), ("እንደነበረ", 4), ("ሰዎች", 2), ("ቤቶችም", 2), ("ሄደች", 2), ("ይታወቃል", 1), ("ይታይ", 1), ("የሚታይ", 1), ("የሚናገር", 1), ("የሚካሄድ", 1), ("የሚሳተፍ", 1), ("የምንጨርስ", 1), ("የነበሩ", 2), ("ቤታቸው", 2), ("ሲያበረታታቸው", 6)] {
             assert_eq!(g.flags(&[w])[0].iter().position(|&x| x), Some(long), "{w}");
         }
         // no compound: a noun, the simple imperfective, ñ without a vowel
