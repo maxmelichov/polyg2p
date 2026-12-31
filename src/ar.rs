@@ -1528,10 +1528,28 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
                 out[0] = "a".into();
             }
             break_final_cluster(&mut out);
+            if d == Dialect::Gulf {
+                gulf_raising(&mut out);
+            }
         }
         _ => {}
     }
     out
+}
+
+/// The first a of CaCa(C) is i on the Gulf coast (Holes, "Colloquial Arabic of the Gulf"; Johnstone 1967): simaʧ, liban, sima, miʃa; not next to a
+/// guttural or q (ʕasal, xaʃab, laħam), after w, nor before l, n, r and another a
+/// in a closed syllable (ðˤarab, ɡalam, balad; Al-Mozainy 1981), nor in mara.
+fn gulf_raising(out: &mut [String]) {
+    const DEEP: [&str; 7] = ["ʕ", "ħ", "h", "x", "ɣ", "q", "ʔ"];
+    if !matches!(out.len(), 4 | 5) || out[1] != "a" || out[3] != "a" || out.get(4).is_some_and(|x| is_vowel(x)) || [0, 2].iter().any(|&k| is_vowel(&out[k])) {
+        return;
+    }
+    // (biɣa, whose ɣ is no bar)
+    if DEEP.contains(&out[2].as_str()) && (out.len() == 5 || out[2] != "ɣ") || DEEP.contains(&out[0].as_str()) || matches!(out[0].as_str(), "w" | "j") || out.len() == 5 && matches!(out[2].as_str(), "l" | "n" | "r") || out.concat() == "mara" {
+        return;
+    }
+    out[1] = "i".into();
 }
 
 /// The Moroccan present: ka- and the person before the stem (Harrell 1962, "A Short Reference Grammar of Moroccan Arabic"): kənšūf,
