@@ -122,3 +122,8 @@ E table checked against Wiktionary: beri and perang have ə (they stood as e); m
 ## 2026-12-25: frequent words
 
 - `sy` and `sh` are `ʃ`, the sound of the language (espeak-ng writes `ç`), and only before a vowel (`system`, `jessy` have `s`). `dekat` ə, `tema` `metode` `mode` e, `keren` kərˈɛn.
+
+## 2026-12-31: e and ə
+
+58 more stems in the table of `src/id.rs`, and about 110 names spelled with c (`america` as `amerika`). WikiPron development score unchanged at 93.0%; on 261 frequent
+words with a hard `e`, 155 right after, 150 before. What is left is word by word: no spelling rule with a gain of five words was found, and a regression trained on an MIT word list did worse than the rules.

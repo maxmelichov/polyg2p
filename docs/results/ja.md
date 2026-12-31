@@ -105,3 +105,22 @@ Classes of Open JTalk that gave wrong forms, changed in `tools/ja_gen_tables.py`
 ## 2026-12-25: frequent words
 
 - っていう is `tte jɯː`; この間 konoaida, 明後日 asatte, 方 after あの the person `kata`; 被る is kabuɾu but for harm (損害を被る); 空く is aku of a seat, room or time.
+
+## 2026-12-31: accents of joined words
+
+`joined_accent` in `src/ja_njd.rs` places the accent of forms that Open JTalk's chain rules get wrong: negatives (なかった, なければ), volitionals, だった でした, なさい ください,
+ても ては, verb + auxiliary verb, への との, nouns in 者 車 会社 家 用 法 語 品 役, numbers with counters, 主義 and other second nouns; `move_accents` keeps the mark off ー ン ッ.
+`data/ja_accents.tsv` (1,774 words, `tools/ja_accents.py`) corrects single accents after UniDic 2.1.2 where ours is not among those it lists.
+Readings: 今 is イマ outside 今回 今年 and the like, 不足 after a noun is ブソク, 絵を描く is エヲカク.
+
+The same 2,019 JSUT development sentences as above. The rules were chosen on them, so these are not held-out figures; the test sentences were not scored.
+
+| | before | after |
+|---|---|---|
+| sentences with the label's morae | 1,506 | 1,515 |
+| nucleus correct, on phrases whose span matches | 84.4% | 89.2% |
+| mora H/L accuracy | 89.6% | 91.4% |
+| whole sentence exact | 16.1% | 23.2% |
+| accent phrase boundary F1 | 92.5% | 92.5% |
+
+Readings on the odd lines of the JVS kana benchmark: CER 0.87% before, 0.84% after.

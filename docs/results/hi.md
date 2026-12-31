@@ -9,7 +9,7 @@ schwa, nasalised vowels as vowel + U+0303.
 * Schwa deletion: word-final schwa dropped (kept after a final cluster ending in `y`, in `r` unless
   the first member is `r`, in `ñ`, in `-tva / -śva`, and in `ṣ/ś/n + nasal`; kept in `-iya`); medial
   schwa dropped left to right in VC_CV (one consonant, then a pronounced vowel), never in the first
-  syllable, never before a conjunct, never straight after a written conjunct (`धन्यवाद dʰənjəʋaːd`), never straight after a deleted schwa (`लोकसभा loksəbʰa`).
+  syllable, never before a conjunct, never straight after a written conjunct (`धन्यवाद dʰənjəʋaːd`), never straight after a deleted schwa (`लोकसभा loksəbʰa`), never before *-ति* (`प्रगति pɾəɡətɪ`, `राष्ट्रपति`); always before an independent अ or आ (`दरअसल dəɾəsəl`, `मेकअप`).
   The final-cluster table was read off the Wiktionary gold (e.g. `त्र` 121 keep / 4 drop, `स्त` 0 / 44).
 * `ं` before a stop is the homorganic nasal (palatal series and sibilants take dental `n`, `व` takes
   `m`, as the gold does); otherwise, and for `ँ`, the vowel is nasalised. Final `-əṃ` is `-əm`.
