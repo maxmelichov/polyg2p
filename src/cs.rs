@@ -543,6 +543,8 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'š' => segs.push(seg("ʃ")),
             'ž' => segs.push(seg("ʒ")),
             'ř' => segs.push(seg("r̝")),
+            // th, gh and rh of foreign words: Athény, lithium, ghetto, rhizosféra (not patnácthodinový, čtvrthrst)
+            'h' if (pv == 't' && !native_th(c, i)) || pv == 'g' && !c.starts_with(&['š', 'a', 'n']) || pv == 'r' && (i == 1 || c[..i].ends_with(&['c', 'i', 'r'])) => {}
             'h' => segs.push(seg("h")),
             'j' => segs.push(seg("j")),
             'g' => segs.push(seg("ɡ")),
@@ -553,8 +555,9 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'f' => segs.push(seg("f")),
             's' => {
                 // -ismus / -asmus and inflections: organizmus, sarkazmu
-                let ism = matches!(pv, 'i' | 'a') && nx == 'm' && nx2 == 'u' && at(i as isize + 3) == 's' && i + 4 == n;
-                segs.push(seg(if ism { "z" } else { "s" }));
+                let end: String = c[(i + 2).min(n)..].iter().collect();
+                let ism = nx == 'm' && (pv == 'i' && i > 2 && matches!(end.as_str(), "us" | "u" | "em" | "y" | "ů" | "ům" | "ech") || pv == 'a' && end == "us");
+                segs.push(seg(if ism || loan_z(c, i) { "z" } else { "s" }));
             }
             'z' => segs.push(seg("z")),
             'm' => segs.push(seg("m")),
@@ -589,6 +592,25 @@ fn segments(c: &[char]) -> Vec<Seg> {
     syllabics(&mut segs);
     assimilate(&mut segs);
     segs
+}
+
+/// The h of a Czech compound after t: patnácthodinový, šesthranný, čtvrthodina, kunsthistorie.
+fn native_th(c: &[char], i: usize) -> bool {
+    let rest: String = c[i..].iter().collect();
+    ["hod", "hran", "hrst", "hlav", "hist", "háč", "hekt", "hans"].iter().any(|s| rest.starts_with(s))
+}
+
+/// s written, z said, in words from Greek and Latin: Asie, afasie, Polynésie, fysika, isotop, dysprosium.
+fn loan_z(c: &[char], i: usize) -> bool {
+    let w: String = c.iter().collect();
+    let at: usize = c[..i].iter().map(|x| x.len_utf8()).sum();
+    ["^asie", "^asií", "^asij", "^asiat", "^asian", "asijsk", "eurasi", "andalusi", "afasi", "nésie", "nésii", "nésií", "nésij", "gnosie", "fysi", "^isotop", "^isomer", "^isomorf", "^isogl", "^isoton", "prosium", "ofensiv",
+     "plausib", "masochis", "misogyn", "kuriosit", "aneurysm", "tyrosin", "provisori", "celulos", "chromosom", "neuros", "versatil", "konsensus"]
+        .iter()
+        .any(|s| match s.strip_prefix('^') {
+            Some(p) => w.starts_with(p) && p.find('s') == Some(at),
+            None => w.match_indices(*s).any(|(p, m)| (p..p + m.len()).contains(&at) && c.get(i + 1).is_some_and(|&x| is_vowel_letter(x) || x == 'm') && i > 0 && is_vowel_letter(c[i - 1]) || *s == "konsensus" && p == 0 && at == 3 || *s == "versatil" && p + 3 == at),
+        })
 }
 
 /// Mark syllabic r/l (and final m) between consonants.

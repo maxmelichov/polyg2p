@@ -65,6 +65,9 @@ const LOAN: &[&str] = &[
     "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
     "kabinet", "klarinet", "bajonet", "sonet", "marionet", "^kornet", "planet", "palet", "tablet", "toalet", "balet", "etiket", "kvintet", "kvartet", "omelet", "kadet", "^apet", "sakrist", "salmonel", "^tunel", "^panel", "^kolonel",
     "mortadel", "^dezer", "^dek", "^debat", "^debut", "^demis", "^deriv", "^deton", "^destil", "^tenor", "^tenz",
+    "atičk", "^amnest", "^vestib", "^telúr", "^tiráž", "átor", "artikul", "artrit", "^deminut", "determin", "kultiv", "luterán", "substant", "^stípl", "^diva$", "^divy$", "^divu$", "^líd", "krokod", "orchid",
+    "diakon", "radiát", "^edit", "^preced", "aldehyd", "bidet", "^idey$", "^ideu$", "anekdot", "brunet", "negli", "neptún", "aristot", "heteron", "pederast", "presbyt",
+    "inzulín", "miliard", "epileps", "trolejb", "amplitúd", "adolesc", "komplic", "celiak", "leveller", "^spojler", "^lesb", "^helen", "^elen", "^alen", "^leopold", "jeruzal", "^dezider",
     "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet", "tetov", "^diana$", "^denis$", "^tibor", "^kristín", "^tréner", "^atlant", "^system", "^titán", "^únie$", "^nikel$",
 ];
 
@@ -108,7 +111,7 @@ fn is_voiced(p: &str) -> bool {
 }
 
 fn is_vowel_letter(c: char) -> bool {
-    matches!(c, 'a' | 'á' | 'ä' | 'e' | 'é' | 'i' | 'í' | 'o' | 'ó' | 'ô' | 'u' | 'ú' | 'y' | 'ý')
+    matches!(c, 'a' | 'á' | 'ä' | 'e' | 'é' | 'i' | 'í' | 'o' | 'ó' | 'ô' | 'u' | 'ú' | 'y' | 'ý' | 'ö' | 'ő' | 'ü' | 'ű')
 }
 
 fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
@@ -164,11 +167,11 @@ fn loan(w: &[char]) -> bool {
     }
     // native words with g: grúň, gazda, miagať
     let g = !["grún", "gazd", "gajd", "miag", "strig", "cengá"].iter().any(|x| s.contains(x));
-    if s.chars().any(|c| matches!(c, 'f' | 'x' | 'q' | 'w' | 'ó') || c == 'g' && g) || cia_loan(w) {
+    if s.chars().any(|c| matches!(c, 'f' | 'x' | 'q' | 'w' | 'ó' | 'ö' | 'ü') || c == 'g' && g) || cia_loan(w) {
         return true;
     }
     let anchored = format!("^{s}$");
-    if s.starts_with("podnik") {
+    if s.starts_with("podnik") || s.starts_with("dievčen") {
         return false;
     }
     if LOAN.iter().any(|m| anchored.contains(m)) || (anchored.contains("ektor") && !anchored.contains("iektor")) {
@@ -352,6 +355,9 @@ fn segments(c: &[char]) -> Vec<Seg> {
             '|' => {}
             'a' | 'á' => out.push(s(long("a", "aː", ch == 'á'), K::V)),
             'ä' => out.push(s("æ", K::V)),
+            // röntgen, Müller: e and i for speakers of Slovak
+            'ö' | 'ő' => out.push(s("e", K::V)),
+            'ü' | 'ű' => out.push(s("i", K::V)),
             'e' | 'é' => out.push(s(long("e", "eː", ch == 'é'), K::V)),
             'i' | 'í' | 'y' | 'ý' => {
                 let is_long = matches!(ch, 'í' | 'ý');
@@ -400,6 +406,8 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'ď' => out.push(s("ɟ", K::Obs)),
             'f' => out.push(s("f", K::Obs)),
             'g' => out.push(s("ɡ", K::Obs)),
+            // Tóth, Horváth, Végh, theta, ghetto
+            'h' if i > 0 && matches!(c[i - 1], 't' | 'g') => {}
             'h' => out.push(s("h", K::Obs)),
             'j' => out.push(s("j", K::Son)),
             'k' => out.push(s("k", K::Obs)),
@@ -456,6 +464,11 @@ fn segments(c: &[char]) -> Vec<Seg> {
             }
             'ť' => out.push(s("c", K::Obs)),
             'v' | 'w' => out.push(Seg { joint: v_after_joint(c, i), ..s("v", K::Obs) }),
+            // exil, existencia, exorcizmus
+            'x' if i > 0 && c[i - 1] == 'e' && (i == 1 || i == 3 && c.starts_with(&['n', 'e'])) && nx.is_some_and(is_vowel_letter) => {
+                out.push(s("ɡ", K::Obs));
+                out.push(s("z", K::Obs));
+            }
             'x' => {
                 out.push(s("k", K::Obs));
                 out.push(s("s", K::Obs));
