@@ -179,7 +179,7 @@ pub(crate) fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
 /// Elements that open a new word inside a compound or derivative: the schwa rules read what stands before them and
 /// the element itself as two words (एकीकरण eːkiːkəɾəɳ, गाँधीनगर ɡaːndʰiːnəɡəɾ, मूर्खपन muːɾkʰpən).
 const ELEMENTS: &[&str] = &[
-    "करण", "करणों", "जनक", "नगर", "पन", "हीन", "भूमि", "पात", "वचन", "क्रम", "पहिया", "चारी", "चारियों",
+    "करण", "करणों", "जनक", "नगर", "पन", "हीन", "भूमि", "पात", "वचन", "क्रम", "पहिया", "चारी", "चारियों", "गणित", "कार", "कारों",
 ];
 
 /// Unit index where the last element of a compound starts, if the word ends in one of [`ELEMENTS`] and enough stands before it.
@@ -299,7 +299,16 @@ fn schwas(u: &[U]) -> Vec<bool> {
         }
         // a schwa straight after a written conjunct stays: deleting it would leave a three-consonant coda
         // (धन्यवाद dʰənjəʋaːd, not dʰənjʋaːd)
-        if i >= 2 && u[i - 2] == U::Vir {
+        if i >= 2 && u[i - 2] == U::Vir && !matches!(u.get(i + 1), Some(U::V(0x05 | 0x06))) {
+            continue;
+        }
+        // a word that begins with अ or आ after another: दरअसल dəɾəsəl, उत्तरआधुनिक
+        if matches!(u.get(i + 1), Some(U::V(0x05 | 0x06))) {
+            keep[i] = false;
+            continue;
+        }
+        // the Sanskrit nouns in -ति keep it: प्रगति prəɡəti, सहमति, राष्ट्रपति (the verb forms have a long ती: करती kərti)
+        if matches!(u[i + 1], U::C { off: 0x24, .. }) && u.get(i + 2) == Some(&U::V(0x13F)) {
             continue;
         }
         // VC_CV: exactly one consonant, then a pronounced vowel (a conjunct after it keeps the schwa:
