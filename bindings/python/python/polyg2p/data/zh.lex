@@ -142529,7 +142529,6 @@ zuo5	咗
 上	shang5 shang4
 下	xia5 xia4
 与	yu2 yu3
-与	yu4 yu3
 主	zhu5 zhu3
 乎	hu5 hu1
 予	yu2 yu3
@@ -142539,7 +142538,6 @@ zuo5	咗
 亮	liang5 liang4
 亲	qin5 qin1
 人	ren5 ren2
-什	shen2 she2
 付	fu5 fu4
 份	fen5 fen4
 企	qi3 qi4
@@ -142567,7 +142565,6 @@ zuo5	咗
 剥	bao1 bo1
 剽	piao1 piao4
 务	wu5 wu4
-劲	jing4 jin4
 勾	gou4 gou1
 匙	shi5 shi3
 匠	jiang5 jiang4
@@ -142721,7 +142718,6 @@ zuo5	咗
 指	zhi5 zhi3
 挛	luan2 lvan2
 挟	xie2 xia2
-挨	ai2 ai1
 掇	duo5 duo2
 掌	zhang5 zhang3
 掖	ye4 yi4
@@ -142805,7 +142801,6 @@ zuo5	咗
 理	li5 li3
 琶	pa5 pa2
 璃	li5 li2
-甚	shen2 she2
 生	sheng5 sheng1
 甲	jia5 jia3
 疾	ji5 ji2
@@ -142916,7 +142911,6 @@ zuo5	咗
 误	wu5 wu4
 谊	yi4 yi2
 谑	xue4 nve4
-谢	xie5 xie4
 负	fu5 fu4
 质	zhi4 zhi2
 贮	zhu4 zhu3
@@ -142968,1282 +142962,343 @@ zuo5	咗
 鳅	qiu5 qiu1
 鸯	yang5 yang1
 麻	ma5 ma2
-一万个	yi1 wan4 ge5
-一丝不挂	yi1 si1 bu2 gua4
-一个	yi1 ge5
-一个月	yi1 ge5 yue4
-一举一动	yi1 ju3 yi2 dong4
 一会	yi1 hui3
-一动不动	yi1 dong4 bu2 dong4
 一匹	yi1 pi1
-一千个	yi1 qian1 ge5
-一去不复返	yi1 qu4 bu2 fu4 fan3
-一只	yi1 zhi3
 一哄而上	yi1 hong1 er2 shang4
-一年一度	yi4 nian2 yi2 du4
-一应	yi1 ying4
-一成不变	yi1 cheng2 bu2 bian4
-一日不见	yi1 ri4 bu2 jian4
-一溜烟	yi1 liu1 yan1
-一点一滴	yi1 dian3 yi4 di1
-一百个	yi1 bai3 ge5
 一笔抹煞	yi1 bi3 mo3 sha4
-一言以蔽之	yi4 yan2 yi3 bi4 zhi1
-一蹶不振	yi1 jue2 bu2 zhen4
-一问三不知	yi2 wen4 san1 bu4 zhi1
-一颦一笑	yi1 pin2 yi2 xiao4
-一鼻孔出气	yi4 bi2 kong3 chu1 qi4
-七个	qi1 ge5
-七匹狼	qi1 pi1 lang2
-万劫不复	wan4 jie2 bu2 fu4
-三个	san1 ge5
-三个代表	san1 ge5 dai4 biao3
-三寸不烂之舌	san1 cun4 bu2 lan4 zhi1 she2
-上梁不正下梁歪	shang4 liang2 bu2 zheng4 xia4 liang2 wai1
 下不了台	xia4 bu4 liao3 tai2
 下子	xia4 zi5
 下种	xia4 zhong3
 下载	xia4 zai3
-不一会	bu4 yi1 hui3
-不三不四	bu4 san1 bu2 si4
-不上不下	bu2 shang4 bu2 xia4
-不下	bu2 xia4
-不下于	bu2 xia4 yu2
-不中	bu2 zhong4
-不义之财	bu2 yi4 zhi1 cai2
-不二	bu2 er4
-不二法门	bu2 er4 fa3 men2
-不亢不卑	bu2 kang4 bu4 bei1
-不亦乐乎	bu2 yi4 le4 hu1
-不会	bu2 hui4
-不伦不类	bu4 lun2 bu2 lei4
-不但	bu2 dan4
-不住	bu2 zhu4
-不便	bu2 bian4
-不做声	bu2 zuo4 sheng1
-不像话	bu2 xiang4 hua4
-不入流	bu2 ru4 liu2
-不入虎穴	bu2 ru4 hu3 xue4
-不共戴天	bu2 gong4 dai4 tian1
-不具	bu2 ju4
-不再	bu2 zai4
-不冷不热	bu4 leng3 bu2 re4
-不冻港	bu2 dong4 gang3
-不切实际	bu2 qie4 shi2 ji4
-不列颠	bu2 lie4 dian1
-不利	bu2 li4
-不利于	bu2 li4 yu2
-不到	bu2 dao4
-不到黄河心不死	bu2 dao4 huang2 he2 xin1 bu4 si3
-不力	bu2 li4
-不务正业	bu2 wu4 zheng4 ye4
-不动产	bu2 dong4 chan3
-不动声色	bu2 dong4 sheng1 se4
-不卑不亢	bu4 bei1 bu2 kang4
-不厌	bu2 yan4
-不厌其烦	bu2 yan4 qi2 fan2
-不变	bu2 bian4
-不变资本	bu2 bian4 zi1 ben3
-不可不	bu4 ke3 bu2
 不可胜数	bu4 ke3 sheng1 shu3
-不吝	bu2 lin4
-不吝赐教	bu2 lin4 ci4 jiao4
-不咎既往	bu2 jiu4 ji4 wang3
-不啻	bu2 chi4
-不善	bu2 shan4
-不在	bu2 zai4
-不在乎	bu2 zai4 hu1
-不在其位	bu2 zai4 qi2 wei4
-不在少数	bu2 zai4 shao3 shu4
-不在话下	bu2 zai4 hua4 xia4
-不备	bu2 bei4
-不复	bu2 fu4
-不外	bu2 wai4
-不外乎	bu2 wai4 hu1
-不夜城	bu2 ye4 cheng2
-不够	bu2 gou4
-不大	bu2 da4
-不大不小	bu2 da4 bu4 xiao3
-不妙	bu2 miao4
-不孕	bu2 yun4
-不孕症	bu2 yun4 zheng4
-不孝	bu2 xiao4
-不定	bu2 ding4
-不定期	bu2 ding4 qi2
-不定根	bu2 ding4 gen1
-不定积分	bu2 ding4 ji1 fen1
-不对	bu2 dui4
-不尽	bu2 jin4
-不尽然	bu2 jin4 ran2
-不屑	bu2 xie4
-不屑一顾	bu2 xie4 yi1 gu4
-不干不净	bu4 gan1 bu2 jing4
-不幸	bu2 xing4
-不当	bu2 dang4
-不得不	bu4 de2 bu2
-不必	bu2 bi4
-不必要	bu2 bi4 yao4
-不快	bu2 kuai4
-不念旧恶	bu2 nian4 jiu4 e4
-不怕	bu2 pa4
-不怕死	bu2 pa4 si3
-不怕没柴烧	bu2 pa4 mei2 chai2 shao1
-不怕苦	bu2 pa4 ku3
-不悦	bu2 yue4
-不惑	bu2 huo4
-不惑之年	bu2 huo4 zhi1 nian2
-不意	bu2 yi4
-不愧	bu2 kui4
-不愧为	bu2 kui4 wei2
-不慎	bu2 shen4
-不懈	bu2 xie4
-不战而胜	bu2 zhan4 er2 sheng4
-不折不扣	bu4 zhe2 bu2 kou4
-不振	bu2 zhen4
-不料	bu2 liao4
-不断	bu2 duan4
-不易	bu2 yi4
-不是	bu2 shi4
-不正	bu2 zheng4
-不正之风	bu2 zheng4 zhi1 feng1
-不求闻达	bu4 qiu2 wen4 da2
-不治之症	bu2 zhi4 zhi1 zheng4
-不测	bu2 ce4
-不济	bu2 ji4
-不济事	bu2 ji4 shi4
-不犯	bu2 fan4
-不生不灭	bu4 sheng1 bu2 mie4
-不用	bu2 yong4
-不用说	bu2 yong4 shuo1
-不由得	bu4 you2 de2
-不畏	bu2 wei4
-不痛不痒	bu2 tong4 bu4 yang3
-不算	bu2 suan4
-不置可否	bu2 zhi4 ke3 fou3
-不翼而飞	bu2 yi4 er2 fei1
-不耐烦	bu2 nai4 fan2
-不肖	bu2 xiao4
-不肖子孙	bu2 xiao4 zi3 sun1
-不胜	bu4 sheng1
-不胜其烦	bu4 sheng1 qi2 fan2
-不胜枚举	bu4 sheng1 mei2 ju3
-不胫而走	bu2 jing4 er2 zou3
-不能不	bu4 neng2 bu2
-不自禁	bu2 zi4 jin1
-不自量力	bu2 zi4 liang4 li4
-不至于	bu2 zhi4 yu2
-不致	bu2 zhi4
-不致于	bu2 zhi4 yu2
-不落俗套	bu2 luo4 su2 tao4
-不落窠臼	bu2 luo4 ke1 jiu4
-不要	bu2 yao4
-不要紧	bu2 yao4 jin3
-不要脸	bu2 yao4 lian3
-不见	bu2 jian4
-不见得	bu2 jian4 de2
-不计	bu2 ji4
-不计其数	bu2 ji4 qi2 shu4
-不让	bu2 rang4
-不讳	bu2 hui4
-不论	bu2 lun4
-不论是	bu2 lun4 shi4
-不识抬举	bu2 shi4 tai2 ju3
-不识时务	bu2 shi4 shi2 wu4
-不负	bu2 fu4
-不负众望	bu2 fu4 zhong4 wang4
-不败	bu2 bai4
-不败之地	bu2 bai4 zhi1 di4
-不费吹灰之力	bu2 fei4 chui1 hui1 zhi1 li4
-不赖	bu2 lai4
-不辱使命	bu2 ru3 shi3 ming4
-不过	bu2 guo4
-不过如此	bu2 guo4 ru2 ci3
-不过尔尔	bu2 guo4 er3 er3
-不近人情	bu2 jin4 ren2 qing2
-不进则退	bu2 jin4 ze2 tui4
-不适	bu2 shi4
-不逊	bu2 xun4
-不速之客	bu2 su4 zhi1 ke4
-不遂	bu2 sui4
-不道德	bu2 dao4 de2
-不避艰险	bu2 bi4 jian1 xian3
-不配	bu2 pei4
-不锈钢	bu2 xiu4 gang1
-不错	bu2 cuo4
-不问	bu2 wen4
-不问青红皂白	bu2 wen4 qing1 hong2 zao4 bai2
-不闻不问	bu4 wen2 bu2 wen4
-不降	bu2 jiang4
-不露声色	bu2 lu4 sheng1 se4
-不顾	bu2 gu4
-不顾一切	bu2 gu4 yi1 qie4
-不顾大局	bu2 gu4 da4 ju2
-不骄不躁	bu4 jiao1 bu2 zao4
+与会	yu3 hui4
 两分	liang3 fen1
 个个	ge4 ge5
 中用	zhong4 yong4
-中规中矩	zhong1 gui1 zhong1 ju3
-为何	wei2 he2
 为啥	wei2 sha2
 丽水	li4 shui3
-举棋不定	ju3 qi2 bu2 ding4
-乌发	wu1 fa3
-乘其不备	cheng2 qi2 bu2 bei4
-乜斜	mie1 xie2
-九个	jiu3 ge5
-乱发	luan4 fa3
-乱成一团	luan4 cheng2 yi4 tuan2
-乱蓬蓬	luan4 peng1 peng1
+书坊	shu1 fang1
 了不起	liao3 bu4 qi3
-了得	liao3 de2
-二个	er4 ge5
-二百个	er4 bai3 ge5
-云彩	yun2 cai3
-互不	hu4 bu2
-五个	wu3 ge5
-五千个	wu3 qian1 ge5
-井水不犯河水	jing3 shui3 bu2 fan4 he2 shui3
-从不	cong2 bu2
-从从容容	cong1 cong1 rong2 rong2
-从容	cong1 rong2
-从容不迫	cong1 rong2 bu2 po4
-从来不	cong2 lai2 bu2
-以不变应万变	yi3 bu2 bian4 ying4 wan4 bian4
-份子	fen4 zi3
-估量	gu1 liang2
-伸手不见五指	shen1 shou3 bu2 jian4 wu3 zhi3
-低不就	di1 bu2 jiu4
 体己	ti3 ji3
-何不	he2 bu2
 何种	he2 zhong3
 作坊	zuo4 fang1
-作料	zuo2 liao4
-作践	zuo2 jian4
-佣人	yong4 ren2
 使不得	shi3 bu4 de2
 使得	shi3 de2
-供不应求	gong1 bu2 ying4 qiu2
-供暖	gong4 nuan3
 供状	gong1 zhuang4
 供称	gong1 cheng1
 供认	gong1 ren4
 供词	gong1 ci2
 供述	gong1 shu4
-俏皮话	qiao4 pi2 hua4
-保不住	bao3 bu2 zhu4
-信不过	xin4 bu2 guo4
-信得过	xin4 de2 guo4
+保不住	bao3 bu4 zhu4
 倒卖	dao4 mai4
 倒台	dao4 tai2
-倒嚼	dao3 jiao2
 倒把	dao4 ba3
-倒掉	dao3 diao4
-倒放	dao3 fang4
-倒数	dao3 shu4
-借古讽今	jie4 gu3 feng4 jin1
 值不值得	zhi2 bu4 zhi2 de2
 值得	zhi2 de2
-值得一提	zhi2 de2 yi1 ti2
-值得一提的是	zhi2 de2 yi4 ti2 de5 shi4
 做为	zuo4 wei2
-做作	zuo4 zuo4
-傍晚	bang1 wan3
-储水量	chu3 shui3 liang4
-儿子	er2 zi3
 免不了	mian3 bu4 liao3
 免不得	mian3 bu4 de2
-免得	mian3 de2
-兜兜	dou1 dou1
-全斗焕	quan2 dou3 huan4
-公转	gong1 zhuan3
-六个	liu4 ge5
-六亲不认	liu4 qin1 bu2 ren4
 兴叹	xing1 tan4
-兵不厌诈	bing1 bu2 yan4 zha4
-兵不血刃	bing1 bu2 xue4 ren4
-兽行	shou4 xing4
+冠盖	guan1 gai4
 冲劲	chong1 jin4
-决不	jue2 bu2
-决不会	jue2 bu2 hui4
 冷不防	leng3 bu4 fang2
-冷嘲热讽	leng3 chao2 re4 feng1
-凄切	qi1 qie1
 几个	ji3 ge5
-几匹	ji3 pi1
 几米	ji3 mi3
-出其不意	chu1 qi2 bu2 yi4
-出师不利	chu1 shi1 bu2 li4
-出言不逊	chu1 yan2 bu2 xun4
 凿子	zao2 zi5
-刀枪不入	dao1 qiang1 bu2 ru4
 刁难	diao1 nan2
 分出	fen1 chu1
 分叉	fen1 cha1
 分得	fen1 de2
 分水	fen1 shui3
 分秒	fen1 miao3
-切中	qie1 zhong4
-切近	qie1 jin4
-刊载	kan1 zai4
-划出	hua2 chu1
-划得来	hua2 de2 lai2
 刘少奇	liu2 shao3 qi2
 初露头角	chu1 lou4 tou2 jiao3
-利索	li4 suo3
-刺猬	ci4 wei4
-刻下	ke1 xia4
-刻刀	ke1 dao1
-刻划	ke1 hua4
-刻印	ke1 yin4
-刻字	ke1 zi4
-刻度	ke1 du4
-刻度盘	ke1 du4 pan2
-刻本	ke1 ben3
-刻板	ke1 ban3
-刻毒	ke1 du2
-刻画	ke1 hua4
-刻痕	ke1 hen2
-刻舟求剑	ke1 zhou1 qiu2 jian4
-刻薄	ke1 bo2
 削价	xiao1 jia4
 削减	xiao1 jian3
 削发	xiao1 fa3
 削平	xiao1 ping2
 削弱	xiao1 ruo4
 削足适履	xiao1 zu2 shi4 lv3
-前事不忘	qian2 shi4 bu2 wang4
 剥削	bo1 xue4
 剥削阶级	bo1 xue4 jie1 ji2
 劈头	pi1 tou2
-动不动	dong4 bu2 dong4
-劳军	lao4 jun1
 势不可当	shi4 bu4 ke3 dang3
-勾搭	gou1 da1
-包涵	bao1 han2
 北朝鲜	bei3 chao2 xian1
-匹兹堡	pi1 zi1 bao3
-匹马单枪	pi1 ma3 dan1 qiang1
-十恶不赦	shi2 e4 bu2 she4
-半新不旧	ban4 xin1 bu2 jiu4
-半身不遂	ban4 shen1 bu2 sui4
-华佗	hua2 tuo2
-华山	hua2 shan1
-单枪匹马	dan1 qiang1 pi1 ma3
-卷轴	juan3 zhou2
-原封不动	yuan2 feng1 bu2 dong4
-叉车	cha2 che1
-反切	fan3 qie1
-反讽	fan3 feng1
-发根	fa3 gen1
-发菜	fa1 cai4
-发际	fa3 ji4
-取之不尽	qu3 zhi1 bu2 jin4
 受不了	shou4 bu4 liao3
-受得了	shou4 de2 liao3
 口供	kou3 gong1
-句子	ju4 zi3
-只不过	zhi3 bu2 guo4
-只言片语	zhi1 yan2 pian4 yu3
-只说不做	zhi3 shuo1 bu2 zuo4
-只身	zhi3 shen1
-可不	ke3 bu2
-可不是	ke3 bu2 shi4
 叽叽嘎嘎	ji1 ji1 ga1 ga1
-叽哩咕噜	ji1 li1 gu1 lu1
 吃不了	chi1 bu4 liao3
 吃不了兜著走	chi1 bu4 liao3 dou1 zhe5 zou3
 吃不消	chi1 bu4 xiao1
-吃得开	chi1 de2 kai1
-吃得消	chi1 de2 xiao1
-各个	ge4 ge5
-各个击破	ge4 ge5 ji2 po4
-合纵	he2 zong1
-吊杆	diao4 gan3
-同一个	tong2 yi2 ge5
 同好	tong2 hao4
-名不副实	ming2 bu2 fu4 shi2
-名不见经传	ming2 bu2 jian4 jing1 zhuan4
 吐沫	tu3 mo4
 吐血	tu3 xie3
-君不见	jun1 bu2 jian4
-含混	han2 hun3
-含混不清	han2 hun3 bu4 qing1
-听不到	ting1 bu2 dao4
+听不到	ting1 bu4 dao4
 听任	ting4 ren4
-听其自然	ting4 qi2 zi4 ran2
-听凭	ting4 ping2
-听命	ting4 ming4
-听天由命	ting4 tian1 you2 ming4
-听讼	ting4 song4
-呼哧	hu1 chi4
 咖哩	ga1 li3
 品行	pin3 xing4
-哆嗦	duo1 suo1
-哥儿们	ge1 er1 men5
-哥儿俩	ge1 er1 lia3
-哭丧著脸	ku1 sang1 zhe5 lian3
-哭哭啼啼	ku1 ku1 ti2 ti2
-哮喘病	xiao1 chuan3 bing4
-唧唧	ji2 ji2
 唯唯诺诺	wei3 wei3 nuo4 nuo4
-商量	shang1 liang2
-喀喇昆仑山	ka4 la3 kun1 lun2 shan1
 喀布尔	ke4 bu4 er3
 喀麦隆	ke4 mai4 long2
-喜不自胜	xi3 bu2 zi4 sheng1
-嘌呤	piao1 ling2
-嘟噜	du1 lu1
-嘟囔	du1 nang1
 嘲讽	chao2 feng4
-器量	qi4 liang2
-噱头	xue1 tou2
-四不像	si4 bu2 xiang4
-四个	si4 ge5
-四匹	si4 pi1
-团子	tuan2 zi3
-圈圈	quan1 quan1
-坐怀不乱	zuo4 huai2 bu2 luan4
-坑坑洼洼	keng1 keng1 wa1 wa1
-坚持不懈	jian1 chi2 bu2 xie4
+坊间	fang1 jian1
 塞北	se4 bei3
 塞纳河	se4 na4 he2
 士子	shi4 zi5
-壮士断腕	zhuang4 shi4 duan4 wan3
-声名远播	sheng1 ming2 yuan3 bo4
 处女	chu4 nv3
 处女作	chu4 nv3 zuo4
 处女膜	chu4 nv3 mo2
-备而不用	bei4 er2 bu2 yong4
-外甥女	wai4 sheng1 nv3
-多行不义必自毙	duo1 xing2 bu2 yi4 bi4 zi4 bi4
-夜不闭户	ye4 bu2 bi4 hu4
-大不列颠	da4 bu2 lie4 dian1
-大不敬	da4 bu2 jing4
-大叔	da4 shu1
-大可不必	da4 ke3 bu2 bi4
-大干一场	da4 gan4 yi4 chang3
 大曲	da4 qu2
-大曲酒	da4 qu2 jiu3
-大逆不道	da4 ni4 bu2 dao4
 大都	da4 dou1
-天不怕	tian1 bu2 pa4
-天与人归	tian1 yu4 ren2 gui1
-天公不作美	tian1 gong1 bu2 zuo4 mei3
-天呀	tian1 ya1
 天旋地转	tian1 xuan2 di4 zhuan3
-天晓得	tian1 xiao3 de2
-天有不测风云	tian1 you3 bu2 ce4 feng1 yun2
-天涯若比邻	tian1 ya2 ruo4 bi4 lin2
 天秤座	tian1 ping2 zuo4
-央告	yang1 gao4
 头发	tou2 fa3
-奉养	feng4 yang4
-奋不顾身	fen4 bu2 gu4 shen1
-套套	tao4 tao4
 套种	tao4 zhong3
-奢靡	she1 mi3
-奥林匹亚	ao4 lin2 pi1 ya3
-奥林匹克	ao4 lin2 pi1 ke4
 好几个	hao3 ji3 ge5
-好家伙	hao3 jia1 huo3
-好色	hao3 se4
-好莱坞	hao3 lai2 wu1
-如数	ru2 shu3
-委决不下	wei3 jue2 bu2 xia4
-娃娃	wa2 wa2
-娃娃脸	wa2 wa2 lian3
-娃娃鱼	wa2 wa1 yu2
-婶婶	shen3 shen3
-嫁妆	jia4 zhuang1
-嫣然一笑	yan1 ran2 yi2 xiao4
 字帖	zi4 tie3
-孙子	sun1 zi3
-孙子兵法	sun1 zi3 bing1 fa3
-孜孜不倦	zi1 zi1 bu2 juan4
-孩儿	hai2 er1
-安内攘外	an1 nei4 rang2 wai4
-家伙	jia1 huo1
-富余	fu4 yu2
-富态	fu4 tai4
-寒碜	han2 chen3
-寸步不让	cun4 bu4 bu2 rang4
-对不住	dui4 bu2 zhu4
+家伙	jia1 huo3
+对不住	dui4 bu4 zhu4
 对不起	dui4 bu4 qi3
 对子	dui4 zi5
-将就	jiang1 jiu4
 小不点	xiao3 bu4 dian3
-小子	xiao3 zi3
-小家伙	xiao3 jia1 huo1
-小组长	xiao3 zu2 zhang3
 少不了	shao3 bu4 liao3
 少不得	shao3 bu4 de2
-少时	shao3 shi2
-尽力	jin3 li4
 尽快	jin3 kuai4
-尽速	jin3 su4
-尾大不掉	wei3 da4 bu2 diao4
-居丧	ju1 sang1
-居高不下	ju1 gao1 bu2 xia4
 山不转路转	shan1 bu4 zhuan3 lu4 zhuan3
 崭露头角	zhan3 lou4 tou2 jiao3
-左拥右抱	zuo3 yong1 you4 bao4
-差一点	cha1 yi4 dian3
 差不多	cha1 bu4 duo1
-己所不欲	ji3 suo3 bu2 yu4
-巴不得	ba1 bu4 de2
+差点	cha4 dian3
 巴尔喀什	ba1 er3 ke4 shi2
 巴尔干	ba1 er3 gan4
 巴尔干半岛	ba1 er3 gan4 ban4 dao3
-帆布	fan1 bu4
-带子	dai4 zi3
-席卷	xi2 juan4
-帮帮忙	bang1 bang1 mang2
-干亲家	gan1 qing4 jia1
 干坤	qian2 kun1
 干将	gan1 jiang4
-干掉	gan1 diao4
-干渠	gan1 qu2
 干著急	gan1 zhao1 ji2
 干隆	qian2 long2
-平反	ping2 fan1
-并行不悖	bing4 xing2 bu2 bei4
-庄子	zhuang1 zi3
-应允	ying4 yun3
-应召	ying4 zhao1
-应声虫	ying4 sheng1 chong2
-应许	ying4 xu3
-应选	ying1 xuan3
-度量	du4 liang2
-度量衡	du4 liang2 heng2
-开播	kai1 bo4
-弥撒	mi2 sa1
-弹子	dan4 zi3
-强制	qiang3 zhi4
-强忍	qiang3 ren3
-强攻	qiang3 gong1
-强行	qiang3 xing2
+应当	ying1 dang1
 强迫性	qiang2 po4 xing4
 强迫症	qiang2 po4 zheng4
 强逼	qiang2 bi1
-当仁不让	dang1 ren2 bu2 rang4
-当作	dang1 zuo4
-当做	dang1 zuo4
-当儿	dang1 er1
 当天	dang1 tian1
-当成	dang1 cheng2
-当断不断	dang1 duan4 bu2 duan4
-当真	dang1 zhen1
-征召	zheng1 zhao1
-得不到	de2 bu2 dao4
-得出	de5 chu1
+得不到	de2 bu4 dao4
 得来	de5 lai2
 德行	de2 xing4
-心不在焉	xin1 bu2 zai4 yan1
-心术不正	xin1 shu4 bu2 zheng4
-心潮澎湃	xin1 chao2 peng1 pai4
-心神不定	xin1 shen2 bu2 ding4
-忌妒	ji4 du4
-忍不住	ren3 bu2 zhu4
-忍俊不住	ren3 jun4 bu2 zhu4
+忍不住	ren3 bu4 zhu4
 忖度	cun3 duo4
 忘不了	wang4 bu4 liao3
-忠贞不二	zhong1 zhen1 bu2 er4
-念念不忘	nian4 nian4 bu2 wang4
-怀才不遇	huai2 cai2 bu2 yu4
-怏怏不乐	yang4 yang4 bu2 le4
-怒涛	nu4 tao2
-思量	si1 liang2
 怨不得	yuan4 bu4 de2
 怪不得	guai4 bu4 de2
-恕不奉陪	shu4 bu2 feng4 pei2
 恨不得	hen4 bu4 de2
 恶行	e4 xing4
 悄悄	qiao3 qiao3
-悄悄话	qiao1 qiao1 hua4
-悄无声息	qiao1 wu2 sheng1 xi2
-悉数	xi1 shu3
-悬腕	xuan2 wan3
-悲不自胜	bei1 bu2 zi4 sheng1
-情不自禁	qing2 bu2 zi4 jin1
-惊涛	jing1 tao2
-惊涛骇浪	jing1 tao2 hai4 lang4
-惠而不费	hui4 er2 bu2 fei4
-想不到	xiang3 bu2 dao4
+想不到	xiang3 bu4 dao4
 想不开	xiang3 bu4 kai1
-想得到	xiang3 de5 dao4
 惹不起	re3 bu4 qi3
-意想不到	yi4 xiang3 bu2 dao4
-感激不尽	gan3 ji1 bu2 jin4
-愿不愿意	yuan4 bu2 yuan4 yi4
-慢慢吞吞	man4 man4 tun1 tun1
-慰劳	wei4 lao4
-憋闷	bie1 men4
-憨厚	han1 hou4
-懒得	lan3 de2
-懵懵懂懂	meng2 meng2 dong3 dong3
-戕害	qiang2 hai4
-战无不胜	zhan4 wu2 bu2 sheng4
-手不释卷	shou3 bu2 shi4 juan4
 手卷	shou3 juan4
-扑哧	pu1 chi4
-打发	da3 fa1
-打哈哈	da3 ha1 ha1
 打擂台	da3 lei4 tai2
 打烊	da3 yang2
-打躬作揖	da3 gong1 zuo1 yi1
-打量	da3 liang4
-执迷不悟	zhi2 mi2 bu2 wu4
-扭捏	niu3 nie1
 扭转干坤	niu3 zhuan3 qian2 kun1
-找不到	zhao3 bu2 dao4
-抓挠	zhua1 nao2
-投机倒把	tou2 ji1 dao4 ba3
-抖搂	dou3 lou3
-护发	hu4 fa3
+找不到	zhao3 bu4 dao4
 抹掉	mo3 diao4
 抹粉	mo3 fen3
 抹胸	mo3 xiong1
-押解	ya1 jie3
 拉杆	la1 gan3
-拌种	ban4 zhong4
-拖累	tuo1 lei4
 招供	zhao1 gong1
-招权纳贿	zhao1 quan2 na4 hui3
-招架不住	zhao1 jia4 bu2 zhu4
-拦不住	lan2 bu2 zhu4
-括约肌	kuo4 yue1 ji1
-拾金不昧	shi2 jin1 bu2 mei4
-按兵不动	an4 bing1 bu2 dong4
-按捺不住	an4 na4 bu2 zhu4
+按捺不住	an4 na4 bu4 zhu4
 挑大梁	tiao1 da4 liang2
-挑拨离间	tiao1 bo1 li2 jian4
+挑夫	tiao1 fu1
+挑子	tiao1 zi5
 挑花	tiao1 hua1
 挑起	tiao1 qi3
-挖苦	wa1 ku3
+挑食	tiao1 shi2
 挣脱	zheng1 tuo1
-挥之不去	hui1 zhi1 bu2 qu4
-挥杆	hui1 gan3
-捉摸不定	zhuo1 mo1 bu2 ding4
-换汤不换药	huan4 tang1 bu2 huan4 yao4
-排难解纷	pai2 nan2 jie3 fen1
-接种	jie1 zhong3
-接连不断	jie1 lian2 bu2 duan4
-推杆	tui1 gan3
-揉搓	rou2 cuo1
-搀和	chan1 huo4
-搅和	jiao3 huo4
-搅混	jiao3 hun4
-摇摆不定	yao2 bai3 bu2 ding4
-摇身一变	yao2 shen1 yi2 bian4
+挨揍	ai1 zou4
+挨骂	ai1 ma4
 摸不著头脑	mo1 bu4 zhao2 tou2 nao3
-摹刻	mo2 ke1
 撇清	pie1 qing1
-撒克逊	sa4 ke4 xun4
 撒哈拉沙漠	sa1 ha1 la1 sha1 mo4
 撒播	sa3 bo4
-撬动	qiao1 dong4
-播下	bo4 xia4
 播出	bo4 chu1
 播弄	bo4 nong4
-播报	bo4 bao4
 播放	bo4 fang4
-播放器	bo4 fang4 qi4
-播散	bo4 san4
-播映	bo4 ying4
 播种	bo4 zhong3
-播送	bo4 song4
-播音	bo4 yin1
-播音员	bo4 yin1 yuan2
-操行	cao1 xing4
-攘夺	rang2 duo2
-攻其不备	gong1 qi2 bu2 bei4
-攻无不克	gong1 wu2 bu2 ke4
-救人一命	jiu4 ren2 yi2 ming4
-救难	jiu4 nan4
-教学	jiao1 xue2
-教学法	jiao1 xue2 fa3
-教学相长	jiao1 xue2 xiang1 zhang3
-教导	jiao1 dao3
-教授	jiao1 shou4
-教法	jiao1 fa3
-教研	jiao1 yan2
-教研室	jiao1 yan2 shi4
-教诲	jiao4 hui3
 散射	san4 she4
 散居	san4 ju1
-散播	san4 bo4
 散碎	san4 sui4
 散见	san4 jian4
-敬而远之	jing4 er2 yuan4 zhi1
+数不胜数	shu3 bu4 sheng1 shu3
 数据处理	shu4 ju4 chu4 li3
 数见不鲜	shuo4 jian4 bu4 xian3
-整个	zheng3 ge5
-文不对题	wen2 bu2 dui4 ti2
-文过饰非	wen4 guo4 shi4 fei1
-文饰	wen4 shi4
-斯洛伐克	si1 luo4 fa2 ke4
 新喀里多尼亚	xin1 ke4 li3 duo1 ni2 ya3
-旗杆	qi2 gan3
-无不	wu2 bu2
-无功不受禄	wu2 gong1 bu2 shou4 lu4
-无处不在	wu2 chu4 bu2 zai4
-无孔不入	wu2 kong3 bu2 ru4
-无往不利	wu2 wang3 bu2 li4
-无微不至	wu2 wei2 bu2 zhi4
-无恶不作	wu2 e4 bu2 zuo4
-无所不在	wu2 suo3 bu2 zai4
-无所不用其极	wu2 suo3 bu2 yong4 qi2 ji2
-无所不至	wu2 suo3 bu2 zhi4
-无毒不丈夫	wu2 du2 bu2 zhang4 fu1
-无间	wu2 jian1
-既往不咎	ji4 wang3 bu2 jiu4
-明人不做暗事	ming2 ren2 bu2 zuo4 an4 shi4
 明晃晃	ming2 huang4 huang4
 星子	xing1 zi5
 春华	chun1 hua1
-春华秋实	chun1 hua1 qiu1 shi2
-春播	chun1 bo4
-是不是	shi4 bu2 shi4
-晃晃悠悠	huang4 huang4 you1 you1
-晃荡	huang4 dang4
-晓得	xiao3 de2
 晕机	yun1 ji1
 晕染	yun1 ran3
 晕船	yun1 chuan2
 晕车	yun1 che1
 曲度	qu1 du4
-曲棍球	qu1 gun4 qiu2
-曲水	qu1 shui3
-曲阳	qu1 yang2
-曲霉	qu2 mei2
-曲高和寡	qu3 gao1 he2 gua3
 更深	geng4 shen1
-有条不紊	you3 tiao2 bu2 wen4
-有眼不识泰山	you3 yan3 bu2 shi4 tai4 shan1
-朋比为奸	peng2 bi4 wei2 jian1
 朝鲜	chao2 xian1
 朝鲜人	chao2 xian1 ren2
 朝鲜半岛	chao2 xian1 ban4 dao3
 朝鲜语	chao2 xian1 yu3
-木刻	mu4 ke1
-木杆	mu4 gan3
-木犀	mu4 xi1
-朱子	zhu1 zi3
 机种	ji1 zhong3
-杀人不见血	sha1 ren2 bu2 jian4 xie3
-杏子	xing4 zi3
-条播	tiao2 bo4
 来不及	lai2 bu4 ji2
 来不得	lai2 bu4 de2
-来之不易	lai2 zhi1 bu2 yi4
-来得及	lai2 de2 ji2
-来者不拒	lai2 zhe3 bu2 ju4
 来龙去脉	lai2 long2 qu4 mo4
-枇杷	pi2 pa2
-枕戈待旦	zhen4 ge1 dai4 dan4
-枕藉	zhen4 jie4
 林间	lin2 jian1
-枯萎	ku1 wei1
-架不住	jia4 bu2 zhu4
-架势	jia4 shi4
-架式	jia4 shi4
+架不住	jia4 bu4 zhu4
 染坊	ran3 fang1
-栅栏	zha4 lan2
-标准杆	biao1 zhun3 gan3
-核子	he2 zi3
-格格不入	ge2 ge2 bu2 ru4
-桉树	an4 shu4
-棒槌	bang4 chui2
-棕榈	zong1 lv3
-楔形	xie4 xing2
-楔形文字	xie4 xing2 wen2 zi4
-榻榻米	ta1 ta1 mi3
-横加	heng4 jia1
-欢聚一堂	huan1 ju4 yi4 tang2
-止不住	zhi3 bu2 zhu4
-正人君子	zheng4 ren2 jun1 zi3
-死乞白赖	si3 qi3 bai2 lai4
-死马当活马医	si3 ma3 dang1 huo2 ma3 yi1
-比不上	bi3 bu2 shang4
-比比	bi4 bi4
-比比皆是	bi4 bi4 jie1 shi4
-比肩	bi4 jian1
-比较	bi3 jiao3
-比邻	bi4 lin2
-毫不	hao2 bu2
-毫不动摇	hao2 bu2 dong4 yao2
-毫不在乎	hao2 bu2 zai4 hu1
-毫不讳言	hao2 bu2 hui4 yan2
-毫不费力	hao2 bu2 fei4 li4
-氧化钴	yang3 hua4 gu1
-氩气	ya3 qi4
-永不	yong3 bu2
-永志不忘	yong3 zhi4 bu2 wang4
-汗毛	han2 mao2
-汗流浃背	han4 liu2 jia2 bei4
-沏茶	qi4 cha2
+柬埔寨	jian3 pu3 zhai4
 没法子	mei2 fa2 zi5
-没齿不忘	mo4 chi3 bu2 wang4
-河水不犯井水	he2 shui3 bu2 fan4 jing3 shui3
 油坊	you2 fang1
-油膜	you2 mo4
 法国	fa4 guo2
 法国人	fa4 guo2 ren2
-法国史	fa4 guo2 shi3
 法子	fa2 zi5
-法属圭亚那	fa4 shu3 gui1 ya3 na4
 法帖	fa3 tie3
 法文	fa4 wen2
 法语	fa4 yu3
-泡泡	pao4 pao4
 波罗的海	bo1 luo2 di2 hai3
-泼辣	po1 la4
-洋娃娃	yang2 wa2 wa2
-洗手不干	xi3 shou3 bu2 gan4
-浆糊	jiang1 hu2
-浑天仪	hun4 tian1 yi2
-浑沌	hun4 dun4
 海陆空	hai3 lu4 kong1
 涨红	zhang3 hong2
-混乱	hun3 luan4
-混响	hun3 xiang3
-混浊	hun2 zhuo2
 混淆	hun3 yao2
 混淆不清	hun3 yao2 bu4 qing1
 混淆是非	hun3 yao2 shi4 fei1
 混淆视听	hun3 yao2 shi4 ting1
-添补	tian1 bu3
-游移不定	you2 yi2 bu2 ding4
 溃散	kui4 san4
-源源不断	yuan2 yuan2 bu2 duan4
-溜达	liu1 da1
-滴水不漏	di1 shui3 bu2 lou4
 漂洗	piao1 xi3
-漫延	man2 yan2
-潜移默化	qian3 yi2 mo4 hua4
-澎湃	peng1 pai4
 炮仗	pao2 zhang4
 炸糕	zha4 gao1
 炸薯条	zha4 shu3 tiao2
 炸鱼	zha4 yu2
-点播	dian3 bo4
-点数	dian3 shu3
-烙铁	lao4 tie3
 烟卷	yan1 juan3
-烟筒	yan1 tong3
-烷基	wan3 ji1
-熙攘	xi1 rang2
-熙来攘往	xi1 lai2 rang2 wang3
-熟石灰	shu2 shi2 hui1
-熟路	shu2 lu4
-爱不释手	ai4 bu2 shi4 shou3
 爱民如子	ai4 min2 ru2 zi5
-爷儿们	ye2 er1 men5
-爷儿俩	ye2 er1 lia3
-版刻	ban3 ke1
-牛头不对马嘴	niu2 tou2 bu2 dui4 ma3 zui3
-牡丹亭	mu3 dan1 ting2
-牵累	qian1 lei4
-犒劳	kao4 lao4
-犯不上	fan4 bu2 shang4
+犯不上	fan4 bu4 shang4
 犯不著	fan4 bu4 zhao2
-狎昵	xia2 ni3
-独树一帜	du2 shu4 yi2 zhi4
-独霸一方	du2 ba4 yi4 fang1
 猜度	cai1 duo4
-王宝钏	wang2 bao3 chuan1
 玳瑁	dai4 mei4
-球杆	qiu2 gan3
+理应	li3 ying1
 生发	sheng1 fa3
 用不了	yong4 bu4 liao3
 用不著	yong4 bu4 zhao2
-由不得	you2 bu4 de2
-申不害	shen1 bu2 hai4
-电子书	dian4 zi3 shu1
-画卷	hua4 juan4
-留一手	liu2 yi4 shou3
 留难	liu2 nan2
-番石榴	fan1 shi2 liu3
-疏而不漏	shu1 er2 bu2 lou4
-疖子	jie2 zi5
-疯疯癫癫	feng1 feng1 dian1 dian1
-痛不欲生	tong4 bu2 yu4 sheng1
-痛痛快快	tong4 tong4 kuai4 kuai4
 瘦削	shou4 xue4
-瘦骨嶙峋	shou4 gu3 lin2 xun1
 瘪三	bie3 san1
-瘴气	zhang1 qi4
-瘴疠	zhang1 li4
-登高一呼	deng1 gao1 yi4 hu1
-百年不遇	bai3 nian2 bu2 yu4
-百看不厌	bai3 kan4 bu2 yan4
-百褶裙	bai3 zhe2 qun2
-皇历	huang2 li4
-皮笑肉不笑	pi2 xiao4 rou4 bu2 xiao4
-皱褶	zhou4 zhe2
 监事	jian1 shi4
-盗伐	dao4 fa2
-目不识丁	mu4 bu2 shi4 ding1
-直言不讳	zhi2 yan2 bu2 hui4
 相中	xiang4 zhong4
 相亲	xiang4 qin1
-相持不下	xiang1 chi2 bu2 xia4
-相间	xiang1 jian1
-看不上眼	kan4 bu2 shang4 yan3
-看不到	kan4 bu2 dao4
-看不惯	kan4 bu2 guan4
+看不到	kan4 bu4 dao4
 看不起	kan4 bu4 qi3
-看不过去	kan4 bu2 guo4 qu4
-看得起	kan4 de2 qi3
-真个	zhen1 ge5
-真人不露相	zhen1 ren2 bu2 lou4 xiang4
+看不过去	kan4 bu4 guo4 qu4
 眩晕	xuan4 yun1
-眼不见为净	yan3 bu2 jian4 wei2 jing4
-瞟一眼	piao3 yi4 yan3
-瞥一眼	pie1 yi4 yan3
 瞧不起	qiao2 bu4 qi3
-瞭望台	liao3 wang4 tai2
-石刻	shi2 ke1
 石子	shi2 zi5
-石榴	shi2 liu2
-砝码	fa2 ma3
-硬朗	ying4 lang3
-硬骨头	ying4 gu3 tou2
+硬骨头	ying4 gu2 tou5
 碑帖	bei1 tie3
 磨坊	mo2 fang3
 磨子	mo4 zi5
 磨碎	mo2 sui4
 磨豆腐	mo2 dou4 fu3
-磨蹭	mo2 ceng4
 神曲	shen2 qu2
-神甫	shen2 fu3
-禁不住	jin1 bu2 zhu4
 禁不起	jin1 bu4 qi3
-秋播	qiu1 bo4
 种地	zhong3 di4
-种子	zhong3 zi3
-种子岛	zhong3 zi3 dao3
 种苗	zhong3 miao2
 种麻	zhong4 ma2
 稍息	shao1 xi2
-稳扎稳打	wen3 zha2 wen3 da3
-穴位	xue2 wei4
-穴道	xue2 dao4
-空位	kong1 wei4
 空余	kong1 yu2
-空档	kong1 dang3
-空白	kong1 bai2
 空穴	kong1 xue4
-空钟	kong1 zhong1
 窗明几净	chuang1 ming2 ji3 jing4
-窝窝头	wo1 wo1 tou2
-立于不败之地	li4 yu2 bu2 bai4 zhi1 di4
-站不住脚	zhan4 bu2 zhu4 jiao3
-童颜鹤发	tong2 yan2 he4 fa3
-笑容可掬	xiao4 rong2 ke3 ju2
-第一个	di4 yi1 ge5
-第三个	di4 san1 ge5
-第九个	di4 jiu3 ge5
-第二个	di4 er4 ge5
-第五个	di4 wu3 ge5
-第六个	di4 liu4 ge5
-第四个	di4 si4 ge5
+站不住脚	zhan4 bu4 zhu4 jiao3
 笼络	long2 luo4
 笼罩	long2 zhao4
 答不答应	da1 bu4 da1 ying1
-答应	da1 ying4
 答腔	da2 qiang1
-算不上	suan4 bu2 shang4
-算子	suan4 zi3
-篆刻	zhuan4 ke1
-簸箕	bo4 ji1
-粽子	zong4 zi3
-糅合	rou3 he2
-糊弄	hu2 nong4
-糌粑	zan2 ba1
-紫禁城	zi3 jin1 cheng2
 累加	lei3 jia1
-累及	lei4 ji2
 累累	lei3 lei3
-累赘	lei2 zhui4
-絮絮叨叨	xu4 xu4 dao1 dao1
-纠葛	jiu1 ge3
 红曲	hong2 qu2
-红极一时	hong2 ji2 yi4 shi2
 纤夫	qian1 fu1
-纵横	zong1 heng2
-纵横交错	zong1 heng2 jiao1 cuo4
-纵横家	zong1 heng2 jia1
-纵横捭阖	zong1 heng2 bai3 he2
-纵贯	zong1 guan4
-纵轴	zong1 zhou2
-纵队	zong1 dui4
-纸包不住火	zhi3 bao1 bu2 zhu4 huo3
-纹丝不动	wen2 si1 bu2 dong4
-绉纱	zhou4 sha1
 经不起	jing1 bu4 qi3
 经卷	jing1 juan3
-经营不善	jing1 ying2 bu2 shan4
-结子	jie2 zi3
 结巴	jie2 ba5
-结结实实	jie1 jie1 shi2 shi2
-绝不	jue2 bu2
 绝处逢生	jue2 chu4 feng2 sheng1
-综合体	zong1 he2 ti3
-缓不济急	huan3 bu2 ji4 ji2
-编发	bian1 fa3
 缝线	feng4 xian4
-置之不顾	zhi4 zhi1 bu2 gu4
-美不胜收	mei3 bu4 sheng1 shou1
 翻供	fan1 gong1
-老一套	lao3 yi2 tao4
-老一辈	lao3 yi2 bei4
 老处女	lao3 chu4 nv3
-老子	lao3 zi3
-老学究	lao3 xue2 jiu1
-老泪纵横	lao3 lei4 zong1 heng2
-老父	lao3 fu3
-耳朵眼	er3 duo1 yan3
-肚子	du3 zi5
-背著	bei1 zhe5
-胜任	sheng1 ren4
-胡琴	hu2 qin2
 胳肢	ge1 zhi1
-胳臂	ge1 bei4
 脉冲	mo4 chong1
-脊梁	ji3 liang2
-脑膜炎	nao3 mo4 yan2
 脸皮薄	lian3 pi2 bao2
-腋臭	ye4 chou4
-腕力	wan3 li4
-腕骨	wan3 gu3
-腰子	yao1 zi3
-腻味	ni4 wei4
-臃肿	yong3 zhong3
-自不待言	zi4 bu2 dai4 yan2
-自不量力	zi4 bu2 liang4 li4
-自养	zi4 yang4
-自禁	zi4 jin1
-自转	zi4 zhuan3
-至死不变	zhi4 si3 bu2 bian4
-至死不悟	zhi4 si3 bu2 wu4
-舍不得	she3 bu4 de2
-舍利子	she4 li4 zi3
+舍去	she3 qu4
 舍得	she3 de2
-舒坦	shu1 tan3
-舒舒服服	shu1 shu1 fu2 fu2
 节骨眼	jie2 gu3 yan3
-芥末	jie4 mo4
-花子	hua1 zi3
-苍穹	cang1 qiong1
+花冠	hua1 guan1
 苜蓿	mu4 su4
-苯并芘	ben3 bing4 bi4
 茎干	jing1 gan4
 茶坊	cha2 fang1
-草庵	cao3 an4
 荷叶	he2 ye4
 荷塘	he2 tang2
-莨菪	lang2 dang4
-莫不	mo4 bu2
-莫不是	mo4 bu2 shi4
-萎缩	wei1 suo1
 萎靡	wei3 mi2
-萎靡不振	wei1 mi3 bu2 zhen4
+萎靡不振	wei1 mi3 bu4 zhen4
 落发	luo4 fa3
-落得	luo4 de2
-著凉	zhao1 liang2
 著急	zhao1 ji2
-葛布	ge3 bu4
-葛粉	ge3 fen3
-葛藤	ge3 teng2
-蒙混	meng1 hun4
 蒙骗	meng2 pian4
-蓄发	xu4 fa3
-蓖麻子	bi4 ma2 zi3
-虹鳟	hong2 zun4
 虾子	xia1 zi5
-蚀刻	shi2 ke1
 蚂蚱	ma3 zha4
-蚊子	wen2 zi3
-蚰蜒	you2 yan2
-蛤蜊	ge3 li4
-蝈蝈	guo1 guo1
 行不通	xing2 bu4 tong1
-衣不蔽体	yi1 bu2 bi4 ti3
-补丁	bu3 ding1
-补钉	bu3 ding1
-被卧	bei4 wo4
-被子植物	bei4 zi3 zhi2 wu4
 要不得	yao4 bu4 de2
-要不是	yao4 bu2 shi4
+要不是	yao4 bu4 shi4
 要约	yao4 yue1
 见不得人	jian4 bu4 de2 ren2
-见怪不怪	jian4 guai4 bu2 guai4
-见死不救	jian4 si3 bu2 jiu4
-视而不见	shi4 er2 bu2 jian4
-觉得	jue2 de2
-解析几何	jie3 xi1 ji1 he2
-言不尽意	yan2 bu2 jin4 yi4
-言无不尽	yan2 wu2 bu2 jin4
-认得	ren4 de2
 讥讽	ji1 feng4
-记不住	ji4 bu2 zhu4
-记得	ji4 de2
+记不住	ji4 bu4 zhu4
 讽刺	feng4 ci4
-讽刺性	feng4 ci4 xing4
-讽喻	feng4 yu4
 识时务者为俊杰	shi4 shi2 wu4 zhe3 wei2 jun4 jie2
 诊脉	zhen3 mo4
-诬害	wu2 hai4
-诬蔑	wu2 mie4
-诬赖	wu2 lai4
-诬陷	wu2 xian4
-诲人不倦	hui3 ren2 bu2 juan4
-说一不二	shuo1 yi1 bu2 er4
-说不上	shuo1 bu2 shang4
-说不定	shuo1 bu2 ding4
-说不过去	shuo1 bu2 guo4 qu4
-说得过去	shuo1 de2 guo4 qu4
+说不上	shuo1 bu4 shang4
+说不过去	shuo1 bu4 guo4 qu4
 说服	shui4 fu2
 说服力	shui4 fu2 li4
 诸葛	zhu1 ge2
-读数	du2 shu3
-谆谆教诲	zhun1 zhun1 jiao4 hui3
-谈不上	tan2 bu2 shang4
-谥号	shi4 hao2
-谩骂	man2 ma4
-豁出去	huo1 chu1 qu4
+调处	tiao2 chu3
+谈不上	tan2 bu4 shang4
 豁口	huo1 kou3
-负载	fu4 zai3
-贪多嚼不烂	tan1 duo1 jiao2 bu2 lan4
 费米子	fei4 mi3 zi5
-赔不是	pei2 bu2 shi4
 赤道几内亚	chi4 dao4 ji3 nei4 ya3
-赶得及	gan3 de5 ji2
-起哄	qi3 hong1
 超强	chao1 qiang2
-跌跌撞撞	die2 die2 zhuang4 zhuang4
-跟不上	gen1 bu2 shang4
-跳蚤	tiao4 zao3
-踱步	duo4 bu4
-身分证	shen1 fen1 zheng4
 车长	che1 zhang3
 转弯抹角	zhuan3 wan1 mo3 jiao3
-转播	zhuan3 bo4
 转盘	zhuan3 pan2
 转败为胜	zhuan3 bai4 wei2 sheng4
 转转	zhuan3 zhuan3
 转轴	zhuan3 zhou2
 转速	zhuan3 su4
 轮转	lun2 zhuan3
-轰动一时	hong1 dong4 yi4 shi2
-轻佻	qing1 tiao2
 载入	zai4 ru4
-载歌载舞	zai3 ge1 zai3 wu3
 载波	zai3 bo1
-载运	zai3 yun4
-较为	jiao3 wei2
-较之	jiao3 zhi1
-较大	jiao3 da4
-辉锑矿	hui1 ti4 kuang4
-辘轳	lu4 lu2
-辣子	la4 zi3
-达赖喇嘛	da2 lai4 la3 ma1
-过不去	guo4 bu2 qu4
+过不去	guo4 bu4 qu4
 过得去	guo4 de5 qu4
-过意不去	guo4 yi4 bu2 qu4
-过目不忘	guo4 mu4 bu2 wang4
 过载	guo4 zai3
 运载	yun4 zai3
-这一下	zhe4 yi2 xia4
-这一来	zhe4 yi4 lai2
-这样一来	zhe4 yang4 yi4 lai2
-进一步	jin4 yi2 bu4
-进项	jin4 xiang4
-连续不断	lian2 xu4 bu2 duan4
-连绵不断	lian2 mian2 bu2 duan4
-连载	lian2 zai4
-述而不作	shu4 er2 bu2 zuo4
-逐个	zhu2 ge5
-逛逛	guang4 guang4
+逮捕	dai4 bu3
 逼供	bi1 gong1
-邋遢	la2 ta4
-那不勒斯	na4 bu2 le4 si1
-那时	na3 shi2
-那样	na3 yang4
-那边	na3 bian1
-邪不胜正	xie2 bu2 sheng4 zheng4
-郁郁不乐	yu4 yu4 bu2 le4
-部将	bu4 jiang4
-部署	bu4 shu4
-配不上	pei4 bu2 shang4
+配不上	pei4 bu4 shang4
 酒曲	jiu3 qu2
 酩酊大醉	ming2 ding3 da4 zui4
-醉翁之意不在酒	zui4 weng1 zhi1 yi4 bu2 zai4 jiu3
-采伐	cai3 fa2
-采邑	cai4 yi4
-里外不是人	li3 wai4 bu2 shi4 ren2
 里长	li3 zhang3
 重播	chong2 bo4
-野火烧不尽	ye3 huo3 shao1 bu2 jin4
-量变	liang2 bian4
-金不换	jin1 bu2 huan4
-钟子期	zhong1 zi3 qi2
-钳子	qian2 zi3
 钻头	zuan1 tou2
-铺垫	pu4 dian4
-铺盖	pu4 gai4
+钻探	zuan1 tan4
 铺轨	pu4 gui3
-镂刻	lou4 ke1
-镌刻	juan1 ke1
-长虫	chang2 chong2
-闲不住	xian2 bu2 zhu4
-闲散	xian2 san4
 间不容发	jian4 bu4 rong2 fa3
-闷葫芦	men1 hu2 lu2
-闷酒	men1 jiu3
-闷闷不乐	men1 men1 bu2 le4
-闷雷	men1 lei2
-闹嚷嚷	nao4 rang1 rang1
-闻达	wen4 da2
-防不胜防	fang2 bu2 sheng4 fang2
-阴魂不散	yin1 hun2 bu2 san4
 阿弥陀佛	a1 mi2 tuo2 fo2
-隔扇	ge2 shan4
-难为	nan2 wei2
-难处	nan2 chu3
-难得一见	nan2 de2 yi2 jian4
+难分难舍	nan2 fen1 nan2 she3
+难舍难分	nan2 she3 nan2 fen1
 难色	nan2 se4
-雀儿山	que4 er1 shan1
-雇佣	gu4 yong4
-雕刻	diao1 ke1
-雕刻品	diao1 ke1 pin3
-雕刻家	diao1 ke1 jia1
-雪白	xue4 bai2
-零散	ling2 san3
-零零散散	ling2 ling2 san3 san3
 露出	lou4 chu1
-靠不住	kao4 bu2 zhu4
-靠得住	kao4 de2 zhu4
-顾不上	gu4 bu2 shang4
+靠不住	kao4 bu4 zhu4
+顾不上	gu4 bu4 shang4
 顾不得	gu4 bu4 de2
-颟顸	man2 han1
-颠扑不破	dian1 pu1 bu2 po4
-风雨不透	feng1 yu3 bu2 tou4
-飞来横祸	fei1 lai2 heng2 huo4
-食欲不振	shi2 yu4 bu2 zhen4
 饽饽	bo2 bo2
 馄饨	hun2 dun4
 马匹	ma3 pi1
-马马虎虎	ma3 ma3 hu1 hu1
-驻扎	zhu4 zha2
-高不成低不就	gao1 bu4 cheng2 di1 bu2 jiu4
 高丽	gao1 li2
-魂不附体	hun2 bu2 fu4 ti3
-魔高一丈	mo2 gao1 yi2 zhang4
-鱼儿	yu2 er1
-鱼目混珠	yu2 mu4 hun3 zhu1
-鲜货	xian3 huo4
-鲱鱼	fei4 yu2
-鹤发童颜	he4 fa3 tong2 yan2
-默不作声	mo4 bu2 zuo4 sheng1
