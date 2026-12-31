@@ -1308,7 +1308,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| *d == Dialect::Tunisian && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| matches!(d, Dialect::Tunisian | Dialect::Libyan) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
         return p;
     }
     if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag | Region::Ye) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
@@ -1634,8 +1634,8 @@ fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     Some(out)
 }
 
-/// The present of Tunis: nimʃi, tiʃrab; the plural in -u drops the vowel of the stem (jiktbu) and is -iːw, -aːw after a vowel
-/// (jimʃiːw).
+/// The present of Tunis and Tripoli: nimʃi, tiʃrab; the plural in -u drops the vowel of the stem (jiktbu) and is -iːw, -aːw after a vowel
+/// (jimʃiːw; Tripoli jimʃu).
 fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     let person = match skeleton.chars().next()? {
         'ت' => "t",
@@ -1655,7 +1655,9 @@ fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     }.to_string()).collect();
     if they {
         let last = out.len() - 1;
-        if is_vowel(&out[last]) {
+        if is_vowel(&out[last]) && d == Dialect::Libyan {
+            out[last] = "u".into();
+        } else if is_vowel(&out[last]) {
             out[last].push('ː');
             out.push("w".into());
         } else {
@@ -1963,7 +1965,8 @@ fn schwa(s: &mut [String]) {
 /// vowel of the word stay.
 fn maghrebi(s: &mut Vec<String>, d: Dialect) {
     // Tunis drops u like the west but has a and i in a closed syllable (Wikipedia, "Tunisian Arabic phonology": three short vowels): xamsa
-    let tunis = d == Dialect::Tunisian;
+    // (Tripoli too: "Libyan Arabic")
+    let tunis = matches!(d, Dialect::Tunisian | Dialect::Libyan);
     let west = tunis || matches!(d, Dialect::Moroccan | Dialect::Algerian);
     let Some(last) = s.iter().rposition(|p| is_vowel(p)) else { return };
     for k in (1..last).rev() {
