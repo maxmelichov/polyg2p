@@ -1311,7 +1311,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| *d == Dialect::Tunisian && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
     if let Some(p) = Some(d).filter(|d| (matches!(d.region(), Region::Eg | Region::Lev) || *d == Dialect::Sudanese) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
@@ -1510,6 +1510,12 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         Region::Lev if !surface(d) => levantine(&mut out, &skeleton),
         Region::Mag => {
             maghrebi(&mut out, d);
+            // no long consonant at the end after a long vowel (daːr, raːs, ʕaːm)
+            if let [.., v, x, y] = &out[..] {
+                if v.ends_with('ː') && x == y {
+                    out.pop();
+                }
+            }
             if matches!(d, Dialect::Moroccan | Dialect::Algerian) {
                 schwa(&mut out);
             }
@@ -1605,7 +1611,8 @@ fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         [c1, c2] => {
             let hollow = |m: char| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h");
             let v = if hollow('و') { "u" } else if hollow('ي') || hollow('ا') { "i" } else { return None };
-            let v = if west { "ə" } else if d == Dialect::Lebanese || matches!(d.region(), Region::Gulf | Region::Iq) { "i" } else { v };
+            // (Algeria keeps the u: ruħt, ʃuft)
+            let v = if d == Dialect::Algerian && v == "u" { v } else if west { "ə" } else if d == Dialect::Lebanese || matches!(d.region(), Region::Gulf | Region::Iq) { "i" } else { v };
             out.extend([sound(c1)?, v.into(), sound(c2)?]);
         }
         [c1, c2, c3] => {
@@ -1659,18 +1666,20 @@ fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     Some(out)
 }
 
-/// The present of the hollow and doubled verbs in Iraq and the Gulf has no vowel in the prefix: aruːħ, truːħ, jruːħuːn.
+/// The present of the hollow verbs in Iraq, the Gulf and the Maghreb has no vowel in the prefix: aruːħ, truːħ, jruːħuːn (Maghreb
+/// jruːħu).
 fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let west = d.region() == Region::Mag;
     let person = match skeleton.chars().next()? {
-        'ا' => "a",
+        'ا' if !west => "a",
         'ت' => "t",
         'ي' => "j",
         'ن' => "n",
         _ => return None,
     };
     let rest = &skeleton['ا'.len_utf8()..];
-    let (v, end) = [("", ""), ("ون", "uː n"), ("ين", "iː n")].iter().find_map(|(e, s)| {
-        (e.is_empty() || matches!((person, *e), ("t" | "j", "ون") | ("t", "ين"))).then_some(())?;
+    let (v, end) = [("", ""), ("ون", "uː n"), ("ين", "iː n"), ("وا", "u"), ("و", "u"), ("ي", "i")].iter().find_map(|(e, s)| {
+        (e.is_empty() || west && matches!((person, *e), (_, "و" | "وا") | ("t", "ي")) || !west && matches!((person, *e), ("t" | "j", "ون") | ("t", "ين"))).then_some(())?;
         verb_table().get(rest.strip_suffix(e)?).map(|v| (v, *s))
     })?;
     if v[0] != "h" || v[2] == "-" || v[2].ends_with(['a', 'i']) || !matches!(rest.chars().nth(1), Some('و' | 'ي' | 'ا')) {

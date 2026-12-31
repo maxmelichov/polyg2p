@@ -47,6 +47,12 @@ fn past() {
 }
 
 #[test]
+fn algiers_and_rabat() {
+    check(Lang::ArDz, &[("تروح", "truːħ"), ("رحنا", "ruħna"), ("يديرو", "jdiːru")]);
+    check(Lang::ArMa, &[("نشوف", "nʃuːf")]);
+}
+
+#[test]
 fn tunis() {
     check(Lang::ArTn, &[("خَمْسة", "xamsa"), ("نمشي", "nimʃi"), ("يكتبو", "jiktbu"), ("يمشيو", "jimʃiːw")]);
 }
