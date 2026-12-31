@@ -354,3 +354,44 @@ fn accents_of_joined_words() {
     .collect();
     assert!(bad.is_empty(), "{bad:#?}");
 }
+
+/// Words that the dictionary cuts in two or reads another way (`data/ja_readings.tsv`), kanji that stand alone, readings that follow
+/// from the words around them.
+#[test]
+fn readings_in_context() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    let kana = |t: &str| ja.prosody_kana(t).chars().filter(|c| !"^$?[]#_".contains(*c)).collect::<String>();
+    let bad: Vec<String> = [
+        ("新しい宮殿", "アタラシイキューデン"),
+        ("一万人", "イチマンニン"),
+        ("万人の自由", "バンニンノジユー"),
+        ("白髪が増えた", "シラガガフエタ"),
+        ("黄色い花と黄色の花", "キイロイハナトキイロノハナ"),
+        ("老犬と小猫", "ローケントコネコ"),
+        ("好きな人がいない", "スキナヒトガイナイ"),
+        ("日本人がいない", "ニホンジンガイナイ"),
+        ("高級車", "コーキューシャ"),
+        ("三つ上の人", "ミッツウエノヒト"),
+        ("雨が降りそうだ", "アメガフリソーダ"),
+        ("バスを降りた", "バスヲオリタ"),
+        ("お腹が空いている", "オナカガスイテイル"),
+        ("席が空いている", "セキガアイテイル"),
+        ("店が開いている", "ミセガアイテイル"),
+        ("筋が通っている", "スジガトーッテイル"),
+        ("学校に通っている", "ガッコーニカヨッテイル"),
+        ("放っておいて", "ホーッテオイテ"),
+        ("この辺に", "コノヘンニ"),
+        ("この種の猫", "コノシュノネコ"),
+        ("そんな風に", "ソンナフーニ"),
+        ("風に吹かれて", "カゼニフカレテ"),
+        ("金を借りる", "カネヲカリル"),
+        ("金の指輪", "キンノユビワ"),
+        ("お米", "オコメ"),
+        ("稼ぎ手", "カセギテ"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}

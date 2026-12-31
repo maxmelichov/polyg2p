@@ -898,7 +898,8 @@ data/id_e.tsv - which e of 4,000 rarer Indonesian words is a schwa, from schwa_d
     MIT License, Copyright (c) 2026 Akmal), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
     contradicts; built by tools/id_e.py
 
-data/ja_accents.tsv - accents of about 1,800 Japanese words, compiled into the crate: made by tools/ja_accents.py from UniDic 2.1.2
+data/ja_accents.tsv, data/ja_readings.tsv - accents of about 1,800 and readings of about 400 Japanese words, compiled into the crate: made by
+    tools/ja_accents.py and tools/ja_readings.py from UniDic 2.1.2
     (https://clrd.ninjal.ac.jp/unidic/, as packaged in unidic-lite), used under its BSD licence:
 
     Copyright (c) 2011-2013, The UniDic Consortium
