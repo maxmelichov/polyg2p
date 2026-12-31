@@ -36,7 +36,7 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
         return 1;
     }
     // пяцьдзеся́т, шасцідзеся́ты
-    if ["дзесят", "дзесяты", "дзесятых", "дзесятыя", "дзесятая", "дзесятага", "дзесятым"].iter().any(|e| w.ends_with(e)) && nv > 2 {
+    if !w.starts_with("восем") && ["дзесят", "дзесяты", "дзесятых", "дзесятыя", "дзесятая", "дзесятага", "дзесятым"].iter().any(|e| w.ends_with(e)) && nv > 2 {
         let tail = w[w.rfind("дзесят").unwrap_or(0)..].chars().filter(|&c| is_vowel(c)).count();
         return nv - tail + 1;
     }

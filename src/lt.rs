@@ -133,6 +133,26 @@ fn tagged(c: &[char], nu: &[(usize, usize)]) -> Accent {
     }
 }
 
+/// The comparative of adjectives (`gražesnis`) has one stress pattern, the fourth: the nucleus counted from the `e` of `-esn-`,
+/// and whether its `a e` is long. `None`: another word.
+fn comparative(c: &[char], nu: &[(usize, usize)]) -> Option<(usize, bool)> {
+    const STEM: &[&str] = &["is", "ė", "į", "ę", "io", "ei", "įjį", "iąją", "iojo", "iajai"];
+    const LAST: &[&str] = &["ėje", "ėse", "ėmis", "iame", "iuose"];
+    const FIRST: &[&str] = &[
+        "i", "iu", "e", "es", "ės", "iam", "iems", "iais", "ių", "ius", "ėms", "ysis", "ioji", "ieji", "iajam", "iajame", "iuoju", "iąja", "iosios", "iųjų",
+        "iesiems", "iosioms", "iaisiais", "iosiomis", "iuosiuose", "iosiose", "iojoje", "iuosius", "iąsias",
+    ];
+    let k = (2..c.len().saturating_sub(3)).rev().find(|&k| c[k..k + 3] == ['e', 's', 'n'])?;
+    let end: String = c[k + 3..].iter().collect();
+    let e = nu.iter().position(|n| n.0 == k).filter(|&e| e > 0)?;
+    match end.as_str() {
+        x if STEM.contains(&x) => Some((e, false)),
+        x if FIRST.contains(&x) => Some((e + 1, x.starts_with("iam") || x.starts_with("iaja"))),
+        x if LAST.contains(&x) => Some((nu.len() - 1, false)),
+        _ => None,
+    }
+}
+
 /// Is the word read alike whatever the tagger says? `code`: its stress code; `at`: its stress is written, or it has none.
 fn settled(c: &[char], nu: &[(usize, usize)], code: Option<&str>, at: bool) -> bool {
     let code = code.filter(|v| v.starts_with(|d: char| d.is_ascii_digit()));
@@ -231,6 +251,8 @@ fn read(w: &str, tagger: bool) -> String {
         a = if !tagger || settled(&c, &nu, code, written.is_some() || UNSTRESSED.contains(&plain.as_str())) { Accent { at: Some(0), ..a } } else { tagged(&c, &nu) };
         if let Some(code) = code {
             apply_code(&mut a, code, &c, &nu);
+        } else if let Some((k, long)) = comparative(&c, &nu) {
+            (a.at, a.long) = (Some(k), long);
         }
     }
     if let Some((k, long)) = written {
