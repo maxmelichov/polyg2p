@@ -1,0 +1,32 @@
+//! Everyday words and the present tense of the Arabic dialects, on the rules alone.
+use polyg2p::{phonemize, Lang};
+
+fn check(lang: Lang, rows: &[(&str, &str)]) {
+    for (w, want) in rows {
+        assert_eq!(phonemize(w, lang).replace(['ˈ', 'ˌ'], ""), *want, "{w} {lang:?}");
+    }
+}
+
+#[test]
+fn present_of_egypt() {
+    check(Lang::ArEg, &[("بشوف", "baʃuːf"), ("بتشوفي", "bitʃuːfi"), ("بيشوفوا", "biʃuːfu"), ("بنعمل", "biniʕmil"), ("بيشرب", "bijiʃrab"), ("هيكتب", "hajiktib"), ("بياكل", "bijaːkul"), ("بيحكوا", "bijiħku"), ("بياكلوا", "bijaːklu"), ("بكره", "bukra")]);
+}
+
+#[test]
+fn present_of_the_levant() {
+    check(Lang::ArLb, &[("بشوف", "bʃuːf"), ("بتعمل", "btaʕmil"), ("بيشرب", "bjiʃrab"), ("منشوف", "minʃuːf"), ("بحترم", "biħtrim")]);
+    check(Lang::ArPs, &[("بشوف", "baʃuːf"), ("بيشرب", "biʃrab"), ("بتشوفيهم", "bitʃuːfiːhum"), ("بعتمد", "biʕtmid")]);
+}
+
+#[test]
+fn present_of_morocco() {
+    check(Lang::ArMa, &[("كنمشي", "kənmʃi"), ("كتعرف", "kətʕrəf"), ("كنشوف", "kənʃuːf"), ("كيشربو", "kəjʃərbu"), ("كتاب", "ktaːb")]);
+}
+
+#[test]
+fn words_that_look_like_others() {
+    for l in [Lang::ArEg, Lang::ArLb, Lang::ArGulf, Lang::ArIq, Lang::ArMa] {
+        assert!(phonemize("هو بس", l).ends_with("bass"), "{l:?}");
+    }
+    check(Lang::ArLb, &[("كبير", "kbiːr"), ("كتير", "ktiːr")]);
+}

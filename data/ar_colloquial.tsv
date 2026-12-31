@@ -320,3 +320,112 @@
 يعني	LEV,EG,GULF,IQ	j a ʕ n i
 يجب	LEV,EG,GULF,IQ	j a ج i b
 يسطا	EG	j a s tˤ a
+# everyday words that the tagger reads as another word of the same letters (bass "but", not būs "kiss")
+بس	colloquial	b a s s
+ايضا	colloquial	a j ض a n
+كلمه	LEV,EG	k i l m e
+اشي	LEV	i ʃ i
+هلا	LEV	h a l l a ʔ
+عنا	LEV	ʕ i n n a
+نص	LEV,EG,GULF,IQ	n u sˤ sˤ
+مشان	LEV	m i ʃ aː n
+منشان	LEV	m i n ʃ aː n
+نحنا	LEV	n i ħ n a
+طرابلس	LEV	tˤ r aː b l u s
+خليها	LEV,EG,GULF,IQ	x a l l iː h a
+خليه	LEV,EG	x a l l iː
+خليني	LEV,EG,GULF,IQ	x a l l iː n i
+خليك	LEV,EG,GULF,IQ	x a l l iː k
+خلينا	LEV,EG,GULF,IQ	x a l l iː n a
+يسلمو	LEV	j i s l a m u
+تلاتة	EG	t a l aː t a
+تلاتة	LEV	t l aː t e
+حداشر	EG	ħ i d aː ʃ a r
+وش	EG	w i ʃ ʃ
+ودن	EG	w i d n
+بق	EG	b u ʔ ʔ
+عضم	EG	ʕ a dˤ m
+توم	EG	t oː m
+شباك	LEV,EG	ʃ i b b aː k
+سرير	EG	s i r iː r
+فلوس	EG	f i l uː s
+فلوس	GULF	f l uː s
+جه	EG	ج i h
+جت	EG	ج a t
+جيت	EG	ج eː t
+خدت	EG	x a d t
+كلت	EG	k a l t
+شربت	EG	ʃ i r i b t
+شربت	LEV	ʃ r i b t
+عملتوا	EG	ʕ a m a l t u
+سمعت	EG	s i m i ʕ t
+سمعت	LEV	s m i ʕ t
+هناك	GULF	h n aː k
+هني	GULF	h n iː
+جبن	GULF	ج i b i n
+ريل	GULF	r iː l
+شنو	IQ	ʃ i n u
+شوكت	IQ	ʃ w a k i t
+يم	IQ	j a m
+صغير	IQ	z ɣ a j j i r
+نتوما	ar-ma	n t uː m a
+مع	ar-ma	m ʕ a
+امتى	ar-ma	i m t a
+مورا	ar-ma	m uː r a
+نيف	ar-ma	n iː f
+دري	ar-ma	d ə r r i
+درية	ar-ma	d ə r r i j j a
+خويا	ar-ma	x uː j a
+وجه	ar-ma	w ʒ ə h
+تمنية	ar-ma	t m ə n j a
+حداش	ar-ma	ħ d aː ʃ
+طوموبيل	ar-ma	tˤ u m u b iː l
+طيب	LEV	tˤ a j j i b
+سوريا	LEV	s uː r j a
+# Egypt: numbers, family, home (Hinds and Badawi 1986, "A Dictionary of Egyptian Arabic")
+هما	EG	h u m m a
+دي	EG	d i
+انهي	EG	a n h i
+بكام	EG	b i k aː m
+عند	EG	ʕ a n d
+جنب	EG	ج a m b
+لحد	EG	l a ħ a d d
+تمانية	EG	t a m a n j a
+اتناشر	EG	i t n aː ʃ a r
+تلتاشر	EG	t a l a tˤ tˤ aː ʃ a r
+اربعتاشر	EG	a r b a ʕ tˤ aː ʃ a r
+خمستاشر	EG	x a m a s tˤ aː ʃ a r
+ستاشر	EG	s i tˤ tˤ aː ʃ a r
+سبعتاشر	EG	s a b a ʕ tˤ aː ʃ a r
+تمنتاشر	EG	t a m a n tˤ aː ʃ a r
+تسعتاشر	EG	t i s a ʕ tˤ aː ʃ a r
+الضهر	EG	i dˤ dˤ u h r
+دقيقة	EG	d i ʔ iː ʔ a
+ثانية	EG	s a n j a
+جوزي	EG	ج oː z i
+مراتي	EG	m i r aː t i
+جدي	EG	ج i d d i
+جدتي	EG	ج i d d i t i
+جدو	EG	ج i d d u
+عمي	EG	ʕ a m m i
+تيتا	EG	t eː t a
+كتف	EG	k i t f
+صباع	EG	sˤ u b aː ʕ
+رجل	EG	r i ج l
+رز	EG	r u z z
+فراخ	EG	f i r aː x
+جبنة	EG	ج i b n a
+تلاجة	EG	t a l l aː ج a
+تليفون	EG	t i l i f oː n
+ترابيزة	EG	t a r a b eː z a
+قد	EG	ʔ a d d
+معلقة	EG	m a ʕ l a ʔ a
+كنبة	EG	k a n a b a
+سكينة	EG	s i k k iː n a
+كوباية	EG	k u b b aː j a
+غسالة	EG	ɣ a s s aː l a
+نور	EG	n uː r
+متأخر	EG	m i t ʔ a x x a r
+فاكهة	EG	f a k h a
+فاكهه	EG	f a k h a
+اوضة	EG	oː dˤ a
