@@ -1,5 +1,10 @@
 # Ukrainian (`uk`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> stress tables (`data/uk_suffix.tsv`, `data/uk_stem.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 Rules-only engine with ending/stem stress statistics compiled in, plus an optional
 CC BY-SA stress lexicon (`uk.lex`). Output follows espeak-ng's `uk` symbol
 conventions; the pronunciations follow standard Ukrainian orthoepy where espeak

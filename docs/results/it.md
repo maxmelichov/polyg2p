@@ -1,5 +1,10 @@
 # Italian (`it`): stress and e/o quality against an independent lexicon (2026-11-28)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> tables of stress and of open and closed e, o (`data/it_suffix.tsv`, `data/it_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 PhonItalia 1.10 (non-commercial, evaluation only, nothing from it is in the repo) scores 5,000 sampled forms (dev and test
 halves cut by md5 parity, test scored once). Italian stress is counted with the glide of -zione/-ia/-io read as notation
 (an unstressed i or u directly before the stress mark is the glide j or w), so `tsiˈone` and `tsːjˈone` have the same nucleus count.

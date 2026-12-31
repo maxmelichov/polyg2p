@@ -1,5 +1,10 @@
 # European Portuguese (`pt-pt`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/pt_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 A variant of `pt` (`src/pt_pt.rs`), selected with the code `pt-pt`. It shares with
 Brazil the reading of letters into segments, stress, nasal vowels, `x`, the
 open/closed statistics of stressed e/o, abbreviations, units and dates. Its own:

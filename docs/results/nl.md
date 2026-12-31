@@ -1,5 +1,10 @@
 # Dutch (`nl`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of verbs in -eren (`data/nl_eren.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 Rules-only engine (`src/nl.rs`), espeak-ng `nl` notation. Gold: WikiPron `nld_latn_broad.tsv`
 (58 539 entries, 45 826 single-word headwords). Both outputs are collapsed with
 `tools/collapse_nl.py` (ɦ/h, ʏ/ɵ, ɛi̯/ɛɪ, œy̯/œy, ɑu̯/ʌʊ, ɪː/eː, ɔː/oː before r, ts/s in -tie,

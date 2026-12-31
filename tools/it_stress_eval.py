@@ -1,9 +1,13 @@
 """Build an unbiased-ish ending->stress table and evaluate on held-out words vs espeak."""
-import collections, random, sys, unicodedata
+import collections, os, random, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import is_test
 VL = "aeiouàèéìòóùíú"
 lex = {}
 for line in open('it_lex.tsv'):
     w, st, op = line.rstrip('\n').split('\t')[:3]
+    if is_test(w):
+        continue
     lex[w] = (None if st == '-' else int(st), op)
 words = sorted(lex)
 random.seed(1)

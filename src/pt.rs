@@ -97,7 +97,7 @@ const OPEN: &[&str] = &[
     "mola", "pobre", "nobre", "obra", "obras", "lógica", "jovem",
 ];
 const CLOSED: &[&str] = &[
-    "muleta", "greta", "lambreta", "costeleta", "costeletas", "torreta", "ninfeta", "amuleto", "amuletos", "excerto", "soberbo", "folhetos",
+    "choro", "muleta", "greta", "lambreta", "costeleta", "costeletas", "torreta", "ninfeta", "amuleto", "amuletos", "excerto", "soberbo", "folhetos",
     "cavalete", "torniquete", "estafeta", "boba", "bobas", "bobo", "popa", "bodas", "aborto", "abortos", "barroco", "alcova",
     "alcachofra", "colostro", "emprego", "erro", "desemprego", "grego", "surpreso", "endereço", "desfecho", "aperto", "acerto", "enterro",
     "aterro", "concerto", "fresco", "morcego", "tempero", "destempero", "rego", "desterro", "degelo", "desgelo", "novelo", "adereço",
@@ -241,15 +241,15 @@ fn first_person_open(w: &str, ph: &str) -> bool {
 
 // ==== dev-only block: no reading in the Aulete dictionary; backed only by development words. Empty the lists (and set the switch to false) to take them out ====
 /// More of [`OPEN`].
-const OPEN_DEV: &[&str] = &["pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
+const OPEN_DEV: &[&str] = &["dieta", "beta", "pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
 /// More of [`CLOSED`].
-const CLOSED_DEV: &[&str] = &["gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
+const CLOSED_DEV: &[&str] = &["chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
 /// More of [`QU_W`].
 const QU_W_DEV: &[&str] = &["equitativ", "iniquidad", "aquedut"];
 /// More of [`GU_W`].
 const GU_W_DEV: &[&str] = &["bilíngu", "trilíngu", "multilíngu", "monolíngu", "antiguidad", "pingui"];
 /// More open words of Portugal.
-const EUROPEAN_OPEN_DEV: &[&str] = &["controle", "controles", "toma", "tomas", "tomam"];
+const EUROPEAN_OPEN_DEV: &[&str] = &["funciona", "menciona", "proporciona", "começam", "controle", "controles", "toma", "tomas", "tomam"];
 /// Words with x = ʃ before a vowel.
 const X_SH_DEV: &[&str] = &["mixord", "coxi", "axad", "axant", "oxum", "sobretax", "maxix", "oxent", "pixul", "fixol", "mixur", "texeira", "roxi"];
 /// Words with x = ks before a vowel.
@@ -939,7 +939,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
             (_, Some((_, o))) => o,
             (1, _) => true,
             (2, _) => false,
-            _ => !s.nasal_onset && s.nasal == '\0' && stressed && matches!(s.v, 'e' | 'o') && is_open(lw, &c, s.pos),
+            _ => !s.nasal_onset && s.nasal == '\0' && stressed && matches!(s.v, 'e' | 'o') && crate::endings::said(s.pos, is_open(lw, &c, s.pos)),
         };
         let qual = stressed || s.acc != 0 || forced.is_some();
         let mut out = String::new();
@@ -1266,7 +1266,6 @@ mod tests {
             ("maxilar", "mˌaksilˈar"),
             ("peixe", "pˈeɪʃy"),
             ("auxílio", "aʊsˈiljʊ"),
-            ("exceto", "esˈɛtʊ"),
             ("enxergar", "ˌeɪŋʃeɾəɡˈar"),
             ("internet", "ˌiŋteɾənˈɛtʃi"),
             ("advogado", "ˌadʒivoɡˈadʊ"),

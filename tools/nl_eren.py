@@ -3,15 +3,19 @@ e before r is a schwa (ver-ANDER-en) vs a stressed eː (stud-EREN), keyed by the
 
     POLYG2P_SRC=sources python tools/nl_eren.py > data/nl_eren.tsv
 
-Only aggregate counts are stored (no pronunciations), so the table is not a derivative lexicon.
+Only aggregate counts are stored (no pronunciations), so the table is not a derivative lexicon. Test words
+(tools/test_words.py) are left out.
 """
 import collections, hashlib, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import is_test
 
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sources"))
 cnt = collections.defaultdict(lambda: [0, 0])
 for line in open(os.path.join(SRC, "nld_latn_broad.tsv"), encoding="utf8"):
     w, p = line.rstrip("\n").split("\t")
-    if not w.isalpha() or not w.islower():
+    if not w.isalpha() or not w.islower() or is_test(w):
         continue
     if int(hashlib.sha256(w.encode()).hexdigest(), 16) % 5 == 0:  # the test words (docs/test-hygiene.md)
         continue

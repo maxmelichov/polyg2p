@@ -1,5 +1,10 @@
 # Catalan, Central (`ca`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/ca_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The table is now counted without
+> the test words; see [data-files.md](../data-files.md#these-tables-had-seen-the-test-words).
+
 Rules only (`src/ca.rs`, no lexicon, no model) plus one small statistics table
 (`data/ca_open.tsv`: open/closed quality of unaccented stressed e/o by word
 ending, aggregate counts derived from Wiktionary). Notation follows espeak-ng's

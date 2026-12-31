@@ -6,9 +6,14 @@ optionally with one or two letters of left context) the frequency-weighted share
 of words (wordfreq zipf) that have an open vowel (ɛ/ɔ) and the number of words. Only counts are stored, no
 pronunciations, so the table is a derived statistic, not a copy of the lexicon.
 
+Test words (tools/test_words.py) are left out.
+
 usage: pt_open.py [--src DIR] [--out data/pt_open.tsv] [--exclude WORDFILE] [--min N]
 """
-import argparse, collections, os, unicodedata
+import argparse, collections, os, sys, unicodedata
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import is_test
 
 try:
     from wordfreq import zipf_frequency
@@ -90,7 +95,7 @@ def stress(w, nuc):
     return len(nuc) - 1
 
 
-GOLD_V = set("aeiouɐɛɔɪʊæ")
+GOLD_V = set("aeiouɐɛɔɪʊæɨ")
 
 
 def gold_vowels(p):
@@ -107,20 +112,13 @@ def gold_vowels(p):
     return out
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--src", default=os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(__file__), "..", "sources")))
-    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "pt_open.tsv"))
-    ap.add_argument("--exclude", default=None, help="file of words to leave out (held-out evaluation)")
-    ap.add_argument("--min", type=int, default=2, help="minimum number of distinct words behind a key")
-    a = ap.parse_args()
-    excl = set()
-    if a.exclude:
-        excl = {l.strip().lower() for l in open(a.exclude, encoding="utf8")}
-    stats = collections.defaultdict(collections.Counter)
+def qualities(path, excl=()):
+    """word -> how many of its readings have the stressed e or o open (True) and closed (False)"""
     per_word = collections.defaultdict(collections.Counter)
-    for line in open(os.path.join(a.src, "por_latn_bz_broad.tsv"), encoding="utf8"):
+    for line in open(path, encoding="utf8"):
         w, p = line.rstrip("\n").split("\t")
+        if is_test(w):
+            continue
         w = unicodedata.normalize("NFC", w).lower()
         if not w.isalpha() or w in excl or any(c not in "abcdefghijklmnopqrstuvwxyzçáéíóúâêôãõàü" for c in w):
             continue
@@ -139,6 +137,21 @@ def main():
             per_word[w][ph == "ɛ"] += 1
         elif ph in "oɔ" and letters[0] == "o":
             per_word[w][ph == "ɔ"] += 1
+    return per_word
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", default=os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(__file__), "..", "sources")))
+    ap.add_argument("--out", default=os.path.join(os.path.dirname(__file__), "..", "data", "pt_open.tsv"))
+    ap.add_argument("--exclude", default=None, help="file of words to leave out (held-out evaluation)")
+    ap.add_argument("--min", type=int, default=2, help="minimum number of distinct words behind a key")
+    a = ap.parse_args()
+    excl = set()
+    if a.exclude:
+        excl = {l.strip().lower() for l in open(a.exclude, encoding="utf8")}
+    stats = collections.defaultdict(collections.Counter)
+    per_word = qualities(os.path.join(a.src, "por_latn_bz_broad.tsv"), excl)
     for w, c in per_word.items():
         nuc = nuclei(w)
         st = stress(w, nuc)
