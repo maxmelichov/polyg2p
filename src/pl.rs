@@ -138,7 +138,11 @@ fn stems(w: &str) -> std::borrow::Cow<'_, str> {
         let at = p.find("zi").unwrap_or(0);
         return format!("{}ẓ{}", &w[..at], &w[at + 1..]).into();
     }
-    for (stem, sounds) in STEMS {
+    // a stem with a letter that the word does not have is passed over
+    static LETTERS: std::sync::OnceLock<Vec<u32>> = std::sync::OnceLock::new();
+    let letters = |x: &str| x.bytes().filter(u8::is_ascii_lowercase).fold(0u32, |m, b| m | 1 << (b - b'a'));
+    let of_word = letters(w);
+    for ((stem, sounds), _) in STEMS.iter().zip(LETTERS.get_or_init(|| STEMS.iter().map(|x| letters(x.0)).collect())).filter(|x| x.1 & !of_word == 0) {
         let (from, to) = (stem.trim_start_matches('^'), stem.ends_with('$'));
         let from = from.trim_end_matches('$');
         let hit = if to { w == from } else if stem.starts_with('^') { w.starts_with(from) } else { w.contains(from) };

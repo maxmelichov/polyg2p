@@ -1127,7 +1127,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             }
         }
     }
-    for (pre, idx, phone) in FIRST_PART.iter().chain(FIRST_PART_DEV) {
+    let first = lw.as_bytes().first().copied();
+    for (pre, idx, phone) in FIRST_PART.iter().chain(FIRST_PART_DEV).filter(|x| x.0.as_bytes().first().copied() == first) {
         if lw.starts_with(pre) {
             if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
                 segs[nuclei[p]].ph = phone;
@@ -1136,7 +1137,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
     }
     // sobrepassat, sobrevolada: in the verbs the o is reduced
     let sobre_verb = lw.starts_with("sobre") && ["at", "ada", "ats", "ades", "it", "ida", "its", "ides", "uda"].iter().any(|x| lw.ends_with(x)) && !lw.ends_with("etat");
-    for (pre, idx, phone) in UNREDUCED.iter().filter(|x| !(sobre_verb && x.0 == "sobre")) {
+    for (pre, idx, phone) in UNREDUCED.iter().filter(|x| x.0.as_bytes().first().copied() == first && !(sobre_verb && x.0 == "sobre")) {
         if lw.starts_with(pre) {
             if let Some(sg) = segs.iter_mut().find(|sg| sg.nucleus && sg.idx == *idx) {
                 sg.ph = phone;

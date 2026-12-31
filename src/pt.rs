@@ -602,7 +602,7 @@ fn open_part(lw: &str) -> Option<usize> {
         // the vowel that is open is the capital; the second part must not start so
         ("aEro", &[]), ("tEleator", &[]), ("tElespec", &[]),
     ];
-    let starts = |p: &str| lw.len() >= p.len() && lw.is_char_boundary(p.len()) && lw[..p.len()].to_lowercase() == p.to_lowercase();
+    let starts = |p: &str| lw.len() >= p.len() && lw.as_bytes()[..p.len()].eq_ignore_ascii_case(p.as_bytes());
     let at = |p: &str| p.chars().position(|x| x.is_ascii_uppercase());
     if let Some(p) = OPEN_STARTS_DEV.iter().find(|p| starts(p)) {
         return at(p);
