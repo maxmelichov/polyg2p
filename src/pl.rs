@@ -109,6 +109,46 @@ const PHON: &[(&str, &str)] = &[
     ("pizzę", "pˈitstsɛ"), ("pizze", "pˈitstsɛ"), ("pizzerii", "pitstsˈɛrji"), ("pizzeria", "pitstsˈɛrja"),
 ];
 
+/// Stems in the letters of their sounds: `ṡ` and `ẓ` are s and z that i does not soften (si of loans; the prefixes z-, bez-, roz-, dez-
+/// before i: bezimienny), cz the ch of Spanish and English loans, sz the sch of German names.
+const STEMS: &[(&str, &str)] = &[
+    ("^chile$", "czile"), ("^chilij", "czilij"), ("^chillo", "czilo"), ("^chillu", "czilu"), ("^chilln", "cziln"), ("^macho$", "maczo"), ("^machism", "maczizm"), ("^rancho", "ranczo"),
+    ("^poncho", "ponczo"), ("^nacho$", "naczo"), ("^nachos", "naczos"), ("^gazpacho", "gaspaczo"), ("^enchilad", "encziład"), ("^kimchi", "kimczi"),
+    ("^schmidt", "szmit"), ("^schneider", "sznajder"), ("^schul", "szul"), ("^schwarz", "szwarc"), ("^schum", "szum"),
+    ("^schil", "szil"), ("^schub", "szub"), ("^schopen", "szopen"), ("^schind", "szind"), ("^schengen", "szengen"), ("^schröd", "szred"),
+    ("^sherry", "szeri"), ("^sashim", "saszim"), ("^shogun", "szogun"), ("^macintosh", "makintosz"), ("^anschluss", "anszlus"),
+    ("schmerz", "szmerc"), ("volksdeutsch", "folksdojcz"),
+    ("^singapur", "ṡingapur"), ("^sigma", "ṡigma"), ("^eliksir", "elikṡir"), ("^missisipi", "miṡiṡipi"),
+    ("^helsin", "helṡin"), ("^helsiń", "helṡiń"), ("^epsilon", "epṡilon"), ("^silikon", "ṡilikon"), ("^singiel", "ṡingiel"),
+    ("^singel", "ṡingel"), ("^pleksiglas", "plekṡiglas"), ("^tbilisi", "tbiliṡi"),
+    ("^cosinus", "koṡinus"), ("^sinuso", "ṡinuso"), ("^silos", "ṡilos"), ("^cirrus", "ċirrus"), ("^ksi$", "kṡi"), ("^brasília", "braṡilia"),
+    ("^zimbabwe", "ẓimbabwe"), ("^zanzibar", "zanẓibar"), ("^muezzin", "mueẓin"), ("^muezin", "mueẓin"), ("^dzadzik", "dzadẓik"),
+    ("jacuzzi", "dżakuẓi"), ("^jazz", "dżez"), ("^grizzly", "grizli"), ("^mozzarell", "mocarel"), ("^brazzav", "brazaw"),
+    ("^zautom", "załtom"), ("^zautor", "załtor"), ("^zauton", "załton"), ("^nautyk", "nałtyk"), ("aikid", "ajkid"),
+];
+
+/// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise.
+const HARD_Z: &[&str] = &[
+    "zident", "zidea", "zilustr", "zimit", "zimpor", "zimpl", "zimpr", "zindo", "zindu", "zindy", "zinf", "zinst", "zinte", "zinwe", "zinwi", "ziryt",
+    "zignor", "zizol", "bezi", "dezi", "rozigr", "rozind", "rozisk", "kwazi",
+];
+
+fn stems(w: &str) -> std::borrow::Cow<'_, str> {
+    if let Some(p) = HARD_Z.iter().find(|p| w.starts_with(**p)) {
+        let at = p.find("zi").unwrap_or(0);
+        return format!("{}ẓ{}", &w[..at], &w[at + 1..]).into();
+    }
+    for (stem, sounds) in STEMS {
+        let (from, to) = (stem.trim_start_matches('^'), stem.ends_with('$'));
+        let from = from.trim_end_matches('$');
+        let hit = if to { w == from } else if stem.starts_with('^') { w.starts_with(from) } else { w.contains(from) };
+        if hit {
+            return w.replacen(from, sounds, 1).into();
+        }
+    }
+    w.into()
+}
+
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Kind {
     Vowel,
@@ -227,7 +267,8 @@ pub fn word(w: &str) -> String {
     if let Some(r) = crate::loans::respell("pl", &lw) {
         return word(&r);
     }
-    let c: Vec<char> = lw.chars().collect();
+    let respelled = stems(&lw);
+    let c: Vec<char> = respelled.chars().collect();
     // a lone consonant letter (abbreviations: r., s., m) is read by its name
     if c.len() == 1 && (!is_vowel_letter(c[0]) || c[0] == 'y') && !matches!(c[0], 'w' | 'z') && c[0].is_ascii_alphabetic() {
         let name = LETTERS.unwrap()[(c[0] as u8 - b'a') as usize];
@@ -285,7 +326,10 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         match ch {
             'a' => {
                 let prefix = i == 1 && matches!(c[0], 'n' | 'z');
-                if nx == 'u' && !prefix {
+                // (popularnonaukowy, pozaustrojowy, Kafarnaum)
+                let next: String = c[i + 1..].iter().take(3).collect();
+                let apart = i > 0 && (prev == 'n' && matches!(next.as_str(), "uko" | "uka" | "uki" | "ukę" | "uką" | "ucz") || next == "ust" && prev == 'z' || next == "um");
+                if nx == 'u' && !prefix && !apart {
                     segs.push(seg("a", Kind::Vowel));
                     segs.push(seg("w", Kind::Son));
                     i += 2;
@@ -296,7 +340,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             'e' => {
                 // eu diphthong in loans (Europa, neutralny), not ie-u or final -eum/-eus(z)
                 let tail: String = c.get(i + 2..).unwrap_or(&[]).iter().collect();
-                let latin = tail == "m" || tail == "s" || tail == "sz";
+                let latin = tail == "m" || tail == "s" || tail.starts_with("sz") || prev == 'z' && c[..i].starts_with(&['p', 'r']) && i == 3 || prev == 'l' && tail.starts_with("t") || prev == 'l' && tail.starts_with("ck") || prev == 'l' && tail.starts_with("cc");
                 if nx == 'u' && prev != 'i' && !latin {
                     segs.push(seg("ɛ", Kind::Vowel));
                     segs.push(seg("w", Kind::Son));
@@ -306,7 +350,16 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 segs.push(seg("ɛ", Kind::Vowel));
             }
             'i' => segs.push(seg("i", Kind::Vowel)),
-            'o' => segs.push(seg("ɔ", Kind::Vowel)),
+            'o' => {
+                segs.push(seg("ɔ", Kind::Vowel));
+                // asteroida, sinusoidalny
+                let before: String = c[..i].iter().collect();
+                if nx == 'i' && nx2 == 'd' && is_vowel_letter(at(i + 3)) && ["aster", "planet", "ṡinus"].contains(&before.as_str()) {
+                    segs.push(seg("j", Kind::Son));
+                    i += 2;
+                    continue;
+                }
+            }
             'ó' | 'u' => segs.push(seg("u", Kind::Vowel)),
             'y' => segs.push(seg("ɨ", Kind::Vowel)),
             'ą' => segs.push(seg("ɔ", Kind::NasalO)),
@@ -434,7 +487,16 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 }
             }
             'ś' => segs.push(obs("ɕ")),
+            'ṡ' => segs.push(obs("s")),
+            'ẓ' => segs.push(obs("z")),
+            'ċ' => segs.push(obs("ts")),
             'z' => {
+                // bezzałogowy, rozzłościć, zza: the prefix and the next sound
+                if nx == 'z' && (i == 0 || i == 2 && matches!((c[0], c[1]), ('b', 'e') | ('r', 'o'))) {
+                    segs.push(obs("z"));
+                    i += 1;
+                    continue;
+                }
                 if nx == 'z' {
                     // pizza, mozzarella
                     segs.push(obs("ts"));
@@ -507,8 +569,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             }
             'l' => {
                 segs.push(seg("l", Kind::Son));
-                // lie- is two syllables (klient), lia/lio/liu a glide (Julia, milion)
-                if (i_vowel && nx2 != 'e') || i_i {
+                // (klient has two syllables, atelier and talie a glide)
+                if i_vowel && !(nx2 == 'e' && i > 0 && !is_vowel_letter(prev)) || i_i {
                     segs.push(seg("j", Kind::Pal));
                     i += 1;
                 }
