@@ -55,6 +55,49 @@ fn soft_mark(c: &[char], i: usize) -> bool {
     c[i] == 'i' && i > 0 && !is_v(c[i - 1]) && matches!(c.get(i + 1), Some('a' | 'o' | 'u' | 'ą' | 'ų' | 'ū'))
 }
 
+/// In international words such an `i` is a syllable of its own with j after it: biologija `bʲɪjɔlˈɔɡʲɪjɛ`, regionas, socialinis,
+/// akvariumas; native words (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening.
+fn syllable_i(c: &[char], i: usize) -> bool {
+    const START: &[&str] = &["bio", "dia", "dio", "triad", "pian", "viol", "trio", "aviac", "aviak", "avia", "kiosk", "radiac", "radiato", "adrian", "ariana", "liana", "mioka", "miopi", "piast", "liuteran"];
+    const INSIDE: &[&str] = &[
+        "cion", "sion", "zion", "gion", "pion", "stadion", "union", "cial", "serial", "material", "memorial", "imperial", "teritorial", "industrial",
+        "radial", "variant", "variat", "etariat", "sariat", "ikariat", "toriat", "patria", "patrio", "idiot", "inicia", "ziaz", "ziast", "sociol", "asociac", "robiol", "obiolog", "biograf",
+        "variac", "biblio", "iumas", "iumo", "iumu", "iumą", "iumai", "iumų", "audio", "studio", "radio",
+        "aksiom", "amoniak", "ziolog", "tibiot", "antial", "antioks", "antiutop", "ažiotaž", "bastion", "talion", "biatlon", "biliard", "briliant", "chiatr", "christian", "cianid",
+        "disoc", "kardio", "embrion", "epidemiol", "etiop", "filial", "fizio", "genial", "grandioz", "hiacint", "chtiol", "istoriogr", "jubiliat", "klaviat", "legial", "lonial", "mpanion",
+        "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "mesian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triumf", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
+    ];
+    if !soft_mark(c, i) {
+        return false;
+    }
+    let w: String = c.iter().collect();
+    let at: usize = c[..i].iter().map(|x| x.len_utf8()).sum();
+    if w.ends_with("iumi") && i + 4 == c.len() || w.starts_with("kostium") {
+        return false;
+    }
+    let holds = |s: &&str, from: usize| s.find('i').is_some_and(|_| s.match_indices('i').any(|(k, _)| k + from == at));
+    START.iter().any(|s| w.starts_with(*s) && holds(s, 0)) || INSIDE.iter().any(|s| w.match_indices(*s).any(|(p, _)| holds(s, p)))
+}
+
+/// išsiaiškinti, pasiaukoti: the i of the reflexive si- before a stem that begins with a vowel (not pasiūlyti, susiaurinti).
+fn reflexive_i(c: &[char], i: usize) -> bool {
+    const STEMS: &[&str] = &["aišk", "auko", "aukš", "augin", "auga", "augo", "analiz", "adapt", "art", "ard", "ašar", "akcent", "asmen", "orient", "organiz", "oper", "ugd", "uost", "ausy", "atver"];
+    if !soft_mark(c, i) {
+        return false;
+    }
+    // priartėti, priaugti
+    let (word, at): (String, usize) = (c.iter().collect(), i);
+    if let Some(rest) = word.trim_start_matches("ne").trim_start_matches("be").strip_prefix("pri") && word.chars().count() - rest.chars().count() == at + 1 {
+        return ["art", "aug", "auš"].iter().any(|s| rest.starts_with(s));
+    }
+    if c[i - 1] != 's' {
+        return false;
+    }
+    let (before, after): (String, String) = (c[..i - 1].iter().collect(), c[i + 1..].iter().collect());
+    let before = before.trim_start_matches("ne").trim_start_matches("be");
+    ["", "iš", "už", "pa", "at", "pri", "su", "nu", "į", "ap", "per", "pra", "te"].contains(&before) && STEMS.iter().any(|s| after.starts_with(s))
+}
+
 /// The syllable nuclei as letter spans: vowels and diphthongs.
 pub fn nuclei(c: &[char]) -> Vec<(usize, usize)> {
     let mut r = Vec::new();
@@ -227,6 +270,22 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
     let mut i = 0;
     while i < n {
         let nx = c.get(i + 1).copied();
+        if syllable_i(c, i) || reflexive_i(c, i) {
+            segs.push(Seg { ph: "ɪ", vowel: true, obs: false, soft: false, stressed: false });
+            if !reflexive_i(c, i) {
+                segs.push(Seg { ph: "j", vowel: false, obs: false, soft: false, stressed: false });
+            }
+            i += 1;
+            continue;
+        }
+        if i == 0 && c[0] == 'i' && nx == Some('e') {
+            segs.push(Seg { ph: "j", vowel: false, obs: false, soft: false, stressed: false }); // ieškoti
+        }
+        // š and ž are not said before s š ž, nor one of two like consonants: užsienis, išžiūrėti, pusseserė
+        if matches!((c[i], nx), ('š' | 'ž', Some('s' | 'š' | 'ž')) | ('s', Some('s' | 'š'))) {
+            i += 1;
+            continue;
+        }
         if let Some(k) = nu.iter().position(|s| s.0 == i) {
             let (s, e) = nu[k];
             let on = a.at == Some(k);
@@ -234,7 +293,7 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
             let mixed = matches!(nx, Some('l' | 'm' | 'n' | 'r')) && c.get(i + 2).is_none_or(|&x| !is_v(x));
             let long = on && a.long && !mixed;
             // a is fronted after j and after the softening i
-            let fronted = i > 0 && (c[i - 1] == 'j' || soft_mark(c, i - 1));
+            let fronted = i > 0 && (c[i - 1] == 'j' || soft_mark(c, i - 1) && !reflexive_i(c, i - 1));
             let ph = match (c[s], if e - s == 2 { c[s + 1] } else { ' ' }) {
                 ('a', 'i') => if fronted { "ɛi" } else { "ai" },
                 ('a', 'u') => if fronted { "ɛu" } else { "au" },
