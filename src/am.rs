@@ -787,7 +787,15 @@ impl Gem {
             return;
         }
         let words: Vec<&str> = outs.iter().map(|o| o.src.as_str()).collect();
-        let flags = self.flags(&words);
+        let mut flags = self.flags(&words);
+        // two readings of one spelling: ይሰጣል jɨsətʼal, jɨsːətʼːal; አለ alə, alːə
+        for (i, at, long) in crate::am_context::decide(outs) {
+            for k in at {
+                if let Some(x) = flags[i].get_mut(k) {
+                    *x = long;
+                }
+            }
+        }
         for (o, f) in outs.iter_mut().zip(flags) {
             if f.iter().any(|&x| x) {
                 o.ph = word_gem(&o.src, &f);
