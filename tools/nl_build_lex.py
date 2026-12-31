@@ -88,6 +88,25 @@ def merge(ours, theirs):
     return ours
 
 
+def inflected(w):
+    """the forms of a word that the list may lack: criminelen criminele (crimineel), objecten (object), uitgevers (uitgever), metingen (meting)"""
+    out = {w + "s": "s"} if re.search("(er|el|en|em|aar|eur|or|ie|ist|ent|a|o|é)$", w) else {}
+    v = {"f": "v", "s": "z"}
+    m = re.fullmatch("(.*[^aeiou])([aeou])\\2([bdfgklmnprst])", w)
+    if m:
+        a, x, c = m.groups()
+        for c in {c, v.get(c, c)}:
+            out.update({a + x + c + "en": "ən", a + x + c + "e": "ə"})
+    elif re.search("(ie|eu|oe|ui|ij|ei|ou|au)[bdfgklmnprst]$|[^aeiou][bcdfgklmnprstx]$|ing$|isch$", w):
+        for b in {w, w[:-1] + v.get(w[-1], w[-1])}:
+            out.update({b + "en": "ən", b + "e": "ə"})
+    elif re.search("[^aeiou][aeiou][bdfgklmnprst]$", w):
+        out.update({w + w[-1] + "en": "ən", w + w[-1] + "e": "ə"})
+    if w.endswith("heid"):
+        out = {w[:-2] + "den": None}
+    return out
+
+
 def main():
     lines = collections.OrderedDict()
     rows = [l.rstrip("\n").split("\t") for l in open(sys.argv[1], encoding="utf8")]
@@ -95,9 +114,16 @@ def main():
         if w.isalpha() and len(w) > 1 and not w.isupper() and (w.islower() or w.lower() not in lines):
             lines.setdefault(w.lower(), []).extend(x.strip(" /") for x in p.split(","))
     words = sorted(lines)
-    with tempfile.TemporaryDirectory() as d:
-        env = {**os.environ, "POLYG2P_DATA": d}
-        ours = subprocess.run([sys.argv[2], "nl"], input="\n".join(words) + "\n", capture_output=True, text=True, env=env).stdout.split("\n")
+    env = {**os.environ, "POLYG2P_DATA": tempfile.mkdtemp()}  # no nl.lex there
+    read = lambda ws: subprocess.run([sys.argv[2], "nl"], input="\n".join(ws) + "\n", capture_output=True, text=True, env=env).stdout.split("\n")
+    ours = read(words)
+    forms = {}
+    base = {}
+    for w, p in zip(words, ours):
+        if p and " " not in p:
+            for f, e in inflected(w).items():
+                if e and f not in lines:
+                    forms.setdefault(f, (w, e))
     n = 0
     with open(sys.argv[3], "w", encoding="utf8") as f:
         for w, p in zip(words, ours):
@@ -108,10 +134,20 @@ def main():
             new = p if KEEP.search(w) or not marked or stress(p) in [stress(x) for x in marked if len(vowels(x)) == len(vowels(p))][1:] else merge(p, marked[0])
             if new is None or marked and len(w) > 3 and far(new, convert(w, marked[0])) >= FAR:
                 new = convert(w, marked[0])  # a loan the rules do not know (management, oeuvre)
+            base[w] = new
             n += new != p
             if new != p or "--differ" not in sys.argv:
                 print(w, new, sep="\t", file=f)
-    print(len(words), "words,", n, "changed", file=sys.stderr)
+        # the stress and the vowels of the word in its forms
+        keys = sorted(forms)
+        m = 0
+        for f_, p in zip(keys, read(keys)):
+            w, e = forms[f_]
+            new = p and " " not in p and w in base and "ˈ" in base[w] and len(vowels(p)) == len(vowels(base[w] + e)) and merge(p, base[w] + e)
+            if new and stress(new) != stress(p):
+                print(f_, new, sep="\t", file=f)
+                m += 1
+    print(len(words), "words,", n, "changed,", m, "forms", file=sys.stderr)
 
 
 if __name__ == "__main__":

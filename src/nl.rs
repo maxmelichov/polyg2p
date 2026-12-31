@@ -49,7 +49,7 @@ const EXC: &[(&str, &str)] = &[
     ("weekend", "ʋˈikɛnt"), ("online", "ɔnlˈɑin"), ("website", "ʋˈɛpsɑit"), ("websites", "ʋˈɛpsɑits"), ("show", "ʃoː"),
     ("shows", "ʃoːs"), ("design", "dizˈɑɪn"), ("game", "ɡeːm"), ("games", "ɡeːms"), ("email", "ˈimeːl"), ("e-mail", "ˈimeːl"),
     ("mail", "meːl"), ("mails", "meːls"), ("club", "klɵp"), ("clubs", "klɵps"), ("jazz", "dʒɛs"), ("jeans", "dʒins"),
-    ("juice", "dʒus"), ("jungle", "dʒˈɵŋəl"), ("jury", "ʒˈyri"), ("journalist", "ʒurnaːlˈɪst"), ("journalisten", "ʒurnaːlˈɪstən"),
+    ("juice", "dʒus"), ("jungle", "ʤˈɵŋɡəl"), ("jury", "ʒˈyri"), ("journalist", "ʒurnaːlˈɪst"), ("journalisten", "ʒurnaːlˈɪstən"),
     ("journaal", "ʒurnˈaːl"), ("route", "rˈutə"), ("routes", "rˈutəs"), ("retour", "rətˈur"), ("tour", "tur"), ("douche", "duʃ"),
     ("douane", "duʋˈaːnə"), ("souvenir", "suvənˈir"), ("coach", "koːtʃ"), ("lunch", "lɵnʃ"), ("match", "mɛtʃ"), ("check", "tʃɛk"),
     ("chat", "tʃɛt"), ("chips", "ʃɪps"), ("chef", "ʃɛf"), ("chaos", "xˈaːɔs"), ("chemie", "xeːmˈi"), ("chemisch", "xˈeːmis"),
@@ -134,7 +134,7 @@ const EXC: &[(&str, &str)] = &[
     ("nadelen", "nˈaːdeːlən"), ("oordelen", "ˈoːrdeːlən"), ("kastelen", "kɑstˈeːlən"), ("kamelen", "kaːmˈeːlən"),
     ("tafereel", "taːfərˈeːl"), ("reclame", "rəklˈaːmə"), ("probleem", "proːblˈeːm"), ("problemen", "proːblˈeːmən"),
     ("systeem", "sistˈeːm"), ("systemen", "sistˈeːmən"), ("item", "ˈɑitəm"), ("items", "ˈɑitəms"), ("sorry", "sˈɔri"),
-    ("hobby", "hˈɔbi"), ("hobby's", "hˈɔbis"), ("party", "pˈɑːrti"), ("hockey", "hˈɔki"), ("baby'tje", "bˈeːbitjə"),
+    ("hobby", "hˈɔbi"), ("hobby's", "hˈɔbis"), ("party", "pˈɑrti"), ("hockey", "hˈɔki"), ("baby'tje", "bˈeːbitjə"),
     ("single", "sˈɪŋɡəl"), ("gym", "ɣɪm"), ("goal", "ɡoːl"), ("goals", "ɡoːls"), ("playstation", "plˈeːsteːʃən"),
     ("gratis", "ɣrˈaːtɪs"), ("crisis", "krˈizɪs"), ("basis", "bˈaːzɪs"), ("praktijk", "prɑktˈɛɪk"), ("mozaïek", "moːzaːˈik"),
     ("huis", "hˈœys"), ("huizen", "hˈœyzən"), ("ieder", "ˈidər"), ("iedere", "ˈidərə"), ("iedereen", "ˌidərˈeːn"),
@@ -162,7 +162,7 @@ const EXC: &[(&str, &str)] = &[
     ("henzelf", "hɛnzˈɛlf"), ("mijnheer", "mənˈeːr"), ("meneer", "mənˈeːr"), ("mevrouw", "məvrˈʌʊ"), ("weleens", "ʋɛlˈeːns"), ("weliswaar", "ʋɛlɪsʋˈaːr"),
     ("namelijk", "nˈaːmələk"), ("nameloos", "nˈaːməloːs"), ("plezier", "pləzˈir"), ("plezierig", "pləzˈirəx"), ("chip", "tʃɪp"), ("chips", "tʃɪps"),
     ("checken", "tʃˈɛkən"), ("chill", "tʃɪl"), ("chillen", "tʃˈɪlən"), ("serieus", "seːriˈøːs"), ("serieuze", "seːriˈøːzə"),
-    ("oke", "oːkˈeː"), ("collega", "kɔlˈeːɣaː"), ("collega's", "kɔlˈeːɣaːs"), ("precies", "prəsˈis"), ("april", "ɑprˈɪl"), ("categorie", "kɑtəɣoːrˈi"), ("categorieën", "kɑtəɣoːrˈiən"),
+    ("oke", "oːkˈeː"), ("collega", "kɔlˈeːɣaː"), ("collega's", "kɔlˈeːɣaːs"), ("precies", "prəsˈis"), ("april", "ɑprˈɪl"), ("categorie", "kɑtəɣoːrˈi"), ("categorieën", "kaːtəɣoːrˈiən"),
     ("record", "rˈɛkɔrt"), ("records", "rˈɛkɔrts"), ("stage", "stˈaːʒə"), ("stages", "stˈaːʒəs"), ("nogal", "nɔɣˈɑl"),
     ("zoiets", "zoːˈits"), ("luxe", "lˈyksə"), ("luxueus", "lyksyˈøːs"), ("concurrent", "kɔŋkyrˈɛnt"), ("concurrentie", "kɔŋkyrˈɛnsi"),
     ("concurrenten", "kɔŋkyrˈɛntən"), ("drugs", "drɵks"), ("milieu", "mɪljˈøː"), ("origineel", "oːriʒinˈeːl"), ("originele", "oːriʒinˈeːlə"),
@@ -187,8 +187,8 @@ const EXC: &[(&str, &str)] = &[
     ("playlist", "plˈeːlɪst"), ("dance", "dɛns"), ("house", "hɑus"), ("party's", "pˈɑːrtis"), ("show", "ʃoː"), ("shoppen", "ʃˈɔpən"),
     ("shop", "ʃɔp"), ("shops", "ʃɔps"), ("fashion", "fˈɛʃən"), ("outfit", "ˈɑutfɪt"), ("sneakers", "snˈikərs"), ("cake", "keːk"),
     ("cocktail", "kˈɔkteːl"), ("cocktails", "kˈɔkteːls"), ("fastfood", "fˈɑstfut"), ("burger", "bˈɵrɣər"), ("sandwich", "sˈɛntʋɪtʃ"),
-    ("brunch", "brɵnʃ"), ("trip", "trɪp"), ("creditcard", "krˈɛdɪtkaːrt"), ("job", "dʒɔp"), ("jobs", "dʒɔps"), ("freelance", "frˈilɑns"),
-    ("freelancer", "frˈilɑnsər"), ("fitness", "fˈɪtnəs"), ("workout", "ʋˈɵrkɑut"), ("yoga", "jˈoːɣaː"), ("score", "skˈoːrə"), ("scores", "skˈoːrəs"),
+    ("brunch", "brɵnʃ"), ("trip", "trɪp"), ("creditcard", "krˈɛdɪtkɑrt"), ("job", "dʒɔp"), ("jobs", "dʒɔps"), ("freelance", "frˈilɑns"),
+    ("freelancer", "frˈilɑnsər"), ("fitness", "fˈɪtnɛs"), ("workout", "ʋˈɵrkɑut"), ("yoga", "jˈoːɣaː"), ("score", "skˈoːrə"), ("scores", "skˈoːrəs"),
     ("finale", "finˈaːlə"), ("box", "bɔks"), ("display", "dɪsplˈeː"), ("gamer", "ɡˈeːmər"), ("gamers", "ɡˈeːmərs"), ("level", "lˈɛvəl"),
     ("levels", "lˈɛvəls"), ("upgrade", "ˈɵpɡreːt"), ("upload", "ˈɵploːt"), ("uploaden", "ˈɵploːdən"), ("file", "fɑil"), ("files", "fɑils"),
     ("folder", "fˈɔldər"), ("desktop", "dˈɛsktɔp"), ("browser", "brˈɑuzər"), ("link", "lɪŋk"), ("links", "lɪŋks"), ("offline", "ɔflˈɑin"),
@@ -204,9 +204,9 @@ const EXC: &[(&str, &str)] = &[
     ("geliefden", "ɣəlˈifdən"), ("verenigd", "vərˈeːnəxt"), ("verenigde", "vərˈeːnɪɣdə"), ("mama", "mˈɑmaː"), ("papa", "pˈɑpaː"), ("advocaat", "ɑdvoːkˈaːt"), ("advocaten", "ɑdvoːkˈaːtən"),
     ("antwerpen", "ˈɑntʋɛrpən"), ("antwerps", "ˈɑntʋɛrps"), ("premier", "prəmjˈeː"), ("degene", "dəɣˈeːnə"), ("diegene", "diɣˈeːnə"),
     ("datgene", "dɑtxˈeːnə"), ("hetgeen", "hətxˈeːn"), ("alsjeblieft", "ɑlsjəblˈift"), ("alstublieft", "ɑlstyblˈift"), ("machine", "mɑʃˈinə"),
-    ("machines", "mɑʃˈinəs"), ("wasmachine", "ʋˈɑsmɑʃinə"), ("zoekmachine", "zˈukmɑʃinə"), ("haarlem", "hˈaːrlɛm"), ("arnhem", "ˈɑrnɛm"),
-    ("recept", "rəsˈɛpt"), ("recepten", "rəsˈɛptən"), ("seconde", "səkˈɔndə"), ("seconden", "səkˈɔndən"), ("medaille", "meːdˈɑljə"),
-    ("medailles", "meːdˈɑljəs"), ("diner", "dinˈeː"), ("thailand", "tˈɑilɑnt"), ("hoogleraar", "hoːxlˈeːraːr"), ("weigeren", "ʋˈɛɪɣərən"),
+    ("machines", "mɑʃˈinəs"), ("wasmachine", "ʋˈɑsmɑʃinə"), ("zoekmachine", "zˈukmaːʃˌinə"), ("haarlem", "hˈaːrlɛm"), ("arnhem", "ˈɑrnɛm"),
+    ("recept", "rəsˈɛpt"), ("recepten", "rəsˈɛptən"), ("seconde", "səkˈɔndə"), ("seconden", "səkˈɔndən"), ("medaille", "meːdˈɑjə"),
+    ("medailles", "meːdˈɑjəs"), ("diner", "dinˈeː"), ("thailand", "tˈɑilɑnt"), ("hoogleraar", "hoːxlˈeːraːr"), ("weigeren", "ʋˈɛɪɣərən"),
     ("weigert", "ʋˈɛɪɣərt"), ("weigerde", "ʋˈɛɪɣərdə"), ("geweigerd", "ɣəʋˈɛɪɣərt"), ("hersenen", "hˈɛrsənən"), ("hersens", "hˈɛrsəns"),
     ("high", "hɑi"), ("down", "dɑun"), ("wow", "ʋɑu"), ("live", "lɑif"), ("my", "mɑi"), ("shirt", "ʃɵrt"), ("shirts", "ʃɵrts"),
     ("nationaal", "naːʃoːnˈaːl"), ("nationale", "naːʃoːnˈaːlə"), ("natie", "nˈaːtsi"), ("naties", "nˈaːtsis"), ("ai", "ɑi"),
@@ -217,18 +217,32 @@ const EXC: &[(&str, &str)] = &[
     ("strategie", "straːteːɣˈi"), ("horeca", "hˈoːreːkaː"), ("arena", "aːrˈeːnaː"), ("federatie", "feːdeːrˈaːtsi"),
     ("herinneren", "hɛrˈɪnərən"), ("herinnering", "hɛrˈɪnərɪŋ"), ("herinneringen", "hɛrˈɪnərɪŋən"), ("herinnerd", "hɛrˈɪnərt"),
     ("herinnert", "hɛrˈɪnərt"), ("herinnerde", "hɛrˈɪnərdə"),
-    ("intelligent", "ɪntəliɣˈɛnt"), ("intelligente", "ɪntəliɣˈɛntə"), ("intelligentie", "ɪntəliɣˈɛnsi"), ("ademen", "ˈaːdəmən"),
+    ("intelligent", "ɪntəliɣˈɛnt"), ("intelligente", "ɪntəliɣˈɛntə"), ("intelligentie", "ɪntɛliɣˈɛnsi"), ("ademen", "ˈaːdəmən"),
     ("tour", "tur"), ("tours", "turs"), ("flat", "flɛt"), ("flats", "flɛts"), ("tram", "trɛm"), ("trams", "trɛms"),
     ("truck", "trɵk"), ("trucks", "trɵks"), ("jeep", "dʒip"), ("scooter", "skˈutər"), ("scooters", "skˈutərs"), ("camera", "kˈaːməraː"),
     ("zover", "zoːvˈɛr"), ("verdere", "vˈɛrdərə"), ("verderop", "vɛrdərˈɔp"), ("uiterlijk", "ˈœytərlək"), ("uiterlijke", "ˈœytərləkə"),
     ("uiterst", "ˈœytərst"), ("uiterste", "ˈœytərstə"), ("althans", "ɑltˈɑns"), ("drenthe", "drˈɛntə"), ("esther", "ˈɛstər"),
-    ("logisch", "lˈoːxis"), ("logische", "lˈoːxisə"), ("cover", "kˈɔvər"), ("special", "spˈɛʃɑl"), ("initiatief", "inisjaːtˈif"),
+    ("logisch", "lˈoːɣis"), ("logische", "lˈoːɣisə"), ("cover", "kˈɔvər"), ("special", "spˈɛʃɑl"), ("initiatief", "inisjaːtˈif"),
     ("initiatieven", "inisjaːtˈivən"), ("initiatiefnemer", "inisjaːtˈifneːmər"), ("initieel", "iniʃˈeːl"), ("regering", "rəɣˈeːrɪŋ"),
     ("regeringen", "rəɣˈeːrɪŋən"), ("regeren", "rəɣˈeːrən"), ("religie", "rəlˈiɣi"), ("religies", "rəlˈiɣis"), ("reserve", "rəzˈɛrvə"),
     ("agenda", "aːɣˈɛndaː"), ("tantes", "tˈɑntəs"), ("vertel", "vərtˈɛl"), ("degene", "dəɣˈeːnə"), ("degenen", "dəɣˈeːnən"), ("chauffeur", "ʃoːfˈøːr"), ("jury", "ʒˈyri"), ("dankjewel", "dɑŋkjəʋˈɛl"),
     ("teleurgesteld", "təlˈøːrɣəstɛlt"), ("teleurgestelde", "təlˈøːrɣəstɛldə"), ("teleurstelling", "təlˈøːrstɛlɪŋ"), ("teleurstellen", "təlˈøːrstɛlən"), ("teleurstellend", "təløːrstˈɛlənt"), ("assistent", "ɑsistˈɛnt"), ("assistente", "ɑsistˈɛntə"), ("systeem", "sistˈeːm"), ("zichzelf", "zɪxzˈɛlf"),
     ("nieuw", "nˈiw"), ("nieuws", "niws"), ("eeuw", "eːw"), ("eeuwen", "ˈeːwən"), ("leeuw", "lˈeːw"),
     ("sneeuw", "sneːw"), ("schuw", "sxyw"), ("ruw", "ryw"), ("duw", "dyw"), ("zwaluw", "zʋˈaːlyw"), ("kieuw", "kiw"),
+    // loans and names of the frequency list, 2026-12-31
+    ("creditcards", "krˈɛdɪtkɑrts"), ("abnormaal", "ɑbnɔrmˈaːl"), ("scan", "skˈɛn"), ("scans", "skˈɛns"), ("scannen", "skˈɛnən"), ("liken", "lˈɑikən"),
+    ("hiphop", "hˈɪphɔp"), ("lafaard", "lˈɑfaːrt"), ("lafaards", "lˈɑfaːrts"), ("monique", "moːnˈik"), ("bowlen", "bˈoːlən"), ("undercover", "ˌɑndərkˈɑvər"),
+    ("gadget", "ɡˈɛʤət"), ("gadgets", "ɡˈɛʤəts"), ("system", "sˈɪstəm"), ("patrick", "pˈɑtrɪk"), ("madrid", "mɑdrˈɪt"), ("boeddhisme", "budˈɪsmə"),
+    ("boeddhist", "budˈɪst"), ("mountainbike", "mˈʌʊntənbˌɑik"), ("mountainbiken", "mˈʌʊntənbˌɑikən"), ("stream", "strˈim"), ("streams", "strˈims"), ("streamen", "strˈimən"),
+    ("brochure", "broːʃˈyrə"), ("brochures", "broːʃˈyrəs"), ("deadline", "dˈɛdlɑin"), ("deadlines", "dˈɛdlɑins"), ("onlogisch", "ɔnlˈoːɣis"), ("tevergeefs", "təvərɣˈeːfs"),
+    ("tevergeefse", "təvərɣˈeːfsə"), ("presidentiële", "preːzidɛnʃˈeːlə"), ("texel", "tˈɛsəl"), ("hannah", "hˈɑnaː"), ("sarah", "sˈaːraː"), ("simpele", "sˈɪmpələ"),
+    ("ramadan", "rˈaːmaːdɑn"), ("feyenoord", "fˈɛɪənoːrt"), ("migraine", "miɣrˈɛːnə"), ("curaçao", "kyraːsˈʌʊ"), ("depot", "deːpˈoː"), ("depots", "deːpˈoːs"),
+    ("transgender", "trɑnsʤˈɛndər"), ("transgenders", "trɑnsʤˈɛndərs"), ("michel", "miʃˈɛl"), ("roberto", "roːbˈɛrtoː"), ("alberto", "ɑlbˈɛrtoː"), ("elena", "eːlˈeːnaː"),
+    ("kinshasa", "kɪnʃˈaːsaː"), ("hygiëne", "hiɣijˈɛnə"), ("flow", "flˈoː"), ("weblog", "ʋˈɛblɔx"), ("malware", "mˈɛlʋɛːr"), ("wikipedia", "ʋikipˈeːdijaː"),
+    ("edwin", "ˈɛdʋɪn"), ("edward", "ˈɛdʋɑrt"), ("owen", "ˈoːʋən"), ("up", "ˈɑp"), ("the", "ðə"), ("vanaf", "vɑnˈɑf"),
+    ("le", "lə"), ("são", "sˈʌʊ"), ("athene", "aːtˈeːnə"), ("wilhelmina", "ʋɪlhɛlmˈinaː"), ("gorinchem", "ɣˈɔrkɵm"), ("nintendo", "nɪntˈɛndoː"),
+    ("genesis", "ɣˈeːnəsɪs"), ("misdadiger", "mɪsdˈaːdəɣər"), ("misdadigers", "mɪsdˈaːdəɣərs"), ("diegenen", "diɣˈeːnən"), ("aankondiging", "ˈaːnkˌɔndəɣɪŋ"), ("leidinggevende", "lˈɛɪdɪŋɣˌeːvəndə"),
+    ("leidinggevenden", "lˈɛɪdɪŋɣˌeːvəndən"), ("cinema", "sˈineːmaː"),
 ];
 
 /// Letters before -er(en) where the e is a schwa (counts from data/nl_eren.tsv).
@@ -448,7 +462,15 @@ pub fn word(lw: &str) -> String {
     if let Some(b) = w.strip_suffix('e').filter(|b| b.ends_with("lijks")) {
         return format!("{}ə", word(b));
     }
-    let p = finalize(&analyze(&w, 0));
+    let mut p = finalize(&analyze(&w, 0));
+    // the past of verbs in v and z: leefde lˈeːvdə, reisden rˈɛɪzdən (levend, reizen); not zelfde, vijfde, liefde, zesde
+    if (w.ends_with("fde") || w.ends_with("fden") || w.ends_with("sde") || w.ends_with("sden")) && !["zelfde", "vijfde", "elfde", "liefde", "zesde", "zelfden", "vijfden", "liefden"].iter().any(|x| w.ends_with(x)) {
+        for (x, y) in [("fdə", "vdə"), ("sdə", "zdə")] {
+            if let Some(k) = p.rfind(x) {
+                p.replace_range(k..k + x.len(), y);
+            }
+        }
+    }
     adjective_stress(&w, &p).unwrap_or(p)
 }
 
@@ -1574,7 +1596,8 @@ fn stem(w: &str) -> String {
         let on = onset(k);
         let next_schwa = !last && (kind[k + 1] != K::Full || ing_at == Some(k + 1));
         // -ing / -ingen is unstressed but not a schwa: the chain continues past it (ver-eni-ging)
-        if letters(k) == "ij" && last && on.ends_with('r') && k >= 2 {
+        let plural = k + 2 == m && kind[m - 1] == K::Schwa && cd.is_empty() && coda(m - 1) == "n"; // boerderijen
+        if letters(k) == "ij" && (last || plural) && on.ends_with('r') && k >= 2 {
             ij_at = Some(k);
             k -= 1;
             continue;
@@ -2170,7 +2193,7 @@ mod tests {
     #[test]
     fn consonants() {
         for (w, p) in [
-            ("school", "sxˈoːl"), ("schrijven", "sxrˈɛɪvən"), ("logisch", "lˈoːxis"), ("lachen", "lˈɑxən"), ("dag", "dˈɑx"),
+            ("school", "sxˈoːl"), ("schrijven", "sxrˈɛɪvən"), ("logisch", "lˈoːɣis"), ("lachen", "lˈɑxən"), ("dag", "dˈɑx"),
             ("dagen", "dˈaːɣən"), ("zegt", "zˈɛxt"), ("hoofd", "hˈoːft"), ("abt", "ˈɑpt"), ("web", "ʋˈɛp"), ("werk", "ʋˈɛrk"),
             ("wreed", "vrˈeːt"), ("quiz", "kʋˈɪs"), ("taxi", "tˈɑksi"), ("centrum", "sˈɛntrɵm"), ("cultuur", "kɵltˈyr"),
             ("bank", "bˈɑŋk"), ("zingen", "zˈɪŋən"), ("meisje", "mˈɛɪʃə"), ("hondje", "hˈɔntjə"), ("thee", "tˈeː"),
