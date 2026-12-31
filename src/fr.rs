@@ -1302,6 +1302,17 @@ fn rules(w: &str) -> Vec<Seg> {
 fn ch_is_k(c: &[char], i: usize) -> bool {
     let rest: String = c[i..].iter().collect();
     let before: String = c[..i].iter().collect();
+    // Greek parts: tachycardie, malachite, chiropracteur, cholestérol, mitochondrie, ichthyologie, stœchiométrie
+    const START: &[&str] = &["cholé", "cholin", "choliq", "cholag", "chondro", "chirop", "chirom", "chélat", "chéloï", "chélo", "chilop", "chalcé", "chalco", "chariclé", "chénop", "chitineu", "charit$", "charites$", "charybd"];
+    const AROUND: &[(&str, &str)] = &[
+        ("ta", "chy"), ("ma", "chite"), ("mala", "chi"), ("mani", "ché"), ("stocha", "ch"), ("bra", "chi"), ("bra", "chy"), ("bra", "chio"), ("achémén", "ch"), ("dichoto", "ch"), ("di", "cho"), ("tri", "cho"), ("tri", "chin"), ("mel", "chi"), ("a", "chéen"), ("a", "chémén"),
+        ("caté", "chum"), ("exar", "ch"), ("ichal", "ch"), ("ori", "chal"), ("auro", "ch"), ("or", "chid"), ("or", "chit"), ("or", "chial"), ("or", "ches"), ("é", "chino"), ("ony", "cho"), ("a", "chéi"), ("tra", "chéi"), ("tra", "chéo"), ("st\u{153}", "chi"), ("i", "chty"), ("i", "chth"), ("ti", "chum"),
+        ("lichén", "ch"), ("li", "chén"), ("dia", "chyl"), ("hésy", "cha"), ("syn", "chy"), ("pa", "chyp"), ("vala", "chie"), ("zuri", "cho"), ("héo", "ch"), ("o", "chlo"), ("mani", "chaï"), ("mito", "cho"), ("hypo", "chon"), ("o", "chond"), ("tauro", "cho"), ("glyco", "cho"), ("méne", "ch"), ("épi", "chér"),
+    ];
+    let hit = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
+    if START.iter().any(|r| hit(r)) && !before.ends_with("pi") && !["a", "î"].iter().any(|b| before.ends_with(b) && rest.starts_with("chiro")) || AROUND.iter().any(|(b, r)| rest.starts_with(r) && (before == *b || b.chars().count() > 1 && before.ends_with(b))) {
+        return true;
+    }
     let nx2 = c.get(i + 2).copied().unwrap_or('#');
     if matches!(nx2, 'r' | 'l' | 'n' | 't') {
         return true;
@@ -1321,6 +1332,14 @@ fn ch_is_k(c: &[char], i: usize) -> bool {
         return true;
     }
     false
+}
+
+/// The nasal of the Greek penta- and of benz-: pentagone, benzène, cyclopentane, benjoin.
+fn greek_en(c: &[char], at: usize) -> bool {
+    let rest: String = c[at..].iter().collect();
+    let before: String = c[..at].iter().collect();
+    ["enta", "enté", "ento", "entè"].iter().any(|r| rest.starts_with(r)) && (before == "p" || ["cyclop", "néop", "isop"].iter().any(|b| before.ends_with(b)))
+        || (rest.starts_with("enz") || rest.starts_with("enjoin")) && before.ends_with('b')
 }
 
 fn gn_is_hard(c: &[char], i: usize) -> bool {
@@ -1396,6 +1415,20 @@ fn ti_is_s(c: &[char], i: usize, m: usize) -> bool {
 
 fn s_stays_voiceless(c: &[char], i: usize) -> bool {
     let before: String = c[..i].iter().collect();
+    let rest: String = c[i..].iter().collect();
+    // a second part in s-: psychosocial, milliseconde, désynchroniser, parasympathique, transsexuel, immunosuppresseur
+    const FIRST: &[&str] = &["psycho", "vidéo", "liposo", "électro", "immuno", "géo", "agro", "paléo", "endo", "ortho", "extra", "para", "uni", "bi", "tri", "quadri", "octo", "déci", "dé", "équi", "infra", "métro", "tran", "tranc", "chrono", "ostéo", "radio", "thermo", "hydro", "écho", "eu", "lipo", "imparo", "impari", "iso"];
+    const SECOND: &[&str] = &["seconde", "sexu", "sexe", "syn", "sym", "syll", "social", "socio", "somat", "sensib", "sensoriel", "solid", "solvat", "sulf", "ségrég", "sélect", "sism", "syst", "suppress", "surveill", "solaire", "soluble", "succion", "son$", "sons$", "sauri", "saure", "saure", "sonn", "sol$", "sols$"];
+    let second = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
+    if rest.starts_with("seconde") && before.chars().count() >= 3 && !before.ends_with("re") {
+        return true;
+    }
+    if (FIRST.contains(&before.as_str()) || matches!(before.as_str(), "pré" | "re" | "co")) && SECOND.iter().any(|r| second(r)) && !(rest.starts_with("sonn") && matches!(before.as_str(), "re" | "dé")) && !(before == "bi" && rest.starts_with("son")) {
+        return true;
+    }
+    if before == "aéro" && rest.starts_with("sol") || before == "pergéli" || before == "primé" || before == "prime" {
+        return true;
+    }
     for p in ["anti", "mono", "poly", "foto", "micro", "contre", "entre", "tourne", "vrai", "pré", "a", "re", "auto", "télé", "co", "bio", "éco", "multi", "ultra", "hyper", "super", "homo", "hétéro", "pseudo", "proto", "mi", "di"] {
         if (before == p || (p == "vrai" && before == "invrai")) && !matches!(p, "a" | "re" | "co" | "mi" | "di" | "pré") {
             return true;
@@ -1723,7 +1756,9 @@ fn vowel_run(
                 let is_last = last_elem(k, 1);
                 let after_vowel = k > 0 && !prev_glide && !matches!(run[k - 1], 'é' | 'o');
                 if is_last && nasal_after {
-                    let ph = if prev_front || (k > 0 && matches!(run[k - 1], 'i' | 'y' | 'é')) {
+                    let ph = if greek_en(c, start) {
+                        "ɛ̃"
+                    } else if prev_front || (k > 0 && matches!(run[k - 1], 'i' | 'y' | 'é')) {
                         // ien / yen / éen
                         if end_after_nasal {
                             // -ient: noun (client, patient) -> ɑ̃, verb (vient, tient) -> ɛ̃
@@ -2383,6 +2418,13 @@ mod tests {
 
     fn w(s: &str) -> String {
         word(s).replace(['ˈ', 'ˌ'], "")
+    }
+
+    #[test]
+    fn greek_and_second_parts() {
+        for (w, p) in [("tachycardie", "takikaʁdˈi"), ("malachite", "malakˈit"), ("rafraîchiront", "ʁafʁɛʃiʁˈɔ̃"), ("torchis", "tɔʁʃˈi"), ("benzine", "bɛ̃zˈin"), ("pentathlon", "pɛ̃tatlˈɔ̃"), ("serpenta", "sɛʁpɑ̃tˈa"), ("psychosocial", "psikosɔsjˈal"), ("milliseconde", "milisəɡˈɔ̃d"), ("désignation", "deziɲasjˈɔ̃"), ("maison", "mɛzˈɔ̃")] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
     }
 
     #[test]
