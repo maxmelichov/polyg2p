@@ -102,7 +102,7 @@ def evidence(counts):
 NOT_ROOTS = {"b.r.k": "በረኻ desert, በረኸት (name)", "s.l.m": "ሰለሙን Solomon", "b.l.l": "ክብለለይ, forms of በለ", "b.l.n": "ክብለኒ ኣይበለን, forms of በለ"}
 # words that only look like a verb form
 NOT_VERBS = {"ዓለምና": "our world", "ዓለምኩም": "your world", "ዓለምካ": "your world", "ንዓለምና": "for our world",
-             "መጋቢት": "March", "ብመጋቢት": "in March", "ንመጋቢት": "for March", "ተኣምር": "miracle"}
+             "ጥቅምቲ": "October", "መጋቢት": "March", "ብመጋቢት": "in March", "ንመጋቢት": "for March", "ተኣምር": "miracle"}
 
 
 def roots(counts):
@@ -145,8 +145,15 @@ ENDINGS = {
     "I": "_: u: i: a: o: ə:ኒ ə:ና ə:ካ o:ም ə:ኩም",
     "N": "_: u: a: o:ም ə:ን _:ና ə: _:ካ",
     "A": "i: i:ት _:ቲ i:ነት",
+    "W": "i: u:",
+    "U": "_: a:ት _:ነ!ት",
+    "F": "i:",
+    "a": "a:",
 }
 AFTER = " ን ኒ ና ካ ኩም ዎ ዋ ዎም ለይ ሉ ላ ሎም ልና ልካ ሉን ኒን ናን ካን ዎን ዋን ኩምን ኪ ክን ለን ወን ሎምን ላን".split(" ")
+# roots whose middle consonant is w or j (ይመውት mäwwət, ይኸይድ xäyyəd), and roots that end in one, which is dropped (ይሰቲ sätti, ይፈቱ fättu; የድሊ yädəlli)
+MIDDLE = "k.w.n m.w.t".split()
+FINAL = "d.l s.t f.t f.r ʕ.b k.r kʼ.r b.k m.s d.k l.k sʼ.r t.r s.r ʃ.n".split()
 # object endings, long after ə
 OBJECTS = "ኒ ና ካ ኪ ኩም ክን ሉ ላ ሎም ለን ለይ ዎ ዋ ዎም ወን"
 # name, types, prefix set, slots > endings. _t passive, _a causative, rec reciprocal, frq repeated consonant
@@ -156,7 +163,14 @@ ger     A  G  1ə 2i 3 > G
 impf    A  Y  1ə 2_! 3 > 0
 impf    A  n  1ə 2_! 3 > 0
 impf_s  A  Y  1ə 2_ 3 > V
-impf_t  A  I  1_ 2ə! 3 > 0
+impf_t  A  I  1_ 2ə! 3 > I
+impf_m  M  Y  1ə 2_! 3 > 0
+impf_w  W  Y  1ə 2_! > W
+impf_wa W  y  1_ 2_! > W
+part    A  N  1_ 2u 3 > U
+part    B  N  1_ 2u! 3 > U
+inst    B  N  መ 1ə 2ə! 3_ ታ > a
+part_f  B  N  1_ 2_! 3_ ት > F
 juss_t  A  J  1ə! 2ə 3 > I
 impf_a  A  i  1_ 2_! 3 > 0
 perf_a  A  P  ኣ 1_ 2ə 3 > P
@@ -194,7 +208,7 @@ def table(path):
     counts = {w: int(n) for w, n in (l.split("\t") for l in open(path, encoding="utf-8"))}
     emit(["Tigrinya verbs: which consonant is long. Written from the conjugation tables of the grammars; the roots and their types are read off word forms.",
           "T name, types, prefix set, slots (radical and vowel, _ none, ! long), endings"],
-         PREFIXES, ENDINGS, AFTER, ("ə", OBJECTS), NOT_VERBS, TEMPLATES, roots(counts))
+         PREFIXES, ENDINGS, AFTER, ("ə", OBJECTS), NOT_VERBS, TEMPLATES, roots(counts) | {tuple(x.split(".")): "M" for x in MIDDLE} | {tuple(x.split(".")): "W" for x in FINAL})
 
 
 if __name__ == "__main__":

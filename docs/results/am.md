@@ -344,3 +344,19 @@ more abbreviations are read. The abbreviations of place names (`ቅ.ቀ.`) are n
 ## 2026-12-25: frequent words
 
 - Everyday words have their long consonants without the optional table (እኛ, ሁሉ, ስድስት, አዲስ, አለ, አይደለም).
+
+## 2026-12-31: long consonants of nouns
+
+By rule: mutual nouns with a doubled middle consonant (`ውይይት` wɨjɨjːɨt, `ቁጥጥር`; not `ምክክር`, `ክፍፍል`, `ስምምነት`), nouns of manner (`አመራር` amːərar, `አፈፃፀም`) and nouns of
+the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). By hand: about 60 everyday words and forms (`ችግር`, `ውጤት`, `ከባድ`, `እንቅስቃሴ`). `ሁለት`, `አራት` and `ሰባት` are kept short at the end;
+the dictionaries write a long t there. `ይውል` jɨwɨl and `እቅድ` ɨkʼɨd have a ɨ before the last consonant.
+
+Against HornMorpho 5.3.6 (Gasser, GPL; comparison only, no data of it is included), frequent words for which it has one reading with the same
+consonants, nouns, adjectives, numbers and other small classes:
+
+| frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
+|---|---|---|---|---|---|---|
+| looked at while the rules were written | 2,012 | 76.1% | 82% | 55% | 66% | 94% |
+| not looked at, compared once at the end | 2,068 | 75.9% | 79.2% | 54.2% | 60.7% | 93.3% |
+
+HornMorpho writes a long consonant also at the end of a word (`-ም`, `ሁለት`, `-ዋል`), where this reading has none; many of the remaining differences are these.
