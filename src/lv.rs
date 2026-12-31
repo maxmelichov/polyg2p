@@ -42,13 +42,13 @@ fn second_stress(w: &str) -> bool {
 
 /// Is the e of this nominative in -s open, as in its other forms (cilvēks as cilvēka)? Not mežs, ūdens, piemērs.
 fn broad(w: &str) -> bool {
-    // a noun or adjective of one syllable in -s: bērzs, vēls, sērs, velns; not the feminines klēts, telts, dzelzs, nor loans
-    const CLOSED: &[&str] = &["cēls", "dzelzs", "klēts", "telts", "mežs", "sekss", "verbs", "centrs", "teksts", "tests", "cents", "treks", "sejs", "es", "mēs", "pēcs"];
-    let c: Vec<char> = w.chars().collect();
-    if matches!(w, "pērn" | "vēl" | "žēl" | "vienmēr") {
-        return true;
-    }
-    if c.len() > 3 && c.iter().filter(|x| "aāeēiīouū".contains(**x)).count() == 1 && w.ends_with('s') && !matches!(c[c.len() - 2], 'ž' | 'š' | 'j' | 'c') && !CLOSED.contains(&w) {
+    // native nouns and adjectives of one syllable in -s and participles in -ts, whose other forms have a back vowel (bērza, vēla, celta). Not
+    // loans (stress, temps, metrs), the feminines klēts and vēsts, nor the future (cels, dzers), which keep a closed e
+    const ONE: &[&str] = &[
+        "bērzs", "vēls", "sērs", "velns", "vēss", "jērs", "šķēps", "tēls", "krekls", "mēsls", "lēts", "vergs", "rēgs", "sesks", "celms", "gļēvs", "mēms", "ērms", "tērps", "trekns",
+        "lemts", "celts", "ņemts", "slēgts", "slēpts", "dzēsts", "vērsts", "nests", "mests", "plēsts", "sperts", "ķerts", "dzerts", "šķelts", "smelts", "svērts", "bērts", "tverts", "vērpts", "cepts", "degts", "segts", "sēts",
+    ];
+    if matches!(w, "pērn" | "vēl" | "žēl" | "vienmēr") || ONE.contains(&w) {
         return true;
     }
     const STEMS: &[&str] = &[
@@ -568,7 +568,7 @@ mod tests {
             ("kinozāle", "kˈinozaːlɛ"), ("acidoze", "ˈatsidoːzɛ"), ("popularitāte", "pˈopularitaːtɛ"),
             // native: suffixes with o, agent nouns, stems that look like a loan
             ("matots", "mˈatuoʦ"), ("tomēr", "tˈuomɛːr"), ("novēro", "nˈuovæːruo"), ("kāroto", "kˈaːruotuo"), ("šorīt", "ʃˈuoriːt"),
-            ("ceļo", "tsˈɛʎuo"), ("dejot", "dˈɛjuot"), ("bērzs", "bˈæːrss"), ("vēl", "vˈæːl"), ("klēts", "klˈɛːʦ"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlɛːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobæʃpaːrkaːpɛːjs"),
+            ("ceļo", "tsˈɛʎuo"), ("dejot", "dˈɛjuot"), ("bērzs", "bˈæːrss"), ("vēl", "vˈæːl"), ("klēts", "klˈɛːʦ"), ("stress", "strˈɛsː"), ("temps", "tˈɛmps"), ("cels", "tsˈɛls"), ("celts", "tsˈælʦ"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlɛːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobæʃpaːrkaːpɛːjs"),
             ("skops", "skˈuops"), ("tornis", "tˈuornis"), ("kopējs", "kˈuopɛːjs"),
         ] {
             assert_eq!(p(w), e, "{w}");

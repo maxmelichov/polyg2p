@@ -147,6 +147,10 @@ fn closed_class(l: &[char]) -> Option<usize> {
     }
     let bare = WORDS.iter().find(|(w, _)| is(w, l)).map(|&(_, at)| at);
     let after = || WORDS.iter().find(|(w, _)| l.len() > 2 && is(w, &l[1..])).map(|&(_, at)| at + 1);
+    // ከልቢ is the dog, not ከ + ልቢ
+    if is("ከልቢ", l) {
+        return None;
+    }
     bare.or_else(|| PROCLITICS.iter().any(|p| l.first() == Some(&p.0)).then(after).flatten())
 }
 
@@ -438,7 +442,7 @@ pub fn join(outs: &mut Vec<Out>) {
 mod tests {
     #[test]
     fn long_consonants_of_grammatical_words() {
-        for (w, p) in [("ኣለዎ", "ʔalːɐwo"), ("ዘሎ", "zɐlːo"), ("የለን", "jɐlːɐn"), ("እዩ", "ʔɨjːu"), ("ንሱ", "nɨsːu"), ("ኩሎም", "kulːom"), ("ምልክት", "mɨlɨkːɨt"), ("እቲ", "ʔɨti"), ("ሰላም", "sɐlam")] {
+        for (w, p) in [("ኣለዎ", "ʔalːɐwo"), ("ዘሎ", "zɐlːo"), ("የለን", "jɐlːɐn"), ("እዩ", "ʔɨjːu"), ("ንሱ", "nɨsːu"), ("ኩሎም", "kulːom"), ("ምልክት", "mɨlɨkːɨt"), ("እቲ", "ʔɨti"), ("ከልቢ", "kɐlbi"), ("ሰላም", "sɐlam")] {
             assert_eq!(super::word(w), p, "{w}");
         }
     }

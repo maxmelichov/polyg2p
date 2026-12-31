@@ -8,28 +8,45 @@ use std::cell::Cell;
 use crate::Lang;
 
 thread_local! {
-    static BELGIAN: Cell<bool> = const { Cell::new(false) };
+    static REGION: Cell<Option<Lang>> = const { Cell::new(None) };
 }
 
 /// Runs `f` with the number words of the country (Belgium: septante, nonante, but quatre-vingts).
 pub(crate) fn with<T>(lang: Lang, f: impl FnOnce() -> T) -> T {
-    struct Reset(bool);
+    struct Reset(Option<Lang>);
     impl Drop for Reset {
         fn drop(&mut self) {
-            BELGIAN.set(self.0);
+            REGION.set(self.0);
         }
     }
-    let _reset = Reset(BELGIAN.replace(lang == Lang::FrBe));
+    let _reset = Reset(REGION.replace(Some(lang)));
     f()
 }
 
 pub(crate) fn is_belgian() -> bool {
-    BELGIAN.get()
+    REGION.get() == Some(Lang::FrBe)
 }
 
-/// The sounds of the country in a French reading, word by word.
+pub(crate) fn is_canadian() -> bool {
+    REGION.get() == Some(Lang::FrCa)
+}
+
+/// Stands before a liaison consonant that [`crate::fr::join`] adds while a reading for Canada is made; [`sounds`] takes it out.
+pub(crate) const LINK: char = '\u{203F}';
+
+/// The sounds of the country in a French reading, word by word. Tags ([laughs], [S1]) stay as they are.
 pub(crate) fn sounds(ph: &str, lang: Lang) -> String {
-    ph.split(' ').map(|w| if lang == Lang::FrBe { belgian(w) } else { quebec(w) }).collect::<Vec<_>>().join(" ")
+    let word = |w: &str| if lang == Lang::FrBe { belgian(w) } else { quebec(w) };
+    let mut tag = false;
+    ph.split(' ')
+        .map(|w| {
+            tag |= w.starts_with('[');
+            let keep = tag;
+            tag &= !w.contains(']');
+            if keep { w.to_string() } else { word(w) }
+        })
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 fn is_vowel(c: char) -> bool {
@@ -44,7 +61,8 @@ fn belgian(w: &str) -> String {
 }
 
 /// t and d are ʦ and ʣ before i, y and their glides (petit pəʦˈi, dure ʣˈyʁ); i y u are ɪ ʏ ʊ in a last syllable that a
-/// consonant closes (vite vˈɪt, jupe ʒˈʏp, toute tˈʊt), but not before the consonants that lengthen, v z ʒ ʁ (dire, juge); â is ɑː.
+/// consonant closes (vite vˈɪt, jupe ʒˈʏp, toute tˈʊt), but not before the consonants that lengthen, v z ʒ ʁ (dire, juge),
+/// nor before a liaison, which begins the next syllable (petit ami); â is ɑː.
 fn quebec(w: &str) -> String {
     let mut c: Vec<char> = w.replace("aː", "ɑː").chars().collect();
     for k in 0..c.len() {
@@ -56,6 +74,10 @@ fn quebec(w: &str) -> String {
                 _ => {}
             }
         }
+    }
+    if c.contains(&LINK) {
+        c.retain(|&x| x != LINK);
+        return c.into_iter().collect();
     }
     let end = c.iter().rposition(|x| x.is_alphabetic()).map_or(0, |k| k + 1);
     if let Some(v) = c[..end].iter().rposition(|&x| is_vowel(x)) {
@@ -81,6 +103,10 @@ mod tests {
         let g = G2p::new(None);
         for (w, p) in [("petit", "pəʦˈi"), ("tu", "ʦˈy"), ("dire", "ʣˈiʁ"), ("vite", "vˈɪt"), ("riche", "ʁˈɪʃ"), ("livre", "lˈivʁ"), ("juge", "ʒˈyʒ"), ("ministre", "minˈɪstʁ"), ("jupe", "ʒˈʏp"), ("toute", "tˈʊt"), ("pâte", "pˈɑːt"), ("tiens", "ʦjˈɛ̃"), ("rue", "ʁˈy")] {
             assert_eq!(g.phonemize(w, Lang::FrCa), p, "{w}");
+        }
+        assert_eq!(g.phonemize("petit ami, petite amie", Lang::FrCa), "pəʦˈit amˈi, pəʦˈɪt amˈi");
+        for l in [Lang::FrCa, Lang::FrBe] {
+            assert_eq!(g.phonemize("[laughs] [crying] [S1]", l), "[laughs] [crying] [S1]");
         }
         assert_eq!(g.phonemize("70 91", Lang::FrCa), g.phonemize("soixante-dix quatre-vingt-onze", Lang::FrCa));
     }

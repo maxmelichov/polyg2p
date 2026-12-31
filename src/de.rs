@@ -1456,7 +1456,12 @@ fn linking_s(w: &str, p: String) -> String {
     let at: Vec<usize> = (0..c.len()).filter(|&i| c[i] == 's' && c.get(i + 1).copied().is_some_and(is_v) && (i == 0 || c[i - 1] != 's')).collect();
     let link = |i: usize| {
         let rest: String = c[i + 1..].iter().collect();
-        i > 2 && !is_v(c[i - 1]) && SECOND.iter().any(|x| rest.starts_with(x)) && !["eide", "orte"].iter().any(|x| rest.starts_with(x))
+        let first: String = c[..i].iter().collect();
+        // no seam before the s: verlangsamt, Konsumgüter, einsortieren, Browserfenster, Doppelsalto; a word in s-: -sorten, -seide, gottseidank
+        const WITHIN: &[&str] = &["kon", "con", "spon", "ver", "brow", "mör", "wal", "gil", "sargan", "nen", "mit", "bron"];
+        const WORD: &[&str] = &["eide", "eidank", "orte", "orti", "alto", "artan"];
+        i > 2 && !is_v(c[i - 1]) && SECOND.iter().any(|x| rest.starts_with(x)) && !WORD.iter().any(|x| rest.starts_with(x))
+            && !WITHIN.iter().any(|x| first.ends_with(x)) && !(rest.starts_with("amt") && ["verlang", "verein"].contains(&first.as_str()))
     };
     let p = if w.contains("zigst") { p.replace("sɪkst", "sɪçst").replace("sˌɪkst", "sˌɪçst") } else { p };
     if !at.iter().any(|&i| link(i)) || p.matches('z').count() != at.len() {
@@ -2880,6 +2885,10 @@ mod tests {
         assert_eq!(linking_s("rechtsanwalt", "rˈɛçtzanvˌalt".into()), "rˈɛçtsanvˌalt");
         assert_eq!(linking_s("wortsinn", "vˈɔɾtzˌɪn".into()), "vˈɔɾtzˌɪn");
         assert_eq!(linking_s("kunstseide", "kˈʊnstzˌaɪdə".into()), "kˈʊnstzˌaɪdə");
+        for w in ["verlangsamt", "vereinsamte", "konsumgüter", "einsortieren", "vollsortiment", "browserfenster", "versauft", "doppelsalto", "palästinensergebieten"] {
+            assert_eq!(linking_s(w, "z".into()), "z", "{w}");
+        }
+        assert_eq!(linking_s("landratsamt", "z".into()), "s");
         assert_eq!(linking_s("vierzigstel", "fˈɪɾtsˌɪkstəl".into()), "fˈɪɾtsˌɪçstəl");
     }
 

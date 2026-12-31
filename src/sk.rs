@@ -65,7 +65,7 @@ const LOAN: &[&str] = &[
     "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
     "kabinet", "klarinet", "bajonet", "sonet", "marionet", "^kornet", "planet", "palet", "tablet", "toalet", "balet", "etiket", "kvintet", "kvartet", "omelet", "kadet", "^apet", "sakrist", "salmonel", "^tunel", "^panel", "^kolonel",
     "mortadel", "^dezer", "^dek", "^debat", "^debut", "^demis", "^deriv", "^deton", "^destil", "^tenor", "^tenz",
-    "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet", "tetov", "^diana$", "^denis", "^tibor", "^kristín", "^tréner", "^atlant", "^system", "^titán", "^únie$", "^nikel$",
+    "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet", "tetov", "^diana$", "^denis$", "^tibor", "^kristín", "^tréner", "^atlant", "^system", "^titán", "^únie$", "^nikel$",
 ];
 
 #[derive(Clone, Copy, PartialEq)]

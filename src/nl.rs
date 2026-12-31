@@ -259,9 +259,9 @@ fn eren_schwa(before: &str) -> bool {
         return false;
     }
     // whole roots, before the counts of two letters: native verbs and plurals in -eren (luisteren, herinneren, kinderen) ...
-    const NATIVE: &str = " vergad blad nad vad badd fladd klodd lied goed broed held schild pold verand dend kind vlind mind zind dond wond afzond uitzond blund meerd oud buld kaff off cijf schilf beleg bagg trigg peig weig zuig zwang sling ving hong erg burg sjach schui kui slui banj bak blak stick woek zek suik spijk wakk kikk knikk imk klink fonk vonk jok pok mask wiel schem emm lemm komm lomm numm zoom zom inn kiep pamp wapp knisp fat wat miet foet ploet toet acht slecht nucht treit filt ent kent wint klont count belast godslast geest meest koest gist knist luist fluist bijst glinst monst roost schett knett tett kwett bitt schitt twitt tott klaut leut peut comput zev huiv snuiv zuiv ijv zilv cov tov ijz wijz verov hamm stott stutt hap jamm timm sluim folt lui voed volk hoend kalv lamm rund beend geled jong gemoed ";
+    const NATIVE: &str = " vergad blad nad vad badd fladd klodd lied goed broed held schild pold verand dend kind vlind mind zind dond wond afzond uitzond blund meerd oud buld kaff off cijf schilf beleg bagg trigg peig weig zuig zwang sling ving hong erg burg sjach schui kui slui banj bak blak stick woek zek suik spijk wakk kikk knikk imk klink fonk vonk jok pok wiel schem emm lemm komm lomm numm zoom zom inn kiep pamp wapp knisp fat wat miet foet ploet toet acht slecht nucht treit filt kent wint klont count belast godslast geest meest koest gist knist luist fluist bijst glinst monst roost schett knett tett kwett bitt schitt twitt tott klaut leut peut comput zev huiv snuiv zuiv ijv zilv cov tov ijz wijz verov hamm stott stutt hap jamm timm sluim folt lui voed volk hoend kalv lamm rund beend geled jong gemoed ";
     // ... and loans, which stress the ending (protesteren, garanderen, debatteren)
-    const LOAN: &str = " test sist dat asfalt contrast debat debut decret disput amput ecut epat essay expand fecund fest fing formatt fund fung garand halt halv innov renov promov konvooi lut mank marchand pirat portrett programm prolong rang relat repet result rok scand schak sond spend torped tutoy complet command correspond crem conced acced barricad bivakk blasfem budgett charg constat bombard deklar notit dicteer rapport ment sent port ct pt ";
+    const LOAN: &str = " mask patent frequent contingent test sist dat asfalt contrast debat debut decret disput amput ecut epat essay expand fecund fest fing formatt fund fung garand halt halv innov renov promov konvooi lut mank marchand pirat portrett programm prolong rang relat repet result rok scand schak sond spend torped tutoy complet command correspond crem conced acced barricad bivakk blasfem budgett charg constat bombard deklar notit dicteer rapport ment sent port ct pt ";
     let ends = |l: &str| l.split_whitespace().filter(|r| before.ends_with(r) && (r.chars().count() > 2 || before == *r || matches!(*r, "ct" | "pt"))).map(|r| r.len()).max();
     match (ends(NATIVE), ends(LOAN)) {
         (Some(a), Some(b)) => return a >= b,
@@ -417,7 +417,7 @@ fn reform_sch(w: &str) -> String {
             continue;
         }
         // academie, pandemie, epidemie
-        if rest.starts_with("demi") && ["pan", "epi", "aca", "aka", "en", "ende"].contains(&out.as_str()) {
+        if rest.starts_with("demi") && ["pan", "epi", "aca", "aka", "en", "ende"].contains(&out.as_str()) && (!out.starts_with('a') || matches!(rest.as_str(), "demie" | "demies" | "demiën") || rest.starts_with("demis")) {
             out.push_str("dee");
             i += 2;
             continue;
@@ -1463,7 +1463,7 @@ const STRESS_SUFFIX: &[(&str, usize)] = &[
     ("ieven", 2), ("ieve", 2), ("ief", 1), ("eerden", 2), ("eerde", 2), ("eerd", 1), ("eert", 1),
     // Romance -es (proces, adres, succes) and the stressed feminine -es (prinses, lerares), with the plural -essen
     ("essen", 2), ("es", 1),
-    ("çoof", 1), ("çofen", 2), ("çoom", 1), ("çomen", 2),
+    ("çoof", 1), ("çofen", 2), ("çofe", 2), ("çoom", 1), ("çomen", 2),
 ];
 
 /// Nouns in -rie with the stress on the vowel before it (serie, historie), without the -ie; the others have it on the ending (galerie, theorie).

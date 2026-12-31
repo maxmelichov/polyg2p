@@ -1309,9 +1309,9 @@ fn ch_is_k(c: &[char], i: usize) -> bool {
     // Greek parts: tachycardie, malachite, chiropracteur, cholestérol, mitochondrie, ichthyologie, stœchiométrie
     const START: &[&str] = &["cholé", "cholin", "choliq", "cholag", "chondro", "chirop", "chirom", "chélat", "chéloï", "chélo", "chilop", "chalcé", "chalco", "chariclé", "chénop", "chitineu", "charit$", "charites$", "charybd"];
     const AROUND: &[(&str, &str)] = &[
-        ("ta", "chy"), ("ma", "chite"), ("mala", "chi"), ("mani", "ché"), ("stocha", "ch"), ("bra", "chi"), ("bra", "chy"), ("bra", "chio"), ("achémén", "ch"), ("dichoto", "ch"), ("di", "cho"), ("tri", "cho"), ("tri", "chin"), ("mel", "chi"), ("a", "chéen"), ("a", "chémén"),
-        ("caté", "chum"), ("exar", "ch"), ("ichal", "ch"), ("ori", "chal"), ("auro", "ch"), ("or", "chid"), ("or", "chit"), ("or", "chial"), ("or", "ches"), ("é", "chino"), ("ony", "cho"), ("a", "chéi"), ("tra", "chéi"), ("tra", "chéo"), ("st\u{153}", "chi"), ("i", "chty"), ("i", "chth"), ("ti", "chum"),
-        ("lichén", "ch"), ("li", "chén"), ("dia", "chyl"), ("hésy", "cha"), ("syn", "chy"), ("pa", "chyp"), ("vala", "chie"), ("zuri", "cho"), ("héo", "ch"), ("o", "chlo"), ("mani", "chaï"), ("mito", "cho"), ("hypo", "chon"), ("o", "chond"), ("tauro", "cho"), ("glyco", "cho"), ("méne", "ch"), ("épi", "chér"),
+        ("ta", "chy"), ("ma", "chite"), ("mala", "chi"), ("mani", "ché"), ("sto", "chast"), ("bra", "chi"), ("bra", "chy"), ("bra", "chio"), ("di", "chotom"), ("di", "chog"), ("tri", "chom"), ("tri", "chop"), ("tri", "chol"), ("tri", "chotom"), ("tri", "chin"), ("mel", "chi"), ("a", "chéen"), ("a", "chémén"),
+        ("caté", "chum"), ("exar", "ch"), ("ichal", "ch"), ("ori", "chal"), ("auro", "ch"), ("or", "chid"), ("or", "chit"), ("or", "chial"), ("or", "chest"), ("é", "chinod"), ("é", "chinoc"), ("ony", "cho"), ("a", "chéi"), ("tra", "chéi"), ("tra", "chéo"), ("st\u{153}", "chi"), ("i", "chty"), ("i", "chth"), ("ti", "chum"),
+        ("li", "chén"), ("dia", "chyl"), ("hésy", "cha"), ("syn", "chy"), ("pa", "chyp"), ("zuri", "cho"), ("héo", "ch"), ("o", "chlo"), ("mani", "chaï"), ("mito", "cho"), ("hypo", "chon"), ("o", "chond"), ("tauro", "cho"), ("glyco", "cho"), ("méne", "ch"), ("épi", "chér"),
     ];
     let hit = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
     if START.iter().any(|r| hit(r)) && !before.ends_with("pi") && !["a", "î"].iter().any(|b| before.ends_with(b) && rest.starts_with("chiro")) || AROUND.iter().any(|(b, r)| rest.starts_with(r) && (before == *b || b.chars().count() > 1 && before.ends_with(b))) {
@@ -1422,7 +1422,7 @@ fn s_stays_voiceless(c: &[char], i: usize) -> bool {
     let rest: String = c[i..].iter().collect();
     // a second part in s-: psychosocial, milliseconde, désynchroniser, parasympathique, transsexuel, immunosuppresseur
     const FIRST: &[&str] = &["psycho", "vidéo", "liposo", "électro", "immuno", "géo", "agro", "paléo", "endo", "ortho", "extra", "para", "uni", "bi", "tri", "quadri", "octo", "déci", "dé", "équi", "infra", "métro", "tran", "tranc", "chrono", "ostéo", "radio", "thermo", "hydro", "écho", "eu", "lipo", "imparo", "impari", "iso"];
-    const SECOND: &[&str] = &["seconde", "sexu", "sexe", "syn", "sym", "syll", "social", "socio", "somat", "sensib", "sensoriel", "solid", "solvat", "sulf", "ségrég", "sélect", "sism", "syst", "suppress", "surveill", "solaire", "soluble", "succion", "son$", "sons$", "sauri", "saure", "saure", "sonn", "sol$", "sols$"];
+    const SECOND: &[&str] = &["seconde", "sexu", "sexe", "syn", "sym", "syll", "social", "socio", "somat", "sensib", "sensoriel", "solid", "solvat", "sulf", "ségrég", "sélect", "sism", "syst", "suppress", "surveill", "solaire", "soluble", "succion", "son$", "sons$", "sauri", "saure", "sonn", "sol$", "sols$"];
     let second = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
     if rest.starts_with("seconde") && before.chars().count() >= 3 && !before.ends_with("re") {
         return true;
@@ -2278,6 +2278,9 @@ pub fn join(outs: &mut [Out]) {
             if let Some(cons) = liaison(&src).filter(|_| src != "cent" || !matches!(next_src.as_str(), "un" | "une" | "onze")) {
                 if !(src == "et") && !next_src.starts_with("et") || next_src.len() > 2 {
                     if !outs[k].ph.ends_with(cons) {
+                        if crate::fr_region::is_canadian() {
+                            outs[k].ph.push(crate::fr_region::LINK);
+                        }
                         outs[k].ph.push_str(cons);
                     }
                 }
@@ -2426,7 +2429,7 @@ mod tests {
 
     #[test]
     fn greek_and_second_parts() {
-        for (w, p) in [("tachycardie", "takikaʁdˈi"), ("malachite", "malakˈit"), ("rafraîchiront", "ʁafʁɛʃiʁˈɔ̃"), ("torchis", "tɔʁʃˈi"), ("benzine", "bɛ̃zˈin"), ("pentathlon", "pɛ̃tatlˈɔ̃"), ("serpenta", "sɛʁpɑ̃tˈa"), ("psychosocial", "psikosɔsjˈal"), ("milliseconde", "milisəɡˈɔ̃d"), ("désignation", "deziɲasjˈɔ̃"), ("maison", "mɛzˈɔ̃")] {
+        for (w, p) in [("tachycardie", "takikaʁdˈi"), ("malachite", "malakˈit"), ("rafraîchiront", "ʁafʁɛʃiʁˈɔ̃"), ("torchis", "tɔʁʃˈi"), ("torches", "tˈɔʁʃ"), ("écorches", "ekˈɔʁʃ"), ("trichons", "tʁiʃˈɔ̃"), ("godichon", "ɡɔdiʃˈɔ̃"), ("orchestre", "ɔʁkˈɛstʁ"), ("dichotomie", "dikɔtɔmˈi"), ("stochastique", "stɔkastˈik"), ("benzine", "bɛ̃zˈin"), ("pentathlon", "pɛ̃tatlˈɔ̃"), ("serpenta", "sɛʁpɑ̃tˈa"), ("psychosocial", "psikosɔsjˈal"), ("milliseconde", "milisəɡˈɔ̃d"), ("désignation", "deziɲasjˈɔ̃"), ("maison", "mɛzˈɔ̃")] {
             assert_eq!(super::word(w), p, "{w}");
         }
     }

@@ -569,7 +569,8 @@ fn regular(l: &[char]) -> Vec<usize> {
     if plural >= 2 && l[plural] == 'ች' && order(l[plural - 1]) == "o" {
         long.push(plural);
     }
-    // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their, them: -ቸው -aʧːəw
+    // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their: -ቸው -aʧːəw, and them after a verb (ነገርኳቸው nä́ggärhw-áččäw,
+    // Voigt 2019, Aethiopica 22, on stress in Amharic)
     if l[n - 1] == 'ች' && order(l[n - 2]) == "ə" {
         long.push(n - 1);
     }
@@ -585,18 +586,22 @@ fn regular(l: &[char]) -> Vec<usize> {
         }
     }
     // the passive of a verb that begins with a vowel: ይታወቃል jɨtːawəkʼal, የሚታይ, መታወቅ
-    if let Some(k) = ["ይታ", "መታ", "የሚታ"].iter().find(|b| starts(l, b)).map(|b| b.chars().count() - 1).filter(|k| n > k + 2) {
+    if let Some(k) = ["ይታ", "መታ", "የሚታ"].iter().find(|b| starts(l, b)).map(|b| b.chars().count() - 1).filter(|k| n > k + 1) {
         long.push(k);
     }
     // the relative marker before a present: የሚሄድ jəmːihed, የምትሄድ, በማይሄድ, እንደሚሉ. Not a noun after a preposition (የሚኒስትር, የምንጭ)
     const BEFORE: [&str; 10] = ["እንደ", "እስከ", "ስለ", "ወደ", "ከየ", "በየ", "የ", "በ", "ከ", "ለ"];
-    const NOUNS: [&str; 28] = [
-        "ሚኒ", "ሚስ", "ሚዲ", "ሚሊ", "ሚና", "ሚዛ", "ሚካ", "ሚያዝ", "ሚሳ", "ሚላ", "ሚሼ", "ሚችጋ", "ሚሲ", "ሚክ", "ሚት", "ማይል", "ማይክ", "ማይነ", "ማይክሮ", "ማይም", "ምትክ", "ምትሀ", "ምንጭ", "ምንም", "ምንድ", "ምንዛ", "ምንጣ", "ምናል",
+    // the beginnings of nouns, long enough to leave the verbs alone (የሚናገር, የሚካሄድ, የሚሳተፍ, የሚስማማ, የምንጨርስ, የምትክድ)
+    const NOUNS: &[&str] = &[
+        "ሚኒ", "ሚንስት", "ሚንስቴ", "ሚስት", "ሚስጥ", "ሚስማር", "ሚስዮ", "ሚዲያ", "ሚዲተ", "ሚሊ", "ሚልዮ", "ሚልየ", "ሚዛን", "ሚካኤ", "ሚያዝያ", "ሚሳኤ", "ሚሳይ", "ሚላኖ", "ሚሼ", "ሚችጋ", "ሚሲ", "ሚክሮ", "ሚክስ", "ሚቶ", "ሚጥሚ", "ሚዜ", "ሚዳቋ",
+        "ማይልስ", "ማይሎ", "ማይክ", "ማይነስ", "ማይምነ", "ምትሀት", "ምንም", "ምንድን", "ምንዛሪ", "ምንዛሬ", "ምንጣፍ", "ምንጣፎ", "ምንጮ", "ምንጩ", "ምንጫቸ", "ምንጫች", "ምንጭነ", "ምትካቸ", "ምትካች", "ምትክነ",
     ];
+    // whole nouns, some with a verb that begins the same way
+    const WHOLE: &[&str] = &["ሚና", "ሚናው", "ሚናቸው", "ማይል", "ማይም", "ምንጭ", "ምንጭና", "ምንጭም", "ምንጯ", "ምትክ", "ምትኩ", "ምትኳ"];
     if let Some(k) = BEFORE.iter().find(|b| starts(l, b)).map(|b| b.chars().count()) {
         let rest = &l[k..];
         let marker = rest.len() >= 3 && (starts(rest, "ሚ") || starts(rest, "ማይ") || starts(rest, "ምት") || starts(rest, "ምን")) || rest.len() == 2 && rest[0] == 'ሚ';
-        if marker && !NOUNS.iter().any(|w| starts(rest, w)) {
+        if marker && !NOUNS.iter().any(|w| starts(rest, w)) && !WHOLE.iter().any(|w| w.chars().eq(rest.iter().copied())) {
             long.push(k);
         }
         // በዚህ bəzːih, ስለዚህ, ከዚያ
@@ -1860,11 +1865,11 @@ mod tests {
     #[test]
     fn regular_long_consonants() {
         let g = Gem::load(None);
-        for (w, long) in [("እሄዳለሁ", 3), ("ይጫወታሉ", 4), ("ትሄዳለች", 3), ("እንሄዳለን", 4), ("ትሄዳላችሁ", 3), ("ሰኞ", 1), ("ዳኛ", 1), ("የሚሄድ", 1), ("የምትሄድ", 1), ("ስለሚሄድ", 2), ("በዚህ", 1), ("እዚያ", 1), ("እነዚህ", 1), ("እየሄደ", 1), ("ተሽከረከረ", 4), ("እንደነበረ", 4), ("ሰዎች", 2), ("ቤቶችም", 2), ("ሄደች", 2), ("ይታወቃል", 1), ("የነበሩ", 2), ("ቤታቸው", 2)] {
+        for (w, long) in [("እሄዳለሁ", 3), ("ይጫወታሉ", 4), ("ትሄዳለች", 3), ("እንሄዳለን", 4), ("ትሄዳላችሁ", 3), ("ሰኞ", 1), ("ዳኛ", 1), ("የሚሄድ", 1), ("የምትሄድ", 1), ("ስለሚሄድ", 2), ("በዚህ", 1), ("እዚያ", 1), ("እነዚህ", 1), ("እየሄደ", 1), ("ተሽከረከረ", 4), ("እንደነበረ", 4), ("ሰዎች", 2), ("ቤቶችም", 2), ("ሄደች", 2), ("ይታወቃል", 1), ("ይታይ", 1), ("የሚታይ", 1), ("የሚናገር", 1), ("የሚካሄድ", 1), ("የሚሳተፍ", 1), ("የምንጨርስ", 1), ("የነበሩ", 2), ("ቤታቸው", 2), ("ሲያበረታታቸው", 6)] {
             assert_eq!(g.flags(&[w])[0].iter().position(|&x| x), Some(long), "{w}");
         }
         // no compound: a noun, the simple imperfective, ñ without a vowel
-        for w in ["ይጣሉ", "ሰላም", "ይስጥልኝ", "የሚኒስትር", "የምንጭ", "ማግኘት"] {
+        for w in ["ይጣሉ", "ሰላም", "ይስጥልኝ", "የሚኒስትር", "የሚንስትር", "የሚንስቴር", "የሚልዮን", "የሚጥሚጣ", "የምንጭ", "ከምንጩ", "በምትኩ", "ማግኘት"] {
             assert!(!g.flags(&[w])[0].iter().any(|&x| x), "{w}");
         }
     }
