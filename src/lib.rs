@@ -72,6 +72,7 @@ pub mod spell;
 pub mod text;
 pub mod fr;
 mod fr_region;
+mod endings;
 pub mod pt;
 pub mod pt_pt;
 pub mod pl;

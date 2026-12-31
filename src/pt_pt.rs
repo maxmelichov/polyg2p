@@ -219,7 +219,7 @@ fn full(lw: &str) -> String {
                 // tivemos, fizemos (strong preterites); blog, set, pop: closed by a final stop
                 0 if stressed && lw.ends_with("emos") && ["tiv", "fiz", "diss", "troux", "soub", "pud", "quis", "houv", "vi"].iter().any(|x| lw[..lw.len() - 4].ends_with(x)) => true,
                 0 if stressed && ix == last && matches!(next, 'b' | 'p' | 't' | 'd' | 'k' | 'c' | 'g') => true,
-                _ => stressed && !s.nasal_onset && matches!(s.v, 'e' | 'o') && is_open(lw, &c, s.pos),
+                _ => stressed && matches!(s.v, 'e' | 'o') && is_open(lw, &c, s.pos),
             };
             let v = match s.v {
                 'a' if stressed || s.acc != 0 => if s.nasal_onset && s.glide == '\0' && s.acc != 1 { "ɐ" } else { "a" },

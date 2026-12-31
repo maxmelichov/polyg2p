@@ -1,0 +1,8 @@
+# endings with the letters before the stressed vowel (a capital) that decide open (1) or closed (0) e and o, against the endings of pt_open.tsv; the longest one wins
+Edro	1
+El	1
+Og	1
+Osso	0
+Oça	1
+bOla	1
+olhEr	0

@@ -11,7 +11,7 @@ use crate::lexicon::Lexicon;
 
 const SUFFIX_TSV: &str = include_str!("../data/it_suffix.tsv");
 const OPEN_TSV: &str = include_str!("../data/it_open.tsv");
-const OPEN_LEFT_TSV: &str = include_str!("../data/it_open_left.tsv");
+static OPEN_LEFT: crate::endings::Endings = crate::endings::Endings::new(include_str!("../data/it_open_left.tsv"));
 
 const UNSTRESSED: &[&str] = &[
     "il", "lo", "la", "i", "gli", "le", "un", "di", "a", "da", "in", "con", "su", "per", "tra", "fra", "e",
@@ -1676,7 +1676,7 @@ impl Italian {
         if sp >= 2 && c[sp - 1] == 'p' && matches!(tail.as_str(), "osto" | "osta" | "osti" | "oste" | "ose") {
             return false;
         }
-        if let Some(o) = by_stem(&lw).or_else(|| open_left(c, sp)) {
+        if let Some(o) = by_stem(&lw).or_else(|| OPEN_LEFT.find(c, sp, base)) {
             return o;
         }
         // the stressed vowel sits inside a stem of fixed quality (gioc-ano, chied-erlo, scegli-erne)
@@ -2067,20 +2067,6 @@ fn by_stem(lw: &str) -> Option<bool> {
     // specchi, doppi, incroci: the i of the stem is the plural ending too
     let whole = lw.ends_with('i').then_some(lw);
     [Some(st), hard, whole].into_iter().flatten().find_map(|s| if has(WORD_OPEN, s) { Some(true) } else { has(WORD_CLOSED, s).then_some(false) })
-}
-
-/// Open or closed by the ending and what stands before it (imminente but veramente, spagnolo but solo): the longest one listed.
-fn open_left(c: &[char], sp: usize) -> Option<bool> {
-    static T: std::sync::OnceLock<HashMap<&'static str, bool>> = std::sync::OnceLock::new();
-    let t = T.get_or_init(|| OPEN_LEFT_TSV.lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).map(|(k, o)| (k, o == "1")).collect());
-    let mut key: String = c.iter().enumerate().map(|(i, &x)| if i == sp { base(x).to_ascii_uppercase() } else { x }).collect();
-    for x in &c[..=sp] {
-        if let Some(&o) = t.get(key.as_str()) {
-            return Some(o);
-        }
-        key.drain(..x.len_utf8().min(key.len()));
-    }
-    None
 }
 
 /// avere, vedere, possedere: a verb of the closed class in stressed -ére

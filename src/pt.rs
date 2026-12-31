@@ -25,6 +25,9 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 ]);
 
 const OPEN_TSV: &str = include_str!("../data/pt_open.tsv");
+static OPEN_LEFT: crate::endings::Endings = crate::endings::Endings::new(include_str!("../data/pt_open_left.tsv"));
+/// European Portuguese opens more vowels before m and n (fome, telefone, treme).
+static EUROPEAN_LEFT: crate::endings::Endings = crate::endings::Endings::new(include_str!("../data/pt_pt_open_left.tsv"));
 
 /// Function words with a fixed (mostly unstressed) espeak form.
 const FIXED: &[(&str, &str)] = &[
@@ -75,6 +78,7 @@ const FIXED: &[(&str, &str)] = &[
 ];
 /// Frequent words whose stressed e/o the ending statistics get wrong.
 const OPEN: &[&str] = &[
+    "neta", "netas", "meta", "metas", "reta", "retas", "seta", "setas", "direta", "diretas", "indireta", "precoce", "precoces", "diabetes", "alegro", "server",
     "agora", "maior", "maiores", "pior", "piores", "menor", "menores", "foto", "fotos", "merda", "mulher", "mulheres",
     "belo", "nossa", "nosso", "nossas", "nossos", "posso", "vosso", "vossa", "pedra", "pedras", "festa", "guerra",
     "terra", "perto", "certo", "certa", "aberto", "aberta", "abertos", "abertas", "coberto", "morte", "forte", "fortes",
@@ -90,6 +94,7 @@ const OPEN: &[&str] = &[
     "jornal", "metro", "zero", "bola", "cola", "mola", "pobre", "nobre", "obra", "obras", "lógica", "jovem",
 ];
 const CLOSED: &[&str] = &[
+    "bezerra", "enxofre", "ovelha", "ovelhas", "nervo", "nervos", "enfermo", "banquete", "banquetes", "boleto", "boletos", "cesta", "cestas", "foste", "fostes", "amore", "colchete", "despesa", "despesas", "espesso", "lagosta", "nojo", "ostra", "ostras", "polpa", "professoras", "recebera", "sabonete", "grega", "camelo", "aconteceram", "folheto", "panfleto", "libreto", "escopo", "hidreto", "pedagoga", "perceba", "piquete", "nervosos", "esboços", "corneto", "baioneta", "iodeto", "chovesse",
     "hoje", "senhor", "senhores", "cabeça", "teve", "esteve", "preto", "preta", "pretos", "pretas", "pelo",
     "pela", "pelos", "pelas", "povo", "novo", "ovo", "medo", "cedo", "dedo", "começo", "almoço", "esforço",
     "esquerda", "esquerdo", "perda", "sopa", "grosso", "osso", "acordo", "acordos", "sorvete", "escolher", "recolher",
@@ -206,7 +211,7 @@ fn open_table() -> &'static HashMap<&'static str, f32> {
 /// Is the stressed e/o at `pos` open? Longest matching ending wins, with two,
 /// one or no letters of left context.
 pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
-    if OPEN.contains(&lw) {
+    if OPEN.contains(&lw) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
         return true;
     }
     if CLOSED.contains(&lw) {
@@ -215,6 +220,10 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     // plurals of the nouns in -or (vendedores, valores); maiores, piores are in OPEN
     if c[pos..] == ['o', 'r', 'e', 's'] && pos >= 2 && !matches!(lw, "melhores" | "suores") {
         return false;
+    }
+    let left = if is_european() { &EUROPEAN_LEFT } else { &OPEN_LEFT };
+    if let Some(o) = left.find(c, pos, |x| x) {
+        return o;
     }
     let t = open_table();
     let tail = &c[pos..];
