@@ -200,7 +200,7 @@ const EXC: &[(&str, &str)] = &[
     ("events", "ivˈɛnts"), ("ranking", "rˈɛŋkɪŋ"), ("single", "sˈɪŋɡəl"), ("singles", "sˈɪŋɡəls"), ("beach", "bitʃ"), ("club", "klɵp"),
     ("pub", "pɵp"), ("drinks", "drɪŋks"), ("boys", "bɔis"), ("girls", "ɡɵrls"), ("baby's", "bˈeːbis"), ("teddy", "tˈɛdi"), ("teddybeer", "tˈɛdibeːr"),
     ("hobby's", "hˈɔbis"), ("comedy", "kˈɔmədi"), ("thriller", "trˈɪlər"), ("tv-serie", "teːvˈeː sˈeːri"), ("serie", "sˈeːri"), ("series", "sˈeːris"),
-    ("exemplaar", "ɛksəmplˈaːr"), ("exemplaren", "ɛksəmplˈaːrən"), ("liefde", "lˈifdə"), ("liefdes", "lˈifdəs"), ("geliefde", "ɣəlˈifdə"),
+    ("exemplaar", "ɛksɛmplˈaːr"), ("exemplaren", "ɛksɛmplˈaːrən"), ("liefde", "lˈifdə"), ("liefdes", "lˈifdəs"), ("geliefde", "ɣəlˈifdə"),
     ("geliefden", "ɣəlˈifdən"), ("verenigd", "vərˈeːnəxt"), ("verenigde", "vərˈeːnɪɣdə"), ("mama", "mˈɑmaː"), ("papa", "pˈɑpaː"), ("advocaat", "ɑdvoːkˈaːt"), ("advocaten", "ɑdvoːkˈaːtən"),
     ("antwerpen", "ˈɑntʋɛrpən"), ("antwerps", "ˈɑntʋɛrps"), ("premier", "prəmjˈeː"), ("degene", "dəɣˈeːnə"), ("diegene", "diɣˈeːnə"),
     ("datgene", "dɑtxˈeːnə"), ("hetgeen", "hətxˈeːn"), ("alsjeblieft", "ɑlsjəblˈift"), ("alstublieft", "ɑlstyblˈift"), ("machine", "mɑʃˈinə"),
@@ -243,6 +243,13 @@ const EXC: &[(&str, &str)] = &[
     ("le", "lə"), ("são", "sˈʌʊ"), ("athene", "aːtˈeːnə"), ("wilhelmina", "ʋɪlhɛlmˈinaː"), ("gorinchem", "ɣˈɔrkɵm"), ("nintendo", "nɪntˈɛndoː"),
     ("genesis", "ɣˈeːnəsɪs"), ("misdadiger", "mɪsdˈaːdəɣər"), ("misdadigers", "mɪsdˈaːdəɣərs"), ("diegenen", "diɣˈeːnən"), ("aankondiging", "ˈaːnkˌɔndəɣɪŋ"), ("leidinggevende", "lˈɛɪdɪŋɣˌeːvəndə"),
     ("leidinggevenden", "lˈɛɪdɪŋɣˌeːvəndən"), ("cinema", "sˈineːmaː"),
+    ("taxichauffeur", "tˈɑksiʃoːfˌøːr"), ("taxichauffeurs", "tˈɑksiʃoːfˌøːrs"), ("prestigieus", "prɛstiʒˈøːs"), ("prestigieuze", "prɛstiʒˈøːzə"), ("inspirerende", "ɪnspirˈeːrəndə"), ("inspirerend", "ɪnspirˈeːrənt"),
+    ("zorgverzekeraar", "zˈɔrxfərzˌeːkəraːr"), ("zorgverzekeraars", "zˈɔrxfərzˌeːkəraːrs"), ("zorgverzekering", "zˈɔrxfərzˌeːkərɪŋ"), ("autoverzekering", "ˈʌʊtoːvərzˌeːkərɪŋ"), ("monniken", "mˈɔnɪkən"), ("maatregelen", "mˈaːtrˌeːɣələn"),
+    ("uefa", "yˈeːfaː"), ("oisterwijk", "ˈoːstərʋˌɛɪk"), ("schoongemaakt", "sxˈoːnɣəmˌaːkt"), ("longontsteking", "lˈɔŋɔntstˌeːkɪŋ"), ("maleisië", "maːlˈɛɪziə"), ("refrein", "rəfrˈɛɪn"),
+    ("universitaire", "ynivɛrsitˈɛːrə"), ("universitair", "ynivɛrsitˈɛːr"), ("literair", "liteːrˈɛːr"), ("literaire", "liteːrˈɛːrə"), ("eu", "eːˈy"), ("kennismaken", "kˈɛnɪsmˌaːkən"),
+    ("procedure", "proːseːdˈyrə"), ("resterende", "rɛstˈeːrəndə"), ("vreselijk", "vrˈeːsələk"), ("vreselijke", "vrˈeːsələkə"), ("machinist", "maːʃinˈɪst"), ("vergelijkt", "vərɣəlˈɛɪkt"),
+    ("rechercheur", "rəʃɛrʃˈøːr"), ("rechercheurs", "rəʃɛrʃˈøːrs"), ("recherche", "rəʃˈɛrʃə"), ("onderste", "ˈɔndərstə"), ("lochem", "lˈɔxəm"), ("uitdagende", "œydˈaːɣəndə"),
+    ("geassocieerd", "ɣəɑsoːʃˈeːrt"), ("chauffeurs", "ʃoːfˈøːrs"),
 ];
 
 /// Letters before -er(en) where the e is a schwa (counts from data/nl_eren.tsv).
@@ -461,6 +468,16 @@ pub fn word(lw: &str) -> String {
     // dagelijkse, jaarlijkse as dagelijks
     if let Some(b) = w.strip_suffix('e').filter(|b| b.ends_with("lijks")) {
         return format!("{}ə", word(b));
+    }
+    // the plural -s changes nothing before it: wapens ʋˈaːpəns, nagels, gevoelens, uitgevers, vacatures, ruimtes
+    if let Some(b) = w.strip_suffix('s').filter(|b| b.chars().count() > 4 && (["en", "el", "ure", "mte", "gte", "kte", "fte"].iter().any(|e| b.ends_with(e)) || b.ends_with("er") && b.chars().count() > 6)) {
+        // not a plural: grens, medemens, eveneens, koers, dwars
+        if !["mmen", "nten", "nsen", "spen", "gren", "demen", "een", "oer", "uwel"].iter().any(|e| b.ends_with(e)) {
+            let p = word(b);
+            if p.contains('ˈ') {
+                return p + "s";
+            }
+        }
     }
     let mut p = finalize(&analyze(&w, 0));
     // the past of verbs in v and z: leefde lˈeːvdə, reisden rˈɛɪzdən (levend, reizen); not zelfde, vijfde, liefde, zesde
