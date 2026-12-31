@@ -147,6 +147,9 @@ impl German {
     /// letter-to-sound trees, the letter rules.
     fn open_word(&self, w: &str) -> String {
         let p = self.open_parts(w);
+        // not weiter|studieren, fertig|studiert, erst|platziert
+        let whole = !w.starts_with(char::is_uppercase) && self.entry(w).is_none() && !["weiter", "fertig", "erst", "zweit", "dritt", "rum", "miss"].iter().chain(PREFIX_STRESSED).any(|x| w.starts_with(x));
+        let p = if whole { loan_verb(w, p) } else { p };
         // blubb
         let p = p.strip_suffix("pp").map(|b| format!("{b}p")).unwrap_or(p);
         if self.open.l2s.is_none() { p } else { linking_s(&w.to_lowercase(), numbers_and_south(&w.to_lowercase(), voiceless(&p))) }
@@ -1916,6 +1919,20 @@ fn before_vowel(ph: &str, stem: &str) -> String {
     }
 }
 
+/// The trees put the main stress of a long verb in -ieren too early (digitalisieren, diskriminieren): it is on the ie.
+fn loan_verb(w: &str, p: String) -> String {
+    // in participles the main stress may be on a first part (evidenz|basiert, klein|kariert)
+    let e = ["ieren", "isierend", "isiert", "isierte", "isierten", "isierter", "isiertes", "isiertem", "isiere"];
+    if !e.iter().any(|e| w.ends_with(e)) || ["tieren", "papieren", "bieren", "premieren"].iter().any(|e| w.ends_with(e)) && !w.ends_with("rtieren") && !w.ends_with("ntieren") {
+        return p;
+    }
+    let p = p.replace("jˌɛːr", "ˌiːr").replace("jˌɛːɾ", "ˌiːɾ");
+    match p.rfind("ˌiː").filter(|&k| p[k + "ˌiː".len()..].starts_with(['r', 'ɾ'])) {
+        Some(k) => format!("{}ˈ{}", p[..k].replace(['ˈ', 'ˌ'], ""), &p[k + 'ˌ'.len_utf8()..]),
+        None => p,
+    }
+}
+
 /// The end of a loan in -ieren, -isch is no part of its own: aktivieren, platzieren, ökologisch, demographisch, vegetarisch; but
 /// ein|frieren, alt|modisch, welt|politisch, ab|zieren.
 fn loan_tail(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
@@ -1926,6 +1943,10 @@ fn loan_tail(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
     let v = last.find(is_v).unwrap_or(0);
     if VERB.contains(&&last[v..]) {
         return !(matches!(&last[..v], "fr" | "schm" | "st" | "sp") || matches!(last, "tiere" | "tieren") || PREFIX_STRESSED.contains(&first));
+    }
+    // digital|isieren, diskri|minieren
+    if !last.starts_with("platz") && VERB.iter().any(|e| last.ends_with(e)) && !PREFIX_STRESSED.contains(&first) && !has(last) && !VERB.iter().any(|e| last.strip_suffix(e).is_some_and(|b| has(&format!("{b}ieren")))) {
+        return true;
     }
     let adjective = ["ischen", "ischer", "isches", "ischem", "ische", "isch"].iter().find_map(|e| last.strip_suffix(e));
     adjective.is_some_and(|b| GREEK.contains(&b) || !b.contains(is_v) && !matches!(b, "t" | "f" | "fr" | "m" | "w" | "z")) && !(PREFIX_STRESSED.contains(&first) && has(last))
@@ -2394,7 +2415,7 @@ pub fn rules(w: &str) -> String {
     if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
         return FREQUENT[k].1.to_string();
     }
-    if let Some(parts) = split_compound(w) {
+    if let Some(parts) = split_compound(w).filter(|ps| !loan_tail(ps, &|_| false)) {
         return join_parts(&parts, &rules_word);
     }
     rules_word(w)
