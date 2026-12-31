@@ -64,7 +64,33 @@ impl Cantonese {
                 w.syl[0] = s;
             }
         }
+        self.mile(text, &mut items);
         items
+    }
+
+    /// 里 "mile", in names and in 鄰里 is lei5; 裡 裏 "inside" leoi5. The look-up has one simplified character for all of them, so the text
+    /// decides: 里 beside another traditional character or in a name (阿里, 里昂) is no "inside", but in 里面 里邊 里頭 it is.
+    fn mile(&self, text: &str, items: &mut [Item]) {
+        const INSIDE: &str = "面边邊头頭";
+        let c: Vec<char> = text.chars().collect();
+        let traditional = c.iter().any(|x| self.lex.only_traditional(*x));
+        let mut own = Vec::new();
+        for (i, x) in c.iter().enumerate().filter(|(_, x)| "里裡裏".contains(**x)) {
+            let next = c.get(i + 1).copied().unwrap_or(' ');
+            let name = i > 0 && "阿萬万千百公英海巴馬马米".contains(c[i - 1]) || "德斯昂程奥奧約约拉".contains(next);
+            own.push(*x == '里' && !INSIDE.contains(next) && (traditional || name));
+        }
+        let Some(lei) = self.lex.syl("lei5") else { return };
+        let at: Vec<(usize, usize)> = (0..items.len()).flat_map(|i| if let Item::Word(w) = &items[i] { (0..w.chars.len()).filter(|&k| w.chars[k] == '里').map(|k| (i, k)).collect() } else { Vec::new() }).collect();
+        // (a unit written out may add one of its own)
+        if at.len() != own.len() {
+            return;
+        }
+        for ((i, k), _) in at.into_iter().zip(own).filter(|x| x.1) {
+            if let Item::Word(w) = &mut items[i] {
+                w.syl[k] = lei;
+            }
+        }
     }
 
     /// Phonemes of `text`; `en` reads the Latin-script words.

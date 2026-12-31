@@ -221,6 +221,11 @@ impl Chinese {
         Some(Syl { base, tone })
     }
 
+    /// Is `c` written in traditional text only (邊, 裡)?
+    pub(crate) fn only_traditional(&self, c: char) -> bool {
+        self.trad.get(&c).is_some_and(|s| s.0 != c)
+    }
+
     /// The syllable `s` (`zhong4`), if its spelling is known.
     pub fn syl(&self, s: &str) -> Option<Syl> {
         let tone = s.chars().last()?.to_digit(10)? as u8;

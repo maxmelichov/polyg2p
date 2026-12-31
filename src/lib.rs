@@ -1015,7 +1015,11 @@ fn signs(text: &str, lang: Lang) -> Option<String> {
         Lang::Es => es_text::pass(native.as_deref().unwrap_or(text)),
         Lang::Bs => hr::bosnian_text(native.as_deref().unwrap_or(text)),
         Lang::Hyw => hy::western_text(native.as_deref().unwrap_or(text)),
-        Lang::Ru => ru_case::pass(native.as_deref().unwrap_or(text)),
+        Lang::Ru => {
+            let text = native.as_deref().unwrap_or(text);
+            let small = ru_case::small_capitals(text);
+            ru_case::pass(small.as_deref().unwrap_or(text)).or(small)
+        }
         Lang::Lb => lb::article(native.as_deref().unwrap_or(text)),
         Lang::Uk | Lang::Be => uk::places(native.as_deref().unwrap_or(text), lang),
         _ => None,
