@@ -94,6 +94,18 @@ const SOUNDS: &[Sounds] = &[
         devoice: false,
     },
     Sounds {
+        code: "af",
+        vowels: ["əi", "œu", "ɐi", "œu", "ɔi", "i", "i", "u", "ə", "u", "ɛ", "ɛ", "ɐ", "ɔ", "ɔ", "ə", "œ", "ɑː"],
+        changes: &[("w", "v"), ("θ", "t"), ("ð", "d")],
+        devoice: true,
+    },
+    Sounds {
+        code: "et",
+        vowels: ["ei", "ou", "ɑi", "ɑu", "oi", "i", "iː", "uː", "i", "u", "e", "æ", "ɑ", "o", "oː", "e", "ø", "ɑː"],
+        changes: &[("ɑːr", "ɑr"), ("oːr", "or"), ("w", "v"), ("θ", "t"), ("ð", "d"), ("ŋɡ", "ŋ"), ("ŋk", "nk"), ("ŋ", "ŋɡ"), ("nk", "ŋk")],
+        devoice: false,
+    },
+    Sounds {
         code: "pl",
         vowels: ["ɛj", "ɔw", "aj", "aw", "ɔj", "i", "i", "u", "i", "u", "ɛ", "ɛ", "a", "ɔ", "ɔ", "ɛ", "ɛ", "a"],
         changes: &[("θ", "t"), ("ð", "d"), ("h", "x"), ("ŋɡ", "ŋ"), ("ŋk", "ŋ"), ("ŋ", "ŋk")],
