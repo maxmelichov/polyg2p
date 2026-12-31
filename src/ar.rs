@@ -1599,7 +1599,10 @@ fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
             if !['و', 'ي', 'ا'].iter().any(|m| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h")) {
                 return None;
             }
-            return Some(vec![sound(c1)?, "aː".into(), sound(c2)?, "u".into()]);
+            let mut out = vec![sound(c1)?, "aː".into(), sound(c2)?];
+            // Najd: raːħaw (Ingham 1994, "Najdi Arabic")
+            out.extend(if d == Dialect::Najdi { vec!["a".into(), "w".into()] } else { vec!["u".to_string()] });
+            return Some(out);
         }
     }
     let eg = d.region() == Region::Eg;
@@ -1688,8 +1691,8 @@ fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         return None;
     }
     let r = Reflex::new(d, skeleton);
-    // Sanaa and the Hijaz: jiguːl, tiʃuːf
-    let vowel = ((d.region() == Region::Ye || d == Dialect::Hijazi) && person != "a").then_some("i");
+    // Sanaa, the Hijaz, Najd and Muscat: jiguːl, tiʃuːf
+    let vowel = ((d.region() == Region::Ye || matches!(d, Dialect::Hijazi | Dialect::Najdi | Dialect::Omani)) && person != "a").then_some("i");
     Some(std::iter::once(person).chain(vowel).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
         "ق" => r.qaf,
         "ج" => r.jim,
