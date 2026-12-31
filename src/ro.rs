@@ -589,9 +589,12 @@ fn segment(ch: &[char]) -> Vec<Seg> {
             'b' => segs.push(c("b", i)),
             'd' => segs.push(c("d", i)),
             'f' => segs.push(c("f", i)),
+            'h' if i > 0 && ch[i - 1] == 'p' => {}
             'h' => segs.push(c("h", i)),
             'l' => segs.push(c("l", i)),
             'm' => segs.push(c("m", i)),
+            // foreign names and words: Sophia, Philips, Philadelphia
+            'p' if nx == 'h' => segs.push(c("f", i)),
             'p' => segs.push(c("p", i)),
             'r' => segs.push(c("r", i)),
             's' => segs.push(c("s", i)),
