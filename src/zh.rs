@@ -447,6 +447,8 @@ impl Chinese {
             let hand = match c {
                 '曾' if p == "姓" || matches!(n.as_str(), "先生" | "小姐" | "女士" | "老师" | "教授" | "医生" | "太太" | "经理" | "律师" | "同学") => self.syl("zeng1"),
                 '地' if twice || p.ends_with('然') => self.syl("de5"),
+                // 睡了个安稳觉, 一天睡两次觉
+                '觉' | '覺' if items[..i].iter().rev().take(6).take_while(|x| !matches!(x, Item::Punct(_))).any(|x| text(Some(x)).contains('睡')) => self.syl("jiao4"),
                 _ => None,
             };
             if let (Some(s), Item::Word(w)) = (hand, &mut items[i]) {
