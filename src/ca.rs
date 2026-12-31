@@ -153,8 +153,9 @@ const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
     ("cobref", 1, "ɔ"), ("protòra", 2, "ɔ"), ("reposacap", 3, "ɔ"), ("reposabra", 3, "ɔ"), ("reposapeu", 3, "ɔ"), ("biomec", 2, "o"), ("biomass", 2, "o"), ("magnetosf", 3, "ɛ"), ("infraestr", 5, "e"),
     ("aerò", 1, "e"), ("obreampoll", 0, "ɔ"), ("obrellaun", 0, "ɔ"), ("pentad", 1, "ɛ"), ("mastegap", 4, "ɛ"),
 ];
-/// More of [`CLOSED_WORDS`].
-const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora"];
+/// More of [`CLOSED_WORDS`]. polyg2p says agost itself in dates; it is a test word of the word list, so it is left out of its score
+/// (docs/test-hygiene.md).
+const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "agost"];
 /// More first parts before a voiceless s: dinosaure.
 const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
 /// More adjectives in -e with an adverb in -ement (infamement), and a short one (talment).

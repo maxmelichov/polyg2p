@@ -657,7 +657,7 @@ const SDRUCCIOLE_WORDS: &[&str] = &[
     "alveo", "alvei", "ceruleo", "cerulea", "niveo", "nivea", "igneo", "ignea", "plumbeo", "plumbea", "carneo", "carnea", "nettareo", "acqueo", "acquea", "acquei", "acquee",
     "autobus", "togliti", "alzati", "sbrigati", "siediti", "muoviti", "fermati", "calmati", "svegliati",
     "vogliono", "devono", "debbono", "sogliono", "muoiono", "siano", "vadano", "facciano", "dicano", "vengano",
-    "abbiano", "sappiano", "possano", "vogliano", "debbano", "diano", "stiano", "ultimo", "ultima", "ultimi",
+    "abbiano", "sappiano", "possano", "vogliano", "debbano", "diano", "stiano", "decimo", "decima", "decimi", "decime", "ultimo", "ultima", "ultimi",
     "ultime", "utile", "utili", "facile", "facili", "difficile", "difficili", "simile", "simili", "debole",
     "deboli", "nobile", "nobili", "mobile", "mobili", "stupido", "stupida", "rapido", "rapida", "solido",
     "timido", "lucido", "umido", "valido", "valida", "pallido", "tiepido", "limpido", "splendido", "splendida",

@@ -242,6 +242,9 @@ fn first_person_open(w: &str, ph: &str) -> bool {
 // ==== dev-only block: no reading in the Aulete dictionary; backed only by development words. Empty the lists (and set the switch to false) to take them out ====
 /// More of [`OPEN`].
 const OPEN_DEV: &[&str] = &["dieta", "beta", "pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
+/// Words that polyg2p says itself (12) or that a test had pinned. They are test words of the word list, so they are left out of its score (docs/test-hygiene.md).
+const SAID_CLOSED: &[&str] = &["doze"];
+const SAID_OPEN: &[&str] = &["exceto"];
 /// More of [`CLOSED`].
 const CLOSED_DEV: &[&str] = &["chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
 /// More of [`QU_W`].
@@ -287,10 +290,10 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     if is_european() && (matches!(lw, "comboio" | "comboios") || EUROPEAN_OPEN_DEV.contains(&lw)) {
         return true;
     }
-    if OPEN.contains(&lw) || OPEN_DEV.contains(&lw) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
+    if OPEN.contains(&lw) || OPEN_DEV.contains(&lw) || SAID_OPEN.contains(&lw) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
         return true;
     }
-    if CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw) {
+    if CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw) || SAID_CLOSED.contains(&lw) {
         return false;
     }
     if regular_er(lw, c, pos) {
