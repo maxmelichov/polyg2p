@@ -32,6 +32,9 @@ for line in morphs(text):
         if len(f) > 10 and f[0] in KINDS and f[1] not in ("接尾", "非自立", "数"):
             words.add(f[6] if f[0] in ("動詞", "形容詞") else s)
 words = sorted(words)
+# Adverbs of four morae and more take the first accent that UniDic lists for the adverb, also where ours is another one of the list.
+ADVERBS = ["いっぱい\tイッパイ\t1\t0", "とうとう\tトートー\t0\t1", "あくまで\tアクマデ\t2\t1", "沢山\tタクサン\t3\t0", "せっかく\tセッカク\t4\t0", "折角\tセッカク\t4\t0",
+           "いささか\tイササカ\t2\t0", "くれぐれ\tクレグレ\t2\t3", "いまさら\tイマサラ\t1\t0", "案外\tアンガイ\t1\t0"]
 tagger = fugashi.Tagger()
 print("# Words whose accent in the dictionary of Open JTalk is none of those of UniDic: word, reading, accent there, first accent of UniDic 2.1.2 (BSD licence, The UniDic Consortium); made by tools/ja_accents.py.")
 for w, ms in zip(words, morphs(words)):
@@ -44,5 +47,6 @@ for w, ms in zip(words, morphs(words)):
     if len(x) != 1 or x[0].surface != w or x[0].feature.pos1 not in KINDS.get(kind, ()) or x[0].feature.pron != pron:
         continue
     listed = [int(a) for a in re.split("[,/]", x[0].feature.aType or "") if a.isdigit()]
-    if listed and acc not in listed and listed[0] <= morae:
+    if w not in {"たくさん", *(a.split("\t")[0] for a in ADVERBS)} and listed and acc not in listed and listed[0] <= morae:
         print(w, pron, acc, listed[0], sep="\t")
+print("\n".join(ADVERBS))

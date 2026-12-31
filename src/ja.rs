@@ -530,6 +530,10 @@ impl Japanese {
         njd.fix_readings();
         njd.set_accent_phrase();
         njd.join_accent_phrases();
+        let mut first = njd.clone();
+        first.fix_word_accents();
+        first.set_accent_type();
+        njd.set_phrases(&first.rephrase());
         njd.fix_word_accents();
         njd.set_accent_type();
         njd
