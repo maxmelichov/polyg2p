@@ -1308,7 +1308,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
-    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Eg | Region::Lev) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
+    if let Some(p) = Some(d).filter(|d| (matches!(d.region(), Region::Eg | Region::Lev) || *d == Dialect::Sudanese) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
         return p;
     }
     if let Some(m) = root_lam_marked(w, &skeleton).filter(|_| !opt("noroot_lam")) {
@@ -1598,10 +1598,11 @@ fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
 /// (biħtrim, biʕtmid; Egypt baħtirim).
 fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     let verbs = verb_table();
-    let eg = d.region() == Region::Eg;
+    let sudan = d == Dialect::Sudanese;
+    let eg = d.region() == Region::Eg || sudan;
     // Beirut and Damascus say bʃūf, bjiʃrab where Jerusalem and Amman say baʃūf, biʃrab
     let north = matches!(d, Dialect::Lebanese | Dialect::Syrian);
-    let mood = skeleton.chars().next().filter(|c| matches!(c, 'ب') || *c == 'م' && !eg || matches!(c, 'ه' | 'ح') && eg);
+    let mood = skeleton.chars().next().filter(|c| matches!(c, 'ب') || *c == 'م' && !eg || matches!(c, 'ه' | 'ح') && eg && !sudan);
     let rest = &skeleton[mood.map_or(0, char::len_utf8)..];
     let mut found = None;
     for person in ["", "ت", "ي", "ن"] {
@@ -1618,7 +1619,7 @@ fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
             let stem = if eg { v[1] } else { v[2] };
             let open = stem.ends_with(['a', 'i']);
             // a pronoun after a vowel lengthens it, after a long consonant takes one: left to the tagger
-            if stem == "-" || !end.is_empty() && !end.starts_with(['و', 'ي']) && (open || v[0] == "h" && stem.len() > 1 && stem.split(' ').rev().take(2).collect::<Vec<_>>().windows(2).all(|p| p[0] == p[1])) {
+            if stem == "-" || sudan && (v[0] != "h" || mood.is_none()) || !end.is_empty() && !end.starts_with(['و', 'ي']) && (open || v[0] == "h" && stem.len() > 1 && stem.split(' ').rev().take(2).collect::<Vec<_>>().windows(2).all(|p| p[0] == p[1])) {
                 continue;
             }
             found = Some((person, v[0], stem, open, sounds));
@@ -1626,6 +1627,9 @@ fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         if found.is_some() {
             break;
         }
+    }
+    if sudan && found.is_none() {
+        return None;
     }
     let r = Reflex::new(d, skeleton);
     let Some((person, kind, stem, open, end)) = found else {
