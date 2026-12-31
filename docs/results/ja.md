@@ -124,3 +124,17 @@ The same 2,019 JSUT development sentences as above. The rules were chosen on the
 | accent phrase boundary F1 | 92.5% | 92.5% |
 
 Readings on the odd lines of the JVS kana benchmark: CER 0.87% before, 0.84% after.
+
+## 2026-12-31: readings
+
+`data/ja_readings.tsv` (404 words, `tools/ja_readings.py`) holds words that the dictionary route cuts in two (宮+殿 ミヤドノ, now キューデン) or reads another
+way (白髪 ハクハツ, now シラガ), each with the reading and accent of UniDic 2.1.2. `fix_alone` in `src/ja.rs` gives a kanji that stands alone its native
+reading (好きな人がいない ヒト, was ジン) and reads some words by their neighbours: 雨が降る フル, お腹が空く スク, 店が開く アク, 筋が通る トール, この種 シュ, この辺 ヘン.
+The words were found where the engine and UniDic disagree on Tatoeba, ROHAN and Common Voice sentences, and in the JSUT development sentences.
+
+| | before | after |
+|---|---|---|
+| Tatoeba furigana, development sentences (their text was part of the search for words, their readings were not used): blocks read right | 97.02% | 97.34% |
+| the same, whole sentences | 94.13% | 94.91% |
+| JVS kana benchmark, odd lines: CER | 0.84% | 0.69% |
+| JSUT development sentences with a wrong reading (used to choose some words) | 308 | 267 |
