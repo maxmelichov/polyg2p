@@ -62,6 +62,7 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
 }
 
 /// Frequent words the classifier gets wrong, and the usual reading of homographs: stressed vowel counted from 0 (sorted).
+/// The words added on 2026-12-31 are Wiktionary development words or forms in the grammar base of the Academy (verbum.by).
 const STRESS_TABLE: &[(&str, u8)] = &[
     ("абмяркоўвалі", 2), ("абмяркоўваць", 2), ("абраза", 2), ("абразамі", 2), ("абразы", 2), ("адгукнуўся", 2),
     ("аддалі", 2), ("адзінаццатай", 2), ("аднаўляецца", 2), ("азіраючыся", 2), ("акрамя", 2), ("ангельскага", 1),

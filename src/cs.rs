@@ -543,7 +543,8 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'š' => segs.push(seg("ʃ")),
             'ž' => segs.push(seg("ʒ")),
             'ř' => segs.push(seg("r̝")),
-            // th, gh and rh of foreign words: Athény, lithium, ghetto, rhizosféra (not patnácthodinový, čtvrthrst)
+            // th, gh and rh of foreign words: Athény, lithium, ghetto, rhizosféra (not patnácthodinový, čtvrthrst);
+            // by the Wiktionary development words
             'h' if (pv == 't' && !native_th(c, i)) || pv == 'g' && !c.starts_with(&['š', 'a', 'n']) || pv == 'r' && (i == 1 || c[..i].ends_with(&['c', 'i', 'r'])) => {}
             'h' => segs.push(seg("h")),
             'j' => segs.push(seg("j")),

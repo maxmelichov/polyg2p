@@ -406,7 +406,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'ď' => out.push(s("ɟ", K::Obs)),
             'f' => out.push(s("f", K::Obs)),
             'g' => out.push(s("ɡ", K::Obs)),
-            // Tóth, Horváth, Végh, theta, ghetto
+            // Tóth, Horváth, theta (by the Wiktionary development words)
             'h' if i > 0 && matches!(c[i - 1], 't' | 'g') => {}
             'h' => out.push(s("h", K::Obs)),
             'j' => out.push(s("j", K::Son)),
@@ -464,7 +464,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             }
             'ť' => out.push(s("c", K::Obs)),
             'v' | 'w' => out.push(Seg { joint: v_after_joint(c, i), ..s("v", K::Obs) }),
-            // exil, existencia, exorcizmus
+            // exil, existencia, exorcizmus (by the Wiktionary development words)
             'x' if i > 0 && c[i - 1] == 'e' && (i == 1 || i == 3 && c.starts_with(&['n', 'e'])) && nx.is_some_and(is_vowel_letter) => {
                 out.push(s("ɡ", K::Obs));
                 out.push(s("z", K::Obs));

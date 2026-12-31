@@ -601,7 +601,7 @@ fn rewrite(w: &[char], wstr: &str, mut stress: Option<usize>) -> (Vec<char>, Opt
             s[i] = 'Ǳ';
         }
     }
-    // the с after the prefix is heard: подсказать, отстать
+    // the с after the prefix is heard: подсказать, отстать (by the Wiktionary development words)
     for p in ["под", "от"] {
         let k = p.chars().count();
         if match_at(w, 0, p) && w.get(k) == Some(&'с') && w.get(k + 1).is_some_and(|&c| !is_vowel(c) && !matches!(c, 'ь' | 'ъ' | 'ч')) && s.get(k - 1) == Some(&'Ƭ') && s.get(k) != Some(&'с') {
@@ -832,7 +832,7 @@ fn vowel(c0: char, stressed: bool, rel: Option<isize>, left: Left, left_raw: Lef
             return if c == 'е' || pre { Y } else { SCHWA };
         }
         if pre {
-            // only the numeral of a compound keeps an unstressed ё: трёхлетний
+            // only the numeral of a compound keeps an unstressed ё: трёхлетний (by the Wiktionary development words)
             return if c == 'ё' { OE } else { II };
         }
         if c == 'е' && fin {
@@ -1922,7 +1922,7 @@ impl Russian {
     }
 
     /// The adverbial participles and the past active participle no dictionary lists have the stress of the infinitive:
-    /// контроли́ровать контроли́ровавши, привлека́ть привлека́в, отвлека́ть отвлека́я.
+    /// контроли́ровать контроли́ровавши, привлека́ть привлека́в, отвлека́ть отвлека́я (by the Wiktionary development words).
     fn from_infinitive(&self, w: &str) -> Option<usize> {
         const ENDS: &[&str] = &["в", "вши", "вшись", "вший", "вшая", "вшее", "вшие", "вшего", "вшему", "вшим", "вшем", "вшей", "вшую", "вших", "вшими"];
         let plain = w.strip_suffix("ся").unwrap_or(w);
@@ -1934,7 +1934,7 @@ impl Russian {
         usize::try_from(k).ok().filter(|&k| k < vowel_offsets(stem).len())
     }
 
-    /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it.
+    /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it (by the Wiktionary development words).
     fn after_three(&self, w: &str, vs: &[usize]) -> Option<usize> {
         let at = w.find("трёх").or_else(|| w.find("тырёх"))?;
         let rest = &w[at..][w[at..].find('х')? + 'х'.len_utf8()..];

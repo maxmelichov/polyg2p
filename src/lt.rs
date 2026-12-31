@@ -303,7 +303,7 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
         if i == 0 && c[0] == 'i' && nx == Some('e') {
             segs.push(Seg { ph: "j", vowel: false, obs: false, soft: false, stressed: false }); // ieškoti
         }
-        // š and ž are not said before s š ž, nor one of two like consonants: užsienis, išžiūrėti, pusseserė
+        // š and ž are not said before s š ž, nor one of two like consonants: užsienis, išžiūrėti, pusseserė (by the Wiktionary development words)
         if matches!((c[i], nx), ('š' | 'ž', Some('s' | 'š' | 'ž')) | ('s', Some('s' | 'š'))) {
             i += 1;
             continue;

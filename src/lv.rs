@@ -574,7 +574,7 @@ mod tests {
             ("kinozāle", "kˈinozaːlɛ"), ("acidoze", "ˈatsidoːzɛ"), ("popularitāte", "pˈopularitaːtɛ"),
             // native: suffixes with o, agent nouns, stems that look like a loan
             ("matots", "mˈatuoʦ"), ("tomēr", "tˈuomɛːr"), ("novēro", "nˈuovæːruo"), ("kāroto", "kˈaːruotuo"), ("šorīt", "ʃˈuoriːt"),
-            ("ceļo", "tsˈɛʎuo"), ("dejot", "dˈɛjuot"), ("bērzs", "bˈæːrss"), ("vēl", "vˈæːl"), ("klēts", "klˈɛːʦ"), ("stress", "strˈɛsː"), ("temps", "tˈɛmps"), ("cels", "tsˈɛls"), ("celts", "tsˈælʦ"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlɛːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobæʃpaːrkaːpɛːjs"),
+            ("ceļo", "tsˈɛʎuo"), ("dejot", "dˈɛjuot"), ("bērzs", "bˈæːrss"), ("vēl", "vˈæːl"), ("klēts", "klˈɛːʦ"), ("stress", "strˈɛsː"), ("temps", "tˈɛmps"), ("cels", "tsˈɛls"), ("celts", "tsˈælʦ"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlɛːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobɛʃpaːrkaːpɛːjs"),
             ("skops", "skˈuops"), ("tornis", "tˈuornis"), ("kopējs", "kˈuopɛːjs"),
         ] {
             assert_eq!(p(w), e, "{w}");

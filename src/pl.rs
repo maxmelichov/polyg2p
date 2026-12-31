@@ -127,7 +127,7 @@ const STEMS: &[(&str, &str)] = &[
     ("^zautom", "załtom"), ("^zautor", "załtor"), ("^zauton", "załton"), ("^nautyk", "nałtyk"), ("aikid", "ajkid"),
 ];
 
-/// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise.
+/// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise (by the Wiktionary development words).
 const HARD_Z: &[&str] = &[
     "zident", "zilustr", "zimit", "zindo", "zindu", "zinf", "zinte", "ziryt",
     "bezi", "dezi", "rozigr", "rozind", "rozisk", "kwazi",
