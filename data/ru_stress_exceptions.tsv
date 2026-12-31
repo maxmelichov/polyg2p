@@ -93,3 +93,12 @@
 дер	0	name: ван дер
 тер	0	name: тер
 сем	0	short form: сем.
+# the reading of nearly every text (WikiPron development words and a second reader agree): вещь, должность, черта, the past in -ся
+вещей	1	genitive plural: веще́й
+должностей	2	genitive plural: должносте́й
+черта	1	noun: черта́
+начался	2	past: начался́
+принялся	2	past: принялся́
+узнаешь	1	future: узна́ешь
+узнаем	1	future: узна́ем
+стюарт	0	name: Стю́арт

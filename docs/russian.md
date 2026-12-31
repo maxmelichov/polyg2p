@@ -269,10 +269,11 @@ scoring; test was scored once.
 
 - *t* and *d* that are not said (*голландцев*, *рентген*), voiced *ц* and *х*, stress of participles and of *трёхлетний*, 40 checked words.
 - Short forms in small letters are said by letters (*сша*, *мвд*); *намного* has g; *левой*, *смеси*, *малую* are the common words, not rare forms in ё or with another stress.
+- Words whose stressed е is always ё are read so in every sentence (*колеса*, *щеки*, *Федор*, *шофер*); *четыре колеса* keeps its other stress. *Начался*, *вещей*, *должностей*, *черта*; *помощник* with шн; hard consonants in *индекс*, *бренд*, *эссе*, *коктейль*.
 
 WikiPron, development words (322,915; errors were read on these words, no locked test word was scored):
 
 | | all words | weighted by frequency |
 |---|---|---|
 | before | 94.6% | 95.9% |
-| now | 95.4% | 96.0% |
+| now | 95.5% | 96.0% |
