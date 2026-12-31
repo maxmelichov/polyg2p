@@ -61,9 +61,9 @@ fn sub_dialect_consonants() {
     assert_eq!(ar("ar-eg", "قَلْب"), "ˈʔalb");
     assert_eq!(ar("ar-said", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-gulf", "قَلْب"), "ˈɡalb");
-    assert_eq!(ar("ar-ma", "قَلْب"), "ˈqalb");
+    assert_eq!(ar("ar-ma", "قَلْب"), "ˈqəlb");
     assert_eq!(ar("ar-eg", "جَمَل"), "ˈɡamal");
-    assert_eq!(ar("ar-ma", "جَمَل"), "ʒˈmal"); // Maghrebi vowel collapse: the open-syllable a is dropped
+    assert_eq!(ar("ar-ma", "جَمَل"), "ʒˈməl"); // Maghrebi vowel collapse: the open-syllable a is dropped
     assert_eq!(ar("ar-iq", "جَمَل"), "ˈʤamal");
     assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalɡ");
     assert_eq!(ar("ar-tn", "ثَلْج"), "ˈθalʒ");
@@ -201,7 +201,7 @@ fn local_varieties() {
     // Yemen: Taʿizz has g for ج and stops, Ḥaḍramawt j
     assert_eq!((ar("ar-ye-taiz", "جَمَل"), ar("ar-ye-taiz", "ثَلَاثَة"), ar("ar-ye-hadr", "جَمَل")), ("ˈɡamal".into(), "taˈlaːta".into(), "ˈjamal".into()));
     assert_eq!((ar("ar-sy-aleppo", "جَبَل"), ar("ar-sy", "جَبَل")), ("ˈʤabal".into(), "ˈʒabal".into()));
-    assert_eq!((ar("ar-dz-const", "قَلْب"), ar("ar-dz-oran", "قَلْب"), ar("ar-ps-bdw", "قَلْب")), ("ˈqalb".into(), "ˈɡalb".into(), "ˈɡalb".into()));
+    assert_eq!((ar("ar-dz-const", "قَلْب"), ar("ar-dz-oran", "قَلْب"), ar("ar-ps-bdw", "قَلْب")), ("ˈqəlb".into(), "ˈɡəlb".into(), "ˈɡalb".into()));
     // learned words keep q; registers apply on top; codes are case-insensitive; an alias reads as its parent
     assert_eq!((ar("ar-kw", "اِقْتِصَاد"), ar("ar-kw-x-casual", "اِقْتِصَاد")), ("iqtiˈsˤaːd".into(), "iɡtiˈsˤaːd".into()));
     assert_eq!(ar("ar-iq-mosul-x-formal", "رَاح"), "ˈraːħ");

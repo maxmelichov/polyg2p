@@ -1305,6 +1305,9 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|&d| d == Dialect::Moroccan).and_then(|_| moroccan_present(&skeleton, d)) {
         return p;
     }
+    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
+        return p;
+    }
     if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Eg | Region::Lev) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
         return p;
     }
@@ -1500,7 +1503,10 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         Region::Eg => egyptian(&mut out, surface(d)),
         Region::Lev if !surface(d) => levantine(&mut out, &skeleton),
         Region::Mag => {
-            maghrebi(&mut out);
+            maghrebi(&mut out, matches!(d, Dialect::Moroccan | Dialect::Algerian));
+            if matches!(d, Dialect::Moroccan | Dialect::Algerian) {
+                schwa(&mut out);
+            }
             if d == Dialect::Tunisian && !opt("noimala") {
                 tunisian_imala(&mut out);
             }
@@ -1550,17 +1556,48 @@ fn moroccan_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     Some(out)
 }
 
-/// The present of Egypt and the Levant from data/ar_verbs.tsv: b- (Egypt also h-, ħ- for the future; m- before n- in the
-/// Levant), the person, the stem and -u, -i or a pronoun. A verb of the shape b-CtCC outside the table is form VIII
-/// (biħtrim, biʕtmid; Egypt baħtirim).
-fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+/// data/ar_verbs.tsv: letters of the present stem -> kind, Egypt, Levant.
+fn verb_table() -> &'static HashMap<&'static str, [&'static str; 3]> {
     static VERBS: std::sync::OnceLock<HashMap<&'static str, [&'static str; 3]>> = std::sync::OnceLock::new();
-    let verbs = VERBS.get_or_init(|| {
+    VERBS.get_or_init(|| {
         include_str!("../data/ar_verbs.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| {
             let c: Vec<&str> = l.split('\t').collect();
             (c.len() == 4).then(|| (c[0], [c[1], c[2], if c[3] == "=" { c[2] } else { c[3] }]))
         }).collect()
-    });
+    })
+}
+
+/// The present of the hollow and doubled verbs in Iraq and the Gulf has no vowel in the prefix: aruːħ, truːħ, jruːħuːn.
+fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let person = match skeleton.chars().next()? {
+        'ا' => "a",
+        'ت' => "t",
+        'ي' => "j",
+        'ن' => "n",
+        _ => return None,
+    };
+    let rest = &skeleton['ا'.len_utf8()..];
+    let (v, end) = [("", ""), ("ون", "uː n"), ("ين", "iː n")].iter().find_map(|(e, s)| {
+        (e.is_empty() || matches!((person, *e), ("t" | "j", "ون") | ("t", "ين"))).then_some(())?;
+        verb_table().get(rest.strip_suffix(e)?).map(|v| (v, *s))
+    })?;
+    if v[0] != "h" || v[2] == "-" || v[2].ends_with(['a', 'i']) || !matches!(rest.chars().nth(1), Some('و' | 'ي' | 'ا')) {
+        return None;
+    }
+    let r = Reflex::new(d, skeleton);
+    Some(std::iter::once(person).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
+        "ق" => r.qaf,
+        "ج" => r.jim,
+        "k" => r.kaf,
+        x => x,
+    }.to_string()).collect())
+}
+
+/// The present of Egypt and the Levant from data/ar_verbs.tsv: b- (Egypt also h-, ħ- for the future; m- before n- in the
+/// Levant), the person, the stem and -u, -i or a pronoun. A verb of the shape b-CtCC outside the table is form VIII
+/// (biħtrim, biʕtmid; Egypt baħtirim).
+fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let verbs = verb_table();
     let eg = d.region() == Region::Eg;
     // Beirut and Damascus say bʃūf, bjiʃrab where Jerusalem and Amman say baʃūf, biʃrab
     let north = matches!(d, Dialect::Lebanese | Dialect::Syrian);
@@ -1800,18 +1837,33 @@ fn levantine(s: &mut Vec<String>, skeleton: &str) {
     }
 }
 
+/// Morocco and Algeria have one short vowel in a closed syllable (Harrell 1962: bənt, ʃəft, səkkər); u stays next to k, g, q,
+/// x and ɣ (Harrell's ŭ), a at the end of a word is a full vowel.
+fn schwa(s: &mut [String]) {
+    let n = s.len();
+    let round = |p: Option<&String>| p.is_some_and(|p| matches!(p.as_str(), "k" | "g" | "ɡ" | "q" | "x" | "ɣ"));
+    for k in 0..n.saturating_sub(1) {
+        let closed = !is_vowel(&s[k + 1]) && (k + 2 == n || !is_vowel(&s[k + 2]));
+        let short = matches!(s[k].as_str(), "a" | "i") || s[k] == "u" && k > 0 && !round(s.get(k - 1)) && !round(s.get(k + 1));
+        if k > 0 && closed && short && !matches!(s[k + 1].as_str(), "w" | "j") {
+            s[k] = "ə".into();
+        }
+    }
+}
+
 /// Maghrebi vowel collapse, right to left: a short a / i / e in an open syllable is dropped, in a closed
-/// one it is ə; long vowels, u, a word-initial vowel and the last vowel of the word stay.
-fn maghrebi(s: &mut Vec<String>) {
+/// one it is ə; long vowels, u (in Morocco and Algeria only where the syllable is closed), a word-initial vowel and the last
+/// vowel of the word stay.
+fn maghrebi(s: &mut Vec<String>, west: bool) {
     let Some(last) = s.iter().rposition(|p| is_vowel(p)) else { return };
     for k in (1..last).rev() {
-        if !matches!(s[k].as_str(), "a" | "i" | "e") || is_vowel(&s[k - 1]) {
+        if !matches!(s[k].as_str(), "a" | "i" | "e") && !(west && s[k] == "u") || is_vowel(&s[k - 1]) {
             continue;
         }
         let open = k + 2 < s.len() && !is_vowel(&s[k + 1]) && is_vowel(&s[k + 2]);
         if open {
             s.remove(k);
-        } else {
+        } else if s[k] != "u" {
             s[k] = "ə".into();
         }
     }

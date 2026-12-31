@@ -30,3 +30,10 @@ fn words_that_look_like_others() {
     }
     check(Lang::ArLb, &[("كبير", "kbiːr"), ("كتير", "ktiːr")]);
 }
+
+#[test]
+fn present_of_the_east() {
+    for l in [Lang::ArIq, Lang::ArGulf] {
+        check(l, &[("اروح", "aruːħ"), ("يروحون", "jruːħuːn"), ("نشوف", "nʃuːf")]);
+    }
+}
