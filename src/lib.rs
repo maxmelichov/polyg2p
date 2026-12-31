@@ -25,6 +25,7 @@ pub mod tagger;
 pub mod polyphone;
 mod cursor;
 mod per;
+mod english_in;
 mod money_once;
 mod prices;
 mod regnal;
@@ -2350,6 +2351,9 @@ impl G2p {
     }
 
     fn read_word_new(&self, w: &str, lw: &str, lang: Lang, outs: &mut Vec<Out>) -> String {
+            if let Some(p) = english_in::reads(lang).and_then(|code| english_in::word(code, lw)) {
+                return p;
+            }
             match lang {
                 Lang::Es | Lang::EsLa | Lang::EsIn(_) => es::word(if es::by_capital(w) { w } else { &lw }),
                 Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),

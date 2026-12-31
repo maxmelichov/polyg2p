@@ -1263,7 +1263,7 @@ pub fn word(w: &str) -> String {
 }
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
-fn sj(p: &str) -> String {
+pub(crate) fn sj(p: &str) -> String {
     let c: Vec<char> = p.chars().collect();
     let vowel = |i: usize| c.get(i).is_some_and(|x| "aɛeiouyøæœɪʏʊɵʉɑɔəɐ".contains(*x));
     let onset = |i: usize| vowel(i) || matches!(c.get(i), Some('ˈ' | 'ˌ')) && vowel(i + 1);

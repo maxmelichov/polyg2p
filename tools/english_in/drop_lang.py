@@ -1,0 +1,15 @@
+ROM='care date dates cause pace use mate pare tire tome cure male note reserve silence extreme compete complete capture dance move vote grave active native creative relative positive negative multiple simple separate unite combine imagine examine continue observe determine abuse inspire late sale rare pure rose sole prime private mine vice scene culture future nature zone stare severe sincere include conclude decide divine medicine discipline candidate certificate appropriate immediate genuine estate dare dove tale base case fine fire rate plane sake vale false immense insane animate finale sat per pose mode opera cape temple call define compare arrive resume restore revive derive describe invite ignore explore suppose propose expose impose dispose compose observe reduce produce introduce deduce tube'
+SLAV='to on do by me my no so we ten sad most list had let pan sir den must one none nose more take gore dame pole role sale same race hop rod dub base mode tone zone note ale bone hole bore pore dive rose data data tony kind sama mine lone vole vine cope cape cave pile mile time my i a se je ta na za od pod nad ve ke si by'
+D={
+ 'nl':'gulf node pose premiere vice ave scene olive resident respect transit regent moment element event absent patent agent actief direct contact effect project object subject concept context content platform procent want wet wit bed pen leg lid bad rug pet pot dag slim glad mode rand roof dier','sv':'administration association distribution immigration institution major minor officer portion pose resolution tea tone rat orange federation formation foundation constitution organisation information motion fiction region division mission passion direction production station position august triumph elite finale parade punch audio multi rape makes',
+ 'da':'accept acceptable formation male modern point portion provision resolution sale viral regional formation station direction position mission passion organisation corporation margin file bare over under',
+ 'fr':ROM+' credit depression supreme temperature experience presence resistance selection series princess society defence defense africain ton pour main pain son champion region objet sauce soupe',
+ 'es':ROM,'it':ROM,'pt':ROM,'ca':ROM,'ro':ROM,'tr':'once an on in it is at ten bin var tip don dede ile bile kale kare pare tane sade hale vale','fi':'pure me he on te se ne ja sure tulee','hu':'be is hat hold hit most fog egg nem kell ha a az ki mi le fel meg el',
+ 'pl':SLAV,'cs':SLAV,'sk':SLAV,'hr':SLAV,'sl':SLAV,'lt':'to be ir o su ar per bet kas tas gal vis yra','lv':'to be ir un no ar par kas tas gan jau tad',
+}
+def ok(l,w):
+    if w=='be' or l=='tr' and w in ('he','me'): return False  # names of letters
+    if w in D.get(l,'').split(): return False
+    if l=='fr' and w.endswith(('ion','ions','ence','ance','ment','able','ible','age','ure','al','ent','ant','ique','isme','iste','eur','elle','ette','esse','ice','ine','ade')): return w in ('baseline','online','business','hardware')
+    if l in ('es','it','pt','ca','ro') and w.endswith(('al','ente','ante','ista','ismo')): return False
+    return True
