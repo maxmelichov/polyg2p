@@ -142,3 +142,4 @@ c2ab40a8ff8280630461f58bda334c54800e2395d708a351e30ba95e15ccfcb0	tests/en_accent
 4cb21144794d97c02f7c1b75c31379dfa59057442f5c670b13a8ea6a2a0c6e43	tests/am_cases.tsv	unit	2026-12-31	am rule pins; 1 rows updated: the long n of -ነት and -ና
 c0b6f117c78f81a303637e6bee12c36e5b9fd0dc8dbc774c3d2266bbd9c43692	tests/left_alone.tsv	unit	2026-12-31	one German row: Shirts with œ (Duden)
 431e665deb5d267bc30886c0b9bd8efebc47132e0845815c0561dcee46c001c9	tests/left_alone.tsv	unit	2026-12-31	two rows with English words: Big Brother in French, reality show in Polish
+2e7095b1be06623413703c8829660be5274d8994a12692f2c0f8acc2ede74dcc	tests/left_alone.tsv	unit	2026-12-31	one German row: GEMA has a long first e
