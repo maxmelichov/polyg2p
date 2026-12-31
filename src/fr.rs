@@ -28,6 +28,8 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 /// Irregular words (phones without stress). Everything else is rules.
 const LEX: &[(&str, &str)] = &[
+    // abbreviations in small letters, read by letters
+    ("adn", "ˌadˌeɛn"), ("cdi", "sˌedˌei"), ("ong", "ˌoˌɛnʒe"), ("ivg", "ˌivˌeʒe"), ("irm", "ˌiˌɛʁɛm"), ("rsa", "ˌɛʁˌɛsa"),
     ("et", "e"), ("est", "ɛ"), ("es", "ɛ"), ("ai", "e"), ("as", "a"), ("eu", "y"), ("eus", "y"), ("eut", "y"),
     ("eût", "y"), ("eue", "y"), ("eues", "y"), ("eurent", "yʁ"), ("eusse", "ys"), ("eussent", "ys"),
     ("les", "le"), ("des", "de"), ("mes", "me"), ("tes", "te"), ("ses", "se"), ("ces", "se"),

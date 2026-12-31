@@ -64,7 +64,7 @@ fn belgian(w: &str) -> String {
 /// consonant closes (vite vˈɪt, jupe ʒˈʏp, toute tˈʊt), but not before the consonants that lengthen, v z ʒ ʁ (dire, juge),
 /// nor before a liaison, which begins the next syllable (petit ami); â is ɑː.
 fn quebec(w: &str) -> String {
-    let mut c: Vec<char> = w.replace("aː", "ɑː").chars().collect();
+    let mut c: Vec<char> = w.replace("aː", "ɑː").replace("pløʁ", "plœʁ").chars().collect();
     for k in 0..c.len() {
         let next = c[k + 1..].iter().copied().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
         if matches!(next, Some('i' | 'y' | 'j')) {
