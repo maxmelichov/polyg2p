@@ -885,3 +885,7 @@ this repository provide comments and propose changes to this standard
 and may make copies/forks solely for such purposes provided that you
 reproduce this copyright notice and these terms of use in any such
 copy/fork.
+
+data/id_e.tsv - which e of 4,000 rarer Indonesian words is a schwa, from schwa_dict.csv of g2p-id (https://github.com/Wikidepia/g2p-id,
+    MIT License, Copyright (c) Wikidepia), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
+    contradicts; built by tools/id_e.py

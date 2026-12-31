@@ -720,6 +720,18 @@ fn listed(key: &[u8], own: Stems) -> Option<&'static str> {
     [own, E_TABLE].iter().find_map(|t| Some(t[t.binary_search_by(|&(k, _)| k.as_bytes().cmp(key)).ok()?].1))
 }
 
+/// Rarer words, whole and in Indonesian only: data/id_e.tsv (tools/id_e.py), `ə` written `@`.
+fn dictionary(key: &[u8]) -> Option<&'static str> {
+    static T: std::sync::OnceLock<std::collections::HashMap<&'static [u8], String>> = std::sync::OnceLock::new();
+    let t = T.get_or_init(|| {
+        if std::env::var_os("POLYG2P_ID_E").is_some_and(|v| v == "0") {
+            return Default::default();
+        }
+        include_str!("../data/id_e.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).map(|(w, p)| (w.as_bytes(), p.replace('@', "ə"))).collect()
+    });
+    t.get(key).map(String::as_str)
+}
+
 /// For each byte of `w`: true where a written `e` is schwa (other bytes false).
 fn e_pattern(w: &[u8], own: Stems) -> Vec<bool> {
     let mut schwa = vec![false; w.len()];
@@ -731,7 +743,7 @@ fn e_pattern(w: &[u8], own: Stems) -> Vec<bool> {
     let mut exact = Vec::with_capacity(w.len() + 1);
     exact.push(b'=');
     exact.extend_from_slice(w);
-    if let Some(p) = listed(&exact, own) {
+    if let Some(p) = listed(&exact, own).or_else(|| dictionary(w).filter(|_| own.is_empty())) {
         let pat: Vec<bool> = p.chars().map(|c| c == 'ə').collect();
         if pat.len() == es.len() {
             for (&i, &s) in es.iter().zip(&pat) {
