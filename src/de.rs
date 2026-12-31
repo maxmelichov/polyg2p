@@ -233,7 +233,23 @@ impl German {
             return join(ps);
         }
         let has = |x: &str| self.entry(x).is_some() || LOAN_PART.contains(&x);
-        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has)).map(join);
+        // the forms of an adjective in -isch have the reading of the word: philosophische; Süd|amerika, Latein|amerika
+        if !noun && known.is_none() {
+            if let Some((b, ph)) = [("ischen", "ən"), ("ischer", "ɜ"), ("isches", "əs"), ("ischem", "əm"), ("ische", "ə")].iter().find_map(|(e, ph)| lw.strip_suffix(e).map(|b| (b, *ph)))
+                && b.chars().any(is_v)
+            {
+                let p = self.open_parts(&format!("{b}isch"));
+                if p.ends_with("ɪʃ") {
+                    return p + ph;
+                }
+            }
+            if lw.ends_with("isch") && let Some((a, b)) = ["süd", "nord", "ost", "west", "latein", "mittel", "zentral"].iter().find_map(|a| lw.strip_prefix(a).map(|b| (*a, b)))
+                && ["amerik", "afrik", "korean", "asiat", "europ"].iter().any(|s| b.starts_with(s))
+            {
+                return join(vec![a.to_string(), b.to_string()]);
+            }
+        }
+        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has) && (noun || !loan_tail(ps, &has))).map(join);
         let bare = |p: &str| p.replace(['ˈ', 'ˌ', 'ː'], "");
         match (known, split) {
             // the dictionary marks one stress in a compound: take the secondary ones of the parts
@@ -678,6 +694,7 @@ const MORPH_SUFFIX: &[&str] = &["liche", "lichen", "licher", "liches", "lich", "
 const FREQUENT: &[(&str, &str)] = &[
     ("abends", "ˈɑːbənts"),
     ("absolut", "apzoːlˈuːt"),
+    ("afrikanisch", "afriːkˈɑːnɪʃ"),
     ("aktiv", "aktˈiːf"),
     ("aktuell", "aktuˈɛl"),
     ("aktuelle", "aktuˈɛlə"),
@@ -692,6 +709,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("also", "ˈalzoː"),
     ("alternative", "altɛɾnatˈiːvə"),
     ("amerika", "amˈeːriːka"),
+    ("amerikanisch", "ameːriːkˈɑːnɪʃ"),
     ("andere", "ˈandərə"),
     ("anderem", "ˈandərəm"),
     ("anderen", "ˈandərən"),
@@ -716,6 +734,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("aufgrund", "aʊfɡɾˈʊnt"),
     ("august", "aʊɡˈʊst"),
     ("australien", "aʊstɾˈɑːljən"),
+    ("australisch", "aʊstɾˈɑːlɪʃ"),
     ("ausweg", "ˈaʊsveːk"),
     ("auto", "ˈaʊtoː"),
     ("autor", "ˈaʊtoːɾ"),
@@ -769,6 +788,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("blogs", "blˈɔks"),
     ("brasilien", "bɾazˈiːljən"),
     ("buch", "bˈuːx"),
+    ("bulgarisch", "bʊlɡˈɑːrɪʃ"),
     ("bundesliga", "bˈʊndəsliːɡa"),
     ("bus", "bˈʊs"),
     ("business", "bˈɪsnɛs"),
@@ -952,6 +972,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("gesetz", "ɡəzˈɛts"),
     ("gespräch", "ɡəʃpɾˈɛːç"),
     ("gespräche", "ɡəʃpɾˈɛːçə"),
+    ("gestalterisch", "ɡəʃtˈaltərɪʃ"),
     ("gestern", "ɡˈɛstɜn"),
     ("gesucht", "ɡəzˈuːxt"),
     ("gesundheit", "ɡəzˈʊnthaɪt"),
@@ -1082,6 +1103,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("kontakt", "kɔntˈakt"),
     ("kontrolle", "kɔntɾˈɔlə"),
     ("konzept", "kɔntsˈɛpt"),
+    ("koreanisch", "koreːˈɑːnɪʃ"),
     ("kostenlos", "kˈɔstənloːs"),
     ("krankenhaus", "kɾˈaŋkənhaʊs"),
     ("kritik", "kɾiːtˈiːk"),
@@ -1245,6 +1267,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("sagten", "zˈɑːktən"),
     ("saison", "zɛzˈɔ̃"),
     ("samstag", "zˈamstɑːk"),
+    ("saudisch", "zˈaʊdɪʃ"),
     ("schlussendlich", "ʃlˈʊsəntlɪç"),
     ("schweiz", "ʃvˈaɪts"),
     ("sehr", "zˈeːɾ"),
@@ -1327,6 +1350,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("tür", "tˈyːɾ"),
     ("türkei", "tʏɾkˈaɪ"),
     ("uhr", "ˈuːɾ"),
+    ("ukrainisch", "uːkraˈiːnɪʃ"),
     ("umgebung", "ʊmɡˈeːbʊŋ"),
     ("umweg", "ˈʊmveːk"),
     ("unbedingt", "ˈʊnbədɪŋt"),
@@ -1795,6 +1819,21 @@ fn before_vowel(ph: &str, stem: &str) -> String {
         Some(h) if stem.starts_with(is_v) => format!("{h}ər"),
         _ => ph.to_string(),
     }
+}
+
+/// The end of a loan in -ieren, -isch is no part of its own: aktivieren, platzieren, ökologisch, demographisch, vegetarisch; but
+/// ein|frieren, alt|modisch, welt|politisch, ab|zieren.
+fn loan_tail(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
+    const VERB: &[&str] = &["ieren", "ierend", "ierende", "ierenden", "ierender", "ierendes", "iere", "ierst", "iert", "ierte", "ierten", "iertest", "iertet", "ierter", "iertes", "iertem"];
+    const GREEK: &[&str] = &["graph", "graf", "log", "phon", "ton", "metr", "tr", "nom", "phil", "phob", "skop", "arch", "path", "the", "phyl", "morph", "trop", "soph", "ar", "on", "än", "et", "at", "mat", "kon", "onom", "alyt"];
+    let last = ps.last().map_or("", |x| x.as_str());
+    let first = ps[0].as_str();
+    let v = last.find(is_v).unwrap_or(0);
+    if VERB.contains(&&last[v..]) {
+        return !(matches!(&last[..v], "fr" | "schm" | "st" | "sp") || matches!(last, "tiere" | "tieren") || PREFIX_STRESSED.contains(&first));
+    }
+    let adjective = ["ischen", "ischer", "isches", "ischem", "ische", "isch"].iter().find_map(|e| last.strip_suffix(e));
+    adjective.is_some_and(|b| GREEK.contains(&b) || !b.contains(is_v) && !matches!(b, "t" | "f" | "fr" | "m" | "w" | "z")) && !(PREFIX_STRESSED.contains(&first) && has(last))
 }
 
 /// A noun in -ion is no compound when the cut leaves a Latin prefix or no word before a part that is only the end of it: Inter|aktion,
