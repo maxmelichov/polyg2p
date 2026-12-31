@@ -78,6 +78,11 @@ const FIXED: &[(&str, &str)] = &[
 ];
 /// Frequent words whose stressed e/o the ending statistics get wrong.
 const OPEN: &[&str] = &[
+    "pedem", "pedes", "perdem", "perdes", "fere", "ferem", "feres", "belos", "reza", "rezam", "credo", "brejo",
+    "seleto", "seletos", "seleta", "elos", "zeta", "checo", "reles", "meço", "corvos", "suor", "miolos", "molde",
+    "moldes", "engorda", "engordam", "engordo", "sogra", "sogras", "molha", "suporto", "exporto", "transporto", "importo", "fogem",
+    "foge", "bolsos", "numerosos", "dolorosos", "poderosos", "famosos", "gostosos", "maravilhosos", "perigosos", "lesa", "pregam", "prego",
+    "meles",
     "neta", "netas", "meta", "metas", "reta", "retas", "seta", "setas", "direta", "diretas", "indireta", "precoce", "precoces", "diabetes", "alegro", "server",
     "agora", "maior", "maiores", "pior", "piores", "menor", "menores", "foto", "fotos", "merda", "mulher", "mulheres",
     "belo", "nossa", "nosso", "nossas", "nossos", "posso", "vosso", "vossa", "pedra", "pedras", "festa", "guerra",
@@ -94,6 +99,22 @@ const OPEN: &[&str] = &[
     "jornal", "metro", "zero", "bola", "cola", "mola", "pobre", "nobre", "obra", "obras", "lógica", "jovem",
 ];
 const CLOSED: &[&str] = &[
+    "muleta", "muletas", "greta", "gorjeta", "gorjetas", "lambreta", "costeleta", "costeletas", "torreta", "ninfeta", "amuleto", "amuletos",
+    "excerto", "soberbo", "soberba", "livreto", "folhetos", "cavalete", "torniquete", "estafeta", "boba", "bobas", "bobo", "bobos",
+    "popa", "boda", "bodas", "aborto", "abortos", "barroco", "alcova", "alcachofra", "colostro", "velozes",
+    // the noun or adjective, over the 1st person of the verb with an open vowel (o emprego, eu emprego)
+    "emprego", "erro", "desemprego", "grego", "surpreso", "endereço", "desfecho", "relevo", "aperto", "acerto", "enterro", "aterro",
+    "concerto", "desconcerto", "fresco", "morcego", "desinteresse", "tempero", "destempero", "rego", "desterro", "degelo", "desgelo", "novelo",
+    "adereço", "enlevo", "tropeço", "desapego", "sossego", "chamego", "aconchego", "escaravelho", "empregos", "erros", "desempregos", "gregos",
+    "surpresos", "endereços", "desfechos", "relevos", "apertos", "acertos", "enterros", "aterros", "concertos", "desconcertos", "frescos", "morcegos",
+    "desinteresses", "temperos", "destemperos", "regos", "desterros", "degelos", "desgelos", "novelos", "adereços", "enlevos", "tropeços", "desapegos",
+    "sossegos", "chamegos", "aconchegos", "escaravelhos", "controle", "controlo", "retorno", "torno", "contorno", "estorno", "transtorno", "adorno", "reforço",
+    "troco", "surpresa", "rolo", "enrolo", "desenrolo", "foro", "sopro", "assopro", "tijolo", "desconforto", "boto", "desacordo",
+    "sufoco", "transbordo", "reembolso", "consolo", "desconsolo", "socorro", "sogro", "sogros", "lobos", "loba",
+    "lobas", "teta", "tetas", "besta", "bestas", "pera", "peras", "seda", "sedas", "carreta", "carretas", "boquete",
+    "boquetes", "esposas", "copinho", "copinhos", "poça", "poças", "berma", "azeda", "azedas", "fosses", "torça", "forcas",
+    "alvoroço", "desmantelo",
+    "moça", "moças", "moço", "moços", "garota", "garotas", "letra", "letras", "mosca", "moscas", "cebola", "cebolas", "seco", "secos", "escova", "escovas", "espeto", "espetos", "nego", "marreta", "marretas",
     "bezerra", "enxofre", "ovelha", "ovelhas", "nervo", "nervos", "enfermo", "banquete", "banquetes", "boleto", "boletos", "cesta", "cestas", "foste", "fostes", "amore", "colchete", "despesa", "despesas", "espesso", "lagosta", "nojo", "ostra", "ostras", "polpa", "professoras", "recebera", "sabonete", "grega", "camelo", "aconteceram", "folheto", "panfleto", "libreto", "escopo", "hidreto", "pedagoga", "perceba", "piquete", "nervosos", "esboços", "corneto", "baioneta", "iodeto", "chovesse",
     "hoje", "senhor", "senhores", "cabeça", "teve", "esteve", "preto", "preta", "pretos", "pretas", "pelo",
     "pela", "pelos", "pelas", "povo", "novo", "ovo", "medo", "cedo", "dedo", "começo", "almoço", "esforço",
@@ -118,11 +139,11 @@ const SECONDARY: &[&str] = &[
 const QU_W: &[&str] = &[
     "tranquil", "frequen", "frequên", "sequen", "sequên", "consequen", "consequên", "subsequen", "eloquen", "eloquên",
     "cinquent", "quinquen", "quinquên", "equestr", "delinquen", "delinquên", "aquíf", "ubíqu", "iníqu", "obliqu",
-    "sequel", "equidad", "liquid", "líquid", "quinquag", "equidist", "equilát",
+    "sequel", "sequestr", "equitativ", "iniquidad", "aquedut", "quinquên", "equidad", "liquid", "líquid", "quinquag", "equidist", "equilát",
 ];
 const GU_W: &[&str] = &[
     "aguent", "linguiç", "linguíst", "linguist", "pinguim", "argui", "redargui", "ambigui", "contigui", "exigui",
-    "sagui", "unguent", "sanguín", "sanguin", "consanguin", "linguet", "bilingu", "trilingu", "multilingu",
+    "sagui", "unguent", "bilíngu", "trilíngu", "multilíngu", "monolíngu", "plurilíngu", "antiguidad", "pingui", "sanguín", "sanguin", "consanguin", "linguet", "bilingu", "trilingu", "multilingu",
 ];
 
 #[derive(Clone, Copy, PartialEq)]
@@ -208,13 +229,35 @@ fn open_table() -> &'static HashMap<&'static str, f32> {
     })
 }
 
+/// The endings of the regular verbs in -er have a closed e: venderam, comeste, vivesse, receberem (but fizeram, soubesse; esperam, consideres).
+fn regular_er(lw: &str, c: &[char], pos: usize) -> bool {
+    const ENDS: &[&str] = &["eram", "erem", "eres", "ermos", "erdes", "eras", "era", "este", "estes", "esse", "esses", "essem", "essem"];
+    const VERBS: &[&str] = &[
+        "vend", "com", "beb", "viv", "corr", "morr", "chov", "screv", "receb", "perceb", "conceb", "perd", "respond", "corr espond", "scond", "tend", "prend", "preend", "fend", "pend", "cend", "conhec", "parec", "contec", "nasc", "cresc", "desc", "esquec", "aquec",
+        "merec", "manec", "ferec", "belec", "obedec", "agradec", "adoec", "enlouquec", "envelhec", "fornec", "abastec", "mex", "bat", "romp", "venc", "met", "tem", "dev", "mov", "volv", "solv", "ferv", "varr", "torc", "coz", "escolh", "colh", "reg", "proteg", "eleg", "fod", "fud", "perc orr", "prev", "sofr",
+    ];
+    let tail: String = c[pos..].iter().collect();
+    let stem: String = c[..pos].iter().collect();
+    if tail == "era" || tail == "eras" || !ENDS.contains(&tail.as_str()) {
+        return false;
+    }
+    // personal infinitive of the short verbs: verem, teres, saberem, haverem
+    (matches!(tail.as_str(), "erem" | "eres" | "ermos" | "erdes") && ["v", "t", "hav", "sab", "pod", "quer", "cont", "mant", "obt"].contains(&stem.as_str())) || VERBS.iter().any(|v| stem.ends_with(v)) && lw != "neste" && stem != "com" || stem == "com"
+}
+
 /// Is the stressed e/o at `pos` open? Longest matching ending wins, with two,
 /// one or no letters of left context.
 pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
+    if is_european() && matches!(lw, "controle" | "controles" | "comboio" | "comboios" | "toma" | "tomas" | "tomam") {
+        return true;
+    }
     if OPEN.contains(&lw) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
         return true;
     }
     if CLOSED.contains(&lw) {
+        return false;
+    }
+    if regular_er(lw, c, pos) {
         return false;
     }
     // plurals of the nouns in -or (vendedores, valores); maiores, piores are in OPEN
@@ -282,6 +325,15 @@ fn x_kind(c: &[char], i: usize) -> &'static str {
     let prev = if i > 0 { c[i - 1] } else { '#' };
     if i == 0 {
         return "ʃ";
+    }
+    if is_v(next) && i > 0 {
+        // roxinho, maxixe, axadrezado, oxente; anoxia, epoxi, coaxial, axioma, cicloexano
+        if ["coxi", "coxa", "axad", "axant", "oxum", "oxala", "sobretax", "maxix", "oxent", "pixul", "fixol", "mixur", "mixord", "texeira", "roxi", "bruxi"].iter().any(|p| w.starts_with(p)) && before.len() <= 9 && !w.starts_with("mixag") {
+            return "ʃ";
+        }
+        if ["afilax", "anox", "hipox", "epox", "pirex", "catex", "arabinoxi", "axial", "axiol", "axiom", "axiã", "desoxi", "cicloex", "opraxi", "apexif", "topexi", "ataraxi", "anaxa", "anaximen", "anaximan", "alexiti", "dixis", "euxeni", "roxana", "abax", "adax"].iter().any(|p| w.contains(p)) || matches!(w.as_str(), "auxina" | "auxinas") {
+            return "ks";
+        }
     }
     if next == '#' {
         return if w == "ex" { "s" } else { "ks" };
@@ -466,8 +518,61 @@ fn word_one(w: &str) -> String {
             return word_full(&lw, Stress::Primary, Some(quality)).0;
         }
     }
+    // festinha, certinho, mulherzinha keep the open vowel of festa, certo, mulher
+    if let Some(stem) = diminutive_base(&lw) {
+        let (_, quality) = word_full(&stem, Stress::Primary, None);
+        if quality.1 {
+            return word_full(&lw, Stress::Primary, Some(quality)).0;
+        }
+    }
     let st = if SECONDARY.contains(&lw.as_str()) { Stress::Secondary } else { Stress::Primary };
     word_inner(&lw, st)
+}
+
+/// The word a diminutive in -inho, -zinho is made from.
+pub(crate) fn diminutive_base(lw: &str) -> Option<String> {
+    // not diminutives (or of another word than the letters say)
+    const NOT: &[&str] = &["sobrinh", "cozinh", "focinh", "vizinh", "moinh", "doninh", "sozinh", "novinh", "rolinh", "tourinh", "golinh", "espinh", "gominh", "meninh"];
+    let w = lw.strip_suffix('s').unwrap_or(lw);
+    let last = w.chars().last().filter(|x| matches!(x, 'a' | 'o'))?;
+    let stem = &w[..w.len() - 1];
+    if NOT.iter().any(|x| stem.starts_with(x)) {
+        return None;
+    }
+    if let Some(b) = stem.strip_suffix("zinh") {
+        if b.chars().filter(|&x| is_v(x)).count() == 0 {
+            return None;
+        }
+        // cafezinho, cipozinho, chapeuzinho: the accent of the base is not written
+        const ACUTE: &[(&str, &str)] = &[("caf", "é"), ("jacar", "é"), ("man", "é"), ("picol", "é"), ("p", "é"), ("chul", "é"), ("cip", "ó"), ("p", "ó"), ("v", "ó"), ("av", "ó"), ("pirap", "ó"), ("n", "ó"), ("chap", "éu"), ("c", "éu"), ("v", "éu"), ("r", "éu")];
+        return Some(match ACUTE.iter().find(|(x, a)| b.strip_prefix(x) == Some(a.replace('é', "e").replace('ó', "o").as_str())) {
+            Some((x, a)) => format!("{x}{a}"),
+            None => b.to_string(),
+        });
+    }
+    let b = stem.strip_suffix("inh")?;
+    if b.chars().filter(|&x| is_v(x)).count() == 0 || b.chars().count() < 3 {
+        return None;
+    }
+    let b = if let Some(x) = b.strip_suffix("qu") { format!("{x}c") } else if let Some(x) = b.strip_suffix("gu") { format!("{x}g") } else if let Some(x) = b.strip_suffix('c') { format!("{x}ç") } else { b.to_string() };
+    Some(format!("{b}{last}"))
+}
+
+/// First parts of compounds with an open vowel in Brazil: aeronave, telenovela, geopolítica, fotocópia.
+fn open_part(lw: &str) -> Option<usize> {
+    const PARTS: &[(&str, &[&str])] = &[
+        // the vowel that is open is the capital; the second part must not start so
+        ("aEro", &[]), ("elEtro", &["cu", "li", "lí", "n", "lu"]), ("fOto", &["gr", "gên", "ss"]), ("hEtero", &["ló"]), ("mEga", &[]), ("nEo", &["dím", "log", "lít"]), ("prOto", &["c"]),
+        ("rEtro", &["ce", "sp", "s"]), ("sOcio", &["log", "lóg"]), ("Osteo", &["log", "lóg"]), ("tErmo", &["log", "lóg", "ss", "s"]),
+    ];
+    const LISTED: &[&str] = &["tElecom", "tElecon", "tEledir", "tEledram", "tElefilm", "tElejorn", "tElenov", "tElemark", "tElemó", "tEleobj", "tEleport", "tEletrab", "tEletrans", "tEleespec", "tElespec", "tEleguia", "tElever", "tEleator", "tElecurs", "Ecossist", "Ecotur", "Ecocard", "Ecograf", "Ecoloca", "gEopol", "gEofí", "gEofi", "gEocê", "gEomorf", "gEotér", "gEoes"];
+    let starts = |p: &str| lw.len() >= p.len() && lw.is_char_boundary(p.len()) && lw[..p.len()].to_lowercase() == p.to_lowercase();
+    let at = |p: &str| p.chars().position(|x| x.is_ascii_uppercase());
+    if let Some(p) = LISTED.iter().find(|p| starts(p)) {
+        return at(p);
+    }
+    let (p, _) = PARTS.iter().find(|(p, no)| starts(p) && !no.iter().any(|x| lw[p.len()..].starts_with(x)) && lw[p.len()..].chars().count() >= 3)?;
+    at(p)
 }
 
 /// Feminine adjectives with antepenultimate stress, as they stand (without
@@ -787,12 +892,13 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
     // ---- vowel rendering ----
     let last_idx = nk[total - 1];
     let final_open = segs[last_idx + 1..].iter().all(|s| s.ph == "s");
+    let part = open_part(lw).filter(|&p| p < segs[pidx].pos);
     for (k, &ix) in nk.iter().enumerate() {
         let stressed = k == primary && stress != Stress::None;
         let post = k > primary;
         let fin = ix == last_idx && final_open;
         let s = &segs[ix];
-        let forced = force.filter(|&(p, _)| p == s.pos && matches!(s.v, 'e' | 'o'));
+        let forced = force.or(part.map(|p| (p, true))).filter(|&(p, _)| p == s.pos && matches!(s.v, 'e' | 'o'));
         let open = match (s.acc, forced) {
             (_, Some((_, o))) => o,
             (1, _) => true,
@@ -906,6 +1012,18 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
 /// Sentence pass: a word-final s is voiced before a vowel or voiced consonant
 /// (os amigos -> ʊz ˌæmˈiɡʊs, mais ou menos -> mˈaɪz ow).
 pub fn join(words: &mut [Out]) {
+    // eu emprego, eu não erro, eu me esforço: the first person of the verb is open, the noun is closed
+    const FIRST: &str = "aborto emprego erro endereço relevo aperto acerto enterro aterro concerto desconcerto tempero destempero rego desterro degelo adereço tropeço desapego sossego aconchego controlo retorno torno contorno estorno transtorno adorno reforço troco rolo enrolo \
+        desenrolo sopro assopro sufoco transbordo reembolso consolo desconsolo desmantelo seco começo almoço esforço acordo jogo olho gosto modelo molho conforto desprezo apego gelo selo soco";
+    for k in 1..words.len() {
+        let mut p = k - 1;
+        while p > 0 && matches!(words[p].src.as_str(), "não" | "me" | "te" | "se" | "já" | "só" | "nunca" | "sempre" | "também") && !words[p].pause_after {
+            p -= 1;
+        }
+        if words[p].src == "eu" && !words[p].pause_after && !words[k - 1].pause_after && FIRST.split_whitespace().any(|w| w == words[k].src) {
+            words[k].ph = words[k].ph.replacen("ˈe", "ˈɛ", 1).replacen("ˈo", "ˈɔ", 1);
+        }
+    }
     if is_european() {
         return crate::pt_pt::join(words);
     }

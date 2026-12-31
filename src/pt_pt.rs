@@ -49,16 +49,21 @@ const FULL: &[(&str, usize, &str)] = &[
     ("lecion", 1, "ɛ"), ("direcion", 3, "ɛ"), ("selecion", 3, "ɛ"), ("colecion", 3, "ɛ"), ("ação", 0, "a"), ("ações", 0, "a"),
     ("reaç", 2, "a"), ("reag", 2, "a"), ("interag", 5, "a"), ("interaç", 5, "a"), ("interativ", 5, "a"), ("fatura", 1, "a"), ("fator", 1, "a"),
     ("redaç", 3, "a"), ("redat", 3, "a"), ("fraç", 2, "a"), ("fratur", 2, "a"), ("trator", 2, "a"), ("batism", 1, "a"), ("batiz", 1, "a"),
-    ("noturn", 1, "ɔ"), ("sozinh", 1, "ɔ"), ("republic", 1, "ɛ"), ("públic", 1, "u"), ("normal", 1, "ɔ"), ("normas", 1, "ɔ"), ("normat", 1, "ɔ"),
-    ("procur", 2, "ɔ"), ("proxim", 2, "ɔ"), ("aproxim", 3, "ɔ"), ("econom", 2, "ɔ"), ("amanhã", 0, "a"), ("além", 0, "a"), ("acaba", 0, "a"),
-    ("proib", 2, "uɪ"), ("depoiment", 3, "uɪ"), ("adoles", 2, "ɔ"), ("absor", 2, "ɔ"),
+    ("noturn", 1, "ɔ"), ("sozinh", 1, "ɔ"), ("republic", 1, "ɛ"), ("repúblic", 1, "ɛ"), ("especul", 3, "ɛ"), ("espetac", 3, "ɛ"), ("interaç", 3, "ɛ"), ("interag", 3, "ɛ"), ("interat", 3, "ɛ"), ("interfa", 3, "ɛ"), ("intercâ", 3, "ɛ"), ("intercul", 3, "ɛ"), ("intercon", 3, "ɛ"), ("interlig", 3, "ɛ"), ("inativ", 2, "a"), ("inaç", 2, "a"), ("traçã", 2, "a"), ("traçõ", 2, "a"), ("tracion", 2, "a"), ("contraç", 5, "a"), ("extraç", 4, "a"), ("subtraç", 5, "a"), ("distraç", 5, "a"), ("atraç", 3, "a"), ("abstraç", 5, "a"), ("retraç", 4, "a"),
+    ("interpes", 3, "ɛ"), ("interpla", 3, "ɛ"), ("intergal", 3, "ɛ"), ("intersex", 3, "ɛ"), ("interuni", 3, "ɛ"), ("interurb", 3, "ɛ"), ("interdisc", 3, "ɛ"), ("interamer", 3, "ɛ"), ("interest", 3, "ɛ"), ("internaut", 3, "ɛ"), ("ecol", 0, "ɛ"), ("ecos", 0, "ɛ"), ("ecot", 0, "ɛ"), ("ecog", 0, "ɛ"),
+    ("helic", 1, "ɛ"), ("helip", 1, "ɛ"), ("hecto", 1, "ɛ"), ("herbi", 1, "ɛ"), ("herbí", 1, "ɛ"), ("hercul", 1, "ɛ"), ("hercúl", 1, "ɛ"), ("hebre", 1, "ɛ"), ("ergon", 0, "ɛ"), ("hierar", 2, "ɛ"),
+    ("retific", 1, "ɛ"), ("retang", 1, "ɛ"), ("retâng", 1, "ɛ"), ("tecla", 1, "ɛ"), ("vetor", 1, "ɛ"), ("letiv", 1, "ɛ"),  ("poetis", 2, "ɛ"), ("quieta", 3, "ɛ"), ("quietu", 3, "ɛ"), ("inquiet", 5, "ɛ"), ("metacar", 1, "ɛ"), ("metatar", 1, "ɛ"), ("metalin", 1, "ɛ"), ("fetich", 1, "ɛ"),
+    ("robó", 1, "ɔ"), ("robô", 1, "ɔ"), ("cocaín", 1, "ɔ"), ("holof", 1, "ɔ"), ("toxic", 1, "ɔ"), ("toxid", 1, "ɔ"), ("intoxic", 3, "ɔ"), ("desintoxic", 6, "ɔ"), ("cognit", 1, "ɔ"), ("cogniç", 1, "ɔ"), ("dogmá", 1, "ɔ"), ("nordeste", 1, "ɔ"), ("nortenh", 1, "ɔ"), ("noroes", 1, "ɔ"), ("anormal", 2, "ɔ"), ("paranormal", 5, "ɔ"), ("dorsa", 1, "ɔ"),
+    ("somente", 1, "ɔ"), ("performa", 4, "ɔ"), ("proteín", 2, "ɔ"), ("protóti", 2, "ɔ"), ("doravant", 1, "ɔ"), ("bolsonar", 4, "ɔ"), ("apocal", 2, "ɔ"), ("apoplé", 2, "ɔ"),  ("motel", 1, "ɔ"), ("forró", 1, "ɔ"), ("boné", 1, "ɔ"), ("dominó", 1, "ɔ"), ("rodapé", 1, "ɔ"), ("croché", 2, "ɔ"), ("megaloman", 5, "ɔ"), ("públic", 1, "u"), ("normal", 1, "ɔ"), ("normas", 1, "ɔ"), ("normat", 1, "ɔ"),
+    ("procur", 2, "ɔ"), ("proxim", 2, "ɔ"), ("aproxim", 3, "ɔ"), ("econom", 2, "ɔ"), ("amanhã", 0, "a"), ("além", 0, "a"), 
+    ("proib", 2, "uɪ"), ("depoiment", 3, "uɪ"), ("absor", 2, "ɔ"),
 ];
 
 /// First members of learned compounds, whose vowels all stay full: every pretonic
 /// e, o, a inside is ɛ, ɔ, a (fotografia fˌɔtɔɡɾɐfˈiɐ, telemóvel tˌɛlɛmˈɔvɛl).
 const COMBINING: &[&str] = &[
     "aero", "afro", "agro", "alelo", "anarco", "antropo", "artro", "astro", "auto", "bio", "cardio", "ciber", "ciclo", "cripto", "crio", "cromo",
-    "crono", "dermo", "eco", "eletro", "electro", "endo", "etno", "ferro", "fito", "fono", "foto", "gastro", "geo", "hetero", "hidro", "hiper",
+    "actino", "osteo", "xilo", "quimio", "onco", "nucleo", "procto", "homeo", "crono", "dermo", "eco", "eletro", "electro", "endo", "etno", "ferro", "fito", "fono", "foto", "gastro", "geo", "hetero", "hidro", "hiper",
     "hipo", "homo", "macro", "maxi", "mega", "micro", "mono", "morfo", "moto", "multi", "nano", "narco", "neo", "neuro", "paleo", "petro", "piro",
     "poli", "proto", "pseudo", "psico", "radio", "retro", "rino", "rodo", "socio", "super", "tecno", "tele", "termo", "turbo", "video", "xeno", "xilo", "zoo",
 ];
@@ -66,7 +71,9 @@ const COMBINING: &[&str] = &[
 /// Stems with a c or p that is no longer written before the t (objeto, projetar,
 /// afetar); the capital marks the vowel it keeps open.
 const LOST_C: &[&str] = &[
-    "jEt", "afEt", "efEt", "infEt", "detEt", "selEt", "arquitEt", "dialEt", "conEt", "dirEt", "reflEt", "colEtiv", "perspEt", "respEtiv", 
+    "frAção", "frAçõ", "frAcion", "quefAç", "trefAç", "refAção", "lefAç", "mefAç", "frAtor", "trAtor", "atrAtiv", "abstrAto", "abstrAcion", "reAtiv", "reAtor", "radioAtiv", "retroAtiv", "hiperAtiv", "interAtiv", "desAtiv", "invAsiv", "invAsor", "invAdir", "evAsiv", "suAsiv", "suAsão",
+    "fAscis", "rAcis", "mArxis", "nAzis", "nAzif", "mAquilh", "mAquet", "engrAx", "cAptur", "mAnufat", "inflAcion", "inflAção", "cAchê", "cAché", "chAlé", "chAssi", "crAchá", "bAlé", "bAguet", "rAquet", "cAssete", "cAmião", "cAmion", "cAbine", "bAtista", "cAviar",
+    "elEtric", "elEtrif", "elEtriz", "atlEtis", "arrefEc", "rEelei", "israElit", "molEcul", "jEt", "afEt", "efEt", "infEt", "detEt", "selEt", "arquitEt", "dialEt", "conEt", "dirEt", "reflEt", "colEtiv", "perspEt", "respEtiv", 
 ];
 
 fn vowel_glide(s: &Seg) -> &'static str {
@@ -269,6 +276,9 @@ fn full(lw: &str) -> String {
             lw.strip_prefix(**p).is_some_and(|rest| {
                 n > p.len() + 2
                     && !["log", "lóg", "graf", "gráf", "gram", "nom", "nóm", "r"].iter().any(|x| rest.starts_with(x))
+                    && !(**p == "tele" && ["fo", "fó", "fé", "vis", "gr"].iter().any(|x| rest.starts_with(x)))
+                    && !(**p == "retro" && rest.starts_with("ce")) && !(**p == "petro" && rest.starts_with('l')) && !(**p == "auto" && ["mát", "mat", "móv", "mobil", "mot"].iter().any(|x| rest.starts_with(x)))
+                    && !(**p == "hipo" && ["tec", "tét"].iter().any(|x| rest.starts_with(x))) && !(**p == "euro" && rest.starts_with('p')) && !(**p == "poli" && ["men", "mé", "né", "niz", "tic", "tiq", "tiz", "tól"].iter().any(|x| rest.starts_with(x)))
                     && !(**p == "poli" && rest.starts_with(['c', 'd', 'r']) || **p == "super" && rest.starts_with(['a', 'i', 'f', 'l', 'á']))
             })
         })
@@ -280,9 +290,10 @@ fn full(lw: &str) -> String {
         if s.glide != '\0' || s.nasal != '\0' || s.acc != 0 {
             continue;
         }
-        let lost_c = s.v == 'e' && LOST_C.iter().any(|x| lost_c_at(&c, s.pos, x));
+        let lost_c = matches!(s.v, 'e' | 'a' | 'o') && LOST_C.iter().any(|x| lost_c_at(&c, s.pos, x));
         if s.pos < combining && (s.pos > 0 || s.v != 'e' || lw.starts_with("eco") || lw.starts_with("etno")) || lost_c {
             s.ph = match s.v {
+                'a' if lost_c => "a",
                 'e' if lw.starts_with("video") => "i",
                 'e' => "ɛ",
                 'o' => "ɔ",
@@ -290,6 +301,18 @@ fn full(lw: &str) -> String {
                 _ => continue,
             }
             .into();
+        }
+    }
+    // escolinha, festinha: the open vowel of escola, festa stays
+    if let Some(b) = crate::pt::diminutive_base(lw) {
+        let bc: Vec<char> = b.chars().collect();
+        if let (bs, Some(bx)) = analyse(&b, &bc, true) {
+            let s = &bs[bx];
+            if matches!(s.v, 'e' | 'o') && s.glide == '\0' && s.nasal == '\0' && s.acc != 2 && (s.acc == 1 || is_open(&b, &bc, s.pos)) {
+                if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == s.pos && ix != pidx) {
+                    segs[ix].ph = if s.v == 'e' { "ɛ" } else { "ɔ" }.into();
+                }
+            }
         }
     }
     for (pre, at, ph) in FULL {
@@ -317,7 +340,7 @@ fn full(lw: &str) -> String {
 
 /// Does the stem `pat` stand around letter `pos`, with its capital on that letter?
 fn lost_c_at(c: &[char], pos: usize, pat: &str) -> bool {
-    pat.find('E').is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
+    pat.find(['E', 'A', 'O']).is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
 }
 
 /// Does `pat` stand in the word at letter `i`?
