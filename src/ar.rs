@@ -1305,6 +1305,9 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
     if let Some(p) = Some(d).filter(|&d| d == Dialect::Moroccan).and_then(|_| moroccan_present(&skeleton, d)) {
         return p;
     }
+    if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(&skeleton, d)) {
+        return p;
+    }
     if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf) && *d != Dialect::Hijazi && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
         return p;
     }
@@ -1565,6 +1568,60 @@ fn verb_table() -> &'static HashMap<&'static str, [&'static str; 3]> {
             (c.len() == 4).then(|| (c[0], [c[1], c[2], if c[3] == "=" { c[2] } else { c[3] }]))
         }).collect()
     })
+}
+
+/// The past with -ti, -na, -tu (ruħti, katabna, ʃribtu; Egypt ʃiribtu; Iraq and the Gulf ʃifti; Morocco ʃəfti, ktəbti), and "they"
+/// of the hollow verbs (ʃāfu). The bare -t is "I", "you" or "she" and stays with the tagger.
+fn colloquial_past(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    // verbs with i in the past; the others of three consonants have a
+    const I: &[&str] = &["شرب", "عرف", "فهم", "سمع", "نزل", "رجع", "لبس", "ركب", "ضحك", "كره", "طلع", "قدر"];
+    const A: &[&str] = &["كتب", "دخل", "خرج", "فتح", "قعد", "غسل", "طبخ", "شكر", "سأل", "سال"];
+    let r = Reflex::new(d, skeleton);
+    let sound = |c: char| match c {
+        'ق' => Some(r.qaf.to_string()),
+        'ج' => Some(r.jim.into()),
+        'ك' => Some(r.kaf.into()),
+        c => segments_raw(&format!("{c}{FATHA}"), d).into_iter().next(),
+    };
+    if let Some(s) = skeleton.strip_suffix("وا").or_else(|| skeleton.strip_suffix('و')) {
+        let l: Vec<char> = s.chars().collect();
+        if let [c1, 'ا', c2] = l[..] {
+            // the verb is in the table with و, ي or ا in the middle
+            if !['و', 'ي', 'ا'].iter().any(|m| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h")) {
+                return None;
+            }
+            return Some(vec![sound(c1)?, "aː".into(), sound(c2)?, "u".into()]);
+        }
+    }
+    let eg = d.region() == Region::Eg;
+    let west = matches!(d, Dialect::Moroccan | Dialect::Algerian);
+    let (s, end) = [("توا", ["t", "u"]), ("تو", ["t", "u"]), ("تي", ["t", "i"]), ("نا", ["n", "a"])].into_iter().find_map(|(e, p)| skeleton.strip_suffix(e).map(|s| (s, p)))?;
+    let l: Vec<char> = s.chars().collect();
+    let mut out: Vec<String> = Vec::new();
+    match l[..] {
+        [c1, c2] => {
+            let hollow = |m: char| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h");
+            let v = if hollow('و') { "u" } else if hollow('ي') || hollow('ا') { "i" } else { return None };
+            let v = if west { "ə" } else if d == Dialect::Lebanese || matches!(d.region(), Region::Gulf | Region::Iq) { "i" } else { v };
+            out.extend([sound(c1)?, v.into(), sound(c2)?]);
+        }
+        [c1, c2, c3] => {
+            if !(eg || west || d.region() == Region::Lev) {
+                return None;
+            }
+            let work = s == "عمل";
+            let v = if I.contains(&s) || work && !eg { "i" } else if A.contains(&s) || work { "a" } else { return None };
+            let v = if west { "ə" } else { v };
+            out.push(sound(c1)?);
+            if !west && (v == "a" || eg) {
+                out.push(v.into());
+            }
+            out.extend([sound(c2)?, v.into(), sound(c3)?]);
+        }
+        _ => return None,
+    }
+    out.extend(end.map(String::from));
+    Some(out)
 }
 
 /// The present of the hollow and doubled verbs in Iraq and the Gulf has no vowel in the prefix: aruːħ, truːħ, jruːħuːn.

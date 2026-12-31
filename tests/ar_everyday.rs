@@ -37,3 +37,11 @@ fn present_of_the_east() {
         check(l, &[("اروح", "aruːħ"), ("يروحون", "jruːħuːn"), ("نشوف", "nʃuːf")]);
     }
 }
+
+#[test]
+fn past() {
+    check(Lang::ArEg, &[("رحتي", "ruħti"), ("عملتي", "ʕamalti"), ("شربنا", "ʃiribna"), ("جبتوا", "ɡibtu"), ("شافو", "ʃaːfu")]);
+    check(Lang::ArSy, &[("عملتي", "ʕmilti"), ("كتبنا", "katabna"), ("نمنا", "nimna")]);
+    check(Lang::ArGulf, &[("شفتي", "ʃifti")]);
+    check(Lang::ArMa, &[("شفتي", "ʃəfti"), ("كتبتي", "ktəbti")]);
+}
