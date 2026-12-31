@@ -29,7 +29,7 @@
 аферах	1	loan: афе́ра
 # the name Паша, not the imperative of пахать
 паши	0	name
-# single words whose stress the dictionaries of pronunciation give without a choice
+# single words: Wiktionary development words, the rest by the dictionary of the Academy (orfo.ruslang.ru)
 ягодица	0	word: я́годица
 ягодицы	0	word: я́годица
 ягодице	0	word: я́годица
@@ -52,7 +52,6 @@
 оксюморон	1	word: оксю́морон
 щавеля	2	word: щаве́ль, щавеля́
 щавелю	2	word: щаве́ль, щавеля́
-щавелем	2	word: щаве́ль, щавеля́
 суси	0	word: су́си
 блюзовый	0	word: блю́зовый
 блюзовая	0	word: блю́зовый

@@ -112,16 +112,16 @@ const PHON: &[(&str, &str)] = &[
 /// Stems in the letters of their sounds: `ṡ` and `ẓ` are s and z that i does not soften (si of loans; the prefixes z-, bez-, roz-, dez-
 /// before i: bezimienny), cz the ch of Spanish and English loans, sz the sch of German names.
 const STEMS: &[(&str, &str)] = &[
-    ("^chile$", "czile"), ("^chilij", "czilij"), ("^chillo", "czilo"), ("^chillu", "czilu"), ("^chilln", "cziln"), ("^macho$", "maczo"), ("^machism", "maczizm"), ("^rancho", "ranczo"),
-    ("^poncho", "ponczo"), ("^nacho$", "naczo"), ("^nachos", "naczos"), ("^gazpacho", "gaspaczo"), ("^enchilad", "encziład"), ("^kimchi", "kimczi"),
-    ("^schmidt", "szmit"), ("^schneider", "sznajder"), ("^schul", "szul"), ("^schwarz", "szwarc"), ("^schum", "szum"),
-    ("^schil", "szil"), ("^schub", "szub"), ("^schopen", "szopen"), ("^schind", "szind"), ("^schengen", "szengen"), ("^schröd", "szred"),
-    ("^sherry", "szeri"), ("^sashim", "saszim"), ("^shogun", "szogun"), ("^macintosh", "makintosz"), ("^anschluss", "anszlus"),
+    ("^chile$", "czile"), ("^chilij", "czilij"), ("^chillout", "czilałt"), ("^chillo", "czilo"), ("^macho$", "maczo"), ("^machism", "maczism"), ("^rancho", "ranczo"),
+    ("^poncho", "ponczo"), ("^nachos", "naczos"), ("^gazpacho", "gaspaczo"), ("^enchilad", "enczilad"), ("^kimchi", "kimczi"),
+    ("^schmidt", "szmit"), ("^schneider", "sznajder"), ("^schulz", "szulc"), ("^schwarz", "szwarc"), ("^schum", "szum"),
+    
+    ("^sherry", "szery"), ("^sashim", "saszim"), ("^shogun", "szogun"), ("^macintosh", "makintosz"), ("^anschluss", "anszlus"),
     ("schmerz", "szmerc"), ("volksdeutsch", "folksdojcz"),
     ("^singapur", "ṡingapur"), ("^sigma", "ṡigma"), ("^eliksir", "elikṡir"), ("^missisipi", "miṡiṡipi"),
     ("^helsin", "helṡin"), ("^helsiń", "helṡiń"), ("^epsilon", "epṡilon"), ("^silikon", "ṡilikon"), ("^singiel", "ṡingiel"),
     ("^singel", "ṡingel"), ("^pleksiglas", "plekṡiglas"), ("^tbilisi", "tbiliṡi"),
-    ("^cosinus", "koṡinus"), ("^sinuso", "ṡinuso"), ("^silos", "ṡilos"), ("^cirrus", "ċirrus"), ("^ksi$", "kṡi"), ("^brasília", "braṡilia"),
+    ("^cosinus", "koṡinus"), ("^sinuso", "ṡinuso"), ("^silos", "ṡilos"), ("^cirrus", "ċirrus"), ("^ksi$", "kṡi"), 
     ("^zimbabwe", "ẓimbabwe"), ("^zanzibar", "zanẓibar"), ("^muezzin", "mueẓin"), ("^muezin", "mueẓin"), ("^dzadzik", "dzadẓik"),
     ("jacuzzi", "dżakuẓi"), ("^jazz", "dżez"), ("^grizzly", "grizli"), ("^mozzarell", "mocarel"), ("^brazzav", "brazaw"),
     ("^zautom", "załtom"), ("^zautor", "załtor"), ("^zauton", "załton"), ("^nautyk", "nałtyk"), ("aikid", "ajkid"),
@@ -129,8 +129,8 @@ const STEMS: &[(&str, &str)] = &[
 
 /// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise.
 const HARD_Z: &[&str] = &[
-    "zident", "zidea", "zilustr", "zimit", "zimpor", "zimpl", "zimpr", "zindo", "zindu", "zindy", "zinf", "zinst", "zinte", "zinwe", "zinwi", "ziryt",
-    "zignor", "zizol", "bezi", "dezi", "rozigr", "rozind", "rozisk", "kwazi",
+    "zident", "zilustr", "zimit", "zindo", "zindu", "zinf", "zinte", "ziryt",
+    "bezi", "dezi", "rozigr", "rozind", "rozisk", "kwazi",
 ];
 
 fn stems(w: &str) -> std::borrow::Cow<'_, str> {

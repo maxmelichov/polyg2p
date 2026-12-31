@@ -231,8 +231,7 @@ const FINAL_L_LOANS: &[&str] = &[
     "hostel", "kartel", "pastel", "tunel", "panel", "karamel", "pavel", "karel", "festival", "rival", "kanal", "signal", "kristal",
     "žal", "val", "šal", "spol", "metal", "portal", "skandal", "admiral", "interval", "karneval", "angel",
     "kabel", "bokal", "šakal", "vokal", "lokal", "pedal", "gol", "klorofil", "emil", "ciril", "nil", "ahil", "nepal",
-    "senegal", "aristotel", "predal", "triangel", "skalpel", "arhangel", "nadangel",
-];
+    "senegal", "aristotel", "predal", "triangel", "skalpel", "arhangel", ];
 
 /// Word-final `l` after a vowel (or a syllabic `r`) is the glide `u̯` in the l-participle (bil, rekel, delal, umrl),
 /// in adjectives (cel, vesel) and in most native nouns (misel, žival, pol); loans keep `l` (hotel and moral are left to
@@ -254,8 +253,8 @@ fn old_syllabic_l(c: &[char], i: usize) -> bool {
     if i > 2 && c[i - 3..i] == ['s', 'p', 'o'] {
         return false;
     }
-    // pol- half: polfinale, polbrat, polkrog
-    const HALF: &[&str] = &["brat", "sestr", "glas", "finale", "final", "krog", "krož", "čas", "mesec", "mer", "mrak", "prevod", "proizvod", "letn", "zavest", "stolet", "drug", "krven", "gol"];
+    // pol- half: polfinale [pou̯finale], polkrog; each of these is so in SSKJ or eSSKJ (fran.si)
+    const HALF: &[&str] = &["brat", "sestr", "glas", "final", "krog", "krož", "čas", "mesec", "mer", "mrak", "prevod", "proizvod", "letn", "zavest", "stolet", "drug", "krven", "gol"];
     let second: String = c[i + 1..].iter().collect();
     if i == 2 && c[0] == 'p' && HALF.iter().any(|s| second.starts_with(s)) {
         return true;

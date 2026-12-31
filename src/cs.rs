@@ -600,16 +600,16 @@ fn native_th(c: &[char], i: usize) -> bool {
     ["hod", "hran", "hrst", "hlav", "hist", "háč", "hekt", "hans"].iter().any(|s| rest.starts_with(s))
 }
 
-/// s written, z said, in words from Greek and Latin: Asie, afasie, Polynésie, fysika, isotop, dysprosium.
+/// s written, z said, in words from Greek and Latin: Asie, Polynésie (prirucka.ujc.cas.cz: [ázije], [polinézije]), afasie,
+/// fysika, dysprosium (Wiktionary development words).
 fn loan_z(c: &[char], i: usize) -> bool {
     let w: String = c.iter().collect();
     let at: usize = c[..i].iter().map(|x| x.len_utf8()).sum();
-    ["^asie", "^asií", "^asij", "^asiat", "^asian", "asijsk", "eurasi", "andalusi", "afasi", "nésie", "nésii", "nésií", "nésij", "gnosie", "fysi", "^isotop", "^isomer", "^isomorf", "^isogl", "^isoton", "prosium", "ofensiv",
-     "plausib", "masochis", "misogyn", "kuriosit", "aneurysm", "tyrosin", "provisori", "celulos", "chromosom", "neuros", "versatil", "konsensus"]
+    ["^asie", "^asií", "^asij", "^asiat", "asijsk", "eurasi", "andalusi", "afasi", "nésie", "nésii", "nésií", "gnosie", "fysi", "^isomer", "^isomorf", "^isogl", "^isoton", "prosium",      "plausib", "masochis", "misogyn", "kuriosit", "aneurysm", "tyrosin", "provisori", "celulos", "chromosom", "neuros", "versatil", "konsensus"]
         .iter()
         .any(|s| match s.strip_prefix('^') {
             Some(p) => w.starts_with(p) && p.find('s') == Some(at),
-            None => w.match_indices(*s).any(|(p, m)| (p..p + m.len()).contains(&at) && c.get(i + 1).is_some_and(|&x| is_vowel_letter(x) || x == 'm') && i > 0 && is_vowel_letter(c[i - 1]) || *s == "konsensus" && p == 0 && at == 3 || *s == "versatil" && p + 3 == at),
+            None => w.match_indices(*s).any(|(p, m)| (p..p + m.len()).contains(&at) && c.get(i + 1).is_some_and(|&x| is_vowel_letter(x) || x == 'm') && i > 0 && is_vowel_letter(c[i - 1]) || *s == "konsensus" && p == 0 && at == 6 || *s == "versatil" && p + 3 == at),
         })
 }
 

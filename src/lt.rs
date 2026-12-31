@@ -56,16 +56,16 @@ fn soft_mark(c: &[char], i: usize) -> bool {
 }
 
 /// In international words such an `i` is a syllable of its own with j after it: biologija `bʲɪjɔlˈɔɡʲɪjɛ`, regionas, socialinis,
-/// akvariumas; native words (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening.
+/// akvariumas; native words (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening. The stems are those
+/// the g2p-lt-lexicon made with LIEPA (CC BY 4.0, see NOTICE) or the Wiktionary development words write so.
 fn syllable_i(c: &[char], i: usize) -> bool {
-    const START: &[&str] = &["bio", "dia", "dio", "triad", "pian", "viol", "trio", "aviac", "aviak", "avia", "kiosk", "radiac", "radiato", "adrian", "ariana", "liana", "mioka", "miopi", "piast", "liuteran"];
+    const START: &[&str] = &["bio", "dia", "dioks", "triad", "pian", "viol", "avia", "kiosk", "radiac", "adrian", "ariana", "liana", "mioka", ];
     const INSIDE: &[&str] = &[
-        "cion", "sion", "zion", "gion", "pion", "stadion", "union", "cial", "serial", "material", "memorial", "imperial", "teritorial", "industrial",
-        "radial", "variant", "variat", "etariat", "sariat", "ikariat", "toriat", "patria", "patrio", "idiot", "inicia", "ziaz", "ziast", "sociol", "asociac", "robiol", "obiolog", "biograf",
-        "variac", "biblio", "iumas", "iumo", "iumu", "iumą", "iumai", "iumų", "audio", "studio", "radio",
-        "aksiom", "amoniak", "ziolog", "tibiot", "antial", "antioks", "antiutop", "ažiotaž", "bastion", "talion", "biatlon", "biliard", "briliant", "chiatr", "christian", "cianid",
-        "disoc", "kardio", "embrion", "epidemiol", "etiop", "filial", "fizio", "genial", "grandioz", "hiacint", "chtiol", "istoriogr", "jubiliat", "klaviat", "legial", "lonial", "mpanion",
-        "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "mesian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triumf", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
+        "cion", "sion", "gion", "pion", "stadion", "cial", "serial", "material", "memorial", "imperial", "industrial",
+        "variant", "variat", "etariat", "sariat", "ikariat", "toriat", "patria", "patrio", "idiot", "inicia", "ziaz", "ziast", "sociol", "asociac", "robiol", "obiolog", "biograf",
+        "variac", "biblio", "divizion", "radioakt", "antioksidant", "christianiz", "ariumu", "iumas", "iumo", "iumą", "iumų",         "aksiom", "amoniak", "ziolog", "tibiot", "antial", "antiutop", "ažiotaž", "bastion", "talion", "biatlon", "biliard", "briliant", "chiatr", "cianid",
+        "kardio", "embrion", "epidemiol", "filial", "fizio", "genial", "grandioz", "hiacint", "chtiol", "istoriogr", "jubiliat", "klaviat", "legial", "lonial", "mpanion",
+        "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
     ];
     if !soft_mark(c, i) {
         return false;
@@ -79,16 +79,16 @@ fn syllable_i(c: &[char], i: usize) -> bool {
     START.iter().any(|s| w.starts_with(*s) && holds(s, 0)) || INSIDE.iter().any(|s| w.match_indices(*s).any(|(p, _)| holds(s, p)))
 }
 
-/// išsiaiškinti, pasiaukoti: the i of the reflexive si- before a stem that begins with a vowel (not pasiūlyti, susiaurinti).
+/// išsiaiškinti, pasiorganizuoti: the i of the reflexive si- before a stem that begins with a vowel (not pasiūlyti, susiaurinti).
 fn reflexive_i(c: &[char], i: usize) -> bool {
-    const STEMS: &[&str] = &["aišk", "auko", "aukš", "augin", "auga", "augo", "analiz", "adapt", "art", "ard", "ašar", "akcent", "asmen", "orient", "organiz", "oper", "ugd", "uost", "ausy", "atver"];
+    const STEMS: &[&str] = &["aišk", "augin", "augo", "analiz", "adapt", "art", "ard", "ašar", "akcent", "orient", "organiz", "oper", "ugd", "uost", ];
     if !soft_mark(c, i) {
         return false;
     }
     // priartėti, priaugti
     let (word, at): (String, usize) = (c.iter().collect(), i);
     if let Some(rest) = word.trim_start_matches("ne").trim_start_matches("be").strip_prefix("pri") && word.chars().count() - rest.chars().count() == at + 1 {
-        return ["art", "aug", "auš"].iter().any(|s| rest.starts_with(s));
+        return ["art", "aug"].iter().any(|s| rest.starts_with(s));
     }
     if c[i - 1] != 's' {
         return false;
@@ -133,7 +133,7 @@ fn tagged(c: &[char], nu: &[(usize, usize)]) -> Accent {
     }
 }
 
-/// The comparative of adjectives (`gražesnis`) has one stress pattern, the fourth: the nucleus counted from the `e` of `-esn-`,
+/// The comparative of adjectives (`gražesnis`) is stressed alike in nearly all of the 1,113 Wiktionary development words that have it: the nucleus counted from the `e` of `-esn-`,
 /// and whether its `a e` is long. `None`: another word.
 fn comparative(c: &[char], nu: &[(usize, usize)]) -> Option<(usize, bool)> {
     const STEM: &[&str] = &["is", "ė", "į", "ę", "io", "ei", "įjį", "iąją", "iojo", "iajai"];

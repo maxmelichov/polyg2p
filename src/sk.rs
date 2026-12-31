@@ -65,8 +65,8 @@ const LOAN: &[&str] = &[
     "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
     "kabinet", "klarinet", "bajonet", "sonet", "marionet", "^kornet", "planet", "palet", "tablet", "toalet", "balet", "etiket", "kvintet", "kvartet", "omelet", "kadet", "^apet", "sakrist", "salmonel", "^tunel", "^panel", "^kolonel",
     "mortadel", "^dezer", "^dek", "^debat", "^debut", "^demis", "^deriv", "^deton", "^destil", "^tenor", "^tenz",
-    "atičk", "^amnest", "^vestib", "^telúr", "^tiráž", "átor", "artikul", "artrit", "^deminut", "determin", "kultiv", "luterán", "substant", "^stípl", "^diva$", "^divy$", "^divu$", "^líd", "krokod", "orchid",
-    "diakon", "radiát", "^edit", "^preced", "aldehyd", "bidet", "^idey$", "^ideu$", "anekdot", "brunet", "negli", "neptún", "aristot", "heteron", "pederast", "presbyt",
+    "atičk", "^amnest", "^vestib", "^telúr", "^tiráž", "átor", "artikul", "artrit", "^deminut", "determin", "kultiv", "luterán", "substant", "^stípl", "^diva$", "^líd", "krokod", "orchid",
+    "diakon", "radiát", "^preced", "aldehyd", "bidet", "^idey$", "anekdot", "brunet", "negli", "neptún", "aristot", "heteron", "pederast", "presbyt",
     "inzulín", "miliard", "epileps", "trolejb", "amplitúd", "adolesc", "komplic", "celiak", "leveller", "^spojler", "^lesb", "^helen", "^elen", "^alen", "^leopold", "jeruzal", "^dezider",
     "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet", "tetov", "^diana$", "^denis$", "^tibor", "^kristín", "^tréner", "^atlant", "^system", "^titán", "^únie$", "^nikel$",
 ];
@@ -355,7 +355,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             '|' => {}
             'a' | 'á' => out.push(s(long("a", "aː", ch == 'á'), K::V)),
             'ä' => out.push(s("æ", K::V)),
-            // röntgen, Müller: e and i for speakers of Slovak
+            // röntgenovať, angström, jüan with e and i in the Wiktionary development words (others there keep ø y)
             'ö' | 'ő' => out.push(s("e", K::V)),
             'ü' | 'ű' => out.push(s("i", K::V)),
             'e' | 'é' => out.push(s(long("e", "eː", ch == 'é'), K::V)),
