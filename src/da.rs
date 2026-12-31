@@ -884,6 +884,23 @@ fn full(w: &str) -> String {
         // spelling reading (gamer, league, smiley: the English word in Danish sounds) and short forms said as the word (kr., stk., evt.)
         // the adjective, own (NST gives it both ˈɑj- and ˈeː-), not the noun oak
         "egen" => return "ˈɑjən".into(),
+        // NST against udtaleordbog.dk (R. Schachtenhaufen, CC0): vove ˈvɔː.ʊ, slugt ˈslukt, saml ˈsa̰ml, søndre ˈsøn.ʁɐ, narko ˈnaː.kʰo, snæversyn
+        // ˈsnɛ̰ʊ.ɐ-, bonde ˈpɔn.ə, bryllup ˈpʁœ.lɒp (its p t k are b d ɡ, its ʊ after a vowel v or w, its ɒ ʌ)
+        "vove" => return "vˈɔːvə".into(),
+        "vover" => return "vˈɔːvɐ".into(),
+        "vovede" => return "vˈɔːvəðə".into(),
+        "vovet" => return "vˈɔːvəð".into(),
+        "voves" => return "vˈɔːvəs".into(),
+        "slugt" => return "slˈuɡd".into(),
+        "slugte" => return "slˈuɡdə".into(),
+        "slugten" => return "slˈuɡdən".into(),
+        "saml" => return "sˈɑmˀl".into(),
+        "søndre" => return "sˈønʁɐ".into(),
+        "narko" => return "nˈɑːko".into(),
+        "snæver" => return "snˈɛwˀɐ".into(),
+        "snævert" => return "snˈɛwˀɐd".into(),
+        "bondegård" => return "bˈɔnəɡˌɒːˀ".into(),
+        "bryllup" => return "bʁˈœlʌb".into(),
         "danskerne" => return "dˈansɡɐnə".into(),
         "mountainbike" => return "mˈɑwntənbˌɑjɡ".into(),
         "apropos" => return "ɑpʁopˈo".into(),
@@ -895,7 +912,6 @@ fn full(w: &str) -> String {
         "talk" => return "tˈalˀɡ".into(),
         "jordskælv" => return "jˈoɐ̯ˀsɡˌɛlˀv".into(),
         "servitrice" => return "sæɐ̯vitʁˈiːsə".into(),
-        "vover" => return "vˈɒwɐ".into(),
         "vid" => return "vˈiðˀ".into(),
         "farao" => return "fˈɑːʁɑo".into(),
         "bassin" => return "basˈɛŋ".into(),
