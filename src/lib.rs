@@ -71,6 +71,7 @@ pub mod ru;
 pub mod spell;
 pub mod text;
 pub mod fr;
+mod fr_region;
 pub mod pt;
 pub mod pt_pt;
 pub mod pl;
@@ -267,6 +268,10 @@ pub enum Lang {
     EsIn(u8),
     /// European Portuguese
     PtPt,
+    /// French of Canada (Quebec)
+    FrCa,
+    /// French of Belgium
+    FrBe,
     /// Levantine Arabic: generic, Lebanese, Syrian, Jordanian, Palestinian urban and rural
     ArLev,
     ArLb,
@@ -330,6 +335,8 @@ impl Lang {
             "de" | "ge" | "de-de" | "deu" | "ger" => Some(Lang::De),
             "ru" | "ru-ru" | "rus" => Some(Lang::Ru),
             "fr" | "fr-fr" | "fra" | "fre" => Some(Lang::Fr),
+            "fr-ca" | "fr_ca" => Some(Lang::FrCa),
+            "fr-be" | "fr_be" => Some(Lang::FrBe),
             "pt" | "pt-br" | "por" => Some(Lang::Pt),
             "pt-pt" | "pt_pt" => Some(Lang::PtPt),
             "pl" | "pol" => Some(Lang::Pl),
@@ -477,6 +484,7 @@ impl Lang {
         match self {
             Lang::EsLa | Lang::EsIn(_) => Lang::Es,
             Lang::PtPt => Lang::Pt,
+            Lang::FrCa | Lang::FrBe => Lang::Fr,
             Lang::ZhTw | Lang::Gan | Lang::Hsn | Lang::Cjy => Lang::Zh,
             Lang::ViSouth | Lang::ViCentral => Lang::Vi,
             l if l.accent().is_some() => Lang::En,
@@ -500,7 +508,7 @@ impl Lang {
     }
 
     /// Every language code the crate knows, in a stable order.
-    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::ViSouth, Lang::ViCentral, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Gan, Lang::Hsn, Lang::Cjy, Lang::Th, Lang::Lo];
+    pub const ALL: &[Lang] = &[Lang::En, Lang::EnGb, Lang::EnAu, Lang::EnNz, Lang::EnIn, Lang::EnSc, Lang::EnIe, Lang::EnCa, Lang::Es, Lang::EsLa, Lang::It, Lang::De, Lang::Ru, Lang::Fr, Lang::FrCa, Lang::FrBe, Lang::Pt, Lang::PtPt, Lang::Pl, Lang::Uk, Lang::Tr, Lang::Nl, Lang::Cs, Lang::El, Lang::Ro, Lang::Hu, Lang::Fi, Lang::Sv, Lang::Id, Lang::Ca, Lang::Ar, Lang::ArLev, Lang::ArLb, Lang::ArSy, Lang::ArJo, Lang::ArPs, Lang::ArPsRural, Lang::ArEg, Lang::ArSaid, Lang::ArGulf, Lang::ArNajd, Lang::ArHijz, Lang::ArBh, Lang::ArOm, Lang::ArBdw, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArMa, Lang::ArDz, Lang::ArTn, Lang::ArLy, Lang::Am, Lang::Bg, Lang::Da, Lang::Nb, Lang::Et, Lang::Hr, Lang::Sr, Lang::Bs, Lang::Lt, Lang::Mk, Lang::Lv, Lang::Sk, Lang::Sl, Lang::Ti, Lang::Sw, Lang::Ha, Lang::Zu, Lang::Xh, Lang::Af, Lang::Rw, Lang::Sn, Lang::Om, Lang::Hi, Lang::Mr, Lang::Ne, Lang::Bn, Lang::Pa, Lang::Gu, Lang::Ta, Lang::Te, Lang::Kn, Lang::Ml, Lang::Si, Lang::Ko, Lang::Lb, Lang::Be, Lang::Mn, Lang::La, Lang::Eo, Lang::Ms, Lang::Tl, Lang::Sq, Lang::Az, Lang::Uz, Lang::Kk, Lang::Hy, Lang::Hyw, Lang::Ka, Lang::Vi, Lang::ViSouth, Lang::ViCentral, Lang::My, Lang::Km, Lang::Ja, Lang::Zh, Lang::ZhTw, Lang::Yue, Lang::Gan, Lang::Hsn, Lang::Cjy, Lang::Th, Lang::Lo];
 
     pub fn code(self) -> &'static str {
         match self {
@@ -521,6 +529,8 @@ impl Lang {
             Lang::Fr => "fr",
             Lang::Pt => "pt",
             Lang::PtPt => "pt-pt",
+            Lang::FrCa => "fr-ca",
+            Lang::FrBe => "fr-be",
             Lang::Pl => "pl",
             Lang::Uk => "uk",
             Lang::Tr => "tr",
@@ -686,7 +696,7 @@ impl Lang {
         match self {
             Lang::En | Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::It | Lang::De | Lang::Ru => true,
             Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => true,
-            Lang::Fr => fr::IMPLEMENTED,
+            Lang::Fr | Lang::FrCa | Lang::FrBe => fr::IMPLEMENTED,
             Lang::Pt | Lang::PtPt => pt::IMPLEMENTED,
             Lang::Pl => pl::IMPLEMENTED,
             Lang::Uk => uk::IMPLEMENTED,
@@ -852,6 +862,9 @@ fn mid_word_quote(text: &str) -> String {
 ///
 /// A text the pass changes may come back with single spaces where the input had runs of them.
 pub fn text_pass(text: &str, lang: Lang) -> String {
+    if matches!(lang, Lang::FrCa | Lang::FrBe) {
+        return fr_region::with(lang, || text_pass(text, Lang::Fr));
+    }
     spoken::pass(text, lang)
 }
 
@@ -860,6 +873,9 @@ pub fn text_pass(text: &str, lang: Lang) -> String {
 /// or ordinal words, minus signs and some symbols become words; plain numbers stay digits and `%` and the signs of money may stay. For
 /// callers that read the numbers themselves.
 pub fn text_pass_digits(text: &str, lang: Lang) -> String {
+    if matches!(lang, Lang::FrCa | Lang::FrBe) {
+        return fr_region::with(lang, || text_pass_digits(text, Lang::Fr));
+    }
     let lang = by_alphabet(text, lang);
     let text = cleaned(text, lang);
     let text = clean::lines(&text, lang);
@@ -1239,6 +1255,9 @@ impl G2p {
     /// Phonemize running text. Bracketed tags (`[laughs]`, `[sighs]`, `[S1]`) pass through unchanged, other words in brackets are
     /// read; an empty line ends a sentence.
     pub fn phonemize(&self, text: &str, lang: Lang) -> String {
+        if matches!(lang, Lang::FrCa | Lang::FrBe) {
+            return fr_region::sounds(&fr_region::with(lang, || self.phonemize(text, Lang::Fr)), lang);
+        }
         let lang = by_alphabet(text, lang);
         self.phonemize_decoded(&self.one_line(&cleaned(text, lang), lang), lang)
     }
@@ -1526,6 +1545,10 @@ impl G2p {
     /// tools that score one word in context (`tools/en_homograph_bench.py`).
     /// Empty for Russian, which phonemizes whole sentences.
     pub fn phonemize_words(&self, text: &str, lang: Lang) -> Vec<(String, String)> {
+        if matches!(lang, Lang::FrCa | Lang::FrBe) {
+            let words = fr_region::with(lang, || self.phonemize_words(text, Lang::Fr));
+            return words.into_iter().map(|(w, p)| (w, fr_region::sounds(&p, lang))).collect();
+        }
         if matches!(lang.base(), Lang::Ru) {
             return Vec::new();
         }
@@ -1612,7 +1635,7 @@ impl G2p {
             }
             Lang::De | Lang::Ru => {}
             Lang::It => it::join(&mut outs),
-            Lang::Fr => fr::join(&mut outs),
+            Lang::Fr | Lang::FrCa | Lang::FrBe => fr::join(&mut outs),
             Lang::Pt | Lang::PtPt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
             Lang::Uk => uk::join(&mut outs),
@@ -2331,7 +2354,7 @@ impl G2p {
                 Lang::It => self.italian().word(&lw),
                 Lang::De => self.german().word(w),
                 Lang::Ru => self.russian().phonemize(w),
-                Lang::Fr => fr::word(&lw),
+                Lang::Fr | Lang::FrCa | Lang::FrBe => fr::word(&lw),
                 Lang::Pt | Lang::PtPt => pt::word(&lw),
                 Lang::Pl => pl::word(&lw),
                 Lang::Uk => uk::word(&lw),

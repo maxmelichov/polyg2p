@@ -479,7 +479,7 @@ fn apply_stress(p: &str, st: Stress) -> String {
 
 const NUM_WORDS: &[&str] = &[
     "zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
-    "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante", "soixante",
+    "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante",
     "cent", "cents", "mille", "million", "millions", "milliard", "milliards", "et",
 ];
 
@@ -573,6 +573,9 @@ fn number_compound(parts: &[&str]) -> String {
             "quarante" => "kaʁɑ̃t".into(),
             "cinquante" => "sɛ̃kɑ̃t".into(),
             "soixante" => "swasɑ̃t".into(),
+            "septante" => "sɛptɑ̃t".into(),
+            "huitante" => "yitɑ̃t".into(),
+            "nonante" => "nɔnɑ̃t".into(),
             "cent" | "cents" => "sɑ̃ ".into(),
             "mille" => if k > 0 { " mil " } else { "mil " }.into(),
             "million" | "millions" => "miljɔ̃ ".into(),
@@ -2329,6 +2332,14 @@ fn below_hundred(n: u128, plural_ok: bool) -> String {
     }
     if n < 20 {
         return unit(n);
+    }
+    if crate::fr_region::is_belgian() && matches!(n / 10, 7 | 9) {
+        let name = if n / 10 == 7 { "septante" } else { "nonante" };
+        return match n % 10 {
+            0 => name.into(),
+            1 => format!("{name}-et-un"),
+            k => format!("{name}-{}", unit(k)),
+        };
     }
     let (tens, name) = match n / 10 {
         2 => (20, "vingt"),

@@ -490,15 +490,14 @@ fn medial_split(seg: &[(&str, bool, &str)], i: usize, g: &[bool], at_stem: bool,
 }
 
 /// Where a length mark may stand: not word-initial, not on a vowel carrier,
-/// not on `h` (any row of it, labialized too), not on a word-final bare letter.
+/// not on `h` (any row of it, labialized too).
 pub fn guards(letters: &[char]) -> Vec<bool> {
-    let n = letters.len();
     letters
         .iter()
         .enumerate()
         .map(|(i, &ch)| {
-            let (c, _lab, v) = fidel(ch).unwrap_or(("ʔ", false, ""));
-            i > 0 && c != "ʔ" && c.trim_end_matches('ʷ') != "h" && !(i + 1 == n && v.is_empty())
+            let c = fidel(ch).map_or("ʔ", |f| f.0);
+            i > 0 && c != "ʔ" && c.trim_end_matches('ʷ') != "h"
         })
         .collect()
 }
@@ -534,13 +533,97 @@ pub struct Gem {
 
 /// The long letters of an everyday word, with or without a preposition (ከስድስት); the optional table does not list them all.
 fn everyday(w: &str) -> Option<Vec<bool>> {
-    const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አለ፟ አሉ፟ የለ፟ም አይደለ፟ም ትል፟ቅ";
+    const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አዳ፟ዲስ አለ፟ አሉ፟ አለ፟ው አሉ፟ት አለ፟በ፟ት የለ፟ም የሉ፟ም የላ፟ቸ፟ውም አይደለ፟ም ያለ፟ ያሉ፟ ያለ፟ው ያሉ፟ት ካለ፟ ካሉ፟ ካለ፟ው ካሉ፟ት ባሉ፟ ትል፟ቅ ትል፟ቋ \
+        ትን፟ሽ ትን፟ሹ ትናን፟ሽ እና፟ እና፟ም እና፟ንተ ያን፟ን ናቸ፟ው ብቻ፟ ትክክ፟ል ትክክ፟ለኛ፟ በኩ፟ል ከፍ፟ ረጅ፟ም አጭ፟ር ቀላ፟ል ፈጣ፟ን ታላ፟ቅ ውድ፟ ዋና፟ ቀይ፟ ነጭ፟ ቢጫ፟ አስ፟ር እና፟ት አባ፟ት አያ፟ት ብር፟ በር፟ ልብ፟ ውሻ፟ ድመ፟ት ዳቦ፟ ቡና፟ \
+        ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
-    let words = M.get_or_init(|| Gem::parse_table(&WORDS.split(' ').map(|w| format!("\t{w}\n")).collect::<String>()));
+    let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
     words.get(w).cloned().or_else(|| {
         let f = words.get(w.strip_prefix(['የ', 'በ', 'ለ', 'ከ'])?)?;
         Some(std::iter::once(false).chain(f.iter().copied()).collect())
     })
+}
+
+/// The long letters that hold for every stem. The auxiliary of the compound imperfective has a long l (እሄዳለሁ ɨhedalːəhu,
+/// ይጫወታሉ jɨʧʼawətalːu, ትሄዳለች, እንሄዳለን, ትሄዳላችሁ), and ñ before a vowel is long inside a word (ሰኞ səɲːo).
+fn regular(l: &[char]) -> Vec<usize> {
+    let n = l.len();
+    if n < 2 {
+        return Vec::new();
+    }
+    let order = |c: char| fidel(c).map_or("", |f| f.2);
+    let mut long: Vec<usize> = (1..n).filter(|&i| matches!(fidel(l[i]), Some(("ɲ", _, v)) if !v.is_empty()) && (!order(l[i - 1]).is_empty() || l[i] == 'ኛ')).collect();
+    if n >= 4 && matches!(l[0], 'እ' | 'ት' | 'ይ') {
+        let aux = match l[n - 1] {
+            'ሉ' => n - 1,
+            'ሁ' if l[n - 2] == 'ች' && l[n - 3] == 'ላ' => n - 3,
+            'ሁ' | 'ህ' | 'ሽ' | 'ች' | 'ን' if l[n - 2] == 'ለ' => n - 2,
+            _ => 0,
+        };
+        if aux >= 2 && order(l[aux - 1]) == "a" {
+            long.push(aux);
+        }
+    }
+    // the plural ends in a long ʧ: ቤቶች betoʧː, ሰዎችም; and so do its forms with a vowel (the suffix rules have those)
+    let plural = if n >= 3 && matches!(l[n - 1], 'ም' | 'ና' | 'ን') && l[n - 2] == 'ች' { n - 2 } else { n - 1 };
+    if plural >= 2 && l[plural] == 'ች' && order(l[plural - 1]) == "o" {
+        long.push(plural);
+    }
+    // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their, them: -ቸው -aʧːəw
+    if l[n - 1] == 'ች' && order(l[n - 2]) == "ə" {
+        long.push(n - 1);
+    }
+    for (end, at) in [("ችሁ", 2), ("ችሁም", 3), ("ቸው", 2), ("ቸውን", 3), ("ቸውም", 3), ("ቸዋል", 3)] {
+        if n > at && l.iter().rev().take(at).eq(end.chars().rev().collect::<Vec<_>>().iter()) && order(l[n - at - 1]) == "a" {
+            long.push(n - at);
+        }
+    }
+    // to be: ነበር nəbːər, ስለነበር, የነበሩ
+    if let Some(i) = l.windows(3).position(|w| w[0] == 'ነ' && w[1] == 'በ' && matches!(w[2], 'ር' | 'ሩ' | 'ረ')) {
+        if matches!(l[..i].iter().collect::<String>().as_str(), "" | "የ" | "በ" | "ከ" | "ለ" | "ስለ" | "እንደ" | "አል" | "ያል") {
+            long.push(i + 1);
+        }
+    }
+    // the passive of a verb that begins with a vowel: ይታወቃል jɨtːawəkʼal, የሚታይ, መታወቅ
+    if let Some(k) = ["ይታ", "መታ", "የሚታ"].iter().find(|b| starts(l, b)).map(|b| b.chars().count() - 1).filter(|k| n > k + 2) {
+        long.push(k);
+    }
+    // the relative marker before a present: የሚሄድ jəmːihed, የምትሄድ, በማይሄድ, እንደሚሉ. Not a noun after a preposition (የሚኒስትር, የምንጭ)
+    const BEFORE: [&str; 10] = ["እንደ", "እስከ", "ስለ", "ወደ", "ከየ", "በየ", "የ", "በ", "ከ", "ለ"];
+    const NOUNS: [&str; 28] = [
+        "ሚኒ", "ሚስ", "ሚዲ", "ሚሊ", "ሚና", "ሚዛ", "ሚካ", "ሚያዝ", "ሚሳ", "ሚላ", "ሚሼ", "ሚችጋ", "ሚሲ", "ሚክ", "ሚት", "ማይል", "ማይክ", "ማይነ", "ማይክሮ", "ማይም", "ምትክ", "ምትሀ", "ምንጭ", "ምንም", "ምንድ", "ምንዛ", "ምንጣ", "ምናል",
+    ];
+    if let Some(k) = BEFORE.iter().find(|b| starts(l, b)).map(|b| b.chars().count()) {
+        let rest = &l[k..];
+        let marker = rest.len() >= 3 && (starts(rest, "ሚ") || starts(rest, "ማይ") || starts(rest, "ምት") || starts(rest, "ምን")) || rest.len() == 2 && rest[0] == 'ሚ';
+        if marker && !NOUNS.iter().any(|w| starts(rest, w)) {
+            long.push(k);
+        }
+        // በዚህ bəzːih, ስለዚህ, ከዚያ
+        if rest.len() >= 2 && rest[0] == 'ዚ' && matches!(rest[1], 'ህ' | 'ያ' | 'ሁ') {
+            long.push(k);
+        }
+    }
+    // እዚህ ɨzːih, እነዚህ ɨnːəzːih
+    for (w, at) in [("እዚህ", &[1][..]), ("እዚያ", &[1]), ("እዚሁ", &[1]), ("እነዚህ", &[1, 2]), ("እነዚያ", &[1, 2])] {
+        if starts(l, w) {
+            long.extend(at);
+        }
+    }
+    // the continuous እየሄደ ɨjːəhedə; not እየሱስ
+    if n >= 4 && starts(l, "እየ") && !starts(l, "እየሱስ") && !starts(l, "እየሩ") {
+        long.push(1);
+    }
+    long
+}
+
+/// A past in -ə or -əʧ whose root the verb table does not have: the last but one consonant is long when it and the letter
+/// before it have ə (ተከተለ təkətːələ, ተሽከረከረ, እንደነበረ ɨndənəbːərə). Words with other vowels there have no such rule.
+fn perfect(l: &[char]) -> Option<usize> {
+    let l = if l.last() == Some(&'ች') { &l[..l.len() - 1] } else { l };
+    let n = l.len();
+    let first = |c: char| fidel(c).is_some_and(|f| f.2 == "ə" && !f.1 && f.0 != "ʔ");
+    (n >= 4 && l[n - 3..].iter().all(|&c| first(c))).then(|| n - 2)
 }
 
 impl Gem {
@@ -612,6 +695,14 @@ impl Gem {
                             for i in s.marks(&kl) {
                                 f[i] = true;
                             }
+                        }
+                        if !f.iter().any(|&x| x) {
+                            if let Some(i) = perfect(&kl) {
+                                f[i] = true;
+                            }
+                        }
+                        for i in regular(&kl) {
+                            f[i] = true;
                         }
                         f
                     }
@@ -1751,8 +1842,8 @@ mod tests {
         // R1: a bare consonant before a long one takes ɨ
         assert_eq!(l("ሀብታምነት", &[4]), "habtamɨnːət");
         assert_eq!(l("ማንኛው", &[2]), "manɨɲːaw");
-        // guards: a final bare letter, a first letter, h, are never long
-        assert_eq!(l("ቤት", &[1]), "bet");
+        // guards: a first letter and h are never long; a final letter may be (ልብ)
+        assert_eq!(l("ልብ", &[1]), "lɨbː");
         assert_eq!(l("ሰላም", &[0]), "səlam");
         assert_eq!(l("ሰሀ", &[1]), "səha");
         // a labialized letter and an ejective affricate: ː after the whole consonant
@@ -1767,11 +1858,23 @@ mod tests {
     }
 
     #[test]
+    fn regular_long_consonants() {
+        let g = Gem::load(None);
+        for (w, long) in [("እሄዳለሁ", 3), ("ይጫወታሉ", 4), ("ትሄዳለች", 3), ("እንሄዳለን", 4), ("ትሄዳላችሁ", 3), ("ሰኞ", 1), ("ዳኛ", 1), ("የሚሄድ", 1), ("የምትሄድ", 1), ("ስለሚሄድ", 2), ("በዚህ", 1), ("እዚያ", 1), ("እነዚህ", 1), ("እየሄደ", 1), ("ተሽከረከረ", 4), ("እንደነበረ", 4), ("ሰዎች", 2), ("ቤቶችም", 2), ("ሄደች", 2), ("ይታወቃል", 1), ("የነበሩ", 2), ("ቤታቸው", 2)] {
+            assert_eq!(g.flags(&[w])[0].iter().position(|&x| x), Some(long), "{w}");
+        }
+        // no compound: a noun, the simple imperfective, ñ without a vowel
+        for w in ["ይጣሉ", "ሰላም", "ይስጥልኝ", "የሚኒስትር", "የምንጭ", "ማግኘት"] {
+            assert!(!g.flags(&[w])[0].iter().any(|&x| x), "{w}");
+        }
+    }
+
+    #[test]
     fn guards_and_fold() {
         let g = |w: &str| guards(&w.chars().collect::<Vec<_>>());
-        assert_eq!(g("ሰላም"), vec![false, true, false]);
+        assert_eq!(g("ሰላም"), vec![false, true, true]);
         assert_eq!(g("ሰሀ"), vec![false, false]);
-        assert_eq!(g("አምስ"), vec![false, true, false]);
+        assert_eq!(g("አምስ"), vec![false, true, true]);
         assert_eq!(fold('ሠ'), 'ሰ');
         assert_eq!(fold('ዓ'), 'አ');
         assert_eq!(fold('ኸ'), 'ሀ');
