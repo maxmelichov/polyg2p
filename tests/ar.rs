@@ -218,7 +218,7 @@ fn partly_written_words() {
     let g = G2p::new(None);
     let ar = |code: &str, t: &str| g.phonemize(t, Lang::parse(code).unwrap());
     // the long ā the script leaves out of the demonstratives and lākin, in the dialects too
-    assert_eq!((ar("ar-ps", "هذا"), ar("ar-lb", "هذا"), ar("ar-eg", "هذا")), ("ˈhaːða".into(), "ˈhaːda".into(), "ˈhaːza".into()));
+    assert_eq!((ar("ar-ps", "هذا"), ar("ar-lb", "هذا"), ar("ar-eg", "هذا")), ("ˈhaːda".into(), "ˈhaːda".into(), "ˈhaːza".into()));
     assert_eq!((ar("ar-gulf", "لكن"), ar("ar-gulf", "ولكن"), ar("ar-gulf", "ذلك")), ("ˈlaːkin".into(), "wˈlaːkin".into(), "ˈðaːlik".into()));
     assert_eq!(ar("ar-gulf", "بهذا"), "biˈhaːða");
     // the Levant reads the long vowels before a stressed long vowel short

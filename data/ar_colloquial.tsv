@@ -340,7 +340,7 @@
 بق	EG	b u ʔ ʔ
 عضم	EG	ʕ a dˤ m
 توم	EG	t oː m
-شباك	LEV,EG	ʃ i b b aː k
+شباك	LEV	ʃ u b b aː k
 سرير	EG	s i r iː r
 فلوس	EG	f i l uː s
 فلوس	GULF	f l uː s
@@ -473,9 +473,9 @@
 توم	ar-lb	t uː m
 اوضة	ar-lb	uː dˤ a
 ضو	ar-lb	dˤ a w w
-تنين	ar-lb,ar-sy,ar-lev	t n eː n
-تيتا	ar-lb,ar-sy,ar-lev	t eː t a
-دقيقة	ar-lb,ar-sy,ar-lev	d ʔ iː ʔ a
+تنين	ar-lb,ar-sy	t n eː n
+تيتا	ar-lb,ar-sy	t eː t a
+دقيقة	ar-lb,ar-sy	d ʔ iː ʔ a
 # Baghdad (Erwin 1963, "A Short Reference Grammar of Iraqi Arabic")
 فوك	IQ	f oː ɡ
 بعد	IQ	b a ʕ a d
@@ -636,7 +636,7 @@
 تسعطعش	LEV	t i s a ʕ tˤ a ʕ ʃ
 الاحد	LEV	i l ʔ a ħ a d
 التنين	LEV	i t t n eː n
-التلاتا	LEV	i t t l aː t a
+التلاتا	LEV	i t t a l aː t a
 الضهر	LEV	i dˤ dˤ u h u r
 السبت	ar-sy	i s s a b i t
 ام	LEV	i m m
@@ -648,7 +648,7 @@
 مي	LEV	m a j j
 توم	LEV	t uː m
 بندورة	LEV	b a n a d oː r a
-تفاح	LEV	t i f f aː ħ
+تفاح	LEV	t u f f aː ħ
 اوضة	LEV	oː dˤ a
 كنباية	LEV	k a n a b aː j e
 ضو	LEV	dˤ a w w
@@ -656,7 +656,7 @@
 ارض	LEV	a r dˤ
 معلقة	LEV	m a ʕ l a ʔ a
 وش	LEV	w i ʃ ʃ
-تم	LEV	t i m m
+تم	LEV	t u m m
 سن	LEV	s i n n
 لسان	LEV	l s aː n
 رقبة	ar-sy	r a ʔ b e
@@ -895,7 +895,6 @@
 مخدة	LEV	m x a d d e
 منخار	ar-jo	m u n x aː r
 منخار	ar-ps	m u n x aː r
-الجمعة	ar-lev	i l ج u m ʕ a
 # Jeddah and Mecca (Wikipedia, "Hejazi Arabic")
 قديش	ar-hijz	ɡ a d d eː ʃ
 هو	ar-hijz	h u w w a
@@ -1080,3 +1079,56 @@
 شكر	GULF	ʃ a k a r
 ويه	GULF	w eː h
 صبع	GULF	sˤ i b i ʕ
+# "hundred" of the peninsula and Iraq; macaroni (Wiktionary, معكرونة, مكرونة)
+مية	GULF,IQ	m i j j a
+معكرونة	LEV	m a ʕ k a r oː n a
+مكرونة	EG,GULF	m a k a r oː n a
+# everyday words whose short vowels the tagger misses (Wiktionary, South and North Levantine Arabic; Cowell 1964)
+كيف	LEV,ar-ly	k iː f
+رز	LEV	r u z z
+جبنة	LEV	ج i b n e
+الجمعة	LEV,EG	i l ج u m ʕ a
+دقيقة	LEV	d a ق iː ق a
+تلاتين	ar-ps,ar-jo	t a l aː t iː n
+تمانين	ar-ps,ar-jo	t a m aː n iː n
+تلات	ar-ps,ar-jo	t a l aː t
+تلاتين	ar-lb,ar-sy	t l aː t iː n
+تمانين	ar-lb,ar-sy	t m aː n iː n
+تمانية	ar-lb	t m aː n j e
+تلات	ar-lb,ar-sy	t l aː t
+# Libya (Wikipedia, "Libyan Arabic")
+شنو	ar-ly	ʃ i n u
+منو	ar-ly	m i n u
+مع	ar-ly	m ʕ a
+امس	ar-ly	a m s
+كسكسي	ar-ly	k u s k u s i
+بطاطا	ar-ly	b a tˤ aː tˤ a
+ثلاجة	ar-ly	t a l l aː ج a
+مشت	ar-ly	m ʃ a t
+بكري	ar-ly	b a k r i
+مع	ar-eg,ar-sd	m a ʕ a
+الجمعة	ar-sd	a l ج u m ʕ a
+الاتنين	EG	i l i t n eː n
+ولد	ar-ly	w a l a d
+يد	ar-ly	j iː d
+# 14, 17 and 19 of Morocco (Harrell 1962)
+ربعتاش	ar-ma	r b ə ʕ t aː ʃ
+سبعتاش	ar-ma	s b ə ʕ t aː ʃ
+تسعتاش	ar-ma	t s ə ʕ t aː ʃ
+مرحبا	LEV,GULF,EG	m a r ħ a b a
+تفاح	ar-sy	t i f f aː ħ
+تفاح	ar-lb	t i f f aː ħ
+شباك	EG	ʃ i b b aː k
+شباك	ar-sy	ʃ i b b aː k
+شباك	ar-lb	ʃ i b b aː k
+تم	ar-sy	t i m m
+تم	ar-lb	t i m m
+تمانية	LEV	t a m aː n j e
+تلاتين	LEV	t a l aː t iː n
+تمانين	LEV	t a m aː n iː n
+تلات	LEV	t a l aː t
+التلاتا	ar-sy	i t t l aː t a
+التلاتا	ar-lb	i t t l aː t a
+تنين	LEV	t n eː n
+تلاتة	ar-ps	t a l aː t e
+اتاي	ar-ma	a t aː j

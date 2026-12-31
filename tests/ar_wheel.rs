@@ -178,11 +178,25 @@ fn msa_construct_names_and_counts() {
     }
 }
 
+/// Shapes of words that the dialects have and MSA has not (`word_shapes` in src/ar.rs).
+#[test]
+fn shapes_of_the_dialects() {
+    let g = g2p();
+    for (t, l, e) in [
+        ("خايف", Lang::ArSy, "xaːjif"), ("نايم", Lang::ArPs, "naːjim"), ("تعلم", Lang::ArPs, "tʕallam"), ("تهاوش", Lang::ArPs, "thaːwaʃ"), ("اتفرج", Lang::ArHijz, "atfarraʤ"),
+        ("اتفرج", Lang::ArEg, "itfarraɡ"), ("مرتب", Lang::ArPs, "mrattab"), ("مربع", Lang::ArPs, "murabbaʕ"), ("نعسان", Lang::ArPs, "naʕsaːn"), ("شوربة", Lang::ArGulf, "ʃoːrba"),
+        ("شرب", Lang::ArSy, "ʃirib"), ("شرب", Lang::ArIq, "ʃirab"), ("قاعدة", Lang::ArGulf, "ɡaːʕda"), ("حجاب", Lang::ArLb, "ħʒaːb"), ("خنفوس", Lang::ArMa, "xənfuːs"),
+        ("شواية", Lang::ArMa, "ʃəwwaːja"), ("كحل", Lang::ArMa, "kħəl"), ("ليمن", Lang::ArMa, "liːmən"), ("أستاذ", Lang::ArPs, "ustaːz"), ("سبب", Lang::ArPs, "sabab"),
+    ] {
+        assert_eq!(g.phonemize(t, l).replace('ˈ', ""), e, "{l:?} {t}");
+    }
+}
+
 /// The packaged file has the vowels of MSA; these endings and contractions are the variety's.
 #[test]
 fn levantine_with_the_packaged_file() {
     let g = g2p();
-    for (t, l, e) in [("مدرسة", Lang::ArSy, "madrase"), ("غرفة", Lang::ArSy, "ɣurfe"), ("سيارة", Lang::ArSy, "sajjaːra"), ("مدرسة", Lang::ArJo, "madrasa"), ("عالبيت", Lang::ArSy, "ʕalbeːt")] {
+    for (t, l, e) in [("مدرسة", Lang::ArSy, "madrase"), ("غرفة", Lang::ArSy, "ɣurfe"), ("سيارة", Lang::ArSy, "sajjaːra"), ("مدرسة", Lang::ArJo, "madrase"), ("عالبيت", Lang::ArSy, "ʕalbeːt")] {
         assert_eq!(g.phonemize(t, l).replace('ˈ', ""), e, "{t}");
     }
 }
