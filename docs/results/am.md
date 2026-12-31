@@ -348,10 +348,12 @@ more abbreviations are read. The abbreviations of place names (`ቅ.ቀ.`) are n
 ## 2026-12-31: long consonants of nouns
 
 By rule: mutual nouns with a doubled middle consonant (`ውይይት` wɨjɨjːɨt, `ቁጥጥር`; not `ምክክር`, `ክፍፍል`, `ስምምነት`), nouns of manner (`አመራር` amːərar, `አፈፃፀም`) and nouns of
-the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). By hand: about 60 everyday words and forms (`ችግር`, `ውጤት`, `ከባድ`, `እንቅስቃሴ`). `ሁለት`, `አራት` and `ሰባት` are kept short at the end;
-the dictionaries write a long t there. `ይውል` jɨwɨl and `እቅድ` ɨkʼɨd have a ɨ before the last consonant.
+the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). By hand: 53 everyday words and forms, 5 of them written with the long consonant in the English Wiktionary
+(`ደብዳቤ`, `ዝግጁ`, `ገና`, two forms of `ህግ`) and 48 for which only HornMorpho has it (`ውጤት`, `ከባድ`, `እንቅስቃሴ`). For two of the 48 the romanization in the Wiktionary shows no
+long consonant (`ችግር`, `መማር`). The three rules and the 48 words stand in `src/am.rs` between the lines "HornMorpho only: begin" and "end" and can be deleted there.
+`ይውል` jɨwɨl and `እቅድ` ɨkʼɨd have a ɨ before the last consonant.
 
-Against HornMorpho 5.3.6 (Gasser, GPL; comparison only, no data of it is included), frequent words for which it has one reading with the same
+Against HornMorpho 5.3.6 (Gasser, GPL; none of its files is included; its reading of the 48 words and of the rules above was used), frequent words for which it has one reading with the same
 consonants, nouns, adjectives, numbers and other small classes:
 
 | frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |

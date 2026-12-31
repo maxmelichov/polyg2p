@@ -55,11 +55,22 @@ Not covered: roots of four consonants and verbs that begin with a guttural in so
 Rules from the tables of the two Wikipedia articles above (`src/ti.rs`, `regular`, `noun`, `have`): abstract nouns in *-nnät* (`ሓርነት` ħarɨnːɐt; not `ዓይነት`,
 whose root ends in n), *-ñña* (`ሓደገኛ`), the plural *-wətti* (`ገዛውቲ`), adjectives *CäCCiC, CäCCaC, CäCCäCti* (`ጸሊም ጸላም ጸለምቲ`), *to have* with its object
 (`ኣሎኒ` ʔalːonːi, `ኣለዎ`, `የብሉን`), the heavy object endings after a singular verb (`ነይሩኒ`, `በለትኒ`), *nəssəxa*, *ḥammuštä*, verbs with a weak last or middle
-consonant (`ይሰቲ`, `ይመውት`), participles of type B (`ውሱን`). Mutual nouns and infinitives (`ዝርርብ`, `ምትሕግጋዝ`) and about 70 everyday nouns are written by hand and were
-checked with HornMorpho; a word that both consulted language models read short and no other source has long was left out.
+consonant (`ይሰቲ`, `ይመውት`), participles of type B (`ውሱን`).
+
+By hand, with the source of the length:
+
+| | grammar | English Wiktionary | only HornMorpho |
+|---|---|---|---|
+| nouns, numbers and small words | 11 | 10 | 37 |
+| short nouns with possessive endings | 1 (`ወዲ`) | 2 (`ልቢ`, `ሕጊ`) | 5 |
+| roots of adjectives | 3 | 5 | 15 |
+| verbs with a weak last consonant | 2 | 0 | 10 |
+
+The rules for *while* (`እናበለ`), nouns of manner (`ኣዘራርባ`), mutual nouns (`ዝርርብ`) and infinitives (`ምትሕግጋዝ`) also rest on HornMorpho only. These words and rules stand in
+`src/ti.rs` between the lines "HornMorpho only: begin" and "end" and can be deleted there; the ten verb roots are the second list of `FINAL` in `tools/ti_verb_table.py`.
 `ን`/`ብ` before an infinitive keeps the infinitive's syllables (`ንምፍላጥ` nɨmɨflatʼ).
 
-Against HornMorpho 5.3.6 (comparison only), words for which it has one reading with the same consonants, nouns, adjectives, numbers and other small classes:
+Against HornMorpho 5.3.6 (none of its files is included), words for which it has one reading with the same consonants, nouns, adjectives, numbers and other small classes:
 
 | frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
 |---|---|---|---|---|---|---|

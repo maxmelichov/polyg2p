@@ -153,7 +153,8 @@ ENDINGS = {
 AFTER = " ን ኒ ና ካ ኩም ዎ ዋ ዎም ለይ ሉ ላ ሎም ልና ልካ ሉን ኒን ናን ካን ዎን ዋን ኩምን ኪ ክን ለን ወን ሎምን ላን".split(" ")
 # roots whose middle consonant is w or j (ይመውት mäwwət, ይኸይድ xäyyəd), and roots that end in one, which is dropped (ይሰቲ sätti, ይፈቱ fättu; የድሊ yädəlli)
 MIDDLE = "k.w.n m.w.t".split()
-FINAL = "d.l s.t f.t f.r ʕ.b k.r kʼ.r b.k m.s d.k l.k sʼ.r t.r s.r ʃ.n".split()
+# s.t and f.t stand in the grammar; HornMorpho alone has the others with a long consonant
+FINAL = "s.t f.t".split() + "d.l f.r ʕ.b kʼ.r b.k m.s d.k l.k sʼ.r s.r".split()
 # object endings, long after ə
 OBJECTS = "ኒ ና ካ ኪ ኩም ክን ሉ ላ ሎም ለን ለይ ዎ ዋ ዎም ወን"
 # name, types, prefix set, slots > endings. _t passive, _a causative, rec reciprocal, frq repeated consonant

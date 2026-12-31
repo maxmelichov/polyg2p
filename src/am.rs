@@ -583,11 +583,18 @@ fn everyday(w: &str) -> Option<Vec<bool>> {
         ምቹ፟ እኮ፟ ከዛ፟ ከዚ፟ያ እሳ፟ቸ፟ው ወሎ፟ ጋሻ፟ ውሳ፟ኔ ጥያ፟ቄ ነጋ፟ዴ ጭም፟ር እነ፟ ጉዳ፟ዮች፟ ስደ፟ተኛ፟ \
         ህሊ፟ና ፀጥ፟ታ ተከት፟ለው ተከት፟ላ ተከት፟ለዋል ተከት፟ሏል ተከት፟ለን ጎላ፟ የጎላ፟ ጋብቻ፟ ምትክ፟ ጥይ፟ት ጥይ፟ቶች፟ የሚ፟ባ፟ል በሚ፟ባ፟ል ለሚ፟ባ፟ል ከሚ፟ባ፟ል መከ፟ላከያ መመ፟ሳጠር እሳ፟ቤ ብቸ፟ኛ፟ ትጥ፟ቅ መላ፟ አካ፟ባቢ አካ፟ባቢው አካ፟ባቢዎች፟ ሀሳ፟ብ ሀሳ፟ቡ ሀሳ፟ቦች፟ ውጭ፟ ውጪ፟ የሚ፟ታ፟ወ፟ቅ የሚ፟ታ፟ወ፟ቀው የሚ፟ታ፟ወ፟ቁት የሚ፟ታ፟ወ፟ቁ ይታ፟ወ፟ቃል ሰራ፟ተኛ፟ ሰራ፟ተኛ፟ው ሰራ፟ተኞ፟ች፟ ይጠቁ፟ማል ይጠቁ፟ማሉ፟ ብልሹ፟ ሽብ፟ር ጥሪ፟ ጥንቃ፟ቄ መካ፟ሄድ መካ፟ሄዱ ፍሳ፟ሽ ታላ፟ቁ መመ፟ልከት ቅድ፟ስት መነ፟ሻ ኩ፟ሉ ጦርነ፟ት ጦርነ፟ቱ ጦርነ፟ቶች፟ እያሳ፟የ ባሳለ፟ፍነው ያለ፟ፈው ባለ፟ፈው ድም፟ር ድም፟ሩ ተገነባ፟ የተገነባ፟ የተገነባ፟ው የተገነቡ፟ እየ፟ተገነባ፟ እየ፟ተገነቡ፟ ህገ፟መንግስት ህገ፟መንግስቱ \
         ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን \
-        ችግ፟ር ችግ፟ሩ ችግ፟ሮች፟ ክስ፟ ክሱ፟ ከባ፟ድ ድጋ፟ሚ አማ፟ራጭ አማ፟ራጮች፟ ውጤ፟ት ውጤ፟ቱ ውጤ፟ቶች፟ ልክ፟ ግፊ፟ት ግንኙ፟ነ፟ት ክል፟ሉ መማ፟ር ገና፟ ህግ፟ም ህጉ፟ በሆነች፟ው የሆነች፟ው ስደ፟ተኞ፟ች፟ ታሳ፟ቢ \
-        ረዳ፟ት ወጣ፟ት ወጣ፟ቶች፟ ጥበ፟ቃ ግለ፟ሰብ ግለ፟ሰቦች፟ ሽል፟ማት ደብዳቤ፟ ኩባ፟ንያ ኩባ፟ንያዎች፟ ጥገ፟ና ቅነ፟ሳ ምደ፟ባ ክት፟ባት ቅሬ፟ታ ስላ፟ሴ ህገ፟ወጥ ግንዛ፟ቤ ድንጋ፟ጌ ንቅና፟ቄ እንቅስቃ፟ሴ ደስ፟ታ ዝግጁ፟ ጠቅላላ፟ ምክት፟ል ጭማ፟ሪ ምስክ፟ር ግዴ፟ታ \
-        ወለ፟ድ በደ፟ል ጋሻ፟ው ታከ፟ለ አረጋ፟ እያ፟ሱ አዲ፟ስአለም ውሀና፟";
+        ደብዳቤ፟ ዝግጁ፟ ገና፟ ህግ፟ም ህጉ፟";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
-    let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
+    let mut lists = vec![WORDS];
+    // HornMorpho only: begin
+    // The lengths of these words were found in no grammar or dictionary page, only in the output of HornMorpho 5.3.6 (Gasser, GPL-3.0),
+    // asked word by word; no file of it is copied. Deleting the ranges between "begin" and "end" removes them and the rules in `regular`.
+    const HM_WORDS: &str = "\
+        ችግ፟ር ችግ፟ሩ ችግ፟ሮች፟ ክስ፟ ክሱ፟ ከባ፟ድ ድጋ፟ሚ አማ፟ራጭ አማ፟ራጮች፟ ውጤ፟ት ውጤ፟ቱ ውጤ፟ቶች፟ ልክ፟ ግፊ፟ት ግንኙ፟ነ፟ት መማ፟ር በሆነች፟ው የሆነች፟ው ስደ፟ተኞ፟ች፟ ታሳ፟ቢ ረዳ፟ት ወጣ፟ት ጥበ፟ቃ ግለ፟ሰብ \
+        ግለ፟ሰቦች፟ ሽል፟ማት ኩባ፟ንያ ኩባ፟ንያዎች፟ ጥገ፟ና ቅነ፟ሳ ምደ፟ባ ክት፟ባት ስላ፟ሴ ህገ፟ወጥ ግንዛ፟ቤ ድንጋ፟ጌ ንቅና፟ቄ እንቅስቃ፟ሴ ደስ፟ታ ጠቅላላ፟ ምክት፟ል ጭማ፟ሪ ግዴ፟ታ ወለ፟ድ በደ፟ል ጋሻ፟ው ታከ፟ለ ውሀና፟";
+    lists.push(HM_WORDS);
+    // HornMorpho only: end
+    let words = M.get_or_init(|| Gem::parse_table(&lists.iter().flat_map(|l| l.split_whitespace()).map(|w| format!("\t{w}\n")).collect::<String>()));
     const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነ፟ት ነ፟ቱ ዋ ዋን ዬ";
     // a preposition, and an ending behind a word of three letters or more (ከውሳኔው, የሁለተኛው)
     ["", "የ", "በ", "ለ", "ከ", "እንደ", "ስለ"].iter().find_map(|p| {
@@ -707,6 +714,7 @@ fn regular(l: &[char]) -> Vec<usize> {
             long.extend(at);
         }
     }
+    // HornMorpho only: begin
     // behind a preposition or not: mutual nouns (ውይይት wɨjɨjːɨt, ቁጥጥር kʼutʼɨtʼːɨr), nouns of manner (አመራር amːərar, አፈፃፀም afːəsʼasʼəm) and
     // verbal nouns in -e (ውሳኔ wɨsːane, ስያሜ)
     for o in [0, usize::from(n > 4 && matches!(l[0], 'የ' | 'በ' | 'ለ' | 'ከ'))] {
@@ -723,6 +731,7 @@ fn regular(l: &[char]) -> Vec<usize> {
             long.push(o + 1);
         }
     }
+    // HornMorpho only: end
     // the continuous እየሄደ ɨjːəhedə; not እየሱስ
     if n >= 4 && starts(l, "እየ") && !starts(l, "እየሱስ") && !starts(l, "እየሩ") {
         long.push(1);
