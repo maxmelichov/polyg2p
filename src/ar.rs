@@ -186,7 +186,7 @@ impl Dialect {
     fn jim(self) -> &'static str {
         match self {
             // Algiers has dʒ; rural Algeria and Libya ʒ; urban Levant ʒ
-            Dialect::Lebanese | Dialect::Syrian | Dialect::Lev | Dialect::Moroccan | Dialect::Tunisian | Dialect::Libyan => "ʒ",
+            Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban | Dialect::Lev | Dialect::Moroccan | Dialect::Tunisian | Dialect::Libyan => "ʒ",
             Dialect::Egyptian | Dialect::Omani => "g",
             _ => "dʒ",
         }
@@ -562,9 +562,9 @@ impl Reflex {
         let cs = cores(skel);
         let has = |list: &[&str]| cs.iter().any(|c| list.contains(&c.as_str()));
         let reg = if d.colloquial() { register() } else { Register::Observed };
-        // Beirut, Damascus and the Palestinian towns say ʔ in everyday words and q only in the learned ones
+        // Beirut, Damascus, Amman and the Palestinian towns say ʔ in everyday words and q only in the learned ones
         // (`Q_KEEP`): a q that the lexicon or the tagger heard in public speech is not the word's everyday sound
-        let everyday = d.colloquial() && reg == Register::Observed && matches!(d, Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban) && !opt("levq");
+        let everyday = d.colloquial() && reg == Register::Observed && matches!(d, Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban | Dialect::Jordanian) && !opt("levq");
         // urban Palestinian and Jordanian speakers say q in most words of public speech; their everyday reflex is ʔ
         let mut qaf = if (reg == Register::Casual || everyday) && matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
         // (in everyday talk the g dialects say g in learned words too: igtiṣād, tagnija)
@@ -4180,7 +4180,7 @@ mod tests {
         assert_eq!(lev("هسه", Dialect::Iraqi), "hassa");
         assert_eq!(lev("تمن", Dialect::Iraqi), "timman");
         assert_eq!(lev("شلونك", Dialect::Syrian), "ʃloːnak");
-        for d in [Dialect::Lebanese, Dialect::Syrian, Dialect::PalUrban] {
+        for d in [Dialect::Lebanese, Dialect::Syrian, Dialect::PalUrban, Dialect::Jordanian] {
             assert_eq!(lev("قَمَر", d), "ʔamar", "{}", d.code());
             assert_eq!(lev("سُوق", d), "suːʔ");
             assert_eq!(lev("قَانُون", d), "qaːnuːn");
@@ -4188,7 +4188,6 @@ mod tests {
             assert_eq!(lev(&format!("ق{}َمَر", READING[0]), d), "ʔamar");
             assert_eq!(with_register(Register::Formal, || lev("قَمَر", d)), "qamar");
         }
-        assert_eq!(lev("قَمَر", Dialect::Jordanian), "qamar");
         assert_eq!((lev("كثِير", Dialect::PalUrban), lev("أَكثَر", Dialect::PalUrban)), ("ktiːr".into(), "aktar".into()));
         assert_eq!(lev("كثِير", Dialect::Jordanian), "kθiːr");
     }

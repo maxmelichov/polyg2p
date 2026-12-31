@@ -171,7 +171,7 @@ fn registers() {
     assert_eq!(ar("ar-hijz", "اِقْتِصَاد"), "iqtiˈsˤaːd");
     assert_eq!(ar("ar-hijz-x-casual", "اِقْتِصَاد"), "iɡtiˈsˤaːd");
     assert_eq!(ar("ar-sy-x-casual", "اِقْتِصَاد"), "iqtiˈsˤaːd");
-    assert_eq!((ar("ar-jo", "قَلْب"), ar("ar-jo-x-casual", "قَلْب")), ("ˈqalb".to_string(), "ˈʔalb".to_string()));
+    assert_eq!((ar("ar-jo-x-formal", "قَلْب"), ar("ar-jo", "قَلْب")), ("ˈqalb".to_string(), "ˈʔalb".to_string()));
     // the towns of the Levant: ʔ in everyday words in observed speech too
     assert_eq!((ar("ar-ps", "قَلْب"), ar("ar-ps-x-formal", "قَلْب")), ("ˈʔalb".to_string(), "ˈqalb".to_string()));
     assert_eq!(ar("ar-hijz-x-casual", "القُرْآن"), ar("ar-hijz", "القُرْآن"));

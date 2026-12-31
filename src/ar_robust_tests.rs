@@ -45,8 +45,8 @@ fn q_keep_reads_q_everywhere() {
 fn mag_g_only_in_the_maghreb() {
     for d in Dialect::ALL {
         for w in MAG_G {
-            // (the Palestinian towns: ʔ in everyday words)
-            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else if d == Dialect::PalUrban { "ʔ" } else { d.qaf() };
+            // (Amman and the Palestinian towns: ʔ in everyday words)
+            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else if matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
             assert_eq!(reflex(d, w).qaf, want, "{} {w}", d.code());
         }
     }
