@@ -494,6 +494,13 @@ impl English {
     }
 
     fn lookup(&self, w: &str) -> Option<&str> {
+        // corrections of the packed lexicon (also in tools/en_fix.tsv, for the next build)
+        match w {
+            "acc" => return Some("ˌeɪsˌiːsˈiː"),
+            "ufc" => return Some("jˌuːˌɛfsˈiː"),
+            "barack" => return Some("bəɹˈɑːk"),
+            _ => {}
+        }
         self.lex.as_ref()?.get(w).or_else(|| crate::en_medicine::printed(w))
     }
 
