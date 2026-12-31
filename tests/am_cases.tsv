@@ -39,7 +39,7 @@ carrier-sixth-order	እናት	ɨnːat
 carrier-sixth-order	ዕድል	ɨdɨl
 carrier-hiatus	ሰዓት	səʔat
 carrier-hiatus	ትንሳኤ	tɨnsaʔe
-carrier-hiatus	ምዕራብ	mɨʔɨrab
+carrier-hiatus	ምዕራብ	mɨʔrab
 carrier-final	ረቡዕ	rəbuʔ
 epenthesis-initial	ስም	sɨm
 epenthesis-initial	ብር	bɨrː
@@ -82,7 +82,7 @@ ligature-fold	ቤቶች	betoʧː
 punct-full-stop	ቡና እፈልጋለሁ።	bunːa ɨfəlːɨɡalːəhu.
 punct-comma	ሰላም፣ እንዴት ነህ?	səlam, ɨndet nəh?
 punct-semicolon	መጣ፤ ሄደ።	mətʼːa, hedə.
-punct-preface-colon	ለምሳሌ፦ፖሊስ፣ሚሊሻ	ləmsale: polis, miliʃa
+punct-preface-colon	ለምሳሌ፦ፖሊስ፣ሚሊሻ	ləmɨsale: polis, miliʃa
 punct-question	ማን ነህ፧	man nəh?
 punct-wordspace	ሰላም፡ዓለም	səlam aləm
 punct-doubled	እንዴት ነህ?.	ɨndet nəh?
@@ -94,7 +94,7 @@ number	11	asra and
 number	21 ቀን	haja and kʼən
 number	1,000 ብር	and ʃih bɨrː
 number	2015	hulət ʃih asra amɨst
-number-decimal	2.5	hulət nətʼb amɨst
+number-decimal	2.5	hulət nətʼɨb amɨst
 number-leading-zero	09	zero zətʼəɲ
 percent	50%	hamsa bəməto
 sentence	አዲስ አበባ የኢትዮጵያ ዋና ከተማ ናት።	adːis abəba jəʔitjopʼːja wanːa kətəma nat.
@@ -119,8 +119,8 @@ full-stop-typed	ሰላም::	səlam.
 full-stop-typed	ነው ::	nəw.
 full-stop-typed	ነው ::.	nəw.
 full-stop-typed	ነው ፡፡ ሰላም	nəw. səlam
-preface-colon-typed	ለምሳሌ፡- ቡና	ləmsale: bunːa
-preface-colon-typed	ለምሳሌ:- ቡና	ləmsale: bunːa
+preface-colon-typed	ለምሳሌ፡- ቡና	ləmɨsale: bunːa
+preface-colon-typed	ለምሳሌ:- ቡና	ləmɨsale: bunːa
 colon-kept	ሰላም: ዓለም	səlam: aləm
 combining-mark	ሰ፟ላም	səlam
 combining-mark	ሰ፝ላ፞ም	səlam
@@ -146,7 +146,7 @@ currency-no-word	₪5	amɨst
 clock	3:30	kəlelitu zətʼəɲ səʔat təkul
 number-range	1-2	and hulət
 number-list	3፣4	sost, arat
-number-decimal	3.14	sost nətʼb and arat
+number-decimal	3.14	sost nətʼɨb and arat
 number-date-slashes	12/03/2021	marʧ asra hulət kʼən hulət ʃih haja and
 symbol	30° ነው	səlasa diɡri nəw
 symbol-skipped	2+2=4	hulət sidːəmːər hulət ɨkul arat

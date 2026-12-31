@@ -173,6 +173,10 @@ fn son_ok(c1: &str, c2: &str) -> bool {
         return false;
     }
     let (s1, s2) = (sonority(c1), sonority(c2));
+    // ምግብ mɨɡɨb, ነጥብ nətʼɨb: b and ɡ do not close a pair of stops (ንግድ nɨɡd)
+    if s1 == 1 && (matches!(c2, "b" | "ɡ") || (c1, c2) == ("t", "d")) && !matches!(c1, "s" | "z" | "ʃ" | "f") {
+        return false;
+    }
     if s2 > 1 { s1 > s2 } else { s1 >= s2 }
 }
 
@@ -337,6 +341,10 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
     let letters: Vec<char> = w.chars().filter(|&c| fidel(c).is_some()).collect();
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
+    if let Some((_, p)) = PROCLITICS.iter().find(|(p, _)| letters.first() == Some(p)).filter(|_| listed_stem(&letters[1..])) {
+        out.push_str(p);
+        return run(&letters[1..].iter().collect::<String>(), gem.get(1..).unwrap_or(&[]), out);
+    }
     let bare = |i: usize| seg[i].0 != "ʔ" && seg[i].2.is_empty();
     let ok = guards(&letters);
     // a flag stands only where the guards allow a long consonant
@@ -355,7 +363,9 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
         let (c1, c2) = (seg[n - 2].0, seg[n - 1].0);
         // a perfective form ends in a cluster wherever sonority allows one
         // (ነበርን → nəbərn); with -h only after l and r (ነበርህ → nəbərh)
-        coda_ok(c1, c2) || cluster_word(&letters) || (perfective(&letters) && son_ok(c1, c2) && (c2 != "h" || sonority(c1) == 3))
+        // እርግጥ ɨrɡɨtʼ: three bare consonants r/l + stop + stop are split before the last one
+        let three = n >= 4 && bare(n - 3) && matches!(seg[n - 3].0, "r" | "l") && sonority(c1) == 1 && sonority(c2) == 1;
+        !three && coda_ok(c1, c2) || cluster_word(&letters) || (perfective(&letters) && son_ok(c1, c2) && (c2 != "h" || sonority(c1) == 3))
     };
     for i in k0..n {
         let (c, lab, v) = seg[i];
@@ -366,6 +376,11 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
             // vowel carrier (sixth order እ = ɨ); ʔ only in hiatus inside the word
             if !ph.is_empty() && coda == 0 {
                 ph.push("ʔ");
+                // ምዕራብ mɨʔrab, ማዕበል maʔbəl: it closes the syllable before a consonant with a vowel
+                if v.is_empty() && (letters[i] == 'ዕ' || bare(i - 1)) && !at_stem(&letters, i) && i + 1 < n && !seg[i + 1].2.is_empty() && seg[i + 1].0 != "ʔ" {
+                    coda = 1;
+                    continue;
+                }
             }
             // ረቡዕ → rəbuʔ: no ɨ after a word-final carrier that follows a vowel
             if !(last && v.is_empty() && !ph.is_empty() && coda == 0) {
@@ -392,8 +407,9 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
             coda = 0;
         } else if !last
             && ((i + 3 == n && fin)
-                || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
+                || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty() && letters[i + 1] != 'ኘ')
                 || folds(c, seg[i + 1].0)
+                || opens(&letters, &seg, i)
                 || medial_split(&seg, i, &g, at_stem(&letters, i), ph.last().copied().unwrap_or(""))
                 // R2: a long bare consonant opens a syllable too (ምሽት → mɨʃːɨt), except before a glide (ኢትዮጵያ → itjopʼːja)
                 || (g[i] && !(!seg[i + 1].1 && !seg[i + 1].2.is_empty() && matches!(seg[i + 1].0, "j" | "w")))
@@ -428,6 +444,28 @@ fn run(w: &str, gem: &[bool], out: &mut String) {
     for p in ph {
         out.push_str(p);
     }
+}
+
+/// Does a word of data/am_stems.txt begin here? Behind a preposition it is read as it is alone: `በብዙ` `bəbɨzu`, but `በልቶ` `bəlto`, where `በ`
+/// is part of the verb.
+fn listed_stem(rest: &[char]) -> bool {
+    static STEMS: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+    let stems = STEMS.get_or_init(|| include_str!("../data/am_stems.txt").lines().filter(|l| !l.starts_with('#')).map(|l| l.chars().map(fold).collect()).collect());
+    let w: String = rest.iter().map(|&c| fold(c)).collect();
+    // every letter is three bytes: a longer form of a stem of three letters or more counts too (የህዳሴው)
+    w.starts_with("ትክክል") || stems.contains(&w) || (9..w.len()).step_by(3).any(|k| stems.contains(&w[..k]))
+}
+
+/// Is the bare consonant `i` the first radical of a verb of two consonants in the imperfective? It keeps its vowel: `ይችላል` `jɨʧɨlal` (Leslau
+/// `yəčəlal`), `የሚችሉ` `jəmːiʧɨlu`, as in `አይችልም` `ajʧɨlɨm`.
+fn opens(letters: &[char], seg: &[(&str, bool, &str)], i: usize) -> bool {
+    let n = letters.len();
+    // ይ/ት/እ + C + Ca + ል, ሉ, ለሁ...
+    if i == 1 && matches!(letters[0], 'ይ' | 'ት' | 'እ') && n >= 4 && seg[2].2 == "a" && seg[2].0 != "ʔ" {
+        return matches!(&letters[3..], ['ል' | 'ሉ'] | ['ለ', 'ሁ' | 'ህ' | 'ሽ' | 'ች' | 'ን'] | ['ላ', 'ች', 'ሁ']);
+    }
+    // (የ በ ለ ከ) + ሚ + C + Cu
+    (1..=2).contains(&i) && i + 2 == n && letters[i - 1] == 'ሚ' && seg[n - 1].2 == "u"
 }
 
 /// Is letter `i` the first one behind a preposition (`የ በ ለ ከ`), behind `ባለ ስለ ወደ በየ`, or behind both (`የባለሥልጣን`)?
@@ -535,7 +573,7 @@ pub struct Gem {
 fn everyday(w: &str) -> Option<Vec<bool>> {
     const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አዳ፟ዲስ አለ፟ አሉ፟ አለ፟ው አሉ፟ት አለ፟በ፟ት የለ፟ም የሉ፟ም የላ፟ቸ፟ውም አይደለ፟ም ያለ፟ ያሉ፟ ያለ፟ው ያሉ፟ት ካለ፟ ካሉ፟ ካለ፟ው ካሉ፟ት ባሉ፟ ትል፟ቅ ትል፟ቋ \
         ትን፟ሽ ትን፟ሹ ትናን፟ሽ እና፟ እና፟ም እና፟ንተ ያን፟ን ናቸ፟ው ብቻ፟ ትክክ፟ል ትክክ፟ለኛ፟ በኩ፟ል ከፍ፟ ረጅ፟ም አጭ፟ር ቀላ፟ል ፈጣ፟ን ታላ፟ቅ ውድ፟ ዋና፟ ቀይ፟ ነጭ፟ ቢጫ፟ አስ፟ር እና፟ት አባ፟ት አያ፟ት ብር፟ በር፟ ልብ፟ ውሻ፟ ድመ፟ት ዳቦ፟ ቡና፟ \
-        ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
+        ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ወንድም፟ ምልክ፟ት ድርጅ፟ት ድርጅ፟ቱ ድርጅ፟ቶች ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
     let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
     words.get(w).cloned().or_else(|| {
