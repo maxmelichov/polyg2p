@@ -237,3 +237,16 @@ The order of ð and schwa is the one thing the new score hardly sees: `[ð̩]` i
 
 Fifteen common words NST reads otherwise are now as udtaleordbog.dk has them (R. Schachtenhaufen, CC0 1.0; the vowels in our signs): *vove, vover, vovede, vovet, voves* with a long
 vowel, *slugt, slugte, slugten, saml, søndre, narko, snæver, snævert, bondegård, bryllup*. The same dictionary has *doktor*, *lektor* with a final ɒ, as NST; those stay.
+
+## 2027-01-01: words, short forms and loans
+
+- Checked frequent words after the NST lexicon (CC0); *-tor* as in *doktor*; loans.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+- The WikiPron fold counts several spellings of one Danish sound as different sounds, so a part of the misses is notation.
+
+WikiPron, development words (5,711; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 87.1% | 87.7% |
+| now | 87.5% | 87.9% |

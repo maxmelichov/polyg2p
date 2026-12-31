@@ -5,13 +5,15 @@ e before r is a schwa (ver-ANDER-en) vs a stressed eː (stud-EREN), keyed by the
 
 Only aggregate counts are stored (no pronunciations), so the table is not a derivative lexicon.
 """
-import collections, os, re, sys
+import collections, hashlib, os, re, sys
 
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sources"))
 cnt = collections.defaultdict(lambda: [0, 0])
 for line in open(os.path.join(SRC, "nld_latn_broad.tsv"), encoding="utf8"):
     w, p = line.rstrip("\n").split("\t")
     if not w.isalpha() or not w.islower():
+        continue
+    if int(hashlib.sha256(w.encode()).hexdigest(), 16) % 5 == 0:  # the test words (docs/test-hygiene.md)
         continue
     m = re.search(r"([a-z]{2})er(en|e|end|ende|ing|ingen)$", w)
     if not m or len(re.findall(r"[aeiouy]+", w)) < 3:

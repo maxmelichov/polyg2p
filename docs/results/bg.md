@@ -104,3 +104,14 @@ which running text does not have, and writes unstressed first а now `a`, now `�
 - WikiPron, development words (their misses were read for the last entries): 89.0% to 90.5%, phone errors 1.6% to 1.4%; the 8,459 frequent ones, weighted by
   frequency, 83.0% to 83.4%, phone errors 4.9% to 4.7% (1.8% to 0.8% with each word counted once).
   Most of what is left by weight is the citation form of `на`, `в`, `към`, `съм`, which a sentence does not have.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of about 700 more words, verb classes and 90 frequent words.
+
+WikiPron, development words (36,947; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 90.5% | 77.0% |
+| now | 91.3% | 77.1% |

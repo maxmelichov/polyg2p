@@ -128,3 +128,13 @@ E table checked against Wiktionary: beri and perang have ə (they stood as e); m
 43 more or corrected stems in the table of `src/id.rs`, each with the same vowel in the g2p-id list of ê words (MIT; 27), WikiPron's development words (39) or the Malay ipa-dict (MIT; 11). 80 names spelled with c read as their Indonesian spelling (`america` as
 `amerika`): 71 follow the spelling rules for loans of EYD V (c before a, o, u or a consonant is k, before e, i, y is s; https://ejaan.kemendikdasmen.go.id/eyd/unsur-serapan/umum/), 9 have the reading or the adapted spelling in one of the lists. Stems and names without such
 a source were taken out again (17 and 24). WikiPron development score unchanged at 93.0%. What is left is word by word: no spelling rule with a gain of five words was found, and a regression trained on an MIT word list did worse than the rules.
+
+## 2027-01-01: words, short forms and loans
+
+
+WikiPron, development words (14,376; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 91.4% | 99.2% |
+| now | 93.0% | 99.2% |

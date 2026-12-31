@@ -129,3 +129,16 @@ that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*
 ## 2026-12-25: frequent words
 
 - `ho subito` is the participle subìto unless a participle follows (`ha subito detto` has the adverb); `subita subite subiti` are participles. `ancora` has n before k as the other words.
+
+## 2027-01-01: words, short forms and loans
+
+- Open and closed *e*, *o* by the ending and what stands before it, open vowels of first parts, voiced and voiceless *zz*, hard *gli*, stress in *-eneo*, *-seguono*.
+- Word lists checked against the Festival IFD lexicon, STRESYL and the DiPI (check only); 57 entries rest on development words alone (marked block).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (65,757; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 91.6% | 97.5% |
+| now | 95.1% | 98.2% |

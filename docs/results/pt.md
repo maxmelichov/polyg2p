@@ -153,3 +153,16 @@ Roughly in order of frequency:
 ## 2026-12-25: frequent words
 
 - `esse nesse desse` end in `y` as every other final e; `topo` has a closed o.
+
+## 2027-01-01: words, short forms and loans
+
+- Open and closed *e*, *o* by the ending; closed nouns against open verbs (*o emprego*, *eu emprego*); *x*; diminutives; short forms with *w* are spelled.
+- Word lists checked against Aulete (check only); about 100 entries rest on development words alone (marked block). Portugal has no second source yet: its 137 entries rest on development words.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (46,273; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 94.7% | 99.4% |
+| now | 95.7% | 99.4% |

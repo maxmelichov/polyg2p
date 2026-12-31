@@ -131,3 +131,15 @@ More prepositions and conjunctions (`na do po za przez że ale` …, `WEAK` in `
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈɔn, `Jackson` ʤˈɛksɔn, `lunchu`; not `Jacka`. A word that is also a word of the
   language is left out.
+
+## 2027-01-01: words, short forms and loans
+
+- *z* of a prefix before *i* and *z* (*zidentyfikować*), hard *s*, *ch* and *sch* of loans, *eu* and *au* apart.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (119,333; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 99.0% | 99.8% |
+| now | 99.3% | 99.8% |

@@ -179,3 +179,9 @@ covers the common exceptions to the ending statistics.
 ## 2026-12-23: faults of the text pass
 
 srs. (Generalitat de Catalunya, "Abreviacions"), s. before a Roman numeral is segle, EUA is said by its letters.
+
+## 2027-01-01: words, short forms and loans
+
+- Open vowels of verbs in *-eix*, full vowels and voiceless *s* in compounds, final *r* of learned words, Spanish names with θ and x, *sr.* and *sra.*
+- Checked against the DCVB and FestCat (machine-made transcriptions); 138 entries rest on development words alone (marked block).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).

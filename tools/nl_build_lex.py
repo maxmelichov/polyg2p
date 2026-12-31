@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""nl.lex: Dutch words with the main stress (and some vowels) of the Instituut voor de Nederlandse Taal.
+"""nl-int.lex: Dutch words with the main stress (and some vowels) of the Instituut voor de Nederlandse Taal.
 
 Source: data/nl.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict), provided by the Instituut voor de Nederlandse Taal under a CC BY
 licence. The sounds are those of the rules (src/nl.rs); from the list come the place of the main stress, and the vowel where the spelling hides it
 and the list is the better source (VOWELS). English Wiktionary's marks were used to choose what to take, not as a source of any reading.
 
-usage: nl_build_lex.py nl.txt G2P_BINARY OUT.tsv [--differ]     (then: build_lex OUT.tsv nl.lex; the binary runs without nl.lex)
+usage: nl_build_lex.py nl.txt G2P_BINARY OUT.tsv [--differ]     (then: build_lex OUT.tsv nl-int.lex; the binary runs without nl-int.lex)
 """
 import collections, os, re, subprocess, sys, tempfile
 
@@ -114,7 +114,7 @@ def main():
         if w.isalpha() and len(w) > 1 and not w.isupper() and (w.islower() or w.lower() not in lines):
             lines.setdefault(w.lower(), []).extend(x.strip(" /") for x in p.split(","))
     words = sorted(lines)
-    env = {**os.environ, "POLYG2P_DATA": tempfile.mkdtemp()}  # no nl.lex there
+    env = {**os.environ, "POLYG2P_DATA": tempfile.mkdtemp()}  # no nl-int.lex there
     read = lambda ws: subprocess.run([sys.argv[2], "nl"], input="\n".join(ws) + "\n", capture_output=True, text=True, env=env).stdout.split("\n")
     ours = read(words)
     forms = {}

@@ -177,3 +177,15 @@ where espeak is wrong and we are right.
 ## 2026-12-25: frequent words
 
 - `Rs 500` is five hundred rupees.
+
+## 2027-01-01: words, short forms and loans
+
+- About 300 short forms in small letters said by letters, 37 words typed without their apostrophe, 151 names and new words (`src/en_small.rs`, `data/en_words.tsv`).
+- Australian weak vowels, Canadian raising; British *united*, *superb*.
+
+WikiPron, development words (64,584; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 70.7% | 94.1% |
+| now | 70.7% | 94.1% |

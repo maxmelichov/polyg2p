@@ -80,3 +80,7 @@ it was read viiendani). Source, with these readings: Institute of the Estonian L
 ## 2026-12-25: frequent words
 
 - More loans have their stress on a later syllable (`professor`, `poliitika`, `politsei`, `šokolaad`, `restoran`, `programm`, `miljon`); list `LOANS`.
+
+## 2027-01-01: words, short forms and loans
+
+- English words in Estonian sounds.

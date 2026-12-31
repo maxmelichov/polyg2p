@@ -152,3 +152,17 @@ The word list has no stress marks. Stress was compared with the marked words of 
   `overtuigen`), written by hand while reading the words where polyg2p and espeak-ng differ; a compound uses it for its parts (`familieleden`). Words with both readings keep the noun (`onderzoek` ˈɔndərzuk, `onderzoeken` ɔndərzˈukən).
 - *terug-* is tərˈɵx- (`terugkomen`); it was tˈeːrɵx-. *beter, bezig, bevend, gevend* are no *be-* and *ge-* words. *-ciële* has `ʃ` (`financiële`). Endings `-ect -uct -ict -cratie -iëren -biel -fiel -tiel`.
 - 1.7% of the words of running text changed.
+
+## 2027-01-01: words, short forms and loans
+
+- Main stress and hidden vowels of 27,000 words from the word list of the Instituut voor de Nederlandse Taal (CC BY 4.0).
+- Inflected forms and the plural in *-s* keep the reading of their word; verbs in *-eren*; voiceless b d g z at compound seams.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+- 17 words rest on Wiktionary alone (block in the source).
+
+WikiPron, development words (36,654; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 89.5% | 98.5% |
+| now | 90.3% | 98.7% |

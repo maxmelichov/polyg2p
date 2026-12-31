@@ -281,3 +281,14 @@ espeak-ng stresses them.
 ## Voicing between words (2026-12-25)
 
 `з із без через` are voiceless before a voiceless consonant (`з тобою` s t̪obˈoju), as з- inside a word; `від` and `під` keep their д.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of 700 more forms by hand.
+
+WikiPron, development words (41,346; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 99.0% | 99.7% |
+| now | 99.0% | 99.7% |

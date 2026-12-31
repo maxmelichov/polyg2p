@@ -94,3 +94,14 @@ Postpositions, particles, `और`, `कि` and the forms of `होना` in 
 - The dot that print leaves out is put back before reading: फ is `f` but in native stems (फिर, फल, फूल, गुफा keep `pʰ`), and about 130 loan stems have `z` for ज (हजार, चीज, जरूरत).
 - The inherent vowel is `ɛ` next to an h that closes its syllable or stands before another inherent vowel (पहला `pˈɛhlaː`, शहर `ʃˈɛhɛɾ`); espeak-ng keeps `ʌ ə`. यह is `jˈeː`.
 - सिंह at the end of a name is `sˈɪŋɡʰ`; the visarga of दुःख is silent; *-चारी* is a word of its own (कर्मचारी `kəɾmcˈaːɾi`).
+
+## 2027-01-01: words, short forms and loans
+
+- *संगठन*, *संकलन*, *श्रीनगर* keep the schwa inside (2027-01-01).
+
+WikiPron, development words (24,381; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 94.3% | 98.4% |
+| now | 94.3% | 98.4% |

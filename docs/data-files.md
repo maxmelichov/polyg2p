@@ -35,6 +35,9 @@ These optional files are not in the wheel, because their licence is share-alike.
 | `ja_accents.tsv` (in `data/`) | UniDic 2.1.2 as packaged in unidic-lite; `tools/ja_accents.py` | BSD (one of its three licences); text in NOTICE | compiled in | |
 | `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`, with 43,000 names; acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
+| `nl-int.lex` | 27,000 Dutch words with the main stress and some vowels of the list of the Instituut voor de Nederlandse Taal in ipa-dict, `tools/nl_build_lex.py` | CC BY 4.0 | yes | Dutch uses rules |
+| `english_in.tsv` (in `data/`) | English words in 21 languages with neutral English sounds: readings of `en.lex` ([tools](../tools/english_in)), chosen by word frequency | as `en.lex` | compiled in | |
+| `en_words.tsv` (in `data/`) | names and new words of English, written for this project | Apache-2.0 | compiled in | |
 | `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
 | `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
 | `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |

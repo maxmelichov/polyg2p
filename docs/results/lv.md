@@ -103,3 +103,15 @@ Database of Latvian Morphemes (DLMDM, CC BY 4.0) marks roots as borrowed, but co
 ## 2026-12-25: frequent words
 
 - Stress on the second syllable of `labdien`, `paldies`, `aizvien`, *vis- jeb- ne-* adverbs and pronouns; open e `æ` before a back vowel and by the e of the next syllable (`cilvēks`, `dzeltens`); *-žs -čs -cs* are one sibilant.
+
+## 2027-01-01: words, short forms and loans
+
+- Closed and open *e* (*vēlēšana*, *spēlētājs*; closed before š ž č), *o* of *basketbols*.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (1,311; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 93.1% | 90.6% |
+| now | 93.1% | 90.6% |

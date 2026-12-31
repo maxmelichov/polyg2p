@@ -660,7 +660,7 @@ lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel
     Sprooch, https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/ and
     https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-flexiounstabellen/, licence CC0 1.0). The readings of inflected forms are derived from those of their headwords.
 
-nl.lex - 27,000 Dutch words, in the wheel: made by tools/nl_build_lex.py from the Dutch list of ipa-dict
+nl-int.lex - 27,000 Dutch words, in the wheel: made by tools/nl_build_lex.py from the Dutch list of ipa-dict
     (https://github.com/open-dict-data/ipa-dict, data/nl.txt), IPA data provided by the Instituut voor de Nederlandse Taal
     (https://www.ivdnt.org/) under a CC BY licence. Changed: the sounds are those of polyg2p's rules; from the list come the place of
     the main stress, some vowels, and whole readings of loans.

@@ -94,3 +94,7 @@ The word list has no stress marks. Main stress against the marked words of Engli
 
 - `data/af_stress.txt`: loans (`regering`, `president`, `minister`), adverbs and verbs with *oor- onder- om- af- uit-* whose main stress the endings do not show, written by hand. Main stress on the words of za_lex (a fifth of them kept aside), weighted by use: 9.95% wrong to 2.0%.
 - `ANC EFF` are read as Afrikaans letters.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of 80 more words; English words in Afrikaans sounds.

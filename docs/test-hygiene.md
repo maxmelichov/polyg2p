@@ -14,3 +14,13 @@ Three roles per evaluation file: **train**, **dev** (look as often as needed), *
   printed before they were split, test words among them (NorthEuraLex vep sma smj smn; Johansson et al. ay cbi guc one pbb qui sux zun; IE-CoR bho cu mag
   pal peo sog txb xcl xto; the first rows of tok). No rule was made from them. The Papiamento list was seen whole and has no held-out part.
 * `tools/compare_espeak.py` and `eval_rules.py --blind` read development words only.
+
+## Tables that had seen test words (found 2027-01-01)
+
+The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tables of counts were built from whole lists, before that rule or without it:
+
+* `data/nl_eren.tsv` (Dutch verbs in -eren), in the package since 2026-10-28: rebuilt without the test words, `tools/nl_eren.py` leaves them out now.
+* `data/en_gb_lex.tsv` (British English): every form comes from Britfone, but the UK list of WikiPron, test words included, confirmed or rejected entries. A score on
+  that list is therefore not independent.
+
+Scores published earlier for these on the test words are too high by an unknown, small amount.

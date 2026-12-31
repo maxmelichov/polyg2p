@@ -100,3 +100,7 @@ them asks for (у горадзе Мінск, герб горада Мінска)
 ## 2026-12-25: frequent words
 
 - The Russian letters и щ ъ are read in a Russian word.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of 30 common words and of the tens.
