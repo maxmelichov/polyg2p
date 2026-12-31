@@ -65,7 +65,7 @@ const LOAN: &[&str] = &[
     "satelit", "parti", "partner", "teror", "martin", "terez", "teréz", "teras", "^tech", "intel", "adekvát", "cholester", "amsterd", "štatist", "mantinel", "akadem", "bordel", "penis", "nerv", "negat", "negác", "univerz",
     "kabinet", "klarinet", "bajonet", "sonet", "marionet", "^kornet", "planet", "palet", "tablet", "toalet", "balet", "etiket", "kvintet", "kvartet", "omelet", "kadet", "^apet", "sakrist", "salmonel", "^tunel", "^panel", "^kolonel",
     "mortadel", "^dezer", "^dek", "^debat", "^debut", "^demis", "^deriv", "^deton", "^destil", "^tenor", "^tenz",
-    "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet",
+    "^audi", "komunik", "minút", "minim", "^adel", "biden", "^diet", "tetov", "^diana$", "^denis", "^tibor", "^kristín", "^tréner", "^atlant", "^system", "^titán", "^únie$", "^nikel$",
 ];
 
 #[derive(Clone, Copy, PartialEq)]
@@ -136,7 +136,7 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
 /// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
 const HARD_WORDS: &[&str] = &[
-    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenadva", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
+    "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenadva", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "žiadne$", "^piate$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
     // the prefix od- pred- before a vowel: odísť, odišiel, predíde
     "^odíd", "^odís", "^odíď", "^odiš", "^predíd", "^predís", "^predíď", "^predišl", "^nadíd", "^nadís", "^nadíď", "^nadiš", "^podíd", "^podís", "^podíď", "^podišiel", "^podišl",
 ];

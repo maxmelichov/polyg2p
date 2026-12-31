@@ -136,6 +136,7 @@ const NOUN_MENT: &[&str] = &[
     "creixement", "naixement", "element", "parlament", "testament", "firmament", "medicament", "sagrament",
     "ornament", "fonament", "reglament", "campament", "subministrament", "lliurament", "escalfament",
     "plantejament", "enregistrament", "atansament", "acostament",
+    "cansament", "acomiadament",
 ];
 /// Adjective stems (feminine, ending in -a) with other endings that form adverbs in -ament.
 const ADV_A_STEMS: &[&str] = &[
@@ -297,7 +298,7 @@ const OPEN_WORDS: &[&str] = &[
     "creure", "treure", "beure", "seure", "mesos", "res", "feina", "feines", "feia", "deia", "veia", "feien",
     "deien", "esquerra", "gel", "arrel", "arrels", "lleu", "europeu", "europeus", "museu", "museus", "hebreu",
     "ferm", "ferma", "expert", "experta", "experts", "concert", "concerts", "desert", "deserts", "cobert",
-    "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc", "vens", "dent", "dents", "serp",
+    "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc", "vens", "serp",
     "serps", "setze", "quinze", "disset", "divuit", "dinou", "vuit", "mestre", "mestres", "mestra", "metre",
     "metres", "problema", "problemes", "haver", "poder", "voler", "saber", "valer", "caber", "deure", "aquest",
     "aquesta", "aquests", "aquestes", "contra", "nom", "noms", "bon", "sembla", "semblen", "consell", "consells",
@@ -317,18 +318,20 @@ const OPEN_WORDS: &[&str] = &[
     "torpede", "barrufet", "patufet", "gafet", "ble", "blets", "septe", "teca", "atles", "net", "nets", "neta",
     "netes", "conec", "tresor", "tresors", "tro", "trons", "torra", "tor", "corpus", "osca", "oslo", "llosa",
     "lloses", "oda", "odes", "sor", "plor", "plors", "noto", "zombi", "clor", "corn", "corns", "clon", "clons",
-    "rosca", "colza", "closa", "closes", "clos", "exclosa", "exclosos", "resclosa", "inclosa", "conclosa", "dormo",
+    "rosca", "colza", "closa", "closes", "clos", "exclosa", "exclosos", "resclosa", "conclosa", "dormo",
     "pro", "nora", "nona", "cotó", "molles", "pessigolles", "cove", "glosa", "broda", "codi", "orri", "comores",
     "abdomen", "contrarellotge", "defora", "tothora", "ortodox", "ortodoxa", "trona", "bor", "feroç", "atroç",
     "rinoceront", "macedoni", "meteor",
+    "homo", "cabot", "cabots", "comboi", "combois", "lord", "lords", "ferotge", "monges", "desacord", "desacords", "derrota", "derrotes", "esposes", "postguerra", "vendes", "comerç", "comerços", "models", "fidels", "estels", "magatzem", "magatzems", "parets", "indrets", "xiquets", "coets", "percep", "creien", "rollo", "mega", "elsa", "iemen", "vicenç", "medi", "medis", "poetes",
+    "estrena", "estrenes", "lenin", "emma", "interessos", "gremi", "gremis", "planeta", "planetes", "vicent", "previs", "open", "mor", "moren", "recorda", "recorden", "recordes", "enhorabona", "olga", "boi", "exposa", "exposen", "suposa", "suposen", "apropa", "apropen", "idiota", "vegin", "sen",
 ];
 const CLOSED_WORDS: &[&str] = &[
     "molt", "molts", "molta", "moltes", "tot", "tots", "tota", "totes", "dos", "no", "fou", "pou", "pous", "fons",
     "forma", "formes", "cotxe", "cotxes", "pols", "ona", "ones", "persona", "persones", "corona", "gola", "conte",
     "contes", "compte", "comptes", "ell", "ella", "ells", "elles", "gent", "temps", "sempre", "mes", "neu", "paper",
     "papers", "carrer", "carrers", "primer", "primera", "metge", "fetge", "llet", "fet", "fets", "feta", "fetes",
-    "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "coneix", "coneixen", "pes", "mesa",
-    "meses", "estrena", "peça", "peces", "castell", "castells", "ocell", "ocells", "anell", "anells", "clavell",
+    "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "pes", "mesa",
+    "meses", "peça", "peces", "castell", "castells", "ocell", "ocells", "anell", "anells", "clavell",
     "cervell", "ampolla", "ampolles", "fulla", "fulles", "sota", "nosaltres", "vosaltres", "llarg", "llarga",
     "llargs", "llargues", "sord", "sorda", "sords", "surt", "surten", "cinquanta", "seixanta", "setanta",
     "vuitanta", "noranta", "cent", "vint", "era", "eres", "ser", "fer", "veritat", "festa", "festes", "terme",
@@ -342,7 +345,7 @@ const CLOSED_WORDS: &[&str] = &[
     "bella", "bells", "belles", "alegre", "nega", "olot", "fosca", "andreu", "mateu", "relleu", "bartomeu", "rei",
     "reis", "llei", "lleis", "motos", "febre", "cec", "coco", "catorze", "tretze", "encendre", "travessa", "ossos",
     "colze", "seua", "seues", "teua", "meua", "entenc", "tret", "trets", "extret", "extreta", "atret", "distret",
-    "sostret", "suprem", "suprema", "supremes", "ei", "perfecte", "perfecta", "perfectes", "poeta", "poetes",
+    "sostret", "suprem", "suprema", "supremes", "ei", "perfecte", "perfecta", "perfectes", "poeta", 
     "textos", "text", "texts", "jueu", "jueus", "entenen", "lleig", "llenya", "tecla", "tecles", "ego", "atreu",
     "reg", "ela", "adeu", "nego", "greuge", "cessa", "cessen", "pessebre", "pessebres", "llegua", "llegües",
     "hiena", "hienes", "feltre", "tenebra", "gebre", "discret", "discreta", "discretes", "vivenda", "vivendes",
@@ -353,8 +356,10 @@ const CLOSED_WORDS: &[&str] = &[
     "sofre", "rossos", "rossa", "rosses", "foca", "foques", "borsa", "borses", "forca", "forques", "lloba",
     "llobes", "singlot", "gnom", "goma", "gomes", "fossa", "fosses", "tropa", "tropes", "adoro", "jova", "coça",
     "coces", "cobla", "cobles", "rebrot", "brot", "brots", "brotxa", "melbourne", "kosovo", "togo", "waterpolo",
-    "podi", "podis", "mosso", "mossos", "most", "progre", "idiota", "idiotes", "tapaboques", "botxa", "sinagoga",
+    "podi", "podis", "mosso", "mossos", "most", "progre", "idiotes", "tapaboques", "botxa", "sinagoga",
     "moc", "mocs",
+    "dent", "dents", "inclosa", "genoll", "genolls", "soroll", "sorolls", "femella", "femelles", "costella", "costelles", "entens", "fossis", "enfonsa", "enfonsen",
+    "presses",
 ];
 
 /// Open (true) or closed stressed e/o without a written accent: hand-written
@@ -407,6 +412,22 @@ fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
         if after.starts_with('ł') && !w.starts_with("passarel") {
             return Some(true);
         }
+        // the verbs in -ir and -èixer: cobreix, llegeixo, segueixi, coneixen (mateix, creix, neix and deixar, queixar keep the closed vowel)
+        if matches!(after.trim_end_matches(['s', 'n']), "ix" | "ixo" | "ixe" | "ixi") && nuclei >= 2 && !w.contains("mateix") && !["neix", "reneix", "creix", "decreix", "deix", "queix", "peix", "greix", "engreix", "feix", "teix"].iter().any(|r| w.starts_with(r)) {
+            return Some(true);
+        }
+        // plantegen, from plantejar
+        if matches!(after.as_str(), "gen" | "ges") && nuclei >= 3 {
+            return Some(true);
+        }
+        // contenen, obtenen as tenen
+        if w.ends_with("tenen") {
+            return Some(false);
+        }
+        // aplega, carrega, arrossega
+        if ["plega", "plegue", "rrega", "rregue", "ossega", "ossegue"].iter().any(|r| w.trim_end_matches(['s', 'n']).ends_with(r)) {
+            return Some(true);
+        }
         // subjunctives in -egui, -engui (begui, prenguin)
         if matches!(after.trim_end_matches(['s', 'n']), "gui" | "ngui") && !w.starts_with("neg") && !w.contains("ntingui") {
             return Some(true);
@@ -419,6 +440,10 @@ fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
         if after == "rs" && nuclei >= 2 && !RS_STEMS.contains(&w) {
             return Some(false);
         }
+    }
+    // the verbs in -ionar, -onar: funcionen, abandonen
+    if letters[si] == 'o' && after == "nen" && nuclei >= 3 {
+        return Some(false);
     }
     // -osa, -oses, -osos of the adjectives in -ós (perillosa); -posa verbs are open
     if letters[si] == 'o' && matches!(after.as_str(), "sa" | "ses" | "sos") && nuclei >= 3 && !w.contains("pos") && !w.contains("clos") {
@@ -433,6 +458,12 @@ enum Stress {
     None,
 }
 
+/// A Spanish reading in the notation of this module: r at the end of a syllable (karmen).
+fn spanish(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    (0..c.len()).map(|i| if c[i] == 'ɾ' && c.get(i + 1).is_none_or(|&x| !"aeioujwˈ".contains(x)) { 'r' } else { c[i] }).collect()
+}
+
 /// Phonemize one lower-case word (no context).
 pub fn word(w: &str) -> String {
     let lw: String = w
@@ -440,6 +471,10 @@ pub fn word(w: &str) -> String {
         .chars()
         .filter(|c| c.is_alphabetic() || matches!(c, '\'' | '-' | '·'))
         .collect();
+    // a Spanish name or word, by letters Catalan does not write: Fernández, Ibáñez, Domínguez, España
+    if (lw.contains(['á', 'ñ']) || lw.chars().count() >= 5 && lw.ends_with("ez")) && !lw.contains(['-', '\'']) {
+        return spanish(&crate::es::word(&lw));
+    }
     let lw = lw.replace("l·l", "ł").replace("ŀl", "ł").replace('·', "");
     if lw.chars().all(|c| !c.is_alphabetic()) {
         return String::new();
