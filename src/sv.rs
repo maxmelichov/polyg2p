@@ -274,7 +274,7 @@ const LEX: &[(&str, &str)] = &[
     ("kort", "kˈɔrt"), ("boll", "bˈɔl"), ("lek", "lˈeːk"), ("leken", "lˈeːkən"),
     ("skog", "skˈuːɡ"), ("träd", "trˈɛːd"), ("trädet", "trˈɛːdət"), ("mjölk", "mjˈœlk"), ("bröd", "brˈøːd"),
     ("brödet", "brˈøːdət"), ("stor", "stˈuːr"), ("små", "smˈoː"), ("ny", "nˈyː"), ("nya", "nˈyːa"), ("nytt", "nˈyt"),
-    ("hel", "hˈeːl"), ("halv", "hˈalv"), ("halva", "hˈalva"), ("halvt", "hˈalvt"), ("hem", "hˈɛm"), ("hemmet", "hˈɛmət"),
+    ("hel", "hˈeːl"), ("halv", "hˈalv"), ("halva", "hˈalva"), ("halvt", "hˈalft"), ("hem", "hˈɛm"), ("hemmet", "hˈɛmət"),
     ("fri", "frˈiː"), ("fritt", "frˈɪt"), ("fria", "frˈiːa"), ("bo", "bˈuː"), ("en", "ˈeːn"), ("ko", "kˈuː"),
     ("ö", "ˈøː"), ("ön", "ˈøːn"), ("å", "ˈoː"), ("ån", "ˈoːn"), ("by", "bˈyː"), ("byn", "bˈyːn"), ("tro", "trˈuː"),
     ("tror", "trˈuːr"), ("trodde", "trˈʊdə"), ("trott", "trˈʊt"), ("se", "sˈeː"), ("ser", "sˈeːr"), ("såg", "sˈoːɡ"),
@@ -362,7 +362,7 @@ const LEX: &[(&str, &str)] = &[
     ("studera", "stɵdˈeːra"), ("studerar", "stɵdˈeːrar"), ("studerade", "stɵdˈeːradə"), ("studerat", "stɵdˈeːrat"),
     ("musik", "mɵsˈiːk"), ("musiken", "mɵsˈiːkən"), ("kultur", "kɵltˈʉr"), ("kulturen", "kɵltˈʉrən"),
     ("låtsas", "lˈɔsas"), ("alkohol", "alkʊhˈoːl"), ("yes", "jˈɛs"), ("allihopa", "alɪhˈuːpa"),
-    ("såvida", "sɔvˈiːda"), ("moskva", "mˈɔskva"), ("slogs", "slˈuːks"), ("olle", "ˈʊlə"), ("journalistik", "ʃʊrnalɪstˈiːk"),
+    ("såvida", "soːvˈiːda"), ("moskva", "mɔskvˈɑː"), ("slogs", "slˈuːks"), ("olle", "ˈʊlə"), ("journalistik", "ʃʊrnalɪstˈiːk"),
     ("journalister", "ʃʊrnalˈɪstər"), ("journalisten", "ʃʊrnalˈɪstən"), ("arbets", "ˈarbeːts"), ("euro", "ˈɛvrʊ"),
     ("med", "mˈeːd"), ("till", "tˈɪl"), ("mot", "mˈuːt"), ("när", "nˈɛːr"), ("här", "hˈɛːr"), ("där", "dˈɛːr"),
     ("vår", "vˈoːr"), ("hos", "hˈuːs"), ("ner", "nˈeːr"), ("ned", "nˈeːd"), ("upp", "ˈɵp"), ("in", "ˈɪn"), ("ut", "ˈʉt"),
@@ -371,7 +371,7 @@ const LEX: &[(&str, &str)] = &[
     ("rektor", "rˈɛktɔr"), ("lektor", "lˈɛktɔr"), ("humor", "hˈʉmɔr"), ("motor", "mˈuːtɔr"), ("senior", "sˈeːnɪɔr"),
     ("junior", "jˈʉnɪɔr"), ("major", "majˈuːr"), ("tenor", "tɛnˈuːr"), ("kontor", "kɔntˈuːr"), ("kontoret", "kɔntˈuːrət"),
     ("tredje", "trˈeːdjə"), ("period", "pɛrɪˈuːd"), ("check", "tʃˈɛk"), ("chips", "tʃˈɪps"), ("charlie", "tʃˈɑːlɪ"),
-    ("gitarr", "jɪtˈar"), ("kopia", "kʊpˈiːa"), ("kopior", "kʊpˈiːʊr"), ("varsågod", "vaʂɔɡˈuːd"), ("talang", "talˈaŋ"),
+    ("gitarr", "jɪtˈar"), ("kopia", "kʊpˈiːa"), ("kopior", "kʊpˈiːʊr"), ("varsågod", "vɑːʂoːɡˈuːd"), ("talang", "talˈaŋ"),
     ("patient", "pasɪˈɛnt"), ("patienter", "pasɪˈɛntər"), ("set", "sˈɛt"), ("anonym", "anʊnˈyːm"), ("muslim", "mɵslˈiːm"),
     ("civil", "sɪvˈiːl"), ("apotek", "apʊtˈeːk"), ("ordentlig", "ʊɖˈɛntlɪɡ"), ("ordentligt", "ʊɖˈɛntlɪkt"), ("race", "rˈɛjs"),
     ("varann", "varˈan"), ("mona", "mˈoːna"), ("passagerare", "pasaʃˈeːrarə"), ("religiös", "rɛlɪʃˈøːs"), ("religiösa", "rɛlɪʃˈøːsa"),
@@ -399,11 +399,9 @@ const LEX: &[(&str, &str)] = &[
     ("muslimsk", "mɵslˈɪmsk"), ("zombie", "sˈɔmbɪ"), ("zombies", "sˈɔmbɪs"), ("rädsla", "rˈɛdsla"), ("rädslan", "rˈɛdslan"), ("rädslor", "rˈɛdslʊr"),
     ("stödjer", "stˈœdjər"), ("stödja", "stˈœdja"), ("alingsås", "ˈɑːlɪŋsˌoːs"), ("kurs", "kˈɵʂ"), ("kursen", "kˈɵʂən"), ("kurser", "kˈɵʂər"),
     ("kurserna", "kˈɵʂəɳa"), ("hens", "hˈɛns"), ("järfälla", "jˈɛrfˌɛla"),
-    // checked with WikiPron
-    ("nobel", "nʊbˈɛl"), ("nobelpriset", "nʊbˈɛlprˌiːsət"), ("nobelpris", "nʊbˈɛlprˌiːs"), ("juryn", "jˈɵryn"), ("trumpet", "trɵmpˈeːt"), ("wien", "vˈiːn"), ("titan", "tɪtˈɑːn"),
-    ("atmosfär", "atmʊsfˈɛːr"), ("atmosfären", "atmʊsfˈɛːrən"), ("ordentliga", "ʊɖˈɛntlɪɡa"), ("aktiebolag", "ˈaktsɪəbʊlˌɑːɡ"), ("aktiebolaget", "ˈaktsɪəbʊlˌɑːɡət"), ("huruvida", "hˈʉːrɵvˌiːda"), ("trädgård", "trˈɛːɡˌoːɖ"),
-    ("trädgården", "trˈɛːɡˌoːɖən"), ("trädgårdar", "trˈɛːɡˌoːɖar"), ("reykjavik", "rˈɛjkjavˌiːk"), ("albin", "ˈalbɪn"), ("bokstäver", "bˈuːkstˌɛːvər"), ("guinea", "ɡɪnˈeːa"), ("warszawa", "vaʂˈɑːva"),
-    ("bokstav", "bˈuːkstˌɑːv"), ("horoskop", "hʊrʊskˈoːp"), ("homofob", "hʊmʊfˈoːb"), ("sydost", "syːdˈʊst"), ("ladugård", "lˈɑːdɵɡˌoːɖ"), ("belarus", "bɛlarˈʉːs"), ("uefa", "ʉˈeːfa"),
+    // BEGIN only WikiPron or Wiktionary (CC BY-SA) backs these, NST does not have them: to drop them, delete up to END
+    ("belarus", "bɛlarˈʉːs"), ("homofob", "hʊmʊfˈoːb"), ("reykjavik", "rˈɛjkjavˌiːk"), ("sydost", "syːdˈʊst"), ("warszawa", "vaʂˈɑːva"), ("wien", "vˈiːn"),
+    // END
 ];
 
 /// Word-initial k before a front vowel that stays hard (loans).

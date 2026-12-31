@@ -1,6 +1,9 @@
 //! The main stress of German words that no list has: loans whose end carries it (Attraktivit|ät, Fischer|ei), nouns of a prefix (Ándrohung),
 //! first parts in e- that are no prefix (Best|marke, Erd|kunde), names of places and regions (Pfaffenh|ofen, Süd|afrika), Greek and Latin
-//! first parts (Mikro|welle, but psycho|somatisch) and short words in a vowel (Akku). Duden, Das Aussprachewörterbuch, gives the rules.
+//! first parts (Mikro|welle, but psycho|somatisch) and short words in a vowel (Akku). That a compound has the stress on its first
+//! part, Südafrika and Nordamerika on the second, and that -ei, -ion and -al are stressed: https://de.wikipedia.org/wiki/Wortakzent (opened
+//! 2026-12-31). The endings of `LOAN`, -erei and -tor follow the words that end so in Viëtor 1921 (CC0). The names of places, the first parts
+//! Mikro-, Öko-, Super- and the last vowels (Akku) rest on development words of Wiktionary, not on a rule found in print.
 
 /// Where each vowel of `p` starts; a diphthong is one.
 fn vowels(p: &str) -> Vec<usize> {
@@ -115,17 +118,6 @@ const REGION: &[&str] = &["afrika", "afrikas", "amerika", "amerikas", "europa", 
 const SIDE: &[&str] = &["süd", "nord", "ost", "west", "südost", "südwest", "nordost", "nordwest", "zentral", "latein", "mittel"];
 const DAYS: &[&str] = &["montag", "dienstag", "mittwoch", "donnerstag", "freitag", "samstag", "sonntag"];
 
-/// Words of a class: names in -stan, terms of grammar in -iv, which have the stress at the beginning although adjectives in -iv have it at the end.
-const WORDS: &[(&str, &str)] = &[
-    ("ablativ", "ˈaplatiːf"), ("adjektiv", "ˈatjɛktiːf"), ("akkusativ", "ˈakuːzatiːf"), ("aktiv", "ˈaktiːf"), ("dativ", "dˈɑːtiːf"), ("genitiv", "ɡˈeːniːtiːf"), ("imperativ", "ˈɪmpeːratiːf"), ("indikativ", "ˈɪndiːkatiːf"),
-    ("infinitiv", "ˈɪnfiːniːtiːf"), ("komparativ", "kˈɔmparatiːf"), ("konjunktiv", "kˈɔnjʊŋktiːf"), ("nominativ", "nˈoːmiːnatiːf"), ("optativ", "ˈɔptatiːf"), ("passiv", "pˈasiːf"), ("perfekt", "pˈɛɾfɛkt"), ("plural", "plˈuːrɑːl"),
-    ("präfix", "pɾˈɛːfɪks"), ("singular", "zˈɪŋɡuːlɑːɾ"), ("substantiv", "zˈʊpstantiːf"), ("suffix", "zˈʊfɪks"), ("superlativ", "zˈuːpɜlatiːf"),
-    ("absurdistan", "apzˈʊɐdɪstɑːn"), ("afghanistan", "afɡˈɑːnɪstɑːn"), ("kasachstan", "kˈɑːzaxstɑːn"), ("kirgisistan", "kɪɾɡˈiːzɪstɑːn"), ("kirgistan", "kˈɪɾɡɪstɑːn"), ("kurdistan", "kˈʊɐdɪstɑːn"), ("pakistan", "pˈɑːkɪstɑːn"),
-    ("tadschikistan", "taʤˈiːkɪstɑːn"), ("turkmenistan", "tʊɐkmˈeːnɪstɑːn"), ("usbekistan", "ʊsbˈeːkɪstɑːn"),
-];
-/// The terms of `WORDS` that are also adjectives with the stress at the end.
-const NOUN_ONLY: &[&str] = &["aktiv", "passiv", "perfekt"];
-
 /// Short words and names in a vowel that keep the stress on the end: they are French or have the ending -ie, or are listed.
 fn end_stressed(lw: &str) -> bool {
     ["ee", "eau", "ou", "é", "eu", "ie", "ei", "au", "ai", "äu"].iter().any(|e| lw.ends_with(e)) || ["büro", "niveau", "depot", "trikot", "hurra", "papa", "mama", "voila", "bourgeoisie", "soundso", "wieso", "sowieso", "ebenso", "genauso", "umso", "oho", "aha", "haha", "tabu", "peru", "filou", "nanu", "ragout", "juhu", "dazu", "hierzu", "hinzu", "wozu"].contains(&lw)
@@ -173,13 +165,9 @@ pub fn participle(lw: &str, p: String) -> String {
     if made && p.starts_with('ʊ') && !p.starts_with("ʊɐ") && main(&p).is_some_and(|k| k > 0) { at(&p, 0, true) } else { p }
 }
 
-/// What holds for listed words too: the terms of grammar and the names in -stan, the plural of -ie (Strategien), the participles with un-.
+/// What holds for listed words too: the plural of -ie (Strategien), the participles with un-.
 pub fn known(w: &str, lw: &str, p: String, read: &dyn Fn(&str) -> String) -> String {
     let noun = w.starts_with(char::is_uppercase);
-    let (base, s) = lw.strip_suffix('s').filter(|b| WORDS.iter().any(|x| x.0 == *b)).map_or((lw, ""), |b| (b, "s"));
-    if (noun || !NOUN_ONLY.contains(&base)) && let Some((_, r)) = WORDS.iter().find(|x| x.0 == base) {
-        return format!("{r}{s}");
-    }
     if noun && p.ends_with("jən") && let Some(b) = lw.strip_suffix('n').filter(|b| b.ends_with("ie") && b.len() > 5) {
         let q = read(&super::capitalize(b));
         if q.ends_with("ˈiː") {
@@ -302,6 +290,5 @@ mod tests {
 
     #[test]
     fn words_are_sorted_by_class() {
-        assert!(NOUN_ONLY.iter().all(|w| WORDS.iter().any(|x| x.0 == *w)));
     }
 }

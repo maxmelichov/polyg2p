@@ -59,7 +59,7 @@ const EXC: &[(&str, &str)] = &[
     ("regisseur", "reːʒisˈøːr"), ("regie", "reːʒˈi"), ("regime", "reːʒˈim"), ("prestige", "prɛstˈiʒə"), ("logeren", "loːʒˈeːrən"),
     ("energie", "eːnərʒˈi"), ("bagage", "baːɣˈaːʒə"), ("garage", "ɣaːrˈaːʒə"), ("etage", "eːtˈaːʒə"), ("beige", "bɛːʒə"), ("fraîche", "frɛːʃ"), ("crème", "krɛːm"), ("crèmes", "krɛːms"), ("brûlée", "brylˈeː"), ("lingerie", "lɛnʒərˈi"), ("aubergine", "oːbərʒˈinə"), ("aubergines", "oːbərʒˈinəs"), ("enquête", "ɑŋkˈɛːtə"), ("enquêtes", "ɑŋkˈɛːtəs"), ("enquêteur", "ɑŋkɛːtˈøːr"), ("crêpe", "krɛːp"), ("crêpes", "krɛːps"), ("chaise", "ʃɛːz"), ("longue", "lɔŋ"), ("ragout", "raːɣˈu"), ("consommé", "kɔnsɔmˈeː"), ("mayonaise", "maːjoːnˈɛːzə"), ("mayonnaise", "maːjoːnˈɛːzə"), ("creme", "krɛːm"), ("fraiche", "frɛːʃ"), ("croissantje", "krʋɑsˈɑntjə"), ("croissantjes", "krʋɑsˈɑntjəs"), ("champignon", "ʃɑmpinjˈɔn"), ("champignons", "ʃɑmpinjˈɔns"), ("croissant", "krʋɑsˈɑnt"), ("croissants", "krʋɑsˈɑnts"), ("baguette", "baːɣˈɛt"), ("baguettes", "baːɣˈɛts"), ("manege", "maːnˈeːʒə"), ("sergeant", "sɛrʒˈɑnt"), ("sergeants", "sɛrʒˈɑnts"), ("jus", "ʒy"),
     ("rouge", "ruʒ"), ("loge", "lˈoːʒə"), ("rage", "rˈaːʒə"), ("budget", "bɵdʒˈɛt"), ("champagne", "ʃɑmpˈɑnjə"),
-    ("cognac", "kɔnjˈɑk"), ("lasagne", "laːzˈɑnjə"), ("signaal", "sinjˈaːl"), ("hotel", "hoːtˈɛl"), ("hotels", "hoːtˈɛls"),
+    ("cognac", "kɔnjˈɑk"), ("lasagne", "laːzˈɑnjə"), ("signaal", "sɪnjˈaːl"), ("hotel", "hoːtˈɛl"), ("hotels", "hoːtˈɛls"),
     ("model", "moːdˈɛl"), ("modellen", "moːdˈɛlən"), ("kapel", "kaːpˈɛl"), ("expert", "ɛkspˈɛrt"), ("experts", "ɛkspˈɛrts"),
     ("concert", "kɔnsˈɛrt"), ("concerten", "kɔnsˈɛrtən"), ("modern", "moːdˈɛrn"), ("moderne", "moːdˈɛrnə"),
     ("intens", "ɪntˈɛns"), ("mens", "mɛns"), ("mensen", "mˈɛnsən"), ("grens", "ɣrɛns"), ("zeventien", "zˈeːvəntin"),
@@ -149,7 +149,7 @@ const EXC: &[(&str, &str)] = &[
     ("leuk", "løːk"), ("leuke", "lˈøːkə"), ("oei", "ui"), ("au", "ʌʊ"), ("zeg", "zɛx"), ("zegt", "zˈɛxt"), ("lag", "lɑx"),
     ("dag", "dˈɑx"), ("weg", "ʋɛx"), ("nog", "nɔx"), ("og", "ɔx"), ("og", "ɔx"), ("erg", "ɛrx"), ("mag", "mɑx"),
     ("wraak", "vraːk"), ("berlijn", "bɛrlˈɛɪn"), ("wellicht", "ʋɛlˈɪxt"), ("zetmeel", "zˈɛtmeːl"), ("koffie", "kˈɔfi"), ("roosendaal", "roːzəndˈaːl"), ("veenendaal", "veːnəndˈaːl"), ("oldenzaal", "ɔldənzˈaːl"), ("studie", "stˈydi"), ("kolonie", "koːlˈoːni"), ("optie", "ˈɔpsi"), ("ministerie", "minɪstˈeːri"), ("wreed", "vrˈeːt"), ("wrijven", "vrˈɛɪvən"), ("wringen", "vrˈɪŋən"), ("sjaal", "ʃaːl"),
-    ("sjabloon", "ʃaːblˈoːn"), ("tjonge", "tjˈɔŋə"), ("tsjechië", "tʃˈɛxijə"), ("tsjechisch", "tʃˈɛxis"),
+    ("sjabloon", "ʃaːblˈoːn"), ("tjonge", "tʃˈɔŋə"), ("tsjechië", "tʃˈɛxijə"), ("tsjechisch", "tʃˈɛxis"),
     ("zee", "zeː"), ("zeeën", "zˈeːən"), ("twee", "tʋeː"), ("drie", "dri"), ("vier", "vir"), ("vijf", "vɛɪf"), ("zes", "zɛs"),
     ("zeven", "zˈeːvən"), ("acht", "ɑxt"), ("negen", "nˈeːɣən"), ("tien", "tin"), ("twintig", "tʋˈɪntəx"),
     ("vijftig", "vˈɛɪftəx"), ("zestig", "zˈɛstəx"), ("sex", "sɛks"), ("seks", "sɛks"), ("sexy", "sˈɛksi"), ("x", "ɪks"),
@@ -238,9 +238,9 @@ const EXC: &[(&str, &str)] = &[
     ("tevergeefse", "təvərɣˈeːfsə"), ("presidentiële", "preːzidɛnʃˈeːlə"), ("texel", "tˈɛsəl"), ("hannah", "hˈɑnaː"), ("sarah", "sˈaːraː"), ("simpele", "sˈɪmpələ"),
     ("ramadan", "rˈaːmaːdɑn"), ("feyenoord", "fˈɛɪənoːrt"), ("migraine", "miɣrˈɛːnə"), ("curaçao", "kyraːsˈʌʊ"), ("depot", "deːpˈoː"), ("depots", "deːpˈoːs"),
     ("transgender", "trɑnsʤˈɛndər"), ("transgenders", "trɑnsʤˈɛndərs"), ("michel", "miʃˈɛl"), ("roberto", "roːbˈɛrtoː"), ("alberto", "ɑlbˈɛrtoː"), ("elena", "eːlˈeːnaː"),
-    ("kinshasa", "kɪnʃˈaːsaː"), ("hygiëne", "hiɣijˈɛnə"), ("flow", "flˈoː"), ("weblog", "ʋˈɛblɔx"), ("malware", "mˈɛlʋɛːr"), ("wikipedia", "ʋikipˈeːdiaː"),
+    ("kinshasa", "kɪnʃˈaːsaː"), ("hygiëne", "hiɣijˈɛnə"), ("flow", "flˈoː"), ("weblog", "ʋˈɛblɔx"), ("malware", "mˈɛlʋɛːr"), ("wikipedia", "ʋikipˈeːdijaː"),
     ("edwin", "ˈɛdʋɪn"), ("edward", "ˈɛdʋɑrt"), ("owen", "ˈoːʋən"), ("up", "ˈɑp"), ("the", "ðə"), ("vanaf", "vɑnˈɑf"),
-    ("le", "lə"), ("são", "sʌʊ"), ("athene", "aːtˈeːnə"), ("wilhelmina", "ʋɪlhɛlmˈinaː"), ("gorinchem", "ɣˈɔrkɵm"), ("nintendo", "nɪntˈɛndoː"),
+    ("le", "lə"), ("são", "sˈʌʊ"), ("athene", "aːtˈeːnə"), ("wilhelmina", "ʋɪlhɛlmˈinaː"), ("gorinchem", "ɣˈɔrkɵm"), ("nintendo", "nɪntˈɛndoː"),
     ("genesis", "ɣˈeːnəsɪs"), ("misdadiger", "mɪsdˈaːdəɣər"), ("misdadigers", "mɪsdˈaːdəɣərs"), ("diegenen", "diɣˈeːnən"), ("aankondiging", "ˈaːnkˌɔndəɣɪŋ"), ("leidinggevende", "lˈɛɪdɪŋɣˌeːvəndə"),
     ("leidinggevenden", "lˈɛɪdɪŋɣˌeːvəndən"), ("cinema", "sˈineːmaː"),
     ("taxichauffeur", "tˈɑksiʃoːfˌøːr"), ("taxichauffeurs", "tˈɑksiʃoːfˌøːrs"), ("prestigieus", "prɛstiʒˈøːs"), ("prestigieuze", "prɛstiʒˈøːzə"), ("inspirerende", "ɪnspirˈeːrəndə"), ("inspirerend", "ɪnspirˈeːrənt"),
@@ -250,19 +250,21 @@ const EXC: &[(&str, &str)] = &[
     ("procedure", "proːseːdˈyrə"), ("resterende", "rɛstˈeːrəndə"), ("vreselijk", "vrˈeːsələk"), ("vreselijke", "vrˈeːsələkə"), ("machinist", "maːʃinˈɪst"), ("vergelijkt", "vərɣəlˈɛɪkt"),
     ("rechercheur", "rəʃɛrʃˈøːr"), ("rechercheurs", "rəʃɛrʃˈøːrs"), ("recherche", "rəʃˈɛrʃə"), ("onderste", "ˈɔndərstə"), ("lochem", "lˈɔxəm"), ("uitdagende", "œydˈaːɣəndə"),
     ("geassocieerd", "ɣəɑsoːʃˈeːrt"), ("chauffeurs", "ʃoːfˈøːrs"),
-    // checked with WikiPron and the list of the INT
-    ("jeroen", "jərˈun"), ("mechanische", "meːxˈaːnisə"), ("mechanisch", "meːxˈaːnis"), ("juwelen", "jyʋˈeːlən"), ("juweel", "jyʋˈeːl"), ("juwelier", "jyʋəlˈir"), ("juweliers", "jyʋəlˈirs"),
-    ("striptekenaar", "strˈɪptˌeːkənaːr"), ("striptekenaars", "strˈɪptˌeːkənaːrs"), ("stafchef", "stˈɑfʃˌɛf"), ("appartementencomplex", "ɑpɑrtəmˈɛntənkɔmplˌɛks"), ("veluwe", "vˈeːlyʋə"), ("chemische", "xˈeːmisə"), ("chemicaliën", "xeːmikˈaːliən"), ("blouse", "blˈus"), ("whisky", "ʋˈɪski"), ("nr", "nˈɵmər"),
-    ("fungeren", "fɵŋɣˈeːrən"), ("isabel", "izaːbˈɛl"), ("frederik", "frˈeːdərɪk"), ("excellentie", "ɛksəlˈɛnsi"), ("kosovo", "kˈɔsoːvoː"), ("istanbul", "ˈɪstɑnbul"), ("signalen", "sinjˈaːlən"),
-    ("signaleren", "sinjaːlˈeːrən"), ("anneke", "ˈɑnəkə"), ("ov", "oːvˈeː"), ("purmerend", "pɵrmərˈɛnt"), ("desalniettemin", "dɛsɑlnitəmˈɪn"), ("geuit", "ɣəˈœyt"), ("page", "pˈaːʒə"),
-    ("vanille", "vaːnˈiljə"), ("khan", "kaːn"), ("gerard", "ɣˈeːrɑrt"), ("energieverbruik", "eːnɛrʒˈivərbrˌœyk"), ("energiebedrijf", "eːnɛrʒˈibədrˌɛɪf"), ("energiebedrijven", "eːnɛrʒˈibədrˌɛɪvən"), ("energiebesparing", "eːnɛrʒˈibəspˌaːrɪŋ"),
-    ("energiek", "eːnɛrʒˈik"), ("energieke", "eːnɛrʒˈikə"), ("peru", "pˈeːru"), ("privilege", "privilˈeːʒə"), ("privileges", "privilˈeːʒəs"), ("bordeaux", "bɔrdˈoː"), ("daniel", "dˈaːniɛl"),
-    ("atelier", "aːtəljˈeː"), ("ateliers", "aːtəljˈeːs"), ("én", "ˈɛn"), ("ehm", "əm"), ("meyer", "mˈɛɪər"), ("enz", "ɛnzoːvˈoːrt"), ("tequila", "təkˈilaː"),
-    ("enschede", "ˈɛnsxədeː"), ("barbecue", "bˈɑrbəkju"), ("cappuccino", "kɑputʃˈinoː"), ("chic", "ʃik"), ("branche", "brˈɑnʃə"), ("branches", "brˈɑnʃəs"), ("punch", "pɵnʃ"),
-    ("nonchalant", "nɔnʃaːlˈɑnt"), ("manchet", "mɑnʃˈɛt"), ("manchetten", "mɑnʃˈɛtən"), ("poncho", "pˈɔnʃoː"), ("regiment", "reːʒimˈɛnt"), ("charge", "ʃˈɑrʒə"), ("giraffe", "ʒirˈɑf"),
-    ("giraf", "ʒirˈɑf"), ("gelei", "ʒəlˈɛɪ"), ("gage", "ɣˈaːʒə"), ("origine", "oːriʒˈinə"), ("arrangement", "ɑrɑnʒəmˈɛnt"), ("arrangementen", "ɑrɑnʒəmˈɛntən"), ("arrangeren", "ɑrɑnʒˈeːrən"),
-    ("engageren", "ɑnɣaːʒˈeːrən"), ("controversieel", "kɔntroːvɛrʃˈeːl"), ("exploitatie", "ɛksplʋɑtˈaːtsi"), ("exploitant", "ɛksplʋɑtˈɑnt"), ("venezuela", "veːnəzyʋˈeːlaː"),
-    ("diagnose", "diaːɣnˈoːzə"), ("personage", "pɛrsoːnˈaːʒə"), ("personages", "pɛrsoːnˈaːʒəs"), ("terrorist", "tɛroːrˈɪst"), ("terroristen", "tɛroːrˈɪstən"), ("terrorisme", "tɛroːrˈɪsmə"), ("padel", "pˈɛdəl"),
+    // from the list of the INT (CC BY): the word, its singular or stem, or both its parts
+    ("appartementencomplex", "ɑpɑrtəmˈɛntənkɔmplˌɛks"), ("arrangement", "ɑrɑnʒəmˈɛnt"), ("arrangementen", "ɑrɑnʒəmˈɛntən"), ("arrangeren", "ɑrɑnʒˈeːrən"), ("barbecue", "bˈɑrbəkjuw"), ("bordeaux", "bɔrdˈoː"), ("branche", "brˈɑnʃ"),
+    ("branches", "brˈɑnʃəs"), ("cappuccino", "kɑputʃˈinoː"), ("charge", "ʃˈɑrʒə"), ("chemische", "xˈeːmisə"), ("chic", "ʃˈik"), ("controversieel", "kɔntroːvɛrʃˈeːl"), ("desalniettemin", "dɛsɑlnitəmˈɪn"),
+    ("diagnose", "diaːɣnˈoːzə"), ("energiebedrijf", "eːnɛrʒˈibədrˌɛɪf"), ("energiebedrijven", "eːnɛrʒˈibədrˌɛɪvən"), ("energiebesparing", "eːnɛrʒˈibəspˌaːrɪŋ"), ("energiek", "eːnɛrʒˈik"), ("energieke", "eːnɛrʒˈikə"), ("energieverbruik", "eːnɛrʒˈivərbrˌœyk"),
+    ("engageren", "ɑŋɡaːʒˈeːrən"), ("enz", "ˈɛnzoːvoːrt"), ("excellentie", "ɛksəlˈɛnsi"), ("exploitant", "ɛksplʋɑtˈɑnt"), ("exploitatie", "ɛksplʋɑtˈaːtsi"), ("fungeren", "fɵŋɣˈeːrən"), ("gage", "ɣˈaːʒə"),
+    ("gelei", "ʒəlˈɛɪ"), ("juweel", "jyʋˈeːl"), ("juwelen", "jyʋˈeːlən"), ("juwelier", "jyʋəlˈir"), ("juweliers", "jyʋəlˈirs"), ("manchet", "mɑnʃˈɛt"), ("manchetten", "mɑnʃˈɛtən"),
+    ("mechanisch", "meːxˈaːnis"), ("mechanische", "meːxˈaːnisə"), ("nonchalant", "nɔnʃaːlˈɑnt"), ("nr", "nˈɵmər"), ("origine", "oːriʒˈinə"), ("page", "pˈaːʒə"), ("personage", "pɛrsoːnˈaːʒə"),
+    ("personages", "pɛrsoːnˈaːʒəs"), ("poncho", "pˈɔnʃoː"), ("privilege", "privilˈeːʒə"), ("privileges", "privilˈeːʒəs"), ("punch", "pˈɵnʃ"), ("regiment", "reːʒimˈɛnt"), ("signalen", "sɪnjˈaːlən"),
+    ("signaleren", "sɪnjaːlˈeːrən"), ("stafchef", "stˈɑfʃˌɛf"), ("striptekenaar", "strˈɪptˌeːkənaːr"), ("striptekenaars", "strˈɪptˌeːkənaːrs"), ("tequila", "teːkˈiljaː"), ("terrorisme", "tɛroːrˈɪsmə"), ("terrorist", "tɛroːrˈɪst"),
+    ("terroristen", "tɛroːrˈɪstən"), ("vanille", "vaːnˈijə"), ("whisky", "ʋˈɪski"),
+    // BEGIN only WikiPron (CC BY-SA) backs these, the INT does not have them: to drop them, delete up to END
+    ("anneke", "ˈɑnəkə"), ("daniel", "dˈaːniɛl"), ("ehm", "əm"), ("enschede", "ˈɛnsxədeː"), ("frederik", "frˈeːdərɪk"), ("gerard", "ɣˈeːrɑrt"), ("geuit", "ɣəˈœyt"),
+    ("isabel", "izaːbˈɛl"), ("istanbul", "ˈɪstɑnbul"), ("jeroen", "jərˈun"), ("khan", "kaːn"), ("kosovo", "kˈɔsoːvoː"), ("meyer", "mˈɛɪər"), ("ov", "oːvˈeː"),
+    ("peru", "pˈeːru"), ("purmerend", "pɵrmərˈɛnt"), ("veluwe", "vˈeːlyʋə"),
+    // END
 ];
 
 /// Letters before -er(en) where the e is a schwa (counts from data/nl_eren.tsv).
@@ -477,7 +479,7 @@ fn seams(w: &str, mut p: String) -> String {
     }
     // universiteit, compensatie, cursus: Latin stems with z after n and r
     const Z: &[&str] = &[
-        "compens", "conserv", "controvers", "conversa", "converser", "cursus", "expans", "insulin", "recursi", "universe", "universi", "universu",
+        "compens", "conserv", "conversa", "converser", "cursus", "expans", "insulin", "recursi", "universe", "universi",
     ];
     if w != "university" && Z.iter().any(|z| w.contains(z)) {
         for (a, b) in [("ns", "nz"), ("rs", "rz")] {
@@ -493,6 +495,10 @@ fn seams(w: &str, mut p: String) -> String {
     }
     if w.starts_with("hersen") {
         p = p.replacen("rsɛn", "rsən", 1);
+    }
+    // chemisch, chemicus: x in every chem- of the list of the INT
+    if w.starts_with("chem") {
+        p = p.replacen('ʃ', "x", 1);
     }
     if w.contains("machin") {
         p = p.replace("ɑx", "ɑʃ").replace("aːx", "aːʃ");

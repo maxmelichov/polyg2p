@@ -848,12 +848,7 @@ pub fn word(w: &str) -> String {
     if let Some((stem, end)) = lw.split_once(['\'', '’']).and_then(|(a, b)| Some((a, ENDS.iter().find(|e| e.0 == b)?.1))).filter(|x| x.0.chars().count() > 1 && lookup(&lw.replace(['\'', '’'], "")).is_none()) {
         return word(stem) + end;
     }
-    let p = finish(&lw, &full(&lw));
-    // lektor, traktor, mentor as doktor
-    match p.strip_suffix("tɒ").filter(|_| lw.ends_with("tor") && lw != "motor") {
-        Some(b) => format!("{b}tɐ"),
-        None => p,
-    }
+    finish(&lw, &full(&lw))
 }
 
 /// The reading of one lower-case word in NST's notation: the lexicon, the trees, the letter rules.
@@ -887,18 +882,8 @@ fn full(w: &str) -> String {
         "wc" => return "vˌesˈe".into(),
         // words the lexicon (NST) reads against the grammar or against its own other forms (selve, blinke with a schwa and ŋ), loans it gives a
         // spelling reading (gamer, league, smiley: the English word in Danish sounds) and short forms said as the word (kr., stk., evt.)
+        // the adjective, own (NST gives it both ˈɑj- and ˈeː-), not the noun oak
         "egen" => return "ˈɑjən".into(),
-        "vove" => return "vˈɒwə".into(),
-        "vovede" => return "vˈɒwəðə".into(),
-        "vovet" => return "vˈɒwəð".into(),
-        "voves" => return "vˈɒwəs".into(),
-        "bryllup" => return "bʁˈœlʌb".into(),
-        "hundrede" => return "hˈunɐðə".into(),
-        "hundreder" => return "hˈunɐðɐ".into(),
-        "slugt" => return "slˈuɡd".into(),
-        "saml" => return "sˈɑmˀl".into(),
-        "embedsmand" => return "ˈɛmbeðsmˌanˀ".into(),
-        "fødselsdag" => return "fˈøsəlsdˌaːˀ".into(),
         "danskerne" => return "dˈansɡɐnə".into(),
         "mountainbike" => return "mˈɑwntənbˌɑjɡ".into(),
         "apropos" => return "ɑpʁopˈo".into(),
