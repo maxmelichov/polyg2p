@@ -40,8 +40,14 @@ The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tabl
 * Italian *collega*: its two WikiPron readings were printed by mistake on 2027-01-01 beside those of *collego*. Nothing was made from them; locked scores leave the word out.
 * Eleven test words are listed by hand, or had a rule made for them, since a model reads the unlisted words of Danish and Swedish (2027-01-01): Danish *aab*, *baseballhold*, *blinkede*, *minogue*, *og*, *podcasten*, *slugte*,
   *slugten*, Swedish *inuti*, *kukeliku*, *queen*. They were found in the output for sentences, without a look at the word lists; locked scores leave them out.
-* `data/uk_hrinchenko.tsv`: 1,327 of its 6,387 rows are test words, and so are 133,965 of the 671,080 forms of `data/uk_hrinchenko_forms.tsv`, which holds the whole dictionary. The stress
-  is Hrinchenko's and not that of the word lists, but which rows the first file has depends on counts over Wiktionary. The held-out build leaves the test words out of both files, and out
+* Fourteen Ukrainian test words stand in the noun classes of `tools/uk_hrinchenko.py` (2027-01-01), as the grammar of Smal-Stockyj prints them there: *байка*, *вовк*, *календар*, *качка*, *ключ*, *курка*, *ластівка*, *муравель*, *нитка*, *образ*, *свічка*, *сіно*, *хата*, *щітка*.
+  The class sets the stress of their case forms. No word list was looked at for them; locked scores leave them out.
+* Thirteen more Ukrainian test words were seen in the program's output for sentences and led to an entry of `MODERN` in `tools/uk_holoskevych.py` or to a rule: *дорогу, добру, музики, здорові, старші, волю, замку, сімей,
+  сільське, військові, радий, хочеться, правильно*. No list was looked at for them; locked scores leave them out.
+* `MODERN` leaves out whole paradigms and word beginnings, so it also moves other forms of its words, test words among them, that nobody looked at one by one: 28 of its 162 fully spelled forms
+  are in the test bucket and 9 of them in `SEEN`, and 49 more patterns are open at the end.
+* `data/uk_hrinchenko.tsv`: 1,327 of its 6,387 rows are test words, and so are 167,566 of the 839,214 forms of `data/uk_hrinchenko_forms.tsv` and 115,706 of the 577,695 of `data/uk_holoskevych_forms.tsv`, which hold whole dictionaries. The stress
+  is Hrinchenko's or Holoskevych's and not that of the word lists, but which rows the first file has depends on counts over Wiktionary. The held-out build leaves the test words out of these files, and out
   of `data/it_petrocchi.tsv`.
 * `data/en_gb_lex.tsv` (British English): every form comes from Britfone, but the UK list of WikiPron, test words included, confirmed or rejected entries. A score on
   that list is therefore not independent.

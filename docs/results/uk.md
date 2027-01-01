@@ -148,7 +148,7 @@ single forms of its own (not yet the final hand-written ones; the present tables
 
 Hrinchenko lacks the vocabulary of the last hundred years, and rules of derivation do not make it up. The 1929 dictionary comes close,
 with much larger tables (193,000 rows and a list of 5,500 forms), but its author was rehabilitated posthumously in 1989, and Ukrainian law (No. 2811-IX, Art. 31(6))
-counts 70 years from there: it is public domain in the United States and, by life plus 70 years, in the EU, not in Ukraine.
+counts 70 years from there: it is public domain in the United States and, by life plus 70 years, in the EU, not in Ukraine. It is used since 2027-01-01, see [below](#where-the-stress-comes-from-2027-01-01).
 
 ## What is implemented (`src/uk.rs`)
 
@@ -306,28 +306,46 @@ The tables of this language were made again, after a check of their sources.
 
 - **Taken out.** About 1,400 rows of `data/uk_stress_hand.tsv` that had been added since version 0.3.0 and never released. Some had been looked up in an online dictionary that gives
   no licence for its material, the others followed a list of Wiktionary stresses. The file is the one of version 0.3.0 again.
-- **Counts over Wiktionary** (`data/uk_stem.tsv`, `data/uk_suffix.tsv`) are the files of version 0.3.0, byte for byte. They hold whole words among their keys and are due to be
-  replaced, see [data-files.md](../data-files.md#the-ukrainian-counts-are-older-than-their-limits).
-- **Hrinchenko's dictionary** (1907-1909, public domain) is used whole: 671,080 forms in `data/uk_hrinchenko_forms.tsv`, the printed ones and those inflected from them by
-  `tools/uk_hrinchenko.py`. It is asked after the word starts and before the endings. Where a start is known it would lose (2 frequent development words better, 24 worse),
-  where there is only an ending or nothing it wins (42 and 7).
-- **Rule.** The future in *-тиму, -тимеш* has the stress of the infinitive.
+- **Counts over Wiktionary** (`data/uk_stem.tsv`, `data/uk_suffix.tsv`) are those of version 0.3.0 without the 9,901 keys that were whole words.
+  What remains is in [data-files.md](../data-files.md#what-the-ukrainian-counts-still-hold).
+- **Two dictionaries** are used whole: Holoskevych, *Правописний словник* (Kharkiv 1929), 577,695 forms in `data/uk_holoskevych_forms.tsv`, and Hrinchenko (1907-1909),
+  839,214 forms in `data/uk_hrinchenko_forms.tsv`. These are the printed forms and those inflected from them (`tools/uk_holoskevych.py`, `tools/uk_hrinchenko.py`) by the rules of Stephan
+  Smal-Stockyj's *Ruthenische Grammatik* (1913). They are asked after the word starts and before the endings, the newer one first. Where a start is known the dictionaries would lose: read first, 39 fewer
+  of the 19,524 words below are right. Holoskevych is public domain in the United States and the European Union by our reading, **in Ukraine probably protected until the end of 2059**;
+  the file can be emptied (NOTICE).
+- **Rules.** The future in *-тиму, -тимеш* has the stress of the infinitive. A verb with a prefix that no table knows has the stress of the verb without it (*розказа́ти* as *каза́ти*),
+  not with *ви-*. An unknown verb in *-ити, -ути* with *ви-* is stressed on the prefix (67 of 72 such verbs of Holoskevych), but for *вихо́дити, виво́дити, виво́зити, вино́сити, виго́нити*;
+  *прові́в, прині́с* keep the stress of *вів, ніс*, and *пи́шеться* that of *пи́ше*.
 
 Against version 0.3.0, development words, reference Wiktionary. Words of this set were looked at, so it is no test score:
 
 | | 9,000 most frequent words, better / worse | 30,000 most frequent, better / worse | uses in Tatoeba sentences, better / worse |
 |---|---|---|---|
 | counts of 0.3.0 alone | 0 / 0 | 0 / 0 | 0 / 0 |
-| **with the dictionary and the rule (ships)** | 6 / 1 | 44 / 7 | 87 / 0 |
-| counts with limits, the dictionary first (does not ship) | 101 / 72 | 430 / 514 | 1,434 / 4,338 |
+| with the dictionary as first inflected (671,080 forms) and the future in *-тиму* | 6 / 1 | 44 / 7 | 87 / 0 |
+| those counts with both dictionaries and all rules (not shipped) | 81 / 3 | 381 / 16 | 1,694 / 23 |
+| **without the 9,901 whole words, with both dictionaries (ships)** | 83 / 25 | 387 / 180 | 1,709 / 755 |
+| the same without the list of words left out of Holoskevych | 84 / 38 | 390 / 214 | 1,714 / 1,178 |
+| the same without Holoskevych | 18 / 81 | 96 / 371 | 434 / 1,794 |
+| the same without either dictionary | 3 / 162 | 18 / 707 | 230 / 9,110 |
+| counts with limits, both dictionaries first (does not ship) | 116 / 42 | 536 / 303 | 2,361 / 1,976 |
+| counts with limits, Hrinchenko first, state of commit `3d707a4d` (never shipped) | 101 / 72 | 430 / 514 | 1,439 / 4,323 |
+| the same, but an unknown word always stressed on the last syllable but one | 93 / 274 | 410 / 1,058 | 1,323 / 12,182 |
+
+The two rows with limits above the last stress a word that no table knows on its last syllable before a consonant (*адвока́т*), else on the last but one. The program that ships always takes
+the last but one, which is better with its counts.
+
+The dictionaries give the stress of their time. Words whose stress has moved (*високи́й, після́*), or whose frequent reading is another word, are left out as far as they were noticed (`MODERN` in the two
+tools). They were noticed on the development words and sentences of this table, so its numbers flatter; the row without the list shows by how much.
 
 Right stress of the 19,524 most frequent development words that Wiktionary has (words alike \| by frequency):
 
 | | version 0.3.0 | now |
 |---|---|---|
-| the program as it ships | 96.2 \| 98.4 | 96.4 \| 98.5 |
-| tables only, words in the counts | 91.1 \| 84.6 | 94.4 \| 90.5 |
-| tables only, the word and its family not in the counts | 74.9 \| 74.3 | **81.3 \| 82.2** |
+| the program as it ships | 96.2 \| 98.4 | 97.2 \| 99.0 |
+| the same without Holoskevych | | 94.8 \| 97.9 |
+| tables only, words in the counts (main at `107aac96`: whole words in the counts, Hrinchenko alone) | 91.1 \| 84.6 | 94.4 \| 90.5 |
+| tables only, the word and its family not in the counts (the same state) | 74.9 \| 74.3 | **81.3 \| 82.2** |
 
-The last line is the held-out figure of the way of counting that ships; the dictionary is whole there, as it is another source than the reference. For a word whose family is not in the
+The last line is the held-out figure of that state; the dictionary is whole there, as it is another source than the reference. It was not measured again. For a word whose family is not in the
 dictionary either, it is the 74.9 %.

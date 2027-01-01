@@ -229,7 +229,8 @@ uk.lex (optional Ukrainian stress lexicon, data pack, not in the wheel)
 data/uk_stem.tsv, data/uk_suffix.tsv (Ukrainian stress statistics)
     Aggregate counts computed from the stress-marked headwords and inflected forms in the kaikki.org extract of en.wiktionary
     (CC BY-SA 4.0 / GFDL; tools/uk_stress.py --kaikki). The files hold counts per word start and word ending, no Wiktionary
-    text. Same treatment as data/it_suffix.tsv. The files are those of version 0.3.0, unchanged.
+    text. Same treatment as data/it_suffix.tsv. No key is a whole word of Wiktionary; many word starts rest on one or two of its entries
+    (docs/data-files.md).
 
 data/it_petrocchi.tsv (Italian stress and open vowels of 581 words), data/it_suffix.tsv (in part)
     From Policarpo Petrocchi, Novo dizionàrio universale della lingua italiana, Milan 1887-1891 (public domain; the author died in
@@ -251,10 +252,21 @@ data/uk_hrinchenko.tsv (Ukrainian stress of 6,387 forms)
     elsewhere in its text (село́, зако́ну). A form is listed only where Hrinchenko's accent differs from the one that data/uk_stem.tsv
     and data/uk_suffix.tsv give: the accents are Hrinchenko's, but which forms are listed depends on those statistics, which are
     taken from Wiktionary (CC BY-SA, see above).
-data/uk_hrinchenko_forms.tsv (Ukrainian stress of 671,080 forms)
+data/uk_hrinchenko_forms.tsv (Ukrainian stress of 839,214 forms)
     From the same dictionary and the same two copies, all of it: the headwords with their accents, the endings printed after them, and
-    the forms inflected from them by tools/uk_hrinchenko.py. No other source decides about a row; words whose stress is known to have
-    moved since 1909 are left out.
+    the forms inflected from them by tools/uk_hrinchenko.py. No other dictionary gives a row; words whose stress is known to have
+    moved since 1909 are left out. Rules of inflection: Stephan Smal-Stockyj (1859-1938), Ruthenische Grammatik, Berlin 1913, public
+    domain, https://archive.org/details/ruthenischegramm00smaluoft; no text of it is included.
+data/uk_holoskevych_forms.tsv (Ukrainian stress of 577,695 forms)
+    From Hryhorii Holoskevych (Григорій Голоскевич), Правописний словник, Kharkiv 1929, read from the electronic edition of the dictionary
+    site r2u.org.ua, last updated 3 July 2009 (https://r2u.org.ua/main/dicts), which states: "Поширюється безкоштовно. Виготовлення
+    додаткових копій вітається." (distributed free of charge, making more copies is welcome). The edition does not name its editors.
+    Only the word forms and their stress were taken (tools/uk_holoskevych.py): the accents of the headwords and of the endings printed after them,
+    and the forms inflected from them with the same rules as above; no explanations, no examples.
+    Status, as far as we can tell: public domain in the United States (published before 1931) and in the European Union (the author died in 1935,
+    life plus 70 years). IN UKRAINE IT IS PROBABLY STILL PROTECTED UNTIL THE END OF 2059: the author was rehabilitated in 1989, and Law
+    No. 2811-IX, Art. 31(6), counts 70 years from there. This is our reading, not legal advice. Who uses polyg2p in Ukraine can take the
+    dictionary out: empty data/uk_holoskevych_forms.tsv and build again; nothing else depends on it (docs/results/uk.md has the scores without it).
 data/uk_stress_hand.tsv (763 forms): written for this project, 682 by hand for frequent words of the same sentences and 81 by
     rules named in the header of the file.
 
