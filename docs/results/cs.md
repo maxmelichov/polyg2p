@@ -115,6 +115,8 @@ uses U+030A (ring above), which is outside the espeak phoneme vocabulary (src/fo
 and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table (`data/num_gender.tsv`).
 Before a feminine noun in the accusative 1 is `za jednu minutu`, by the words of `data/one_forms.tsv` and the nouns that the CLDR counts. The same table has the form of 1 before other nouns that Tatoeba shows with a determiner (`jeden pes`, `v jednom domě`, `jedno jméno`) and the endings of masculine nouns; before an unknown word 1 is the counting word `jedna`.
 
+1 before the genitive in -a of a masculine noun, which is the accusative of a living being, is `viděl jsem jednoho studenta` (`data/counted_case.tsv`, from Tatoeba).
+
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
 scoring; test was scored once. The ending table was learned without the test sentences.

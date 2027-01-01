@@ -152,3 +152,4 @@ fc80e1c00aa893bb35f5b739dd45b57e73056dcaff9c9edbfd436e814abc26e2	tests/hetero_fi
 9a73c9f978f81d2723a4ee75f27d723ebefd4f39d9e3946d644cf1e8555073de	tests/am_cases.tsv	unit	2027-01-01	am rule pins; 24 rows updated: long consonants measured in recordings (src/am_length.rs)
 cbe046596406b519276f4b714772277225c2b7edefb339b3c85e120a5d3759bf	tests/am_length_scores.tsv	unit	2027-01-01	scores of the Amharic length net as its tool computes them, parity pin
 572e43e8ecbce08f5d8b05dffa606616b5814678f9e3ced9f881dfea3fe67cfe	tests/left_alone.tsv	unit	2027-01-01	two rows: Danish Facebook after English, Swedish diagnostisera with the gn of the NST lexicon
+5143ea8a966d79650a1247afe8c61d31bc1fef824dd7516b6d4b15f97aaedc5f	tests/ordinary_lines.tsv	unit	2027-01-01	1 before the genitive of a masculine noun (hr sr): jednog brata

@@ -20,6 +20,8 @@ enum G {
     Fa,
     /// lt: genitive
     Fg,
+    /// hr sr bs: genitive, which is the accusative of a living being too
+    Mg,
 }
 
 /// Is the number after `w` its name and no count of what follows (Kapitel 1 Seite 10, Chapitre 1 page 5, numer 1 Rady)? `before` is the word
@@ -65,6 +67,10 @@ fn gender(lang: Lang, w: &str, one: bool) -> Option<G> {
     // za 1 minutu, 21 knjigu
     if one && matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) && fem_accusative(lang, w) {
         return Some(G::Fa);
+    }
+    // vidio 1 studenta
+    if one && matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) && crate::slavic_num::genitive_of_one(lang, w) {
+        return Some(G::Mg);
     }
     // po 1 minutės: after one the form is the genitive singular
     if one && lang == Lang::Lt && let Some(st) = w.strip_suffix("os").map(|s| format!("{s}a")).or_else(|| w.strip_suffix("ės").map(|s| format!("{s}ė"))) {
@@ -179,6 +185,7 @@ fn agree(lang: Lang, words: &mut [String], g: G) -> bool {
         (Lang::Hr | Lang::Sr | Lang::Bs, "jedan", G::F) => "jedna",
         (Lang::Hr | Lang::Sr | Lang::Bs, "jedan", G::N) => "jedno",
         (Lang::Hr | Lang::Sr | Lang::Bs, "jedan", G::Fa) => "jednu",
+        (Lang::Hr | Lang::Sr | Lang::Bs, "jedan", G::Mg) => "jednog",
         (Lang::Sr, "dva", G::F) => "dve",
         (Lang::Hr | Lang::Bs, "dva", G::F) => "dvije",
         (Lang::Lt, "vienas", G::F) => "viena",
@@ -338,6 +345,7 @@ mod tests {
             ("mk", "2 книги, 21 година", "две книги, дваесет и една година"),
             ("hr", "2 žene i 2 grada", "dvije žene i 2 grada"),
             ("hr", "1 knjiga, 21 žena, 1 dan", "jedna knjiga, dvadeset jedna žena, 1 dan"),
+            ("hr", "Vidio sam 1 studenta, 21 studenta", "Vidio sam jednog studenta, dvadeset jednog studenta"),
             ("sr", "22 године", "dvadeset dve године"),
             ("sr", "od 321 strane", "od trista dvadeset jedne strane"),
             ("sr", "2 žene", "dve žene"),

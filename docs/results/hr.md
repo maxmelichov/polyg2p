@@ -88,6 +88,8 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 
 1 and 2 agree with the noun (jedna knjiga, dvije žene; sr dve) by `data/num_gender.tsv`, 1 also with a feminine accusative (za jednu minutu, `data/one_forms.tsv`); gđa, gđica, `g.` before a name. Nouns that the list does not have leave 1 and 2 as they are; euro (sr evro) is masculine.
 
+1 and 21 before the genitive in -a of a masculine noun are `jednog` (`vidio sam jednog studenta`; `data/counted_case.tsv`, from Tatoeba).
+
 ## 2026-12-26: English names and loans
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Michelle` miʃˈɛl, `Jacksona`; not `time`, `make`. A word that is also a word of the

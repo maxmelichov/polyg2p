@@ -252,6 +252,12 @@ A decimal fraction after a preposition inflects in every part: `до 1,5 млн`
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `с 5 до 10` с пяти до десяти, `2 книги` две книги, `в XXI веке`, `5-летний`, `до 50 км/ч` до пятидесяти километров в час, `1,5 млн` миллиона. Preposition, noun ending, month, year
 and century words decide; units, thousands and millions are written out before the number is read.
 
+A thousand is accusative (`купил тысячу книг`, `через тысячу лет`, `заплатил двадцать одну тысячу рублей`) after a preposition with that case, a verb
+of measure (стоит, составляет, длится, должен) or a verb form that stands before an accusative in Tatoeba (`data/counted_case.tsv`). The subject (`пришло
+1000 человек`) and whatever the sentence leaves open keep the nominative. 1 and 21 before a genitive in -а are одного (`видел двадцать одного студента`).
+Check: sentences in which a writer spelled тысяча out, given with `1000`: 180 of 203 Tatoeba sentences get the writer's form, 33 before; of the 39 that
+the word list was not learned from 35, before 6 (the sentences still wrong were read while the rules were written). Common Voice, not read: 5 of 6, before 2.
+
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
 scoring; test was scored once.
