@@ -155,7 +155,7 @@ const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
 ];
 /// More of [`CLOSED_WORDS`]. polyg2p says agost itself in dates; it is a test word of the word list, so it is left out of its score
 /// (docs/test-hygiene.md).
-const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "agost"];
+const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "angoixa", "pertot", "valora", "foten", "exploten", "esperi", "superi", "agost"];
 /// More first parts before a voiceless s: dinosaure.
 const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
 /// More adjectives in -e with an adverb in -ement (infamement), and a short one (talment).
@@ -333,7 +333,7 @@ fn open_table() -> &'static HashMap<&'static str, (f32, u32)> {
 
 /// Frequent words whose stressed e/o goes against the ending statistics (hand-written).
 const OPEN_WORDS: &[&str] = &[
-    "hom", "trencaclosques",
+    "hom", "trencaclosques", "trimestre", "semestre", "dimonis", "matrimonis", "testimonis", "erronis", "nervi", "closques", "femelles", "carrosses", "esponges", "orfe", "orfes", "voti", "noti", "rebi", "plego", "pego",
     "cosa", "coses", "hora", "hores", "home", "homes", "dona", "dones", "bona", "bones", "bo", "bons", "nova",
     "noves", "nou", "nous", "pot", "poden", "lloc", "llocs", "com", "sort", "fort", "forts", "forta", "fortes",
     "mort", "morts", "morta", "cor", "cors", "flor", "flors", "escola", "escoles", "obra", "obres", "porta",
@@ -431,6 +431,11 @@ fn is_open(letters: &[char], si: usize) -> bool {
     }
     if let Some(open) = open_by_ending(&w, si, letters) {
         return open;
+    }
+    // samarretes, cigarretes: the vowel of samarreta
+    if w.ends_with("etes") && si + 4 == letters.len() && si > 1 {
+        let base: Vec<char> = letters[..si].iter().copied().chain("eta".chars()).collect();
+        return is_open(&base, si);
     }
     let t = open_table();
     let sv = letters[si];

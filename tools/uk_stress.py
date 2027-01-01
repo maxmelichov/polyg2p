@@ -10,7 +10,7 @@ Stress index = number of orthographic vowel letters AFTER the stressed one
 
 Outputs (in the current directory unless --out is given):
   uk_lex.tsv      word <TAB> stress_from_end[,alt...]      (CC BY-SA, data pack only)
-  uk_suffix.tsv   ending <TAB> stress_from_end <TAB> count <TAB> purity   (aggregate)
+  uk_suffix.tsv   ending <TAB> stress_from_end <TAB> words <TAB> purity   (aggregate; purity weighted by word frequency)
   uk_stem.tsv     word start <TAB> stress_from_start <TAB> count            (aggregate;
                   only starts whose words all stress the same syllable)
 
@@ -29,6 +29,7 @@ import argparse, collections, re, sys, unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_words import is_test
+from wordfreq import zipf_frequency
 
 VL = "аеєиіїоуюя"
 FULL = {"a": "а", "ɛ": "е", "ɪ": "и", "u": "у"}  # stressed-only vowel qualities
@@ -89,11 +90,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=".")
     ap.add_argument("--eval", default=None, help="file of words to hold out and score")
-    ap.add_argument("--min", type=int, default=3)
-    ap.add_argument("--purity", type=float, default=0.75)
-    ap.add_argument("--maxlen", type=int, default=9)
+    ap.add_argument("--min", type=int, default=2)
+    ap.add_argument("--purity", type=float, default=0.6)
+    ap.add_argument("--maxlen", type=int, default=12, help="longest ending and longest word start (uk.rs looks for 12)")
     ap.add_argument("--kaikki", default=None, help="kaikki_lex.tsv from tools/uk_kaikki.py: derive the statistics from "
                     "Wiktionary's accented paradigms (every inflected form) instead of WikiPron")
+    ap.add_argument("--hrinchenko", default=None, help="all forms of Hrinchenko's dictionary (tools/uk_hrinchenko.py build): counted too, "
+                    "for the words that the other source lacks")
     ap.add_argument("--stem-min", type=int, default=2)
     ap.add_argument("--stem-purity", type=float, default=1.0)
     a = ap.parse_args()
@@ -115,23 +118,30 @@ def main():
     with open(os.path.join(a.out, "uk_lex.tsv"), "w", encoding="utf8") as f:
         for w, st in sorted(lex.items()):
             f.write(f"{w}\t{','.join(map(str, st))}\n")
+    if a.hrinchenko:  # after uk_lex.tsv is written: these words go into the statistics only
+        for line in open(a.hrinchenko, encoding="utf8"):
+            w, v = line.split("\t")[:2]
+            if w not in lex and re.fullmatch(r"[а-яіїєґ']+", w):
+                lex[w] = [int(v)]
+    # a frequent word counts for more: 1 for a rare one, 2 at three in a million, 30 at a hundred in a million
+    weight = lambda w: 1 + 10 ** max(zipf_frequency(w, "uk") - 2.5, 0)
     known = {w: st[0] for w, st in lex.items() if len(st) == 1 and len(vowel_letters(w)) >= 2}
     print("words", len(rows) or len(lex), "with stress", len(lex), "unambiguous polysyllables", len(known), file=sys.stderr)
     held = set()
     if a.eval:
         held = {l.strip() for l in open(a.eval, encoding="utf8")}
     train = {w: st for w, st in known.items() if w not in held and not is_test(w)}
-    stats = collections.defaultdict(collections.Counter)
+    stats, size = collections.defaultdict(collections.Counter), collections.Counter()
     for w, st in train.items():
         for k in range(1, a.maxlen + 1):
             if len(w) > k:
-                stats[w[-k:]][st] += 1
+                stats[w[-k:]][st] += weight(w)
+                size[w[-k:]] += 1
     table = {}
     for suf, cnt in stats.items():
-        tot = sum(cnt.values())
         st, c = cnt.most_common(1)[0]
-        if tot >= a.min and c / tot >= a.purity:
-            table[suf] = (st, tot, c / tot)
+        if size[suf] >= a.min and c / sum(cnt.values()) >= a.purity:
+            table[suf] = (st, size[suf], c / sum(cnt.values()))
     # longest-match lookup: an ending that predicts the same as its longest
     # shorter suffix in the table adds nothing
     kept = {}
@@ -148,7 +158,7 @@ def main():
     sstats = collections.defaultdict(collections.Counter)
     for w, st in train.items():
         nv = len(vowel_letters(w))
-        for k in range(4, 9):
+        for k in range(4, a.maxlen + 1):
             if len(w) > k:
                 sstats[w[:k]][nv - 1 - st] += 1
     stem = {}
@@ -177,7 +187,7 @@ def main():
             tot += 1
             st = None
             nv = len(vowel_letters(w))
-            for k in range(min(8, len(w) - 1), 3, -1):
+            for k in range(min(a.maxlen, len(w) - 1), 3, -1):
                 if w[:k] in stem and stem[w[:k]] < nv:
                     st = nv - 1 - stem[w[:k]]
                     break

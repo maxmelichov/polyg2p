@@ -13,6 +13,9 @@ use crate::lexicon::Lexicon;
 
 const SUFFIX_TSV: &str = include_str!("../data/it_suffix.tsv");
 const OPEN_TSV: &str = include_str!("../data/it_open.tsv");
+/// Words whose printed accent in Petrocchi's dictionary (1887-1891, public domain, `tools/it_petrocchi.py`) differs from the rules and
+/// endings: stress as vowel letters from the end, open e, o. The lists written by hand win over it.
+const PRINTED_TSV: &str = include_str!("../data/it_petrocchi.tsv");
 static OPEN_LEFT: crate::endings::Endings = crate::endings::Endings::new(include_str!("../data/it_open_left.tsv"));
 
 const UNSTRESSED: &[&str] = &[
@@ -22,9 +25,9 @@ const UNSTRESSED: &[&str] = &[
 ];
 /// Short words whose u before a final vowel is the stressed nucleus (sˈuo), not a glide.
 /// Open stressed vowel where the ending statistics say closed.
-const OPEN_WORDS: &[&str] = &["chiesa", "chiese", "rosa", "rose", "vecchie", "portano", "provano", "benevole", "benevoli", "malevole", "malevoli"];
+const OPEN_WORDS: &[&str] = &["bocce", "ceca", "est", "bonus", "nordest", "chiesa", "chiese", "rosa", "rose", "vecchie", "portano", "provano", "benevole", "benevoli", "malevole", "malevoli"];
 /// Closed stressed vowel where the ending statistics say open (articulated prepositions).
-const CLOSED_WORDS: &[&str] = &[
+const CLOSED_WORDS: &[&str] = &["eccome", "averi", "dome", "crederci", "fuorilegge", "superman",
     "della", "delle", "dello", "degli", "nella", "nelle", "nello", "negli", "stella", "stelle", "nascosto", "nascosta",
     "nascosti", "nascoste", "veloce", "veloci", "venti", "tre", "sereno", "sereni", "veleno", "veleni", "almeno", "perlomeno", "quantomeno", "tantomeno", "nientemeno", "reggiseno",
     "segreto", "segreta", "segreti", "segrete", "insomma", "siccome", "mosca", "mela",
@@ -597,7 +600,7 @@ const LOAN: &[(&str, &str)] = &[
     ("debora", "dˈɛbora"), 
     ("laddove", "laddˈove"), ("ove", "ˈove"), ("mediaset", "medjasˈɛt"), ("erdogan", "erdoɡˈan"), ("costui", "kostˈui"), ("chan", "ʧan"), ("cell", "ʧɛl"), ("eddie", "ˈɛddi"), ("eva", "ˈɛva"), ("ray", "rɛi"), ("telefilm", "telefˈilm"), ("confraternita", "konfratˈɛrnita"),
     ("chelsea", "ʧˈɛlsi"), ("bond", "bɔnd"), ("lost", "lɔst"), ("will", "wil"), ("company", "kˈɔmpani"), ("cross", "krɔs"), ("account", "akkˈaunt"), ("bridge", "briʤ"),
-    ("service", "sˈɛrvis"), ("andrew", "ˈɛndriu"), ("world", "wɔrld"), ("nepal", "nepˈal"), ("bike", "baik"), ("unesco", "unˈɛsko"), ("boom", "bum"), ("low", "lou"),
+    ("service", "sˈɛrvis"), ("andrew", "ˈɛndriu"), ("world", "wɔrld"), ("nepal", "nepˈal"), ("bike", "baik"), ("unesco", "unˈesko"), ("boom", "bum"), ("low", "lou"),
     ("song", "sɔnɡ"), ("diesel", "dˈizel"), ("hill", "il"), ("update", "apdˈɛit"), ("dance", "dɛns"), ("technology", "teknˈɔloʤi"), ("james", "ʤɛims"), ("format", "fˈɔrmat"),
     ("polizza", "pˈɔlittsa"), ("polizze", "pˈɔlittse"), ("élite", "elˈit"), ("elite", "elˈit"), ("cia", "ʧˈia"), ("flash", "flɛʃ"), ("magazine", "maɡazˈin"), ("vincent", "vˈinsent"),
     ("marshall", "mˈarʃal"), ("france", "frans"), ("bruce", "brus"), ("christopher", "krˈistofer"), ("elizabeth", "elˈizabet"), ("full", "ful"), ("driver", "drˈaiver"), ("alpha", "ˈalfa"),
@@ -605,7 +608,7 @@ const LOAN: &[(&str, &str)] = &[
     ("round", "raund"), ("front", "frɔnt"), ("marcel", "marsˈɛl"), ("castel", "kastˈɛl"), ("phil", "fil"), ("jorge", "xˈorxe"), ("jesse", "ʤˈɛssi"), ("sorry", "sˈɔrri"),
     ("made", "mɛid"), ("by", "bai"), ("lewis", "lˈuis"), ("newton", "njˈuton"), ("torres", "tˈɔrres"), ("champions", "ʧˈɛmpions"), ("freud", "frɔid"), ("jeremy", "ʤˈɛremi"),
     ("javier", "xavjˈɛr"), ("dossier", "dossjˈɛ"), ("hockey", "ˈɔkei"), ("simon", "sˈaimon"), ("chef", "ʃɛf"), ("leonard", "lˈɛonard"), ("copyright", "kˈɔpirait"), ("horror", "ˈɔrror"),
-    ("newsletter", "njuzlˈɛtter"), ("bancomat", "bankomˈat"), ("onu", "ˈɔnu"), ("hawaii", "awˈai"), ("chance", "ʃans"), ("charles", "ʧarls"), ("kate", "kɛit"), ("gossip", "ɡˈɔssip"),
+    ("newsletter", "njuzlˈɛtter"), ("bancomat", "bˈankomat"), ("onu", "ˈɔnu"), ("hawaii", "awˈai"), ("chance", "ʃans"), ("charles", "ʧarls"), ("kate", "kɛit"), ("gossip", "ɡˈɔssip"),
     ("jean", "ʒan"), ("system", "sˈistem"), ("out", "aut"), ("game", "ɡɛim"), ("joan", "ʤɔn"), ("font", "fɔnt"), ("rafael", "rafaˈɛl"), ("follower", "fˈɔllower"),
     ("norman", "nˈɔrman"), ("cost", "kɔst"), ("budget", "bˈadʤet"), ("spread", "sprɛd"), ("times", "taims"), ("international", "internˈɛʃonal"), ("speaker", "spˈiker"), ("kong", "kɔnɡ"),
     ("single", "sˈinɡol"), ("madame", "madˈam"), ("appeal", "appˈil"), ("joel", "ʤˈɔel"), ("grace", "ɡrɛis"), ("steven", "stˈiven"), ("josé", "xosˈɛ"), ("julia", "ʤˈulia"),
@@ -652,7 +655,7 @@ const SDRUCCIOLE: &[&str] = &[
     "izzano",
 ];
 /// Common proparoxytone words not covered by an ending rule (hand-written).
-const SDRUCCIOLE_WORDS: &[&str] = &[
+const SDRUCCIOLE_WORDS: &[&str] = &["gasperi", "italo", "stefano", "fatima", "caddero", "diedero", "goditi",
     "virgola", "sciopero",
     "alveo", "alvei", "ceruleo", "cerulea", "niveo", "nivea", "igneo", "ignea", "plumbeo", "plumbea", "carneo", "carnea", "nettareo", "acqueo", "acquea", "acquei", "acquee",
     "autobus", "togliti", "alzati", "sbrigati", "siediti", "muoviti", "fermati", "calmati", "svegliati",
@@ -703,8 +706,10 @@ const HIATUS_U: &[&str] = &[
     "centoun",
 ];
 
+/// Verbs stressed on the third syllable from the end, also before -ano, -ino: recuperano, considerino.
+const VERB_SDR: &[&str] = &["recuper", "desider", "gener", "consider", "disput", "eredit", "reput", "determin"];
 /// Stems (the word without its last vowel) stressed on the third syllable from the end (hand-written, frequent words).
-const STEM_SDR: &[&str] = &[
+const STEM_SDR: &[&str] = &["educ", "rieduc", "intrinsec", "nomignol", "super", "determin", "recuper", "desider", "gener", "consider", "disput", "eredit", "reput", "adig", "carcer", "semafor", "tessil", "inedit", "dedit", "jacop", "ippolit", "anomal", "miser", "incredul", "limitrof", "liban",
     "reddit", "steril", "orfan", "venet", "comod", "proposit", "edit", "profug", "esprimon", "aristotel", "tenebr", "apposit", "nomad", "parentes", "vertic", "stereotip", "testimonian", "sintom", "liber", "svizzer", "molteplic", "mantov",
     "sindrom", "funebr", "antidot", "atom", "zatter", "reciproc", "palpebr",
     "diavol", "cavol", "capezzol", "spazzol", "puzzol", "bozzol", "corbezzol", "cazzol", "gozzol", "tavol",
@@ -771,7 +776,7 @@ const STEM_PIANE: &[&str] = &[
 ];
 
 /// Endings stressed on their first vowel.
-const PIANE_ENDS: &[&str] = &[
+const PIANE_ENDS: &[&str] = &["zzole", "ibito", "ibita", "ibiti", "ibite", "evevo", "ivevo",
     "eno", "ena", "eni", "ellino", "ellina", "ellini", "elline", "ettino", "ettina", "ettini", "ettine", "nome",
     "nomi", "one", "oni", "ace", "aci", "oce", "oci", "atrice", "atrici", "itrice", "itrici", "utrice",
     "utrici", "ottrice", "ottrici",
@@ -822,6 +827,7 @@ const PL3_NOT: &[&str] = &[
 
 /// More third persons plural stressed on the third syllable from the end, with endings that are mostly not verbs.
 const PL3_WORDS: &[&str] = &[
+    "soddisfano",
     "cadano", "accadano", "pesano", "indichino", "giudichino", "dedichino", "studiano", "odiano", "copiano",
     "soffiano", "scoppiano", "invidiano", "variano", "raddoppiano", "gonfiano", "chiamino", "usino", "alzino",
     "parlino", "tornino", "trovino", "pensino", "lascino", "sembrino", "diventino", "aspettino", "preparino",
@@ -998,7 +1004,7 @@ const ERE_STEMS: &[&str] = &[
     "gg", "tt", "nd", "ng", "nc", "sc", "gli", "gn", "mp", "lg", "rg", "rr", "rd", "ist", "ss", "cid", "lv",
     "scriv", "viv", "uov", "cev", "chied", "cred", "sied", "ced", "vid", "uoc", "ipet", "rt", "pi", "uot",
     "lud", "clud", "chiud", "rig", "im", "ig", "mpi", "sum", "rid", "rad", "rod", "vad", "torc", "cut", "lid",
-    "prem", "ngu",
+    "prem", "ngu", "compet",
 ];
 
 /// Stems in -id- stressed on the i (uccide, divide, omicida, fida); the adjectives are not (rapido, timida).
@@ -1042,11 +1048,11 @@ const IO_WORDS: &[&str] = &[
     "riavvio",
 ];
 /// Words that look like they take an antepenultimate ending but are paroxytone.
-const PIANE: &[&str] = &[
-    "costui", "monastero", "anteprima", "spostato",
+const PIANE: &[&str] = &["seguiti", "mantovano", "mantovani", "museum", "enea", "portali", "averi", "metterei",
+    "monastero", "anteprima", "spostato",
     "amico", "amica", "amici", "amiche", "nemico", "nemica", "nemici", "nemiche", "antico", "antica", "antichi",
     "antiche", "fico", "fichi", "pudico", "mendico", "lombrico", "formica", "formiche", "vescica", "ortica",
-    "fatica", "fatiche", "lettica", "colui", "ciascuno", "avere", "dopodomani", "veloce", "veloci", "edifici",
+    "fatica", "fatiche", "lettica", "ciascuno", "avere", "dopodomani", "veloce", "veloci", "edifici",
     "uffici", "sacrifici", "artifici", "orifici", "catene", "concerti", "sincere", "auguri", "guinea",
     "universi", "turbina", "vagina", "georgina", "consola", "consolo", "indiano", "alici", "direttrici",
     "stamani", "stamane", "indomani", "immane", "immani", "coreano", "sudcoreano", "nordcoreano", "selvaggina",
@@ -1061,6 +1067,8 @@ pub struct Italian {
     lex: Option<Lexicon>,
     suffix: HashMap<String, u8>,
     open: HashMap<String, f32>,
+    /// word -> stress, open: `PRINTED_TSV`
+    printed: HashMap<&'static str, (Option<usize>, bool)>,
 }
 
 fn is_v(c: char) -> bool {
@@ -1091,6 +1099,13 @@ impl Italian {
                 }
             }
         }
+        let mut printed = HashMap::new();
+        for line in PRINTED_TSV.lines().filter(|l| !l.starts_with('#')) {
+            let f: Vec<&str> = line.split('\t').collect();
+            if f.len() == 3 {
+                printed.insert(f[0], (f[1].parse().ok(), f[2] == "o"));
+            }
+        }
         let mut open = HashMap::new();
         for line in OPEN_TSV.lines() {
             let f: Vec<&str> = line.split('\t').collect();
@@ -1100,7 +1115,7 @@ impl Italian {
                 }
             }
         }
-        Italian { lex: lex.and_then(|p| Lexicon::open(p).ok()), suffix, open }
+        Italian { lex: lex.and_then(|p| Lexicon::open(p).ok()), suffix, open, printed }
     }
 
     pub fn word(&self, w: &str) -> String {
@@ -1390,31 +1405,35 @@ impl Italian {
             if ["radar", "sponsor", "monitor", "kashmir", "vladimir"].contains(&lw) {
                 return syl[0];
             }
-            if ["edgar", "nascar", "nectar", "hangar"].contains(&lw) {
+            if ["edgar", "nascar", "nectar", "hangar", "ines"].contains(&lw) {
                 return syl[0];
+            }
+            if ["nordest", "sudest", "april"].contains(&lw) {
+                return vp[nv - 1];
             }
             let or = APOCOPE_OR.iter().any(|e| lw == *e || (e.len() > 3 && lw.ends_with(e)));
             if or || ends(lw, &["ar", "ir", "cun", "sun", "gion", "zion"]) || lw.strip_suffix("er").is_some_and(ere_piana) {
                 return vp[nv - 1];
             }
         }
-        for k in (2..=7).rev() {
-            if n > k {
-                let start = lw.char_indices().nth(n - k).map(|(b, _)| b).unwrap_or(0);
-                if let Some(&st) = self.suffix.get(&lw[start..]) {
-                    if (st as usize) < nv {
-                        let p = vp[nv - 1 - st as usize];
-                        // ending statistics come from open-vowel words; a word known to have
-                        // no open vowel can't be stressed on an e/o there by that evidence
-                        if st >= 2 && lex_closed && matches!(c[p], 'e' | 'o') {
-                            break;
-                        }
-                        // a glide can't carry the stress (pieno, fieno: -eno counts letters)
-                        if !syllabic(c, p) {
-                            break;
-                        }
-                        return p;
+        if let Some(st) = self.printed.get(lw).and_then(|x| x.0).filter(|&st| st < nv) {
+            return vp[nv - 1 - st];
+        }
+        for k in (2..=9.min(n - 1)).rev() {
+            let start = lw.char_indices().nth(n - k).map_or(0, |(b, _)| b);
+            if let Some(&st) = self.suffix.get(&lw[start..]) {
+                if (st as usize) < nv {
+                    let p = vp[nv - 1 - st as usize];
+                    // ending statistics come from open-vowel words; a word known to have
+                    // no open vowel can't be stressed on an e/o there by that evidence
+                    if st >= 2 && lex_closed && matches!(c[p], 'e' | 'o') {
+                        break;
                     }
+                    // a glide can't carry the stress (pieno, fieno: -eno counts letters)
+                    if !syllabic(c, p) {
+                        break;
+                    }
+                    return p;
                 }
             }
         }
@@ -1436,7 +1455,7 @@ impl Italian {
         let nv = c.iter().filter(|&&x| is_v(x)).count();
         // direttrici, attrici; conduce, produci (not elettrici, psichiatrici)
         if (ends(lw, &["atrici", "itrici", "utrici", "otrici", "attrici", "ittrici", "uttrici", "ottrici"]) && !ends(lw, &["chiatrici", "pediatrici", "geriatrici", "toiatrici", "foniatrici"]))
-            || (ends(lw, &["duca", "duce", "duci", "duco"]) && !["educa", "educo", "rieduca", "reduci"].contains(&lw))
+            || (ends(lw, &["duca", "duce", "duci", "duco"]) && !["educa", "educo", "reduci"].contains(&lw.strip_prefix("ri").unwrap_or(lw)))
         {
             return Some(pen);
         }
@@ -1451,6 +1470,12 @@ impl Italian {
             let listed = |e: &&str| stem == *e || (e.len() > 4 && stem.ends_with(*e) && !stem.ends_with("vangel"));
             if ant.is_some() && STEM_SDR.iter().any(listed) {
                 return ant;
+            }
+            // considerano, generino: the vowel of considera, genera
+            if let Some(verb) = lw.strip_suffix("ano").or_else(|| lw.strip_suffix("ino")).filter(|_| syl.len() > 3) {
+                if VERB_SDR.iter().any(|e| verb.ends_with(e)) || ["educ", "rieduc"].contains(&verb.strip_suffix('h').unwrap_or(verb)) {
+                    return syl.iter().rev().nth(3).copied();
+                }
             }
         }
         if let Some(stem) = lw.strip_suffix(['a', 'e']) {
@@ -1468,6 +1493,14 @@ impl Italian {
             if n == 2 || !matches!(c[n - 3], 'c' | 'g' | 'q' | 'h') || lw.starts_with("sci") {
                 return Some(n - 2);
             }
+        }
+        // colui, costui, altrui: the u is stressed
+        if matches!(lw, "colui" | "costui" | "altrui") {
+            return Some(n - 2);
+        }
+        // Uruguay, Paraguay
+        if lw.ends_with("guay") {
+            return Some(n - 2);
         }
         // zii, addii; buio, alleluia (not reliquia); ambedue, trentadue
         if n > 3 && lw.ends_with("ii") && !is_v(c[n - 3]) {
@@ -1494,7 +1527,7 @@ impl Italian {
             if ant.is_some() && verb.ends_with("iamo") {
                 return Some(k - 3);
             }
-            if nv >= 3 && n > 5 && !ends(lw, &["tela", "tele"]) {
+            if nv >= 3 && n > 5 && (!ends(lw, &["tela", "tele"]) || ends(lw, &["etetela", "etetele"])) {
                 if ends(verb, &["ando", "endo"]) {
                     return Some(k - 4);
                 }
@@ -1694,7 +1727,12 @@ impl Italian {
         if sp >= 2 && c[sp - 1] == 'p' && matches!(tail.as_str(), "osto" | "osta" | "osti" | "oste" | "ose") {
             return false;
         }
-        if let Some(o) = by_stem(&lw).or_else(|| OPEN_LEFT.find(c, sp, base)) {
+        // petrolio, gasolio, rosolio
+        if tail == "olio" {
+            return true;
+        }
+        // fermano, controllano: the vowel of ferma, controlla
+        if let Some(o) = by_stem(&lw).or_else(|| lw.strip_suffix("no").and_then(by_stem)).or_else(|| self.printed.get(lw.as_str()).filter(|_| !crate::endings::off()).and_then(|x| x.1.then_some(true))).or_else(|| OPEN_LEFT.find(c, sp, base)) {
             return o;
         }
         // the stressed vowel sits inside a stem of fixed quality (gioc-ano, chied-erlo, scegli-erne)
@@ -2104,7 +2142,7 @@ const VOICED_ZZ_WORDS_DEV: &[&str] = &["orezza"];
 /// More of [`VOICED_Z_IN`].
 const VOICED_Z_IN_DEV: &[&str] = &["tiazid", "benzil", "benzoe", "balzac", "rinzel"];
 /// More of [`LOAN`].
-const LOAN_DEV: &[(&str, &str)] = &[("equipe", "ekˈip"), ("boxe", "bɔks"), ("forfait", "forfˈɛ")];
+const LOAN_DEV: &[(&str, &str)] = &[("museum", "mʊzˈɛʊm"), ("videoclip", "videoklˈip"), ("videogame", "videoɡˈeim"), ("peugeot", "peʒˈɔ"), ("equipe", "ekˈip"), ("boxe", "bɔks"), ("forfait", "forfˈɛ")];
 /// More first parts with an open vowel ([`open_first_part`]).
 const OPEN_PARTS_DEV: &[&str] = &["cEntro", "psEudo", "Onnipot", "nOrda", "nOrdc", "nOrdo", "nOrdi", "nOrde", "tErrafer", "nOvemil", "sEimil"];
 /// sci- with a vowel i.
@@ -2112,19 +2150,19 @@ const SCI_DEV: &[&str] = &["scialpin"];
 /// n before m is m, as DiPI has it in Gianmaria.
 const INM_DEV: &[&str] = &["inm"];
 /// More of [`WORD_OPEN`].
-const WORD_OPEN_DEV: &str = " ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto idiolett obtett acatalett idrogett ";
+const WORD_OPEN_DEV: &str = " segu consegu insegu prosegu persegu esegu ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto idiolett obtett acatalett idrogett ";
 /// More of [`WORD_CLOSED`].
-const WORD_CLOSED_DEV: &str = " spolet pancreas intrinsec mediceo sermonet magellan televide chicchessi capofil sillog romit diod catod rosci anod lorica fobi ";
+const WORD_CLOSED_DEV: &str = " spolet pancreas mediceo sermonet magellan televide chicchessi capofil sillog romit diod catod rosci anod lorica fobi ";
 // ==== end of the dev-only block ====
 
 /// Words without their last vowel whose stressed e / o is open (petto, perla, brevi) ...
-const WORD_OPEN: &str = " apoll vortic arizon imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem reclut pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli bora postum tols introit fantozz panace celeberrim erice bretone atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel porn specchi rispecchi ripos brev pett verst spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
+const WORD_OPEN: &str = " offr soffr controll spieg pistoi troi elenc spos regol croll helen annoi preg apoll vortic arizon imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem reclut pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli bora postum tols introit fantozz panace celeberrim erice bretone atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel porn specchi rispecchi ripos brev pett verst spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
     veement protett segg perl parentes eg regg prefett cross sever sett protegg flor assett auror mol diabet tubercolos gett bon mor cess indirett mezz con fet cet cos os alfabet erett insett crater long prest esplor torci sonor esplos \
     compress centr pent fosfor mors intellett addom gasoli rigett affett rifless spor gor dimor chimer gorgonzol svev moquett magnet apoteos patron press strateg sedan simbios emisfer merl trombos esul congru abnorm parapett necros por \
     cosc gest contest test vers manifest arrest success concess elett corrett perfett corsic millenn minorenn onest protest laborator territor elisabett terr ent dipend tend comprend pretend ripet invest rivest espress mer dorm norm colleg \
-    sorrett spol azer etern longev pos ebet stagnol fon remor fodero chios poli pecch sest spett aspett rispett effett sospett oggett soggett progett conc ";
+    sorrett spol azer etern longev pos ebet stagnol fon remor fodero chios poli pecch sest spett aspett rispett effett sospett oggett soggett progett ";
 /// ... or closed (solo, nipote, pesce).
-const WORD_CLOSED: &str = " ravenn bollett manfred aven gaet goffred casett verg tancred riconferm darsen schegg cest camerleng puledr endoven cotenn vec nevic freghi cartapest pianterren semicerchi ferragost conc popp acquedott dirott cocomer insort balord contagocc mozz rov disott gorg torv scolt fog autobott sozz elettrodott aspirapolver spess pagnott cenci battezz ribattezz paret dimentic domenic corrott tradott condott noc preser alfred tett vett fosser fossim arezz votan preved prevedon medesim commess terren cresc cipoll malapen venner tenner divenn divenner tifos dimostr temon aumentan candel lord scelt ascolt vetr colonn fett gomm besti inter dispost aument ador tocc ritorn torn fedel rott ferm conferm decret forn compromess ammess trasmess sintoni introdott interrott francoboll monet fattori \
+const WORD_CLOSED: &str = " selv afferm colleg stelvi neg assol mel tortor piacer poter cognom soprannom vol parer disordin biciclett cassett virgolett tavolett unesc rodolf adolf rugger puglies prescelt pols infedel gonfi michel accors allegr stelv fermat colm sper ner ravenn bollett manfred aven gaet goffred casett verg tancred riconferm darsen schegg cest camerleng puledr endoven cotenn vec nevic freghi cartapest pianterren semicerchi ferragost conc popp acquedott dirott cocomer insort balord contagocc mozz rov disott gorg torv scolt fog autobott sozz elettrodott aspirapolver spess cenci battezz ribattezz paret dimentic domenic corrott tradott condott noc preser alfred tett vett fosser fossim arezz votan preved prevedon medesim commess terren cresc cipoll malapen venner tenner divenn divenner tifos dimostr temon aumentan candel lord scelt ascolt vetr colonn fett gomm besti inter dispost aument ador tocc ritorn torn fedel rott ferm conferm decret forn compromess ammess trasmess sintoni introdott interrott francoboll monet fattori \
     ghiott gozz mosci lesc fec sol nipot scherz sen pesc ross debol cort mostr credit cerchi vel tel seren cristianesim pel cod ven scem set gocc gocci scop penn sem tonn cer boll maddalen incroci toss doppi vot midoll capell sord gomit \
     costor balen felp soffi pest maremm somm sgomber sepolt rover bocc malafed comet sbocc per fermezz greggi folt pozz most attrezz schern ribrezz singhiozz rozz scol losc cedr ritocc cov ragnatel sovr feltr torbid cetr tremor fosc vezz \
     pec pom balen sord cec polver dodic sedic tredic vedov ";

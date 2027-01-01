@@ -4,7 +4,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_words import is_test
 VL = "aeiouàèéìòóùíú"
 suf = {}
-for line in open('it_suffix2.tsv'):
+for line in open('it_suffix.tsv'):
     s, st = line.rstrip('\n').split('\t')
     suf[s] = int(st)
 def pred(w):

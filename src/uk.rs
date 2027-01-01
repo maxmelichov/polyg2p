@@ -277,7 +277,19 @@ fn table_stress(lw: &str, nv: usize) -> Option<usize> {
             return Some(st);
         }
     }
-    hand().or_else(|| get(&r.hrinchenko))
+    hand().or_else(|| fixed_stem(&r.hand, lw, nv)).or_else(|| get(&r.hrinchenko))
+}
+
+/// Case endings after a stem marked `*` in the hand-written table.
+const CASES: &[&str] = &[
+    "", "а", "я", "о", "е", "є", "у", "ю", "и", "і", "ї", "ь", "ом", "ем", "єм", "ою", "ею", "єю", "ові", "еві", "єві", "ам", "ям", "ами", "ями", "ах", "ях", "ів", "їв", "ей", "ий",
+    "ій", "ого", "ому", "им", "ім", "их", "іх", "ими", "іми", "ої",
+];
+
+/// Nouns and adjectives with the stress on one syllable of the stem in every case: `парламент*` 1 is парла́мент, парла́ментами. The number is the
+/// vowel counted from the start of the word, 0 the first.
+fn fixed_stem(hand: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize> {
+    CASES.iter().filter_map(|e| lw.strip_suffix(e)).filter_map(|stem| hand.get(&format!("{stem}*"))).map(|&k| k as usize).find(|&k| k < nv).map(|k| nv - 1 - k)
 }
 
 /// Stress as vowel index from the end for a word with `nv` vowel letters.
@@ -319,7 +331,7 @@ fn stem_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize
     if n < 5 {
         return None;
     }
-    for k in (4..=8.min(n - 1)).rev() {
+    for k in (4..=12.min(n - 1)).rev() {
         if let Some(&st) = table.get(&lw[..idx[k]]) {
             if (st as usize) < nv {
                 return Some(nv - 1 - st as usize);
@@ -332,7 +344,7 @@ fn stem_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize
 fn suffix_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize> {
     let idx: Vec<usize> = lw.char_indices().map(|(b, _)| b).collect();
     let n = idx.len();
-    for k in (1..=9).rev() {
+    for k in (1..=12).rev() {
         if n > k {
             if let Some(&st) = table.get(&lw[idx[n - k]..]) {
                 if (st as usize) < nv {

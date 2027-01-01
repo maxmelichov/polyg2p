@@ -26,6 +26,14 @@ impl Endings {
     }
 }
 
+/// Is `tools/open_left.py` asking what the rules say without the tables?
+pub(crate) fn off() -> bool {
+    #[cfg(test)]
+    return tests::off();
+    #[cfg(not(test))]
+    false
+}
+
 /// The quality `open` that the rules gave the vowel at `at`: passed on as it is, and noted for `tools/open_left.py` in the test build.
 pub(crate) fn said(_at: usize, open: bool) -> bool {
     #[cfg(test)]
@@ -42,6 +50,10 @@ mod tests {
         static WITHOUT: Cell<bool> = const { Cell::new(false) };
         static ASKED: Cell<bool> = const { Cell::new(false) };
         static NOTED: RefCell<Option<(usize, bool)>> = const { RefCell::new(None) };
+    }
+
+    pub(super) fn off() -> bool {
+        WITHOUT.get()
     }
 
     /// Are the tables switched off? Remembers that the word came as far as the table.

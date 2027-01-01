@@ -105,7 +105,7 @@ that state.
 
 Now the tools leave the test words out, and
 
-    uv run tools/count_tables.py --check --left --kaikki-uk FILE
+    uv run tools/count_tables.py --check --left --petrocchi DIR --kaikki-uk FILE --hrinchenko-uk FILE
 
 builds every table again without them and fails if a shipped table differs.
 
@@ -127,6 +127,33 @@ frequency):
 Ukrainian loses most: its table counted the other forms of the same word.
 The words here are those the program does not list by hand; the figures by
 frequency rest on few common words.
+
+### Counts from other dictionaries
+
+Leaving the test words out took frequent words with it, whose place in the
+counts nothing filled. Since 2027-01-01 the Italian stress table also counts
+the printed accents of Petrocchi's dictionary (1887-1891, public domain;
+`tools/it_petrocchi.py`, `tools/it_stress_table.py`), and the two Ukrainian
+tables also count the forms of Hrinchenko's (1907-1909, public domain) that
+Wiktionary lacks, look at endings and starts of up to 12 letters instead of 9
+and 8, and take two words for evidence. Right stress among the 30,000 most
+frequent words, test words left out:
+
+| table | reference | words in the counts, before -> now | held out, families apart, before -> now |
+|---|---|---|---|
+| Italian stress | IFD lexicon (check only) | 97.5 -> 98.1 | **97.2 -> 97.8** |
+| Ukrainian stress | Wiktionary, 19,524 words | 91.1 -> 95.2 | **74.9 -> 76.8** |
+
+`it_petrocchi.tsv` lists the words whose printed accent the rules and the
+tables miss. Petrocchi's open and closed vowels and, for Portuguese,
+Figueiredo's were tried as counts too and made held-out words worse, so these
+tables still come from WikiPron alone.
+
+The stress is not seen by `tools/eval_acc.py`, which removes the marks.
+`tools/reading_changes.py` compares two builds with the stress, on the most
+frequent words; run it after every change of a table:
+
+    uv run tools/reading_changes.py uk OLD_G2P NEW_G2P --ref REFERENCE.tsv --max-worse 0
 
 The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
 at Wiktionary's pairs of Malay spellings. How a single word is spelled is a

@@ -171,3 +171,8 @@ WikiPron, development words (46,273; errors were read on these words, no locked 
 |---|---|---|
 | before | 94.7% | 99.4% |
 | now | 95.7% | 99.4% |
+
+## Open and closed vowels by family (2027-01-01)
+
+Inflected forms keep the vowel their class has: *-eram -esse -ermos* of verbs in *-er* closed, *tivemos, quiser, fizermos* open, *-teve* closed, *-eça* of *-ecer* closed, the third person plural
+with the vowel of the singular (*carregam*), plurals with that of the singular (*medos*), *-osos -osa* open.
