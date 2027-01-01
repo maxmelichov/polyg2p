@@ -188,7 +188,7 @@ pub struct Hist {
 
 /// A doubled aspirate loses the aspiration of its first half (`ʈʰʈʰ` -> `ʈʈʰ`, अठ्ठाइस).
 pub fn doubled_aspirates(s: &str) -> String {
-    let cs: Vec<char> = s.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&s);
     let first_half = |i: usize| i > 0 && cs[i] == 'ʰ' && cs.get(i + 1) == Some(&cs[i - 1]) && cs.get(i + 2) == Some(&'ʰ');
     (0..cs.len()).filter(|&i| !first_half(i)).map(|i| cs[i]).collect()
 }
@@ -197,7 +197,7 @@ pub fn is_vowel(c: char) -> bool {
     matches!(c, 'a' | 'e' | 'i' | 'o' | 'u' | 'ɐ' | 'ə' | 'ʌ' | 'æ' | 'ɨ' | 'ɔ' | 'ɛ' | 'ɪ' | 'ʊ' | 'ɑ' | 'ɯ' | 'y' | 'ø' | 'œ' | 'ɤ' | 'ʉ' | 'ɵ')
 }
 
-/// `char::is_alphabetic` without the table look-up for the letters of IPA (all of U+00C0 to U+02C1 but × and ÷).
+/// `crate::chars::letter` without the table look-up for the letters of IPA (all of U+00C0 to U+02C1 but × and ÷).
 fn is_letter(c: char) -> bool {
     matches!(c, 'a'..='z' | '\u{c0}'..='\u{d6}' | '\u{d8}'..='\u{f6}' | '\u{f8}'..='\u{2c1}') || c.is_alphabetic()
 }

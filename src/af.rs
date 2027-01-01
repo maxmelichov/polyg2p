@@ -272,13 +272,13 @@ fn reader() -> &'static Reader {
 }
 
 pub fn word(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     if w == "'n" || w == "’n" {
         return "ə".into();
     }
-    let c: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+    let c: String = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
     // th- is t (Theo, Themba)
     if let Some(b) = c.strip_prefix("th").filter(|b| b.starts_with(|x| !cons(x))) {
         return word(&format!("t{b}"));
@@ -386,7 +386,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
         return Some(1);
     }
     // -ie of diminutives (koppie, dorpie) and the endings -e -em -en -er -el -es are weak
-    let letters: Vec<char> = w.chars().collect();
+    let letters: Vec<char> = crate::chars::vec(&w);
     if now == 1 && n == 2 {
         let small = matches!(letters[..], [.., a, b, 'i', 'e'] if cons(a) && cons(b)) && !w.ends_with("sie") && !w.ends_with("trie");
         if small || weak(1) && w.ends_with(['e', 'm', 'n', 'r', 'l', 's']) && !["be", "ge", "ver"].iter().any(|x| w.starts_with(x)) {
@@ -399,7 +399,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
 /// Voice of b, d before a voiceless consonant, also at the seam of a compound: aandklok ɑːntklɔk, veldfliek fɛltflik,
 /// subsidie sœpsidi.
 fn voiceless(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let mut out = String::with_capacity(p.len());
     for (i, &ch) in c.iter().enumerate() {
         let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
@@ -543,13 +543,13 @@ fn nuclei(c: &[char]) -> Vec<usize> {
 
 /// The letter rules, for an installation without the data files.
 fn rules(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     if w == "'n" || w == "’n" {
         return "ə".into();
     }
-    let lw: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let lw: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if lw.is_empty() {
         return String::new();
     }
@@ -563,7 +563,7 @@ fn rules(w: &str) -> String {
         // on- + ge- (ongelukkig, ongeveer, ongewoon): both unstressed, the stem carries the stress
         for (p, ph, k) in [("onge", "ɔnxə", 4usize), ("ver", "fər", 3), ("ont", "ɔnt", 3), ("her", "hər", 3), ("be", "bə", 2), ("ge", "xə", 2)] {
             if ws.starts_with(p) && ws.chars().count() >= k + 2 && ws.chars().skip(k).any(|c| "aeiouyêôëï".contains(c)) {
-                let chars: Vec<char> = ws.chars().collect();
+                let chars: Vec<char> = crate::chars::vec(&ws);
                 // what follows the prefix must start like a syllable: a vowel-initial rest is not a prefix case,
                 // the consonants before the first vowel must form a legal onset (begrip, bedrog, beskou; not berg)
                 let rest: Vec<char> = chars[k..].to_vec();

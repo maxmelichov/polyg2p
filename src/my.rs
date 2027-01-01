@@ -794,7 +794,7 @@ pub fn prenormalize(text: &str) -> String {
         let letter = matches!(c as u32, 0x1000..=0x103F | 0x104C..=0x109F | 0xAA60..=0xAA7F | 0xA9E0..=0xA9FE) && !matches!(c, '\u{1090}'..='\u{1099}');
         if letter {
             // a sign that stands for a word is no ending of a Latin word before it (Google၏)
-            if run.is_empty() && matches!(c, '\u{104C}'..='\u{104F}') && i > 0 && chars[i - 1].is_alphabetic() {
+            if run.is_empty() && matches!(c, '\u{104C}'..='\u{104F}') && i > 0 && crate::chars::letter(chars[i - 1]) {
                 out.push(' ');
             }
             run.push(c);
@@ -828,7 +828,7 @@ pub fn prenormalize(text: &str) -> String {
 /// Burmese does not have is read both ways, and the reading with more listed words is taken. The signs: a virama that
 /// closes a syllable, ေ or the medial ra typed before its consonant, and the code points of the ligatures.
 fn is_zawgyi(text: &str) -> bool {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let odd = cs.iter().enumerate().any(|(i, &c)| {
         let after_letter = i > 0 && (is_cons(cs[i - 1]) || matches!(cs[i - 1], '\u{103B}'..='\u{103E}'));
         match c {
@@ -847,7 +847,7 @@ fn is_zawgyi(text: &str) -> bool {
     let listed = |t: &str| -> usize {
         let mut n = 0;
         for run in t.split(|c: char| !matches!(c as u32, 0x1000..=0x109F)).filter(|r| !r.is_empty()) {
-            let cs: Vec<char> = run.chars().collect();
+            let cs: Vec<char> = crate::chars::vec(&run);
             let mut o = String::new();
             segment(&cs, &mut o);
             n += o.split([' ', '-']).filter(|w| w.chars().count() > 1 && (words().contains(w) || particles().contains(w))).map(|w| w.chars().count()).sum::<usize>();
@@ -897,7 +897,7 @@ fn from_zawgyi(text: &str) -> String {
     };
     let mut out = String::with_capacity(text.len());
     let mut cur = Cl { base: None, kinzi: false, stack: None, marks: vec![] };
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     for &c in &cs {
         // (letter, stacked letter, marks)
         let (b, st, m): (Option<char>, Option<char>, &str) = match c {
@@ -991,7 +991,7 @@ fn from_zawgyi(text: &str) -> String {
     }
     flush(&mut cur, &mut out);
     // the digit zero is typed for the letter wa next to letters
-    let cs: Vec<char> = out.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&out);
     let burmese = |c: Option<&char>| c.is_some_and(|&c| matches!(c as u32, 0x1000..=0x103F));
     cs.iter().enumerate().map(|(i, &c)| if c == '\u{1040}' && (burmese(cs.get(i + 1)) || i > 0 && burmese(cs.get(i - 1))) { 'ဝ' } else { c }).collect()
 }

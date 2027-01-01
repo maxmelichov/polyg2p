@@ -143,10 +143,10 @@ pub fn open_quotes(text: &str) -> Option<String> {
         return None;
     }
     const CLITIC: [&str; 12] = ["em", "n", "s", "d", "m", "re", "ve", "ll", "t", "im", "er", "un"];
-    let mut c: Vec<char> = text.chars().collect();
+    let mut c: Vec<char> = crate::chars::vec(&text);
     let mut changed = false;
     for i in 0..c.len() {
-        if !matches!(c[i], '\'' | '’') || i > 0 && c[i - 1].is_alphanumeric() {
+        if !matches!(c[i], '\'' | '’') || i > 0 && crate::chars::letter_or_number(c[i - 1]) {
             continue;
         }
         let w: String = c[i + 1..].iter().take(3).take_while(|x| x.is_alphabetic()).collect::<String>().to_lowercase();
@@ -296,9 +296,9 @@ pub fn rewrite(text: &str, day_first: bool, known: &dyn Fn(&str) -> bool) -> Opt
     if !worth_a_look(text) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let shouting = !c.iter().any(|x| x.is_lowercase());
-    let headline = shouting && text.split_whitespace().filter(|w| w.len() > 1 && w.starts_with(char::is_alphabetic)).count() >= 4;
+    let headline = shouting && text.split_whitespace().filter(|w| w.len() > 1 && w.starts_with(crate::chars::letter)).count() >= 4;
     let s = Scan { c: Cursor(&c), day_first, shouting, headline, known, run: Default::default(), millions: Default::default(), length: Default::default() };
     let n = s.c.len();
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() * 2), 0usize, false);
@@ -317,10 +317,10 @@ pub fn rewrite(text: &str, day_first: bool, known: &dyn Fn(&str) -> bool) -> Opt
             continue;
         }
         // copy up to the next place where a form can start
-        let word = s.c[i].is_alphanumeric();
+        let word = crate::chars::letter_or_number(s.c[i]);
         out.push(s.c[i]);
         i += 1;
-        while word && i < n && s.c[i].is_alphanumeric() && !matches!(s.c[i], '²' | '³') {
+        while word && i < n && crate::chars::letter_or_number(s.c[i]) && !matches!(s.c[i], '²' | '³') {
             out.push(s.c[i]);
             i += 1;
         }
@@ -366,7 +366,7 @@ impl Scan<'_> {
 
     /// `i` starts a word (nothing alphanumeric is glued before it).
     fn free(&self, i: usize) -> bool {
-        i == 0 || !self.c[i - 1].is_alphanumeric()
+        i == 0 || !crate::chars::letter_or_number(self.c[i - 1])
     }
 
     fn alpha(&self, i: usize) -> usize {
@@ -393,7 +393,7 @@ impl Scan<'_> {
             k -= 1;
         }
         let e = k;
-        while k > 0 && (self.c[k - 1].is_alphanumeric() || self.c[k - 1] == '\'') {
+        while k > 0 && (crate::chars::letter_or_number(self.c[k - 1]) || self.c[k - 1] == '\'') {
             k -= 1;
         }
         self.str(k, e).to_lowercase()
@@ -406,7 +406,7 @@ impl Scan<'_> {
             k -= 1;
         }
         let e = k;
-        while k > 0 && self.c[k - 1].is_alphanumeric() {
+        while k > 0 && crate::chars::letter_or_number(self.c[k - 1]) {
             k -= 1;
         }
         (self.str(k, e), k)
@@ -421,7 +421,7 @@ impl Scan<'_> {
         let w = self.str(i, e);
         let lw = w.to_lowercase();
         let cap = self.c[i].is_uppercase();
-        if let Some(m) = MONTHS.iter().position(|m| m.to_lowercase() == lw) {
+        if let Some(m) = MONTHS.iter().position(|m| m.eq_ignore_ascii_case(&lw)) {
             // may and march are words too
             return (cap || !matches!(m, 2 | 4)).then_some((m + 1, e));
         }
@@ -1153,7 +1153,7 @@ impl Scan<'_> {
             _ => return None,
         };
         let e = self.alpha(i + 2);
-        if self.ch(i + 1) != ' ' || i > 0 && self.c[i - 1].is_alphanumeric() || !TWO.contains(&self.str(i + 2, e).as_str()) {
+        if self.ch(i + 1) != ' ' || i > 0 && crate::chars::letter_or_number(self.c[i - 1]) || !TWO.contains(&self.str(i + 2, e).as_str()) {
             return None;
         }
         let v = self.c.run(e + 1);
@@ -1461,7 +1461,7 @@ impl Scan<'_> {
 
     fn hash(&self, i: usize) -> Option<(String, usize)> {
         // C#, F#
-        if i > 0 && matches!(self.c[i - 1], 'A'..='G') && (i == 1 || !self.c[i - 2].is_alphanumeric()) && self.stop(i + 1) {
+        if i > 0 && matches!(self.c[i - 1], 'A'..='G') && (i == 1 || !crate::chars::letter_or_number(self.c[i - 2])) && self.stop(i + 1) {
             return Some((" sharp".into(), i + 1));
         }
         if !self.free(i) {
@@ -1523,7 +1523,7 @@ impl Scan<'_> {
 
     /// `TravelTips`, `30DayFitness`, `TechConf2023`, `john_doe`: the words of a joined name. `by_digit`: digits one by one.
     fn pieces(&self, s: &str, by_digit: bool) -> String {
-        let c: Vec<char> = s.chars().collect();
+        let c: Vec<char> = crate::chars::vec(&s);
         if c.len() >= 4 && c.iter().all(|x| x.is_ascii_alphabetic()) && (self.known)(&s.to_lowercase()) {
             return s.to_lowercase();
         }
@@ -1566,7 +1566,7 @@ impl Scan<'_> {
                 '$' | '€' | '£' | '¥' => true,
                 'm' if i > 0 && c[i - 1].is_ascii_digit() && self.ch(i + 1) == ' ' => COUNTED_IN_MILLIONS.contains(&self.str(i + 2, self.alpha(i + 2)).as_str()),
                 'M' | 'b' if i > 0 && c[i - 1].is_ascii_digit() => matches!(self.str(i, self.alpha(i)).as_str(), "M" | "bn"),
-                x if x.is_alphabetic() && (i == 0 || !c[i - 1].is_alphanumeric()) && BUSINESS.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()) => true,
+                x if x.is_alphabetic() && (i == 0 || !crate::chars::letter_or_number(c[i - 1])) && BUSINESS.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()) => true,
                 'm' | 'b' if i > 0 && c[i - 1] == ' ' => matches!(self.str(i, self.alpha(i)).as_str(), "million" | "millions" | "billion" | "billions"),
                 _ => false,
             });
@@ -1579,7 +1579,7 @@ impl Scan<'_> {
     fn length(&self) -> bool {
         self.length.get().unwrap_or_else(|| {
             let c = &self.c;
-            let found = (0..c.len()).any(|i| c[i].is_alphabetic() && (i == 0 || !c[i - 1].is_alphanumeric()) && LENGTH.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()));
+            let found = (0..c.len()).any(|i| crate::chars::letter(c[i]) && (i == 0 || !crate::chars::letter_or_number(c[i - 1])) && LENGTH.contains(&self.str(i, self.alpha(i)).to_lowercase().as_str()));
             self.length.set(Some(found));
             found
         })
@@ -1622,7 +1622,7 @@ impl Scan<'_> {
         }
         // read the run from left to right: names by `pieces`, marks by name
         let mut v: Vec<String> = Vec::new();
-        let b: Vec<char> = s.chars().collect();
+        let b: Vec<char> = crate::chars::vec(&s);
         let host_from = scheme.map_or(0, |k| k + 3);
         let mut k = 0;
         while k < b.len() {
@@ -1671,7 +1671,7 @@ impl Scan<'_> {
     fn at_letter(&self, i: usize) -> Option<(String, usize)> {
         let e = self.alpha(i);
         // a letter-initial form glued to a number or an accented letter is left alone
-        if i > 0 && matches!(self.c[i - 1], '.' | '@' | '\'' | '’') && i > 1 && self.c[i - 2].is_alphanumeric() {
+        if i > 0 && matches!(self.c[i - 1], '.' | '@' | '\'' | '’') && i > 1 && crate::chars::letter_or_number(self.c[i - 2]) {
             return None;
         }
         let nxt = self.ch(e);

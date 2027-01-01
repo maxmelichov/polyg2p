@@ -554,7 +554,7 @@ static ABBR: std::sync::OnceLock<Vec<(Vec<char>, String)>> = std::sync::OnceLock
 /// inside the Ethiopic blocks is dropped without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
     // Ethiopic numerals (፭, ፳፻፱) become the digits they stand for, read by [`cardinal`]
-    let src: Vec<char> = text.chars().collect();
+    let src: Vec<char> = crate::chars::vec(&text);
     let mut num = String::with_capacity(text.len());
     let mut i = 0;
     while i < src.len() {
@@ -569,7 +569,7 @@ pub fn marks(text: &str) -> String {
     }
     // dots that group thousands: two or more (1.250.000), or one before 000 (5.000); 3.141 stays a decimal
     let num = dot_thousands(&num);
-    let kept: String = num.chars().filter(|&c| c.is_alphabetic() || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
+    let kept: String = num.chars().filter(|&c| crate::chars::letter(c) || !matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E)).collect();
     am::marks_abbr(&kept, ABBR.get_or_init(|| am::parse_abbr(include_str!("ti_abbr.tsv")))).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
 }
 
@@ -577,7 +577,7 @@ pub fn marks(text: &str) -> String {
 /// thousands separator the comma (CLDR `ti`), so a single dot before three digits is a decimal point (`3.141`,
 /// `1.609`) unless those digits are `000`; two or more dots before groups of three can only be thousands.
 fn dot_thousands(t: &str) -> String {
-    let cs: Vec<char> = t.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&t);
     let mut out = String::with_capacity(t.len());
     let mut i = 0;
     while i < cs.len() {
@@ -613,7 +613,7 @@ const SCALES: [&str; 4] = ["", "ሽሕ", "ሚልዮን", "ቢልዮን"];
 /// A number word with the coordinating suffix `-ን` (*and*): `ሓደ` `ሓደን`; a final third-order syllable gives up
 /// its vowel (`ሚእቲ` `ሚእትን`).
 fn and(w: &str) -> String {
-    let mut cs: Vec<char> = w.chars().collect();
+    let mut cs: Vec<char> = crate::chars::vec(&w);
     if let Some(&l) = cs.last() {
         let u = l as u32;
         if (0x1200..=0x135A).contains(&u) && (u - 0x1200) % 8 == 2 {

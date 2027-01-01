@@ -112,7 +112,7 @@ const HIGH: &str = "˥";
 /// Resolve addak (`ੱ`) and tippi (`ੰ`) into forms the shared decoder knows: the consonant after an addak is written
 /// twice (`C` + virama + `C`), and so is a nasal after a tippi; tippi elsewhere becomes a nasal or bindi.
 fn prep(w: &str) -> String {
-    let cs: Vec<char> = w.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&w);
     let mut out = String::new();
     let mut i = 0;
     while i < cs.len() {

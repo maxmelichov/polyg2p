@@ -19,6 +19,7 @@
 //! A monosyllabic preposition and the following word form one stress unit (`join`).
 
 use crate::Out;
+use crate::memo::{inside, listed};
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "celá";
@@ -114,28 +115,6 @@ fn is_vowel_letter(c: char) -> bool {
     matches!(c, 'a' | 'á' | 'ä' | 'e' | 'é' | 'i' | 'í' | 'o' | 'ó' | 'ô' | 'u' | 'ú' | 'y' | 'ý' | 'ö' | 'ő' | 'ü' | 'ű')
 }
 
-fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
-    // `^` and `$` in a stem anchor it to the start / end of the word
-    // a word glued to its preposition (`v|tejto`) starts after the `|`
-    let w: String = std::iter::once('^').chain(c.iter().map(|&x| if x == '|' { '^' } else { x })).chain(std::iter::once('$')).collect();
-    let i = i + 1;
-    for st in stems {
-        let n = st.chars().count();
-        let mut from = 0;
-        while let Some(p) = w[from..].find(st) {
-            let start = w[..from + p].chars().count();
-            if start <= i && i < start + n {
-                return true;
-            }
-            from += p + st.len().max(1);
-            if from >= w.len() {
-                break;
-            }
-        }
-    }
-    false
-}
-
 /// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
 /// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
 const HARD_WORDS: &[&str] = &[
@@ -174,7 +153,7 @@ fn loan(w: &[char]) -> bool {
     if s.starts_with("podnik") || s.starts_with("dievčen") {
         return false;
     }
-    if LOAN.iter().any(|m| anchored.contains(m)) || (anchored.contains("ektor") && !anchored.contains("iektor")) {
+    if inside!(&anchored, LOAN).next().is_some() || (anchored.contains("ektor") && !anchored.contains("iektor")) {
         return true;
     }
     if n >= 3 && w[0] == 'd' && w[1] == 'i' && !is_vowel_letter(w[2]) && w[2] != 'v' {
@@ -256,13 +235,19 @@ fn v_after_joint(c: &[char], i: usize) -> bool {
 /// d t n l before a front vowel: soft in native words. The negative prefix `ne-` stays soft in a loan
 /// (`neinteligentný`).
 fn soft_here(c: &[char], i: usize) -> bool {
-    if !matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) || covered(c, i, HARD_WORDS) {
+    if !matches!(c.get(i + 1), Some('i' | 'í' | 'e' | 'ä')) {
+        return false;
+    }
+    // `^` and `$` in a stem are the start and the end of the word; a word glued to its preposition (`v|tejto`) starts after the `|`
+    let all: String = std::iter::once('^').chain(c.iter().map(|&x| if x == '|' { '^' } else { x })).chain(['$']).collect();
+    let here = 1 + c[..i].iter().map(|x| x.len_utf8()).sum::<usize>();
+    if inside!(&all, HARD_WORDS).any(|(p, s)| p <= here && here < p + s.len()) {
         return false;
     }
     let a = c[..i].iter().rposition(|&x| x == '|').map_or(0, |p| p + 1);
     let w = part(c, i);
     let j = i - a;
-    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !loan_ne(w) && !covered(w, 0, &["^nerv", "^negat", "^negác"]) {
+    if j == 0 && c[i] == 'n' && c.get(i + 1) == Some(&'e') && !loan_ne(w) && !["nerv", "negat", "negác"].iter().any(|s| all[here..].starts_with(s)) {
         return true;
     }
     // the plural ending -i of persons is native and soft in loans too: študenti, turisti, partizáni (not martini, bikini)
@@ -295,7 +280,7 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
@@ -305,7 +290,7 @@ pub fn word(w: &str) -> String {
     if let Some(r) = crate::loans::respell("sk", &lw) {
         return hard(&word(&r));
     }
-    render(&segments(&c), !UNSTRESSED.contains(&lw.as_str()))
+    render(&segments(&c), !listed!(&lw, UNSTRESSED))
 }
 
 /// d t n l stay hard in the words of `loans`.
@@ -315,7 +300,7 @@ fn hard(ph: &str) -> String {
 
 /// Letters of two words glued with a `|` boundary (blocks palatalisation, syllabic and glide rules).
 fn glued(a: &str, b: &str) -> String {
-    let c: Vec<char> = format!("{a}|{b}").chars().filter(|c| c.is_alphabetic() || *c == '|').collect();
+    let c: Vec<char> = format!("{a}|{b}").chars().filter(|c| crate::chars::letter(*c) || *c == '|').collect();
     render(&segments(&c), true)
 }
 
@@ -662,7 +647,7 @@ pub fn join(outs: &mut [Out]) {
             continue;
         }
         // od D1, na A4: the letter keeps its name
-        if cur.src.chars().any(|c| !c.is_alphabetic()) || cur.cap && cur.src.chars().count() == 1 && number {
+        if cur.src.chars().any(|c| !crate::chars::letter(c)) || cur.cap && cur.src.chars().count() == 1 && number {
             continue;
         }
         // keep the next word's own stress when the preposition has no vowel; otherwise one unit
@@ -786,6 +771,13 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    inside(LOAN),
+    inside(HARD_WORDS),
+    listed(UNSTRESSED),
+);
 
 #[cfg(test)]
 mod tests {

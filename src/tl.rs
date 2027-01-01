@@ -82,7 +82,7 @@ fn vowels(s: &str) -> usize {
 
 /// The spelling the table uses: ay/aw before a consonant are ai/au (`kaybigan`, `kaibigan`).
 fn table_key(w: &str) -> String {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     (0..c.len())
         .map(|i| match c[i] {
             'y' | 'w' if i > 0 && c[i - 1] == 'a' && c.get(i + 1).is_some_and(|n| n.is_alphabetic() && !"aeiou".contains(*n)) => {
@@ -243,7 +243,7 @@ fn guess(w: &str) -> Class {
     if w.ends_with('r') {
         return (usize::from(w.ends_with("er")), false);
     }
-    let m: Vec<char> = mid.chars().collect();
+    let m: Vec<char> = crate::chars::vec(&mid);
     if m.len() >= 2 {
         // a closed penult is never stressed in native words (Bloomfield 1917, sec. 39)
         if !open_end {
@@ -419,7 +419,7 @@ fn phones(s: &[char]) -> Vec<(&'static str, bool)> {
 
 /// Foreign spellings of names, in the letters of the language: Enrique enrike, Ricky riki, Moll mol, Vanessa vanesa, Judith judit.
 fn respell(lw: &str) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let at = |k: usize| c.get(k).copied().unwrap_or(' ');
     let vowel = |x: char| is_vowel(x);
     let mut out = String::with_capacity(lw.len());
@@ -468,7 +468,7 @@ pub fn word(lw: &str) -> String {
         return word(r);
     }
     // the runs of letters between hyphens and apostrophes
-    let runs: Vec<Vec<char>> = lw.split(['-', '\'', '’']).map(|r| r.chars().filter(|c| c.is_alphabetic()).collect::<Vec<_>>()).filter(|r| !r.is_empty()).collect();
+    let runs: Vec<Vec<char>> = lw.split(['-', '\'', '’']).map(|r| r.chars().filter(|c| crate::chars::letter(*c)).collect::<Vec<_>>()).filter(|r| !r.is_empty()).collect();
     let bare = |r: &[char]| r.iter().map(|&c| accent(c).0).collect::<String>();
     let mut out = String::new();
     let mut k = 0;
@@ -668,7 +668,7 @@ fn half_day(c: &[char]) -> Option<(usize, &'static str)> {
 
 /// Text pass: ordinals, regnal numbers, pesos, clock times, ages, the linker between a numeral and its noun, units, phone numbers, titles.
 pub fn prenormalize(text: &str) -> Option<String> {
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) && !text.contains("atbp") {
         return None;
     }

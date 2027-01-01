@@ -140,7 +140,7 @@ const EARLY_STRESS: &[(&str, usize)] = &[
 fn respell(w: &mut Vec<char>, root: &str, by: &str) {
     let (start, end) = (root.starts_with('^'), root.ends_with('$'));
     let r: Vec<char> = root.chars().filter(|c| !matches!(c, '^' | '$')).collect();
-    let by: Vec<char> = by.chars().collect();
+    let by: Vec<char> = crate::chars::vec(&by);
     if r.len() > w.len() {
         return;
     }
@@ -725,15 +725,15 @@ const WESTERN_TITLES: &[(&str, &str)] = &[("Պրն", "Պարոն"), ("պրն", "
 
 /// Western Armenian: units after a number and titles before a name written out, before the passes all languages share.
 pub(crate) fn western_text(text: &str) -> Option<String> {
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     let word = |i: usize| t.word(i).0;
     let dot = |i: usize| matches!(t.at(i), '.' | '\u{2024}');
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
-        let start = i == 0 || !c[i - 1].is_alphabetic();
-        let w = if start && c[i].is_alphabetic() { word(i) } else { String::new() };
+        let start = i == 0 || !crate::chars::letter(c[i - 1]);
+        let w = if start && crate::chars::letter(c[i]) { word(i) } else { String::new() };
         let n = w.chars().count();
         let mut b = i;
         while b > 0 && matches!(c[b - 1], ' ' | '\u{a0}') {

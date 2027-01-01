@@ -15,6 +15,8 @@
 //!
 //! Rules and words with no page named beside them rest on development words; the words added outside the dev-only block agree with the Aulete dictionary, used as a check only.
 
+use crate::memo::{listed, paired};
+use std::borrow::Cow;
 use crate::Out;
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -148,7 +150,7 @@ enum Stress {
 
 #[derive(Clone, Debug)]
 pub(crate) struct Seg {
-    pub(crate) ph: String,
+    pub(crate) ph: Cow<'static, str>,
     pub(crate) nucleus: bool,
     pub(crate) v: char,
     /// 0 none, 1 acute (open), 2 circumflex (closed), 3 tilde
@@ -167,8 +169,8 @@ pub(crate) struct Seg {
     pub(crate) len: usize,
 }
 
-pub(crate) fn cons(ph: &str) -> Seg {
-    Seg { ph: ph.to_string(), nucleus: false, v: '\0', acc: 0, glide: '\0', nasal: '\0', nasal_onset: false, nh: false, epen: false, pos: 0, len: 0 }
+pub(crate) fn cons(ph: &'static str) -> Seg {
+    Seg { ph: Cow::Borrowed(ph), nucleus: false, v: '\0', acc: 0, glide: '\0', nasal: '\0', nasal_onset: false, nh: false, epen: false, pos: 0, len: 0 }
 }
 
 pub(crate) fn is_v(c: char) -> bool {
@@ -327,10 +329,10 @@ fn by_family(lw: &str, c: &[char], pos: usize) -> Option<bool> {
 
 /// What the lists written by hand say of a word.
 fn lists(lw: &str) -> Option<bool> {
-    if OPEN.contains(&lw) || OPEN_DEV.contains(&lw) {
+    if listed!(lw, OPEN, OPEN_DEV) {
         Some(true)
     } else {
-        (CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw)).then_some(false)
+        listed!(lw, CLOSED, CLOSED_DEV).then_some(false)
     }
 }
 
@@ -340,10 +342,10 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     if is_european() && (matches!(lw, "comboio" | "comboios") || EUROPEAN_OPEN_DEV.contains(&lw)) {
         return true;
     }
-    if OPEN.contains(&lw) || OPEN_DEV.contains(&lw) || SAID_OPEN.contains(&lw) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
+    if listed!(lw, OPEN, OPEN_DEV, SAID_OPEN) || is_european() && matches!(lw, "fome" | "fomes" | "homem" | "homens") {
         return true;
     }
-    if CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw) || SAID_CLOSED.contains(&lw) {
+    if listed!(lw, CLOSED, CLOSED_DEV, SAID_CLOSED) {
         return false;
     }
     if let Some(open) = by_family(lw, c, pos) {
@@ -362,20 +364,20 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     }
     let t = open_table();
     let tail = &c[pos..];
-    let prev = if pos > 0 { c[pos - 1] } else { '#' };
-    let prev2: String = if pos > 1 { c[pos - 2..pos].iter().collect() } else { format!("#{prev}") };
-    let full: String = tail.iter().collect();
-    let mut k = tail.len();
-    while k >= 1 {
-        let key = if k == tail.len() { format!("{full}#") } else { tail[..k].iter().collect::<String>() };
+    // two letters, a bar, the ending and #; the keys of fewer letters are parts of this one
+    let before = |n: usize| if pos >= n { c[pos - n] } else { '#' };
+    let all: String = [before(2), before(1), '|'].iter().chain(tail).chain(&['#']).collect();
+    let one = before(2).len_utf8();
+    let none = one + before(1).len_utf8() + 1;
+    let mut end = all.len();
+    for k in (1..=tail.len()).rev() {
         if k >= 2 || k == tail.len() {
-            for cand in [format!("{prev2}|{key}"), format!("{prev}|{key}"), key] {
-                if let Some(&p) = t.get(cand.as_str()) {
-                    return p >= 0.5;
-                }
+            if let Some(&p) = [0, one, none].iter().find_map(|&from| t.get(&all[from..end])) {
+                return p >= 0.5;
             }
         }
-        k -= 1;
+        // (at first the # goes too)
+        end -= tail[k - 1].len_utf8() + usize::from(k == tail.len());
     }
     t.get(format!("{}*", c[pos]).as_str()).map_or(false, |&p| p >= 0.5)
 }
@@ -518,7 +520,10 @@ pub fn word(lw: &str) -> String {
 /// the two marks would sit on neighbouring syllables, which stress alternation does not produce. A secondary mark with a
 /// whole unstressed syllable between it and the primary one (fˌeɪsibˈuki) stays.
 pub(crate) fn drop_adjacent_secondary(ph: &str) -> String {
-    let c: Vec<char> = ph.chars().collect();
+    if !ph.contains('ˌ') {
+        return ph.to_string();
+    }
+    let c: Vec<char> = crate::chars::vec(&ph);
     let is_nuc = |x: char| "aeiouɛɔɐyæɪʊəɨ".contains(x);
     let mut out = String::new();
     for (i, &ch) in c.iter().enumerate() {
@@ -547,7 +552,7 @@ pub(crate) fn drop_adjacent_secondary(ph: &str) -> String {
 }
 
 fn word_stressed(lw: &str) -> String {
-    let parts: Vec<&str> = lw.split(['-', '\'', '’']).filter(|p| p.chars().any(char::is_alphabetic)).collect();
+    let parts: Vec<&str> = lw.split(['-', '\'', '’']).filter(|p| p.chars().any(crate::chars::letter)).collect();
     let mut out = String::new();
     for (k, p) in parts.iter().enumerate() {
         // d'água, n'água: an elided single consonant is read as that consonant, not its letter name
@@ -584,8 +589,8 @@ fn lexicon() -> Option<&'static crate::lexicon::Lexicon> {
 }
 
 fn word_one(w: &str) -> String {
-    let raw: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
-    if let Some((_, p)) = FIXED.iter().find(|(k, _)| *k == raw) {
+    let raw: String = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
+    if let Some(p) = paired!(&raw, &'static str, FIXED) {
         return p.to_string();
     }
     if let Some(p) = lexicon().and_then(|l| l.get(&raw)) {
@@ -682,7 +687,7 @@ fn antepenult_stem(stem: &str) -> Option<usize> {
     if !(ica || exact) || stem.chars().any(|c| acc_of(c) != 0) {
         return None;
     }
-    let ch: Vec<char> = stem.chars().collect();
+    let ch: Vec<char> = crate::chars::vec(&stem);
     let last_v = ch.iter().rposition(|&c| is_v(c))?;
     if stem.ends_with("il") {
         return ch[..last_v].iter().rposition(|&c| is_v(c)); // fácil-mente
@@ -704,7 +709,7 @@ pub(crate) fn adverb_stem(stem: &str) -> String {
         }
     } else if let Some(at) = antepenult_stem(&stem) {
         // rápida-mente, prática-mente, última-mente, instantânea-mente
-        let mut ch: Vec<char> = stem.chars().collect();
+        let mut ch: Vec<char> = crate::chars::vec(&stem);
         // closed before a nasal in Brazil, and in eu / oi
         let nasal = ch.get(at + 1).is_some_and(|x| matches!(x, 'm' | 'n') && !is_european() || matches!(x, 'i' | 'u'));
         ch[at] = match (ch[at], nasal) {
@@ -714,7 +719,7 @@ pub(crate) fn adverb_stem(stem: &str) -> String {
         stem = ch.into_iter().collect();
     } else if let Some(adj) = stem.strip_suffix("ia") {
         // séria-mente, própria-mente, diária-mente: the accent is dropped in writing
-        let ch: Vec<char> = adj.chars().collect();
+        let ch: Vec<char> = crate::chars::vec(&adj);
         if ch.len() >= 2 && !is_v(ch[ch.len() - 1]) && ch.iter().filter(|&&x| is_v(x)).count() >= 1 {
             if let Some(k) = ch.iter().rposition(|&x| is_v(x)) {
                 let acc = match ch[k] {
@@ -973,10 +978,10 @@ pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize
 /// Phonemize; also returns (letter index, is open) of the stressed vowel. `force`
 /// fixes the quality of the vowel at a letter index (the adjective inside -mente).
 fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String, (usize, bool)) {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let (mut segs, pidx) = analyse(lw, &c, false);
     let Some(pidx) = pidx else {
-        return (segs.iter().map(|s| s.ph.as_str()).collect(), (0, false));
+        return (segs.iter().map(|s| &*s.ph).collect(), (0, false));
     };
     let nk: Vec<usize> = segs.iter().enumerate().filter(|(_, s)| s.nucleus).map(|(i, _)| i).collect();
     let total = nk.len();
@@ -1047,7 +1052,7 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
                 _ => "",
             });
         }
-        segs[ix].ph = out;
+        segs[ix].ph = out.into();
     }
     // t/d before i (or a j glide): tʃ dʒ; word-final t/d get an epenthetic i (internet)
     for k in 0..segs.len() {
@@ -1061,14 +1066,14 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
         if pal {
             segs[k].ph = if segs[k].ph == "t" { "tʃ".into() } else { "dʒ".into() };
             if k + 1 == segs.len() {
-                segs[k].ph.push('i');
+                segs[k].ph.to_mut().push('i');
             }
         }
     }
     if segs.len() > 1 {
         if let Some(l) = segs.last_mut() {
-            if matches!(l.ph.as_str(), "b" | "p" | "k" | "ɡ" | "f" | "v") {
-                l.ph.push('i');
+            if matches!(&*l.ph, "b" | "p" | "k" | "ɡ" | "f" | "v") {
+                l.ph.to_mut().push('i');
             }
         }
     }
@@ -1239,6 +1244,15 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    listed(OPEN, OPEN_DEV),
+    listed(CLOSED, CLOSED_DEV),
+    listed(OPEN, OPEN_DEV, SAID_OPEN),
+    listed(CLOSED, CLOSED_DEV, SAID_CLOSED),
+    paired[&'static str](FIXED),
+);
 
 #[cfg(test)]
 mod tests {

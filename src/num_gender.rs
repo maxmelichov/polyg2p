@@ -222,11 +222,11 @@ fn agree(lang: Lang, words: &mut [String], g: G) -> bool {
 /// The text with these numbers in words, or `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let lang = lang.base();
-    if !matches!(lang, Lang::Bg | Lang::Mk | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Lt | Lang::Pt | Lang::PtPt | Lang::Ro) || !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !matches!(lang, Lang::Bg | Lang::Mk | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Lt | Lang::Pt | Lang::PtPt | Lang::Ro) || !crate::chars::has_digit(text) {
         return None;
     }
     let lang = if lang == Lang::PtPt { Lang::Pt } else { lang };
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     let word = |i: usize| t.word(i).0;
     let mut out = String::with_capacity(text.len() + 16);

@@ -744,7 +744,7 @@ pub fn join(words: &mut [Out]) {
             prev.ph = "j".into(); // γι' αυτό
         }
         if (!prev_has_vowel || prev.src == "γι") && prev.src.chars().any(|c| matches!(c as u32, 0x0370..=0x03FF | 0x1F00..=0x1FFF)) {
-            if prev.ph.chars().all(|c| c.is_alphabetic() || c == 'ŋ') {
+            if prev.ph.chars().all(|c| crate::chars::letter(c) || c == 'ŋ') {
                 let mut glued = String::with_capacity(cur.ph.len() + 1);
                 glued.push('\u{0}');
                 glued.push_str(&cur.ph);

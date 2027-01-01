@@ -144,7 +144,7 @@ pub fn fnv1a(bytes: &[u8]) -> u64 {
 
 /// Hash bucket ids of the features of one unit (`features: "v1"`).
 pub fn feature_ids(unit: &Unit, target: bool, n_buckets: usize) -> Vec<usize> {
-    let ch: Vec<char> = unit.text.chars().collect();
+    let ch: Vec<char> = crate::chars::vec(&unit.text);
     let n = ch.len();
     let sub = |a: usize, b: usize| ch[a..b].iter().collect::<String>();
     let mut f = vec![format!("w={}", unit.text)];

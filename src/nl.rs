@@ -11,6 +11,7 @@
 //! Notation (espeak `nl`): aː eː oː øː / ɑ ɛ ɔ ɵ ɪ / i y u / ɛɪ œy ʌʊ / ə,
 //! w = ʋ, g = ɣ (x when voiceless), stress `ˈ` directly before the vowel.
 
+use crate::memo::{Seed, endings};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -335,8 +336,8 @@ const WEAK: &[&str] = &[
 ];
 
 /// The table of `EXC`; a word of one syllable that is not in `WEAK` gets its stress mark (thuis, tien, wraak).
-fn exc() -> &'static HashMap<&'static str, String> {
-    static M: OnceLock<HashMap<&'static str, String>> = OnceLock::new();
+fn exc() -> &'static HashMap<&'static str, String, Seed> {
+    static M: OnceLock<HashMap<&'static str, String, Seed>> = OnceLock::new();
     M.get_or_init(|| {
         EXC.iter()
             .map(|&(w, p)| {
@@ -374,14 +375,17 @@ fn lookup(w: &str) -> Option<String> {
 /// misschien) is untouched because the pattern needs a preceding consonant and a word end/suffix after it.
 /// (nl.wiktionary `mensch`: "verouderde spelling van mens".)
 fn reform_sch(w: &str) -> String {
-    if w.starts_with("sch") || w == "misschien" || w.starts_with("misschien") {
+    if w.starts_with("sch") || w.starts_with("misschien") {
         return w.to_string();
     }
-    let c: Vec<char> = w.chars().collect();
-    let mut out = String::new();
+    let c: Vec<char> = crate::chars::vec(w);
+    let mut out = String::with_capacity(w.len() + 2);
     let mut i = 0;
+    let at: Vec<usize> = w.char_indices().map(|x| x.0).collect();
+    // the word from letter `i` on
+    let rest = |i: usize| &w[at[i]..];
     while i < c.len() {
-        let rest: String = c[i..].iter().collect();
+        let rest = rest(i);
         let prev = if i > 0 { c[i - 1] } else { ' ' };
         if rest.starts_with("sch") && i > 0 {
             let tail = &rest[3..];
@@ -405,7 +409,7 @@ fn reform_sch(w: &str) -> String {
             continue;
         }
         // academie, pandemie, epidemie
-        if rest.starts_with("demi") && ["pan", "epi", "aca", "aka", "en", "ende"].contains(&out.as_str()) && (!out.starts_with('a') || matches!(rest.as_str(), "demie" | "demies" | "demiën") || rest.starts_with("demis")) {
+        if rest.starts_with("demi") && ["pan", "epi", "aca", "aka", "en", "ende"].contains(&out.as_str()) && (!out.starts_with('a') || matches!(rest, "demie" | "demies" | "demiën") || rest.starts_with("demis")) {
             out.push_str("dee");
             i += 2;
             continue;
@@ -515,7 +519,7 @@ fn seams(w: &str, mut p: String) -> String {
 
 /// Where the vowels of `p` are, when there are as many as in the spelling.
 fn nuclei_if_plain(w: &str, p: &str) -> Option<Vec<usize>> {
-    if !w.chars().all(char::is_alphabetic) {
+    if !w.chars().all(crate::chars::letter) {
         return None;
     }
     let v = nuclei(p);
@@ -523,8 +527,8 @@ fn nuclei_if_plain(w: &str, p: &str) -> Option<Vec<usize>> {
 }
 
 fn read(lw: &str) -> String {
-    let w: String = lw.chars().filter(|c| c.is_alphabetic() || matches!(c, '\'' | '-' | '’')).collect::<String>().replace('’', "'");
-    if !w.chars().any(|c| c.is_alphabetic()) {
+    let w: String = lw.chars().filter(|c| crate::chars::letter(*c) || matches!(c, '\'' | '-' | '’')).collect::<String>().replace('’', "'");
+    if !w.chars().any(|c| crate::chars::letter(c)) {
         return String::new();
     }
     if let Some(p) = exc().get(w.as_str()) {
@@ -821,8 +825,8 @@ fn is_v(c: char) -> bool {
 
 /// Can a Dutch word start with the consonant letters `rem` begins with?
 fn valid_onset(rem: &str) -> bool {
-    let cl: String = rem.chars().take_while(|&c| !is_v(c)).collect();
-    if cl.chars().count() <= 1 {
+    let cl = &rem[..rem.find(is_v).unwrap_or(rem.len())];
+    if cl.chars().nth(1).is_none() {
         return true;
     }
     const ONSETS: &[&str] = &[
@@ -830,7 +834,7 @@ fn valid_onset(rem: &str) -> bool {
         "pr", "ps", "ph", "phr", "sc", "sch", "schr", "schw", "scr", "sf", "sj", "sk", "sl", "sm", "sn", "sp", "spl", "spr", "st",
         "str", "sw", "th", "thr", "tj", "tr", "ts", "tsj", "tw", "vl", "vr", "wr", "zw", "ʃ", "dj", "sh", "qu", "squ",
     ];
-    ONSETS.contains(&cl.as_str())
+    cl.len() <= 4 && ONSETS.contains(&cl)
 }
 
 fn secondary(p: &str) -> String {
@@ -838,8 +842,10 @@ fn secondary(p: &str) -> String {
 }
 
 fn nvowels(w: &str) -> usize {
-    let c: Vec<char> = w.chars().collect();
-    units(&c).iter().filter(|u| u.v).count()
+    let c: Vec<char> = crate::chars::vec(&w);
+    let mut n = 0;
+    groups(&c, |v, _| n += usize::from(v));
+    n
 }
 
 /// Does `rem` (the part after a prefix) hold a full (non-schwa) syllable? A consonant-initial
@@ -860,7 +866,7 @@ fn erlijk_tail(rem: &str, stressed_prefix: bool) -> bool {
 }
 
 fn real_full_syllable(rem: &str) -> bool {
-    let c: Vec<char> = rem.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&rem);
     let u = units(&c);
     let vi: Vec<usize> = (0..u.len()).filter(|&k| u[k].v).collect();
     let m = vi.len();
@@ -966,7 +972,7 @@ const MEMBER_MAX: usize = 22;
 /// The regular forms of a member: plural, diminutive, verb and adjective endings, with the doubled consonant or the
 /// single vowel letter of the open syllable (bakken, straten, brieven, huizen).
 fn forms(w: &str) -> Vec<String> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let plain = |x: char| matches!(x, 'a' | 'e' | 'i' | 'o' | 'u' | 'y');
     let n = c.len();
     let mut out = vec![w.to_string()];
@@ -1017,10 +1023,10 @@ fn forms(w: &str) -> Vec<String> {
 }
 
 /// Member forms: 0 for a form of a short member, 1 for a form of the others, 2 for a member as listed.
-fn members() -> &'static HashMap<String, u8> {
-    static M: OnceLock<HashMap<String, u8>> = OnceLock::new();
+fn members() -> &'static HashMap<String, u8, Seed> {
+    static M: OnceLock<HashMap<String, u8, Seed>> = OnceLock::new();
     M.get_or_init(|| {
-        let mut m: HashMap<String, u8> = HashMap::new();
+        let mut m: HashMap<String, u8, Seed> = HashMap::default();
         for w in MEMBERS_SHORT.split_whitespace() {
             for f in forms(w).into_iter().filter(|f| f.chars().count() >= if f.starts_with(is_v) { 5 } else { 3 }) {
                 m.insert(f, 0);
@@ -1033,7 +1039,7 @@ fn members() -> &'static HashMap<String, u8> {
         }
         // the words of the table: koffie|machine, thuis|computer
         for (w, _) in EXC {
-            if w.chars().count() >= 5 && w.chars().all(char::is_alphabetic) && !FUNC.contains(w) && !matches!(*w, "lijken" | "lijkt" | "thuis" | "tabel" | "tabellen" | "genie") {
+            if w.chars().count() >= 5 && w.chars().all(crate::chars::letter) && !FUNC.contains(w) && !matches!(*w, "lijken" | "lijkt" | "thuis" | "tabel" | "tabellen" | "genie") {
                 m.entry(w.to_string()).or_insert(1);
             }
         }
@@ -1055,7 +1061,7 @@ fn known_left(l: &str) -> bool {
 
 /// Can `l` be the first member before the member `r`?
 fn left_ok(l: &str, r: &str) -> bool {
-    let c: Vec<char> = l.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&l);
     let n = c.len();
     let (last, before) = (c[n - 1], c[n - 2]);
     let r0 = r.chars().next().unwrap_or('#');
@@ -1110,11 +1116,11 @@ fn left_ok(l: &str, r: &str) -> bool {
 fn seam(w: &str) -> Option<usize> {
     let cuts: Vec<usize> = w.char_indices().map(|x| x.0).collect();
     let n = cuts.len();
-    if n < 6 || members().contains_key(w) || NO_SEAM.iter().any(|x| w.ends_with(x)) {
+    if n < 6 || members().contains_key(w) || endings!(w, NO_SEAM).next().is_some() {
         return None;
     }
     let from = |k: usize| k.max(n.saturating_sub(MEMBER_MAX));
-    let loan = LOAN_TAIL.iter().any(|x| w.ends_with(x));
+    let loan = endings!(w, LOAN_TAIL).next().is_some();
     let short = |i: usize| {
         let (l, r) = w.split_at(cuts[i]);
         members().get(r) == Some(&0) && ["", "s", "en"].iter().any(|e| l.strip_suffix(e).is_some_and(|x| x.chars().count() >= 3 && is_member(x)))
@@ -1425,6 +1431,16 @@ fn base(c: char) -> char {
 
 /// Split a word into vowel and consonant letter groups.
 fn units(c: &[char]) -> Vec<U> {
+    let mut out: Vec<U> = Vec::with_capacity(c.len());
+    groups(c, |v, g| {
+        let acc = if v && base(g[0]) != g[0] { g[0] } else { ' ' };
+        out.push(U { v, s: g.iter().map(|&x| if v { base(x) } else { x }).collect(), acc });
+    });
+    out
+}
+
+/// The groups of [`units`], each with whether it is one of vowels.
+fn groups(c: &[char], mut group: impl FnMut(bool, &[char])) {
     let n = c.len();
     let at = |k: usize| -> char { if k < n { c[k] } else { '#' } };
     // y is a consonant word-initially before a vowel and between vowels; u after q is a consonant
@@ -1438,7 +1454,6 @@ fn units(c: &[char]) -> Vec<U> {
         }
         ch == 'u' && k > 0 && c[k - 1] == 'q'
     };
-    let mut out: Vec<U> = Vec::new();
     let mut i = 0;
     while i < n {
         if is_cons(i) {
@@ -1446,50 +1461,34 @@ fn units(c: &[char]) -> Vec<U> {
             while i < n && is_cons(i) {
                 i += 1;
             }
-            out.push(U { v: false, s: c[start..i].iter().collect(), acc: ' ' });
+            group(false, &c[start..i]);
             continue;
         }
         let ch = c[i];
-        let acc = if base(ch) != ch { ch } else { ' ' };
         let mut taken = 1;
         // -eum (museum): e + u, not eu
         let eum = ch == 'e' && at(i + 1) == 'u' && at(i + 2) == 'm' && i + 3 == n && i >= 2;
         let ieu = ch == 'i' && at(i + 1) == 'e' && ((at(i + 2) == 'u' && at(i + 3) != 'w' && i + 3 < n) || at(i + 2) == 'e');
         if !eum && !ieu {
-            for d in DIGRAPHS {
-                let dc: Vec<char> = d.chars().collect();
-                if dc[0] != base(ch) || i + dc.len() > n {
-                    continue;
-                }
-                let mut ok = true;
-                for (k, &dk) in dc.iter().enumerate().skip(1) {
-                    // later letters must be plain (a diaeresis starts a new group)
-                    if c[i + k] != dk {
-                        ok = false;
-                        break;
-                    }
-                }
-                // a y before a vowel is a consonant (mayo), a u after q too
-                let lastc = dc[dc.len() - 1];
-                if ok && lastc == 'y' && is_v(at(i + dc.len())) {
-                    ok = false;
-                }
-                if ok {
-                    taken = dc.len();
-                    break;
-                }
-            }
+            // (the first letter may have an accent; a later one must be plain: a diaeresis starts a new group)
+            let b = base(ch);
+            let digraph = DIGRAPHS.iter().map(|d| d.as_bytes()).find(|d| {
+                char::from(d[0]) == b
+                    && i + d.len() <= n
+                    && d[1..].iter().zip(&c[i + 1..]).all(|(&x, &y)| char::from(x) == y)
+                    // a y before a vowel is a consonant (mayo), a u after q too
+                    && !(d.ends_with(b"y") && is_v(at(i + d.len())))
+            });
+            taken = digraph.map_or(1, |d| d.len());
         }
-        let s: String = c[i..i + taken].iter().map(|&x| base(x)).collect();
-        out.push(U { v: true, s, acc });
+        group(true, &c[i..i + taken]);
         i += taken;
     }
-    out
 }
 
 /// How many consonant "slots" a cluster fills for syllable weight.
 fn weight(cl: &str) -> usize {
-    let c: Vec<char> = cl.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&cl);
     let mut i = 0;
     let mut w = 0;
     while i < c.len() {
@@ -1528,7 +1527,7 @@ fn open_before(cl: &str, next_vowel: bool) -> bool {
         return true;
     }
     // loan clusters: C + r, and b/p/k/g/f + l (zebra, publiek), but not tl/dl (atlas)
-    let c: Vec<char> = cl.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&cl);
     if c.len() == 2 {
         let (a, b) = (c[0], c[1]);
         if b == 'r' && matches!(a, 'b' | 'd' | 'g' | 'k' | 'p' | 't' | 'f' | 'v' | 'c') {
@@ -1583,12 +1582,15 @@ fn rewrite(w: &str) -> String {
     } else {
         w
     };
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     let mut out = String::with_capacity(n + 2);
     let mut i = 0;
+    let at: Vec<usize> = w.char_indices().map(|x| x.0).collect();
+    // the word from letter `i` on
+    let rest = |i: usize| &w[at[i]..];
     while i < n {
-        let rest: String = c[i..].iter().collect();
+        let rest = rest(i);
         let prev = if i > 0 { c[i - 1] } else { '#' };
         let prev_ok = (i > 0 && prev != 's') || (i == 0 && rest.starts_with("tio"));
         if rest.starts_with("ssio") {
@@ -1597,7 +1599,8 @@ fn rewrite(w: &str) -> String {
             continue;
         }
         if prev_ok && (c[i] == 't' || c[i] == 'c') && i + 2 < n && c[i + 1] == 'i' {
-            let after: String = c[i + 2..].iter().collect();
+            // (t or c and i)
+            let after = &rest[2..];
             let sh = after.starts_with('a')
                 || after.starts_with('o')
                 || after.starts_with("ee")
@@ -1632,7 +1635,7 @@ fn after_vowel(c: &[char], i: usize) -> bool {
 /// Old spellings of names: ae is aa (Haelen, Lockaert), the j of aaij, ooij, uij, eij is part of the glide (Ravenswaaij,
 /// Kuijpers); and the linking -en- before gr (kolen|gruis), where ng is not one sound (written ĝ here).
 fn old_letters(w: &str) -> String {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     let vowel = |k: usize| k < n && matches!(c[k], 'a' | 'e' | 'i' | 'o' | 'u');
     let mut out = String::with_capacity(w.len());
@@ -1674,7 +1677,7 @@ fn french_ou(before: &str, cd: &str, after: &str, has_next: bool) -> bool {
 
 fn stem(w: &str) -> String {
     let w = rewrite(&old_letters(w));
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let u = units(&c);
     let vi: Vec<usize> = (0..u.len()).filter(|&k| u[k].v).collect();
     let m = vi.len();
@@ -1949,7 +1952,7 @@ fn final_schwa(onset: &str, coda: &str) -> bool {
         "nt" => last == 'k',
         "l" => !matches!(last, 'c' | 'w' | 'n' | '#'),
         "s" => {
-            let oc: Vec<char> = onset.chars().collect();
+            let oc: Vec<char> = crate::chars::vec(&onset);
             match oc.len() {
                 0 => false,
                 1 => !matches!(oc[0], 'r' | 'c' | 's'),
@@ -2061,7 +2064,7 @@ struct Ctx<'a> {
 
 /// Phones of a consonant letter group (voicing is settled later in `finalize`).
 fn cons(s: &str, cx: Ctx) -> String {
-    let c: Vec<char> = s.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&s);
     let n = c.len();
     let at = |k: usize| -> char { if k < n { c[k] } else { '#' } };
     let front_next = cx.next_v && cx.next_letters.starts_with(|x: char| matches!(x, 'e' | 'i' | 'y'));
@@ -2229,7 +2232,7 @@ fn is_cons_ph(c: char) -> bool {
 /// A `|` is a seam: an obstruent before it is final (wind|roos, oog|arts), and an l or r after it starts its own syllable.
 fn finalize(p: &str) -> String {
     let mut c: Vec<char> = Vec::with_capacity(p.len());
-    let all: Vec<char> = p.chars().collect();
+    let all: Vec<char> = crate::chars::vec(&p);
     for (i, &ch) in all.iter().enumerate() {
         if ch == '|' {
             continue;
@@ -2284,6 +2287,12 @@ fn finalize(p: &str) -> String {
     }
     out
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    endings(NO_SEAM),
+    endings(LOAN_TAIL),
+);
 
 #[cfg(test)]
 mod tests {

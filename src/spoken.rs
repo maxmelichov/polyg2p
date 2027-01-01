@@ -114,7 +114,7 @@ impl Trace {
             match self.words(k, outs, lang) {
                 Some(w) => {
                     // COVID-19, A4: the number is a word of its own
-                    if out.ends_with(joint) && out.chars().rev().nth(1).is_some_and(char::is_alphanumeric) {
+                    if out.ends_with(joint) && out.chars().rev().nth(1).is_some_and(crate::chars::letter_or_number) {
                         out.pop();
                     }
                     // (12), "12": no space after a bracket or a quote
@@ -177,11 +177,11 @@ fn capitals(out: String, text: &str, lang: Lang) -> String {
     const NEAR: usize = 12;
     let (a, b): (Vec<&str>, Vec<&str>) = (text.split_whitespace().collect(), out.split(' ').collect());
     let abbreviated = |w: &str| {
-        let w = w.trim_start_matches(|c: char| !c.is_alphanumeric());
+        let w = w.trim_start_matches(|c: char| !crate::chars::letter_or_number(c));
         // (V. is a number, also before a word)
         w.starts_with(char::is_uppercase) && (w.contains(char::is_lowercase) || w.chars().nth(1) == Some('.') && !w.starts_with(['I', 'V', 'X', 'L', 'C', 'D', 'M']))
     };
-    let bare = |w: &str| w.find(char::is_alphanumeric).unwrap_or(0);
+    let bare = |w: &str| w.find(crate::chars::letter_or_number).unwrap_or(0);
     let mut said: Vec<String> = b.iter().map(|w| w.to_string()).collect();
     let (mut i, mut j) = (0, 0);
     while i < a.len() && j < b.len() {
@@ -195,7 +195,7 @@ fn capitals(out: String, text: &str, lang: Lang) -> String {
             let (w, v) = (a[i + k], &b[j + k]);
             let (x, y) = (&w[bare(w)..], &v[bare(v)..]);
             // (50 Kč: the capital of a unit)
-            let unit = lang.base() != Lang::En && (i + k).checked_sub(1).is_some_and(|p| a[p].ends_with(digit)) && !w.trim_end_matches(|c: char| !c.is_alphanumeric()).contains('.');
+            let unit = lang.base() != Lang::En && (i + k).checked_sub(1).is_some_and(|p| a[p].ends_with(digit)) && !w.trim_end_matches(|c: char| !crate::chars::letter_or_number(c)).contains('.');
             if !unit && abbreviated(w) && y.starts_with(char::is_lowercase) && y.starts_with(|c: char| x.to_lowercase().starts_with(c)) {
                 said[j + k] = format!("{}{}", &v[..bare(v)], capital(y, lang));
             }
@@ -327,7 +327,7 @@ fn words(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(digit) || !out.contains(SILENT) || lang.rule_file().is_some() || matches!(lang.base(), Lang::Zh | Lang::Yue) {
         return Some(out);
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let beside = |x: char| (0..c.len()).any(|i| c[i] == x && (i > 0 && digit(c[i - 1]) || c.get(i + 1).is_some_and(|&y| digit(y))));
     let silent: Vec<char> = SILENT.iter().copied().filter(|&x| out.contains(x) && beside(x)).collect();
     if silent.is_empty() {
@@ -410,7 +410,7 @@ fn serbian(out: &str, text: &str) -> Option<String> {
     if !text.contains(|c| matches!(c, 'а'..='ш' | 'ђ' | 'ј' | 'љ' | 'њ' | 'ћ' | 'џ')) {
         return None;
     }
-    let own: Vec<&str> = text.split(|c: char| !c.is_alphabetic()).collect();
+    let own: Vec<&str> = text.split(|c: char| !crate::chars::letter(c)).collect();
     let word = |w: &str| {
         let mut s = String::new();
         let mut rest = w;
@@ -424,7 +424,7 @@ fn serbian(out: &str, text: &str) -> Option<String> {
     let mut s = String::with_capacity(out.len() * 2);
     let mut rest = out;
     while !rest.is_empty() {
-        let e = rest.find(|c: char| !c.is_alphabetic()).unwrap_or(rest.len());
+        let e = rest.find(|c: char| !crate::chars::letter(c)).unwrap_or(rest.len());
         let (w, tail) = rest.split_at(e);
         // (what is written in capitals or was in the line stays)
         let written = own.contains(&w) || !w.is_empty() && !w.contains(char::is_lowercase);

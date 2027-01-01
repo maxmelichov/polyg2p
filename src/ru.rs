@@ -504,8 +504,8 @@ pub fn word_to_ipa(word: &str, mark_mono: Option<bool>) -> String {
 /// Replace src->dst everywhere (or only at the start), keeping `stress` on the same vowel.
 fn sub_tracking(s: &mut Vec<char>, stress: &mut Option<usize>, src: &str, dst: &str, anchored: bool) {
     let Some(mut pos) = find(s, src, 0) else { return };
-    let src_c: Vec<char> = src.chars().collect();
-    let dst_c: Vec<char> = dst.chars().collect();
+    let src_c: Vec<char> = crate::chars::vec(&src);
+    let dst_c: Vec<char> = crate::chars::vec(&dst);
     loop {
         if anchored && pos != 0 {
             break;
@@ -1247,7 +1247,7 @@ fn expand_numbers(text: &str, mark: bool) -> String {
     if !text.chars().any(|c| if c < '\u{660}' { c.is_ascii_digit() } else { py_digit(c).is_some() }) {
         return text.to_string();
     }
-    let t: Vec<char> = text.chars().collect();
+    let t: Vec<char> = crate::chars::vec(&text);
     // (\d+)\s*%  ->  digits + " " + процент(а/ов)
     let mut a: Vec<char> = Vec::with_capacity(t.len() + 16);
     let mut i = 0;
@@ -1392,7 +1392,7 @@ fn tokenize(text: &str) -> Vec<&str> {
 
 /// [`tokenize`] for a text with letters of other alphabets: a word that has one is a token of its own, whole.
 fn tokenize_others(text: &str) -> Vec<&str> {
-    let letter = |c: char| c.is_alphabetic() || unicode_normalization::char::is_combining_mark(c) || matches!(c, '\u{200C}' | '\u{200D}');
+    let letter = |c: char| crate::chars::letter(c) || unicode_normalization::char::is_combining_mark(c) || matches!(c, '\u{200C}' | '\u{200D}');
     let mut toks = Vec::new();
     let mut from = 0;
     let mut start: Option<usize> = None;
@@ -1508,9 +1508,11 @@ const YO_ONLY: &str = "колёса щёки пчёлы вёрсты свёкл�
 fn with_yo(w: String) -> String {
     static WORDS: std::sync::OnceLock<HashMap<String, &'static str>> = std::sync::OnceLock::new();
     let Some(at) = w.find("+е") else { return w };
+    // (most words with a stressed е are none of them: the word is looked up before it is written)
     let words = WORDS.get_or_init(|| YO_ONLY.split_whitespace().map(|y| (y.replace('ё', "е"), y)).collect());
-    let yo = format!("{}ё{}", &w[..at], &w[at + "+е".len()..]);
-    if words.get(&w.replace('+', "")).is_some_and(|y| *y == yo) { w.replacen("+е", "+ё", 1) } else { w }
+    let bare = [&w[..at], &w[at + 1..].replace('+', "")].concat();
+    let yo = |y: &str| y.strip_prefix(&w[..at]).and_then(|y| y.strip_prefix('ё')) == Some(&w[at + "+е".len()..]);
+    if words.get(&bare).is_some_and(|y| yo(y)) { w.replacen("+е", "+ё", 1) } else { w }
 }
 /// Words whose last е is ё, whatever the sentence.
 const YO_ALWAYS: &[&str] = &["шофер", "полет", "подъем", "объем", "козел", "наем", "съем", "заем"];
@@ -1709,7 +1711,7 @@ impl ContextModels for TaggerCtx<'_> {
         true
     }
     fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize], asked: &[usize]) -> HashMap<usize, bool> {
-        let sc: Vec<char> = sentence.chars().collect();
+        let sc: Vec<char> = crate::chars::vec(&sentence);
         asked.iter().map(|&k| (offsets[k], self.yo_margin(&sc, &words[k], offsets[k]).is_some_and(|m| m > 0.0))).collect()
     }
     fn choose_stress(&self, _word_index: usize, marked: &str, hypotheses: &[String]) -> String {
@@ -2119,7 +2121,7 @@ impl Russian {
         }
         // The student expects a sentence-final stop: without one, a short line flips its
         // homographs to the rare reading (уже -> у́же, дома -> дома́, руки -> руки́). Words keep their offsets.
-        if sentence.chars().last().is_some_and(char::is_alphanumeric) {
+        if sentence.chars().last().is_some_and(crate::chars::letter_or_number) {
             sentence.push('.');
         }
         let asked: Vec<usize> = (0..words.len()).filter(|&k| asks_yo(k)).collect();
@@ -2134,7 +2136,7 @@ impl Russian {
             }
         }
         // (the text around the word, well past what the student reads: a long text is not copied for every word)
-        let sc: Vec<char> = sentence.chars().collect();
+        let sc: Vec<char> = crate::chars::vec(&sentence);
         let marked_for = |k: usize| -> String {
             let a = offsets[k];
             let wl = words[k].chars().count();
@@ -2645,7 +2647,7 @@ mod tests {
         let sentences = "все пришли на берег реки, и старый замок был открыт. ".repeat(40);
         let one = "все пришли и замок был открыт ".repeat(60);
         for (text, most) in [(sentences, 40), (one, 60 * 30 * 2 / max + 1)] {
-            let c: Vec<char> = text.chars().collect();
+            let c: Vec<char> = crate::chars::vec(&text);
             let mut seen = std::collections::BTreeSet::new();
             for focus in 0..c.len() {
                 let (start, w) = ctx.window(&c, focus);

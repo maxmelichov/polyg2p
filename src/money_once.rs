@@ -171,13 +171,13 @@ struct Text<'a> {
 
 impl Text<'_> {
     fn sign(&self, i: usize) -> Option<(&'static str, &'static [&'static str], char, usize)> {
-        let whole = |s: &str, e: usize| !s.ends_with(char::is_alphabetic) || !self.c.at(e).is_alphanumeric() || self.c.at(e) >= '\u{0E00}';
+        let whole = |s: &str, e: usize| !s.ends_with(crate::chars::letter) || !self.c.at(e).is_alphanumeric() || self.c.at(e) >= '\u{0E00}';
         SIGNS.iter().find_map(|&(s, codes, name)| Some((s, codes, name, self.c.starts(i, s).filter(|&e| whole(s, e))?)))
     }
     /// The word at `i`. A word in Latin letters ends before letters of Thai, Chinese, Japanese or Korean (USDです, USD입니다).
     fn word(&self, i: usize) -> (String, usize) {
         let latin = self.c.at(i).is_ascii();
-        let e = (i..self.c.len()).find(|&k| latin && self.c[k] >= '\u{0E00}' || !(self.c[k].is_alphanumeric() || crate::text::is_script_mark(self.c[k]))).unwrap_or(self.c.len()).max(i);
+        let e = (i..self.c.len()).find(|&k| latin && self.c[k] >= '\u{0E00}' || !(crate::chars::letter_or_number(self.c[k]) || crate::text::is_script_mark(self.c[k]))).unwrap_or(self.c.len()).max(i);
         (self.c.text(i, e), e)
     }
     /// The end of the number at `i` (1,200.50, 1 200, 5-10), and whether it has cents.
@@ -302,16 +302,17 @@ impl Text<'_> {
 }
 
 pub fn pass(text: Cow<'_, str>, lang: Lang) -> Cow<'_, str> {
-    if !text.contains(['$', '€', '£', '¥']) && !(["kr", "zł", "Kč", "Ft"].iter().any(|s| text.contains(s)) && text.contains(|c: char| c.is_ascii_digit())) {
+    let sign = || crate::chars::any_byte(&text, |b| matches!(b, b'$' | 0xC2 | 0xE2)) && text.contains(['$', '€', '£', '¥']);
+    if !(crate::chars::has_digit(&text) && ["kr", "zł", "Kč", "Ft"].iter().any(|s| text.contains(s))) && !sign() {
         return text;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Text { c: Cursor(&c), lang };
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
         // (Chinese and Japanese write no space before the sign)
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() && c[i - 1] < '\u{2E80}' || matches!(c[i - 1], '$' | '€' | '£' | '¥' | '.' | ',' | '-' | '/' | '_' | '#'));
+        let free = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) && c[i - 1] < '\u{2E80}' || matches!(c[i - 1], '$' | '€' | '£' | '¥' | '.' | ',' | '-' | '/' | '_' | '#'));
         let digit = c[i].is_ascii_digit();
         if free && (digit || matches!(c[i], '$' | '€' | '£' | '¥' | 'k' | 'A'..='Z')) {
             if let Some((w, e)) = t.read(i) {

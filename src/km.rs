@@ -553,7 +553,7 @@ fn lookup(w: &str) -> Option<&'static str> {
 /// One order for the signs of each letter group (subscripts with ្រ last, series shifter, vowel, other signs), so that
 /// the usual typing variants find the word in the lexicon.
 fn canon(w: &str) -> String {
-    let cs: Vec<char> = w.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&w);
     let mut out = String::with_capacity(w.len());
     let mut i = 0;
     while i < cs.len() {
@@ -598,7 +598,7 @@ pub fn word(lw: &str) -> String {
 /// Splits a run of Khmer letters into words. The best split has the fewest words; letter groups outside the lexicon
 /// cost more, and of two equal splits the one with the longer words wins. Unlisted groups in a row stay together.
 fn segment(run: &str, out: &mut String) {
-    let cs: Vec<char> = run.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&run);
     let mut at: Vec<usize> = vec![];
     for (i, &c) in cs.iter().enumerate() {
         if i == 0 || (is_cons(c) || indep(c)) && cs[i - 1] != COENG {

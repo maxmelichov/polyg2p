@@ -565,23 +565,26 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
 /// words and where the form ends.
 pub(crate) fn bare(lang: Lang, word: &str, c: &[char], i: usize, e: usize) -> Option<(&'static str, usize)> {
     let p = Place { c, i, after: e };
-    let name = p.name() && matches!(c.get(e), Some(' ' | '\u{a0}'));
+    if !matches!(lang.base(), Lang::Fr | Lang::It | Lang::Es | Lang::Sv | Lang::De | Lang::Ro) {
+        return None;
+    }
+    let name = || p.name() && matches!(c.get(e), Some(' ' | '\u{a0}'));
     let hyphen = c.get(e) == Some(&'-') && c.get(e + 1).is_some_and(|x| x.is_uppercase());
     let end = !matches!(c.get(e), Some('-' | '\'' | '’'));
     Some(match (lang.base(), word) {
-        (Lang::Fr, "St") if name || hyphen => ("Saint", e),
-        (Lang::Fr, "Ste") if name || hyphen => ("Sainte", e),
-        (Lang::Fr, "Sts") if name => ("Saints", e),
+        (Lang::Fr, "St") if name() || hyphen => ("Saint", e),
+        (Lang::Fr, "Ste") if name() || hyphen => ("Sainte", e),
+        (Lang::Fr, "Sts") if name() => ("Saints", e),
         (Lang::Fr, "Cie") if end => ("compagnie", e),
-        (Lang::Fr, "Sté") if name => ("société", e),
-        (Lang::Fr, "Me") if name && p.next() != "Too" => ("maître", e),
-        (Lang::Fr, "Mgr") if name => ("monseigneur", e),
-        (Lang::Fr, "Pr") if name => ("professeur", e),
+        (Lang::Fr, "Sté") if name() => ("société", e),
+        (Lang::Fr, "Me") if name() && p.next() != "Too" => ("maître", e),
+        (Lang::Fr, "Mgr") if name() => ("monseigneur", e),
+        (Lang::Fr, "Pr") if name() => ("professeur", e),
         (Lang::Fr, "Mmes") if end => ("mesdames", e),
         (Lang::Fr, "Mlles") if end => ("mesdemoiselles", e),
-        (Lang::Fr, "Drs") if name => ("docteurs", e),
-        (Lang::Fr, "rte") if name || p.of_name(Lang::Fr) => ("route", e),
-        (Lang::Fr, "fg" | "fbg") if name || p.of_name(Lang::Fr) => ("faubourg", e),
+        (Lang::Fr, "Drs") if name() => ("docteurs", e),
+        (Lang::Fr, "rte") if name() || p.of_name(Lang::Fr) => ("route", e),
+        (Lang::Fr, "fg" | "fbg") if name() || p.of_name(Lang::Fr) => ("faubourg", e),
         // i SS. Pietro e Paolo; la SS. Trinità, il SS. Sacramento
         (Lang::It, "SS") if c.get(e) == Some(&'.') => {
             let p = Place { c, i, after: e + 1 };
@@ -594,7 +597,7 @@ pub(crate) fn bare(lang: Lang, word: &str, c: &[char], i: usize, e: usize) -> Op
                 _ => return None,
             }
         }
-        (Lang::Es, "Pº") if name || p.next() == "de" || p.next() == "del" => ("paseo", e),
+        (Lang::Es, "Pº") if name() || p.next() == "de" || p.next() == "del" => ("paseo", e),
         (Lang::Sv, "S" | "s") if c.get(e) == Some(&':') && c.get(e + 1) == Some(&'t') => match c.get(e + 2) {
             Some('a') if !c.get(e + 3).is_some_and(|x| x.is_alphanumeric()) => ("sankta", e + 3),
             Some(' ') | None => ("sankt", e + 2),

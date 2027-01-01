@@ -64,7 +64,7 @@ pub fn word(w: &str) -> String {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
     let mut c: Vec<char> = Vec::with_capacity(lw.len());
-    let src: Vec<char> = lw.chars().collect();
+    let src: Vec<char> = crate::chars::vec(&lw);
     let mut written = None;
     for (i, &ch) in src.iter().enumerate() {
         match ch {

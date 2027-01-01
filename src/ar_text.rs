@@ -603,7 +603,7 @@ const COUNT_ONE: &[&str] = &[
 /// (fuʕuːl, ʔafʕaːl, ʔafʕila, fuʕalaːʔ, mafaːʕil and mafaːʕiːl, -iːn)? The shapes are those of nouns only: a perfect like ʔaʕlana has no
 /// ā before its last letter.
 pub(super) fn counted_plural(w: &str) -> bool {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     if COUNT_M.contains(&w) {
         return true;
@@ -1218,7 +1218,7 @@ impl Reader<'_> {
 
     /// Titles and other written abbreviations at a word start.
     fn abbreviation(&mut self, i: usize) -> Option<usize> {
-        if i > 0 && self.c[i - 1].is_alphanumeric() || i > 0 && super::is_mark(self.c[i - 1]) || i > 0 && self.c[i - 1] == '.' {
+        if i > 0 && crate::chars::letter_or_number(self.c[i - 1]) || i > 0 && super::is_mark(self.c[i - 1]) || i > 0 && self.c[i - 1] == '.' {
             return None;
         }
         for (s, w) in DOTTED {
@@ -1301,7 +1301,7 @@ impl Reader<'_> {
                     if !c.is_ascii_alphabetic() {
                         // a sign on its own: its name
                         self.word(m.one);
-                        if self.at(e).is_some_and(char::is_alphanumeric) {
+                        if self.at(e).is_some_and(crate::chars::letter_or_number) {
                             self.out.push(' ');
                         }
                         i = e;
@@ -1331,7 +1331,7 @@ impl Reader<'_> {
                 let joined = if after_number { if self.coll() { "و" } else { "وَ" } } else { "" };
                 self.word(&format!("{joined}{w}"));
                 i += 1;
-                if self.at(i).is_some_and(char::is_alphanumeric) {
+                if self.at(i).is_some_and(crate::chars::letter_or_number) {
                     self.out.push(' ');
                 }
                 continue;
@@ -1404,7 +1404,7 @@ pub fn expand(text: &str, d: Dialect) -> Cow<'_, str> {
     if !wanted(text) {
         return text.into();
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     Reader { c: &c, d, out: String::with_capacity(text.len() * 2), obl: false }.read().into()
 }
 

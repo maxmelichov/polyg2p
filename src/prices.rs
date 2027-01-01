@@ -40,11 +40,11 @@ fn form(w: &str, m: u32) -> &str {
 }
 
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !text.contains(',') || !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !text.contains(',') || !crate::chars::has_digit(text) {
         return None;
     }
     let say = say(lang)?;
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     // the sign that starts at `i`, and its end
     let sign = |i: usize| -> Option<(String, usize)> {
@@ -76,7 +76,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let p = i - usize::from(i > 0 && t.sp(i - 1));
         let before = say.own.iter().copied().chain(["€", "$"]).find(|s| {
             let n = s.chars().count();
-            p >= n && s.chars().enumerate().all(|(k, x)| c[p - n + k] == x) && !(p > n && c[p - n - 1].is_alphanumeric())
+            p >= n && s.chars().enumerate().all(|(k, x)| c[p - n + k] == x) && !(p > n && crate::chars::letter_or_number(c[p - n - 1]))
         });
         let word = t.word(t.skip_one(end)).0.to_lowercase();
         let scale = ["mi", "mld", "mrd", "bil", "tys", "tus", "dui", "duis", "tausend"].iter().any(|s| word.starts_with(s));
@@ -172,12 +172,12 @@ pub fn endings(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(['$', '€', '£', '%']) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     let joint = |i: usize| if lang == Lang::Fi { t.at(i) == ':' } else { matches!(t.at(i), '-' | '‑' | '֊') };
     // the ending at `i`: a run of letters
     let ending = |i: usize| -> Option<(String, usize)> {
-        let e = (i..c.len()).find(|&k| !c[k].is_alphabetic()).unwrap_or(c.len());
+        let e = (i..c.len()).find(|&k| !crate::chars::letter(c[k])).unwrap_or(c.len());
         (e > i && e - i <= 6 && c[i..e].iter().all(|x| x.is_lowercase() || !x.is_uppercase())).then(|| (c[i..e].iter().collect(), e))
     };
     let mut out = String::with_capacity(text.len() + 16);

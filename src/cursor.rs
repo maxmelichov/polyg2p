@@ -58,7 +58,7 @@ impl Cursor<'_> {
     }
     /// The end of the letters at `i`; `word_end` counts the marks of a script too.
     pub fn letters(&self, i: usize) -> usize {
-        self.end(i, char::is_alphabetic)
+        self.end(i, crate::chars::letter)
     }
     pub fn word_end(&self, i: usize) -> usize {
         self.end(i, letter)
@@ -81,7 +81,7 @@ impl Cursor<'_> {
     }
     /// Where the letters that end at `i` begin; `word_start` counts the marks of a script too.
     pub fn letters_start(&self, i: usize) -> usize {
-        self.start(i, char::is_alphabetic)
+        self.start(i, crate::chars::letter)
     }
     pub fn word_start(&self, i: usize) -> usize {
         self.start(i, letter)

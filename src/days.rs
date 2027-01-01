@@ -27,7 +27,7 @@ impl T<'_> {
             if c.is_whitespace() && c != '\n' || matches!(c, '"' | '„' | '“' | '»' | '«') {
                 k -= 1;
             } else if c.is_alphanumeric() {
-                let a = (0..k).rev().find(|&j| !self.c[j].is_alphanumeric()).map_or(0, |j| j + 1);
+                let a = (0..k).rev().find(|&j| !crate::chars::letter_or_number(self.c[j])).map_or(0, |j| j + 1);
                 v.push(self.c.text(a, k).to_lowercase());
                 k = a;
             } else if c == ',' {
@@ -371,7 +371,7 @@ pub(crate) fn has_pattern(lang: Lang) -> bool {
 
 /// `text` with the numbers above in words; `None` when there is none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
     let dates = digit_dates(text, lang);
@@ -400,10 +400,10 @@ fn pattern(lang: Lang) -> Option<(&'static str, &'static str)> {
 
 /// Dates in the digits of another script (۱۲/۵/۲۰۲۰, ५-३-२०२४) with ASCII digits, as the passes look for them.
 pub fn native_dates(text: &str) -> Option<String> {
-    if text.is_ascii() || !text.chars().any(|c| crate::native_digit(c).is_some()) {
+    if !crate::chars::has_native_digit(text) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let digits = |i: usize| i + c[i.min(c.len())..].iter().take_while(|&&x| crate::native_digit(x).is_some()).count();
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len()), 0, false);
     while i < c.len() {
@@ -466,7 +466,7 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let (pat, months) = pattern(lang)?;
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -559,7 +559,7 @@ fn full_years(text: &str, lang: Lang) -> Option<String> {
     if !known || !b.windows(4).any(|w| w[0] == b'.' && w[1].is_ascii_digit() && (w[2] == b'.' || w[3] == b'.')) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 8);
     let mut i = 0;
@@ -570,7 +570,7 @@ fn full_years(text: &str, lang: Lang) -> Option<String> {
             i += 1;
             continue;
         }
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':'));
+        let free = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':'));
         // (10.10.10 Uhr is a time)
         match numeric(&t, i).filter(|d| free && d.3 == d.2 + 2 && !(lang == Lang::De && t.c.word(t.c.skip_one(d.3)).0 == "Uhr")) {
             Some((_, _, y, ye)) => {
@@ -596,7 +596,7 @@ fn spell(text: &str, lang: Lang) -> Option<String> {
     if !known {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -607,7 +607,7 @@ fn spell(text: &str, lang: Lang) -> Option<String> {
             continue;
         }
         let e = t.c.run(i);
-        let joined = i > 0 && (c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–' | '+' | '_' | '#') && i > 1 && !c[i - 2].is_whitespace());
+        let joined = i > 0 && (crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–' | '+' | '_' | '#') && i > 1 && !c[i - 2].is_whitespace());
         // (2 000 1 mai)
         let spaced = i > 1 && c[i - 1] == ' ' && c[i - 2].is_ascii_digit();
         match (e - i <= 4 && !joined && !spaced).then(|| one(&t, i, e, lang)).flatten() {

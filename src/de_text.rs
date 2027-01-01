@@ -48,7 +48,7 @@ impl Text<'_> {
         while k > 0 && matches!(self.c[k - 1], '.' | ':' | ' ') {
             k -= 1;
         }
-        let from = (0..k).rev().take(24).take_while(|&j| self.c[j].is_alphabetic()).last().unwrap_or(k);
+        let from = (0..k).rev().take(24).take_while(|&j| crate::chars::letter(self.c[j])).last().unwrap_or(k);
         match self.c[from..k].iter().collect::<String>().to_lowercase().as_str() {
             "tel" | "telefon" | "telefonnummer" | "fon" | "fax" | "faxnummer" | "telefax" | "mobil" | "mobiltelefon" | "mobilfunk" | "mobilnummer" | "handy" | "handynummer" | "rufnummer"
             | "hotline" | "durchwahl" => 1 + u8::from(mark),
@@ -120,17 +120,17 @@ impl Text<'_> {
 
 /// The text with these numbers written as digit words; `None` when there are none.
 pub fn digit_strings(text: &str) -> Option<String> {
-    if !text.contains(|c: char| c.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Text { c: Cursor(&c) };
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() + 32), 0, false);
     while i < c.len() {
         let before = i.checked_sub(1).map_or(' ', |k| c[k]);
         let starts = c[i].is_ascii_digit() || matches!(c[i], '+' | '(') && c.get(i + 1).is_some_and(|d| d.is_ascii_digit() || *d == '(');
-        let free = !before.is_alphanumeric() && !(matches!(before, '.' | ',' | '/' | ':' | '-' | '€' | '$' | '£') && i > 1 && c[i - 2].is_alphanumeric());
-        let country = before == '-' && i > 1 && c[i - 2] == 'D' && (i < 3 || !c[i - 3].is_alphanumeric());
+        let free = !before.is_alphanumeric() && !(matches!(before, '.' | ',' | '/' | ':' | '-' | '€' | '$' | '£') && i > 1 && crate::chars::letter_or_number(c[i - 2]));
+        let country = before == '-' && i > 1 && c[i - 2] == 'D' && (i < 3 || !crate::chars::letter_or_number(c[i - 3]));
         let found = if !starts { None } else if free { t.phone(i).or_else(|| t.postcode(i)) } else if country { t.postcode(i) } else { None };
         if let Some((w, e)) = found {
             if country {

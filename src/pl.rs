@@ -11,6 +11,7 @@
 //! `ɕ ʑ tɕ dʑ ɲ`, `ł` as `w`, h/ch as `x` (`ç` before i), and the primary stress
 //! mark `ˈ` immediately before the stressed vowel.
 
+use crate::memo::{endings, paired};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -258,14 +259,14 @@ pub fn word(w: &str) -> String {
         let parts: Vec<String> = lw.split('-').map(word).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
-    let lw: String = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let lw: String = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if lw.is_empty() {
         return String::new();
     }
     if let Some((_, ph)) = PHON.iter().find(|(k, _)| *k == lw) {
         return ph.to_string();
     }
-    if let Some((_, re)) = RESPELL.iter().chain(ABBREV).find(|(k, _)| *k == lw) {
+    if let Some(re) = paired!(&lw, &'static str, RESPELL, ABBREV) {
         if *re != lw {
             return re.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }
@@ -274,7 +275,7 @@ pub fn word(w: &str) -> String {
         return word(&r);
     }
     let respelled = stems(&lw);
-    let c: Vec<char> = respelled.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&respelled);
     // a lone consonant letter (abbreviations: r., s., m) is read by its name
     if c.len() == 1 && (!is_vowel_letter(c[0]) || c[0] == 'y') && !matches!(c[0], 'w' | 'z') && c[0].is_ascii_alphabetic() {
         let name = LETTERS.unwrap()[(c[0] as u8 - b'a') as usize];
@@ -737,13 +738,13 @@ fn stress_from_end(lw: &str, nvowels: usize) -> usize {
     if let Some(last) = lw.chars().last() {
         if matches!(last, 'a' | 'i' | 'ą' | 'ę' | 'o' | 'e' | 'u') {
             let stem = &lw[..lw.len() - last.len_utf8()];
-            if YKA_STEMS.iter().any(|s| stem.ends_with(s)) {
+            if endings!(&stem, YKA_STEMS).next().is_some() {
                 return 2;
             }
             // dative/locative -yce/-ice: the k softens to c
             if last == 'e' && stem.ends_with('c') {
                 let kstem = format!("{}k", &stem[..stem.len() - 1]);
-                if YKA_STEMS.iter().any(|s| kstem.ends_with(s)) {
+                if endings!(&kstem, YKA_STEMS).next().is_some() {
                     return 2;
                 }
             }
@@ -810,7 +811,7 @@ const WEAK: &[&str] = &["na", "do", "ze", "po", "za", "przez", "przy", "pod", "n
 /// voiced obstruent (other than w/rz), and the prepositions w/z take the voicing
 /// of the next word's first consonant.
 pub fn join(words: &mut [Out]) {
-    crate::unstress(words, WEAK, false);
+    crate::unstress(words, |w| crate::memo::listed!(w, WEAK), false);
     for k in 1..words.len() {
         let (a, b) = words.split_at_mut(k);
         let prev = &mut a[k - 1];
@@ -963,6 +964,13 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](RESPELL, ABBREV),
+    endings(YKA_STEMS),
+    listed(WEAK),
+);
 
 #[cfg(test)]
 mod tests {

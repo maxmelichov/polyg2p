@@ -22,6 +22,7 @@
 //! consonants are marked wherever Ukrainian has them, obstruents never devoice
 //! before voiceless consonants or word-finally, and в never becomes `f`.
 
+use crate::memo::{Seed, paired};
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
@@ -208,30 +209,34 @@ const COMMON: &[(&str, u8)] = &[
     ("харків", 1), ("дніпро", 0), ("донецьк", 0), ("європа", 1), ("європи", 1), ("росія", 1), ("росії", 1),
 ];
 
+type Table = HashMap<&'static str, u8, Seed>;
+
 /// Lexicon + ending statistics, loaded once.
 struct Res {
     /// ending -> stress index from the end
-    suffix: HashMap<String, u8>,
+    suffix: Table,
     /// word start -> stress index from the start (stems with fixed stress)
-    stem: HashMap<String, u8>,
+    stem: Table,
     /// single forms -> stress index from the end: hand-written, and Hrinchenko's of 1909
-    hand: HashMap<String, u8>,
-    hrinchenko: HashMap<String, u8>,
+    hand: Table,
+    hrinchenko: Table,
     /// lines of `FORMS_TSV`: the sets of endings, the stems
     ends: Vec<&'static str>,
     stems: Vec<&'static str>,
+    /// where the lines of a stem begin in `stems`
+    at: HashMap<&'static str, u32, Seed>,
     lex: Option<Lexicon>,
     /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
     ctx: Option<Vec<u8>>,
 }
 
-fn load_table(tsv: &str) -> HashMap<String, u8> {
-    let mut t = HashMap::new();
+fn load_table(tsv: &'static str) -> Table {
+    let mut t = Table::default();
     for line in tsv.lines() {
         let mut f = line.split('\t');
         if let (Some(e), Some(st)) = (f.next(), f.next()) {
             if let Ok(st) = st.parse() {
-                t.insert(e.to_string(), st);
+                t.insert(e, st);
             }
         }
     }
@@ -255,7 +260,12 @@ fn res() -> &'static Res {
         });
         let (ends, stems) = FORMS_TSV.split_once("\n\n").unwrap_or_default();
         let ends = ends.lines().filter(|l| !l.starts_with('#')).collect();
-        Res { suffix, stem, ends, stems: stems.lines().collect(), hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
+        let stems: Vec<&'static str> = stems.lines().collect();
+        let mut at = HashMap::with_capacity_and_hasher(stems.len(), Seed::default());
+        for (k, l) in stems.iter().enumerate() {
+            at.entry(first_column(l)).or_insert(k as u32);
+        }
+        Res { suffix, stem, ends, stems, at, hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
     })
 }
 
@@ -270,12 +280,12 @@ fn is_cyr(c: char) -> bool {
 /// the plural of хода́ after a number.
 fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     let r = res();
-    let listed = |t: &[(&str, u8)]| t.iter().find(|(w, _)| *w == lw).map(|&(_, st)| st as usize).filter(|&st| st < nv);
-    if let Some(st) = listed(CLOSED) {
+    let fits = |st: Option<u8>| st.map(usize::from).filter(|&st| st < nv);
+    if let Some(st) = fits(paired!(lw, u8, CLOSED)) {
         return Some(st);
     }
-    let get = |t: &HashMap<String, u8>| t.get(lw).map(|&st| st as usize).filter(|&st| st < nv);
-    let hand = || listed(COMMON).or_else(|| get(&r.hand));
+    let get = |t: &Table| fits(t.get(lw).copied());
+    let hand = || fits(paired!(lw, u8, COMMON)).or_else(|| get(&r.hand));
     if let Some(v) = r.lex.as_ref().and_then(|l| l.get(lw)) {
         let all: Vec<usize> = v.split(',').filter_map(|x| x.parse().ok()).filter(|&st| st < nv).collect();
         // of several stresses the one written by hand here; ро́бить, пла́тить he does, pays, not роби́ть, a dialect form of робити
@@ -289,13 +299,16 @@ fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     hand().or_else(|| get(&r.hrinchenko))
 }
 
+fn first_column(l: &'static str) -> &'static str {
+    l.split_once('\t').map_or(l, |x| x.0)
+}
+
 /// The stress of a form of Hrinchenko's dictionary (`FORMS_TSV`), else `None`.
 fn printed_form(r: &Res, lw: &str, nv: usize) -> Option<usize> {
-    let stem = |l: &'static str| l.split('\t').next().unwrap_or("");
     for (cut, _) in lw.char_indices().skip(2).chain([(lw.len(), ' ')]) {
         let (start, end) = (&lw[..cut], if cut == lw.len() { "-" } else { &lw[cut..] });
-        let at = r.stems.partition_point(|l| stem(l) < start);
-        for l in r.stems[at..].iter().take_while(|l| stem(l) == start) {
+        let Some(&at) = r.at.get(start) else { continue };
+        for l in r.stems[at as usize..].iter().take_while(|l| first_column(l) == start) {
             let mut f = l.split('\t').skip(1).filter_map(|x| x.parse::<usize>().ok());
             if let (Some(k), Some(set)) = (f.next(), f.next()) {
                 if k < nv && r.ends.get(set).is_some_and(|s| s.split(' ').any(|e| e == end)) {
@@ -348,14 +361,10 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
     1
 }
 
-fn stem_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize> {
-    let idx: Vec<usize> = lw.char_indices().map(|(b, _)| b).collect();
-    let n = idx.len();
-    if n < 5 {
-        return None;
-    }
-    for k in (4..=8.min(n - 1)).rev() {
-        if let Some(&st) = table.get(&lw[..idx[k]]) {
+fn stem_stress(table: &Table, lw: &str, nv: usize) -> Option<usize> {
+    // the first 8 to 4 letters, of a longer word
+    for (k, _) in lw.char_indices().take(9).skip(4).collect::<Vec<_>>().into_iter().rev() {
+        if let Some(&st) = table.get(&lw[..k]) {
             if (st as usize) < nv {
                 return Some(nv - 1 - st as usize);
             }
@@ -364,7 +373,7 @@ fn stem_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize
     None
 }
 
-fn suffix_stress(table: &HashMap<String, u8>, lw: &str, nv: usize) -> Option<usize> {
+fn suffix_stress(table: &Table, lw: &str, nv: usize) -> Option<usize> {
     let idx: Vec<usize> = lw.char_indices().map(|(b, _)| b).collect();
     let n = idx.len();
     for k in (1..=9).rev() {
@@ -451,6 +460,9 @@ fn latin_to_cyr(c: char) -> &'static str {
 
 /// The letters the rules know: apostrophe variants, foreign Cyrillic and Latin letters mapped, the rest dropped.
 fn clean(lw: &str) -> String {
+    if lw.chars().all(|c| matches!(c, 'а'..='щ' | 'ь' | 'ю' | 'я' | 'і' | 'ї' | 'є' | 'ґ')) {
+        return lw.to_string();
+    }
     let mut out = String::with_capacity(lw.len());
     for c in lw.chars() {
         match c {
@@ -499,7 +511,7 @@ pub fn word(lw: &str) -> String {
 }
 
 fn realize(lw: &str, nv: usize, st_from_end: usize, level: u8) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let n = c.len();
     let at = |i: usize| -> char { if i < n { c[i] } else { '#' } };
     let mut segs: Vec<Seg> = Vec::with_capacity(n + 4);
@@ -610,11 +622,8 @@ fn realize(lw: &str, nv: usize, st_from_end: usize, level: u8) -> String {
         i += 1;
     }
     // stress
-    let vidx: Vec<usize> = segs.iter().enumerate().filter(|(_, s)| s.k == K::Vowel).map(|(i, _)| i).collect();
-    if let Some(&ix) = vidx.get(nv.saturating_sub(1).saturating_sub(st_from_end)) {
-        if level > 0 && !vidx.is_empty() {
-            segs[ix].stressed = true;
-        }
+    if level > 0 && let Some(s) = segs.iter_mut().filter(|s| s.k == K::Vowel).nth(nv.saturating_sub(1).saturating_sub(st_from_end)) {
+        s.stressed = true;
     }
     assimilate(lw, &mut segs);
     render(&segs)
@@ -780,7 +789,7 @@ const RETRACTING: &[&str] =
 
 /// The readings the lexicon lists for a form, when there are several: (vowel index from the end, grammar codes), the default first.
 fn readings(lw: &str) -> Option<Vec<(usize, &'static str)>> {
-    if CLOSED.iter().any(|(w, _)| *w == lw) {
+    if paired!(lw, u8, CLOSED).is_some() {
         return None;
     }
     let v = res().lex.as_ref()?.get_all(lw)?;
@@ -895,7 +904,7 @@ fn no_noun(w: &str, lang: Lang) -> bool {
 /// right before it gives the case, an adjective its own, a noun the genitive (жителі міста Києва); else it is the nominative; `обл.` takes the case of the adjective before it.
 pub fn places(text: &str, lang: Lang) -> Option<String> {
     let table = if lang == Lang::Uk { SHORT_UK } else { SHORT_BE };
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let letter = |i: usize| c.get(i).is_some_and(|x| x.is_alphabetic() || matches!(x, '\'' | '’' | 'ʼ' | '-' | '\u{301}'));
     let (mut out, mut at) = (String::new(), 0);
     for i in 0..c.len() {
@@ -997,7 +1006,8 @@ pub fn join(outs: &mut [Out]) {
     let (mut toks, mut at) = (Vec::with_capacity(outs.len() + 8), Vec::with_capacity(outs.len()));
     for o in outs.iter() {
         at.push(toks.len());
-        toks.push(clean(&o.src).replace('\u{301}', ""));
+        let w = clean(&o.src);
+        toks.push(if w.contains('\u{301}') { w.replace('\u{301}', "") } else { w });
         toks.extend(o.punct.chars().filter(|c| !c.is_whitespace()).map(String::from));
     }
     let tok = |i: usize, d: isize| i.checked_add_signed(d).and_then(|k| toks.get(k)).map_or("#", |s| s.as_str());
@@ -1045,7 +1055,7 @@ pub fn join(outs: &mut [Out]) {
         }
     }
     crate::voicing(outs, &["з", "із", "без", "через"], false);
-    crate::unstress(outs, WEAK, false);
+    crate::unstress(outs, |w| crate::memo::listed!(w, WEAK), false);
 }
 
 const ONES: [&str; 20] = [
@@ -1145,8 +1155,29 @@ pub fn symbol(c: char) -> Option<&'static str> {
 }
 
 #[cfg(test)]
+crate::memo::agree!(
+    paired[u8](CLOSED),
+    paired[u8](COMMON),
+    listed(WEAK),
+);
+
+#[cfg(test)]
 mod tests {
     use super::{cardinal, printed_form, res, stress_from_end, vowels, word};
+
+    #[test]
+    fn the_index_of_the_stems_is_their_order() {
+        let r = super::res();
+        assert!(r.stems.is_sorted_by_key(|l| super::first_column(l)));
+        for l in &r.stems {
+            let stem = super::first_column(l);
+            for s in [stem, &stem[..stem.char_indices().next_back().map_or(0, |x| x.0)]] {
+                let k = r.stems.partition_point(|l| super::first_column(l) < s);
+                let first = r.stems.get(k).is_some_and(|l| super::first_column(l) == s).then_some(k as u32);
+                assert_eq!(r.at.get(s).copied(), first, "{s}");
+            }
+        }
+    }
 
     #[test]
     fn letters_and_softening() {

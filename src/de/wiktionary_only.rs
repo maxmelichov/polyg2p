@@ -163,8 +163,13 @@ const WORDS: &[(&str, &str)] = &[
 ];
 
 pub fn get(w: &str) -> Option<&'static str> {
-    WORDS.binary_search_by(|(k, _)| (*k).cmp(w)).ok().map(|k| WORDS[k].1)
+    crate::memo::paired!(w, &'static str, WORDS)
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](WORDS),
+);
 
 #[cfg(test)]
 mod tests {

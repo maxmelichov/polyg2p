@@ -47,6 +47,32 @@ pub fn foreign_sh(p: String) -> String {
     out + rest
 }
 
+/// The characters of `text`, with room for all of them from the start.
+pub fn vec(text: &str) -> Vec<char> {
+    if text.is_ascii() {
+        return text.bytes().map(char::from).collect();
+    }
+    let mut c = Vec::with_capacity(text.len());
+    c.extend(text.chars());
+    c
+}
+
+/// Has the text a byte for which `f` holds? All bytes of a stretch are looked at, which is faster than to stop at the first.
+#[inline]
+pub fn any_byte(text: &str, f: impl Fn(u8) -> bool) -> bool {
+    text.as_bytes().chunks(64).any(|c| c.iter().fold(false, |seen, &b| seen | f(b)))
+}
+
+/// Has the text an ASCII digit?
+pub fn has_digit(text: &str) -> bool {
+    any_byte(text, |b| b.is_ascii_digit())
+}
+
+/// Has the text a digit of another script (`native_digit`)? The first of them, ٠, begins with the byte D9.
+pub fn has_native_digit(text: &str) -> bool {
+    any_byte(text, |b| b >= 0xD9) && text.chars().any(|c| crate::native_digit(c).is_some())
+}
+
 #[inline]
 fn class(c: char) -> Option<u8> {
     let c = c as usize;
@@ -73,7 +99,8 @@ pub fn number(c: char) -> bool {
 
 /// The text composed (NFC).
 pub fn nfc(text: &str) -> Cow<'_, str> {
-    if text.is_ascii() || text.chars().all(|c| c.is_ascii() || class(c).is_some_and(|k| k & COMPOSED != 0)) {
+    // (no letter before U+0300 is changed)
+    if !any_byte(text, |b| b >= 0xCC) || text.chars().all(|c| c.is_ascii() || class(c).is_some_and(|k| k & COMPOSED != 0)) {
         return text.into();
     }
     if let Some(t) = indic(text) {
@@ -169,6 +196,18 @@ mod tests {
         for c in (0..0x11000).filter_map(char::from_u32) {
             assert_eq!((super::letter(c), super::letter_or_number(c)), (c.is_alphabetic(), c.is_alphanumeric()), "{c:?}");
         }
+    }
+
+    #[test]
+    fn looks_for_bytes_and_digits() {
+        for t in ["", "abc", "a1", "né", "٣", "२०", "१", "𝟐", &"x".repeat(200), &format!("{}7", "x".repeat(200))] {
+            assert_eq!(super::vec(t), t.chars().collect::<Vec<_>>());
+            assert_eq!(super::has_digit(t), t.contains(|c: char| c.is_ascii_digit()), "{t}");
+            assert_eq!(super::has_native_digit(t), t.chars().any(|c| crate::native_digit(c).is_some()), "{t}");
+        }
+        // every native digit begins with a byte from D9 on
+        let first = |c: char| c.encode_utf8(&mut [0; 4]).as_bytes()[0];
+        assert!((0..0x11_0000).filter_map(char::from_u32).filter(|&c| crate::native_digit(c).is_some()).all(|c| first(c) >= 0xD9));
     }
 
     #[test]

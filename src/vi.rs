@@ -256,7 +256,7 @@ fn regional(s: &[char], tone: u8, func: bool, r: Region) -> Option<String> {
             _ => nuc,
         };
     }
-    let cs: Vec<char> = nuc.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&nuc);
     let (mut glide, mut v, mut off) = if qu && cs.len() >= 2 && cs[0] == 'u' {
         let (_, v, off) = nucleus(&cs[1..], fin)?;
         ("w", v, off)
@@ -413,7 +413,7 @@ fn northern(s: &[char], tone: u8, func: bool) -> Option<String> {
 
 pub fn word(lw: &str) -> String {
     // a hyphenated compound (quốc-gia, Nguyễn-Du) is read syllable by syllable
-    if lw.contains('-') && lw.chars().any(char::is_alphabetic) {
+    if lw.contains('-') && lw.chars().any(crate::chars::letter) {
         return lw.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     let (s, tone) = letters(lw);
@@ -643,7 +643,7 @@ fn return_letter(c: char) -> &'static str {
 pub fn prenormalize(text: &str) -> String {
     // T.Ư. (trung ương) is not spelled
     let text = text.replace("T.Ư.", "Trung ương").replace("T.Ư", "Trung ương");
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let c: Vec<char> = cs
         .iter()
         .enumerate()

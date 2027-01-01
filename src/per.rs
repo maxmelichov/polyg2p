@@ -104,7 +104,7 @@ impl Pass<'_> {
         let sign = |c: char| crate::num::is_currency(c) || matches!(c, '₺' | '₫' | '₦' | '₭' | '₼' | '₾' | '֏' | '฿' | '៛' | '؋');
         // $5/kg, US$5/kg, Rs 50/kg
         if e > 0 && digit(self.c[e - 1]) {
-            let a = self.number(e).or_else(|| (0..e).rev().find(|&k| !digit(self.c[k]) && !matches!(self.c[k], '.' | ',')).filter(|&k| sign(self.c[k]) || self.c[k].is_alphabetic()).map(|k| k + 1))?;
+            let a = self.number(e).or_else(|| (0..e).rev().find(|&k| !digit(self.c[k]) && !matches!(self.c[k], '.' | ',')).filter(|&k| sign(self.c[k]) || crate::chars::letter(self.c[k])).map(|k| k + 1))?;
             let z = skip(a);
             let mut s = z;
             while s > 0 && (Self::letter(self.c[s - 1]) || sign(self.c[s - 1]) || self.c[s - 1] == '.' && s > 1 && Self::letter(self.c[s - 2])) {
@@ -245,7 +245,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let rows = rows(lang)?;
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { c: Cursor(&c), lang };
     let mut out = String::with_capacity(text.len() + 32);
     let mut done = 0;

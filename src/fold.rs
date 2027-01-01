@@ -7,58 +7,38 @@ pub fn fold(s: &str) -> String {
     // diacritics outside the espeak phoneme vocabulary -> their in-vocabulary IPA equivalents:
     // ring above (espeak's voiceless mark) -> ring below; vertical line above -> syllabic
     let s = crate::chars::nfd(s);
-    let mark = |c: char| match c { '\u{030A}' => '\u{0325}', '\u{030D}' => '\u{0329}', c => c };
+    let b = s.as_bytes();
     let mut out = String::with_capacity(s.len());
-    let mut rest = &*s;
-    while let Some(c) = rest.chars().next() {
-        // only t and d begin a ligature: everything before the next one is copied
-        if !matches!(c, 't' | 'd') {
-            let e = rest.find(['t', 'd', '\u{030A}', '\u{030D}']).unwrap_or(rest.len());
-            if e > 0 {
-                out.push_str(&rest[..e]);
-                rest = &rest[e..];
-            } else {
-                out.push(mark(c));
-                rest = &rest[c.len_utf8()..];
-            }
-            continue;
-        }
-        let mut ahead = rest[1..].chars();
-        let n = ahead.next();
-        let tie = n == Some('\u{0361}');
-        let second = if tie { ahead.next() } else { n };
-        // the bytes of the pair
-        let skip = 1 + if tie { 2 } else { 0 } + second.map_or(0, char::len_utf8);
-        match (c, second) {
-            ('t', Some('ʃ')) => {
-                out.push('ʧ');
-                rest = &rest[skip..];
-                continue;
-            }
-            ('d', Some('ʒ')) => {
-                out.push('ʤ');
-                rest = &rest[skip..];
-                continue;
-            }
-            ('d', Some('z')) => {
-                out.push('ʣ');
-                rest = &rest[skip..];
-                continue;
-            }
-            ('t', Some('s')) => {
-                // normalize_text folds "ts" only at the end of a word (or with a tie bar)
-                let after = ahead.next();
-                if tie || after.map_or(true, |a| !a.is_alphanumeric() && !crate::text::is_mark(a)) {
-                    out.push('ʦ');
-                    rest = &rest[skip..];
-                    continue;
+    // everything before `done` is in `out`
+    let (mut i, mut done) = (0, 0);
+    while i < b.len() {
+        // only t and d begin a ligature, and the marks are two bytes: everything else is copied
+        let (ligature, n) = match b[i] {
+            0xCC if b[i + 1] == 0x8A => ("\u{0325}", 2),
+            0xCC if b[i + 1] == 0x8D => ("\u{0329}", 2),
+            b't' | b'd' => {
+                let tie = s[i + 1..].starts_with('\u{0361}');
+                let at = i + if tie { 3 } else { 1 };
+                let rest = &s[at..];
+                match b[i] {
+                    b't' if rest.starts_with('ʃ') => ("ʧ", at + 2 - i),
+                    b'd' if rest.starts_with('ʒ') => ("ʤ", at + 2 - i),
+                    b'd' if rest.starts_with('z') => ("ʣ", at + 1 - i),
+                    // normalize_text folds "ts" only at the end of a word (or with a tie bar)
+                    b't' if rest.starts_with('s') && (tie || !rest[1..].starts_with(|a: char| a.is_alphanumeric() || crate::text::is_mark(a))) => ("ʦ", at + 1 - i),
+                    _ => ("", 1),
                 }
             }
-            _ => {}
+            _ => ("", 1),
+        };
+        if !ligature.is_empty() {
+            out.push_str(&s[done..i]);
+            out.push_str(ligature);
+            done = i + n;
         }
-        out.push(c);
-        rest = &rest[1..];
+        i += n;
     }
+    out.push_str(&s[done..]);
     out
 }
 

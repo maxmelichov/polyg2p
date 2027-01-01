@@ -244,21 +244,21 @@ fn compound(lang: Lang, n: u32, tail: &str) -> Option<String> {
 /// `text` with those numerals as words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let compounds = matches!(lang, Lang::Mk | Lang::Bg);
-    if !compounds && names(lang).is_empty() || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X')) {
+    if !compounds && names(lang).is_empty() || !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let r = Cursor(&c);
     let mut out = String::with_capacity(text.len() + 24);
     let (mut i, mut changed) = (0, false);
     let (mut prev, mut prev_end) = (String::new(), usize::MAX);
     while i < c.len() {
-        if !c[i].is_alphanumeric() {
+        if !crate::chars::letter_or_number(c[i]) {
             out.push(c[i]);
             i += 1;
             continue;
         }
-        let e = (i..c.len()).find(|&k| !c[k].is_alphanumeric()).unwrap_or(c.len());
+        let e = (i..c.len()).find(|&k| !crate::chars::letter_or_number(c[k])).unwrap_or(c.len());
         let w: String = c[i..e].iter().collect();
         let free = i == 0 || !matches!(c[i - 1], '-' | '–' | '.' | ',' | '\'' | '’' | '/' | '&' | ':');
         let digits = w.len() <= 3 && w.bytes().all(|b| b.is_ascii_digit());

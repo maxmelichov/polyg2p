@@ -19,10 +19,10 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 ]);
 
 pub fn word(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
-    let cs: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let cs: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     let n = cs.len();
     let at = |k: usize| if k < n { cs[k] } else { '\0' };
     let mut out = String::new();

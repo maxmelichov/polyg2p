@@ -58,7 +58,7 @@ const CZECH: &[(&str, &str)] = &[("w", "v"), ("di", "dy"), ("ti", "ty"), ("ni", 
 
 /// The sounds of a listed word and its marks.
 fn entry(w: &str) -> Option<(&'static str, &'static str)> {
-    static M: OnceLock<HashMap<&'static str, (&'static str, &'static str)>> = OnceLock::new();
+    static M: OnceLock<HashMap<&'static str, (&'static str, &'static str), crate::memo::Seed>> = OnceLock::new();
     let m = M.get_or_init(|| {
         let lines = include_str!("../data/english_loans.txt").lines().filter(|l| !l.starts_with('#'));
         lines.filter_map(|l| l.split_once(' ')).map(|(w, r)| (w, r.split_once(' ').unwrap_or((r, "")))).collect()

@@ -18,6 +18,7 @@
 //!
 //! Rules and words with no page named beside them rest on development words; the ones added outside the dev-only block agree with the DCVB or the FestCat dictionary, used as a check only.
 
+use crate::memo::listed;
 use crate::Out;
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -426,10 +427,10 @@ const CLOSED_WORDS: &[&str] = &[
 /// exceptions first, then the ending statistics.
 fn is_open(letters: &[char], si: usize) -> bool {
     let w: String = letters.iter().collect::<String>().replace('ł', "l·l");
-    if OPEN_WORDS.contains(&w.as_str()) || OPEN_WORDS_DEV.contains(&w.as_str()) {
+    if listed!(&w, OPEN_WORDS, OPEN_WORDS_DEV) {
         return true;
     }
-    if CLOSED_WORDS.contains(&w.as_str()) || CLOSED_WORDS_DEV.contains(&w.as_str()) {
+    if listed!(&w, CLOSED_WORDS, CLOSED_WORDS_DEV) {
         return false;
     }
     if let Some(open) = open_by_ending(&w, si, letters) {
@@ -445,7 +446,7 @@ fn is_open(letters: &[char], si: usize) -> bool {
     let rest: String = letters[si + 1..].iter().collect();
     let prev = if si > 0 { letters[si - 1] } else { '#' };
     let mut best: Option<f32> = None;
-    let rest_chars: Vec<char> = rest.chars().collect();
+    let rest_chars: Vec<char> = crate::chars::vec(&rest);
     for k in 0..=rest_chars.len() {
         let mut key = String::new();
         key.push(sv);
@@ -536,7 +537,7 @@ fn is_spanish(w: &str) -> bool {
 
 /// A Spanish reading in the notation of this module: r at the end of a syllable (karmen).
 fn spanish(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     (0..c.len()).map(|i| if c[i] == 'ɾ' && c.get(i + 1).is_none_or(|&x| !"aeioujwˈ".contains(x)) { 'r' } else { c[i] }).collect()
 }
 
@@ -550,8 +551,8 @@ pub fn word(w: &str) -> String {
     if !lw.contains(['-', '\'']) && is_spanish(&lw) {
         return spanish(&crate::es::word(&lw.replace('à', "á")));
     }
-    let lw = lw.replace("l·l", "ł").replace("ŀl", "ł").replace('·', "");
-    if lw.chars().all(|c| !c.is_alphabetic()) {
+    let lw = if lw.contains(['·', 'ŀ']) { lw.replace("l·l", "ł").replace("ŀl", "ł").replace('·', "") } else { lw };
+    if lw.chars().all(|c| !crate::chars::letter(c)) {
         return String::new();
     }
     // hyphenated compounds: each part keeps its stress; enclitics are unstressed
@@ -735,7 +736,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
     }
     let folded = lw.contains(['á', 'ñ']).then(|| lw.replace('á', "a").replace('ñ', "ny"));
     let lw = folded.as_deref().unwrap_or(lw);
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     let n = c.len();
     if n == 0 {
         return String::new();
@@ -1143,8 +1144,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
     }
     let with_end: String = lw.chars().chain(['#']).collect();
     for (pre, idx, phone, not) in COMPOUND {
-        if n > pre.chars().count() + 2
-            && with_end.strip_prefix(pre).is_some_and(|rest| !not.iter().any(|x| rest.starts_with(x)))
+        if with_end.strip_prefix(pre).is_some_and(|rest| !not.iter().any(|x| rest.starts_with(x)))
+            && n > pre.chars().count() + 2
         {
             if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
                 segs[nuclei[p]].ph = phone;
@@ -1561,6 +1562,12 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    listed(OPEN_WORDS, OPEN_WORDS_DEV),
+    listed(CLOSED_WORDS, CLOSED_WORDS_DEV),
+);
 
 #[cfg(test)]
 mod tests {

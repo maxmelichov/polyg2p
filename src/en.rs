@@ -618,8 +618,8 @@ impl English {
         }
         let p = crate::en_medicine::generic(lw).or_else(|| self.decompose(lw, name)).or_else(|| crate::en_derive::pinyin(lw, name)).or_else(|| self.derive(lw, name, true)).or_else(|| self.long_word(lw)).unwrap_or_else(|| match &self.model {
             // a letter of another script glued to the word (Samsung은) is not something the model can read
-            Some(m) if lw.chars().any(|c| c.is_alphabetic() && !is_latin(c)) && lw.chars().any(|c| c.is_ascii_alphabetic()) => {
-                m.predict(&lw.chars().filter(|&c| !c.is_alphabetic() || is_latin(c)).collect::<String>())
+            Some(m) if lw.chars().any(|c| crate::chars::letter(c) && !is_latin(c)) && lw.chars().any(|c| c.is_ascii_alphabetic()) => {
+                m.predict(&lw.chars().filter(|&c| !crate::chars::letter(c) || is_latin(c)).collect::<String>())
             }
             Some(m) => near(m.predict(lw)),
             None => self.spell(lw),
@@ -955,9 +955,9 @@ impl English {
         if let Some(f) = self.func.get(lw.as_str()) {
             return f.to_string();
         }
-        let caps = !(w.contains('-') && w.split('-').any(|x| x.chars().count() >= 3)) && w.chars().all(|c| !c.is_lowercase()) && w.chars().filter(|c| c.is_alphabetic()).count() >= 2;
+        let caps = !(w.contains('-') && w.split('-').any(|x| x.chars().count() >= 3)) && w.chars().all(|c| !c.is_lowercase()) && w.chars().filter(|c| crate::chars::letter(*c)).count() >= 2;
         if caps {
-            let n = w.chars().filter(|c| c.is_alphabetic()).count();
+            let n = w.chars().filter(|c| crate::chars::letter(*c)).count();
             let known = self.lookup(&lw).is_some();
             let has_vowel = lw.chars().any(|c| "aeiouy".contains(c));
             if n <= 3 && !caps_word(&lw) && !crate::en_text::CAPS_WORDS.contains(&w) || !has_vowel || (!known && n <= 5) {
@@ -1111,9 +1111,11 @@ impl English {
             }
         }
         let mut k = 0;
+        let mut key = String::new();
         while k + 1 < n {
             if !outs[k].pause_after && !outs[k + 1].src.is_empty() {
-                let key = format!("{} {}", outs[k].src, outs[k + 1].src);
+                key.clear();
+                key.extend([&outs[k].src, " ", &outs[k + 1].src]);
                 if let Some(m) = self.merge.get(key.as_str()) {
                     outs[k].ph = m.to_string();
                     outs[k].punct = std::mem::take(&mut outs[k + 1].punct);

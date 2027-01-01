@@ -690,12 +690,12 @@ const CENTURY: &[(&str, &str, &str)] = &[("ca", "s. ", "segle "), ("es", "s. ", 
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let lang = if lang == Lang::ZhTw { lang } else { lang.base() };
     let code = if lang.ar_dialect().is_some() { "ar" } else if lang.code() == "pbu" { "ps" } else { lang.code() };
-    let digits = text.bytes().any(|b| b.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
+    let digits = crate::chars::has_digit(text) || crate::chars::has_native_digit(text);
     let century = CENTURY.iter().any(|x| x.0 == code && text.contains(x.1));
     if !digits && !century && table(ANY, code).is_none_or(|t| !t.iter().any(|(k, _)| text.contains(k))) && !(lang == Lang::De && text.contains("str.")) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { c: Cursor(&c), lang, code };
     let money: Vec<&(&str, &str, &str)> = MONEY.iter().filter(|m| m.0 == code).collect();
     let mut out = String::with_capacity(text.len() + 16);

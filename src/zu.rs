@@ -200,7 +200,7 @@ pub const ABBREV: &[(&str, &str)] = &[
 ];
 
 pub fn word(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     let lw: Vec<u8> = w.chars().filter(|c| c.is_ascii_lowercase()).map(|c| c as u8).collect();

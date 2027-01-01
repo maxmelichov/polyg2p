@@ -189,7 +189,7 @@ pub fn word(w: &str) -> String {
         let ph = render(&c, false, nuclei(&c).iter().position(|&i| i + 1 == before.chars().count()));
         return if r.ends_with('l') { ph.replace("u̯", "l") } else { ph };
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }

@@ -363,7 +363,7 @@ impl Parser {
 
     /// Parse one side of a context, or the left side of a rule.
     fn pattern(&mut self, s: &str, phon: bool) -> Result<Vec<El>, String> {
-        let cs: Vec<char> = s.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&s);
         let mut out: Vec<El> = Vec::new();
         let mut i = 0;
         let mut neg = false;
@@ -579,7 +579,7 @@ impl Parser {
         let sizes: Vec<usize> = lhs.iter().filter_map(|e| if let El::Class(m, ..) = e { Some(m.len()) } else { None }).collect();
         let mut out = Vec::new();
         if rhs != "0" {
-            let cs: Vec<char> = rhs.chars().collect();
+            let cs: Vec<char> = crate::chars::vec(&rhs);
             let (mut i, mut nth, mut st) = (0, 0usize, None);
             while i < cs.len() {
                 match cs[i] {
@@ -787,7 +787,7 @@ impl Rules {
                                 "ties" => p.r.keep_ties = v == "yes",
                                 "accents" => {
                                     for t in v.split_whitespace() {
-                                        let c: Vec<char> = t.chars().collect();
+                                        let c: Vec<char> = crate::chars::vec(&t);
                                         let [a, ':', b] = c[..] else { return Err("accents is LETTER:LETTER, separated by spaces".into()) };
                                         p.r.accents_same.push((a, b));
                                     }
@@ -799,7 +799,7 @@ impl Rules {
                                 "accents_suffix" => p.r.accents_suffix = v.split_whitespace().collect(),
                                 "typed" => {
                                     for t in v.split_whitespace() {
-                                        let c: Vec<char> = t.chars().collect();
+                                        let c: Vec<char> = crate::chars::vec(&t);
                                         let [a, ':', b] = c[..] else { return Err("typed is CHARACTER:LETTER, separated by spaces".into()) };
                                         if !b.is_alphabetic() || a.is_alphabetic() {
                                             return Err(format!("typed {t}: from a character that is not a letter to one that is"));
@@ -1091,7 +1091,7 @@ impl Rules {
             return None;
         }
         let letter = |c: Option<char>, vowel: bool| c.is_some_and(|c| c.is_alphabetic() && is_nucleus(c.encode_utf8(&mut [0; 4])) == vowel);
-        let long = |w: &str, n: usize| w.chars().filter(|c| c.is_alphabetic()).count() >= n;
+        let long = |w: &str, n: usize| w.chars().filter(|c| crate::chars::letter(*c)).count() >= n;
         self.accent_entry(k)
             .or_else(|| {
                 let of = |p: &&'static str| {
@@ -1447,7 +1447,7 @@ impl Rules {
         if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
             return original.into();
         }
-        let mut cs: Vec<char> = text.chars().collect();
+        let mut cs: Vec<char> = crate::chars::vec(&text);
         if !self.text.is_empty() {
             let mut w: Vec<Seg> = cs.iter().map(|&c| Seg { u: c as u32, s: 0 }).collect();
             for r in &self.text {
@@ -1527,7 +1527,7 @@ impl Rules {
             let Some(&(_, to)) = self.typed.iter().find(|(a, _)| *a == cs[i]) else { continue };
             let (l, r) = (i.checked_sub(1).map(|j| cs[j]), cs.get(i + 1).copied());
             let near = |f: &dyn Fn(char) -> bool| l.is_some_and(f) || r.is_some_and(f);
-            let letter = |c: char| c.is_alphabetic() || is_combining(c);
+            let letter = |c: char| crate::chars::letter(c) || is_combining(c);
             // a digit is a letter beside a small letter or between letters, not in a code (А1, Т1)
             let word = !cs[i].is_ascii_digit() || near(&char::is_lowercase) || l.is_some_and(letter) && r.is_some_and(letter);
             if near(&letter) && word && !near(&|c| c.is_ascii_digit()) {
@@ -1569,7 +1569,7 @@ impl Rules {
                     run.clear();
                     continue;
                 };
-                if caps > 1 && caps == run.chars().filter(|c| c.is_alphabetic()).count() {
+                if caps > 1 && caps == run.chars().filter(|c| crate::chars::letter(*c)).count() {
                     out.extend(new.chars().map(up));
                 } else if caps > 0 && run.chars().next().is_some_and(char::is_uppercase) {
                     let mut cs = new.chars();
@@ -1596,7 +1596,7 @@ impl Rules {
             return None;
         }
         let (joined, days) = (self.num.contains_key("%ordinal"), self.num.contains_key("%day"));
-        let cs: Vec<char> = text.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&text);
         let mut out = String::with_capacity(text.len());
         let mut i = 0;
         while i < cs.len() {
@@ -1634,7 +1634,7 @@ impl Rules {
                     let w: String = cs[e + 2..].iter().take_while(|c| c.is_alphabetic()).flat_map(|c| c.to_lowercase()).collect();
                     self.months.split_whitespace().any(|m| m == w)
                 } => {
-                    let named = self.today.split_whitespace().any(|w| out.trim_end().rsplit(|c: char| !c.is_alphabetic()).next() == Some(w));
+                    let named = self.today.split_whitespace().any(|w| out.trim_end().rsplit(|c: char| !crate::chars::letter(c)).next() == Some(w));
                     out.push_str(&self.number(if named && self.num.contains_key("%today") { "%today" } else { "%day" }, n).join(" "));
                     i = e + 1;
                 }
@@ -2488,7 +2488,7 @@ mod tests {
         for e in all().iter().filter(|e| e.script == "Latn" && e.rules().spelling_of.is_none()) {
             let r = e.rules();
             let l = crate::Lang::parse(e.code).unwrap();
-            for w in r.words.keys().filter(|w| w.chars().count() > 3 && w.chars().all(char::is_alphabetic) && w.chars().any(|c| !c.is_ascii() && !r.knows(c))).take(20) {
+            for w in r.words.keys().filter(|w| w.chars().count() > 3 && w.chars().all(crate::chars::letter) && w.chars().any(|c| !c.is_ascii() && !r.knows(c))).take(20) {
                 assert_eq!(g.phonemize(w, l), crate::fold_for_test(&r.word(w)), "{} {w}", e.code);
                 n += 1;
             }

@@ -19,6 +19,9 @@ pub const KEPT_PUNCT: &[char] = &['.', ',', '!', '?', ':', ';'];
 
 /// The four Myanmar signs that stand for words (၌ ၍ ၎ ၏) are punctuation in Unicode, and letters here.
 fn is_word_char(c: char) -> bool {
+    if c.is_ascii() {
+        return c.is_ascii_alphabetic();
+    }
     crate::chars::letter(c) || is_mark(c) || matches!(c, '\u{104C}'..='\u{104F}') || crate::ruleset::is_lent(c) || crate::sign_words::is_lent(c) || crate::english_run::is_lent(c)
 }
 
@@ -203,7 +206,7 @@ pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
     if longest <= MAX_DIGITS {
         return text.into();
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + text.len() / 8);
     // letters of the word so far; characters of the number so far
     let (mut run, mut num) = (0usize, 0usize);
@@ -296,7 +299,7 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
 
 /// `tokenize_marks`; `starts` gets the number of the first character of every token.
 pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mut starts: Option<&mut Vec<usize>>) -> Vec<Tok> {
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let mut out = Vec::with_capacity(chars.len() / 3 + 4);
     let mut i = 0;
     // `text[at.1..]` starts with character number `at.0`
@@ -328,7 +331,7 @@ pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mu
                     break;
                 }
             }
-            let bytes = |a: usize, b: usize| chars[a..b].iter().map(|c| c.len_utf8()).sum::<usize>();
+            let bytes = |a: usize, b: usize| if chars.len() == text.len() { b - a } else { chars[a..b].iter().map(|c| c.len_utf8()).sum::<usize>() };
             let from = at.1 + bytes(at.0, start);
             at = (i, from + bytes(start, i));
             let w = &text[from..at.1];
@@ -509,12 +512,12 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
 /// it, is read as the language's word for minus: "-3 °C" -> "minus 3 °C". "10-5", "A-3", "10 -5" and "5 - 3" are left alone.
 pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
     let Some(word) = minus_word(lang) else { return text.into() };
-    if !text.contains(['-', '\u{2212}']) {
+    if !crate::chars::any_byte(text, |b| matches!(b, b'-' | 0xE2)) || !text.contains(['-', '\u{2212}']) {
         return text.into();
     }
     // (some languages keep their own digits up to their number reader: hi -५)
     let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::norm::decimal(c).is_some();
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 8);
     for (i, &c) in chars.iter().enumerate() {
         if matches!(c, '-' | '\u{2212}') && chars.get(i + 1).is_some_and(|&d| digit(d)) {
@@ -562,7 +565,7 @@ pub(crate) fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static
 
 /// The words of a fraction, with a space only beside a letter, a figure or a hyphen: `равна одна вторая.`, `(ein Drittel)`.
 fn apart(out: &mut String, w: &str, next: Option<char>) {
-    let joins = |c: char| c.is_alphanumeric() || matches!(c, '-' | '–');
+    let joins = |c: char| crate::chars::letter_or_number(c) || matches!(c, '-' | '–');
     if out.ends_with(joins) {
         out.push(' ');
     }
@@ -580,7 +583,7 @@ fn is_share(lang: crate::Lang, c: &[char], i: usize) -> bool {
     let any = |starts: &[&str], ends: &[&str]| starts.contains(&w.as_str()) || ends.iter().any(|e| w.ends_with(e));
     let numbered = || {
         let l = (0..i).rev().find(|&k| !c[k].is_whitespace()).map_or(0, |k| k + 1);
-        let a = (0..l).rev().take_while(|&k| c[k].is_alphabetic()).last().unwrap_or(l);
+        let a = (0..l).rev().take_while(|&k| crate::chars::letter(c[k])).last().unwrap_or(l);
         let word = c[a..l].iter().collect::<String>().to_lowercase();
         let first = !c[..a].iter().rev().find(|c| !c.is_whitespace()).is_some_and(|c| !matches!(c, '.' | '!' | '?'));
         // ул. Ленина, 2/3; ul. 2/3
@@ -634,13 +637,14 @@ fn numero_word(lang: crate::Lang) -> Option<&'static str> {
 /// `§ 5`, `n° 5` (fr/it/es/pt), en `No. 5` and `St. John` (saint). Each only where the language has the word, and only
 /// in the shapes below; everything else is returned unchanged.
 pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
-    if !text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º']) && !(lang.base() == crate::Lang::En && (text.contains("o. ") || text.contains("St. "))) {
+    let sign = crate::chars::any_byte(text, |b| matches!(b, b'/' | 0xC2 | 0xE2)) && text.contains(['½', '¼', '¾', '⅓', '/', '§', '°', 'º']);
+    if !sign && !(lang.base() == crate::Lang::En && (text.contains("o. ") || text.contains("St. "))) {
         return text.into();
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let at = |i: usize| chars.get(i).copied();
     let digit_at = |i: usize| at(i).is_some_and(|c| c.is_ascii_digit());
-    let word_char = |c: char| c.is_alphanumeric();
+    let word_char = |c: char| crate::chars::letter_or_number(c);
     let mut out = String::with_capacity(text.len() + 16);
     let mut i = 0;
     let mut changed = false;
@@ -732,7 +736,7 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
                         k -= 1;
                     }
                     let end = k;
-                    while k > 0 && chars[k - 1].is_alphanumeric() {
+                    while k > 0 && crate::chars::letter_or_number(chars[k - 1]) {
                         k -= 1;
                     }
                     k < end && (chars[k].is_uppercase() || chars[k].is_ascii_digit())

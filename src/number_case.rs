@@ -37,10 +37,10 @@ impl At<'_> {
 
 pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     let lang = lang.base();
-    if !matches!(lang, Lang::Hu | Lang::Fi | Lang::Et | Lang::Lt | Lang::Pl | Lang::Tr | Lang::Uk) || !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !matches!(lang, Lang::Hu | Lang::Fi | Lang::Et | Lang::Lt | Lang::Pl | Lang::Tr | Lang::Uk) || !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -54,7 +54,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
             continue;
         }
         let tied = |k: usize| k > 0 && k < c.len() && (matches!(c[k], '.' | ',' | ':' | '/' | '-' | '–' | '\u{a0}' | '\u{202f}' | ' ') && c[k - 1].is_ascii_digit());
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '$' | '€' | '£' | '#' | '%') || tied(i - 1));
+        let free = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '$' | '€' | '£' | '#' | '%') || tied(i - 1));
         let open = matches!(c.get(e), Some('.' | ',' | ':' | '/' | '-' | '–')) && c.get(e + 1).is_some_and(char::is_ascii_digit);
         let n = c[i..e].iter().collect::<String>().parse::<u128>().ok().filter(|_| c[i] != '0');
         let said = n.filter(|_| free && !open).and_then(|n| {

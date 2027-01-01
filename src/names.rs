@@ -14,8 +14,9 @@ struct Name {
     spelling: &'static str,
 }
 
-fn of(lang: Lang) -> Option<&'static [Name]> {
-    static T: OnceLock<HashMap<Lang, Vec<Name>>> = OnceLock::new();
+/// The names of a language that begin with the small letter `first`, in the order of the file.
+fn of(lang: Lang, first: u8) -> Option<&'static [Name]> {
+    static T: OnceLock<HashMap<Lang, [Vec<Name>; 26], crate::memo::Seed>> = OnceLock::new();
     let t = T.get_or_init(|| {
         let name = |x: &'static str| {
             let (w, spelling) = x.split_once('=')?;
@@ -23,18 +24,24 @@ fn of(lang: Lang) -> Option<&'static [Name]> {
             let (stem, silent) = w.strip_suffix("(e)").map_or((w, false), |w| (w, true));
             Some(Name { stem, silent, whole, spelling })
         };
-        let mut t = HashMap::new();
+        let mut t = HashMap::default();
         for l in include_str!("../data/names.txt").lines().filter(|l| !l.starts_with('#')) {
             let Some((codes, names)) = l.split_once(' ') else { continue };
             for lang in codes.split(',').filter_map(Lang::parse) {
-                t.insert(lang, names.split(' ').filter_map(name).collect());
+                let mut by_letter = [const { Vec::new() }; 26];
+                for n in names.split(' ').filter_map(name) {
+                    let first = n.stem.as_bytes()[0];
+                    assert!(first.is_ascii_lowercase(), "{}", n.stem);
+                    by_letter[usize::from(first - b'a')].push(n);
+                }
+                t.insert(lang, by_letter);
             }
         }
         t
     });
     // (European Portuguese runs as Portuguese)
     let lang = if lang == Lang::Pt && crate::pt::is_european() { Lang::PtPt } else { lang };
-    t.get(&lang).map(Vec::as_slice)
+    t.get(&lang).map(|n| n[usize::from(first - b'a')].as_slice())
 }
 
 /// The name in the spelling of the language and the ending after it: `iPhone'a`, `Facebooku`, `Googles`.
@@ -51,8 +58,9 @@ pub fn find(w: &str, lang: Lang) -> Option<(Cow<'static, str>, String)> {
 fn own(w: &str, lang: Lang) -> Option<(&'static str, String)> {
     // (the first letters decide for nearly every word)
     let first = w.bytes().next().filter(|b| b.is_ascii_alphabetic() && w.len() > 1)?.to_ascii_lowercase();
-    let names = of(lang)?;
-    if !names.iter().any(|n| n.stem.as_bytes().first() == Some(&first)) {
+    let names = of(lang, first)?;
+    let begins = |n: &Name| w.as_bytes().get(..n.stem.len()).is_some_and(|b| b.eq_ignore_ascii_case(n.stem.as_bytes()));
+    if names.is_empty() || w.is_ascii() && !names.iter().any(begins) {
         return None;
     }
     let low = w.to_lowercase();
@@ -77,7 +85,7 @@ fn own(w: &str, lang: Lang) -> Option<(&'static str, String)> {
         };
         let ending = rest.trim_start_matches(['\'', '-']);
         let ok = !n.whole || rest.is_empty() || ending == "s" || ending.len() < rest.len();
-        if ok && ending.chars().count() <= 5 && ending.chars().all(char::is_alphabetic) {
+        if ok && ending.chars().count() <= 5 && ending.chars().all(crate::chars::letter) {
             return Some((n.spelling, rest.to_string()));
         }
     }
@@ -89,15 +97,15 @@ pub fn joined(text: &str, lang: Lang) -> Option<String> {
     let (mut out, mut from) = (String::new(), 0);
     for (i, _) in text.match_indices('-') {
         let (head, after) = (&text[..i], &text[i + 1..]);
-        if i < from || !head.ends_with(['e', 'E']) || head[..i - 1].ends_with(|c: char| c.is_alphanumeric() || c == '-') {
+        if i < from || !head.ends_with(['e', 'E']) || head[..i - 1].ends_with(|c: char| crate::chars::letter_or_number(c) || c == '-') {
             continue;
         }
-        let mut parts = of(lang)?.iter().filter_map(|n| n.stem.strip_prefix('e'));
+        let mut parts = of(lang, b'e')?.iter().filter_map(|n| n.stem.strip_prefix('e'));
         let Some(n) = parts.find(|r| after.get(..r.len()).is_some_and(|a| a.eq_ignore_ascii_case(r))).map(str::len) else { continue };
         out += &text[from..i];
         out += &after[..n];
         from = i + 1 + n;
-        if after[n..].strip_prefix('-').is_some_and(|r| r.chars().take_while(|c| c.is_alphabetic()).count() > 5) {
+        if after[n..].strip_prefix('-').is_some_and(|r| r.chars().take_while(|c| crate::chars::letter(*c)).count() > 5) {
             out.push(' ');
             from += 1;
         }
@@ -107,12 +115,25 @@ pub fn joined(text: &str, lang: Lang) -> Option<String> {
 
 /// The first part of ChatGPT.
 pub fn chat(lang: Lang) -> Option<&'static str> {
-    of(lang)?.iter().find(|n| n.stem == "chatgpt").map(|n| n.spelling)
+    of(lang, b'c')?.iter().find(|n| n.stem == "chatgpt").map(|n| n.spelling)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn names_by_first_letter_are_the_file() {
+        for l in include_str!("../data/names.txt").lines().filter(|l| !l.starts_with('#')) {
+            let (codes, names) = l.split_once(' ').unwrap();
+            for lang in codes.split(',').filter_map(Lang::parse) {
+                for first in b'a'..=b'z' {
+                    let want = names.split(' ').filter_map(|x| x.split_once('=')).filter(|x| x.0.as_bytes()[0] == first).map(|x| x.1);
+                    assert!(super::of(lang, first).unwrap().iter().map(|n| n.spelling).eq(want), "{lang:?} {}", first as char);
+                }
+            }
+        }
+    }
 
     #[test]
     fn names_and_their_endings() {

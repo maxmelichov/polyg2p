@@ -40,6 +40,8 @@ pub struct L2s {
     pub letters: Vec<char>,
     pub vowel: Vec<bool>,
     pub chunks: Vec<String>,
+    /// does the chunk have the primary stress?
+    pub stressed: Vec<bool>,
     pub trees: usize,
     /// roots[letter * trees + t]
     pub roots: Vec<u32>,
@@ -124,15 +126,29 @@ impl L2s {
         f
     }
 
-    fn dist(&self, letter: u16, tree: usize, f: &[u16; NF]) -> &[(u16, u8)] {
-        let mut k = self.roots[letter as usize * self.trees + tree] as usize;
+    /// The leaves of one tree for several states of the reading so far (features 11 to 13), one walk for what the states share.
+    fn leaves(&self, root: usize, f: &[u16; NF], states: &[[u16; 3]], out: &mut [u32]) {
+        let mut k = root;
         loop {
             let n = self.nodes[k];
-            if n.feat == 0xff {
-                let (a, c) = self.dists[n.no as usize];
-                return &self.probs[a as usize..a as usize + c as usize];
+            match n.feat {
+                0xff => return out.fill(n.no),
+                11..=13 if states.len() > 1 => {
+                    let t = usize::from(n.feat) - 11;
+                    let yes = |s: &[u16; 3]| s[t] == n.value;
+                    let first = yes(&states[0]);
+                    if states.iter().any(|s| yes(s) != first) {
+                        break;
+                    }
+                    k = if first { k + 1 } else { n.no as usize };
+                }
+                11..=13 => k = if states[0][usize::from(n.feat) - 11] == n.value { k + 1 } else { n.no as usize },
+                _ => k = if f[usize::from(n.feat)] == n.value { k + 1 } else { n.no as usize },
             }
-            k = if f[n.feat as usize] == n.value { k + 1 } else { n.no as usize };
+        }
+        // the states part here
+        for (s, o) in states.iter().zip(out) {
+            self.leaves(k, f, std::slice::from_ref(s), std::slice::from_mut(o));
         }
     }
 
@@ -162,40 +178,55 @@ impl L2s {
         let mut beam: Vec<(f32, u8, u32)> = vec![(0.0, 0, START)];
         let mut next: Vec<(f32, u8, u32, u16)> = Vec::new();
         // the chunks of a position with their costs, by what the trees see of the reading so far
-        let mut seen: Vec<([u16; 3], usize, usize)> = Vec::new();
+        let mut seen: Vec<(usize, usize)> = Vec::new();
+        let (mut states, mut leaves): (Vec<[u16; 3]>, Vec<u32>) = (Vec::new(), Vec::new());
         let mut acc: Vec<(u16, f32)> = Vec::new();
         for i in 0..w.len() {
-            let mut f = self.static_feats(&w, i);
+            let f = self.static_feats(&w, i);
             next.clear();
             seen.clear();
             acc.clear();
-            for &(cost, st, at) in &beam {
+            let state = |at: u32, st: u8| {
                 let last = steps.get(at as usize);
-                let state = [last.map_or(0, |l| l.0 + 1), last.and_then(|l| steps.get(l.1 as usize)).map_or(0, |l| l.0 + 1), st as u16];
-                let (from, to) = match seen.iter().find(|x| x.0 == state) {
-                    Some(x) => (x.1, x.2),
-                    None => {
-                        let from = acc.len();
-                        f[11..14].copy_from_slice(&state);
-                        if let Some(&Some(c)) = forced.get(i) {
-                            acc.push((c, self.trees as f32));
-                        } else {
-                            for t in 0..self.trees {
-                                for &(c, p) in self.dist(w[i] - 1, t, &f) {
-                                    match acc[from..].iter_mut().find(|x| x.0 == c) {
-                                        Some(x) => x.1 += ODDS[p as usize],
-                                        None => acc.push((c, ODDS[p as usize])),
-                                    }
-                                }
+                [last.map_or(0, |l| l.0 + 1), last.and_then(|l| steps.get(l.1 as usize)).map_or(0, |l| l.0 + 1), st as u16]
+            };
+            states.clear();
+            for &(_, st, at) in &beam {
+                let s = state(at, st);
+                if !states.contains(&s) {
+                    states.push(s);
+                }
+            }
+            let given = forced.get(i).copied().flatten();
+            if given.is_none() {
+                leaves.resize(self.trees * states.len(), 0);
+                for (t, out) in leaves.chunks_exact_mut(states.len()).enumerate() {
+                    self.leaves(self.roots[(w[i] as usize - 1) * self.trees + t] as usize, &f, &states, out);
+                }
+            }
+            for s in 0..states.len() {
+                let from = acc.len();
+                if let Some(c) = given {
+                    acc.push((c, self.trees as f32));
+                } else {
+                    for t in 0..self.trees {
+                        let (a, n) = self.dists[leaves[t * states.len() + s] as usize];
+                        for &(c, p) in &self.probs[a as usize..a as usize + n as usize] {
+                            match acc[from..].iter_mut().find(|x| x.0 == c) {
+                                Some(x) => x.1 += ODDS[p as usize],
+                                None => acc.push((c, ODDS[p as usize])),
                             }
                         }
-                        acc[from..].iter_mut().for_each(|x| x.1 = (x.1 / self.trees as f32).log2());
-                        seen.push((state, from, acc.len()));
-                        (from, acc.len())
                     }
-                };
+                }
+                acc[from..].iter_mut().for_each(|x| x.1 = (x.1 / self.trees as f32).log2());
+                seen.push((from, acc.len()));
+            }
+            for &(cost, st, at) in &beam {
+                let s = state(at, st);
+                let (from, to) = seen[states.iter().position(|x| *x == s).unwrap_or(0)];
                 for &(c, p) in &acc[from..to] {
-                    let st = st + self.chunks[c as usize].contains('ˈ') as u8;
+                    let st = st + u8::from(self.stressed[c as usize]);
                     if st < 2 {
                         next.push((cost - p, st, at, c));
                     }
@@ -237,6 +268,7 @@ impl L2s {
             let [n] = rd::<1>(b, &mut at)?;
             let s = b.get(at..at + n as usize).ok_or_else(|| bad("chunk"))?;
             m.chunks.push(String::from_utf8(s.to_vec()).map_err(|_| bad("chunk"))?);
+            m.stressed.push(m.chunks.last().is_some_and(|c| c.contains('ˈ')));
             at += n as usize;
         }
         for _ in 0..nl as usize * m.trees {

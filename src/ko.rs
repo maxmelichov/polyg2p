@@ -99,7 +99,7 @@ fn hanja(text: &str) -> Option<String> {
     let table = TABLE.get_or_init(|| {
         include_str!("../data/ko_hanja.txt").lines().filter_map(|l| l.chars().next().map(|s| (s, l))).flat_map(|(s, l)| l.chars().skip(1).map(move |c| (c, s))).collect()
     });
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len());
     // the syllable before, in the same word
     let mut last: Option<char> = None;

@@ -70,7 +70,7 @@ fn joined(c: &[char], i: usize, e: usize, lang: Lang) -> Option<(String, usize)>
     let word = |s: usize| -> (String, usize) {
         // the virama of Malayalam and Kannada is no letter, but belongs to the word
         let s = s.min(c.len());
-        let end = (s..c.len()).find(|&k| !(c[k].is_alphabetic() || matches!(c[k], '\u{0C80}'..='\u{0CFF}' | '\u{0D00}'..='\u{0D7F}'))).unwrap_or(c.len());
+        let end = (s..c.len()).find(|&k| !(crate::chars::letter(c[k]) || matches!(c[k], '\u{0C80}'..='\u{0CFF}' | '\u{0D00}'..='\u{0D7F}'))).unwrap_or(c.len());
         (c[s..end].iter().collect(), end)
     };
     let hyphen = matches!(at(e), '-' | '‑' | '‐');
@@ -145,7 +145,7 @@ fn roman_numbers(text: &str, lang: Lang) -> Option<String> {
     }
     let mut out = String::new();
     let mut from = 0;
-    for w in text.split(|c: char| !c.is_alphanumeric()) {
+    for w in text.split(|c: char| !crate::chars::letter_or_number(c)) {
         if w.len() < 2 || !w.as_bytes().iter().all(numeral) {
             continue;
         }
@@ -167,7 +167,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !known || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | '»' | 'Х')) {
         return None;
     }
-    let src: Vec<char> = text.chars().collect();
+    let src: Vec<char> = crate::chars::vec(&text);
     // ХХ зуун, ХІХ ғасыр: Cyrillic Х and І typed for the Roman numerals, a whole token of two letters or more
     let mut c = src.clone();
     if text.contains('Х') {
@@ -183,7 +183,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
-        let free = i == 0 || i > 1 && c[i - 1] == '-' && matches!(c[i - 2], 'I' | 'V' | 'X') || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':' | '_' | '&' | '+'));
+        let free = i == 0 || i > 1 && c[i - 1] == '-' && matches!(c[i - 2], 'I' | 'V' | 'X') || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | '/' | '-' | ':' | '_' | '&' | '+'));
         let run = |ok: fn(char) -> bool| (i..c.len()).find(|&k| !ok(c[k])).unwrap_or(c.len());
         let mut found = None;
         if free && matches!(c[i], 'I' | 'V' | 'X') {
@@ -191,7 +191,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             if let Some(v) = (!at(e).is_alphanumeric()).then(|| norm::roman_value(&c[i..e])).flatten() {
                 let next: String = c[(e + 1).min(c.len())..].iter().take_while(|c| c.is_alphabetic()).collect();
                 // after a name (ლუი XVI); one letter alone may be an initial
-                let named = e - i > 1 && i > 1 && c[i - 1] == ' ' && c[i - 2].is_alphabetic() && !c[i - 2].is_ascii();
+                let named = e - i > 1 && i > 1 && c[i - 1] == ' ' && crate::chars::letter(c[i - 2]) && !c[i - 2].is_ascii();
                 if at(e) == ' ' && words.iter().any(|w| is_century(lang, w, &next)) {
                     found = spoken(lang, v as u128).or_else(|| Some(form.replace('#', &v.to_string()))).map(|w| {
                         // `20-кылым`: the hyphen takes the place of the space
@@ -228,7 +228,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             }
             let money = i > 0 && MONEY.contains(c[i - 1]) || i > 1 && c[i - 1] == ' ' && MONEY.contains(c[i - 2]);
             // მე-20: the ordinal prefix before the digits
-            let prefix = lang == Lang::Ka && i >= 3 && c[i - 1] == '-' && c[i - 3..i - 1] == ['მ', 'ე'] && (i == 3 || !c[i - 4].is_alphabetic());
+            let prefix = lang == Lang::Ka && i >= 3 && c[i - 1] == '-' && c[i - 3..i - 1] == ['მ', 'ე'] && (i == 3 || !crate::chars::letter(c[i - 4]));
             if prefix {
                 if let Some(w) = c[i..e].iter().filter(|c| c.is_ascii_digit()).collect::<String>().parse().ok().and_then(|n| {
                     let x: String = c[(e + 1).min(c.len())..].iter().take_while(|c| c.is_alphabetic()).collect();
@@ -251,7 +251,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             }
         } else if matches!(lang, Lang::Hy | Lang::Hyw) && c[i] == '»' && matches!(at(i + 1), '-' | '֊' | '‑') && matches!(at(i + 2), 'ա'..='և') {
             // «...ներ»-ն: the article or the case ending belongs to the quoted word
-            let e = (i + 2..c.len()).find(|&k| !c[k].is_alphabetic()).unwrap_or(c.len());
+            let e = (i + 2..c.len()).find(|&k| !crate::chars::letter(c[k])).unwrap_or(c.len());
             if e - i <= 6 && i > 0 && matches!(c[i - 1], 'ա'..='և') {
                 found = Some((c[i + 2..e].iter().chain(['»'].iter()).collect(), e));
             }

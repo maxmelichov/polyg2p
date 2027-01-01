@@ -57,7 +57,7 @@ pub fn word(w: &str) -> String {
         let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
         return parts.iter().enumerate().map(|(k, p)| if k == 0 { p.clone() } else { p.replace('ˈ', "ˌ") }).collect();
     }
-    let c: String = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: String = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }

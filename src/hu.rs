@@ -194,20 +194,20 @@ pub fn word(w: &str) -> String {
         }
         return out;
     }
-    let lw: String = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let lw: String = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if lw.is_empty() {
         return String::new();
     }
     if let Some((_, ph)) = PHON.iter().find(|(k, _)| *k == lw) {
         return ph.to_string();
     }
-    if let Some((_, full)) = ABBREV.iter().find(|(k, _)| *k == lw) {
+    if let Some(full) = crate::memo::paired!(&lw, &'static str, ABBREV) {
         return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
     }
     if let Some(r) = crate::loans::respell("hu", &lw) {
         return word(&r);
     }
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     // a lone letter is read by its name (s = és is a letter name too: ɛʃ)
     if c.len() == 1 {
         if let Some(name) = letter_name(c[0]) {
@@ -662,7 +662,7 @@ pub fn join(outs: &mut [Out]) {
         }
         // only after a number word or a consonant-only acronym (BKV)
         let number = NUMBER_ENDS.iter().any(|n| prev.src.ends_with(n));
-        let acronym = !prev.src.chars().any(is_vowel_letter) && prev.src.chars().all(|c| c.is_alphabetic());
+        let acronym = !prev.src.chars().any(is_vowel_letter) && prev.src.chars().all(|c| crate::chars::letter(c));
         if !number && !acronym {
             continue;
         }
@@ -745,7 +745,7 @@ pub fn before_noun(words: &mut [String], next: &str) {
     ];
     let lower = next.to_lowercase();
     // a case ending written after the digits (`1492-ben`, `2-es`) joins the full form: kilencvenkettőben
-    if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| c.is_alphabetic() || c == '-') || next.chars().count() < 2 {
+    if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| crate::chars::letter(c) || c == '-') || next.chars().count() < 2 {
         return;
     }
     if let Some(last) = words.last_mut() {
@@ -832,6 +832,11 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](ABBREV),
+);
 
 #[cfg(test)]
 mod tests {

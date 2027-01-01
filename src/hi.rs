@@ -25,7 +25,7 @@ const WEAK: &[&str] = &[
 ];
 
 pub fn join(outs: &mut [Out]) {
-    crate::unstress(outs, WEAK, true);
+    crate::unstress(outs, |w| crate::memo::listed!(w, WEAK), true);
 }
 
 const NUM: indic::Indian = indic::Indian {
@@ -502,6 +502,11 @@ pub(crate) fn stress(segs: &mut Vec<Seg>) {
     let at = if segs[p].ph.starts_with('ɾ') && segs[p].ph.chars().count() > 1 { 'ɾ'.len_utf8() } else { 0 };
     segs[p].ph.insert(at, 'ˈ');
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    listed(WEAK),
+);
 
 #[cfg(test)]
 mod tests {
