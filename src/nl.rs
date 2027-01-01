@@ -451,7 +451,8 @@ fn seams(w: &str, mut p: String) -> String {
         if !is_v(c) || !a.ends_with(['b', 'd', 'g', 's']) || !VOWEL_HEAD.iter().any(|h| h.strip_suffix('$').map_or(b.starts_with(h), |h| b == h)) {
             continue;
         }
-        if matches!(a, "bed" | "rad" | "waard" | "stand") {
+        // aardappel, aardolie with d; aardoppervlak with t (Wiktionary)
+        if matches!(a, "bed" | "rad" | "waard" | "stand") || a.ends_with("aard") && ["appel", "olie"].iter().any(|h| b.starts_with(h)) {
             continue;
         }
         let known = |x: &str| is_member(x) || lookup(x).is_some() || exc().contains_key(x) || matches!(x, "oog" | "ploeg" | "blaas" | "boos" | "aard" | "goud" | "noord" | "zuid" | "maas" | "paas" | "grond" | "speelgoed" | "bed" | "zaad" | "droog");
@@ -1322,8 +1323,8 @@ fn parts(w: &str, depth: usize) -> String {
             let head = match (*p, rem.chars().next().unwrap_or('#')) {
                 ("terug", _) => "tərˈɵx".to_string(),
                 ("mis", 'd') => "mˈɪz".to_string(),
-                // afdeling with v, else f: afdalen, afdrukken (Wiktionary 32 f, 8 v)
-                ("af", 'd') if rem.starts_with("deling") => "ˈɑv".to_string(),
+                // afdeling, afdruk, afdoen with v, else f: afdalen, afdrukken (Wiktionary 32 f, 8 v)
+                ("af", 'd') if rem.starts_with("deling") || matches!(rem, "doen" | "druk" | "drukt" | "drukte" | "drukten") => "ˈɑv".to_string(),
                 ("aan", 'k') => "ˈaːŋ".to_string(),
                 ("in", 'k') => "ˈɪŋ".to_string(),
                 ("on", 'k') => "ˈɔŋ".to_string(),

@@ -27,7 +27,7 @@ const UNSTRESSED: &[&str] = &[
 /// Open stressed vowel where the ending statistics say closed.
 const OPEN_WORDS: &[&str] = &["bocce", "ceca", "est", "bonus", "nordest", "chiesa", "chiese", "rosa", "rose", "vecchie", "portano", "provano", "benevole", "benevoli", "malevole", "malevoli"];
 /// Closed stressed vowel where the ending statistics say open (articulated prepositions).
-const CLOSED_WORDS: &[&str] = &["eccome", "averi", "dome", "crederci", "fuorilegge", "superman",
+const CLOSED_WORDS: &[&str] = &["collego", "collegano", "eccome", "averi", "dome", "crederci", "fuorilegge", "superman",
     "della", "delle", "dello", "degli", "nella", "nelle", "nello", "negli", "stella", "stelle", "nascosto", "nascosta",
     "nascosti", "nascoste", "veloce", "veloci", "venti", "tre", "sereno", "sereni", "veleno", "veleni", "almeno", "perlomeno", "quantomeno", "tantomeno", "nientemeno", "reggiseno",
     "segreto", "segreta", "segreti", "segrete", "insomma", "siccome", "mosca", "mela",

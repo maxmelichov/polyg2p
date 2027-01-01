@@ -24,6 +24,9 @@ The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tabl
   On held-out words the stress of Ukrainian falls from 88% to 70%, the open and closed vowels of the other languages by about a point: that part of the old figures was the leak.
 * Four test words are listed by hand all the same, because polyg2p says them itself or a test had pinned them: Portuguese *doze* and *exceto*, Catalan *agost*, Italian *decima*.
   Locked scores of these languages leave them out (`left_out` in `tools/test_words.py`).
+* Italian *collega*: its two WikiPron readings were printed by mistake on 2027-01-01 beside those of *collego*. Nothing was made from them; locked scores leave the word out.
+* `data/uk_hrinchenko.tsv`: 1,327 of its 6,387 rows of 2026-12-22 are test words (the accents are Hrinchenko's, and the rows were chosen by sentences of Tatoeba and
+  Common Voice, not by the test list). Locked Ukrainian scores of a version with that file are therefore not independent of it. Rows added since leave test words out.
 * `data/en_gb_lex.tsv` (British English): every form comes from Britfone, but the UK list of WikiPron, test words included, confirmed or rejected entries. A score on
   that list is therefore not independent.
 * Japanese readings of 2026-12-31 (`data/ja_readings.tsv`): the script that searched Tatoeba, ROHAN and Common Voice sentences for wrong readings opened the locked odd-numbered

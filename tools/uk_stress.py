@@ -126,16 +126,19 @@ def main():
     # a frequent word counts for more: 1 for a rare one, 2 at three in a million, 30 at a hundred in a million
     weight = lambda w: 1 + 10 ** max(zipf_frequency(w, "uk") - 2.5, 0)
     known = {w: st[0] for w, st in lex.items() if len(st) == 1 and len(vowel_letters(w)) >= 2}
+    # a word with two readings (наро́ду, на́роду) shares its weight among them: left out, it would leave its ending to rare words (за́роду)
+    counted = {w: st for w, st in lex.items() if len(vowel_letters(w)) >= 2}
     print("words", len(rows) or len(lex), "with stress", len(lex), "unambiguous polysyllables", len(known), file=sys.stderr)
     held = set()
     if a.eval:
         held = {l.strip() for l in open(a.eval, encoding="utf8")}
-    train = {w: st for w, st in known.items() if w not in held and not is_test(w)}
+    train = {w: sts for w, sts in counted.items() if w not in held and not is_test(w)}
     stats, size = collections.defaultdict(collections.Counter), collections.Counter()
-    for w, st in train.items():
+    for w, sts in train.items():
         for k in range(1, a.maxlen + 1):
             if len(w) > k:
-                stats[w[-k:]][st] += weight(w)
+                for st in sts:
+                    stats[w[-k:]][st] += weight(w) / len(sts)
                 size[w[-k:]] += 1
     table = {}
     for suf, cnt in stats.items():
@@ -156,15 +159,18 @@ def main():
     table = {s: v[0] for s, v in kept.items()}
     # word starts with a fixed stressed syllable counted from the start (stem stress)
     sstats = collections.defaultdict(collections.Counter)
-    for w, st in train.items():
+    starts = collections.Counter()
+    for w, sts in train.items():
         nv = len(vowel_letters(w))
         for k in range(4, a.maxlen + 1):
             if len(w) > k:
-                sstats[w[:k]][nv - 1 - st] += 1
+                starts[w[:k]] += 1
+                for st in sts:
+                    sstats[w[:k]][nv - 1 - st] += 1 / len(sts)
     stem = {}
     for pre, cnt in sstats.items():
-        tot = sum(cnt.values())
         st, c = cnt.most_common(1)[0]
+        tot = starts[pre]
         if tot >= a.stem_min and c / tot >= a.stem_purity:
             stem[pre] = (st, tot)
     skept = {}

@@ -98,7 +98,7 @@ def main():
         kinds[k].append((w, o, n))
     f = lambda x: sum(word_frequency(w, wl) for w, *_ in x)
     print(f"{a.lang}: {sum(map(len, kinds.values()))} of {len(ws)} words changed; " + ", ".join(f"{k} {len(kinds[k])} ({f(kinds[k]):.3%})" for k in ("better", "worse", "both", "neither", "no ref")))
-    for k in ("worse", "neither", "no ref", "better"):
+    for k in ("worse", "neither", "no ref", "both"):
         if a.show and kinds[k]:
             print(f"  {k}: " + "; ".join(f"{w} {o} > {n}" for w, o, n in kinds[k][: a.show]))
     if a.max_worse is not None and len(kinds["worse"]) > a.max_worse:

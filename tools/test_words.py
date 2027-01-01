@@ -14,7 +14,7 @@ SEEN = {
     "pt": {"doze", "exceto"},
     "pt-pt": {"doze", "exceto"},
     "ca": {"agost"},
-    "it": {"decima"},
+    "it": {"decima", "collega"},
     "pl": {"zignorować"},
 }
 
