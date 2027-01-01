@@ -69,6 +69,68 @@ fn typed_without_the_hamza() {
 
 #[test]
 fn i_drank_and_she_drank() {
-    check(Lang::ArEg, &[("شَرِبْت", "ʃiribt"), ("شَرِبَت", "ʃirbit"), ("كَتَبَت", "katabit")]);
-    check(Lang::ArLb, &[("شَرِبْت", "ʃribt"), ("شَرِبَت", "ʃirbet")]);
+    // typed marks are read as typed: neither the everyday shape of the past (ʃiribt, ʃirbit) nor Cairo's loss of an unstressed i (ʃarbat)
+    check(Lang::ArEg, &[("شربت", "ʃiribt"), ("شَرِبْت", "ʃaribt"), ("شَرِبَت", "ʃaribat"), ("كَتَبَت", "katabat")]);
+}
+
+/// with the file of the tagger
+fn tagged(lang: Lang, rows: &[(&str, &str)]) {
+    let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
+    for (w, want) in rows {
+        assert_eq!(g.phonemize(w, lang).replace(['ˈ', 'ˌ'], ""), *want, "{w} {lang:?}");
+    }
+}
+
+#[test]
+fn his_and_the_feminine_written_alike() {
+    // حاجه is the feminine, نفسه has "his": -u in Egypt, the Levant and the Hijaz, -a in Iraq and on the Gulf
+    tagged(Lang::ArEg, &[("نفسه", "nafsu"), ("منه", "minnu"), ("حاجه", "ħaːɡa"), ("مشكله", "muʃkila")]);
+    tagged(Lang::ArSy, &[("نفسه", "nafsu"), ("شكله", "ʃaklu")]);
+    tagged(Lang::ArHijz, &[("نفسه", "nafsu"), ("كده", "kida")]);
+    tagged(Lang::ArGulf, &[("نفسه", "nafsa"), ("حاجه", "ħaːʤa")]);
+    tagged(Lang::ArIq, &[("كله", "kulla"), ("بعده", "baʕda")]);
+}
+
+#[test]
+fn everyday_words_in_everyday_spelling() {
+    tagged(Lang::ArEg, &[("اشوف", "aʃuːf"), ("معرفش", "maʕrafʃ"), ("مقدرش", "maʔdarʃ"), ("اوي", "awi"), ("لما", "lamma")]);
+    tagged(Lang::ArGulf, &[("أتكلم", "atkallam"), ("تجدر", "tiʤdar"), ("أجول", "aʤuːl"), ("تعطيك", "tiʕtˤiːk")]);
+    tagged(Lang::ArIq, &[("اكدر", "aɡdar"), ("تكعد", "tiɡʕud"), ("جنت", "ʧinit"), ("اسويه", "asawwiː"), ("وكت", "wakit")]);
+    tagged(Lang::ArSy, &[("أبل", "ʔabl"), ("وئت", "waʔt"), ("مصاري", "masˤaːri"), ("معو", "maʕu")]);
+}
+
+#[test]
+fn plurals_with_a_long_u() {
+    tagged(Lang::ArEg, &[("دروس", "duruːs"), ("عروس", "ʕaruːs")]);
+    tagged(Lang::ArSy, &[("دروس", "duruːs"), ("حدود", "ħuduːd"), ("صبور", "sˤabuːr")]);
+    tagged(Lang::ArGulf, &[("فلوس", "fluːs"), ("حدود", "ħuduːd"), ("يجوز", "jaʤuːz")]);
+}
+
+#[test]
+fn egyptian_participles_in_h() {
+    tagged(Lang::ArEg, &[("مشغوله", "maʃɣuːla"), ("لابسه", "laːbsa"), ("صاحبه", "sˤaːħbu"), ("منظره", "manzˤaru")]);
+    tagged(Lang::ArSy, &[("صاحبه", "sˤaːħbu")]);
+    tagged(Lang::ArEg, &[("الميه", "ilmajja"), ("جنيه", "ɡineː"), ("وبالنسبه", "wbinnisba"), ("فده", "fada")]);
+    tagged(Lang::ArEg, &[("بتاعه", "bitaːʕu"), ("الغابة", "ilɣaːba")]);
+    tagged(Lang::ArTn, &[("درتي", "dirti")]);
+    tagged(Lang::ArHijz, &[("المويه", "almoːja"), ("الابره", "alʔibra")]);
+    tagged(Lang::ArIq, &[("اشوفه", "aʃuːfa"), ("مرة", "marra")]);
+    tagged(Lang::ArLb, &[("مرة", "marra"), ("الحمدلله", "ilħamdilla")]);
+}
+
+/// An ordinary noun or preposition before ه is not the feminine of a listed word: بعده is not بـ + عدة.
+#[test]
+fn ordinary_words_before_h() {
+    for (l, his) in [(Lang::ArEg, "u"), (Lang::ArHijz, "u"), (Lang::ArSy, "u"), (Lang::ArGulf, "a"), (Lang::ArIq, "a"), (Lang::ArSd, "a"), (Lang::ArYe, "a"), (Lang::ArLy, "a"), (Lang::ArTn, "a")] {
+        tagged(l, &[("بعده", &format!("baʕd{his}")), ("حته", "ħatta")]);
+        let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
+        let p = |t: &str| g.phonemize(t, l).replace('ˈ', "");
+        assert!(p("جا بعده الولد").contains(&format!(" baʕd{his} ")), "{l:?}");
+        assert!(!p("وجوده").contains("waw"), "{l:?}");
+    }
+    for l in [Lang::ArEg, Lang::ArGulf, Lang::ArSy, Lang::ArIq, Lang::ArYe, Lang::ArSd, Lang::ArHijz] {
+        tagged(l, &[("مويه", "moːja")]);
+    }
+    tagged(Lang::ArSd, &[("جنيه", "ʤuneː")]);
+    tagged(Lang::ArEg, &[("حياه", "ħajaː"), ("الحياه", "ilħajaː")]);
 }

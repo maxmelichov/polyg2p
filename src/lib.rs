@@ -1604,7 +1604,13 @@ impl G2p {
                 marked = ar::diacritize(tg, text, d);
                 marked.as_str()
             }
-            None => text,
+            None => match lang.ar_dialect() {
+                Some(d) => {
+                    marked = ar::as_typed(text, d);
+                    marked.as_str()
+                }
+                None => text,
+            },
         };
         // Arabic punctuation (، ؛ ؟) after the tagger, which reads it as written
         let punct;

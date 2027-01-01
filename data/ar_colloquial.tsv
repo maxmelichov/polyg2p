@@ -1,6 +1,7 @@
 # Everyday words of the Arabic dialects whose vowels the spelling does not show, for src/ar.rs.
 # word (أ إ آ as ا), where it is said (colloquial = every dialect; LEV EG GULF IQ MAG ... = a region; a code), its sounds.
 # The nearest scope wins: the code, then the region, then colloquial. ق ج ث ذ ظ ض stand for the sound the dialect has for that letter.
+# ~ before the sounds: inferred from a related form that a source prints, not printed itself.
 انا	colloquial	a n a
 او	colloquial	a w
 كل	colloquial	k u l l
@@ -536,7 +537,6 @@
 ايي	GULF	a j i
 يبون	GULF	j i b uː n
 ريال	GULF	r a j j aː l
-مرة	GULF	m a r a
 زوجي	GULF	z oː ج i
 عمي	GULF	ʕ a m m i
 يدتي	GULF	j a d d i t i
@@ -642,7 +642,6 @@
 ام	LEV	i m m
 اب	LEV	a b b
 اخ	LEV	a x x
-مرة	LEV	m a r a
 جدو	LEV	ج i d d o
 تيتة	LEV	t eː t a
 مي	LEV	m a j j
@@ -1080,15 +1079,15 @@
 ويه	GULF	w eː h
 صبع	GULF	sˤ i b i ʕ
 # "hundred" and "welcome" of the peninsula (Omar 1975, "Saudi Arabic, Urban Hijazi Dialect", https://archive.org/details/micro_IA41153006_0711; Feghali 2008,
-# "Gulf Arabic", https://archive.org/details/gulf-arabic-the-dialects-of-kuwait-bahrain-qatar-oman-with-lexicon-and-grammar)
+# "Gulf Arabic: the Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman", Dunwoody Press)
 مية	GULF	m i j j a
 مرحبا	GULF	m a r ħ a b a
-# Syria (Cowell 1964, "A Reference Grammar of Syrian Arabic", https://archive.org/details/AReferenceGrammarOfSyrianArabic_201704)
+# Syria (Cowell 1964, "A Reference Grammar of Syrian Arabic", Georgetown University Press)
 كيف	LEV	k iː f
 تلاتين	ar-lb,ar-sy	t l aː t iː n
 تمانين	ar-lb,ar-sy	t m aː n iː n
 تلات	ar-lb,ar-sy	t l aː t
-# Libya (Dickinson 2004, "Spoken Libyan Arabic", https://archive.org/details/SpokenLibyanArabic)
+# Libya (Dickinson 2004, "Spoken Libyan Arabic", Dunwoody Press)
 كيف	ar-ly	k iː f
 شنو	ar-ly	ʃ i n u
 مع	ar-ly	m ʕ a
@@ -1098,8 +1097,8 @@
 يد	ar-ly	iː d
 # Egypt (Abdel-Massih et al. 1979, https://archive.org/details/micro_IA41153455_0846)
 مع	ar-eg	m a ʕ a
-# 14, 17 and 19 of Morocco (Abdel-Massih 1974, "Advanced Moroccan Arabic", lexicon: rb?tas, sb?tas, ts?tas; on archive.org under a wrong title,
-# https://archive.org/details/RichardS.HarrellThomasFoxMohammedAbuTalibADictionaryOfMoroccanArabic)
+# 14, 17 and 19 of Morocco (Abdel-Massih 1974, "Advanced Moroccan Arabic", Center for Near Eastern and North African
+# Studies, University of Michigan, lexicon: rb?tas, sb?tas, ts?tas)
 ربعتاش	ar-ma	r b ə ʕ t aː ʃ
 سبعتاش	ar-ma	s b ə ʕ t aː ʃ
 تسعتاش	ar-ma	t s ə ʕ t aː ʃ
@@ -1123,3 +1122,169 @@
 شباك	EG,ar-sy,ar-lb	ʃ i b b aː k
 تم	ar-sy,ar-lb	t i m m
 التلاتا	ar-sy,ar-lb	i t t l aː t a
+# Everyday words of running text that the tagger reads as another word, and the page of the book that prints each. The books: Abdel-Massih et al. 1979 (AM, Egypt), Omar 1975 (Om, Hijaz),
+# Van Wagoner 1949 (VW, Iraq), Crow 1901 (Cr) and Harfouch 1894, "Le drogman arabe" (Ha), both the Levant, Qafisheh 1970 (Qa, Abu Dhabi), al-Qenaie 2011 (Qe, Kuwait),
+# Steingass 1884 (St, the formal language: for the Gulf and the Levant a word with "St" is the formal word, which the vowel file misses).
+# the Gulf: bjuːt Qa 154, Qe 72; ħsaːb Qe 78; fluːs Qe 75; kilma Qe 242; ʕaʃaːn Qe 235; kamaːn Qa 122; lah Qa 268; lak Qa 104; muː Qe 132; fiːha Qa 76, Qe 126; fiːk Qe 126; asoːlif Qe 100;
+# duwal St 379; aħibb Qa 138 with -ah, -aha, -ahum Qa 140; al-ħamdu lillaːh Qa 259
+حساب	ar-gulf,ar-bh	ħ s aː b
+فلوس	ar-gulf,ar-bh	f l uː s
+بيوت	ar-gulf,ar-bh	b j uː t
+كلمة	ar-gulf,ar-bh	k i l m a
+كمان	ar-gulf,ar-bh	k a m aː n
+عشان	ar-gulf,ar-bh	ʕ a ʃ aː n
+له	ar-gulf,ar-bh	l a h
+لك	ar-gulf,ar-bh	l a k
+مو	ar-gulf,ar-bh	m uː
+فيها	ar-gulf,ar-bh	f iː h a
+فيك	ar-gulf,ar-bh	f iː k
+اسولف	ar-gulf,ar-bh	a s oː l i f
+دول	ar-gulf,ar-bh	d u w a l
+احبه	ar-gulf,ar-bh	~a ħ i b b a
+احبها	ar-gulf,ar-bh	~a ħ i b b a h a
+احبهم	ar-gulf,ar-bh	~a ħ i b b a h u m
+الحمدلله	ar-gulf,ar-bh	a l ħ a m d u l i l l aː h
+# the Levant: minni Ha 180, minnoh Ha 253, ʕann-uh Cr 243, kill-uh Cr 214, killun Cr 63, meṣāri Cr 158, dawa Cr 134, khaḍra Cr 14, méselen Cr 66, naḥna and hinni Cr 16, kléb Cr 132, al-klāb Cr 332,
+# maʕoh, ʕindoh Ha 22, baʕdoh, el-hamdillah Ha 217, sikker Cr 59, mai Cr 7; -ha "her" is a and -uh "him" u Cr 16; marḍā St 987. The hamza of the city written as one: "abl Cr 27, wa"t Cr 65, "alb Cr 162, "add esh Cr 65
+مني	LEV	m i n n i
+منه	LEV	m i n n u
+منو	LEV	m i n n u
+عنه	LEV	ʕ a n n u
+عنو	LEV	ʕ a n n u
+معو	LEV	m a ʕ u
+عندوا	LEV	ʕ i n d u
+بعده	LEV	b a ʕ d u
+بعدا	LEV	~b a ʕ d a
+كلو	LEV	k i l l u
+كلن	LEV	k i l l u n
+كلا	LEV	~k i l l a
+بحبا	LEV	~b ħ i b b a
+بحبو	LEV	~b ħ i b b u
+مصاري	LEV	m a sˤ aː r i
+دوا	LEV	d a w a
+خضرا	LEV	x a dˤ r a
+مسلا	LEV	m a s a l a n
+مرضى	LEV	m a r dˤ a
+كلاب	LEV	k l aː b
+نحن	LEV	n a ħ n a
+هني	LEV	h i n n e
+السكر	LEV	i s s i k k a r
+المي	LEV	i l m a j j
+الحمدلله	LEV	i l ħ a m d i l l a
+ابل	LEV	ʔ a b l
+وئت	LEV	w a ʔ t
+الوئت	LEV	i l w a ʔ t
+الب	LEV	ʔ a l b
+اد	LEV	ʔ a d d
+اديش	LEV	ʔ a d d eː ʃ
+# more than one region. lamma: AM 65, Ha 162, VW 109, Qa 168; marra: Cr 59, Ha 163, Qa 66; xalli: AM 121, Cr 42, Om 105, VW 54; maʃaːkil: AM 147, Om 234;
+# furasˤ: Cr 108, St 784; kilaːb: Om 264, St 892; jiddan: Om 59, St 222, giddan: AM 125; asˤlan: St 49; bikull: AM 118; ʔubra VW 249, formal ʔibra St (under ابرة); film: WikiPron dev words; kafeː: WikiPron dev words
+لما	EG,LEV,IQ,ar-gulf,ar-bh,ar-hijz	l a m m a
+مرة	LEV,GULF	m a r r a
+خلي	EG,LEV,IQ,ar-hijz	x a l l i
+مشاكل	EG,IQ,ar-hijz	m a ʃ aː k i l
+فرص	EG,LEV,IQ,ar-gulf,ar-bh,ar-hijz	f u r a sˤ
+كلاب	EG,IQ,ar-hijz,ar-gulf,ar-bh	k i l aː b
+جدا	EG	g i d d a n
+جدا	LEV,IQ,ar-gulf,ar-bh,ar-hijz	ج i d d a n
+اصلا	EG,LEV,IQ,ar-gulf,ar-bh,ar-hijz	a sˤ l a n
+وبكل	EG,IQ,ar-hijz	w b i k u l l
+بكل	EG,IQ,ar-hijz	b i k u l l
+وبكل	LEV,ar-gulf,ar-bh	~w b i k u l l
+بكل	LEV,ar-gulf,ar-bh	~b i k u l l
+كافيه	EG,IQ,ar-gulf,ar-bh,ar-hijz	k a f eː
+الكافيه	EG,IQ,ar-gulf,ar-bh	i l k a f eː
+فلم	LEV,EG,ar-hijz	f i l m
+الابره	EG,LEV,IQ,ar-gulf	i l ʔ i b r a
+الابره	ar-hijz,SD	a l ʔ i b r a
+الابرة	EG,LEV,IQ,ar-gulf	i l ʔ i b r a
+الابرة	ar-hijz,SD	a l ʔ i b r a
+الموية	SD,ar-hijz,ar-najd	a l m oː j a
+# moːja, the water of the Hijaz and the Sudan (rows above), however it is written and wherever: the other dialects say mayya, mayy. ħatta written with ه: AM 78. ħayāh: written with ه, without
+# the t that is said as well (ilħayaat AM 91). sibāḥa "swimming": St 477
+المويه	SD,ar-hijz,ar-najd	a l m oː j a
+مويه	SD,ar-hijz,ar-najd	m oː j a
+موية	EG,LEV,IQ,ar-gulf,ar-bh,ar-om,YE	~m oː j a
+مويه	EG,LEV,IQ,ar-gulf,ar-bh,ar-om,YE	~m oː j a
+الموية	EG,LEV,IQ,ar-gulf,ar-bh,ar-om	~i l m oː j a
+الموية	YE	~a l m oː j a
+المويه	EG,LEV,IQ,ar-gulf,ar-bh,ar-om	~i l m oː j a
+المويه	YE	~a l m oː j a
+حته	EG,LEV,IQ,GULF,SD,YE	~ħ a t t a
+حياه	EG,LEV,IQ,GULF,SD,YE	~ħ a j aː
+الحياه	EG	~i l ħ a j aː
+السباحة	EG,LEV,IQ,ar-gulf,ar-bh,ar-om	i s s i b aː ħ a
+السباحة	ar-hijz,ar-najd,SD,YE	a s s i b aː ħ a
+السباحة	ar-ma,ar-dz,ar-ly	~s s b aː ħ a
+السباحة	ar-tn	~s s b eː ħ a
+السباحه	EG,LEV,IQ,ar-gulf,ar-bh,ar-om	i s s i b aː ħ a
+السباحه	ar-hijz,ar-najd,SD,YE	a s s i b aː ħ a
+السباحه	ar-ma,ar-dz,ar-ly	~s s b aː ħ a
+السباحه	ar-tn	~s s b eː ħ a
+# Egypt: minni, minnu, ʕalayya, liyya, liihum, fiiha AM 217; kida 41, ʔawi 125, innak 63, hiyya 34, waḥda 168, ḥatta 78, billeel 267, talat 33, gineeh 166, ʔinni 64, ilmayya 17, ʕawza 108
+مني	EG	m i n n i
+منه	EG	m i n n u
+عنه	EG	ʕ a n n u
+كدا	EG	k i d a
+اوي	EG	a w i
+اوى	EG	a w i
+انك	EG	i n n a k
+عليا	EG	ʕ a l a j j a
+ليا	EG	l i j j a
+ليهم	EG	l iː h u m
+بيهم	EG	~b iː h u m
+هيا	EG	h i j j a
+هى	EG	h i j j a
+واحده	EG	w a ħ d a
+عندى	EG	ʕ a n d i
+حتي	EG	ħ a t t a
+بليل	EG	b i l l eː l
+تلات	EG	t a l a t
+معاك	EG	m a ʕ aː k
+فيها	EG	f iː h a
+احبه	EG	~a ħ i b b u
+احبها	EG	~a ħ i b b a h a
+بعده	EG	b a ʕ d u
+الميه	EG	i l m a j j a
+جنيه	EG	g i n eː
+اني	EG	i n n i
+عاوزه	EG	ʕ a w z a
+فده	EG	f a d a
+المية	EG	i l m a j j a
+# the Hijaz: minnu, minni Om 94, ʕannu 50, kida 142, ʕalayya 31
+مني	ar-hijz	m i n n i
+منه	ar-hijz	m i n n u
+عنه	ar-hijz	ʕ a n n u
+كده	ar-hijz	k i d a
+عليا	ar-hijz	ʕ a l a j j a
+بعده	ar-hijz	b a ʕ d u
+# Iraq: minni VW 63, minnak 134, muu 16, gabul 63, wakit 110, timman 143, kulšii 152, wiyyaaya 107, ʕidkum 143, šloon 8, činit 36, čaan 52, gaalaw 152, filim 238, fluus 144, ʔaḥibb 159, hamdillaa 8
+مني	IQ	m i n n i
+منه	IQ	m i n n a
+عنه	IQ	~ʕ a n n a
+مو	IQ	m uː
+كبل	IQ	ɡ a b u l
+وكت	IQ	w a k i t
+التمن	IQ	i t t i m m a n
+كلشي	IQ	k u l ʃ i
+ويه	IQ	w i j j a
+وياه	IQ	w i j j aː
+عدنا	IQ	~ʕ i d n a
+عدها	IQ	~ʕ i d h a
+عدهم	IQ	~ʕ i d h u m
+شون	IQ	~ʃ l oː n
+جنت	IQ	tʃ i n i t
+جان	IQ	tʃ aː n
+جانت	IQ	tʃ aː n a t
+جانو	IQ	tʃ aː n u
+جنا	IQ	~tʃ i n n a
+احبه	IQ	~a ħ i b b a
+احبها	IQ	~a ħ i b b h a
+احبهم	IQ	~a ħ i b b h u m
+كال	IQ	ɡ aː l
+كالوا	IQ	ɡ aː l a w
+فلم	IQ	f i l i m
+فلوس	IQ	f l uː s
+بعده	IQ	b a ʕ d a
+الحمدلله	IQ	i l ħ a m d i l l a
+تعجبني	IQ	~t i ʕ ج i b n i

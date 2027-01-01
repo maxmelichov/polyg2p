@@ -196,6 +196,16 @@ static YEMEN: Count = Count {
     thousands: "آلَاف",
 };
 
+/// A number word as `Count` writes it. Its marks are this file's, not a writer's: the sound rules of the dialect read it (Morocco tlaːta).
+pub(crate) fn number_word(w: &str, d: Dialect) -> bool {
+    let c = count(d);
+    // (without the a before an alif, and the th of the formal language as t)
+    let bare = |w: &str| w.trim_end_matches(['\u{064F}', '\u{064E}', '\u{0650}']).replace("\u{064E}ا", "ا").replace('ث', "ت");
+    let w = bare(w);
+    let listed = |w: &str| [&c.ones[..], &c.short, &c.teens, &c.tens, &c.hundred, &c.hundreds, &ONES_M, &[c.two, c.thousands]].iter().any(|l| l.iter().any(|x| bare(x) == w));
+    listed(&w) || ["و", "وَ", "وْ", "وِ", "وُ"].iter().any(|p| w.strip_prefix(p).is_some_and(listed))
+}
+
 fn count(d: Dialect) -> &'static Count {
     match (d, d.region()) {
         (Dialect::Moroccan, _) => &MOROCCO,
