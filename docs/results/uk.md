@@ -83,7 +83,8 @@ An earlier state of this work used a stress lexicon made from the dictionary of
 dictionary behind it states no licence, so neither is part of the package or of the repository. The test part was scored
 once, with that lexicon: 94.3 % (n = 1,307; 88.6 % before, espeak-ng 59.5 %). **That test number belongs to the withdrawn
 version**; the present one has dev numbers only, and they are slightly flattering, because errors on dev were looked at while the
-hand-written rows were chosen.
+hand-written rows were chosen. A locked score of the present version would not be independent either: 1,327 rows of
+`data/uk_hrinchenko.tsv` are test words (docs/test-hygiene.md).
 
 What stands in its place:
 - `data/uk_hrinchenko.tsv`, 6,387 forms: the accents printed in Borys Hrinchenko's Словарь української мови (Kyiv 1907-1909),
@@ -301,7 +302,11 @@ WikiPron, development words (41,346; errors were read on these words, no locked 
 ## Frequent words after the recount (2027-01-01)
 
 The two tables of statistics are counted without the test words, and 127 of the 24,011 most frequent words that are not test words had lost their right stress. What mended them: Hrinchenko's
-forms in the counts beside Wiktionary's, endings and starts of up to 12 letters, 557 more rows in `data/uk_hrinchenko.tsv`, and about 200 rows in `data/uk_stress_hand.tsv`
+forms in the counts beside Wiktionary's, endings and starts of up to 12 letters, 645 more rows in `data/uk_hrinchenko.tsv`, and about 380 rows in `data/uk_stress_hand.tsv`
 looked up one by one at [goroh.pp.ua](https://goroh.pp.ua). A row `аварі*` holds for every case of a noun or adjective whose stress stays on one syllable. Against the last
-release 537 words are better and 4 worse (*шутка*, *діма*, *мона* and a vulgar word). These words were looked at, so this is no score; on held-out words, families apart, the tables
-give 76.8 % (74.9 % before the change).
+release 549 words are better and 2 worse (*шутка*, where goroh.pp.ua has the new stress, and a vulgar word). These words were looked at, so this is no score; on held-out words,
+families apart, the tables give 76.8 % (74.9 % before the change).
+
+A word that Wiktionary stresses in two ways (*наро́ду*, *на́роду*) was left out of the counts, so its ending went to rare words (*за́роду*) and gave *на́роду*. It counts now, its weight
+shared between its stresses. All changed words without a reference, and those where the references allow both, were looked up; where goroh.pp.ua prints two stresses, the one of the last
+release stays. Names and Russian words that it lacks keep the stress of the last release or have that of the Russian engine.

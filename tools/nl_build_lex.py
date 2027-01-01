@@ -20,6 +20,16 @@ KEEP = re.compile(r"^(daar|hier|waar|er)(aan|achter|af|bij|binnen|boven|door|hee
 FAR = 0.35  # from this share of different sounds on, the whole reading of the list is taken
 
 
+# where the list is no better source after all, by the development words of WikiPron
+LEARNED = re.compile(r"^(re|pre|cre)(?!geer|ger|sent$).*(tie|ties|sie|sies|ant|antie|ent|enten?|[^g]eren|iek|ieus|ieuze|ist|iste|isten|es)$|^(fe|he)(?=der|l+en).*(tie|ties|is\w*)$|erieur|eriorit|^atlet|^defect")
+
+
+def refused(w, x, y, last):
+    """redactie, relevant, superieur keep a full e, persoon and arrest ɛ, ome and rape a schwa, plan is not English (planbureau)"""
+    return ((x, y) == ("eː", "ə") and len(w) < 14 and LEARNED.search(w) or (x, y) == ("ɛ", "ə") and re.search("persoo?n|^arrest", w)
+            or (x, y) == ("ə", "eː") and last and w in ("ome", "rape", "synecdoche") or (x, y) == ("ɑ", "ɛ") and re.match("plan(?!n)", w))
+
+
 def vowels(p):
     return [SAME.get(m, m) for m in NUCLEUS.findall(re.sub("[ˈˌ.]", "", p))]
 
@@ -34,9 +44,10 @@ def convert(w, p):
     """a reading of the list in the signs of the rules"""
     p = p.replace("͡", "").replace("̯", "")
     p = re.sub("ˈ([^aeiouyøɑɛɪɔʏœəɐʉɒæ]*)", r"\1ˈ", p).replace("ˌ", "").replace(".", "")
-    for a, b in (("ɑu", "ʌʊ"), ("ɛi", "ɛɪ"), ("œy", "œʏ"), ("iː", "i"), ("uː", "u"), ("yː", "y"), ("ʉ", "ɵ"), ("ɒː", "ɔː"), ("ɒ", "ɔ"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("g", "ɡ")):
+    for a, b in (("ɑu", "ʌʊ"), ("ɛi", "ɛɪ"), ("œʏ", "œy"), ("iː", "i"), ("uː", "u"), ("yː", "y"), ("ʉ", "ɵ"), ("ɒː", "ɔː"), ("ɒ", "ɔ"), ("tʃ", "ʧ"), ("dʒ", "ʤ"), ("g", "ɡ")):
         p = p.replace(a, b)
-    p = re.sub("(?<=[aeiouyøɑɛɪɔʏœəɵʊː])ʋ(?![aeiouyøɑɛɪɔʏœəɵˈr])", "w", p)
+    p = re.sub("(?<=[aeiouyøɑɛɪɔʏœəɵʊː])ʋ(?![aeiouyøɑɛɪɔʏœəɵˈr])", "w", p).replace("ʌʊw", "ʌʊ")
+    p = re.sub("(?<=oː)j(?![aeiouyøɑɛɪɔʏœəɵˈ])", "i", p)
     if w.startswith("g") and p.lstrip("ˈ").startswith("x"):
         p = p.replace("x", "ɣ", 1)
     return p + "n" if w.endswith("en") and p.endswith("ə") else p
@@ -54,7 +65,7 @@ def far(a, b):
     return row[-1] / max(len(a), len(b), 1)
 
 
-def merge(ours, theirs):
+def merge(ours, theirs, w=""):
     """our reading with their stress and vowels"""
     if "." in theirs or "ˈ" in theirs:
         a, b = vowels(ours), vowels(theirs)
@@ -66,8 +77,8 @@ def merge(ours, theirs):
         new = [m.group() for m in at]
         if len(a) == len(b):
             for i, (x, y) in enumerate(zip(a, b)):
-                if (x, y) in VOWELS and not (y == "ə" and i == k):
-                    new[i] = "œʏ" if y == "œy" else y
+                if (x, y) in VOWELS and not refused(w, x, y, i == len(a) - 1) and not (y == "ə" and i == k):
+                    new[i] = y
         else:  # one of them counts a glide as a vowel: the same vowel at the same distance from the end, or from the beginning
             e = len(b) - k
             if e <= len(a) and a[-e] == b[k]:
@@ -131,7 +142,7 @@ def main():
                 continue
             marked = [x for x in lines[w] if "ˈ" in x]
             # two readings (voorkomen): the one the rules have, when they have one of them
-            new = p if KEEP.search(w) or not marked or stress(p) in [stress(x) for x in marked if len(vowels(x)) == len(vowels(p))][1:] else merge(p, marked[0])
+            new = p if KEEP.search(w) or not marked or stress(p) in [stress(x) for x in marked if len(vowels(x)) == len(vowels(p))][1:] else merge(p, marked[0], w)
             if new is None or marked and len(w) > 3 and far(new, convert(w, marked[0])) >= FAR:
                 new = convert(w, marked[0])  # a loan the rules do not know (management, oeuvre)
             base[w] = new
@@ -143,7 +154,7 @@ def main():
         m = 0
         for f_, p in zip(keys, read(keys)):
             w, e = forms[f_]
-            new = p and " " not in p and w in base and "ˈ" in base[w] and len(vowels(p)) == len(vowels(base[w] + e)) and merge(p, base[w] + e)
+            new = p and " " not in p and w in base and "ˈ" in base[w] and len(vowels(p)) == len(vowels(base[w] + e)) and merge(p, (re.sub("i(s)$", r"ɪ\1", base[w]) if f_ == w + "sen" else base[w]) + e, f_)
             if new and stress(new) != stress(p):
                 print(f_, new, sep="\t", file=f)
                 m += 1

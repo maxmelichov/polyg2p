@@ -171,3 +171,9 @@ WikiPron, development words (36,654; errors were read on these words, no locked 
 |---|---|---|
 | before | 89.5% | 98.5% |
 | now | 90.3% | 98.7% |
+
+## The INT list against Wiktionary (2027-01-01)
+
+`nl-int.lex` keeps the vowels of the rules where the development words of WikiPron back them against the list: a full *e* in learned *re- pre- cre-* (*redactie*, *relevant*), *-erieur*, *atletiek*,
+ɛ in *persoon* and *arrest*, a schwa in *ome* and *rape*, ɑ in *planbureau*. *œy* and *ʌʊ* of the list were written with other signs than those of the rules (*tuinbouw*, *zuidwaarts*); *compromissen* has ɪ.
+*afdruk* and *afdoen* have v, *aardolie* and *aardappel* d. Against the last release 284 of the 23,839 most frequent words that are not test words are better and 12 worse; the INT backs the 12.

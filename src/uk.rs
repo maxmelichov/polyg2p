@@ -1186,6 +1186,20 @@ mod tests {
         }
     }
 
+    /// A word with two stresses in the source counts too: its ending does not go to rare words (зароду). Forms of one word keep together.
+    #[test]
+    fn stress_of_the_forms_of_a_word() {
+        for (w, p) in [
+            ("народу", "narˈodu"),
+            ("народом", "narˈodom"),
+            ("народів", "narˈodʲiːβ"),
+            ("всесвіту", "βsˈɛsʲβiːt̪u"),
+            ("виконано", "βˈɪkonano"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
+
     #[test]
     fn stress_of_single_forms() {
         // forms the ending statistics put on the penult; Hrinchenko prints село́, душа́, кажу́, хіба́, зако́ну

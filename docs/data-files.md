@@ -152,7 +152,7 @@ the printed accents of Petrocchi's dictionary (1887-1891, public domain;
 `tools/it_petrocchi.py`, `tools/it_stress_table.py`), and the two Ukrainian
 tables also count the forms of Hrinchenko's (1907-1909, public domain) that
 Wiktionary lacks, look at endings and starts of up to 12 letters instead of 9
-and 8, and take two words for evidence. Right stress among the 30,000 most
+and 8, and take two words for evidence; a word with two stresses shares its weight between them. Right stress among the 30,000 most
 frequent words, test words left out:
 
 | table | reference | words in the counts, before -> now | held out, families apart, before -> now |
