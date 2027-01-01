@@ -124,11 +124,13 @@ hand in polyg2p's own notation; no text or file of the source is included:
 | marked blocks in `src/nl.rs` (17 words) and `src/sv.rs` (6) | Dutch and Swedish words | Wiktionary only |
 | the rows under "WIKIPRON DEV" in `data/ar_colloquial.tsv` | 102 words of Arabic dialects | corrected after development words of WikiPron |
 | the "HornMorpho only" blocks in `src/ti.rs` | long consonants of Tigrinya words | the output of HornMorpho (GPL program, not included); [ti](results/ti.md) has the scores without them |
-| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source (Italian: 128 entries, Catalan: 164) | development words of WikiPron |
+| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source (Italian: 236 entries, Catalan: 164) | development words of WikiPron |
+| the block marked "no source" in `src/it.rs` | 135 entries, most of them foreign names and loans | no source: our own reading; once compared with IFD, STRESYL or DiPI |
 | the sounds of `pt-pt` and `portuguese()` in `src/english_in.rs` | how Portugal says English words | development words of WikiPron, no second source |
 
 The Italian lexicon of Festival (IFD, Debian package `festlex-ifd`, (C) IFM Development Team, ISTC-CNR and ITC-irst) is under the GNU GPL, version 2 or later. It is used only as a check:
-words of ours were compared with it, and the lists of `src/it.rs` outside the marked block keep entries that agree with it. No file, list or count of it is copied, and it is not in the repository or the wheel.
+words of ours were compared with it. No file, list or count of it is copied, and it is not in the repository or the wheel. STRESYL (ISTC-CNR) and the DiPI (Canepari) state no licence that we found and are not used any more.
+The 940 entries of the lists of `src/it.rs` that were once compared with these three now have a source or a label of their own: [it-petrocchi.tsv](results/it-petrocchi.tsv).
 
 ### These tables had seen the test words
 

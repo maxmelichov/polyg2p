@@ -139,7 +139,7 @@ that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*
 ## 2027-01-01: words, short forms and loans
 
 - Open and closed *e*, *o* by the ending and what stands before it, open vowels of first parts, voiced and voiceless *zz*, hard *gli*, stress in *-eneo*, *-seguono*.
-- Word lists checked against the Festival IFD lexicon, STRESYL and the DiPI (check only); 128 entries rest on development words alone (marked block).
+- Word lists once compared with the Festival IFD lexicon, STRESYL and the DiPI; what backs them now is told [below](#2027-01-01-the-word-lists-against-petrocchi).
 - English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
 
 WikiPron, development words (65,757; errors were read on these words, no locked test word was scored):
@@ -171,3 +171,24 @@ Against the last release, 30,000 most frequent words without the test words, 1,7
 - *volano* is stressed on the first vowel (they fly): 59 of 76 uses in Tatoeba.
 
 The stressed e/o of 24,687 development words: 95.9% -> 96.2% right (words that were looked at, and the ending tables are counted from them).
+
+## 2027-01-01: the word lists against Petrocchi
+
+The 940 entries that had only been compared with IFD, STRESYL or the DiPI were looked up in P. Petrocchi's dictionaries (*Novo dizionario universale*, 1887-1891, and *scolastico*, 1892; public domain), on the page
+images of the University of Toronto copies at the Internet Archive. He prints a grave accent on an open stressed *e*, *o*, an acute or none on a closed one, an accent where the stress is not on the last but one
+vowel, and a letter of its own for voiced *z*. [it-petrocchi.tsv](it-petrocchi.tsv) has every entry with its group and the numbers of the images.
+
+| group | entries |
+|---|---|
+| printed so | 658, and 6 new ones (*scopo*, *scopi*, *spera*, *sonno*, *devono*, *zazzera*) |
+| a form of such a word, or under a rule | 36 |
+| development words only (marked block) | 91 |
+| no source: our own reading, most of them foreign names and loans (block of its own) | 127 |
+| Petrocchi prints another reading, ours stays | 28 (20 in the marked block, 8 in the block without a source) |
+
+- How sure the reading is: on 100 shuffled crops of words with a known vowel, every accent was read right. The entries themselves were read sorted by our own vowel, not blind; 100 of them drawn at random and read again
+  blind, mixed with 60 other words, agree in all 100.
+- *scopo*, *scopi*, *spera*, *sperano*, *speri* are open again and *sonno*, *sonni* closed, as he prints them.
+- The 200 most used words whose *e*, *o* had changed on the same day and that he has: 186 as he prints them, 2 not readable, 12 looked at again. *devono* and *Michela* are open now, *gliela*, *gliene* closed like *glielo*.
+- Plurals in *-ette* have the vowel of their *-etta*: *barzellette*, *gallette*, *cavallette*, *fossette* closed, *infette* open. French words keep the open one (he prints *toilètte*).
+- An imperative before *glielo*, *gliene* keeps its stress and vowel (*perdonagliela* `perdˈonaʎela`; he prints *Perdónagliela*, *Ripòrtagliele*, *pàrlagliene*), and *zazzere* is stressed like his *zàzzere*.
