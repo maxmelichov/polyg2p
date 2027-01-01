@@ -30,6 +30,8 @@ fn words_and_short_forms() {
         ("pl", "dna", "dnˈa"),
         ("es", "siglo xviii", "sˈiɣlo ðjeθjˈoʧo"),
         ("es", "etc", "etθˈeteɾa"),
+        ("cs", "uniká drtivá", "ˈuɲikaː dˈr̩civaː"),
+        ("cs", "unikátní ironický", "ˈunikˌaːtɲiː ˈironˌitskiː"),
         ("yue", "阿里", "aː˧lei˩˧"),
         ("yue", "裡面", "lɵy˩˧miːn˨"),
         ("yue", "家里", "kaː˥lɵy˩˧"),

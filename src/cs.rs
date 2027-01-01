@@ -65,11 +65,12 @@ const HARD: &[&str] = &[
     "tiket", "tipov", "kretin", "retin", "benedikt", "judit", "diesel", "díz", "dividend", "divizn", "diviz",
     "nitrát", "nitrog", "kyanid", "oxid", "hybrid", "fluid", "liquid", "disney", "indián", "indi", "sodík",
     "kanadi", "hindi", "diet", "multi", "inti", "senti", "lenti", "konti", "magneti",
-    "chroni", "elektri", "cyni", "tyrani", "sympati", "apati", "empati", "telepati", "homeopati",
+    "chroni", "elektri", "onick", "sanit", "kultiv", "sardin", "petiti", "cyni", "tyrani", "sympati", "apati", "empati", "telepati", "homeopati",
     "demokrati", "aristokrati", "byrokrati", "teokrati", "dynasti", "amnesti", "bestie", "tiger", "tiara",
 ];
 /// Native words that one of the stems or generic rules above would get wrong.
 const HARD_SOFT: &[&str] = &[
+    "drtiv", "blátiv", "chraptiv", "dobrotiv", "lichotiv", "ětiv", "smetiv", "pitivo", "unikaj", "unikám", "unikáš",
     "tito", "tisk", "tich", "štik", "štic", "protiv", "unikn", "unikat", "unikl", "mánie", "edisk", "odisk", "vtip", "tipl", "tipn", "protip",
     "nikam", "nikd", "nikoli", "nikom", "nikoh", "omani", "románi", "slovani", "germáni", "hostin", "cestin",
     "křtin", "štin", "patin", "dětin", "četin", "kostin", "ostin", "otin", "vtip", "stimul", "ctim", "tipl",
@@ -198,7 +199,8 @@ fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
 
 /// Is a d/t/n at letter index `i` followed by i/í hard (a foreign stem)?
 fn hard_at(c: &[char], i: usize) -> bool {
-    if covered(c, i, HARD_SOFT) {
+    // (he escapes; unikátní is hard)
+    if covered(c, i, HARD_SOFT) || i == 1 && c == ['u', 'n', 'i', 'k', 'á'] {
         return false;
     }
     if covered(c, i, HARD) {
@@ -209,6 +211,10 @@ fn hard_at(c: &[char], i: usize) -> bool {
     let prev = if i > 0 { c[i - 1] } else { '#' };
     if n1 != 'i' {
         return false;
+    }
+    // the prefix anti- (the plurals in -anti are soft: muzikanti); English -ting, -ding
+    if i == 2 && c.starts_with(&['a', 'n', 't', 'i']) || c[i] != 'n' && i + 4 == c.len() && c.ends_with(&['i', 'n', 'g']) {
+        return true;
     }
     match c[i] {
         't' => {
