@@ -842,7 +842,7 @@ nl	speed		epitran	3	14798
 nl	speed		goruut	3	961	
 nl	speed		espeak-ng	3	37710	
 nl	speed		gruut	3	423	
-sv	speed		polyg2p	3	160560	
+sv	speed		polyg2p	3	160560	old, now 59000
 sv	speed		epitran	3	16597	
 sv	speed		goruut	3	1100	
 sv	speed		espeak-ng	3	46164	
@@ -850,7 +850,7 @@ sv	speed		gruut	3	1400
 nb	speed		polyg2p	3	62630	
 nb	speed		espeak-ng	3	48152	
 nb	speed		goruut	3	1254	
-da	speed		polyg2p	3	59420	
+da	speed		polyg2p	3	59420	old, now 52000
 da	speed		espeak-ng	3	9751	
 da	speed		goruut	3	907	
 af	speed		polyg2p	3	92520	

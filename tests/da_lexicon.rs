@@ -150,3 +150,33 @@ fn law_and_the_og_of_numerals() {
         }
     }
 }
+
+#[test]
+fn single_letters_and_english_parts() {
+    all(&[
+        ("æ", "ˈɛːˀ"), ("ä", "ˈɛːˀ"), ("Ä", "ˈɛːˀ"), ("ö", "ˈø"), ("ü", "ˈy"), ("é", "ˈe"), ("o", "ˈoːˀ"), ("ä's", "ˈɛːˀs"), ("ĥ", "hˈɔːˀ"),
+        ("baseballhold", "bˈɛjsbˌɒːlhˌʌlˀ"), ("internettet", "ˈentɐnˌɛdəð"),
+    ]);
+}
+
+/// The model answers every odd word with a reading of bounded length: random letters, one letter over and over, letters it never saw, very long tokens.
+#[test]
+fn odd_words_end() {
+    let g = g2p();
+    let letters: Vec<char> = "aaeeiioouuyæøåbcdfghjklmnprstvwxzéüöäßłðж".chars().collect();
+    let mut x = 0x9e3779b97f4a7c15u64;
+    let mut next = |n: usize| {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        (x % n as u64) as usize
+    };
+    let mut words: Vec<String> = (0..1500).map(|k| (0..1 + next(if k % 10 == 0 { 70 } else { 16 })).map(|_| letters[next(letters.len())]).collect()).collect();
+    for c in ["a", "s", "å", "ng", "lig", "ede"] {
+        words.extend([3, 12, 47, 48, 49, 3000].map(|n| c.repeat(n)));
+    }
+    for w in words {
+        let (n, p) = (w.chars().count(), g.phonemize(&w, Lang::Da));
+        assert!(p.chars().count() <= 8 * n + 8, "{} letters read with {} signs: {w:.40} {p:.80}", n, p.chars().count());
+    }
+}

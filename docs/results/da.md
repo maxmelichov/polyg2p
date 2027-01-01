@@ -2,7 +2,7 @@
 
 Lookup order for a word:
 
-1. `da.lex` and `da.l2s` (in the wheel): 198,061 words converted from the NST Pronunciation Lexicon for Danish
+1. `da.lex` (in the wheel): 198,057 words converted from the NST Pronunciation Lexicon for Danish
    (Språkbanken, National Library of Norway, licence "CC Zero (public domain)") by `tools/da_build_lex.py`.
    SAMPA becomes the notation `sv.rs` and `de.rs` use: `ˈ`/`ˌ` right before the vowel, length `ː`, stød `ˀ`
    after its carrier, `ɐ̯` for the r-vowel after a vowel, `ʌ` for SAMPA `6` as a stressed nucleus, `ɕ` for `s'`,
@@ -12,11 +12,11 @@ Lookup order for a word:
    word (`if` ifølge, `kgm`) and a lone letter read as a name (`j`, a surname; it is read as its letter name); a lower-case spelling beats a capitalised name; a
    closed-class reading wins (`i` ˈi rather than the letter name ˈiːˀ, `en` ˈen rather than the numeral ˈeːˀn,
    `af` ˈa, `man` mˈan), otherwise the most frequent transcription. Single words keep their stress mark.
-   `da.l2s` holds letter-to-sound decision trees trained on these words (`src/l2s.rs`), `da.lex` only the 35,000 words
-   the trees misread, so a listed word reads as before in 3.2 MB instead of 5.6 MB. The trees also read every word NST
-   does not have, inflected forms and compounds included. Steps 2, 4 and 5 below apply only without `da.l2s`.
-2. A listed word + `s` (genitive, Danmarks), or + a definite / plural ending (virusset).
-3. An optional char model `da.g2p`, when a data directory has one (none ships).
+   `da.lex` holds all of them (5.6 MB).
+2. A listed word + `s` (genitive, Danmarks).
+3. The model `da.g2p` (in the wheel, 1 MB), trained on the lexicon; see the next section. It answers only for words of up to 48 letters it knows, and its reading counts only if it
+   has as many vowels as the spelling allows. A short word no Danish word is shaped like (adhd, dbu) is read by its letters instead. For a word it does not answer, and without the file: a
+   listed word + a definite or plural ending (virusset), then 4 and 5.
 4. A split into two or three listed words, with a linking `s` or `e` (the head keeps the primary stress);
    a derivational ending (lig, ning, eri, ring, hed, ...) is never a part.
 5. Letter rules: stress on the first syllable, after be-/ge-/for-, or on a stressed loan ending (-tion, -ere,
@@ -24,6 +24,60 @@ Lookup order for a word:
    -nd -ld -rd -dt -ds; soft g (-ig, -lig, sige, dag, jeg ɑj, bog ɔw); hv- hj- lose the h; p t k are b d ɡ
    outside the stressed onset; stød only where it is predictable (long vowel in a closed monosyllable, short
    vowel before sonorant + consonant); everything else from the lexicon.
+
+## A model for the words the lexicon does not have (2027-01-01)
+
+The decision trees of 2026-12-22 (next section) are replaced by a small transformer, 3 layers for the letters and 1 for the sounds (0.9 million weights, 8 bits each in the file).
+It learned from the NST words and from 300,000 made-up words (two listed words joined, or a listed stem with another ending) read by a model six times as large that had learned
+from the same list. `tools/train_lex_g2p.py` makes both.
+
+**Strict split.** A random held-out word mostly has its stem or its other forms in the training list, which flatters the score. Here a tenth of the word families is held
+out: no test word shares a stem or a compound member with a training word, nor its first 70% of letters. The model was chosen on 3,000 of the 7,370 words; the other 4,370 were
+scored once with the recipe that ships (they had been part of one earlier score of the large model). The file in the wheel is trained by the same recipe on all words.
+
+`tools/strict_split.py` makes the split and the scores. The trees were trained again without the held-out families, and the lexicon of both columns lacks them.
+
+| 4,370 words, every mark compared | trees | model |
+|---|---|---|
+| right | 48.2% | **59.1%** |
+| main stress in the right place | 81.0% | **87.5%** |
+| right without stress marks | 52.8% | **62.6%** |
+| right without stress and stød | 60.3% | **68.3%** |
+| wrong sounds (PER) | 10.9% | **8.4%** |
+
+Choices, on the 3,000 words, the model alone: the large teacher 54.9%; the small model without it 55.0%, with it **57.1%**; twice as wide 57.0%; syllables as output signs 53.8%, no faster.
+
+**Order of the steps**, on 1,610 held-out words of a random split that have a listed stem: a listed word + *-s* is right in 90.4%, the model in 88.5%, so that rule stays before the model.
+The other endings move the stød or change the vowel (*stilen* `sdˈiːˀlən`): stem + ending 54% to 62% for the common ones, the model 84% to 95%, so they come after it. A
+split into two listed words is right in 41% to 49% where the model has 82% to 85%.
+
+**A check, not a training source:** 20,000 words of udtaleordbog.dk (R. Schachtenhaufen, CC0 1.0) that NST lacks, in a coarse notation common to both: 74.3% with the trees, 79.9% with
+the model. On shared words the two dictionaries agree in 87.8%. No model was trained on that dictionary. Fifteen readings listed by hand follow it (see
+the end of the page); they are left out of this comparison, as are the nine words listed by hand for the real text below (none of the 24 was in the sample of 20,000, so no figure moved).
+
+**Real text.** All words of 10,000 Tatoeba sentences and the 300 most used changed words of 9,684 news sentences (TV2 Nord, CC0) were read before and after, by what polyg2p says: 0.6% and 1.1% of the
+running words change. What had got worse is corrected: *Google*, *iPhone*, *Facebook*, *covid*, *date*, *AaB* and a few more by hand, short forms without a period (*osv*, *iflg*, *pga*) read in
+full, and the vowel count that drops garbled long words. Left: some foreign names and loans (*Edison*, *ciabatta*, *onlinebutikker*).
+
+**Speed**, one core of a laptop that had other work to do, sentences per second, the first pass over the text (a word is read once and then remembered):
+
+| | 9,683 Danish news sentences (19 words each) | 10,000 Danish Tatoeba sentences | 10,000 Swedish Tatoeba sentences (6 words each) |
+|---|---|---|---|
+| espeak-ng 1.52, its C library called directly | 3,200 | 11,900 | 98,000 |
+| espeak-ng through Python (phonemizer) | 3,300 | | 58,000 |
+| polyg2p before the model | 14,000 | | 126,000 |
+| with the model alone | 5,200 | 34,000 | 39,000 |
+| **with the model and its table, as shipped** | **7,700** | **52,000** | **59,000** |
+| with a table twice as long | 8,800 | 60,000 | 67,000 |
+
+The model takes about 0.5 ms for a new word, over three quarters of the whole time; over four fifths of that in matrix products. So `da-read.lex` and `sv-read.lex` (6 MB each) hold what it says for the
+200,000 most frequent words that the lexicons lack, and only other words reach it. The table answers 41% of these words in the news text, 53% in Danish and 58% in Swedish Tatoeba; the
+readings are the same with and without it (`tests/read_tables.rs`). Danish is faster than espeak-ng; **Swedish was faster and is now slower than its C library**, and as fast as espeak-ng through Python.
+One news sentence is left out: espeak-ng crashes on it. Tried without a gain in speed: weights of 8 bits (a quarter of the size, equally right), fewer and longer output signs (less often
+right), remembering 50,000 words in place of 20,000, sums eight at a time and fused multiply-add.
+
+**The counts of words** come from NST N-gram, Språkbanken at the National Library of Norway: Danish News Text (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-28/) and
+Swedish (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-11/). The field "Licence" of both pages: "CC Zero (public domain)".
 
 ## Letter-to-sound trees (2026-12-22)
 
@@ -250,3 +304,16 @@ WikiPron, development words (5,711; errors were read on these words, no locked t
 |---|---|---|
 | before | 87.1% | 87.7% |
 | now | 87.5% | 87.9% |
+
+**No source found** for these readings, which are listed by hand: *old*, *Homer*, *turde*, *gulve*, *aluminium*, *Per*, *traktor*, *mentor*. The published file of udtaleordbog.dk, about half of that
+dictionary, has none of the eight (looked up 2027-01-01). It gives *lektor*, *faktor*, *motor* and *doktor* a final `ɒ`, as we read *traktor* and *mentor*.
+
+### Where the licences are stated (read 2027-01-01)
+
+* **udtaleordbog.dk**: the published file `udtaleordbog_dk.txt` of https://github.com/NewDanishPhonetics/Danish-pronunciation-dictionary-udtaleordbog.dk (sha256 fb209796...), one download;
+  the pages of the site were not read word by word. The repository, "Dataset from udtaleordbog.dk", holds only the data, a README and its `LICENSE`, "CC0 1.0 Universal". The site's own
+  page https://udtaleordbog.dk/download.php links to that repository and says "Dele af udtaleordbog.dk kan downloades og frit modificeres og benyttes til ethvert formål." (parts
+  can be downloaded, freely modified and used for any purpose).
+* **NST Danish and Swedish**: the field "Licence" of https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/ and
+  https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-22/, the pages that offer the files: "CC Zero (public domain)".
+* **News sentences** (reading and timing only, not in the repository): https://huggingface.co/datasets/alexandrainst/nordjylland-news-summarization, "The dataset is licensed under the CC0 license".

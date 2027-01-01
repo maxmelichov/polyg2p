@@ -42,3 +42,39 @@ fn nst_e_and_source_errors() {
         assert_eq!(g.phonemize(w, Lang::Sv), e, "{w}");
     }
 }
+
+/// Words of no list go to the model (`sv.g2p`); a listed name keeps its reading in the genitive.
+#[test]
+fn unlisted_words_and_names() {
+    let g = g2p();
+    for (w, e) in [
+        ("tvättad", "tvˈɛtad"), ("semesterstuga", "sɛmˈɛstəʂʈˌʉːɡa"), ("avskedad", "ˈɑːvsxˌeːdad"), ("mormors", "mˈʊrmʊʂ"),
+        ("o", "ˈuː"), ("O", "ˈuː"), ("æ", "ˈɛː"), ("ó", "ˈuː"), ("och o andra", "ɔk ˈuː ˈandra"), ("æ's", "ˈɛːs"), // no letter goes to the model
+        ("internetberoende", "ˈɪntəɳɛtbərˌuːəndə"), ("internetet", "ˈɪntəɳɛtət"), ("queen", "kvˈiːn"), ("Łódź", "lˈɔds"),
+        ("hit", "hˈiːt"), ("förbi", "fœrbˈiː"), ("Mary", "mˈɛːrɪ"), ("Marys", "mˈɛːrɪs"), ("Xbox", "ˈɛksbɔks"),
+    ] {
+        assert_eq!(g.phonemize(w, Lang::Sv), e, "{w}");
+    }
+}
+
+/// The model answers every odd word with a reading of bounded length.
+#[test]
+fn odd_words_end() {
+    let g = g2p();
+    let letters: Vec<char> = "aaeeiioouuyåäöbcdfghjklmnprstvwxzéüæøßłðж".chars().collect();
+    let mut x = 0x9e3779b97f4a7c15u64;
+    let mut next = |n: usize| {
+        x ^= x << 13;
+        x ^= x >> 7;
+        x ^= x << 17;
+        (x % n as u64) as usize
+    };
+    let mut words: Vec<String> = (0..1500).map(|k| (0..1 + next(if k % 10 == 0 { 70 } else { 16 })).map(|_| letters[next(letters.len())]).collect()).collect();
+    for c in ["a", "s", "å", "ng", "sk", "ade"] {
+        words.extend([3, 12, 47, 48, 49, 3000].map(|n| c.repeat(n)));
+    }
+    for w in words {
+        let (n, p) = (w.chars().count(), g.phonemize(&w, Lang::Sv));
+        assert!(p.chars().count() <= 8 * n + 8, "{} letters read with {} signs: {w:.40} {p:.80}", n, p.chars().count());
+    }
+}

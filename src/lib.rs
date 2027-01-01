@@ -2497,7 +2497,15 @@ impl G2p {
         let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | 'ʔ')).collect::<String>();
         let mut scratch = Vec::new();
         // (Lithuanian without its tagger, which asks for a millisecond a word and drops no letter)
-        let mut rd = |t: &str| sounds(if lang == Lang::Lt { lt::untagged(t) } else { self.read_word(t, t, lang, &mut scratch) });
+        // (Danish and Swedish by their letter rules: the model behind the lexicon makes up a reading for a letter it hardly knows)
+        let mut rd = |t: &str| {
+            sounds(match lang {
+                Lang::Lt => lt::untagged(t),
+                Lang::Da => da::by_letters(t),
+                Lang::Sv => sv::rules(t),
+                _ => self.read_word(t, t, lang, &mut scratch),
+            })
+        };
         // a dropped letter adds no sound; it may still shift a neighbour (a German vowel before it reads short)
         let n = |s: String| s.chars().count();
         let (pata, ka) = (n(rd("pata")), n(rd("ka")));

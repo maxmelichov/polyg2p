@@ -2,22 +2,62 @@
 //! length, not with its square (a quarter of the text is timed too), nothing panics and the output is not empty. `POLYG2P_LONG=all` adds every rule file
 //! and prints the slowest, `POLYG2P_LONG=ru,ar` takes these languages; `POLYG2P_DATA` adds the models.
 use polyg2p::{G2p, Lang};
-use std::time::Instant;
 
 const N: usize = 50_000;
 
-/// Does the time of `read` grow faster than the text? Seconds alone say little: a build without optimisation or a busy machine takes
+/// Does the time of `read` grow faster than the text? Seconds alone say little: a build without optimisation or a slow core takes
 /// many times longer. Four times the text takes four times as long, or sixteen times where a scan stands inside a loop.
-/// `first` is a time already taken, `read` reads a new text of a length; the least of a few times counts, for a busy machine only adds to them.
+/// `first` is a time already taken, `read` reads a new text of a length. Long and short texts are read in turns, so that a busy machine meets both, and
+/// the least time of each counts, for it only adds to them. Four turns as a rule; a text that looks slow gets up to twelve.
 fn squares(first: f64, n: usize, mut read: impl FnMut(usize) -> f64) -> bool {
-    let mut least = |n: usize| (0..4).map(|_| read(n)).fold(f64::MAX, f64::min);
-    !cfg!(debug_assertions) && first > 0.2 && least(n) > 8.0 * least(n / 4)
+    if cfg!(debug_assertions) || first <= 0.2 {
+        return false;
+    }
+    let (mut long, mut short) = (f64::MAX, f64::MAX);
+    for turn in 1..=12 {
+        long = long.min(read(n));
+        short = short.min(read(n / 4));
+        if turn >= 4 && long <= 8.0 * short {
+            return false;
+        }
+    }
+    true
+}
+
+/// The processor time of this thread in seconds: waiting for a core while others work does not count.
+#[cfg(unix)]
+fn now() -> f64 {
+    // SAFETY: a time of zeros is one (the struct has hidden fields on some systems), and the clock writes into it
+    let mut t: libc::timespec = unsafe { std::mem::zeroed() };
+    assert_eq!(unsafe { libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID, &mut t) }, 0);
+    t.tv_sec as f64 + t.tv_nsec as f64 / 1e9
+}
+
+#[cfg(windows)]
+fn now() -> f64 {
+    #[link(name = "kernel32")]
+    unsafe extern "system" {
+        fn GetCurrentThread() -> *mut std::ffi::c_void;
+        fn GetThreadTimes(thread: *mut std::ffi::c_void, made: *mut [u32; 2], ended: *mut [u32; 2], kernel: *mut [u32; 2], user: *mut [u32; 2]) -> i32;
+    }
+    let mut t = [[0u32; 2]; 4];
+    let [made, ended, kernel, user] = &mut t;
+    // SAFETY: four FILETIMEs (low and high half, units of 100 ns) to write into
+    assert_ne!(unsafe { GetThreadTimes(GetCurrentThread(), made, ended, kernel, user) }, 0);
+    let seconds = |x: [u32; 2]| (u64::from(x[1]) << 32 | u64::from(x[0])) as f64 / 1e7;
+    seconds(t[2]) + seconds(t[3])
+}
+
+#[cfg(not(any(unix, windows)))]
+fn now() -> f64 {
+    static START: std::sync::LazyLock<std::time::Instant> = std::sync::LazyLock::new(std::time::Instant::now);
+    START.elapsed().as_secs_f64()
 }
 
 fn seconds(read: impl Fn() -> String) -> f64 {
-    let t0 = Instant::now();
+    let t0 = now();
     std::hint::black_box(read());
-    t0.elapsed().as_secs_f64()
+    now() - t0
 }
 
 /// Texts of short pieces, where something is looked for from every piece on: the rest of a sum, the word before a number, the end of a
@@ -98,9 +138,14 @@ fn time_is_linear_with_signs_in_a_long_token() {
         let l = Lang::parse(code).unwrap();
         g.phonemize("a 1-2", l);
         for (what, t) in [("kana", &kana), ("han", &han), ("colons", &address), ("equals", &query)] {
-            let t0 = Instant::now();
-            polyg2p::text_pass_digits(t, l);
-            let s = t0.elapsed().as_secs_f64();
+            // the least of up to four times
+            let mut s = f64::MAX;
+            for _ in 0..4 {
+                s = s.min(seconds(|| polyg2p::text_pass_digits(t, l)));
+                if s < 1.0 {
+                    break;
+                }
+            }
             assert!(cfg!(debug_assertions) || s < 1.0, "{code} {what}: {s:.2} s");
         }
     }
@@ -143,9 +188,9 @@ fn time_is_linear_in_the_length_of_a_token() {
             if what == "one letter" && !all {
                 continue;
             }
-            let t0 = Instant::now();
+            let t0 = now();
             let out = g.phonemize(t, l);
-            let s = t0.elapsed().as_secs_f64();
+            let s = now() - t0;
             if all && s > 0.1 {
                 eprintln!("{} {what} {s:.2}", l.code());
             }

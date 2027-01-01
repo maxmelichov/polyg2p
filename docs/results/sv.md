@@ -217,3 +217,40 @@ WikiPron, development words (4,043; errors were read on these words, no locked t
 |---|---|---|
 | before | 87.2% | 98.6% |
 | now | 87.8% | 98.8% |
+
+## A model for the words the lexicon does not have (2027-01-01)
+
+A word of no list is read by `sv.g2p` (in the wheel, 1 MB), the same small transformer as the Danish one ([da.md](da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01)):
+0.9 million weights of 8 bits, trained by `tools/train_lex_g2p.py` on the words of the NST lexicon and on 400,000 made-up words that a larger model, trained on the same list, had read.
+
+**Strict split.** A twelfth of the word families is held out: no test word shares a stem or a compound member with a training word, nor its first 70% of letters. The recipe was chosen on
+3,000 such words; another 7,000, which no model had read before, were scored once, with the recipe that ships. Both columns have the lexicon without the held-out families. The file in
+the wheel is trained by the same recipe on all words. `tools/strict_split.py` makes the split and the scores. (Nine training words of 686,788 still had readings that
+`tools/lex_fix.tsv` corrects.)
+
+| 7,000 words, every mark compared | before | model |
+|---|---|---|
+| right | 43.1% | **77.3%** |
+| main stress in the right place | 78.6% | **90.1%** |
+| right without stress marks | 50.6% | **79.8%** |
+| wrong sounds (PER) | 13.2% | **4.4%** |
+
+**Speed.** 59,000 sentences of Tatoeba per second on one core where it was 126,000. espeak-ng reads 98,000 (its C library) or 58,000 (through Python). `sv-read.lex` holds the model's own
+readings of 200,000 frequent words; without it the speed is 39,000. The [table](da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01) has both languages.
+
+**Order of the steps.** Word table, NST lexicon, a listed name + *-s* (*Europas*), short forms and words without a vowel by their letters, the model, and only for what the model does
+not answer the older steps: listed word + ending, split into listed words, letter rules. In Danish a listed word + *-s* stays before the model; in Swedish the model was better for
+every ending, that one included. An answer counts only if it has as many vowels as the spelling allows. Single letters never go to the model. Forms and compounds of *internet*, *baseball* and *basketball* come
+before it.
+
+**Long compounds.** The model garbles one now and then (*favoritsnabbmatsrestaurang*), so splitting long words into listed parts first was tried on 10,104 held-out words of a random split. It loses
+at every length: from 18 letters on the model is right in 97%, the split in 20%. Where the two are far apart the model is right as well, so a disagreement does not show which
+words are garbled. In Danish it is the same (from 18 letters 81% against 20%).
+
+**The word list.** The converter dropped some words with *au* and *eu* (*autoritär*, *menopaus*, *aulafönster*) without a message: 3,800 words more, now 807,573.
+
+**Real text.** All changed words of 10,000 Tatoeba sentences were read before and after, by what polyg2p says: 1.0% of the running words change, a fifth of them *detta* alone, now
+written with a short consonant as the other words are. Better: *dags*, *enligt*, *ifrån*, *varannan*, *offentligt*, *försenad*, *mormors*. What had got worse is corrected by hand: *hit*,
+*förbi*, *annorlunda*, *inuti*, *matsäck* and a few more in `src/sv.rs`, and *Mary*, *Netflix*, *Xbox*, *Wikipedia*, *YouTube* in `data/names.txt`. Left: *karaokebaren*, *kebabpizza*, *favoritsnabbmatsrestaurang*, and some foreign names.
+
+**Licence.** The field "Licence" of https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-22/, the page that offers the lexicon: "CC Zero (public domain)".

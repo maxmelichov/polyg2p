@@ -4,9 +4,9 @@
 //! built around a pronunciation lexicon. Lookup order for a word:
 //! 1. `da.lex` (shipped in the wheel): the NST Danish pronunciation lexicon (Språkbanken, CC0), converted by
 //!    `tools/da_build_lex.py` (word -> IPA with stress and the stød mark `ˀ`);
-//! 2. a listed word + genitive `s`, or + a definite / plural ending (virusset);
-//! 3. the optional char-level transformer `da.g2p` (`tools/train_g2p.py`), when a data directory has one;
-//! 4. a split into listed words (`split_compound`);
+//! 2. a listed word + genitive `s`;
+//! 3. the char-level transformer `da.g2p` (shipped too), trained on the same lexicon (`tools/train_lex_g2p.py`);
+//! 4. for what it does not answer: a listed word + a definite / plural ending (virusset), a split into listed words (`split_compound`);
 //! 5. letter rules (`letters`): stress, schwa, r-vocalisation, soft d and g, silent letters, predictable stød.
 //!
 //! Notation sources: Wikipedia "Danish phonology" (CC BY-SA, read 2026-11-28). Stød is `ˀ` placed after the vowel
@@ -14,9 +14,8 @@
 
 use std::sync::OnceLock;
 
-use crate::l2s::L2s;
 use crate::lexicon::Lexicon;
-use crate::nn::Model;
+use crate::nn::Words;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -29,19 +28,20 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 struct Res {
     lex: Option<Lexicon>,
-    l2s: Option<L2s>,
-    model: Option<Model>,
 }
 static RES: OnceLock<Res> = OnceLock::new();
+/// Opened at the first word the lexicon does not have.
+static MODEL: OnceLock<Option<Words>> = OnceLock::new();
 
 fn res() -> &'static Res {
     RES.get_or_init(|| {
         let dir = crate::data_dir();
-        let lex = dir.as_ref().map(|d| d.join("da.lex")).filter(|p| p.exists()).and_then(|p| Lexicon::open(&p).ok());
-        let model = dir.as_ref().map(|d| d.join("da.g2p")).filter(|p| p.exists()).and_then(|p| Model::open(&p).ok());
-        let l2s = dir.and_then(|d| L2s::open(&d.join("da.l2s")).ok());
-        Res { lex, l2s, model }
+        Res { lex: dir.and_then(|d| Lexicon::open(&d.join("da.lex")).ok()) }
     })
+}
+
+fn model() -> Option<&'static Words> {
+    MODEL.get_or_init(|| Some(Words::open(&crate::data_dir()?, "da"))).as_ref()
 }
 
 fn lookup(w: &str) -> Option<String> {
@@ -848,10 +848,19 @@ pub fn word(w: &str) -> String {
     if let Some((stem, end)) = lw.split_once(['\'', '’']).and_then(|(a, b)| Some((a, ENDS.iter().find(|e| e.0 == b)?.1))).filter(|x| x.0.chars().count() > 1 && lookup(&lw.replace(['\'', '’'], "")).is_none()) {
         return word(stem) + end;
     }
+    // ä's: the letter and its s, no word äs
+    if let Some(p) = lw.strip_suffix("'s").or_else(|| lw.strip_suffix("’s")).filter(|x| !x.is_ascii() && x.chars().count() == 1).map(word).filter(|p| !p.is_empty()) {
+        return p + "s";
+    }
     finish(&lw, &full(&lw))
 }
 
-/// The reading of one lower-case word in NST's notation: the lexicon, the trees, the letter rules.
+/// A word by the letter rules alone.
+pub(crate) fn by_letters(w: &str) -> String {
+    letters(&w.chars().collect::<Vec<_>>())
+}
+
+/// The reading of one lower-case word in NST's notation: the lexicon, a listed word + s, the model, the letter rules.
 fn full(w: &str) -> String {
     let c: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
@@ -884,6 +893,17 @@ fn full(w: &str) -> String {
         // spelling reading (gamer, league, smiley: the English word in Danish sounds) and short forms said as the word (kr., stk., evt.)
         // the adjective, own (NST gives it both ˈɑj- and ˈeː-), not the noun oak
         "egen" => return "ˈɑjən".into(),
+        // words the list lacks that the model reads otherwise than the release before it: an English word, names, and wrong spelling pronunciations
+        "aab" => return "ˈɔːˀb".into(),
+        "årig" => return "ˈɒːˀi".into(),
+        "årige" => return "ˈɒːˀˌiːˀə".into(),
+        "åriges" => return "ˈɒːˀˌiːˀəs".into(),
+        "date" => return "dˈɛjd".into(),
+        "sas" => return "sˈas".into(),
+        "minogue" => return "mˈinoɡ".into(),
+        "homer" => return "hˈoːmɐ".into(),
+        "webside" => return "wˈɛbsˌiːðə".into(),
+        "emailadresse" => return "ˈiːmɛjladʁˌasə".into(),
         // NST against udtaleordbog.dk (R. Schachtenhaufen, CC0): vove ˈvɔː.ʊ, slugt ˈslukt, saml ˈsa̰ml, søndre ˈsøn.ʁɐ, narko ˈnaː.kʰo, snæversyn
         // ˈsnɛ̰ʊ.ɐ-, bonde ˈpɔn.ə, bryllup ˈpʁœ.lɒp (its p t k are b d ɡ, its ʊ after a vowel v or w, its ɒ ʌ)
         "vove" => return "vˈɔːvə".into(),
@@ -954,6 +974,14 @@ fn full(w: &str) -> String {
                 return p;
             }
         }
+        // its neighbours' letters
+        match ch {
+            'ä' => return "ˈɛːˀ".into(),
+            'é' => return "ˈe".into(),
+            'ö' => return "ˈø".into(),
+            'ü' => return "ˈy".into(),
+            _ => {}
+        }
     }
     // letters without a vowel are read by name (cd, dvd, sms); doubled or only m h p s t they are a sound (hmm, pst)
     if (2..=4).contains(&c.len()) && c.iter().all(|x| x.is_ascii_lowercase() && !is_v(*x)) && !c.windows(2).any(|x| x[0] == x[1]) && !matches!(plain.as_str(), "hm" | "pst" | "sh" | "tsk") {
@@ -961,12 +989,8 @@ fn full(w: &str) -> String {
             return p;
         }
     }
-    // the trees read every word da.lex leaves out, NST's and unknown ones (tools/da_build_lex.py)
-    if let (Some(t), None, true) = (&res().l2s, &res().model, plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä'])) {
-        let p = t.read(&plain);
-        if !p.is_empty() {
-            return p;
-        }
+    if let Some(p) = crate::spell::no_word(&plain, crate::Lang::Da) {
+        return p;
     }
     // genitive / plural -s on a listed word (Danmarks, bilens)
     if c.len() > 3 && c[c.len() - 1] == 's' {
@@ -975,16 +999,21 @@ fn full(w: &str) -> String {
             return format!("{p}s");
         }
     }
+    // forms and compounds of these English words (baseballhold): the model reads their letters as Danish ones
+    if ["baseball", "basketball", "volleyball", "internet"].iter().any(|x| plain.starts_with(x)) {
+        if let Some(p) = inflected(&c).or_else(|| split_compound(&c, 0)) {
+            return p;
+        }
+    }
+    // any other word: the model trained on the lexicon (tools/da_build_lex.py)
+    if c.len() > 1 && plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä']) {
+        if let Some(p) = model().and_then(|m| m.read(&plain)) {
+            return p;
+        }
+    }
     // an inflected form of a listed word (virusset, campussen, laptoppene): the stem's reading + the ending
     if let Some(p) = inflected(&c) {
         return p;
-    }
-    let r = res();
-    if let Some(m) = &r.model {
-        let p = m.predict(&plain);
-        if !p.is_empty() {
-            return p;
-        }
     }
     if let Some(p) = split_compound(&c, 0) {
         return p;

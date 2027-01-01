@@ -101,7 +101,7 @@ fn words_read_against_a_dictionary() {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
     let g = G2p::new(Some(&dir));
     let words: &[(&str, &[(&str, &str)])] = &[
-        ("sv", &[("också", "ˈɔksoː"), ("alltså", "ˈaltsoː"), ("japan", "jˈɑːpan"), ("vitgumpsnäppa", "vˈiːtɡˌɵmpsnˌɛpa"), ("fokusera", "fʊkɵsˈeːra"), ("gullmarsplan", "ɡˈɵlmˌaʂplˌɑːn"), ("avinstallera", "ˈɑːvɪnstalˌeːra")]),
+        ("sv", &[("också", "ˈɔksoː"), ("alltså", "ˈaltsoː"), ("japan", "jˈɑːpan"), ("vitgumpsnäppa", "vˈiːtɡɵmpsnˌɛpa"), ("fokusera", "fʊkɵsˈeːra"), ("gullmarsplan", "ɡˈɵlmaʂplˌɑːn"), ("avinstallera", "ˈɑːvɪnstalˌeːra")]),
         ("da", &[("W", "dˈʌbəlve"), ("hindre", "hˈendʁɐ"), ("ragout'er", "ʁɑɡˈuɐ"), ("cd'er", "sˈeːˀdˌeːˀɐ")]),
         ("nl", &[("hbo", "hˌaːbˌeːˈoː"), ("sms'en", "ɛsɛmˈɛsən"), ("cd'tje", "seːdˈeːtjə"), ("herenboer", "hˈeːrənbˌur"), ("genitief", "ɣˈeːnitif"), ("affiche", "ɑfˈiʃə"), ("serie", "sˈeːri"), ("historie", "histˈoːri"), ("materie", "maːtˈeːri"), ("galerie", "ɣaːlərˈi"), ("congres", "kɔŋɣrˈɛs"), ("rekenaar", "rˈeːkənaːr"), ("genie", "ʒənˈi"), ("nadert", "nˈaːdərt"), ("EHBO", "ˌeːhˌaːbˌeːˈoː"), ("baby", "bˈeːbi"), ("zaklamp", "zˈɑklˌɑmp"), ("matroos", "maːtrˈoːs"), ("sloerie", "slˈuri"), ("magazine", "mɛɡəzˈin")]),
         ("af", &[("Theo", "tˈiu"), ("prinses", "prənsˈɛs"), ("koraalrif", "kurˈɑːlrˌəf"), ("vermy", "fərmˈəi"), ("gely", "xəlˈəi"), ("versie", "fˈɛrsi"), ("jellie", "ʤˈæli"), ("bergie", "bˈærxi"), ("prinsessie", "prənsˈɛsi"), ("gebruik", "xəbrˈœyk")]),

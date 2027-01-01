@@ -71,7 +71,7 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Azerbaijani | `az` | 8.1 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
 | Ukrainian | `uk` | 8.2 | 3.5 | 21.4 | known differences | s → sʲ, f → β, s → ∅, j → sʲ, d → dʲ |  |
 | Kazakh | `kk` | 8.2 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
-| Swedish | `sv` | 8.7 | 10.2 | 19.6 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
+| Swedish | `sv` | 8.8 | 10.1 | 19.6 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
 | Malay | `ms` | 9.7 | 3.5 | 5.0 | known differences | ə → a, o → u, e → i, ɾ → ∅, e → ɛ |  |
 | Portuguese (Portugal) | `pt-pt` | 10.0 | 0.8 | 7.0 | known differences | ɹ → ɾ, ə → ∅, e → ɨ, w → ʊ, u → o |  |
 | Vietnamese | `vi` | 10.5 | 5.3 | 5.3 | known differences | ∅ → 1, ∅ → 7, ∅ → aː, ∅ → i, ə → 1 |  |

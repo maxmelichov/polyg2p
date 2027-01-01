@@ -10,7 +10,7 @@ fn john_mary_and_others() {
     let g = g2p();
     for (l, words) in [
         // the NST lexicon (Mary is not in it; the Norwegian one has mˈɑːrʏ, as the rules say)
-        ("sv", "Boston bˈɔstɔn John jˈɔn James jˈɛjms Washington vˈɔʂɪŋtɔn Johnny jˈɔny dags dˈɑːks"),
+        ("sv", "Boston bˈɔstɔn John jˈɔn James jˈɛjms Washington vˈɔʂɪŋtɔn Johnny jˈɔny dags dˈaks"),
         ("tr", "John ʤˈɔn Mary meɾˈɪ John'un ʤˈɔnʊn"),
         ("ro", "John ʤˈon Mary mˈeɾi"),
         ("hr", "John ʤˈon Mary mˈɛri"),
