@@ -181,8 +181,8 @@ vowel, and a letter of its own for voiced *z*. [it-petrocchi.tsv](it-petrocchi.t
 | group | entries |
 |---|---|
 | printed so | 658, and 6 new ones (*scopo*, *scopi*, *spera*, *sonno*, *devono*, *zazzera*) |
-| a form of such a word, or under a rule | 36 |
-| development words only (marked block) | 91 |
+| a form of such a word, or under a rule | 37 |
+| development words only (marked block) | 90 |
 | no source: our own reading, most of them foreign names and loans (block of its own) | 127 |
 | Petrocchi prints another reading, ours stays | 28 (20 in the marked block, 8 in the block without a source) |
 
@@ -190,5 +190,5 @@ vowel, and a letter of its own for voiced *z*. [it-petrocchi.tsv](it-petrocchi.t
   blind, mixed with 60 other words, agree in all 100.
 - *scopo*, *scopi*, *spera*, *sperano*, *speri* are open again and *sonno*, *sonni* closed, as he prints them.
 - The 200 most used words whose *e*, *o* had changed on the same day and that he has: 186 as he prints them, 2 not readable, 12 looked at again. *devono* and *Michela* are open now, *gliela*, *gliene* closed like *glielo*.
-- Plurals in *-ette* have the vowel of their *-etta*: *barzellette*, *gallette*, *cavallette*, *fossette* closed, *infette* open. French words keep the open one (he prints *toilètte*).
-- An imperative before *glielo*, *gliene* keeps its stress and vowel (*perdonagliela* `perdˈonaʎela`; he prints *Perdónagliela*, *Ripòrtagliele*, *pàrlagliene*), and *zazzere* is stressed like his *zàzzere*.
+- Plurals in *-ette* have the vowel of their *-etta*: *barzellette*, *gallette*, *cavallette*, *fossette* closed, *infette* open. French words and the numbers keep the open one (he prints *toilètte*, *tresètte*, *diciasètte*); twelve French names and loans (*Gillette*, *galette*, *paillette*) have no source beyond the French vowel. *palette* and *musette* stay closed: he has them as plurals of *paletta*, *musetta*.
+- A verb before *glielo*, *gliene* keeps the stress and the vowel it has alone, also three syllables from the end: *telefonaglielo* `telˈɛfonaʎelo` (not one of his), *rieccoglielo* `riˈɛkːoʎelo`, *proporglielo* `propˈorʎelo` (*perdonagliela* `perdˈonaʎela`; he prints *Perdónagliela*, *Ripòrtagliele*, *pàrlagliene*), and *zazzere* is stressed like his *zàzzere*. *osano* has the stress of *osa*, open as in his *òso*.

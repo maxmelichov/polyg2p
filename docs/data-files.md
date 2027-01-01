@@ -124,8 +124,8 @@ hand in polyg2p's own notation; no text or file of the source is included:
 | marked blocks in `src/nl.rs` (17 words) and `src/sv.rs` (6) | Dutch and Swedish words | Wiktionary only |
 | the rows under "WIKIPRON DEV" in `data/ar_colloquial.tsv` | 102 words of Arabic dialects | corrected after development words of WikiPron |
 | the "HornMorpho only" blocks in `src/ti.rs` | long consonants of Tigrinya words | the output of HornMorpho (GPL program, not included); [ti](results/ti.md) has the scores without them |
-| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source (Italian: 236 entries, Catalan: 164) | development words of WikiPron |
-| the block marked "no source" in `src/it.rs` | 135 entries, most of them foreign names and loans | no source: our own reading; once compared with IFD, STRESYL or DiPI |
+| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source (Italian: 235 entries, Catalan: 164) | development words of WikiPron |
+| the block marked "no source" in `src/it.rs` | 135 entries, most of them foreign names and loans, and 12 French words in -ette in `as_etta` | no source: our own reading; once compared with IFD, STRESYL or DiPI |
 | the sounds of `pt-pt` and `portuguese()` in `src/english_in.rs` | how Portugal says English words | development words of WikiPron, no second source |
 
 The Italian lexicon of Festival (IFD, Debian package `festlex-ifd`, (C) IFM Development Team, ISTC-CNR and ITC-irst) is under the GNU GPL, version 2 or later. It is used only as a check:
