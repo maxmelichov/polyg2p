@@ -283,13 +283,26 @@ def short(rate):
     return f"{rate / 1000:.1f}k" if rate < 9950 else f"{rate / 1000:.0f}k"
 
 
+def timed(v):
+    return f"{v[1]:,.0f}" + (" †" if v[2] else "")
+
+
+def remarks(cells):
+    """The footnote of the speeds with a remark (`old, now N`) in the last column of the file."""
+    now = [f"{int(v[2].split()[-1]):,} ({name})" for name, code in NAMES if (v := cells["speed", ""].get((code, "polyg2p"))) and v[2]]
+    page = "results/da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01"
+    return f"\n\n† Timed before the model of 2027-01-01. Now about {' and '.join(now)} sentences of Tatoeba per second, [timed on a laptop]({page})." if now else ""
+
+
 def grid(cell, show, systems=SYSTEMS[:5]):
     """A row per language with two systems or more; the best cells of a row are bold."""
     out = ["| Language | Code | " + " | ".join(systems) + " |", "|---" * (len(systems) + 2) + "|"]
     for name, code in NAMES:
         row = {x: cell[code, x] for x in systems if (code, x) in cell}
         if len(row) > 1:
-            top = max(v[1] for v in row.values())
+            # a speed with a remark is an old one: nothing is bold in its row
+            old = show is timed and any(v[2] for v in row.values())
+            top = None if old else max(v[1] for v in row.values())
             out.append(f"| {name} | `{code}` | " + " | ".join(("**%s**" if row[x][1] == top else "%s") % show(row[x]) if x in row else "" for x in systems) + " |")
     return "\n".join(out)
 
@@ -306,9 +319,11 @@ def whole(cells):
             row = {x: cell[code, x][1] for x in many if (code, x) in cell}
             for x in many:
                 t = show(row[x]) if x in row else ""
-                line += '<td align="right">' + (f"<b>{t}</b>" if t and len(row) > 1 and row[x] == max(row.values()) else t) + "</td>"
+                old = cell is cells["speed", ""] and any(cell[code, y][2] for y in row)
+                t += " †" if old and t and cell[code, x][2] else ""
+                line += '<td align="right">' + (f"<b>{t}</b>" if t and not old and len(row) > 1 and row[x] == max(row.values()) else t) + "</td>"
         out.append(line + "</tr>")
-    return "\n".join(out + ["</table>"])
+    return "\n".join(out + ["</table>"]) + remarks(cells)
 
 
 def tables(check):
@@ -333,7 +348,7 @@ def tables(check):
         "english": "\n".join(english),
         "first places": f"| | The language's own fold | One coarse fold for all |\n|---|---|---|\n| All words | {first('all', 'own')} | {first('all', 'coarse')} |\n"
         f"| Frequent words | {first('frequent', 'own')} | {first('frequent', 'coarse')} |",
-        "speed": grid(cells["speed", ""], lambda v: f"{v[1]:,.0f}"),
+        "speed": grid(cells["speed", ""], timed) + remarks(cells),
         **{f"{p} words, {f} fold": grid(cells[p, f], right) for p, f in sets},
     }
     stale = []

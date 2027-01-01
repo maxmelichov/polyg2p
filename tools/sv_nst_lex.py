@@ -12,6 +12,7 @@ usage: sv_nst_lex.py swe030224NST.pron out.tsv && target/release/build_lex out.t
 Notation (NST SAMPA -> src/sv.rs):
 * `"` / `""` (accent I / II) mark the syllable with the primary stress -> `ˈ` before its vowel; `%` -> `ˌ`.
   Tone accents are not marked, as everywhere in sv.rs.
+* the diphthongs `a*U E*U` -> `aʊ ɛɵ` (paus `pˈaʊs`, Europa `ɛɵrˈuːpa`), as the rules of src/sv.rs have them.
 * vowels: `i: I y: Y e: E: E 2: 9 9: u: U o: O A: a } u0` -> `iː ɪ yː y eː ɛː ɛ øː œ øː uː ʊ oː ɔ ɑː a ʉ ɵ`. NST has no
   schwa; its short `e` is written the way the rules of sv.rs write an e: `ɛ` in a stressed syllable and before the
   primary stress (eftersom `ɛftɛʂˈɔm`, president `prɛsɪdˈɛnt`), `ə` after it and in the unstressed prefix be-
@@ -48,7 +49,7 @@ sound, a consonant sound with no letter) and checking the flagged entries agains
 """
 import itertools, re, sys, unicodedata
 
-VOWELS = [("u0", "ɵ"), ("i:", "iː"), ("y:", "yː"), ("e:", "eː"), ("E:", "ɛː"), ("2:", "øː"), ("9:", "øː"), ("u:", "uː"),
+VOWELS = [("a*U", "aʊ"), ("E*U", "ɛɵ"), ("u0", "ɵ"), ("i:", "iː"), ("y:", "yː"), ("e:", "eː"), ("E:", "ɛː"), ("2:", "øː"), ("9:", "øː"), ("u:", "uː"),
           ("o:", "oː"), ("A:", "ɑː"), ("}:", "ʉ"), ("a:", "ɑː"), ("I", "ɪ"), ("Y", "y"), ("E", "ɛ"), ("2", "œ"), ("9", "œ"),
           ("U", "ʊ"), ("O", "ɔ"), ("a", "a"), ("}", "ʉ"), ("i", "ɪ"), ("y", "y"), ("u", "ʊ"), ("o", "ɔ"), ("A", "a"), ("e", "e")]
 CONS = [("x\\", "sx"), ("s'", "ɕ"), ("N", "ŋ"), ("g", "ɡ"), ("b", "b"), ("d", "d"), ("f", "f"), ("h", "h"), ("j", "j"),
@@ -125,7 +126,7 @@ def members(syls, w, parts):
 
 
 def convert(t, w, parts=None):
-    if any(c in t for c in "_¤*"):
+    if any(c in t for c in "_¤"):
         return None
     syls = t.split("$")
     primary = next((k for k, s in enumerate(syls) if s.startswith('"')), len(syls))
@@ -266,6 +267,8 @@ def _cost(w, i, ph):
         return 0 if L in "sjcgtkzr" else 9
     if ph == "ŋ":
         return 0 if L in "ng" else 9
+    if L == "t" and ph == "s" and w.startswith("tie", i):
+        return 0  # patient pasɪˈɛnt
     return 0 if ph.rstrip("ː") in LETTER.get(L, "") else 9
 
 

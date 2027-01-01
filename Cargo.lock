@@ -355,6 +355,7 @@ version = "0.3.0"
 dependencies = [
  "criterion",
  "fst",
+ "libc",
  "memmap2",
  "serde",
  "serde_json",

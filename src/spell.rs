@@ -471,6 +471,33 @@ fn consonant_pair(l: &[char], vowel: &dyn Fn(char) -> bool, lang: Lang) -> bool 
     l.len() == 3 && !vowel(l[0]) && !vowel(l[1]) && vowel(l[2]) && !word
 }
 
+/// Consonants a Danish or Swedish word begins and ends with: those of three or more words of the NST lexicons (CC0), and of English and foreign words.
+#[rustfmt::skip]
+const SHAPES_DA: (&str, &str) = (
+    " bh bj bl br ch chl chr cl cr cz dh dj dr dv dz fj fl fn fr gh gj gl gm gn gr gw hj hr hv kh kj kl kn kr kv lj ll mc mcc mck mj ng nj pf ph pj pl pn pr ps pt qv rh rw sc sch schj schl schm schn schr schw scl scr sf sh shr sj sk skj skl skr skv sl sm sn sp spj spl spr sq sr st stj str sv sw tch th thr tj tr ts tv tw tz vl vr wh wl wr xb zh zl zw ",
+    " bb bbs bs bsk bst bt cc ch chs cht ck cks cs ct cts dd dr ds dsk dst dt dth ff ffs fs ft fth fts gd gg gh ghs ght gl gn gns gs gsk gst gt gts hd hh hhh hl hls hm hn hns hr hrt hs jd jf jl jls jn jr js jst jt kh ks kst kt kts lch lck ld lds ldsk ldt lf lff lfs lg lgs lgt lk lks ll lls lm lms lmsk ln lp lph ls lsh lsk lst lt lth lts ltz lv lz mb mf mm mn mp mps ms msk mst mt nc nch nck nd nds ndsk ndst ndt ng ngs ngst ngt nh nk nks nkt nn nns ns nsk nst nsts nt nth nts ntz nx nz pp pps ps pt rb rc rch rck rd rds rdt rf rff rft rfts rg rgh rgs rgsk rgt rj rk rks rkt rl rld rls rm rms rmt rn rns rnt rp rph rps rpt rr rs rsch rsh rsk rst rt rth rts rtz rv rvs rz sch sh sk sp ss st sts sz tch th ths ts tsch tt tz vl vn vns vnt vs vst vt wd wds wk wks wl wls wn wns ws xt xts zz ",
+);
+#[rustfmt::skip]
+const SHAPES_SV: (&str, &str) = (
+    " bh bj bl br ch chl chr cl cr cz dh dj dr dv fh fj fl fn fr gh gj gl gm gn gr gw hj hv kh khm kj kl kn kp kr kv lj ll mc mcc mck mj nj pf ph pj pl pn pr ps qv rh rw sc sch schl schm schn schr schv schw scr sf sh shr sj sk skj skl skr skv sl sm sn sp spj spl spr sq sr st stj str sv sw sz tch th thr tj tr ts tv tw tz vl vr wh wl wr xb zd zl ",
+    " bb bbs bbt bbts bs cc ch chs cht chts ck cks ckt ckts cs ct cts dd dds dh dhs ds dsk dsks dskt dt dth dts dz ff ffs fft ffts fs ft fth fts gd gds gg ggd ggds ggs ggt ggts gh ghs ght ghts gm gms gn gns gnt gnts gs gt gts hh hhh hl hls hm hn hns hr hrn hrs hs jd jdh jds jk jks jl jp jps js jt jts kh kk kks ks kt kts lb lch lck ld ldh lds ldt ldts lf lff lfs lft lfts lg lgs lj ljd ljds ljs ljt ljts lk lks ll lld llds lls llt llts lm lms ln lns lp lph lps lpt lpts ls lsh lsk lsks lskt lst lsts lt lth lts ltz lv lvd lvds lvs lvt lz mb mbs md mds mf mfs mm mms mn mnd mnds mns mnt mnts mp mps mpt mpts ms msk msks mskt mst msts mt mts nc nch nchs nck nd ndh nds ndsk ndt ndts ng ngd ngds ngh ngns ngs ngst ngt ngts nh nj njd njs nk nks nkt nkts nn nns nnt nnts ns nsch nsk nsks nskt nst nsts nt nth nts ntz nx nz ph pp pps ppt ppts ps psk psks pskt pt pts rb rbs rc rch rck rd rdh rds rdt rf rff rfs rft rfts rg rgh rgs rgsk rgt rgts rj rjd rjds rjs rjt rjts rk rks rkt rkts rl rld rlds rls rm rmd rmds rms rmt rmts rn rns rnt rnts rp rps rpt rpts rr rrn rrs rrt rrts rs rsch rsh rsk rsks rskt rss rst rsts rt rth rts rtz rv rvd rvds rvs rvt rvts rz sch schs sh shs sk sks skt skts sm sms sp sps ss sst ssts st sth sts sz tch tchs th ths tm tms tr ts tsch tsk tsks tskt tt tts tz vd vds vn vs vt vts wd wds wk wks wl wls wn wns ws xs xt xts zz ",
+);
+
+/// The letter names of a short word of small letters that no word is shaped like (adhd, dbu, smhi): an abbreviation, not for a model to read.
+pub(crate) fn no_word(w: &str, lang: Lang) -> Option<String> {
+    let (onsets, codas) = if lang == Lang::Da { SHAPES_DA } else { SHAPES_SV };
+    if !(3..=5).contains(&w.len()) || !w.bytes().all(|b| b.is_ascii_lowercase()) {
+        return None;
+    }
+    let vowel = |c: char| "aeiouy".contains(c);
+    let (first, last) = (w.find(vowel)?, w.rfind(vowel)?);
+    let is = |list: &str, x: &str| x.len() < 2 || list.split(' ').any(|k| k == x);
+    if is(onsets, &w[..first]) && is(codas, &w[last + 1..]) {
+        return None;
+    }
+    spell(w, lang)
+}
+
 /// Spell `w` letter by letter: secondary stress on each letter, primary on the last.
 pub fn spell(w: &str, lang: Lang) -> Option<String> {
     if let Some(ph) = fixed(w, lang) {

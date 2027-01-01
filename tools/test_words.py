@@ -27,6 +27,8 @@ SEEN = {
     "ru": {"лени"},
     "uk": {"викликала", "використані", "виходити", "дихання", "користувач", "ніякого", "обладнання", "прийшло", "сайти", "сходити", "якраз"},
     "pl": {"zignorować", "clić", "clę"},
+    "da": {"aab", "baseballhold", "blinkede", "minogue", "og", "podcasten", "slugte", "slugten"},
+    "sv": {"inuti", "kukeliku", "queen"},
 }
 
 

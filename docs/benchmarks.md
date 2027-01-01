@@ -360,9 +360,9 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 | French | `fr` | **93,010** | 23,469 | 1,178 | 1,321 | 5,581 |
 | Portuguese | `pt` | **81,370** | 24,031 | 942 | 1,892 | 10,383 |
 | Dutch | `nl` | **90,620** | 37,710 | 961 | 423 | 14,798 |
-| Swedish | `sv` | **160,560** | 46,164 | 1,100 | 1,400 | 16,597 |
+| Swedish | `sv` | 160,560 † | 46,164 | 1,100 | 1,400 | 16,597 |
 | Norwegian Bokmål | `nb` | **62,630** | 48,152 | 1,254 |  |  |
-| Danish | `da` | **59,420** | 9,751 | 907 |  |  |
+| Danish | `da` | 59,420 † | 9,751 | 907 |  |  |
 | Afrikaans | `af` | **92,520** | 24,969 | 1,424 |  | 17,466 |
 | Luxembourgish | `lb` | 49,020 | **68,028** | 929 | 1,876 |  |
 | Catalan | `ca` | **122,910** | 25,698 | 740 |  | 10,100 |
@@ -414,6 +414,8 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 | Hausa | `ha` | **161,280** |  | 581 |  | 12,769 |
 | Xhosa | `xh` | **112,970** |  |  |  | 21,079 |
 | Esperanto | `eo` | **187,820** | 39,986 | 1,092 |  | 13,014 |
+
+† Timed before the model of 2027-01-01. Now about 59,000 (Swedish) and 52,000 (Danish) sentences of Tatoeba per second, [timed on a laptop](results/da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01).
 
 <!-- /speed -->
 

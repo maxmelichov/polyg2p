@@ -2,17 +2,24 @@
 //! out-of-vocabulary words. Mirrors `train_g2p.py` exactly: learned positions,
 //! pre-LayerNorm blocks, ReLU FFN, greedy decoding with a KV cache.
 //!
-//! Weight file: b"G2PW" | u32 header_len | JSON header | f32 LE tensors.
+//! Weight file: b"G2PW" | u32 header_len | JSON header | f32 LE tensors; a tensor with `"bits": 8` in the header is
+//! one f32 scale per row, then the values as i8 (`tools/pack_g2p.py`).
 
 use std::collections::HashMap;
 use std::io;
-use std::path::Path;
+use std::path::{Path, PathBuf};
+use std::sync::OnceLock;
+
+use crate::lexicon::Lexicon;
 
 #[derive(serde::Deserialize)]
 struct Cfg {
     d: usize,
     heads: usize,
     layers: usize,
+    /// Decoder layers, when they are not as many as the encoder's.
+    #[serde(default)]
+    dec_layers: Option<usize>,
     ff: usize,
     max_in: usize,
     max_out: usize,
@@ -23,6 +30,8 @@ struct TensorMeta {
     name: String,
     shape: Vec<usize>,
     offset: usize,
+    #[serde(default)]
+    bits: u8,
 }
 
 #[derive(serde::Deserialize)]
@@ -180,6 +189,45 @@ pub struct Model {
     out: Lin,
 }
 
+/// No more vowels than vowel letters, and no fewer than groups of them: so it is in 99.2% of the 198,000 words of the Danish and 99.7% of the 807,000 of
+/// the Swedish NST lexicon, the rest being abbreviations and foreign names. Of 17 readings with fewer, on words kept from the training, one was right.
+fn vowels_fit(word: &str, reading: &str) -> bool {
+    let (mut letters, mut groups, mut before) = (0, 0, false);
+    for c in word.chars() {
+        let v = "aeiouyæøåäöéèêëüàáâíóôú".contains(c);
+        letters += usize::from(v);
+        groups += usize::from(v && !before);
+        before = v;
+    }
+    let r = reading.replace("aʊ", "a").replace("ɛɵ", "ɛ");
+    let mut next = r.chars().skip(1).chain([' ']);
+    // a vowel with the mark below is a glide (ɐ̯)
+    let sounds = r.chars().filter(|&c| next.next() != Some('\u{32f}') && "aeiouyæøœɶɛɑɒʌɔəɐɪʏʊʉɵ".contains(c)).count();
+    (groups..=letters).contains(&sounds)
+}
+
+/// The model of a language (`CODE.g2p`) behind the readings it gave for frequent words (`CODE-read.lex`, made by `read_table`), which cost a
+/// look-up only. The model is opened at the first word that is in neither.
+pub struct Words {
+    table: Option<Lexicon>,
+    path: PathBuf,
+    model: OnceLock<Option<Model>>,
+}
+
+impl Words {
+    pub fn open(dir: &Path, code: &str) -> Words {
+        Words { table: Lexicon::open(&dir.join(format!("{code}-read.lex"))).ok(), path: dir.join(format!("{code}.g2p")), model: OnceLock::new() }
+    }
+
+    /// `Model::read`; the table says with an empty reading that the model has no answer.
+    pub fn read(&self, word: &str) -> Option<String> {
+        if let Some(p) = self.table.as_ref().and_then(|t| t.get(word)) {
+            return (!p.is_empty()).then(|| p.to_string());
+        }
+        self.model.get_or_init(|| Model::open(&self.path).ok()).as_ref()?.read(word)
+    }
+}
+
 impl Model {
     pub fn open(path: &Path) -> io::Result<Model> {
         Self::from_bytes(&std::fs::read(path)?)
@@ -196,8 +244,18 @@ impl Model {
         let mut t: HashMap<String, (Vec<usize>, Vec<f32>)> = HashMap::new();
         for m in &h.tensors {
             let n: usize = m.shape.iter().product();
-            let raw = &data[m.offset..m.offset + n * 4];
-            let v: Vec<f32> = raw.chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect();
+            let floats = |at: usize, n: usize| -> io::Result<Vec<f32>> {
+                let raw = data.get(at..at + n * 4).ok_or_else(|| bad("file is cut short"))?;
+                Ok(raw.chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect())
+            };
+            let v = if m.bits == 8 && n > 0 {
+                let scale = floats(m.offset, m.shape[0])?;
+                let at = m.offset + scale.len() * 4;
+                let raw = data.get(at..at + n).ok_or_else(|| bad("file is cut short"))?;
+                raw.chunks_exact(n / scale.len()).zip(&scale).flat_map(|(row, s)| row.iter().map(move |&x| x as i8 as f32 * s)).collect()
+            } else {
+                floats(m.offset, n)?
+            };
             t.insert(m.name.clone(), (m.shape.clone(), v));
         }
         let mut take = |name: &str| -> io::Result<(Vec<usize>, Vec<f32>)> {
@@ -242,6 +300,8 @@ impl Model {
         let mut dec = Vec::new();
         for l in 0..cfg.layers {
             enc.push(block(&mut take, &format!("enc.{l}"), false)?);
+        }
+        for l in 0..cfg.dec_layers.unwrap_or(cfg.layers) {
             dec.push(block(&mut take, &format!("dec.{l}"), true)?);
         }
         let src_vocab = h.src_vocab.into_iter().filter_map(|(k, v)| k.chars().next().map(|c| (c, v))).collect();
@@ -259,6 +319,17 @@ impl Model {
             src_vocab,
             tgt_vocab: h.tgt_vocab,
         })
+    }
+
+    /// The reading of one word the network can answer for: every letter known, not too long, the end reached, a stress in it, and as many
+    /// vowels as the spelling allows (`vowels_fit`). Anything else is `None`, for the caller's rules.
+    pub fn read(&self, word: &str) -> Option<String> {
+        let n = word.chars().count();
+        if n == 0 || n > self.cfg.max_in || !word.chars().all(|c| self.src_vocab.contains_key(&c)) {
+            return None;
+        }
+        let (p, ended) = self.decode(word);
+        (ended && p.contains('ˈ') && vowels_fit(word, &p)).then_some(p)
     }
 
     /// The phoneme string for `word`. The network takes `max_in` letters: a longer word is read in pieces of about two
@@ -456,6 +527,13 @@ fn ffn(b: &Block, x: &mut [f32], s: usize, d: usize, ff: usize) {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn vowels_of_a_reading() {
+        for (w, p, fits) in [("hund", "hˈunˀ", true), ("adele", "adˈɛl", false), ("paus", "pˈaʊs", true), ("værk", "vˈæɐ̯ɡ", true), ("hund", "hˈunəsənə", false), ("krænkelserne", "kʁˈɛŋ", false)] {
+            assert_eq!(super::vowels_fit(w, p), fits, "{w} {p}");
+        }
+    }
+
     #[test]
     fn products_are_the_plain_loop() {
         for (i, o) in [(1, 1), (7, 16), (16, 64), (300, 52), (96, 256), (256, 96)] {

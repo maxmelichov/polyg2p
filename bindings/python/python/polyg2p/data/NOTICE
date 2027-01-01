@@ -43,11 +43,18 @@ data/es_accents.txt, data/fr_words.tsv
 
 data/es_loans.tsv (foreign words in Spanish): written for this project (Apache-2.0).
 
-da.lex, da.l2s (Danish lexicon and the letter-to-sound trees trained on it)
+da.lex, da.g2p (Danish lexicon and the model trained on it, for the words it does not have)
     Converted from the NST Pronunciation Lexicon for Danish (dan030224NST.pron), published by Språkbanken at
     the National Library of Norway (https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-26/),
     licence "CC Zero (public domain)". SAMPA converted to IPA by tools/da_build_lex.py;
-    da.lex lists the words the trees misread.
+    da.g2p is trained on it by tools/train_lex_g2p.py.
+    Fifteen readings of src/da.rs follow the published file of udtaleordbog.dk (R. Schachtenhaufen,
+    https://github.com/NewDanishPhonetics/Danish-pronunciation-dictionary-udtaleordbog.dk, CC0 1.0).
+
+da-read.lex, sv-read.lex (readings by da.g2p and sv.g2p of 200,000 frequent words each, looked up before the model runs)
+    The readings are the output of the two models. Which words are frequent comes from the one-word counts of NST N-gram, Språkbanken at the
+    National Library of Norway, licence "CC Zero (public domain)": Danish News Text, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-28/,
+    and Swedish, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-11/ (tools/read_words.py). The counts are not in the package.
 
 data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter taggers, compiled into the library)
     Trained by src/bin/lettag_train.rs on, and carrying the readings of some words from, the pronunciation
@@ -459,7 +466,7 @@ sv-nst.lex - Swedish pronunciation lexicon, in the wheel: converted by tools/sv_
     by Språkbanken at the National Library of Norway, https://www.nb.no/sprakbanken/en/resource-catalogue/oai-nb-no-sbr-22/,
     licence "CC Zero (public domain)", https://creativecommons.org/publicdomain/zero/1.0/).
     Acronyms and abbreviations are left out, some source errors are repaired or left out, and the notation is
-    changed to the one of src/sv.rs.
+    changed to the one of src/sv.rs. sv.g2p, in the wheel, is trained on it by tools/train_lex_g2p.py, for the words it does not have.
 
 data/rules/ig.rules holds the tone of 31 frequent Igbo words from the lexemes of Wikidata (https://www.wikidata.org), CC0 1.0.
 

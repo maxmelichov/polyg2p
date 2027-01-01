@@ -230,7 +230,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("jfr", "jämför"), ("resp", "respektive"), ("nr", "nummer"),
             ("e.kr", "efter Kristus"), ("f.kr", "före Kristus"), ("inkl", "inklusive"), ("exkl", "exklusive"), ("prof", "professor"),
             ("p.g.a", "på grund av"), ("ang", "angående"), ("betr", "beträffande"), ("tel", "telefon"), ("f.d", "före detta"),
-            ("dr", "doktor"),
+            ("dr", "doktor"), ("omkr", "omkring"), ("pga", "på grund av"),
         ],
         Lang::Cs => &[
             ("ing", "inženýr"), ("mgr", "magistr"), ("bc", "bakalář"), ("prof", "profesor"), ("tzv", "takzvaný"), ("atd", "a tak dále"), ("apod", "a podobně"), ("např", "například"), ("tj", "to je"),
@@ -308,7 +308,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("f.eks", "for eksempel"), ("bl.a", "blandt andet"), ("osv", "og så videre"), ("dvs", "det vil sige"),
             ("ca", "cirka"), ("nr", "nummer"), ("kl", "klokken"), ("evt", "eventuelt"), ("pga", "på grund af"),
             ("mht", "med hensyn til"), ("m.fl", "med flere"), ("o.l", "og lignende"), ("m.m", "med mere"), ("jf", "jævnfør"),
-            ("mfl", "med flere"),
+            ("mfl", "med flere"), ("iflg", "ifølge"), ("fx", "for eksempel"),
             ("frk", "frøken"), ("dr", "doktor"), ("prof", "professor"), ("e.kr", "efter Kristus"), ("f.kr", "før Kristus"),
             ("fhv", "forhenværende"), ("hhv", "henholdsvis"), ("pct", "procent"), ("pr", "per"), ("vha", "ved hjælp af"),
             ("t.o.m", "til og med"), ("f.o.m", "fra og med"), ("inkl", "inklusive"), ("ekskl", "eksklusive"), ("ang", "angående"),
@@ -2970,8 +2970,14 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
 /// vi `UBND`). A key that ends in a period is a title: it takes its period with it before a name (vi `TS. Lan`).
 fn bare_abbrev(lang: Lang, tok: &str) -> Option<&'static str> {
     let table: &[(&str, &str)] = match lang {
-        Lang::Da => &[("fx", "for eksempel")],
-        Lang::Sv => &[("dr", "doktor"), ("jfr", "jämför")],
+        Lang::Da => &[
+            ("fx", "for eksempel"), ("osv", "og så videre"), ("dvs", "det vil sige"), ("etc", "et cetera"), ("vedr", "vedrørende"), ("iflg", "ifølge"),
+            ("inkl", "inklusive"), ("ekskl", "eksklusive"), ("pga", "på grund af"), ("mht", "med hensyn til"), ("vha", "ved hjælp af"), ("iht", "i henhold til"),
+            ("ifm", "i forbindelse med"), ("ift", "i forhold til"), ("hhv", "henholdsvis"), ("mfl", "med flere"),
+        ],
+        Lang::Sv => &[
+            ("dr", "doktor"), ("jfr", "jämför"), ("osv", "och så vidare"), ("inkl", "inklusive"), ("exkl", "exklusive"), ("omkr", "omkring"), ("mfl", "med flera"), ("pga", "på grund av"),
+        ],
         Lang::Cs | Lang::Sk => &[("cca", "cirka")],
         Lang::Ro => &[("cca", "circa")],
         Lang::Hu => &[("mrd", "milliárd")],
@@ -3085,7 +3091,8 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
             let free = match chars.get(e) {
                 None => true,
                 // (the abbreviation tables take the Indic titles with their period)
-                Some('.') => !indic && !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
+                // (and the Danish and Swedish ones: inkl. moms)
+                Some('.') => !indic && !matches!(lang, Lang::Da | Lang::Sv) && !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
                 Some(c) => !joins(*c),
             };
             if let Some(v) = bare_abbrev(lang, &w).filter(|_| free) {

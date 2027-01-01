@@ -10,6 +10,8 @@
 //! before at most one consonant (and before rd rn rl), short before clusters,
 //! doubles, ŋ and j; unstressed vowels are short.
 //!
+//! These rules read only what neither the lexicon `sv-nst.lex` nor the model trained on it (`sv.g2p`) answers.
+//!
 //! Notation follows espeak-ng's `sv` voice: long `ɑː iː eː uː oː yː ɛː øː`,
 //! long u written `ʉː`, short `a ɪ ɛ ɔ ʊ ɵ y œ`, the sj-sound
 //! written `sx`, tj/kj/k+front `ɕ`, `rs` -> `ʂ`, `ʃ` for sch/sh/French ge,
@@ -19,6 +21,7 @@
 use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::nn::Words;
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -40,6 +43,11 @@ fn data_lex() -> Option<&'static Lexicon> {
 fn nst_lex() -> Option<&'static Lexicon> {
     static LEX_FILE: OnceLock<Option<Lexicon>> = OnceLock::new();
     LEX_FILE.get_or_init(|| Lexicon::open(&crate::data_dir()?.join("sv-nst.lex")).ok()).as_ref()
+}
+/// The model trained on the NST lexicon (`tools/train_lex_g2p.py`, shipped with the package), for the words it does not have.
+fn model() -> Option<&'static Words> {
+    static MODEL: OnceLock<Option<Words>> = OnceLock::new();
+    MODEL.get_or_init(|| Some(Words::open(&crate::data_dir()?, "sv"))).as_ref()
 }
 pub const DECIMAL: &str = "komma";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
@@ -65,6 +73,9 @@ const FUNC: &[(&str, &str)] = &[
 
 /// Irregular words and frequent loans (stressed), in espeak notation.
 const LEX: &[(&str, &str)] = &[
+    // words the model of the NST lexicon reads wrong, found in sentences of Tatoeba
+    ("hit", "hˈiːt"), ("förbi", "fœrbˈiː"), ("annorlunda", "ˈanʊrlˌɵnda"), ("inuti", "ˈɪnʉːtˌiː"), ("adjö", "ajˈøː"), ("medelhavstrut", "mˈeːdəlhˌɑːvstrˌʉːt"), ("matsäck", "mˈɑːtsˌɛk"),
+    ("kukeliku", "kɵkəlɪkˈʉː"), ("kuckeliku", "kɵkəlɪkˈʉː"), ("kolumbus", "kʊlˈɵmbɵs"), ("laserpekare", "lˈɑːsərpˌeːkarə"), ("mandellikör", "mˈandəllɪkˌøːr"),
     ("duken", "dˈʉːkən"), ("dukens", "dˈʉːkəns"), ("naturligtvis", "natˈʉːrlɪktvˌiːs"),
     ("general", "jɛnɛrˈɑːl"), ("generalen", "jɛnɛrˈɑːlən"), ("generaler", "jɛnɛrˈɑːlər"), ("generell", "jɛnɛrˈɛl"), ("generella", "jɛnɛrˈɛla"), ("generellt", "jɛnɛrˈɛlt"),
     ("generation", "jɛnɛrasxˈuːn"), ("generationen", "jɛnɛrasxˈuːnən"), ("generationer", "jɛnɛrasxˈuːnər"), ("generationerna", "jɛnɛrasxˈuːnəɳa"),
@@ -1159,7 +1170,7 @@ fn render(segs: &[Seg], parts: &[Part], stressed: &[Option<usize>]) -> String {
     out
 }
 
-fn rules(lw: &str) -> String {
+pub(crate) fn rules(lw: &str) -> String {
     let c: Vec<char> = lw.chars().collect();
     if c.is_empty() {
         return String::new();
@@ -1349,6 +1360,10 @@ fn word_plain(w: &str) -> String {
         }
         return out;
     }
+    // æ's: the letter and its s, no word æs
+    if let Some(p) = lw.strip_suffix("'s").or_else(|| lw.strip_suffix("’s")).filter(|x| !x.is_ascii() && x.chars().count() == 1).map(word).filter(|p| !p.is_empty()) {
+        return p + "s";
+    }
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
     if c.is_empty() {
         return String::new();
@@ -1358,7 +1373,7 @@ fn word_plain(w: &str) -> String {
         return p.to_string();
     }
     // forms of verbs in -era have its stress: planerad planˈeːrad (no compound, plane|rad)
-    for (e, ph) in [("ad", "ad"), ("ade", "adə"), ("at", "at"), ("ar", "ar"), ("as", "as"), ("ades", "adəs"), ("ande", "andə")] {
+    for (e, ph) in [("ad", "ad"), ("ade", "adə"), ("at", "at"), ("ats", "ats"), ("ar", "ar"), ("as", "as"), ("ades", "adəs"), ("ande", "andə")] {
         if let Some(b) = lw.strip_suffix(e).filter(|b| b.ends_with("er") && b.chars().count() > 4) {
             let p = lex_get(&format!("{b}a"));
             if let Some(p) = p.filter(|p| p.ends_with("ˈeːra")) {
@@ -1388,6 +1403,25 @@ fn word_plain(w: &str) -> String {
                 }
             }
         }
+    }
+    // the genitive of such a name, which the list leaves out (Europas), unless it is also a form of a word (dags)
+    if let Some(stem) = name.strip_suffix('s').filter(|s| s.chars().count() > 2 && lex_get(&s.to_lowercase()).is_none()) {
+        if let Some(p) = nst_lex().and_then(|l| l.get(stem)) {
+            return format!("{p}s");
+        }
+    }
+    if let Some(p) = crate::spell::no_word(&lw, crate::Lang::Sv) {
+        return p;
+    }
+    // forms and compounds of these words (internetberoende), whose stress the model misplaces
+    if ["internet", "basketball", "baseball"].iter().any(|x| lw.starts_with(x)) {
+        if let Some(p) = inflected(&lw).or_else(|| compound(&lw)) {
+            return p;
+        }
+    }
+    // any other word: on held-out words of the list the model is right more often than the endings and compounds below
+    if let Some(p) = model().filter(|_| c.len() > 1).and_then(|m| m.read(&lw)) {
+        return p;
     }
     if let Some(p) = inflected(&lw) {
         return p;

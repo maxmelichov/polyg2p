@@ -48,7 +48,8 @@ These optional files are not in the wheel, because their licence is share-alike.
 | `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
 | `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
 | `af.lex`, `af.l2s` | NCHLT-inlang and Lwazi dictionaries | CC BY 3.0, CC BY 2.5 ZA | yes | Afrikaans uses rules |
-| `da.l2s` | letter-to-sound trees trained on the NST lexicon | CC0 | yes | letter rules |
+| `da.g2p`, `sv.g2p` | models for the words the NST lexicons do not have, trained on them (`tools/train_lex_g2p.py`; [Danish](results/da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01), [Swedish](results/sv.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01)) | CC0 | yes | endings, compounds of listed words and letter rules |
+| `da-read.lex`, `sv-read.lex` | what these two models read for 200,000 frequent words, taken from the word counts of NST N-gram (Danish news text, Swedish) | CC0 | yes | the same readings, slower |
 | `zh.lex` | Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC | Unicode, MIT, Apache-2.0 | yes | Mandarin, Gan, Xiang and Jin need it, Hakka and Eastern Min for text in Chinese characters |
 | `yue.lex` | rime-cantonese, HKCanCor, ToJyutping, Unihan, OpenCC | CC BY 4.0, BSD-2, Unicode, Apache-2.0 | yes | Cantonese needs it |
 | `fa.g2p` | trained on HomoRich-G2P-Persian and Tatoeba text | CC0, CC BY 2.0 FR | yes | Persian vowels are not restored |
@@ -78,7 +79,9 @@ uv run tools/build_data.py --out data-out            # English
 uv run tools/build_data.py --out data-out --ccbysa   # + Italian, German
 uv run tools/sv_nst_lex.py swe030224NST.pron build-data/sv_nst.tsv && target/release/build_lex build-data/sv_nst.tsv data-out/sv-nst.lex
 uv run tools/ru_build_lex.py /path/to/Russian-G2P/ru_lexicon data-out
-uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex)
+uv run tools/da_build_lex.py /path/to/dan030224NST.pron data-out   # Danish (NST lexicon, CC0; writes data-out/da.lex and da_train.tsv)
+uv run --no-project --with torch --with numpy python tools/train_lex_g2p.py --help   # da.g2p, sv.g2p: the large model first, then the small one it teaches
+uv run --no-project python tools/read_words.py ngram1-1.frk build-data/sv_nst.tsv 200000 | target/release/read_table data-out/sv.g2p data-out/sv-nst.lex data-out/sv-read.lex   # compares every row with the model (also alone: read_table --check); again after every change of the model or the lexicon; da alike
 target/release/build_lex --fix tools/lex_fix.tsv nb data-out/nb.lex fixed/nb.lex   # corrected entries; also en, lb, da, de-vietor, sv-nst
 uv run tools/train_g2p.py build-data/en_train.tsv models/en_small --epochs 24 --d 96 --ff 256 --layers 2
 uv run tools/bundle_wheel_data.py                    # refresh the data shipped in the package
