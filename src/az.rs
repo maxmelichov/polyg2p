@@ -274,7 +274,7 @@ fn borrowed_o(w: &str) -> bool {
     if !w.contains('o') || w.starts_with("oktyabr") || w.starts_with("noyabr") || ["oğ", "oy", "ox", "yol", "dost", "boş", "qo", "zoo", "alov", "buxov", "orta", "xor", "soran", "anadolu", "dodaq", "gorba", "olun", "olan", "olma", "otu", "konum"].iter().any(|x| w.contains(x)) {
         return false;
     }
-    let s: Vec<char> = w.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&w);
     let first = s.iter().position(|&c| is_vowel(c)).unwrap_or(0);
     let native_k = ["kor", "kol", "kod", "koma", "kosa", "kotan", "kobud"].iter().filter_map(|r| w.strip_prefix(r)).any(chain);
     s[first + 1..].contains(&'o') || first >= 2 || w.starts_with("ko") && (!native_k || w.starts_with("komand")) || ["fontan", "moskva", "odessa"].iter().any(|r| w.starts_with(r))
@@ -299,7 +299,7 @@ pub fn letter_name(c: char) -> Option<&'static str> {
 }
 
 pub fn word(lw: &str) -> String {
-    let s: Vec<char> = lw.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&lw);
     // d + a suffix in d (kənddə, mövcuddur); a dd before ı i u ü may be the long consonant of sərhəddi
     let own_d = |i: usize| s[i] == 'd' && (matches!(s.get(i + 2), Some('a' | 'ə')) || s.get(i + 3) == Some(&'r'));
     // the consonant at i closes the word, or the stem before a suffix that begins with a consonant

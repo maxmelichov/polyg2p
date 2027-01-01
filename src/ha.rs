@@ -40,7 +40,7 @@ fn is_apos(c: char) -> bool {
 pub const ABBREV: &[(&str, &str)] = &[("d.s", "da sauransu"), ("alh", "alhaji"), ("mal", "malam"), ("dr", "dakta"), ("mr", "mista"), ("prof", "farfesa")];
 
 pub fn word(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     // k' and (not after a vowel) 'k are the plain-keyboard ƙ, also in k'y k'w
@@ -353,7 +353,7 @@ mod tests {
 /// apostrophe that is followed by three letters (it takes it for a quote mark), which lost the glottal onset; the
 /// spelling is rewritten to `ƴ` before the words are split.
 pub fn prenormalize(text: &str) -> String {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
     while i < cs.len() {

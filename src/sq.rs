@@ -120,7 +120,7 @@ fn stress_index(lw: &str, v: &[(usize, char)], s: &[char]) -> usize {
 }
 
 pub fn word(lw: &str) -> String {
-    let s: Vec<char> = lw.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&lw);
     // (phoneme, is a vowel nucleus, is ë)
     let mut ph: Vec<(String, bool, bool)> = vec![];
     let mut i = 0;

@@ -78,7 +78,7 @@ pub(crate) fn has(lang: Lang, sign: &str) -> bool {
 
 /// The noun of a sign after a million: kilometrów kwadratowych.
 pub(crate) fn many(lang: Lang, sign: &str) -> Option<&'static str> {
-    let row = table().rows.get(&own(lang))?.iter().find(|r| r.sign == sign && sign.starts_with(char::is_alphabetic))?;
+    let row = table().rows.get(&own(lang))?.iter().find(|r| r.sign == sign && sign.starts_with(crate::chars::letter))?;
     row.forms.get(place(lang, "5000000", row.forms.len())?).copied()
 }
 
@@ -144,7 +144,7 @@ pub(crate) fn place(lang: Lang, number: &str, len: usize) -> Option<usize> {
 
 /// `5 €`, `€5`, `21 %`, `2 h` with the noun in the place of the sign; the number stays in digits.
 pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
-    if !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
     let lang = own(lang);
@@ -152,7 +152,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     if !rows.iter().any(|r| text.contains(r.sign)) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     let sign = |i: usize| rows.iter().find_map(|r| Some((r, t.starts(i, r.sign)?)));
     // the end of the number at `i`
@@ -221,7 +221,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
         out.extend(&c[i..e]);
         let s = t.skip_one(e);
         let found = sign(s).filter(|&(r, z)| {
-            let letters = r.sign.chars().any(char::is_alphabetic);
+            let letters = r.sign.chars().any(crate::chars::letter);
             // 5 t., 5 %-os, 25 %:n, 5 €/kg
             let end = !t.at(z).is_alphanumeric() && !(matches!(t.at(z), '-' | '‑' | ':' | '/' | '\'' | '’') && t.at(z + 1).is_alphanumeric()) && !(t.at(z) == '/' || t.at(z) == '²' || t.at(z) == '³');
             // a letter with a stop: the abbreviation of another word (5 t. tomes, 5 h. house) unless the text ends
@@ -272,7 +272,7 @@ fn phrases(lang: Lang) -> Vec<(Vec<&'static str>, Option<char>)> {
         }
     }
     all.extend(crate::num::romance_currencies(lang).into_iter().flat_map(|c| c.1).map(|(_, one, more)| (vec![one, more], None)));
-    all.retain(|(f, _)| f[0].starts_with(char::is_alphabetic) && f[0] != "posto");
+    all.retain(|(f, _)| f[0].starts_with(crate::chars::letter) && f[0] != "posto");
     all
 }
 

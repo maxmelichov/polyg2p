@@ -42,7 +42,7 @@ const SEAMS: &[(&str, usize)] = &[
 
 /// One letter per phoneme: `ǉ ǌ ǆ` for the digraphs, Cyrillic as Latin.
 fn letters(w: &str) -> Vec<char> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let latin = c.iter().any(char::is_ascii_alphabetic);
     let mut cut = Vec::new();
     if latin {
@@ -402,7 +402,7 @@ pub fn symbol_bs(c: char) -> Option<&'static str> {
 pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     let src = text;
     let text = &*text.replace("с\u{301}", "ś").replace("з\u{301}", "ź").replace("С\u{301}", "Ś").replace("З\u{301}", "Ź");
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     let gap = |i: usize| i + usize::from(matches!(t.at(i), ' ' | '\u{a0}'));
     let word = |i: usize| t.word(i).0;
@@ -429,8 +429,8 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     let mut out = String::with_capacity(text.len() + 16);
     let mut i = 0;
     while i < c.len() {
-        let start = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | '/'));
-        if start && c[i].is_alphabetic() {
+        let start = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | '/'));
+        if start && crate::chars::letter(c[i]) {
             let w = word(i);
             let n = w.chars().count();
             if matches!(w.as_str(), "БиХ" | "ФБиХ") {

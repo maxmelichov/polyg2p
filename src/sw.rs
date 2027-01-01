@@ -161,7 +161,7 @@ pub fn word(w: &str) -> String {
     if matches!(w, "bw" | "dkt") {
         return word(if w == "bw" { "bwana" } else { "daktari" });
     }
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     let mut lw: Vec<u8> = Vec::new();

@@ -1015,7 +1015,7 @@ fn numeral_parts(c: &[char], out: &mut Vec<usize>) -> bool {
         return true;
     }
     for m in NUMERAL {
-        let mc: Vec<char> = m.chars().collect();
+        let mc: Vec<char> = crate::chars::vec(&m);
         if c.len() >= mc.len() && c[..mc.len()] == mc[..] {
             let before = out.len();
             out.push(mc.len());
@@ -1284,7 +1284,7 @@ fn merge_geminates(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut prev: Option<char> = None; // the consonant just written
     let mut long = false;
-    let ch: Vec<char> = s.chars().collect();
+    let ch: Vec<char> = crate::chars::vec(&s);
     for (i, &c) in ch.iter().enumerate() {
         let cons = !"aeiouyæøɪˈˌː ".contains(c) && !"ʦʧʤ".contains(c);
         // a t before s/ʃ starts the affricate (Moskovitz = ɪt + ts), not a seam
@@ -1321,7 +1321,7 @@ fn word_inner(w: &str) -> String {
         let mut out = String::new();
         for (k, p) in lw
             .split('-')
-            .filter(|p| p.chars().any(|c| c.is_alphabetic()))
+            .filter(|p| p.chars().any(|c| crate::chars::letter(c)))
             .enumerate()
         {
             let s = word(p);
@@ -1444,7 +1444,7 @@ fn fold_letters(lw: &str) -> String {
 /// n before k/ɡ is ŋ and before p/b is m, also across compound parts and
 /// stress marks (suomeŋkielinen, eteːmpæin), as espeak writes them.
 fn assimilate_nasals(s: &str) -> String {
-    let ch: Vec<char> = s.chars().collect();
+    let ch: Vec<char> = crate::chars::vec(&s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in ch.iter().enumerate() {
         if c == 'n' && (i == 0 || ch[i - 1] != 'n') {
@@ -1514,12 +1514,12 @@ fn spell(c: &[char]) -> String {
 
 /// Spell an upper-case abbreviation (WC, EU, BMW).
 pub fn spell_acronym(w: &str) -> String {
-    let c: Vec<char> = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
     spell(&c)
 }
 
 fn syllables(w: &str) -> usize {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     units(&c, None)
         .iter()
         .filter(|u| matches!(u, Unit::V(..)))
@@ -1576,7 +1576,7 @@ fn sti_adverb(src: &str) -> bool {
     {
         return false;
     }
-    let c: Vec<char> = src.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&src);
     let m = c.len() - 3; // the stem before -sti
     if m < 3 {
         return false;
@@ -1624,7 +1624,7 @@ fn e_trigger(src: &str) -> bool {
     if src.ends_with("ie") {
         return src.ends_with("aie") || src.ends_with("säie") || src == "hie";
     }
-    let c: Vec<char> = src.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&src);
     !c[c.len().saturating_sub(4)..]
         .iter()
         .any(|x| matches!(x, 'b' | 'c' | 'f' | 'g' | 'q' | 'w' | 'x' | 'z' | 'š' | 'ž'))
@@ -1637,7 +1637,7 @@ fn e_trigger(src: &str) -> bool {
 /// vowel after a consonant; nouns that end this way are compounds of sota,
 /// rata, pata … (maailmansota, junarata), kept out by their length.
 fn ta_trigger(src: &str, n: usize) -> bool {
-    let c: Vec<char> = src.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&src);
     let m = c.len();
     if m < 4 || !matches!(c[m - 1], 'a' | 'ä') {
         return false;
@@ -2526,7 +2526,7 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
 /// name that ends in a consonant the ending comes through a doubled consonant
 /// and ä, as it is spoken (PS:n -> pee-ässän, MM:ssä -> äm-ämmässä).
 fn acronym_case(lw: &str, ending: &str) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let mut out = spell(&c);
     let mut tail = String::new();
     match c.last() {
@@ -2547,7 +2547,7 @@ fn acronym_case(lw: &str, ending: &str) -> String {
         _ => {}
     }
     tail.push_str(ending);
-    let t: Vec<char> = tail.chars().collect();
+    let t: Vec<char> = crate::chars::vec(&tail);
     let u = units(&t, None);
     render(&u, &[], &mut out);
     merge_geminates(&assimilate_nasals(&out))
@@ -2584,7 +2584,7 @@ pub fn prenormalize(text: &str) -> Cow<'_, str> {
     if !text.chars().any(|c| c.is_ascii_digit()) {
         return Cow::Borrowed(text);
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let n = c.len();
     let digit = |i: usize| c.get(i).is_some_and(|x| x.is_ascii_digit());
     let mut out = String::with_capacity(text.len() + 16);
@@ -2599,10 +2599,10 @@ pub fn prenormalize(text: &str) -> Cow<'_, str> {
         }
         // m², km³ ...: the superscript becomes the digit that the m2 / km3 path below reads
         if matches!(ch, '²' | '³') && i > 0 && c[i - 1] == 'm' && !c.get(i + 1).is_some_and(|x| x.is_alphanumeric()) {
-            let prefixed = i >= 2 && matches!(c[i - 2], 'k' | 'c' | 'm') && (i < 3 || !c[i - 3].is_alphanumeric());
+            let prefixed = i >= 2 && matches!(c[i - 2], 'k' | 'c' | 'm') && (i < 3 || !crate::chars::letter_or_number(c[i - 3]));
             let u = if prefixed { i - 2 } else { i - 1 };
             let b = if u >= 1 && matches!(c[u - 1], ' ' | '\u{00A0}') { u.checked_sub(2) } else { u.checked_sub(1) };
-            if (prefixed || u < 1 || !c[u - 1].is_alphanumeric()) && b.is_some_and(|b| c[b].is_ascii_digit()) {
+            if (prefixed || u < 1 || !crate::chars::letter_or_number(c[u - 1])) && b.is_some_and(|b| c[b].is_ascii_digit()) {
                 out.push(if ch == '²' { '2' } else { '3' });
                 i += 1;
                 continue;

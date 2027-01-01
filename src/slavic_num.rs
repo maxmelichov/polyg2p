@@ -77,9 +77,9 @@ fn tokenize(c: &[char]) -> Vec<Tok> {
     let mut i = 0;
     while i < c.len() {
         let a = i;
-        let k = if c[i].is_alphabetic() {
+        let k = if crate::chars::letter(c[i]) {
             while i < c.len()
-                && (c[i].is_alphabetic() || c[i] == '\u{301}' || (matches!(c[i], '\'' | '’' | 'ʼ') && c.get(i + 1).is_some_and(|x| x.is_alphabetic())))
+                && (crate::chars::letter(c[i]) || c[i] == '\u{301}' || (matches!(c[i], '\'' | '’' | 'ʼ') && c.get(i + 1).is_some_and(|x| x.is_alphabetic())))
             {
                 i += 1;
             }
@@ -1702,7 +1702,7 @@ impl Pass<'_> {
         let part = self.t.get(i + 2)?;
         let K::Num(f) = part.k else { return None };
         let end = self.c.get(part.e).copied();
-        if part.raw.len() > 3 || end.is_some_and(char::is_alphanumeric) || matches!(end, Some(',' | '.' | '-' | '–' | '—' | ':' | '/')) && self.c.dig(part.e + 1) {
+        if part.raw.len() > 3 || end.is_some_and(crate::chars::letter_or_number) || matches!(end, Some(',' | '.' | '-' | '–' | '—' | ':' | '/')) && self.c.dig(part.e + 1) {
             return None;
         }
         // (one form for 3: 2 is `две` before some units)
@@ -2079,7 +2079,7 @@ const COUNTED: &[(Lang, &[&str], [&str; 4])] = &[
 /// Abbreviations that lean on a number (`5 млн`, uk be: `2020 р.`, `XX ст.`; cs sk: `v r. 1945`) and a few that end a list, written
 /// out in the case of the sentence. The others are expanded in `norm.rs`.
 fn abbreviations(text: &str, lang: Lang) -> Option<String> {
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let mut at = 0;
@@ -2300,7 +2300,7 @@ pub(crate) fn russian_government(w: &str) -> usize {
 /// Is there something for `pass` to read? A digit, a Roman numeral in a sentence that speaks of centuries, pl `zł`, or one of the
 /// Belarusian abbreviations `тыс.` `вул.` `напр.` `інш.` `г.` `т.`
 fn concerns(text: &str, lang: Lang) -> bool {
-    if text.bytes().any(|b| b.is_ascii_digit()) {
+    if crate::chars::has_digit(text) {
         return true;
     }
     let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'І' | 'Х');
@@ -2354,7 +2354,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     let expanded = abbreviations(text, lang);
     let text = expanded.as_deref().unwrap_or(text);
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() * 2);
     let (mut at, mut changed) = (0, expanded.is_some());

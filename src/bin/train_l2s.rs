@@ -141,6 +141,7 @@ fn main() {
         std::fs::write(f, scores).unwrap();
         return;
     }
+    model.stressed = chunks.iter().map(|c| c.contains('ˈ')).collect();
     model.chunks = chunks;
     eprintln!("aligned, {lost} words not alignable, {} chunks ({:.1}s)", model.chunks.len(), t0.elapsed().as_secs_f32());
     // --- trees ---

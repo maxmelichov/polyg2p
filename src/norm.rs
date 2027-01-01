@@ -27,10 +27,10 @@ pub(crate) fn decimal(c: char) -> Option<char> {
 /// both sides of a dash are such numbers. Korean reads its digits itself, and Swahili and others put the
 /// unit before the number: they get the single number joined too.
 fn spaced_numbers(text: &str, lang: Lang) -> Option<String> {
-    if !text.contains(' ') || !text.chars().any(|x| decimal(x).is_some()) {
+    if !text.contains(' ') || !(crate::chars::has_digit(text) || crate::chars::any_byte(text, |b| b >= 0xD9) && text.chars().any(|x| decimal(x).is_some())) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let d = |i: usize| c.get(i).and_then(|&x| decimal(x));
     // the runs of digits with one space between
     let run = |i: usize| -> (Vec<String>, usize) {
@@ -73,7 +73,7 @@ fn spaced_numbers(text: &str, lang: Lang) -> Option<String> {
             continue;
         }
         let (t, e) = run(i);
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '+' | '.' | ',' | ':' | '/') || matches!(c[i - 1], '-' | '–' | '—') && i > 1 && d(i - 2).is_some() && !left && !(plain && t.len() == 2 && t[1] == "000"));
+        let free = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '+' | '.' | ',' | ':' | '/') || matches!(c[i - 1], '-' | '–' | '—') && i > 1 && d(i - 2).is_some() && !left && !(plain && t.len() == 2 && t[1] == "000"));
         let end = !(matches!(c.get(e), Some('.' | ',' | ':' | '/')) && d(e + 1).is_some());
         let right = || matches!(c.get(e), Some('-' | '–' | '—')) && d(e + 1).is_some() && { let (t, z) = run(e + 1); one(&t) && !matches!(c.get(z), Some('-' | '–' | '—')) };
         let single = free && end && one(&t);
@@ -113,15 +113,15 @@ pub(crate) fn ascii_digits(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> 
         return text.into();
     }
     // the narrow spaces of typesetters between a number and its unit or sign: 300 km
-    if text.contains(['\u{2007}', '\u{2009}', '\u{202F}']) {
-        let c: Vec<char> = text.chars().collect();
+    if crate::chars::any_byte(text, |b| b == 0xE2) && text.contains(['\u{2007}', '\u{2009}', '\u{202F}']) {
+        let c: Vec<char> = crate::chars::vec(&text);
         let near = |k: Option<usize>, d: bool| k.and_then(|k| c.get(k)).is_some_and(|x| x.is_ascii_digit() == d);
         let new: String = (0..c.len()).map(|i| if matches!(c[i], '\u{2007}' | '\u{2009}' | '\u{202F}') && near(i.checked_sub(1), true) && near(Some(i + 1), false) { '\u{A0}' } else { c[i] }).collect();
         if new != text {
             return ascii_digits(&new, lang).into_owned().into();
         }
     }
-    if !text.chars().any(|c| !c.is_ascii() && crate::chars::number(c) && decimal(c).is_some()) {
+    if !crate::chars::any_byte(text, |b| b >= 0xD9) || !text.chars().any(|c| !c.is_ascii() && crate::chars::number(c) && decimal(c).is_some()) {
         return text.into();
     }
     let brahmic = lang.is_indic() || matches!(lang, Lang::My | Lang::Km | Lang::Th | Lang::Lo) || lang.rule_file().is_some_and(|e| e.script != "Latn");
@@ -659,14 +659,14 @@ fn prev_kind(chars: &[char], i: usize) -> PrevKind {
     while k > 0 && chars[k - 1].is_ascii_digit() {
         k -= 1;
     }
-    if k < end && (k == 0 || !chars[k - 1].is_alphabetic()) {
+    if k < end && (k == 0 || !crate::chars::letter(chars[k - 1])) {
         return PrevKind::Num(chars[k..end].iter().collect());
     }
     let mut k = end;
     while k > 0 && matches!(chars[k - 1], 'I' | 'V' | 'X' | 'L' | 'C' | 'M') {
         k -= 1;
     }
-    if k < end && (k == 0 || !chars[k - 1].is_alphabetic()) {
+    if k < end && (k == 0 || !crate::chars::letter(chars[k - 1])) {
         return PrevKind::Roman;
     }
     PrevKind::Other
@@ -792,7 +792,7 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
                 k -= 1;
             }
             let end = k;
-            while k > 0 && chars[k - 1].is_alphabetic() {
+            while k > 0 && crate::chars::letter(chars[k - 1]) {
                 k -= 1;
             }
             if k < 2 || !matches!(chars[k - 1], '-' | '\u{2011}' | '–') || !chars[k - 2].is_ascii_digit() {
@@ -814,7 +814,7 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
                     break;
                 }
                 let e = k;
-                while k > 0 && chars[k - 1].is_alphabetic() {
+                while k > 0 && crate::chars::letter(chars[k - 1]) {
                     k -= 1;
                 }
                 if k < e && k > 0 && matches!(chars[k - 1], '-' | '\u{2011}') {
@@ -942,7 +942,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
     if !text.contains('.') {
         return None;
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let n = chars.len();
     let mut out = String::new();
     // everything before `copied` is in `out`
@@ -968,7 +968,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                     pos += 1;
                 }
                 let mut e = pos;
-                while e < n && chars[e].is_alphabetic() {
+                while e < n && crate::chars::letter(chars[e]) {
                     e += 1;
                 }
                 if e == pos || chars.get(e) != Some(&'.') {
@@ -986,7 +986,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
             let mut m: Option<(String, usize, String)> = None;
             let first_caps = cands.first().is_some_and(|_| {
                 let mut e = i;
-                while e < n && chars[e].is_alphabetic() {
+                while e < n && crate::chars::letter(chars[e]) {
                     e += 1;
                 }
                 e - i >= 2 && chars[i..e].iter().all(|c| c.is_uppercase())
@@ -1005,7 +1005,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                 // themselves (тыс.руб.)
                 if !k.contains('.') && chars.get(*end).is_some_and(|c| c.is_lowercase()) && !matches!(prev_kind(&chars, i), PrevKind::Num(_)) {
                     let mut e2 = *end;
-                    while e2 < n && chars[e2].is_alphabetic() {
+                    while e2 < n && crate::chars::letter(chars[e2]) {
                         e2 += 1;
                     }
                     let w2: String = chars[*end..e2].iter().collect::<String>().to_lowercase();
@@ -1014,7 +1014,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                     }
                 }
                 // the tail of a longer run of initials (A.R.S.D.) is not a several-part abbreviation
-                if k.contains('.') && i >= 2 && chars[i - 1] == '.' && chars[i - 2].is_alphabetic() {
+                if k.contains('.') && i >= 2 && chars[i - 1] == '.' && crate::chars::letter(chars[i - 2]) {
                     continue;
                 }
                 let mut j = *end;
@@ -1711,7 +1711,7 @@ fn of_degrees(chars: &[char], i: usize, k: usize) -> bool {
     let back: String = back.chars().rev().collect();
     // a 90º C y 5º C: one temperature makes the others temperatures
     let celsius = |s: &str| {
-        let c: Vec<char> = s.chars().collect();
+        let c: Vec<char> = crate::chars::vec(&s);
         (0..c.len()).any(|j| {
             let sign = c[j] == '°' || c[j] == 'º' && c[..j].iter().rev().take_while(|x| x.is_ascii_digit()).collect::<String>().chars().rev().collect::<String>().parse::<u32>().is_ok_and(|n| n > 12);
             let e = j + 1 + usize::from(c.get(j + 1) == Some(&' '));
@@ -1824,7 +1824,7 @@ pub(crate) fn de_ord_word(n: u32, dative: bool) -> String {
 /// capitals follows, and one of at most three letters, no name of a pope or king, stands before it.
 pub(crate) fn word_in_capitals(before: &str, numeral: &str, after: &str) -> bool {
     let caps = |w: &str| !w.is_empty() && w.chars().all(char::is_uppercase);
-    let letters = |c: char| !c.is_alphabetic();
+    let letters = |c: char| !crate::chars::letter(c);
     // (EL VI CONGRÉS: a congress has a number)
     let next = after.strip_prefix(' ').map(|a| a.split(letters).next().unwrap_or("")).is_some_and(|a| {
         caps(a) && !["CONGR", "FESTIVAL", "CONCURS", "CERTAM", "SIMPOSI", "CAPÍT", "EDICI", "SEGLE", "SÈCUL", "ENCONTR", "TROB", "JORNAD", "PREMI"].iter().any(|s| a.starts_with(s))
@@ -1982,16 +1982,16 @@ fn en_ord_digits(n: u32) -> String {
 pub(crate) fn roman_pass(text: &str, lang: Lang) -> Option<String> {
     let base = lang.base();
     let known = matches!(base, Lang::En | Lang::De | Lang::Fr | Lang::Es | Lang::Pt | Lang::It | Lang::Ru | Lang::Pl | Lang::Af | Lang::Sv | Lang::El | Lang::Hi) || !heading_words(base).is_empty();
-    if !known || !text.contains(['I', 'V', 'X']) {
+    if !known || !crate::chars::any_byte(text, |b| matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0usize, false);
     while i < n {
         let c = chars[i];
-        let free_before = i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | '-' | '\'' | '’' | '/' | '&'));
+        let free_before = i == 0 || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | '-' | '\'' | '’' | '/' | '&'));
         if !(matches!(c, 'I' | 'V' | 'X') && free_before) {
             out.push(c);
             i += 1;
@@ -2023,9 +2023,9 @@ fn fr_roman_capitals(text: &str) -> Option<String> {
     if !text.contains(['i', 'v', 'x']) {
         return None;
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let is_num = |c: char| matches!(c, 'i' | 'v' | 'x');
-    let word_start = |i: usize| i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | '-' | '\'' | '’'));
+    let word_start = |i: usize| i == 0 || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | '-' | '\'' | '’'));
     let mut out = chars.clone();
     let mut changed = false;
     let mut i = 0;
@@ -2039,7 +2039,7 @@ fn fr_roman_capitals(text: &str) -> Option<String> {
             e += 1;
         }
         let mut w = e;
-        while w < chars.len() && chars[w].is_alphanumeric() {
+        while w < chars.len() && crate::chars::letter_or_number(chars[w]) {
             w += 1;
         }
         let upper: Vec<char> = chars[i..e].iter().map(|c| c.to_ascii_uppercase()).collect();
@@ -2051,7 +2051,7 @@ fn fr_roman_capitals(text: &str) -> Option<String> {
                 k -= 1;
             }
             let mut p = k;
-            while p > 0 && chars[p - 1].is_alphabetic() {
+            while p > 0 && crate::chars::letter(chars[p - 1]) {
                 p -= 1;
             }
             let prev: String = chars[p..k].iter().collect::<String>().to_lowercase();
@@ -2086,7 +2086,7 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
     // French: XXe siècle, Ier, IIIe République
     if base == Lang::Fr {
         for sfx in ["ème", "eme", "ère", "ere", "er", "re", "nde", "nd", "e", "ᵉ"] {
-            let sc: Vec<char> = sfx.chars().collect();
+            let sc: Vec<char> = crate::chars::vec(&sfx);
             if chars[e..].starts_with(&sc) && !chars.get(e + sc.len()).is_some_and(|c| c.is_alphanumeric()) {
                 let first = matches!(sfx, "er" | "re" | "ère" | "ere");
                 if first != (v == 1) && sfx != "e" && sfx != "ᵉ" && sfx != "ème" && sfx != "eme" {
@@ -2115,7 +2115,7 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
     // the word directly before, one space away
     let (prev, prev_start) = if i >= 2 && chars[i - 1] == ' ' {
         let mut k = i - 1;
-        while k > 0 && (chars[k - 1].is_alphabetic() || chars[k - 1] == '-' || crate::text::is_script_mark(chars[k - 1])) {
+        while k > 0 && (crate::chars::letter(chars[k - 1]) || chars[k - 1] == '-' || crate::text::is_script_mark(chars[k - 1])) {
             k -= 1;
         }
         (chars[k..i - 1].iter().collect::<String>(), k)
@@ -2391,7 +2391,7 @@ fn hu_month_day(v: u32, chars: &[char], e1: usize) -> Option<(String, usize)> {
         }
         Some('-' | '\u{2011}') => {
             let mut k = e1 + 1;
-            while k < chars.len() && chars[k].is_alphabetic() {
+            while k < chars.len() && crate::chars::letter(chars[k]) {
                 k += 1;
             }
             let sfx: String = chars[e1 + 1..k].iter().collect::<String>().to_lowercase();
@@ -2432,7 +2432,7 @@ fn word_before(chars: &[char], i: usize) -> String {
         k -= 1;
     }
     let e = k;
-    while k > 0 && chars[k - 1].is_alphabetic() {
+    while k > 0 && crate::chars::letter(chars[k - 1]) {
         k -= 1;
     }
     chars[k..e].iter().collect::<String>().to_lowercase()
@@ -2444,7 +2444,7 @@ fn word_after(chars: &[char], i: usize) -> (String, usize) {
         k += 1;
     }
     let s = k;
-    while k < chars.len() && chars[k].is_alphabetic() {
+    while k < chars.len() && crate::chars::letter(chars[k]) {
         k += 1;
     }
     (chars[s..k].iter().collect(), s)
@@ -2463,7 +2463,10 @@ fn native_before_unit(text: &str, base: Lang) -> Option<String> {
     if text.is_ascii() || crate::units::lang(base).is_none() {
         return None;
     }
-    let mut c: Vec<char> = text.chars().collect();
+    if !crate::chars::has_native_digit(text) {
+        return None;
+    }
+    let mut c: Vec<char> = crate::chars::vec(text);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
         let s = i;
@@ -2488,11 +2491,11 @@ fn native_before_unit(text: &str, base: Lang) -> Option<String> {
 fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
     let native = native_before_unit(text, lang.base());
     let text = native.as_deref().unwrap_or(text);
-    if !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
     let base = lang.base();
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0usize, false);
@@ -2521,7 +2524,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
             }
         }
         let after_times = !times.is_empty() && i >= 2 && matches!(chars[i - 1], '×' | 'x' | 'X') && is_digit(chars[i - 2]);
-        let starts = is_digit(c) && (i == 0 || after_times || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '°')));
+        let starts = is_digit(c) && (i == 0 || after_times || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '°')));
         if !starts {
             out.push(c);
             i += 1;
@@ -3047,23 +3050,32 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
     if !hyphens && !indic && !matches!(lang, Lang::Da | Lang::Sv | Lang::Cs | Lang::Sk | Lang::Ro | Lang::Hu | Lang::Et | Lang::Vi | Lang::Hr | Lang::Sr | Lang::Bs | Lang::La | Lang::Fr | Lang::Es | Lang::It | Lang::De) || hyphens && !text.contains('-') {
         return None;
     }
-    let joins = |c: char| c.is_alphanumeric() || matches!(c, '-' | '\'' | '’');
-    let chars: Vec<char> = text.chars().collect();
+    use crate::chars::{letter, letter_or_number};
+    let joins = |c: char| letter_or_number(c) || matches!(c, '-' | '\'' | '’');
+    let chars: Vec<char> = crate::chars::vec(text);
     let n = chars.len();
-    let mut out = String::with_capacity(text.len() + 16);
-    let (mut i, mut changed) = (0usize, false);
+    // everything before `copied` is in `out`
+    let mut out = String::new();
+    let (mut i, mut copied) = (0usize, 0usize);
+    let mut w = String::with_capacity(32);
     while i < n {
         let c = chars[i];
-        if c.is_alphabetic() && (i == 0 || !(joins(chars[i - 1]) || chars[i - 1] == '.')) {
+        if letter(c) && (i == 0 || !(joins(chars[i - 1]) || chars[i - 1] == '.')) {
             let mut e = i;
-            while e < n && (chars[e].is_alphabetic() || hyphens && chars[e] == '-' && chars.get(e + 1).is_some_and(|c| c.is_alphabetic())) {
+            while e < n && (letter(chars[e]) || hyphens && chars[e] == '-' && chars.get(e + 1).is_some_and(|&c| letter(c))) {
                 e += 1;
             }
-            let mut w: String = chars[i..e].iter().collect();
+            // (no form has more than seven letters)
+            if e - i > 7 {
+                i = e;
+                continue;
+            }
+            w.clear();
+            w.extend(&chars[i..e]);
             if let Some((v, z)) = crate::short_forms::bare(lang, &w, &chars, i, e) {
+                out.extend(&chars[copied..i]);
                 out.push_str(v);
-                i = z;
-                changed = true;
+                (i, copied) = (z, z);
                 continue;
             }
             if hyphens || matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) && w.chars().count() > 2 {
@@ -3075,15 +3087,15 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
                 let name = chars[e + 2].is_uppercase() && chars.get(e + 3).is_some_and(|c| c.is_lowercase());
                 let year = chars[..i].iter().rev().find(|c| !c.is_whitespace()).is_some_and(|c| c.is_numeric() || *c == '.');
                 if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs) && matches!(w.as_str(), "g" | "G" | "г" | "Г") && name && !year {
+                    out.extend(&chars[copied..i]);
                     out.push_str("gospodin");
-                    i = e + 1;
-                    changed = true;
+                    (i, copied) = (e + 1, e + 1);
                     continue;
                 }
                 if let Some(v) = bare_abbrev(lang, &format!("{w}.")).filter(|_| lang != Lang::La || name) {
+                    out.extend(&chars[copied..i]);
                     out.push_str(v);
-                    i = e + 1;
-                    changed = true;
+                    (i, copied) = (e + 1, e + 1);
                     continue;
                 }
             }
@@ -3096,18 +3108,20 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
                 Some(c) => !joins(*c),
             };
             if let Some(v) = bare_abbrev(lang, &w).filter(|_| free) {
+                out.extend(&chars[copied..i]);
                 out.push_str(v);
-                changed = true;
-            } else {
-                out.extend(&chars[i..e]);
+                copied = e;
             }
             i = e;
             continue;
         }
-        out.push(c);
         i += 1;
     }
-    changed.then_some(out)
+    if copied == 0 {
+        return None;
+    }
+    out.extend(&chars[copied..]);
+    Some(out)
 }
 
 /// af `500 nm`: nanometer after a number that is no hour (8 nm., 8:30 nm. is namiddag); any white space between them.
@@ -3116,7 +3130,7 @@ fn af_nanometres(text: &str) -> String {
     let mut long = false;
     for piece in text.split_inclusive(char::is_whitespace) {
         let w = piece.trim_end();
-        if let Some(r) = w.strip_prefix("nm").filter(|r| long && !r.starts_with(char::is_alphanumeric)) {
+        if let Some(r) = w.strip_prefix("nm").filter(|r| long && !r.starts_with(crate::chars::letter_or_number)) {
             out.push_str("nanometer");
             out.push_str(r);
             out.push_str(&piece[w.len()..]);
@@ -3148,8 +3162,8 @@ fn unit_before(text: &str, lang: Lang) -> Option<String> {
             }
             // `5 km 3`: the unit of the number before it
             let before = t[..k].trim_end().chars().next_back();
-            let free = !t[..k].ends_with(|c: char| c.is_alphanumeric() || c == '/') && !before.is_some_and(|c| c.is_ascii_digit());
-            if e == n || !free || t[e..].starts_with(char::is_alphabetic) {
+            let free = !t[..k].ends_with(|c: char| crate::chars::letter_or_number(c) || c == '/') && !before.is_some_and(|c| c.is_ascii_digit());
+            if e == n || !free || t[e..].starts_with(crate::chars::letter) {
                 from = n;
                 continue;
             }

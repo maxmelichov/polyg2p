@@ -309,7 +309,7 @@ pub fn apply(g: &G2p, lang: Lang, outs: &mut [Out]) {
     }
     let hits: Vec<usize> = (0..idx.len()).filter(|&j| tab.get(&outs[idx[j]].src).is_some()).collect();
     let net = if disabled() { None } else { model(g, lang) };
-    let sc: Vec<char> = text.chars().collect();
+    let sc: Vec<char> = crate::chars::vec(&text);
     // one forward pass per window, shared by every hit it covers (not one pass per hit)
     let mut logits: Vec<Logits> = Vec::new();
     let mut starts: Vec<usize> = Vec::new();

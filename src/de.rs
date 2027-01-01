@@ -40,7 +40,7 @@ pub fn spelled_acronym(w: &str) -> bool {
     if crate::spell::is_spelled(w, crate::Lang::De) {
         return true;
     }
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     // ... and those with a doubled letter (FAA, ICC)
     c.len() == 3 && c.iter().all(|ch| ch.is_ascii_uppercase()) && (c[1..].iter().all(|ch| !"AEIOUY".contains(*ch)) || c[1] == c[2] || c[0] == c[1])
 }
@@ -543,7 +543,7 @@ impl German {
 
     /// Split an unknown word into known parts (the last part is the head).
     fn compound(&self, lw: &str) -> Option<String> {
-        let c: Vec<char> = lw.chars().collect();
+        let c: Vec<char> = crate::chars::vec(&lw);
         let n = c.len();
         if n < 6 {
             return None;
@@ -634,7 +634,7 @@ fn nuclei(c: &[char]) -> Vec<usize> {
 /// on the o (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the
 /// syllable before it (ägyptisch). Returns (index, the word is a loan, the stressed -ie- is followed by a plural -n).
 fn loan_stress(w: &str) -> Option<(usize, bool, bool)> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     let mut bases: Vec<(&str, &str)> = vec![(w, "")];
     for e in INFLECTION {
@@ -716,7 +716,7 @@ fn frequent(w: &str) -> Option<&'static str> {
     if let Some(p) = wiktionary_only::get(w) {
         return Some(p);
     }
-    FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)).ok().map(|k| FREQUENT[k].1)
+    crate::memo::paired!(w, &'static str, FREQUENT)
 }
 
 /// Frequent words the letter-to-sound rules misread (function words, prefixes,
@@ -1641,7 +1641,7 @@ fn linking_s(w: &str, p: String) -> String {
         "assess", "assist", "ausschu", "ausschü", "ausg", "ausr", "ausw", "ausb", "auff", "aufg", "aufs", "auft", "autor", "eid", "einh", "einr", "eink", "eing", "eint", "einf", "einb", "einw", "erh", "erf", "erg", "erklär", "erz", "erb", "erl",
         "entsch", "entw", "empf", "elit", "ideal", "ideol", "industr", "inhab", "institut", "interess", "ober", "opfer", "ordn", "organ", "ort", "übung", "über", "uhr", "umg", "umw", "umst", "unf", "unt", "ungl", "unw", "urkund", "urt", "urs",
     ];
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     // the letters s that can be z: before a vowel, no ss
     let at: Vec<usize> = (0..c.len()).filter(|&i| c[i] == 's' && c.get(i + 1).copied().is_some_and(is_v) && (i == 0 || c[i - 1] != 's')).collect();
     let link = |i: usize| {
@@ -1713,20 +1713,17 @@ const NOT_PREFIXED_STEM: &[&str] = &[
 
 /// Can `rest` start a German stem (a vowel or a pronounceable onset)?
 fn legal_onset(rest: &str) -> bool {
-    let c: Vec<char> = rest.chars().take_while(|&ch| !is_v(ch)).collect();
-    if c.is_empty() {
-        return true;
-    }
-    let run: String = c.iter().collect();
+    let run = &rest[..rest.find(is_v).unwrap_or(rest.len())];
     match run.len() {
-        1 => true,
+        0 | 1 => true,
+        5.. => false,
         _ => {
             const OK: &[&str] = &[
                 "bl", "br", "dr", "fl", "fr", "gl", "gr", "kl", "kr", "pl", "pr", "tr", "vl", "vr", "wr", "sp", "st", "sk", "sl", "sm", "sn", "sw",
                 "sch", "ch", "pf", "ts", "tz", "zw", "kn", "gn", "kw", "ph", "th", "qu", "ps", "pn", "dw", "tw", "schl", "schr", "schm",
                 "schn", "schw", "spl", "spr", "str", "skr", "chr", "chl", "pfl", "pfr", "tsch", "zw", "phr", "thr", "sz", "sph", "sth",
             ];
-            OK.contains(&run.as_str())
+            OK.contains(&run)
         }
     }
 }
@@ -1804,12 +1801,15 @@ fn part_stem(seg: &str, depth: usize) -> Option<usize> {
 /// As `part_stem`; without endings when `endings` is false (prefixes still allowed).
 fn part_stem_x(seg: &str, depth: usize, endings: bool) -> Option<usize> {
     let st = stems();
-    let c: Vec<(usize, char)> = seg.char_indices().collect();
-    for k in (3..=c.len()).rev() {
-        let cut = c.get(k).map_or(seg.len(), |x| x.0);
+    let mut k = seg.chars().count();
+    for cut in (1..=seg.len()).rev().filter(|&i| seg.is_char_boundary(i)) {
+        if k < 3 {
+            break;
+        }
         if st.contains(&seg[..cut]) && (if endings { suffix_seq(&seg[cut..], 0) } else { cut == seg.len() }) {
             return Some(k);
         }
+        k -= 1;
     }
     if depth < 2 {
         for p in PART_PREFIX {
@@ -1865,7 +1865,7 @@ const VER_BEFORE: &[&str] = &["an", "ab", "auf", "aus", "al", "ar", "ach", "ein"
 /// (Ordnungs|amt, Qualitäts|anforderung).
 fn split_fugen_s(w: &str) -> Option<Vec<String>> {
     FUGEN_S.iter().filter_map(|e| {
-        let at = w.find(&format!("{e}s"))? + e.len() + 1;
+        let at = w.match_indices(e).map(|(i, _)| i + e.len()).find(|&i| w[i..].starts_with('s'))? + 1;
         let (a, b) = w.split_at(at);
         (a.chars().count() >= e.chars().count() + 3 && b.chars().count() >= 3 && b.chars().any(is_v) && legal_onset(b) && !matches!(b, "ten" | "ter" | "tes" | "tem") && !b.starts_with("ch")).then(|| vec![a.to_string(), b.to_string()])
     })
@@ -1947,12 +1947,12 @@ fn morphemes(w: &str, p: String) -> String {
     }
     p = orin(w, numbers_and_south(w, p));
     // the prefix ent- after another part keeps its vowel (Hals|entzündung, Auf|enthalt)
-    if ["entz", "entsch", "entsp", "entf", "enth", "entw", "entla", "entle", "entlo"].iter().any(|x| w.find(x).is_some_and(|i| i > 1)) && !w.contains("entlich") {
+    if w.contains("ent") && ["entz", "entsch", "entsp", "entf", "enth", "entw", "entla", "entle", "entlo"].iter().any(|x| w.find(x).is_some_and(|i| i > 1)) && !w.contains("entlich") {
         p = p.replace("əntf", "ɛntf").replace("ənth", "ɛnth").replace("ənts", "ɛnts").replace("ənʧ", "ɛnʧ").replace("əntv", "ɛntv").replace("əntz", "ɛntz");
     }
     // n + k, g at a seam: ein|kaufen, An|gabe, un|gern are not Enkel, Finger
     let first = |p: &str, a: &str, b: &str| p.replacen(a, b, 1);
-    if ["einka", "einkl", "einkn", "einko", "einga", "einge", "eingl"].iter().any(|x| w.contains(x)) {
+    if w.contains("ein") && ["einka", "einkl", "einkn", "einko", "einga", "einge", "eingl"].iter().any(|x| w.contains(x)) {
         p = first(&p, "aɪŋ", "aɪn");
     } else if w.contains("angabe") || w.contains("angebot") || ["ankauf", "ankunft"].iter().any(|x| w.starts_with(x)) {
         p = p.replace("aŋɡ", "anɡ").replace("aŋk", "ank");
@@ -1969,7 +1969,7 @@ fn morphemes(w: &str, p: String) -> String {
         let b = b.strip_prefix("ge").unwrap_or(b);
         let word = ["einst", "herst", "vorst", "zust", "unterst"].contains(&w) || ["abstin", "abstra", "abstru", "einste", "einstma", "einstw", "einstig", "unterste"].iter().any(|x| w.starts_with(x)) && !w.starts_with("einstei") && !w.starts_with("einstell") && !w.starts_with("einsteck");
         if (b.starts_with("st") || b.starts_with("sp")) && !word {
-            let c: Vec<char> = p.chars().collect();
+            let c: Vec<char> = crate::chars::vec(&p);
             let at = c.iter().position(|x| matches!(x, 's' | 'ʃ' | 'z' | 'ʦ' | 'ʧ'));
             if let Some(k) = at.filter(|&k| c[k] == 's' && c[k + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ')).is_some_and(|x| matches!(x, 't' | 'p'))) {
                 p = c.iter().enumerate().map(|(i, &x)| if i == k { 'ʃ' } else { x }).collect();
@@ -2082,10 +2082,10 @@ fn numbers_and_south(w: &str, p: String) -> String {
 
 /// b d g before a voiceless consonant are p t k, also at a seam (Süd|staaten, Halb|kreis, Ab|zählreim, siebzig).
 fn voiceless(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     (0..c.len()).map(|i| {
         let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
-        let voiceless = next.is_some_and(|x| "ptkfsʃʦʧçxh".contains(*x));
+        let voiceless = next.is_some_and(|x| matches!(x, 'p' | 't' | 'k' | 'f' | 's' | 'ʃ' | 'ʦ' | 'ʧ' | 'ç' | 'x' | 'h'));
         match c[i] {
             'b' if voiceless => 'p',
             'd' if voiceless => 't',
@@ -2348,7 +2348,7 @@ const LOAN_END: &[&str] = &["tion", "tionen", "ion", "ionen", "tiv", "tive", "ie
 /// more letters when the first part is a listed stem of four or more. None for fewer than two parts, and for
 /// tokens over 64 letters (the search is quadratic in the length; no real compound is that long).
 pub fn split_compound(w: &str) -> Option<Vec<String>> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     if !(7..=64).contains(&n) {
         return None;
@@ -2610,7 +2610,7 @@ fn prefix_reading(p: &str) -> String {
 }
 
 fn core(w: &str, stem_initial: bool) -> String {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     if n == 0 {
         return String::new();
@@ -2948,7 +2948,7 @@ const SS_SEAM: &[&str] = &[
 /// alone: ß between vowels inside a stem (Straße), after a diphthong or ie
 /// (weiß, hieß), and the long stems in `SS_LONG`.
 fn reform_ss(w: &str) -> Option<String> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let l: Vec<char> = w.to_lowercase().chars().collect();
     if c.len() != l.len() {
         return None;
@@ -3000,6 +3000,10 @@ fn reform_ss(w: &str) -> Option<String> {
 /// Switzerland writes ss for ß: the stems with a long vowel that no other word has (Strasse, Grösse; not Masse, Schloss).
 fn swiss_ss(w: &str) -> Option<String> {
     const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab", "schliess", "ausserd", "ausserh", "ausserg", "ausserst", "äusser", "scheiss", "geniess"];
+    // (all of them have ss)
+    if !w.as_bytes().windows(2).any(|x| x.eq_ignore_ascii_case(b"ss")) {
+        return None;
+    }
     let lw = w.to_lowercase();
     // (not Reis|pass, Fussel)
     let (at, x) = LONG.iter().find_map(|x| Some((lw.find(x)?, x))).filter(|&(at, x)| !x.starts_with("sp") || at == 0)?;
@@ -3112,6 +3116,11 @@ fn number_parts(lw: &str) -> Option<(String, &'static str)> {
         (fits && (parts.len() > 1 || !st.is_empty()) && scaled(&kinds, b'k', |k| scaled(k, b'h', below_100))).then(|| (parts.join("+") + if st.is_empty() { end } else { "" }, st))
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](FREQUENT),
+);
 
 #[cfg(test)]
 mod tests {

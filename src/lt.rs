@@ -15,6 +15,7 @@ use std::sync::OnceLock;
 use crate::lexicon::Lexicon;
 use crate::stress::StressNet;
 use crate::Out;
+use crate::memo::{beginnings, inside};
 
 pub const IMPLEMENTED: bool = true;
 pub const DECIMAL: &str = "kablelis";
@@ -55,18 +56,20 @@ fn soft_mark(c: &[char], i: usize) -> bool {
     c[i] == 'i' && i > 0 && !is_v(c[i - 1]) && matches!(c.get(i + 1), Some('a' | 'o' | 'u' | 'ą' | 'ų' | 'ū'))
 }
 
+/// Beginnings of international words, and parts of them, whose i is a syllable of its own (`syllable_i`).
+const START: &[&str] = &["bio", "dia", "dioks", "triad", "pian", "viol", "avia", "kiosk", "radiac", "adrian", "ariana", "liana", "mioka", ];
+const INSIDE: &[&str] = &[
+    "cion", "sion", "gion", "pion", "stadion", "cial", "serial", "material", "memorial", "imperial", "industrial",
+    "variant", "variat", "etariat", "sariat", "ikariat", "toriat", "patria", "patrio", "idiot", "inicia", "ziaz", "ziast", "sociol", "asociac", "robiol", "obiolog", "biograf",
+    "variac", "biblio", "divizion", "radioakt", "antioksidant", "christianiz", "ariumu", "iumas", "iumo", "iumą", "iumų",         "aksiom", "amoniak", "ziolog", "tibiot", "antial", "antiutop", "ažiotaž", "bastion", "talion", "biatlon", "biliard", "briliant", "chiatr", "cianid",
+    "kardio", "embrion", "epidemiol", "filial", "fizio", "genial", "grandioz", "hiacint", "chtiol", "istoriogr", "jubiliat", "klaviat", "legial", "lonial", "mpanion",
+    "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
+];
+
 /// In international words such an `i` is a syllable of its own with j after it: biologija `bʲɪjɔlˈɔɡʲɪjɛ`, regionas, socialinis,
 /// akvariumas; native words (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening. The stems are those
 /// the g2p-lt-lexicon made with LIEPA (CC BY 4.0, see NOTICE) or the Wiktionary development words write so.
 fn syllable_i(c: &[char], i: usize) -> bool {
-    const START: &[&str] = &["bio", "dia", "dioks", "triad", "pian", "viol", "avia", "kiosk", "radiac", "adrian", "ariana", "liana", "mioka", ];
-    const INSIDE: &[&str] = &[
-        "cion", "sion", "gion", "pion", "stadion", "cial", "serial", "material", "memorial", "imperial", "industrial",
-        "variant", "variat", "etariat", "sariat", "ikariat", "toriat", "patria", "patrio", "idiot", "inicia", "ziaz", "ziast", "sociol", "asociac", "robiol", "obiolog", "biograf",
-        "variac", "biblio", "divizion", "radioakt", "antioksidant", "christianiz", "ariumu", "iumas", "iumo", "iumą", "iumų",         "aksiom", "amoniak", "ziolog", "tibiot", "antial", "antiutop", "ažiotaž", "bastion", "talion", "biatlon", "biliard", "briliant", "chiatr", "cianid",
-        "kardio", "embrion", "epidemiol", "filial", "fizio", "genial", "grandioz", "hiacint", "chtiol", "istoriogr", "jubiliat", "klaviat", "legial", "lonial", "mpanion",
-        "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
-    ];
     if !soft_mark(c, i) {
         return false;
     }
@@ -75,8 +78,8 @@ fn syllable_i(c: &[char], i: usize) -> bool {
     if w.ends_with("iumi") && i + 4 == c.len() || w.starts_with("kostium") {
         return false;
     }
-    let holds = |s: &&str, from: usize| s.find('i').is_some_and(|_| s.match_indices('i').any(|(k, _)| k + from == at));
-    START.iter().any(|s| w.starts_with(*s) && holds(s, 0)) || INSIDE.iter().any(|s| w.match_indices(*s).any(|(p, _)| holds(s, p)))
+    // (the i itself is a letter of the part)
+    beginnings!(&w, START).any(|s| at < s.len()) || inside!(&w, INSIDE).any(|(p, s)| p <= at && at < p + s.len())
 }
 
 /// išsiaiškinti, pasiorganizuoti: the i of the reflexive si- before a stem that begins with a vowel (not pasiūlyti, susiaurinti).
@@ -188,7 +191,7 @@ fn apply_code(a: &mut Accent, code: &str, c: &[char], nu: &[(usize, usize)]) {
 
 /// The word by the tagger alone, and by a stress code: `src/bin/lt_stress.rs` lists the words where they differ.
 pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let nu = nuclei(&c);
     let mut a = tagged(&c, &nu);
     let t = render(&c, &nu, &a);
@@ -198,7 +201,7 @@ pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
 
 /// The whole stress code `w` is read by, if the tagger is asked for it: the list has it for frequent words, which then are not asked.
 pub fn full_code(w: &str) -> Option<String> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let nu = nuclei(&c);
     let code = code(w);
     if nu.is_empty() || settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
@@ -508,6 +511,12 @@ pub fn symbol(c: char) -> Option<&'static str> {
 }
 
 #[cfg(test)]
+crate::memo::agree!(
+    beginnings(START),
+    inside(INSIDE),
+);
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::{G2p, Lang};
@@ -521,7 +530,7 @@ mod tests {
     fn settled_words_do_not_need_the_tagger() {
         let mut asked = 0;
         for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas", "blukštaras", "monokolis"] {
-            let c: Vec<char> = w.chars().collect();
+            let c: Vec<char> = crate::chars::vec(&w);
             let (nu, code) = (nuclei(&c), code(w));
             if !settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
                 asked += 1;

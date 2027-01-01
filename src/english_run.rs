@@ -3,23 +3,22 @@
 //! engine. A single English word stays with the language, but for Malay and Indonesian, whose speakers say it in English.
 
 use crate::Lang;
-use std::collections::HashMap;
-use std::sync::OnceLock;
+
+include!("english_marks.rs");
+// PLACES: the row of each place, counted from 1, 0 for none; ROWS: where the word begins and ends in TEXT, own, never, maybe, sure, short
+include!(concat!(env!("OUT_DIR"), "/english_words.rs"));
 
 /// The everyday English words and the languages that have them too.
-fn listed(w: &str) -> Option<&'static str> {
-    static T: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    let t = T.get_or_init(|| {
-        let lines = include_str!("../data/english_words.txt").lines().filter(|l| !l.starts_with('#'));
-        lines.map(|l| l.split_once(' ').unwrap_or((l, ""))).collect()
-    });
-    t.get(w).copied()
+fn listed(w: &str) -> Option<Marks> {
+    let mut at = place(w);
+    loop {
+        let (from, to, own, never, maybe, sure, short) = ROWS[usize::from(PLACES[at]).checked_sub(1)?];
+        if TEXT[from as usize..to as usize] == *w {
+            return Some(Marks { own, never, maybe, sure, short });
+        }
+        at = (at + 1) % PLACES.len();
+    }
 }
-
-/// The languages that the list has marks for, in the order of its letters after `~`. The others read only longer passages as English; French
-/// too, whose speakers say two or three English words (Big Brother, Drama Queens) by the French rules.
-const MARKED: &[&str] =
-    &["af", "ca", "cs", "da", "de", "es", "et", "fi", "hr", "hu", "it", "lt", "lv", "nl", "pl", "pt", "ro", "sk", "sl", "sv", "tr", "vi", "id", "ms", "nb"];
 
 fn marked(lang: Lang) -> Option<usize> {
     let code = if matches!(lang.base(), Lang::Bs | Lang::Sr) { "hr" } else { lang.base().code() };
@@ -30,13 +29,6 @@ fn marked(lang: Lang) -> Option<usize> {
 fn singles(lang: Lang) -> bool {
     matches!(lang, Lang::Ms | Lang::Id)
 }
-
-/// Words that no other language of the Latin script writes, or hardly: the only evidence in a language without marks.
-const SURE: &str = " the this that what with you your they their them there would could should which because know think about from when where how \
-    were our these those through while everything something anything people really going ";
-/// Short words that may stand in an English passage and prove nothing (is, in, of are words of many languages).
-const SHORT: &str = " a i is it in of to on we he my me do so no go if or as at be by an am up us and but for not all can one out get has had \
-    him his her its new now old see two who did say she too any may day use man big why yes are was let lot got own way will ";
 
 /// What has a number: no phone, no plate.
 const NUMBERED: &str = " phone account plate tracking order serial invoice card page ticket flight passport parcel room booking reference bill ";
@@ -81,8 +73,7 @@ struct Word {
 
 /// The kind of a word in small letters, and whether the language has it too.
 fn kind(w: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> (Kind, bool) {
-    let is_in = |list: &str| list.split(' ').any(|x| x == w.strip_suffix("'s").unwrap_or(w));
-    if ["n't", "'re", "'ve", "'ll", "'m"].iter().any(|e| w.len() > e.len() && w.ends_with(e)) {
+    if w.contains('\'') && ["n't", "'re", "'ve", "'ll", "'m"].iter().any(|e| w.len() > e.len() && w.ends_with(e)) {
         return (Kind::Clear, false);
     }
     let Some(marks) = listed(w).or_else(|| listed(w.strip_suffix("'s")?)) else {
@@ -90,32 +81,50 @@ fn kind(w: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> (Kind, bool) {
         return (if w.is_ascii() && w.len() >= 6 && known(w) { Kind::Inner } else { Kind::Own }, false);
     };
     let Some(at) = marked(lang) else {
-        return (if is_in(SURE) { Kind::Clear } else if is_in(SHORT) { Kind::Short } else { Kind::Inner }, false);
+        return (if marks.sure { Kind::Clear } else if marks.short { Kind::Short } else { Kind::Inner }, false);
     };
-    let own = marks.split(' ').find(|m| m.eq_ignore_ascii_case(MARKED[at]));
-    let maybe = marks.split_once('~').is_some_and(|(_, m)| m == "*" || m.contains((b'a' + at as u8) as char));
-    let k = match own {
-        Some(m) if m.starts_with(|c: char| c.is_ascii_uppercase()) => Kind::Own,
-        Some(_) if is_in(SHORT) => Kind::Short,
-        Some(_) => Kind::Inner,
-        None if w == "a" => Kind::Short,
-        None if maybe && !is_in(SURE) => Kind::Strong,
-        None => Kind::Clear,
+    let has = |m: u32| m & 1 << at != 0;
+    let k = match has(marks.own) {
+        true if has(marks.never) => Kind::Own,
+        true if marks.short => Kind::Short,
+        true => Kind::Inner,
+        false if w == "a" => Kind::Short,
+        false if has(marks.maybe) && !marks.sure => Kind::Strong,
+        false => Kind::Clear,
     };
-    (k, own.is_some())
+    (k, has(marks.own))
+}
+
+/// Is `w` one of the words of [`PHRASES`]?
+fn in_phrase(w: &str) -> bool {
+    matches!(
+        w,
+        "wall" | "street" | "golden" | "gate" | "black" | "friday" | "central" | "park" | "big" | "brother" | "made" | "in" | "of" | "course" | "high" | "noon" | "box" | "open" | "source"
+    )
 }
 
 fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
-    let mut out: Vec<Word> = Vec::new();
+    let mut out: Vec<Word> = Vec::with_capacity(text.len() / 4);
     let mut from = 0;
-    while let Some(start) = text[from..].find(char::is_alphabetic).map(|i| from + i) {
+    // the word in small letters
+    let mut low = String::with_capacity(32);
+    // (words of `PHRASES` are few)
+    let mut phrases = false;
+    while let Some(start) = text[from..].find(crate::chars::letter).map(|i| from + i) {
         // e-commerce is one word
-        let letter = singles(lang) && text[start..].as_bytes().get(1) == Some(&b'-') && text[start + 2..].starts_with(char::is_alphabetic);
+        let letter = singles(lang) && text[start..].as_bytes().get(1) == Some(&b'-') && text[start + 2..].starts_with(crate::chars::letter);
         let rest = &text[start + if letter { 2 } else { 0 }..];
-        let w = rest[..rest.find(|c: char| !c.is_alphabetic() && !matches!(c, '\'' | '’')).unwrap_or(rest.len())].trim_end_matches(['\'', '’']);
+        let w = rest[..rest.find(|c: char| !crate::chars::letter(c) && !matches!(c, '\'' | '’')).unwrap_or(rest.len())].trim_end_matches(['\'', '’']);
         from = text.len() - rest.len() + w.len();
         let mut end = from;
-        let low = w.to_lowercase().replace('’', "'");
+        low.clear();
+        if w.is_ascii() {
+            low.push_str(w);
+            low.make_ascii_lowercase();
+        } else {
+            low += &w.to_lowercase().replace('’', "'");
+        }
+        phrases |= in_phrase(&low);
         let (mut k, shared) = kind(&low, lang, known);
         // (the i of other languages is `and` or `the`)
         if w == "i" {
@@ -137,9 +146,12 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
     // I: before an English word, but not at the start of a clause where it is a word of the language (Italian I Beatles), nor a
     // number after a name (Perang Dunia I); in Malay before any word
     // no: number too (Malay no telefon, no phone)
-    if marked(lang).is_some() {
+    if phrases && marked(lang).is_some() {
         for i in 1..out.len() {
             let (a, b) = (&out[i - 1], &out[i]);
+            if !in_phrase(&text[a.start..a.end].to_lowercase()) {
+                continue;
+            }
             let phrase = text[a.start..b.end].to_lowercase();
             let capital = |k: usize| out.get(k).is_some_and(|w| text[w.start..].starts_with(char::is_uppercase));
             // Swedish en central park; German die Made in der Kirsche
@@ -150,9 +162,12 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
             }
         }
     }
-    let own_i = marked(lang).is_some_and(|at| listed("i").is_some_and(|m| m.split(' ').any(|m| m == MARKED[at])));
+    let own_i = marked(lang).is_some_and(|at| listed("i").is_some_and(|m| m.own & !m.never & 1 << at != 0));
     for i in 0..out.len() {
         let w = &text[out[i].start..out[i].end];
+        if w != "I" && !(singles(lang) && w.eq_ignore_ascii_case("no")) {
+            continue;
+        }
         let space = |k: usize| k > 0 && k < out.len() && text[out[k - 1].end..out[k].start].chars().all(char::is_whitespace);
         let capital = |k: usize| text[out[k].start..].starts_with(char::is_uppercase);
         let strong = space(i + 1) && out[i + 1].kind >= Kind::Strong;
@@ -176,12 +191,15 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
 pub fn find(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<(usize, usize)> {
     let words = words(text, lang, known);
     let strong = |k: usize| words[k].kind >= Kind::Strong;
+    if !(0..words.len()).any(strong) {
+        return Vec::new();
+    }
     // what stands before word k (after the last one for k = words.len())
     let gap = |k: usize| &text[if k == 0 { 0 } else { words[k - 1].end }..words.get(k).map_or(text.len(), |w| w.start)];
     // only a space stands there: the clause goes on
     let inside = |k: usize| k > 0 && k < words.len() && gap(k).chars().all(char::is_whitespace);
     // a number, an address or a line end between two words
-    let apart = |g: &str| g != "-" && (!g.contains(char::is_whitespace) || g.contains(|c: char| c.is_alphanumeric() || matches!(c, '\n' | '@' | '_' | '/')));
+    let apart = |g: &str| g != "-" && (!g.contains(char::is_whitespace) || g.contains(|c: char| crate::chars::letter_or_number(c) || matches!(c, '\n' | '@' | '_' | '/')));
     // the word is part of a longer one: `mp3`, a word with an ending of the language after a hyphen (Malay `di-share` is two)
     let part = |c: Option<char>| c.is_some_and(|c| c.is_ascii_digit() || matches!(c, '_' | '&') || c == '-' && !singles(lang));
     let mut out = Vec::new();
@@ -304,8 +322,8 @@ pub fn native(said: &str, own: &str, say: impl Fn(&str) -> String) -> String {
     let mut s = say(said).trim_end_matches('.').to_string();
     // camera, pizza: the last a is said as it is written
     let a = if own.split(' ').any(|p| p == "aɛ") { "ɑ" } else { "a" };
-    let bare = |p: &str| p.trim_end_matches(|c: char| !c.is_alphabetic()).replace(['ˈ', 'ˌ'], "");
-    for w in said.split(|c: char| !c.is_alphabetic()).filter(|w| w.len() > 1 && w.ends_with('a')) {
+    let bare = |p: &str| p.trim_end_matches(|c: char| !crate::chars::letter(c)).replace(['ˈ', 'ˌ'], "");
+    for w in said.split(|c: char| !crate::chars::letter(c)).filter(|w| w.len() > 1 && w.ends_with('a')) {
         let alone = bare(&say(w));
         let last = |p: &str| match p.rfind(['ə', 'ɐ']) {
             Some(at) if bare(p) == alone && alone.ends_with(['ə', 'ɐ']) => format!("{}{a}{}", &p[..at], &p[at + 'ə'.len_utf8()..]),
@@ -333,6 +351,23 @@ mod tests {
 
     fn found(t: &str, lang: Lang) -> Vec<&str> {
         find(t, lang, &|w| matches!(w, "jurisdiction" | "recreational" | "jinnah" | "abdullah")).into_iter().map(|(a, b)| &t[a..b]).collect()
+    }
+
+    #[test]
+    fn the_table_is_the_file() {
+        let file = include_str!("../data/english_words.txt");
+        let words: std::collections::HashMap<_, _> = read_words(file).collect();
+        assert_eq!(words.len(), ROWS.len());
+        for w in words.keys() {
+            for x in [w.to_string(), format!("{w}s"), format!("x{w}"), w[1..].to_string(), w[..w.len() - 1].to_string()] {
+                assert_eq!(listed(&x), words.get(x.as_str()).copied(), "{x}");
+            }
+        }
+    }
+
+    #[test]
+    fn phrase_words() {
+        assert!(PHRASES.split([' ', '|']).filter(|w| !w.is_empty()).all(in_phrase));
     }
 
     #[test]

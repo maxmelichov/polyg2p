@@ -9,8 +9,10 @@
 
 use std::collections::HashMap;
 use std::path::Path;
+use std::sync::OnceLock;
 
 use crate::lexicon::Lexicon;
+use crate::memo::{Seed, endings, listed, paired};
 
 const SUFFIX_TSV: &str = include_str!("../data/it_suffix.tsv");
 const OPEN_TSV: &str = include_str!("../data/it_open.tsv");
@@ -1069,10 +1071,10 @@ const PIANE: &[&str] = &["ungheresi", "regimi", "pagani", "mantovano", "mantovan
 
 pub struct Italian {
     lex: Option<Lexicon>,
-    suffix: HashMap<String, u8>,
-    open: HashMap<String, f32>,
+    suffix: HashMap<String, u8, Seed>,
+    open: HashMap<String, f32, Seed>,
     /// word -> stress, open: `PRINTED_TSV`
-    printed: HashMap<&'static str, (Option<usize>, bool)>,
+    printed: HashMap<&'static str, (Option<usize>, bool), Seed>,
 }
 
 fn is_v(c: char) -> bool {
@@ -1094,7 +1096,7 @@ fn accented(c: char) -> bool {
 
 impl Italian {
     pub fn load(lex: Option<&Path>) -> Self {
-        let mut suffix = HashMap::new();
+        let mut suffix = HashMap::default();
         for line in SUFFIX_TSV.lines() {
             let f: Vec<&str> = line.split('\t').collect();
             if f.len() >= 2 {
@@ -1103,14 +1105,14 @@ impl Italian {
                 }
             }
         }
-        let mut printed = HashMap::new();
+        let mut printed = HashMap::default();
         for line in PRINTED_TSV.lines().filter(|l| !l.starts_with('#')) {
             let f: Vec<&str> = line.split('\t').collect();
             if f.len() == 3 {
                 printed.insert(f[0], (f[1].parse().ok(), f[2] == "o"));
             }
         }
-        let mut open = HashMap::new();
+        let mut open = HashMap::default();
         for line in OPEN_TSV.lines() {
             let f: Vec<&str> = line.split('\t').collect();
             if f.len() >= 2 {
@@ -1123,7 +1125,7 @@ impl Italian {
     }
 
     pub fn word(&self, w: &str) -> String {
-        let lw: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+        let lw: String = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
         if lw.is_empty() {
             return String::new();
         }
@@ -1132,7 +1134,7 @@ impl Italian {
             return self.word(&format!("{h}tré"));
         }
         if !w.contains('\'') {
-            if let Some((_, p)) = LOAN.iter().chain(LOAN_DEV).chain(LOAN_OWN).find(|(k, _)| *k == lw) {
+            if let Some(p) = paired!(&lw, &'static str, LOAN, LOAN_DEV, LOAN_OWN) {
                 return p.to_string();
             }
             if let Ok(k) = FIXED.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
@@ -1214,7 +1216,7 @@ impl Italian {
             };
             (st, op, z)
         };
-        let cs: Vec<char> = lw.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&lw);
         let n = cs.len();
         // giocano, pensano: a 3pl verb has the vowel quality of its 3sg (gioca), not its stress
         let sg3 = |op: Option<bool>| -> Option<bool> {
@@ -1278,7 +1280,7 @@ impl Italian {
         let known = l.contains(lw);
         for cl in ENCLITIC {
             let Some(base) = lw.strip_suffix(cl) else { continue };
-            let bc: Vec<char> = base.chars().collect();
+            let bc: Vec<char> = crate::chars::vec(&base);
             // gerunds, plural imperatives and infinitives are unmistakable; a 2sg imperative
             // plus -le/-ne is only read into a word Wiktionary doesn't know (generale, animale
             // are not genera+le, anima+le), mi/lo/la/ci/gli also into known ones (scusami),
@@ -1320,7 +1322,7 @@ impl Italian {
                     continue;
                 }
             }
-            let kc: Vec<char> = key.chars().collect();
+            let kc: Vec<char> = crate::chars::vec(&key);
             let kvp: Vec<usize> = (0..kc.len()).filter(|&i| is_v(kc[i])).collect();
             let (st, _, _) = if l.contains(&key) { self.lex_info(&key) } else { (None, None, None) };
             let p = match st {
@@ -1385,7 +1387,7 @@ impl Italian {
         if syl.len() > 3 && !ends(lw, &["taglialatela", "ragnatela", "ragnatele", "curatela", "curatele", "mezzatela", "mezzetele"]) && ["atela", "atele", "etela", "etele", "itela", "itele", "etetelo", "eteteli", "etetene"].iter().any(|e| lw.ends_with(e)) {
             return syl[syl.len() - 3];
         }
-        if PIANE.contains(&lw) || PIANE_OWN.contains(&lw) {
+        if listed!(lw, PIANE, PIANE_OWN) {
             return if syl.len() >= 2 { syl[syl.len() - 2] } else { vp[nv - 1] };
         }
         if let Some(p) = self.by_word(c, lw, &syl) {
@@ -1401,10 +1403,10 @@ impl Italian {
                 return syl[syl.len() - 4];
             }
         }
-        if nv >= 3 && (SDRUCCIOLE_WORDS.contains(&lw) || SDRUCCIOLE_WORDS_OWN.contains(&lw)) {
+        if nv >= 3 && listed!(lw, SDRUCCIOLE_WORDS, SDRUCCIOLE_WORDS_OWN) {
             return if syl.len() >= 3 { syl[syl.len() - 3] } else { vp[nv - 3] };
         }
-        if !(PIANE.contains(&lw) || PIANE_OWN.contains(&lw)) && nv >= 3 && SDRUCCIOLE.iter().any(|e| lw.len() > e.len() + 1 && lw.ends_with(e)) {
+        if nv >= 3 && endings!(lw, SDRUCCIOLE).any(|e| lw.len() > e.len() + 1) {
             return if syl.len() >= 3 { syl[syl.len() - 3] } else { vp[nv - 3] };
         }
         if let Some(p) = self.verb_3pl(c, lw, vp) {
@@ -1491,11 +1493,10 @@ impl Italian {
         }
         if let Some(stem) = lw.strip_suffix(['a', 'e', 'i', 'o']) {
             let stem = stem.strip_suffix('h').unwrap_or(stem);
-            if STEM_PIANE.contains(&stem) || STEM_PIANE_OWN.contains(&stem) {
+            if listed!(stem, STEM_PIANE, STEM_PIANE_OWN) {
                 return Some(pen);
             }
-            let listed = |e: &&str| stem == *e || (e.len() > 4 && stem.ends_with(*e) && !stem.ends_with("vangel"));
-            if ant.is_some() && STEM_SDR.iter().chain(STEM_SDR_DEV).chain(STEM_SDR_OWN).any(listed) {
+            if ant.is_some() && endings!(stem, STEM_SDR, STEM_SDR_DEV, STEM_SDR_OWN).any(|e| e == stem || e.len() > 4 && !stem.ends_with("vangel")) {
                 return ant;
             }
             // considerano, generino: the vowel of considera, genera
@@ -1510,7 +1511,7 @@ impl Italian {
             if IA_SDR.contains(&sg.as_str()) || IA_SDR_DEV.contains(&sg.as_str()) {
                 return Some(pen);
             }
-            if IA_WORDS.contains(&sg.as_str()) || IA_WORDS_DEV.contains(&sg.as_str()) {
+            if listed!(&sg, IA_WORDS, IA_WORDS_DEV) {
                 return Some(n - 2);
             }
         }
@@ -1621,7 +1622,7 @@ impl Italian {
             // causano, restaurano, applaudano
             let after_au = root.trim_end_matches(|x: char| !matches!(x, 'a' | 'e' | 'i' | 'o' | 'u'));
             let after_au = after_au.len() < root.len() && after_au.ends_with("au");
-            if PL3_NOT.contains(&lw) {
+            if listed!(lw, PL3_NOT) {
                 return Some(pen);
             }
             // partecipino, funzionino, colleghino, organizzino
@@ -1630,10 +1631,10 @@ impl Italian {
                     return Some(self.singular(c, lw, 'a').unwrap_or(ant));
                 }
             }
-            if PL3_WORDS.contains(&lw) || PL3_WORDS_OWN.contains(&lw) || PL3_ARE.contains(&root) {
+            if listed!(lw, PL3_WORDS, PL3_WORDS_OWN) || listed!(root, PL3_ARE) {
                 return Some(self.singular(c, lw, 'a').unwrap_or(ant));
             }
-            if ends(lw, PL3_ENDS) || after_au {
+            if endings!(lw, PL3_ENDS).next().is_some() || after_au {
                 return Some(self.singular(c, lw, 'a').unwrap_or(ant));
             }
             // prendono, piacciono, scompaiono, vogliono (not ragiono, suono, abbandono)
@@ -1645,7 +1646,7 @@ impl Italian {
             if lw.ends_with("ono") && !noun {
                 return Some(self.singular(c, lw, 'e').unwrap_or(ant));
             }
-            if ends(lw, SDR_ENDS) {
+            if endings!(lw, SDR_ENDS).next().is_some() {
                 return Some(ant);
             }
         }
@@ -1689,7 +1690,7 @@ impl Italian {
         // indichino, indica
         let root = if last == 'a' { root.strip_suffix('h').unwrap_or(root) } else { root };
         let sg = format!("{root}{last}");
-        let sc: Vec<char> = sg.chars().collect();
+        let sc: Vec<char> = crate::chars::vec(&sg);
         let vp: Vec<usize> = (0..sc.len()).filter(|&i| is_v(sc[i])).collect();
         let (st, op, _) = self.lex_info(&sg);
         Some(self.stress_pos(&sc, &sg, &vp, st, op == Some(false))).filter(|&p| p + 3 < c.len())
@@ -1752,10 +1753,10 @@ impl Italian {
         }
         let lw: String = c.iter().collect();
         // hand-written word lists settle what Wiktionary leaves ambiguous
-        if OPEN_WORDS.contains(&lw.as_str()) || OPEN_WORDS_DEV.contains(&lw.as_str()) || OPEN_WORDS_OWN.contains(&lw.as_str()) {
+        if listed!(&lw, OPEN_WORDS, OPEN_WORDS_DEV, OPEN_WORDS_OWN) {
             return true;
         }
-        if CLOSED_WORDS.contains(&lw.as_str()) || CLOSED_WORDS_DEV.contains(&lw.as_str()) || CLOSED_WORDS_OWN.contains(&lw.as_str()) {
+        if listed!(&lw, CLOSED_WORDS, CLOSED_WORDS_DEV, CLOSED_WORDS_OWN) {
             return false;
         }
         if let Some(o) = lex_op {
@@ -1838,7 +1839,7 @@ impl Italian {
         if let Some(&p) = self.open.get(&full) {
             return p >= 0.5;
         }
-        let tc: Vec<char> = tail.chars().collect();
+        let tc: Vec<char> = crate::chars::vec(&tail);
         for k in (2..tc.len()).rev() {
             let key: String = tc[..k].iter().collect();
             if let Some(&p) = self.open.get(&key) {
@@ -1850,7 +1851,7 @@ impl Italian {
     }
 
     fn realize(&self, lw: &str, level: u8) -> String {
-        let c: Vec<char> = lw.chars().collect();
+        let c: Vec<char> = crate::chars::vec(&lw);
         let n = c.len();
         let vp: Vec<usize> = (0..n).filter(|&i| is_v(c[i])).collect();
         if vp.is_empty() {
@@ -2154,11 +2155,11 @@ fn quality_by_class(c: &[char], lw: &str, sp: usize, tail: &str) -> Option<bool>
         return Some(false);
     }
     if let Some(st) = lw.strip_suffix(|x: char| x.is_alphabetic()) {
-        let of = |list: &[&str]| list.iter().any(|e| st == *e || (e.len() > 4 && st.ends_with(e)));
-        if of(STEM_CLOSED) {
+        let of = |e: &'static str| st == e || e.len() > 4;
+        if endings!(st, STEM_CLOSED).any(of) {
             return Some(false);
         }
-        if ends(lw, &["a", "e", "i", "o"]) && (of(STEM_SDR) || of(STEM_SDR_DEV) || of(STEM_SDR_OWN)) && !st.ends_with("vangel") {
+        if ends(lw, &["a", "e", "i", "o"]) && endings!(st, STEM_SDR, STEM_SDR_DEV, STEM_SDR_OWN).any(of) && !st.ends_with("vangel") {
             return Some(true);
         }
     }
@@ -2260,6 +2261,21 @@ const WORD_CLOSED: &str = " sonn selv afferm colleg neg assol mel tortor piacer 
     costor balen felp soffi pest maremm somm sgomber sepolt rover bocc malafed comet sbocc per fermezz greggi folt pozz most attrezz schern ribrezz singhiozz rozz scol losc cedr ritocc cov ragnatel sovr feltr torbid cetr tremor fosc vezz \
     pec pom balen sord cec polver dodic sedic tredic vedov ";
 
+/// Is the stem in the open lists (true) or the closed ones (false)?
+fn stem_quality(s: &str) -> Option<bool> {
+    static STEMS: OnceLock<HashMap<&'static str, bool, Seed>> = OnceLock::new();
+    let stems = STEMS.get_or_init(|| {
+        let mut m = HashMap::default();
+        for (list, open) in [(WORD_OPEN, true), (WORD_OPEN_DEV, true), (WORD_OPEN_OWN, true), (WORD_CLOSED, false), (WORD_CLOSED_DEV, false), (WORD_CLOSED_OWN, false)] {
+            for s in list.split(' ').filter(|s| s.len() > 1) {
+                m.entry(s).or_insert(open);
+            }
+        }
+        m
+    });
+    stems.get(s).copied()
+}
+
 /// The words of [`WORD_OPEN`] and [`WORD_CLOSED`] in their forms: singular and plural, both genders (specchio, specchi, bocche).
 fn by_stem(lw: &str) -> Option<bool> {
     // verbs: faremo (not estremo, tremo), volevo and volesse, conoscono, fecero
@@ -2291,11 +2307,10 @@ fn by_stem(lw: &str) -> Option<bool> {
     if st.strip_suffix("esim").is_some_and(|n| NUMBERS.iter().any(|x| n.starts_with(x))) {
         return Some(true);
     }
-    let has = |l: &str, s: &str| s.len() > 1 && l.match_indices(s).any(|(i, _)| l[..i].ends_with(' ') && l[i + s.len()..].starts_with(' '));
     let hard = st.strip_suffix('h').filter(|s| s.ends_with(['c', 'g']));
     // specchi, doppi, incroci: the i of the stem is the plural ending too
     let whole = lw.ends_with('i').then_some(lw);
-    [Some(st), hard, whole].into_iter().flatten().find_map(|s| if has(WORD_OPEN, s) || has(WORD_OPEN_DEV, s) || has(WORD_OPEN_OWN, s) { Some(true) } else { (has(WORD_CLOSED, s) || has(WORD_CLOSED_DEV, s) || has(WORD_CLOSED_OWN, s)).then_some(false) })
+    [Some(st), hard, whole].into_iter().flatten().find_map(stem_quality)
 }
 
 /// doveri, pareri, not teneri
@@ -2324,6 +2339,25 @@ fn spell(w: &str) -> String {
     // vowel-less tokens (tv, mp) are passed through; foreign letters and symbols are dropped
     w.chars().filter(|c| c.is_ascii_alphabetic()).collect()
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](LOAN, LOAN_DEV, LOAN_OWN),
+    listed(PIANE, PIANE_OWN),
+    listed(SDRUCCIOLE_WORDS, SDRUCCIOLE_WORDS_OWN),
+    endings(SDRUCCIOLE),
+    listed(STEM_PIANE, STEM_PIANE_OWN),
+    endings(STEM_SDR, STEM_SDR_DEV, STEM_SDR_OWN),
+    listed(IA_WORDS, IA_WORDS_DEV),
+    listed(PL3_NOT),
+    listed(PL3_WORDS, PL3_WORDS_OWN),
+    listed(PL3_ARE),
+    endings(PL3_ENDS),
+    endings(SDR_ENDS),
+    listed(OPEN_WORDS, OPEN_WORDS_DEV, OPEN_WORDS_OWN),
+    listed(CLOSED_WORDS, CLOSED_WORDS_DEV, CLOSED_WORDS_OWN),
+    endings(STEM_CLOSED),
+);
 
 #[cfg(test)]
 mod tests {
@@ -2477,6 +2511,18 @@ mod tests {
             ("nessun", "nessˈun"), ("rimane", "rimˈane"), ("rimani", "rimˈanɪ"), ("averla", "avˈerla"), ("messe", "mˈesse"), ("fatiche", "fatˈike"), ("ricerche", "riʧˈerke"), ("occupa", "ˈɔkːʊpa"),
         ] {
             assert_eq!(it.word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn stems_agree_with_their_lists() {
+        let open = [super::WORD_OPEN, super::WORD_OPEN_DEV, super::WORD_OPEN_OWN];
+        let closed = [super::WORD_CLOSED, super::WORD_CLOSED_DEV, super::WORD_CLOSED_OWN];
+        for s in open.iter().chain(&closed).flat_map(|l| l.split(' ')) {
+            for s in [s, s.get(1..).unwrap_or("")].into_iter().filter(|s| s.len() > 1) {
+                let has = |l: &[&str]| l.iter().any(|l| l.contains(&format!(" {s} ")));
+                assert_eq!(super::stem_quality(s), if has(&open) { Some(true) } else { has(&closed).then_some(false) }, "{s}");
+            }
         }
     }
 }

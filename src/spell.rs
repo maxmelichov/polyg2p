@@ -103,7 +103,7 @@ pub fn is_acronym(w: &str) -> bool {
     if w.contains(['\'', '’']) || !w.is_ascii() && w.chars().any(crate::text::is_script_mark) {
         return false;
     }
-    let letters: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let letters: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     let n = letters.len();
     if !(2..=5).contains(&n) || !letters.iter().all(|c| c.is_ascii_uppercase()) {
         return false;
@@ -144,34 +144,36 @@ pub fn heading(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Option<S
         None if matches!(lang, Lang::Tr | Lang::Az) => w.replace('I', "ı").replace('İ', "i").to_lowercase(),
         None => w.to_lowercase(),
     };
-    let mut out = String::new();
+    // everything before `done` is in `out`
+    let (mut out, mut done) = (String::new(), 0);
     let mut from = 0;
-    let part = |c: char| c.is_alphabetic() || crate::text::is_script_mark(c) || matches!(c, '\'' | '’' | '-');
-    let ends = text.char_indices().filter(|&(i, c)| c == '\n' || matches!(c, '.' | '!' | '?') && text[i + 1..].starts_with(char::is_whitespace)).map(|(i, _)| i + 1);
+    let part = |c: char| crate::chars::letter(c) || crate::text::is_script_mark(c) || matches!(c, '\'' | '’' | '-');
+    let ends = text.bytes().enumerate().filter(|&(i, c)| c == b'\n' || matches!(c, b'.' | b'!' | b'?') && text[i + 1..].starts_with(char::is_whitespace)).map(|(i, _)| i + 1);
     for end in ends.chain([text.len()]) {
         let line = &text[from..end];
-        let words = || line.split(|c: char| !part(c)).filter(|w| w.contains(char::is_alphabetic));
+        let words = || line.split(|c: char| !part(c)).filter(|w| w.contains(crate::chars::letter));
         // (capitals between letters of a script without capitals are acronyms: 西德克薩斯中質油（WTI）, 欧州連合（EU）)
         let small = |c: char| c.is_lowercase() || c.is_alphabetic() && !c.is_uppercase() && !matches!(c, '\0'..'\u{58F}' | '\u{A700}'..='\u{A7FF}');
-        if line.contains(|c: char| c.is_ascii_uppercase()) && !line.contains(small) && words().nth(1).is_some() {
-            let mut rest = 0;
+        let capitals = crate::chars::any_byte(line, |b| b.is_ascii_uppercase()) && !crate::chars::any_byte(line, |b| b.is_ascii_lowercase());
+        if capitals && !line.contains(small) && words().nth(1).is_some() {
             for w in words() {
                 let at = w.as_ptr() as usize - line.as_ptr() as usize;
                 // (mt XI TRID?: xi is a word)
                 let word = lang.rule_file().is_some() && crate::numtail::is_word(lang, &line[..at], w, &line[at + w.len()..]);
                 let roman = !word && w.bytes().all(|b| matches!(b, b'I' | b'V' | b'X'));
                 if (is_acronym(w) || lang.base() == Lang::De && crate::de::spelled_acronym(w)) && w.contains(['A', 'E', 'I', 'O', 'U', 'Y']) && !roman && !said_by_letter(w, lang) && fixed(w, lang).is_none() && known(&lower(w)) {
-                    out.push_str(&line[rest..at]);
+                    out.push_str(&text[done..from + at]);
                     out.push_str(&lower(w));
-                    rest = at + w.len();
+                    done = from + at + w.len();
                 }
             }
-            out.push_str(&line[rest..]);
-        } else {
-            out.push_str(line);
         }
         from = end;
     }
+    if done == 0 {
+        return None;
+    }
+    out.push_str(&text[done..]);
     (out != text).then_some(out)
 }
 
@@ -244,6 +246,10 @@ pub(crate) fn fixed(w: &str, lang: Lang) -> Option<&'static str> {
 
 /// Is `w` spelled out in `lang`, or read as `fixed` says?
 pub fn is_spelled(w: &str, lang: Lang) -> bool {
+    // (every one has a capital; most words have none)
+    if w.bytes().all(|b| !b.is_ascii_uppercase()) && (w.is_ascii() || !w.contains(char::is_uppercase)) {
+        return false;
+    }
     // Amt, kommt, neemt: -mt ends words in German and Dutch
     let word = matches!(lang.base(), Lang::De | Lang::Nl) && w.len() > if lang.base() == Lang::Nl { 3 } else { 2 } && w.ends_with("MT") && w[..w.len() - 2].ends_with(['A', 'E', 'I', 'O', 'U']);
     is_acronym(w) && !word || said_by_letter(w, lang) || fixed(w, lang).is_some() || lang == Lang::Az && az::is_spelled(w) || accented_names(lang) && is_accented_acronym(w)
@@ -306,7 +312,7 @@ fn accented_name(c: char, table: &[&str; 26], lang: Lang) -> Option<String> {
 /// carry a syllable) and ŠLA are words in capitals.
 fn is_accented_acronym(w: &str) -> bool {
     use unicode_normalization::UnicodeNormalization;
-    let l: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let l: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if w.is_ascii() || !(2..=5).contains(&l.len()) || !l.iter().all(|&c| c.is_uppercase() && (c as u32) < 0x250) {
         return false;
     }
@@ -341,7 +347,7 @@ const MURMURS: &[&str] = &[
 /// Is `w` (small letters) a sound of the list, with its letters said longer or shorter: pfff, brrrr, psssst, хммм?
 pub fn murmur(w: &str) -> bool {
     let once = |w: &str| {
-        let mut s: Vec<char> = w.chars().collect();
+        let mut s: Vec<char> = crate::chars::vec(&w);
         s.dedup();
         s
     };
@@ -355,11 +361,12 @@ pub fn murmur(w: &str) -> bool {
 
 /// Does the reading of a word have no vowel and no syllabic consonant (`kg`, `t.` of an unknown abbreviation)? Then it is no word.
 pub fn no_vowel(ph: &str) -> bool {
-    !ph.is_empty() && ph.chars().any(char::is_alphabetic) && !ph.chars().any(|c| "aɑɒæɐeəɘɛɜɞiɨɪoɔøœɶuʉʊʌɤɯʏyᵻɚɝãẽĩõũỹɵ\u{0329}\u{030D}".contains(c))
+    // (nearly every word has one of the first six)
+    !crate::chars::any_byte(ph, |b| matches!(b, b'a' | b'e' | b'i' | b'o' | b'u' | b'y')) && ph.chars().any(crate::chars::letter) && !ph.chars().any(|c| "aɑɒæɐeəɘɛɜɞiɨɪoɔøœɶuʉʊʌɤɯʏyᵻɚɝãẽĩõũỹɵ\u{0329}\u{030D}".contains(c))
 }
 
 /// Short forms that people type in small letters and that are no word of these languages: fbi, usb. dna is a word in five of them (Polish and Czech: of the bottom).
-const SMALL: &[&str] = &["abc", "cpu", "dna", "fbi", "gpu", "hbo", "ibm", "kgb", "mba", "nba", "ufc", "url", "usb"];
+const SMALL: [&[u8; 3]; 13] = [b"abc", b"cpu", b"dna", b"fbi", b"gpu", b"hbo", b"ibm", b"kgb", b"mba", b"nba", b"ufc", b"url", b"usb"];
 
 /// Short forms of one language: organisations and papers.
 fn own_small(c: &str) -> &'static [&'static str] {
@@ -371,6 +378,9 @@ fn own_small(c: &str) -> &'static [&'static str] {
 
 /// etc and the Spanish dpto without their full stop, written out.
 fn no_stop(w: &str, c: &str) -> Option<&'static str> {
+    if !matches!(w, "etc" | "dpto") {
+        return None;
+    }
     Some(match (w, c) {
         ("etc", "es") => "etcétera",
         ("etc", "ca") => "etcètera",
@@ -402,10 +412,12 @@ pub fn small_capitals(text: &str, lang: Lang) -> Option<String> {
         while i < b.len() && b[i].is_ascii_lowercase() {
             i += 1;
         }
-        if (1..=5).contains(&(i - start)) {
+        // (three or four letters but for the Roman numerals)
+        let numeral = (1..=5).contains(&(i - start)) && b[start..i].iter().all(|x| matches!(x, b'i' | b'v' | b'x'));
+        if numeral || (3..=4).contains(&(i - start)) {
             let w = &text[start..i];
-            let roman = w.bytes().all(|x| matches!(x, b'i' | b'v' | b'x')) && start > 0 && b[start - 1] == b' ' && century(&text[..start]);
-            let listed = w.len() == 3 && SMALL.contains(&w) && !(w == "dna" && matches!(c, "pl" | "cs" | "sk" | "sl" | "hr")) || own_small(c).contains(&w);
+            let roman = numeral && start > 0 && b[start - 1] == b' ' && century(&text[..start]);
+            let listed = (i - start == 3 && SMALL.iter().any(|s| s[..] == b[start..i])) && !(w == "dna" && matches!(c, "pl" | "cs" | "sk" | "sl" | "hr")) || own_small(c).contains(&w);
             let full = no_stop(w, c).filter(|_| b.get(i) != Some(&b'.') || w == "dpto");
             if roman || listed || full.is_some() {
                 let before = start > 0 && (part(b.get(start - 1)) || b[start - 1] == b'.');
@@ -434,7 +446,7 @@ pub fn small_capitals(text: &str, lang: Lang) -> Option<String> {
 /// letters (`бэ дэ`), which are words to read (the flag). `None` for a murmur (hm, pst) and for words with an apostrophe.
 pub fn letter_names(w: &str, lang: Lang) -> Option<(String, bool)> {
     let lw = w.to_lowercase();
-    if w.chars().count() > 8 || !w.chars().all(char::is_alphabetic) || murmur(&lw) {
+    if w.chars().count() > 8 || !w.chars().all(crate::chars::letter) || murmur(&lw) {
         return None;
     }
     if digraph(&lw, lang) {
@@ -529,7 +541,7 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
     // ŽSR, SŽ, ŁKS: the names of the letters with a mark
     let marked: Vec<String>;
     let letters: Vec<&str> = if !w.is_ascii() && accented_names(lang) {
-        marked = w.chars().filter(|c| c.is_alphabetic()).filter_map(|c| accented_name(c, table, lang)).collect();
+        marked = w.chars().filter(|c| crate::chars::letter(*c)).filter_map(|c| accented_name(c, table, lang)).collect();
         marked.iter().map(String::as_str).collect()
     } else {
         letters
@@ -554,7 +566,7 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
 /// acronym: 2-5 letters with no vowel at all, or one of the short explicit list (США, ЕС). Vowelled acronyms read as words stay words.
 pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     let uk = lang == Lang::Uk;
-    let letters: Vec<char> = w.chars().collect();
+    let letters: Vec<char> = crate::chars::vec(&w);
     let n = letters.len();
     if !(2..=5).contains(&n) {
         return None;
@@ -746,7 +758,7 @@ pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> std::borrow::Cow<'_, s
 /// [`spell_cyrillic_acronyms`] for Russian; `is_word` tells a word of the language, in small letters, from an acronym.
 pub(crate) fn spell_russian_acronyms<'a>(text: &'a str, is_word: &dyn Fn(&str) -> bool) -> std::borrow::Cow<'a, str> {
     spell_acronyms(text, Lang::Ru, &|w, shouted| {
-        let l: Vec<char> = w.chars().collect();
+        let l: Vec<char> = crate::chars::vec(&w);
         if (2..=5).contains(&l.len()) { russian_acronym(w, &l, shouted, is_word) } else { None }
     })
 }
@@ -760,17 +772,17 @@ fn spell_acronyms<'a>(text: &'a str, lang: Lang, read: &dyn Fn(&str, bool) -> Op
     }
     // (ru: a line of one or two words is no shouting: ОВД, ОМВД РОССИИ)
     let shouted = !text.chars().any(|c| c.is_lowercase()) && (lang != Lang::Ru || text.split_whitespace().nth(2).is_some());
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() * 2);
     let mut i = 0;
     while i < chars.len() {
-        if !chars[i].is_alphabetic() {
+        if !crate::chars::letter(chars[i]) {
             out.push(chars[i]);
             i += 1;
             continue;
         }
         let st = i;
-        while i < chars.len() && chars[i].is_alphabetic() {
+        while i < chars.len() && crate::chars::letter(chars[i]) {
             i += 1;
         }
         let w: String = chars[st..i].iter().collect();

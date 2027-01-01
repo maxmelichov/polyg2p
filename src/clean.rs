@@ -103,7 +103,7 @@ fn one_alphabet(text: &str, lang: Lang) -> Option<String> {
     let latin = |b: u8| b.is_ascii_alphabetic() || b == 0xC3;
     let cyrillic = |b: u8| matches!(b, 0xD0..=0xD3);
     let b = text.as_bytes();
-    if !(0..b.len()).any(|i| cyrillic(b[i]) && (i > 0 && b[i - 1].is_ascii_alphabetic() || i > 1 && matches!(b[i - 2], 0xC3 | 0xCC) || b.get(i + 2).is_some_and(|&n| latin(n)))) {
+    if !crate::chars::any_byte(text, cyrillic) || !crate::chars::any_byte(text, |b| latin(b) || b == 0xCC) || !(0..b.len()).any(|i| cyrillic(b[i]) && (i > 0 && b[i - 1].is_ascii_alphabetic() || i > 1 && matches!(b[i - 2], 0xC3 | 0xCC) || b.get(i + 2).is_some_and(|&n| latin(n)))) {
         return None;
     }
     let own = crate::own_scripts(lang)[0] == 1;
@@ -126,8 +126,8 @@ fn one_alphabet(text: &str, lang: Lang) -> Option<String> {
     };
     let mut out = String::with_capacity(text.len() + 8);
     let mut changed = false;
-    for w in text.split_inclusive(|c: char| !c.is_alphabetic() && !is_script_mark(c) && !crate::text::is_mark(c)) {
-        let of = |id: u8| w.chars().filter(|&c| c.is_alphabetic() && crate::script_id(c) == id).count();
+    for w in text.split_inclusive(|c: char| !crate::chars::letter(c) && !is_script_mark(c) && !crate::text::is_mark(c)) {
+        let of = |id: u8| w.chars().filter(|&c| crate::chars::letter(c) && crate::script_id(c) == id).count();
         let new = if of(0) > 0 && of(1) > 0 {
             let (cyr, lat) = (|| to(w, LATIN, CYRILLIC, 0), || to(w, CYRILLIC, LATIN, 1));
             if own { cyr() } else { lat().or_else(|| cyr().filter(|_| of(1) > of(0))) }
@@ -245,7 +245,7 @@ fn tags(text: &str) -> Option<String> {
     };
     while let Some(i) = rest.find('<') {
         out.push_str(&rest[..i]);
-        let between = out.ends_with(char::is_alphanumeric) && out.len() > 1;
+        let between = out.ends_with(crate::chars::letter_or_number) && out.len() > 1;
         rest = &rest[i..];
         let at = text.len() - rest.len();
         if rest.starts_with("<!--") && last("-->".into()) > at && let Some(e) = rest[4..].find("-->") {
@@ -392,7 +392,7 @@ fn compatible(text: &str, lang: Lang) -> Option<String> {
     }
     let han = matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja);
     let rules = lang.rule_file().map(|e| e.rules());
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let at = |i: usize| c.get(i).copied().unwrap_or('\0');
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
@@ -534,7 +534,7 @@ fn brackets(text: &str, lang: Lang) -> Option<String> {
     if !text.contains('[') {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let letter = |i: usize| c.get(i).is_some_and(|x| x.is_alphabetic() || is_script_mark(*x));
     let small = |i: usize| c.get(i).is_some_and(|x| x.is_lowercase());
     // the scripts without spaces have no words to join
@@ -610,7 +610,7 @@ fn apostrophes(text: &str, lang: Lang) -> Option<String> {
     if lang.rule_file().is_some() || matches!(lang, Lang::Uz | Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja) || !text.contains(sign) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let letter = |k: usize| c.get(k).is_some_and(|x| x.is_alphabetic() || is_script_mark(*x));
     let clitic = |i: usize| {
         let n = (i + 1..c.len()).take(4).take_while(|&k| letter(k)).count();
@@ -626,7 +626,7 @@ fn gender_forms(text: &str) -> Option<String> {
     if !text.contains([':', '*', '_', '/']) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -675,7 +675,7 @@ fn minus(text: &str, lang: Lang) -> Option<String> {
     let own = minus_sign(lang);
     let word = own.or_else(|| crate::text::minus_word(lang))?;
     let han = matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja);
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Cursor(&c);
     // nothing but a space, a bracket or a quote before it, and no number (`10 -5 %` is a range)
     let free = |i: usize| {

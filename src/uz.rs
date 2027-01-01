@@ -247,7 +247,7 @@ mod tests {
 /// edge of a word they stay quotes.
 pub fn prenormalize(text: &str) -> String {
     let text = if text.chars().any(|c| matches!(c as u32, 0x0400..=0x04FF)) { cyrillic_to_latin(text) } else { text.to_string() };
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     cs.iter()
         .enumerate()
         .map(|(i, &c)| {
@@ -262,7 +262,7 @@ pub fn prenormalize(text: &str) -> String {
 /// belgisi `ʼ`, `ь` dropped, `э` `e`, and `е` `ye` at the start of a word and after a vowel or a sign (`ер` `yer`,
 /// `поезд` `poyezd`), else `e` (`келди` `keldi`). An upper-case letter gives upper-case Latin letters.
 pub fn cyrillic_to_latin(text: &str) -> String {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 8);
     for (i, &c) in cs.iter().enumerate() {
         let lc = c.to_lowercase().next().unwrap_or(c);

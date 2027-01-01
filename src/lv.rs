@@ -314,7 +314,7 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }

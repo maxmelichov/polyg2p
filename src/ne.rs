@@ -158,7 +158,7 @@ fn vowel_of(c: char) -> &'static str {
 /// ड ढ are flaps after a vowel (पहाड pəhaɽ, गाडी ɡaɽi, पढ्नु pʌɽʰnu), stops at the start of a word, after a consonant and doubled (अड्डा). Acharya
 /// 1991 and Khatiwada 2009, cited in "Nepali phonology", en.wikipedia.org.
 fn flaps(s: &str) -> String {
-    let cs: Vec<char> = s.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in cs.iter().enumerate() {
         let v = i > 0 && (cs[i - 1] == '\u{0303}' || lettag::is_vowel(cs[i - 1]));
@@ -177,7 +177,7 @@ fn read_stem(lw: &str) -> String {
     }
     let ph = if w.chars().count() < 2 { None } else { tagger().read(&w) };
     let Some(ph) = ph else { return rules(lw) };
-    let cs: Vec<char> = w.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&w);
     // the tilde as a character of its own: a nasal vowel is a vowel for the stress (पाँच pˈãʦ)
     let mut ph: Vec<String> = ph.iter().map(|p| p.nfd().collect()).collect();
     repair(&cs, &mut ph);

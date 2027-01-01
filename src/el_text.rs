@@ -210,7 +210,7 @@ fn is_num_char(c: char) -> bool {
 fn prev_words(cs: &[char], i: usize, n: usize) -> Vec<String> {
     // only the text just before `i` matters; a bounded window keeps long lines linear
     let s: String = cs[i.saturating_sub(64 * n.max(1))..i].iter().collect();
-    let mut ws: Vec<String> = s.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).map(bare).collect();
+    let mut ws: Vec<String> = s.split(|c: char| !crate::chars::letter(c)).filter(|w| !w.is_empty()).map(bare).collect();
     let k = ws.len().saturating_sub(n);
     ws.drain(..k);
     ws
@@ -271,7 +271,7 @@ fn match_at(cs: &[char], i: usize, pat: &str) -> Option<usize> {
     if c != first && c.to_lowercase().next() != Some(first) {
         return None;
     }
-    let p: Vec<char> = pat.chars().collect();
+    let p: Vec<char> = crate::chars::vec(&pat);
     // Δηλ., Σελ., Λεωφ. may be capitalized anywhere; Π.χ., Βλ. only where a sentence starts; a capital Κ. or Μ. Χ. is
     // an initial, not κύριος / μετά Χριστόν
     let letters = p.iter().filter(|c| c.is_alphabetic()).count();
@@ -408,7 +408,7 @@ fn acronym_at(cs: &[char], i: usize) -> Option<(String, usize)> {
 }
 
 fn match_lit(cs: &[char], i: usize, lit: &str) -> Option<usize> {
-    let p: Vec<char> = lit.chars().collect();
+    let p: Vec<char> = crate::chars::vec(&lit);
     if cs.len() < i + p.len() || cs[i..i + p.len()] != p[..] {
         return None;
     }
@@ -491,7 +491,7 @@ fn letter_ordinals(text: &str) -> Option<String> {
     let mut prev = String::new();
     while i < c.len() {
         // (the numeral sign ʹ is a letter in Unicode; a word ends before it)
-        if !c[i].is_alphabetic() || c[i] == 'ʹ' {
+        if !crate::chars::letter(c[i]) || c[i] == 'ʹ' {
             if !c[i].is_whitespace() {
                 prev.clear();
             }
@@ -499,7 +499,7 @@ fn letter_ordinals(text: &str) -> Option<String> {
             i += 1;
             continue;
         }
-        let e = (i..c.len()).find(|&k| !c[k].is_alphabetic() || c[k] == 'ʹ').unwrap_or(c.len());
+        let e = (i..c.len()).find(|&k| !crate::chars::letter(c[k]) || c[k] == 'ʹ').unwrap_or(c.len());
         let w: String = c[i..e].iter().collect();
         let sign = c.get(e).is_some_and(|x| matches!(x, 'ʹ' | '΄')) && !c.get(e + 1).is_some_and(|x| x.is_alphanumeric());
         // (letter_number leaves one letter alone)
@@ -539,10 +539,10 @@ fn letter_ordinals(text: &str) -> Option<String> {
 /// After the feminine article (στις, τις, στη, την) 1, 3 and 4 are feminine whatever is counted, hours or days: στις 14:30, τις 4 Ιουλίου, μετά τις 3.
 /// So are they after ώρα (ώρα 3:00), where the `η ώρα` of the full hour (data/signs/el.tsv) is not said again. In `στις 3 και 4 Ιουλίου` the article goes for both numbers.
 fn feminine_after_article(text: &str) -> Option<String> {
-    if !text.bytes().any(|b| b.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let run = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_ascii_digit()).count();
     let word = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect::<String>();
     // a whole number below 100, in the feminine; `None` where it is part of a longer one or has a sign

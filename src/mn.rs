@@ -48,7 +48,7 @@ pub fn loan_shape(w: &str) -> bool {
     let has = |set: &str| w.chars().any(|c| set.contains(c));
     // no word of Mongolian begins with р or with two consonants (радио is said араажав; руу is a particle, Лхагва has one sound), and
     // е follows a consonant in loans only
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let cons = |k: usize| c.get(k).is_some_and(|c| c.is_alphabetic() && !is_vowel(*c) && !matches!(c, 'ь' | 'ъ' | 'й'));
     let start = c.len() > 3 && !w.contains('-') && (c[0] == 'р' || c[0] == 'в' && w != "ваар" || cons(0) && cons(1) && !w.starts_with("лх") && c.iter().any(|c| is_vowel(*c)));
     let e = (1..c.len()).any(|k| c[k] == 'е' && cons(k - 1));
@@ -353,7 +353,7 @@ pub fn with_ending(n: u128, ending: &str) -> Option<String> {
     }
     let mut v = cardinal(n);
     let mut last: Vec<char> = v.pop()?.chars().collect();
-    let e: Vec<char> = ending.chars().collect();
+    let e: Vec<char> = crate::chars::vec(&ending);
     let mut from = 0;
     if is_vowel(e[0]) {
         let k = last.len();

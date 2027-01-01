@@ -421,9 +421,9 @@ pub fn word(lw: &str) -> String {
     if let Some(a) = lw.strip_suffix('s').unwrap_or(lw).strip_suffix("seconde").filter(|a| a.chars().count() > 3 && a.ends_with(['a', 'i', 'o'])) {
         return word(a).replace('ˈ', "") + "səɡˈɔ̃d";
     }
-    let w: String = lw.chars().filter(|c| c.is_alphabetic() || *c == '\'' || *c == '-' || *c == '’').map(|c| if c == '’' { '\'' } else { c }).collect();
+    let w: String = lw.chars().filter(|c| crate::chars::letter(*c) || *c == '\'' || *c == '-' || *c == '’').map(|c| if c == '’' { '\'' } else { c }).collect();
     let w = w.trim_matches(|c| c == '\'' || c == '-').to_string();
-    if !w.chars().any(|c| c.is_alphabetic()) {
+    if !w.chars().any(|c| crate::chars::letter(c)) {
         return String::new();
     }
     if let Some(p) = irregular(&w) {
@@ -457,7 +457,7 @@ fn apply_stress(p: &str, st: Stress) -> String {
         Stress::Secondary => "ˌ",
         Stress::None => return p.to_string(),
     };
-    let chars: Vec<char> = p.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&p);
     let mut last = None;
     for (i, &c) in chars.iter().enumerate() {
         let nucleus = match c {
@@ -973,7 +973,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
     if VERBS.contains(&w) || VERB_ENT_DEV.contains(&w) {
         return true;
     }
-    let sc: Vec<char> = stem.chars().collect();
+    let sc: Vec<char> = crate::chars::vec(&stem);
     let k = sc.len();
     if k == 0 {
         return false;
@@ -1037,7 +1037,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
 /// The core letter scan.
 fn rules(w: &str) -> Vec<Seg> {
     let rw = rewrite(w);
-    let c: Vec<char> = rw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&rw);
     let n = c.len();
     let tail = silent_tail(&c);
     let m = n - tail; // pronounced region

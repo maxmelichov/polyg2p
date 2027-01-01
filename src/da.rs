@@ -107,7 +107,7 @@ fn inflected(c: &[char]) -> Option<String> {
     let w: String = c.iter().collect();
     for (end, ph) in ENDS {
         let Some(stem) = w.strip_suffix(end) else { continue };
-        let sc: Vec<char> = stem.chars().collect();
+        let sc: Vec<char> = crate::chars::vec(&stem);
         if sc.len() < 3 {
             continue;
         }
@@ -665,7 +665,7 @@ fn pairs(w: &str, a: char, b: &str) -> usize {
 /// /eː/ is `ɛː` (grene, tre), /ɛː/ before ð is `aː` (græde), /ø/ is `œ` (rød), and `ʌ` spelled ø, which NST has no letter for, is `ɶ` (grøn, drøv).
 /// Before the r-vowel a short /ɛ/ is `æ` (værk, stjerne, jordbær), a long one stays `ɛ` (vejr, kær, kærlig), and /œ/ is `ɶ` (gør, gøre). `tj` is `tɕ` (tjene).
 fn near_r(w: &str, p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let r_o = w.contains("ro") || w.contains("rå");
     // rø before j and g is the ʌ of tøj and røg
     let r_oe = !r_o && w.contains("rø") && !w.contains("røj") && !w.contains("røg");
@@ -717,7 +717,7 @@ fn near_r(w: &str, p: &str) -> String {
 /// Unstressed `ɐ` is the reading of -er (søster); NST's one symbol for it also stands for the o of kontakt, frokost, båndoptager, orlov, royal, written `ʌ`
 /// here. A difference of symbols more than of sound: Basbøll 2005 calls the two usually merged, Grønnum 2005 writes them alike in narrow notation. An `ɐ` is that o when its consonant follows an o or å in the spelling and no r.
 fn full_o(w: &str, p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let mut out = String::with_capacity(p.len());
     for (i, &ch) in c.iter().enumerate() {
         let spelled = |set: &[&str]| set.iter().any(|x| pairs(w, 'o', x) + pairs(w, 'å', x) > 0) && !set.iter().any(|x| pairs(w, 'r', x) > 0 || w.contains(&format!("re{x}")));
@@ -743,7 +743,7 @@ fn full_o(w: &str, p: &str) -> String {
 /// Soft g after a long front vowel is `j` (kage `kˈaːjə`, læge, sag `sˈaːˀj`), which NST leaves out: "/j/ is elided after /iː yː/, and possibly also after
 /// /eː øː/, and less commonly after /ɛː aː/" (Grønnum 2005: 296, in Wikipedia "Danish phonology"). dag, dage and the names of the days keep the short form.
 fn soft_g(w: &str, p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let mut out = p.to_string();
     let day = w.contains("dage") && !w.contains("opdage");
     for (letter, sounds) in [('a', "a"), ('æ', "ɛ"), ('e', "eɛ")] {
@@ -862,7 +862,7 @@ pub(crate) fn by_letters(w: &str) -> String {
 
 /// The reading of one lower-case word in NST's notation: the lexicon, a listed word + s, the model, the letter rules.
 fn full(w: &str) -> String {
-    let c: Vec<char> = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
@@ -1030,18 +1030,21 @@ const WEAK: &[&str] = &[
 
 /// The weak forms are short and have no stød (har hɑ, på pɔ).
 pub fn join(outs: &mut [Out]) {
-    crate::unstress(outs, WEAK, false);
+    crate::unstress(outs, |w| crate::memo::listed!(w, WEAK), false);
     // `at` before an infinitive is ʌ, as og (at være, at gå); the conjunction is a
     const SHORT: &[&str] = &["gå", "stå", "få", "se", "ske", "dø", "bo", "tro", "sy", "le", "te", "slå", "nå", "forstå", "opnå", "foregå", "undgå", "bestå", "opstå", "gro", "spå", "flå", "ty", "fly", "si"];
     const NO_VERB: &[&str] = &["alle", "ikke", "denne", "disse", "mange", "nogle", "både", "hele", "deres", "første", "sidste", "samme", "andre", "enkelte", "egne", "kvinde", "mine", "dine", "sine", "vore", "hende", "måske"];
     for k in 1..outs.len() {
+        if outs[k - 1].src != "at" || outs[k - 1].pause_after {
+            continue;
+        }
         let v = outs[k].src.to_lowercase();
         let verb = SHORT.contains(&v.as_str()) || v.chars().count() > 3 && v.ends_with('e') && !v.ends_with("ede") && !NO_VERB.contains(&v.as_str());
-        if outs[k - 1].src == "at" && verb && !outs[k - 1].pause_after {
+        if verb {
             outs[k - 1].ph = "ʌ".into();
         }
     }
-    for o in outs.iter_mut().filter(|o| !o.ph.contains('ˈ') && o.ph != "ʌ" && WEAK.contains(&o.src.as_str())) {
+    for o in outs.iter_mut().filter(|o| !o.ph.contains('ˈ') && o.ph != "ʌ" && crate::memo::listed!(&o.src, WEAK)) {
         o.ph = match o.src.as_str() {
             "at" => "a".into(),
             "jeg" => "jɑ".into(),
@@ -1123,6 +1126,11 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    listed(WEAK),
+);
 
 #[cfg(test)]
 mod tests {

@@ -34,7 +34,7 @@ pub fn word(w: &str) -> String {
         let full = ABBREV.iter().find(|(k, _)| *k == w).map_or("", |(_, v)| v);
         return full.split(' ').map(word).collect::<Vec<_>>().join(" ");
     }
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     let cs: Vec<char> = w.chars().map(|c| if matches!(c, '’' | 'ʼ' | '`' | '‘') { '\'' } else { c }).collect();

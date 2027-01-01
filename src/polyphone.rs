@@ -139,7 +139,7 @@ impl Polyphone {
     /// Readings of every known character of `text`, in text order. Texts longer than the
     /// model window are read in windows centred on each target.
     pub fn readings(&self, text: &str) -> Vec<Reading> {
-        let chars: Vec<char> = text.chars().collect();
+        let chars: Vec<char> = crate::chars::vec(&text);
         let n = chars.len();
         let targets: Vec<usize> = (0..n).filter(|&i| self.cands.contains_key(&chars[i])).collect();
         if targets.is_empty() {

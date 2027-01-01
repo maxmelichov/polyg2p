@@ -484,12 +484,12 @@ pub fn word(lw: &str) -> String {
 /// standard subtractive form (`MMXXIII`, `XIV`; not `DIXI`, `VIX`) is a number and is replaced by its digits for
 /// the number reader. A single letter is left alone: it is an abbreviated first name (`M.` Marcus, `C.` Gaius).
 pub fn roman_numerals(text: &str) -> Option<String> {
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M');
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < chars.len() {
-        let free_before = i == 0 || !chars[i - 1].is_alphanumeric();
+        let free_before = i == 0 || !crate::chars::letter_or_number(chars[i - 1]);
         if !(free_before && roman(chars[i])) {
             out.push(chars[i]);
             i += 1;

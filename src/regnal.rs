@@ -170,22 +170,22 @@ fn before_war(lang: Lang, w: &str, n: u64) -> Option<String> {
 /// inflect); `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let dotted = matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Hu);
-    if !(dotted || matches!(lang, Lang::Bg | Lang::Mk | Lang::Uk | Lang::Be | Lang::Pl | Lang::Ru | Lang::Sv | Lang::Tr | Lang::Nl)) || !text.contains(['I', 'V', 'X', 'І', 'Х']) {
+    if !(dotted || matches!(lang, Lang::Bg | Lang::Mk | Lang::Uk | Lang::Be | Lang::Pl | Lang::Ru | Lang::Sv | Lang::Tr | Lang::Nl)) || !crate::chars::any_byte(text, |b| matches!(b, b'I' | b'V' | b'X' | 0xD0)) || !text.contains(['I', 'V', 'X', 'І', 'Х']) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     // the word before, whether one space separates it, and whether it opens a sentence
     let (mut prev, mut prev_end, mut prev_first) = (String::new(), usize::MAX, true);
     while i < c.len() {
-        if !c[i].is_alphabetic() {
+        if !crate::chars::letter(c[i]) {
             out.push(c[i]);
             i += 1;
             continue;
         }
         let mut e = i;
-        while e < c.len() && (c[e].is_alphabetic() || c[e] == '\u{301}') {
+        while e < c.len() && (crate::chars::letter(c[e]) || c[e] == '\u{301}') {
             e += 1;
         }
         let w: String = c[i..e].iter().collect();
@@ -204,7 +204,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             let dot = c.get(e) == Some(&'.');
             // the next word, one space on
             let s = e + 1 + usize::from(dot);
-            let k = (s..c.len()).find(|&k| !c[k].is_alphabetic()).unwrap_or(c.len());
+            let k = (s..c.len()).find(|&k| !crate::chars::letter(c[k])).unwrap_or(c.len());
             let next: String = if matches!(c.get(s - 1), Some(' ' | '\u{a0}')) { c.get(s..k).unwrap_or(&[]).iter().collect() } else { String::new() };
             let lower = next.starts_with(char::is_lowercase);
             let letter = e - i == 1;

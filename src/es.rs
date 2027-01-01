@@ -87,7 +87,7 @@ fn with_accent(v: char) -> &'static str {
 /// one consonant, or with a stop or f and a liquid, so s + consonant takes an e (escáner). es.wikipedia "Porsche", "Kitsch": German sch is ʃ, tsch ʧ. A word in -ing is English: h is j, j is y, ee and ea are i, oo is
 /// u, and the stress stays before the ending, as in the adapted forms (mitin, párquin).
 fn unadapted(w: &str) -> Option<String> {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
     let once = |x: char| matches!(x, 'b' | 'd' | 'f' | 'g' | 'k' | 'p' | 's' | 't');
     // the h of deshacer, trashumante begins the second part
@@ -193,7 +193,7 @@ pub fn latin_american(ph: &str) -> String {
 /// Phonemize one lower-case word (no context). Initial b/d/g are written as stops;
 /// the sentence pass softens them after vowels.
 pub fn word(w: &str) -> String {
-    let lw: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
+    let lw: String = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
     if lw.is_empty() {
         return String::new();
     }
@@ -273,7 +273,7 @@ enum Stress {
 }
 
 fn word_inner(lw: &str, stress: Stress) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let n = c.len();
     let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { c[i as usize] } };
     let mut segs: Vec<Seg> = Vec::with_capacity(n + 2);

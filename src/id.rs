@@ -83,7 +83,7 @@ const GLOTTAL: &[&str] = &["gak", "nggak", "enggak", "tidak", "tak", "kayak", "b
 /// Text pass for Indonesian and (`ms`) Malay: money with its unit after the amount, dates, times, ranges, fractions, phone
 /// numbers, degrees, titles, Roman numerals and `buku2`.
 pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) {
         return None;
     }
@@ -417,7 +417,7 @@ pub(crate) fn word_with(w: &str, own: Stems) -> String {
         }
     }
     // hyphenated compounds and reduplications: each part on its own
-    if w.contains('-') && w.chars().any(|c| c.is_alphabetic()) {
+    if w.contains('-') && w.chars().any(|c| crate::chars::letter(c)) {
         let parts: Vec<String> = w.split('-').map(|p| word_with(p, own)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }

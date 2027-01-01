@@ -146,7 +146,7 @@ fn tagger() -> &'static LetTag {
 /// for the ZWJ of `র‍্য`, chandrabindu taken out. The second value marks the letters a chandrabindu followed.
 fn letters(w: &str) -> (Vec<char>, Vec<bool>) {
     let (mut out, mut nasal): (Vec<char>, Vec<bool>) = (Vec::new(), Vec::new());
-    let cs: Vec<char> = w.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&w);
     let mut i = 0;
     while i < cs.len() {
         let c = match cs[i] {

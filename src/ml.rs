@@ -231,7 +231,7 @@ pub fn word(lw: &str) -> String {
 
 /// ര is a tap before a vowel and before യ (കാര്യം kaːɾjɐm), else, as ർ, the trill of റ (അവർ ɐʋɐr). ല after a stop or ഫ is ɭ (ക്ലാസ് kɭaːs).
 fn clusters(s: &str) -> String {
-    let cs: Vec<char> = s.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in cs.iter().enumerate() {
         out.push(match c {

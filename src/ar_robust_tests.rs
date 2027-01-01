@@ -258,7 +258,7 @@ fn repair_marks_table() {
 #[test]
 fn no_construct_table() {
     for (text, want) in [("كتيرة اوي", true), ("كتيرة دلوقتي", true), ("ثلاثة كتب", true), ("وثلاثة كتب", true), ("شنوة أحوالك", true), ("حاجة ديال الناس", true), ("مدرسة في البلد", true), ("مدرسة البنات", false), ("ريحة التراب", false), ("لغاية ما", false)] {
-        let plain: Vec<char> = text.chars().collect();
+        let plain: Vec<char> = crate::chars::vec(&text);
         let p = plain.iter().position(|&c| c == 'ة').unwrap();
         assert_eq!(no_construct(&plain, p), want, "{text}");
     }

@@ -17,6 +17,8 @@
 //!
 //! The first members, stems and exceptions in the dev-only block, and the rules with no page named beside them, rest on development words.
 
+use crate::memo::{beginnings, paired};
+use std::sync::OnceLock;
 use crate::Out;
 use crate::pt::{Seg, analyse, base, drop_adjacent_secondary, is_open, is_v, norm_char};
 
@@ -43,7 +45,7 @@ const FIXED: &[(&str, &str)] = &[
 ];
 
 pub(crate) fn is_fixed(w: &str) -> bool {
-    FIXED.iter().any(|(x, _)| *x == w)
+    fixed(w).is_some()
 }
 
 /// Unstressed vowels that keep their quality because two vowels or a lost
@@ -118,7 +120,7 @@ const LOST_C_DEV: &[&str] = &[
 
 /// Phonemize one lower-case word (hyphen/apostrophe parts one by one).
 pub fn word(lw: &str) -> String {
-    let parts: Vec<&str> = lw.split(['-', '\'', '’']).filter(|p| p.chars().any(char::is_alphabetic)).collect();
+    let parts: Vec<&str> = lw.split(['-', '\'', '’']).filter(|p| p.chars().any(crate::chars::letter)).collect();
     let mut out = String::new();
     for (k, p) in parts.iter().enumerate() {
         let elided = p.chars().count() == 1 && k + 1 < parts.len() && !p.chars().any(is_v) && lw.contains(['\'', '’']);
@@ -146,9 +148,13 @@ fn link(prev: &mut String, next: &str) {
     prev.push(rep);
 }
 
+fn fixed(w: &str) -> Option<&'static str> {
+    paired!(w, &'static str, FIXED)
+}
+
 fn word_one(w: &str) -> String {
-    let raw: String = w.to_lowercase().chars().filter(|c| c.is_alphabetic()).collect();
-    if let Some((_, p)) = FIXED.iter().find(|(k, _)| *k == raw) {
+    let raw: String = w.to_lowercase().chars().filter(|c| crate::chars::letter(*c)).collect();
+    if let Some(p) = fixed(&raw) {
         return p.to_string();
     }
     let lw: String = raw.chars().map(norm_char).collect();
@@ -177,11 +183,11 @@ fn word_one(w: &str) -> String {
 }
 
 fn full(lw: &str) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let n = lw.len();
     let (mut segs, pidx) = analyse(lw, &c, true);
     let Some(pidx) = pidx else {
-        return segs.iter().map(|s| s.ph.as_str()).collect();
+        return segs.iter().map(|s| &*s.ph).collect();
     };
     let nk: Vec<usize> = segs.iter().enumerate().filter(|(_, s)| s.nucleus).map(|(i, _)| i).collect();
     let primary = nk.iter().position(|&x| x == pidx).unwrap_or(0);
@@ -192,14 +198,14 @@ fn full(lw: &str) -> String {
             continue;
         }
         let next = segs.get(k + 1);
-        let coda = next.is_none_or(|x| !x.nucleus && !matches!(x.ph.as_str(), "j" | "w"));
+        let coda = next.is_none_or(|x| !x.nucleus && !matches!(&*x.ph, "j" | "w"));
         let after_k = k > 0 && segs[k - 1].ph == "k" && next.is_none();
-        let rep = match segs[k].ph.as_str() {
+        let rep = match &*segs[k].ph {
             "x" => "ʁ",
             "ɾə" | "r" => "ɾ",
             "lj" => "ʎ",
             // the first half of ʃs (nascer) and ʃ itself stay
-            "s" | "z" if coda && !after_k => match next.map(|x| x.ph.as_str()) {
+            "s" | "z" if coda && !after_k => match next.map(|x| &*x.ph) {
                 Some("z") => "",
                 Some("b" | "d" | "ɡ" | "v" | "m" | "n" | "l" | "x" | "r" | "ɾ" | "ʁ" | "ʒ" | "lj" | "ɲ") => "ʒ",
                 // one of two (pizza), ʃs is written by the analysis
@@ -213,7 +219,7 @@ fn full(lw: &str) -> String {
     // doubled letters are one sound (pizza, Rousseff)
     for k in 1..segs.len() {
         if !segs[k].nucleus && !segs[k - 1].nucleus && segs[k].ph == segs[k - 1].ph {
-            segs[k - 1].ph.clear();
+            segs[k - 1].ph = "".into();
         }
     }
     // ---- vowels ----
@@ -290,26 +296,25 @@ fn full(lw: &str) -> String {
             };
             format!("{v}{}", vowel_glide(s))
         };
-        segs[ix].ph = ph;
+        segs[ix].ph = ph.into();
     }
     // -ie at the end is one i: série, superfície
     if let [.., g, e] = &mut segs[..] {
         if g.ph == "j" && e.ph == "ɨ" {
-            g.ph.clear();
+            g.ph = "".into();
             e.ph = "i".into();
         }
     }
     // -logia, -grafia, -nomia, -grama have reduced vowels before them (futuɡɾɐfˈiɐ)
-    let combining = COMBINING
-        .iter().chain(COMBINING_DEV)
+    let combining = beginnings!(lw, COMBINING, COMBINING_DEV)
         .filter(|p| {
-            lw.strip_prefix(**p).is_some_and(|rest| {
+            lw.strip_prefix(*p).is_some_and(|rest| {
                 n > p.len() + 2
                     && !["log", "lóg", "graf", "gráf", "gram", "nom", "nóm", "r"].iter().any(|x| rest.starts_with(x))
-                    && !(**p == "tele" && ["fo", "fó", "fé", "vis", "gr"].iter().any(|x| rest.starts_with(x)))
-                    && !(**p == "retro" && rest.starts_with("ce")) && !(**p == "petro" && rest.starts_with('l')) && !(**p == "auto" && ["mát", "mat", "móv", "mobil", "mot"].iter().any(|x| rest.starts_with(x)))
-                    && !(**p == "hipo" && ["tec", "tét"].iter().any(|x| rest.starts_with(x))) && !(**p == "euro" && rest.starts_with('p')) && !(**p == "poli" && ["men", "mé", "né", "niz", "tic", "tiq", "tiz", "tól"].iter().any(|x| rest.starts_with(x)))
-                    && !(**p == "poli" && rest.starts_with(['c', 'd', 'r']) || **p == "super" && rest.starts_with(['a', 'i', 'f', 'l', 'á']))
+                    && !(*p == "tele" && ["fo", "fó", "fé", "vis", "gr"].iter().any(|x| rest.starts_with(x)))
+                    && !(*p == "retro" && rest.starts_with("ce")) && !(*p == "petro" && rest.starts_with('l')) && !(*p == "auto" && ["mát", "mat", "móv", "mobil", "mot"].iter().any(|x| rest.starts_with(x)))
+                    && !(*p == "hipo" && ["tec", "tét"].iter().any(|x| rest.starts_with(x))) && !(*p == "euro" && rest.starts_with('p')) && !(*p == "poli" && ["men", "mé", "né", "niz", "tic", "tiq", "tiz", "tól"].iter().any(|x| rest.starts_with(x)))
+                    && !(*p == "poli" && rest.starts_with(['c', 'd', 'r']) || *p == "super" && rest.starts_with(['a', 'i', 'f', 'l', 'á']))
             })
         })
         .map(|p| p.len())
@@ -320,7 +325,7 @@ fn full(lw: &str) -> String {
         if s.glide != '\0' || s.nasal != '\0' || s.acc != 0 {
             continue;
         }
-        let lost_c = matches!(s.v, 'e' | 'a' | 'o') && LOST_C.iter().chain(LOST_C_DEV).any(|x| lost_c_at(&c, s.pos, x));
+        let lost_c = matches!(s.v, 'e' | 'a' | 'o') && lost_c_at(&c, s.pos);
         if s.pos < combining && (s.pos > 0 || s.v != 'e' || lw.starts_with("eco") || lw.starts_with("etno")) || lost_c {
             s.ph = match s.v {
                 'a' if lost_c => "a",
@@ -335,7 +340,7 @@ fn full(lw: &str) -> String {
     }
     // escolinha, festinha: the open vowel of escola, festa stays
     if let Some(b) = crate::pt::diminutive_base(lw) {
-        let bc: Vec<char> = b.chars().collect();
+        let bc: Vec<char> = crate::chars::vec(&b);
         if let (bs, Some(bx)) = analyse(&b, &bc, true) {
             let s = &bs[bx];
             if matches!(s.v, 'e' | 'o') && s.glide == '\0' && s.nasal == '\0' && s.acc != 2 && (s.acc == 1 || is_open(&b, &bc, s.pos)) {
@@ -345,8 +350,9 @@ fn full(lw: &str) -> String {
             }
         }
     }
+    let first = lw.as_bytes().first();
     for (pre, at, ph) in FULL.iter().chain(FULL_DEV) {
-        if lw.starts_with(pre) {
+        if pre.as_bytes().first() == first && lw.starts_with(pre) {
             if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && (segs[ix].glide == '\0' || ph.chars().count() > 1)) {
                 segs[ix].ph = (*ph).into();
             }
@@ -368,9 +374,15 @@ fn full(lw: &str) -> String {
     out
 }
 
-/// Does the stem `pat` stand around letter `pos`, with its capital on that letter?
-fn lost_c_at(c: &[char], pos: usize, pat: &str) -> bool {
-    pat.find(['E', 'A', 'O']).is_some_and(|k| pos >= k && stands_at(c, pos - k, pat.chars().map(|x| x.to_ascii_lowercase())))
+/// Does one of the stems of `LOST_C` stand around letter `pos`, with its capital on that letter?
+fn lost_c_at(c: &[char], pos: usize) -> bool {
+    // the letters of each stem and the place of its capital
+    static STEMS: OnceLock<Vec<(Vec<char>, usize)>> = OnceLock::new();
+    let stems = STEMS.get_or_init(|| {
+        let letters = |x: &str| x.chars().map(|x| x.to_ascii_lowercase()).collect();
+        LOST_C.iter().chain(LOST_C_DEV).filter_map(|x| Some((letters(x), x.find(['E', 'A', 'O'])?))).collect()
+    });
+    stems.iter().any(|(x, k)| x[*k] == c[pos] && pos >= *k && c[pos - k..].starts_with(x))
 }
 
 /// Does `pat` stand in the word at letter `i`?
@@ -459,6 +471,12 @@ pub fn reading(rule: &str, listed: &str) -> String {
         _ => rule.to_string(),
     }
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    paired[&'static str](FIXED),
+    beginnings(COMBINING, COMBINING_DEV),
+);
 
 #[cfg(test)]
 mod tests {

@@ -8,6 +8,7 @@
 //! isiqingatha, theluthi, robo, កន្លះ, ခွဲ (facts, no text copied); weekday names and their short forms: Unicode CLDR
 //! (common/main, Unicode-3.0).
 
+use crate::chars::{any_byte, has_digit};
 use crate::cursor::Cursor;
 use crate::Lang;
 
@@ -603,14 +604,14 @@ fn german_half(noun: &str) -> Option<&'static str> {
 /// The text with these in words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let b = text.as_bytes();
-    let vulgar = b.windows(2).any(|w| w[0] == 0xC2 && (0xBC..=0xBE).contains(&w[1])) || text.contains(['⅓', '⅔']);
-    let signs = b.windows(2).any(|w| w[0].is_ascii_digit() && matches!(w[1], b'/' | b':' | b'-' | b' ' | 0xE2 | b'h') || w[1].is_ascii_digit() && matches!(w[0], b'/' | b':'));
+    let vulgar = any_byte(text, |x| matches!(x, 0xC2 | 0xE2)) && b.windows(2).any(|w| w[0] == 0xC2 && (0xBC..=0xBE).contains(&w[1])) || any_byte(text, |x| x == 0xE2) && text.contains(['⅓', '⅔']);
+    let signs = has_digit(text) && b.windows(2).any(|w| w[0].is_ascii_digit() && matches!(w[1], b'/' | b':' | b'-' | b' ' | 0xE2 | b'h') || w[1].is_ascii_digit() && matches!(w[0], b'/' | b':'));
     // a hyphen or a tilde that may join two weekdays
-    let days = b.iter().any(|x| matches!(x, b'-' | b'~')) || !text.is_ascii() && text.contains(['–', '～', '〜']);
+    let days = any_byte(text, |x| matches!(x, b'-' | b'~')) || any_byte(text, |x| x >= 0xE2) && text.contains(['–', '～', '〜']);
     if !vulgar && !signs && !days {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { c: Cursor(&c), lang: if lang == Lang::ZhTw { lang } else { lang.base() } };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -618,7 +619,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let x = c[i];
         let prev = p.c.back(i);
         let free = !(prev.is_alphanumeric() && !(crate::text::unspaced(prev) || ('가'..='힣').contains(&prev)))
-            && !(matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '_' | '#' | '@' | '€' | '$' | '£' | '+') && i > 1 && (c[i - 2].is_alphanumeric() || matches!(prev, '€' | '$' | '£')));
+            && !(matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '_' | '#' | '@' | '€' | '$' | '£' | '+') && i > 1 && (crate::chars::letter_or_number(c[i - 2]) || matches!(prev, '€' | '$' | '£')));
         let found = if x.is_ascii_digit() || VULGAR.iter().any(|(v, _)| *v == x) {
             // (the tail of a number written with spaces)
             let tail = i > 1 && p.c.sp(i - 1) && c[i - 2].is_ascii_digit() && !(i > 4 && p.year(i - 5, i - 1) && c[i - 5..i - 1].iter().all(char::is_ascii_digit) && !p.c.back(i - 5).is_alphanumeric() && p.fraction(i).is_some());

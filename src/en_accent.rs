@@ -28,6 +28,7 @@
 use std::collections::HashMap;
 use std::sync::OnceLock;
 
+use crate::memo::Seed;
 use crate::en::English;
 use crate::Out;
 
@@ -59,18 +60,18 @@ impl Accent {
     }
 }
 
-fn table(s: &'static str) -> HashMap<&'static str, &'static str> {
+fn table(s: &'static str) -> HashMap<&'static str, &'static str, Seed> {
     s.lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).collect()
 }
 
-fn gb_lex() -> &'static HashMap<&'static str, &'static str> {
-    static T: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+fn gb_lex() -> &'static HashMap<&'static str, &'static str, Seed> {
+    static T: OnceLock<HashMap<&'static str, &'static str, Seed>> = OnceLock::new();
     T.get_or_init(|| table(GB_LEX_TSV))
 }
 
 /// American function-word form -> (weak British form, strong British form).
-fn gb_func() -> &'static HashMap<&'static str, (&'static str, &'static str)> {
-    static T: OnceLock<HashMap<&'static str, (&'static str, &'static str)>> = OnceLock::new();
+fn gb_func() -> &'static HashMap<&'static str, (&'static str, &'static str), Seed> {
+    static T: OnceLock<HashMap<&'static str, (&'static str, &'static str), Seed>> = OnceLock::new();
     T.get_or_init(|| {
         GB_FUNC_TSV
             .lines()
@@ -86,8 +87,8 @@ fn gb_func() -> &'static HashMap<&'static str, (&'static str, &'static str)> {
 
 /// British word forms shared by the rhotic accents of the British Isles, in
 /// the American notation (r kept) with `ɒ` marking LOT.
-fn brit_words() -> &'static HashMap<&'static str, &'static str> {
-    static T: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+fn brit_words() -> &'static HashMap<&'static str, &'static str, Seed> {
+    static T: OnceLock<HashMap<&'static str, &'static str, Seed>> = OnceLock::new();
     T.get_or_init(|| table(BRIT_WORDS_TSV))
 }
 
@@ -99,15 +100,14 @@ struct Tok {
 }
 
 // affricates are single letters in the engine's output (ʧ ʤ ʦ ʣ)
-const UNITS: &[&str] = &["aɪ", "aʊ", "eɪ", "oʊ", "ɔɪ", "əʊ", "ɪə", "eə", "ʊə"];
 const VOWELS: &str = "aeiouæɑɔəɛɜɪʊʌɚᵻɐɒ";
 
 fn is_vowel(p: &str) -> bool {
-    p.chars().next().is_some_and(|c| VOWELS.contains(c))
+    p.chars().next().is_some_and(|c| if c.is_ascii() { matches!(c, 'a' | 'e' | 'i' | 'o' | 'u') } else { VOWELS.contains(c) })
 }
 
 fn tokenize(ph: &str) -> Vec<Tok> {
-    let cs: Vec<char> = ph.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&ph);
     let mut out = Vec::with_capacity(cs.len());
     let mut i = 0;
     let mut stress = None;
@@ -118,12 +118,13 @@ fn tokenize(ph: &str) -> Vec<Tok> {
             i += 1;
             continue;
         }
-        let mut p = String::new();
-        let two: String = cs[i..(i + 2).min(cs.len())].iter().collect();
+        // (room for a diphthong)
+        let mut p = String::with_capacity(4);
         // "ɪəʊ" is ɪ + əʊ (video), not ɪə + ʊ
         let centring_then_goat = cs.get(i + 2) == Some(&'ʊ') && cs.get(i + 1) == Some(&'ə');
-        if UNITS.contains(&two.as_str()) && !centring_then_goat {
-            p.push_str(&two);
+        let unit = cs.get(i + 1).is_some_and(|&d| matches!((c, d), ('a', 'ɪ' | 'ʊ') | ('e', 'ɪ' | 'ə') | ('o', 'ʊ') | ('ɔ', 'ɪ') | ('ə', 'ʊ') | ('ɪ' | 'ʊ', 'ə')));
+        if unit && !centring_then_goat {
+            p.extend([c, cs[i + 1]]);
             i += 2;
         } else {
             p.push(c);
@@ -142,7 +143,7 @@ fn tokenize(ph: &str) -> Vec<Tok> {
 }
 
 fn render(toks: &[Tok]) -> String {
-    let mut s = String::new();
+    let mut s = String::with_capacity(3 * toks.len() + 4);
     for t in toks {
         if let Some(c) = t.stress {
             s.push(c);
@@ -822,7 +823,7 @@ fn pick_reading<'a>(vars: &'a str, by_rule: &str) -> Option<&'a str> {
 fn to_gb(en: &English, ph: &str, src: &str, use_lex: bool, strong: bool) -> (String, bool) {
     // bin is not been: the table's bare bɪn rows are the weak forms of "been" and keep only that spelling.
     // (merged pairs such as hɐvbɪn come with the first word as source and are "have been" by construction)
-    let is_bin = ph.replace(['ˈ', 'ˌ'], "") == "bɪn";
+    let is_bin = matches!(ph, "bɪn" | "bˈɪn" | "bˌɪn" | "ˈbɪn" | "ˌbɪn");
     if let Some(&(weak, full)) = gb_func().get(ph).filter(|_| !is_bin || src.to_lowercase().ends_with("been")) {
         return ((if strong { full } else { weak }).to_string(), ends_in_r(ph));
     }

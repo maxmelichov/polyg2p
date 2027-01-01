@@ -376,7 +376,7 @@ impl Chinese {
     /// Splits written text (after the text pass) into words, Latin words and punctuation. `en` phonemizes a
     /// run of Latin letters.
     pub fn items(&self, text: &str, en: &dyn Fn(&str) -> String) -> Vec<Item> {
-        let cs: Vec<char> = text.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&text);
         let mut out: Vec<Item> = Vec::new();
         let trad = cs.iter().any(|c| self.trad.get(c).is_some_and(|t| t.0 != *c)) && !cs.iter().any(|c| self.simp_only.contains(c));
         let mut i = 0;

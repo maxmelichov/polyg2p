@@ -158,7 +158,7 @@ pub fn word(w: &str) -> String {
     if lw.contains('-') {
         return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
@@ -458,15 +458,15 @@ fn ordinal(n: u32, case: OrdCase) -> Option<String> {
 /// Text pass: an ordinal written `N.` before a lower-case word is read as an ordinal, in the case of the
 /// noun (`2005. aastal` kahe tuhande viiendal aastal, `5. mail` viiendal mail), else in the nominative (`21. sajand`). A number with a period before a capital ends a sentence and stays.
 pub fn ordinals(text: &str) -> Option<String> {
-    if !text.contains(|c: char| c.is_ascii_digit()) {
+    if !crate::chars::has_digit(text) {
         return None;
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0usize, false);
     while i < n {
-        let starts = chars[i].is_ascii_digit() && (i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '-' | '–')));
+        let starts = chars[i].is_ascii_digit() && (i == 0 || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | ',' | ':' | '/' | '-' | '–')));
         if !starts {
             out.push(chars[i]);
             i += 1;
@@ -483,7 +483,7 @@ pub fn ordinals(text: &str) -> Option<String> {
                 s += 1;
             }
             let mut we = s;
-            while we < n && chars[we].is_alphabetic() {
+            while we < n && crate::chars::letter(chars[we]) {
                 we += 1;
             }
             let raw: String = chars[s..we].iter().collect();

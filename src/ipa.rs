@@ -328,7 +328,7 @@ impl Spelling {
             self.chars.push(c);
             return;
         }
-        let to: Vec<char> = to.chars().collect();
+        let to: Vec<char> = crate::chars::vec(&to);
         // modifier letters at the end of the replacement
         let mods = to.iter().rev().take_while(|&&m| matches!(kind(m), Some(Kind::Superscript | Kind::Diacritic)) && !is_combining_mark(m)).count();
         let split = if comb || mods < to.len() { to.len() - mods } else { 0 };
@@ -754,7 +754,7 @@ const MAX_PARTS: usize = 5;
 /// this takes letters without a tie bar as one segment, as long as they are all consonants or all vowels and glides.
 pub fn parse(s: &str) -> Result<Segment, ParseError> {
     let text = normalize(s);
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     if cs.is_empty() {
         return Err(ParseError::Empty);
     }

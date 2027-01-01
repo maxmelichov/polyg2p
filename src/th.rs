@@ -717,7 +717,7 @@ fn read_syllables(s: &[char], plain: bool) -> Option<(Vec<Syl>, i32)> {
 fn read_respelling(r: &str) -> Option<Vec<Syl>> {
     let mut out = Vec::new();
     for part in r.split('-') {
-        let s: Vec<char> = part.chars().collect();
+        let s: Vec<char> = crate::chars::vec(&part);
         out.extend(read_syllables(&s, true)?.0);
     }
     Some(out)
@@ -867,7 +867,7 @@ fn pronounce(w: &str) -> Option<Vec<Syl>> {
     if let Some(e) = d.lex.get(w) {
         return Some(e.syl.clone());
     }
-    let s: Vec<char> = w.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&w);
     let n = s.len();
     if n > 60 {
         return read_syllables(&s, false).map(|x| x.0);
@@ -948,7 +948,7 @@ fn cut(run: &str, whole: bool) -> Vec<&str> {
     if whole && d.words.contains_key(run) {
         return vec![run];
     }
-    let s: Vec<char> = run.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&run);
     let n = s.len();
     let mut at_byte: Vec<usize> = run.char_indices().map(|x| x.0).collect();
     at_byte.push(run.len());

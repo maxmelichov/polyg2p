@@ -55,7 +55,7 @@ fn is_vowel(c: char) -> bool {
 
 /// ɥ before i, written y, is w: huit wˈit, lui lwˈi.
 fn belgian(w: &str) -> String {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let before_i = |k: usize| c.get(k + 1) == Some(&'i') || c.get(k + 1) == Some(&'ˈ') && c.get(k + 2) == Some(&'i');
     c.iter().enumerate().map(|(k, &x)| if x == 'y' && before_i(k) { 'w' } else { x }).collect()
 }

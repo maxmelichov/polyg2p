@@ -642,7 +642,7 @@ impl<'a> Pass<'a> {
 
     /// Do a number and a short word, a unit, end at `e`?
     fn measure_before(&self, e: usize) -> bool {
-        let a = (0..e).rev().take_while(|&k| self.c[k].is_alphabetic() || matches!(self.c[k], '²' | '"' | '″')).last().unwrap_or(e);
+        let a = (0..e).rev().take_while(|&k| crate::chars::letter(self.c[k]) || matches!(self.c[k], '²' | '"' | '″')).last().unwrap_or(e);
         let k = self.c.trim(a);
         a < e && k > 0 && self.c.digit(k - 1)
     }
@@ -1876,7 +1876,7 @@ impl<'a> Pass<'a> {
         let s = self.c.text(i, e);
         // /var/log
         let folders = s.trim_start_matches('~');
-        if folders.starts_with('/') && !folders.contains(['.', '@']) && folders.split('/').skip(1).filter(|p| p.len() > 1).count() > 1 && folders.split('/').skip(1).all(|p| p.starts_with(char::is_alphabetic)) {
+        if folders.starts_with('/') && !folders.contains(['.', '@']) && folders.split('/').skip(1).filter(|p| p.len() > 1).count() > 1 && folders.split('/').skip(1).all(|p| p.starts_with(crate::chars::letter)) {
             return Some((self.file_name(folders)?.join(" "), e));
         }
         // анна@пошта.бел: codes.rs reads the addresses in Latin letters
@@ -1916,7 +1916,7 @@ impl<'a> Pass<'a> {
     fn file_name(&self, stem: &str) -> Option<Vec<String>> {
         self.sign_name("dot", 0)?;
         let mut v: Vec<String> = Vec::new();
-        let c: Vec<char> = stem.chars().collect();
+        let c: Vec<char> = crate::chars::vec(&stem);
         let mut k = 0;
         while k < c.len() {
             let x = c[k];
@@ -2171,7 +2171,7 @@ impl<'a> Pass<'a> {
         }
         let w = self.key("range")?;
         // (a word written against the first number stands there without its unit)
-        if w.starts_with('-') || w.contains("{}-") || w.contains("{}") && w.split("{}").any(|x| x.starts_with(char::is_alphabetic)) {
+        if w.starts_with('-') || w.contains("{}-") || w.contains("{}") && w.split("{}").any(|x| x.starts_with(crate::chars::letter)) {
             if self.lang == Lang::Hu {
                 return None;
             }
@@ -2243,7 +2243,7 @@ impl<'a> Pass<'a> {
     /// Is the word before `i` part of a name: iPhone 5x, das Pixel 5x?
     fn name_before(&self, i: usize) -> bool {
         let l = self.c.trim(i);
-        let a = (0..l).rev().take_while(|&k| self.c[k].is_alphanumeric()).last().unwrap_or(l);
+        let a = (0..l).rev().take_while(|&k| crate::chars::letter_or_number(self.c[k])).last().unwrap_or(l);
         let first = self.c.trim(a) == 0 || matches!(self.c.back(self.c.trim(a)), '.' | '!' | '?' | '\n' | ':');
         a < l && (self.c[a + 1..l].iter().any(|c| c.is_uppercase()) || self.c[a].is_uppercase() && !first)
     }
@@ -2816,7 +2816,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !digit && !sign && p.by.iter().all(Option::is_none) && p.t.rows.is_empty() {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { c: Cursor(&c), ..p };
     let latin_codes = digit && !p.han() && (lang.is_non_latin() || lang == Lang::Ru);
     let glue = p.han() || crate::text::unspaced(c.iter().copied().find(|c| c.is_alphabetic()).unwrap_or('a'));
@@ -2828,7 +2828,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         let start = !(prev.is_alphanumeric() && !crate::text::unspaced(prev));
         let found = match x {
             '0'..='9' => {
-                let free = (start || p.han() && matches!(prev, 'v' | 'V')) && !(matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '_' | '#' | '@' | '\'') && i > 1 && c[i - 2].is_alphanumeric());
+                let free = (start || p.han() && matches!(prev, 'v' | 'V')) && !(matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '_' | '#' | '@' | '\'') && i > 1 && crate::chars::letter_or_number(c[i - 2]));
                 if free { p.number_at(i, &mut last_time, &mut out) } else { None }
             }
             '/' | '~' if !(prev.is_alphanumeric() || matches!(prev, '/' | ':' | '<')) && (p.c.at(i + 1).is_alphanumeric() || p.c.at(i + 1) == '/') => p.file(i).or_else(|| if x == '~' && sign { p.sign(i, &mut out) } else { None }),

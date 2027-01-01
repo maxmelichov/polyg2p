@@ -77,13 +77,13 @@ fn before(c: &[char], i: usize) -> (String, usize) {
         e -= 1;
     }
     let mut a = e;
-    while a > 0 && c[a - 1].is_alphabetic() {
+    while a > 0 && crate::chars::letter(c[a - 1]) {
         a -= 1;
     }
     // см. стр. 5
     if e > 2 && c[e - 1] == '.' {
         let k = e - 1;
-        if c[k - 2..k].iter().collect::<String>().to_lowercase() == "см" && !(k > 2 && c[k - 3].is_alphanumeric()) {
+        if c[k - 2..k].iter().collect::<String>().to_lowercase() == "см" && !(k > 2 && crate::chars::letter_or_number(c[k - 3])) {
             return ("смотри".into(), k - 2);
         }
     }
@@ -273,11 +273,11 @@ fn goes(c: &[char], i: usize) -> bool {
     }
     let (mut k, mut names, mut short, mut next) = (i, true, false, String::new());
     for d in 0..40 {
-        while k > start && !c[k - 1].is_alphabetic() {
+        while k > start && !crate::chars::letter(c[k - 1]) {
             k -= 1;
         }
         let e = k;
-        while k > start && c[k - 1].is_alphabetic() {
+        while k > start && crate::chars::letter(c[k - 1]) {
             k -= 1;
         }
         if k == e {
@@ -332,7 +332,7 @@ fn object(w: &str) -> bool {
 /// The second limit of с № 5 по № 10: a number or the same sign after с in the clause.
 fn limit(c: &[char], po: usize, sign: &[char]) -> bool {
     (clause(c, po)..po).any(|k| {
-        matches!(c[k], 'с' | 'С') && (k == 0 || !c[k - 1].is_alphanumeric()) && {
+        matches!(c[k], 'с' | 'С') && (k == 0 || !crate::chars::letter_or_number(c[k - 1])) && {
             let e = k + 1 + usize::from(c.get(k + 1) == Some(&'о'));
             c.get(e).is_some_and(|&x| space(x)) && (c[e + 1..po].starts_with(sign) || c.get(e + 1).is_some_and(|x| x.is_ascii_digit()))
         }
@@ -381,7 +381,7 @@ fn joined(c: &[char], i: usize) -> Option<C> {
             k -= 1;
         }
         let e = k;
-        while k > 0 && (c[k - 1].is_alphanumeric() || matches!(c[k - 1], '-' | '–')) {
+        while k > 0 && (crate::chars::letter_or_number(c[k - 1]) || matches!(c[k - 1], '-' | '–')) {
             k -= 1;
         }
         if k == e {
@@ -539,12 +539,12 @@ fn clock(text: &str) -> Option<String> {
     if !text.contains(':') {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let digit = |k: usize| c.get(k).is_some_and(|x| x.is_ascii_digit());
     // the hour, the minutes and the end of a time at `i`
     let time = |i: usize| -> Option<(u64, u64, usize)> {
         let e = i + c[i.min(c.len())..].iter().take(3).take_while(|x| x.is_ascii_digit()).count();
-        if !(1..=2).contains(&(e - i)) || i > 0 && (c[i - 1].is_alphanumeric() || matches!(c[i - 1], ':' | '.' | ',' | '/')) || c.get(e) != Some(&':') || !digit(e + 1) || !digit(e + 2) {
+        if !(1..=2).contains(&(e - i)) || i > 0 && (crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], ':' | '.' | ',' | '/')) || c.get(e) != Some(&':') || !digit(e + 1) || !digit(e + 2) {
             return None;
         }
         let end = c.get(e + 3).copied();
@@ -664,7 +664,7 @@ fn decades(text: &str) -> Option<String> {
     if !text.contains("0-") && !text.contains("0\u{2011}") {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let run = |k: usize| c[k.min(c.len())..].iter().take_while(|x| x.is_ascii_digit()).count();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut done) = (0, 0);
@@ -676,7 +676,7 @@ fn decades(text: &str) -> Option<String> {
         }
         let (a, e) = (i, i + n);
         i = e;
-        if !matches!(n, 2 | 4) || c[e - 1] != '0' || a > 0 && (c[a - 1].is_alphanumeric() || matches!(c[a - 1], '.' | ',' | '-' | '–' | '—' | '/')) {
+        if !matches!(n, 2 | 4) || c[e - 1] != '0' || a > 0 && (crate::chars::letter_or_number(c[a - 1]) || matches!(c[a - 1], '.' | ',' | '-' | '–' | '—' | '/')) {
             continue;
         }
         let gap = |k: usize| k + usize::from(c.get(k).is_some_and(|&x| space(x)));
@@ -711,7 +711,7 @@ fn number_sign(text: &str) -> Option<String> {
     if !text.contains(['№', '§']) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 16);
     let mut changed = false;
     for (i, &x) in c.iter().enumerate() {
@@ -826,15 +826,16 @@ fn say(a: &Amount, m: (&Money, &Money), k: usize) -> Option<String> {
 /// Prices with the number first: `$15` пятнадцать долларов, `около $15` около пятнадцати долларов, `$5 млн` 5 млн долларов,
 /// `12,50 руб.` 12 рублей 50 копеек. `None` when the text has none.
 fn prices(text: &str) -> Option<String> {
-    if !text.contains(['$', '€', '£', '₽']) && !text.contains("руб") {
+    let sign = || crate::chars::any_byte(text, |b| matches!(b, b'$' | 0xC2 | 0xE2)) && text.contains(['$', '€', '£', '₽']);
+    if !text.contains("руб") && !sign() {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut done) = (0, 0);
     while i < c.len() {
         let sign = money(c[i]);
-        let free = i == 0 || !(c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | ':' | '/' | '№' | '$' | '€' | '£' | '₽'));
+        let free = i == 0 || !(crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | ':' | '/' | '№' | '$' | '€' | '£' | '₽'));
         if !free || sign.is_none() && !c[i].is_ascii_digit() {
             i += 1;
             continue;
@@ -920,26 +921,28 @@ const SMALL: &str = "сша рф ссср рсфср усср бсср мвд ф
 
 /// The text with those in capitals.
 pub fn small_capitals(text: &str) -> Option<String> {
-    let known = |w: &str| w.len() <= 10 && SMALL.split_whitespace().any(|x| x == w);
+    static KNOWN: std::sync::OnceLock<std::collections::HashSet<&'static str, crate::memo::Seed>> = std::sync::OnceLock::new();
+    let known = KNOWN.get_or_init(|| SMALL.split_whitespace().collect());
+    // everything before `done` is in `out`; a word begins at `start`
     let mut out = String::new();
-    let mut found = false;
-    let mut word = String::new();
-    for c in text.chars().chain(['\n']) {
-        if c.is_alphanumeric() {
-            word.push(c);
+    let (mut done, mut start) = (0, 0);
+    for (i, c) in text.char_indices().chain([(text.len(), '\n')]) {
+        if crate::chars::letter_or_number(c) {
             continue;
         }
-        if known(&word) {
-            found = true;
+        let word = &text[start..i];
+        if (4..=10).contains(&word.len()) && known.contains(word) {
+            out.push_str(&text[done..start]);
             out.push_str(&word.to_uppercase());
-        } else {
-            out.push_str(&word);
+            done = i;
         }
-        word.clear();
-        out.push(c);
+        start = i + c.len_utf8();
     }
-    out.pop();
-    found.then_some(out)
+    if done == 0 {
+        return None;
+    }
+    out.push_str(&text[done..]);
+    Some(out)
 }
 
 #[cfg(test)]

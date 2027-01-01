@@ -177,7 +177,7 @@ pub fn word(w: &str) -> String {
 /// [`word`] of a token written with a capital: place names in -ya and compound place names take their name stress.
 pub fn word_cased(w: &str, capital: bool) -> String {
     // hyphenated compounds: each part on its own
-    if w.contains('-') && w.chars().any(|c| c.is_alphabetic()) {
+    if w.contains('-') && w.chars().any(|c| crate::chars::letter(c)) {
         let parts: Vec<String> = w.split('-').map(|p| word_cased(p, capital)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
@@ -186,13 +186,13 @@ pub fn word_cased(w: &str, capital: bool) -> String {
         Some((a, b)) if !a.is_empty() && !b.is_empty() => (a, b),
         _ => (w, ""),
     };
-    let stem: String = stem.chars().filter(|c| c.is_alphabetic()).collect();
-    let suffix: String = suffix.chars().filter(|c| c.is_alphabetic()).collect();
+    let stem: String = stem.chars().filter(|c| crate::chars::letter(*c)).collect();
+    let suffix: String = suffix.chars().filter(|c| crate::chars::letter(*c)).collect();
     let lw = format!("{stem}{suffix}");
     if lw.is_empty() {
         return String::new();
     }
-    let chars: Vec<char> = lw.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&lw);
     let nv = chars.iter().filter(|&&c| is_vowel(c)).count();
     if nv == 0 {
         // consonant-only token: read as letter names
@@ -223,7 +223,7 @@ fn vowels(s: &str) -> usize {
 /// Sezer's rule for place names and foreign names (as stated in the turkce-vurgu README): the penult, or the antepenult when it is heavy and the
 /// penult is light (kaliˈforniya, avustˈralya, suˈriye). Vowel index from the first.
 fn sezer(w: &str) -> usize {
-    let c: Vec<char> = w.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&w);
     let v: Vec<usize> = (0..c.len()).filter(|&i| is_vowel(c[i])).collect();
     let n = v.len();
     if n < 3 {

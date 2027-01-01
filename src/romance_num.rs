@@ -142,7 +142,7 @@ fn ro_reading(chars: &[char], i: usize, e: usize, prev: &str, v: u32, roman: boo
 
 /// The number at `i..e` as words, when an elided article is written against it and the first word starts with a vowel.
 fn elided(chars: &[char], i: usize, e: usize, v: u32, lang: Lang) -> Option<(String, usize)> {
-    let art = i >= 2 && matches!(chars[i - 1], '\'' | '’') && chars[i - 2].is_alphabetic();
+    let art = i >= 2 && matches!(chars[i - 1], '\'' | '’') && crate::chars::letter(chars[i - 2]);
     // l'1,5%, l'8,25%: the whole number joins the article, the decimals follow
     let k = e + 1 + chars[(e + 1).min(chars.len())..].iter().take_while(|c| c.is_ascii_digit()).count();
     let decimals: String = chars.get(e + 1..k).unwrap_or(&[]).iter().collect();
@@ -171,10 +171,10 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
         Lang::It => |_: &[char], _, _, _: &str, _, _| None,
         _ => return None,
     };
-    if !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X')) {
+    if !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     // where the second numeral of a range starts (`segles XV-XVI`), and the word before the first
@@ -182,7 +182,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     while i < chars.len() {
         let c = chars[i];
         let second = range.take_if(|(at, _)| *at == i).map(|(_, prev)| prev);
-        let free = second.is_some() || i == 0 || !(chars[i - 1].is_alphanumeric() || matches!(chars[i - 1], '.' | ',' | '-' | '/' | '&'));
+        let free = second.is_some() || i == 0 || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | ',' | '-' | '/' | '&'));
         let roman = matches!(c, 'I' | 'V' | 'X');
         if !free || !(roman || c.is_ascii_digit()) {
             out.push(c);

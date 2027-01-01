@@ -13,6 +13,7 @@
 //! for the diphthongs, `eɪ` for ej, `ts tʃ` for c č (folded to ligatures at
 //! the end by `fold.rs`), `r̩ l̩ m̩` for syllabic consonants.
 
+use crate::memo::{inside, listed, paired};
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -179,31 +180,17 @@ fn vowel_ph(c: char) -> &'static str {
     }
 }
 
-/// Does one of `stems` occur in `c` covering index `i`?
-fn covered(c: &[char], i: usize, stems: &[&str]) -> bool {
-    for st in stems {
-        let sc: Vec<char> = st.chars().collect();
-        let m = sc.len();
-        if m > c.len() {
-            continue;
-        }
-        let lo = (i + 1).saturating_sub(m);
-        for start in lo..=i.min(c.len() - m) {
-            if c[start..start + m] == sc[..] {
-                return true;
-            }
-        }
-    }
-    false
-}
-
 /// Is a d/t/n at letter index `i` followed by i/í hard (a foreign stem)?
 fn hard_at(c: &[char], i: usize) -> bool {
     // (he escapes; unikátní is hard)
-    if covered(c, i, HARD_SOFT) || i == 1 && c == ['u', 'n', 'i', 'k', 'á'] {
+    let w: String = c.iter().collect();
+    let here: usize = c[..i].iter().map(|x| x.len_utf8()).sum();
+    // does a stem stand over this letter?
+    let over = |(p, s): (usize, &str)| p <= here && here < p + s.len();
+    if inside!(&w, HARD_SOFT).any(over) || i == 1 && c == ['u', 'n', 'i', 'k', 'á'] {
         return false;
     }
-    if covered(c, i, HARD) {
+    if inside!(&w, HARD).any(over) {
         return true;
     }
     let at = |k: usize| c.get(k).copied().unwrap_or('#');
@@ -376,28 +363,28 @@ pub fn word(w: &str) -> String {
         let parts: Vec<String> = lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect();
         return parts.join("");
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
-    if let Some((_, r)) = RESPELL.iter().find(|(k, _)| *k == lw) {
+    if let Some(r) = paired!(&lw, &'static str, RESPELL) {
         return word(r);
     }
     if let Some(r) = crate::loans::respell("cs", &lw) {
         return word(&r);
     }
     if !c.iter().any(|&x| is_vowel_letter(x)) {
-        if let Some((_, r)) = ABBREV.iter().find(|(k, _)| *k == lw) {
+        if let Some(r) = paired!(&lw, &'static str, ABBREV) {
             return r.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }
         let inner_liquid = c.len() >= 3 && c[1..c.len() - 1].iter().any(|&x| matches!(x, 'r' | 'l'));
-        if !VOWELLESS.contains(&lw.as_str()) && !inner_liquid && c.len() <= 5 {
+        if !listed!(&lw, VOWELLESS) && !inner_liquid && c.len() <= 5 {
             return spell(&c);
         }
     }
-    let st = if UNSTRESSED.contains(&lw.as_str()) {
+    let st = if listed!(&lw, UNSTRESSED) {
         Stress::None
-    } else if SECONDARY.contains(&lw.as_str()) {
+    } else if listed!(&lw, SECONDARY) {
         Stress::Secondary
     } else {
         Stress::Primary
@@ -1022,6 +1009,17 @@ pub fn symbol(c: char) -> Option<&'static str> {
         _ => return None,
     })
 }
+
+#[cfg(test)]
+crate::memo::agree!(
+    inside(HARD_SOFT),
+    inside(HARD),
+    paired[&'static str](RESPELL),
+    paired[&'static str](ABBREV),
+    listed(VOWELLESS),
+    listed(UNSTRESSED),
+    listed(SECONDARY),
+);
 
 #[cfg(test)]
 mod tests {

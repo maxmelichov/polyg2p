@@ -285,7 +285,7 @@ fn read(w: &str) -> Option<Vec<Syl>> {
     if let Some((k, v)) = FIX.iter().find(|(k, _)| w.contains(k)) {
         return read(&w.replace(k, v));
     }
-    let s: Vec<char> = w.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&w);
     let s = s.as_slice();
     let n = s.len();
     let mut best: Vec<Option<(u32, usize, Option<Syl>)>> = vec![None; n + 1];
@@ -394,7 +394,7 @@ const UNKNOWN_MORE: u32 = 90;
 /// Cut a cleaned run of letters into words.
 fn segment(run: &str) -> Vec<&str> {
     let at: Vec<usize> = run.char_indices().map(|(i, _)| i).chain([run.len()]).collect();
-    let s: Vec<char> = run.chars().collect();
+    let s: Vec<char> = crate::chars::vec(&run);
     let n = s.len();
     let mut best: Vec<Option<(u32, usize, bool)>> = vec![None; n + 1];
     best[0] = Some((0, 0, false));

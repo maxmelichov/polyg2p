@@ -334,13 +334,13 @@ pub fn pass(text: &str) -> Option<String> {
     if !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'C' | 'D')) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     while i < t.c.len() {
         let c = t.c[i];
-        let free = i == 0 || !(t.c[i - 1].is_alphanumeric() || matches!(t.c[i - 1], '.' | ',' | '/' | ':' | '_' | '&' | '#' | '@' | '$') || t.c[i - 1] == '-' && i > 1 && t.c[i - 2].is_alphanumeric());
+        let free = i == 0 || !(crate::chars::letter_or_number(t.c[i - 1]) || matches!(t.c[i - 1], '.' | ',' | '/' | ':' | '_' | '&' | '#' | '@' | '$') || t.c[i - 1] == '-' && i > 1 && crate::chars::letter_or_number(t.c[i - 2]));
         if let Some((w, e)) = free.then(|| t.read(i)).flatten() {
             out.push_str(&w);
             i = e;

@@ -28,7 +28,7 @@ const APOSTROPHE: &[(&str, &str)] = &[
 
 /// Is `w` (small letters) a short form said letter by letter?
 pub fn lettered(w: &str) -> bool {
-    static T: OnceLock<HashSet<&'static str>> = OnceLock::new();
+    static T: OnceLock<HashSet<&'static str, crate::memo::Seed>> = OnceLock::new();
     w.len() <= 6 && T.get_or_init(|| LETTERS.split_whitespace().collect()).contains(w)
 }
 
@@ -39,7 +39,7 @@ pub fn apostrophe(w: &str) -> Option<&'static str> {
 
 /// The reading of a listed word, in small letters.
 pub fn word(w: &str) -> Option<&'static str> {
-    static T: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    static T: OnceLock<HashMap<&'static str, &'static str, crate::memo::Seed>> = OnceLock::new();
     T.get_or_init(|| include_str!("../data/en_words.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).collect()).get(w).copied()
 }
 

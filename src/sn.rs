@@ -21,7 +21,7 @@ fn is_v(c: char) -> bool {
 }
 
 pub fn word(w: &str) -> String {
-    if w.contains('-') && w.chars().any(char::is_alphabetic) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         return w.split('-').map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join(" ");
     }
     let lw: Vec<u8> = w.chars().filter_map(|c| match c {

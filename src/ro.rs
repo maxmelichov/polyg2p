@@ -348,7 +348,7 @@ const PHONE_VOWELS: [char; 8] = ['a', 'e', 'i', 'o', 'u', 'ɪ', 'ʊ', 'ə'];
 
 /// r as a tap where `segments` has one, for a word given in phones.
 fn tapped(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let tap = |k: usize| {
         let next = c[k + 1..].iter().find(|x| **x != 'ˈ');
         c[k] == 'r' && k > 0 && PHONE_VOWELS.contains(&c[k - 1]) && next.is_some_and(|x| PHONE_VOWELS.contains(x) || matches!(x, 'j' | 'ʲ'))
@@ -357,7 +357,7 @@ fn tapped(p: &str) -> String {
 }
 
 fn word_raw(w: &str) -> String {
-    let w = w.trim_matches(|c: char| !c.is_alphanumeric());
+    let w = w.trim_matches(|c: char| !crate::chars::letter_or_number(c));
     let w = w.replace('ş', "ș").replace('ţ', "ț");
     if let Some(p) = fixed().get(w.as_str()) {
         return (*p).to_string();
@@ -374,7 +374,7 @@ fn word_raw(w: &str) -> String {
     }
     // hyphen / apostrophe: a clitic group fuses into one word, a compound is read in parts
     if w.contains('-') || w.contains('\'') {
-        let parts: Vec<&str> = w.split(['-', '\'']).filter(|p| p.chars().any(|c| c.is_alphabetic())).collect();
+        let parts: Vec<&str> = w.split(['-', '\'']).filter(|p| p.chars().any(|c| crate::chars::letter(c))).collect();
         if parts.is_empty() {
             return String::new();
         }
@@ -410,7 +410,7 @@ fn read(lw: &str, at: Option<usize>) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    let chars: Vec<char> = lw.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&lw);
     if !chars.iter().any(|&c| is_v(c)) {
         return spell_consonants(&chars);
     }
@@ -1159,7 +1159,7 @@ pub fn join(outs: &mut [Out]) {
         }
         let lw = norm(w);
         let n = lw.chars().count();
-        if lw.chars().filter(|&c| is_v(c)).count() >= 2 && lw.chars().all(char::is_alphabetic) && crate::loans::romanian(&lw).is_none() {
+        if lw.chars().filter(|&c| is_v(c)).count() >= 2 && lw.chars().all(crate::chars::letter) && crate::loans::romanian(&lw).is_none() {
             outs[k].ph = read(&lw, Some(n - 1)).replace("ʲʲ", "ʲ");
         }
     }

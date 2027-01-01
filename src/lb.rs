@@ -80,7 +80,7 @@ fn reader() -> &'static Reader {
 
 /// The article written apart: `d' Leit` is `d'Leit`, not the letter d. `None` when the text has none.
 pub fn article(text: &str) -> Option<String> {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let apart = |i: usize| {
         cs[i] == ' '
             && i >= 2
@@ -119,7 +119,7 @@ pub fn word(lw: &str) -> String {
             return format!("{a}{b}");
         }
         // the clitic d' (d'Kand), z' s' t' written on their word; an apostrophe elsewhere is not a sound
-        return if b.chars().any(char::is_alphabetic) && a.chars().count() == 1 {
+        return if b.chars().any(crate::chars::letter) && a.chars().count() == 1 {
             let p = word(b);
             // the article takes the voice of the obstruent after it: d'Land dlɑnt, d'Kräiz tkʀæːɪts (Gilles & Trouvain 2013)
             let a = if a == "d" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with(['p', 't', 'k', 'f', 's', 'ʃ']) { "t" } else { a };
@@ -128,7 +128,7 @@ pub fn word(lw: &str) -> String {
             word(&format!("{a}{b}"))
         };
     }
-    let c: String = w.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: String = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.chars().count() == 1 {
         let plain = c.replace(['é', 'ë'], "e").replace('ä', "a");
         if let Some(p) = crate::spell::spell(&plain, crate::Lang::Lb) {

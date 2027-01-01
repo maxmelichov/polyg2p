@@ -335,7 +335,7 @@ impl Model {
     /// The phoneme string for `word`. The network takes `max_in` letters: a longer word is read in pieces of about two
     /// thirds of that, cut before a consonant and a vowel, with the primary stress of the first one.
     pub fn predict(&self, word: &str) -> String {
-        let cs: Vec<char> = word.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&word);
         let mut whole = String::new();
         if cs.len() <= self.cfg.max_in {
             let (p, ended) = self.decode(word);

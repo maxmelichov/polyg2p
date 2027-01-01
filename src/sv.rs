@@ -1171,7 +1171,7 @@ fn render(segs: &[Seg], parts: &[Part], stressed: &[Option<usize>]) -> String {
 }
 
 pub(crate) fn rules(lw: &str) -> String {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     if c.is_empty() {
         return String::new();
     }
@@ -1278,7 +1278,7 @@ pub fn word(w: &str) -> String {
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
 pub(crate) fn sj(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let vowel = |i: usize| c.get(i).is_some_and(|x| "aɛeiouyøæœɪʏʊɵʉɑɔəɐ".contains(*x));
     let onset = |i: usize| vowel(i) || matches!(c.get(i), Some('ˈ' | 'ˌ')) && vowel(i + 1);
     c.iter().enumerate().map(|(i, x)| if *x == 'ʃ' && !(i > 0 && c[i - 1] == 't') && onset(i + 1) { "sx".into() } else { x.to_string() }).collect()
@@ -1296,7 +1296,7 @@ pub(crate) fn sj(p: &str) -> String {
 /// A syllable without stress has a short vowel (Garlén, in sv.wikipedia.org "Svenska"), so before the main stress it is `ɵ`:
 /// kusin `kɵsˈiːn`, neutral. Not nu-mera, ut-över, compounds.
 fn long_u(p: &str) -> String {
-    let c: Vec<char> = p.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&p);
     let mut out = String::with_capacity(p.len() + 4);
     let main = c.iter().position(|&x| x == 'ˈ').filter(|_| !["nʉmˈeː", "nʉːmˈeː", "ʉtˈøː", "ʉːtˈøː"].iter().any(|x| p.starts_with(x))).unwrap_or(0);
     for (i, &ch) in c.iter().enumerate() {
@@ -1364,7 +1364,7 @@ fn word_plain(w: &str) -> String {
     if let Some(p) = lw.strip_suffix("'s").or_else(|| lw.strip_suffix("’s")).filter(|x| !x.is_ascii() && x.chars().count() == 1).map(word).filter(|p| !p.is_empty()) {
         return p + "s";
     }
-    let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
+    let c: Vec<char> = lw.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
@@ -1494,7 +1494,7 @@ fn compound(lw: &str) -> Option<String> {
 
 /// `min`: letters of the first word; `more`: words the second may be cut into itself (gullmar|s|plan), each of four letters or more.
 fn split(lw: &str, min: usize, more: usize) -> Option<String> {
-    let c: Vec<char> = lw.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&lw);
     let n = c.len();
     if n < 5 || n > 64 && more > 0 {
         return None;

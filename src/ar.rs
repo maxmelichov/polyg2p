@@ -1973,7 +1973,7 @@ fn present_prefix(s: &mut Vec<String>, skeleton: &str, d: Dialect) {
     }
     let core = skeleton.strip_prefix('و').filter(|r| r.chars().count() > 3).unwrap_or(skeleton);
     let at = usize::from(core.len() < skeleton.len());
-    let l: Vec<char> = core.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&core);
     let first = match l[..] {
         ['ا', x, ..] if x != 'ل' => "",
         ['ي', ..] => "j",
@@ -2031,7 +2031,7 @@ fn word_shapes(s: &mut Vec<String>, skeleton: &str, d: Dialect) {
     let core = skeleton.strip_prefix('و').filter(|r| r.chars().count() > 3).unwrap_or(skeleton);
     let at = usize::from(core.len() < skeleton.len());
     let bare = core.strip_prefix("ال").unwrap_or(core);
-    let l: Vec<char> = bare.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&bare);
     let east = d.region() != Region::Mag;
     let lev = d.region() == Region::Lev;
     // ɣaːba "forest": the tagger doubles its b behind the article
@@ -2179,7 +2179,7 @@ fn gulf_shapes(s: &mut Vec<String>, skeleton: &str) {
     let at = usize::from(w.len() < skeleton.len());
     let cons = |s: &[String], k: usize| s.get(k).is_some_and(|x| !is_vowel(x));
     let is = |s: &[String], k: usize, x: &str| s.get(k).is_some_and(|y| y == x);
-    let l: Vec<char> = w.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&w);
     if l.len() < 3 {
         return;
     }
@@ -2338,7 +2338,7 @@ fn colloquial_past(w: &str, skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         c => segments_raw(&format!("{c}{FATHA}"), d).into_iter().next(),
     };
     if let Some(s) = skeleton.strip_suffix("وا").or_else(|| skeleton.strip_suffix('و')) {
-        let l: Vec<char> = s.chars().collect();
+        let l: Vec<char> = crate::chars::vec(&s);
         if let [c1, 'ا', c2] = l[..] {
             // the verb is in the table with و, ي or ا in the middle
             if !['و', 'ي', 'ا'].iter().any(|m| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| hollow_stem(v))) {
@@ -2354,7 +2354,7 @@ fn colloquial_past(w: &str, skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     let west = matches!(d, Dialect::Moroccan | Dialect::Algerian);
     if let Some(s) = skeleton.strip_suffix('ت').filter(|_| eg || d.region() == Region::Lev) {
         let v = if I.contains(&s) || s == "عمل" && !eg { "i" } else if A.contains(&s) || matches!(s, "عمل" | "اكل" | "اخد") { "a" } else { return None };
-        let l: Vec<char> = s.chars().collect();
+        let l: Vec<char> = crate::chars::vec(&s);
         let c = |k: usize| if l[k] == 'ا' { Some(String::new()) } else { sound(l[k]) };
         let marks: Vec<char> = w.chars().rev().skip_while(|c| is_mark(*c)).skip(1).take_while(|c| is_mark(*c)).collect();
         let she = marks.contains(&FATHA) || marks.contains(&KASRA);
@@ -2369,7 +2369,7 @@ fn colloquial_past(w: &str, skeleton: &str, d: Dialect) -> Option<Vec<String>> {
         return out.map(|o| o.into_iter().filter(|x| !x.is_empty()).collect());
     }
     let (s, end) = [("توا", ["t", "u"]), ("تو", ["t", "u"]), ("تي", ["t", "i"]), ("نا", ["n", "a"])].into_iter().find_map(|(e, p)| skeleton.strip_suffix(e).map(|s| (s, p)))?;
-    let l: Vec<char> = s.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&s);
     let mut out: Vec<String> = Vec::new();
     match l[..] {
         [c1, c2] => {
@@ -2522,7 +2522,7 @@ fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
     }
     let r = Reflex::new(d, skeleton);
     let Some((person, kind, stem, open, end)) = found else {
-        let l: Vec<char> = skeleton.chars().collect();
+        let l: Vec<char> = crate::chars::vec(&skeleton);
         // (بستان bustān and the like have a vowel letter; بكتيريا is longer)
         let [ 'ب', c1, 'ت', c2, c3 ] = l[..] else { return None };
         if [c1, c2].iter().any(|c| "اويىةءئؤ".contains(*c)) || "اوىةءئؤ".contains(c3) || matches!(c1, 'ي' | 'ت' | 'ب') || skeleton == "بنتين" {
@@ -2731,7 +2731,7 @@ fn participle_h(w: &str, skeleton: &str, d: Dialect) -> Option<String> {
     ];
     let stem = skeleton.strip_suffix('ه')?;
     let core = stem.strip_prefix('و').filter(|r| r.chars().count() > 3).unwrap_or(stem);
-    let l: Vec<char> = core.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&core);
     let plain = |k: usize| !matches!(l[k], 'ا' | 'و' | 'ي' | 'ى');
     let shape = match l.len() {
         5 => l[0] == 'م' && l[3] == 'و' && plain(1) && plain(2) && plain(4),
@@ -2761,7 +2761,7 @@ fn with_his(w: &str, skeleton: &str, d: Dialect) -> Option<String> {
     if matches!(core, "من" | "عن") || core.chars().count() < 2 || core.ends_with(['ا', 'و', 'ي', 'ى', 'ه', 'ء']) || feminine_h(stem) || skeleton.ends_with("الله") || skeleton.ends_with("دلله") || w.starts_with('إ') && skeleton == "اله" || cores(skeleton).iter().any(|c| ROOT_H.contains(&c.as_str())) || lex_colloquial(skeleton, d).is_some() {
         return None;
     }
-    let mut c: Vec<char> = w.chars().collect();
+    let mut c: Vec<char> = crate::chars::vec(&w);
     while c.last().is_some_and(|&x| is_mark(x) || x == 'ه') {
         let done = c.last() == Some(&'ه');
         c.pop();
@@ -2890,7 +2890,7 @@ const GULF_UU: &[&str] = &["بيوت", "فنون", "فلوس", "فروخ", "جر
 fn fuul(s: &mut Vec<String>, skeleton: &str, d: Dialect) {
     let core = skeleton.strip_prefix('و').filter(|r| r.chars().count() > 3).unwrap_or(skeleton);
     let core = ["ال", "بال", "لل"].iter().find_map(|p| core.strip_prefix(p)).unwrap_or(core);
-    let l: Vec<char> = core.chars().collect();
+    let l: Vec<char> = crate::chars::vec(&core);
     let verb = || matches!(l[0], 'ي' | 'م' | 'ا') || matches!(l[0], 'ب' | 'ت' | 'ن' | 'ه' | 'ح' | 'س' | 'ف' | 'ل' | 'ك') && verb_table().contains_key(l[1..].iter().collect::<String>().replace('گ', "ق").as_str());
     let n = s.len();
     if l.len() != 4 || l[2] != 'و' || l[0] == 'و' || l[1] == 'ا' || l[1] == 'و' || l[3] == 'ا' || n < 5 || s[n - 2] != "uː" || is_vowel(&s[n - 3]) || !matches!(s[n - 4].as_str(), "a" | "u") || is_vowel(&s[n - 5]) || s[n - 5] == s[n - 3] || verb() {
@@ -3538,7 +3538,7 @@ fn stressed_from_in(seg: &[String], skip: usize, egyptian: bool, saidi: bool, pr
 pub fn word_in(lw: &str, d: Dialect) -> String {
     if !lw.chars().any(|c| ('\u{0621}'..='\u{064A}').contains(&c) || "پڤچگ".contains(c)) {
         // (letters of a script that nothing reads stay silent)
-        return if lw.chars().any(|c| c.is_alphabetic() && c as u32 > 0x3FF) { String::new() } else { lw.to_string() };
+        return if lw.chars().any(|c| crate::chars::letter(c) && c as u32 > 0x3FF) { String::new() } else { lw.to_string() };
     }
     // the article vowel is never stressed (the Maghreb article has none to skip), nor are ʕa- / ha- before it
     let l = letters(lw);
@@ -4340,7 +4340,7 @@ fn w_alif(l: &[(char, Vec<char>)], d: Dialect) -> Option<(char, bool)> {
 /// - Khartoum has no cluster at the start of a word (kabīr, kitāb, takūn): a first letter with sukūn takes a
 ///   vowel. The tagger starts 0.8% of Khartoum's words with one, most of them verbs.
 fn repair_marks(text: &str, d: Dialect, given: &[String]) -> String {
-    let chars: Vec<char> = text.chars().collect();
+    let chars: Vec<char> = crate::chars::vec(&text);
     let in_word = |x: char| is_letter(x) || is_mark(x);
     let mut out = String::with_capacity(text.len());
     let mut a = 0;
@@ -4509,11 +4509,11 @@ pub fn minus_word(d: Dialect) -> &'static str {
 ///
 /// Arabic punctuation (، ؛ ؟) is left for the tagger, which reads it; `punct` folds it after.
 pub fn normalize(text: &str) -> String {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len());
     // is the character at `k` (after any marks and removed controls) a letter of the word?
     let letter_after = |k: usize| {
-        cs[k + 1..].iter().find(|&&c| !(is_mark(c) || ignorable(c))).is_some_and(|&c| c.is_alphabetic())
+        cs[k + 1..].iter().find(|&&c| !(is_mark(c) || ignorable(c))).is_some_and(|&c| crate::chars::letter(c))
     };
     for (k, &c) in cs.iter().enumerate() {
         match c {
@@ -4648,7 +4648,7 @@ fn push_folded(out: &mut String, c: char) {
 
 /// Arabic punctuation as the tokenizer's marks (، ؛ ؟ ۔ → , ; ? .), so it makes a pause. Run after the tagger.
 pub fn punct(text: &str) -> std::borrow::Cow<'_, str> {
-    if !text.contains(['،', '؛', '؟', '۔']) {
+    if !crate::chars::any_byte(text, |b| matches!(b, 0xD8 | 0xDB)) || !text.contains(['،', '؛', '؟', '۔']) {
         return text.into();
     }
     text.chars()
@@ -4698,7 +4698,7 @@ pub fn tagger_off() -> bool {
 ///   a doubled consonant is a shadda; y after a consonant and before no vowel is ī;
 /// - el-, il-, al-, l- (hyphen, space or attached: elbet) is the article.
 pub fn arabizi(text: &str, d: Dialect) -> String {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     let mut out = String::with_capacity(text.len() * 3);
     let mut i = 0;
     while i < cs.len() {
@@ -4749,7 +4749,7 @@ enum Unit {
 
 /// One lower-case Arabizi word in vowelled Arabic script.
 fn arabizi_word(w: &str, d: Dialect) -> String {
-    let b: Vec<char> = w.chars().collect();
+    let b: Vec<char> = crate::chars::vec(&w);
     let east = matches!(d.region(), Region::Gulf | Region::Iq) && d != Dialect::Hijazi;
     let is_v = |c: char| matches!(c, 'a' | 'e' | 'i' | 'o' | 'u');
     let mut units: Vec<Unit> = Vec::new();
@@ -5157,7 +5157,7 @@ mod tests {
     #[test]
     fn construct_needs_a_noun_after_it() {
         let veto = |t: &str| {
-            let plain: Vec<char> = t.chars().collect();
+            let plain: Vec<char> = crate::chars::vec(&t);
             no_construct(&plain, plain.iter().position(|&c| c == 'ة').unwrap())
         };
         for t in ["الشنطة جديدة", "شنطة بدون سحاب", "شنطة وكتاب", "شوربة بالليمون", "خزانة فيها رفوف", "جارة بتطبخ", "بنتة مستعجلة تروح",

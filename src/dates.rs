@@ -231,7 +231,7 @@ fn hbs(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
     if n <= 31 && is_month(&lw) {
         // danas je prvi svibnja, but došao je prvog svibnja
         let before = latin(&t.c.text(i.saturating_sub(14), i));
-        let mut b = before.split(|c: char| !c.is_alphabetic()).filter(|w| !w.is_empty()).rev().skip_while(|w| matches!(*w, "je" | "bio" | "bit" | "će"));
+        let mut b = before.split(|c: char| !crate::chars::letter(c)).filter(|w| !w.is_empty()).rev().skip_while(|w| matches!(*w, "je" | "bio" | "bit" | "će"));
         let named = b.next().is_some_and(|w| matches!(w, "danas" | "sutra" | "jučer" | "juče" | "prekosutra"));
         let head = format!("{} {w}", ord(n, if named { "i" } else { "og" }));
         if let Some((k, y)) = t.number(e2).filter(|(_, y)| *y > 99) {
@@ -380,7 +380,7 @@ pub(crate) fn and_others(text: &str, lang: Lang) -> Option<String> {
         let next = tail.trim_start();
         // dr. sc., dr. med., dr. vet., dr. iur.
         let title = next.split_once('.').is_some_and(|(w, _)| matches!(w, "sc" | "med" | "vet" | "iur" | "dent" | "phil" | "theol" | "techn" | "ing" | "сц" | "мед" | "вет" | "инж"));
-        if title || next.starts_with(char::is_uppercase) || tail.starts_with(|c: char| c.is_alphanumeric()) {
+        if title || next.starts_with(char::is_uppercase) || tail.starts_with(|c: char| crate::chars::letter_or_number(c)) {
             continue;
         }
         out.push_str(&text[at..k + m.len()]);
@@ -405,20 +405,20 @@ pub fn spell(text: &str, lang: Lang) -> Option<String> {
         Lang::Lt => lithuanian,
         _ => return None,
     };
-    if !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X')) {
+    if !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
-        let joined = i > 0 && (c[i - 1].is_alphanumeric() || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–') && i > 1 && c[i - 2].is_ascii_digit());
+        let joined = i > 0 && (crate::chars::letter_or_number(c[i - 1]) || matches!(c[i - 1], '.' | ',' | ':' | '/' | '-' | '–') && i > 1 && c[i - 2].is_ascii_digit());
         let (e, found) = if c[i].is_ascii_digit() {
             let e = t.c.run(i);
             let n = (e - i <= 4 && !joined).then(|| t.c.text(i, e).parse().ok()).flatten();
             (e, n.and_then(|n| f(&t, i, e, n)))
-        } else if c[i].is_alphabetic() {
+        } else if crate::chars::letter(c[i]) {
             let e = t.c.letters(i);
             (e, (!joined).then(|| century(&t, &t.c.text(i, e), e, lang)).flatten())
         } else {

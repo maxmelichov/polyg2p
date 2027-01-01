@@ -821,7 +821,7 @@ impl Pass<'_> {
         }
         let mut w = String::new();
         let mut in_host = true;
-        let cs: Vec<char> = rest.chars().collect();
+        let cs: Vec<char> = crate::chars::vec(&rest);
         let flush = |w: &mut String, out: &mut Vec<String>, tld: bool, in_host: bool| {
             if w.is_empty() {
                 return;
@@ -906,16 +906,17 @@ pub(crate) fn sign_name(lang: Lang, k: usize) -> &'static str {
 /// The text with these numbers and signs in words; `None` when there are none.
 pub fn pass(text: &str, lang: Lang) -> Option<String> {
     let b = text.as_bytes();
-    let digits = b.iter().any(|x| x.is_ascii_digit()) || !text.is_ascii() && text.chars().any(|c| !c.is_ascii() && crate::native_digit(c).is_some());
+    let digits = crate::chars::has_digit(text) || crate::chars::has_native_digit(text);
     let p = Pass { c: Cursor(&[]), lang: if lang == Lang::ZhTw { lang } else { lang.base() }, say: entry(lang), chain: RefCell::new(None) };
     // (these read their own versions and addresses)
     let en = lang.base() == Lang::En || p.han();
     // a sign between two letters or digits, or before one: an address, a hashtag
-    let web = !en && b.windows(2).any(|w| matches!(w[0], b'.' | b'@' | b'#' | b'/') && (w[1].is_ascii_alphanumeric() || w[0] == b'#' && w[1] >= 0x80 || w[0] == b'/' && w[1] == b'/'));
+    // (the last byte has nothing after it)
+    let web = !en && crate::chars::any_byte(text.get(..text.len().saturating_sub(1)).unwrap_or(text), |x| matches!(x, b'.' | b'@' | b'#' | b'/')) && b.windows(2).any(|w| matches!(w[0], b'.' | b'@' | b'#' | b'/') && (w[1].is_ascii_alphanumeric() || w[0] == b'#' && w[1] >= 0x80 || w[0] == b'/' && w[1] == b'/'));
     if !digits && !web {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let p = Pass { c: Cursor(&c), ..p };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -927,7 +928,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                 None
             } else {
                 let glued = matches!(prev, 'v' | 'V') && !p.c.back(i.max(1) - 1).is_alphanumeric();
-                let joined = matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '€' | '$' | '£' | '#' | '_' | '@') && i > 1 && (c[i - 2].is_alphanumeric() || matches!(prev, '€' | '$' | '£' | '#'));
+                let joined = matches!(prev, '.' | ',' | '/' | ':' | '-' | '–' | '€' | '$' | '£' | '#' | '_' | '@') && i > 1 && (crate::chars::letter_or_number(c[i - 2]) || matches!(prev, '€' | '$' | '£' | '#'));
                 // (letters of a script without spaces may stand before a number)
                 let letter = prev.is_alphanumeric() && !(crate::text::unspaced(prev) || (0xAC00..=0xD7A3).contains(&(prev as u32)));
                 if !letter && !joined || glued {
@@ -975,7 +976,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         match found {
             Some((w, e)) => {
                 let apart = !p.space().is_empty();
-                if apart && !w.is_empty() && !(x == 'º' && w.starts_with(char::is_alphabetic)) && out.ends_with(|c: char| c.is_alphanumeric()) {
+                if apart && !w.is_empty() && !(x == 'º' && w.starts_with(crate::chars::letter)) && out.ends_with(|c: char| crate::chars::letter_or_number(c)) {
                     out.push(' ');
                 }
                 if w.starts_with(' ') {

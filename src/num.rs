@@ -44,7 +44,7 @@ pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
     let comma = decimal_point(lang);
     // (ru.rs groups by spaces only)
     let (thou, dec) = if comma { (',', '.') } else if lang == Lang::Ru { ('\u{A0}', ',') } else { ('.', ',') };
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let run = |i: usize| c.get(i..).map_or(0, |r| r.iter().take_while(|&&x| digit(x)).count());
     let mut out: Option<Vec<char>> = None;
     let mut i = 0;
@@ -65,7 +65,7 @@ pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
         };
         i = end;
         let sep = c.get(e).copied().unwrap_or(' ');
-        if n > 3 || c[start] == '0' || !matches!(sep, ',' | '.') || start > 0 && (c[start - 1].is_alphanumeric() || c[start - 1] == '/') {
+        if n > 3 || c[start] == '0' || !matches!(sep, ',' | '.') || start > 0 && (crate::chars::letter_or_number(c[start - 1]) || c[start - 1] == '/') {
             continue;
         }
         let mut groups = 0;
@@ -98,7 +98,7 @@ pub fn lend_signs(text: &str, lang: Lang) -> Option<String> {
     use crate::ruleset::{lend, lend_sign, LENT_SIGNS};
     let r = lang.rule_file()?.rules();
     r.numbers?;
-    if !text.contains(|c: char| c.is_ascii_digit()) || !text.contains(|c: char| matches!(c, '-' | '\u{2212}' | '%' | '°' | 'm' | 'g' | 'l')) {
+    if !crate::chars::has_digit(text) || !text.contains(|c: char| matches!(c, '-' | '\u{2212}' | '%' | '°' | 'm' | 'g' | 'l')) {
         return None;
     }
     // (these three write their own signs out)
@@ -115,7 +115,7 @@ pub fn lend_signs(text: &str, lang: Lang) -> Option<String> {
         }
     };
     let lends = |s: &str| !has(lang, s) && crate::ruleset::lenders(lang).any(|l| has(l, s));
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let at = |i: usize| c.get(i).copied().unwrap_or(' ');
     let digit = |i: usize| at(i).is_ascii_digit();
     let space = |x: char| matches!(x, ' ' | '\u{A0}' | '\u{202F}');

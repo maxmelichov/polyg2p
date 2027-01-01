@@ -1089,7 +1089,7 @@ impl Verbs {
 
     /// Long letters (one flag per fidel letter) of a folded word, none when no verb reading or when the readings disagree.
     pub fn flags(&self, key: &str) -> Vec<bool> {
-        let l: Vec<char> = key.chars().collect();
+        let l: Vec<char> = crate::chars::vec(&key);
         let mut flags = vec![false; l.len()];
         let marks = self.marks(&l);
         if let Some(m) = marks {
@@ -1264,7 +1264,7 @@ pub fn marks_abbr(text: &str, abbr: &'static [(Vec<char>, String)]) -> String {
 }
 
 fn marks_with(text: &str, read: bool, abbr: &'static [(Vec<char>, String)]) -> String {
-    let src: Vec<char> = text.chars().collect();
+    let src: Vec<char> = crate::chars::vec(&text);
     let mut s = String::with_capacity(text.len() + 16);
     let mut i = 0;
     while i < src.len() {

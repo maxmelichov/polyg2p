@@ -790,13 +790,13 @@ pub struct Out {
     pub cap: bool,
 }
 
-/// Takes the stress off the small words of `weak` inside a phrase. A word alone keeps it, and the last word of a phrase unless `at_end`
+/// Takes the stress off the small words (`weak`) inside a phrase. A word alone keeps it, and the last word of a phrase unless `at_end`
 /// (a preposition before its noun is weak, `hvad ser du på` is not; the postpositions of Hindi are weak there too).
-pub(crate) fn unstress(outs: &mut [Out], weak: &[&str], at_end: bool) {
+pub(crate) fn unstress(outs: &mut [Out], weak: impl Fn(&str) -> bool, at_end: bool) {
     for i in 0..outs.len() {
         let last = |k: usize| k + 1 == outs.len() || outs[k].pause_after;
         let alone = last(i) && (i == 0 || last(i - 1));
-        if !alone && (at_end || !last(i)) && weak.contains(&outs[i].src.as_str()) {
+        if !alone && (at_end || !last(i)) && weak(&outs[i].src) {
             outs[i].ph = outs[i].ph.replace('ˈ', "");
         }
     }
@@ -849,7 +849,7 @@ pub struct G2p {
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
 fn mid_word_quote(text: &str) -> String {
-    let cs: Vec<char> = text.chars().collect();
+    let cs: Vec<char> = crate::chars::vec(&text);
     cs.iter()
         .enumerate()
         .map(|(i, &c)| if c == '\u{2018}' && i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).map_or(false, |d| d.is_alphabetic()) { '\'' } else { c })
@@ -995,10 +995,10 @@ fn after_signs(read: &str, line: &str, lang: Lang) -> String {
 /// The text with a space for a no-break space between a number, or its period, and a letter; `None` when there is none.
 fn number_space(text: &str) -> Option<String> {
     let fixed = |c: char| matches!(c, '\u{a0}' | '\u{202f}');
-    if !text.contains(fixed) {
+    if !chars::any_byte(text, |b| matches!(b, 0xC2 | 0xE2)) || !text.contains(fixed) {
         return None;
     }
-    let c: Vec<char> = text.chars().collect();
+    let c: Vec<char> = crate::chars::vec(&text);
     let number = |i: usize| i > 0 && (c[i - 1].is_ascii_digit() || c[i - 1] == '.' && i > 1 && c[i - 2].is_ascii_digit());
     let out: String = (0..c.len()).map(|i| if fixed(c[i]) && number(i) && c.get(i + 1).is_some_and(|x| x.is_alphabetic()) { ' ' } else { c[i] }).collect();
     (out != text).then_some(out)
@@ -1376,7 +1376,7 @@ impl G2p {
                 };
                 let by_digit = digit_next(k.checked_sub(1).and_then(|i| runs.get(i)), true) || digit_next(runs.get(k + 1), false);
                 let run = if latin { flat(j.phonemize(seg)) } else { String::new() };
-                if latin && !by_digit && seg.split(|c: char| !c.is_alphabetic()).any(|w| spelled(w, &run)) {
+                if latin && !by_digit && seg.split(|c: char| !crate::chars::letter(c)).any(|w| spelled(w, &run)) {
                     let p = j.phonemize(&pending);
                     let mut en = self.phonemize_decoded(seg, Lang::En).trim().to_string();
                     if let Some((_, next)) = runs.get(k + 1) {
@@ -1632,7 +1632,7 @@ impl G2p {
         };
         // (its code points are private: a text that has them itself loses them)
         let typed;
-        let text = if text.contains(english_run::is_lent) {
+        let text = if chars::any_byte(text, |b| b == 0xF3) && text.contains(english_run::is_lent) {
             typed = text.replace(english_run::is_lent, "");
             &*typed
         } else {
@@ -1810,7 +1810,7 @@ impl G2p {
         // native digits of the Brahmic scripts are read as the ASCII digits
         let digits;
         let native = lang.is_indic() || matches!(lang, Lang::My | Lang::Km | Lang::Th | Lang::Lo) || lang.rule_file().is_some_and(|e| e.script != "Latn");
-        let text = if native && text.chars().any(|c| native_digit(c).is_some()) {
+        let text = if native && chars::has_native_digit(text) {
             digits = text.chars().map(|c| native_digit(c).unwrap_or(c)).collect::<String>();
             digits.as_str()
         } else {
@@ -1819,7 +1819,7 @@ impl G2p {
         // Finnish: thousands written with a space, minus signs, km/h (fi.rs)
         let fi_text = if lang == Lang::Fi { Some(fi::prenormalize(text)) } else { None };
         // vowel signs and viramas of other scripts stay in their words too (दिल्ली in English text)
-        let native = native || !text.is_ascii() && text.chars().any(|c| matches!(c as u32, 0x0600..=0x1CFF | 0x2C80..=0xABFF | 0x10A00..=0x1FFFF));
+        let native = native || chars::any_byte(text, |b| b >= 0xD8) && text.chars().any(|c| matches!(c as u32, 0x0600..=0x1CFF | 0x2C80..=0xABFF | 0x10A00..=0x1FFFF));
         let text = fi_text.as_deref().unwrap_or(text);
         let mut starts = trace.as_ref().map(|_| Vec::new());
         let toks = text::tokenize_at(text, native, lang != Lang::Fi, lang.rule_file().is_some(), starts.as_mut());
@@ -2494,7 +2494,7 @@ impl G2p {
             return v.clone();
         }
         // ʔ does not count: a Tagalog word list gives the probe word itself a final one
-        let sounds = |s: String| s.chars().filter(|c| c.is_alphabetic() && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | 'ʔ')).collect::<String>();
+        let sounds = |s: String| s.chars().filter(|c| crate::chars::letter(*c) && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ' | 'ʔ')).collect::<String>();
         let mut scratch = Vec::new();
         // (Lithuanian without its tagger, which asks for a millisecond a word and drops no letter)
         // (Danish and Swedish by their letter rules: the model behind the lexicon makes up a reading for a letter it hardly knows)
@@ -2569,7 +2569,7 @@ impl G2p {
                 let mut sub = Vec::new();
                 self.push_word(&mut sub, part, lang);
                 sub.into_iter().map(|o| o.ph).collect::<Vec<_>>().join(" ")
-            } else if id == 2 && w.chars().filter(|c| c.is_alphabetic()).count() == 1 {
+            } else if id == 2 && w.chars().filter(|c| crate::chars::letter(*c)).count() == 1 {
                 return None;
             } else {
                 // Cyrillic words of a language that has a file for them: az-cyrl, ku-cyrl (Arabic ones in a Kazakh text are Arabic)
@@ -2578,7 +2578,7 @@ impl G2p {
                 handed_over(|| self.phonemize(part, by)).unwrap_or_default()
             };
             let ph = ph.trim_matches(|c: char| c.is_whitespace() || matches!(c, '.' | ',' | '!' | '?' | ';' | ':'));
-            if ph.contains(|c: char| c.is_alphabetic()) {
+            if ph.contains(|c: char| crate::chars::letter(c)) {
                 read |= !own.contains(&id);
                 all.push(ph.to_string());
             }
@@ -2589,7 +2589,7 @@ impl G2p {
     /// The Bantu languages put their prefixes before an acronym, with a hyphen or without one (`i-NHK`, `iMS`, `yeFIC`), and names join
     /// one by a hyphen (`US-China`, `Super-G`): the acronym is spelled, the rest is read as a word.
     fn acronym_inside(&self, w: &str, lang: Lang, outs: &mut Vec<Out>) -> Option<String> {
-        if !w.chars().skip(1).any(|c| c.is_ascii_uppercase()) || !matches!(lang.code(), "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "luo" | "umb") {
+        if !w.bytes().skip(1).any(|b| b.is_ascii_uppercase()) || !matches!(lang.code(), "sw" | "zu" | "xh" | "sn" | "nso" | "ny" | "ln" | "lg" | "kam" | "luo" | "umb") {
             return None;
         }
         let parts: Vec<&str> = w.split(['-', '‐']).filter(|p| !p.is_empty()).collect();
@@ -2783,7 +2783,7 @@ impl G2p {
         if lang.is_non_latin()
             && parts.len() > 1
             && parts.iter().any(|p| is_latin_word(p))
-            && parts.iter().any(|p| p.chars().any(char::is_alphabetic) && !p.chars().any(is_latin_letter))
+            && parts.iter().any(|p| p.chars().any(crate::chars::letter) && !p.chars().any(is_latin_letter))
             && parts.iter().all(|p| is_latin_word(p) || !p.chars().any(is_latin_letter))
         {
             let mut ph = String::new();
@@ -2937,7 +2937,7 @@ impl G2p {
         }
         // NSA-na, NSA-mannen, LHV-s: the letter names, then the ending or the second member (a capitalised noun in Luxembourgish: NSA-Mann)
         if matches!(lang, Lang::Et | Lang::Lv | Lang::Lt | Lang::Nl | Lang::Af | Lang::Sv | Lang::Nb | Lang::Da | Lang::Lb) {
-            let lower_tail = |t: &str| t.chars().skip((lang == Lang::Lb && t.chars().count() > 1) as usize).all(char::is_lowercase) && t.chars().all(char::is_alphabetic);
+            let lower_tail = |t: &str| t.chars().skip((lang == Lang::Lb && t.chars().count() > 1) as usize).all(char::is_lowercase) && t.chars().all(crate::chars::letter);
             if let Some((head, tail)) = w.split_once('-').filter(|(h, t)| spell::is_acronym(h) && (*h != "TV" || matches!(lang, Lang::Et | Lang::Lv | Lang::Lt | Lang::Af)) && !t.is_empty() && lower_tail(t)) {
                 if let Some(sp) = spell::spell(head, lang) {
                     let ph = if tail == "s" { "s".to_string() } else { self.read_word(tail, &tail.to_lowercase(), lang, outs) };
@@ -3100,7 +3100,7 @@ fn by_alphabet(text: &str, lang: Lang) -> Lang {
     let letters = || text.chars().filter(|&c| !neutral(c));
     let Some(id) = letters().next().map(script_id).filter(|id| !own_scripts(lang).contains(id)) else { return lang };
     // (or a word that its file names as one Arabic does not have: ms-arab ساي)
-    let shown = || alphabet_file(id, lang).and_then(|l| l.rule_file()).is_some_and(|e| text.split(|c: char| !c.is_alphabetic()).any(|w| e.rules().shown_by.contains(&w)));
+    let shown = || alphabet_file(id, lang).and_then(|l| l.rule_file()).is_some_and(|e| text.split(|c: char| !crate::chars::letter(c)).any(|w| e.rules().shown_by.contains(&w)));
     if letters().any(|c| script_id(c) != id) || text.nfc().all(plain) && !(id == 17 && shown()) {
         return lang;
     }
@@ -3112,7 +3112,7 @@ fn by_alphabet(text: &str, lang: Lang) -> Lang {
 fn foreign_id(w: &str, lang: Lang) -> Option<u8> {
     let mut ids = w.chars().filter(|&c| !neutral(c)).map(script_id);
     let id = ids.next().filter(|&id| id != 0 && !own_scripts(lang).contains(&id))?;
-    if id == 2 && w.chars().filter(|c| c.is_alphabetic()).count() == 1 {
+    if id == 2 && w.chars().filter(|c| crate::chars::letter(*c)).count() == 1 {
         return None; // α β γ are symbols
     }
     (ids.all(|x| x == id) && !lang.rule_file().is_some_and(|e| e.rules().reads(w))).then_some(id)
@@ -3314,7 +3314,7 @@ fn script_of(l: Lang) -> u8 {
 /// `text` cut into runs of Latin-script words (ASCII or Latin-1/Extended letters, with the spaces, apostrophes,
 /// hyphens and periods between them) and the text around them, in order, as (is Latin, run).
 fn latin_runs(text: &str) -> Vec<(bool, &str)> {
-    let is_l = |c: char| c.is_alphabetic() && (c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F));
+    let is_l = |c: char| crate::chars::letter(c) && (c.is_ascii_alphabetic() || matches!(c as u32, 0x00C0..=0x024F));
     let mut out = Vec::new();
     let (mut start, mut in_l) = (0usize, false);
     let mut last_l_end = 0usize;

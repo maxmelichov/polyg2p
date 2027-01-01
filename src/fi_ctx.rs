@@ -60,7 +60,7 @@ pub fn decisions(g: &G2p, outs: &[Out], hit: impl Fn(&Out) -> bool) -> Vec<Optio
     }
     let Some(net) = model(g) else { return res };
     let (text, offs) = encoder_input(outs);
-    let sc: Vec<char> = text.chars().collect();
+    let sc: Vec<char> = crate::chars::vec(&text);
     let hits: Vec<usize> = (0..outs.len()).filter(|&i| offs[i].is_some() && hit(&outs[i]) && !outs[i].pause_after).collect();
     let spans: Vec<(usize, usize)> =
         hits.iter().map(|&i| (offs[i].unwrap(), outs[i].src.chars().count() + outs[i].punct.chars().count())).collect();
