@@ -1,19 +1,14 @@
-// Udi (dialect of Nizh), in the Cyrillic alphabet of the primer "Nanay muz" (2013); the alphabet of V. Gukasyan (1974), with the palochka, and
-// the Latin alphabet of the school books of Azerbaijan (2010 to 2016) are read too: ru.wikipedia.org "Удинский язык", table of the alphabets.
+// Udi (dialect of Nizh), in the Cyrillic alphabet of the primer "Nanay muz" (2013).
 // The Latin alphabet of 1994 is not read: its ı is both a vowel and the mark of the ejectives.
-// Sources: Wikipedia "Udi language" (inventory after Hewitt 2004, alphabets), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Udi"
-// (letters beside sounds); numbers: the same series and G. Hewitt in E. Chan, Numeral systems of the world; сакъо- 21 to 39 and the hundreds:
-// the Udi Genesis (ebible.org: saqʼovuy, muğbaç̌).
-// ъ after a vowel is the pharyngealised vowel, after ш ж дж ч the hard (pharyngealised) consonant. The letters with ' or the palochka, and къ,
-// are read as unaspirated consonants [tː], not as ejectives: "the lack of ejectives is a striking feature of Udi", minlang.iling-ran.ru "Удинский
-// язык" (Institute of Linguistics, Moscow; describes Nizh). Older grammars and Hewitt write them as ejectives.
-// Stress is not written, and "its nature has not been studied" (same page); it is put on the last syllable (Wiktionary haˈzar).
+// ъ after a vowel is the pharyngealised vowel, after ш ж дж ч the hard (pharyngealised) consonant. The letters with ' or the palochka, and къ, are read as
+// unaspirated consonants [tː], not as ejectives: "the lack of ejectives is a striking feature of Udi", minlang.iling-ran.ru "Удинский язык" (Institute of
+// Linguistics, Moscow; describes Nizh).
+// Stress is not written, and "its nature has not been studied"; it is put on the last syllable.
 name = Udi
 alias = udi-ru
 script = Cyrl
 dotless_i = yes
 status = indicative
-gold = wikt_udi
 decimal = запятая
 minus = минус
 apostrophe = ʼ
@@ -117,7 +112,7 @@ HC = а е о р с х у к м т н а е о у
 уъ > uˤ
 ыъ > əˤ
 е > jɛ / #_ | {VL}_
-// Latin alphabet of Azerbaijan (2010); the caron, also typed as a breve, marks the pharyngealised vowel and the strong consonant
+// The caron, also typed as a breve, marks the pharyngealised vowel and the strong consonant
 a > ɑ
 b > b
 c > d͡ʒ

@@ -1,13 +1,11 @@
-// Ashéninka of the Pichis (Peru), in the spelling of SIL's course: c qu = [k], ch [t͡ʃʰ], ty [t͡ʃ], ts [t͡sʰ], tz [t͡s], th [tʰ], g [ɰ], v [β], [w] after o,
-// py my qy ry vy palatalised, j [h], doubled vowels long; i after sh, ts, tz is [ɨ], o before a palatal or v is [u].
+// Ashéninka of the Pichis (Peru), in the spelling of SIL's course: c qu = [k], ch [t͡ʃʰ], ty [t͡ʃ], ts [t͡sʰ], tz [t͡s], th [tʰ], g [ɰ], v [β], [w] after o, py
+// my qy ry vy palatalised, j [h], doubled vowels long; i after sh, ts, tz is [ɨ], o before a palatal or v is [u].
 // A stop after a nasal is voiced in an unstressed syllable.
-// Stress, as the course describes it for careful speech: long vowels and diphthongs are stressed except at the end; from the start
-// of the word, or from such a syllable, every second syllable, never the last; shi and tsi pass the stress to the syllable before.
+// Stress, as the course describes it for careful speech: long vowels and diphthongs are stressed except at the end; from the start of the word, or from such a
+// syllable, every second syllable, never the last; shi and tsi pass the stress to the syllable before.
 // The main stress is on the last long syllable among the last four, else on the last stressed one. In words of two syllables: the first.
-// Sources: J. Payne, "Lecciones para el aprendizaje del idioma ashéninca", SIL (1989, second edition 2008), lesson 1 (alphabet) and
-// lesson 2 (stress); Wikipedia "Ashéninka language" (consonant table of the Pichis variety after Payne).
-// The silent i after sh and ts and the ministry's alphabet of 2019 are not covered (their rules were not read). k, b, ky, by are read
-// as c, v, qy, vy. Numbers: 1 to 3 are native, above that Spanish is used (E. Mihas in Chan's list).
+// The silent i after sh and ts and the ministry's alphabet of 2019 are not covered (their rules were not read). k, b, ky, by are read as c, v, qy, vy. Numbers: 1
+// to 3 are native, above that Spanish is used.
 name = Ashéninka (Pichis)
 alias = asheninka pichis-asheninka
 script = Latn
@@ -107,7 +105,7 @@ none
 %{L} >> ˌ{L} / #{C}*%{V}{C}*_{C}*{V} | ˌ{V}{C}*%{V}{C}*_{C}*{V}
 // weak: Ci before a long syllable loses it
 ˌ{I} > %{I} / _{C}*ˌ{G} | _{C}*ˌ{L}(i̯|e̯)
-// in a word of four short syllables Ci gives it to an a after it
+// in a word of four short syllables it goes to an a after it
 %a > ˌa / #{C}*%{V}{C}*ˌ{I}{C}*_{C}*%{V}{C}*#
 ˌ{I} > %{I} / #{C}*%{V}{C}*_{C}*ˌa{C}*%{V}{C}*#
 // shi, tsi

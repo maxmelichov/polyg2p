@@ -1,9 +1,9 @@
 // Kadiwéu (Mato Grosso do Sul, Brazil), Guaicuruan.
-// ǥ = [ʁ] (a uvular stop between speakers), also typed g or ɡ with a stroke; g = [ɡ], k = [q], c = [k], q = [q], x = [t͡s], j = [d͡ʒ], w = [ʋ], y = [j]; four vowels a e i o; doubled letters are long, vowels are written double where they are stressed.
+// ǥ = [ʁ] (a uvular stop between speakers), also typed g or ɡ with a stroke; g = [ɡ], k = [q], c = [k], q = [q], x = [t͡s], j = [d͡ʒ], w = [ʋ], y = [j]; four
+// vowels a e i o; doubled letters are long, vowels are written double where they are stressed.
 // d between vowels = [ɾ], o after t d n l = [u] unless another vowel follows. Letters of the Portuguese article; the English one gives x = [t͡ʃ] and w = [w].
-// Hidden: the last syllable of a sentence loses its voice; stress has no simple rule in the sources and no mark is given.
-// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_cadiu%C3%A9u (alphabet with sounds, length, numbers), https://en.wikipedia.org/wiki/Kadiw%C3%A9u_language. Numbers: also
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kadiweu.htm; the Portuguese article says Portuguese numbers are replacing them: used above 100.
+// Hidden: the last syllable of a sentence loses its voice; stress has no simple rule in the sources and no mark is given. Numbers: the Portuguese article says
+// Portuguese numbers are replacing them: used above 100.
 name = Kadiwéu
 alias = kadiweu caduveo cadiuéu
 script = Latn

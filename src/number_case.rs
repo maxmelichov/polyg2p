@@ -2,10 +2,7 @@
 //! et `88-ga` kaheksakümne kaheksaga, tr `4'e` dörde), or a noun whose case the number takes (fi `15 minuutissa` viidessätoista, et
 //! `5 aasta pärast` viie, lt `iki 5` penkių, pl `20. rocznica` dwudziesta).
 //!
-//! Only cases that the text shows. Sources: hu, Akadémiai helyesírási szabályzat (12th ed., helyesiras.mta.hu) and hu.wikipedia.org, Számnév; et,
-//! en.wikipedia.org, Estonian grammar (nominative, genitive and partitive of the numerals); lt, en.wikipedia.org, Lithuanian grammar (dviejų
-//! kambarių); pl, pl.wikipedia.org, Kropka (lata 20. "lata dwudzieste", t. 16. "tom szesnasty"); tr, tr.wikipedia.org, Kesme işareti; fi, the
-//! sources of fi.rs.
+//! Only cases that the text shows.
 
 use crate::cursor::Cursor;
 use crate::fi::Case;

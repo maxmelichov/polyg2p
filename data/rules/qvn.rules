@@ -1,11 +1,7 @@
-// North Junín Quechua (San Pedro de Cajas, Tarma, Junín; Yaru group, Peru): chr is the retroflex affricate [ʈ͡ʂ] (-chru of place,
-// yachray), ch is [t͡ʃ]; long vowels are written double; ll is written l where it became l.
-// Sources: Wikipedia "North Junín Quechua" and es.wikipedia "Quechua del norte de Junín" (consonants: no stop q, but [χ] beside [x] in
-// San Pedro de Cajas; three vowels, length); V. Domínguez Condezo 2006, "Particularidades fonéticas del quechua Yaru-Huánuco"
-// (retroflex in Junín and Pasco, fricative q). Written q is read [χ], h and j [x]; Tarma has [x] for both.
-// The opening of i and u next to q is taken over from the relatives (the texts write both qutu- and olqo).
-// Numbers: the forms of the neighbours (qva.rules) with the retroflex in the words that have it in the table of numerals of
-// es.wikipedia "Lenguas quechuas" (Pacaraos, Proto-Quechua), and in pachrak 100, which has the same old sound. Not checked against a text. This file builds on qvm.rules.
+// North Junín Quechua (San Pedro de Cajas, Tarma, Junín; Yaru group, Peru): chr is the retroflex affricate [ʈ͡ʂ] (-chru of place, yachray), ch is [t͡ʃ]; long
+// vowels are written double; ll is written l where it became l. Written q is read [χ], h and j [x]; Tarma has [x] for both.
+// The opening of i and u next to q is taken over from the relatives (the texts write both qutu- and olqo). Not checked against a text. This file builds on
+// qvm.rules.
 name = North Junín Quechua
 alias = qvn-pe
 script = Latn

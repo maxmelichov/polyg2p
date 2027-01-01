@@ -1,12 +1,9 @@
 // Digo (Chidigo; Kenya, Tanzania), the spelling of the Digo Language and Literacy Project.
-// Sources: Swahili Wikipedia "Kidigo" (five vowels, no difference of length; the list of the consonant letters); Wikipedia "Digo language" (the alphabet is that of Swahili with
-// more combinations; ph is the voiced bilabial fricative or approximant); numbers with their sounds: S. Nicolle in Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy): ts ch ng, e o as ɛ ɔ, r as ɾ, a nasal vowel in tahu.
 // dz zh gb kp are read by their letters, one consonant each. m' is a syllabic m. Two vowels side by side are two syllables, never one long vowel.
 // The nasal vowel of tahu and the other number words with h (from an old nt) is hidden by the spelling and is not written, as h also comes from other sounds.
 // The number page says that Digo has no tones; none are written. No stress in the sources.
 // Numbers: the list and the same words in print: mirongo for the tens, magana for the hundreds. No word for 0 and for the million.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 name = Digo
 alias = chidigo kidigo dig-ke dig-tz
 script = Latn

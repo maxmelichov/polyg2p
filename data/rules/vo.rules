@@ -1,13 +1,9 @@
-// Volapük (Schleyer 1880; the modern spelling and vocabulary of de Jong 1931).
-// Sources: Wikipedia "Volapük" (letters, phonology, stress); numerals
-// written in one word per group of three digits as in the grammar at volapuk.evertype.com (teltumkildegfolmil lultummäldegvel).
+// Volapük.
 // One letter, one sound, no diphthongs. The norm lets c j s z be voiced next to voiced sounds; the file writes the voiceless ones.
-// Stress is always on the last vowel; the question clitic -li does not move it. The secondary stress of compounds needs their
-// division and is not written.
+// Stress is always on the last vowel; the question clitic -li does not move it. The secondary stress of compounds needs their division and is not written.
 name = Volapük
 alias = vol
 script = Latn
-gold = vol_latn_broad
 
 [pre]
 ꞛ > ä

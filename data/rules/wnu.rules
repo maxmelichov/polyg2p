@@ -1,9 +1,7 @@
 // Usan or Wanuma (Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: G. Reesink's words in phonetic notation (after "Structures and their Functions in Usan", 1987) in the ASJP Database, "Usan": ʔamb say, ʔur belly, jaɡwai fish, moroɡan bird, munon man, uben hand,
-// beside the same words in the texts (qamb, qur, munon, uben); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Usan" (G. Reesink, 2010: number words).
 // q is ʔ, y j, g ɡ, ng ŋɡ. a stands for two vowels, a (qamb) and a higher central one (mag eye, aib big), which the texts do not part; it is read a.
 // Stress is not described in the sources opened.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Usan
 alias = usan wanuma
 script = Latn

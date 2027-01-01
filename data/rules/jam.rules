@@ -1,15 +1,9 @@
 // Jamaican Creole (Patwa), the Cassidy-JLU spelling; common English-like spellings (cyaan, duppy, back) are read as far as rules can.
-// Sources: Wikipedia "Cassidy/JLU orthography" (letter table) and "Jamaican Patois"; APiCS Online, survey chapter "Jamaican" by
-// Farquharson (vowels ɪ ɛ a o ʊ iː aː uː ɪɛ aɪ oʊ ʊo, nasal vowels written -hn, ɹ); number words: English Wiktionary (Jamaican
-// Creole cardinal numbers), Wikivoyage "Jamaican Patois phrasebook" (how they are joined).
-// The letters again in the handout "Spelling Jamaican the Jamaican way" of the Jamaican Language Unit (2001, mona.uwi.edu/dllp).
-// Stress: S. Gooden, "The Phonology and Phonetics of Jamaican Creole Reduplication" (Ohio State, 2003), chapter 5.2: the first heavy syllable
-// (long vowel, diphthong or closed: agaam, baabi, nigl.ekful), else the last but one (suˈmadi). Words marked otherwise in the lexicon (5 to 8 %:
-// uman, wikid), and the secondary stress two syllables away, are not written. Initial b d g are often implosive; not written.
+// Stress: the first heavy syllable (long vowel, diphthong or closed: agaam, baabi, nigl.ekful), else the last but one (suˈmadi). Words marked otherwise in the
+// lexicon (5 to 8 %: uman, wikid), and the secondary stress two syllables away, are not written. Initial b d g are often implosive; not written.
 name = Jamaican Creole
 alias = patwa patois en-jm-patwa
 script = Latn
-gold = jam_latn_broad
 thousands = ,
 decimal = paint  // the English word in this spelling, no source found
 

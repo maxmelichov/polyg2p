@@ -1,7 +1,7 @@
 // Karo Batak (North Sumatra, Indonesia), the Latin spelling.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:btx: é e, e ə, ë ɯ, ng ŋ, y j. https://id.wikipedia.org/wiki/Bahasa_Batak_Karo, read 2026-12-24: c t͡ʃ, j d͡ʒ, ny ɲ. Books often leave the marks away: plain e is always read ə.
+// Letters and sounds: e ə, ë ɯ, ng ŋ, j d͡ʒ, ny ɲ. Books often leave the marks away: plain e is always read ə.
 // The Batak script is not read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Batak-Karo.htm (K. Anderbeck), 1 to 10, in IPA there, spelled here; from 11 on that list has words of two languages, so all other numbers are read in Indonesian (our choice, no source for the language says so).
+// Numbers: from 11 on that list has words of two languages, so all other numbers are read in Indonesian (our choice).
 name = Karo Batak
 alias = karo batak-karo
 script = Latn

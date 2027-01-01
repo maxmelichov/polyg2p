@@ -1,5 +1,4 @@
-//! The NST Swedish lexicon (`sv-nst.lex`, CC0, shipped with the Python package): words outside the built-in
-//! table are read from it, and the compound splitter takes its parts from it.
+//! Words outside the built-in table are read from it, and the compound splitter takes its parts from it.
 use polyg2p::{G2p, Lang};
 
 fn g2p() -> G2p {
@@ -24,7 +23,6 @@ fn compound_parts_from_the_lexicon() {
 
 #[test]
 fn abbreviations_are_not_compound_parts() {
-    // mag (magister), utb (utbildning), tis (tisdag) are NST abbreviation rows, left out of the lexicon
     let g = g2p();
     assert_eq!(g.phonemize("Magnus säger att arten är utbredda i Arktis.", Lang::Sv), "mˈaŋnɵs sˈɛjər at ˈɑːʈən ɛːr ˈʉːtbrˌɛda iː ˈarktɪs.");
 }

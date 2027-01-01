@@ -1,9 +1,6 @@
 // Worrorra (north-west Kimberley, Western Australia), the spelling published by the Kimberley Language Centre.
-// Source: M. Clendon, "Worrorra: a language of the north-west Kimberley coast" (University of Adelaide Press 2014): tables 2.1 and 2.2 (letter = sound), pages 24 and 25
-// (the stops are voiceless, voiced after a nasal; rr is t at the end of a word and before b), pages 38 to 41 (stress: on the last syllable but one; words of three syllables
-// mostly on the first, or on a long last vowel). Wikipedia "Worrorra language" has the same sounds.
 // ee oo are the long iː uː, e o the long ɛː ɔː. rr is voiceless before a consonant; this is not written. The stress moves with the sentence.
-// The spelling of the Gospel of J. R. B. Love (ŋ ą ḁ) is another one and is not read.
+// The spelling of the older Gospel (ŋ ą ḁ) is another one and is not read.
 // Numbers: no list of number words was found; digits are read in English, the language of the schools.
 name = Worrorra
 alias = worora worrora

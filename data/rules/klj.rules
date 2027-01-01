@@ -1,13 +1,10 @@
-// Khalaj (central Iran), in the Latin spelling Wiktionary uses for it (Azerbaijani letters, a circumflex for a long vowel);
-// speakers have no standard script. Written from published descriptions: en.wikipedia.org/wiki/Khalaj_language (Shcherbak
-// 1997 and Doerfer cited there; phoneme tables, vowel length, falling diphthongs).
-// â is the long back vowel of the region, ɒː; îe ûo yâa are long vowels with a glide; q is uvular, ğ is ʁ (ɣ in the table),
-// Stress: last syllable of nouns and infinitives, first in the words for here, there, where, what.
+// Speakers have no standard script.
+// â is the long back vowel of the region, ɒː; îe ûo yâa are long vowels with a glide; q is uvular, ğ is ʁ (ɣ in the table), Stress: last syllable of nouns and
+// infinitives, first in the words for here, there, where, what.
 name = Khalaj
 alias = xalaj khalaj klj-latn
 script = Latn
 thousands = ,
-gold = klj_latn_broad klj_latn_narrow
 dotless_i = yes
 
 [classes]
@@ -104,8 +101,7 @@ final
 % = dərsəd
 
 [num]
-// Sources: English Wiktionary, Khalaj entries (1 to 90, 100, 1000), the same words as G. Doerfer's list in E. Chan, "Numeral Systems of the World's Languages", "Khalaj", for 1 to 50,
-// 100 and 1000 (he has əlli ôn "50 + 10" for 60, and so on to 90, and miŋk for 1000). Zero and the words from a million on are loans, the ordinals are by rule.
+// Zero and the words from a million on are loans, the ordinals are by rule.
 %cardinal
 0: sıfır
 1: bî

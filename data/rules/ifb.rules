@@ -1,9 +1,10 @@
 // Batad Ifugao (Banaue, Philippines), Latin spelling of the dictionary.
-// Sources: L. Newell and F. Poligon, Batad Ifugao Dictionary (1993), sections 4 and 5 (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_ifb_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Batad Ifugao" (transcribed).
-// The apostrophe is the glottal stop everywhere but at the start of a word, where it is added. A macron is a long vowel. The sixth vowel (ə) is written a, as in the dictionary.
-// Regular variants in the source: b d g before a vowel are p with a velar release, t͡ʃ and kʰ; l is ɺ before i e and ɻ at the end of a syllable; y is ʒ after a consonant and beside i u; h is ħ at the end of a syllable.
+// The apostrophe is the glottal stop everywhere but at the start of a word, where it is added. A macron is a long vowel. The sixth vowel (ə) is written a, as in
+// the dictionary.
+// Regular variants in the source: b d g before a vowel are p with a velar release, t͡ʃ and kʰ; l is ɺ before i e and ɻ at the end of a syllable; y is ʒ after a
+// consonant and beside i u; h is ħ at the end of a syllable.
 // Length is on the syllable before the last of a stem, never in closed syllables; stress is not described.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Batad Ifugao
 alias = ifugao-batad batad ifb-ph
 script = Latn

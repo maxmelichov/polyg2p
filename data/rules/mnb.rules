@@ -1,8 +1,10 @@
 // Muna (Southeast Sulawesi, Indonesia).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:mnb: letters and sounds: dh d̪, bh ɓ, gh ʁ, w ʋ, ng ŋ; b p before u may be trilled, not shown; c j in loans; two like vowels are one long vowel.
-// Stress: "almost invariably penultimate" (R. van den Berg, Muna historical phonology, Nusa 33, 1991, https://www.bahasamuna.org/sites/www.bahasamuna.org/files/uploads/1991%20Muna%20Historical%20Phonology.pdf ); each vowel is a syllable of its own there, so a long vowel at the end of a word has the stress.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Muna.htm (R. van den Berg): 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and 3000 to 9000 are built with the forms of the tens: our guess. From 10,000 on numbers are read in Indonesian.
-// No word for zero was found. 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Letters and sounds: bh ɓ, gh ʁ, w ʋ, ng ŋ.
+// Stress: "almost invariably penultimate" (R. van den Berg, Muna historical phonology, Nusa 33, 1991); each vowel is a syllable of its own there, so a long vowel
+// at the end of a word has the stress.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and 3000 to 9000 are built with the forms of the tens: our guess. From 10,000 on numbers are read
+// in Indonesian.
+// No word for zero was found. 0 is read in Indonesian; this is our choice.
 name = Muna
 alias = wuna muna-id
 script = Latn

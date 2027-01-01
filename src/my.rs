@@ -8,9 +8,6 @@
 //!
 //! Notation: the tone after the syllable in Chao letters: low ˨, high ˥, creaky ˥˧ with a creaky vowel (a̰); a syllable
 //! closed by ʔ and a reduced one (ə) have none. ɴ is the final nasal, which nasalizes the vowel; n̥ m̥ ŋ̊ ɲ̥ l̥ are voiceless.
-//!
-//! Sources: https://en.wikipedia.org/wiki/Burmese_language#Phonology and Burmese_alphabet for the values and the sandhi;
-//! Zawgyi code points after Google's myanmar-tools (Apache-2.0); word list: tools/my_words.py and NOTICE.
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -857,7 +854,7 @@ fn is_zawgyi(text: &str) -> bool {
     listed(&from_zawgyi(text)) > listed(text)
 }
 
-/// Zawgyi to Unicode, after the mapping of Google's ZawgyiToUnicodeConverter (language-resources, Apache-2.0).
+/// Zawgyi to Unicode, after the mapping of Google's ZawgyiToUnicodeConverter.
 fn from_zawgyi(text: &str) -> String {
     // the marks of one letter in Unicode order
     fn rank(c: char) -> u8 {

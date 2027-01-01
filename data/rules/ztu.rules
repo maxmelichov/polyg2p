@@ -1,13 +1,11 @@
-// Güilá Zapotec (San Pablo Güilá and San Dionisio Ocotepec, Oaxaca) in the Laa'z xtizanu alphabet: x = [ʃ], ẍ = [ʒ], tx = [t͡ʃ], ts = [t͡s];
-// a› (also a>) is the creaky vowel [a̰], a' the checked one [aʔ]; n̈ l̈ r̈ (or a line below) are the weak sonorants [n l ɾ], r alone is the trill;
-// y after a consonant = [j]. Tones: á ˥, à ˩, ǎ ˩˥, â ˥˩.
-// Sources: A. L. Arrieta Zamudio, "Juan Flojo (Jwân̈y Plôg)", Tlalocan 24, 2019, and F. Arellanes and others, "La siembra", Tlalocan 27/2, 2022
-// (both: table of letters and sounds); French Wikipedia "Zapotèque de Güilá" (alphabet); G. A. Broadwell, "It ain't necessarily S(V)O", LFG05,
-// 2005 (San Dionisio spelling: xh = [ʃ], dx = [d͡ʒ], ch = [t͡ʃ], c qu = [k], rr = the trill, doubled vowels long).
-// The older spelling with colons (bu:unny), used in the Declaration of Human Rights, has no key in these sources: its colons are dropped, a
-// vowel + h is read plain, and its x is [ʃ] as well. A plain vowel with low tone in an open last syllable can lose its voice towards its end
-// ("puede llegar a", Arrieta): not written. No [num]: no source at hand.
-// Digits are read in Spanish; this is our choice, no source for the language says so.
+// Güilá Zapotec (San Pablo Güilá and San Dionisio Ocotepec, Oaxaca) in the Laa'z xtizanu alphabet: x = [ʃ], ẍ = [ʒ], tx = [t͡ʃ], ts = [t͡s]; a› (also a>) is the
+// creaky vowel [a̰], a' the checked one [aʔ]; n̈ l̈ r̈ (or a line below) are the weak sonorants [n l ɾ], r alone is the trill; y after a consonant = [j]. Tones:
+// á ˥, à ˩, ǎ ˩˥, â ˥˩.
+// Letters and sounds: xh = [ʃ], dx = [d͡ʒ], ch = [t͡ʃ].
+// The older spelling with colons (bu:unny), used in the Declaration of Human Rights, has no key in these sources: its colons are dropped, a vowel + h is read
+// plain, and its x is [ʃ] as well. A plain vowel with low tone in an open last syllable can lose its voice towards its end ("puede llegar a"): not written. No
+// [num]: no source at hand.
+// Digits are read in Spanish; this is our choice.
 name = Güilá Zapotec
 alias = zapoteco-guila san-dionisio-zapotec ztu-mx
 script = Latn

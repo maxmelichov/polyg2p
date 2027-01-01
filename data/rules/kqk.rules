@@ -1,10 +1,9 @@
 // Kotafon (Kotafon Gbe; Mono, Benin), Latin alphabet of the national languages of Benin.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Ayizo_language, which has Ayizo, Kotafon and Gbesi together: a sound for every letter. A vowel before n that closes the syllable is nasal: https://fr.wikipedia.org/wiki/Ayizo_(langue).
-// Tone marks as in ayb: acute ˥, grave ˩, caron ˩˥, circumflex ˥˩ (the page calls the acute rising and the grave falling); the macron, a neutral tone there, is not shown. Tone without a mark is not guessed.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kotafongbe.htm (H. Poidi-Gblem), in IPA there, spelled with these letters here, nasal vowels with the tilde: 1 to 31, 40, 41, the tens, 100, 200, 1000, 2000. 42 to 99 by the
-// pattern of 41, and what follows a hundred with nkun, are our guess.
+// Tone marks as in ayb: acute ˥, grave ˩, caron ˩˥, circumflex ˥˩ (the page calls the acute rising and the grave falling); the macron, a neutral tone there, is
+// not shown. Tone without a mark is not guessed.
+// Numbers: 1 to 31, 40, 41, the tens, 100, 200, 1000, 2000. 42 to 99 by the pattern of 41, and what follows a hundred with nkun, are our guess.
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Kotafon Gbe
 alias = kotafon ko-gbe kogbe

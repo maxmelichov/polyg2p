@@ -1,16 +1,12 @@
-// Wayuu (Wayuunaiki, Guajiro) in the ALIV spelling: ü = [ɨ], l the lateral flap [ɺ], r the trill, j = [h], y = [j], ' = glottal
-// stop, doubled letters long. e o are open.
+// Wayuu (Wayuunaiki, Guajiro) in the ALIV spelling: ü = [ɨ], l the lateral flap [ɺ], r the trill, j = [h], y = [j], ' = glottal stop, doubled letters long. e o
+// are open.
 // Stress: the first syllable when it has a long vowel or is closed, else the second; written accents win.
 // A circumflex is a nasal vowel in a few emphatic words (ââ yes, êêjü smell).
-// Sources: Wikipedia "Wayuu language"; Spanish Wikipedia "Idioma wayú" (stress rule, long consonants, nasal vowels). Number words: D. Captain in E. Chan,
-// "Numeral Systems of the World's Languages" (Numeralbank copy), to 200, 1000 and 2000 (300 to 900 like 200); miyon: Wayuu Wikipedia; zero "there is none":
-// Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 name = Wayuu
 alias = wayuunaiki guajiro
 script = Latn
 status = indicative
 apostrophe = ʼ
-gold = johansson_guc // tools/cldf_gold.py
 
 [classes]
 V = a ɛ i ɔ u ɨ aː ɛː iː ɔː uː ɨː ã ɛ̃ ĩ ɔ̃ ũ ãː ɛ̃ː ĩː ɔ̃ː ũː

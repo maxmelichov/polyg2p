@@ -1,9 +1,7 @@
-// Wallisian (Fakaʻuvea, East Uvean).
-// Sources: A. Livingston, "East Uvean: A condensed grammar" (University of Washington, 2016): sounds, stress on the penultimate mora, spelling, numerals (table 11);
-// Wikipedia "Wallisian language" and French Wikipedia "Wallisien" (alphabet, macron, acute accent for the definitive stress), French Wikipedia "Futunien" (circumflex
-// for the macron). g is ŋ, the apostrophe ʔ, the macron a long vowel. Every vowel is a mora: a long last vowel has the stress, else the one before the last.
-// Length and the glottal stop are often left out in writing; what is not written is not guessed. Letters of foreign names are read with the
-// nearest sound of the language.
+// Wallisian (Fakaʻuvea, East Uvean). g is ŋ, the apostrophe ʔ, the macron a long vowel. Every vowel is a mora: a long last vowel has the stress, else the one
+// before the last.
+// Length and the glottal stop are often left out in writing; what is not written is not guessed. Letters of foreign names are read with the nearest sound of the
+// language.
 // Numbers: mā stands before the units only (1111 afe teau hogofulu mā tahi).
 name = Wallisian
 alias = fakauvea fakaʻuvea east-uvean wls-wf
@@ -17,7 +15,7 @@ thousands = .
 L = aː eː iː oː uː
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 fa > fā
 fae > faʻe
 fetuu > fetuʻu

@@ -2,7 +2,6 @@
 // c qu = [k], k = [q]; lh = [ɬ]; x = [ʃ]; tz = [t͡s]; hu = [w]; ' = [ʔ], not written at the beginning of a word; a line above = long vowel.
 // Hidden: the creaky voice of vowels, seen only where a ' follows.
 // Stress: the last syllable when it ends in a consonant other than ' or has a long vowel, else the last but one; exceptions carry the accent.
-// Source: A. A. Reid and others, "Gramática totonaca de Xicotepec de Juárez" (Instituto Lingüístico de Verano 1991; in Spanish: chapter 1 on the letters and the accent; the numerals).
 // Numerals: the same grammar, 1 to 100 by twenties; hundreds and thousands are Spanish there. Zero is Spanish.
 name = Xicotepec Totonac
 alias = totonaco-xicotepec too-mx

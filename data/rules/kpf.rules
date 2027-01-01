@@ -1,6 +1,6 @@
 // Komba (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Komba" (letters and allophones, after N. and G. Southwell 1972 and the phonology sheet of 1981); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Komba" (N. Southwell: number words in IPA, written here in the spelling).
-// â is ɐ, two like vowels a long one. b g are β ɣ between vowels; the ɾ that d becomes there is written r, so a written d between vowels (names: Yuda) stays d. gw kw are rounded consonants. h stands before a long vowel that begins without voice, and in names.
+// â is ɐ, two like vowels a long one. b g are β ɣ between vowels; the ɾ that d becomes there is written r, so a written d between vowels (names: Yuda) stays d.
+// gw kw are rounded consonants. h stands before a long vowel that begins without voice, and in names.
 // The stress is not described there: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
 name = Komba
 alias = komba

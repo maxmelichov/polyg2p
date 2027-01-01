@@ -175,18 +175,15 @@ fn vowel(v: u32) -> &'static str {
 const CFG: Cfg = Cfg { base: indic::MLYM, inh: "ɐ", cons, vowel, voicing: true, final_virama: "ɨ", anu_m: false };
 
 pub fn word(lw: &str) -> String {
-    // ന before a dental stop is dental (അന്താക്ഷരി ɐn̪daːkʂɐɾi)
-    // ന്റ is the alveolar nasal + alveolar stop nd (എന്റെ ˈende), as in the standard descriptions of Malayalam
-    // phonology and Wiktionary's ml-IPA; the ന + virama + റ cluster reads "nr" here. The plain stops voice after the nasal of
-    // their place, as between vowels (സന്തോഷം sɐn̪doːʂɐm); the aspirates keep their letter (ഗ്രന്ഥം ɡɾɐn̪tʰɐm).
-    // റ്റ is the alveolar stop: geminate tː after a vowel (കാറ്റ് kaːtːɨ, പറ്റി pɐtːi), plain t after a consonant
-    // (സ്റ്റ st, ക്റ്റ kt: loans); both are read through ത, which this table also writes t.
+    // The plain stops voice after the nasal of their place, as between vowels (സന്തോഷം sɐn̪doːʂɐm); the aspirates keep their letter (ഗ്രന്ഥം ɡɾɐn̪tʰɐm).
+    // റ്റ is the alveolar stop: geminate tː after a vowel (കാറ്റ് kaːtːɨ, പറ്റി pɐtːi), plain t after a consonant (സ്റ്റ st, ക്റ്റ kt: loans); both are read through
+    // ത, which this table also writes t.
     let lw = lw.replace("\u{0D4D}\u{0D31}\u{0D4D}\u{0D31}", "\u{0D4D}\u{0D24}").replace("\u{0D31}\u{0D4D}\u{0D31}", "\u{0D24}\u{0D4D}\u{0D24}");
     // the au length mark ൗ (U+0D57) alone is the modern spelling of the au sign ൌ (U+0D4C = െ + ൗ); it was dropped
     // (പൗരൻ read as pɐɾɐn)
     let lw = lw.replace("\u{0D46}\u{0D57}", "\u{0D4C}").replace('\u{0D57}', "\u{0D4C}");
-    // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (Wiktionary writes it in 380 of its 416
-    // words with ിക്കു and all 49 with യ്ക്കു; ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of അടിക്കുറിപ്പ് is not
+    // the kk of the verb endings -ിക്കുക -ിക്കും -ിക്കുന്നു, -യ്ക്കുക is palatal, kːj (ചിരിക്കുക cirikːjuɡɐ, അടയ്ക്കുക ɐɖɐkːjuɡɐ); the noun-initial kk of
+    // അടിക്കുറിപ്പ് is not
     let mut lw = lw;
     if lw.contains("ക്കു") {
         for tail in ["ക", "ം", "ന്ന", "മ്പ", "വാ", "മോ"] {

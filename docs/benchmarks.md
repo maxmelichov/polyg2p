@@ -2,30 +2,17 @@
 
 Accuracy and speed of polyg2p and six other text-to-IPA systems, on the same words and the same sentences, for the 64 built-in languages that have a word
 list to compare with. [Languages, accuracy and speed](built-in-languages.md#accuracy-and-speed) has the short form of this page. The languages read by rule files are
-in [languages.md](languages.md).
+in [languages.md](languages.md). The programs that measured the scores are not in the repository.
 
 | System | Version | Kind | Languages here |
 |---|---|---|---|
-| polyg2p | this repository, 2026-12-25 | rules, lexicons and small models | 64 |
+| polyg2p | this repository, December 2026 | rules, lexicons and small models | 64 |
 | [espeak-ng](https://github.com/espeak-ng/espeak-ng) | 1.52, through phonemizer 3.6.0 | rules and lexicons | 59 |
 | [goruut](https://github.com/neurlang/goruut) | 0.8.0, through pygoruut 0.8.1 | dictionaries and small neural models | 63 |
 | [gruut](https://github.com/rhasspy/gruut) | 2.4.0 | dictionaries, unknown words by a model | 13 |
 | [epitran](https://github.com/dmort27/epitran) | 1.36.0 | letter rules, English through flite | 51 |
 | [misaki](https://github.com/hexgrad/misaki) | 0.9.4 | dictionary, unknown words by espeak-ng | English |
 | [g2p_en](https://github.com/Kyubyong/g2p) | 2.1.0 | dictionary, unknown words by a neural model | English |
-
-## How the numbers are made
-
-One tool, one data file. [tools/benchmark.py](../tools/benchmark.py) does every step, and every score and speed is in [benchmarks.tsv](benchmarks.tsv):
-
-```console
-uv run tools/benchmark.py words SYSTEM            # 1. every system reads the word lists
-taskset -c 4 uv run tools/benchmark.py speed SYSTEM   # 2. and the sentences, on one core
-uv run tools/benchmark.py score                   # 3. score everything into benchmarks.tsv and write the tables
-uv run tools/benchmark.py tables --check          # 4. are the tables up to date?
-```
-
-To look at the misses of one language: `uv run tools/eval_acc.py de --data data-out --all --show 40`.
 
 ## How words are scored
 
@@ -39,9 +26,9 @@ wrong. A cell is empty when the system does not read the language as installed h
 Every system writes the same sound in its own way, so the output and the reference are folded before they are compared. There are two folds, and each
 favours somebody:
 
-- **The language's own fold** (`tools/collapse_<lang>.py`, `tools/eval_acc.py`) is fine: only real differences count, not `ɾ` for `t` or a tie bar. It was
+- **The language's own fold** is fine: only real differences count, not `ɾ` for `t` or a tie bar. It was
   written while looking at polyg2p's output, so where another system uses other symbols a part of its errors is notation (Estonian and Danish most of all).
-- **One coarse fold for all** ([tools/wide_fold.py](../tools/wide_fold.py)) is the same for every language and system: no stress, length, tone or diacritics, one letter
+- **One coarse fold for all** is the same for every language and system: no stress, length, tone or diacritics, one letter
   for neighbouring vowels, one r, one l. It counts as wrong whatever only one side writes out, such as Spanish ð for d, German ʁ, the n after a Portuguese
   nasal vowel and the final glottal stop of Malay. That costs polyg2p and espeak-ng most and favours systems that copy the plain style of the reference.
 
@@ -58,13 +45,13 @@ Where the two folds disagree on the winner, the systems are closer than either t
 
 Other limits:
 
-- polyg2p's rules were written with these lists at hand, so they are not a held-out test for it; the page of each language has its held-out scores. The
+- polyg2p's rules were written with these lists at hand, so they are not a held-out test for it. The
   dictionaries of the other systems may contain the same words.
 - Chance alone moves a score by about 5 points on 300 words, 1.8 on 3,000 and 0.7 on 20,000. Uzbek, Swahili and Sinhala have fewer than 400 words, Xhosa 874.
 - The words of Mandarin and Cantonese are written in traditional characters; goruut has no reading for some of them. The tones of Mandarin are written in too
   many ways for the fine fold, so only polyg2p is scored there.
 - epitran's released rules for Afrikaans add ɛː to every word. epitran can read Mandarin with a dictionary that was not installed here.
-- A few languages score lower than on 2026-12-22 because their readings now follow speech where Wiktionary writes a more formal form: Tamil ச as s and
+- In a few languages the readings follow speech where Wiktionary writes a more formal form: Tamil ச as s and
   ன்ற as ndr, Hindi पहले with e, and single letters read by their names.
 
 ## All words, the language's own fold
@@ -327,7 +314,7 @@ Russian stress is scored through vowel reduction. It uses the `ru_*.lex` diction
 [russian.md](russian.md).
 
 The optional lexicons come from Wiktionary too, so scoring them on Wiktionary is optimistic. Built from 90% of WikiPron and
-scored on the other 10% (2026-11-03, before the Swedish NST lexicon):
+scored on the other 10% (the rules of Swedish without its packaged lexicon):
 
 | | rules only | with lexicon |
 |---|---|---|
@@ -343,7 +330,7 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 20,000 Tatoeba sentences (the same for every system; Sinhala, Gujarati and Zulu have fewer than 200 and are left out). A system that needs more than
 5 seconds is timed on the sentences it has read by then.
 
-- polyg2p is timed inside Rust (`examples/speed.rs`). espeak-ng is called through phonemizer in its batch mode, so the Python wrapper is a part of its time.
+- polyg2p is timed inside Rust. espeak-ng is called through phonemizer in its batch mode, so the Python wrapper is a part of its time.
   goruut is called through its Python package, which sends each sentence to a local server, and that is a part of its time too. The others are Python.
 - gruut's dictionaries come without a database index, and as installed it reads 2 to 82 sentences per second. The table gives its speed after
   `CREATE INDEX w ON word_phonemes(word)` in each of them.
@@ -415,13 +402,13 @@ Sentences per second on one core of an AMD Ryzen 9 7950X, without start-up: the 
 | Xhosa | `xh` | **112,970** |  |  |  | 21,079 |
 | Esperanto | `eo` | **187,820** | 39,986 | 1,092 |  | 13,014 |
 
-† Timed before the model of 2027-01-01. Now about 59,000 (Swedish) and 52,000 (Danish) sentences of Tatoeba per second, [timed on a laptop](results/da.md#a-model-for-the-words-the-lexicon-does-not-have-2027-01-01).
+† Timed before these languages had a model for unlisted words. Now about 59,000 (Swedish) and 52,000 (Danish) sentences of Tatoeba per second, timed on a laptop.
 
 <!-- /speed -->
 
 ### An Apple M5 laptop, one core and ten
 
-Sentences per second on up to 20,000 Tatoeba sentences per language, Apple M5 laptop with 10 cores, 2026-12-22. One core: `examples/speed.rs`,
+Sentences per second on up to 20,000 Tatoeba sentences per language, Apple M5 laptop with 10 cores. One core: inside Rust,
 first pass over the text, without start-up. All cores: the CLI, start-up included. espeak-ng 1.52 runs in one process through `phonemizer` in
 batch mode.
 
@@ -450,9 +437,6 @@ Russian, Persian, Urdu and Arabic run a neural model over the sentence and are m
 per second on one core. That is roughly 1 to 2.5 ms per sentence, far below the cost of speech synthesis. Bengali and Belarusian read every
 new word with a small model.
 
-Earlier versions of this page gave espeak-ng about 10k sentences per second and polyg2p 35 to 65 times that. Those numbers compared all
-cores with one, and espeak-ng measured faster when it was run again; they are replaced by the table above.
-
 An unknown English word costs about 0.5 ms in the default model and 1.6 ms in the large one. Finished words are remembered per thread.
 
 Peak memory of the CLI on 5,000 sentences: English 18 MB, German 14 MB, Persian 33 MB, Arabic 38 MB, Russian with its dictionaries and
@@ -460,18 +444,13 @@ context model 82 MB. The lexicons are memory-mapped, so several processes share 
 
 ## Whole sentences
 
-`tools/sentence_cmp.py` runs both engines on every Tatoeba sentence in the
+Both engines read every Tatoeba sentence in the
 language, 8.8 million sentences in all, so context rules, elision and sandhi
-count. Words are aligned one to one and compared after the same collapse.
+count. Words are aligned one to one and compared after the same folding.
 Where the two disagree, WikiPron decides who is right. Most differences are
 words WikiPron cannot settle, such as names, loanwords and notation; the last
-two columns count only the words it can. Measured on 2026-11-03, commit 4269d83; later
-fixes reduced the right-hand column further on 200k-sentence samples.
-
-```console
-uv run tools/sentence_cmp.py de tatoeba/deu.tsv --data data-out
-SHOW_ESP=40 uv run tools/sentence_cmp.py de tatoeba/deu.tsv 200000 --data data-out   # list where espeak wins
-```
+two columns count only the words it can. Measured in November 2026
+with an earlier version.
 
 | Language | sentences | words | words that differ | polyg2p right, espeak wrong | espeak right, polyg2p wrong |
 |---|---|---|---|---|---|
@@ -497,26 +476,11 @@ SHOW_ESP=40 uv run tools/sentence_cmp.py de tatoeba/deu.tsv 200000 --data data-o
 ⁵ Finnish writes boundary gemination and nasal assimilation across words
 (*tehdä seuraavaksi* → `tˈehdæs sˈeuraavaksi`, *on kaunis* → `oŋ kˈaunis`).
 A word-by-word comparison scores these as errors although the sentence is
-right: of the 9,270 "espeak right" words on origin/main, 9,250 were this
-notation and 20 were word-level differences. On the Finnish branch
-(`fix/finnish`, same 152,906-sentence export) the table row reads 1,214 and
-13,716; before it read 1,150 and 9,270, with 2.29% of words differing. The
-rise is more gemination written in the right place (connegatives, more
-infinitives, `-da/-ta` forms), which the isolated-word gold counts as
-"espeak right"; word-level differences where espeak is right fell from 20 to
-8. Hand-labelled gemination precision rose from 94.0% (141 of 150 events) to 150 of 150, see `docs/results/fi.md`.
-
-Finnish length notation changed after those measurements: every long consonant
-is now written with `ː` (`pˈalːo`, not `pˈallo`) and a non-stop boundary
-gemination marks the next word's first consonant. The collapsed comparison
-against WikiPron is unchanged (99.5% / 99.3%); exact-string agreement with
-espeak on the 14,638 top words falls from 96.7% to 81.3% by design, and the
-table above (word-by-word against espeak) was measured before the change.
+right, so nearly all words in the last column are this notation.
 
 ## English specifics
 
-Measured on 2026-12-22, details and development scores in [results/en.md](results/en.md). Each test set is a fifth of its
-source, cut by sha256 before scoring and scored once. None of these sets is in the repository or in any training data.
+Each test set is a fifth of its source, set apart before scoring and scored once. None of these sets is in the repository or in any training data.
 
 | test set | items | polyg2p | espeak-ng |
 |---|---|---|---|
@@ -528,7 +492,7 @@ source, cut by sha256 before scoring and scored once. None of these sets is in t
 | written forms (dates, money, times, ...), PolyNorm en-US | 106 | **85.8%** | 40.6% |
 | written forms, NeMo text normalization tests | 97 | **81.4%** | 30.9% |
 
-Words outside the dictionary, 6,000 WikiPron words, mostly names (a development set): polyg2p 47.6% with 14.1% phone errors, espeak-ng
+Words outside the dictionary, 6,000 WikiPron words, mostly names, also used while the model was made: polyg2p 47.6% with 14.1% phone errors, espeak-ng
 45.5% with 13.8%. So the two are about level on unknown names.
 
 The heteronym model (`en_homograph.g2p`, 2.2 MB, 337 words) is in the wheel. Without the file a heteronym keeps its dictionary

@@ -1,4 +1,3 @@
-//! Dutch with the list that ships (nl-int.lex): the vowels where Wiktionary backs the rules against the list, and the signs of the rules.
 use polyg2p::{G2p, Lang};
 
 #[test]

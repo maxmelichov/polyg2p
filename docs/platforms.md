@@ -1,6 +1,6 @@
 # Platforms
 
-| System | Processor | Wheel |
+| System | Processor | The workflow builds a wheel |
 |---|---|---|
 | Linux, glibc 2.17 or newer | x86_64, arm64 | yes |
 | Linux, musl (Alpine) | x86_64, arm64 | yes |
@@ -8,13 +8,12 @@
 | macOS 10.12 or newer | x86_64 | yes |
 | Windows | x86_64, arm64 | yes |
 
-**What is tested.** So far version 0.3.0 has been tested on Linux x86_64, and an earlier state of it on an Apple M5 laptop. The other rows are what the workflow for the wheels is written to do, and its first run on GitHub is still to come: for every
-pull request it builds each wheel, installs it on one version of that system (macOS 15, Windows 11 or Server 2025, Ubuntu 24.04, Alpine) and runs `bindings/python/tests/smoke.py` (`.github/workflows/wheels.yml`). The Rust tests run on
-Linux x86_64.
+**What is tested.** Version 0.4.0 has been tested on macOS for arm64 (an Apple M5) and on Linux for arm64 (glibc 2.17, in a container): the Rust tests, and the
+wheel with `bindings/python/tests/smoke.py` on Python 3.9 and 3.14; on macOS the source package too. For Linux x86_64 only the wheel was tested, on an emulated
+processor. Nothing else in the table has been tested: it is what the workflow for the wheels (`.github/workflows/wheels.yml`) is written to build, install and
+try on each system, and that workflow has not run yet.
 
-Version 0.1.0 on PyPI has fewer wheels: Linux (glibc) and macOS on x86_64 and arm64, and Windows on x86_64.
-
-**Python.** One wheel serves CPython 3.9 and newer (`abi3-py39`). The smoke test runs on 3.9 and 3.14; on Windows for arm64 on 3.11 and 3.14, and on Alpine on 3.13. PyPy and the free-threaded builds have no wheel.
+**Python.** One wheel serves CPython 3.9 and newer (`abi3-py39`). The smoke test was run on 3.9 and 3.14. PyPy and the free-threaded builds have no wheel.
 
 **From source.** Everything else, 32-bit systems too, needs a Rust toolchain of 1.88 or newer ([rustup](https://rustup.rs)) and is not tested:
 
@@ -24,7 +23,7 @@ uv pip install "git+https://github.com/maxmelichov/polyg2p#subdirectory=bindings
 
 ## Differences between processors
 
-The rules and the word lists give the same phonemes everywhere. The neural models (Russian, Persian, Urdu, Arabic, English homographs) may differ in a few sentences:
+The rules and the word lists give the same phonemes everywhere. The neural models (Russian, Lithuanian, Persian, Urdu, Arabic, English homographs) may differ in a few sentences:
 
 On aarch64 CPUs with the dot-product extension the neural models use an int8 kernel; `POLYG2P_INT8=0` forces f32.
 
@@ -40,3 +39,7 @@ cd bindings/python && RUSTFLAGS="--cfg polyg2p_portable" maturin build --release
 ```
 
 The flag has no effect on other architectures.
+
+The small networks that read words outside the lists (Danish, Swedish, English and others) multiply and add in one rounding on arm64 and on
+x86_64 with AVX2 and FMA. Every other target rounds twice: older x86_64 processors, 32-bit x86 and ARM, and WebAssembly. A rare word may be read
+differently there.

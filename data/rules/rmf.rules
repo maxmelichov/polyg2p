@@ -1,13 +1,8 @@
-// Finnish Romani (Kalo), in the spelling of the 1971 orthography committee, used in Finland since: long vowels doubled as in Finnish, tš dž ȟ,
-// ph th kh.
-// Sources: K. Granqvist, "Suomen romanikieli" (Kielikello, 2001): tš dž = t͡ʃ d͡ʒ, ȟ = x, aa ii long, stress on the first syllable;
-// K. Granqvist, "Finnish Romani phonology and dialect geography" (SKY Journal of Linguistics 15, 2002): n before velars, ng, long consonants,
-// stress; Wikipedia "Finnish Romani language" (sounds) and "Romani alphabets" (letters). Numbers: Granqvist in E. Chan, "Numeral Systems
-// of the World's Languages", put into this spelling.
-// From them: a is ɑ, v ʋ; ng is ŋɡ at the end of a word and before a consonant, ŋ between vowels. The letters of loans, c q w x z å, have no
-// stated value; they are read as in Finnish. Not written: b d g without voice, h for x or kh, v as u after a vowel, all "often" in speech.
-// The daily style builds most numbers by paraphrase (Kielikello); the full forms are given. 31 to 99 join with ta like 21 to 29.
-// 0 is read in Finnish; this is our choice, no source for the language says so.
+// Finnish Romani (Kalo), in the spelling of the 1971 orthography committee, used in Finland since: long vowels doubled as in Finnish, tš dž ȟ, ph th kh.
+// From them: a is ɑ, v ʋ; ng is ŋɡ at the end of a word and before a consonant, ŋ between vowels. The letters of loans, c q w x z å, have no stated value; they
+// are read as in Finnish. Not written: b d g without voice, h for x or kh, v as u after a vowel, all "often" in speech.
+// The daily style builds most numbers by paraphrase; the full forms are given. 31 to 99 join with ta like 21 to 29.
+// 0 is read in Finnish; this is our choice.
 name = Finnish Romani
 alias = kalo kaalo kaale finnish-kalo rmf-fi rom-fi
 script = Latn

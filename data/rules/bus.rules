@@ -1,12 +1,8 @@
 // Bokobaru (Zogbẽ, Kaiama Busa; Nigeria, Benin).
-// Sources: Wikipedia "Busa language (Mande)" (the page covers Busa and Bokobaru: sounds with their letters, 7 vowels, "length is represented with a double vowel and everything else is
-// written the way it is in the IPA"; tilde nasal; prenasalised mb nd ng nz); French Wikipedia "Alphabet des langues nationales (Bénin)" (Boo: tone acute high, grave low;
-// tilde with a tone mark; ↄ is a printed form of ɔ).
 // The apostrophe between vowels is a glottal stop (awɛɛ'aagↄ̃; the numeral list has ʔ there). r is ɾ. ny is n and y. c j x occur in names only.
-// Tone (three levels) is written on some words: a mark is read, a syllable without one gets no sign.
-// Numbers: R. Jones in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bokobaru", by twenties with subtraction (19 "twenty less one"). From 31 on units are added with awɛɛ
-// as after 20, without subtraction. Thousands with the Fula loan bↄrↄ; the list has waa sↄↄro (five two hundreds) as well.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Tone (three levels) is written on some words: a mark is read, a syllable without one gets no sign. From 31 on units are added with awɛɛ as after 20, without
+// subtraction. Thousands with the Fula loan bↄrↄ; the list has waa sↄↄro (five two hundreds) as well.
+// 0 is read in English; this is our choice.
 name = Bokobaru
 alias = bokobaru zogbe busa-bokobaru
 script = Latn

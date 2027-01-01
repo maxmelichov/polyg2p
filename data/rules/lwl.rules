@@ -1,18 +1,11 @@
 // Eastern Lawa (Bo Luang, Thailand), Thai letters.
-// Sources: Thai Wikipedia "ภาษาเลอเวือะ", which gives the letter and vowel tables of the Royal Society of Thailand (manual of 2015, made for
-// Western Lawa) and the additions for Eastern Lawa (ฌ is ʄ, อฺ and เาฺะ are ɒ, vowel sequences with a hyphen), and the Eastern sounds (บ ด are
-// ɓ ɗ, ฮ + sonorant is voiceless); E. Munn, "A Phonological Reanalysis of Eastern Lawa" (JSEALS 10, 2017), as cited there;
-// Wikipedia "Lawa language" (stress on the last syllable, presyllables with ə).
 // บ ด are p t at the end of a syllable; a line under บ ด ฆ writes mb nd ŋɡ; a short vowel without a final consonant ends in ʔ.
 // Vowel length does not contrast. ซ ล อ before the first consonant of a word are presyllables sə lə ʔə.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Eastern Lawa" (G. Blok), written by the same tables,
-// without the creaky voice.
 // The list has no zero: the Thai word is read.
 name = Eastern Lawa
 alias = lawa bo-luang lwl-th
 script = Thai
 thousands = ,
-gold = lwl_thai_broad
 
 [classes]
 // ฃ is no letter of Lawa: it stands here for the hyphen of vowel sequences; ʼ and ̱ belong to the consonant

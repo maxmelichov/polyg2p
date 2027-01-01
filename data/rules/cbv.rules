@@ -2,10 +2,8 @@
 // h = [ʔ], j = [h], jw = [ʍ]; ʉ = [ɨ]; ch = [t͡ʃ]; c qu = [k]; y = [j]; tilde = nasal vowel, written once in a nasal stretch and left out beside m n ñ.
 // Tone: the texts put an acute on some vowels; the source of 1979 wrote tone with figures and says nothing of the acute: it is left out.
 // Hidden: nasal vowels beside m n ñ and after the first of a nasal stretch, tone, stress (not described): no mark. f l s v z only in loans.
-// Source: "Fonología del cacua" in "Sistemas fonológicos de idiomas colombianos" 4 (Instituto Lingüístico de Verano 1979; in Spanish: phonemes, table of phonemes and letters).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 12:40, 14:17, 15:36, Luke 2:37, John 5:5;
-// https://ebible.org/details.php?id=cbv), put together by the same pattern. Four is native too, but only as a phrase of its own ("each has a partner":
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cacua.htm): from four on Spanish, as the text has it from five on.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 12:40, 14:17, 15:36, Luke 2:37, John 5:5), put together by the same pattern.
+// Four is native too, but only as a phrase of its own ("each has a partner"): from four on Spanish, as the text has it from five on.
 name = Cacua
 alias = kakua cbv-co
 script = Latn

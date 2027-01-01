@@ -1,11 +1,8 @@
 // Sakapulteko (Guatemala, Sacapulas), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Sakapultek language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after DuBois 1981 and Mó Isém 2007,
-// final stress, glottal stop before a first vowel); Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 4 (letters of the 1987 alphabet, texts);
-// the Academy's grammar (final stress).
-// j is [x], ky is [kʲ], r is a tap. Stops are aspirated at the end of a syllable (read as: at the end of a word or before a consonant). Long vowels also occur without stress. Stress on the last syllable.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Normativa Tujaal (2026), sections 3.22.1 and 3.22.2 (almg.org.gt/gramatica): 1 to 20, the twenties to 380, the four-hundreds to 7,600, 8000,
-// the rest after them (juk'aal juun 21, ka'q'o' lujk'aal 1000); zero: Gramática Pedagógica Tujaal (2025), chapter XI. 8,001 to 15,999 are not listed there, they are formed by the same rule; from
-// 16,000 on in Spanish (our choice). In speech Spanish numbers are also used (jun syeento 100, miil 1000: Chan's "Numeral Systems of the World's Languages").
+// j is [x], ky is [kʲ], r is a tap. Stops are aspirated at the end of a syllable (read as: at the end of a word or before a consonant). Long vowels also occur
+// without stress. Stress on the last syllable.
+// Numbers: 1 to 20, the twenties to 380, the four-hundreds to 7,600, 8000, the rest after them (juk'aal juun 21, ka'q'o' lujk'aal 1000). 8,001 to 15,999 are not
+// listed there, they are formed by the same rule; from 16,000 on in Spanish (our choice). In speech Spanish numbers are also used (jun syeento 100, miil 1000).
 // Per cent, units and letter names are the Spanish ones.
 name = Sakapulteko
 alias = sacapulteco sakapultek

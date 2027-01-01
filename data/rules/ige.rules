@@ -1,8 +1,9 @@
-// Igede (Benue, Nigeria), the spelling with dots.
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Igede", kept by the Rosetta Project, https://archive.org/details/rosettaproject_ige_ortho-1: every letter with its sound. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ng ŋ, nm ŋ͡m, kp gb. a is also the rare ə, which the spelling does not tell apart.
+// Igede (Benue, Nigeria), the spelling with dots. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ng ŋ, nm ŋ͡m, kp gb. a is also the rare ə, which the spelling does not tell
+// apart.
 // Tone "is not written in the orthography except in a few minimal pairs"; the marks are dropped.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Igede.htm (R. Bergman), in IPA there, without tones here: a system of twenties and four hundreds, 1 to 30, the tens, 100, 140, 200, 400, 1000, 2000. All others up to 7999 are built like these: our guess; larger numbers are read in English.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: a system of twenties and four hundreds, 1 to 30, the tens, 100, 140, 200, 400, 1000, 2000. All others up to 7999 are built like these: our guess;
+// larger numbers are read in English.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Igede
 alias = egede igedde
 script = Latn

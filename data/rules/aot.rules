@@ -1,18 +1,14 @@
 // Atong (A·tong; Garo Hills, Meghalaya, India), the Latin orthography of S. van Breugel's Atong Spelling Guide. No tones.
-// Source: https://en.wikipedia.org/wiki/Atong_language_(Sino-Tibetan) (the table of phonemes and letters, s, glottalization).
-// Notation: s is aspirated at the beginning of a syllable, plain at its end; i behind a vowel is the glide j; y is ə; double
-// vowels (loans) are long; the raised dot or apostrophe is ʔ at the end of the syllable.
-// A glottalized final before a vowel (man'-ok manʔ.nok) is not doubled: the hyphenated form is a citation form.
-// Numbers: S. Brahma in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), the decimal set, to 2000,
-// written in the orthography. The older counting by twenties is not used.
-// 0 is read in Bengali; this is our choice, no source for the language says so.
+// Notation: s is aspirated at the beginning of a syllable, plain at its end; i behind a vowel is the glide j; y is ə; double vowels (loans) are long; the raised
+// dot or apostrophe is ʔ at the end of the syllable.
+// A glottalized final before a vowel (man'-ok manʔ.nok) is not doubled: the hyphenated form is a citation form. The older counting by twenties is not used.
+// 0 is read in Bengali; this is our choice.
 name = Atong
 alias = atong a-tong
 script = Latn
 thousands = ,
 numbers = en-in
 status = indicative
-gold = aot_latn_broad
 
 [classes]
 V = a e i o u y

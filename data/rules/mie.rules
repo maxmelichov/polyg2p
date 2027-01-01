@@ -1,13 +1,12 @@
-// Ocotepec Mixtec (Santo Tomás Ocotepec, Oaxaca, Mexico) in the older spelling of the printed texts: c qu = [k], h = the glottal stop [ʔ] (vehe = veʼe), cu before a vowel = [kʷ],
-// ch = [t͡ʃ], x = [ʃ], j = [x], ñ = [ɲ], doubled vowels long, n at the end of a word or syllable = a nasal vowel. The common alphabet (k, ꞌ) is read too.
+// Ocotepec Mixtec (Santo Tomás Ocotepec, Oaxaca, Mexico) in the older spelling of the printed texts: c qu = [k], h = the glottal stop [ʔ] (vehe = veʼe), cu
+// before a vowel = [kʷ], ch = [t͡ʃ], x = [ʃ], j = [x], ñ = [ɲ], doubled vowels long, n at the end of a word or syllable = a nasal vowel. The common alphabet (k,
+// ꞌ) is read too.
 // Tone: á high (˥), ā middle (˧), no mark = low; the low tone gets no sign. Of a vowel written twice with two marks each has its own tone.
 // n before a stop belongs to the next syllable (nd nch nc).
-// A vowel after m n ñ is nasal, not written and added here (norm, 3.1.2.2.1), with a like vowel beside it or across ʔ. Before m n ñ vowels only tend to be nasal
-// (es.wikipedia): not written. Stress is not described: no mark.
-// Sources: es.wikipedia "Lenguas mixtecas" (h and ʼ, c qu and k, what acute, macron and no mark stand for in the older spelling); INALI and Ve'e Tuʼun Savi, "Norma de escritura del Tuʼun Savi (idioma mixteco)" (in Spanish: letters with their phonemes for all varieties,
-// nasal and long vowels).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
-// 13:18; https://ebible.org/details.php?id=mieNT), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is Spanish.
+// A vowel after m n ñ is nasal, not written and added here (norm, 3.1.2.2.1), with a like vowel beside it or across ʔ. Before m n ñ vowels only tend to be nasal:
+// not written. Stress is not described: no mark.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation 13:18),
+// put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is Spanish.
 name = Ocotepec Mixtec
 alias = mixteco-ocotepec mie-mx
 script = Latn

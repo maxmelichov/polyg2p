@@ -1,8 +1,7 @@
 // Doromu-Koki (Central Province, Papua New Guinea), the spelling of the workshop of 2002 and of the New Testament.
-// Sources: Wikipedia "Doromu language" (table of letters and sounds of the spelling of 2002, chart of the consonants, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Doromu-Koki" (R. Bradshaw: number words in IPA).
 // t k are aspirated, v is β, r ɾ, e ɛ. Names keep the spelling they have in English: th ph ch are read t f k in them, y between consonants i.
 // Stress is not described in the sources opened: none is marked.
-// The numbers above 10 are read in English; this is our choice, no source for the language says so.
+// The numbers above 10 are read in English; this is our choice.
 name = Doromu-Koki
 alias = doromu doromu-koki koki
 script = Latn

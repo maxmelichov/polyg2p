@@ -1,13 +1,11 @@
 // Dyula (Jula; Côte d'Ivoire, Burkina Faso), the alphabet of the Burkina Faso language commission (28 letters).
-// Sources: Wikipedia "Dyula language" (letter values, long and nasal vowels, after Hien 2000).
-// c and j are palatal stops in the table; written t͡ʃ d͡ʒ, as in Bambara and as N. Severance hears c (t͡ʃɛmɛ, hundred).
-// Doubled vowels are long. A vowel + n before a consonant or at the end is nasal and the n is silent, also before the
-// suffix -ya and the plural -w (hɔrɔnya, minw). ny and sh of older texts are read as ɲ and ʃ.
+// c and j are palatal stops in the table; written t͡ʃ d͡ʒ.
+// Doubled vowels are long. A vowel + n before a consonant or at the end is nasal and the n is silent, also before the suffix -ya and the plural -w (hɔrɔnya,
+// minw). ny and sh of older texts are read as ɲ and ʃ.
 // Tone is written only in dictionaries and in a few word pairs; the marks and the apostrophe of the article are dropped.
 // Letter names: French.
-// Numbers: M. Diakité and N. Severance in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy); miliyɔn as in
-// Bambara is not in that list.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: miliyɔn as in Bambara is not in that list.
+// 0 is read in French; this is our choice.
 name = Dyula
 alias = jula dioula dyu-ci dyu-bf
 status = unmeasured

@@ -1,16 +1,14 @@
-// Waigali (Nuristani Kalasha, Kalasha-ala; Afghanistan), in the Latin transcription of A. Degener's grammar, the one of its Wiktionary entries.
+// Waigali (Nuristani Kalasha, Kalasha-ala; Afghanistan), in the Latin transcription of its grammar.
 // There is no everyday spelling with a described alphabet; the Arabic script is not read.
-// Sources: Wikipedia "Nuristani Kalasha language" (sounds, ɳ and w next to vowels, numbers); numeralbank/channumerals "Waigali" (A. Degener;
-// CC BY 4.0: the same number words in the transcription and in IPA, so č t͡ʃ, š ʃ, ṣ ʂ, ṭ ʈ, ü y, ā aː, õ õ); WikiPron, development part (ć t͡s, c̣ ʈ͡ʂ, ř ɹ, ň).
+// Letters and sounds: š ʃ, ṣ ʂ, ṭ ʈ, ā aː, c̣ ʈ͡ʂ, ř ɹ.
 // A dot below is retroflex, a macron long, a tilde nasal. ä æ, ö ø, ü y, ë ə. v is β, w w, ř ɹ, ň ɳ, between vowels and at the end ɽ̃.
 // Stress is not described in the sources: none. Counting is by twenties up to 400 (20 x 20), azār is 1000 (400 in the older use).
-// 0 is read in Pashto; this is our choice, no source for the language says so.
+// 0 is read in Pashto; this is our choice.
 name = Waigali
 alias = waigeli kalasha-ala nisei-ala kalasa-ala
 script = Latn
 numbers = ps
 status = indicative
-gold = wbk_latn_broad
 
 [classes]
 V = a e i o u ä ö ü ë ā ē ī ō ū ǟ ȫ ǖ ã ẽ ĩ õ ũ ä̃ ü̃ ā̃ ē̃ ī̃ ō̃ ū̃

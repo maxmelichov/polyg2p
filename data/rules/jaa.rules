@@ -1,9 +1,8 @@
 // Jamamadí, Madí (Purus basin, Amazonas, Brazil), Arawan.
 // Letters: y = [ɟ] (close to [j] before i), f = [ɸ], r = [ɾ], ʼ = [ʔ]; o is one back vowel between [o] and [u]; doubled vowels are long.
-// Hidden: vowels beside m n h are nasal, h itself is breathed through mouth and nose; the glottal stop between vowels of two parts of a word is rarely written. Stress is not shown: the sources
-// give a rule for Jarawara and another for Banawá, "Jamamadí may share this system".
-// Source: https://en.wikipedia.org/wiki/Mad%C3%AD_language (sounds; table of spellings, the one for Jamamadí). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Jamamadi.htm: one, two and sums of them;
-// where an exact number is needed speakers use the Portuguese ones.
+// Hidden: vowels beside m n h are nasal, h itself is breathed through mouth and nose; the glottal stop between vowels of two parts of a word is rarely written.
+// Stress is not shown: the sources give a rule for Jarawara and another for Banawá, "Jamamadí may share this system". Numbers: one, two and sums of them; where
+// an exact number is needed speakers use the Portuguese ones.
 name = Jamamadí
 alias = jamamadi madi
 script = Latn

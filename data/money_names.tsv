@@ -1,5 +1,4 @@
 # Names of currencies (src/money_once.rs): language, code (ISO 4217), forms in the order of the plural categories; one form where all are alike.
-# Written by tools/cldr_money.py from the Unicode CLDR, common/main (currencies, displayName with count), Unicode-3.0.
 af	BRL	Brasillianse reaal
 af	CAD	Kanadese dollar
 af	AUD	Australiese dollar

@@ -1,12 +1,9 @@
 // Secoya (Ecuador, Peru), the spelling of the Aguarico (Ecuador): both the older letters c qu hu cu and the newer k w ku.
-// Sources: Wikipedia "Secoya language" (sounds, allophones, stress, after Johnson 1990); R. Vallejos, "Fonología y propuesta de alfabeto para la lengua
-// secoya" (Ministry of Education of Peru): the table of phonemes and letters of Johnson and Levinsohn for the Aguarico, and her own for the Putumayo.
 // ë = ɨ, j = h, ts = z (slightly laryngealised; in Peru s and ts are both t͡s), y = ʝ, ñ n = its and d's nasal variants, r = the flap of d. p t k ku are
-// aspirated. Nasal vowels are underlined (a̱), in Peru written with a tilde, in other texts with a hook. n and ñ occur only before nasal vowels, so the
-// vowel after them is nasal without a mark (Vallejos); a nasal vowel nasalises the next ones over w y h ʔ.
-// Stress: the second syllable (Johnson, for words of two and three); longer words alternate from the root and are only approximated.
-// Numbers: R. Vallejos in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 20, where counting ends (there are several
-// expressions for 6 to 9); the forms of the Peruvian list in the letters above.
+// aspirated. Nasal vowels are underlined (a̱), in Peru written with a tilde, in other texts with a hook. n and ñ occur only before nasal vowels, so the vowel
+// after them is nasal without a mark; a nasal vowel nasalises the next ones over w y h ʔ.
+// Stress: the second syllable; longer words alternate from the root and are only approximated.
+// Numbers: 1 to 20, where counting ends (there are several expressions for 6 to 9); the forms of the Peruvian list in the letters above.
 // Above 20 numbers are read digit by digit; there is no word for zero: the Spanish one is read.
 name = Secoya
 alias = paicoca siekopai airo-pai

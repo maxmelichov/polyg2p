@@ -1,9 +1,8 @@
 // Kankanaey (Benguet, Philippines), Latin spelling of the national guide.
-// Sources: Komisyon sa Wikang Filipino, Ortograpiya di Kankanaëy (2016, https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Kankanaey.pdf; letters, accents, hyphen, syllables); Wikipedia "Kankanaey language" (sounds); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Kankanay" (transcribed).
 // ë is ə, plain e is e. The hyphen is the glottal stop after a consonant (madag-os, is-ëk); after i- before the consonant of a place name it is silent.
 // Two vowels in a row are two syllables (boo, naakëw); the glottal stop between them and before a first vowel is not written and is added.
 // The acute accent marks the stress in words that differ by it only; other stress is not written. Old books and the Bible write e for ë: they are read with e.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Kankanaey
 alias = kankanaëy central-kankanaey benguet-kankanaey kne-ph
 script = Latn

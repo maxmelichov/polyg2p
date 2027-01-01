@@ -1,10 +1,7 @@
-// Skolt Sámi, standard spelling of 1973 (Suõʹnnʼjel dialect). The prime ʹ after a vowel says that the consonants after it are
-// softened: the first of them is written with ʲ. e stands for [e] and [ɛ], and the length of diphthongs and overlong
-// consonants is not in the spelling. Sources: Wikipedia "Skolt Sámi" (after Feist 2010), Wiktionary number list and Chan,
-// Numeral Systems, data by M. Rießler (number words from 11 on, spelled here after his transcription).
+// Skolt Sámi, standard spelling of 1973 (Suõʹnnʼjel dialect). The prime ʹ after a vowel says that the consonants after it are softened: the first of them is
+// written with ʲ. e stands for [e] and [ɛ], and the length of diphthongs and overlong consonants is not in the spelling.
 name = Skolt Sámi
 script = Latn
-gold = sms_latn_broad
 status = indicative
 
 [classes]

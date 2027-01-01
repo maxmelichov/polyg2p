@@ -1,9 +1,7 @@
-// Ayizo (Ayizo Gbe; Benin), Latin alphabet of the national languages of Benin.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Ayizo_language and https://fr.wikipedia.org/wiki/Ayizo_(langue): a sound for every letter; the five tone marks. The two differ in c j (t͡ɕ d͡ʑ or c ɟ) and
-// x (x or χ): the English ones are taken. The French page names the nasal vowels an ɔn ɛn in un: the vowel
-// before an n that closes the syllable is nasal; e and o have no nasal partner.
+// Ayizo (Ayizo Gbe; Benin), Latin alphabet of the national languages of Benin. The two differ in c j (t͡ɕ d͡ʑ or c ɟ) and x (x or χ): the English ones are taken.
+// The French page names the nasal vowels an ɔn ɛn in un: the vowel before an n that closes the syllable is nasal; e and o have no nasal partner.
 // The page calls the acute rising and the grave falling; they are read ˥ and ˩ as in Fon. Tone without a mark is not guessed.
-// Numbers: no list was found: digits are read in French (our choice, no source for the language says so).
+// Numbers: no list was found: digits are read in French (our choice).
 name = Ayizo
 alias = ayizo-gbe
 script = Latn

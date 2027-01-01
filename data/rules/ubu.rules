@@ -1,7 +1,7 @@
-// Umbu-Ungu or Kaugel (Western Highlands, Papua New Guinea), the spelling of the New Testament.
-// Sources: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Umbu-Ungu" (J. Head, 2008: the letters and their sounds, number words in the spelling); B. Blowers, "Kaugel phonemic statement" (Pacific Linguistics A-26, 1970: the
-// laterals, ll, the accent). p t k have breath at the start of a word; inside a word p is β and k ɡ. mb nd ng nj are prenasalised stops, nj ndz.
-// l is a lateral affricate: velar before a o u, dental before e i (voiceless at the start of a word), plain l before t and ʎ before k; ll is a flapped lateral. Stress is distinctive and rarely written: only an acute is read.
+// Umbu-Ungu or Kaugel (Western Highlands, Papua New Guinea), the spelling of the New Testament. p t k have breath at the start of a word; inside a word p is β
+// and k ɡ. mb nd ng nj are prenasalised stops, nj ndz.
+// l is a lateral affricate: velar before a o u, dental before e i (voiceless at the start of a word), plain l before t and ʎ before k; ll is a flapped lateral.
+// Stress is distinctive and rarely written: only an acute is read.
 name = Umbu-Ungu
 alias = umbu-ungu kaugel kakoli gawigl
 script = Latn

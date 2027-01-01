@@ -1,13 +1,11 @@
-// Hindko, southern (Peshawar, Kohat, Attock), in the Perso-Arabic script (Shahmukhi with ڨ ݨ ݩ ڇ ݬ).
-// Sources: Wikipedia "Hindko" (alphabet with values, consonants, vowels, tone), "Shahmukhi" (vowel signs, aspirates, the vowel letters by
-// position). No rule for the stress was found, so none is written.
+// Hindko, southern (Peshawar, Kohat, Attock), in the Perso-Arabic script (Shahmukhi with ڨ ݨ ݩ ڇ ݬ). No rule for the stress was found, so none is written.
 // This file is also the common part of skr, pnb and hno.
-// The script leaves ə ɪ ʊ and doubling out, and ی و stand for two or three vowels each. Written signs are read as they stand. In bare text
-// the missing vowel is written ə, ی between consonants is eː (iː at the end), و is oː: a guess where only a dictionary knows.
-// Tone, as the source gives it for Kohat (and eastern Awankari): a voiced aspirate after a vowel loses its breath and leaves ˥˩, high falling,
-// on the vowel; before the vowel it stays (دھی dʱiː). In Peshawar it is lost there too (tˀiː with a falling tone), which is not written.
-// Numbers: Chan, Numeral Systems of the World's Languages, "Hindko, Southern" (Q. Hussain): 1 to 30, the tens, 100, 1000; 0 is the Urdu word. 31 to 39,
-// 41 to 49 ... have forms of their own that the list does not give: these numbers are read in Urdu.
+// The script leaves ə ɪ ʊ and doubling out, and ی و stand for two or three vowels each. Written signs are read as they stand. In bare text the missing vowel is
+// written ə, ی between consonants is eː (iː at the end), و is oː: a guess where only a dictionary knows.
+// Tone, as the source gives it for Kohat (and eastern Awankari): a voiced aspirate after a vowel loses its breath and leaves ˥˩, high falling, on the vowel;
+// before the vowel it stays (دھی dʱiː). In Peshawar it is lost there too (tˀiː with a falling tone), which is not written.
+// Numbers: 1 to 30, the tens, 100, 1000; 0 is the Urdu word. 31 to 39, 41 to 49 ... have forms of their own that the list does not give: these numbers are read
+// in Urdu.
 name = Southern Hindko
 alias = hindko peshawari
 script = Arab

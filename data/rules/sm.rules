@@ -1,12 +1,9 @@
 // Samoan (Gagana Sāmoa), the formal register (t, n, ŋ; the colloquial one has k and ŋ for t and n).
-// Sources: Wikipedia "Samoan language" (alphabet, phonology, stress, numbers); A. Pawley in
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (ma le before the units), and UniNum (Ritchie et al. 2019, CC BY 4.0) (million, billion).
-// The spelling with the glottal stop (ʻ) and macrons is phonemic; many texts leave both out, and then the glottal stops and
-// long vowels are lost. g is ŋ; l is a tap between a, o, u and i.
+// The spelling with the glottal stop (ʻ) and macrons is phonemic; many texts leave both out, and then the glottal stops and long vowels are lost. g is ŋ; l is a
+// tap between a, o, u and i.
 name = Samoan
 alias = smo sm-ws sm-as
 script = Latn
-gold = wikt_sm
 status = indicative
 apostrophe = ʻ
 marks = āēīōū ʻ
@@ -24,7 +21,7 @@ S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 aai > ʻaʻai
 aano > ʻaʻano
 aapu > ʻaʻapu

@@ -198,7 +198,7 @@ fn bengali_final_vowel_ra_zwj_and_initial_kkha() {
     assert_eq!(p("bn", "ব্যাংক"), "bˈæŋk");
     assert_eq!(p("bn", "র\u{200d}্যাব"), "ɾˈæb");
     assert_eq!(p("bn", "ক্ষমা"), "kʰˈɔma");
-    // o before ক্ষ (docs/results/bn.md, 2026-12-23)
+    // o before ক্ষ
     assert_eq!(p("bn", "বক্ষ"), "bˈokkʰo");
 }
 
@@ -354,7 +354,7 @@ fn amounts_with_a_scale_word() {
         ("bn", "১০ লাখ ৳", "দশ লাখ টাকা"),
         ("gu", "₹500", "પાંચસો રૂપિયા"),
         ("ta", "₹500", "ஐந்நூறு ரூபாய்"),
-        // the unit first, as the currency pattern of the CLDR has it
+        // the unit first
         ("si", "₹500", "රුපියල් පන්සීය"),
         ("si", "5 $", "ඩොලර් පහ"),
     ] {
@@ -556,7 +556,7 @@ fn number_words_of_eight_languages() {
     ] {
         assert_eq!(p(l, t), p(l, want), "{l} {t}");
     }
-    // the open e of cento stays in its compounds (DiPI: centodieci [ʧɛntoˈdjɛʧi]; STRESYL has it open in 19 of 19 compounds)
+    // the open e of cento stays in its compounds (centodieci)
     assert_eq!(p("it", "103"), "ʧɛntotrˈe");
     assert_eq!(p("vec", "33"), "treŋtatrˈɛ");
     // jeden keeps its hard d in a compound

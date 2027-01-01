@@ -1,15 +1,11 @@
 // Adyghe / West Circassian, literary standard (Temirgoy, Adygea), Cyrillic orthography of 1938.
-// Sources: Wikipedia "Adyghe phonology", "Adyghe alphabet" (orthography rules), "Adyghe grammar" (numbers), Help:IPA/Adyghe;
-// Applebaum & Gordon 2013, A comparative phonetic study of the Circassian languages (BLS 37); Moroz 2019, syllable
-// structure of Adyghe (Voprosy Jazykoznanija 2019/2); 11 to 19 also Russian Wikipedia "Адыгейский язык", миллион the Adyghe Wikipedia.
-// Spelling: ъ ь у ӏ are parts of digraphs and trigraphs; ы is not written after у, й and labialised consonants; о у е и
-// stand for w/j + vowel at the start of a syllable and for vowel + w/j after a consonant.
+// Spelling: ъ ь у ӏ are parts of digraphs and trigraphs; ы is not written after у, й and labialised consonants; о у е и stand for w/j + vowel at the start of a
+// syllable and for vowel + w/j after a consonant.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 // Not shown by the spelling: stress.
 name = Adyghe
 alias = ady-ru adyghe
 script = Cyrl
-gold = ady_cyrl_narrow
 decimal = запятэ
 minus = минус
 typed = 1:ӏ |:ӏ

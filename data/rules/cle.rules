@@ -1,13 +1,11 @@
 // Lealao Chinantec (San Juan Lealao, Oaxaca, Mexico), a language that writes its tones as raised digits after the syllable.
-// Letters as in Spanish (c qu = [k], ch, ñ) but: h = [ʔ]; j = [h], before l m n ñ ŋ the breath that makes them voiceless; ŋ = [ŋ] ; x = [ʃ]; ds = [d͡z]; dx = [d͡ʒ];
-// v = [v]; e is open [ɛ]; ɨ = [ɨ]; r is a single tap before u, else trilled. A doubled vowel is long; a line below = nasal, not written after m n ñ ŋ, where it is added here.
+// Letters as in Spanish (c qu = [k], ch, ñ) but: h = [ʔ]; j = [h], before l m n ñ ŋ the breath that makes them voiceless; ŋ = [ŋ]; x = [ʃ]; ds = [d͡z]; dx =
+// [d͡ʒ]; v = [v]; e is open [ɛ]; ɨ = [ɨ]; r is a single tap before u, else trilled. A doubled vowel is long; a line below = nasal, not written after m n ñ ŋ,
+// where it is added here.
 // i and u before a vowel are glides.
 // Tones: 1 very high ˥, 2 high ˦, 3 middle ˧, 4 low ˩; 32 and 42 rise. The acute is the "ballistic" accent, a short syllable that falls away fast: not shown.
-// Sources: Oto-Manguean Inflectional Class Database (University of Surrey), "Lealao Chinantec", Orthography (letters of the dictionary with their sounds, tones 1 to 4, 32, 42);
-// J. E. Rupp and N. Rupp, "Diccionario chinanteco de San Juan Lealao, Oaxaca" (Instituto Lingüístico de Verano 1996; in Spanish: grammar, chapter 0, and the numerals,
-// 3.3); Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Chinantec-Lealao" (the numerals in the spelling and in IPA,
-// and a chart of the consonants with their letters: ch č, h ʔ, dx ĵ, x š; dsɨ³² is written [ʣɨ³²] there).
-// Numerals: the inanimate series; 90 and thousand are Spanish, 0 and the numbers from a million are read in Spanish, 60 to 89 are fifty and more, as the grammar has it.
+// Numerals: the inanimate series; 90 and thousand are Spanish, 0 and the numbers from a million are read in Spanish, 60 to 89 are fifty and more, as the grammar
+// has it.
 name = Lealao Chinantec
 alias = chinanteco-lealao cle-mx
 script = Latn

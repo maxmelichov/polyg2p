@@ -1,21 +1,14 @@
 // Old Frisian (the law texts of the 13th to 15th century, Old East and Old West Frisian).
-// Sources: Dutch Wikipedia "Oudfries" (k before e i became an affricate, written tz: tzise; long vowels at the end); English Wikipedia "Old Frisian", which reports
-// R. H. Bremmer, "An Introduction to Old Frisian" (2009), and D. Boutkan (2001): th for θ and ð, voiced fricatives between vowels, g is [x] at the end, h only
-// before a stressed vowel, l, r, w, sch is sk, the rising diphthongs iā iū, stress on the stem, and e or i after a long vowel in later texts (baem).
-// The words with a long vowel that the spelling does not mark come from the dev part of ofs_latn_broad and wikt_ofs.
+// The words with a long vowel that the spelling does not mark come.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it with ā or â, manuscripts do not. Without marks the vowel of a word is short before two
 // consonants and in the short stems, long in the stems listed as long (us, wif, bam, ded, thu)
 // - th is [θ] at the start and the end, [ð] between vowels; f is [v] between vowels; g is [ɣ] between vowels;
-//   ch is [x]; k before e i is written tz, sz, ts [ts]
-// Numbers: the Wiktionary number module and the Wiktionary entries (siugun, niugun, twelif, achtatich, niguntich, ēn
-// and twintich 21) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
-// numerals (thretīne, fīftīne, sextīne); siuguntīne, niuguntīne are formed from the units.
+//   ch is [x]; siuguntīne, niuguntīne are formed from the units.
 name = Old Frisian
 alias = old-frisian
 script = Latn
 thousands = ,
-gold = ofs_latn_broad wikt_ofs
 status = indicative
 minus = min
 

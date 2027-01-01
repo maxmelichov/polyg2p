@@ -1,12 +1,10 @@
-// Bamum (Shüpamom, Shupamem; Cameroon), Latin spelling after the General Alphabet of Cameroon Languages (Matateyou 2002).
-// Sources: Wikipedia "Bamum language" (vowels and consonants with their letters, tone marks), French Wikipedia "Bamoun (langue)" (the alphabet);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bamun" (A. L. Nchare), in IPA, spelled here with the letters above.
+// Bamum (Shüpamom, Shupamem; Cameroon), Latin spelling after the General Alphabet of Cameroon Languages.
 // ü y, ʉ ɯ, ɓ β, j ʒ, gh ɣ, sh ʃ, ʼ ʔ; double vowels are long. mf mv are ɱf ɱv.
 // The French page calls the caron falling and the circumflex rising; the table of the English page and the General Alphabet have the usual values, used here.
 // Tone marks are read; a vowel without a mark gets none. The older missionary spelling (é for a closed e, ṅ) is another one and is not read rightly.
 // The Bamum script is not read.
 // Numbers: nshwə̀p í joins the units (source); that it also joins the rest after a hundred or a thousand is assumed, and 300 to 900 follow 200.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Bamum
 alias = bamoun bamun shupamem shupamom
 script = Latn

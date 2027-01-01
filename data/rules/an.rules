@@ -1,15 +1,11 @@
 // Aragonese, general (central) pronunciation; reads the spellings of 1987 (Uesca), 2010 (Academia) and 2023.
-// Sources: Wikipedia "Aragonese language" (orthography table), Wiktionary, number list for Aragonese, and Aragonese Wikipedia (number
-// words; forms vary by valley, quatre, dotze, decisiete, ueitanta are used here).
 // The written accents follow the Spanish rules, except that learned words are paroxytone and carry none (pachina, musica).
-// ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most
-// valleys drop it before a pause. Written as phonemes: b d ɡ also where they are spirants.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Aragonese", and the Wiktionary
-// entries; the forms vary by valley (quatre / quatro, ueito / ueit).
+// ix after a vowel is ʃ; final t after n is silent (chent); the final r of infinitives is kept, as written, although most valleys drop it before a pause. Written
+// as phonemes: b d ɡ also where they are spirants.
+// Numbers: the forms vary by valley (quatre / quatro, ueito / ueit).
 name = Aragonese
 alias = arg an-es
 script = Latn
-gold = arg_latn_broad
 decimal = coma
 minus = menos
 
@@ -213,7 +209,6 @@ $ = dolars
 = = igual a
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
 km = kilometro, kilometros
 m = metro, metros
 cm = centimetro, centimetros

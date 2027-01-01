@@ -14,8 +14,6 @@
 //! Notation is that of `pt`: `ɐ̃ŋ eɪŋ iŋ oŋ ũŋ` for nasal vowels, `ɐ̃ʊ̃` = ão,
 //! `eɪ` = ei, final o = `ʊ`, stress marks directly before the vowel.
 //! Runs under `pt::european`, so abbreviations, units and numbers are shared.
-//!
-//! The first members, stems and exceptions in the dev-only block, and the rules with no page named beside them, rest on development words.
 
 use crate::memo::{beginnings, paired};
 use std::sync::OnceLock;
@@ -69,7 +67,7 @@ const COMBINING: &[&str] = &[
     "ferro", "fito", "fono", "foto", "gastro", "geo", "hetero", "hidro", "hiper", "hipo", "homo", "macro",
     "maxi", "mega", "micro", "mono", "morfo", "moto", "multi", "nano", "narco", "neo", "neuro", "paleo",
     "petro", "piro", "poli", "proto", "pseudo", "psico", "radio", "retro", "rino", "rodo", "socio", "super",
-    "tecno", "tele", "termo", "turbo", "video", "xeno", "xilo", "zoo",
+    "tecno", "tele", "termo", "turbo", "video", "xeno", "zoo",
 ];
 
 /// Stems with a c or p that is no longer written before the t (objeto, projetar,
@@ -89,7 +87,7 @@ fn vowel_glide(s: &Seg) -> &'static str {
     }
 }
 
-// ==== dev-only block: no dictionary of Portugal could be opened; backed only by development words. Empty the lists to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out ====
 /// More of [`FULL`].
 const FULL_DEV: &[(&str, usize, &str)] = &[
     ("atraç", 3, "a"), ("interat", 3, "ɛ"),
@@ -116,7 +114,7 @@ const LOST_C_DEV: &[&str] = &[
     "crAchá", "bAlé", "bAguet", "rAquet", "cAssete", "cAmião", "cAmion", "cAbine", "bAtista", "cAviar", "elEtric", "elEtrif",
     "elEtriz", "atlEtis", "arrefEc", "israElit", "molEcul",
 ];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// Phonemize one lower-case word (hyphen/apostrophe parts one by one).
 pub fn word(lw: &str) -> String {
@@ -519,5 +517,19 @@ mod tests {
         assert_eq!(super::cardinal(1_000_000_000).join(" "), "mil milhões");
         assert_eq!(super::cardinal(2_000_000_019).join(" "), "dois mil milhões e dezanove");
         assert_eq!(super::cardinal(10u128.pow(12)).join(" "), "um bilião");
+    }
+
+    #[test]
+    fn stems_of_the_lost_c() {
+        let list = super::LOST_C.iter().chain(super::LOST_C_DEV);
+        for w in list.clone().flat_map(|x| [x.to_lowercase(), format!("re{}s", x.to_lowercase()), x[1..].to_lowercase()]) {
+            let c: Vec<char> = w.chars().collect();
+            for pos in 0..c.len() {
+                // the word with a capital at this letter has the stem as it is written
+                let marked: String = c.iter().enumerate().map(|(i, c)| if i == pos { c.to_ascii_uppercase() } else { *c }).collect();
+                let plain = matches!(c[pos], 'e' | 'a' | 'o') && list.clone().any(|x| marked.contains(x));
+                assert_eq!(super::lost_c_at(&c, pos), plain, "{w} {pos}");
+            }
+        }
     }
 }

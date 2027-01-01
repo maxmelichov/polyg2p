@@ -1,10 +1,8 @@
-// Interlingue (Occidental; de Wahl, 1922).
-// Sources: Wikipedia "Interlingue" (letters, consonant rules, vowels, stress); numerals: Wikipedia in Interlingue "Interlingue".
-// c before e i y [ts], g before e i y [ʒ], ch [ʃ], j [ʒ], z [dz], zz [ts], s between vowels [z], ss [s], t before i + vowel [ts]
-// but not after s; y a consonant at the start and after a vowel, otherwise [i]. Double consonants are single, cc and gg before
-// e i are read letter by letter. Vowel length is optional and is not written.
-// Stress on the vowel before the last consonant of the singular; -bil -ic -im -ul -um -men do not count; an accent mark shows
-// the exceptions.
+// Interlingue (Occidental).
+// c before e i y [ts], g before e i y [ʒ], ch [ʃ], j [ʒ], z [dz], zz [ts], s between vowels [z], ss [s], t before i + vowel [ts] but not after s; y a consonant
+// at the start and after a vowel, otherwise [i]. Double consonants are single, cc and gg before e i are read letter by letter. Vowel length is optional and is
+// not written.
+// Stress on the vowel before the last consonant of the singular; -bil -ic -im -ul -um -men do not count; an accent mark shows the exceptions.
 name = Interlingue
 alias = ile occidental
 script = Latn

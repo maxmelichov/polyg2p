@@ -1,10 +1,6 @@
-// Yongbei Zhuang (Guangxi, China): the variety of Wuming, on which Standard Zhuang and its spelling of 1982 are based, so letters, tones and syllables
-// are those of za.rules (sources there). Source for the relation: Wikipedia "Standard Zhuang".
-// by gy my are pl kl ml in this group of dialects (byaij plaːi, gyae, myaiz), where the standard has pʲ kʲ mʲ: https://zh.wikipedia.org/wiki/邕北壮语 (after
-// Wei and Qin 2006). The page also says that ei ou have become ai au in some places, Wuming among them; the list of Sun below keeps them.
+// Yongbei Zhuang (Guangxi, China): the variety of Wuming, on which Standard Zhuang and its spelling of 1982 are based, so letters, tones and syllables are those
+// of za.rules (sources there). The page also says that ei ou have become ai au in some places, Wuming among them; the list of Sun below keeps them.
 // The sample text writes final consonants without tone letters now and then (loans from Chinese); they are read as za.rules does.
-// Numbers: Sun Hongkai, "Yongbei Zhuang", in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, in the standard spelling;
-// fanh 10⁴ from the English Wiktionary.
 include = za
 name = Yongbei Zhuang
 alias = wuming-zhuang

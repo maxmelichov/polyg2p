@@ -1,11 +1,9 @@
 // Tumulung Sisaala (Isaalung; Tumu, Ghana), the spelling of the literature in print.
-// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Sisaala: every sound with its letter; numbers with their sounds: M. Luri in
-// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written here with the letters of the alphabet.
-// i stands for i and ɪ, u for u and ʊ; i̱ u̱ are i u and are written only where a word could be mistaken (Hartell). Here i u are i u in a word with e o i̱ u̱
-// or without any other vowel, ɪ ʊ in a word with a ɛ ɔ: so it is in the number list (chori, nibi, fii; kʊbala, balɪa, mahɪmbalɪa, arɪ). This is
-// drawn from the list and not stated by a source.
+// i stands for i and ɪ, u for u and ʊ; i̱ u̱ are i u and are written only where a word could be mistaken. Here i u are i u in a word with e o i̱ u̱ or without
+// any other vowel, ɪ ʊ in a word with a ɛ ɔ: so it is in the number list (chori, nibi, fii; kʊbala, balɪa, mahɪmbalɪa, arɪ). This is drawn from the list and not
+// stated by a source.
 // Not in the spelling: tone (written marks are read) and the choice above. No word for 0 and the million in the sources.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Tumulung Sisaala
 alias = sisaala isaalung tumulung-sisaala sissala
 script = Latn

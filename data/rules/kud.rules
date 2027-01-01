@@ -1,5 +1,4 @@
 // 'Auhelawa (Normanby Island, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "ʼAuhelawa language" (table of the letters and their sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Auhelawa" (D. Lithgow, 1991: number words).
 // The apostrophe is a glottal stop, 'w a rounded one; at the end of a word it is a quotation mark. e is ɛ, o ɔ, v β; bw gw mw pw are rounded.
 name = 'Auhelawa
 alias = auhelawa kurada

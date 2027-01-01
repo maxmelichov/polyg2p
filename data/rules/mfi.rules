@@ -1,10 +1,9 @@
 // Wandala (Mandara; Cameroon, Nigeria), the alphabet of 1999.
-// Sources: French Wikipedia "Wandala" (alphabet with its digraphs, acute = high tone); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
-// Wikipedia "Wandala language" (sounds); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Wandala (Malgwa)", in the spelling and with the joining words of printed texts (dermeke tise an kul keƴe 830).
-// sl zl are ɬ ɮ, dz d͡z, c j t͡ʃ d͡ʒ, ny ɲ; gw kw hw ŋgw gy ky sly zly are read letter by letter. ƴ is ʄ in the General Alphabet; the sound tables have jˀ and ɠʲ.
+// sl zl are ɬ ɮ, dz d͡z, c j t͡ʃ d͡ʒ, ny ɲ; gw kw hw ŋgw gy ky sly zly are read letter by letter. ƴ is ʄ in the General Alphabet; the sound tables have jˀ and
+// ɠʲ.
 // The alphabet has no ə: e stands for [e] and for [ə], which the sources describe as a vowel put in between consonants; e is written.
 // Numbers: ju joins the units, an what follows a hundred (texts); 11 jumtukwe and dubu 1000 are from the Malgwa list, an after a thousand is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Wandala
 alias = mandara malgwa
 script = Latn

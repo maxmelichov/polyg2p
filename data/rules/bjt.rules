@@ -1,10 +1,8 @@
 // Balanta-Ganja (Balant; Senegal), the Latin alphabet of the decree of 2005: an acute accent on one vowel marks the +ATR vowels of the whole word.
-// Sources: D. Creissels and S. Biaye, "Le balant ganja" (2016: sounds, sandhi of consonants, examples in the official alphabet, numerals); Wikipedia
-// "Balanta languages" (letters with IPA).
 // Vowels are [a ɛ ɪ ɔ ʊ], in a word with an accent [a e i o u]; doubled ones are long. ŧ = [θ], j = [ɟ]; mb nd nt nj ŋg ŋgb and nasal + f ŧ s are prenasalized.
-// b g before a voiceless consonant are voiceless; bb gg jj fb fh bh gh gj are long voiceless stops or [fː]; f ŧ s are voiced before d, nasals, l r w y
-// and after a nasal of their own. The two tones are not in the spelling and are not guessed. No stress is described.
-// Numbers: the counting forms of Creissels and Biaye, spelled in the official alphabet; the multiplier of a hundred or a thousand has g-.
+// b g before a voiceless consonant are voiceless; bb gg jj fb fh bh gh gj are long voiceless stops or [fː]; f ŧ s are voiced before d, nasals, l r w y and after
+// a nasal of their own. The two tones are not in the spelling and are not guessed. No stress is described.
+// Numbers: the multiplier of a hundred or a thousand has g-.
 // Letter names are the French ones, as in wo.rules.
 // Zero: no word in the sources, the French one is read.
 name = Balanta-Ganja

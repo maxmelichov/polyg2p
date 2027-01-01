@@ -1,7 +1,4 @@
-// Obolo (Andoni; Nigeria), orthography of 1991/2000.
-// Sources: Wikipedia "Obolo language" (alphabet, tone marks, numerals); "Learn Obolo language" (naijacliff.blogspot.com, vowels, long vowels,
-// digraphs, no nasal vowel phonemes); the transcriptions of Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Obolo",
-// for gw j n̄ and the final stops; PHOIBLE inventory 972 (after N. Faraclas), for ch t͡ʃ, j d͡ʒ and nw nʷ (it has no ŋʷ). No grammar was opened.
+// Obolo (Andoni; Nigeria), orthography of 1991/2000. No grammar was opened.
 // The spelling marks low and falling tone on some words; a written mark is read (˩, ˥˩, also ˥ ˧ ˩˥), nothing is guessed.
 name = Obolo
 alias = andoni ann-ng

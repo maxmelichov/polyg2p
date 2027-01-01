@@ -1,10 +1,9 @@
 // Medumba (Bangangté; West Cameroon), the orthography of 1985 (CEPOM).
-// Sources: Wikipedia "Medumba language" (alphabet with the value of each letter: e ɪ, h x, j ɟ, c t͡ʃ, gh ɣ, ny ɲ; table of the labialised and prenasal consonants;
-// tone marks), French Wikipedia "Medumba" (alphabet, tones).
+// Letters and sounds: e ɪ, c t͡ʃ, gh ɣ, ny ɲ.
 // u is u or ʊ and is written u. bw jw gw cw kw fw sw are one labialised sound; nw is ɲʷ in the table. Doubled vowels are long (general alphabet).
-// High and mid tone are not marked in the orthography (French Wikipedia "Medumba") and get no sign here; a written mark is read (˩ grave, ˩˥ caron, ˥˩ circumflex, ˥ acute, ˧ macron).
-// Numbers: K. Franich in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Medumba", in the letters of the orthography. The list has no link behind 100 and 1000: the parts follow each other.
-// 0 is read in French; this is our choice, no source for the language says so.
+// High and mid tone are not marked in the orthography and get no sign here; a written mark is read (˩ grave, ˩˥ caron, ˥˩ circumflex, ˥ acute, ˧ macron). The
+// list has no link behind 100 and 1000: the parts follow each other.
+// 0 is read in French; this is our choice.
 name = Medumba
 alias = byv-cm mə̀dʉ̂mbɑ̀ bangangte bangangté
 script = Latn

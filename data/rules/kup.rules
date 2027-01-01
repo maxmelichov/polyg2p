@@ -1,9 +1,7 @@
 // Kunimaipa (Central, Morobe and Oro Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Kunimaipa" (the letters, after A. Pence 1966 and E. Geary 1992); Wikipedia "Kunimaipa language" (sounds and letters); E. Geary, "Kunimaipa grammar" (1977, page in the Rosetta Project: r a retroflex flap,
-// h a backed velar, vowels at the end of a word hardly heard).
 // ñ is ŋ (older books write ng), h ɣ, v β, r ɽ. ë ï ö ü are the voiceless vowels at the end of a word. Vowels one after the other are said one by one.
 // The sources put the stress on the last syllable but one, counted with final vowels that the New Testament mostly leaves out: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Kunimaipa
 alias = kunimaipa
 script = Latn

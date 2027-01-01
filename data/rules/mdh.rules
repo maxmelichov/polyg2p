@@ -1,12 +1,9 @@
-// Maguindanaon (Maguindanao), the variety of the published word lists (l kept, not r).
-// Sources: Wikipedia "Maguindanao language" (phonology, numerals); B. Van Zante in E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy); miliun: Wiktionary. 0 siru is the Spanish loan of the neighbours; no source was found for it.
-// What the spelling does not show: e is ə (e and o of loans are written i and u). Stress is on the penult, on the last
-// syllable when the penult is ə: an assumption, no source cited here has a rule (Van Zante's list has isˈa, duˈa, limˈa).
+// Maguindanaon (Maguindanao), the variety of the published word lists (l kept, not r). 0 siru is the Spanish loan of the neighbours; no source was found for it.
+// What the spelling does not show: e is ə (e and o of loans are written i and u). Stress is on the penult, on the last syllable when the penult is ə: an
+// assumption, no source cited here has a rule (a word list has isˈa, duˈa, limˈa).
 name = Maguindanaon
 alias = maguindanao mdh-ph
 script = Latn
-gold = mdh_latn_broad
 status = indicative
 apostrophe = ʼ
 decimal = puntu
@@ -187,8 +184,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
-// the accent keeps the stress of the loan off the last syllable
+// words: the words of Filipino and Waray and Ilocano the accent keeps the stress of the loan off the last syllable
 km = kilumítru
 m = mítru
 cm = sintimítru

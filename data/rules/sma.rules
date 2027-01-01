@@ -1,16 +1,12 @@
-// South Sámi, northern dialect values, standard spelling of 1978. b d g are voiceless [p t k], p t k are aspirated at the start
-// of a word; -dh of the infinitive is [t]. i for [ɨ] is only written ï in careful texts.
-// p t k are aspirated at the start as in Norwegian, before l r too; bp dt gk are the long stops: Norwegian (nynorsk) Wikipedia "Uttale av sørsamisk skriftspråk"; gn is a long ŋ and final mh lh rh are
-// voiceless (sound and number tables of Giellatekno, Tromsø; miljona from there).
+// South Sámi, northern dialect values, standard spelling of 1978. b d g are voiceless [p t k], p t k are aspirated at the start of a word; -dh of the infinitive
+// is [t]. i for [ɨ] is only written ï in careful texts.
+// p t k are aspirated at the start as in Norwegian, before l r too; gn is a long ŋ and final mh lh rh are voiceless (sound and number tables of Giellatekno,
+// Tromsø; miljona from there).
 // e after the first syllable stays [e]: Giellatekno's sound table has [ə], its author's number list and NorthEuraLex have a full vowel.
-// Sources: Wikipedia "Southern Sámi" (letter values), J. Ylikoski 2017 for -dh (read only as a search extract),
-// Wiktionary number list and Chan, Numeral Systems
-// (number words).
 name = South Sámi
 script = Latn
 status = indicative
 minus = minus
-gold = nelex_sma // tools/cldf_gold.py
 
 [classes]
 v = a e i ï o u y å æ ä ø ö

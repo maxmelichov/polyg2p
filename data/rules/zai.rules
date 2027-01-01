@@ -1,17 +1,14 @@
-// Isthmus Zapotec (Juchitán) in the popular alphabet of 1956: x = [ʒ], xh (and x before a consonant) = [ʃ], dx = [dʒ], c qu g gu
-// as in Spanish, gü = [ɡw], hu = [w], a vowel with ' is checked [aʔ], a doubled vowel is creaky [a̰]; nn ll long.
+// Isthmus Zapotec (Juchitán) in the popular alphabet of 1956: x = [ʒ], xh (and x before a consonant) = [ʃ], dx = [dʒ], c qu g gu as in Spanish, gü = [ɡw], hu =
+// [w], a vowel with ' is checked [aʔ], a doubled vowel is creaky [a̰]; nn ll long.
 // The three tones are not written and not marked.
-// Stress: a written accent, else the last syllable but one.
-// Sources: Wikipedia "Isthmus Zapotec". Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
-// copy, G. Pérez Báez and J. J. Bueno Holle, Juchitán): count by twenties, the units joined with bi, a ten or units after 40 with ne;
-// thousands (ti mil, gaayu mil): the Isthmus Zapotec New Testament (ebible.org). No word for a million.
-// 0 and the numbers above 999,999 are read in Spanish; this is our choice, no source for the language says so.
+// Stress: a written accent, else the last syllable but one. Number words: count by twenties, the units joined with bi, a ten or units after 40 with ne; thousands
+// (ti mil, gaayu mil): the Isthmus Zapotec New Testament. No word for a million.
+// 0 and the numbers above 999,999 are read in Spanish; this is our choice.
 name = Isthmus Zapotec
 alias = zap diidxaza zapotec
 script = Latn
 thousands = ,
 numbers = es-419
-gold = zai_wikt
 status = indicative
 apostrophe = ʼ
 

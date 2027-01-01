@@ -1,4 +1,4 @@
-# no-model output of the main branch (origin/main 6eab4fd) for the sentences of hetero_cases.tsv: lang <TAB> sentence <TAB> phonemes
+# output without a model for the sentences of hetero_cases.tsv: lang <TAB> sentence <TAB> phonemes
 fr	Je sens une odeur de brûlé.	ʒə sˈɑ̃s yn ɔdˈœʁ də bʁylˈe.
 fr	Tu sens la rose.	ty sˈɑ̃s la ʁˈoz.
 fr	Ce mot a deux sens.	sə mˈo a dˈø sˈɑ̃s.

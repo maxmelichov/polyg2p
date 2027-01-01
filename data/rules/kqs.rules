@@ -1,11 +1,9 @@
 // Northern Kissi (Kisiei, Guinea, Sierra Leone), the national alphabet of Guinea of 1989; the 1976 letters è ö ty ny nh are read too.
-// Sources: Wikipedia "Kissi language" (sounds, sample words with IPA); French Wikipedia "Alphabet national guinéen" (letters, nasal vowels an en
-// ɛn in on ɔn un) and "Kissi (langue)"; Wikipedia "Guinean languages alphabet" (old letters).
-// b d = [ɓ ɗ], c = [t͡ʃ], v and w as written; mb (nb) nd ng before a vowel are nasal + stop, ng elsewhere [ŋ]. A vowel + n is nasal at the end
-// of the word and before a consonant other than b d g y w. The word y is [i]. The four tones are not in the spelling and are not guessed.
-// ndy, dy are the old nj, j. th, thy = [t͡ʃ]: no source; the Universal Declaration writes the same words with c and with th (cɛucɛuvo, thɛuthɛuvo; wanacio, wanathyéo).
+// b d = [ɓ ɗ], c = [t͡ʃ], v and w as written; mb (nb) nd ng before a vowel are nasal + stop, ng elsewhere [ŋ]. A vowel + n is nasal at the end of the word and
+// before a consonant other than b d g y w. The word y is [i]. The four tones are not in the spelling and are not guessed. ndy, dy are the old nj, j. th, thy =
+// [t͡ʃ]: no source; the Universal Declaration writes the same words with c and with th (cɛucɛuvo, thɛuthɛuvo; wanacio, wanathyéo).
 // No [num]: the one list found is of the southern language. Letter names are the French ones, as in wo.rules.
-// Digits are read in French; this is our choice, no source for the language says so.
+// Digits are read in French; this is our choice.
 name = Northern Kissi
 alias = kissi kisi kisiei
 script = Latn

@@ -1,11 +1,9 @@
 // Terena (Mato Grosso do Sul, Brazil), Arawakan.
-// Letters: a e i o u k ng h nz nj l m n p mb r s t nd v x y ʼ. e = [ɛ], o = [ɔ], x = [ʃ], and [t͡ʃ] before i and at the end of a syllable, t before i = [t͡ʃ], r = [ɾ], y = [j]; mb nd nz nj ng are prenasalised [mb nd nz nʒ ŋɡ]
-// and mark the first person. v = [v], for other speakers [w].
-// The written accents are needed: the acute stands for stress with a long following consonant, the circumflex for stress with a long vowel and falling pitch; schools tried to leave them out and the texts could not
-// be read. A word without an accent gets no mark. The length after the acute is not shown on ʔ. Hidden: the falling pitch.
-// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_terena (table of letters and sounds, variants, the two accents); D. Silva, "Descrição fonológica da língua Terena" (UFMS 2009, section 3.4: letters and
-// phonemes, history of the accents; http://etnolinguistica.wdfiles.com/local--files/tese:silva-2009a/silva_2009_terena.pdf). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Terena.htm: own words for 1, 2, 3 and
-// 10, Terena forms of Portuguese ones for 4 to 9, Portuguese above.
+// Letters: a e i o u k ng h nz nj l m n p mb r s t nd v x y ʼ. e = [ɛ], o = [ɔ], x = [ʃ], and [t͡ʃ] before i and at the end of a syllable, t before i = [t͡ʃ], r
+// = [ɾ], y = [j]; mb nd nz nj ng are prenasalised [mb nd nz nʒ ŋɡ] and mark the first person. v = [v], for other speakers [w].
+// The written accents are needed: the acute stands for stress with a long following consonant, the circumflex for stress with a long vowel and falling pitch;
+// schools tried to leave them out and the texts could not be read. A word without an accent gets no mark. The length after the acute is not shown on ʔ. Hidden:
+// the falling pitch. Numbers: own words for 1, 2, 3 and 10, Terena forms of Portuguese ones for 4 to 9, Portuguese above.
 name = Terena
 alias = terêna tereno
 script = Latn

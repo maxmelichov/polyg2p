@@ -1,13 +1,9 @@
 // Seediq, the Truku (Taroko) dialect, the official spelling of 2005.
-// Sources: Wikipedia "Seediq language" (after Tsukida 2005: letters, sounds, stress on the penult), Wikipedia "Writing systems of Formosan
-// languages" (the table of letters: Taroko c t͡ɕ, g ɣ, h ħ, j ɟ). Number words: E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Seediq", the Truku list, written here by the official
-// spelling; thousands are counted in hundreds (maxal kbkuy 1000), and
-// 3000 to 9999 go on in the same way, which the list does not show; from
-// 10,000 on they go on in hundreds. No word for zero was found: 0 is read in Mandarin (our choice, no source for the language says so).
-// The spelling leaves the ə of weak syllables out (Dxgal, tmsamat, spac): a ə is put after every consonant of a cluster but the last at the start
-// of a word, as the lists of Chan write it (səpat, dəha, təɾu; mŋaɾi keeps its cluster, so m is left before a consonant). Inside a word nothing is put in.
-// This ə is weak and never has the stress (the vowel before the stress is the one that is lost, Wikipedia): it is put in after the stress is placed.
+// Letters and sounds: g ɣ, h ħ. Number words: thousands are counted in hundreds (maxal kbkuy 1000), and 3000 to 9999 go on in the same way, which the list does
+// not show; from 10,000 on they go on in hundreds. No word for zero was found: 0 is read in Mandarin (our choice).
+// The spelling leaves the ə of weak syllables out (Dxgal, tmsamat, spac): a ə is put after every consonant of a cluster but the last at the start of a word.
+// Inside a word nothing is put in.
+// This ə is weak and never has the stress (the vowel before the stress is the one that is lost): it is put in after the stress is placed.
 // Tkdaya and Toda have plain ɡ for g; o and e (ey) of these dialects are read o, ə (ej).
 name = Seediq
 alias = sediq truku taroko trv-tw

@@ -1,8 +1,5 @@
-// Western Balochi, in the Latin alphabet of Modern Standard Balochi: á é i ó u are the long vowels, a e o the short ones, th dh rh the retroflex
-// consonants, sh ch zh kh gh, ń a nasal vowel.
-// Sources: C. Jahani, "A Grammar of Modern Standard Balochi" (Acta Universitatis Upsaliensis, 2019, open access): the letters with their sounds
-// (2.1.2, 2.2, 2.3), doubled consonants (table 5), stress on the last syllable (2.5), numbers (table 45), darsad for %. Wikipedia "Rakhshani dialect" (the eight
-// vowels of Western Balochi with their lengths).
+// Western Balochi, in the Latin alphabet of Modern Standard Balochi: á é i ó u are the long vowels, a e o the short ones, th dh rh the retroflex consonants, sh
+// ch zh kh gh, ń a nasal vowel.
 // Doubled digraphs lose the first h: ssh, cch, tth, ddh. f kh gh are found in loans. The case endings without stress and the clitics are not told apart.
 // Text in the Arabic script leaves the short vowels out and is not read by this file.
 name = Western Balochi

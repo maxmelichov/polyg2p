@@ -1,5 +1,4 @@
 // Barai (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Barai language" (table of the orthography, after P. Evans 1992 and D. Unini and B. Oraro 2015); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Barai" (P. Evans: number words in the spelling).
 // b d g are mb nd ŋɡ, z ndz, j dʑ, ae æ, f and v lip sounds ɸ β (f v in the later description).
 name = Barai
 alias = barai

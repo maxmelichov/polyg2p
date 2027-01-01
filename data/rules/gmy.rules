@@ -1,14 +1,11 @@
-// Mycenaean Greek, in Linear B (𐀷𐀙𐀏) and in transliteration (wa-na-ka, a₂ or a2).
-// Signs and sounds: https://en.wikipedia.org/wiki/Linear_B and https://en.wikipedia.org/wiki/Mycenaean_Greek . The syllabary does not
-// tell p b ph, k g kh, t th, r l, or vowel length apart and leaves out l m n r s at the end of a syllable. The words of [words] have the
-// Greek form that Wiktionary's entry for the Linear B spelling gives ( https://en.wiktionary.org/wiki/𐀷𐀙𐀏 and so on) or one of the two
-// articles; the mark ˈ is on the syllable the entry or the later Greek word accents, a word without one has no known accent.
-// Every other word is read as it is written: p t k, q as kʷ, z as ts (its value is not certain), r as r, j w glides, a₂ ha, a₃ ai,
-// pu₂ pʰu, ra₂ rja. Numbers are written with signs for units, tens, hundreds and are not read. Below the usual bar: indicative only.
+// Mycenaean Greek, in Linear B (𐀷𐀙𐀏) and in transliteration (wa-na-ka, a₂ or a2). The syllabary does not tell p b ph, k g kh, t th, r l, or vowel length apart
+// and leaves out l m n r s at the end of a syllable. The mark ˈ is on the syllable the entry or the later Greek word accents, a word without one has no known
+// accent.
+// Every other word is read as it is written: p t k, q as kʷ, z as ts (its value is not certain), r as r, j w glides, a₂ ha, a₃ ai, pu₂ pʰu, ra₂ rja. Numbers are
+// written with signs for units, tens, hundreds and are not read. Below the usual bar: indicative only.
 name = Mycenaean Greek
 script = Latn
 thousands = ,
-gold = wikt_gmy
 status = indicative
 
 [text]

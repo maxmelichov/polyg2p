@@ -1,8 +1,9 @@
 // Yom (Pila; Benin).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:pil: letters and sounds: ʊ (formerly ʋ), ə, ɛ, ɔ, c t͡ʃ, j d͡ʒ, ny ɲ, q ʁ, ŋm ŋ͡m; doubled vowels are long. l is ɾ inside and at the end of words.
+// Letters and sounds: c t͡ʃ, j d͡ʒ, ny ɲ, q ʁ, ŋm ŋ͡m. l is ɾ inside and at the end of words.
 // Tone is not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yom.htm (D. Forsberg), in IPA there, with q for its ɣ: twenties with "two less than" for 8 and 9, without tones and class prefixes here; 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 199 are built like 21, with fɛqa for ten: our guess; 201 to 999 and what follows 1000 and 2000 are read in French.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: twenties with "two less than" for 8 and 9, without tones and class prefixes here; 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 199 are built like
+// 21, with fɛqa for ten: our guess; 201 to 999 and what follows 1000 and 2000 are read in French.
+// No word for zero was found. 0 is read in French; this is our choice.
 name = Yom
 alias = pila kiliŋa yom-pila
 script = Latn

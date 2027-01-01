@@ -1,9 +1,9 @@
 // Tenharim, Parintintin and Jiahui, Kagwahiva (Amazonas and Rondônia, Brazil), Tupi-Guarani.
-// Letters: g̃ = [ŋ], ng = [ŋɡ], nh = [ɲ], nj = [nd͡ʒ], mb nd = [mb nd], gw kw g̃w ngw with rounded lips, v = [β], x = [t͡ʃ], r = [ɾ], y = [ɨ], ʼ = [ʔ]; j = [d͡ʒ], in the middle of a word in syllables without stress [j].
+// Letters: g̃ = [ŋ], ng = [ŋɡ], nh = [ɲ], nj = [nd͡ʒ], mb nd = [mb nd], gw kw g̃w ngw with rounded lips, v = [β], x = [t͡ʃ], r = [ɾ], y = [ɨ], ʼ = [ʔ]; j =
+// [d͡ʒ], in the middle of a word in syllables without stress [j].
 // e = [ɛ], [e] before i; o = [ɔ]; k g h are palatal after i. Tilde = nasal, and a vowel beside m n nh g̃ is nasal too.
-// Stress: the last syllable of the stem; the accent is written only where it stands elsewhere. Endings are not told apart: the last syllable of the word is stressed.
-// Source: L. Betts, "Dicionário parintintín-português" (1981), key to the spelling: https://archive.org/details/rosettaproject_pah_ortho-1; H. Pease and L. Betts, phonology (…_pah_phon-1).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tenharim.htm: one, two, three; "they are using the Portuguese numbers now".
+// Stress: the last syllable of the stem; the accent is written only where it stands elsewhere. Endings are not told apart: the last syllable of the word is
+// stressed.
 name = Tenharim
 alias = tenharin parintintin kagwahiva
 script = Latn

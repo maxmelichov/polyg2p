@@ -1,16 +1,12 @@
-// Mi'kmaq in the Listuguj spelling (g, gw, q, ' for length and for schwa) and the Francis-Smith one (k, kw, ' or an acute
-// for length, ɨ or î for schwa). Obstruents have one row: voiced between sonorants, voiceless elsewhere.
-// The spelling leaves out most schwas: before a word-initial cluster (gta'n əktaːn) and between a stop and l, n (amalignoq
-// amaliɡənox); a doubled consonant before another one ends in schwa. The rules add them.
-// Sources: Wikipedia "Miꞌkmaq language". No agreed description of word stress: none is marked.
-// Numbers: Wikipedia "Miꞌkmaq language", Number system (1 to 10, tens, hundred, thousand, jel "and" between all parts: 3452 siꞌst pituimtlnaqn jel neꞌw
-// gasgꞌptnnaqan jel naꞌnisgaq jel taꞌpu), in Francis-Smith letters; the count agrees with Chan, "Micmac" (D. Cyr). No word for a million was found: digit by
-// digit from there. No list has a zero: moqwe is the word for "no".
+// Mi'kmaq in the Listuguj spelling (g, gw, q, ' for length and for schwa) and the Francis-Smith one (k, kw, ' or an acute for length, ɨ or î for schwa).
+// Obstruents have one row: voiced between sonorants, voiceless elsewhere.
+// The spelling leaves out most schwas: before a word-initial cluster (gta'n əktaːn) and between a stop and l, n (amalignoq amaliɡənox); a doubled consonant
+// before another one ends in schwa. The rules add them. No agreed description of word stress: none is marked. No word for a million was found: digit by digit
+// from there. No list has a zero: moqwe is the word for "no".
 name = Mi'kmaq
 alias = micmac
 script = Latn
 thousands = ,
-gold = mic_latn_broad mic_latn_narrow
 status = indicative
 apostrophe = ʼ
 

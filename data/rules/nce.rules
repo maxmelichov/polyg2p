@@ -1,5 +1,4 @@
 // Yale or Yadë (Sandaun Province, Papua New Guinea), the spelling of the Bible texts.
-// Sources: Wikipedia "Yalë language" (table of sounds with their letters after A. Aannested 2020); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yale" (C. Campbell: number words in IPA).
 // f is ɸ, j d͡ʑ, l a flap ɺ (the d of the language between vowels), ë ɛ against e, y j; dd is a trilled r. Stress is not described there: none is marked.
 // Numbers count fives and tens (tobali ita joa 6, tobali afë uë 50).
 name = Yale

@@ -1,15 +1,11 @@
-// Kurukh (Kurux, Oraon), Devanagari and Tolong Siki, the North Dravidian language of Jharkhand, Chhattisgarh and Odisha.
-// Sources: en.wikipedia.org Kurukh_language (read 2026-12-22): sounds; ख़ is x, five vowels short and long. Number words:
-// M. S. Andronov and R. Thomas in E. Chan, "Numeral Systems of the World's Languages" (1 to 30, tens, 100, 1000). The loss of the inherent
-// vowel follows Hindi; that, the length of e and o and the glottal stop between vowels are checked only on the dev part of
-// the gold; the stress (first syllable) is not from a source.
+// Kurukh (Kurux, Oraon), Devanagari and Tolong Siki, the North Dravidian language of Jharkhand, Chhattisgarh and Odisha. The loss of the inherent vowel follows
+// Hindi; the stress (first syllable) is not from a source.
 // Not written: the lost inherent vowels; ए ओ are long, but short before two consonants, except in infinitives in -ना.
 name = Kurukh
 alias = kurukh kurux oraon kru-deva
 script = Deva
 thousands = ,
 numbers = hi
-gold = kru_deva_narrow
 status = indicative
 
 [classes]
@@ -24,9 +20,9 @@ V = {O} {N}
 
 [text]
 [‌‍] > 0
-// Tolong Siki, the script of the language (Unicode 17), an alphabet: every vowel is written, 𑷙 makes it long, 𑷚 is the glottal stop, a dot above is the
-// nasal of the next consonant, a tilde the nasal vowel, a tilde below an r after the consonant. Letters and values: A. Pandey, "Proposal to encode
-// Tolong Siki in Unicode" (unicode.org L2/23-024). It is turned into Devanagari with signs that Kurukh does not use otherwise.
+// Tolong Siki, the script of the language (Unicode 17), an alphabet: every vowel is written, 𑷙 makes it long, 𑷚 is the glottal stop, a dot above is the nasal of
+// the next consonant, a tilde the nasal vowel, a tilde below an r after the consonant. It is turned into Devanagari with signs that Kurukh does not use
+// otherwise.
 𑶰 > इ
 𑶱 > ऎ
 𑶲 > उ
@@ -200,7 +196,7 @@ initial
 1000: << हजार[ >>]
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

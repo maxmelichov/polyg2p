@@ -1,9 +1,6 @@
 // Braj (Braj Bhasha), the modern prose of Mathura, Agra and Aligarh, Devanagari.
-// Sources: en.wikipedia.org Braj_Bhasha (read 2026-12-22): consonants (च छ ज झ are t͡s t͡sʰ d͡z d͡zʱ, one s, one n, ɦ, ɾ, ʋ); the Braj Bhakha list of the
-// Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi): long and short vowels, ai au, final short i u kept (tīni, lōgu), the inherent vowel
-// lost at the end (das, sā̃ṛ) and between VC and CV (bōkᵃrā "goat"); R. Snell, "Braj in Brief": Braj spelling, -au and -ai endings.
-// ऐ औ are read as the diphthongs the Survey writes; their quality is not described. श ष are s; ष was also written and said for ख in old texts (Snell),
-// which is not read. ड़ ढ़ are kept as ɽ ɽʱ (the Survey has ṛ; the page has no such sound). In verse every inherent vowel is sounded (Snell): not done.
+// ऐ औ are read as the diphthongs the Survey writes; their quality is not described. श ष are s; ष was also written and said for ख in old texts, which is not read.
+// ड़ ढ़ are kept as ɽ ɽʱ (the Survey has ṛ; the page has no such sound). In verse every inherent vowel is sounded: not done.
 // Numbers: the Survey has 1 to 10, 20, 50 and 100; the others are read in Hindi. Zero is the Hindi word. No stress stated.
 name = Braj
 alias = braj-bhasha brajbhasha braj-bhakha brij bra-in
@@ -131,5 +128,4 @@ none
 101: =%none=
 
 [symbols]
-// the Hindi word, Unicode CLDR
 % = प्रतिशत

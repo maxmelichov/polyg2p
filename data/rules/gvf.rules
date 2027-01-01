@@ -1,9 +1,8 @@
 // Golin (Simbu Province, Papua New Guinea), the spelling of the New Testament; also with the tone marks of the linguists.
-// Sources: G. and R. Bunn, "Golin Phonology" (Pacific Linguistics A-23, 1970: consonants p t k kw b d g gw s w y m n r l, five vowels, allophones, tone);
-// Wikipedia "Golin language" (vowels ɪ ɛ ɑ ɔ ʊ and long ones, marks for tone after Evans et al. 2005); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Golin" (G. Bunn).
-// n is ŋ before k and g, so ng is ŋɡ. l is a flap ɺ between vowels, r a tap. i is a close i at the end of a word, next to a vowel and after kw and gw, ɪ elsewhere.
-// Tone is not written in the New Testament. Where it is marked, ´ is high, ` low. Stress falls on the last high syllable of the word, so it cannot be read from the
-// plain spelling and is not marked.
+// n is ŋ before k and g, so ng is ŋɡ. l is a flap ɺ between vowels, r a tap. i is a close i at the end of a word, next to a vowel and after kw and gw, ɪ
+// elsewhere.
+// Tone is not written in the New Testament. Where it is marked, ´ is high, ` low. Stress falls on the last high syllable of the word, so it cannot be read from
+// the plain spelling and is not marked.
 name = Golin
 alias = golin gumine marigl
 script = Latn

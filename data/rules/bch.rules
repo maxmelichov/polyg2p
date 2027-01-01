@@ -1,9 +1,7 @@
 // Bariai or Kabana (West New Britain, Papua New Guinea), the spelling of the New Testament.
-// Sources: R. Goulden, "The Maleu and Bariai languages of West New Britain" (Pacific Linguistics C-134, 1996: consonants p t k b d g s m n ŋ r l with their orthography, r a trill, g a stop on the way to ɣ,
-// the glides written with the vowels i and u); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bariai" (S. Wiebe and S. Gallagher: number words in IPA, g is ɣ between vowels, ng ŋ).
 // i and u before a vowel at the start of a word or between vowels are j and w. The sources give stress for single words only: none is marked.
-// Numbers count by fives and tens (sangalima 50, sangalima sangaul ede 60); the hundreds and what follows them as in Genesis (buno pange igegea tol 403, buno lima buno ede 600,
-// buno lima buno pange sangaul ede igegea rua 912).
+// Numbers count by fives and tens (sangalima 50, sangalima sangaul ede 60); the hundreds and what follows them as in Genesis (buno pange igegea tol 403, buno
+// lima buno ede 600, buno lima buno pange sangaul ede igegea rua 912).
 name = Bariai
 alias = bariai kabana
 script = Latn

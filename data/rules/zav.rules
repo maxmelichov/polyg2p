@@ -1,14 +1,12 @@
-// Yatzachi Zapotec (Oaxaca, Mexico) in the spelling of the dictionary: ch = [t͡ʃ] and c̱h = [t͡ʃʰ], x = [ʐ] and x̱ = [ʂ], z ž = [z ʒ] and s š = [s ʃ], j = [x], ɉ (ʝ) = the uvular [χ],
-// c qu = [kʰ], cw gw = [kʷ ɡʷ], p t = [pʰ tʰ], ll = [ʎ], ñ = [ɲ], ə = [ə], ' = [ʔ]; r is a trill at both ends of a word and written rr inside, else a tap.
+// Yatzachi Zapotec (Oaxaca, Mexico) in the spelling of the dictionary: ch = [t͡ʃ] and c̱h = [t͡ʃʰ], x = [ʐ] and x̱ = [ʂ], z ž = [z ʒ] and s š = [s ʃ], j = [x], ɉ
+// (ʝ) = the uvular [χ], c qu = [kʰ], cw gw = [kʷ ɡʷ], p t = [pʰ tʰ], ll = [ʎ], ñ = [ɲ], ə = [ə], ' = [ʔ]; r is a trill at both ends of a word and written rr
+// inside, else a tap.
 // ḻ ṉ are the strong (fortis) l n; the source writes them with a sign of breath and no length, so both pairs are read [l n] here.
 // y is read [j]; the table of the source puts a voiceless [ɕ] in its place, which is not followed.
 // The spelling hides: tone, which is not written; the difference of ḻ ṉ and l n is written but not shown here. Stress: never on ə, more is not stated; no mark.
-// Sources: Wikipedia "Yatzachi Zapotec" (table with each letter and its sound, strong and weak consonants, r, ə); fr.wikipedia "Zapotèque de Yatzachi" (alphabet of the
-// dictionary of 2000).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=zavNT), put together by the same pattern. Between the twenties the rest comes first and is written together: tapechoa 24,
-// x̱opeyon 46, gyonši'into 76. It has 18, 24, 27, 30, 36, 38, 39, 42, 44, 46, 50, 53, 70, 75, 76, 84 and 99; the others below 100 are formed like them. Mil is
-// Spanish, tmil for one thousand. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. Between the twenties the rest comes first and is written together: tapechoa 24, x̱opeyon 46, gyonši'into 76. It has 18, 24, 27,
+// 30, 36, 38, 39, 42, 44, 46, 50, 53, 70, 75, 76, 84 and 99; the others below 100 are formed like them. Mil is Spanish, tmil for one thousand. Zero is Spanish.
 name = Yatzachi Zapotec
 alias = zapoteco-yatzachi zav-mx
 script = Latn

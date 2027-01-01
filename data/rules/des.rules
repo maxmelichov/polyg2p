@@ -1,9 +1,11 @@
 // Desano (Vaupés, Colombia; Rio Negro, Brazil).
-// Letters: ʉ = [ɨ], c qu = [k], h = [ʔ], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r = [ɾ] after e i, a flap like l [ɺ] after a o u ʉ, close to [n] before a nasal vowel. Tilde = nasal; vowels after m n ñ are nasal.
-// An accent marks a syllable with stress and high tone (shown ˥); it is written only where two words differ, and on verbs stressed on the first syllable: "there are no rules that say where the accent goes".
-// Hidden: that accent in most words; nasality spreads from left to right and is written once.
-// Source: "Diccionario bilingüe desano" (2000), how the letters sound: https://archive.org/details/rosettaproject_des_ortho-1. The Brazilian spelling (k, ʼ, h) is read too where it does not clash.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Desano.htm, 1 to 10, h of the list written j; Spanish above.
+// Letters: ʉ = [ɨ], c qu = [k], h = [ʔ], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r = [ɾ] after e i, a flap like l [ɺ] after a o u ʉ, close to
+// [n] before a nasal vowel. Tilde = nasal; vowels after m n ñ are nasal.
+// An accent marks a syllable with stress and high tone (shown ˥); it is written only where two words differ, and on verbs stressed on the first syllable: "there
+// are no rules that say where the accent goes".
+// Hidden: that accent in most words; nasality spreads from left to right and is written once. The Brazilian spelling (k, ʼ, h) is read too where it does not
+// clash.
+// Numbers: Spanish above.
 name = Desano
 alias = wira desana
 script = Latn

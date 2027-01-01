@@ -1,9 +1,6 @@
 // Selaru, Tanimbar islands, Indonesia.
-// Sources: D. and N. Coward, "A phonological sketch of the Selaru language", in "Spices from the East" (Pacific Linguistics 503, 2000), with a text in the spelling and in sounds: y and w after a consonant
-// are glides that palatalise or round it, also at the end of a word; b and d lose their voice at the end of a syllable; e and o are open in closed syllables; stress on the last
-// syllable but one of the root, where a glide at the end counts as a syllable. "Numeral Systems of the World's Languages" (E. Chan); data D. Coward: numbers.
 // The spelling hides glides that spread over a word boundary, k voiced between vowels, the rare glottal stop.
-// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and the numbers from a million are read in Indonesian; this is our choice.
 name = Selaru
 script = Latn
 numbers = id

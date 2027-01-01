@@ -1,18 +1,15 @@
-// Kwak'wala in the U'mista alphabet (a̱ = [ə], ḵ g̱ x̱ uvular, tł dł ł lateral, a comma above or an apostrophe for the
-// ejectives, 'm 'n 'l 'w 'y the glottalised resonants) and in the NAPA letters (ə q ǧ x̌ ƛ ꟛ c dᶻ kʷ).
+// Kwak'wala in the U'mista alphabet (a̱ = [ə], ḵ g̱ x̱ uvular, tł dł ł lateral, a comma above or an apostrophe for the ejectives, 'm 'n 'l 'w 'y the glottalised
+// resonants) and in the NAPA letters (ə q ǧ x̌ ƛ ꟛ c dᶻ kʷ).
 // Stress: the first heavy syllable (a full vowel, or ə before a resonant that closes the syllable), else the last vowel.
-// Sources: Wikipedia "Kwakʼwala" (stress after Zec 1994).
-// ǥ for g̱: ru.wikipedia.org Квакиутл (язык), alphabet.
-// Numbers: Chan, Numeral Systems of the World's Languages, "Kwakiutl" (P. J. Wilson 2009): 1 to 30, the tens, 100, 200, 1000, 2000 and sə before the
-// unit after 30. His ɡ̌, for which he gives ɡʲ with a question mark, is the plain g here. 300 to 900, 3000 and more and the joining after a hundred
-// are built from these words and are not from the list. The words for things counted take classifiers, which are not given. No word for 0.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000 and sə before the unit after 30. His ɡ̌, for which he gives ɡʲ with a question mark, is the plain g here. 300
+// to 900, 3000 and more and the joining after a hundred are built from these words and are not from the list. The words for things counted take classifiers,
+// which are not given. No word for 0.
+// 0 is read in English; this is our choice.
 name = Kwak'wala
 alias = kwakiutl kwakwala
 script = Latn
 thousands = ,
 numbers = en-ca
-gold = kwk_latn_broad
 status = indicative
 apostrophe = ʼ always
 typed = 7:ʔ

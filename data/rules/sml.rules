@@ -1,8 +1,8 @@
 // Central Sama (Sulu and Tawi-Tawi, Philippines; Sabah), Latin spelling.
-// Sources: Wikipedia "Sama–Bajaw languages" (section Sinama: letters, macron, the values of the apostrophe, stress); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Sama-Central" (transcribed).
 // The apostrophe is two letters: ʔ after a vowel (kayuʼ, taʼnda), ə at the start of a word before a consonant or between two consonants (tʼllu, ʼmpat).
-// A macron is a long vowel, a doubled consonant is long. Before a first vowel the glottal stop is not written and is added. Stress is on the syllable before the last, pronouns joined to the word included.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// A macron is a long vowel, a doubled consonant is long. Before a first vowel the glottal stop is not written and is added. Stress is on the syllable before the
+// last, pronouns joined to the word included.
+// 0 is read in Tagalog; this is our choice.
 name = Central Sama
 alias = siasi-sama sinama-central sml-ph
 script = Latn

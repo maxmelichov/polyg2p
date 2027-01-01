@@ -1,12 +1,10 @@
 //! Spanish written forms that depend on the country or on the noun, rewritten before the passes all languages share.
 //!
 //! * Numbers in the format of the English-speaking countries: `1,200.50` is one number everywhere; `1,200` and `3.5` (tres punto cinco) follow
-//!   the country. Which country groups with the comma, and what `$` stands for there: Unicode CLDR, common/main/es_XX.xml (symbols, currencies).
-//!   The words for the decimal sign: es.wikipedia "Nombres de los números en español" ("uno punto dos millones").
-//! * Currency codes and signs (`250 MXN`, `MX$ 250`, `S/ 50`): names of CLDR es.xml.
+//!   the country.
 //! * `3er`, `1ro`, `2da`: ordinals written without the point and the raised letter, usual in America.
 //! * `a. C.`, `d. C.` without a number before them, `México D.F.`
-//! * The gender of numerals: una mujer, veintiuna personas, doscientas casas, quinientas mil personas (es.wikipedia, the same page).
+//! * The gender of numerals: una mujer, veintiuna personas, doscientas casas, quinientas mil personas.
 
 use crate::cursor::Cursor;
 use crate::{norm, Lang};
@@ -22,7 +20,7 @@ const fn land(code: &'static str, point: bool, money: &'static str) -> Country {
     Country { code, point, money }
 }
 
-/// CLDR es_XX.xml. The first is Latin America as a whole (es-419).
+/// The first is Latin America as a whole (es-419).
 const COUNTRIES: &[Country] = &[
     land("es-419", true, ""), land("es-mx", true, "MXN"), land("es-ar", false, "ARS"), land("es-co", false, "COP"), land("es-cl", false, "CLP"),
     land("es-uy", false, "UYU"), land("es-cu", true, "CUP"), land("es-do", true, "DOP"), land("es-us", true, ""), land("es-pr", true, ""),

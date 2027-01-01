@@ -1,8 +1,6 @@
 // Ringgou (Rikou), east of Rote, Indonesia.
-// Source: O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021), chapters 1, 2 and 4: plain b and d, nd, ʔ, no ŋ, five vowels, a doubled vowel is one long vowel
-// (ɛː and ɔː), stress on the last vowel but one; the numbers.
 // The spelling hides nothing of the consonants; the glottal stop is often left out.
-// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and the numbers from a million are read in Indonesian; this is our choice.
 name = Ringgou
 alias = rikou
 script = Latn

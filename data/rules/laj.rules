@@ -1,15 +1,13 @@
-// Lango (Lëblaŋo; northern Uganda) in the spelling of the schools: c = [t͡ʃ], j = [d͡ʒ] (alveolo-palatal, [tɕ dʑ]), ŋ = [ŋ] (typed ng),
-// ny = [ɲ], r = the tap [ɾ], double letters long.
-// The alphabet writes the two tongue root sets: plain e i o u are the advanced [e i o u], ë ï ö ü the retracted [ɛ ɪ ɔ ʊ]; a is a.
-// Sources: Ministry of Education, Uganda, "P1 Lëblaŋo Teacher's Guide" (2014, Wikimedia Commons: the letter chart with a word for each letter, and
-// 280 pages in this spelling); A. Kaplan, "Vowel harmony in Lango" (2008) and M. Noonan's number words (both with Noonan's vowels); Wikipedia "Lango language
-// (Uganda)" (sounds, long vowels). The chart gives words, not phonetic signs: the values of the dotted letters are read off the 40 words that agree in both
-// (lëb tongue lɛ́b, dëk stew dɛ̀k, öt house ɔ̀t, jö people jɔ̀, lïm visit lɪ̀m, pï for pɪ́, amük shoe amʊ́k; wot son wót, gwok dog gwók, buk book búk).
+// Lango (Lëblaŋo; northern Uganda) in the spelling of the schools: c = [t͡ʃ], j = [d͡ʒ] (alveolo-palatal, [tɕ dʑ]), ŋ = [ŋ] (typed ng), ny = [ɲ], r = the tap
+// [ɾ], double letters long.
+// The alphabet writes the two tongue root sets: plain e i o u are the advanced [e i o u], ë ï ö ü the retracted [ɛ ɪ ɔ ʊ]; a is a. The chart gives words, not
+// phonetic signs: the values of the dotted letters are read off the 40 words that agree in both (lëb tongue lɛ́b, dëk stew dɛ̀k, öt house ɔ̀t, jö people jɔ̀, lïm
+// visit lɪ̀m, pï for pɪ́, amük shoe amʊ́k; wot son wót, gwok dog gwók, buk book búk).
 // Text without any dots (older print) gets the advanced vowels throughout. Not in the spelling: tone, and the advanced ə beside a.
 // Not written: the spirants [ɸ ɾ̥ s x] that stand beside plain p t c k.
-// Numbers: Noonan gives 1 to 30, the tens (pyèr, with his advanced e: pyer here), 100, 200, 1000, 2000. How parts above 99 are joined is not given, here they just follow each other; no word for a
-// million was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: known are 1 to 30, the tens (pyèr with advanced e: pyer here), 100, 200, 1000, 2000. How parts above 99 are joined is not given, here they
+// just follow each other; no word for a million was found.
+// 0 is read in English; this is our choice.
 name = Lango
 alias = lango-ug leblango laj-ug
 script = Latn

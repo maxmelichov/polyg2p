@@ -1,12 +1,4 @@
-//! Short forms next to a number, written out before anything else is read: `S. 45` (Seite), `p. 45` (página), `№ 5`,
-//! `50 %` in the languages that say the percent word first (asilimia hamsini), the currency signs of one country (₴ ₺ ৳),
-//! endings joined to digits in the languages of India (`22वीं`, `27টি`, `1990களில்`), years said in hundreds (उन्नीस सौ
-//! अट्ठानवे), and the unit symbols and clock times of Japanese.
-//!
-//! Sources: currency names, percent patterns, ordinals of Hindi, Marathi, Nepali, Bengali, Punjabi, Gujarati and Telugu and the
-//! unit names of Japanese and Arabic: Unicode CLDR (common/main, common/rbnf; Unicode-3.0). Years in hundreds: the Hindi
-//! grammar of NeMo-text-processing (Apache-2.0). The written abbreviations are those of the school grammars and the
-//! orthographic dictionaries of each language (facts).
+//! The written abbreviations are those of the school grammars and the orthographic dictionaries of each language (facts).
 
 use crate::cursor::{digit, value, Cursor};
 use crate::Lang;
@@ -61,7 +53,6 @@ const ANY: &[(&str, &[(&str, &str)])] = &[
     ("kk", &[("шаршы км", "шаршы километр"), ("шаршы м", "шаршы метр"), ("текше м", "текше метр")]),
     ("vi", &[("VD:", "ví dụ"), ("vd:", "ví dụ"), ("VD.", "ví dụ"), ("TP.HCM", "thành phố Hồ Chí Minh"), ("TP. HCM", "thành phố Hồ Chí Minh")]),
     ("sw", &[("K.m.", "kwa mfano"), ("k.m.", "kwa mfano")]),
-    // CLDR, the short and the long names of the units (कि॰मी॰: किलोमीटर); कि.मी. is in data/signs
     ("hi", &[("कि॰मी॰", "किलोमीटर"), ("कि.ग्रा.", "किलोग्राम"), ("कि॰ग्रा॰", "किलोग्राम")]),
     ("mr", &[("कि.ग्रॅ.", "किलोग्रॅम")]),
     ("te", &[("కి.గ్రా.", "కిలోగ్రాములు")]),
@@ -72,7 +63,6 @@ const ANY: &[(&str, &[(&str, &str)])] = &[
 const MANY_CM: &[&str] = &["несколько", "пару", "сколько", "столько", "десяток", "пять", "шесть", "семь", "восемь", "девять", "десять", "двадцать", "тридцать", "сорок", "пятьдесят", "сто"];
 
 /// Abbreviations after a number (a year, an amount, an hour), with or without the space: (language, as written, the word).
-/// CLDR writes the year `y թ.` in Armenian, `y ж.` in Kazakh, `y წ.` in Georgian.
 const AFTER: &[(&str, &[(&str, &str)])] = &[
     ("hy", &[("թթ.", "թվականներ"), ("թ.", "թվական"), ("թթ", "թվականներ"), ("թ", "թվական")]),
     ("hyw", &[("թ.", "թուական"), ("թ", "թուական")]),
@@ -93,7 +83,7 @@ const MONEY: &[(&str, &str, &str)] = &[
     ("ne", "ने.रू.", "नेपाली रुपैयाँ"),
     ("ne", "ने. रू.", "नेपाली रुपैयाँ"),
     ("ne", "रु.", "रुपैयाँ"),
-    // (the names: Unicode CLDR, INR)
+    // (the names)
     ("hi", "रु.", "रुपये"), ("mr", "रु.", "रुपये"), ("gu", "રૂ.", "રૂપિયા"), ("pa", "ਰੁ.", "ਰੁਪਏ"), ("ta", "ரூ.", "ரூபாய்"), ("te", "రూ.", "రూపాయలు"), ("kn", "ರೂ.", "ರೂಪಾಯಿ"), ("ml", "രൂ.", "രൂപ"),
     ("ne", "रू.", "रुपैयाँ"),
     ("ne", "रु", "रुपैयाँ"),
@@ -119,7 +109,6 @@ const MONEY: &[(&str, &str, &str)] = &[
 /// Department of Basic Education in each language (sisebenzisa iirandi neesenti, re šomiša diranta le disente, dzirannda).
 const RAND: &[(&str, &str, bool)] = &[
     ("zu", "amarandi", false), ("xh", "iirandi", false), ("nso", "diranta", false), ("st", "diranta", false), ("tn", "diranta", false), ("ve", "dzirannda", false), ("af", "rand", true),
-    // N350, ₦350: the naira, its name first as the CLDR writes its sign
     ("ha", "naira", false),
 ];
 

@@ -1,7 +1,6 @@
 // Kaluli or Bosavi (Southern Highlands, Papua New Guinea), the spelling of the New Testament.
-// Source: B. Schieffelin and S. Feld, "Bosavi-English-Tok Pisin dictionary" (Pacific Linguistics C-153, 1998: "Bosavi sounds and spelling", a description letter by letter; "Body terms and counting system").
-// a and o with a colon are ɛ and ɔ, not long vowels. b d g are p t k without voice, g is ɣ between vowels beside a o ɔ; t k have breath. l is a flapped lateral, without voice at the end of a word, as are m and n;
-// s is near ʃ after u o ɔ. Stress is not marked in the source.
+// a and o with a colon are ɛ and ɔ, not long vowels. b d g are p t k without voice, g is ɣ between vowels beside a o ɔ; t k have breath. l is a flapped lateral,
+// without voice at the end of a word, as are m and n; s is near ʃ after u o ɔ. Stress is not marked in the source.
 name = Kaluli
 alias = kaluli bosavi
 script = Latn

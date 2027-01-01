@@ -1,7 +1,4 @@
 // Amarasi (Uab Meto of the south-west of Timor), Indonesia.
-// Sources: Wikipedia "Amarasi language" (table of letters with sounds, clusters); O. Edwards, "Metathesis and unmetathesis" (thesis, Australian National University,
-// 2016), table of the practical spelling: the letters of Indonesian, the straight apostrophe is ʔ, r where the other dialects have l; stress on the last vowel but one,
-// ɛ ɔ closed before a high vowel. "Numeral Systems of the World's Languages" (E. Chan): numbers.
 // The spelling hides the open and closed values of e and o, and the glottal stop at the beginning of words.
 include = aoz
 name = Amarasi

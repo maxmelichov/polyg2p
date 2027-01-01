@@ -1,12 +1,9 @@
 // Acehnese (bahsa Acèh), the EBAYD spelling with é è ô ö; the older one with ë (uë, èë, oë) is read too.
-// Sources: Wildan, "Kaidah Bahasa Aceh" (Balai Bahasa Banda Aceh / Geuci, 2010: letters, nasal vowels, diphthongs, numbers); Wikipedia "Acehnese language" (sounds, spelling); Wiktionary, number list for Acehnese; zero, juta and milyar: Acehnese Wikipedia.
-// eu is ɯ, ô o, o ɔ, ö ʌ, é e, è ɛ, e ə; ië uë euë èë oë are iə uə ɯə ɛə ɔə; k at the end is ʔ, c ɟ are palatal stops. An apostrophe before a
-// vowel makes the vowel nasal (hʼiëm). Many texts leave the marks out (peuet, nyoe); ue, ie, oe before the end are read as the
-// diphthongs then. Stress on the last syllable.
+// eu is ɯ, ô o, o ɔ, ö ʌ, é e, è ɛ, e ə; ië uë euë èë oë are iə uə ɯə ɛə ɔə; k at the end is ʔ, c ɟ are palatal stops. An apostrophe before a vowel makes the
+// vowel nasal (hʼiëm). Many texts leave the marks out (peuet, nyoe); ue, ie, oe before the end are read as the diphthongs then. Stress on the last syllable.
 name = Acehnese
 alias = aceh achinese ace-id
 script = Latn
-gold = ace_latn_broad
 status = indicative
 apostrophe = ʼ
 decimal = koma
@@ -192,7 +189,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

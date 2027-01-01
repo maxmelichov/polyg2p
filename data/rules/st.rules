@@ -1,10 +1,6 @@
 // Southern Sotho (Sesotho), South African orthography; the Lesotho spelling (li, oa, ea, ch, kh, ts') is not read.
-// Source: Wikipedia "Sotho phonology".
 // Not in the spelling: tone, and the height of e and o (e is [ɪ e ɛ], o is [ʊ o ɔ]); one value each is written, ɛ ɔ.
-// Numbers: 1 to 200 and 2000 from Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern
-// Sotho" (leshome le metso e mene, mashome a mabedi a metso e mene, also in the FLORES-200 sentences, which have
-// dimilione tse leshome 10 million); milione, bilione as in UniNum, Google's table of number names (Ritchie et al.
-// 2019, Numeralbank copy).
+// Numbers: 1 to 200 and 2000.
 name = Southern Sotho
 alias = sot st-za st-ls
 script = Latn
@@ -28,7 +24,7 @@ u > u
 // the circumflex of schoolbooks marks the open vowels
 ê > ɛ
 ô > ɔ
-// mid vowel raising before a syllable with i or u and before the -ng of the locative: tshehisa, diphoofolong (Wikipedia "Sotho phonology")
+// mid vowel raising before a syllable with i or u and before the -ng of the locative: tshehisa, diphoofolong
 e > e / _{C}*[iu] | _ng#
 o > o / _{C}*[iu] | _ng#
 ê > e / _{C}*[iu] | _ng#
@@ -196,7 +192,7 @@ cm = disenthimitara
 mm = dimilimitara
 kg = dikilograma
 km/h = dikilomitara ka hora
-// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area"
 km² = khilomitara ya sekwere
 m² = metara ya sekwere
 cm² = sentimitara ya sekwere

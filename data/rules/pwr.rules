@@ -1,10 +1,8 @@
 // Powari, Pawari (Balaghat, Bhandara, Gondia, Seoni), in Devanagari.
-// Source: "पोवारी आणि बुंदेली" (in Marathi, journal Pratishthan, 2021; archive.org powari-dr-d-b-tembhare): the alphabet of ten vowels and 27 consonants without
-// ङ ञ ण ळ श ष; ण is said न, ळ र, ञ य, श ष स, ज्ञ न; visarga is not said (दुख); the aspirates at the end of a word are not (भूख, हाथ, दूध, जीभ are said भूक, हात, दुद, जिब).
 // The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
 // The same page says that व is ब (विचार, वन); the books keep व in the commonest words (वय they, वोको his), so it is read ʋ here. No number words and no source
 // for the stress were found.
-// Digits are read in Hindi; this is our choice, no source for the language says so.
+// Digits are read in Hindi; this is our choice.
 name = Powari
 alias = pawari pwr-in
 script = Deva

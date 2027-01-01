@@ -1,8 +1,6 @@
-// Gen (Mina, Gɛngbe; Togo, Benin), alphabet of the national languages of Benin.
-// Sources: Wikipedia "Gen language" (vowels, alphabet of 2008, an ɔn ɛn in un); French Wikipedia "Alphabet des langues nationales (Bénin)" (letter
-// values and tone marks); Wikipedia "Gbe languages" (nasal vowels after nasal consonants). No grammar was opened.
+// Gen (Mina, Gɛngbe; Togo, Benin), alphabet of the national languages of Benin. No grammar was opened.
 // Ordinary text marks tone on a few words only; a written mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex, ˧ macron), nothing is guessed.
-// Numbers are read in French (our choice, no source for the language says so): the source has gaps between 31 and 200.
+// Numbers are read in French (our choice): the source has gaps between 31 and 200.
 name = Gen
 alias = mina gengbe gej-tg
 script = Latn

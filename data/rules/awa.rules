@@ -1,13 +1,7 @@
-// Awadhi, Devanagari (the modern prose of Lucknow, Faizabad and Nepal; the poetry of Tulsidas uses the same letters).
-// Sources: en.wikipedia.org Awadhi_language (read 2026-12-22): sounds, short e and o, voiceless final vowels. The
-// loss of vowels follows the Awadhi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi: bokᵃrā, murᵃgā, mahᵃtārī,
-// with a raised letter for a vowel hardly heard); the stress is not from a source. Number words: M. Shaikh and F. C.
-// Southworth in E. Chan, "Numeral Systems of the World's Languages" (up to 30, the tens, 100, 1000; "similar to that
-// of Hindi"); 0 and 31 to 99 from UniNum (Ritchie et al. 2019, Numeralbank copy). The word for & is from Tatoeba;
-// decimal, minus and the other symbols
-// are the Hindi words of Unicode CLDR.
-// Not written: the dropped inherent vowels (as in Hindi) and the shortening of ए ओ before two consonants. श ष are s, ण
-// is n, ऐ औ are the diphthongs əɪ əʊ. Final short i and u, voiceless in slow speech, are written ɪ ʊ.
+// Awadhi, Devanagari (the modern prose of Lucknow, Faizabad and Nepal; the poetry of Tulsidas uses the same letters). The stress is not from a source. Number
+// words: 0 and 31 to 99.
+// Not written: the dropped inherent vowels (as in Hindi) and the shortening of ए ओ before two consonants. श ष are s, ण is n, ऐ औ are the diphthongs əɪ əʊ. Final
+// short i and u, voiceless in slow speech, are written ɪ ʊ.
 name = Awadhi
 alias = awadhi awa-in
 script = Deva
@@ -248,7 +242,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

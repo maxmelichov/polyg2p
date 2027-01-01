@@ -1,15 +1,12 @@
 // Manx in the spelling of the Bible, which is the spelling in use today. It follows English habits and is only partly regular.
-// Sources: Wikipedia "Manx language" (stress, phonemes, the table of spelling and sound, mutations, numbers), Wiktionary number
-// list of Manx. Where the table has several values, the phonemic one that the development list has most is taken.
-// Written phonemically: the optional weakening between vowels (cabbyl with v, eddin with ð) and the short stop before a final
-// m n l ng (pre-occlusion) are not given.
+// Written phonemically: the optional weakening between vowels (cabbyl with v, eddin with ð) and the short stop before a final m n l ng (pre-occlusion) are not
+// given.
 // Consonants are slender (ʲ) before and after a written i, k and g also before e; final n of -een and d of -eed too.
 // What the spelling does not show: aa a..e ai as ɛː (aː before r + consonant), ea as eː or əː, slender l n r t at the end.
 // Numbers by twenties: nane as feed 21, daeed 40, jeih as daeed 50, three feed 60. Hundreds and thousands are multiplied.
 name = Manx
 alias = gv manx-gaelic
 script = Latn
-gold = glv_latn_broad glv_latn_narrow
 thousands = ,
 
 [classes]

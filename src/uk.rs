@@ -1,20 +1,13 @@
 //! Ukrainian grapheme-to-phoneme, espeak-style notation.
 //!
-//! Ukrainian spelling is close to phonemic: the letter rules (iotation vs
-//! softening of я/ю/є/ї/і/ь, the apostrophe, дз/дж affricates, щ, regressive
-//! voicing and softness assimilation, the з-/роз- sibilant clusters) are all
-//! here. What spelling does not give is the stress, which is lexical and
-//! mobile. It comes from, in order: a built-in table of function words and
-//! numerals, a stress lexicon if the data directory has one (`uk_accents.lex`,
-//! built by the user with `tools/uk_build_lex.py`, or the pack `uk.lex`; neither is
-//! shipped), frequent words, forms corrected by hand (`data/uk_stress_hand.tsv`), the
-//! accents of a public-domain dictionary where they differ from the statistics (`data/uk_hrinchenko.tsv`),
-//! statistics of word starts (`data/uk_stem.tsv`), all forms of two dictionaries (`data/uk_holoskevych_forms.tsv`, 1929, and
-//! `data/uk_hrinchenko_forms.tsv`, 1907-1909), verbs with a prefix from the verb without it,
-//! statistics of endings (`data/uk_suffix.tsv`), and finally the penultimate syllable. `join` moves the stress of a pronoun after a
-//! preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of
-//! the water, `во́ди` waters) is settled there too, by the context model
-//! `uk_ctx.bin` beside it (`tools/uk_ctx_train.py`).
+//! Ukrainian spelling is close to phonemic: the letter rules (iotation vs softening of я/ю/є/ї/і/ь, the apostrophe, дз/дж affricates, щ, regressive voicing and
+//! softness assimilation, the з-/роз- sibilant clusters) are all here. What spelling does not give is the stress, which is lexical and mobile. It comes from, in
+//! order: a built-in table of function words and numerals, a stress lexicon if the data directory has one (neither is shipped), frequent words, forms corrected by
+//! hand (`data/uk_stress_hand.tsv`), the accents of a public-domain dictionary where they differ from the statistics (`data/uk_hrinchenko.tsv`), all its other
+//! forms (`data/uk_hrinchenko_forms.tsv`), participles and nouns with ви-, statistics of word starts (`data/uk_stem.tsv`), verbs with a prefix from the verb
+//! without it, statistics of endings (`data/uk_suffix.tsv`), and finally the last syllable before a consonant or the penultimate. `join` moves the stress of a
+//! pronoun after a preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of the water, `во́ди` waters) is settled there too, by the
+//! context model `uk_ctx.bin` beside it.
 //!
 //! Notation follows espeak-ng's `uk` voice: vowels `a o u ɛ ɪ iː`, `β` for в in
 //! every position, `h` for г, `t̪` for т (`d̪` when voiced by assimilation),
@@ -26,6 +19,7 @@
 use crate::memo::{Seed, paired};
 use std::collections::HashMap;
 use std::sync::OnceLock;
+use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
 
 use crate::lexicon::Lexicon;
 use crate::text::Tok;
@@ -34,13 +28,11 @@ use crate::Out;
 
 const SUFFIX_TSV: &str = include_str!("../data/uk_suffix.tsv");
 const STEM_TSV: &str = include_str!("../data/uk_stem.tsv");
-/// Forms whose accent in Hrinchenko's dictionary of 1907-1909 (public domain, `tools/uk_hrinchenko.py`) differs from the
-/// statistics. The hand-written table wins over it, the lists `CLOSED` and `COMMON` over both.
+/// The hand-written table wins over it, the lists `CLOSED` and `COMMON` over both.
 const HRINCHENKO_TSV: &str = include_str!("../data/uk_hrinchenko.tsv");
-/// Every form of Holoskevych's dictionary of 1929 (`tools/uk_holoskevych.py`; its status is in NOTICE) and of Hrinchenko's by stem: sets of endings,
-/// an empty line, then `stem, stressed vowel from the start, set`, sorted. The newer one is asked first. An empty file takes either out.
-const FORMS_TSV: [&str; 2] = [include_str!("../data/uk_holoskevych_forms.tsv"), include_str!("../data/uk_hrinchenko_forms.tsv")];
-/// Frequent forms corrected by hand.
+/// Every form of the dictionary by stem: sets of endings, an empty line, then `stem, stressed vowel from the start, set`, sorted.
+const FORMS_TSV: &str = include_str!("../data/uk_hrinchenko_forms.tsv");
+/// Frequent forms and the whole paradigms of frequent words, by hand.
 const HAND_TSV: &str = include_str!("../data/uk_stress_hand.tsv");
 
 pub const IMPLEMENTED: bool = true;
@@ -65,8 +57,8 @@ const CLITICS: &[&str] = &["в", "з", "й", "ж", "б", "у"];
 const CLOSED: &[(&str, u8)] = &[
     // pronouns
     ("мене", 0), ("мені", 0), ("тебе", 0), ("тобі", 0), ("себе", 0), ("собі", 0), ("його", 0), ("йому", 0),
-    ("нього", 1), ("ньому", 1), ("вона", 0), ("вони", 0), ("воно", 0), ("вона", 0), ("нами", 1), ("вами", 1),
-    ("нього", 1), ("свою", 0), ("свого", 0), ("своє", 0), ("своєї", 1), ("своїм", 0), ("своїх", 0), ("своїй", 0),
+    ("нього", 1), ("ньому", 1), ("вона", 0), ("вони", 0), ("воно", 0), ("нами", 1), ("вами", 1),
+    ("свою", 0), ("свого", 0), ("своє", 0), ("своєї", 1), ("своїм", 0), ("своїх", 0), ("своїй", 0),
     ("свої", 0), ("мого", 0), ("моя", 0), ("моє", 0), ("мої", 0), ("моєї", 1), ("моїм", 0), ("моїх", 0),
     ("моїй", 0), ("мою", 0), ("твого", 0), ("твоя", 0), ("твоє", 0), ("твої", 0), ("твою", 0), ("твоїх", 0),
     ("цього", 0), ("цьому", 0), ("того", 0), ("тому", 0), ("така", 0), ("таке", 0), ("такі", 0), ("такий", 0),
@@ -80,22 +72,22 @@ const CLOSED: &[(&str, u8)] = &[
     ("щось", 0), ("десь", 0), ("колись", 0), ("якось", 0), ("хтозна", 1), ("абищо", 1),
     // adverbs, conjunctions, particles
     ("також", 0), ("тепер", 0), ("тоді", 0), ("коли", 0), ("завжди", 0), ("зараз", 1), ("потім", 1),
-    ("тільки", 1), ("лише", 0), ("тому", 0), ("чому", 0), ("щоби", 1), ("хоча", 0), ("хоч", 0), ("якщо", 0),
+    ("тільки", 1), ("лише", 0), ("чому", 0), ("щоби", 1), ("хоча", 0), ("хоч", 0), ("якщо", 0),
     ("якби", 0), ("навіть", 1), ("дуже", 1), ("майже", 1), ("вже", 0), ("уже", 0), ("однак", 0), ("проте", 0),
-    ("адже", 0), ("отже", 1), ("тобто", 1), ("також", 0), ("тут", 0), ("там", 0), ("туди", 0), ("сюди", 0),
+    ("адже", 0), ("отже", 1), ("тобто", 1), ("тут", 0), ("там", 0), ("туди", 0), ("сюди", 0),
     ("звідки", 1), ("куди", 0), ("ніби", 1), ("наче", 1), ("нехай", 0), ("хай", 0), ("нема", 0), ("немає", 1),
     ("було", 0), ("була", 0), ("були", 0), ("буде", 1), ("буду", 1), ("будеш", 1), ("будуть", 1), ("будемо", 2),
     ("бути", 1), ("можна", 1), ("треба", 1), ("можу", 1), ("може", 1), ("можуть", 1), ("можеш", 1),
-    ("може", 1), ("хочу", 1), ("хоче", 1), ("хочуть", 1), ("маю", 1), ("має", 1), ("мають", 1), ("далі", 1),
+    ("хочу", 1), ("хоче", 1), ("хочуть", 1), ("маю", 1), ("має", 1), ("мають", 1), ("далі", 1),
     ("перед", 1), ("після", 1), ("через", 1), ("проти", 1), ("серед", 1), ("поміж", 0), ("між", 0),
     ("понад", 0), ("попри", 1), ("задля", 1), ("біля", 1), ("коло", 1), ("повз", 0), ("крізь", 0),
     ("щодо", 1), ("окрім", 0), ("крім", 0), ("завдяки", 0), ("близько", 1), ("навколо", 1), ("довкола", 1),
     ("разом", 1), ("знову", 1), ("знов", 0), ("часто", 1), ("іноді", 2), ("інколи", 2), ("досить", 1),
-    ("дуже", 1), ("багато", 1), ("мало", 1), ("трохи", 1), ("зовсім", 1), ("взагалі", 0), ("загалом", 0),
+    ("багато", 1), ("мало", 1), ("трохи", 1), ("зовсім", 1), ("взагалі", 0), ("загалом", 0),
     ("особливо", 1), ("зокрема", 0), ("наприклад", 1), ("звичайно", 1), ("справді", 1), ("дійсно", 1),
     ("добре", 1), ("погано", 1), ("краще", 1), ("гірше", 1), ("більше", 1), ("менше", 1), ("більш", 0),
     ("менш", 0), ("найбільш", 0), ("сьогодні", 1), ("вчора", 1), ("учора", 1), ("завтра", 1), ("ранок", 1),
-    ("спочатку", 1), ("нарешті", 1), ("поки", 1), ("доки", 1), ("відразу", 1), ("одразу", 1), ("зараз", 1),
+    ("спочатку", 1), ("нарешті", 1), ("поки", 1), ("доки", 1), ("відразу", 1), ("одразу", 1),
     ("ось", 0), ("осьде", 1), ("оце", 0), ("отак", 0), ("так", 0), ("отож", 0), ("авжеж", 0), ("ага", 0),
     // numerals
     ("нуль", 0), ("один", 0), ("два", 0), ("дві", 0), ("три", 0), ("чотири", 1), ("шість", 0), ("сім", 0),
@@ -110,19 +102,19 @@ const CLOSED: &[(&str, u8)] = &[
     ("кома", 1), ("відсотків", 1), ("відсоток", 1), ("відсотки", 1), ("доларів", 2), ("долар", 1),
     ("євро", 1), ("фунтів", 1), ("гривень", 1), ("гривня", 1), ("градусів", 2), ("плюс", 0),
     ("мінус", 1), ("дорівнює", 2), ("собака", 1), ("просьба", 1), ("розчарований", 2), ("кілограм", 0), ("кілограмів", 1),
-    ("кілометр", 0), ("кілометрів", 1), ("область", 1), ("вулиця", 2), ("мільйонів", 1),
+    ("кілометр", 0), ("кілометрів", 1), ("область", 1), ("вулиця", 2),
 
     // forms of pronouns and frequent words whose stress the statistics miss
     ("такого", 1), ("такому", 1), ("такою", 1), ("такими", 1), ("такій", 0), ("якій", 0), ("якою", 1),
     ("якими", 1), ("якась", 0), ("якесь", 0), ("якісь", 0), ("якомусь", 1), ("одному", 0), ("однією", 1),
-    ("одних", 0), ("одної", 1), ("однієї", 1), ("усього", 0), ("всього", 0), ("кого", 0), ("чого", 0),
+    ("одної", 1), ("однієї", 1), ("усього", 0), ("всього", 0), ("кого", 0), ("чого", 0),
     ("когось", 0), ("чогось", 0), ("комусь", 0), ("чомусь", 0), ("кимось", 1), ("чимось", 1), ("кожен", 1),
     ("кожна", 1), ("кожне", 1), ("кожні", 1), ("кожного", 2), ("кожному", 2), ("кожної", 2), ("кожну", 1),
     ("кожним", 1), ("кожних", 1), ("деякі", 2), ("деяких", 2), ("деякий", 2), ("деяка", 2), ("деяке", 2),
     ("деяку", 2), ("деяким", 2), ("деякими", 3), ("інших", 1), ("іншим", 1), ("іншими", 2), ("іншу", 1),
     ("іншою", 2), ("іншої", 2), ("іншому", 2), ("місце", 1), ("місця", 1), ("місці", 1), ("давно", 0),
     ("здається", 1), ("таки", 0), ("подобається", 3), ("працює", 1), ("розвитку", 2), ("числі", 0),
-    ("вулиці", 2), ("вулиця", 2), ("вулицю", 2), ("вулиць", 1), ("розумію", 1), ("розуміє", 1), ("аби", 0),
+    ("вулиці", 2), ("вулицю", 2), ("вулиць", 1), ("розумію", 1), ("розуміє", 1), ("аби", 0),
     ("війна", 0), ("війну", 0), ("війни", 0), ("війні", 0), ("війною", 1), ("народився", 1), ("сергій", 0), ("словами", 1), ("кінця", 0), ("метою", 1), ("стає", 0),
     ("депутати", 1), ("захисту", 2), ("уряду", 2), ("дає", 0), ("вигляді", 2), ("декілька", 2),
     ("війська", 0), ("засідання", 2), ("місяців", 2), ("місяці", 2), ("місяць", 1), ("головний", 0),
@@ -164,7 +156,7 @@ const CLOSED: &[(&str, u8)] = &[
     ("відбулися", 1), ("дозволити", 2), ("кудись", 0), ("майор", 0), ("біда", 0), ("кафе", 0),
     ("колишніх", 1), ("котра", 0), ("листи", 0), ("півтора", 0), ("реклами", 1), ("актор", 0),
     ("живий", 0), ("молода", 0), ("працювала", 1), ("святий", 0), ("іще", 0), ("визначити", 3),
-    ("відстані", 2), ("вінниці", 2), ("долари", 2), ("однаково", 2), ("будете", 2), ("будуть", 1),
+    ("відстані", 2), ("вінниці", 2), ("долари", 2), ("однаково", 2), ("будете", 2),
     ("але", 0), ("або", 0), ("відео", 2), ("березня", 2), ("протягом", 2), ("вересня", 2), ("особи", 1),
     ("мовою", 2), ("здоров'я", 1), ("говорить", 1), ("допомоги", 1), ("освіти", 1), ("допомогу", 1),
     ("повідомлення", 2), ("допомога", 1), ("використовувати", 3), ("поліція", 2), ("особа", 1),
@@ -174,7 +166,7 @@ const CLOSED: &[(&str, u8)] = &[
     ("остаточно", 1), ("розмови", 1), ("регіону", 1), ("заборону", 1), ("боротися", 2), ("особу", 1),
     ("особою", 2), ("осіб", 0), ("квітня", 1), ("травня", 1), ("червня", 1), ("липня", 1), ("серпня", 1),
     ("жовтня", 1), ("листопада", 1), ("грудня", 1), ("січня", 1), ("лютого", 2), ("мови", 1), ("мова", 1),
-    ("мову", 1), ("мові", 1), ("повідомляє", 1), ("повідомили", 2), ("повідомила", 2), ("допомагати", 1),
+    ("мову", 1), ("мові", 1), ("повідомляє", 1), ("повідомила", 2), ("допомагати", 1),
     ("допомагає", 1), ("допомогли", 0), ("допоміг", 0), ("хорошого", 2), ("хороша", 1), ("хороше", 1),
     ("хороші", 1), ("офіційно", 1), ("офіційного", 2), ("території", 2), ("територія", 2),
     ("використання", 1), ("відношення", 2), ("підготовку", 1), ("підготовка", 1), ("регіон", 0),
@@ -185,7 +177,7 @@ const CLOSED: &[(&str, u8)] = &[
     ("можливість", 1), ("можливості", 2), ("необхідно", 1), ("потрібно", 1), ("потрібна", 1),
     ("потрібні", 1), ("зрозуміло", 1), ("зрозуміти", 1), ("розуміти", 1), ("розуміють", 1),
     ("питання", 1), ("питань", 0), ("відповідь", 2), ("відповіді", 3), ("відповідно", 1),
-    ("відповідає", 1), ("відповів", 0), ("відповіла", 0), ("рішення", 2), ("рішень", 1), ("вирішив", 2),
+    ("відповідає", 1), ("відповів", 0), ("відповіла", 0), ("рішення", 2), ("рішень", 1),
 ];
 
 /// Other frequent words whose stress the ending statistics get wrong. Hand-written; read after the lexicon.
@@ -213,25 +205,66 @@ const COMMON: &[(&str, u8)] = &[
 
 type Table = HashMap<&'static str, u8, Seed>;
 
-/// The lines of one file of `FORMS_TSV`.
+/// `FORMS_TSV`. The lines of stems are sorted and searched where they are, nothing is built from them.
 struct Forms {
     /// the sets of endings
     ends: Vec<&'static str>,
-    stems: Vec<&'static str>,
-    /// where the lines of a stem begin in `stems`
-    at: HashMap<&'static str, u32, Seed>,
+    stems: &'static str,
+    /// where the stems with these two letters begin, plus one; 0 until a word asked
+    two: Box<[AtomicU32; 64 * 64]>,
 }
 
 impl Forms {
     fn read(file: &'static str) -> Forms {
         let (ends, stems) = file.split_once("\n\n").unwrap_or_default();
         let ends = ends.lines().filter(|l| !l.starts_with('#')).collect();
-        let stems: Vec<&'static str> = stems.lines().collect();
-        let mut at = HashMap::with_capacity_and_hasher(stems.len(), Seed::default());
-        for (k, l) in stems.iter().enumerate() {
-            at.entry(first_column(l)).or_insert(k as u32);
+        Forms { ends, stems, two: Box::new([const { AtomicU32::new(0) }; 64 * 64]) }
+    }
+
+    /// `find` for the first two letters of a word, remembered.
+    fn find_two(&self, start: &str) -> usize {
+        let key = start.chars().fold(0, |k, c| k << 6 | c as usize & 63);
+        // other letters share a place: only а-я і ї є ґ have their own
+        let own = start.chars().all(|c| matches!(c, 'а'..='я' | 'і' | 'ї' | 'є' | 'ґ'));
+        let Some(known) = self.two.get(key).filter(|_| own) else { return self.find(start, 0) };
+        match known.load(Relaxed) {
+            0 => {
+                let at = self.find(start, 0);
+                known.store(at as u32 + 1, Relaxed);
+                at
+            }
+            at => at as usize - 1,
         }
-        Forms { ends, stems, at }
+    }
+
+    /// Where the lines of `stem`, or of the first one after it, begin. `from`: the same for the beginning of `stem`.
+    fn find(&self, stem: &str, from: usize) -> usize {
+        let b = self.stems.as_bytes();
+        let line = |at: usize| {
+            let start = b[from..at].iter().rposition(|&c| c == b'\n').map_or(from, |k| from + k + 1);
+            (start, at + b[at..].iter().position(|&c| c == b'\n').map_or(b.len() - at, |k| k))
+        };
+        let before = |start: usize, end: usize| {
+            let l = &b[start..end];
+            &l[..l.iter().position(|&c| c == b'\t').unwrap_or(l.len())] < stem.as_bytes()
+        };
+        let (mut lo, mut hi) = (from, b.len());
+        // most often it is near
+        let mut step = 0;
+        while lo + step < hi {
+            let (start, end) = line(lo + step);
+            if !before(start, end) {
+                hi = start;
+                break;
+            }
+            lo = (end + 1).min(b.len());
+            step = step * 4 + 16;
+        }
+        while lo < hi {
+            let (start, end) = line(lo + (hi - lo) / 2);
+            if before(start, end) { lo = (end + 1).min(b.len()) } else { hi = start }
+        }
+        lo
     }
 }
 
@@ -241,10 +274,9 @@ struct Res {
     suffix: Table,
     /// word start -> stress index from the start (stems with fixed stress)
     stem: Table,
-    /// single forms -> stress index from the end: hand-written, and Hrinchenko's of 1909
     hand: Table,
     hrinchenko: Table,
-    dictionaries: [Forms; 2],
+    forms: Forms,
     lex: Option<Lexicon>,
     /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
     ctx: Option<Vec<u8>>,
@@ -269,7 +301,6 @@ fn res() -> &'static Res {
     RES.get_or_init(|| {
         let suffix = load_table(SUFFIX_TSV);
         let stem = load_table(STEM_TSV);
-        // neither is shipped: uk_accents.lex is built by the user, uk.lex is the CC BY-SA pack
         let lex = crate::data_dir()
             .and_then(|d| ["uk_accents.lex", "uk.lex"].map(|f| d.join(f)).into_iter().find(|p| p.exists()))
             .and_then(|p| Lexicon::open(&p).ok());
@@ -278,7 +309,7 @@ fn res() -> &'static Res {
             let bits = u32::from_le_bytes(b.get(..4)?.try_into().ok()?);
             (bits < 28 && b.len() == 8 + (1 << bits)).then(|| b[8..].to_vec())
         });
-        Res { suffix, stem, dictionaries: FORMS_TSV.map(Forms::read), hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
+        Res { suffix, stem, forms: Forms::read(FORMS_TSV), hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
     })
 }
 
@@ -316,21 +347,20 @@ fn first_column(l: &'static str) -> &'static str {
     l.split_once('\t').map_or(l, |x| x.0)
 }
 
-/// The stress of a form of the two dictionaries (`FORMS_TSV`), else `None`.
+/// The stress of a form of the dictionary (`FORMS_TSV`), else `None`.
 fn printed_form(r: &Res, lw: &str, nv: usize) -> Option<usize> {
     form_where(r, lw, nv, |_| true)
 }
 
-/// The same for the verbs with a prefix that the dictionary lacks: розказа́ти as каза́ти, розка́же as ка́же. "sie genau so konjugiert werden, wie die
-/// einfachen" (St. Smal-Stockyj, Ruthenische Grammatik, 1913, page 90). Not ви-, which takes the stress in perfective verbs only, and not па́дати, ки́дати
-/// (відкида́ти). Nor words that are more often others (зро́сту, зва́ли, ві́ддалі) or have two stresses today (залишити).
+/// The same for the verbs with a prefix that the dictionary lacks: розказа́ти as каза́ти, розка́же as ка́же. "sie genau so konjugiert werden, wie die einfachen".
+/// Not ви-, which takes the stress in perfective verbs only, and not па́дати, ки́дати (відкида́ти). Nor words that are more often others (зро́сту, зва́ли,
+/// ві́ддалі) or have two stresses today (залишити).
 fn prefixed_verb(r: &Res, lw: &str) -> Option<usize> {
-    const PREFIXES: &[&str] = &["недо", "пере", "роз", "розі", "від", "віді", "під", "піді", "над", "наді", "при", "про", "обі", "об", "зі", "зо", "на", "по", "до", "за", "о", "в", "з"];
     let verb = |set: &str| set.split(' ').any(|e| matches!(e, "ти" | "тися" | "ла" | "лася" | "єш" | "еш" | "иш" | "їш" | "єшся" | "ешся" | "ишся" | "їшся"));
     if lw.starts_with("залиш") || matches!(lw, "зросту" | "звали" | "віддали") {
         return None;
     }
-    PREFIXES.iter().find_map(|p| {
+    PREFIXES.iter().filter(|p| !matches!(**p, "од" | "у" | "с" | "поза" | "попо" | "зав")).find_map(|p| {
         let x = lw.strip_prefix(p).filter(|x| x.chars().count() > 3 && vowels(x) > 1 && !["кида", "пада", "диха"].iter().any(|b| x.starts_with(b)))?;
         // пишу́ has its stress alone; it is a verb as there is пи́шеш
         if let Some(stem) = x.strip_suffix('у') {
@@ -344,8 +374,8 @@ fn prefixed_verb(r: &Res, lw: &str) -> Option<usize> {
     })
 }
 
-/// ви́рішити, ви́даливши: a verb in -ити, -ути with ви- that no table knows. 67 of the 72 such verbs of Holoskevych have the stress on the prefix, the others
-/// are вихо́дити, виво́дити, виво́зити, вино́сити, виго́нити.
+/// ви́рішити, ви́даливши: a verb in -ити, -ути with ви- that no table knows. Not
+/// вихо́дити, виво́дити, виво́зити, вино́сити, виго́нити.
 fn vy_verb(lw: &str) -> Option<usize> {
     const ENDINGS: &[&str] = &["ити", "ив", "ила", "ило", "или", "ивши", "ить", "иш", "имо", "ите", "ути", "ув", "ула", "уло", "ули", "увши"];
     let x = lw.strip_prefix("ви")?;
@@ -354,27 +384,95 @@ fn vy_verb(lw: &str) -> Option<usize> {
     (vowels(base) > 1 && ENDINGS.iter().any(|e| base.ends_with(e))).then(|| vowels(x) - usize::from(moves))
 }
 
+/// ви́конаний, ви́конано, ви́кинуті, ви́рішення: the participles and the noun in -ення of a verb with ви-. Not вишива́ний, висо́кий, видатни́й, вихо́дження, вино́шення (but ви́ношений).
+fn vy_participle(lw: &str) -> Option<usize> {
+    const AFTER: &[&str] = &["ий", "а", "е", "і", "о", "ого", "ому", "им", "их", "ими", "ій", "ої", "ою", "у"];
+    let x = lw.strip_prefix("ви")?;
+    if ["сок", "датн", "шнев", "нничен", "ходжен", "воджен", "возен", "гонен", "ношенн"].iter().any(|s| x.starts_with(s)) {
+        return None;
+    }
+    let ends = |b: &str, with: &[&str]| vowels(b) > 1 && with.iter().any(|e| b.ends_with(e));
+    let participle = |b: &str| ends(b, &["ан", "ян", "ен", "єн", "ут"]) && !ends(b, &["уван", "юван", "иван"]);
+    (AFTER.iter().filter_map(|e| x.strip_suffix(e)).any(participle) || ["ня", "ню", "ням", "нями", "нях", "ні"].iter().filter_map(|e| x.strip_suffix(e)).any(|b| ends(b, &["ен"])))
+        .then(|| vowels(x))
+}
+
 /// прові́в, прині́с: the past of one syllable keeps the stress behind a prefix, not behind ви-.
 fn short_past(lw: &str) -> Option<usize> {
     let x = ["вів", "віз", "ніс", "міг", "ріс", "тік"].iter().find_map(|e| lw.strip_suffix(e))?;
     matches!(x, "про" | "при" | "пере" | "роз" | "від" | "під" | "над" | "до" | "за" | "на" | "по" | "з" | "у" | "об" | "об'").then_some(0)
 }
 
-/// пи́шеться as пи́ше: a reflexive third person that the dictionaries have only without -ться; not займе́ться beside за́йме.
+const PREFIXES: &[&str] = &["недо", "пере", "роз", "розі", "від", "віді", "од", "під", "піді", "над", "наді", "при", "про", "обі", "об", "зі", "зо", "на", "по", "до", "за", "о", "в", "з", "у", "с", "поза", "попо", "зав"];
+
+/// Past forms with a fixed stress. Of іти́ the ending in all verbs (пішли́, зайшла́); of дати, жити, пити, лити, почати, -няти, взяти too (передала́,
+/// допила́, почало́, зайняла́), and the last syllable of a one-syllable masculine with a prefix (напи́вся, переї́в, допи́в), of їсти the root (наї́лася).
+/// Not with ви-.
+fn past_of_going(lw: &str) -> Option<usize> {
+    let (base, more) = reflexive_base(lw);
+    (!lw.starts_with("ви") && (["йшла", "йшло", "йшли"].iter().any(|e| base.ends_with(e)) || base == "пішли")).then_some(more)
+}
+
+fn past(lw: &str) -> Option<usize> {
+    const SHORT: &[&str] = &["пив", "їв", "лив", "бив", "шив", "вив", "жив", "мив", "рив", "крив", "тис", "дав", "брав", "спав", "клав", "знав", "рвав", "гнав", "ждав", "слав", "грав",
+        "крав", "сів", "ліг", "біг", "мер", "тер", "вів", "віз", "ніс", "міг", "ріс", "тік"];
+    const ENDS: &[&str] = &["да", "жи", "пи", "ли", "ча", "ня", "йня", "взя"];
+    let (base, more) = reflexive_base(lw);
+    let bare = |x: &str| x.strip_suffix("ла").or_else(|| x.strip_suffix("ло")).or_else(|| x.strip_suffix("ли")).map(str::to_string);
+    if lw.starts_with("ви") {
+        return None;
+    }
+    if bare(base).is_some_and(|x| matches!(x.as_str(), "жи" | "пи" | "ли")) {
+        return Some(more);
+    }
+    PREFIXES.iter().filter_map(|p| base.strip_prefix(p)).find_map(|x| {
+        if SHORT.contains(&x) {
+            return Some(more);
+        }
+        let root = bare(x)?;
+        if root == "ї" { Some(1 + more) } else { ENDS.contains(&root.as_str()).then_some(more) }
+    })
+}
+
+/// The word without -ся, -сь, and how many vowels that takes.
+fn reflexive_base(lw: &str) -> (&str, usize) {
+    lw.strip_suffix("ся").map(|b| (b, 1)).or_else(|| lw.strip_suffix("сь").map(|b| (b, 0))).unwrap_or((lw, 0))
+}
+
+/// непра́вильним as пра́вильним, найста́рша as ста́рша. Not непа́рний, неабия́кий, недорога́ (доро́га is a noun).
+fn with_not_or_most(r: &Res, lw: &str) -> Option<usize> {
+    if ["непарн", "неабияк", "недорог"].iter().any(|x| lw.starts_with(x)) && lw != "недорого" {
+        return None;
+    }
+    let (x, not) = lw.strip_prefix("не").map(|x| (x, true)).or_else(|| Some((lw.strip_prefix("най")?, false)))?;
+    let n = vowels(x);
+    if n < 2 || x.chars().count() < 5 {
+        return None;
+    }
+    let by_hand = || paired!(x, u8, CLOSED).or_else(|| paired!(x, u8, COMMON)).or_else(|| r.hand.get(x).copied()).map(usize::from).filter(|&st| st < n);
+    (not || x.contains('ш')).then(by_hand).flatten().or_else(|| printed_form(r, x, n))
+}
+
+/// пи́шеться as пи́ше: a reflexive third person that the dictionary has only without -ться; not займе́ться beside за́йме.
 fn reflexive(r: &Res, lw: &str) -> Option<usize> {
     let base = lw.strip_suffix("ться").filter(|b| b.ends_with(['е', 'є']) && !b.ends_with("йме") && vowels(b) > 1)?;
     Some(printed_form(r, base, vowels(base))? + 1)
 }
 
 fn form_where(r: &Res, lw: &str, nv: usize, kind: impl Fn(&str) -> bool) -> Option<usize> {
-    r.dictionaries.iter().find_map(|d| form_in(d, lw, nv, &kind))
+    form_in(&r.forms, lw, nv, kind)
 }
 
 fn form_in(r: &Forms, lw: &str, nv: usize, kind: impl Fn(&str) -> bool) -> Option<usize> {
+    let mut at = 0;
     for (cut, _) in lw.char_indices().skip(2).chain([(lw.len(), ' ')]) {
         let (start, end) = (&lw[..cut], if cut == lw.len() { "-" } else { &lw[cut..] });
-        let Some(&at) = r.at.get(start) else { continue };
-        for l in r.stems[at as usize..].iter().take_while(|l| first_column(l) == start) {
+        at = if at == 0 && start.chars().count() == 2 { r.find_two(start) } else { r.find(start, at) };
+        // no stem begins so, and none that is longer
+        if !r.stems[at..].starts_with(start) {
+            return None;
+        }
+        for l in r.stems[at..].lines().take_while(|l| first_column(l) == start) {
             let mut f = l.split('\t').skip(1).filter_map(|x| x.parse::<usize>().ok());
             if let (Some(k), Some(set)) = (f.next(), f.next()) {
                 if k < nv && r.ends.get(set).is_some_and(|s| s.split(' ').any(|e| e == end) && kind(s)) {
@@ -404,8 +502,7 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
         }
     }
     let r = res();
-    // the dictionaries after the starts, before the endings: on development words they lose where a start is known (docs/results/uk.md)
-    if let Some(st) = stem_stress(&r.stem, lw, nv).or_else(|| printed_form(r, lw, nv)).or_else(|| prefixed_verb(r, lw)).or_else(|| vy_verb(lw)).or_else(|| short_past(lw)).or_else(|| reflexive(r, lw)) {
+    if let Some(st) = past_of_going(lw).or_else(|| printed_form(r, lw, nv)).or_else(|| past(lw)).or_else(|| with_not_or_most(r, lw)).or_else(|| vy_participle(lw)).or_else(|| stem_stress(&r.stem, lw, nv)).or_else(|| prefixed_verb(r, lw)).or_else(|| vy_verb(lw)).or_else(|| short_past(lw)).or_else(|| reflexive(r, lw)) {
         return st;
     }
     // reflexive verbs: the base verb's ending decides when the -ся form is unknown
@@ -423,7 +520,8 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
     if let Some(st) = suffix_stress(&r.suffix, lw, nv) {
         return st;
     }
-    1
+    // no table knows it: the last vowel before a consonant (адвока́т), else the last but one
+    usize::from(lw.ends_with(is_vowel_letter))
 }
 
 fn stem_stress(table: &Table, lw: &str, nv: usize) -> Option<usize> {
@@ -955,7 +1053,6 @@ const SHORT_BE: &[Short] = &[
 ];
 
 /// A word before a short form that does not govern a genitive: verbs, adjectives in the nominative, adverbs and conjunctions, by their endings.
-/// (Of 41 nouns that stand there in 1,800 articles of the two Wikipedias it takes none for a verb.)
 fn no_noun(w: &str, lang: Lang) -> bool {
     ["ся", "сь", "ть", "ати", "ити", "іти", "їти", "ути", "яти", "но", "то", "ав", "яв", "ив", "аў", "яў", "іў", "ыў", "ий", "ій", "ый", "ае", "ое", "не", "нє", "ше", "ке", "ве", "ге"].iter().any(|e| w.ends_with(e))
         // the past, but not школа, джерело, жителі
@@ -1228,21 +1325,27 @@ crate::memo::agree!(
 
 #[cfg(test)]
 mod tests {
-    use super::{Forms, cardinal, form_in, prefixed_verb, printed_form, res, stress_from_end, vowels, vy_verb, word};
+    use super::{Forms, cardinal, form_in, past, past_of_going, prefixed_verb, printed_form, res, stress_from_end, vowels, vy_participle, vy_verb, with_not_or_most, word};
 
     #[test]
-    fn the_index_of_the_stems_is_their_order() {
-        for r in &super::res().dictionaries {
-            assert!(r.stems.is_sorted_by_key(|l| super::first_column(l)));
-            for l in &r.stems {
-                let stem = super::first_column(l);
-                for s in [stem, &stem[..stem.char_indices().next_back().map_or(0, |x| x.0)]] {
-                    let k = r.stems.partition_point(|l| super::first_column(l) < s);
-                    let first = r.stems.get(k).is_some_and(|l| super::first_column(l) == s).then_some(k as u32);
-                    assert_eq!(r.at.get(s).copied(), first, "{s}");
-                }
+    fn the_search_finds_every_stem() {
+        let r = &super::res().forms;
+        assert!(r.stems.lines().is_sorted_by_key(super::first_column));
+        let (mut at, mut last) = (0, "");
+        for l in r.stems.lines() {
+            let stem = super::first_column(l);
+            if stem != last {
+                assert_eq!(r.find(stem, 0), at, "{stem}");
+                // from its first two letters, and the place of a stem that is not there
+                let two = r.find(&stem[..stem.char_indices().nth(2).map_or(stem.len(), |x| x.0)], 0);
+                assert!(stem.chars().count() < 2 || r.find_two(&stem[..stem.char_indices().nth(2).map_or(stem.len(), |x| x.0)]) == two);
+                assert_eq!(r.find(stem, two), at, "{stem}");
+                last = stem;
             }
+            at += l.len() + 1;
         }
+        assert_eq!(r.find("", 0), 0);
+        assert_eq!(r.find("ґґґґґ", 0), r.stems.len());
     }
 
     #[test]
@@ -1292,7 +1395,7 @@ mod tests {
             ("футбол", "fud̪bˈol"),
             ("легко", "lˈɛxko"),
             ("просьба", "prˈozʲba"),
-            ("сміється", "sʲmiːjˈɛtsʲːa"), // сміє́ться (en.wiktionary)
+            ("сміється", "sʲmiːjˈɛtsʲːa"), // сміє́ться
             ("дивишся", "dˈɪβɪsʲsʲa"),
             ("книжці", "knˈɪzʲtsʲiː"),
             ("відсотків", "βiːʣsˈotʲkiːβ"),
@@ -1308,7 +1411,7 @@ mod tests {
 
     #[test]
     fn stress_of_single_forms() {
-        // forms the ending statistics put on the penult; Hrinchenko prints село́, душа́, кажу́, хіба́, зако́ну
+        // forms the ending statistics put on the penult
         for (w, p) in [
             ("село", "sɛlˈo"),
             ("душа", "duʃˈa"),
@@ -1324,13 +1427,12 @@ mod tests {
     #[test]
     fn forms_of_the_printed_dictionary() {
         let r = res();
-        let [newer, older] = &r.dictionaries;
-        assert!(newer.stems.is_empty() || newer.stems.len() > 30_000);
-        assert!(older.ends.len() > 1000 && older.stems.len() > 50_000);
-        // an empty file takes a dictionary out
+        let older = &r.forms;
+        assert!(older.ends.len() > 1000 && older.stems.lines().count() > 50_000);
+        // an empty file takes the dictionary out
         assert_eq!(form_in(&Forms::read(""), "новий", 2, |_| true), None);
         assert_eq!(form_in(older, "новий", 2, |_| true), Some(0));
-        // каза́ти, нови́й, ново́го with the endings inflected by tools/uk_hrinchenko.py; not in it: the statistics
+        // каза́ти, нови́й, ново́го with the endings inflected; not in it: the statistics
         for (w, st) in [("казати", Some(1)), ("нового", Some(1)), ("новий", Some(0)), ("комп'ютер", None)] {
             assert_eq!(printed_form(r, w, vowels(w)), st, "{w}");
         }
@@ -1344,6 +1446,18 @@ mod tests {
         }
         for (w, st) in [("вирішити", Some(3)), ("вивозити", Some(2)), ("вилка", None)] {
             assert_eq!(vy_verb(w), st, "{w}");
+        }
+        for (w, st) in [("виконано", Some(3)), ("викинуті", Some(3)), ("рішення", None), ("вирішення", Some(3)), ("вишиваний", None), ("висока", None), ("вина", None)] {
+            assert_eq!(vy_participle(w), st, "{w}");
+        }
+        for (w, st) in [("пішли", Some(0)), ("зайшло", Some(0)), ("вийшла", None)] {
+            assert_eq!(past_of_going(w), st, "{w}");
+        }
+        for (w, st) in [("наївся", Some(1)), ("переїла", Some(1)), ("передала", Some(0)), ("напилася", Some(1)), ("почалась", Some(0)), ("випила", None), ("поклала", None), ("скандали", None)] {
+            assert_eq!(past(w), st, "{w}");
+        }
+        for (w, st) in [("неправильним", Some(2)), ("найстарша", Some(1)), ("непарний", None), ("небо", None)] {
+            assert_eq!(with_not_or_most(r, w), st, "{w}");
         }
         // the future in -му has the stress of the infinitive
         for (w, st) in [("сумуватиму", 2), ("їстиме", 2), ("ходитимемо", 3)] {
@@ -1369,8 +1483,7 @@ mod tests {
             (Uk, "джерело р. Стир, школи м. Рівне; тут була м. Кафа", "джерело річки Стир, школи міста Рівне; тут була місто Кафа"),
             (Uk, "Впадає у р. Дніпро. Герб м. Львова, карти м. Одеса, назви вулиць м. Коростень", "Впадає у річку Дніпро. Герб міста Львова, карти міста Одеса, назви вулиць міста Коростень"),
             (Uk, "у стародавньому м. Києві", "у стародавньому місті Києві"),
-            // п. Парычы is a settlement: all 3 examples in 850 articles of the Belarusian Wikipedia; in 950 of the Ukrainian there is none, there it
-            // is taken for the title of a person, пан, without a count
+            // п. Парычы is a settlement: in 950 of the Ukrainian there is none, there it is taken for the title of a person, пан, without a count
             (Be, "Пераправа ў п. Парычы, герб г. Мінска, цяпер г. Светлагорск, знаходзіўся г. Казімір", "Пераправа ў пасёлку Парычы, герб горада Мінска, цяпер горад Светлагорск, знаходзіўся горад Казімір"),
             (Uk, "п. Іваненко і п. Лісовська", "пан Іваненко і пані Лісовська"),
             (Uk, "до п. Іваненка, з п. Коваленком", "до пана Іваненка, з паном Коваленком"),

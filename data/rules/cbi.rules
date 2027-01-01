@@ -1,9 +1,8 @@
-// Cha'palaa (Cayapa, Ecuador) in the community spelling: four vowels a e i u, doubled long, ' = glottal stop, j = [χ], ty dy =
-// [tʲ dʲ], ll = [ʎ], ts, hu = [w], c qu g gu as in Spanish. Stress is not described in the sources used and is not marked.
-// Sources: Wikipedia "Chaʼpalaa language" (inventory and alphabet). Spanish Wikipedia "Idioma cha'palaachi" (alphabet).
-// Numbers: Chan's "Numeral Systems of the World's Languages", "Chachi" (two lists with IPA that agree), written in this spelling: hand counting to 29, then tens with
-// chunga and hundreds with patsaʼ from Quichua (man- and pai- before them), mil from Spanish. 300 to 900 follow 200. Before chunga five is man-, as one is before patsaʼ: 500, 5000 and
-// five million have the full word manda, so that they differ from 100 and a million; no source gives them. Zero is the Spanish word.
+// Cha'palaa (Cayapa, Ecuador) in the community spelling: four vowels a e i u, doubled long, ' = glottal stop, j = [χ], ty dy = [tʲ dʲ], ll = [ʎ], ts, hu = [w], c
+// qu g gu as in Spanish. Stress is not described in the sources used and is not marked.
+// Numbers: hand counting to 29, then tens with chunga and hundreds with patsaʼ from Quichua (man- and pai- before them), mil from Spanish. 300 to 900 follow 200.
+// Before chunga five is man-, as one is before patsaʼ: 500, 5000 and five million have the full word manda, so that they differ from 100 and a million; no source
+// gives them. Zero is the Spanish word.
 name = Cha'palaa
 alias = chapalaa cayapa chachi
 script = Latn
@@ -11,7 +10,6 @@ status = indicative
 apostrophe = ʼ
 decimal = cóma
 minus = ménos
-gold = johansson_cbi // tools/cldf_gold.py
 
 [classes]
 V = a e i u aː eː iː uː

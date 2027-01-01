@@ -1,8 +1,7 @@
 // Orokaiva (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Orokaiva language" (consonants m n ŋ p t k b d ɡ d͡z s h, vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Orokaiva" (B. Larsen, in the spelling).
 // v writes the β that b has between vowels, r the flap that d has inside a word; j is d͡z. The voiced stops are prenasalised after a nasal: mb nd ng nj.
-// ng is ŋɡ before a vowel. Nasals at the end of a word can turn into a nasal vowel; they are written as consonants. Stress is not described in the sources opened.
+// ng is ŋɡ before a vowel. Nasals at the end of a word can turn into a nasal vowel; they are written as consonants. Stress is not described in the sources
+// opened.
 name = Orokaiva
 alias = orokaiva
 script = Latn

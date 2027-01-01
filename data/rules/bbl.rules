@@ -1,14 +1,11 @@
-// Bats (Batsbi, Tsova-Tush), in the Mkhedruli transcription of Kadagidze's dictionary (1984) and of the later dictionaries.
-// Sources: Wikipedia, English "Bats language" and Russian "Бацбийский язык" (inventory, comparison of the transcriptions); numbers:
-// E. Chan, Numeral systems of the world.
-// Letters beyond Georgian: ჼ nasal vowel, ჴ q, ჸ ʔ, ჵ ʡ, ჺ ʕ, ლʼ ɬ, ჰʼ ħ; doubled or with ჾ the strong consonants. The aspiration of
-// the plain stops (pʰ tʰ kʰ in Wikipedia) is not written, as in the Chechen file.
+// Bats (Batsbi, Tsova-Tush), in the Mkhedruli transcription of the dictionaries.
+// Letters beyond Georgian: ჼ nasal vowel, ჴ q, ჸ ʔ, ჵ ʡ, ჺ ʕ, ლʼ ɬ, ჰʼ ħ; doubled or with ჾ the strong consonants. The aspiration of the plain stops is not
+// written, as in the Chechen file.
 // Not shown by the spelling: long vowels (seldom marked). The last vowel of longer words is ultra-short, except ა.
 // Stress is on the first syllable. The language has native numerals up to 199 in the sources; larger numbers are read digit by digit.
 name = Bats
 alias = batsbi tsova-tush bbl-ge
 script = Geor
-gold = bbl_geor_broad
 decimal = მთელი
 minus = მინუს
 
@@ -149,7 +146,7 @@ initial
 $ = დოლარ
 
 [units]
-// words: Wiktionary, the translations of centimetre and gram (Mingrelian); the Georgian words, which these languages use
+// words: the Georgian words, which these languages use
 km = კილომეტრი
 m = მეტრი
 cm = სანტიმეტრი

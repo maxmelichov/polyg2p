@@ -43,8 +43,7 @@ M ец1 ък1
 N еств1 ств0 Илищ Ищ
 F ат1 ит1 от1 ут1 мат1
 F Ачк вк0 тк0 нк0 шк0 чк0 дк0 бк0 лк0 рк0 ичк1 щин1 ниц1 иц1
-# stressed suffixes, Patseva 2024 (monograph, slav.uni-sofia.bg), tables 11-18: miyach, dobryak, leyar,
-# hranilishte, sedalishte, mrasotiya, mehandzhiya, zanayatchiya, maystorlak, zhenitba
+# miyach, dobryak, leyar, hranilishte, sedalishte, mrasotiya, mehandzhiya, zanayatchiya, maystorlak, zhenitba
 M Яч Як Яц Яр лЪк лЪц
 0 Илище Илището Алище Алището Алища Алищата
 Fj отИ джИ чИ
@@ -79,15 +78,13 @@ EN Е
 0 Елият Елия Елите Ейки
 YA+IS нас0 ав0 ле0
 0 ее1 еем1 еете2 еят1 еещ1 еещи2 еещите3 еещо2 еещото3 еещата3 еещия3 еещият3
-# Endings of 2026-12-23, corrected 2026-12-24. "Patseva p." is the monograph named above; what has no page is a regularity of the words
-# themselves. An ending that belongs to a few verbs is written with their roots, and the words with another stress follow each line.
-# the third conjugation keeps its stress in the past (Patseva p. 176): izlichah, otchitala
+# what has no page is a regularity of the words themselves. An ending that belongs to a few verbs is written with their roots, and the words with another stress
+# follow each line. the third conjugation keeps its stress in the past: izlichah, otchitala
 A3+AL+AS ич0 ит0
 M капитАл рецитАл
-# -ete: the imperative (Patseva p. 82) and the present chetete; zhelaete keeps the vowel before
+# -ete: the imperative and the present chetete; zhelaete keeps the vowel before
 0 ете1 аете2 яете2 уете2
-# the first conjugation with an unstressed root: vavedesh, donesat, umrem (Patseva p. 174 has cheta, meta, pleta, seka, peka, boda; the other
-# roots are own knowledge). Not otidem, doydesh, razgledat, haresat
+# the first conjugation with an unstressed root: vavedesh, donesat, umrem (the other roots are general knowledge). Not otidem, doydesh, razgledat, haresat
 @AT ат
 E1+AT раст дер рев вед дад клад яд крад бод пред чет плет мет гнет нес трес бер пер др мр пр вр зр зов ков ърв пас кълв простр ^заор ^изор ^обоснов
 # stressed on the ending in every form (odobreni, ozaglavesh)
@@ -121,14 +118,14 @@ M ^варЕл ^пасарЕл
 # -ava: the vowel before v
 0 ава1 ^дУнава ^мОрава
 A ^кЪрвав
-# past on a stressed -a- (Patseva pp. 174-175): kovah, revah; roots without a vowel: brah, prah, drah, klah, spah
+# past on a stressed -a-: kovah, revah; roots without a vowel: brah, prah, drah, klah, spah
 @AH ах ахме ахте аха ал алия алият ала алата ало алото али алите
 @AN ан ания аният ана аната ано аното ани аните ане анета
 AH кълв рев бр пр др кл кр сп
 AN кълв рев бр пр др кл кр
 # not riskovan, obrazovan
 AH+AN ^ков ^вков ^доков ^заков ^изков ^наков ^обков ^оков ^отков ^поков ^подков ^преков ^приков ^разков ^сков ^зов ^назов ^отзов ^позов ^призов ^прозов ^съзов
-# suffixes: -anin (Patseva p. 167), -log (p. 223: such second parts are often stressed; plural -olozi), -tel and what is made from it (p. 147)
+# suffixes: -anin, -log (such second parts are often stressed; plural -olozi), -tel and what is made from it
 M Анин Янин ланИн ^цИганин ^сЕлянин
 0 ^тЕрвел ^цИгани ^цИганите ^сЕляни ^сЕляните
 M ук0 ^стОук ^хОук ^Оук фЕйсбук нОутбук Отзвук льОвенхук
@@ -143,9 +140,9 @@ F телк1
 N телств1
 A3+AL+AS телств1 телствув1
 AP телск1 отЕлск
-# verbal nouns of the roots without a vowel (Patseva p. 175)
+# verbal nouns of the roots without a vowel
 0 ^бранЕ ^пранЕ ^дранЕ ^спанЕ ^кланЕ ^бранЕто ^пранЕто ^дранЕто ^спанЕто ^кланЕто
-# plural of nouns in -enie, stressed before the suffix (Patseva p. 176): navodneniya, odobreniya, saobshteniya, prilozheniya; not the adjectives zhiznen, umeren
+# plural of nouns in -enie, stressed before the suffix: navodneniya, odobreniya, saobshteniya, prilozheniya; not the adjectives zhiznen, umeren
 0 нения2 рения2 щения2 ждения2 жения2 шения2 ления2 чения2 ведения2 блюдения2 падения2 видения2 тресения2 мнения2
 0 ненията3 ренията3 щенията3 жденията3 женията3 шенията3 ленията3 ченията3 веденията3 блюденията3 паденията3 виденията3 тресенията3 мненията3
 0 ^умЕрения ^отвОрения ^разтвОрения ^Ядрения ^жИзнения ^стомАнения офренИя
@@ -224,7 +221,7 @@ M ^модЕл ^арсенАл
 0 ^кАмъни ^кАмъните ^промЕни ^промЕните ^редИца ^редИцата ^редИци ^заслужАва ^заслужАват ^заслужАвам ^заслужАваш ^заслужАваше
 A ^фУтболн ^фУтболен
 F ^Ябълк
-# more frequent words (2026-12-25)
+# more frequent words
 0 ^амА ^Иначе ^сЕло ^сЕлото ^Учи ^разкажИ ^трудА ^язИк ^кавИчки ^сЕдна ^вървИм ^вървИш ^синА ^цитАт ^цитАта ^цитАти ^греховЕ ^грехА ^враговЕ ^враговЕте
 0 ^класовЕ ^благодАт ^дразнИ ^видЕли ^дойдОха ^дойдОх ^прочетА ^прочЕл ^прочЕли ^госпожА ^провАл ^провАла ^хилЯда ^продължАт
 0 ^успЕли ^запАли ^качИ ^качИш ^качАт ^качА ^създАл ^създАла ^създАли ^слУшах ^слУшал ^слУшаха ^фИзиката ^насрЕща ^авторитЕт ^редА ^пАуза ^свЪршил
@@ -250,8 +247,7 @@ F ^Ябълк
 0 ^сладолЕд ^младЕж ^парИте ^парИ ^зАедно ^коЯто ^капАн ^сАмо
 0 ^пОкрив ^пОкрива
 0 ^христиЯни ^христиЯните ^псИхика ^псИхиката ^дУхове ^дУховете ^млАдият ^стАрият ^тЕхника ^тЕхниката ^динАмика ^динАмиката ^седИш ^фУтбола ^развАли ^провАли ^мрАзя
-# families and words found by reading the 14,500 most frequent words (2026-12-26)
-# -tika, -ika: the vowel before (statistika, estetika), not antika
+# families and words found by reading the 14,500 most frequent words -tika, -ika: the vowel before (statistika, estetika), not antika
 F Атик Етик Итик Отик Истик Астик Остик Актик Антик ^антИк ^тунИк ^климатИк
 F ^мехАник ^електрОник ^хрОник ^пАник ^ботАник ^клИник ^педагОгик ^лОгик ^керАмик ^кОмик ^акУстик ^рЕплик ^лИрик ^спецИфик ^специфИчн
 M ^крИтик ^полИтик
@@ -325,7 +321,7 @@ VI ^съобщ ^разтвор
 0 ^омАн ^анастАс ^загУбихме ^пИрот ^портмонЕ ^съчетАния ^Опиум ^обещАх ^обещАха ^брОколи ^креслО ^креслОто ^бедрО ^бедрОто ^сандЪк ^сандЪци ^Алгебра ^запАлиха ^запАлих ^нИкои ^заспА ^карО ^ножчЕ
 0 ^бЪлгарче ^вИдеа ^жАлък ^зловЕщ ^преживЯ ^успокоЯ ^ценЯ ^ценЯт ^изгУбих ^Ябланица ^строИм ^Яростен ^парагвАй ^продАм ^безпОмощен ^донЕцк ^врабчЕ ^врабчЕта ^осогОво ^ахтОпол ^дъхЪт ^звънЯ ^прАдеди
 0 ^дръвчЕ ^лозАна ^брегЪт ^недостАтъчен ^слАвей ^безкрАй ^вЪтрешност ^наЕ ^наранЯт ^първАн
-# Words of 2026-12-31: stress checked against a dictionary headword or read one by one
+# Stress checked against a dictionary headword or read one by one
 0 ^барабАни ^джамИята ^джУниър ^добАвих ^идеАл ^индиАна ^мОдули ^пирамИдата ^преждеврЕменно ^привЪрженик ^приЯтелчета ^ротердАм ^страдАния ^Улични ^фОруми ^фрИдрих ^цЯлостната ^ъглИте ^дАниъл ^задължЕни
 0 ^кантОра ^мълчАт ^панЕл ^пробИе ^разпространЕно ^учИлищни ^бреговАта ^вдъхновЕна ^възстановЕни ^интернЕшънъл ^киОто ^куИнс ^лишЕни ^нОбелова ^Облачно ^осъществЯт ^отдалечЕни ^пехОта ^подчинИ ^разпространИ
 0 ^релЕф ^светИи ^снабдЕн ^стАтуи ^цЯлостна ^бордО ^ветерАн ^дебЕло ^джЕферсън ^Ерика ^застрашЕн ^изкачИ ^ливАн ^неуспЕх ^отделЕни ^отървЕ ^парцЕли ^прИлика ^променЕни ^рабОтейки
@@ -343,7 +339,7 @@ VI ^съобщ ^разтвор
 0 ^излетЯ ^кавАла ^капАни ^крепИ ^лауреАт ^настЪпил ^облекчИ ^обОрище ^Охлюви ^пАметниците ^солЕна ^стАтуса ^сЪливан ^тАсос ^тежАт ^хигиЕната ^чирпАн ^аквАриум ^вЪзрастова ^делегАти
 0 ^досУщ ^евАнгелие ^заЕ ^заобиколЕна ^заредЕн ^калтА ^карнавАл ^ловЯт ^мондиАл ^паскАл ^погледнИ ^познАнията ^пОхода ^пресветА ^придружЕн ^приЕмливо ^признАл ^самуЕл ^светОто ^учИлищното
 0 ^чЕрвей ^вАрненската ^вЪзрастният ^герЕна ^измИе ^кавалЕр ^кАлфин ^корАна ^кретЕни ^лъчИте ^мАдисън ^мАркос ^осъществЕна ^подкрепЕн ^пребИ
-# read against marked stress, 2026-12-31: whole words and their forms
+# whole words and their forms
 @KL ъл лия лият ла лата ло лото ли лите
 KL влЕк пЕк рЕк сЕк тЕк
 0 влечИ допечИ изпечИ опечИ сечИ течИ
@@ -361,7 +357,7 @@ AP ^неповторИм ^невредИм ^непоколебИм ^решЕн ^
 VI ^промен ^свал ^провал ^заред ^съглас ^забран ^предупред ^честит ^спест ^пест ^вин ^обвин ^забремен ^загУб ^изгУб ^попрАв ^осъществ ^стро ^заслУж ^звън ^греш
 0 ^греша2 ^унищожА ^унищожИ ^унищожАт ^унищожИш ^унищожИм ^лежАт ^изпИя ^изпИе ^изпИ ^изпИеш ^изберА ^изберЕ ^изберЕш ^изберЕм ^изберЕте ^изберАт ^изберИ ^изберЕте ^берИ ^берЕ ^берА ^берАт ^четИ ^прочетИ ^почетИ ^вплетИ ^кладИ ^крадИ ^въведИ ^внесИ ^умрИ ^опрЕ ^опрА ^крадЕйки ^течЕйки ^четЕйки
 0 ^гОвор ^гОворът ^гОвора ^промЕни ^промЕните ^съглАсен ^съглАсна ^съглАсно ^съглАсни ^съглАсените ^вИнен ^вИнена ^вИнено ^вИнени ^грЕшен ^забрАни ^забрАните ^провАли ^провАлите ^честИти ^честИтите ^прАзното ^изпОлзва
-# frequent words the classes above get wrong (2026-12-31), each by a Wiktionary development word
+# frequent words the classes above get wrong, each
 M ^съвЕт ^акционЕр ^снарЯд ^зарЯд ^филиАл ^триЪгълник ^правоЪгълник ^пЯсъчник
 0 ^триЪгълници
 A ^установЕн ^оцветЕн ^сушЕн ^неопределЕн ^алумИниев ^голЕм ^правИтелствен ^невредИм ^неповторИм
@@ -369,8 +365,7 @@ A ^установЕн ^оцветЕн ^сушЕн ^неопределЕн ^ал�
 0 ^тишинА ^лулА ^осА ^липА ^гърдА ^гърнЕ ^стъблО ^слънцА ^везнИ ^ненАвист ^наизУст ^Язовец ^нотАриус ^Аура ^юАн ^урАн
 0 ^тЕтевен ^невЕна ^тирАна ^женЕва ^вИдин ^пИрин ^юнЕско ^йордАния ^драгАн ^радАн ^горАн ^христиЯн ^кувЕйт ^лИхтенщайн ^аврАм ^квебЕк ^онтАрио ^севастОпол ^ватикАн ^суринАм
 0 ^четирИдесет ^аерОбика ^католИчка
-# verb classes and nouns where the pronunciations of Wiktionary agree (2026-12-31): imperatives of the first conjugation, past participles in -слият, those
-# in -рян -чел, the nouns in -ряд -опис -аф -оп, -арио -ажио
+# imperatives of the first conjugation, past participles in -слият, those in -рян -чел, the nouns in -ряд -опис -аф -оп, -арио -ажио
 0 несИ тресИ доведИ заведИ изведИ наведИ отведИ поведИ подведИ предИ наречИ изречИ заречИ отречИ печИ влечИ летЯ лЕзете нЕслият нЕслия трЕслият трЕслия пАслият пАслия Арио Ажио Азио
 0 прЯн прЯна прЯно прЕни прЯната прЯното прЕните прЕният прЕния врЯна врЯно врЕни врЯната врЯното врЕните врЕният зрЯна зрЯно зрЕни зрЯната зрЯното зрЕните зрЕният
 0 начЕла начЕло начЕли зачЕла зачЕло зачЕли почЕло почЕли отчЕли изчЕла изчЕло изчЕли прочЕла прочЕло прочЕли

@@ -1,9 +1,7 @@
-// Koine Greek of the 1st century AD (polytonic spelling), as in Egypt.
-// Sounds: the "1st CE Egyptian" line that Wiktionary writes ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ), compared
-// with https://en.wikipedia.org/wiki/Koine_Greek_phonology . Against Attic: vowel length is gone, the accent is a stress, αι is ɛ, ει is i,
-// οι and υ are y, ου is u, η is a close e, the second part of αυ ευ is w, the subscript iota is silent, ζ is z; the aspirates
-// φ θ χ and the stops β δ γ are still stops, and h is still said. The article already has fricatives β ɣ for β γ in the popular
-// speech of the 1st century, and stops in Egypt two centuries earlier: this file is the conservative reading.
+// Koine Greek of the 1st century AD (polytonic spelling), as in Egypt. Against Attic: vowel length is gone, the accent is a stress, αι is ɛ, ει is i, οι and υ
+// are y, ου is u, η is a close e, the second part of αυ ευ is w, the subscript iota is silent, ζ is z; the aspirates φ θ χ and the stops β δ γ are still stops,
+// and h is still said. The article already has fricatives β ɣ for β γ in the popular speech of the 1st century, and stops in Egypt two centuries earlier: this
+// file is the conservative reading.
 // For the fricative pronunciation see grc-koine4 (4th century) and grc-byz (10th century).
 name = Koine Greek (1st century)
 alias = grc-koi grc-x-koine

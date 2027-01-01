@@ -1,11 +1,8 @@
-// Guerrero Nahuatl (Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable = [kʷ], hu = [w],
-// tl = [t͡ɬ], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The long l of other varieties is jl [hl]. The spellings with k, kw, w and h are read too.
+// Guerrero Nahuatl (Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable = [kʷ], hu = [w], tl = [t͡ɬ], tz =
+// [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The long l of other varieties is jl [hl]. The spellings with k, kw, w and h are read too.
 // Stress on the last syllable but one. Long vowels exist but the spelling leaves them out; written macrons are read.
-// Sources: SIL México, "Náhuatl de Guerrero" (D. Mason: jl, cu at the end of a syllable, the prefix x-, words with their sounds), "Pistas
-// ortográficas del náhuatl" (all spellings of each phoneme), "Silabación y acento en el náhuatl" (stress), "Las vocales del náhuatl".
 // The letters b d f g ñ r v are in Spanish words.
-// Numbers by fives and twenties to 199: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Nahuatl-Guerrero" (D. Mason),
-// in this spelling; the parts above 100 are joined like those below. From 200 the source has Spanish. Zero is Spanish.
+// Numbers by fives and twenties to 199: the parts above 100 are joined like those below. From 200 the source has Spanish. Zero is Spanish.
 name = Guerrero Nahuatl
 alias = ngu-mx
 script = Latn

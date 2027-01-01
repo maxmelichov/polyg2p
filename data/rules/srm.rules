@@ -1,11 +1,11 @@
 // Saramaccan (Suriname, French Guiana), the spelling with ë and ö.
-// Sources: S. Rountree, The Phonological Structure of Stems in Saramaccan, and J. Grimes, Orthographies, both in Languages of the Guianas (1972; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_srm_phon-1 and .../rosettaproject_srm_ortho-1); Wikipedia (Dutch) "Saramaccaans" (alphabet, nasal vowels, numbers 1 to 10); Wikipedia "Saramaccan language" (letters and sounds); APiCS Online, survey chapter "Saramaccan" (https://apics-online.info/surveys/3).
 // ë is ɛ, ö ɔ. A doubled vowel is long, a tripled one a long vowel and one more syllable (baaa).
-// n or m after a vowel: a nasal consonant before p t k z, else the vowel is nasal (wan wã, sinkii siŋkii, fense fɛ̃se). mb nd ndj ng ngb belong to the next syllable and do not make it nasal.
+// n or m after a vowel: a nasal consonant before p t k z, else the vowel is nasal (wan wã, sinkii siŋkii, fense fɛ̃se). mb nd ndj ng ngb belong to the next
+// syllable and do not make it nasal.
 // tj dj nj are c ɟ ɲ, kp gb and gw kw as written (they vary). Tone: an acute accent is high ˥. Most texts have no accents; an unmarked vowel gets no tone sign.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
-// Matthew 28:16, Luke 13:4; https://ebible.org/details.php?id=srmNT), put together by the same pattern. Nine is also nëni. 17 and 19 are formed like 14, 15,
-// 16 and 18, and 21 to 29 like 38 and 46. Zero is read in Dutch.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18, Matthew
+// 28:16, Luke 13:4), put together by the same pattern. Nine is also nëni. 17 and 19 are formed like 14, 15, 16 and 18, and 21 to 29 like 38 and 46. Zero is read
+// in Dutch.
 name = Saramaccan
 alias = saramaccaans saamaka saamaka-tongo srm-sr
 script = Latn

@@ -1,17 +1,11 @@
-// Dargwa (Dargin), the literary language (based on the northern dialect of Akusha), Cyrillic orthography.
-// Sources: Wikipedia "Dargwa language" (inventory, letter values), checked with Wiktionary, "Dargwa transliteration" (къ ɢ, я ю after a
-// consonant aˤ uˤ). Stress: on the first syllable (G. Moroz, "Именное ударение в даргинских языках", publications.hse.ru, in Russian:
-// Akusha and Urakhi "apparently on the first", Mugi, Mekegi and Mehweb on the second, Mugri on the last; the literary examples of Abdulaev 1954 are
-// úrsi, wárhi, dúdeš, but the dictionary of Suleimanov 2003 has ursí, warhí). Numbers: Intercontinental Dictionary Series
-// (ids.clld.org, CC BY 4.0, Dargwa, M. Khalilov) and E. Chan, Numeral systems of the world (30 to 90, 200, 2000); 1600 азирлим урегдарш
-// is attested in Tatoeba. The forms with a remainder above 40 follow 31 хӏябцӏанну цара.
+// Dargwa (Dargin), the literary language (based on the northern dialect of Akusha), Cyrillic orthography. Stress: on the first syllable (Akusha and Urakhi
+// "apparently on the first", Mugi, Mekegi and Mehweb on the second, Mugri on the last). The forms with a remainder above 40 follow 31 хӏябцӏанну цара.
 // The spelling shows all the phonemes; only the pharyngealised iˤ is not marked.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Dargwa
 alias = dargin dargi dar-ru
 script = Cyrl
 status = indicative
-gold = wikt_dar
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -168,7 +162,7 @@ $ = доллар
 & = ва
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+// words: the Russian loans
 млн = миллион
 млрд = миллиард
 km = километр

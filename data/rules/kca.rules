@@ -1,9 +1,9 @@
-// Khanty, the Kazym dialect of the north, in the 29 letters of the 2023 rules, one letter for one sound; older books are read too.
-// Source: Е. А. Немысова, Н. Б. Кошкарева, В. Н. Соловар, "Правила орфографии и пунктуации хантыйского языка (казымский диалект)", 2023
-// (ouipiir.ru): the sound of each letter (§ 1 to 28), long а э є ө о and short и ы ў у ӑ, ә in later syllables only, stress on the first
-// syllable, final нш њщ without the nasal (§ 31), ӑ of older books in later syllables is ә (§ 2), number words (§ 40 to 44).
+// Khanty, the Kazym dialect of the north, in the 29 letters of the 2023 rules, one letter for one sound; older books are read too. А. Немысова, Н. Б. Кошкарева,
+// В. Н. Соловар, "Правила орфографии и пунктуации хантыйского языка (казымский диалект)", 2023 (ouipiir.ru): the sound of each letter (§ 1 to 28), long а э є ө о
+// and short и ы ў у ӑ, ә in later syllables only, stress on the first syllable, final нш њщ without the nasal (§ 31), ӑ of older books in later syllables is ә (§
+// 2), number words (§ 40 to 44).
 // я ю ё after a consonant are the older spelling of а ө о у after њ љ ԏ щ (the notes to § 1, 2, 14, 21, 22).
-// ш is a flat [ʂ] (the table of consonants: "плоскощелевые"). Slight voicing of с ш т between vowels is not written, as in the source.
+// ш is a flat [ʂ] (the table of consonants: "плоскощелевые"). Slight voicing of с ш т between vowels is not written.
 name = Khanty
 alias = kca-kaz
 script = Cyrl

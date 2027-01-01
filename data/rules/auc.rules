@@ -1,11 +1,10 @@
 // Waorani (Wao Terero, Huaorani; Ecuador) in the Spanish-like spelling with ñ, w, y and k.
-// Source: Wikipedia "Wao Terero" (sounds with their letters, syllable, stress); SAPhon, Berkeley, "Waorani" (sounds, after Saint and Pike 1962).
-// e is written for e and for æ, which the spelling does not tell apart: e is given. r is ɾ, ng ŋ, y j. ä ë ï ö are nasal vowels; most texts
-// leave the two dots out, and then only the vowel after a nasal consonant is known to be nasal. Syllables are (C)V, so y after a vowel at the
-// end of a syllable is the vowel i. Stress: the last syllable when it has two vowels (on the first of them), else the last but one.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Waorani" (C. Peeke): native words, counting hands and feet, up
-// to 20; the source says that Spanish numerals are used now, so from 21 on the Spanish words are given in the letters of the language.
-// 0 and the numbers above 20 are read in Spanish; this is our choice, no source for the language says so.
+// e is written for e and for æ, which the spelling does not tell apart: e is given. r is ɾ, ng ŋ, y j. ä ë ï ö are nasal vowels; most texts leave the two dots
+// out, and then only the vowel after a nasal consonant is known to be nasal. Syllables are (C)V, so y after a vowel at the end of a syllable is the vowel i.
+// Stress: the last syllable when it has two vowels (on the first of them), else the last but one.
+// Numbers: native words, counting hands and feet, up to 20; the source says that Spanish numerals are used now, so from 21 on the Spanish words are given in the
+// letters of the language.
+// 0 and the numbers above 20 are read in Spanish; this is our choice.
 name = Waorani
 alias = huaorani waodani terero
 script = Latn

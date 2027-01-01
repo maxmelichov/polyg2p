@@ -1,16 +1,11 @@
-// Muong (Mường, the Mường Bi variety of Hòa Bình), the spelling based on the Vietnamese alphabet (dictionary of Nguyễn Văn Khang et al. 2002,
-// provincial alphabet of 2016).
-// Sources: Wikipedia "Mường language" and Vietnamese Wikipedia "Tiếng Mường" (letters, consonants, vowels, the tone table: no mark 33, huyền 42,
-// hỏi 324, sắc 34, ngã 342 with a glottal stop); Wiktionary "Muong entry guidelines" (ɓ ɗ, palatal finals, tone marks against Vietnamese).
-// Every syllable is onset, w, vowel, final, tone; the tone letters stand at the end of the syllable. ơ â ư are written əː ə ɨ as for Vietnamese
-// (Wikipedia: ɤː ɤ ɯ). The nặng mark of other varieties is the sắc tone in Hòa Bình. The marks of the newspaper Hòa Bình điện tử (a̒, ê̠) are not read.
-// Number words: Wikipedia and E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Muong".
-// Thanh Hóa has an alphabet of its own (province decision 2677/QĐ-UBND, 24 August 2026): the same letters without w, vowels doubled before some finals
-// (aa ăă ââ êê ii ơơ uu ưư: one vowel, "to keep the Vietnamese reading away"), t'r for the cluster tr. Its seventh tone, the double acute (”), is not read.
+// Muong (Mường, the Mường Bi variety of Hòa Bình), the spelling based on the Vietnamese alphabet.
+// Every syllable is onset, w, vowel, final, tone; the tone letters stand at the end of the syllable. ơ â ư are written əː ə ɨ as for Vietnamese (ɤː ɤ ɯ). The
+// nặng mark of other varieties is the sắc tone in Hòa Bình. The marks of the newspaper Hòa Bình điện tử (a̒, ê̠) are not read.
+// Thanh Hóa has an alphabet of its own (province decision 2677/QĐ-UBND, 24 August 2026): the same letters without w, vowels doubled before some finals (aa ăă ââ
+// êê ii ơơ uu ưư: one vowel, "to keep the Vietnamese reading away"), t'r for the cluster tr. Its seventh tone, the double acute (”), is not read.
 name = Muong
 alias = muong mường mtq-vn
 script = Latn
-gold = mtq_latn_broad
 status = indicative
 
 [classes]

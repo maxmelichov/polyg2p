@@ -1,13 +1,10 @@
 // Bafia, Rɨkpaʼ (Cameroon), the general alphabet of the Cameroonian languages.
-// Sources: French Wikipedia "Bafia (langue)" (the letters; "characters and rules of the general alphabet"); French Wikipedia "Alphabet général des langues
-// camerounaises" (the sound of each letter, tones); PHOIBLE inventories "kpaʔ" and "Bafia" (ɨ ə ʔ, no h in one of them).
-// The letter table lacks ɨ and ə, which the name of the language and texts have. The third central vowel of PHOIBLE (ʌ) has no letter in the sources:
-// it is taken to be written ə (Ɓəkpaʼ, Chan's prefix ɓʌ-).
+// The letter table lacks ɨ and ə, which the name of the language and texts have. it is taken to be written ə (Ɓəkpaʼ).
 // A written tone mark is read (˥ acute, ˧ macron, ˩ grave, ˩˥ caron, ˥˩ circumflex); nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bafia": by twenties, 100 hɔ́ndɛ̀ (from English), 1000 lə́ gwéy;
-// 300 and up and 2000 and up follow 200. The bare stems of the ones are used, without class prefix. rɨ̀ joins the parts.
+// Numbers: by twenties, 100 hɔ́ndɛ̀ (from English), 1000 lə́ gwéy; 300 and up and 2000 and up follow 200. The bare stems of the ones are used, without class
+// prefix. rɨ̀ joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Bafia
 alias = ksf-cm rikpa
 script = Latn

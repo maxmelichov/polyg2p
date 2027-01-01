@@ -1,8 +1,8 @@
-// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table
-// 宮古語: every kana group with its IPA value. ス ズ ツ ス゚ and イ゚ have the vowel written ɿ ï ɨ there, here ɨ; スゥ ズゥ ツゥ are su dzu tsu;
-// フ and ヴ without a small vowel are the bare consonants, a small ㇲ after ク プ is the consonant of the vowel.
+// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table 宮古語: every kana group with its IPA value. ス ズ ツ ス゚ and イ゚
+// have the vowel written ɿ ï ɨ there, here ɨ; スゥ ズゥ ツゥ are su dzu tsu; フ and ヴ without a small vowel are the bare consonants, a small ㇲ after ク プ is the
+// consonant of the vowel.
 // Of two values the table gives the first or the one with a symbol of its own is taken. Kanji are not read; accent is not marked.
-// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice, no source for the language says so.
+// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice.
 name = Miyako
 alias = miyako myaakufutsu miyakojima
 script = Kana

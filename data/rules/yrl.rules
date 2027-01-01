@@ -1,15 +1,12 @@
-// Nheengatu (Língua Geral Amazônica) in the modern spelling of Navarro, Ávila and the schools of the Rio Negro: y = [j], x =
-// [ʃ], nh = [ɲ], w = [w], mb nd ng prenasalised, a vowel before n or m and a consonant nasal. Older spellings with c, ç, i
-// for y are read only in part. t d before i are [tʃ dʒ] for many speakers under Portuguese influence; [t d] here.
-// Stress: written accent or tilde; else the last syllable but one; words that end in a diphthong on the last.
-// Sources: Portuguese Wikipedia "Língua nheengatu", section "Nova ortografia" (letters, accents: words stressed on the last syllable have an acute, so do all final diphthongs
-// and those on the third last; k for qu, s never z, r always ɾ, w y before and u i after a vowel, ã ẽ ĩ ũ; nt at the beginning of a word is t) and "Vogais", "Consoantes"; the same page for the
-// numbers 1 to 10. Above ten the Portuguese numbers, which speakers use from five on (S. Floyd in Chan's "Numeral Systems of the World's Languages"), written here in Nheengatu letters.
+// Nheengatu (Língua Geral Amazônica) in the modern spelling of the schools of the Rio Negro: y = [j], x = [ʃ], nh = [ɲ], w = [w], mb nd ng
+// prenasalised, a vowel before n or m and a consonant nasal. Older spellings with c, ç, i for y are read only in part. t d before i are [tʃ dʒ] for many speakers
+// under Portuguese influence; [t d] here.
+// Stress: written accent or tilde; else the last syllable but one; words that end in a diphthong on the last. Above ten the Portuguese numbers, which speakers
+// use from five on, written here in Nheengatu letters.
 // o of older spellings is read o; the modern language has only u.
 name = Nheengatu
 alias = nheengatu lga
 script = Latn
-gold = yrl_latn_broad yrl_latn_narrow
 status = indicative
 apostrophe = ʼ
 
@@ -157,7 +154,6 @@ i
 & = asuí
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = apekatusawa, apekatusawa-ita
 m = meturu, meturu-ita
 cm = sẽtimeturu, sẽtimeturu-ita

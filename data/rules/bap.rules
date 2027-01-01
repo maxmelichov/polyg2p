@@ -1,13 +1,11 @@
 // Bantawa (Rai; eastern Nepal, Sikkim), Devanagari as it is taught in the schools of Nepal.
-// Source: https://en.wikipedia.org/wiki/Bantawa_language (vowels and consonants with their Devanagari letters, words with IPA).
 // The dot below is the vowel ɨ: उ़ by itself, ◌़ on a consonant (छ़ना t͡sʰɨna, ब़वा bɨwa); the colon is ʔ (चा:वा t͡saʔwa).
-// Notation: अ and the vowel in a consonant letter ʌ; it is dropped at the end of a word (कोक kok, खान kʰan) and between VC and CV
-// (फेकवा, हेङमावा, in the page without a vowel there), not in the first letter of a word. ट and त are both t: the
-// page says that there is no difference in speech. आ is a (ä), ह ɦ. No stress and no tone in the source.
+// Notation: अ and the vowel in a consonant letter ʌ; it is dropped at the end of a word (कोक kok, खान kʰan) and between VC and CV (फेकवा, हेङमावा, in the page
+// without a vowel there), not in the first letter of a word. ट and त are both t: the page says that there is no difference in speech. आ is a (ä), ह ɦ. No stress
+// and no tone in the source.
 // The page's other script, Kirat (Sirijunga), is not read here.
-// Numbers: the decimal words of Sikkim, the list of U. Singh in E. Chan, "Numeral Systems of the World's Languages", "Bantawa" (1 to 20 and the tens); 21 to 99 are joined
-// like 11 to 19. In Nepal most count in Nepali from
-// four on and other words are recorded. Zero is the Nepali word; from 100 on digit by digit.
+// Numbers: 21 to 99 are joined like 11 to 19. In Nepal most count in Nepali from four on and other words are recorded. Zero is the Nepali word; from 100 on digit
+// by digit.
 name = Bantawa
 alias = bantawa
 script = Deva

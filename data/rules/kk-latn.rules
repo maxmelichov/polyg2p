@@ -1,16 +1,14 @@
-// Kazakh in Latin letters: the alphabet of April 2021 (ä ğ i ı ñ ö ş u ū ü y); also read: the acute letters of 2018
-// (á ǵ ń ó ú ý, sh ch), its first form of 2017 with an apostrophe after the letter (aʼ gʼ sʼ) and w ï of the older converters. Letters from
-// en.wikipedia.org/wiki/Kazakh_alphabets and ru.wikipedia.org "Казахская письменность" (tables).
+// Kazakh in Latin letters: the alphabet of April 2021 (ä ğ i ı ñ ö ş u ū ü y); also read: the acute letters of 2018 (á ǵ ń ó ú ý, sh ch), its first form of 2017
+// with an apostrophe after the letter (aʼ gʼ sʼ) and w ï of the older converters.
 // The words are respelled in Cyrillic and read by kk, with its numbers.
-// Not one to one: i stands for и and й (й beside a vowel), ia iu for ия ию after a consonant (Rossia, qiar) and я ю
-// elsewhere, h for х and һ (х here), e also for э.
+// Not one to one: i stands for и and й (й beside a vowel), ia iu for ия ию after a consonant (Rossia, qiar) and я ю elsewhere, h for х and һ (х here), e also for
+// э.
 name = Kazakh (Latin)
 alias = kaz-latn
 script = Latn
 status = indicative
 spelling_of = kk
 apostrophe = ʼ
-gold = pairs_kk-latn // tools/pairs_gold.py
 
 [classes]
 W = a ä e i ı o ö u ü ū y
@@ -100,7 +98,6 @@ y > ы
 ı > і
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Latin letters
 km = kilometr
 m = metr
 cm = santimetr

@@ -1,14 +1,11 @@
 // Mauritian Creole in the Lortograf Kreol Morisien (2011), one letter or digraph for one sound.
-// Letter values written from general knowledge, no description opened; checked against the dev part of mfe_latn_broad and
-// mfe_latn_narrow. Number words: Wikipedia "Mauritian Creole" (1 to 30, the tens, 100, 1000, million);
-// 31 to 69 join like 21 to 29.
-// an on en in are nasal vowels before a consonant or at the end; a doubled n is an oral vowel + n. r is ʁ before a vowel and
-// lengthens the vowel before it elsewhere. t d before i j are t͡ɕ d͡ʑ (Wikipedia "Mauritian Creole"). ch j are tʃ dʒ. Stress is final.
+// Letter values written from general knowledge, no description opened. Number words: 31 to 69 join like 21 to 29. an on en in are nasal vowels before a consonant
+// or at the end; a doubled n is an oral vowel + n. r is ʁ before a vowel and lengthens the vowel before it elsewhere. t d before i j are t͡ɕ d͡ʑ. ch j are tʃ dʒ.
+// Stress is final.
 name = Mauritian Creole
 alias = mfe-mu morisien
 status = indicative
 script = Latn
-gold = mfe_latn_broad mfe_latn_narrow
 decimal = virgil
 thousands = ,
 minus = mwins

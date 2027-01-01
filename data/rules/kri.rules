@@ -1,12 +1,10 @@
 // Krio (Sierra Leone), standard orthography of 1984.
-// The letter values were written first and then checked against Wikipedia "Krio language" (alphabet); no grammar was opened.
-// Numbers: Wikivoyage, Krio phrasebook (1 to 11); Krio Language Manual (Peace Corps, 1985), dictionary part (13, 30, 50);
-// the Krio test Wikipedia (incubator.wikimedia.org, Wp/kri): 0, 12, 14 to 20, 40, 60, 70, ɔndrɛd, tawzin, milyɔn. 80 and 90 follow 60 and 70.
+// The letter values were written first and then; no grammar was opened.
+// Numbers: Krio Language Manual, dictionary part (13, 30, 50); 0, 12, 14 to 20, 40, 60, 70, ɔndrɛd, tawzin, milyɔn. 80 and 90 follow 60 and 70.
 // Not in the normal spelling: tone (acute, grave and circumflex, where someone writes them, after the same page).
 name = Krio
 alias = kri-sl
 script = Latn
-gold = wikt_kri
 status = indicative
 decimal = pɔynt
 minus = maynɔs

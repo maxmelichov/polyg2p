@@ -1,12 +1,9 @@
 // Kom (Itaŋikom, Cameroon), spelling of the Kom Language Development Committee (29 letters).
-// Sources: G. Shultz, "Kom Language Grammar Sketch, Part 1" (SIL Cameroon, 1997): sounds, tones, what ae oe ue ’ and yn stand for, a nasal takes the
-// place of the next consonant, numbers (chart 12); Wikipedia "Kom language (Cameroon)": the IPA value of every letter; French Wikipedia
-// "Kom (langue des Grassfields)" (tone marks).
 // Only the low (grave, ˩) and the high-low tone (circumflex, ˥˩) are written; the vowels without a mark are high or mid and stay without a mark.
 // yn at the end of a syllable is ɲ (woyn, wayn). Vowels are lower in closed syllables, by how much is not said; not written here.
-// Numbers: Shultz; tens before units, as in "mɨvɨm ɨ̀n bò njvàsɨ̀ tal"; one is nò’ in counting, mò’ after njvà ì and nɨ̀. Hundreds from 300 and the thousands follow his 200, 300, 900 and 2000;
-// no source gives the million.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: tens before units, as in "mɨvɨm ɨ̀n bò njvàsɨ̀ tal"; one is nò’ in counting, mò’ after njvà ì and nɨ̀. Hundreds from 300 and the thousands follow his
+// 200, 300, 900 and 2000; no source gives the million.
+// 0 is read in English; this is our choice.
 name = Kom
 alias = itangikom itaŋikom kom-cm
 script = Latn

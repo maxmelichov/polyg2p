@@ -1,16 +1,11 @@
-// Guaraní, Paraguayan (the official achegety spelling). Syllables are (C)V; the last vowel is stressed unless an acute
-// accent says otherwise; without an acute, a tilde on one of the last two vowels carries the stress (porãve).
-// The spelling marks nasality once per word; the rules spread it: every vowel before a nasal vowel, a nasal consonant
-// or a prenasalised stop is nasal, and so are the unstressed vowels after a nasal one, up to a prenasalised stop
-// (mitãme [mĩˈtãmẽ], panambi [pãnãmˈbi]). mb nd ng are written m b, n d, ŋ ɡ in the output.
-// Sources: Wikipedia "Guarani language" (after Estigarribia 2020 and Walker 1999). Numbers: the Paraguayan school
-// numerals (peteĩ ... pa, sa, su, sua): W. Dietrich in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Paraguayan
-// Guarani", and UniNum (Ritchie et al. 2019, CC BY 4.0).
+// Guaraní, Paraguayan (the official achegety spelling). Syllables are (C)V; the last vowel is stressed unless an acute accent says otherwise; without an acute, a
+// tilde on one of the last two vowels carries the stress (porãve).
+// The spelling marks nasality once per word; the rules spread it: every vowel before a nasal vowel, a nasal consonant or a prenasalised stop is nasal, and so are
+// the unstressed vowels after a nasal one, up to a prenasalised stop (mitãme [mĩˈtãmẽ], panambi [pãnãmˈbi]). mb nd ng are written m b, n d, ŋ ɡ in the output.
 name = Guarani
 alias = grn gug gn-py
 script = Latn
 apostrophe = ʼ
-gold = gug_latn_broad gug_latn_narrow
 decimal = kóma
 minus = menos
 
@@ -103,7 +98,7 @@ final
 // leftwards over every consonant, up to a stressed oral vowel, which is nasal only right before a nasal
 %{V} << {N} / _{C}*{N} | _{M}
 ˈ{V} > ˈ{N} / _{M}
-// rightwards from the stressed vowel, unstressed vowels only (en.wikipedia.org Guarani_language, "Nasal harmony"); compounds keep an oral second part (ñe'ẽryru)
+// rightwards from the stressed vowel, unstressed vowels only; compounds keep an oral second part (ñe'ẽryru)
 %{V} >> {N} / ˈ{N}({P}*%{N})*{P}*_
 
 [num]
@@ -158,7 +153,7 @@ final
 $ = dólar
 
 [units]
-// words: Wiktionary, the translation of gram; the Spanish words for the others
+// words: the Spanish words for the others
 km = kilómetro
 m = metro
 cm = centímetro

@@ -1,17 +1,14 @@
-// Central Atlas Tamazight in Tifinagh, read as in the Middle Atlas (Ayt Ndhir, Ayt Ayache). Sources: Wikipedia, Central Atlas
-// Tamazight (phonemes, allophones of the vowels, epenthesis), after Penchoen 1973 and Abdel-Massih 1971.
-// Single b d g k t are the spirants β ð ʝ ç θ, double ones stops, double ɣ is qː. The neutral vowel ə is not written; it opens
-// every consonant that has no vowel, counted from the end of the word (ⵍⵎⴷ lməð, ⵍⴱⵃⵔ ləβħər). a is æ, but ɑ at the end of a word,
-// next to uvulars and pharyngeals and in a word with an emphatic consonant; i and u are ɪ ʊ there.
+// Central Atlas Tamazight in Tifinagh, read as in the Middle Atlas (Ayt Ndhir, Ayt Ayache).
+// Single b d g k t are the spirants β ð ʝ ç θ, double ones stops, double ɣ is qː. The neutral vowel ə is not written; it opens every consonant that has no vowel,
+// counted from the end of the word (ⵍⵎⴷ lməð, ⵍⴱⵃⵔ ləβħər). a is æ, but ɑ at the end of a word, next to uvulars and pharyngeals and in a word with an emphatic
+// consonant; i and u are ɪ ʊ there.
 // Numbers above three are the Arabic ones, as that page says; their Tifinagh spelling is ours.
 // Not said here: the assimilations between words, the variation between the tribes. No word stress is marked.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Atlas Tamazight" (M.
-// Ennaji), and Wikipedia "Central Atlas Tamazight grammar", section Numerals: Berber 1 and 2, Arabic words above.
+// Numbers: Berber 1 and 2, Arabic words above.
 name = Central Atlas Tamazight
 alias = tzm
 script = Tfng
 thousands = .
-gold = tzm_tfng_narrow
 
 [classes]
 V = a i u ə

@@ -1,14 +1,12 @@
 // Kaqchikel (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Kaqchikel language" (letters and sounds after Patal Majzul, García Matzar and Espantzay Serech 2000, dialect of Xenacoj;
-// final devoicing after Brown, Maxwell and Little 2006; numbers 1 to 20); numbers from 20 on: Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Kaqchikel".
-// ä = [ə], ë ï ö ü are the lax vowels [ɛ ɪ ɔ ʊ]. b' and q' are implosive, the other glottalized stops ejective. Stops and affricates are aspirated
-// and l w y r voiceless at the end of a word. A word that begins with a vowel letter begins with [ʔ].
-// Stress on the last syllable; Spanish loans can keep theirs (Adell, "A Descriptive Account of Spanish Loanword Phonology in Kaqchikel", Kansas WPL).
-// The Mexican norm (INALI, "Norma de escritura de la lengua kakchikel", 33 letters with IPA) has further letters, read too: ts t͡s, ts' t͡sʼ, th ʈ͡ʂ, th' ʈ͡ʂʼ, xh ʂ. Its rule for
-// the accent is the same (written unless the last vowel is the strong one). Its j [h] and ñ [ŋ] are read as in Guatemala, χ and ɲ.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Kaqchikel (almg.org.gt), the additive count: the roots k'al 20, q'o' 400, chuy 8000 with the number roots before them, to
-// 159,999; the grammar has examples to 100. Larger ones are the Spanish words (borrowed). Zero is wa'ix there (or nik). Letter names are the Spanish ones.
+// ä = [ə], ë ï ö ü are the lax vowels [ɛ ɪ ɔ ʊ]. b' and q' are implosive, the other glottalized stops ejective. Stops and affricates are aspirated and l w y r
+// voiceless at the end of a word. A word that begins with a vowel letter begins with [ʔ].
+// Stress on the last syllable; Spanish loans can keep theirs.
+// The Mexican norm (INALI, "Norma de escritura de la lengua kakchikel", 33 letters with IPA) has further letters, read too: ts t͡s, ts' t͡sʼ, th ʈ͡ʂ, th' ʈ͡ʂʼ,
+// xh ʂ. Its rule for the accent is the same (written unless the last vowel is the strong one). Its j [h] and ñ [ŋ] are read as in Guatemala, χ and ɲ.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Kaqchikel, the additive count: the roots k'al 20, q'o' 400, chuy 8000 with the number
+// roots before them, to 159,999; the grammar has examples to 100. Larger ones are the Spanish words (borrowed). Zero is wa'ix there (or nik). Letter names are
+// the Spanish ones.
 name = Kaqchikel
 alias = cakchiquel kaqchiquel
 script = Latn

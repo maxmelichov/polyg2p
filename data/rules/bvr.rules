@@ -1,9 +1,7 @@
 // Burarra and Gun-nartpa (Maningrida and Cadell, Arnhem Land, Australia).
-// Sources: K. Glasgow, "Burarra-Gun-nartpa Dictionary" (1994; archive.org rosettaproject_bvr_ortho-1): alphabet and pronunciation guide; Centre for Australian Languages and Linguistics, "Maningrida languages: sounds, writing and spelling" (callprojects.org.au), chart;
-// Wikipedia "Burarra language" (table of sounds, vowels ɛ and ɔ); Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography).
 // p t rt ch k are the strong stops, b d rd j g the weak ones; rr is rolled, r as in English run. No source states a rule for the stress.
-// Numbers: the language has no numerals, only "alone", which agrees with its noun, and "standing as two", said over and over or left for English
-// (D. Glasgow in E. Chan, "Numeral Systems of the World's Languages"): digits are read in English.
+// Numbers: the language has no numerals, only "alone", which agrees with its noun, and "standing as two", said over and over or left for English: digits are read
+// in English.
 name = Burarra
 alias = gun-nartpa gu-jingarliya anbarra
 script = Latn

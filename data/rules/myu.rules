@@ -1,9 +1,8 @@
 // Mundurukú (Pará and Amazonas, Brazil), in the spelling of the schools: a b c d e g̃ h i j k m n o p r s t u w x y ʼ.
-// u = [ə], c = [t͡ʃ], j = [d͡ʒ], x = [ʃ], g̃ = [ŋ], y = [j], r = [ɾ], ʼ = [ʔ]. e = [ɛ], [e] before y in the same syllable. A nasal that closes a syllable after an oral vowel begins with a stop: [bm dn ɡŋ].
+// u = [ə], c = [t͡ʃ], j = [d͡ʒ], x = [ʃ], g̃ = [ŋ], y = [j], r = [ɾ], ʼ = [ʔ]. e = [ɛ], [e] before y in the same syllable. A nasal that closes a syllable after
+// an oral vowel begins with a stop: [bm dn ɡŋ].
 // d is r in the Amazonas dialect; the value of Pará is given.
 // Hidden: the two tones and the creaky vowels (never written); nasality is written on the last nasal vowel of a morpheme only.
-// Source: G. L. Picanço, "Introdução ao Mundurukú: fonética, fonologia e ortografia" (2012; https://www.etnolinguistica.org/mono:3; tables of sounds and letters, spelling conventions); also
-// https://pt.wikipedia.org/wiki/L%C3%ADngua_mundurucu. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Munduruku.htm: one to five; the Portuguese numbers are in frequent use and are read from six on.
 name = Mundurukú
 alias = munduruku mundurucu
 script = Latn

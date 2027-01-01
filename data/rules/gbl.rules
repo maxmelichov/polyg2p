@@ -1,8 +1,6 @@
 // Gamit (Tapi, Surat, Nandurbar), in the Gujarati script.
-// Sources: "Numeral Systems of the World's Languages" (E. Chan), "Gamit" (2020, words in phonetic letters: t͡ʃ t͡ʃʰ d͡ʒ, ʋ, ɖ, ɭ, h where Gujarati has s, the lost last vowel in ek, t͡ʃaɾ, ʈʰ in aʈʰ); G. A. Grierson, "Linguistic Survey of India" IX part 3,
-// pages 118 to 121 (Gamit goes with Chodri: r between vowels is often lost, no hardening of g d b); Wikipedia "Gujarati script" for the values of the letters.
-// The other letters and the loss of the inherent vowel are those of bhb.rules (as in Gujarati). One length of each vowel. The books write ઓ where the inherent vowel is
-// said o (પોરમેહેર). No source for the stress.
+// The other letters and the loss of the inherent vowel are those of bhb.rules (as in Gujarati). One length of each vowel. The books write ઓ where the inherent
+// vowel is said o (પોરમેહેર). No source for the stress.
 name = Gamit
 alias = gamta gamti gbl-gujr
 script = Gujr

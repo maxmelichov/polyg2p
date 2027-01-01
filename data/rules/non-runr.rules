@@ -1,12 +1,6 @@
-// Old Norse in the Younger Futhark (runestones, about 800 to 1100), in runes and in their transliteration
-// (ᚱᛅᛁᛋᛏᛁ ᛋᛏᛅᛁᚾ ᚦᛁᚾᛋᛅ, raisti stain þinsa).
-// https://en.wikipedia.org/wiki/Younger_Futhark : sixteen runes write some thirty sounds: ᚢ is u o y ø w, ᛁ i e j, ᛅ a æ, ᚴ k ɡ, ᛏ t d,
-// ᛒ b p; n is often left out before a consonant. The formula words of the memorial stones are therefore in [words], with the normalised
-// form printed beside the rune reading in https://en.wikipedia.org/wiki/Varangian_runestones , /England_runestones , /Greece_runestones ,
-// /Ingvar_runestones , /Jelling_stones , /Sigtrygg_Runestones and /Glavendrup_stone (raisti = ræisti). Vowel length in them, where the
-// normalised form has none, is general knowledge. Any other word is read by the first value of each rune, which is a transliteration,
-// not Old Norse. ʀ (ᛦ) is read as the fricative trill r̝, a choice: https://en.wikipedia.org/wiki/Proto-Norse_language has ʒ or ʐ tending to a
-// trill. The dotted runes (ᛂ e, ᚵ g, ᚤ y) are read by their own value. Stress on the first syllable (same page).
+// Sixteen runes write some thirty sounds: ᚢ is u o y ø w, ᛁ i e j, ᛅ a æ, ᚴ k ɡ, ᛏ t d, ᛒ b p; n is often left out before a consonant. Vowel length in them,
+// where the normalised form has none, is general knowledge. Any other word is read by the first value of each rune, which is a transliteration, not Old Norse.
+// The dotted runes (ᛂ e, ᚵ g, ᚤ y) are read by their own value. Stress on the first syllable.
 // For normalised Old Norse see non. Numbers are not read.
 name = Old Norse (Younger Futhark)
 alias = non-x-runic

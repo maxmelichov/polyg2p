@@ -1,10 +1,9 @@
 // Manga Kanuri (Niger, Nigeria), the Latin alphabet of Niger.
-// Source: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Kanuri" of Niger (sound of each letter; "this orthography represents the dialects Dagara, Manga, Mobeur and
-// Tumari"): c j sh are t͡ɕ d͡ʑ ɕ, ə is ɨ, ɍ is ɽ. d is a weak [ð] or [d], w also stands for [β]: read d and w. a is [ɐ] or [a]: read a.
-// n before k g is ŋ (Wikipedia "Kanuri language"). Doubled letters are long. Tone is not in the spelling; a mark an author writes is read.
-// Numbers: E. G. Fields in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Manga Kanuri": what follows a ten ends in -n or -i (mewun tilon 11, findi deri 24). The same form after a hundred and a
-// thousand is not in the list; it follows the pattern. 1001 to 1999 are read "dəwu tilo ..." (one thousand), or 1011 would sound like 11000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Letters and sounds: ə is ɨ, ɍ is ɽ. d is a weak [ð] or [d], w also stands for [β]: read d and w. a is [ɐ] or [a]: read a.
+// n before k g is ŋ. Doubled letters are long. Tone is not in the spelling; a mark an author writes is read.
+// Numbers: what follows a ten ends in -n or -i (mewun tilon 11, findi deri 24). The same form after a hundred and a thousand is not in the list; it follows the
+// pattern. 1001 to 1999 are read "dəwu tilo ..." (one thousand), or 1011 would sound like 11000.
+// 0 is read in French; this is our choice.
 name = Manga Kanuri
 alias = manga kanuri-manga
 script = Latn

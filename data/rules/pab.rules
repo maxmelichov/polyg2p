@@ -1,8 +1,7 @@
 // Paresí, Haliti (Mato Grosso, Brazil), Arawakan.
 // z = [θ], x = [ʃ], ts = [t͡s], tx = [t͡ʃ], ty = [tʲ], ly = [lʲ], r = [ɾ], y = [j]; ko before a = [kʷ]; tilde = nasal; a doubled vowel is long.
-// Hidden: vowels beside an h in the last syllable are nasal and breathy; stress (none is shown: the sources opened give no simple rule).
-// Source: https://pt.wikipedia.org/wiki/L%C3%ADngua_pareci (tables of sounds with their letters, after Brandão 2014). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Paresi.htm:
-// hands and feet to 20; zero and the numbers above 20 are read in Portuguese (our choice, no source for the language says so).
+// Hidden: vowels beside an h in the last syllable are nasal and breathy; stress (none is shown: the sources opened give no simple rule). Numbers: hands and feet
+// to 20; zero and the numbers above 20 are read in Portuguese (our choice).
 name = Paresi
 alias = parecis haliti pareci
 script = Latn

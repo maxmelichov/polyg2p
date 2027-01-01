@@ -1,4 +1,4 @@
-# polyg2p Mandarin lexicon, built by tools/build_zh.py (sources and licences: NOTICE)
+# polyg2p Mandarin lexicon (sources and licences: NOTICE)
 [chars]
 a1	吖錒锕阿𠼞𥥩𨉚𱚱
 a5	啊

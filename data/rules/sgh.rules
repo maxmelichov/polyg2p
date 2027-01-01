@@ -1,10 +1,11 @@
 // Shughni (Tajikistan, Afghanistan) in Cyrillic and Latin letters.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:sgh: a table of all letters with sounds, one alphabet beside the other.
-// е and э are e; i и ɪ (the source has ɛ to ɪ). ҳ h is silent for many speakers; read h. The Persian letters of Afghanistan leave the short vowels out and are not read here.
-// https://ru.wikipedia.org/wiki/Шугнанский_язык, read 2026-12-24 (after Parker 2023, Edelman and Dodykhudoeva 2009): e ɛ ɔ ø ɑ iː uː are the long vowels; ɪ ʊ are ɛ ɔ at the end of a word and e o in a closed last syllable; n is ŋ before k g; дь is ð in common spelling.
-// Stress (the same page): on the last syllable of the stem; endings, enclitics and postpositions do not take it, na- and ma- (not, do not) draw it to themselves. The rules do not know the endings: the last syllable of the word is stressed, unless an acute accent is written; -u of the numbers has no stress.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shughni.htm (K. Olson, K. Mueller), in IPA there, spelled here: 1 to 10 Shughni, from 11 on the Tajik words that "everybody uses"; the numbers between the tens after 30, 300 and more and the joining -u are built like 21: our guess.
-// No word for zero was found. 0 is read in Tajik; this is our choice, no source for the language says so.
+// е and э are e; i и ɪ (the source has ɛ to ɪ). ҳ h is silent for many speakers; read h. e ɛ ɔ ø ɑ iː uː are the long vowels; ɪ ʊ are ɛ ɔ at the end of a word
+// and e o in a closed last syllable; n is ŋ before k g; дь is ð in common spelling.
+// Stress: on the last syllable of the stem; endings, enclitics and postpositions do not take it, na- and ma- (not, do not) draw it to themselves. The rules do
+// not know the endings: the last syllable of the word is stressed, unless an acute accent is written; -u of the numbers has no stress.
+// Numbers: 1 to 10 Shughni, from 11 on the Tajik words that "everybody uses"; the numbers between the tens after 30, 300 and more and the joining -u are built
+// like 21: our guess.
+// No word for zero was found. 0 is read in Tajik; this is our choice.
 name = Shughni
 alias = shughnani xughni shugni
 script = Cyrl

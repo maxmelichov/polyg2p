@@ -1,10 +1,9 @@
 // Muyang (Cameroon), written with the general alphabet of the Cameroonian languages.
-// Sources: French Wikipedia "Alphabet général des langues camerounaises" (the official alphabet for all languages of the country, value of each letter: sl ɬ, zl ɮ, ɓ ɗ, c t͡ʃ,
-// j d͡ʒ, ʉ, ə; acute high, macron mid, grave low, haček rising, circumflex falling); the sounds of the number words in T. Smith's list (Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Muyang") agree with it (zlam 5 with ɮ, cʉ 2 with t͡ʃ and a front rounded vowel [y]).
-// ʉ has the value of the alphabet, ʉ; it is [y] in some words. h is h; the list has x in one word. Tones are marked on the verb and some small words: a mark is read, nothing is guessed.
+// Letters and sounds: zl ɮ, ɓ ɗ, c t͡ʃ, j d͡ʒ.
+// ʉ has the value of the alphabet, ʉ; it is [y] in some words. h is h; the list has x in one word. Tones are marked on the verb and some small words: a mark is
+// read, nothing is guessed.
 // Numbers: the same list, in the spelling: tens are kru kru + unit, hundreds diŋ diŋ + unit. After a hundred or a thousand mahar joins the rest as after ten.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Muyang
 alias = muyang mouyenge mouyengue myenge
 script = Latn

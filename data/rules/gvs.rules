@@ -1,9 +1,8 @@
-// Gumawana (Amphlett Islands, Milne Bay, Papua New Guinea), the spelling of C. Olson and of the New Testament.
-// Source: C. Olson, "Gumawana (Amphlett Islands, Papua New Guinea): grammar sketch and texts" (Papers in Austronesian Linguistics 2, Pacific Linguistics A-82, 1992: 2.1 sounds, 2.6 stress, 3.1.6 numerals).
-// Letters have the sounds of the table; k is x before a and o at the start of a word and after a e o; v is w before e and i; t before i is already written s; a is ʌ outside the stress; l can also be a flap.
+// Gumawana (Amphlett Islands, Milne Bay, Papua New Guinea), the spelling of the New Testament.
+// Letters have the sounds of the table; k is x before a and o at the start of a word and after a e o; v is w before e and i; t before i is already written s; a
+// is ʌ outside the stress; l can also be a flap.
 // A long mark is a long vowel (the imperfective).
 // Stress: last syllable but one, or the vowel with an accent (yábana).
-// 40 to 99 and the numbers above 100 are read in English: C. Olson in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) says that people "tend to use only English for numbers greater than twenty".
 name = Gumawana
 alias = gumawana amphlett
 script = Latn

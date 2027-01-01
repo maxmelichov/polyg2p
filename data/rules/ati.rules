@@ -1,11 +1,10 @@
 // Attié (Akyé; Côte d'Ivoire), Latin orthography.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Attié_language: the alphabet, the sounds, n behind a vowel as nasality, and the tone signs before and behind the syllable;
-// https://fr.wikipedia.org/wiki/Orthographe_pratique_des_langues_ivoiriennes: the sound of the letters in the spelling of the country's languages: c c, j ɟ, dzh d͡ʒ, ts t͡s, tsh t͡ʃ, sh ʃ, ë ə.
+// Letters and sounds: dzh d͡ʒ, tsh t͡ʃ, sh ʃ, ë ə.
 // ö has several values there (ɤ ø ʊ); in Attié it is read ɨ, the one vowel of the language left without a letter.
-// Tone signs: ˗ before a word ˩, ʼ ˥, ˮ very high, given as ˥˥, ˗ behind it falling, ˥˩; without a sign the tone is mid and gets no letter. A plain hyphen or apostrophe
-// is taken for the sign at the edge of a word only, a plain quotation mark is not read. The sign stands for the first syllable.
-// h̃, and ɥ for w behind t͡ʃ d͡ʒ ɟ, are not given.
-// Numbers: only a list in IPA was found (Numeralbank, Attie), with sounds outside this inventory: digits are read in French (our choice, no source for the language says so).
+// Tone signs: ˗ before a word ˩, ʼ ˥, ˮ very high, given as ˥˥, ˗ behind it falling, ˥˩; without a sign the tone is mid and gets no letter. A plain hyphen or
+// apostrophe is taken for the sign at the edge of a word only, a plain quotation mark is not read. The sign stands for the first syllable. h̃, and ɥ for w behind
+// t͡ʃ d͡ʒ ɟ, are not given.
+// Numbers: only a list in IPA was found, with sounds outside this inventory: digits are read in French (our choice).
 name = Attié
 alias = attie akye atie
 script = Latn

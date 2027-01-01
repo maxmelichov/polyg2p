@@ -1,14 +1,10 @@
 // Konkomba (Likpakpaln; Ghana, Togo), the spelling of the literature in print, Lichabol variety.
-// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Konkomba (every sound with its letter, doubled vowel letter = long);
-// Wikipedia "Konkomba language" (sounds, the alphabet, the h that tells two words apart); numbers: M. Steele in Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), written here with the letters of the alphabet: its nm is ŋm and its ky is ch (nmúu 5, líkyùr 1000;
-// a printed text has ŋichur ŋiŋmu for five thousand).
-// Short i u are ɪ ʊ, long ones iː uː (vowel table of the Wikipedia page).
+// Short i u are ɪ ʊ, long ones iː uː.
 // h after a vowel and not before one is no sound: it marks a word that differs from another in tone only (upii woman, upiih sheep).
 // An n or m at the beginning of the word before a consonant is a syllable (the list has ńkúb with a tone on it).
 // Not in the spelling: tone (written marks are read), the vowel æ, l for r of some speakers, nasal vowels next to nasal consonants.
 // No word for 0 and the million in the sources: a million is a thousand thousands.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Konkomba
 alias = likpakpaln likpakpaanl kom-gh
 script = Latn

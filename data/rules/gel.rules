@@ -1,13 +1,9 @@
 // U̠t-Ma'in (Fakai, Kag-Fer-Jiir-Koor-Ror-Us-Zuksun; Kebbi State, Nigeria), present orthography.
-// Source: R. D. S. Paterson, "Nominalization and Predication in U̠t-Ma'in" (University of Oregon, 2019, open, CC BY-NC-ND), chapter 2 on the sounds, section 2.8 with a
-// table of every sound and its letter (https://scholarsbank.uoregon.edu, 1794/25259); Wikipedia "U̠t-Ma'in language" ("the letter u̠ is /ə/").
-// u̱ is the central vowel, e̱ ɛ, o̱ ɔ; e o u without a line e o u; doubled vowels long; c t͡ʃ, j d͡ʒ, y j, ' the glottal stop.
 // sh is ʃ: not in the table, but written so in the texts of the same work beside their transcription. n is ŋ before k g (2.5.7).
 // l is a variant of r and is read l where it is written. An h or ʔ that ends a word in citation is not written by the source in running speech and is not added.
 // Hidden: tone, three levels that tell words apart, never written. A mark, if there is one, is read. No source speaks of a word stress.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "ut-Ma'in", and Paterson 3.4.1: by twenties (u̱r-shik 20, u̱t-shik u̱t-yu̱u̱r 40);
-// from 100 with ko̱k as U̠t-Ma'in texts write it (u-ko̱k u-gan 100, u̱t-ko̱k u̱t-yu̱u̱r 200).
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: by twenties (u̱r-shik 20, u̱t-shik u̱t-yu̱u̱r 40); from 100 with ko̱k as U̠t-Ma'in texts write it (u-ko̱k u-gan 100, u̱t-ko̱k u̱t-yu̱u̱r 200).
+// 0 is read in English; this is our choice.
 name = U̠t-Ma'in
 alias = gel-ng fakai fakkanci fakanci
 script = Latn

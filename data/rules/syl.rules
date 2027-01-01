@@ -1,18 +1,11 @@
-// Sylheti, the speech of the Surma valley (Sylhet), in Syloti Nagri. Five vowels i e a ɔ u, no breathy or aspirated stops:
-// their place is taken by a high tone.
-// Sources: en.wikipedia.org Sylheti_language (read 2026-12-22): sounds, the lost aspirates and their high tone. It
-// also reports a newer analysis with three tones (low after an old initial aspirate), which is not used here. The
-// loss of the inherent vowel is checked only on the dev part of the gold. Number words: the Sylheti list of
-// UniNum (Ritchie et al. 2019, CC BY 4.0), put into Sylheti letters, compared with Wikivoyage, Sylheti phrasebook, and Wiktionary, number
-// list for Sylheti; decimal, minus and most symbols are the Bengali words of Unicode CLDR in Sylheti letters, not from a Sylheti source.
-// Bengali letters: https://bn.wikipedia.org/wiki/সিলেটি_ভাষা (the table of sounds has each letter in both scripts; today only Bengali letters are used for
-// writing; the pair ꠀꠔ at "gut", ‘ꠀꠔ át "hand"). স is ʃ as in its মানুস manuʃ, the sound s is written ছ.
+// Sylheti, the speech of the Surma valley (Sylhet), in Syloti Nagri. Five vowels i e a ɔ u, no breathy or aspirated stops: their place is taken by a high tone.
+// It also reports a newer analysis with three tones (low after an old initial aspirate), which is not used here. স is ʃ as in its মানুস manuʃ, the sound s is
+// written ছ.
 // Not written: the inherent vowel ɔ (dropped at the end after one consonant and between VC and CV) and the tone.
 name = Sylheti
 alias = sylheti syl-sylo syl-beng
 script = Sylo
 apostrophe = ʼ
-gold = syl_sylo_broad
 decimal = ꠖꠡꠝꠤꠇ
 thousands = ,
 minus = ꠞꠤꠘ

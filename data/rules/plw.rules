@@ -1,8 +1,8 @@
 // Brooke's Point Palawano (Palawan, Philippines), Latin spelling of the dictionary.
-// Sources: Wikipedia "Palawano language" (sounds after Revel-MacDonald 1979; alphabet of the Palawano B dictionary, e = schwa, dy = j); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Brooke's Point Palawano" (transcribed).
+// Letters and sounds: e = schwa, dy = j.
 // e is ə; dy is d͡ʒ. The glottal stop is a letter, an apostrophe or backtick, written between vowels and at the end (mangaʼan, amaʼ); none is added.
 // Stress is not described.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Brooke's Point Palawano
 alias = palawano-brookes-point palawano-b plw-ph
 script = Latn

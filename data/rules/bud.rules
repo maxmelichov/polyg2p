@@ -1,9 +1,8 @@
 // Ntcham (Bassar; Togo, Ghana).
-// Sources, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Bassar (N’tcham)", kept by the Rosetta Project, https://archive.org/details/rosettaproject_bud_ortho-1: every letter with its sound. and https://fsi-languages.yojik.eu/languages/PeaceCorps/Bassar/bassar2010.pdf (Peace Corps Togo, 2010): the same letters with English and French key words, numbers.
-// ee oo are long; the other vowels are doubled when long. High, middle and low tone are written on verbs only; a tilde is a nasal vowel (second source; the first shows a sign like it for the middle tone). l at the end of a word is r for many speakers: not shown.
-// https://fr.wikipedia.org/wiki/Ntcham, read 2026-12-24: the tone marks also stand on m n b l.
+// ee oo are long; the other vowels are doubled when long. High, middle and low tone are written on verbs only; a tilde is a nasal vowel (second source; the first
+// shows a sign like it for the middle tone).
 // Numbers: the second source, 1 to 100: ten, fifteen, twenty and scores; above 100 it only counts money, so these are read in French.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// No word for zero was found. 0 is read in French; this is our choice.
 name = Ntcham
 alias = bassar bassari-togo ncam tobote
 script = Latn

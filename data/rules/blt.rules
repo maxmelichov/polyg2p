@@ -1,20 +1,13 @@
-// Tai Dam (Black Tai; Vietnam, Laos), Tai Viet script. Every sound has a low and a high consonant, which with two tone marks give the six
-// tones. There is no inherent vowel.
-// Sources: Wikipedia "Tai Viet script" (letters, vowels, which letter and mark write which tone), "Tai Dam language" (sounds); the pitch of the
-// tones and ʔ for a final k follow the transcriptions of Wiktionary, which name Gedney's description (in Hudak 2008) as their source.
+// Tai Dam (Black Tai; Vietnam, Laos), Tai Viet script. Every sound has a low and a high consonant, which with two tone marks give the six tones. There is no
+// inherent vowel.
 // Tones: low letters ˨, with the first mark ˦˥, with the second ˨˩; high letters ˥, ˦, ˧˩. Stopped syllables ˦˥ (low), ˦ (high).
-// Vowels are long at the end of a syllable; before a final only aː is.
-// Numbers: 1 to 9 and 100 in the Vietnamese Wiktionary (Tiếng Thái Đen); 1, 10, 20, 100 (with 1 behind it) to a million in "Bài 15 - Phép đếm",
-// tailingo.lichsuvanhoathai.com/skills-15.html (copy of 2024 in web.archive.org), which writes 1998 as thousand … nine … nine …, so the multiplier stands
-// first. No zero was found. The 1 of 11 and 21 is inferred: vi.wikipedia.org/wiki/Tiếng_Thái_Đen says that the numbers are in the main those of
-// Northeastern and Central Thai, which have et there.
-// 0 is read in Vietnamese; this is our choice, no source for the language says so.
+// Vowels are long at the end of a syllable; before a final only aː is. No zero was found.
+// 0 is read in Vietnamese; this is our choice.
 name = Tai Dam
 alias = tai-dam black-tai tai-viet
 script = Tavt
 thousands = .
 numbers = vi
-gold = blt_tavt_narrow
 status = indicative
 
 [classes]

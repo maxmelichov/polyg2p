@@ -1,12 +1,10 @@
 // Mankanya, Mankaañ (Senegal, Guinea-Bissau), the Senegalese orthography.
-// Sources: Senegal, decree 2005-984 on the spelling of Mankaañ (letters; ŧ the interdental fricative, ţ ş the retroflex stop and fricative; ë central; doubled
-// vowels long; plain u is the lax, ú the tense vowel); Wikipedia "Mankanya language" (phonology, after T. Gaved 2020).
-// h is the velar fricative x (the only back fricative of the phonology). ţ ş are also typed ț ș. Wikipedia: the stress is on the first syllable of
-// the root, which the spelling does not show: none is written.
-// Numbers: 1 to 999 as the Mankanya Bible writes them (Genesis: iñeen-week ŋyaaş ŋtëb na ŋşubal kañeen 205, iñeen-paaj na kañeen 65). A 1 after tens and hundreds is ŋi lolen, from the list
-// of Guinea-Bissau in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): with na, 61 would be 70. oŋkont 1000 is from the same list.
+// h is the velar fricative x (the only back fricative of the phonology). ţ ş are also typed ț ș. The stress is on the first syllable of the root, which the
+// spelling does not show: none is written.
+// Numbers: 1 to 999 as the Mankanya Bible writes them (Genesis: iñeen-week ŋyaaş ŋtëb na ŋşubal kañeen 205, iñeen-paaj na kañeen 65). With na, 61 would be 70.
+// oŋkont 1000 is from the same list.
 // No source at hand gives the million.
-// M. Trifkovic, Le mancagne, étude phonologique et morphologique (Dakar 1969): no tone; a predictable stress that lengthens its syllable; e o u i a and a sixth vowel.
+// no tone; a predictable stress that lengthens its syllable; e o u i a and a sixth vowel.
 // Zero: no word in the sources, the French one is read.
 name = Mankanya
 alias = knf-sn knf-gw mankaañ mancagne

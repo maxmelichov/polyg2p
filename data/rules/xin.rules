@@ -1,9 +1,7 @@
 // Xinka (Guatemala: Santa Rosa, Jutiapa, Jalapa) in the alphabet of the Xinka schools: 17 consonants, 6 vowels, long vowels written double.
-// Source: "Programa de Educación Bilingüe e Intercultural Xinka", Primer módulo (El Recuerdo - DIGEACE, 2017; zenodo.org/records/6806968,
-// in Spanish), pages 10 to 17 (table of sounds, a rule of pronunciation for every letter) and 26 to 28 (numbers).
-// Rules given there: k p t are g b d after m and n, k also before r; w is g before o and u; n is velar before k and at the end of a word;
-// a word never begins with a vowel but with a glottal stop, written or not. lh is a voiceless lateral fricative; the module hears "jl" at the
-// beginning and between vowels, the same sound is written here. No rule of stress is given: none is written.
+// Rules given there: k p t are g b d after m and n, k also before r; w is g before o and u; n is velar before k and at the end of a word; a word never begins
+// with a vowel but with a glottal stop, written or not. lh is a voiceless lateral fricative; the module hears "jl" at the beginning and between vowels, the same
+// sound is written here. No rule of stress is given: none is written.
 name = Xinka
 alias = xinca xinka
 script = Latn

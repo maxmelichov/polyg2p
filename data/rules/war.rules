@@ -1,13 +1,10 @@
 // Waray (Winaray, Samar-Leyte Visayan), the Tacloban standard.
-// Sources: Wikipedia "Waray language" (phonology, numbers); Komisyon sa Wikang Filipino, "Ortograpiya han Waray" (accents, ë).
-// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary, and S. J. Greenhill, R. Blust and R. D. Gray, Austronesian Basic
-// Vocabulary Database (both CC BY 4.0, github.com/lexibank/acd and /abvd, read 2026-12-23): stress and glottal stop of the roots in [classes].
-// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
-// careful texts), before a first vowel and between vowels. From eleven on the numbers are the Spanish ones, as spoken.
+// Stress and glottal stop of the roots in [classes].
+// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of careful texts), before a first vowel
+// and between vowels. From eleven on the numbers are the Spanish ones, as spoken.
 name = Waray
 alias = winaray war-ph
 script = Latn
-gold = war_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
@@ -35,7 +32,7 @@ RH = bumuno buno dugo guba halaba higda hiwi humirayo kahirayo laba lenti liko l
 [pre]
 // the saltillo letter and the phonetic sign for the glottal stop
 [ꞌʔ] > ʼ
-// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
+// roots from the word lists named at the top: F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
 // The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (Bikol abó, abohón).
 0 > F / #{RF}_#
 0 > P / #{RP}_#
@@ -292,7 +289,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+// words: the words of Filipino and Waray and Ilocano
 km = kilometro
 m = metro
 cm = sentimetro

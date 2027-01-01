@@ -1,7 +1,6 @@
-// Lojban (Logical Language Group, 1987).
-// Sources: Wikipedia "Lojban" and "Lojban grammar" (letters, preferred sounds, diphthongs, stress, numbers); digits from Wiktionary.
-// c [ʃ], j [ʒ], x [x], y [ə], ' [h]; ai ei oi au falling diphthongs; i u before a vowel are glides. The full stop is a pause; before a
-// vowel at the start of a word, where it is obligatory, it is written [ʔ]. Stress on the penult; a syllable with y does not count; a capital vowel marks another stress (djOzefin).
+// Lojban.
+// c [ʃ], j [ʒ], x [x], y [ə], ' [h]; ai ei oi au falling diphthongs; i u before a vowel are glides. The full stop is a pause; before a vowel at the start of a
+// word, where it is obligatory, it is written [ʔ]. Stress on the penult; a syllable with y does not count; a capital vowel marks another stress (djOzefin).
 // Words of one syllable (cmavo) have no stress mark.
 name = Lojban
 alias = lojban
@@ -10,7 +9,6 @@ decimal = pi
 thousands = ,
 minus = niʼu
 apostrophe = ʼ
-gold = wikt_jbo
 
 [classes]
 V = a e i o u y

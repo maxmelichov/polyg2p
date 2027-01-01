@@ -1,11 +1,10 @@
 //! Long consonants of Amharic and Tigrinya verbs, which the script does not write.
 //!
 //! An Ethiopic letter is a consonant and a vowel in one sign, so the root of a verb is not visible in the letters.
-//! Every letter is split into the two (the decomposition of FIDEL, arXiv 2611.20216), and what is left when affixes
-//! and vowels are taken off is the root (the reductions of SPLINTER, arXiv 2503.14433). A verb belongs to one of a
-//! few types, and the type decides which radical is long in which form (`ይሰብራል` *yɨsäbral*, `ይፈልጋል` *yɨfällɨgal*).
-//! The type is not written in these forms either, but others of the same root show it (`መስበር` against `መፈለግ`;
-//! Tigrinya `ይሰብር` against `ይብድል`). `am_verbs.tsv` and `ti_verbs.tsv` hold the roots by type and the forms as templates.
+//! Every letter is split into the two (the decomposition of FIDEL), and what is left when affixes and vowels are taken off is the root (the reductions of
+//! SPLINTER). A verb belongs to one of a few types, and the type decides which radical is long in which form (`ይሰብራል` *yɨsäbral*, `ይፈልጋል` *yɨfällɨgal*).
+//! The type is not written in these forms either, but others of the same root show it (`መስበር` against `መፈለግ`; Tigrinya `ይሰብር` against `ይብድል`). `am_verbs.tsv` and
+//! `ti_verbs.tsv` hold the roots by type and the forms as templates.
 //!
 //! Lines of a table: `P` a set of prefixes, `E` a set of endings `vowel:letters` (`_` no vowel, `w` labialized, `!` after a long letter), `S` what may
 //! follow an ending, `L` a vowel and the endings
@@ -152,11 +151,12 @@ impl EthVerbs {
         }
         let l: Vec<Seg> = w.iter().map(|&c| (self.decode)(c)).collect::<Option<_>>()?;
         // lengths of the prefixes the word starts with, per set
-        let pre: Vec<Vec<usize>> = self.prefixes.iter().map(|s| s.iter().filter(|p| w.starts_with(p)).map(Vec::len).collect()).collect();
+        // (a bit for each length: the order does not matter)
+        let pre: Vec<u32> = self.prefixes.iter().map(|s| s.iter().filter(|p| w.starts_with(p)).fold(0, |m, p| m | 1 << p.len())).collect();
         let mut all: Option<Vec<bool>> = None;
         let mut stem_end = 0;
         for t in &self.templates {
-            for &o in &pre[t.prefixes] {
+            for o in (0..w.len()).filter(|o| pre[t.prefixes] >> o & 1 == 1) {
                 if let Some(m) = self.fit(t, w, &l, o) {
                     stem_end = stem_end.max(o + t.slots.len());
                     match &mut all {

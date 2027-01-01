@@ -1,9 +1,7 @@
-// Dari (prs), the Persian of Afghanistan, standard of Kabul. Sources: C. Miller, "Variation in Persian Vowel
-// Systems", Orientalia Suecana 61 (2012), section 3 and table 7; Wikipedia "Dari" (Phonology, after Baker, JIPA 46/2; Differences
-// between Iranian and Afghan Persian). Number words and به: as Tajik writes them (ба, як, шаш, ҳафдаҳ).
-// The Persian reading model (fa.g2p) writes the sounded spelling of data/rules/fa.rules; prs-read.tsv changes the vowels of words
-// that Kabul reads otherwise than Tehran and writes ے ē, ۏ ō (tools/prs_words.py). What this file changes for every word:
-// final ه a, not e; short i ʊ; ay aw; w for v; ق q and غ ɣ apart; the verb's mē-, namē-, -ēm, -ēd.
+// Dari (prs), the Persian of Afghanistan, standard of Kabul. Number words and به: as Tajik writes them (ба, як, шаш, ҳафдаҳ).
+// The Persian reading model (fa.g2p) writes the sounded spelling of data/rules/fa.rules; prs-read.tsv changes the vowels of words that Kabul reads otherwise than
+// Tehran and writes ے ē, ۏ ō. What this file changes for every word: final ه a, not e; short i ʊ; ay aw; w for v; ق q and غ ɣ apart; the verb's mē-, namē-, -ēm,
+// -ēd.
 name = Dari
 alias = fa-af dari
 include = fa

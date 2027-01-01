@@ -1,11 +1,11 @@
 // Yélî Dnye or Yele (Rossel Island, Milne Bay Province, Papua New Guinea), the practical spelling.
-// Sources: J. Henderson, "Phonology and grammar of Yele, Papua New Guinea" (Pacific Linguistics B-112, 1995, chapter 1: every letter and letter group with its sound, nasal and long vowels, voicing, stress);
-// Wikipedia "Yele language" (S. Levinson 2022: the same consonants in IPA; there a is æ).
-// i î u, é ó, e ê o, á, a â are i ɨ u, e o, ɛ ə ɔ, æ, a ɑ; double letters are long; ꞉ before a vowel makes it nasal. After m n ń ng a short vowel is nasal at the end of the word or before another such nasal; i and u are not.
-// t is dental, d retroflex; p or m added to a letter means that the lips close at the same time (tp dp kp nm ngm); w rounds, y palatalises (ch, nj for t, nt). mb nt mt nd md nk mg are prenasalised, dn dm kn km released through the nose.
+// i î u, é ó, e ê o, á, a â are i ɨ u, e o, ɛ ə ɔ, æ, a ɑ; double letters are long; ꞉ before a vowel makes it nasal. After m n ń ng a short vowel is nasal at the
+// end of the word or before another such nasal; i and u are not.
+// t is dental, d retroflex; p or m added to a letter means that the lips close at the same time (tp dp kp nm ngm); w rounds, y palatalises (ch, nj for t, nt). mb
+// nt mt nd md nk mg are prenasalised, dn dm kn km released through the nose.
 // p, k and d are voiced (b ɡ ɽ) between vowels when one of the two is short. knî is a syllabic nasal.
 // Stress: first of two; of three the first, but the second when its vowel is more open or the word begins with a vowel; first of four.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Yeli Dnye
 alias = yele yeli-dnye yelidnye yeletnye rossel
 script = Latn

@@ -26,9 +26,7 @@ use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
 
-/// Optional data-pack lexicon `sv.lex` (WikiPron, CC BY-SA; built by `tools/sv_lex.py`),
-/// loaded lazily from `$POLYG2P_DATA`. Consulted after the built-in tables, and as an
-/// extra source of compound parts.
+/// Optional data-pack lexicon `sv.lex`, loaded lazily from `$POLYG2P_DATA`. Consulted after the built-in tables, and as an extra source of compound parts.
 fn data_lex() -> Option<&'static Lexicon> {
     static LEX_FILE: OnceLock<Option<Lexicon>> = OnceLock::new();
     LEX_FILE
@@ -37,14 +35,11 @@ fn data_lex() -> Option<&'static Lexicon> {
         })
         .as_ref()
 }
-/// Lexicon `sv-nst.lex`: the NST Swedish pronunciation lexicon (Språkbanken, National Library of Norway,
-/// CC0 1.0; built by `tools/sv_nst_lex.py`, shipped with the package). Consulted after `sv.lex`, and as a
-/// source of compound parts.
+/// Consulted after `sv.lex`, and as a source of compound parts.
 fn nst_lex() -> Option<&'static Lexicon> {
     static LEX_FILE: OnceLock<Option<Lexicon>> = OnceLock::new();
     LEX_FILE.get_or_init(|| Lexicon::open(&crate::data_dir()?.join("sv-nst.lex")).ok()).as_ref()
 }
-/// The model trained on the NST lexicon (`tools/train_lex_g2p.py`, shipped with the package), for the words it does not have.
 fn model() -> Option<&'static Words> {
     static MODEL: OnceLock<Option<Words>> = OnceLock::new();
     MODEL.get_or_init(|| Some(Words::open(&crate::data_dir()?, "sv"))).as_ref()
@@ -58,7 +53,7 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 /// Function words read without stress (espeak style), with their spoken forms.
 const FUNC: &[(&str, &str)] = &[
     ("och", "ɔk"), ("att", "at"), ("det", "deː"), ("en", "ɛn"), ("ett", "ɛt"), ("den", "dɛn"), ("de", "dɔm"),
-    ("dem", "dɔm"), ("som", "sɔm"), ("till", "tɪl"), ("för", "føːr"), ("med", "meːd"), ("på", "poː"), ("av", "ɑːv"),
+    ("dem", "dɔm"), ("dom", "dɔm"), ("som", "sɔm"), ("till", "tɪl"), ("för", "føːr"), ("med", "meːd"), ("på", "poː"), ("av", "ɑːv"),
     ("om", "ɔm"), ("är", "ɛːr"), ("jag", "jɑːɡ"), ("han", "han"), ("hon", "hʊn"), ("vi", "viː"), ("ni", "niː"),
     ("du", "dʉ"), ("kan", "kan"), ("man", "man"), ("har", "hɑːr"), ("var", "vɑːr"), ("från", "froːn"),
     ("så", "soː"), ("men", "mɛn"), ("inte", "ɪntə"), ("ska", "skɑː"), ("skall", "skal"), ("i", "iː"), ("än", "ɛn"),
@@ -67,102 +62,101 @@ const FUNC: &[(&str, &str)] = &[
     ("ert", "eːrt"), ("vår", "voːr"), ("vårt", "voːrt"), ("ju", "jʉ"), ("nog", "nuːɡ"), ("väl", "vɛːl"),
     ("där", "dɛːr"), ("här", "hɛːr"), ("då", "doː"), ("nu", "nʉ"), ("ej", "ɛj"), ("ut", "ʉt"), ("in", "ɪn"),
     ("upp", "ɵp"), ("ner", "neːr"), ("hos", "huːs"), ("vid", "viːd"), ("mot", "muːt"), ("ur", "ʉr"),
-    ("hur", "hʉr"), ("vad", "vɑː"), ("vem", "vɛm"), ("när", "nɛːr"), ("ha", "hɑː"), ("de", "dɔm"),
-    ("bli", "bliː"), ("blir", "bliːr"), ("ska", "skɑː"), ("få", "foː"), ("får", "foːr"), ("fick", "fɪk"),
+    ("hur", "hʉr"), ("vad", "vɑː"), ("vem", "vɛm"), ("när", "nɛːr"), ("ha", "hɑː"),
+    ("bli", "bliː"), ("blir", "bliːr"), ("få", "foː"), ("får", "foːr"), ("fick", "fɪk"),
 ];
 
 /// Irregular words and frequent loans (stressed), in espeak notation.
 const LEX: &[(&str, &str)] = &[
-    // words the model of the NST lexicon reads wrong, found in sentences of Tatoeba
     ("hit", "hˈiːt"), ("förbi", "fœrbˈiː"), ("annorlunda", "ˈanʊrlˌɵnda"), ("inuti", "ˈɪnʉːtˌiː"), ("adjö", "ajˈøː"), ("medelhavstrut", "mˈeːdəlhˌɑːvstrˌʉːt"), ("matsäck", "mˈɑːtsˌɛk"),
     ("kukeliku", "kɵkəlɪkˈʉː"), ("kuckeliku", "kɵkəlɪkˈʉː"), ("kolumbus", "kʊlˈɵmbɵs"), ("laserpekare", "lˈɑːsərpˌeːkarə"), ("mandellikör", "mˈandəllɪkˌøːr"),
     ("duken", "dˈʉːkən"), ("dukens", "dˈʉːkəns"), ("naturligtvis", "natˈʉːrlɪktvˌiːs"),
     ("general", "jɛnɛrˈɑːl"), ("generalen", "jɛnɛrˈɑːlən"), ("generaler", "jɛnɛrˈɑːlər"), ("generell", "jɛnɛrˈɛl"), ("generella", "jɛnɛrˈɛla"), ("generellt", "jɛnɛrˈɛlt"),
     ("generation", "jɛnɛrasxˈuːn"), ("generationen", "jɛnɛrasxˈuːnən"), ("generationer", "jɛnɛrasxˈuːnər"), ("generationerna", "jɛnɛrasxˈuːnəɳa"),
     ("säga", "sˈɛja"), ("säger", "sˈɛjər"), ("sagt", "sˈakt"), ("sade", "sˈɑː"), ("sa", "sˈɑː"), ("säg", "sˈɛj"),
-    ("någon", "nˈoːɡɔn"), ("något", "nˈoːɡɔt"), ("några", "nˈoːɡra"), ("sådan", "sˈoːdan"), ("sådant", "sˈoːdant"),
-    ("mycket", "mˈykə"), ("sedan", "sˈeːdan"), ("sen", "sˈɛn"), ("igen", "ɪjˈɛn"), ("också", "ˈɔksoː"),
+    ("någon", "nˈoːɡɔn"), ("något", "nˈoːɡɔt"), ("några", "nˈoːɡra"), ("sådan", "sˈoːdan"),
+    ("mycket", "mˈykə"), ("sen", "sˈɛn"), ("igen", "ɪjˈɛn"), ("också", "ˈɔksoː"),
     ("hade", "hˈadə"), ("gjorde", "jˈʊrdə"), ("gjort", "jˈʊrt"), ("gör", "jˈøːr"), ("göra", "jˈøːra"),
-    ("ge", "jˈeː"), ("ger", "jˈeːr"), ("gav", "ɡˈɑːv"), ("gett", "jˈɛt"), ("gick", "jˈɪk"), ("gå", "ɡˈoː"),
+    ("ge", "jˈeː"), ("ger", "jˈeːr"), ("gav", "ɡˈɑːv"), ("gett", "jˈɛt"), ("gick", "jˈɪk"),
     ("mer", "mˈeːr"), ("mera", "mˈeːra"), ("mest", "mˈɛst"), ("fler", "flˈeːr"), ("flera", "flˈeːra"),
     ("många", "mˈɔŋa"), ("mindre", "mˈɪndrə"), ("minst", "mˈɪnst"), ("bättre", "bˈɛtrə"), ("bäst", "bˈɛst"),
-    ("stor", "stˈuːr"), ("stora", "stˈuːra"), ("stort", "stˈuːrt"), ("större", "stˈœrə"), ("störst", "stˈœʂt"),
+    ("stora", "stˈuːra"), ("stort", "stˈuːrt"), ("större", "stˈœrə"), ("störst", "stˈœʂt"),
     ("bra", "brˈɑː"), ("dålig", "dˈoːlɪɡ"), ("god", "ɡˈuːd"), ("gott", "ɡˈɔt"), ("goda", "ɡˈuːda"),
-    ("dag", "dˈɑːɡ"), ("dagen", "dˈɑːɡən"), ("dagar", "dˈɑːɡar"), ("idag", "ɪdˈɑːɡ"), ("imorgon", "ɪmˈɔrɔn"),
-    ("morgon", "mˈɔrɔn"), ("morgonen", "mˈɔrɔnən"), ("kväll", "kvˈɛl"), ("år", "ˈoːr"), ("året", "ˈoːrət"),
+    ("dagen", "dˈɑːɡən"), ("dagar", "dˈɑːɡar"), ("idag", "ɪdˈɑːɡ"), ("imorgon", "ɪmˈɔrɔn"),
+    ("morgon", "mˈɔrɔn"), ("morgonen", "mˈɔrɔnən"), ("år", "ˈoːr"), ("året", "ˈoːrət"),
     ("tillbaka", "tɪlbˈɑːka"), ("tillsammans", "tɪlsˈamans"), ("tillräckligt", "tɪlrˈɛklɪkt"),
     ("tillräcklig", "tɪlrˈɛklɪɡ"), ("tillbaks", "tɪlbˈɑːks"), ("alldeles", "ˈaldeːləs"), ("särskilt", "sˈɛːʂɪlt"),
-    ("särskild", "sˈɛːʂɪld"), ("särskilda", "sˈɛːʂɪlda"), ("kanske", "kˈansxə"), ("människa", "mˈɛnɪʃa"),
+    ("särskild", "sˈɛːʂɪld"), ("särskilda", "sˈɛːʂɪlda"), ("kanske", "kˈansxə"),
     ("människor", "mˈɛnɪʃʊr"), ("människan", "mˈɛnɪʃan"), ("människors", "mˈɛnɪʃʊʂ"), ("bort", "bˈɔrt"),
-    ("borta", "bˈɔrta"), ("kort", "kˈɔrt"), ("ort", "ˈuːrt"), ("art", "ˈɑːrt"), ("fart", "fˈɑːrt"),
+    ("borta", "bˈɔrta"), ("art", "ˈɑːrt"), ("fart", "fˈɑːrt"),
     ("part", "pˈɑːrt"), ("snart", "snˈɑːrt"), ("karta", "kˈɑːrta"), ("arton", "ˈɑːrtɔn"), ("sort", "sˈɔrt"),
     ("hjärta", "jˈɛrta"), ("hjärtat", "jˈɛrtat"), ("hjärtan", "jˈɛrtan"), ("svart", "svˈart"), ("start", "stˈart"),
-    ("förr", "fˈœr"), ("förra", "fˈœra"), ("först", "fˈœʂt"), ("första", "fˈœʂta"), ("förste", "fˈœʂtə"),
+    ("förra", "fˈœra"), ("först", "fˈœʂt"), ("första", "fˈœʂta"), ("förste", "fˈœʂtə"),
     ("före", "fˈøːrə"), ("föra", "fˈøːra"), ("förde", "fˈøːrdə"), ("fört", "fˈøːrt"), ("för", "fˈøːr"),
     ("hört", "hˈøːrt"), ("kört", "ɕˈøːrt"), ("lärt", "lˈɛːrt"), ("rört", "rˈøːrt"), ("hårt", "hˈoːrt"),
     ("lejon", "lˈɛjɔn"), ("kamera", "kˈɑːmɛra"), ("opera", "ˈuːpɛra"), ("resultat", "rɛsɵltˈɑːt"),
     ("gammal", "ɡˈamal"), ("gamla", "ɡˈamla"), ("antal", "ˈantɑːl"), ("tiotal", "tˈiːʊtɑːl"),
     ("hundratal", "hˈɵndratɑːl"), ("tusental", "tˈʉsəntɑːl"), ("paket", "pakˈeːt"), ("raket", "rakˈeːt"),
-    ("planet", "planˈeːt"), ("budget", "bˈɵdjɛt"), ("hotell", "hʊtˈɛl"), ("och", "ˈɔk"),
+    ("planet", "planˈeːt"), ("budget", "bˈɵdjɛt"),
     ("son", "sˈoːn"), ("sova", "sˈoːva"), ("sov", "sˈoːv"), ("sover", "sˈoːvər"), ("lov", "lˈoːv"), ("lova", "lˈoːva"), ("lovar", "lˈoːvar"), ("kol", "kˈoːl"),
-    ("ost", "ˈʊst"), ("ond", "ˈʊnd"), ("onda", "ˈʊnda"), ("bott", "bˈʊt"), ("onsdag", "ˈʊnsdɑːɡ"),
-    ("blomma", "blˈʊma"), ("blommor", "blˈʊmʊr"), ("rolig", "rˈuːlɪɡ"), ("roligt", "rˈuːlɪkt"),
-    ("bo", "bˈuː"), ("bor", "bˈuːr"), ("bodde", "bˈʊdə"), ("bott", "bˈʊt"), ("dom", "dˈɔm"), ("kom", "kˈɔm"),
-    ("komma", "kˈɔma"), ("kommer", "kˈɔmər"), ("hem", "hˈɛm"), ("hemma", "hˈɛma"), ("rum", "rˈɵm"),
+    ("ost", "ˈʊst"), ("ond", "ˈʊnd"), ("onda", "ˈʊnda"), ("onsdag", "ˈʊnsdɑːɡ"),
+    ("blomma", "blˈʊma"), ("rolig", "rˈuːlɪɡ"), ("roligt", "rˈuːlɪkt"),
+    ("bor", "bˈuːr"), ("bodde", "bˈʊdə"), ("bott", "bˈʊt"), ("kom", "kˈɔm"),
+    ("komma", "kˈɔma"), ("kommer", "kˈɔmər"),
     ("dum", "dˈɵm"), ("fram", "frˈam"), ("sam", "sˈam"), ("kam", "kˈam"), ("dam", "dˈɑːm"),
-    ("vän", "vˈɛn"), ("män", "mˈɛn"), ("mun", "mˈɵn"), ("nån", "nˈoːn"), ("nåt", "nˈɔt"), ("nåra", "nˈɔra"),
-    ("energi", "ɛnɛrʃˈiː"), ("allergi", "alɛrʃˈiː"), ("kirurgi", "ɕɪrɵrʃˈiː"), ("orgel", "ˈɔrɡəl"),
-    ("organ", "ɔrɡˈɑːn"), ("borgare", "bˈɔrjarə"), ("medborgare", "mˈeːdbɔrjarə"), ("sverige", "svˈɛrjə"),
-    ("norge", "nˈɔrjə"), ("europa", "ɛʉrˈuːpa"), ("europeisk", "ɛʉrʊpˈeːɪsk"), ("eu", "ˈeːʉ"),
-    ("teori", "tɛʊrˈiː"), ("video", "vˈiːdɛʊ"), ("radio", "rˈɑːdɪʊ"), ("bio", "bˈiːʊ"), ("idé", "ɪdˈeː"),
-    ("ide", "ˈiːdə"), ("museum", "mʉsˈeːɵm"), ("piano", "pɪˈɑːnʊ"), ("union", "ʉnɪˈuːn"), ("region", "rɛɡɪˈuːn"), ("regioner", "rɛɡɪˈuːnər"),
+    ("vän", "vˈɛn"), ("mun", "mˈɵn"), ("nån", "nˈoːn"), ("nåt", "nˈɔt"), ("nåra", "nˈɔra"),
+    ("allergi", "alɛrʃˈiː"), ("kirurgi", "ɕɪrɵrʃˈiː"), ("orgel", "ˈɔrɡəl"),
+    ("organ", "ɔrɡˈɑːn"), ("borgare", "bˈɔrjarə"), ("medborgare", "mˈeːdbɔrjarə"),
+    ("europa", "ɛʉrˈuːpa"), ("eu", "ˈeːʉ"),
+    ("teori", "tɛʊrˈiː"), ("video", "vˈiːdɛʊ"), ("radio", "rˈɑːdɪʊ"), ("bio", "bˈiːʊ"),
+    ("piano", "pɪˈɑːnʊ"), ("union", "ʉnɪˈuːn"), ("region", "rɛɡɪˈuːn"), ("regioner", "rɛɡɪˈuːnər"),
     ("religion", "rɛlɪjˈuːn"), ("miljon", "mɪljˈuːn"), ("miljoner", "mɪljˈuːnər"), ("miljard", "mɪljˈɑːrd"),
     ("miljarder", "mɪljˈɑːrdər"), ("familj", "famˈɪlj"), ("familjen", "famˈɪljən"), ("linje", "lˈɪnjə"),
     ("social", "sɔsɪˈɑːl"), ("sociala", "sɔsɪˈɑːla"), ("speciell", "spɛsɪˈɛl"), ("speciellt", "spɛsɪˈɛlt"),
     ("potential", "pʊtɛnsɪˈɑːl"), ("officiell", "ɔfɪsɪˈɛl"), ("aktie", "ˈaktsɪə"), ("aktier", "ˈaktsɪər"),
-    ("nation", "nasxˈuːn"), ("station", "stasxˈuːn"), ("situation", "sɪtʉasxˈuːn"), ("version", "vɛʂˈuːn"),
+    ("nation", "nasxˈuːn"), ("station", "stasxˈuːn"), ("version", "vɛʂˈuːn"),
     ("pension", "pansxˈuːn"), ("diskussion", "dɪskɵsxˈuːn"), ("mission", "mɪsxˈuːn"), ("vision", "vɪsxˈuːn"),
-    ("chef", "ʃˈeːf"), ("chefen", "ʃˈeːfən"), ("chans", "sxˈaŋs"), ("choklad", "ʃʊklˈɑːd"), ("check", "tʃˈɛk"),
-    ("chatt", "tʃˈat"), ("chips", "tʃˈɪps"), ("match", "mˈatʃ"), ("matchen", "mˈatʃən"), ("lunch", "lˈɵnʃ"),
+    ("chef", "ʃˈeːf"), ("chefen", "ʃˈeːfən"), ("chans", "sxˈaŋs"), ("choklad", "ʃʊklˈɑːd"),
+    ("chatt", "tʃˈat"), ("match", "mˈatʃ"), ("matchen", "mˈatʃən"), ("lunch", "lˈɵnʃ"),
     ("jobb", "jˈɔb"), ("jobba", "jˈɔba"), ("jobbar", "jˈɔbar"), ("jobbet", "jˈɔbət"), ("hopp", "hˈɔp"),
     ("hoppas", "hˈɔpas"), ("kopp", "kˈɔp"), ("lott", "lˈɔt"), ("bonde", "bˈʊndə"), ("bönder", "bˈœndər"),
-    ("juice", "jˈuːs"), ("jeans", "jˈiːns"), ("jazz", "jˈas"), ("jury", "jˈɵry"), ("sj", "ˈɛsjiː"),
-    ("tjugo", "ɕˈʉɡʊ"), ("nio", "nˈiːʊ"), ("tio", "tˈiːʊ"), ("fyra", "fˈyːra"), ("sju", "sxˈʉ"), ("sex", "sˈɛks"),
+    ("juice", "jˈuːs"), ("jeans", "jˈiːns"), ("jury", "jˈɵry"),
+    ("tjugo", "ɕˈʉɡʊ"), ("nio", "nˈiːʊ"), ("tio", "tˈiːʊ"), ("fyra", "fˈyːra"),
     ("åtta", "ˈɔta"), ("elva", "ˈɛlva"), ("tolv", "tˈɔlv"), ("nitton", "nˈɪtɔn"), ("sjutton", "sxˈɵtɔn"),
     ("fjorton", "fjˈuːrtɔn"), ("tretton", "trˈɛtɔn"), ("femton", "fˈɛmtɔn"), ("sexton", "sˈɛkstɔn"),
     ("trettio", "trˈɛtɪʊ"), ("fyrtio", "fˈœrtɪʊ"), ("femtio", "fˈɛmtɪʊ"), ("sextio", "sˈɛkstɪʊ"),
     ("sjuttio", "sxˈɵtɪʊ"), ("åttio", "ˈɔtɪʊ"), ("nittio", "nˈɪtɪʊ"), ("hundra", "hˈɵndra"), ("tusen", "tˈʉsən"),
-    ("två", "tvˈoː"), ("tre", "trˈeː"), ("fem", "fˈɛm"), ("noll", "nˈɔl"), ("procent", "prʊsˈɛnt"),
-    ("dollar", "dˈɔlar"), ("euro", "ˈɛvrʊ"), ("pund", "pˈɵnd"), ("grader", "ɡrˈɑːdər"), ("snabela", "snˈɑːbəlˌɑː"),
+    ("två", "tvˈoː"), ("fem", "fˈɛm"), ("noll", "nˈɔl"), ("procent", "prʊsˈɛnt"),
+    ("dollar", "dˈɔlar"), ("pund", "pˈɵnd"), ("grader", "ɡrˈɑːdər"), ("snabela", "snˈɑːbəlˌɑː"),
     ("plus", "plˈɵs"), ("minus", "mˈiːnɵs"), ("lika", "lˈiːka"), ("kronor", "krˈuːnʊr"), ("krona", "krˈuːna"),
-    ("öre", "ˈøːrə"), ("ja", "jˈɑː"), ("nej", "nˈɛj"), ("hej", "hˈɛj"), ("tack", "tˈak"), ("bara", "bˈɑːra"),
+    ("öre", "ˈøːrə"), ("ja", "jˈɑː"), ("nej", "nˈɛj"), ("tack", "tˈak"), ("bara", "bˈɑːra"),
     ("måste", "mˈɔstə"), ("vill", "vˈɪl"), ("ville", "vˈɪlə"), ("skulle", "skˈɵlə"), ("kunde", "kˈɵndə"),
-    ("kunna", "kˈɵna"), ("kunnat", "kˈɵnat"), ("varit", "vˈɑːrɪt"), ("vara", "vˈɑːra"), ("blev", "blˈeːv"),
-    ("blivit", "blˈiːvɪt"), ("hela", "hˈeːla"), ("helt", "hˈeːlt"), ("hel", "hˈeːl"), ("själv", "sxˈɛlv"),
-    ("själva", "sxˈɛlva"), ("samma", "sˈama"), ("mellan", "mˈɛlan"), ("under", "ˈɵndər"), ("utan", "ˈʉtan"),
-    ("efter", "ˈɛftər"), ("över", "ˈøːvər"), ("genom", "jˈeːnɔm"), ("sedan", "sˈeːdan"), ("alla", "ˈala"),
+    ("kunna", "kˈɵna"), ("kunnat", "kˈɵnat"), ("varit", "vˈɑːrɪt"),
+    ("blivit", "blˈiːvɪt"), ("hela", "hˈeːla"), ("helt", "hˈeːlt"), ("själv", "sxˈɛlv"),
+    ("själva", "sxˈɛlva"), ("samma", "sˈama"), ("mellan", "mˈɛlan"), ("utan", "ˈʉtan"),
+    ("sedan", "sˈeːdan"), ("alla", "ˈala"),
     ("allt", "ˈalt"), ("all", "ˈal"), ("annan", "ˈanan"), ("annat", "ˈanat"), ("andra", "ˈandra"),
     ("annars", "ˈanaʂ"), ("varje", "vˈarjə"), ("vilken", "vˈɪlkən"), ("vilket", "vˈɪlkət"), ("vilka", "vˈɪlka"),
     ("sådana", "sˈoːdana"), ("sådant", "sˈoːdant"), ("ingen", "ˈɪŋən"), ("inget", "ˈɪŋət"), ("inga", "ˈɪŋa"),
     ("ingenting", "ˈɪŋəntɪŋ"), ("någonting", "nˈoːɡɔntɪŋ"), ("allting", "ˈaltɪŋ"), ("nästan", "nˈɛstan"),
     ("redan", "rˈeːdan"), ("ännu", "ˈɛnʉ"), ("aldrig", "ˈaldrɪɡ"), ("ibland", "ɪblˈand"),
     ("ofta", "ˈɔfta"), ("kanhända", "kanhˈɛnda"), ("emot", "ɛmˈuːt"), ("emellan", "ɛmˈɛlan"), ("bland", "blˈand"),
-    ("omkring", "ɔmkrˈɪŋ"), ("ungefär", "ɵnjɛfˈɛːr"), ("ihop", "ɪhˈuːp"), ("iväg", "ɪvˈɛːɡ"), ("ihåg", "ɪhˈoːɡ"),
+    ("omkring", "ɔmkrˈɪŋ"), ("ungefär", "ɵnjɛfˈɛːr"), ("ihop", "ɪhˈuːp"), ("iväg", "ɪvˈɛːɡ"),
     ("istället", "ɪstˈɛlət"), ("itu", "ɪtˈʉ"), ("isär", "ɪsˈɛːr"), ("ikväll", "ɪkvˈɛl"), ("emedan", "ɛmˈeːdan"),
     ("hennes", "hˈɛnəs"), ("henne", "hˈɛnə"), ("honom", "hˈɔnɔm"), ("deras", "dˈeːras"), ("oss", "ˈɔs"),
-    ("sju", "sxˈʉ"), ("sjuk", "sxˈʉk"), ("sjukhus", "sxˈʉkhʉs"), ("kyrka", "ɕˈyrka"), ("kyrkan", "ɕˈyrkan"),
-    ("djur", "jˈʉr"), ("djuret", "jˈʉrət"), ("ljus", "jˈʉs"), ("ljud", "jˈʉd"), ("hjul", "jˈʉl"),
-    ("och", "ˈɔk"), ("brev", "brˈeːv"), ("liv", "lˈiːv"), ("livet", "lˈiːvət"), ("sol", "sˈuːl"), ("mor", "mˈuːr"),
+    ("sjuk", "sxˈʉk"), ("sjukhus", "sxˈʉkhʉs"), ("kyrka", "ɕˈyrka"), ("kyrkan", "ɕˈyrkan"),
+    ("djur", "jˈʉr"), ("djuret", "jˈʉrət"), ("ljud", "jˈʉd"), ("hjul", "jˈʉl"),
+    ("och", "ˈɔk"), ("brev", "brˈeːv"), ("livet", "lˈiːvət"), ("sol", "sˈuːl"), ("mor", "mˈuːr"),
     ("far", "fˈɑːr"), ("bror", "brˈuːr"), ("syster", "sˈystər"), ("kvinna", "kvˈɪna"),
-    ("kvinnor", "kvˈɪnʊr"), ("hus", "hˈʉs"), ("ord", "ˈuːrd"), ("orden", "ˈuːrdən"), ("ordet", "ˈuːrdət"),
-    ("jord", "jˈuːrd"), ("jorden", "jˈuːrdən"), ("bord", "bˈuːrd"), ("bordet", "bˈuːrdət"), ("barn", "bˈɑːrn"),
+    ("kvinnor", "kvˈɪnʊr"), ("ord", "ˈuːrd"), ("orden", "ˈuːrdən"), ("ordet", "ˈuːrdət"),
+    ("jord", "jˈuːrd"), ("jorden", "jˈuːrdən"), ("bordet", "bˈuːrdət"),
     ("barnen", "bˈɑːrnən"), ("barnet", "bˈɑːrnət"), ("karl", "kˈɑːrl"), ("världen", "vˈɛːrdən"), ("värld", "vˈɛːrd"),
-    ("nord", "nˈuːrd"), ("norden", "nˈuːrdən"), ("hård", "hˈoːrd"), ("hårda", "hˈoːrda"), ("gård", "ɡˈoːrd"),
+    ("nord", "nˈuːrd"), ("norden", "nˈuːrdən"), ("hård", "hˈoːrd"), ("hårda", "hˈoːrda"),
     ("fjärde", "fjˈɛːrdə"), ("värde", "vˈɛːrdə"), ("värdet", "vˈɛːrdət"), ("ordning", "ˈoːrdnɪŋ"), ("mord", "mˈuːrd"),
-    ("sju", "sxˈʉ"), ("sjö", "sxˈøː"), ("sjön", "sxˈøːn"), ("skjorta", "sxˈʊrta"), ("skjuta", "sxˈʉta"),
+    ("sjön", "sxˈøːn"), ("skjorta", "sxˈʊrta"), ("skjuta", "sxˈʉta"),
     ("sked", "sxˈeːd"), ("skön", "sxˈøːn"), ("skinn", "sxˈɪn"), ("sköta", "sxˈøːta"), ("stjärna", "sxˈɛːrna"),
     ("stjärnor", "sxˈɛːrnʊr"), ("tjej", "ɕˈɛj"), ("tjejer", "ɕˈɛjər"), ("kille", "kˈɪlə"), ("killar", "kˈɪlar"),
-    ("kilo", "ɕˈiːlʊ"), ("kemi", "ɕɛmˈiː"), ("kedja", "ɕˈeːdja"), ("kö", "kˈøː"), ("kön", "ɕˈøːn"),
+    ("kilo", "ɕˈiːlʊ"), ("kedja", "ɕˈeːdja"), ("kö", "kˈøː"), ("kön", "ɕˈøːn"),
     ("kör", "ɕˈøːr"), ("köra", "ɕˈøːra"), ("köpa", "ɕˈøːpa"), ("köpte", "ɕˈœptə"), ("köp", "ɕˈøːp"),
     ("kött", "ɕˈœt"), ("kök", "ɕˈøːk"), ("kind", "ɕˈɪnd"), ("kina", "ɕˈiːna"), ("kinesisk", "ɕɪnˈeːsɪsk"),
     ("kex", "kˈɛks"), ("kiss", "kˈɪs"), ("keps", "kˈɛps"), ("kenya", "kˈeːnya"),
@@ -170,14 +164,14 @@ const LEX: &[(&str, &str)] = &[
     ("gest", "ʃˈɛst"), ("gin", "jˈɪn"), ("gigant", "jɪɡˈant"), ("gigantisk", "jɪɡˈantɪsk"), ("gymnasium", "jymnˈɑːsɪɵm"),
     ("gäst", "jˈɛst"), ("gäster", "jˈɛstər"), ("regering", "rɛjˈeːrɪŋ"), ("regeringen", "rɛjˈeːrɪŋən"),
     ("regera", "rɛjˈeːra"),
-    ("angelägen", "ˈanjɛlɛːɡən"), ("angående", "ˈanɡoːəndə"), ("fågel", "fˈoːɡəl"), ("fåglar", "fˈoːɡlar"),
+    ("angelägen", "ˈanjɛlɛːɡən"), ("angående", "ˈanɡoːəndə"), ("fåglar", "fˈoːɡlar"),
     ("mage", "mˈɑːɡə"), ("magen", "mˈɑːɡən"), ("lugn", "lˈɵŋn"), ("lugnt", "lˈɵŋt"), ("lugna", "lˈɵŋna"),
-    ("vagn", "vˈaŋn"), ("regn", "rˈɛŋn"), ("ugn", "ˈɵŋn"), ("signal", "sɪŋnˈɑːl"), ("magnet", "maŋnˈeːt"),
+    ("vagn", "vˈaŋn"), ("regn", "rˈɛŋn"), ("ugn", "ˈɵŋn"), ("magnet", "maŋnˈeːt"),
     ("vägg", "vˈɛɡ"), ("väggen", "vˈɛɡən"), ("berg", "bˈɛrj"), ("berget", "bˈɛrjət"), ("borg", "bˈɔrj"),
     ("torg", "tˈɔrj"), ("torget", "tˈɔrjət"), ("helg", "hˈɛlj"), ("helgen", "hˈɛljən"), ("älg", "ˈɛlj"),
     ("färg", "fˈɛrj"), ("färger", "fˈɛrjər"), ("arg", "ˈarj"), ("varg", "vˈarj"), ("sorg", "sˈɔrj"),
     ("göteborg", "jœtɛbˈɔrj"), ("stockholm", "stˈɔkhɔlm"), ("malmö", "mˈalmøː"), ("uppsala", "ˈɵpsɑːla"),
-    ("sverige", "svˈɛrjə"), ("svensk", "svˈɛnsk"), ("svenska", "svˈɛnska"), ("svenskt", "svˈɛnskt"),
+    ("sverige", "svˈɛrjə"), ("svensk", "svˈɛnsk"), ("svenskt", "svˈɛnskt"),
     ("engelska", "ˈɛŋəlska"), ("engelsk", "ˈɛŋəlsk"), ("england", "ˈɛŋland"), ("tyska", "tˈyska"),
     ("tyskland", "tˈyskland"), ("finland", "fˈɪnland"), ("danmark", "dˈanmark"), ("norge", "nˈɔrjə"),
     ("usa", "ˌʉɛsˈɑː"), ("amerika", "amˈeːrɪka"), ("afrika", "ˈɑːfrɪka"), ("asien", "ˈɑːsɪən"),
@@ -185,47 +179,47 @@ const LEX: &[(&str, &str)] = &[
     ("london", "lˈɔndɔn"), ("paris", "parˈiːs"), ("berlin", "bɛrlˈiːn"), ("new", "njˈʉ"), ("york", "jˈɔrk"),
     ("facebook", "fˈɛjsbʊk"), ("google", "ɡˈuːɡəl"), ("youtube", "jˈʉtjʉb"), ("twitter", "tvˈɪtər"),
     ("internet", "ˈɪntərnɛt"), ("mail", "mˈɛjl"), ("online", "ˈɔnlajn"), ("team", "tˈiːm"), ("show", "ʃˈɔʊ"),
-    ("design", "dɪsˈajn"), ("business", "bˈɪsnɪs"), ("ok", "ˌoːkˈɛj"), ("okej", "ˌoːkˈɛj"), ("hockey", "hˈɔkɪ"),
+    ("business", "bˈɪsnɪs"), ("ok", "ˌoːkˈɛj"), ("hockey", "hˈɔkɪ"),
     ("whisky", "vˈɪskɪ"), ("weekend", "vˈiːkɛnd"), ("coach", "kˈoːtʃ"), ("baby", "bˈɛjbɪ"), ("hej", "hˈɛj"),
     ("hejdå", "hɛjdˈoː"), ("tjena", "ɕˈeːna"), ("sjuksköterska", "sxˈʉksxøːtɛʂka"), ("precis", "prɛsˈiːs"),
-    ("exakt", "ɛksˈakt"), ("example", "ɛɡsˈampəl"), ("exempel", "ɛksˈɛmpəl"), ("examen", "ɛksˈɑːmən"),
+    ("exakt", "ɛksˈakt"), ("example", "ɛɡsˈampəl"),
     ("faktiskt", "fˈaktɪskt"), ("faktisk", "fˈaktɪsk"), ("politik", "pʊlɪtˈiːk"), ("politiker", "pʊlˈiːtɪkər"),
-    ("politisk", "pʊlˈiːtɪsk"), ("politiska", "pʊlˈiːtɪska"), ("musik", "mʉsˈiːk"), ("fysik", "fysˈiːk"),
-    ("teknik", "tɛknˈiːk"), ("mobil", "mʊbˈiːl"), ("bil", "bˈiːl"), ("bilen", "bˈiːlən"), ("bilar", "bˈiːlar"),
+    ("politisk", "pʊlˈiːtɪsk"), ("politiska", "pʊlˈiːtɪska"), ("fysik", "fysˈiːk"),
+    ("bil", "bˈiːl"), ("bilen", "bˈiːlən"), ("bilar", "bˈiːlar"),
     ("april", "aprˈɪl"), ("juli", "jˈʉlɪ"), ("juni", "jˈʉnɪ"), ("maj", "mˈaj"), ("mars", "mˈaʂ"),
-    ("augusti", "aɡˈɵstɪ"), ("januari", "janʉˈɑːrɪ"), ("februari", "fɛbrʉˈɑːrɪ"), ("september", "sɛptˈɛmbər"),
+    ("augusti", "aɡˈɵstɪ"), ("september", "sɛptˈɛmbər"),
     ("oktober", "ɔktˈuːbər"), ("november", "nʊvˈɛmbər"), ("december", "dɛsˈɛmbər"), ("måndag", "mˈɔndɑːɡ"),
     ("tisdag", "tˈiːsdɑːɡ"), ("torsdag", "tˈuːʂdɑːɡ"), ("fredag", "frˈeːdɑːɡ"), ("lördag", "lˈœːrdɑːɡ"),
-    ("söndag", "sˈœndɑːɡ"), ("vecka", "vˈɛka"), ("veckan", "vˈɛkan"), ("veckor", "vˈɛkʊr"), ("månad", "mˈoːnad"),
+    ("söndag", "sˈœndɑːɡ"), ("veckan", "vˈɛkan"), ("veckor", "vˈɛkʊr"), ("månad", "mˈoːnad"),
     ("timme", "tˈɪmə"), ("timmar", "tˈɪmar"), ("minut", "mɪnˈʉt"), ("minuter", "mɪnˈʉtər"), ("sekund", "sɛkˈɵnd"),
     ("natt", "nˈat"), ("vinter", "vˈɪntər"), ("sommar", "sˈɔmar"), ("höst", "hˈœst"),
-    ("vår", "vˈoːr"), ("kväll", "kvˈɛl"), ("kvällen", "kvˈɛlən"), ("eftermiddag", "ˈɛftərmˌɪdaɡ"),
-    ("förmiddag", "fˈœrmɪdɑːɡ"), ("middag", "mˈɪdaɡ"), ("frukost", "frˈʉkɔst"), ("mat", "mˈɑːt"),
-    ("kaffe", "kˈafə"), ("te", "tˈeː"), ("öl", "ˈøːl"), ("vin", "vˈiːn"), ("mjölk", "mjˈœlk"), ("bröd", "brˈøːd"),
-    ("smör", "smˈœːr"), ("socker", "sˈɔkər"), ("salt", "sˈalt"), ("fisk", "fˈɪsk"), ("kyckling", "ɕˈyklɪŋ"),
+    ("kvällen", "kvˈɛlən"), ("eftermiddag", "ˈɛftərmˌɪdaɡ"),
+    ("förmiddag", "fˈœrmɪdɑːɡ"), ("middag", "mˈɪdaɡ"), ("frukost", "frˈʉkɔst"),
+    ("kaffe", "kˈafə"), ("öl", "ˈøːl"), ("vin", "vˈiːn"),
+    ("smör", "smˈœːr"), ("socker", "sˈɔkər"), ("kyckling", "ɕˈyklɪŋ"),
     ("potatis", "pʊtˈɑːtɪs"), ("tomat", "tʊmˈɑːt"), ("banan", "banˈɑːn"), ("apelsin", "apɛlsˈiːn"),
-    ("äpple", "ˈɛplə"), ("frukt", "frˈɵkt"), ("grönsaker", "ɡrˈøːnsɑːkər"), ("restaurang", "rɛstʊrˈaŋ"),
-    ("hotell", "hʊtˈɛl"), ("sjö", "sxˈøː"), ("skog", "skˈuːɡ"), ("skogen", "skˈuːɡən"), ("träd", "trˈɛːd"),
-    ("blommor", "blˈʊmʊr"), ("hund", "hˈɵnd"), ("katt", "kˈat"), ("häst", "hˈɛst"), ("ko", "kˈuː"),
+    ("äpple", "ˈɛplə"), ("grönsaker", "ɡrˈøːnsɑːkər"), ("restaurang", "rɛstʊrˈaŋ"),
+    ("skogen", "skˈuːɡən"),
+    ("blommor", "blˈʊmʊr"), ("katt", "kˈat"), ("häst", "hˈɛst"),
     ("fågel", "fˈoːɡəl"), ("människa", "mˈɛnɪʃa"), ("pojke", "pˈɔjkə"), ("mamma", "mˈama"),
     ("pappa", "pˈapa"), ("dotter", "dˈɔtər"), ("fru", "frˈʉ"), ("herr", "hˈɛr"), ("fröken", "frˈøːkən"),
-    ("student", "stʉdˈɛnt"), ("lärare", "lˈɛːrarə"), ("läkare", "lˈɛːkarə"), ("polis", "pʊlˈiːs"),
-    ("doktor", "dˈɔktɔr"), ("professor", "prʊfˈɛsɔr"), ("direktör", "dɪrɛktˈøːr"), ("ingenjör", "ɪnʃɛnjˈøːr"),
+    ("lärare", "lˈɛːrarə"), ("läkare", "lˈɛːkarə"), ("polis", "pʊlˈiːs"),
+    ("direktör", "dɪrɛktˈøːr"), ("ingenjör", "ɪnʃɛnjˈøːr"),
     ("journalist", "ʃʊrnalˈɪst"), ("jour", "ʃˈʉr"), ("journal", "ʃʊrnˈɑːl"), ("projekt", "prʊʃˈɛkt"),
     ("projektet", "prʊʃˈɛktət"), ("objekt", "ɔbjˈɛkt"), ("subjekt", "sɵbjˈɛkt"), ("adjektiv", "ˈadjɛktiːv"),
-    ("jag", "jˈɑːɡ"), ("vi", "vˈiː"), ("ni", "nˈiː"), ("du", "dˈʉ"), ("han", "hˈan"), ("hon", "hˈʊn"),
+    ("jag", "jˈɑːɡ"), ("vi", "vˈiː"), ("han", "hˈan"), ("hon", "hˈʊn"),
     ("program", "prʊɡrˈam"), ("programmet", "prʊɡrˈamət"), ("system", "systˈeːm"), ("systemet", "systˈeːmət"),
-    ("problem", "prʊblˈeːm"), ("problemet", "prʊblˈeːmət"), ("kontakt", "kɔntˈakt"), ("kontor", "kɔntˈuːr"),
+    ("problem", "prʊblˈeːm"), ("problemet", "prʊblˈeːmət"), ("kontakt", "kɔntˈakt"),
     ("kontroll", "kɔntrˈɔl"), ("konsert", "kɔnsˈɛːr"), ("intresse", "ɪntrˈɛsə"), ("intressant", "ɪntrɛsˈant"),
-    ("intresserad", "ɪntrɛsˈeːrad"), ("person", "pɛʂˈuːn"), ("personer", "pɛʂˈuːnər"), ("personal", "pɛʂʊnˈɑːl"),
-    ("privat", "prɪvˈɑːt"), ("natur", "natˈʉr"), ("kultur", "kɵltˈʉr"), ("figur", "fɪɡˈʉr"),
-    ("litteratur", "lɪtɛratˈʉr"), ("struktur", "strɵktˈʉr"), ("universitet", "ʉnɪvɛʂɪtˈeːt"),
+    ("intresserad", "ɪntrɛsˈeːrad"), ("personer", "pɛʂˈuːnər"), ("personal", "pɛʂʊnˈɑːl"),
+    ("privat", "prɪvˈɑːt"), ("natur", "natˈʉr"), ("figur", "fɪɡˈʉr"),
+    ("litteratur", "lɪtɛratˈʉr"), ("struktur", "strɵktˈʉr"),
     ("kvalitet", "kvalɪtˈeːt"), ("aktivitet", "aktɪvɪtˈeːt"), ("identitet", "ɪdɛntɪtˈeːt"), ("majoritet", "majʊrɪtˈeːt"),
-    ("mobil", "mʊbˈiːl"), ("hotel", "hʊtˈɛl"), ("modell", "mʊdˈɛl"), ("motor", "mˈuːtɔr"), ("motiv", "mʊtˈiːv"),
-    ("aktiv", "ˈaktiːv"), ("positiv", "pʊsɪtˈiːv"), ("negativ", "nɛɡatˈiːv"), ("relativ", "rɛlatˈiːv"),
-    ("alternativ", "altɛrnatˈiːv"), ("effektiv", "ɛfɛktˈiːv"), ("kollektiv", "kɔlɛktˈiːv"), ("arkiv", "arkˈiːv"),
-    ("fotboll", "fˈuːtbɔl"), ("boll", "bˈɔl"), ("bollen", "bˈɔlən"), ("sport", "spˈɔrt"), ("tennis", "tˈɛnɪs"),
-    ("golf", "ɡˈɔlf"), ("sex", "sˈɛks"), ("text", "tˈɛkst"), ("texten", "tˈɛkstən"), ("exempel", "ɛksˈɛmpəl"),
+    ("mobil", "mʊbˈiːl"), ("hotel", "hʊtˈɛl"), ("motiv", "mʊtˈiːv"),
+    ("relativ", "rɛlatˈiːv"),
+    ("kollektiv", "kɔlɛktˈiːv"), ("arkiv", "arkˈiːv"),
+    ("fotboll", "fˈuːtbɔl"), ("bollen", "bˈɔlən"), ("sport", "spˈɔrt"), ("tennis", "tˈɛnɪs"),
+    ("golf", "ɡˈɔlf"), ("text", "tˈɛkst"), ("texten", "tˈɛkstən"), ("exempel", "ɛksˈɛmpəl"),
     ("examen", "ɛksˈɑːmən"), ("extra", "ˈɛkstra"), ("taxi", "tˈaksɪ"), ("max", "mˈaks"), ("fax", "fˈaks"),
     ("sex", "sˈɛks"), ("ex", "ˈɛks"), ("zon", "sˈuːn"), ("zoo", "sˈuː"), ("zink", "sˈɪŋk"), ("pizza", "pˈɪtsa"),
     ("jazz", "jˈas"), ("quiz", "kvˈɪs"), ("wc", "vˌeːsˈeː"), ("vd", "vˌeːdˈeː"), ("tv", "tˌeːvˈeː"),
@@ -238,19 +232,19 @@ const LEX: &[(&str, &str)] = &[
     ("arbete", "ˈarbeːtə"), ("arbeta", "ˈarbeːta"), ("arbetar", "ˈarbeːtar"), ("arbetade", "ˈarbeːtadə"),
     ("arbetat", "ˈarbeːtat"), ("arbetet", "ˈarbeːtət"), ("arbetare", "ˈarbeːtarə"), ("arbeten", "ˈarbeːtən"),
     ("kilometer", "ɕɪlʊmˈeːtər"), ("meter", "mˈeːtər"), ("liter", "lˈiːtər"), ("huvud", "hˈʉvɵd"), ("huvudet", "hˈʉvɵdət"),
-    ("egentligen", "ɛjˈɛntlɪɡən"), ("egentlig", "ɛjˈɛntlɪɡ"), ("egen", "ˈeːɡən"), ("eget", "ˈeːɡət"), ("egna", "ˈɛŋna"),
+    ("egen", "ˈeːɡən"), ("eget", "ˈeːɡət"), ("egna", "ˈɛŋna"),
     ("igenom", "ɪjˈeːnɔm"), ("ihjäl", "ɪjˈɛːl"), ("ihåg", "ɪhˈoːɡ"), ("gratis", "ɡrˈɑːtiːs"), ("artikel", "artˈiːkəl"),
     ("artiklar", "artˈiːklar"), ("telefon", "tɛlɛfˈoːn"), ("ledsen", "lˈɛsən"),
     ("from", "frˈʊm"), ("smart", "smˈɑːrt"), ("rakt", "rˈɑːkt"), ("klart", "klˈɑːrt"),
     ("jätte", "jˈɛtə"), ("bibliotek", "bɪblɪʊtˈeːk"), ("princip", "prɪnsˈiːp"), ("reklam", "rɛklˈɑːm"),
-    ("period", "pɛrɪˈuːd"), ("perioden", "pɛrɪˈuːdən"), ("rejäl", "rɛjˈɛːl"), ("inse", "ˈɪnseː"), ("kvart", "kvˈɑːrt"), ("tvärtom", "tvˈɛːrtɔm"), ("japan", "jˈɑːpan"), ("tom", "tˈʊm"), ("portfolio", "pɔʈfˈuːlɪʊ"), ("vitgump", "vˈiːtɡˌɵmp"),
+    ("perioden", "pɛrɪˈuːdən"), ("rejäl", "rɛjˈɛːl"), ("inse", "ˈɪnseː"), ("kvart", "kvˈɑːrt"), ("tvärtom", "tvˈɛːrtɔm"), ("japan", "jˈɑːpan"), ("tom", "tˈʊm"), ("portfolio", "pɔʈfˈuːlɪʊ"), ("vitgump", "vˈiːtɡˌɵmp"),
     ("irak", "ɪrˈɑːk"), ("iran", "ɪrˈɑːn"), ("agenda", "aɡˈɛnda"), ("miljö", "mɪljˈøː"), ("miljön", "mɪljˈøːn"),
     ("israel", "ˈɪsraɛːl"), ("idiot", "ɪdɪˈuːt"), ("hallå", "halˈoː"), ("ändå", "ɛndˈoː"), ("alltså", "ˈaltsoː"),
-    ("låtsas", "lˈɔtsas"), ("hänsyn", "hˈɛːnsyːn"), ("cup", "kˈɵp"), ("usch", "ˈɵʃ"), ("maria", "marˈiːa"),
+    ("hänsyn", "hˈɛːnsyːn"), ("cup", "kˈɵp"), ("usch", "ˈɵʃ"), ("maria", "marˈiːa"),
     ("sofia", "sʊfˈiːa"), ("linköping", "lɪnɕˈøːpɪŋ"), ("jönköping", "jœnɕˈøːpɪŋ"), ("norrköping", "nɔrɕˈøːpɪŋ"),
     ("växjö", "vˈɛksxøː"), ("gotland", "ɡˈɔtland"), ("polen", "pˈoːlən"), ("västerås", "vɛstɛrˈoːs"),
     ("borås", "bʊrˈoːs"), ("island", "ˈiːsland"), ("oscar", "ˈɔskar"), ("oskar", "ˈɔskar"), ("robert", "rˈoːbɛrt"),
-    ("johan", "jˈuːan"), ("frukt", "frˈɵkt"), ("lukt", "lˈɵkt"), ("bukt", "bˈɵkt"), ("fukt", "fˈɵkt"),
+    ("frukt", "frˈɵkt"), ("lukt", "lˈɵkt"), ("bukt", "bˈɵkt"), ("fukt", "fˈɵkt"),
     ("vikt", "vˈɪkt"), ("sikt", "sˈɪkt"), ("dikt", "dˈɪkt"), ("plikt", "plˈɪkt"), ("skikt", "ʃˈɪkt"), ("strikt", "strˈɪkt"),
     ("sent", "sˈeːnt"), ("rent", "rˈeːnt"), ("fint", "fˈiːnt"), ("brunt", "brˈʉnt"), ("runt", "rˈɵnt"), ("tunt", "tˈɵnt"),
     ("ont", "ˈʊnt"), ("vilt", "vˈɪlt"), ("salt", "sˈalt"), ("halt", "hˈalt"), ("valt", "vˈɑːlt"), ("cykel", "sˈykəl"),
@@ -322,11 +316,10 @@ const LEX: &[(&str, &str)] = &[
     ("kapital", "kapɪtˈɑːl"), ("material", "matɛrɪˈɑːl"), ("materialet", "matɛrɪˈɑːlət"), ("special", "spɛsɪˈɑːl"),
     ("kanal", "kanˈɑːl"), ("final", "fɪnˈɑːl"), ("moral", "mʊrˈɑːl"), ("ideal", "ɪdɛˈɑːl"), ("real", "rɛˈɑːl"),
     ("signal", "sɪŋnˈɑːl"), ("skandal", "skandˈɑːl"), ("portal", "pɔrtˈɑːl"), ("metall", "mɛtˈal"), ("hotell", "hʊtˈɛl"),
-    ("modell", "mʊdˈɛl"), ("aktuell", "aktʉˈɛl"), ("aktuella", "aktʉˈɛla"), ("aktuellt", "aktʉˈɛlt"),
+    ("modell", "mʊdˈɛl"),
     ("kulturell", "kɵltʉrˈɛl"), ("formell", "fɔrmˈɛl"), ("reell", "rɛˈɛl"), ("industriell", "ɪndɵstrɪˈɛl"),
-    ("professionell", "prʊfɛsxʊnˈɛl"), ("eventuell", "ɛvɛntʉˈɛl"), ("eventuellt", "ɛvɛntʉˈɛlt"),
-    ("intellektuell", "ɪntɛlɛktʉˈɛl"), ("individuell", "ɪndɪvɪdʉˈɛl"), ("manuell", "manʉˈɛl"), ("visuell", "vɪsʉˈɛl"),
-    ("sexuell", "sɛksʉˈɛl"), ("sexuella", "sɛksʉˈɛla"), ("sexuellt", "sɛksʉˈɛlt"), ("aktiv", "ˈaktiːv"), ("aktiva", "ˈaktiːva"),
+    ("professionell", "prʊfɛsxʊnˈɛl"),
+    ("aktiv", "ˈaktiːv"), ("aktiva", "ˈaktiːva"),
     ("aktivt", "ˈaktiːft"), ("positiv", "pʊsɪtˈiːv"), ("positiva", "pʊsɪtˈiːva"), ("positivt", "pʊsɪtˈiːft"),
     ("negativ", "nɛɡatˈiːv"), ("negativa", "nɛɡatˈiːva"), ("negativt", "nɛɡatˈiːft"), ("kreativ", "krɛatˈiːv"),
     ("effektiv", "ɛfɛktˈiːv"), ("effektiva", "ɛfɛktˈiːva"), ("effektivt", "ɛfɛktˈiːft"), ("intensiv", "ɪntɛnsˈiːv"),
@@ -335,7 +328,7 @@ const LEX: &[(&str, &str)] = &[
     ("initiativ", "ɪnɪtsɪatˈiːv"), ("perspektiv", "pɛʂpɛktˈiːv"), ("relativt", "rɛlatˈiːft"), ("definitivt", "dɛfɪnɪtˈiːft"),
     ("exklusiv", "ɛksklʉsˈiːv"), ("defensiv", "dɛfɛnsˈiːv"), ("offensiv", "ɔfɛnsˈiːv"), ("instinktiv", "ɪnstɪŋktˈiːv"),
     ("ide", "ˈiːdə"), ("idé", "ɪdˈeː"), ("idéer", "ɪdˈeːər"), ("idén", "ɪdˈeːn"), ("kafé", "kafˈeː"), ("café", "kafˈeː"),
-    ("armé", "armˈeː"), ("kommitté", "kɔmɪtˈeː"), ("succé", "sɵksˈeː"), ("entré", "antrˈeː"), ("turné", "tɵrnˈeː"),
+    ("armé", "armˈeː"), ("kommitté", "kɔmɪtˈeː"), ("entré", "antrˈeː"), ("turné", "tɵrnˈeː"),
     ("filé", "fɪlˈeː"), ("allé", "alˈeː"), ("supé", "sʉpˈeː"), ("cv", "sˌeːvˈeː"), ("pm", "pˌeːˈɛm"),
     ("välkommen", "vˈɛːlkɔmən"), ("välkomna", "vˈɛːlkɔmna"), ("gravid", "ɡravˈiːd"), ("semester", "sɛmˈɛstər"),
     ("recept", "rɛsˈɛpt"), ("metod", "mɛtˈuːd"), ("metoder", "mɛtˈuːdər"), ("teater", "tɛˈɑːtər"), ("amanda", "amˈanda"),
@@ -368,7 +361,7 @@ const LEX: &[(&str, &str)] = &[
     ("tidningen", "tˈiːdnɪŋən"), ("tidningar", "tˈiːdnɪŋar"), ("meddela", "mˈeːdˌdeːla"), ("meddelande", "mˈeːdˌdeːlandə"),
     ("meddelar", "mˈeːdˌdeːlar"), ("meddelade", "mˈeːdˌdeːladə"), ("eskilstuna", "ˈɛskɪlsˌtʉna"), ("halmstad", "hˈalmstɑːd"),
     ("ett", "ˈɛt"), ("karlskrona", "kɑːrlskrˈuːna"), ("kalifornien", "kalɪfˈɔrnɪən"), ("småningom", "smˈoːnɪŋɔm"),
-    ("universitet", "ɵnɪvɛʂɪtˈeːt"), ("universitetet", "ɵnɪvɛʂɪtˈeːtət"), ("januari", "janɵˈɑːrɪ"), ("februari", "fɛbrɵˈɑːrɪ"),
+    ("universitet", "ɵnɪvɛʂɪtˈeːt"), ("universitetet", "ɵnɪvɛʂɪtˈeːtət"), ("februari", "fɛbrɵˈɑːrɪ"),
     ("situation", "sɪtɵasxˈuːn"), ("situationen", "sɪtɵasxˈuːnən"), ("student", "stɵdˈɛnt"), ("studenter", "stɵdˈɛntər"),
     ("studera", "stɵdˈeːra"), ("studerar", "stɵdˈeːrar"), ("studerade", "stɵdˈeːradə"), ("studerat", "stɵdˈeːrat"),
     ("musik", "mɵsˈiːk"), ("musiken", "mɵsˈiːkən"), ("kultur", "kɵltˈʉr"), ("kulturen", "kɵltˈʉrən"),
@@ -410,7 +403,7 @@ const LEX: &[(&str, &str)] = &[
     ("muslimsk", "mɵslˈɪmsk"), ("zombie", "sˈɔmbɪ"), ("zombies", "sˈɔmbɪs"), ("rädsla", "rˈɛdsla"), ("rädslan", "rˈɛdslan"), ("rädslor", "rˈɛdslʊr"),
     ("stödjer", "stˈœdjər"), ("stödja", "stˈœdja"), ("alingsås", "ˈɑːlɪŋsˌoːs"), ("kurs", "kˈɵʂ"), ("kursen", "kˈɵʂən"), ("kurser", "kˈɵʂər"),
     ("kurserna", "kˈɵʂəɳa"), ("hens", "hˈɛns"), ("järfälla", "jˈɛrfˌɛla"),
-    // BEGIN only WikiPron or Wiktionary (CC BY-SA) backs these, NST does not have them: to drop them, delete up to END
+    // BEGIN Wiktionary only (CC BY-SA): to drop them, delete up to END
     ("belarus", "bɛlarˈʉːs"), ("homofob", "hʊmʊfˈoːb"), ("reykjavik", "rˈɛjkjavˌiːk"), ("sydost", "syːdˈʊst"), ("warszawa", "vaʂˈɑːva"), ("wien", "vˈiːn"),
     // END
 ];
@@ -427,9 +420,9 @@ const G_HARD: &[&str] = &[
     "gimm", "gips", "girl", "gitarr", "gyn", "geisha", "gecko", "gem", "gentl", "germ",
 ];
 /// Word-initial g read ʃ (French loans).
-const G_SH: &[&str] = &["genre", "gelé", "geni", "generös", "gest", "gentil", "gelatin", "gest"];
+const G_SH: &[&str] = &["genre", "gelé", "geni", "generös", "gest", "gentil", "gelatin"];
 /// Native stems where "gen"/"geo"/"genom" prefixes keep j: checked before G_HARD.
-const G_SOFT: &[&str] = &["genom", "genast", "gensvar", "gentemot", "genväg", "genast", "genomsnitt", "genomföra"];
+const G_SOFT: &[&str] = &["genom", "genast", "gensvar", "gentemot", "genväg", "genomsnitt", "genomföra"];
 
 /// Medial `sk` + i/y/ä/ö is the sj-sound when it starts a stressed stem (enskild, barnskötare, maktskifte), not in
 /// the stem-final -sk of fisk-e, risk-en, sliskiga; -ske- stays hard.
@@ -449,7 +442,7 @@ const SK_SOFT: &[&str] = &["maskin", "människ", "kansk", "marskalk", "fallskär
 const PREFIX_STRESSED: &[&str] = &[
     "anti", "efter", "genom", "under", "åter", "över", "mellan", "själv", "inter", "före", "utom", "inom", "bort",
     "fram", "från", "miss", "ned", "ner", "sam", "till", "upp", "van", "ut", "an", "av", "in", "om", "på", "hem",
-    "sär", "små", "stor", "ur", "mot", "med", "o", "sam", "hel", "halv", "jämn", "ny", "inne", "er",
+    "sär", "små", "stor", "ur", "mot", "med", "o", "hel", "halv", "jämn", "ny", "inne", "er",
 ];
 /// Prefixes that may be followed by a vowel-initial stem (anordna, utan-, uppe-).
 const PREFIX_BEFORE_VOWEL: &[&str] = &["an", "in", "ut", "upp", "om", "av", "över", "under", "efter", "genom", "mellan", "själv", "små", "stor", "ny", "hel", "halv", "sam", "o", "mot", "fram"];
@@ -476,7 +469,7 @@ const SUFFIX_STRESSED: &[&str] = &[
     "I", "Ier", "Iet", "In", "Inen", "Iner", "Inerna", "It", "Iten", "Iter", "Iv", "Ivt", "Iva", "Ivet", "Age", "Aget",
     "Al", "Alt", "Ala", "Alen", "Aler", "Alerna", "Är", "Ärt", "Ära", "Ären", "Ess", "Essen", "Esser", "Ett", "Etten",
     "Etter", "É", "Én", "Éer", "Itt", "Att", "Atten", "Atter", "Ea", "Ean", "Inas", "Ut", "Uten", "Uter", "Og", "Ogen", "Oger", "Os", "Osen", "Oser",
-    "Om", "Omen", "Omer", "Ör", "Ös",
+    "Om", "Omen", "Omer",
 ];
 /// Loan suffixes with three or more syllables in the word: -On (telefon) but not -son names.
 const SUFFIX_STRESSED_LONG: &[&str] = &["On", "Onen", "Oner", "Onerna", "Ong", "Ongen", "Onger", "Ina", "stAn"];
@@ -489,12 +482,12 @@ const TAILS: &[&str] = &[
     "heterna", "heten", "heter", "hets", "het", "domen", "dom", "skapen", "skaper", "skapet", "skap", "leken", "lek",
     "bara", "bart", "bar", "lösa", "löst", "lös", "fulla", "fullt", "full", "samma", "samt", "sam", "vis", "mässig",
     "mässiga", "mässigt", "dagen", "dagar", "dag", "tiden", "tider", "tid", "huset", "hus", "landet", "land",
-    "staden", "stad", "platsen", "plats", "mannen", "man", "boken", "bok", "sättet", "sätt", "gången", "gång",
+    "staden", "platsen", "plats", "mannen", "man", "boken", "bok", "sättet", "sätt", "gången", "gång",
     "verket", "verk", "bordet", "bord", "rummet", "rum", "vägen", "väg", "livet", "liv", "delen", "del", "sidan",
     "sida", "skolan", "skola", "maten", "mat", "marken", "mark", "formen", "form", "kraft", "makt", "rätt",
-    "sjön", "sjö", "fisk", "båt", "ljus", "mål", "tal", "lag", "ledare", "vatten", "stund", "fall", "spel", "kort",
-    "namn", "folk", "barn", "gård", "hem", "lös", "klass", "nummer", "bild", "film", "spelare", "hund", "tåg",
-    "boll", "lek", "fält", "skog", "träd", "vård", "hjälp", "kaka", "mjölk", "bröd", "varor", "vara",
+    "fisk", "båt", "ljus", "mål", "tal", "lag", "ledare", "vatten", "stund", "fall", "spel", "kort",
+    "namn", "folk", "barn", "gård", "hem", "klass", "nummer", "bild", "film", "spelare", "hund", "tåg",
+    "boll", "fält", "skog", "träd", "vård", "hjälp", "kaka", "mjölk", "bröd", "varor", "vara",
 ];
 
 /// Words ending in a single n with a short vowel.
@@ -1213,12 +1206,8 @@ fn spell(c: &[char]) -> String {
 }
 
 /// Phonemize one lower-case word (no sentence context).
-/// Retroflex assimilation (supradentals): /r/ merges with a following dental
-/// stop or nasal into one retroflex consonant, `rt rd rn` -> `ʈ ɖ ɳ`, within
-/// words and across compound joints (karta `kˈɑːʈa`, nord `nˈuːɖ`, barn
-/// `bˈɑːɳ`), as `rs` -> `ʂ` already is. `rl` is left alone: it "does not
-/// uniformly cause retroflexion" (Wikipedia, Swedish phonology, Retroflex
-/// consonants).
+/// Retroflex assimilation (supradentals): /r/ merges with a following dental stop or nasal into one retroflex consonant, `rt rd rn` -> `ʈ ɖ ɳ`, within words and
+/// across compound joints (karta `kˈɑːʈa`, nord `nˈuːɖ`, barn `bˈɑːɳ`), as `rs` -> `ʂ` already is. `rl` is left alone: it "does not uniformly cause retroflexion".
 fn retroflex(ph: String) -> String {
     if !ph.contains('r') {
         return ph;
@@ -1267,7 +1256,6 @@ fn spread_retroflex(ph: String) -> String {
 }
 
 pub fn word(w: &str) -> String {
-    // NST has a long u in fokusera, which has no stress on it
     let p = sj(&long_u(&spread_retroflex(retroflex(word_plain(w))).replace("fuːkʉsˈeː", "fʊkʉsˈeː")));
     // transkriberats as transkriberat
     match w.strip_suffix('s').filter(|b| b.ends_with("erat") && !p.contains("ˈeːrat")).map(word).filter(|b| b.ends_with("ˈeːrat")) {
@@ -1284,17 +1272,15 @@ pub(crate) fn sj(p: &str) -> String {
     c.iter().enumerate().map(|(i, x)| if *x == 'ʃ' && !(i > 0 && c[i - 1] == 't') && onset(i + 1) { "sx".into() } else { x.to_string() }).collect()
 }
 
-/// Swedish `u` is always long (`ʉː`; the short one is `ɵ`), and every other long vowel carries `ː`: espeak's bare `ʉ`
-/// (hus `hˈʉs`) hid the length the other vowels show (WikiPron hus /hʉːs/, ful /fʉːl/).
+/// Swedish `u` is always long (`ʉː`; the short one is `ɵ`), and every other long vowel carries `ː`: espeak's bare `ʉ` (hus `hˈʉs`) hid the length the other vowels
+/// show.
 ///
-/// Before a consonant cluster the vowel is short (`ɵ`), as the module header says for every stressed vowel: kunskap
-/// `kˈɵnskɑːp`, not `kˈʉːnskɑːp`. The table entries and the lexicon inherit espeak's bare `ʉ` for both lengths, so the
-/// length is decided here from the cluster that follows. Left long: a cluster that starts with `r` (ur-, sorl) or `t`
-/// (the particle prefix ut-: utredning, utsikt), a stop + l/r onset (rubrik, publik), -sn- (frusna, tjusning), hus-,
-/// `ʉ` right after the sj / dj / lj / hj onsets (sjukdom, djupt: WikiPron has the long vowel), and a two-consonant run that ends at the next compound part (`ˌ`: hus-djur; kunskap has three).
+/// Before a consonant cluster the vowel is short (`ɵ`), as the module header says for every stressed vowel: kunskap `kˈɵnskɑːp`, not `kˈʉːnskɑːp`. The table
+/// entries and the lexicon inherit espeak's bare `ʉ` for both lengths, so the length is decided here from the cluster that follows. Left long: a cluster that
+/// starts with `r` (ur-, sorl) or `t` (the particle prefix ut-: utredning, utsikt), a stop + l/r onset (rubrik, publik), -sn- (frusna, tjusning), hus-, `ʉ` right
+/// after the sj / dj / lj / hj onsets (sjukdom, djupt), and a two-consonant run that ends at the next compound part (`ˌ`: hus-djur; kunskap has three).
 ///
-/// A syllable without stress has a short vowel (Garlén, in sv.wikipedia.org "Svenska"), so before the main stress it is `ɵ`:
-/// kusin `kɵsˈiːn`, neutral. Not nu-mera, ut-över, compounds.
+/// A syllable without stress has a short vowel (Garlén), so before the main stress it is `ɵ`: kusin `kɵsˈiːn`, neutral. Not nu-mera, ut-över, compounds.
 fn long_u(p: &str) -> String {
     let c: Vec<char> = crate::chars::vec(&p);
     let mut out = String::with_capacity(p.len() + 4);
@@ -1419,7 +1405,6 @@ fn word_plain(w: &str) -> String {
             return p;
         }
     }
-    // any other word: on held-out words of the list the model is right more often than the endings and compounds below
     if let Some(p) = model().filter(|_| c.len() > 1).and_then(|m| m.read(&lw)) {
         return p;
     }
@@ -1446,7 +1431,6 @@ const INFLECT: &[(&str, &str)] = &[
     ("na", "na"), ("ns", "ns"), ("de", "də"), ("s", "s"), ("n", "n"), ("t", "t"), ("a", "a"), ("e", "ə"),
 ];
 
-/// Built-in table (later entries override earlier ones), then the data-pack lexicon, then the NST lexicon.
 fn lex_get(w: &str) -> Option<String> {
     static MAP: OnceLock<std::collections::HashMap<&'static str, &'static str>> = OnceLock::new();
     // later entries override earlier ones, as the linear scan from the end did
@@ -1728,6 +1712,7 @@ mod tests {
             ("och", "ɔk"),
             ("är", "ɛːr"),
             ("de", "dɔm"),
+            ("dom", "dɔm"),
             ("mig", "mɛj"),
             ("sverige", "svˈɛrjə"),
             ("göteborg", "jœtɛbˈɔrj"),
@@ -1747,9 +1732,7 @@ mod tests {
         assert_eq!(word("trettiofem"), "trˈɛtɪʊfˌɛm");
     }
 
-    /// Retroflex assimilation: /r/ + /t d n/ -> [ʈ ɖ ɳ]; karta [kɑːʈa], nord [nuːɖ] and
-    /// Vänern [vɛːnɛɳ] are the examples of Wikipedia, "Swedish phonology", Retroflex
-    /// consonants. /rl/ "does not uniformly cause retroflexion" (same section) and stays.
+    /// Retroflex assimilation: /r/ + /t d n/ -> [ʈ ɖ ɳ]. /rl/ "does not uniformly cause retroflexion" and stays.
     #[test]
     fn retroflexes() {
         for (w, p) in [
@@ -1784,9 +1767,8 @@ mod tests {
         assert!(word("arbetsdag").contains("sd"));
     }
 
-    /// Root stress in strong-verb supines in -it and in definite neuters in -(t)et
-    /// (Wikipedia, "Swedish grammar": supine -it, definite suffix -et; both are unstressed
-    /// endings). The loan suffixes -it and -itet keep their final stress.
+    /// Root stress in strong-verb supines in -it and in definite neuters in -(t)et (supine -it, definite suffix -et; both are unstressed endings). The loan suffixes
+    /// -it and -itet keep their final stress.
     #[test]
     fn unstressed_endings_it_et() {
         for (w, p) in [

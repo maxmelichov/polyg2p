@@ -1,11 +1,8 @@
-// Seychelles Creole (Kreol Seselwa) in the official spelling promoted by the Lenstiti Kreol.
-// Sources: APiCS Online, survey 56, "Seychelles Creole" (S. Michaelis, M. Rosalie: sound tables with spellings, vowel length, stress);
-// French Wikipedia "Créole seychellois" (letter table); Wikivoyage "Seychellois Creole phrasebook".
-// an en on are ã ɛ̃ ɔ̃ before a consonant or at the end, also when a second nasal follows (fanm fãm, nennen nɛ̃nɛ̃). r is ɣ before a vowel or a glide;
-// elsewhere it lengthens the vowel (tar taː, per pɛː, mor mɔː, four fuː); iy is iː. j is z, ch ʃ, ny ɲ (a nasal j in APiCS), ng at the end ŋ.
-// Stress is on the last syllable (APiCS).
-// poursan: verbatim reports of the National Assembly of Seychelles. No [num]: the open sources have only 1 to 10, 20, 50, 100, 200, 500.
-// Digits are read in French; this is our choice, no source for the language says so.
+// Seychelles Creole (Kreol Seselwa) in the official spelling promoted by the Lenstiti Kreol. r is ɣ before a vowel or a glide; elsewhere it lengthens the vowel
+// (tar taː, per pɛː, mor mɔː, four fuː); iy is iː. j is z, ch ʃ, ny ɲ (a nasal j in APiCS), ng at the end ŋ.
+// Stress is on the last syllable (APiCS). poursan: verbatim reports of the National Assembly of Seychelles. No [num]: the open sources have only 1 to 10, 20, 50,
+// 100, 200, 500.
+// Digits are read in French; this is our choice.
 name = Seychelles Creole
 alias = crs-sc seselwa
 script = Latn

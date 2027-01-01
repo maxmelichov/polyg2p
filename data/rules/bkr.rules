@@ -1,9 +1,6 @@
 // Bakumpai (Barito, southern Borneo), the Indonesian-like spelling of the dictionary of the language office.
-// Sources: Pusat Pembinaan dan Pengembangan Bahasa, "Kamus Bakumpai-Indonesia" (1985), introduction: every letter with its phoneme and a word (four
-// vowels a i u e; ng, ny, c, j; diphthongs ai au eu ei ui). Number words: J. Meyers in E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Bakumpai", in this spelling (ije due telu epat lime uju and hanya also in the dictionary).
 // e is e, o stands in borrowed words. The dictionary says nothing of stress and none is written.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Bakumpai
 alias = bekumpai bkr-id
 script = Latn

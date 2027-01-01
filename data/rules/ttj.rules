@@ -1,11 +1,9 @@
 // Tooro (Rutooro, Uganda), standard orthography, shared with Nyoro.
-// Source: Wikipedia "Tooro language" (phonology).
-// The high tone of a word said alone falls on the penult and is written ˈ. It lengthens the vowel before a nasal + consonant
-// (omugˈoːŋɡo), but not after a consonant + glide (omwˈenda), and the first vowel of a two-syllable word that begins with it.
+// The high tone of a word said alone falls on the penult and is written ˈ. It lengthens the vowel before a nasal + consonant (omugˈoːŋɡo), but not after a
+// consonant + glide (omwˈenda), and the first vowel of a two-syllable word that begins with it.
 name = Tooro
 alias = rutooro ttj-ug
 script = Latn
-gold = wikt_ttj
 decimal = akatonyezi
 minus = ihaho
 thousands = ,
@@ -81,8 +79,7 @@ penult
 ˈ{V} > ˈ{W} / #_{P}{V}# | #_{P}(w|j){V}# | {P}(w|j)_{P}{V}#
 
 [num]
-// Sources: English Wiktionary, Tooro entries and number list (1 to 100,000, a million); R. Nzogi in E. Chan, "Numeral Systems of the World's Languages", "Tooro" (1 to 2000). Zero is the
-// English word. No source has a word for two million and more: read digit by digit.
+// Zero is the English word. No source has a word for two million and more: read digit by digit.
 %spellout
 0: zero
 1: emu

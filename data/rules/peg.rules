@@ -1,7 +1,6 @@
 // Pengo (Nabarangpur and Kalahandi, Odisha), in the Odia script of its printed books.
-// Source: Wikipedia "Pengo language" (table of sounds after Burrow and Bhattacharya 1970): a e i o u, short and long, z beside the stop ɟ, ʋ, ɽ, no aspirates.
-// The books write five vowels, ଅ ଆ ଇ ଉ ଏ; the letter ଅ is o, the one left, as in the books of its neighbour
-// Kuvi and in Mundari (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ). ଜ଼ is z. A consonant without a vowel has the sign ୍. Length is not written. No source for the stress.
+// The books write five vowels, ଅ ଆ ଇ ଉ ଏ; the letter ଅ is o, the one left of its neighbour Kuvi and in Mundari (ମାମୁଅଲାଃ mamuolaḥ). ଜ଼ is z. A consonant without
+// a vowel has the sign ୍. Length is not written. No source for the stress.
 name = Pengo
 script = Orya
 status = unmeasured
@@ -71,8 +70,7 @@ X > 0
 none
 
 [num]
-// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Pengo" (after Burrow and Bhattacharya 1970): the Odia numbers in use, by twenties; ro and ri are the
-// Pengo words for one and two, said alone or before a noun, ek and dui stand in the larger numbers
+// the Odia numbers in use, by twenties; ro and ri are the Pengo words for one and two, said alone or before a noun, ek and dui stand in the larger numbers
 %main
 // zero is the Odia word
 0: ଶୂନ

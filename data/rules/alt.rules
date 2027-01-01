@@ -1,11 +1,8 @@
-// Southern Altai (literary, Altai-kizhi), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Southern_Altai_language (phoneme tables, letters).
-// The spelling does not show: к г are uvular q and the fricative ɣ in back-vowel words; doubled vowels are long.
-// ј is the palatal stop, written dʲ here as in the Wiktionary transcriptions (ɟ in the table). Stress: last syllable.
+// Southern Altai (literary, Altai-kizhi), Cyrillic.
+// The spelling does not show: к г are uvular q and the fricative ɣ in back-vowel words; doubled vowels are long. Stress: last syllable.
 name = Southern Altai
 alias = altai altay gorno-altai alt-ru
 script = Cyrl
-gold = wikt_alt
 status = indicative
 minus = минус
 

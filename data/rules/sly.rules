@@ -1,13 +1,9 @@
 // Selayarese (basa Silajara; Selayar, South Sulawesi).
-// Sources: Wikipedia "Selayar language" (after Mithun and Basri: sounds; words in the spelling, aʼlumpaʼ, isseʼ, mangang); E. Chan, "Numeral Systems of the
-// World's Languages" (Numeralbank copy, Hasan Basri, 1997; number words).
-// ʼ is ʔ, ng ŋ, ny ɲ, j the palatal stop ɟ, r ɹ. A nasal before b d j g belongs to one prenasalized stop, written here as two signs. A double consonant
-// is long. Vowels after a nasal are nasal until a consonant other than ʔ
-// (Mithun and Basri: lamẽãĩʔĩ); it also runs on into the next word, which is not done here.
-// Stress: C. and B. Grimes, "Languages of South Sulawesi" (Pacific Linguistics D-78, 1987): the penult, and in some words the syllable before it. Their examples (silajara,
-// lambere, biirasa, bongolo) all have r, s or l between two like vowels at the end: the last vowel is the one these languages add after a root in r, s, l (E. Broselow,
-// "Stress, epenthesis, and segment transformation in Selayarese loans", 1999). A stressed vowel in an open syllable is long.
-// 0, 300 to 999, 1,300 to 1,999 and the numbers above 2,299 are read in Indonesian; this is our choice, no source for the language says so.
+// ʼ is ʔ, ng ŋ, ny ɲ, j the palatal stop ɟ, r ɹ. A nasal before b d j g belongs to one prenasalized stop, written here as two signs. A double consonant is long.
+// Vowels after a nasal are nasal until a consonant other than ʔ (lamẽãĩʔĩ); it also runs on into the next word, which is not done here.
+// Stress: the penult, and in some words the syllable before it. Their examples (silajara, lambere, biirasa, bongolo) all have r, s or l between two like vowels
+// at the end: the last vowel is the one these languages add after a root in r, s, l. A stressed vowel in an open syllable is long.
+// 0, 300 to 999, 1,300 to 1,999 and the numbers above 2,299 are read in Indonesian; this is our choice.
 name = Selayarese
 alias = selayar silajara sly-id
 script = Latn
@@ -85,7 +81,7 @@ penult
 {O} >> {N} / [mnɲŋ]_ | (mː|nː|ɲː|ŋː)_ | {N}ʔ?_
 
 [num]
-// Chan has the hundreds and thousands up to 200 and 2000 only; those of 300 to 999, 1300 to 1999 and 2300 on have none here. No word for zero.
+// No word for zero.
 1: seʼre
 2: rua
 3: tallu

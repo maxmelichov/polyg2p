@@ -1,10 +1,8 @@
 // Kituba, Kikongo ya leta (Democratic Republic of the Congo).
-// Sources: Wikipedia "Kituba language" (phonology); French Wikipedia "Kituba" (alphabet, examples in IPA: nionso [ɲonso], nkento [ŋkento]).
 // The nasal of mp nt nk ns is kept (some speakers drop it); s z before i stay s z. Not in the spelling: tone, vowel length; accents (vé, ké) are left out.
-// Numbers: "Kikongo. Livre du formateur" (Peace Corps, 1986, ERIC ED294442): 1 to 20, makumi zole, makumi tatu;
-// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kikongo (Koongo)" (S. Lukusa): the same series up to mafunda zole 2000.
+// Numbers: "Kikongo. Livre du formateur": 1 to 20, makumi zole, makumi tatu; the same series up to mafunda zole 2000.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Kituba
 alias = ktu-cd kikongo-ya-leta
 script = Latn

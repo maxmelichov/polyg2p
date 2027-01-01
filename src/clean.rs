@@ -781,8 +781,6 @@ pub fn around_tags(text: &str, f: impl Fn(&str) -> Option<String>) -> Option<Str
     Some(out)
 }
 
-/// Is the text in brackets a tag that passes through (`[laughs]`, `[clears throat]`, `[S1]`, `[speaker 2]`, `[pause 0.5]`)? Other words in
-/// brackets are words of the text: `[the king]`, `[Smith 2020]`, `[citation needed]`.
 pub fn is_tag(inner: &str) -> bool {
     /// sounds and actions, at the beginning or the end of a tag of up to three words
     const ACTS: &[&str] = &[

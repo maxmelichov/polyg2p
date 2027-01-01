@@ -1,15 +1,10 @@
-// Maltese (standard). Letter values written from general knowledge, no source opened; checked against the dev part of
-// mlt_latn_broad. Number words: CLDR rbnf (Unicode licence).
-// Numbers before a noun (mitt, tmien, ħdax-il; plural after 2 to 10 and 102 to 110, singular after 11 and more): R. Fabri,
-// "The syntax of numerals in Maltese" (1994), table 3, and "Grammatical agreement in Maltese", ex. 8.
-// għ and h are silent: they lengthen the vowel next to them, make a glide between vowels, and are ħ at the end of a word;
-// the pharyngeal colour of the vowels (older speech) is not written. Obstruents agree in voice and are voiceless at the end.
-// Not in the spelling: vowel length and stress (from the word shape: final iC uC are long, open penults of a i o u are long),
-// z = t͡s or d͡z (d͡z in -izza-).
+// Maltese (standard). Letter values written from general knowledge, no source opened. 8. għ and h are silent: they lengthen the vowel next to them, make a glide
+// between vowels, and are ħ at the end of a word; the pharyngeal colour of the vowels (older speech) is not written. Obstruents agree in voice and are voiceless
+// at the end.
+// Not in the spelling: vowel length and stress (from the word shape: final iC uC are long, open penults of a i o u are long), z = t͡s or d͡z (d͡z in -izza-).
 name = Maltese
 alias = mlt mt-mt
 script = Latn
-gold = mlt_latn_broad
 decimal = punt
 minus = minus
 thousands = ,
@@ -98,8 +93,7 @@ iʼ > ɪ
 uʼ > u
 
 [post]
-// għi, għu: ɛj, ɔw; the ending -għu aw (jistgħu jɪstaw; aw or ow in Wikipedia "Maltese language", Phonology)
-// (W: the w of that ending, which has no stress: jistgħu jˈɪstaw, Wiktionary)
+// għi, għu: ɛj, ɔw; the ending -għu aw (jistgħu jɪstaw) (W: the w of that ending, which has no stress)
 ʕu > aW / {V}{C}*_#
 ʕu > aw / {V}{C}*_ʃ#
 ɛʕɪ > ɛː

@@ -1,19 +1,12 @@
-// Gamo (Gamo Zone, Ethiopia) in the Latin orthography.
-// Source: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
-// (Woldemariam 2014, the Latin orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter, table 1 the consonants of
-// each language), read 2026-12-23. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the
-// apostrophe) ʔ; two vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
-// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read
-// as well. The tone accent is not in the spelling and not shown; no stress is marked.
-// dz is d͡z, a sound of Gamo alone in the group; the orthography first left it out, and the source writes it dz.
-// Texts in the Ethiopic script (the churches use it) are read too: https://ru.wikipedia.org/wiki/Гамо-гофа-дауро has the table of the letters, u i a e - o, the sixth
-// order without a vowel. Its rows tth ddh dz have no sound there; they are the th (t͡s), dh (ɗ) and dz of the Latin orthography: the proposal that brought them into
-// Unicode (https://www.unicode.org/wg2/docs/n3572.pdf) calls DDH "the dh series". ጸ is read like ፀ, the row sʼ of the table. This script shows neither long vowels nor
-// long consonants, and the letters of the first order do not stand in Gamo.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gamo-Ethiopia.htm (first list, 1 to 2000, in IPA; 60 has the vowel
-// of 6). miiloone "million" is named there. No word for zero was found. -nne "and" behind xeeta, shiʼa
-// and miiloone is by analogy with the tens and with Wolaytta.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// Gamo (Gamo Zone, Ethiopia) in the Latin orthography. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the apostrophe) ʔ; two
+// vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
+// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read as
+// well. The tone accent is not in the spelling and not shown; no stress is marked.
+// dz is d͡z, a sound of Gamo alone in the group; the orthography first left it out, and the source writes it dz. Its rows tth ddh dz have no sound there; they
+// are the th (t͡s), dh (ɗ) and dz of the Latin orthography: the proposal that brought them into Unicode calls DDH "the dh series". ጸ is read like ፀ, the row sʼ
+// of the table. This script shows neither long vowels nor long consonants, and the letters of the first order do not stand in Gamo. No word for zero was found.
+// -nne "and" behind xeeta, shiʼa and miiloone is by analogy with the tens and with Wolaytta.
+// 0 is read in Amharic; this is our choice.
 name = Gamo
 alias = gemu
 script = Latn

@@ -1,12 +1,10 @@
-// Tundra Nenets, standard Cyrillic spelling, Central/Eastern reading (initial ŋ kept). Every consonant is soft before
-// е ё и ю я ь. а stands for the full [ʌ] and the reduced [ə], и у for short and long: the spelling does not separate them,
-// the short full vowel is written. The final voiceless schwa of consonant-final words (пад°) is left out.
-// The single ʼ is a glottal stop before a pause only: before a following word with an obstruent it is [ŋ] (не’ хан nʲeŋ kʌn), before a sonorant
-// silent; the double ʼʼ ˮ is always [ʔ] (Salminen 1997, Burkova 2022, in ru.wikipedia.org "Ненецкий язык").
-// Sources: Wikipedia "Tundra Nenets language" (after Salminen 1997, Nikolaeva 2014), Chan, Numeral Systems.
+// Tundra Nenets, standard Cyrillic spelling, Central/Eastern reading (initial ŋ kept). Every consonant is soft before е ё и ю я ь. а stands for the full [ʌ] and
+// the reduced [ə], и у for short and long: the spelling does not separate them, the short full vowel is written. The final voiceless schwa of consonant-final
+// words (пад°) is left out.
+// The single ʼ is a glottal stop before a pause only: before a following word with an obstruent it is [ŋ] (не’ хан nʲeŋ kʌn), before a sonorant silent; the
+// double ʼʼ ˮ is always [ʔ].
 name = Tundra Nenets
 script = Cyrl
-gold = yrk_cyrl_narrow
 decimal = запятой
 minus = минус
 apostrophe = ʼ

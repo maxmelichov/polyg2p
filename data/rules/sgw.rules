@@ -1,10 +1,10 @@
-// Sebat Bet Gurage (Chaha, Ezha, Gumer, Muher, Inor …; Ethiopia), the Ethiopic script with the letters of 2019 (𞟠 ቐ ኸ ጘ and labial m b f p) and the older ones (ⷐ ⷀ ⷈ ⷘ).
-// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Gouragué_sebat_bet, "Écriture": a table of all syllable letters with their sounds for ə u i a e ɨ o and the labial ones, and the letters replaced in 2019: ሐ for ኸ (h), 𞟠 for ⷐ (xʲ), ቐ for ⷀ (kʼʲ),
-// ኸ for ⷈ (kʲ), ጘ for ⷘ (ɡʲ).
-// ኸ is kʲ as in the new spelling; in older text it was h, which cannot be told apart here. The sixth order is ɨ or no vowel; where it has none is our own rule: at the end of a word and between VC and CV. st at the end stays together (number list).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chaha.htm (S. Rose), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// Sebat Bet Gurage (Chaha, Ezha, Gumer, Muher, Inor …; Ethiopia), the Ethiopic script with the letters of 2019 (𞟠 ቐ ኸ ጘ and labial m b f p) and the older ones (ⷐ
+// ⷀ ⷈ ⷘ).
+// ኸ is kʲ as in the new spelling; in older text it was h, which cannot be told apart here. The sixth order is ɨ or no vowel; where it has none is our own rule:
+// at the end of a word and between VC and CV. st at the end stays together (number list).
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
 // No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Sebat Bet Gurage
 alias = gurage chaha sebatbeit
 script = Ethi

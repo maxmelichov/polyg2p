@@ -1,10 +1,7 @@
 // Yalunka (Jalonke; Guinea, Sierra Leone, Mali, Senegal), the national alphabet of Guinea.
-// Sources: Wikipedia "Yalunka language" (sounds, after Pruett, and sentences in the spelling); French Wikipedia "Alphabet national guinéen" (the alphabet of 1989 for the languages of
-// Guinea: value of each letter, doubled vowels long, ɓ ɗ, ɲ or ny, x).
 // c, not a sound of the language, is t͡ʃ. r is ɾ. n at the end of a word is a nasal consonant (one list has ŋ there): read n; before k g x it is ŋ. h is h.
 // Tone: the dialects of Guinea have little or none left, those of Sierra Leone high and low; the spelling does not write it, an accent is left out.
-// Numbers: F. Lüpke in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yalunka (Jalonke)", in the forms of the texts (firin, suulun, solofere, solomasɛxɛ, fu nun).
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Yalunka
 alias = yalunka jalonke dialonke dyalonke
 script = Latn

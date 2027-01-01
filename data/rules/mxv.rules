@@ -1,11 +1,9 @@
-// Metlatónoc Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard. x = [ʃ] (also sh); j, the standard's letter for the
-// varieties with a back fricative in the same words (xito, jito), is [h] as in the number list; ch ty = [t͡ʃ], y = [j], ñ = [ɲ], v = [β], ' = the glottal stop, an at the end of a word = [ã].
+// Metlatónoc Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard. x = [ʃ] (also sh); j, the standard's letter for the varieties with a back
+// fricative in the same words (xito, jito), is [h] as in the number list; ch ty = [t͡ʃ], y = [j], ñ = [ɲ], v = [β], ' = the glottal stop, an at the end of a word
+// = [ã].
 // Tones: high á ˥, low à (or a line below) ˩; a vowel without a mark (mid, or a text without tone marks) gets no tone letter.
-// Sources: INALI, "Norma de escritura del Tu'un Savi" (2022: letters with sounds, tones); G. Hillman (SIL) and M. and V. Eberle-Cruz (SIL), number
-// words of Metlatónoc and Santa Lucía Monteverde (Numeralbank copy of E. Chan, "Numeral Systems of the World's Languages": [h], β, nasal
-// vowels, tones, numbers); Wikipedia "Silacayoapan Mixtec" (sounds of the group).
-// The number words have [h] in the list and are spelled with j here (ùjì ten). Numbers count by twenties; hundred and thousand are Spanish loans. A vowel after m n ñ is nasal, with a like vowel
-// beside it or across ʔ: the norm (3.1.2.2.1) says so and does not write it; the number list leaves it out too.
+// The number words have [h] in the list and are spelled with j here (ùjì ten). Numbers count by twenties; hundred and thousand are Spanish loans. A vowel after m
+// n ñ is nasal, with a like vowel beside it or across ʔ: the norm (3.1.2.2.1) says so and does not write it; the number list leaves it out too.
 // There is no word for zero in the sources: the Spanish one is read.
 name = Metlatónoc Mixtec
 alias = metlatonoc-mixtec mxv-mx

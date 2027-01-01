@@ -1,10 +1,8 @@
 // Igala (Nigeria), alphabet of 32 letters with tone marks; ng nm nw of the 1984 spelling are read as ñ ñm ñw.
-// Sources: Wikipedia "Igala language" (consonants, vowels, alphabet, tones), French Wikipedia "Igala (langue)" (1931 and 1984 alphabets).
-// Tone letters follow the vowel: ˥ high (also the extra high dot above), ˧ no mark or macron, ˩ low. Text typed without marks is read
-// with mid tones: nothing is guessed. Aspiration of p t k and palatalisation before i (Omachonu 2001) are not written.
-// Numbers: the vigesimal system described in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Igala", with the
-// spelling of the Wiktionary number module: 20 ógwú, 50 óje, 200 ọ̀gwọ́kọ́, 400 úlú, 800 íchámû, 1000 = 800 + 200; 30 ọ́gwẹ́gwá; nyú adds, mọ́ multiplies.
-// An added 1 to 19 is a unit and takes òké mọ́ (nyú òké mọ́ ...), a higher one follows nyú alone (Chan: 1001, 1002, 1010, 1019; twenty and fifty are not such units).
+// Tone letters follow the vowel: ˥ high (also the extra high dot above), ˧ no mark or macron, ˩ low. Text typed without marks is read with mid tones: nothing is
+// guessed. Aspiration of p t k and palatalisation before i are not written.
+// Numbers: 20 ógwú, 50 óje, 200 ọ̀gwọ́kọ́, 400 úlú, 800 íchámû, 1000 = 800 + 200; 30 ọ́gwẹ́gwá; nyú adds, mọ́ multiplies.
+// An added 1 to 19 is a unit and takes òké mọ́ (nyú òké mọ́ ...), a higher one follows nyú alone (1001, 1002, 1010, 1019; twenty and fifty are not such units).
 name = Igala
 alias = igl-ng
 script = Latn

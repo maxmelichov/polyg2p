@@ -6,9 +6,9 @@
 //!
 //! * the hooked letters `ɓ ɗ ƙ ƴ` -> `ɓ ɗ kʼ ʔj`; the plain-keyboard spellings `b' d' k'` and `'b 'd 'k 'y`
 //!   read the same; any other apostrophe is a glottal stop `ʔ` (`na'ibi`);
-//! * `c j sh ts` -> `tʃ dʒ ʃ tsʼ` (the ejective affricate, as WikiPron has it); `r` -> `ɽ` (retroflex flap),
+//! * `c j sh ts` -> `tʃ dʒ ʃ tsʼ` (the ejective affricate); `r` -> `ɽ` (retroflex flap),
 //!   `r̃` (r + combining tilde) -> `r` (trill); `y` -> `j`; `kw gw ƙw` -> `kʷ ɡʷ kʼʷ`, `ky gy ƙy` ->
-//!   `kʲ ɡʲ kʲʼ` (palatalised velars, distinct from `c j`: Wikipedia "Hausa language"; only Gaananci, in Ghana, merges them);
+//!   `kʲ ɡʲ kʲʼ` (palatalised velars, distinct from `c j`; only Gaananci, in Ghana, merges them);
 //! * names in English spelling: `ck` is one `k`, a `y` after a consonant with no vowel after it is `i` (`Kentucky`, `Egypt`),
 //!   also after `k g ƙ`: the palatalised velars are onsets, always before a vowel;
 //! * `ai`, `au` are written as the two vowels; a word that starts with a vowel starts with `ʔ`
@@ -16,13 +16,13 @@
 //! * no stress marks: Hausa has tone, not stress;
 //! * `f` is the bilabial `ɸ` (`fy` `ɸʲ`); `n` is `ŋ` before a velar and at the end of a word, `ɲ` before `y`; a final `n` takes the
 //!   place of the next word (`gidan Bala` `ɡidam bala`, `ƙanen Gambo` `kʼaneŋ ɡambo`); the last vowel of a question is long
-//!   (`Bala ya gudu?` `ɡuduː`). Source: HAU 112, "Ilimin Kimiyyar Harshe II (Tsarin Sautin Hausa)", National Open University of
+//!   (`Bala ya gudu?` `ɡuduː`).
 //!   Nigeria, a phonology course written in Hausa (table of consonants, "Zaman surukuta", "Naso", "Tsawaita wasali").
 
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
-// (Unicode CLDR, annotations ha: "." is ɗigo; waƙafi is the comma)
+// ("." is ɗigo; waƙafi is the comma)
 pub const DECIMAL: &str = "ɗigo";
 pub const LETTERS: Option<&[&str; 26]> = Some(&[
     "ei", "bi", "si", "di", "i", "ɛf", "ʤi", "ɛʧ", "ai", "ʤei", "kei", "ɛl", "ɛm", "ɛn", "o", "pi", "kju", "a", "ɛs", "ti", "ju", "vi", "dabuliju", "ɛks", "wai", "zɛd",

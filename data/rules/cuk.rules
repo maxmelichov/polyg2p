@@ -1,11 +1,9 @@
-// San Blas Guna (Kuna, Dulegaya; Panama, Colombia) in the alphabet of 2010 (a b d e g i l m n o r s u w y) and in the texts with p t k ch: b d g = [b d ɡ] between vowels, beside m n
-// l r w y and at the start of a word, voiceless elsewhere; bb dd gg = long voiceless stops, ss and ds = [t͡ʃ], gw = [ɡʷ], ll mm nn long.
+// San Blas Guna (Kuna, Dulegaya; Panama, Colombia) in the alphabet of 2010 (a b d e g i l m n o r s u w y) and in the texts with p t k ch: b d g = [b d ɡ]
+// between vowels, beside m n l r w y and at the start of a word, voiceless elsewhere; bb dd gg = long voiceless stops, ss and ds = [t͡ʃ], gw = [ɡʷ], ll mm nn
+// long.
 // g before another consonant is [j]; s after n is [ʃ]; m and n take the place of the next consonant; r = [r].
 // The spelling hides: voice of b d g, and the length of a stressed vowel in an open syllable, both shown here. Stress on the last syllable but one.
-// Sources: es.wikipedia "Idioma guna" (sounds and letters, allophones, long vowels, stress, the reform of 2010); Wikipedia "Guna language" (the same, [j] for all k
-// before a consonant).
-// Numbers by twenties, to 200, 1000 and 2000: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "San Blas Kuna" (K. Forster), in its spelling with k and t; things that
-// are counted take a prefix (gwa- round, war- long), which is left out. All others in Spanish. Zero is Spanish.
+// Things that are counted take a prefix (gwa- round, war- long), which is left out. All others in Spanish. Zero is Spanish.
 name = San Blas Guna
 alias = guna dulegaya kuna-san-blas
 script = Latn

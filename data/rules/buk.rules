@@ -1,7 +1,6 @@
 // Bukawa (Huon Gulf, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: W. Eckermann, "A descriptive grammar of the Bukawa language of the Morobe Province of Papua New Guinea" (Pacific Linguistics 585, 2007, chapter 2: table of letters and sounds, allophones, tone,
-// stress; 3.6.1: numbers); Wikipedia "Bukawa language".
-// c is ʔ, ê ô are ɪ ʊ, ö ø, lh wh yh the voiceless l w j. p t k are aspirated, p not at the end of a word nor after a nasal. o is ɔ, and o at the end of a word. b d g k m p before w are rounded.
+// c is ʔ, ê ô are ɪ ʊ, ö ø, lh wh yh the voiceless l w j. p t k are aspirated, p not at the end of a word nor after a nasal. o is ɔ, and o at the end of a word.
+// b d g k m p before w are rounded.
 // Tone, high and low, is written only to tell a few words apart: ´ high, ` low.
 // Stress: last syllable; the ending -ŋga leaves it in place.
 name = Bukawa

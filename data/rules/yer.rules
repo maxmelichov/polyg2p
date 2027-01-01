@@ -1,13 +1,10 @@
-// Tarok (Plateau State, Nigeria), present orthography.
-// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), page 239, "Tarok (Yergum)": every phoneme with its letter, 34 letters
-// (https://archive.org/details/rosettaproject_yer_ortho-1); Wikipedia "Tarok language" (the same alphabet with a table of the seven vowels).
-// a̱ is ə and ə is ɨ; e is ɛ and o is ɔ (Wikipedia; Hartell writes /e/ for the first). gh ɣ, ny ɲ, sh ʃ, zh ʒ, c t͡ʃ, ŋ ŋ. The texts of today write ng for the ŋ
-// of the 1993 alphabet (ipang, stone, for ipaŋ), and ngg for ŋɡ.
-// Hidden: tone. There are three levels, "it is usually not necessary to mark the tone", only high is written in certain cases. A written mark is read:
-// á ˥, à ˩, â falling; a vowel without a mark gets no sign, nothing is guessed. No source speaks of a word stress.
-// A nasal before kp gb is ŋm (Wikipedia).
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tarok"; the links pa̱, ama̱n pa̱ and ká̱ as Tarok texts write them.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Tarok (Plateau State, Nigeria), present orthography. gh ɣ, ny ɲ, sh ʃ, zh ʒ, c t͡ʃ, ŋ ŋ. The texts of today write ng for the ŋ of the 1993 alphabet (ipang,
+// stone, for ipaŋ), and ngg for ŋɡ.
+// Hidden: tone. There are three levels, "it is usually not necessary to mark the tone", only high is written in certain cases. A written mark is read: á ˥, à ˩,
+// â falling; a vowel without a mark gets no sign, nothing is guessed. No source speaks of a word stress.
+// A nasal before kp gb is ŋm.
+// Numbers: the links pa̱, ama̱n pa̱ and ká̱ as Tarok texts write them.
+// 0 is read in English; this is our choice.
 name = Tarok
 alias = yer-ng itarok yergam yergum
 script = Latn

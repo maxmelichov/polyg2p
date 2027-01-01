@@ -1,10 +1,6 @@
 // Koya, a language of the Gondi group (Telangana, Andhra Pradesh, Odisha, Chhattisgarh), in the Telugu script and in the Odia script.
-// Sources: Wikipedia "Koya language" (written in Telugu, Odia, Devanagari or Latin letters), "Telugu script" and "Odia script": the values of the
-// letters;
-// "Phonology and Morphology of Koya Language" (archive.org in.gov.tribals.74251): ten vowels, no aspirates and no ɭ, also not in borrowed words (భూమి with b, ళ is l), one s, no h of
-// its own; before back vowels c j are the dental affricates t͡s d͡z, before front vowels s is ʃ; ɖ is a flap ɽ between vowels and next to a consonant, but not after ɳ.
-// Books of Malkangiri are in Odia letters. They write five vowels, ଅ ଆ ଇ ଉ ଏ, without length; ଅ is o, the one left for it, as in Mundari in this
-// script (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ), and ଡ଼ is ɽ. Telugu letters show the length, Odia letters do not. No source for the stress.
+// Books of Malkangiri are in Odia letters. They write five vowels, ଅ ଆ ଇ ଉ ଏ, without length; ଅ is o, the one left for it, as in Mundari in this script (ମାମୁଅଲାଃ
+// mamuolaḥ), and ଡ଼ is ɽ. Telugu letters show the length, Odia letters do not. No source for the stress.
 name = Koya
 script = Telu
 status = unmeasured
@@ -158,7 +154,7 @@ none
 18: పదెన్నిమిది
 19: పద్తొమ్మిది
 20: ఇరవాయ్[ >>]
-// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Koya" (M. Andronov 1995); zero is the Telugu word
+// zero is the Telugu word
 0: సున్నా
 30: ముప్పాయ్[ >>]
 40: నలబాయ్[ >>]

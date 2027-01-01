@@ -1,15 +1,10 @@
 // Yombe (Kiyombe; Mayombe, both Congos and Cabinda), the spelling of today's texts (ph th kh, ꞌ) and that of the grammar below (p' t' k').
-// Sources: L. De Clercq, Grammaire du Kiyombe (1921), "Notions préliminaires" (every letter with its sound: e and o open,
-// p' t' k' aspirated, w a voiced bilabial fricative or, at the start of a word, the glide, pf and ts one sound, ṅ, vowel pairs) and "Les Numéraux";
-// French Wikipedia "Kikongo" (alphabet, ny, ng); J. A. Blanchon in Chan's "Numeral Systems of the World's Languages", "Yombe" (βwá, mwǎːlì, ŋkʰámə́).
 // w is β, but w in the prefix wu- at the start of a word; which other first w is the glide is not in the spelling.
 // ph th kh are the grammar's p' t' k'. The sign ꞌ of today's texts marks a vowel left out (ntimꞌandi) and is silent.
-// u and i before a vowel are the glides w j. Not in the spelling: tone (three heights), the length of the vowel after the stressed consonant,
-// the last vowel, which is murmured (ə for a in Blanchon), and stress: it stands on the first consonant of the root, so prefixes
-// would have to be known; none is written.
-// Numbers: the grammar's words, joined by buela 'add' as in its example of 345, thousands with the class words of Blanchon (bitatu); 700 up to 900 and
-// ten thousand on are what it calls European usage. 25,000 is makumuadi ma biveve buela biveve bitanu, with the noun said again
-// before the units, as in its 345 bindela: k'ama tatu bonga makumaya bindela buela bindela bitanu. 0 is the French word, the source has none.
+// u and i before a vowel are the glides w j. Not in the spelling: tone (three heights), the length of the vowel after the stressed consonant, the last vowel,
+// which is murmured, and stress: it stands on the first consonant of the root, so prefixes would have to be known; none is written.
+// Numbers: 700 up to 900 and ten thousand on are what it calls European usage. 25,000 is makumuadi ma biveve buela biveve bitanu, with the noun said again before
+// the units, as in its 345 bindela: k'ama tatu bonga makumaya bindela buela bindela bitanu. 0 is the French word, the source has none.
 name = Yombe
 alias = kiyombe kiyoombi yom-cd yom-cg
 script = Latn

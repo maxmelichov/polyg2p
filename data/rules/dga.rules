@@ -1,13 +1,10 @@
 // Dagaare (Ghana), Central / Southern, standard orthography, with ng or ŋ.
-// Source: M. Ali, S. Grimm, A. Bodomo, "A dictionary and grammatical sketch of Dagaare" (Language Science Press 2021), sections 2.1 to 2.5 (alphabet
-// table, consonants, vowels, harmony) and 3.1.4 (numerals); Wikipedia "Dagaare language"; Hartell (ed.), "Alphabets of Africa" (UNESCO 1993) (letters).
-// e and o each stand for two vowels. Words with ɛ or ɔ have only the open set, so e = ɪ and o = ʊ there; words with i or u have e = e, o = o; with
-// neither the more frequent value ɪ, ʊ is taken. This, and the silent e, i after a final ŋ, was checked on the pronunciations the dictionary gives.
+// e and o each stand for two vowels. Words with ɛ or ɔ have only the open set, so e = ɪ and o = ʊ there; words with i or u have e = e, o = o; with neither the
+// more frequent value ɪ, ʊ is taken. This, and the silent e, i after a final ŋ, was checked on the pronunciations the dictionary gives.
 // g between vowels is ɣ; r is the d between vowels. Tone is not in the spelling; a written mark is read, nothing is guessed.
-// The Dagara alphabet of Burkina Faso (French Wikipedia "Dagaare (langue)") has ɩ ʋ for ɪ ʊ, ɓ and ƴ: read too; its ’h ’l ’w are read h l w.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dagaare-Southern", for 20 (twenties are counted) to 1000; the dictionary for 21, 31, 40, 50 and 70;
-// the million as in articles of the Dagaare Wikipedia (miliyɔŋ lezare ne anii = 28,000,000).
-// 0 is read in English; this is our choice, no source for the language says so.
+// The Dagara alphabet of Burkina Faso has ɩ ʋ for ɪ ʊ, ɓ and ƴ: read too; its ’h ’l ’w are read h l w.
+// Numbers: the dictionary for 21, 31, 40, 50 and 70.
+// 0 is read in English; this is our choice.
 name = Dagaare
 alias = dagaari dagarti dga-gh
 script = Latn

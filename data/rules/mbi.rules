@@ -1,8 +1,8 @@
 // Ilianen Manobo (Cotabato, Philippines), Latin spelling.
-// Sources: Wikipedia "Ilianen language" (sounds); L. Reid, Philippine Minor Languages (1971) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mbi_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Ilianen Manobo" (transcribed); Wikipedia "Filipino orthography" (accents, hyphen).
-// Four vowels: a, i, u, and e for ə (epat, enem, seveka; the language has no e of its own). v is β, which the language has beside b. The glottal stop is a grave accent at the end of a word and a hyphen after a consonant;
-// before a first vowel it is not written and is added. No rule for the stress was found: none is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// Four vowels: a, i, u, and e for ə (epat, enem, seveka; the language has no e of its own). v is β, which the language has beside b. The glottal stop is a grave
+// accent at the end of a word and a hyphen after a consonant; before a first vowel it is not written and is added. No rule for the stress was found: none is
+// written.
+// 0 is read in Tagalog; this is our choice.
 name = Ilianen Manobo
 alias = manobo-ilianen ilianen mbi-ph
 script = Latn

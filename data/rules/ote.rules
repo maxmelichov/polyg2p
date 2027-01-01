@@ -1,13 +1,9 @@
-// Mezquital Otomi (Hñähñu, Hidalgo, Mexico) in the spelling of the Academy and of the SIL dictionary: line below for e̱ o̱ u̱, ä for the nasal a.
-// Sources: INALI, "Norma de escritura de la lengua Hñähñu (otomí)" (letters with sounds, tones); L. Hernández Cruz, M. Victoria Torquemada and D. Sinclair Crawford, "Diccionario del hñähñu (otomí) del Valle del Mezquital" (SIL 2004),
-// chapter "La escritura del hñähñu" (letters, vowel tables, tone), §14 (accent), number words; Wikipedia "Otomi language" (other practical spellings);
-// CIESAS, "Cuaderno de trabajo para la lengua hñähñu" (ö ü ï ë kj of other towns); E. Espino Castaño in E. Chan, "Numeral Systems of the World's
-// Languages" (how numbers are joined).
-// e̱ is æ, o̱ ʌ, u̱ ɨ; ä ë ï ü are nasal. "With very few exceptions u is nasal" (dictionary), which the spelling does not show: u is read ũ. The nasal e
-// written e stays oral. ö (not in the Mezquital) is ɔ. th is θ, j x, x ʃ, zy ʒ, u before a vowel w (before i only when the i has an accent: huí).
+// Mezquital Otomi (Hñähñu, Hidalgo, Mexico) in the spelling of the Academy and of the SIL dictionary: line below for e̱ o̱ u̱, ä for the nasal a. "With very few
+// exceptions u is nasal" (dictionary), which the spelling does not show: u is read ũ. The nasal e written e stays oral. ö (not in the Mezquital) is ɔ. th is θ, j
+// x, x ʃ, zy ʒ, u before a vowel w (before i only when the i has an accent: huí).
 // ' after ch k t ts is an ejective, elsewhere ʔ where it is written. h before m n ñ u y stays h.
-// Tone: high, low and rising. The norm of INALI writes the rising tone with a doubled vowel (dooni flower, ˩˥) and the high one with an acute (rá, yá, ˥); the low
-// one is not written. Other texts mark no tone: no mark means that nothing is known.
+// Tone: high, low and rising. The norm of INALI writes the rising tone with a doubled vowel (dooni flower, ˩˥) and the high one with an acute (rá, yá, ˥); the
+// low one is not written. Other texts mark no tone: no mark means that nothing is known.
 // Stress: the first syllable (of the root; of compounds the first root). The article and the particles of the verb have none.
 // Numbers count by twenties. The word ma joins the parts up to 99 in the sources; it is used above 100 too. 0 and the million are the Spanish words.
 name = Mezquital Otomi

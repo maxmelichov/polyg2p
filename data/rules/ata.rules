@@ -1,8 +1,6 @@
 // Ata or Pele-Ata (West New Britain, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Pele-Ata" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (C. and K. Hashimoto and N. Kume 2003: each letter with its sound, allophones, glides); Wikipedia "Ata language" (the same);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Pele-Ata" (P. and L. McIlwain: number words in IPA).
-// a is ɑ, e ɛ, v β, x a velar fricative (ɣ between vowels), ng ŋ, double vowels are long, the apostrophe is ʔ. s before i is ɕ. i and u at the start of a word before o or a are j and w;
-// inside a word a j or w is heard between i or u and o or a. Stress is not described there: none is marked.
+// a is ɑ, e ɛ, v β, x a velar fricative (ɣ between vowels), ng ŋ, double vowels are long, the apostrophe is ʔ. s before i is ɕ. i and u at the start of a word
+// before o or a are j and w; inside a word a j or w is heard between i or u and o or a. Stress is not described there: none is marked.
 // Numbers: decimal, six to nine are "five and" (muxatela); ten as the Bible spells it (mavulovexa).
 name = Pele-Ata
 alias = ata pele-ata peleata wasi uase

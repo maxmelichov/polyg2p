@@ -1,9 +1,8 @@
 // Uare or Kwale (Central Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Kwale language" (consonants ʔb tʰ ʔd kʰ ʔɡ ʔ, f v ɕ ʑ ɣ h, m n r; five vowels, nasal i and u, diphthongs); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Uare" (number words in IPA, which
-// give ḡ = ɣ, z = ʑ and ꞌ = ʔ against the spelling uḡidu, azaḡa, fuꞌo).
-// b d g are preglottalised and written plain here; t and k are aspirated. i and u are nasal after h and before a nasal, k, g or ꞌ. Stress is not described in the sources opened.
+// b d g are preglottalised and written plain here; t and k are aspirated. i and u are nasal after h and before a nasal, k, g or ꞌ. Stress is not described in the
+// sources opened.
 // Numbers by five and ten to 50; above that the words of the source for 60 to 90 are those of 16 to 19.
-// The numbers above 50 are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers above 50 are read in Tok Pisin; this is our choice.
 name = Uare
 alias = uare kwale
 script = Latn

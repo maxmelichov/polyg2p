@@ -1,14 +1,9 @@
 // Pacoh (Pa Kô, Paco; Vietnam and Laos), the Latin spelling of the Vietnamese side.
-// Sources: R. and S. Watson, Pacoh Dictionary (1979), "Orthography" (archive.org, rosettaproject_pac_ortho-1: table of 30 vowels and 21 consonants with IPA,
-// acute, breve, hyphen, stress on the second syllable); R. Watson, "Pacoh Phonemes" (Mon-Khmer Studies 1, 1964: vowels, w y behind a vowel, final wʔ jʔ);
-// Wikipedia "Pacoh language" (after M. Alves, A grammar of Pacoh, 2006: ʃ, creaky vowels).
-// A vowel is long, with an acute short. A breve on e ơ o is the third register: tongue root drawn back, "tense"; written here as creaky (ḛ ə̰ o̰), as
-// Alves has it, also in the glides ea ơa oa. a before u and y is short, before o and i long.
-// The Bible text writes ớ for the short ơ, where the dictionary has â; v for w; ie uo beside ia ua: read as ia ua, a guess from the shape
-// (Watson: a glide ends in a neutral central vowel). s is ʃ, x s. b d dy are implosive.
-// The glottal stop is q at the end and a hyphen inside a word. Not in the spelling: the nasal at the start of ngki, ntúq, mmo is a syllable (Alves); not marked.
-// Numbers: R. Watson in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Pacoh", in these letters, to ten thousand;
-// 0 is the Vietnamese word, the source has none.
+// A vowel is long, with an acute short. A breve on e ơ o is the third register: tongue root drawn back, "tense"; written here as creaky (ḛ ə̰ o̰).
+// The Bible text writes ớ for the short ơ, where the dictionary has â; v for w; ie uo beside ia ua: read as ia ua, a guess from the shape (a glide ends in a
+// neutral central vowel). s is ʃ, x s. b d dy are implosive.
+// The glottal stop is q at the end and a hyphen inside a word. Not in the spelling: the nasal at the start of ngki, ntúq, mmo is a syllable; not marked.
+// Numbers: 0 is the Vietnamese word, the source has none.
 name = Pacoh
 alias = pa-ko paco pacoh-vn
 script = Latn

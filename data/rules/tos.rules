@@ -1,19 +1,16 @@
 // Highland Totonac (Sierra of Puebla, Mexico) in its two spellings, told apart word by word.
-// Norm of 2017, one alphabet for the seven varieties: k = [k], kg = [q], w, ts, j. Older spelling (the New Testament and the dictionary of the SIL): c qu = [k], k = [q],
-// hu = [w], tz. Both: lh = [ɬ], x = [ʃ], ch, tl, ' = [ʔ]. A word with c (not ch), qu, hu, tz or a line below is read in the older spelling; an older word with k and
-// none of these is misread.
-// The line below a vowel is length: the words that have it are those with a long vowel in the descriptions of the Zapotitlán variety (anko̱y, Aschmann a̰nqṵːy they go; ko̱lu, quːlúʔ old man;
-// mu̱xtu, mṵːʃtu drown), while short creaky vowels have none (skata, sqa̰ta̰ baby; quihui, kḭwḭ wood). Creaky voice is in neither spelling. The norm leaves length out.
+// Norm of 2017, one alphabet for the seven varieties: k = [k], kg = [q], w, ts, j. Older spelling (the New Testament and the dictionary of the SIL): c qu = [k],
+// k = [q], hu = [w], tz. Both: lh = [ɬ], x = [ʃ], ch, tl, ' = [ʔ]. A word with c (not ch), qu, hu, tz or a line below is read in the older spelling; an older
+// word with k and none of these is misread.
+// The line below a vowel is length: the words that have it are those with a long vowel in the descriptions of the Zapotitlán variety (anko̱y; ko̱lu, quːlúʔ old
+// man; mu̱xtu, mṵːʃtu drown), while short creaky vowels have none (skata, sqa̰ta̰ baby; quihui, kḭwḭ wood). Creaky voice is in neither spelling. The norm leaves
+// length out.
 // j is [h] here ([x] in the norm's table, after the Papantla variety). m n p k as written: b and g of quick speech are not shown.
-// Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the last but one.
-// Sources: "Norma de escritura de la lengua tutunakú (totonaco)" (INALI 2017; in Spanish: letters with phonemes, vowels, accents); fr.wikipedia "Totonaque de la
-// sierra" (sounds of Zapotitlán after Aschmann 1946); J. Tino Antonio, "Las vocales laringizadas y su manifestación
-// fonética en el totonaco de Olintla" (Lingüística Mexicana, Nueva Época II-1, 2020: words of Zapotitlán after Aschmann 1962, in IPA); es.wikipedia "Idioma totonaco" (tz ch y lh x of the older spelling). That k is [q] in the older one is
+// Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the last but one. That k is [q] in the older one is
 // read from the norm's kg in the same words (kahuasa, kgawasa).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=tosNT), put together by the same pattern. In the form with ak-, used for things not named; people and animals have other
-// first syllables (kalha-, tan-). Not all numbers below 100 are there: the others are formed like 12, 15, 18, 24, 30, 36, 46, 75 and 99. Ciento and mi̱lh are
-// Spanish. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. In the form with ak-, used for things not named; people and animals have other first syllables (kalha-, tan-). Not all numbers
+// below 100 are there: the others are formed like 12, 15, 18, 24, 30, 36, 46, 75 and 99. Ciento and mi̱lh are Spanish. Zero is Spanish.
 name = Highland Totonac
 alias = sierra-totonac tos-mx
 script = Latn

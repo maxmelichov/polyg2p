@@ -1,8 +1,8 @@
 // Nii (Western Highlands, Papua New Guinea), the spelling of the New Testament.
-// Source: A. and D. Stucky, "Nii phonology" (1973; Rosetta Project, archive.org: phonemes, allophones, table of the proposed orthography); Wikipedia "Nii language" (the same description).
 // i is ɪ, ii i, e ɛ; b d j are prenasalised (mb nd nj inside words), g is ŋɡ, ng ŋ; t at the start of a word and r elsewhere are one sound.
-// l is a dental lateral fricative (l before a consonant), ł a velar one, both voiced between vowels; lt is a flapped lateral. p k have breath at the end of a word, where mb nd nj lose their voice.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// l is a dental lateral fricative (l before a consonant), ł a velar one, both voiced between vowels; lt is a flapped lateral. p k have breath at the end of a
+// word, where mb nd nj lose their voice.
+// Digits are read in Tok Pisin; this is our choice.
 name = Nii
 alias = nii ek-nii
 script = Latn

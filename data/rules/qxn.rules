@@ -1,11 +1,9 @@
 // Northern Conchucos Ancash Quechua (Peru): three vowels a i u, long ones written double, ch and ts two sounds, ll and ñ kept.
-// q is a fricative, voiced at the start of a syllable and voiceless at its end; n closing a syllable is velar; r at the start of
-// a word is the retroflex [ʐ]; a long vowel at the end of a word takes the stress.
-// Sources: es.wikipedia "Quechua ancashino" (alphabet with values, the sounds of the provinces, stress after Parker), Wikipedia
-// "Ancash Quechua", de.wikipedia "Ancash-Quechua" (ch, ts).
+// q is a fricative, voiced at the start of a syllable and voiceless at its end; n closing a syllable is velar; r at the start of a word is the retroflex [ʐ]; a
+// long vowel at the end of a word takes the stress.
 // Not shown: -aw of the endings -chaw and -naw is often [oː] in the whole region; s before a vowel may be [h].
-// Numbers: this language's translation of the Universal Declaration of Human Rights (articles 3 to 30 numbered in words); 100
-// from F. Carranza Romero 2025, "Sistema numeral quechua" (Llalliq 5); 1000 as in qvm.rules, on which this file builds. Zero and the signs are the Spanish words.
+// Numbers: this language's translation of the Universal Declaration of Human Rights (articles 3 to 30 numbered in words); 1000 as in qvm.rules, on which this
+// file builds. Zero and the signs are the Spanish words.
 name = Northern Conchucos Quechua
 alias = qxn-pe
 script = Latn

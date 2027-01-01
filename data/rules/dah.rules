@@ -1,9 +1,9 @@
 // Gwahatike or Dahating (Saidor, Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Source: Wikipedia "Gwahatike language" (after the phonology data of 1989 and Pacific Linguistics A-23: sounds and allophones).
-// The table gives no letters; those of the New Testament are the signs of the table (ŋ ŋ, g ɡ). y and w, which the table does not list beside i and u, are j and w.
+// The table gives no letters; those of the New Testament are the signs of the table (ŋ ŋ, g ɡ). y and w, which the table does not list beside i and u, are j and
+// w.
 // s and n are palatal before i; r is voiceless at the end of a word and before h.
 // Long vowels, and the glottal stop heard after a short vowel at the end of a word, are not written and not given. Stress is not described: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Gwahatike
 alias = gwahatike dahating
 script = Latn

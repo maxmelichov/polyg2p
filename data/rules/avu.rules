@@ -1,10 +1,7 @@
 // Avokaya (Avukaya, Ojila; South Sudan, D.R. Congo), the alphabet of South Sudan.
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Avokaya" (sound of each letter: a dot below ị ạ for i ə, plain i e o are ɪ ɛ ɔ; ꞌb ꞌd implosive, ꞌw ꞌy glottalised, c j are t͡s d͡z; tones:
-// acute high, circumflex mid, tilde low); French Wikipedia "Avokaya" (the same marks); Wikipedia "Avokaya language" (tr dr are ʈ ɖ, r a retroflex flap or glide).
-// c j: the book has /ts/ /dz/, Wikipedia t͡ʃ d͡ʒ; the book is followed. A tone is written on nearly every vowel: ˥ ˧ ˩, a doubled vowel with low and mid is rising.
-// Numbers: E. Kilpatrick in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Avokaya", in the spelling: fives, tens, twenties, a hundred and a thousand of their own. After a hundred
-// or a thousand the rest is joined as after a ten (not in the list).
-// 0 is read in English; this is our choice, no source for the language says so.
+// c j: the book has /ts/ /dz/; the book is followed. A tone is written on nearly every vowel: ˥ ˧ ˩, a doubled vowel with low and mid is rising.
+// Numbers: fives, tens, twenties, a hundred and a thousand of their own. After a hundred or a thousand the rest is joined as after a ten (not in the list).
+// 0 is read in English; this is our choice.
 name = Avokaya
 alias = avokaya avukaya
 script = Latn

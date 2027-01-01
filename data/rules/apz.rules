@@ -1,8 +1,8 @@
 // Safeyoka, also Ampale or Wojokeso (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Source: Wikipedia "Safeyoka language" (sounds, allophones, table of the spelling).
-// ee is æ, a ɑ, o ʌ, ɨ the unstressed i or u, j tɕ, sy sw ɕ ɕʷ, ny nw ɲ ɲʷ, yw ɥ, the apostrophe ʔ. p t k are voiced after a nasal, f between vowels. l is ɺ at the start of a word and r inside.
+// ee is æ, a ɑ, o ʌ, ɨ the unstressed i or u, j tɕ, sy sw ɕ ɕʷ, ny nw ɲ ɲʷ, yw ɥ, the apostrophe ʔ. p t k are voiced after a nasal, f between vowels. l is ɺ at
+// the start of a word and r inside.
 // h before m and n is a voiceless nasal. Tone (high and low) is not written. Stress is distinctive in the source only through ɨ: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Safeyoka
 alias = safeyoka ampale ampeeli wojokeso
 script = Latn

@@ -1,13 +1,12 @@
 // Q'eqchi' (Kekchi, Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala (official since 1990).
-// Sources: Wikipedia "Qʼeqchiʼ language" (table letter = IPA after Tzoc Choc et al. 2004; sounds after Stewart 1980 and Caz Cho 2007; final stress);
-// numbers: the table 1 to 1,000 with examples to 12,532 in "Li ajlank saʼ lix Hu laj Mormon" (churchofjesuschrist.org).
-// b' = [ɓ]; b d g f are the letters of Spanish words. j = [χ], h = [h]. Doubled vowels are long. Stress on the last syllable; the
-// unstressed final clitics that a grammar names are not in the spelling and get the stress here.
-// The older SIL spelling (Bible; c qu = k, cʼ qʼu = kʼ, k = q, kʼ = qʼ, b = bʼ, cu before a vowel = w, a line under a vowel = long; Spanish Wikipedia "Idioma quekchí", table of both) is known by its c, qu and lines:
-// in a word that has one of them k is read q. A word of that spelling with k alone cannot be told apart and is read as k.
-// Numbers: 21 to 39 count towards forty (jun xka'k'aal), from 100 with the Spanish cient and mil. Zero is maajun (Agencia Guatemalteca de Noticias, "números del 0 al 10 en idioma q'eqchi'"). The Academy
-// ("Sistema de Numeración Maya Q'eqchi'", 2022) teaches oʼkʼaal 100, waqkʼaal 120 ... oʼqʼobʼ 400, chuy 8000; the first source says that the words for 400 and
-// more are no longer understood, and the New Testament has ciento and mil (153 "jun ciento riq'uin oxlaju roxc'a̱l"). 9 and 19 as the Academy writes them.
+// b' = [ɓ]; b d g f are the letters of Spanish words. j = [χ], h = [h]. Doubled vowels are long. Stress on the last syllable; the unstressed final clitics that a
+// grammar names are not in the spelling and get the stress here.
+// The older SIL spelling (Bible; c qu = k, cʼ qʼu = kʼ, k = q, kʼ = qʼ, b = bʼ, cu before a vowel = w, a line under a vowel = long) is known by its c, qu and
+// lines: in a word that has one of them k is read q. A word of that spelling with k alone cannot be told apart and is read as k.
+// Numbers: 21 to 39 count towards forty (jun xka'k'aal), from 100 with the Spanish cient and mil. Zero is maajun (Agencia Guatemalteca de Noticias, "números del
+// 0 al 10 en idioma q'eqchi'"). The Academy ("Sistema de Numeración Maya Q'eqchi'", 2022) teaches oʼkʼaal 100, waqkʼaal 120 ... oʼqʼobʼ 400, chuy 8000; the first
+// source says that the words for 400 and more are no longer understood, and the New Testament has ciento and mil (153 "jun ciento riq'uin oxlaju roxc'a̱l"). 9
+// and 19 as the Academy writes them.
 name = Q'eqchi'
 alias = kekchi qeqchi kekchí
 script = Latn

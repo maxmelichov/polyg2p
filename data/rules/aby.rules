@@ -1,9 +1,8 @@
 // Aneme Wake (Oro and Central Provinces, Papua New Guinea), the spelling of the New Testament.
-// Source: H. and N. Weimer's words in phonetic notation (1977, 1978) in the ASJP Database, "Aneme Wake", beside the same words in the texts: aweka woman, wake mouth, daiwere big, yaisina all, and oraʔara mountain,
-// inaʔa fire, daʔaba path, written oraara, inaa, daaba.
-// Two equal vowels in a row have a glottal stop between them, which is not written; different vowels in a row are read as they stand (uʔa louse is written ua). Other letters have the value of the word list.
+// Two equal vowels in a row have a glottal stop between them, which is not written; different vowels in a row are read as they stand (uʔa louse is written ua).
+// Other letters have the value of the word list.
 // Stress is not described there.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Aneme Wake
 alias = aneme-wake abia
 script = Latn

@@ -1,10 +1,8 @@
 // Anindilyakwa (Groote Eylandt, Northern Territory, Australia).
-// Sources: V. Leeding in "Papers in literacy" (1984; archive.org rosettaproject_aoi_ortho-1): letters and spelling rules (u is written for the high vowel after m b kw ngw w; one letter for
-// the dental and the alveolar sound; r.d where r and d are apart); "Australian phonologies" (1981; rosettaproject_aoi_phon-1): the sounds;
-// M.-E. van Egmond in E. Chan, "Numeral Systems of the World's Languages": sounds with the letters, also dh nh lh of the newer spelling, transcribed number words; Wikipedia "Anindilyakwa language".
-// The stops are written voiced where the spelling has b d j; kb is said with both closures at once. The number of vowel sounds is disputed: i e a u are written as spelt.
+// The stops are written voiced where the spelling has b d j; kb is said with both closures at once. The number of vowel sounds is disputed: i e a u are written
+// as spelt.
 // No source states a rule for the stress. y before i and a palatal is hardly heard; it is kept.
-// Numbers: there are words up to 20, but English is used for all above 5 (Wikipedia; J. Stokes in Chan): 1 to 5 are read in the language, the rest in English.
+// Numbers: there are words up to 20, but English is used for all above 5: 1 to 5 are read in the language, the rest in English.
 name = Anindilyakwa
 alias = enindhilyakwa ingura
 script = Latn

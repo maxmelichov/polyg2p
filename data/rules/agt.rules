@@ -1,8 +1,8 @@
 // Central Cagayan Agta (Cagayan, Philippines), Latin spelling.
-// Sources: R. Mayfield, Central Cagayan Agta Texts (1987), note on the sounds and the spelling (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_agt_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Cagayan Agta" (transcribed).
-// Two letters for two open vowels: a is mid central (ə), ã low central (a). The glottal stop is a hyphen beside a consonant; two vowels in a row always have one between them, which is added.
+// Two letters for two open vowels: a is mid central (ə), ã low central (a). The glottal stop is a hyphen beside a consonant; two vowels in a row always have one
+// between them, which is added.
 // Every r may also be said h; r is written here as ɾ. f v z are sounds of the language. Stress is not described.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Central Cagayan Agta
 alias = agta-central-cagayan agt-ph
 script = Latn

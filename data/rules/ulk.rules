@@ -1,8 +1,7 @@
-// Meriam Mir (Murray Island and the eastern Torres Strait, Australia).
-// Source: Wikipedia "Meriam language" (tables letter = IPA). ì ù ò are the open vowels ɪ ʊ ɔ. r is a tap, an approximant next to a consonant.
+// Meriam Mir (Murray Island and the eastern Torres Strait, Australia). ì ù ò are the open vowels ɪ ʊ ɔ. r is a tap, an approximant next to a consonant.
 // e has the forms e and ɛ, a the forms a and ʌ (before the stress): they are written e and a. The stress is on the first or the second syllable and changes the
 // meaning (tábo snake, tabó neck); the spelling does not show it, so none is written unless the text has an accent.
-// Numbers are read in English (our choice, no source for the language says so): only one and two have words.
+// Numbers are read in English (our choice): only one and two have words.
 name = Meriam Mir
 alias = meriam
 script = Latn

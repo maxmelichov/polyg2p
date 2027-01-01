@@ -1,8 +1,6 @@
 // Rangi, Langi (Kondoa, Tanzania), the orthography with ɨ ʉ.
-// Sources: Wikipedia "Rangi language" (table of the letters with their sounds, phonology); French Wikipedia "Rangi (langue)" (long vowels, high tone, n'y; after
-// O. Stegen 2011).
 // ch j sh are alveolo-palatal. The acute is a high tone (˥); it is not written in most texts and nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), list of O. Stegen, in this spelling without tones; 300 to 900 follow 200.
+// Numbers: 300 to 900 follow 200.
 // Many speakers use the Swahili words for 6, 8 and from 200. na joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
 name = Rangi

@@ -1,15 +1,11 @@
-// Interlingua (IALA, 1951).
-// Sources: Wikipedia "Interlingua" (alphabet, pronunciation, stress), after Gode and Blair, Interlingua: A Grammar of the
-// International Language; numerals as in Wikipedia "Interlingua grammar".
-// c before e i y [ts], ch [k] ([ʃ] in a few French words), g always [ɡ] but [ʒ] in -age and mangi-, j [ʒ], qu [kw] ([k] in que,
-// qui), t before i + vowel [ts], ph th rh [f t r], x [ks], s always [s], double consonants single. i and u before a vowel are
-// glides after the first syllable.
-// Stress: the vowel before the last consonant, a plural -s not counted; the syllable before in words in vowel + -le -ne -re and
-// in -ica -ico -ide -ido -ula -ulo (politica, fragile, seculo); on í in the learned endings -logia, -graphia, -metria ...
+// Interlingua.
+// c before e i y [ts], ch [k] ([ʃ] in a few French words), g always [ɡ] but [ʒ] in -age and mangi-, j [ʒ], qu [kw] ([k] in que, qui), t before i + vowel [ts], ph
+// th rh [f t r], x [ks], s always [s], double consonants single. i and u before a vowel are glides after the first syllable.
+// Stress: the vowel before the last consonant, a plural -s not counted; the syllable before in words in vowel + -le -ne -re and in -ica -ico -ide -ido -ula -ulo
+// (politica, fragile, seculo); on í in the learned endings -logia, -graphia, -metria ...
 name = Interlingua
 alias = ina
 script = Latn
-gold = ina_latn_broad
 decimal = comma
 minus = minus
 range = a
@@ -110,7 +106,7 @@ penult / m_ka# | m_ko# | m_kas# | m_kos#      // amico, inimico
 // maniera; the present of verbs in -rar -rer, which looks like the future: prepara, considera
 penult / [ij]_ra#
 penult / des_ra# | sid_ra# | ret_ra# | m_ra# | sp_ra# | (kom|se|pre|re)p_ra# | kl_ra# | aɡ_ra# | t͡sel_ra# | tol_ra# | alt_ra# | lib_ra# | ɡen_ra# | sup_ra# | op_ra# | firm_ra# | av_ra# | sf_ra# | kol_ra#
-// future -ra and conditional -rea carry the stress (Wikipedia "Interlingua grammar"): essera, deberea
+// future -ra and conditional -rea carry the stress: essera, deberea
 final [a] / {VP}(i̯|u̯)?{CP}*[aei]r_#
 penult [e] / {VP}(i̯|u̯)?{CP}*[aei]r_a#
 antepenult / m_nʒia#

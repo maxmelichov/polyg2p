@@ -1,11 +1,10 @@
-// Azerbaijani in Cyrillic (alphabet of 1958-1991, and э ю я й of 1939-1958). The letters stand one to one for those of the
-// Latin alphabet of 1992 (en.wikipedia.org/wiki/Azerbaijani_alphabet, table); az reads the result, with its numbers.
+// Azerbaijani in Cyrillic (alphabet of 1958-1991, and э ю я й of 1939-1958). The letters stand one to one for those of the Latin alphabet of 1992; az reads the
+// result, with its numbers.
 name = Azerbaijani (Cyrillic)
 alias = aze-cyrl
 script = Cyrl
 status = indicative
 spelling_of = az
-gold = pairs_az-cyrl // tools/pairs_gold.py
 
 [pre]
 ю > yü / _[бвгғджзјйкҝлмнпрстфхһчҹш](е|ә|и|ө|ү)
@@ -52,7 +51,7 @@ gold = pairs_az-cyrl // tools/pairs_gold.py
 ь > 0
 
 [units]
-// words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+// words: the Azerbaijani words in Cyrillic letters
 km = километр
 км = километр
 m = метр

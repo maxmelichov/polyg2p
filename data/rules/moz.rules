@@ -1,11 +1,9 @@
 // Mukulu, Mokilko (Guéra, Chad).
-// Sources: French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it); Wikipedia "Mokilko language" (the consonants and vowels of the language); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mukulu": the numbers and the
-// signs of the tones, á high, à low, â falling.
 // The sounds of the letters are those of the national alphabet: c t͡ʃ, j d͡ʒ, ƴ ʄ, n̰ ɲ, ŋ ŋ. Doubled letters are long.
-// Tone is written on a few words and endings only (tuddí, tôwwo); a half-marked tone would mislead, so the accents are dropped: the spelling hides tone. The apostrophe between a prefix and its word (yʼa, kʼibe) has
-// no sound here; no source explains it. No source for the stress.
+// Tone is written on a few words and endings only (tuddí, tôwwo); a half-marked tone would mislead, so the accents are dropped: the spelling hides tone. The
+// apostrophe between a prefix and its word (yʼa, kʼibe) has no sound here; no source explains it. No source for the stress.
 // Numbers: from 11 with makumu; the list has nothing between 100 and 200, 101 is joined in the same way, so that 102 and 200 differ. No word for 0.
-// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in French; this is our choice.
 name = Mukulu
 alias = mokilko mokulu guerguiko gergiko moz-td
 script = Latn

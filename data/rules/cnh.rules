@@ -1,14 +1,10 @@
-// Hakha Chin (Lai, Laiholh; Myanmar, Mizoram), the Latin orthography. It writes neither the tones nor the length of the
-// vowels, so the output has neither.
-// Sources: https://en.wikipedia.org/wiki/Hakha_Chin (sounds; h is ʔ at the end of a syllable and the sign of a voiceless
-// m n ng l r before them); the two lists in Chan (below), one in the spelling, one in phonetic letters: aw (sawm sɔ̂m), th kh,
-// hn hl hr. No open source was found for c and ch as t͡s t͡sʰ and for ṭ, also written tt.
-// Notation: c t͡s, ch t͡sʰ, tl t͡ɬ, thl t͡ɬʰ; aw and o are both ɔ, the one back mid vowel of the table (many words are spelled
-// with either). h behind a final m n ng l r is a glottalized consonant, written mʔ nʔ.
+// Hakha Chin (Lai, Laiholh; Myanmar, Mizoram), the Latin orthography. It writes neither the tones nor the length of the vowels, so the output has neither. No
+// open source was found for c and ch as t͡s t͡sʰ and for ṭ, also written tt.
+// Notation: c t͡s, ch t͡sʰ, tl t͡ɬ, thl t͡ɬʰ; aw and o are both ɔ, the one back mid vowel of the table (many words are spelled with either). h behind a final m n
+// ng l r is a glottalized consonant, written mʔ nʔ.
 // The dot of ṭ is often left out in texts; such a t cannot be told from t.
-// Numbers: Hre Kio and D. King in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000; "le" (and)
-// is written there after the tens, and read here after hundreds and thousands too.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// Numbers: "le" (and) is written there after the tens, and read here after hundreds and thousands too.
+// 0 is read in Burmese; this is our choice.
 name = Hakha Chin
 alias = hakha laiholh pawi
 script = Latn

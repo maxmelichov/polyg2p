@@ -1,8 +1,6 @@
-// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table
-// 沖縄語: every kana group with its IPA value. 
-// 宮良信詳, 『うちなーぐち活用辞典』 (国立国語研究所, 2021), appendix 「沖縄語の表記法」: the hiragana spelling, っ before a sonorant and before an
-// obstruent, ゐ ゑ をぅ for ji je wu, and the examples ひゃーく, しん, にしん, ぐしん, いちまん, るくじゅー. Wikibooks 「沖縄語」 (名詞文の疑問文, モーラ表):
-// the count to 20 and 40, あぁ いぃ うぅ for the soft onset.
+// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table 沖縄語: every kana group with its IPA value.
+// 宮良信詳, 『うちなーぐち活用辞典』 (国立国語研究所, 2021), appendix 「沖縄語の表記法」: the hiragana spelling, っ before a sonorant and before an obstruent, ゐ ゑ をぅ for ji je wu, and the
+// examples ひゃーく, しん, にしん, ぐしん, いちまん, るくじゅー. Wikibooks 「沖縄語」 (名詞文の疑問文, モーラ表): the count to 20 and 40, あぁ いぃ うぅ for the soft onset.
 // Pitch accent (two classes of words) is not written and not marked. Kanji are not read.
 name = Okinawan
 alias = okinawan uchinaaguchi okinawa ryu-hira ryu-kana
@@ -214,7 +212,7 @@ none
 
 [num]
 %main
-// zero is the Japanese word; that is our choice, no source for the language says so
+// zero is the Japanese word; that is our choice
 0: ぜろ;
 1: てぃーち;
 2: たーち;

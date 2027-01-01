@@ -1,9 +1,7 @@
-// Ebrié (Tchaman, Cama; Abidjan, Côte d'Ivoire), Latin orthography.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Ebrié_language, "Orthography": a sound and an example word for every letter, and the tone marks: acute high, no mark low, circumflex falling;
-// https://fr.wikipedia.org/wiki/Ébrié_(langue): the same alphabet. ph th ch kh are aspirated, bh ɓ, an ɛn ɔn nasal vowels.
+// Ebrié (Tchaman, Cama; Abidjan, Côte d'Ivoire), Latin orthography. ph th ch kh are aspirated, bh ɓ, an ɛn ɔn nasal vowels.
 // The other forms of the lenis stops (p t k with an implosive) and ɗ for l are not given.
 // A vowel without a mark is low, as the rule has it: a text without any marks comes out low throughout.
-// The apostrophe of the habitual verb is not read. Numbers: no list was found: digits are read in French (our choice, no source for the language says so).
+// The apostrophe of the habitual verb is not read. Numbers: no list was found: digits are read in French (our choice).
 name = Ebrié
 alias = ebrie tchaman kyama cama
 script = Latn

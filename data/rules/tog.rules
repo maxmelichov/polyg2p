@@ -1,15 +1,12 @@
 // Malawian Tonga (ciTonga, Nkhata Bay), the Latin spelling with ŵ, ph th kh and ch or c.
-// Sources: L. Bickmore, W. Mkochi, "OCP effects in Malawian CiTonga tone patterns" (Nordic Journal of African Studies 27, 2018): values of the letters where they
-// differ from the IPA (j ɟ, ny ɲ, ŵ ʋ, y j, ph th kh aspirated; the class 7 prefix is ci-); W. Mkochi, "An optimality-theoretic account of some aspects of Chitonga phonology" (Malawi, 2004):
-// consonant table, c j are palatal stops and not affricates, a voiceless stop after a nasal is always aspirated; Wikipedia "Tonga language (Malawi)" (texts).
-// c and ch are both the plain c: the texts write the class 7 prefix with ch (Chitonga, chingwi, chitali), Bickmore and Mkochi with c. The aspirate is tch
-// (wotcha in Mkochi 2004), and c or ch after n. Mkochi's table also has ch for the aspirate; that use cannot be told from the plain one in the spelling.
+// Letters and sounds: ny ɲ, ŵ ʋ.
+// c and ch are both the plain c: the texts write the class 7 prefix with ch (Chitonga, chingwi, chitali). The aspirate is tch, and c or ch after n. That use
+// cannot be told from the plain one in the spelling.
 // gh is the ɣ of the table. r is not in the table (l r vary in the texts: wanguluta, wanguruta) and is written r. ng' is ŋ.
 // The vowel before the last is long at the end of a phrase and high and low tone are not written; no statement on stress.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Citonga" (A. Ross), counting by five; 1 to 9 are the bare stems, which take the prefix of a
-// noun in a sentence. 80 and 90 follow 60 and 70. 60 is
-// "fifty and ten" with one ten said as ndi moza, so 51 to 54 would sound like 60 to 90 and are read in English. Above 199 read in English; 0 is the English word.
-// 51 to 54, 151 to 154 and the numbers above 199 are read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 9 are the bare stems, which take the prefix of a noun in a sentence. 80 and 90 follow 60 and 70. 60 is "fifty and ten" with one ten said as ndi
+// moza, so 51 to 54 would sound like 60 to 90 and are read in English. Above 199 read in English; 0 is the English word.
+// 51 to 54, 151 to 154 and the numbers above 199 are read in English; this is our choice.
 name = Tonga (Malawi)
 alias = tog-mw citonga-malawi
 script = Latn

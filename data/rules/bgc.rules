@@ -1,10 +1,5 @@
 // Haryanvi (Bangaru), Devanagari.
-// Sources: en.wikipedia.org Haryanvi_language (read 2026-12-22): sounds. Number words: the two Haryanvi lists in E. Chan,
-// "Numeral Systems of the World's Languages" (1 to 30, 40, 100, 1000; च्यार, ग्यारा, सोळा, ठारा, चाळीस) and UniNum (Ritchie et
-// al. 2019, Numeralbank copy) for 0 and 31 to 99. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
-// च छ ज झ are t͡ɕ d͡ʑ, ण ɳ, ळ the retroflex lateral ɭ (𝼈 in the source), श ष s, व v, ऐ औ ɛː ɔː; म्ह न्ह ण्ह ळ्ह are one breathy
-// sound. The inherent vowel is dropped where the Bangaru list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) has none or a
-// raised letter, hardly heard (bakᵃrī, sāmᵃnē, kukkar); the number lists agree
+// च छ ज झ are t͡ɕ d͡ʑ, ण ɳ, ळ the retroflex lateral ɭ (𝼈 in the source), श ष s, व v, ऐ औ ɛː ɔː; म्ह न्ह ण्ह ळ्ह are one breathy sound. The number lists agree
 // (bis, dəs). No source states the stress; the lowered vowel after a lost h (हजार ə̤zaɾ in one list) is not written.
 name = Haryanvi
 alias = haryanavi hariyanvi bangaru bangru bgc-in
@@ -238,7 +233,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

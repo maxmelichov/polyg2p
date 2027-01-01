@@ -1,11 +1,11 @@
-// Burushaski (Hunza, Nagar, Yasin; Pakistan) in the Arabic letters of the Burushaski-Urdu Dictionary (alphabet of Nasiruddin Nasir Hunzai).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Burushaski, "Writing system": a sound for every letter with its place in the word, the letters with ھ, and tables of the short vowels, the long vowels with falling
-// (˥˩) and with rising tone (˨˦) at the beginning, in the middle and at the end of a word. Own letters: ݼ ڇ t͡sʰ, څ ʈ͡ʂ, ڞ ʈ͡ʂʰ, ڎ t͡s, ݽ ݜ ʂ, ݣ ŋ, ݷ ɻ.
-// و and ی are w and j at the beginning, before a vowel and behind zabar. ہ at the end is a behind a consonant, else h. خ is qʰ, غ ʁ, ج d͡ʑ, ژ ɖ͡ʐ, ف f, where the page gives several.
-// The short vowels a i u in the middle of a word are signs that a writer may leave out; then they are missing here. The four dots written as a small ۴ are not read.
-// Numbers: "Numerals" of the same page and https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Burushaski.htm (S. R. Wilson), counting by twenties, spelled with these letters here.
+// Burushaski (Hunza, Nagar, Yasin; Pakistan) in the Arabic letters of the Burushaski-Urdu Dictionary (alphabet of Nasiruddin Nasir Hunzai). Own letters: ݼ ڇ
+// t͡sʰ, څ ʈ͡ʂ, ڞ ʈ͡ʂʰ, ڎ t͡s, ݽ ݜ ʂ, ݣ ŋ, ݷ ɻ.
+// و and ی are w and j at the beginning, before a vowel and behind zabar. ہ at the end is a behind a consonant, else h. خ is qʰ, غ ʁ, ج d͡ʑ, ژ ɖ͡ʐ, ف f, where the
+// page gives several.
+// The short vowels a i u in the middle of a word are signs that a writer may leave out; then they are missing here. The four dots written as a small ۴ are not
+// read.
 // The list has hazaar for 1000 and, in the place of 2000, "alto hazaar". What follows a hundred is our guess. No word for zero was found.
-// 0 is read in Urdu; this is our choice, no source for the language says so.
+// 0 is read in Urdu; this is our choice.
 name = Burushaski
 alias = burushaski-arab mishaski
 script = Arab

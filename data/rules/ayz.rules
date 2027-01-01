@@ -1,7 +1,4 @@
-// Maybrat (Mai Brat), Bird's Head of New Guinea, Indonesia.
-// Sources: P. Dol, "A grammar of Maybrat" (Pacific Linguistics 586, Australian National University repository), chapter 2 and section 3.6: table of the sounds with their letters (h is x), ə between two consonants at the
-// beginning of a word and inside a word when the first is not a nasal, never written; e at the beginning of a word is this ə; ɛ ɔ in closed syllables; two equal vowels are long; ɑ before x; ɔ also after i and u;
-// stress as a rule on the first full vowel, on the last syllable in words like fnia "woman". Wikipedia "Maybrat language": the same and the dialect of Ayamaru with b d g. "Numeral Systems of the World's Languages" (E. Chan); data W. Brown: numbers.
+// Maybrat (Mai Brat), Bird's Head of New Guinea, Indonesia. The same and the dialect of Ayamaru with b d g.
 // The spelling hides ə between consonants, and the stress where it is not on the first full vowel.
 // 0 and the numbers from 400 are read in Indonesian: the grammar says that people today use Indonesian for the larger numbers.
 name = Maybrat

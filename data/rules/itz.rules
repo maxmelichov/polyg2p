@@ -1,10 +1,7 @@
 // Itzaʼ (Petén, Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Itzaʼ language" (sounds, letters that differ from the IPA, word list with ä); E. Boot, "A Short Itza Maya Vocabulary" (1995, famsi.org), the chart of
-// letters after Hofling 1991: ä is the central vowel above a, the only one without a long partner; stress: R. Bennett, "Mayan phonology" (2016) section 6.1, after Hofling
-// 2000: the last syllable of a word at the end of a phrase (inside a phrase the first; not done here).
-// h (Hofling) and j (jaʼ 'water', as the Academy writes it) are both h. Doubled vowels are long. d g f v r rr ñ are letters of Spanish words.
-// Numbers: 1 to 20 with the general classifier -p'eel, because the number roots do not stand alone (Academia de Lenguas Mayas de Guatemala, Gramática normativa Maya Itzaj,
-// section 6, almg.org.gt); from 21 on the Spanish words (borrowed).
+// h and j (jaʼ 'water', as the Academy writes it) are both h. Doubled vowels are long. d g f v r rr ñ are letters of Spanish words.
+// Numbers: 1 to 20 with the general classifier -p'eel, because the number roots do not stand alone (Academia de Lenguas Mayas de Guatemala, Gramática normativa
+// Maya Itzaj, section 6); from 21 on the Spanish words (borrowed).
 name = Itzaʼ
 alias = itzaj itza itz-gt
 script = Latn

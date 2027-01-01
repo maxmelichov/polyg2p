@@ -1,14 +1,11 @@
 // Mende (Sierra Leone), the Latin alphabet of the Ministry of Education (1980).
-// Sources: Wikipedia "Mende language" (alphabet, sounds, sample text); French Wikipedia "Mendé (langue)" (alphabet with mb nd ng nj); PHOIBLE inventory
-// 784; numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mende", spelled as in the Universal Declaration (nu gbɔyɔngɔ,
-// puu mahu).
-// mb nd nj ng are nasal + voiced stop. The language also has a plain [ŋ]; the alphabet has no letter for it (some writers use ŋ), so a word with [ŋ] spelled
-// ng gets [ŋɡ] here. Doubled vowels are long. The tones are not in the spelling and not guessed.
-// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron; the source of the numbers marks high tones only, so puú is a rise and
-// a mark on the first half of a long vowel a fall.
-// Numbers: forty is made like the attested sixty and eighty (nu sawa gbɔyɔngɔ 60); mahu after hundreds and thousands is not attested. No word for zero was found. Letter
-// names are the English ones, as in kri.rules.
-// 0 is read in English; this is our choice, no source for the language says so.
+// mb nd nj ng are nasal + voiced stop. The language also has a plain [ŋ]; the alphabet has no letter for it (some writers use ŋ), so a word with [ŋ] spelled ng
+// gets [ŋɡ] here. Doubled vowels are long. The tones are not in the spelling and not guessed.
+// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron; the source of the numbers marks high tones only, so puú is a rise and a mark on the first half
+// of a long vowel a fall.
+// Numbers: forty is made like the attested sixty and eighty (nu sawa gbɔyɔngɔ 60); mahu after hundreds and thousands is not attested. No word for zero was found.
+// Letter names are the English ones, as in kri.rules.
+// 0 is read in English; this is our choice.
 name = Mende
 alias = mende-sl mɛnde
 script = Latn

@@ -1,12 +1,10 @@
 // Akatek (Western Q'anjob'al; Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Akatek language" (table letter = IPA, long vowels, variants of the sounds with examples) and "Mayan languages" (ALMG letters); stress:
-// R. Bennett, "Mayan phonology" (2016) section 6.1, after England 2001: the last syllable of a word at the end of a phrase (inside a phrase the first; not done here).
 // x is ʂ, xh ʃ, tx ʈʂ; j is x, at the start of a word h; n is m before p and ɓ, ŋ before k and q. A word that begins with a vowel letter begins with ʔ.
-// Final p and k are aspirated (Spanish Wikipedia "Idioma acateco", after Zavala). In the older spelling of the Bible c/qu is k, c'/q'u kʼ and ẍ ʃ, and they are read so;
-// its k and k' are the uvulars q and qʼ (k'inal, Academy qʼinal), but k and kʼ are always read as in the Academy's spelling.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Akateko, section 3.2.2.2 (almg.org.gt/gramatica), and Vocabulario Akateko (almg.org.gt/vocabulario): 1 to 380, counted
-// towards the next twenty (jun skaawinaj 21, jun swajwinaj 101, joolajoneb' sjujlajonk'al 335). oxlajonk'al 260 is not listed there alone, only as yoxlajonk'al; the others not listed are formed by the
-// same rule. From 381 on the Spanish words (borrowed); the grammar's motz 400 and tx'uy 8000 are its own new words.
+// Final p and k are aspirated. In the older spelling of the Bible c/qu is k, c'/q'u kʼ and ẍ ʃ, and they are read so; its k and k' are the uvulars q and qʼ
+// (k'inal, Academy qʼinal), but k and kʼ are always read as in the Academy's spelling.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Akateko, section 3.2.2.2, and Vocabulario Akateko: 1 to 380, counted towards
+// the next twenty (jun skaawinaj 21, jun swajwinaj 101, joolajoneb' sjujlajonk'al 335). oxlajonk'al 260 is not listed there alone, only as yoxlajonk'al; the
+// others not listed are formed by the same rule. From 381 on the Spanish words (borrowed); the grammar's motz 400 and tx'uy 8000 are its own new words.
 name = Akatek
 alias = akateko acateco kanjobal-western knj-gt
 script = Latn

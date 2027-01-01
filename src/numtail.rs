@@ -4,10 +4,7 @@
 //!
 //! Runs before the other passes over the text (`signs` in lib.rs). A numeral it does not know how to join is left alone.
 //!
-//! Sources: Georgian: the numerals page of the grammar at peacebridge.ge (მე-15, 21-ე, XX without an ending; ორმა, ორით; რვა and ცხრა
-//! lose their vowel; only the last part of a numeral takes the ending). Mongolian: Unicode CLDR (common/main/mn.xml) writes the
-//! months "1-р сар" in short and "нэгдүгээр сар" in full. Kazakh, Kyrgyz, Armenian, Azerbaijani: Unicode CLDR (rbnf, main). Malayalam:
-//! Unicode CLDR (common/rbnf/ml.xml) for the ordinals, Wikipedia "Malayalam grammar" for അത് : അതിൽ, അതിന്, മരം : മരത്തിൽ.
+//! Malayalam: അതിൽ, അതിന്, മരം: മരത്തിൽ.
 
 use crate::{az, days, ka, ml, mn, norm, Lang};
 

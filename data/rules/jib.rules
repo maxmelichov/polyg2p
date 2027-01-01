@@ -1,13 +1,11 @@
 // Jibu (Taraba State, Nigeria), present orthography.
-// Source: Wikipedia "Jibu language", after Bradley, Jibu Narrative Discourse Structure (1971): letters of the present and the older system with their sounds, and Psalm 100
-// in spelling and IPA.
 // Nasalization, rounding and palatalization belong to the syllable: w and y after the consonant are ʷ ʲ, nn at the end of a syllable is a nasal vowel (myann mʲã,
 // jonn ʒõ), a single n is n. sh ʃ, j ʒ, ng ŋ, r ɾ, 'd ɗ (words from Hausa), mp m͡p at the beginning.
-// Hidden: vowels. Nine vowels are written with three letters: a is a æ ɛ e ɔ, i is i or ɨ, o is o (u stands in borrowed words). Each letter is read with its most frequent
-// sound: in the transcribed psalm a is [a] in 65 of 72 cases, i is [i] in 63 of 75. No source gives a rule for the others.
+// Hidden: vowels. Nine vowels are written with three letters: a is a æ ɛ e ɔ, i is i or ɨ, o is o (u stands in borrowed words). No source gives a rule for the
+// others.
 // Tone: high á ˥ and low à ˩ are written and read; the base tone and in present texts the lowered mid tone are not written.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Jibu": by twenties; dari 100 and dubu 1000 from Hausa.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: by twenties; dari 100 and dubu 1000 from Hausa.
+// 0 is read in English; this is our choice.
 name = Jibu
 alias = jib-ng
 script = Latn

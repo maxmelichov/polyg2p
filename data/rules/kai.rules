@@ -1,14 +1,10 @@
 // Karekare (Karai-karai), Yobe and Bauchi States, Nigeria.
-// Sources: the spelling pages of the Karekare-English-Hausa Dictionary (Gambo and others, ed. Schuh, Yobe Languages Research Project, 2009);
-// Wikipedia "Karai-karai" (alphabet, digraphs).
-// Spelled like Hausa: ɓ ɗ implosive, ƙ ejective, ʼy ʼw glottalised, c t͡ʃ, j d͡ʒ, sh ʃ. tl (also lh) is ɬ, dl (also lz) ɮ. hn stands for t, d or ɗ with
-// nasal release, which the spelling does not tell apart: tn̩ is written. nn- at the start of a word is a syllabic n + n. Short i and u between
-// consonants are one vowel, ə. r is read r: it also covers the flap ɽ, which the dictionary does not mark.
-// Ordinary text marks neither length nor tone and nothing is guessed. Marks are read when written: a macron or a double vowel is long;
-// ˩ grave, ˥ acute, ˥˩ circumflex, ˩˥ hachek (in the dictionary a vowel without a mark is high).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Karekare" (U. Seibert, M. Barde), 1 to 200, 1000 and 2000,
-// written with the long vowels, without tone. 300 to 900 are built from the hundred like dubu beelu 2000, which no source confirms.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Spelled like Hausa: ɓ ɗ implosive, ƙ ejective, ʼy ʼw glottalised, c t͡ʃ, j d͡ʒ, sh ʃ. tl (also lh) is ɬ, dl (also lz) ɮ. hn stands for t, d or ɗ with nasal
+// release, which the spelling does not tell apart: tn̩ is written. nn- at the start of a word is a syllabic n + n. Short i and u between consonants are one
+// vowel, ə. r is read r: it also covers the flap ɽ, which the dictionary does not mark.
+// Ordinary text marks neither length nor tone and nothing is guessed. Marks are read when written: a macron or a double vowel is long; ˩ grave, ˥ acute, ˥˩
+// circumflex, ˩˥ hachek (in the dictionary a vowel without a mark is high). 300 to 900 are built from the hundred like dubu beelu 2000, which no source confirms.
+// 0 is read in English; this is our choice.
 name = Karekare
 alias = karai-karai karekare kerrikerri
 script = Latn

@@ -1,10 +1,8 @@
 // Noon (Senegal, around Thiès), the Latin orthography of the decree of 2005: an acute accent on é í ó ú and the dieresis of ë mark the +ATR vowels.
-// Sources: Wikipedia "Noon language" (vowels and consonants with their letters, orthography) and French Wikipedia "Noon (langue)".
-// Vowels without a mark are [ɛ ɪ ɔ ʊ a]; doubled ones are long and only the first letter carries the mark. mb nd ñj ŋg are nasal + voiced stop;
-// ɓ ɗ ƴ implosives. A vowel at the start of a word has a glottal stop that is not written. No source states the stress: none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Noon", in IPA, spelled here with the letters above.
+// Vowels without a mark are [ɛ ɪ ɔ ʊ a]; doubled ones are long and only the first letter carries the mark. mb nd ñj ŋg are nasal + voiced stop; ɓ ɗ ƴ implosives.
+// A vowel at the start of a word has a glottal stop that is not written. No source states the stress: none is written.
 // Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Noon
 alias = serer-noon
 script = Latn

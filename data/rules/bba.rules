@@ -1,9 +1,6 @@
 // Baatonum / Bariba (Benin, Nigeria), Beninese orthography.
-// Sources: Wikipedia "Bariba language" (alphabet, phonemes, numbers 1 to 200); French Wikipedia "Bariba (langue)" (letter values, tilde = nasal
-// vowel); C. Chanard, "Systèmes alphabétiques des langues africaines", bariba table (letters with their sounds).
-// Texts are often written without the tilde: n after a vowel is then read as n, nothing is guessed. Only some words carry tone marks; they are read.
-// Numbers: the table 0 to 200 of French Wikipedia "Bariba (langue)"; 400 to 1000 and 2000 (nɔrɔbun suba yiru) from Manessy and Barassounon in Chan's
-// "Numeral Systems of the World's Languages" (Numeralbank copy). ka joins the parts there up to 199; it is used the same way above 200.
+// Texts are often written without the tilde: n after a vowel is then read as n, nothing is guessed. Only some words carry tone marks; they are read. ka joins the
+// parts there up to 199; it is used the same way above 200.
 name = Baatonum
 alias = bariba baatonu batonu baruba bba-bj
 script = Latn

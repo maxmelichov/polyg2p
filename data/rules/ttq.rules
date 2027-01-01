@@ -1,12 +1,10 @@
-// Tawellemmet (Tamajaq of the Iwellemmeden; Niger, Mali), the Latin alphabet of Niger (decree 214-99 of 1999).
-// Sources: Wikipedia "Tawellemmet language" (the alphabet with the IPA value of every letter), French Wikipedia "Tawellemmet" (the decrees, the letters);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tawallammat Tamajaq, Niger".
+// Tawellemmet (Tamajaq of the Iwellemmeden; Niger, Mali), the Latin alphabet of Niger.
 // A circumflex marks the long vowels (â aː), ă is [ɐ], ǝ [ə]. A dot below marks an emphatic consonant. Doubled consonants are long.
 // ǧ is d͡ʒ, j ʒ, ǰ ɟ, ɣ ʁ, x x. Tamasheq of Mali has other values for a ă j x: tmh.rules.
 // The accent is not written and no source here gives its rule: none.
-// Numbers: the dot of the source stands for the emphasis of the whole word; it is written here where the alphabet has the letter (ṭ ṣ). d joins the
-// units before iyyan and ǝššin, else ǝd (source); that ǝd also joins the rest after a hundred is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: the dot of the source stands for the emphasis of the whole word; it is written here where the alphabet has the letter (ṭ ṣ). d joins the units before
+// iyyan and ǝššin, else ǝd (source); that ǝd also joins the rest after a hundred is assumed.
+// 0 is read in French; this is our choice.
 name = Tawellemmet
 alias = tawallammat iwellemmeden
 script = Latn

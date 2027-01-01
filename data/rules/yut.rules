@@ -1,8 +1,7 @@
 // Yopno or Yupna (Madang and Morobe Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Yopno language" (consonants p t k b d ɡ s m n ŋ l j, words with ɨ and w); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yopno" (W. Reed: number words with ɨ ŋ r).
-// ɨ and ŋ are as in IPA, y is j. w and r are written in the texts and in the words of the sources but are missing in the table; they are read w and ɾ. j is rare and has the value of the
-// Tok Pisin letter. Stress is not described in the sources opened.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// ɨ and ŋ are as in IPA, y is j. w and r are written in the texts and in the words of the sources but are missing in the table; they are read w and ɾ. j is rare
+// and has the value of the Tok Pisin letter. Stress is not described in the sources opened.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Yopno
 alias = yopno yupna
 script = Latn

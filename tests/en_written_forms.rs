@@ -2,6 +2,8 @@
 //! Uses the English data committed with the Python package.
 use polyg2p::{G2p, Lang};
 
+mod cpu_time;
+
 fn g2p() -> G2p {
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
     assert!(dir.join("en.lex").exists(), "no English data in {}", dir.display());
@@ -99,16 +101,26 @@ fn dropped_g() {
     }
 }
 
-/// The search for quotation marks is bounded: ten times the text takes about ten times as long, not a hundred.
+/// The search for quotation marks is bounded: eight times the text takes about eight times as long, not 64 times. Processor time, and the texts are
+/// read in turns, so that a busy machine slows both; the least time of each counts.
 #[test]
 fn dropped_g_is_linear() {
     let g = g2p();
-    let time = |n: usize| {
-        let t = "He was takin' it and leavin' them. ".repeat(n);
-        (0..3).map(|_| { let s = std::time::Instant::now(); g.phonemize(&t, Lang::En); s.elapsed() }).min().unwrap()
+    let text = |n: usize| "He was takin' it and leavin' them. ".repeat(n);
+    let (short, long) = (text(2000), text(16000));
+    let time = |t: &str| {
+        let from = cpu_time::now();
+        std::hint::black_box(g.phonemize(t, Lang::En));
+        cpu_time::now() - from
     };
-    let (one, ten) = (time(800), time(8000));
-    assert!(ten < one * 40, "{one:?} {ten:?}");
+    let (mut one, mut eight) = (f64::MAX, f64::MAX);
+    for _ in 0..12 {
+        (one, eight) = (one.min(time(&short)), eight.min(time(&long)));
+        if eight < one * 24.0 {
+            return;
+        }
+    }
+    panic!("{one} s, {eight} s");
 }
 
 #[test]

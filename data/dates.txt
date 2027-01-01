@@ -1,4 +1,4 @@
-// dates written in digits; from the Unicode CLDR, common/main (Unicode License v3), by tools/cldr_dates.py
+// dates written in digits; from the Unicode CLDR, common/main (Unicode License v3)
 ady	{d} {m} {y}	щылэмазэм|мэзаем|гъэтхапэм|мэлылъфэгъум|жъоныгъуакӏэм|мэкъуогъум|бэдзэогъум|шышъхьэӏум|ӏоныгъум|чъэпыогъум|шэкӏогъум|тыгъэгъазэм
 af	{d} {m} {y}	Januarie|Februarie|Maart|April|Mei|Junie|Julie|Augustus|September|Oktober|November|Desember
 ak	{d} {m} {y}	Ɔpɛpɔn|Ɔgyefoɔ|Ɔbɛnem|Oforisuo|Kɔtɔnimma|Ayɛwohomumu|Kutawonsa|Ɔsanaa|Ɛbɔ|Ahinime|Obubuo|Ɔpɛnimma

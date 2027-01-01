@@ -1,15 +1,10 @@
-// Northern Mansi (Sosva, the literary language), Cyrillic with macrons for long vowels. т л н are soft and с is [ɕ] before и е ё ю я ь;
-// щ is [ɕ]; кв is [kʷ]. ы is [i] in the first syllable and in a final open one, [ɪ] before г, else the reduced [ə]; у before м and п of
-// later syllables is a rounded reduced vowel [ɞ].
-// Stress on the first syllable, secondary on every later odd one (Rombandeeva 1989).
-// Sources: Wikipedia "Northern Mansi" (after Kálmán 1989, Honti 1998), Russian Wikipedia "Мансийский язык", Chan, Numeral
-// Systems (S. Pawlas; number words). 7 and 100 are the same word, са̄т; яныг "big" before 100 tells them apart (Chan, and Wikipedia:
-// 100 са̄т / яныгса̄т, 101 яныгса̄т аква). The file always reads 100 so. 201 is китса̄т аква, without яныг. From 91 to 99 the ten comes first,
-// without нупыл (Wikipedia after Rombandeeva 2017, p. 105).
+// Northern Mansi (Sosva, the literary language), Cyrillic with macrons for long vowels. т л н are soft and с is [ɕ] before и е ё ю я ь; щ is [ɕ]; кв is [kʷ]. ы
+// is [i] in the first syllable and in a final open one, [ɪ] before г, else the reduced [ə]; у before м and п of later syllables is a rounded reduced vowel [ɞ].
+// Stress on the first syllable, secondary on every later odd one. 7 and 100 are the same word, са̄т; яныг "big" before 100 tells them apart (100 са̄т / яныгса̄т,
+// 101 яныгса̄т аква). The file always reads 100 so. 201 is китса̄т аква, without яныг. From 91 to 99 the ten comes first, without нупыл.
 name = Northern Mansi
 alias = mns-nor
 script = Cyrl
-gold = wikt_mns-nor
 decimal = запятай
 minus = минус
 

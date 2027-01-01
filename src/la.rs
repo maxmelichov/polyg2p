@@ -1,5 +1,4 @@
-//! Latin grapheme-to-phoneme: the classical restored pronunciation (as espeak-ng's `la` voice and
-//! WikiPron's `lat_latn_clas`, not the ecclesiastical one: `c` is always `k`, `v` is `w`, `ae` `aɪ`). Rules only.
+//! Latin grapheme-to-phoneme: the classical restored pronunciation (`c` is always `k`, `v` is `w`, `ae` `aɪ`). Rules only.
 //!
 //! Notation follows espeak-ng's `la`: short vowels `a ɛ ɪ ɔ ʊ` (vowel length is not written in plain
 //! text, so every vowel is read short, as espeak does), diphthongs `aɪ aʊ ɔɪ ɛʊ ʊɪ` for `ae au oe eu ui`,
@@ -9,7 +8,6 @@
 //! sonorants and fricatives as two letters (`ille`, `summus`); `b` before `s t` is `p` (`absum` ˈapsʊm,
 //! Allen's rule, which espeak does not apply: ˈabsʊm).
 //!
-//! The prefix `ad-` assimilates (`adsentor` assentor, `adfor` atfor) as in the spelling variants of the gold.
 //!
 //! Stress is the classical rule, which needs the quantity of the penultimate syllable: a word of two
 //! syllables is stressed on the first; of three or more on the penult if it is heavy (a diphthong, or a
@@ -19,7 +17,6 @@
 //! `-icus -idus -ulus -ibus`, `-erat -imus`), where espeak reads every open penult light; a long one is written
 //! `Vː` as espeak writes a macron (`amicus` = `amīcus` amˈiːkʊs, `Rōma` rˈoːma). Written macrons are always obeyed.
 //!
-//! The gold is scored without vowel length and quality of the short/long pairs (see the results page).
 //! Ecclesiastical Latin (`c` as `tʃ` before e i, `ae` as `e`, `v` as `v`) is not provided.
 
 use crate::Out;

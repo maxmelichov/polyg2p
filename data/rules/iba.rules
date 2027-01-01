@@ -1,12 +1,9 @@
-// Iban (jaku Iban), Sarawak spelling.
-// Sources: Wikipedia "Iban language" (sounds, spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Iban"; 0 is
-// the Malay word. From 1,000,000 on the digits are read.
-// ch is t͡ʃ, e is ə. The spelling does not write the glottal stop after a last vowel (mata, padi / akaʔ, anuʔ) and does not
-// separate e and ə. i and u before a last ng, k are said iə, uə. Stress on the penult.
+// Iban (jaku Iban), Sarawak spelling. From 1,000,000 on the digits are read.
+// ch is t͡ʃ, e is ə. The spelling does not write the glottal stop after a last vowel (mata, padi / akaʔ, anuʔ) and does not separate e and ə. i and u before a
+// last ng, k are said iə, uə. Stress on the penult.
 name = Iban
 alias = iba-my sea-dayak
 script = Latn
-gold = iba_latn_broad
 apostrophe = ʼ
 decimal = titik
 thousands = ,
@@ -136,7 +133,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

@@ -1,9 +1,8 @@
 // Cubeo, Pãmié (Vaupés, Colombia).
-// Letters: ʉ = [ɨ], c qu = [k], ch = [t͡ʃ], đ = [ð], j = [x], ñ = [ɲ], r = [ɽ]; v is [v] before i e and between two a, else close to [w]; y = [j] after i, else [d͡ʒ]; tilde = nasal.
+// Letters: ʉ = [ɨ], c qu = [k], ch = [t͡ʃ], đ = [ð], j = [x], ñ = [ɲ], r = [ɽ]; v is [v] before i e and between two a, else close to [w]; y = [j] after i, else
+// [d͡ʒ]; tilde = nasal.
 // Stress: the second syllable, unless an accent is written.
-// Hidden: nasality spreads to the right through a word and is written once.
-// Sources: "Escribamos cubeo" (López 1974, https://archive.org/details/rosettaproject_cub_ortho-1: letters and accent); N. Morse and M. Maxwell, phonology of Cubeo
-// (https://archive.org/details/rosettaproject_cub_phon-1), who call r a flap. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cubeo.htm: 1 to 4 here; published texts use Spanish words for larger ones.
+// Hidden: nasality spreads to the right through a word and is written once. Numbers: 1 to 4 here; published texts use Spanish words for larger ones.
 name = Cubeo
 alias = pamie
 script = Latn

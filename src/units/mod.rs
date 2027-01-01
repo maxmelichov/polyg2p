@@ -14,8 +14,6 @@
 //! the symbol ends there (no letter or digit follows). One-letter symbols are refused in the places `norm.rs` lists
 //! (`2021 l'Italia`, `20 с лишним`, `$5 m`).
 //!
-//! The words for speeds, bytes, watt-hours and degrees that the tables of the smaller languages lacked are those of the Unicode
-//! CLDR (common/main, units, long forms; Unicode-3.0).
 //!
 //! Families: `germanic.rs`, `romance.rs`, `slavic.rs`, `asia_africa.rs` (South and East Asian and African
 //! languages), `other.rs` (everything else).

@@ -52,7 +52,7 @@ pub(crate) const ABBREV: &[(&str, &str)] = &[
     ("ft", "forint"), ("dr", "doktor"), ("kft", "káefté"), ("zrt", "zérté"), ("nyrt", "ennyérté"), ("bt", "béti"),
     ("szt", "szent"), ("am", "amúgy"),
     ("ea", "előadás"), ("tkp", "tulajdonképpen"), ("sztm", "szerintem"),
-    ("ker", "kerület"), ("pu", "pályaudvar"), ("isk", "iskola"), ("ált", "általános"), ("kb", "körülbelül"),
+    ("ker", "kerület"), ("pu", "pályaudvar"), ("isk", "iskola"), ("ált", "általános"),
     ("uő", "ugyanő"), ("ua", "ugyanaz"), ("hrsz", "helyrajzi szám"), ("ny", "enny"), ("ly", "ejj"),
     ("cs", "csé"), ("sz", "essz"), ("zs", "zsé"), ("gy", "gyé"), ("ty", "tyé"), ("dz", "dzé"), ("dzs", "dzsé"),
 ];
@@ -78,7 +78,7 @@ const PHON: &[(&str, &str)] = &[
     ("rap", "rˈɛp"), ("puzzle", "pˈaːzɛl"), ("washington", "vˈɑʃinkton"), ("washingtoni", "vˈɑʃinktoni"),
     ("workshop", "vˈørkʃop"), ("soul", "sˈoːl"), ("go", "ɡˈoː"), ("texas", "tˈɛksɑs"), ("texasi", "tˈɛksɑsi"),
     ("web", "vˈɛb"), ("weboldal", "vˈɛboldɑl"), ("windows", "vˈindoːz"), ("microsoft", "mˈɑjkrosoft"),
-    ("free", "frˈiː"), ("team", "tˈiːm"), ("design", "dizˈɑjn"), ("business", "bˈiznis"),
+    ("free", "frˈiː"), ("team", "tˈiːm"), ("business", "bˈiznis"),
     ("manager", "mˈɛnɛdʒɛr"), ("live", "lˈɑjv"), ("like", "lˈɑjk"), ("cool", "kˈuːl"), ("jazz", "dʒˈɛz"),
     ("whisky", "vˈiski"), ("quiz", "kvˈiz"), ("baby", "bˈeːbi"), ("party", "pˈaːrti"), ("sexy", "sˈɛksi"),
     ("hobby", "hˈobːi"), ("hobbi", "hˈobːi"), ("szexi", "sˈɛksi"),
@@ -260,12 +260,12 @@ fn stress_first(name: &str) -> String {
     format!("{}ˈ{}", &name[..pos], &name[pos..])
 }
 
-// ==== dev-only block: no second source, backed only by development words; empty the lists to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out ====
 /// cseh, éh: silent h before a consonant (éhség) and in Csehország.
 const MUTE_H_DEV: &[&str] = &["cse", "é"];
 /// Thaiföld with a long aː.
 const THAI_DEV: &[&str] = &["thai"];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// Greedy longest-match of the Hungarian (multi)graphs.
 fn letters_to_segs(c: &[char]) -> Vec<Seg> {
@@ -307,7 +307,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         if ch == 'c' && at(i + 1) == 's' && at(i + 2) == 'z' {
             hit = None;
         }
-        // harminchat, lánchíd, tánchoz: c + h over the seam, not ch (rests on development words)
+        // harminchat, lánchíd, tánchoz: c + h over the seam, not ch
         if ch == 'c' && at(i + 1) == 'h' {
             let rest: String = c[i + 1..].iter().collect();
             if matches!(rest.as_str(), "hoz" | "hez" | "höz") && i > 1 && c[0] != 's' || i > 0 && c[i - 1] == 'n' && ["hat", "hét", "három", "hárm", "híd"].iter().any(|x| rest.starts_with(x)) {
@@ -316,8 +316,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 continue;
             }
         }
-        // the h of céh, düh, juh, méh, rüh may be silent before a consonant: méhtől [métől] (AkH. 12, point 74, https://helyesiras.mta.hu/helyesiras/default/akh12);
-        // MUTE_H_DEV has the words that point does not name. th is t in old family names and German names, Csáth [csát], Werther [verter] (same rules, the lists of old letters and of foreign names)
+        // the h of céh, düh, juh, méh, rüh may be silent before a consonant: méhtől [métől] (AkH. 12, point 74); MUTE_H_DEV has the words that point does not name. th is
+        // t in old family names and German names, Csáth [csát], Werther [verter] (same rules, the lists of old letters and of foreign names)
         if ch == 'h' {
             let first: String = c[..i].iter().collect();
             let before_c = i + 1 < n && !"aáeéiíoóöőuúüűy".contains(at(i + 1));
@@ -411,8 +411,7 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         segs.push(s);
         i += 1;
     }
-    // dz and dzs are long between vowels and after a vowel at the end (edző, bodza, bridzs)
-    // but for these (en.wikipedia and hu.wikipedia, Dzs): tinédzser, büdzsé, Fudzsi
+    // dz and dzs are long between vowels and after a vowel at the end (edző, bodza, bridzs) but for these: tinédzser, büdzsé, Fudzsi
     const SHORT_DZS: &[&str] = &["tinédzs", "büdzs", "fudzs", "fridzs", "gudzs", "gádzs", "dzsiudzs"];
     let w: String = c.iter().collect();
     let short = w.contains("dzs") && SHORT_DZS.iter().any(|s| w.contains(s));
@@ -629,25 +628,22 @@ fn voice_final(ph: &mut String, next: &str) {
 const SUFFIXES: &[&str] = &[
     "ban", "ben", "ba", "be", "ból", "ből", "nak", "nek", "ra", "re", "ról", "ről", "tól", "től", "hoz", "hez",
     "höz", "ig", "an", "on", "en", "ön", "án", "én", "at", "et", "ot", "öt", "val", "vel", "as", "es", "os", "ös", "ás",
-    "és", "ig", "kor", "nál", "nél", "ként", "szor", "szer", "ször", "tel", "mal", "mel", "gyel", "ttel", "ssal",
+    "és", "kor", "nál", "nél", "ként", "szor", "szer", "ször", "tel", "mal", "mel", "gyel", "ttel", "ssal",
     "ssel", "cal", "cel", "ikén", "ike", "iki", "ei", "ai", "i", "ét", "át", "ért", "ik", "edik", "adik", "odik",
-    "ödik", "es", "ös", "os", "as", "ának", "ének", "ára", "ére", "ában", "ében", "ából", "éből",
+    "ödik", "ának", "ének", "ára", "ére", "ában", "ében", "ából", "éből",
 ];
 
-/// Sentence pass: a hyphenated suffix after a number or acronym is glued to it
-/// without its own stress (espeak: `nɛɟvɛnɲoltsbˌɑn`). Between two words without a
-/// pause only the voicing of obstruents carries over, as inside a word (hat gép
-/// `hɑd ɡeːp`, víz kell `viːs kɛll`; general knowledge of the language, no gold scores it); espeak leaves
-/// every word alone.
+/// Sentence pass: a hyphenated suffix after a number or acronym is glued to it without its own stress (espeak: `nɛɟvɛnɲoltsbˌɑn`). Between two words without a
+/// pause only the voicing of obstruents carries over, as inside a word (hat gép `hɑd ɡeːp`, víz kell `viːs kɛll`; general knowledge of the language); espeak
+/// leaves every word alone.
 pub fn join(outs: &mut [Out]) {
     const NUMBER_ENDS: &[&str] = &[
         "egy", "kettő", "három", "négy", "öt", "hat", "hét", "nyolc", "kilenc", "tíz", "húsz", "harminc", "negyven",
         "ötven", "hatvan", "hetven", "nyolcvan", "kilencven", "száz", "ezer", "millió", "milliárd", "nulla",
     ];
-    // the articles a/az are proclitic: no stress of their own before their noun phrase (Siptár & Törkenczy, The
-    // Phonology of Hungarian: the article is a clitic; en.wiktionary az/egy list only the isolated, stressed form).
-    // Standing alone (before punctuation) they keep it. `egy` and the demonstrative `az a` are not decided by the next
-    // word any more: `egy` keeps its dictionary stress, `az` is always the article.
+    // the articles a/az are proclitic: no stress of their own before their noun phrase (Siptár & Törkenczy, The Phonology of Hungarian: the article is a clitic).
+    // Standing alone (before punctuation) they keep it. `egy` and the demonstrative `az a` are not decided by the next word any more: `egy` keeps its dictionary
+    // stress, `az` is always the article.
     for k in 0..outs.len().saturating_sub(1) {
         if matches!(outs[k].src.as_str(), "a" | "az") && !outs[k].pause_after && !outs[k + 1].ph.is_empty() {
             outs[k].ph = outs[k].ph.replace('ˈ', "");
@@ -714,10 +710,9 @@ fn below_1000(n: u128, last: bool) -> String {
     s
 }
 
-/// Cardinal number words. Up to 2000 one word (ezernyolcszáznegyvennyolc);
-/// above, the thousand-groups are hyphenated (kétezer-huszonnégy), and `word`
-/// stresses each part.
-/// Ordinal `N.` before a lower-case word, 1-99 (hu.wiktionary ötödik: első, második, harmadik, ...).
+/// Cardinal number words. Up to 2000 one word (ezernyolcszáznegyvennyolc); above, the thousand-groups are hyphenated (kétezer-huszonnégy), and `word` stresses
+/// each part.
+/// Ordinal `N.` before a lower-case word, 1-99 (első, második, harmadik, ...).
 /// Compounds take the combining unit form (tizenegyedik, huszonkettedik).
 pub fn ordinal(n: u128) -> Option<Vec<String>> {
     const ALONE: [&str; 10] = ["", "első", "második", "harmadik", "negyedik", "ötödik", "hatodik", "hetedik", "nyolcadik", "kilencedik"];

@@ -1,11 +1,10 @@
 // Mru (Mro; Bandarban, Chin State, Rakhine) in the Mro script (Krama) of Menlay Mro: an alphabet with a letter for each sound, consonants and vowels in line.
-// Source: https://en.wikipedia.org/wiki/Mru_script (letters with IPA, the two word letters), https://en.wikipedia.org/wiki/Mru_language (sounds).
 // Notation: 𖩋 (c ~ ts ~ tsʰ in the table) is t͡ɕ, the affricate of the chart of sounds; 𖩖 is ɛ (ɛ ~ ə), 𖩆 a. 𖩞 by itself is the word tek, 𖩜 by itself hai.
 // The script writes no tones, so the output has none. The sound ɤ of the chart has no letter in the table.
 // Mru in Latin letters is not read: no table of its letters was found.
-// Numbers: Mridul Sangma (Bangladesh) in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mru", the third of four lists, which
-// differ from each other in vowels; written with the letters below, ə as 𖩖. 21 to 99 after the pattern of 11 to 19 and 21 to 29; the hundreds from 200 on end in 𖩌𖩝𖩎𖩎𖩆 kɔmma, as his 200 and the 400 to 700 of M. Lefkowitz's list, the tens in 𖩌𖩝𖩎. No word for zero.
-// 0 is read in Bengali; this is our choice, no source for the language says so.
+// Numbers: written with the letters below, ə as 𖩖. 21 to 99 after the pattern of 11 to 19 and 21 to 29; the hundreds from 200 on end in 𖩌𖩝𖩎𖩎𖩆 kɔmma. No word for
+// zero.
+// 0 is read in Bengali; this is our choice.
 name = Mru
 alias = mro-krama
 script = Mroo

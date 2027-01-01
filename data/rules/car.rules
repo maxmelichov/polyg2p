@@ -1,17 +1,15 @@
-// Kali'na (Carib, Kari'nja), Suriname spelling of Courtz: y = [ɨ], j = [j], w = [ʋ], r the retroflex flap [ɽ], a vowel with a
-// grave accent is followed by [h] (before p t k s) or a glottal stop (before m n r j w and at the end). p t k after a nasal
-// are voiced. After i a consonant is palatal: t [tʲ], k [c], n [ɲ], p m [pʲ mʲ]; s before i is [ʃ]. n at the end of a word
-// makes the vowel nasal. A few words have a glottal stop or a long consonant in place of the long vowel; the spelling does not tell.
+// Kali'na (Carib, Kari'nja), Suriname spelling of Courtz: y = [ɨ], j = [j], w = [ʋ], r the retroflex flap [ɽ], a vowel with a grave accent is followed by [h]
+// (before p t k s) or a glottal stop (before m n r j w and at the end). p t k after a nasal are voiced. After i a consonant is palatal: t [tʲ], k [c], n [ɲ], p m
+// [pʲ mʲ]; s before i is [ʃ]. n at the end of a word makes the vowel nasal. A few words have a glottal stop or a long consonant in place of the long vowel; the
+// spelling does not tell.
 // Long vowels: every second open syllable from the left, not the last; the first of two in a word of two syllables.
-// The stress mark is on the first strong (long or closed) syllable.
-// Sources: Wikipedia "Kalina language". Numbers: H. Courtz, "A Carib grammar and dictionary" (2008), 2.13.1: by twenties, with words of
-// their own for 200 and 300 (380 = atonèpu-karìna itùponaka okupàen-karìna). It stops at 380 and says that loan words replace the higher
-// numbers; 400 (twenty twenties) and everything above are built the same way (ours). No word for zero.
+// The stress mark is on the first strong (long or closed) syllable. Numbers: by twenties, with words of their own for 200 and 300 (380 = atonèpu-karìna itùponaka
+// okupàen-karìna). It stops at 380 and says that loan words replace the higher numbers; 400 (twenty twenties) and everything above are built the same way (ours).
+// No word for zero.
 // Zero: no word in the sources, the Dutch one is read.
 name = Kali'na
 alias = kalina carib karinja galibi
 script = Latn
-gold = car_latn_narrow
 status = indicative
 apostrophe = ʼ
 

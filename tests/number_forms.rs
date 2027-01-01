@@ -77,7 +77,7 @@ fn separators_follow_the_table() {
         }
     }
     let listed = polyg2p::ruleset::all().iter().filter(|e| e.rules().spelling_of.is_none()).count();
-    assert_eq!(n, listed, "run tools/number_separators.py");
+    assert_eq!(n, listed, "docs/number-separators.md lists every rule file");
 }
 
 /// German decades written with digits and the -er ending (1920er, 70ern) are one adjective word.

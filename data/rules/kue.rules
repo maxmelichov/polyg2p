@@ -1,9 +1,10 @@
 // Kuman (Simbu Province, Papua New Guinea), the spelling of the Bible.
-// Sources: J. A. Piau, "The verbal syntax of Kuman" (thesis, Australian National University, 1985: 1 the sounds, their letters and forms); Wikipedia "Kuman language (New Guinea)" (the sounds in IPA, allophones).
-// gl is one sound, a velar l with a stop before it: ɡʟ, at the end of a word kʟ, before a voiceless consonant a voiceless ʟ, before s ɬ. n is ŋ before g and k. k is ɡ between vowels, w β before i and e.
-// b d g begin with a nasal, which is written (mb nd ng) except at the start of a word, where it is weak. The first e of a word is ɛ, o before r ɔ, r at the end of a word a trill.
+// gl is one sound, a velar l with a stop before it: ɡʟ, at the end of a word kʟ, before a voiceless consonant a voiceless ʟ, before s ɬ. n is ŋ before g and k. k
+// is ɡ between vowels, w β before i and e.
+// b d g begin with a nasal, which is written (mb nd ng) except at the start of a word, where it is weak. The first e of a word is ɛ, o before r ɔ, r at the end
+// of a word a trill.
 // The stress is not described there: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Kuman
 alias = kuman chimbu simbu
 script = Latn

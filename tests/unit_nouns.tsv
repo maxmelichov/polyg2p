@@ -1,7 +1,6 @@
-# Nouns of the unit tables and signs that the CLDR does not count or writes in another way: language, gender (m f n, c common), nouns (dictionary form).
-# Bulgarian, Macedonian, Belarusian: the CLDR names no genders; the ending of the nominative singular shows them (consonant m, -a f, -o -e n).
-# The others are the international names of units beside those the CLDR has: decibel and kilovolt go like volt and hertz, compounds like their last noun.
-# ro kilovat oră: kilowatt-oră is masculine in the CLDR.
+# Language, gender (m f n, c common), nouns (dictionary form).
+# Bulgarian, Macedonian, Belarusian: the ending of the nominative singular shows them (consonant m, -a f, -o -e n).
+# Decibel and kilovolt go like volt and hertz, compounds like their last noun.
 be	m	ват вольт гектар герц грам гігабайт гігагерц дэцыбел кілабайт кілават кілагерц кілаграм кіловольт літр мегабайт мегават мегагерц мікраметр міліграм мілілітр міліметр нанаметр ом сантыметр тэрабайт працэнт
 be	n	праміле
 pt	m	decibel megawatt-hora micrómetro nanómetro quilobyte quilohertz quilovolt quilómetro segundo watt-hora quilobit

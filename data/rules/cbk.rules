@@ -1,14 +1,11 @@
 // Chavacano of Zamboanga (Chabacano), in the Spanish-based spelling; the phonemic Filipino-based one is read too.
-// Sources: Wikipedia "Chavacano" (writing system, sounds). Gold: Wiktionary, without the entries that keep spelling letters (c, z, v,
-// accents) in the transcription.
-// Consonants are the Philippine ones: v is b, z and soft c are s, j and soft g are h, f is kept, ll is ʎ, r and rr are one tap,
-// b d g are stops, a glottal stop starts a word that is written with a vowel. The h of Spanish words is silent at the start of a word. Stress as in Spanish: by the accent
-// mark, else on the penult of words in a vowel, n, s and on the last syllable of others. The accent of verbs (comé, llamá), the
-// Spanish infinitives without -r, is often left out in texts; frequent verbs are listed.
+// Consonants are the Philippine ones: v is b, z and soft c are s, j and soft g are h, f is kept, ll is ʎ, r and rr are one tap, b d g are stops, a glottal stop
+// starts a word that is written with a vowel. The h of Spanish words is silent at the start of a word. Stress as in Spanish: by the accent mark, else on the
+// penult of words in a vowel, n, s and on the last syllable of others. The accent of verbs (comé, llamá), the Spanish infinitives without -r, is often left out
+// in texts; frequent verbs are listed.
 name = Chavacano
 alias = chabacano zamboangueno cbk-zam
 script = Latn
-gold = wikt_cbk
 apostrophe = ʼ
 decimal = punto
 thousands = ,
@@ -154,7 +151,6 @@ uste ʔustˈe
 usted ʔustˈed
 tambien tambjˈen
 ole ʔolˈeʔ
-// stress from the accented sentences of tatoeba.org (CC BY 2.0 FR; see NOTICE)
 abandona ʔabandonˈa
 abla ʔablˈa
 abraza ʔabɾasˈa

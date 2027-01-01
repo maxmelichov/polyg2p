@@ -1,13 +1,10 @@
 // Amahuaca (Peru, Brazil) in the SIL spelling of the dictionary, the Bible and the UN text: h is the glottal stop, j is h, u is ɨ, z is s, v is w.
-// Sources: native-languages.org, "Amahuaca Pronunciation and Spelling Guide" (letter by letter); Wikipedia "Amahuaca language" (sounds);
-// R. Zariquiey, P. Valenzuela and C. Angulo, "Tono léxico y estructura métrica de la palabra amahuaca" (Lexis 48, 2024: sounds, nasal vowels, tone);
-// C. Karadamou in E. Chan, "Numeral Systems of the World's Languages".
-// x is ç, between ç and [x] (Zariquiey et al.); the guide has ʂ. At the end of a word it is "almost a strong j", x (S. Hyde, Diccionario amahuaca, Ministerio de Educación and
-// ILV, 1980, page on the alphabet). v is w, for some β. o is between o and u. Doubled vowels are long.
-// n after a vowel and not before one makes the vowel nasal; the n itself is heard inside the word and lost at its end (a simplification: it is lost in
-// even syllables).
+// x is ç, between ç and [x]; the guide has ʂ. At the end of a word it is "almost a strong j", x. v is w, for some β. o is between o and u. Doubled vowels are
+// long.
+// n after a vowel and not before one makes the vowel nasal; the n itself is heard inside the word and lost at its end (a simplification: it is lost in even
+// syllables).
 // Tone: one high tone, not predictable and not written in most texts; a written acute is ˥, no mark means that nothing is known. There is no stress.
-// Numbers: 1 to 5 (C. Karadamou, put in this spelling), larger ones are Spanish.
+// Numbers: 1 to 5, larger ones are Spanish.
 name = Amahuaca
 alias = amawaka
 script = Latn

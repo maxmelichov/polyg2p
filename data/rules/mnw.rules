@@ -1,19 +1,13 @@
 // Mon (Myanmar, Thailand), Mon form of the Myanmar script.
-// Sources: M. Jenny, "The Verb System of Mon" (University of Zurich, 2005), section 1.5: letters, the two registers, inherent vowels, vowel
-// signs, sample syllables, presyllables, initial clusters; Wikipedia "Mon alphabet" (values of every letter and vowel sign after clear and
-// breathy consonants) and "Mon language".
-// A syllable is clear or breathy by its first consonant: g gh j jh d dh b bh and the sonorants are breathy, the others clear; a sonorant
-// after a clear consonant is clear. The breathy register is written with ̤ under the vowel. The spelling is historical and has more than one
-// reading for many rhymes (ံ is m or ʔ, ု ူ ဳ vary by word); the rules give the commonest one, and the frequent words that Jenny writes otherwise
-// (not, get, exist, finish, the particle ra, one) are read by themselves, also inside a phrase written without spaces. No word stress is described.
-// Presyllables have ə and no register; voiced letters, s and th in them are h, t is k (Jenny).
-// Numbers: Jenny in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in the usual spelling;
-// 5, 6 and 1000 are in [words], because he has pəsɔn, pərao, ŋìm. From a million on, for which no word was found, the digits are read.
+// A syllable is clear or breathy by its first consonant: g gh j jh d dh b bh and the sonorants are breathy, the others clear; a sonorant after a clear consonant
+// is clear. The breathy register is written with ̤ under the vowel. The spelling is historical and has more than one reading for many rhymes (ံ is m or ʔ, ု ူ ဳ
+// vary by word). No word stress is described.
+// Presyllables have ə and no register; voiced letters, s and th in them are h, t is k.
+// Numbers: 5, 6 and 1000 are in [words], because he has pəsɔn, pərao, ŋìm. From a million on, for which no word was found, the digits are read.
 name = Mon
 alias = mnw-mm mnw-th
 script = Mymr
 thousands = ,
-gold = mnw_mymr_broad
 
 [classes]
 // sonorants, breathy unless a clear consonant stands before them
@@ -65,7 +59,7 @@ R = L H
 သ္မ > မှ
 သၠ > လှ
 သ္ၚ > ဟ
-// t is dropped before ŋ and leaves the clear register (Jenny: tṅay "day")
+// t is dropped before ŋ and leaves the clear register (tṅay "day")
 တ္ၚ > G / (#|်|း|ံ)_
 သွ > ဝှ
 သြ > သ / (#|်|း|ံ)_
@@ -85,8 +79,8 @@ R = L H
 // registers
 0 > L / {LB}{M}*_~({M}|်) | {LP}{N}{M}*_~({M}|်) | [ၚညဉနမယရလဝ]ှ_~်
 0 > H / {HB}{M}*_~({M}|်) | {N}[ျြွၠ]*_~({M}|်|L)
-// frequent words that do not follow the general values (Jenny 2005: hùʔ 2.3, kɤ̀ʔ 6.3.12, nùm 2.5.4.3, raʔ and noŋ 5); Mon writes them together with
-// the words around them. ရ and ရောၚ် are the particles at the end of a phrase
+// frequent words that do not follow the general values (hùʔ 2.3, kɤ̀ʔ 6.3.12, nùm 2.5.4.3, raʔ and noŋ 5); Mon writes them together with the words around them. ရ
+// and ရောၚ် are the particles at the end of a phrase
 ဟွLံ > ဟHု / _~({C}်)
 ဂွHံ > ဂE / _~({C}်)
 နွHံ > နHုံ / _~({C}်)
@@ -225,7 +219,6 @@ Lု > ɜ / _[ကၚ]်
 Lု > u / _{C}်
 Lုံ > um
 Lုဲ > ui
-// "finish, then", Jenny 6.3.16
 Lုဲ > oə / တ_
 Lူ > ao
 Lူ > u / [စဆသ]_ | _{C}်
@@ -276,7 +269,6 @@ Hေ > o̤i / _က်
 Hေံ > e̤ʔ
 Hေဲ > ɛ̤a
 Hဲ > o̤a
-// "one", mùə in Jenny
 Hဲ > ṳə / မွ_
 Hော > ɜ̤
 Hော > o̤ / _{C}်
@@ -300,7 +292,6 @@ h > 0 / hə_[mnlɲ]
 none
 
 [words]
-// numbers as Jenny has them in Chan's list
 မသုန် pəsɔn
 တရဴ pərao
 လ္ၚီ ŋi̤m

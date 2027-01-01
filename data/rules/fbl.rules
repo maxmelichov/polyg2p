@@ -1,11 +1,9 @@
-// West Albay Bikol (Polangui and Balugo, Albay), in the practical orthography of N. Borja.
-// Source: N. Borja, "Diaspora Documentation of West Albay Bikol" (CUNY Graduate Center, 2024), section 3.1 (tables of consonants and vowels with their
-// letters, the changes ts, siy, diy, ai, au) and table 3.3: the letters have their IPA values except y [j], ng [ŋ], j [dʒ] and the acute, a long vowel.
+// West Albay Bikol (Polangui and Balugo, Albay), in its practical orthography.
 // The spelling "resembles that of Filipino", so ’ and ʔ are the glottal stop, r is a tap, and the letters c ñ of loans are read as there.
-// ɨ is written ɨ. Not written and not marked: the high vowels lowered at the end of a word in fast speech beyond the o already in the spelling, and the
-// fused vowels of casual speech (kaɨn as [kəɨn] or [kɨːn]). The source puts the prominence on the last syllable only at the level of the phrase, so no
-// stress is written.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// ɨ is written ɨ. Not written and not marked: the high vowels lowered at the end of a word in fast speech beyond the o already in the spelling, and the fused
+// vowels of casual speech (kaɨn as [kəɨn] or [kɨːn]). The source puts the prominence on the last syllable only at the level of the phrase, so no stress is
+// written.
+// Digits are read in Tagalog; this is our choice.
 name = West Albay Bikol
 alias = polangui balugo fbl-ph
 script = Latn

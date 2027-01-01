@@ -1,4 +1,4 @@
-# stems with o shared by three groups of languages and more, + by five and more (tools/lv_intl.py; Wikidata lexemes CC0, CMUdict, Common Voice CC0)
+# stems with o shared by three groups of languages and more, + by five and more (CMUdict)
 abako
 abandon
 abandoner

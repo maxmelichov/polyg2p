@@ -1,6 +1,5 @@
-// Uyghur in the Latin alphabet ULY (Uyghur Latin Yëziqi, 2008). Same phonology as ug.rules;
-// letters: en.wikipedia.org/wiki/Uyghur_Latin_alphabet. The alphabet of 1964-1984 (ə ɵ ƣ ⱨ ⱪ ⱬ, q for ch, x for sh, h for x, e for ë) is read in
-// words that show one of its own letters; table in ru.wikipedia.org "Уйгурская письменность". The apostrophe parts ng gh sh ch zh and marks a glottal stop.
+// Uyghur in the Latin alphabet ULY. Same phonology as ug.rules. The alphabet of 1964-1984 (ə ɵ ƣ ⱨ ⱪ ⱬ, q for ch, x for sh, h for x, e for ë) is read in words
+// that show one of its own letters. The apostrophe parts ng gh sh ch zh and marks a glottal stop.
 name = Uyghur (Latin script)
 alias = uig-latn ug-latn-cn
 script = Latn
@@ -9,7 +8,6 @@ include = ug
 decimal = pütün
 thousands = ,
 minus = minus
-gold = pairs_ug-latn // tools/pairs_gold.py
 
 [pre]
 q > ch / [əɵƣⱨⱪⱬ]{*}*_ | _{*}*[əɵƣⱨⱪⱬ]
@@ -88,7 +86,7 @@ $ = dollar
 ° = gradus
 
 [units]
-// words: the words of ug.rules (Unicode CLDR) in Latin letters
+// words: the words of ug.rules in Latin letters
 km = kilomëtir
 m = mëtir
 cm = santimëtir

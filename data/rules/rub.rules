@@ -1,12 +1,11 @@
 // Gungu (Lugungu, Uganda), the Latin alphabet with i̱ u̱ for the close vowels.
-// Sources: Wikipedia "Gungu language" (after R. Moe and M. Mbabazi, 2008): the alphabet with the value of each letter, the tables of sounds with their
-// spelling, vowel length, vowel harmony; numbers: M. Diprose in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
 // i u are ɪ ʊ, i̱ u̱ are i u. b is β, bb is b, b̯ is ʋ; b after m is b. c t͡ʃ, j d͡ʒ, ngh ŋ, ng ŋɡ. A consonant + w or y is labialised or palatalised.
 // e o are ɛ ɔ, and e o in a word that has i̱ or u̱ (the source: "generally only" there).
 // Vowels are written short but are long before a nasal + consonant and after a labialised or palatalised consonant. mm nn nny begin with a syllabic nasal.
 // Tone is not written, except for the sign + of the recent past, which is not read. No stress in the sources.
-// Hundreds from 600, and the close vowels of the number words, as printed Lugungu writes them beside the figures. No word for 0 and for the million in the sources.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Hundreds from 600, and the close vowels of the number words, as printed Lugungu writes them beside the figures. No word for 0 and for the million in the
+// sources.
+// 0 is read in English; this is our choice.
 name = Gungu
 alias = lugungu rugungu rub-ug
 script = Latn

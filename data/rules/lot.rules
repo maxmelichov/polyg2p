@@ -1,11 +1,8 @@
 // Otuho (Lotuko, South Sudan), the spelling of present texts: ng for ŋ, h for the x of older books, doubled letters for the strong consonants.
-// Sources: H. Coates, "Otuho Phonology and Orthography", Occasional Papers in the Study of Sudanese Languages 4 (1985, Rosetta Project copy);
-// C. Muratori, "Grammatica Lotuxo" (1938): alphabet, letter by letter, and numbers.
 // Strong and weak: tt t, t θ; dd d, d a flap (tongue blade, written ɽ here); rr r, r ɾ; nn ll ww yy long. At the end of a word only the strong t d r occur.
-// h (x) varies between x ɣ h: read h. f and v are one sound: f. ' at the beginning of a word marks a strong consonant, at the end a glottal stop (mostly
-// left unwritten). Many texts double the letters irregularly, and then t and d come out weak. Vowels: the open and the close set are not told apart in this
-// spelling and are read a e i o u. Tone is not written; there is no stress mark (Muratori: the accent weighs little and is not to be confused with tone).
-// Numbers: Muratori, with his units joined by xo (h' before a vowel or ngwan) and tens, hundreds, thousands by iko. Zero is the English word.
+// h (x) varies between x ɣ h: read h. f and v are one sound: f. ' at the beginning of a word marks a strong consonant, at the end a glottal stop (mostly left
+// unwritten). Many texts double the letters irregularly, and then t and d come out weak. Vowels: the open and the close set are not told apart in this spelling
+// and are read a e i o u. Tone is not written; there is no stress mark (the accent weighs little and is not to be confused with tone). Zero is the English word.
 name = Otuho
 alias = lotuko lotuho lotuxo lot-ss
 script = Latn
@@ -29,7 +26,6 @@ C = t d r n l s y w
 [íì] > i
 [óò] > o
 [úù] > u
-// Muratori's sign of a strong consonant at the beginning of a word
 ʼ{C} > {C}{C} / #_
 ñ > ŋ
 
@@ -98,7 +94,7 @@ z > z
 none
 
 [words]
-// written with a plain d, but strong (Muratori, Coates): all
+// written with a plain d, but strong: all
 dang daŋ
 
 [symbols]

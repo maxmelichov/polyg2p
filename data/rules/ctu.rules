@@ -1,14 +1,12 @@
-// Ch'ol (Lakty'añ; Chiapas and Tabasco, Mexico) in the norm of 2011 (a b ch ch' e i j k k' l m n ñ o p p' r s t ts ts' ty ty' u w x y ä ') and in
-// the older letters of the vocabularies of Tumbalá and Tila: ʌ = ä, c qu = k, c' q'u = k', a loose t' where the norm has ty'.
+// Ch'ol (Lakty'añ; Chiapas and Tabasco, Mexico) in the norm of 2011 (a b ch ch' e i j k k' l m n ñ o p p' r s t ts ts' ty ty' u w x y ä ') and in the older
+// letters of the vocabularies of Tumbalá and Tila: ʌ = ä, c qu = k, c' q'u = k', a loose t' where the norm has ty'.
 // ä = [ɨ], j = [x], x = [ʃ], ty = [tʲ], ñ = [ɲ]; ' after a consonant makes it an ejective, elsewhere it is [ʔ], and so is the hyphen before a vowel (ux-ejk).
 // n and m take the place of the next consonant (junp'ej = jump'ej), n is lost before ñ and m; equal consonants in a row are said once.
 // The spelling hides: the [ʔ] that a vowel has before an ejective (ik' = i'k') and that a word has before its first vowel, both shown here; the [ʔ] of the
 // endings -ib and -ob, not shown. Stress on the last syllable.
-// Sources: INALI, "Norma de escritura de la lengua ch'ol" (2011; ch'ol and Spanish: letters, saltillo, hyphen, assimilations); es.wikipedia "Idioma
-// chol" (letters with sounds, numbers 1 to 20); Wikipedia "Chʼol language" (sounds, first glottal stop, stress); fr.wikipedia "Ch'ol" (the older letters).
-// Numbers with the counter for things: "Its'ijbuñtyel ña'alty'añ Ch'ol icha'mojtylel" (INALI and SEP Chiapas 2013; in Ch'ol), pages 12 and 41 to 49 (https://site.inali.gob.mx/pdf/gramatica_chol.pdf):
-// 0 to 41 and all twenties to 400; 21 to 39 count towards forty (junp'ej icha'k'al); bajk' 400, pijk 8000. The numbers between the twenties from 42 on
-// are not listed there: formed by its rule. Above 400 the rest is joined with yik'oty, "and": our choice. From 160,000 on in Spanish (our choice).
+// Numbers with the counter for things: "Its'ijbuñtyel ña'alty'añ Ch'ol icha'mojtylel" (in Ch'ol), pages 12 and 41 to 49: 0 to 41 and all twenties to 400; 21 to
+// 39 count towards forty (junp'ej icha'k'al); bajk' 400, pijk 8000. The numbers between the twenties from 42 on are not listed there: formed by its rule. Above
+// 400 the rest is joined with yik'oty, "and": our choice. From 160,000 on in Spanish (our choice).
 name = Ch'ol
 alias = chol ch'ol ctu-mx
 script = Latn

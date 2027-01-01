@@ -1,9 +1,8 @@
-// Nanai (Naykhin, the literary language of Russia), Cyrillic. и is [ɪ] in words with а or о and [i] in words with э or у (vowel
-// harmony); a vowel before a final н is nasal and the н is silent. Long vowels are read where a macron marks them.
-// No stress mark: no source gives a rule. Sources: Wikipedia "Nanai language", Chan, Numeral Systems (after Avrorin 1959).
+// Nanai (Naykhin, the literary language of Russia), Cyrillic. и is [ɪ] in words with а or о and [i] in words with э or у (vowel harmony); a vowel before a final
+// н is nasal and the н is silent. Long vowels are read where a macron marks them.
+// No stress mark: no source gives a rule.
 name = Nanai
 script = Cyrl
-gold = wikt_gld
 status = indicative
 decimal = запятай
 minus = минус

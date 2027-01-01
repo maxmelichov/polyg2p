@@ -1,9 +1,6 @@
-// North Bolivian Quechua (La Paz: Apolo, Charazani) in the five-vowel Bolivian spelling: aspirates ph th chh kh qh and ejectives
-// pʼ tʼ chʼ kʼ qʼ; j is [h] before a vowel; at the end of a syllable j stands for the fricatives of q [χ] and k [x], and the letter
-// does not say which: it is read [χ], but [x] in uj "one" and before a k. sh is [ʃ].
-// Sources: Wikipedia "South Bolivian Quechua" (sounds, fricatives at the end of a syllable, nasals, open vowels, stress on the
-// penult) and "North Bolivian Quechua"; Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Bolivian Quechua"
-// (M. Hurst, New Tribes Missions; Glottolog: North Bolivian): numbers to 2,000, [ux], [pʰiʃqa], -yoj after ten.
+// North Bolivian Quechua (La Paz: Apolo, Charazani) in the five-vowel Bolivian spelling: aspirates ph th chh kh qh and ejectives pʼ tʼ chʼ kʼ qʼ; j is [h] before
+// a vowel; at the end of a syllable j stands for the fricatives of q [χ] and k [x], and the letter does not say which: it is read [χ], but [x] in uj "one" and
+// before a k. sh is [ʃ].
 // Larger numbers are built the same way to 999,999, then read digit by digit. Zero is the Spanish word.
 name = North Bolivian Quechua
 alias = qul-bo

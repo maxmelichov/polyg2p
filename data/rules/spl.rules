@@ -1,7 +1,6 @@
 // Selepet (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of K. and N. McElhanon and of the New Testament.
-// Sources: K. and N. McElhanon, "Selepet-English dictionary" (Pacific Linguistics C-15, 1970: the letters); K. McElhanon, "Selepet phonology" (Pacific Linguistics B-14, 1970: the sounds and their forms), both pages in the
-// Rosetta Project; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Selepet" (K. McElhanon: number words).
-// â is ɔ. Between vowels w is β, h ɣ and r a flap. e is ɛ at the end of a word and before a vowel, s, h, y, l and r. Between vowels b d g have a full nasal before them, which the New Testament writes (mb nd ŋg).
+// â is ɔ. Between vowels w is β, h ɣ and r a flap. e is ɛ at the end of a word and before a vowel, s, h, y, l and r. Between vowels b d g have a full nasal
+// before them, which the New Testament writes (mb nd ŋg).
 // No source opened states the stress: none is marked. Numbers by twenties up to 119, higher ones in Tok Pisin; the word for 0 is the Tok Pisin one.
 name = Selepet
 alias = selepet

@@ -1,10 +1,8 @@
 // Kaʼapor, Urubú-Kaapor (Maranhão, Brazil), Tupi-Guarani.
 // Letters: x = [ʃ], j = [j], y = [ɨ], ʼ = [ʔ], ng = [ŋ], ngw = [ŋʷ], kw = [kʷ], r = [ɾ]; tilde = nasal; e and o are middle vowels, often open.
 // Stress: mostly the last syllable.
-// Hidden: nasal vowels are often left without the tilde: the spelling is not settled and one word is written in several ways.
-// Sources: R. Caldas, "Uma proposta de dicionário para a língua Kaʼapór" (UnB 2009: sounds, and entries with the written word, its sounds and its phonemes;
-// https://www.etnolinguistica.org/tese:caldas-2009); https://pt.wikipedia.org/wiki/L%C3%ADngua_caapor (variants of spelling with a transcription). Numbers:
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kaapor.htm: hands and feet to 20; "the Kaapor today have used Portuguese numbers": those above 20.
+// Hidden: nasal vowels are often left without the tilde: the spelling is not settled and one word is written in several ways. Numbers: hands and feet to 20; "the
+// Kaapor today have used Portuguese numbers": those above 20.
 name = Kaʼapor
 alias = kaapor caapor
 script = Latn

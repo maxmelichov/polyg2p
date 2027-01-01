@@ -1,10 +1,7 @@
-// Papuan Malay (Indonesian Papua), Latin letters after the Indonesian model.
-// Sources: A. Kluge, "A grammar of Papuan Malay" (Language Science Press, 2017), 2.2-2.4 and 2.6: e is ɛ, o is ɔ, i and u in closed syllables ɪ ʊ, r between
-// vowels ɾ. Stress: 90% of the roots have it on the penult; of those with e in the penult 101 have it on the last syllable (enam, penu, empat, renda) and 61
-// on the penult (bebas, sentu, leher), which the spelling does not tell: the last syllable is taken, but not when it has an e as well; the words of the
-// book's appendix A that differ are listed in [words]. Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Papuan Malay" (A. Kluge): c is t͡ʃ, j is d͡ʒ, transcribed numerals.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Papuan Malay (Indonesian Papua), Latin letters after the Indonesian model. Stress: of those with e in the penult 101 have it on the last syllable (enam, penu,
+// empat, renda) and 61 on the penult (bebas, sentu, leher), which the spelling does not tell: the last syllable is taken, but not when it has an e as well; the
+// words of the book's appendix A that differ are listed in [words]. c is t͡ʃ, j is d͡ʒ, transcribed numerals.
+// 0 is read in Indonesian; this is our choice.
 name = Papuan Malay
 alias = irian-malay papua-malay pmy-id
 script = Latn
@@ -73,7 +70,7 @@ u > ʊ / _{PC}(#|{P})
 final (a|i|u|ɔ|ɪ|ʊ) / ɛ{PC}+_{PC}*#
 penult
 
-// words of the book's lists A.1 to A.3 whose stress the rule misses; only the place of the stress is taken from there (CC BY 4.0, see NOTICE)
+// words of the book's lists A.1 to A.3 whose stress the rule misses
 [words]
 agenda aɡˈɛnda
 agraria aɡrˈaɾia

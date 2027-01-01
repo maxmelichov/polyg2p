@@ -1,7 +1,6 @@
 // Somba-Siawari or Burum-Mindik (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Burum language" (table of letters and sounds, after S. Olkkonen 1994); XPF Corpus, "Somba-Siawari" (the same, allophones, after S. Olkkonen 1985, 1994 and E. Gasaway 1997);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Burum-Mindik" (S. Olkkonen: number words in IPA and partly in the spelling).
-// ö is a rounded central vowel ɵ, q kʷ, gw ɡʷ, j d͡z, z t͡s, h ɣ and at the start of a word h; w is β before e and i. w r h between vowels, the weak forms of p t k, are read as written.
+// ö is a rounded central vowel ɵ, q kʷ, gw ɡʷ, j d͡z, z t͡s, h ɣ and at the start of a word h; w is β before e and i. w r h between vowels, the weak forms of p t
+// k, are read as written.
 // The stress is not described there: none is marked. Numbers up to twenty; the word for 0 is the Tok Pisin one.
 name = Somba-Siawari
 alias = somba-siawari burum burum-mindik mindik somba siawari

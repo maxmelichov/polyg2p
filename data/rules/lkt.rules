@@ -1,10 +1,7 @@
-// Lakota in the Standard Lakota Orthography (LLC): vowel + ŋ is a nasal vowel, č š ž, ȟ [χ], ǧ [ʁ], stops plain / aspirated
-// (ph) / with velar friction (pȟ) / ejective (pʼ). ƞ, n at the end of a syllable and ogonek vowels of older spellings are
-// nasal vowels as well. A short [ə] stands between b, g and l, m (automatic, not written). The accent is written; a word
-// without one is stressed on the second syllable. dak.rules (Dakota) builds on this file.
-// Sources: Wikipedia "Lakota language". Numbers: Wiktionary, translations and category of Lakota numerals (wikčémna
-// núŋpa aké waŋží), and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lakota" (B. Ingham), to 2000; sáŋm "more"
-// joins the rest above 100 (in both it is used above 20). No source was found for a word for a million: from 1,000,000 on numbers are read in English.
+// Lakota in the Standard Lakota Orthography (LLC): vowel + ŋ is a nasal vowel, č š ž, ȟ [χ], ǧ [ʁ], stops plain / aspirated (ph) / with velar friction (pȟ) /
+// ejective (pʼ). ƞ, n at the end of a syllable and ogonek vowels of older spellings are nasal vowels as well. A short [ə] stands between b, g and l, m
+// (automatic, not written). The accent is written; a word without one is stressed on the second syllable. dak.rules (Dakota) builds on this file. Numbers: sáŋm
+// "more" joins the rest above 100 (in both it is used above 20). No source was found for a word for a million: from 1,000,000 on numbers are read in English.
 name = Lakota
 alias = lak lakhota
 script = Latn

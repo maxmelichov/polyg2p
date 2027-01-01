@@ -133,7 +133,7 @@ pub fn word(lw: &str) -> String {
             keep[i - 1] = false;
         }
     }
-    let at = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3).map(|e| n - indic::decode(e, indic::GUJR).len()).filter(|&a| u[a - 1] != U::Vir);
+    let at = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3).map(|e| n - indic::decode(e, indic::GUJR).len()).filter(|&a| a > 0 && u[a - 1] != U::Vir);
     // right to left: the rightmost deletable schwa goes first, its neighbours keep theirs
     for i in (1..n).rev() {
         if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) {

@@ -1,11 +1,8 @@
 // Roviana (New Georgia, Solomon Islands).
-// Sources: Wikipedia "Roviana language" (table of letters and sounds, allophones, stress); E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy, J. Mudge, SIL; number words); Austronesian Basic Vocabulary Database, Roviana list
-// (six is onomo; Chan has vonomo, with a v where he writes β for the letter v in other words).
 // b d q are the prenasalized stops mb nd ŋɡ, v is β, g is ɣ, ng is ŋ (ɲ before i and e), h is voiced between vowels.
 // Stress: the first syllable of a root of two; longer roots have two stresses, on the first and the second syllable, and the file writes only the first.
 // Prefixes, reduplications and the two halves of a compound have stresses of their own, which the spelling does not show. Articles and prepositions have none.
-// 0 is read in Pijin; this is our choice, no source for the language says so.
+// 0 is read in Pijin; this is our choice.
 name = Roviana
 alias = rug-sb
 script = Latn
@@ -65,7 +62,7 @@ initial
 sa na se e si ri pa
 
 [num]
-// 31 to 99 and the numbers over 100 put the unit after the ten without a link and with the short eke, rua, as 11 to 29 do (inferred: over 30 Chan has only the round numbers).
+// 31 to 99 and the numbers over 100 put the unit after the ten without a link and with the short eke, rua, as 11 to 29 do (inferred).
 1: keke
 2: karua
 3: ngeta

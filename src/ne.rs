@@ -4,9 +4,7 @@
 //! * the inherent vowel is `ʌ` (written `ə` unstressed, like espeak); no vowel length in the output;
 //!   `ऐ औ` are `ʌi ʌu`, `ऋ` is `ri`;
 //! * `च छ ज झ` are the affricates `ts tsʰ dz dzʱ`; `श ष स` are all `s`; `व` is `w` (`b` after a nasal);
-//! * the final schwa is dropped after a vowel or after a single consonant and kept after a conjunct
-//!   (measured on the 2 329-word Wiktionary list: after a vowel sign 354 dropped / 66 kept, after
-//!   cons+schwa 173 / 13, after a cluster 38 / 96);
+//! * the final schwa is dropped after a vowel or after a single consonant and kept after a conjunct;
 //! * case markers and postpositions are written attached (`नेपालको`, `उनले`, `घरमा`, `-हरूलाई`): they
 //!   are split off first, the stem loses its final schwa as a free word does (`nepalko`, not `nepaləko`)
 //!   and keeps the stress; the markers are unstressed clitics;
@@ -105,7 +103,7 @@ fn vowel(v: u32) -> &'static str {
     }
 }
 
-/// Letter tagger trained on Google's Nepali pronunciation dictionary (CC BY 4.0, see NOTICE; tools/google_lex.py).
+/// Letter tagger trained on Google's Nepali pronunciation dictionary.
 fn tagger() -> &'static LetTag {
     static T: OnceLock<LetTag> = OnceLock::new();
     T.get_or_init(|| LetTag::from_static(include_bytes!("../data/ne.ltag")))
@@ -134,8 +132,7 @@ fn repair(cs: &[char], ph: &mut [String]) {
             '\u{0902}' if after && vowel && cs[i - 1] <= 'ह' => ph[i] = "m".into(),
             'ँ' | '\u{0902}' if after && vowel => ph[i] = if nasal { "" } else { "\u{0303}" }.into(),
             'ः' if after && vowel && !ph[i].contains('h') => ph[i].clear(),
-            // over a sign that rises above the line ं is written for ँ (भनें, गरें, बैंस; ne.wikipedia.org, अनुस्वार); before a stop only with ऐ औ (चौंतीस, गैंडा),
-            // as केंद्र has its n and बैंक its ŋ
+            // over a sign that rises above the line ं is written for ँ (भनें, गरें, बैंस); before a stop only with ऐ औ (चौंतीस, गैंडा), as केंद्र has its n and बैंक its ŋ
             '\u{0902}' if after && (matches!(cs[i - 1], 'ै' | 'ौ') && !matches!(cs.get(i + 1), Some('क'..='घ')) || matches!(cs[i - 1], 'े' | 'ो' | 'ी') && !cs.get(i + 1).is_some_and(stop)) => ph[i] = if nasal { "" } else { "\u{0303}" }.into(),
             // the source doubles a consonant before another one; one letter is one consonant (स्वतन्त्रता)
             'क'..='ह' if !(i > 1 && cs[i - 1] == '\u{094D}' && cs[i - 2] == cs[i]) => {
@@ -155,8 +152,7 @@ fn vowel_of(c: char) -> &'static str {
     vowel(c as u32 - indic::DEVA)
 }
 
-/// ड ढ are flaps after a vowel (पहाड pəhaɽ, गाडी ɡaɽi, पढ्नु pʌɽʰnu), stops at the start of a word, after a consonant and doubled (अड्डा). Acharya
-/// 1991 and Khatiwada 2009, cited in "Nepali phonology", en.wikipedia.org.
+/// ड ढ are flaps after a vowel (पहाड pəhaɽ, गाडी ɡaɽi, पढ्नु pʌɽʰnu), stops at the start of a word, after a consonant and doubled (अड्डा).
 fn flaps(s: &str) -> String {
     let cs: Vec<char> = crate::chars::vec(&s);
     let mut out = String::with_capacity(s.len());
@@ -171,7 +167,7 @@ fn flaps(s: &str) -> String {
 /// One stem: the tagger's reading, or the rules for a word with a letter the tagger does not know.
 fn read_stem(lw: &str) -> String {
     let w: String = lw.chars().filter(|c| !matches!(c, '\u{200C}' | '\u{200D}' | '-' | '‐' | '\'' | '·')).collect();
-    // the capital, in its three spellings, is said ˈkaʈʰmaɳɖu (en.wiktionary.org, काठमाडौँ; the letters alone would give kaʈʰmaɽʌ̃u)
+    // the capital, in its three spellings, is said ˈkaʈʰmaɳɖu (the letters alone would give kaʈʰmaɽʌ̃u)
     if let Some(rest) = ["काठमाडौ", "काठमाण्डु", "काठमाण्डू"].iter().find_map(|k| w.strip_prefix(k)) {
         return format!("kˈaʈʰmaɳɖu{}", rules(rest.trim_start_matches(['ँ', '\u{0902}'])).replace('ˈ', ""));
     }

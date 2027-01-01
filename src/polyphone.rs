@@ -1,10 +1,9 @@
 //! Context readings for polyphonic characters (Mandarin, Cantonese, Japanese heteronyms).
 //!
-//! One shared character-level transformer encoder ([`crate::tagger`]'s encoder body) and one
-//! classification head over reading classes. For every character that has more than one
-//! reading, the head's logits are masked to that character's own candidate readings
-//! (`char_classes` in the file header) and the arg-max reading is returned with its probability.
-//! Trained by `tools/train_polyphone.py`; weight file = G2PT container, header `"kind": "polyphone"`.
+//! One shared character-level transformer encoder ([`crate::tagger`]'s encoder body) and one classification head over reading classes. For every character that
+//! has more than one reading, the head's logits are masked to that character's own candidate readings (`char_classes` in the file header) and the arg-max reading
+//! is returned with its probability.
+//! Trained; weight file = G2PT container, header `"kind": "polyphone"`.
 //!
 //! The model only *chooses among a character's listed readings*; mapping a reading to phonemes
 //! (pinyin -> IPA, tone sandhi, ...) stays in the caller.

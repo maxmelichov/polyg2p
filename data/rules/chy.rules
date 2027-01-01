@@ -1,12 +1,7 @@
-// Cheyenne (Tsėhésenėstsestotse) in the modern alphabet, after Petter's. Tone: á é ó high, unmarked low, ā mid, â raised high (written as
-// high). A dot marks a voiceless vowel; it takes the h before the next consonant with it. The last vowel of a word is voiceless
-// even without the dot. e is mostly [ɪ].
-// Sources: Wikipedia "Cheyenne language" (after Leman 1979, 1981); cheyennelanguage.org, "History of the Cheyenne Alphabet";
-// native-languages.org, Cheyenne pronunciation guide (last vowel, voiceless vowel before h).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Cheyenne" (W. and E. Leman, 1990), the forms used in
-// counting; above 100 speakers mostly use English, and the source is not sure of the words. Hundreds with tens and units are
-// put side by side here, and thousands above two follow its pattern. No word for zero is given.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Cheyenne (Tsėhésenėstsestotse) in the modern alphabet, after Petter's. Tone: á é ó high, unmarked low, ā mid, â raised high (written as high). A dot marks a
+// voiceless vowel; it takes the h before the next consonant with it. The last vowel of a word is voiceless even without the dot. e is mostly [ɪ]. Hundreds with
+// tens and units are put side by side here, and thousands above two follow its pattern. No word for zero is given.
+// 0 is read in English; this is our choice.
 name = Cheyenne
 alias = tsehesenestsestotse
 script = Latn

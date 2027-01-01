@@ -1,9 +1,7 @@
 // Kaonde (Zambia), the orthography approved for the Zambian languages in 1977.
-// Sources: French Wikipedia "Orthographe des langues de Zambie" (table of letter values: b β, ch t͡ʃ, sh ʃ, ñ ŋ, doubled vowels long);
-// Wikipedia "Kaonde language". In that table j and zh stand in rows shared with Lunda; they are read as in Lunda, where Kawasha (2021,
-// "Imbrication Patterns of Lunda") gives zh = ʒ.
+// Letters and sounds: b β, ch t͡ʃ, sh ʃ, ñ ŋ. In that table j and zh stand in rows shared with Lunda.
 // b is a stop after m (mb), β elsewhere. Not in the spelling: tone. No number words: no open source at hand.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Digits are read in English; this is our choice.
 name = Kaonde
 alias = kqn-zm kikaonde
 script = Latn

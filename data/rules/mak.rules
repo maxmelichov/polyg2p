@@ -1,12 +1,10 @@
 // Makassarese (basa Mangkasaraʼ), Latin spelling with ʼ for the glottal stop; k at the end (the Indonesian-like spelling) is ʔ too.
-// Sources: Wikipedia "Makasar language" (after Jukes: sounds, syllables, stress); numbers: Wiktionary, number list for Makasar (ruampulo,
-// ruambilanngang, ruassaʼbu); zero and juta: UniNum (Ritchie et al. 2019, CC BY 4.0).
-// Double consonants are long; c, j are the palatal stops c, ɟ; nc, nj are ɲc, ɲɟ. A grave or acute accent is a stress mark. Stress on the
-// penult, counted without the endings mako pako jako, makiʼ pakiʼ jakiʼ (naiʼmako); on the third-last syllable in words whose last syllable is the echo of a last s, l, r (ótereʼ, bótoloʼ, rántasaʼ).
+// Double consonants are long; c, j are the palatal stops c, ɟ; nc, nj are ɲc, ɲɟ. A grave or acute accent is a stress mark. Stress on the penult, counted without
+// the endings mako pako jako, makiʼ pakiʼ jakiʼ (naiʼmako); on the third-last syllable in words whose last syllable is the echo of a last s, l, r (ótereʼ,
+// bótoloʼ, rántasaʼ).
 name = Makassarese
 alias = makasar makassar mak-id
 script = Latn
-gold = mak_latn_broad
 apostrophe = ʼ
 decimal = koma
 minus = kurang
@@ -186,7 +184,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

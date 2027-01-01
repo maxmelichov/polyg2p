@@ -1,16 +1,10 @@
-// Turkmen (standard, Teke base), Latin alphabet of 1993/1999. Written from published descriptions:
-// en.wikipedia.org/wiki/Turkmen_language, en.wikipedia.org/wiki/Turkmen_alphabet (Clark 1998 cited there).
-// s z are the dental fricatives θ ð. The spelling does not show: vowel length (at 'horse', at 'name' ɑːt) except in ä,
-// which is always long, and in üý iý; the uvular q ʁ of back words; the stress. Length is given to the suffixes and
-// loans where the shape tells it, and to a list of frequent stems with a Common Turkic long vowel; elsewhere it is
-// missing from the output.
-// The suffixes with a long vowel, and b between vowels, are those of H. Yıldırım, "Türkmen Türkçesinde
-// Okuyuş ve Söyleyiş Kuralları" (Akademik Dil ve Edebiyat Dergisi, 2024), dergipark.org.tr/tr/download/article-file/3756506.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// Turkmen (standard, Teke base), Latin alphabet of 1993/1999.
+// s z are the dental fricatives θ ð. The spelling does not show: vowel length (at 'horse', at 'name' ɑːt) except in ä, which is always long, and in üý iý; the
+// uvular q ʁ of back words; the stress. Length is given to the suffixes and loans where the shape tells it, and to a list of frequent stems with a Common Turkic
+// long vowel; elsewhere it is missing from the output.
 name = Turkmen
 alias = tuk tk-tm
 script = Latn
-gold = tuk_latn_broad tuk_latn_narrow
 decimal = bitin
 minus = minus
 dot = nokat
@@ -29,9 +23,9 @@ V = ɑ ɑː o oː u uː ɯ ɯː e eː æː i iː ø øː y yː
 C = b p t d t͡ʃ d͡ʒ f h χ ʁ ɡ q k l m n ŋ ɾ θ ð ʃ ʒ w j
 // endings that may follow a stem
 SF = lar ler y i yň iň uň üň ň ym im um üm m a e da de dan den ny ni nyň niň sy si syn sin myz miz ňyz ňiz yna ine na ne dyr dir ly li lyk lik ünji ça çe çy çi ja je ky ki
-// stems with a long vowel: name mountain stone narrow snow blood goose number spring side oil hungry white few moon bee
-// heavy yellow rich exists garden; fire(ot is also grass) ten road empty; four self lake blue; salt ice; girl trace;
-// one tooth work people night; man village history wide dry flour tip big short carpet sleep (as in Yıldırım)
+// stems with a long vowel: name mountain stone narrow snow blood goose number spring side oil hungry white few moon bee heavy yellow rich exists garden; fire(ot
+// is also grass) ten road empty; four self lake blue; salt ice; girl trace; one tooth work people night; man village history wide dry flour tip big short carpet
+// sleep
 ST = ad dag daş dar gan gaz san ýaz ýan ýag aç ak az aý ary agyr sary baý bar bag ýol ýok ýog boş dört dörd öz köl gök gög duz buz gyz yz bir diş iş il gije adam oba taryh giň gury un uç iri gysga haly uky
 SL = ād dāg dāş dār gān gāz sān ýāz ýān ýāg āç āk āz āý āry āgyr sāry bāý bār bāg ýōl ýōk ýōg bōş dȫrt dȫrd ȫz kȫl gȫk gȫg dūz būz gȳz ȳz bīr dīş īş īl gīje ādam ōba tārȳh gīň gūry ūn ūç īri gȳsga hāly ūky
 

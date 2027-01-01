@@ -1,9 +1,7 @@
 // Iduna (Goodenough Island, Milne Bay, Papua New Guinea), the spelling of the Bible.
-// Sources: Wikipedia "Iduna language" (after Sampson and Huckett 1965: table of letters and sounds, allophones); XPF Corpus, "Iduna" (letters and rules after the same and Lucht 1992);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Iduna" (J. Huckett).
 // ꞌ is ʔ, e o are ɛ ɔ. A consonant and w before a vowel are one rounded consonant. d before a final i is tʰ. t before e and i is already written s.
 // Stress is not described in the sources opened: none is marked.
-// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers above 10 are read in Tok Pisin; this is our choice.
 name = Iduna
 alias = iduna vivigani vivigana
 script = Latn

@@ -1,23 +1,18 @@
-// Old Irish in the usual normalised spelling of the editions and dictionaries (acute accents, ch th ph, doubled letters
-// for the strong consonants), as it was read in the 8th and 9th centuries.
-// Sources: Wikipedia "Old Irish" (phonology, orthography), Wiktionary "Appendix:Old Irish pronunciation" (the notation: strong
-// n l are dental n̪ l̪, slender n̠ʲ l̠ʲ; strong r is a trill, weak ɾ; b d g between vowels are β ð ɣ, m is β̃).
-// What the rules do: consonants are slender beside a written e i (an i after another vowel letter is only the sign of the
-// slender consonant), c p t are voiced after a vowel, b d g m are fricatives, unstressed vowels fall together in ə and u.
-// Eclipsed b d g (mb nd ng) are the nasal and the stop, not the nasal alone: R. Thurneysen, "Handbuch des Alt-Irischen" (1909), § 237, and
-// § 148, 149 (nd mb kept in the Würzburg glosses, nn for nd only in the later Milan glosses).
-// What the spelling does not show: c p t after l n r may be voiced or not (voiceless here), whether the first syllable is an
-// unstressed verb prefix (written with a dot in editions: as·beir; without the dot only ad- before a consonant is known).
+// Old Irish in the usual normalised spelling of the editions and dictionaries (acute accents, ch th ph, doubled letters for the strong consonants), as it was
+// read in the 8th and 9th centuries.
+// Letters and sounds: weak ɾ, m is β̃.
+// What the rules do: consonants are slender beside a written e i (an i after another vowel letter is only the sign of the slender consonant), c p t are voiced
+// after a vowel, b d g m are fricatives, unstressed vowels fall together in ə and u.
+// What the spelling does not show: c p t after l n r may be voiced or not (voiceless here), whether the first syllable is an unstressed verb prefix (written with
+// a dot in editions: as·beir; without the dot only ad- before a consonant is known).
 // In [pre] a capital is a doubled (strong) consonant, ь after a consonant marks it as slender.
-// Numbers: https://en.wiktionary.org/wiki/Category:Old_Irish_cardinal_numbers with the examples of the entries: the smaller number comes first and is joined to
-// the greater one with ar (fiche ar chét 120, blíadain ar fichit 21), the teens have deac. 200 and more, 2000 and more are digit + cét, míle;
-// the datives of 70 to 90 are formed like fichit, tríchuit, coícait.
+// Numbers: the smaller number comes first and is joined to the greater one with ar (fiche ar chét 120, blíadain ar fichit 21), the teens have deac. 200 and more,
+// 2000 and more are digit + cét, míle; the datives of 70 to 90 are formed like fichit, tríchuit, coícait.
 name = Old Irish
 alias = old-irish
 script = Latn
 thousands = ,
 numbers = ga
-gold = sga_latn_broad sga_latn_narrow
 
 [classes]
 C = b c d f g l m n p r s t χ θ φ ṡ ḟ B C D G L M N P R T S h ƀ đ ǥ ɱ

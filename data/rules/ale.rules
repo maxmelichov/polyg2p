@@ -1,13 +1,10 @@
-// Aleut (Unangam tunuu), Roman spelling, Atkan sound values (Bergsland's spelling, close to phonemic). x̂ [χ], ĝ [ʁ], d [ð],
-// g [ɣ], ch [t͡ʃ]; h before a nasal or l marks it as preaspirated and is written [h]. Stress is on the
-// first syllable, the more common place in Atkan (it moves with vowel length and sentence rhythm).
-// Sources: Wikipedia "Aleut language" (after Bergsland); Chan, Numeral Systems (O. Mudrak, 1991; number words).
-// Cyrillic of the Commander Islands (1983): read through the table of letters in ru.wikipedia.org "Алеутская письменность"; the spelling
-// writes length with a macron and the voiceless sonorants with ʼ before the letter. д̆ (also д̌) is [ð], plain д [d].
+// Aleut (Unangam tunuu), Roman spelling, Atkan sound values (the spelling is close to phonemic). x̂ [χ], ĝ [ʁ], d [ð], g [ɣ], ch [t͡ʃ]; h before a nasal or
+// l marks it as preaspirated and is written [h]. Stress is on the first syllable, the more common place in Atkan (it moves with vowel length and sentence
+// rhythm).
+// The spelling writes length with a macron and the voiceless sonorants with ʼ before the letter. д̆ (also д̌) is [ð], plain д [d].
 name = Aleut
 script = Latn
 thousands = ,
-gold = ale_latn_broad
 status = indicative
 
 [classes]

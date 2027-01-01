@@ -1,10 +1,7 @@
-// Nopala Chatino (Oaxaca, Mexico) in the spelling with ' for the glottal stop (the first dictionary writes h for it): c qu = [k], x = [ʃ], ch = [t͡ʃ], j = [h], hu = [w],
-// n at the end of a syllable = a nasal vowel, g = [ɡ] after n and a fricative [ɣ] between vowels, y after a consonant = palatal (ty dy ly), ñ = [ɲ].
+// Nopala Chatino (Oaxaca, Mexico) in the spelling with ' for the glottal stop (the first dictionary writes h for it): c qu = [k], x = [ʃ], ch = [t͡ʃ], j = [h],
+// hu = [w], n at the end of a syllable = a nasal vowel, g = [ɡ] after n and a fricative [ɣ] between vowels, y after a consonant = palatal (ty dy ly), ñ = [ɲ].
 // l w y before a voiceless consonant and i u between voiceless consonants are voiceless (tucua [tu̥kʷa]). Stress on the last syllable, always.
 // The spelling hides: tone, of which there are four (high, half high, half low, low); it is not written in the texts and not shown.
-// Sources: H. and B. McKaughan, "Diccionario de la lengua chatino" (about 1951; in Spanish: letters, nasal vowels, voiceless sounds, tones, stress); Wikipedia "Highland Chatino"
-// (sounds of a neighbour dialect); K. Pride in Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
-// "Nopala Chatino" (what the letters c qu ' Vn stand for in the number words).
 // Numbers by twenties, 1 to 30, the tens, 100, 200, 1000 and 2000: the same list, in this spelling; others in Spanish. Zero is Spanish.
 name = Nopala Chatino
 alias = chatino-nopala cya-mx

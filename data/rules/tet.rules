@@ -1,8 +1,6 @@
-// Tetum (Tetun Dili), the official spelling of the INL (2004) and common variants (boot / bot, senhor / señór).
-// Sources: Wikipedia "Tetum language" (sounds, spelling); G. Hull in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
-// Wiktionary (numbers), Tetum Wikipedia (miliaun). 0 is the Portuguese word.
-// Portuguese loans are written phonemically: x ʃ, j ʒ, ñ ɲ, ll ʎ, rr r. Double vowels are long, ʼ is the glottal stop. Stress on the
-// penult, on a written accent, and on -aun (edukasaun). Numbers are the Tetum ones; the Portuguese ones are also in daily use.
+// Tetum (Tetun Dili), the official spelling of the INL (2004) and common variants (boot / bot, senhor / señór). 0 is the Portuguese word.
+// Portuguese loans are written phonemically: x ʃ, j ʒ, ñ ɲ, ll ʎ, rr r. Double vowels are long, ʼ is the glottal stop. Stress on the penult, on a written accent,
+// and on -aun (edukasaun). Numbers are the Tetum ones; the Portuguese ones are also in daily use.
 name = Tetum
 alias = tetun tet-tl
 script = Latn
@@ -11,7 +9,6 @@ apostrophe = ʼ
 numbers = pt-pt
 decimal = vírgula
 minus = menus
-gold = concept_tet
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú

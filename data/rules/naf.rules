@@ -1,7 +1,6 @@
 // Nabak (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Nabak language" (consonants p b t d kʷ ɡʷ k ɡ m n ŋ s z l j w); XPF Corpus, "Nabak" (after E. and G. Fabian 1971, 1998: each letter, â is ɔ, ɡ is ɣ between like vowels); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nabak" (G. Fabian, in the spelling).
 // kw gw are kʷ ɡʷ (also heard as k͡p ɡ͡b). s z l w can also sound t͡s d͡z ɾ β; the source gives no condition. Stress is not described in the sources opened.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Nabak
 alias = nabak naba
 script = Latn

@@ -1,8 +1,6 @@
 // Gonja (Ghana), current spelling.
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Gonja (every letter with its sound); Wikipedia "Gonja language" (alphabet, ch, sh).
 // Tone is not in the spelling; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gonja", in the spelling.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Gonja
 alias = ngbanya ngbanyato guan-gonja gjn-gh
 script = Latn

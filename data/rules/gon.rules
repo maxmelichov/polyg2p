@@ -1,11 +1,8 @@
 // Gondi (Koitur), central India, in Devanagari, in the Telugu script (Adilabad) and in its own two scripts, Masaram Gondi and Gunjala Gondi.
-// Sources: Wikipedia "Gondi language" (sounds, allophones, sample text in Devanagari); r12a.github.io, "Masaram Gondi" and "Gunjala Gondi"
-// orthography notes (letter values, loss of the inherent vowel); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; M.
-// Penny: the numbers of Adilabad and southern Gondi).
-// Wikipedia "Telugu script": the Telugu letters, with short and long e and o and a mark on every consonant without a vowel.
-// Gondi has no one written standard and its dialects differ (s is h or lost in the south). The letters have the values they have in
-// Devanagari: inherent a, long vowels where written, e and o long (their length is not in the spelling). The inherent vowel is not said at
-// the end of a word, except in Masaram Gondi, which writes a halanta there. Inside a word it is always said: Gondi texts write a virama.
+// The Telugu letters, with short and long e and o and a mark on every consonant without a vowel.
+// Gondi has no one written standard and its dialects differ (s is h or lost in the south). The letters have the values they have in Devanagari: inherent a, long
+// vowels where written, e and o long (their length is not in the spelling). The inherent vowel is not said at the end of a word, except in Masaram Gondi, which
+// writes a halanta there. Inside a word it is always said: Gondi texts write a virama.
 // n takes the place of the next stop, s is ʂ before ʈ, v is w before u and o. The two scripts are read by way of Devanagari ([pre]).
 // No stress is written: no source describes it.
 name = Gondi
@@ -191,7 +188,7 @@ none
 200: << नुह्क्[ >>]
 1000: हजर्[ >>]
 2000: << हजर्क्[ >>]
-// parevay 10,000, vayki 100,000, parevayki 1,000,000, kaḍā 10,000,000 (Penny); the numbers between them follow the pattern of the thousands
+// parevay 10,000, vayki 100,000, parevayki 1,000,000, kaḍā 10,000,000; the numbers between them follow the pattern of the thousands
 10000: परेवय्[ >>]
 11000/1000: << हजर्क्[ >>]
 100000: वय्कि[ >>]

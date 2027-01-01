@@ -1,13 +1,9 @@
 // Bora (Bóóraá, Meamuyna), Peru and Colombia, in the alphabet of the Thiesens (SIL), official in Peru.
-// Sources: es.wikipedia "Idioma bora" (alphabet with values), Wikipedia "Bora language" (sounds); XPF Corpus, "Bora" (Cohen Priva et al.;
-// letter values, tone, after Thiesen and Weber 2012 and Roe 2014).
 // b d g ds ll are plain p t k t͡s t͡ʃ, p t c/k ts ch are aspirated; h is ʔ, j is x (h for some), w is k͡p, kʷ in fast speech; u is ɯ.
 // A consonant with y is palatalized. An acute is high tone, no mark is low tone; two equal vowel letters are one long vowel.
-// Tone letters follow the vowel: ˥ high, ˩ low. Not shown: raising of e and lowering of i before some syllables, the glottal stop at
-// the edges of a phrase. ee is two letters of one long vowel also when the tones differ.
-// Letter values and tone also in W. Thiesen, Gramática del idioma bora (Ministerio de Educación del Perú, 1996), chapter 1.
-// Numbers: the count by hands, feet and persons (Chan's "Numeral Systems of the World's Languages" (Numeralbank copy)) is known only in a phonetic notation; digits are read in Spanish, the
-// language of the schools: our choice.
+// Tone letters follow the vowel: ˥ high, ˩ low. Not shown: raising of e and lowering of i before some syllables, the glottal stop at the edges of a phrase. ee is
+// two letters of one long vowel also when the tones differ.
+// Numbers: the count by hands, feet and persons is known only in a phonetic notation; digits are read in Spanish, the language of the schools: our choice.
 name = Bora
 alias = bora boa-pe boa-co
 script = Latn

@@ -1,9 +1,8 @@
-// Central Melanau (Mukah; Sarawak, Malaysia).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Melanau_language, "Orthography": a sound for every letter and diphthong. e is ɛ or ə: read ə, the vowel of most number words (jinəng, nəm); é, no letter of the page, is read ɛ for texts that mark it. aa is aː; c t͡ʃ, j d͡ʒ, ng ŋ, ny ɲ, r r. An apostrophe is ʔ, a
-// sound of the table without a letter.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Melanau-Central.htm (Asmah Haji Omar), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// Central Melanau (Mukah; Sarawak, Malaysia). e is ɛ or ə: read ə, the vowel of most number words (jinəng, nəm); é, no letter of the page, is read ɛ for texts
+// that mark it. aa is aː; c t͡ʃ, j d͡ʒ, ng ŋ, ny ɲ, r r. An apostrophe is ʔ, a sound of the table without a letter.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
 // No word for zero was found.
-// 0 is read in Malay; this is our choice, no source for the language says so.
+// 0 is read in Malay; this is our choice.
 name = Central Melanau
 alias = melanau mukah-melanau milano
 script = Latn

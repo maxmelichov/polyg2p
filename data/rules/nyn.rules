@@ -1,13 +1,8 @@
 // Nyankole (Runyankore, Uganda), the Runyankore-Rukiga orthography of 1954.
-// Sources: Wikipedia "Nkore language" (phonemes), "Kiga language" (letter table of the same orthography); S. Kaji, A Rukiga
-// Vocabulary (2023), and papers of S. Kaji in WoPAL 2 (2024), which compare Rukiga and Runyankore: b is β, but b after a nasal; bb is b;
-// ky is c, c is t͡ʃ, gy is ɟ, j is ʒ, r is ɾ; Runyankore says ki, tw, bw as they are written.
-// Length that the spelling leaves out: a short vowel is lengthened before a nasal + consonant and after a consonant + glide, not at the
-// start of the word (Kaji 2.2.3; full length is written here, although a low-toned vowel is only half long;
-// not after an elision, gw'omuntu).
+// Length that the spelling leaves out: a short vowel is lengthened before a nasal + consonant and after a consonant + glide, not at the start of the word (full
+// length is written here, although a low-toned vowel is only half long; not after an elision, gw'omuntu).
 // Tone is not in the spelling and is not written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyankole" (J. Willis, R. Nzogi) to 100, 1000 and 2000;
-// the agreeing hundreds, the thousands and miriyoni from Kaji (Rukiga).
+// Numbers: the agreeing hundreds, the thousands and miriyoni.
 name = Nyankole
 alias = runyankore runyankole nkore nyankore nyn-ug
 script = Latn

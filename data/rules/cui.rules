@@ -1,10 +1,7 @@
-// Cuiba (Casanare, Vichada and Arauca, Colombia; Apure, Venezuela): c qu = [k], x (kh) = the aspirated [kʰ] (or [x]), ph = [pʰ] (or [ɸ]), th = [tʰ], ts, ch = [t͡ʃ], j (h) = [h],
-// w (hu) = [w], ʉ (ü) = [ɨ], ae = [æ], r = the [d] between vowels, a tap; s after i is [ʃ].
+// Cuiba (Casanare, Vichada and Arauca, Colombia; Apure, Venezuela): c qu = [k], x (kh) = the aspirated [kʰ] (or [x]), ph = [pʰ] (or [ɸ]), th = [tʰ], ts, ch =
+// [t͡ʃ], j (h) = [h], w (hu) = [w], ʉ (ü) = [ɨ], ae = [æ], r = the [d] between vowels, a tap; s after i is [ʃ].
 // The spelling hides: which of the two sounds x and ph have. Stress is not described in the sources: no mark.
-// Sources: M. Berg and I. Kerr, "The Cuiva language: grammar" notes in "Discourse grammar" (1977: the sounds and their letters); fr.wikipedia "Cuiba" (alphabets of 1995 and 2018 with
-// sounds).
-// Numbers: one to three are native (three is a phrase), four and five are said with the Spanish word, from six on all is Spanish: I. Kerr and M. Berg in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
-// "Cuiba" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cuiba.htm). The list writes ë for ae.
+// Numbers: one to three are native (three is a phrase), four and five are said with the Spanish word. The list writes ë for ae.
 name = Cuiba
 alias = cuiva cui-co hiwi-cuiba
 script = Latn

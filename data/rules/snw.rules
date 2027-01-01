@@ -1,12 +1,11 @@
 // Selee (Santrokofi, Sɛlɛɛ; Ghana), the spelling of the New Testament.
-// Source: Y. Agbetsoamedo, "Aspects of the Grammar and Lexicon of Sɛlɛɛ" (Stockholm 2014, su.diva-portal.org), section 2.1: consonants and the letters
-// that differ from their sounds (ky t͡ʃ, ny ɲ, nw ŋ, y j), vowels, nasal vowels, length, harmony, tone; numbers: A. Ring in Chan's "Numeral Systems
-// of the World's Languages" (Numeralbank copy), in letters.
+// Letters and sounds: ky t͡ʃ, ny ɲ, nw ŋ.
 // The harmony of prefixes with the stem is written (o- or ɔ-). l is said d before i u, where d is written.
-// g v r h z stand in names and loans only and have their usual sounds. A nasal at the beginning of the word before a consonant is a syllable (the list has ǹk͡pé).
+// g v r h z stand in names and loans only and have their usual sounds. A nasal at the beginning of the word before a consonant is a syllable (the list has
+// ǹk͡pé).
 // Not in the spelling: tone (four levels; the few written marks are read), and the nasal sound of vowels after m n ny nw other than ĩ ũ.
 // Hundreds and thousands above 2000 follow the pattern of 200 and 2000. No word for 0 and the million in the sources.
-// 0 and the numbers from a million are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million are read in English; this is our choice.
 name = Selee
 alias = santrokofi sele-gh
 script = Latn

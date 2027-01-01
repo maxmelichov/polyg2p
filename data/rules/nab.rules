@@ -1,10 +1,10 @@
 // Southern Nambikuara (Mato Grosso, Brazil).
-// Tone is written with raised numbers after the syllable: ¹ falling, ² rising, ³ low. x = [ʔ] (after a consonant the consonant is glottalised: tx kx = [tʔ kʔ]), j = [t͡ʃ], y = [j], h; a letter with h after it has no voice or is aspirated: nh = [n̥], lh = [l̥], th kh; wh = [ʍ].
-// l = [ɾ] after i e, else [l]. n at the end of a syllable follows the vowel: after an oral vowel [dn], before k [ɡŋ], after au [bm]; after a nasal vowel [n], before k [ŋ], after ãu [m].
+// Tone is written with raised numbers after the syllable: ¹ falling, ² rising, ³ low. x = [ʔ] (after a consonant the consonant is glottalised: tx kx = [tʔ kʔ]),
+// j = [t͡ʃ], y = [j], h; a letter with h after it has no voice or is aspirated: nh = [n̥], lh = [l̥], th kh; wh = [ʍ].
+// l = [ɾ] after i e, else [l]. n at the end of a syllable follows the vowel: after an oral vowel [dn], before k [ɡŋ], after au [bm]; after a nasal vowel [n],
+// before k [ŋ], after ãu [m].
 // Tilde = nasal; a line or tilde under a vowel = creaky voice.
 // Hidden: stress; the last l of a verb is [ɾ] whatever vowel stands before it. Pronunciation differs from village to village.
-// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_nambiquara (tones, tables of letters and sounds; after Kroeker 1996, 2001), https://en.wikipedia.org/wiki/Nambikwara_language (f, h after stops, x).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nambikuara-Southern.htm: one and two; "all the Portuguese numbers are used and pronounced as they are in Portuguese".
 name = Nambikuara
 alias = nambikwara
 script = Latn

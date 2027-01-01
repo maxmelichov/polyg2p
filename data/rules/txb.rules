@@ -1,15 +1,12 @@
 // Tocharian B (Kuchean), in the standard transliteration of the Brahmi script (ñäś, walo, śtwer, kᵤse).
-// Sounds: https://en.wikipedia.org/wiki/Tocharian_languages and https://lrc.la.utexas.edu/eieol/tokol/10 : ā is a, a is ə, ä is ɨ, c tɕ, ś ɕ,
-// ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops only occur in Indian words and are read as plain p t k.
-// a is a at the end of a word and in ai au: IE-CoR (github.com/lexibank/iecor, CC BY 4.0).
+// Sounds: ā is a, a is ə, ä is ɨ, c tɕ, ś ɕ, ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops only occur in Indian words and are read as plain p t
+// k.
 // Stress after the lesson: the first syllable in words of two, the second in longer ones.
-// Numbers: https://en.wiktionary.org/wiki/Category:Tocharian_B_numerals (ikäṃ-piś 25, ṣukt-känte 700, ṣukt-yältse 7000); the hundreds and
-// thousands it does not have follow these, and units after śak "ten" and after hundreds are put side by side (an assumption).
+// Numbers: the hundreds and thousands it does not have follow these, and units after śak "ten" and after hundreds are put side by side (assumed).
 name = Tocharian B
 script = Latn
 thousands = ,
 status = indicative
-gold = iecor_txb // tools/cldf_gold.py
 
 [text]
 \( > 0
@@ -22,7 +19,7 @@ gold = iecor_txb // tools/cldf_gold.py
 
 [map]
 a > ə
-// at the end the vowel is unstressed, and an unstressed ā is written a (IE-CoR: mīsa misa, mekwa mekwa)
+// at the end the vowel is unstressed, and an unstressed ā is written a (mīsa misa, mekwa mekwa)
 a > a / _#
 ā > a
 ä > ɨ

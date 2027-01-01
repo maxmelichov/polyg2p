@@ -88,7 +88,6 @@ const EN: UnitLang = UnitLang {
         "oz=ounce,ounces",
         "mi=mile,miles",
         "yd=yard,yards",
-        // (tools/cldr_unit_rows.py)
         "t=tonne,tonnes",
         "W=watt,watts",
         "V=volt,volts",
@@ -173,7 +172,6 @@ const DE: UnitLang = UnitLang {
         "kg/m³=*ein Kilogramm pro Kubikmeter,Kilogramm pro Kubikmeter",
         "m/s²=*ein Meter pro Quadratsekunde,Meter pro Quadratsekunde",
         "l/100 km=*ein Liter pro hundert Kilometer,Liter pro hundert Kilometer",
-        // (tools/cldr_unit_rows.py)
         "t=*eine Tonne,Tonnen",
         "W=*ein Watt,Watt",
         "V=*ein Volt,Volt",
@@ -254,7 +252,6 @@ const NL: UnitLang = UnitLang {
         "kg/m³=kilogram per kubieke meter,kilogram per kubieke meter",
         "m/s²=meter per seconde kwadraat,meter per seconde kwadraat",
         "l/100 km=liter per honderd kilometer,liter per honderd kilometer",
-        // (tools/cldr_unit_rows.py)
         "t=ton,ton",
         "W=watt,watt",
         "V=volt,volt",
@@ -333,7 +330,6 @@ const SV: UnitLang = UnitLang {
         "g/l=gram per liter,gram per liter",
         "kg/m³=kilogram per kubikmeter,kilogram per kubikmeter",
         "l/100 km=liter per hundra kilometer,liter per hundra kilometer",
-        // (tools/cldr_unit_rows.py)
         "t=ton,ton",
         "ha=hektar,hektar",
         "W=watt,watt",
@@ -410,7 +406,6 @@ const DA: UnitLang = UnitLang {
         "mg/l=milligram per liter,milligram per liter",
         "g/l=gram per liter,gram per liter",
         "kg/m³=kilogram per kubikmeter,kilogram per kubikmeter",
-        // (tools/cldr_unit_rows.py)
         "t=ton,tons",
         "ha=hektar,hektar",
         "W=watt,watt",
@@ -487,7 +482,6 @@ const NB: UnitLang = UnitLang {
         "mg/l=milligram per liter,milligram per liter",
         "g/l=gram per liter,gram per liter",
         "kg/m³=kilogram per kubikmeter,kilogram per kubikmeter",
-        // (tools/cldr_unit_rows.py)
         "t=tonn,tonn",
         "ha=hektar,hektar",
         "W=watt,watt",
@@ -537,7 +531,6 @@ const AF: UnitLang = UnitLang {
         "m/s=meter per sekonde,meter per sekonde",
         "°F=graad Fahrenheit,grade Fahrenheit",
         "kWh=kilowatt-uur,kilowatt-uur",
-        // (tools/cldr_unit_rows.py)
         "dl=desiliter,desiliter",
         "µg=mikrogram,mikrogram",
         "t=ton,ton",

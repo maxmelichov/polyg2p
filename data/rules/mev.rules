@@ -1,13 +1,13 @@
-// Mano (Guinea, Liberia). There is no single norm: the spelling of Khachaturyan's grammar (Guinea) and that of the Liberian New Testament are both read.
-// Source: Khachaturyan, "Grammaire du mano" (Mandenkan 54, 2015): sounds, 1.2.4 (final ŋ), 1.3 (tones), 1.4 (both spellings), table 2.4 (numbers). Also French Wikipedia "Mano (langue)"
-// and Wikipedia "Mano language" (sounds, a Liberian text); numbers also: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mann (Mano)".
-// Tones: acute high ˥, macron or no mark mid ˧, grave low ˩; every vowel and every ŋ that closes a syllable has its own. In Liberia mid is the vowel without a mark, so a text typed without
-// any marks is read mid throughout: nothing is guessed. Two vowels in a row are two vowels, each with its tone; the grammar has no long vowels.
-// Nasal vowels are written with a tilde under (Guinea) or over (Liberia) the letter. ŋ that closes a syllable is said as a nasal vowel: [ĩ] after i e ɛ, [ũ] after the others, just
-// what Liberia writes. As a word of its own (I, my) it is read [ŋ]; in speech it takes the place of the next consonant. kp gb are double stops, kw gw ŋw labialized; ɓ is implosive.
+// Mano (Guinea, Liberia). There is no single norm: the spelling of Guinea and that of the Liberian New Testament are both read.
+// Tones: acute high ˥, macron or no mark mid ˧, grave low ˩; every vowel and every ŋ that closes a syllable has its own. In Liberia mid is the vowel without a
+// mark, so a text typed without any marks is read mid throughout: nothing is guessed. Two vowels in a row are two vowels, each with its tone; the grammar has no
+// long vowels.
+// Nasal vowels are written with a tilde under (Guinea) or over (Liberia) the letter. ŋ that closes a syllable is said as a nasal vowel: [ĩ] after i e ɛ, [ũ]
+// after the others, just what Liberia writes. As a word of its own (I, my) it is read [ŋ]; in speech it takes the place of the next consonant. kp gb are double
+// stops, kw gw ŋw labialized; ɓ is implosive.
 // l between vowels is also said [r]; not applied. No stress is marked: the grammar describes none.
 // Numbers: as in the table of the grammar. A million is read as a thousand thousands. No word for zero was found. Letter names are the French ones.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Mano
 alias = máá mawe
 script = Latn

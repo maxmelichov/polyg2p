@@ -1,9 +1,7 @@
 //! Mongolian grapheme-to-phoneme: Khalkha, Cyrillic script, to IPA. Rules only.
 //!
-//! espeak-ng has no Mongolian voice, so there is no notation to copy: standard IPA, with the symbols and
-//! the vowel reduction of Wiktionary's hand-written Ulaanbaatar entries. The obstruent contrast is aspiration, not voicing: `б д` are `p t`, `п т к` `pʰ tʰ kʰ`,
-//! `ч` `tɕʰ`, `ж` `tɕ`, `ц` `tsʰ`, `з` `ts`, `ш` `ɕ`, `л` `ɮ`, `р` `r`, `х` `x`, `в` `w`; `г` is uvular `ɢ` before a
-//! back vowel and `ɡ` elsewhere; `н` is `ŋ` at the end of a word and before a velar, `m` before a labial.
+//! The obstruent contrast is aspiration, not voicing: `б д` are `p t`, `п т к` `pʰ tʰ kʰ`, `ч` `tɕʰ`, `ж` `tɕ`, `ц` `tsʰ`, `з` `ts`, `ш` `ɕ`, `л` `ɮ`, `р` `r`,
+//! `х` `x`, `в` `w`; `г` is uvular `ɢ` before a back vowel and `ɡ` elsewhere; `н` is `ŋ` at the end of a word and before a velar, `m` before a labial.
 //!
 //! Vowels. The first syllable has the full short vowels `а ɐ о ɔ у ʊ ү u ө ɵ э e и i`; a doubled vowel, `ий ый ы` and
 //! `ай эй` (`æː eː`) are long in any syllable. A short vowel after the first syllable is the reduced `ə`:
@@ -13,11 +11,9 @@
 //! * of two reduced syllables in a row the first is dropped (шинэлэг `ɕinɮəɡ`, оготор `ɔɢtʰər`);
 //! * `и` palatalises the consonant before it in a back-vowel word (зарим `tsɐrʲəm`), as `ь` does.
 //!
-//! Loans (к ф щ, or front and back vowels in one word) keep full vowels, and the stress of the Russian word when a
-//! Russian dictionary has it, also with a case ending or without the final а, я of the Russian word (программ, компани). The stressed
-//! vowel is long: the standard list of the State Language Council (2011) gives the pronunciations автобуус, вагоон, програамм,
-//! компаани, теэндер. The names of the letters, the abbreviations д-р and н-р, the range 10—20 төгрөг арав хорин төгрөг and the vowels
-//! lost before an ending (олон олноос) are those of the rules of spelling (Монгол хэлний зөв бичих дүрэм, §§ 1, 28, 32, 48, 61).
+//! Loans (к ф щ, or front and back vowels in one word) keep full vowels, and the stress of the Russian word when a Russian dictionary has it, also with a case
+//! ending or without the final а, я of the Russian word (программ, компани). The names of the letters, the abbreviations д-р and н-р, the range 10—20 төгрөг арав
+//! хорин төгрөг and the vowels lost before an ending (олон олноос) are those of the rules of spelling (Монгол хэлний зөв бичих дүрэм, §§ 1, 28, 32, 48, 61).
 //!
 //! Stress (general knowledge, checked against the marks of those entries): the last long vowel that is not in the final syllable, else a long final one, else the first
 //! syllable.

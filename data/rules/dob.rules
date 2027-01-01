@@ -1,6 +1,6 @@
-// Dobu (Fergusson and Dobu Islands, Milne Bay, Papua New Guinea), the spelling of D. Lithgow and of the New Testament.
-// Sources: D. Lithgow, "Dobu phonemics" (1977, pages in the Rosetta Project: table of sounds, their forms and the letters); Wikipedia "Dobu language" (the sounds in IPA); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Dobu" (D. Lithgow: number words).
-// The saltillo or apostrophe is the glottal stop, before w a rounded one; pw bw mw kw gw are rounded. l is a lateral flap ɺ, e ɛ, o ɔ, y j. The stress is not described there: none is marked.
+// Dobu (Fergusson and Dobu Islands, Milne Bay, Papua New Guinea), the spelling of the New Testament.
+// The saltillo or apostrophe is the glottal stop, before w a rounded one; pw bw mw kw gw are rounded. l is a lateral flap ɺ, e ɛ, o ɔ, y j. The stress is not
+// described there: none is marked.
 // Numbers up to twenty; the word for 0 is the Tok Pisin one.
 name = Dobu
 alias = dobu dobuan

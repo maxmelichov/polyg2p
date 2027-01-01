@@ -1,13 +1,12 @@
-// Maale (Male, Maalle; South Omo, Ethiopia) in the Ethiopic script.
-// Sources: https://ru.wikipedia.org/wiki/Мале_(язык), read 2026-12-23: the table of the letters, orders u i a e - o (the first order is not used).
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maale.htm (data of A. Amha, 2007): the number words in IPA. Their spellings in a published
-// text give the letters that the table marks only with a sign for the row: ሃይሦ haitsó 3, so ሠ is t͡s; ላምዖ lamʔó 2, ዖይዶ ʔoidó 4, so ዐ is ʔ; ታጶ táɓɓó 10, so ጰ is ɓ
-// (the table has pʼ); ፄኤታ sʼééta 100, so ፀ is sʼ, and a letter of the row አ behind the same vowel makes it long.
-// ሐ, a row of its own in the table (ḥ), is read h; what sets it apart from ሀ is not described. ጠ ፈ ቨ ኸ ኘ, not in Maale words, have the common values of the script.
+// Maale (Male, Maalle; South Omo, Ethiopia) in the Ethiopic script. Their spellings in a published text give the letters that the table marks only with a sign
+// for the row: ሃይሦ haitsó 3, so ሠ is t͡s; ላምዖ lamʔó 2, ዖይዶ ʔoidó 4, so ዐ is ʔ; ታጶ táɓɓó 10, so ጰ is ɓ (the table has pʼ); ፄኤታ sʼééta 100, so ፀ is sʼ, and a
+// letter of the row አ behind the same vowel makes it long.
+// ሐ, a row of its own in the table (ḥ), is read h; what sets it apart from ሀ is not described. ጠ ፈ ቨ ኸ ኘ, not in Maale words, have the common values of the
+// script.
 // Not in the spelling: long consonants (ታጶ, ɓɓ), tone. The straight strokes '' of the texts are not explained by the sources and are not read.
-// Numbers: the list has 1 to 100, 200 and 1000; "four thousand", "five thousand" and 99 are in the text as here. Hundreds and thousands with a rest are said one after
-// the other: our own way, no source. No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// Numbers: the list has 1 to 100, 200 and 1000; "four thousand", "five thousand" and 99 are in the text as here. Hundreds and thousands with a rest are said one
+// after the other: our own way, no source. No word for zero was found.
+// 0 is read in Amharic; this is our choice.
 name = Maale
 alias = male-ethiopia
 script = Ethi

@@ -1,11 +1,7 @@
-// O'odham (Tohono O'odham and Akimel O'odham, Pima), Alvarez-Hale spelling, the official one of the Tohono O'odham Nation and of Salt River:
-// c [t͡ʃ], d [ð], ḏ [d], ḍ [ɖ], e [ɨ], ñ (nh) [ɲ], ṣ [ʂ], ' [ʔ]. A colon or a doubled vowel is long, a breve is the voiceless extra-short vowel.
-// w is [β] before a e i. Stress on the first syllable. ch and sh of the Saxton
-// spelling and of the Mexican one are read as c ṣ; the other letters of these two (th, h for length; in Sonora j [h], r [ɺ], th [ʈ]) have other values and are not read here.
-// Not written: the short schwa between consonants, and the devoicing of final vowels: Wikipedia says it of all, but transcribes [βisiɭɔ] with a voiced one
-// and keeps ʼaapi (i) apart from toobĭ (voiceless). Pima e is lower, [ʌ].
-// Sources: INALI, "Norma de escritura para la lengua O'otam" (Sonora: letters with sounds, stress on the first syllable of the root); Wikipedia "Oʼodham language" (letters with IPA, allophones); O'odham Phrase Book, Salt River Pima-Maricopa Indian Community (letter
-// table, stress, numbers); Wiktionary number list; Chan, Numeral Systems, "Tohono O'odham" (tens; the source marks 50 to 80 as uncertain).
+// O'odham (Tohono O'odham and Akimel O'odham, Pima), Alvarez-Hale spelling, the official one of the Tohono O'odham Nation and of Salt River: c [t͡ʃ], d [ð], ḏ
+// [d], ḍ [ɖ], e [ɨ], ñ (nh) [ɲ], ṣ [ʂ], ' [ʔ]. A colon or a doubled vowel is long, a breve is the voiceless extra-short vowel.
+// w is [β] before a e i. Stress on the first syllable. ch and sh of the Saxton spelling and of the Mexican one are read as c ṣ; the other letters of these two
+// (th, h for length; in Sonora j [h], r [ɺ], th [ʈ]) have other values and are not read here. Pima e is lower, [ʌ].
 name = O'odham
 alias = ood-to papago pima tohono-oodham
 script = Latn

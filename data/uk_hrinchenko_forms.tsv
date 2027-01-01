@@ -1,4 +1,6 @@
-# Every Ukrainian form with its stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909; reprint Berlin 1924), public domain: printed accents of the headwords and their endings, the other forms inflected from them by tools/uk_hrinchenko.py. No other source. Words whose stress has moved since 1909 are left out as far as they were noticed. First the sets of endings (- is none), an empty line, then stem<TAB>stressed vowel counted from the start of the word (0 = first)<TAB>number of the set, sorted.
+# Printed accents of the headwords and their endings, the other forms inflected from them. Words known to have another stress since 1909 are left out.
+# First the sets of endings (- is none), an empty line, then stem<TAB>stressed vowel counted from the start of the word (0 =
+# first)<TAB>number of the set, sorted.
 -
 а е ий им ими их ого ому ою ої у і ій ім
 в вши ла ли ло ти

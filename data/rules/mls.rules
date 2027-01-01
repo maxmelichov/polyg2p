@@ -1,13 +1,11 @@
 // Masalit (Darfur in Sudan, eastern Chad) in the Latin orthography.
-// Sources: "Katab geya kana masarak", the spelling guide of the Masalit literacy project, in Masalit (2013/2014, kanamasaraka.wordpress.com): the alphabet, the circumflex, long
-// vowels, g d at the end, kh; French Wikipedia "Masalit (langue)" (the vowels i ɪ u ʊ e ɛ o ɔ a ə and the consonants); a note of 2012 with the numerals, "written in orthography", in Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy): the circumflex on the first vowel stands for the whole word.
-// Five heavy and five light vowels: with ^ i e a o u are the heavy i e ə o u, without it ɪ ɛ a ɔ ʊ, and one circumflex makes all the later vowels of the word heavy
-// (gîlaŋgi); a part after a hyphen has its own. Doubled letters are long. c is t͡ʃ, ch (loans) ʃ, j d͡ʒ, n̰ (also written nn̰, ñ) ɲ. A last g d is k t, also before t.
+// Five heavy and five light vowels: with ^ i e a o u are the heavy i e ə o u, without it ɪ ɛ a ɔ ʊ, and one circumflex makes all the later vowels of the word
+// heavy (gîlaŋgi); a part after a hyphen has its own. Doubled letters are long. c is t͡ʃ, ch (loans) ʃ, j d͡ʒ, n̰ (also written nn̰, ñ) ɲ. A last g d is k t,
+// also before t.
 // The sources do not agree on the heavy a (ə or ʌ) and on j (d͡ʒ, in the French page ʒ).
 // The spelling hides tone (high, low, falling, rising). No source for the stress.
 // Numbers from that note: 200 is "hundred two", 1000 aduma; no word for 0. What is not in the list (hundreds with units, thousands) is joined with dole as 21 is.
-// 0 is read in Arabic; this is our choice, no source for the language says so.
+// 0 is read in Arabic; this is our choice.
 name = Masalit
 alias = masarak kana-masaraka masalit-latn mls-sd mls-td
 script = Latn

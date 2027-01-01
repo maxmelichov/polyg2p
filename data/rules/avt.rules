@@ -1,8 +1,7 @@
 // Au (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Au" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (D. Scorza 1971, 1992: each letter with its sound); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Au" (D. Scorza: number words).
 // e is a central vowel ɜ, ɨ is ɨ, aa a long a, h ɣ. p t k can be voiced inside a word, freely: not marked. Stress is not described there: none is marked.
 // Numbers by hands up to twenty (his wien his pinak tekyait 19); there was no way to count higher before Tok Pisin came, so the numbers above are Tok Pisin.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Au
 alias = au
 script = Latn

@@ -1,9 +1,7 @@
-// Iñupiaq (Iñupiatun), Alaska, in the Ahmaogak alphabet of the North Slope and the Northwest Arctic, with the extra letters of the Seward
-// Peninsula and of Uummarmiutun.
-// Sources: Wikipedia "Iñupiaq language" (alphabet tables with values, assimilation after MacLean 1986, numerals), "Iñupiaq numerals";
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; L. Lanz, L. Kaplan).
-// ġ ʁ, g ɣ, ḷ ʎ, ł ɬ, ł̣ ɬʲ (the voiceless palatal lateral), ñ ɲ, sr ʂ, r ɹ; doubled letters are long. The stops k q and v before a voiceless
-// fricative are x χ f though the spelling keeps them (miqłiqtuq, siksrik, tavsi: North Slope). i u a are kept phonemic.
+// Iñupiaq (Iñupiatun), Alaska, in the Ahmaogak alphabet of the North Slope and the Northwest Arctic, with the extra letters of the Seward Peninsula and of
+// Uummarmiutun.
+// ġ ʁ, g ɣ, ḷ ʎ, ł ɬ, ł̣ ɬʲ (the voiceless palatal lateral), ñ ɲ, sr ʂ, r ɹ; doubled letters are long. The stops k q and v before a voiceless fricative are x χ f
+// though the spelling keeps them (miqłiqtuq, siksrik, tavsi: North Slope). i u a are kept phonemic.
 // Not shown: the palatal t at the end of a word after some i, ŋ ɴ for g ġ before n. No stress is written: none is described.
 // Numbers are the old count by twenties, with -utaiḷaq "less one" for 9, 14, 19, 39, 59, 79, 99.
 name = Iñupiaq

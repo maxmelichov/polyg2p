@@ -1,17 +1,13 @@
-// Green Hmong (Mong Leng, Moob Leeg, Hmong Njua; Laos, Thailand, USA) in the Romanized Popular Alphabet. As mww.rules, with
-// the letters only this dialect has: dl, dlh, ndl, ndlh for the d, dh of White Hmong, and the nasal vowel aa. White Hmong ia and
-// hm, hn, hny are not native here; they keep their White Hmong values in names and loans.
-// Sources: https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet and https://en.wikipedia.org/wiki/Hmong_language
-// (letters marked for Mong Leeg, tones). Numbers: Strecker's list for Green Mong in Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy). Most words are those of White Hmong, caug up to 50 and caum from 60 as well; 7 (xyaa), 20 (neeg nkaum), 100 (ib
-// pua) and 1000 (txheeb, beside phaav from Lao) differ. From 300 on, and for the million, the White Hmong pattern is kept.
-// The spellings of China (tone letters b x d l t s k f) and Vietnam for the same language are other systems that share the
-// letters with other values: this file does not read them.
+// Green Hmong (Mong Leng, Moob Leeg, Hmong Njua; Laos, Thailand, USA) in the Romanized Popular Alphabet. As mww.rules, with the letters only this dialect has:
+// dl, dlh, ndl, ndlh for the d, dh of White Hmong, and the nasal vowel aa. White Hmong ia and hm, hn, hny are not native here; they keep their White Hmong values
+// in names and loans. Most words are those of White Hmong, caug up to 50 and caum from 60 as well; 7 (xyaa), 20 (neeg nkaum), 100 (ib pua) and 1000 (txheeb,
+// beside phaav from Lao) differ. From 300 on, and for the million, the White Hmong pattern is kept.
+// The spellings of China (tone letters b x d l t s k f) and Vietnam for the same language are other systems that share the letters with other values: this file
+// does not read them.
 include = mww
 name = Green Hmong
 thousands = ,
 alias = hmong-njua mong-leng blu green-hmong
-gold =
 status = unmeasured
 
 [map]

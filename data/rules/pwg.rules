@@ -1,7 +1,6 @@
 // Gapapaiwa (Cape Vogel, Milne Bay Province, Papua New Guinea), the spelling of the Bible.
-// Sources: XPF Corpus (cohenpr-xpf.github.io), "Gapapaiwa" (letters and sounds after E. and C. McGuckin 2008 and C. McGuckin 2001, 2011); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Gapapaiwa" (E. McGuckin).
 // gh is ɣ, ii ɨ (a glide from ɨ to i), e ɛ, r ɾ, kw gw rounded. Stress is not described in the sources: none is marked.
-// 0 and the numbers above 40 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 40 are read in Tok Pisin; this is our choice.
 name = Gapapaiwa
 alias = gapapaiwa manape
 script = Latn

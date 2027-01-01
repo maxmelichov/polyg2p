@@ -1,8 +1,7 @@
 // Ikposso (Akposso; Plateaux, Togo; Ghana).
-// Sources, read 2026-12-24: https://fsi-languages.yojik.eu/languages/PeaceCorps/Ikposso-Kposo/ikposso2010.pdf (Peace Corps Togo, 2010): the letters with their sounds and key words, dz the j of English, ts "ts or ch" by region, ´ and ` on vowels, numbers.
-// https://fr.wikipedia.org/wiki/Ikposso: the official alphabet, with ɩ ɪ, ʋ ʊ and ǝ, and d where the first source has ɖ; it writes no tone. ɖ is read d, the only sound of the kind in Wikipedia and in the number list (the course has "th in leather"). https://en.wikipedia.org/wiki/Kposo_language: t͡ʃ and d͡ʒ are the only affricates: ts is t͡ʃ here.
 // The first source writes i u for ɪ ʊ too: not shown. x is in its alphabet without a word on its sound: x is read.
-// Numbers: the first source, 1 to 102 and 122; 3000 is akpe ɛla there. 60 to 80, 1000, 2000 and 0 (àkpa): https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikposo.htm. What follows a hundred or a thousand goes with nu from ten on, as in 122: our guess. From 10,001 on only round thousands have words here.
+// Numbers: the first source, 1 to 102 and 122; 3000 is akpe ɛla there. What follows a hundred or a thousand goes with nu from ten on, as in 122: our guess. From
+// 10,001 on only round thousands have words here.
 name = Ikposso
 alias = kposso akposso ikposo kposo akposo
 script = Latn

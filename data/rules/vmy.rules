@@ -1,14 +1,12 @@
-// Ayautla Mazatec (San Bartolomé Ayautla, Oaxaca, Mexico) in the common Mazatec norm: a e i o u, an en in on un = nasal vowels, f = [ɸ], j = [h],
-// x = [ʃ], ñ = [ɲ], ꞌ = [ʔ]; j after t ts ch k is aspiration; n before a stop belongs to it: nd, ng, nds = [nd͡z], nch = [nd͡ʒ] (but nchj = [nt͡ʃʰ]).
+// Ayautla Mazatec (San Bartolomé Ayautla, Oaxaca, Mexico) in the common Mazatec norm: a e i o u, an en in on un = nasal vowels, f = [ɸ], j = [h], x = [ʃ], ñ =
+// [ɲ], ꞌ = [ʔ]; j after t ts ch k is aspiration; n before a stop belongs to it: nd, ng, nds = [nd͡z], nch = [nd͡ʒ] (but nchj = [nt͡ʃʰ]).
 // Tone: á high, a line below low, no mark = middle or not marked, no sign. Printed texts mark few tones.
 // The spelling hides: ꞌ after a consonant is a creaky vowel in most towns (here [ʔ] before the vowel); most tones.
 // n before a stop inside a word is read with the stop, as syllables are open; elsewhere at the end of a syllable it makes the vowel nasal.
 // Stress: not described, no mark.
-// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 13 the letters of Ayautla,
-// the value of nch, tones, syllables).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4;
-// https://ebible.org/details.php?id=vmyNT), put together by the same pattern. Counts by tens to fifty, yachute, and on from there (yachute ko te 60, yachute
-// ko yachan ñajan 99); after a hundred fifty is masen, half. Sientu is Spanish. 21 to 23, 27 to 29, 31 to 33 and 35 are not there: formed like 25, 26, 34 and
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4),
+// put together by the same pattern. Counts by tens to fifty, yachute, and on from there (yachute ko te 60, yachute ko yachan ñajan 99); after a hundred fifty is
+// masen, half. Sientu is Spanish. 21 to 23, 27 to 29, 31 to 33 and 35 are not there: formed like 25, 26, 34 and
 // 38. Zero is Spanish.
 name = Ayautla Mazatec
 alias = mazateco-ayautla vmy-mx

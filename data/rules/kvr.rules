@@ -1,15 +1,11 @@
-// Kerinci (basê Kinci; Jambi, Sumatra), the Sungai Penuh dialect in the spelling of A. Hakim Usman's dictionary.
-// Source: id.wikipedia "Bahasa Kerinci" (after Usman, Kamus Umum Kerinci-Indonesia, 1985: list of letters and sounds, diphthongs); Wikipedia "Kerinci language"
-// (sounds of the dialects).
-// ê ə, ò ɔ, k at the end of a syllable ʔ. e is e and ɛ, which the spelling does not separate: it is read e. Many texts write e for ə and o for ɔ too, and
-// are then read e, o. The diphthongs ei òi ai eu ou au are those of an open last syllable and of one with a last h, k (ʔ) or ng; before another consonant
-// two vowels are two syllables (laain).
+// Kerinci (basê Kinci; Jambi, Sumatra), the Sungai Penuh dialect in the spelling of its dictionary.
+// ê ə, ò ɔ, k at the end of a syllable ʔ. e is e and ɛ, which the spelling does not separate: it is read e. Many texts write e for ə and o for ɔ too, and are
+// then read e, o. The diphthongs ei òi ai eu ou au are those of an open last syllable and of one with a last h, k (ʔ) or ng; before another consonant two vowels
+// are two syllables (laain).
 // The vowels of the last syllable differ from village to village: texts of the other dialects are read letter by letter.
-// Number words: the table of Wikipedia "Kerinci language" (1 to 11, tens, hundreds, thousands, million), whose spelling has w for u in awh, ewh; 12 to 19 with bloih as in sabloih, and the unit
-// after the ten without a link, after E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Ernanda). No word for zero. Stress on the last syllable
-// (H. Steinhauer, "More (on) Kerinci sound-changes", Pacific Linguistics 529, 2002, for Sungai Penuh). A word has two shapes there, one at the end of a phrase and one inside it
-// (minawn aye, minon aye "drink water"): the spelling of the text decides which is read.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Number words: 12 to 19 with bloih as in sabloih, and the unit after the ten without a link. No word for zero. Stress on the last syllable. A word has two
+// shapes there, one at the end of a phrase and one inside it (minawn aye, minon aye "drink water"): the spelling of the text decides which is read.
+// 0 is read in Indonesian; this is our choice.
 name = Kerinci
 alias = kerintji kinci kvr-id
 script = Latn

@@ -1,8 +1,6 @@
 // Adangme (Dangme; Ghana), standard orthography; ng ngm typed for ŋ ŋm are read as those.
-// Sources: Wikipedia "Dangme language" (phonology after Kropp Dakubu 1987, letters and phonemes); French Wikipedia "Adangme (langue)" (alphabet).
 // Ordinary text has no tone marks; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed. Nasal vowels are written only with a tilde.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dangme", without the tones; kɛ "and".
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Adangme
 alias = dangme ada-gh
 script = Latn

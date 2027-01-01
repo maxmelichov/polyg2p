@@ -5,7 +5,6 @@
 //!
 //! * `ሐ` is `ħ`, `ዐ` is `ʕ` (a consonant here, not a vowel carrier), `ኸ ዀ` are `x xʷ`, `ቐ ቘ` are `xʼ xʼʷ`
 //!   (`ʷ` before `ʼ`, the order the trained Amharic `kʼʷ` has); `ኀ` stays `h`. The letter table agrees with
-//!   HornMorpho's `ti_conv_ipa.txt` (Gasser), see `docs/results/ti.md`.
 //! * The first order is `ɐ`, and no guttural takes `a` there: `አ` `ʔɐ`, `ኣ` `ʔa`, `ሐ` `ħɐ`, `ዐ` `ʕɐ`.
 //! * A word does not start with a vowel: the glottal stop is written word-initially too, and a final bare
 //!   `እ` after a vowel is `ʔ` only.
@@ -52,8 +51,8 @@ fn is_vowel(p: &str) -> bool {
 /// One-letter proclitics (and / negative, in, of / that, as, that), used for [`STEMS`].
 const PROCLITICS: [(char, &str); 5] = [('ን', "nɨ"), ('ብ', "bɨ"), ('ዝ', "zɨ"), ('ከ', "kɐ"), ('ዘ', "zɐ")];
 
-/// Stems read as listed when one of the letters in `.1` follows: (letters, next letter, phonemes, also after
-/// a proclitic). `ክልተ` *two* (Wiktionary `kɨlɨtːɐ`), `ሽድሽተ` *six* (`ʃɨdːɨʃtɐ`), `ኤርትራ` Eritrea (`ʔerɨtra`).
+/// Stems read as listed when one of the letters in `.1` follows: (letters, next letter, phonemes, also after a proclitic). `ክልተ` *two*, `ሽድሽተ` *six* (`ʃɨdːɨʃtɐ`),
+/// `ኤርትራ` Eritrea (`ʔerɨtra`).
 const STEMS: [(&str, &str, &[&str], bool); 4] = [
     ("ክል", "ተቲታቴ", &["k", "ɨ", "l", "ɨ"], true),
     ("ሽድሽ", "ተቲታ", &["ʃ", "ɨ", "d", "ɨ", "ʃ"], true),
@@ -106,9 +105,6 @@ fn sonority(c: &str) -> u8 {
 }
 
 /// May the word end in the cluster `c1 c2` by sonority alone (as in `am.rs`)? A guttural does not open one.
-/// `n m ʃ x` do not close one (the suffixes `-ን -ም -ሽ -ኽ`), and neither do the other consonants the Wiktionary
-/// pronunciations and romanizations write with `ɨ` before them at the end of a word (`ሓርሽ ħarɨʃ`, `ድንች dɨnɨtʃ`,
-/// `መፍትሕ mɐftɨħ`, `ብርጭቕ bɨrtʃʼɨxʼ`, `በግዕ bɐɡɨʕ`, `ቅንፍዝ kʼɨnɨfz`, `ብርግጽ bɨrɡɨsʼ`): `ʃ tʃ ħ ʕ ʔ xʼ sʼ z`.
 fn coda_ok(c1: &str, c2: &str) -> bool {
     if matches!(c2, "n" | "m" | "x" | "ʃ" | "tʃ" | "ħ" | "ʕ" | "ʔ" | "xʼ" | "sʼ" | "z") || c1 == c2 || matches!(c1, "h" | "ħ" | "ʕ" | "ʔ") {
         return false;
@@ -171,7 +167,6 @@ fn have_at(l: &[char], o: usize) -> Option<Vec<usize>> {
 }
 
 /// Roots of adjectives with the masculine `CɐCːiC`, the feminine `CɐCːaC` and the plural `CɐCːɐCti` (ጸሊም ጸላም ጸለምቲ), by the letters without vowel.
-/// Written with the long consonant in the grammar (long, black, short) or in the English Wiktionary (new, heavy, thin, red, deep).
 const ADJECTIVES: &str = "ንውሕ ጽልም ሕጽር ሕድስ ክብድ ቅጥን ቅይሕ ዕምቅ";
 /// Words of the shape `CɐCiC` that are no adjectives: names, loans and nouns.
 const NOT_ADJECTIVES: [&str; 24] = ["መሪሕ", "ዓቢይ", "ገዲም", "ደጊም", "ዓሚል", "ኣሚር", "ኣሲድ", "ተኒስ", "ሓፊዝ", "ሰቲት", "ነቢት", "ዓዲን", "ዘቢብ", "ሸሪፍ", "ሓሺሽ", "ረሺድ", "ሓዲድ", "ወኒን", "በኒን", "ከሪም", "ሰሊም", "ጀሚል", "ሓሊም", "በጺሕ"];
@@ -197,10 +192,9 @@ fn first_order(c: char) -> bool {
     vowel_of(c) == "ɐ" || vowel_of(c) == "a" && matches!(c as u32 & !7, 0x1200 | 0x1210 | 0x12A0 | 0x12D0)
 }
 
-/// Short nouns with a long second consonant: son (grammar), heart, law (Wiktionary). The endings of possession follow (ልቦም lɨbːom).
+/// Short nouns with a long second consonant: son (grammar), heart, law. The endings of possession follow (ልቦም lɨbːom).
 const SHORT_NOUNS: &[&str] = &["ወድ", "ልብ", "ሕግ"];
 
-/// Nouns by the letters they begin with, and the long letter: *five* as the grammar writes it (*ḥammuštä*), *two* as in [`STEMS`], the others as the English Wiktionary does.
 const NOUNS: &[(&str, usize)] = &[
     ("ሓሙሽተ", 1), ("ሽድሽተ", 1), ("ክልተ", 2), ("ሕማቕ", 1), ("ቀዳማይ", 1), ("ለካቲት", 1), ("ዓሻ", 1), ("ዱባ", 1), ("ድንሽ", 1), ("ሕልና", 1), ("ፍልስፍና", 4),
 ];
@@ -214,8 +208,7 @@ fn adjectives() -> impl Iterator<Item = &'static str> {
 }
 
 // HornMorpho only: begin
-// The lengths of these words and rules were found in no grammar or dictionary page, only in the output of HornMorpho 5.3.6 (Gasser, GPL-3.0),
-// asked word by word; no file of it is copied. Every part stands between the lines "begin" and "end": deleting those ranges removes all of it.
+// Only the output of HornMorpho (GPL-3.0) has these long consonants; no code, list or file of it is copied. Every part stands between the lines "begin" and "end": deleting those ranges removes all of it.
 const HM_ADJECTIVES: &str = "ስፍሕ ቅልል ሕድሽ ግዝፍ ትርር ርዝን ርቅቅ ብርክ ግፍሕ ፍክስ ብልሕ ጭክን ልብም ስንይ ርግድ";
 const HM_SHORT_NOUNS: &[&str] = &["ደቅ", "ዓድ", "ሓቅ", "ጐን", "ጎን"];
 const HM_NOUNS: &[(&str, usize)] = &[
@@ -296,7 +289,6 @@ fn noun(l: &[char]) -> Option<usize> {
                 return Some(1);
             }
         }
-        // mother, father: ’addo-y my mother in the grammar, ʾabbo in the Wiktionary
         if matches!(l, ['ኣ', 'ደ' | 'ዲ' | 'ቡ' | 'ቦ', ..]) && l.len() <= 4 && end(&l[2..]) && l != ['ኣ', 'ደ', 'ን'] {
             return Some(1);
         }
@@ -518,8 +510,7 @@ pub fn word(lw: &str) -> String {
                 || (i + 2 < n && bare(i + 1) && !bare(i + 2) && seg[i + 1].0 == seg[i + 2].0 && !g(i + 2))
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || (seg[i + 1].0 == "x" && !seg[i + 1].1)
-                // a velar fricative (spirantised k) does not close a syllable before a bare guttural that opens one:
-                // ዝኽእል zɨxɨʔɨl, not zɨxʔɨl (see docs/results/ti.md)
+                // a velar fricative (spirantised k) does not close a syllable before a bare guttural that opens one: ዝኽእል zɨxɨʔɨl, not zɨxʔɨl
                 || (matches!(c, "x" | "xʷ" | "xʼ" | "xʼʷ") && ph.last() == Some(&"ɨ") && bare(i + 1) && matches!(seg[i + 1].0, "ʔ" | "ʕ" | "ħ" | "h") && i + 2 < n)
                 || matches!((c, seg[i + 1].0), ("t", "ʃ") | ("d", "ʒ") | ("d", "z")))
         {
@@ -573,9 +564,8 @@ pub fn marks(text: &str) -> String {
     am::marks_abbr(&kept, ABBR.get_or_init(|| am::parse_abbr(include_str!("ti_abbr.tsv")))).chars().map(|c| if matches!(c, '₪' | '¥' | '₽' | '&' | '+' | '@' | '=') { ' ' } else { c }).collect()
 }
 
-/// `5.000` and `1.250.000` with the dots removed. The decimal point of Tigrinya text is the dot and its
-/// thousands separator the comma (CLDR `ti`), so a single dot before three digits is a decimal point (`3.141`,
-/// `1.609`) unless those digits are `000`; two or more dots before groups of three can only be thousands.
+/// `5.000` and `1.250.000` with the dots removed. The decimal point of Tigrinya text is the dot and its thousands separator the comma, so a single dot before
+/// three digits is a decimal point (`3.141`, `1.609`) unless those digits are `000`; two or more dots before groups of three can only be thousands.
 fn dot_thousands(t: &str) -> String {
     let cs: Vec<char> = crate::chars::vec(&t);
     let mut out = String::with_capacity(t.len());

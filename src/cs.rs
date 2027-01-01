@@ -8,10 +8,9 @@
 //! merges monosyllabic prepositions with the following word (one stress unit,
 //! as espeak does) and voices word-final obstruents before a voiced one.
 //!
-//! Notation follows espeak's `cs` voice: `h` for the voiced glottal
-//! fricative (Wiktionary writes ɦ), `x` for ch, `r̝`/`r̝̥` for ř (voiceless mark U+0325; espeak writes U+030A, which is outside the espeak phoneme vocabulary), `oʊ aʊ eʊ`
-//! for the diphthongs, `eɪ` for ej, `ts tʃ` for c č (folded to ligatures at
-//! the end by `fold.rs`), `r̩ l̩ m̩` for syllabic consonants.
+//! Notation follows espeak's `cs` voice: `h` for the voiced glottal fricative, `x` for ch, `r̝`/`r̝̥` for ř (voiceless mark U+0325; espeak writes U+030A, which is
+//! outside the espeak phoneme vocabulary), `oʊ aʊ eʊ` for the diphthongs, `eɪ` for ej, `ts tʃ` for c č (folded to ligatures at the end by `fold.rs`), `r̩ l̩ m̩`
+//! for syllabic consonants.
 
 use crate::memo::{inside, listed, paired};
 use crate::Out;
@@ -63,10 +62,10 @@ const HARD: &[&str] = &[
     "kristi", "rutin", "platin", "pervitin", "valentin", "tinkt", "destin", "satin",
     "putin", "tenis", "penis", "denis", "humanit", "manipul", "etik", "estet", "diplom", "tradi",
     "festiv", "tunis", "dinosaur", "dinár", "nikotin", "arktid", "milion",
-    "tiket", "tipov", "kretin", "retin", "benedikt", "judit", "diesel", "díz", "dividend", "divizn", "diviz",
+    "tiket", "kretin", "retin", "benedikt", "judit", "diesel", "díz", "dividend", "divizn", "diviz",
     "nitrát", "nitrog", "kyanid", "oxid", "hybrid", "fluid", "liquid", "disney", "indián", "indi", "sodík",
     "kanadi", "hindi", "diet", "multi", "inti", "senti", "lenti", "konti", "magneti",
-    "chroni", "elektri", "onick", "sanit", "kultiv", "sardin", "petiti", "cyni", "tyrani", "sympati", "apati", "empati", "telepati", "homeopati",
+    "chroni", "elektri", "onick", "sanit", "kultiv", "sardin", "petiti", "cyni", "tyrani", "sympati", "empati", "telepati", "homeopati",
     "demokrati", "aristokrati", "byrokrati", "teokrati", "dynasti", "amnesti", "bestie", "tiger", "tiara",
 ];
 /// Native words that one of the stems or generic rules above would get wrong.
@@ -74,7 +73,7 @@ const HARD_SOFT: &[&str] = &[
     "protik", "prezidenti", "rezidenti", "disidenti", "drtiv", "blátiv", "chraptiv", "dobrotiv", "lichotiv", "ětiv", "smetiv", "pitivo", "unikaj", "unikám", "unikáš",
     "tito", "tisk", "tich", "štik", "štic", "protiv", "unikn", "unikat", "unikl", "mánie", "edisk", "odisk", "vtip", "tipl", "tipn", "protip",
     "nikam", "nikd", "nikoli", "nikom", "nikoh", "omani", "románi", "slovani", "germáni", "hostin", "cestin",
-    "křtin", "štin", "patin", "dětin", "četin", "kostin", "ostin", "otin", "vtip", "stimul", "ctim", "tipl",
+    "křtin", "štin", "patin", "dětin", "četin", "kostin", "ostin", "otin", "stimul", "ctim",
 ];
 
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -506,7 +505,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
                 }
             }
             't' => {
-                // tc: one affricate (otce, letci), as Wiktionary transcribes it
+                // tc: one affricate (otce, letci)
                 if !(nx == 'c' && nx2 != 'h') {
                     segs.push(seg("t"));
                 }
@@ -536,8 +535,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'š' => segs.push(seg("ʃ")),
             'ž' => segs.push(seg("ʒ")),
             'ř' => segs.push(seg("r̝")),
-            // th, gh and rh of foreign words: Athény, lithium, ghetto, rhizosféra (not patnácthodinový, čtvrthrst);
-            // by the Wiktionary development words
+            // th, gh and rh of foreign words: Athény, lithium, ghetto, rhizosféra (not patnácthodinový, čtvrthrst)
             'h' if (pv == 't' && !native_th(c, i)) || pv == 'g' && !c.starts_with(&['š', 'a', 'n']) || pv == 'r' && (i == 1 || c[..i].ends_with(&['c', 'i', 'r'])) => {}
             'h' => segs.push(seg("h")),
             'j' => segs.push(seg("j")),
@@ -594,8 +592,7 @@ fn native_th(c: &[char], i: usize) -> bool {
     ["hod", "hran", "hrst", "hlav", "hist", "háč", "hekt", "hans"].iter().any(|s| rest.starts_with(s))
 }
 
-/// s written, z said, in words from Greek and Latin: Asie, Polynésie (prirucka.ujc.cas.cz: [ázije], [polinézije]), afasie,
-/// fysika, dysprosium (Wiktionary development words).
+/// s written, z said, in words from Greek and Latin: Asie, Polynésie ([ázije], [polinézije]), afasie, fysika, dysprosium.
 fn loan_z(c: &[char], i: usize) -> bool {
     let w: String = c.iter().collect();
     let at: usize = c[..i].iter().map(|x| x.len_utf8()).sum();
@@ -798,8 +795,7 @@ pub fn join(outs: &mut [Out]) {
             continue;
         }
         let src = prev.src.as_str();
-        // `se` is not joined: the cue (next word starts with s z š ž, or `mnou`) read 82.6% on UD dev and 84.5% on the
-        // locked UD test, below the plain pronoun reading (88.2%, 92.5%); the dictionary reading is kept
+        // `se` is not joined: the dictionary reading is kept
         let is_prep = PREPS.contains(&src);
         if !is_prep || PREPS.contains(&cur.src.as_str()) && cur.src.chars().count() <= 2 {
             continue;
@@ -908,9 +904,8 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
 }
 
 /// Czech cardinal number words (nominative; "dvě stě", "tři tisíce", "pět milionů").
-/// Ordinal words 1-31 for `N.` before a lower-case word (Czech: Internetová jazyková příručka, řadové číslovky;
-/// cs.wiktionary pátý). Genitive masculine (-ého) before a month name in the genitive (5. května), else the
-/// nominative masculine (-ý). 32 and above are left to the cardinal.
+/// Ordinal words 1-31 for `N.` before a lower-case word (Czech: Internetová jazyková příručka, řadové číslovky). Genitive masculine (-ého) before a month name in
+/// the genitive (5. května), else the nominative masculine (-ý). 32 and above are left to the cardinal.
 pub fn ordinal(n: u128, genitive: bool) -> Option<Vec<String>> {
     const U: [&str; 20] = [
         "", "první", "druhý", "třetí", "čtvrtý", "pátý", "šestý", "sedmý", "osmý", "devátý", "desátý", "jedenáctý", "dvanáctý",
@@ -1103,9 +1098,8 @@ mod tests {
         assert_eq!(g.phonemize("k domu", crate::Lang::Cs), "ɡdˈomu");
         assert_eq!(g.phonemize("hrad byl", crate::Lang::Cs), "hrˈad bˈil");
         assert_eq!(g.phonemize("bez vody", crate::Lang::Cs), "bˈesvodi");
-        // A preposition and its word are one phonological word, and a sonorant does not
-        // devoice the obstruent before it (Wikipedia, "Czech phonology", Consonant
-        // assimilation: sonorants neither trigger nor undergo voicing assimilation).
+        // A preposition and its word are one phonological word, and a sonorant does not devoice the obstruent before it (sonorants neither trigger nor undergo voicing
+        // assimilation).
         for (s, p) in [
             ("z lesa", "zlˈesa"),
             ("z města", "zmɲˈesta"),

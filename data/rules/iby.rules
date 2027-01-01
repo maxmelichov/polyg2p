@@ -1,12 +1,10 @@
-// Ibani (Bonny, Rivers State, Nigeria), Latin orthography.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kalabari_language, the page of the group: table of the consonants and vowels of Ibani and Kirike with the letters (after Ngulube 2011), and both alphabets: ẹ ọ ị ụ are ɛ ɔ ɪ ʊ,
-// ḅ ḍ the implosives, kp gb kw gw k͡p ɡ͡b kʷ ɡʷ. nw is ŋʷ; gh, whose value the page calls unclear, is ɣ here.
+// Ibani (Bonny, Rivers State, Nigeria), Latin orthography. nw is ŋʷ; gh, whose value the page calls unclear, is ɣ here.
 // Tone is not written in ordinary text and not shown. Nasal vowels are not marked in the alphabets.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ibani.htm (E. F. Obikudo), in IPA there: 1 to 30, the tens, 100, 200, 400, 1000, 2000; 14 is broken there and built like 13. A system of twenties: what is
-// added stands before findi, what is taken off before fa. 31 to 39, 41 and more, all but the numbers of the list, are built with findi: our guess.
-// findi stands once, at the end of the whole number: our reading.
+// Numbers: 1 to 30, the tens, 100, 200, 400, 1000, 2000; 14 is broken there and built like 13. A system of twenties: what is added stands before findi, what is
+// taken off before fa. 31 to 39, 41 and more, all but the numbers of the list, are built with findi: our guess. findi stands once, at the end of the whole
+// number: our reading.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Ibani
 alias = bonny ibani-ijo ubani
 script = Latn

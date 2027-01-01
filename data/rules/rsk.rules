@@ -1,13 +1,9 @@
 // Pannonian Rusyn (Vojvodina and Croatia), the literary language of Ruski Krstur.
-// Sources: Wikipedia "Pannonian Rusyn" (inventory, stress, voicing, orthography); numerals from Wiktionary's list of
-// numerals (facts).
-// д л н т are palatal stops and sonorants [ɟ ʎ ɲ c] before ь є ї ю я and before another palatal or a hushing sound;
-// в is [w] after a vowel when no vowel follows, [f] at the start of a word before a voiceless consonant. Stress on the
-// penult; -изм has a syllabic m.
+// д л н т are palatal stops and sonorants [ɟ ʎ ɲ c] before ь є ї ю я and before another palatal or a hushing sound; в is [w] after a vowel when no vowel follows,
+// [f] at the start of a word before a voiceless consonant. Stress on the penult; -изм has a syllabic m.
 name = Pannonian Rusyn
 alias = rsk-rs
 script = Cyrl
-gold = rsk_cyrl_narrow
 decimal = кома
 minus = минус
 range = до

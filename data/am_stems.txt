@@ -1,5 +1,5 @@
-# Words that begin with a bare consonant and stand alone and behind at least two of the prepositions በ ለ የ ከ (counts of the Amharic News Text
-# classification dataset, Azime and Mohammed 2021, CC BY 4.0). Behind a preposition they keep their first vowel: በብዙ bəbɨzu.
+# Words that begin with a bare consonant and stand alone and behind at least two of the prepositions በ ለ የ ከ (counts of the Amharic News Text classification
+# dataset). Behind a preposition they keep their first vowel: በብዙ bəbɨzu.
 ህሊና
 ህልም
 ህልውና

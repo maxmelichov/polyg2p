@@ -1,7 +1,6 @@
 // Motu (Central Province, Papua New Guinea), the spelling of the Bible; not Hiri Motu.
-// Sources: A. J. Taylor, "Syntax and phonology of Motu (Papua): a transformational approach" (thesis, Australian National University, 1970, chapter 6: phonemes, orthography, diphthongs, stress);
-// Wikipedia "Motu language" (the same consonants, letter ḡ); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Motu" (A. Taylor: number words).
-// ḡ is the velar fricative ɣ (handwriting often has a plain g for it), r a tap, kw and gw rounded. A vowel after a lower one, and e after o, is the second half of a diphthong: ai ae au ao ei eu oi oe ou.
+// ḡ is the velar fricative ɣ (handwriting often has a plain g for it), r a tap, kw and gw rounded. A vowel after a lower one, and e after o, is the second half
+// of a diphthong: ai ae au ao ei eu oi oe ou.
 // Stress: on the diphthong, the first one when there are two; without one on the last vowel but one.
 // Numbers as the Bible has them (hari ahui, imahui; dikoana before units after a hundred: sinahu-taurahani dikoana hitu 807, but sinahu-taurahani-ta 900).
 name = Motu

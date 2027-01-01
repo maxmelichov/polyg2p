@@ -1,9 +1,7 @@
 // Iwal or Kaiwa (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: J. Bradshaw, "Iwal grammar essentials, with comparative notes" (Pacific Linguistics 514, 2001: table of the orthographic consonants, five vowels, v a voiced bilabial, h a voiceless uvular fricative, r a trill);
-// Wikipedia "Iwal language" (the same sounds in IPA, number words and their use).
 // v is β, h χ, ng ŋ, y j; mw bw kw gw and other clusters are read letter by letter. Stress is not described there: none is marked.
 // Numbers: one to five and ten in Iwal; the other ones "are most likely read in Tok Pisin", so they are Tok Pisin here.
-// 0, 6 to 9 and the numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0, 6 to 9 and the numbers above 10 are read in Tok Pisin; this is our choice.
 name = Iwal
 alias = iwal kaiwa 
 script = Latn

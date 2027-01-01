@@ -1,10 +1,8 @@
 // Shambala (Kishambaa, Tanzania), the Latin spelling in use, close to that of Swahili.
-// Sources: Wikipedia "Shambala language" (five vowels i ɛ a ɔ u, consonants); A. Werner, Notes on the Shambala and some allied languages of East
-// Africa (1905): gh is ɣ, sh ʃ, ch as in cherry; the alphabet of the Unicode CLDR (a to z without q r x); ng' as in the numerals below.
+// Letters and sounds: gh is ɣ, sh ʃ.
 // No statement on stress was found: none is written. Tone is not in the spelling.
 // The nasal of mp nt nk is voiceless in the consonant table; it is written plain here.
-// Numbers: J. Willis in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Shambala": to 100, 200, 1000 and 2000. magana and kulija take
-// the class 6 forms (maili, matatu) by the pattern of milongo mitatu.
+// Numbers: to 100, 200, 1000 and 2000. magana and kulija take the class 6 forms (maili, matatu) by the pattern of milongo mitatu.
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 name = Shambala
 alias = shambaa sambaa kishambaa kisambaa ksb-tz

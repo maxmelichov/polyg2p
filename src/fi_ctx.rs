@@ -3,10 +3,9 @@
 //! 3rd person, noun, ...). Whether such a form geminates the next word's first consonant depends on its
 //! grammatical reading in the sentence (VISK § 34, § 107-§ 120), not on any cue word.
 //!
-//! A small character-level encoder (`fi-ctx.g2p` in the data directory, trained by `tools/train_ctx.py`
-//! on labels from a morphological analyser, run by `tagger::Tagger`) reads the sentence and, at the first
-//! character of each such word, picks class 0 (no gemination) or 1 (gemination). Without the model file
-//! every such word keeps the dictionary default: no gemination. `POLYG2P_CTX=0` disables the model.
+//! A small character-level encoder (`fi-ctx.g2p` in the data directory on labels from a morphological analyser, run by `tagger::Tagger`) reads the sentence and,
+//! at the first character of each such word, picks class 0 (no gemination) or 1 (gemination). Without the model file every such word keeps the dictionary default:
+//! no gemination. `POLYG2P_CTX=0` disables the model.
 //!
 //! Encoder input as in `hetero.rs`: the lower-cased source words, each followed by its punctuation,
 //! joined by single spaces.

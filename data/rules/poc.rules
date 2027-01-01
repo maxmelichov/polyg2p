@@ -1,11 +1,10 @@
 // Poqomam (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: French Wikipedia "Poqomam" (letters with IPA) and Wikipedia "Poqomam language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
-// with IPA after Santos Nicolás and Benito Pérez 1998, final stress in the K'ichean languages, glottal stop between and before vowels).
 // Stops are aspirated at the end of a word and before a consonant; l r w y are voiceless at the end of a word; n is [ŋ] before k q. Stress on the last syllable.
 // b' is [ɓ]; the variants [wʼ mʼ] of some places are read only where they are written (w', m'). Two vowels in a row do not occur: [ʔ] is put between them.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Comunidad Lingüística Poqomam, "Contenido Texto Kumatzij Poqomam" and "Kumatzij L2 Poqomam" (almg.org.gt/textos): 1 to 11, the twenties to 100, 21, 70, 90,
-// junmohch' 400 and 500, the rest after the twenty (junk'ahl junaj 21); 120 to 380 and the numbers between are not listed there, they are formed by that rule. 12 to 19: Yasugi (ed.), "Materiales de Lenguas
-// Mayas de Guatemala" (2003), volume 3, item 546. From 800 on in Spanish (our choice). Zero, per cent, units and letter names are the Spanish ones.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Comunidad Lingüística Poqomam, "Contenido Texto Kumatzij Poqomam" and "Kumatzij L2 Poqomam": 1 to 11, the
+// twenties to 100, 21, 70, 90, junmohch' 400 and 500, the rest after the twenty (junk'ahl junaj 21); 120 to 380 and the numbers between are not listed there,
+// they are formed by that rule. 12 to 19: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003), volume 3, item 546. From 800 on in Spanish (our
+// choice). Zero, per cent, units and letter names are the Spanish ones.
 name = Poqomam
 alias = pocomam pokomam
 script = Latn

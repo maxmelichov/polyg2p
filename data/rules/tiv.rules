@@ -1,14 +1,9 @@
 // Tiv (Nigeria, Cameroon), standard orthography.
-// Sources: Wikipedia "Tiv language" (consonants, vowels, orthography with ô); Tiv Heritage Archive, "The Tiv Alphabet" (values of letters
-// and digraphs, doubled letters are long vowels); M. T. Angitso and R. Kießling, "Two concurrent systems of nominal classification in Tiv" (slides, 2025;
-// transcriptions such as mɔm for môm, kyɔn, -ɣ for final gh).
-// ô is ɔ; o is o, also where a text leaves the accent of ô out. ng is ŋ everywhere. Not in the spelling: tone, the nasal colour of vowels
-// before m n, and the split of a (a ɜ ɒ).
-// ọ is the ɔ of the alphabet of 1980 (French Wikipedia "Tiv (langue)"). A written tone mark is read: ˥ acute, ˩ grave (Seibert in Chan: high á, low à,
-// a without a mark for a lowered high), ˩˥ caron.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tiv" (T. T. Tsee, U. Seibert), written with the letters of
-// the orthography (its nj is taken as ny, unyii); deri 100 and dubu 1000 are the everyday words. The link kaa of 11 to 29 is used between all parts.
-// 0, 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in English; this is our choice, no source for the language says so.
+// ô is ɔ; o is o, also where a text leaves the accent of ô out. ng is ŋ everywhere. Not in the spelling: tone, the nasal colour of vowels before m n, and the
+// split of a (a ɜ ɒ).
+// ọ is the ɔ of the alphabet of 1980. A written tone mark is read: ˥ acute, ˩ grave (high á, low à, a without a mark for a lowered high), ˩˥ caron. The link kaa
+// of 11 to 29 is used between all parts.
+// 0, 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in English; this is our choice.
 name = Tiv
 alias = tiv-ng dzwa-tiv
 script = Latn

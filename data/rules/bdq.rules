@@ -1,15 +1,10 @@
 // Bahnar (Central Highlands of Vietnam), the Latin alphabet of Banker, Banker & Mo.
-// Sources: J. and E. Banker and Mo, "Bahnar Dictionary: Plei Bong - Mang Yang Dialect" (SIL, 1979), chapters "Bahnar phonological system"
-// and "Orthography" (letter values, breve = short vowel or final glottal stop, unwritten initial glottal stop, i u o as y and w,
-// stress on the last, main syllable); Wikipedia "Bahnar language" (consonants and vowels).
-// A vowel without a breve is long, except before h, before ih and u, and in a presyllable, where length does not contrast.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bahnar" (J. and E. Banker), to 2000. No word for zero is given there.
-// 0 is read in Vietnamese; this is our choice, no source for the language says so.
+// A vowel without a breve is long, except before h, before ih and u, and in a presyllable, where length does not contrast. No word for zero is given there.
+// 0 is read in Vietnamese; this is our choice.
 name = Bahnar
 alias = ba-na bdq-vn
 script = Latn
 numbers = vi
-gold = bdq_latn_broad
 status = indicative
 apostrophe = ʼ
 

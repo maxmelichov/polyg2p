@@ -5,8 +5,8 @@ fn p(l: &str, t: &str) -> String {
     G2p::new(None).phonemize(t, Lang::parse(l).unwrap())
 }
 
-/// A sentence-initial capital one-letter preposition is the word (Wiktionary pl `w`, `z`; cs `s`, `z`, `k`, `v`):
-/// the text reads exactly as its lower-case spelling; a lone capital elsewhere stays a letter name.
+/// A sentence-initial capital one-letter preposition is the word (cs `s`, `z`, `k`, `v`): the text reads exactly as its lower-case spelling; a lone capital
+/// elsewhere stays a letter name.
 #[test]
 fn capital_prepositions() {
     for (l, a, b) in [
@@ -63,7 +63,7 @@ fn turkish_ce_stress() {
     }
 }
 
-/// French compass points (fr.wiktionary nord-est). `-tions` has no context rule: the noun reading /sjɔ̃/ everywhere.
+/// French compass points. `-tions` has no context rule: the noun reading /sjɔ̃/ everywhere.
 #[test]
 fn french_compass_and_tions() {
     assert!(p("fr", "le nord-est").ends_with("nɔʁˈɛst"));

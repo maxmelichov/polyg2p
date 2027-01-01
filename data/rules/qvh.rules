@@ -1,10 +1,8 @@
-// Huamalíes-Dos de Mayo Huánuco Quechua (Peru): the old ch is s here and written s, ch is the old retroflex,
-// ll became l; long vowels carry a diaeresis, j is h, e and o are written next to q.
-// Sources: es.wikipedia "Quechua ancashino" (Huamalíes s for ts, l for ll, the consonants, stress after Parker); V. Domínguez Condezo
-// 2006, "Particularidades fonéticas del quechua Yaru-Huánuco" (Huamalíes: s, long vowels).
+// Huamalíes-Dos de Mayo Huánuco Quechua (Peru): the old ch is s here and written s, ch is the old retroflex, ll became l; long vowels carry a diaeresis, j is h,
+// e and o are written next to q.
 // q is written q at the start of a syllable; the sources call it a fricative here without saying which.
-// Numbers: this language's translation of the Universal Declaration of Human Rights (articles numbered in words up to 30); 100 pachak
-// has the old retroflex, which is ch here as in chunka (s is only the old plain ch: pisqa); 1000 as in qvm.rules, on which this file builds.
+// Numbers: this language's translation of the Universal Declaration of Human Rights (articles numbered in words up to 30); 100 pachak has the old retroflex,
+// which is ch here as in chunka (s is only the old plain ch: pisqa); 1000 as in qvm.rules, on which this file builds.
 name = Huamalíes Quechua
 alias = qvh-pe
 script = Latn

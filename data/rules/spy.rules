@@ -1,12 +1,10 @@
 // Sabaot (Kenya, Uganda), the practical alphabet with a macron for the vowels with advanced tongue root.
-// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Sabaot: every sound with its letter, the two sets of vowels, the tone signs;
-// numbers with their sounds: I. Larsen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
 // ā ē ō have the advanced tongue root (ɑ e o), a e o have not (a ɛ ɔ; the list hears [ɑ] in lo, sosom: kept apart from ā here). Two like vowels are long.
 // i u stand for both sets, the spelling does not tell them apart: read i u in a word with ā ē ō (tiptēm, tāmānwāākik in the list), else ɪ ʊ.
 // k is voiced between vowels and after a nasal, b is p at the end of a word (akeenke, bokol, tisab in the list; not in sokool).
 // The signs ꞉ / ' * + - ! before a word show grammatical tone; they are not read. Tone is not written otherwise. No stress in the sources.
 // No word for 0 and for the million in the sources.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 name = Sabaot
 alias = kisabaot kony koony spy-ke
 script = Latn

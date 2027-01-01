@@ -1,16 +1,13 @@
-// Lü (Tai Lue; Xishuangbanna), New Tai Lue script. The script writes everything: each sound has a high and a low consonant, which with the two
-// tone marks give the six tones; stopped syllables have ˧˥ after a high consonant and ˧ after a low one.
-// Sources: Wikipedia "New Tai Lue alphabet" (letters, vowels, tones), "Tai Lue language" (palatal t͡ɕ ɕ before i e ɛ, length of the vowels);
-// Wiktionary for number words. The order of the parts of a number above 100 follows Lao and Thai; no description of it was found.
+// Lü (Tai Lue; Xishuangbanna), New Tai Lue script. The script writes everything: each sound has a high and a low consonant, which with the two tone marks give
+// the six tones; stopped syllables have ˧˥ after a high consonant and ˧ after a low one. The order of the parts of a number above 100 follows Lao and Thai; no
+// description of it was found.
 // Vowels are long in open syllables and short before a final, except aː and uː, and except stopped syllables with the mark ᧈ.
 // A consonant without a vowel is a before a final, aʔ at the end of the word, and a toneless a elsewhere.
-// Not from these pages: the tone ˧˥ of short stopped syllables. "Tai Lue language" gives ˥ in its table and ˧˥ in its example "ten"; the
-// development part of the word list has ˧˥ throughout.
+// Not from these pages: the tone ˧˥ of short stopped syllables. "Tai Lue language" gives ˥ in its table and ˧˥ in its example "ten".
 name = Lü
 alias = tai-lue tai-lu xishuangbanna-dai
 script = Talu
 thousands = ,
-gold = khb_talu_broad
 
 [classes]
 H = ᦀ ᦂ ᦃ ᦄ ᦈ ᦉ ᦊ ᦎ ᦏ ᦐ ᦔ ᦕ ᦖ ᦚ ᦛ ᦜ ᦡ ᦢ ᦠ ᦦ ᦧ ᦪ

@@ -8,9 +8,6 @@
 //!
 //! Notation: ɓ ɗ for ប ដ, final ʔ for ក after a, ɑ, ɔ and the falling diphthongs, short diphthongs ĕə ŏə ŭə; no stress
 //! mark (it is always the last syllable) and no register mark (the vowels carry the difference).
-//!
-//! Sources: "វិធីអាន និង ទំនាញសូរ" 1-3 (how to read, the pull of the sound; from "ភាសាខ្មែរ", pp. 8-14) and "វណ្ណយុត្តិ" (signs) at
-//! https://khmerspelling.wordpress.com/2012/09/; https://en.wikipedia.org/wiki/Khmer_script and https://en.wikipedia.org/wiki/Khmer_language#Phonology. Lexicon: Google language-resources, CC BY 4.0 (NOTICE).
 use crate::Out;
 
 pub const IMPLEMENTED: bool = true;
@@ -644,7 +641,7 @@ fn segment(run: &str, out: &mut String) {
 /// Written Khmer to words: one order of the signs, words separated, ៗ as the word before it again, native digits and
 /// stops as the shared ones.
 pub fn prenormalize(text: &str) -> String {
-    // the sign "and so on", ៘ or ។ល។, is said ល៉ៈ (Wiktionary)
+    // the sign "and so on", ៘ or ។ល។, is said ល៉ៈ
     let text = &*if text.contains("។ល។") || text.contains('៘') { std::borrow::Cow::Owned(text.replace("។ល។", " ល៉ៈ។").replace('៘', " ល៉ៈ។")) } else { text.into() };
     let mut out = String::with_capacity(text.len() * 2);
     let mut run = String::new();

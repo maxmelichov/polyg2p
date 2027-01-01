@@ -1,11 +1,8 @@
-// Muinane (Amazonas, Colombia) in the spelling of its phonology of 1972, which the printed texts use: ɨ, c qu = [k], ch = [t͡ʃ], ll = [d͡ʒ], j = [x], h = [ʔ], sh = [ʃ], v = [β], f = [ɸ],
-// ty dy ry = [tʲ dʲ rʲ], e = [ɛ]; doubled vowels are long. (A newer alphabet has z for [s] and s for [ʃ]: not read, as s is [s] in the older one.)
-// Hidden by the spelling: the two tones, high and low, which are nearly always left out; an acute is the high one. Doubled stops are long. No stress was found described: no mark.
-// Sources: J. Walton and J. Walton, "Fonemas del muinane" (Sistemas fonológicos de idiomas colombianos 1, 1972; in Spanish: sounds, chapter 9, the spelling,
-// https://archive.org/details/rosettaproject_bmr_phon-1 and _ortho-1); Wikipedia "Muinane language" (newer letters, long stops, r a trill).
-// Numbers 1 to 20 by hand and foot: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Muinane" (E. Buenaventura), whose IPA is written back into this spelling
-// (sahuse, juugahusetɨ, fahuseecɨ stand so in printed texts). Above 20 it has nothing: Spanish words are read, and for zero.
-// 0 and the numbers above 20 are read in Spanish; this is our choice, no source for the language says so.
+// Muinane (Amazonas, Colombia) in the spelling of its phonology of 1972, which the printed texts use: ɨ, c qu = [k], ch = [t͡ʃ], ll = [d͡ʒ], j = [x], h = [ʔ], sh
+// = [ʃ], v = [β], f = [ɸ], ty dy ry = [tʲ dʲ rʲ], e = [ɛ]; doubled vowels are long. (A newer alphabet has z for [s] and s for [ʃ]: not read, as s is [s] in the
+// older one.) Hidden by the spelling: the two tones, high and low, which are nearly always left out; an acute is the high one. Doubled stops are long. No stress
+// was found described: no mark. Above 20 it has nothing: Spanish words are read, and for zero.
+// 0 and the numbers above 20 are read in Spanish; this is our choice.
 name = Muinane
 alias = bmr-co
 script = Latn

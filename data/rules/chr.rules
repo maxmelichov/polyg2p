@@ -1,15 +1,11 @@
-// Cherokee (Oklahoma) in the syllabary. The syllabary does not write vowel length, tone, the glottal stop, most h, nor
-// the difference between plain and aspirated stops outside ga/ka, da/ta, de/te, di/ti, dla/tla: the file gives the
-// segments the letters show, with the plain (voiced) value where one letter stands for both. Two vowel letters in a row
-// have a glottal stop between them (Ꭰ Ꭹ Ꭰ -> aɡiʔa), since the language has no sequence of two vowels.
-// Sources: Wikipedia "Cherokee language" (after Uchihara 2016 and Montgomery-Anderson 2015). Number words: Unicode CLDR,
-// common/rbnf/chr.xml (Unicode licence).
-// Marks that some readers' texts put on the letters (R. Ishida, "Cherokee orthography notes", r12a.github.io, after M. Everson): macron below = the
-// vowel is dropped, dot below = plain for aspirated and the other way round, two dots below = both. Tone marks are not read.
+// Cherokee (Oklahoma) in the syllabary. The syllabary does not write vowel length, tone, the glottal stop, most h, nor the difference between plain and aspirated
+// stops outside ga/ka, da/ta, de/te, di/ti, dla/tla: the file gives the segments the letters show, with the plain (voiced) value where one letter stands for
+// both. Two vowel letters in a row have a glottal stop between them (Ꭰ Ꭹ Ꭰ -> aɡiʔa), since the language has no sequence of two vowels.
+// Marks that some readers' texts put on the letters ("Cherokee orthography notes", r12a.github.io): macron below = the vowel is dropped, dot below = plain for
+// aspirated and the other way round, two dots below = both. Tone marks are not read.
 name = Cherokee
 alias = chr-us
 script = Cher
-gold = chr_cher_broad
 status = indicative
 decimal = ᎪᏍᏓᏱ
 thousands = ,
@@ -172,7 +168,6 @@ none
 & = ᎠᎴ
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ, ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ
 ᎠᏗ = ᎠᎦᏴᎵ ᎠᏟᎶᏍᏗ, ᎠᎦᏴᎵ ᏗᏟᎶᏍᏗ
 m = ᎠᏟᎶᏍᏗ, ᏗᏟᎶᏍᏗ

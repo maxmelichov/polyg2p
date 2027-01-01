@@ -1,12 +1,8 @@
 // Arabela (Peru), the spelling of the Summer Institute of Linguistics after Spanish: c / qu [k], hu [w], j [h], sh [ʃ], double vowels long.
 // u and i between a consonant and a vowel are glides: cua [kwa], nia [nja].
-// Stress: odd syllables from the left, the last of them strongest; it moves back one syllable when the last syllable has a voiced
-// onset and the one before a voiceless one (sapohoˈsano; the last is then weak). Not written: [ɾ] for t, [x ɡ] for k. Vowels right after a nasal or h are nasal ("most often", F. Rich 1963 in XPF),
-// which is added; after a glide (nia) the source does not say it of the vowel.
-// Sources: XPF Corpus, "Arabela" (letter table after Rich 1999, syllables); Wikipedia "Arabela language" and Spanish "Idioma arabela";
-// SAPhon "Arabela" (glides); B. Hyde, review of Topintzi 2010 in Phonology (stress after Payne and Rich 1988). Numbers: Chan's
-// "Numeral Systems of the World's Languages": 1 to 4 in the forms of B. Eastman (núúkiika, kúúmí, sɨ́ɨ́sara maahɨɨtáámi, suwáátá maahɨɨtáámi; Lai has
-// shorter ones), with e for ɨ as everywhere in this file, in [words] with our spelling. From five on speakers use Spanish (Lai); Eastman's native phrases for 5, 10, 15 and 20 are not used.
+// Stress: odd syllables from the left, the last of them strongest; it moves back one syllable when the last syllable has a voiced onset and the one before a
+// voiceless one (sapohoˈsano; the last is then weak). Not written: [ɾ] for t, [x ɡ] for k. Vowels right after a nasal or h are nasal ("most often"), which is
+// added; after a glide (nia) the source does not say it of the vowel. From five on speakers use Spanish (Lai).
 // The official alphabet (R.M. 434-2016-MINEDU: a e h hy hw i k ky kw m my n ny o p py r ry s sh t ty u w y) is read too: it has no j, its h is [h].
 name = Arabela
 alias = chiripuno

@@ -1,9 +1,7 @@
-// Alutor, Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. Phonemic; a doubled consonant is two consonants. Stress: the second syllable when it
-// has a full vowel or is closed, but never the last one of a word unless the first has a schwa and the second does not.
-// Sources: Chan, Numeral Systems (S. Kodzasov, Y. Nagayama; number words); letters as in Koryak (Wikipedia "Koryak language").
+// Alutor, Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. Phonemic; a doubled consonant is two consonants. Stress: the second syllable when it has a full vowel or is closed,
+// but never the last one of a word unless the first has a schwa and the second does not.
 name = Alutor
 script = Cyrl
-gold = wikt_alr
 status = indicative
 apostrophe = ʼ
 

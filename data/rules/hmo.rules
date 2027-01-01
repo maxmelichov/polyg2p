@@ -1,10 +1,10 @@
 // Hiri Motu (Police Motu; Papua New Guinea), the spelling of the Bible and of the dictionaries, which follows Motu.
-// Sources: Wikipedia "Hiri Motu" (sounds after Chatterton and Wurm & Harris, numbers) and "Motu language" (letters f, ḡ); T. E. Dutton and H. A. Brown, "Hiri Motu: The language itself"
-// (Pacific Linguistics C-40, 1977): vowels, vowel groups, stress; numbers: A. Taylor in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Motu".
-// ae, oe and ao of the Motu spelling sound as ai, oi and au (lao = lau), but not after the prefix ha- (haorea, haere). ḡ is g. l and r are heard for each other; each is read as written.
+// ae, oe and ao of the Motu spelling sound as ai, oi and au (lao = lau), but not after the prefix ha- (haorea, haere). ḡ is g. l and r are heard for each other;
+// each is read as written.
 // v is β, e and o are open. Stress: a word of two syllables whose second begins with a consonant has it on the first. In longer words it is not on the last
 // syllable but depends on the parts of the word, so it is left unmarked.
-// Numbers: words up to 99, the exact hundreds and thousands; how a rest is joined to hundreds is not in the sources: read in English. English numbers are more usual. Zero is the English word.
+// Numbers: words up to 99, the exact hundreds and thousands; how a rest is joined to hundreds is not in the sources: read in English. English numbers are more
+// usual. Zero is the English word.
 name = Hiri Motu
 alias = ho hiri-motu police-motu hmo-pg
 script = Latn
@@ -61,7 +61,6 @@ z > z
 none
 
 [words]
-// Dutton and Brown's exception
 medu mɛdˈu
 
 [num]

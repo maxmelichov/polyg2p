@@ -1,13 +1,8 @@
-// Kölsch, the dialect of the city of Cologne, in the spelling of the Akademie för uns kölsche Sproch: near to Standard German,
-// g is kept but said j, long vowels are doubled where Standard German has a short one. The spellings of the Ripuarian Wikipedia
-// (j for g, f for v, ë, doubled ß and s) are read too.
-// Sources: Akademie för uns kölsche Sproch, "Die zehn wichtigsten Aussprache- / Schreibregeln" (Regeln_01.pdf: g, final
-// consonants, doubling), Wikipedia "Colognian phonology" and "Help:IPA/Colognian" (phonemes, examples), German Wikipedia "Kölsche
-// Sprache" (sounds against Standard German). Numbers: J. Mattissen in E. Chan, Numeral systems of the world.
-// g: j at the beginning of a syllable (god, Jäger), ʁ after a stressed a o u au (Mage, Auge), at the end ɕ after front
-// vowels and l r (Wäg), x after a o u (Woog). gg dd bb are plain stops, voiceless at the end (Zigg, Badd).
-// What the spelling does not show: short closed e o ö against open ones (Botz with o, Kopp with ɔ; open here), long open ɔː
-// against oː (Ovend with ɔː; oː here), and the two tone accents.
+// Kölsch, the dialect of the city of Cologne, in the spelling of the Akademie för uns kölsche Sproch: near to Standard German, g is kept but said j, long vowels
+// are doubled where Standard German has a short one. Numbers: j at the beginning of a syllable (god, Jäger), ʁ after a stressed a o u au (Mage, Auge), at the end
+// ɕ after front vowels and l r (Wäg), x after a o u (Woog). gg dd bb are plain stops, voiceless at the end (Zigg, Badd).
+// What the spelling does not show: short closed e o ö against open ones (Botz with o, Kopp with ɔ; open here), long open ɔː against oː (Ovend with ɔː; oː here),
+// and the two tone accents.
 name = Kölsch
 alias = koelsch colognian ripuarian
 script = Latn
@@ -217,7 +212,7 @@ ech ɛɕ
 bes bɛs
 es ɛs
 don don
-// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+// no source at hand for the sound of the word: spelled
 million mɪljˈoːn
 millione mɪljˈoːnə
 

@@ -1,10 +1,7 @@
 // Eastern Anmatyerr (Northern Territory, Australia).
-// Sources: M. Turpin, "Have you ever wondered why Arrernte is spelt the way it is?" (Central Land Council): much the same spelling as Arrernte;
-// Wikipedia "Transcription of Australian Aboriginal languages": the palatal sounds are written ty ny ly or tj nj lj; some Anmatyerr texts have tj, both are read;
-// D. Strickland in E. Chan, "Numeral Systems of the World's Languages" (number words with transcription).
-// G. Breen, "The wonders of Arandic phonology" (Pacific Linguistics 512, 2001), 4.6: Eastern Anmatyerr, read here, has the sounds of Eastern Arrernte, and keeps palatalised and retroflex consonants apart. Western Anmatyerr (4.7) differs
-// (no stops before nasals, h of endings lost with a long vowel, a rounded after a rounded consonant) and is not read by this file.
-// Letters and sources: aer.rules. Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English" (Strickland).
+// Eastern Anmatyerr, read here, has the sounds of Eastern Arrernte, and keeps palatalised and retroflex consonants apart. Western Anmatyerr (4.7) differs (no
+// stops before nasals, h of endings lost with a long vowel, a rounded after a rounded consonant) and is not read by this file.
+// Letters and sources: aer.rules. Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English".
 name = Anmatyerr
 alias = anmatyerre anmatjirra
 script = Latn

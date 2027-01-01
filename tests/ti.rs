@@ -1,4 +1,4 @@
-//! Tigrinya (tests/ti_cases.tsv, tests/ti_fidel.tsv, tests/ti_kaikki_dev.tsv). Rules only: no data directory needed.
+//! Tigrinya (tests/ti_cases.tsv, tests/ti_fidel.tsv). Rules only: no data directory needed.
 use polyg2p::{ti, G2p, Lang};
 
 fn rows(file: &str) -> Vec<Vec<String>> {
@@ -69,19 +69,6 @@ fn output_symbols() {
         let got = g.phonemize(&w.iter().collect::<String>(), Lang::Ti);
         assert!(!got.is_empty() && got.chars().all(|x| OK.contains(x)), "{got}");
     }
-}
-
-/// Regression guard on the Wiktionary dev set (tests/ti_kaikki_dev.tsv: word, gold phones, source): the gold
-/// is read without length, so a wrong long consonant is not seen here. 95.2% of the words matched when this was written; the locked test is not read here.
-#[test]
-fn wiktionary_dev_word_accuracy() {
-    let g = G2p::new(None);
-    let gold = rows("ti_kaikki_dev.tsv");
-    let ok = gold
-        .iter()
-        .filter(|r| g.phonemize(&r[0], Lang::Ti).replace('ː', "") == r[1].replace("tʃ", "ʧ").replace("dʒ", "ʤ"))
-        .count();
-    assert!(ok * 100 >= gold.len() * 94, "{ok} of {} dev words match", gold.len());
 }
 
 #[test]

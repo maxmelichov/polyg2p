@@ -1,10 +1,7 @@
-// Doteli (Dotyali), the language of the far west of Nepal, Devanagari.
-// Sources: en.wikipedia.org Doteli (read 2026-12-22): the sound of every consonant letter, the vowels, romanized phrases
-// (तम tam, तमरो tamaro, घर ghar). The inherent vowel ʌ is dropped at the end of a word after one consonant and kept inside
-// it (तमरो), as those phrases have it; other places follow Nepali spelling, which writes a virama on the verb forms
-// that end in a consonant. च छ ज झ are t͡s t͡sʰ d͡z d͡zʱ. The source has no letter values for ऐ औ (read as ʌi ʌu) and for ण
-// ञ श ष, letters of loans (read as n n s s). No source found for the
-// number words: those of Nepali, the language of the schools, are read (Unicode CLDR). No stress stated.
+// Doteli (Dotyali), the language of the far west of Nepal, Devanagari. The inherent vowel ʌ is dropped at the end of a word after one consonant and kept inside
+// it (तमरो), as those phrases have it; other places follow Nepali spelling, which writes a virama on the verb forms that end in a consonant. च छ ज झ are t͡s t͡sʰ
+// d͡z d͡zʱ. The source has no letter values for ऐ औ (read as ʌi ʌu) and for ण ञ श ष, letters of loans (read as n n s s). No source found for the number words:
+// those of Nepali, the language of the schools, are read. No stress stated.
 name = Doteli
 alias = dotyali dotiyali dty-np
 script = Deva

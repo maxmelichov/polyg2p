@@ -1,17 +1,11 @@
-// S'gaw Karen (Myanmar script). The script was made for the language and is regular: a syllable is a consonant with at
-// most two medials, a vowel sign and a tone sign, and never has a final consonant. Without a sign the vowel is a when a
-// tone sign follows, else the unaccented ə of prefixes and first syllables.
-// Sources: https://en.wikipedia.org/wiki/S%27gaw_Karen_language, https://en.wikipedia.org/wiki/S%27gaw_Karen_alphabet.
-// Notation: the tones as described there and in the transcriptions of its grammar section: no sign high ˥, ၤ mid and
-// even ˧, ၣ် low ˩, ၢ် falling ˥˩, း short with ʔ at the middle pitch ʔ˧, ာ် short with ʔ and low ʔ˩. The pitch differs
-// by dialect.
-// Numbers: the Wiktionary entries (တၢ, ခံ … တဆံတၢ 11, ခံဆံ 20, တကယၤ 100, ကထိ 10³, ကလး 10⁴, ကလီၢ် 10⁵); the order as
-// in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sgaw Karen" (M. Wannemacher), to 2000.
+// S'gaw Karen (Myanmar script). The script was made for the language and is regular: a syllable is a consonant with at most two medials, a vowel sign and a tone
+// sign, and never has a final consonant. Without a sign the vowel is a when a tone sign follows, else the unaccented ə of prefixes and first syllables.
+// Notation: the tones as described there and in the transcriptions of its grammar section: no sign high ˥, ၤ mid and even ˧, ၣ် low ˩, ၢ် falling ˥˩, း short
+// with ʔ at the middle pitch ʔ˧, ာ် short with ʔ and low ʔ˩. The pitch differs by dialect.
 name = S'gaw Karen
 alias = sgaw kar
 script = Mymr
 thousands = ,
-gold = ksw_mymr_broad
 status = indicative
 
 [classes]

@@ -1,15 +1,13 @@
 // Tzeltal (Bats'il k'op, Chiapas, Mexico), the common alphabet (ch, ch', j, ts, ts', x); tz and tz' are read like ts and ts'.
-// Sources: Spanish Wikipedia "Idioma tzeltal" (alphabet of 26 letters, sounds, number words); Wikipedia "Tzeltal language" (sounds and their
-// variants after Kaufman and Polian; stress); numbers also Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bachajon Tzeltal".
-// INALI, "Norma de escritura de la Lengua Tseltal" (site.inali.gob.mx, 2021), sections 4 and 10, what is said but not written: a glottal stop before b
-// after a vowel (tsobol tso'bol) and before the first vowel of a word, m for n before b (manbil), x for the prefix s- in a word with ch or x (smoch xmoch).
-// The glottal stop it also hears before ejectives (ek') is part of these sounds and not written. j = [x], h = [h]. w is [β] before a consonant and at the end
-// of a word. Stress on the last syllable of the word; a written accent (Spanish loans) sets it, and the Spanish
-// words of this file are written with one (séro, púnto) so that they keep their own stress.
-// Length is debated and not in the spelling. Numbers: 1 to 100 count towards the next twenty (lajuneb xcha'winik 30); 61 to 79 and 81 to 99 follow the pattern of the
-// attested 21 to 59. 200, 400, 2000 and 8000 are known;
-// 101 to 399 are formed by the rule of the smaller ones, with the roots of the numbers and s- y- as set out in "Scholojibal k'op yu'un nopjun ta bats'il k'op Tseltal" (INALI
-// and SEP Chiapas 2013; in Tseltal; https://site.inali.gob.mx/pdf/gramatica_tseltal.pdf), pages 111 to 125: by twenties to 399, then by jbajkʼ. Others are read in Spanish (our choice). Zero is the Spanish cero. Letter names are the Spanish ones.
+// INALI, "Norma de escritura de la Lengua Tseltal" (site.inali.gob.mx, 2021), sections 4 and 10, what is said but not written: a glottal stop before b after a
+// vowel (tsobol tso'bol) and before the first vowel of a word, m for n before b (manbil), x for the prefix s- in a word with ch or x (smoch xmoch).
+// The glottal stop it also hears before ejectives (ek') is part of these sounds and not written. j = [x], h = [h]. w is [β] before a consonant and at the end of
+// a word. Stress on the last syllable of the word; a written accent (Spanish loans) sets it, and the Spanish words of this file are written with one (séro,
+// púnto) so that they keep their own stress.
+// Length is debated and not in the spelling. Numbers: 1 to 100 count towards the next twenty (lajuneb xcha'winik 30); 61 to 79 and 81 to 99 follow the pattern of
+// the attested 21 to 59. 200, 400, 2000 and 8000 are known; 101 to 399 are formed by the rule of the smaller ones, with the roots of the numbers and s- y- as set
+// out in "Scholojibal k'op yu'un nopjun ta bats'il k'op Tseltal" (in Tseltal), pages 111 to 125: by twenties to 399, then by jbajkʼ. Others are read in Spanish
+// (our choice). Zero is the Spanish cero. Letter names are the Spanish ones.
 name = Tzeltal
 alias = tseltal tzeltal bats'il-k'op
 script = Latn

@@ -1,12 +1,10 @@
-// Veps, the literary language (Latin, 1989). Consonants are soft before front vowels and before ʹ. Before i and e of an ending
-// the consonant can be hard (norid 'ropes' / 'young' pl.); the spelling does not say so and only the allative -le is read hard.
-// Sources: Wikipedia "Veps language", Wiktionary number list; Chan, Numeral Systems (A. Künnap).
+// Veps, the literary language. Consonants are soft before front vowels and before ʹ. Before i and e of an ending the consonant can be hard (norid 'ropes' /
+// 'young' pl.); the spelling does not say so and only the allative -le is read hard.
 name = Veps
 script = Latn
 status = indicative
 apostrophe = ʹ
 minus = minus
-gold = nelex_vep // tools/cldf_gold.py
 
 [classes]
 v = a e i o u y ü ä ö

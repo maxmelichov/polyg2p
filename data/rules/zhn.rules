@@ -1,8 +1,8 @@
 // Nong Zhuang (Guangnan, Yanshan; Wenshan in Yunnan), the Latin alphabet of 1984.
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Нунский_чжуанский_язык, "Письменность": a sound for every initial, medial and rime: z b, zd d, zg ɡ, zj d͡ʒ, rd d͡z, ds t͡s, ts t͡sʰ, q ŋ, s ɬ (also s), hl hl, r z, rx ʒ, rh r;
-// aa ee oo are long, e o before a consonant ɛ ɔ, eh oh ɛ ɔ, oz ə before a consonant, uz ɯ, aw ɐu, ay ɐi, az ɐɯ. b d g at the end are p t k.
-// Tones by letters at the end of the syllable, named in words there, turned into signs here: none mid to high ˦, c mid rising ˧˥, r high ˥, x mid ˧, v low ˩, s mid falling ˧˩. A syllable with a stop at the end gets none.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Zhuang-Nong.htm (E. C. Johnson) has them in IPA with tones that do not fit these letters one to one: digits are read in Mandarin (our choice, no source for the language says so).
+// Letters and sounds: zg ɡ, zj d͡ʒ, q ŋ, rx ʒ. b d g at the end are p t k.
+// Tones by letters at the end of the syllable, named in words there, turned into signs here: none mid to high ˦, c mid rising ˧˥, r high ˥, x mid ˧, v low ˩, s
+// mid falling ˧˩. A syllable with a stop at the end gets none.
+// Numbers: digits are read in Mandarin (our choice).
 name = Nong Zhuang
 alias = nong-zhuang zhuang-nong yanguang-zhuang
 script = Latn

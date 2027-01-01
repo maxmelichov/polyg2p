@@ -1,15 +1,13 @@
-// Kazakh in Arabic letters (töte jazu, the alphabet of 1924 in the form used in China). Letters and the hamza rule from
-// en.wikipedia.org/wiki/Kazakh_alphabets (table, sample text). The words are respelled in Cyrillic and read by kk.
-// ا و ۇ ى stand for а о ұ ы and also for ә ө ү і: a hamza before the word marks the front vowels, unless the word has ە گ ك,
-// which show it already; ق ع stand beside back vowels. ا for ә has
-// no sign of its own beside ە گ ك, so it is guessed from the next syllable.
+// Kazakh in Arabic letters (töte jazu, the alphabet of 1924 in the form used in China). Letters and the hamza rule. The words are respelled in Cyrillic and read
+// by kk.
+// ا و ۇ ى stand for а о ұ ы and also for ә ө ү і: a hamza before the word marks the front vowels, unless the word has ە گ ك, which show it already; ق ع stand
+// beside back vowels. ا for ә has no sign of its own beside ە گ ك, so it is guessed from the next syllable.
 // ي is й beside a vowel and и elsewhere; يا يۋ are я ю.
 name = Kazakh (Arabic)
 alias = kaz-arab kk-cn
 script = Arab
 status = indicative
 spelling_of = kk
-gold = pairs_kk-arab // tools/pairs_gold.py
 
 [text]
 // 1,000 is a thousand, as in the Uyghur and Chinese texts around it
@@ -98,7 +96,6 @@ VV = а ا ە و ۇ ى ә ө ү і
 ى > ы
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kazakh, in Arabic letters
 km = كيلومەتر
 m = مەتر
 cm = سانتيمەتر

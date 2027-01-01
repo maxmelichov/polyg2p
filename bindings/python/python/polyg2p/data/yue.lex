@@ -1,4 +1,4 @@
-# polyg2p Cantonese lexicon, built by tools/build_yue.py (sources and licences: NOTICE)
+# polyg2p Cantonese lexicon (sources and licences: NOTICE)
 [chars]
 aa1	㝞䃁丫吖孲枒桠鐚铔鵶鸦𫳃𰌦𰦴𰾪𱉨
 aa2	哑唖嗄痖

@@ -1,19 +1,16 @@
-// Namuyi (Namuzi; Sichuan, China), the Latin transcription of Š. Pavlík as the English Wiktionary spells the language. No
-// spelling is in public use; this is the one in which texts and a dictionary list exist.
-// Sources: Š. Pavlík, "The Description of Namuzi Language" (Charles University 2017), the tables of initials, finals and tones and
-// the numerals; https://en.wiktionary.org/wiki/Wiktionary:About_Namuyi (tones after Li Jianfu 2017; hn xn written h x, ky khy also ty thy).
+// Namuyi (Namuzi; Sichuan, China), the Latin transcription of Š. No spelling is in public use; this is the one in which texts and a dictionary list exist.
+// Pavlík, "The Description of Namuzi Language", the tables of initials, finals and tones and the numerals.
 // Tones: à ˥˧, a ˧, ā ˧˩, and in words of several syllables â ˥, ă ˨, á ˧˥.
-// Notation: c ch dzh sh zh are retroflex; ky khy gy t͡ɕ t͡ɕʰ d͡ʑ; gh ɢ, xr χ, hr ʁ; bb db pb tb are trilled (b͡ʙ d͡ʙ p͡ʙ t͡ʙ). ih is no vowel of
-// its own: ʙ̩ after a trill, ɯ after a retroflex, ɨ after s z ts; vih is v̩. ü is y after a palatal, else ʉ. a is ɑ after q gh xr hr
-// (Pavlík: can move back). h before a close or mid vowel is nasal with it (ɦ̃ĩ), and so is the vowel before it.
+// Notation: c ch dzh sh zh are retroflex; ky khy gy t͡ɕ t͡ɕʰ d͡ʑ; gh ɢ, xr χ, hr ʁ; bb db pb tb are trilled (b͡ʙ d͡ʙ p͡ʙ t͡ʙ). ih is no vowel of its own: ʙ̩
+// after a trill, ɯ after a retroflex, ɨ after s z ts; vih is v̩. ü is y after a palatal, else ʉ. a is ɑ after q gh xr hr (Pavlík: can move back). h before a
+// close or mid vowel is nasal with it (ɦ̃ĩ), and so is the vowel before it.
 // Numbers: Pavlík, 5.3.2.1; the tone of a unit in a compound (nyî, sô) is left as in the single word.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// 0 is read in Mandarin; this is our choice.
 name = Namuyi
 alias = namuzi naimuci
 script = Latn
 thousands = ,
 numbers = zh
-gold = nmy_latn_narrow
 
 [classes]
 V = a æ ɑ i e ɤ o u y ʉ ɨ ɯ ɚ

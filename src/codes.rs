@@ -7,11 +7,7 @@
 //! hyphens. An amount, a year, a date and a number with thousands marks never have these shapes. English and German have
 //! their own passes for telephone numbers (`en_text`, `de_text`), Chinese has `zh_text`.
 //!
-//! How a group is said ([`Habit`]): digit by digit unless a source or the habit of the country says otherwise. Sources:
-//! the telephone grammars of NeMo-text-processing (Apache-2.0; pt hi ja ko sv digits, ru hu groups as numbers, es digits or
-//! two-digit numbers); Wikipedia, "National conventions for writing telephone numbers" (Danish pairs are said as numbers
-//! from 00 to 99); lawlessfrench.com, "phone numbers" (French pairs). The words for the signs `. / _ - #` are the names in
-//! the Unicode CLDR (common/annotations, Unicode-3.0) or the ones in NeMo's `data/electronic`.
+//! How a group is said ([`Habit`]): digit by digit unless a source or the habit of the country says otherwise. The words for the signs `.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -667,7 +663,6 @@ impl Pass<'_> {
         let last = nums.last()?.1;
         let open = self.c.at(last + usize::from(self.c.sp(last))) == '=';
         let equal = open || ch.equal > from;
-        // two signs that these languages have no symbol word for: Unicode CLDR (common/annotations)
         let (plus, equals) = match self.lang {
             Lang::Am => ("ሲደመር", "እኩል"),
             Lang::Ti => ("ምድማር", "ልክዕ"),
@@ -779,8 +774,6 @@ impl Pass<'_> {
         special.unwrap_or_else(|| self.number(d))
     }
 
-    /// The end of an address that starts at `i` and what it is: `name@host.tld`, `www.host.tld/path`, `https://...`,
-    /// `host.com`.
     fn address(&self, i: usize) -> Option<(String, usize)> {
         let word = self.c[i..].iter().take_while(|c| c.is_ascii_alphanumeric()).count();
         if !matches!(self.c.at(i + word), '.' | '-' | '_' | '@' | ':' | '+') {
@@ -826,7 +819,6 @@ impl Pass<'_> {
             if w.is_empty() {
                 return;
             }
-            // (example.com/plan.docx)
             if let Some(x) = (!tld && !in_host).then(|| crate::sign_words::spelled_ending(w)).flatten().filter(|_| out.last().is_some_and(|l| *l == dot)) {
                 out.push(x);
                 w.clear();

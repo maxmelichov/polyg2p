@@ -1,9 +1,6 @@
-// Gilaki, western (Rasht) sounds, in the spelling of the Gilaki Wikipedia and of the magazine and site Varg: every vowel but ə has a letter.
-// Sources: "Khat o lat" at v6rg.com (M. Musavi and Varg: the letters أ a, ئ e, ؤ o, ۊ u, ي i, ى y, the sign ٚ or ˇ for ə, and the rule that
-// two consonants side by side have an unwritten ə between them as a default); Wikipedia "Gilaki language" (sounds) and the Persian page
-// of the same name (vowel table, words in both dialects). Numbers: numeralbank/channumerals "Gilaki" (A. Esmailpour; CC BY 4.0).
-// ا آ are ɑ, final ه is ə, و is v (u between consonants, as in words left in the Persian spelling). Stress on the last syllable is taken
-// from the number words of the source (jazˈdə, hafˈtɑd); the particle ٚ (genitive) has none.
+// Every vowel but ə has a letter.
+// ا آ are ɑ, final ه is ə, و is v (u between consonants, as in words left in the Persian spelling). Stress on the last syllable is taken from the number words of
+// the source (jazˈdə, hafˈtɑd); the particle ٚ (genitive) has none.
 name = Gilaki
 alias = gilaki glk-ir gilki
 script = Arab

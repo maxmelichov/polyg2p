@@ -1,7 +1,4 @@
 // Aghul, Cyrillic orthography of 1990 (Tpig dialect).
-// Sources: Wikipedia "Aghul language" (inventory), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0),
-// "Aghul" (letters beside sounds, numbers), Russian "Агульский язык" (stress: usually the
-// second syllable, sometimes the first); numbers after 20 (къанна): E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
 // From 30 on only 100 and 1000 have words.
 // Doubled letters are the strong (long) consonants, къ is qː. The palochka alone and гӏ are ʕ, after a vowel it is pharyngealised.
 // Aspiration of the plain stops is not written.

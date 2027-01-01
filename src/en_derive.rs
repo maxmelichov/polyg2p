@@ -3,7 +3,6 @@
 //! stress in a fixed way (-ation, -ility, -ette, -esque, -onian), and Chinese place names and words in pinyin (Changzhou, guanxi).
 //!
 //! A combining form keeps the full vowel of its last letter before a word that stands alone (neuroanatomy, not neurology).
-//! Every rule was kept because it reads more words of the development list right than the letter-to-sound model (docs/results/en.md).
 
 /// Combining forms that open a longer word or name.
 const FORMS: &[(&str, &str)] = &[
@@ -83,7 +82,6 @@ pub(crate) fn prefixed(w: &str, name: bool, word: &dyn Fn(&str) -> Option<String
             // an initial ɐ is ə inside the word, ɚ links with ɹ
             let p = p.strip_prefix('ɐ').map_or_else(|| p.clone(), |r| format!("ə{r}"));
             let link = if ph.ends_with('ɚ') && crate::en::starts_with_vowel(&p) { "ɹ" } else { "" };
-            // a compound with a base of one syllable is stressed on the form (cybercrime, megachurch): 384 of 421 words of the lexicon
             let one = p.replace('ː', "").split(|c| !crate::en::is_vowel(c)).filter(|v| !v.is_empty()).count() == 1;
             if one && ph.contains('ˌ') && pre != "arch" {
                 return Some(format!("{}{link}{}", ph.replacen('ˌ', "ˈ", 1), p.replace('ˈ', "ˌ")));

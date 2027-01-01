@@ -1,10 +1,9 @@
 // Urhobo (Delta State, Nigeria), the usual spelling with ẹ ọ.
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Урхобо_(язык), "Письменность": a sound for every letter and group: dj ʄ, ghw ɣʷ, hw hʷ, ph ɸ, rh another r (written r there with a mark), sh ʃ, vw β, ch t͡ʃ; a vowel before n is nasal; acute the high,
-// grave the low tone, the middle one without a mark, tilde a "drawn-out" tone, not shown. The caron of the number list is rising. r is ɾ and rh r here, after the two r of the number list. The dialects have ʒ in udje (number list), the page ʄ.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Urhobo.htm (R. Aziza), counting by twenties, in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 and what
-// follows a hundred with gbe are our guess.
+// Letters and sounds: ghw ɣʷ, ph ɸ, sh ʃ, vw β, ch t͡ʃ. The caron of the number list is rising. r is ɾ and rh r here, after the two r of the number list. The
+// dialects have ʒ in udje (number list), the page ʄ.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 and what follows a hundred with gbe are our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
 name = Urhobo
 alias = sobo urhobo-isoko

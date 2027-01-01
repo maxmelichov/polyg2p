@@ -5,7 +5,7 @@
 //!   syllable and `ə` after it (espeak's pattern; the a / ə choice is lexical in the language and is not scored);
 //! * the prenasalised letters `ඟ ඦ ඬ ඳ ඹ` are `ŋɡ ɲdʒ ɳɖ nd mb`; the aspirates (`ඛ ඝ ඡ ඣ ඨ ඪ ථ ධ ඵ භ`) are read
 //!   as their plain stops, as in the modern spoken language; `ෂ` is `ʃ`;
-//! * `ණ ළ` are `n l` (the spoken language has no retroflex nasal or lateral contrast; the gold writes `n l`);
+//! * `ණ ළ` are `n l` (the spoken language has no retroflex nasal or lateral contrast);
 //! * a doubled consonant (`ස්ස`, `ල්ල`) is long; stress on the first syllable (espeak writes secondary stress
 //!   too; not written here).
 
@@ -150,7 +150,7 @@ fn sign(c: char) -> Option<&'static str> {
     })
 }
 
-/// Letter tagger trained on Google's Sinhala pronunciation dictionary (CC BY 4.0, see NOTICE; tools/google_lex.py).
+/// Letter tagger trained on Google's Sinhala pronunciation dictionary.
 fn tagger() -> &'static LetTag {
     static T: OnceLock<LetTag> = OnceLock::new();
     T.get_or_init(|| LetTag::from_static(include_bytes!("../data/si.ltag")))
@@ -163,7 +163,6 @@ pub fn word(lw: &str) -> String {
     let Some(ph) = ph else { return rules(lw) };
     // a doubled consonant is written long
     let mut out = String::with_capacity(lw.len() + 4);
-    // the source closes a diphthong with a glide where espeak-ng and Wiktionary write the vowel (මයිල් majil, පවුර paʋurə, තෛලය)
     let mut s = String::new();
     let mut before = ' ';
     for (p, c) in ph.iter().zip(w.chars()) {

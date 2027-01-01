@@ -1,10 +1,7 @@
-// Safaliba (Ghana), orthography of E. K. Yakubu (1996) as revised by P. and J. Schaefer (1999-2003).
-// Sources: French Wikipedia "Safaliba" (table of the letters with their pronunciation, after P. Schaefer's thesis, 2009, p. 76); Wikipedia "Safaliba
-// language" (history). A line under e and o makes ɪ and ʊ; a double vowel is long. Tone is not written; a mark is read when there is one.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Safaliba" (P. Schaefer), written in this alphabet without tones and
-// without the glottal stop of the last vowel, which has no letter: twenties, 30 is "twenty and kpɔrigɔ". What joins a hundred
-// or a thousand to the rest is not given (ne̱ "and" is used, as after twenty); no source gives the million.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Safaliba (Ghana), the orthography of 1996 as revised 1999-2003. A line under e and o makes ɪ and ʊ; a double vowel is long.
+// Tone is not written; a mark is read when there is one. What joins a hundred or a thousand to the rest is not given (ne̱ "and" is used, as after twenty); no
+// source gives the million.
+// 0 is read in English; this is our choice.
 name = Safaliba
 alias = safalba safale̱ba
 script = Latn

@@ -1,10 +1,9 @@
 // Anuak (Anyuak; Gambella in Ethiopia, South Sudan), the Latin alphabet.
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Ануак_(язык), "Письменность": a sound for every letter: ä ə, e ɛ, ë e, i ɪ, ï i, o ʊ, ø ɔ, ö o, dh d̪, nh n̪, th t̪, c c, j ɟ, ng ŋ, ny ɲ. The dentals are written with the mark, r is ɾ. Two like vowels are long
-// (number list). Text in Ethiopic letters is not read. Tone is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Anuak.htm (M. Lusted, A. Storch; M. J. Blackings), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a
-// hundred with ka is our guess.
+// Letters and sounds: e ɛ, i ɪ, o ʊ, ø ɔ, ng ŋ, ny ɲ. The dentals are written with the mark, r is ɾ. Two like vowels are long (number list). Text in Ethiopic
+// letters is not read. Tone is not written.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with ka is our guess.
 // No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Amharic.
 name = Anuak
 alias = anyuak anyua anywa dha-anywaa

@@ -1,18 +1,15 @@
-// Gurung (Tamu Kyi; Gandaki, Nepal), Devanagari.
-// Sources: W. W. Glover, J. R. Glover, D. B. Gurung, "Gurung-Nepali-English Dictionary" (Pacific Linguistics C-51, 1977), Introduction, 1. Orthography (a transliteration of the
-// Devanagari spelling with the sounds of the Ghachok dialect); https://en.wikipedia.org/wiki/Gurung_language (sounds).
-// ह behind a consonant is the breathiness of the syllable (प्हि), and so is the h of भ द्ध घ ज्झ: both are written here on the vowel (pi̤ bi̤); ह before a vowel at the beginning of a word is h
-// (loan words), between vowels silent; ह्र ह्व at the beginning are breathy too. ऽ keeps the vowel of the letter before it.
+// Gurung (Tamu Kyi; Gandaki, Nepal), Devanagari. Orthography (a transliteration of the Devanagari spelling with the sounds of the Ghachok dialect).
+// ह behind a consonant is the breathiness of the syllable (प्हि), and so is the h of भ द्ध घ ज्झ: both are written here on the vowel (pi̤ bi̤); ह before a vowel
+// at the beginning of a word is h (loan words), between vowels silent; ह्र ह्व at the beginning are breathy too. ऽ keeps the vowel of the letter before it.
 // Breathiness goes with the low tones; the high tone, an apostrophe in the dictionary, is not written in ordinary text and not in the output.
-// Notation: अ and the vowel in a letter ʌ, आ aː (at the end of a word the two do not contrast); च छ ज are t͡s t͡sʰ d͡z, and s and these are t͡ʃ t͡ʃʰ d͡ʒ ʃ before y i e. ख्ल्य is the ɬ
-// of Ghachok, spelled so for its sound. श ष are s in speech. i u have one length. The vowel in the letter is dropped at the end of a word (ह्रोन), not after a group of
-// consonants, as in Nepali. Not dropped: the ending -ba of verbs and adjectives, written ब (छ्याँब good, म्रोंब to see), and -la, written ल after a nasal vowel
-// (मुँल was): printed texts put the halant on a last consonant without a vowel (ताँन्, लल्) and leave it out here; both endings are -ba, -la in the
-// dictionary. The locative -r is always written र without the sign.
-// Numbers: W. Glover in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Western Gurung", spelled by the dictionary's rules: 11 to 19 and the thousand are
-// Nepali; the list ends at 2000 (हजार before the number). से between tens and units is in the list; after hundreds and thousands,
-// and 300 to 900 with ब्रा like 200, are by the same pattern.
-// 0 is read in Nepali; this is our choice, no source for the language says so.
+// Notation: अ and the vowel in a letter ʌ, आ aː (at the end of a word the two do not contrast); च छ ज are t͡s t͡sʰ d͡z, and s and these are t͡ʃ t͡ʃʰ d͡ʒ ʃ before
+// y i e. ख्ल्य is the ɬ of Ghachok, spelled so for its sound. श ष are s in speech. i u have one length. The vowel in the letter is dropped at the end of a word
+// (ह्रोन), not after a group of consonants, as in Nepali. Not dropped: the ending -ba of verbs and adjectives, written ब (छ्याँब good, म्रोंब to see), and -la,
+// written ल after a nasal vowel (मुँल was): printed texts put the halant on a last consonant without a vowel (ताँन्, लल्) and leave it out here; both endings are
+// -ba, -la in the dictionary. The locative -r is always written र without the sign.
+// Numbers: 11 to 19 and the thousand are Nepali; the list ends at 2000 (हजार before the number). से between tens and units is in the list; after hundreds and
+// thousands, and 300 to 900 with ब्रा like 200, are by the same pattern.
+// 0 is read in Nepali; this is our choice.
 name = Gurung
 alias = gurung tamu-kyi
 script = Deva

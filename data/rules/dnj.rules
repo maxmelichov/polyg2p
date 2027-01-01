@@ -1,18 +1,16 @@
-// Dan (Yacouba, Gio; Côte d'Ivoire, Liberia). Mainly the new spelling of Eastern Dan (2014, adopted 2018), with tone marks on the
-// vowels; also the letters of the 1982 Eastern and Western alphabets (ë ö ü aɔ ɛa ng) and of Liberia (ɓ ɗ ə ɵ ɥ nw ny, tilde).
-// Sources: Wikipedia "Dan language" and "Dan (langue)" (four alphabets with IPA values, tone marks); V. Vydrin, "Eastern Dan"
-// (tone report, thot.huma-num.fr: consonants in nasal feet, l after t d s z, e o under the extra-high tone, spelling of tone).
-// Tones, five levels: a̋ ˥, á ˦, ā ˧, à ˨, ȁ ˩, â ˦˩. The letter keeps its own tone, a second vowel of the same foot without a mark
-// has the tone of the first. The Liberian spelling has three levels and leaves the mid tone unmarked, which stays unmarked here.
+// Dan (Yacouba, Gio; Côte d'Ivoire, Liberia). Also the letters of the 1982 Eastern and Western alphabets (ë ö ü aɔ ɛa ng) and of Liberia (ɓ ɗ ə ɵ ɥ nw ny,
+// tilde).
+// Tones, five levels: a̋ ˥, á ˦, ā ˧, à ˨, ȁ ˩, â ˦˩. The letter keeps its own tone, a second vowel of the same foot without a mark has the tone of the first.
+// The Liberian spelling has three levels and leaves the mid tone unmarked, which stays unmarked here.
 // Vowel + n is a nasal vowel; it makes the whole foot nasal: bh m, dh n, y ɲ. l after t d is r, sl zl are ɬ ɮ.
 // e o with the extra-high tone are ɪ ʊ. bh dh are ɓ ɗ.
-// The spelling of 1982 writes tone with a sign before the word: ˮ ˥, ʼ ˦, ꞊ ˨, ˗ ˩ (French Wikipedia "Dan (langue)", for the East; "Signe égal": ꞊ is low). It stands
-// for the first syllable; a second sign behind the word is the end of a contour (French Wikipedia "Orthographe pratique des langues ivoiriennes", where no
-// sign is mid). A word without a sign gets no tone letter. The West uses ˗ ꞊ ʼ too; no source at hand gives their values there: they are read as in the East.
+// The spelling of 1982 writes tone with a sign before the word: ˮ ˥, ʼ ˦, ꞊ ˨, ˗ ˩ ("Signe égal": ꞊ is low). It stands for the first syllable; a second sign
+// behind the word is the end of a contour. A word without a sign gets no tone letter. The West uses ˗ ꞊ ʼ too; no source at hand gives their values there: they
+// are read as in the East.
 // No text was at hand for a test beyond the example text of the report.
 // Letter names: French.
-// No [num]: the only list found (Flik and Bolli 1997) has other tone levels than the spelling.
-// Digits are read in French; this is our choice, no source for the language says so.
+// No [num]: the only list found has other tone levels than the spelling.
+// Digits are read in French; this is our choice.
 name = Dan
 alias = yacouba gio dnj-ci dnj-lr
 status = unmeasured

@@ -1,11 +1,9 @@
 // Mono (Banda group; Democratic Republic of the Congo).
-// Source: Wikipedia "Mono language (Congo)" (consonants, vowels and tones, each with its letter); French Wikipedia "Mono (langue oubanguienne)" (sounds).
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mono, DR of the Congo" (K. Olson), in IPA, spelled here with the letters of the page.
 // œ is ə, tsh dj ndj t͡ʃ d͡ʒ nd͡ʒ, j ʒ, vw ⱱ, 'b 'd ɓ ɗ, ' ʔ. Texts also use ɓ ɗ. Prenasalized stops are nasal + stop, ngb ŋɡ͡b.
 // Tones: acute high, grave low, no mark mid. Most texts leave the marks out.
-// Numbers go by fives and twenties: 6 is five and one; dàmà nœ̀ joins units, dœ̀ the ten to a twenty (source). dœ̀ is also taken after a hundred and a
-// thousand, where the source gives nothing; with dàmà nœ̀ 501 and 600 would be the same.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers go by fives and twenties: 6 is five and one; dàmà nœ̀ joins units, dœ̀ the ten to a twenty (source). dœ̀ is also taken after a hundred and a thousand,
+// where the source gives nothing; with dàmà nœ̀ 501 and 600 would be the same.
+// 0 is read in French; this is our choice.
 name = Mono
 alias = mono-congo
 script = Latn

@@ -1,10 +1,7 @@
 // Araona (La Paz, Bolivia), the practical spelling, partly based on Spanish.
-// Sources: Wikipedia "Araona language" (table letter = IPA after Key et al. 1992); A. J. R. Tallman, "Graded constituency in the Araona (Takana) verb complex" (2024, zenodo.org):
-// letters sh, ch, dy and j, glottal stop, accent; numbers: C. Emkow in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// sh is ç, ch t͡ʃ, dy d͡ʒ, ts t͡s, kw kʷ, h and j h, y j. ' is the glottal stop; many texts leave a space for it (ni o 'tapir'), which cannot be read back.
-// y: Wikipedia has j, Tallman gives ɲ for this letter; ɲ is otherwise written n (Wikipedia) and is read n here. b and d may have a short m or n before them: not written.
-// The accent is on the second syllable by default (Tallman, after Pitman and Pitman 1976); the shift to the first in some forms is not in the spelling.
-// Numbers: hands and feet, from one to 20; from 21 on the Spanish words (Emkow lists Spanish loans in counting). Zero is the Spanish cero.
+// sh is ç, ch t͡ʃ, dy d͡ʒ, ts t͡s, kw kʷ, h and j h, y j. b and d may have a short m or n before them: not written.
+// The accent is on the second syllable by default; the shift to the first in some forms is not in the spelling.
+// Numbers: hands and feet, from one to 20; from 21 on the Spanish words. Zero is the Spanish cero.
 name = Araona
 alias = aro-bo
 script = Latn

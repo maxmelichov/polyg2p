@@ -1,15 +1,12 @@
-// Old East Slavic (Kievan Rus', 11th-12th century), reconstructed pronunciation: the nasal vowels are already ʲa and u, the
-// yers ъ ь are still vowels, consonants are palatalized before front vowels.
-// Sources: Wikipedia "Old East Slavic" (vowels, consonants, chronology); numerals of the period from the headwords of
-// Wiktionary (facts).
-// Normalized and manuscript letters are both read (ꙑ ы ъи, оу ꙋ у, ꙗ я, ѥ є, і ї и, ѡ о, ѕ ꙃ з, ѳ ф), accents, breathings and
-// the titlo are dropped; abbreviations under a titlo are not expanded, except the commonest sacred names.
+// Old East Slavic (Kievan Rus', 11th-12th century), reconstructed pronunciation: the nasal vowels are already ʲa and u, the yers ъ ь are still vowels, consonants
+// are palatalized before front vowels.
+// Normalized and manuscript letters are both read (ꙑ ы ъи, оу ꙋ у, ꙗ я, ѥ є, і ї и, ѡ о, ѕ ꙃ з, ѳ ф), accents, breathings and the titlo are dropped;
+// abbreviations under a titlo are not expanded, except the commonest sacred names.
 // The accent of the period is not marked in texts and no stress is written.
 name = Old East Slavic
 alias = orv-ru
 script = Cyrl
 thousands = ,
-gold = orv_cyrl_broad
 
 [classes]
 FV = и е ѥ ѣ ь ѧ ѩ ꙗ ю

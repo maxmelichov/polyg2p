@@ -1,11 +1,9 @@
-// Nomatsiguenga (Nomatsigenga, Peru): the official alphabet of 2011/2015 (a b ch e ë g i j k m n ñ ng o p r s sh t ts ty y) and the older
-// Spanish-like spelling (c qu gu ngu).
-// Sources: Wikipedia "Nomatsiguenga language" (letters and sounds after Lawrence 2013); Spanish Wikipedia "Idioma nomatsigenga" (alphabet);
-// XPF corpus, "Nomatsiguenga" (Strand 2020: older letters, tone); SAPhon "Nomatsiguenga".
+// Nomatsiguenga (Nomatsigenga, Peru): the official alphabet of 2011/2015 (a b ch e ë g i j k m n ñ ng o p r s sh t ts ty y) and the older Spanish-like spelling
+// (c qu gu ngu).
 // ë = [ɨi]; ng (ngu before e ë i) = [ŋ]; n before c qu k = [ŋ]; j = [h]. The acute is the high tone (˥), a vowel without it has no mark.
 // ñ and ty are in the alphabet without a stated value; they are read [ɲ] and [tʲ] as in the related Asháninka (cni).
-// Numbers: H. Shaver and L. Dodds (SIL) in E. Chan, "Numeral Systems of the World's Languages": 1 to 10, the forms for things; few speakers use those above three. There is no
-// native word above ten: larger numbers are read digit by digit. Zero is the Spanish word.
+// Numbers: 1 to 10, the forms for things; few speakers use those above three. There is no native word above ten: larger numbers are read digit by digit. Zero is
+// the Spanish word.
 name = Nomatsiguenga
 alias = nomatsigenga
 script = Latn

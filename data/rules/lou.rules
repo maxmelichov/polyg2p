@@ -1,13 +1,9 @@
 // Louisiana Creole (Kouri-Vini) in the recent popular spelling with é è ê, sh, dj, æ, œ; c, q and x are not in its alphabet.
-// Sources: Wikipedia "Louisiana Creole" (letter table with IPA, digraphs, nasals, numbers); APiCS Online, survey 53, "Louisiana Creole"
-// (contextual nasalization); louisianacreoledictionary.com, lesson "Numbers" (tens and units side by side: 35 "trann-senk", 101 "san-en").
-// an am en em are ɑ̃, in im ɛ̃, on om ɔ̃, un um œ̃ before a consonant or at the end; before a vowel the n or m is a consonant.
 // A vowel before a doubled n is oral here except o, ò (ɔ̃n, ɑ̃n): the sources call that nasalization automatic and spell it both ways.
 // r is the tap ɾ. No stress description was found; final stress as in the other French-based creoles of the region.
 name = Louisiana Creole
 alias = lou-us kouri-vini
 script = Latn
-gold = lou_latn_broad
 thousands = ,
 
 [classes]

@@ -1,11 +1,9 @@
 // Adioukrou (Adjukru; Côte d'Ivoire).
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Adioukrou" (sound of each letter; ny ɲ, c t͡ʃ; low tone without a mark, only minimal pairs are marked); French Wikipedia "Adioukrou (langue)" (village
-// names in IPA: Akradio áklòdʒ, àɲébí); Wikipedia "Adjukru language" (j d͡ʒ, k͡p ɡ͡b); French Wikipedia "Orthographe pratique des langues ivoiriennes" (acute high, grave low, circumflex rising there, falling on the page of the book).
-// j is d͡ʒ; the book prints /dz/. The apostrophe marks a dropped vowel (dad'r) and is silent. Words without a vowel letter are written as they are spoken (likŋ, nyahn).
-// The circumflex is read as high-low, as in the page on this language.
-// Numbers: J. Cocora and J. Gnagne in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Adioukrou", in the spelling, without tones: by twenties up to 199, sakp for the hundreds from 200 on. 101 to 199 and 300 up
-// follow the pattern of the list.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Letters and sounds: ny ɲ, c t͡ʃ, j d͡ʒ, k͡p ɡ͡b.
+// j is d͡ʒ; the book prints /dz/. The apostrophe marks a dropped vowel (dad'r) and is silent. Words without a vowel letter are written as they are spoken (likŋ,
+// nyahn).
+// The circumflex is read as high-low on this language. 101 to 199 and 300 up follow the pattern of the list.
+// 0 is read in French; this is our choice.
 name = Adioukrou
 alias = adioukrou adjukru adyukru
 script = Latn

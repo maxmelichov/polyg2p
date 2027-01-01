@@ -1,18 +1,14 @@
 // Cebuano (Bisaya, Sugbuanon), the Cebu City standard.
-// Sources: Wikipedia "Cebuano language" (phonology, stress, numbers); J. U. Wolff, A Dictionary of Cebuano Visayan (1972,
-// in the public domain since 1982, Project Gutenberg 40074): its stress rules, and the stress and glottal stops of [words].
 // Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Sinugbuánong Binisayâ" (2022): accents, hyphen, letter names, abbreviations.
-// What the spelling does not show: the stress (acute accent in careful texts), the glottal stop at the end of a word
-// (circumflex or grave accent in careful texts), before a first vowel and between two vowels.
-// o/u and e/i are read as written; they vary freely between speakers.
+// What the spelling does not show: the stress (acute accent in careful texts), the glottal stop at the end of a word (circumflex or grave accent in careful
+// texts), before a first vowel and between two vowels. o/u and e/i are read as written; they vary freely between speakers.
 name = Cebuano
-// [accents]: o and u, e and i are one sound each in the list; an affixed word keeps the stress of its root (Wolff 5.11), -ng is the linker
+// [accents]: o and u, e and i are one sound each in the list; an affixed word keeps the stress of its root, -ng is the linker
 accents = o:u e:i
 accents_prefix = ika gika mahi nahi mang nang pang nanga nagka magka pagka naga maga gipa gina makig nakig pakig maka naka paka makapa nakapa taga mag nag pag gi mi ni mu mo na ma pa ka ga i
 accents_suffix = ng
 alias = cebuano ceb-ph bisaya
 script = Latn
-gold = ceb_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
@@ -155,7 +151,6 @@ tago tˈaɡoʔ
 haga haɡˈaʔ
 
 [accents]
-// J. U. Wolff, A Dictionary of Cebuano Visayan (1972, public domain), from headwords, derived forms and examples, by tools/ceb_accents.py;
 // á stress, final à glottal stop, â both, ʼ glottal stop before a consonant. i and u stand for e and o too.
 ab-ábun abagahán abakahán abaká abalwasiyún abalú abandunahá abangán abat-ábat abatán abaá abilidarán abiláy abinturahá abinturahí abiríds abirún
 abisá abiság abisíg abitú abiyún abkáyun abrilá absinús absulusiyún abtanán abubhuán abubhuáng abugaduhún abugaduhúng abugán abugún abuhá abuhún
@@ -1203,7 +1198,7 @@ yáʼyà yíbar yírs-uld yù yúdyud yúgtù yúin yúis yúkbù yúnyun yúnà
 // end of accents
 
 [num]
-// native words to ten, the Spanish-derived ones above it and in large numbers (Wikipedia "Cebuano numerals", "Cebuano language")
+// native words to ten, the Spanish-derived ones above it and in large numbers
 0: sero
 1: usa
 2: duha
@@ -1307,7 +1302,6 @@ y = waj
 z = zi
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = ka kilometro
 m = ka metro
 cm = ka sentimetro

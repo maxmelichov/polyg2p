@@ -1,8 +1,7 @@
-// Kasua (Mount Bosavi, Western and Southern Highlands Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Kasua language" (table of letters and sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kasua" (count of the body parts).
-// a: and o: are vowels of their own, æ and ɔ, against a ɑ and o o; the sign is a colon. e is ɛ, l a lateral flap ɺ. Stress is not described: none is marked.
-// Numbers: the decimal use of the old count by parts of the body (P. Dwyer and M. Minnegal, "Counting systems of the Strickland-Bosavi languages", Language and Linguistics in Melanesia 34, 2016, tables 10 and 11, after the Logans).
-// 0 and the numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+// Kasua (Mount Bosavi, Western and Southern Highlands Provinces, Papua New Guinea), the spelling of the New Testament. e is ɛ, l a lateral flap ɺ. Stress is not
+// described: none is marked.
+// Numbers: the decimal use of the old count by parts of the body.
+// 0 and the numbers above 100 are read in Tok Pisin; this is our choice.
 name = Kasua
 alias = kasua
 script = Latn

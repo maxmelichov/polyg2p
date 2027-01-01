@@ -1,7 +1,8 @@
 // Carpathian (North Central) Romani, as written in Slovakia and Czechia.
-// Sources: Štátny pedagogický ústav, Amari romaňi čhib - Naša rómčina (Bratislava 2016, https://www.statpedu.sk/files/articles/nove_dokumenty/projekty/eea_grants/amari_romani_chib.pdf; numbers and how they are spelled, long á, stress of the genitive); Wikipedia (Czech) "Severocentrální romština" (alphabet, soft consonants); Český rozhlas, "Trocha gramatiky romštiny" (https://radiozurnal.rozhlas.cz/trocha-gramatiky-romstiny-8106609; reading rules).
-// Read like Slovak and Czech, with kh ph th čh aspirated; ď ť ň ľ are soft only when marked: i does not soften (dila, ďives). ch is x. á is the long vowel of shortened futures (kerá).
-// Stress is written only where the textbook states it: the genitive in -kero -gero has it on the third syllable from the end, its short form -kro -gro on the second.
+// Read like Slovak and Czech, with kh ph th čh aspirated; ď ť ň ľ are soft only when marked: i does not soften (dila, ďives). ch is x. á is the long vowel of
+// shortened futures (kerá).
+// Stress is written only where the textbook states it: the genitive in -kero -gero has it on the third syllable from the end, its short form -kro -gro on the
+// second.
 name = Carpathian Romani
 alias = slovak-romani servika-romani servike-roma rmc-sk
 script = Latn

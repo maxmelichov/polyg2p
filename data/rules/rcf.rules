@@ -1,10 +1,8 @@
-// Réunion Creole (kréol rénioné), in the phonetic spellings: graphie 77, KWZ (1983) and Tangol (2001: sh zh ë ï), which are close enough to be read together.
-// Sources: French Wikipedia "Créole réunionnais" (alphabet with IPA, reading notes, tables of consonants and vowels, number words); French
-// Wikiversity "Créole réunionnais/Grammaire/Phonétique". There is no single official spelling; texts written as French are not covered.
+// Réunion Creole (kréol rénioné), in the phonetic spellings: graphie 77. There is no single official spelling; texts written as French are not covered.
 // ë ɜ and ï ɨ are the central vowels that the source gives for French eu and u. sh zh are ʂ ʐ, the consonants between s and ʃ, z and ʒ.
-// o is close in an open syllable, open before a consonant that closes the syllable. r is ʁ before a vowel; elsewhere ɰ after a lengthened vowel.
-// an on in are nasal vowels, also before a doubled n and before m (atann ɑ̃n, tonm ɔ̃m), en only in ien. An e at the end after a consonant is not
-// spoken (lame, fine). c ch j q u x eu au occur in French words only. Not described: en before a consonant elsewhere (read ɛn). No stress rule was found in the sources: none is written.
+// o is close in an open syllable, open before a consonant that closes the syllable. r is ʁ before a vowel; elsewhere ɰ after a lengthened vowel. an on in are
+// nasal vowels, also before a doubled n and before m (atann ɑ̃n, tonm ɔ̃m), en only in ien. An e at the end after a consonant is not spoken (lame, fine). c ch j
+// q u x eu au occur in French words only. Not described: en before a consonant elsewhere (read ɛn). No stress rule was found in the sources: none is written.
 name = Réunion Creole
 alias = rcf-re reunionese reunionnais kreol-renione
 script = Latn

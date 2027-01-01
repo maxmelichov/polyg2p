@@ -1,9 +1,6 @@
-//! The main stress of German words that no list has: loans whose end carries it (Attraktivit|ät, Fischer|ei), nouns of a prefix (Ándrohung),
-//! first parts in e- that are no prefix (Best|marke, Erd|kunde), names of places and regions (Pfaffenh|ofen, Süd|afrika), Greek and Latin
-//! first parts (Mikro|welle, but psycho|somatisch) and short words in a vowel (Akku). That a compound has the stress on its first
-//! part, Südafrika and Nordamerika on the second, and that -ei, -ion and -al are stressed: https://de.wikipedia.org/wiki/Wortakzent (opened
-//! 2026-12-31). The endings of `LOAN`, -erei and -tor follow the words that end so in Viëtor 1921 (CC0). The names of places, the first parts
-//! Mikro-, Öko-, Super- and the last vowels (Akku) rest on development words of Wiktionary, not on a rule found in print.
+//! The main stress of German words that no list has: loans whose end carries it (Attraktivit|ät, Fischer|ei), nouns of a prefix (Ándrohung), first parts in e-
+//! that are no prefix (Best|marke, Erd|kunde), names of places and regions (Pfaffenh|ofen, Süd|afrika), Greek and Latin first parts (Mikro|welle, but
+//! psycho|somatisch) and short words in a vowel (Akku). The endings of `LOAN`, -erei and -tor follow the words that end.
 
 /// Where each vowel of `p` starts; a diphthong is one.
 fn vowels(p: &str) -> Vec<usize> {

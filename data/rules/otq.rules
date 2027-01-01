@@ -1,14 +1,15 @@
-// Querétaro Otomi (Hñäñho; Amealco and Tolimán, Mexico) in the spelling of the norm.
-// a̱ = [ɔ], e̱ = [ɛ], o̱ = [ø], u̱ = [ɨ]; two dots = nasal (ö = [õ], where other Otomi has ä); ' = [ʔ], after t ts ch k an ejective; th = [tʰ], j = [kʰ], also written kj, f = [ɸ], x = [ʃ], z = [z].
-// The norm gives j = /x/ for the varieties that have that sound and writes kj for the /kh/ of others, Querétaro among them; texts of Querétaro write j for it (jöꞌi, no kj).
-// Tone: acute = high, a hook above or a doubled vowel = rising, no mark = low or not marked: no sign is given for that. Two dots are written after m n ñ too (nönö, möhu̱): a vowel without them is read oral.
+// Querétaro Otomi (Hñäñho; Amealco and Tolimán, Mexico) in the spelling of the norm. a̱ = [ɔ], e̱ = [ɛ], o̱ = [ø], u̱ = [ɨ]; two dots = nasal (ö = [õ], where
+// other Otomi has ä); ' = [ʔ], after t ts ch k an ejective; th = [tʰ], j = [kʰ], also written kj, f = [ɸ], x = [ʃ], z = [z].
+// The norm gives j = /x/ for the varieties that have that sound and writes kj for the /kh/ of others, Querétaro among them; texts of Querétaro write j for it
+// (jöꞌi, no kj).
+// Tone: acute = high, a hook above or a doubled vowel = rising, no mark = low or not marked: no sign is given for that. Two dots are written after m n ñ too
+// (nönö, möhu̱): a vowel without them is read oral.
 // Stress: not described, no mark.
-// Sources: "Norma de escritura de la lengua Hñähñu (otomí)" (INALI; in Spanish: letters with phonemes, tones), one for all varieties, Querétaro among them; es.wikipedia "Idioma
-// otomí", section on the spelling (in Spanish).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18,
-// 7:4; https://ebible.org/details.php?id=otqNT), put together by the same pattern. A thousand is ten hundreds, 2000 twenty hundreds, as there; from 10,000 on
-// they are counted in tens of hundreds (144,000). Fifty is a word of its own, ngu̱dmi (ngu̱dmihñu 53 in John 21:11, 5000 ngu̱dminthebe).
-// After a twenty the text has both twenty and ten + unit (38, 76, once 99) and twenty + eleven to nineteen (75; 99 in Luke 15:4); the first is read. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18, 7:4),
+// put together by the same pattern. A thousand is ten hundreds, 2000 twenty hundreds, as there; from 10,000 on they are counted in tens of hundreds (144,000).
+// Fifty is a word of its own, ngu̱dmi (ngu̱dmihñu 53 in John 21:11, 5000 ngu̱dminthebe).
+// After a twenty the text has both twenty and ten + unit (38, 76, once 99) and twenty + eleven to nineteen (75; 99 in Luke 15:4); the first is read. Zero is
+// Spanish.
 name = Querétaro Otomi
 alias = hnanho otomi-queretaro otq-mx
 script = Latn

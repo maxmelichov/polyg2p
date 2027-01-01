@@ -1,15 +1,11 @@
-// Tlingit in the coastal spelling of Naish and Story (Alaska): d dl dz j g g̱ plain, t tl ts ch k ḵ aspirated, an
-// apostrophe the ejective stops and fricatives (sʼ xʼ x̱ʼ lʼ), a period the glottal stop. a i u e are the short [ʌ ɪ ʊ ɛ],
-// aa ee oo ei the long [aː iː uː eː]. Acute = high tone, no mark = low. The Canadian letters are read too (khʼ xh gh, and
-// á â à = short high, long high, long low), but there a single plain letter e i u stays short.
-// Stops at the end of a word are written with t k ḵ and said without aspiration; y̱ (ÿ) is [ɰ].
-// Sources: Wikipedia "Tlingit language" (final stops after Maddieson, Smith & Bessell 2001). Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tlingit"
-// (J. Crippen): the newer way of counting, by tens (30 násʼk jinkaat); 40 to 90 follow 30. Older speakers count by twenties
-// (40 déix̱ ḵáa, 50 déix̱ ḵáa ḵa jinkaat). Spelling: Wiktionary; 0 is "no, not".
+// Tlingit in the coastal spelling of Naish and Story (Alaska): d dl dz j g g̱ plain, t tl ts ch k ḵ aspirated, an apostrophe the ejective stops and fricatives
+// (sʼ xʼ x̱ʼ lʼ), a period the glottal stop. a i u e are the short [ʌ ɪ ʊ ɛ], aa ee oo ei the long [aː iː uː eː]. Acute = high tone, no mark = low. The Canadian
+// letters are read too (khʼ xh gh, and á â à = short high, long high, long low), but there a single plain letter e i u stays short.
+// Stops at the end of a word are written with t k ḵ and said without aspiration; y̱ (ÿ) is [ɰ]. Numbers: the newer way of counting, by tens (30 násʼk jinkaat);
+// 40 to 90 follow 30. Older speakers count by twenties (40 déix̱ ḵáa, 50 déix̱ ḵáa ḵa jinkaat). Spelling: 0 is "no, not".
 name = Tlingit
 script = Latn
 thousands = ,
-gold = tli_wikt
 status = indicative
 apostrophe = ʼ
 
@@ -126,7 +122,7 @@ z > s
 
 [post]
 0 > ʔ / #_{V}
-// aa is said back after the uvular consonants (French Wikipedia "Tlingit (langue)")
+// aa is said back after the uvular consonants
 aː > ɒː / (q|qʰ|qʼ|qʷ|qʷʰ|qʷʼ|χ|χʼ|χʷ|χʷʼ)_
 {CH} > {CP} / _#
 

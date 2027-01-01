@@ -1,11 +1,9 @@
 // Mwan (Mona, Muan; Côte d'Ivoire), both spellings: that of 2000 with tone signs before the word and that of 2009 with accents.
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Muan" (archive.org, rosettaproject_moa_ortho-1: every letter with its phoneme, nasal vowels, tone signs); French Wikipedia "Monan" (alphabet of 2009,
-// the tones of both spellings with examples); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mwan".
 // c j are c ɟ, bh ɓ, ng at the end of a syllable ŋ. A vowel + n is nasal, except e o.
-// Tone of the first vowel: ' or acute high, - or grave low, nothing mid. The sign = is called a glide without its direction and is not read; a sign after the word
-// says only that the second tone is lower (-) or higher (') and is not read.
+// Tone of the first vowel: ' or acute high, - or grave low, nothing mid. The sign = is called a glide without its direction and is not read; a sign after the
+// word says only that the second tone is lower (-) or higher (') and is not read.
 // Numbers go by twenties.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Mwan
 alias = muan mona monan
 script = Latn

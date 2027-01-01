@@ -1,19 +1,12 @@
-// Fala (Xálima valley, Cáceres), in the spelling of the English Wiktionary entries: x ʃ, xh ʒ,
-// sh z, dx d͡ʒ, ch t͡ʃ, j and g before e i the borrowed x, ll ʎ, ñ ɲ, nh ŋ, v = b, c before e i and z = θ.
-// The spelling is not official and there are others.
-// Sources: Wikipedia "Fala language" (sounds, sample text). F. Castro Piñas in Límite 18 (2024), note 16: x ʃ, xh ʒ, dx d͡ʒ in the
-// dictionary of M. Valeš, estojal with [x]. No letter table was found: sh and nh were read off the development part of the list. n before a labial is m, before k ɡ ŋ; s before a voiced consonant is z.
-// Written as phonemes: b d ɡ also where they are spirants; open and closed e o are not told apart (five vowels, Wikipedia).
-// Stress: a written accent, else penult after a vowel, n or s, last after another consonant or a falling diphthong, as in
-// Spanish; NO SOURCE STATES THIS RULE. The stress marks of the number table below (ondi, dudentus, dedaséis) and the written
-// accents of amañán, corazóns, algún agree with it.
-// Numbers: J. E. Gargallo Gil in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), 1 to 200 and 1000,
-// with d for the voiced sibilant (dodi, dedaseis, dudentus). i after the tens, the hundreds from 300 on and the million follow the
-// pattern of the others and are not in the source.
+// x ʃ, xh ʒ, sh z, dx d͡ʒ, ch t͡ʃ, j and g before e i the borrowed x, ll ʎ, ñ ɲ, nh ŋ, v = b, c before e i and z = θ.
+// The spelling is not official and there are others. n before a labial is m, before k ɡ ŋ; s before a voiced consonant is z.
+// Written as phonemes: b d ɡ also where they are spirants; open and closed e o are not told apart (five vowels).
+// Stress: a written accent, else penult after a vowel, n or s, last after another consonant or a falling diphthong, as in Spanish; NO SOURCE STATES THIS RULE.
+// The stress marks of the number table below (ondi, dudentus, dedaséis) and the written accents of amañán, corazóns, algún agree with it. i after the tens, the
+// hundreds from 300 on and the million follow the pattern of the others and are not in the source.
 name = Fala
 alias = fala xalimego
 script = Latn
-gold = fax_latn_broad
 decimal = coma
 minus = menus
 

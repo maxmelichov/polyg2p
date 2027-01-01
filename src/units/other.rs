@@ -83,7 +83,6 @@ const TR: UnitLang = UnitLang {
         "V=volt,volt",
         "W=vat,vat",
         "°F=Fahrenheit derece,Fahrenheit derece",
-        // (tools/cldr_unit_rows.py)
         "t=ton,ton",
         "mbar=milibar,milibar",
         "kbit=kilobit,kilobit",
@@ -152,7 +151,6 @@ const HU: UnitLang = UnitLang {
         "t=tonna,tonna",
         "°F=Fahrenheit-fok,Fahrenheit-fok",
         "Mbit/s=megabit per szekundum,megabit per szekundum",
-        // (tools/cldr_unit_rows.py)
         "ha=hektár,hektár",
         "s=másodperc,másodperc",
         "ms=ezredmásodperc,ezredmásodperc",
@@ -206,7 +204,6 @@ const EL: UnitLang = UnitLang {
         "GB=γιγαμπάιτ,γιγαμπάιτ",
         "TB=τεραμπάιτ,τεραμπάιτ",
         "‰=τοις χιλίοις,τοις χιλίοις",
-        // (tools/cldr_unit_rows.py)
         "dl=δεκατόλιτρο,δεκατόλιτρα",
         "µg=μικρογραμμάριο,μικρογραμμάρια",
         "t=τόνος,τόνοι",
@@ -287,7 +284,6 @@ const ET: UnitLang = UnitLang {
         "dB=detsibell,detsibelli",
         "‰=promill,promilli",
         "mg/l=milligramm liitris,milligrammi liitris",
-        // (tools/cldr_unit_rows.py)
         "t=tonn,tonni",
         "mbar=millibaar,millibaari",
         "kbit=kilobitt,kilobitti",
@@ -380,7 +376,6 @@ const LV: UnitLang = UnitLang {
         "bar=bārs,bāri,bāru",
         "dB=decibels,decibeli,decibelu",
         "kJ=kilodžouls,kilodžouli,kilodžoulu",
-        // (tools/cldr_unit_rows.py)
         "t=tonna,tonnas,tonnu",
         "h=stunda,stundas,stundu",
         "min=minūte,minūtes,minūšu",
@@ -729,8 +724,8 @@ const MN: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Armenian (the Armenian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun stays in the singular
-/// after a number. `km/h` is left out (the denominator comes first: `ժամում`).
+/// Armenian (`norm::unit_after` joins hyphenated case endings): the noun stays in the singular after a number. `km/h` is left out (the denominator comes first:
+/// `ժամում`).
 const HY: UnitLang = UnitLang {
     units: &[
         "km/h=կիլոմետր ժամում",
@@ -800,8 +795,8 @@ const HY: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Georgian (the Georgian symbols are those of the CLDR; `norm::unit_after` joins hyphenated case endings): the noun is the nominative
-/// singular after a number. `km/h` is left out (`საათში` follows the number).
+/// Georgian (`norm::unit_after` joins hyphenated case endings): the noun is the nominative singular after a number. `km/h` is left out (`საათში` follows the
+/// number).
 const KA: UnitLang = UnitLang {
     units: &[
         "km/h=კილომეტრი საათში",
@@ -925,7 +920,6 @@ const LT: UnitLang = UnitLang {
         "GHz=gigahercas,gigahercai,gigahercų,gigaherco",
         "dB=decibelas,decibelai,decibelų,decibelo",
         "°C=laipsnis Celsijaus,laipsniai Celsijaus,laipsnių Celsijaus,laipsnio Celsijaus",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tonos,tonų,tonos",
         "h=valanda,valandos,valandų,valandos",
         "min=minutė,minutės,minučių,minutės",

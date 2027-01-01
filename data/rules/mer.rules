@@ -1,11 +1,8 @@
 // Meru (Kĩmĩrũ, Kenya), the spelling with ĩ ũ, Imenti dialect.
-// Sources: Wikipedia "Meru language" (alphabet, sounds, β ɣ for b g between vowels); the letter notes of B. G. Mungania in Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Meru": ĩ is e, e ɛ, o ɔ, ũ o, u u, j d͡ʒ, and his IPA, which gives th ð, r ɾ, ny ɲ.
-// The table of Wikipedia calls c and j palatal stops (c ɟ); j is d͡ʒ in Mungania's IPA, and c is read as its voiceless partner t͡ʃ.
+// Letters and sounds: e ɛ, o ɔ, j d͡ʒ, r ɾ, ny ɲ.
 // ng' is ŋ, ng ŋɡ. ĩ ũ typed as î û or ï ü are read too. A double vowel is long. The letters f l p q s v x z are for foreign words.
 // Tone is not in the spelling and is not written.
-// Numbers: Mungania and J. K. Ataya, same place, to 100, 200, 1000 and 2000; 300 to 900 with the prefix ja- of magana jaĩrĩ 200 and jaanaana 800. Zero and
-// the million are the English loans.
+// Numbers: 300 to 900 with the prefix ja- of magana jaĩrĩ 200 and jaanaana 800. Zero and the million are the English loans.
 name = Meru
 alias = kimeru kimiiru imenti mer-ke
 script = Latn

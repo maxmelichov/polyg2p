@@ -1,11 +1,9 @@
 // Pular of the Fouta Djallon (Guinea, Guinea-Bissau, Mali), the Latin alphabet of 1989; the letters used before (bh dh dy gh nh ny ty yh) are read too.
-// Sources: Wikipedia "Guinean Pular" (both alphabets with the IPA value of every letter), French Wikipedia "Alphabet national guinéen" (letters, long vowels, the
-// two alphabets) and "Pular"; numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Pular, Guinea" (J. and K. Bettison).
 // ɠ (gh) is [q], ƴ (yh) the glottalized y. nb is the spelling of 1989 for mb. Length and doubling are written.
 // In the table the prenasalized consonants are one sound; here they are nasal + stop. j was a sound of its own, ʒ, before 1989: only the new value is read.
 // The French page lists an en in on un as nasal vowels; the English table does not, and texts write n where it is spoken: n is read.
 // Numbers: e joins the parts (source for the units). cappanɗe with 3 to 9; 1000 wuluure, plural guluuje.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Pular
 alias = pular futa-jalon ff-gn
 script = Latn

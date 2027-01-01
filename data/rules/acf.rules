@@ -1,9 +1,6 @@
-// Saint Lucian Creole (Kwéyòl) in the standard spelling of Saint Lucia, shared with Dominica: 24 letters for 32 sounds, one spelling a sound.
-// Sources: Kwéyòl Dictionary (D. Frank ed., Ministry of Education of Saint Lucia, 2001), chapter "The Kwéyòl Writing System" and the entries of
-// the number words; Wikipedia "Saint Lucian Creole" (letter table with IPA). Stress: APiCS Online, survey 50, for the Creole of
-// Guadeloupe and Martinique: always on the last syllable.
-// an en on are the nasal vowels ã ẽ õ, but not before a vowel; a true n after a nasal vowel is written nn (sonn sõn). i é è ou ò are never
-// nasal. ng is ŋ. r occurs in English loans only (ɹ). j is ʒ (many speakers: h).
+// Saint Lucian Creole (Kwéyòl) in the standard spelling of Saint Lucia, shared with Dominica: 24 letters for 32 sounds, one spelling a sound. Stress: APiCS
+// Online, survey 50, for the Creole of Guadeloupe and Martinique: always on the last syllable. an en on are the nasal vowels ã ẽ õ, but not before a vowel; a
+// true n after a nasal vowel is written nn (sonn sõn). i é è ou ò are never nasal. ng is ŋ. r occurs in English loans only (ɹ). j is ʒ (many speakers: h).
 // Numbers: units follow the tens (ven kat); 100 yan san (san after a number or before a noun); from 200 on by multiplication (dé san, senk mil).
 name = Saint Lucian Creole
 alias = acf-lc acf-dm kweyol

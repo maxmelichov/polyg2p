@@ -1,13 +1,9 @@
-// Abkhaz, literary standard (Abzhywa), Cyrillic orthography (letters ԥ ӷ of 1996 and older ҧ ҕ).
-// Sources: Wikipedia "Abkhaz phonology", "Abkhaz alphabet" (after Hewitt 1979, Chirikba 2003); numbers: V. Chirikba in
-// E. Chan, Numeral systems of the world; the Abkhaz Wikipedia (list of the counting words from 1 to 100,000; миллионк); zero: Wiktionary. The spelling writes every consonant: ь is palatal (after ж ш џ ч
+// Abkhaz, literary standard (Abzhywa), Cyrillic orthography (letters ԥ ӷ of 1996 and older ҧ ҕ). The spelling writes every consonant: ь is palatal (after ж ш џ ч
 // it makes the plain postalveolar), ә the labialisation. и у are j w next to a vowel.
-// ҩы [ʏ], и = [əj]: ab.wikipedia.org "Аԥсуа бызшәа", section Абжьыҟатә шьҭыбжьаҟәа (table of the vowels).
 // Not shown by the spelling: stress, which is contrastive and moves inside the paradigm.
 name = Abkhaz
 alias = abk ab-ge abkhazian
 script = Cyrl
-gold = abk_cyrl_narrow abk_cyrl_broad
 decimal = акәаԥ
 minus = минус
 
@@ -136,7 +132,7 @@ CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш
 
 [words]
 ш-зы ʂəkʷʰsazˈə
-// the numerals ending in -ба and жәа have final stress (Chirikba)
+// the numerals ending in -ба and жәа have final stress
 ҩба ɥbˈa
 ааба aːbˈa
 жәаба ʒʷabˈa

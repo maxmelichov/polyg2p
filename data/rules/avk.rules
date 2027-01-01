@@ -1,9 +1,7 @@
 // Kotava (constructed, 1978), the spelling after the 2011 reform; lh mh nh of older texts are read as ly my ny.
-// Sources: "Kotava Grammar, Complete English Version IV-03", kotava.org (letters with IPA and their names, stress, numerals, signs);
-// Wikipedia "Kotava".
 // One letter, one sound: c [ʃ], j [ʒ], x [x], y [j]. e and o are written e, o; the grammar leaves e/ɛ and o/ɔ free.
-// Stress on the last syllable when a consonant or semivowel ends the word, else on the penult; é á í ó ú on the last vowel
-// of a first person verb. The name of h is the one it had before 2011 (nhe), that of q has no source. A compound numeral is one word with hyphens.
+// Stress on the last syllable when a consonant or semivowel ends the word, else on the penult; é á í ó ú on the last vowel of a first person verb. The name of h
+// is the one it had before 2011 (nhe), that of q has no source. A compound numeral is one word with hyphens.
 name = Kotava
 alias = kotava
 script = Latn

@@ -1,16 +1,8 @@
-// Rajasthani, the Marwari-based written language, Devanagari.
-// Sources: en.wikipedia.org Marwari_language (read 2026-12-22): sounds. The loss of vowels follows Hindi; that and
-// the stress are not from a source. Number words: the Mewari, Malvi and
-// Harauti lists in E. Chan, "Numeral Systems of the World's Languages"; 21 to 99 are checked against, and the
-// numbers from 100 up taken from, the Marwari lists of UniNum (Ritchie et al. 2019) and of the South Asian Numeral Database (SAND), which give 29, 39, 49, 83 and
-// 89. Decimal,
-// minus and the symbols are the Hindi words of Unicode CLDR.
+// Rajasthani, the Marwari-based written language, Devanagari. The loss of vowels follows Hindi; that and the stress are not from a source.
 // ळ is ɭ and ण ɳ (both phonemes), श ष are s, ऐ औ are ɛː ɔː. Not written: the dropped inherent vowels (as in Hindi).
-// K. Mukherjee, "Marwari", Linguistic Survey of India, Rajasthan part I (Census of India; read 2026-12-23), 2.1 to 2.3:
-// words with sounds. ह after the inherent vowel and before a consonant is lost here and the vowel is ɛː: inferred from pElo "first" and bEN "sister" there,
-// which gives the words but no rule. Its ɓ and ɗ at the start
-// of a word stand in contrast with b and d (ɓal "hair", bəɭ "strength"; ɗai "midwife", dɪl "heart"), and the spelling is
-// the same: they belong to single words, no rule gives them, and they are not written here. It names no tone.
+// Words with sounds. ह after the inherent vowel and before a consonant is lost here and the vowel is ɛː: inferred from pElo "first" and bEN "sister" there, which
+// gives the words but no rule. Its ɓ and ɗ at the start of a word stand in contrast with b and d (ɓal "hair", bəɭ "strength"; ɗai "midwife", dɪl "heart"), and
+// the spelling is the same: they belong to single words, no rule gives them, and they are not written here. It names no tone.
 name = Rajasthani
 alias = mwr rwr raj-in rajasthani marwari
 script = Deva
@@ -248,7 +240,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

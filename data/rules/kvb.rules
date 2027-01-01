@@ -1,9 +1,7 @@
 // Kubu (Orang Rimba, Suku Anak Dalam; Jambi, Sumatra), the Indonesian spelling of the dictionary of the language office.
-// Source: Kantor Bahasa Provinsi Jambi, "Kamus Melayu Jambi Dialek Suku Anak Dalam-Indonesia" (2021): front matter (spelling, the three sounds
-// of e, r said like gh) and its number words (sikuk, duo, tigo, nom, sebelai, seratui).
-// e is written for ə, ɛ and e; the dictionary marks them ê è é in slashes. ê stands for most e outside the last syllable, è for most in it, and that is
-// what is written here; an author's ê è é is followed. ou, oi, ui, iy are said as written. Stress: the dictionary says nothing, so none is written.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// e is written for ə, ɛ and e; the dictionary marks them ê è é in slashes. ê stands for most e outside the last syllable, è for most in it, and that is what is
+// written here; an author's ê è é is followed. ou, oi, ui, iy are said as written. Stress: the dictionary says nothing, so none is written.
+// 0 is read in Indonesian; this is our choice.
 name = Kubu
 alias = orang-rimba anak-dalam kvb-id
 script = Latn

@@ -1,15 +1,10 @@
-// Saterland Frisian (Seeltersk), the East Frisian of the Saterland, in the spelling of Marron C. Fort.
-// Letter values: German Wikipedia "Saterfriesische Sprache" (after M. Fort). Checked against the dev part of
-// stq_latn_broad and wikt_stq.
-// The spelling is close to phonemic: long and short ie uu are told apart by the accent (íe úu long, ie uu short), oa ää öä are
-// long open vowels, ou au äi are the diphthongs. What it does not show: vowels in open syllables are long; final b d g v z keep
-// their voice only partly (written forms are read, final g is [x] after a short vowel); s and z are [s].
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saterland Frisian" (M. C. Fort), to
-// 2000; Million, Milliarde as in the Saterland Frisian Wikipedia.
+// Saterland Frisian (Seeltersk), the East Frisian of the Saterland, in the spelling of its dictionary.
+// The spelling is close to phonemic: long and short ie uu are told apart by the accent (íe úu long, ie uu short), oa ää öä are long open vowels, ou au äi are the
+// diphthongs. What it does not show: vowels in open syllables are long; final b d g v z keep their voice only partly (written forms are read, final g is [x]
+// after a short vowel); s and z are [s].
 name = Saterland Frisian
 alias = saterfrisian
 script = Latn
-gold = stq_latn_broad wikt_stq
 minus = minus
 
 [classes]
@@ -150,7 +145,7 @@ uu > uː / _r#
 v > v
 v > f / _#
 w > v
-// after u it is the w of English: Kiuwe (German Wikipedia "Saterfriesische Sprache", after M. Fort)
+// after u it is the w of English: Kiuwe
 w > w / u_
 wr > v r
 x > k s

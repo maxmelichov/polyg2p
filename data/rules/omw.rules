@@ -1,9 +1,8 @@
 // South Tairora or Omwunra-Toqura (Eastern Highlands Province, Papua New Guinea), the spelling of the New Testament.
-// Source: XPF Corpus, "South Tairora" (after A. Vincent 2003 and L. Vincent 2010: each letter and digraph, vowels, diphthongs, b for v at the start of a word); names Toqura = To'okena, Saiqora = Sai'ora
-// (q = ʔ) in Wikipedia "Tairora language".
-// a is ɘ, aa long aː; e and o are always long, ɛː ɔː; ai au are ɘj ɘw. q is ʔ. mw is a nasal β, nr a nasal flap; mp nt nk are prenasalised voiceless stops; y after k t n makes them palatal.
+// a is ɘ, aa long aː; e and o are always long, ɛː ɔː; ai au are ɘj ɘw. q is ʔ. mw is a nasal β, nr a nasal flap; mp nt nk are prenasalised voiceless stops; y
+// after k t n makes them palatal.
 // Tone is distinctive but not written, and not added.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = South Tairora
 alias = south-tairora omwunra-toqura tairora-south obura
 script = Latn

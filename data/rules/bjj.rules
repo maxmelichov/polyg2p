@@ -1,12 +1,7 @@
 // Kannauji (Kanauji), the speech of Kannauj and Kanpur, Devanagari (the letters of Hindi).
-// Source: P. Dwivedi and S. Kar, "Kanauji of Kanpur: A Brief Overview", Acta Linguistica Asiatica 6(1), 2016,
-// doi.org/10.4312/ala.6.1.101-119 (open access): vowels, consonants, the differences from Hindi with examples; also
-// en.wikipedia.org Kannauji_language (read 2026-12-22).
-// From the source: no length marks on vowels; श ष are s (शादी sadi), ज़ is d͡ʒ (ज़हर d͡ʒəhər), फ़ is pʰ (साफ़ sapʰ), ऐ औ are əɪ əʊ
-// (कैसे kəɪse), व is w, ण is n. The change of l to r, of y to d͡ʒ and w to b, and the lost h are irregular there and not made
-// here; writers spell them. The inherent vowel is dropped as in the examples (बादल badəl) and in the Kanauji list of the
-// Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi), which writes it as hardly heard between VC and CV (bachᵃwā, gadᵃhā, hirᵃnī). Numbers: that
-// list has 1 to 10, 20, 50 and 100; the others are read in Hindi. Zero is the Hindi word. No stress stated.
+// From the source: no length marks on vowels; श ष are s (शादी sadi), ज़ is d͡ʒ (ज़हर d͡ʒəhər), फ़ is pʰ (साफ़ sapʰ), ऐ औ are əɪ əʊ (कैसे kəɪse), व is w, ण is n.
+// The change of l to r, of y to d͡ʒ and w to b, and the lost h are irregular there and not made here; writers spell them. Numbers: that list has 1 to 10, 20, 50
+// and 100; the others are read in Hindi. Zero is the Hindi word. No stress stated.
 name = Kannauji
 alias = kanauji kannoji bjj-in
 script = Deva

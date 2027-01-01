@@ -1,12 +1,10 @@
 // Intha (Inle Lake, Shan State, Myanmar), Burmese script.
-// Source: https://en.wikipedia.org/wiki/Intha-Danu_language, read 2026-12-23: Intha is written in the Burmese alphabet; a table of the written rhymes with
-// their Intha sounds; the list of the rhymes; the kept l (ပ္လ မ္လ); no voiced stops (ဗုဒ္ဓ poʊʔtʰa̰); သ is sʰ.
 // -aṅ and -yaṅ ɛɴ, -uiṅ -in -im eɪɴ, -ak aʔ, -at -ap ɛʔ, -aññ e (i after a palatal letter), -it -ip -uik aɪʔ. From the list of the rhymes, which has no other
 // place for them: -oṅ ɔɴ, -ok ɔʔ, -un -um oʊɴ, -ut -up oʊʔ; -an -am aɴ, -wan ʊɴ, -wat ʊʔ, -ac ɪʔ as in Burmese.
 // The letters ဂ ဇ ဒ ဗ are k s t p and ဃ ဈ ဓ ဘ kʰ sʰ tʰ pʰ: the source says there is no voicing and shows ဗ and ဓ; the others follow them.
 // What the page does not name as different has the Burmese value, as in data/rules/tvn.rules: other first letters, the tones.
 // Not in the spelling: which syllables are ə. A bare consonant inside a word is ə, at its end a̰.
-// Numbers: no Intha list was found. The Burmese words (Unicode CLDR) are read with these rhymes.
+// Numbers: no Intha list was found. The Burmese words are read with these rhymes.
 name = Intha
 alias = inntha
 script = Mymr

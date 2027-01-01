@@ -1,12 +1,9 @@
 // Nias (li Niha), northern variety.
-// Sources: Wikipedia "Nias language" (sounds, spelling); the number words from years and counts in running text of the Nias Wikipedia
-// (sara ngahönö a siŵa ngaotu a önö ngafulu a önö, 1966).
 // ö is ɤ, kh x, ʼ ʔ, w v, ŵ w, z z; mb and ndr are written m b, n d r (their release differs from place to place). Every syllable is open.
 // Stress on the penult.
 name = Nias
 alias = nias-id li-niha
 script = Latn
-gold = wikt_nia
 status = indicative
 apostrophe = ʼ
 decimal = koma
@@ -137,7 +134,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

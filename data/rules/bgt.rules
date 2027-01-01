@@ -1,10 +1,8 @@
 // Bughotu (Bugotu, Santa Isabel, Solomon Islands), spelling with gh ɣ, ng ŋ, gn ɲ, th ð.
-// Sources: R. H. Codrington, The Melanesian Languages (1885), "Bugotu", §I: th is the soft English th, gn as in French, b generally mb, d generally nd,
-// j after d ("those who say nd sound nj"), no hard g without its nasal; G. White, F. Kokhonigita, H. Pulomana, Cheke Holo Dictionary (1988, Pacific
-// Linguistics C-97), "Orthography": the spelling proposed for the languages of Isabel, gh ɣ, ng ŋ, gn ɲ.
-// Some families say b d j without the nasal. Stress is sometimes on the third syllable from the end, "by no means as a rule" (Codrington): none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bughotu" (J. Bruner): tens count by twenty (tutughu "score") and by ten
-// (hangavulu). The remainder after a hundred or thousand follows without a joining word, as after the tens. Zero is Pijin siro.
+// Letters and sounds: gh ɣ, ng ŋ, gn ɲ.
+// Some families say b d j without the nasal. Stress is sometimes on the third syllable from the end, "by no means as a rule": none is written.
+// Numbers: tens count by twenty (tutughu "score") and by ten (hangavulu). The remainder after a hundred or thousand follows without a joining word, as after the
+// tens. Zero is Pijin siro.
 name = Bughotu
 alias = bugotu mahaga
 script = Latn

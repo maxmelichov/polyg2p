@@ -1,8 +1,9 @@
 // Rikbaktsa (Juruena river, Mato Grosso, Brazil).
-// Letters: s = [ʃ], ts = [t͡ʃ], y = [ɨ], j = [j], r = [ɽ], z = [ɾ] made further to the front; k is [ɡ] before a voiced consonant and between two equal vowels, else [k]; tilde = nasal.
-// Hidden: a short vowel before r and z after k or at the start of a sentence ("falada automaticamente"); a vowel [ə] of some descriptions; stress, for which no rule was found.
-// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_ricbacta (alphabet with sounds), https://archive.org/details/rosettaproject_rkb_phon-1 (Boswood 1978). Numbers:
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Rikbaktsa.htm: "only the form of 1 and 2 are commonly used" (stuba, petok), and no source says what is read for more: digits are read in Portuguese (our choice, no source for the language says so).
+// Letters: s = [ʃ], ts = [t͡ʃ], y = [ɨ], j = [j], r = [ɽ], z = [ɾ] made further to the front; k is [ɡ] before a voiced consonant and between two equal vowels,
+// else [k]; tilde = nasal.
+// Hidden: a short vowel before r and z after k or at the start of a sentence ("falada automaticamente"); a vowel [ə] of some descriptions; stress, for which no
+// rule was found. Numbers: "only the form of 1 and 2 are commonly used" (stuba, petok), and no source says what is read for more: digits are read in Portuguese
+// (our choice).
 name = Rikbaktsa
 alias = rikbaktsá ricbacta erikbaktsa
 script = Latn

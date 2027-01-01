@@ -1,15 +1,11 @@
 // Khün (Tai Khün; Kengtung, Myanmar), the Tai Tham script.
-// Sources: R. W. Owen, "A Description and Linguistic Analysis of the Tai Khuen Writing System" (JSEALS 10.1, 2017): letters, classes, vowel signs, finals,
-// tone rules; Wikipedia "Tai Tham script" (all vowel spellings with their order in Unicode) and "Khün language" (tone contours after Owen 2012).
-// The tone follows from the class of the first consonant, the kind of syllable and the tone mark. The contours are those of Kengtung town, with five
-// tones (1 ˧˨˥, 2 ˧, 3 = 4 ˨, 5 ˧ˀ, 6 ˦˩). The old ia ɯa ua are eː ɤː oː (Owen). ᩕ makes k t p aspirated.
-// Text has no spaces between words and many texts put the subjoined final before the vowel sign, or ᩢ for the second tone mark: [pre] sorts each
-// syllable. A letter without any sign is the final of the syllable before it when that has a vowel and no final, else it has a; that is a guess in Pali words.
-// The glottal stop after a short open vowel is not written (Owen). ᪧ (say the word twice) is dropped.
-// Numbers: Phinnarat Akharawatthanakun in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, in the spelling of the Tai Tham
-// number list of the English Wiktionary (Northern Thai); no source for a word for
-// ten thousand was found, 10000 is read as ten thousands.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// The tone follows from the class of the first consonant, the kind of syllable and the tone mark. The contours are those of Kengtung town, with five tones (1
+// ˧˨˥, 2 ˧, 3 = 4 ˨, 5 ˧ˀ, 6 ˦˩). The old ia ɯa ua are eː ɤː oː. ᩕ makes k t p aspirated.
+// Text has no spaces between words and many texts put the subjoined final before the vowel sign, or ᩢ for the second tone mark: [pre] sorts each syllable. A
+// letter without any sign is the final of the syllable before it when that has a vowel and no final, else it has a; that is a guess in Pali words.
+// The glottal stop after a short open vowel is not written. ᪧ (say the word twice) is dropped.
+// Numbers: no source for a word for ten thousand was found, 10000 is read as ten thousands.
+// 0 is read in Burmese; this is our choice.
 name = Khün
 alias = khuen tai-khuen
 script = Lana
@@ -18,7 +14,7 @@ thousands = ,
 numbers = my
 
 [classes]
-// high, middle and low consonants (Owen, table 12)
+// high, middle and low consonants
 HC = ᨠ ᨡ ᨢ ᨧ ᨨ ᨭ ᨮ ᨲ ᨳ ᨸ ᨹ ᨺ ᩆ ᩇ ᩈ ᩉ ᩀ
 MC = ᨯ ᨷ ᩋ
 LC = ᨣ ᨤ ᨥ ᨦ ᨩ ᨪ ᨫ ᨬ ᨰ ᨱ ᨴ ᨵ ᨶ ᨻ ᨼ ᨽ ᨾ ᨿ ᩁ ᩃ ᩅ ᩊ ᩌ
@@ -165,7 +161,7 @@ RH = {VT} {F} R M
 Z > 0 / _({S}|{C})ᩡ
 ᩡ > 0 / [AIUWEXOQYDBG]({S}|{C})_
 ᩡ > A9
-// finals: subjoined letters; a letter without any sign where the place below is taken (ᩩ ᩪ ᩬ, ia ɯa ua, a medial; Owen 6.2), or as the last of two at the end
+// finals: subjoined letters; a letter without any sign where the place below is taken (ᩩ ᩪ ᩬ, ia ɯa ua, a medial), or as the last of two at the end
 ᩠[ᨠᨡᨢᨣᨤᨥ] > 1
 ᩠ᨦ > 2
 ᩠[ᨧᨨᨩᨪᨫᨭᨮᨯᨰᨲᨳᨴᨵᩆᩇᩈ] > 3

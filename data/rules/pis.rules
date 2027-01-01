@@ -1,9 +1,8 @@
-// Pijin (Solomon Islands), the common phonemic spelling (Wikipedia: Simons and Young, Jourdan).
-// Sources: Wikipedia "Pijin" (alphabet, table of sounds and their spelling, variation, transitive -em -im); Wikivoyage "Pijin
-// phrasebook" (vowels, numbers). The two diphthong letters ae ao and ng as in Bislama, its sister language (APiCS Online, "Bislama").
-// r is rolled, as in Scottish or Italian (Ministry for Pacific Peoples, New Zealand, Pijin language cards; the same page says that b d g are often
-// mb nd ng inside a word, which is not written here). j is tʃ (jam [tʃam]). Speakers of many home languages change sounds (b d g with a nasal before them, final b d g v as p t k f);
-// the written form is read. The sources give no rule for stress, so none is written.
+// Pijin (Solomon Islands), the common phonemic spelling (Simons and Young, Jourdan). The two diphthong letters ae ao and ng as in Bislama, its sister language
+// (APiCS Online, "Bislama").
+// r is rolled, as in Scottish or Italian (Ministry for Pacific Peoples, New Zealand, Pijin language cards; the same page says that b d g are often mb nd ng
+// inside a word, which is not written here). j is tʃ (jam [tʃam]). Speakers of many home languages change sounds (b d g with a nasal before them, final b d g v
+// as p t k f); the written form is read. The sources give no rule for stress, so none is written.
 name = Pijin
 alias = solomons-pidgin neo-solomonic
 script = Latn

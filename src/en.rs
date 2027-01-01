@@ -17,7 +17,7 @@ use crate::Out;
 
 const FUNC_TSV: &str = include_str!("../data/en_func.tsv");
 const MERGE_TSV: &str = include_str!("../data/en_merge.tsv");
-/// second element of a compound -> its reading there (tools/en_compound_tails.py, from CMUdict)
+/// second element of a compound -> its reading there
 const TAILS_TSV: &str = include_str!("../data/en_compound_tails.tsv");
 const HOMOGRAPH_TSV: &str = include_str!("../data/en_homograph.tsv");
 /// An input needs this many words before the heteronym model reads it (`to record`, `a record`); a single word (word lists, `--words`)
@@ -258,7 +258,7 @@ fn join_prefix(pre: &str, ph: &str, p: &str) -> String {
     head + &rest
 }
 
-/// From this length on a word outside the lexicon is read in parts (`long_parts`). Chosen on the development words of WikiPron.
+/// From this length on a word outside the lexicon is read in parts (`long_parts`).
 const LONG: usize = 16;
 
 /// Combining forms of learned words: places where a long word may be cut.
@@ -494,7 +494,7 @@ impl English {
     }
 
     fn lookup(&self, w: &str) -> Option<&str> {
-        // corrections of the packed lexicon (also in tools/en_fix.tsv, for the next build)
+        // corrections of the packed lexicon
         match w {
             "acc" => return Some("ˌeɪsˌiːsˈiː"),
             "ufc" => return Some("jˌuːˌɛfsˈiː"),
@@ -751,10 +751,8 @@ impl English {
                 // same way: breathed, bathed (th + e is ð), served, traced
                 let e_spelling = (stem.ends_with("th") || stem.ends_with('v') || stem.ends_with('c')) && cands[0].len() == stem.len() + 1;
                 if found.len() > 1 && found.iter().any(|f| f != first) && !(e_spelling && lex.contains(&cands[0])) {
-                    // more than one stem is a word (called: call, calle; butted: butt, butte; hoped: hop, hope):
-                    // the reading nearest to the letter-to-sound model's reading of the whole word, the
-                    // earlier candidate on a tie. Held out of the lexicon, CMUdict inflections of 289 common
-                    // stems: 1,050 -> 1,088 of 1,107 right
+                    // more than one stem is a word (called: call, calle; butted: butt, butte; hoped: hop, hope): the reading nearest to the letter-to-sound model's reading of the
+                    // whole word, the earlier candidate on a tie.
                     if let Some(m) = &self.model {
                         let pred = m.predict(lw);
                         let best = found.iter().enumerate().min_by_key(|&(i, f)| (edit(f, &pred), i)).map(|(i, _)| i).unwrap_or(0);

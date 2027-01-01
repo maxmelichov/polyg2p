@@ -1,9 +1,9 @@
 // North Frisian of the island Sylt (Söl'ring).
-// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values written from general knowledge, no source opened; checked against the dev part of wikt_frr (rows of this dialect).
-// aa is [oː], ia ua are [ɛɐ̯ ɔɐ̯], long before r; final -i is [ə]; v d g s are voiceless at the end; p t k are lax between
-// vowels ([b d ɡ]); đ (older [ð]) is [l].
-// Numbers: the Wiktionary entries marked Sylt: fif, soks, soowen, elev, twelev, trötain … niigentain, twuntig …
-// neegentig, hönert, düüsend, and jenentwuntig 21 for the compounds. nul and miljoon are those of frr.rules.
+// Built on frr.rules (Föhr and Amrum); this file holds what differs. Letter values written from general knowledge, no source opened.
+// aa is [oː], ia ua are [ɛɐ̯ ɔɐ̯], long before r; final -i is [ə]; v d g s are voiceless at the end; p t k are lax between vowels ([b d ɡ]); đ (older [ð]) is
+// [l].
+// Numbers: fif, soks, soowen, elev, twelev, trötain … niigentain, twuntig … neegentig, hönert, düüsend, and jenentwuntig 21 for the compounds. nul and miljoon
+// are those of frr.rules.
 name = North Frisian (Sylt)
 alias = solring soelring sylt
 script = Latn
@@ -90,7 +90,7 @@ di dit en fan ön üp me es as tö jü
 & = en
 
 [units]
-// words: Wiktionary, the translation of millimetre (North Frisian milimeeter); the other metric words after it
+// words: the other metric words after it
 km = kilomeeter
 m = meeter
 cm = sentimeeter

@@ -1,6 +1,5 @@
 // Buginese (and Makassarese) in the Lontara script. The rules turn it into the Latin spelling, which bug reads, with its numbers and its stress.
 // The script does not write a consonant at the end of a syllable, a long consonant or the glottal stop (ᨅᨔ basa); they are lost here.
-// Sources: Wikipedia "Lontara script"; the character names of the Unicode block Buginese.
 name = Buginese (Lontara)
 alias = bug-lontara
 script = Bugi

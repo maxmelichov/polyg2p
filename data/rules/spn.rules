@@ -1,11 +1,8 @@
 // Sanapaná (Paraguayan Chaco), in the spelling of its schools.
-// Sources: Wikipedia "Sanapaná language" (sounds with their letters, after J. van Gysel 2017, "Temporal Predicative Particles in Sanapaná"; n before a
-// velar after A. Silva Gomes 2013); the alphabet a e g h hl k l m n ng o p s t v y ’ : UNICEF and MEC Paraguay, "Pueblo Sanapaná" (2022).
 // hl is ɬ, ng ŋ, ’ ʔ, v (u before a vowel) w, y (i before a vowel) j. A doubled letter is long, vowel or consonant. n before k is ŋ.
-// g outside ng is in the alphabet of the schools (Saga), but van Gysel has neither the letter nor a sound for it: no rule, it is left out.
+// no rule, it is left out.
 // No source for the stress: none is written.
-// Numbers: J. Stucky in E. Chan, "Numeral Systems of the World's Languages": 1 to 3 are native and Spanish words are normally used above (a native count made up later
-// is in the list, not read here).
+// Numbers: 1 to 3 are native and Spanish words are normally used above (a native count made up later is in the list, not read here).
 name = Sanapaná
 alias = sanapana nenlhet
 script = Latn

@@ -1,13 +1,9 @@
 // Wounaan, Waunana (Wounmeu; Chocó, Colombia, and Darién, Panama) in its two spellings. Common: j = [h], h = [ʔ], k, rr = [r], r = [ɾ], ch, doubled vowels long,
-// a tilde = nasal vowel, ë = [ɪ], ö = [ʊ], ä = [ɤ]. Aspirated stops: ph th kh of the texts, p' t' k' of the book of 1995. ʉ of the texts, ʌ of the book = [ɯ];
-// ʉ̈ (ʌ̈) is a slightly lower [ɯ], one sound with it for many speakers: [ɯ]. b d g are voiceless at the end of a word, ch is [ʃ] there.
+// a tilde = nasal vowel, ë = [ɪ], ö = [ʊ], ä = [ɤ]. Aspirated stops: ph th kh of the texts, p' t' k' of the book of 1995. ʉ of the texts, ʌ of the book = [ɯ]; ʉ̈
+// (ʌ̈) is a slightly lower [ɯ], one sound with it for many speakers: [ɯ]. b d g are voiceless at the end of a word, ch is [ʃ] there.
 // Stress on the last syllable when it is closed or long, else on the last but one.
-// Sources: R. Binder, P. L. Harms and C. Peña Ismare, "Vocabulario ilustrado wounmeu - español - epena pedee" II (1995; in Spanish: "El alfabeto de wounmeu", letter by
-// letter); Murillo Miranda and Marín Esquivel, "Notas sobre la fonología del waunana de Panamá" (Lengua y Literatura 8-1, 2022: sounds, stress);
-// es.wikipedia "Idioma wounaan" (sounds).
 // ʉ for ʌ is read from the place of the letters (the pronoun pʌ, pʉ; the foot bʌ̈, bʉ̈).
-// Numbers: 1 to 5 native, from 6 on Spanish, as most speakers count (the older sums of hands, feet and bodies go to 100): R. Binder in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
-// "Waunana" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Waunana.htm), its phonetic letters put into this spelling.
+// Numbers: 1 to 5 native, from 6 on Spanish.
 name = Wounaan
 alias = waunana wounmeu woun-meu noanama noa-co noa-pa
 script = Latn

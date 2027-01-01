@@ -1,14 +1,12 @@
 //! Albanian grapheme-to-phoneme: Latin script to IPA. Rules only, no lexicon.
 //!
-//! The orthography is phonemic: digraphs `dh gj ll nj rr sh th xh zh`, `q` and `gj` palatal, `ë` schwa,
-//! `ç` `tʃ`, `c` `ts`, `x` `dz`. Notation follows espeak-ng's `sq` voice: `ð`, `θ`, and the palatals
-//! `q` `tɕ`, `gj` `dʑ` (the Wiktionary data has `c ɟ`), `ɛ` for e, `ɔ` for o, dark `ɫ` for `ll`,
-//! `ɾ` for r and `r` for `rr` (espeak writes `r` for both; the flap is kept apart here), `ʌ` for a stressed ë and `ə` otherwise.
+//! The orthography is phonemic: digraphs `dh gj ll nj rr sh th xh zh`, `q` and `gj` palatal, `ë` schwa, `ç` `tʃ`, `c` `ts`, `x` `dz`. Notation follows espeak-ng's
+//! `sq` voice: `ð`, `θ`, and the palatals `q` `tɕ`, `gj` `dʑ`, `ɛ` for e, `ɔ` for o, dark `ɫ` for `ll`, `ɾ` for r and `r` for `rr` (espeak writes `r` for both;
+//! the flap is kept apart here), `ʌ` for a stressed ë and `ə` otherwise.
 //!
-//! Stress stays on the last syllable of the stem (general knowledge, checked against Wiktionary's stress marks): a final
-//! closed syllable is stressed, a final vowel and the inflectional endings are not, a syllable in ë never is unless the
-//! word has no other vowel. Three short lists hold the words that depart from this. `ˌ` stands on every odd syllable at
-//! least two before the stressed one.
+//! Stress stays on the last syllable of the stem (general knowledge): a final closed syllable is stressed, a final vowel and the inflectional endings are not, a
+//! syllable in ë never is unless the word has no other vowel. Three short lists hold the words that depart from this. `ˌ` stands on every odd syllable at least
+//! two before the stressed one.
 //!
 //! Not modelled: other lexical exceptions, the allophones of `e` (ɛ/e), `a` (a/ɑ), vowel length.
 

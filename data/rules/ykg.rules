@@ -1,9 +1,7 @@
-// Northern (Tundra) Yukaghir, Cyrillic spelling of G. N. Kurilov: ҕ [ʁ], ҥ [ŋ], ԝ [w], х [q], ч [c], дь льль нь palatal, long vowels
-// doubled, иэ уө уо the diphthongs. Unlike in Kolyma Yukaghir (yux) the short vowels of later syllables are spelled as they sound.
+// ҕ [ʁ], ҥ [ŋ], ԝ [w], х [q], ч [c], дь льль нь palatal, long vowels doubled, иэ уө уо the diphthongs. Unlike in Kolyma Yukaghir (yux) the short vowels of later
+// syllables are spelled as they sound.
 // В is [w], but [v] in Russian words (told by their letters е ё ж з ф ц ш щ ъ ы ю я). St Petersburg books: ӷ ӈ for ҕ ҥ.
-// Stress: the last heavy syllable (long vowel, diphthong or closed), else the last one; it does not tell words apart, and C. Odé doubts it is lexical.
-// Sources: Russian Wikipedia "Северноюкагирский язык" (phonemes with letters, stress after Nikolaeva and Helimski 1997), "Юкагирская
-// письменность"; Chan, Numeral Systems, "Northern Yukaghir" (number words, spelled here with the letters above; кингуниль as in the text of the UDHR).
+// Stress: the last heavy syllable (long vowel, diphthong or closed), else the last one; it does not tell words apart.
 name = Tundra Yukaghir
 alias = ykg-tundra wadul
 script = Cyrl

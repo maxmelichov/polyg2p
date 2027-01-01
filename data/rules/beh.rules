@@ -1,10 +1,11 @@
-// Biali (Byali; Benin, Burkina Faso).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Biali", kept by the Rosetta Project, https://archive.org/details/rosettaproject_beh_ortho-1: every letter with its sound. The letters stand for phonemes: k is k x ɡ ɣ, n also ɲ ŋ, s also z, l also d, i e u o also ɪ ɛ ʊ ɔ; the page does not say where, so k n s l i e u o are read. The tilde marks nasal vowels.
-// https://njas.fi/njas/article/download/238/226 (C. Sambiéni, La reconstruction interne du byali, 2008), read 2026-12-24: the ending -kə is ɡ after i e and n, ɣ after u o a, k after ə. Vowels beside m n may be nasal, not shown. The alphabet of Benin (https://fr.wikipedia.org/wiki/Biali_(langue), after LaPere and Gnarigo 2012) has c and no j v z; it marks high tone only, where a word could be mistaken.
+// Biali (Byali; Benin, Burkina Faso). The letters stand for phonemes: k is k x ɡ ɣ, n also ɲ ŋ, s also z, l also d, i e u o also ɪ ɛ ʊ ɔ; the page does not say
+// where, so k n s l i e u o are read. The ending -kə is ɡ after i e and n, ɣ after u o a, k after ə. Vowels beside m n may be nasal, not shown. The alphabet of
+// Benin; it marks high tone only, where a word could be mistaken.
 // Tone: ´ high, ¯ middle, ` low.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Biali.htm (B. Reineke), in IPA there, spelled here with k for ɡ ɣ; its c is read t͡ʃ: 1 to 30, the tens, 100, 200, 1000, 2000. The others are built with də̄: our guess.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
-// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others are read in French.
+// Numbers: its c is read t͡ʃ: 1 to 30, the tens, 100, 200, 1000, 2000. The others are built with də̄: our guess.
+// No word for zero was found. 0 is read in French; this is our choice.
+// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others
+// are read in French.
 name = Biali
 alias = byali berba bjali
 script = Latn

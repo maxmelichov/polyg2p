@@ -10,7 +10,7 @@ use std::sync::OnceLock;
 /// ending, reading, vowels before the ending that carry the main stress (empty: the ending carries it)
 const STEMS_TSV: &str = include_str!("../data/en_medicine_stems.tsv");
 
-/// name, reading: names whose maker prints the pronunciation on the US label (see NOTICE)
+/// name, reading: names whose maker prints the pronunciation on the US label
 const NAMES_TSV: &str = include_str!("../data/en_medicine_names.tsv");
 
 const VOWELS: &str = "aeiouæɑɔəɛɪʊʌɚᵻɐɜ";

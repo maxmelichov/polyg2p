@@ -1,20 +1,16 @@
 // Lombard: Milanese in the classical Milanese spelling (Cherubini, Porta; Circolo Filologico Milanese).
-// Sources: Lombard Wikipedia "Ortografia milanesa" (table of letters with IPA); Italian Wikipedia "Ortografia milanese classica" (after D. Isella's edition of
-// Porta); German Wikipedia "Lombardische Sprache" (vowel length). Checked against the dev part of wikt_lmo.
 // After them: a stressed a e i o u before one consonant and a vowel is long (sira), before a doubled one short; m before a consonant makes the vowel nasal as n
-// does (gamba); z is a voiced s, but voiceless at the start and in -zion, zz a voiceless one; v beside o is silent (lavorà); sc at the end is ʃ, s'c st͡ʃ. A z at the start is s in the first source, z in the
-// second: s here. ô is short.
-// o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced
-// consonants lose their voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
+// does (gamba); z is a voiced s, but voiceless at the start and in -zion, zz a voiceless one; v beside o is silent (lavorà); sc at the end is ʃ, s'c st͡ʃ. A z at
+// the start is s in the first source, z in the second: s here. ô is short.
+// o is u, ò ɔ, oeu œu eu ø, u y; a stressed vowel before one written final consonant is long, before a doubled one short; final voiced consonants lose their
+// voice (gh k, gg t͡ʃ, v f); a vowel + final n is a long nasal vowel, nn is a sounded n. s between vowels z.
 // Stress: last syllable of a word in a consonant, penult of a word in a vowel, else the accent.
 // Lombard has no standard; eastern (Bergamo, Brescia) and Ticinese readings and the unified New Lombard spelling are not modelled.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lombard" (A. Tettamanzi, Milanese);
-// milion, miliard by the pattern of the smaller numbers.
+// Numbers: milion, miliard by the pattern of the smaller numbers.
 name = Lombard
 alias = lmo-it milanese
 status = indicative
 script = Latn
-gold = wikt_lmo
 decimal = virgola
 minus = men
 
@@ -322,7 +318,7 @@ el la i on ona un una del de di a al ai in cont con per che se me te ghe ne l' d
 $ = dollar
 
 [units]
-// words: Wiktionary, the translation of kilometre; the other metric words after it
+// words: the other metric words after it
 km = chilòmeter
 m = meter
 cm = centìmeter

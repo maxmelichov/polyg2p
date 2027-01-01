@@ -1,9 +1,7 @@
 // Ifè (Ana; Togo, Benin), spelling of the Comité Provisoire de Langue Ifɛ̀ and SIL Togo.
-// Sources: Peace Corps Togo, "Ife O.P.L. Workbook" (2010): "Ife alphabet" with the sound of every letter (dz as j in "jogging", ts as ts or ch by
-// region, ny, gb, nasal vowels with a tilde, acute and grave tone), "Numbers"; French Wikipedia "Ifè (langue)" (alphabet) and "Alphabet des langues
-// nationales (Bénin)" (ɖ, r, kp); Wikipedia "Ifè language" (three tones).
 // ts is read t͡ʃ, the partner of dz d͡ʒ. The mid tone is not marked: a vowel without a mark is ˧ in a word that has marks, else it gets no sign.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ife.htm: 1 to 30, the tens to 100, 200, 1000 and 2000 (the list of J. Rowe); 41 to 47, 61 to 67 and 81 to 87 are put together like 21 to 27 and 50, 70, 90. Everything else, zero too, is read in French (our choice, no source for the language says so).
+// Numbers: 1 to 30, the tens to 100, 200, 1000 and 2000; 41 to 47, 61 to 67 and 81 to 87 are put together like 21 to 27 and 50, 70, 90. Everything else, zero
+// too, is read in French (our choice).
 name = Ifè
 alias = ifɛ ifɛ̀ ana-ife ede-ife
 script = Latn

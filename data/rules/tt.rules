@@ -1,14 +1,7 @@
-// Tatar (literary, Central dialect), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Tatar_language (Berta 1998, Harrison & Kaun 2003 cited there),
-// en.wikipedia.org/wiki/Tatar_alphabets
-// (the reading rules for га/ка, е ю я, гъ къ, the hamza; IPA of the letters).
-// The spelling does not show: q ʁ against k ɡ (by the vowels; г к with a back vowel letter before a soft syllable are
-// uvular with a front vowel: гамәл ʁæmæl), the front or back reading of е ю я, w against v (в is w in native and
-// Arabic words, v in Russian ones: guessed from the letters around it), rounding of ы е after о ө, stress.
-// No reliable gold: Wiktionary has about 80 Cyrillic words.
-// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy), the Wiktionary
-// translations of the English number words and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Tatar".
+// Tatar (literary, Central dialect), Cyrillic.
+// The spelling does not show: q ʁ against k ɡ (by the vowels; г к with a back vowel letter before a soft syllable are uvular with a front vowel: гамәл ʁæmæl),
+// the front or back reading of е ю я, w against v (в is w in native and Arabic words, v in Russian ones: guessed from the letters around it), rounding of ы е
+// after о ө, stress.
 name = Tatar
 alias = tat tt-ru
 script = Cyrl
@@ -39,8 +32,8 @@ KK = б г д з к п с т ф
 SF = ы га ка да та лы лык чы чылык лар дар тар лары тары ның ны е гә кә дә тә ле лек че ләр ләре нең не
 
 [pre]
-// A Russian loan keeps its Russian vowels (en.wikipedia.org/wiki/Tatar_language, after Berta 1998: [ɨ ɛ ɔ ä] "in Russian loans"). It is known by ц щ ё,
-// a cluster at the start, -ль -ика -изм -ция -ист at the end, or by о beside vowels that harmony rules out. Q marks it.
+// A Russian loan keeps its Russian vowels ([ɨ ɛ ɔ ä] "in Russian loans"). It is known by ц щ ё, a cluster at the start, -ль -ика -изм -ция -ист at the end, or by
+// о beside vowels that harmony rules out. Q marks it.
 0 > Q / #{*}*[цщё]{*}*_# | #{KK}[рл]{NN}*_# | #[сш][тпкл]{NN}*_# | #{NN}*(ль|ика|изм|ция|ист)_# | #в[оер]{*}*_#
 0 > Q / #{NN}*[аеиу]{NC}*{NP}о{*}*_# | #{NP}*о{NC}+[еи]{*}*_# | #ко{NC}+[еи]{*}*_#
 Q > 0 / Q_

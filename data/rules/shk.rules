@@ -1,12 +1,9 @@
 // Shilluk (Dhøg Cøllø; South Sudan) in the SIL spelling: th dh nh = dental [t̪ d̪ n̪], ny = [ɲ], ng = [ŋ], c = [t͡ʃ], j = [d͡ʒ], y = [j].
 // Vowels: five pairs, retracted ɪ ɛ a ɔ ʊ and advanced i e ʌ o u. The plain letters i e a ø o are read as the retracted ones, ï ë ä ö u as the advanced.
-// Sources: French Wikipedia "Shilluk (langue)" (letters of the SIL alphabet, ø = ɔ, consonants after Gilley 1992); Remijsen, Ayoker and Mills,
-// "Shilluk", JIPA 41, 2011 (vowel pairs, final stops voiceless before a pause, no longer consonant for a doubled one); L. Gilley's number words
-// (Numeralbank copy of E. Chan, "Numeral Systems of the World's Languages"; no word for a million there: read as a thousand thousands).
-// No opened page states which letter of a pair is which: it follows from words given in sounds there and in letters in the Shilluk text of the
-// Declaration of Human Rights (ji = [ɟɪ] people, ákyel = [akjɛl] one, wïj- = [wij-] head, wun = [wun] you, the prefix ó- = [ʊ]).
+// No opened page states which letter of a pair is which: it follows from words given in sounds there and in letters in the Shilluk text of the Declaration of
+// Human Rights (ji = [ɟɪ] people, ákyel = [akjɛl] one, wïj- = [wij-] head, wun = [wun] you, the prefix ó- = [ʊ]).
 // Stops at the end of a word are written b d dh j g or p t th c k and are voiceless. The few tones that are written (á à) are left out.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Shilluk
 alias = collo dhok-collo shk-ss
 script = Latn

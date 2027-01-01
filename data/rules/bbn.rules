@@ -1,14 +1,12 @@
 // Uneapa (Bali, Bali-Vitu), West New Britain, Papua New Guinea.
-// Source: Wikipedia "Uneapa language" (letters, sounds, stress on the penult): v is β, h ɣ, ng ŋ, z z; b d g have a nasal before them inside a
-// word (gobu ɡombu). t before i may be t͡s, v before a o u may be w: free variants, not written.
+// Letters and sounds: gobu ɡombu, h ɣ, ng ŋ. t before i may be t͡s, v before a o u may be w: free variants, not written.
 // No source for number words was found, so there are none.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Uneapa
 alias = bali-vitu unea bbn-pg
 script = Latn
 thousands = ,
 numbers = tpi
-gold = bbn_latn_broad
 status = indicative
 apostrophe = ʼ
 

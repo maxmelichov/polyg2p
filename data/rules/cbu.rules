@@ -1,12 +1,9 @@
-// Candoshi-Shapra (Kandozi-Chapra, Loreto, Peru): the alphabet of 2009 (R.D. 2553-2009-ED: mb nd ng nts nx nll) and the older one of J. Tuggy and
-// the Bible (b d g for the prenasalised stops, v for w, ll for nll).
-// Sources: Wikipedia "Candoshi-Shapra language" (sounds); Cross-linguistic Phonological Frequencies (XPF), "Candoshi-Shapra" (letter table after
-// Tuggy 1966 and SAPhon); the resolution (list of letters).
+// Candoshi-Shapra (Kandozi-Chapra, Loreto, Peru): the alphabet of 2009 (R.D. 2553-2009-ED: mb nd ng nts nx nll) and the older one of the Bible (b d
+// g for the prenasalised stops, v for w, ll for nll).
 // x is the retroflex affricate ʈ͡ʂ, z the retroflex fricative ʂ. The prenasalised sounds are voiced, as is usual between vowels: m b, n d, ŋ ɡ.
 // Double vowels are long. The accent falls on the first or second syllable, nothing in the spelling decides which: read where it is written.
 // The letter j of the 2009 list has no value in the sources; it is read h, as in Spanish names.
-// Numbers: J. Tuggy in Chan's "Numeral Systems of the World's Languages", 1 to 20 on hands and feet, with his accents; above twenty they are rare, and
-// the Spanish words stand there (borrowed: no source says so).
+// Numbers: above twenty they are rare, and the Spanish words stand there (borrowed:).
 name = Candoshi-Shapra
 alias = candoshi kandozi kandozi-chapra murato shapra chapra
 script = Latn

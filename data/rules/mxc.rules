@@ -1,8 +1,6 @@
 // Manyika (Cimanyika; Mozambique, Zimbabwe), the harmonised spelling of Mozambique and the Shona spelling of Zimbabwe (ch for c).
-// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.10 (letters, digraphs);
-// Wikipedia "Manyika dialect" (wa- for va-, which is written).
-// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as
-// for Shona. Not in the spelling: tone. The stress mark on the penult follows Shona and Ndau; the chapter does not speak of it. The norm leaves tone out on purpose.
+// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as for Shona. Not in the
+// spelling: tone. The stress mark on the penult follows Shona and Ndau; the chapter does not speak of it. The norm leaves tone out on purpose.
 // Numbers: the number words of written Shona, of which this is a dialect (shanu 5 and pfumbamwe 9 are in the chapter too).
 name = Manyika
 alias = mxc-zw mxc-mz cimanyika chimanyika

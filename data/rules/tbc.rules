@@ -1,6 +1,4 @@
 // Takia (Karkar and Bagabag, Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: M. Ross, "Takia" (Comparative Austronesian Dictionary, 1995; Rosetta Project, archive.org: the phonemes, in the letters of the language, y or older j); Wikipedia "Takia language" (allophones);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Takia" (B. Waters, 1996: number words in the spelling).
 // a is æ before a consonant with i after it; ae is æː at the start of a word and inside it. Stress is not described in the sources opened.
 name = Takia
 alias = takia

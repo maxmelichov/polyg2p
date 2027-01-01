@@ -1,16 +1,13 @@
 // Ossetian, Iron (literary standard as spoken in North Ossetia), Cyrillic orthography.
-// Sources: Wikipedia "Ossetian language" (after Abaev, Akhvlediani); numbers: the decimal set of the table in Wikipedia "Ossetian language" and Russian Wikipedia
-// "Осетинский язык"; zero: Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 // с з are the postalveolar ʃ ʒ of the north (s z in the south), ц дз the affricates of the norm (often s z in the north).
 // ъ marks the ejectives (къ kʼ), but хъ гъ are q ʁ; у is w next to a vowel and the labialisation after a back consonant.
 // ӕ is accepted as the Cyrillic (U+04D5) and the Latin letter (U+00E6).
-// Not shown by the spelling: stress. By rule it falls on the first syllable with a strong vowel (а е и о у) among the first two,
-// else on the second. A proper name has it on the second syllable whatever the vowels (Таказов 2012, in ru.wikipedia.org "Осетинский язык"): a word
-// with a capital inside the sentence is taken as one; at the start of a sentence, and for loans, the rule for other words holds.
+// Not shown by the spelling: stress. By rule it falls on the first syllable with a strong vowel (а е и о у) among the first two, else on the second. A proper
+// name has it on the second syllable whatever the vowels (Таказов 2012): a word with a capital inside the sentence is taken as one; at the start of a sentence,
+// and for loans, the rule for other words holds.
 name = Ossetian
 alias = oss os-ru ossetic iron
 script = Cyrl
-gold = oss_cyrl_broad
 status = indicative
 decimal = къӕдзыг
 minus = минус
@@ -173,7 +170,7 @@ $ = доллар
 
 [units]
 млн = милуаны
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+// words: the Russian loans
 km = километр
 км = километр
 m = метр

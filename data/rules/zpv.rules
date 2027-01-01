@@ -1,13 +1,10 @@
-// Chichicapan Zapotec (San Baltazar Chichicápam; Oaxaca, Mexico) in its practical spelling. x = [ʃ], ll = [ʒ], ch = [t͡ʃ], dx = [d͡ʒ], chy = [tʲ], ts dz, r = the tap (chy ts are one sound of the
-// language, r dz another), c qu = [k], cw = [kʷ], gw = [ɡʷ]; strong and long: mm nn ld nny = [mː nː lː ɲː]; ' = [ʔ].
+// Chichicapan Zapotec (San Baltazar Chichicápam; Oaxaca, Mexico) in its practical spelling. x = [ʃ], ll = [ʒ], ch = [t͡ʃ], dx = [d͡ʒ], chy = [tʲ], ts dz, r = the
+// tap (chy ts are one sound of the language, r dz another), c qu = [k], cw = [kʷ], gw = [ɡʷ]; strong and long: mm nn ld nny = [mː nː lː ɲː]; ' = [ʔ].
 // yi after a consonant and wi after b p m are the vowel [ɨ]; it is also written plain i, and then it is read [i] here.
 // aa = a long, weak vowel; ah = a short, strong one: the h is no sound and is not shown. j and h alone are Spanish, [h] and nothing.
 // Hidden by the spelling: the six tones (low, high, two rising, two falling), and [ɨ] where it is written i.
-// Source: J. Benton, "Clause and sentence-level word order and discourse strategy in Chichicapan Zapotec oral narrative discourse" (SIL Mexico Workpapers 9, 1987, page 72: every
-// phoneme with its letters; https://archive.org/details/rosettaproject_zpv_phon-1).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=zpvNT), put together by the same pattern. From 60 to 99 it uses the Spanish words, as here. The rest of a ten has bi-
-// before it. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 21:11, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. From 60 to 99 it uses the Spanish words, as here. The rest of a ten has bi- before it. Zero is Spanish.
 name = Chichicapan Zapotec
 alias = zapoteco-chichicapan zpv-mx
 script = Latn

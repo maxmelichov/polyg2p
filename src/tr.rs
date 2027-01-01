@@ -286,7 +286,7 @@ fn stress_index(lw: &str, stem: &str, nv: usize, root: Option<(&Root, usize)>, c
 #[rustfmt::skip]
 const NOUNS_IR: &[&str] = &[
     "onur", "gurur", "huzur", "kusur", "çamur", "hamur", "yağmur", "memur", "sınır", "satır", "mühür", "kömür", "demir", "esir", "vezir", "zincir", "nasır", "katır", "hatır", "çadır", "bakır", "müdür", "tamir", "tabur", "hazır", "şair", "misafir", "tesir", "hayır", "sığır", "ağır",
-    "kafir", "nadir", "özür", "kültür", "hatır", "sabır", "mısır", "bavur", "fakir", "omur", "nur", "uğur", "cevahir", "indir", "yatır", "bildir", "kaldır", "yıldır", "çevir", "bitir",
+    "kafir", "nadir", "özür", "kültür", "sabır", "mısır", "bavur", "fakir", "omur", "nur", "uğur", "cevahir", "indir", "yatır", "bildir", "kaldır", "yıldır", "çevir", "bitir",
 ];
 
 /// Verb stems with the aorist -ar.
@@ -762,8 +762,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
 mod tests {
     use super::{cardinal, word};
 
-    /// Lowered /y/ is near-close [ʏ] (Wikipedia, "Turkish phonology", Vowels: /i y u e ø/
-    /// lower to [ɪ ʏ ʊ ɛ œ]); it must not be written with the mid vowel `ø`.
+    /// Lowered /y/ is near-close [ʏ] (/i y u e ø/ lower to [ɪ ʏ ʊ ɛ œ]); it must not be written with the mid vowel `ø`.
     #[test]
     fn lax_u_umlaut() {
         for (w, p) in [

@@ -1,13 +1,11 @@
-// San Mateo del Mar Huave (Ombeayiüts; Oaxaca, Mexico) in the spelling of the dictionary: c qu = [k], g = [ɡ], x = [ʃ], ts, ch, j = [h], ü = [ɨ], doubled vowels long,
-// mb nd ng nts ngw one consonant each, cu before a vowel = [kʷ].
-// Palatal consonants are written with i after gu qu and with e after the others, before a vowel: quiaj [kʲ], teay [tʲ], ndeoj [nd ʲ]. el after a vowel is a retroflex [ɭ] (neol).
+// San Mateo del Mar Huave (Ombeayiüts; Oaxaca, Mexico) in the spelling of the dictionary: c qu = [k], g = [ɡ], x = [ʃ], ts, ch, j = [h], ü = [ɨ], doubled vowels
+// long, mb nd ng nts ngw one consonant each, cu before a vowel = [kʷ].
+// Palatal consonants are written with i after gu qu and with e after the others, before a vowel: quiaj [kʲ], teay [tʲ], ndeoj [nd ʲ]. el after a vowel is a
+// retroflex [ɭ] (neol).
 // w = [β] before e and i, [ɥ] after i. r is a trill at both ends of a word and written rr between vowels, else a tap.
 // Stress on the last syllable; the pronouns xique ique icora icona xicona icootsa have it on the last but one.
 // The spelling hides: tone, high or low, which tells only three pairs of words apart and is not shown.
-// Sources: G. and E. Stairs, "Diccionario huave de San Mateo del Mar" (1981; in Spanish: every letter, palatal consonants, w, r, tone, long vowels); es.wikipedia "Idioma
-// huave" (sounds of San Mateo, ü = [ɨ], stress and its exceptions).
-// Numbers by twenties, 1 to 100 and 200: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huave of San Mateo del Mar" (Stairs,
-// in IPA by Y. Kim), here in this spelling; all others in Spanish. Zero is Spanish.
+// Numbers by twenties, 1 to 100 and 200: all others in Spanish. Zero is Spanish.
 name = San Mateo del Mar Huave
 alias = huave ombeayiuts huv-mx
 script = Latn

@@ -1,10 +1,7 @@
 // Tulu in the Kannada script.
-// Sources: Wikipedia "Tulu language" (sounds, spelling of ɯ and ɛ), "Kannada script" (letter values); J. Brigel, "A Grammar of the Tulu
-// Language" (1872: letters, numbers up to a lakh); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; R. N. D'Souza:
-// numbers in today's pronunciation, whose forms are used here).
-// A virama at the end of a word is the vowel ɯ, also before a zero-width non-joiner; before another consonant, and before a zero-width
-// joiner, it is no vowel; before ಂಡ it is ɯ (ಮಲ್ತ್ಂಡ್). e at the end of a word is ɛ (malpuve "I make"); the third person malpuve "he makes" is spelled the same and is
-// wrongly read with ɛ. ḷ is kept apart from l, as in the southern dialect. The letters of aspirates are read with aspiration.
+// A virama at the end of a word is the vowel ɯ, also before a zero-width non-joiner; before another consonant, and before a zero-width joiner, it is no vowel;
+// before ಂಡ it is ɯ (ಮಲ್ತ್ಂಡ್). e at the end of a word is ɛ (malpuve "I make"); the third person malpuve "he makes" is spelled the same and is wrongly read with
+// ɛ. ḷ is kept apart from l, as in the southern dialect. The letters of aspirates are read with aspiration.
 // No stress is written: no source describes it.
 name = Tulu
 alias = tulu tcy-knda tcy-in

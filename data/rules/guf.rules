@@ -1,8 +1,6 @@
-// Gupapuyŋu (Milingimbi and north-east Arnhem Land, Australia), the Yolŋu spelling.
-// Sources: Wikipedia "Dhuwal language" and "Yolŋu languages" (tables letter = IPA; Gupapuyŋu is counted there as a variety of Dhuwal); N. Thieberger, "Paper and talk" (Canberra 1995), page 109: chart of the
-// Gupapuyŋu letters by place. e o ä are the long iː uː aː, in the first syllable only. A line below marks the retroflex ḏ ṯ ṉ ḻ; dh th nh are dental, dj tj ny palatal,
-// ' the glottal stop, rr a tap or trill, r an approximant. No source states a rule for the stress.
-// Numbers: 1 to 3 have words (J. Rudder in E. Chan, "Numeral Systems of the World's Languages"); 4 and 5 are names of heaps of turtle eggs. The other digits are read in English.
+// Gupapuyŋu (Milingimbi and north-east Arnhem Land, Australia), the Yolŋu spelling. e o ä are the long iː uː aː, in the first syllable only. A line below marks
+// the retroflex ḏ ṯ ṉ ḻ; dh th nh are dental, dj tj ny palatal, ' the glottal stop, rr a tap or trill, r an approximant. No source states a rule for the stress.
+// Numbers: 1 to 3 have words; 4 and 5 are names of heaps of turtle eggs. The other digits are read in English.
 name = Gupapuyŋu
 alias = gupapuyngu
 script = Latn

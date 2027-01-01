@@ -1,15 +1,10 @@
-// Arpitan (Francoprovençal) in the phonetic spellings of Savoy (Graphie de Conflans) and of the Aosta Valley (BREL). The etymological ORB
-// spelling stands for all dialects and has no single pronunciation; its words are read letter by letter here, which is only a makeshift.
-// Sources: French Wikipedia "Francoprovençal" (table of the Graphie de Conflans with IPA); Wikipedia "Franco-Provençal" (sounds, spellings
-// compared, stress); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Francoprovençal" (J.-B. Martin, Lyon), for the
-// numbers.
-// sh zh are θ ð, as in the parts of Savoy and Bresse whose words are written so; ts dz tch dj are affricates; y j, ly ʎ, ny gn ɲ; eû ø, eù eu œ,
-// ô o, o and ò ɔ, â ɑ, e ə. The line under a vowel (o̱) marks the stress; else a final -e -a -o -ou without accent gives the penult, any
-// other ending the last syllable.
+// Arpitan (Francoprovençal) in the phonetic spellings of Savoy (Graphie de Conflans) and of the Aosta Valley (BREL). The etymological ORB spelling stands for all
+// dialects and has no single pronunciation; its words are read letter by letter here, which is only a makeshift.
+// sh zh are θ ð, as in the parts of Savoy and Bresse whose words are written so; ts dz tch dj are affricates; y j, ly ʎ, ny gn ɲ; eû ø, eù eu œ, ô o, o and ò ɔ,
+// â ɑ, e ə. The line under a vowel (o̱) marks the stress; else a final -e -a -o -ou without accent gives the penult, any other ending the last syllable.
 name = Arpitan
 alias = frp-fr frp-it frp-ch francoprovencal arpetan
 script = Latn
-gold = frp_latn_narrow
 status = indicative
 
 [classes]

@@ -1,14 +1,10 @@
 // Tongan (lea faka-Tonga).
-// Sources: Wikipedia "Tongan language" (alphabet, phonology, phonotactics, stress); Wiktionary, number list for Tongan, and
-// Wikipedia, as above (hundreds, thousands, miliona).
-// The spelling with fakauʻa and toloi is phonemic. Every vowel is a syllable (no diphthongs); the stress is on the last vowel
-// when it is long, else on the one before it. An acute on the last vowel (the definitive accent, falé) moves the stress there.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// The spelling with fakauʻa and toloi is phonemic. Every vowel is a syllable (no diphthongs); the stress is on the last vowel when it is long, else on the one
+// before it.
 name = Tongan
 unit_first = yes
 alias = ton to-to tonga
 script = Latn
-gold = ton_latn_broad
 status = indicative
 apostrophe = ʻ
 marks = āēīōū ʻ
@@ -24,7 +20,7 @@ S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 aalo > ʻaʻalo
 aanu > ʻaʻanu
 ae > ʻae
@@ -662,7 +658,6 @@ y = waj
 z = zi
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilomita ʻe
 m = mita ʻe
 cm = senitimita ʻe

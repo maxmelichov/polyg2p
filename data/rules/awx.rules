@@ -1,9 +1,8 @@
 // Awara (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
-// Sources: E. and S. Quigley, "The phonology and verbal system of Awara" (Pacific Linguistics 629; ANU repository: phonemes, table 11.1 with the letter of each, stress); Wikipedia "Awara
-// language" (alphabet); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Awara" (S. Quigley: number words).
-// ä is ʌ, x ɣ, ng ŋ, gw kw ngw ɡʷ kʷ ŋʷ; w writes the β that sounds w or v; l is l or a tap. Voiced stops are written with their nasal (mb nd ngg). i e u are ɪ ɛ ʊ before m, l and a
-// prenasalised stop. p t k are mildly aspirated at the start of a syllable (not written).
-// Stress: the first and every other syllable after it, the last of these strongest (gusikáyi, gäpmayí, béla); some words of two and three syllables have it on the second and are not known here.
+// ä is ʌ, x ɣ, ng ŋ, gw kw ngw ɡʷ kʷ ŋʷ; w writes the β that sounds w or v; l is l or a tap. Voiced stops are written with their nasal (mb nd ngg). i e u are ɪ ɛ
+// ʊ before m, l and a prenasalised stop. p t k are mildly aspirated at the start of a syllable (not written).
+// Stress: the first and every other syllable after it, the last of these strongest (gusikáyi, gäpmayí, béla); some words of two and three syllables have it on
+// the second and are not known here.
 // Numbers from four on are the Tok Pisin ones in Awara form.
 name = Awara
 alias = awara

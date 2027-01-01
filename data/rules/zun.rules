@@ -1,12 +1,9 @@
-// Zuni in the modern spelling (a colon after a long vowel, doubled consonants long, kk kkw cch tts too, ł = [ɬ], ' = glottal
-// stop) and in the older ones (lh = ł, q = kw, j = h, z = ts, / = ', doubled vowels). A stop or affricate before ' is an
-// ejective. ts ch k kw are aspirated, p t (also written b d) are not. k (ky) is palatal [cʰ] before i e a (Newman), also
-// in the few loans with [kʰa] (melika), which the spelling does not tell apart. A word that starts with a vowel has a glottal
-// stop. Stress on the first syllable.
-// Sources: Wikipedia "Zuni language", "Zuni phonology" (after Newman 1965, Walker 1972). Number words: B. and C. Murray in E. Chan, "Numeral
-// Systems of the World's Languages" (Numeralbank copy), with the b d g of Wiktionary; 21 to 99 with units, and everything between 100 and
-// 999,999 but 100 and 1000 themselves, extend the pattern of 11 to 19 and 20 to 90 and are not attested. No word for zero.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Zuni in the modern spelling (a colon after a long vowel, doubled consonants long, kk kkw cch tts too, ł = [ɬ], ' = glottal stop) and in the older ones (lh = ł,
+// q = kw, j = h, z = ts, / = ', doubled vowels). A stop or affricate before ' is an ejective. ts ch k kw are aspirated, p t (also written b d) are not. k (ky) is
+// palatal [cʰ] before i e a, also in the few loans with [kʰa] (melika), which the spelling does not tell apart. A word that starts with a vowel has a glottal
+// stop. Stress on the first syllable. Number words: 21 to 99 with units, and everything between 100 and 999,999 but 100 and 1000 themselves, extend the pattern
+// of 11 to 19 and 20 to 90 and are not attested. No word for zero.
+// 0 is read in English; this is our choice.
 name = Zuni
 script = Latn
 thousands = ,
@@ -14,7 +11,6 @@ numbers = en
 status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
-gold = johansson_zun // tools/cldf_gold.py
 
 [classes]
 V = a e i o u aː eː iː oː uː
@@ -75,7 +71,7 @@ chʼ > t͡ʃʼ
 kʼ > kʼ
 kʼ > cʼ / _[iea]
 kʼy > cʼ
-// long ejectives: a doubled letter is a long consonant (Wikipedia "Zuni phonology": all consonants occur long)
+// long ejectives: a doubled letter is a long consonant (all consonants occur long)
 kkʼy > cːʼ
 kkʼ > kːʼ
 kkʼ > cːʼ / _[iea]

@@ -1,11 +1,7 @@
 // New Prussian: Old Prussian (Baltic) in the spelling of its revival, built on the Third Catechism.
-// Sources: M. Klussis, dictionary of revived Prussian (2005/2006), "Structure of the dictionary" (accent: a doubled consonant after a short
-// accented vowel, a macron on an accented long vowel or on the accented part of a diphthong) and the notes at the head of each letter (ḑ ģ ķ ņ ŗ ț
-// palatal, š "sch"); Lithuanian Wikipedia "Prūsų kalba" (the alphabet with IPA: c, š, w = v); Wikibooks "Prussian/Pronunciation" (ā ē ī ū, š, j, c);
-// Wikipedia "Old Prussian language" (sounds after Schmalstieg); Unicode CLDR, prg.xml (the letters ā ḑ ē ģ ī ķ ņ ō ŗ š ț ū ž).
 // A doubled consonant is one consonant. A word with neither macron nor doubled consonant has no stress mark: its spelling does not show the place.
-// ļ, in no source's alphabet, is read like the other letters with a comma. Not written: the palatal consonants before e and i, the open e and the a
-// near o after labials and velars. Klussis calls w a bilabial resonant; v here follows the alphabet table.
+// ļ, in no source's alphabet, is read like the other letters with a comma. Not written: the palatal consonants before e and i, the open e and the a near o after
+// labials and velars. v here follows the alphabet table.
 // Not read: the spellings of the old texts (Elbing vocabulary, catechisms: sch, ij, ck), which follow German and differ from writer to writer.
 name = Prussian
 alias = old-prussian prussian prusiskan prūsiskan

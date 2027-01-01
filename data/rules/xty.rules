@@ -1,12 +1,9 @@
-// Yoloxóchitl Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard and of its documentation: x = [ʃ], ch ty = [t͡ʃ], y = [j],
-// ñ = [ɲ], v (b) = [β], nd ng mb with a nasal onset, ku before a vowel = [kw], ' = the glottal stop, an at the end of a word = [ã].
+// Yoloxóchitl Mixtec (Guerrero, Mexico) in the letters of the Mixtec writing standard and of its documentation: x = [ʃ], ch ty = [t͡ʃ], y = [j], ñ = [ɲ], v (b) =
+// [β], nd ng mb with a nasal onset, ku before a vowel = [kw], ' = the glottal stop, an at the end of a word = [ã].
 // Tones: the standard writes high á, low à (or a line below), mid without a mark; the documentation writes 1 (low) to 4 (high) after the vowel.
 // High is ˥, low ˩, 2 ˨, 3 ˧; a vowel without a mark gets no tone letter, as most text has no marks at all.
-// Sources: INALI, "Norma de escritura del Tu'un Savi" (2022: letters with sounds, tones, numbers); Oto-Manguean Inflectional Class Database,
-// "Yoloxóchitl Mixtec" (letters, tones); DiCanio, Zhang, Whalen and Castillo García, "Phonetic structure in Yoloxóchitl Mixtec consonants",
-// JIPA 2020 (sounds; stress on the last syllable of the root, which is length and is not marked here).
 // Numbers: the unified words of the standard, which count by 20, 400 and 8000; the variety's own forms are not in the sources.
-// 0 is read in Spanish; this is our choice, no source for the language says so.
+// 0 is read in Spanish; this is our choice.
 name = Yoloxóchitl Mixtec
 alias = yoloxochitl-mixtec xty-mx
 script = Latn

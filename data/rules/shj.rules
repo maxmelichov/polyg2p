@@ -1,13 +1,11 @@
 // Shatt, Caning (South Kordofan, Sudan), the alphabet of 27 letters of the Caning Language Committee.
-// Sources: Wikipedia "Shatt language" (the 27 letters, each with its sound; the consonants and vowels); French Wikipedia "Caning" (the same alphabet).
 // ä is the raised schwa ə. b is the implosive ɓ and j the implosive ʄ, as in that table; the other table of sounds has a plain b and ɟ beside them, which the
 // alphabet has no letter for. ng is always ŋ, ngg is ŋɡ. e o are the open ɛ ɔ of the alphabet. x is velar, by some uvular.
-// Doubled letters are long. Not in the spelling: tone. The glottal stop between vowels is not among the letters. No stress in the sources. h v q are foreign letters.
-// Numbers: P. Boyeldieu's list of Shatt Damam in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), by twenties, written in the letters of the
-// alphabet. The list has only 1 to 12, 20 to 22, 30, 40, 80, 90 and 100 (five twenties); its 20 repeats 30 and is read as the word in 21. The rest, and all from
-// 101 on, is put together in the same way: 200 ten twenties, 220 "200 and 20". 400 twenty twenties. From 4001 on
-// in Arabic: 4001 and 4400 would be the same words. No word for 0 and 1000.
-// 0 and the numbers above 4,000 are read in Arabic; this is our choice, no source for the language says so.
+// Doubled letters are long. Not in the spelling: tone. The glottal stop between vowels is not among the letters. No stress in the sources. h v q are foreign
+// letters. The list has only 1 to 12, 20 to 22, 30, 40, 80, 90 and 100 (five twenties); its 20 repeats 30 and is read as the word in 21. The rest, and all from
+// 101 on, is put together in the same way: 200 ten twenties, 220 "200 and 20". 400 twenty twenties. From 4001 on in Arabic: 4001 and 4400 would be the same
+// words. No word for 0 and 1000.
+// 0 and the numbers above 4,000 are read in Arabic; this is our choice.
 name = Shatt
 alias = caning shatt-damam ika-caning
 script = Latn

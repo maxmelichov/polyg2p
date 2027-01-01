@@ -15,7 +15,7 @@ http https ibm icu idk iis imf imho ipa ipcc iptv irc irs isp itv jpg jsa kda kd
 mba mbe mbta mca mda mdma mfa mha mla mlb mls mma mmo mmorpg mna mri mrna msa mse msi msnbc msu mtdna mtv mva nba nbc nca nci ncis nco nda nfa nfl nfpa nhl nhs nme nmda npc npr nra nsa nse nsfw ntsb nwa nwo nyc nypd nyse nyt \
 ocd ocr oem omg osx otr pbs pca pci pcie pcos pda pde pdf phd php pka pma pmi pmo pms png ppa ppe ppi ppm ppv psa psu ptsd pva pvc pvp rba rda rfid rko rna rnc rpa rpg rpi rpm rsvp rta rti rv \
 sbi sda sdi sdk sdsu seo sfa sfo sga sla sms spca ssa ssd sse ssi ssl sso std stfu suv svp svu tba tbe tbi tca tcu tdi tfa tga tko tlc tma tmi tmo tna tpa tsa tva ucl ucla ucs udp ufc ufo uhd unhcr upc url usa usb utc \
-vba vcr vcu vga vip vma vpn wba wbo wma wnba wpa wsu wta wto wvu wwe wwf xfl xl xml ie cny nyu mlk jfk nd ny cba bba pba tbh smh irl ftw gti ldl hdl ecg ekg mvp ipo ngo";
+vba vcr vcu vga vip vma vpn wba wbo wma wnba wpa wsu wta wto wvu wwe wwf xfl xl xml ie cny nyu mlk jfk nd ny bba pba tbh smh irl ftw ldl hdl ecg ekg mvp ipo ngo";
 
 const APOSTROPHE: &[(&str, &str)] = &[
     ("dont", "don't"), ("doesnt", "doesn't"), ("didnt", "didn't"), ("cant", "can't"), ("wont", "won't"), ("isnt", "isn't"), ("wasnt", "wasn't"),
@@ -53,5 +53,14 @@ mod tests {
         assert_eq!(apostrophe("shouldnt"), Some("shouldn't"));
         assert_eq!(apostrophe("were"), None);
         assert_eq!(word("webpage"), Some("wˈɛbpˌeɪʤ"));
+    }
+
+    #[test]
+    fn the_tables_are_the_lists() {
+        let file = include_str!("../data/en_words.tsv").lines().filter(|l| !l.starts_with('#'));
+        crate::memo::check::table(&file.filter_map(|l| l.split_once('\t')).collect::<Vec<_>>(), word);
+        // (`lettered` looks at no word of more than six letters: a longer one in the list would never be found)
+        let list: Vec<&str> = LETTERS.split_whitespace().collect();
+        crate::memo::check::listed(&[&list], lettered);
     }
 }

@@ -1,17 +1,10 @@
-// Wolaytta (Wolaitta, Ethiopia) in the Latin orthography. Double letters are long; c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
-// ch is t͡ʃ, dh ɗ. The glottal stop is the apostrophe, 7 in older texts.
-// Source: https://en.wikipedia.org/wiki/Wolaytta_language (consonant table with the letters, after Wakasa 2008; vowels). The alphabet
-// of 1992-93 with a value for every letter: ru.wikipedia.org "Уолайта" (f as f; v, ny, ts only in borrowed words).
-// th is t͡s and 7 between vowels the glottal stop: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
-// (Woldemariam 2014, the orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter).
-// Ethiopic letters (used before the 1990s and by the churches): the table of the same Russian page, orders ə u i a e ɨ/- o and -wa. Wolaytta has the vowels a e i o u only, so ə is
-// a and ɨ is i here. The rows ḥ ḫ are read h, ś s, ʿ ʔ, ṣ ṣ́ sʼ, dʼ ɗ. Where the sixth order has no vowel is our own rule: at the end of a word and between VC and CV. They show neither
-// long vowels nor long consonants.
-// dh: the page gives ɗ and says that Wakasa calls the sound glottalized, not implosive. m7 n7 l7 are clusters with ʔ.
-// Not in the spelling: the tone accent (Wakasa writes it; high tone on one or more syllables of a word). No stress is marked.
-// Numbers: the English Wiktionary's number list for Wolaytta (0 to 100,000), checked against Chan's "Numeral Systems of the World's
-// Languages" (github.com/numeralbank/channumerals, "Wolaitta"), which has the forms before xeeta and sha'a (naa'u, heezzu)
-// and istta as the 1 of 21. -nne "and" behind xeeta, sha'a and miiloone is by analogy with tammanne. miiloone "million": the language note of the same entry.
+// Wolaytta (Wolaitta, Ethiopia) in the Latin orthography. Double letters are long; c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ, ch is t͡ʃ, dh ɗ. The glottal stop is
+// the apostrophe, 7 in older texts.
+// Ethiopic letters (used before the 1990s and by the churches): the table of the same Russian page, orders ə u i a e ɨ/- o and -wa. Wolaytta has the vowels a e i
+// o u only, so ə is a and ɨ is i here. The rows ḥ ḫ are read h, ś s, ʿ ʔ, ṣ ṣ́ sʼ, dʼ ɗ. Where the sixth order has no vowel is our own rule: at the end of a word
+// and between VC and CV.
+// Not in the spelling: the tone accent (high tone on one or more syllables of a word). No stress is marked. -nne "and" behind xeeta, sha'a and miiloone is by
+// analogy with tammanne. miiloone "million": the language note of the same entry.
 name = Wolaytta
 alias = wolaitta welayta wolaytta
 script = Latn

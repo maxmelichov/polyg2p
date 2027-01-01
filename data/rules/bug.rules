@@ -1,12 +1,10 @@
 // Buginese (basa Ugi) in Latin letters.
-// Sources: Wikipedia "Buginese language" (sounds, spelling, numbers).
 // é is e and e is ə when a text writes é; ʼ or q is the glottal stop, double consonants are long; c, j are the palatal stops c, ɟ.
-// Stress on the penult; aruá, aserá have it on the last syllable. The Lontara script does not write final consonants, long
-// consonants or the difference of many syllables, so it cannot be read by rules and is not covered.
+// Stress on the penult; aruá, aserá have it on the last syllable. The Lontara script does not write final consonants, long consonants or the difference of many
+// syllables, so it cannot be read by rules and is not covered.
 name = Buginese
 alias = bugis bug-id
 script = Latn
-gold = wikt_bug
 status = indicative
 apostrophe = ʼ
 decimal = koma
@@ -163,7 +161,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

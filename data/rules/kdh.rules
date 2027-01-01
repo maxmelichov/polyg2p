@@ -1,8 +1,6 @@
 // Tem (Kotokoli; Togo, Benin, Ghana), Latin alphabet.
-// Sources: Wikipedia "Tem language" (alphabet, long vowels, tone marks: acute = high, no mark = low, áa falling, aá rising; the values of
-// the consonants are those of its table Ajami - Latin - IPA) and French Wikipedia "Tem (langue)" (the same).
 // Tones are written on every vowel: ˥ high, ˩ low, ˥˩ falling, ˩˥ rising. A nasal with an accent carries a high tone.
-// Numbers are read in French (our choice, no source for the language says so): the lists at hand (Chan) are in twenties and have gaps between 100 and 400.
+// Numbers are read in French (our choice): the lists at hand are in twenties and have gaps between 100 and 400.
 name = Tem
 alias = kotokoli cotocoli kdh-tg
 script = Latn

@@ -1,6 +1,6 @@
 # Feminine nouns and adjectives that the dialects often write with ه for ة (حاجه, مشكله), without the ending; any other word in -ه has "his" (نفسه, شكله).
-# Those written with ة at least a sixth as often as without an ending in the transcripts of the Omnilingual ASR Corpus (Meta, CC BY 4.0), by counts only;
-# nouns of which both readings are usual (شغله, كتابه, وحده) and words that are another one in ه (حته, جنيه, مويه, حياه) are left out.
+# Those written with ة at least a sixth as often as without an ending in the transcripts of the Omnilingual ASR Corpus (Meta), by counts only; nouns of which
+# both readings are usual (شغله, كتابه, وحده) and words that are another one in ه (حته, جنيه, مويه, حياه) are left out.
 حاج
 مر
 شوي

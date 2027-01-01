@@ -1,17 +1,14 @@
 // Makonde (Chimakonde, Shimakonde; Tanzania and Mozambique), the spelling with ch, v, ng' and n' m' for a syllabic nasal and the Mozambican one with sh.
-// Sources: Wikipedia "Makonde language" (phonemes: v is ʋ, nj ɲɟ, ng ŋɡ); French Wikipedia "Makondé (langue)" (alphabet: ny, ng', sh; acute = high,
-// grave = low tone); P. Kraal, A grammar of Makonde (Leiden 2005), chapter 2: the nasal of the prefix mu- before a consonant is a
-// syllable of its own and takes the place of that consonant; ly, dy and the like are consonants with a palatal glide; vowel length is not distinctive.
-// Read as a syllable here: a nasal with an apostrophe, and a nasal at the start of a word before a consonant other than a glide or b d g j,
-// where it can also be part of the consonant (mbili).
-// Stress: penult, as D. Odden describes the Tanzanian dialects (reported by Kraal, chapter 3); Kraal himself calls the long penult the mark of the
-// end of a phrase, not stress. The length is heard only there and is not written here.
-// Tone: the Mozambican norm (A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas, 2012, chapters 2.2 and 3) writes high tone with an acute, low
-// tone with a grave or not at all, and a rising, falling or high-falling long vowel as aá, áa, aâ. Written marks are read; an unmarked vowel gets no sign, as most
-// texts write none. The same source calls the long penult predictable and writes it only in texts with tone.
-// Numbers: B. Leach in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Makonde": five is the base, 60 is fifty and ten.
+// Letters and sounds: v is ʋ, nj ɲɟ, ng ŋɡ, acute = high.
+// Read as a syllable here: a nasal with an apostrophe, and a nasal at the start of a word before a consonant other than a glide or b d g j, where it can also be
+// part of the consonant (mbili).
+// Stress: penult, as in the Tanzanian dialects. The length is heard only there and is not written here.
+// Tone: the Mozambican norm writes high tone with an acute, low tone with a grave or not at all, and a rising, falling or high-falling long vowel as aá, áa, aâ.
+// Written marks are read; an unmarked vowel gets no sign, as most texts write none. The same source calls the long penult predictable and writes it only in texts
+// with tone.
+// Numbers: five is the base, 60 is fifty and ten.
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
-// 501 to 504, 5,001 to 5,004 (and the numbers that end in them), 10,001 to 999,999 and the numbers above 2,000,000 are read in Swahili; this is our choice, no source for the language says so.
+// 501 to 504, 5,001 to 5,004 (and the numbers that end in them), 10,001 to 999,999 and the numbers above 2,000,000 are read in Swahili; this is our choice.
 name = Makonde
 alias = chimakonde kimakonde shimakonde kde-tz
 script = Latn

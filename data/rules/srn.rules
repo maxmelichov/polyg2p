@@ -1,14 +1,10 @@
 // Sranan Tongo (Suriname), the official spelling of 1986; the letters of the Dutch-based spelling that are not in it are read too.
-// Sources: Wikipedia "Sranan Tongo phonology and orthography" (letter table, both spellings, geminates of m'ma, w'wiri);
-// APiCS Online, survey chapter "Sranan" by Winford and Plag (sounds, stress: a final syllable that ends in a nasal, else the penult);
-// Wikivoyage "Sranan phrasebook" (numbers); English Wiktionary (noti "nothing", said for zero).
 // A last n mostly makes the vowel nasal (the first page); it is kept as n here.
-// ng is ŋ everywhere (tongo toŋo). k g before e i are written k ɡ; many speakers have c ɟ or tʃ dʒ there. n at the end of a
-// word is often ŋ before a pause; it is written n, as in the spelling.
+// ng is ŋ everywhere (tongo toŋo). k g before e i are written k ɡ; many speakers have c ɟ or tʃ dʒ there. n at the end of a word is often ŋ before a pause; it is
+// written n, as in the spelling.
 name = Sranan Tongo
 alias = sranan srn-sr
 script = Latn
-gold = srn_latn_broad
 decimal = koma  // the Dutch word in this spelling, no source found
 
 [classes]

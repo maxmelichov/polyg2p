@@ -10,7 +10,7 @@
 انتي	colloquial	i n t i
 انتو	colloquial	i n t u
 انتوا	colloquial	i n t u
-# baʕdēn "later" (Wikipedia, "Hejazi Arabic": baʕdeːn); Yemen keeps ay
+# baʕdēn "later" (baʕdeːn); Yemen keeps ay
 بعدين	colloquial	b a ʕ d eː n
 بعدين	YE	b a ʕ d a j n
 # father and brother, which the tagger reads with i- when the alif has no hamza
@@ -38,7 +38,7 @@
 اخوكم	colloquial	a x uː k u m
 اخوكي	colloquial	a x uː k i
 اخويا	colloquial	a x uː j a
-# the relative (Wikipedia, "Levantine Arabic grammar"; Arabic Wikipedia, "لهجة تونسية": إلّي)
+# the relative (إلّي)
 اللي	colloquial	i l l i
 # Levant
 هي	LEV	h i j j e
@@ -54,7 +54,6 @@
 كانت	LEV	k aː n e t
 كانت	ar-jo	k aː n i t
 كانت	ar-ps-rural	k aː n i t
-# (Wikipedia, "Levantine Arabic grammar"; lebanese-arabic.com, question words)
 شو	LEV	ʃ uː
 بدي	LEV	b i d d i
 بكرا	LEV	b u k r a
@@ -68,9 +67,15 @@
 ازاي	EG	i z z aː j
 كده	EG	k i d a
 مش	colloquial	m i ʃ
+معنا	EG	m a ʕ aː n a
+معها	EG	m a ʕ aː h a
+معهم	EG	m a ʕ aː h u m
+معكم	EG	m a ʕ aː k u m
+معك	EG	m a ʕ aː k
+معي	EG	m a ʕ aː j a
+معه	EG	m a ʕ aː h
 عشان	EG	ʕ a ʃ aː n
-# Cairo's adverbs and question words (elon.io, Egyptian Arabic, "Basic Time and Place Adverbs", "Questions",
-# "Negation"; libretexts.org, "WH Question words in MSA and CA", for ēh; the last h is not heard, as in the Wiktionary transcriptions)
+# Cairo's adverbs and question words (the last h is not heard)
 دلوقتي	EG	d i l w a ʔ t i
 دلوقتي	ar-said	d i l w a g t i
 النهارده	EG	i n n a h aː r d a
@@ -151,7 +156,6 @@
 بزاف	ar-dz	b z z aː f
 دابا	ar-ma	d aː b a
 برشا	ar-tn	b a r ʃ a
-# industryarabic.com, "Moroccan Arabic"; Arabic Wikipedia, "لهجة جزائرية", "لهجة تونسية", "لهجة مغربية" (question words, pronouns, adverbs)
 شكون	ar-ma	ʃ k uː n
 شكون	ar-dz	ʃ k uː n
 شكون	ar-tn	ʃ k uː n
@@ -177,7 +181,7 @@
 غدا	ar-ma	ɣ d d a
 هاد	ar-ma	h aː d
 # Everyday words, by the dialects that use them (the towns of the Levant and Cairo first): the packaged vowels are those of
-# Standard Arabic, which these words do not have. From the usual descriptions of each variety.
+# Standard Arabic, which these words do not have.
 انه	LEV,EG,ar-hijz	ʔ i n n u
 انه	GULF,IQ	i n n a
 انو	LEV,EG,ar-hijz	ʔ i n n u
@@ -268,11 +272,17 @@
 عندها	EG	ʕ a n d a h a
 عندنا	EG	ʕ a n d i n a
 عندهم	EG	ʕ a n d u h u m
+عندكم	ar-eg	~ʕ a n d u k u m
 عنده	LEV	ʕ i n d u
 عندو	LEV	ʕ i n d u
 عندها	LEV	ʕ i n d h a
 عندنا	LEV	ʕ i n d n a
 عندهم	LEV	ʕ i n d h u m
+# Iraq has no n before the pronouns that begin with a consonant: ʕidkum
+عندكم	IQ	ʕ i d k u m
+عندنا	IQ	~ʕ i d n a
+عندها	IQ	~ʕ i d h a
+عندهم	IQ	~ʕ i d h u m
 معها	LEV	m a ʕ h a
 معنا	LEV	m a ʕ n a
 الك	LEV	i l a k
@@ -373,7 +383,7 @@
 طوموبيل	ar-ma	tˤ u m u b iː l
 طيب	LEV	tˤ a j j i b
 سوريا	LEV	s uː r j a
-# Egypt: numbers, family, home (Hinds and Badawi 1986, "A Dictionary of Egyptian Arabic")
+# Egypt: numbers, family, home
 هما	EG	h u m m a
 دي	EG	d i
 انهي	EG	a n h i
@@ -424,7 +434,7 @@
 بيتزا	colloquial	b iː t z a
 بسكوت	LEV	b a s k oː t
 بنطلون	EG,LEV	b a n tˤ a l oː n
-# Morocco (Harrell 1966, "A Dictionary of Moroccan Arabic")
+# Morocco
 هو	ar-ma	h u w w a
 هي	ar-ma	h i j j a
 من	ar-ma	m ə n
@@ -477,7 +487,7 @@
 تنين	ar-lb,ar-sy	t n eː n
 تيتا	ar-lb,ar-sy	t eː t a
 دقيقة	ar-lb,ar-sy	d ʔ iː ʔ a
-# Baghdad (Erwin 1963, "A Short Reference Grammar of Iraqi Arabic")
+# Baghdad
 فوك	IQ	f oː ɡ
 بعد	IQ	b a ʕ a d
 ثلاثة	IQ	θ l aː θ a
@@ -508,7 +518,7 @@
 الجمعة	ar-sy	i l ج u m ʕ a
 الجمعة	ar-lb	i l ج u m ʕ a
 رز	ar-sy	r i z z
-# the Gulf (Holes 1990, "Gulf Arabic")
+# the Gulf
 شنو	GULF	ʃ i n u
 متى	GULF	m i t a
 هذول	GULF	h a ð oː l
@@ -618,7 +628,7 @@
 كويس	SD	k u w a j j i s
 تقيل	SD	t a ɡ iː l
 داير	SD	d aː j i r
-# Damascus (Cowell 1964)
+# Damascus
 كيف	ar-sy	k iː f
 لوين	ar-sy	l a w eː n
 هنيك	ar-sy	h n iː k
@@ -662,7 +672,7 @@
 رقبة	ar-lb	r a ʔ b e
 كتف	LEV	k i t i f
 اجر	LEV	i ج r
-# Tunis (Wikipedia, "Tunisian Arabic"; Singer 1984, "Grammatik der arabischen Mundart der Medina von Tunis")
+# Tunis
 حداش	ar-tn	ħ d eː ʃ
 اربعطاش	ar-tn	a r b a ʕ tˤ aː ʃ
 خمسطاش	ar-tn	x m a s tˤ aː ʃ
@@ -703,7 +713,7 @@
 دجاج	ar-tn	ج eː ʒ
 كسكسي	ar-tn	k u s k s i
 صباح	ar-tn	sˤ b aː ħ
-# Algiers (Wikipedia, "Algerian Arabic"; Boucherit 2002, "L'arabe parlé à Alger")
+# Algiers
 لهيه	ar-dz	l h iː h
 مع	ar-dz	m ʕ a
 شوية	ar-dz	ʃ w i j j a
@@ -750,7 +760,7 @@
 اخ	IQ	a x x
 اخ	YE	a x x
 اخ	SD	a x x
-# Sanaa (Watson 1993, "A Syntax of Ṣanʿānī Arabic"; the diphthongs stay: bayt, yawm)
+# Sanaa (the diphthongs stay: bayt, yawm)
 قلت	YE	ɡ u l t
 شفت	YE	ʃ u f t
 سرت	YE	s i r t
@@ -778,7 +788,7 @@
 الاولى	LEV	i l ʔ uː l a
 الاولى	GULF	i l ʔ uː l a
 الاولى	IQ	i l ʔ uː l a
-# Tripoli (Wikipedia, "Libyan Arabic"; Pereira 2010, "Le parler arabe de Tripoli")
+# Tripoli
 امتى	ar-ly	i m t a
 اني	ar-ly	aː n i
 انت	ar-ly	i n t a
@@ -829,7 +839,7 @@
 كليت	ar-ly	k l eː t
 كلينا	ar-ly	k l eː n a
 مشوا	ar-ly	m ʃ a w
-# Amman and the Palestinian towns (Wikipedia, "Jordanian Arabic"; Wiktionary has the same words for South Levantine)
+# Amman and the Palestinian towns
 كيف	ar-jo	k iː f
 كيف	ar-ps	k iː f
 جنب	ar-jo	ج a m b
@@ -894,7 +904,7 @@
 مخدة	LEV	m x a d d e
 منخار	ar-jo	m u n x aː r
 منخار	ar-ps	m u n x aː r
-# Jeddah and Mecca (Wikipedia, "Hejazi Arabic")
+# Jeddah and Mecca
 قديش	ar-hijz	ɡ a d d eː ʃ
 هو	ar-hijz	h u w w a
 هي	ar-hijz	h i j j a
@@ -974,7 +984,7 @@
 الاربعاء	ar-hijz	a l ʔ a r b u ʕ a
 الاثنين	ar-najd	a l ʔ i θ n eː n
 الاثنين	ar-hijz	a l ʔ i t n eː n
-# Najd (Ingham 1994)
+# Najd
 مين	ar-najd	m iː n
 وشو	ar-najd	w i ʃ ʃ u
 حنا	ar-najd	ħ i n n a
@@ -995,7 +1005,7 @@
 نمت	ar-najd	n i m t
 خذت	ar-najd	x a ð t
 اعرف	ar-najd	a ʕ r i f
-# Muscat (Holes 1989; Wikipedia, "Omani Arabic")
+# Muscat
 مو	ar-om	m uː
 هين	ar-om	h eː n
 متى	ar-om	m a t a
@@ -1078,16 +1088,15 @@
 شكر	GULF	ʃ a k a r
 ويه	GULF	w eː h
 صبع	GULF	sˤ i b i ʕ
-# "hundred" and "welcome" of the peninsula (Omar 1975, "Saudi Arabic, Urban Hijazi Dialect", https://archive.org/details/micro_IA41153006_0711; Feghali 2008,
-# "Gulf Arabic: the Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman", Dunwoody Press)
+# "hundred" and "welcome" of the peninsula
 مية	GULF	m i j j a
 مرحبا	GULF	m a r ħ a b a
-# Syria (Cowell 1964, "A Reference Grammar of Syrian Arabic", Georgetown University Press)
+# Syria
 كيف	LEV	k iː f
 تلاتين	ar-lb,ar-sy	t l aː t iː n
 تمانين	ar-lb,ar-sy	t m aː n iː n
 تلات	ar-lb,ar-sy	t l aː t
-# Libya (Dickinson 2004, "Spoken Libyan Arabic", Dunwoody Press)
+# Libya
 كيف	ar-ly	k iː f
 شنو	ar-ly	ʃ i n u
 مع	ar-ly	m ʕ a
@@ -1095,14 +1104,12 @@
 كسكسي	ar-ly	k u s k u s i
 بكري	ar-ly	b a k r i
 يد	ar-ly	iː d
-# Egypt (Abdel-Massih et al. 1979, https://archive.org/details/micro_IA41153455_0846)
+# Egypt
 مع	ar-eg	m a ʕ a
-# 14, 17 and 19 of Morocco (Abdel-Massih 1974, "Advanced Moroccan Arabic", Center for Near Eastern and North African
-# Studies, University of Michigan, lexicon: rb?tas, sb?tas, ts?tas)
 ربعتاش	ar-ma	r b ə ʕ t aː ʃ
 سبعتاش	ar-ma	s b ə ʕ t aː ʃ
 تسعتاش	ar-ma	t s ə ʕ t aː ʃ
-# WIKIPRON DEV: the rows from here to the next heading rest on the WikiPron dev words (English Wiktionary, CC BY-SA) and on nothing else;
+# Wiktionary only (CC BY-SA): the rows from here to the next heading rest on nothing else;
 # so do the LEV rows شباك (u), تفاح (u), تم (u) and التلاتا (tal-) above
 معكرونة	LEV	m a ʕ k a r oː n a
 مكرونة	ar-hijz	m a k a r oː n a
@@ -1117,16 +1124,11 @@
 تلاتة	ar-ps	t a l aː t e
 مرحبا	LEV	m a r ħ a b a
 اتاي	ar-ma	a t aː j
-# the north keeps i, and tl- (rows that were LEV before the generic row took the vowel of the south)
+# the north keeps i, and tl-
 تفاح	ar-sy,ar-lb	t i f f aː ħ
 شباك	EG,ar-sy,ar-lb	ʃ i b b aː k
 تم	ar-sy,ar-lb	t i m m
 التلاتا	ar-sy,ar-lb	i t t l aː t a
-# Everyday words of running text that the tagger reads as another word, and the page of the book that prints each. The books: Abdel-Massih et al. 1979 (AM, Egypt), Omar 1975 (Om, Hijaz),
-# Van Wagoner 1949 (VW, Iraq), Crow 1901 (Cr) and Harfouch 1894, "Le drogman arabe" (Ha), both the Levant, Qafisheh 1970 (Qa, Abu Dhabi), al-Qenaie 2011 (Qe, Kuwait),
-# Steingass 1884 (St, the formal language: for the Gulf and the Levant a word with "St" is the formal word, which the vowel file misses).
-# the Gulf: bjuːt Qa 154, Qe 72; ħsaːb Qe 78; fluːs Qe 75; kilma Qe 242; ʕaʃaːn Qe 235; kamaːn Qa 122; lah Qa 268; lak Qa 104; muː Qe 132; fiːha Qa 76, Qe 126; fiːk Qe 126; asoːlif Qe 100;
-# duwal St 379; aħibb Qa 138 with -ah, -aha, -ahum Qa 140; al-ħamdu lillaːh Qa 259
 حساب	ar-gulf,ar-bh	ħ s aː b
 فلوس	ar-gulf,ar-bh	f l uː s
 بيوت	ar-gulf,ar-bh	b j uː t
@@ -1144,8 +1146,6 @@
 احبها	ar-gulf,ar-bh	~a ħ i b b a h a
 احبهم	ar-gulf,ar-bh	~a ħ i b b a h u m
 الحمدلله	ar-gulf,ar-bh	a l ħ a m d u l i l l aː h
-# the Levant: minni Ha 180, minnoh Ha 253, ʕann-uh Cr 243, kill-uh Cr 214, killun Cr 63, meṣāri Cr 158, dawa Cr 134, khaḍra Cr 14, méselen Cr 66, naḥna and hinni Cr 16, kléb Cr 132, al-klāb Cr 332,
-# maʕoh, ʕindoh Ha 22, baʕdoh, el-hamdillah Ha 217, sikker Cr 59, mai Cr 7; -ha "her" is a and -uh "him" u Cr 16; marḍā St 987. The hamza of the city written as one: "abl Cr 27, wa"t Cr 65, "alb Cr 162, "add esh Cr 65
 مني	LEV	m i n n i
 منه	LEV	m i n n u
 منو	LEV	m i n n u
@@ -1177,8 +1177,6 @@
 الب	LEV	ʔ a l b
 اد	LEV	ʔ a d d
 اديش	LEV	ʔ a d d eː ʃ
-# more than one region. lamma: AM 65, Ha 162, VW 109, Qa 168; marra: Cr 59, Ha 163, Qa 66; xalli: AM 121, Cr 42, Om 105, VW 54; maʃaːkil: AM 147, Om 234;
-# furasˤ: Cr 108, St 784; kilaːb: Om 264, St 892; jiddan: Om 59, St 222, giddan: AM 125; asˤlan: St 49; bikull: AM 118; ʔubra VW 249, formal ʔibra St (under ابرة); film: WikiPron dev words; kafeː: WikiPron dev words
 لما	EG,LEV,IQ,ar-gulf,ar-bh,ar-hijz	l a m m a
 مرة	LEV,GULF	m a r r a
 خلي	EG,LEV,IQ,ar-hijz	x a l l i
@@ -1200,8 +1198,7 @@
 الابرة	EG,LEV,IQ,ar-gulf	i l ʔ i b r a
 الابرة	ar-hijz,SD	a l ʔ i b r a
 الموية	SD,ar-hijz,ar-najd	a l m oː j a
-# moːja, the water of the Hijaz and the Sudan (rows above), however it is written and wherever: the other dialects say mayya, mayy. ħatta written with ه: AM 78. ħayāh: written with ه, without
-# the t that is said as well (ilħayaat AM 91). sibāḥa "swimming": St 477
+# moːja, the water of the Hijaz and the Sudan (rows above), however it is written; the other dialects say mayya, mayy
 المويه	SD,ar-hijz,ar-najd	a l m oː j a
 مويه	SD,ar-hijz,ar-najd	m oː j a
 موية	EG,LEV,IQ,ar-gulf,ar-bh,ar-om,YE	~m oː j a
@@ -1221,7 +1218,6 @@
 السباحه	ar-hijz,ar-najd,SD,YE	a s s i b aː ħ a
 السباحه	ar-ma,ar-dz,ar-ly	~s s b aː ħ a
 السباحه	ar-tn	~s s b eː ħ a
-# Egypt: minni, minnu, ʕalayya, liyya, liihum, fiiha AM 217; kida 41, ʔawi 125, innak 63, hiyya 34, waḥda 168, ḥatta 78, billeel 267, talat 33, gineeh 166, ʔinni 64, ilmayya 17, ʕawza 108
 مني	EG	m i n n i
 منه	EG	m i n n u
 عنه	EG	ʕ a n n u
@@ -1251,14 +1247,12 @@
 عاوزه	EG	ʕ a w z a
 فده	EG	f a d a
 المية	EG	i l m a j j a
-# the Hijaz: minnu, minni Om 94, ʕannu 50, kida 142, ʕalayya 31
 مني	ar-hijz	m i n n i
 منه	ar-hijz	m i n n u
 عنه	ar-hijz	ʕ a n n u
 كده	ar-hijz	k i d a
 عليا	ar-hijz	ʕ a l a j j a
 بعده	ar-hijz	b a ʕ d u
-# Iraq: minni VW 63, minnak 134, muu 16, gabul 63, wakit 110, timman 143, kulšii 152, wiyyaaya 107, ʕidkum 143, šloon 8, činit 36, čaan 52, gaalaw 152, filim 238, fluus 144, ʔaḥibb 159, hamdillaa 8
 مني	IQ	m i n n i
 منه	IQ	m i n n a
 عنه	IQ	~ʕ a n n a

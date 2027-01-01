@@ -1,14 +1,10 @@
-// Cashinahua (Hãtxa Kuĩ, Huni Kuin; Peru and Brazil): the SIL spelling of Peru (ch j v x), the official Peruvian alphabet of 2012 (tx h w x sh) and the
-// tilde of Brazilian texts.
-// Sources: Wikipedia "Hãtxa Kuĩ" (sounds after Kensinger 1963, d between vowels) and es.wikipedia "Idioma cashinahua" (alphabet, nasal an in un);
-// native-languages.org, "Cashinahua Pronunciation and Spelling Guide" (letter by letter); C. González, "Laryngeals and prosody in Panoan" (stress and
-// final sounds, after Camargo 1992).
-// e is ɨ (Kensinger wrote ʌ), j is h, x is ʂ, v is w; d between vowels is ɾ, which is what is heard more often. u is between u and o.
+// Cashinahua (Hãtxa Kuĩ, Huni Kuin; Peru and Brazil): the SIL spelling of Peru (ch j v x), the official Peruvian alphabet of 2012 (tx h w x sh) and the tilde of
+// Brazilian texts.
+// e is ɨ, j is h, x is ʂ, v is w; d between vowels is ɾ, which is what is heard more often. u is between u and o.
 // n after a vowel and not before one makes the vowel nasal.
-// Stress always on the last syllable. A glottal stop closes a final stressed oral vowel in every such word
-// (González, 3.2: /na/ [naʔ]); it is not in the spelling and is added.
-// Numbers: the decimal words of the Brazilian Kaxinawá (Portuguese Wikipedia "Língua caxinauá"; 0 to 100, 200, 300, 500, 1000), put in this spelling. Built after them: 400, 600 to 900 and the
-// thousands. The older count with one, two, hand and foot (Chan's "Numeral Systems of the World's Languages") is not read.
+// Stress always on the last syllable. A glottal stop closes a final stressed oral vowel in every such word (/na/ [naʔ]); it is not in the spelling and is added.
+// Numbers: the decimal words of the Brazilian Kaxinawá (0 to 100, 200, 300, 500, 1000), put in this spelling. Built after them: 400, 600 to 900 and the
+// thousands. The older count with one, two, hand and foot is not read.
 name = Cashinahua
 alias = kaxinawa huni-kuin hantxa-kuin
 script = Latn

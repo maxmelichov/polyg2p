@@ -1,11 +1,10 @@
 // Xong (Western Xiangxi Miao, Ghao Xong; Hunan, China) in the Latin alphabet of 1956.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Xong_language: tables of the spelling with a sound for every initial and final, and the six tone letters at the end of the syllable: b ˦˥, x ˨˩, d ˦, l ˨, t ˥˧, s ˦˨.
+// Letters and sounds: x ˨˩, d ˦, l ˨, t ˥˧, s ˦˨.
 // b d g z j are plain, p t k c q aspirated, nb nd ngg … prenasalised, hm hn hl aspirated m n l; gh kh q qʰ, zh ch nh ʈ ʈʰ ɳ. bl pl ml are written pɹ pɹʰ mɹ here.
 // The page marks a part of its vowel table "dubious". gu ku ngu before a vowel are k kʰ ŋ and u: the labial kʷ of the sound table is not told apart.
 // In words of several syllables written together the letter after a vowel, n or ng is the tone when another consonant follows.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Xiangxi-West.htm (the numbers in IPA with five-step tones), spelled with the alphabet here, its tones 33 and 31 as l and x: 1 to 30, the tens, 100,
-// 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
-// 0 is read in Chinese; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice.
 name = Xong
 alias = xiangxi-miao ghao-xong qo-xiong western-xiangxi-miao
 script = Latn

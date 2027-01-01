@@ -1,13 +1,9 @@
-// Ao Naga (Nagaland, India), Chungli, the standard variety, in the Latin orthography of the Baptist mission. It writes
-// neither the tones nor the glottal stop, so the output has neither.
-// Sources: https://en.wikipedia.org/wiki/Chungli_Ao_language (the descriptions of Gowda, Bruhn and Temsunungsang);
-// the number lists of T. Temsunungsang and I. Imchen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// which give the two central vowels of the spelling: e ə (asem asəm), ü ɯ (metsü mət͡sɯ).
-// Notation: b d g j and p t k ch are written apart in the spelling though they are one series each (voiced between voiced
-// sounds); the letter is followed. s is ʃ before i, o is ɔ beside a velar (Gowda), r is the tap ɾ.
-// Numbers: Imchen's list, written in the orthography (9 təku teku, 90 təkur tekur; Temsunungsang has túkú, túkə̀r for Mongsen). The hundreds and the thousand are followed by
-// their multiplier (nuklang ana 200).
-// 0 is read in English; this is our choice, no source for the language says so.
+// Ao Naga (Nagaland, India), Chungli, the standard variety, in the Latin orthography of the Baptist mission. It writes neither the tones nor the glottal stop, so
+// the output has neither.
+// Letters and sounds: asem asəm, metsü mət͡sɯ.
+// Notation: b d g j and p t k ch are written apart in the spelling though they are one series each (voiced between voiced sounds); the letter is followed. s is ʃ
+// before i, o is ɔ beside a velar (Gowda), r is the tap ɾ. The hundreds and the thousand are followed by their multiplier (nuklang ana 200).
+// 0 is read in English; this is our choice.
 name = Ao Naga
 alias = ao ao-naga chungli
 script = Latn

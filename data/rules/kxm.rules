@@ -1,10 +1,6 @@
 // Northern Khmer (Surin Khmer, Thailand), Thai letters in the spelling of the Royal Society of Thailand.
-// Sources: Thai Wikipedia "ภาษาเขมรถิ่นไทย", which gives the letter and vowel tables of the Society's manual (2013): one value for every
-// letter, ด บ are t p at the end of a syllable, a short vowel without a final consonant ends in ʔ, the dot ฺ under the consonant or
-// under อ gives the vowels Thai does not have; English Wikipedia "Northern Khmer dialect" (consonants, vowels, r at the end of words).
 // No list gives a word for 0: it is the Thai one here (the Thai article: nearly all speakers are bilingual and the language takes many Thai words).
 // The short vowel heard in some clusters (kᵊmɛːr) is optional there and not written here. No stress is described.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Northern Khmer" (D. Thomas), written by the same tables.
 name = Northern Khmer
 alias = surin-khmer khmer-surin kxm-th
 script = Thai

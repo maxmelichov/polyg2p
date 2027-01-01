@@ -1,13 +1,12 @@
-// Tsilhqot'in (Chilcotin; British Columbia) in the practical spelling: ŝ ẑ dẑ tŝ tŝ' are the pharyngealized series, gg q q' x r the uvular one,
-// lh = [ɬ], wh = [xʷ]; i u a are the tense vowels [i u æ], ɨ o e the lax ones [ɪ ʊ ɛ].
-// Source: Wikipedia "Tsilhqotʼin language" (letters with IPA; nasal vowels, laxing before h, vowel flattening, all with examples).
+// Tsilhqot'in (Chilcotin; British Columbia) in the practical spelling: ŝ ẑ dẑ tŝ tŝ' are the pharyngealized series, gg q q' x r the uvular one, lh = [ɬ], wh =
+// [xʷ]; i u a are the tense vowels [i u æ], ɨ o e the lax ones [ɪ ʊ ɛ].
 // b d g j dz dl gg gw ggw are plain, p t k ch ts tl q kw qw aspirated, a letter + ' ejective.
-// Flattening ([post]): all vowels before a pharyngealized consonant and the vowel right before a uvular are lowered (i e, ɪ, u o, ʊ ɔ, ɛ ə, æ a), and so is
-// the vowel right after both kinds; after the pharyngealized ones also the vowel of the next syllable when the first is lax and no [s z ts k w] stands
-// between. An i after such a consonant glides in from schwa, written [əi].
+// Flattening ([post]): all vowels before a pharyngealized consonant and the vowel right before a uvular are lowered (i e, ɪ, u o, ʊ ɔ, ɛ ə, æ a), and so is the
+// vowel right after both kinds; after the pharyngealized ones also the vowel of the next syllable when the first is lax and no [s z ts k w] stands between. An i
+// after such a consonant glides in from schwa, written [əi].
 // The language has a high and a low tone; the source does not say how the spelling shows them: an accent mark is accepted and not read.
 // ŵ, seen in one word, has no value in the source and is read as w. No [num]: no source with the number words was found.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Digits are read in English; this is our choice.
 name = Chilcotin
 alias = tsilhqotin tsilhqutin
 script = Latn

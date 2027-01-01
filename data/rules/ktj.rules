@@ -1,9 +1,6 @@
 // Plapo Krumen (Côte d'Ivoire, Liberia), in the practical orthography of the languages of Côte d'Ivoire.
-// Sources: French Wikipedia "Kroumen (langue)" (alphabet of 1993; "the spellings follow the rules of the practical orthography"; tone signs before the syllable: apostrophe high,
-// minus low, equals sign low rising); French Wikipedia "Orthographe pratique des langues ivoiriennes" (value of the letters; c j palatal stops, vowel + n
-// nasal, doubled vowels long; no sign mid; a second sign at the end of the syllable makes a contour).
 // The tone is written behind the vowels of its syllable: ˥ high, ˩ low, ˩˥ low rising; a syllable without a sign is mid and gets none.
-// No numbers: no source gives the number words of this variety; digits are read in French (our choice, no source for the language says so).
+// No numbers: no source gives the number words of this variety; digits are read in French (our choice).
 name = Plapo Krumen
 alias = plapo plaapo plapo-krumen
 script = Latn

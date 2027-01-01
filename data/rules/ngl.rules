@@ -1,10 +1,7 @@
-// Lomwe (Elomwe, Mozambique), spelling of the seminars on Mozambican languages.
-// Sources: A. Ngunga, O. Faquir (eds.), Padronização da Ortografia de Línguas Moçambicanas (2012), chapter Emakhuwa, which gives the letters of
-// the group and says that Lomwe writes c ch for its affricates where Makhuwa has tt tth (mirece, miruchu, ochapa); Wikipedia "Lomwe language"
-// (consonant and vowel tables). Not the Lomwe of Malawi.
-// ph th kh ch are aspirated. As in Makhuwa (J. van der Wal, LOT 2009, 2.1) a nasal before a consonant has the place of that consonant, and at the
-// start of a word it is a syllable. b d g j q are for foreign words. Tone is not in the spelling and is not written.
-// Numbers are read in Portuguese (our choice, no source for the language says so): no source with the numerals was found.
+// Lomwe (Elomwe, Mozambique), spelling of the seminars on Mozambican languages. Not the Lomwe of Malawi.
+// ph th kh ch are aspirated. As in Makhuwa a nasal before a consonant has the place of that consonant, and at the start of a word it is a syllable. b d g j q are
+// for foreign words. Tone is not in the spelling and is not written.
+// Numbers are read in Portuguese (our choice): no source with the numerals was found.
 name = Lomwe
 alias = elomwe ngl-mz
 script = Latn

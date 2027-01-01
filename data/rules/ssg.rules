@@ -1,8 +1,8 @@
 // Seimat (Ninigo Islands, Manus Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Seimat language" (after Wozna and Wilson 2005: sounds in IPA, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Seimat" (T. Wilson).
-// The table of sounds gives no letters. The alphabet of the New Testament matches it one to one: ng is ŋ, all other letters, also x, are the signs of the table. e o are ɛ ɔ.
+// The table of sounds gives no letters. The alphabet of the New Testament matches it one to one: ng is ŋ, all other letters, also x, are the signs of the table.
+// e o are ɛ ɔ.
 // Vowels can be nasal (hũõhu "two"); the New Testament does not write this (huohu), so it is not given. Stress is not described: none is marked.
-// The numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers above 100 are read in Tok Pisin; this is our choice.
 name = Seimat
 alias = seimat ninigo
 script = Latn

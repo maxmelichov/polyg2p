@@ -1,7 +1,8 @@
-// Lugbara (Lugbarati; West Nile in Uganda, north-eastern Congo), the simplified alphabet of 2000 and that of the Lugbarati Language Board.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Lugbara_language: the table of sounds, without letters, and ʼb ʼd ʼw ʼy, the glottalised consonants (ɓ ɗ ʔw ʔj), tr dr t and d with a trill; https://fr.wikipedia.org/wiki/Lugbara_(langue): the letters, a list without sounds, and the five tone marks. The pairing of the other letters with the sounds is ours; hw hʷ is a guess.
-// c j are t͡ʃ d͡ʒ (or t͡s d͡z), ny ɲ, mv nz mb nd ndr ng mgb with their nasal. e o are ɛ ɔ or e o by vowel harmony: read e o; i u are read i u also where the word has ɪ ʊ.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lugbara.htm (S. Casson), in IPA with tones there, taken without the tones: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with dri ni is our guess.
+// Lugbara (Lugbarati; West Nile in Uganda, north-eastern Congo), the simplified alphabet of 2000 and that of the Lugbarati Language Board. The pairing of the
+// other letters with the sounds is ours; hw hʷ is a guess.
+// c j are t͡ʃ d͡ʒ (or t͡s d͡z), ny ɲ, mv nz mb nd ndr ng mgb with their nasal. e o are ɛ ɔ or e o by vowel harmony: read e o; i u are read i u also where the
+// word has ɪ ʊ.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with dri ni is our guess.
 // 0 toko and milioni are in the word list of the English page.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
 name = Lugbara

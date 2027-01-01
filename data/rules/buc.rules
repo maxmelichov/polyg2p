@@ -1,10 +1,6 @@
 // Bushi (Kibushi, Shibushi; the Malagasy of Mayotte), the Latin orthography of 2006 / 2020 (ɓ ɗ n̈; ŋ in place of n̈ in some texts).
-// Sources: French Wikipedia "Shibushi" (alphabet of the Département de Mayotte of 2020 with the sound of each letter: bb is ɓ, dd ɗ, gn ŋ, j d͡z; ŝ ẑ ĵ of the
-// Malagasy-like spelling are ʃ ʒ d͡ʒ; the billion); Wikipedia "Bushi language" (letters, sounds, numbers); Wikipedia "Maore dialect" for the digraphs of the common alphabet of Mayotte
-// (dj d͡ʒ, dz d͡z, ts t͡s, tsh t͡ʃ, sh ʃ, dh ð, th θ, tr ʈ, dr ɖ); Wikipedia "Malagasy language" for the stress (penult, antepenult in words in
-// -ka -tra), which no source gives for Bushi itself. The informal French-like spelling is read too: tch t͡ʃ, ou u, ñ ŋ, final y i.
-// Numbers: the table of Wikipedia, spelled as in the numbered articles of the Universal Declaration of Human Rights (areki, aroi, tshuta,
-// fulu areki ambi, arompulu, telumpulu). Zero is the word of Maore, the neighbour language.
+// Letters and sounds: dd ɗ, gn ŋ, dj d͡ʒ, tsh t͡ʃ, sh ʃ, dh ð, th θ, tr ʈ, dr ɖ. The informal French-like spelling is read too: tch t͡ʃ, ou u, ñ ŋ, final y i.
+// Zero is the word of Maore, the neighbour language.
 name = Bushi
 alias = kibushi shibushi kibosy buc-yt
 script = Latn

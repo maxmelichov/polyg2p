@@ -1,10 +1,9 @@
-// Acatepec Me'phaa (Tlapanec; Guerrero, Mexico) in the Me'pjaa alphabet: ' = [ʔ], b d dx [d͡ʒ] g voiced, ph th kh (new: pj tj kj) aspirated, ch (tx) = [t͡ʃ], f = [ɸ], j = [x], x = [ʃ],
-// ts = [t͡s], ñ, ŋ, w, y = [j]; doubled vowels are long. v is read [v] (the poster has it; no sound given).
+// Acatepec Me'phaa (Tlapanec; Guerrero, Mexico) in the Me'pjaa alphabet: ' = [ʔ], b d dx [d͡ʒ] g voiced, ph th kh (new: pj tj kj) aspirated, ch (tx) = [t͡ʃ], f =
+// [ɸ], j = [x], x = [ʃ], ts = [t͡s], ñ, ŋ, w, y = [j]; doubled vowels are long. v is read [v] (the poster has it; no sound given).
 // Tone is written: acute = high ˥, a line below = low ˩, no mark = the middle tone, which gets no sign, since many texts leave the marks out.
 // The spelling hides nothing else of note but the nasal vowels: how they are written is not in the sources, so n at the end of a syllable stays [n].
-// Sources: INALI, "Alfabeto de la lengua Me'pjaa" (poster, in Spanish, agreed in Malinaltepec and Acatepec: letters, the doublets pj/ph, tone marks); Wikipedia "Tlapanec
-// language" (letter by letter with sounds, of Malinaltepec, after Carrasco Zúñiga and Weathers 1988 and Black 2004).
-// [ʃ] is a retroflex [ʂ] except before i in Malinaltepec; not shown. No [num]: only the numerals of Azoyú, another variety, were found; digits are read in Spanish (our choice, no source for the language says so).
+// [ʃ] is a retroflex [ʂ] except before i in Malinaltepec; not shown. No [num]: only the numerals of Azoyú, another variety, were found; digits are read in
+// Spanish (our choice).
 name = Acatepec Me'phaa
 alias = mephaa-acatepec tpx-mx
 script = Latn

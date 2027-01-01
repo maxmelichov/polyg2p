@@ -1,6 +1,5 @@
 // Mussau-Emira (St Matthias Islands, New Ireland Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Mussau-Emira language" (sounds in IPA, stress, numbers); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mussau-Emira" (J. Brownie: number words in IPA).
-// XPF Corpus, "Mussau-Emira" (table of letters and sounds after Brownie and Brownie 2007 and 2009: v β, gh ɣ, ng ŋ, a ɑ, e ɛ, o ɔ, doubled letters long).
+// XPF Corpus, "Mussau-Emira" (v β, gh ɣ, ng ŋ, a ɑ, e ɛ, o ɔ, doubled letters long).
 // r is a tap.
 // Stress: last vowel but one, so a long vowel at the end of a word has it (maloo).
 name = Mussau-Emira

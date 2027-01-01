@@ -1,11 +1,9 @@
-// Tuvan (standard, central), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Tuvan_language (Harrison 2001, Anderson & Harrison 1999, cited there).
-// Stops differ by aspiration at the start of a word (б д = p t, п т = pʰ tʰ) and by voice inside. Uvulars q ʁ χ in back
-// words, k ɣ x in front ones. ъ marks the low, creaky pitch accent (аът a̰t); it is not written in every word that has it.
+// Tuvan (standard, central), Cyrillic.
+// Stops differ by aspiration at the start of a word (б д = p t, п т = pʰ tʰ) and by voice inside. Uvulars q ʁ χ in back words, k ɣ x in front ones. ъ marks the
+// low, creaky pitch accent (аът a̰t); it is not written in every word that has it.
 name = Tuvan
 alias = tuvinian tyv-ru
 script = Cyrl
-gold = tyv_cyrl_broad tyv_cyrl_narrow
 decimal = бүдүн
 thousands = ,
 minus = минус
@@ -131,7 +129,7 @@ l = литр
 т = тонна
 
 [num]
-// Source: V. Voinov in E. Chan, "Numeral Systems of the World's Languages", "Tuva" (1 to 2000); zero: English Wiktionary. The words from a million on are loans, the ordinals are by rule.
+// The words from a million on are loans, the ordinals are by rule.
 %cardinal
 0: тик
 1: бир

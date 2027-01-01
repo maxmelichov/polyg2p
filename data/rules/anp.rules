@@ -1,12 +1,8 @@
-// Angika (Chhika-chhiki Boli of South Bhagalpur), eastern Bihar and Jharkhand, Devanagari.
-// Sources: G. A. Grierson, "Linguistic Survey of India" V, part 2 (1903), pages 21 to 24 (the values of the letters in Maithili, of which he counts
-// this speech) and 95 to 98 (what is different here, with a text in letters and in transliteration). From there: every o at the end of a word is said
-// like the o of "hot", a final short i is long, the sign above the line writes the vowel of "all", श and स are one sound, ai as in "might", au as in
-// "house", the inherent vowel is silent at the end of a word and hardly heard inside it.
-// ऽ behind a consonant is read like that sign: Angika Wikipedia writes the same endings with ऽ and with ो (केरऽ, केरो). ण as n, as in Maithili.
+// Angika (Chhika-chhiki Boli of South Bhagalpur), eastern Bihar and Jharkhand, Devanagari. From there: every o at the end of a word is said like the o of "hot",
+// a final short i is long, the sign above the line writes the vowel of "all", श and स are one sound, ai as in "might", au as in "house", the inherent vowel is
+// silent at the end of a word and hardly heard inside it. ण as n, as in Maithili.
 // ष is s, for the same pages write भाषा and भासा; the Survey gives it as kh.
-// Numbers: R. Singh in E. Chan, "Numeral Systems of the World's Languages" (1 to 30, the tens, 100, 1000); 31 to 99 are not in it and are read digit by
-// digit. Zero is the Hindi word. No source states the stress.
+// Numbers: 31 to 99 are not in it and are read digit by digit. Zero is the Hindi word. No source states the stress.
 name = Angika
 alias = angika anp-in
 script = Deva

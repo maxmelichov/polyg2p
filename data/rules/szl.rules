@@ -1,13 +1,10 @@
-// Silesian (Upper Silesia, Poland and Czechia), written in the Ślabikŏrz alphabet; the letters of the older Steuer
-// alphabet (ů) and of Polish and Czech based habits (ó, ą, ę, š, č, ž) are read too.
-// Sources: Wikipedia "Silesian orthography", "Silesian language" (inventory), "Silesian grammar" (numerals), all read
-// as descriptions; the letter values are the official ones of the Ślabikŏrzowy szrajbōnek.
-// What the spelling leaves open: ŏ is [ɔ] in most of Upper Silesia and a diphthong [ɔw]/[ɛw] around Opole; the file
-// writes [ɔ]. Word-final ã varies between [ã], [a] and [ɔ̃]; the file writes [ã].
+// Silesian (Upper Silesia, Poland and Czechia), written in the Ślabikŏrz alphabet; the letters of the older Steuer alphabet (ů) and of Polish and Czech based
+// habits (ó, ą, ę, š, č, ž) are read too.
+// What the spelling leaves open: ŏ is [ɔ] in most of Upper Silesia and a diphthong [ɔw]/[ɛw] around Opole; the file writes [ɔ]. Word-final ã varies between [ã],
+// [a] and [ɔ̃]; the file writes [ã].
 name = Silesian
 alias = szl-pl
 script = Latn
-gold = szl_latn_broad
 decimal = kōma
 minus = minus
 range = do

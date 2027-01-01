@@ -1,13 +1,9 @@
-// Chukchi, standard Cyrillic. л and ԓ are both [ɬ]; ъ, ʼ and ь after л ԓ ч before a vowel are the glottal stop; e is also written е
-// after consonants. Men's pronunciation (р stays [r]). Stress: the last syllable but one, moved left from a schwa.
-// Numbers: the count goes by twenties, 15 has a word of its own, the rest is added with пароԓ "extra" (25 = 20, 5 extra; 90 = 80, 10 extra),
-// said once at the end.
-// The words are those of the table in ru.wikipedia.org "Чукотский язык" (after Скорик); 120 to 180 and the like are added to the last round
-// hundred, as 700 = 400 and 300 is there. From 800 on (twice 400) nothing is written. Zero is the Russian word.
-// Sources: Wikipedia "Chukchi language" (after Dunn 1999), Russian Wikipedia.
+// Chukchi, standard Cyrillic. л and ԓ are both [ɬ]; ъ, ʼ and ь after л ԓ ч before a vowel are the glottal stop; e is also written е after consonants. Men's
+// pronunciation (р stays [r]). Stress: the last syllable but one, moved left from a schwa.
+// Numbers: the count goes by twenties, 15 has a word of its own, the rest is added with пароԓ "extra" (25 = 20, 5 extra; 90 = 80, 10 extra), said once at the
+// end. From 800 on (twice 400) nothing is written. Zero is the Russian word.
 name = Chukchi
 script = Cyrl
-gold = wikt_ckt
 status = indicative
 apostrophe = ʼ
 

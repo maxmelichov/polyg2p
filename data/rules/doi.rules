@@ -1,14 +1,8 @@
-// Dogri, the Jammu standard, Devanagari.
-// Sources: en.wikipedia.org Dogri_language (read 2026-12-22): sounds, and the tones with their spelling. The loss of
-// the inherent vowel is that of the Dogri list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi: bakrā, harnī, ādmī); the stress follows Hindi and
-// is not from a source. Number words: AI4Bharat indic-numtowords
-// (MIT); their tones agree with U. S. Bahri in E. Chan, "Numeral Systems of the World's Languages". Symbols: Unicode
-// CLDR; decimal, minus, % and ° are the Hindi words of Unicode CLDR.
-// Hindi Wikipedia डोगरी भाषा: य व at the beginning of a word are said ज ब, and क्ष is ख (क्षेत्र khetar). ज्ञ is said ग; no open source was found for that.
-// Dogri has tones like Punjabi, written here as there: the tone letter stands right after its vowel. घ झ ढ ध भ are read
-// k t͡ʃ ʈ t p with a low tone on the next vowel at the beginning of a word, and ɡ d͡ʒ ɽ d b with a high tone on the vowel
-// before elsewhere; ह् and the apostrophe (उʼनें) are only a high tone on that vowel; ह before a vowel is
-// a low tone on it (हत्थ ə˩ttʰ, ज्हार d͡ʒaː˩ɾ). The inherent vowel is dropped as in Hindi. ऐ औ are ɛː ɔː.
+// Dogri, the Jammu standard, Devanagari. The stress follows Hindi and is not from a source.
+// य व at the beginning of a word are said ज ब, and क्ष is ख (क्षेत्र khetar). ज्ञ is said ग; no open source was found for that.
+// Dogri has tones like Punjabi, written here as there: the tone letter stands right after its vowel. घ झ ढ ध भ are read k t͡ʃ ʈ t p with a low tone on the next
+// vowel at the beginning of a word, and ɡ d͡ʒ ɽ d b with a high tone on the vowel before elsewhere; ह् and the apostrophe (उʼनें) are only a high tone on that
+// vowel; ह before a vowel is a low tone on it (हत्थ ə˩ttʰ, ज्हार d͡ʒaː˩ɾ). The inherent vowel is dropped as in Hindi. ऐ औ are ɛː ɔː.
 name = Dogri
 alias = dgo doi-in dogri
 script = Deva
@@ -283,7 +277,6 @@ $ = डालर
 ° = डिग्री
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = किलोमीटर
 m = मीटर
 cm = सैंटीमीटर

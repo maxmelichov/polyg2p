@@ -1,16 +1,12 @@
-// Urak Lawoi' (southern Thailand), Thai letters.
-// Sources: Thai Wikipedia "ภาษาอูรักลาโวยจ" (consonant and vowel tables of the Mahidol University spelling, with older variants); Wikipedia "Urak
-// Lawoi' language" (letters, final c and s said jʔ and jh, h after front vowels, stress); D. W. Hogan, "Urak Lawoi': basic structures and a
-// dictionary" (Pacific Linguistics C-109, 1988: Thai spelling, stress, numerals). Numbers are written by the same tables.
-// ฺ under ก and ย makes ɡ and ɟ. ด บ at the end of a syllable are t p. A short vowel sign without a final consonant ends in ʔ. o is not written
-// before a last consonant. Stress is on the penult, on the last syllable when the penult has ə.
-// 0 is read in Thai; this is our choice, no source for the language says so.
+// Urak Lawoi' (southern Thailand), Thai letters. Numbers are written by the same tables.
+// ฺ under ก and ย makes ɡ and ɟ. ด บ at the end of a syllable are t p. A short vowel sign without a final consonant ends in ʔ. o is not written before a last
+// consonant. Stress is on the penult, on the last syllable when the penult has ə.
+// 0 is read in Thai; this is our choice.
 name = Urak Lawoi'
 alias = uraklawoi urak-lawoi urk-th
 script = Thai
 thousands = ,
 numbers = th
-gold = urk_thai_broad
 
 [classes]
 // G ɡ, J ɟ, Q final c, Z final s, L final l of Phuket, U the vowel ua, I the vowel ia

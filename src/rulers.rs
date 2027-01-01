@@ -1,13 +1,6 @@
 //! Numerals that are ordinals or compounds in the languages `regnal.rs` leaves out: a ruler's number (`Willem II` de tweede, `Harald V` den femte,
 //! `Kaarle XII` kahdestoista, `Karl XII` kaheteistkümnes, `Pēteris I` pirmais, `Vilhelmas II` antrasis, `Viktor Emanueli III` i tretë), the world
 //! wars, centuries and chapters where the language reads them so, and Macedonian and Bulgarian `11-годишен`, one word.
-//!
-//! Sources: nl.wikipedia.org "Romeinse cijfers" (Lodewijk de veertiende); snl.no "regentnummer" (et ordenstall); lex.dk "punktum" (ordenstal,
-//! Margrethe 2.) and da.wikipedia.org "Christian 4." (Christian den Fjerde); fi.wikipedia.org "Roomalaiset numerot" (järjestyslukuja); EKI,
-//! "Arvukirjutus" (Karl XII, loe: Karl Kaheteistkümnes; XXI sajandil, loe: kahekümne esimesel sajandil); lv.wikipedia.org "Pēteris I" (Pēteris
-//! Pirmais), "Otrais pasaules karš"; the Lithuanian number memo at visaginas.lt (Roman numerals give the order: II skyrius, III dalis) and
-//! lt.wikipedia.org "Antrasis pasaulinis karas"; sq.wikipedia.org "Lufta e Dytë Botërore", "Gjuha shqipe" (shekullin e 19-të); mk.wikipedia.org
-//! "Триесетгодишна војна", bg.wikipedia.org "Тридесетгодишна война".
 
 use crate::cursor::Cursor;
 use crate::fi::Case;

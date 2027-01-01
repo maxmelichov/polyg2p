@@ -1,7 +1,7 @@
 // Inabaknon (Abaknon; Capul island, Northern Samar, Philippines), Latin spelling.
-// Sources: Wikipedia "Abaknon language" (sounds, list of words in the spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Abaknon".
-// The apostrophe is the glottal stop inside and at the end of a word (ganaʼ, maʼin). Before a first vowel it is not written and is added. A doubled consonant is long. No rule for the stress is given: none is written.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// The apostrophe is the glottal stop inside and at the end of a word (ganaʼ, maʼin). Before a first vowel it is not written and is added. A doubled consonant is
+// long. No rule for the stress is given: none is written.
+// Digits are read in Tagalog; this is our choice.
 name = Inabaknon
 alias = abaknon capul-sinama abx-ph
 script = Latn

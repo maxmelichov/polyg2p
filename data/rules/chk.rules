@@ -1,12 +1,9 @@
 // Chuukese (Trukese; Chuuk, Micronesia), the spelling with á é ó ú, and older texts without the accents.
-// Source: Wikipedia "Chuukese language" (table of spelling and IPA, sounds): a ɐ, á a, é ə, ó ɑ, ú ɨ; doubled consonants are long, also at the
-// start of a word; ch and older tr ʈ͡ʂ, mw mˠ, pw pʷ. Doubled vowels are read long. Older texts leave the accents out, and those vowels are then
-// read as the plain letters.
-// No description of word stress was found, so none is written. Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
-// copy), "Trukese", the counting set in -w, spelled by the table above. It has 100, 200, 1000 and 2000 only. The other hundreds and thousands are one word
-// each (a prefix form of the numeral with pwúkú, ngérou) that no source at hand gives: numbers with them (300 to 999, 1300 to 1999, 2300 on) have
-// none here. No word for zero was found.
-// 0, 300 to 999, 1,300 to 1,999 and the numbers above 2,299 are read in English; this is our choice, no source for the language says so.
+// Letters and sounds: é ə, ó ɑ, ú ɨ. Doubled vowels are read long. Older texts leave the accents out, and those vowels are then read as the plain letters.
+// No description of word stress was found, so none is written. It has 100, 200, 1000 and 2000 only. The other hundreds and thousands are one word each (a prefix
+// form of the numeral with pwúkú, ngérou) that no source at hand gives: numbers with them (300 to 999, 1300 to 1999, 2300 on) have none here. No word for zero
+// was found.
+// 0, 300 to 999, 1,300 to 1,999 and the numbers above 2,299 are read in English; this is our choice.
 name = Chuukese
 alias = trukese chuuk chk-fm
 script = Latn

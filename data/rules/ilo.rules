@@ -1,13 +1,10 @@
 // Ilocano (Iloko), the northern (Amianan) standard: e is ɛ also in native words, where southern speakers have ɯ.
-// Sources: Wikipedia "Ilocano language" (phonology, prosody); Komisyon sa Wikang Filipino, "Tarabay iti Ortograpia ti Pagsasao nga Ilokano"
-// (vowel pairs, numbers); C. Rubino, "Iloko" (stress).
-// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary (CC BY 4.0, github.com/lexibank/acd, read 2026-12-23): stress of the roots in [classes].
-// What the spelling does not show: the stress, and the glottal stop before a first vowel and between vowels. i and u
-// before a vowel are the glides j and w (kuarta, paria); ts, ti before a vowel in otso, disiotso is t͡ʃ.
+// Stress of the roots in [classes].
+// What the spelling does not show: the stress, and the glottal stop before a first vowel and between vowels. i and u before a vowel are the glides j and w
+// (kuarta, paria); ts, ti before a vowel in otso, disiotso is t͡ʃ.
 name = Ilocano
 alias = iloko ilokano ilo-ph
 script = Latn
-gold = ilo_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
@@ -31,7 +28,7 @@ RP = abusuen agama alabaab alambre anaaw andas baak baaw bawien bilanggo bingate
 [pre]
 // the saltillo letter and the phonetic sign for the glottal stop
 [ꞌʔ] > ʼ
-// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it.
+// roots from the word lists named at the top: F the last syllable has the stress, P the one before it.
 // The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (bedbéd, bedbedén).
 0 > F / #{RF}_#
 0 > P / #{RP}_#
@@ -148,7 +145,7 @@ penult / _ŋk
 penult [o] / _{P}{P}
 penult [ɛ] / [jw]_{P}{P}
 penult / _(ɾ{P}|st|sp|nt|ntɾ|stɾ|kt){VP}(ŋ|s)?#
-// two vowels: the second one has the stress before a last consonant (taaw, saan, laeng; 135 of 229 forms of the dictionary, the others have it on the first and are in the list), but not that of the endings -an -en
+// two vowels: the second one has the stress before a last consonant (taaw, saan, laeng), but not that of the endings -an -en
 final / #{P}*{VP}ʔ_{P}#
 penult / _ʔ(an|ɛn)#
 final / ʔ_{P}#
@@ -160,7 +157,6 @@ penult
 ti iti dagiti a nga ket ken ni si
 
 [words]
-// numerals with the last syllable stressed: C. Rubino in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy)
 lima limˈa
 pito pitˈo
 walo walˈo
@@ -288,8 +284,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
-// the accent keeps the stress of the loan off the last syllable
+// words: the words of Filipino and Waray and Ilocano the accent keeps the stress of the loan off the last syllable
 km = kilométro
 m = métro
 cm = sentimétro

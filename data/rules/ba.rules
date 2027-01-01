@@ -1,14 +1,10 @@
-// Bashkir (standard), Cyrillic. Written from published descriptions: en.wikipedia.org/wiki/Bashkir_phonology and
-// en.wikipedia.org/wiki/Bashkir_language (Berta 1998 cited there).
-// The spelling writes q ʁ θ ð h with their own letters. It does not show: the front or back reading of е ю я, w for в у ү,
-// the allophones after the vowel class (ɫ ʂ ʐ in back words), β between vowels, the stress (final).
+// Bashkir (standard), Cyrillic.
+// The spelling writes q ʁ θ ð h with their own letters. It does not show: the front or back reading of е ю я, w for в у ү, the allophones after the vowel class
+// (ɫ ʂ ʐ in back words), β between vowels, the stress (final).
 // The near-close vowels е ы о ө are written ɪ ɯ ʊ ʏ, the close ones и у ү as i u y.
-// Numbers: Unicode CLDR rbnf.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Bashkir
 alias = bak ba-ru
 script = Cyrl
-gold = bak_cyrl_broad bak_cyrl_narrow
 decimal = бөтөн
 minus = минус
 dot = нөктә

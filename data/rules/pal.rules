@@ -1,16 +1,13 @@
 // Middle Persian (Pahlavi), in the usual transcription (pad nām ī yazdān).
-// Sounds, transcription, stress and numbers: https://en.wikipedia.org/wiki/Middle_Persian : č tʃ, ǰ (or j) dʒ, š ʃ, ž ʒ, x x, xw xʷ, γ (ɣ) ɣ, w w,
-// y j, long ē ō apart from ī ū; stress on the last syllable. n is read ŋ before k g (an assumption). The letter-by-letter
-// transliteration of the script (MLKA, ʾwhrmzd) is not read: the script does not write the vowels and uses Aramaic heterograms.
-// The words i ud u o ō pad az are read without stress (general knowledge, no source opened). Numbers: ud "and" joins the parts,
-// which the page calls optional.
+// Stress on the last syllable. n is read ŋ before k g (assumed). The letter-by-letter transliteration of the script (MLKA, ʾwhrmzd) is not read: the script does
+// not write the vowels and uses Aramaic heterograms.
+// The words i ud u o ō pad az are read without stress (general knowledge, no source opened). Numbers: ud "and" joins the parts, which the page calls optional.
 name = Middle Persian
 alias = pahlavi
 script = Latn
 thousands = ,
 numbers = fa
 status = indicative
-gold = iecor_pal // tools/cldf_gold.py
 
 [classes]
 C = b č d f g ɣ γ h j ǰ k l m n p r s š t w x y z ž

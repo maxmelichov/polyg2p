@@ -1,10 +1,7 @@
-// Papiamento/Papiamentu: the phonemic spelling of Curaçao and Bonaire (1976); Aruban c, qu, cu are read as well.
-// Sources: "Ortografia di Papiamentu" (FPI), the official spelling of Curaçao, annex of the Landsbesluit 2025 no. 196 (gobiernu.cw, in
-// Papiamentu): letters, diphthongs (ui is uy at the end, wi before a consonant; iu is iw at the end, else yu), g, the schwa and the accents;
-// Wikipedia "Papiamento orthography" and "Papiamento"; Wiktionary (number words), Papiamento Wikipedia (mil mion).
-// è ɛ, ò ɔ, ù ʏ, ü y; ch tʃ, dj dʒ, sh ʃ, zj ʒ; n is ŋ at the end. Stress: the penult of a word in a vowel, the last syllable of
-// a word in a consonant or diphthong, else the acute accent; unstressed -el -er are əl ər. The word tones are not written:
-// two-syllable verbs (kome) have two even beats and are given the penult.
+// Papiamento/Papiamentu: Aruban c, qu, cu are read as well.
+// è ɛ, ò ɔ, ù ʏ, ü y; ch tʃ, dj dʒ, sh ʃ, zj ʒ; n is ŋ at the end. Stress: the penult of a word in a vowel, the last syllable of a word in a consonant or
+// diphthong, else the acute accent; unstressed -el -er are əl ər. The word tones are not written: two-syllable verbs (kome) have two even beats and are given the
+// penult.
 // i before the final a of a word without another vowel is the stressed vowel of a syllable of its own: dia, tia, pia, kria; famia is in [words].
 name = Papiamento
 alias = pap-cw pap-aw papiamentu
@@ -208,7 +205,6 @@ dr = dòkter
 tel = telefòn
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
 km = kilometer
 m = meter
 cm = sentimeter

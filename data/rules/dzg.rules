@@ -1,9 +1,9 @@
-// Dazaga (Daza, Gorane; Chad, Niger).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Daza", kept by the Rosetta Project, https://archive.org/details/rosettaproject_dzg_ortho-1: every letter with its sound. ẹ ọ are ɪ ʊ, š ʃ. The signs of c and j are hardly legible there; they are t͡ʃ d͡ʒ as in the table of sounds of https://en.wikipedia.org/wiki/ISO_639:dzg. g is in the alphabet without a sound: ɡ.
-// ḍ is given for d and for r; it is read as the tap ɾ, which is the change of d between vowels: our reading. There is no single standard spelling; sh, ɩ ʋ and plain n for ŋ before k g are read too.
+// Dazaga (Daza, Gorane; Chad, Niger). ẹ ọ are ɪ ʊ, š ʃ. g is in the alphabet without a sound: ɡ.
+// ḍ is given for d and for r; it is read as the tap ɾ, which is the change of d between vowels: our reading. There is no single standard spelling; sh, ɩ ʋ and
+// plain n for ŋ before k g are read too.
 // Tone is not in the table; marks are dropped.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Daza.htm (K. Walters), in IPA there: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and what follows a hundred are our guess.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Dazaga
 alias = daza gorane dazagada toubou-daza

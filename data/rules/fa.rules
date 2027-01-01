@@ -1,17 +1,12 @@
-// Persian (fa), the standard of Iran (Tehran). Sources: J. R. Perry & S. Kaye, "Persian Phonology" (1997); G. Windfuhr & J. R.
-// Perry, "Persian and Tajik" in The Iranian Languages (2009); B. Mahootian, Persian (1997), ch. 3 (stress); Wikipedia
-// "Persian phonology".
-// The script leaves a e o and the ezafe out, and و ی ا stand for several sounds. The file reads the *sounded spelling* that the
-// reading model (fa.g2p, src/reader.rs) writes: one letter for one sound
-//   ٲ ɑ  ې i  ۇ u  ۆ o  ڤ v  ي j  ء ʔ  ٱ an  ٮ silent, the short vowels as marks َ a ِ e ُ o, ّ doubled.
-// A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
-// ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics;
-// verbs have it on می- نمی- نـ بـ.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// Persian (fa), the standard of Iran (Tehran).
+// The script leaves a e o and the ezafe out, and و ی ا stand for several sounds. The file reads the *sounded spelling* that the reading model (fa.g2p,
+// src/reader.rs) writes: one letter for one sound
+//   ٲ ɑ ې i ۇ u ۆ o ڤ v ي j ء ʔ ٱ an ٮ silent, the short vowels as marks َ a ِ e ُ o, ّ doubled.
+//   A text with the marks written by its author is read too. Bare text without the model is guessed (a between consonants).
+//   ow (دولت) is written o, as Tehran says it and espeak writes it. Stress: last syllable of the word without its enclitics
 name = Persian
 alias = fas pes per fa-ir
 script = Arab
-gold = fas_arab_broad fas_arab_narrow
 decimal = مُمَيِّز
 minus = مَنفْی
 thousands = ,
@@ -243,7 +238,6 @@ $ = دُلٲر
 @ = اَت
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = کیلومتر
 m = متر
 cm = سانتی‌متر

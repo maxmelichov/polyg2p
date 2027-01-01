@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "python"))
 if "polyg2p._polyg2p" not in sys.modules:
     _stub = types.ModuleType("polyg2p._polyg2p")
     _stub.ALL_LANGS = _stub.CORE_LANGS = ("en",)
+    _stub.HTML_NAMES = {}
     _stub.Engine = type("Engine", (), {"__init__": lambda self, *a: None})
     sys.modules["polyg2p._polyg2p"] = _stub
 

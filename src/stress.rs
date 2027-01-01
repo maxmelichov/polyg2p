@@ -86,9 +86,8 @@ impl Accents {
     }
 }
 
-/// Character-level stress tagger (G2PT container, `tools/train_stress.py`): the encoder trunk of `tagger.rs` over
-/// the letters of one word, with one logit per letter and class. The stressed syllable is the nucleus whose first
-/// letter has the largest logit. An optional third output is a yes / no per letter.
+/// Character-level stress tagger (G2PT container): the encoder trunk of `tagger.rs` over the letters of one word, with one logit per letter and class. The
+/// stressed syllable is the nucleus whose first letter has the largest logit. An optional third output is a yes / no per letter.
 pub struct StressNet {
     vocab: HashMap<char, usize>,
     emb: Vec<f32>,

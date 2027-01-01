@@ -1,15 +1,11 @@
 // Ladino (Judaeo-Spanish) in the Latin spelling of Aki Yerushalayim (1979), Istanbul reading. The older x (= ʃ) is read as well.
-// Letter values checked with es.wikipedia.org "Idioma judeoespañol" (letter table of Aki Yerushalayim) and against the dev part of lad_latn_broad and
-// wikt_lad.
 // One letter one sound: k, s (never z), z, sh ʃ, j ʒ, dj d͡ʒ, ch t͡ʃ, ny ñ ɲ, y j, h ḥ x (mute only in old spellings), v v, b b.
-// Stress is not written: penult after a vowel, n or s, else last; last in nouns in -ion -yon -zon -son (nasion, razon, korason, milyon), not in verbs (kantaron); the past -o and the loans in -a from Turkish are not shown.
-// Only the Latin alphabet is read.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ladino" (A. Quintana); milyones as in the Tatoeba
-// sentences. 300 to 900 and the i after a hundred or a thousand follow the pattern of the attested words; for 500 no source was found.
+// Stress is not written: penult after a vowel, n or s, else last; last in nouns in -ion -yon -zon -son (nasion, razon, korason, milyon), not in verbs (kantaron);
+// the past -o and the loans in -a from Turkish are not shown.
+// Only the Latin alphabet is read. 300 to 900 and the i after a hundred or a thousand follow the pattern of the attested words; for 500 no source was found.
 name = Ladino
 alias = lad-latn judaeo-spanish
 script = Latn
-gold = lad_latn_broad wikt_lad
 status = indicative
 decimal = koma
 thousands = ,

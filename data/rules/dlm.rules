@@ -1,17 +1,13 @@
 // Dalmatian, the Vegliote (Krk) variety of the last speaker, Tuone Udaina.
-// Sounds: https://en.wikipedia.org/wiki/Dalmatian_language (consonant table, k > tʃ before j i y, a sample text with final ŋ); the page writes
-// v where Wiktionary's transcriptions of single words, the list this file was fitted to, mostly have β: β here.
-// The spelling (c is k before e but tʃ before i, č and final ch tʃ, final -o a weak ə, lj nj gn ʎ ɲ, z ž ts or dz) was worked out
-// from the development part of that list, not from a description.
-// Not in the spelling: the stress of longer words (final before a consonant, penult before a vowel here), the voicing
-// of z (ts at the end and after n, dz elsewhere here).
-// Numbers: ru.wikipedia.org, "Далматинский язык" (after Repina and Narumov): 1 to 20, the tens, 100 and 1000, with their accents; 200 is doiciant on
-// Wiktionary, and the hundreds above follow it, without the accent of the unit: the stress is on čant. Tens and units stand side by side as in viánt ioin 21. No source gives a zero: it is read in Italian.
+// The spelling (c is k before e but tʃ before i, č and final ch tʃ, final -o a weak ə, lj nj gn ʎ ɲ, z ž ts or dz) was worked out.
+// Not in the spelling: the stress of longer words (final before a consonant, penult before a vowel here), the voicing of z (ts at the end and after n, dz
+// elsewhere here).
+// Numbers: 1 to 20, the tens, 100 and 1000, with their accents; the stress is on čant. Tens and units stand side by side as in viánt ioin 21. No source gives a
+// zero: it is read in Italian.
 name = Dalmatian (Vegliote)
 script = Latn
 thousands = ,
 numbers = it
-gold = dlm_latn_broad wikt_dlm
 status = indicative
 
 [classes]

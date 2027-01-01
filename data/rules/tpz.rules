@@ -1,7 +1,6 @@
 // Tinputz or Vasuii (Bougainville, Papua New Guinea), the spelling of the New Testament.
-// Source: "Tinputz phonology" (Workpapers in Papua New Guinea Languages, 1975; Rosetta Project, archive.org: table of phonemes, sounds and letters), whose suggested spelling the texts follow, with r for the flap of /l/, long vowels doubled and ꞌ for the glottal stop.
 // v is β, ë æ, ö ɔ, ai one sound with a short i. Stress and pitch tell words apart in the language and are not written.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Tinputz
 alias = tinputz vasuii vasui
 script = Latn

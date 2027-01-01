@@ -1,13 +1,10 @@
 // Hawaiian (ʻŌlelo Hawaiʻi), the standard of the revitalised language.
-// Sources: Wikipedia "Hawaiian language", "Hawaiian phonology" (diphthongs, stress units); numbers: UniNum (Ritchie et al. 2019, CC BY 4.0) and
-// Wiktionary, category of Hawaiian numerals.
 // The spelling with ʻokina and kahakō is phonemic. Texts without them lose the glottal stops and long vowels.
-// w is written w (it varies freely with v). Letters of names that are not in the alphabet are read with the Hawaiian sound
-// they are borrowed with (Gaberiela kapeliela); t stays in native words such as tūtū, and is k in such names.
+// w is written w (it varies freely with v). Letters of names that are not in the alphabet are read with the Hawaiian sound they are borrowed with (Gaberiela
+// kapeliela); t stays in native words such as tūtū, and is k in such names.
 name = Hawaiian
 alias = hawaiian haw-us
 script = Latn
-gold = haw_latn_broad
 apostrophe = ʻ
 marks = āēīōū ʻ
 decimal = kiko
@@ -24,7 +21,7 @@ S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 aa > aʻa
 aaa > ʻaʻaʻa
 aawa > ʻaʻawa
@@ -394,7 +391,7 @@ y = waj
 z = zi
 
 [units]
-// words: Wiktionary, the translation of metre; the other words borrowed from English in the Hawaiian spelling
+// words: the other words borrowed from English in the Hawaiian spelling
 km = kilomika
 m = mika
 cm = kenimika

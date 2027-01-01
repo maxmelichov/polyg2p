@@ -1,13 +1,10 @@
-// Tsakhur, Cyrillic orthography of 1989 (Dagestan) and the Latin alphabet of Azerbaijan of 2015, letter by letter after the table in
-// ru.wikipedia.org "Цахурская письменность". Its ə ö ü ı' are the pharyngealised vowels.
-// Sources: Wikipedia "Tsakhur language" (inventory after Schulze 1997), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Tsakhur"
-// (letters beside sounds), the table of the Russian "Цахурская
-// письменность" (гӏ ɣ, къ ɢ); numbers: the same series (to 12, 15, 20, 100, 1000), R. Kim and S. Kodzasov in E. Chan, Numeral systems of the world; the joining
-// (хьебцӏале, ваӏшше): the numbers of the Tsakhur Genesis in Latin letters (ebible.org).
-// The palochka after a vowel is the pharyngealised vowel, a doubled vowel is long. The soft consonants (xʲeb, molʲ) are not shown by the
-// spelling and are written hard.
-// Stress is not written; it is put on the last syllable, its place in nouns (H. van der Hulst, Word accent systems in the languages of
-// Europe, after Kodzasov); verbs have it on the first, which is not recognised.
+// Tsakhur, Cyrillic orthography of 1989 (Dagestan) and the Latin alphabet of Azerbaijan of 2015, letter by letter after the table in ru.wikipedia.org "Цахурская
+// письменность". Its ə ö ü ı' are the pharyngealised vowels.
+// Letters and sounds: гӏ ɣ, къ ɢ.
+// The palochka after a vowel is the pharyngealised vowel, a doubled vowel is long. The soft consonants (xʲeb, molʲ) are not shown by the spelling and are written
+// hard.
+// Stress is not written; it is put on the last syllable, its place in nouns (H. van der Hulst, Word accent systems in the languages of Europe); verbs have it on
+// the first, which is not recognised.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Tsakhur
 alias = tkr-ru caxur
@@ -115,7 +112,6 @@ HC = а е о р с х у к м т н а е о у
 ыӏ > ɨˤ
 оӏ > oˤ
 еӏ > eˤ
-// Latin alphabet of Azerbaijan (2015)
 a > a
 ə > aˤ
 b > b
@@ -239,7 +235,7 @@ final
 $ = доллар
 
 [units]
-// words: the Azerbaijani words (Wiktionary, the same translations) in Cyrillic letters
+// words: the Azerbaijani words in Cyrillic letters
 млн = миллион
 млрд = миллиард
 km = километр

@@ -130,6 +130,8 @@ impl Ends {
             let mut all: Vec<&'static str> = self.lists.iter().flat_map(|l| l.iter().copied()).collect();
             // (an empty one would fit every word)
             assert!(all.iter().all(|x| !x.is_empty()));
+            // (the places are numbers of 16 bits)
+            assert!(all.len() <= usize::from(u16::MAX));
             all.sort_by_key(|x| byte(x));
             (std::array::from_fn(|b| all.partition_point(|x| byte(x).is_some_and(|x| usize::from(x) < b)) as u16), all)
         });
@@ -222,6 +224,18 @@ pub(crate) mod check {
         }
     }
 
+    /// A table made by hand from `rows`, of which the last one of a word counts.
+    pub fn table<V: PartialEq + std::fmt::Debug>(rows: &[(&str, V)], table: impl Fn(&str) -> Option<V>) {
+        assert!(!rows.is_empty());
+        // (the same search for each word of a large file would take minutes: sorted, the last row of a word stands last)
+        let mut by_word: Vec<&(&str, V)> = rows.iter().collect();
+        by_word.sort_by_key(|r| r.0);
+        for w in words(&rows.iter().map(|r| r.0).collect::<Vec<_>>()) {
+            let want = by_word[..by_word.partition_point(|r| r.0 <= w.as_str())].last().filter(|r| r.0 == w).map(|r| &r.1);
+            assert_eq!(table(&w).as_ref(), want, "{w}");
+        }
+    }
+
     // (in the order of the lists)
     pub fn endings(lists: &[&[&str]], table: impl Fn(&str) -> Vec<&'static str>) {
         let all = lists.concat();
@@ -297,6 +311,27 @@ pub fn keep_read(key: &'static str, w: &str, v: Read) {
 pub fn word(key: &'static str, w: &str, f: impl FnOnce() -> String) -> String {
     thread_local!(static T: Table<String> = const { RefCell::new(Vec::new()) });
     get(&T, key, w, f)
+}
+
+/// The reading of `w` by `f` for a reader with data of its own: only the words of the last one (`id`) are kept.
+pub fn of_instance(id: u64, w: &str, f: impl FnOnce() -> String) -> String {
+    type Words = (u64, HashMap<Box<str>, String, Seed>);
+    thread_local!(static T: RefCell<Words> = RefCell::default());
+    if let Some(v) = T.with_borrow(|(of, m)| if *of == id { m.get(w).cloned() } else { None }) {
+        return v;
+    }
+    // no borrow is held here: `f` may ask for another word
+    let v = f();
+    if w.len() <= MAX_LEN {
+        T.with_borrow_mut(|(of, m)| {
+            if *of != id || m.len() >= MAX_WORDS {
+                m.clear();
+                *of = id;
+            }
+            m.insert(w.into(), v.clone());
+        });
+    }
+    v
 }
 
 /// The same for a number.

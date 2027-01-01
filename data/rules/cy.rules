@@ -1,12 +1,11 @@
-// Welsh, northern standard: u and "clear" y are ɨ, au ae eu oe wy end in ɨ̯, only the stressed vowel of a one-syllable
-// word (or of a stressed last syllable) is long.
-// Letter values written from general knowledge, no source opened; checked against the dev part of cym_latn_nw_broad.
+// Welsh, northern standard: u and "clear" y are ɨ, au ae eu oe wy end in ɨ̯, only the stressed vowel of a one-syllable word (or of a stressed last syllable) is
+// long.
+// Letter values written from general knowledge, no source opened.
 // The formal reading is written: -au aɨ̯ (spoken a or ɛ), -ai -aid -ain with ai̯, final -f sounds.
 // What the spelling does not show: wy as a diphthong (mwyn ʊɨ̯) or w + y (gwyn wɨ): by its place and by a list.
 name = Welsh
 alias = cym wel cy-gb cy-north
 script = Latn
-gold = cym_latn_nw_broad
 decimal = pwynt
 thousands = ,
 minus = minws
@@ -14,7 +13,7 @@ times = lluosi
 over = rhannu
 
 [text]
-// ordinals in digits (6ed chweched, 11eg unfed ar ddeg; Wiktionary, number list of Welsh)
+// ordinals in digits (6ed chweched, 11eg unfed ar ddeg)
 1af > cyntaf / ~{digit}_~{letter}
 2il > ail / ~{digit}_~{letter}
 3ydd > trydydd / ~{digit}_~{letter}
@@ -501,7 +500,6 @@ y = əː
 z = zɛd
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = cilometr
 m = metr
 cm = centimetr

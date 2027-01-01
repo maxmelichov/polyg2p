@@ -1,12 +1,9 @@
 // Bimoba (Moar; Ghana), the spelling of the literature in print.
-// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Bimoba: every sound with its letter, doubled vowel letter = long, a vowel with n =
-// nasal vowel, tone signs; Wikipedia "Moba language" (the same alphabet, six vowels, four labial-velars); numbers: M. Steele in
-// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in the forms of printed texts (kobik nan piik nan ŋanlee).
-// n after a vowel and before a consonant or the end of the word makes the vowel nasal; nn is n. The source gives the rule without these limits:
-// an n that is said before t or l (piinlee, kpint) is lost here.
-// Not in the spelling: tone. High, mid, low have ´ ¯ `, falling ' , only where two words would be mistaken; the first three are read.
+// n after a vowel and before a consonant or the end of the word makes the vowel nasal; nn is n. The source gives the rule without these limits: an n that is said
+// before t or l (piinlee, kpint) is lost here.
+// Not in the spelling: tone. High, mid, low have ´ ¯ `, falling ', only where two words would be mistaken; the first three are read.
 // No word for 0 and the million in the sources.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Bimoba
 alias = moar bimoa
 script = Latn

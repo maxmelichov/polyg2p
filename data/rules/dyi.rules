@@ -1,11 +1,7 @@
 // Djimini Senoufo (Côte d'Ivoire), in the practical orthography of the languages of Côte d'Ivoire.
-// Sources: French Wikipedia "Djimini (langue)" (alphabet of the 2001 primer with fy py mby shy zh zhy; tone is written only on the verb: a grave marks the low tone
-// of the recent past and the pluperfect); French Wikipedia "Orthographe pratique des langues ivoiriennes" (value of the letters for all languages of the country:
-// c j are palatal stops c ɟ, sh zh ʃ ʒ, vowel + n nasal, doubled vowels long); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Djimini Senoufo".
-// A guide to the spelling of Djimini (4th edition 2011, djimini.com) has only the grave, and follows the national rules, where the circumflex is
-// the rising and the haček the falling tone. The numeral list of a speaker has [d͡ʒ] for j; the value of the national table is kept for c and j alike. y after a consonant is j.
-// Numbers: O. N. Matthieu in the same list, by twenties, with words for 100 and 1000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// A guide to the spelling of Djimini (4th edition 2011) has only the grave, and follows the national rules, where the circumflex is the rising and the haček the
+// falling tone. The numeral list of a speaker has [d͡ʒ] for j; the value of the national table is kept for c and j alike. y after a consonant is j.
+// 0 is read in French; this is our choice.
 name = Djimini Senoufo
 alias = djimini dyimini djimini-senoufo
 script = Latn

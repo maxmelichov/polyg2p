@@ -1,12 +1,8 @@
-// Southern Kurdish (Xwarîn: Kalhori, Kermanshahi, Feyli), in the Kurdish Arabic alphabet with ۊ, as in its test Wikipedia.
-// Sources: Wikipedia "Southern Kurdish" (alphabet, ۊ), "Kurdish phonology" (vowel table with a column for Xwarîn after Fattah 2000 and Soane
-// 1922: a ɑː, e ɛ, i ɨ, ü ʉː; ɥ w j before a vowel), "Kurdish alphabets". The readings of و and ی by their neighbours and the place of the
-// unwritten short i (here ɨ) are those of ckb.rules (Sorani), which has the same alphabet; final stress is taken over from there too.
-// The letter table was compared with "ئەلفباێ کوردی" in the test Wikipedia (Wp/sdh), written in the language: ێ eː, ۆ oː, وو uː, و ʊ, ۊ ʉː, ر ɾ, ڕ r, ڵ the dark l,
-// the unwritten vowel i.
-// Numbers: the words as they stand in running text of the same Wikipedia (یەک, دوانزە, سێنزە, هژدە, بیس, پەنجا, دوسەد, دو هەزار و نۆ, چوارسەد و ... پەنجا و دو); nineteen
-// and eighty did not occur and are the Sorani words. Seventy is also هەفتاد, twenty بیست.
-// 0 is read in Persian; this is our choice, no source for the language says so.
+// Southern Kurdish (Xwarîn: Kalhori, Kermanshahi, Feyli), in the Kurdish Arabic alphabet with ۊ.
+// Letters and sounds: e ɛ, i ɨ, ü ʉː. The readings of و and ی by their neighbours and the place of the unwritten short i (here ɨ) are those of ckb.rules
+// (Sorani), which has the same alphabet; final stress is taken over from there too.
+// ێ eː, ۆ oː, وو uː, و ʊ, ۊ ʉː, ر ɾ, ڕ r, ڵ the dark l, the unwritten vowel i. Seventy is also هەفتاد, twenty بیست.
+// 0 is read in Persian; this is our choice.
 name = Southern Kurdish
 alias = xwarin kalhori kermanshahi feyli
 script = Arab
@@ -111,8 +107,8 @@ n > ŋ / _[kɡ]
 
 [stress]
 mono = yes
-// a negated past verb has the stress on the negative prefix (T. Afshar and M. Ghasemi, "The Study of Stress in Ilami Kurdish Verbs", 2024, in Persian,
-// jlw.razi.ac.ir: verbs are stressed near the start, not on the last syllable); given only where the personal ending shows the verb
+// a negated past verb has the stress on the negative prefix (verbs are stressed near the start, not on the last syllable); given only where the personal ending
+// shows the verb
 first ɛ / #n_{C}{*}*(ɨm|iːm|iːt)#
 final
 

@@ -1,10 +1,8 @@
 // Popti' (Jakaltek; Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala, with the letters of the other common spelling.
-// Sources: Wikipedia "Jakaltek language" (table letter = IPA for both spellings); stress: R. Bennett, "Mayan phonology" (2016) section 6.1, after Day 1973:
-// the last syllable of a word at the end of a phrase (inside a phrase it moves to the first; not done here).
 // x is ʂ, xh and ẍ ʃ, tx ʈʂ, nh, n̈ and ŋ are ŋ, j χ. b is ɓ with or without the apostrophe.
 // In the other spelling c/qu is k and k is q; c and qu are read so, but k is always read as in the Academy's spelling.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Popti' (almg.org.gt): counted towards the next twenty (hune' skawinaj 21). 1 to 119 are in its lists, 120 to 380
-// are formed by its rule (root + k'al). From 381 on the Spanish words (borrowed).
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Popti': counted towards the next twenty (hune' skawinaj 21). 1 to 119 are in its lists,
+// 120 to 380 are formed by its rule (root + k'al). From 381 on the Spanish words (borrowed).
 name = Popti'
 alias = jakaltek jacalteco poptí jac-gt
 script = Latn

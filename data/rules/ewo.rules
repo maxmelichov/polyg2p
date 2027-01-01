@@ -1,12 +1,7 @@
 // Ewondo, Kóló (Cameroon), the general alphabet of the Cameroonian languages.
-// Sources: Wikipedia "Ewondo language" (alphabet with the sound of each letter, tones); French Wikipedia "Ewondo" (the older spellings, numbers);
-// A. Owona, "L'orthographe harmonisée de l'ewondo" (Yaoundé 2004: 37 signs, a low tone is written on the syllabic nasal only).
-// A written tone mark is read (˥ acute, ˧ macron, ˩ grave, ˩˥ caron, ˥˩ circumflex); an unmarked vowel is low: ˩ in a word that has
-// marks, else no tone letter.
-// ë and ṅ of older texts are ə and ŋ; è ò are ɛ ɔ (table of the older alphabets in French Wikipedia;
-// Owona's spelling never has the grave on a vowel), so a tone-marked è ò, or ε ɔ written so, loses its tone; on the other vowels the grave is read low, as in
-// A. Jacquot's list of numbers in Chan. English Wikipedia (after a book of 1977) has another use: there the grave is a mid-high tone. e = ə, o = ɔ, é, ô of those texts are not told apart.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) and French Wikipedia (mintɛt mitán 500, tɔyina isaman 6000).
+// A written tone mark is read (˥ acute, ˧ macron, ˩ grave, ˩˥ caron, ˥˩ circumflex); an unmarked vowel is low: ˩ in a word that has marks, else no tone letter.
+// ë and ṅ of older texts are ə and ŋ; è ò are ɛ ɔ, so a tone-marked è ò, or ε ɔ written so, loses its tone; on the other vowels the grave is read low. There the
+// grave is a mid-high tone. e = ə, o = ɔ, é, ô of those texts are not told apart.
 // 200 to 900 and 2000 to 9000 follow these two; e joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
 name = Ewondo

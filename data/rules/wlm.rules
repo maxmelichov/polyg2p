@@ -1,14 +1,12 @@
 // Middle Welsh (12th to 14th centuries) in the spelling of the manuscripts, as the editions print it.
-// Sources: Wikipedia "Middle Welsh" (phonology, letters, numerals), Wiktionary "Appendix:Middle Welsh pronunciation".
-// Differences from modern Welsh in the letters: u is ʉ or the consonant v, w is u or w, d is ð inside and at the end, t c p
-// are d ɡ b after a vowel, f is v inside and at the end, r at the beginning is voiceless.
-// What the spelling does not show: d after r l (ð here), lenition at the beginning of a word, wy as uɨ̯ or wɨ (gw + y is wɨ),
-// u before a vowel as v or ʉ (v here, but bu- keeps ʉ).
+// Differences from modern Welsh in the letters: u is ʉ or the consonant v, w is u or w, d is ð inside and at the end, t c p are d ɡ b after a vowel, f is v
+// inside and at the end, r at the beginning is voiceless.
+// What the spelling does not show: d after r l (ð here), lenition at the beginning of a word, wy as uɨ̯ or wɨ (gw + y is wɨ), u before a vowel as v or ʉ (v here,
+// but bu- keeps ʉ).
 // Vowels are long in words of one syllable, except before a double consonant or group and before p t k m ŋ.
 name = Middle Welsh
 alias = middle-welsh
 script = Latn
-gold = wlm_latn_broad
 thousands = ,
 
 [classes]

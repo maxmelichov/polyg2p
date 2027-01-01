@@ -1,9 +1,6 @@
 // Waama (Benin), orthography of the national alphabet.
-// Sources: Wikipedia "Waama language" (phonemes); Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Waama, and C. Chanard, "Systèmes alphabétiques des langues africaines", bariba and waama
-// tables (letters with their sounds; c = c, r an allophone of d, ŋ from n + k).
 // The tilde marks nasal vowels. Only certain particles carry a tone mark; it is read (˥ acute, ˩ grave), nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Waama"; the spelling of 1 to 30 as in the article titles of the
-// Waama Universal Declaration of Human Rights (piisu yɛnni na ma yon = 21).
+// Numbers: the spelling of 1 to 30 titles of the Waama Universal Declaration of Human Rights (piisu yɛnni na ma yon = 21).
 // Zero: no word in the sources, the French one is read.
 name = Waama
 alias = yoabu wwa-bj

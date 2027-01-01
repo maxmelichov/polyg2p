@@ -1,13 +1,11 @@
 // Ngiemboon (Batcham and others; West Cameroon), the orthography on the general alphabet.
-// Sources: Wikipedia "Ngiemboon language" (after S. Anderson: letters and the sounds they stand for by place in the word, ẅ ɥ, ÿ ɰ, ʉ ɯ, nasal vowels, tones);
-// R. Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), "Ngyemboon" (phonemes and letters, low tone unmarked, examples).
-// g is ɣ at the start and between vowels, q at the end; b d are p t at the end; t n l are retroflex before u ʉ; p l ʼ c sh j are the letters of allophones and are
-// read as such (j d͡ʒ after n). A long vowel + n at the end of a word (or before m) is a long nasal vowel; a vowel before ŋ is nasal.
+// Letters and sounds: ẅ ɥ, ÿ ɰ, ʉ ɯ.
+// g is ɣ at the start and between vowels, q at the end; b d are p t at the end; t n l are retroflex before u ʉ; p l ʼ c sh j are the letters of allophones and
+// are read as such (j d͡ʒ after n). A long vowel + n at the end of a word (or before m) is a long nasal vowel; a vowel before ŋ is nasal.
 // The voiceless release of consonants before a glide + e o ("aspiration") and the uvular ʁ between vowels are not written.
-// A written tone mark is read (the double grave of the falling low tone as ˩); a syllable without a mark is low by Hartell and gets no sign.
-// Numbers: S. Anderson, E. Lonfo in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ngiemboon", in the orthography. Behind 100 and 1000 the list has no example: lé, which joins unit and ten
-// (ntsɔ̀b tá lé legém), is taken there too; hundreds and thousands from 3 on follow the pattern of 200 and 2000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// A written tone mark is read (the double grave of the falling low tone as ˩); a syllable without a mark is low. Behind 100 and 1000 the list has no example: lé,
+// which joins unit and ten (ntsɔ̀b tá lé legém), is taken there too; hundreds and thousands from 3 on follow the pattern of 200 and 2000.
+// 0 is read in French; this is our choice.
 name = Ngiemboon
 alias = nnh-cm ngiembɔɔn ngyemboon
 script = Latn

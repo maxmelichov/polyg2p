@@ -1,8 +1,6 @@
-// Fordata, Tanimbar islands, Indonesia.
-// Sources: C. Marshall, "A phonological description of Fordata", in "Spices from the East" (Pacific Linguistics 503, 2000): b d t k ʔ f v s h m n ŋ l r w y, five vowels, doubled vowels are long,
-// stress on the last vowel but one of the root; ɪ before r l, ɛ before r, ə for a in weak last syllables. Wikipedia "Fordata language": the letters ng, ʼ and y for ŋ, ʔ, j.
+// Fordata, Tanimbar islands, Indonesia. The letters ng, ʼ and y for ŋ, ʔ, j.
 // The spelling hides the stressed root of a word with suffixes, and the glottal stop spoken before a vowel at the beginning of a word.
-// Digits are read in Indonesian; this is our choice, no source for the language says so.
+// Digits are read in Indonesian; this is our choice.
 name = Fordata
 script = Latn
 numbers = id

@@ -1,19 +1,14 @@
-// Pwo Karen, Western (Myanmar script). The script was made for the language and is regular: consonant with a medial, vowel
-// sign, tone sign, and ့ behind the tone sign for a nasal rhyme (before it, ့ is the vowel e).
-// Source: https://en.wikipedia.org/wiki/Western_Pwo_language (sounds and tones after Kato 2022).
-// Notation: ၫ ၪ low ˩, ၩ high ˥, no sign falling ˥˩, ၬ ၭ checked ʔ; း is the falling nasal rhyme; a consonant with
-// neither vowel nor tone sign is an unaccented syllable in ə.
-// my.wikipedia.org, the Burmese article on Western Pwo (letters, syllable table, numbers): ဧ is one more letter for ɣ; ɲ was written နၠ before ည
-// was added; checked ူ is ouʔ, checked ု əɯʔ; the nasal of ု, as that of ၧ, is no longer heard and leaves ə; ့ with the nasal is ɪɴ, in loans.
-// Numbers: the same article; 1 as a multiplier is က kə, 2 and 3 are high before ဆံၫ 10 (30 to 90 as in Chan's "Numeral Systems of the World's
-// Languages", Numeralbank copy, "Western Pwo Karen"). Neither gives a word for 0.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// Pwo Karen, Western (Myanmar script). The script was made for the language and is regular: consonant with a medial, vowel sign, tone sign, and ့ behind the tone
+// sign for a nasal rhyme (before it, ့ is the vowel e).
+// Notation: ၫ ၪ low ˩, ၩ high ˥, no sign falling ˥˩, ၬ ၭ checked ʔ; း is the falling nasal rhyme; ɲ was written နၠ before ည was added; checked ူ is ouʔ, checked
+// ု əɯʔ; the nasal of ု, as that of ၧ, is no longer heard and leaves ə; ့ with the nasal is ɪɴ, in loans.
+// Numbers: the same article; 1 as a multiplier is က kə, 2 and 3 are high before ဆံၫ 10. Neither gives a word for 0.
+// 0 is read in Burmese; this is our choice.
 name = Pwo Karen
 alias = pwo-western
 script = Mymr
 thousands = ,
 numbers = my
-gold = pwo_mymr_broad
 status = indicative
 
 [classes]

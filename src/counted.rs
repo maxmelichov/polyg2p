@@ -1,10 +1,8 @@
 //! A number and the noun it counts, where the noun is written as a sign (`5 €`, `21 %`, `2 h`) or the numeral agrees with it: cs `2 eura`,
 //! `5 eur`; lt `21 procentas`; el `τρεις ώρες`; it `un euro`.
 //!
-//! The nouns of the signs are in `data/counted.tsv`, their forms in the order of the plural categories of the Unicode CLDR; the genders of the
-//! nouns the CLDR counts in `data/counted_nouns.tsv`. Signs without a row are read in num.rs or norm.rs. A noun of
-//! unknown gender leaves the numeral as it is. The case is that of the counted unit alone; slavic_num.rs, which runs after this, changes
-//! the numeral where the sentence asks for another.
+//! Signs without a row are read in num.rs or norm.rs. A noun of unknown gender leaves the numeral as it is. The case is that of the counted unit alone;
+//! slavic_num.rs, which runs after this, changes the numeral where the sentence asks for another.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -22,7 +20,7 @@ struct Table {
     gender: HashMap<(Lang, &'static str), char>,
 }
 
-/// Counted nouns that the CLDR has no unit for: persons, times, pieces, and the scale nouns.
+/// Persons, times, pieces, and the scale nouns.
 const NOUNS: &[(Lang, char, &str)] = &[
     (Lang::De, 'f', "Million Milliarde Billion Person Frau Stimme Seite Flasche Karte Nacht Familie"),
     (Lang::De, 'm', "Euro Dollar Mann Punkt Platz Meter Mensch"),
@@ -90,7 +88,7 @@ fn own(lang: Lang) -> Lang {
     }
 }
 
-/// The place of the form of the noun after `int` and the digits `frac` behind the decimal mark (CLDR, plurals.xml).
+/// The place of the form of the noun after `int` and the digits `frac` behind the decimal mark.
 fn category(lang: Lang, int: u128, frac: &str) -> usize {
     let (o, h) = (int % 10, int % 100);
     let teen = (11..=19).contains(&h);
@@ -276,10 +274,9 @@ fn phrases(lang: Lang) -> Vec<(Vec<&'static str>, Option<char>)> {
     all
 }
 
-/// The gender of a phrase of [`phrases`], from its dictionary form: the CLDR's for its noun, else by the ending, which shows it in the loanwords
-/// and compounds these lists have (bg километър, лира, евро; ro gigabait, gigabaiți, but grad, grade).
-/// The phrase the program writes that `text` starts with, in the nominative or the genitive singular: its gender, the genitive (the form
-/// after 2 in hr sr bs) and its length in `text`.
+/// The gender of a phrase of [`phrases`].
+/// The phrase the program writes that `text` starts with, in the nominative or the genitive singular: its gender, the genitive (the form after 2 in hr sr bs) and
+/// its length in `text`.
 pub(crate) fn genitive_of_one(lang: Lang, text: &[char]) -> Option<(char, &'static str, usize)> {
     let len = |f: &str| {
         let mut i = 0;
@@ -336,7 +333,7 @@ fn phrase_gender(lang: Lang, forms: &[&'static str]) -> Option<char> {
     })
 }
 
-/// The gender of a noun that the program writes or the CLDR counts, in the nominative or accusative. `one`: after one.
+/// `one`: after one.
 pub(crate) fn known(lang: Lang, w: &str, one: bool) -> Option<char> {
     written(lang, w, one).or_else(|| table().gender.get(&(lang, w)).copied()).or_else(|| crate::slavic_num::counted_gender(lang, w))
 }
@@ -387,7 +384,6 @@ fn gender(lang: Lang, w: &str) -> Option<char> {
     }
     let ends = |e: &[&str]| w.chars().count() > 5 && e.iter().any(|x| w.ends_with(x));
     match lang {
-        // the endings and their exceptions by the articles before 2,400 such nouns in sentences of Tatoeba
         Lang::De if ends(&["sprung", "schwung", "scheit"]) => Some('m'),
         Lang::Fr if w.ends_with("squelette") || matches!(w, "bastion" | "cation") => None,
         Lang::De => ends(&["ung", "heit", "keit", "schaft", "tion", "tät"]).then_some('f').or_else(|| ends(&["chen", "lein"]).then_some('n')),
@@ -448,7 +444,6 @@ pub(crate) fn agree(lang: Lang, words: &mut [String], next: &str) {
         }
         (Lang::Cs, 'm') => "jeden",
         (Lang::Cs, 'n') => "jedno",
-        // one before a noun: en.wikipedia.org, Tamil / Telugu / Malayalam grammar
         (Lang::Ta, _) if last == "ஒன்று" => "ஒரு",
         (Lang::Te, _) if last == "ఒకటి" => "ఒక",
         (Lang::Ml, _) if last == "ഒന്ന്" => "ഒരു",

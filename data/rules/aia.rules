@@ -1,8 +1,6 @@
-// Arosi (Makira, Solomon Islands). The spelling is phonemic (Wikipedia "Arosi language", after Lynch and Horoi 2002); ' is the glottal stop.
-// Sources: that page (consonants and vowels, long vowels written double, b d g without a nasal); R. H. Codrington, The Melanesian Languages (1885), "Wano"
-// (a dialect three miles away: hard g, glottal stop in the place of the Melanesian g).
+// Arosi (Makira, Solomon Islands). The spelling is phonemic; ' is the glottal stop.
 // Not in the spelling: the glide j next to i; books for native use often leave the glottal stop out.
-// No rule for word stress was found, so none is written. Numbers: the page above and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Arosi".
+// No rule for word stress was found, so none is written.
 // The rest after hundreds and thousands is joined with mana, as after the tens. Zero is Pijin siro.
 name = Arosi
 alias = arosi-makira

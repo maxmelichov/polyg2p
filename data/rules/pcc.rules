@@ -1,15 +1,11 @@
-// Bouyei (Guizhou, China), the Latin spelling of 1985 (Wangmo base).
-// Sources: Wikipedia "Bouyei language" and https://zh.wikipedia.org/wiki/布依语: initials, finals, tone letters and their contours. Each syllable is initial, final, tone letter. The spelling says
-// all but the cut between syllables: an initial is a consonant before a vowel, the tone letters l z c x s h t (native) q j f y (loans) end one.
-// Notation: tones 1 to 8 as ˨˦ ˩ ˥˧ ˧˩ ˧˥ ˧ ˧˥ ˧; the tones of Chinese loans have the contour of the native tone the source pairs them with (q ˨˦, j ˥˧,
-// f ˧˩, y ˧). oo, ee, oi are long before a final (the vowel table has oː; e has the same place in the system).
-// Numbers: digits and ten from the numeral entries of the English Wiktionary; the way they are joined from Sun Hongkai in Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), which stops at 2000 and has the words ȵi⁶ (2 in 12, 20), it⁷ (11) and paːʔ⁷ (100), spelled here nyih idt bagt by the
-// letter table. No thousand with a known spelling: 1000 and above are read digit by digit.
+// Bouyei (Guizhou, China), the Latin spelling of 1985 (Wangmo base). Each syllable is initial, final, tone letter. The spelling says all but the cut between
+// syllables: an initial is a consonant before a vowel, the tone letters l z c x s h t (native) q j f y (loans) end one.
+// Notation: tones 1 to 8 as ˨˦ ˩ ˥˧ ˧˩ ˧˥ ˧ ˧˥ ˧; the tones of Chinese loans have the contour of the native tone the source pairs them with (q ˨˦, j ˥˧, f ˧˩, y
+// ˧). oo, ee, oi are long before a final (the vowel table has oː; e has the same place in the system). No thousand with a known spelling: 1000 and above are read
+// digit by digit.
 name = Bouyei
 alias = buyi
 script = Latn
-gold = pcc_latn_broad
 status = indicative
 thousands = ,
 

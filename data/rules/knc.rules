@@ -1,11 +1,8 @@
-// Kanuri (Central Kanuri, Yerwa: the dialect of Maiduguri), Standard Kanuri Orthography of 1975.
-// Sources: J. P. Hutchison, "Introduction to the Kanuri Language" (African Language Materials Archive: letters by place and manner, what
-// the spelling does not show); Wikipedia "Kanuri language" (alphabet, IPA table, allophones, after Hutchison 1981 and Cyffer 1998). Number words:
-// N. Cyffer in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), in the spelling of the orthography; 31 and up like his 21 (findin,
-// with n), and what follows a hundred or a thousand has that n too, which tells 1002 (dəwu indin) from 2000 (dəwu indi).
-// c j are t͡ʃ d͡ʒ, sh ʃ, ny ɲ, ɍ ɽ, ə (also typed ǝ ә) ə. The weakened b and f are already written w. f is ɸ before o u; l is ɭ before i;
-// g between vowels is ɣ next to ə (déɣə, ləɣár: Cyffer); n is ŋ before k g. Tone is not written; a mark an author writes is read (˥ acute, ˩ grave, ˥˩ circumflex).
-// 0, 1,011 to 1,099 and the numbers above 99,999 are read in English; this is our choice, no source for the language says so.
+// Kanuri (Central Kanuri, Yerwa: the dialect of Maiduguri), Standard Kanuri Orthography of 1975. Number words: 31 and up like his 21 (findin, with n), and what
+// follows a hundred or a thousand has that n too, which tells 1002 (dəwu indin) from 2000 (dəwu indi).
+// c j are t͡ʃ d͡ʒ, sh ʃ, ny ɲ, ɍ ɽ, ə (also typed ǝ ә) ə. The weakened b and f are already written w. f is ɸ before o u; l is ɭ before i; g between vowels is ɣ
+// next to ə (déɣə, ləɣár); n is ŋ before k g. Tone is not written; a mark an author writes is read (˥ acute, ˩ grave, ˥˩ circumflex).
+// 0, 1,011 to 1,099 and the numbers above 99,999 are read in English; this is our choice.
 name = Kanuri
 alias = kau kr kanuri yerwa
 script = Latn
@@ -19,7 +16,7 @@ T = 1 3 4 5
 C = b c d f g h j k l m n p q r ɍ s t v w x y z
 
 [pre]
-// r with a stroke over it, as typed in the dictionary of Niger (ACL W12-1303, in French; it marks tone with the same accents)
+// r with a stroke over it
 r̵ > ɍ
 r̶ > ɍ
 [ǝәǝ] > ə
@@ -54,8 +51,6 @@ i1i > ii1
 o1o > oo1
 u1u > uu1
 ə1ə > əə1
-// the coordinating -a (Abdu-a maləm-a "Abdou and the teacher") doubles a consonant before it in speech, not in the spelling: arrêté 0213 of Niger
-// (1999) on the spelling of Kanuri, as given in ACL W12-1302 (in French), 4.2.4
 b > bb / _-a#
 d > dd / _-a#
 f > ff / _-a#

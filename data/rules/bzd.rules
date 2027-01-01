@@ -1,14 +1,11 @@
-// Bribri (Costa Rica, Panama) in the spelling of the University of Costa Rica: vowels a e = [ɛ] ë = [ɪ] i o = [ɔ] ö = [ʊ] u; pp tt kk long, tch = long [t͡ʃ],
-// tk = [t͡kʲ], ch = [t͡ʃ], ts, sh = [ʃ], j = [h], l = the flap [ɽ], r = [ɾ], rr = [r], y = [ɟ], ' = [ʔ].
-// Nasal vowels: a tilde (ã), in older texts a line below (a̱); a vowel after m n ñ is nasal without a mark. Tone: grave = high or rising, acute = falling, no mark = low
-// or unstressed (no sign).
+// Bribri (Costa Rica, Panama) in the spelling of the University of Costa Rica: vowels a e = [ɛ] ë = [ɪ] i o = [ɔ] ö = [ʊ] u; pp tt kk long, tch = long [t͡ʃ], tk
+// = [t͡kʲ], ch = [t͡ʃ], ts, sh = [ʃ], j = [h], l = the flap [ɽ], r = [ɾ], rr = [r], y = [ɟ], ' = [ʔ].
+// Nasal vowels: a tilde (ã), in older texts a line below (a̱); a vowel after m n ñ is nasal without a mark. Tone: grave = high or rising, acute = falling, no
+// mark = low or unstressed (no sign).
 // The spelling hides: the nasal vowel after m n ñ (shown here); b between vowels is also [β]; the vowels that fast speech drops in the first syllables.
 // Stress goes with the tone of the last syllable of the root; endings follow it, so no mark is given.
 // i at the start of a word before a vowel and between two vowels is read as the glide j.
-// Sources: Wikipedia "Bribri language" (alphabet with values after Jara and García 2013, sounds, tone marks); es.wikipedia "Idioma bribri" (sounds, the marks);
-// fr.wikipedia "Bribri" (the older line below).
-// Numbers for people, 1 to 99, 100, 200, 1000 and 2000: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Bribri" (P. and L. Williams); others digit by
-// digit. Things have ét, böt, mañat for 1 to 3. Zero is Spanish.
+// Others digit by digit. Things have ét, böt, mañat for 1 to 3. Zero is Spanish.
 name = Bribri
 alias = bribri-cr bzd-cr
 script = Latn

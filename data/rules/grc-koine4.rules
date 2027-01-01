@@ -1,8 +1,5 @@
-// Koine Greek of the 4th century AD (polytonic spelling).
-// Sounds: the "4th CE Koine" line that Wiktionary writes ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ), compared with
-// https://en.wikipedia.org/wiki/Koine_Greek_phonology . Against the 1st century: β δ γ and φ θ χ are fricatives (β ɸ still bilabial), h is
-// gone, η is i, the second part of αυ ευ is β (ɸ before a voiceless consonant), velars are palatal before e and i
-// sounds; αι is still ɛ, υ and οι still y.
+// Koine Greek of the 4th century AD (polytonic spelling). Against the 1st century: β δ γ and φ θ χ are fricatives (β ɸ still bilabial), h is gone, η is i, the
+// second part of αυ ευ is β (ɸ before a voiceless consonant), velars are palatal before e and i sounds; αι is still ɛ, υ and οι still y.
 name = Koine Greek (4th century)
 alias = grc-koi4 grc-x-koine4
 script = Grek

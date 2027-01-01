@@ -1,13 +1,11 @@
 // Chuanqiandian Miao (Hmong of Sichuan, Guizhou and Yunnan), the Latin alphabet of 1957, revised after 1980, made for the speech of Dananshan (Bijie). A syllable
 // is a consonant, a vowel with or without n, ng, and a tone letter that is no sound: b ˦˧, x ˧˩, d ˥, l ˨˩, t ˦, s ˩˧, k ˧, f ˨˦.
 // The spelling of the same language outside China is another one: mww.rules, hnj.rules.
-// Source: https://zh.wikipedia.org/wiki/苗语川黔滇次方言 (consonants, vowels, tones with their letters).
-// Notation: stops, affricates and voiced consonants are breathy with the tones l and s: the breath is written on the tone. i is ɨ after z c s and
-// after zh ch sh r; u is y after j q x y ni; tl dl are the laterally released t. The syllable l (loans) is l̩.
-// Not written in the spelling: the change of tone in nouns of two parts and after numerals (after b and x: x l f > s, d > t, t > k; "juax jouf
-// 90" with the tone of s, same page). [num] has it in the tens and hundreds; in written text it is not made, since it depends on the kind of word.
-// Numbers: "Dananshan Miao" in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), spelled by the table. No word for zero.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Notation: stops, affricates and voiced consonants are breathy with the tones l and s: the breath is written on the tone. i is ɨ after z c s and after zh ch sh
+// r; u is y after j q x y ni; tl dl are the laterally released t. The syllable l (loans) is l̩.
+// Not written in the spelling: the change of tone in nouns of two parts and after numerals (after b and x: x l f > s, d > t, t > k; "juax jouf 90" with the tone
+// of s, same page). [num] has it in the tens and hundreds; in written text it is not made, since it depends on the kind of word. No word for zero.
+// 0 is read in Mandarin; this is our choice.
 name = Chuanqiandian Miao
 alias = chuanqiandian hmong-cn
 script = Latn

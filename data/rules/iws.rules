@@ -1,7 +1,7 @@
 // Sepik Iwam (May River, East Sepik, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Sepik Iwam" (table of letters and sounds after the phonology data of 2011 and Laszlo and Rehburg 1970, allophones); Wikipedia "Sepik Iwam language" (the same sounds, ə for ɨ).
-// wh mh nh yh are the voiceless w m n j. Two vowels, also two alike, are a sequence. k between vowels is ɣ or x: ɣ is written. y is j. l, f, v and j are only in names. Stress is not described: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// wh mh nh yh are the voiceless w m n j. Two vowels, also two alike, are a sequence. k between vowels is ɣ or x: ɣ is written. y is j. l, f, v and j are only in
+// names. Stress is not described: none is marked.
+// Digits are read in Tok Pisin; this is our choice.
 name = Sepik Iwam
 alias = sepik-iwam yawenian
 script = Latn

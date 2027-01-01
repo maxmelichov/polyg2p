@@ -1,11 +1,7 @@
 // East Frisian Low Saxon (Oostfreesk Platt) in the spelling of the Ostfriesische Landschaft (rules of 2010), the one taught in schools.
-// Sources: "Schreibregeln für das ostfriesische Niederdeutsch" of the Ostfriesische Landschaft (length, open syllables, a between a
-// and o, final g, sch, sp st sl, weak short words, ordinals); German Wikipedia "Ostfriesisches Platt" (table of sounds with example
-// words); English Wikipedia "Gronings dialect" (ee oo aa of East Frisian). Tens and hundreds: O. D. Feldmann, "Oostfräisk Leerbauk"
-// (another spelling, written over into this one).
-// oo is aʊ, ee æɪ, ei and ai aɪ, a long a is ɔː, ie iː. What the spelling does not show: the dialects differ, oo is also oʊ (Boom) and ee also eː; the
-// over-long vowel of words that lost an -e (Katt, Sünn) is written short, a before r and two consonants long. sch is ʃ (sk in the west).
-// No stress is marked: the sources give no rule. The newer spelling of H. Weigelt (ğ, ó, äi, au) is not read.
+// oo is aʊ, ee æɪ, ei and ai aɪ, a long a is ɔː, ie iː. What the spelling does not show: the dialects differ, oo is also oʊ (Boom) and ee also eː; the over-long
+// vowel of words that lost an -e (Katt, Sünn) is written short, a before r and two consonants long. sch is ʃ (sk in the west).
+// No stress is marked: the sources give no rule. The newer spelling with (ğ, ó, äi, au) is not read.
 name = East Frisian Low Saxon
 alias = east-frisian-low-saxon ostfriesisch oostfreesk
 script = Latn

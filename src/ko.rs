@@ -27,13 +27,12 @@
 //! * **palatalisation** of ㄷ ㅌ before the suffix 이 (`같이` katɕhi, `굳이` kudʑi) and 히
 //!   (`닫히다` tatɕhida).
 //!
-//! Notation follows espeak-ng's `ko` voice (`ɐ ʌ ɯ ɛ`, `ɕ`, `dʑ`, `ɾ` onset / `ɫ` final, aspirates as
-//! letter + `h`, `ɡ d b dʑ` between voiced sounds). Where it differs on purpose: espeak writes the
-//! tense stops as `q`, `t-`, `p-` and applies none of the sound changes above (`국물` ɡˈuqmuɫ,
-//! `같이` ɡˈɐtɕhi, `학교` hˈɐqk-jo); here tense stops are `k͈ t͈ p͈ s͈ tɕ͈` and the changes are made.
-//! Word-initial lenis stops are voiceless (`k t p tɕ`; WikiPron `k a̠`), espeak voices ㄱ ㄷ there.
-//! Stress is espeak's placement (Korean has none): `ˈ` before the vowel of the first syllable with
-//! a final consonant (else the first), `ˌ` on every second syllable after it.
+//! Notation follows espeak-ng's `ko` voice (`ɐ ʌ ɯ ɛ`, `ɕ`, `dʑ`, `ɾ` onset / `ɫ` final, aspirates as letter + `h`, `ɡ d b dʑ` between voiced sounds). Where it
+//! differs on purpose: espeak writes the tense stops as `q`, `t-`, `p-` and applies none of the sound changes above (`국물` ɡˈuqmuɫ, `같이` ɡˈɐtɕhi, `학교` hˈɐqk-jo);
+//! here tense stops are `k͈ t͈ p͈ s͈ tɕ͈` and the changes are made.
+//! Word-initial lenis stops are voiceless (`k t p tɕ`), espeak voices ㄱ ㄷ there.
+//! Stress is espeak's placement (Korean has none): `ˈ` before the vowel of the first syllable with a final consonant (else the first), `ˌ` on every second
+//! syllable after it.
 //!
 //! The genitive 의 at the end of a word is `e` (`나라의`), as speakers say it (Rule 5 allows it).
 //!
@@ -88,8 +87,7 @@ fn decompose(c: char) -> Option<Syl> {
     Some(Syl { on: L[(i / 588) as usize], v: V[((i % 588) / 28) as usize], co: T[(i % 28) as usize], ch: c, start: false, tense: false, insert: false, neutral: false, plain: false })
 }
 
-/// Chinese characters in their Sino-Korean reading: 北京에 is 북경에. `None` when there are none.
-/// data/ko_hanja.txt: Unihan kHangul, written by tools/build_ko_hanja.py (Unicode License v3).
+/// Chinese characters in their Sino-Korean reading: 北京에 is 북경에. `None` when there are none. data/ko_hanja.txt: Unihan kHangul (Unicode License v3).
 fn hanja(text: &str) -> Option<String> {
     let han = |c: char| matches!(c, '\u{3400}'..='\u{4dbf}' | '\u{4e00}'..='\u{9fff}' | '\u{f900}'..='\u{faff}' | '\u{20000}'..='\u{323af}');
     if !text.contains(han) {
@@ -713,7 +711,7 @@ fn syllables(w: &str) -> Vec<Syl> {
 }
 
 /// Nouns that end in 의; elsewhere a final 의 before another word is the genitive.
-const UI_NOUNS: &str = "회의 주의 의의 논의 정의 합의 동의 결의 강의 문의 협의 토의 건의 항의 모의 고의 편의 유의 본의 성의 호의 예의 거의 무의 심의 열의 창의 발의 명의 적의 임의 경의 악의 선의 제의 상의 하의 탈의 수의 신의 자의 타의 축의 조의 혐의 이의 재의 진의 도의 유의";
+const UI_NOUNS: &str = "회의 주의 의의 논의 정의 합의 동의 결의 강의 문의 협의 토의 건의 항의 모의 고의 편의 유의 본의 성의 호의 예의 거의 무의 심의 열의 창의 발의 명의 적의 임의 경의 악의 선의 제의 상의 하의 탈의 수의 신의 자의 타의 축의 조의 혐의 이의 재의 진의 도의";
 
 /// Does the word end in the adnominal ending -ㄹ (할, 있을, 만들어질)? The object particle 을 / 를 does not count.
 fn adnominal_l(w: &[Syl]) -> bool {
@@ -992,7 +990,6 @@ pub fn prenormalize(text: &str) -> String {
         }
         if c[i].is_ascii_digit() && !prev.is_ascii_alphabetic() {
             let (a, la, j) = run(i);
-            // 2024-03-05, 2024.3.5., 2024/3/5
             if la == 4 && matches!(at(j), '-' | '.' | '/') && dig(j + 1) {
                 let (m, lm, k) = run(j + 1);
                 if at(k) == at(j) && dig(k + 1) {

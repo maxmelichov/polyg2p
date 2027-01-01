@@ -1,14 +1,12 @@
-// Punjabi in Shahmukhi, the Perso-Arabic script of Pakistan (Gurmukhi is `pa`, src/pa.rs; the notation of the tones is the same).
-// Sources: Wikipedia "Shahmukhi" (letter values, vowel signs, aspirates), "Punjabi language" (tones and where they come from, doubling);
-// number words: English Wiktionary, number list for Western Punjabi. The common part (letters, vowels that are not written) is in hnd.rules.
-// Q. Hussain et al., "Punjabi (Lyallpuri variety)", Journal of the IPA 50 (2020), doi 10.1017/S0025100319000021: tones, stress by weight, doubling after central vowels
-// only, n before palatals and velars, ɳ and ɭ never at the start. The WikiPron list pan_arab_broad (dev part): the infinitive in ɳaː, naː after ر ڑ ن, doubling.
-// Tone: گھ جھ ڈھ دھ بھ at the start of a word are k t͡ʃ ʈ t p with the low tone ˩ on the vowel, elsewhere they are plain and the vowel before
-// has the high tone ˥, as before a lost ہ.
+// Punjabi in Shahmukhi, the Perso-Arabic script of Pakistan (Gurmukhi is `pa`, src/pa.rs; the notation of the tones is the same). The common part (letters,
+// vowels that are not written) is in hnd.rules.
+// Tones, stress by weight, doubling after central vowels only, n before palatals and velars, ɳ and ɭ never at the start. The infinitive in ɳaː, naː after ر ڑ ن,
+// doubling.
+// Tone: گھ جھ ڈھ دھ بھ at the start of a word are k t͡ʃ ʈ t p with the low tone ˩ on the vowel, elsewhere they are plain and the vowel before has the high tone
+// ˥, as before a lost ہ.
 name = Western Punjabi
 alias = pa-arab pa-pk punjabi-shahmukhi lah
 script = Arab
-gold = pan_arab_broad
 status = indicative
 decimal = اِعشَارِیَہ  // the Urdu word, no source for Punjabi
 include = hnd
@@ -112,7 +110,7 @@ antepenult
 ہے ɦˈɛː
 کہ kˈɪ
 بہت bˈɔː˥t
-// tools/pnb_words.py: from the Gurmukhi spelling of the same word
+// from the Gurmukhi spelling of the same word
 آؤگا aːˈuːɡaː
 آؤگی aːˈuːɡiː
 آؤں ˈaːũː
@@ -6490,5 +6488,4 @@ antepenult
 10000000: << کَروڑ[ >>]
 
 [units]
-// the word as in Punjabi Wikipedia
 km = کِلومیٹر

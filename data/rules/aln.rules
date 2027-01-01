@@ -1,16 +1,11 @@
-// Gheg Albanian, the dialect of northern Albania, Kosovo and North Macedonia. It is written with the Albanian alphabet of 1908;
-// the circumflex (in some texts the tilde) marks the nasal vowels, which the standard language does not have.
-// Sources: Wikipedia "Albanian alphabet" and "Albanian language" (letters, sounds; "ë is lost at the end of the word", "the
-// stress is fixed mainly on the last syllable"), "Gheg Albanian" (nasal vowels, q gj as tʃ dʒ in the Northeast, œ);
-// lexilogos.com, Albanian keyboard (circumflex = nasal). Stress: the last syllable of the stem, not the inflected endings nor ë; the
-// endings and the exceptions are those of the package's standard Albanian (src/sq.rs), shortened.
-// Here q gj are the affricates of Kosovo; Shkodër has the palatal stops.
-// Long vowels: at the end of a word under stress and before a lost final ë (F. Ollomani, "E folmja e Lumës, pasuri e gegërishtes verilindore", eprints.unite.edu.mk/535, in Albanian);
-// where the acute is written, it marks a long vowel (rules of the Literary Commission of Shkodër, 1917, in A. Osmani's thesis on Gheg writers, University of Shkodër, in Albanian).
-// What the spelling does not show: other long vowels, nasal vowels in texts without the circumflex, stress of loans and of the
-// participles in -u -ue (me punu).
-// Numbers: the standard number words with the Gheg nji (one) and nândë (nine; Wikipedia "Gheg Albanian") in the compounds too: njizet is so
-// written in Gheg texts (Fishta), the other compounds follow it.
+// Gheg Albanian, the dialect of northern Albania, Kosovo and North Macedonia. It is written with the Albanian alphabet of 1908; the circumflex (in some texts the
+// tilde) marks the nasal vowels, which the standard language does not have. Stress: the last syllable of the stem, not the inflected endings nor ë; the endings
+// and the exceptions are those of the package's standard Albanian (src/sq.rs), shortened.
+// Here q gj are the affricates of Kosovo.
+// Long vowels: at the end of a word under stress and before a lost final ë; where the acute is written, it marks a long vowel.
+// What the spelling does not show: other long vowels, nasal vowels in texts without the circumflex, stress of loans and of the participles in -u -ue (me punu).
+// Numbers: the standard number words with the Gheg nji (one) and nândë (nine) in the compounds too: njizet is so written in Gheg texts (Fishta), the other
+// compounds follow it.
 name = Gheg Albanian
 alias = gheg sq-gheg
 script = Latn
@@ -113,7 +108,6 @@ last {SV}
 first
 
 [final]
-// ë at the end is silent, but the stress stays, and the vowel before it is long (rrugë rˈuːɡ): sq.wikipedia.org "Gegërishtja", Zanoret hundore
 ˈ{SV} > ˈ{SV}ː / _{K}+ə#
 // most stressed vowels at the end of a word are long too (dre, bri, hato)
 ˈ{SV} > ˈ{SV}ː / _#

@@ -1,9 +1,9 @@
 //! 1 and 2 (and the numbers that end in them) agree in gender with the counted noun: bg `две книги`, hr `dvije žene`, sr `dve žene`,
 //! mk `две книги`, lt `dvi knygos`, pt `duas casas`, ro `două case`. The Slavic languages of slavic_num.rs do this with their cases.
 //!
-//! The gender comes from the ending of the noun. hr sr bs lt: the form after 2 shows it (hr žene : grada, lt knygos : vyrai). bg: a masculine
-//! noun takes the count form in -а after 2 (два стола), the plural in -и is feminine. mk pt ro: a decision list over endings, `data/num_gender.tsv`
-//! (tools/num_gender.py); a word the list does not cover leaves the number as it is. Checked on the pairs "two + noun" of the Tatoeba sentences (CC BY).
+//! The gender comes from the ending of the noun. hr sr bs lt: the form after 2 shows it (hr žene: grada, lt knygos: vyrai). bg: a masculine noun takes the count
+//! form in -а after 2 (два стола), the plural in -и is feminine. mk pt ro: a decision list over endings, `data/num_gender.tsv`; a word the list does not cover
+//! leaves the number as it is.
 
 use crate::cursor::Cursor;
 use crate::counted::written;
@@ -152,8 +152,8 @@ fn gender(lang: Lang, w: &str, one: bool) -> Option<G> {
     }
 }
 
-/// Is `n`, written without a grouping sign, the year 1100 to 2099 and not a count of the word `w` after it? `prev` is the word before it,
-/// `prev2` the one before that. A year has no gender: pt `Em 2022 muitas empresas`, ro `În 2022 toate`, bg `През 2022 нови`.
+/// Is `n`, written without a grouping sign, the year 1100 to 2099 and not a count of the word `w` after it? `prev` is the word before it, `prev2` the one before
+/// that.
 fn year(lang: Lang, n: u128, prev: &str, prev2: &str, w: &str, de: bool) -> bool {
     if !(1100..=2099).contains(&n) {
         return false;

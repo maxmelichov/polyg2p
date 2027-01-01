@@ -1,15 +1,11 @@
-// Kuy (Kui, Suay; Kuy Kuy of Samrong Thap, Surin, Thailand), Thai letters.
-// Source: B. M. Johnston, "Kuy", in W. A. Smalley (ed.), Phonemes and Orthography: Language Planning in Ten Minority Languages of Thailand (Pacific Linguistics
-// C-43, 1976): the table "Spelling Kuy with Thai characters", the list of clusters, the syllable types and a transcribed text. The spelling was used for
-// the New Testament, primers and hymns.
-// The sign ่ marks the low register, a breathy vowel, written with ̤ here; k c t p before one are ข ฉ ถ ผ. บ ด are p t at the end of a syllable, ห้ is ʔ after a long
-// vowel, a short vowel without a final consonant ends in ʔ except the a of a presyllable. An unwritten vowel is o. แ–ิ แ–อ are ʌː, –อา ɑː, ัอ ɑ.
+// Kuy (Kui, Suay; Kuy Kuy of Samrong Thap, Surin, Thailand), Thai letters. The spelling was used for the New Testament, primers and hymns.
+// The sign ่ marks the low register, a breathy vowel, written with ̤ here; k c t p before one are ข ฉ ถ ผ. บ ด are p t at the end of a syllable, ห้ is ʔ after a
+// long vowel, a short vowel without a final consonant ends in ʔ except the a of a presyllable. An unwritten vowel is o. แ–ิ แ–อ are ʌː, –อา ɑː, ัอ ɑ.
 // Short e ɛ and short ə ʌ are one vowel each (written ɛ ʌ here, as there). The weak presyllable is never stressed: the stress is on the last syllable.
 // The ʔ before nasals, the light breath of p t c k before breathy vowels and the glide before final c ɲ are predictable there and not written.
 // Spellings of Laos (Lao letters) and Cambodia (Khmer letters) are not covered.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kuy" (F. van der Haak): the Kuy words are 1 to 13, 20 and 100 to 2000 (ruʌj
-// and pa̤n from Thai); it says that 14 to 19, 21 to 29 and 30 to 90 are the Thai numerals: written here as the Thai words with the letters of this
-// spelling, so without the Thai tones. 0 and the words above a thousand are the Thai ones too.
+// Numbers: the Kuy words are 1 to 13, 20 and 100 to 2000 (ruʌj and pa̤n from Thai); it says that 14 to 19, 21 to 29 and 30 to 90 are the Thai numerals: written
+// here as the Thai words with the letters of this spelling, so without the Thai tones. 0 and the words above a thousand are the Thai ones too.
 name = Kuy
 alias = suay kuay kdt-th
 script = Thai

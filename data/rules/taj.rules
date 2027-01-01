@@ -1,13 +1,8 @@
-// Eastern Tamang (Nepal, Sikkim), Devanagari as it is used in print. There is no fixed standard, and the four tones are not
-// written, so the output has none.
-// Sources: https://en.wikipedia.org/wiki/Tamang_language (sounds: a e i o u, ts tsʰ, ʈ, no ɲ, no voiced stops of their own);
-// A. & D. R. Regmi, "Proposing a functional orthography for Lhowa" (Nepalese Linguistics 2025: how Devanagari is used for the
-// languages of this group: च t͡s, ज d͡z, a consonant with ह is murmured); K. Chalise after A. Yonjan in Chan's "Numeral
-// Systems of the World's Languages" (Numeralbank copy), which writes ɡik 1, n̤i 2, du 6, bre 8.
+// Eastern Tamang (Nepal, Sikkim), Devanagari as it is used in print. There is no fixed standard, and the four tones are not written, so the output has none.
 // Notation: ग द ब ज ड are ɡ d b d͡z ɖ as in that list: the sound goes with the low tones, and is voiced only in part of the words.
-// म्ह न्ह ङ्ह ल्ह र्ह are murmured mʱ nʱ ŋʱ lʱ rʱ. The page has length as a contrast, but texts write आ ई ऊ by the habit of Nepali: only
-// visarga is read as length. The inherent vowel is dropped at the end of a word and before a consonant with a vowel, as in Nepali.
-// Numbers: Chalise's list in Devanagari; 21 to 29 count by the score there (khal-gi-si-), the others by tens.
+// म्ह न्ह ङ्ह ल्ह र्ह are murmured mʱ nʱ ŋʱ lʱ rʱ. The page has length as a contrast, but texts write आ ई ऊ by the habit of Nepali: only visarga is read as
+// length. The inherent vowel is dropped at the end of a word and before a consonant with a vowel, as in Nepali.
+// Numbers: 21 to 29 count by the score there (khal-gi-si-), the others by tens.
 name = Eastern Tamang
 alias = tamang
 script = Deva

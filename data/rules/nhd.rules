@@ -1,14 +1,12 @@
-// Chiripá (Ava Guarani, Nhandewa; Paraguay, Brazil), the school alphabet of Paraguay (UNICEF and Ministry of Education, "Pueblo Ava Guaraní", 2022):
-// a ã ch e ẽ g g̃ i ĩ j k m mb n nd ng nt ñ o õ p r s t u ũ v y ỹ and the apostrophe. Its files print g̃ as ç (oeja açua = ag̃ua); the nasal sign
-// is typed as tilde, diaeresis or circumflex. The Brazilian spellings tx dj ts gw kw nh are read too.
-// Letter values: C. P. G. Costa, "Fonologia do Nhandewa-Guarani Paulista-Paranaense" (LIAMES 3, 2003) and Wikipedia "Ava Guarani dialect": ch t͡ʃ, s t͡s (s in
-// some words), j d͡ʒ before an oral and ɲ before a nasal vowel, e ɛ, o ɔ, g ɰ, ku kʷ and gu w before a vowel (ɡʷ in part of the speech),
-// v ʋ (w or v by area); g̃ ŋ from "Guarani alphabet". Costa finds h lost; the texts of Paraguay write it here and there, it is read h.
-// Stress on the last syllable (Costa), on a nasal vowel before a last i (mokõi, W. Dietrich in Chan's
-// "Numeral Systems of the World's Languages"); the acute of the texts marks another place ("Guarani alphabet"). Vowels before a nasal vowel and before m n ñ mb nd ng are
-// nasal (pytã, memby in Costa's list), and so is the vowel after m n ñ g̃ (Wikipedia: mb nd are [m n] before nasal vowels).
-// Numbers: peteĩ, mokõi, mbohapy, irundy are the only words recorded (W. Dietrich in Chan's list, who thinks there may be no others). From five on, and for zero, the Spanish
-// words of Paraguay are read: a choice of this file, not of a source.
+// Chiripá (Ava Guarani, Nhandewa; Paraguay, Brazil), the school alphabet of Paraguay (UNICEF and Ministry of Education, "Pueblo Ava Guaraní", 2022): a ã ch e ẽ g
+// g̃ i ĩ j k m mb n nd ng nt ñ o õ p r s t u ũ v y ỹ and the apostrophe. Its files print g̃ as ç (oeja açua = ag̃ua); the nasal sign is typed as tilde, diaeresis
+// or circumflex. The Brazilian spellings tx dj ts gw kw nh are read too.
+// Letter values: ch t͡ʃ, s t͡s (s in some words), j d͡ʒ before an oral and ɲ before a nasal vowel, e ɛ, o ɔ, g ɰ, ku kʷ and gu w before a vowel (ɡʷ in part of
+// the speech), v ʋ (w or v by area); g̃ ŋ from "Guarani alphabet". The texts of Paraguay write it here and there, it is read h.
+// Stress on the last syllable, on a nasal vowel before a last i (mokõi); the acute of the texts marks another place ("Guarani alphabet"). Vowels before a nasal
+// vowel and before m n ñ mb nd ng are nasal (pytã), and so is the vowel after m n ñ g̃ (mb nd are [m n] before nasal vowels).
+// Numbers: peteĩ, mokõi, mbohapy, irundy are the only words recorded. From five on, and for zero, the Spanish words of Paraguay are read: a choice of this file,
+// not of a source.
 name = Chiripá
 alias = chiripá chiripa ava-guarani nhandewa
 script = Latn

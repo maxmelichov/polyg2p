@@ -1,6 +1,5 @@
-//! The Finnish boundary-gemination model (data/fi-ctx.g2p): pins of its decisions on sentences whose reading is
-//! fixed by grammar (VISK § 34, § 107-§ 120), and the fallback without the file (no gemination for the forms it
-//! decides). Not a result: the model is scored on a locked set, see docs/heteronyms.md.
+//! The Finnish boundary-gemination model (data/fi-ctx.g2p): pins of its decisions on sentences whose reading is fixed by grammar (VISK § 34, § 107-§ 120), and the
+//! fallback without the file (no gemination for the forms it decides).
 use polyg2p::{G2p, Lang};
 use std::path::Path;
 

@@ -1,16 +1,12 @@
-// Ternate (Ternate and Halmahera, North Moluccas), Latin letters after the Indonesian model: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ], y = [j],
-// r = the flap [ɾ]; a doubled last vowel is long and stressed.
-// Sources: F. S. Watuseke, "The Ternate language" (Pacific Linguistics A-73, 1991: letters, long vowels, numbers; note on the word stress by
-// the editor C. L. Voorhoeve); Wikipedia "Ternate language" (phonemes after Hayami-Allen 2001).
-// Stress: the last syllable but one; a written accent or a doubled last vowel moves it. Compounds with a one-syllable second part (dagimói)
-// have it at the end, which the spelling does not show. The glottal stop before a first vowel and between like vowels is not phonemic: left out.
-// Numbers: nyagimói se rimói 11, raturomdidi se rimói 201, calamói raturomtoha nyagirara se raha 1564; a million is the Indonesian juta (not in the
-// source).
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Ternate (Ternate and Halmahera, North Moluccas), Latin letters after the Indonesian model: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ], y = [j], r = the flap [ɾ];
+// a doubled last vowel is long and stressed.
+// Stress: the last syllable but one; a written accent or a doubled last vowel moves it. Compounds with a one-syllable second part (dagimói) have it at the end,
+// which the spelling does not show. The glottal stop before a first vowel and between like vowels is not phonemic: left out.
+// Numbers: nyagimói se rimói 11, raturomdidi se rimói 201, calamói raturomtoha nyagirara se raha 1564; a million is the Indonesian juta (not in the source).
+// 0 is read in Indonesian; this is our choice.
 name = Ternate
 alias = ternate tft-id
 script = Latn
-gold = tft_latn_broad tft_latn_narrow
 thousands = .
 numbers = id
 decimal = koma

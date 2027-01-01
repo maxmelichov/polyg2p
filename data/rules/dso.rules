@@ -1,8 +1,6 @@
 // Desia, Desiya, the Odia of Koraput and the common language of the hills of southern Odisha, in the Odia script.
-// Sources: Wikipedia "Odia script": the values of the letters, the sign ୍ for a consonant without a vowel; Wikipedia "Desia language": the sounds, no long
-// vowels, no aspirates, few ɳ, so the letters for them have the plain value.
-// ଅ is o: "An Adiwasi Oriya-Telugu-English Dictionary" (Central Institute of Indian Languages; archive.org dli.language.0087) has five vowels, with one o, and so has the list
-// of numbers; Wikipedia tells ɔ from o, the spelling does not. ä is written ଆ or ଏ. No source for the stress.
+// ଅ is o: "An Adiwasi Oriya-Telugu-English Dictionary" (Central Institute of Indian Languages) has five vowels, with one o, and so has the list of numbers. ä is
+// written ଆ or ଏ. No source for the stress.
 name = Desia
 alias = desiya koraputia
 script = Orya
@@ -72,8 +70,7 @@ X > 0
 none
 
 [num]
-// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Desiya" (F. Rau 2018): counted by twenties
-// zero is the Odia word
+// counted by twenties zero is the Odia word
 0: ଶୂନ
 1: ଏକ୍
 2: ଦୁଇ

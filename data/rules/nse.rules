@@ -1,11 +1,10 @@
 // Nsenga (ciNsenga; Zambia, Mozambique, Zimbabwe), the spelling with c for t͡ʃ, ch for its aspirate and ŵ.
-// Source: the grammar sketch of ciNsenga in the Afranaph Project (28 consonants, 5 vowels, table "Orthographic conventions": c t͡ʃ, ch t͡ʃʰ, sh ʃ, zh ʒ, j d͡ʒ,
-// ny ɲ, n'y ɳ, ng' ŋ, ŵ ʋ, y j, ph th kh, e ɛ, o ɔ; the penultimate vowel is lengthened; tone).
+// Letters and sounds: c t͡ʃ, ch t͡ʃʰ, sh ʃ, zh ʒ, j d͡ʒ, ny ɲ, n'y ɳ, ng' ŋ, ŵ ʋ, e ɛ, o ɔ.
 // The vowel before the last syllable is lengthened ("phonetically conditioned", page 1). The page does not say where; it is added here before a pause
 // (punctuation, the end of the text), as in Chichewa and other languages around it, not in every word. No statement on stress. ng is ŋɡ.
 // A written high or falling tone is read (˥ ˥˩); a syllable without a mark is low by the source, but most texts write no tone, so it gets no sign.
-// Without the circumflex (Senga, cisenga) w is w. Numbers: the source gives
-// bare stems (-mozi, -wili) that need the prefix of a noun; digits are read in English, the official language of Zambia: our choice.
+// Without the circumflex (Senga, cisenga) w is w. Numbers: the source gives bare stems (-mozi, -wili) that need the prefix of a noun; digits are read in English,
+// the official language of Zambia: our choice.
 name = Nsenga
 alias = nse-zm nse-mz cinsenga chinsenga
 script = Latn

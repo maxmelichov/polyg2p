@@ -1,12 +1,10 @@
-// Tlicho (Tłı̨chǫ Yatıì, Dogrib; Northwest Territories) in the standard spelling of the Dogrib Dictionary: the letter ı has no dot, the ogonek is
-// a nasal vowel, the grave accent low tone; high tone is not marked. A doubled vowel is long.
-// Sources: Wikipedia "Dogrib language" (letters with IPA, vowels, tone) and French Wikipedia "Tlicho (langue)" (alphabet after Saxon and Siemens
-// 1996). Number words: Tłı̨chǫ Online Dictionary (tlichodictionary.ca) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// b d g dz dl j gw are plain, p t k ts tł ch kw aspirated, a letter + ' ejective, mb nd nasal + voiced stop. l is the voiced lateral fricative of the
-// source table. Tones are Chao letters at the end of the syllable: high ˥, low ˩, long vowels with both ˥˩ ˩˥. No stress is described.
-// The numbers of Genesis 5 to 11 in the Tlicho Bible (ebible.org, words with digits beside them) join every part with daatsʼǫ̀ as here: łǫǫ̀tǫakwʼeènǫ-daatsʼǫ̀-
-// hoònǫ-daatsʼǫ̀-nàke 912. It has the hundreds in -akwʼeènǫ, the dictionary in -lakwʼıènǫ.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Tlicho (Tłı̨chǫ Yatıì, Dogrib; Northwest Territories) in the standard spelling of the Dogrib Dictionary: the letter ı has no dot, the ogonek is a nasal vowel,
+// the grave accent low tone; high tone is not marked. A doubled vowel is long.
+// b d g dz dl j gw are plain, p t k ts tł ch kw aspirated, a letter + ' ejective, mb nd nasal + voiced stop. l is the voiced lateral fricative of the source
+// table. Tones are Chao letters at the end of the syllable: high ˥, low ˩, long vowels with both ˥˩ ˩˥. No stress is described.
+// The numbers of Genesis 5 to 11 in the Tlicho Bible join every part with daatsʼǫ̀ as here: łǫǫ̀tǫakwʼeènǫ-daatsʼǫ̀- hoònǫ-daatsʼǫ̀-nàke 912. It has the hundreds
+// in -akwʼeènǫ, the dictionary in -lakwʼıènǫ.
+// 0 is read in English; this is our choice.
 name = Tlicho
 alias = dogrib tlicho-yatii
 script = Latn

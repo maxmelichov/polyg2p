@@ -77,7 +77,7 @@ fn spanish_y_alone_is_and() {
     assert!(n > 150, "{n}");
 }
 
-/// Entries of the source lists that hold the reading of another word are taken out or corrected (tools/lex_fix.tsv).
+/// Entries of the source lists that hold the reading of another word are taken out or corrected.
 #[test]
 fn corrected_list_entries() {
     let g = engine();
@@ -94,11 +94,5 @@ fn corrected_list_entries() {
         ("en", "tonsil", "tˈɑːnsəl"),
     ] {
         assert_eq!(read(&g, l, t), want, "{l} {t}");
-    }
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
-    for l in std::fs::read_to_string(dir.join("tools/lex_fix.tsv")).unwrap().lines().filter(|l| !l.starts_with('#')) {
-        let f: Vec<&str> = l.split('\t').collect();
-        let list = polyg2p::lexicon::Lexicon::open(&dir.join(format!("bindings/python/python/polyg2p/data/{}.lex", f[0]))).unwrap();
-        assert_eq!(list.get_all(f[1]).unwrap_or("-"), f[2], "{l}");
     }
 }

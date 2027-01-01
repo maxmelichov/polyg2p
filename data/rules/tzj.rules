@@ -1,11 +1,12 @@
 // Tz'utujil (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Tzʼutujil language" (letters with IPA, vowel qualities, allophones and stress, after Dayley, Tzutujil Grammar, 1985); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016:
-// devoiced finals, stress); numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa Tz'utujil (almg.org.gt).
-// Short vowels are [ɐ ɛ ɪ ɔ ʊ]; ee oo are open before a glottal stop. b' t' are implosive before a vowel, ejective elsewhere (q' may be either there; written qʼ here).
-// Stops are aspirated at the end of a word and before a consonant; r l w y are voiceless there. w is [β] before e i. j is [h] before two consonants or a last one.
-// k is palatal before i. Stress on the last syllable (an adjective suffix that is not stressed cannot be seen in the spelling). A word of one syllable that begins with a vowel
-// gets [ʔ]; in longer words it is optional and left out.
-// Numbers: k'al 20, q'o' 400, chuuy 8000, k'ala' 160000, each with the number root before it and the rest after it (junk'al jo'lajuuj 35), to 3,199,999; larger ones digit by digit. Zero, per cent, units and letter names are the Spanish ones.
+// Short vowels are [ɐ ɛ ɪ ɔ ʊ]; ee oo are open before a glottal stop. b' t' are implosive before a vowel, ejective elsewhere (q' may be either there; written qʼ
+// here).
+// Stops are aspirated at the end of a word and before a consonant; r l w y are voiceless there. w is [β] before e i. j is [h] before two consonants or a last
+// one.
+// k is palatal before i. Stress on the last syllable (an adjective suffix that is not stressed cannot be seen in the spelling). A word of one syllable that
+// begins with a vowel gets [ʔ]; in longer words it is optional and left out.
+// Numbers: k'al 20, q'o' 400, chuuy 8000, k'ala' 160000, each with the number root before it and the rest after it (junk'al jo'lajuuj 35), to 3,199,999; larger
+// ones digit by digit. Zero, per cent, units and letter names are the Spanish ones.
 name = Tz'utujil
 alias = tzutujil tz'utujiil zutuhil
 script = Latn

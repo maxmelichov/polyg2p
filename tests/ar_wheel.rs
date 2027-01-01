@@ -1,4 +1,4 @@
-//! MSA with the diacritizer that ships in the Python package (`ar-msa.g2p`, tools/train_ar_msa.py).
+//! MSA with the diacritizer that ships in the Python package (`ar-msa.g2p`).
 use polyg2p::{G2p, Lang};
 
 fn g2p() -> G2p {
@@ -418,7 +418,6 @@ fn table_of_verbs() {
     }
 }
 
-/// Kuwait, Bahrain and Abu Dhabi: shapes of al-Qenaie 2011 and Qafisheh 1970 in words of no table.
 #[test]
 fn gulf_shapes() {
     let g = g2p();

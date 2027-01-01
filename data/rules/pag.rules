@@ -1,12 +1,9 @@
 // Pangasinan (Salitan Pangasinan).
-// Sources: Komisyon sa Wikang Filipino, "Ortograpiya na Salítan Pangasinan" (ë, accents); Wikipedia "Pangasinan language" (phonology, numbers); R. Barlaan in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; numbers and their stress), Wiktionary (numbers), UniNum (Ritchie et al. 2019, CC BY 4.0) (0 anggapo), Pangasinan Wikipedia (milyon).
-// What the spelling does not show: e is ɨ in native words and e in Spanish ones (told apart by the letters around it); the
-// stress. i and u before a vowel are glides. The glottal stop between two equal vowels is written, the automatic one before a
-// first vowel too.
+// What the spelling does not show: e is ɨ in native words and e in Spanish ones (told apart by the letters around it); the stress. i and u before a vowel are
+// glides. The glottal stop between two equal vowels is written, the automatic one before a first vowel too.
 name = Pangasinan
 alias = pangasinense pag-ph
 script = Latn
-gold = pag_latn_broad
 status = indicative
 apostrophe = ʼ
 decimal = punto
@@ -133,7 +130,7 @@ penult
 so say ed na tan ya a ta et
 
 [words]
-// the numerals have the stress on the last syllable (Barlaan)
+// the numerals have the stress on the last syllable
 sakey sakˈɨj
 talo talˈo
 apat ʔapˈat
@@ -226,7 +223,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+// words: the words of Filipino and Waray and Ilocano
 km = kilométro
 m = métro
 cm = sentimétro

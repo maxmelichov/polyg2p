@@ -2,17 +2,11 @@
 //! European languages. English and Russian have their own paths; this module
 //! covers the rest.
 //!
-//! Per language a hand-written table (`data/hetero_<lang>.tsv`, compiled in) lists
-//! the words and their readings. A small character-level encoder
-//! (`<lang>-ctx.g2p` in the data directory, trained by `tools/train_ctx.py`, run
-//! by `tagger::Tagger`) reads the whole sentence and picks the reading class of
-//! each table word. No model file: nothing changes, output is byte-identical to
-//! the rules. `POLYG2P_CTX=0` disables every model of this module.
+//! Per language a hand-written table (`data/hetero_<lang>.tsv`, compiled in) lists the words and their readings. A small character-level encoder (`<lang>-ctx.g2p`
+//! in the data directory, run by `tagger::Tagger`) reads the whole sentence and picks the reading class of each table word. No model file: nothing changes, output
+//! is byte-identical to the rules. `POLYG2P_CTX=0` disables every model of this module.
 //!
-//! No confidence threshold: `Decision::model_conf` (softmax over the word's own classes) is recorded for
-//! evaluation, but keeping the rules below a threshold was measured and rejected (docs/heteronyms.md).
-//! Cost bound: one encoder pass per window shared by all hits in it, at most `MAX_PASSES` per call;
-//! hits beyond the cap keep the rules.
+//! Cost bound: one encoder pass per window shared by all hits in it, at most `MAX_PASSES` per call; hits beyond the cap keep the rules.
 //!
 //! Table columns: `word <TAB> k <TAB> reading <TAB> tag <TAB> note [<TAB> mode]`
 //!   k        class index 0..3 (the `vow` head of the encoder predicts it)
@@ -20,7 +14,7 @@
 //!            language's word function on another spelling), `ph:<phonemes>` or
 //!            `sub:<from>><to>` (the rules' phonemes with the last <from> replaced)
 //!   word     a word, or `*suffix` for an open class (exact words win)
-//!   tag      teacher tag used by tools/hetero_label.py (`UPOS[:Feat=Val...]`, `-` = none)
+//!   tag teacher tag (`UPOS[:Feat=Val...]`, `-` = none)
 //!   mode     `rule` = the model is not trusted for this word, keep the rules
 //!
 //! The encoder input is the sentence as the engine sees it: the lower-cased source
@@ -287,7 +281,7 @@ pub(crate) fn plan_windows(sc: &[char], hits: &[(usize, usize)], max: usize, cap
 /// context model picks.
 pub fn apply(g: &G2p, lang: Lang, outs: &mut [Out]) {
     let capturing = CAPTURE.with(|c| c.borrow().is_some());
-    // fr was measured and dropped by the gate (docs/heteronyms.md); evaluation (capture) may still run it
+    // evaluation (capture) may still run it
     if !capturing && !model_languages(lang) {
         return;
     }

@@ -1,9 +1,9 @@
 //! Hakka (`hak`) and Eastern Min (`cdo`) written in Chinese characters: the characters are turned into the Latin orthography that the
 //! rule file of the language reads (Pha̍k-fa-sṳ, Bàng-uâ-cê), which has the sandhi and the numbers. Text in that orthography is left as it is.
 //!
-//! `data/hak_han.tsv` and `data/cdo_han.tsv` (tools/build_romanised.py) hold words and characters with their Mandarin reading. The words of
-//! the table come first (longest match); the Mandarin lexicon ([`crate::zh`], `zh.lex`) cuts the rest and tells the readings of a character
-//! apart. A character that is in no list is left out and named ([`crate::G2p::unread`]); it is never read as Mandarin.
+//! `data/hak_han.tsv` and `data/cdo_han.tsv` hold words and characters with their Mandarin reading. The words of the table come first (longest match); the
+//! Mandarin lexicon ([`crate::zh`], `zh.lex`) cuts the rest and tells the readings of a character apart. A character that is in no list is left out and named
+//! ([`crate::G2p::unread`]); it is never read as Mandarin.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

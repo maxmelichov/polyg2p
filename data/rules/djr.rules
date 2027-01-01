@@ -1,7 +1,6 @@
 // Djambarrpuyŋu (north-east Arnhem Land, Australia), the Yolŋu spelling.
-// Wikipedia "Dhuwal language" counts Djambarrpuyŋu as a variety of Dhuwal, with the same table of letters.
 // Letters, sources and gaps: dwu.rules.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Digits are read in English; this is our choice.
 name = Djambarrpuyŋu
 alias = djambarrpuyngu
 script = Latn

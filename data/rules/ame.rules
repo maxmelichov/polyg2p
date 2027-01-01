@@ -1,14 +1,13 @@
-// Yanesha' (Amuesha, Peru). A tilde marks a palatalised consonant (p̃ m̃ b̃ c̃ j̃), t̃ = [t͡ʃʲ], ll [lʲ], ñ [nʲ], c̈h [t͡ʂ], rr [ʐ], hu or u before a
-// vowel [w], ' after a vowel the glottalised vowel, written here as vowel and glottal stop. rr is voiceless at the end and before a
-// voiceless consonant, j is [h] before a consonant, p t c are aspirated at the end, n is [ŋ] before c.
+// Yanesha' (Amuesha, Peru). A tilde marks a palatalised consonant (p̃ m̃ b̃ c̃ j̃), t̃ = [t͡ʃʲ], ll [lʲ], ñ [nʲ], c̈h [t͡ʂ], rr [ʐ], hu or u before a vowel [w],
+// ' after a vowel the glottalised vowel, written here as vowel and glottal stop. rr is voiceless at the end and before a voiceless consonant, j is [h] before a
+// consonant, p t c are aspirated at the end, n is [ŋ] before c.
 // Stress is not written: the source calls it apparently phonemic, more often on the last syllable but one, also on the last, and gives no rule.
 // The length of vowels is not in the spelling. The short e, a, o have free variants [i ɪ], [ə], [u ʊ], not written.
-// The official alphabet (R.D. 1493-2011-ED, R.M. 303-2015-MINEDU: a b bh ch xh e ë g j k kh ll m mh n ñ o p ph r rr s sh t th ts w y) has no tildes: its bh kh mh ph th
-// are read as the older b̃ c̃ m̃ p̃ t̃ and xh as c̈h. The lists leave no other match; no page we opened states the pairs.
-// Source: Wikipedia "Yaneshaʼ language". Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yanesha'"
-// (M. Tripp, SIL, 1994); the native numbers are going out of use. Hundreds with tens and thousands above
-// two follow its pattern, multipliers above nine are not attested. No word for zero is given. Spanish letters of loans as in Spanish.
-// 0 is read in Spanish; this is our choice, no source for the language says so.
+// The official alphabet (R.D. 1493-2011-ED, R.M. 303-2015-MINEDU: a b bh ch xh e ë g j k kh ll m mh n ñ o p ph r rr s sh t th ts w y) has no tildes: its bh kh mh
+// ph th are read as the older b̃ c̃ m̃ p̃ t̃ and xh as c̈h. The lists leave no other match; no page we opened states the pairs. Numbers: the native numbers are
+// going out of use. Hundreds with tens and thousands above two follow its pattern, multipliers above nine are not attested. No word for zero is given. Spanish
+// letters of loans as in Spanish.
+// 0 is read in Spanish; this is our choice.
 name = Yanesha'
 alias = yanesha amuesha
 script = Latn

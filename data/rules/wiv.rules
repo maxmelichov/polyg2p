@@ -1,7 +1,6 @@
 // Vitu (Witu Islands, West New Britain, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Vitu language" (table of letters and sounds, after van den Berg and Bachet); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Vitu".
 // b d g are prenasalised, h is ɣ, v β, z ð, ng ŋ, t before i t͡ʃ. Stress is not described in the sources: none is marked.
-// 0 and the numbers above 100 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 100 are read in Tok Pisin; this is our choice.
 name = Vitu
 alias = vitu muduapa
 script = Latn

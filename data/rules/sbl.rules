@@ -1,8 +1,7 @@
 // Botolan Sambal (Zambales, Philippines), Latin spelling.
-// Sources: E. Antworth, A Grammatical Sketch of Botolan Sambal (1979), the sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_sbl_phon-1); Wikipedia "Botolan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Botolan Sambal".
-// e is ɨ; o is the one back vowel, between u and o, written u here. The glottal stop is a hyphen inside a word, before a consonant too (m-ha), and a grave accent at the end;
-// before a first vowel it is not written and is added. A doubled vowel is long. Stress and length distinguish words and are not written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// e is ɨ; o is the one back vowel, between u and o, written u here. The glottal stop is a hyphen inside a word, before a consonant too (m-ha), and a grave accent
+// at the end; before a first vowel it is not written and is added. A doubled vowel is long. Stress and length distinguish words and are not written.
+// 0 is read in Tagalog; this is our choice.
 name = Botolan Sambal
 alias = sambal-botolan zambal-botolan sbl-ph
 script = Latn

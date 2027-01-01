@@ -1,4 +1,5 @@
-# Indonesian words whose e (e) or ə (@) the rules get wrong; from schwa_dict.csv of g2p-id (Wikidepia, MIT), without common words and what ipa-dict (MIT) contradicts; built by tools/id_e.py
+# Indonesian words whose e (e) or ə (@) the rules get wrong; from schwa_dict.csv of g2p-id (Wikidepia, MIT), without common words and what ipa-dict (MIT)
+# contradicts;
 abdusen	@
 abed	@
 abek	@

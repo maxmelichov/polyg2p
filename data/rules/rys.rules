@@ -1,7 +1,7 @@
-// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table
-// 八重山語: every kana group with its IPA value. The central vowel, ɿ ï or ɨ there, is ɨ here.
+// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table 八重山語: every kana group with its IPA value. The central vowel,
+// ɿ ï or ɨ there, is ɨ here.
 // Of two values the table gives the first or the one with a symbol of its own is taken. Kanji are not read; accent is not marked.
-// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice, no source for the language says so.
+// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice.
 name = Yaeyama
 alias = yaeyama yaimamuni
 script = Kana

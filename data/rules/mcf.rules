@@ -1,13 +1,9 @@
 // Matsés (Mayoruna; Peru, Brazil) in its official alphabet: a b c ch d e ë i m n o p q s sh t ts u y.
-// Sources: Wikipedia "Matsés language" (sounds after Fleck 2003, o and u) and es.wikipedia "Idioma matsés" (alphabet); XPF Corpus, "Matsés" (letters,
-// and the rules for c, d, n, u, all after Fleck 2003); native-languages.org, "Mayoruna Pronunciation and Spelling Guide"; C. González, "Laryngeals and
-// prosody in Panoan" (final c is ʔ in Peru).
 // ë is ɨ; o and u have no rounding: ɤ ɯ. c at the end of a syllable is ʔ, d between vowels is ɾ, n takes the place of p b k.
-// u before a vowel is w. i and u after a vowel, which Fleck also describes as j and w, stay vowels here.
+// u before a vowel is w. i and u after a vowel.
 // ch and sh also stand for the retroflex tʂ ʂ, which most texts do not keep apart: t͡ʃ ʃ here.
 // Stress is contrastive and not written: no mark, except where a text writes an accent.
-// Numbers: abentsëc 1 and daëd 2 are the only fixed number words (D. Fleck in E. Chan, "Numeral Systems of the World's Languages"); above that
-// Spanish is used, so read here.
+// Numbers: abentsëc 1 and daëd 2 are the only fixed number words; above that Spanish is used, so read here.
 name = Matsés
 alias = matses mayoruna
 script = Latn

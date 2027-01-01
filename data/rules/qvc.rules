@@ -1,12 +1,8 @@
-// Cajamarca Quechua (Kashamarka runashimi, Peru): ch' is the retroflex affricate [ʈ͡ʂ] (tr in the 1976 dictionary), ch is [t͡ʃ];
-// p t k are voiced after a nasal, whether written mb nd ng (SIL) or np nt nk (the academy); old h is silent and not written, j is
-// only in loans. Three or five vowel letters: i and u open next to q.
-// Sources: es.wikipedia "Quechua de Cajamarca" (t͡ʃ and ʈ͡ʂ, s and ʃ, silent h, voicing after nasals), de.wikipedia
-// "Cajamarca-Quechua" (the spellings), es.wikipedia "Lenguas quechuas" (table of numerals: q is [χ] at the end of a syllable);
-// Wikipedia "Quechuan languages" (stress on the penult).
-// Numbers: the same table and this language's translation of the Universal Declaration of Human Rights (3 to 30 in words, with
-// -yuq / -niyuq after ten); 100 and 1000 are the common Quechua words, 100 with
-// the old retroflex that is kept here as in ch'unka; the suffix after them is by analogy. Zero is Spanish.
+// Cajamarca Quechua (Kashamarka runashimi, Peru): ch' is the retroflex affricate [ʈ͡ʂ] (tr in the 1976 dictionary), ch is [t͡ʃ]; p t k are voiced after a nasal,
+// whether written mb nd ng (SIL) or np nt nk (the academy); old h is silent and not written, j is only in loans. Three or five vowel letters: i and u open next
+// to q.
+// Numbers: the same table and this language's translation of the Universal Declaration of Human Rights (3 to 30 in words, with -yuq / -niyuq after ten); 100 and
+// 1000 are the common Quechua words, 100 with the old retroflex that is kept here as in ch'unka; the suffix after them is by analogy. Zero is Spanish.
 name = Cajamarca Quechua
 alias = qvc-pe
 script = Latn

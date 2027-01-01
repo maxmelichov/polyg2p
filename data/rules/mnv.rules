@@ -1,8 +1,7 @@
-// Rennellese and Bellonese (a Polynesian language of the Solomon Islands). g is ŋɡ, gh ɣ, b the fricative β, ' the glottal stop.
-// Sources: Wikipedia "Rennellese language" (consonants with their letters); D. T. Tryon and B. D. Hackman, Solomon Islands Languages (1983, Pacific
-// Linguistics C-72), note: b in the practical orthography is a voiced bilabial fricative (Elbert 1975). Doubled vowels are read long: length is distinctive (Wikipedia).
+// Rennellese and Bellonese (a Polynesian language of the Solomon Islands). g is ŋɡ, gh ɣ, b the fricative β, ' the glottal stop. Doubled vowels are read long:
+// length is distinctive.
 // Not in the spelling: vowel length where the writer leaves it out. No description of word stress was found, so none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Rennellese": to 99, 100, 200 and 1000; others are read in Pijin. Zero is Pijin siro.
+// Numbers: to 99, 100, 200 and 1000; others are read in Pijin. Zero is Pijin siro.
 name = Rennellese
 alias = rennell-bellona munggiki munggava bellonese
 script = Latn

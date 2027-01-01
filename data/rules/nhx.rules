@@ -1,16 +1,11 @@
-// Isthmus-Mecayapan Nahuatl (Veracruz) in the spelling of the Summer Institute of Linguistics: an underlined vowel is
-// long, ꞌ or ʼ the glottal stop, j the fricative [h], and the old tl is plain t.
-// Sources: Wikipedia "Isthmus Nahuatl" (letters with sounds, after Wolgemuth et al. 2002; stress) and Spanish Wikipedia "Náhuatl del Istmo"; checked against the
-// dev part of nhx_latn_broad. u is [w] beside a vowel (hu at the start of a word).
+// Isthmus-Mecayapan Nahuatl (Veracruz) in the spelling of the Summer Institute of Linguistics: an underlined vowel is long, ꞌ or ʼ the glottal stop, j the
+// fricative [h], and the old tl is plain t. u is [w] beside a vowel (hu at the start of a word).
 // Stress: the last syllable but one, the last one in words that end in l or r; an accent is written for every other place.
-// Numbers: C. Hurst (SIL) in E. Chan, "Numeral Systems of the World's Languages": 1 to 5 (five with the Spanish mano); from 6 on speakers always use Spanish
-// words, which are read here.
 name = Isthmus Nahuatl (Mecayapan)
 alias = nhk nhp
 script = Latn
 thousands = ,
 numbers = es-419
-gold = nhx_latn_broad
 status = indicative
 apostrophe = ʼ
 minus = ménos

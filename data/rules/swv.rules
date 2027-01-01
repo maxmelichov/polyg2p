@@ -1,13 +1,7 @@
-// Shekhawati, the speech of Jhunjhunu, Sikar and Churu, Devanagari.
-// Sources: G. A. Grierson, Linguistic Survey of India IX/2 (1908, archive.org in.ernet.dli.2015.76297, read 2026-12-22),
-// pp. 4-5 (sounds of Rajasthani), 20 (Marwari) and 130 ff.: Shekhawati is "simply Marwari with an infusion of Jaipuri";
-// its texts there are written and transliterated like Marwari. So the letters are those of raj.rules, which this file
-// starts from: ळ ɭ, ण ɳ, श ष s, ऐ औ ɛː ɔː. Number words: Shekhawati in E. Chan, "Numeral Systems of the World's
-// Languages" (up to 30, the tens, 100, 1000), respelled from its phonemes; 31 to 99 are the words of raj.rules. The loss of the
-// inherent vowel between VC and CV is in Grierson's forms (mhārᵃlo, thārᵃlo, mārᵃsyũ); the stress follows Hindi and is not from a source.
-// The high tone is written in बारा and तेरा, the two words the number list marks. Which other words have it no opened source
-// says, and the spelling does not show it; the same holds for the implosives (en.wikipedia.org Shekhawati_language names
-// both, without a reference or an example).
+// Shekhawati, the speech of Jhunjhunu, Sikar and Churu, Devanagari. So the letters are those of raj.rules, which this file starts from: ळ ɭ, ण ɳ, श ष s, ऐ औ ɛː
+// ɔː. Number words: 31 to 99 are the words of raj.rules. The stress follows Hindi and is not from a source.
+// The high tone is written in बारा and तेरा, the two words the number list marks. Which other words have it no opened source says, and the spelling does not show
+// it; the same holds for the implosives.
 name = Shekhawati
 alias = shekhawati swv-in
 script = Deva

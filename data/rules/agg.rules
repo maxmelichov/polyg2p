@@ -1,6 +1,5 @@
 // Angor (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Angor language" (table of letters and sounds after R. Litteral 1997: ɨ is ə, ü is ɨ, h x, f ɸ, mb nd ŋg prenasalised; allophones);
-// XPF Corpus, "Angor" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (the same table, ng for ŋ and ngg for ŋg as well); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Anggor" (R. Litteral: number words).
+// Letters and sounds: ɨ is ə, ü is ɨ, f ɸ.
 // f and h are voiced inside a word (β ɣ); o is ɔ before nd and r. Stress is not marked: the sources say only that ɨ (ə) never has it.
 // Numbers: four words, then the parts of the body from the thumb to the breast; above nine in Tok Pisin.
 name = Angor

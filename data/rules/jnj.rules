@@ -1,16 +1,14 @@
-// Yemsa (Yem, Janjero; Ethiopia) in the Latin orthography.
-// Source: https://ru.wikipedia.org/wiki/Йемса, read 2026-12-23: the Latin alphabet with a sound for every letter, after The Oxford Handbook of Ethiopian
-// Languages (2023); long vowels are doubled; tone marks (á high, à low, ǎ rising, none for the middle tone).
-// chʼ kʼ pʼ rʼ sʼ tʼ are ejectives (rʼ is what the source gives), ʼy is ʔʲ, the apostrophe alone ʔ. ng is ŋ. A doubled consonant is long.
+// Yemsa (Yem, Janjero; Ethiopia) in the Latin orthography. ng is ŋ. A doubled consonant is long.
 // An unmarked vowel gets no tone sign: ordinary text may leave the marks out. No stress is marked.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yemsa.htm (1 to 2000 in IPA, with tones that are not taken over); its short vowels
-// ɪ ʊ ɛ are written i u e, p t k with a breath p t k. No word for zero was found. Hundreds and thousands with a rest are said one after the other,
-// which no source shows.
-// The Ethiopic script (the published Bible texts are in it): the table of the same page has the orders u i a e o. The sixth order is i or no vowel, as the number words of the list are
-// spelled in a published text: እዝግን izgin 9, አሲር አስር asir 10, ትያ tiya 100, ሄፕ hep 2, ኬዝ kɛɛz 3, ኡች uuch 5; where it is no vowel, at the end of a word and between VC and CV, but not
-// behind ʔ and before j, is our own rule. The first order is not settled: e is given here, but the number words show the fifth order for a short ɛ (አሲሬ asirɛ), so a or a reduced vowel is as likely; a in አ and ሀ (አቼች acheech 4). ጘ, not in the table, is ŋ and ኘ ɲ, the common values.
+// Numbers: its short vowels ɪ ʊ ɛ are written i u e, p t k with a breath p t k. No word for zero was found. Hundreds and thousands with a rest are said one after
+// the other, which no source shows.
+// The Ethiopic script (the published Bible texts are in it): the table of the same page has the orders u i a e o. The sixth order is i or no vowel, as the number
+// words of the list are spelled in a published text: እዝግን izgin 9, አሲር አስር asir 10, ትያ tiya 100, ሄፕ hep 2, ኬዝ kɛɛz 3, ኡች uuch 5; where it is no vowel, at the end
+// of a word and between VC and CV, but not behind ʔ and before j, is our own rule. The first order is not settled: e is given here, but the number words show the
+// fifth order for a short ɛ (አሲሬ asirɛ), so a or a reduced vowel is as likely; a in አ and ሀ (አቼች acheech 4). ጘ, not in the table, is ŋ and ኘ ɲ, the common
+// values.
 // This script shows neither long sounds nor tone.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Yemsa
 alias = yem janjero yemma
 script = Latn

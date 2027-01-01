@@ -1,10 +1,9 @@
 // Sui (Sandu, Guizhou, China), the Latin alphabet of 1986.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Sui_language, "Latin script": a sound for every letter and group; https://fr.wikipedia.org/wiki/Sui_(langue), "Tonèmes": the tone letters at the end of a syllable with their values:
-// l ˩˧, z ˧˩, c ˧, x ˥˨, s ˧˥, h ˥ (the English page names some of them differently). Syllables with a stop at the end have tone 7 or 8, both written s or without a letter: their tone is not shown.
+// Letters and sounds: l ˩˧, z ˧˩, c ˧, x ˥˨, s ˧˥. Syllables with a stop at the end have tone 7 or 8, both written s or without a letter: their tone is not
+// shown.
 // b d g at the end of a syllable are p t k. kh qʰ is in the table of sounds, not in the list of letters.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Sui.htm (Sun Hongkai), in IPA with tone numbers there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by
-// side is our guess. No word for zero was found.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess. No word for zero was found.
+// 0 is read in Mandarin; this is our choice.
 name = Sui
 alias = shui sui-latn shuiyu
 script = Latn

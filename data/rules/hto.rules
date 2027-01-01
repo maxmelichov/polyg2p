@@ -1,10 +1,9 @@
 // Minica Huitoto (Murui-Muina of the Caquetá and Igaraparaná; Colombia).
-// ɨ = [ɯ]; e and o open; h = [ʔ]; z = [θ]; f = [ɸ]; v = [β]; ll = [d͡ʒ]; ng = [ŋɡ]; j = [x]; c qu = [k]; a doubled vowel is long. ai oi ui aɨ oɨ are one syllable: [aj ɔj uj aɰ ɔɰ].
+// ɨ = [ɯ]; e and o open; h = [ʔ]; z = [θ]; f = [ɸ]; v = [β]; ll = [d͡ʒ]; ng = [ŋɡ]; j = [x]; c qu = [k]; a doubled vowel is long. ai oi ui aɨ oɨ are one
+// syllable: [aj ɔj uj aɰ ɔɰ].
 // Tone: none described. Hidden: little; ng is [ŋ] with some speakers.
 // Stress: the first or the second syllable; a word without an accent mark has it on the last but one.
-// Source: E. Minor, D. Minor and S. Levinsohn, "Gramática pedagógica huitoto" (Instituto Lingüístico de Verano 1982; in Spanish: lessons 1 and 2 on the sounds, the spelling and the
-// accent); Wikipedia "Minica Huitoto" (ll).
-// Numerals: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huitoto-Minica", 1 to 20 by hands and feet; higher numbers are read in Spanish.
+// Numerals: higher numbers are read in Spanish.
 // Zero is Spanish.
 name = Minica Huitoto
 alias = minika uitoto-minica hto-co

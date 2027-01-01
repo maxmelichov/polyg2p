@@ -1,8 +1,6 @@
-// Lole (and Ba'a), centre of Rote, Indonesia.
-// Sources: O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021), chapters 1 and 2: b and d are the implosives ɓ ɗ, mb nd ŋɡ, ʔ, five vowels, a doubled vowel is one
-// long vowel (ɛː and ɔː), stress on the last vowel but one. "Numeral Systems of the World's Languages" (E. Chan; data J. Balukh): numbers in the spelling with sounds.
+// Lole (and Ba'a), centre of Rote, Indonesia. numbers in the spelling with sounds.
 // The spelling hides that b and d are implosive.
-// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and the numbers from a million are read in Indonesian; this is our choice.
 name = Lole
 script = Latn
 numbers = id

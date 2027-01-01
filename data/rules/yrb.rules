@@ -1,8 +1,7 @@
 // Yareba (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: H. and N. Weimer, "A Short Sketch of Yareba Grammar" (Pacific Linguistics C-29, 1975: the letters with their sounds); H. and N. Weimer, "Yareba phonemes" (Te Reo 15, 1972: every phoneme with its variants).
 // f is ɸ, j d͡z, r ɾ, y j; w is β next to i and e, w in aw before ai, else v. Two equal vowels in a row become one.
 // Stress distinguishes words and is not written, so it is not marked. No number words were found.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Yareba
 alias = yareba middle-musa
 script = Latn

@@ -1,15 +1,13 @@
 // Mayo (Yoremnokki; Sonora and Sinaloa, Mexico) in the official norm of 2017 and in the older spelling of the texts.
-// Norm: h = [ʔ] between two different vowels, j = [x], x = [h] (before a consonant), w, y, ch = [t͡ʃ], doubled vowels long; lh is a double l, tch a double ch;
-// a diaeresis is a vowel broken by a glottal stop: [vʔv]. Older spelling: hu (and u before a vowel) = [w], c qu = [k].
+// Norm: h = [ʔ] between two different vowels, j = [x], x = [h] (before a consonant), w, y, ch = [t͡ʃ], doubled vowels long; lh is a double l, tch a double ch; a
+// diaeresis is a vowel broken by a glottal stop: [vʔv]. Older spelling: hu (and u before a vowel) = [w], c qu = [k].
 // b is a stop at the start of a word and [β] between vowels. A vowel written áa rises and falls: only its length and stress are shown.
-// Stress: the first syllable; a syllable with an accent, or else the one with the diaeresis, when there is one (words of three syllables always carry one of them).
-// Sources: "Yoremnokki Jióxteri Nésawria. Norma de escritura de la lengua Yoremnokki (mayo)" (INALI 2017; in Spanish: alphabet with phonemes, 2.2 consonants,
-// 2.3 vowels, 3.4 accent, numerals); Wikipedia "Mayo language" and the Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Mayo"
-// (J. Villalpando 2013: numerals in IPA, [β], and those from 200).
+// Stress: the first syllable; a syllable with an accent, or else the one with the diaeresis, when there is one (words of three syllables always carry one of
+// them).
 // gu, the letter of the 1974 vocabulary (guo'i, wohi of the norm), is read [w]; the norm says that some speakers have [ɡ] there.
-// Numbers by twenties: 1 to 100 and 857 in annex B of the norm ("El sistema numérico"; https://site.inali.gob.mx/publicaciones/norma_mayo.pdf), 200 in the list; the others to 999 are not listed there:
-// formed by their rule (20 times 20 is takáa takáam, joined by ento). From 1000 on Spanish: the norm says that large numbers are out of use and that the
-// Spanish words are taken for a hundred and a thousand. Zero is Spanish.
+// Numbers by twenties: 1 to 100 and 857 in annex B of the norm ("El sistema numérico"), 200 in the list; the others to 999 are not listed there: formed by their
+// rule (20 times 20 is takáa takáam, joined by ento). From 1000 on Spanish: the norm says that large numbers are out of use and that the Spanish words are taken
+// for a hundred and a thousand. Zero is Spanish.
 name = Mayo
 alias = yoremnokki yoreme mfy-mx
 script = Latn

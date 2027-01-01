@@ -1,15 +1,11 @@
 // Patani Malay (Kelantan-Pattani Malay of Thailand), Thai letters in the spelling of the school programme and the Royal Institute of Thailand.
-// Sources: UNICEF Thailand, "Bridge to a Brighter Tomorrow: The Patani Malay-Thai Multilingual Education Programme" (2016: the alphabet charts, figures 15 and 16, each
-// letter and vowel sign with a word and its picture; table 3, the sounds of the letters shared with Thai); Suwilai Premsrirat and Uniansasmita Samoh, "Patani
-// bilingual education in southern Thailand" (JSEALS 5, 2012: all sounds with example words, last consonants ŋ h ʔ, nasal vowels); M. Hosken, Unicode L2/10-451
-// (2010: the letters and marks; it calls ʼ glottalisation, the words of the next source show a long consonant); Thai Wikipedia "ภาษามลายูปัตตานี" (words with a long first consonant); Nawanit Yupho, "Consonant clusters
-// and stress rules in Pattani Malay" (Mon-Khmer Studies 15: stress on the last syllable, on the first when it begins with a long consonant).
-// Plain letters have their Thai sound. The eight letters with a dot or line are eight of the nine sounds that Suwilai lists as missing in Thai (the ninth, ɲ, is ญ), told apart by the words of the
-// chart: กฺ ɡ (กฺีกฺี teeth), ซฺ z (ซฺาเบะ grape), ยฺ ɟ (ยฺากฺง maize), รฺ ɣ (รฺีมา tiger), ม̱ mb, น̱ nd (กือน̱ี kettle), ญ̱ ɲɟ, ง̱ ŋɡ (ปีแง̱ plate).
+// Plain letters have their Thai sound. The eight letters with a dot or line are eight of the nine sounds that Suwilai lists as missing in Thai (the ninth, ɲ, is
+// ญ), told apart by the words of the chart: กฺ ɡ (กฺีกฺี teeth), ซฺ z (ซฺาเบะ grape), ยฺ ɟ (ยฺากฺง maize), รฺ ɣ (รฺีมา tiger), ม̱ mb, น̱ nd (กือน̱ี kettle), ญ̱
+// ɲɟ, ง̱ ŋɡ (ปีแง̱ plate).
 // A vowel sign with ะ, and short ิ ุ, end in ʔ at the end of a word (กูละ mushroom kulaʔ, ดูวิ money duwiʔ).
-// Numbers: J. Wu, "Malayic varieties of Kelantan and Terengganu" (Leiden 2023, table 6.7 and the order of the parts; recorded in Kelantan), put into the
-// spelling of the charts, their ə as the Patani ɨ. One is s- before ten, eleven, a hundred and a thousand. No word for zero is given.
-// 0 is read in Thai; this is our choice, no source for the language says so.
+// Numbers: J. Wu, "Malayic varieties of Kelantan and Terengganu" (recorded in Kelantan), put into the spelling of the charts, their ə as the Patani ɨ. One is s-
+// before ten, eleven, a hundred and a thousand. No word for zero is given.
+// 0 is read in Thai; this is our choice.
 name = Patani Malay
 alias = pattani-malay patani-malay kelantan-pattani mfa-th
 script = Thai

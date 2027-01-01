@@ -1,15 +1,12 @@
 // Chechen, literary standard (Lowland), Cyrillic orthography of 1938 and of 2020 (йа йу for я ю).
-// Sources: Wikipedia "Chechen language" (after Nichols) and its letter table; numbers: Wiktionary (number list for
-// Chechen, миллион), E. Chan, Numeral systems of the world, and the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
-// Not shown by the spelling: vowel length (а is a or aː, и у likewise), the diphthongs (о is o or uo, е is e or ie, оь ø or yø),
-// the nasal vowel of the genitive and the infinitive (written -н). The file writes short vowels, uo and ie in the positions
-// where they are the rule (most words of one syllable, final syllables), and a nasal vowel for the final -н of longer words.
+// Not shown by the spelling: vowel length (а is a or aː, и у likewise), the diphthongs (о is o or uo, е is e or ie, оь ø or yø), the nasal vowel of the genitive
+// and the infinitive (written -н). The file writes short vowels, uo and ie in the positions where they are the rule (most words of one syllable, final
+// syllables), and a nasal vowel for the final -н of longer words.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Stress is on the first syllable.
 name = Chechen
 alias = che ce-ru
 script = Cyrl
 status = indicative // vowel length and diphthongs are not written
-gold = che_cyrl_broad
 decimal = цӏоьмалг
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -208,7 +205,6 @@ g = грамм
 г = грамм
 l = литр
 л = литр
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = километр
 км = километр
 cm = сантиметр

@@ -1,9 +1,7 @@
 // Yaouré (Côte d'Ivoire), the practical spelling of the languages of Côte d'Ivoire.
-// Sources: French Wikipedia "Yaouré (langue)" (alphabet after Hartell 1993, tone signs; it follows the practical spelling) and "Orthographe pratique des langues ivoiriennes" (value of every letter, the signs for tone);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Yaouré" (F. Lautenschlager).
 // c j are c ɟ, sh ʃ, ɩ ʋ ɪ ʊ. A vowel + n is nasal. Double vowels are long.
-// Tone signs before the word: " very high, ' high, - low, no sign mid; they go on the first vowel. A sign after the word is the end of a glide.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Tone signs before the word: " very high, ' high, - low, no sign mid; they go on the first vowel. A sign after the word is the end of a glide. 0 is read in
+// French; this is our choice.
 name = Yaouré
 alias = yaoure yohoure yowle
 script = Latn

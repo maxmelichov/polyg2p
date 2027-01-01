@@ -1,8 +1,8 @@
 // Mansaka (Davao de Oro, Philippines), Latin spelling.
-// Sources: G. and T. Svelmoe, Notes on Mansaka Grammar (1974), section on the sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_msk_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mansaka" (transcribed).
-// Vowels a i o u; o and u are two letters and two sounds. The glottal stop is not written at all; the source says it is lost everywhere but before a pause, so none is added.
+// Vowels a i o u; o and u are two letters and two sounds. The glottal stop is not written at all; the source says it is lost everywhere but before a pause, so
+// none is added.
 // Short vowels, which distinguish a few words, are not written either. Stress is not described.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Mansaka
 alias = minansaka msk-ph
 script = Latn

@@ -1,10 +1,7 @@
-// Kwara'ae (Malaita, Solomon Islands), Latin spelling. The glottal stop is ꞌ (or an apostrophe); q in the spelling of Macdonald.
-// Letters and sounds: D. Macdonald, "A grammar sketch of Kwaraqae" (2011), table of phonetic, phonemic and orthographic forms quoted in Chan's
-// "Numeral Systems of the World's Languages" (github.com/numeralbank/channumerals, "Kwaraae"): e ɛ, o ɔ, kw gw ngw, ng ŋ, y j, r ɾ. f is not in that
-// table: Wikipedia "Kwaraʼae language" says that it is one phoneme with h and that many words are spoken with f. The writing decides here.
+// Kwara'ae (Malaita, Solomon Islands), Latin spelling. The glottal stop is ꞌ (or an apostrophe); q in the spelling of Macdonald. The writing decides here.
 // Not in the spelling: in normal speech the last vowel moves before the consonant or falls (words written in full are read in full).
-// No description of word stress was found, so none is written. Numbers: the same page of Chan, in the short forms of speech (akwal, teiq);
-// 1000 from the older list on that page (J. Heinz). Hundreds and thousands join with ma "and" as the tens do. Zero is Pijin siro.
+// No description of word stress was found, so none is written. Numbers: 1000 from the older list on that page. Hundreds and thousands join with ma "and" as the
+// tens do. Zero is Pijin siro.
 name = Kwara'ae
 alias = kwaraae kwaraqae fiu
 script = Latn

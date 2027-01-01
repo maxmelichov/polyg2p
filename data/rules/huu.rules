@@ -1,16 +1,13 @@
-// Murui Huitoto (Murui, Bue; Colombia, Peru). Spelling of Petersen de Piñeros and the bilingual teachers' meeting of 1990 (z θ, j h, y d͡ʒ, k); the older
-// one of the Peruvian books (c qu for k, ll for y) is read too.
-// Source: K. Wojtylak, "A grammar of Murui (Bue)" (thesis, James Cook University 2017): orthographic conventions, consonants 2.1.1,
-// vowels 2.1.2, diphthongs and vowel sequences 2.1.3, stress 2.2; https://en.wikipedia.org/wiki/Murui_Huitoto_language (letters with IPA).
-// ai ei ui aɨ oɨ are diphthongs; other vowels in a row are two syllables, with a glide behind i u ɨ (urue uɾuwɛ, dɨona dɯɰɔna); ku gu before
-// a e o are kw ɡw. Stress on the first syllable; the secondary stress of long words falls on certain suffixes and is not written.
-// Numbers: Spanish. The native ones are phrases about hands and feet up to 20; Spanish numbers are used even from 1 to 5 (B. and S. Burtch in Chan's "Numeral Systems of the World's Languages").
+// Murui Huitoto (Murui, Bue; Colombia, Peru). Spelling of Petersen de Piñeros and the bilingual teachers' meeting of 1990 (z θ, j h, y d͡ʒ, k); the older one of
+// the Peruvian books (c qu for k, ll for y) is read too.
+// ai ei ui aɨ oɨ are diphthongs; other vowels in a row are two syllables, with a glide behind i u ɨ (urue uɾuwɛ, dɨona dɯɰɔna); ku gu before a e o are kw ɡw.
+// Stress on the first syllable; the secondary stress of long words falls on certain suffixes and is not written.
+// Numbers: Spanish. The native ones are phrases about hands and feet up to 20; Spanish numbers are used even from 1 to 5.
 name = Murui Huitoto
 alias = murui witoto uitoto
 script = Latn
 thousands = ,
 numbers = es-419
-gold = huu_latn_narrow
 decimal = púnto
 minus = ménos
 

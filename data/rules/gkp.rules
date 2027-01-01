@@ -1,12 +1,10 @@
 // Guinea Kpelle (Guerzé, Kpɛlɛwoo), the national alphabet of Guinea of 1989; the older letters è ë ö bh gh ny nh dy are read too.
-// Sources: French Wikipedia "Alphabet national guinéen" and "Kpelle (langue)" (old and new letters, nasal vowels, tone accents); PHOIBLE inventories 1514
-// (after Konoshenko 2009) and 754 (after Hartell 1993) for the sounds.
 // ɠ = [ɣ]: both inventories have [ɣ] and no implosive g. hw = [hʷ] (754; the other writes hv), nw = [ŋʷ]. j, the older dy, is [dʲ] (754; the other has [dz]).
 // A vowel with a tilde, or a vowel + n before a consonant or at the end of a word, is nasal. The three tones are left out of the usual spelling and not guessed;
-// written ones are read (French Wikipedia "Kpèllé (langue)": ˥ acute, ˩ grave, ˥˩ circumflex; mid without a mark), except è, the older letter for ɛ.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Guinea Kpelle", spelled as in the Universal Declaration (pou kɔu
-// hweelɛ); how hundreds and thousands join the rest (kɔu, like the smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// written ones are read (˥ acute, ˩ grave, ˥˩ circumflex; mid without a mark), except è, the older letter for ɛ.
+// Numbers: how hundreds and thousands join the rest (kɔu, like the smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was
+// found. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice.
 name = Guinea Kpelle
 alias = kpelle guerze guerzé kpɛlɛwoo
 script = Latn

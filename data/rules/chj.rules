@@ -1,12 +1,10 @@
-// Ojitlán Chinantec (San Lucas Ojitlán, Oaxaca) in the unified alphabet of 1990 used by INEA: ä ë ï ö ü are nasal vowels, a doubled vowel is
-// long, ' = the glottal stop, ts (older ds) = [t͡s], ch = [t͡ʃ], j = [h], y = [j], ng = [ŋ] ([ɲ] before i), ñ = [ɲ]; jm jn jñ jng jl are the voiceless
-// sonorants, written hm hn hɲ hŋ hl here. Vowels: ɨ = [ɯ], ɇ = [ɤ].
+// Ojitlán Chinantec (San Lucas Ojitlán, Oaxaca) in the unified alphabet of 1990 used by INEA: ä ë ï ö ü are nasal vowels, a doubled vowel is long, ' = the
+// glottal stop, ts (older ds) = [t͡s], ch = [t͡ʃ], j = [h], y = [j], ng = [ŋ] ([ɲ] before i), ñ = [ɲ]; jm jn jñ jng jl are the voiceless sonorants, written hm hn
+// hɲ hŋ hl here. Vowels: ɨ = [ɯ], ɇ = [ɤ].
 // Tones: á ˥, a line below ˨, a double line below ˩; no mark is mid (or a text without marks): no tone letter.
-// Sources: French Wikipedia "Chinantèque d'Ojitlán" (alphabet of 1990, nasal and long vowels, glottal stop, tones of the INEA spelling);
-// Wikipedia "Chinantec of Ojitlán" (sounds after Macaulay 1999, tones).
-// ɨ and ɇ: the pages give seven letters and seven vowels, not the pairs; a e i o u are plain, ɨ is the high one of the two that are left. No
-// letter is given for [ʃ]. The fine contour tones are not in the spelling. No [num]: no source at hand.
-// Digits are read in Spanish; this is our choice, no source for the language says so.
+// ɨ and ɇ: the pages give seven letters and seven vowels, not the pairs; a e i o u are plain, ɨ is the high one of the two that are left. No letter is given for
+// [ʃ]. The fine contour tones are not in the spelling. No [num]: no source at hand.
+// Digits are read in Spanish; this is our choice.
 name = Ojitlán Chinantec
 alias = chinanteco-ojitlan chj-mx
 script = Latn

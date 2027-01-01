@@ -1,9 +1,7 @@
 // Min Dong Chinese (Fuzhou dialect) in the Latin orthography Bàng-uâ-cê (Foochow Romanized). Chinese characters are turned into it by src/romanised.rs.
-// Sources: Wikipedia "Bàng-uâ-cê" (letters, finals in the modern pronunciation, tone marks), "Fuzhou dialect" (tone values, tone sandhi of
-// two and three syllables, close and open rimes, assimilation of initials); Wiktionary for number words.
 // Numbers: siŏh and lâng (one, two of something) before the units báh chiĕng uâng and alone, ék and nê in the tens and at the end.
-// The syllables of a word are joined by hyphens. All but the last take the sandhi tone and the close value of the rime; the initial after a
-// vowel, h or ng is assimilated (b p β, d t s l, g k h silent, c ch ʒ; after ng m n ŋ ʒ), after k it is kept.
+// The syllables of a word are joined by hyphens. All but the last take the sandhi tone and the close value of the rime; the initial after a vowel, h or ng is
+// assimilated (b p β, d t s l, g k h silent, c ch ʒ; after ng m n ŋ ʒ), after k it is kept.
 // Open rimes stand in the tones ´ and ^, close rimes in the others. Words of four syllables and more: the first ones have the low tone.
 name = Min Dong
 alias = cdo-latn min-dong mindong foochow fuzhou

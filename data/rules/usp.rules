@@ -1,12 +1,10 @@
 // Uspanteko (Guatemala, El Quiché), the spelling of the Academia de Lenguas Mayas de Guatemala; acute accents write the tone.
-// Sources: Wikipedia "Uspantek language" (sounds, how tone is written); Bennett and Henderson, "Accent in Uspanteko" (Natural Language and Linguistic Theory 31, 2013: letters with
-// sounds, stress, tone); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA, final aspiration and voiceless finals); numbers:
-// Academia de Lenguas Mayas de Guatemala, Gramática normativa Uspanteka, section 2.9.1 (almg.org.gt).
-// Stress on the last syllable; a syllable with a high tone takes the stress: á [ˈa˥], áa or áá [ˈaː˥˩] (falling). Many texts leave the accents out; then the word is read with final
-// stress and no tone. An a without stress is reduced ([ə]). p t k q are aspirated at the end of a word, w y l r voiceless there and before a consonant.
-// Numbers: 1 to 799, the additive count with k'al (ju'k'al jun 21, juq'o' 400); 800 to 10,500: Academia de Lenguas Mayas de Guatemala, Mayb' Ajlab'l li Tz'unun Tziijb'al, Sistema de Numeración Maya Uspanteko
-// (almg.org.gt/textos): kaq'o' 800, ju'chuy 8000; 10,501 to 15,999 are not listed there, they are formed by the same rule; larger ones are read in Spanish (our choice). Zero, per cent, units and letter names are
-// the Spanish ones.
+// Stress on the last syllable; a syllable with a high tone takes the stress: á [ˈa˥], áa or áá [ˈaː˥˩] (falling). Many texts leave the accents out; then the word
+// is read with final stress and no tone. An a without stress is reduced ([ə]). p t k q are aspirated at the end of a word, w y l r voiceless there and before a
+// consonant.
+// Numbers: 1 to 799, the additive count with k'al (ju'k'al jun 21, juq'o' 400); 800 to 10,500: Academia de Lenguas Mayas de Guatemala, Mayb' Ajlab'l li Tz'unun
+// Tziijb'al, Sistema de Numeración Maya Uspanteko: kaq'o' 800, ju'chuy 8000; 10,501 to 15,999 are not listed there, they are formed by the same rule; larger ones
+// are read in Spanish (our choice). Zero, per cent, units and letter names are the Spanish ones.
 name = Uspanteko
 alias = uspantek uspantec
 script = Latn

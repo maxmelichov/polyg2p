@@ -1,12 +1,11 @@
-// Lacandon (Jach-t'aan; Chiapas, Mexico). Alphabet of its texts and descriptions: p t k, p' t' k' tz' ch' ejective, b [ɓ], tz [t͡s], ch [t͡ʃ], x [ʃ], j [h], ' [ʔ], w [ʋ], r the tap,
-// a e i o u, long when doubled, and ä [ə]. Printed texts of the south write ts, ʌ for ä, and c, qu, c', q'u for k and k': these follow the use of Spanish; ʌ is also the phonetic sign.
+// Lacandon (Jach-t'aan; Chiapas, Mexico). Alphabet of its texts and descriptions: p t k, p' t' k' tz' ch' ejective, b [ɓ], tz [t͡s], ch [t͡ʃ], x [ʃ], j [h], '
+// [ʔ], w [ʋ], r the tap, a e i o u, long when doubled, and ä [ə]. Printed texts of the south write ts, ʌ for ä, and c, qu, c', q'u for k and k': these follow the
+// use of Spanish; ʌ is also the phonetic sign.
 // h is read [h] like j (texts of Najá).
-// The spelling hides much: the writers mostly leave vowel length out (R. Bruce says so of his), and with it the high and low tone that long vowels have in the south;
-// stress is on the first syllable of a word of two in the north and on the last in the south, so none is marked.
-// Sources: es.wikipedia "Idioma lacandón" (letters with sounds, r and l, tone, stress), Wikipedia "Lacandon language" (letters with sounds, ä); R. Bruce, "Textos y dibujos
-// lacandones de Najá" (1976; in Spanish: table of the alphabet, length left out, https://archive.org/details/rosettaproject_lac_phon-1).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 15:4, John 5:5, Galatians 1:18;
-// https://ebible.org/details.php?id=lacNT), put together by the same pattern. From three on it uses the Spanish words, as here.
+// The spelling hides much: the writers mostly leave vowel length out, and with it the high and low tone that long vowels have in the south; stress is on the
+// first syllable of a word of two in the north and on the last in the south, so none is marked.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 15:4, John 5:5, Galatians 1:18), put together by the same
+// pattern. From three on it uses the Spanish words, as here.
 name = Lacandon
 alias = jach-taan lac-mx
 script = Latn

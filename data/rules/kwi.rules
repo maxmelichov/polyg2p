@@ -1,11 +1,6 @@
 // Awa Pit (Awapit, Cuaiquer), Colombia and Ecuador, in the common alphabet of the schools.
-// Sources: T. J. Curnow, "A Grammar of Awa Pit (Cuaiquer)", ANU thesis 1997, chapter 2 (allophones, spelling, stress); Wikipedia "Awa Pit
-// language" (alphabet); Ministerio de Educación del Ecuador, "Gramática pedagógica del awapit" (2009; spelling in use, numbers: 1 to 4 are
-// old words, 5 to 10, 100, 1000 and a million were made for the schools; Chan's list
-// has chish 5, pikkam 7, pashish 10, pit 100, kɨma 1000).
-// Inside a word a single stop is a voiced fricative or tap between voiced vowels (p β, t ɾ, k ɣ) and voiced after a nasal or l; a double
-// one is plain. ih ɨh uh are the voiceless vowels. j is ɬ or h in Curnow's dialect and x or h in most others: x here. Word-initial s is
-// also said ts. Curnow: stress does not distinguish words and speakers vary, so none is written.
+// Inside a word a single stop is a voiced fricative or tap between voiced vowels (p β, t ɾ, k ɣ) and voiced after a nasal or l; a double one is plain. ih ɨh uh
+// are the voiceless vowels. Word-initial s is also said ts. Stress does not distinguish words and speakers vary, so none is written.
 // There is no word for zero in the sources: the Spanish one is read.
 name = Awa Pit
 alias = awapit cuaiquer awa-cuaiquer kwi-co kwi-ec

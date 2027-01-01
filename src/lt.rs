@@ -5,8 +5,8 @@
 //! * A consonant is soft (`ʲ`) before a front vowel. An `i` between a consonant and `a o u` is only the softening
 //!   mark, and `a` after it or after `j` is `ɛ`. Softness spreads left over a cluster, except to `k g ch h`.
 //! * `ch` = `x`, `h` = `ɣ`, `dž dz` = `dʒ dz`, `n` = `ŋ` before `k g`; obstruents take the voicing of the next one.
-//! * Stress is free and mobile and not written. `data/lt-stress.g2p` (`tools/train_stress.py`, trained on the LIEPA
-//!   lexicon and a stressed corpus, both CC BY 4.0, see NOTICE) finds the syllable and whether a stressed `a e` is
+//! * Stress is free and mobile and not written.
+//!   lexicon and a stressed corpus
 //!   lengthened (nãmas `nˈaːmas`, màno `mˈanoː`); `data/lt-stress.lex` holds the words it gets wrong, and
 //!   frequent ones, for which it is then not asked. An accent written in the text wins. The pitch accent is not written.
 
@@ -66,9 +66,8 @@ const INSIDE: &[&str] = &[
     "fucian", "kurioz", "kvestion", "leviatan", "makiaž", "maniak", "marian", "marionet", "mediac", "median", "ridian", "nunciat", "odioz", "olimpiad", "pavian", "pediatr", "period", "triatl", "ersiad", "semiot", "mbioz", "zodiak", "viaduk", "priorit", "psoriaz", "sebastian", "poliom", "plagiat", "kabriol", "renciac", "breviat", "ficiant",
 ];
 
-/// In international words such an `i` is a syllable of its own with j after it: biologija `bʲɪjɔlˈɔɡʲɪjɛ`, regionas, socialinis,
-/// akvariumas; native words (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening. The stems are those
-/// the g2p-lt-lexicon made with LIEPA (CC BY 4.0, see NOTICE) or the Wiktionary development words write so.
+/// In international words such an `i` is a syllable of its own with j after it: biologija `bʲɪjɔlˈɔɡʲɪjɛ`, regionas, socialinis, akvariumas; native words
+/// (kelionė, blogiausias, didžiulis) and the instrumental of -orius (autoriumi) keep the softening.
 fn syllable_i(c: &[char], i: usize) -> bool {
     if !soft_mark(c, i) {
         return false;
@@ -136,8 +135,7 @@ fn tagged(c: &[char], nu: &[(usize, usize)]) -> Accent {
     }
 }
 
-/// The comparative of adjectives (`gražesnis`) is stressed alike in nearly all of the 1,113 Wiktionary development words that have it: the nucleus counted from the `e` of `-esn-`,
-/// and whether its `a e` is long. `None`: another word.
+/// The nucleus counted from the `e` of `-esn-`, and whether its `a e` is long. `None`: another word.
 fn comparative(c: &[char], nu: &[(usize, usize)]) -> Option<(usize, bool)> {
     const STEM: &[&str] = &["is", "ė", "į", "ę", "io", "ei", "įjį", "iąją", "iojo", "iajai"];
     const LAST: &[&str] = &["ėje", "ėse", "ėmis", "iame", "iuose"];
@@ -306,7 +304,7 @@ fn render(c: &[char], nu: &[(usize, usize)], a: &Accent) -> String {
         if i == 0 && c[0] == 'i' && nx == Some('e') {
             segs.push(Seg { ph: "j", vowel: false, obs: false, soft: false, stressed: false }); // ieškoti
         }
-        // š and ž are not said before s š ž, nor one of two like consonants: užsienis, išžiūrėti, pusseserė (by the Wiktionary development words)
+        // š and ž are not said before s š ž, nor one of two like consonants: užsienis, išžiūrėti, pusseserė
         if matches!((c[i], nx), ('š' | 'ž', Some('s' | 'š' | 'ž')) | ('s', Some('s' | 'š'))) {
             i += 1;
             continue;

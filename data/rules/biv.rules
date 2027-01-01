@@ -1,12 +1,10 @@
 // Southern Birifor (Ghana, Côte d'Ivoire).
-// Sources: Wikipedia "Southern Birifor language" (the alphabet with the IPA value of every letter, long vowels), French Wikipedia "Birifor du Sud"; the phonology of
-// the language in archive.org, rosettaproject_biv_phon-1 (d as a flap, ʼb as an implosive, nasals before velars, the glottalized sounds);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Birifor, Ghana".
-// c j are given as c ɟ in the table and as an affricate in the phonology ("like the English ch"): t͡ʃ d͡ʒ. Texts write ch for c. ʼl ʼw ʼy are glottalized, ʼb is ɓ.
+// c j are given as c ɟ in the table and as an affricate in the phonology ("like the English ch"): t͡ʃ d͡ʒ. Texts write ch for c. ʼl ʼw ʼy are glottalized, ʼb is
+// ɓ.
 // Tilde = nasal vowel, double vowels are long. Final b varies between b and p (phonology): b is kept.
 // The language has tone; the spelling does not write it.
 // Numbers go by twenties; nɩ joins the units, spelled æ in the source and nɩ in texts.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Southern Birifor
 alias = birifor
 script = Latn

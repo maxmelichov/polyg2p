@@ -1,12 +1,7 @@
 // Bukusu (Lubukusu, Kenya), the common spelling.
-// Sources: Wikipedia "Bukusu dialect" (consonants; kh is x: khuufwara; voiced stops only after a nasal); E. Kisembe, A linguistic analysis of Luyia varieties
-// spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Bukusu words in phonetic letters: x β f s t͡ʃ d͡ʒ, five vowels); A. Wasike in Chan's "Numeral
-// Systems of the World's Languages" (Numeralbank copy), "Bukusu".
 // b is β, but b after m; bh, proposed for the same sound by CASAS 249 (2012), is read too. ng' is ŋ, ng ŋɡ. A double vowel is long.
 // Tone is not in the spelling and is not written. No official spelling guide was found.
-// Numbers: Wasike's first column, partly Swahili loans, which he calls the more usual one; 20 to 99 from his second column,
-// the old regular tens with the old units (kamakhumi kabili na ndala). The million is the
-// English loan.
+// Numbers: 20 to 99 from his second column, the old regular tens with the old units (kamakhumi kabili na ndala). The million is the English loan.
 name = Bukusu
 alias = lubukusu bxk-ke
 script = Latn

@@ -1,17 +1,12 @@
-// Old Persian, in the usual transcription (xšāyaθiya, dārayavahuš, aʰ r̥, also ạr ạ) and in cuneiform.
-// Sounds: https://en.wikipedia.org/wiki/Old_Persian (table: c j are tʃ dʒ, v is w, ç ts, r̥ a syllabic r) and P. O. Skjærvø, An Introduction
-// to Old Persian (2016), lesson 1, read at https://web.archive.org/web/2016id_/http://www.fas.harvard.edu/~iranian/OldPersian/opcomplete.pdf
-// (ạ is ə; he reads ç as s and calls its sound unknown). The final -y -v of the spellings -iy -uv are only spelling, ʰ is h.
-// Stress: Skjærvø's probable rule, the heavy syllable nearest the end without counting the last one, else the first syllable
-// (kā́ra, Vištā́spa, mártiya); he calls the rules unknown.
-// Signs: https://en.wikipedia.org/wiki/Old_Persian_cuneiform . The syllabary leaves out n and h before consonants and does not tell Ca from C or
-// ai from i, so a cuneiform word is only exact when it stands in [words] (names and formulas of the royal inscriptions, spelt
-// after the same two sources and general knowledge); others are read sign by sign. Numbers are not read.
+// Old Persian, in the usual transcription (xšāyaθiya, dārayavahuš, aʰ r̥, also ạr ạ) and in cuneiform. The final -y -v of the spellings -iy -uv are only
+// spelling, ʰ is h.
+// Stress: he calls the rules unknown. The syllabary leaves out n and h before consonants and does not tell Ca from C or ai from i, so a cuneiform word is only
+// exact when it stands in [words] (names and formulas of the royal inscriptions, spelt after the same two sources and general knowledge); others are read sign by
+// sign. Numbers are not read.
 name = Old Persian
 script = Latn
 thousands = ,
 status = indicative
-gold = iecor_peo // tools/cldf_gold.py
 
 [text]
 \( > 0

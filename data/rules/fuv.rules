@@ -1,9 +1,7 @@
-// Nigerian Fulfulde, in the Latin alphabet and in Ajami, the Arabic spelling used in print since 2003, which writes every vowel.
-// Sources: Wikipedia "Nigerian Fulfulde" (the Ajami and Latin alphabets with the IPA value of every letter, the vowel signs, long vowels, prenasalized
-// consonants), French Wikipedia "Peul nigérian" (letters). Based on ff.rules, which has the numbers too: they are those of Fula in general, no list for
-// Nigeria was found.
-// j is [ɟ] (nj ɲɟ), c [t͡ʃ]~[c], ƴ [ʄ] (the Latin table writes jˤ), x [x]. In Ajami ش is c, ط ɗ, غ g, ٻ ɓ, ڤ p, ݝ ŋ, ݧ ny, ۑ ƴ; ث ص s, ذ ز ظ j, ض l, ق خ k
-// are letters of loans; texts also have پ for p. Fatha + alif aa, dot below e, small v above o, ىٰ after e, ي after i, و after o u make the vowel long.
+// Nigerian Fulfulde, in the Latin alphabet and in Ajami, the Arabic spelling used in print since 2003, which writes every vowel. Based on ff.rules, which has the
+// numbers too: they are those of Fula in general, no list for Nigeria was found.
+// j is [ɟ] (nj ɲɟ), c [t͡ʃ]~[c], ƴ [ʄ] (the Latin table writes jˤ), x [x]. In Ajami ش is c, ط ɗ, غ g, ٻ ɓ, ڤ p, ݝ ŋ, ݧ ny, ۑ ƴ; ث ص s, ذ ز ظ j, ض l, ق خ k are
+// letters of loans; texts also have پ for p. Fatha + alif aa, dot below e, small v above o, ىٰ after e, ي after i, و after o u make the vowel long.
 // Prenasalized consonants are nasal + stop. ع and the apostrophe are the glottal stop.
 name = Nigerian Fulfulde
 alias = fulfulde-nigeria

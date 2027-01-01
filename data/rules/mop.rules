@@ -1,15 +1,10 @@
-// Mopan Maya (Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Mopan language" (table letter = IPA for the Academy's and two other spellings, after Hofling 2011); stress: R. Bennett, "Mayan phonology" (2016)
-// section 6.1: Hofling 2011 has the stress on the first syllable of the root; the prefixes a, u, in are mostly words of their own in the spelling.
-// bʼ and dʼ are ɓ and ɗ, j is h, ä ɘ. Doubled vowels are long.
-// The older spelling of the Bible is accepted: c and qu for k, c' and q'u for kʼ, and ü where the Academy has ä (süc, säk 'white'). Its plain b and d are ɓ and ɗ,
-// as in the table's spelling of Dienhart; the language has no other b and d, so Spanish words get them too.
-// Numbers: the Academia de Lenguas Mayas de Guatemala counts the articles of its Mopan text of the municipal code in words up to 179
-// (https://almg.org.gt/wp-content/uploads/2026/09/Codigo-Municipal-Mopan.pdf): twenties, and between them the unit goes with the twenty that is
-// being filled (41 jun ti oxkʼäl, 'one towards three twenties'). 1-20, 40 and 100 also in its Gramática Normativa, p. 114
-// (https://almg.org.gt/wp-content/uploads/2026/03/Gramatica-Normativa-idioma-Mopan.pdf), whose table has 16 and 17 the other way round: the articles are followed.
+// Mopan Maya (Guatemala, Belize), the spelling of the Academia de Lenguas Mayas de Guatemala. Doubled vowels are long.
+// The older spelling of the Bible is accepted: c and qu for k, c' and q'u for kʼ, and ü where the Academy has ä (süc, säk 'white'). Its plain b and d are ɓ and
+// ɗ, as in the table's spelling of Dienhart; the language has no other b and d, so Spanish words get them too.
+// Numbers: the Academia de Lenguas Mayas de Guatemala counts the articles of its Mopan text of the municipal code in words up to 179: twenties, and between them
+// the unit goes with the twenty that is being filled (41 jun ti oxkʼäl, 'one towards three twenties'). the articles are followed.
 // 180-380 are built the same way; above that, where no source was found, in English; no word for zero was found.
-// 0 and the numbers above 380 are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers above 380 are read in English; this is our choice.
 name = Mopan Maya
 alias = mopan mopán mop-gt mop-bz
 script = Latn
@@ -90,8 +85,8 @@ z > s
 initial
 
 [clitics]
-// articles a aj ix (p. 91), preposition ti, with a person tin ta tu (p. 99), conjunction wa "or" (p. 175): Academia de Lenguas Mayas de Guatemala, Gramática Normativa;
-// and the prefixes u a in, words of their own in the older spelling
+// articles a aj ix, preposition ti, with a person tin ta tu, conjunction wa "or": Academia de Lenguas Mayas de Guatemala, Gramática Normativa; and the prefixes u
+// a in, words of their own in the older spelling
 a aj ix ti tin ta tu wa u in
 
 [num]

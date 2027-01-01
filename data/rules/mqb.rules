@@ -1,10 +1,8 @@
 // Mbuko (Cameroon).
-// Sources: French Wikipedia "Mbuko (langue)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mbuko, Cameroun", spelled with these letters.
-// sl zl are ɬ ɮ, ʼ ʔ, œ œ, c j t͡ʃ d͡ʒ as in the General Alphabet (the number list hears ts dz: two, eight). ng is ŋɡ; gw kw hw mb nd nj ngw are read
-// letter by letter. Tone: a grave mark (low) is written on a few words.
+// sl zl are ɬ ɮ, ʼ ʔ, œ œ, c j t͡ʃ d͡ʒ as in the General Alphabet (the number list hears ts dz: two, eight). ng is ŋɡ; gw kw hw mb nd nj ngw are read letter by
+// letter. Tone: a grave mark (low) is written on a few words.
 // Numbers: nga joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Mbuko
 script = Latn
 status = unmeasured

@@ -1,10 +1,7 @@
 // Saamia (Lusaamia, Samia; Kenya and Uganda), the common Luyia spelling.
-// Sources: G. Wafula (Bible Translation and Literacy) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saamia" (numerals in ordinary
-// spelling: ekhumi, chibili, kadatu); E. Kisembe, A linguistic analysis of Luyia varieties spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Saamia words in
-// phonetic letters: x β d f s, five vowels); Wikipedia "Luhya language" (sounds of the neighbour Wanga: ts t͡ʃ ʃ x, stops voiced after a nasal).
 // The two lists together give kh x, b β. sh ts ch have the values of the Luyia group. b is b after m; bh, proposed for β by CASAS 249 (2012), is read too.
-// ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written. No spelling guide for Saamia was found.
-// Numbers: Wafula, to 100, 200, 1000 and 2000. Zero and the million are the English loans.
+// ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written. No spelling guide for Saamia was found. Zero and the million are the
+// English loans.
 name = Saamia
 alias = lusaamia samia olusamia lusamia lsm-ug
 script = Latn

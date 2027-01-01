@@ -1,10 +1,9 @@
 // Capiznon (Capiz, Panay).
-// Sources: Wikipedia "Capiznon language" (sounds; words in the usual Philippine spelling); Wikipedia "Filipino orthography" (letters of the national alphabet, ng,
-// hyphen and accents for the glottal stop and the stress).
-// Three vowels: e and o are i and u in native words but are read as written. What the spelling does not show: the stress (acute accent in careful texts) and the glottal
-// stop at the end of a word (grave or circumflex). No description of the place of the stress was found, so it is written only where the text has an accent.
+// Three vowels: e and o are i and u in native words but are read as written. What the spelling does not show: the stress (acute accent in careful texts) and the
+// glottal stop at the end of a word (grave or circumflex). No description of the place of the stress was found, so it is written only where the text has an
+// accent.
 // No list of the number words was found.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// Digits are read in Tagalog; this is our choice.
 name = Capiznon
 alias = capiceño kinapisnon cps-ph
 script = Latn

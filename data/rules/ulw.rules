@@ -1,17 +1,13 @@
 // Ulwa (Southern Sumu; Karawala, Nicaragua), the spelling of the Ulwa Language Committee.
-// Sources: Wikipedia "Sumo languages" (sounds, voiceless nasals and liquids); stress: M. Walther, "One-Level Prosodic Morphology" (1999, arXiv cs/9911011) section 5.1, after
-// McCarthy and Prince, Sproat and Green 1999: the first syllable if it is heavy (closed, or with a long vowel or diphthong), else the second; numbers: K. Hale in Chan's
-// "Numeral Systems of the World's Languages" (Numeralbank copy), "Sumu", the forms of the southern dialect where it has two.
-// A vowel with a circumflex (or a doubled one) is long. h after m n ng l r, or after the u of a diphthong, and before a consonant or the end of a word is no sound of its
-// own but makes the sound voiceless (tulh, pâuh). au and ai end in w and j.
-// Green reports exceptions to the stress rule; the spelling does not show them.
-// Numbers: by twenties with five (ting askau as 6). The source has 16 to 19 in a northern form only (with the Miskito word for ten): digit by digit.
-// minit, which joins the parts of 21 to 99, is also given for the northern dialect only. No word for 0: Spanish sero.
+// A vowel with a circumflex (or a doubled one) is long. h after m n ng l r, or after the u of a diphthong, and before a consonant or the end of a word is no
+// sound of its own but makes the sound voiceless (tulh, pâuh). au and ai end in w and j.
+// There are exceptions to the stress rule; the spelling does not show them.
+// Numbers: by twenties with five (ting askau as 6). The source has 16 to 19 in a northern form only (with the Miskito word for ten): digit by digit. minit, which
+// joins the parts of 21 to 99, is also given for the northern dialect only. No word for 0: Spanish sero.
 name = Ulwa
 alias = ulua sumu-ulwa ulw-ni
 script = Latn
 status = indicative
-gold = ulw_latn_broad
 decimal = punto
 thousands = ,
 

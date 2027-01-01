@@ -1,14 +1,11 @@
-// San Pedro Amuzgos Amuzgo (Jñò ndá; Oaxaca, Mexico). Its alphabets differ little and are read together: that of the schools (k, kw, tz, a raised n for nasal vowels), that of the
-// Jny'ón bandö' group (ts, ky, ny, an en on) and that of the ILV dictionary, which printed texts use (c qu, cü = [kʷ], gü = [ɡʷ], cy = [kʲ], v = b, doubled vowels in slow syllables).
-// ë = [ɛ], ö = [ɔ], b v = [β], x = [ʃ], ts tz = [t͡s], ch = [t͡ʃ], ty = [tʲ], ndy = [ndʲ], ñ = [ɲ], j = [h], ' = [ʔ]; h is no sound (it only joins an ending); a vowel + n that closes the
-// syllable is nasal (often with a weak [ŋ], not shown). A doubled vowel is given long.
+// San Pedro Amuzgos Amuzgo (Jñò ndá; Oaxaca, Mexico). Its alphabets differ little and are read together: that of the schools (k, kw, tz, a raised n for nasal
+// vowels), that of the Jny'ón bandö' group (ts, ky, ny, an en on) and that of the ILV dictionary, which printed texts use (c qu, cü = [kʷ], gü = [ɡʷ], cy = [kʲ],
+// v = b, doubled vowels in slow syllables).
+// ë = [ɛ], ö = [ɔ], b v = [β], x = [ʃ], ts tz = [t͡s], ch = [t͡ʃ], ty = [tʲ], ndy = [ndʲ], ñ = [ɲ], j = [h], ' = [ʔ]; h is no sound (it only joins an ending); a
+// vowel + n that closes the syllable is nasal (often with a weak [ŋ], not shown). A doubled vowel is given long.
 // Hidden by the spelling: the eight tones; printed texts leave them out. Where the school alphabets write them, á = high and à = low; no mark and â get no sign.
 // n between a vowel and ' + vowel, or before j s x y, can close a syllable or open the next: it is taken as opening before ', j, y and as nasal before s, x.
-// Sources: M. Cortés Vázquez, "El alfabeto de Santa María Ipalapa y otros procesos de escritura amuzga" (Lingüística Mexicana 8:2, 2026; in Spanish: table 2, the phonemes of San Pedro
-// with their letters in five alphabets, examples with tones); Y. Kim, "Fonología amuzga" (the same number: spelled words beside IPA, nasal vowels, clusters); es.wikipedia
-// "Idioma amuzgo".
-// Numbers: T. Smith Stark in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Pedro Amuzgo"), by twenties, in IPA with tones, written back into the school
-// spelling; 8 after Kim (nen). 21 to 29 and the like are joined with cho' as 30 and 50 are there. Zero and the million are Spanish.
+// Numbers: 8 after Kim (nen). 21 to 29 and the like are joined with cho' as 30 and 50 are there. Zero and the million are Spanish.
 name = San Pedro Amuzgos Amuzgo
 alias = amuzgo-san-pedro azg-mx
 script = Latn

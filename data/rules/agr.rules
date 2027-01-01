@@ -1,16 +1,14 @@
-// Awajún (Aguaruna, Peru), the official alphabet, with the marks of the CAAAP / SIL spelling when
-// they are written (line under a nasal vowel, h or - for ʔ, acute for the accent).
-// Sources: N. Asangkay Sejekam, "Awajún" (Ilustraciones fonéticas de lenguas amerindias, SIL and Universidad Ricardo Palma, Lima 2006; a speaker's own
-// transcription, with a text in both spellings); Wikipedia "Awajún language", section Orthography (letter table with its notes) and Phonology.
-// e is ɨ; g is ɰ between vowels, else ŋ; j is h; b d are plain (prenasalised in part). ch and ts are t͡ʃ t͡s everywhere, as in
-// Asangkay (kukúch, aents, senchi); other speakers have ʃ and s at the end of a syllable and after a consonant (Wikipedia).
+// Awajún (Aguaruna, Peru), the official alphabet, with the marks of the CAAAP / SIL spelling when they are written (line under a nasal vowel, h or - for ʔ, acute
+// for the accent).
+// e is ɨ; g is ɰ between vowels, else ŋ; j is h; b d are plain (prenasalised in part). ch and ts are t͡ʃ t͡s everywhere; other speakers have ʃ and s at the end
+// of a syllable and after a consonant.
 // Before j: p ɸ, t ɾ, k x. w before i is β. n takes the place of the next stop. ñ is a nasal j.
 // Doubled vowels are long. The official alphabet does not write nasal vowels and they stay oral here; texts that write them have a tilde (ã), with the accent a
 // circumflex (â), or a line below, and all three are read.
 // The pitch accent is not predictable from the spelling: a mark is set only where an accent is written.
 // Letter names: Spanish.
-// Numbers: 1 to 3 (S. Overall in Chan's "Numeral Systems of the World's Languages"); above three Spanish numbers are in general use, he says. Not read: the hand and
-// foot count to 20 and the new school words from 4 to 10 (sup, wej, juk ... in Spanish Wikipedia).
+// Numbers: 1 to 3; above three Spanish numbers are in general use, he says. Not read: the hand and foot count to 20 and the new school words from 4 to 10 (sup,
+// wej).
 name = Awajún
 alias = aguaruna awajun agr-pe
 status = unmeasured

@@ -147,4 +147,11 @@ mod tests {
             }
         }
     }
+
+    #[test]
+    fn the_table_is_the_file() {
+        let lines = include_str!("../data/english_loans.txt").lines().filter(|l| !l.starts_with('#'));
+        let rows: Vec<_> = lines.filter_map(|l| l.split_once(' ')).map(|(w, r)| (w, r.split_once(' ').unwrap_or((r, "")))).collect();
+        crate::memo::check::table(&rows, super::entry);
+    }
 }

@@ -1,7 +1,7 @@
 // Luvale (Zambia, Angola), the orthography approved for the Zambian languages in 1977; x and c of the Angolan spelling are read too.
-// Sources: French Wikipedia "Orthographe des langues de Zambie" (table of letter values); Wikipedia "Luvale language" (phonology);
-// PHOIBLE inventory "Luvale" after Horton 1949 (v = ʋ, j = ʒ, nj with an affricate).
-// b d g only occur after a nasal. Not in the spelling: tone, vowel length. Numbers: no Luvale list was found; digits are read in English, the official language of Zambia: our choice.
+// Letters and sounds: v = ʋ, j = ʒ.
+// b d g only occur after a nasal. Not in the spelling: tone, vowel length. Numbers: no Luvale list was found; digits are read in English, the official language
+// of Zambia: our choice.
 name = Luvale
 alias = lue-zm lue-ao chiluvale
 script = Latn

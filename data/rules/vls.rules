@@ -1,11 +1,9 @@
-// West Flemish (West-Vlams), the spelling of the West Flemish Wikipedia (Standoardvlams 1.3); older spellings with aa ij ae are read as in Dutch.
-// Sources: West Flemish Wikipedia "Wikipedia:SV V1.3" (every rule of that spelling with a description of the sound: oa ou uu y èi ei êe ôo
-// ôa sch, g ch said as h, h not said, -en written -n); English Wikipedia "West Flemish" (IPA: e æ, i ɛ, u ɐ, ou ʊ, ie iː, ij i, au ɔu,
-// eu ø, sch ʃh, g ch ɦ h, long n of weunn). What both leave open follows Dutch, as the spelling page says: open and closed
-// syllables, consonants, final b d v z = p t f s, stress on the root (English Wikipedia "Dutch phonology").
+// Older spellings with aa ij ae are read as in Dutch.
+// Letters and sounds: i ɛ, u ɐ, ou ʊ, ie iː, au ɔu, sch ʃh. What both leave open follows Dutch, as the spelling page says: open and closed syllables, consonants,
+// final b d v z = p t f s, stress on the root.
 // The towns differ, above all in êe ôo ôa, sch and the short vowels; one value is given for each spelling.
-// Numbers: the West Flemish Wikipedia's pages of the numbers 0 to 20, 30, 100, 1000 ("Elve is 't getal 11"), with vêertig 40 and tjestig 60 from its page on 1990; viftig, zeevntig
-// and neegntig are formed on viftiene, zeevntiene and neegntiene; tachntig 80 after tachntigste "80th" on its page 1993; units before tens (enentwientig).
+// Numbers: viftig, zeevntig and neegntig are formed on viftiene, zeevntiene and neegntiene; tachntig 80 after tachntigste "80th" on its page 1993; units before
+// tens (enentwientig).
 name = West Flemish
 alias = west-vlaams westvlaams vlaemsch
 script = Latn

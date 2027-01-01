@@ -1,14 +1,11 @@
 // Dongxiang (Santa), the Latin spelling (developed on the Monguor alphabet).
-// Source: Wikipedia "Santa language" (letter tables with notes, sounds, stress, numbers; after Field 1997, Kim 2003).
 // b d g are the plain stops p t k, p t k the aspirated ones; gh q, kh qʰ, gv ʁ, hh h. i after gh kh h gv is ɯ (the note of the letter table).
 // n at the end of a syllable is ŋ after a o u and n after e i. r at the beginning of a word is ʐ: r stands there only in Chinese and Arabic loans.
 // Stress on the last syllable, the rule for most words; loans that stress another syllable are not told apart.
-// Numbers: 1 to 10 native, above ten the Chinese ones the page lists (shiyi, ershi, sanshi, yibai); thousands from Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Dongxiang". Zero is the Chinese ling. From 10,000 on digit by digit.
+// Numbers: 1 to 10 native, above ten the Chinese ones the page lists (shiyi, ershi, sanshi, yibai). Zero is the Chinese ling. From 10,000 on digit by digit.
 name = Dongxiang
 alias = santa sarta sce-cn
 script = Latn
-gold = sce_latn_broad
 status = indicative
 thousands = ,
 

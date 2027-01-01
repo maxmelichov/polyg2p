@@ -1,15 +1,12 @@
 // Abaza, literary standard (Tapanta), Cyrillic orthography of 1938.
-// Sources: Wikipedia "Abaza language" (inventory and letter values) checked against the inventory of the Russian article (after
-// Lomtatidze, Shagirov); numbers: Wiktionary (1 to 20, 100, 1000) and V. Chirikba in E. Chan's survey (Numeralbank copy).
 // From 300 on only 1000 and 2000 have words.
-// Spelling: ъ marks uvulars, ь palatals, в after a consonant is the labialisation, ӏ ejectives and pharyngeals. The palochka is
-// accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Not shown by the spelling: stress.
+// Spelling: ъ marks uvulars, ь palatals, в after a consonant is the labialisation, ӏ ejectives and pharyngeals. The palochka is accepted as Ӏ ӏ, Latin I i l,
+// Ukrainian і, | and 1. Not shown by the spelling: stress.
 // The linking -и of compound hundreds (шви закӏы 101) follows the pattern of the twenties and of Abkhaz.
 name = Abaza
 alias = abaza
 script = Cyrl
 status = indicative
-gold = wikt_abq
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -120,7 +117,7 @@ CYR = а б в г д е ж з и й к л м н о п р с т у ф х ц ч ш
 и
 
 [words]
-// the numerals ending in -ба and жва have final stress (Chirikba)
+// the numerals ending in -ба and жва have final stress
 гӏвба ʕʷbˈa
 агӏба aʕbˈa
 жваба ʒʷabˈa

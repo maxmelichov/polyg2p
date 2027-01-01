@@ -1,16 +1,14 @@
-// Sogdian, in the normalised transcription of the grammars (βaγa, əspənē, xšēwan, čan). The letter-by-letter transliteration of
-// the Sogdian, Manichaean and Syriac scripts (ʾsp, βγʾ) is not read: it does not write the vowels.
-// Sounds: https://en.wikipedia.org/wiki/Sogdian_language (tables): β γ δ θ are fricatives, z ž, č tʃ, ə and ɨ, the vowels a e i o u long and short,
-// rhotacised əʳ iʳ uʳ; c, q k, ᵊ ə and the nasal vowels ã ā̃ are read from other transcriptions (general knowledge, no source opened).
-// Stress: on the first syllable with a long vowel or a diphthong, in words without one on the ending (ru.wikipedia.org Согдийский язык, "Ударение";
-// the English page has the same difference of heavy and light stems). It adds that unstressed short vowels but o became ə; a transcription that
-// writes ə shows it, the others are read as written.
+// Sogdian, in the normalised transcription of the grammars (βaγa, əspənē, xšēwan, čan). The letter-by-letter transliteration of the Sogdian, Manichaean and
+// Syriac scripts (ʾsp, βγʾ) is not read: it does not write the vowels.
+// Sounds: β γ δ θ are fricatives, z ž, č tʃ, ə and ɨ, the vowels a e i o u long and short, rhotacised əʳ iʳ uʳ; c, q k, ᵊ ə and the nasal vowels ã ā̃ are read
+// from other transcriptions (general knowledge, no source opened).
+// Stress: on the first syllable with a long vowel or a diphthong, in words without one on the ending (the English page has the same difference of heavy and light
+// stems). It adds that unstressed short vowels but o became ə; a transcription that writes ə shows it, the others are read as written.
 // Numbers are not read.
 name = Sogdian
 script = Latn
 thousands = ,
 status = indicative
-gold = iecor_sog // tools/cldf_gold.py
 
 [classes]
 VL = aː eː iː oː uː ai̯ au̯ eːʳ

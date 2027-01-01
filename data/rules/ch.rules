@@ -1,13 +1,9 @@
 // Chamorro (Fino' CHamoru), Guam and Northern Marianas spellings.
-// Sources: Wikipedia "Chamorro language" (phonology, orthography, numbers); S. Chung in E. Chan,
-// "Numeral Systems of the World's Languages" (Numeralbank copy); Wikivoyage, Chamorro phrasebook; Chamorro Wikipedia (sientos, miyon).
-// a is æ, å is ɑ; ch is t͡s and y d͡z; gu, ku before a vowel are ɡʷ, kʷ; the apostrophe is ʔ. Stress on the penult unless an accent
-// is written (á é í ó ú ǻ; "Utugrafihan CHamoru Guåhan", 3rd edition 2026, kumisionchamoru.guam.gov, rule 6). Many texts write a for å, and then the difference is lost. A last e, o without stress is i, u (Guam lalåhi,
-// che'lo and chélu are one word).
+// a is æ, å is ɑ; ch is t͡s and y d͡z; gu, ku before a vowel are ɡʷ, kʷ; the apostrophe is ʔ. Stress on the penult unless an accent is written (á é í ó ú ǻ).
+// Many texts write a for å, and then the difference is lost. A last e, o without stress is i, u (Guam lalåhi, che'lo and chélu are one word).
 name = Chamorro
 alias = cha chamoru ch-gu ch-mp
 script = Latn
-gold = wikt_ch
 status = indicative
 apostrophe = ʼ
 decimal = puntu

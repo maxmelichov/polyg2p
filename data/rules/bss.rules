@@ -1,10 +1,10 @@
-// Akoose, Bakossi (South West Cameroon), the orthography of Hedinger's dictionary (ch, ʼ, accents for tone).
-// Sources: Wikipedia "Manenguba languages" (Akoose: sounds, letters, tones, after R. Hedinger 2016); French Wikipedia "Akoose" (alphabet).
+// Akoose, Bakossi (South West Cameroon), the orthography of its dictionary (ch, ʼ, accents for tone).
 // b is ɓ except before i u w, also after m; ch is t͡ʃ (in texts of the 1980s written j, which is read d͡ʒ here); nz is one of the old nj.
-// A high tone has the acute, a low one no mark (˩ in a word that has marks, else no tone letter); written marks are read (˥ acute, ˧ macron = lowered high, ˩˥ caron, ˥˩ circumflex).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Akoose"; 300 to 900 and 3000 and up follow 200 and 2000. ne joins.
+// A high tone has the acute, a low one no mark (˩ in a word that has marks, else no tone letter); written marks are read (˥ acute, ˧ macron = lowered high, ˩˥
+// caron, ˥˩ circumflex).
+// Numbers: 300 to 900 and 3000 and up follow 200 and 2000. ne joins.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Akoose
 alias = bss-cm bakossi akɔɔse
 script = Latn

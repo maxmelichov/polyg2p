@@ -1,15 +1,11 @@
-// Cornish in the Standard Written Form (SWF), with the values that the standard gives for Revived Middle Cornish: u is ʏ yː,
-// eu œ øː, gh x, a a. The variant spellings of Revived Late Cornish (oa, ei, bm, dn, j) and the traditional graphs (wh, c, x, qw)
-// are read too.
-// Sources: Wikipedia "Standard Written Form" (tables of letters, vowel length, s and z), "Cornish phonology" (stress).
-// Length: only stressed words of one syllable have a long vowel, before one consonant, at the end and before st sk sp;
-// in longer words the stressed vowel is short, as most speakers have it.
-// Numbers: Wiktionary, number list of Cornish; by twenties, the smaller number first: onan warn ugens, onan ha dew ugens.
-// Two to four thousand (diw vil, teyr mil, peder mil): the feminine numbers of K. George's list in E. Chan, Numeral systems of the world.
+// Cornish in the Standard Written Form (SWF), with the values that the standard gives for Revived Middle Cornish: u is ʏ yː, eu œ øː, gh x, a a. The variant
+// spellings of Revived Late Cornish (oa, ei, bm, dn, j) and the traditional graphs (wh, c, x, qw) are read too.
+// Length: only stressed words of one syllable have a long vowel, before one consonant, at the end and before st sk sp; in longer words the stressed vowel is
+// short, as most speakers have it.
+// Numbers: by twenties, the smaller number first: onan warn ugens, onan ha dew ugens.
 name = Cornish
 alias = kw cor-gb
 script = Latn
-gold = cor_latn_broad cor_latn_narrow
 thousands = ,
 
 [classes]

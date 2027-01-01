@@ -1,13 +1,9 @@
-// Kaingang in Wiesemann's spelling: á = [ʌ], é ó open [ɛ ɔ], e o close, y = [ɨ ~ ɤ], ỹ = [ʌ̃], g = [ŋ], nh = [ɲ], s =
-// [ʃ], f = [ɸ],
-// v = [w], r = [ɾ]. The nasals are read as nasals everywhere; beside oral vowels they are also said [mb nd ŋɡ, bm dn].
-// ã is written [ã] ([ɔ̃] in part of the dialects). Stress on the last syllable.
-// Sources: Wikipedia "Kaingang language" (vowels after Jolkesky 2009). Letter table: Portuguese Wikipedia "Língua caingangue" (after Wiesemann), which also
-// has the mb nd ŋɡ, bm dn of nasals beside oral vowels. ä ë ï ü ÿ stand for the tilde where it could not be typed. Numbers: tũ 0, pir 1, régre 2, tãgtũ 3 (the same page); above three Portuguese
-// is used (U. Wiesemann in Chan's "Numeral Systems of the World's Languages").
+// Kaingang in the usual spelling: á = [ʌ], é ó open [ɛ ɔ], e o close, y = [ɨ ~ ɤ], ỹ = [ʌ̃], g = [ŋ], nh = [ɲ], s = [ʃ], f = [ɸ], v = [w], r = [ɾ]. The nasals
+// are read as nasals everywhere; beside oral vowels they are also said [mb nd ŋɡ, bm dn].
+// ã is written [ã] ([ɔ̃] in part of the dialects). Stress on the last syllable. ä ë ï ü ÿ stand for the tilde where it could not be typed. Numbers: tũ 0, pir 1,
+// régre 2, tãgtũ 3; above three Portuguese is used.
 name = Kaingang
 script = Latn
-gold = kgp_latn_broad
 status = indicative
 apostrophe = ʼ
 decimal = vírgula
@@ -77,7 +73,6 @@ z > ʃ
 final
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kiromẽturo, kiromẽturo ag
 m = mẽturo, mẽturo ag
 cm = sẽntimẽturo, sẽntimẽturo ag

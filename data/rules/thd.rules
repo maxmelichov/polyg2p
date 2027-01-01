@@ -1,6 +1,4 @@
-// Kuuk Thaayorre (Pormpuraaw, Cape York, Queensland).
-// Sources: Wikipedia "Kuuk Thaayorre language" (table of sounds with the letters; every vowel has a long counterpart); A. Gaby in E. Chan, "Numeral Systems of the World's Languages", "Thayore"
-// (th dental, ng velar, rr a tap or trill, aa long; number words). ŋ is written for ng in some texts; both are read. r after rr is a sound of its own (rrr = rr + r).
+// Kuuk Thaayorre (Pormpuraaw, Cape York, Queensland). ŋ is written for ng in some texts; both are read. r after rr is a sound of its own (rrr = rr + r).
 // No source states a rule for the stress. Numbers: 1 to 3 have words, more is "many": the other digits are read in English.
 name = Kuuk Thaayorre
 alias = thaayorre thayore

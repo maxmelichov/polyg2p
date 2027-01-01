@@ -1,16 +1,15 @@
 // Huautla Mazatec (Én Na̱jnra̱; Huautla de Jiménez, Oaxaca, Mexico) in the common Mazatec norm and in the older spelling with tone numbers (xi³ cˀoa⁴).
 // Norm: k, ch = [t͡ʃ], chr (tx) = [t͡ʂ], ts, x = [ʃ], f = [ɸ], j = [h], ' = [ʔ], an en in on un nasal vowels. Older: c qu = [k], čh = [t͡ʂ], v = [β], ˀ = [ʔ].
-// j after t ts ch chr k is aspiration, before m n ñ it makes them voiceless. After n a stop is voiced (nt nc nqu nts nch nčh of the older spelling = nd ng nds nch nchr
-// of the norm: [nd ŋɡ nd͡z nd͡ʒ nd͡ʐ]), but not before j.
-// Tone: four levels. Norm: á high, à half-high, a middle (no sign given), a line below low. Older: 1 high, 2 half-high, 3 middle, 4 low (je² of the texts is jè of the
-// norm, xi³ xi); two numbers are a glide.
+// j after t ts ch chr k is aspiration, before m n ñ it makes them voiceless. After n a stop is voiced (nt nc nqu nts nch nčh of the older spelling = nd ng nds
+// nch nchr of the norm: [nd ŋɡ nd͡z nd͡ʒ nd͡ʐ]), but not before j.
+// Tone: four levels. Norm: á high, à half-high, a middle (no sign given), a line below low. Older: 1 high, 2 half-high, 3 middle, 4 low (je² of the texts is jè
+// of the norm, xi³ xi); two numbers are a glide.
 // The spelling hides: ' after a consonant is a creaky vowel (here [ʔ] before the vowel).
 // Stress: not described, no mark.
-// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 11 the letters of
-// the central zone, page 234 its tones, page 42 the older spellings of [t͡ʂ nd͡ʐ nd͡ʒ ŋɡ]); Wikipedia "Mazatecan languages" (vowels, [β]).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4;
-// https://ebible.org/details.php?id=mauNT), put together by the same pattern. Counts by twenties with a step at 15; ciento is Spanish. Zero is Spanish.
-// John 21:11 has va³sen³, half, for the fifty of 153, Acts 13:20 ña³chan²te³ for that of 450; the second is read. The joining word is cao⁴ or cao⁴-ni³ there, here always cao⁴-ni³.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18, 7:4),
+// put together by the same pattern. Counts by twenties with a step at 15; ciento is Spanish. Zero is Spanish.
+// John 21:11 has va³sen³, half, for the fifty of 153, Acts 13:20 ña³chan²te³ for that of 450; the second is read. The joining word is cao⁴ or cao⁴-ni³ there,
+// here always cao⁴-ni³.
 // In the number words below ǀ ǁ ǂ ǃ stand for the raised tone figures 1 to 4.
 name = Huautla Mazatec
 alias = mazateco-huautla mau-mx

@@ -1,10 +1,6 @@
-// West Coast Bajau (Bajau Sama, Sabah), the Malay-like spelling with ' for the glottal stop.
-// Sources: Wikipedia "Sama-Bajaw languages" (after M. Miller, A Grammar of West Coast Bajau: the sounds, unreleased final stops, i u e as ɪ ʊ ɛ in
-// closed syllables; stress on the penult in all Sama languages, after Pallesen); M. Miller, "Spelling Issues in West Coast Bajau", Borneo
-// Research Journal 13 (2019), read only in extracts: ə is written e, as in Malay. Number words: E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "West Coast Bajau". Malay Wikipedia "Bahasa Bajau Sama": alphabet, diphthongs ai au ou ei ui, stress on the penult, zero.
-// e stands for ə and for e and the spelling does not tell which. The file takes ə, and e at the end of a word and before ' at its end, where ə is not
-// found (Malay lima is limo). A doubled vowel is long. h is only in loans.
+// West Coast Bajau (Bajau Sama, Sabah), the Malay-like spelling with ' for the glottal stop. Alphabet, diphthongs ai au ou ei ui, stress on the penult, zero.
+// e stands for ə and for e and the spelling does not tell which. The file takes ə, and e at the end of a word and before ' at its end, where ə is not found
+// (Malay lima is limo). A doubled vowel is long. h is only in loans.
 name = West Coast Bajau
 alias = bajau-sama bajau bdr-my
 script = Latn

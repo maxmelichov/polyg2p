@@ -1,9 +1,8 @@
 // Tboli (South Cotabato, Philippines), Latin spelling.
-// Sources: Wikipedia "Tboli language" (letters with sound values, after the Tboli-English Dictionary of Awed, Underwood and van Wynen, 2004); D. Porter, A Tboli Grammar (1977) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_tbl_ortho-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tboli" (stress).
-// Seven vowels: e is ə and é ɛ, o is ɔ and ó o. The acute accent is a vowel letter, not stress. A grave accent is the glottal stop at the end of a word (à = aʔ, è = əʔ),
-// a circumflex the same after é and ó (ê = ɛʔ, ô = oʔ). Before a first vowel and between two vowels the glottal stop is not written and is added.
+// Seven vowels: e is ə and é ɛ, o is ɔ and ó o. The acute accent is a vowel letter, not stress. A grave accent is the glottal stop at the end of a word (à = aʔ,
+// è = əʔ), a circumflex the same after é and ó (ê = ɛʔ, ô = oʔ). Before a first vowel and between two vowels the glottal stop is not written and is added.
 // Stress is on the last syllable of the root, on the one before when the last vowel is ə. An apostrophe (T'boli) only separates two consonants.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Tboli
 alias = tagabili t'boli tbl-ph
 script = Latn

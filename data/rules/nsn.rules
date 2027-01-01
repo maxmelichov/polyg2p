@@ -1,8 +1,6 @@
 // Nehan (Nissan Island, Bougainville, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Nehan" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (each letter with its sound; stops, m, s and h are rounded before u and a vowel);
-// Wikipedia "Nehan language" (the same letters; i and u next to a vowel are j and w; stress on the last syllable but one, and a final vowel after it is silent);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nehan" (J. Glennon: number words in IPA).
-// The Bible mostly leaves the silent vowel out (torik, hangaul beside toriki, hangaulu of the number list): such a word has the stress on its last syllable (manas), every other word on the last but one.
+// The Bible mostly leaves the silent vowel out (torik, hangaul beside toriki, hangaulu of the number list): such a word has the stress on its last syllable
+// (manas), every other word on the last but one.
 name = Nehan
 alias = nehan nissan
 script = Latn

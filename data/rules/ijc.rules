@@ -1,10 +1,9 @@
 // Izon (Ijaw; Bayelsa, Delta, Rivers in Nigeria), the usual spelling with ẹ ị ọ ụ.
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Изон, "Письменность": a sound for every letter: ẹ ɛ, ị ɪ, ọ ɔ, ụ ʊ, ng ŋ, kp k͡p, gb ɡ͡b, gh ɣ; long vowels are doubled, a vowel before n is nasal, the acute is the high tone, low tone is not
-// written. The letters of the Egbema dialect that do not clash are read too: ch t͡ʃ, gw ɡʷ, kw kʷ, nw nʷ, ny ɲ, sh ʃ, zh ʒ, n̄ ŋ, j d͡ʒ, grave ˩. ngh is ŋ (the page has no sound for it); caron ˩˥.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Izon.htm (G. P. Prezi, Kolokuma dialect), the decimal series in the spelling of the list: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred
-// is our guess.
+// Letters and sounds: ị ɪ, ọ ɔ, ụ ʊ, ng ŋ, gb ɡ͡b, gh ɣ. The letters of the Egbema dialect that do not clash are read too: ch t͡ʃ, gw ɡʷ, kw kʷ, nw nʷ, ny ɲ, sh
+// ʃ, zh ʒ, n̄ ŋ, j d͡ʒ, grave ˩. ngh is ŋ (the page has no sound for it); caron ˩˥.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred is our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Izon
 alias = ijaw ijo izon-ijo kolokuma
 script = Latn

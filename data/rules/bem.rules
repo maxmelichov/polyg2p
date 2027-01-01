@@ -1,8 +1,7 @@
 // Bemba (Icibemba, Zambia), standard orthography (c or ch).
-// Sources: S. Hamann, N. Kula, "Bemba", Journal of the IPA 45 (2015): phonemes, β, vowels before a nasal + consonant (long in their broad transcription, in
-// duration nearer to short ones), a passage in spelling and IPA; Wikipedia "Bemba language" (letter table: c ch t͡ʃ, sh ʃ, ng' ŋ, ny ɲ; b is b or β; n is ŋ before k g).
+// Letters and sounds: sh ʃ, ng' ŋ, ny ɲ.
 // b is b after m, else β. Other long vowels, vowel fusion between words and tone (two levels) are not in the spelling and are not written.
-// Numbers: A. Kasonde and N. Kula in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bemba": to 100, 200, 1000 and 2000.
+// Numbers: to 100, 200, 1000 and 2000.
 // Zero and million are the English loans; the source does not give them.
 name = Bemba
 alias = icibemba chibemba ichibemba bem-zm

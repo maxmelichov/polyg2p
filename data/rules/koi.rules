@@ -1,12 +1,10 @@
 // Komi-Permyak, standard (Kudymkar) in Cyrillic. Letters as in Komi-Zyrian (kv.rules); ы is central [ɨ].
-// Stress is on a syllable of the stem that the spelling does not show (сизи́м, куи́м, ӧ́тік): the first syllable is
-// written, the numerals with another stress are listed.
-// Assimilation (Лыткин 1962, in ru.wikipedia.org "Коми-пермяцкий язык"): a voiceless consonant is voiced before a voiced one, s z are ʃ ʒ
-// before the hushing consonants, a hard dental is soft before a soft consonant (гортсянь ɡorcɕaɲ).
-// Sources: Wikipedia "Komi-Permyak language", Wiktionary number list, Chan, Numeral Systems.
+// Stress is on a syllable of the stem that the spelling does not show (сизи́м, куи́м, ӧ́тік): the first syllable is written, the numerals with another stress are
+// listed.
+// Assimilation (Лыткин 1962): a voiceless consonant is voiced before a voiced one, s z are ʃ ʒ before the hushing consonants, a hard dental is soft before a soft
+// consonant (гортсянь ɡorcɕaɲ).
 name = Komi-Permyak
 script = Cyrl
-gold = koi_cyrl_broad
 include = kv
 decimal = запятӧй
 minus = минус

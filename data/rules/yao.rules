@@ -1,8 +1,8 @@
 // Yao (Chiyao; Malawi, Mozambique, Tanzania), the Malawian spelling with ch, ng', ŵ, and the common one that writes w for ŵ.
-// Sources: Wikipedia "Yao language" (phonemes; letter table of the Malawian form: ch t͡ʃ, j and dy d͡ʒ, ly ʎ, ng' ŋ, ny ɲ, ŵ ʋ).
+// Letters and sounds: ch t͡ʃ, j and dy d͡ʒ, ng' ŋ, ny ɲ, ŵ ʋ.
 // The letter table also has aspirated t and a retroflex s; the phoneme table t s, which is used here. w without the hat is read w, also where it stands for ŵ
 // (wandu for ŵandu). Long vowels only where they are written double or with a macron. Tone is not in the spelling; no word stress is written.
-// Numbers: J. Taji in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yao" (Tanzania): five is the base; from 100 on Swahili words (their tens and 3 to 9 filled in from Swahili).
+// Numbers: five is the base; from 100 on Swahili words (their tens and 3 to 9 filled in from Swahili).
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 // 51 and 54 (and 151, 154 and so on) are read in Swahili, as the hundreds are.
 name = Yao

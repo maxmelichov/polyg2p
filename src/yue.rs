@@ -4,7 +4,7 @@
 //! Mandarin engine ([`crate::zh`]) over `yue.lex`. Traditional and simplified characters are both read. The
 //! changed tones of a word (`電話` din6 waa2) are part of its dictionary reading.
 //!
-//! Notation (docs/results/yue.md): `onset vowel coda tone`; the six tones are `˥ ˧˥ ˧ ˨˩ ˩˧ ˨` (Jyutping 1-6).
+//! Notation: `onset vowel coda tone`; the six tones are `˥ ˧˥ ˧ ˨˩ ˩˧ ˨` (Jyutping 1-6).
 //! Long vowels carry `ː`; final stops are written `p t k`. Words are separated by a space.
 
 use std::path::Path;

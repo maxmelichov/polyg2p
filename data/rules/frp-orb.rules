@@ -1,11 +1,8 @@
-// Arpitan (Francoprovençal) in the supradialectal spelling ORB (Orthographe de référence B), the one of the Arpitan Wikipedia. frp.rules reads
-// the phonetic spellings of Savoy and the Aosta Valley.
-// Sources, all in French: D. Stich, "O.R.B., l'orthographe de l'arpitan" (arpitania.eu, 2018: vowels long and short, nasals, consonants, silent
-// ends, stress); Wikiversité "Arpitan/Grammaire/ORB" (letters with IPA); Wikivoyage "Guide linguistique arpitan" (words and numbers with their
-// pronunciation).
-// The spelling stands for all dialects ("la lecture reste spécifique au dialecte local"). One value is taken for each letter, the first of the
-// Wikiversité table: ch t͡s and j, soft g d͡z (Vaud, Fribourg, Valais, Aosta; t͡ʃ, θ, ʃ elsewhere), cll gll fll with ʎ, gou before a vowel ɡw.
-// ch· j· g· of French loans are ʃ ʒ. Final consonants are silent, r of the infinitives too; ly at the end is j. Long: â ê ô.
+// Arpitan (Francoprovençal) in the supradialectal spelling ORB (Orthographe de référence B), the one of the Arpitan Wikipedia. frp.rules reads the phonetic
+// spellings of Savoy and the Aosta Valley.
+// The spelling stands for all dialects ("la lecture reste spécifique au dialecte local"). One value is taken for each letter, the first of the Wikiversité table:
+// ch t͡s and j, soft g d͡z (Vaud, Fribourg, Valais, Aosta; t͡ʃ, θ, ʃ elsewhere), cll gll fll with ʎ, gou before a vowel ɡw. ch· j· g· of French loans are ʃ ʒ.
+// Final consonants are silent, r of the infinitives too; ly at the end is j. Long: â ê ô.
 // Stress on the last syllable; on the one before in words in -e -a -o -es -os and in the verb ending -ont, but not in the future (-ront).
 name = Arpitan (ORB spelling)
 alias = arpitan-orb

@@ -606,7 +606,7 @@ fn resolve(segs: &mut Vec<Seg>, ls: &[L]) {
         } else if rcluster {
             false // Σεπτέμβριος, Μάρτιος
         } else if ei {
-            // άδεια, αλήθεια; but τέλεια, συνέπεια, οικογένεια, and βοήθεια [voíθia], προσπάθεια [prospáθia], συνήθεια [siníθia] (the same dictionary)
+            // άδεια, αλήθεια; but τέλεια, συνέπεια, οικογένεια, and βοήθεια [voíθia], προσπάθεια [prospáθia], συνήθεια [siníθia]
             last == 'ð' || last == 'θ' && lw.starts_with("αληθ")
         } else if oi {
             matches!(last, 'p' | 't' | 'm') // κάποια, τέτοια, όποιο, όμοια; but έννοια, Εύβοια, παράνοια
@@ -806,8 +806,8 @@ const HUNDREDS: [&str; 10] = [
 ];
 
 /// Number words (neuter forms; thousands take the feminine as Greek requires).
-/// Greek ordinal for digits + ordinal ending (21ου, 1η, 3ος), 1-100 (en.wiktionary εικοστός; the ending is the one
-/// written: ος ου ο η ης ων α ους). Proparoxytone stems (τέταρτος) move their accent to the penult before a long ending.
+/// Greek ordinal for digits + ordinal ending (21ου, 1η, 3ος), 1-100 (the ending is the one written: ος ου ο η ης ων α ους). Proparoxytone stems (τέταρτος) move
+/// their accent to the penult before a long ending.
 pub fn ordinal(n: u128, ending: &str) -> Option<Vec<String>> {
     // (stem as written before a short ending, stem before a long ending, oxytone)
     type St = (&'static str, &'static str, bool);

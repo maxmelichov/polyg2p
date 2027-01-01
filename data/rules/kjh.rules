@@ -1,12 +1,10 @@
-// Khakas (literary), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Khakas_language (vowel and consonant tables with the letters).
-// The spelling shows voicing and the uvulars (х ғ beside к г), so the letters are read one by one; і is the central ɘ,
-// doubled vowels are long. х ғ are written χ ʁ, as in the Wiktionary transcriptions (x ɣ in the table).
+// Khakas (literary), Cyrillic.
+// The spelling shows voicing and the uvulars (х ғ beside к г), so the letters are read one by one; і is the central ɘ, doubled vowels are long. х ғ are written χ
+// ʁ.
 // Stress: last syllable.
 name = Khakas
 alias = khakass xakas kjh-ru
 script = Cyrl
-gold = wikt_kjh
 status = indicative
 minus = минус
 

@@ -1,10 +1,8 @@
-// Moksha, standard (Central dialect), Cyrillic, phonemic. Softness is written on the dentals only: labials, velars and
-// ш ж are allophonically soft before front vowels. о and е outside the first syllable are [ə], final е is [æ].
+// Moksha, standard (Central dialect), Cyrillic, phonemic. Softness is written on the dentals only: labials, velars and ш ж are allophonically soft before front
+// vowels. о and е outside the first syllable are [ə], final е is [æ].
 // The reduced vowel of an initial cluster (кргапарь) is not written and is restored here.
-// Sources: Wikipedia "Moksha language" (after Raun 1988, Feoktistov, Aasmäe), Chan, Numeral Systems (number words).
 name = Moksha
 script = Cyrl
-gold = mdf_cyrl_broad
 decimal = запятой
 minus = минус
 

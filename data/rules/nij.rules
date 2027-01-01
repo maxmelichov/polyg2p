@@ -1,9 +1,6 @@
 // Ngaju (Dayak Ngaju, Pulau Petak), the present Indonesian-like spelling (ai au ei) and the one with ay aw ey.
-// Sources: T. W. J. Mihing and W. A. L. Stokhof, "On the Ngaju Dayak sound system (Pulau Petak dialect)", NUSA 4 (1977): sounds, spelling,
-// stress on the penult; Wikipedia "Ngaju language" (letter table). Number words: E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Ngaju" (ut͡ʃu beside ud͡ʒu for 7 is not followed), in the spelling of the Ngaju Wikipedia in the Incubator (sapuluh, sawalas, jalatien).
-// e is ɛ and o ɔ, e before j is e (NUSA); a doubled vowel is long; b d g at the end of a word are p t k. j and c are d͡ʒ t͡ʃ as in Chan (the
-// older papers write ɟ c). The final glottal stop, which NUSA has only as the mark of a pause, is not written.
+// e is ɛ and o ɔ, e before j is e (NUSA); a doubled vowel is long; b d g at the end of a word are p t k. j and c are d͡ʒ t͡ʃ. The final glottal stop, which NUSA
+// has only as the mark of a pause, is not written.
 // The endings of the third person (-ah) keep the stress of the bare word; the spelling does not show them, so that is not done.
 name = Ngaju
 alias = ngaju dayak-ngaju nij-id

@@ -1,7 +1,4 @@
 // Kukatja (Balgo, Western Australia), Western Desert language.
-// Sources: Wikipedia "Western Desert language" (names Kukatja among the dialects; table letter = IPA of the practical spelling); W. H. Douglas, "An introduction to the Western Desert
-// language" (1958; archive.org rosettaproject_ntj_phon-1): stress on the first syllable, a weaker one on the third in words of more than three;
-// R. Moyle in E. Chan, "Numeral Systems of the World's Languages" (number words, in this spelling).
 // Numbers: 1 to 3 have words; the other digits are read in English, the language of the schools.
 name = Kukatja
 alias = gugadja

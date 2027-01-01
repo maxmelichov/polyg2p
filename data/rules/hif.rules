@@ -1,7 +1,4 @@
 // Fiji Hindi, in the Roman spelling of its Wikipedia (aa ii uu long, ae, rr = ɽ), and in Devanagari.
-// Sources: Wikipedia "Fiji Hindi" (sounds, ai and au as diphthongs, s for ʃ, f for pʰ, counting: tens before units, no lakh), D. G. Arms,
-// "Tendencies in Fiji Hindi" (Pacific Linguistics C-141, 1998, CC BY-SA 4.0: sounds, short vowels never at the end of a word, stress).
-// Numbers: numeralbank/channumerals "Fiji Hindi" (M. Sameer & F. Mugler; CC BY 4.0); sixty, seventy and ninety are the English words.
 // t and d are dental: the Roman spelling does not tell ʈ ɖ (common in the many English words), ṭ ḍ may be written for them.
 // The Devanagari part is awa.rules (a neighbour of the same Eastern group). English words in the text are read by the same letters.
 name = Fiji Hindi
@@ -102,8 +99,7 @@ z > z
 ʌ > ə
 
 [stress]
-// a long vowel in a closed last syllable; else, with an open last syllable after a short open one, the last of two or the antepenult; else
-// the penult (Arms)
+// a long vowel in a closed last syllable; else, with an open last syllable after a short open one, the last of two or the antepenult; else the penult
 -1 {L} / _{K}+#
 -1 / #{K}*{SV}{K}_#
 -3 / _{K}*{SV}{K}{V}#

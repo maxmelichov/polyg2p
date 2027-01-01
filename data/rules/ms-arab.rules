@@ -1,5 +1,5 @@
-// Malay in Arabic letters (Jawi). Letters from en.wikipedia.org/wiki/Jawi_script; the vowels that are not written from the spelling guide
-// of 1986 (Pedoman Umum Ejaan Jawi Bahasa Melayu): the schwa inside a word, a in the last closed syllable and after a last ک ݢ.
+// Malay in Arabic letters (Jawi). The vowels that are not written from the spelling guide of 1986 (Pedoman Umum Ejaan Jawi Bahasa Melayu): the schwa inside a
+// word, a in the last closed syllable and after a last ک ݢ.
 // The words are respelled in Latin letters and read by ms. و is u or o and ي is i or e: u and i unless a rule or the list below knows better.
 name = Malay (Arabic)
 alias = msa-arab zsm-arab zlm-arab

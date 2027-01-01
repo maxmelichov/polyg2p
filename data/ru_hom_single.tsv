@@ -1,5 +1,4 @@
-# Russian homograph-table forms that RUAccent (MIT) reads with one stress; built by tools/ru_single_stress.py
-# form <TAB> stressed vowel (0-based) <TAB> source
+# Russian homograph-table forms that RUAccent (MIT) reads with one stress; form <TAB> stressed vowel (0-based) <TAB> source
 автозаводского	3	RUAccent
 аги	0	RUAccent
 альпака	1	RUAccent

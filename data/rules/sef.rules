@@ -1,11 +1,7 @@
 // Cebaara Senoufo (Senari of Korhogo, Côte d'Ivoire).
-// Sources: French Wikipedia "Cebaara" (alphabet and tone marks after E. Mills, "Senoufo phonology, discourse to syllable", 1984, and Mills et al.,
-// "Senoufo-senanri (cebaara)", 1984), English Wikipedia "Cebaara language" (consonants, vowels, nasal vowels, s before i; after Soro 1986 and
-// Roulon-Doko 1968), French Wikipedia "Orthographe pratique des langues ivoiriennes" (letter values, n after a vowel = nasal vowel).
-// "Senoufo (Senari)" in Hartell (ed.), "Alphabets of Africa" (UNESCO 1993): letters with sounds and examples, km = kpm, gm = gbm, the table of tones.
+// "Senoufo (Senari)" in Hartell (ed.), "Alphabets of Africa": letters with sounds and examples, km = kpm, gm = gbm, the table of tones.
 // Tone is written on the first syllable; a later syllable has a mark only when its tone is another one (kɔ̀rɔ for kɔ̀rɔ̀, kàmúru for kàmúrú: Orthographe
 // pratique), so a tone holds until the next mark (˥ acute, ˧ macron, ˩ grave, ˩˥ caron). A word that starts without a mark starts mid.
-// Numbers: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, M. Skinner 1995): 1 to 30, the tens to 100 in twenties, 200, 1000 and
 // 2000. All others above 100 are read in French. The list has no zero: the French word is read, which is our choice.
 name = Cebaara Senoufo
 alias = cebaara senari senoufo senufo tyebara sef-ci

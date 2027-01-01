@@ -1,12 +1,11 @@
-// Uyghur in Cyrillic (Uyghur Siril Yëziqi, used in Kazakhstan). The letters stand one to one for those of the Arabic alphabet
-// (en.wikipedia.org/wiki/Uyghur_alphabets, table); ug reads the result, with its numbers.
+// Uyghur in Cyrillic (Uyghur Siril Yëziqi, used in Kazakhstan). The letters stand one to one for those of the Arabic alphabet; ug reads the result, with its
+// numbers.
 // The hamza seat ئ before a vowel at the start of a word or after another vowel is not written in Cyrillic.
 name = Uyghur (Cyrillic)
 alias = uig-cyrl ug-kz
 script = Cyrl
 status = indicative
 spelling_of = ug
-gold = pairs_ug-cyrl // tools/pairs_gold.py
 
 [pre]
 ю > йу

@@ -1,9 +1,7 @@
 // Negeri Sembilan Malay (Baso Nogoghi), Malaysia, in the spelling that writes the dialect as it sounds (gh, final o).
-// Sources: ms.wikipedia.org "Bahasa Melayu Negeri Sembilan" and en.wikipedia.org "Negeri Sembilan Malay": seven vowels with ɛ and ɔ, no ə (except Jelebu); gh is ɣ; the endings
-// -ɔ (apo), -ɔh (bunoh), -oŋ -ot (kampong, ghambot), -eŋ -et (anjeng, buket), -ɛh (boghèh), -ɛʔ (cepat, written -ek), final k is ʔ; o for the ə of standard Malay is ɔ.
 // No source opened describes the stress.
 // The spelling hides o against ɔ and e against ɛ; all of the dialect vowels in texts in standard spelling.
-// Digits are read in Malay; this is our choice, no source for the language says so.
+// Digits are read in Malay; this is our choice.
 name = Negeri Sembilan Malay
 script = Latn
 thousands = ,

@@ -19,8 +19,10 @@ pub struct German {
     lex: Option<Lexicon>,
     model: Option<Model>,
     func: HashMap<&'static str, &'static str>,
-    /// `de-vietor.lex` + `de.l2s` (Viëtor 1921, CC0), for an installation without `de.lex`
+    /// `de-vietor.lex` + `de.l2s`, for an installation without `de.lex`
     open: Reader,
+    /// tells the word memories of two instances apart
+    id: u64,
 }
 
 /// Linking elements allowed between compound parts, with their pronunciation.
@@ -72,6 +74,7 @@ fn seam(prev: &str, next: &str) -> String {
 
 impl German {
     pub fn load(lex: Option<&Path>, model: Option<&Path>) -> Self {
+        static COUNT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
         German {
             lex: lex.and_then(|p| Lexicon::open(p).ok()),
             model: model.and_then(|p| Model::open(p).ok()),
@@ -81,6 +84,7 @@ impl German {
                 }
                 _ => Reader::default(),
             },
+            id: COUNT.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
             func: FUNC_TSV.lines().filter_map(|l| l.split_once('\t')).collect(),
         }
     }
@@ -231,7 +235,9 @@ impl German {
         }
         if known.is_none() {
             if let Some((n, ph)) = plural(&lw) {
-                return format!("{}{ph}", self.open_parts(w.get(..n).unwrap_or(&lw[..n])));
+                // (counted from the end: the small letters can be longer than the word, İ)
+                let stem = w.len().checked_sub(lw.len() - n).and_then(|k| w.get(..k)).unwrap_or(&lw[..n]);
+                return format!("{}{ph}", self.open_parts(stem));
             }
             if let Some(p) = self.inflected(&lw) {
                 return p;
@@ -289,7 +295,7 @@ impl German {
 
     /// The reading of the open lexicon: as written, in lower case, or as a noun.
     fn listed(&self, x: &str) -> Option<String> {
-        // the source of 1921 writes a long final a without stress (Thema, Komma, Oma); Duden has a short one
+        // the word list writes a long final a without stress (Thema, Komma, Oma)
         self.entry(x).map(|p| morphemes(&x.to_lowercase(), final_a(x, p)))
     }
 
@@ -424,20 +430,23 @@ impl German {
         if !w.contains("th") && !w.contains("Th") {
             return None;
         }
-        let mut new = w.to_string();
-        for (a, b) in OLD_TH {
-            // from the right, so the offsets found stay valid
-            for (k, _) in w.rmatch_indices(a) {
-                if !th_seam(&w[..k].to_lowercase(), &w[k + 1..].to_lowercase()) {
-                    new.replace_range(k..k + a.len(), b);
-                }
-            }
+        // the letters h to leave out, by their places in `w`: one word can have several (Thierthür), and two entries can share one (muthür)
+        let mut out: Vec<usize> = Vec::new();
+        for a in OLD_TH {
+            let h = a.to_lowercase().find("th").map_or(0, |t| t + 1);
+            out.extend(w.match_indices(a).filter(|&(k, _)| !th_seam(&w[..k].to_lowercase(), &w[k + 1..].to_lowercase())).map(|(k, _)| k + h));
         }
+        let new: String = w.char_indices().filter(|(k, _)| !out.contains(k)).map(|(_, c)| c).collect();
         // a word the lexicon has with its th only (a name) keeps it
         (new != w && (self.lookup(w).is_none() || self.lookup(&new).is_some())).then_some(new)
     }
 
+    /// The reading of a word, remembered per thread.
     pub fn word(&self, w: &str) -> String {
+        crate::memo::of_instance(self.id, w, || self.new_word(w))
+    }
+
+    fn new_word(&self, w: &str) -> String {
         if let Some(new) = self.reform_th(w) {
             return self.word(&new);
         }
@@ -595,7 +604,7 @@ impl German {
 const PRON_ADV_PREP: &[&str] = &[
     "über", "auf", "an", "in", "von", "mit", "zu", "nach", "um", "her", "hin", "aus", "bei", "für", "durch",
     "gegen", "hinter", "neben", "unter", "vor", "zwischen", "wider", "rum", "ran", "rauf", "raus", "rein",
-    "runter", "rüber", "rin", "nieder", "zwischen", "entlang", "gegenüber",
+    "runter", "rüber", "rin", "nieder", "entlang", "gegenüber",
 ];
 
 const PREFIX_STRESSED: &[&str] = &[
@@ -616,8 +625,8 @@ const SUFFIX_STRESS_SECOND: &[&str] = &["ität", "itäten", "erei", "ograf", "og
 /// Suffixes of `SUFFIX_STRESSED` not looked for under an inflectional ending: their plural or dative form is far
 /// more often a native compound head (-schaden, -laden, -lagen, -fragen, -hosen) than a loan.
 const SUFFIX_NO_INFLECTED: &[&str] = &["ade", "age", "ose", "em", "eme", "ei", "erei", "ekt", "ekte", "ekten", "akt", "akte", "akten"];
-/// Inflectional endings (and the feminine -in, -innen) a loan suffix keeps its stress under: Elemente, Studenten,
-/// nervöse, Kolonien, Journalistin (Duden: the suffix keeps the stress in every inflected form).
+/// Inflectional endings (and the feminine -in, -innen) a loan suffix keeps its stress under: Elemente, Studenten, nervöse, Kolonien, Journalistin (the suffix
+/// keeps the stress in every inflected form).
 const INFLECTION: &[&str] = &["innen", "in", "en", "ern", "er", "es", "em", "e", "n", "s"];
 /// -ik words stressed on the suffix (Musik, Politik); every other -ik word stresses the syllable before it
 /// (Technik, Grammatik, Statistik, Elektronik).
@@ -628,11 +637,10 @@ fn nuclei(c: &[char]) -> Vec<usize> {
     (0..c.len()).filter(|&i| is_v(c[i]) && (i == 0 || !is_v(c[i - 1]))).collect()
 }
 
-/// Where a loan or Latinate word carries its main stress (index of the stressed vowel letter), from its suffix
-/// class (Duden pronunciation rules): stressed foreign suffixes (-ieren, -ität, -ion, -ent, -ismus, -eur, -ös,
-/// -ine ...), also under an inflectional ending; -tor/-sor on the syllable before (Dir|ektor), the plural -toren
-/// on the o (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the
-/// syllable before it (ägyptisch). Returns (index, the word is a loan, the stressed -ie- is followed by a plural -n).
+/// Where a loan or Latinate word carries its main stress (index of the stressed vowel letter), from its suffix class: stressed foreign suffixes (-ieren, -ität,
+/// -ion, -ent, -ismus, -eur, -ös, -ine ...), also under an inflectional ending; -tor/-sor on the syllable before (Dir|ektor), the plural -toren on the o
+/// (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the syllable before it (ägyptisch). Returns (index, the word is a
+/// loan, the stressed -ie- is followed by a plural -n).
 fn loan_stress(w: &str) -> Option<(usize, bool, bool)> {
     let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
@@ -719,10 +727,7 @@ fn frequent(w: &str) -> Option<&'static str> {
     crate::memo::paired!(w, &'static str, FREQUENT)
 }
 
-/// Frequent words the letter-to-sound rules misread (function words, prefixes,
-/// loans, names), for use without the lexicon. Hand-written. The readings of baptist, finanzamt, gegenüberstellen, hubschrauber, immobilien,
-/// interpret, jahrhundertwende, medaillon, patentamt, telegraph and the like follow Viëtor 1921 (CC0): the word itself or both its parts.
-/// Pinguin has the stress that https://de.wikipedia.org/wiki/Wortakzent gives (ˈPinguin), against Viëtor.
+/// Frequent words the letter-to-sound rules misread (function words, prefixes, loans, names), for use without the lexicon. Hand-written.
 const FREQUENT: &[(&str, &str)] = &[
     ("abends", "ˈɑːbənts"),
     ("absolut", "apzoːlˈuːt"),
@@ -1612,11 +1617,8 @@ const FREQUENT: &[(&str, &str)] = &[
 
 /// Prefixes whose vowel is short although they stand alone (an-, un-, mit-).
 /// Lexicon entries overridden by hand (wrong stress or seam consonants in the source).
-/// Stems written with th before the 1901 reform, and their modern spelling
-const OLD_TH: &[(&str, &str)] = &[
-    ("theil", "teil"), ("Theil", "Teil"), ("thier", "tier"), ("Thier", "Tier"), ("thür", "tür"), ("Thür", "Tür"),
-    ("muth", "mut"), ("Muth", "Mut"),
-];
+/// Stems written with th before the 1901 reform; today they have a plain t.
+const OLD_TH: &[&str] = &["theil", "Theil", "thier", "Thier", "thür", "Thür", "muth", "Muth"];
 
 /// Is the th in `before` + t + `rest` (rest starts with the h) the seam of a compound of today?
 fn th_seam(before: &str, rest: &str) -> bool {
@@ -1721,7 +1723,7 @@ fn legal_onset(rest: &str) -> bool {
             const OK: &[&str] = &[
                 "bl", "br", "dr", "fl", "fr", "gl", "gr", "kl", "kr", "pl", "pr", "tr", "vl", "vr", "wr", "sp", "st", "sk", "sl", "sm", "sn", "sw",
                 "sch", "ch", "pf", "ts", "tz", "zw", "kn", "gn", "kw", "ph", "th", "qu", "ps", "pn", "dw", "tw", "schl", "schr", "schm",
-                "schn", "schw", "spl", "spr", "str", "skr", "chr", "chl", "pfl", "pfr", "tsch", "zw", "phr", "thr", "sz", "sph", "sth",
+                "schn", "schw", "spl", "spr", "str", "skr", "chr", "chl", "pfl", "pfr", "tsch", "phr", "thr", "sz", "sph", "sth",
             ];
             OK.contains(&run)
         }
@@ -2939,14 +2941,10 @@ const SS_SEAM: &[&str] = &[
     "prozeß", "baß", "faß", "riß", "biß", "imbiß", "kompromiß", "streß", "roß", "amboß",
 ];
 
-/// Pre-1996 spelling to today's: until the reform, ß also stood for ss after a
-/// SHORT vowel at the end of a word or stem and before a consonant (daß, muß,
-/// Schloß, läßt, bißchen, Mißbrauch); today those are dass, muss, Schloss, lässt
-/// (Duden, "Die Schreibung von s, ss und ß": ß only after a long vowel or
-/// diphthong). Returns the modern spelling when the word has such a ß, so the
-/// lexicon and the rules read the vowel short. Words that keep ß today are left
-/// alone: ß between vowels inside a stem (Straße), after a diphthong or ie
-/// (weiß, hieß), and the long stems in `SS_LONG`.
+/// Pre-1996 spelling to today's: until the reform, ß also stood for ss after a SHORT vowel at the end of a word or stem and before a consonant (daß, muß, Schloß,
+/// läßt, bißchen, Mißbrauch); today those are dass, muss, Schloss, lässt (ß only after a long vowel or diphthong). Returns the modern spelling when the word has
+/// such a ß, so the lexicon and the rules read the vowel short. Words that keep ß today are left alone: ß between vowels inside a stem (Straße), after a diphthong
+/// or ie (weiß, hieß), and the long stems in `SS_LONG`.
 fn reform_ss(w: &str) -> Option<String> {
     let c: Vec<char> = crate::chars::vec(&w);
     let l: Vec<char> = w.to_lowercase().chars().collect();
@@ -3158,8 +3156,7 @@ mod tests {
             eprintln!("{w} {}", rules(w));
         }
     }
-    /// Pre-1996 ß after a short vowel (Duden, "Die Schreibung von s, ss und ß";
-    /// Wiktionary lists daß, muß, Schloß as "alte Schreibweise" of dass, muss, Schloss).
+    /// Pre-1996 ß after a short vowel.
     #[test]
     fn old_spelling_sz() {
         let g = super::German::load(None, None);
@@ -3325,7 +3322,7 @@ mod tests {
     #[test]
     fn spelling_before_1901() {
         let g = super::German::load(None, None);
-        for (old, new) in [("Mittheilung", "Mitteilung"), ("Hintertheile", "Hinterteile"), ("Schalthiere", "Schaltiere"), ("vermuthen", "vermuten")] {
+        for (old, new) in [("Mittheilung", "Mitteilung"), ("Hintertheile", "Hinterteile"), ("Schalthiere", "Schaltiere"), ("vermuthen", "vermuten"), ("Thierthür", "Tiertür"), ("thierthür", "tiertür"), ("Theilthierchen", "Teiltierchen"), ("Thürthürthier", "Türtürtier"), ("muthür", "mutür")] {
             assert_eq!(g.word(old), g.word(new), "{old}");
         }
         for (old, new) in [
@@ -3358,8 +3355,8 @@ mod tests {
         }
     }
 
-    /// Loan suffix stress (Duden pronunciation rules), also under inflectional endings and the feminine -in;
-    /// -tor/-sor on the syllable before, -toren on the o; unlisted -ik on the syllable before; -isch likewise.
+    /// Loan suffix stress, also under inflectional endings and the feminine -in; -tor/-sor on the syllable before, -toren on the o; unlisted -ik on the syllable
+    /// before; -isch likewise.
     #[test]
     fn loan_suffix_stress() {
         for (w, p) in [

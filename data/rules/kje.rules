@@ -1,9 +1,7 @@
-// Kisar (Meher, Yotowawa), island of Kisar, Southwest Maluku, Indonesia.
-// Sources: C. Blood, "Subject-verb agreement in Kisar" (NUSA 34, 1992), note 2: words are written phonemically, each letter with its usual sound; ʼ is the glottal stop and d is a
-// voiceless retroflex stop ʈ. "Numeral Systems of the World's Languages" (E. Chan); data J. Christensen: numbers in sounds, w with the variant β.
+// Kisar (Meher, Yotowawa), island of Kisar, Southwest Maluku, Indonesia. numbers in sounds, w with the variant β.
 // No source opened describes the stress.
 // The spelling hides that d is a voiceless ʈ, the glottal stop at the beginning of words, and the stress.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Kisar
 alias = meher yotowawa
 script = Latn

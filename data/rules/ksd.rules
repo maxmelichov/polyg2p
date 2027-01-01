@@ -1,9 +1,9 @@
 // Kuanua or Tolai, tinata tuna (East New Britain, Papua New Guinea), the spelling of the Bible.
-// Sources: "Tolai Language Course" (Summer Institute of Linguistics; Rosetta Project pages, archive.org: each letter, vowels, stress); Wikipedia "Tolai language" (consonants m n ŋ p t k b d ɡ β s r l w);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kuanua" (number words in IPA: vinun, urua, lavurua).
-// v is β, ng ŋ, r a tap, i before a vowel at the start of a word j. Vowels: i is ɪ before k g ng and between a stop and a nasal; e is ɛ before a nasal and before a stop at the end of a word;
-// u is u at the start of a word and next to a vowel, ʊ elsewhere; o is ɔ before a nasal at the end of a word; a is ʌ at the end of a word after a nasal. au can sound ɔ (kaum).
-// Stress "usually occurs on the second syllable"; words made of one syllable said twice (bobo, gege) have it on the first; the article a and the future a have none.
+// v is β, ng ŋ, r a tap, i before a vowel at the start of a word j. Vowels: i is ɪ before k g ng and between a stop and a nasal; e is ɛ before a nasal and before
+// a stop at the end of a word; u is u at the start of a word and next to a vowel, ʊ elsewhere; o is ɔ before a nasal at the end of a word; a is ʌ at the end of a
+// word after a nasal. au can sound ɔ (kaum).
+// Stress "usually occurs on the second syllable"; words made of one syllable said twice (bobo, gege) have it on the first; the article a and the future a have
+// none.
 // Numbers with ma "and", as the Bible has them (lavutul na mar ma a ivat na vinun).
 name = Kuanua (Tolai)
 alias = tolai kuanua tinata-tuna

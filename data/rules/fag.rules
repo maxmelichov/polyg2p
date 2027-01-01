@@ -1,8 +1,7 @@
 // Finongan (Morobe Province, Papua New Guinea), the spelling of the Bible texts.
-// Source: Wikipedia "Finongan language" (table of sounds, each with its letter).
 // c is ʔ, h ʁ, l a tap ɾ, kw one sound, e ɛ, o ɔ; double vowels are long. i before another i in the next syllable is ɪ.
 // Stress is not described there: none is marked. No number words were found.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Finongan
 alias = finongan fingan
 script = Latn

@@ -1,9 +1,7 @@
 // West-Central Limba (Hulimba, Sierra Leone), the spelling with ɛ ɔ ŋ; ẹ ọ ň of the first grammars are read too.
-// Sources: Wikipedia "Limba language" (sounds); Hyman and Kamara 2025, "Linguistique et langues africaines" 11 (Thɔnkɔ Limba: th is the
-// dental stop [t̪], y = [j], doubled vowels are long); numbers: Chan's "Numeral Systems of the World's Languages", "West-Central Limba".
 // gb is [ɡ͡b] as in most dialects ([k͡p] in Thɔnkɔ). n before k g is [ŋ]. The tones are not in the spelling and are not guessed.
 // Numbers: from 3000 on the thousands take the counting form of the word, which no source confirms; no word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = West-Central Limba
 alias = limba hulimba
 script = Latn

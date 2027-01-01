@@ -1,4 +1,3 @@
-//! One row or more for each rule class of the Slavic and Baltic languages added on 2026-12-31, with near misses the rule must leave alone.
 use polyg2p::{G2p, Lang};
 
 const ROWS: &[(&str, &[(&str, &str)])] = &[

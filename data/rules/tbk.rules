@@ -1,10 +1,11 @@
 // Calamian Tagbanwa (northern Palawan, Philippines), Latin spelling of the 2024 guide.
-// Sources: Komisyon sa Wikang Filipino, Ortograpiyang Tinagbanwa (2024, https://kwfwikaatkultura.ph/wp-content/uploads/2025/07/Tinagbanwa.pdf; letters, dialects, stress, number words).
-// ë is ə, g with an apostrophe above ɣ, w with an apostrophe or accent β. The glottal stop is not a sound of its own and never written: it is said before a first vowel and after every last vowel, and is added there.
+// ë is ə, g with an apostrophe above ɣ, w with an apostrophe or accent β. The glottal stop is not a sound of its own and never written: it is said before a first
+// vowel and after every last vowel, and is added there.
 // The language has four vowels, i a ə u; e is a letter of loans there. Older texts have no ë and write e for ə (epat for ëpat): e is read ə.
-// Numbers: the words of the guide in the Puluwanën form, 27 and 33 as in its text (duruwang-puluk may pitu), 40 as in older texts (epat ang puluk); 50 to 90 and more hundreds and thousands go by that pattern.
+// Numbers: the words of the guide in the Puluwanën form, 27 and 33 as in its text (duruwang-puluk may pitu), 40 as in older texts (epat ang puluk); 50 to 90 and
+// more hundreds and thousands go by that pattern.
 // Two equal vowels are long (Batuwanën and Sug̓udnun dialects). Stress is mostly on the syllable before the last; an acute accent marks another place.
-// 0 and the numbers above 999,999 are read in Tagalog; this is our choice, no source for the language says so.
+// 0 and the numbers above 999,999 are read in Tagalog; this is our choice.
 name = Calamian Tagbanwa
 alias = kalamian-tagbanwa tagbanwa-calamian tbk-ph
 script = Latn

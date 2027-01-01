@@ -1,8 +1,7 @@
 //! Kazakh grapheme-to-phoneme: Cyrillic script to IPA. Rules only.
 //!
-//! Symbols are those of espeak-ng's `kk` voice: `ɑ æ e o ɵ ʊ u ə ɪ` for а ә е о ө ұ ү ы і, `q ʀ` for қ ғ, `ŋ`,
-//! `ʒ ʃ tʃ`, `ɾ` for р, dark `ɫ` for л next to a back vowel and `l` next to a front one. The readings follow
-//! the phonemic transcription of McCollum & Chen, "Kazakh" (JIPA 51, 2021, CC BY) where espeak departs from it:
+//! Symbols are those of espeak-ng's `kk` voice: `ɑ æ e o ɵ ʊ u ə ɪ` for а ә е о ө ұ ү ы і, `q ʀ` for қ ғ, `ŋ`, `ʒ ʃ tʃ`, `ɾ` for р, dark `ɫ` for л next to a back
+//! vowel and `l` next to a front one. The readings follow published phonemic transcriptions where espeak departs from it:
 //!
 //! * у is `w` next to a vowel letter before it (тау `tɑw`) and the vowel + glide `uw` after a consonant
 //!   (су `suw`, жуан `ʒuwɑn`, келу `keluw`); espeak writes a bare `w`;
@@ -12,15 +11,14 @@
 //!   at the end of a loan word (клуб `klup`), с and з before ш are `ʃ` (басшы `bɑʃʃə`). `з ж` stay voiced at the end of
 //!   a word. The nasal and sibilant rules also apply before a particle ([`join`]).
 //!
-//! Stress: the last syllable (the traditional description, reported by McCollum & Chen, who measure little of it); not the person endings of the predicate, the
-//! negation -ма/-ме (the syllable before it is stressed), -ша/-ше and -дай/-дей. The question particles, да/де and мен carry no
-//! stress of their own (kk.wikipedia.org "Екпін"). Russian loans without a Kazakh ending keep the stress of their suffix (экономика, революция, капитализм).
+//! Stress: the last syllable (the traditional description); not the person endings of the predicate, the
+//! negation -ма/-ме (the syllable before it is stressed), -ша/-ше and -дай/-дей. The question particles, да/де and мен carry no stress of their own. Russian loans
+//! without a Kazakh ending keep the stress of their suffix (экономика, революция, капитализм).
 //!
-//! Not written: labial harmony of ы і (optional and receding, McCollum & Chen p. 289), the diphthongal onset of о ө,
-//! spirantisation of қ к п between vowels.
+//! Not written: labial harmony of ы і (optional and receding), the diphthongal onset of о ө, spirantisation of қ к п between vowels.
 //!
-//! Russian loans are said as in Russian (команда "каманда", коммунизм "камунизм": K. Küderinova, Baitursynuly Institute of
-//! Linguistics, tengrinews.kz): an unstressed о а is ɑ at the start and before the stress, else ə, an unstressed е я is ɪ.
+//! Russian loans are said as in Russian (команда "каманда", коммунизм "камунизм"): an unstressed о а is ɑ at the start and before the stress, else ə, an
+//! unstressed е я is ɪ.
 
 use crate::Out;
 
@@ -208,9 +206,8 @@ pub fn russian_stem(lw: &str, stress: impl Fn(&str) -> Option<usize>) -> Option<
     None
 }
 
-/// A word of the text with a Russian dictionary (`stress`, see [`russian_stem`]). A compound with a hyphen has one stress, on its last part
-/// (kk.wikipedia.org "Екпін": әке-шеше). When a part is a loan, each part is read by itself, for the letters of the other one hide the loan
-/// (целлюлозды-қағаздық, әскери-революциялық).
+/// A word of the text with a Russian dictionary (`stress`, see [`russian_stem`]). A compound with a hyphen has one stress, on its last part (әке-шеше). When a
+/// part is a loan, each part is read by itself, for the letters of the other one hide the loan (целлюлозды-қағаздық, әскери-революциялық).
 pub fn read(lw: &str, stress: impl Fn(&str) -> Option<usize>) -> String {
     let parts: Vec<(&str, Option<(usize, usize)>)> = lw.split('-').filter(|p| !p.is_empty()).map(|p| (p, russian_stem(p, &stress))).collect();
     if parts.len() < 2 || !parts.iter().any(|(p, r)| r.is_some() || loan_shape(p)) {

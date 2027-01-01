@@ -1,10 +1,8 @@
 // Serer (Seereer-Siin, Senegal, Gambia), the Latin spelling of the Senegalese decrees.
-// Sources: Wikipedia "Serer language" and French Wikipedia "Sérère (langue)" (letters with their IPA values); numbers: Chan's "Numeral
-// Systems of the World's Languages", "Sereer-Sine" (after Faye 1979).
 // ƥ ƭ ƈ are voiceless implosives, ɓ ɗ voiced ones, ƴ = [ʔj], c j = [c ɟ], q = [q], ʼ = [ʔ]. Doubled vowels are long.
 // Prenasalized mb nd nj ng nq are written as nasal + stop. Serer has no tone; no source states the stress, none is written.
 // Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Serer
 alias = sereer seereer serer-sine
 script = Latn

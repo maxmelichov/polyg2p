@@ -1,8 +1,6 @@
-// Yawa, island of Yapen, Papua, Indonesia.
-// Sources: A. van Schie, "The Papuan languages of Yapen Island: history and typology" (LOT 718, 2026), sections 2.3 and 3: values of the letters of the literacy spelling, g ɡw, j d͡ʒ, y j,
-// ng ŋ, ny ɲ, sy ʃ, v β, ui wi, e ɛ, o ɔ; no word stress. L. Jones, "Yawa phonology" (Pacific Linguistics A-74, 1986): the spelling as it was proposed. "Numeral Systems of the World's Languages" (E. Chan); data L. Jones: numbers.
+// Yawa, island of Yapen, Papua, Indonesia. The spelling as it was proposed.
 // The spelling hides β against w (the two merge), and ɟ against d͡ʒ.
-// 0 and the numbers above 399 are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and the numbers above 399 are read in Indonesian; this is our choice.
 name = Yawa
 script = Latn
 numbers = id

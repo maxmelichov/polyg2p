@@ -1,9 +1,6 @@
-// Sukuma (Kisukuma, Tanzania), the Latin spelling of Bible and school texts.
-// Sources: Wikipedia "Sukuma language": phonemes; ĩ ũ are ɪ ʊ; nouns in IPA (βaan̥ʊ people, haan̥ʊ place, ntɪ tree) beside the written banhu, hanhu;
-// French Wikipedia "Soukouma (langue)": alphabet with ī ū ó (Partners in Literacy Ministries 1999). No page lists the values one by one.
+// Sukuma (Kisukuma, Tanzania), the Latin spelling of Bible and school texts. No page lists the values one by one.
 // nh mh ng'h are the voiceless nasals; b is β, but b after m; c j are the stops c ɟ of the table (which may be t͡ʃ d͡ʒ, says the page).
 // Texts without ĩ ũ do not tell ɪ ʊ from i u: they are read i u. ó, whose value no source gives, is read as o. Tone is not written.
-// Numbers: H. Batibo in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Sukuma", with ĩ ũ for his ɪ ʊ.
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 name = Sukuma
 alias = kisukuma suk-tz

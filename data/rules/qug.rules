@@ -1,13 +1,6 @@
-// Chimborazo Highland Kichwa (Ecuador) in the unified spelling (Kichwa unificado), with the sounds of Chimborazo: ll is [ʒ], k is [x]
-// before a voiceless consonant, [ɣ] before a voiced one and [ɡ] after n, n is [ŋ] before k. No q, no e and o.
-// Sources: Wikipedia "Chimborazo Highland Quichua" (consonants, n, k), "Kichwa language" and es.wikipedia "Kichwa" (alphabet; one
-// sentence in the spelling of each dialect with its sounds: shamunka [ʃaˈmuŋɡa], punllalla [punˈʒaʒa]).
-// The unified spelling leaves out the aspirates of the central highlands (kari is [kʰaɾi]): written ph th kh are read as such, and a few common roots get
-// them from [pre]: L. Montaluisa, La estandarización ortográfica del quichua ecuatoriano (2019, dspace.ups.edu.ec, in Spanish), which also says that few roots have
-// them, nearly always at the start, and that p and k are voiced after a nasal everywhere, t only in some words and places (inti, yanta keep it
-// in Chimborazo). Not shown: ishkay said [ˈiʃki].
-// Numbers and stress on the penult: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Quichua" (S. Floyd,
-// Highland Ecuador; Anonymous, Salasaca), in the unified spelling. A million and more: digit by digit. Zero is Spanish.
+// Chimborazo Highland Kichwa (Ecuador) in the unified spelling (Kichwa unificado), with the sounds of Chimborazo: ll is [ʒ], k is [x] before a voiceless
+// consonant, [ɣ] before a voiced one and [ɡ] after n, n is [ŋ] before k. No q, no e and o. Not shown: ishkay said [ˈiʃki]. A million and more: digit by digit.
+// Zero is Spanish.
 name = Chimborazo Kichwa
 alias = qug-ec
 script = Latn

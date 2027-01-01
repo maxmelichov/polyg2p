@@ -1,13 +1,9 @@
 // Farefare / Gurenɛ / Frafra (Ghana, Burkina Faso): the Ghanaian spelling, and the Burkinabè one with ɩ, ʋ and tildes.
-// Source: Wikipedia "Farefare language" (phonemes and allophones after Niggli & Niggli, spelled examples).
 // d after a vowel is written r. y before a nasal vowel is ɲ. Tone is not in the spelling; a written mark is read, nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Farefare" (Ninkãre), in the spelling; the million as in articles of the Farefare Wikipedia
-// (miileyɔn ayi, miileyɔn kɔbega; million ayila).
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Farefare
 alias = gurene gurenne frafra ninkare gur-gh
 script = Latn
-gold = gur_latn_broad
 status = indicative
 thousands = ,
 numbers = en-gb

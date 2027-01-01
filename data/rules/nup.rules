@@ -1,15 +1,12 @@
 // Nupe (Nigeria), tone-marked orthography.
-// The letter values were written first and then checked against Wikipedia "Nupe language" (sounds with their letters); no grammar was opened.
-// Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed.
-// Numbers: Chan, Numeral Systems of the World's Languages, "Nupe" (J. Kandybowicz, after N. V. Smith) and A. W. Banfield, J. L. Macintyre, A Grammar of
-// the Nupe Language (1915), ch. VI. A count by scores with subtraction (18 = 20 less 2, 180 = 200 less 20); the closing word yin is e after a.
-// From 300 on the Hausa words are read: Smith says that Hausa has taken over the higher numbers.
+// The letter values were written first and then; no grammar was opened.
+// Tone letters follow the vowel: ˥ high, ˩ low, ˧ no mark. Text typed without marks is read with mid tones: nothing is guessed. A count by scores with
+// subtraction (18 = 20 less 2, 180 = 200 less 20); the closing word yin is e after a.
 name = Nupe
 alias = nup-ng
 script = Latn
 thousands = ,
 numbers = en-gb
-gold = nup_latn_broad
 
 [classes]
 P = a e i o u n m

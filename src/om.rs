@@ -132,11 +132,10 @@ pub fn word(w: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Cardinals 0 to 999,999,999. Oromo writes a number as a juxtaposition: `tokko lama sadii afur shan jaha torba
-/// saddeet sagal kudhan`; 11 to 19 `kudha` + unit (`kudha tokko`); the tens `digdama soddoma afurtama shantama
-/// jaatama torbaatama saddeettama sagaltama`, with -ii before a unit (`digdamii tokko`: Barnoota Afaan Oromoo, oromiaacademy.wordpress.com;
-/// Wikibooks "Afaan Oromo", chapter 1, also for the ordinals); `dhibba` + multiplier;
-/// `kuma` + multiplier; `miliyoona` + multiplier (the multiplier follows the noun: `dhibba lama`, `kuma shan`).
+/// Cardinals 0 to 999,999,999. Oromo writes a number as a juxtaposition: `tokko lama sadii afur shan jaha torba saddeet sagal kudhan`; 11 to 19 `kudha` + unit
+/// (`kudha tokko`); the tens `digdama soddoma afurtama shantama jaatama torbaatama saddeettama sagaltama`, with -ii before a unit (`digdamii tokko`; Wikibooks
+/// "Afaan Oromo", chapter 1, also for the ordinals); `dhibba` + multiplier; `kuma` + multiplier; `miliyoona` + multiplier (the multiplier follows the noun:
+/// `dhibba lama`, `kuma shan`).
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec!["zeeroo".into()];

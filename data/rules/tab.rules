@@ -1,11 +1,6 @@
 // Tabasaran, literary standard (southern dialect), Cyrillic orthography.
-// Sources: Wikipedia "Tabasaran language" (inventory, letter values), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Tabasaran (Southern
-// dialect)" (letters beside sounds), the Russian Wikipedia on the alphabet (гъ is
-// the uvular ʁ); numbers: the same series (to 20, 100, 1000), E. Chan, Numeral systems of the world
-// (11 to 19 with цӏу-, цӏи-), Wiktionary, number list for Tabasaran (tens, hundreds in one word, сумчӏурна кьюб 32); the rest after a hundred or
-// a thousand is joined in the same way.
-// Aspiration is not written (п т к are pʰ tʰ kʰ against the strong пп тт кк). ж з also stand for dʒ dz, which the spelling does not
-// show. жв чв шв are the whistled labialised sounds.
+// Aspiration is not written (п т к are pʰ tʰ kʰ against the strong пп тт кк). ж з also stand for dʒ dz, which the spelling does not show. жв чв шв are the
+// whistled labialised sounds.
 // Stress is not written. It is put on the second syllable, its place in verbs; in nouns it moves (minlang.iling-ran.ru "Табасаранский язык").
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Tabasaran

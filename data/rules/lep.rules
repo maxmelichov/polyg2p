@@ -1,21 +1,14 @@
-// Lepcha (Róng; Sikkim, India) in the Lepcha script. A letter has the vowel ə in it until a vowel sign follows; the finals
-// are signs of their own.
-// Sources: https://en.wikipedia.org/wiki/Lepcha_script; https://en.wikipedia.org/wiki/Lepcha_language#Phonology (after Plaisier 2007): the
-// vowel in the letter, transliterated a, and the one with ran (ᰶ), â, are both ə, the sign ᰦ (á) is a; ran on another vowel only says
-// that the vowel is short; ᰣ is a glottal stop; kr hr gr with the dot are the retroflex stops ʈ ʈʰ ɖ; j is ʒ, z is dz ~ z.
-// Notation: ᰆ ᰇ are tɕ tɕʰ (palatal stops c cʰ in the table), ᰬ e, ᰪ ɯ. A letter alone is its name (ka). No stress mark: the source
-// gives none.
-// Numbers: H. Plaisier in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Lepcha": the count by twenties, which she calls the one
-// mostly used (khá kát sá kati 30, gyó kát 100, tunghrók kát 1000), put into the script by the transliteration table. The rest after hundreds and
-// thousands without a link is by pattern. Younger speakers also count by tens (sám thep 30).
-// 0 is read in Nepali; this is our choice, no source for the language says so.
+// Lepcha (Róng; Sikkim, India) in the Lepcha script. A letter has the vowel ə in it until a vowel sign follows; the finals are signs of their own.
+// Notation: ᰆ ᰇ are tɕ tɕʰ (palatal stops c cʰ in the table), ᰬ e, ᰪ ɯ. A letter alone is its name (ka). No stress mark: the source gives none.
+// Numbers: the count by twenties, which she calls the one mostly used (khá kát sá kati 30, gyó kát 100, tunghrók kát 1000), put into the script by the
+// transliteration table. The rest after hundreds and thousands without a link is by pattern. Younger speakers also count by tens (sám thep 30).
+// 0 is read in Nepali; this is our choice.
 name = Lepcha
 alias = rong
 script = Lepc
 thousands = ,
 numbers = ne
 status = indicative
-gold = wikt_lep
 
 [classes]
 C = ᰀ ᰁ ᰂ ᰃ ᰄ ᰅ ᰆ ᰇ ᰈ ᰉ ᰊ ᰋ ᰌ ᰍ ᰎ ᰏ ᰐ ᰑ ᰒ ᰓ ᰔ ᰕ ᰖ ᰗ ᰘ ᰙ ᰚ ᰛ ᰜ ᰝ ᰞ ᰟ ᰠ ᰡ ᰢ ᰣ ᱍ ᱎ ᱏ

@@ -6,7 +6,6 @@
 //!   consonants is syllabic (`r̩`).
 //! * The spelling writes voicing assimilation itself (`vrabac`, `vrapca`). In Croatian a `d` before `s š c č ć` is said
 //!   `t` although the spelling keeps it (`predstava`, `podcijeniti`): Hrvatski pravopis 3.2.1, "provodi se u izgovoru,
-//!   ali se ne zapisuje", https://pravopis.hr/pravilo/jednacenje-po-zvucnosti/6/. Serbian and Bosnian keep the `d`.
 //!   Final obstruents are left as spelled.
 //! * Stress follows the neo-Shtokavian rules: never on the last syllable of a longer word, on the first by default.
 //!   `data/hr_stress.txt` lists the suffixes that take it further right (-ija, -irati, -ovati) and frequent stems.
@@ -392,13 +391,13 @@ pub fn symbol_sr(c: char) -> Option<&'static str> {
     })
 }
 
-/// Bosnian: euro, eura and posto as in Croatian, stepeni as in Serbian (bs.wikipedia writes eura 31 to 3, posto 10 to 1).
+/// Bosnian: euro, eura and posto as in Croatian, stepeni as in Serbian.
 pub fn symbol_bs(c: char) -> Option<&'static str> {
     if matches!(c, '€' | '%') { symbol(c) } else { symbol_sr(c) }
 }
 
-/// Bosnian written forms, before the passes all languages share: amounts of marks (`25,50 KM` dvadeset pet maraka i pedeset feninga; the names:
-/// bs.wikipedia "Konvertibilna marka", Unicode CLDR bs.xml), `1 €` euro, `БиХ` as `BiH`, and the Montenegrin letters с́ з́ as ś ź.
+/// Bosnian written forms, before the passes all languages share: amounts of marks (`25,50 KM` dvadeset pet maraka i pedeset feninga; the names), `1 €` euro, `БиХ`
+/// as `BiH`, and the Montenegrin letters с́ з́ as ś ź.
 pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     let src = text;
     let text = &*text.replace("с\u{301}", "ś").replace("з\u{301}", "ź").replace("С\u{301}", "Ś").replace("З\u{301}", "Ź");

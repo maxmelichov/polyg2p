@@ -1,10 +1,9 @@
 // Telefol (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: P. and A. Healey, "Telefol Dictionary" (Pacific Linguistics C-46, 1977: alphabet); Wikipedia "Telefol language" (A. Healey 1964, P. and A. Healey: table of letters and phonemes, allophones);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Telefol" (A. Healey: number words).
 // aa ii uu are long. e and o stand for short and long vowels: short ones do not occur in words of one syllable or in the last syllable, so they are long there.
-// b is β between vowels, p its form at the end of a syllable. g between vowels is the k of the language, spoken ɣ; k between vowels is a double k. kg is ɡ and ngg ŋɡ. l between vowels is ɾ.
+// b is β between vowels, p its form at the end of a syllable. g between vowels is the k of the language, spoken ɣ; k between vowels is a double k. kg is ɡ and
+// ngg ŋɡ. l between vowels is ɾ.
 // Two tones are not written. Stress is not described there: none is marked.
-// Numbers are the parts of the body, 1 to 27, as in the source; above that in Tok Pisin.
+// Numbers are the parts of the body, 1 to 27; above that in Tok Pisin.
 name = Telefol
 alias = telefol telefolmin telefomin teleefool
 script = Latn

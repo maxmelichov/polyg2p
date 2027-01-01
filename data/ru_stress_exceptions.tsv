@@ -1,4 +1,4 @@
-# Russian stress exceptions: context-free forms the lexicon tiers or the context student get wrong.
+# Russian stress exceptions: context-free forms the lexicon tiers get wrong.
 # word <TAB> stressed vowel (0-based, counting vowels in the word) <TAB> rule
 # Written by a rule of grammar: in the past tense of быть and of понять, поднять, принять the feminine stresses its ending and the
 # other forms an earlier vowel. True homographs (замок, все/всё, краю, плоти, живы, ...) are NOT listed: the sentence decides those.
@@ -29,7 +29,6 @@
 аферах	1	loan: афе́ра
 # the name Паша, not the imperative of пахать
 паши	0	name
-# single words: Wiktionary development words, the rest by the dictionary of the Academy (orfo.ruslang.ru)
 ягодица	0	word: я́годица
 ягодицы	0	word: я́годица
 ягодице	0	word: я́годица
@@ -93,7 +92,7 @@
 дер	0	name: ван дер
 тер	0	name: тер
 сем	0	short form: сем.
-# the reading of nearly every text (WikiPron development words and a second reader agree): вещь, должность, черта, the past in -ся
+# the reading of nearly every text: вещь, должность, черта, the past in -ся
 вещей	1	genitive plural: веще́й
 должностей	2	genitive plural: должносте́й
 черта	1	noun: черта́

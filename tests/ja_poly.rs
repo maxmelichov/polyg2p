@@ -1,7 +1,6 @@
-//! The shipped Japanese model (data/ja-poly.g2p): the Rust reader must reproduce, for hand-written sentences, the
-//! readings the PyTorch int8 loader gave when tests/ja_poly_cases.tsv was recorded (a parity pin, not a gold standard).
-//! The model is keyed by one private-use code per heteronym surface (header field `pu`); the caller replaces the
-//! surface by its code before calling `readings`.
+//! The shipped Japanese model (data/ja-poly.g2p): the Rust reader must reproduce, for hand-written sentences, the readings the PyTorch int8 loader gave when
+//! tests/ja_poly_cases.tsv was recorded (a parity pin).
+//! The model is keyed by one private-use code per heteronym surface (header field `pu`); the caller replaces the surface by its code before calling `readings`.
 use polyg2p::polyphone::Polyphone;
 use std::collections::HashMap;
 

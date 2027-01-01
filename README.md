@@ -20,12 +20,6 @@ polyg2p turns text into phonemes (IPA) for speech synthesis. It is written in Ru
 pip install polyg2p
 ```
 
-PyPI still has version 0.1.0. This page describes 0.3.0: until it is released, install from GitHub with a [Rust toolchain](https://rustup.rs):
-
-```console
-pip install "git+https://github.com/maxmelichov/polyg2p#subdirectory=bindings/python"
-```
-
 ## Usage
 
 ```python
@@ -45,6 +39,6 @@ Japanese needs a dictionary that is not in the package, and Hebrew and Yiddish a
 
 ## License
 
-Apache-2.0, with no code or data from espeak-ng. The bundled data has its own licences, all listed in
-[NOTICE](https://github.com/maxmelichov/polyg2p/blob/main/NOTICE): keep that file when you redistribute the package
+Apache-2.0, with no code or data from espeak-ng. The bundled data has its own licences; the credits they ask for are in
+[licenses/NOTICE](https://github.com/maxmelichov/polyg2p/blob/main/licenses/NOTICE): keep that folder when you redistribute the package
 ([details](https://github.com/maxmelichov/polyg2p/blob/main/docs/licensing.md)).

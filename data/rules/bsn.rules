@@ -1,8 +1,8 @@
 // Barasana-Eduria, Southern Barasano (Vaupés, Colombia).
-// Letters: s = [t͡s], ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], v = [w] (vãme is wãmẽ in the numeral page); b d g begin with a slight nasal before oral vowels: [mb nd ŋɡ]; r = [ɾ], like l at the start of a word before i o, nearer n after a nasal vowel; tilde = nasal.
-// Hidden: nasality runs from its first vowel to the end of the word except over some endings; tone or stress is not written.
-// Source: how the letters sound, in Barasano texts of 1974: https://archive.org/details/rosettaproject_bsn_ortho-1. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Barasano.htm: 1 to 5; "they also used Spanish
-// numerals after five".
+// Letters: s = [t͡s], ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], v = [w] (vãme is wãmẽ in the numeral page); b d g begin with a slight nasal before oral
+// vowels: [mb nd ŋɡ]; r = [ɾ], like l at the start of a word before i o, nearer n after a nasal vowel; tilde = nasal.
+// Hidden: nasality runs from its first vowel to the end of the word except over some endings; tone or stress is not written. Numbers: 1 to 5; "they also used
+// Spanish numerals after five".
 name = Barasana
 alias = barasano eduria
 script = Latn

@@ -19,14 +19,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # tests/locked_manifest.rs compares with origin/main
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
       - run: cargo test --release
-      - run: |
-          python3 tools/benchmark.py tables --check
-          python3 tools/writing_systems.py --check
-          python3 tools/languages_table.py --check
   espeak:
     runs-on: ubuntu-24.04
     env:

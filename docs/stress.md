@@ -1,17 +1,15 @@
 # Stress: how often it is on the right syllable
 
-The word scores of the other pages mostly leave stress out. This page counts it, for the output of the program with the data of the Python package (no optional share-alike lexicon), on frequent words
-of two syllables or more (word lists of `wordfreq`; for Italian and Albanian of film subtitles). One mark per word is compared: the primary stress, or the secondary mark of a function word (`pˌeɾo`).
-A fifth of the words, the test part of the word lists, was left out. "Kept aside" is a third of the rest, scored once and not read for errors.
+The word scores of the other pages mostly leave stress out. This page counts it, for the program with the data of the Python package (no optional lexicon), on frequent words
+of two syllables or more. One mark per word is compared: the primary stress, or the secondary mark of a function word (`pˌeɾo`). "Kept aside" is a third of the words, which was
+scored once and not read for errors, but for Italian, where words were corrected after a look at them.
 
-The references serve this count only, nothing of them is in the program: the spelling rule where the written accent decides (Spanish, Portuguese, Catalan, Galician, Greek), the fixed place (Hungarian, Czech), else the
-transcriptions and accented headwords of Wiktionary, for Slovene Sloleks. They have errors and homographs of their own (Bulgarian *живота*, Turkish *sorun*, Lithuanian forms with two readings), so a few wrong words are the reference's.
-`n` differs a lot: under about 200 words a figure is a rough one.
+The reference is the spelling rule where the written accent decides (Spanish, Portuguese, Catalan, Galician, Greek), the fixed place (Hungarian, Czech), for Slovene the lexicon Sloleks, else
+the transcriptions and accented headwords of Wiktionary. They have errors and homographs of their own, so a few wrong words are the reference's. Under about 200 words a figure is a rough one.
 
 | language | reference | n | right | n aside | right |
 |---|---|---|---|---|---|
-| Italian, before 2026-12-24 | Wiktionary | 2,696 | 93.9 % | 1,299 | 94.5 % |
-| Italian, now, development ([details](results/it.md)) | Wiktionary | 2,696 | 99.1 % | 1,299 | 98.2 % |
+| Italian | Wiktionary | 2,696 | 99.1 % | 1,299 | 98.2 % |
 | Spanish | spelling | 2,657 | 99.4 % | 1,317 | 99.2 % |
 | Portuguese, Brazil | spelling | 2,624 | 99.5 % | 1,243 | 99.5 % |
 | Portuguese, Portugal | spelling | 2,624 | 99.9 % | 1,243 | 99.8 % |
@@ -36,21 +34,10 @@ transcriptions and accented headwords of Wiktionary, for Slovene Sloleks. They h
 | Turkish | Wiktionary | 92 | 92.4 % | 58 | 93.1 % |
 | Norwegian Bokmål | Wiktionary | 82 | 98.8 % | 39 | 100.0 % |
 
-The rows of German to Norwegian, Russian and Ukrainian rest on the about 600 most frequent words, Albanian on 2,500, as far as they have a transcription with a stress mark.
-Italian: both rows were computed with the built program. An earlier version of this page gave 99.2 % / 97.5 % from a Python copy of the rule. Both columns of "now" are development figures, since words were
-corrected after a look at those kept aside. The clean figure is that of 8,546 new, rarer words, scored once: **94.6 %** (before 91.2 %).
-Not counted: Basque (no reference with stress marks), Latvian, Estonian, Finnish and Polish (fixed place, not looked at here), Macedonian (31 words only).
+The rows of German to Norwegian, Russian and Ukrainian rest on the 600 or so most frequent words, Albanian on 2,500, as far as they have a transcription with a stress mark. Rare words
+do worse: on 8,546 new, rarer Italian words, scored once, 94.6 % were right.
 
-## What is wrong, and what could be done
+Not counted: Basque (no reference with stress marks), Latvian, Estonian, Finnish and Polish (fixed place), Macedonian (31 words only).
 
-| language | commonest classes | proposal |
-|---|---|---|
-| Slovene | words in *-ija -ije -iji -ijo* (*Slovenija* `slɔʋɛnˈija`, *republike*); two syllables with the stress on the last (*tako*, *strani*, *sedaj*, *imel*); *-osti*, *-ajo*, *-ejo* (*vrednosti*, *morajo*) | rules for these endings (stress before *-ija*) and a list of frequent words, from a grammar with free licence; the optional pack settles it (its page) |
-| Dutch | first syllable stressed in compounds with *waar- daar- ver- op-* (*waarom*, *daarmee*, *vanaf*, *opnieuw*); learned words (*programma*, *december*, *project*, *controle*, *direct*); weak words without a mark (*gehad*, *waarheid*) | *waar- daar- hier-* + preposition: stress on the preposition; endings *-ect*, *-ember*, *-amma*, *-ole*; a short list |
-| Croatian, Serbian | nouns from other languages (*period*, *metoda*, *planeta*, *signala*, *festival*); verbs and participles with a prefix (*donese*, *razume*, *došla*); oblique cases in *-ini -iku -ika* (*visini*, *obliku*) | the case forms take the stress of the nominative; stems of the learned words |
-| Bulgarian | nouns with an unexpected place in the definite form (*луната*, *труда*, *реда*); verbs of the second conjugation (*победи*, *загуби*, *сподели*, *покани*); adjectives (*добри*, *червена*) | lexical: an accent dictionary with an open licence |
-| Turkish | *değil*, *herkes*, *orada* | a list of the words not stressed on the last syllable |
-| Albanian | *stuhi*, *pastroj*, *gjërave*: too few to form a class | nouns in stressed *-i*: a list |
-| Lithuanian | adverbs in *-ai* (*bendrai*, *keistai*, *būtinai*); genitive plural in *-ų* (*menų*, *jėgų*) | adverbs: the stress of the adjective |
-| Spanish, Portuguese, Galician | accents left out in writing (*razon*, *despues*), English names, Galician texts in the spelling with *-çom* | none needed |
-| the others | single words (*artikel*, *liksom* in Swedish; *alene* in Danish) | none |
+Where the weakest languages go wrong: Slovene words in *-ija* (*Slovenija*) and words of two syllables with the stress on the last (*tako*, *strani*); Dutch learned words (*programma*, *december*)
+and compounds with *waar- daar- ver- op-*; Croatian and Serbian loans (*metoda*, *festival*) and verbs with a prefix; Bulgarian definite forms (*луната*) and verbs of the second conjugation.

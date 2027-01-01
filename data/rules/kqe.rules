@@ -1,8 +1,8 @@
 // Kalagan (Davao, Philippines), Latin spelling.
-// Sources: The phonemes of Kalagan (1958) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_kqe_ortho-1); Wikipedia "Kalagan language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kalagan".
-// e is ɨ and é e: the acute accent is a vowel letter, not stress. The glottal stop is a grave accent on the vowel before it (end of a word, before a consonant, between vowels) and a hyphen after a consonant.
+// e is ɨ and é e: the acute accent is a vowel letter, not stress. The glottal stop is a grave accent on the vowel before it (end of a word, before a consonant,
+// between vowels) and a hyphen after a consonant.
 // Two vowels without a mark have no glottal stop. Before a first vowel it is not written and is added. No rule for the stress is given: none is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Kalagan
 alias = kalagan-davao kqe-ph
 script = Latn

@@ -1,11 +1,7 @@
 // Eastern and Central Arrernte (Alice Springs, Santa Teresa; Northern Territory, Australia), the modern spelling of the Institute for Aboriginal Development.
-// Sources: N. Broad in E. Chan, "Numeral Systems of the World's Languages", "Eastern Arrernte" (table of sounds and table of the letters; stress on the first vowel after a consonant);
-// N. Thieberger, "Paper and talk" (Canberra 1995), page 107 (chart of the letters); M. Turpin, "Have you ever wondered why Arrernte is spelt the way it is?" (Central Land Council):
-// we before a consonant sounds as oo in foot, u as or, the e at the end is a weak vowel; Wikipedia "Arrernte language" (nasals with a stop before them, voiced stops after nasals),
-// "Kaytetye language" (h is ɰ, e is schwa).
-// A w after a consonant is part of it (kw = kʷ); pm tn tnh rtn tny kng are nasals with a stop before them. The a at the start of a word is short and dull (ʌ in every transcription
-// of Broad and Turpin). ty is written c, much like English j. The Hermannsburg spelling of Western Arrarnta is another one and is not read by this file.
-// Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English" (Broad).
+// A w after a consonant is part of it (kw = kʷ); pm tn tnh rtn tny kng are nasals with a stop before them. The a at the start of a word is short and dull. ty is
+// written c, much like English j. The Hermannsburg spelling of Western Arrarnta is another one and is not read by this file.
+// Numbers: 1 and 2 have words, "all other numbers are borrowed from English and pronounced as in English".
 name = Eastern Arrernte
 alias = arrernte aranda
 script = Latn

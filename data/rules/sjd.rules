@@ -1,11 +1,9 @@
-// Kildin Sámi, Cyrillic spelling of Antonova et al. 1985 (with ҋ ӎ ӊ ҏ ӆ һ for the voiceless sounds and ҍ for the
-// half-soft dentals). Length: a macron on the vowel, a doubled consonant [Cː]; е̄ and я̄ are the diphthongs [i̯e] and [e̯a].
-// Stress is on the first syllable. Sources: Wikipedia "Kildin Sámi", "Kildin Sámi orthography", Wiktionary number list,
-// Chan, Numeral Systems (number words).
+// Kildin Sámi, Cyrillic spelling of 1985 (with ҋ ӎ ӊ ҏ ӆ һ for the voiceless sounds and ҍ for the half-soft dentals). Length: a macron on the
+// vowel, a doubled consonant [Cː]; е̄ and я̄ are the diphthongs [i̯e] and [e̯a].
+// Stress is on the first syllable.
 apostrophe = ʼ
 name = Kildin Sámi
 script = Cyrl
-gold = sjd_cyrl_broad
 decimal = запятӭ
 minus = минус
 
@@ -28,7 +26,7 @@ H = b v ɡ k m n p s t x t͡s ʃ l r
 S = bʲ vʲ ɡʲ kʲ mʲ nʲ pʲ sʲ tʲ xʲ t͡sʲ ʃʲ lʲ rʲ
 
 [pre]
-// letters of the other versions of the alphabet (1982 ј, 1987 ʼ; ru.wikipedia.org "Саамская письменность")
+// letters of the other versions of the alphabet (1982 ј, 1987 ʼ)
 ј > ҋ
 ʼ > һ
 

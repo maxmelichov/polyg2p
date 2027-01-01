@@ -1,17 +1,11 @@
-// Sindhi (Sindh and India), Arabic script of 52 letters; Devanagari (the Indian spelling) is read by the same file.
-// Sources, read 2026-12-22: en.wikipedia.org Sindhi_language (phonology after Nihalani 1995, the letter tables of both
-// scripts, the tables of pronouns and postpositions after Trumpp 1872); R. Ishida, r12a.github.io/scripts/arab/sd.html
-// (how vowels, nasals and the kinds of heh are written). Number words: Wikipedia (0 to 19), Sindhi in E. Chan, "Numeral
-// Systems of the World's Languages" (sounds up to 30 and the tens), UniNum (Ritchie et al. 2019, spelling of 21 to 99).
-// Symbols: Unicode CLDR (sd). The decimal word is the Urdu one in Sindhi form, not from a source.
-// The Arabic script leaves ə ɪ ʊ out (also at the end of the word, where most Sindhi words have one) and does not tell
-// iː from eː or oː from uː. Written marks are read. Without them the file is a guess: ə where two consonants need a
-// vowel, no vowel at the end, ي iː and و oː. Devanagari writes them all.
+// Sindhi (Sindh and India), Arabic script of 52 letters; Devanagari (the Indian spelling) is read by the same file. The decimal word is the Urdu one in Sindhi
+// form, not from a source.
+// The Arabic script leaves ə ɪ ʊ out (also at the end of the word, where most Sindhi words have one) and does not tell iː from eː or oː from uː. Written marks
+// are read. Without them the file is a guess: ə where two consonants need a vowel, no vowel at the end, ي iː and و oː. Devanagari writes them all.
 // Not written: the lengthening of a consonant after a short vowel (automatic); the stress (no source states it).
 name = Sindhi
 alias = sd sindhi snd-arab snd-deva sd-pk sd-in
 script = Arab
-gold = snd_arab_narrow snd_arab_broad
 decimal = اَعشارِيو
 thousands = ,
 minus = ڪاٽو
@@ -237,8 +231,7 @@ X > 0
 // three; from the right (səmənd, məsəlmaːn, moːkləɳ)
 · << ə / _{K}# | _{K}{K} | _{K}· | #{K}_ | n{T}_
 · > 0
-// the infinitive in -ڻ ends in ʊ (ڪرڻ kərəɳʊ; Tokyo University of Foreign Studies, Sindhi grammar, chapter 11,
-// aa.tufs.ac.jp/~kmach/html/aa_sindhi/text_1/11_doushi_2.pdf)
+// the infinitive in -ڻ ends in ʊ (ڪرڻ kərəɳʊ)
 0 > ʊ / {O}{K}*{O}ɳ_#
 // ɪ before j after the first consonant (siːaːroː is sɪjaːroː)
 0 > ɪ / #{K}_j
@@ -289,9 +282,8 @@ none
 تنهن tə̃hɪ̃
 جن d͡ʒɪnɪ
 ڪن kɪnɪ
-// E. Trumpp, Grammar of the Sindhi Language (London 1872; archive.org grammarofsindhil00trum): jēkaḍehē "if", the potential huja, huje of
-// "to be" (its infinitive with the ending -aṇu), nouns in -u; مُلڪ is the Arabic mulk; جي je is the genitive of all oblique masculines and of جي اندر,
-// جي باري ۾ ...; only the feminine is jī
+// jēkaḍehē "if", the potential huja, huje of "to be" (its infinitive with the ending -aṇu), nouns in -u; مُلڪ is the Arabic mulk; جي je is the genitive of all
+// oblique masculines and of جي اندر, جي باري ۾ ...; only the feminine is jī
 جي d͡ʒeː
 ڪڏهن kəɗəhɪ̃
 جڏهن d͡ʒəɗəhɪ̃
@@ -301,9 +293,9 @@ none
 هجڻ hʊd͡ʒəɳʊ
 هجي hʊd͡ʒeː
 ملڪ mʊlkʊ
-// forms of "to be", "to do", "to become" and a few pronouns, from the vowelled forms of the Sindhi lexemes of Wikidata (CC0, read 2026-12-23).
-// Two of them have a second form there: ڪيو is ڪَيو (twice) and ڪِيو, منهن is مُنهِن (as in منهن جو) and مُنهُن. ڪئي has only ڪِئِي, against the a of ڪَيو
-// ڪَيا ڪَيون, and is also the word for "several": left to the rules
+// forms of "to be", "to do", "to become" and a few pronouns.
+// Two of them have a second form there: ڪيو is ڪَيو (twice) and ڪِيو, منهن is مُنهِن (as in منهن جو) and مُنهُن. ڪئي has only ڪِئِي, against the a of ڪَيو ڪَيا
+// ڪَيون, and is also the word for "several": left to the rules
 هئو hʊoː
 هئا hʊaː
 هئي hʊiː

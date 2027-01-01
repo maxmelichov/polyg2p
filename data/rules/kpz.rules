@@ -1,10 +1,11 @@
 // Kupsabiny (Sebei; Mount Elgon, Uganda), the spelling of the Kupsabiiny Language Board (2025).
-// Source, read 2026-12-23: https://ncdc.go.ug/wp-content/uploads/2025/08/Kupsabiiny-Orthography-16.07.25.pdf, chapters 1 (letters beside phonetic signs) and 10 (numerals).
-// ch t͡ʃ, nj d͡ʒ after a nasal, ny ɲ, ng' ŋ, long vowels doubled. nj is read nd͡ʒ, as the source has it for "ch behind a nasal". r in a doubled rr and y in yy are long. n before k is read ŋ: our reading, the source does not speak of it.
+// ch t͡ʃ, nj d͡ʒ after a nasal, ny ɲ, ng' ŋ, long vowels doubled. nj is read nd͡ʒ, as the source has it for "ch behind a nasal". r in a doubled rr and y in yy
+// are long. n before k is read ŋ: our reading, the source does not speak of it.
 // The norm does not write "heavy and light" vowels nor tone; neither can be shown here.
-// Numbers: the same source, 1 to 12, the tens, hundreds, thousands, millions and longer examples. The count follows the word for thousand or million, and in the source only a comma stands behind it (18,431 "kisyeerook taman ak sisiit, ..."), no ak: so 10,001 and 11,000 differ.
+// Numbers: the same source, 1 to 12, the tens, hundreds, thousands, millions and longer examples. The count follows the word for thousand or million, and in the
+// source only a comma stands behind it (18,431 "kisyeerook taman ak sisiit, ..."), no ak: so 10,001 and 11,000 differ.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Kupsabiny
 alias = sebei sapiny kupsabiiny
 script = Latn

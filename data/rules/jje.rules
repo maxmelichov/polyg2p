@@ -1,20 +1,16 @@
-// Jejueo (Jeju, Korea) in Hangul, with ᆞ (ɒ) and ᆢ (jɒ); the spelling of the province (2014) and of the Research Society (1991).
-// Source: Wikipedia "Jeju language" (sounds, consonant processes with examples, vowels). The rules of sound change are those the
-// page gives, most of them as in Korean:
-// a final consonant before a vowel opens the next syllable; ㄷ ㅌ before 이 are ㅈ ㅊ; ㅎ aspirates its neighbour; finals are k̚ t̚ p̚
-// before a consonant or at the end; a lax obstruent after an obstruent is tense; an obstruent before a nasal is a nasal; ㄴㄹ ㄹㄴ are ll;
-// ㄹ after another consonant is n; k t p t͡ɕ are voiced between voiced sounds; ㅅ is ɕ before i and j, h ɦ inside a word.
+// Jejueo (Jeju, Korea) in Hangul, with ᆞ (ɒ) and ᆢ (jɒ). The rules of sound change are those the page gives, most of them as in Korean: a final consonant before
+// a vowel opens the next syllable; ㄷ ㅌ before 이 are ㅈ ㅊ; ㅎ aspirates its neighbour; finals are k̚ t̚ p̚ before a consonant or at the end; a lax obstruent after
+// an obstruent is tense; an obstruent before a nasal is a nasal; ㄴㄹ ㄹㄴ are ll; ㄹ after another consonant is n; k t p t͡ɕ are voiced between voiced sounds; ㅅ is ɕ
+// before i and j, h ɦ inside a word.
 // ㅐ is æ in the first syllable and e later (the page: told apart only there); ㅚ ㅙ ㅞ are we; ㅖ ㅒ je; ㅢ ɰi, after a consonant i.
 // Not in the spelling, so not written: tensing or aspiration at the seam of a compound (술벵 sulpʰeŋ), n before i in compounds.
 // No stress and no tone. Words are read one by one, without the changes across a space.
-// Numbers: C. Yang and W. O'Grady in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): own words to 99,
-// Sino-Korean from 100 on (these from Korean); hundreds are followed by the own words (200 ibɛk, 201 ibɛkhʌna). Letter names: Korean.
+// Numbers: own words to 99, Sino-Korean from 100 on (these from Korean); hundreds are followed by the own words (200 ibɛk, 201 ibɛkhʌna). Letter names: Korean.
 name = Jejueo
 alias = jeju ko-jeju
 script = Hang
 thousands = ,
 jamo = yes
-gold = jje_hang_narrow
 decimal = 쩜
 
 [classes]

@@ -1,7 +1,4 @@
 // Tagin (Upper Subansiri, Arunachal Pradesh), in the Modified Roman Script of its school books and Bible.
-// Sources: livingdictionaries.app/tagin (about page, from a speaker's dictionary after the school book "Tagin Gaam Kitap"): v is the vowel ə and w the vowel ɨ;
-// "Numeral Systems of the World's Languages" (E. Chan), "Tagin" (R. Kumar 2010), numbers in phonetic letters, for ch ny ng j r (camɲi, ŋ, ɟ) and the vowels a e i o u;
-// Wikipedia "Tagin language": tone is absent or marginal.
 // A doubled vowel is long. ng is ŋ, and ng before k g stays ŋ with the stop after it. h is h. No source for the stress.
 name = Tagin
 alias = tagin tgj-in

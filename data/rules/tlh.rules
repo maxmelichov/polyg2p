@@ -1,14 +1,12 @@
-// Klingon (Marc Okrand, 1984), in Okrand's Latin transcription, where capitals are letters of their own.
-// Sources: Wikipedia "Klingon language" (letters with their sounds, syllables, stress), "Klingon grammar" (suffixes, numbers).
+// Klingon, in Okrand's Latin transcription, where capitals are letters of their own.
 // p t q [pʰ tʰ qʰ], Q [q͡χ], tlh [t͡ɬ], D [ɖ], S [ʂ], H [x], gh [ɣ], I [ɪ], ' [ʔ].
-// Stress: a syllable that ends in ' ; otherwise the last syllable of the stem. The file finds the stem by taking off the common
-// suffixes; prefixes and suffixes that look like a part of the stem can mislead it.
+// Stress: a syllable that ends in '; otherwise the last syllable of the stem. The file finds the stem by taking off the common suffixes; prefixes and suffixes
+// that look like a part of the stem can mislead it.
 name = Klingon
 alias = klingon
 script = Latn
 thousands = ,
 apostrophe = ʼ always
-gold = wikt_tlh
 
 [classes]
 VP = ɑ ɛ ɪ o u

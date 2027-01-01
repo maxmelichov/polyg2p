@@ -1,0 +1,512 @@
+polyg2p
+Copyright 2026 Maxim Melichov and contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product contains no code or data from eSpeak NG (GPL-3.0). It follows its phoneme symbol conventions.
+
+In the package metadata, Apache-2.0 stands for the code and LicenseRef-Bundled-Data for the licences of the bundled data that this file lists.
+
+The credits that the licences of the data ask for. The licence texts are the other files of this folder. Sources that ask for no credit
+(CC0, public domain) are not listed.
+
+Licences whose text is not in this folder: CC BY 4.0 https://creativecommons.org/licenses/by/4.0/, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/,
+CC BY 2.0 FR https://creativecommons.org/licenses/by/2.0/fr/, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/, GFDL
+https://www.gnu.org/licenses/fdl-1.3.html; Apache-2.0: LICENSE. Changes, where an entry names none: words and readings were selected and rewritten in the
+notation and spelling of polyg2p; sentences and recordings were counted or used to train a model and are not included.
+
+Data files and their sources
+----------------------------
+data/lo_words.txt (Lao word list, for the segmenter)
+    From ICU's laodict.txt (https://github.com/unicode-org/icu), which is
+    Copyright (C) 2013 Brian Eugene Wilson, Robert Martin Campbell. All rights reserved. Licence: ICU-Lao.txt
+
+data/bn.ltag, data/ne.ltag, data/si.ltag (Bengali, Nepali and Sinhala letter taggers, compiled into the library)
+    Trained on, and carrying the readings of some words from, the pronunciation
+    dictionaries of Google's language-resources (https://github.com/google/language-resources, bn/data/lexicon.tsv,
+    ne/data/lexicon.tsv, si/data/lexicon.tsv):
+    Copyright 2015, 2016, 2017, 2018 Google Inc. All Rights Reserved.
+    Licensed under the Creative Commons Attribution 4.0 International License
+    (https://creativecommons.org/licenses/by/4.0/). Changes made: transcriptions converted to polyg2p's symbols,
+    the notation normalised.
+
+en.lex (English lexicon), en.g2p (English out-of-vocabulary model) and data/en_compound_tails.tsv (second elements of
+English compounds)
+    Derived from the CMU Pronouncing Dictionary:
+    Copyright (C) 1993-2015 Carnegie Mellon University. All rights reserved. Licence: CMUdict.txt
+
+data/en_gb_lex.tsv (Southern British forms of about 1,000 words)
+    Derived from Britfone 3.0.1 (https://github.com/JoseLlarena/Britfone), which is
+    distributed under the MIT License, Copyright (c) 2017 Jose Llarena (MIT.txt).
+
+    Britfone's author states that the transcriptions started from CMUdict, that published dictionaries (Collins, Oxford, Cambridge,
+    Macmillan) "were consulted rather than included", and that the only sources included, "after heavy modification", were
+    computer-readable ones "(like CMUDICT and BNC)". polyg2p relies on that statement and on the MIT licence above; it has not audited
+    Britfone entry by entry. The file can be emptied down to its header line: en-gb then runs on its rules.
+
+data/en_medicine_names.tsv (medicine names and their readings, English)
+    Pronunciations that manufacturers print on US drug labels, converted to polyg2p's symbols.
+    Data provided by the U.S. Food and Drug Administration (https://open.fda.gov), which publishes this data set as "Public Domain and CC0"
+    (https://open.fda.gov/data/spl/, https://open.fda.gov/license/). Labels are written by the manufacturers, and the openFDA terms except
+    "copies of copyrightable works made available to the FDA by private entities", which "will be clearly marked"; we saw no such mark on
+    the label data. Only names and pronunciations are used, no text of a label. The names may be trademarks of
+    their owners; FDA and the manufacturers do not endorse polyg2p. The file can be emptied without touching the code.
+
+en_homograph.g2p (English heteronym model, in the wheel)
+    Trained on sentences of:
+      Tatoeba (https://tatoeba.org), CC BY 2.0 FR, attribution: Tatoeba contributors;
+      Common Pile (https://huggingface.co/common-pile): news articles whose own licence is CC BY (Global Voices and
+      others) and transcripts of CC BY YouTube videos, CC BY.
+    The sentences are not included.
+
+data/it_suffix.tsv, data/it_open.tsv, data/it_open_left.tsv (Italian), data/ca_open.tsv (Catalan), data/pt_open.tsv,
+data/pt_open_left.tsv, data/pt_pt_open_left.tsv (Portuguese), data/nl_eren.tsv (Dutch)
+    Aggregate counts per word ending or stem, computed from pronunciations of Wiktionary (CC BY-SA 4.0 / GFDL), partly through WikiPron.
+    The tables hold only statistics, no pronunciations; see docs/data-files.md before redistributing.
+
+data/dates.txt, data/ko_hanja.txt, and the month, weekday, currency and sign names of src/days.rs, src/marks.rs, src/short.rs, src/codes.rs
+    Month names and date patterns: Unicode Common Locale Data Repository, common/main. Korean readings of
+    Chinese characters: kHangul in Unihan_Readings.txt. Both Unicode License v3,
+    https://www.unicode.org/license.txt, copyright Unicode, Inc. Some sign names and the grouping of telephone numbers and Hindi
+    years follow NeMo-text-processing (https://github.com/NVIDIA/NeMo-text-processing, Apache-2.0).
+
+data/signs/*.tsv
+    Month and weekday names, sign names, unit names and date patterns:
+    Unicode Common Locale Data Repository (common/annotations, common/main; Unicode License v3,
+    https://www.unicode.org/license.txt, copyright Unicode, Inc.).
+    Some words of signs, scales and abbreviations: Wikipedia and Wiktionary (their contributors), CC BY-SA 4.0.
+
+data/counted.tsv, data/counted_nouns.tsv, data/per.tsv, data/money_names.tsv, data/rules/*.rules, the [units] sections marked "Unicode CLDR", the Armenian, Georgian and Indic unit symbols
+and the Thai, Lao, Khmer and Burmese unit names of src/units
+    Unit names and symbols from the Unicode Common Locale Data Repository (https://github.com/unicode-org/cldr, common/main;
+    Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.). The
+    thousands signs of the rule files follow the number symbols of the same files.
+
+src/norm.rs (Spanish, Portuguese and Italian ordinals above ten), src/short.rs (Tamil ordinals), src/days.rs and src/numtail.rs
+(ordinals), number words of data/rules/{ak,ba,chr,cv,cy,dty,ee,ff,ga,is,kl,ky,mt,nn,qu,quh,quy,rki,se,su,thq,vec,ybi}.rules
+    Follow the number spelling rules of the Unicode Common Locale Data Repository (common/rbnf; Unicode License v3,
+    https://www.unicode.org/license.txt, copyright Unicode, Inc.).
+
+data/ipa/symbols.tsv, data/ipa/lookalikes.tsv, data/ipa/segments.tsv (IPA inventory, see docs/ipa.md)
+    The character names and the letters behind the superscripts come from the Unicode Character
+    Database 18.0 (Unicode License v3, https://www.unicode.org/license.txt, copyright Unicode, Inc.).
+
+OPTIONAL data packs (not part of the Apache-2.0 distribution)
+    it.lex, nl.lex, sv.lex, pt.lex: from Wiktionary, partly through WikiPron, CC BY-SA 3.0/4.0
+    de.lex: from german-ipa-dict (devio-at) via ipa-dict, from Wiktionary, CC BY-SA
+    These must be distributed under their own share-alike terms.
+
+<lang>-ctx.g2p (heteronym context models, optional pack, not in the wheel)
+    Character-level encoders trained on sentences from Tatoeba (https://tatoeba.org, CC BY 2.0 FR),
+    labelled by Stanza (Apache-2.0) models that were trained on Universal Dependencies treebanks
+    (CC BY-SA 4.0 for Portuguese Bosque; CC BY 4.0 for Italian MarkIT).
+    The label chain carries CC BY-SA terms, so these files are distributed apart from the wheel,
+    like the CC BY-SA lexicons.
+
+fi-ctx.g2p (Finnish boundary-gemination model, data/, not in the wheel)
+    Character-level encoder trained on sentences from freely licensed running text (CC BY 2.0 FR and CC0 sentence
+    collections), labelled by a Stanza (Apache-2.0) Finnish model trained on Universal Dependencies treebanks
+    (CC BY-SA 4.0). The label chain carries CC BY-SA terms, so the file stays out of the wheel like the
+    <lang>-ctx.g2p models above.
+
+uk.lex (optional Ukrainian stress lexicon, data pack, not in the wheel)
+    From the English Wiktionary (stress-marked headwords and inflected forms; kaikki.org extract and WikiPron), which is
+    dual-licensed CC BY-SA 4.0 and GFDL (https://en.wiktionary.org/wiki/Wiktionary:Copyrights). The data is share-alike and
+    therefore kept outside the Apache-licensed package.
+
+data/uk_stem.tsv, data/uk_suffix.tsv (Ukrainian stress statistics)
+    Aggregate counts computed from the stress-marked headwords and inflected forms of the English Wiktionary
+    (CC BY-SA 4.0 / GFDL). The files hold counts per word start and word ending, no Wiktionary
+    text. No key is a whole word of Wiktionary, and at least three of its entries stand behind each (docs/data-files.md).
+
+data/uk_hrinchenko.tsv (Ukrainian stress; the dictionary behind it is public domain, the text is that of the Ukrainian Wikisource): which forms it lists depends on the counts in
+    data/uk_stem.tsv and data/uk_suffix.tsv, taken from Wiktionary (CC BY-SA, see above), and on sentences of Tatoeba (https://tatoeba.org,
+    CC BY 2.0 FR, attribution: Tatoeba contributors).
+
+ru_accents.lex, ru_yo.lex, ru_yo_homographs.lex, ru_homographs.lex, ru_suffix.lex
+(Russian stress and ё dictionaries, in the wheel)
+    From the dictionaries of RUAccent (https://github.com/Den4ikAI/ruaccent), as published in
+    https://huggingface.co/ruaccent/accentuator, "license: mit". ru_suffix.lex holds
+    statistics of word endings computed from them. RUAccent does not name the sources of its dictionaries.
+    Copyright 2026 Denis Petrov. Licence: MIT.txt
+
+data/ru-ctx.g2p, data/ru-glance.g2p, data/ru_hom_single.tsv, data/ru_usual_reading.tsv (Russian stress homographs and ё, compiled into the library)
+    Learned from the readings that RUAccent's context models (same licence and notice as above) gave to sentences of
+    Tatoeba (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors), of Russian Wikinews (https://ru.wikinews.org,
+    CC BY 4.0, attribution: Wikinews contributors) and of the news, web and Wikipedia parts of the Leipzig Corpora Collection
+    (https://wortschatz-leipzig.de; Wikipedia: CC BY-SA). RUAccent's models and the sentences are not included.
+
+Polyphone models (zh-poly.g2p, yue-poly.g2p, ja-poly.g2p)
+    yue-poly.g2p (shipped in data/): trained on the Hong Kong Cantonese Corpus (HKCanCor; K. K. Luke and May L. Y. Wong, 2015, https://github.com/fcbond/hkcancor, CC BY 4.0), with readings from a
+    teacher fine-tuned from hon9kon9ize/bert-base-cantonese (Apache-2.0 per its model card).
+    zh-poly.g2p (optional pack, not in the wheel): trained on the g2pM benchmark and model (Apache-2.0, Kakao Brain;
+    sentences from Chinese Wikipedia, CC BY-SA), on Common Voice sentences (CC0), Tatoeba sentences (CC BY 2.0 FR),
+    with readings from a teacher fine-tuned from bert-base-chinese (Apache-2.0). Treated as a CC BY-SA derivative.
+    ja-poly.g2p (shipped in data/): trained on the furigana corpora of the National Diet Library (https://github.com/ndl-lab/huriganacorpus-aozora, https://github.com/ndl-lab/huriganacorpus-ndlbib; Aozora Bunko, no
+    copyright; bibliographic titles, CC BY 4.0), on human-reviewed furigana of Tatoeba sentences (CC BY 2.0 FR,
+    attribution: Tatoeba contributors, https://tatoeba.org), and on readings chosen with
+    japanese-hubert-base-phoneme-ctc (Apache-2.0) over Common Voice ja recordings (CC0).
+
+src/am_verbs.tsv, src/ti_verbs.tsv (Amharic and Tigrinya verb roots): from word counts of surafelkindu/Amharic_corpus,
+    BiniyamAjaw/amharic_dataset_v2 and mewaeltsegay/TigrinyaLargeText (MIT, https://huggingface.co/datasets); no text included.
+    src/ti.rs was corrected after comparison with the output of HornMorpho (GPL-3.0); no list, code or data of it is included.
+    The templates of src/ti_verbs.tsv follow the articles "Tigrinya verbs" and "Tigrinya grammar" of the English Wikipedia (its contributors), CC BY-SA 4.0.
+
+data/am_heard.tsv, data/am_length.bin (long consonants of Amharic words, compiled in), measured in the recordings of
+    "Dataset.ET Amharic Speech v0.2.0", Dataset.ET contributors and Snapwre Technologies PLC, 2026, https://dataset.et,
+    https://huggingface.co/datasets/snapwre/amharic-speech, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+    Changes made: consonant lengths were measured and pooled over the recordings of a word; no audio, sentence, speaker or clip is
+    included or can be recovered. Both files are under the licence of this project with this paragraph as attribution: keep it when you
+    pass them on.
+    Spellings: surafelkindu/Amharic_corpus, BiniyamAjaw/amharic_dataset_v2 (MIT).
+
+am-gem.tsv - Amharic gemination (unwritten long consonants), optional data pack, not in the wheel:
+    built from the hand-marked gemination lists and the Armbruster verb tables of the GFF Data Archive
+    (Ge'ez Frontier Foundation, CC BY-SA 4.0, https://github.com/geezorg/data), romanisations from the English
+    Wiktionary (CC BY-SA 4.0 / GFDL, kaikki.org extract) and the Amharic Gemination Lexicon v3
+    (Dataset.ET, CC BY 4.0, https://huggingface.co/datasets/Chapimenge/amharic-gemination-lexicon; its labels
+    were produced by an analyzer, no analyzer code or data is included). Share-alike terms apply to the table.
+
+am-verbs.tsv - Amharic verb gemination rules, optional data pack, not in the wheel:
+    root list and templates derived from the Armbruster verb tables of the GFF Data Archive (Ge'ez Frontier
+    Foundation, CC BY-SA 4.0, https://github.com/geezorg/data). Share-alike terms apply to the pack.
+
+ar-dialect.g2p - Arabic tagger, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms apply to the
+    file). Attribution:
+    Levanti (guymorlan), CC BY-SA 4.0, https://huggingface.co/datasets/guymorlan/levanti
+    levanti_arabic2diacritics (guymorlan), CC BY-SA 4.0, https://huggingface.co/guymorlan/levanti_arabic2diacritics
+    Arabic Wikipedia (its contributors), CC BY-SA 4.0, https://ar.wikipedia.org
+    Arabic Wikisource (its contributors), CC BY-SA 4.0, https://ar.wikisource.org
+    arabic-tashkeel-dataset (Abdou), MIT, https://huggingface.co/datasets/Abdou/arabic-tashkeel-dataset
+    QCRI DialG2P, MIT, https://github.com/qcri/DialG2P
+    Cohere-Speech-Tashkeel-3 (NAMAA-Space), Apache-2.0, https://huggingface.co/NAMAA-Space/Cohere-Speech-Tashkeel-3
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+    SHAMS, LangMedia-derived rows (shams-nlp), CC BY-SA 4.0, https://huggingface.co/datasets/shams-nlp/shams
+    PhoneticXEUS (changelinglab), snapshot 8d83dee, Apache-2.0 (the licence of that snapshot;
+        later snapshots carry a different licence),
+        https://huggingface.co/changelinglab/PhoneticXeus/tree/8d83dee94817a07dc150f87d08f7e0ee01bdb66d
+
+ar-msa.g2p - Arabic diacritizer (vowel marks and shadda), in the wheel: trained on text vowelled by the CATT encoder-only model and on
+    vowelled text. None of the texts is in the file. Attribution:
+    CATT (Copyright (c) 2025 Abjad AI), code and weights, Apache-2.0, https://github.com/abjadai/catt (teacher)
+    United Nations Parallel Corpus v1.0 (United Nations), https://conferences.unite.un.org/uncorpus
+        (Ziemski, Junczys-Dowmunt, Pouliquen: The United Nations Parallel Corpus v1.0, LREC 2016,
+        https://aclanthology.org/L16-1561). The United Nations is the source of the text. Its terms, printed in that paper,
+        ask for this acknowledgement and the citation and have no other restriction; the corpus comes without warranty of
+        any kind, the United Nations are not liable for its use, and nothing in the terms waives their privileges and
+        immunities.
+    Global Voices (its contributors), CC BY 3.0, https://globalvoices.org
+    Tatoeba (its contributors), CC BY 2.0 FR, https://tatoeba.org
+    MASSIVE (Amazon.com, Inc.), CC BY 4.0, https://github.com/alexa/massive
+    ClArTTS (MBZUAI), CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS
+
+data/ar_verbs.tsv, data/ar_feminine_h.txt - Arabic dialect verbs, and feminine words often written with a final ha. The words were chosen by
+    their frequency in the transcripts below (counts only, no text of it is in the files). Attribution:
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+
+ar-lex.tsv - Arabic per-word dialect reflexes, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms
+    apply to the file), (c) 2026 Maxim Melichov. Attribution:
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+    Iraqi Dialect TTS Corpus (H. Kharrufa et al.), CC BY 4.0, doi:10.5281/zenodo.11170567
+    SHAMS, LangMedia-derived rows (shams-nlp), CC BY-SA 4.0, https://huggingface.co/datasets/shams-nlp/shams
+    PhoneticXEUS (changelinglab), snapshot 8d83dee, Apache-2.0 (the licence of that snapshot;
+        later snapshots carry a different licence),
+        https://huggingface.co/changelinglab/PhoneticXeus/tree/8d83dee94817a07dc150f87d08f7e0ee01bdb66d
+
+ja (src/ja.rs, src/ja_mecab.rs, src/ja_njd.rs, src/ja_tables.rs): a Rust port of the front end of Open JTalk 1.11
+    (text2mecab, the MeCab tokenizer and Viterbi search, mecab2njd, njd_set_pronunciation, njd_set_digit,
+    njd_set_accent_phrase, njd_set_accent_type, and the mora table of jpcommon), as distributed in
+    https://github.com/r9y9/open_jtalk (branch 1.11).
+    Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. All rights reserved. Licence: Open-JTalk.txt
+
+    src/ja_mecab.rs follows the tokenizer and Viterbi search of MeCab 0.996 as bundled with Open JTalk 1.11
+    (open_jtalk-1.11/src/mecab),
+    Copyright (c) 2001-2008, Taku Kudo; Copyright (c) 2004-2008, Nippon Telegraph and Telephone Corporation. All rights reserved. Licence: MeCab.txt
+
+ja-dic/ (Japanese dictionary, optional data pack, not in the wheel): open_jtalk_dic_utf_8-1.11, the Open JTalk
+    build of NAIST-jdic. Its COPYING file carries three modified BSD notices: Nara Institute of Science and
+    Technology (2009), The UniDic Consortium (2011-2017) and Nagoya Institute of Technology (2008-2016); ship that
+    file with the pack.
+
+data/rules/jv.rules holds readings of about 540 frequent words taken from the Javanese pronunciation lexicon,
+    data/rules/su.rules of about 150 taken from the Sundanese one, of
+    Google language-resources (https://github.com/google/language-resources, jv/data/lexicon.tsv, su/data/lexicon.tsv),
+    Copyright Google Inc.; the Javanese one under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), the Sundanese one
+    under the Apache License 2.0 of the repository; the notation was changed and the stress added.
+
+data/rules/pam.rules, data/rules/cbk.rules hold the stress of about 530 Kapampangan and 100 Chavacano words, taken from
+    the accent marks in sentences of Tatoeba (https://tatoeba.org), CC BY 2.0 FR: the accent of each word form was
+    counted over the sentences; the sentences themselves are not included.
+
+data/rules/bcl.rules, hil.rules, ilo.rules, war.rules hold the stress, and but for ilo the final glottal stop, of about 830 Bikol, 360
+    Hiligaynon, 760 Ilocano and 180 Waray roots and words from the Austronesian Comparative Dictionary of
+    Robert Blust, Stephen Trussel and Alexander D. Smith (CLDF data set, https://github.com/lexibank/acd) and, for
+    bcl hil war, from the Austronesian Basic Vocabulary Database of S. J. Greenhill, R. Blust and R. D. Gray (2008,
+    https://github.com/lexibank/abvd), both under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); respelled as the
+    languages are written.
+
+data/rules/fj.rules, fud.rules, haw.rules, mi.rules, sm.rules, tkl.rules, to.rules, ty.rules, wls.rules hold about 1,500 words with their long
+    vowels and glottal stops from the Austronesian Comparative Dictionary and the Austronesian
+    Basic Vocabulary Database (see above, both CC BY 4.0) and, for haw mi to, from the Unicode Common Locale Data
+    Repository (common/main, common/annotations; Unicode License v3).
+
+data/rules/ceb.rules, section [accents]: the stress, final glottal stops and hyphens of about 17,500 Cebuano words from John U. Wolff,
+    A Dictionary of Cebuano Visayan (1972, Cornell University): "Copyright is claimed until 1982. Thereafter, all portions of
+    this work covered by this copyright will be in the public domain." Text: Project Gutenberg eBook 40074, "Public domain in
+    the USA". Changes: the notation was turned into accents; only words the rules misread are kept.
+
+data/rules/is.rules (Icelandic): the rules follow "A Short Overview of the Icelandic Sound System" (Eiríkur Rögnvaldsson,
+    SÍM, 2020), and the lists of compound members are counted from the Icelandic Pronunciation Dictionary for Language
+    Technology (Anna Björk Nikulásdóttir, Bjarki Ármannsson, Bryndís Bergþórsdóttir, Eiríkur Rögnvaldsson; Grammatek ehf),
+    https://github.com/grammatek/iceprondict, both CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). The respelled words of its [words]
+    section are the words of that dictionary the rules misread, written as spellings that give its transcription.
+    Number words from Unicode CLDR (Unicode licence).
+
+data/lv_intl.txt - word stems shared by several languages, in part from the CMU Pronouncing Dictionary (notice above, only its spellings).
+
+ang.rules - Old English rule file, in the wheel: the vowel length rules are learned from the headwords, and the rules for the seams of compounds from
+    the hyphens of the headwords, of "Bosworth-Toller's Anglo-Saxon Dictionary online" (Ondrej Tichy, Martin Rocek and others, Charles
+    University, https://hdl.handle.net/11234/1-3532, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+    Changed: only the vowels, their length marks, the hyphens and the letters around them are used.
+
+data/rules/{as,brx,doi,kok,mai,mni,sa,sat}.rules - number words checked against or taken from AI4Bharat
+    indic-numtowords (https://github.com/AI4Bharat/indic-numtowords), MIT License, Copyright (c) 2022 AI4Bhārat.
+
+data/rules/{as,awa,bho,brx,doi,hne,kok,mag,mai,mni,new,or,raj,sa,sat,syl}.rules - words for currencies, %, °, &,
+    decimal and minus, the Odia number words and Sylheti 51 to 99 (transliterated from Bengali): Unicode CLDR,
+    Unicode License v3 (https://www.unicode.org/license.txt), Copyright (c) 1991-2026 Unicode, Inc.
+
+data/rules/*.rules - number words of about 850 of the files, checked against or taken from three tables in the CLDF copies of
+    Numeralbank (https://github.com/numeralbank), all CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): UniNum
+    (Sandy Ritchie and others, 2019, Google), Numeral Systems of the World's Languages (Eugene Chan) and the South Asian
+    Numerals Database. Changed: single words, respelled where the spelling of the file differs.
+
+data/rules/{agx,av,ay,ce,dar,ddo,guc,inh,lez,os,rut,tab,tkr,tna,udi}.rules - number words or letter values checked against or taken from the
+    Intercontinental Dictionary Series (M. R. Key and B. Comrie, eds., https://ids.clld.org), CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changed: single words, respelled where the spelling of the file differs.
+
+data/rules/{anp,awa,bcc,bfy,bfz,bgc,bhb,bhd,bhi,bjj,bpx,bra,doi,gbl,hlb,hne,kfr,kfy,khn,mag,mtr,noe,raj,swv,xnr}.rules - number words, and where the
+    inherent vowel is lost, from the word lists of G. A. Grierson, Linguistic Survey of India, Comparative Vocabulary (1928), in the CLDF copy
+    https://github.com/lexibank/lsi, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changed: written in the script of the file.
+
+data/rules/{abs,bew,gor,kge,ljp,rug,yap}.rules - number words checked against or taken from the Austronesian Basic Vocabulary
+    Database (S. J. Greenhill, R. Blust and R. D. Gray, https://abvd.clld.org), CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changed: single words, respelled where the spelling of the file differs.
+
+data/rules/pcm.rules - which e and o are open in some 35 words: N. Faraclas, "Nigerian Pidgin", APiCS Online
+    (https://apics-online.info), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+data/rules/*.rules - number words, spellings and letter values checked against or taken from Wiktionary (mostly the English one, https://en.wiktionary.org, its
+    contributors), CC BY-SA 4.0 / GFDL; also single words in modules of src and in data/{ar_colloquial,bg_stress,es_loans,
+    fr_words,hetero_pt,ru_stress_exceptions}. No text is included. The files:
+    ab, abq, ace, an, ang, arc, ast, av, ay, ban, bbl, bcl, bla, blk, blt, bnt-pro, bo, cbk, cdo, ce, cjs, ckb, cor, crh, crk, cu, cy, dak, dar, ddo,
+    dlm, dum, dv, dz, enm, eu, fax, fj, fo, fro, frr, frr-mooring, frr-sylt, fur, fy, ga, gaa, gag, gd, gem-pro, gez, gl, glv, gmh, gmy, gn, goh, got,
+    grc, grc-byz, grc-koine, grc-koine4, hak, haw, hil, hrx, hsb, ht, igl, ilo, ine-pro, is, izh, jam, jbo, kab, kaw, kea, kfr, khb, kk-arab, kk-latn,
+    kkh, klj, koi, krl, ks, ksw, kv, ky-arab, kyu, la-eccl, lez, li, lij, liv, lkt, lmo, ln, ltg, lut, mak, mdh, mhr, mi, min, moh, mtq, naq, nci,
+    nds, new, nmy, nn, nod, non, nov, nrf, nv, ny, oc, ofs, oj, okm, ood, or, orv, os, osp, osx, pag, pam, pap, pcc, pdc, phl, pms, pnb, pon, pqm,
+    quy, qya, rif, rm, rsk, rue, sa, saz, scn, sg, sgs, shi, shn, sjd, sjn, skr, sla-pro, slr, sma, smj, smn, sms, srn, su, sva, syc, syl, tab, tdd,
+    tet, tg, tkr, tly, to, trk-pro, tt, ttj, ty, tyv, uby, udm, ug, urj-fin-pro, vep, vot, wa, war, wbk, wlm, wni, wo, xmf, yo, yua, zdj, zea,
+    zlw-opl, zun, zyb, zza
+
+Most files of data/rules, modules of src, data/ar_colloquial.tsv and data/es_loans.tsv - sounds, letter values, and some number words and abbreviations follow articles of Wikipedia, and for
+    ain, art-x-navi, bis, ch, crs, frp-orb, gos, gsw, jam, kaj, kcg, kri, pcm, pis, prg, ryu, sgs, srn, syl, tpi, tum, ty and zza also pages of Wikibooks or
+    Wikivoyage, for a few others of Wikisource (https://www.wikipedia.org, https://www.wikibooks.org, https://www.wikivoyage.org, https://wikisource.org, their contributors), CC BY-SA 4.0. No text of them is included.
+
+Letter values, sounds and single words that follow these works (no text of them is included):
+    src/kk.rs: Adam G. McCollum and Si Chen, "Kazakh", Journal of the International Phonetic Association 51, 2021, https://doi.org/10.1017/S0025100319000185, CC BY 4.0;
+    data/rules/{mag,txb,xcl}.rules: IE-CoR (Paul Heggarty and others, 2023, https://github.com/lexibank/iecor), CC BY 4.0;
+    kac.rules: Sun 1991 and Huang and others 1992 in the CLDF copies https://github.com/lexibank/suntb and https://github.com/lexibank/sagartst, CC BY 4.0;
+    data/signs/ti.tsv: Gaim and Tesfamariam, "Tigrinya Number Verbalization", 2026, https://arxiv.org/abs/2601.03403, CC BY-SA 4.0;
+    src/be.rs, the stress of some frequent forms: Grammar Database of Belarusian, https://github.com/Belarus/GrammarDB, CC BY-SA 4.0;
+    hif.rules: D. G. Arms, "Tendencies in Fiji Hindi", Pacific Linguistics C-141, 1998, CC BY-SA 4.0;
+    cab.rules: Maya Abtahian, Manasvi Chaturvedi and Cameron Greenop, "Garifuna", Journal of the International Phonetic Association 54, 2024,
+    https://doi.org/10.1017/S0025100323000038, CC BY 4.0;
+    snn.rules: M. Bruil and J. Stewart, "Phonetics and phonology of nasality in Ecuadorian Siona", Phonological Data & Analysis 4.3, 2022,
+    https://doi.org/10.3765/pda.v4art3.44, CC BY 3.0;
+    xed.rules: Z. Frajzyngier and others, Hdi dictionary, https://dictionaria.clld.org, CC BY 4.0;
+    gyr.rules: S. Danielsen, "Las ortografías del guarayu", in Gwarayu Ñe'ësa 2, 2019, https://zenodo.org/records/3977669, CC BY 4.0;
+    kus.rules: D. Eddyshaw, A Grammar of Kusaal, https://doi.org/10.5281/zenodo.1136235, CC BY 4.0;
+    aro.rules: A. J. R. Tallman, "Graded constituency in the Araona (Takana) verb complex", 2024, https://zenodo.org/records/13208564, CC BY 4.0;
+    xin.rules: E.B.I. Xinka, Módulo I, 2017, https://zenodo.org/records/6806968, CC BY 4.0;
+    grammars of Language Science Press (https://langsci-press.org), CC BY 4.0: rap.rules P. Kieviet, A grammar of Rapa Nui, 2017; fpe.rules K. Yakpo, A
+    grammar of Pichi, 2019; dga.rules M. Ali, S. Grimm and A. Bodomo, A dictionary and grammatical sketch of Dagaare, 2021; mhl.rules L. Berghäll, A grammar
+    of Mauwake, 2015; mor.rules P. Jenks and others, A grammar of Moro; nyy.rules B. Persohn, The verb in Nyakyusa, 2017; ybh.rules D. Schackow, A grammar
+    of Yakkha, 2015; aoz.rules O. Edwards, Metathesis and unmetathesis in Amarasi, 2020.
+
+data/rules/aii.rules, data/rules/kab.rules - letter values from the maps aii-Syrc and kab-Latn of Epitran
+    (https://github.com/dmort27/epitran), MIT License, Copyright (c) 2016 David Mortensen; licence: MIT.txt.
+
+data/rules/ckb.rules - endings and prefixes from the Latin spellings of the Wergor word list (https://github.com/sinaahmadi/wergor), MIT License,
+    Copyright (c) 2017 Sina Ahmadi; licence: MIT.txt.
+
+data/rules/pmy.rules - 149 words with a stress of their own, from appendix A of Angela Kluge, "A grammar of Papuan Malay"
+    (Studies in Diversity Linguistics 11), Berlin: Language Science Press, 2017, http://langsci-press.org/catalog/book/78,
+    "Published under the Creative Commons Attribution 4.0 Licence (CC BY 4.0): http://creativecommons.org/licenses/by/4.0/".
+    Changed: only the words that the stress rule of the file misses, with the place of the stress, in the file's own IPA.
+
+zh.lex - Mandarin lexicon, in the wheel: built from
+    Unihan database, Unihan_Readings.txt of Unicode 18.0 (kMandarin, kHanyuPinlu, kTGHZ2013, kXHC1983): Unicode License
+        v3, Copyright (c) 1991-2026 Unicode, Inc., https://www.unicode.org/terms_of_use.html
+    jieba word list with counts (dict.txt): MIT (MIT.txt), Copyright (c) 2013 Sun Junyi, https://github.com/fxsjy/jieba
+    McBopomofo phrase readings (BPMFMappings.txt; also the readings of zh-tw): MIT (MIT.txt), Copyright (c) 2011-2026 Mengjuei
+        Hsieh et al., https://github.com/openvanilla/McBopomofo
+    AISHELL-1 lexicon (OpenSLR 33), THCHS-30 lexicon (OpenSLR 18) and the training transcripts with pinyin of AISHELL-3
+        (OpenSLR 93): Apache-2.0
+    OpenCC TSCharacters.txt (traditional to simplified): Apache-2.0, https://github.com/BYVoid/OpenCC
+    Tatoeba sentences with human-reviewed pinyin (training data of the context weights): CC BY 2.0 FR,
+        attribution: Tatoeba contributors, https://tatoeba.org
+
+yue.lex - Cantonese lexicon, in the wheel: built from
+    rime-cantonese and rime-cantonese-upstream (characters, words, phrases, counts), by the Cantonese Computational
+        Linguistics Infrastructure Development Workgroup (CanCLID): CC BY 4.0, https://github.com/rime/rime-cantonese,
+        https://github.com/CanCLID/rime-cantonese-upstream; changed: keyed by simplified characters, merged with the
+        sources below.
+        rime-cantonese-upstream names as sources of its entries, among others, the word list of words.hk ("Data License:
+        public domain. Credits to words.hk appreciated."), the LSHK Jyutping table, hambaanglaang.hk and printed dictionaries; it does
+        not say which entry comes from which, and states no separate terms for them.
+    ToJyutping readings (trie.txt): BSD-2-Clause, Copyright (c) 2024 Cantonese Computational Linguistics Infrastructure
+        Development Workgroup, https://github.com/CanCLID/ToJyutping (ToJyutping.txt)
+    HKCanCor (reading counts): CC BY 4.0, K. K. Luke and May L. Y. Wong, 2015, https://github.com/fcbond/hkcancor
+    Unihan kCantonese (Unicode License v3), OpenCC TSCharacters.txt and HKVariants.txt (Apache-2.0)
+
+data/hak_han.tsv (Chinese characters of Hakka, Sixian), compiled into the library: built from
+    客家委員會各年度認證教材詞彙及音檔 (https://data.gov.tw/dataset/176002), the word lists only, under the 政府資料開放授權條款-第1版
+        (Open Government Data License, version 1.0, https://data.gov.tw/license). The statement that the licence asks for:
+        客家委員會 2025 客家委員會各年度認證教材詞彙及音檔
+        此開放資料依政府資料開放授權條款 (Open Government Data License) 進行公眾釋出，使用者於遵守本條款各項規定之前提下，得利用之。
+        政府資料開放授權條款：https://data.gov.tw/license
+        In article 3(2) the licence makes this statement a condition for this file and for works derived from it: 「使用者利用依本條款提供之
+        開放資料，及後續之衍生物，應以符合附件所示「顯名聲明」要求之方式，明確標示原資料提供機關之相關聲明；未盡顯名標示義務者，視為自始
+        未取得開放資料之授權。」 It allows changed copies and sublicensing (article 2) and is compatible with CC BY 4.0 (article 4(2):
+        「本條款與「創用CC授權 姓名標示 4.0 國際版本」相容」). The Council does not endorse polyg2p. Changed: Sixian words in Pha̍k-fa-sṳ
+        instead of the official spelling, keyed by simplified characters; the reading of a character is the one most of its words have
+    beidazihui (https://github.com/lexibank/beidazihui, raw/doc_edit.xml): CC BY 4.0, from Peking University (1962), as below. Changed: the
+        readings of Meixian turned into Sixian by the regular correspondence, and readings of other characters inferred from it
+    The Mandarin readings are those of zh.lex (above).
+
+data/cdo_han.tsv (Chinese characters of Eastern Min, Fuzhou), compiled into the library: built from
+    ciklinbekin, DFDCharacters.txt (https://github.com/only3km/ciklinbekin): the index of characters of R. S. Maclay (1824-1907),
+        C. C. Baldwin (1820-1911): Dictionary of the Foochow Dialect, third edition, revised by S. H. Leger, Shanghai: Presbyterian
+        Mission Press 1929 (published before 1930, public domain in the United States;
+        many other countries count from the death of the authors, and the year for Leger was not found). The transcription is under the MIT License (MIT.txt),
+        Copyright (c) 2016 Hector Sioh. Changed: in Bàng-uâ-cê with tone marks, one reading for each character and Mandarin reading
+    beidazihui: CC BY 4.0, from Peking University (1962), as below. Changed: the readings of Fuzhou, in Bàng-uâ-cê; they also choose between
+        the readings of the index
+    beidasinitic (https://github.com/lexibank/beidasinitic): CC BY 4.0, from Peking University (1964): Hànyǔ fāngyán cíhuì; words of Fuzhou,
+        in Bàng-uâ-cê
+
+data/sinitic.tsv (characters read in Nanchang, Changsha and Taiyuan), compiled into the library: built from
+    beidazihui (https://github.com/lexibank/beidazihui, raw/doc_edit.xml): CC BY 4.0
+        (https://creativecommons.org/licenses/by/4.0/), CLDF dataset maintained by Johann-Mattis List, derived from Peking
+        University (1962): Hànyǔ fāngyīn zìhuì, Beijing: Wenzi Gaige. Changed: three of its varieties, in the symbols of
+        polyg2p, keyed by simplified characters and Mandarin readings, slips and tone classes corrected, and
+        readings of other characters derived from it
+    beidasinitic (https://github.com/lexibank/beidasinitic): CC BY 4.0, from Peking University (1964): Hànyǔ fāngyán cíhuì;
+        the readings of about ten pronouns and particles
+    The Mandarin readings are those of zh.lex (above).
+
+data/km_lex.tsv (Khmer word list with pronunciations), in the wheel
+    Derived from the Khmer lexicon of Google's language resources (km/data/lexicon.tsv,
+    https://github.com/google/language-resources), Copyright 2018 Google Inc., licensed under the Creative Commons
+    Attribution 4.0 International licence (https://creativecommons.org/licenses/by/4.0/). Changes made:
+    only the Khmer-script entries, the first pronunciation of each, and the notation of src/km.rs.
+
+data/my_words.txt (Burmese word list), in the wheel
+    Derived from burmesedict.txt of ICU, part of github.com/kanyawtech/myanmar-karen-word-lists:
+    Copyright (c) 2014 International Business Machines Corporation and others. All Rights Reserved.
+    Copyright (c) 2013, LeRoy Benjamin Sharon. All rights reserved. Licence: ICU-Burmese.txt
+
+src/my.rs (Zawgyi to Unicode)
+    The code point mapping follows ZawgyiToUnicodeConverter of https://github.com/google/myanmar-tools,
+    Copyright 2017 Google LLC, Apache License 2.0; rewritten.
+
+lt-stress.g2p, lt-stress.lex - Lithuanian stress tagger and the list of its exceptions and of frequent words, compiled
+    into the crate: made from two CC BY 4.0 sources. (1) Lithuanian Pronunciation
+    Lexicon (Arūnas Smaliukas, 2026, https://huggingface.co/datasets/svogunas/g2p-lt-lexicon), derived from LIEPA-3
+    and the VDU Lithuanian emotional-speech corpus (EMO), distributed via CLARIN-LT. (2) The `default` configuration
+    of the LT Stressed Corpus (Aleksas Pielikis, 2026, https://huggingface.co/datasets/meldynamics/lt-stressed-corpus):
+    MATAS v1.0 (Rimkutė, Daudaravičius, Utka) and ALKSNIS v3.0 (Bielinskienė, Boizou, Kovalevskaitė, Rimkutė) with
+    stress marks. Changes: the stressed syllable and
+    the vowel length of each word were extracted, and a model was trained on them; frequent words of (2) are
+    listed with the reading polyg2p gives them.
+
+nl-int.lex - 27,000 Dutch words, in the wheel: made from the Dutch list of ipa-dict
+    (https://github.com/open-dict-data/ipa-dict, data/nl.txt), IPA data provided by the Instituut voor de Nederlandse Taal
+    (https://www.ivdnt.org/) under a CC BY licence (no version stated). ipa-dict calls its data an automated conversion from different
+    sources; polyg2p relies on its statement. Changed: the sounds are those of polyg2p's rules; from the list come the place of
+    the main stress, some vowels, and whole readings of loans.
+
+data/am_stems.txt - Amharic stems behind prepositions; compiled into the crate, from word counts of the Amharic News Text
+    classification dataset (Israel Abebe Azime and Nebil Mohammed 2021, https://arxiv.org/abs/2103.05639, CC BY 4.0). The text is not included.
+
+af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made from
+    * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
+      Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Attribution: Department of Arts and
+      Culture of the government of the Republic of South Africa (DAC), Council for Scientific and Industrial Research
+      (CSIR) and North-West University (NWU);
+    * the Lwazi Afrikaans Pronunciation Dictionary v1.2, https://hdl.handle.net/20.500.12185/435, Creative Commons
+      Attribution 2.5 South Africa (https://creativecommons.org/licenses/by/2.5/za/). Attribution: The Department of
+      Arts and Culture of the Government of the Republic of South Africa; and the Meraka Institute, CSIR, South Africa.
+    Changes: the phone notation, the length of ê ô û, a stress mark placed by rule, misspelled entries left out.
+
+data/ko_compounds.txt (Korean compounds): checked and extended against the dictionaries of the National Institute of Korean Language, https://www.korean.go.kr,
+    CC BY-SA 2.0 KR (https://creativecommons.org/licenses/by-sa/2.0/kr/).
+
+data/ko_sino.txt (Korean: Sino-Korean syllable pairs whose second syllable is tensed after ㄹ), compiled in
+    Extracted from hanja.txt of libhangul (https://github.com/libhangul/libhangul),
+    Copyright (c) 2005,2006 Choe Hwanjin. All rights reserved. Licence: libhangul.txt
+
+fa.g2p (Persian): trained in part on sentences of Tatoeba (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors).
+ur.g2p, ur-read.tsv (Urdu): candidates were ranked with words of Aksharantar (AI4Bharat, https://huggingface.co/datasets/ai4bharat/Aksharantar, CC0 and
+    CC BY 4.0); none is included.
+prs-read.tsv, fa-read.tsv (Dari and Persian): in part from Tajik words of HPLT 2.0 (https://huggingface.co/datasets/HPLT/HPLT2.0_cleaned; CC0 for the packaging
+    of the web text; only which vowel a word has was taken); one word: OPED (below).
+
+ps.g2p, ps-read.tsv - Pashto reading model and word list, in the wheel: built from
+      Veronika Milanova, Jeremy Moss Bradley and Julian Kreidl, OPED (Open Pashto-English Dictionary): Preliminary version, 30 October
+      2025, Zenodo, https://doi.org/10.5281/zenodo.17487678,
+      licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/).
+      Changes made: the transcriptions were aligned with the letters and rewritten one letter for one sound; regular endings were
+      added; ps.g2p was trained on the headwords; ps-read.tsv has only the words the model misreads.
+    Readings of function words and irregular verbs: after the tables of the article "Pashto grammar" of the English Wikipedia (its contributors), CC BY-SA 4.0.
+
+data/be_stress.bin - Belarusian stress model, compiled into the crate: converted from
+    the Belarusian "simple accentor" of silero-stress (https://github.com/snakers4/silero-stress), a trained model that its
+    authors distribute under the MIT License; they do not say what it was trained on:
+
+    Copyright (c) 2020-present Silero Team. Licence: MIT.txt
+
+data/num_gender.tsv - endings that tell the gender of a counted noun, compiled into the crate.
+    The Polish rows come from the inflection table of SGJP
+    (http://download.sgjp.pl/morfeusz/), distributed under the 2-clause BSD licence:
+
+    Copyright © 2007–2026 Marcin Woliński, Zbigniew Bronk, Włodzimierz Gruszczyński, Witold Kieraś, Zygmunt Saloni,
+    Danuta Skowrońska, Robert Wołosz. All rights reserved. Licence: SGJP.txt
+
+    The Ukrainian, Belarusian, Czech, Slovak, Macedonian, Bulgarian, Serbo-Croatian, Lithuanian, Portuguese and Romanian rows are aggregate statistics over the word forms of Tatoeba sentences
+    (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors).
+
+data/one_forms.tsv - the form of 1 before a singular noun or adjective (Russian, Ukrainian, Belarusian, Polish, Czech, Slovak, Serbo-Croatian,
+    Slovenian), compiled into the crate, learned from sentences of Tatoeba
+    (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors); the Slovenian endings
+    are counts over the proceedings of the European Parliament (Europarl v7, https://www.statmt.org/europarl)
+
+data/counted_case.tsv - verb forms that stand before an accusative (Russian, Ukrainian, Belarusian) and genitives in -a of masculine and neuter nouns (Russian, Ukrainian,
+    Belarusian, Polish, Czech, Slovak, Slovenian, Serbo-Croatian), compiled into the crate, learned from sentences
+    of Tatoeba (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors)
+
+Unicode data named above: Copyright © 1991-2026 Unicode, Inc. Licence: Unicode-3.0.txt
+
+data/id_e.tsv - which e of 4,000 rarer Indonesian words is a schwa, from schwa_dict.csv of g2p-id (https://github.com/Wikidepia/g2p-id,
+    Copyright (c) 2026 Akmal, under the MIT License (MIT.txt); the repository does not say where the file comes from, and polyg2p relies on its licence statement), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
+    contradicts
+
+data/ja_accents.tsv, data/ja_readings.tsv - accents of about 1,800 and readings of about 400 Japanese words, compiled into the crate: from UniDic 2.1.2
+    (https://clrd.ninjal.ac.jp/unidic/, as packaged in unidic-lite), used under its BSD licence:
+
+    Copyright (c) 2011-2013, The UniDic Consortium. All rights reserved. Licence: UniDic.txt
+
+src/tr.rs - some example words of the tests: the list tests/literatur.tsv of turkce-vurgu (https://github.com/seslen-tr/turkce-vurgu), MIT License,
+    Copyright (c) 2026 Mehmet Veysel Delibaş; licence: MIT.txt.

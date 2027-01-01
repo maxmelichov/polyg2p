@@ -27,8 +27,6 @@
 //!   verb endings, `-ă` never stressed next to the end …) and a small list of
 //!   exceptions. `join` moves the stress of an infinitive after the marker `a`
 //!   to the ending (`a lukrˈa`, `a vorbˈi`).
-//!
-//! Rules with no page named beside them rest on development words; the stresses added outside the dev-only block agree with dexonline, used as a check only.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -62,7 +60,7 @@ const FIXED: &[(&str, &str)] = &[
     ("anti", "ˈanti"), ("site", "sˈaɪt"), ("online", "onlˈaɪn"), ("offline", "oflˈaɪn"), ("software", "sˈoftwer"), ("live", "lˈaɪv"), ("show", "ʃˈoʊ"),
     ("feedback", "fˈidbek"), ("job", "ʤˈob"),
     ("e", "je"), ("el", "jˈel"), ("ea", "jˈa"), ("ei", "jˈeɪ"), ("ele", "jˈele"), ("eu", "jˈeʊ"),
-    ("este", "jˈeste"), ("ești", "jˈeʃtʲ"), ("era", "jeɾˈa"), ("eram", "jeɾˈam"), ("erai", "jeɾˈaɪ"),
+    ("este", "jˈeste"), ("era", "jeɾˈa"), ("eram", "jeɾˈam"), ("erai", "jeɾˈaɪ"),
     ("erați", "jeɾˈatsʲʲ"), ("erau", "jeɾˈaʊ"), ("ești", "jˈeʃtʲ"),
     ("s-a", "sa"), ("s-au", "saʊ"), ("n-a", "na"), ("n-au", "naʊ"), ("n-am", "nam"), ("n-ai", "naɪ"),
     ("n-ar", "nar"), ("n-aș", "naʃ"), ("n-o", "no"), ("n-are", "nˈaɾe"), ("n-avea", "navˈea"),
@@ -88,8 +86,8 @@ const FIXED: &[(&str, &str)] = &[
     ("ce-i", "tʃeɪ"), ("ce-o", "tʃeo"), ("ce-l", "tʃel"), ("de-a", "dea"), ("de-al", "deal"), ("de-ai", "deaɪ"),
     ("de-ale", "deˈale"), ("de-o", "deo"), ("de-un", "deun"), ("pe-un", "peun"), ("pe-o", "peo"), ("c-o", "ko"),
     ("c-un", "kun"), ("d-o", "do"), ("d-un", "dun"), ("nu-i", "nuɪ"), ("nu-l", "nul"), ("nu-s", "nus"),
-    ("nu-mi", "numʲʲ"), ("nu-ți", "nutsʲʲ"), ("nu-și", "nuʃʲʲ"), ("cu-n", "kun"), ("să-i", "səɪ"), ("să-l", "səl"),
-    ("să-mi", "səmʲʲ"), ("să-ți", "sətsʲʲ"), ("să-și", "səʃʲʲ"), ("să-și", "səʃʲʲ"), ("să-i", "səɪ"),
+    ("nu-mi", "numʲʲ"), ("nu-ți", "nutsʲʲ"), ("nu-și", "nuʃʲʲ"), ("cu-n", "kun"), ("să-l", "səl"),
+    ("să-mi", "səmʲʲ"), ("să-ți", "sətsʲʲ"), ("să-i", "səɪ"),
     ("să-și", "səʃʲʲ"), ("că-i", "kəɪ"), ("că-l", "kəl"), ("că-s", "kəs"), ("dă-i", "dˈəɪ"), ("dă-mi", "dˈəmʲʲ"),
     ("într-o", "ˈɨntro"), ("într-un", "ˈɨntrun"), ("dintr-o", "dˈintro"), ("dintr-un", "dˈintrun"),
     ("printr-o", "prˈintro"), ("printr-un", "prˈintrun"), ("într-una", "ˈɨntruna"), ("într-adevăr", "ˌɨntradevˈər"),
@@ -146,7 +144,7 @@ const STRESS: &[&str] = &[
     "prevedeA", "revedeA", "dureA", "încăpeA", "apăreA", "dispăreA", "veneA", "vorbeA", "trăiA", "scriA",
     "citeA", "iubeA", "simțeA", "doreA", "munceA", "deveneA", "primeA", "găseA", "priveA", "mureA", "opreA",
     "porneA", "soseA", "reușeA", "foloseA", "auzeA", "plăteA", "ieșeA", "dormeA", "fugeA", "numeA",
-    "trebuiA", "trEbuie", "gIurgiu", "pustIu", "pustIul", "târzIu", "sibIu", "sibIului", "aurIu", "argintIu",
+    "trebuiA", "gIurgiu", "pustIu", "pustIul", "târzIu", "sibIu", "sibIului", "aurIu", "argintIu",
     "arămIu", "cenușIu", "cafenIu", "castanIu", "vișinIu", "portocalIu", "ruginIu", "stacojIu", "trandafirIu",
     "fIii", "relIgie", "relIgia", "relIgii", "chEstie", "chEstia", "chEstii", "bEstie", "modEstie", "custOdie",
     "cOpie", "cOpia", "germAnia", "germAniei", "spAnia", "spAniei", "polOnia", "polOniei", "sErbia", "japOnia",
@@ -167,7 +165,7 @@ const STEM_STRESS_EM: &[&str] = &[
     "plâng", "cunoașt", "nașt", "rămân", "pierd", "râd", "prind", "cuprind", "deschid", "închid", "aprind",
     "trimit", "permit", "promit", "admit", "înțeleg", "aleg", "culeg", "strâng", "ating", "împing", "cresc",
     "cunosc", "rup", "umpl", "împart", "ard", "întrec", "petrec", "frâng", "înving", "sting", "ling", "mulg",
-    "ucid", "decid", "creșt", "făc", "ofer", "acoper", "descoper", "sufer", "întoarc", "convinc", "trag", "distrug", "ajung",
+    "ucid", "decid", "creșt", "făc", "ofer", "acoper", "descoper", "sufer", "întoarc", "convinc", "trag", "distrug",
     "încep", "concep", "pricep", "încap", "desprind", "surprind", "întind", "vând", "pătrund", "răspund",
     "ascund", "întrerup", "corup", "fierb", "scad", "zbat", "străbat", "dezbat", "combat", "abat",
 ];
@@ -178,7 +176,7 @@ const INFINITIVES_I: &[&str] = &[
     "vorbi", "citi", "iubi", "găsi", "privi", "muri", "dori", "opri", "porni", "sosi", "gândi", "reuși", "sfârși",
     "folosi", "veni", "deveni", "reveni", "primi", "mulțumi", "plăti", "stabili", "împlini", "ghici", "trăi",
     "lovi", "hotărî", "clădi", "zidi", "munci", "izbuti", "sfătui", "povesti", "pregăti", "pricepe",
-    "trezi", "sosi", "greși", "glumi", "grăbi", "rosti", "umili", "goli", "mări", "mâhni", "lipi", "topi",
+    "trezi", "greși", "glumi", "grăbi", "rosti", "umili", "goli", "mări", "mâhni", "lipi", "topi",
     "orbi", "robi", "slăbi", "înțepeni", "pomeni", "amăgi", "părăsi", "pedepsi", "răni", "zări", "jigni",
     "ocoli", "cuceri", "zdrobi", "hrăni", "ferici", "deosebi", "vesti", "cinsti", "pândi", "sorbi",
     "dobândi", "înmulți", "împărți", "numi", "potrivi", "lipsi", "înlocui", "locui", "construi", "contribui",
@@ -190,12 +188,12 @@ const INFINITIVES_I: &[&str] = &[
     "necăji", "nenoroci", "obișnui", "ocroti", "odihni", "oglindi", "orândui", "osândi", "pârî", "plictisi",
     "potoli", "prăpădi", "prelungi", "pricinui", "prigoni", "răsplăti", "răzbuni", "rătăci", "regăsi", "risipi",
     "sili", "smeri", "socoti", "stărui", "străluci", "stăpâni", "tăinui", "tâlcui", "tocmi", "tulbura",
-    "urmări", "urzi", "vrăji", "zăbovi", "citi", "clipi", "coji", "dărui", "dobori", "domoli",
+    "urmări", "urzi", "vrăji", "zăbovi", "clipi", "coji", "dărui", "dobori", "domoli",
     "dospi", "dumiri", "făgădui", "găzdui", "gâtui", "hăitui", "hăpăi", "hoinări", "ieftini", "iscăli", "iscodi",
     "isprăvi", "împodobi", "împotrivi", "împuternici", "înăbuși", "înălți", "încălzi", "încălți", "înfiora",
     "îngriji", "îngrozi", "înjosi", "înrăi", "înveseli",
     "învinui", "învinovăți", "mângâi", "mâzgăli", "mocni", "moțăi", "mucezi", "murdări", "obloji", "pălmui",
-    "păzi", "pipăi", "plesni", "pomeni", "porunci", "poticni", "preamări", "prețui", "prihăni",
+    "păzi", "pipăi", "plesni", "porunci", "poticni", "preamări", "prețui", "prihăni",
     "scrânti", "sfinți", "slobozi", "sluji", "smuci", "sprijini", "stabilì",
     "strivi", "suci", "șovăi", "tămădui", "tânji", "trebui", "trudi", "zgâlțâi", "zori",
     "zvârli",
@@ -273,7 +271,7 @@ const STRESS2: &str = "adIcă isUs marIa cântA orIce unUl Unui Unei Unor Unele 
     nUmără nUmere cUtremură cUtremure jUdecă jUdece jUdeci mEstecă amEstecă amEstece aplIcă fErmecă Umflă rĂstoarnă \
     rezOlvă scApără trEmură trEmure trEieră pIaptănă dEapănă lEagănă sEamănă răsUnă însEamnă fUmegă rUmegă sÂngeră \
     întUnecă întUnece \
-    contInuu ridIce iArăși crEier crEierul crEieri acElui taxI taxIul taxIuri primăvAră apropO capItol capItolul capItole stomAc devIi sUnete sUnetele sUnetul sUnetului miștO dEgete dEgetele dEgetul fOrmulă drAgostei drAgostea mErite adesEori exAmen exAmenul exAmene exAmenele andrEea stabIl stabIlă instabIl interzIce prezIce abdIce mucenIc mArmură mArmura adIo Arbore Arborele Arborelui timpurIu timpurIe rAmură rAmura maneA dEmon dEmoni dEmonul dEmonii păiAnjen păiAnjeni păiAnjenul păiAnjenii vĂduvă vĂduva vĂduve vĂduv ridIc Abur Aburi Aburul Aburii mascUl mascUli mascUlul bOxer fArmec fArmecul fArmece pOdium pOdiumul ebrAică ebrAic arhAic iudAic mozAic gAbor flUture flUturi flUturele flUturii tricolOr tricolOrul pEnis pEnisul pEnisului complIce complIci șosEle șosElele șoseAua pAlid pAlidă pAlizi mOrcov mOrcovi mOrcovul mOrcovii metAforă metAfora metAfore cÂnepă pĂtură pĂtura pĂturi nUmeri țițEi țițEiul tUlbure tUlburi prIncipe catifeA laleA salteA tEmem nEted nEtedă frAged frAgedă mUced pUtred pUtredă evrEică evrEica regInei regIne regInele alEile crAter crAterul mămIcă mămIca pIvniță pIvnița pIvnițe elImini sătUl sătUlă sicrIu sicrIul parAgină mahalA complIci tovArăș tovArăși tovArășul tovArășii tovArășe frânghIe frânghIa argintIi alO Uter Uterul Uterului stImuli șmEcher șmEcheri șmEcherul dArămite altmInteri lAcom lAcomă lAcomi inErție inErția cândvA întrucâtvA câtvA bUfniță bUfnița bUfnițe grIndină grIndina frAsin cicatrIce cicatrIci cicatrIcea tătIc tătIcul colibrI nIchel cObalt scÂndură scÂndura scÂnduri grijulIu Idolii Idol Idoli Idolul chElner chElneri chElnerul chelnerIță bArman bArmanul urzIcă urzIci rachIu rachIul bretEle strUgure strUguri strUgurii mÂnecii mÂnecă mÂneca mÂneci elOgiu elOgiul elOgii batjOcură batjOcura testIcul testIcule testIculele minifOtbal fAgure fAguri moldovenEsc țUrțuri țUrțure țUrțur țigănIe șurubElniță șurubElnița viEzure viEzuri mUrmur sErvus cOrpus Anus cÂrtiță cÂrtițe canIculă libelUlă libelUle grEier grEieri Iepure vUltur vUlturi vUlturul unsprezEcelea Unșpe lEpădă purpurIu hazlIu zglobIu brumărIu măslinIu cărămizIu străvezIu aurIul durdulIu străjEr șoArece șoAreci șoArecele șoArecii parIu parIul parIuri interziceA preziceA abdiceA \
+    contInuu ridIce iArăși crEier crEierul crEieri acElui taxI taxIul taxIuri primăvAră apropO capItol capItolul capItole stomAc devIi sUnete sUnetele sUnetul sUnetului miștO dEgete dEgetele dEgetul fOrmulă drAgostei drAgostea mErite adesEori exAmen exAmenul exAmene exAmenele andrEea stabIl stabIlă instabIl interzIce prezIce abdIce mucenIc mArmură mArmura adIo Arbore Arborele Arborelui timpurIu timpurIe rAmură rAmura maneA dEmon dEmoni dEmonul dEmonii păiAnjen păiAnjeni păiAnjenul păiAnjenii vĂduvă vĂduva vĂduve vĂduv ridIc Abur Aburi Aburul Aburii mascUl mascUli mascUlul bOxer fArmec fArmecul fArmece pOdium pOdiumul ebrAică ebrAic arhAic iudAic mozAic gAbor flUture flUturi flUturele flUturii tricolOr tricolOrul pEnis pEnisul pEnisului complIce complIci șosEle șosElele șoseAua pAlid pAlidă pAlizi mOrcov mOrcovi mOrcovul mOrcovii metAforă metAfora metAfore cÂnepă pĂtură pĂtura pĂturi nUmeri țițEi țițEiul tUlbure tUlburi prIncipe catifeA laleA salteA tEmem nEted nEtedă frAged frAgedă mUced pUtred pUtredă evrEică evrEica regInei regIne regInele alEile crAter crAterul mămIcă mămIca pIvniță pIvnița pIvnițe elImini sătUl sătUlă sicrIu sicrIul parAgină mahalA tovArăș tovArăși tovArășul tovArășii tovArășe frânghIe frânghIa argintIi alO Uter Uterul Uterului stImuli șmEcher șmEcheri șmEcherul dArămite altmInteri lAcom lAcomă lAcomi inErție inErția cândvA întrucâtvA câtvA bUfniță bUfnița bUfnițe grIndină grIndina frAsin cicatrIce cicatrIci cicatrIcea tătIc tătIcul colibrI nIchel cObalt scÂndură scÂndura scÂnduri grijulIu Idolii Idol Idoli Idolul chElner chElneri chElnerul chelnerIță bArman bArmanul urzIcă urzIci rachIu rachIul bretEle strUgure strUguri strUgurii mÂnecii mÂnecă mÂneca mÂneci elOgiu elOgiul elOgii batjOcură batjOcura testIcul testIcule testIculele minifOtbal fAgure fAguri moldovenEsc țUrțuri țUrțure țUrțur țigănIe șurubElniță șurubElnița viEzure viEzuri mUrmur sErvus cOrpus Anus cÂrtiță cÂrtițe canIculă libelUlă libelUle grEier grEieri Iepure vUlturi vUlturul unsprezEcelea Unșpe lEpădă purpurIu hazlIu zglobIu brumărIu măslinIu cărămizIu străvezIu aurIul durdulIu străjEr șoArece șoAreci șoArecele șoArecii parIu parIul parIuri interziceA preziceA abdiceA \
     fusErăm făcU crescU cunoscU recunoscU dedU șezU începU cerU putU abătU temU trecU petrecU tăcU văzU prevăzU căzU născU pierdU vândU avU vrU plăcU dispărU scăzU \
       lAcrima pAtimă vIșină lIndină cădElniță acArniță lIșiță rEșița Arșița tOplița târgOviște \
     baclavA haznA altcândvA niscaivA transcrIu burghIu fistichIu liliachIu achIu gălbIu alunIu fumurIu plumburIu sângerIu pardesIu vizitIu \
@@ -281,9 +279,9 @@ const STRESS2: &str = "adIcă isUs marIa cântA orIce unUl Unui Unei Unor Unele 
     pAjură pAjura vErgură mĂgură pAjoră catalOnia boEmia evlAvia \
     dinozAur strUgur scUtur bisturIu trÂndav trÂntor nUferi nUfăr minUsculi rĂget tUnet tUnete prUrit sErus coronavIrus zAriște Undiță Undița cElniță vErtex sImplex";
 
-// ==== dev-only block: not found in dexonline, backed only by development words; empty the string to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the string to take them out ====
 const STRESS_DEV: &str = "cEhia cambOdgia estOnia letOnia morAvia oltEnița orșOva racOviță strĂchină tarAclia federA";
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// A fused clitic group (`s-a`, `într-o`) when one side is this short.
 fn clitic_part(p: &str) -> bool {
@@ -338,8 +336,8 @@ fn lexicon() -> &'static HashMap<String, usize> {
 }
 
 /// Phonemize one lower-case word (no context).
-/// A final `-i` after a consonant is one palatal offglide `ʲ` (buni `bˈunʲ`, en.wiktionary buni /bunʲ/); the
-/// doubled `ʲʲ` of the espeak notation is written once so the label does not carry a symbol twice.
+/// A final `-i` after a consonant is one palatal offglide `ʲ` (buni `bˈunʲ`); the doubled `ʲʲ` of the espeak notation is written once so the label does not carry
+/// a symbol twice.
 pub fn word(w: &str) -> String {
     word_raw(w).replace("ʲʲ", "ʲ")
 }
@@ -553,8 +551,7 @@ fn segment(ch: &[char]) -> Vec<Seg> {
                 }
                 if matches!(nx, 'e' | 'i') {
                     segs.push(c(soft, i));
-                    // non-final ci/gi + vowel (the gold's majority readings): ciu/cio → tʃu tʃo
-                    // (tʃudˈat, pitʃˈor), gia/gio/giu → dʒjV, cia → tʃia (hiatus, by the vowel run)
+                    // non-final ci/gi + vowel: ciu/cio → tʃu tʃo (tʃudˈat, pitʃˈor), gia/gio/giu → dʒjV, cia → tʃia (hiatus, by the vowel run)
                     if nx == 'i' && matches!(at(i + 2), 'a' | 'o' | 'u') && i + 3 != n {
                         if c0 == 'c' && at(i + 2) != 'a' {
                             i += 2;
@@ -735,7 +732,7 @@ fn vowel_run(v_: &[char], start: usize, final_: bool, prev: char, cluster: bool,
 /// Present stems in -r whose 1pl -ăm / 2pl -ați are the present (`komparˈəm`), not the simple perfect (`lukrˈarəm`).
 const R_STEMS: &str = "compar separ prepar declar repar apăr cumpăr număr sper oper consider toler prefer măsur asigur îndur jur \
     fur procur configur bucur tortur scutur admir respir inspir transpir expir conspir ador onor decor ignor explor colabor elabor evapor \
-    încorpor implor devor șubrezor zbor cobor dor omor desfășur înfășur împrumut recuper elibera eliber gener sugera suger acapar compar ampar demar";
+    încorpor implor devor șubrezor zbor cobor dor omor desfășur înfășur împrumut recuper elibera eliber gener sugera suger acapar ampar demar";
 
 fn r_stem(st: &str) -> bool {
     R_STEMS.split_whitespace().any(|v| st.ends_with(v))
@@ -1205,7 +1202,7 @@ fn below_1000(n: u128, fem: bool, out: &mut Vec<String>) {
     }
 }
 
-/// Cardinal number words (masculine: `doi`, `douăzeci și unu`).
+/// Cardinal number words (masculine).
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec!["zero".into()];

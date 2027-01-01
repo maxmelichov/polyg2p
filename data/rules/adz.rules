@@ -1,9 +1,8 @@
 // Adzera (Markham valley, Morobe Province, Papua New Guinea), the spelling of 2015, where ng stands for the older ŋ.
-// Sources: Wikipedia "Adzera language" (table of the letters with their sounds, after Holzknecht 1989 and Howard 2010; the change from ŋ to ng); K. G. Holzknecht, "The phonemes of the Adzera language"
-// (Pacific Linguistics A-38, 1973: sounds, long vowels); S. Holzknecht, "A morphology and grammar of Adzera (Amari dialect)" (Pacific Linguistics A-70, 1986: glides between vowels, stress, numerals); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Adzera" (D. Howard).
-// ts dz are t͡ʃ d͡ʒ, a nasal before a stop is one sound with it, a glottal stop is written with an apostrophe. A glide is heard after i and u before another vowel.
-// Stress: first syllable, then every second one, more weakly (S. Holzknecht 1986, 2.5); ai au are one syllable, i u before another vowel are syllables of their own.
-// 0 and the numbers above 2 are read in Tok Pisin; this is our choice, no source for the language says so.
+// ts dz are t͡ʃ d͡ʒ, a nasal before a stop is one sound with it, a glottal stop is written with an apostrophe. A glide is heard after i and u before another
+// vowel.
+// Stress: first syllable, then every second one, more weakly; ai au are one syllable, i u before another vowel are syllables of their own.
+// 0 and the numbers above 2 are read in Tok Pisin; this is our choice.
 name = Adzera
 alias = adzera atzera acira
 script = Latn

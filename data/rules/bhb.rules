@@ -1,9 +1,5 @@
 // Bhili of Mahikantha (north Gujarat), in the Gujarati script.
-// Sources: C. S. Thompson, "Rudiments of the Bhili Language" (1895), pages 1, 2 (34 letters, "most of which are pronounced as in Gujarati": જ ઝ stand
-// for z zh, not j jh; સ is written instead of ચ છ; ડ has more of an r sound; વ is w before long a, else v; one length of i and of u) and 16 (numbers);
-// G. A. Grierson, "Linguistic Survey of India" IX, part 3 (1907), page 11 (ડ said as r between vowels, j kept before y); Wikipedia "Bhili language"
-// (table of sounds). "As in Gujarati": the other letters and the loss of the inherent vowel are the ones of Wikipedia "Gujarati script" and "phonology".
-// zh is written ʒ. ચ છ, if they are used, are read s; શ ષ are not in the alphabet and are read ʃ, the sound Wikipedia gives for loanwords.
+// zh is written ʒ. ચ છ, if they are used, are read s.
 // The inherent vowel is written ə; the Survey says that it is often the vowel of "all" (pag, pog). No source for the stress.
 name = Bhili
 alias = bhb-gujr

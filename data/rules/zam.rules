@@ -2,13 +2,11 @@
 // x = [ʃ], j = [x] ([θ] in other towns), g = [ɡ] also before e and i, ' = the creaky end of a vowel, given as [ʔ], w, y, ts of the valley towns.
 // t is [t] or [θ]; the printed spelling does not tell them apart: only tib "one, a" is read with [θ].
 // Tone: acute = high, grave = low, circumflex = falling; a rising tone is not written, and texts often leave all marks out: no mark, no sign.
-// Sources: "Procesos fonológicos en el texto oral dí'ztè" (Káñina, Univ. of Costa Rica, 48-1, 2024; in Spanish: tone marks, sounds, a story in the spelling with its
-// phonetic form line by line, from which the values of the letters are read).
-// Not shown (same article): l at the end of a word said [a], x said [ʂ] before i, k g with a glide before front and rounded vowels, long vowels.
+// Not shown: l at the end of a word said [a], x said [ʂ] before i, k g with a glide before front and rounded vowels, long vowels.
 // Stress: on the last root of the word, no mark.
 // Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18, Luke 13:4,
-// 15:4; https://ebible.org/details.php?id=zamNT), put together by the same pattern. By twenties with a step at 15; mil is Spanish. Nine is in Revelation
-// 21:20. 13, 14, 16 and 17 are formed like 11, 12, 18 and 19; after twenty, forty and sixty ten and a unit are joined without the step at 15, as in 38, 53 and 76. Zero is read in Spanish.
+// 15:4), put together by the same pattern. By twenties with a step at 15; mil is Spanish. Nine is in Revelation 21:20. 13, 14, 16 and 17 are formed like 11, 12,
+// 18 and 19; after twenty, forty and sixty ten and a unit are joined without the step at 15, as in 38, 53 and 76. Zero is read in Spanish.
 name = Miahuatlán Zapotec
 alias = dizte miahuatec zam-mx
 script = Latn

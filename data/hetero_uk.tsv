@@ -1,4 +1,4 @@
-# Ukrainian stress homographs. Readings: engine phonemes of the plain spelling with the stress mark moved (tools/hetero_table_uk.py).
+# Ukrainian stress homographs. Readings: engine phonemes of the plain spelling with the stress mark moved.
 # word	k	reading	tag	note	mode
 замок	0	ph:zˈamok	-	за́мок  castle / lock	
 замок	1	ph:zamˈok	-	замо́к  castle / lock	

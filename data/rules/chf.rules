@@ -1,11 +1,11 @@
-// Tabasco Chontal (Yokot'an; Tabasco, Mexico) in the spelling of its dictionary: c before a ä o u and qu before e i = [k], c' and q'u = the ejective [kʼ], p' t' ch' tz' ejectives,
-// ' elsewhere = [ʔ], j = [h], x = [ʃ], tz = [t͡s], ä = [ɨ]. The spellings with k, k' and ë for ä are read too. n is [m] before b and p.
-// Not written: the glottal stop before a first vowel, and the stress, which the dictionary says is left out of the spelling; no rule is given there, so none is marked.
+// Tabasco Chontal (Yokot'an; Tabasco, Mexico) in the spelling of its dictionary: c before a ä o u and qu before e i = [k], c' and q'u = the ejective [kʼ], p' t'
+// ch' tz' ejectives, ' elsewhere = [ʔ], j = [h], x = [ʃ], tz = [t͡s], ä = [ɨ]. The spellings with k, k' and ë for ä are read too. n is [m] before b and p. Not
+// written: the glottal stop before a first vowel, and the stress, which the dictionary says is left out of the spelling; no rule is given there, so none is
+// marked.
 // A final b is said [ʔ] in some towns; final j before a vowel changes too; neither is shown.
-// Sources: K. Keller and P. Luciano, "Diccionario chontal de Tabasco" (1997; in Spanish: chapters "La fonología" and "Los números", https://archive.org/details/rosettaproject_chf_phon-1
-// and _number-1); Wikipedia "Chontal Maya language" and es.wikipedia "Idioma chontal de Tabasco" (sounds; ä is the high central vowel; numerals).
-// Numbers: 1 to 5 with the ending -p'e for things without a class of their own (people take -tu: untu, cha'tu); the dictionary says that the numbers above are Spanish.
-// 0 and the numbers above 5 are read in Spanish; this is our choice, no source for the language says so.
+// Numbers: 1 to 5 with the ending -p'e for things without a class of their own (people take -tu: untu, cha'tu); the dictionary says that the numbers above are
+// Spanish.
+// 0 and the numbers above 5 are read in Spanish; this is our choice.
 name = Tabasco Chontal
 alias = yokotan chf-mx
 script = Latn

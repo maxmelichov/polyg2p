@@ -1,9 +1,10 @@
 // Maxakalí, Tikmũʼũn (Minas Gerais, Brazil).
-// Vowels: a, e = [ɛ], i, o = [u], u = [ɨ], with tilde nasal. Consonants: x = [t͡ʃ], ʼ = [ʔ], m n y = [b d d͡ʒ] before an oral vowel and [m n ɲ] before a nasal one, g = [ɡ ŋ].
-// At the end of a syllable the vowel glides into the consonant: x = [jç], y = [jɲ], k = [ɰk], g = [ɰŋ]; often only the glide is heard. Before x y a vowel is higher or fronter (e [æ], i [ɪ], o [ʊ]), before k g o is [o].
-// Hidden: stress is not shown: no rule was found.
-// Source: https://en.wikipedia.org/wiki/Maxakal%C3%AD_language (sounds with letters, after M. Silva 2020). Numbers: https://pt.wikipedia.org/wiki/L%C3%ADngua_maxacali: the words now used are Portuguese ones
-// in Maxakalí shape, one to ten; https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maxakali.htm: 20 bin. For other numbers the Portuguese words themselves are read.
+// Vowels: a, e = [ɛ], i, o = [u], u = [ɨ], with tilde nasal. Consonants: x = [t͡ʃ], ʼ = [ʔ], m n y = [b d d͡ʒ] before an oral vowel and [m n ɲ] before a nasal
+// one, g = [ɡ ŋ].
+// At the end of a syllable the vowel glides into the consonant: x = [jç], y = [jɲ], k = [ɰk], g = [ɰŋ]; often only the glide is heard. Before x y a vowel is
+// higher or fronter (e [æ], i [ɪ], o [ʊ]), before k g o is [o].
+// Hidden: stress is not shown: no rule was found. Numbers: the words now used are Portuguese ones in Maxakalí shape, one to ten; 20 bin. For other numbers the
+// Portuguese words themselves are read.
 name = Maxakalí
 alias = maxakali maxacali tikmuun
 script = Latn

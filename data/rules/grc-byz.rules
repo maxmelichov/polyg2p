@@ -1,6 +1,4 @@
-// Medieval (Byzantine) Greek of about the 10th century (polytonic spelling).
-// Sounds: the "10th CE Byzantine" line that Wiktionary writes ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ), compared
-// with https://en.wikipedia.org/wiki/Medieval_Greek . As Modern Greek, except that υ and οι are still y (they became i in the 10th or 11th
+// Medieval (Byzantine) Greek of about the 10th century (polytonic spelling). As Modern Greek, except that υ and οι are still y (they became i in the 10th or 11th
 // century), double consonants are still long and π τ κ are not yet voiced after a nasal.
 name = Byzantine Greek (10th century)
 alias = grc-x-byzant grc-byzantine

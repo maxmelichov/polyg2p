@@ -1,13 +1,10 @@
-// Magdalena Peñasco Mixtec (Sa'an Ñuu Savi; Oaxaca, Mexico) in the alphabet of the Mixtec Academy, Ndusu Tuʼun Savi, which is one for all varieties: j = [x], x = [ʃ],
-// ñ, ' = [ʔ], ɨ, v = [b] at the start of a word and a fricative inside, ty = [t͡ʃ], doubled vowels long, n at the end of a syllable = the vowel is nasal;
-// n before a stop or a fricative belongs to it (nd nt nk). k t s p v and nd n before i and a vowel are palatal, k nd before u and a vowel rounded.
+// Magdalena Peñasco Mixtec (Sa'an Ñuu Savi; Oaxaca, Mexico) in the alphabet of the Mixtec Academy, Ndusu Tuʼun Savi, which is one for all varieties: j = [x], x =
+// [ʃ], ñ, ' = [ʔ], ɨ, v = [b] at the start of a word and a fricative inside, ty = [t͡ʃ], doubled vowels long, n at the end of a syllable = the vowel is nasal; n
+// before a stop or a fricative belongs to it (nd nt nk). k t s p v and nd n before i and a vowel are palatal, k nd before u and a vowel rounded.
 // ch, no letter of the norm but common in print, is read as in Spanish.
-// Tone: three levels, seldom written. Acute = high; a line below (Academy, 2007) or a grave (norm, 2022) = low; no mark = middle or not marked, so no sign is given.
-// Sources: "Norma de escritura del Tuʼun Savi (idioma mixteco)" (Ve'e Tuʼun Savi and INALI; in Spanish: tables 3 to 9 letters with values, 34 tones);
-// es.wikipedia "Idioma mixteco" (letters, tones, numerals of Peñasco after Hollenbach and Erickson); Numeralbank copy of Chan's "Numeral Systems of the World's
-// Languages", "Magdalena Peñasco Mixtec" (numerals 1 to 2000 in IPA, which confirm j x ' and the nasal vowels).
-// Stress: not described there, no mark. Vowels next to m n ñ are nasal too, which is not written and is added here: ũnĩ ũnã in the list (its ĩɲu 6 has the last vowel unmarked), whose note calls nasality
-// a feature of the whole morpheme; ʔ does not stop it (xãʔũ).
+// Tone: three levels, seldom written. Acute = high; a line below or a grave (norm, 2022) = low; no mark = middle or not marked, so no sign is given.
+// Stress: not described there, no mark. Vowels next to m n ñ are nasal too, which is not written and is added here: ũnĩ ũnã in the list (its ĩɲu 6 has the last
+// vowel unmarked), whose note calls nasality a feature of the whole morpheme; ʔ does not stop it (xãʔũ).
 // Zero is Spanish.
 name = Magdalena Peñasco Mixtec
 alias = xtm-mx

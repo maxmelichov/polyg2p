@@ -1,4 +1,4 @@
-# code point (hex)	letter	consonant	vowel (empty = sixth order). The Tigrinya reading of every fidel; checked against ti_g2p.py and HornMorpho's ti_conv_ipa.txt (docs/results/ti.md). Unit pin.
+# code point (hex)	letter	consonant	vowel (empty = sixth order). The Tigrinya reading of every fidel.
 1200	ሀ	h	ɐ
 1201	ሁ	h	u
 1202	ሂ	h	i

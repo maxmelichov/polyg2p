@@ -1,13 +1,10 @@
 // Tajik (tg), the literary standard of Tajikistan in the Cyrillic alphabet of 1998.
-// Sources: J. R. Perry, A Tajik Persian Reference Grammar (2005), ch. 1-2 (sounds, stress, enclitics); Wikipedia "Tajik
-// alphabet", "Tajik language"; own knowledge of the orthography.
-// Not in the spelling: the glides between vowels (шоир = шойир), the stress. Stress falls on the last syllable of the
-// word proper; the endings that never carry it (ezafe, -ро, -е, personal enclitics, verb endings) are cut off by "·" in [pre].
+// Not in the spelling: the glides between vowels (шоир = шойир), the stress. Stress falls on the last syllable of the word proper; the endings that never carry
+// it (ezafe, -ро, -е, personal enclitics, verb endings) are cut off by "·" in [pre].
 // The spelling helps: a final stressed i is written ӣ, the ezafe и.
 name = Tajik
 alias = tgk tg-tj
 script = Cyrl
-gold = tgk_cyrl_broad
 decimal = вергул
 minus = минус
 
@@ -254,7 +251,6 @@ $ = доллар
 ш = шаҳри
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
 km = километр
 км = километр
 m = метр

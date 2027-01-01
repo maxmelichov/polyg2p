@@ -1,15 +1,11 @@
 // Gronings (Grunnegs), the Low Saxon of Groningen, in the spelling of Ter Laan and Reker, which follows Dutch.
-// Sources: University of Groningen, "Lerarenhandleiding Gronings" (the spelling follows the Dutch one, oe or uu as it is said); Wikipedia
-// "Gronings dialect" (consonants, vowels, diphthongs, oa ou ai, the ending -en, transcribed sentence, Lord's prayer), Wikipedia "Dutch
-// orthography" (open and closed syllables, doubling, oe ie eu ij, final b d g v z without voice).
 // The ending -en is a syllabic nasal of the place of the consonant before it, with a glottal stop for p t k (loopen loːʔm̩), a long n after n.
-// Low Saxon Wikipedia in Gronings, "Grunnegs (oetsproak)", "Diftongen in t Grönnegs", "Grunnegs (spèllen)" (the value of each vowel letter; r before a
-// consonant is silent; no apostrophe for letters lost at the start of a word); Dutch Wikibooks "Gronings", lessons 1 and 2 (z- at the start is s, numbers).
+// Dutch Wikibooks "Gronings", lessons 1 and 2 (z- at the start is s, numbers).
 // ee is eɪ̯ and oo oʊ̯, but ɪː and ɔː before r; eu øy̯, øː before r; aa æː; ai ɑi̯, ij æi̯; è ì ò are long. ou is ɔu̯ (younger speakers æu̯).
 // What the spelling does not show: the dialects differ (ui is said ai in town); p t k have a breath or friction after them, which is not written.
 // No stress is marked: the sources give no rule.
-// Numbers: the Wikibooks lesson, 1 to 20, the tens, honderd, doezend. The unit before the ten with en, and all above 1000, follow the pattern of Dutch;
-// nul 0 and miljoen are the Dutch words.
+// Numbers: the Wikibooks lesson, 1 to 20, the tens, honderd, doezend. The unit before the ten with en, and all above 1000, follow the pattern of Dutch; nul 0 and
+// miljoen are the Dutch words.
 name = Gronings
 alias = grunnegs groningen-low-saxon
 script = Latn

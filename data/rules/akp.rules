@@ -1,13 +1,11 @@
 // Siwu (Akpafu and Lolobi; Ghana), the established spelling.
-// Source: M. Dingemanse, "The Meaning and Use of Ideophones in Siwu" (2011, pure.mpg.de item 1005623), section 5.2: table 5.1 (consonants and their
-// letters), vowels, tones, assimilation; numbers: A. Ring in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), in letters.
 // ts dz are palatal stops with a certain friction, also written [t͡ʃ d͡ʒ]: read t͡ʃ d͡ʒ. ɖ is an apical d, not a retroflex; d stands after n and in loans.
 // ɣ is the approximant ʕ. n is ŋ͡m before kp gb, ŋ before k g. ƒ (ɸ) and z are letters of Ewe loans; v and h stand in loans and ideophones.
 // A nasal at the beginning of the word before a consonant is a syllable (ǹgu, with a tone of its own).
-// Not in the spelling: tone. Low `, high unmarked, extra high ´ in the source: written marks are read ˩ and ˥, nothing is written for the unmarked
-// tone, which could be high or a text without marks. w is sometimes written for ɣ before u (Ɔwu, Siwu): read w.
+// Not in the spelling: tone. Low `, high unmarked, extra high ´ in the source: written marks are read ˩ and ˥, nothing is written for the unmarked tone, which
+// could be high or a text without marks. w is sometimes written for ɣ before u (Ɔwu, Siwu): read w.
 // 90 and 80 have words of their own. No word for 0 and the million in the sources.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Siwu
 alias = akpafu lolobi siwusi
 script = Latn

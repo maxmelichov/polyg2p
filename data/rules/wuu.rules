@@ -1,10 +1,8 @@
-// Shanghainese (Wu), the middle-aged city variety, in Latin letters: the Wugniu romanisation (吴语学堂拼音), with the tone number before or after
-// the first syllable (6zaon-he, zaon6-he), and the spellings of the Wu association (通用吴语拼音: ny, ae ai ei, ou, final h). Chinese characters
-// are not read by this file; the library gives them the Mandarin reading.
-// Sources: 维基百科 "上海话" (finals, tones 1 5 6 7 8 and the tone sandhi of a word of one to five syllables), 维基词典 "Module:Wuu-pron" and its data
-// (letters of the Wugniu romanisation and their IPA), English Wikipedia "Romanization of Wu Chinese" (letters, IPA, both spellings).
+// Shanghainese (Wu), the middle-aged city variety, in Latin letters: the Wugniu romanisation (吴语学堂拼音), with the tone number before or after the first syllable
+// (6zaon-he, zaon6-he), and the spellings of the Wu association (通用吴语拼音: ny, ae ai ei, ou, final h). Chinese characters are not read by this file; the library
+// gives them the Mandarin reading.
 // The first syllable decides the tones of the whole word (syllables joined by hyphens). A word without a number has no tone.
-// Voiced stops are written b d g (they are slack-voiced, b̥ d̥ g̊). Numbers are read in Mandarin (our choice, no source for the language says so); a digit beside a letter is a tone.
+// Voiced stops are written b d g (they are slack-voiced, b̥ d̥ g̊). Numbers are read in Mandarin (our choice); a digit beside a letter is a tone.
 name = Wu
 alias = wuu-latn shanghainese wugniu wu-chinese shanghai
 script = Latn

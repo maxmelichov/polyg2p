@@ -1,12 +1,9 @@
-// Bandi, Gbande (Liberia, Guinea).
-// Source: Hartell (ed.), Alphabets of Africa (UNESCO Dakar and SIL 1993), p. 192, "Bandi (Gbande)" (archive.org, rosettaproject_bza_ortho-1): every
-// letter with its phoneme, long vowels doubled, nasal vowels with a tilde, tones high ´, low `, falling ^. b is the implosive [ɓ].
+// Bandi, Gbande (Liberia, Guinea). b is the implosive [ɓ].
 // A written tone mark is read (˥ ˩ ˥˩); a vowel without a mark gets no tone letter. The downstep sign ! is not read.
-// c j q r x z are not in the alphabet; they are read for names as in English.
-// Numbers: D. Mishchenko in Chan's "Numeral Systems of the World's Languages", "Bandi", without the final ŋ that he puts in brackets. That mahũ also joins what
-// follows a hundred or a thousand is taken from the tens. No word for zero or a million: 1,000,000 is read as a thousand thousands.
+// c j q r x z are not in the alphabet; they are read for names as in English. That mahũ also joins what follows a hundred or a thousand is taken from the tens.
+// No word for zero or a million: 1,000,000 is read as a thousand thousands.
 // Letter names: English.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Bandi
 alias = gbande gbandi
 script = Latn

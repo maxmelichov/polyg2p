@@ -1,13 +1,13 @@
-// Ayoreo (Ayoreode; Bolivia, Paraguay), the missionary spelling after Spanish: c / qu [k], g / gu [ɡ], j [h], jm jn jñ the voiceless nasals,
-// ng [ŋ], u at the start of a syllable (before a vowel, at the start of a word or after a vowel) [w], y (i at the end of a syllable) [j], r [ɹ]. A tilde (also a circumflex) is a nasal vowel.
+// Ayoreo (Ayoreode; Bolivia, Paraguay), the missionary spelling after Spanish: c / qu [k], g / gu [ɡ], j [h], jm jn jñ the voiceless nasals, ng [ŋ], u at the
+// start of a syllable (before a vowel, at the start of a word or after a vowel) [w], y (i at the end of a syllable) [j], r [ɹ]. A tilde (also a circumflex) is a
+// nasal vowel.
 // b d g may start with a short nasal, y may be [d͡ʒ]; not written. Nasality of a whole word is only written where the spelling shows it.
-// Stress as the dictionary of 2011 gives it for this spelling: on the last syllable, on the last but one when the word ends in e, on the a of the diminutives -abi -abia; every other place has a
-// written accent. (Ciucci finds it to vary from speaker to speaker; the last of several written accents is the main one here, our choice.) In the spelling of Paraguay the accents are often left out.
-// h is silent and only parts two vowels; r is silent for many speakers too, but kept. The apostrophe is ʔ; at the end of a word it is only heard before a pause and not read here.
-// Numbers: 1 to 20 on hands and feet (six = one from the other hand) after S. G. Durante in Chan's "Numeral Systems of the World's Languages", in the letters of Spanish
-// Wikipedia (chojmara, gare, gadioc, gagajni); above twenty the Spanish words (borrowed: he found nobody who remembered how to go on).
-// Sources: M. E. Morarie, Diccionario Ayoré – Español (2011; ayore.org), pages 12 to 15: letters, accents, glottal stop; L. Ciucci, introduction to a collection of Ayoreo texts (2014; phonemes with letters after Bertinetto 2009, nasality, accent);
-// Wikipedia "Ayoreo language" and Spanish Wikipedia "Idioma ayoreo".
+// Stress as the dictionary of 2011 gives it for this spelling: on the last syllable, on the last but one when the word ends in e, on the a of the diminutives
+// -abi -abia; every other place has a written accent. (the last of several written accents is the main one here, our choice.) In the spelling of Paraguay the
+// accents are often left out.
+// h is silent and only parts two vowels; r is silent for many speakers too, but kept. The apostrophe is ʔ; at the end of a word it is only heard before a pause
+// and not read here.
+// Numbers: 1 to 20 on hands and feet (six = one from the other hand); above twenty the Spanish words (borrowed: he found nobody who remembered how to go on).
 name = Ayoreo
 alias = ayore ayoreode moro
 script = Latn

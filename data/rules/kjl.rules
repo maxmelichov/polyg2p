@@ -1,15 +1,12 @@
-// Kham of western Parbate (Khamkura; Rukum and Rolpa, Nepal), Devanagari.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Kham_language, "Writing": the sound of every consonant letter and every vowel sign of Parbate Kham, "Case": the endings
-// -rə -kə -lə -tə -sə, -kin -tin. C. P. Wilde, Gamale Kham Phonology Revisited, with Devanagari-based Orthography and Lexicon, JSEALS 9 (2016),
-// http://hdl.handle.net/1885/109195 (Gamale and, after Budhā Magar, Takale): the ending -də is written द; the nasal sign before ङ belongs to it.
-// आ ɐ, अ ə, इ़ y, उ़ ɯ, ए़ ø (the dot also under the sign), ः breathy voice of the vowel (V̤), ॽ ʔ, ँ ं nasal and long; ॰ · ॱ ऽ length. ट ठ ड ढ are t tʰ d d, स ष s, च छ ज t͡s t͡sʰ d͡z,
-// ज़ z, व़ ɥ. घ ध भ झ ढ: the vowel behind them is breathy.
-// The dot under another consonant is not in the tables. In the number words it goes with the breathy vowel: ऩेब्लो, nehblo "two" in Numeralbank; it is read so.
-// The vowel in the letter: inside a word it is always read, for the texts write the groups of consonants out. At the end of a word the spelling is not clear: the endings
-// -də -kə -rə -lə -tə -sə -wə, ज़ zə and ब bə keep it, nouns like छ्याम do not. So it is read after द क र ल त स व ज़ ब and not after the other letters. Wrong for
-// nouns in those letters.
+// Kham of western Parbate (Khamkura; Rukum and Rolpa, Nepal), Devanagari. The ending -də is written द; the nasal sign before ङ belongs to it.
+// आ ɐ, अ ə, इ़ y, उ़ ɯ, ए़ ø (the dot also under the sign), ः breathy voice of the vowel (V̤), ॽ ʔ, ँ ं nasal and long; ॰ · ॱ ऽ length. ट ठ ड ढ are t tʰ d d, स ष
+// s, च छ ज t͡s t͡sʰ d͡z, ज़ z, व़ ɥ. घ ध भ झ ढ: the vowel behind them is breathy.
+// The dot under another consonant is not in the tables. it is read so.
+// The vowel in the letter: inside a word it is always read, for the texts write the groups of consonants out. At the end of a word the spelling is not clear: the
+// endings -də -kə -rə -lə -tə -sə -wə, ज़ zə and ब bə keep it, nouns like छ्याम do not. So it is read after द क र ल त स व ज़ ब and not after the other letters.
+// Wrong for nouns in those letters.
 // Length of the vowels is not written in most words.
-// Numbers: in the Numeralbank list only 1, 2, 3 are Kham, the rest is Nepali in a rough transcription: digits are read in Nepali.
+// Numbers: digits are read in Nepali.
 name = Kham (Western Parbate)
 alias = kham-magar khamkura parbate-kham
 script = Deva

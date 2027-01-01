@@ -1,9 +1,9 @@
 // Cotabato Manobo (Dulangan; Sultan Kudarat, Philippines), Latin spelling.
-// Sources: Cotabato Manobo grammar (Studies in Philippine Linguistics, 1988), appendix on the sounds and the spelling (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mta_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Cotabato Manobo".
 // e is ə and é ɛ (the prose, the word pairs and the numbers agree; the vowel table of the source has the two rows exchanged). p is the bilabial fricative ɸ.
-// The glottal stop at the end of a word is a grave accent, after a consonant a hyphen; before a first vowel and between two vowels it is not written and is added.
+// The glottal stop at the end of a word is a grave accent, after a consonant a hyphen; before a first vowel and between two vowels it is not written and is
+// added.
 // Stress is on the syllable before the last, on the last one when the one before has ə.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Cotabato Manobo
 alias = dulangan-manobo menubu manobo-dulangan mta-ph
 script = Latn

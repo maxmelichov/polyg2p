@@ -1,12 +1,7 @@
 // Lamnso' (Nso, Cameroon), orthography by the General Alphabet of Cameroon Languages.
-// Sources: Wikipedia "Nso language" (alphabet, digraphs and trigraphs, consonants with the affricated bv dz kf gv ghv, long vowels, tone
-// marks); W. Banyee, "Spelling and pronunciation in Lamnso'" (blog "The Nso Heritage", 2015: values of letters, diphthongs, tones).
-// A written tone mark is read (˥ high, ˩ low, ˩˥ caron low to high: "Nso'" in Hartell (ed.), "Alphabets of Africa", UNESCO 1993; ˥˩ circumflex); a syllable without a mark is mid and gets no sign. The apostrophe is ʔ. ng is read for ŋg, and at
-// the end of a word for ŋ. e and o are ɛ ɔ, as in Hartell and in Grebe's
-// transcriptions of the numbers (Wikipedia: ɛ ɔ, also heard e o).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lamnso'" (K. Grebe), in the letters of the orthography, 10,
-// 30, 50 as Banyee writes them. Parts above 100 follow each other without a link: the list has no such number.
-// 0 is read in English; this is our choice, no source for the language says so.
+// A written tone mark is read (˥ high, ˩ low, ˩˥ caron low to high; ˥˩ circumflex); a syllable without a mark is mid and gets no sign. The apostrophe is ʔ. ng is
+// read for ŋg, and at the end of a word for ŋ. e and o are ɛ ɔ. Parts above 100 follow each other without a link: the list has no such number.
+// 0 is read in English; this is our choice.
 name = Lamnso'
 alias = lns-cm nso-cm lamnso
 script = Latn

@@ -1,10 +1,8 @@
 // Nzema (Ghana, Côte d'Ivoire), Ghanaian spelling.
-// Sources: C. W. Welman, "A preliminary study of the Nzima language" (1925), chapter 1 (sounds with their letters); Wikipedia "Nzema language"
-// (phones, alphabet); "Nzema Year 1" (Ghana, senior high school learner material) for the letters in use today.
-// ky t͡ʃ, gy d͡ʒ, hy ʃ, tw t͡ʃʷ, dw d͡ʒʷ, ny ɲ, nl a nasalised l. e also stands for ɪ and o for ʊ, and vowels are nasal in many words: the spelling does
-// not show it and nothing is guessed. Tone is not in the spelling; a written mark is read.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nzema" (variety of Côte d'Ivoire for the tens), in the spelling; nwiɔ, nsa and bulu as in the texts.
-// 0 and 20: the number list 0 to 20 in "Nzema basic phrases" (yen.com.gh). abulanla 40: title of the Nzema edition of the Forty Hadith (islamic-invitation.com); 50 has the same nasal l (nl) in Chan.
+// ky t͡ʃ, gy d͡ʒ, hy ʃ, tw t͡ʃʷ, dw d͡ʒʷ, ny ɲ, nl a nasalised l. e also stands for ɪ and o for ʊ, and vowels are nasal in many words: the spelling does not show
+// it and nothing is guessed. Tone is not in the spelling; a written mark is read.
+// Numbers: nwiɔ, nsa and bulu as in the texts.
+// 0 and 20: the number list 0 to 20 in "Nzema basic phrases". abulanla 40: title of the Nzema edition of the Forty Hadith.
 name = Nzema
 alias = nzima appolo nzi-gh
 script = Latn

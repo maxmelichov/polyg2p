@@ -1,9 +1,10 @@
 // Xamtanga (Khamtanga; Wag Hemra, Ethiopia), the Ethiopic script (1996, reformed 2012).
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Хамтанга, "Письменность": a table of all syllable letters with their sounds for ə u i a e ɨ o: ሐ ħ, ቐ ʁ, ኸ x, ጘ ŋ, ዐ ʕ, and their labial rows.
-// b t q are β tθ qχ inside a word when they are single (English Wikipedia, "Xamtanga language"); long consonants are not in the script, so this is not shown. The sixth order is ɨ or no vowel; where it has none is our own rule: at the end of a word and between VC and CV.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Xamtanga.htm (D. Appleyard), in IPA there, spelled with these letters here (q of three as ቛ): 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
+// Letters and sounds: ቐ ʁ, ጘ ŋ.
+// b t q are β tθ qχ inside a word when they are single; long consonants are not in the script, so this is not shown. The sixth order is ɨ or no vowel; where it
+// has none is our own rule: at the end of a word and between VC and CV.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
 // No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Xamtanga
 alias = khamtanga xamir agaw-xamtanga
 script = Ethi

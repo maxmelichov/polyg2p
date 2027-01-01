@@ -1,9 +1,7 @@
 // Mekeo (Central Province, Papua New Guinea), East Mekeo, the spelling of the New Testament.
-// Sources: XPF Corpus (cohenpr-xpf.github.io), "Mekeo" (letters and rules after Chung 2009, "Orthography paper for Mekeo", and the phonology data of 1995); Wikipedia "Mekeo language" (sounds of the four dialects);
-// A. A. Jones, "Towards a lexicogrammar of Mekeo" (doctoral thesis, Australian National University, 1992: stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mekeo" (Je-Soon Chung).
 // g is ŋ. t before i is t͡s. A double vowel is long. An apostrophe is ʔ, often weak or left out.
 // Stress: last syllable but one.
-// 0 and the numbers above 9,999 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 9,999 are read in Tok Pisin; this is our choice.
 name = Mekeo
 alias = mekeo
 script = Latn

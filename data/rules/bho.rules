@@ -1,10 +1,6 @@
-// Bhojpuri, the standard of Bhojpur, Saran and Ballia, Devanagari.
-// Sources: en.wikipedia.org Bhojpuri_language (read 2026-12-22): sounds; it calls the stress phonemic, the file can
-// only set a regular one. The loss and shortening of vowels follow Hindi and are not from a source. Number words:
-// en.wikipedia.org Bhojpuri_numerals and Y. P. Yadava in E. Chan, "Numeral Systems of the World's Languages". The
-// word for & is from the UDHR; decimal, minus and the other symbols are the Hindi words of Unicode CLDR.
-// Not written: the dropped inherent vowels (as in Hindi: at the end, and between VC and CV), and the shortening of long
-// vowels before two consonants. श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong (गइल ɡəɪl).
+// Bhojpuri, the standard of Bhojpur, Saran and Ballia, Devanagari. The loss and shortening of vowels follow Hindi and are not from a source.
+// Not written: the dropped inherent vowels (as in Hindi: at the end, and between VC and CV), and the shortening of long vowels before two consonants. श ष are s,
+// ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong (गइल ɡəɪl).
 name = Bhojpuri
 alias = bhojpuri bho-in
 script = Deva
@@ -12,7 +8,6 @@ status = indicative
 decimal = दशमलव
 thousands = ,
 minus = ऋण
-gold = iecor_bho wikt_bho
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
@@ -307,7 +302,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

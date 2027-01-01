@@ -1,8 +1,6 @@
 // Tyap (Kataf, Nigeria), alphabet of the 1990s (ch) and of 2018 (c); the Mabatado dialect.
-// Sources: Wikipedia "Tyap language" (alphabet with letter values, consonants, vowels, numbers); Wikivoyage "Tyap phrasebook" (rounded and
-// palatalized consonants, long vowels, a̱ ə, i̱ ɨ, the acute for high tone).
-// Only the high tone is ever written; a written mark is read (˥), nothing is guessed. o may also be ɔ. No source speaks of a word stress.
-// Numbers: Wikipedia "Tyap language" (jhyiung sweang tsat nyaai tswuon after cyi and cyikwop, ma̱ng before every part). 0 is piit, "nothing".
+// Letters and sounds: a̱ ə, i̱ ɨ.
+// Only the high tone is ever written; a written mark is read (˥), nothing is guessed. o may also be ɔ. No source speaks of a word stress. 0 is piit, "nothing".
 name = Tyap
 alias = kcg-ng katab kataf
 script = Latn

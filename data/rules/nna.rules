@@ -1,8 +1,6 @@
-// Nyangumarta (Eighty Mile Beach and the Pilbara, Western Australia), the practical spelling.
-// Source: J. Sharp, "Nyangumarta: a language of the Pilbara region of Western Australia" (Pacific Linguistics 556, 2004): table 2.1 (letter = sound), table 2.3 (stops are voiceless
-// at the start of a word, voiced between vowels and after a nasal), section 2.6 (stress on the first syllable and on every second one after it, never on the last).
-// rnt is ɳʈ. Vowel length tells no words apart; the double vowels of words of one syllable are written long. The shades of the vowels are not written.
-// Numbers: 1 to 3 have words (B. Geytenbeek in E. Chan, "Numeral Systems of the World's Languages"; the grammar has the first two); the other digits are read in English.
+// Nyangumarta (Eighty Mile Beach and the Pilbara, Western Australia), the practical spelling. Vowel length tells no words apart; the double vowels of words of
+// one syllable are written long. The shades of the vowels are not written.
+// Numbers: 1 to 3 have words (the grammar has the first two); the other digits are read in English.
 name = Nyangumarta
 alias = nyangumata njangumarda
 script = Latn

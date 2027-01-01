@@ -2,7 +2,7 @@
 //! `data/signs/CODE.tsv` before anything else reads the text: `≥ 18` größer gleich 18, `el 23/09` el 23 de septiembre, `1:50.000`
 //! eins zu 50.000, `plan.docx` plan Punkt D O C X.
 //!
-//! The tables hold the words with their sources, this file the rules, which are the same for every language. A key that is missing
+//! The tables hold the words, this file the rules, which are the same for every language. A key that is missing
 //! or `unknown` leaves the text as it is, and `-` says that the language does not say the sign. What a language reads by a pass of
 //! its own (codes.rs, marks.rs, days.rs, norm.rs, en_text.rs) stays with that pass.
 //!
@@ -1189,8 +1189,7 @@ impl<'a> Pass<'a> {
         Some((if self.lang == Lang::Am { format!("{x} እስከ {}", y.strip_prefix('ከ').unwrap_or(&y)) } else { self.two(&self.key("range")?, &x, &y, "") }, end))
     }
 
-    /// The part of the day of an hour, before the time in Amharic and after it in Swahili (Unicode CLDR, dayPeriods; am.wikipedia ከጠዋቱ 3፡00,
-    /// ከቀኑ 9፡00, ከሌሊቱ 10፡00).
+    /// The part of the day of an hour, before the time in Amharic and after it in Swahili.
     fn part(&self, h: u32) -> &'static str {
         match (self.lang, h) {
             (Lang::Sw, 4..=6) => "alfajiri",
@@ -2395,7 +2394,7 @@ impl<'a> Pass<'a> {
             if s.last().is_some_and(|c| letter(*c)) && s[0] != first {
                 continue;
             }
-            // A. C. Francisco, Washington D. C.: initials; 300 A.C. is the era
+            // initials; 300 A.C. is the era
             if s[0] != first && s[1..].iter().all(|c| !c.is_lowercase()) && s.iter().filter(|c| c.is_alphabetic()).count() == 2 && !(self.c.trim(i) > 0 && self.c.digit(self.c.trim(i) - 1)) {
                 continue;
             }
@@ -2647,8 +2646,6 @@ fn with(n: &str, w: String) -> String {
 /// What makes `2x` and `x2` a term of an equation.
 const ALGEBRA: [char; 14] = ['=', '+', '-', '−', '*', '/', '^', '²', '³', '·', '×', '÷', '<', '>'];
 
-/// The word after a number of times: one, few, many, a fraction. en.wiktionary.org, time (an instance or occurrence; how much increased);
-/// id and ms: the CLDR name of the sign.
 const FACTOR: &[(&str, &str)] = &[
     ("en", "time|times"), ("fr", "fois"), ("es", "vez|veces"), ("it", "volta|volte"), ("pt", "vez|vezes"), ("ca", "vegada|vegades"), ("gl", "vez|veces"), ("ro", "oară|ori"), ("de", "Mal"), ("nl", "keer"), ("af", "keer"),
     ("pl", "raz|razy|razy|raza"), ("ru", "раз|раза|раз|раза"), ("uk", "раз|рази|разів|раза"), ("be", "раз|разы|разоў|раза"), ("cs", "krát"), ("sk", "krát"), ("sl", "krat"), ("hr", "put|puta|puta"), ("sr", "put|puta|puta"),

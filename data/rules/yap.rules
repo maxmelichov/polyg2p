@@ -1,9 +1,7 @@
-// Yapese (Thiin nu Waqaab), the orthography of the 1970s with q and double vowels, and the older one with an apostrophe.
-// Source: Wikipedia "Yapese language" (after J. T. Jensen 1977 and K. Ballantyne 2005: letters, sounds). q and ' alone are ʔ, ' after a consonant
+// Yapese (Thiin nu Waqaab), the orthography of the 1970s with q and double vowels, and the older one with an apostrophe. q and ' alone are ʔ, ' after a consonant
 // makes it an ejective (pʼ tʼ kʼ fʼ θʼ) or glottalized (mˀ nˀ ŋˀ lˀ jˀ wˀ); double vowels, ae, ea, oe are long; b d g are β ð ɣ, stops after a nasal.
 // Older texts (without q) do not write the length and double a last vowel for ʔ; they are read by the new rules.
-// No description of word stress was found, so none is written. Number words: E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Yapese", spelled by the rules above with the forms of the Austronesian Basic Vocabulary Database.
+// No description of word stress was found, so none is written.
 name = Yapese
 alias = waqab yap-fm
 script = Latn
@@ -80,7 +78,7 @@ z > ʂ
 ‐ > 0
 
 [post]
-// a word written with a vowel first starts with a glottal stop, and one stands between two vowels (French and Japanese Wikipedia)
+// a word written with a vowel first starts with a glottal stop, and one stands between two vowels
 0 > ʔ / #_{V} | {V}_{V}
 
 [stress]

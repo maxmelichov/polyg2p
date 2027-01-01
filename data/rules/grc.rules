@@ -1,20 +1,15 @@
 // Ancient Greek, Attic of the 5th century BC (polytonic spelling).
-// Sounds: https://en.wikipedia.org/wiki/Ancient_Greek_phonology and the "5th BCE Attic" line that Wiktionary writes
-// ( https://en.wiktionary.org/wiki/Module:grc-pronunciation ): θ φ χ are aspirated stops, ζ is zd, η ω are ɛː ɔː, ει ου are eː uː,
-// υ is y, the diphthongs αι οι αυ ευ ᾳ ῃ ῳ keep their glide, and the accent is a pitch: acute on a short vowel á,
-// rising on a long one ǎː, circumflex âː. The accented vowel also gets the stress mark ˈ; a grave accent is the
-// lowered acute: ˈ without a pitch mark, and nothing on a word of one syllable (καὶ, τὸν).
-// What the spelling does not show is the length of α ι υ. A macron is read when written, a breve is not needed (it does not
-// stop the endings below); without a macron the
-// vowel is long under a circumflex or with an iota subscript, in the last syllable after an acute on a long penult
-// (χώρα, the accent rule excludes a short one there), and in the frequent endings listed below. Elsewhere it is short.
-// Numbers: https://en.wiktionary.org/wiki/Appendix:Ancient_Greek_numerals (Attic forms, neuter), μῡριάδες from https://en.wiktionary.org/wiki/μυριάς .
+// Sounds: θ φ χ are aspirated stops, ζ is zd, η ω are ɛː ɔː, ει ου are eː uː, υ is y, the diphthongs αι οι αυ ευ ᾳ ῃ ῳ keep their glide, and the accent is a
+// pitch: acute on a short vowel á, rising on a long one ǎː, circumflex âː. The accented vowel also gets the stress mark ˈ; a grave accent is the lowered acute: ˈ
+// without a pitch mark, and nothing on a word of one syllable (καὶ, τὸν).
+// What the spelling does not show is the length of α ι υ. A macron is read when written, a breve is not needed (it does not stop the endings below); without a
+// macron the vowel is long under a circumflex or with an iota subscript, in the last syllable after an acute on a long penult (χώρα, the accent rule excludes a
+// short one there), and in the frequent endings listed below. Elsewhere it is short.
 name = Ancient Greek (Attic)
 alias = grc-att grc-x-attic
 script = Grek
 thousands = ,
 numbers = el
-gold = grc_grek_broad
 
 [classes]
 NU = α β γ δ ε ϛ ζ η θ Α Β Γ Δ Ε Ϛ Ζ Η Θ
@@ -68,7 +63,7 @@ STOPV = b d ɡ
 M = p t k pʰ tʰ kʰ
 
 [text]
-// numbers written with letters: κεʹ 25, ρνγʹ 153, ͵αωκγʹ 1823 (el.wikipedia.org Ελληνικό σύστημα αρίθμησης); the mark ʹ after them is needed
+// numbers written with letters: κεʹ 25, ρνγʹ 153, ͵αωκγʹ 1823; the mark ʹ after them is needed
 ʹ > ʹ
 ͵{NU} > {N1} / _{NH}
 ͵{NU} > {N1}0 / _{NT}
@@ -137,7 +132,7 @@ M = p t k pʰ tʰ kʰ
 4 > 0
 // a grave on a word of one syllable is no accent
 3 > 0 / #{K}*{VV}_5?{K}*#
-// Length of α ι υ (6 = long), found on the development words of the gold and general knowledge; no dictionary was opened.
+// Length of α ι υ (6 = long); no dictionary was opened.
 // Endings, by the place of the accent:
 α > α6 / [ιρ]1_ν?# | 1{K}*ρ_ν?# | [ιε]1_σ# | 1{K}*[ρσλμξψ]_σ# | ι1τ_σ# | τα1τ_σ# | [αιεη]1ν_σ#
 α > α6 / [ιρ]_1ν?# | {K}_1σ#

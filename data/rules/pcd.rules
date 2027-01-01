@@ -1,8 +1,6 @@
-// Picard in the Feller-Carton spelling (F. Carton, 1963), the one in common use since; Picard has no official norm.
-// Sources: French Wikipedia "Système Feller", section "Adaptation Feller-Carton" (tables of letters with IPA, silent finals, s between
-// vowels), and "Picard" (nn nm mm after a vowel mark a nasal vowel); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Picard" (J.-M. Eloy), for the numbers, written here so that the letters give his transcription.
-// Final c d g p r s t x z are silent, so are st gt ps gts (est, vingt, temps, doigts), -er -ez are e; a final e only makes the consonant before it heard. an am ã, in im ɛ̃, on om ɔ̃, én ém un œ̃.
+// Picard in the Feller-Carton spelling, the one in common use since; Picard has no official norm.
+// Final c d g p r s t x z are silent, so are st gt ps gts (est, vingt, temps, doigts), -er -ez are e; a final e only makes the consonant before it heard. an am
+// ã, in im ɛ̃, on om ɔ̃, én ém un œ̃.
 // eu is ø at the end of a word and œ elsewhere (the table gives both), o is ɔ (also o in the table), r is ʁ. The spellings oé oai are wɛ.
 // Stress on the last syllable, as in French; no description of it was found.
 name = Picard

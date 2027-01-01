@@ -1,13 +1,10 @@
 // Tzotzil (Tsotsil, Chiapas): the spelling of the INALI norm (ts, k, j) and the older one of Bible and dictionary texts (tz, c, qu).
-// Sources: Wikipedia "Tzotzil language" (letters, sounds, processes, stress); Spanish Wikipedia "Idioma tzotzil"; INALI, "Norma de escritura de la
-// lengua Tsotsil" (alphabet, stress on the last syllable, hyphen for the glottal stop, % and "and").
 // b is implosive, [ʔm] before a consonant and voiceless [ʔm̥] at the end of a word. Final stops are aspirated. Two equal fricatives or n are one.
 // j is [h] as in the English page (the Spanish page has [x]). Every word that begins with a vowel letter begins with [ʔ]; the norm does not write it.
 // An acute accent marks irregular stress. The lengthening before ejectives is left out.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "San Andrés Larráinzar Tzotzil", with voʼ for 5 as in the norm:
-// 21 to 39 count towards the next twenty (jun xchaʼvinik 21; the norm has jun svoʼvinik 81). The twenties to 400: "Smelolal me' k'op tsotsil xchibal joyetelal" (INALI and
-// SEP Chiapas 2013; in Tsotsil), pages 53 and 58 (https://site.inali.gob.mx/pdf/gramatica_tsotsil.pdf; it writes joʼ for 5). The numbers between them above 120 are formed by the same rule, so
-// 381 to 399 towards jbokʼ, 400. Other numbers above 400 are read in Spanish (our choice). Zero is the Spanish cero.
+// Numbers: 21 to 39 count towards the next twenty (jun xchaʼvinik 21; the norm has jun svoʼvinik 81). The twenties to 400: "Smelolal me' k'op tsotsil xchibal
+// joyetelal" (in Tsotsil), pages 53 and 58 (it writes joʼ for 5). The numbers between them above 120 are formed by the same rule, so 381 to 399 towards jbokʼ,
+// 400. Other numbers above 400 are read in Spanish (our choice). Zero is the Spanish cero.
 name = Tzotzil
 alias = tsotsil tzc tze tzu tzs tzo-mx
 script = Latn

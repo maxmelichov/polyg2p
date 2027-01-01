@@ -1,12 +1,9 @@
 // N'Ko (Kangbe, the written standard of the Manding languages) in the N'Ko script.
-// Sources: The Unicode Standard 16.0, section 19.4 (letters, vowel omission, marks, foreign letters, digits); Wikipedia "N'Ko script" (IPA);
-// r12a.github.io, N'Ko orthography notes.
-// Two syllables in a row with the same vowel write it once, after the second consonant (ߛߓߊ = saba); the vowel is put back here, without
-// a tone mark. ߑ says that there is no vowel. ߠ ߧ are l and y changed by a nasal before them: n, ɲ.
-// Tone marks are read as tone letters (˥ high, ˩ low, ˩˥ rising, ˥˩ falling); the long ones also mean length. A vowel without a mark gets no
-// tone letter: Wikipedia calls it short and falling, the Unicode table does not list it. ߐ߮ and the like are read as written, not as in a dialect.
-// Number words: Wikipedia in N'Ko (nqo.wikipedia.org, its articles write 1 to 10, 20, 24, 100, 60,000 in words); zero and the tens from the
-// N'Ko Institute's page of numerals (fakoli.net).
+// Two syllables in a row with the same vowel write it once, after the second consonant (ߛߓߊ = saba); the vowel is put back here, without a tone mark. ߑ says that
+// there is no vowel. ߠ ߧ are l and y changed by a nasal before them: n, ɲ.
+// Tone marks are read as tone letters (˥ high, ˩ low, ˩˥ rising, ˥˩ falling); the long ones also mean length. ߐ߮ and the like are read as written, not as in a
+// dialect.
+// Number words: zero and the tens from the N'Ko Institute's page of numerals.
 name = N'Ko
 alias = nkoo kangbe
 script = Nkoo

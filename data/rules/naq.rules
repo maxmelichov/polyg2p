@@ -1,13 +1,10 @@
 // Khoekhoe (Khoekhoegowab, Nama, Damara; Namibia, South Africa), in the standard spelling of the Khoekhoegowab dictionary.
-// Sources: Wikipedia "Khoekhoe language" (letters in the consonant and click tables, vowels, phonotactics, stress, spelling);
-// German Wikipedia "Khoekhoegowab"; numbers: numeralbank/channumerals "Nama" (R. Hagman; CC BY 4.0), written in the standard spelling;
-// six is ǃnani after English Wiktionary (Khoekhoe cardinal numbers), the list has ǃnaná.
 // Clicks: ǃg plain ǃ, ǃkh ǃʰ, ǃn ŋǃ, ǃh voiceless nasal with aspiration ŋ̥ǃʰ, bare ǃ glottalised ŋ̥ǃˀ; the same for ǀ ǁ ǂ.
 // b d g and p t k are the same sounds: the letters show the lower and the higher tone melodies. p and t are β ɾ between vowels.
 // Tone: only the melody class is spelled, the source does not give a tone for each word class: no tones are written.
 // â î û are nasal and long; ā ē ī ō ū long. a is ə before i and u. A word cannot begin with a vowel: ʔ. The hyphen before a vowel is ʔ.
-// Stress: the first syllable has the most (Wikipedia). ! | || and # typed before a letter for ǃ ǀ ǁ ǂ are read as clicks.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Stress: the first syllable has the most. ! | || and # typed before a letter for ǃ ǀ ǁ ǂ are read as clicks.
+// 0 is read in English; this is our choice.
 name = Khoekhoe
 alias = nama damara khoekhoegowab naq-na naq-za
 script = Latn

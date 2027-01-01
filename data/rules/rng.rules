@@ -1,8 +1,7 @@
 // Ronga (Xirhonga, Mozambique), orthography of 1989/2008; ṅ ŝ ẑ of the older mission spelling are read too.
-// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.17 (letters, digraphs,
-// examples); Wikipedia "Ronga language" (consonants, letter values).
 // rh is the voiced retroflex affricate, as dr; trh its voiceless aspirated partner. Aspiration is written with h.
-// Not in the spelling: tone (the norm marks it only on pairs of words, à low and á high: rhangà, rhàngà; a written mark is read). The penult is lengthened; it gets the stress mark.
+// Not in the spelling: tone (the norm marks it only on pairs of words, à low and á high: rhangà, rhàngà; a written mark is read). The penult is lengthened; it
+// gets the stress mark.
 // Numbers: no Ronga list was found; digits are read in Portuguese, the language of the schools of Mozambique: our choice.
 name = Ronga
 alias = rng-mz xirhonga xironga

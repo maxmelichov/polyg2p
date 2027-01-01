@@ -1,10 +1,9 @@
 // Koyraboro Senni Songhay (Gao, Mali), the Latin alphabet of the DNAFLA.
-// Source: https://en.wikipedia.org/wiki/Koyraboro_Senni (alphabet with IPA, consonants, long vowels).
-// Notation: a vowel written twice is long; a tilde (used in texts) is nasal; double consonants are long; š ž are written where s z are palatalised, so s and z stay s z before e i. n before k g and y is
-// n as written (ŋ and ɲ have their letters; ny is n and the ending -yan: danyan). No tone and no stress in the source.
-// Numbers: M. and T. Liebrecht (SIL) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gao Songhai", to 2000. The list has nothing between
-// hundreds and the rest: nda "and", the usual linking word of texts, is put there as in the close relative Zarma. zember zember for a million.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Notation: a vowel written twice is long; a tilde (used in texts) is nasal; double consonants are long; š ž are written where s z are palatalised, so s and z
+// stay s z before e i. n before k g and y is n as written (ŋ and ɲ have their letters; ny is n and the ending -yan: danyan). No tone and no stress in the source.
+// The list has nothing between hundreds and the rest: nda "and", the usual linking word of texts, is put there as in the close relative Zarma. zember zember for
+// a million.
+// 0 is read in French; this is our choice.
 name = Koyraboro Senni
 alias = koroboro-senni gao-senni
 script = Latn

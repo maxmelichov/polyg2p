@@ -1,19 +1,16 @@
 // Jèrriais, the Norman of Jersey, in the standard spelling of the Office du Jèrriais.
-// Sources: Wikipedia "Jèrriais" (tables of consonants and vowels, th, length, C'C); French Wikipedia "Jersiais" (li ly, ou as w); Office du
-// Jèrriais, "Numbers 1 to 10" (iun, chîn, quat', dgiêx, vîngt-tch'ieune); the number list of the English Wiktionary (11 to 90, 100, 1000).
-// th is ð, θ beside a voiceless consonant; tch t͡ʃ, dg d͡ʒ; ch ʃ; l before i or y and a vowel is silent (pliat pjat), but not in l'y; ngn gn ɲ;
-// the circumflex is a long vowel; ou before a vowel is w; C'C is a long consonant (pâl'la). r, d, p, s, t, x, z at the end are silent.
+// th is ð, θ beside a voiceless consonant; tch t͡ʃ, dg d͡ʒ; ch ʃ; l before i or y and a vowel is silent (pliat pjat), but not in l'y; ngn gn ɲ; the circumflex is
+// a long vowel; ou before a vowel is w; C'C is a long consonant (pâl'la). r, d, p, s, t, x, z at the end are silent.
 // en is ɑ̃ here: the vowel table of the page (marked as unsourced there) gives ɛ̃, the word list ɑ̃. ein and ien are ɛ̃.
 // h is written both sounded and silent; silent here in histouaithe, heuthe, houme and before ui, sounded elsewhere.
-// Les Pages Jèrriaises, "La prononciâtion du Jèrriais" (in Jèrriais): l'y is l after a vowel (la Fanmil'ye) and y after a consonant (rîsibl'ye,
-// l'oncl'ye); final on is a slightly nasal ou (maîson, ouongnon); x is z in souaixante, x in Extchûthez-mé; î long, în long and nasal.
-// Office du Jèrriais, "Numbers in Jèrriais": the counting forms (ieune, sé, hui, neu), siêx and dgiêx before another number word, dgiêx-sept
-// with z and the stress on dgiêx.
+// Les Pages Jèrriaises, "La prononciâtion du Jèrriais" (in Jèrriais): l'y is l after a vowel (la Fanmil'ye) and y after a consonant (rîsibl'ye, l'oncl'ye); final
+// on is a slightly nasal ou (maîson, ouongnon); x is z in souaixante, x in Extchûthez-mé; î long, în long and nasal.
+// Office du Jèrriais, "Numbers in Jèrriais": the counting forms (ieune, sé, hui, neu), siêx and dgiêx before another number word, dgiêx-sept with z and the
+// stress on dgiêx.
 // Stress on the last syllable, as in French; no description of it was found.
 name = Jèrriais
 alias = nrf-je jerriais
 script = Latn
-gold = nrf_latn_broad
 status = indicative
 thousands = ,
 

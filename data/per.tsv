@@ -1,6 +1,5 @@
-# What is said for the slash between an amount and the unit it is counted by (src/per.rs): language, symbols after the slash, words, words after money
-# where they are others; `{}` is the amount where it is not said first, `#` a number and its unit (300 kcal/100 g).
-# Written by tools/cldr_per.py from the Unicode CLDR, common/main (Unicode-3.0), and the words listed there.
+# What is said for the slash between an amount and the unit it is counted by (src/per.rs): language, symbols after the slash, words, words after money where they
+# are others; `{}` is the amount where it is not said first, `#` a number and its unit (300 kcal/100 g).
 af	t,ton	per ton
 af	persoon	per persoon
 af	stuk	per stuk

@@ -1,8 +1,7 @@
 // Lala or Nara (Central Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Lala language (Papua New Guinea)" (five vowels, consonants p t k ʔ b d g v s m n l and h in two words, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Lala" (N. Kim: ʔ for the apostrophe).
 // The apostrophe is a glottal stop. Stress: on the last syllable but one; it moves when a syllable is added.
 // Numbers: 6 is twice three, 8 twice four, 7 and 9 add one; the Bible has koinavui 30, kalakoinavui 60, sinavu ka 100.
-// The numbers without words here are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers without words here are read in Tok Pisin; this is our choice.
 name = Lala
 alias = lala nara pokau
 script = Latn

@@ -1,11 +1,8 @@
 // Sakizaya (Sakizaya language of Hualien, Taiwan), the official spelling of 2005.
-// Sources: Wikipedia "Sakizaya language" (sounds and variants); the number words from running text of the Sakizaya Wikipedia (tusa a
-// bataan idaw ku tulu 23, cacay a malebut waluay a lasubu 1800, mang 10,000).
 // ʼ is the epiglottal stop ʡ, ^ the glottal stop, e ə, c t͡s; c s z are t͡ɕ ɕ ʑ before i. Stress on the last syllable.
 name = Sakizaya
 alias = szy-tw
 script = Latn
-gold = wikt_szy
 apostrophe = ʼ always
 decimal = tin
 thousands = ,

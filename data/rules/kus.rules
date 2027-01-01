@@ -1,10 +1,7 @@
 // Kusaal (Ghana, Burkina Faso), Agolle dialect, spelling in use since 2013 (and the older one).
-// Sources: D. Eddyshaw, "Kusaal Grammar: Agolle Dialect" (doi 10.5281/zenodo.1136235), sections 2.1 to 2.4 (values, diphthongs, how the standard
-// spelling differs) and 9.5.1 (numbers); Wikipedia "Kusaal language" (nasal n before a vowel sign ', final nn).
 // An n before ' or before s makes the vowel nasal; nw and ny are nasalised w̃ and j̃. ' is a glottalised vowel, written ʔ.
-// The million as in articles of the Kusaal Wikipedia (miliyɔn yinne, tusa kɔbiga nɛ pisi nɛ awai ...: thousands follow without nɛ).
 // Tone is not in the spelling; a written mark is read, nothing is guessed.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Kusaal
 alias = kusasi kusaasi kus-gh
 script = Latn
@@ -20,7 +17,7 @@ T = 1 2 3 4 5
 C = b c d f g h j k l m n ŋ p q r s t v x z
 
 [pre]
-// the tilde of the spelling of Burkina Faso (French Wikipedia "Kusaal") is written like the nasal n of the Ghanaian one
+// the tilde of the spelling of Burkina Faso is written like the nasal n of the Ghanaian one
 ã > a9
 ẽ > e9
 ĩ > i9

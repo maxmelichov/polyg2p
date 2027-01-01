@@ -1,11 +1,8 @@
-// Maasai (Maa, Kenya and Tanzania): common spelling (Bible, press, UDHR) and the linguistic one with ɛ ɔ ɨ ʉ ŋ and tone marks.
-// Sources: Wikipedia "Maasai language" (sounds, letters, tone marks, after D. Payne); R. Vossen, "The Eastern Nilotes" (1982, Rosetta Project copy),
-// Maasai phonology; A. C. Hollis, "The Masai" (1905): ng in two values, numbers.
-// b d j g are implosive, r a tap, rr a trill; sh is t͡ʃ after a consonant. The strong glides are written wu yi (Wikipedia) or ww yy. ng' (ŋ) is ŋ, ng is ŋɠ (Hollis: as in finger).
-// Marks: acute high ˥, grave low ˩, circumflex falling ˥˩; an unmarked vowel has mid tone and gets no sign. Common spelling writes no tone and does not
-// tell ɛ ɔ ɪ ʊ from e o i u: read e o i u. No stress mark (Hollis: all syllables alike).
-// Numbers: the UDHR article numbers in Maasai (tomon obo, tikitam oare) and Hollis; tens above 50, iip 100 and the thousands from Chan's "Numeral Systems
-// of the World's Languages" (Numeralbank copy), "Maasai". Zero is the Swahili sifuri.
+// Maasai (Maa, Kenya and Tanzania): common spelling (Bible, press) and the linguistic one with ɛ ɔ ɨ ʉ ŋ and tone marks.
+// b d j g are implosive, r a tap, rr a trill; sh is t͡ʃ after a consonant. The strong glides are written wu yi or ww yy. ng' (ŋ) is ŋ, ng is ŋɠ (as in finger).
+// Marks: acute high ˥, grave low ˩, circumflex falling ˥˩; an unmarked vowel has mid tone and gets no sign. Common spelling writes no tone and does not tell ɛ ɔ
+// ɪ ʊ from e o i u: read e o i u. No stress mark (all syllables alike).
+// Numbers: tens above 50, iip 100 and the thousands. Zero is the Swahili sifuri.
 name = Maasai
 alias = masai mas-ke mas-tz
 script = Latn

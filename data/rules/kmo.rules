@@ -1,10 +1,9 @@
 // Kwoma (Washkuk hills, East Sepik Province, Papua New Guinea), the spelling of Kooyers, used in the dictionary and the New Testament.
-// Sources: R. Bowden, "A dictionary of Kwoma" (Pacific Linguistics C-134, 1997, "Orthography and pronunciation": every letter with its sound); O. Kooyers, "Washkuk grammar sketch" (1974, table of sounds, pages of the
-// Rosetta Project, archive.org); XPF Corpus (cohenpr-xpf.github.io), "Kwoma"; Wikipedia "Kwoma language" (stress).
-// b d g j are always prenasalised, p is ɸ, v β, ch t͡ʃ, sh ʃ, ny ɲ, r ɾ. ee is ɛ, ii ɨ, iy i, uw u, ay ey ow diphthongs; before a vowel y and w begin the next syllable.
+// b d g j are always prenasalised, p is ɸ, v β, ch t͡ʃ, sh ʃ, ny ɲ, r ɾ. ee is ɛ, ii ɨ, iy i, uw u, ay ey ow diphthongs; before a vowel y and w begin the next
+// syllable.
 // Stress: first syllable.
 // Numbers to twenty go by hands and feet; higher ones are Tok Pisin.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Kwoma
 alias = kwoma washkuk
 script = Latn

@@ -82,10 +82,8 @@ fn with_accent(v: char) -> &'static str {
     match v { 'a' => "á", 'e' => "é", 'i' => "í", 'o' => "ó", _ => "ú" }
 }
 
-/// Spellings that no Spanish word has, written again in Spanish letters. es.wikipedia "Ortografía del español": SH is ʃ (flash), NG of English
-/// loans ŋ, LL in hall is l, PH f and TH t; only c, l, n and r are written double in Spanish. es.wikipedia "Fonología del español": a syllable begins with
-/// one consonant, or with a stop or f and a liquid, so s + consonant takes an e (escáner). es.wikipedia "Porsche", "Kitsch": German sch is ʃ, tsch ʧ. A word in -ing is English: h is j, j is y, ee and ea are i, oo is
-/// u, and the stress stays before the ending, as in the adapted forms (mitin, párquin).
+/// SH is ʃ (flash), NG of English loans ŋ, LL in hall is l, PH f and TH t. A word in -ing is English: h is j, j is y, ee and ea are i, oo is u, and the stress
+/// stays before the ending, as in the adapted forms (mitin, párquin).
 fn unadapted(w: &str) -> Option<String> {
     let c: Vec<char> = crate::chars::vec(&w);
     let n = c.len();
@@ -238,8 +236,7 @@ fn respelled(r: &str) -> String {
 
 /// A word that is read as it is written, in small letters.
 fn plain(lw: &str) -> String {
-    // x read as /x/ in names that kept the old spelling, and in the words made from them (México, mexiquense, oaxaqueño, Xalapa, Ximénez;
-    // es.wikipedia "X")
+    // x read as /x/ in names that kept the old spelling, and in the words made from them (México, mexiquense, oaxaqueño, Xalapa, Ximénez)
     for (pre, rep) in [
         ("méxic", "méjic"), ("mexic", "mejic"), ("mexiq", "mejiq"), ("oaxac", "oajac"), ("oaxaq", "oajaq"), ("texa", "teja"), ("xavier", "javier"),
         ("xalap", "jalap"), ("ximen", "jimen"), ("ximén", "jimén"), ("mexía", "mejía"), ("quixot", "quijot"),
@@ -401,7 +398,7 @@ fn word_inner(lw: &str, stress: Stress) -> String {
                     segs.push(s("r"));
                     i += 1;
                 } else if i == 0 || matches!(pv, 'n' | 'l' | 's') || i == 3 && c[..3] == ['s', 'u', 'b'] && nx != 'e' || i == 3 && c[..3] == ['s', 'u', 'b'] && matches!(at(i as isize + 2), 'd' | 'g') {
-                    // also after the prefix sub-: subrayar, subregional (not subrepticio); rests on development words
+                    // also after the prefix sub-: subrayar, subregional (not subrepticio)
                     segs.push(s("r"));
                 } else {
                     segs.push(s("ɾ"));

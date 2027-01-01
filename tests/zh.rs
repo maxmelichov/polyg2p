@@ -1,5 +1,4 @@
-//! Mandarin (`zh`, `zh-tw`): readings, tone sandhi, written text and the notation of docs/results/zh.md, with the
-//! lexicon the wheel ships. Every expected line is written by hand from the rules of standard Putonghua.
+//! Every expected line is written by hand from the rules of standard Putonghua.
 use polyg2p::{G2p, Lang};
 use std::path::{Path, PathBuf};
 
@@ -168,7 +167,7 @@ fn odd_input() {
     }
 }
 
-/// 觉 after 睡 in the same clause is jiao4; words of packs/zh-words.tsv.
+/// 觉 after 睡 in the same clause is jiao4.
 #[test]
 fn sleep_and_words() {
     check(&[

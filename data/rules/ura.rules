@@ -1,12 +1,8 @@
 // Urarina (Kachá, Shimaco; Loreto, Peru) in the official alphabet: a b ch d e f i j k l m n r s sh t u ü.
-// Sources: G. Silva Villegas, "Estrategias de nominación y estructura de los nombres de plantas en la lengua urarina" (Forma y Función, letter
-// values in note 2, after Elías-Ulloa and Muñoz 2016); J. Elias-Ulloa and R. Muñoz Aramburú, "Upper-Chambira Urarina" (JIPA 51, 2021: allophones);
-// Wikipedia "Urarina language" (sounds, after Olawsky 2006).
-// j is h, ü ɨ, f fʷ, r ɽ (a voiced stop or approximant in the north). ch is d͡ʒ, and t͡ʃ after i. Double vowels are long. A vowel after a nasal
-// consonant is nasal, and so are the vowels next to it. The older spelling with c, qu, h is read as well; its o has no value in the sources
-// and is read as in Spanish. High pitch is lexical (last or last but one syllable) and not written: no accent is given.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Urarina" (K. Olawsky), native to 5, Quechua words above.
-// 0 is read in Spanish; this is our choice, no source for the language says so.
+// j is h, ü ɨ, f fʷ, r ɽ (a voiced stop or approximant in the north). ch is d͡ʒ, and t͡ʃ after i. Double vowels are long. A vowel after a nasal consonant is
+// nasal, and so are the vowels next to it. The older spelling with c, qu, h is read as well; its o has no value in the sources and is read as in Spanish. High
+// pitch is lexical (last or last but one syllable) and not written: no accent is given.
+// 0 is read in Spanish; this is our choice.
 name = Urarina
 alias = shimaco itucale kacha
 script = Latn

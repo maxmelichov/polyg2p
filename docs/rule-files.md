@@ -12,10 +12,7 @@ export POLYG2P_RULES=$PWD/data/rules          # files are read at run time: edit
 g2p rules-check eu                            # errors with line numbers, notes on numbers
 g2p rules-trace eu etxea ibaina               # every step of a word
 echo "Kaixo, 25 etxe." | g2p eu
-uv run tools/eval_rules.py eu --pairs 25 --show 40 --espeak eu
 ```
-
-`eval_rules.py` splits the gold by hash and shows the dev part only; `--split test` gives the one final number.
 
 ## Sections
 
@@ -23,9 +20,8 @@ uv run tools/eval_rules.py eu --pairs 25 --show 40 --espeak eu
 `[post]` → `[stress]` → `[final]`.
 
 **Header** (`key = value` before the first section): `name`, `alias` (space separated codes: ISO 639-3 and others),
-`script` (ISO 15924; Latin words in a text of another script go to the English engine), `gold` (WikiPron files for the
-evaluation), `decimal` (word for the decimal separator), `minus`, `thousands = ,` (when 1,000 is a thousand; default
-`.`; set by `tools/number_separators.py`, see `docs/number-separators.md`), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
+`script` (ISO 15924; Latin words in a text of another script go to the English engine), `decimal` (word for the decimal separator), `minus`, `thousands = ,` (when 1,000 is a thousand; default
+`.`; see [the list](number-separators.md)), `dotless_i = yes` (I → ı, İ → i), `typed = 1:ӏ |:ӏ` (characters people
 type for a letter: replaced next to a letter when no digit is beside them, before numbers are read, but a digit not beside one capital alone: А1. к1э is кӏэ, `21-рэ`
 keeps its number), `apostrophe = ʻ` (every kind of apostrophe or quote mark next to a letter, `' ’ ʼ ꞌ ʻ ‘`, is this letter, except the marks around a
 quotation: `‘` with a `’` at the end of a later word or after a full stop, two equal marks when all of them pair up. `ʼ always`: also in such a
@@ -96,8 +92,7 @@ suffix takes the place of the final glottal stop).
 characters, `marks = āēīōūʻ`. The whole text given to one call decides: where one of them stands anywhere, in small letters or
 capitals, the author writes them, and a word without them is meant so; in a text without any of them the words of the section are
 read as marked. A single word is a text too: alone, it is unmarked. Groups with a space between them, `āēīōū ʻ`, count each for itself: a text with ʻ and
-without macrons gets the macrons only (Tongan and Hawaiian are often typed so). `tools/polynesian_marks.py` writes the section for Fijian and the
-Polynesian languages. The line is a plain word, not a pattern, and other rules see the marked word.
+without macrons gets the macrons only (Tongan and Hawaiian are often typed so). The line is a plain word, not a pattern, and other rules see the marked word.
 
 **`lexicon = nb`**, **`lexicon = th`** (header): the word list of another language reads what this file does not list in `[words]` or
 `[clitics]`. `nb`: the Bokmål list and letter model read the word, except where a pattern of **`[own]`** fits it: one pattern a line, as the left side and context of a
@@ -114,7 +109,7 @@ A file with number words also reads Roman numerals from II to XXXIX (`século XV
 **`[symbols]`** `% = per cent`, also `& + @ ° = $ € £ ¥`. **`[abbrev]`** `dr = doctor` (read when a period follows).
 **`[units]`** `km = kilometre, kilometres` (read directly after a number: the form after 1, then the form after any other
 number; one form if the noun does not change; with a third form the second is for 2 to 10 and 102 to 110, the third for the rest. A set
-`%counted` in `[num]` has the number words that stand before a unit: mt `mitt metru`, but `mija` alone), also `km/h`, `°C`, `m²`; `tools/cldr_units.py` writes the section from the Unicode CLDR. Header keys: `unit_first = yes` when the unit is said
+`%counted` in `[num]` has the number words that stand before a unit: mt `mitt metru`, but `mija` alone), also `km/h`, `°C`, `m²`. Header keys: `unit_first = yes` when the unit is said
 before the number, `range` = the word between the numbers of `5–10 km`, `times` = the word for `×`.
 **`[letters]`** names of a to z in IPA (all 26) for acronyms. A capital one-letter word that is in `[words]` or
 `[clitics]` is read as the word.
@@ -145,8 +140,7 @@ left, each match seeing the changes made so far (harmony, schwa deletion).
 ## Scripts that leave vowels out
 
 Persian, Urdu and Pashto do not write short vowels. For such a language the rule file reads a *sounded spelling*, one letter for one sound,
-and `src/reader.rs` writes it: `<code>.g2p` in the data folder is a character tagger over the sentence (`tools/train_reader.py`; the
-strings of its classes are set by `tools/reader_names.py`), `<code>-read.tsv` (word, tab, sounded spelling) an optional list of words
+and `src/reader.rs` writes it: `<code>.g2p` in the data folder is a character tagger over the sentence, `<code>-read.tsv` (word, tab, sounded spelling) an optional list of words
 with one reading. Both are found by name; no Rust is needed for a new language. Number words, symbols and `[clitics]` are written in the
 sounded spelling. Marks of the author win over the model. See `data/rules/fa.rules`, `data/rules/ur.rules`, `data/rules/ps.rules` (which has
 the stress in the sounded spelling as well).

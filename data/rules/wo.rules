@@ -1,17 +1,12 @@
-// Wolof (Senegal), Latin orthography of the CLAD decrees.
-// Source: Wikipedia "Wolof language" (phonology, numerals).
-// Decree 2005-992 of Senegal on the spelling of Wolof (Journal officiel 6280, 27 May 2006, in French): art. 5, the voiced stops are written
-// voiced at the end of a word and are voiceless there (fab [fap], soj [sɔc], néeg [neːk]), a doubled one stays; art. 11, after a closed first
-// vowel (i u é ó) every e and o of the word is closed (téere [teːre]) and only the first has the accent.
-// à is the long a of closed syllables (jàmm, làkk; Wikipedia); the decree calls it a more open a without a long counterpart.
-// Numbers: 1 to 100, 1000 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
-// Numeralbank copy); fanweer 30 as in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wolof",
-// and in the FLORES-200 sentences; tus 0 from the Wiktionary number module. ak joins every part.
+// Wolof (Senegal), Latin orthography of the CLAD decrees. 5, the voiced stops are written voiced at the end of a word and are voiceless there (fab [fap], soj
+// [sɔc], néeg [neːk]), a doubled one stays; art. 11, after a closed first vowel (i u é ó) every e and o of the word is closed (téere [teːre]) and only the first
+// has the accent.
+// à is the long a of closed syllables (jàmm, làkk); the decree calls it a more open a without a long counterpart.
+// Numbers: 1 to 100, 1000 and the powers of ten. ak joins every part.
 name = Wolof
 alias = wol wo-sn
 status = indicative
 script = Latn
-gold = wikt_wo
 decimal = poñ
 minus = wàññi
 range = ba
@@ -78,8 +73,7 @@ mm > mː
 n > n
 nn > nː
 n > n / _ch
-// French spellings, common outside the official orthography: gno = ño, souf = suuf (cours-langues-audio.com, Wolof lesson 86);
-// not in jàng-na
+// French spellings, common outside the official orthography: gno = ño, souf = suuf; not in jàng-na
 gn > ɲ / ~n_
 ou > u
 n > ɲ / _[cj]

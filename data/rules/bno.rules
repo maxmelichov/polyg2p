@@ -1,8 +1,8 @@
 // Bantoanon (Asi; Romblon, Philippines), Latin spelling.
-// Sources: Bantoanon phonology, Studies in Philippine Linguistics (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_bno_phon-1); Wikipedia "Asi language" (numbers in the spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bantoanon".
-// The glottal stop is a hyphen after a consonant (gab-i) and a grave accent at the end of a word; before a first vowel and between two vowels it is not written and is added.
+// The glottal stop is a hyphen after a consonant (gab-i) and a grave accent at the end of a word; before a first vowel and between two vowels it is not written
+// and is added.
 // Stress distinguishes words and is written only where the text has an acute accent.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Bantoanon
 alias = bantoanon-asi asi-bantoanon bno-ph
 script = Latn

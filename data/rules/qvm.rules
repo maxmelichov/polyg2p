@@ -1,14 +1,9 @@
-// Margos-Yarowilca-Lauricocha Quechua (Huánuco, Peru) in the spelling of its publications: ts and ch are two sounds, long
-// vowels carry a diaeresis (also written double), j is h, e and o are written next to q. qxn, qvh, qwh, qva and qvn build on
-// this file.
-// Sources: V. Domínguez Condezo 2006, "Particularidades fonéticas del quechua Yaru-Huánuco" (ts, ch, tr, s and l by district, long
-// vowels, no ejectives); Wikipedia "Huallaga Quechua" (letters and sounds; rr is retroflex), "Quechuan languages" (stress);
-// es.wikipedia "Lenguas quechuas", table of numerals (q at the end of a syllable is [χ] in Huánuco).
+// Margos-Yarowilca-Lauricocha Quechua (Huánuco, Peru) in the spelling of its publications: ts and ch are two sounds, long vowels carry a diaeresis (also written
+// double), j is h, e and o are written next to q. qxn, qvh, qwh, qva and qvn build on this file.
 // Not shown: q at the start of a syllable is often voiced ([ɢ] in the same table). The place of n is from general knowledge.
-// Numbers: this language's translation of the Universal Declaration of Human Rights (its articles are numbered in words, 3 to 30);
-// 100 pachak as in Ancash (F. Carranza Romero 2025, "Sistema numeral quechua" (Llalliq 5)): its ch is the old
-// retroflex, as in chunka, not the ch that became ts (pitsqa). 1000 as in Huallaga Quechua (Numeralbank copy of Chan's "Numeral Systems of
-// the World's Languages"). No word for a million was found: read digit by digit. Zero and the signs are the Spanish words.
+// Numbers: this language's translation of the Universal Declaration of Human Rights (its articles are numbered in words, 3 to 30); 100 pachak as in Ancash: its
+// ch is the old retroflex, as in chunka, not the ch that became ts (pitsqa). 1000 as in Huallaga Quechua. No word for a million was found: read digit by digit.
+// Zero and the signs are the Spanish words.
 name = Margos-Yarowilca-Lauricocha Quechua
 alias = qvm-pe
 script = Latn

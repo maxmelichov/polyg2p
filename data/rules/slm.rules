@@ -1,8 +1,9 @@
 // Pangutaran Sama (Pangutaran island, Sulu, Philippines), Latin spelling.
-// Sources: Wikipedia "Sama–Bajaw languages" (section Sinama: letters, macron, the values of the apostrophe, stress); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Pangutaran Sama" (transcribed).
-// The apostrophe is ʔ after a vowel at the end of a word (pituʼ), ə at the start of a word before a consonant or between two consonants (pagʼndaʼ). ō is ɤ, a vowel of its own.
-// A macron is a long vowel, a doubled consonant is long. Before a first vowel the glottal stop is not written and is added. Stress is on the syllable before the last, pronouns joined to the word included.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// The apostrophe is ʔ after a vowel at the end of a word (pituʼ), ə at the start of a word before a consonant or between two consonants (pagʼndaʼ). ō is ɤ, a
+// vowel of its own.
+// A macron is a long vowel, a doubled consonant is long. Before a first vowel the glottal stop is not written and is added. Stress is on the syllable before the
+// last, pronouns joined to the word included.
+// 0 is read in Tagalog; this is our choice.
 name = Pangutaran Sama
 alias = pangutaran-siyama sinama-pangutaran slm-ph
 script = Latn

@@ -1,10 +1,8 @@
 // Ngangam (Gangam; Togo, Benin).
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Gangam" (archive.org, rosettaproject_gng_ortho-1: every letter with its phoneme, nasal vowels, tone marks); Wikipedia "Ngangam language" (sounds),
-// French Wikipedia "Ngangam" (alphabet); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Ngangam, Togo" (both lists), without tone.
 // c j are t͡ʃ d͡ʒ, ñ ɲ, ŋm ŋ͡m. A vowel + n that no vowel follows is nasal. Tone (acute, grave) is written on pairs of words only.
 // The apostrophe at the end of a word (laa') and after the noun prefix (niʼBaa) is in none of the sources and is not read.
 // Numbers: niin joins the units (source); 300 to 900 follow kobiile 200, and niin after a hundred or a thousand is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Ngangam
 alias = gangam dye
 script = Latn

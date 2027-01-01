@@ -1,12 +1,7 @@
-// Rutul, Cyrillic orthography of 1990 (Mukhad dialect) and the Latin alphabet of Azerbaijan of 2013, letter by letter after the table in
-// ru.wikipedia.org "Рутульская письменность".
-// Sources: Wikipedia "Rutul language" (inventory), the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Rutul (Shinaz dialect)" and "Rutul" (letters
-// beside sounds), the table of the Russian "Рутульская письменность" (гӏ ɣ);
-// numbers: the same series (to 12, 15, 20, 100, 1000) and E. Yurkova and S. Kodzasov in E. Chan, Numeral systems of the world (13 to 19,
-// tens, 200, 2000); the units after 30 and up follow 21 къанна са.
+// Rutul, Cyrillic orthography of 1990 (Mukhad dialect) and the Latin alphabet of Azerbaijan of 2013, letter by letter after the table in ru.wikipedia.org
+// "Рутульская письменность".
 // The palochka after a vowel is the pharyngealised vowel. Long vowels are not shown by the spelling.
-// Stress is not written; in the numerals transcribed by E. Chan's informants it is on the first syllable when that is closed, else on
-// the second, which is the rule used here.
+// Stress is not written; in the numerals transcribed.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Rutul
 alias = rut-ru
@@ -106,7 +101,6 @@ HC = а е о р с х у к м т н а е о у
 уӏ > uˤ
 иӏ > iˤ
 ыӏ > ɨˤ
-// Latin alphabet of Azerbaijan (2013)
 a > a
 aӏ > aˤ
 ə > æ

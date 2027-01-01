@@ -1,9 +1,7 @@
 // Madurese (bhâsa Madhurâ), Sumenep standard, the 2008 spelling and older texts without â.
-// Sources: "Pedoman Umum Ejaan Bahasa Madura yang Disempurnakan" (Balai Bahasa Surabaya, revised 2012: letters, a said â after voiced
-// consonants and a after voiceless ones and nasals, ʼ the glottal stop, 25 saghâmèʼ); Wikipedia "Madurese language" (sounds, spelling, vowel raising); numbers: A. C. Cohn in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), and UniNum (Ritchie et al. 2019, CC BY 4.0; nol, juta); saèket, sabidhâk: Madurese Wikipedia.
-// a and e have a high variant (ɤ, ɨ) after voiced and aspirated consonants, and after l, r, s, y, w that follow a high vowel; the file
-// applies this to a also when the text does not write â. bh dh ḍh jh gh are voiceless aspirated pʰ t̪ʰ ʈʰ cʰ kʰ; ṭ ḍ ṇ retroflex; ʼ the
-// glottal stop. The descriptions at hand do not give the stress; it is put on the penult.
+// a and e have a high variant (ɤ, ɨ) after voiced and aspirated consonants, and after l, r, s, y, w that follow a high vowel; the file applies this to a also
+// when the text does not write â. bh dh ḍh jh gh are voiceless aspirated pʰ t̪ʰ ʈʰ cʰ kʰ; ṭ ḍ ṇ retroflex; ʼ the glottal stop. The descriptions at hand do not
+// give the stress; it is put on the penult.
 name = Madurese
 alias = madura mad-id
 script = Latn
@@ -199,7 +197,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

@@ -1,13 +1,7 @@
 // Guianese Creole (Kriyòl gwiyanè) in the GEREC spelling used in the schools of French Guiana.
-// Sources: APiCS Online, survey 52, "Guyanais" (S. Pfänder: sound tables with spellings, stress); Wikipedia "French Guianese Creole"
-// (letters, examples with IPA); French Wikipedia "Créole guyanais" (r as in French); Ministry of Education, programme of Guianese Creole
-// for secondary schools, annexe 13 (ven, ventéyen, karann-senk).
-// an en on are ã ẽ õ before a consonant or at the end, also when a second nasal follows (lannen lãnẽ); before a vowel n is a consonant.
 // ou is u and w the glide; ch ʃ, j ʒ, tch and tj t͡ʃ, dj d͡ʒ, ny ɲ, ng ŋ at the end. r is ʁ and is kept, unlike in the Antilles.
 // Stress is on the last syllable (APiCS).
-// Numbers: number words found in the programme (roun, dé, trwa, onz, trèz, kenz, ven, ventéyen, dé mil) and in the Guianese Creole
-// Wikipedia (douz, katòrz, sèz, disèt, dizwit, trant-sis, karant-lwit, senkant, swasant-kat, dé san katréven senk, 38 milyon); diznèf,
-// 70 and 90 by the French pattern.
+// Numbers: diznèf, 70 and 90 by the French pattern.
 name = Guianese Creole
 alias = gcr-gf
 script = Latn

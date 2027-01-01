@@ -1,9 +1,7 @@
 // Mundari (Jharkhand, Odisha, West Bengal), in its own alphabet Mundari Bani (Nag Mundari) and in Devanagari.
-// Sources: Wikipedia "Mundari Bani" (each letter with its Devanagari letter and IPA) and "Mundari language" (sounds after Osada 2008; the number
-// table to a lakh), R. Ishida, "Nag Mundari" orthography notes (the sign for w, the check mark).
 // Mundari Bani writes every sound: 𞓭 length, 𞓬 a nasal vowel, 𞓮 a w before the vowel it stands on, 𞓫 the checked b, d at the end (ʔb ʔd).
 // Devanagari: both अ and आ are a, visarga is ʔ, the inherent vowel is dropped at the end of a word and between VC and CV (मियद mijad̪, उपनिआ upnia).
-// Length and nasal vowels are not contrastive (Osada), so only written ones appear. No description of word stress was found, so none is written.
+// Length and nasal vowels are not contrastive, so only written ones appear. No description of word stress was found, so none is written.
 // Numbers count by twenties. 500 to 900 and the like use the counting form (moɽea saye), which the sources do not show; zero is the Indian word.
 name = Mundari
 alias = mundari unr-nagm unr-deva unr-in muw

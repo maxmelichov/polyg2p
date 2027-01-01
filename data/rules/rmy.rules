@@ -1,13 +1,10 @@
-// Vlax Romani (Kalderash, Lovari and the southern Vlax dialects): the "Pan-Vlax" roman spelling of descriptive literature (č š ž dž, čh kh ph th,
-// ch or x), and the standard of the International Romani Union (ć ś ź ʒ, q θ ç).
-// Sources: en.wikipedia.org Romani_alphabets (Pan-Vlax table with the sound of every letter, after I. Hancock; IRU standard), Vlax_Romani_language and
-// Romani_language (stress, second r), read 2026-12-22; Y. Matras, "Romani" (Encyclopedia of Language and Linguistics): sounds, last-syllable stress
-// and the endings without stress; the Vlax list (Romania) in E. Chan, "Numeral Systems of the World's Languages".
-// From them: rr ř are the second r, given here as uvular ʀ (a long r or ɻ in other dialects); ə ă ъ ê are ə, î â ɨ; tj ty čj dj are soft t d; an
-// acute or grave accent is the stress. čh dž are t͡ʃʰ d͡ʒ; Kalderash says ɕ ʑ. English-based spelling (ch for č) is not covered: ch is x. Not marked:
-// the unstressed vocative and -as of the past, the stress of loans without an accent. The numbers after 30 join with te as 21 to 29 do; the
-// tens tranda, saranda have the Greek accent; that is not from a list.
-// 0 is read in Romanian; this is our choice, no source for the language says so.
+// Vlax Romani (Kalderash, Lovari and the southern Vlax dialects): the "Pan-Vlax" roman spelling of descriptive literature (č š ž dž, čh kh ph th, ch or x), and
+// the standard of the International Romani Union (ć ś ź ʒ, q θ ç).
+// From them: rr ř are the second r, given here as uvular ʀ (a long r or ɻ in other dialects); ə ă ъ ê are ə, î â ɨ; tj ty čj dj are soft t d; an acute or grave
+// accent is the stress. čh dž are t͡ʃʰ d͡ʒ; Kalderash says ɕ ʑ. English-based spelling (ch for č) is not covered: ch is x. Not marked: the unstressed vocative
+// and -as of the past, the stress of loans without an accent. The numbers after 30 join with te as 21 to 29 do; the tens tranda, saranda have the Greek accent;
+// that is not from a list.
+// 0 is read in Romanian; this is our choice.
 name = Vlax Romani
 alias = kalderash lovari rom-ro
 script = Latn
@@ -86,8 +83,7 @@ dy > dʲ
 ţ > t͡s
 ș > ʃ
 ş > ʃ
-// Serbia and Bosnia write đ as in Serbian (phenđa, tumenđe). The local spellings follow the majority language: hr.wikipedia.org "Romski jezik"; Ђ is in
-// the Romani alphabet of Serbia: ru.wikipedia.org "Цыганская письменность". Their ć is [tɕ]; it stays t͡ʃ here, as in the standard below
+// Serbia and Bosnia write đ as in Serbian (phenđa, tumenđe). Their ć is [tɕ]; it stays t͡ʃ here, as in the standard below
 đ > d͡ʑ
 // the standard of the International Romani Union: q θ ç are k t s after a vowel and ɡ d t͡s after n; ʒ is d͡ʒ; the hook marks j
 ć > t͡ʃ

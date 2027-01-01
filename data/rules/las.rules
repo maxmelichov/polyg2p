@@ -1,9 +1,8 @@
-// Lama (Lamba; Kara, Togo; Benin).
-// Source, read 2026-12-24: https://fsi-languages.yojik.eu/languages/PeaceCorps/Lamba/lamba2010.pdf (Peace Corps Togo, 2010): every letter with its sound and key words, numbers. It says that ɖ and r may stand for each other.
-// https://en.wikipedia.org/wiki/Lama_language names the sounds: ɪ ʊ for ɩ ʋ, ɨ, ə, long vowels, which are written with two letters. The same alphabet: https://fr.wikipedia.org/wiki/Lama_(langue). b g v z stand in loans only.
+// Lama (Lamba; Kara, Togo; Benin). ɪ ʊ for ɩ ʋ, ɨ, ə, long vowels, which are written with two letters. b g v z stand in loans only.
 // Tone (high, low) is written in a few words that differ in nothing else; ´ and ` are read. Nasal vowels have no sign.
-// Numbers: the first source, 1 to 20, and hundreds and thousands where it counts money. 30 to 90: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lama.htm. The hundreds and thousands between those of the source are built like them: our guess. From 10,001 on only round thousands have words here.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: the first source, 1 to 20, and hundreds and thousands where it counts money. The hundreds and thousands between those of the source are built like
+// them: our guess. From 10,001 on only round thousands have words here.
+// No word for zero was found. 0 is read in French; this is our choice.
 name = Lama
 alias = lamba-togo losso-lamba lamba-las
 script = Latn

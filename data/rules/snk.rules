@@ -1,14 +1,10 @@
 // Soninke (Mali, Senegal, Mauritania), the spelling of Mali; ñ, ɲ and ny are one letter.
-// Sources: Dramé, Hagg and Sylla, "O n'o sooninkanxannen xara n'a safa" (SIL Mali 2015, spelling guide: letters, doubled vowels and consonants, nb np nm);
-// French Wikipedia "Soninké (langue)" and Wikipedia "Soninke language" (letters with IPA); Vydrin, "Eastern Soninke" (THOT report, after Creissels
-// 2016: geminates, nasal codas, no nasal vowel phonemes); numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Soninke".
 // c = [t͡ʃ], j = [d͡ʒ], q = [q], x = [χ]. A nasal takes the place of the stop after it (nb [mb], nk [ŋk]); nm is long m. Double letters are long.
-// Tone is not in the spelling. After a word that ends in a nasal the next one changes its first sound: D. Creissels, "Phonologie segmentale
-// et tonale du soninké (parler du Kingi)", Mandenkan 55 (2016), 2.2.8.1, the system of most varieties; nearly all publications leave it unwritten.
+// Tone is not in the spelling. Nearly all publications leave it unwritten.
 // A comma or full stop stops it. Senegal says [ɕ ʑ] for c j.
-// Numbers: from two hundred the counted form (filli, sikki ...) follows kamo and wujunu; how hundreds and thousands join the rest (do, like the
-// smaller ones) is not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: from two hundred the counted form (filli, sikki ...) follows kamo and wujunu; how hundreds and thousands join the rest (do, like the smaller ones) is
+// not attested; a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice.
 name = Soninke
 alias = soninké sarakole sooninkanxanne
 script = Latn
@@ -34,7 +30,7 @@ apostrophe = ʼ
 [pre]
 [ɲ] > ñ
 ny > ñ / _[aeiou]
-// nw and ny are accepted for ŋ and ñ (French Wikipedia "Soninké (langue)", after the seminar of 1995)
+// nw and ny are accepted for ŋ and ñ
 nw > ŋ / _[aeiou]
 
 [map]

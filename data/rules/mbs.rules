@@ -1,8 +1,8 @@
 // Sarangani Manobo (Davao and Sarangani, Philippines), Latin spelling.
-// Sources: C. DuBois, Sarangani Manobo: an introductory guide (1976) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mbs_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Sarangani Manobo".
-// e is ə and u is ɨ. The glottal stop is a grave accent on the vowel at the end of a word or before a consonant, a hyphen after a consonant; before a first vowel and between two vowels it is not written and is added.
+// e is ə and u is ɨ. The glottal stop is a grave accent on the vowel at the end of a word or before a consonant, a hyphen after a consonant; before a first vowel
+// and between two vowels it is not written and is added.
 // Stress is on the syllable before the last; on the last one when only the one before has ə.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Sarangani Manobo
 alias = manobo-sarangani mbs-ph
 script = Latn

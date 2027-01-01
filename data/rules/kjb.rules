@@ -1,11 +1,10 @@
 // Q'anjob'al (Guatemala), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Qʼanjobʼal language" (table letter = IPA, stress) and French Wikipedia "Q'anjob'al" (alphabet); the letter h: XPF Corpus, page kjb, after Lichtman et al. 2010;
-// Academia de Lenguas Mayas de Guatemala (numbers).
 // x is ʂ, xh ʃ, tx ʈʂ, j x. Stress on the last syllable, as in a word alone or at the end of a phrase; inside a phrase it is on the first (not done here).
 // w is [w], for some speakers [v]. The letter h has no sound: it shows that a word begins with a vowel and not with the glottal stop.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Descriptiva Q'anjob'al, section 4.5, and Gramática Pedagógica Q'anjob'al, pages 55 to 57 (almg.org.gt/gramatica): 1 to 300 and 400, 360 also in the Gramática Práctica; 320, 340, 380 and the numbers between are formed by the same rule. Counted
-// towards the next twenty (jun skak'al 21, uqlajoneb' swaqk'al 117), with k'al, the form for persons, animals and things (winaq counts days and years). The sources write lajon- and lajun-.
-// 381 to 399 and 401 to 999 are the Spanish words, borrowed; thousands with mil (P. Mateo in Chan's "Numeral Systems of the World's Languages"). Zero is the Spanish cero.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Descriptiva Q'anjob'al, section 4.5, and Gramática Pedagógica Q'anjob'al, pages 55 to 57: 1 to 300
+// and 400, 360 also in the Gramática Práctica; 320, 340, 380 and the numbers between are formed by the same rule. Counted towards the next twenty (jun skak'al
+// 21, uqlajoneb' swaqk'al 117), with k'al, the form for persons, animals and things (winaq counts days and years). The sources write lajon- and lajun-.
+// 381 to 399 and 401 to 999 are the Spanish words, borrowed; thousands with mil. Zero is the Spanish cero.
 name = Q'anjob'al
 alias = qanjobal kanjobal q'anjob'al kjb-gt
 script = Latn

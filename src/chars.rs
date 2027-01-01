@@ -193,7 +193,7 @@ mod tests {
 
     #[test]
     fn the_table_is_the_standard_library() {
-        for c in (0..0x11000).filter_map(char::from_u32) {
+        for c in (0..0x11_0000).filter_map(char::from_u32) {
             assert_eq!((super::letter(c), super::letter_or_number(c)), (c.is_alphabetic(), c.is_alphanumeric()), "{c:?}");
         }
     }

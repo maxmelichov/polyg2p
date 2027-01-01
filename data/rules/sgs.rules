@@ -1,13 +1,10 @@
 // Samogitian (Žemaitija, Lithuania), North Samogitian of Telšiai in the spelling of the Samogitian Cultural Society.
-// Sources: Wikipedia "Samogitian language" (vowels with their letters, consonants, alphabet); Wikivoyage, Samogitian phrasebook (numerals).
 // The spelling marks vowel length and quality; consonants are palatalized before front vowels and before i + back vowel.
-// A. Girdenis and J. Pabrėža, "Žemaičių rašybos pamatai" (the spelling itself, http://samogitia.mch.mii.lt/KALBA/raspamatai.lt.htm, in Lithuanian):
-// words are written by their parts, so voiced and voiceless join in speech (darbs, vargs), but a voiced consonant at the end of a word stays voiced
-// (aug, ded); j and v at the end are the glides i u; the apostrophe is a soft consonant (vel’s, gal’); aa ee ėė oo and y stand for ā ē ė̄ ō ī.
-// The Lithuanian Wikipedia article "Žemaičių tarmė" on the stress: from a short or circumflex ending to the first syllable (šaka, arklīs); it stays on
-// an acute ending (šimtáms) and inside a word (kepórė).
-// What it does not show: the pitch accent with its broken tone, and the stress. The dialect draws the stress back from the
-// ending; the file writes it on the first syllable, which is an approximation.
+// words are written by their parts, so voiced and voiceless join in speech (darbs, vargs), but a voiced consonant at the end of a word stays voiced (aug, ded); j
+// and v at the end are the glides i u; the apostrophe is a soft consonant (vel’s, gal’); aa ee ėė oo and y stand for ā ē ė̄ ō ī.
+// From a short or circumflex ending to the first syllable (šaka, arklīs); it stays on an acute ending (šimtáms) and inside a word (kepórė).
+// What it does not show: the pitch accent with its broken tone, and the stress. The dialect draws the stress back from the ending; the file writes it on the
+// first syllable, which is an approximation.
 name = Samogitian
 alias = bat-smg sgs-lt
 script = Latn
@@ -142,7 +139,6 @@ initial
 1000000001: =%none=
 
 [units]
-// words: Wiktionary, the translations of kilometre and litre
 km = kilometros, kilometrā
 m = metros, metrā
 l = lėtros, lėtrā

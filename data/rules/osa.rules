@@ -1,18 +1,14 @@
-// Osage in its own script (Osage Nation 2014, capitals and small letters) and in the Latin letters of the grammars: hp ht hc
-// hč hk preaspirated [ʰp ...], plain p t c č k unaspirated, ch [t͡sʰ], kš px tx kx clusters, ejectives with an apostrophe,
-// ą į ǫ nasal vowels, macron or double letter long. e is [ɛ], u the front rounded to central [ʉ].
-// Marks of the script: dot = nasal, acute = high, macron = long, double acute = high and long. The stress (high pitch) is
-// marked only where the spelling writes it. Letters e + in: the nasal diphthongs [ɑ̃ĩ ɛ̃ĩ õĩ].
-// Sources: Wikipedia "Osage language", "Osage script" (letter table); Unicode names. Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Osage" (C. Quintero): 1 to 29 (ten "ali" unit, twenty unit), round tens, 100, 200, 1000, 2000; 300 to 900 and 3000 to 9000 follow these. The list shows no rest
-// after a hundred or a thousand; put behind it, two hundred and a hundred and two would be alike, so 101-199 and thousands with a rest of a hundred
-// or more are read in English.
-// The numbers without words here are read in English; this is our choice, no source for the language says so.
+// Osage in its own script and in the Latin letters of the grammars: hp ht hc hč hk preaspirated [ʰp ...], plain p t c č k unaspirated, ch [t͡sʰ], kš px tx kx
+// clusters, ejectives with an apostrophe, ą į ǫ nasal vowels, macron or double letter long. e is [ɛ], u the front rounded to central [ʉ].
+// Marks of the script: dot = nasal, acute = high, macron = long, double acute = high and long. The stress (high pitch) is marked only where the spelling writes
+// it. Letters e + in: the nasal diphthongs [ɑ̃ĩ ɛ̃ĩ õĩ]. Numbers: 1 to 29 (ten "ali" unit, twenty unit), round tens, 100, 200, 1000, 2000; 300 to 900 and 3000 to
+// 9000 follow these. The list shows no rest after a hundred or a thousand; put behind it, two hundred and a hundred and two would be alike, so 101-199 and
+// thousands with a rest of a hundred or more are read in English.
+// The numbers without words here are read in English; this is our choice.
 name = Osage
 script = Latn
 thousands = ,
 numbers = en
-gold = osa_wikt
 status = indicative
 apostrophe = ʼ
 

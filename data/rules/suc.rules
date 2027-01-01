@@ -1,7 +1,7 @@
 // Western Subanon (Zamboanga peninsula, Philippines), Latin spelling.
-// Sources: Wikipedia "Western Subanon language" (vowels, consonants, words and a song in the spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Western Subanon" (transcribed).
-// The apostrophe is the glottal stop inside and at the end of a word (duaʼ, daʼdaʼan). Before a first vowel it is not written and is added. No rule for the stress was found: none is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// The apostrophe is the glottal stop inside and at the end of a word (duaʼ, daʼdaʼan). Before a first vowel it is not written and is added. No rule for the
+// stress was found: none is written.
+// 0 is read in Tagalog; this is our choice.
 name = Western Subanon
 alias = siocon-subanon subanun-western suc-ph
 script = Latn

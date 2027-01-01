@@ -1,7 +1,6 @@
-// Novial (Jespersen, 1928).
-// Sources: Wikipedia "Novial" (letters with their phonemes, stress); Wiktionary number list (numerals).
-// One letter, one sound. ch [tʃ] (some speakers [ʃ]), sh [ʃ], j [ʒ] (some [dʒ]), qu [kw], x [ks], y [j]. c and z stand in names and
-// in the older spelling only: c [s] before e i y, otherwise [k]; z [z].
+// Novial.
+// One letter, one sound. ch [tʃ] (some speakers [ʃ]), sh [ʃ], j [ʒ] (some [dʒ]), qu [kw], x [ks], y [j]. c and z stand in names and in the older spelling only: c
+// [s] before e i y, otherwise [k]; z [z].
 // Stress on the vowel before the last consonant of the stem; the endings -d -m -n -s do not count.
 name = Novial
 alias = nov-latn

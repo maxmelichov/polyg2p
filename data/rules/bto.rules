@@ -1,9 +1,7 @@
 // Rinconada Bikol (Iriga, Nabua, Baao; Camarines Sur), the native alphabet with macron and circumflex and the simplified one.
-// Sources: Wikipedia "Rinconada Bikol language" (both alphabets, table of sounds, diphthongs, number words); Wikipedia "Filipino orthography" (hyphen); E. Chan, "Numeral Systems of the
-// World's Languages" (Numeralbank copy, Emy Ballenas; number words 11 to 99).
 // ə ë ö ü are ɨ (the Sinabukid dialect), ŋ or ng ŋ, ɣ ɣ. A macron is a long or stressed vowel, read here as both; a circumflex on a last vowel is the glottal
 // stop. The simplified alphabet leaves both out, writes o or u for ɨ and h, w or y for ɣ: that cannot be recovered, and such words have no stress mark.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Rinconada Bikol
 alias = iriga-bikol rinconada bto-ph
 script = Latn
@@ -105,8 +103,7 @@ none
 mga maŋˈa
 
 [num]
-// Native words to ten and for the hundreds and thousands, Spanish ones for 11 to 99 (Chan): Wikipedia also has native words for 11 to 99 (samsad, darwampōlô), which it calls
-// reconstructed, and they are not used here. 31 to 99 follow the pattern of baynti ono. The link is -ng after a vowel and na after a consonant; ag is "and".
+// 31 to 99 follow the pattern of baynti ono. The link is -ng after a vowel and na after a consonant; ag is "and".
 1: əsad
 2: darwā
 3: tolō

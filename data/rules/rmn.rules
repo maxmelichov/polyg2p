@@ -1,14 +1,10 @@
-// Balkan Romani (Arli of Skopje and its relatives): the roman spelling of North Macedonia (č š ž dž, čh kh ph th), and texts in the standard of the
-// International Romani Union (ć ś ź ʒ, q θ ç).
-// Sources: en.wikipedia.org Balkan_Romani (orthography of the 1992 conference after V. Friedman, numbers 1 to 25), Romani_alphabets (letters of
-// Macedonia, IRU standard, table of sounds) and Romani_language (stress), read 2026-12-22; Y. Matras, "Romani" (Encyclopedia of Language and
-// Linguistics): sounds, last-syllable stress and the endings without stress; the Balkan Romani list in E. Chan, "Numeral Systems of the World's
-// Languages" (30 to 90, šel, hiljada).
-// From them: final b d g v z ž dž are voiceless though not written so (dad dat), the two r are one, x is x. ć is read t͡ʃ as in the IRU
-// standard; in the school spelling of Macedonia it is a palatal stop. Dialect palatalization (buti as buči) is not written and not read. Not marked: the
-// unstressed vocative and -as of the past, the stress of loans without an accent. The numbers after 30 join with te as 21 to 29 do; the Greek tens
-// have the Greek accent (saránda); that is not from a list.
-// 0 is read in Serbian; this is our choice, no source for the language says so.
+// Balkan Romani (Arli of Skopje and its relatives): the roman spelling of North Macedonia (č š ž dž, čh kh ph th), and texts in the standard of the International
+// Romani Union (ć ś ź ʒ, q θ ç).
+// From them: final b d g v z ž dž are voiceless though not written so (dad dat), the two r are one, x is x. ć is read t͡ʃ as in the IRU standard; in the school
+// spelling of Macedonia it is a palatal stop. Dialect palatalization (buti as buči) is not written and not read. Not marked: the unstressed vocative and -as of
+// the past, the stress of loans without an accent. The numbers after 30 join with te as 21 to 29 do; the Greek tens have the Greek accent (saránda); that is not
+// from a list.
+// 0 is read in Serbian; this is our choice.
 name = Balkan Romani
 alias = arli rom-mk
 script = Latn
@@ -81,7 +77,7 @@ gj > ɟ
 ǵ > ɟ
 kj > c
 ḱ > c
-// đ as in Serbian: the local spellings follow the majority language (hr.wikipedia.org "Romski jezik")
+// đ as in Serbian: the local spellings follow the majority language
 đ > d͡ʑ
 // the standard of the International Romani Union: q θ ç are k t s after a vowel and ɡ d t͡s after n; ʒ is d͡ʒ; the hook marks j
 ć > t͡ʃ

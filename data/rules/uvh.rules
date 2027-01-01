@@ -1,8 +1,8 @@
 // Uri (Morobe Province, Papua New Guinea), the spelling of the Scriptures.
-// Sources: Wikipedia "Uri language" (sounds, table of the orthography, stress, after T. Webb 1995); T. Webb, "Urii phonemes" (1974; Rosetta Project, archive.org: suggested orthography).
-// a is ə, aa the open long vowel; e and o are long (e is æ before a final ng); ii uu long. ' is a glottal stop, ng ŋ, y j; iy and uw at the start of a word are the two vowels iə, ue.
+// a is ə, aa the open long vowel; e and o are long (e is æ before a final ng); ii uu long. ' is a glottal stop, ng ŋ, y j; iy and uw at the start of a word are
+// the two vowels iə, ue.
 // Stress: the first syllable with a long vowel, else the first syllable.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Uri
 alias = uri-png urii erap
 script = Latn

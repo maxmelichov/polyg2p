@@ -1,9 +1,5 @@
-// Tok Pisin (Papua New Guinea), the standard spelling of 1955 and of Mihalic's dictionary (1971).
-// Sources: Wikipedia "Tok Pisin" (alphabet of 21 letters, digraphs ai au oi ng, r as a tap); APiCS Online, survey chapter "Tok Pisin" by
-// Smith and Siegel (sounds, two sounds of ng, state of the study of stress); Wikivoyage "Tok Pisin phrasebook" (respelled words, numbers,
-// j only at the start of a word).
-// Stress: no full description exists (APiCS). The respellings of Wikivoyage have it on the first syllable, the words that differ are in
-// [words]. Numbers are the ones built on ten (wanpela ten wan = 11); the English ones (eleven, twenti) are also in daily use.
+// Tok Pisin (Papua New Guinea), the standard spelling of 1955.
+// Stress: no full description exists (APiCS). Numbers are the ones built on ten (wanpela ten wan = 11); the English ones (eleven, twenti) are also in daily use.
 name = Tok Pisin
 alias = pidgin-png new-guinea-pidgin neo-melanesian
 script = Latn

@@ -1,14 +1,10 @@
 // Northern Thai (Lanna, Kam Mueang; Chiang Mai, Thailand), the Tai Tham script.
-// Sources: Wikipedia "Northern Thai language" (consonants with their letters, vowels, the six tones of Chiang Mai after the Lanna dictionary of 2007, in
-// open and stopped syllables) and "Tai Tham script" (all vowel spellings, ᩉ and medial letters).
 // The structure of a syllable, the classes and the reading of finals are those of kkh.rules (Khün), which writes the same script; here are the values that
-// differ: ia ɯa ua stay, ᨿ ᨬ are ɲ, ᨨ ᨪ ᨫ s, ᩳ aw, ᩁ h (l or r in learned and borrowed words, which the letter does not show), and the tones. ᩀ has the tones of ᨯ ᨷ ᩋ (ᩀᩣ jaː˧).
+// differ: ia ɯa ua stay, ᨿ ᨬ are ɲ, ᨨ ᨪ ᨫ s, ᩳ aw, ᩁ h (l or r in learned and borrowed words, which the letter does not show), and the tones. ᩀ has the tones of
+// ᨯ ᨷ ᩋ (ᩀᩣ jaː˧).
 // Northern Thai in Thai letters has no settled spelling; Thai letters are read by the Thai engine.
-// Numbers: Pat and Ziggy Lew in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, spelled as in the number list of the
-// English Wiktionary; the words for 10⁴ 10⁵ 10⁶
-// from the Thai Wiktionary, entries หมื่น (ᩉ᩠ᨾᩨ᩵ᩁ /mɯːn˨˩/), ᩈᩯ᩠ᨶ and ล้าน (ᩃ᩶ᩣ᩠ᨶ).
 include = kkh
-// 0 is read in Thai; this is our choice, no source for the language says so.
+// 0 is read in Thai; this is our choice.
 name = Northern Thai
 alias = lanna kam-mueang
 script = Lana

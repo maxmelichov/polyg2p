@@ -1,13 +1,10 @@
 // Bambara (Bamanankan, Mali), official orthography.
-// The letter values were written first and then checked against Wikipedia "Bambara language" (phonology, writing); no grammar was opened.
+// The letter values were written first and then; no grammar was opened.
 // Not in the spelling: tone. A vowel before n at the end of a syllable is nasal, the n itself is silent.
-// Numbers: 0 to 100, 1000 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
-// Numeralbank copy), which writes wa, milyɔn, milyari; waa as in Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Bambara", miliyɔn and miliyari as in the FLORES-200 sentences. ni joins every part.
+// Numbers: 0 to 100, 1000 and the powers of ten. ni joins every part.
 name = Bambara
 alias = bam bm-ml
 script = Latn
-gold = wikt_bm
 status = indicative
 decimal = tomi
 numbers = fr

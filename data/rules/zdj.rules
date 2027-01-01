@@ -1,10 +1,7 @@
 // Ngazidja Comorian (Shingazidja, Grande Comore), the official Latin spelling of 2009 (ɓ ɗ, c, pv, â ê, ¨).
-// Sources: English Wiktionary, "Ngazidja Comorian entry guidelines" (value of each letter: c t͡ʃ, j ʒ, pv β but b after m, gh ɣ, kh x, tr ʈ, dr ɖ;
-// ê is a nasal vowel, â nasal; ¨ a glottal stop before the vowel; at the start of a word e i are said je ji, o u wo wu; n is ŋ before g k);
-// Wikipedia "Comorian languages" (dj d͡ʒ, dz, stress on the penult, number agreement).
+// Letters and sounds: c t͡ʃ, j ʒ, gh ɣ, tr ʈ, dr ɖ, dj d͡ʒ.
 // b d without the hook are read as written; many texts write them for ɓ ɗ.
-// Numbers: M.-F. Rombi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ngazidja Comorian"; the numerals 1 to 5 and 8 agree
-// with the class of the noun (mi- after mengo, ma- after madjana, zi- after ziwi).
+// Numbers: the numerals 1 to 5 and 8 agree with the class of the noun (mi- after mengo, ma- after madjana, zi- after ziwi).
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 name = Ngazidja Comorian
 alias = shingazidja ngazidja grand-comorien zdj-km

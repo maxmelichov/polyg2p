@@ -1,11 +1,8 @@
-// Plautdietsch (Mennonite Low German) in the spelling of De Bibel (Ed Zacharias) and the near ones of Epp, Rempel and
-// Thiessen: kj or tj for c, gj or dj for ɟ, w for v, au for ɔ, ei for e, oa ua ia äa for the diphthongs.
-// Source: Wikipedia "Plautdietsch" (table of consonants with the spelling of De Bibel, table of vowels with example words,
-// table of the spellings of six writers, verbs: devoicing before -st and -t, numerals up to 1000).
+// Plautdietsch (Mennonite Low German) in the spelling of De Bibel (Ed Zacharias) and the near ones of Epp, Rempel and Thiessen: kj or tj for c, gj or dj for ɟ, w
+// for v, au for ɔ, ei for e, oa ua ia äa for the diphthongs.
 // ü is y, the vowel of the Old Colony and Bergthal groups, where it is written; u is u everywhere.
-// What the spelling does not show: s after a long vowel at the end (Hos z, Os s; written s here), the two values of ee (ɔɪ and
-// ʌɪ; ɔɪ here), oo as øː in the Old Colony (ɔʊ here), z at the beginning as ts with some speakers (s here). The source gives no
-// rule of stress, so none is marked.
+// What the spelling does not show: s after a long vowel at the end (Hos z, Os s; written s here), the two values of ee (ɔɪ and ʌɪ; ɔɪ here), oo as øː in the Old
+// Colony (ɔʊ here), z at the beginning as ts with some speakers (s here). The source gives no rule of stress, so none is marked.
 name = Plautdietsch
 alias = mennonite-low-german
 script = Latn

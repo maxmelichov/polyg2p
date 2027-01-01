@@ -1,11 +1,9 @@
 // Mandar (basa Mandar), Latin spelling of the 1975 workshop on the regional languages of South Sulawesi, with q for the glottal stop.
-// Source: "Kamus Bahasa Mandar-Indonesia" (A. Muthalib, Pusat Pembinaan dan Pengembangan Bahasa), introduction, part I: sounds, spelling, how to say
-// it, stress; the number words are entries of the dictionary.
-// e is the e of Indonesian enak, sate; there is no ə. Double consonants are long. Between two vowels b d g j are fricatives: v, ð (the book: "between d
-// and r"), ɣ, ʝ. Stress on the penult, also with affixes; on the last syllable in amessa, arrua, arabaq and in verbs with the ending -i written on
-// (alai "keep"), which the spelling does not show and the file does not do. A last ng is taken into the first consonant of the next word (diang toqo
-// diattoqo); this is written within a word only. f, v, x, z stand in loans: the Indonesian values.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// e is the e of Indonesian enak, sate; there is no ə. Double consonants are long. Between two vowels b d g j are fricatives: v, ð (the book: "between d and r"),
+// ɣ, ʝ. Stress on the penult, also with affixes; on the last syllable in amessa, arrua, arabaq and in verbs with the ending -i written on (alai "keep"), which
+// the spelling does not show and the file does not do. A last ng is taken into the first consonant of the next word (diang toqo diattoqo); this is written within
+// a word only. f, v, x, z stand in loans: the Indonesian values.
+// 0 is read in Indonesian; this is our choice.
 name = Mandar
 alias = mandar mdr-id
 script = Latn

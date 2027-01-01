@@ -1,11 +1,9 @@
-// Fe'fe' (Nufi, Bafang; Cameroon), General Alphabet of Cameroon Languages.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Fe'fe'_language: a sound for every letter, the consonants and vowels; https://fr.wikipedia.org/wiki/Fe'fe' has ɔ in the alphabet besides. The tone marks and the
-// aspirated ph th kh: https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises (acute high, macron mid, grave low, caron rising, circumflex falling). ẚ is the raised low tone, given as ˨.
+// Fe'fe' (Nufi, Bafang; Cameroon), General Alphabet of Cameroon Languages. ẚ is the raised low tone, given as ˨.
 // A vowel without a mark is mid; it gets no tone letter. e stands for e and ɛ, o for o and ɔ (written ɔ by some): e o here. h is x.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Fefe.htm (list of 2012), in IPA there, spelled with the alphabet here: 1 to 30, the tens, 100, 200, 1000, 2000. How a hundred
-// and a thousand take the rest is not in the list: ncɔ̀ … mə̀ as with the tens, with one ncɔ̀ at the head of the number, is our guess.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. How a hundred and a thousand take the rest is not in the list: ncɔ̀ … mə̀ as with the tens, with one ncɔ̀ at
+// the head of the number, is our guess.
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Fe'fe'
 alias = fefe nufi bafang feʼfeʼ
 script = Latn

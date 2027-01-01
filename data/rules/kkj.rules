@@ -1,11 +1,9 @@
 // Kako, Mkako (East Cameroon), the two standard alphabets (east, west), both of the general alphabet of the Cameroonian languages.
-// Sources: Wikipedia "Kako language" (letters; the cedilla under a vowel = nasal; tone mostly not written); Wikipedia and French Wikipedia "General Alphabet of
-// Cameroon Languages" (the sound of each letter); PHOIBLE inventories "Kako" (kp gb ŋgb, nasal a ɛ i ɔ u); Chan's note: y = j, j = d͡ʒ.
+// Letters and sounds: y = j, j = d͡ʒ.
 // A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron); nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kako", without tones: 6 to 9 are 5 + 1 to 4, 60 to 90 are 50 + 10 to 40;
-// 300 and up follow 200. jɔ joins the parts.
+// Numbers: 6 to 9 are 5 + 1 to 4, 60 to 90 are 50 + 10 to 40; 300 and up follow 200. jɔ joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Kako
 alias = kkj-cm mkako kakɔ
 script = Latn

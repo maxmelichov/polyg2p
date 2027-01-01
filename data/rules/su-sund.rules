@@ -1,5 +1,4 @@
 // Sundanese in Aksara Sunda (the standard of 1996). The rules turn it into the Latin spelling, which su reads, with its numbers and its stress.
-// Sources: Wikipedia "Sundanese script"; the character names of the Unicode block Sundanese.
 name = Sundanese (Aksara Sunda)
 alias = sun-sund
 script = Sund

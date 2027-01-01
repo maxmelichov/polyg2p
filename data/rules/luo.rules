@@ -1,10 +1,7 @@
-// Luo (Dholuo; western Kenya, northern Tanzania) in the standard spelling: th dh = dental [t̪ d̪] (stops, not fricatives), ch j = [t͡ʃ d͡ʒ]
-// (the palatal stops c ɟ of the phonologies), ng' = [ŋ], ng = [ŋɡ], ny = [ɲ], y = [j].
-// Sources: Wikipedia "Dholuo" (consonants with their letters; ten vowels in two tongue root sets, tone); French Wikipedia "Luo (langue)"
-// (table of letters and sounds; numbers).
+// Luo (Dholuo; western Kenya, northern Tanzania) in the standard spelling: th dh = dental [t̪ d̪] (stops, not fricatives), ch j = [t͡ʃ d͡ʒ] (the palatal stops c
+// ɟ of the phonologies), ng' = [ŋ], ng = [ŋɡ], ny = [ɲ], y = [j].
 // Not in the spelling: tone, and the tongue root sets i e o u / ɪ ɛ ɔ ʊ: the plain vowels are written. A doubled vowel letter is long.
-// Number words: French Wikipedia and the lists of J. Okello and I. Otieno (Numeralbank copy of E. Chan, "Numeral Systems of the World's
-// Languages"), up to alufu (thousand); for a million the English loan milion is written.
+// Number words: for a million the English loan milion is written.
 name = Luo
 alias = dholuo luo-ke luo-tz kavirondo
 script = Latn

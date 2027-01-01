@@ -1,18 +1,13 @@
 // Lamboya (Laboya, West Sumba).
-// Sources: A. Verdizade, "Selected topics in the phonology and morphosyntax of Laboya" (Stockholm University, 2019): table 5 (letters and phonemes), 4.1-4.5 (vowel
-// length, diphthongs, stress, implosives, glottal stop), numerals in the text of 7.1.2; Wikipedia "Lamboya language".
-// Double consonants are single sounds after a short vowel; the stressed vowel is long in an open syllable before a single consonant and at the end of
-// a word of one syllable (tana ˈtaːna, tallu ˈtalu, ro ˈroː). The stress is on the first syllable of the stem: the second syllable of a longer word that begins with
-// the prefixes ka- ha- pa-, else the first. The preglottalization of implosives between vowels, the loss of final i u and the kˣ of k before back vowels are details of
-// careful or casual speech and not written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lamboya", with the implosives and the order (1985: rata ɓandiha ngahu poddopata kabullu
-// limma; 2013: ɗo rata kabullu tauɗa) of Verdizade's texts. duda (2 alone) is as Chan writes it. No zero and no million.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Double consonants are single sounds after a short vowel; the stressed vowel is long in an open syllable before a single consonant and at the end of a word of
+// one syllable (tana ˈtaːna, tallu ˈtalu, ro ˈroː). The stress is on the first syllable of the stem: the second syllable of a longer word that begins with the
+// prefixes ka- ha- pa-, else the first. The preglottalization of implosives between vowels, the loss of final i u and the kˣ of k before back vowels are details
+// of careful or casual speech and not written. No zero and no million.
+// 0 is read in Indonesian; this is our choice.
 name = Lamboya
 alias = laboya lmy-id
 script = Latn
 status = indicative
-gold = lmy_latn_narrow
 apostrophe = ʼ
 thousands = .
 numbers = id

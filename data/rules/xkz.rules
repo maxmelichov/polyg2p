@@ -1,21 +1,17 @@
-// Kurtöp (Bhutan, East Bodish), in the Tibetan-script orthography of the Bhutanese government. The letters stand for the
-// sounds of the modern language; the only thing left out is the vowel a. Tone: a voiceless initial is high, a voiced one
-// low; after a sonorant the tone is free, low when nothing is written and high with ◌́ (ཉེ́་ཝ 'hell', ཉེ་ཝ 'relatives');
-// ཤ is high, ཞ low.
-// Source: https://en.wikipedia.org/wiki/Kurtöp_language#Phonology (after Hyslop's grammar).
-// Notation: ˥ high, ˩ low after the syllable; the palatal stops are the affricates tɕ tɕʰ dʑ, the retroflex stops have no
-// r behind them, ç is ɕ and the open vowel (ɐ) a. Only the first syllable of a word has a tone of its own; the script
-// does not show where a word begins, so every syllable is written with the one that its letters give.
-// Numbers: G. Hyslop in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kurtoep", put into the script by its letter values: the native
-// count by twenties (ཁེ་), 30 50 70 90 as "half short of" the next twenty. From 20 on many speakers use the Dzongkha words instead. By pattern: 31 to 39 and
-// the like as twenty and eleven, 120 to 399, and the hundreds from 400 with ཇ, the word for hundred taken from Dzongkha.
-// 0, 201 to 399, 1,201 to 1,399 and 2,201 to 2,399 are read in Dzongkha; this is our choice, no source for the language says so.
+// Kurtöp (Bhutan, East Bodish), in the Tibetan-script orthography of the Bhutanese government. The letters stand for the sounds of the modern language; the only
+// thing left out is the vowel a. Tone: a voiceless initial is high, a voiced one low; after a sonorant the tone is free, low when nothing is written and high
+// with ◌́ (ཉེ́་ཝ 'hell', ཉེ་ཝ 'relatives'); ཤ is high, ཞ low.
+// Notation: ˥ high, ˩ low after the syllable; the palatal stops are the affricates tɕ tɕʰ dʑ, the retroflex stops have no r behind them, ç is ɕ and the open
+// vowel (ɐ) a. Only the first syllable of a word has a tone of its own; the script does not show where a word begins, so every syllable is written with the one
+// that its letters give.
+// Numbers: the native count by twenties (ཁེ་), 30 50 70 90 as "half short of" the next twenty. From 20 on many speakers use the Dzongkha words instead. By
+// pattern: 31 to 39 and the like as twenty and eleven, 120 to 399, and the hundreds from 400 with ཇ, the word for hundred taken from Dzongkha.
+// 0, 201 to 399, 1,201 to 1,399 and 2,201 to 2,399 are read in Dzongkha; this is our choice.
 name = Kurtöp
 alias = kurtop
 script = Tibt
 thousands = ,
 numbers = dz
-gold = xkz_tibt_narrow
 status = indicative
 
 [classes]

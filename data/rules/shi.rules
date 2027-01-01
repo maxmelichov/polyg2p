@@ -1,16 +1,9 @@
-// Tashelhit (Tashlhiyt, Shilha) in the Latin orthography of the linguists and of IRCAM's transcription. Source:
-// Wikipedia, Shilha language (phoneme tables, numerals; Ridouane 2008 and Roettger 2017 are cited there): words may have
-// no vowel at all, no schwa is written
-// or said as a vowel of its own, and there is no word stress.
+// Tashelhit (Tashlhiyt, Shilha) in the Latin orthography of the linguists and of IRCAM's transcription.
 // The spelling hides emphasis that spreads to unmarked letters (aram arˤam).
-// Numbers: Wikipedia "Shilha language", section Numerals: Berber 1 to 19 (sin d mraw 12), Arabic tens with the Arabic
-// unit first (xmsa w ɛcrin 25), miya, snat id miya 200, alf, sin walfiwn 2000. An older count by twenties (sin idaw
-// ɛcrin 40) is in the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank
-// copy), "Tachelhit".
+// Numbers: Berber 1 to 19 (sin d mraw 12), Arabic tens with the Arabic unit first (xmsa w ɛcrin 25), miya, snat id miya 200, alf, sin walfiwn 2000.
 name = Tashelhit
 alias = shi tashelhiyt tachelhit shilha
 script = Latn
-gold = shi_latn_broad
 thousands = .
 
 [pre]

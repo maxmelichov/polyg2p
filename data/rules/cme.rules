@@ -1,12 +1,9 @@
 // Cerma (Kirma, Gouin; Burkina Faso, Côte d'Ivoire), the alphabet of Burkina Faso.
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Cerma (Gouin)" (sound of each letter; doubled vowels long; ŋy, today ny, is ɲ); French Wikipedia "Cerma" (alphabet of 2014: a tilde
-// marks a nasal vowel, where the book had vowel + n; tone is not written, or acute high, grave low, haček rising, circumflex falling); Wikipedia "Cerma language" (after E. Lauber:
-// n takes the place of the next consonant, i u are nearer to ɪ ʊ in closed syllables, which is not written here).
 // The hyphen before a suffix (nyu-i) is silent. Tone: a mark is read, nothing is guessed.
-// Numbers: E. Soulama and R. Hürlimann in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Cerma", in the spelling: fives and twenties, words for 200 and 2000 (1000 is five times 200).
+// Numbers: fives and twenties, words for 200 and 2000 (1000 is five times 200).
 // 120 to 199 go on by twenties, 400 to 1999 by two hundreds, 4000 up by two thousands (pattern of the list).
 // The rest after two thousands is joined with baa, the link of the list before ten, or 2005 would sound like 10000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Cerma
 alias = cerma kirma gouin
 script = Latn

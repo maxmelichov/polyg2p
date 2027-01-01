@@ -1,8 +1,8 @@
 // Piratapuyo, Waikhana (Vaupés, Colombia; Rio Negro, Brazil).
-// Letters: h = [ʔ] and j = [h], ʉ = [ɨ], c qu = [k], ñ = [ɲ], y = [j], r = [ɾ], between a back or central vowel and a front one [ɺ]; e = [ɛ], [e] before a vowel, k or g; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal.
+// Letters: h = [ʔ] and j = [h], ʉ = [ɨ], c qu = [k], ñ = [ɲ], y = [j], r = [ɾ], between a back or central vowel and a front one [ɺ]; e = [ɛ], [e] before a vowel,
+// k or g; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal.
 // An accent is a high tone (shown ˥), written only to keep two words apart. Hidden: tone elsewhere.
-// Sources: spelling page and phonology of Piratapuyo in "Sistemas fonológicos de idiomas colombianos" (1973, https://archive.org/details/rosettaproject_pir_ortho-1 and …_pir_phon-1).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Piratapuyo.htm: 1 to 4; from 5 on the words come from Portuguese or Spanish: Spanish here, as in the texts of Colombia.
+// Numbers: 1 to 4; from 5 on the words come from Portuguese or Spanish: Spanish here, as in the texts of Colombia.
 name = Piratapuyo
 alias = waikhana
 script = Latn

@@ -1,11 +1,9 @@
 // Luba-Katanga, Kiluba (Democratic Republic of the Congo).
-// Sources: Wikipedia "Luba-Katanga language" (alphabet, phonology, p and b between vowels and before w y); French Wikipedia "Luba-katanga".
-// Tone is written in linguistic texts only; a written mark is read (˥ acute, ˩ grave), nothing is guessed. The macron of some printed texts
-// (bānapabo) is not explained by the sources and is left out.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Luba-Katanga"
-// (N. M. Mpanzu, B. Bukas-Yakabuul); 300 to 500 with the prefix tu- of 200, larger parts joined with ne as in the tens.
+// Tone is written in linguistic texts only; a written mark is read (˥ acute, ˩ grave), nothing is guessed. The macron of some printed texts (bānapabo) is not
+// explained by the sources and is left out.
+// Numbers: 300 to 500 with the prefix tu- of 200, larger parts joined with ne as in the tens.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Luba-Katanga
 alias = lu lu-cd lub-cd kiluba
 script = Latn

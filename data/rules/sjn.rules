@@ -1,15 +1,12 @@
 // Sindarin (J. R. R. Tolkien) in Tolkien's Latin spelling.
-// Sources: Wikipedia "Sindarin" (consonants, spelling conventions, vowels, diphthongs, stress); numerals from
-// Wiktionary, number list for Sindarin.
-// c [k], ch [χ], dh [ð], th [θ], ph [f], f [v] at the end and before n, lh [ɬ], rh [r̥], hw [ʍ], y [ʏ yː], i [j] at the start before a vowel,
-// ng [ŋ] at the end, else [ŋɡ]. Circumflex and acute mark length. ll inside a word can be [ll] or [ɬ] (by etymology): written [ll].
+// c [k], ch [χ], dh [ð], th [θ], ph [f], f [v] at the end and before n, lh [ɬ], rh [r̥], hw [ʍ], y [ʏ yː], i [j] at the start before a vowel, ng [ŋ] at the end,
+// else [ŋɡ]. Circumflex and acute mark length. ll inside a word can be [ll] or [ɬ] (by etymology): written [ll].
 // Stress as in Latin: the penult if it is heavy, else the antepenult.
 name = Sindarin
 alias = sindarin
 script = Latn
 thousands = ,
 status = indicative
-gold = wikt_sjn
 
 [classes]
 V = a e i o u y á é í ó ú ý

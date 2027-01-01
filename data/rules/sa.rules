@@ -1,16 +1,11 @@
-// Sanskrit, the Classical pronunciation as taught today (Paninian phonetics, quantity kept), Devanagari. Vedic spelling is
-// read the same way: the accent marks ॑ ॒ change nothing, ळ is ɭ.
-// Sources: en.wikipedia.org Sanskrit (read 2026-12-22): sounds, anusvara, the Classical stress rule; W. D. Whitney,
-// "Sanskrit Grammar", chapter VI (Wikisource, public domain): §478b for the compounds with -adhika-. Number words:
-// AI4Bharat indic-numtowords (MIT) for 0 to 99. Symbols: Unicode CLDR; decimal and minus are the Sanskrit words that
-// CLDR has for Hindi.
-// Every letter is read, so there is no vowel to guess: a is the short central ɐ, ā ɑː, e and o are long, ai au are
-// ɑj ɑw. What the letters do not show: anusvara is the nasal of the next stop and m at the end, a nasal vowel before
-// sibilants, h, r; the stress is the weight rule: the last heavy syllable of the fourth, third and second from the end.
+// Sanskrit, the Classical pronunciation as taught today (Paninian phonetics, quantity kept), Devanagari. Vedic spelling is read the same way: the accent marks ॑
+// ॒ change nothing, ळ is ɭ.
+// Every letter is read, so there is no vowel to guess: a is the short central ɐ, ā ɑː, e and o are long, ai au are ɑj ɑw. What the letters do not show: anusvara
+// is the nasal of the next stop and m at the end, a nasal vowel before sibilants, h, r; the stress is the weight rule: the last heavy syllable of the fourth,
+// third and second from the end.
 name = Sanskrit
 alias = san sa-in
 script = Deva
-gold = san_deva_broad
 decimal = दशमलव
 thousands = ,
 minus = ऋण
@@ -434,7 +429,7 @@ $ = डॉलर
 ¥ = येन
 
 [units]
-// words: Wiktionary, the translation of kilometre; the Hindi words (Unicode CLDR, hi) for the others
+// words: the Hindi words for the others
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

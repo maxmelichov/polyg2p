@@ -1,11 +1,9 @@
 // Aghem (Wum, Cameroon), alphabet of the Aghem Language Development Committee (2010).
-// Sources: French Wikipedia "Aghem (langue)" (the letters and the tone marks, after the Committee's alphabet chart); D. Thormoset, "Phonological
-// Reconstruction and the Aghem Central Vowels" (SIL, 2008): sounds, gh is ɣ, ʉ ɨ are the close central vowels; Wikipedia "Aghem language"
-// (consonants) and "General Alphabet of Cameroon Languages" (value of ch j sh zh ny and the other letters, long vowels written double).
-// Tone marks: grave ˩, macron ˧, circumflex ˥˩, caron ˩˥; the high tone is the only one without a mark: a vowel without one is ˥ in a word that has marks, else it gets no sign.
-// ʉ is phonetically close to ɵ (Thormoset). uw is a letter of its own in the alphabet (aghuw "foot"), its exact value is not stated: read u + w.
-// ɔ stands for ɔ and ɒ. No numbers: the two lists in Chan's collection disagree and the Committee's spelling of them is not known.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Tone marks: grave ˩, macron ˧, circumflex ˥˩, caron ˩˥; the high tone is the only one without a mark: a vowel without one is ˥ in a word that has marks, else
+// it gets no sign.
+// ʉ is phonetically close to ɵ. uw is a letter of its own in the alphabet (aghuw "foot"), its exact value is not stated: read u + w.
+// ɔ stands for ɔ and ɒ.
+// Digits are read in English; this is our choice.
 name = Aghem
 alias = aghem-cm wum-aghem
 script = Latn

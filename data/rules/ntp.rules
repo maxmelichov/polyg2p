@@ -1,14 +1,11 @@
-// Northern Tepehuan (Ódami; Chihuahua, Mexico) in the SIL spelling: ʌ = [ɨ], c qu = [k], v = [v], j = [x], x = [ʃ], ñ, ch, doubled vowels long.
-// Sources: Wikipedia "Tepehuán language", Northern Tepehuan (sounds after Bascom 1982), es.wikipedia "Idioma tepehuano"; Numeralbank copy of Chan's "Numeral Systems of
-// the World's Languages", "Northern Tepehuan" (A. Carrillo and Z. Estrada 2009: v and b, x, doubled vowels in words). No page sets letters and sounds side by side:
-// they are paired by the five vowels (ʌ is the only letter left for [ɨ]) and by the Spanish values of the consonants.
+// Northern Tepehuan (Ódami; Chihuahua, Mexico) in the SIL spelling: ʌ = [ɨ], c qu = [k], v = [v], j = [x], x = [ʃ], ñ, ch, doubled vowels long. No page sets
+// letters and sounds side by side: they are paired by the five vowels (ʌ is the only letter left for [ɨ]) and by the Spanish values of the consonants.
 // t and d are palatal [tʲ dʲ] in some words: not shown. The accent is written rarely; no rule for stress was found: a mark only there.
-// The school spelling is read too (ï bh dh rh th k for ʌ v d l t c): "Vocabulario de apoyo a la escritura en la lengua ódami" (2015; in Spanish: the 28 letters; that ë ï bh dh rh th
-// stand for sounds unknown in Spanish, not which; https://site.inali.gob.mx/publicaciones/vocabulario_odami.pdf). They are paired with the older letters by the same words: ïmo ʌmo, bhaibuxthaama baivustaama,
-// and rh stands for the l of loans (Dorrorhi Dolores, papeerhi paper). ë is read e.
-// Numbers by twenties: the same list, "Tepehuan-Northern" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tepehuan-Northern.htm), put into the spelling of
-// the texts (gooca, maacova and baivustaama occur there, the others do not). 31 to 39 and 41 to 99 between the tens are not listed there: formed by its rule. From 100 on
-// Spanish (siento, mil there). Zero is Spanish.
+// The school spelling is read too (ï bh dh rh th k for ʌ v d l t c): "Vocabulario de apoyo a la escritura en la lengua ódami" (2015; in Spanish: the 28 letters;
+// that ë ï bh dh rh th stand for sounds unknown in Spanish, not which). They are paired with the older letters by the same words: ïmo ʌmo, bhaibuxthaama
+// baivustaama, and rh stands for the l of loans (Dorrorhi Dolores, papeerhi paper). ë is read e.
+// Numbers by twenties: the same list, "Tepehuan-Northern", put into the spelling of the texts (gooca, maacova and baivustaama occur there, the others do not). 31
+// to 39 and 41 to 99 between the tens are not listed there: formed by its rule. From 100 on Spanish (siento, mil there). Zero is Spanish.
 name = Northern Tepehuan
 alias = odami ódami ntp-mx
 script = Latn

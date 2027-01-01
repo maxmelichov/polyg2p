@@ -1,10 +1,10 @@
 // Zaghawa (Beria; Chad, Sudan), the Latin alphabet and the Beria script (Beria Giray Erfe).
-// Sources: Wikipedia "Zaghawa language" (alphabet with IPA, sounds, tones, vowel harmony) and "Zaghawa script" (letters with IPA, the line over a vowel, examples);
-// numbers: N. Cyffer in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written with this alphabet.
-// e i o u are the open set ɛ ɪ ɔ ʊ; with a macron they are e i o u, and ā is ə. The macron stands on the first vowel only and counts for the later e i o u of the word (īse = ise).
+// e i o u are the open set ɛ ɪ ɔ ʊ; with a macron they are e i o u, and ā is ə. The macron stands on the first vowel only and counts for the later e i o u of the
+// word (īse = ise).
 // Tone marks: acute high ˥, grave low ˩, circumflex falling, caron rising; no mark, no sign (mid tone, or tone not written). Doubled vowels are long.
 // r is ɾ, rr r, h h (also ħ), j ʒ. The Beria letter Erigo Tamura is ɻ. No stress mark: a tone language.
-// Numbers: tens as "twenties and thirties" (diidi suyi 40, daani suyi 60), a ten or unit joined with gee or ii; from 101 digit by digit except exact hundreds and 1000. No word for 0: Arabic sifir.
+// Numbers: tens as "twenties and thirties" (diidi suyi 40, daani suyi 60), a ten or unit joined with gee or ii; from 101 digit by digit except exact hundreds and
+// 1000. No word for 0: Arabic sifir.
 name = Zaghawa
 alias = beria beri zag-td zag-sd
 script = Latn

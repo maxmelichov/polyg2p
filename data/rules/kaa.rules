@@ -1,11 +1,9 @@
-// Karakalpak (standard), Latin alphabet of 2016. Written from published descriptions:
-// en.wikipedia.org/wiki/Karakalpak_language (Menges 1947 cited there). Phonemic spelling: q ǵ ń x h have
-// their own letters. Word-initial e o ó of native words are je wo wœ (the 2009 alphabet wrote them ye wo wó).
+// Karakalpak (standard), Latin alphabet of 2016. Phonemic spelling: q ǵ ń x h have their own letters. Word-initial e o ó of native words are je wo wœ (the 2009
+// alphabet wrote them ye wo wó).
 // Not shown: stress (final, before the negation; the question particle is a word of its own).
 name = Karakalpak
 alias = qaraqalpaq kaa-latn kaa-uz
 script = Latn
-gold = wikt_kaa
 status = indicative
 decimal = pútin
 minus = minus

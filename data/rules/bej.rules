@@ -1,11 +1,9 @@
 // Beja (Bedawiyet) in the Roman spelling used in Eritrea and by the Red Sea University (Port Sudan).
-// Source: Wikipedia "Beja language" (table of the orthographies, sounds, numbers, after Wedekind, Wedekind and Musa 2004-2007).
-// dh ɖ, th ʈ, sh ʃ, kh x, gh ɣ, kw gw labialised, double vowels long (e and o are always long). A single e only parts letters: deh = d + h,
-// teh = t + h, seh = s + h, keh = k + h. A word that is written with a vowel first begins with ʔ. n takes the place of the next consonant.
-// The pitch accent is not written and not predictable: no accent is given. The Arabic spellings are not read here.
-// Numbers: Wikipedia, and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Beja" (M. Vanhove), for the forms before
-// another word, 21 to 29, 200, 1000 and 2000. Hundreds and tens are set side by side as tens and units are.
-// 0 is read in Arabic; this is our choice, no source for the language says so.
+// dh ɖ, th ʈ, sh ʃ, kh x, gh ɣ, kw gw labialised, double vowels long (e and o are always long). A single e only parts letters: deh = d + h, teh = t + h, seh = s
+// + h, keh = k + h. A word that is written with a vowel first begins with ʔ. n takes the place of the next consonant.
+// The pitch accent is not written and not predictable: no accent is given. The Arabic spellings are not read here. Hundreds and tens are set side by side as tens
+// and units are.
+// 0 is read in Arabic; this is our choice.
 name = Beja
 alias = bedawiyet bedawi bedauye bej-latn
 script = Latn

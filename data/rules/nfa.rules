@@ -1,8 +1,6 @@
 // Dhao (Ndao), island of Ndao off Rote, Indonesia.
-// Sources: Wikipedia "Dhao language" (after C. Grimes and J. Balukh): the practical spelling writes the implosives bʼ dʼ jʼ gʼ, the affricates bβ and ɖʐ bh and dh, ə as è;
-// every vowel is a syllable, the last but one is stressed, a stressed ə lengthens the consonant after it. "Numeral Systems of the World's Languages" (E. Chan); data C. Grimes: numbers.
 // The spelling hides the voiced glottal onset (a doubled first vowel) and the long consonant after ə.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Dhao
 alias = ndao
 script = Latn

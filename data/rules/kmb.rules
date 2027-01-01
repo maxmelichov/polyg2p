@@ -1,12 +1,9 @@
 // Kimbundu (Angola): the alphabet of the Angolan Institute of National Languages (1987) and the older spelling with u i for w y.
-// Sources: the institute's "Quadro geral dos alfabetos em línguas nacionais" (letter, phonetic value); Wikipedia "Kimbundu" (phonology:
-// s z n before i are ʃ ʒ ɲ, l before i is ɾ); French Wikipedia "Kimbundu" (alphabet, u as semivowel).
-// bh is [bʰ]~[ʋ] in the table and the fricative β in the phonology: β is written. Not in the spelling: tone. The circumflex of the older
-// spelling (wê) is left out.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kimbundu" (E. Bonvini; Z. Ntondo after B. Diarra);
-// 300 to 500 with the prefix ji- of 200, thousands from 10,000 with hulukaji.
+// bh is [bʰ]~[ʋ] in the table and the fricative β in the phonology: β is written. Not in the spelling: tone. The circumflex of the older spelling (wê) is left
+// out.
+// Numbers: 300 to 500 with the prefix ji- of 200, thousands from 10,000 with hulukaji.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in Portuguese; this is our choice, no source for the language says so.
+// 0 is read in Portuguese; this is our choice.
 name = Kimbundu
 alias = kmb-ao
 script = Latn

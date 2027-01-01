@@ -1,6 +1,5 @@
 // Ura or Uramät (East New Britain, Papua New Guinea; not the Ura of Vanuatu), the spelling of the New Testament.
-// Sources: Wikipedia "Ura language (Papua New Guinea)" (after Stanton 2007: p t c k and b d ɟ ɡ, m n ɲ ŋ, s l ɾ, vowels i e a ə ɔ u; p t c k are β ɻ ʝ ɣ between vowels; r a trill at
-// the start of a word); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ura" (number words in IPA: against the spelling sägäk, levaet, ruqa, rhäktäm they give ä = ə, v = β, q = ɣ, rh = ɻ, o = ɔ).
+// Letters and sounds: v = β, q = ɣ, rh = ɻ, o = ɔ.
 // v rh q are written for the soft sounds of p t k and are read so wherever they stand; ñ is ɲ, y j, ng ŋ. Stress is not described in the sources opened.
 name = Ura
 alias = uramat uramät ura-png

@@ -1,8 +1,8 @@
 // Northern Kankanay (Sagada and Besao, Mountain Province, Philippines), Latin spelling.
-// Sources: L. Reid, Philippine Minor Languages (1971), sounds of Northern Kankanay (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_xnn_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Northern Kankanay" (transcribed); Wikipedia "Filipino orthography" (ng, hyphen).
-// Four vowels: a, i, o, and e for ə (esa, epat, enem; the language has no e of its own). The glottal stop is a hyphen after a consonant; before a first vowel and between two vowels it is not written and is added (simpoo).
+// Four vowels: a, i, o, and e for ə (esa, epat, enem; the language has no e of its own). The glottal stop is a hyphen after a consonant; before a first vowel and
+// between two vowels it is not written and is added (simpoo).
 // Stress distinguishes words and is not written. The guide of the Komisyon sa Wikang Filipino is for the Kankanaey of Benguet, which writes ë.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Northern Kankanay
 alias = sagada-igorot western-bontoc kankanaey-northern xnn-ph
 script = Latn

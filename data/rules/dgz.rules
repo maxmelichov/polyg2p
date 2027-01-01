@@ -1,6 +1,4 @@
 // Daga (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Daga" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (each letter with its sound; s is the sound that t has before e and i; allophones after J. and E. Murane 1972);
-// Wikipedia "Daga language" (the same sounds; r is a tap, v from w before e and i); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Daga" (D. Jesudason: number words).
 // v is β, n before k and g is ŋ. Stress is not described in the sources opened: none is marked.
 // Numbers count hands, feet and men: 20 apunu daiton "one man".
 name = Daga

@@ -1,11 +1,8 @@
 // Totontepec Mixe (Ayöök, Oaxaca): the spelling with ä ë ö ü and v; c and qu of the older books and w ï of newer ones are read as well.
-// Sources: Wikipedia "Totontepec Mixe" (letters, palatalized series); J. C. Crawford's "Sonidos" in A. and L. Schoenhals, "Vocabulario mixe de Totontepec"
-// (1965, Rosetta Project copy): nine vowels; x retroflex; the letters for the vowels between a and e, below o, and u with the lips of i.
-// ä is æ, ë is ə, ü (ï) is ɨ. ö is ɔ, the vowel below o of the vocabulary: Wikipedia's table leaves this letter out.
-// Consonant + y is one palatalized sound, also at the end of a word. v (w) is β. Doubled vowels are long, ' is a glottal stop (creaky vowels are not
-// told apart). d and g are written where t and k are voiced, so t and k between vowels stay voiceless. No stress is marked: no source gives a rule.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Totontepec Mixe", in this spelling: 1 to 100 by twenties, 200, and
-// Spanish mil; 300 to 900 are formed like 200. Zero is the Spanish cero.
+// ä is æ, ë is ə, ü (ï) is ɨ.
+// Consonant + y is one palatalized sound, also at the end of a word. v (w) is β. Doubled vowels are long, ' is a glottal stop (creaky vowels are not told apart).
+// d and g are written where t and k are voiced, so t and k between vowels stay voiceless. No stress is marked: no source gives a rule.
+// Numbers: 1 to 100 by twenties, 200, and Spanish mil; 300 to 900 are formed like 200. Zero is the Spanish cero.
 name = Totontepec Mixe
 alias = ayöök mto-mx
 script = Latn

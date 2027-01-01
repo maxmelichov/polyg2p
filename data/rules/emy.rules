@@ -1,12 +1,8 @@
-// Classic Maya (the language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in
-// sign transliteration (pa-ka-la, AJAW-wa).
-// Sounds: https://en.wikipedia.org/wiki/Classic_Maya_language (table): j is the velar x and h the glottal h, x is ʃ, ch tʃ, tz ts, an
-// apostrophe after a consonant an ejective, b the implosive ɓ, an apostrophe after a vowel ʔ, doubled vowels long; no word starts with
-// a vowel, a ʔ stands in front (ajaw ʔaxˈaw). Spelling and stress (last syllable): H. Kettunen and C. Helmke, Introduction to Maya
-// Hieroglyphs (2020), https://www.mesoweb.com/resources/handbook/IMH2020.pdf , notes on orthography, appendices G and I.
-// In sign transliteration the vowel of the last sign is silent (pa-ka-la pakˈal), and a consonant sign that repeats the end of a word
-// sign is not read twice (AJAW-wa ʔaxˈaw); vowel length from unlike vowels (ba-ki) is not worked out.
-// Numbers: 0 to 20 as in Spanish Wikipedia "Maya clásico" (the forms with ch: chaʼ, chan; others are kaʼ, kan, ox, wuk, bolon); their reading is debated. From 21 on digit by digit.
+// Classic Maya (the language of the inscriptions, 3rd to 9th centuries), in transcription (k'uhul ajaw, yaxuun bahlam) and in sign transliteration (pa-ka-la,
+// AJAW-wa).
+// Sounds: j is the velar x and h the glottal h, x is ʃ, ch tʃ, tz ts, an apostrophe after a consonant an ejective, b the implosive ɓ, an apostrophe after a vowel
+// ʔ, doubled vowels long; no word starts with a vowel, a ʔ stands in front (ajaw ʔaxˈaw). Spelling and stress (last syllable): vowel length from unlike vowels
+// (ba-ki) is not worked out. From 21 on digit by digit.
 name = Classic Maya
 script = Latn
 thousands = ,

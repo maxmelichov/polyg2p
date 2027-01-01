@@ -1,4 +1,4 @@
-# author-written adversarial sentences, not from any corpus. sentence <TAB> word <TAB> reading [<TAB> must]. The first occurrence of word is scored; readings are named in data/en_homograph.tsv.
+# sentence <TAB> word <TAB> reading [<TAB> must]. The first occurrence of word is scored; readings are named in data/en_homograph.tsv.
 Lead is a metal.	lead	metal	must
 He lead the sheep to the meadow.	lead	metal	must
 Lead can cause effects on your brain.	lead	metal	must

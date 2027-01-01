@@ -1,16 +1,12 @@
-// Swiss German (Alemannic) in the spelling of Dieth (Schwyzertütschi Dialäktschrift, 1938, second edition 1986), with the
-// sounds of Zurich German. The looser spellings nearer to Standard German (h and ie for long vowels, single letters) are common;
-// h after a vowel is read as length, the rest as written.
-// Sources: German Wikipedia "Dieth-Schreibung" (letters, doubling, y, grave accent, tilde), Wikipedia "Zürich German" and
-// "Swiss German" (phonemes, e before r and ch, stress), "Help:IPA/Alemannic German" (examples). Numbers: Wikivoyage "Swiss German
-// phrasebook".
-// b d g are strong before another strong consonant (gseit k), elsewhere the weak voiceless stops (written b d ɡ here); pp tt gg the strong ones; k ck are kx, ch is x everywhere.
-// What the spelling does not show: other dialects (Bern l as u, Basel kh and no ü), whether ei is Standard German ei (æi) or
-// Zurich ei; long vowels written with one letter.
+// Swiss German (Alemannic) in the spelling of Dieth, with the sounds of Zurich German. The looser spellings nearer to Standard German (h and ie for long vowels,
+// single letters) are common; h after a vowel is read as length, the rest as written.
+// b d g are strong before another strong consonant (gseit k), elsewhere the weak voiceless stops (written b d ɡ here); pp tt gg the strong ones; k ck are kx, ch
+// is x everywhere.
+// What the spelling does not show: other dialects (Bern l as u, Basel kh and no ü), whether ei is Standard German ei (æi) or Zurich ei; long vowels written with
+// one letter.
 name = Swiss German
 alias = alemannic swiss-german gsw-ch
 script = Latn
-gold = gsw_latn_broad
 decimal = komma
 thousands = ,
 
@@ -33,7 +29,7 @@ ck > kk
 tz > zz
 ß > ss
 qu > kw
-// à is a letter of the Alsatian spelling (Orthal), and Alsatian has no kx: k, here q, after qu > kw (Wikipedia, "Alsatian dialect")
+// à is a letter of the Alsatian spelling (Orthal), and Alsatian has no kx: k, here q, after qu > kw
 k > q / à{*}*_ | _{*}*à
 qq > q
 // unstressed prefixes
@@ -201,8 +197,8 @@ rh > r
 s > s
 ss > s
 sp > ʃ p / _{V} | _[rl]
-// st and sp are always scht, schp, also where a compound is written with st: Bernstäi, Feststoff, Kunst (Alemannic Wikipedia "Züritüütsch", Ortografii);
-// after a vowel st is left, there it is mostly the ending -t of a verb (blaast) or a foreign word
+// st and sp are always scht, schp, also where a compound is written with st: Bernstäi, Feststoff, Kunst; after a vowel st is left, there it is mostly the ending
+// -t of a verb (blaast) or a foreign word
 st > ʃ t / {C}_{V} | {C}_r{V} | [nrl]_# | #_ | #g_ | #b_ | #gə_ | #bə_ | #fər_ | #ər_ | #vor_ | #zue_ | #ab_ | #uf_ | #aa_ | #zrugg_
 ʃ > ʃ
 ʃʃ > ʃ

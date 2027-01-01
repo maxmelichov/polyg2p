@@ -1,16 +1,9 @@
-// Newar (Nepal Bhasa), the Kathmandu standard, Devanagari.
-// Sources: en.wikipedia.org Newar_language (read 2026-12-22): sounds. The values of visarga, anusvara and य after a
-// vowel and the stress are checked only on the dev part of the gold. Number words: A. Hale's list in
-// E. Chan, "Numeral Systems of the World's Languages" (bound roots 1 to 90, 100, 200, 1000, 2000), with the classifier -गू of
-// new.wikipedia.org (नीगू, झिंछगू), the other multiples in the same way. From 100,000 on the digits are read, and from 70,000 to 70,999, which would sound like 7,000. Zero, 100 (सछि), the decimal word
-// and per cent: new.wikipedia.org (pages ०, र्‍यासनल ल्या, अर्घाखाँची जिल्ला). Minus and the other symbols have no source of their own: the Nepali words of Unicode CLDR.
-// The spelling is close to the sound: the inherent vowel ə is always read, also at the end; visarga is only length
-// (पलः pələː), anusvara a long nasal vowel (पतिं pətĩː), chandrabindu a short one; a vowel with य् is a long front vowel
-// (भाय् bʱæː, फय् pʰɛː); ə after w is ɔ (वचु wɔt͡ɕu). आ इ उ are short, ई ऊ long.
+// Newar (Nepal Bhasa), the Kathmandu standard, Devanagari. From 100,000 on the digits are read, and from 70,000 to 70,999, which would sound like 7,000.
+// The spelling is close to the sound: the inherent vowel ə is always read, also at the end; visarga is only length (पलः pələː), anusvara a long nasal vowel (पतिं
+// pətĩː), chandrabindu a short one; a vowel with य् is a long front vowel (भाय् bʱæː, फय् pʰɛː); ə after w is ɔ (वचु wɔt͡ɕu). आ इ उ are short, ई ऊ long.
 name = Newar
 alias = nwr newari nepal-bhasa
 script = Deva
-gold = new_deva_narrow
 decimal = दशमलव
 thousands = ,
 minus = ऋणात्मक
@@ -325,7 +318,7 @@ $ = डलर
 ° = डिग्री
 
 [units]
-// words: Wiktionary, the translation of millimetre; the Nepali words (Unicode CLDR, ne) for the others
+// words: the Nepali words for the others
 km = किलोमिटर
 m = मिटर
 cm = सेन्टिमिटर

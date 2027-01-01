@@ -1,17 +1,11 @@
-// Garifuna: ü = [ɨ], ñ = [ɲ], ch, r = [ɾ], y = [j], e o mostly
-// open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y between i and a is weak.
-// Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words
-// have the first: fáluma, uguchili; the spelling often leaves the accent out).
-// Sources: M. R. Abtahian, "Garifuna", Journal of the IPA 54 (2024), CC BY 4.0: letters after Cayetano 1993, stress that is mostly predictable but
-// contrastive; the accents in its text (áfayahati, hérebei against lanagu, luagu, lugustu) mark a stress on the first of three or more syllables, so
-// the second is the unmarked place. It has ɹ in Belize; the tap here is that of Honduras and Guatemala. p t k are aspirated in Belize, not written.
-// Number words: B. Gosse, "El Garífuna del lado del Atlántico" (iglesiacatolica.org.gt, in Spanish), 1 to 17, 100, 1000; R. Reeck and E. Barrett in
-// Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Garifuna"; Wikipedia "Garifuna language", section Numerals.
+// Garifuna: ü = [ɨ], ñ = [ɲ], ch, r = [ɾ], y = [j], e o mostly open but written [e o]. A vowel before n or m and a consonant, or before n at the end, is nasal. y
+// between i and a is weak.
+// Stress: where written, else the first syllable in words of two syllables and the second in longer ones (many longer words have the first: fáluma, uguchili; the
+// spelling often leaves the accent out). It has ɹ in Belize; the tap here is that of Honduras and Guatemala. p t k are aspirated in Belize, not written.
 name = Garifuna
 alias = garifuna
 script = Latn
 thousands = ,
-gold = cab_wikt
 status = indicative
 apostrophe = ʼ
 

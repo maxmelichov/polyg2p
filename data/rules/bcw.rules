@@ -1,10 +1,8 @@
 // Bana (Baza; Cameroon, Nigeria).
-// Sources: French Wikipedia "Bana (langue tchadique)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
-// Wikipedia "Bana language" (sounds); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bana" (second list, in the spelling).
-// sl zl are ɬ ɮ, ts dz t͡s d͡z, c j t͡ʃ d͡ʒ, vb ⱱ, gh ɣ, ʼ ʔ (Wikipedia has a uvular ʁ for gh and χ for h). kw gw ghw ʼw ky gy mb ng are read letter by letter.
+// sl zl are ɬ ɮ, ts dz t͡s d͡z, c j t͡ʃ d͡ʒ, vb ⱱ, gh ɣ, ʼ ʔ. kw gw ghw ʼw ky gy mb ng are read letter by letter.
 // The language has four tones, which the spelling does not write. The analysis behind the sound table has three vowels only; the letters are read as written.
 // Numbers: lə joins the units to ten; from 20 on the unit has the ending -ti (source). That the rest after a hundred follows with lə is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Bana
 alias = baza koma-kabana
 script = Latn

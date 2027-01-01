@@ -1,12 +1,6 @@
-// Kumaoni, the Central Pahari language of Almora and Nainital, Devanagari.
-// Sources: en.wikipedia.org Kumaoni_language (read 2026-12-22): sounds (after D. D. Sharma 1985, 1989) and the romanized
-// examples (लेखनू lekhnu, भल bhal). Number words: the Kumauni lists in E. Chan,
-// "Numeral Systems of the World's Languages" (1 to 30, the tens, 100, 1000) and the Kumaoni list of the South Asian
-// Numeral Database (SAND, 31 to 99, लाख, करोड़); both give sounds only, the spelling here is written from them. 0, decimal,
-// minus and the symbols are the Hindi words of Unicode CLDR.
-// G. A. Grierson, "Linguistic Survey of India" IX, part 4 (1916, archive.org dli.pahar.2036), pages 113 to 116, standard dialect of Almora:
-// the inherent vowel is silent at the end and said inside the word (hamaro, janama marana, balaka-le); long final vowels are short
-// (chelo, cheli, roto), and a long vowel is shortened before such a syllable, though the letters do not show it.
+// Kumaoni, the Central Pahari language of Almora and Nainital, Devanagari. Number words: both give sounds only, the spelling here is written from them.
+// The inherent vowel is silent at the end and said inside the word (hamaro, janama marana, balaka-le); long final vowels are short (chelo, cheli, roto), and a
+// long vowel is shortened before such a syllable, though the letters do not show it.
 // ऐ औ are short ɛ ɔ, आ is ɑː, ण ɳ, ळ ɭ, श ष ʃ (s for many speakers), म्ह न्ह ल्ह one breathy sound. No source states the stress: none is written.
 name = Kumaoni
 alias = kumauni kfy-in
@@ -249,7 +243,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

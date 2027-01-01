@@ -1,9 +1,7 @@
-// Koreguaje (Korebajʉ; Caquetá, Colombia) in the alphabet of the school books: ch = the voiced [d͡ʒ], c qu = [k], k = the aspirated [kʰ], t = [tʰ], ph = [pʰ], jm jn jñ =
-// voiceless [m̥ n̥ ɲ̥], j = [h], ' = [ʔ], ʉ (older ɨ, u with a line) = [ɨ], v = [β], tilde = nasal vowel; cu before a vowel = [kʷ].
-// Nasality is written once: from a tilde or m n ñ it runs on through the word until p t k r s (Young, Cook and Gralow), which is added here. It also runs back, but only inside a root (seme is all nasal,
-// see-mʉ has oral e): the spelling does not show the seam, so vowels before m n ñ stay as written. The spelling hides high and low tone.
-// Sources: F. Gralow, "Un bosquejo del idioma koreguaje" (1993; in Spanish: every letter); C. Young, D. Cook and F. Gralow, "Fonología del coreguaje" (1984; in Spanish:
-// sounds, tone, nasality); Wikipedia "Koreguaje language" (sounds, rounded consonants).
+// Koreguaje (Korebajʉ; Caquetá, Colombia) in the alphabet of the school books: ch = the voiced [d͡ʒ], c qu = [k], k = the aspirated [kʰ], t = [tʰ], ph = [pʰ], jm
+// jn jñ = voiceless [m̥ n̥ ɲ̥], j = [h], ' = [ʔ], ʉ (older ɨ, u with a line) = [ɨ], v = [β], tilde = nasal vowel; cu before a vowel = [kʷ].
+// Nasality is written once: from a tilde or m n ñ it runs on through the word until p t k r s, which is added here. It also runs back, but only inside a root
+// (seme is all nasal, see-mʉ has oral e): the spelling does not show the seam, so vowels before m n ñ stay as written. The spelling hides high and low tone.
 // ju before a vowel may sound like the voiceless w ([ʍ]); it is read [hw]. r is a tap.
 // No [num]: the number words change with the class of the thing counted and Spanish ones are used; digits are read in Spanish.
 name = Koreguaje

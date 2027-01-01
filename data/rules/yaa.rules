@@ -1,13 +1,10 @@
-// Yaminahua (Peru, Brazil, Bolivia) in the alphabet of its primer: a ch e f i j k m n o p r s sh t ts x y and the tilde. e = [ɯ], o = [u] (between Spanish o and u), f = [ɸ],
-// x = [ʂ], sh = [ʃ], j = [h], y = [j], r = the tap (also [l]). A tilde is a nasal vowel.
-// k between vowels is [ʔ]; when that happens in two syllables running, only the first, third and so on are. m and n are [mb] and [nd] (or b, d) unless a nasal vowel follows in the
-// word, where f is [w̃] and y [ɲ] as well. Words with letters of Spanish keep their m and n;
-// in them é and ó are [e] and [o].
+// Yaminahua (Peru, Brazil, Bolivia) in the alphabet of its primer: a ch e f i j k m n o p r s sh t ts x y and the tilde. e = [ɯ], o = [u] (between Spanish o and
+// u), f = [ɸ], x = [ʂ], sh = [ʃ], j = [h], y = [j], r = the tap (also [l]). A tilde is a nasal vowel.
+// k between vowels is [ʔ]; when that happens in two syllables running, only the first, third and so on are. m and n are [mb] and [nd] (or b, d) unless a nasal
+// vowel follows in the word, where f is [w̃] and y [ɲ] as well. Words with letters of Spanish keep their m and n; in them é and ó are [e] and [o].
 // The spelling hides the tone, high and low, which tells words apart.
-// Sources: L. Eakin, "Lecciones para el aprendizaje del idioma yaminahua" (ILV 1991; in Spanish: chapter III, letter by letter, https://archive.org/details/rosettaproject_yaa_ortho-1);
-// es.wikipedia "Idioma yaminahua" (vowels, tone).
-// Numbers: N. Faust in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Yaminahua"): 1 to 5, Spanish now used above, and for zero.
-// 0 and the numbers above 5 are read in Spanish; this is our choice, no source for the language says so.
+// Numbers: 1 to 5, Spanish now used above, and for zero.
+// 0 and the numbers above 5 are read in Spanish; this is our choice.
 name = Yaminahua
 alias = yaminawa yaa-pe
 script = Latn

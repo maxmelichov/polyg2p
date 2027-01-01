@@ -1,9 +1,6 @@
 // Eastern Cham (Phan Rang Cham, Vietnam) in the Cham script (Akhar Thrah).
-// Sources: Wikipedia "Cham script" (consonants, inherent vowels, finals, names of the digits) and "Cham language"; R. Ishida, "Eastern Cham orthography notes" (r12a.github.io; vowel
-// signs and finals); M. Everson, "Proposal for encoding the Cham script" (ISO/IEC N3120, 2006, after Bùi Khánh Thế: ꨧ sounds as ꨔ tʰ, a last ꩀ is mostly the
-// glottal stop, ꨥ is also a final); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Marc Brunelle; number words).
-// A letter has the vowel a, the plain nasals ꨊ ꨐ ꨗ ꨟ have ɨ. The series b d ɟ ɡ is written voiced: today it is p t c k with a low, breathy register on the vowel (Chan: twa 2),
-// which is not written. Colloquial speech drops the first syllable of many words (tajuh 7 is cuh); the file reads what is spelled. No stress.
+// A letter has the vowel a, the plain nasals ꨊ ꨐ ꨗ ꨟ have ɨ. The series b d ɟ ɡ is written voiced: today it is p t c k with a low, breathy register on the vowel
+// (twa 2), which is not written. Colloquial speech drops the first syllable of many words (tajuh 7 is cuh); the file reads what is spelled. No stress.
 name = Eastern Cham
 alias = phan-rang-cham cjm-vn
 script = Cham
@@ -142,7 +139,7 @@ L = ꨀ ꨁ ꨂ ꨃ ꨄ ꨅ ꨆ ꨇ ꨈ ꨉ ꨊ ꨋ ꨌ ꨍ ꨎ ꨏ ꨐ ꨑ ꨒ 
 none
 
 [words]
-// 6: the spelling has nâ, Chan and the name of the digit (Wikipedia) have a
+// 6: the spelling has nâ
 ꨗꩌ nam
 
 [num]

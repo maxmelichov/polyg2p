@@ -1,13 +1,9 @@
-// Koryak (Chawchuven), Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. A word cannot begin with a vowel and vowels do not meet: a glottal stop
-// is read there. Surface vowels: а is [æ] before й ч and soft consonants, [ɑ] before ŋ and [ɐ] at
-// the end, у [ʊ], и [ɪ] before ŋ and at the end.
+// Koryak (Chawchuven), Cyrillic with вʼ [w], гʼ [ʕ], ӄ, ӈ. A word cannot begin with a vowel and vowels do not meet: a glottal stop is read there. Surface vowels:
+// а is [æ] before й ч and soft consonants, [ɑ] before ŋ and [ɐ] at the end, у [ʊ], и [ɪ] before ŋ and at the end.
 // Consonants are soft before и е ё ю я; final к is preaspirated.
-// Stress: words of two syllables on the first, longer ones on the last but one, with exceptions (Жукова 1972, 1997, in ru.wikipedia.org
-// "Корякский язык").
-// Sources: Wikipedia "Koryak language", Chan, Numeral Systems (S. Kodzasov, V. Dedyk; number words).
+// Stress: words of two syllables on the first, longer ones on the last but one, with exceptions (Жукова 1972, 1997).
 name = Koryak
 script = Cyrl
-gold = wikt_kpy
 status = indicative
 apostrophe = ʼ
 

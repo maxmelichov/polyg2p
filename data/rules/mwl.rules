@@ -1,12 +1,9 @@
-// Mirandese in the official spelling (Convenção Ortográfica da Língua Mirandesa, 1999, with its addendum), central variety.
-// Sources: Wikipedia "Mirandese language" (table of letters, consonants with spellings, the seven sibilants, final o); Portuguese Wikipedia
-// "Língua mirandesa". Numbers: the forms of the Mirandese Wikipedia (dezasseis, dezassiete, dezuito, dezanuobe, uitenta, nobenta i nuobe,
-// ciento i dous, duzientos, uitocientos); 600 and 900 by the same pattern.
+// Mirandese in the official spelling, central variety. Numbers: 600 and 900 by the same pattern.
 // c ç are the laminal s̻, z z̻; s ss are the apical s̺, s between vowels z̺. x ʃ, ch t͡ʃ, j and g before e i ʒ, lh ʎ, nh ɲ, y j. No v: b.
 // A vowel before n or m and a consonant, or before final n, is nasal; ũa (also typed ua) is ũŋa. A final o or os is read u.
 // Written as phonemes: b d ɡ also where they are spirants; weak a e (ɐ, ɨ in speech) stay a e, as the source gives no condition.
-// Stress as in Portuguese, on whose spelling this one is based: the written accent; last after l r z ç i u and a nasal vowel, else the penult;
-// final -an -en are unstressed verb endings, except -ien.
+// Stress as in Portuguese, on whose spelling this one is based: the written accent; last after l r z ç i u and a nasal vowel, else the penult; final -an -en are
+// unstressed verb endings, except -ien.
 name = Mirandese
 alias = mwl-pt mirandes
 script = Latn

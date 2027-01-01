@@ -1,12 +1,8 @@
 // Dagbani (Ghana), orthography of the Orthography Committee (1998).
-// Sources: Wikipedia "Dagbani language" (alphabet, phonemes, allophones); Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Dagbani (letters with their sounds).
 // The spelling does not write tone; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
 // The apostrophe stands for a dropped vowel (sal' for sala, luɣ' for luɣa) and is silent.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dagbani"; the spelling of 1 to 30 as in the article titles
-// of the Dagbani Universal Declaration of Human Rights. The million as in articles of the Dagbani
-// Wikipedia (miliyɔŋ yini, miliyɔŋ dibaa ayi, miliyɔŋ pihita ni yini). Units 8 and 9 count down from the next ten (pihita ayi ka = 28).
-// 101 to 199 are kɔɣim and the rest (kɔɣim yini, kɔɣimpia, kɔɣimpihinu), 9 awɛi: "Kalinli", the page on numbers of the Dagbani Wikipedia, after T. Naden's dictionary.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: the spelling of 1 to 30 titles of the Dagbani Universal Declaration of Human Rights. Units 8 and 9 count down from the next ten (pihita ayi ka = 28).
+// 0 is read in English; this is our choice.
 name = Dagbani
 alias = dagbanli dagomba dag-gh
 script = Latn

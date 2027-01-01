@@ -1,10 +1,7 @@
-// Na'vi (Paul Frommer, 2009). It has no ISO 639 code; the private-use tag art-x-navi is used.
-// Sources: Wikipedia "Na'vi grammar" (letters with their sounds, both spellings, diphthongs); numbers from Wikibooks "Na'vi/Numbers".
+// Na'vi. It has no ISO 639 code; the private-use tag art-x-navi is used.
 // px tx kx ejectives, ts [ts], ng [ŋ], ' [ʔ], ä [æ], ì [ɪ], e [ɛ], rr ll syllabic, r [ɾ], y [j]. The spelling with c g x for ts ng is not read.
 // The stress is distinctive (túte, tuté) and normally not written: only a written acute gives a stress mark.
-// The numbers are octal: 8 vol, 64 zam, 512 vozam, 4096 zazam. The rest is joined to zam, vozam and zazam, which lose their m before it except
-// before -aw (zamaw, zamun, zavolaw, mezavolaw): W. Annis, "Horen Lì'fyayä leNa'vi", 4.1.3. zazam is the last power of eight with a
-// word there: numbers from 32,768 on are not read.
+// The numbers are octal: 8 vol, 64 zam, 512 vozam, 4096 zazam. The rest is joined to zam, vozam and zazam.
 name = Na'vi
 alias = navi
 script = Latn

@@ -1,9 +1,6 @@
 // Ibibio (Nigeria), alphabet with ị ụ ọ ʌ ǝ n̄; text typed without the dots and the bar is read as plain i u o n.
-// Source: Wikipedia "Ibibio language" (alphabet with letter values, phonology, numerals).
 // Written tone marks are read (˥ high, ˧ mid, ˩ low, ˩˥ rising, ˥˩ falling); ordinary text has none, and nothing is guessed.
 // The weakening of b t d k between vowels depends on the word structure and is not written, except where the spelling has r, gh.
-// Numbers: Wikipedia "Ibibio language" (0 to 10, 15, the twenties, 1000, 2000) and Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Ibibio" (11 to 19), without the tones.
 name = Ibibio
 alias = ibb-ng
 script = Latn

@@ -2,19 +2,16 @@
 //! word has in its sentence. Language-neutral; only the reading table and the unit
 //! / feature extractors are per language (English: `data/en_homograph.tsv`, word units).
 //!
-//! **Input.** The sentence as the engine sees it after tokenization and number
-//! expansion: one unit per output word (lower-case source word, `^` in front when the
+//! **Input.** The sentence as the engine sees it after tokenization and number expansion: one unit per output word (lower-case source word, `^` in front when the
 //! source word was capitalised) and one unit per punctuation mark that follows it.
-//! `units` builds them from the `Out`s of a sentence; `tools/train_homograph.py` gets
-//! the very same units from `en_homograph --units`, so training and inference cannot
-//! drift. At most `max_len` units are used, centred on the target when longer.
+//! `units` builds them from the `Out`s of a sentence. At most `max_len` units are used, centred on the target when longer.
 //!
 //! **Embedding** (fastText style, no vocabulary file): the sum of hashed feature
 //! vectors per unit (`feature_ids`), plus a learned position. Features are
 //! `w=<word>`, `p2= p3=` prefixes and `s1= s2= s3= s4=` suffixes (only when the word
 //! is longer than the affix, counted in characters), `cap` for a capitalised word and
 //! `T` on the target unit only. Hash: FNV-1a 64 over the UTF-8 bytes of the feature
-//! string, modulo `n_buckets`; the Python trainer uses the same function.
+//! string, modulo `n_buckets`.
 //!
 //! **Network.** The trunk of `tagger::Encoder` (the context tagger's block) and one
 //! linear head read at the target position, one logit per row of the reading table,
@@ -178,7 +175,6 @@ struct Cfg {
 }
 
 /// Features `v2` (the fast "bag" model): hashed feature strings around the target unit, summed embeddings, one hidden layer.
-/// The strings and their order are those of `bag_strings` in tools/train_homograph2.py (documented there).
 const BAG_NF: usize = 112;
 
 fn bag_features(units: &[Unit], t: usize, mut f: impl FnMut(&str)) {
@@ -268,9 +264,8 @@ fn bag_features(units: &[Unit], t: usize, mut f: impl FnMut(&str)) {
 }
 
 
-/// Features `v3` (the round-3 "bag3" model): integer hashing, no strings. Mirror of `v3_ids` in tools/train_homograph3.py, which
-/// documents the template list. `h(x)` = FNV-1a 64 of a unit's lower-case UTF-8 text, `mix` folds 64-bit words FNV-style, a feature id
-/// is `mix(..) % n_buckets`; at most `V3_NF` features, in the order of the Python function.
+/// Features `v3` (the round-3 "bag3" model): integer hashing, no strings. `h(x)` = FNV-1a 64 of a unit's lower-case UTF-8 text, `mix` folds 64-bit words
+/// FNV-style, a feature id is `mix(..) % n_buckets`; at most `V3_NF` features.
 const V3_NF: usize = 80;
 const CLASS_TSV: &str = include_str!("../data/en_classes.tsv");
 const CLS_BOS: u64 = 24;

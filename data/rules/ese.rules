@@ -1,10 +1,8 @@
 // Ese Ejja (Ese Eja; Bolivia, Peru): the older spelling with jj qu cu hu, in which the UN text is written, and the newer one with x k kw w.
-// Sources: Wikipedia "Ese Ejja language" (letter table of the newer spelling, allophones) and es.wikipedia "Idioma ese eja" (sounds; the name ese'ejja is
-// said /eseʔexa/, which gives jj = x); SAPhon, "Ese Ejja (Bolivia)" and "Ese Eja (Peru)" (after Vuillermet 2006, Chavarría 2012).
 // jj and x are x, between i and e it is ɕ, after o xʷ; j is h. b and d are the implosives ɓ ɗ (voiceless in Bolivia). m n are also said mb nd.
 // Two equal vowels are two syllables, not a long vowel. The Spanish letters below "loans" occur in names.
-// Stress falls within the first three syllables and its place is set by the endings of the verb (Rolle and Vuillermet): not marked.
-// Numbers: owe 1 and beka 2; above that Spanish is used (M. Vuillermet in E. Chan, "Numeral Systems of the World's Languages").
+// Stress falls within the first three syllables and its place is set by the endings of the verb: not marked.
+// Numbers: owe 1 and beka 2; above that Spanish is used.
 name = Ese Ejja
 alias = ese-eja ese-ejja huarayo
 script = Latn

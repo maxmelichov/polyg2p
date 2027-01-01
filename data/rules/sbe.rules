@@ -1,9 +1,7 @@
 // Saliba (Sariba and Rogeia islands, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Saliba language (Papua New Guinea)" (table of sounds and letters, allophones, syllables, stress, after Margetts, Mosel and Oetzel); J. Hajek et al., "Saliba-Logea" (Journal of the International
-// Phonetic Association 2025: sounds with their spelling, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Saliba" (R. Oetzel).
 // kw gw pw bw mw are one rounded consonant, y is j, an apostrophe ʔ.
 // Stress: last syllable but one; words of two syllables that end in m have it on the last one. It is light, and in long words uncertain.
-// 0 and the numbers above 99 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 99 are read in Tok Pisin; this is our choice.
 name = Saliba
 alias = saliba logea
 script = Latn

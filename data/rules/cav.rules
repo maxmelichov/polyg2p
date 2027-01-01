@@ -1,10 +1,7 @@
-// Cavineña (Beni and Pando, Bolivia) in the spelling of the texts (c qu cu hu) and in that of the grammar (k kw w): ty = [c], dy = [ɟ], ch = [t͡ɕ], sh = [ɕ], ts, j = [h],
-// r = the lateral flap [ɺ], ll (ry) = [ʎ], ny ñ = [ɲ], u = [ʊ]; w (hu) = [β] before i and e.
+// Cavineña (Beni and Pando, Bolivia) in the spelling of the texts (c qu cu hu) and in that of the grammar (k kw w): ty = [c], dy = [ɟ], ch = [t͡ɕ], sh = [ɕ], ts,
+// j = [h], r = the lateral flap [ɺ], ll (ry) = [ʎ], ny ñ = [ɲ], u = [ʊ]; w (hu) = [β] before i and e.
 // The spelling hides: the two sounds of w. Stress is not described in the sources read: no mark.
-// Sources: es.wikipedia "Idioma cavineño" (letters and sounds after Guillaume 2012); fr.wikipedia "Cavineña" (the same, [β]).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Cavineña" (1 to 30, the
-// tens; 3 to 6 and 10 are from Aymara); from 100 on Spanish
-// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cavinena.htm: cien and mil there, and Spanish numbers now more in use than the native ones). Zero is Spanish.
+// Numbers: from 100 on Spanish (cien and mil there, and Spanish numbers now more in use than the native ones). Zero is Spanish.
 name = Cavineña
 alias = cavineno cavinena cav-bo
 script = Latn

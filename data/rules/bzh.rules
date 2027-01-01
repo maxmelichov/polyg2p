@@ -1,6 +1,6 @@
 // Mapos or Central Buang (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Mapos Buang" (after B. Hooley, 2006: letters and rules); Wikipedia "Mapos Buang language" (tables with the letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Buang (Mapos)" (B. Hooley, 2007; words put into the spelling, as in the texts).
-// b d g ġ j are prenasalised (mb nd ŋɡ ɴɢ ndʒ); ḳ is q, h ʁ, gg ɣ, s tʃ, v β, nġ ɴ, r ɽ; ë is e, ö ɔ, e ɛ. e is also the weak [ə] of unstressed syllables, not told apart in writing.
+// b d g ġ j are prenasalised (mb nd ŋɡ ɴɢ ndʒ); ḳ is q, h ʁ, gg ɣ, s tʃ, v β, nġ ɴ, r ɽ; ë is e, ö ɔ, e ɛ. e is also the weak [ə] of unstressed syllables, not
+// told apart in writing.
 // Double vowels are long. The star marks loanwords in the texts and is silent.
 name = Mapos Buang
 alias = mapos-buang central-buang

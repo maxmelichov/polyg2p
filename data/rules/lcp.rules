@@ -1,13 +1,11 @@
 // Western Lawa (Pa Pae and La-up, Mae Hong Son, Thailand), Thai letters in the spelling of the Royal Society of Thailand.
-// Sources: Thai Wikipedia "ภาษาเลอเวือะ", which gives the letter and vowel tables of the Society's manual with a sound and an example word for every sign, and the
-// sounds of the villages; Wikipedia "Lawa language" (data of Ratanakul and Sysamouth from Ban Pa Pae; stress on the last syllable).
-// บ ด are p t at the end of a syllable; a line under บ ด ฆ ฌ writes mb nd ŋɡ ɲɟ; ʼ before a sonorant ˀ, ฮ before it a voiceless one; a short vowel without a final
-// consonant ends in ʔ; vowel sequences are written with a hyphen (กา-ออ kaɔ̯). Vowel length does not contrast.
+// บ ด are p t at the end of a syllable; a line under บ ด ฆ ฌ writes mb nd ŋɡ ɲɟ; ʼ before a sonorant ˀ, ฮ before it a voiceless one; a short vowel without a
+// final consonant ends in ʔ; vowel sequences are written with a hyphen (กา-ออ kaɔ̯). Vowel length does not contrast.
 // รฺ is ɣ (Pa Pae), ร is r (La-up), each as written. ฮม โฮม: the first consonant of ฮม stays behind the vowel sign, โฮม is hom.
-// The layout follows data/rules/lwl.rules; the presyllable and ɓ ɗ ʄ ɒ rules of the Eastern language are not used.
-// Numbers: D. Schlatter in E. Chan, "Numeral Systems of the World's Languages", La-up. The list is in phonetic letters with a vowel ʌ that the Society's spelling does not
-// have, so the number words stand under keys with the sign ๎ below, with the sounds of the list. It has 1 to 30, the tens, 100, 200, 1000 (a Thai loan), 2000: units follow the later tens
-// with the same roh, and smaller parts stand side by side after a hundred or thousand. It has no zero: the Thai word is read.
+// The layout follows data/rules/lwl.rules; the presyllable and ɓ ɗ ʄ ɒ rules of the Eastern language are not used. The list is in phonetic letters with a vowel ʌ
+// that the Society's spelling does not have, so the number words stand under keys with the sign ๎ below, with the sounds of the list. It has 1 to 30, the tens,
+// 100, 200, 1000 (a Thai loan), 2000: units follow the later tens with the same roh, and smaller parts stand side by side after a hundred or thousand. It has no
+// zero: the Thai word is read.
 name = Western Lawa
 alias = la-up umpai pa-pae lcp-th
 script = Thai

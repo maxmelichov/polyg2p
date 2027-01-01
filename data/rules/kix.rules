@@ -1,16 +1,13 @@
 // Khiamniungan Naga (Patsho; Nagaland, India), the Latin orthography of the Patsho students' union and of the dictionary.
-// Source: https://en.wikipedia.org/wiki/Patsho_Khiamniungan (the alphabet with IPA, diphthongs, four tones, numbers with IPA;
-// "word-final h consistently represents a glottal articulation").
 // Tones: ā mid ˧, à low ˧˩, á high ˥, â high falling ˥˨, behind the syllable; a syllable without a mark has none.
-// Notation: ü ə. e o have two values each in the table, [e ɛ] [o ɔ]: ie iɛ, eu ɛu, ei ei, ou ou follow the list of diphthongs,
-// e and o by themselves are ɛ and o. s is s and sh ʃ, the two phonemes of the consonant table;
-// the alphabet table of the page gives s the value ʃ, and the word list has both for it (s about twice as often).
+// Notation: ü ə. e o have two values each in the table, [e ɛ] [o ɔ]: ie iɛ, eu ɛu, ei ei, ou ou follow the list of diphthongs, e and o by themselves are ɛ and o.
+// s is s and sh ʃ, the two phonemes of the consonant table; the alphabet table of the page gives s the value ʃ, and the word list has both for it (s about twice
+// as often).
 // Numbers: the table of the page, to 100 000.
 name = Khiamniungan Naga
 alias = khiamniungan patsho
 script = Latn
 thousands = ,
-gold = kix_latn_broad
 
 [classes]
 V = a e i o u ü

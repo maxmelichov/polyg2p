@@ -1,10 +1,9 @@
 //! Reading model for the rule-file languages whose script leaves vowels out (Persian, Urdu, ...).
 //!
-//! `<code>.g2p` in the data directory is a character-level tagger (`tagger.rs`, trained by `tools/train_reader.py`).
-//! It rewrites the text in a spelling that shows every sound, letter for letter: what each letter is read as in this
-//! sentence (`و` as v, u or o), the vowel after it as a mark (`َ ِ ُ`) and the doubling (`ّ`). The rule file of the
-//! language then reads that spelling, as it reads a text whose author wrote the marks. Without the model the rule
-//! file reads the bare text.
+//! `<code>.g2p` in the data directory is a character-level tagger (`tagger.rs`).
+//! It rewrites the text in a spelling that shows every sound, letter for letter: what each letter is read as in this sentence (`و` as v, u or o), the vowel after
+//! it as a mark (`َ ِ ُ`) and the doubling (`ّ`). The rule file of the language then reads that spelling, as it reads a text whose author wrote the marks. Without
+//! the model the rule file reads the bare text.
 //!
 //! The model's class names are the strings to write: a consonant class replaces the letter (`=` keeps it), a vowel
 //! class follows it.
@@ -169,9 +168,7 @@ pub fn write_out(rd: &Reader, text: &str) -> String {
         }
     }
     let mut out = String::with_capacity(text.len() * 2);
-    // Short windows: the Persian model reads worse far into one. A word after 30 characters is
-    // read as at the start of the window in 92% of the cases, after 75 in 73%, after 90 in 47%, after 105 in 19% (the vowels
-    // are lost). The Urdu model reads alike at every length.
+    // Short windows: the Persian model reads worse far into one. The Urdu model reads alike at every length.
     let max = tg.cfg.max_len.clamp(16, 80);
     let (nc, nv) = (tg.cfg.n_cons, tg.cfg.n_vow);
     let argmax = |row: &[f32], it: &mut dyn Iterator<Item = usize>| it.filter(|&j| j < row.len()).max_by(|&a, &b| row[a].total_cmp(&row[b]));

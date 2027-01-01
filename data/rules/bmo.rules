@@ -1,12 +1,10 @@
 // Bambalang (Mboyakum, Chrambo; Cameroon), the spelling of 2007 as revised in 2012.
-// Source: Wikipedia "Bambalang language" (after Grove 2007 and Wright 2012: the table of letters with their sounds, consonants long and aspirated, diphthongs and nasal
-// diphthongs, tone marks); French Wikipedia "Bambalang (langue)" (name, place). Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bambalang" (D. Grove), spelled here with these letters.
 // ch j are t͡ʃ d͡ʒ, gh ɣ, ʼ ʔ, r ɾ, y j (it varies with ʒ), w before i ɥ. A doubled consonant is long, ph th kh are aspirated.
 // ŋ after ao ɛi ie iɛ ia uo is only the nasality of the vowels; elsewhere it is ŋ, though the table lets it mark a nasal vowel there too.
 // The table has [ɔ] for o as well as for ɔ; the vowel chart and the diphthongs of the same page have o, which is written.
 // Tones: acute high, grave and macron low (the macron on verbs), caron rising; the circumflex of texts is the fall of the General Alphabet.
 // Numbers: ni joins the units, with yi before 2 to 9 (source: 21 to 25); the rest after a hundred or a thousand is assumed to follow in the same way.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Bambalang
 alias = mboyakum chrambo mbawyakum
 script = Latn

@@ -1,11 +1,8 @@
-// Huallaga Quechua (Huánuco, Peru) in the alphabet of 1984 and 1994 (a b c ch d e f g i j l ll m n ñ o p qu r rr s sh t u w y and ä ë ï ö ü): c qu = [k],
-// g = the uvular stop [ɢ], j = [h] or the uvular [χ] at the end of a syllable, rr = [ʐ], two dots (or a doubled vowel) = long. The older k h q are read too.
-// The spelling hides: j at the end of a syllable stands for q (pusaj = pusaq [pusaχ]); u beside g and before j is said [o] when it is not written so.
-// gui gue are read [ɡ] as the table of the alphabet has it. Stress on the last syllable but one, in every form that the sources give in IPA; no other rule is stated there.
-// Sources: es.wikipedia "Quechua del Huallaga" (alphabet, letters by place of sound, g = [q] and j = [h], long vowels, number words with IPA); Wikipedia "Huallaga Quechua"
-// (sounds after Weber 1989, syllables, length).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huallaga Quechua"
-// (1 to 30, the tens, 100, 200, 1000, 2000), here in the alphabet above; the others follow the same order. Zero is Spanish.
+// Huallaga Quechua (Huánuco, Peru) in the alphabet of 1984 and 1994 (a b c ch d e f g i j l ll m n ñ o p qu r rr s sh t u w y and ä ë ï ö ü): c qu = [k], g = the
+// uvular stop [ɢ], j = [h] or the uvular [χ] at the end of a syllable, rr = [ʐ], two dots (or a doubled vowel) = long. The older k h q are read too.
+// The spelling hides: j at the end of a syllable stands for q (pusaj = pusaq [pusaχ]); u beside g and before j is said [o] when it is not written so. gui gue are
+// read [ɡ] as the table of the alphabet has it. Stress on the last syllable but one, in every form that the sources give in IPA; no other rule is stated there.
+// Numbers: the others follow the same order. Zero is Spanish.
 name = Huallaga Quechua
 alias = quechua-huallaga qub-pe huanuco-quechua
 script = Latn

@@ -1,12 +1,13 @@
 // Maba (Bora Mabang; Ouaddaï, Chad) in the Latin and in the Arabic letters of the Chad alphabet.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Maba_language, "Orthography": a sound for every letter of the Latin alphabet, the Arabic letters with their Latin ones and the vowel signs; "Phonology": the vowels, length.
-// c j are the palatal stops c ɟ, ch ʃ, kh x, dr tr ɖ ʈ, n̰ ɲ; mb nd ndr nj ng are single prenasalised stops, given as nasal and stop. e ɛ are both ɛ, o ɔ both ɔ. A doubled vowel is long.
-// Arabic: the sign ٚ is ɛ, ٛ is ɔ; a sign with its letter (َا ٚي ِي ٛو ُو) is long; ذ is s, ق ɡ, غ x as in the table. Text without the vowel signs is read without those vowels.
+// c j are the palatal stops c ɟ, ch ʃ, kh x, dr tr ɖ ʈ, n̰ ɲ; mb nd ndr nj ng are single prenasalised stops, given as nasal and stop. e ɛ are both ɛ, o ɔ both ɔ.
+// A doubled vowel is long.
+// Arabic: the sign ٚ is ɛ, ٛ is ɔ; a sign with its letter (َا ٚي ِي ٛو ُو) is long; ذ is s, ق ɡ, غ x as in the table. Text without the vowel signs is read
+// without those vowels.
 // Tone, which the number list has, is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Maba.htm (J. Edgar), in IPA there, the first series, spelled with the Latin letters here: 1 to 30, the tens,
-// 100 (dàkàɡ), 200 (dàkáː mbíːr), 1000 (dɔ̀lɔɡ), 2000. What follows a hundred side by side is our guess. No word for zero was found.
+// Numbers: 1 to 30, the tens, 100 (dàkàɡ), 200 (dàkáː mbíːr), 1000 (dɔ̀lɔɡ), 2000. What follows a hundred side by side is our guess. No word for zero was found.
 // 0 is read in Arabic: the list says that Arabic numerals are more common above ten now.
-// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in Arabic.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in
+// Arabic.
 name = Maba
 alias = bora-mabang mabang maba-td
 script = Latn

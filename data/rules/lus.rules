@@ -1,11 +1,10 @@
 // Mizo (Lushai, Mizo ṭawng; Mizoram and neighbours), Latin orthography of Lorrain and Savidge.
-// Source: https://en.wikipedia.org/wiki/Mizo_language (letters with their IPA, diphthongs, tone marks, numbers).
-// The vowels with ˆ are long; the newer marks ´ ` ¨ are on long vowels too. The tones are not written in ordinary text and the marks for them
-// are not standardised, so the output has none.
+// The vowels with ˆ are long; the newer marks ´ ` ¨ are on long vowels too. The tones are not written in ordinary text and the marks for them are not
+// standardised, so the output has none.
 // Notation: aw ɔ, final h ʔ (also in lh rh), ṭ t͡ɾ; hm hn hr hl ngh, which the page calls aspirated (ʰm), are written as voiceless m̥ n̥ r̥ l̥ ŋ̊.
 // h before l m n r inside a word begins the next syllable, except before the noun ending -na (ngaihna).
-// Zero and nuai, maktaduai, vaibelchhia: Tluanga in Science Vision 12 (2012), written in Mizo; 11 to 20 also in E. Chan, "Numeral Systems of the World's Languages", "Mizo".
-// Numbers: tens and units side by side as in the page's 11 and 19; the page has no example of a unit after hundreds or thousands.
+// Zero and nuai, maktaduai, vaibelchhia: Tluanga in Science Vision 12 (2012), written in Mizo.
+// Numbers: tens and units side by side's 11 and 19; the page has no example of a unit after hundreds or thousands.
 name = Mizo
 alias = mizo lushai lus-in duhlian
 script = Latn

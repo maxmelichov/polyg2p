@@ -1,12 +1,7 @@
 // Ambonese Malay (Ambon, Moluccas), Latin letters after the Indonesian model.
-// Sources: Wikipedia "Ambonese Malay" (after D. van Minde, "Malayu Ambong", 1997: five vowels and no ə, consonants, last stops voiceless, ʔ between
-// like vowels, last nasals are ŋ, written ng); Indonesian Wikipedia "Bahasa Melayu Ambon" (words in current spelling); ABVD (CC BY), "Melayu
-// Ambon": transcribed words.
-// Numbers: S. Paauw, "The Malay contact varieties of Eastern Indonesia" (2009), A.3.5.7, after van Minde: sa- for one before pulu, ratus, ribu, juta; teens in the
-// older way, sapulu dua (also duabalas).
-// The place of the stress is part of the word for van Minde (bacang ˈbatʃaŋ the island, baˈtʃaŋ a fruit) and is not written: none is given. A later study of the
-// melody (R. Maskikit-Essed and C. Gussenhoven, Phonology 33, 2016) finds no word stress at all. ʔ before a first vowel is left out.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Numbers: sa- for one before pulu, ratus, ribu, juta; teens in the older way, sapulu dua (also duabalas).
+// none is given. A later study of the melody finds no word stress at all. ʔ before a first vowel is left out.
+// 0 is read in Indonesian; this is our choice.
 name = Ambonese Malay
 alias = ambon melayu-ambon abs-id
 script = Latn

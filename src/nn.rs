@@ -2,8 +2,7 @@
 //! out-of-vocabulary words. Mirrors `train_g2p.py` exactly: learned positions,
 //! pre-LayerNorm blocks, ReLU FFN, greedy decoding with a KV cache.
 //!
-//! Weight file: b"G2PW" | u32 header_len | JSON header | f32 LE tensors; a tensor with `"bits": 8` in the header is
-//! one f32 scale per row, then the values as i8 (`tools/pack_g2p.py`).
+//! Weight file: b"G2PW" | u32 header_len | JSON header | f32 LE tensors; a tensor with `"bits": 8` in the header is one f32 scale per row, then the values as i8.
 
 use std::collections::HashMap;
 use std::io;
@@ -48,83 +47,115 @@ struct Lin {
     b: Vec<f32>,
 }
 
-/// `y = b + wt x`, every output the sum over the inputs in their order.
-#[cfg(any(test, not(target_arch = "aarch64")))]
+/// `y += wt x`, every output the sum over the inputs in their order; the weights of an input are a row, and the rows are `stride` apart. `WIDE` vectors
+/// of eight outputs at a time stay in registers while the inputs go by: an addition takes a few cycles and waits for the one before it, so that many of
+/// them must be under way to keep the machine busy. `FUSED`: a step is rounded once, where the machine multiplies and adds in one instruction.
 #[inline(always)]
-fn matvec_generic(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
-    y.copy_from_slice(b);
-    for (k, &xk) in x.iter().enumerate() {
-        if xk == 0.0 {
-            continue;
-        }
-        let row = &wt[k * o..(k + 1) * o];
-        for (yj, &w) in y.iter_mut().zip(row) {
-            *yj += xk * w;
-        }
+fn add_in<const FUSED: bool, const WIDE: usize>(wt: &[f32], stride: usize, x: &[f32], y: &mut [f32]) {
+    let o = y.len();
+    if x.is_empty() || o == 0 {
+        return;
     }
-}
-
-/// The same sums, 16 outputs at a time in registers while the inputs go by.
-#[cfg(target_arch = "aarch64")]
-fn matvec_neon(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
-    use std::arch::aarch64::*;
-    assert!(wt.len() >= x.len() * o && b.len() == o && y.len() == o);
+    assert!(stride >= o && wt.len() >= (x.len() - 1) * stride + o);
     // the inputs that are not 0 (half of them are after a ReLU), each with the start of its row
     const PART: usize = 256;
+    // (not filled with zeros first: most products are small)
     let mut used = [std::mem::MaybeUninit::<(f32, u32)>::uninit(); PART];
-    y.copy_from_slice(b);
     for (part, xs) in x.chunks(PART).enumerate() {
         let mut n = 0;
         for (k, &xk) in xs.iter().enumerate() {
-            used[n].write((xk, ((part * PART + k) * o) as u32));
+            used[n].write((xk, ((part * PART + k) * stride) as u32));
             n += usize::from(xk != 0.0);
         }
         // SAFETY: the first n entries were written
         let used = unsafe { std::slice::from_raw_parts(used.as_ptr().cast::<(f32, u32)>(), n) };
         let mut j = 0;
+        while j + 8 * WIDE <= o {
+            add_block::<FUSED, WIDE>(used, wt, j, y);
+            j += 8 * WIDE;
+        }
         while j + 16 <= o {
-            // SAFETY: j + 16 <= o, and every row lies in wt (asserted above)
-            unsafe {
-                let p = y.as_mut_ptr().add(j);
-                let mut a = vld1q_f32_x4(p);
-                for &(xk, row) in used {
-                    let w = vld1q_f32_x4(wt.as_ptr().add(row as usize + j));
-                    // multiplied and added in two steps, as every other target does
-                    a.0 = vaddq_f32(a.0, vmulq_n_f32(w.0, xk));
-                    a.1 = vaddq_f32(a.1, vmulq_n_f32(w.1, xk));
-                    a.2 = vaddq_f32(a.2, vmulq_n_f32(w.2, xk));
-                    a.3 = vaddq_f32(a.3, vmulq_n_f32(w.3, xk));
-                }
-                vst1q_f32_x4(p, a);
-            }
+            add_block::<FUSED, 2>(used, wt, j, y);
             j += 16;
         }
         for &(xk, row) in used.iter().filter(|_| j < o) {
-            for (yj, &w) in y[j..].iter_mut().zip(&wt[row as usize + j..row as usize + o]) {
-                *yj += xk * w;
+            for (yj, &w) in y[j..].iter_mut().zip(&wt[row as usize + j..]) {
+                *yj = step::<FUSED>(*yj, xk, w);
             }
         }
     }
 }
 
-/// `b + wt x` for weights stored input by input.
-pub(crate) fn matvec(wt: &[f32], b: &[f32], x: &[f32], y: &mut [f32]) {
+#[inline(always)]
+fn step<const FUSED: bool>(y: f32, x: f32, w: f32) -> f32 {
+    if FUSED { x.mul_add(w, y) } else { y + x * w }
+}
+
+/// The outputs from `j` on, `V` (even) vectors of eight.
+#[cfg(target_arch = "aarch64")]
+#[inline(always)]
+fn add_block<const FUSED: bool, const V: usize>(used: &[(f32, u32)], wt: &[f32], j: usize, y: &mut [f32]) {
+    use std::arch::aarch64::*;
+    let y = &mut y[j..j + 8 * V];
+    let end = used.last().map_or(0, |u| u.1 as usize + j + 8 * V);
+    assert!(wt.len() >= end);
+    let mut sum = [[unsafe { vdupq_n_f32(0.0) }; 4]; V];
+    // SAFETY: four times four numbers for every two vectors of `y`, and the rows of `used` go up: the last one ends in `wt` (asserted above)
+    unsafe {
+        for v in 0..V / 2 {
+            let a = vld1q_f32_x4(y.as_ptr().add(16 * v));
+            sum[v] = [a.0, a.1, a.2, a.3];
+        }
+        for &(x, row) in used {
+            for v in 0..V / 2 {
+                let w = vld1q_f32_x4(wt.as_ptr().add(row as usize + j + 16 * v));
+                let a = &mut sum[v];
+                *a = [vfmaq_n_f32(a[0], w.0, x), vfmaq_n_f32(a[1], w.1, x), vfmaq_n_f32(a[2], w.2, x), vfmaq_n_f32(a[3], w.3, x)];
+            }
+        }
+        for v in 0..V / 2 {
+            let [a, b, c, d] = sum[v];
+            vst1q_f32_x4(y.as_mut_ptr().add(16 * v), float32x4x4_t(a, b, c, d));
+        }
+    }
+}
+
+/// The same. (Plain indices: they become plain vector instructions.)
+#[cfg(not(target_arch = "aarch64"))]
+#[inline(always)]
+fn add_block<const FUSED: bool, const V: usize>(used: &[(f32, u32)], wt: &[f32], j: usize, y: &mut [f32]) {
+    let y = y[j..].as_chunks_mut::<8>().0.first_chunk_mut::<V>().unwrap();
+    let mut sum = *y;
+    for &(x, row) in used {
+        let w = wt[row as usize + j..].as_chunks::<8>().0.first_chunk::<V>().unwrap();
+        for v in 0..V {
+            for i in 0..8 {
+                sum[v][i] = step::<FUSED>(sum[v][i], x, w[v][i]);
+            }
+        }
+    }
+    *y = sum;
+}
+
+/// `y += wt x` for weights stored input by input, the rows `stride` apart.
+fn add(wt: &[f32], stride: usize, x: &[f32], y: &mut [f32]) {
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx2,fma")]
+    fn avx2(wt: &[f32], stride: usize, x: &[f32], y: &mut [f32]) {
+        add_in::<true, 8>(wt, stride, x, y)
+    }
     #[cfg(target_arch = "x86_64")]
     if has_avx2() {
         // SAFETY: the CPU supports avx2+fma (checked at runtime).
-        unsafe { matvec_avx2(wt, b, b.len(), x, y) };
-        return;
+        return unsafe { avx2(wt, stride, x, y) };
     }
-    #[cfg(target_arch = "aarch64")]
-    return matvec_neon(wt, b, b.len(), x, y);
-    #[cfg(not(target_arch = "aarch64"))]
-    matvec_generic(wt, b, b.len(), x, y)
+    if cfg!(target_arch = "aarch64") { add_in::<true, 8>(wt, stride, x, y) } else { add_in::<false, 4>(wt, stride, x, y) }
 }
 
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn matvec_avx2(wt: &[f32], b: &[f32], o: usize, x: &[f32], y: &mut [f32]) {
-    matvec_generic(wt, b, o, x, y)
+/// `b + wt x`
+pub(crate) fn matvec(wt: &[f32], b: &[f32], x: &[f32], y: &mut [f32]) {
+    y.copy_from_slice(b);
+    add(wt, b.len(), x, y);
 }
 
 #[cfg(target_arch = "x86_64")]
@@ -145,11 +176,24 @@ struct Ln {
     b: Vec<f32>,
 }
 
+/// The sum of `f` over the numbers: 16 sums side by side, which are added up in one order on every machine.
+#[inline(always)]
+fn sum(x: &[f32], f: impl Fn(f32) -> f32) -> f32 {
+    let (rows, rest) = x.as_chunks::<16>();
+    let mut s = [0f32; 16];
+    for r in rows {
+        for (s, &v) in s.iter_mut().zip(r) {
+            *s += f(v);
+        }
+    }
+    s.iter().sum::<f32>() + rest.iter().map(|&v| f(v)).sum::<f32>()
+}
+
 impl Ln {
     fn apply(&self, x: &[f32], y: &mut [f32]) {
         let n = x.len() as f32;
-        let mean = x.iter().sum::<f32>() / n;
-        let var = x.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / n;
+        let mean = sum(x, |v| v) / n;
+        let var = sum(x, |v| (v - mean) * (v - mean)) / n;
         let inv = 1.0 / (var + 1e-5).sqrt();
         for i in 0..x.len() {
             y[i] = (x[i] - mean) * inv * self.g[i] + self.b[i];
@@ -189,8 +233,7 @@ pub struct Model {
     out: Lin,
 }
 
-/// No more vowels than vowel letters, and no fewer than groups of them: so it is in 99.2% of the 198,000 words of the Danish and 99.7% of the 807,000 of
-/// the Swedish NST lexicon, the rest being abbreviations and foreign names. Of 17 readings with fewer, on words kept from the training, one was right.
+/// Has the reading about as many vowels as the word has groups of vowel letters?
 fn vowels_fit(word: &str, reading: &str) -> bool {
     let (mut letters, mut groups, mut before) = (0, 0, false);
     for c in word.chars() {
@@ -384,12 +427,13 @@ impl Model {
                 b.ln1.apply(&x[p * d..(p + 1) * d], &mut h[p * d..(p + 1) * d]);
             }
             let (k, v) = project_kv(&b.sa, &h, s, d);
+            let mut w = Vec::new();
             let mut att = vec![0f32; d];
             let mut q = vec![0f32; d];
             let mut o = vec![0f32; d];
             for p in 0..s {
                 b.sa.q.apply(&h[p * d..(p + 1) * d], &mut q);
-                attend(&q, &k, &v, s, self.cfg.heads, d, &mut att);
+                attend(&q, &k, padded(s), &v, s, self.cfg.heads, d, &mut w, &mut att);
                 b.sa.o.apply(&att, &mut o);
                 for j in 0..d {
                     x[p * d + j] += o[j];
@@ -407,7 +451,9 @@ impl Model {
         // ---- decoder with self-attention KV cache
         let max_t = self.cfg.max_out - 1;
         let nl = self.dec.len();
-        let mut kc: Vec<Vec<f32>> = vec![Vec::with_capacity(max_t * d); nl];
+        let room = padded(max_t);
+        let mut kc: Vec<Vec<f32>> = vec![vec![0f32; room * d]; nl];
+        let mut w = Vec::new();
         let mut vc: Vec<Vec<f32>> = vec![Vec::with_capacity(max_t * d); nl];
         let mut out = String::new();
         let mut tok = 1usize; // BOS
@@ -429,9 +475,9 @@ impl Model {
                 b.sa.q.apply(&hh, &mut q);
                 b.sa.k.apply(&hh, &mut kk);
                 b.sa.v.apply(&hh, &mut vv);
-                kc[l].extend_from_slice(&kk);
+                put(&kk, &mut kc[l], room, t);
                 vc[l].extend_from_slice(&vv);
-                attend(&q, &kc[l], &vc[l], t + 1, self.cfg.heads, d, &mut att);
+                attend(&q, &kc[l], room, &vc[l], t + 1, self.cfg.heads, d, &mut w, &mut att);
                 b.sa.o.apply(&att, &mut o);
                 for j in 0..d {
                     y[j] += o[j];
@@ -439,7 +485,7 @@ impl Model {
                 let ca = b.ca.as_ref().unwrap();
                 b.ln2.as_ref().unwrap().apply(&y, &mut hh);
                 ca.q.apply(&hh, &mut q);
-                attend(&q, &cross[l].0, &cross[l].1, s, self.cfg.heads, d, &mut att);
+                attend(&q, &cross[l].0, padded(s), &cross[l].1, s, self.cfg.heads, d, &mut w, &mut att);
                 ca.o.apply(&att, &mut o);
                 for j in 0..d {
                     y[j] += o[j];
@@ -467,44 +513,56 @@ impl Model {
     }
 }
 
+/// Keys and values of `s` letters. The keys are turned: the first number of every letter, then the second (`room` apart), so that one query
+/// meets all of them in one product.
 fn project_kv(m: &Mha, h: &[f32], s: usize, d: usize) -> (Vec<f32>, Vec<f32>) {
-    let mut k = vec![0f32; s * d];
+    let room = padded(s);
+    let mut k = vec![0f32; room * d];
     let mut v = vec![0f32; s * d];
+    let mut one = vec![0f32; d];
     for p in 0..s {
-        m.k.apply(&h[p * d..(p + 1) * d], &mut k[p * d..(p + 1) * d]);
+        m.k.apply(&h[p * d..(p + 1) * d], &mut one);
+        put(&one, &mut k, room, p);
         m.v.apply(&h[p * d..(p + 1) * d], &mut v[p * d..(p + 1) * d]);
     }
     (k, v)
 }
 
-/// Multi-head attention of one query over `n` keys/values.
-fn attend(q: &[f32], k: &[f32], v: &[f32], n: usize, heads: usize, d: usize, out: &mut [f32]) {
+/// The keys of letter `p` into the turned table.
+fn put(one: &[f32], k: &mut [f32], room: usize, p: usize) {
+    for (row, &x) in k.chunks_exact_mut(room).zip(one) {
+        row[p] = x;
+    }
+}
+
+/// Whole registers.
+fn padded(n: usize) -> usize {
+    n.next_multiple_of(16)
+}
+
+/// Multi-head attention of one query over `n` turned keys, `room` apart, and values; `w` is scratch.
+#[allow(clippy::too_many_arguments)]
+fn attend(q: &[f32], k: &[f32], room: usize, v: &[f32], n: usize, heads: usize, d: usize, w: &mut Vec<f32>, out: &mut [f32]) {
     let hd = d / heads;
     let scale = 1.0 / (hd as f32).sqrt();
-    let mut w = vec![0f32; n];
+    out.fill(0.0);
     for h in 0..heads {
-        let qs = &q[h * hd..(h + 1) * hd];
+        w.clear();
+        w.resize(padded(n), 0.0);
+        add(&k[h * hd * room..], room, &q[h * hd..(h + 1) * hd], w);
+        let w = &mut w[..n];
         let mut mx = f32::MIN;
-        for p in 0..n {
-            let ks = &k[p * d + h * hd..p * d + (h + 1) * hd];
-            let dot: f32 = qs.iter().zip(ks).map(|(a, b)| a * b).sum::<f32>() * scale;
-            w[p] = dot;
-            mx = mx.max(dot);
+        for x in w.iter_mut() {
+            *x *= scale;
+            mx = mx.max(*x);
         }
         let mut sum = 0.0;
         for x in w.iter_mut() {
             *x = (*x - mx).exp();
             sum += *x;
         }
-        let os = &mut out[h * hd..(h + 1) * hd];
-        os.iter_mut().for_each(|x| *x = 0.0);
-        for p in 0..n {
-            let a = w[p] / sum;
-            let vs = &v[p * d + h * hd..p * d + (h + 1) * hd];
-            for (o, &vv) in os.iter_mut().zip(vs) {
-                *o += a * vv;
-            }
-        }
+        w.iter_mut().for_each(|x| *x /= sum);
+        add(&v[h * hd..], d, w, &mut out[h * hd..(h + 1) * hd]);
     }
 }
 
@@ -536,13 +594,22 @@ mod tests {
 
     #[test]
     fn products_are_the_plain_loop() {
-        for (i, o) in [(1, 1), (7, 16), (16, 64), (300, 52), (96, 256), (256, 96)] {
+        for (i, o) in [(1, 1), (7, 16), (16, 64), (300, 52), (96, 256), (256, 96), (128, 86), (5, 64), (128, 512)] {
             let f = |k: usize| ((k * 7919) % 1000) as f32 / 333.0 - 1.5;
             let (wt, b): (Vec<f32>, Vec<f32>) = ((0..i * o).map(f).collect(), (0..o).map(f).collect());
             let x: Vec<f32> = (0..i).map(|k| if k % 3 == 0 { 0.0 } else { f(k + 5) }).collect();
             let (mut y, mut z) = (vec![0f32; o], vec![0f32; o]);
             super::matvec(&wt, &b, &x, &mut y);
-            super::matvec_generic(&wt, &b, o, &x, &mut z);
+            z.copy_from_slice(&b);
+            #[cfg(target_arch = "x86_64")]
+            let fused = super::has_avx2();
+            #[cfg(not(target_arch = "x86_64"))]
+            let fused = cfg!(target_arch = "aarch64");
+            for (k, &xk) in x.iter().enumerate() {
+                for (zj, &w) in z.iter_mut().zip(&wt[k * o..]) {
+                    *zj = if fused { xk.mul_add(w, *zj) } else { *zj + xk * w };
+                }
+            }
             assert_eq!(y, z);
         }
     }

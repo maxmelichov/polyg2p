@@ -1,9 +1,7 @@
 //! Catalan and Romanian ordinals written with digits or Roman numerals.
 //!
-//! Catalan `7a illa` = setena, `Lluís XVI` = setze, `segle IV` = quart, `el V Congrés` = cinquè (Universitat de
-//! Barcelona, Llibre d'estil, "Lectura de les xifres romanes": before the noun ordinals; after it cardinals, below ten
-//! also ordinals, and only ordinals for persons). Romanian `al XVI-lea`, `a 5-a` (en.wikipedia "Romanian numbers",
-//! "Ordinal numbers").
+//! Catalan `7a illa` = setena, `Lluís XVI` = setze, `segle IV` = quart, `el V Congrés` = cinquè (Universitat de Barcelona, Llibre d'estil, "Lectura de les xifres
+//! romanes": before the noun ordinals; after it cardinals, below ten also ordinals, and only ordinals for persons). Romanian `al XVI-lea`, `a 5-a`.
 //!
 //! Italian and Catalan `l'80%`, `dell'11`, `d'11 anys`: the elided article joins the number, `l'ottanta`, `d'onze`.
 use crate::Lang;
@@ -20,7 +18,7 @@ const CA_WOMEN: &[&str] = &["elisabet", "isabel", "maria", "caterina", "joana", 
 /// Romanian nouns and names after which `I` is `întâi` (`Carol I`, `volumul I`).
 const RO_FIRST: &[&str] = &["carol", "ferdinand", "mihai", "napoleon", "francisc", "petru", "alexandru", "nicolae", "volumul", "capitolul", "partea", "clasa", "etapa"];
 
-/// Catalan ordinal 1-99 (en.wiktionary, Module:number list/data/ca).
+/// Catalan ordinal 1-99.
 fn ca_ordinal(n: u32, fem: bool) -> String {
     let small = match n {
         1 => Some(("primer", "primera")),

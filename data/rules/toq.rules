@@ -1,8 +1,9 @@
-// Toposa (South Sudan).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Toposa", kept by the Rosetta Project, https://archive.org/details/rosettaproject_toq_ortho-1: every letter with its sound. c t͡ʃ, j d͡ʒ, ny ɲ. i̱ u̱ (underlined) are voiceless vowels. i e o u are each two vowels (vowel harmony), which "is not differentiated in the orthography": i e o u are read.
+// Toposa (South Sudan). c t͡ʃ, j d͡ʒ, ny ɲ. i̱ u̱ (underlined) are voiceless vowels. i e o u are each two vowels (vowel harmony), which "is not differentiated in
+// the orthography": i e o u are read.
 // Tone: only é í in one verb form are marked, high.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Toposa.htm (M. and H. Schröder), in IPA there, without tones here: 1 to 20, the tens, 100, 200, 1000, 2000. Six is "five and one", so 51 to 54 would sound like 60 to 90: these, and numbers from 500 on but 1000 and 2000, are read in English. Other numbers are built with ka: our guess.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 20, the tens, 100, 200, 1000, 2000. Six is "five and one", so 51 to 54 would sound like 60 to 90: these, and numbers from 500 on but 1000 and
+// 2000, are read in English. Other numbers are built with ka: our guess.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Toposa
 alias = taposa topotha
 script = Latn

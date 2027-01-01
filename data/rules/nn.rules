@@ -1,20 +1,15 @@
-// Norwegian Nynorsk, read with an East Norwegian sound system (the usual "talemål nært skrift" of the broadcasters);
-// notation as in Bokmål (nb). Letter values checked against the dev part of nno_latn_broad and against Wikipedia in Nynorsk "Norsk fonologi"
-// (sounds of the east, retroflexes, stress on the first part of a compound) and Wiktionary "Appendix:Norwegian Nynorsk pronunciation" (ò open, ó close). Data used: NB Uttale (CC0) for [words], Unicode CLDR for the numbers.
+// Norwegian Nynorsk, read with an East Norwegian sound system (the usual "talemål nært skrift" of the broadcasters); notation as in Bokmål (nb).
 // What the spelling does not show, and what this file does:
 // - long o is [uː] or [oː], short o is [ɔ] or [ʊ]: [uː] and [ɔ], exceptions by context and in [words]
 // - vowel length: long before at most one consonant in the stressed syllable, short before two
 // - silent d in -ld -nd -rd and after a long vowel in some nouns, silent t in the definite -et, silent g in -ig
 // - the two tone accents are not written (the voice needs a dictionary for them)
-// Numbers: Unicode CLDR (common/rbnf/nn.xml); milliardar as in the FLORES-200 sentences.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Norwegian Nynorsk
 months = januar februar mars april mai juni juli august september oktober november desember
 alias = nno nn-no
 script = Latn
-// words are read by the Bokmål list and letter model (NB Uttale, CC0); those of [own], [words] and [clitics], and all without those files, by this file
+// words are read by the Bokmål list and letter model; those of [own], [words] and [clitics], and all without those files, by this file
 lexicon = nb
-gold = nno_latn_broad
 decimal = komma
 minus = minus
 dot = punktum
@@ -188,7 +183,6 @@ rs > ʂ
 s > s
 ss > s s
 sj > ʃ
-// slag, slik, slutt: [ʃl] in 13 of 20 readings of nno_latn_broad (dev part)
 sl > ʃ l / #_
 sj > s j / _o~n
 sk > s k
@@ -346,8 +340,7 @@ komma kˈɔmɑ
 doktor dˈɔktʊr
 euro ˈæʉ̯ru
 prosent prʊsˈɛnt
-// frequent words of Nynorsk text that the rules misread and that Bokmål writes the same way; readings of the East
-// Norwegian lexicon NB Uttale (Språkbanken, National Library of Norway, CC0)
+// frequent words of Nynorsk text that the rules misread and that Bokmål writes the same way
 absolutt ɑbsʊlˈʉt
 advokat ɑdvʊkˈɑːt
 alfabetet ɑlfɑbˈeːtə
@@ -824,8 +817,8 @@ væsker vˈɛskər
 yngre ˈyŋrə
 åleine ɔlˈæɪnə
 øl ˈœl
-// more frequent words (loans, compounds, long vowels) as the Bokmål reader gives them: word list and letter model made from NB Uttale (CC0);
-// avdelinga, avdelingar, openbert, utanom after avdeling, openberr and utenom; lovnad, motsetnad, søknad without the d of Bokmål
+// more frequent words (loans, compounds, long vowels) as the Bokmål reader gives them: word list and letter model made; avdelinga, avdelingar, openbert, utanom
+// after avdeling, openberr and utenom; lovnad, motsetnad, søknad without the d of Bokmål
 lovnad lˈoːvnɑ
 motsetnad mˈuːtsˌɛtnɑ
 søknad sˈøːknɑ
@@ -1102,7 +1095,7 @@ og ein eit ei i på av til for som at å den det dei han ho eg du me vi er var h
 2000000: << millionar[ >>]
 1000000000: éin milliard[ >>]
 2000000000: << milliardar[ >>]
-// the day of a date (Unicode CLDR, common/rbnf/no.xml and nn.xml; Wiktionary, "Norwegian Nynorsk ordinal numbers")
+// the day of a date
 %day
 1: fyrste
 2: andre
@@ -1188,7 +1181,6 @@ y = yː
 z = sɛt
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 m = meter
 km = kilometer
 cm = centimeter

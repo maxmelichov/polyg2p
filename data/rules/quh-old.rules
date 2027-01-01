@@ -1,8 +1,7 @@
-// South Bolivian Quechua in the spelling from before 1984, that of the printed Bible: c and qu = [k], k = [q] (nokanchej, canqui, carka for the official ñuqanchik,
-// kanki, karqa); cʼ = [kʼ], qh = [kʰ], kʼ = [qʼ], kh = [qʰ] (uqhu, misqʼi, khari, wiskʼa for ukhu, miskʼi, qhari, wisqʼa); e and o beside [q].
-// [pre] writes the word in the official spelling, and quh.rules reads the text. j at the end of a syllable stands for both [q] and [k] (llajta, rijchʼa) and is read [χ].
-// Source: the letters were matched with the official spelling of the same words ("Pautas para escribir el quechua normalizado", PROEIB Andes, Cochabamba 2014, and the
-// number words of quh.rules); no description of the older spelling was opened.
+// South Bolivian Quechua in the spelling from before 1984, that of the printed Bible: c and qu = [k], k = [q] (nokanchej, canqui, carka for the official
+// ñuqanchik, kanki, karqa); cʼ = [kʼ], qh = [kʰ], kʼ = [qʼ], kh = [qʰ] (uqhu, misqʼi, khari, wiskʼa for ukhu, miskʼi, qhari, wisqʼa); e and o beside [q].
+// [pre] writes the word in the official spelling, and quh.rules reads the text. j at the end of a syllable stands for both [q] and [k] (llajta, rijchʼa) and is
+// read [χ].
 name = South Bolivian Quechua (spelling before 1984)
 alias = quh-1984 quechua-bolivia-old
 script = Latn

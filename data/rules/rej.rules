@@ -1,9 +1,5 @@
 // Rejang (baso Jang, baso Hêjang), Lebong dialect, in Latin letters.
-// Sources: id.wikipedia "Bahasa Rejang" (letter values, diphthongs, dialects), Wikipedia "Rejang language" (sounds); R. McGinn, "What
-// the Rawas dialect reveals about the linguistic history of Rejang" (accent on the last syllabic vowel in every dialect; oa, əw are one
-// syllable); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; McGinn: numbers to 2000).
-// There is no official spelling. The file reads the usual one, of the Rejang articles on Wikipedia, where ê is ə; a text that writes ə as
-// a bare e is read with e. e stands for e and ɛ alike. k at the end of a word and ' between vowels are ʔ.
+// There is no official spelling. a text that writes ə as a bare e is read with e. e stands for e and ɛ alike. k at the end of a word and ' between vowels are ʔ.
 // The second vowel of ia ua oa êa ea uo ie iu is not syllabic. mb nd nj ngg are single prenasalized sounds, written here as two.
 name = Rejang
 alias = rejang rej-id
@@ -140,7 +136,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian words (Unicode CLDR, id)
+// words: no source found for this language, borrowed: the Indonesian words
 km = kilometer
 m = meter
 cm = sentimeter

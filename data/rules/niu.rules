@@ -1,11 +1,9 @@
 // Niuean (ko e vagahau Niuē).
-// Sources: Wikipedia "Niuean language" (phonology, stress); numbers: the same page and Chan, "Niue" (R. Clark).
-// The spelling is phonemic; g is ŋ and t is s before e and i (not in later loans, which are listed when frequent). There is no
-// glottal stop. Stress on the penult, on a long last vowel.
+// The spelling is phonemic; g is ŋ and t is s before e and i (not in later loans, which are listed when frequent). There is no glottal stop. Stress on the
+// penult, on a long last vowel.
 name = Niuean
 alias = niu-nu niue
 script = Latn
-gold = wikt_niu
 status = indicative
 apostrophe = ʼ
 decimal = poini

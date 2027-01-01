@@ -1,10 +1,9 @@
 // Mambila of Cameroon.
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Mambila" (archive.org, rosettaproject_mcu_ortho-1: every letter with its phoneme, tone marks); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
-// Wikipedia "Mambila language" (sounds); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Cameroun Mambila" (Atta), spelled with these letters (its ɛ is written e, the alphabet has no ɛ).
 // c j are t͡ʃ d͡ʒ, ny ɲ. d is written r after a vowel (the page: /d/ = d, r): r is the flap ɾ. Double vowels, written where the tone glides, are long.
-// Of four tones the highest (acute) and the lowest (grave) are written, the two in the middle are not; the circumflex of texts is the fall of the General Alphabet.
+// Of four tones the highest (acute) and the lowest (grave) are written, the two in the middle are not; the circumflex of texts is the fall of the General
+// Alphabet.
 // Numbers: cuɔ̀b joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Cameroon Mambila
 alias = mambila mabila
 script = Latn

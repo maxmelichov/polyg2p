@@ -1,12 +1,9 @@
 // Mwaghavul (Sura; Plateau State, Nigeria), present orthography.
-// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), page 237, "Mwaghavul (Sura)": every phoneme with its letter, 31 letters
-// (https://archive.org/details/rosettaproject_sur_ortho-1); Wikipedia "Mwaghavul language" (consonants, the six vowels a e i ɨ o u).
-// ɓ ɗ implosive, c t͡ʃ, gh ɣ, sh ʃ, ng ŋ, ny ɲ, e ɛ; a doubled vowel is long. The one central vowel is ɨ: the alphabet of 1993 writes ɨ, the texts of today write ǝ.
-// ngh is n + gh, ngg is ŋɡ.
+// ɓ ɗ implosive, c t͡ʃ, gh ɣ, sh ʃ, ng ŋ, ny ɲ, e ɛ; a doubled vowel is long. The one central vowel is ɨ: the alphabet of 1993 writes ɨ, the texts of today write
+// ǝ. ngh is n + gh, ngg is ŋɡ.
 // Hidden: tone; only a few words get a mark. It is read (á ˥, à ˩); a vowel without one gets no sign. No source speaks of a word stress.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mwaghavul (Mupun, Sura)", there with tones; kaapaat baa for the teens;
-// the tens are written in one word with laar (laarkun 30, laarfeer 40), kambil 100 as in Mwaghavul texts, dǝbu 1000.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: kaapaat baa for the teens; the tens are written in one word with laar (laarkun 30, laarfeer 40), kambil 100 as in Mwaghavul texts, dǝbu 1000.
+// 0 is read in English; this is our choice.
 name = Mwaghavul
 alias = sur-ng mwahavul maghavul
 script = Latn

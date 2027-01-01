@@ -1,12 +1,9 @@
 // Badaga (Nilgiri hills, Tamil Nadu) in the Kannada script.
-// Sources: Wikipedia "Badaga language", section "Kannada script" (table of the letters with their sounds; ೞ for ɻ, ಀ for the nasal vowel) and
-// phonology; Wikipedia "Kannada script" (inherent vowel, halanta, anusvara for the nasal of the next consonant).
 // Letters of aspirates, which Badaga avoids, are read plain. The inherent vowel is always said unless there is a halanta.
-// Numbers: R. Balakrishnan in E. Chan, "Numeral Systems of the World's Languages"; hundreds above 200, 100 000 and the linking forms ನೂರ, ಸಾವಿರದ: South
-// Asian Numeral Database (sand). Zero is the Kannada word.
+// Numbers: hundreds above 200, 100 000 and the linking forms ನೂರ, ಸಾವಿರದ: South Asian Numeral Database (sand). Zero is the Kannada word.
 // What the spelling does not show: the retroflex vowels of older speakers. No stress is written: no source describes it.
-// The Tamil spelling, the more common one, is not read by this file: one letter stands for k and ɡ, ʈ and ɖ, t and d, p and b, and no
-// source says how to tell them apart.
+// The Tamil spelling, the more common one, is not read by this file: one letter stands for k and ɡ, ʈ and ɖ, t and d, p and b, and no source says how to tell
+// them apart.
 name = Badaga
 alias = badagu badugu bfq-knda
 script = Knda

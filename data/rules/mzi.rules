@@ -1,10 +1,7 @@
-// Ixcatlán Mazatec (San Pedro Ixcatlán, Oaxaca) in the letters of the Mazatec writing standard: x = [ʃ], ch = [t͡ʃ], ts = [t͡s], b = [β], f = [ɸ],
-// r = the tap, j = [h]; a consonant + j is aspirated (tj kj tsj chj), j before a nasal or a stop is breath before it, ' after a consonant is a
-// glottalized one (written Cʔ here), n before nd ng nds ndy nch is a nasal onset, ndy nch = [nd͡ʒ]; an en in on un are nasal vowels.
+// Ixcatlán Mazatec (San Pedro Ixcatlán, Oaxaca) in the letters of the Mazatec writing standard: x = [ʃ], ch = [t͡ʃ], ts = [t͡s], b = [β], f = [ɸ], r = the tap, j
+// = [h]; a consonant + j is aspirated (tj kj tsj chj), j before a nasal or a stop is breath before it, ' after a consonant is a glottalized one (written Cʔ
+// here), n before nd ng nds ndy nch is a nasal onset, ndy nch = [nd͡ʒ]; an en in on un are nasal vowels.
 // i and u before a vowel are [j] and [w] (kui, tsiee). Tones: á ˥, a̱ or à ˩, no mark: no tone letter. ń ṉ before a consonant are syllabic.
-// Sources: INALI, "Norma de escritura de la lengua mazateca" (2022: letters of the Ixcatlán variety, sounds, tones); Wikipedia "Ixcatlán
-// Mazatec" (sounds after Wagner Oviedo 2018); B. Fernandez (SIL), number words (Numeralbank copy of E. Chan, "Numeral Systems of the World's
-// Languages").
 // The four vowels of the phonology are i e a o; the letter u is kept as [u]. n between a vowel and a plain k or t is read as the nasal vowel.
 // There is no word for zero in the sources: the Spanish one is read.
 name = Ixcatlán Mazatec
