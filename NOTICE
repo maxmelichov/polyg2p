@@ -236,6 +236,9 @@ data/it_petrocchi.tsv (Italian stress and open vowels of 581 words), data/it_suf
     1902), read from the plain text copies of the Internet Archive (https://archive.org/details/ID, ID = novodizionarios00petrgoog,
     novodizionarioun01petruoft, novodizionarioun02petruoft, nvodizionrio00petruoft) by tools/it_petrocchi.py. Only the printed accents
     were read.
+    The word lists of src/it.rs were checked on the page images of three of these copies, scanned at the University of Toronto by the Internet
+    Archive: novodizionarioun01petruoft, novodizionarioun02petruoft (1887-1891) and nvodizionrio00petruoft (Dizionario scolastico, 1892).
+    docs/results/it-petrocchi.tsv lists the entries with the numbers of the images; no text or image is included.
 
 data/uk_hrinchenko.tsv (Ukrainian stress of 6,387 forms)
     From Borys Hrinchenko, Словарь української мови, Kyiv 1907-1909 (reprint Berlin 1924), as transcribed on Ukrainian
