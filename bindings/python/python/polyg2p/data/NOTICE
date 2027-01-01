@@ -224,19 +224,26 @@ data/uk_stem.tsv, data/uk_suffix.tsv (Ukrainian stress statistics)
     (CC BY-SA 4.0 / GFDL; tools/uk_stress.py --kaikki). The files hold counts per word start and word ending, no Wiktionary
     text. Same treatment as data/it_suffix.tsv.
 
-data/uk_hrinchenko.tsv (Ukrainian stress of 6,387 forms)
+data/it_petrocchi.tsv (Italian stress and open vowels of 416 words), data/it_suffix.tsv (in part)
+    From Policarpo Petrocchi, Novo dizionàrio universale della lingua italiana, Milan 1887-1891 (public domain; the author died in
+    1902), read from the plain text copies of the Internet Archive (https://archive.org/details/ID, ID = novodizionarios00petrgoog,
+    novodizionarioun01petruoft, novodizionarioun02petruoft, nvodizionrio00petruoft) by tools/it_petrocchi.py. Only the printed accents
+    were read.
+
+data/uk_hrinchenko.tsv (Ukrainian stress of 6,944 forms)
     From Borys Hrinchenko, Словарь української мови, Kyiv 1907-1909 (reprint Berlin 1924), as transcribed on Ukrainian
     Wikisource, https://uk.wikisource.org/wiki/Словарь_української_мови_(1924). Public domain; the page states: "Цей твір
     перебуває в суспільному надбанні в усьому світі, тому що він опублікований до 1 січня 1931 року і автор помер щонайменше
     100 років тому." The pages from мертвець to the end of Н, not yet on Wikisource, are read from the text copy of the
     1907-1909 edition at https://r2u.org.ua/main/dicts ("Поширюється безкоштовно. Виготовлення додаткових копій вітається.").
     Only headwords, accents, grammatical labels and printed endings were read (tools/uk_hrinchenko.py), and the forms were
-    chosen by their occurrence in Tatoeba (CC BY 2.0 FR) and Common Voice (CC0) sentences; 54 forms are words accented
+    chosen by their occurrence in Tatoeba (CC BY 2.0 FR) and Common Voice (CC0) sentences, 557 of them because Wiktionary has the same
+    accent (2027-01-01); 54 forms are words accented
     elsewhere in its text (село́, зако́ну). A form is listed only where Hrinchenko's accent differs from the one that data/uk_stem.tsv
     and data/uk_suffix.tsv give: the accents are Hrinchenko's, but which forms are listed depends on those statistics, which are
     taken from Wiktionary (CC BY-SA, see above).
-data/uk_stress_hand.tsv (763 forms): written for this project, 682 by hand for frequent words of the same sentences and 81 by
-    rules named in the header of the file.
+data/uk_stress_hand.tsv (1,680 rows): written for this project by hand for frequent words of the same sentences and by rules named in the header
+    of the file; the rows of 2027-01-01 were looked up word by word at https://goroh.pp.ua.
 
 ru_accents.lex, ru_yo.lex, ru_yo_homographs.lex, ru_homographs.lex, ru_suffix.lex
 (Russian stress and ё dictionaries, in the wheel)

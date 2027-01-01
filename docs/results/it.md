@@ -147,3 +147,14 @@ WikiPron, development words (65,757; errors were read on these words, no locked 
 |---|---|---|
 | before | 91.6% | 97.5% |
 | now | 95.1% | 98.2% |
+
+## 2027-01-01: stress and vowels after the recount
+
+The ending tables are counted without the test words now. That cost frequent words their stress (*saputo*, *puliti*, *recupero*, *scaffale*); mended by:
+
+- counts from Petrocchi's dictionary (public domain) for the stress, and a list of words whose printed accent the rules miss (`data/it_petrocchi.tsv`);
+- classes: participles in *-uto -ito -ato*, foreign *-en -ey -ard*, the third person plural with the vowel of the singular.
+
+Against the last release, 30,000 most frequent words without the test words, 1,781 readings changed: 1,048 better, 22 worse, 41 and 39 where both or neither agree with a reference
+(IFD lexicon and WikiPron), 631 in no reference. Of the 22, 12 are English words or names now read in English or Italian fashion; the others follow Petrocchi (*voto* `vˈoto`, *colonna*
+`kolˈonna`) or have two readings (*partecipate*, *nepal*, *adito*).

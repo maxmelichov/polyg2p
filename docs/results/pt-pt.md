@@ -63,3 +63,8 @@ was counted on Brazilian transcriptions of words from both parts.
 ## 2026-12-23
 
 * ONG is spelled. Source: Ciberdúvidas, question 25109, after the dictionary of the Academia das Ciências. Brazilian `pt` keeps the word (manual of the Senate: "ongue").
+
+## Open and closed vowels by family (2027-01-01)
+
+Inflected forms keep the vowel their class has: *-eram -esse -ermos* of verbs in *-er* closed, *tivemos, quiser, fizermos* open, *-teve* closed, *-eça* of *-ecer* closed, the third person plural
+with the vowel of the singular (*carregam*), plurals with that of the singular (*medos*), *-osos -osa* open.

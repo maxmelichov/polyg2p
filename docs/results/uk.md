@@ -297,3 +297,11 @@ WikiPron, development words (41,346; errors were read on these words, no locked 
 |---|---|---|
 | before | 99.0% | 99.7% |
 | now | 99.0% | 99.7% |
+
+## Frequent words after the recount (2027-01-01)
+
+The two tables of statistics are counted without the test words, and 127 of the 24,011 most frequent words that are not test words had lost their right stress. What mended them: Hrinchenko's
+forms in the counts beside Wiktionary's, endings and starts of up to 12 letters, 557 more rows in `data/uk_hrinchenko.tsv`, and about 200 rows in `data/uk_stress_hand.tsv`
+looked up one by one at [goroh.pp.ua](https://goroh.pp.ua). A row `аварі*` holds for every case of a noun or adjective whose stress stays on one syllable. Against the last
+release 537 words are better and 4 worse (*шутка*, *діма*, *мона* and a vulgar word). These words were looked at, so this is no score; on held-out words, families apart, the tables
+give 76.8 % (74.9 % before the change).

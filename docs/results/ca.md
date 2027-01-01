@@ -190,3 +190,7 @@ srs. (Generalitat de Catalunya, "Abreviacions"), s. before a Roman numeral is se
 - Open vowels of verbs in *-eix*, full vowels and voiceless *s* in compounds, final *r* of learned words, Spanish names with θ and x, *sr.* and *sra.*
 - Checked against the DCVB and FestCat (machine-made transcriptions); 138 entries rest on development words alone (marked block).
 - English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+## Open and closed vowels by family (2027-01-01)
+
+Verbs in *-eix* are open (*segueix*), plurals in *-etes* have the vowel of *-eta*; *trimestre*, *matrimonis*, *closques* and a few more frequent words are listed.

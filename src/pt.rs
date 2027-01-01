@@ -109,7 +109,7 @@ const CLOSED: &[&str] = &[
     "marreta", "marretas", "bezerra", "enxofre", "ovelha", "ovelhas", "nervo", "nervos", "enfermo", "banquete", "banquetes", "boleto",
     "boletos", "cesta", "cestas", "foste", "fostes", "amore", "colchete", "despesa", "despesas", "espesso", "lagosta", "nojo",
     "ostra", "ostras", "polpa", "professoras", "recebera", "sabonete", "grega", "camelo", "aconteceram", "folheto", "panfleto", "libreto",
-    "escopo", "hidreto", "pedagoga", "perceba", "piquete", "nervosos", "esboços", "corneto", "baioneta", "iodeto", "chovesse", "hoje",
+    "escopo", "hidreto", "pedagoga", "perceba", "piquete", "esboços", "corneto", "baioneta", "iodeto", "chovesse", "hoje",
     "senhor", "senhores", "cabeça", "teve", "esteve", "preto", "preta", "pretos", "pretas", "pelo", "pela", "pelos",
     "pelas", "povo", "novo", "ovo", "medo", "cedo", "dedo", "começo", "almoço", "esforço", "esquerda", "esquerdo",
     "perda", "sopa", "grosso", "osso", "acordo", "acordos", "sorvete", "escolher", "recolher", "corpo", "topo", "pessoa",
@@ -241,18 +241,18 @@ fn first_person_open(w: &str, ph: &str) -> bool {
 
 // ==== dev-only block: no reading in the Aulete dictionary; backed only by development words. Empty the lists (and set the switch to false) to take them out ====
 /// More of [`OPEN`].
-const OPEN_DEV: &[&str] = &["dieta", "beta", "pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
+const OPEN_DEV: &[&str] = &["corto", "incomodam", "quedas", "quieta", "inquieta", "corretas", "incorreta", "quaresma", "chinelos", "etc", "alex", "pormenor", "belchior", "começam", "rezo", "russell", "campbell", "dieta", "beta", "pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
 /// Words that polyg2p says itself (12) or that a test had pinned. They are test words of the word list, so they are left out of its score (docs/test-hygiene.md).
 const SAID_CLOSED: &[&str] = &["doze"];
 const SAID_OPEN: &[&str] = &["exceto"];
 /// More of [`CLOSED`].
-const CLOSED_DEV: &[&str] = &["chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
+const CLOSED_DEV: &[&str] = &["medos", "beco", "becos", "colete", "coletes", "quarteto", "quartetos", "veia", "veias", "coro", "coros", "soro", "soros", "coxa", "coxas", "moças", "moço", "cebolas", "garoto", "garotos", "golo", "golos", "rolo", "rolos", "fofo", "fofos", "bochechas", "mexem", "mexe", "dizeres", "pedro", "enxerga", "sobrenomes", "acertos", "aterros", "control", "comboios", "bochechas", "chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
 /// More of [`QU_W`].
 const QU_W_DEV: &[&str] = &["equitativ", "iniquidad", "aquedut"];
 /// More of [`GU_W`].
 const GU_W_DEV: &[&str] = &["bilíngu", "trilíngu", "multilíngu", "monolíngu", "antiguidad", "pingui"];
 /// More open words of Portugal.
-const EUROPEAN_OPEN_DEV: &[&str] = &["funciona", "menciona", "proporciona", "começam", "controle", "controles", "toma", "tomas", "tomam"];
+const EUROPEAN_OPEN_DEV: &[&str] = &["nego", "funciona", "menciona", "proporciona", "começam", "controle", "controles", "toma", "tomas", "tomam"];
 /// Words with x = ʃ before a vowel.
 const X_SH_DEV: &[&str] = &["mixord", "coxi", "axad", "axant", "oxum", "sobretax", "maxix", "oxent", "pixul", "fixol", "mixur", "texeira", "roxi"];
 /// Words with x = ks before a vowel.
@@ -284,6 +284,52 @@ fn regular_er(lw: &str, c: &[char], pos: usize) -> bool {
     (matches!(tail.as_str(), "erem" | "eres" | "ermos" | "erdes") && ["v", "t", "hav", "sab", "pod", "quer", "cont", "mant", "obt"].contains(&stem.as_str())) || VERBS_ER_DEV.iter().any(|v| stem.ends_with(v)) && lw != "neste" && stem != "com" || stem == "com"
 }
 
+/// Inflected forms: the vowel of the class of the verb, or of the singular.
+fn by_family(lw: &str, c: &[char], pos: usize) -> Option<bool> {
+    let tail: String = c[pos..].iter().collect();
+    let stem: String = c[..pos].iter().collect();
+    // tivermos, pudesse, dispuserem, manteve: the old strong perfects
+    const STRONG: &[&str] = &["estiv", "houv", "soub", "coub", "pud", "pus", "quis", "fiz", "diss", "troux", "prouv"];
+    let strong = stem == "tiv" || ["man", "ob", "de", "con", "re", "sus", "en", "abs"].iter().any(|p| stem.strip_prefix(p) == Some("tiv")) || STRONG.iter().any(|s| stem.ends_with(s));
+    if strong && matches!(tail.as_str(), "er" | "eres" | "ermos" | "erdes" | "erem" | "era" | "eras" | "eram" | "este" | "estes" | "esse" | "esses" | "essem") {
+        return Some(true);
+    }
+    if tail == "eve" && (matches!(stem.as_str(), "t" | "est") || ["mant", "obt", "det", "cont", "ret", "sust", "entret", "abst"].contains(&stem.as_str())) {
+        return Some(false);
+    }
+    // conheça, apareçam, mereço: verbs in -ecer; not peça, meça, começa, tropeça
+    if matches!(tail.as_str(), "eça" | "eças" | "eçam") {
+        let verb = format!("{stem}ec");
+        if VERBS_ER_DEV.iter().any(|v| v.len() > 4 && verb.ends_with(v)) {
+            return Some(false);
+        }
+    }
+    // nervosos, famosa: -oso alone is closed (not esposa, raposa)
+    if matches!(tail.as_str(), "osos" | "osa" | "osas") && !["esp", "rap", "marip"].contains(&stem.as_str()) {
+        return Some(true);
+    }
+    // incomodam, fermentam: the vowel of incomoda
+    if let Some(sg) = lw.strip_suffix("am").filter(|_| matches!(c[pos], 'e' | 'o')) {
+        let sg = format!("{sg}a");
+        if tail.len() > 3 && lists(&sg).is_some() {
+            return lists(&sg);
+        }
+    }
+    // medos, quedas: the vowel of the singular, and the other way round; but ovo, ovos
+    let other = lw.strip_suffix('s').map_or_else(|| format!("{lw}s"), str::to_string);
+    lists(&other).filter(|open| c[pos] == 'e' || *open || !matches!(c[c.len() - 1], 's') || !lw.ends_with("os"))
+        .filter(|open| !(*open && c[pos] == 'o' && !lw.ends_with('s') && lw.ends_with('o')))
+}
+
+/// What the lists written by hand say of a word.
+fn lists(lw: &str) -> Option<bool> {
+    if OPEN.contains(&lw) || OPEN_DEV.contains(&lw) {
+        Some(true)
+    } else {
+        (CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw)).then_some(false)
+    }
+}
+
 /// Is the stressed e/o at `pos` open? Longest matching ending wins, with two,
 /// one or no letters of left context.
 pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
@@ -295,6 +341,9 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     }
     if CLOSED.contains(&lw) || CLOSED_DEV.contains(&lw) || SAID_CLOSED.contains(&lw) {
         return false;
+    }
+    if let Some(open) = by_family(lw, c, pos) {
+        return open;
     }
     if regular_er(lw, c, pos) {
         return false;
@@ -573,7 +622,7 @@ pub(crate) fn diminutive_base(lw: &str) -> Option<String> {
         return None;
     }
     // not diminutives (or of another word than the letters say)
-    const NOT: &[&str] = &["sobrinh", "cozinh", "focinh", "vizinh", "moinh", "doninh", "sozinh", "novinh", "rolinh", "tourinh", "golinh", "espinh", "gominh", "meninh"];
+    const NOT: &[&str] = &["garotinh", "sobrinh", "cozinh", "focinh", "vizinh", "moinh", "doninh", "sozinh", "novinh", "rolinh", "tourinh", "golinh", "espinh", "gominh", "meninh"];
     let w = lw.strip_suffix('s').unwrap_or(lw);
     let last = w.chars().last().filter(|x| matches!(x, 'a' | 'o'))?;
     let stem = &w[..w.len() - 1];

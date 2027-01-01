@@ -123,16 +123,19 @@ def build_en(work, out):
 
 
 def build_it(work, out):
+    import shutil
     cwd = os.getcwd()
     os.chdir(work)
     try:
         subprocess.run([sys.executable, os.path.join(HERE, "it_stress.py")], check=True)
-        subprocess.run([sys.executable, os.path.join(HERE, "it_stress_eval.py"), "0.3"], check=True)
+        if os.environ.get("PETROCCHI"):  # the folder with the text of the dictionary, see tools/it_petrocchi.py
+            subprocess.run([sys.executable, os.path.join(HERE, "it_stress_table.py"), os.environ["PETROCCHI"], "it_suffix.tsv"], check=True)
+        else:
+            shutil.copy(os.path.join(ROOT, "data", "it_suffix.tsv"), "it_suffix.tsv")
         subprocess.run([sys.executable, os.path.join(HERE, "it_open.py")], check=True)
     finally:
         os.chdir(cwd)
-    import shutil
-    shutil.copy(os.path.join(work, "it_suffix2.tsv"), os.path.join(ROOT, "data", "it_suffix.tsv"))
+    shutil.copy(os.path.join(work, "it_suffix.tsv"), os.path.join(ROOT, "data", "it_suffix.tsv"))
     shutil.copy(os.path.join(work, "it_open.tsv"), os.path.join(ROOT, "data", "it_open.tsv"))
     tsv = os.path.join(work, "it_lex_in.tsv")
     seen = set()
