@@ -104,7 +104,7 @@ fn medial_vowel_place() {
     for (w, p) in [
         ("አድርጎ", "adrɨɡo"), ("መፍትሄ", "məftɨhe"), ("አብርሃም", "abrɨham"), ("ተሰብስቦ", "təsəbsɨbo"), ("አገልግሎት", "aɡəlɡɨlot"),
         ("አክስቴ", "akɨste"), ("አግኝቶ", "aɡɨɲto"), ("ግብርና", "ɡɨbrɨnːa"), ("ትውልዱ", "tɨwlɨdu"),
-        ("ሳምንታት", "samɨntat"), ("ባህርዳር", "bahɨrdar"), ("ሕክምና", "hɨkːɨmɨnːa"), ("አፍንጫ", "afɨnʧʼa"),
+        ("ሳምንታት", "samːɨntat"), ("ባህርዳር", "bahɨrdar"), ("ሕክምና", "hɨkːɨmɨnːa"), ("አፍንጫ", "afɨnʧʼa"),
         ("የምርጫ", "jəmɨrʧʼa"), ("በቅርቡ", "bəkʼɨrbu"), ("በብርሃን", "bəbɨrhan"), ("የባለሥልጣን", "jəbaləsɨltʼan"),
     ] {
         assert_eq!(g.phonemize(w, Lang::Am), p, "{w}");

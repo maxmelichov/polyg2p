@@ -316,6 +316,21 @@ am_verbs.tsv, ti_verbs.tsv (in src/): Apache-2.0. Root counts from surafelkindu/
     Wikipedia (CC BY-SA 4.0); no text or table of them is included. Corrected after comparison with the output of HornMorpho 5.3.6
     (Gasser, GPL-3.0); no list, code or data of it is included.
 
+am_heard.tsv, am_length.bin (in data/, compiled in): long consonants of Amharic words, measured in recordings. Made by tools/am_length.
+    Recordings: "Dataset.ET Amharic Speech v0.2.0", Dataset.ET contributors and Snapwre Technologies PLC, 2026, https://dataset.et,
+    https://huggingface.co/datasets/snapwre/amharic-speech (revision 4861d644), CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Its licence sentence: "Audio: CC BY 4.0. Contributors granted Dataset.ET a perpetual,
+    irrevocable, worldwide, royalty-free licence to publish and distribute their recordings as part of open datasets, and consented to
+    release under a permissive open data licence. Those rights are held by Snapwre Technologies PLC, which operates Dataset.ET, and are
+    exercised here to publish the corpus openly." The sentence names the audio; the licence field of the whole dataset is cc-by-4.0 too.
+    Changes made: consonant lengths were measured and pooled over the recordings of a word; no audio, sentence, speaker or clip is
+    included or can be recovered. CC BY 4.0 allows adapted material under other terms as long as the source is named and changes are
+    stated, so both files are under the licence of this project with this paragraph as attribution: keep it when you pass them on.
+    Measured with w2v-BERT 2.0 (Meta, MIT, https://huggingface.co/facebook/w2v-bert-2.0; not included). The lengths it was taught come from
+    the verb table below and from facts of grammar in the article "Amharic" of the English Wikipedia (revision 1393623502, CC BY-SA 4.0; no
+    text or table of it is included). Spellings of free text: surafelkindu/Amharic_corpus, BiniyamAjaw/amharic_dataset_v2 (MIT).
+    Limits were chosen on the hand-marked lists of the GFF Data Archive named below; no word or mark is taken from them.
+
 ti (src/ti.rs): own rules, no data. Evaluation only (nothing of it is shipped): tests/ti_kaikki_dev.tsv and
     tests/ti_kaikki_test.tsv are derived from the Tigrinya entries of the English Wiktionary (CC BY-SA 4.0 / GFDL,
     kaikki.org extract: IPA, or the romanization read into IPA by tools/ti_eval.py); the fidel table was checked against

@@ -5,7 +5,7 @@ use polyg2p::{G2p, Lang, am};
 fn no_table_is_the_plain_reading() {
     let plain = G2p::new(None);
     let empty = G2p::new(None).with_amharic(am::Gem::from_table(None));
-    for s in ["ምሽት አምስት ከተማ።", "ሰላም ነው! እንዴት ነህ?"] {
+    for s in ["ሰማይ ከተማ።", "ሰላም ነው! እንዴት ነህ?"] {
         assert_eq!(plain.phonemize(s, Lang::Am), empty.phonemize(s, Lang::Am));
         assert!(!plain.phonemize(s, Lang::Am).contains('ː'));
     }
@@ -18,7 +18,7 @@ fn table_marks_its_words_only() {
     let g = G2p::new(None).with_amharic(am::Gem::from_table(Some(table)));
     let plain = G2p::new(None);
     assert_eq!(g.phonemize("አምስት", Lang::Am), "amːɨst");
-    assert_eq!(g.phonemize("ምሽት", Lang::Am), plain.phonemize("ምሽት", Lang::Am));
+    assert_eq!(g.phonemize("ምሽት", Lang::Am), "mɨʃt");
     // a word the table does not list keeps the plain reading
     assert_eq!(g.phonemize("ሰላም ነው", Lang::Am), plain.phonemize("ሰላም ነው", Lang::Am));
     // a homophone spelling finds the same row (ሥ folds to ስ)

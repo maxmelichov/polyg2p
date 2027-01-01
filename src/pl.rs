@@ -26,6 +26,8 @@ const UNSTRESSED: &[&str] = &[
     "ni",
 ];
 
+/// Forms of clić that their first letters do not tell from foreign words in cl- (client, clone).
+const CLIC: &[&str] = &["clili", "clę", "clony", "climy", "clicie"];
 /// Whole words with stress on the antepenultimate syllable.
 const ANTEPENULT_WORDS: &[&str] = &[
     "uniwersytet", "prezydent", "ryzyko", "opera", "czterysta", "siedemset", "osiemset", "dziewięćset", "maksimum",
@@ -446,8 +448,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 }
             }
             'c' => {
-                if i == 0 && matches!(nx, 'l' | 'r') {
-                    // club, Cruz: no Polish word begins so
+                // club, Cruz; the forms of clić keep the c: clił, clenie, clony
+                if i == 0 && (nx == 'r' || nx == 'l' && !(nx2 == 'i' && matches!(at(i + 3), 'ć' | 'ł') || c.starts_with(&['c', 'l', 'e', 'n', 'i']) || CLIC.iter().any(|f| f.chars().eq(c.iter().copied())))) {
                     segs.push(obs("k"));
                 } else if nx == 'h' {
                     // ch

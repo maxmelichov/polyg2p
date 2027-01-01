@@ -115,6 +115,7 @@ pub mod ca;
 pub mod ar;
 pub mod am;
 mod am_context;
+mod am_length;
 pub mod ti;
 pub mod sw;
 pub mod ha;
@@ -2395,7 +2396,8 @@ impl G2p {
                 Lang::Da => da::word(&lw),
                 Lang::Nb => nb::word(&lw),
                 Lang::Et => chars::foreign_sh(et::word(&lw)),
-                Lang::Hr | Lang::Sr | Lang::Bs => hr::word(&lw),
+                Lang::Hr => hr::croatian(&lw),
+                Lang::Sr | Lang::Bs => hr::word(&lw),
                 Lang::Lt => lt::word(&lw),
                 Lang::Mk => mk::word(&lw),
                 Lang::Lv => lv::word(&lw),

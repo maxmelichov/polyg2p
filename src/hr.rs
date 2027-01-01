@@ -4,8 +4,10 @@
 //!   Latin `lj nj dž` are one letter each except across a seam (`injekcija`, `nadživjeti`).
 //! * `č ć đ š ž` = `tʃ tɕ dʑ ʃ ʒ`, `c` = `ts`, `h` = `x`, `lj nj` = `ʎ ɲ`, `n` is `ŋ` before `k g`; `r` between
 //!   consonants is syllabic (`r̩`).
-//! * The spelling writes voicing assimilation itself (`vrabac`, `vrapca`); what it does not write (`kanadski`, `odsad`)
-//!   is left as spelled, and so are final obstruents.
+//! * The spelling writes voicing assimilation itself (`vrabac`, `vrapca`). In Croatian a `d` before `s š c č ć` is said
+//!   `t` although the spelling keeps it (`predstava`, `podcijeniti`): Hrvatski pravopis 3.2.1, "provodi se u izgovoru,
+//!   ali se ne zapisuje", https://pravopis.hr/pravilo/jednacenje-po-zvucnosti/6/. Serbian and Bosnian keep the `d`.
+//!   Final obstruents are left as spelled.
 //! * Stress follows the neo-Shtokavian rules: never on the last syllable of a longer word, on the first by default.
 //!   `data/hr_stress.txt` lists the suffixes that take it further right (-ija, -irati, -ovati) and frequent stems.
 //!   A falling long yat (`vrijeme`) is stressed on its `e`, as it is spoken. Vowel length and pitch are not written.
@@ -137,12 +139,21 @@ fn stress(w: &[char], nu: &[usize]) -> usize {
 }
 
 pub fn word(w: &str) -> String {
+    read(w, false)
+}
+
+/// The same for Croatian alone: `d` before `s š c č ć` is `t`.
+pub fn croatian(w: &str) -> String {
+    read(w, true)
+}
+
+fn read(w: &str, hr: bool) -> String {
     let lw = w.to_lowercase();
     if lw.contains('-') {
-        return lw.split('-').filter(|p| !p.is_empty()).map(word).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
+        return lw.split('-').filter(|p| !p.is_empty()).map(|p| read(p, hr)).filter(|p| !p.is_empty()).collect::<Vec<_>>().join("");
     }
     if let Some(r) = crate::loans::respell("hr", &lw) {
-        return word(&r);
+        return read(&r, hr);
     }
     // an accent written on a letter wins; `ć ś ź` are letters of their own
     let mut plain = String::with_capacity(lw.len());
@@ -178,10 +189,10 @@ pub fn word(w: &str) -> String {
         let ns = nuclei(&spelled);
         nu.get(if ns.is_empty() { 0 } else { stress(&spelled, &ns) }).or(nu.first()).copied()
     };
-    render(&c, st)
+    render(&c, st, hr)
 }
 
-fn render(c: &[char], st: Option<usize>) -> String {
+fn render(c: &[char], st: Option<usize>, hr: bool) -> String {
     let mut out = String::with_capacity(c.len() * 2);
     for (i, &ch) in c.iter().enumerate() {
         let ph = match ch {
@@ -203,6 +214,7 @@ fn render(c: &[char], st: Option<usize>) -> String {
             'c' => "ts",
             'č' => "tʃ",
             'ć' => "tɕ",
+            'd' if hr && matches!(c.get(i + 1), Some('s' | 'š' | 'c' | 'č' | 'ć')) => "t",
             'd' => "d",
             'đ' => "dʑ",
             'ǆ' => "dʒ",
@@ -540,6 +552,15 @@ mod tests {
         ] {
             assert_eq!(p(w, Lang::Hr), e, "{w}");
         }
+    }
+
+    #[test]
+    fn d_is_voiceless_before_s_c() {
+        for (w, e) in [("predstava", "prˈɛtstava"), ("predsjednik", "prˈɛtsjɛdnik"), ("podcijeniti", "pottsijˈɛniti"), ("odčepiti", "otʧˈɛpiti")] {
+            assert_eq!(p(w, Lang::Hr), e, "{w}");
+        }
+        assert_eq!(p("predstava", Lang::Sr), "prˈɛdstava");
+        assert_eq!(p("predstava", Lang::Bs), "prˈɛdstava");
     }
 
     #[test]

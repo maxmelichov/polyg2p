@@ -42,6 +42,10 @@ const FIXED: &[(&str, &str)] = &[
     ("email", "imˈeɪlɨ"), ("facebook", "fˈeɪsbuk"), ("google", "ɡˈuɡɛl"), ("youtube", "jutˈubɨ"), ("ex", "ˈɐɪʃ"),
 ];
 
+pub(crate) fn is_fixed(w: &str) -> bool {
+    FIXED.iter().any(|(x, _)| *x == w)
+}
+
 /// Unstressed vowels that keep their quality because two vowels or a lost
 /// consonant once stood there: (start of the word, letter index, phone).
 const FULL: &[(&str, usize, &str)] = &[

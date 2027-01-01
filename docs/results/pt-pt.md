@@ -69,3 +69,10 @@ was counted on Brazilian transcriptions of words from both parts.
 
 Inflected forms keep the vowel their class has: *-eram -esse -ermos* of verbs in *-er* closed, *tivemos, quiser, fizermos* open, *-teve* closed, *-eça* of *-ecer* closed, the third person plural
 with the vowel of the singular (*carregam*), plurals with that of the singular (*medos*), *-osos -osa* open.
+
+## 2027-01-01: English words
+
+Portugal has its own sounds for English words (`pt-pt` in `src/english_in.rs`), read off the development words of WikiPron: a mute *e* is ɨ (*strike* `stɾˈaɪkɨ`), other last consonants
+have no vowel after them (*feedback*), *-s* is ʃ (*chips*), *-er* ɛɾ, the vowel of *cup* ɐ, of *back* ɛ, h is silent. The words are those of `data/english_in.tsv` marked `pt` or `pt-pt`; the latter were
+chosen by their spelling (`tools/english_in/portugal.py`: k w y, sh, th, ck, ee, oo ..., last consonants that Portuguese does not have). Of the 77 listed words with a
+reading among the development words, 24 were right before and 64 are now. That is a fit, not a test: the sounds and the rules were read off these same words, no second source backs them (dev-only), and nothing is known about other words.

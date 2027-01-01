@@ -30,10 +30,11 @@ The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tabl
   Locked scores of these languages leave them out (`left_out` in `tools/test_words.py`).
 * A comparison that leaves the test words out cannot show that one of them got worse. On 2027-01-01 the changed words were therefore also read by their frequency in
   sentences of Tatoeba, by what polyg2p says and not by the word lists. Portuguese *melhor* and *desde*, Catalan *tothom* and Russian *лени* had got worse. They were
-  looked up in Wiktionary (лени is the plain case form of лень) and are right again; locked scores leave them out. Polish *zignorować* is left out too: its reading was seen.
+  looked up in Wiktionary (лени is the plain case form of лень) and are right again; locked scores leave them out. Polish *zignorować*, *clić* and *clę* are left out too: their reading was seen or they are listed by hand.
 * 11 frequent Ukrainian words (`SEEN` in `tools/test_words.py`): on 2027-01-01 their stress was looked up in an online dictionary and listed by hand. The rows were removed again the
   same day, because that dictionary gives no licence for its material; the program reads these words as version 0.3.0 did, some of them wrong. But their stress has been
   seen, so locked scores still leave them out. Italian *proroga* was looked up in the Italian Wiktionary, is listed by hand and is left out too.
+* *David* is listed by hand as a word of Portugal itself (`tools/english_in/portugal.py`), so that it is not read as English; locked scores of pt-pt leave it out.
 * Italian *collega*: its two WikiPron readings were printed by mistake on 2027-01-01 beside those of *collego*. Nothing was made from them; locked scores leave the word out.
 * `data/uk_hrinchenko.tsv`: 1,327 of its 6,387 rows are test words, and so are 133,965 of the 671,080 forms of `data/uk_hrinchenko_forms.tsv`, which holds the whole dictionary. The stress
   is Hrinchenko's and not that of the word lists, but which rows the first file has depends on counts over Wiktionary. The held-out build leaves the test words out of both files, and out

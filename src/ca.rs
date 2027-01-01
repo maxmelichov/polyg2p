@@ -94,6 +94,7 @@ const COMPOUND: &[(&str, usize, &str, &[&str])] = &[
 ];
 /// The same for the first part of compounds of two words or of a Greek or Latin stem (trencaclosques, DCVB: tɾɛŋkəklɔ́skəs).
 const FIRST_PART: &[(&str, usize, &str)] = &[
+    ("postb", 1, "ɔ"), ("postc", 1, "ɔ"), ("postd", 1, "ɔ"), ("postf", 1, "ɔ"), ("postg", 1, "ɔ"), ("postm", 1, "ɔ"), ("postn", 1, "ɔ"), ("postp", 1, "ɔ"), ("posts", 1, "ɔ"), ("postv", 1, "ɔ"),
     ("malso", 1, "a"), ("malbé", 1, "a"), ("malnom", 1, "a"), ("malmet", 1, "a"), ("malagu", 1, "a"), ("malaur", 1, "a"), ("malastr", 1, "a"), ("malmena", 1, "a"), ("malgir", 1, "a"),
     ("salpebr", 1, "a"), ("tallaf", 1, "a"), ("tallag", 1, "a"), ("tallav", 1, "a"), ("matamo", 1, "a"), ("matap", 1, "a"), ("matallo", 1, "a"), ("gratac", 2, "a"), ("gratap", 2, "a"),
     ("camall", 1, "a"), ("camane", 1, "a"), ("vaivé", 1, "a"), ("passam", 1, "a"), ("gastroi", 1, "a"), ("garrati", 1, "a"), ("capicu", 1, "a"), ("banyarr", 1, "a"), ("cagaca", 1, "a"),
@@ -131,7 +132,7 @@ const SUB_VOWEL: &[&str] = &["al", "at", "aq", "à", "es", "un", "ordre", "índ"
 
 // ==== dev-only block: not found in the DCVB or the FestCat dictionary; backed only by development words. Empty the lists to take them out ====
 /// More of [`R_PRONOUNCED`].
-const R_PRONOUNCED_DEV: &[&str] = &["pulmonar", "preliminar", "unifamiliar", "intrafamiliar", "termonuclear", "dunar", "coclear", "glomerular", "miliar", "biomolecular", "ligular", "poliamor", "xofar", "iftar", "celtiber"];
+const R_PRONOUNCED_DEV: &[&str] = &["ester", "pulmonar", "preliminar", "unifamiliar", "intrafamiliar", "termonuclear", "dunar", "coclear", "glomerular", "miliar", "biomolecular", "ligular", "poliamor", "xofar", "iftar", "celtiber"];
 /// More of [`ER_NOUNS`].
 const ER_NOUNS_DEV: &[&str] = &["repòrter", "vòmer", "urèter", "genísser", "antípater"];
 /// More of [`NOUN_MENT`].
@@ -155,7 +156,7 @@ const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
 ];
 /// More of [`CLOSED_WORDS`]. polyg2p says agost itself in dates; it is a test word of the word list, so it is left out of its score
 /// (docs/test-hygiene.md).
-const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "angoixa", "pertot", "valora", "foten", "exploten", "esperi", "superi", "agost"];
+const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "angoixa", "pertot", "valora", "foten", "exploten", "esperi", "superi", "agost", "foti"];
 /// More first parts before a voiceless s: dinosaure.
 const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
 /// More adjectives in -e with an adverb in -ement (infamement), and a short one (talment).
@@ -163,6 +164,8 @@ const ADV_E_DEV: &[&str] = &["infame"];
 const SHORT_ADV_DEV: &[&str] = &["tal"];
 /// More endings of learned words in -er with a sounded r: monòmer.
 const ER_ENDS_DEV: &[&str] = &["òmer"];
+/// More of [`OPEN_WORDS`]. The plurals silvestres, campestres follow their singular.
+const OPEN_WORDS_DEV: &[&str] = &["estri", "estris", "silvestre", "silvestres", "campestre", "campestres", "perfecta"];
 // ==== end of the dev-only block ====
 
 /// Paroxytones in -er that are nouns (the r is pronounced); other -er
@@ -423,7 +426,7 @@ const CLOSED_WORDS: &[&str] = &[
 /// exceptions first, then the ending statistics.
 fn is_open(letters: &[char], si: usize) -> bool {
     let w: String = letters.iter().collect::<String>().replace('ł', "l·l");
-    if OPEN_WORDS.contains(&w.as_str()) {
+    if OPEN_WORDS.contains(&w.as_str()) || OPEN_WORDS_DEV.contains(&w.as_str()) {
         return true;
     }
     if CLOSED_WORDS.contains(&w.as_str()) || CLOSED_WORDS_DEV.contains(&w.as_str()) {
@@ -526,9 +529,9 @@ enum Stress {
     None,
 }
 
-/// A Spanish name or word, by letters Catalan does not write: Fernández, Ibáñez, Domínguez, España; not Fernàndez, Sànchez.
+/// A Spanish name or word, by letters Catalan does not write: Fernández, Ibáñez, Domínguez, España; not Fernàndez; Sánchez keeps its ch also as Sànchez.
 fn is_spanish(w: &str) -> bool {
-    (w.contains(['á', 'ñ']) || w.chars().count() >= 5 && w.ends_with("ez")) && !w.contains(['à', 'è', 'ò', 'ç', 'ï', 'ł', '·'])
+    (w.ends_with("nchez") || w.contains(['á', 'ñ']) || w.chars().count() >= 5 && w.ends_with("ez")) && (w.ends_with("nchez") || !w.contains(['à', 'è', 'ò', 'ç', 'ï', 'ł', '·']))
 }
 
 /// A Spanish reading in the notation of this module: r at the end of a syllable (karmen).
@@ -545,7 +548,7 @@ pub fn word(w: &str) -> String {
         .filter(|c| c.is_alphabetic() || matches!(c, '\'' | '-' | '·'))
         .collect();
     if !lw.contains(['-', '\'']) && is_spanish(&lw) {
-        return spanish(&crate::es::word(&lw));
+        return spanish(&crate::es::word(&lw.replace('à', "á")));
     }
     let lw = lw.replace("l·l", "ł").replace("ŀl", "ł").replace('·', "");
     if lw.chars().all(|c| !c.is_alphabetic()) {
@@ -574,6 +577,12 @@ pub fn word(w: &str) -> String {
             glue(&mut out, &piece);
         }
         return out;
+    }
+    // mig- and puig- before a consonant end as alone, and mig-j is one sound: migdia miʤdˈiə, migjorn, Puigcerdà (not migrar)
+    for (p, r, j) in [("mig", "mitx", "mitj"), ("puig", "putx", "putj")] {
+        if let Some(x) = lw.strip_prefix(p).filter(|x| x.len() > 2 && x.starts_with(['b', 'c', 'd', 'f', 'j', 'm', 'p', 's', 't', 'v'])) {
+            return word(&x.strip_prefix('j').map_or_else(|| format!("{r}{x}"), |x| format!("{j}{x}")));
+        }
     }
     if lw.contains('\'') {
         let parts: Vec<&str> = lw.split('\'').filter(|p| !p.is_empty()).collect();
@@ -815,7 +824,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
         let next_front = matches!(nx, 'e' | 'i' | 'è' | 'é' | 'í' | 'ï' | 'y');
         let next_vowel = is_vowel_letter(nx);
         let prev_vowel = is_vowel_letter(pv);
-        let initial = i == 0;
+        // after the affricate of mig-, puig- b and d are stops as after another stop (migdia)
+        let initial = i == 0 || pv == 'x' && at(i as isize - 2) == 't';
         let last = i + 1 == n;
         match ch {
             'b' | 'v' => {
@@ -850,6 +860,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 } else if nx == 'g' {
                 } else if next_front {
                     segs.push(seg("ʒ"));
+                } else if pv == 'n' && nx == 's' && i + 2 == n {
+                    // fongs fˈoŋs, rengs
                 } else if pv == 'i' && (last || (i + 2 == n && nx == 's'))
                     && !c.iter().any(|&x| matches!(x, 'à' | 'è' | 'é' | 'ò' | 'ó' | 'ú')) {
                     segs.push(seg("tʃ"));
@@ -870,7 +882,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                     i += 1;
                 } else if nx == 'c' && matches!(at(i as isize + 2), 'e' | 'i' | 'è' | 'é' | 'í') {
                     segs.push(seg("k"));
-                } else if next_front && pv == 'x' {
+                } else if next_front && pv == 'x' && at(i as isize - 2) != 't' {
                     // xc + e/i: one s (excepte)
                 } else if next_front {
                     segs.push(seg("s"));
@@ -1006,6 +1018,8 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                     segs.push(seg("l"));
                 } else if nx == 'm' && !initial && lw.starts_with("setman") {
                     segs.push(seg("m"));
+                } else if i == 3 && lw.starts_with("post") && !next_vowel && !matches!(nx, 't' | 'r' | 'h' | '#') {
+                    // postguerra pɔzɡˈɛrə, postnominal, postproducció
                 } else if nx == 'h' {
                     segs.push(seg("t"));
                     i += 1;

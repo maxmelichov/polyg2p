@@ -77,8 +77,7 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 ## Known limits
 
 - Pitch accent and vowel length are not written.
-- A preposition takes the voice of the next word (`iz kuće` is kˈutɕɛ, `s bratom` z brˈatom; 2026-12-25). Other voicing that the spelling leaves out
-  (`kanadski`, `muž pije`) is left as spelled.
+- A preposition takes the voice of the next word (`iz kuće` is kˈutɕɛ, `s bratom` z brˈatom; 2026-12-25). Other voicing across words (`muž pije`) is left as spelled.
 - An ordinal takes its gender from the ending of the next noun; an unlisted noun can get the wrong ending.
 
 ## 2026-12-23
@@ -104,3 +103,10 @@ WikiPron, development words (21,175; errors were read on these words, no locked 
 |---|---|---|
 | before | 98.7% | 98.7% |
 | now | 98.7% | 98.7% |
+
+## 2027-01-01: d before s, š, c, č, ć
+
+In Croatian `d` before `s š c č ć` is `t` although the spelling keeps it: *predstava* `prˈɛtstava`, *kanadski*, *podcijeniti*. Source: Hrvatski pravopis 3.2.1
+(<https://pravopis.hr/pravilo/jednacenje-po-zvucnosti/6/>): the assimilation "provodi se u izgovoru, ali se ne zapisuje". Serbian and Bosnian keep the `d`.
+WikiPron writes what is spelled (`d`) in these words, so the development score falls although the reading is the one of the standard: all 20,758
+development words 86.0% -> 85.6%, by frequency 98.9% -> 98.8%.

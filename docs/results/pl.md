@@ -143,3 +143,5 @@ WikiPron, development words (119,333; errors were read on these words, no locked
 |---|---|---|
 | before | 99.0% | 99.8% |
 | now | 99.3% | 99.8% |
+
+2027-01-01: the forms of *clić* (*clił*, *clenie*) keep their c; other words in *cl- cr-* are foreign (*club*).

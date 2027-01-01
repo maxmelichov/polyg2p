@@ -3,7 +3,7 @@ English (US)	en	en-us	2000	40.3	56.4	2.7	ɪ → i, ɔ → ɔː, ɐ → æ, ɾ �
 English (UK)	en-gb	en-gb	2000	17.1	23.3	6.1	a → æ, ɐ → ə, ɒ → ə, i → ɪ, ɪ → i
 Spanish	es	es	2000	79.0	82.9	0.8	m → n, ð → d, r → ɾ, x → ʝ, ɛ → e
 Spanish (Latin America)	es-419	es-419	2000	71.2	74.8	1.5	j → ∅, j → ʝ, m → n, ð → d, r → ɾ
-Italian	it	it	2000	20.9	37.5	3.8	e → ɛ, ʊ → u, o → ɔ, ɾ → r, ɛ → e
+Italian	it	it	2000	20.8	37.4	3.8	e → ɛ, ʊ → u, o → ɔ, ɾ → r, ɛ → e
 German	de	de	2000	39.2	57.3	2.2	ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː
 French	fr	fr-fr	2000	33.7	54.5	2.5	z → ∅, o → ɔ, t → ∅, ɛ → e, ø → œ
 Portuguese (Brazil)	pt	pt-br	2000	5.8	43.3	2.9	j → y, w → ʊ, ɾ → r, u → ũ, i → y
@@ -26,7 +26,7 @@ Polish	pl	pl	2000	41.2	67.9	1.9	ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → 
 Czech	cs	cs	2000	37.5	52.0	2.4	r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z
 Slovak	sk	sk	2000	14.2	21.8	8.0	tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯
 Slovenian	sl	sl	2000	0.0	0.0	21.4	aː → a, iː → i, eː → ɛ, oː → ɔ, w → u̯
-Croatian	hr	hr	2000	0.3	0.9	23.2	ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r
+Croatian	hr	hr	2000	0.3	0.9	23.1	ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r
 Serbian	sr	sr	2000	0.6	1.1	19.0	ɐ → a, ɪ → i, ʊ → u, e → ɛ, ɑ → a
 Macedonian	mk	mk	2000	0.6	1.8	18.3	æ → a, ɪ → i, l → ɫ, ʊ → u, ɕ → ʃ
 Bulgarian	bg	bg	2000	5.7	12.8	7.8	iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə
@@ -68,6 +68,6 @@ Bosnian	bs	bs	1759	0.8	1.8	23.0	ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r
 Western Armenian	hyw	hyw	92	47.8	56.5	7.7	n → ∅, ə → ∅, eː → e, iː → ∅, m → ∅
 Vietnamese (south)	vi-vn-x-south	vi-vn-x-south	2000	0.2	0.2	34.1	∅ → 1, ʝ → j, ∅ → o, h → ∅, ɔ → j
 Vietnamese (centre)	vi-vn-x-central	vi-vn-x-central	2000	0.4	0.4	24.5	∅ → 1, h → ∅, 5 → 4, ∅ → ə, c → k
-Amharic	am	am	314	0.0	5.4	18.8	ɨ → ∅, ʔ → ∅, l → lː, β → b, t → tʼ
+Amharic	am	am	314	0.0	5.4	19.0	ɨ → ∅, ʔ → ∅, l → lː, β → b, t → tʼ
 Tigrinya	ti	ti	2000	0.0	0.1	27.6	ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅
 Thai	th	th	2000	0.0	0.0	83.2	a → ∅, 2 → ∅, h → ∅, n → ∅, s → ∅

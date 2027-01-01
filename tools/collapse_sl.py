@@ -16,7 +16,7 @@ def collapse_raw(s):
     s = s.replace("ː", "")
     s = s.replace("ʧ", "tʃ").replace("ʦ", "ts").replace("ʤ", "dʒ").replace("͡", "")
     s = s.replace("ʋ", "v")
-    s = re.sub(r"v(?=$|[^aeiouɛɔəyj])", "w", s)
+    s = re.sub(r"v(?=$|[^aeiouɛɔəy])", "w", s)
     for a, b in [("ɛ", "e"), ("ə", "e"), ("ɔ", "o"), ("ɾ", "r"), ("ɪ", "j"), ("ŋ", "n"), ("ɡ", "g"), ("ɱ", "m"), ("ɕ", "ʃ"), ("ʑ", "ʒ")]:
         s = s.replace(a, b)
     return s
