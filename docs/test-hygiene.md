@@ -35,7 +35,7 @@ The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tabl
   same day, because that dictionary gives no licence for its material; the program reads these words as version 0.3.0 did, some of them wrong. But their stress has been
   seen, so locked scores still leave them out. Italian *proroga* was looked up in the Italian Wiktionary, is listed by hand and is left out too.
 * *David* is listed by hand as a word of Portugal itself (`tools/english_in/portugal.py`), so that it is not read as English; locked scores of pt-pt leave it out.
-* Italian *scopo*, *spera* and *devono* were set by hand on 2027-01-01 after the page images of Petrocchi's dictionary, *barzellette*, *gliela* and *gliene* led to two rules, and locked scores leave them out. WikiPron was not looked at for them. Images of other test words were seen
+* Italian *scopo*, *spera* and *devono* were set by hand on 2027-01-01 after the page images of Petrocchi's dictionary, *barzellette*, *gliela* and *gliene* led to two rules, *osano*, *arlette* and *paillette* are listed by hand, and locked scores leave them out. WikiPron was not looked at for them. The rule for plurals in *-ette* also moves the test words *fossette* and *villette*. Images of other test words were seen
   in the same check (`docs/results/it-petrocchi.tsv`); nothing was set from them.
 * Italian *collega*: its two WikiPron readings were printed by mistake on 2027-01-01 beside those of *collego*. Nothing was made from them; locked scores leave the word out.
 * Eleven test words are listed by hand, or had a rule made for them, since a model reads the unlisted words of Danish and Swedish (2027-01-01): Danish *aab*, *baseballhold*, *blinkede*, *minogue*, *og*, *podcasten*, *slugte*,

@@ -910,7 +910,7 @@ const PL3_ARE: &[&str] = &[
     "modul", "moll", "moltiplic", "mont", "mostr", "motiv", "mozz", "muoi", "muov", "mut", "mutil", "narr",
     "navig", "necessit", "neg", "negozi", "nevic", "noleggi", "nomin", "not", "numer", "nuot", "nutr", "obblig",
     "obliter", "occup", "odi", "olezz", "oltraggi", "omaggi", "ondul", "onor", "oper", "orbit", "ordin",
-    "origin", "oscill", "oscur", "ospit", "ostacol", "ostin", "palp", "palpit", "paragon", "paralis", "parl",
+    "origin", "os", "oscill", "oscur", "ospit", "ostacol", "ostin", "palp", "palpit", "paragon", "paralis", "parl",
     "partecip", "pass", "pedal", "peggior", "penetr", "pens", "perdon", "perdur", "perfor", "pericol", "permut",
     "perpetu", "persegu", "persever", "perturb", "pes", "pesc", "pettin", "piacci", "piant", "piazz", "picchi",
     "pieg", "pigli", "pilot", "pisci", "pizzic", "poggi", "ponder", "port", "pos", "poss", "posticip", "postul",
@@ -1373,6 +1373,14 @@ impl Italian {
                 return vp[nv - 1 - st as usize];
             }
         }
+        // perdonagliela, telefonaglielo, rieccoglielo, proporglielo: the stress of perdona, telefona, riecco, proporre
+        // (Petrocchi: Perdónagliela, Ripòrtagliele, pàrlagliene)
+        if let Some(verb) = before_glielo(lw) {
+            let (vc, _, at) = self.alone(&verb);
+            if at < c.len() && c[at] == vc[at] {
+                return at;
+            }
+        }
         if let Some((p, _)) = self.enclitic(c, lw, vp) {
             return p;
         }
@@ -1392,16 +1400,6 @@ impl Italian {
         }
         if let Some(p) = self.by_word(c, lw, &syl) {
             return p;
-        }
-        // an imperative before glielo, gliene keeps its stress: perdonagliela, parlagliene (Petrocchi: Perdónagliela, Ripòrtagliele, pàrlagliene)
-        if let Some(verb) = GLIELO.iter().find_map(|e| lw.strip_suffix(e)).filter(|_| syl.len() > 3) {
-            // proporglielo: from proporre
-            if verb.ends_with("por") {
-                return syl[syl.len() - 3];
-            }
-            if verb.ends_with(['a', 'i']) {
-                return syl[syl.len() - 4];
-            }
         }
         if nv >= 3 && listed!(lw, SDRUCCIOLE_WORDS, SDRUCCIOLE_WORDS_OWN) {
             return if syl.len() >= 3 { syl[syl.len() - 3] } else { vp[nv - 3] };
@@ -1733,11 +1731,23 @@ impl Italian {
         if syl.len() >= 3 { Some(syl[syl.len() - 3]) } else { None }
     }
 
+    /// The letters of a word, the lexicon's word on its vowel and the place of its stress, as it stands alone.
+    fn alone(&self, w: &str) -> (Vec<char>, Option<bool>, usize) {
+        let c: Vec<char> = w.chars().collect();
+        let vp: Vec<usize> = (0..c.len()).filter(|&i| is_v(c[i])).collect();
+        let (st, op, _) = self.lex_info(w);
+        let at = self.stress_pos(&c, w, &vp, st, op == Some(false));
+        (c, op, at)
+    }
+
     /// The plural in -ette has the vowel of its -etta: barzellette, cavallette, fossette closed, infette open. Not the verbs (riflette), the numbers (ventisette)
     /// and the French words (toilette, open also in Petrocchi).
     fn as_etta(&self, c: &[char], sp: usize, tail: &str) -> Option<bool> {
-        const NOT: &[&str] = &["flette", "tasette", "tisette", "tosette", "zasette", "ciassette", "tressette", "toilette", "omelette", "tartiflette", "roulette", "raclette", "cyclette", "colette"];
-        if tail != "ette" || sp < 2 || !matches!(c[sp - 1], 'l' | 's' | 'f') || ends(&c.iter().collect::<String>(), NOT) {
+        // Petrocchi: toilètte, tresètte, diciasètte; palette and musette have no accent with him, they are the plurals of paletta and musetta
+        const NOT: &[&str] = &["flette", "tasette", "tisette", "tosette", "zasette", "ciassette", "ciasette", "tressette", "tresette", "toilette", "omelette", "tartiflette", "roulette", "raclette", "cyclette", "colette"];
+        // French names and loans; no source beyond the French vowel
+        const FRENCH: &[&str] = &["arlette", "ciclette", "croisette", "galette", "gillette", "josette", "lisette", "morissette", "noisette", "paillette", "paulette", "starlette"];
+        if tail != "ette" || sp < 2 || !matches!(c[sp - 1], 'l' | 's' | 'f') || ends(&c.iter().collect::<String>(), NOT) || FRENCH.iter().any(|w| w.chars().eq(c.iter().copied())) {
             return None;
         }
         let mut one = c.to_vec();
@@ -1772,8 +1782,14 @@ impl Italian {
             return false;
         }
         // perdonagliela, prendigliele: the vowel of perdona, prendi
-        if let Some(verb) = GLIELO.iter().find_map(|e| lw.strip_suffix(e)).filter(|v| v.ends_with(['a', 'i']) && sp + 1 < v.chars().count()) {
-            return self.is_open(&verb.chars().collect::<Vec<_>>(), sp, None);
+        if let Some(verb) = before_glielo(&lw) {
+            if let Ok(k) = FIXED.binary_search_by(|(k, _)| (*k).cmp(verb.as_str())) {
+                return FIXED[k].1.split('ˈ').nth(1).and_then(|r| r.chars().find(|x| "aeiouɛɔɪʊ".contains(*x))).is_some_and(|x| matches!(x, 'ɛ' | 'ɔ'));
+            }
+            let (vc, op, at) = self.alone(&verb);
+            if at == sp {
+                return self.is_open(&vc, sp, op);
+            }
         }
         // posto, risposto, proposta, imposte, rispose, propose: the p-os- participle family is closed
         if sp >= 2 && c[sp - 1] == 'p' && matches!(tail.as_str(), "osto" | "osta" | "osti" | "oste" | "ose") {
@@ -2115,6 +2131,16 @@ fn hiatus_u(c: &[char], p: usize) -> bool {
         }))
 }
 
+/// The verb before glielo, gliela, gliene where it keeps its own stress: perdona, prendi, riecco, proporre (from proporgliela). Infinitives in -are, -ere, -ire
+/// and gerunds have their own rules.
+fn before_glielo(lw: &str) -> Option<String> {
+    let verb = GLIELO.iter().find_map(|e| lw.strip_suffix(e)).filter(|v| v.chars().filter(|&x| is_v(x)).count() > 1)?;
+    if verb.ends_with("por") {
+        return Some(format!("{verb}re"));
+    }
+    (verb.ends_with(['a', 'i']) || verb.ends_with("ecco")).then(|| verb.to_string())
+}
+
 fn ends(w: &str, list: &[&str]) -> bool {
     list.iter().any(|e| w.ends_with(e))
 }
@@ -2204,7 +2230,7 @@ const SCI_DEV: &[&str] = &["scialpin"];
 /// n before m is m (Gianmaria). No source: our own reading; once compared with the DiPI.
 const INM_DEV: &[&str] = &["inm"];
 /// More of [`WORD_OPEN`].
-const WORD_OPEN_DEV: &str = " segu consegu insegu prosegu persegu esegu ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto unesc rugger cong idiolett obtett acatalett idrogett arizon auror azer bora fantozz moquett os pistoi porn simbios trombos tubercolos ";
+const WORD_OPEN_DEV: &str = " segu consegu insegu prosegu persegu esegu ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto unesc rugger cong idiolett obtett acatalett idrogett arizon auror azer bora fantozz moquett pistoi porn simbios trombos tubercolos ";
 /// More of [`WORD_CLOSED`].
 const WORD_CLOSED_DEV: &str = " spolet pancreas mediceo sermonet magellan televide chicchessi capofil sillog romit diod catod rosci anod lorica fobi adolf aven camerleng darsen torv ";
 /// More of [`OPEN_WORDS`]. Icona and Teresa are written with both vowels.
@@ -2250,7 +2276,7 @@ const WORD_CLOSED_OWN: &str = " lesc rodolf sintoni stelv stelvi ";
 // ==== end of the block without a source ====
 
 /// Words without their last vowel whose stressed e / o is open (petto, perla, brevi) ...
-const WORD_OPEN: &str = " sper michel offr soffr controll spieg troi elenc spos regol croll annoi preg apoll vortic imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli postum tols introit panace celeberrim atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel specchi rispecchi ripos brev pett spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
+const WORD_OPEN: &str = " sper michel os offr soffr controll spieg troi elenc spos regol croll annoi preg apoll vortic imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli postum tols introit panace celeberrim atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel specchi rispecchi ripos brev pett spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
     veement protett segg perl parentes eg regg prefett cross sever sett protegg flor assett mol diabet gett bon mor cess indirett mezz con fet cet cos alfabet erett insett crater long prest esplor torci sonor esplos \
     compress centr pent fosfor mors intellett addom gasoli rigett affett rifless spor gor dimor chimer gorgonzol svev magnet apoteos patron press strateg sedan emisfer merl esul congru abnorm parapett necros por \
     cosc gest contest test vers manifest arrest success concess elett corrett perfett corsic millenn minorenn onest protest laborator territor elisabett terr ent dipend tend comprend pretend ripet invest rivest espress mer dorm norm colleg \
