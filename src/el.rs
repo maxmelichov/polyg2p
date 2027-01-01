@@ -689,7 +689,7 @@ fn render(segs: &[Seg], mode: Stress) -> String {
                         } else {
                             "ˈ"
                         }
-                    } else if (nk + 1 < primary && nk % 2 == 0) || (nk > primary && (nk - primary) % 2 == 0) {
+                    } else if (nk + 1 < primary && nk.is_multiple_of(2)) || (nk > primary && (nk - primary).is_multiple_of(2)) {
                         "ˌ"
                     } else {
                         ""
@@ -743,20 +743,19 @@ pub fn join(words: &mut [Out]) {
         if prev.src == "γι" && first_phone(&cur.ph).is_some_and(|c| "aeiou".contains(c)) {
             prev.ph = "j".into(); // γι' αυτό
         }
-        if (!prev_has_vowel || prev.src == "γι") && prev.src.chars().any(|c| matches!(c as u32, 0x0370..=0x03FF | 0x1F00..=0x1FFF)) {
-            if prev.ph.chars().all(|c| crate::chars::letter(c) || c == 'ŋ') {
+        if (!prev_has_vowel || prev.src == "γι") && prev.src.chars().any(|c| matches!(c as u32, 0x0370..=0x03FF | 0x1F00..=0x1FFF))
+            && prev.ph.chars().all(|c| crate::chars::letter(c) || c == 'ŋ') {
                 let mut glued = String::with_capacity(cur.ph.len() + 1);
                 glued.push('\u{0}');
                 glued.push_str(&cur.ph);
                 cur.ph = glued;
                 continue;
             }
-        }
         let first = first_phone(&cur.ph);
         let last = prev.ph.chars().last().unwrap();
         if last == 'n' && matches!(prev.src.as_str(), "τον" | "την" | "δεν" | "μην" | "σαν" | "έναν" | "αυτόν" | "στον" | "στην") {
             // clitic-final ν + voiceless stop: voiced stop, nasal assimilated
-            let rest = cur.ph.trim_start_matches(|c| c == 'ˈ' || c == 'ˌ');
+            let rest = cur.ph.trim_start_matches(['ˈ', 'ˌ']);
             let marks = &cur.ph[..cur.ph.len() - rest.len()];
             let (nasal, rep): (&str, Option<String>) = match first {
                 Some('p') => ("m", Some(format!("b{}", &rest[1..]))),

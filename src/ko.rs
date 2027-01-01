@@ -74,6 +74,8 @@ struct Syl {
     insert: bool,
     /// the final before this syllable is neutralised before it is linked (맛|없다)
     neutral: bool,
+    /// ㄴ stays after the ㄹ of the word before: a new phrase starts here (책을 내다, not 할 나이)
+    apart: bool,
     /// inside a word listed as read by its letters (밤새우다): no lexical rule applies
     plain: bool,
 }
@@ -84,7 +86,7 @@ fn decompose(c: char) -> Option<Syl> {
         return None;
     }
     let i = n - 0xAC00;
-    Some(Syl { on: L[(i / 588) as usize], v: V[((i % 588) / 28) as usize], co: T[(i % 28) as usize], ch: c, start: false, tense: false, insert: false, neutral: false, plain: false })
+    Some(Syl { on: L[(i / 588) as usize], v: V[((i % 588) / 28) as usize], co: T[(i % 28) as usize], ch: c, start: false, tense: false, insert: false, neutral: false, apart: false, plain: false })
 }
 
 /// Chinese characters in their Sino-Korean reading: 北京에 is 북경에. `None` when there are none. data/ko_hanja.txt: Unihan kHangul (Unicode License v3).
@@ -97,7 +99,7 @@ fn hanja(text: &str) -> Option<String> {
     let table = TABLE.get_or_init(|| {
         include_str!("../data/ko_hanja.txt").lines().filter_map(|l| l.chars().next().map(|s| (s, l))).flat_map(|(s, l)| l.chars().skip(1).map(move |c| (c, s))).collect()
     });
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len());
     // the syllable before, in the same word
     let mut last: Option<char> = None;
@@ -342,7 +344,6 @@ fn lexical(sy: &mut [Syl]) {
             '점' => long && !is2("주점 매점 서점 반점 상점 노점 본점 지점 분점 개점 는점 판점") && !is3("대리점 대여점 면세점 가맹점 전문점 편의점 식품점 완구점 직영점 백화점 음식점 할인점 체인점 제과점 양복점 철물점 몽고점 문구점 잡화점 안경점 가구점 분식점 양품점 커피점 화장점"),
             // after ㄹ: 대출자, 관람실물세, 콩과(biology), 대궐집, 순찰대
             '자' | '세' if long && sy[i - 1].co == ('ㄹ', '\0') => true,
-            '과' if long && matches!(sy[i - 1].co, ('ㄹ' | 'ㅁ', '\0')) => !matches!(c[i - 1], '실' | '결' | '람' | '감'),
             '집' if long && sy[i - 1].co == ('ㄹ', '\0') => !matches!(c[i - 1], '필' | '설' | '줄' | '돌'),
             '대' if long && sy[i - 1].co == ('ㄹ', '\0') => !matches!(c[i - 1], '뿔' | '벌' | '활' | '결' | '물' | '갈'),
             // popularity 인끼 (not 인기척)
@@ -464,6 +465,9 @@ fn sound_changes(sy: &mut [Syl]) {
             sy[j].on = 'ㄴ';
         }
         let o = sy[j].on;
+        if sy[j].apart {
+            continue;
+        }
         if o == 'ㅇ' && between {
             // no liaison across words: the final is read as at the end of a word
             sy[i].co = (reduce(c1, c2, '\0', sy[i].ch == '밟'), '\0');
@@ -697,7 +701,7 @@ fn render(sy: &[Syl], a: usize, b: usize, first_closed: usize) -> String {
         out.push_str(glide);
         if k == first_closed {
             out.push('ˈ');
-        } else if k > first_closed && (k - first_closed) % 2 == 0 {
+        } else if k > first_closed && (k - first_closed).is_multiple_of(2) {
             out.push('ˌ');
         }
         out.push_str(vowel);
@@ -737,6 +741,7 @@ fn phrase(words: &[Vec<Syl>]) -> Vec<String> {
             let p: String = prev.iter().map(|s| s.ch).collect();
             let pl = prev[prev.len() - 1];
             w[0].start = true;
+            w[0].apart = pl.co == ('ㄹ', '\0') && w[0].on == 'ㄴ' && prev.len() > 1 && !adnominal_l(prev);
             // 할 것 할껃, 갈 데 갈떼, 볼 수 볼쑤; after a clear verb form any lenis: 만날 사람 만날싸람
             if pl.co == ('ㄹ', '\0') && pl.ch != '를' {
                 let dependent = starts(&["것", "거야", "거예", "거에", "거라", "거니", "거고", "거면", "거지", "거다", "거든", "겁니", "수가", "수는", "수도", "수를", "수밖", "수록", "수조차", "수야", "수있", "수없", "줄은", "줄을", "줄도", "줄알", "줄모", "적에", "적이", "적의", "듯"])
@@ -820,7 +825,7 @@ fn below_10000(n: u128, lead_one: bool, out: &mut String) {
             out.push_str(name);
         }
     }
-    if n % 10 > 0 {
+    if !n.is_multiple_of(10) {
         out.push_str(DIG[(n % 10) as usize]);
     }
 }
@@ -943,7 +948,7 @@ fn read_number(int: &str, dec: &str) -> String {
         _ => digits(int, "공"),
     };
     if !dec.is_empty() {
-        s.push_str("점");
+        s.push('점');
         s.push(' ');
         s.push_str(&digits(dec, "영"));
         // 삼점 오: 점 belongs to the number before it
@@ -976,8 +981,8 @@ pub fn prenormalize(text: &str) -> String {
     while i < c.len() {
         let prev = if i > 0 { c[i - 1] } else { ' ' };
         // $5, ₩5,000: the currency after the amount (with its 만, 억)
-        if let Some(&(_, name)) = CURRENCY.iter().find(|x| x.0 == c[i]) {
-            if let Some((int, dec, mut j)) = number(&c, i + 1) {
+        if let Some(&(_, name)) = CURRENCY.iter().find(|x| x.0 == c[i])
+            && let Some((int, dec, mut j)) = number(&c, i + 1) {
                 out.push_str(&read_number(&int, &dec));
                 while matches!(at(j), '만' | '억' | '조' | '천' | '백') {
                     out.push(c[j]);
@@ -987,7 +992,6 @@ pub fn prenormalize(text: &str) -> String {
                 i = j;
                 continue;
             }
-        }
         if c[i].is_ascii_digit() && !prev.is_ascii_alphabetic() {
             let (a, la, j) = run(i);
             if la == 4 && matches!(at(j), '-' | '.' | '/') && dig(j + 1) {
@@ -1106,7 +1110,7 @@ pub fn prenormalize(text: &str) -> String {
                         "시" => n <= 12 && !["시즌", "시리", "시그", "시시"].iter().any(|x| next_two.starts_with(x)),
                         "시간" => n <= 20,
                         // 20대 (the twenties), 3대 1; 10대 그룹
-                        "대" => !(n % 10 == 0) && !(at(k0 + 1) == ' ' && dig(k0 + 2)) && !["대째", "대통", "대표", "대학", "대회"].iter().any(|x| next_two.starts_with(x)) && !out.trim_end().ends_with("세계"),
+                        "대" => !n.is_multiple_of(10) && !(at(k0 + 1) == ' ' && dig(k0 + 2)) && !["대째", "대통", "대표", "대학", "대회"].iter().any(|x| next_two.starts_with(x)) && !out.trim_end().ends_with("세계"),
                         "장" => !next_two.starts_with("장관"),
                         // 3번 출구, 5번 버스: a number, not a count
                         "번" => {
@@ -1130,7 +1134,7 @@ pub fn prenormalize(text: &str) -> String {
                 });
             if range {
                 // the second number decides the counter; the first is read the same way without it
-                let (b, _, e) = number(&c, j + 1).map(|(b, d, e)| (b, d, e)).unwrap_or_default();
+                let (b, _, e) = number(&c, j + 1).unwrap_or_default();
                 let bn: u128 = b.parse().unwrap_or(0);
                 let tail = if at(e) == ' ' { e + 1 } else { e };
                 let nat = bn < if chars_at(&c, tail, "명") { 30 } else { 100 } && bn > 0 && n.is_some_and(|n| n > 0 && n < 100)
@@ -1339,6 +1343,26 @@ mod tests {
             ("신선로", "ɕˈinsʌɫɫˌo"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    /// The particle 과 is plain after ㄹ and ㅁ; the departments are tense by the list.
+    #[test]
+    fn particle_gwa_and_jeok() {
+        for (w, tense) in [("사람들과", false), ("서울과", false), ("선생님과", false), ("이름과", false), ("물과", false), ("치과", true), ("신경외과", true)] {
+            assert_eq!(super::word(w).replace(['ˈ', 'ˌ'], "").contains("k͈w"), tense, "{w}");
+        }
+        // 정적인, 공적으로 at the start of a word, not in 긍정적인, 성공적으로
+        for (w, tense) in [("정적인", true), ("사적으로", true), ("긍정적인", false), ("성공적으로", false), ("역사적으로", false), ("부정적인", false)] {
+            assert_eq!(super::word(w).replace(['ˈ', 'ˌ'], "").contains("tɕ͈ʌ"), tense, "{w}");
+        }
+    }
+
+    #[test]
+    fn n_after_l_of_another_word() {
+        for (w, p) in [("책을 넣어", "tɕhɛɡɯɫ nʌʌ"), ("서울 남쪽", "sʌuɫ nɐmtɕ͈ok"), ("할 나이", "hɐɫ ɫɐi"), ("잘 놀다", "tɕɐɫ ɫoɫdɐ")] {
+            let words: Vec<Vec<super::Syl>> = w.split(' ').map(super::syllables).collect();
+            assert_eq!(super::phrase(&words).join(" ").replace(['ˈ', 'ˌ'], ""), p, "{w}");
         }
     }
 

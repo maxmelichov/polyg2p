@@ -427,7 +427,7 @@ const G_SOFT: &[&str] = &["genom", "genast", "gensvar", "gentemot", "genväg", "
 /// Medial `sk` + i/y/ä/ö is the sj-sound when it starts a stressed stem (enskild, barnskötare, maktskifte), not in
 /// the stem-final -sk of fisk-e, risk-en, sliskiga; -ske- stays hard.
 fn sk_stem_start(c: &[char], i: usize) -> bool {
-    i > 0 && matches!(c.get(i + 2), Some('i' | 'y' | 'ä' | 'ö')) && c.get(i + 3).map_or(false, |&x| x != 'g' && !(c[i + 2] == 'i' && x == '#'))
+    i > 0 && matches!(c.get(i + 2), Some('i' | 'y' | 'ä' | 'ö')) && c.get(i + 3).is_some_and(|&x| x != 'g' && !(c[i + 2] == 'i' && x == '#'))
 }
 
 /// The `sk` at `i` before the last -e of an adjective in -nsk: spansk-e, amerikansk-e, with `sk`. Not kanske.
@@ -596,7 +596,7 @@ fn parts_of(c: &[char], lw: &str) -> Vec<Part> {
                     if *p == "om" && is_v(c[pl]) {
                         continue;
                     }
-                    if best.map_or(true, |b| pl > b) {
+                    if best.is_none_or(|b| pl > b) {
                         best = Some(pl);
                     }
                 }
@@ -616,7 +616,7 @@ fn parts_of(c: &[char], lw: &str) -> Vec<Part> {
         let core_len = n.saturating_sub(tl + core_start);
         if n > tl + core_start && c[n - tl..].iter().collect::<String>() == *t && nvow(core_start, n - tl) >= 1
             && (core_len >= 3 || (core_len == 2 && is_v(c[n - tl - 1])))
-            && tail.map_or(true, |b| tl > b)
+            && tail.is_none_or(|b| tl > b)
         {
             tail = Some(tl);
         }
@@ -967,7 +967,7 @@ fn stressed_vowel(segs: &[Seg], c: &[char], part: &Part, last: bool) -> Option<u
             }
             let Some(pos) = suf.chars().position(|ch| ch.is_uppercase()) else { return };
             let li = part.end - sl + pos;
-            if best.map_or(true, |(l, _)| sl > l) {
+            if best.is_none_or(|(l, _)| sl > l) {
                 *best = Some((sl, li));
             }
         };
@@ -984,16 +984,14 @@ fn stressed_vowel(segs: &[Seg], c: &[char], part: &Part, last: bool) -> Option<u
                 consider(suf, &mut best);
             }
         }
-        if let Some((_, li)) = best {
-            if let Some(k) = vowels.iter().find(|&&k| segs[k].li == li) {
+        if let Some((_, li)) = best
+            && let Some(k) = vowels.iter().find(|&&k| segs[k].li == li) {
                 return Some(*k);
             }
-        }
-        if nv >= 4 && s.ends_with("ia") {
-            if let Some(k) = vowels.iter().rev().find(|&&k| segs[k].li + 2 < part.end) {
+        if nv >= 4 && s.ends_with("ia")
+            && let Some(k) = vowels.iter().rev().find(|&&k| segs[k].li + 2 < part.end) {
                 return Some(*k);
             }
-        }
         if nv >= 3 {
             for suf in SUFFIX_PRE {
                 if s.ends_with(suf) {
@@ -1081,7 +1079,7 @@ fn qualities(segs: &mut [Seg], c: &[char], parts: &[Part], stressed: &[Option<us
         let is_stressed = stressed[p] == Some(k) && part.stress != Stress::None;
         let letter = segs[k].letter;
         let (w, run) = run_after(segs, k);
-        let final_in_part = run.len() as usize + k + 1 >= n || segs[k + 1 + run.len()].part != p;
+        let final_in_part = run.len() + k + 1 >= n || segs[k + 1 + run.len()].part != p;
         let mut weight = w;
         if run.len() >= 2 && run[0] == "r" && matches!(run[1], "d" | "n" | "l") {
             weight = 1;
@@ -1110,7 +1108,7 @@ fn qualities(segs: &mut [Seg], c: &[char], parts: &[Part], stressed: &[Option<us
             weight = 1;
         }
         // a linking or genitive -s does not make the syllable heavy: dags, arbets-, fredsaktivister
-        if run.len() == 2 && run[1] == "s" && pstr.chars().rev().nth(if final_in_part { 2 } else { 99 }).map_or(false, is_v)
+        if run.len() == 2 && run[1] == "s" && pstr.chars().rev().nth(if final_in_part { 2 } else { 99 }).is_some_and(is_v)
             && (matches!(run[0], "ɡ" | "v" | "p" | "b" | "k") || !final_in_part && matches!(run[0], "t" | "d")) {
             weight = 1;
         }
@@ -1120,7 +1118,7 @@ fn qualities(segs: &mut [Seg], c: &[char], parts: &[Part], stressed: &[Option<us
             if weight <= 1 { long_ph(letter).to_string() } else { short_ph(letter).to_string() }
         } else {
             // unstressed: short quality; e -> ə after the stress, open o -> ʊ, u -> ɵ (final ʉ)
-            let after_stress = parts[..=p].iter().enumerate().any(|(q, pp)| pp.stress == Stress::Primary && stressed[q].map_or(false, |s| s < k));
+            let after_stress = parts[..=p].iter().enumerate().any(|(q, pp)| pp.stress == Stress::Primary && stressed[q].is_some_and(|s| s < k));
             let open = weight == 0 || (run.len() == 1 && weight == 1 && !final_in_part);
             match letter {
                 'e' if after_stress => "ə".to_string(),
@@ -1129,7 +1127,7 @@ fn qualities(segs: &mut [Seg], c: &[char], parts: &[Part], stressed: &[Option<us
                 'å' if weight <= 1 => long_ph(letter).to_string(),
                 'ö' if weight <= 1 && part.stress != Stress::None => long_ph(letter).to_string(),
                 'o' if open => "ʊ".to_string(),
-                'o' if after_stress && run.len() >= 1 && run[0] == "r" && final_in_part && (c[part.end - 1] == 'r' || c[part.end - 1] == 's' || c[part.end - 1] == 'a') => "ʊ".to_string(),
+                'o' if after_stress && !run.is_empty() && run[0] == "r" && final_in_part && (c[part.end - 1] == 'r' || c[part.end - 1] == 's' || c[part.end - 1] == 'a') => "ʊ".to_string(),
                 'u' if weight == 0 && final_in_part => "ʉ".to_string(),
                 'u' | 'i' if run.len() == 1 && weight == 1 && !final_in_part && (after_stress || letter == 'u') && run[0] != "ɡ" && !(letter == 'i' && run[0] == "k") && !pstr.contains("ument") => long_ph(letter).to_string(),
                 'é' => "eː".to_string(),
@@ -1164,7 +1162,7 @@ fn render(segs: &[Seg], parts: &[Part], stressed: &[Option<usize>]) -> String {
 }
 
 pub(crate) fn rules(lw: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     if c.is_empty() {
         return String::new();
     }
@@ -1266,7 +1264,7 @@ pub fn word(w: &str) -> String {
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
 pub(crate) fn sj(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let vowel = |i: usize| c.get(i).is_some_and(|x| "aɛeiouyøæœɪʏʊɵʉɑɔəɐ".contains(*x));
     let onset = |i: usize| vowel(i) || matches!(c.get(i), Some('ˈ' | 'ˌ')) && vowel(i + 1);
     c.iter().enumerate().map(|(i, x)| if *x == 'ʃ' && !(i > 0 && c[i - 1] == 't') && onset(i + 1) { "sx".into() } else { x.to_string() }).collect()
@@ -1282,7 +1280,7 @@ pub(crate) fn sj(p: &str) -> String {
 ///
 /// A syllable without stress has a short vowel (Garlén), so before the main stress it is `ɵ`: kusin `kɵsˈiːn`, neutral. Not nu-mera, ut-över, compounds.
 fn long_u(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::with_capacity(p.len() + 4);
     let main = c.iter().position(|&x| x == 'ˈ').filter(|_| !["nʉmˈeː", "nʉːmˈeː", "ʉtˈøː", "ʉːtˈøː"].iter().any(|x| p.starts_with(x))).unwrap_or(0);
     for (i, &ch) in c.iter().enumerate() {
@@ -1362,11 +1360,10 @@ fn word_plain(w: &str) -> String {
     for (e, ph) in [("ad", "ad"), ("ade", "adə"), ("at", "at"), ("ats", "ats"), ("ar", "ar"), ("as", "as"), ("ades", "adəs"), ("ande", "andə")] {
         if let Some(b) = lw.strip_suffix(e).filter(|b| b.ends_with("er") && b.chars().count() > 4) {
             let p = lex_get(&format!("{b}a"));
-            if let Some(p) = p.filter(|p| p.ends_with("ˈeːra")) {
-                if !lex_get(&lw).is_some_and(|own| own.contains("ˈeːr")) {
+            if let Some(p) = p.filter(|p| p.ends_with("ˈeːra"))
+                && !lex_get(&lw).is_some_and(|own| own.contains("ˈeːr")) {
                     return format!("{}{ph}", p.strip_suffix('a').unwrap_or(&p));
                 }
-            }
         }
     }
     if let Some(p) = lex_get(&lw) {
@@ -1382,29 +1379,25 @@ fn word_plain(w: &str) -> String {
     }
     // number compounds built by cardinal(): tjugoett, trettiofem
     for tens in ["tjugo", "trettio", "fyrtio", "femtio", "sextio", "sjuttio", "åttio", "nittio"] {
-        if let Some(unit) = lw.strip_prefix(tens) {
-            if !unit.is_empty() {
-                if let (Some(u), Some(t)) = (lex_get(unit), lex_get(tens)) {
+        if let Some(unit) = lw.strip_prefix(tens)
+            && !unit.is_empty()
+                && let (Some(u), Some(t)) = (lex_get(unit), lex_get(tens)) {
                     return format!("{t}{}", u.replace('ˈ', "ˌ"));
                 }
-            }
-        }
     }
     // the genitive of such a name, which the list leaves out (Europas), unless it is also a form of a word (dags)
-    if let Some(stem) = name.strip_suffix('s').filter(|s| s.chars().count() > 2 && lex_get(&s.to_lowercase()).is_none()) {
-        if let Some(p) = nst_lex().and_then(|l| l.get(stem)) {
+    if let Some(stem) = name.strip_suffix('s').filter(|s| s.chars().count() > 2 && lex_get(&s.to_lowercase()).is_none())
+        && let Some(p) = nst_lex().and_then(|l| l.get(stem)) {
             return format!("{p}s");
         }
-    }
     if let Some(p) = crate::spell::no_word(&lw, crate::Lang::Sv) {
         return p;
     }
     // forms and compounds of these words (internetberoende), whose stress the model misplaces
-    if ["internet", "basketball", "baseball"].iter().any(|x| lw.starts_with(x)) {
-        if let Some(p) = inflected(&lw).or_else(|| compound(&lw)) {
+    if ["internet", "basketball", "baseball"].iter().any(|x| lw.starts_with(x))
+        && let Some(p) = inflected(&lw).or_else(|| compound(&lw)) {
             return p;
         }
-    }
     if let Some(p) = model().filter(|_| c.len() > 1).and_then(|m| m.read(&lw)) {
         return p;
     }
@@ -1478,7 +1471,7 @@ fn compound(lw: &str) -> Option<String> {
 
 /// `min`: letters of the first word; `more`: words the second may be cut into itself (gullmar|s|plan), each of four letters or more.
 fn split(lw: &str, min: usize, more: usize) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let n = c.len();
     if n < 5 || n > 64 && more > 0 {
         return None;
@@ -1560,7 +1553,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
     if r < 20 {
         out.push(ONES[r as usize].into());
-    } else if r % 10 == 0 {
+    } else if r.is_multiple_of(10) {
         out.push(TENS[(r / 10) as usize].into());
     } else {
         out.push(format!("{}{}", TENS[(r / 10) as usize], ONES[(r % 10) as usize]));

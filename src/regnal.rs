@@ -173,7 +173,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !(dotted || matches!(lang, Lang::Bg | Lang::Mk | Lang::Uk | Lang::Be | Lang::Pl | Lang::Ru | Lang::Sv | Lang::Tr | Lang::Nl)) || !crate::chars::any_byte(text, |b| matches!(b, b'I' | b'V' | b'X' | 0xD0)) || !text.contains(['I', 'V', 'X', 'І', 'Х']) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     // the word before, whether one space separates it, and whether it opens a sentence

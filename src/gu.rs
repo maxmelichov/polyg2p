@@ -128,11 +128,10 @@ pub fn word(lw: &str) -> String {
     // a postposition is written together with a whole word, whose last schwa is silent as in the word alone: ફિલ્ડમાં pʰilɖmã,
     // વર્ષની ʋəɾʂni (after a sonorant it stays: રાજ્યના ɾaɟjəna)
     let noun = ["કલ્પના", "પ્રાર્થના", "અર્ચના"].iter().any(|e| lw.ends_with(e));
-    if let Some(i) = POSTPOSITIONS.iter().filter_map(|p| lw.strip_suffix(p)).map(|s| indic::decode(s, indic::GUJR).len()).find(|&l| l > 3 && l < n && u[l - 1] == U::Inh && u[l - 3] == U::Vir) {
-        if !noun && !matches!(u[i - 2], U::C { off, nukta: false } if sonorant(off)) {
+    if let Some(i) = POSTPOSITIONS.iter().filter_map(|p| lw.strip_suffix(p)).map(|s| indic::decode(s, indic::GUJR).len()).find(|&l| l > 3 && l < n && u[l - 1] == U::Inh && u[l - 3] == U::Vir)
+        && !noun && !matches!(u[i - 2], U::C { off, nukta: false } if sonorant(off)) {
             keep[i - 1] = false;
         }
-    }
     let at = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3).map(|e| n - indic::decode(e, indic::GUJR).len()).filter(|&a| a > 0 && u[a - 1] != U::Vir);
     // right to left: the rightmost deletable schwa goes first, its neighbours keep theirs
     for i in (1..n).rev() {
@@ -179,8 +178,8 @@ pub fn word(lw: &str) -> String {
                     ph = "ɽ".into();
                 }
                 // geminate: the first half is never aspirated (અઠ્ઠાવન əʈʈʰaʋən)
-                if i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
+                if i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2] {
                         if *off == o2 || (*off + 1 == o2 && matches!(*off, 0x15 | 0x17 | 0x1F | 0x21 | 0x24 | 0x26 | 0x2A | 0x2C)) {
                             ph = ph.trim_end_matches('ʰ').to_string();
                         }
@@ -188,15 +187,12 @@ pub fn word(lw: &str) -> String {
                             ph = "t".into();
                         }
                     }
-                }
                 // ક્ષ kʂ, જ્ઞ ɡn
-                if i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
-                        if *off == 0x1C && o2 == 0x1E {
+                if i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2]
+                        && *off == 0x1C && o2 == 0x1E {
                             ph = "ɡ".into();
                         }
-                    }
-                }
                 if *off == 0x1E && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1C, .. }) {
                     ph = "n".into();
                 }
@@ -226,11 +222,10 @@ pub fn word(lw: &str) -> String {
                 };
                 if pl > 0 {
                     segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
-                } else if let Some(last) = segs.last_mut() {
-                    if last.k == K::V {
+                } else if let Some(last) = segs.last_mut()
+                    && last.k == K::V {
                         last.ph = format!("{}\u{0303}", last.ph);
                     }
-                }
             }
             U::Vis => segs.push(Seg { ph: "h".into(), k: K::C, schwa: false, long: false, off: 0 }),
             U::Vir | U::Other(_) => {}

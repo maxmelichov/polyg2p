@@ -118,7 +118,7 @@ fn stress_index(lw: &str, v: &[(usize, char)], s: &[char]) -> usize {
 }
 
 pub fn word(lw: &str) -> String {
-    let s: Vec<char> = crate::chars::vec(&lw);
+    let s: Vec<char> = crate::chars::vec(lw);
     // (phoneme, is a vowel nucleus, is ë)
     let mut ph: Vec<(String, bool, bool)> = vec![];
     let mut i = 0;
@@ -275,7 +275,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             }
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         if n >= 1000 {
             out.push("e".into());
         }

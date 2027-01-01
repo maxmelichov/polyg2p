@@ -42,7 +42,7 @@ pub fn spelled_acronym(w: &str) -> bool {
     if crate::spell::is_spelled(w, crate::Lang::De) {
         return true;
     }
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     // ... and those with a doubled letter (FAA, ICC)
     c.len() == 3 && c.iter().all(|ch| ch.is_ascii_uppercase()) && (c[1..].iter().all(|ch| !"AEIOUY".contains(*ch)) || c[1] == c[2] || c[0] == c[1])
 }
@@ -60,15 +60,14 @@ fn secondary(p: &str) -> String {
 /// affricate (Zeit|schrift, Gut|schein, ent|schuldigen); written `tʃ` folds into ʧ downstream, so the stress
 /// mark of the next syllable moves to its onset (ˈ before ʃ) and keeps the two apart.
 fn seam(prev: &str, next: &str) -> String {
-    if prev.ends_with('t') && next.starts_with('ʃ') {
-        if let Some(k) = next.find(['ˈ', 'ˌ']) {
+    if prev.ends_with('t') && next.starts_with('ʃ')
+        && let Some(k) = next.find(['ˈ', 'ˌ']) {
             let onset = &next[..k];
             if onset.chars().all(|ch| matches!(ch, 'ʃ' | 'p' | 't' | 'r' | 'ɾ' | 'l' | 'm' | 'n' | 'v')) {
                 let mark = next[k..].chars().next().unwrap();
                 return format!("{mark}{onset}{}", &next[k + mark.len_utf8()..]);
             }
         }
-    }
     next.to_string()
 }
 
@@ -155,7 +154,7 @@ impl German {
     fn open_word(&self, w: &str) -> String {
         let p = self.open_parts(w);
         // not weiter|studieren, fertig|studiert, erst|platziert
-        let whole = !(w.starts_with(char::is_uppercase) && w.ends_with("tieren")) && self.entry(w).is_none() && !["weiter", "fertig", "erst", "zweit", "dritt", "rum", "miss"].iter().chain(PREFIX_STRESSED).any(|x| w.starts_with(x));
+        let whole = !(w.starts_with(char::is_uppercase) && w.ends_with("tieren")) && self.entry(w).is_none() && english(&w.to_lowercase()).is_none() && !["weiter", "fertig", "erst", "zweit", "dritt", "rum", "miss"].iter().chain(PREFIX_STRESSED).any(|x| w.starts_with(x));
         let p = if whole { loan_verb(w, p) } else { p };
         let lw = w.to_lowercase();
         let p = if self.open.l2s.is_some() { stress::sounds(&lw, p) } else { p };
@@ -170,7 +169,7 @@ impl German {
             Some(_) => self.open_word(&lw),
             None => p,
         };
-        let p = if self.open.l2s.is_some() { stress::known(w, &lw, p, &|x| self.open_word(x)) } else { p };
+        let p = if self.open.l2s.is_some() { stress::known(w, &lw, p, &|x| self.entry(x).is_some(), &|x| self.open_word(x)) } else { p };
         // blubb
         let p = p.strip_suffix("pp").map(|b| format!("{b}p")).unwrap_or(p);
         if self.open.l2s.is_none() { p } else { linking_s(&w.to_lowercase(), numbers_and_south(&w.to_lowercase(), voiceless(&p))) }
@@ -228,7 +227,12 @@ impl German {
         }
         // the list has only the noun of the same letters (er unterschied, sie unterhalten)
         let noun_only = |k: &String| !noun && place(k) == Some(0) && ["unterschied", "unterhalt", "übertrag", "widerruf"].iter().any(|x| lw.starts_with(x));
-        if let Some((ph, stem)) = inseparable(&lw, noun, &|y| self.lists_lower(y))
+        // das Aktivieren as aktivieren; not Haus|tieren, Jagd|revieren
+        if known.is_none() && noun && lw.ends_with("ieren") && !["tieren", "revieren"].iter().any(|x| lw.ends_with(x)) {
+            return self.open_parts(&lw);
+        }
+        // das Bestehen as bestehen
+        if let Some((ph, stem)) = inseparable(&lw, noun && !(lw.ends_with("en") && ["be", "ge", "er", "ver", "ent", "zer"].iter().any(|x| lw.starts_with(x))), &|y| self.lists_lower(y))
             && known.as_ref().is_none_or(noun_only)
         {
             return format!("{}{}", before_vowel(ph, stem), self.open_part(stem, 4));
@@ -255,7 +259,7 @@ impl German {
             }
         }
         let join = |ps: Vec<String>| join_parts(&ps, &|x: &str| self.open_part(x, 1));
-        if let Some(p) = numeral(&lw).map(|ps| join(ps)) {
+        if let Some(p) = numeral(&lw).map(&join) {
             return p;
         }
         if known.is_none() && let Some(ps) = split_fugen_s(&lw) {
@@ -263,7 +267,7 @@ impl German {
         }
         let has = |x: &str| self.entry(x).is_some() || LOAN_PART.contains(&x);
         // the forms of an adjective in -isch have the reading of the word: philosophische; Süd|amerika, Latein|amerika
-        if !noun && known.is_none() {
+        if known.is_none() {
             if let Some((b, ph)) = [("ischen", "ən"), ("ischer", "ɜ"), ("isches", "əs"), ("ischem", "əm"), ("ische", "ə")].iter().find_map(|(e, ph)| lw.strip_suffix(e).map(|b| (b, *ph)))
                 && b.chars().any(is_v)
             {
@@ -493,11 +497,10 @@ impl German {
         if lw == "sucht" && w.starts_with('S') {
             return "zˈʊxt".into(); // the noun Sucht; the verb sucht is long
         }
-        if self.lex.is_none() {
-            if let Some(p) = frequent(lw.as_str()) {
+        if self.lex.is_none()
+            && let Some(p) = frequent(lw.as_str()) {
                 return p.to_string();
             }
-        }
         if let Ok(k) = OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
             return OVERRIDE[k].1.to_string();
         }
@@ -519,11 +522,10 @@ impl German {
                 .collect();
             return parts.join(" ");
         }
-        if self.lex.is_some() {
-            if let Some(p) = self.compound(&lw) {
+        if self.lex.is_some()
+            && let Some(p) = self.compound(&lw) {
                 return p;
             }
-        }
         match &self.model {
             Some(m) => m.predict(&lw),
             None => self.open_word(w),
@@ -552,7 +554,7 @@ impl German {
 
     /// Split an unknown word into known parts (the last part is the head).
     fn compound(&self, lw: &str) -> Option<String> {
-        let c: Vec<char> = crate::chars::vec(&lw);
+        let c: Vec<char> = crate::chars::vec(lw);
         let n = c.len();
         if n < 6 {
             return None;
@@ -572,11 +574,10 @@ impl German {
                     options.push((piece.clone(), ""));
                 } else {
                     for (link, lp) in LINKS {
-                        if let Some(stem) = piece.strip_suffix(link) {
-                            if stem.chars().count() >= 3 {
+                        if let Some(stem) = piece.strip_suffix(link)
+                            && stem.chars().count() >= 3 {
                                 options.push((stem.to_string(), lp));
                             }
-                        }
                     }
                 }
                 for (stem, lp) in options {
@@ -587,7 +588,7 @@ impl German {
                     }
                     let pron = format!("{}{lp}{rest}", if i == 0 { p.clone() } else { secondary(&p) });
                     let score = parts + 1;
-                    if cand.as_ref().map_or(true, |(k, _)| score < *k) {
+                    if cand.as_ref().is_none_or(|(k, _)| score < *k) {
                         cand = Some((score, pron));
                     }
                 }
@@ -642,15 +643,14 @@ fn nuclei(c: &[char]) -> Vec<usize> {
 /// (Direk|toren); -ik on the syllable before unless the -ik itself is stressed (Musik); -isch on the syllable before it (ägyptisch). Returns (index, the word is a
 /// loan, the stressed -ie- is followed by a plural -n).
 fn loan_stress(w: &str) -> Option<(usize, bool, bool)> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let n = c.len();
     let mut bases: Vec<(&str, &str)> = vec![(w, "")];
     for e in INFLECTION {
-        if let Some(b) = w.strip_suffix(e) {
-            if b.len() > 3 {
+        if let Some(b) = w.strip_suffix(e)
+            && b.len() > 3 {
                 bases.push((b, e));
             }
-        }
     }
     let ix = |byte: usize| w[..byte].chars().count();
     for (base, ending) in &bases {
@@ -1643,7 +1643,7 @@ fn linking_s(w: &str, p: String) -> String {
         "assess", "assist", "ausschu", "ausschü", "ausg", "ausr", "ausw", "ausb", "auff", "aufg", "aufs", "auft", "autor", "eid", "einh", "einr", "eink", "eing", "eint", "einf", "einb", "einw", "erh", "erf", "erg", "erklär", "erz", "erb", "erl",
         "entsch", "entw", "empf", "elit", "ideal", "ideol", "industr", "inhab", "institut", "interess", "ober", "opfer", "ordn", "organ", "ort", "übung", "über", "uhr", "umg", "umw", "umst", "unf", "unt", "ungl", "unw", "urkund", "urt", "urs",
     ];
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     // the letters s that can be z: before a vowel, no ss
     let at: Vec<usize> = (0..c.len()).filter(|&i| c[i] == 's' && c.get(i + 1).copied().is_some_and(is_v) && (i == 0 || c[i - 1] != 's')).collect();
     let link = |i: usize| {
@@ -1815,11 +1815,10 @@ fn part_stem_x(seg: &str, depth: usize, endings: bool) -> Option<usize> {
     }
     if depth < 2 {
         for p in PART_PREFIX {
-            if let Some(r) = seg.strip_prefix(p) {
-                if r.chars().count() >= 3 && let Some(k) = part_stem_x(r, depth + 1, endings) {
+            if let Some(r) = seg.strip_prefix(p)
+                && r.chars().count() >= 3 && let Some(k) = part_stem_x(r, depth + 1, endings) {
                     return Some(k);
                 }
-            }
         }
     }
     None
@@ -2084,7 +2083,7 @@ fn numbers_and_south(w: &str, p: String) -> String {
 
 /// b d g before a voiceless consonant are p t k, also at a seam (Süd|staaten, Halb|kreis, Ab|zählreim, siebzig).
 fn voiceless(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     (0..c.len()).map(|i| {
         let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
         let voiceless = next.is_some_and(|x| matches!(x, 'p' | 't' | 'k' | 'f' | 's' | 'ʃ' | 'ʦ' | 'ʧ' | 'ç' | 'x' | 'h'));
@@ -2350,7 +2349,7 @@ const LOAN_END: &[&str] = &["tion", "tionen", "ion", "ionen", "tiv", "tive", "ie
 /// more letters when the first part is a listed stem of four or more. None for fewer than two parts, and for
 /// tokens over 64 letters (the search is quadratic in the length; no real compound is that long).
 pub fn split_compound(w: &str) -> Option<Vec<String>> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let n = c.len();
     if !(7..=64).contains(&n) {
         return None;
@@ -2443,7 +2442,7 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
                 p += 1;
             }
             let key = (parts + 1, open + opened, pen + p, olen + if opened > 0 { n - i } else { 0 });
-            if cand.as_ref().map_or(true, |(k, _)| key < *k) {
+            if cand.as_ref().is_none_or(|(k, _)| key < *k) {
                 let mut cv = vec![i];
                 cv.extend(cuts.iter());
                 cand = Some((key, cv));
@@ -2591,7 +2590,7 @@ fn rules_word(w: &str) -> String {
             // two-syllable particles keep their own stress (zur|ück, her|aus); the rest is read with its own
             // prefixes (her|ge|stellt, zurück|ge|kommen)
             let head = match frequent(p) {
-                Some(r) if SHORT_PREFIX.contains(&p) => r.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
+                Some(r) if SHORT_PREFIX.contains(p) => r.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
                 Some(r) => r.to_string(),
                 None => prefix_reading(p),
             };
@@ -2612,7 +2611,7 @@ fn prefix_reading(p: &str) -> String {
 }
 
 fn core(w: &str, stem_initial: bool) -> String {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let n = c.len();
     if n == 0 {
         return String::new();
@@ -2946,7 +2945,7 @@ const SS_SEAM: &[&str] = &[
 /// such a ß, so the lexicon and the rules read the vowel short. Words that keep ß today are left alone: ß between vowels inside a stem (Straße), after a diphthong
 /// or ie (weiß, hieß), and the long stems in `SS_LONG`.
 fn reform_ss(w: &str) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let l: Vec<char> = w.to_lowercase().chars().collect();
     if c.len() != l.len() {
         return None;

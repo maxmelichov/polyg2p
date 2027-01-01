@@ -44,7 +44,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let say = say(lang)?;
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     // the sign that starts at `i`, and its end
     let sign = |i: usize| -> Option<(String, usize)> {
@@ -172,7 +172,7 @@ pub fn endings(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(['$', '€', '£', '%']) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     let joint = |i: usize| if lang == Lang::Fi { t.at(i) == ':' } else { matches!(t.at(i), '-' | '‑' | '֊') };
     // the ending at `i`: a run of letters

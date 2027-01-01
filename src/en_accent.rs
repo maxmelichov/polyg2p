@@ -107,7 +107,7 @@ fn is_vowel(p: &str) -> bool {
 }
 
 fn tokenize(ph: &str) -> Vec<Tok> {
-    let cs: Vec<char> = crate::chars::vec(&ph);
+    let cs: Vec<char> = crate::chars::vec(ph);
     let mut out = Vec::with_capacity(cs.len());
     let mut i = 0;
     let mut stress = None;
@@ -421,11 +421,10 @@ fn flap_letter(src: &str, toks: &[Tok], at: usize) -> &'static str {
         i += 1;
     }
     let idx: Vec<usize> = toks.iter().enumerate().filter(|(_, t)| matches!(t.p.as_str(), "t" | "d" | "ɾ" | "ʧ" | "ʤ" | "ʦ" | "ʣ" | "ʔ")).map(|(k, _)| k).collect();
-    if letters.len() == idx.len() {
-        if let Some(k) = idx.iter().position(|&k| k == at) {
+    if letters.len() == idx.len()
+        && let Some(k) = idx.iter().position(|&k| k == at) {
             return if letters[k] == b'd' { "d" } else { "t" };
         }
-    }
     "t"
 }
 
@@ -883,11 +882,10 @@ fn to_gb(en: &English, ph: &str, src: &str, use_lex: bool, strong: bool) -> (Str
         }
     }
     // British word forms the list does not hold (vase, schedule, yoghurt)
-    if use_lex {
-        if let Some(b) = brit_form(en, ph, src) {
+    if use_lex
+        && let Some(b) = brit_form(en, ph, src) {
             return rules(&b, src, GB);
         }
-    }
     rules(ph, src, GB)
 }
 
@@ -1024,9 +1022,9 @@ pub fn word_at(en: &English, ph: &str, src: &str, a: Accent, strong: bool, use_l
         }
     }
     // a hyphenated word the lexicon holds as one form (half-hour): the first part, then the rest
-    if let Some((first, rest_src)) = src.split_once('-') {
-        if !ph.contains(' ') && !first.is_empty() && !rest_src.is_empty() {
-            if let Some(rest) = en.lexicon_form(first).and_then(|ga| ph.strip_prefix(ga)).filter(|r| !r.is_empty()) {
+    if let Some((first, rest_src)) = src.split_once('-')
+        && !ph.contains(' ') && !first.is_empty() && !rest_src.is_empty()
+            && let Some(rest) = en.lexicon_form(first).and_then(|ga| ph.strip_prefix(ga)).filter(|r| !r.is_empty()) {
                 let (mut head, fr_head) = word_at(en, &ph[..ph.len() - rest.len()], first, a, false, use_lex);
                 let (tail, fr) = word_at(en, rest, rest_src, a, strong, use_lex);
                 if fr_head && !a.rhotic() && starts_with_vowel(&tail) && !head.ends_with('ɹ') {
@@ -1034,8 +1032,6 @@ pub fn word_at(en: &English, ph: &str, src: &str, a: Accent, strong: bool, use_l
                 }
                 return (format!("{head}{tail}"), fr);
             }
-        }
-    }
     // a spelled-out acronym (ROI, CRO): letter names, the spelling says nothing about their vowels
     let spelled = !src.is_empty() && en.is_spelled(src, ph);
     let rule_src = if spelled { "" } else { src };
@@ -1093,11 +1089,10 @@ pub fn apply(en: &English, outs: &mut [Out], a: Accent) {
         if !link[k] || outs[k].pause_after {
             continue;
         }
-        if let Some(next) = outs[k + 1..].iter().find(|o| !o.ph.is_empty()) {
-            if starts_with_vowel(next.ph.trim_start_matches('\u{0}')) && !outs[k].ph.ends_with('ɹ') {
+        if let Some(next) = outs[k + 1..].iter().find(|o| !o.ph.is_empty())
+            && starts_with_vowel(next.ph.trim_start_matches('\u{0}')) && !outs[k].ph.ends_with('ɹ') {
                 outs[k].ph.push('ɹ');
             }
-        }
     }
 }
 

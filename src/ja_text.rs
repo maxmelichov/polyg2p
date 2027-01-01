@@ -15,7 +15,7 @@ fn kanji_decimals(text: &str) -> Option<String> {
     }
     let digit = |c: char| if c == '零' { Some(0) } else { KANJI.iter().position(|&k| k == c) };
     let place = |c: char| match c { '十' => Some(10), '百' => Some(100), '千' => Some(1000), _ => None };
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -360,13 +360,12 @@ pub fn normalize(text: &str) -> Cow<'_, str> {
         }
         // a number starts here
         let free = after_sign || !letter(prev) && !matches!(prev, Some('/' | '／' | ':' | '：' | '-' | '－' | '.' | '．' | ',' | '，'));
-        if free {
-            if let Some((t, e)) = date(&cs, i).or_else(|| clock(&cs, i)).or_else(|| slash(&cs, i)) {
+        if free
+            && let Some((t, e)) = date(&cs, i).or_else(|| clock(&cs, i)).or_else(|| slash(&cs, i)) {
                 out.push_str(&t);
                 i = e;
                 continue;
             }
-        }
         let (start, e) = (i, number(&cs, i).unwrap_or(i + 1));
         out.extend(&cs[i..e]);
         i = e;
@@ -374,15 +373,13 @@ pub fn normalize(text: &str) -> Cow<'_, str> {
             continue;
         }
         // 10-20人: a rising range before a counter, not a telephone number or a score
-        if matches!(cs.get(e), Some('-' | '－' | '‐' | '–')) {
-            if let (Some((a, x)), Some((b, y))) = (int(&cs, start), int(&cs, e + 1)) {
-                if x == e && a < b && !matches!(cs[start], '0' | '０') && y - e <= 5 && cs.get(y).is_some_and(|&c| counter(c)) {
+        if matches!(cs.get(e), Some('-' | '－' | '‐' | '–'))
+            && let (Some((a, x)), Some((b, y))) = (int(&cs, start), int(&cs, e + 1))
+                && x == e && a < b && !matches!(cs[start], '0' | '０') && y - e <= 5 && cs.get(y).is_some_and(|&c| counter(c)) {
                     out.push_str("から");
                     i = e + 1;
                     continue;
                 }
-            }
-        }
         // the unit, also after one space
         let k = if matches!(cs.get(e), Some(' ' | '\u{a0}' | '\u{202f}')) { e + 1 } else { e };
         if cs[k..].starts_with(&['k', 'm', '/', 'h']) && !letter(cs.get(k + 4)) && ["時速", "時速約"].iter().any(|w| cs[..start].iter().rev().copied().filter(|c| *c != ' ').take(w.chars().count()).eq(w.chars().rev())) {
@@ -408,7 +405,7 @@ pub fn normalize(text: &str) -> Cow<'_, str> {
 /// zero, beside a hyphen, after 番) they stay a row of digits: 〇九〇.
 pub(crate) fn numerals(text: &str) -> String {
     const D: [char; 10] = KANJI;
-    let cs: Vec<char> = crate::chars::vec(&text);
+    let cs: Vec<char> = crate::chars::vec(text);
     let hyphen = |c: Option<&char>| matches!(c, Some('-' | '−' | '－' | '‐' | '―' | 'ー'));
     let mut out = String::with_capacity(text.len() * 2);
     let mut i = 0;

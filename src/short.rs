@@ -663,11 +663,10 @@ impl Pass<'_> {
             Some((if b == 0 { format!("{a}時") } else { format!("{a}時{b}分") }, m))
         };
         let (t, e) = one(i)?;
-        if matches!(self.c.at(e), '-' | '–' | '~' | '～' | '〜') {
-            if let Some((u, e2)) = one(e + 1) {
+        if matches!(self.c.at(e), '-' | '–' | '~' | '～' | '〜')
+            && let Some((u, e2)) = one(e + 1) {
                 return Some((format!("{t}から{u}"), e2));
             }
-        }
         Some((t, e))
     }
 }
@@ -684,7 +683,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !digits && !century && table(ANY, code).is_none_or(|t| !t.iter().any(|(k, _)| text.contains(k))) && !(lang == Lang::De && text.contains("str.")) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { c: Cursor(&c), lang, code };
     let money: Vec<&(&str, &str, &str)> = MONEY.iter().filter(|m| m.0 == code).collect();
     let mut out = String::with_capacity(text.len() + 16);
@@ -712,8 +711,8 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
             }
             // a sign before the amount: ৳499
             for m in &money {
-                if found.is_none() {
-                    if let Some(k) = p.starts(i, m.1).map(|k| k + usize::from(p.c.sp(k))).filter(|&k| digit(p.c.at(k))) {
+                if found.is_none()
+                    && let Some(k) = p.starts(i, m.1).map(|k| k + usize::from(p.c.sp(k))).filter(|&k| digit(p.c.at(k))) {
                         let e = p.amount_end(p.number_end(k));
                         found = Some((format!("{} {}", p.c.text(k, e), m.2), e));
                         // रु १० लाखको: १० लाख रुपैयाँको
@@ -726,7 +725,6 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
                             }
                         }
                     }
-                }
             }
         }
         if let Some((w, e)) = found {

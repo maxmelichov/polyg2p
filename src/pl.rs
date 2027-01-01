@@ -266,11 +266,10 @@ pub fn word(w: &str) -> String {
     if let Some((_, ph)) = PHON.iter().find(|(k, _)| *k == lw) {
         return ph.to_string();
     }
-    if let Some(re) = paired!(&lw, &'static str, RESPELL, ABBREV) {
-        if *re != lw {
+    if let Some(re) = paired!(&lw, &'static str, RESPELL, ABBREV)
+        && *re != lw {
             return re.split(' ').map(word).collect::<Vec<_>>().join(" ");
         }
-    }
     if let Some(r) = crate::loans::respell("pl", &lw) {
         return word(&r);
     }
@@ -279,7 +278,7 @@ pub fn word(w: &str) -> String {
     // a lone consonant letter (abbreviations: r., s., m) is read by its name
     if c.len() == 1 && (!is_vowel_letter(c[0]) || c[0] == 'y') && !matches!(c[0], 'w' | 'z') && c[0].is_ascii_alphabetic() {
         let name = LETTERS.unwrap()[(c[0] as u8 - b'a') as usize];
-        let pos = name.find(|ch: char| matches!(ch, 'a' | 'ɛ' | 'i' | 'ɔ' | 'u')).unwrap_or(0);
+        let pos = name.find(['a', 'ɛ', 'i', 'ɔ', 'u']).unwrap_or(0);
         return format!("{}ˈ{}", &name[..pos], &name[pos..]);
     }
     let mut segs = letters_to_segs(&c);
@@ -735,8 +734,8 @@ fn stress_from_end(lw: &str, nvowels: usize) -> usize {
         return 2;
     }
     // -yka/-ika nouns: stem + one vowel letter
-    if let Some(last) = lw.chars().last() {
-        if matches!(last, 'a' | 'i' | 'ą' | 'ę' | 'o' | 'e' | 'u') {
+    if let Some(last) = lw.chars().last()
+        && matches!(last, 'a' | 'i' | 'ą' | 'ę' | 'o' | 'e' | 'u') {
             let stem = &lw[..lw.len() - last.len_utf8()];
             if endings!(&stem, YKA_STEMS).next().is_some() {
                 return 2;
@@ -749,7 +748,6 @@ fn stress_from_end(lw: &str, nvowels: usize) -> usize {
                 }
             }
         }
-    }
     // verb clitics: -liśmy/-łyśmy/-liście, conditional -by(m/ś/śmy/ście)
     let mut base = lw;
     let mut extra = 0usize;
@@ -794,7 +792,7 @@ fn render(segs: &[Seg], lw: &str, stressed: bool) -> String {
         if s.kind == Kind::Vowel {
             if k == primary {
                 out.push('ˈ');
-            } else if (k < primary && k + 1 < primary && k % 2 == 0) || (k > primary && (k - primary) % 2 == 0) {
+            } else if (k < primary && k + 1 < primary && k.is_multiple_of(2)) || (k > primary && (k - primary).is_multiple_of(2)) {
                 out.push('ˌ');
             }
             k += 1;
@@ -832,7 +830,7 @@ pub fn join(words: &mut [Out]) {
 }
 
 fn first_phone(s: &str) -> &str {
-    let s = s.trim_start_matches(|c| c == 'ˈ' || c == 'ˌ');
+    let s = s.trim_start_matches(['ˈ', 'ˌ']);
     for p in ["dz", "dʒ", "dʑ", "ts", "tʃ", "tɕ"] {
         if s.starts_with(p) {
             return p;
@@ -906,7 +904,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
     if r >= 20 {
         out.push(TENS[(r / 10) as usize].into());
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(UNITS[(r % 10) as usize].into());
         }
     } else if r > 0 || n == 0 {

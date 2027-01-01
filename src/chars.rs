@@ -24,7 +24,7 @@ fn build(block: usize) -> [u8; 256] {
         one == 1 && canonical_combining_class(c) == 0
     };
     std::array::from_fn(|i| {
-        char::from_u32((block << 8 | i) as u32).map_or(0, |c| c.is_alphabetic() as u8 * LETTER | c.is_numeric() as u8 * NUMBER | composed(c) as u8 * COMPOSED | plain(c) as u8 * PLAIN)
+        char::from_u32((block << 8 | i) as u32).map_or(0, |c| (c.is_alphabetic() as u8 * LETTER) | (c.is_numeric() as u8 * NUMBER) | (composed(c) as u8 * COMPOSED) | (plain(c) as u8 * PLAIN))
     })
 }
 

@@ -450,11 +450,10 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
 pub fn word(lw: &str) -> String {
     let mut letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
     // Ethiopian spelling of ኣብ in, ኣሎ there is, ኣለዎ he has
-    if let ['አ', b, rest @ ..] = &letters[..] {
-        if *b == 'ብ' && matches!(rest, [] | ['ዚ' | 'ቲ' | 'ታ' | 'ኡ' | 'ኣ'] | ['ቶ', 'ም'] | ['ዚ', 'ኣ']) || matches!(b, 'ሎ' | 'ለ' | 'ላ') && have_at(&[&['ኣ'], &letters[1..]].concat(), 0).is_some() {
+    if let ['አ', b, rest @ ..] = &letters[..]
+        && (*b == 'ብ' && matches!(rest, [] | ['ዚ' | 'ቲ' | 'ታ' | 'ኡ' | 'ኣ'] | ['ቶ', 'ም'] | ['ዚ', 'ኣ']) || matches!(b, 'ሎ' | 'ለ' | 'ላ') && have_at(&[&['ኣ'], &letters[1..]].concat(), 0).is_some()) {
             letters[0] = 'ኣ';
         }
-    }
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
     let bare = |i: usize| seg[i].2.is_empty();
@@ -545,7 +544,7 @@ static ABBR: std::sync::OnceLock<Vec<(Vec<char>, String)>> = std::sync::OnceLock
 /// inside the Ethiopic blocks is dropped without splitting the word, as every other letter [`fidel`] does not read.
 pub fn marks(text: &str) -> String {
     // Ethiopic numerals (፭, ፳፻፱) become the digits they stand for, read by [`cardinal`]
-    let src: Vec<char> = crate::chars::vec(&text);
+    let src: Vec<char> = crate::chars::vec(text);
     let mut num = String::with_capacity(text.len());
     let mut i = 0;
     while i < src.len() {
@@ -567,7 +566,7 @@ pub fn marks(text: &str) -> String {
 /// `5.000` and `1.250.000` with the dots removed. The decimal point of Tigrinya text is the dot and its thousands separator the comma, so a single dot before
 /// three digits is a decimal point (`3.141`, `1.609`) unless those digits are `000`; two or more dots before groups of three can only be thousands.
 fn dot_thousands(t: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&t);
+    let cs: Vec<char> = crate::chars::vec(t);
     let mut out = String::with_capacity(t.len());
     let mut i = 0;
     while i < cs.len() {
@@ -603,7 +602,7 @@ const SCALES: [&str; 4] = ["", "ሽሕ", "ሚልዮን", "ቢልዮን"];
 /// A number word with the coordinating suffix `-ን` (*and*): `ሓደ` `ሓደን`; a final third-order syllable gives up
 /// its vowel (`ሚእቲ` `ሚእትን`).
 fn and(w: &str) -> String {
-    let mut cs: Vec<char> = crate::chars::vec(&w);
+    let mut cs: Vec<char> = crate::chars::vec(w);
     if let Some(&l) = cs.last() {
         let u = l as u32;
         if (0x1200..=0x135A).contains(&u) && (u - 0x1200) % 8 == 2 {
@@ -672,11 +671,10 @@ pub fn cardinal(n: u128) -> Vec<String> {
             let many = sub.len() > 1;
             let mut p: Vec<String> = Vec::new();
             for mut q in sub {
-                if many {
-                    if let Some(l) = q.last_mut() {
+                if many
+                    && let Some(l) = q.last_mut() {
                         *l = and(l);
                     }
-                }
                 p.extend(q);
             }
             p.push(SCALES[k].into());

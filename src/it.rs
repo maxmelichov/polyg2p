@@ -1120,11 +1120,10 @@ impl Italian {
         let mut suffix = HashMap::default();
         for line in SUFFIX_TSV.lines() {
             let f: Vec<&str> = line.split('\t').collect();
-            if f.len() >= 2 {
-                if let Ok(st) = f[1].parse() {
+            if f.len() >= 2
+                && let Ok(st) = f[1].parse() {
                     suffix.insert(f[0].to_string(), st);
                 }
-            }
         }
         let mut printed = HashMap::default();
         for line in PRINTED_TSV.lines().filter(|l| !l.starts_with('#')) {
@@ -1136,11 +1135,10 @@ impl Italian {
         let mut open = HashMap::default();
         for line in OPEN_TSV.lines() {
             let f: Vec<&str> = line.split('\t').collect();
-            if f.len() >= 2 {
-                if let Ok(p) = f[1].parse() {
+            if f.len() >= 2
+                && let Ok(p) = f[1].parse() {
                     open.insert(f[0].to_string(), p);
                 }
-            }
         }
         Italian { lex: lex.and_then(|p| Lexicon::open(p).ok()), suffix, open, printed }
     }
@@ -1166,8 +1164,8 @@ impl Italian {
         // polysyllabic articles and articulated prepositions (della, alla, una) take the ordinary primary mark; only the monosyllabic clitics in UNSTRESSED are bare
         let level = if UNSTRESSED.contains(&lw.as_str()) { 0 } else { 2 };
         // l'uomo, dell'anno: apostrophe-joined words come in as one token
-        if let Some((a, b)) = w.split_once('\'') {
-            if !a.is_empty() && !b.is_empty() {
+        if let Some((a, b)) = w.split_once('\'')
+            && !a.is_empty() && !b.is_empty() {
                 let al = a.to_lowercase();
                 let right = self.word(b);
                 if !al.chars().any(is_v) {
@@ -1202,17 +1200,14 @@ impl Italian {
                 }
                 return format!("{left}{right}");
             }
-        }
         // biologia, geografia, anatomia: the learned (mostly Greek) suffixes in -ìa / -ìe are stressed on the i, and after
         // g/c that i is a vowel, not a spelling of ʤ/ʧ (bioloʤˈia, not bjolˈɔʤa). A lexicon entry still wins.
-        if self.lex.as_ref().is_none_or(|l| !l.contains(&lw)) {
-            if let Some(stem) = lw.strip_suffix("ia").or_else(|| lw.strip_suffix("ie")) {
-                if stem.chars().filter(|&c| is_v(c)).count() >= 2 && STRESSED_IA.iter().any(|s| stem.ends_with(s)) {
+        if self.lex.as_ref().is_none_or(|l| !l.contains(&lw))
+            && let Some(stem) = lw.strip_suffix("ia").or_else(|| lw.strip_suffix("ie"))
+                && stem.chars().filter(|&c| is_v(c)).count() >= 2 && STRESSED_IA.iter().any(|s| stem.ends_with(s)) {
                     let last = if lw.ends_with('a') { 'a' } else { 'e' };
                     return self.realize(&format!("{stem}ì{last}"), level);
                 }
-            }
-        }
         self.realize(&lw, level)
     }
 
@@ -1236,7 +1231,7 @@ impl Italian {
             };
             (st, op, z)
         };
-        let cs: Vec<char> = crate::chars::vec(&lw);
+        let cs: Vec<char> = crate::chars::vec(lw);
         let n = cs.len();
         // giocano, pensano: a 3pl verb has the vowel quality of its 3sg (gioca), not its stress
         let sg3 = |op: Option<bool>| -> Option<bool> {
@@ -1245,10 +1240,10 @@ impl Italian {
             }
             let s3: String = cs[..n - 3].iter().collect();
             let sg = if lw.ends_with("ano") { Some(format!("{s3}a")) } else if lw.ends_with("ono") { Some(format!("{s3}e")) } else { None };
-            sg.and_then(|k| l.get(&k).or_else(|| l.get(&format!("{s3}o")))).and_then(|v| parse(&v).1)
+            sg.and_then(|k| l.get(&k).or_else(|| l.get(&format!("{s3}o")))).and_then(|v| parse(v).1)
         };
         if let Some(v) = l.get(lw).or_else(|| l.get(&cap)) {
-            let (st, op, z) = parse(&v);
+            let (st, op, z) = parse(v);
             return (st, sg3(op), z);
         }
         let (mut op, mut z) = (None, None);
@@ -1265,7 +1260,7 @@ impl Italian {
             };
             for &a in alts {
                 if let Some(v) = l.get(&format!("{stem}{a}")) {
-                    let (st2, op2, z2) = parse(&v);
+                    let (st2, op2, z2) = parse(v);
                     op = op.or(op2);
                     z = z.or(z2);
                     // the stressed vowel must not be the one that changed
@@ -1299,7 +1294,7 @@ impl Italian {
         let known = l.contains(lw);
         for cl in ENCLITIC {
             let Some(base) = lw.strip_suffix(cl) else { continue };
-            let bc: Vec<char> = crate::chars::vec(&base);
+            let bc: Vec<char> = crate::chars::vec(base);
             // gerunds, plural imperatives and infinitives are unmistakable
             let unambiguous = base.ends_with('r') || ["ndo", "ate", "ete", "ite"].iter().any(|e| base.ends_with(e));
             let safe_clitic = matches!(*cl, "mi" | "lo" | "la" | "ci" | "gli");
@@ -1384,11 +1379,10 @@ impl Italian {
         if U_NUCLEUS.contains(&lw) {
             return vp[0];
         }
-        if let Some(st) = lex_st {
-            if (st as usize) < nv {
+        if let Some(st) = lex_st
+            && (st as usize) < nv {
                 return vp[nv - 1 - st as usize];
             }
-        }
         // perdonagliela, telefonaglielo, rieccoglielo, proporglielo: the stress of perdona, telefona, riecco, proporre (Perdónagliela, Ripòrtagliele, pàrlagliene)
         if let Some(verb) = before_glielo(lw) {
             let (vc, _, at) = self.alone(&verb);
@@ -1461,8 +1455,8 @@ impl Italian {
         }
         for k in (2..=9.min(n - 1)).rev() {
             let start = lw.char_indices().nth(n - k).map_or(0, |(b, _)| b);
-            if let Some(&st) = self.suffix.get(&lw[start..]) {
-                if (st as usize) < nv {
+            if let Some(&st) = self.suffix.get(&lw[start..])
+                && (st as usize) < nv {
                     let p = vp[nv - 1 - st as usize];
                     // ending statistics come from open-vowel words; a word known to have
                     // no open vowel can't be stressed on an e/o there by that evidence
@@ -1475,7 +1469,6 @@ impl Italian {
                     }
                     return p;
                 }
-            }
         }
         // default: penultimate syllabic vowel (skip glide / silent letters)
         if syl.len() >= 2 {
@@ -1514,11 +1507,10 @@ impl Italian {
                 return ant;
             }
             // considerano, generino: the vowel of considera, genera
-            if let Some(verb) = lw.strip_suffix("ano").or_else(|| lw.strip_suffix("ino")).filter(|_| syl.len() > 3) {
-                if VERB_SDR.iter().chain(VERB_SDR_DEV).any(|e| verb.ends_with(e)) || ["educ", "rieduc"].contains(&verb.strip_suffix('h').unwrap_or(verb)) {
+            if let Some(verb) = lw.strip_suffix("ano").or_else(|| lw.strip_suffix("ino")).filter(|_| syl.len() > 3)
+                && (VERB_SDR.iter().chain(VERB_SDR_DEV).any(|e| verb.ends_with(e)) || ["educ", "rieduc"].contains(&verb.strip_suffix('h').unwrap_or(verb))) {
                     return syl.iter().rev().nth(3).copied();
                 }
-            }
         }
         if let Some(stem) = lw.strip_suffix(['a', 'e']) {
             let sg = format!("{stem}a");
@@ -1531,11 +1523,10 @@ impl Italian {
         }
         // pia, trio, prua, scia: the only full vowel is the last, the i / u before it is stressed (not in qua, chi-, gli-, nor in più, può
         // typed without their accent)
-        if syl == [n - 1] && nv == 2 && !["piu", "puo"].contains(&lw) && matches!(c[n - 2], 'i' | 'u') && !ends(lw, &["glia", "glie", "glio"]) {
-            if n == 2 || !matches!(c[n - 3], 'c' | 'g' | 'q' | 'h') || lw.starts_with("sci") {
+        if syl == [n - 1] && nv == 2 && !["piu", "puo"].contains(&lw) && matches!(c[n - 2], 'i' | 'u') && !ends(lw, &["glia", "glie", "glio"])
+            && (n == 2 || !matches!(c[n - 3], 'c' | 'g' | 'q' | 'h') || lw.starts_with("sci")) {
                 return Some(n - 2);
             }
-        }
         // colui, costui, altrui, casomai: the last but one letter is stressed
         if matches!(lw, "colui" | "costui" | "altrui" | "casomai") {
             return Some(n - 2);
@@ -1586,11 +1577,10 @@ impl Italian {
                 if ere_piana(stem) {
                     return Some(k - 2);
                 }
-                if ends(stem, ERE_STEMS) {
-                    if let Some(&p) = syl.iter().rev().find(|&&p| p + 2 < k) {
+                if ends(stem, ERE_STEMS)
+                    && let Some(&p) = syl.iter().rev().find(|&&p| p + 2 < k) {
                         return Some(p);
                     }
-                }
             }
         }
         // dammelo, fattela, vattene, diglielo
@@ -1640,11 +1630,10 @@ impl Italian {
                 return Some(pen);
             }
             // partecipino, funzionino, colleghino, organizzino
-            if let Some(root) = lw.strip_suffix("ino") {
-                if PL3_INO.contains(&root) || ends(root, &["ion", "legh", "regh", "agh"]) || (root.ends_with("izz") && syl.len() > 3) {
+            if let Some(root) = lw.strip_suffix("ino")
+                && (PL3_INO.contains(&root) || ends(root, &["ion", "legh", "regh", "agh"]) || (root.ends_with("izz") && syl.len() > 3)) {
                     return Some(self.singular(c, lw, 'a').unwrap_or(ant));
                 }
-            }
             if listed!(lw, PL3_WORDS, PL3_WORDS_OWN) || listed!(root, PL3_ARE) {
                 return Some(self.singular(c, lw, 'a').unwrap_or(ant));
             }
@@ -1678,11 +1667,10 @@ impl Italian {
             return Some(if sdr { ant } else { pen });
         }
         // angolo, tavola, muscoli, ciondolo (not parola, viola, spagnolo, controllo)
-        if let Some(s) = stem.strip_suffix("ol") {
-            if ends(s, OLO) {
+        if let Some(s) = stem.strip_suffix("ol")
+            && ends(s, OLO) {
                 return Some(ant);
             }
-        }
         if stem.ends_with("id") {
             return Some(if stem == "elid" || ends(stem, IDO_PIANE) { pen } else { ant });
         }
@@ -1721,7 +1709,8 @@ impl Italian {
             vec![format!("{stem}are")]
         } else if let Some(stem) = lw.strip_suffix("iscono") {
             vec![format!("{stem}ire")]
-        } else if let Some(stem) = lw.strip_suffix("ono") {
+        } else {
+            let stem = lw.strip_suffix("ono")?;
             let mut v = vec![format!("{stem}ere"), format!("{stem}ire")];
             if let Some(s) = stem.strip_suffix("lg") {
                 v.push(format!("{s}gliere"));
@@ -1730,8 +1719,6 @@ impl Italian {
                 v.push(format!("{s}nere"));
             }
             v
-        } else {
-            return None;
         };
         if !infs.iter().any(|i| l.contains(i)) {
             return None;
@@ -1828,16 +1815,14 @@ impl Italian {
             return o;
         }
         // the stressed vowel sits inside a stem of fixed quality (gioc-ano, chied-erlo, scegli-erne)
-        if let Some(st) = OPEN_STEMS.iter().find(|st| lw.starts_with(*st)) {
-            if sp < st.chars().count() {
+        if let Some(st) = OPEN_STEMS.iter().find(|st| lw.starts_with(*st))
+            && sp < st.chars().count() {
                 return true;
             }
-        }
-        if let Some(st) = CLOSED_STEMS.iter().find(|st| lw.starts_with(*st)) {
-            if sp < st.chars().count() {
+        if let Some(st) = CLOSED_STEMS.iter().find(|st| lw.starts_with(*st))
+            && sp < st.chars().count() {
                 return false;
             }
-        }
         // the uo diphthong is always open (buona, nuovo, scuola)
         if base(c[sp]) == 'o' && sp > 0 && c[sp - 1] == 'u' {
             return true;
@@ -1887,11 +1872,11 @@ impl Italian {
             }
         }
         let key = format!("{}*", base(c[sp]));
-        self.open.get(&key).map_or(false, |&p| p >= 0.5)
+        self.open.get(&key).is_some_and(|&p| p >= 0.5)
     }
 
     fn realize(&self, lw: &str, level: u8) -> String {
-        let c: Vec<char> = crate::chars::vec(&lw);
+        let c: Vec<char> = crate::chars::vec(lw);
         let n = c.len();
         let vp: Vec<usize> = (0..n).filter(|&i| is_v(c[i])).collect();
         if vp.is_empty() {
@@ -2121,13 +2106,13 @@ pub fn join(outs: &mut [crate::Out]) {
 
 /// Is the c/g at `p` soft (followed by e/i)?
 fn front_after(c: &[char], p: usize) -> bool {
-    c.get(p + 1).map_or(false, |&x| matches!(base(x), 'e' | 'i'))
+    c.get(p + 1).is_some_and(|&x| matches!(base(x), 'e' | 'i'))
 }
 
 /// Can vowel letter at p carry stress by default (not a glide / silent letter)?
 fn syllabic(c: &[char], p: usize) -> bool {
     let b = base(c[p]);
-    let next_v = c.get(p + 1).map_or(false, |&x| is_v(x));
+    let next_v = c.get(p + 1).is_some_and(|&x| is_v(x));
     if accented(c[p]) {
         return true;
     }

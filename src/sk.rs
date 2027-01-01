@@ -546,7 +546,7 @@ fn assimilate(segs: &mut Vec<Seg>) {
     // A v that starts a stem after a prefix (`avšak`) is not in a coda. After a consonant a final v is f (`krv`).
     let mut j = 1;
     while j < segs.len() {
-        let next_ok = segs.get(j + 1).map_or(true, |x| x.k == K::Obs || matches!(x.ph, "m" | "n" | "ɲ" | "ŋ"));
+        let next_ok = segs.get(j + 1).is_none_or(|x| x.k == K::Obs || matches!(x.ph, "m" | "n" | "ɲ" | "ŋ"));
         if segs[j].ph == "v" && !segs[j].joint && next_ok {
             let pv = segs[j - 1].ph;
             if segs[j - 1].k == K::V && !pv.starts_with(['r', 'l']) {
@@ -692,7 +692,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
     if r >= 20 {
         out.push(TENS[r / 10].to_string());
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(ONES[r % 10].to_string());
         }
     } else if r > 0 || h == 0 {

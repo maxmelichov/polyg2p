@@ -129,7 +129,7 @@ impl Ctx {
             let mut h = mix(mix(4, a as u64), c[p] as u64);
             for (l, &x) in self.k[p - a..=(p + 6)].iter().enumerate() {
                 h = mix(h, x as u64);
-                if l >= a + 1 {
+                if l > a {
                     out.push(h);
                 }
             }
@@ -188,7 +188,7 @@ pub struct Hist {
 
 /// A doubled aspirate loses the aspiration of its first half (`ʈʰʈʰ` -> `ʈʈʰ`, अठ्ठाइस).
 pub fn doubled_aspirates(s: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&s);
+    let cs: Vec<char> = crate::chars::vec(s);
     let first_half = |i: usize| i > 0 && cs[i] == 'ʰ' && cs.get(i + 1) == Some(&cs[i - 1]) && cs.get(i + 2) == Some(&'ʰ');
     (0..cs.len()).filter(|&i| !first_half(i)).map(|i| cs[i]).collect()
 }

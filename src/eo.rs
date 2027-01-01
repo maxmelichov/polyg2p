@@ -132,7 +132,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push(if v == 1 { name.into() } else { pl.into() });
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out);
     }
     out

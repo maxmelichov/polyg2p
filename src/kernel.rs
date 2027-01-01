@@ -111,7 +111,7 @@ pub struct Packed {
 impl Packed {
     /// `w`: `[o, i]` with one scale per output; `i` is a multiple of 16.
     pub fn new(kind: Kind, w: &[u8], scale: &[f32], bias: &[f32], o: usize, i: usize) -> Packed {
-        assert!(i > 0 && i % 16 == 0 && w.len() == o * i && scale.len() == o && bias.len() == o);
+        assert!(i > 0 && i.is_multiple_of(16) && w.len() == o * i && scale.len() == o && bias.len() == o);
         let wide = o.next_multiple_of(64);
         let mut buf = Buf::default();
         buf.room(wide * i / 4);
@@ -351,7 +351,7 @@ impl Top {
 
 /// The largest magnitude of a row (a multiple of 16 values).
 fn largest(row: &[f32]) -> f32 {
-    assert!(row.len() % 16 == 0);
+    assert!(row.len().is_multiple_of(16));
     // SAFETY: whole steps of sixteen values
     unsafe {
         let mut top = Top::new();
@@ -404,7 +404,7 @@ impl Rows {
     }
 
     fn pack_with(&mut self, m: usize, k: usize, mut quant: impl FnMut(usize, *mut i8) -> f32) {
-        assert!(k > 0 && k % 16 == 0);
+        assert!(k > 0 && k.is_multiple_of(16));
         (self.m, self.k) = (m, k);
         self.scale.clear();
         self.scale.resize(m, 0.0);
@@ -512,7 +512,7 @@ impl Sums {
     }
     /// `y = max(row, 0)`, and the largest of them; for a multiple of 16 outputs.
     pub fn relu(&mut self, r: usize, x: &Rows, w: &Packed, y: &mut [f32]) -> f32 {
-        assert!(r < x.m && y.len() == w.o && w.o % 16 == 0);
+        assert!(r < x.m && y.len() == w.o && w.o.is_multiple_of(16));
         let s = self.0.i32s((r + 1) * w.wide)[r * w.wide..].as_ptr();
         // SAFETY: `wide >= o` sums, scales and `over`, `o` floats, a multiple of 16
         unsafe {
@@ -533,7 +533,7 @@ impl Sums {
     /// All rows, one output per row of `y`: `y[c * stride + r]`. `stride` is at least the rows rounded up to 4.
     pub fn columns(&mut self, x: &Rows, w: &Packed, y: &mut [f32], stride: usize) {
         let m = x.m.next_multiple_of(4);
-        assert!(w.o % 4 == 0 && stride >= m && y.len() >= w.o * stride);
+        assert!(w.o.is_multiple_of(4) && stride >= m && y.len() >= w.o * stride);
         x.scale.chunks(4).enumerate().for_each(|(b, sx)| {
             let mut four = [0f32; 4];
             four[..sx.len()].copy_from_slice(sx);
@@ -625,7 +625,7 @@ unsafe fn exp_neg(x: float32x4_t) -> float32x4_t {
         let n = vrndnq_f32(vmulq_n_f32(x, std::f32::consts::LOG2_E));
         let r = vfmsq_f32(vfmsq_f32(x, n, vdupq_n_f32(0.693_359_4)), n, vdupq_n_f32(-2.121_944_4e-4));
         let mut y = vdupq_n_f32(1.987_569_1e-4);
-        for c in [1.398_199_9e-3, 8.333_452e-3, 4.166_579_6e-2, 1.666_666_5e-1, 5.000_000_1e-1, 1.0, 1.0f32] {
+        for c in [1.398_199_9e-3, 8.333_452e-3, 4.166_579_6e-2, 1.666_666_5e-1, 5e-1, 1.0, 1.0f32] {
             y = vfmaq_f32(vdupq_n_f32(c), y, r);
         }
         vreinterpretq_f32_s32(vaddq_s32(vreinterpretq_s32_f32(y), vshlq_n_s32::<23>(vcvtq_s32_f32(n))))
@@ -681,7 +681,7 @@ pub fn scale(y: &mut [f32], f: f32) {
 pub fn norm(x: &[f32], gain: &[f32], bias: &[f32], y: &mut [f32]) -> f32 {
     let d = x.len();
     assert!(gain.len() == d && bias.len() == d && y.len() == d);
-    if d % 16 != 0 {
+    if !d.is_multiple_of(16) {
         // (only tiny models: every released one has a width that 16 divides)
         let mean = x.iter().sum::<f32>() / d as f32;
         let inv = 1.0 / (x.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / d as f32 + 1e-5).sqrt();

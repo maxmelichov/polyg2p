@@ -325,14 +325,14 @@ impl Text<'_> {
 /// `1200000` as `1.200.000`.
 fn grouped(int: &str) -> String {
     let n = int.len();
-    int.chars().enumerate().flat_map(|(k, d)| (k > 0 && (n - k) % 3 == 0).then_some('.').into_iter().chain([d])).collect()
+    int.chars().enumerate().flat_map(|(k, d)| (k > 0 && (n - k).is_multiple_of(3)).then_some('.').into_iter().chain([d])).collect()
 }
 
 pub fn pass(text: &str) -> Option<String> {
     if !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'C' | 'D')) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);

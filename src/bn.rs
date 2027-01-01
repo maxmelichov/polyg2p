@@ -70,7 +70,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
     if (100 * CRORE..CRORE * CRORE).contains(&n) {
         let mut out = NUM.cardinal(n / CRORE);
         out.push("কোটি".into());
-        if n % CRORE > 0 {
+        if !n.is_multiple_of(CRORE) {
             out.extend(NUM.cardinal(n % CRORE));
         }
         return out;
@@ -111,7 +111,7 @@ fn cons(off: u32, nukta: bool) -> &'static str {
         0x1F => "ʈ", 0x20 => "ʈʰ", 0x21 => "ɖ", 0x22 => "ɖʰ", 0x23 => "n",
         0x24 => "t", 0x25 => "tʰ", 0x26 => "d", 0x27 => "dʰ", 0x28 => "n",
         0x2A => "p", 0x2B => "f", 0x2C => "b", 0x2D => "bʰ", 0x2E => "m",
-        0x2F => "ɟ", 0x30 | 0x31 => "ɾ", 0x32 => "l", 0x36 | 0x37 | 0x38 => "ʃ", 0x39 => "h",
+        0x2F => "ɟ", 0x30 | 0x31 => "ɾ", 0x32 => "l", 0x36..=0x38 => "ʃ", 0x39 => "h",
         _ => "",
     }
 }
@@ -145,7 +145,7 @@ fn tagger() -> &'static LetTag {
 /// letters a chandrabindu followed.
 fn letters(w: &str) -> (Vec<char>, Vec<bool>) {
     let (mut out, mut nasal): (Vec<char>, Vec<bool>) = (Vec::new(), Vec::new());
-    let cs: Vec<char> = crate::chars::vec(&w);
+    let cs: Vec<char> = crate::chars::vec(w);
     let mut i = 0;
     while i < cs.len() {
         let c = match cs[i] {
@@ -517,18 +517,15 @@ pub fn word(lw: &str) -> String {
             ph[end - 1].push('j');
         }
     }
-    if raised(&spelled, &ls) {
-        if let Some(p) = ph.iter_mut().find(|p| p.chars().any(lettag::is_vowel)) {
-            if let Some(k) = p.find(lettag::is_vowel).filter(|k| p[*k..].starts_with('ɔ')) {
+    if raised(&spelled, &ls)
+        && let Some(p) = ph.iter_mut().find(|p| p.chars().any(lettag::is_vowel))
+            && let Some(k) = p.find(lettag::is_vowel).filter(|k| p[*k..].starts_with('ɔ')) {
                 p.replace_range(k..k + 'ɔ'.len_utf8(), "o");
             }
-        }
-    }
-    if OPEN_E.contains(&spelled.as_str()) {
-        if let Some(p) = ph.iter_mut().find(|p| p.contains(lettag::is_vowel)) {
+    if OPEN_E.contains(&spelled.as_str())
+        && let Some(p) = ph.iter_mut().find(|p| p.contains(lettag::is_vowel)) {
             *p = p.replacen('e', "æ", 1);
         }
-    }
     let hand = |w: &str| NOUNS.iter().find(|(n, _)| *n == w).map(|(_, p)| *p);
     if let Some(fixed) = hand(&spelled).map(str::to_string).or_else(|| form.and_then(|(s, _, e)| hand(s).map(|p| if e.starts_with('e') { p.trim_end_matches(['o', 'j']).to_string() + e } else { p.to_string() + e }))) {
         return indic::mark_stress(&fixed);
@@ -551,13 +548,11 @@ pub fn word(lw: &str) -> String {
             _ => out.push_str(p),
         }
         // and leaves out nasal vowels: the tilde of a chandrabindu goes on the vowel before it
-        if *n {
-            if let Some((k, v)) = out.char_indices().rfind(|(_, c)| c.is_alphabetic()) {
-                if "aeiouɔæ".contains(v) {
+        if *n
+            && let Some((k, v)) = out.char_indices().rfind(|(_, c)| c.is_alphabetic())
+                && "aeiouɔæ".contains(v) {
                     out.insert(k + v.len_utf8(), '\u{0303}');
                 }
-            }
-        }
     }
     indic::mark_stress(&lettag::doubled_aspirates(&out))
 }
@@ -618,8 +613,8 @@ fn rules(lw: &str) -> String {
         match &u[i] {
             U::C { off, nukta } => {
                 // ক্ষ kkʰ, জ্ঞ ɡɡ
-                if !*nukta && i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
+                if !*nukta && i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2] {
                         if *off == 0x15 && o2 == 0x37 {
                             // word-initially the conjunct is one kʰ, not a long kkʰ (ক্ষমা kʰɔma)
                             if !segs.is_empty() {
@@ -707,7 +702,6 @@ fn rules(lw: &str) -> String {
                             continue;
                         }
                     }
-                }
                 // য় between vowels: after ি it replaces the vowel by a glide (নিয়ে nje), after ে ɔ it is silent
                 if *nukta && *off == 0x2F && matches!(segs.last(), Some(s) if s.vowel) {
                     let prev = segs.last().map(|s| s.ph.clone()).unwrap_or_default();
@@ -757,11 +751,10 @@ fn rules(lw: &str) -> String {
             }
             U::Anu => segs.push(c("ŋ")),
             U::Cand => {
-                if let Some(l) = segs.last_mut() {
-                    if l.vowel {
+                if let Some(l) = segs.last_mut()
+                    && l.vowel {
                         l.ph.push('\u{0303}');
                     }
-                }
             }
             U::Vis => segs.push(c("h")),
             U::Other('æ') => segs.push(Seg { ph: "æ".into(), vowel: true, inh: false }),
@@ -788,11 +781,10 @@ fn rules(lw: &str) -> String {
         segs[vi[1]].ph = "o".into();
     }
     // a final retained inherent vowel after a conjunct is o
-    if let Some(l) = segs.last_mut() {
-        if l.inh && l.ph == "ɔ" && vi.len() > 1 {
+    if let Some(l) = segs.last_mut()
+        && l.inh && l.ph == "ɔ" && vi.len() > 1 {
             l.ph = "o".into();
         }
-    }
     // espeak puts the mark right before the first vowel, after the onset (ভারত bʰˈaɾo, not ˈbʰaɾo)
     if let Some(f) = segs.iter_mut().find(|s| s.vowel) {
         f.ph.insert(0, 'ˈ');

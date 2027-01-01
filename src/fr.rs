@@ -421,7 +421,7 @@ pub fn word(lw: &str) -> String {
     }
     let w: String = lw.chars().filter(|c| crate::chars::letter(*c) || *c == '\'' || *c == '-' || *c == '’').map(|c| if c == '’' { '\'' } else { c }).collect();
     let w = w.trim_matches(|c| c == '\'' || c == '-').to_string();
-    if !w.chars().any(|c| crate::chars::letter(c)) {
+    if !w.chars().any(crate::chars::letter) {
         return String::new();
     }
     if let Some(p) = irregular(&w) {
@@ -455,12 +455,12 @@ fn apply_stress(p: &str, st: Stress) -> String {
         Stress::Secondary => "ˌ",
         Stress::None => return p.to_string(),
     };
-    let chars: Vec<char> = crate::chars::vec(&p);
+    let chars: Vec<char> = crate::chars::vec(p);
     let mut last = None;
     for (i, &c) in chars.iter().enumerate() {
         let nucleus = match c {
             'a' | 'e' | 'ɛ' | 'i' | 'o' | 'ɔ' | 'u' | 'ø' | 'œ' | 'ə' | 'ɑ' => true,
-            'y' => !chars.get(i + 1).map_or(false, |&n| matches!(n, 'a' | 'e' | 'ɛ' | 'i' | 'o' | 'ɔ' | 'u' | 'ø' | 'œ' | 'ɑ')),
+            'y' => !chars.get(i + 1).is_some_and(|&n| matches!(n, 'a' | 'e' | 'ɛ' | 'i' | 'o' | 'ɔ' | 'u' | 'ø' | 'œ' | 'ɑ')),
             _ => false,
         };
         if nucleus {
@@ -468,11 +468,10 @@ fn apply_stress(p: &str, st: Stress) -> String {
         }
     }
     let Some(mut ix) = last else { return p.to_string() };
-    if chars[ix] == 'ə' && ix + 1 == chars.len() {
-        if let Some(prev) = chars[..ix].iter().rposition(|&c| matches!(c, 'a' | 'e' | 'ɛ' | 'i' | 'o' | 'ɔ' | 'u' | 'ø' | 'œ' | 'ɑ' | 'y')) {
+    if chars[ix] == 'ə' && ix + 1 == chars.len()
+        && let Some(prev) = chars[..ix].iter().rposition(|&c| matches!(c, 'a' | 'e' | 'ɛ' | 'i' | 'o' | 'ɔ' | 'u' | 'ø' | 'œ' | 'ɑ' | 'y')) {
             ix = prev;
         }
-    }
     let mut out = String::with_capacity(p.len() + 2);
     for (i, &c) in chars.iter().enumerate() {
         if i == ix {
@@ -519,13 +518,11 @@ fn hyphenated(w: &str) -> String {
         if k + 1 < n {
             let next = parts[k + 1];
             let next_ph = base(next, Stress::None);
-            if starts_with_vowel_phone(&next_ph) && !h_aspire(next) {
-                if let Some(cons) = liaison(p).or_else(|| compound_liaison(p, next, k + 2 == n)) {
-                    if !out.ends_with(cons) {
+            if starts_with_vowel_phone(&next_ph) && !h_aspire(next)
+                && let Some(cons) = liaison(p).or_else(|| compound_liaison(p, next, k + 2 == n))
+                    && !out.ends_with(cons) {
                         out.push_str(cons);
                     }
-                }
-            }
         }
     }
     out
@@ -971,7 +968,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
     if VERBS.contains(&w) || VERB_ENT_DEV.contains(&w) {
         return true;
     }
-    let sc: Vec<char> = crate::chars::vec(&stem);
+    let sc: Vec<char> = crate::chars::vec(stem);
     let k = sc.len();
     if k == 0 {
         return false;
@@ -1483,7 +1480,7 @@ fn ti_is_s(c: &[char], i: usize, m: usize) -> bool {
     if rest == "tie" && ["abou", "englou", "abru", "apla", "amor", "bâ", "rô"].iter().any(|x| before.ends_with(x)) {
         return false; // participles of -ir verbs
     }
-    if rest == "tie" && word_final && before.chars().last().map_or(false, |l| is_vl(l) && l != 'â') {
+    if rest == "tie" && word_final && before.chars().last().is_some_and(|l| is_vl(l) && l != 'â') {
         return true;
     }
     if rest == "tie" && !word_final {
@@ -2054,7 +2051,7 @@ fn vowel_run(
     }
     *i = j;
     // consumed nasal consonant
-    if nasal_after && out.last().map_or(false, |g| g.v && g.ph.ends_with('̃')) {
+    if nasal_after && out.last().is_some_and(|g| g.v && g.ph.ends_with('̃')) {
         *i = j + 1;
     }
 }
@@ -2102,11 +2099,10 @@ fn ill_is_l(w: &str, start: usize) -> bool {
         if w.starts_with(p) && !(p == "scintill" || p == "vacill" || p == "titill") {
             return true;
         }
-        if let Some(pos) = w.find(p) {
-            if pos > 0 && (p == "vill" || p == "mill") && (w.starts_with("vaude") || w.starts_with("deux")) {
+        if let Some(pos) = w.find(p)
+            && pos > 0 && (p == "vill" || p == "mill") && (w.starts_with("vaude") || w.starts_with("deux")) {
                 return true;
             }
-        }
     }
     false
 }
@@ -2194,11 +2190,10 @@ fn finish(mut segs: Vec<Seg>) -> Vec<Seg> {
             dropped_before = true;
             continue;
         }
-        if let Some(last) = out.last() {
-            if !last.v && !s.v && last.ph == s.ph && !dropped_before {
+        if let Some(last) = out.last()
+            && !last.v && !s.v && last.ph == s.ph && !dropped_before {
                 continue;
             }
-        }
         dropped_before = false;
         out.push(s);
     }
@@ -2216,7 +2211,7 @@ fn starts_with_vowel_phone(p: &str) -> bool {
 }
 
 fn h_aspire(src: &str) -> bool {
-    let w = src.split('\'').last().unwrap_or(src);
+    let w = src.split('\'').next_back().unwrap_or(src);
     if !w.starts_with('h') {
         return false;
     }
@@ -2406,16 +2401,14 @@ pub fn join(outs: &mut [Out]) {
         }
         if next_vowel && !outs[k].ph.is_empty() {
             // (cent un, cent onze: no link)
-            if let Some(cons) = liaison(&src).filter(|_| src != "cent" || !matches!(next_src.as_str(), "un" | "une" | "onze")) {
-                if !(src == "et") && !next_src.starts_with("et") || next_src.len() > 2 {
-                    if !outs[k].ph.ends_with(cons) {
+            if let Some(cons) = liaison(&src).filter(|_| src != "cent" || !matches!(next_src.as_str(), "un" | "une" | "onze"))
+                && (!(src == "et") && !next_src.starts_with("et") || next_src.len() > 2)
+                    && !outs[k].ph.ends_with(cons) {
                         if crate::fr_region::is_canadian() {
                             outs[k].ph.push(crate::fr_region::LINK);
                         }
                         outs[k].ph.push_str(cons);
                     }
-                }
-            }
         }
     }
 }

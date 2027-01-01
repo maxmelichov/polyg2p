@@ -137,11 +137,10 @@ fn repair(cs: &[char], ph: &mut [String]) {
             // the source doubles a consonant before another one; one letter is one consonant (स्वतन्त्रता)
             'क'..='ह' if !(i > 1 && cs[i - 1] == '\u{094D}' && cs[i - 2] == cs[i]) => {
                 let mut p = ph[i].chars();
-                if let (Some(a), Some(b)) = (p.next(), p.next()) {
-                    if a == b && !lettag::is_vowel(a) {
+                if let (Some(a), Some(b)) = (p.next(), p.next())
+                    && a == b && !lettag::is_vowel(a) {
                         ph[i].remove(0);
                     }
-                }
             }
             _ => {}
         }
@@ -154,7 +153,7 @@ fn vowel_of(c: char) -> &'static str {
 
 /// ड ढ are flaps after a vowel (पहाड pəhaɽ, गाडी ɡaɽi, पढ्नु pʌɽʰnu), stops at the start of a word, after a consonant and doubled (अड्डा).
 fn flaps(s: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&s);
+    let cs: Vec<char> = crate::chars::vec(s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in cs.iter().enumerate() {
         let v = i > 0 && (cs[i - 1] == '\u{0303}' || lettag::is_vowel(cs[i - 1]));
@@ -263,15 +262,14 @@ fn rules(lw: &str) -> String {
             U::C { off, nukta } => {
                 let mut ph = cons(*off, *nukta).to_string();
                 // geminate affricate / aspirate: first half plain, च्छ = t + tsʰ (अच्छा ʌttsʰa)
-                if i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
+                if i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2] {
                         if *off == 0x1A && (o2 == 0x1B || o2 == 0x1A) {
                             ph = "t".into();
                         } else if *off == o2 || (*off + 1 == o2 && matches!(*off, 0x15 | 0x17 | 0x1F | 0x21 | 0x24 | 0x26 | 0x2A | 0x2C)) {
                             ph = cons(*off, *nukta).trim_end_matches('ʰ').to_string();
                         }
                     }
-                }
                 // ज्ञ is ɡj (ज्ञान ɡjan)
                 if *off == 0x1C && !*nukta && i + 2 < n && u[i + 1] == U::Vir && matches!(u[i + 2], U::C { off: 0x1E, .. }) {
                     ph = "ɡ".into();
@@ -284,14 +282,13 @@ fn rules(lw: &str) -> String {
                     ph = "b".into();
                 }
                 // a virama nasal takes the place of the next stop (झन्डा: ɳɖ)
-                if matches!(*off, 0x28 | 0x2E | 0x19 | 0x1E | 0x23) && i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
+                if matches!(*off, 0x28 | 0x2E | 0x19 | 0x1E | 0x23) && i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2] {
                         let pl = place(o2);
                         if pl > 0 && *off != 0x2E && !matches!(o2, 0x1A..=0x1D) {
                             ph = nasal_of(pl).into();
                         }
                     }
-                }
                 segs.push(Seg { ph, k: K::C, schwa: false, long: false, off: *off });
             }
             U::Inh => {
@@ -311,11 +308,10 @@ fn rules(lw: &str) -> String {
                 };
                 if pl > 0 {
                     segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
-                } else if let Some(last) = segs.last_mut() {
-                    if last.k == K::V {
+                } else if let Some(last) = segs.last_mut()
+                    && last.k == K::V {
                         last.ph = format!("{}\u{0303}", last.ph);
                     }
-                }
             }
             U::Vis => segs.push(Seg { ph: "h".into(), k: K::C, schwa: false, long: false, off: 0 }),
             U::Vir | U::Other(_) => {}

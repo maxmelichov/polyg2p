@@ -140,7 +140,7 @@ fn respell_cedilla_tilde(w: &str) -> String {
     let c: Vec<char> = w.nfc().collect();
     let mut out = String::with_capacity(w.len());
     for (i, &x) in c.iter().enumerate() {
-        let next_vowel = c.get(i + 1).map_or(true, |&n| "aeiouıöüâîûAEIOUIÖÜ".contains(n));
+        let next_vowel = c.get(i + 1).is_none_or(|&n| "aeiouıöüâîûAEIOUIÖÜ".contains(n));
         match x {
             'ç' | 'Ç' if ch && next_vowel => out.push_str(match (i, x) {
                 (0, 'Ç') => "Ch",
@@ -185,11 +185,10 @@ fn s_ending(p: &str) -> &'static str {
 /// before -ism and -ist (dynamicism), -ed is a syllable before -ly and -ness when the stem ends in its stress (crackedly), -ical + ly is -ɪkli, and the final i of a -y stem is ɪ before -ly and -ful (happily; penniless keeps it).
 pub(crate) fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str, le_written: bool) -> String {
     let vowel = |c: char| VOWEL_START.contains(c) || c == 'ː';
-    if matches!(suf, "ism" | "ist") && stem.ends_with("ic") {
-        if let Some(head) = p.strip_suffix('k') {
+    if matches!(suf, "ism" | "ist") && stem.ends_with("ic")
+        && let Some(head) = p.strip_suffix('k') {
             return format!("{head}s{tail}");
         }
-    }
     if matches!(suf, "ly" | "ness") && stem.ends_with("ed") && !p.ends_with("ᵻd") && !p.ends_with("ɪd") && !p.ends_with("əd") {
         let last = p.rfind(['ˈ', 'ˌ']).map_or("", |k| &p[k..]);
         if let Some(head) = p.strip_suffix(['t', 'd']).filter(|_| last.starts_with('ˈ') && last.split(|c| !vowel(c)).filter(|v| !v.is_empty()).count() == 1) {
@@ -218,11 +217,10 @@ pub(crate) fn join_suffix(stem: &str, p: &str, suf: &str, tail: &str, le_written
             return format!("{head}{tail}");
         }
     }
-    if matches!(suf, "ly" | "ful") {
-        if let Some(head) = p.strip_suffix('i') {
+    if matches!(suf, "ly" | "ful")
+        && let Some(head) = p.strip_suffix('i') {
             return format!("{head}ɪ{tail}");
         }
-    }
     format!("{p}{tail}")
 }
 
@@ -387,7 +385,7 @@ fn deer_place_or_month(outs: &[Out], k: usize) -> Option<&'static str> {
 }
 
 pub(crate) fn starts_with_vowel(ph: &str) -> bool {
-    ph.chars().find(|&c| c != 'ˈ' && c != 'ˌ').map_or(false, |c| VOWEL_START.contains(c))
+    ph.chars().find(|&c| c != 'ˈ' && c != 'ˌ').is_some_and(|c| VOWEL_START.contains(c))
 }
 
 /// The word that a title or another abbreviation of one part is read as. In small letters in running text (`the inc`, `the gov`) it is more
@@ -661,11 +659,10 @@ impl English {
             }
             if let (Some(t), Some(h)) = (self.tails.get(&lw[i..]), head(&lw[..i])) {
                 // door-stops, not doors-tops: the s belongs to the second word when that is one
-                if lw[..i].ends_with('s') && !PLURAL_HEAD.contains(&&lw[..i]) {
-                    if let (Some(t), Some(h)) = (lex.get(&lw[i - 1..]), head(&lw[..i - 1])) {
+                if lw[..i].ends_with('s') && !PLURAL_HEAD.contains(&&lw[..i])
+                    && let (Some(t), Some(h)) = (lex.get(&lw[i - 1..]), head(&lw[..i - 1])) {
                         return Some(h + &t.replace('ˌ', "").replace('ˈ', "ˌ"));
                     }
-                }
                 return Some(h + t);
             }
         }
@@ -729,11 +726,10 @@ impl English {
                         cands.push(stem[..stem.len() - 1].to_string()); // stopped -> stop
                     }
                 }
-                if matches!(*suf, "ly" | "ness" | "less" | "ful" | "es" | "ed") {
-                    if let Some(s2) = stem.strip_suffix('i') {
+                if matches!(*suf, "ly" | "ness" | "less" | "ful" | "es" | "ed")
+                    && let Some(s2) = stem.strip_suffix('i') {
                         cands.push(format!("{s2}y")); // happily -> happy, readabilities -> readability
                     }
-                }
                 let tail = |p: &str| -> &str {
                     match *suf {
                         "s" | "es" => s_ending(p),
@@ -772,11 +768,10 @@ impl English {
                 let rest = rest.trim_start_matches('-');
                 // nouns made with these are first-stressed (hyperlink, postcode, postmistress)
                 let noun = matches!(*pre, "trans" | "hyper" | "semi" | "post") && (self.tails.contains_key(rest) || rest.starts_with("mistress"));
-                if rest.len() >= 4 && !noun {
-                    if let Some(p) = lex.get(rest) {
+                if rest.len() >= 4 && !noun
+                    && let Some(p) = lex.get(rest) {
                         return Some(join_prefix(pre, pp, p));
                     }
-                }
             }
         }
         self.compound(lw, name)
@@ -822,11 +817,10 @@ impl English {
         if lw.len() < 6 || !lw.bytes().all(|b| b.is_ascii_lowercase()) {
             return None;
         }
-        if let Some((p, s)) = self.lookup(&format!("{lw}s")).and_then(|p| ["ᵻz", "z", "s"].iter().find_map(|s| p.strip_suffix(s).map(|h| (h, *s)))) {
-            if !lw.ends_with('s') && s_ending(p) == s {
+        if let Some((p, s)) = self.lookup(&format!("{lw}s")).and_then(|p| ["ᵻz", "z", "s"].iter().find_map(|s| p.strip_suffix(s).map(|h| (h, *s))))
+            && !lw.ends_with('s') && s_ending(p) == s {
                 return Some(p.to_string());
             }
-        }
         let known = |w: &str| self.lookup(w).map(str::to_string).filter(|p| p.contains('ˈ'));
         let word = |w: &str| known(w).or_else(|| (w.len() >= 6).then(|| self.decompose(w, false)).flatten().filter(|p| p.contains('ˈ')));
         crate::en_derive::prefixed(lw, name, &word).or_else(|| crate::en_derive::ending(lw, name, &|w| self.lookup(w))).or_else(|| {
@@ -911,11 +905,10 @@ impl English {
             // a final -ée is sounded eɪ (née, brûlée, fiancée) where the base spelling reads its ee as iː
             if lw.ends_with("ée") {
                 let p = self.word(&base, _prev);
-                if !p.contains(' ') {
-                    if let Some(head) = p.strip_suffix("iː").or_else(|| p.strip_suffix('i')) {
+                if !p.contains(' ')
+                    && let Some(head) = p.strip_suffix("iː").or_else(|| p.strip_suffix('i')) {
                         return format!("{}ˈeɪ", head.trim_end_matches(['ˈ', 'ˌ']).replace('ˈ', "ˌ"));
                     }
-                }
                 return p;
             }
             // a final é marks the loanword reading of a heteronym (résumé, exposé, maté, saké)
@@ -973,7 +966,7 @@ impl English {
         if let Some(parts) = camel_parts(w) {
             let known = |p: &&str| p.chars().count() >= 2 && (p.chars().all(|c| c.is_ascii_uppercase()) || self.lookup(&p.to_lowercase()).is_some());
             // (DeShawn, LaShawn: the particle is part of the name)
-            if parts.iter().all(|p| known(p)) && !matches!(parts[0], "De" | "La" | "Le" | "Da" | "Du" | "Di" | "Mc") {
+            if parts.iter().all(known) && !matches!(parts[0], "De" | "La" | "Le" | "Da" | "Du" | "Di" | "Mc") {
                 return parts.iter().map(|p| self.word(p, &[])).collect::<Vec<_>>().join(" ");
             }
         }
@@ -1064,11 +1057,10 @@ impl English {
                             // live-streamed, live-action; a live-in nanny
                             if i == 0 && *p == "live" {
                                 pieces[0] = if parts.get(1) == Some(&"in") { "lˈɪv" } else { "lˈaɪv" }.into();
-                            } else if m.covers(p) {
-                                if let Some(ph) = m.pick(u, at[k] + 2 * i, cx, &mut seen) {
+                            } else if m.covers(p)
+                                && let Some(ph) = m.pick(u, at[k] + 2 * i, cx, &mut seen) {
                                     pieces[i] = ph.to_string();
                                 }
-                            }
                         }
                         outs[k].ph = pieces.join(" ");
                     }
@@ -1083,11 +1075,10 @@ impl English {
         // an auxiliary at the end of a phrase is stressed ("if you could.")
         for k in 0..n {
             let at_end = outs[k].pause_after || k + 1 == n;
-            if at_end && AUX_RESTRESS.contains(&outs[k].src.as_str()) {
-                if let Some(p) = self.lookup(&outs[k].src) {
+            if at_end && AUX_RESTRESS.contains(&outs[k].src.as_str())
+                && let Some(p) = self.lookup(&outs[k].src) {
                     outs[k].ph = p.to_string();
                 }
-            }
         }
         // a capital A inside a sentence is the letter (vitamin A, Plan A), not the article
         // (so is A before a stop: `A: yes`, and A alone)
@@ -1129,28 +1120,6 @@ impl English {
     }
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    #[test]
-    fn spelling() {
-        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None, context: None };
-        assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
-        assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
-    }
-    /// Inner capitals cut a compound name into its parts; a run of capitals is one part.
-    #[test]
-    fn inner_capitals() {
-        assert_eq!(camel_parts("SunFlower"), Some(vec!["Sun", "Flower"]));
-        assert_eq!(camel_parts("RoadMapAI"), Some(vec!["Road", "Map", "AI"]));
-        assert_eq!(camel_parts("HTMLPage"), Some(vec!["HTML", "Page"]));
-        assert_eq!(camel_parts("eMail"), Some(vec!["e", "Mail"]));
-        assert_eq!(camel_parts("Flower"), None);
-        assert_eq!(camel_parts("HTML"), None);
-        assert_eq!(camel_parts("Sun-Flower"), None);
-    }
-}
-
 /// The parts of a word written with inner capitals, cut before each capital that follows a lower-case letter
 /// and before the last capital of a run that a lower-case letter follows (Chat|GPT, Open|AI, GPT|Chat). `None`
 /// for a word of other than ASCII letters or without such a cut.
@@ -1186,5 +1155,27 @@ pub fn letter_name(l: &str) -> &'static str {
         "s" => "ˈɛs",
         "u" => "jˈuː",
         _ => "",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn spelling() {
+        let e = English { lex: None, model: None, cache: Default::default(), func: table(FUNC_TSV), merge: table(MERGE_TSV), tails: table(TAILS_TSV), hg: None, context: None };
+        assert_eq!(e.spell("FBI"), "ˌɛfbˌiːˈaɪ");
+        assert_eq!(e.spell("UK"), "jˌuːkˈeɪ");
+    }
+    /// Inner capitals cut a compound name into its parts; a run of capitals is one part.
+    #[test]
+    fn inner_capitals() {
+        assert_eq!(camel_parts("SunFlower"), Some(vec!["Sun", "Flower"]));
+        assert_eq!(camel_parts("RoadMapAI"), Some(vec!["Road", "Map", "AI"]));
+        assert_eq!(camel_parts("HTMLPage"), Some(vec!["HTML", "Page"]));
+        assert_eq!(camel_parts("eMail"), Some(vec!["e", "Mail"]));
+        assert_eq!(camel_parts("Flower"), None);
+        assert_eq!(camel_parts("HTML"), None);
+        assert_eq!(camel_parts("Sun-Flower"), None);
     }
 }

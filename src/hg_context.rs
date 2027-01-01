@@ -61,7 +61,7 @@ impl Context {
             return Err(bad("not a homograph v4 model"));
         }
         let cfg: Cfg = serde_json::from_value(hv["config"].clone()).map_err(|e| bad(&e.to_string()))?;
-        if cfg.heads == 0 || cfg.d == 0 || cfg.d % cfg.heads != 0 || cfg.max_len == 0 || cfg.n_buckets == 0 {
+        if cfg.heads == 0 || cfg.d == 0 || !cfg.d.is_multiple_of(cfg.heads) || cfg.max_len == 0 || cfg.n_buckets == 0 {
             return Err(bad("bad config"));
         }
         let readings: Vec<String> = serde_json::from_value(hv["readings"].clone()).map_err(|e| bad(&e.to_string()))?;

@@ -82,7 +82,7 @@ const GLOTTAL: &[&str] = &["gak", "nggak", "enggak", "tidak", "tak", "kayak", "b
 /// Text pass for Indonesian and (`ms`) Malay: money with its unit after the amount, dates, times, ranges, fractions, phone
 /// numbers, degrees, titles, Roman numerals and `buku2`.
 pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) {
         return None;
     }
@@ -258,8 +258,8 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
                         || (k == 0 && ["hamengkubuwono", "hamengkubuwana", "pakubuwono", "pakubuwana", "mangkunegara", "mangkunegoro"].contains(&w.as_str()))
                 })
             };
-            if (context || regnal) && !at(j).is_alphanumeric() {
-                if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
+            if (context || regnal) && !at(j).is_alphanumeric()
+                && let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
                     // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua
                     if regnal || !ms && matches!(before.as_str(), "dunia" | "abad") {
                         out.push_str(&if n == 1 { "pertama".to_string() } else { format!("ke{}", cardinal(n as u128).join(" ")) });
@@ -269,7 +269,6 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
                     i = j;
                     continue;
                 }
-            }
         }
         out.push(c[i]);
         i += 1;
@@ -410,13 +409,12 @@ pub fn word(w: &str) -> String {
 
 /// `word` with stems of its own that go before `E_TABLE` (Malay).
 pub(crate) fn word_with(w: &str, own: Stems) -> String {
-    if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == w) {
-        if r != &w {
+    if let Some((_, r)) = NAMES.iter().find(|(k, _)| *k == w)
+        && r != &w {
             return word_with(r, own);
         }
-    }
     // hyphenated compounds and reduplications: each part on its own
-    if w.contains('-') && w.chars().any(|c| crate::chars::letter(c)) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         let parts: Vec<String> = w.split('-').map(|p| word_with(p, own)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
@@ -424,11 +422,10 @@ pub(crate) fn word_with(w: &str, own: Stems) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    if let Some(&(_, full)) = ABBREV.iter().find(|&&(a, _)| a.as_bytes() == lw.as_slice()) {
-        if full.as_bytes() != lw.as_slice() {
+    if let Some(&(_, full)) = ABBREV.iter().find(|&&(a, _)| a.as_bytes() == lw.as_slice())
+        && full.as_bytes() != lw.as_slice() {
             return full.split(' ').map(|p| word_with(p, own)).collect::<Vec<_>>().join(" ");
         }
-    }
     // a final y after a consonant is the vowel i: names and loans (Henry, Mary, Tommy, Lily); native words never end so
     // the e/ə pattern is read off the spelling as written (Kelly, Henry keep the e of their first syllable)
     let spelled = lw.clone();
@@ -972,7 +969,7 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
     // stress
     let vowels: Vec<usize> = ph.iter().enumerate().filter(|(_, p)| p.vowel).map(|(k, _)| k).collect();
     let nsyl = vowels.len();
-    let mut primary = if nsyl >= 2 { nsyl - 2 } else { 0 };
+    let mut primary = nsyl.saturating_sub(2);
     if nsyl >= 2 && ph[vowels[primary]].schwa && !ph[vowels[nsyl - 1]].schwa {
         primary = nsyl - 1;
     }
@@ -1039,7 +1036,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     } else {
         out.push(ONES[(r / 10) as usize].into());
         out.push("puluh".into());
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(ONES[(r % 10) as usize].into());
         }
     }

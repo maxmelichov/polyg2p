@@ -386,11 +386,10 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
     let name = p.name();
     let small = p.next();
     let street_of = p.of_name(lang);
-    if (name || street_of) && !p.after_number()
+    if ((name || street_of) && !p.after_number()
         || name && matches!((lang, key), (Lang::Fr | Lang::Es, "pl" | "pza" | "rte" | "imp" | "chem"))
-        || street_of && lang == Lang::Fr
-    {
-        if let Some((_, w)) = before_name(lang).split(' ').filter_map(|x| x.split_once('=')).find(|x| x.0 == key) {
+        || street_of && lang == Lang::Fr)
+        && let Some((_, w)) = before_name(lang).split(' ').filter_map(|x| x.split_once('=')).find(|x| x.0 == key) {
             // it "col", ro "gen": also words, so only as a title before the name: il col. pt "pe" is a foot elsewhere
             let word = matches!((lang, key), (Lang::It, "col" | "sta") | (Lang::Ro, "gen" | "col") | (Lang::Pt, "pe" | "tv")) && !p.raw().is_uppercase() && !matches!(p.prev().as_str(), "il" | "al" | "del" | "dal");
             // au pl. is the plural, le gal the unit: place is feminine, a general has an article before him
@@ -401,7 +400,6 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
                 return some(w);
             }
         }
-    }
     let prev = p.prev();
     let (prev, upper) = (prev.as_str(), p.raw().is_uppercase());
     match (lang, key) {

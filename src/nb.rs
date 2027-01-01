@@ -77,11 +77,10 @@ pub fn word(w: &str) -> String {
         return p.to_string();
     }
     let plain: String = c.chars().map(fold).collect();
-    if plain.chars().count() == 1 && r.lex.as_ref().is_none_or(|l| !l.contains(&plain)) {
-        if let Some(p) = crate::spell::spell(&plain, crate::Lang::Nb) {
+    if plain.chars().count() == 1 && r.lex.as_ref().is_none_or(|l| !l.contains(&plain))
+        && let Some(p) = crate::spell::spell(&plain, crate::Lang::Nb) {
             return p;
         }
-    }
     // -é keeps the stress of the final vowel (allé, idé, kafé)
     let p = r.read(&plain).unwrap_or_else(|| letters(&plain.chars().collect::<Vec<_>>()));
     if c.ends_with('é') && !p.ends_with("ˈeː") && p.ends_with(['ə', 'e', 'ː']) {
@@ -255,7 +254,7 @@ const TENS: [&str; 10] = ["", "", "tjue", "tretti", "førti", "femti", "seksti",
 fn below_100(n: usize) -> String {
     if n < 20 {
         ONES[n].to_string()
-    } else if n % 10 == 0 {
+    } else if n.is_multiple_of(10) {
         TENS[n / 10].to_string()
     } else {
         format!("{}{}", TENS[n / 10], ONES[n % 10])
@@ -318,7 +317,7 @@ pub fn ordinal(n: u32) -> Option<String> {
     ];
     Some(match n {
         1..=19 => O[n as usize].to_string(),
-        20..=99 if n % 10 == 0 => format!("{}nde", if n == 20 { "tjue".to_string() } else { format!("{}e", TENS[n as usize / 10]) }),
+        20..=99 if n.is_multiple_of(10) => format!("{}nde", if n == 20 { "tjue".to_string() } else { format!("{}e", TENS[n as usize / 10]) }),
         20..=99 => format!("{}{}", TENS[n as usize / 10], O[n as usize % 10]),
         100 => "hundrede".into(),
         _ => return None,

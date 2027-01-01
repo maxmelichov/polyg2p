@@ -231,7 +231,7 @@ fn shared_stem(c: &[char]) -> bool {
         return false;
     }
     // -o is an ending (ceļo, plāno); kino, kazino, metro are in the list as whole words and have no long or palatal letter
-    if w.ends_with('o') && w.chars().all(|x| x.is_ascii()) {
+    if w.ends_with('o') && w.is_ascii() {
         stems.push(folded(&w));
     }
     stems.extend(SUFFIXES.iter().filter_map(|x| stem.strip_suffix(x)).filter(|s| len(s) >= 4).map(folded));
@@ -400,26 +400,24 @@ pub fn word(w: &str) -> String {
             _ => {}
         }
         // doubled consonant: long
-        if let Some(last) = segs.last() {
-            if last.k != K::V && c.get(i + 1) == Some(&ch) && !matches!(ch, 'd' | 'j') {
+        if let Some(last) = segs.last()
+            && last.k != K::V && c.get(i + 1) == Some(&ch) && !matches!(ch, 'd' | 'j') {
                 let k = last.k;
                 let ph = format!("{}ː", last.ph);
                 segs.pop();
                 segs.push(Seg { ph, k });
                 i += 1;
             }
-        }
         i += 1;
     }
     // -šs / -žs at the end of a word: one sibilant (ašs, ciešs)
-    if let [.., b, s] = &mut segs[..] {
-        if s.ph == "s" && matches!(b.ph.as_str(), "ʃ" | "ʒ" | "ts" | "tʃ") {
+    if let [.., b, s] = &mut segs[..]
+        && s.ph == "s" && matches!(b.ph.as_str(), "ʃ" | "ʒ" | "ts" | "tʃ") {
             if b.ph == "ʒ" {
                 b.ph = "ʃ".into();
             }
             segs.pop();
         }
-    }
     // j between a consonant and a consonant or the end is the consonant's palatalization: rupjš rupʲʃ, skumjš skumʲʃ; the palatalized stop then takes the voicing of
     // what follows like any other (klēpjdators klɛːbʲdators)
     let mut j = 1;
@@ -480,7 +478,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
     if r >= 20 {
         out.push(format!("{}desmit", STEM[r / 10]));
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(ONES[r % 10].to_string());
         }
     } else if r > 0 || h == 0 {

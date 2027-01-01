@@ -192,7 +192,7 @@ pub fn word(w: &str) -> String {
                 continue;
             }
             if ch == 'n' && c.get(i + 1) == Some(&'k') {
-                out.push_str("ŋ");
+                out.push('ŋ');
                 i += 1;
                 continue;
             }
@@ -229,7 +229,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     }
     if r >= 20 {
         out.push(format!("{}kümmend", STEM[r / 10]));
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(ONES[r % 10].to_string());
         }
     } else if r > 0 || h == 0 {
@@ -403,11 +403,11 @@ fn ord_word(low: u32, case: OrdCase) -> Option<String> {
         1..=9 => U[low as usize - 1].into(),
         10 => "kümnes".into(),
         11..=19 => format!("{}teistkümnes", ORD_GEN[(low - 10) as usize - 1]),
-        20..=90 if low % 10 == 0 => format!("{}kümnes", ORD_GEN[(low / 10) as usize - 1]),
+        20..=90 if low.is_multiple_of(10) => format!("{}kümnes", ORD_GEN[(low / 10) as usize - 1]),
         100 => "sajas".into(),
-        200..=900 if low % 100 == 0 => format!("{}sajas", ORD_GEN[(low / 100) as usize - 1]),
+        200..=900 if low.is_multiple_of(100) => format!("{}sajas", ORD_GEN[(low / 100) as usize - 1]),
         1000 => "tuhandes".into(),
-        2000..=9000 if low % 1000 == 0 => format!("{}tuhandes", ORD_GEN[(low / 1000) as usize - 1]),
+        2000..=9000 if low.is_multiple_of(1000) => format!("{}tuhandes", ORD_GEN[(low / 1000) as usize - 1]),
         _ => return None,
     };
     // genitive stem: esimese, teise; else -s -> -nda (viies viienda, kolmas kolmanda)
@@ -438,11 +438,11 @@ fn ordinal(n: u32, case: OrdCase) -> Option<String> {
         return None;
     }
     // the last word is the ordinal: the teens and round tens are one word
-    let low = if n % 100 != 0 && ((11..=19).contains(&(n % 100)) || n % 10 == 0) {
+    let low = if !n.is_multiple_of(100) && ((11..=19).contains(&(n % 100)) || n.is_multiple_of(10)) {
         n % 100
-    } else if n % 10 != 0 {
+    } else if !n.is_multiple_of(10) {
         n % 10
-    } else if n % 1000 != 0 {
+    } else if !n.is_multiple_of(1000) {
         n % 1000
     } else {
         n
@@ -460,7 +460,7 @@ pub fn ordinals(text: &str) -> Option<String> {
     if !crate::chars::has_digit(text) {
         return None;
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0usize, false);

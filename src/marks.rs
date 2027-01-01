@@ -489,17 +489,15 @@ impl Pass<'_> {
 
     /// `2-3 Tage`, `9:00-17:00`, `3:1`, `3-1`.
     fn between(&self, i: usize) -> Option<(String, usize)> {
-        if let Some((e, sep)) = self.clock(i) {
-            if let Some(s2) = self.dash(e) {
-                if let Some((e2, sep2)) = self.clock(s2) {
+        if let Some((e, sep)) = self.clock(i)
+            && let Some(s2) = self.dash(e)
+                && let Some((e2, sep2)) = self.clock(s2) {
                     let r = crate::units::lang(self.lang).map_or("", |u| u.range);
                     if sep == sep2 && !r.is_empty() && !r.starts_with('-') && self.lang != Lang::En && !(sep == '.' && self.c.text(i, e).len() < 4 && self.before(i).is_empty()) {
                         let od = if self.lang == Lang::Pl && self.before(i) != "od" { "od " } else { "" };
                         return Some((format!("{od}{} {r} {}", self.c.text(i, e), self.c.text(s2, e2)), e2));
                     }
                 }
-            }
-        }
         let e = self.c.run(i);
         if e - i > 3 || e - i > 1 && self.c.at(i) == '0' {
             return None;
@@ -606,7 +604,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !vulgar && !signs && !days {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { c: Cursor(&c), lang: if lang == Lang::ZhTw { lang } else { lang.base() } };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);

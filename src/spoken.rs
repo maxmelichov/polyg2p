@@ -327,7 +327,7 @@ fn words(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(digit) || !out.contains(SILENT) || lang.rule_file().is_some() || matches!(lang.base(), Lang::Zh | Lang::Yue) {
         return Some(out);
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let beside = |x: char| (0..c.len()).any(|i| c[i] == x && (i > 0 && digit(c[i - 1]) || c.get(i + 1).is_some_and(|&y| digit(y))));
     let silent: Vec<char> = SILENT.iter().copied().filter(|&x| out.contains(x) && beside(x)).collect();
     if silent.is_empty() {

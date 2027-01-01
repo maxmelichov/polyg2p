@@ -656,11 +656,10 @@ fn assimilate(segs: &mut [Seg]) {
     }
     // ř after a voiceless obstruent (tři, přes)
     for i in 1..n {
-        if segs[i].ph == "r̝" {
-            if let Kind::Obs(false, _) = segs[i - 1].kind {
+        if segs[i].ph == "r̝"
+            && let Kind::Obs(false, _) = segs[i - 1].kind {
                 set_voicing(&mut segs[i], false);
             }
-        }
     }
 }
 
@@ -733,26 +732,22 @@ fn seg_kind(ph: &str) -> Kind {
 fn phones(s: &str) -> Vec<String> {
     let mut v: Vec<String> = Vec::new();
     for ch in s.chars() {
-        if crate::text::is_mark(ch) || ch == 'ː' {
-            if let Some(l) = v.last_mut() {
+        if (crate::text::is_mark(ch) || ch == 'ː')
+            && let Some(l) = v.last_mut() {
                 l.push(ch);
                 continue;
             }
-        }
-        if matches!(ch, 's' | 'ʃ' | 'z' | 'ʒ') {
-            if let Some(l) = v.last() {
-                if (l == "t" && matches!(ch, 's' | 'ʃ')) || (l == "d" && matches!(ch, 'z' | 'ʒ')) {
+        if matches!(ch, 's' | 'ʃ' | 'z' | 'ʒ')
+            && let Some(l) = v.last()
+                && ((l == "t" && matches!(ch, 's' | 'ʃ')) || (l == "d" && matches!(ch, 'z' | 'ʒ'))) {
                     v.last_mut().unwrap().push(ch);
                     continue;
                 }
-            }
-        }
-        if matches!(ch, 'ʊ' | 'ɪ') {
-            if let Some(l) = v.last_mut() {
+        if matches!(ch, 'ʊ' | 'ɪ')
+            && let Some(l) = v.last_mut() {
                 l.push(ch);
                 continue;
             }
-        }
         v.push(ch.to_string());
     }
     v
@@ -857,11 +852,10 @@ pub fn join(outs: &mut [Out]) {
         if prev.pause_after || prev.ph.is_empty() || cur.ph.is_empty() {
             continue;
         }
-        if let Some(f) = first_phone(&cur.ph) {
-            if let Some((true, false)) = obstruent_voicing(f) {
+        if let Some(f) = first_phone(&cur.ph)
+            && let Some((true, false)) = obstruent_voicing(f) {
                 prev.ph = voice_final(&prev.ph);
             }
-        }
     }
 }
 
@@ -897,7 +891,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
         out.push(ONES[r as usize].into());
     } else {
         out.push(TENS[(r / 10) as usize].into());
-        if r % 10 != 0 {
+        if !r.is_multiple_of(10) {
             out.push(ONES[(r % 10) as usize].into());
         }
     }
@@ -926,7 +920,7 @@ pub fn ordinal(n: u128, genitive: bool) -> Option<Vec<String>> {
                 if !genitive {
                     return w.to_string();
                 }
-                let stem = w.trim_end_matches(|c| c == 'ý' || c == 'í');
+                let stem = w.trim_end_matches(['ý', 'í']);
                 match w {
                     "první" => "prvního".to_string(),
                     "třetí" => "třetího".to_string(),
@@ -965,13 +959,11 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push(one.into());
         } else {
             let mut qw = cardinal(q);
-            if fem {
-                if let Some(l) = qw.last_mut() {
-                    if l == "dva" {
+            if fem
+                && let Some(l) = qw.last_mut()
+                    && l == "dva" {
                         *l = "dvě".into();
                     }
-                }
-            }
             out.extend(qw);
             out.push(if (2..=4).contains(&(q % 10)) && !(12..=14).contains(&(q % 100)) { few } else { many }.into());
         }

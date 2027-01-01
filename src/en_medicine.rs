@@ -190,7 +190,7 @@ pub(crate) fn generic(w: &str) -> Option<String> {
 
 /// ɚ and ɜː hold their r unless a vowel follows; t between vowels, the second one weak, is the flap.
 fn tidy(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut o = String::with_capacity(p.len());
     for (i, &x) in c.iter().enumerate() {
         let next = c.get(i + 1).copied();

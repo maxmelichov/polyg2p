@@ -190,7 +190,7 @@ impl Reader {
         let h: Header = serde_json::from_value(hv).map_err(|e| bad(&e.to_string()))?;
         let cfg = h.config;
         let (d, n) = (cfg.d, h.pieces.len());
-        if d == 0 || cfg.heads == 0 || d % cfg.heads != 0 || (d / cfg.heads) % 2 != 0 || cfg.global_every == 0 || h.scores.len() != n || h.before.iter().chain(&h.after).any(|&i| i >= n) || cfg.max_len < h.before.len() + h.after.len() + 8 {
+        if d == 0 || cfg.heads == 0 || d % cfg.heads != 0 || !(d / cfg.heads).is_multiple_of(2) || cfg.global_every == 0 || h.scores.len() != n || h.before.iter().chain(&h.after).any(|&i| i >= n) || cfg.max_len < h.before.len() + h.after.len() + 8 {
             return Err(bad("inconsistent header"));
         }
         let norm = |bag: &mut Bag, name: &str| -> io::Result<Norm> {

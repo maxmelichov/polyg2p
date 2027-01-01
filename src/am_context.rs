@@ -37,7 +37,7 @@ const CAME: [&str; 17] = ["መጣ", "ወጣ", "ሰማ", "በላ", "ገባ", "ጠ
 /// The simple perfect, "he came, she went": hardly any noun ends in -ə (ነገ "tomorrow"), and with these prefixes it is no main verb.
 fn perfect(w: &str) -> bool {
     let l: Vec<char> = w.chars().rev().collect();
-    let first = |i: usize| l.get(i).is_some_and(|&c| c as u32 % 8 == 0 && !matches!(c, 'ሀ' | 'አ'));
+    let first = |i: usize| l.get(i).is_some_and(|&c| (c as u32).is_multiple_of(8) && !matches!(c, 'ሀ' | 'አ'));
     CAME.contains(&w)
         || l.len() > 1
             && (first(0) || l.len() > 2 && l[0] == 'ች' && first(1) && l[1] != 'ወ')

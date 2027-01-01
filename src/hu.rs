@@ -209,11 +209,10 @@ pub fn word(w: &str) -> String {
     }
     let c: Vec<char> = crate::chars::vec(&lw);
     // a lone letter is read by its name (s = és is a letter name too: ɛʃ)
-    if c.len() == 1 {
-        if let Some(name) = letter_name(c[0]) {
+    if c.len() == 1
+        && let Some(name) = letter_name(c[0]) {
             return stress_first(name);
         }
-    }
     let mut segs = letters_to_segs(&c);
     if segs.iter().all(|s| s.kind != Kind::Vowel) {
         // consonant-only token (abbreviation): spell it, primary stress on the last letter
@@ -427,42 +426,36 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
 /// `egy` as a word or stem is `ɛɟː` (egy, egyik, egyet, együtt, huszonegy)
 /// except in the derivatives listed in EGY_SHORT.
 fn egy_long(lw: &str, segs: &mut [Seg]) {
-    if let Some(stem) = lw.strip_suffix("egy") {
-        if stem.is_empty() || EGY_PREFIX.iter().any(|p| stem.ends_with(p)) {
-            if let Some(last) = segs.last_mut() {
-                if last.ph == "ɟ" {
+    if let Some(stem) = lw.strip_suffix("egy")
+        && (stem.is_empty() || EGY_PREFIX.iter().any(|p| stem.ends_with(p)))
+            && let Some(last) = segs.last_mut()
+                && last.ph == "ɟ" {
                     last.long = true;
                 }
-            }
-        }
-    }
     if let Some(p) = lw.find("egy") {
         let prefix = &lw[..p];
         let base = &lw[p..];
         let short = EGY_SHORT.iter().any(|s| if let Some(w) = s.strip_suffix('#') { base == w } else { base.starts_with(s) });
-        if (prefix.is_empty() || EGY_PREFIX.contains(&prefix)) && base.chars().nth(3).map_or(false, is_vowel_letter) && !short {
+        if (prefix.is_empty() || EGY_PREFIX.contains(&prefix)) && base.chars().nth(3).is_some_and(is_vowel_letter) && !short {
             // the ɟ is the segment after the (k+1)-th vowel, k = vowels in the prefix
             let k = prefix.chars().filter(|&c| is_vowel_letter(c)).count();
             let idx = segs.iter().enumerate().filter(|(_, s)| s.kind == Kind::Vowel).nth(k).map(|(i, _)| i + 1);
-            if let Some(s) = idx.and_then(|i| segs.get_mut(i)) {
-                if s.ph == "ɟ" {
+            if let Some(s) = idx.and_then(|i| segs.get_mut(i))
+                && s.ph == "ɟ" {
                     s.long = true;
                 }
-            }
         }
     }
     // millió and its forms have a short l (milliárd keeps the long one)
-    if lw.starts_with("millió") {
-        if let Some(s) = segs.iter_mut().find(|s| s.ph == "l") {
+    if lw.starts_with("millió")
+        && let Some(s) = segs.iter_mut().find(|s| s.ph == "l") {
             s.long = false;
         }
-    }
     // kisebb and its derivatives: long ʃ
-    if lw.contains("kisebb") {
-        if let Some(s) = segs.iter_mut().find(|s| s.ph == "ʃ") {
+    if lw.contains("kisebb")
+        && let Some(s) = segs.iter_mut().find(|s| s.ph == "ʃ") {
             s.long = true;
         }
-    }
 }
 
 fn is_sib_fric(ph: &str) -> bool {
@@ -658,7 +651,7 @@ pub fn join(outs: &mut [Out]) {
         }
         // only after a number word or a consonant-only acronym (BKV)
         let number = NUMBER_ENDS.iter().any(|n| prev.src.ends_with(n));
-        let acronym = !prev.src.chars().any(is_vowel_letter) && prev.src.chars().all(|c| crate::chars::letter(c));
+        let acronym = !prev.src.chars().any(is_vowel_letter) && prev.src.chars().all(crate::chars::letter);
         if !number && !acronym {
             continue;
         }
@@ -698,7 +691,7 @@ fn below_1000(n: u128, last: bool) -> String {
         s.push_str("száz");
     }
     if r >= 10 {
-        if r % 10 == 0 {
+        if r.is_multiple_of(10) {
             s.push_str(TENS[r / 10]);
         } else {
             s.push_str(TEENS[r / 10 - 1]);
@@ -743,11 +736,10 @@ pub fn before_noun(words: &mut [String], next: &str) {
     if ALONE.contains(&lower.as_str()) || SUFFIXES.contains(&lower.as_str()) || !next.chars().all(|c| crate::chars::letter(c) || c == '-') || next.chars().count() < 2 {
         return;
     }
-    if let Some(last) = words.last_mut() {
-        if let Some(stem) = last.strip_suffix("kettő") {
+    if let Some(last) = words.last_mut()
+        && let Some(stem) = last.strip_suffix("kettő") {
             *last = format!("{stem}két");
         }
-    }
 }
 
 pub fn cardinal(n: u128) -> Vec<String> {
@@ -793,7 +785,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
 pub(crate) fn times(n: u128) -> String {
     let w = cardinal(n).join(" ");
     let w = w.strip_suffix("kettő").map_or(w.clone(), |h| format!("{h}két"));
-    let end = if w.ends_with("öt") { "ször" } else if w.ends_with(|c| c == 'ó') || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c)) || w.ends_with("harminc") { "szor" } else { "szer" };
+    let end = if w.ends_with("öt") { "ször" } else if w.ends_with('ó') || w.chars().rev().find(|c| "aáoóuúeéiíöőüű".contains(*c)).is_some_and(|c| "aáoóuú".contains(c)) || w.ends_with("harminc") { "szor" } else { "szer" };
     format!("{w}{end}")
 }
 

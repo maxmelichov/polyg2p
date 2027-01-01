@@ -209,11 +209,10 @@ fn open_table() -> &'static HashMap<&'static str, f32> {
         let mut m = HashMap::new();
         for line in OPEN_TSV.lines() {
             let mut f = line.split('\t');
-            if let (Some(k), Some(p)) = (f.next(), f.next()) {
-                if let Ok(p) = p.parse() {
+            if let (Some(k), Some(p)) = (f.next(), f.next())
+                && let Ok(p) = p.parse() {
                     m.insert(k, p);
                 }
-            }
         }
         m
     })
@@ -366,15 +365,14 @@ pub(crate) fn is_open(lw: &str, c: &[char], pos: usize) -> bool {
     let none = one + before(1).len_utf8() + 1;
     let mut end = all.len();
     for k in (1..=tail.len()).rev() {
-        if k >= 2 || k == tail.len() {
-            if let Some(&p) = [0, one, none].iter().find_map(|&from| t.get(&all[from..end])) {
+        if (k >= 2 || k == tail.len())
+            && let Some(&p) = [0, one, none].iter().find_map(|&from| t.get(&all[from..end])) {
                 return p >= 0.5;
             }
-        }
         // (at first the # goes too)
         end -= tail[k - 1].len_utf8() + usize::from(k == tail.len());
     }
-    t.get(format!("{}*", c[pos]).as_str()).map_or(false, |&p| p >= 0.5)
+    t.get(format!("{}*", c[pos]).as_str()).is_some_and(|&p| p >= 0.5)
 }
 
 /// Length of the orthographic nucleus starting at a vowel letter `i`, and its glide letter.
@@ -518,12 +516,12 @@ pub(crate) fn drop_adjacent_secondary(ph: &str) -> String {
     if !ph.contains('ˌ') {
         return ph.to_string();
     }
-    let c: Vec<char> = crate::chars::vec(&ph);
+    let c: Vec<char> = crate::chars::vec(ph);
     let is_nuc = |x: char| "aeiouɛɔɐyæɪʊəɨ".contains(x);
     let mut out = String::new();
     for (i, &ch) in c.iter().enumerate() {
-        if ch == 'ˌ' {
-            if let Some(off) = c[i + 1..].iter().position(|&x| x == 'ˈ') {
+        if ch == 'ˌ'
+            && let Some(off) = c[i + 1..].iter().position(|&x| x == 'ˈ') {
                 let seg = &c[i + 1..i + 1 + off];
                 if !seg.contains(&'ˌ') {
                     let mut runs = 0;
@@ -540,7 +538,6 @@ pub(crate) fn drop_adjacent_secondary(ph: &str) -> String {
                     }
                 }
             }
-        }
         out.push(ch);
     }
     out
@@ -594,19 +591,17 @@ fn word_one(w: &str) -> String {
         return String::new();
     }
     // single consonants and vowel-less tokens (tv, mp3) are spelled out
-    if !lw.chars().any(is_v) {
-        if let Some(sp) = crate::spell::spell(&lw, crate::Lang::Pt) {
+    if !lw.chars().any(is_v)
+        && let Some(sp) = crate::spell::spell(&lw, crate::Lang::Pt) {
             return sp;
         }
-    }
     // adverbs in -mente keep the adjective's open/closed vowel (nova -> nɔvamente)
-    if let Some(stem) = lw.strip_suffix("mente") {
-        if stem.chars().filter(|&c| is_v(c)).count() >= 2 && stem != "sim" {
+    if let Some(stem) = lw.strip_suffix("mente")
+        && stem.chars().filter(|&c| is_v(c)).count() >= 2 && stem != "sim" {
             let stem = adverb_stem(stem);
             let (_, quality) = word_full(&stem, Stress::Primary, None);
             return word_full(&lw, Stress::Primary, Some(quality)).0;
         }
-    }
     // festinha, certinho, mulherzinha keep the open vowel of festa, certo, mulher
     if let Some(stem) = diminutive_base(&lw) {
         let (_, quality) = word_full(&stem, Stress::Primary, None);
@@ -679,7 +674,7 @@ fn antepenult_stem(stem: &str) -> Option<usize> {
     if !(ica || exact) || stem.chars().any(|c| acc_of(c) != 0) {
         return None;
     }
-    let ch: Vec<char> = crate::chars::vec(&stem);
+    let ch: Vec<char> = crate::chars::vec(stem);
     let last_v = ch.iter().rposition(|&c| is_v(c))?;
     if stem.ends_with("il") {
         return ch[..last_v].iter().rposition(|&c| is_v(c)); // fácil-mente
@@ -711,9 +706,9 @@ pub(crate) fn adverb_stem(stem: &str) -> String {
         stem = ch.into_iter().collect();
     } else if let Some(adj) = stem.strip_suffix("ia") {
         // séria-mente, própria-mente, diária-mente: the accent is dropped in writing
-        let ch: Vec<char> = crate::chars::vec(&adj);
-        if ch.len() >= 2 && !is_v(ch[ch.len() - 1]) && ch.iter().filter(|&&x| is_v(x)).count() >= 1 {
-            if let Some(k) = ch.iter().rposition(|&x| is_v(x)) {
+        let ch: Vec<char> = crate::chars::vec(adj);
+        if ch.len() >= 2 && !is_v(ch[ch.len() - 1]) && ch.iter().filter(|&&x| is_v(x)).count() >= 1
+            && let Some(k) = ch.iter().rposition(|&x| is_v(x)) {
                 let acc = match ch[k] {
                     'e' => 'é', 'a' => 'á', 'o' => 'ó', 'i' => 'í', 'u' => 'ú', x => x,
                 };
@@ -721,7 +716,6 @@ pub(crate) fn adverb_stem(stem: &str) -> String {
                 ch2[k] = acc;
                 stem = format!("{}ia", ch2.iter().collect::<String>());
             }
-        }
     }
     stem
 }
@@ -760,11 +754,10 @@ pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize
         let next_front = matches!(nx, 'e' | 'i' | 'é' | 'ê' | 'í');
         let next_v = is_v(nx);
         let mark_nasal_onset = |segs: &mut Vec<Seg>| {
-            if let Some(l) = segs.last_mut() {
-                if l.nucleus {
+            if let Some(l) = segs.last_mut()
+                && l.nucleus {
                     l.nasal_onset = true;
                 }
-            }
         };
         match ch {
             'b' => segs.push(cons("b")),
@@ -908,7 +901,7 @@ pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize
                 } else if next_v {
                     mark_nasal_onset(&mut segs);
                     segs.push(cons(if ch == 'm' { "m" } else { "n" }));
-                } else if segs.last().map_or(false, |s| s.nucleus) {
+                } else if segs.last().is_some_and(|s| s.nucleus) {
                     let l = segs.last_mut().unwrap();
                     l.nasal = if ch == 'm' && (nx == '#' || (nx == 's' && nx2 == '#')) {
                         'F'
@@ -955,14 +948,12 @@ pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize
     }
     for k in (pidx + 1)..segs.len() {
         let s = &segs[k];
-        if s.nucleus && s.acc == 0 && s.glide == '\0' && s.nasal == '\0' && matches!(s.v, 'i' | 'u' | 'e') {
-            if let Some(nxt) = segs.get(k + 1) {
-                if nxt.nucleus && matches!(nxt.v, 'a' | 'e' | 'o') && nxt.acc != 3 && !(s.v == 'e' && nxt.v == 'e') {
+        if s.nucleus && s.acc == 0 && s.glide == '\0' && s.nasal == '\0' && matches!(s.v, 'i' | 'u' | 'e')
+            && let Some(nxt) = segs.get(k + 1)
+                && nxt.nucleus && matches!(nxt.v, 'a' | 'e' | 'o') && nxt.acc != 3 && !(s.v == 'e' && nxt.v == 'e') {
                     let g = if s.v == 'u' { "w" } else { "j" };
                     segs[k] = cons(g);
                 }
-            }
-        }
     }
     (segs, Some(pidx))
 }
@@ -970,7 +961,7 @@ pub(crate) fn analyse(lw: &str, c: &[char], eu: bool) -> (Vec<Seg>, Option<usize
 /// Phonemize; also returns (letter index, is open) of the stressed vowel. `force`
 /// fixes the quality of the vowel at a letter index (the adjective inside -mente).
 fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String, (usize, bool)) {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let (mut segs, pidx) = analyse(lw, &c, false);
     let Some(pidx) = pidx else {
         return (segs.iter().map(|s| &*s.ph).collect(), (0, false));
@@ -1062,13 +1053,11 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
             }
         }
     }
-    if segs.len() > 1 {
-        if let Some(l) = segs.last_mut() {
-            if matches!(&*l.ph, "b" | "p" | "k" | "ɡ" | "f" | "v") {
+    if segs.len() > 1
+        && let Some(l) = segs.last_mut()
+            && matches!(&*l.ph, "b" | "p" | "k" | "ɡ" | "f" | "v") {
                 l.ph.to_mut().push('i');
             }
-        }
-    }
     // ---- stress marks ----
     let pidx = nk[primary];
     let mut out = String::with_capacity(lw.len() * 2);

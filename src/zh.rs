@@ -361,13 +361,12 @@ impl Chinese {
                 continue;
             }
             // 儿 after a word that does not list it is erhua: 花 儿, 味 儿
-            if self.mandarin && chars == ['儿'] {
-                if let Some(p) = out.last_mut() {
+            if self.mandarin && chars == ['儿']
+                && let Some(p) = out.last_mut() {
                     p.chars.push('儿');
                     p.syl.push(Syl { base: self.er, tone: 5 });
                     continue;
                 }
-            }
             out.push(Word { chars, surface: Vec::new(), syl, fixed });
         }
         out
@@ -376,7 +375,7 @@ impl Chinese {
     /// Splits written text (after the text pass) into words, Latin words and punctuation. `en` phonemizes a
     /// run of Latin letters.
     pub fn items(&self, text: &str, en: &dyn Fn(&str) -> String) -> Vec<Item> {
-        let cs: Vec<char> = crate::chars::vec(&text);
+        let cs: Vec<char> = crate::chars::vec(text);
         let mut out: Vec<Item> = Vec::new();
         let trad = cs.iter().any(|c| self.trad.get(c).is_some_and(|t| t.0 != *c)) && !cs.iter().any(|c| self.simp_only.contains(c));
         let mut i = 0;
@@ -571,11 +570,10 @@ impl Chinese {
             if c == '不' {
                 if self.base(s) == "bu" && s.tone == 4 {
                     // 对不起, 差不多, 行不行: between two parts of one word it is neutral
-                    if let Some((_, _, x, _)) = next {
-                        if full_tone(&self.default, x, next.map(|x| x.3)) == 4 {
+                    if let Some((_, _, x, _)) = next
+                        && full_tone(&self.default, x, next.map(|x| x.3)) == 4 {
                             ws[i].surface[k] = 2;
                         }
-                    }
                 }
                 continue;
             }
@@ -601,11 +599,10 @@ impl Chinese {
             }
             // inside a number only 一百, 一千, 一万, 一亿 change (not 十一万, 二百一十, 一九五二)
             let after_number = pc.is_some_and(is_number_char);
-            if after_number || is_number_char(nc) {
-                if pc == Some('十') || !(matches!(nc, '百' | '千') || matches!(nc, '万' | '亿') && !after_number) {
+            if (after_number || is_number_char(nc))
+                && (pc == Some('十') || !(matches!(nc, '百' | '千') || matches!(nc, '万' | '亿') && !after_number)) {
                     continue;
                 }
-            }
             let after = |m: usize| at.get(n + m).map(|&(j, m)| ws[j].chars[m]);
             // 一点五 (decimal), 一月, 一号, 一楼, 一审 (ordinals without 第), 一加一, 七比一; 一是 ..., 一来 ... that open a clause
             if nc == '点' && after(2).is_some_and(is_digit_char)

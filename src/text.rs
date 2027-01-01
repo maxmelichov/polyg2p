@@ -206,7 +206,7 @@ pub fn cap_tokens(text: &str) -> std::borrow::Cow<'_, str> {
     if longest <= MAX_DIGITS {
         return text.into();
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + text.len() / 8);
     // letters of the word so far; characters of the number so far
     let (mut run, mut num) = (0usize, 0usize);
@@ -299,7 +299,7 @@ pub fn tokenize_marks(text: &str, indic: bool, spaced: bool, index: bool) -> Vec
 
 /// `tokenize_marks`; `starts` gets the number of the first character of every token.
 pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mut starts: Option<&mut Vec<usize>>) -> Vec<Tok> {
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let mut out = Vec::with_capacity(chars.len() / 3 + 4);
     let mut i = 0;
     // `text[at.1..]` starts with character number `at.0`
@@ -374,7 +374,7 @@ pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mu
                     let y0 = j + 1;
                     let mut k = y0;
                     while k < chars.len() && chars[k].is_ascii_digit() { k += 1; }
-                    if (k - y0 == 4 || k - y0 == 2) && chars.get(k).map_or(true, |c| !c.is_alphanumeric() && *c != '/') {
+                    if (k - y0 == 4 || k - y0 == 2) && chars.get(k).is_none_or(|c| !c.is_alphanumeric() && *c != '/') {
                         ok = true;
                         i = k;
                     }
@@ -382,13 +382,13 @@ pub(crate) fn tokenize_at(text: &str, indic: bool, spaced: bool, index: bool, mu
                 let _ = ok;
             }
             // a decade: 1990s
-            if i - start == 4 && matches!(chars.get(i), Some('s') | Some('S')) && chars.get(i + 1).map_or(true, |c| !c.is_alphanumeric()) {
+            if i - start == 4 && matches!(chars.get(i), Some('s') | Some('S')) && chars.get(i + 1).is_none_or(|c| !c.is_alphanumeric()) {
                 i += 1;
             }
             // ordinal suffix glued to the digits: 5th, 21st, 2nd, 3rd
             if i + 1 < chars.len() && !matches!(chars[i - 1], 's' | 'S') {
                 let suf: String = chars[i..(i + 2).min(chars.len())].iter().collect::<String>().to_ascii_lowercase();
-                let after_ok = chars.get(i + 2).map_or(true, |c| !c.is_alphanumeric());
+                let after_ok = chars.get(i + 2).is_none_or(|c| !c.is_alphanumeric());
                 if matches!(suf.as_str(), "st" | "nd" | "rd" | "th") && after_ok {
                     i += 2;
                 }
@@ -516,7 +516,7 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
     }
     // (some languages keep their own digits up to their number reader: hi -५)
     let digit = |c: char| c.is_ascii_digit() || !c.is_ascii() && crate::norm::decimal(c).is_some();
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 8);
     for (i, &c) in chars.iter().enumerate() {
         if matches!(c, '-' | '\u{2212}') && chars.get(i + 1).is_some_and(|&d| digit(d)) {
@@ -640,7 +640,7 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
     if !sign && !(lang.base() == crate::Lang::En && (text.contains("o. ") || text.contains("St. "))) {
         return text.into();
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let at = |i: usize| chars.get(i).copied();
     let digit_at = |i: usize| at(i).is_some_and(|c| c.is_ascii_digit());
     let word_char = |c: char| crate::chars::letter_or_number(c);
@@ -663,8 +663,8 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
         };
         if let Some((n, d)) = uni {
             // nl a whole number written against the sign: 29¾ = negenentwintig en driekwart
-            if lang.base() == crate::Lang::Nl && prev.is_some_and(|p| p.is_ascii_digit()) {
-                if let Some(w) = fraction_words(lang, n, d) {
+            if lang.base() == crate::Lang::Nl && prev.is_some_and(|p| p.is_ascii_digit())
+                && let Some(w) = fraction_words(lang, n, d) {
                     out.push_str(" en ");
                     out.push_str(w);
                     out.push(' ');
@@ -672,7 +672,6 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
                     i += 1;
                     continue;
                 }
-            }
             if let Some(w) = fraction_words(lang, n, d).filter(|_| prev_free && !mixed) {
                 apart(&mut out, w, at(i + 1));
                 changed = true;
@@ -698,8 +697,8 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
             }
         }
         // § 5
-        if c == '§' && (digit_at(i + 1) || at(i + 1) == Some(' ') && digit_at(i + 2)) {
-            if let Some(w) = section_word(lang) {
+        if c == '§' && (digit_at(i + 1) || at(i + 1) == Some(' ') && digit_at(i + 2))
+            && let Some(w) = section_word(lang) {
                 out.push(' ');
                 out.push_str(w);
                 out.push(' ');
@@ -707,10 +706,9 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
                 i += 1;
                 continue;
             }
-        }
         // n° 5 / Nº 5
-        if matches!(c, 'n' | 'N') && matches!(at(i + 1), Some('°' | 'º')) && prev_free && (digit_at(i + 2) || at(i + 2) == Some(' ') && digit_at(i + 3)) {
-            if let Some(w) = numero_word(lang) {
+        if matches!(c, 'n' | 'N') && matches!(at(i + 1), Some('°' | 'º')) && prev_free && (digit_at(i + 2) || at(i + 2) == Some(' ') && digit_at(i + 3))
+            && let Some(w) = numero_word(lang) {
                 out.push(' ');
                 out.push_str(w);
                 out.push(' ');
@@ -718,7 +716,6 @@ pub fn spell_symbols(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str>
                 i += 2;
                 continue;
             }
-        }
         if lang.base() == crate::Lang::En && prev.is_none_or(|p| !word_char(p)) {
             // No. 5 -> number 5
             if matches!(c, 'N' | 'n') && at(i + 1) == Some('o') && at(i + 2) == Some('.') && at(i + 3) == Some(' ') && digit_at(i + 4) {

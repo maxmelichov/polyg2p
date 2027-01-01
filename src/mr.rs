@@ -252,11 +252,10 @@ pub fn word(lw: &str) -> String {
                     last.ph = format!("{}\u{0303}{glide}", last.ph);
                 } else if pl > 0 {
                     segs.push(Seg { ph: nasal_of(pl).into(), k: K::C, schwa: false, long: false, off: 0 });
-                } else if let Some(last) = segs.last_mut() {
-                    if last.k == K::V {
+                } else if let Some(last) = segs.last_mut()
+                    && last.k == K::V {
                         last.ph = format!("{}\u{0303}", last.ph);
                     }
-                }
             }
             U::Vis => segs.push(Seg { ph: "h".into(), k: K::C, schwa: false, long: false, off: 0 }),
             U::Vir | U::Other(_) => {}

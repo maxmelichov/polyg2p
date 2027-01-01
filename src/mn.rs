@@ -44,7 +44,7 @@ pub fn loan_shape(w: &str) -> bool {
     let has = |set: &str| w.chars().any(|c| set.contains(c));
     // no word of Mongolian begins with р or with two consonants (радио is said араажав; руу is a particle, Лхагва has one sound), and
     // е follows a consonant in loans only
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let cons = |k: usize| c.get(k).is_some_and(|c| c.is_alphabetic() && !is_vowel(*c) && !matches!(c, 'ь' | 'ъ' | 'й'));
     let start = c.len() > 3 && !w.contains('-') && (c[0] == 'р' || c[0] == 'в' && w != "ваар" || cons(0) && cons(1) && !w.starts_with("лх") && c.iter().any(|c| is_vowel(*c)));
     let e = (1..c.len()).any(|k| c[k] == 'е' && cons(k - 1));
@@ -106,11 +106,10 @@ pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
             if iotated {
                 if !prev_cons {
                     push(&mut u, "j", false, false, i);
-                } else if c != 'е' {
-                    if let Some(l) = u.last_mut() {
+                } else if c != 'е'
+                    && let Some(l) = u.last_mut() {
                         l.s.push('ʲ');
                     }
-                }
             }
             // и before another vowel is the palatalisation of the consonant; the vowel is long (шуугиан ɕʊːɡʲaːŋ)
             if c == 'и' && !loan && prev_cons && n.is_some_and(|x| matches!(x, 'а' | 'о' | 'у' | 'ү' | 'ө' | 'э')) {
@@ -203,11 +202,10 @@ pub fn word_with(lw: &str, loan_stress: Option<usize>) -> String {
             'ш' => "ɕ",
             'щ' => "ɕ",
             'ь' => {
-                if let Some(l) = u.last_mut() {
-                    if !l.nucleus && !l.s.ends_with('ʲ') {
+                if let Some(l) = u.last_mut()
+                    && !l.nucleus && !l.s.ends_with('ʲ') {
                         l.s.push('ʲ');
                     }
-                }
                 ""
             }
             _ => "",
@@ -317,7 +315,7 @@ fn below_1000(n: u128, out: &mut Vec<String>, lead_one: bool, attr: bool) {
             out.push(ONES_ATTR[h].into());
         }
         // зуу at the very end, зуун before anything that follows it
-        out.push(if n % 100 == 0 && !attr { "зуу" } else { "зуун" }.into());
+        out.push(if n.is_multiple_of(100) && !attr { "зуу" } else { "зуун" }.into());
     }
     if t > 0 {
         out.push(if u > 0 || attr { TENS_ATTR[t].into() } else { TENS[t].into() });
@@ -349,7 +347,7 @@ pub fn with_ending(n: u128, ending: &str) -> Option<String> {
     }
     let mut v = cardinal(n);
     let mut last: Vec<char> = v.pop()?.chars().collect();
-    let e: Vec<char> = crate::chars::vec(&ending);
+    let e: Vec<char> = crate::chars::vec(ending);
     let mut from = 0;
     if is_vowel(e[0]) {
         let k = last.len();
@@ -441,7 +439,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.extend(name.split(' ').map(String::from));
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out, false, false);
     }
     out

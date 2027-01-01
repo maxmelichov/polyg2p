@@ -424,12 +424,11 @@ impl Japanese {
             let number = morphs[i].surface == "角形" && matches!(morphs[i - 1].surface.as_str(), "四" | "４") && (i < 2 || !morphs[i - 2].feature.starts_with("名詞,数"));
             // 正四角形の: the dictionary route can cut it 正, 四角, 形
             let regular = i >= 2 && morphs[i].surface == "形" && morphs[i - 1].surface == "四角" && morphs[i - 2].surface == "正";
-            if number || regular {
-                if let Some((f, _)) = self.mecab.entries("四角形").into_iter().min_by_key(|e| e.1) {
+            if (number || regular)
+                && let Some((f, _)) = self.mecab.entries("四角形").into_iter().min_by_key(|e| e.1) {
                     let begin = morphs[i - 1].begin;
                     morphs.splice(i - 1..=i, [Morph { surface: "四角形".into(), begin, feature: f }]);
                 }
-            }
         }
         let action = |p: &Morph| p.surface == "受取" || p.feature.starts_with("名詞,サ変接続") && !JIN.contains(&p.surface.as_str());
         // the dictionary has ハチカッケー; はっかっけい in 精選版 日本国語大辞典
@@ -627,11 +626,10 @@ impl Japanese {
             }
             question_end = false;
             if phrases.is_empty() || pause || w.chain_flag != 1 {
-                if pause {
-                    if let Some(last) = phrases.last_mut() {
+                if pause
+                    && let Some(last) = phrases.last_mut() {
                         last.pause_after = Some(merge_marks(&marks));
                     }
-                }
                 marks.clear();
                 pause = false;
                 phrases.push(Phrase { acc: w.acc, morae, pause_after: None });
@@ -639,11 +637,10 @@ impl Japanese {
                 phrases.last_mut().unwrap().morae.extend(morae);
             }
         }
-        if pause {
-            if let Some(last) = phrases.last_mut() {
+        if pause
+            && let Some(last) = phrases.last_mut() {
                 last.pause_after = Some(merge_marks(&marks));
             }
-        }
         (phrases, question_end)
     }
 

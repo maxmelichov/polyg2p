@@ -361,15 +361,12 @@ pub fn apply(g: &G2p, lang: Lang, outs: &mut [Out]) {
                 model_k = Some(best.1);
             }
         }
-        if let Some(k) = model_k {
-            if !rows.iter().any(|r| r.mode_rule) {
-                if let Some((_, ph)) = ph_of.iter().find(|(kk, _)| *kk == k) {
-                    if !ph.is_empty() && *ph != rule_ph {
+        if let Some(k) = model_k
+            && !rows.iter().any(|r| r.mode_rule)
+                && let Some((_, ph)) = ph_of.iter().find(|(kk, _)| *kk == k)
+                    && !ph.is_empty() && *ph != rule_ph {
                         changes.push((i, ph.clone()));
                     }
-                }
-            }
-        }
         decisions.push(Decision { word_index: j, word: outs[i].src.clone(), rule_k, model_k, phs: ph_of.clone(), mode_rule: rows.iter().any(|r| r.mode_rule), model_conf });
     }
     if capturing {
