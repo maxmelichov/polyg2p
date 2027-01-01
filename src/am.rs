@@ -661,11 +661,10 @@ fn regular(l: &[char]) -> Vec<usize> {
         }
     }
     // to be: ነበር nəbːər, ስለነበር, የነበሩ
-    if let Some(i) = l.windows(3).position(|w| w[0] == 'ነ' && w[1] == 'በ' && matches!(w[2], 'ር' | 'ሩ' | 'ረ')) {
-        if matches!(l[..i].iter().collect::<String>().as_str(), "" | "የ" | "በ" | "ከ" | "ለ" | "ስለ" | "እንደ" | "አል" | "ያል") {
+    if let Some(i) = l.windows(3).position(|w| w[0] == 'ነ' && w[1] == 'በ' && matches!(w[2], 'ር' | 'ሩ' | 'ረ'))
+        && matches!(l[..i].iter().collect::<String>().as_str(), "" | "የ" | "በ" | "ከ" | "ለ" | "ስለ" | "እንደ" | "አል" | "ያል") {
             long.push(i + 1);
         }
-    }
     // the passive of a verb that begins with a vowel: ይታወቃል jɨtːawəkʼal, የሚታይ, መታወቅ
     if let Some(k) = ["ይታ", "መታ", "የሚታ"].iter().find(|b| starts(l, b)).map(|b| b.chars().count() - 1).filter(|k| n > k + 1) {
         long.push(k);
@@ -810,11 +809,10 @@ impl Gem {
                         f[i] = true;
                     }
                 }
-                if !f.iter().any(|&x| x) {
-                    if let Some(i) = perfect(&kl) {
+                if !f.iter().any(|&x| x)
+                    && let Some(i) = perfect(&kl) {
                         f[i] = true;
                     }
-                }
                 for i in regular(&kl) {
                     f[i] = true;
                 }
@@ -1071,7 +1069,7 @@ impl Verbs {
 
     /// Long letters (one flag per fidel letter) of a folded word, none when no verb reading or when the readings disagree.
     pub fn flags(&self, key: &str) -> Vec<bool> {
-        let l: Vec<char> = crate::chars::vec(&key);
+        let l: Vec<char> = crate::chars::vec(key);
         let mut flags = vec![false; l.len()];
         let marks = self.marks(&l);
         if let Some(m) = marks {
@@ -1180,7 +1178,7 @@ pub fn word(lw: &str) -> String {
 /// gutturals (`ሀ ሐ ኀ አ ዐ ኸ`) never geminate and carry `a`, so a word with one is left alone.
 fn perfective_gem(lw: &str) -> Vec<bool> {
     let l: Vec<u32> = lw.chars().map(|c| c as u32).collect();
-    let first_order = |c: u32| (0x1200..0x1358).contains(&c) && (c - 0x1200) % 8 == 0 && !matches!(c, 0x1200 | 0x1210 | 0x1280 | 0x12A0 | 0x12B8 | 0x12D0);
+    let first_order = |c: u32| (0x1200..0x1358).contains(&c) && (c - 0x1200).is_multiple_of(8) && !matches!(c, 0x1200 | 0x1210 | 0x1280 | 0x12A0 | 0x12B8 | 0x12D0);
     let stem = match l.as_slice() {
         [a, b, c] | [a, b, c, 0x127D] => [*a, *b, *c],
         _ => return Vec::new(),
@@ -1246,7 +1244,7 @@ pub fn marks_abbr(text: &str, abbr: &'static [(Vec<char>, String)]) -> String {
 }
 
 fn marks_with(text: &str, read: bool, abbr: &'static [(Vec<char>, String)]) -> String {
-    let src: Vec<char> = crate::chars::vec(&text);
+    let src: Vec<char> = crate::chars::vec(text);
     let mut s = String::with_capacity(text.len() + 16);
     let mut i = 0;
     while i < src.len() {

@@ -116,27 +116,24 @@ fn res() -> &'static Res {
         let lex = dir.as_ref().map(|d| d.join("sl.lex")).filter(|p| p.exists()).and_then(|p| Lexicon::open(&p).ok());
         let mut sfx = HashMap::new();
         let mut vq = HashMap::new();
-        if let Some(p) = dir.as_ref().map(|d| d.join("sl.sfx")).filter(|p| p.exists()) {
-            if let Ok(t) = std::fs::read_to_string(p) {
+        if let Some(p) = dir.as_ref().map(|d| d.join("sl.sfx")).filter(|p| p.exists())
+            && let Ok(t) = std::fs::read_to_string(p) {
                 for l in t.lines() {
                     let mut f = l.split('\t');
-                    if let (Some(s), Some(n)) = (f.next(), f.next()) {
-                        if let Ok(n) = n.parse() {
+                    if let (Some(s), Some(n)) = (f.next(), f.next())
+                        && let Ok(n) = n.parse() {
                             sfx.insert(s.to_string(), n);
                         }
-                    }
                 }
             }
-        }
-        if let Some(p) = dir.map(|d| d.join("sl.vq")).filter(|p| p.exists()) {
-            if let Ok(t) = std::fs::read_to_string(p) {
+        if let Some(p) = dir.map(|d| d.join("sl.vq")).filter(|p| p.exists())
+            && let Ok(t) = std::fs::read_to_string(p) {
                 for l in t.lines() {
                     if let Some((k, v)) = l.split_once('\t') {
                         vq.insert(k.to_string(), v.to_string());
                     }
                 }
             }
-        }
         let tag = crate::data_dir().map(|d| d.join("sl_stress.g2p")).filter(|p| p.exists()).and_then(|p| StressNet::open(&p));
         Res { lex, tag, sfx, vq }
     })
@@ -195,13 +192,11 @@ pub fn word(w: &str) -> String {
     let plain: String = c.iter().collect();
     let r = res();
     let clitic = UNSTRESSED.contains(&plain.as_str());
-    if !clitic {
-        if let Some(l) = &r.lex {
-            if let Some(v) = l.get(&plain) {
+    if !clitic
+        && let Some(l) = &r.lex
+            && let Some(v) = l.get(&plain) {
                 return ol_glide(&c, v.split('\t').next().unwrap_or(v));
             }
-        }
-    }
     render(&c, clitic, None)
 }
 
@@ -376,12 +371,11 @@ fn render(c: &[char], clitic: bool, at: Option<usize>) -> String {
                 break;
             }
             let suf: String = c[n - k..].iter().collect();
-            if let Some(&fe) = r.sfx.get(&suf) {
-                if fe < nv {
+            if let Some(&fe) = r.sfx.get(&suf)
+                && fe < nv {
                     g = nv - 1 - fe;
                     break;
                 }
-            }
         }
         Some(g)
     };
@@ -496,7 +490,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
         out.push(HUND[h].to_string());
     }
     if r >= 20 {
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             // enaindvajset, triindvajset
             out.push(format!("{}in{}", ONES[r % 10], TENS[r / 10]));
         } else {

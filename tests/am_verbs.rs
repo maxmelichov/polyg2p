@@ -21,7 +21,8 @@ fn no_pack_is_the_plain_reading() {
     let plain = G2p::new(None);
     let none = with(None, None);
     // verb forms are left out: the built-in verb types read them (tests/eth_verbs.rs)
-    for s in ["ሰላም ከተማ።"] {
+    {
+        let s = "ሰላም ከተማ።";
         assert_eq!(plain.phonemize(s, Lang::Am), none.phonemize(s, Lang::Am));
     }
 }
@@ -38,7 +39,7 @@ fn perfect_forms_of_a_known_root_get_the_long_second_radical() {
     }
     // she broke: səbːərəʧː
     assert_eq!(long_flags(&g, "ሰበረች"), vec![false, true, false, true]);
-    assert_eq!(long_flags(&g, "ሰበረና")[1], true);
+    assert!(long_flags(&g, "ሰበረና")[1]);
     // passive perfect marks the second radical of the stem (ተ ሰ በ ረ: letter 2)
     assert_eq!(long_flags(&g, "ተሰበረ"), vec![false, false, true, false]);
     // the reading changes the phonemes

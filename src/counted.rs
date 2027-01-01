@@ -150,7 +150,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     if !rows.iter().any(|r| text.contains(r.sign)) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     let sign = |i: usize| rows.iter().find_map(|r| Some((r, t.starts(i, r.sign)?)));
     // the end of the number at `i`

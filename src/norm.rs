@@ -30,7 +30,7 @@ fn spaced_numbers(text: &str, lang: Lang) -> Option<String> {
     if !text.contains(' ') || !(crate::chars::has_digit(text) || crate::chars::any_byte(text, |b| b >= 0xD9) && text.chars().any(|x| decimal(x).is_some())) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let d = |i: usize| c.get(i).and_then(|&x| decimal(x));
     // the runs of digits with one space between
     let run = |i: usize| -> (Vec<String>, usize) {
@@ -114,7 +114,7 @@ pub(crate) fn ascii_digits(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> 
     }
     // the narrow spaces of typesetters between a number and its unit or sign: 300 km
     if crate::chars::any_byte(text, |b| b == 0xE2) && text.contains(['\u{2007}', '\u{2009}', '\u{202F}']) {
-        let c: Vec<char> = crate::chars::vec(&text);
+        let c: Vec<char> = crate::chars::vec(text);
         let near = |k: Option<usize>, d: bool| k.and_then(|k| c.get(k)).is_some_and(|x| x.is_ascii_digit() == d);
         let new: String = (0..c.len()).map(|i| if matches!(c[i], '\u{2007}' | '\u{2009}' | '\u{202F}') && near(i.checked_sub(1), true) && near(Some(i + 1), false) { '\u{A0}' } else { c[i] }).collect();
         if new != text {
@@ -553,14 +553,13 @@ pub fn decade(tok: &str, lang: Lang) -> Option<Vec<String>> {
     }
     let mut words = Vec::new();
     crate::num::expand(digits, lang, "", "", &mut words);
-    if lang == Lang::En {
-        if let Some(last) = words.last_mut() {
+    if lang == Lang::En
+        && let Some(last) = words.last_mut() {
             *last = match last.as_str() {
                 w if w.ends_with('y') => format!("{}ies", &w[..w.len() - 1]),
                 w => format!("{w}s"),
             };
         }
-    }
     Some(words)
 }
 
@@ -880,7 +879,7 @@ fn abbrev_ctx(lang: Lang, key: &str, prev: &PrevKind, next: Option<char>, chars:
             let gov = word_before(chars, a);
             if !fraction && let Ok(v) = n.parse() {
                 if let Some(w) = crate::slavic_num::unit_after_word(lang, &gov, v, f[0], Some(f[1])) {
-                    return Some(w.into());
+                    return Some(w);
                 }
                 if crate::slavic_num::takes_genitive(lang, &gov) {
                     return Some(f[2].into());
@@ -938,7 +937,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
     if !text.contains('.') {
         return None;
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let n = chars.len();
     let mut out = String::new();
     // everything before `copied` is in `out`
@@ -1453,11 +1452,11 @@ fn suffix_ordinal(lang: Lang, n: u32, sfx: &str) -> Option<String> {
     // the last component: 1-19, else the units, the tens, the hundreds, a round thousand
     let comp = if (1..=19).contains(&(n % 100)) {
         n % 100
-    } else if n % 10 != 0 {
+    } else if !n.is_multiple_of(10) {
         n % 10
-    } else if n % 100 != 0 {
+    } else if !n.is_multiple_of(100) {
         n % 100
-    } else if n % 1000 != 0 {
+    } else if !n.is_multiple_of(1000) {
         n % 1000
     } else if n <= 3000 {
         n
@@ -1479,7 +1478,7 @@ fn suffix_ordinal(lang: Lang, n: u32, sfx: &str) -> Option<String> {
             "я" | "ая" | "ья" => C::NomF,
             "ю" | "ую" | "ью" => C::AccF,
             // `1990-е`, `90-е`: decades are plural; `5-е` is the neuter
-            "е" if n % 10 == 0 => C::NomPl,
+            "е" if n.is_multiple_of(10) => C::NomPl,
             "е" | "ое" | "ье" => C::NomN,
             "ые" | "ьи" => C::NomPl,
             "ми" | "ыми" | "ими" => C::InsPl,
@@ -1705,7 +1704,7 @@ fn of_degrees(chars: &[char], i: usize, k: usize) -> bool {
     let back: String = back.chars().rev().collect();
     // a 90º C y 5º C: one temperature makes the others temperatures
     let celsius = |s: &str| {
-        let c: Vec<char> = crate::chars::vec(&s);
+        let c: Vec<char> = crate::chars::vec(s);
         (0..c.len()).any(|j| {
             let sign = c[j] == '°' || c[j] == 'º' && c[..j].iter().rev().take_while(|x| x.is_ascii_digit()).collect::<String>().chars().rev().collect::<String>().parse::<u32>().is_ok_and(|n| n > 12);
             let e = j + 1 + usize::from(c.get(j + 1) == Some(&' '));
@@ -1742,7 +1741,7 @@ pub fn da_ordinal(n: u32) -> Option<String> {
     ];
     match n {
         1..=20 => ord_small(Lang::Da, n, false, false),
-        21..=99 if n % 10 == 0 => Some(TENS[(n / 10) as usize].to_string()),
+        21..=99 if n.is_multiple_of(10) => Some(TENS[(n / 10) as usize].to_string()),
         21..=99 => Some(format!("{}og{}", UNITS[(n % 10) as usize], TENS[(n / 10) as usize])),
         100 => Some("hundrede".to_string()),
         _ => None,
@@ -1754,7 +1753,7 @@ pub(crate) fn tr_ordinal(n: u32) -> Option<String> {
     let tens_o = ["", "onuncu", "yirminci", "otuzuncu", "kırkıncı", "ellinci", "altmışıncı", "yetmişinci", "sekseninci", "doksanıncı"];
     match n {
         1..=9 => Some(units[n as usize].into()),
-        10..=99 if n % 10 == 0 => Some(tens_o[(n / 10) as usize].into()),
+        10..=99 if n.is_multiple_of(10) => Some(tens_o[(n / 10) as usize].into()),
         10..=99 => Some(format!("{} {}", crate::tr::TENS[(n / 10) as usize], units[(n % 10) as usize])),
         100 => Some("yüzüncü".into()),
         _ => None,
@@ -1979,7 +1978,7 @@ pub(crate) fn roman_pass(text: &str, lang: Lang) -> Option<String> {
     if !known || !crate::chars::any_byte(text, |b| matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0usize, false);
@@ -2017,7 +2016,7 @@ fn fr_roman_capitals(text: &str) -> Option<String> {
     if !text.contains(['i', 'v', 'x']) {
         return None;
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let is_num = |c: char| matches!(c, 'i' | 'v' | 'x');
     let word_start = |i: usize| i == 0 || !(crate::chars::letter_or_number(chars[i - 1]) || matches!(chars[i - 1], '.' | '-' | '\'' | '’'));
     let mut out = chars.clone();
@@ -2080,7 +2079,7 @@ fn roman_reading(chars: &[char], i: usize, e: usize, v: u32, base: Lang) -> Opti
     // French: XXe siècle, Ier, IIIe République
     if base == Lang::Fr {
         for sfx in ["ème", "eme", "ère", "ere", "er", "re", "nde", "nd", "e", "ᵉ"] {
-            let sc: Vec<char> = crate::chars::vec(&sfx);
+            let sc: Vec<char> = crate::chars::vec(sfx);
             if chars[e..].starts_with(&sc) && !chars.get(e + sc.len()).is_some_and(|c| c.is_alphanumeric()) {
                 let first = matches!(sfx, "er" | "re" | "ère" | "ere");
                 if first != (v == 1) && sfx != "e" && sfx != "ᵉ" && sfx != "ème" && sfx != "eme" {
@@ -2489,7 +2488,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let base = lang.base();
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let n = chars.len();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0usize, false);
@@ -2701,27 +2700,25 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                 k += 1;
             }
             let sfx: String = chars[e1 + 1..k].iter().collect();
-            if !sfx.is_empty() && !chars.get(k).is_some_and(|c| c.is_alphanumeric() || *c == '-') {
-                if let Some(w) = d1.parse().ok().and_then(|v| suffix_ordinal(base, v, &sfx)) {
+            if !sfx.is_empty() && !chars.get(k).is_some_and(|c| c.is_alphanumeric() || *c == '-')
+                && let Some(w) = d1.parse().ok().and_then(|v| suffix_ordinal(base, v, &sfx)) {
                     out.push_str(&w);
                     i = k;
                     changed = true;
                     continue;
                 }
-            }
         }
         // hu: the day after a month name is a possessive ordinal (`április 1.` -> április elseje, `március 15-én` ->
         // március tizenötödikén, `május 3-ig` -> május harmadikáig). The ordinal dot is dropped only inside a sentence.
         // (`15-én`, `3-án` are days without a month too)
         let day = || matches!(chars[e1..].iter().take_while(|c| **c == '-' || c.is_alphabetic()).collect::<String>().as_str(), "-án" | "-én" | "-ától" | "-étől" | "-áig" | "-éig");
-        if base == Lang::Hu && e == e1 && e1 - i <= 2 && (day() || MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&word_before(&chars, i).as_str()))) {
-            if let Some((w, end)) = d1.parse::<u32>().ok().filter(|v| (1..=31).contains(v)).and_then(|v| hu_month_day(v, &chars, e1)) {
+        if base == Lang::Hu && e == e1 && e1 - i <= 2 && (day() || MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&word_before(&chars, i).as_str())))
+            && let Some((w, end)) = d1.parse::<u32>().ok().filter(|v| (1..=31).contains(v)).and_then(|v| hu_month_day(v, &chars, e1)) {
                 out.push_str(&w);
                 i = end;
                 changed = true;
                 continue;
             }
-        }
         // ordinals
         // es, pt, it: 1.000º, 1000º too; fr 1000e
         let grouped = matches!(base, Lang::Es | Lang::Pt | Lang::It) && e == e1 + 4 && chars[e1] == '.' && chars[i] != '0' && e1 - i <= 3;
@@ -2830,12 +2827,11 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                             }
                             // 17. mai, 1. januar, 3. plass
                             Lang::Nb if v <= 100 && w.chars().next().is_some_and(char::is_lowercase) => rep = crate::nb::ordinal(v).map(|w| (w, e1 + 1)),
-                            Lang::Hu if e1 - i == 4 || v > 31 => {
+                            Lang::Hu if (e1 - i == 4 || v > 31)
                                 // `2020. május`: the year's period is not a stop
-                                if MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&w.as_str())) {
+                                && MON_NOM.iter().any(|(l, t)| *l == Lang::Hu && t.contains(&w.as_str())) => {
                                     rep = Some((d1.clone(), e1 + 1));
                                 }
-                            }
                             _ => {}
                         }
                     }
@@ -2862,8 +2858,8 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
         // units
         if crate::units::lang(base).is_some() {
             // `5–10 km`: the dash of a range in front of a unit is the language's range word
-            if !(i > 0 && matches!(chars[i - 1], '-' | '–' | '—')) {
-                if let Some(s2) = range_before_unit(&chars, e, base) {
+            if !(i > 0 && matches!(chars[i - 1], '-' | '–' | '—'))
+                && let Some(s2) = range_before_unit(&chars, e, base) {
                     // unit first: `5–10 km` -> `kilomita 5 hadi 10`
                     if crate::units::unit_first(base) {
                         let mut e2 = digits_at(&chars, s2);
@@ -2894,7 +2890,6 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                     changed = true;
                     continue;
                 }
-            }
             if let Some((w, end)) = unit_after(&chars, e, base, &num, i) {
                 // Russian `г.` after a year is `года` (abbreviation pass), not the gram
                 // Russian `г` after a four-digit year is `год` (with a period: the abbreviation pass), never the gram
@@ -3204,11 +3199,10 @@ pub fn prenormalize(text: &str, lang: Lang) -> Option<String> {
     if let Some(t) = bare_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);
     }
-    if lang.base() == Lang::Fr {
-        if let Some(t) = fr_roman_capitals(cur.as_deref().unwrap_or(text)) {
+    if lang.base() == Lang::Fr
+        && let Some(t) = fr_roman_capitals(cur.as_deref().unwrap_or(text)) {
             cur = Some(t);
         }
-    }
     if let Some(t) = roman_pass(cur.as_deref().unwrap_or(text), lang) {
         cur = Some(t);
     }

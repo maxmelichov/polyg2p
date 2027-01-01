@@ -240,7 +240,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !compounds && names(lang).is_empty() || !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let r = Cursor(&c);
     let mut out = String::with_capacity(text.len() + 24);
     let (mut i, mut changed) = (0, false);

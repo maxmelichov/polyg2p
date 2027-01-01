@@ -515,7 +515,7 @@ fn case(noun: &str, c: &[char], i: usize, end: usize) -> Option<C> {
     })
 }
 
-fn count<'a>(n: u64, f: [&'a str; 3]) -> &'a str {
+fn count(n: u64, f: [&str; 3]) -> &str {
     match (n % 10, n % 100) {
         (_, 11..=14) => f[2],
         (1, _) => f[0],
@@ -539,7 +539,7 @@ fn clock(text: &str) -> Option<String> {
     if !text.contains(':') {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let digit = |k: usize| c.get(k).is_some_and(|x| x.is_ascii_digit());
     // the hour, the minutes and the end of a time at `i`
     let time = |i: usize| -> Option<(u64, u64, usize)> {
@@ -664,7 +664,7 @@ fn decades(text: &str) -> Option<String> {
     if !text.contains("0-") && !text.contains("0\u{2011}") {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let run = |k: usize| c[k.min(c.len())..].iter().take_while(|x| x.is_ascii_digit()).count();
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut done) = (0, 0);
@@ -711,7 +711,7 @@ fn number_sign(text: &str) -> Option<String> {
     if !text.contains(['№', '§']) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 16);
     let mut changed = false;
     for (i, &x) in c.iter().enumerate() {
@@ -830,7 +830,7 @@ fn prices(text: &str) -> Option<String> {
     if !text.contains("руб") && !sign() {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut done) = (0, 0);
     while i < c.len() {

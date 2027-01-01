@@ -317,11 +317,10 @@ fn open_table() -> &'static HashMap<&'static str, (f32, u32)> {
                 continue;
             }
             let f: Vec<&str> = line.split('\t').collect();
-            if f.len() >= 3 {
-                if let (Ok(p), Ok(n)) = (f[1].parse::<f32>(), f[2].parse::<u32>()) {
+            if f.len() >= 3
+                && let (Ok(p), Ok(n)) = (f[1].parse::<f32>(), f[2].parse::<u32>()) {
                     m.insert(f[0], (p, n));
                 }
-            }
         }
         m
     })
@@ -446,19 +445,17 @@ fn is_open(letters: &[char], si: usize) -> bool {
         if k == rest_chars.len() {
             key.push('#');
         }
-        if let Some(&(p, n)) = t.get(key.as_str()) {
-            if n >= 3 {
+        if let Some(&(p, n)) = t.get(key.as_str())
+            && n >= 3 {
                 best = Some(p);
             }
-        }
         let key2 = format!("{prev}{key}");
-        if let Some(&(p, n)) = t.get(key2.as_str()) {
-            if n >= 3 {
+        if let Some(&(p, n)) = t.get(key2.as_str())
+            && n >= 3 {
                 best = Some(p);
             }
-        }
     }
-    best.map_or(false, |p| p > 0.5)
+    best.is_some_and(|p| p > 0.5)
 }
 
 /// Nouns, names and pronouns in -eix, which keep the closed vowel the verbs do not have (without the plural ending).
@@ -529,7 +526,7 @@ fn is_spanish(w: &str) -> bool {
 
 /// A Spanish reading in the notation of this module: r at the end of a syllable (karmen).
 fn spanish(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     (0..c.len()).map(|i| if c[i] == 'ɾ' && c.get(i + 1).is_none_or(|&x| !"aeioujwˈ".contains(x)) { 'r' } else { c[i] }).collect()
 }
 
@@ -554,7 +551,7 @@ pub fn word(w: &str) -> String {
         for (k, p) in parts.iter().enumerate() {
             let last = k + 1 == parts.len();
             let is_clitic = |x: &str| x.split('\'').all(|q| q.is_empty() || ENCLITIC.contains(&q));
-            let next_enclitic = parts.get(k + 1).map_or(false, |n| is_clitic(n));
+            let next_enclitic = parts.get(k + 1).is_some_and(|n| is_clitic(n));
             let piece = if k > 0 && is_clitic(p) {
                 // enclitic chain: -me'l, -se'n, -los-hi
                 p.split('\'').filter(|q| !q.is_empty()).map(clitic).collect::<Vec<_>>().concat()
@@ -620,7 +617,7 @@ fn glue(out: &mut String, piece: &str) {
     let mut cur = piece.to_string();
     sandhi(out, &mut cur, true);
     // r between vowels inside the compound is a tap (fer-ho, anar-hi)
-    if out.ends_with('r') && cur.chars().next().map_or(false, |c| kind(&c.to_string()) == Kind::Vowel) {
+    if out.ends_with('r') && cur.chars().next().is_some_and(|c| kind(&c.to_string()) == Kind::Vowel) {
         out.pop();
         out.push('ɾ');
     }
@@ -629,8 +626,8 @@ fn glue(out: &mut String, piece: &str) {
 
 fn word_full(lw: &str) -> String {
     // adverbs in -ment: the adjective keeps its stress, -ment takes another
-    if let Some(stem) = lw.strip_suffix("ment") {
-        if is_adverb_stem(stem, lw) {
+    if let Some(stem) = lw.strip_suffix("ment")
+        && is_adverb_stem(stem, lw) {
             let mut st = word_plain(stem, Stress::Primary, true);
             if stem.ends_with('r') && !st.ends_with('r') {
                 st.push('r');
@@ -644,7 +641,6 @@ fn word_full(lw: &str) -> String {
             }
             return format!("{st}mˈen");
         }
-    }
     if lw.chars().count() == 1 {
         let ch = lw.chars().next().unwrap();
         if ch.is_ascii_lowercase() && !matches!(ch, 'a' | 'e' | 'i' | 'o' | 'u') {
@@ -1121,7 +1117,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                 'e' => {
                     // unstressed e stays e before a (teatre, ideal, àrea)
                     // and before a stressed o (geòleg, teòric)
-                    let next_a = segs.get(ix + 1).map_or(false, |t| {
+                    let next_a = segs.get(ix + 1).is_some_and(|t| {
                         t.nucleus && (t.letter == 'a' || t.letter == 'o' && t.accent == Some(true))
                     });
                     if next_a { "e" } else { "ə" }
@@ -1138,28 +1134,24 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
     for (pre, idx, phone, not) in COMPOUND {
         if with_end.strip_prefix(pre).is_some_and(|rest| !not.iter().any(|x| rest.starts_with(x)))
             && n > pre.chars().count() + 2
-        {
-            if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
+            && let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
                 segs[nuclei[p]].ph = phone;
             }
-        }
     }
     let first = lw.as_bytes().first().copied();
     for (pre, idx, phone) in FIRST_PART.iter().chain(FIRST_PART_DEV).filter(|x| x.0.as_bytes().first().copied() == first) {
-        if lw.starts_with(pre) {
-            if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
+        if lw.starts_with(pre)
+            && let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
                 segs[nuclei[p]].ph = phone;
             }
-        }
     }
     // sobrepassat, sobrevolada: in the verbs the o is reduced
     let sobre_verb = lw.starts_with("sobre") && ["at", "ada", "ats", "ades", "it", "ida", "its", "ides", "uda"].iter().any(|x| lw.ends_with(x)) && !lw.ends_with("etat");
     for (pre, idx, phone) in UNREDUCED.iter().filter(|x| x.0.as_bytes().first().copied() == first && !(sobre_verb && x.0 == "sobre")) {
-        if lw.starts_with(pre) {
-            if let Some(sg) = segs.iter_mut().find(|sg| sg.nucleus && sg.idx == *idx) {
+        if lw.starts_with(pre)
+            && let Some(sg) = segs.iter_mut().find(|sg| sg.nucleus && sg.idx == *idx) {
                 sg.ph = phone;
             }
-        }
     }
     // --- phone list and post-processing
     let mut ph: Vec<&'static str> = segs.iter().map(|s| s.ph).collect();
@@ -1206,11 +1198,10 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             ph.remove(l - 3);
         }
         // final devoicing
-        if let Some(last) = ph.last_mut() {
-            if kind(last) == Kind::Obs(true) {
+        if let Some(last) = ph.last_mut()
+            && kind(last) == Kind::Obs(true) {
                 *last = voiceless_of(last);
             }
-        }
     }
     // s is lost before a palatal fricative: Cisjordània, transgènic
     let mut k = 0;
@@ -1452,11 +1443,10 @@ fn elide(prev: &mut String, cur: &mut String) {
         return;
     }
     let mut rev = prev.chars().rev();
-    if let (Some(v), Some('ˈ')) = (rev.next(), rev.next()) {
-        if kind(v.encode_utf8(&mut [0; 4])) == Kind::Vowel {
+    if let (Some(v), Some('ˈ')) = (rev.next(), rev.next())
+        && kind(v.encode_utf8(&mut [0; 4])) == Kind::Vowel {
             drop_next(cur);
         }
-    }
 }
 
 /// (first half, start of the second half) of l·l words; "" = any second half.

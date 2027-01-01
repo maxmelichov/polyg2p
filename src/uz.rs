@@ -50,11 +50,10 @@ fn unstressed_tail(s: &[char]) -> usize {
         "slikka", "ganda", "gandan", "ganligi", "gancha", "ydigan", "gin", "ylik", "moqda",
     ];
     for t in TAILS {
-        if let Some(st) = w.strip_suffix(t).and_then(|b| b.strip_suffix("ma")) {
-            if v(st) >= 1 && st.chars().count() >= 2 {
+        if let Some(st) = w.strip_suffix(t).and_then(|b| b.strip_suffix("ma"))
+            && v(st) >= 1 && st.chars().count() >= 2 {
                 return v(t) + 1 + question;
             }
-        }
     }
     question
 }
@@ -157,13 +156,13 @@ pub fn cardinal(n: u128) -> Vec<String> {
     for (v, name) in [(n / 1_000_000_000, "milliard"), ((n / 1_000_000) % 1000, "million"), ((n / 1000) % 1000, "ming")] {
         if v > 0 {
             // bir ming yetti yuz sakson besh, but ming alone (spelling rules of 1995, rule 62)
-            if !(name == "ming" && v == 1 && (n / 1_000_000 > 0 || n % 1000 == 0)) {
+            if !(name == "ming" && v == 1 && (n / 1_000_000 > 0 || n.is_multiple_of(1000))) {
                 below_1000(v, &mut out, true);
             }
             out.push(name.into());
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out, false);
     }
     out
@@ -182,6 +181,56 @@ pub fn symbol(c: char) -> Option<&'static str> {
         '=' => "teng",
         _ => return None,
     })
+}
+
+/// U+2018 and the backtick are written for the oʻ/gʻ apostrophe (`o‘zbek`, `g‘oz`); the tokenizer treats both as
+/// quotes and would split the word. Between two letters they become ʻ (a letter, so the word stays whole); at the
+/// edge of a word they stay quotes.
+pub fn prenormalize(text: &str) -> String {
+    let text = if text.chars().any(|c| matches!(c as u32, 0x0400..=0x04FF)) { cyrillic_to_latin(text) } else { text.to_string() };
+    let cs: Vec<char> = crate::chars::vec(&text);
+    cs.iter()
+        .enumerate()
+        .map(|(i, &c)| {
+            let inside = i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).is_some_and(|n| n.is_alphabetic());
+            if inside && matches!(c, '‘' | '`') { 'ʻ' } else { c }
+        })
+        .collect()
+}
+
+/// The Uzbek Cyrillic alphabet in the Latin one (the official correspondence of the 1995 alphabet): `ў` `oʻ`, `ғ` `gʻ`,
+/// `қ` `q`, `ҳ` `h`, `х` `x`, `ж` `j`, `й` `y`, `ч` `ch`, `ш` `sh`, `ц` `ts`, `ё` `yo`, `ю` `yu`, `я` `ya`, `ъ` the tutuq
+/// belgisi `ʼ`, `ь` dropped, `э` `e`, and `е` `ye` at the start of a word and after a vowel or a sign (`ер` `yer`,
+/// `поезд` `poyezd`), else `e` (`келди` `keldi`). An upper-case letter gives upper-case Latin letters.
+pub fn cyrillic_to_latin(text: &str) -> String {
+    let cs: Vec<char> = crate::chars::vec(text);
+    let mut out = String::with_capacity(text.len() + 8);
+    for (i, &c) in cs.iter().enumerate() {
+        let lc = c.to_lowercase().next().unwrap_or(c);
+        let prev = if i > 0 { cs[i - 1].to_lowercase().next().unwrap_or(' ') } else { ' ' };
+        let lat: &str = match lc {
+            'а' => "a", 'б' => "b", 'в' => "v", 'г' => "g", 'д' => "d",
+            'е' => if !prev.is_alphabetic() || "аеёиоуўэюяъьіїєӣӯүұөә".contains(prev) { "ye" } else { "e" },
+            'ё' => "yo", 'ж' => "j", 'з' => "z", 'и' => "i", 'й' => "y", 'к' => "k", 'л' => "l", 'м' => "m", 'н' => "n",
+            'о' => "o", 'п' => "p", 'р' => "r", 'с' => "s", 'т' => "t", 'у' => "u", 'ф' => "f", 'х' => "x", 'ц' => "ts",
+            'ч' => "ch", 'ш' => "sh", 'щ' => "sh", 'ъ' => "ʼ", 'ы' => "i", 'ь' => "", 'э' => "e", 'ю' => "yu", 'я' => "ya",
+            'ў' => "oʻ", 'қ' => "q", 'ғ' => "gʻ", 'ҳ' => "h",
+            // letters of neighbouring Cyrillic alphabets that turn up in Uzbek text (names, Tajik and Kazakh
+            // spellings): the nearest Uzbek letter, so the word is not cut (Садиківна sadikivna)
+            'і' | 'ӣ' => "i", 'ї' => "yi", 'є' => "ye", 'ґ' => "g", 'ҷ' => "j", 'ӯ' | 'ү' | 'ұ' => "u", 'ө' => "oʻ",
+            'ә' => "a", 'ң' => "ng", 'ҡ' => "q", 'ҫ' => "s",
+            _ => {
+                out.push(c);
+                continue;
+            }
+        };
+        if c != lc {
+            out.extend(lat.chars().map(|x| x.to_uppercase().next().unwrap_or(x)));
+        } else {
+            out.push_str(lat);
+        }
+    }
+    out
 }
 
 #[cfg(test)]
@@ -235,54 +284,4 @@ mod tests {
             assert_eq!(cardinal(n).join(" "), w, "{n}");
         }
     }
-}
-
-/// U+2018 and the backtick are written for the oʻ/gʻ apostrophe (`o‘zbek`, `g‘oz`); the tokenizer treats both as
-/// quotes and would split the word. Between two letters they become ʻ (a letter, so the word stays whole); at the
-/// edge of a word they stay quotes.
-pub fn prenormalize(text: &str) -> String {
-    let text = if text.chars().any(|c| matches!(c as u32, 0x0400..=0x04FF)) { cyrillic_to_latin(text) } else { text.to_string() };
-    let cs: Vec<char> = crate::chars::vec(&text);
-    cs.iter()
-        .enumerate()
-        .map(|(i, &c)| {
-            let inside = i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).is_some_and(|n| n.is_alphabetic());
-            if inside && matches!(c, '‘' | '`') { 'ʻ' } else { c }
-        })
-        .collect()
-}
-
-/// The Uzbek Cyrillic alphabet in the Latin one (the official correspondence of the 1995 alphabet): `ў` `oʻ`, `ғ` `gʻ`,
-/// `қ` `q`, `ҳ` `h`, `х` `x`, `ж` `j`, `й` `y`, `ч` `ch`, `ш` `sh`, `ц` `ts`, `ё` `yo`, `ю` `yu`, `я` `ya`, `ъ` the tutuq
-/// belgisi `ʼ`, `ь` dropped, `э` `e`, and `е` `ye` at the start of a word and after a vowel or a sign (`ер` `yer`,
-/// `поезд` `poyezd`), else `e` (`келди` `keldi`). An upper-case letter gives upper-case Latin letters.
-pub fn cyrillic_to_latin(text: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&text);
-    let mut out = String::with_capacity(text.len() + 8);
-    for (i, &c) in cs.iter().enumerate() {
-        let lc = c.to_lowercase().next().unwrap_or(c);
-        let prev = if i > 0 { cs[i - 1].to_lowercase().next().unwrap_or(' ') } else { ' ' };
-        let lat: &str = match lc {
-            'а' => "a", 'б' => "b", 'в' => "v", 'г' => "g", 'д' => "d",
-            'е' => if !prev.is_alphabetic() || "аеёиоуўэюяъьіїєӣӯүұөә".contains(prev) { "ye" } else { "e" },
-            'ё' => "yo", 'ж' => "j", 'з' => "z", 'и' => "i", 'й' => "y", 'к' => "k", 'л' => "l", 'м' => "m", 'н' => "n",
-            'о' => "o", 'п' => "p", 'р' => "r", 'с' => "s", 'т' => "t", 'у' => "u", 'ф' => "f", 'х' => "x", 'ц' => "ts",
-            'ч' => "ch", 'ш' => "sh", 'щ' => "sh", 'ъ' => "ʼ", 'ы' => "i", 'ь' => "", 'э' => "e", 'ю' => "yu", 'я' => "ya",
-            'ў' => "oʻ", 'қ' => "q", 'ғ' => "gʻ", 'ҳ' => "h",
-            // letters of neighbouring Cyrillic alphabets that turn up in Uzbek text (names, Tajik and Kazakh
-            // spellings): the nearest Uzbek letter, so the word is not cut (Садиківна sadikivna)
-            'і' | 'ӣ' => "i", 'ї' => "yi", 'є' => "ye", 'ґ' => "g", 'ҷ' => "j", 'ӯ' | 'ү' | 'ұ' => "u", 'ө' => "oʻ",
-            'ә' => "a", 'ң' => "ng", 'ҡ' => "q", 'ҫ' => "s",
-            _ => {
-                out.push(c);
-                continue;
-            }
-        };
-        if c != lc {
-            out.extend(lat.chars().map(|x| x.to_uppercase().next().unwrap_or(x)));
-        } else {
-            out.push_str(lat);
-        }
-    }
-    out
 }

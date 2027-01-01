@@ -484,11 +484,10 @@ fn rimes(s: &[char], lead: char, p: usize, low: bool, plain: bool, out: &mut Vec
     // เคราะห์: a silent letter after a short open vowel
     for k in from..out.len() {
         let x = out[k];
-        if x.end > 0 && at(s, x.end - 1) == 'ะ' {
-            if let Some(q) = karan(s, x.end, false) {
+        if x.end > 0 && at(s, x.end - 1) == 'ะ'
+            && let Some(q) = karan(s, x.end, false) {
                 out.push(Rime { end: q, ..x });
             }
-        }
     }
 }
 
@@ -717,7 +716,7 @@ fn read_syllables(s: &[char], plain: bool) -> Option<(Vec<Syl>, i32)> {
 fn read_respelling(r: &str) -> Option<Vec<Syl>> {
     let mut out = Vec::new();
     for part in r.split('-') {
-        let s: Vec<char> = crate::chars::vec(&part);
+        let s: Vec<char> = crate::chars::vec(part);
         out.extend(read_syllables(&s, true)?.0);
     }
     Some(out)
@@ -807,7 +806,7 @@ fn data() -> &'static Data {
 /// Does a word look learned (Pali or Sanskrit)? It has a letter native words do not use, or `รร`.
 fn indic(w: &str) -> bool {
     const NATIVE: [&str; 12] = ["ธง", "เธอ", "ธุ", "ศอก", "ศึก", "เศร้า", "เศษ", "เฒ่า", "ญาติ", "ฆ่า", "ฆ้อง", "ณ"];
-    (w.contains(|c| matches!(c, 'ฆ' | 'ฌ' | 'ญ' | 'ฎ' | 'ฏ' | 'ฐ' | 'ฑ' | 'ฒ' | 'ณ' | 'ธ' | 'ภ' | 'ศ' | 'ษ' | 'ฤ')) || w.contains("รร"))
+    (w.contains(['ฆ', 'ฌ', 'ญ', 'ฎ', 'ฏ', 'ฐ', 'ฑ', 'ฒ', 'ณ', 'ธ', 'ภ', 'ศ', 'ษ', 'ฤ']) || w.contains("รร"))
         && !w.contains(|c| mark(c) > 0)
         && !w.contains("หญ")
         && !NATIVE.iter().any(|x| w.starts_with(x))
@@ -865,7 +864,7 @@ fn pronounce(w: &str) -> Option<Vec<Syl>> {
     if let Some(e) = d.lex.get(w) {
         return Some(e.syl.clone());
     }
-    let s: Vec<char> = crate::chars::vec(&w);
+    let s: Vec<char> = crate::chars::vec(w);
     let n = s.len();
     if n > 60 {
         return read_syllables(&s, false).map(|x| x.0);
@@ -908,12 +907,11 @@ fn pronounce(w: &str) -> Option<Vec<Syl>> {
                 let linked = j < n && (e.any || indic(rest) || d.linking.iter().any(|x| next(x)));
                 let y = e.link.as_ref().filter(|_| linked).unwrap_or(&e.syl);
                 put(j, LEX + LEX_SYL * y.len() as i32, y.clone());
-            } else if let Some(&f) = d.words.get(part).filter(|_| j - i > 1) {
-                if let Some((y, c)) = read_syllables(&s[i..j], false) {
+            } else if let Some(&f) = d.words.get(part).filter(|_| j - i > 1)
+                && let Some((y, c)) = read_syllables(&s[i..j], false) {
                     // longer and more frequent words are safer cuts (เรียก|ว่า, not เรีย|กว่า)
                     put(j, c - (2 * (j - i) as i32 - 4).min(LISTED) - ((100 - i32::from(f)) / 20).clamp(0, 3), y);
                 }
-            }
         }
     }
     let mut parts = Vec::new();
@@ -946,7 +944,7 @@ fn cut(run: &str, whole: bool) -> Vec<&str> {
     if whole && d.words.contains_key(run) {
         return vec![run];
     }
-    let s: Vec<char> = crate::chars::vec(&run);
+    let s: Vec<char> = crate::chars::vec(run);
     let n = s.len();
     let mut at_byte: Vec<usize> = run.char_indices().map(|x| x.0).collect();
     at_byte.push(run.len());
@@ -1284,14 +1282,13 @@ pub fn prenormalize(text: &str) -> String {
             i = j;
             continue;
         }
-        if after_number {
-            if let Some((k, v)) = longest(i, UNITS) {
+        if after_number
+            && let Some((k, v)) = longest(i, UNITS) {
                 out.push_str(&format!(" {v} "));
                 i += k.chars().count();
                 after_number = false;
                 continue;
             }
-        }
         if c != ' ' {
             after_number = false;
         }
@@ -1353,7 +1350,7 @@ fn below_million(n: u128, out: &mut Vec<String>) {
             continue;
         }
         let one = match (p, d) {
-            (0, 1) if n / 10 % 10 > 0 => "เอ็ด",
+            (0, 1) if !(n / 10).is_multiple_of(10) => "เอ็ด",
             (1, 1) => "",
             (1, 2) => "ยี่",
             _ => ONES[d as usize],

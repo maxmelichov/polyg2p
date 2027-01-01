@@ -159,11 +159,10 @@ fn word_one(w: &str) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    if !lw.chars().any(is_v) {
-        if let Some(sp) = crate::spell::spell(&lw, crate::Lang::Pt) {
+    if !lw.chars().any(is_v)
+        && let Some(sp) = crate::spell::spell(&lw, crate::Lang::Pt) {
             return sp;
         }
-    }
     // -mente and -zinho leave the vowels of the base word as they are (belamente, avozinha)
     if let Some(stem) = lw.strip_suffix("mente").filter(|s| s.chars().filter(|&c| is_v(c)).count() >= 2) {
         let mut out = full(&crate::pt::adverb_stem(stem)).replace('ˈ', "ˌ");
@@ -181,7 +180,7 @@ fn word_one(w: &str) -> String {
 }
 
 fn full(lw: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let n = lw.len();
     let (mut segs, pidx) = analyse(lw, &c, true);
     let Some(pidx) = pidx else {
@@ -297,12 +296,11 @@ fn full(lw: &str) -> String {
         segs[ix].ph = ph.into();
     }
     // -ie at the end is one i: série, superfície
-    if let [.., g, e] = &mut segs[..] {
-        if g.ph == "j" && e.ph == "ɨ" {
+    if let [.., g, e] = &mut segs[..]
+        && g.ph == "j" && e.ph == "ɨ" {
             g.ph = "".into();
             e.ph = "i".into();
         }
-    }
     // -logia, -grafia, -nomia, -grama have reduced vowels before them (futuɡɾɐfˈiɐ)
     let combining = beginnings!(lw, COMBINING, COMBINING_DEV)
         .filter(|p| {
@@ -341,20 +339,18 @@ fn full(lw: &str) -> String {
         let bc: Vec<char> = crate::chars::vec(&b);
         if let (bs, Some(bx)) = analyse(&b, &bc, true) {
             let s = &bs[bx];
-            if matches!(s.v, 'e' | 'o') && s.glide == '\0' && s.nasal == '\0' && s.acc != 2 && (s.acc == 1 || is_open(&b, &bc, s.pos)) {
-                if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == s.pos && ix != pidx) {
+            if matches!(s.v, 'e' | 'o') && s.glide == '\0' && s.nasal == '\0' && s.acc != 2 && (s.acc == 1 || is_open(&b, &bc, s.pos))
+                && let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == s.pos && ix != pidx) {
                     segs[ix].ph = if s.v == 'e' { "ɛ" } else { "ɔ" }.into();
                 }
-            }
         }
     }
     let first = lw.as_bytes().first();
     for (pre, at, ph) in FULL.iter().chain(FULL_DEV) {
-        if pre.as_bytes().first() == first && lw.starts_with(pre) {
-            if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && (segs[ix].glide == '\0' || ph.chars().count() > 1)) {
+        if pre.as_bytes().first() == first && lw.starts_with(pre)
+            && let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && (segs[ix].glide == '\0' || ph.chars().count() > 1)) {
                 segs[ix].ph = (*ph).into();
             }
-        }
     }
     // ---- stress marks ----
     let mut out = String::with_capacity(lw.len() * 2);
@@ -451,7 +447,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
         }
     }
     if rest > 0 {
-        if rest < 100 || rest < 1000 && rest % 100 == 0 {
+        if rest < 100 || rest < 1000 && rest.is_multiple_of(100) {
             out.push("e".into());
         }
         out.extend(fix(crate::pt::cardinal_br(rest)));

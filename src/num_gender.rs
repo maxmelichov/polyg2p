@@ -167,7 +167,7 @@ fn year(lang: Lang, n: u128, prev: &str, prev2: &str, w: &str, de: bool) -> bool
                 || ["ava", "iam", "inha", "eria", "aria"].iter().any(|e| w.ends_with(e))
         }
         // a count of twenty and more has `de` before the noun (GBLR: douăzeci de case)
-        Lang::Ro => !de && (n % 100 > 19 || n % 100 == 0 || matches!(prev, "în" | "din" | "anul" | "până" | "după" | "înainte" | "între" | "de" | "și" | "pe" | "la")),
+        Lang::Ro => !de && (n % 100 > 19 || n.is_multiple_of(100) || matches!(prev, "în" | "din" | "anul" | "până" | "după" | "înainte" | "între" | "de" | "și" | "pe" | "la")),
         Lang::Bg => matches!(prev, "през" | "от" | "до" | "в" | "във" | "към" | "след" | "преди" | "година" | "за"),
         Lang::Mk => matches!(prev, "во" | "од" | "до" | "кон" | "по" | "пред" | "година" | "за"),
         Lang::Hr | Lang::Sr | Lang::Bs => matches!(prev, "u" | "od" | "do" | "oko" | "nakon" | "poslije" | "posle" | "prije" | "pre" | "za" | "iz" | "у" | "од" | "до" | "око" | "после" | "пре" | "за" | "из"),
@@ -233,7 +233,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let lang = if lang == Lang::PtPt { Lang::Pt } else { lang };
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     let word = |i: usize| t.word(i).0;
     let mut out = String::with_capacity(text.len() + 16);

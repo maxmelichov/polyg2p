@@ -72,7 +72,7 @@ impl Cantonese {
     /// decides: 里 beside another traditional character or in a name (阿里, 里昂) is no "inside", but in 里面 里邊 里頭 it is.
     fn mile(&self, text: &str, items: &mut [Item]) {
         const INSIDE: &str = "面边邊头頭";
-        let c: Vec<char> = crate::chars::vec(&text);
+        let c: Vec<char> = crate::chars::vec(text);
         let traditional = c.iter().any(|x| self.lex.only_traditional(*x));
         let mut own = Vec::new();
         for (i, x) in c.iter().enumerate().filter(|(_, x)| "里裡裏".contains(**x)) {

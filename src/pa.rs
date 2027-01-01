@@ -109,7 +109,7 @@ const HIGH: &str = "˥";
 /// Resolve addak (`ੱ`) and tippi (`ੰ`) into forms the shared decoder knows: the consonant after an addak is written
 /// twice (`C` + virama + `C`), and so is a nasal after a tippi; tippi elsewhere becomes a nasal or bindi.
 fn prep(w: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&w);
+    let cs: Vec<char> = crate::chars::vec(w);
     let mut out = String::new();
     let mut i = 0;
     while i < cs.len() {
@@ -276,11 +276,10 @@ pub fn word(lw: &str) -> String {
         keep[n - 3] = false;
     }
     // ਸਤ and ਸ਼ਤ end a word without a vowel between them after a short vowel or ੋ (ਦੋਸਤ doːst, ਮਸਤ məst; not ਰਿਆਸਤ)
-    if let [.., before, U::C { off: 0x36 | 0x38, .. }, U::Inh, U::C { off: 0x24, .. }, U::Inh] = &u[..] {
-        if *before == U::Inh || matches!(before, U::V(v) if matches!(vowel(*v), "ə" | "ɪ" | "ʊ" | "oː")) {
+    if let [.., before, U::C { off: 0x36 | 0x38, .. }, U::Inh, U::C { off: 0x24, .. }, U::Inh] = &u[..]
+        && (*before == U::Inh || matches!(before, U::V(v) if matches!(vowel(*v), "ə" | "ɪ" | "ʊ" | "oː"))) {
             keep[n - 3] = false;
         }
-    }
     for i in 1..n {
         if u[i] != U::Inh || !keep[i] || i == n - 1 || !matches!(u[i - 1], U::C { .. }) || crate::hi::after_int(&u, i) {
             continue;

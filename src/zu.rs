@@ -384,7 +384,7 @@ fn modifier(q: u128, concord: &[&str; 10], prefix: &str, out: &mut Vec<String>) 
     } else if q < 100 {
         out.push(format!("{prefix}ngamashumi"));
         out.push(C6[(q / 10) as usize].into());
-        if q % 10 > 0 {
+        if !q.is_multiple_of(10) {
             out.push(AFTER_NA[(q % 10) as usize].into());
         }
     } else {

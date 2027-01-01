@@ -262,8 +262,8 @@ fn schwas(u: &[U]) -> Vec<bool> {
         // final cluster C1 C2 that rises in sonority: the schwa stays (हृदयशास्त्र, सैन्य, सर्वज्ञ, विश्व, राजस्व, जन्म, विघ्न, चिह्न, अम्ल), but not after a doubled न
         // (अन्न, प्रसन्न) or after र ल (पर्व, धर्म)
         let mut keep_it = false;
-        if i >= 3 && u[i - 2] == U::Vir {
-            if let (U::C { off: c1, .. }, U::C { off: c2, .. }) = (&u[i - 3], &u[i - 1]) {
+        if i >= 3 && u[i - 2] == U::Vir
+            && let (U::C { off: c1, .. }, U::C { off: c2, .. }) = (&u[i - 3], &u[i - 1]) {
                 keep_it = matches!(c2, 0x2F | 0x1E)
                     || (*c2 == 0x30 && *c1 != 0x30)
                     || (*c2 == 0x35 && !matches!(c1, 0x30 | 0x32))
@@ -273,7 +273,6 @@ fn schwas(u: &[U]) -> Vec<bool> {
                     || (*c2 == 0x32 && matches!(c1, 0x17 | 0x2E | 0x39))
                     || (*c2 == 0x39 && *c1 == 0x28);
             }
-        }
         // -iya (भारतीय, राष्ट्रीय): the glide after a vowel keeps its schwa
         if i >= 2 && matches!(u[i - 1], U::C { off: 0x2F, .. }) && matches!(u[i - 2], U::V(0x13F | 0x140)) {
             keep_it = true;
@@ -385,15 +384,14 @@ pub fn word(lw: &str) -> String {
             U::C { off, nukta } => {
                 let mut ph = cons(*off, *nukta).to_string();
                 // geminate: the first half is never aspirated (अच्छा attʃʰa): च्छ, ख्ख ..; च्च is t+c
-                if i + 2 < n && u[i + 1] == U::Vir {
-                    if let U::C { off: o2, .. } = u[i + 2] {
+                if i + 2 < n && u[i + 1] == U::Vir
+                    && let U::C { off: o2, .. } = u[i + 2] {
                         if *off == 0x1A && (o2 == 0x1B || o2 == 0x1A) {
                             ph = "t".into();
                         } else if *off == o2 || (*off + 1 == o2 && matches!(*off, 0x15 | 0x17 | 0x1F | 0x21 | 0x24 | 0x26 | 0x2A | 0x2C)) {
                             ph = cons(*off, *nukta).trim_end_matches('ʰ').to_string();
                         }
                     }
-                }
                 if *off == 0x1E && i >= 2 && u[i - 1] == U::Vir && matches!(u[i - 2], U::C { off: 0x1C, .. }) {
                     ph = "j".into();
                 }
@@ -445,12 +443,11 @@ pub fn word(lw: &str) -> String {
     }
     // ज्ञ
     // final ई is short in espeak notation
-    if let Some(l) = segs.last_mut() {
-        if l.ph == "iː" {
+    if let Some(l) = segs.last_mut()
+        && l.ph == "iː" {
             l.ph = "i".into();
             l.long = false;
         }
-    }
     stress(&mut segs);
     // the inherent vowel is ɛ before an h that closes its syllable or has the same vowel after it (पहला, कहना, शहर, बहन; not कहा, बहुत)
     for i in 0..segs.len().saturating_sub(1) {

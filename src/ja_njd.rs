@@ -517,11 +517,10 @@ impl Njd {
             } else if s == NJD_SET_DIGIT_KAKKO2 || s == NJD_SET_DIGIT_BANGOU {
                 score -= 2;
             }
-            if let Some(pp) = self.prev(p) {
-                if self.s(pp) == NJD_SET_DIGIT_BANGOU {
+            if let Some(pp) = self.prev(p)
+                && self.s(pp) == NJD_SET_DIGIT_BANGOU {
                     score -= 2;
                 }
-            }
         }
         if let Some(x) = self.next(end) {
             if self.g2(x) == NJD_SET_DIGIT_JOSUUSHI || self.g1(x) == NJD_SET_DIGIT_FUKUSHIKANOU {
@@ -646,11 +645,10 @@ impl Njd {
 
     fn convert_digit_sequence(&mut self, s: usize, e: usize) {
         if is_comma(self.s(s)) || is_period(self.s(s)) {
-            if s != e {
-                if let Some(x) = self.next(s) {
+            if s != e
+                && let Some(x) = self.next(s) {
                     self.convert_digit_sequence(x, e);
                 }
-            }
             return;
         }
         let mut fin = s;
@@ -707,11 +705,10 @@ impl Njd {
                 }
             }
             self.digit_numerical(s, fin);
-            if fin != e {
-                if let Some(x) = self.next(fin) {
+            if fin != e
+                && let Some(x) = self.next(fin) {
                     self.convert_digit_sequence(x, e);
                 }
-            }
         } else {
             let fd = match first_comma {
                 None => fin,
@@ -725,11 +722,10 @@ impl Njd {
             } else {
                 self.digit_non_numerical(s, fd);
             }
-            if fd != e {
-                if let Some(x) = self.next(fd) {
+            if fd != e
+                && let Some(x) = self.next(fd) {
                     self.convert_digit_sequence(x, e);
                 }
-            }
         }
     }
 
@@ -892,13 +888,12 @@ impl Njd {
                     let l4 = NJD_SET_DIGIT_RULE_NUMERAL_LIST4;
                     let l5 = NJD_SET_DIGIT_RULE_NUMERAL_LIST5;
                     let mut found = false;
-                    if l4.contains(&ps.as_str()) {
-                        if l5.contains(&is.as_str()) {
+                    if l4.contains(&ps.as_str())
+                        && l5.contains(&is.as_str()) {
                             self.nodes[p].chain_flag = 0;
                             self.nodes[i].chain_flag = 1;
                             found = true;
                         }
-                    }
                     if !found && l5.contains(&ps.as_str()) && l4.contains(&is.as_str()) {
                         self.nodes[i].chain_flag = 0;
                     }
@@ -940,12 +935,11 @@ impl Njd {
                         }
                     }
                     // persons
-                    if self.s(nx) == NJD_SET_DIGIT_NIN {
-                        if let Some(t) = NJD_SET_DIGIT_RULE_CONV_TABLE4.chunks(2).find(|t| self.s(i) == t[0]) {
+                    if self.s(nx) == NJD_SET_DIGIT_NIN
+                        && let Some(t) = NJD_SET_DIGIT_RULE_CONV_TABLE4.chunks(2).find(|t| self.s(i) == t[0]) {
                             self.load(i, t[1]);
                             self.nodes[nx].pron = None;
                         }
-                    }
                     // day of the month
                     if self.s(nx) == NJD_SET_DIGIT_NICHI && self.s(i) != "*" {
                         let after_month = self.prev(i).is_some_and(|p| self.s(p).contains(NJD_SET_DIGIT_GATSU));
@@ -956,12 +950,11 @@ impl Njd {
                             self.load(i, t[1]);
                             self.nodes[nx].pron = None;
                         }
-                    } else if self.s(nx) == NJD_SET_DIGIT_NICHIKAN {
-                        if let Some(t) = NJD_SET_DIGIT_RULE_CONV_TABLE6.chunks(2).find(|t| self.s(i) == t[0]) {
+                    } else if self.s(nx) == NJD_SET_DIGIT_NICHIKAN
+                        && let Some(t) = NJD_SET_DIGIT_RULE_CONV_TABLE6.chunks(2).find(|t| self.s(i) == t[0]) {
                             self.load(i, t[1]);
                             self.nodes[nx].pron = None;
                         }
-                    }
                 }
             }
             n = self.next(i);
@@ -969,7 +962,7 @@ impl Njd {
 
         let mut n = self.head;
         while let Some(i) = n {
-            let prev_ok = self.prev(i).map_or(true, |p| self.g1(p) != NJD_SET_DIGIT_KAZU);
+            let prev_ok = self.prev(i).is_none_or(|p| self.g1(p) != NJD_SET_DIGIT_KAZU);
             if let (true, Some(a), Some(b)) = (prev_ok, self.next(i), self.next(i).and_then(|a| self.next(a))) {
                 let (si, sa, sb) = (self.s(i).to_string(), self.s(a).to_string(), self.s(b).to_string());
                 if si == NJD_SET_DIGIT_TEN && sa == NJD_SET_DIGIT_FOUR {
@@ -991,8 +984,8 @@ impl Njd {
                         self.load(i, NJD_SET_DIGIT_HATSUKAKAN);
                         self.nodes[a].pron = None;
                         self.nodes[b].pron = None;
-                    } else if sb == NJD_SET_DIGIT_FOUR {
-                        if let Some(c) = self.next(b) {
+                    } else if sb == NJD_SET_DIGIT_FOUR
+                        && let Some(c) = self.next(b) {
                             let sc = self.s(c).to_string();
                             if sc == NJD_SET_DIGIT_NICHI {
                                 self.load(i, NJD_SET_DIGIT_NIJU);
@@ -1006,7 +999,6 @@ impl Njd {
                                 self.nodes[c].pron = None;
                             }
                         }
-                    }
                 }
             }
             n = self.next(i);
@@ -1159,11 +1151,10 @@ impl Njd {
                     continue;
                 }
             }
-            if number(self, Some(i)) && self.nodes[i].pron().ends_with('ッ') && x.is_some_and(|x| self.nodes[x].pron().starts_with(['ハ', 'ヒ', 'フ', 'ヘ', 'ホ'])) {
-                if let Some(v) = plain_number(self.nodes[i].pron()) {
+            if number(self, Some(i)) && self.nodes[i].pron().ends_with('ッ') && x.is_some_and(|x| self.nodes[x].pron().starts_with(['ハ', 'ヒ', 'フ', 'ヘ', 'ホ']))
+                && let Some(v) = plain_number(self.nodes[i].pron()) {
                     self.nodes[i].pron = opt(Some(v));
                 }
-            }
             if self.s(i) == "分" && number(self, p) && x.is_some_and(|x| self.s(x) == "の") && number(self, after) {
                 let p = p.unwrap();
                 // the number loses the form it takes before minutes
@@ -1537,21 +1528,19 @@ impl Njd {
                 }
             }
             // numbers
-            if let Some(p) = p {
-                if self.nodes[i].chain_flag == 1 && self.g1(p) == "数" && self.g1(i) == "数" {
+            if let Some(p) = p
+                && self.nodes[i].chain_flag == 1 && self.g1(p) == "数" && self.g1(i) == "数" {
                     let ps = self.s(p).to_string();
                     let is = self.s(i).to_string();
                     let one_of = |s: &str, l: &[&str]| l.contains(&s);
                     match is.as_str() {
                         "十" => {
                             self.nodes[p].set_acc(1);
-                            if one_of(&ps, &["五", "六", "八"]) {
-                                if let Some(x) = self.next(i) {
-                                    if one_of(self.s(x), &["一", "二", "三", "四", "五", "六", "七", "八", "九"]) {
+                            if one_of(&ps, &["五", "六", "八"])
+                                && let Some(x) = self.next(i)
+                                    && one_of(self.s(x), &["一", "二", "三", "四", "五", "六", "七", "八", "九"]) {
                                         self.nodes[p].set_acc(0);
                                     }
-                                }
-                            }
                         }
                         "百" => {
                             if ps == "七" {
@@ -1582,7 +1571,6 @@ impl Njd {
                         _ => {}
                     }
                 }
-            }
             if self.s(i) == "十" && self.nodes[i].chain_flag != 1 && self.next(i).is_some_and(|x| self.g1(x) == "数") {
                 self.nodes[i].set_acc(0);
             }

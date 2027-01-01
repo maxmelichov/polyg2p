@@ -927,14 +927,13 @@ impl<'a> Pass<'a> {
             let money = self.c.back(self.c.trim(i));
             let own = Some(coin_key(money)).filter(|_| before && matches!(money, '€' | '$' | '£')).filter(|k| self.t.row(k).is_some()).and_then(|k| self.key(k));
             // saddex dhibic shan bilyan oo yuuro; bilíọ̀nù mẹ́ta ààmì àrún yúrò
-            if matches!(self.lang.code(), "so" | "yo") {
-                if let Some(name) = own {
+            if matches!(self.lang.code(), "so" | "yo")
+                && let Some(name) = own {
                     out.truncate(out.trim_end().len());
                     out.pop();
                     let of = if self.lang.code() == "so" { " oo " } else { " " };
                     return Some((with(&self.behind_noun(&n), w) + of + &name, end));
                 }
-            }
             let n = if self.lang.code() == "yo" { self.behind_noun(&n) } else { self.before_scale(&n, &w) };
             // where the readers of money know no word between the two: 1.5 crore rupees
             if before && !w.contains("{}") && !matches!(self.lang, Lang::My | Lang::Si) && (matches!(self.lang, Lang::Am | Lang::Ti | Lang::EnIn | Lang::Km | Lang::Lo | Lang::Ml | Lang::Mn | Lang::Ne | Lang::Te | Lang::Th | Lang::Tl | Lang::Uz) || crate::num::scale_word(self.lang, &w).is_none()) {
@@ -1022,8 +1021,8 @@ impl<'a> Pass<'a> {
         let mid = self.c.text(k, w);
         let b = self.c.skip(w);
         let second = (w > k && b < self.c.len() && (dash || mid.chars().count() <= 7 && k > a.end)).then(|| self.day(b).or_else(|| self.day_anyhow(b)).or_else(|| self.dotted_day(b))).flatten();
-        if let Some(mut b2) = second {
-            if a.sure || b2.sure {
+        if let Some(mut b2) = second
+            && (a.sure || b2.sure) {
                 if a.swapped != b2.swapped {
                     for x in [&mut a, &mut b2].into_iter().filter(|x| !x.swapped) {
                         // the month first where a month can stand first
@@ -1040,7 +1039,6 @@ impl<'a> Pass<'a> {
                     }
                 }
             }
-        }
         // American English reads its other dates itself
         (a.sure && (!self.month_first() || a.swapped || self.lang.base() != Lang::En)).then(|| self.day_words(a.d, a.m, None)).flatten().map(|w| full(w, a.end))
     }
@@ -1208,7 +1206,7 @@ impl<'a> Pass<'a> {
 
     /// A time of the clock from midnight in the words of the clock from six; `bare` without the part of the day where a word before has it.
     fn six(&self, h: u32, m: u32, bare: bool) -> String {
-        let n = if (h + 6) % 12 == 0 { 12 } else { (h + 6) % 12 };
+        let n = if (h + 6).is_multiple_of(12) { 12 } else { (h + 6) % 12 };
         let part = self.part(h);
         match self.lang {
             Lang::Sw => {
@@ -1309,11 +1307,10 @@ impl<'a> Pass<'a> {
             w = "{h}";
         }
         // o ôsmej hodine
-        if self.lang == Lang::Sk && before == "o" && m == 0 {
-            if let Some(x) = crate::slavic_num::ordinal(Lang::Sk, h.into(), crate::slavic_num::Form::Lf) {
+        if self.lang == Lang::Sk && before == "o" && m == 0
+            && let Some(x) = crate::slavic_num::ordinal(Lang::Sk, h.into(), crate::slavic_num::Form::Lf) {
                 return Some((format!("{x} hodine"), e));
             }
-        }
         // the hours of Greek are feminine: στις τρεις και τριάντα
         let hours = match h {
             1 | 3 | 4 | 13 | 14 | 21 | 23 | 24 if self.lang == Lang::El => {
@@ -1915,7 +1912,7 @@ impl<'a> Pass<'a> {
     fn file_name(&self, stem: &str) -> Option<Vec<String>> {
         self.sign_name("dot", 0)?;
         let mut v: Vec<String> = Vec::new();
-        let c: Vec<char> = crate::chars::vec(&stem);
+        let c: Vec<char> = crate::chars::vec(stem);
         let mut k = 0;
         while k < c.len() {
             let x = c[k];
@@ -2813,7 +2810,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !digit && !sign && p.by.iter().all(Option::is_none) && p.t.rows.is_empty() {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { c: Cursor(&c), ..p };
     let latin_codes = digit && !p.han() && (lang.is_non_latin() || lang == Lang::Ru);
     let glue = p.han() || crate::text::unspaced(c.iter().copied().find(|c| c.is_alphabetic()).unwrap_or('a'));

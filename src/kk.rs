@@ -70,7 +70,7 @@ pub fn loan_shape(w: &str) -> bool {
 /// и у after a consonant in a closed last syllable (секунд, хирург, тезис). Native words have them before a vowel or an ending: the bare
 /// word only, for алуды is алу-ды. Not Arabic words in -их (тарих).
 fn closed_iu(w: &str) -> bool {
-    let s: Vec<char> = crate::chars::vec(&w);
+    let s: Vec<char> = crate::chars::vec(w);
     let v: Vec<usize> = (0..s.len()).filter(|&i| is_vowel_letter(s[i]) || s[i] == 'у').collect();
     let Some(&k) = v.last() else { return false };
     v.len() >= 2 && k > v[v.len() - 2] + 1 && k + 1 < s.len() && matches!(s[k], 'и' | 'у') && s[k - 1] != 'й' && !w.ends_with('х') && !s.iter().any(|c| "қғңөұүіәһы".contains(*c))
@@ -94,17 +94,16 @@ fn strong_shape(s: &[char]) -> bool {
 }
 
 fn bare_loan_shape(w: &str) -> bool {
-    let s: Vec<char> = crate::chars::vec(&w);
+    let s: Vec<char> = crate::chars::vec(w);
     if w == "ащы" || s.iter().any(|c| matches!(c, 'қ' | 'ғ' | 'ң' | 'ө' | 'ұ' | 'ү' | 'і' | 'ә' | 'һ')) {
         return false;
     }
     let vowel = |c: char| is_vowel_letter(c) || c == 'у';
     // the native suffix -кер after a voiceless consonant, -гер after a voiced one (саясаткер, сазгер; not танкер, брокер): its е says nothing
-    if let [st @ .., k @ ('к' | 'г'), 'е', 'р'] = &s[..] {
-        if st.iter().any(|&c| vowel(c)) && st.last().is_some_and(|&c| !vowel(c) && voiceless(c) == (*k == 'к')) {
+    if let [st @ .., k @ ('к' | 'г'), 'е', 'р'] = &s[..]
+        && st.iter().any(|&c| vowel(c)) && st.last().is_some_and(|&c| !vowel(c) && voiceless(c) == (*k == 'к')) {
             return bare_loan_shape(&st.iter().collect::<String>());
         }
-    }
     if strong_shape(&s) {
         return true;
     }
@@ -187,7 +186,7 @@ pub fn word(lw: &str) -> String {
 pub fn russian_stem(lw: &str, stress: impl Fn(&str) -> Option<usize>) -> Option<(usize, usize)> {
     let vowels = |w: &str| w.chars().filter(|&c| is_vowel_letter(c) || c == 'у').count();
     let known = |st: &str| {
-        let s: Vec<char> = crate::chars::vec(&st);
+        let s: Vec<char> = crate::chars::vec(st);
         let kazakh = s.iter().any(|c| "қғңөұүіәһ".contains(*c));
         let iu = s[..s.len().max(1) - 1].windows(2).any(|p| !is_vowel_letter(p[0]) && p[0] != 'у' && matches!(p[1], 'и' | 'у'));
         // Kazakh names have the shape е - а too (Ерлан, Кентау)
@@ -439,7 +438,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push(name.into());
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out, false);
     }
     out

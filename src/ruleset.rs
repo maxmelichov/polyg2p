@@ -57,15 +57,14 @@ pub fn all() -> &'static [Entry] {
         let mut v: Vec<Entry> = FILES.iter().map(|&f| Entry::new(f)).collect();
         if let Some(dir) = std::env::var_os("POLYG2P_RULES").filter(|d| !d.is_empty()) {
             for f in std::fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()) {
-                if f.extension().is_some_and(|x| x == "rules") {
-                    if let (Some(code), Ok(text)) = (f.file_stem().and_then(|s| s.to_str()), std::fs::read_to_string(&f)) {
+                if f.extension().is_some_and(|x| x == "rules")
+                    && let (Some(code), Ok(text)) = (f.file_stem().and_then(|s| s.to_str()), std::fs::read_to_string(&f)) {
                         let code: &'static str = Box::leak(code.to_string().into_boxed_str());
                         let text: &'static str = Box::leak(text.into_boxed_str());
                         let aliases: Vec<&str> = header(text, "alias").unwrap_or("").split_whitespace().collect();
                         v.retain(|e| e.code != code);
                         v.push(Entry::new((code, header(text, "name").unwrap_or(code), aliases.leak(), header(text, "script").unwrap_or("Latn"), text)));
                     }
-                }
             }
         }
         v.sort_by_key(|e| e.code);
@@ -363,7 +362,7 @@ impl Parser {
 
     /// Parse one side of a context, or the left side of a rule.
     fn pattern(&mut self, s: &str, phon: bool) -> Result<Vec<El>, String> {
-        let cs: Vec<char> = crate::chars::vec(&s);
+        let cs: Vec<char> = crate::chars::vec(s);
         let mut out: Vec<El> = Vec::new();
         let mut i = 0;
         let mut neg = false;
@@ -579,7 +578,7 @@ impl Parser {
         let sizes: Vec<usize> = lhs.iter().filter_map(|e| if let El::Class(m, ..) = e { Some(m.len()) } else { None }).collect();
         let mut out = Vec::new();
         if rhs != "0" {
-            let cs: Vec<char> = crate::chars::vec(&rhs);
+            let cs: Vec<char> = crate::chars::vec(rhs);
             let (mut i, mut nth, mut st) = (0, 0usize, None);
             while i < cs.len() {
                 match cs[i] {
@@ -787,7 +786,7 @@ impl Rules {
                                 "ties" => p.r.keep_ties = v == "yes",
                                 "accents" => {
                                     for t in v.split_whitespace() {
-                                        let c: Vec<char> = crate::chars::vec(&t);
+                                        let c: Vec<char> = crate::chars::vec(t);
                                         let [a, ':', b] = c[..] else { return Err("accents is LETTER:LETTER, separated by spaces".into()) };
                                         p.r.accents_same.push((a, b));
                                     }
@@ -799,7 +798,7 @@ impl Rules {
                                 "accents_suffix" => p.r.accents_suffix = v.split_whitespace().collect(),
                                 "typed" => {
                                     for t in v.split_whitespace() {
-                                        let c: Vec<char> = crate::chars::vec(&t);
+                                        let c: Vec<char> = crate::chars::vec(t);
                                         let [a, ':', b] = c[..] else { return Err("typed is CHARACTER:LETTER, separated by spaces".into()) };
                                         if !b.is_alphabetic() || a.is_alphabetic() {
                                             return Err(format!("typed {t}: from a character that is not a letter to one that is"));
@@ -1447,7 +1446,7 @@ impl Rules {
         if self.text.is_empty() && !quotes && !ordinals && (self.typed.is_empty() || !text.contains(|c| self.typed.iter().any(|(a, _)| *a == c))) {
             return original.into();
         }
-        let mut cs: Vec<char> = crate::chars::vec(&text);
+        let mut cs: Vec<char> = crate::chars::vec(text);
         if !self.text.is_empty() {
             let mut w: Vec<Seg> = cs.iter().map(|&c| Seg { u: c as u32, s: 0 }).collect();
             for r in &self.text {
@@ -1507,7 +1506,7 @@ impl Rules {
                 }
                 for mark in ['\'', '’'] {
                     let same: Vec<(usize, bool)> = edges.iter().copied().filter(|&(i, _)| cs[i] == mark).collect();
-                    if same.len() % 2 == 0 && same.iter().enumerate().all(|(n, &(_, opens))| opens == (n % 2 == 0)) {
+                    if same.len().is_multiple_of(2) && same.iter().enumerate().all(|(n, &(_, opens))| opens == (n % 2 == 0)) {
                         same.iter().for_each(|&(i, _)| cs[i] = '"');
                     }
                 }
@@ -1596,7 +1595,7 @@ impl Rules {
             return None;
         }
         let (joined, days) = (self.num.contains_key("%ordinal"), self.num.contains_key("%day"));
-        let cs: Vec<char> = crate::chars::vec(&text);
+        let cs: Vec<char> = crate::chars::vec(text);
         let mut out = String::with_capacity(text.len());
         let mut i = 0;
         while i < cs.len() {
@@ -1839,7 +1838,7 @@ impl Rules {
             d
         };
         let two = |t: &str| t.replace('←', "<").replace('→', ">").matches(['<', '>']).count() >= 4;
-        if k > 0 && two(rules[k].text) && n % div(&rules[k]) == 0 && rules[k].base % div(&rules[k]) != 0 {
+        if k > 0 && two(rules[k].text) && n.is_multiple_of(div(&rules[k])) && rules[k].base % div(&rules[k]) != 0 {
             k -= 1;
         }
         let r = &rules[k];
@@ -1856,7 +1855,7 @@ impl Rules {
         }
         // `numbers = `: a rule that would leave out part of the number (21 by `20: twenty`, 400 by an empty line) has no word for it
         if self.numbers.is_some() && set == self.num_main && !text.contains('=') {
-            let lost = n != r.base && (n / d != r.base / d && !text.contains('<') || n % d != 0 && !text.contains('>'));
+            let lost = n != r.base && (n / d != r.base / d && !text.contains('<') || !n.is_multiple_of(d) && !text.contains('>'));
             if lost || n > 0 && text.is_empty() {
                 return false;
             }
@@ -1866,7 +1865,7 @@ impl Rules {
         while i < text.len() {
             let c = text[i..].chars().next().unwrap();
             match c {
-                '[' => skip = n % d == 0,
+                '[' => skip = n.is_multiple_of(d),
                 ']' => skip = false,
                 '<' | '>' | '=' => {
                     let Some(e) = text[i + 1..].find(c).map(|e| e + i + 1) else { return false };

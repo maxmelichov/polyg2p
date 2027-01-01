@@ -107,13 +107,13 @@ fn enumerate() -> Vec<String> {
         for v in choose(&[onset, place, height, phonation, nasal, syllabic, release, SECOND, short], 3) {
             let [on, pl, he, ph, na, sy, re, se, le] = v[..] else { continue };
             // secondary articulation before the release, marks on the letter
-            let (mark, re) = if re.chars().all(|c| c >= '\u{300}' && c <= '\u{36F}') { (re, "") } else { ("", re) };
+            let (mark, re) = if re.chars().all(|c| ('\u{300}'..='\u{36F}').contains(&c)) { (re, "") } else { ("", re) };
             let (breve, le) = if le == "\u{306}" { (le, "") } else { ("", le) };
             // three additions only where languages stack them: secondary articulation with a dental or retracted place,
             // a plain release, or length
             let extra = v.iter().filter(|x| !x.is_empty()).count();
             let rare = !on.is_empty() || !ph.is_empty() || !he.is_empty() || !na.is_empty() || !sy.is_empty() || !breve.is_empty() || !mark.is_empty() || le == "ˑ" || matches!(re, "ⁿ" | "ˡ");
-            if (extra == 3 && (rare || se.is_empty() || !matches!(pl, "" | "\u{32A}" | "\u{320}") || !matches!(re, "" | "ʰ" | "ʱ" | "ʼ"))) || (extra == 2 && rare && (se == "ʲʷ" || breve != "" || le == "ˑ" || matches!(re, "ⁿ" | "ˡ")) && !(!ph.is_empty() && breve.is_empty() && le != "ˑ" && !matches!(re, "ⁿ" | "ˡ" | "ʰ"))) {
+            if (extra == 3 && (rare || se.is_empty() || !matches!(pl, "" | "\u{32A}" | "\u{320}") || !matches!(re, "" | "ʰ" | "ʱ" | "ʼ"))) || (extra == 2 && rare && (se == "ʲʷ" || !breve.is_empty() || le == "ˑ" || matches!(re, "ⁿ" | "ˡ")) && !(!ph.is_empty() && breve.is_empty() && le != "ˑ" && !matches!(re, "ⁿ" | "ˡ" | "ʰ"))) {
                 continue;
             }
             all.push(format!("{on}{}{pl}{he}{ph}{na}{sy}{mark}{breve}{se}{re}{le}", s.symbol));
@@ -138,7 +138,7 @@ fn enumerate() -> Vec<String> {
             if on == "ʰ" && !voiceless {
                 continue;
             }
-            let (mark, re) = if re.chars().all(|c| c >= '\u{300}' && c <= '\u{36F}') { (re, "") } else { ("", re) };
+            let (mark, re) = if re.chars().all(|c| ('\u{300}'..='\u{36F}').contains(&c)) { (re, "") } else { ("", re) };
             // a phonation type runs through both halves, tension is written on the closure
             let half = if mark == "\u{348}" { "" } else { mark };
             all.push(format!("{on}{a}{mark}\u{361}{b}{half}{se}{re}{le}"));
@@ -235,7 +235,7 @@ fn enumerate() -> Vec<String> {
     for a in ["i", "y", "u", "ɯ", "ɨ", "e", "o"] {
         for &b in &plain {
             for c in ["i", "u", "ɯ", "y", "ə", "e", "o", "a"] {
-                if a.chars().next() != Some(b) && c.chars().next() != Some(b) {
+                if !a.starts_with(b) && !c.starts_with(b) {
                     all.push(format!("{a}\u{32F}{b}{c}\u{32F}"));
                 }
             }

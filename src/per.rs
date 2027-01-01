@@ -245,7 +245,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let rows = rows(lang)?;
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { c: Cursor(&c), lang };
     let mut out = String::with_capacity(text.len() + 32);
     let mut done = 0;

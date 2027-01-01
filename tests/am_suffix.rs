@@ -20,7 +20,8 @@ fn no_pack_is_the_plain_reading() {
     let plain = G2p::new(None);
     let none = G2p::new(None).with_amharic(am::Gem::from_packs(None, None).with_suffix_pack(None));
     // the pack adds only what the built-in rules do not have
-    for s in ["ሰላም ከተማ።"] {
+    {
+        let s = "ሰላም ከተማ።";
         assert_eq!(plain.phonemize(s, Lang::Am), none.phonemize(s, Lang::Am));
     }
 }

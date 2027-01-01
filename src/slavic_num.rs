@@ -254,7 +254,7 @@ fn unit(lang: Lang, v: u64, c: Case, g: Gen) -> Option<String> {
                 let st = if v == 30 { "trzydz" } else { "czterdz" };
                 format!("{st}{}", if c == N && !p { "ieści" } else if c == I { "iestoma" } else { "iestu" })
             }
-            50..=90 if v % 10 == 0 => {
+            50..=90 if v.is_multiple_of(10) => {
                 let st = ["pięć", "sześć", "siedem", "osiem", "dziewięć"][(v / 10 - 5) as usize];
                 format!("{st}{}", if c == N && !p { "dziesiąt" } else if c == I { "dziesięcioma" } else { "dziesięciu" })
             }
@@ -578,9 +578,9 @@ pub(crate) fn ordinal(lang: Lang, n: u64, o: Form) -> Option<String> {
         return word(n);
     }
     let mut out: Vec<String> = Vec::new();
-    let comp = if n % 1000 == 0 { n } else if n % 100 == 0 { n % 1000 } else if n % 100 < 20 || n % 10 == 0 { n % 100 } else { n % 10 };
+    let comp = if n.is_multiple_of(1000) { n } else if n.is_multiple_of(100) { n % 1000 } else if n % 100 < 20 || n.is_multiple_of(10) { n % 100 } else { n % 10 };
     let mut head = n - comp;
-    if head > 0 && matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk) && comp < 10 && head % 100 != 0 {
+    if head > 0 && matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk) && comp < 10 && !head.is_multiple_of(100) {
         let tens = head % 100;
         if head - tens > 0 {
             out.push(card(lang, head - tens, N, Gen::M)?);
@@ -1296,7 +1296,7 @@ impl Pass<'_> {
             || matches!(noun, "ієн" | "єн" | "євро" | "осіб" | "грн" | "миль" | "міль" | "недель" | "еўра" | "км" | "кг" | "м" | "г" | "руб")
             || (1..=4).contains(&last) && !(11..=14).contains(&(n % 100)) && noun.chars().count() > 3 && noun.ends_with(['а', 'я', 'ы', 'и', 'і', 'ь']);
         // смотрел 1917, в 1492 Антонио: a year or a name
-        if !counted && (self.t.get(k).is_some_and(|t| t.k == K::Word) && preposition(lang, self.word(k)).is_none() && !conjunction(lang, self.word(k)) || (1100..2100).contains(&n) && n % 100 != 0) {
+        if !counted && (self.t.get(k).is_some_and(|t| t.k == K::Word) && preposition(lang, self.word(k)).is_none() && !conjunction(lang, self.word(k)) || (1100..2100).contains(&n) && !n.is_multiple_of(100)) {
             return false;
         }
         // 1000 или 1200
@@ -1316,7 +1316,7 @@ impl Pass<'_> {
         let far = matches!(noun, "метров" | "километров" | "миль" | "шагов" | "км" | "м" | "метрів" | "кілометрів" | "кроків" | "метраў" | "кіламетраў" | "міль" | "крокаў");
         match (lang, gov) {
             (Lang::Ru, "через" | "спустя" | "сквозь" | "про") | (Lang::Uk, "через" | "крізь" | "про" | "понад") | (Lang::Be, "праз" | "пра" | "скрозь") => return true,
-            (_, "за" | "на") | (Lang::Ru, "под") | (Lang::Uk, "під") | (Lang::Be, "пад") => return counted || self.word(k).is_empty() && n % 100 == 0,
+            (_, "за" | "на") | (Lang::Ru, "под") | (Lang::Uk, "під") | (Lang::Be, "пад") => return counted || self.word(k).is_empty() && n.is_multiple_of(100),
             // увеличить в 1000 раз; в тысяче километров от is a place
             (Lang::Ru, "в" | "во") | (Lang::Uk, "у" | "в" | "уві") | (Lang::Be, "у" | "ў" | "ва") => {
                 let size = ["длин", "высот", "глубин", "ширин", "рассто", "дистанци", "пут", "марш", "поход", "падарож", "шлях", "даўжын", "вышын", "глыбін", "шырын", "адлегласц", "довжин", "висот", "глибин", "відстан", "подорож", "похід", "поход"].iter().any(|s| self.prev(j, 2).starts_with(s));
@@ -1869,7 +1869,7 @@ impl Pass<'_> {
         if matches!(lang, Lang::Uk | Lang::Be) && s == "х" && (2..=4).contains(&n) {
             return Some((card(lang, n, G, Gen::M)?, w.e));
         }
-        if matches!(lang, Lang::Ru | Lang::Uk) && (5..=1000).contains(&n) && n % 1000 != 0 {
+        if matches!(lang, Lang::Ru | Lang::Uk) && (5..=1000).contains(&n) && !n.is_multiple_of(1000) {
             let c = match s {
                 "ти" | "и" => Some(G),
                 "ми" if matches!(n % 10, 7 | 8) && n % 100 / 10 != 1 => Some(G),
@@ -1889,7 +1889,7 @@ impl Pass<'_> {
                 "м" | "ым" | "ім" => Some(L),
                 "я" | "ая" => Some(Nf),
                 "ю" | "ую" => Some(Af),
-                "е" | "ае" => Some(if n % 10 == 0 && n >= 1000 { Pn } else { Nn }),
+                "е" | "ае" => Some(if n.is_multiple_of(10) && n >= 1000 { Pn } else { Nn }),
                 "й" | "ай" => Some(Lf),
                 "х" | "ых" => Some(Pg),
                 _ => None,
@@ -1899,7 +1899,7 @@ impl Pass<'_> {
             }
         }
         // sk 70-tych, 1970-tych rokov: the ordinal of the tens
-        if lang == Lang::Sk && n % 10 == 0 {
+        if lang == Lang::Sk && n.is_multiple_of(10) {
             use Form::*;
             let o = match s {
                 "tych" => Some(Pg),
@@ -2109,7 +2109,7 @@ fn compound(lang: Lang, n: u64) -> Option<String> {
             (Lang::Pl, 200..=900) => return None,
             (Lang::Pl, _) => format!("{}o", unit(lang, v, I, Gen::M)?.trim_end_matches("oma")),
             (Lang::Cs, 1) => "jedno".into(),
-            (Lang::Cs, 2 | 3 | 4) => unit(lang, v, G, Gen::M)?,
+            (Lang::Cs, 2..=4) => unit(lang, v, G, Gen::M)?,
             (Lang::Cs, 100) => "sto".into(),
             (Lang::Cs, 5..=90) => unit(lang, v, G, Gen::M)?,
             (Lang::Sk, 1) => "jedno".into(),
@@ -2126,7 +2126,7 @@ fn compound(lang: Lang, n: u64) -> Option<String> {
         })
     };
     if lang == Lang::Lv && n > 9 {
-        return Some(crate::lv::cardinal(n as u128).concat()).filter(|_| n < 100 && (n < 20 || n % 10 == 0));
+        return Some(crate::lv::cardinal(n as u128).concat()).filter(|_| n < 100 && (n < 20 || n.is_multiple_of(10)));
     }
     if lang == Lang::Sl {
         return part(n);
@@ -2138,7 +2138,7 @@ fn compound(lang: Lang, n: u64) -> Option<String> {
     let r = n % 100;
     if r >= 20 {
         out += &part(r / 10 * 10)?;
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out += &part(r % 10)?;
         }
     } else if r > 0 {
@@ -2240,7 +2240,7 @@ pub(crate) fn ord_lv(n: u64, end: &str) -> Option<String> {
     const ORD: [&str; 10] = ["pirm", "otr", "treš", "ceturt", "piekt", "sest", "septīt", "astot", "devīt", "desmit"];
     let (o, t) = (n % 10, n % 100);
     // treš- keeps its š before a front vowel only in the bare definite forms: trešais, trešā, trešajā
-    let (head, st) = if n % 100 == 0 {
+    let (head, st) = if n.is_multiple_of(100) {
         return None;
     } else if (11..=19).contains(&t) || o == 0 {
         (n - t, crate::lv::cardinal(t as u128).concat())
@@ -2259,12 +2259,12 @@ fn lv_head(n: u64) -> String {
         1 => v.push("tūkstoš".to_string()),
         k => v.extend(crate::lv::cardinal(k as u128 * 1000)),
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         let h = n % 1000 / 100;
         if h > 0 {
             v.push(format!("{}simt", if h == 1 { "" } else { LV[h as usize - 1] }));
         }
-        if n % 100 > 0 {
+        if !n.is_multiple_of(100) {
             v.extend(crate::lv::cardinal((n % 100) as u128));
         }
     }
@@ -2306,7 +2306,7 @@ const COUNTED: &[(Lang, &[&str], [&str; 4])] = &[
 /// Abbreviations that lean on a number (`5 млн`, uk be: `2020 р.`, `XX ст.`; cs sk: `v r. 1945`) and a few that end a list, written
 /// out in the case of the sentence. The others are expanded in `norm.rs`.
 fn abbreviations(text: &str, lang: Lang) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let mut at = 0;
@@ -2581,7 +2581,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     }
     let expanded = abbreviations(text, lang);
     let text = expanded.as_deref().unwrap_or(text);
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { lang, c: Cursor(&c), t: tokenize(&c) };
     let mut out = String::with_capacity(text.len() * 2);
     let (mut at, mut changed) = (0, expanded.is_some());

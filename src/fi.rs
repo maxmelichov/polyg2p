@@ -1009,7 +1009,7 @@ fn numeral_parts(c: &[char], out: &mut Vec<usize>) -> bool {
         return true;
     }
     for m in NUMERAL {
-        let mc: Vec<char> = crate::chars::vec(&m);
+        let mc: Vec<char> = crate::chars::vec(m);
         if c.len() >= mc.len() && c[..mc.len()] == mc[..] {
             let before = out.len();
             out.push(mc.len());
@@ -1278,7 +1278,7 @@ fn merge_geminates(s: &str) -> String {
     let mut out = String::with_capacity(s.len());
     let mut prev: Option<char> = None; // the consonant just written
     let mut long = false;
-    let ch: Vec<char> = crate::chars::vec(&s);
+    let ch: Vec<char> = crate::chars::vec(s);
     for (i, &c) in ch.iter().enumerate() {
         let cons = !"aeiouyæøɪˈˌː ".contains(c) && !"ʦʧʤ".contains(c);
         // a t before s/ʃ starts the affricate (Moskovitz = ɪt + ts), not a seam
@@ -1315,7 +1315,7 @@ fn word_inner(w: &str) -> String {
         let mut out = String::new();
         for (k, p) in lw
             .split('-')
-            .filter(|p| p.chars().any(|c| crate::chars::letter(c)))
+            .filter(|p| p.chars().any(crate::chars::letter))
             .enumerate()
         {
             let s = word(p);
@@ -1438,7 +1438,7 @@ fn fold_letters(lw: &str) -> String {
 /// n before k/ɡ is ŋ and before p/b is m, also across compound parts and
 /// stress marks (suomeŋkielinen, eteːmpæin), as espeak writes them.
 fn assimilate_nasals(s: &str) -> String {
-    let ch: Vec<char> = crate::chars::vec(&s);
+    let ch: Vec<char> = crate::chars::vec(s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in ch.iter().enumerate() {
         if c == 'n' && (i == 0 || ch[i - 1] != 'n') {
@@ -1513,7 +1513,7 @@ pub fn spell_acronym(w: &str) -> String {
 }
 
 fn syllables(w: &str) -> usize {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     units(&c, None)
         .iter()
         .filter(|u| matches!(u, Unit::V(..)))
@@ -1570,7 +1570,7 @@ fn sti_adverb(src: &str) -> bool {
     {
         return false;
     }
-    let c: Vec<char> = crate::chars::vec(&src);
+    let c: Vec<char> = crate::chars::vec(src);
     let m = c.len() - 3; // the stem before -sti
     if m < 3 {
         return false;
@@ -1618,7 +1618,7 @@ fn e_trigger(src: &str) -> bool {
     if src.ends_with("ie") {
         return src.ends_with("aie") || src.ends_with("säie") || src == "hie";
     }
-    let c: Vec<char> = crate::chars::vec(&src);
+    let c: Vec<char> = crate::chars::vec(src);
     !c[c.len().saturating_sub(4)..]
         .iter()
         .any(|x| matches!(x, 'b' | 'c' | 'f' | 'g' | 'q' | 'w' | 'x' | 'z' | 'š' | 'ž'))
@@ -1631,7 +1631,7 @@ fn e_trigger(src: &str) -> bool {
 /// vowel after a consonant; nouns that end this way are compounds of sota,
 /// rata, pata … (maailmansota, junarata), kept out by their length.
 fn ta_trigger(src: &str, n: usize) -> bool {
-    let c: Vec<char> = crate::chars::vec(&src);
+    let c: Vec<char> = crate::chars::vec(src);
     let m = c.len();
     if m < 4 || !matches!(c[m - 1], 'a' | 'ä') {
         return false;
@@ -1799,7 +1799,7 @@ fn below_100(n: u128, out: &mut String) {
     } else {
         out.push_str(ONES[(n / 10) as usize]);
         out.push_str("kymmentä");
-        if n % 10 != 0 {
+        if !n.is_multiple_of(10) {
             out.push_str(ONES[(n % 10) as usize]);
         }
     }
@@ -1974,7 +1974,7 @@ fn case_below_100(n: u128, case: Case, out: &mut Vec<String>) {
         _ => {
             out.push(inflect(&CARD[(n / 10) as usize], case, false));
             out.push(inflect(&TEN, case, true));
-            if n % 10 != 0 {
+            if !n.is_multiple_of(10) {
                 out.push(inflect(&CARD[(n % 10) as usize], case, false));
             }
         }
@@ -2025,7 +2025,7 @@ fn cardinal_morphemes(n: u128, case: Case) -> Option<Vec<Vec<String>>> {
             out.push(vec![inflect(&MILLION, case, true)]);
         }
     }
-    if n % 1_000_000 > 0 {
+    if !n.is_multiple_of(1_000_000) {
         out.push(case_below_million(n % 1_000_000, case));
     }
     Some(out)
@@ -2068,7 +2068,7 @@ fn ordinal_morphemes(n: u128, case: Case) -> Option<Vec<String>> {
         _ => {
             out.push(inflect(inner(r / 10), case, false));
             out.push(inflect(&ORD_TEN, case, false));
-            if r % 10 != 0 {
+            if !r.is_multiple_of(10) {
                 out.push(inflect(&ORD[(r % 10) as usize], case, false));
             }
         }
@@ -2370,8 +2370,8 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
     };
     match &toks[i] {
         Tok::Num(n) => {
-            if digits(n) && n.len() <= 9 {
-                if let Some((case, ord)) = colon_ending().and_then(colon_case) {
+            if digits(n) && n.len() <= 9
+                && let Some((case, ord)) = colon_ending().and_then(colon_case) {
                     let v: u128 = n.parse().ok()?;
                     let w = if ord {
                         vec![numeral_piece(&ordinal_morphemes(v, case)?)]
@@ -2380,12 +2380,10 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
                     };
                     return Some((w, 3));
                 }
-            }
-            if n.contains(':') || clock_context(toks, i, prev, 0) {
-                if let Some(w) = clock(n) {
+            if (n.contains(':') || clock_context(toks, i, prev, 0))
+                && let Some(w) = clock(n) {
                     return Some((words(w), 1));
                 }
-            }
             let dot = toks.get(i + 1) == Some(&Tok::Punct('.'));
             let next = if dot { after(i + 2) } else { None };
             let next_lower = matches!(next, Some((_, Tok::Word(w))) if lower_initial(w) && w.chars().count() > 1);
@@ -2405,28 +2403,22 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
             }
             // 1.–3. luokan: the first ordinal of a range takes the case of the noun
             // after the second
-            if digits(n) && n.len() <= 3 && dot {
-                if let Some((j, Tok::Num(m))) = next {
-                    if digits(m) && m.len() <= 3 && toks.get(j + 1) == Some(&Tok::Punct('.')) {
-                        if let Some((_, Tok::Word(w))) = after(j + 2) {
-                            if lower_initial(w) && w.chars().count() > 1 {
+            if digits(n) && n.len() <= 3 && dot
+                && let Some((j, Tok::Num(m))) = next
+                    && digits(m) && m.len() <= 3 && toks.get(j + 1) == Some(&Tok::Punct('.'))
+                        && let Some((_, Tok::Word(w))) = after(j + 2)
+                            && lower_initial(w) && w.chars().count() > 1 {
                                 let case = Case::Nom; // no case guess from the noun's ending
                                 return Some((vec![numeral_piece(&ordinal_morphemes(n.parse().ok()?, case)?)], 2));
                             }
-                        }
-                    }
-                }
-            }
             // 3:2, a score: both numbers, no colon
-            if digits(n) && n.len() <= 3 && toks.get(i + 1) == Some(&Tok::Punct(':')) {
-                if let Some(Tok::Num(m)) = toks.get(i + 2) {
-                    if digits(m) && m.len() <= 2 {
+            if digits(n) && n.len() <= 3 && toks.get(i + 1) == Some(&Tok::Punct(':'))
+                && let Some(Tok::Num(m)) = toks.get(i + 2)
+                    && digits(m) && m.len() <= 2 {
                         let mut w = cardinal(n.parse().ok()?);
                         w.extend(cardinal(m.parse().ok()?));
                         return Some((words(w), 3));
                     }
-                }
-            }
             // 5. luokka, 12. joulukuuta: a number, a period and a lower-case word
             if digits(n) && n.len() <= 3 && dot && next_lower {
                 let Some((_, Tok::Word(w))) = next else { return None };
@@ -2457,8 +2449,8 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
         }
         Tok::Word(w) => {
             // m2, km2, cm3: square and cubic units, the exponent glued to the symbol
-            if let (Some(Tok::Num(e)), Some(Tok::Num(n))) = (toks.get(i + 1), toks[..i].iter().rev().find(|t| !matches!(t, Tok::Sep))) {
-                if matches!(e.as_str(), "2" | "3") {
+            if let (Some(Tok::Num(e)), Some(Tok::Num(n))) = (toks.get(i + 1), toks[..i].iter().rev().find(|t| !matches!(t, Tok::Sep)))
+                && matches!(e.as_str(), "2" | "3") {
                     let base = match w.as_str() {
                         "m" => Some(("metri", "metriä")),
                         "km" => Some(("kilometri", "kilometriä")),
@@ -2472,7 +2464,6 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
                         return Some((vec![Piece::Word(u)], 2));
                     }
                 }
-            }
             // EU:n, USA:ssa, A:n: the letter names, then the ending
             if let Some(e) = colon_ending() {
                 let upper = w.chars().count() <= 6 && w.chars().all(|c| c.is_uppercase());
@@ -2489,13 +2480,11 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
             }
             // a unit right after a number
             let before = toks[..i].iter().rev().find(|t| !matches!(t, Tok::Sep));
-            if let Some(Tok::Num(n)) = before {
-                if toks.get(i + 1) != Some(&Tok::Punct(':')) {
-                    if let Some(u) = unit(w, n == "1") {
+            if let Some(Tok::Num(n)) = before
+                && toks.get(i + 1) != Some(&Tok::Punct(':'))
+                    && let Some(u) = unit(w, n == "1") {
                         return Some((vec![Piece::Word(u.to_string())], 1));
                     }
-                }
-            }
             // an abbreviation with its period
             if toks.get(i + 1) == Some(&Tok::Punct('.')) {
                 let next = after(i + 2);
@@ -2520,7 +2509,7 @@ pub fn expand_token(toks: &[Tok], i: usize, prev: &str) -> Option<(Vec<Piece>, u
 /// name that ends in a consonant the ending comes through a doubled consonant
 /// and ä, as it is spoken (PS:n -> pee-ässän, MM:ssä -> äm-ämmässä).
 fn acronym_case(lw: &str, ending: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let mut out = spell(&c);
     let mut tail = String::new();
     match c.last() {
@@ -2578,7 +2567,7 @@ pub fn prenormalize(text: &str) -> Cow<'_, str> {
     if !text.chars().any(|c| c.is_ascii_digit()) {
         return Cow::Borrowed(text);
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let n = c.len();
     let digit = |i: usize| c.get(i).is_some_and(|x| x.is_ascii_digit());
     let mut out = String::with_capacity(text.len() + 16);

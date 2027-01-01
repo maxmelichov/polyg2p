@@ -44,7 +44,7 @@ pub fn own_groups(text: &str, lang: Lang) -> std::borrow::Cow<'_, str> {
     let comma = decimal_point(lang);
     // (ru.rs groups by spaces only)
     let (thou, dec) = if comma { (',', '.') } else if lang == Lang::Ru { ('\u{A0}', ',') } else { ('.', ',') };
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let run = |i: usize| c.get(i..).map_or(0, |r| r.iter().take_while(|&&x| digit(x)).count());
     let mut out: Option<Vec<char>> = None;
     let mut i = 0;
@@ -98,7 +98,7 @@ pub fn lend_signs(text: &str, lang: Lang) -> Option<String> {
     use crate::ruleset::{lend, lend_sign, LENT_SIGNS};
     let r = lang.rule_file()?.rules();
     r.numbers?;
-    if !crate::chars::has_digit(text) || !text.contains(|c: char| matches!(c, '-' | '\u{2212}' | '%' | '°' | 'm' | 'g' | 'l')) {
+    if !crate::chars::has_digit(text) || !text.contains(['-', '\u{2212}', '%', '°', 'm', 'g', 'l']) {
         return None;
     }
     // (these three write their own signs out)
@@ -115,7 +115,7 @@ pub fn lend_signs(text: &str, lang: Lang) -> Option<String> {
         }
     };
     let lends = |s: &str| !has(lang, s) && crate::ruleset::lenders(lang).any(|l| has(l, s));
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let at = |i: usize| c.get(i).copied().unwrap_or(' ');
     let digit = |i: usize| at(i).is_ascii_digit();
     let space = |x: char| matches!(x, ' ' | '\u{A0}' | '\u{202F}');
@@ -185,7 +185,7 @@ pub(crate) fn value(s: &str, lang: Lang) -> Option<(u128, Option<String>)> {
     let (thou, dec) = if comma_thousands(lang) || rw_comma { (',', '.') } else { ('.', ',') };
     let mut int_part = String::new();
     let mut frac: Option<String> = None;
-    let groups: Vec<&str> = s.split(|c| c == thou || c == '\u{202F}' || c == '\u{00A0}' || c == '\'').collect();
+    let groups: Vec<&str> = s.split([thou, '\u{202F}', '\u{00A0}', '\'']).collect();
     let glen = |g: &str| g.split(dec).next().unwrap_or("").len();
     // (es 0.500 is a decimal)
     let western = groups.len() > 1 && groups[1..].iter().all(|g| glen(g) == 3) && !(lang == Lang::Es && groups[0] == "0");
@@ -266,8 +266,8 @@ pub(crate) fn expand_before(tok: &str, lang: Lang, prev: &str, next: &str, count
     }
     for suf in ["st", "nd", "rd", "th"] {
         if let Some(digits) = lower.strip_suffix(suf) {
-            if digits.chars().all(|c| c.is_ascii_digit()) {
-                if let Ok(n) = digits.parse::<u128>() {
+            if digits.chars().all(|c| c.is_ascii_digit())
+                && let Ok(n) = digits.parse::<u128>() {
                     let mut words = cardinal(n, lang);
                     if lang == Lang::En {
                         en_ordinal(&mut words);
@@ -275,7 +275,6 @@ pub(crate) fn expand_before(tok: &str, lang: Lang, prev: &str, next: &str, count
                     out.extend(words);
                     return;
                 }
-            }
             let _ = prev;
         }
     }
@@ -489,8 +488,8 @@ pub fn currency(sym: char, tok: &str, scale: &[&'static str], lang: Lang, out: &
 }
 
 fn expand_plain(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<String>) {
-    if let Some((h, m)) = tok.split_once(':') {
-        if let (Ok(h), Ok(m)) = (h.parse::<u128>(), m.parse::<u128>()) {
+    if let Some((h, m)) = tok.split_once(':')
+        && let (Ok(h), Ok(m)) = (h.parse::<u128>(), m.parse::<u128>()) {
             out.extend(cardinal(h, lang));
             if m == 0 {
                 if lang == Lang::En && next.is_empty() {
@@ -510,7 +509,6 @@ fn expand_plain(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Str
             }
             return;
         }
-    }
     let Some((n, frac)) = value(tok, lang) else {
         for d in tok.chars().filter(|c| c.is_ascii_digit()) {
             out.extend(cardinal(d as u128 - '0' as u128, lang));
@@ -518,12 +516,11 @@ fn expand_plain(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Str
         return;
     };
     let plain = !tok.contains(|c: char| !c.is_ascii_digit());
-    if plain && tok.len() == 4 && frac.is_none() {
-        if let Some(y) = year(n, lang) {
+    if plain && tok.len() == 4 && frac.is_none()
+        && let Some(y) = year(n, lang) {
             out.extend(y);
             return;
         }
-    }
     if plain && tok.len() > 1 && tok.starts_with('0') {
         // codes / phone numbers: digit by digit
         for d in tok.chars() {
@@ -976,7 +973,7 @@ fn en_below_1000(g: u32, out: &mut Vec<String>) {
     }
     if r >= 20 {
         out.push(EN_TENS[(r / 10) as usize].into());
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(EN_ONES[(r % 10) as usize].into());
         }
     } else if r > 0 {
@@ -1026,7 +1023,7 @@ fn es_below_1000(g: u32, last: bool, out: &mut Vec<String>) {
         out.push(one(ES_ONES[r as usize]));
     } else {
         out.push(ES_TENS[(r / 10) as usize].into());
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push("y".into());
             out.push(one(ES_ONES[(r % 10) as usize]));
         }
@@ -1291,7 +1288,7 @@ mod tests {
             }
         }
         // largest value each of the five still reads as a number, and the first it spells out
-        assert_eq!(e("999999999999999999999999", Lang::Fr).split(' ').last(), Some("neuf-cent-quatre-vingt-dix-neuf-mille-neuf-cent-quatre-vingt-dix-neuf"));
+        assert_eq!(e("999999999999999999999999", Lang::Fr).split(' ').next_back(), Some("neuf-cent-quatre-vingt-dix-neuf-mille-neuf-cent-quatre-vingt-dix-neuf"));
         assert_eq!(e("1000000000000000000000000", Lang::Fr), format!("un{}", " zéro".repeat(24)));
         assert_eq!(e("1000000000000000", Lang::Uk), format!("один{}", " нуль".repeat(15)));
         assert_eq!(e("1000000000000000000000", Lang::Tr), format!("bir{}", " sıfır".repeat(21)));

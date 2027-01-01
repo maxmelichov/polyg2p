@@ -274,7 +274,7 @@ fn regional(s: &[char], tone: u8, func: bool, r: Region) -> Option<String> {
         ("iə", "w") => v = "i",  // yêu iw
         ("yə", "j") => v = "y",  // người ŋyj
         ("uə", "j") => v = "u",  // tuổi t̪uj
-        ("iə", "") if south && matches!(fin, "m" | "p") && on != "" => v = "i", // tiếp t̪ip
+        ("iə", "") if south && matches!(fin, "m" | "p") && !on.is_empty() => v = "i", // tiếp t̪ip
         _ => {}
     }
     let front = matches!(v, "i" | "e");
@@ -541,7 +541,7 @@ fn loan(s: &[char], tone: u8) -> String {
             .iter()
             .enumerate()
             .map(|(i, p)| {
-                let v = p.find(|c| matches!(c, 'a' | 'e' | 'ɛ' | 'i' | 'ɔ' | 'u')).unwrap_or(0);
+                let v = p.find(['a', 'e', 'ɛ', 'i', 'ɔ', 'u']).unwrap_or(0);
                 let v = if p.starts_with("kwi") { 2 } else { v };
                 let (mark, p) = if i + 1 < n { ('ˌ', p.replace('7', "1")) } else { ('ˈ', p.to_string()) };
                 format!("{}{mark}{}", &p[..v], &p[v..])
@@ -757,13 +757,12 @@ pub fn prenormalize(text: &str) -> String {
             }
             let w: String = c[i..j].iter().collect();
             let context = matches!(before.as_str(), "kỷ" | "kỉ" | "chương" | "khóa" | "khoá" | "lần" | "phần" | "tập" | "quý" | "hạng" | "loại" | "cấp" | "quyển" | "điều" | "mục" | "bậc" | "hội" | "kỳ" | "thứ");
-            if !at(j).is_alphanumeric() && (context || j - i >= 2 && !w.contains('L')) {
-                if let Some(n) = roman(&w) {
+            if !at(j).is_alphanumeric() && (context || j - i >= 2 && !w.contains('L'))
+                && let Some(n) = roman(&w) {
                     out.push_str(&if n == 4 && before == "quý" { "tư".to_string() } else { n.to_string() });
                     i = j;
                     continue;
                 }
-            }
         }
         out.push(c[i]);
         i += 1;

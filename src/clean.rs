@@ -392,7 +392,7 @@ fn compatible(text: &str, lang: Lang) -> Option<String> {
     }
     let han = matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja);
     let rules = lang.rule_file().map(|e| e.rules());
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let at = |i: usize| c.get(i).copied().unwrap_or('\0');
     let mut out = String::with_capacity(text.len());
     let mut i = 0;
@@ -534,7 +534,7 @@ fn brackets(text: &str, lang: Lang) -> Option<String> {
     if !text.contains('[') {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let letter = |i: usize| c.get(i).is_some_and(|x| x.is_alphabetic() || is_script_mark(*x));
     let small = |i: usize| c.get(i).is_some_and(|x| x.is_lowercase());
     // the scripts without spaces have no words to join
@@ -610,7 +610,7 @@ fn apostrophes(text: &str, lang: Lang) -> Option<String> {
     if lang.rule_file().is_some() || matches!(lang, Lang::Uz | Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja) || !text.contains(sign) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let letter = |k: usize| c.get(k).is_some_and(|x| x.is_alphabetic() || is_script_mark(*x));
     let clitic = |i: usize| {
         let n = (i + 1..c.len()).take(4).take_while(|&k| letter(k)).count();
@@ -626,7 +626,7 @@ fn gender_forms(text: &str) -> Option<String> {
     if !text.contains([':', '*', '_', '/']) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -675,7 +675,7 @@ fn minus(text: &str, lang: Lang) -> Option<String> {
     let own = minus_sign(lang);
     let word = own.or_else(|| crate::text::minus_word(lang))?;
     let han = matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy | Lang::Ja);
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     // nothing but a space, a bracket or a quote before it, and no number (`10 -5 %` is a range)
     let free = |i: usize| {
@@ -883,7 +883,8 @@ mod tests {
         for t in ["™ № ª º ½ m²", "ｶﾞ ﾡ", "½ kg"] {
             assert_eq!(p(t, Lang::Es), t);
         }
-        for t in ["Ａ４ １２％ ㎏ ℃"] {
+        {
+            let t = "Ａ４ １２％ ㎏ ℃";
             assert_eq!(p(t, Lang::Ja), t);
         }
     }

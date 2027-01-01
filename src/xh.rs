@@ -364,7 +364,7 @@ fn modifier(q: u128, out: &mut Vec<String>) {
     } else if q < 100 {
         out.push("ezingamashumi".into());
         out.push(C6[(q / 10) as usize].into());
-        if q % 10 > 0 {
+        if !q.is_multiple_of(10) {
             out.push(format!("ezi{}", AFTER_NA[(q % 10) as usize]));
         }
     } else {
@@ -374,7 +374,7 @@ fn modifier(q: u128, out: &mut Vec<String>) {
             out.push("ezingamakhulu".into());
             out.push(C6[(q / 100) as usize].into());
         }
-        if q % 100 > 0 {
+        if !q.is_multiple_of(100) {
             tens_units(q % 100, Some("ezi"), out);
         }
     }
@@ -433,7 +433,7 @@ fn modifier_c6(q: u128, out: &mut Vec<String>) {
     } else if q < 100 {
         out.push("angamashumi".into());
         out.push(C6[(q / 10) as usize].into());
-        if q % 10 > 0 {
+        if !q.is_multiple_of(10) {
             out.push(format!("a{}", AFTER_NA[(q % 10) as usize]));
         }
     } else {
@@ -443,7 +443,7 @@ fn modifier_c6(q: u128, out: &mut Vec<String>) {
             out.push("angamakhulu".into());
             out.push(C6[(q / 100) as usize].into());
         }
-        if q % 100 > 0 {
+        if !q.is_multiple_of(100) {
             tens_units(q % 100, Some("a"), out);
         }
     }

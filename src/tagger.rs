@@ -100,7 +100,7 @@ fn tile4x4(a: [&[f32]; 4], b: [&[f32]; 4], k: usize) -> [f32; 16] {
 #[inline(always)]
 unsafe fn tile4x4_neon(x: [&[f32]; 4], w: [&[f32]; 4], k: usize) -> [f32; 16] {
     use std::arch::aarch64::*;
-    debug_assert!(k % 4 == 0 && x.iter().all(|s| s.len() >= k) && w.iter().all(|s| s.len() >= k));
+    debug_assert!(k.is_multiple_of(4) && x.iter().all(|s| s.len() >= k) && w.iter().all(|s| s.len() >= k));
     unsafe {
         let (mut a0, mut a1, mut a2, mut a3) = (vdupq_n_f32(0.0), vdupq_n_f32(0.0), vdupq_n_f32(0.0), vdupq_n_f32(0.0));
         let (mut a4, mut a5, mut a6, mut a7) = (vdupq_n_f32(0.0), vdupq_n_f32(0.0), vdupq_n_f32(0.0), vdupq_n_f32(0.0));
@@ -865,7 +865,7 @@ impl Tagger {
         let (hv, mut bag) = load_g2pt(bytes)?;
         let h: Header = serde_json::from_value(hv).map_err(|e| bad(&e.to_string()))?;
         let cfg = h.config.clone();
-        if cfg.d == 0 || cfg.heads == 0 || cfg.d % cfg.heads != 0 || cfg.max_len == 0 || cfg.n_vow == 0 || cfg.n_cons == 0 {
+        if cfg.d == 0 || cfg.heads == 0 || !cfg.d.is_multiple_of(cfg.heads) || cfg.max_len == 0 || cfg.n_vow == 0 || cfg.n_cons == 0 {
             return Err(bad("bad config"));
         }
         let enc = Encoder::from_bag(&mut bag, cfg.d, cfg.heads, cfg.layers, cfg.ff)?;
@@ -914,7 +914,7 @@ impl Tagger {
         };
         // the tensors the forward pass indexes must be as large as the config says
         let d = tg.cfg.d;
-        let ok = tg.emb.len() % d == 0
+        let ok = tg.emb.len().is_multiple_of(d)
             && tg.vocab.values().all(|&id| (id + 1) * d <= tg.emb.len())
             && 1 < tg.emb.len() / d
             && tg.enc.sizes_ok(&tg.cfg)
@@ -1031,7 +1031,7 @@ mod tests {
         // strided (attention-style) use: rows of length 8 inside stride-16 buffers, output offset
         let a: Vec<f32> = (0..5 * 16).map(|k| (k % 7) as f32 - 3.0).collect();
         let bm: Vec<f32> = (0..6 * 16).map(|k| (k % 5) as f32 - 2.0).collect();
-        let mut out = vec![0f32; 5 * 10];
+        let mut out = [0f32; 5 * 10];
         matmul_abt(&a[4..], 16, &bm[2..], 16, 5, 6, 8, None, &mut out[3..], 10);
         for r in 0..5 {
             for c in 0..6 {

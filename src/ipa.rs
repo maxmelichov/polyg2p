@@ -328,7 +328,7 @@ impl Spelling {
             self.chars.push(c);
             return;
         }
-        let to: Vec<char> = crate::chars::vec(&to);
+        let to: Vec<char> = crate::chars::vec(to);
         // modifier letters at the end of the replacement
         let mods = to.iter().rev().take_while(|&&m| matches!(kind(m), Some(Kind::Superscript | Kind::Diacritic)) && !is_combining_mark(m)).count();
         let split = if comb || mods < to.len() { to.len() - mods } else { 0 };

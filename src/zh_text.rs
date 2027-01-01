@@ -97,7 +97,7 @@ fn group(n: u32, out: &mut String, lead_zero: bool) {
         if d == 1 && p == 10 && !started && out.is_empty() {
             out.push('十');
         } else {
-            let two = d == 2 && (p == 1000 || p == 100 && n % 100 == 0 && !started);
+            let two = d == 2 && (p == 1000 || p == 100 && n.is_multiple_of(100) && !started);
             out.push_str(if two { "两" } else { D[d as usize] });
             out.push_str(u);
         }
@@ -131,7 +131,7 @@ pub fn cardinal(s: &str) -> String {
             group(g, &mut out, lead);
         }
         // 万亿 is written once: 一万亿, 一万零五亿
-        out.push_str(if p == 1_000_000_000_000 && (n / 100_000_000) % 10_000 != 0 { "万" } else { u });
+        out.push_str(if p == 1_000_000_000_000 && !(n / 100_000_000).is_multiple_of(10_000) { "万" } else { u });
         gap = false;
     }
     out
@@ -234,7 +234,7 @@ fn widths(text: &str, v: Variety) -> Vec<char> {
             0x2460..=0x2473 => o.extend((c as u32 - 0x245F).to_string().chars()),
             0x2474..=0x2487 => o.extend((c as u32 - 0x2473).to_string().chars()),
             // radicals that look like characters, and vulgar fractions
-            0x2F00..=0x2FD5 | 0x2E80..=0x2EFF => {
+            0x2E80..=0x2FD5 => {
                 use unicode_normalization::UnicodeNormalization;
                 o.extend(std::iter::once(c).nfkc());
             }
@@ -607,7 +607,7 @@ impl Scan<'_> {
             let decade = self.at(e + 1) == Some('代');
             let month = dig(self.c.get(e + 1));
             let year = match a.len() {
-                4 => val < 3000 && (val % 1000 != 0 || val == 2000),
+                4 => val < 3000 && (!val.is_multiple_of(1000) || val == 2000),
                 3 => matches!(prev, Some('元' | '前' | '后' | '後')),
                 2 => !decade && (a.starts_with('0') || month || val >= 50 && !matches!(self.at(e + 1), Some('前' | '后' | '後' | '来' | '來' | '的' | '历' | '歷' | '间' | '間'))),
                 _ => false,

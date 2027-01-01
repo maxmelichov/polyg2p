@@ -88,22 +88,20 @@ impl Dic {
         out.clear();
         let Some((mut b, _)) = self.unit(0) else { return };
         for (i, &c) in key.iter().enumerate() {
-            if let Some((n, chk)) = self.unit(b as usize) {
-                if b as u32 == chk && n < 0 {
+            if let Some((n, chk)) = self.unit(b as usize)
+                && b as u32 == chk && n < 0 {
                     out.push(((-n - 1) as u32, i));
                 }
-            }
             let p = b as usize + c as usize + 1;
             match self.unit(p) {
                 Some((nb, chk)) if chk == b as u32 => b = nb,
                 _ => return,
             }
         }
-        if let Some((n, chk)) = self.unit(b as usize) {
-            if b as u32 == chk && n < 0 {
+        if let Some((n, chk)) = self.unit(b as usize)
+            && b as u32 == chk && n < 0 {
                 out.push(((-n - 1) as u32, key.len()));
             }
-        }
     }
 
     /// Darts `exactMatchSearch`.
@@ -125,19 +123,17 @@ impl Dic {
         let Some((root, _)) = self.unit(0) else { return };
         let mut todo = vec![(root, Vec::new())];
         while let Some((b, key)) = todo.pop() {
-            if let Some((n, chk)) = self.unit(b as usize) {
-                if b as u32 == chk && n < 0 {
+            if let Some((n, chk)) = self.unit(b as usize)
+                && b as u32 == chk && n < 0 {
                     each(&key, (-n - 1) as u32);
                 }
-            }
             for c in 0..=255u8 {
-                if let Some((nb, chk)) = self.unit(b as usize + c as usize + 1) {
-                    if chk == b as u32 && nb >= 0 {
+                if let Some((nb, chk)) = self.unit(b as usize + c as usize + 1)
+                    && chk == b as u32 && nb >= 0 {
                         let mut k = key.clone();
                         k.push(c);
                         todo.push((nb, k));
                     }
-                }
             }
         }
     }

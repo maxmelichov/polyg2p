@@ -177,7 +177,7 @@ mod tests {
     fn a_word_heard_keeps_its_reading() {
         assert!(heard().len() > 1000);
         for (w, h) in heard() {
-            let l: Vec<char> = crate::chars::vec(&w);
+            let l: Vec<char> = crate::chars::vec(w);
             let mut f = vec![false; l.len()];
             mark(w, &l, &mut f);
             assert_eq!(&f, h, "{w}");

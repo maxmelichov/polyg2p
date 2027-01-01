@@ -244,14 +244,12 @@ fn tokens(w: &[char]) -> Vec<Tok> {
     // doubled consonants are one
     let mut v: Vec<Tok> = Vec::new();
     for tk in u {
-        if tk.k == K::C {
-            if let Some(p) = v.last() {
-                if p.k == K::C && p.ph == tk.ph && tk.ph != "ŋ" {
+        if tk.k == K::C
+            && let Some(p) = v.last()
+                && p.k == K::C && p.ph == tk.ph && tk.ph != "ŋ" {
                     v.last_mut().unwrap().w = 2;
                     continue;
                 }
-            }
-        }
         v.push(tk);
     }
     // nk is ŋk
@@ -368,7 +366,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
     // a separable prefix has the stress (opstaan, afgaan, nadeel); not insig, individu, inspekteur
     let split = |x: &&str| w.strip_prefix(*x).is_some_and(|r| r.starts_with(cons));
     let loan = ["insig", "indiw", "indus", "intel", "inter", "insek", "inten", "inval", "inst", "infl", "infr", "infil", "insp"].iter().any(|x| w.starts_with(x));
-    if now == 1 && n <= 3 && !loan && ["op", "af", "uit", "na", "toe", "in"].iter().any(|x| split(&x)) {
+    if now == 1 && n <= 3 && !loan && ["op", "af", "uit", "na", "toe", "in"].iter().any(split) {
         return Some(0);
     }
     // vermy, gely, bewys: the prefix is weak before a long vowel or a diphthong
@@ -383,7 +381,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
         return Some(1);
     }
     // -ie of diminutives (koppie, dorpie) and the endings -e -em -en -er -el -es are weak
-    let letters: Vec<char> = crate::chars::vec(&w);
+    let letters: Vec<char> = crate::chars::vec(w);
     if now == 1 && n == 2 {
         let small = matches!(letters[..], [.., a, b, 'i', 'e'] if cons(a) && cons(b)) && !w.ends_with("sie") && !w.ends_with("trie");
         if small || weak(1) && w.ends_with(['e', 'm', 'n', 'r', 'l', 's']) && !["be", "ge", "ver"].iter().any(|x| w.starts_with(x)) {
@@ -396,7 +394,7 @@ fn stressed(w: &str, p: &str, n: usize) -> Option<usize> {
 /// Voice of b, d before a voiceless consonant, also at the seam of a compound: aandklok ɑːntklɔk, veldfliek fɛltflik,
 /// subsidie sœpsidi.
 fn voiceless(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::with_capacity(p.len());
     for (i, &ch) in c.iter().enumerate() {
         let next = c[i + 1..].iter().find(|x| !matches!(x, 'ˈ' | 'ˌ'));
@@ -566,7 +564,7 @@ fn rules(w: &str) -> String {
                 let rest: Vec<char> = chars[k..].to_vec();
                 let nv = rest.iter().position(|c| "aeiouyêôëï".contains(*c)).unwrap_or(0);
                 let on: String = rest[..nv].iter().collect();
-                let dbl = on.len() == 2 && on.chars().nth(0) == on.chars().nth(1);
+                let dbl = on.len() == 2 && on.chars().next() == on.chars().nth(1);
                 let legal = !dbl && matches!(on.len(), 1)
                     || (on.len() == 2 && !dbl && (matches!(on.chars().nth(1), Some('r' | 'l' | 'w' | 'j')) || on.starts_with('s') || on == "kn" || on == "ts"))
                     || matches!(on.as_str(), "str" | "skr" | "spr" | "spl" | "skl" | "sch");

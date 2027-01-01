@@ -49,7 +49,7 @@ pub fn word(w: &str) -> String {
     while let Some(c) = it.next() {
         let hooked = match it.peek() {
             Some(&d) if c == 'k' => is_apos(d),
-            Some('k') => is_apos(c) && cs.last().map_or(true, |&p| !is_v(p)),
+            Some('k') => is_apos(c) && cs.last().is_none_or(|&p| !is_v(p)),
             _ => false,
         };
         if hooked {
@@ -156,16 +156,14 @@ pub fn word(w: &str) -> String {
     let mut out: Vec<String> = Vec::new();
     let mut prev: Option<(String, bool)> = None;
     for (s, g) in u {
-        if g {
-            if let Some((p, true)) = &prev {
-                if *p == s {
+        if g
+            && let Some((p, true)) = &prev
+                && *p == s {
                     let last = out.pop().unwrap();
                     out.push(format!("{last}ː"));
                     prev = None;
                     continue;
                 }
-            }
-        }
         out.push(s.clone());
         prev = Some((s, g));
     }
@@ -284,6 +282,33 @@ pub fn symbol(c: char) -> Option<&'static str> {
     })
 }
 
+/// A word-initial `'y` is the plain-keyboard spelling of `ƴ` (`'yan`, `'yar`, `'yanci`). The tokenizer drops a leading
+/// apostrophe that is followed by three letters (it takes it for a quote mark), which lost the glottal onset; the
+/// spelling is rewritten to `ƴ` before the words are split.
+pub fn prenormalize(text: &str) -> String {
+    let cs: Vec<char> = crate::chars::vec(text);
+    let mut out = String::with_capacity(text.len());
+    let mut i = 0;
+    while i < cs.len() {
+        let c = cs[i];
+        if matches!(c, '\'' | '’' | '‘' | '`') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y' | 'b' | 'B' | 'd' | 'D')) {
+            out.push(match cs[i + 1] {
+                'y' => 'ƴ',
+                'Y' => 'Ƴ',
+                'b' => 'ɓ',
+                'B' => 'Ɓ',
+                'd' => 'ɗ',
+                _ => 'Ɗ',
+            });
+            i += 2;
+        } else {
+            out.push(c);
+            i += 1;
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -347,31 +372,4 @@ mod tests {
         assert_eq!(cardinal(1000).join(" "), "dubu ɗaya");
         assert_eq!(cardinal(2024).join(" "), "dubu biyu da ashirin da huɗu");
     }
-}
-
-/// A word-initial `'y` is the plain-keyboard spelling of `ƴ` (`'yan`, `'yar`, `'yanci`). The tokenizer drops a leading
-/// apostrophe that is followed by three letters (it takes it for a quote mark), which lost the glottal onset; the
-/// spelling is rewritten to `ƴ` before the words are split.
-pub fn prenormalize(text: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&text);
-    let mut out = String::with_capacity(text.len());
-    let mut i = 0;
-    while i < cs.len() {
-        let c = cs[i];
-        if matches!(c, '\'' | '’' | '‘' | '`') && (i == 0 || !cs[i - 1].is_alphabetic()) && matches!(cs.get(i + 1), Some('y' | 'Y' | 'b' | 'B' | 'd' | 'D')) {
-            out.push(match cs[i + 1] {
-                'y' => 'ƴ',
-                'Y' => 'Ƴ',
-                'b' => 'ɓ',
-                'B' => 'Ɓ',
-                'd' => 'ɗ',
-                _ => 'Ɗ',
-            });
-            i += 2;
-        } else {
-            out.push(c);
-            i += 1;
-        }
-    }
-    out
 }

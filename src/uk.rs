@@ -286,11 +286,10 @@ fn load_table(tsv: &'static str) -> Table {
     let mut t = Table::default();
     for line in tsv.lines() {
         let mut f = line.split('\t');
-        if let (Some(e), Some(st)) = (f.next(), f.next()) {
-            if let Ok(st) = st.parse() {
+        if let (Some(e), Some(st)) = (f.next(), f.next())
+            && let Ok(st) = st.parse() {
                 t.insert(e, st);
             }
-        }
     }
     t
 }
@@ -474,11 +473,10 @@ fn form_in(r: &Forms, lw: &str, nv: usize, kind: impl Fn(&str) -> bool) -> Optio
         }
         for l in r.stems[at..].lines().take_while(|l| first_column(l) == start) {
             let mut f = l.split('\t').skip(1).filter_map(|x| x.parse::<usize>().ok());
-            if let (Some(k), Some(set)) = (f.next(), f.next()) {
-                if k < nv && r.ends.get(set).is_some_and(|s| s.split(' ').any(|e| e == end) && kind(s)) {
+            if let (Some(k), Some(set)) = (f.next(), f.next())
+                && k < nv && r.ends.get(set).is_some_and(|s| s.split(' ').any(|e| e == end) && kind(s)) {
                     return Some(nv - 1 - k);
                 }
-            }
         }
     }
     None
@@ -527,11 +525,10 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
 fn stem_stress(table: &Table, lw: &str, nv: usize) -> Option<usize> {
     // the first 8 to 4 letters, of a longer word
     for (k, _) in lw.char_indices().take(9).skip(4).collect::<Vec<_>>().into_iter().rev() {
-        if let Some(&st) = table.get(&lw[..k]) {
-            if (st as usize) < nv {
+        if let Some(&st) = table.get(&lw[..k])
+            && (st as usize) < nv {
                 return Some(nv - 1 - st as usize);
             }
-        }
     }
     None
 }
@@ -540,13 +537,11 @@ fn suffix_stress(table: &Table, lw: &str, nv: usize) -> Option<usize> {
     let idx: Vec<usize> = lw.char_indices().map(|(b, _)| b).collect();
     let n = idx.len();
     for k in (1..=9).rev() {
-        if n > k {
-            if let Some(&st) = table.get(&lw[idx[n - k]..]) {
-                if (st as usize) < nv {
+        if n > k
+            && let Some(&st) = table.get(&lw[idx[n - k]..])
+                && (st as usize) < nv {
                     return Some(st as usize);
                 }
-            }
-        }
     }
     None
 }
@@ -674,7 +669,7 @@ pub fn word(lw: &str) -> String {
 }
 
 fn realize(lw: &str, nv: usize, st_from_end: usize, level: u8) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let n = c.len();
     let at = |i: usize| -> char { if i < n { c[i] } else { '#' } };
     let mut segs: Vec<Seg> = Vec::with_capacity(n + 4);
@@ -684,7 +679,7 @@ fn realize(lw: &str, nv: usize, st_from_end: usize, level: u8) -> String {
     while i < n {
         let ch = c[i];
         let nx = at(i + 1);
-        let prev_cons = !sep && segs.last().map_or(false, |s| s.k == K::Cons && s.p != "j");
+        let prev_cons = !sep && segs.last().is_some_and(|s| s.k == K::Cons && s.p != "j");
         match ch {
             'а' => segs.push(vowel("a")),
             'о' => segs.push(vowel("o")),
@@ -727,11 +722,10 @@ fn realize(lw: &str, nv: usize, st_from_end: usize, level: u8) -> String {
                 segs.push(vowel(v));
             }
             'ь' => {
-                if let Some(last) = segs.last_mut() {
-                    if last.k == K::Cons && softenable(last.p) {
+                if let Some(last) = segs.last_mut()
+                    && last.k == K::Cons && softenable(last.p) {
                         last.soft = true;
                     }
-                }
                 // ьо: soft consonant + o; ья/ью/ьє: soft consonant + j + vowel
                 if matches!(nx, 'я' | 'ю' | 'є' | 'ї') {
                     sep = true;
@@ -808,14 +802,13 @@ fn assimilate(lw: &str, segs: &mut Vec<Seg>) {
     }
     // voicing before a voiced obstruent (боротьба, вокзал, якби); в does not trigger it
     for i in (0..n.saturating_sub(1)).rev() {
-        if segs[i].k == K::Cons && segs[i + 1].k == K::Cons && is_voiced_obstruent(segs[i + 1].p) {
-            if let Some(v) = voice(segs[i].p) {
+        if segs[i].k == K::Cons && segs[i + 1].k == K::Cons && is_voiced_obstruent(segs[i + 1].p)
+            && let Some(v) = voice(segs[i].p) {
                 if segs[i].p == "t" {
                     segs[i].from_t = true;
                 }
                 segs[i].p = v;
             }
-        }
     }
     // г devoices before a voiceless obstruent only in легко, вогко, нігті, кігті,
     // дьогтю and their derivatives (легкий, полегшено); elsewhere it stays ɦ
@@ -1066,7 +1059,7 @@ fn no_noun(w: &str, lang: Lang) -> bool {
 /// right before it gives the case, an adjective its own, a noun the genitive (жителі міста Києва); else it is the nominative; `обл.` takes the case of the adjective before it.
 pub fn places(text: &str, lang: Lang) -> Option<String> {
     let table = if lang == Lang::Uk { SHORT_UK } else { SHORT_BE };
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let letter = |i: usize| c.get(i).is_some_and(|x| x.is_alphabetic() || matches!(x, '\'' | '’' | 'ʼ' | '-' | '\u{301}'));
     let (mut out, mut at) = (String::new(), 0);
     for i in 0..c.len() {

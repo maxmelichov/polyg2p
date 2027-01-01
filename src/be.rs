@@ -38,11 +38,10 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
     }
     // о is written only where it is stressed; compounds and what is said of the first part (што-, фота-) keep theirs
     let mut o = (0..nv).filter(|&k| letters[vowels[k]] == 'о');
-    if let (Some(k), None) = (o.next(), o.next()) {
-        if nv <= 3 && !w.starts_with("што") && !w.starts_with("фота") {
+    if let (Some(k), None) = (o.next(), o.next())
+        && nv <= 3 && !w.starts_with("што") && !w.starts_with("фота") {
             return k;
         }
-    }
     if let Ok(i) = STRESS_TABLE.binary_search_by(|(x, _)| (*x).cmp(w.as_str())) {
         return (STRESS_TABLE[i].1 as usize).min(nv - 1);
     }
@@ -373,15 +372,14 @@ pub fn word(lw: &str) -> String {
     let mut prev: Option<&str> = None;
     for s in &segs {
         // a soft consonant after the same hard one is long: цц + ё -> tsʲː
-        if let Some(pv) = prev {
-            if !s.vowel && s.p.ends_with('ʲ') && s.p.trim_end_matches('ʲ') == pv {
+        if let Some(pv) = prev
+            && !s.vowel && s.p.ends_with('ʲ') && s.p.trim_end_matches('ʲ') == pv {
                 out.truncate(out.len() - pv.len());
                 out.push_str(s.p);
                 out.push('ː');
                 prev = None;
                 continue;
             }
-        }
         if s.vowel {
             if Some(vcount) == stressed_v {
                 out.push('ˈ');
@@ -573,7 +571,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
         below_1000(k, &mut out, true);
         out.push(plural(k, "тысяча", "тысячы", "тысяч"));
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out, false);
     }
     out

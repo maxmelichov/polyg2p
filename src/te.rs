@@ -24,7 +24,7 @@ fn below_100(n: usize, out: &mut Vec<String>) {
         out.push(ONES[n].to_string());
     } else {
         out.push(TENS[n / 10 - 2].to_string());
-        if n % 10 > 0 {
+        if !n.is_multiple_of(10) {
             out.push(ONES[n % 10].to_string());
         }
     }

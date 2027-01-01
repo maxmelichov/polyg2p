@@ -37,7 +37,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     if !matches!(lang, Lang::Hu | Lang::Fi | Lang::Et | Lang::Lt | Lang::Pl | Lang::Tr | Lang::Uk) || !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
     while i < c.len() {
@@ -248,7 +248,7 @@ fn pl(x: &At) -> Said {
     }
     let after = x.e + 1;
     let (noun, _) = if x.c.at(after) == ' ' { x.c.word(after + 1) } else { (String::new(), 0) };
-    if x.n % 10 == 0 && (10..100).contains(&x.n) {
+    if x.n.is_multiple_of(10) && (10..100).contains(&x.n) {
         let end = match x.prev.as_str() {
             "lata" => Some("e"),
             "lat" | "latach" => Some("ych"),

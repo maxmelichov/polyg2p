@@ -78,7 +78,7 @@ fn vowels(s: &str) -> usize {
 
 /// The spelling the table uses: ay/aw before a consonant are ai/au (`kaybigan`, `kaibigan`).
 fn table_key(w: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     (0..c.len())
         .map(|i| match c[i] {
             'y' | 'w' if i > 0 && c[i - 1] == 'a' && c.get(i + 1).is_some_and(|n| n.is_alphabetic() && !"aeiou".contains(*n)) => {
@@ -280,11 +280,10 @@ fn class(w: &str) -> Class {
             if let Some(&c) = l.exact.get(y).or_else(|| l.any.get(y)) {
                 return (c.0, false);
             }
-            if p.is_none() {
-                if let Some(q) = parse(y).filter(|q| q.root_len >= 4) {
+            if p.is_none()
+                && let Some(q) = parse(y).filter(|q| q.root_len >= 4) {
                     return (shift(&q).0, false);
                 }
-            }
         }
     }
     p.map_or_else(|| guess(&w), |p| shift(&p))
@@ -415,7 +414,7 @@ fn phones(s: &[char]) -> Vec<(&'static str, bool)> {
 
 /// Foreign spellings of names, in the letters of the language: Enrique enrike, Ricky riki, Moll mol, Vanessa vanesa, Judith judit.
 fn respell(lw: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let at = |k: usize| c.get(k).copied().unwrap_or(' ');
     let vowel = |x: char| is_vowel(x);
     let mut out = String::with_capacity(lw.len());
@@ -626,7 +625,7 @@ fn spanish(n: u32) -> String {
     const TENS: [&str; 10] = ["", "", "bente", "trenta", "kuwarenta", "singkwenta", "sisenta", "sitenta", "otsenta", "nobenta"];
     match n {
         0..=19 => LOW[n as usize].into(),
-        20..=99 if n % 10 == 0 => TENS[n as usize / 10].into(),
+        20..=99 if n.is_multiple_of(10) => TENS[n as usize / 10].into(),
         21..=29 => format!("bente {}", LOW[n as usize % 10]),
         30..=99 => format!("{} i {}", TENS[n as usize / 10], LOW[n as usize % 10]),
         _ => n.to_string(),
@@ -664,7 +663,7 @@ fn half_day(c: &[char]) -> Option<(usize, &'static str)> {
 
 /// Text pass: ordinals, regnal numbers, pesos, clock times, ages, the linker between a numeral and its noun, units, phone numbers, titles.
 pub fn prenormalize(text: &str) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     if !c.iter().any(|x| x.is_ascii_digit() || matches!(x, '.' | 'I' | 'V' | 'X')) && !text.contains("atbp") {
         return None;
     }
@@ -804,7 +803,7 @@ pub fn prenormalize(text: &str) -> Option<String> {
                     let k = if at(i) == ' ' { i + 1 } else { i };
                     let half = ["AM", "am", "a.m.", "PM", "pm", "p.m."].iter().position(|w| starts(k, w) && !at(k + w.len()).is_alphanumeric());
                     if let Some(h) = half {
-                        out.push_str(if h < 3 { " ng umaga" } else if n >= 6 && n < 12 { " ng gabi" } else { " ng hapon" });
+                        out.push_str(if h < 3 { " ng umaga" } else if (6..12).contains(&n) { " ng gabi" } else { " ng hapon" });
                         i = k + if h % 3 == 2 { 4 } else { 2 };
                     }
                     continue;
@@ -914,22 +913,21 @@ pub fn cardinal(n: u128) -> Vec<String> {
                 link_last(&mut out);
             }
             out.push(name.into());
-            if n % 1_000_000 > 0 || name != "libo" {
+            if !n.is_multiple_of(1_000_000) || name != "libo" {
                 // grammatical `at` only before the last group is not written
             }
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         // a remainder below 100 after a scale word is joined with `at`: isang libo't isa
-        if n >= 1000 && n % 1000 < 100 {
-            if let Some(last) = out.last_mut() {
+        if n >= 1000 && n % 1000 < 100
+            && let Some(last) = out.last_mut() {
                 if last.ends_with(|c| "aeiou".contains(c)) {
                     last.push_str("'t");
                 } else {
                     out.push("at".into());
                 }
             }
-        }
         below_1000(n % 1000, &mut out);
     }
     out

@@ -156,11 +156,10 @@ fn stress_index(w: &str) -> usize {
     for r in ROOTS {
         let (bare, r) = r.strip_suffix('=').map_or((false, *r), |r| (true, r));
         let (a, b) = r.split_once('\'').unwrap_or((r, ""));
-        if let Some(rest) = w.strip_prefix(a).and_then(|x| x.strip_prefix(b)) {
-            if rest.is_empty() || !bare && a.chars().count() + b.chars().count() >= 4 && chain(rest) {
+        if let Some(rest) = w.strip_prefix(a).and_then(|x| x.strip_prefix(b))
+            && (rest.is_empty() || !bare && a.chars().count() + b.chars().count() >= 4 && chain(rest)) {
                 return vowels(a);
             }
-        }
     }
     let mut at: Vec<usize> = vec![];
     let mut before = |s: &str| {
@@ -170,25 +169,22 @@ fn stress_index(w: &str) -> usize {
     };
     let strip = |sufs: &[&str]| sufs.iter().find_map(|s| w.strip_suffix(s));
     // loans in -iya (Almaniya, ekologiya; i and a do not meet in a native word), also before a suffix; -ika, -tor, -metr, -loq
-    if let Some(p) = w.find("iya") {
-        if vowels(&w[..p]) >= 1 && chain(&w[p + 3..]) && !w[..p].ends_with("yy") {
+    if let Some(p) = w.find("iya")
+        && vowels(&w[..p]) >= 1 && chain(&w[p + 3..]) && !w[..p].ends_with("yy") {
             before(&w[..p]);
         }
-    }
     if let Some(s) = strip(&["ika", "metr"]) {
         before(s);
     }
-    if let Some(s) = strip(&["tor", "zor", "loq", "nim"]) {
-        if vowels(s) >= 2 {
+    if let Some(s) = strip(&["tor", "zor", "loq", "nim"])
+        && vowels(s) >= 2 {
             before(s);
         }
-    }
     // surnames: Əliyev, Məmmədova
-    if let Some(s) = strip(&["ov", "ova", "yev", "yeva"]) {
-        if vowels(s) >= 2 || s.len() >= 5 && vowels(s) >= 1 {
+    if let Some(s) = strip(&["ov", "ova", "yev", "yeva"])
+        && (vowels(s) >= 2 || s.len() >= 5 && vowels(s) >= 1) {
             before(s);
         }
-    }
     // the negative -ma of a finite or participial form
     #[rustfmt::skip]
     const NEG: &[&str] = &[
@@ -206,44 +202,38 @@ fn stress_index(w: &str) -> usize {
     }
     // present negative -mır, -mur
     for m in ["mır", "mir", "mur", "mür"] {
-        if let Some(p) = w.rfind(m) {
-            if ["", "am", "əm", "san", "sən", "ıq", "ik", "uq", "ük", "sınız", "siniz", "sunuz", "sünüz", "lar", "lər", "dı", "di", "du", "dü"].contains(&&w[p + m.len()..]) && w[..p].chars().count() >= 2 && !matches!(w, "dəmir" | "təmir" | "xəmir" | "mamır" | "kömür" | "kəşmir") {
+        if let Some(p) = w.rfind(m)
+            && ["", "am", "əm", "san", "sən", "ıq", "ik", "uq", "ük", "sınız", "siniz", "sunuz", "sünüz", "lar", "lər", "dı", "di", "du", "dü"].contains(&&w[p + m.len()..]) && w[..p].chars().count() >= 2 && !matches!(w, "dəmir" | "təmir" | "xəmir" | "mamır" | "kömür" | "kəşmir") {
                 before(&w[..p]);
             }
-        }
     }
     // copula and person endings
-    if let Some(s) = strip(&["dır", "dir", "dur", "dür", "dırlar", "dirlər", "durlar", "dürlər"]) {
-        if vowels(s) >= 2 || matches!(s, "yox" | "var" | "o" | "bu" | "nə" | "kim" | "çox" | "az") {
+    if let Some(s) = strip(&["dır", "dir", "dur", "dür", "dırlar", "dirlər", "durlar", "dürlər"])
+        && (vowels(s) >= 2 || matches!(s, "yox" | "var" | "o" | "bu" | "nə" | "kim" | "çox" | "az")) {
             before(s);
         }
-    }
-    if let Some(s) = strip(&["san", "sən", "sınız", "siniz", "sunuz", "sünüz"]) {
-        if s.ends_with('r') && vowels(s) >= 2 || matches!(s, "siz") || w.ends_with('z') && vowels(s) >= 1 {
+    if let Some(s) = strip(&["san", "sən", "sınız", "siniz", "sunuz", "sünüz"])
+        && (s.ends_with('r') && vowels(s) >= 2 || matches!(s, "siz") || w.ends_with('z') && vowels(s) >= 1) {
             before(s);
         }
-    }
     // the norms 6.4.3-6.4.6: the person endings after a tense (oxuyúram, oxumalíyıq, oxuyacáqlar), the past, reported and conditional
     // -dı -mış -sa after a tense (oxuyúrdu, oxuyacáqsa), -kən, the question -mı; 6.4.1 -gil, 6.4.2 -casına
     if let Some(at) = after_tense(w) {
         before(at);
     }
-    if let Some(s) = strip(&["casına", "cəsinə", "gil"]) {
-        if vowels(s) >= 1 {
+    if let Some(s) = strip(&["casına", "cəsinə", "gil"])
+        && vowels(s) >= 1 {
             before(s);
         }
-    }
     // -ca (in the manner of, languages), -la (with)
-    if let Some(s) = strip(&["ca", "cə"]) {
-        if !s.ends_with(is_vowel) && !matches!(w, "incə" | "qonca" | "pəncə" | "təkcə" | "yonca" | "gəncə" | "büdcə" | "bircə" | "ləhcə" | "qarınca" | "əyləncə" | "düşüncə" | "işgəncə") {
+    if let Some(s) = strip(&["ca", "cə"])
+        && !s.ends_with(is_vowel) && !matches!(w, "incə" | "qonca" | "pəncə" | "təkcə" | "yonca" | "gəncə" | "büdcə" | "bircə" | "ləhcə" | "qarınca" | "əyləncə" | "düşüncə" | "işgəncə") {
             before(s);
         }
-    }
-    if let Some(s) = strip(&["la", "lə"]) {
-        if vowels(s) >= 2 && !s.ends_with(is_vowel) && !s.ends_with('l') || ["ıqla", "iklə", "uqla", "üklə"].iter().any(|t| w.ends_with(t)) || w.ends_with("silə") || w == "tamamilə" {
+    if let Some(s) = strip(&["la", "lə"])
+        && (vowels(s) >= 2 && !s.ends_with(is_vowel) && !s.ends_with('l') || ["ıqla", "iklə", "uqla", "üklə"].iter().any(|t| w.ends_with(t)) || w.ends_with("silə") || w == "tamamilə") {
             before(s);
         }
-    }
     at.into_iter().min().unwrap_or(nv.saturating_sub(1))
 }
 
@@ -257,11 +247,10 @@ const K_STOP: &[&str] = &[
 /// Is the word up to its k a loan by its vowels or by `K_STOP`?
 fn borrowed_k(stem: &[char]) -> bool {
     let mut v = stem.iter().rev().filter(|&&c| is_vowel(c));
-    if let (Some(&b), Some(&a)) = (v.next(), v.next()) {
-        if is_front(a) != is_front(b) {
+    if let (Some(&b), Some(&a)) = (v.next(), v.next())
+        && is_front(a) != is_front(b) {
             return true;
         }
-    }
     let w: String = stem.iter().collect();
     K_STOP.iter().any(|k| k.strip_prefix('-').map_or(w == *k, |e| w.ends_with(e)))
 }
@@ -272,7 +261,7 @@ fn borrowed_o(w: &str) -> bool {
     if !w.contains('o') || w.starts_with("oktyabr") || w.starts_with("noyabr") || ["oğ", "oy", "ox", "yol", "dost", "boş", "qo", "zoo", "alov", "buxov", "orta", "xor", "soran", "anadolu", "dodaq", "gorba", "olun", "olan", "olma", "otu", "konum"].iter().any(|x| w.contains(x)) {
         return false;
     }
-    let s: Vec<char> = crate::chars::vec(&w);
+    let s: Vec<char> = crate::chars::vec(w);
     let first = s.iter().position(|&c| is_vowel(c)).unwrap_or(0);
     let native_k = ["kor", "kol", "kod", "koma", "kosa", "kotan", "kobud"].iter().filter_map(|r| w.strip_prefix(r)).any(chain);
     s[first + 1..].contains(&'o') || first >= 2 || w.starts_with("ko") && (!native_k || w.starts_with("komand")) || ["fontan", "moskva", "odessa"].iter().any(|r| w.starts_with(r))
@@ -297,7 +286,7 @@ pub fn letter_name(c: char) -> Option<&'static str> {
 }
 
 pub fn word(lw: &str) -> String {
-    let s: Vec<char> = crate::chars::vec(&lw);
+    let s: Vec<char> = crate::chars::vec(lw);
     // d + a suffix in d (kənddə, mövcuddur); a dd before ı i u ü may be the long consonant of sərhəddi
     let own_d = |i: usize| s[i] == 'd' && (matches!(s.get(i + 2), Some('a' | 'ə')) || s.get(i + 3) == Some(&'r'));
     // the consonant at i closes the word, or the stem before a suffix that begins with a consonant
@@ -476,7 +465,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push(name.into());
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out, false);
     }
     out

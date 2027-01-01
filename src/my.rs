@@ -296,15 +296,14 @@ fn syllables(w: &str) -> Vec<Syl> {
     let cs: Vec<char> = w.chars().filter(|&c| c as u32 >= 0x1000 && c as u32 <= 0x109F).collect();
     let mut v: Vec<Syl> = Vec::new();
     for (a, b) in split(&cs) {
-        if cs[a] == 'ဿ' {
-            if let Some(p) = v.last_mut().filter(|p| p.end == End::Open) {
+        if cs[a] == 'ဿ'
+            && let Some(p) = v.last_mut().filter(|p| p.end == End::Open) {
                 let (q, _) = match p.v { "i" => ("eɪ", 0), "u" => ("oʊ", 0), _ => ("a", 0) };
                 p.v = q;
                 p.end = End::Stop;
                 p.tone = Tone::Checked;
                 p.bare = false;
             }
-        }
         v.extend(syllable(&cs[a..b]));
     }
     v
@@ -622,19 +621,17 @@ pub fn word(lw: &str) -> String {
         let first_pair = i == 1 && !p.fixed && p.bare && p.tone == Tone::None;
         if first_pair {
             // two plain stops around a reduced vowel are both voiced: ကစား ɡəzá, စကား zəɡá, သတိ ðədḭ
-            if (plain_stop(p.base) || p.base == 'သ') && plain_stop(s[i].base) && p.src.chars().count() == 1 {
-                if let (Some(a), Some(b)) = (voiced(&s[i - 1].ini), voiced(&s[i].ini)) {
+            if (plain_stop(p.base) || p.base == 'သ') && plain_stop(s[i].base) && p.src.chars().count() == 1
+                && let (Some(a), Some(b)) = (voiced(&s[i - 1].ini), voiced(&s[i].ini)) {
                     s[i - 1].ini = a.into();
                     s[i].ini = b.into();
                 }
-            }
             continue;
         }
-        if voicing().contains(s[i].src.as_str()) && !(p.tone == Tone::None && matches!(s[i].base, 'ခ' | 'ဆ' | 'ထ' | 'ဖ' | 'သ')) {
-            if let Some(a) = voiced(&s[i].ini) {
+        if voicing().contains(s[i].src.as_str()) && !(p.tone == Tone::None && matches!(s[i].base, 'ခ' | 'ဆ' | 'ထ' | 'ဖ' | 'သ'))
+            && let Some(a) = voiced(&s[i].ini) {
                 s[i].ini = a.into();
             }
-        }
     }
     let mut out = String::new();
     for x in &s {
@@ -825,7 +822,7 @@ pub fn prenormalize(text: &str) -> String {
 /// Burmese does not have is read both ways, and the reading with more listed words is taken. The signs: a virama that
 /// closes a syllable, ေ or the medial ra typed before its consonant, and the code points of the ligatures.
 fn is_zawgyi(text: &str) -> bool {
-    let cs: Vec<char> = crate::chars::vec(&text);
+    let cs: Vec<char> = crate::chars::vec(text);
     let odd = cs.iter().enumerate().any(|(i, &c)| {
         let after_letter = i > 0 && (is_cons(cs[i - 1]) || matches!(cs[i - 1], '\u{103B}'..='\u{103E}'));
         match c {
@@ -844,7 +841,7 @@ fn is_zawgyi(text: &str) -> bool {
     let listed = |t: &str| -> usize {
         let mut n = 0;
         for run in t.split(|c: char| !matches!(c as u32, 0x1000..=0x109F)).filter(|r| !r.is_empty()) {
-            let cs: Vec<char> = crate::chars::vec(&run);
+            let cs: Vec<char> = crate::chars::vec(run);
             let mut o = String::new();
             segment(&cs, &mut o);
             n += o.split([' ', '-']).filter(|w| w.chars().count() > 1 && (words().contains(w) || particles().contains(w))).map(|w| w.chars().count()).sum::<usize>();
@@ -894,7 +891,7 @@ fn from_zawgyi(text: &str) -> String {
     };
     let mut out = String::with_capacity(text.len());
     let mut cur = Cl { base: None, kinzi: false, stack: None, marks: vec![] };
-    let cs: Vec<char> = crate::chars::vec(&text);
+    let cs: Vec<char> = crate::chars::vec(text);
     for &c in &cs {
         // (letter, stacked letter, marks)
         let (b, st, m): (Option<char>, Option<char>, &str) = match c {

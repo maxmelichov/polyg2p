@@ -341,7 +341,7 @@ const MURMURS: &[&str] = &[
 /// Is `w` (small letters) a sound of the list, with its letters said longer or shorter: pfff, brrrr, psssst, хммм?
 pub fn murmur(w: &str) -> bool {
     let once = |w: &str| {
-        let mut s: Vec<char> = crate::chars::vec(&w);
+        let mut s: Vec<char> = crate::chars::vec(w);
         s.dedup();
         s
     };
@@ -558,7 +558,7 @@ pub fn spell(w: &str, lang: Lang) -> Option<String> {
 /// acronym: 2-5 letters with no vowel at all, or one of the short explicit list (США, ЕС). Vowelled acronyms read as words stay words.
 pub fn cyrillic_acronym(w: &str, lang: Lang, shouted: bool) -> Option<String> {
     let uk = lang == Lang::Uk;
-    let letters: Vec<char> = crate::chars::vec(&w);
+    let letters: Vec<char> = crate::chars::vec(w);
     let n = letters.len();
     if !(2..=5).contains(&n) {
         return None;
@@ -750,7 +750,7 @@ pub fn spell_cyrillic_acronyms(text: &str, lang: Lang) -> std::borrow::Cow<'_, s
 /// [`spell_cyrillic_acronyms`] for Russian; `is_word` tells a word of the language, in small letters, from an acronym.
 pub(crate) fn spell_russian_acronyms<'a>(text: &'a str, is_word: &dyn Fn(&str) -> bool) -> std::borrow::Cow<'a, str> {
     spell_acronyms(text, Lang::Ru, &|w, shouted| {
-        let l: Vec<char> = crate::chars::vec(&w);
+        let l: Vec<char> = crate::chars::vec(w);
         if (2..=5).contains(&l.len()) { russian_acronym(w, &l, shouted, is_word) } else { None }
     })
 }
@@ -764,7 +764,7 @@ fn spell_acronyms<'a>(text: &'a str, lang: Lang, read: &dyn Fn(&str, bool) -> Op
     }
     // (ru: a line of one or two words is no shouting: ОВД, ОМВД РОССИИ)
     let shouted = !text.chars().any(|c| c.is_lowercase()) && (lang != Lang::Ru || text.split_whitespace().nth(2).is_some());
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() * 2);
     let mut i = 0;
     while i < chars.len() {

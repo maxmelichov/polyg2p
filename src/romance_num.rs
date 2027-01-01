@@ -172,7 +172,7 @@ pub(crate) fn pass(text: &str, lang: Lang) -> Option<String> {
     if !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let mut out = String::with_capacity(text.len() + 16);
     let (mut i, mut changed) = (0, false);
     // where the second numeral of a range starts (`segles XV-XVI`), and the word before the first

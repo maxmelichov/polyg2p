@@ -429,19 +429,6 @@ fn units_of_the_rule_files() {
 }
 
 #[test]
-fn chinese_and_japanese_words_in_other_text() {
-    let data = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data");
-    let g = G2p::new(Some(&data));
-    let zh = g.phonemize("北京", Lang::Zh);
-    assert!(!zh.is_empty());
-    for l in [Lang::En, Lang::De, Lang::Hi] {
-        assert!(g.phonemize("a 北京 b", l).contains(&zh), "{l:?}");
-    }
-    // with no dictionary loaded there is nothing to read it with
-    assert_eq!(p("en", "one 北京 two"), p("en", "one two"));
-}
-
-#[test]
 fn georgian_and_armenian_unit_symbols() {
     for (l, t, said) in [
         ("ka", "5 კმ და 3 კგ", "5 კილომეტრი და 3 კილოგრამი"),

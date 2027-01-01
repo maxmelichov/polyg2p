@@ -357,7 +357,7 @@ fn number(n: u128, f: Form) -> Option<String> {
     let mut out: Vec<String> = Vec::new();
     let mut n = n;
     for (v, one, many) in SCALES {
-        let (m, last) = (n / v, n % v == 0);
+        let (m, last) = (n / v, n.is_multiple_of(v));
         n %= v;
         // (the dialects say malyūn)
         let one = if f.coll && v == 1_000_000 { "مَلْيُون" } else { one };
@@ -600,7 +600,7 @@ const COUNT_ONE: &[&str] = &[
 /// (fuʕuːl, ʔafʕaːl, ʔafʕila, fuʕalaːʔ, mafaːʕil and mafaːʕiːl, -iːn)? The shapes are those of nouns only: a perfect like ʔaʕlana has no
 /// ā before its last letter.
 pub(super) fn counted_plural(w: &str) -> bool {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let n = c.len();
     if COUNT_M.contains(&w) {
         return true;
@@ -1015,13 +1015,12 @@ impl Reader<'_> {
             return ce;
         }
         // 5 مليون is read with the plural: xamsat malaːjiːn
-        if whole && se > e && (2..=10).contains(&n.int) {
-            if let Some((_, one, many)) = SCALES.iter().find(|s| s.1 == scale) {
+        if whole && se > e && (2..=10).contains(&n.int)
+            && let Some((_, one, many)) = SCALES.iter().find(|s| s.1 == scale) {
                 let w = if n.int == 2 { dual(one, self.form()) } else { format!("{} {many}", number(n.int, Form { noun: true, ..self.form() }).unwrap_or_default()) };
                 emit(self, &w);
                 return se;
             }
-        }
         // a range: 20-30, 1990-2000
         let dash = self.at(e).filter(|c| matches!(c, '-' | '–' | '—')).map(|_| e + 1);
         let dash = dash.or_else(|| (self.at(e) == Some(' ') && matches!(self.at(e + 1), Some('-' | '–')) && self.at(e + 2) == Some(' ')).then_some(e + 3));
@@ -1100,13 +1099,12 @@ impl Reader<'_> {
         }
         if whole && !self.coll() && !n.sep && (1..=100).contains(&n.int) {
             let k = n.int as usize;
-            if MONTH_WORDS.contains(&next.as_str()) && k <= 31 && !attached {
-                if let Some(w) = ordinal(k, false) {
+            if MONTH_WORDS.contains(&next.as_str()) && k <= 31 && !attached
+                && let Some(w) = ordinal(k, false) {
                     self.word(&w);
                     self.word("مِنْ");
                     return e;
                 }
-            }
             let noun = if art { self.noun_before_article() } else { prev.clone() };
             let gender = if ORDINAL_M.contains(&noun.as_str()) {
                 Some(false)
@@ -1283,8 +1281,8 @@ impl Reader<'_> {
                 continue;
             }
             // a currency sign before its number, also %50
-            if !c.is_alphanumeric() || c.is_ascii_uppercase() && free {
-                if let Some((m, e)) = CURRENCY.iter().filter(|x| !x.0.contains('.')).find_map(|(s, m)| self.spelled(i, s).or_else(|| (*s == "US$" && self.c[i..].starts_with(&['U', 'S', '$'])).then_some(i + 3)).map(|e| (m, e))) {
+            if (!c.is_alphanumeric() || c.is_ascii_uppercase() && free)
+                && let Some((m, e)) = CURRENCY.iter().filter(|x| !x.0.contains('.')).find_map(|(s, m)| self.spelled(i, s).or_else(|| (*s == "US$" && self.c[i..].starts_with(&['U', 'S', '$'])).then_some(i + 3)).map(|e| (m, e))) {
                     let k = if self.at(e) == Some(' ') { e + 1 } else { e };
                     if self.digit(k) {
                         self.case();
@@ -1305,7 +1303,6 @@ impl Reader<'_> {
                         continue;
                     }
                 }
-            }
             if c == '%' && self.digit(i + 1) && !prev.is_some_and(|p| p.is_ascii_digit()) {
                 self.case();
                 let n = self.num(i + 1);
@@ -1382,12 +1379,11 @@ impl Reader<'_> {
                 i += 2;
                 continue;
             }
-            if ('\u{0621}'..='\u{064A}').contains(&c) {
-                if let Some(e) = self.abbreviation(i) {
+            if ('\u{0621}'..='\u{064A}').contains(&c)
+                && let Some(e) = self.abbreviation(i) {
                     i = e;
                     continue;
                 }
-            }
             self.out.push(c);
             i += 1;
         }
@@ -1401,7 +1397,7 @@ pub fn expand(text: &str, d: Dialect) -> Cow<'_, str> {
     if !wanted(text) {
         return text.into();
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     Reader { c: &c, d, out: String::with_capacity(text.len() * 2), obl: false }.read().into()
 }
 

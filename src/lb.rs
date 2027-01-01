@@ -78,7 +78,7 @@ fn reader() -> &'static Reader {
 
 /// The article written apart: `d' Leit` is `d'Leit`, not the letter d. `None` when the text has none.
 pub fn article(text: &str) -> Option<String> {
-    let cs: Vec<char> = crate::chars::vec(&text);
+    let cs: Vec<char> = crate::chars::vec(text);
     let apart = |i: usize| {
         cs[i] == ' '
             && i >= 2
@@ -522,7 +522,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             }
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out);
     }
     out

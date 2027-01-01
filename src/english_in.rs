@@ -242,7 +242,7 @@ fn stress_last(p: &str) -> String {
 
 /// e before s and a consonant; the tap and the trill; b d ɡ between vowels are β ð ɣ.
 fn spanish(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::new();
     if c.first() == Some(&'s') && c.get(1).is_some_and(|x| !is_vowel(*x) && !matches!(x, 'ˈ' | 'ˌ' | 'j')) {
         out.push('e');
@@ -265,7 +265,7 @@ fn spanish(p: &str) -> String {
 
 /// Brazil: i after a last consonant and before s with a consonant, l at the end of a syllable is ʊ, r is x at the beginning and h.
 fn brazilian(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::new();
     if c.first() == Some(&'s') && c.get(1).is_some_and(|x| !is_vowel(*x) && !matches!(x, 'ˈ' | 'ˌ' | 'j')) {
         out.push('i');
@@ -299,7 +299,7 @@ fn brazilian(p: &str) -> String {
 /// written last s are ʃ (chips ʃipʃ, States stejtɨʃ), r is ʁ at the beginning, and a vowel before m n ŋ and a consonant is nasal (ranking ʁɐ̃kĩɡ, which also has
 /// its last ɡ, stand, sprint).
 fn portuguese(w: &str, p: &str) -> String {
-    let mut c: Vec<char> = crate::chars::vec(&p);
+    let mut c: Vec<char> = crate::chars::vec(p);
     let end = c.last().copied().unwrap_or('#');
     if matches!(end, 's' | 'z') && w.ends_with('s') {
         c.pop();
@@ -344,7 +344,7 @@ fn portuguese(w: &str, p: &str) -> String {
 
 /// Denmark: p t k between vowels and at the end are b d ɡ.
 fn danish(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     (0..c.len())
         .map(|k| {
             let weak = k > 0 && c.get(k + 1).is_none_or(|x| is_vowel(*x) || *x == 's') && c[k - 1] != 'ˈ';
@@ -360,7 +360,7 @@ fn danish(p: &str) -> String {
 
 /// Lithuania: a consonant before a front vowel is soft.
 fn palatal(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::new();
     for (k, &x) in c.iter().enumerate() {
         out.push(x);

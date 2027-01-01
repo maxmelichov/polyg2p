@@ -123,7 +123,7 @@ pub fn digit_strings(text: &str) -> Option<String> {
     if !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Text { c: Cursor(&c) };
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len() + 32), 0, false);
     while i < c.len() {

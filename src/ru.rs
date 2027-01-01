@@ -565,8 +565,8 @@ pub fn word_to_ipa(word: &str, mark_mono: Option<bool>) -> String {
 /// Replace src->dst everywhere (or only at the start), keeping `stress` on the same vowel.
 fn sub_tracking(s: &mut Vec<char>, stress: &mut Option<usize>, src: &str, dst: &str, anchored: bool) {
     let Some(mut pos) = find(s, src, 0) else { return };
-    let src_c: Vec<char> = crate::chars::vec(&src);
-    let dst_c: Vec<char> = crate::chars::vec(&dst);
+    let src_c: Vec<char> = crate::chars::vec(src);
+    let dst_c: Vec<char> = crate::chars::vec(dst);
     loop {
         if anchored && pos != 0 {
             break;
@@ -1308,7 +1308,7 @@ fn expand_numbers(text: &str, mark: bool) -> String {
     if !text.chars().any(|c| if c < '\u{660}' { c.is_ascii_digit() } else { py_digit(c).is_some() }) {
         return text.to_string();
     }
-    let t: Vec<char> = crate::chars::vec(&text);
+    let t: Vec<char> = crate::chars::vec(text);
     // (\d+)\s*%  ->  digits + " " + процент(а/ов)
     let mut a: Vec<char> = Vec::with_capacity(t.len() + 16);
     let mut i = 0;
@@ -1770,7 +1770,7 @@ impl ContextModels for TaggerCtx<'_> {
         true
     }
     fn yo_labels(&self, sentence: &str, words: &[String], offsets: &[usize], asked: &[usize]) -> HashMap<usize, bool> {
-        let sc: Vec<char> = crate::chars::vec(&sentence);
+        let sc: Vec<char> = crate::chars::vec(sentence);
         asked.iter().map(|&k| (offsets[k], self.yo_margin(&sc, &words[k], offsets[k]).is_some_and(|m| m > 0.0))).collect()
     }
     fn choose_stress(&self, _word_index: usize, marked: &str, hypotheses: &[String]) -> String {

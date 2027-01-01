@@ -189,7 +189,7 @@ fn apply_code(a: &mut Accent, code: &str, c: &[char], nu: &[(usize, usize)]) {
 
 /// The word by the tagger alone, and by a stress code: `src/bin/lt_stress.rs` lists the words where they differ.
 pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let nu = nuclei(&c);
     let mut a = tagged(&c, &nu);
     let t = render(&c, &nu, &a);
@@ -199,7 +199,7 @@ pub fn tagger_and_code(w: &str, code: &str) -> (String, String) {
 
 /// The whole stress code `w` is read by, if the tagger is asked for it: the list has it for frequent words, which then are not asked.
 pub fn full_code(w: &str) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let nu = nuclei(&c);
     let code = code(w);
     if nu.is_empty() || settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
@@ -528,7 +528,7 @@ mod tests {
     fn settled_words_do_not_need_the_tagger() {
         let mut asked = 0;
         for w in ["o", "po", "nuo", "kad", "šis", "ką", "ne", "namas", "oras", "ponas", "vandenį", "mokykla", "kas", "bus", "gražus", "ledas", "blukštaras", "monokolis"] {
-            let c: Vec<char> = crate::chars::vec(&w);
+            let c: Vec<char> = crate::chars::vec(w);
             let (nu, code) = (nuclei(&c), code(w));
             if !settled(&c, &nu, code, UNSTRESSED.contains(&w)) {
                 asked += 1;

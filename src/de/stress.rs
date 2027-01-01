@@ -162,10 +162,15 @@ pub fn participle(lw: &str, p: String) -> String {
     if made && p.starts_with('ʊ') && !p.starts_with("ʊɐ") && main(&p).is_some_and(|k| k > 0) { at(&p, 0, true) } else { p }
 }
 
+/// Ends of nouns in -ˈie that need no list: Technologien, Demokratien; not Kroatien, Kriterien.
+const IE: &[&str] = &["logie", "grafie", "graphie", "tegie", "pathie", "nomie", "metrie", "therapie", "kratie", "archie", "phonie", "sophie", "demie", "ergie",
+    "phobie", "opsie", "fantasie", "phantasie", "kalorie", "lotterie", "galaxie", "euphorie", "amnesie", "dystopie", "dyslexie", "bulimie", "entropie", "menagerie", "cafeterie",
+    "plasie", "phrenie", "thesie", "somie", "ämie", "phanie", "philie"];
+
 /// What holds for listed words too: the plural of -ie (Strategien), the participles with un-.
-pub fn known(w: &str, lw: &str, p: String, read: &dyn Fn(&str) -> String) -> String {
+pub fn known(w: &str, lw: &str, p: String, has: &dyn Fn(&str) -> bool, read: &dyn Fn(&str) -> String) -> String {
     let noun = w.starts_with(char::is_uppercase);
-    if noun && p.ends_with("jən") && let Some(b) = lw.strip_suffix('n').filter(|b| b.ends_with("ie") && b.len() > 5) {
+    if noun && p.ends_with("jən") && let Some(b) = lw.strip_suffix('n').filter(|b| b.ends_with("ie") && b.len() > 5 && (has(&super::capitalize(b)) || IE.iter().any(|e| b.ends_with(e)))) {
         let q = read(&super::capitalize(b));
         if q.ends_with("ˈiː") {
             return q + "ən";
@@ -222,7 +227,7 @@ pub fn place(w: &str, lw: &str, p: String, has: &dyn Fn(&str) -> bool, read: &dy
     }
     // Best|marke, Hub|raum
     let two = |x: &str| x.char_indices().skip(3).any(|(i, _)| has(&x[..i]) && head(&x[i..]) || x[..i].ends_with(['s', 'n']) && has(&x[..i - 1]) && head(&x[i..]));
-    if let Some((f, r)) = SHORT_FIRST.iter().find(|(f, _)| lw.strip_prefix(*f).is_some_and(|r| (head(r) || two(r)) && !["en", "er", "ig"].iter().any(|x| r.starts_with(x)))).filter(|_| !["be", "ge", "er"].iter().any(|x| lw.strip_prefix(x).is_some_and(|r| head(r)))).filter(|x| noun || matches!(x.0, "erd" | "aal" | "stick" | "schad")) {
+    if let Some((f, r)) = SHORT_FIRST.iter().find(|(f, _)| lw.strip_prefix(*f).is_some_and(|r| (head(r) || two(r)) && !["en", "er", "ig", "ehen", "anden", "immen"].iter().any(|x| r.starts_with(x)))).filter(|_| !["be", "ge", "er"].iter().any(|x| lw.strip_prefix(x).is_some_and(&head))).filter(|x| noun || matches!(x.0, "erd" | "aal" | "stick" | "schad")) {
         let rest = &lw[f.len()..];
         if now > 0 || p.contains("jɜ") {
             return compound(r, rest);

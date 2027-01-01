@@ -271,7 +271,7 @@ fn match_at(cs: &[char], i: usize, pat: &str) -> Option<usize> {
     if c != first && c.to_lowercase().next() != Some(first) {
         return None;
     }
-    let p: Vec<char> = crate::chars::vec(&pat);
+    let p: Vec<char> = crate::chars::vec(pat);
     // Δηλ., Σελ., Λεωφ. may be capitalized anywhere; Π.χ., Βλ. only where a sentence starts; a capital Κ. or Μ. Χ. is
     // an initial, not κύριος / μετά Χριστόν
     let letters = p.iter().filter(|c| c.is_alphabetic()).count();
@@ -408,7 +408,7 @@ fn acronym_at(cs: &[char], i: usize) -> Option<(String, usize)> {
 }
 
 fn match_lit(cs: &[char], i: usize, lit: &str) -> Option<usize> {
-    let p: Vec<char> = crate::chars::vec(&lit);
+    let p: Vec<char> = crate::chars::vec(lit);
     if cs.len() < i + p.len() || cs[i..i + p.len()] != p[..] {
         return None;
     }
@@ -542,7 +542,7 @@ fn feminine_after_article(text: &str) -> Option<String> {
     if !crate::chars::has_digit(text) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let run = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_ascii_digit()).count();
     let word = |i: usize| c[i.min(c.len())..].iter().take_while(|x| x.is_alphabetic()).collect::<String>();
     // a whole number below 100, in the feminine; `None` where it is part of a longer one or has a sign
@@ -624,20 +624,17 @@ pub fn prenormalize(text: &str) -> String {
         let c = cs[i];
         let boundary = i == 0 || !cs[i - 1].is_alphabetic();
         // numbers: range, fraction, degrees
-        if c.is_ascii_digit() && num_start_ok(&cs, i) {
-            if let Some((a, j)) = digits(&cs, i, 4) {
+        if c.is_ascii_digit() && num_start_ok(&cs, i)
+            && let Some((a, j)) = digits(&cs, i, 4) {
                 // 2/3
-                if cs.get(j) == Some(&'/') {
-                    if let Some((b, e)) = digits(&cs, j + 1, 2) {
-                        if num_end_ok(&cs, e) {
-                            if let Some(f) = fraction(a, b) {
+                if cs.get(j) == Some(&'/')
+                    && let Some((b, e)) = digits(&cs, j + 1, 2)
+                        && num_end_ok(&cs, e)
+                            && let Some(f) = fraction(a, b) {
                                 out.push_str(&f);
                                 i = e;
                                 continue;
                             }
-                        }
-                    }
-                }
                 // 45-67, 2008–2018
                 let mut k = j;
                 if cs.get(k) == Some(&' ') {
@@ -648,21 +645,19 @@ pub fn prenormalize(text: &str) -> String {
                     if cs.get(k) == Some(&' ') {
                         k += 1;
                     }
-                    if let Some((b, e)) = digits(&cs, k, 4) {
-                        if a < b && b >= 10 && b <= a.max(1) * 20 && num_end_ok(&cs, e) && !phone_like(&cs, i) && !score_like(&cs, i, e) {
+                    if let Some((b, e)) = digits(&cs, k, 4)
+                        && a < b && b >= 10 && b <= a.max(1) * 20 && num_end_ok(&cs, e) && !phone_like(&cs, i) && !score_like(&cs, i, e) {
                             out.extend(&cs[i..j]);
                             out.push_str(" έως ");
                             out.extend(&cs[k..e]);
                             i = e;
                             continue;
                         }
-                    }
                 }
             }
-        }
-        if c == '°' && prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit()) {
-            if let Some((j, 'C')) = next_non_space(&cs, i + 1) {
-                if !cs.get(j + 1).is_some_and(|c| c.is_alphabetic()) {
+        if c == '°' && prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit())
+            && let Some((j, 'C')) = next_non_space(&cs, i + 1)
+                && !cs.get(j + 1).is_some_and(|c| c.is_alphabetic()) {
                     if !out.ends_with(' ') {
                         out.push(' ');
                     }
@@ -670,16 +665,13 @@ pub fn prenormalize(text: &str) -> String {
                     i = j + 1;
                     continue;
                 }
-            }
-        }
         // κεʹ, ͵αωκγʹ, ΙΔ΄
-        if boundary && (c == '͵' || c.is_alphabetic()) {
-            if let Some((n, e)) = letter_number(&cs, i) {
+        if boundary && (c == '͵' || c.is_alphabetic())
+            && let Some((n, e)) = letter_number(&cs, i) {
                 out.push_str(&n.to_string());
                 i = e;
                 continue;
             }
-        }
         if boundary && c.is_alphabetic() {
             // (not a letter glued to a dotted name: 802.11g)
             let after_num = prev_non_space(&cs, i).is_some_and(|p| p.is_ascii_digit()) && !crate::norm::dotted_name_before(&cs, i);
@@ -692,14 +684,13 @@ pub fn prenormalize(text: &str) -> String {
                 continue;
             }
             // κ. Παπαδόπουλος, του κ. Γεωργίου
-            if let Some(j) = match_at(&cs, i, "κ.") {
-                if next_non_space(&cs, j).is_some_and(|(k, c)| k > j && c.is_uppercase() && cs.get(k + 1).is_some_and(|d| d.is_alphabetic() && d != &'.')) && !cs.get(j).is_some_and(|c| c.is_alphabetic()) {
+            if let Some(j) = match_at(&cs, i, "κ.")
+                && next_non_space(&cs, j).is_some_and(|(k, c)| k > j && c.is_uppercase() && cs.get(k + 1).is_some_and(|d| d.is_alphabetic() && d != &'.')) && !cs.get(j).is_some_and(|c| c.is_alphabetic()) {
                     let p = prev_words(&cs, i, 1).pop().unwrap_or_default();
                     out.push_str(match p.as_str() { "του" => "κυρίου", "τον" => "κύριο", _ => "κύριος" });
                     i = j;
                     continue;
                 }
-            }
             if let Some(j) = match_at(&cs, i, "λεωφ.") {
                 let p = prev_words(&cs, i, 1).pop().unwrap_or_default();
                 out.push_str(match p.as_str() { "τησ" => "λεωφόρου", "τη" | "την" | "στη" | "στην" => "λεωφόρο", _ => "λεωφόρος" });
@@ -744,8 +735,8 @@ pub fn prenormalize(text: &str) -> String {
                     continue 'scan;
                 }
             }
-            if !head && (cap(c) || c == 'Η') {
-                if let Some((key, j)) = acronym_at(&cs, i) {
+            if !head && (cap(c) || c == 'Η')
+                && let Some((key, j)) = acronym_at(&cs, i) {
                     let dotted = cs[i..j].contains(&'.');
                     if let Some(rep) = acronym(&cs, i, &key, dotted, &mut last_case) {
                         out.push_str(&rep);
@@ -757,7 +748,6 @@ pub fn prenormalize(text: &str) -> String {
                     i = j;
                     continue;
                 }
-            }
         }
         out.push(c);
         i += 1;

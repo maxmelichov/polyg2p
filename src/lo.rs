@@ -148,11 +148,10 @@ fn edges(s: &[char], i: usize, carry: bool, out: &mut Vec<Edge>) {
     let (a, b) = (at(p), at(p + 1));
     let Some((ph, k)) = cons(a) else { return };
     let mut on: Vec<(usize, &'static str, bool, Class, u16)> = vec![(1, ph, false, k, 0)];
-    if a == 'ຫ' {
-        if let Some((q, _)) = cons(b).filter(|_| matches!(b, 'ງ' | 'ຍ' | 'ນ' | 'ມ' | 'ຣ' | 'ລ' | 'ວ')) {
+    if a == 'ຫ'
+        && let Some((q, _)) = cons(b).filter(|_| matches!(b, 'ງ' | 'ຍ' | 'ນ' | 'ມ' | 'ຣ' | 'ລ' | 'ວ')) {
             on.push((2, q, false, Class::High, 0));
         }
-    }
     if b == 'ຼ' {
         on = vec![(2, if a == 'ຫ' { "l" } else { ph }, false, k, 0)];
     }
@@ -285,7 +284,7 @@ fn read(w: &str) -> Option<Vec<Syl>> {
     if let Some((k, v)) = FIX.iter().find(|(k, _)| w.contains(k)) {
         return read(&w.replace(k, v));
     }
-    let s: Vec<char> = crate::chars::vec(&w);
+    let s: Vec<char> = crate::chars::vec(w);
     let s = s.as_slice();
     let n = s.len();
     let mut best: Vec<Option<(u32, usize, Option<Syl>)>> = vec![None; n + 1];
@@ -394,7 +393,7 @@ const UNKNOWN_MORE: u32 = 90;
 /// Cut a cleaned run of letters into words.
 fn segment(run: &str) -> Vec<&str> {
     let at: Vec<usize> = run.char_indices().map(|(i, _)| i).chain([run.len()]).collect();
-    let s: Vec<char> = crate::chars::vec(&run);
+    let s: Vec<char> = crate::chars::vec(run);
     let n = s.len();
     let mut best: Vec<Option<(u32, usize, bool)>> = vec![None; n + 1];
     best[0] = Some((0, 0, false));
@@ -581,7 +580,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
     for p in (0..6).rev() {
         match (p, n / 10u128.pow(p) % 10) {
             (_, 0) => {}
-            (0, 1) if n / 10 % 10 > 0 => out.push("ເອັດ".into()),
+            (0, 1) if !(n / 10).is_multiple_of(10) => out.push("ເອັດ".into()),
             (1, 1) => out.push(PLACES[1].into()),
             (1, 2) => out.push("ຊາວ".into()),
             (_, d) => out.push(format!("{}{}", ONES[d as usize], PLACES[p as usize])),

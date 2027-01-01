@@ -41,7 +41,7 @@ const SEAMS: &[(&str, usize)] = &[
 
 /// One letter per phoneme: `ǉ ǌ ǆ` for the digraphs, Cyrillic as Latin.
 fn letters(w: &str) -> Vec<char> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let latin = c.iter().any(char::is_ascii_alphabetic);
     let mut cut = Vec::new();
     if latin {
@@ -401,7 +401,7 @@ pub fn symbol_bs(c: char) -> Option<&'static str> {
 pub(crate) fn bosnian_text(text: &str) -> Option<String> {
     let src = text;
     let text = &*text.replace("с\u{301}", "ś").replace("з\u{301}", "ź").replace("С\u{301}", "Ś").replace("З\u{301}", "Ź");
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     let gap = |i: usize| i + usize::from(matches!(t.at(i), ' ' | '\u{a0}'));
     let word = |i: usize| t.word(i).0;
@@ -468,13 +468,12 @@ pub(crate) fn bosnian_text(text: &str) -> Option<String> {
         let (int, frac) = written.split_once(',').unwrap_or((&written, ""));
         let n: Option<u128> = int.chars().filter(char::is_ascii_digit).collect::<String>().parse().ok().filter(|_| !frac.contains(['.', ',']));
         // 1 €
-        if let (Some(n), true, '€') = (n, frac.is_empty(), t.at(gap(e))) {
-            if form(n) == 0 {
+        if let (Some(n), true, '€') = (n, frac.is_empty(), t.at(gap(e)))
+            && form(n) == 0 {
                 out.push_str(&format!("{written} euro"));
                 i = gap(e) + 1;
                 continue;
             }
-        }
         let scale = word(gap(e));
         let scaled = ["mil", "milion", "miliona", "milijardu", "milijarda", "milijarde", "milijardi", "mlrd", "hiljada", "hiljade", "hiljadu"].contains(&scale.as_str());
         let mut k = gap(e);

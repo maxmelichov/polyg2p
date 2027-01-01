@@ -302,7 +302,7 @@ impl Pass<'_> {
             Two => self.each(d),
             Pairs if n <= 2 || n == 3 && self.lang == Lang::Fr => self.zeros(d),
             Pairs if n == 3 => self.each(d),
-            Pairs if n % 2 == 0 => self.cut(d, &vec![2; n / 2]),
+            Pairs if n.is_multiple_of(2) => self.cut(d, &vec![2; n / 2]),
             Pairs => format!("{} {}", self.group(&d[..3]), self.group(&d[3..])),
             Groups => {
                 let r = d.trim_start_matches('0');
@@ -739,7 +739,7 @@ impl Pass<'_> {
             }
             if hu {
                 // háromszor négy
-                out.truncate(out.rfind(|c: char| c == ' ').map_or(0, |x| x + 1));
+                out.truncate(out.rfind(' ').map_or(0, |x| x + 1));
                 out.push_str(&crate::hu::times(val(k)));
                 out.push(' ');
                 out.push_str(&words(k + 1, None));
@@ -755,7 +755,7 @@ impl Pass<'_> {
     /// A number after an operator that asks for a case: jaettuna kahdella, děleno dvěma, osztva kettővel.
     fn after_op(&self, d: &str, times: bool, over: bool) -> String {
         let n: u128 = d.parse().unwrap_or(0);
-        let pick = |t: &[&str]| t.get((n as usize).wrapping_sub(1)).filter(|_| n >= 1 && n <= 10).map(|s| s.to_string());
+        let pick = |t: &[&str]| t.get((n as usize).wrapping_sub(1)).filter(|_| (1..=10).contains(&n)).map(|s| s.to_string());
         let special = match self.lang {
             Lang::Fi if over => crate::fi::cardinal_case(n, crate::fi::Case::Ade).map(|w| w.concat()),
             Lang::Cs if over => pick(&["jednou", "dvěma", "třemi", "čtyřmi", "pěti", "šesti", "sedmi", "osmi", "devíti", "deseti"]),
@@ -814,7 +814,7 @@ impl Pass<'_> {
         }
         let mut w = String::new();
         let mut in_host = true;
-        let cs: Vec<char> = crate::chars::vec(&rest);
+        let cs: Vec<char> = crate::chars::vec(rest);
         let flush = |w: &mut String, out: &mut Vec<String>, tld: bool, in_host: bool| {
             if w.is_empty() {
                 return;
@@ -908,7 +908,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !digits && !web {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let p = Pass { c: Cursor(&c), ..p };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);

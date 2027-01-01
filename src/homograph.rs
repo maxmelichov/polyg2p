@@ -277,11 +277,10 @@ fn class_table() -> &'static HashMap<&'static str, u64> {
         const NAMES: [&str; 14] = ["DET", "POSS", "PRON_SUBJ", "PRON_OBJ", "BE", "HAVE", "DO", "MODAL", "TO", "PREP", "CONJ", "NEG", "WH", "DEG"];
         let mut m = HashMap::new();
         for l in CLASS_TSV.lines().filter(|l| !l.starts_with('#') && !l.trim().is_empty()) {
-            if let Some((w, c)) = l.split_once('\t') {
-                if let Some(i) = NAMES.iter().position(|n| *n == c.trim()) {
+            if let Some((w, c)) = l.split_once('\t')
+                && let Some(i) = NAMES.iter().position(|n| *n == c.trim()) {
                     m.entry(w).or_insert(i as u64 + 1);
                 }
-            }
         }
         m
     })

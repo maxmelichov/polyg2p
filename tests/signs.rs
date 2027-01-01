@@ -85,7 +85,7 @@ fn a_word_is_no_abbreviation() {
     }
     // letters and initials
     let et = Lang::parse("et").unwrap();
-    assert_eq!(g.phonemize("K. L. Tamm", et).contains("pæev"), false);
+    assert!(!g.phonemize("K. L. Tamm", et).contains("pæev"));
     // beside a number or another weekday they are read
     same(Lang::De, "Mo. bis Fr.", "Montag bis Freitag.");
     same(Lang::parse("da").unwrap(), "min. 5", "minimum 5");

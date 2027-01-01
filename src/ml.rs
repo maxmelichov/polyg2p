@@ -36,7 +36,7 @@ const HUNDREDS_STEM: [&str; 9] = ["നൂറ്റി", "ഇരുനൂറ്�
 fn below_100(n: usize, out: &mut Vec<String>) {
     if n < 20 {
         out.push(ONES[n].to_string());
-    } else if n % 10 == 0 {
+    } else if n.is_multiple_of(10) {
         out.push(TENS[n / 10 - 2].to_string());
     } else {
         out.push(format!("{}{}", TENS_STEM[n / 10 - 2], UNITS_JOINED[n % 10]));
@@ -228,7 +228,7 @@ pub fn word(lw: &str) -> String {
 
 /// ര is a tap before a vowel and before യ (കാര്യം kaːɾjɐm), else, as ർ, the trill of റ (അവർ ɐʋɐr). ല after a stop or ഫ is ɭ (ക്ലാസ് kɭaːs).
 fn clusters(s: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&s);
+    let cs: Vec<char> = crate::chars::vec(s);
     let mut out = String::with_capacity(s.len());
     for (i, &c) in cs.iter().enumerate() {
         out.push(match c {
@@ -263,13 +263,11 @@ fn stress(s: &str) -> String {
     let long = |k: usize| cs.get(k + 1).is_some_and(|x| x.1 == 'ː');
     let Some(a) = (0..cs.len()).find(|&k| vowel(k)) else { return s.to_string() };
     let mut at = cs[a].0;
-    if !long(a) && !vowel(a + 1) {
-        if let Some(b) = (a + 1..cs.len()).find(|&k| vowel(k)) {
-            if long(b) {
+    if !long(a) && !vowel(a + 1)
+        && let Some(b) = (a + 1..cs.len()).find(|&k| vowel(k))
+            && long(b) {
                 at = cs[b].0;
             }
-        }
-    }
     format!("{}ˈ{}", &s[..at], &s[at..])
 }
 

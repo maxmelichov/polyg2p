@@ -346,7 +346,7 @@ const PHONE_VOWELS: [char; 8] = ['a', 'e', 'i', 'o', 'u', 'ɪ', 'ʊ', 'ə'];
 
 /// r as a tap where `segments` has one, for a word given in phones.
 fn tapped(p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let tap = |k: usize| {
         let next = c[k + 1..].iter().find(|x| **x != 'ˈ');
         c[k] == 'r' && k > 0 && PHONE_VOWELS.contains(&c[k - 1]) && next.is_some_and(|x| PHONE_VOWELS.contains(x) || matches!(x, 'j' | 'ʲ'))
@@ -372,7 +372,7 @@ fn word_raw(w: &str) -> String {
     }
     // hyphen / apostrophe: a clitic group fuses into one word, a compound is read in parts
     if w.contains('-') || w.contains('\'') {
-        let parts: Vec<&str> = w.split(['-', '\'']).filter(|p| p.chars().any(|c| crate::chars::letter(c))).collect();
+        let parts: Vec<&str> = w.split(['-', '\'']).filter(|p| p.chars().any(crate::chars::letter)).collect();
         if parts.is_empty() {
             return String::new();
         }
@@ -408,7 +408,7 @@ fn read(lw: &str, at: Option<usize>) -> String {
     if lw.is_empty() {
         return String::new();
     }
-    let chars: Vec<char> = crate::chars::vec(&lw);
+    let chars: Vec<char> = crate::chars::vec(lw);
     if !chars.iter().any(|&c| is_v(c)) {
         return spell_consonants(&chars);
     }
@@ -712,7 +712,7 @@ fn vowel_run(v_: &[char], start: usize, final_: bool, prev: char, cluster: bool,
                     segs.push(v("u", li));
                 } else if k > 0 && final_ && k + 1 == m {
                     // final diphthong: aʊ eʊ oʊ əʊ iʊ, but eaw; -iu after a consonant waits for the stress
-                    if segs.last().map_or(false, |s| s.iu) {
+                    if segs.last().is_some_and(|s| s.iu) {
                         segs.push(v("u", li));
                     } else if let Some(&Seg { ph: "ea", .. }) = segs.last() {
                         segs.push(g("w", li));
@@ -819,16 +819,14 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
         return if is_v(w[n - cut - 1]) && !r_stem(&before(cut - 1)) && !(w[n - cut - 1] == 'e' && !before(cut).ends_with("se") && infinitive_a(&format!("{}a", before(cut - 1)))) { pen } else { last };
     }
     // definite article / plural suffixes keep the stem's stress
-    if ends("ului") && n > 4 && !is_v(w[n - 5]) {
-        if let Some(p) = stem(4) {
+    if ends("ului") && n > 4 && !is_v(w[n - 5])
+        && let Some(p) = stem(4) {
             return p;
         }
-    }
-    if ends("lui") && n > 3 && is_v(w[n - 4]) {
-        if let Some(p) = stem(3) {
+    if ends("lui") && n > 3 && is_v(w[n - 4])
+        && let Some(p) = stem(3) {
             return p;
         }
-    }
     if ends("ul") && n > 2 && !ends("cul") {
         // muzeul, fiul, noul: the u belongs to the stem
         if let Some(p) = stem(if is_v(w[n - 3]) { 1 } else { 2 }) {
@@ -873,11 +871,10 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     {
         return pen;
     }
-    if (ends("ele") || ends("ile")) && count_v(2) >= 2 {
-        if let Some(p) = stem(2) {
+    if (ends("ele") || ends("ile")) && count_v(2) >= 2
+        && let Some(p) = stem(2) {
             return p;
         }
-    }
     // femˈeii, evrˈeii, idˈeii
     if ends("eii") {
         return n - 3;
@@ -973,15 +970,14 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
             let st = before(cut);
             if third_conjugation(&st) {
                 // the last vowel of the stem: extˈindere, interzˈicerea
-                if let Some(p) = nuc.iter().copied().filter(|&p| p < n - cut).next_back() {
+                if let Some(p) = nuc.iter().copied().rfind(|&p| p < n - cut) {
                     return p;
                 }
             }
-            if STEM_STRESS_EM.iter().any(|v| st.ends_with(v)) && !["plăc", "tăc", "zăc"].iter().any(|v| st.ends_with(v)) {
-                if let Some(p) = stem(cut) {
+            if STEM_STRESS_EM.iter().any(|v| st.ends_with(v)) && !["plăc", "tăc", "zăc"].iter().any(|v| st.ends_with(v))
+                && let Some(p) = stem(cut) {
                     return p;
                 }
-            }
         }
     }
     // litˈeră-type loans in -eră: litˈ- (tˈabərə, deskˈoperə, sˈintʃerə); preferă, carieră keep the penult
@@ -1102,7 +1098,7 @@ fn render(segs: &[Seg], primary: usize, level: Level) -> String {
                 Level::Primary => {
                     if nk == primary {
                         "ˈ"
-                    } else if (nk + 1 < primary && nk % 2 == 0) || (nk == primary + 2 && nk < total) {
+                    } else if (nk + 1 < primary && nk.is_multiple_of(2)) || (nk == primary + 2 && nk < total) {
                         "ˌ"
                     } else {
                         ""
@@ -1181,7 +1177,7 @@ fn below_100(n: u128, fem: bool, out: &mut Vec<String>) {
         return;
     }
     out.push(TENS[(n / 10) as usize].into());
-    if n % 10 > 0 {
+    if !n.is_multiple_of(10) {
         out.push("și".into());
         below_100(n % 10, fem, out);
     }

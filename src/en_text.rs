@@ -143,7 +143,7 @@ pub fn open_quotes(text: &str) -> Option<String> {
         return None;
     }
     const CLITIC: [&str; 12] = ["em", "n", "s", "d", "m", "re", "ve", "ll", "t", "im", "er", "un"];
-    let mut c: Vec<char> = crate::chars::vec(&text);
+    let mut c: Vec<char> = crate::chars::vec(text);
     let mut changed = false;
     for i in 0..c.len() {
         if !matches!(c[i], '\'' | '’') || i > 0 && crate::chars::letter_or_number(c[i - 1]) {
@@ -296,7 +296,7 @@ pub fn rewrite(text: &str, day_first: bool, known: &dyn Fn(&str) -> bool) -> Opt
     if !worth_a_look(text) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let shouting = !c.iter().any(|x| x.is_lowercase());
     let headline = shouting && text.split_whitespace().filter(|w| w.len() > 1 && w.starts_with(crate::chars::letter)).count() >= 4;
     let s = Scan { c: Cursor(&c), day_first, shouting, headline, known, run: Default::default(), millions: Default::default(), length: Default::default() };
@@ -538,13 +538,11 @@ impl Scan<'_> {
         let k = self.c.skip(e);
         if matches!(self.ch(k), '-' | '–' | '—') {
             let (sp, b) = (k > e, self.c.skip(k + 1));
-            if (b > k + 1) == sp {
-                if let Some((k2, w, e2)) = self.item(b) {
-                    if k2 == kind {
+            if (b > k + 1) == sp
+                && let Some((k2, w, e2)) = self.item(b)
+                    && k2 == kind {
                         return Some((format!("{a} to {w}"), e2));
                     }
-                }
-            }
         }
         Some((a, e))
     }
@@ -1074,12 +1072,11 @@ impl Scan<'_> {
         let mut t = format!("{w} {}", if one { "degree" } else { "degrees" });
         for (marks, name) in [(['′', '\'', '’'], "minute"), (['″', '"', '”'], "second")] {
             let k = self.c.skip(e);
-            if let Some((m, me)) = self.number(k) {
-                if marks.contains(&self.ch(me)) {
+            if let Some((m, me)) = self.number(k)
+                && marks.contains(&self.ch(me)) {
                     t = format!("{t} {m} {name}{}", if m == "one" { "" } else { "s" });
                     e = me + 1;
                 }
-            }
         }
         let k = self.c.skip(e);
         let dir = match self.ch(k) {
@@ -1244,12 +1241,11 @@ impl Scan<'_> {
                 (k, m) = (self.c.skip(me), w);
             }
             let a = self.alpha(k);
-            if a == k + 3 && self.stop(a) && k <= e + 10 {
-                if let Some(c) = CODES.iter().find(|c| c.0 == self.str(k, a)) {
+            if a == k + 3 && self.stop(a) && k <= e + 10
+                && let Some(c) = CODES.iter().find(|c| c.0 == self.str(k, a)) {
                     let one = int == "1" && frac.is_empty() && m.is_empty();
                     return Some((spell_loose(&format!("{}{}{m} {}", self.number(i)?.0, if m.is_empty() { "" } else { " " }, if one { c.1 } else { c.2 })), a));
                 }
-            }
             // 25 x 7 m
             if self.ch(e) == ' ' && matches!(self.ch(e + 1), 'x' | 'X') && self.ch(e + 2) == ' ' && self.c.dig(e + 3) {
                 return Some((format!("{} by ", self.str(i, e)), e + 3));
@@ -1512,18 +1508,17 @@ impl Scan<'_> {
             }
         }
         for a in (2..w.len().saturating_sub(4)).rev() {
-            if ok(&w[..a]) {
-                if let Some(r) = self.split_known(&w[a..]).filter(|r| r.matches(' ').count() == 1) {
+            if ok(&w[..a])
+                && let Some(r) = self.split_known(&w[a..]).filter(|r| r.matches(' ').count() == 1) {
                     return Some(format!("{} {r}", &w[..a]));
                 }
-            }
         }
         None
     }
 
     /// `TravelTips`, `30DayFitness`, `TechConf2023`, `john_doe`: the words of a joined name. `by_digit`: digits one by one.
     fn pieces(&self, s: &str, by_digit: bool) -> String {
-        let c: Vec<char> = crate::chars::vec(&s);
+        let c: Vec<char> = crate::chars::vec(s);
         if c.len() >= 4 && c.iter().all(|x| x.is_ascii_alphabetic()) && (self.known)(&s.to_lowercase()) {
             return s.to_lowercase();
         }
@@ -1675,18 +1670,17 @@ impl Scan<'_> {
             return None;
         }
         let nxt = self.ch(e);
-        if matches!(nxt, '.' | ':' | '@' | '-' | '_' | '/') || nxt.is_ascii_digit() {
-            if let Some(r) = self.web(i) {
+        if (matches!(nxt, '.' | ':' | '@' | '-' | '_' | '/') || nxt.is_ascii_digit())
+            && let Some(r) = self.web(i) {
                 return Some(r);
             }
-        }
         let w = self.str(i, e);
         if matches!(nxt, '\'' | '’') && self.dropped_g(i, e, &w) {
             return Some((format!("{w}ʼ"), e + 1));
         }
         let caps = w.chars().all(|c| c.is_ascii_uppercase());
-        if nxt == '.' && self.c[i].is_uppercase() && i > 3 && self.c[i - 1] == ' ' && self.c[i - 2] == ',' && self.prev_raw(i - 2).0.starts_with(char::is_uppercase) {
-            if let Some((name, end)) = self.state(i) {
+        if nxt == '.' && self.c[i].is_uppercase() && i > 3 && self.c[i - 1] == ' ' && self.c[i - 2] == ',' && self.prev_raw(i - 2).0.starts_with(char::is_uppercase)
+            && let Some((name, end)) = self.state(i) {
                 // Miss., Mo., Ill. are also a title, a name, a word: not before a name (Hello, Miss. Smith) and not after the first word (Yes, Ill.)
                 let other = ["Miss", "Mass", "Wash", "Ore", "Ind", "Ill", "Del", "Pa", "La", "Mo", "Ark", "Va", "Ga", "Ala"].contains(&w.as_str());
                 let (_, ps) = self.prev_raw(i - 2);
@@ -1695,22 +1689,19 @@ impl Scan<'_> {
                     return Some((name.into(), end));
                 }
             }
-        }
         // D-N.Y., R-Texas
-        if matches!(w.as_str(), "D" | "R" | "I") && nxt == '-' {
-            if let Some((name, end)) = self.state(e + 1) {
+        if matches!(w.as_str(), "D" | "R" | "I") && nxt == '-'
+            && let Some((name, end)) = self.state(e + 1) {
                 return Some((format!("{} {name}", letters(&w)), end));
             }
-        }
         if let Some(r) = self.month_first(i) {
             return Some(r);
         }
         // US$5, C$20, Rs 500
-        if caps && (nxt == '$' || w == "USD") || w == "Rs" {
-            if let Some(r) = self.money(i) {
+        if (caps && (nxt == '$' || w == "USD") || w == "Rs")
+            && let Some(r) = self.money(i) {
                 return Some(r);
             }
-        }
         // AT&T, R&B, Q&A
         if caps && nxt == '&' && w.len() <= 3 {
             let a = self.alpha(e + 1);
@@ -1718,11 +1709,10 @@ impl Scan<'_> {
                 return Some((format!("{} and {}", letters(&w), letters(&self.str(e + 1, a))), a));
             }
         }
-        if !self.shouting && caps {
-            if let Some(r) = self.capitals(i, e, &w) {
+        if !self.shouting && caps
+            && let Some(r) = self.capitals(i, e, &w) {
                 return Some(r);
             }
-        }
         // A4, A-1, a16z: the letter, not the article
         if w.eq_ignore_ascii_case("a") && (self.c.dig(e) || caps && nxt == '-' && self.c.dig(e + 1)) {
             return Some((letters("A"), e));
@@ -1839,17 +1829,16 @@ impl Scan<'_> {
     fn capitals(&self, i: usize, e: usize, w: &str) -> Option<(String, usize)> {
         let nxt = self.ch(e);
         // ABC-1234, REG-7890-AB, ISBN-13
-        if nxt == '-' || nxt.is_ascii_digit() || nxt == '/' {
-            if let Some(r) = self.code(i) {
+        if (nxt == '-' || nxt.is_ascii_digit() || nxt == '/')
+            && let Some(r) = self.code(i) {
                 return Some(r);
             }
-        }
         if !self.stop(e) {
             return None;
         }
         // Santa Clara, CA 95051
-        if w.len() == 2 {
-            if let Some((_, name)) = STATES.iter().find(|s| s.0 == w) {
+        if w.len() == 2
+            && let Some((_, name)) = STATES.iter().find(|s| s.0 == w) {
                 let mut k = i;
                 while k > 0 && self.c[k - 1] == ' ' {
                     k -= 1;
@@ -1867,7 +1856,6 @@ impl Scan<'_> {
                     return Some((spell_loose(name), e));
                 }
             }
-        }
         let p = self.prev(i);
         let (hy, hn) = (i > 0 && self.c[i - 1] == '-', nxt == '-');
         if matches!(w, "US" | "IT" | "WHO") && !hy && !hn && self.stressed_word(i, e, w) {
@@ -1916,11 +1904,10 @@ impl Scan<'_> {
         }
         let s = self.str(i, e);
         // FW-1.2.3
-        if let Some((h, _)) = s.split_once('-').filter(|(h, r)| h.len() <= 4 && h.chars().all(|c| c.is_ascii_uppercase()) && r.chars().all(|c| c.is_ascii_digit())) {
-            if let Some((v, end)) = self.dotted(i + h.len() + 1) {
+        if let Some((h, _)) = s.split_once('-').filter(|(h, r)| h.len() <= 4 && h.chars().all(|c| c.is_ascii_uppercase()) && r.chars().all(|c| c.is_ascii_digit()))
+            && let Some((v, end)) = self.dotted(i + h.len() + 1) {
                 return Some((format!("{} {v}", letters(h)), end));
             }
-        }
         if s.chars().any(|c| c.is_ascii_lowercase()) || !s.chars().any(|c| c.is_ascii_digit()) || !self.stop(e) || matches!(self.ch(e), '.' | ':') && self.c.dig(e + 1) {
             return None;
         }
@@ -1992,7 +1979,7 @@ impl Scan<'_> {
             _ => return None,
         };
         let p = self.prev(i);
-        let music = sign != "" || matches!(q, " major" | " minor") && (self.str(e, a) != "m" && self.str(e, a) != "M" || matches!(p.as_str(), "chord" | "key" | "scale" | "in"));
+        let music = !sign.is_empty() || matches!(q, " major" | " minor") && (self.str(e, a) != "m" && self.str(e, a) != "M" || matches!(p.as_str(), "chord" | "key" | "scale" | "in"));
         // `the scale is Am.`: the word for it may stand one verb back
         let back = q == " minor" && p == "is" && { let (_, s) = self.prev_raw(i); matches!(self.prev(s).as_str(), "chord" | "key" | "scale") };
         (self.stop(a) && (music || back)).then(|| (format!("{w}{q}"), a))
@@ -2119,14 +2106,13 @@ impl Scan<'_> {
         let (p, ps) = self.prev_raw(i);
         let p_cap = p.starts_with(char::is_uppercase);
         // Fri., Nov. 10
-        if cap && (dot || self.ch(e) == ',' || self.ch(k) == '(') || cap && self.month(k).is_some() && k > e {
-            if let Some((_, day)) = WEEKDAY.iter().find(|d| d.0 == lw) {
+        if (cap && (dot || self.ch(e) == ',' || self.ch(k) == '(') || cap && self.month(k).is_some() && k > e)
+            && let Some((_, day)) = WEEKDAY.iter().find(|d| d.0 == lw) {
                 let q = self.c.skip(if matches!(self.ch(after), ',' | '(') { after + 1 } else { after });
                 if self.month(q).is_some() || self.c.dig(q) || self.ch(k) == '(' && self.c.dig(k + 1) {
                     return Some((day.to_string(), end));
                 }
             }
-        }
         // Wed., Thurs. and Fri. (not the Sun.)
         if cap && dot && matches!(lw.as_str(), "mon" | "tue" | "tues" | "wed" | "weds" | "thu" | "thur" | "thurs" | "fri") {
             return WEEKDAY.iter().find(|d| d.0 == lw).map(|d| (d.1.to_string(), end));
@@ -2156,11 +2142,10 @@ impl Scan<'_> {
             return Some(("Company".into(), end));
         }
         // Main St., Sunset Blvd, 5th Ave (after a name; `Dr` and `Ct` need a house number)
-        if cap && !p.is_empty() && (p_cap || p.ends_with("th") || p.ends_with("st") || p.ends_with("nd") || p.ends_with("rd")) && ps > 0 {
-            if matches!(lw.as_str(), "ave" | "blvd" | "rd" | "hwy" | "pkwy" | "expy" | "fwy" | "ln" | "tpke") {
+        if cap && !p.is_empty() && (p_cap || p.ends_with("th") || p.ends_with("st") || p.ends_with("nd") || p.ends_with("rd")) && ps > 0
+            && matches!(lw.as_str(), "ave" | "blvd" | "rd" | "hwy" | "pkwy" | "expy" | "fwy" | "ln" | "tpke") {
                 return Some((STREET.iter().find(|s| s.0 == lw)?.1.into(), end));
             }
-        }
         if !dot && matches!(lw.as_str(), "bldg" | "blvd" | "govt" | "approx" | "dept") {
             return ABBR.iter().find(|a| a.0 == lw).map(|a| (a.1.to_string(), e));
         }

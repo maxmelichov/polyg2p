@@ -117,7 +117,7 @@ fn penult_quantity(cut: &str, tail: &str) -> Q {
 /// A penult vowel right before another vowel is short, except in `illīus`-type genitives, `diēī` and Greek `-ēum -ēa`.
 fn hiatus_quantity(cut: &str, tail: &str) -> Q {
     let long = match tail {
-        "us" => ["illi", "isti", "ipsi", "uni", "toti", "soli", "nulli", "ulli", "alteri", "utri", "dari"].iter().any(|s| cut == *s),
+        "us" => ["illi", "isti", "ipsi", "uni", "toti", "soli", "nulli", "ulli", "alteri", "utri", "dari"].contains(&cut),
         "i" => cut.ends_with("ie"),
         "um" | "o" => ["muse", "mausole", "colosse", "gynaece", "lyce", "elyse"].contains(&cut),
         "as" | "am" | "a" | "ae" => ["aene", "mede", "academi", "galile"].contains(&cut),
@@ -481,7 +481,7 @@ pub fn word(lw: &str) -> String {
 /// standard subtractive form (`MMXXIII`, `XIV`; not `DIXI`, `VIX`) is a number and is replaced by its digits for
 /// the number reader. A single letter is left alone: it is an abbreviated first name (`M.` Marcus, `C.` Gaius).
 pub fn roman_numerals(text: &str) -> Option<String> {
-    let chars: Vec<char> = crate::chars::vec(&text);
+    let chars: Vec<char> = crate::chars::vec(text);
     let roman = |c: char| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C' | 'D' | 'M');
     let mut out = String::with_capacity(text.len());
     let (mut i, mut changed) = (0, false);
@@ -586,7 +586,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push("milia".into());
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out);
     }
     out

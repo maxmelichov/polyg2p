@@ -104,7 +104,7 @@ fn inflected(c: &[char]) -> Option<String> {
     let w: String = c.iter().collect();
     for (end, ph) in ENDS {
         let Some(stem) = w.strip_suffix(end) else { continue };
-        let sc: Vec<char> = crate::chars::vec(&stem);
+        let sc: Vec<char> = crate::chars::vec(stem);
         if sc.len() < 3 {
             continue;
         }
@@ -212,11 +212,10 @@ fn stress_at(c: &[char], nuc: &[usize]) -> (usize, bool) {
             let full = format!("ie{infl}");
             if nuc.len() >= 3 && w.ends_with(&full) {
                 let at_i = n - full.chars().count();
-                if at_i > 0 && !is_v(c[at_i - 1]) {
-                    if let Some(&v) = nuc.iter().rev().find(|&&v| v < at_i) {
+                if at_i > 0 && !is_v(c[at_i - 1])
+                    && let Some(&v) = nuc.iter().rev().find(|&&v| v < at_i) {
                         return (v, false);
                     }
-                }
             }
         }
         let pre = |p: &str| w.starts_with(p) && c.get(p.chars().count()).is_some_and(|&x| !is_v(x)) && n >= 6;
@@ -660,7 +659,7 @@ fn pairs(w: &str, a: char, b: &str) -> usize {
 /// After ʁ: /ɛ/ is `a` (ret `ʁad`), /e/ is `ɛ` (ring `ʁɛŋˀ`), /eː/ is `ɛː` (grene, tre), /ɛː/ before ð is `aː` (græde), /ø/ is `œ` (rød), and `ʌ` spelled ø.
 /// Before the r-vowel a short /ɛ/ is `æ` (værk, stjerne, jordbær), a long one stays `ɛ` (vejr, kær, kærlig), and /œ/ is `ɶ` (gør, gøre). `tj` is `tɕ` (tjene).
 fn near_r(w: &str, p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let r_o = w.contains("ro") || w.contains("rå");
     // rø before j and g is the ʌ of tøj and røg
     let r_oe = !r_o && w.contains("rø") && !w.contains("røj") && !w.contains("røg");
@@ -711,7 +710,7 @@ fn near_r(w: &str, p: &str) -> String {
 
 /// Unstressed `ɐ` is the reading of -er (søster). An `ɐ` is that o when its consonant follows an o or å in the spelling and no r.
 fn full_o(w: &str, p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = String::with_capacity(p.len());
     for (i, &ch) in c.iter().enumerate() {
         let spelled = |set: &[&str]| set.iter().any(|x| pairs(w, 'o', x) + pairs(w, 'å', x) > 0) && !set.iter().any(|x| pairs(w, 'r', x) > 0 || w.contains(&format!("re{x}")));
@@ -736,7 +735,7 @@ fn full_o(w: &str, p: &str) -> String {
 
 /// "/j/ is elided after /iː yː/, and possibly also after /eː øː/, and less commonly after /ɛː aː/". dag, dage and the names of the days keep the short form.
 fn soft_g(w: &str, p: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(&p);
+    let c: Vec<char> = crate::chars::vec(p);
     let mut out = p.to_string();
     let day = w.contains("dage") && !w.contains("opdage");
     for (letter, sounds) in [('a', "a"), ('æ', "ɛ"), ('e', "eɛ")] {
@@ -770,11 +769,10 @@ fn og_numeral(w: &str) -> bool {
 fn og_in_numeral(p: &str) -> String {
     for (i, _) in p.char_indices() {
         for og in ["ʌw", "ɐ"] {
-            if let Some(ten) = p[i..].strip_prefix(og) {
-                if ten.starts_with(['t', 'f', 'h']) {
+            if let Some(ten) = p[i..].strip_prefix(og)
+                && ten.starts_with(['t', 'f', 'h']) {
                     return format!("{}ʌ{ten}", &p[..i]);
                 }
-            }
         }
     }
     p.to_string()
@@ -959,11 +957,10 @@ fn full(w: &str) -> String {
     }
     // a lone letter the lexicon does not list (j) is its letter name
     if let [ch] = c.as_slice() {
-        if ch.is_ascii_lowercase() {
-            if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
+        if ch.is_ascii_lowercase()
+            && let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
                 return p;
             }
-        }
         // its neighbours' letters
         match ch {
             'ä' => return "ˈɛːˀ".into(),
@@ -974,11 +971,10 @@ fn full(w: &str) -> String {
         }
     }
     // letters without a vowel are read by name (cd, dvd, sms); doubled or only m h p s t they are a sound (hmm, pst)
-    if (2..=4).contains(&c.len()) && c.iter().all(|x| x.is_ascii_lowercase() && !is_v(*x)) && !c.windows(2).any(|x| x[0] == x[1]) && !matches!(plain.as_str(), "hm" | "pst" | "sh" | "tsk") {
-        if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
+    if (2..=4).contains(&c.len()) && c.iter().all(|x| x.is_ascii_lowercase() && !is_v(*x)) && !c.windows(2).any(|x| x[0] == x[1]) && !matches!(plain.as_str(), "hm" | "pst" | "sh" | "tsk")
+        && let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
             return p;
         }
-    }
     if let Some(p) = crate::spell::no_word(&plain, crate::Lang::Da) {
         return p;
     }
@@ -990,17 +986,15 @@ fn full(w: &str) -> String {
         }
     }
     // forms and compounds of these English words (baseballhold): the model reads their letters as Danish ones
-    if ["baseball", "basketball", "volleyball", "internet"].iter().any(|x| plain.starts_with(x)) {
-        if let Some(p) = inflected(&c).or_else(|| split_compound(&c, 0)) {
+    if ["baseball", "basketball", "volleyball", "internet"].iter().any(|x| plain.starts_with(x))
+        && let Some(p) = inflected(&c).or_else(|| split_compound(&c, 0)) {
             return p;
         }
-    }
     // any other word: the model trained on the lexicon
-    if c.len() > 1 && plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä']) {
-        if let Some(p) = model().and_then(|m| m.read(&plain)) {
+    if c.len() > 1 && plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä'])
+        && let Some(p) = model().and_then(|m| m.read(&plain)) {
             return p;
         }
-    }
     // an inflected form of a listed word (virusset, campussen, laptoppene): the stem's reading + the ending
     if let Some(p) = inflected(&c) {
         return p;
@@ -1051,7 +1045,7 @@ const TENS: [&str; 10] = ["", "", "tyve", "tredive", "fyrre", "halvtreds", "tres
 
 fn below_100(r: usize, out: &mut Vec<String>) {
     if r >= 20 {
-        if r % 10 > 0 {
+        if !r.is_multiple_of(10) {
             out.push(format!("{}og{}", ONES[r % 10], TENS[r / 10]));
         } else {
             out.push(TENS[r / 10].to_string());

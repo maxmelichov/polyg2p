@@ -850,10 +850,10 @@ pub struct G2p {
 
 /// `‘` between two letters becomes `'` (it would otherwise split the word).
 fn mid_word_quote(text: &str) -> String {
-    let cs: Vec<char> = crate::chars::vec(&text);
+    let cs: Vec<char> = crate::chars::vec(text);
     cs.iter()
         .enumerate()
-        .map(|(i, &c)| if c == '\u{2018}' && i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).map_or(false, |d| d.is_alphabetic()) { '\'' } else { c })
+        .map(|(i, &c)| if c == '\u{2018}' && i > 0 && cs[i - 1].is_alphabetic() && cs.get(i + 1).is_some_and(|d| d.is_alphabetic()) { '\'' } else { c })
         .collect()
 }
 
@@ -999,7 +999,7 @@ fn number_space(text: &str) -> Option<String> {
     if !chars::any_byte(text, |b| matches!(b, 0xC2 | 0xE2)) || !text.contains(fixed) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let number = |i: usize| i > 0 && (c[i - 1].is_ascii_digit() || c[i - 1] == '.' && i > 1 && c[i - 2].is_ascii_digit());
     let out: String = (0..c.len()).map(|i| if fixed(c[i]) && number(i) && c.get(i + 1).is_some_and(|x| x.is_alphabetic()) { ' ' } else { c[i] }).collect();
     (out != text).then_some(out)
@@ -1301,11 +1301,10 @@ impl G2p {
 
     /// `phonemize` after the raw-text rules, which run once per text.
     fn phonemize_text(&self, text: &str, lang: Lang) -> String {
-        if text.contains('[') {
-            if let Some(out) = self.phonemize_with_tags(text, lang) {
+        if text.contains('[')
+            && let Some(out) = self.phonemize_with_tags(text, lang) {
                 return out;
             }
-        }
         if matches!(lang, Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy) {
             // whole sentences: words, readings, tone sandhi (zh.rs, yue.rs). Empty without the lexicon (`missing_data`)
             let en = |s: &str| self.phonemize_decoded(s, Lang::En);
@@ -1884,7 +1883,7 @@ impl G2p {
                         let initial = |w: &str| w.chars().count() == 1 && w.chars().all(char::is_uppercase);
                         let mut before = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
                         let after = matches!((before.next(), before.next()), (Some(Tok::Punct('.')), Some(Tok::Word(p))) if initial(p));
-                        if after || next_word(ti + 2).is_some_and(|n| initial(n)) {
+                        if after || next_word(ti + 2).is_some_and(initial) {
                             found = None;
                         }
                     }
@@ -2251,21 +2250,18 @@ impl G2p {
                     }
                     if lang == Lang::Ti && !words.is_empty() && !say {
                         // a proclitic written against the digits keeps its vowel: ብ13 → bɨ (ti.rs)
-                        if let Some(Tok::Word(w)) = ti.checked_sub(1).map(|k| &toks[k]) {
-                            if let (Some(p), Some(o)) = (ti::proclitic(w), outs.last_mut()) {
-                                if o.src == *w {
+                        if let Some(Tok::Word(w)) = ti.checked_sub(1).map(|k| &toks[k])
+                            && let (Some(p), Some(o)) = (ti::proclitic(w), outs.last_mut())
+                                && o.src == *w {
                                     o.ph = p.to_string();
                                 }
-                            }
-                        }
                     }
                     if lang == Lang::De && words.iter().any(|w| w == "Uhr") {
                         // 14:30 Uhr: the expansion already says Uhr
-                        if let Some(k) = toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep)) {
-                            if matches!(&toks[ti + 1 + k], Tok::Word(w) if w.eq_ignore_ascii_case("uhr")) {
+                        if let Some(k) = toks[ti + 1..].iter().position(|t| !matches!(t, Tok::Sep))
+                            && matches!(&toks[ti + 1 + k], Tok::Word(w) if w.eq_ignore_ascii_case("uhr")) {
                                 skip = ti + 2 + k;
                             }
-                        }
                     }
                     for w in words.drain(..) {
                         self.put(say, &mut outs, &w, lang);
@@ -2370,80 +2366,80 @@ impl G2p {
                 return p;
             }
             match lang {
-                Lang::Es | Lang::EsLa | Lang::EsIn(_) => es::word(if es::by_capital(w) { w } else { &lw }),
+                Lang::Es | Lang::EsLa | Lang::EsIn(_) => es::word(if es::by_capital(w) { w } else { lw }),
                 Lang::En | Lang::EnGb | Lang::EnAu | Lang::EnNz | Lang::EnIn | Lang::EnSc | Lang::EnIe | Lang::EnCa => self.english().word(w, outs),
-                Lang::It => self.italian().word(&lw),
+                Lang::It => self.italian().word(lw),
                 Lang::De => self.german().word(w),
                 Lang::Ru => self.russian().phonemize(w),
-                Lang::Fr | Lang::FrCa | Lang::FrBe => fr::word(&lw),
-                Lang::Pt | Lang::PtPt => pt::word(&lw),
-                Lang::Pl => pl::word(&lw),
-                Lang::Uk => uk::word(&lw),
-                Lang::Tr => tr::word_cased(&lw, w.starts_with(char::is_uppercase)),
-                Lang::Nl => chars::foreign_sh(nl::word(&lw)),
-                Lang::Cs => cs::word(&lw),
-                Lang::El => el::word(&lw),
-                Lang::Ro => ro::word(&lw),
-                Lang::Hu => hu::word(&lw),
-                Lang::Fi => fi::word(&lw),
+                Lang::Fr | Lang::FrCa | Lang::FrBe => fr::word(lw),
+                Lang::Pt | Lang::PtPt => pt::word(lw),
+                Lang::Pl => pl::word(lw),
+                Lang::Uk => uk::word(lw),
+                Lang::Tr => tr::word_cased(lw, w.starts_with(char::is_uppercase)),
+                Lang::Nl => chars::foreign_sh(nl::word(lw)),
+                Lang::Cs => cs::word(lw),
+                Lang::El => el::word(lw),
+                Lang::Ro => ro::word(lw),
+                Lang::Hu => hu::word(lw),
+                Lang::Fi => fi::word(lw),
                 // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (tʊm / toːm)
                 Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
-                Lang::Sv => chars::foreign_sh(sv::word(&lw)),
-                Lang::Id => id::word(&lw),
-                Lang::Ca => ca::word(&lw),
+                Lang::Sv => chars::foreign_sh(sv::word(lw)),
+                Lang::Id => id::word(lw),
+                Lang::Ca => ca::word(lw),
                 Lang::Ar | Lang::ArLev | Lang::ArLb | Lang::ArSy | Lang::ArJo | Lang::ArPs | Lang::ArPsRural | Lang::ArEg | Lang::ArSaid | Lang::ArGulf | Lang::ArNajd | Lang::ArHijz | Lang::ArBh | Lang::ArOm | Lang::ArBdw | Lang::ArIq | Lang::ArYe | Lang::ArSd | Lang::ArMa | Lang::ArDz | Lang::ArTn | Lang::ArLy => ar::word_in(lw, lang.ar_dialect().unwrap_or(ar::Dialect::Msa)),
-                Lang::Am => am::word(&lw),
-                Lang::Bg => bg::word(&lw),
-                Lang::Da => da::word(&lw),
-                Lang::Nb => nb::word(&lw),
-                Lang::Et => chars::foreign_sh(et::word(&lw)),
-                Lang::Hr => hr::croatian(&lw),
-                Lang::Sr | Lang::Bs => hr::word(&lw),
-                Lang::Lt => lt::word(&lw),
-                Lang::Mk => mk::word(&lw),
-                Lang::Lv => lv::word(&lw),
-                Lang::Sk => sk::word(&lw),
-                Lang::Sl => sl::word(&lw),
-                Lang::Ti => ti::word(&lw),
-                Lang::Sw => sw::word(&lw),
-                Lang::Ha => ha::word(&lw),
-                Lang::Zu => zu::word(&lw),
-                Lang::Xh => xh::word(&lw),
-                Lang::Af => chars::foreign_sh(af::word(&lw)),
-                Lang::Rw => rw::word(&lw),
-                Lang::Sn => sn::word(&lw),
-                Lang::Om => om::word(&lw),
-                Lang::Hi => hi::word(&lw),
-                Lang::Mr => mr::word(&lw),
-                Lang::Ne => ne::word(&lw),
-                Lang::Bn => bn::word(&lw),
-                Lang::Pa => pa::word(&lw),
-                Lang::Gu => gu::word(&lw),
-                Lang::Ta => ta::word(&lw),
-                Lang::Te => te::word(&lw),
-                Lang::Kn => kn::word(&lw),
-                Lang::Ml => ml::word(&lw),
-                Lang::Si => si::word(&lw),
-                Lang::Lb => chars::foreign_sh(lb::word(&lw)),
-                Lang::Be => be::word(&lw),
-                Lang::Mn => mn::word_with(&lw, if mn::loan_shape(&lw) { mn::loan_stress(&lw, |w| self.russian().dictionary_stress(w)) } else { None }),
-                Lang::La => la::word(&lw),
-                Lang::Eo => eo::word(&lw),
-                Lang::Ms => ms::word(&lw),
-                Lang::Tl => tl::word(&lw),
-                Lang::Sq => sq::word(&lw),
-                Lang::Az => az::word(&lw),
-                Lang::Uz => uz::word(&lw),
-                Lang::Kk => kk::read(&lw, |w| self.russian().dictionary_stress(w)),
-                Lang::Hy => hy::word(&lw),
-                Lang::Hyw => hy::word_western(&lw),
-                Lang::Ka => ka::word(&lw),
-                Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::word(&lw),
-                Lang::Th => th::word(&lw),
-                Lang::Lo => lo::word(&lw),
-                Lang::My => my::word(&lw),
-                Lang::Km => km::word(&lw),
-                Lang::Ko => ko::word(&lw),
+                Lang::Am => am::word(lw),
+                Lang::Bg => bg::word(lw),
+                Lang::Da => da::word(lw),
+                Lang::Nb => nb::word(lw),
+                Lang::Et => chars::foreign_sh(et::word(lw)),
+                Lang::Hr => hr::croatian(lw),
+                Lang::Sr | Lang::Bs => hr::word(lw),
+                Lang::Lt => lt::word(lw),
+                Lang::Mk => mk::word(lw),
+                Lang::Lv => lv::word(lw),
+                Lang::Sk => sk::word(lw),
+                Lang::Sl => sl::word(lw),
+                Lang::Ti => ti::word(lw),
+                Lang::Sw => sw::word(lw),
+                Lang::Ha => ha::word(lw),
+                Lang::Zu => zu::word(lw),
+                Lang::Xh => xh::word(lw),
+                Lang::Af => chars::foreign_sh(af::word(lw)),
+                Lang::Rw => rw::word(lw),
+                Lang::Sn => sn::word(lw),
+                Lang::Om => om::word(lw),
+                Lang::Hi => hi::word(lw),
+                Lang::Mr => mr::word(lw),
+                Lang::Ne => ne::word(lw),
+                Lang::Bn => bn::word(lw),
+                Lang::Pa => pa::word(lw),
+                Lang::Gu => gu::word(lw),
+                Lang::Ta => ta::word(lw),
+                Lang::Te => te::word(lw),
+                Lang::Kn => kn::word(lw),
+                Lang::Ml => ml::word(lw),
+                Lang::Si => si::word(lw),
+                Lang::Lb => chars::foreign_sh(lb::word(lw)),
+                Lang::Be => be::word(lw),
+                Lang::Mn => mn::word_with(lw, if mn::loan_shape(lw) { mn::loan_stress(lw, |w| self.russian().dictionary_stress(w)) } else { None }),
+                Lang::La => la::word(lw),
+                Lang::Eo => eo::word(lw),
+                Lang::Ms => ms::word(lw),
+                Lang::Tl => tl::word(lw),
+                Lang::Sq => sq::word(lw),
+                Lang::Az => az::word(lw),
+                Lang::Uz => uz::word(lw),
+                Lang::Kk => kk::read(lw, |w| self.russian().dictionary_stress(w)),
+                Lang::Hy => hy::word(lw),
+                Lang::Hyw => hy::word_western(lw),
+                Lang::Ka => ka::word(lw),
+                Lang::Vi | Lang::ViSouth | Lang::ViCentral => vi::word(lw),
+                Lang::Th => th::word(lw),
+                Lang::Lo => lo::word(lw),
+                Lang::My => my::word(lw),
+                Lang::Km => km::word(lw),
+                Lang::Ko => ko::word(lw),
                 Lang::Ja | Lang::Zh | Lang::ZhTw | Lang::Yue | Lang::Gan | Lang::Hsn | Lang::Cjy => String::new(),
                 Lang::Rules(i) => {
                     let r = ruleset::entry(i).rules();
@@ -2453,7 +2449,7 @@ impl G2p {
                             self.read_word(&w, &w, l, outs)
                         }
                         None if r.english.is_some() => self.english_in(lang, lw).map_or_else(|| memo::word(lang.code(), lw, || r.word(lw)), |(_, ph)| ph),
-                        None => r.word(&lw),
+                        None => r.word(lw),
                     }
                 }
             }
@@ -2694,12 +2690,11 @@ impl G2p {
 
     fn push_word(&self, outs: &mut Vec<Out>, w: &str, lang: Lang) {
         let repeats = !Self::varies(w, lang);
-        if repeats {
-            if let Some((ph, src, cap)) = memo::read(lang.code(), w) {
+        if repeats
+            && let Some((ph, src, cap)) = memo::read(lang.code(), w) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src, cap });
                 return;
             }
-        }
         let written = w;
         // English (english_run.rs), perhaps with a part of this language: di-share, partnernya
         if let Some(at) = w.find(english_run::is_lent) {
@@ -2733,8 +2728,8 @@ impl G2p {
             return;
         }
         // a number in the words of another language (`numbers = ` of a rule file), perhaps with an ending of this one
-        if w.starts_with(ruleset::is_lent) {
-            if let Some(by) = lang.rule_file().and_then(|e| e.rules().numbers).and_then(Lang::parse) {
+        if w.starts_with(ruleset::is_lent)
+            && let Some(by) = lang.rule_file().and_then(|e| e.rules().numbers).and_then(Lang::parse) {
                 let end = w.find(|c| !ruleset::is_lent(c)).unwrap_or(w.len());
                 // American Spanish has both signs and says which one; three digits after either are thousands there, so they are written out
                 let american = matches!(by, Lang::EsLa | Lang::EsIn(_));
@@ -2763,7 +2758,6 @@ impl G2p {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: n, cap: false });
                 return;
             }
-        }
         if lang == Lang::Fi && (w.eq_ignore_ascii_case("www") || spell::is_acronym(w)) {
             // W inside an abbreviation is read vee in Finnish (fi.rs)
             outs.push(Out { ph: fi::spell_acronym(w), punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: false });
@@ -2809,19 +2803,17 @@ impl G2p {
         // a word with letters of another script (a Cyrillic or Greek name in Latin-script text, Hangul in Hindi text, 北京) is
         // read by the language of that script instead of being dropped
         // (a lone Greek letter is a symbol or a label there: 2π, α β γ, γ rays)
-        if !own && !w.is_ascii() {
-            if let Some(ph) = self.other_script(w, lang) {
+        if !own && !w.is_ascii()
+            && let Some(ph) = self.other_script(w, lang) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.chars().next().is_some_and(char::is_uppercase) });
                 return;
             }
-        }
         // COVID, iPhone, ChatGPT where the letters mislead the rules of the language (names.rs)
-        if !lang.is_non_latin() && lang.base() != Lang::En && lang.rule_file().is_none() {
-            if let Some(ph) = self.known_name(w, lang, outs) {
+        if !lang.is_non_latin() && lang.base() != Lang::En && lang.rule_file().is_none()
+            && let Some(ph) = self.known_name(w, lang, outs) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: w.to_lowercase(), cap: w.starts_with(char::is_uppercase) });
                 return;
             }
-        }
         // letters of other Latin alphabets that this language's rules do not read keep their base letter
         let folded;
         let w = match lang.base() {
@@ -2862,8 +2854,8 @@ impl G2p {
         let single_letter = single_letter && !lang.rule_file().is_some_and(|e| e.rules().listed(&lw));
         // fr l'ADN, d'EDF, qu'EDF, it dell'FBI, ca l'FBI: the elided article, then the acronym's letter names
         // (it, ca: `L'ALTRO`, `D'UN` are words in capitals; behind a capital article only a consonant shows an acronym, L'FBI, or L'UE, L'IA)
-        if matches!(lang, Lang::Fr | Lang::It | Lang::Ca) {
-            if let Some((pre, rest)) = w.split_once('\'') {
+        if matches!(lang, Lang::Fr | Lang::It | Lang::Ca)
+            && let Some((pre, rest)) = w.split_once('\'') {
                 let consonants = rest.bytes().take_while(|c| !b"AEIOU".contains(c)).count();
                 // fr L'OR, D'UN in capitals: the words of two letters (L'UE, L'IA are none)
                 let word = lang == Lang::Fr && pre.ends_with(char::is_uppercase) && matches!(rest, "UN" | "OR" | "ON" | "AN" | "EN" | "OS")
@@ -2877,23 +2869,19 @@ impl G2p {
                     (Lang::It, "dell" | "all" | "dall" | "nell" | "Dell" | "All" | "Dall" | "Nell") => lw.split('\'').next(),
                     _ => None,
                 };
-                if let (Some(pre_ph), true) = (pre_ph, !word && spell::is_spelled(rest, lang)) {
-                    if let Some(sp) = spell::spell(rest, lang) {
-                        if sp.chars().find(|&c| c != 'ˌ' && c != 'ˈ').is_some_and(|c| "aeiouyɛɔøœəɑɪʊ".contains(c)) {
+                if let (Some(pre_ph), true) = (pre_ph, !word && spell::is_spelled(rest, lang))
+                    && let Some(sp) = spell::spell(rest, lang)
+                        && sp.chars().find(|&c| c != 'ˌ' && c != 'ˈ').is_some_and(|c| "aeiouyɛɔøœəɑɪʊ".contains(c)) {
                             outs.push(Out { ph: format!("{pre_ph}{sp}"), punct: String::new(), pause_after: false, src: lw, cap: false });
                             return;
                         }
-                    }
-                }
             }
-        }
         // the plural or the genitive of an acronym that could be read as a word: es ONGs, da USAs (but DAs, WAs: a shift held too long)
-        if matches!(lang, Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::Pt | Lang::PtPt | Lang::Da | Lang::Nb | Lang::Sv | Lang::De | Lang::Nl | Lang::Af | Lang::Cs | Lang::Sk | Lang::Tr | Lang::Id) && w.len() <= 5 {
-            if let Some(ph) = w.strip_suffix('s').filter(|h| (h.len() > 2 || h.len() == 2 && (*h == "EU" || !h.contains(['A', 'E', 'I', 'O', 'U']))) && spell::is_spelled(h, lang)).and_then(|h| spell::spell(h, lang)) {
+        if matches!(lang, Lang::Es | Lang::EsLa | Lang::EsIn(_) | Lang::Pt | Lang::PtPt | Lang::Da | Lang::Nb | Lang::Sv | Lang::De | Lang::Nl | Lang::Af | Lang::Cs | Lang::Sk | Lang::Tr | Lang::Id) && w.len() <= 5
+            && let Some(ph) = w.strip_suffix('s').filter(|h| (h.len() > 2 || h.len() == 2 && (*h == "EU" || !h.contains(['A', 'E', 'I', 'O', 'U']))) && spell::is_spelled(h, lang)).and_then(|h| spell::spell(h, lang)) {
                 outs.push(Out { ph: format!("{ph}{}", if matches!(lang, Lang::Pt | Lang::PtPt) && pt::is_european() { "ʃ" } else { "s" }), punct: String::new(), pause_after: false, src: lw, cap: true });
                 return;
             }
-        }
         if let Some(ph) = self.acronym_inside(w, lang, outs) {
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: false });
             return;
@@ -2906,8 +2894,8 @@ impl G2p {
         if matches!(lang, Lang::Hr | Lang::Sr | Lang::Bs | Lang::Sl | Lang::Pl | Lang::Hu | Lang::Az | Lang::Tr | Lang::Ro | Lang::Sq) {
             let most = if matches!(lang, Lang::Hu | Lang::Az | Lang::Tr | Lang::Ro) { 6 } else { 4 };
             let marks: &[char] = if lang == Lang::Tr { &['\'', '’', '-'] } else { &['-'] };
-            if let Some((head, end)) = w.split_once(marks).filter(|(h, e)| !word_sz && spell::is_spelled(h, lang) && (1..=most).contains(&e.chars().count()) && e.chars().all(char::is_lowercase)) {
-                if let Some(ph) = spell::spell(head, lang) {
+            if let Some((head, end)) = w.split_once(marks).filter(|(h, e)| !word_sz && spell::is_spelled(h, lang) && (1..=most).contains(&e.chars().count()) && e.chars().all(char::is_lowercase))
+                && let Some(ph) = spell::spell(head, lang) {
                     let mut tail: Vec<Out> = Vec::new();
                     self.push_word(&mut tail, end, lang);
                     let tail: String = tail.iter().flat_map(|o| o.ph.chars()).filter(|c| !matches!(c, 'ˈ' | 'ˌ')).collect();
@@ -2915,18 +2903,16 @@ impl G2p {
                     outs.push(Out { ph: ph + &tail, punct: String::new(), pause_after: false, src: lw, cap: true });
                     return;
                 }
-            }
         }
         let german_word = lang == Lang::De && self.german().word_in_capitals(w) && spell::fixed(w, lang).is_none();
-        if lang != Lang::En && !word_sz && !german_word && (spell::is_spelled(w, lang) || single_letter || spell::is_mixed_case_symbol(w) || lang == Lang::De && self.german().is_spelled(w)) {
-            if let Some(ph) = spell::spell(w, lang) {
+        if lang != Lang::En && !word_sz && !german_word && (spell::is_spelled(w, lang) || single_letter || spell::is_mixed_case_symbol(w) || lang == Lang::De && self.german().is_spelled(w))
+            && let Some(ph) = spell::spell(w, lang) {
                 outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: w.chars().next().is_some_and(char::is_uppercase) });
                 return;
             }
-        }
         // lb d'EU, D'KI-Fuerschung: the article, with the voice of the sound after it (lb.rs), then the acronym's letter names
-        if lang == Lang::Lb {
-            if let Some(rest) = w.strip_prefix(['d', 'D']).and_then(|r| r.strip_prefix('\'')).filter(|r| r.split('-').next().is_some_and(spell::is_acronym)) {
+        if lang == Lang::Lb
+            && let Some(rest) = w.strip_prefix(['d', 'D']).and_then(|r| r.strip_prefix('\'')).filter(|r| r.split('-').next().is_some_and(spell::is_acronym)) {
                 let mut tmp: Vec<Out> = Vec::new();
                 self.push_word(&mut tmp, rest, lang);
                 if let [o] = tmp.as_slice() {
@@ -2935,12 +2921,11 @@ impl G2p {
                     return;
                 }
             }
-        }
         // NSA-na, NSA-mannen, LHV-s: the letter names, then the ending or the second member (a capitalised noun in Luxembourgish: NSA-Mann)
         if matches!(lang, Lang::Et | Lang::Lv | Lang::Lt | Lang::Nl | Lang::Af | Lang::Sv | Lang::Nb | Lang::Da | Lang::Lb) {
             let lower_tail = |t: &str| t.chars().skip((lang == Lang::Lb && t.chars().count() > 1) as usize).all(char::is_lowercase) && t.chars().all(crate::chars::letter);
-            if let Some((head, tail)) = w.split_once('-').filter(|(h, t)| spell::is_acronym(h) && (*h != "TV" || matches!(lang, Lang::Et | Lang::Lv | Lang::Lt | Lang::Af)) && !t.is_empty() && lower_tail(t)) {
-                if let Some(sp) = spell::spell(head, lang) {
+            if let Some((head, tail)) = w.split_once('-').filter(|(h, t)| spell::is_acronym(h) && (*h != "TV" || matches!(lang, Lang::Et | Lang::Lv | Lang::Lt | Lang::Af)) && !t.is_empty() && lower_tail(t))
+                && let Some(sp) = spell::spell(head, lang) {
                     let ph = if tail == "s" { "s".to_string() } else { self.read_word(tail, &tail.to_lowercase(), lang, outs) };
                     // an ending has no stress, a second member the weaker one (FN-hus, EU-top)
                     let ending = match lang {
@@ -2954,7 +2939,6 @@ impl G2p {
                     outs.push(Out { ph: format!("{sp}{ph}"), punct: String::new(), pause_after: false, src: lw, cap: true });
                     return;
                 }
-            }
         }
         let ph = self.read_word(w, &lw, lang, outs);
         // consonants alone are an abbreviation the language has no entry for (et lk, rw tel is a word): its letters by name.
@@ -2962,11 +2946,10 @@ impl G2p {
         let lone = w.chars().count() == 1;
         // (Portuguese reads w as u: bmw, gw, vw have no written vowel)
         let w_only = matches!(lang, Lang::Pt | Lang::PtPt) && !lone && lw.contains('w') && lw.chars().all(|c| c.is_ascii_lowercase() && !"aeiouy".contains(c));
-        if (w_only || spell::no_vowel(&ph)) && !(lone && (lang == Lang::Hu || lang.is_non_latin() || matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Ro))) {
-            if self.push_names(false, outs, w, lang) {
+        if (w_only || spell::no_vowel(&ph)) && !(lone && (lang == Lang::Hu || lang.is_non_latin() || matches!(lang, Lang::Pl | Lang::Cs | Lang::Sk | Lang::Sl | Lang::Hr | Lang::Sr | Lang::Bs | Lang::Ro)))
+            && self.push_names(false, outs, w, lang) {
                 return;
             }
-        }
         // a word with no reading (a script the language's rules do not know) gives nothing, not a bare stress mark
         let ph = if ph.chars().any(|c| chars::letter(c) && !matches!(c, 'ˈ' | 'ˌ' | 'ː' | 'ˑ')) { ph } else { String::new() };
         let cap = w.chars().next().is_some_and(char::is_uppercase);

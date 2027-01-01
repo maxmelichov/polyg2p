@@ -267,15 +267,14 @@ pub fn cardinal(n: u128) -> Vec<String> {
         let mut p = Vec::new();
         parts(g, &mut p);
         // илјада and милијарда are feminine: две илјади, дваесет и една илјада
-        if div != 1_000_000 {
-            if let Some(l) = p.last_mut() {
+        if div != 1_000_000
+            && let Some(l) = p.last_mut() {
                 *l = match *l {
                     "еден" => "една",
                     "два" => "две",
                     x => x,
                 };
             }
-        }
         with_and(&p, true, &mut out);
         out.push(if g % 10 == 1 && g % 100 != 11 { one } else { many }.into());
     }

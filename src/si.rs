@@ -31,7 +31,7 @@ const HUNDREDS_STEM: [&str; 9] = ["එකසිය", "දෙසිය", "තු�
 fn below_100(n: usize, out: &mut Vec<String>) {
     if n < 20 {
         out.push(ONES[n].to_string());
-    } else if n % 10 == 0 {
+    } else if n.is_multiple_of(10) {
         out.push(TENS[n / 10 - 2].to_string());
     } else {
         out.push(TENS_STEM[n / 10 - 2].to_string());
@@ -204,7 +204,7 @@ fn rules(lw: &str) -> String {
             any = true;
             // doubled: C al-lakuna C
             let virama = cs.get(i + 1) == Some(&'\u{0DCA}');
-            if virama && cs.get(i + 2) == Some(&c) && !ph.contains(|x| matches!(x, 'ɡ' | 'ʤ')) && ph.chars().count() <= 2 && matches!(ph, "k" | "ɡ" | "tʃ" | "dʒ" | "ʈ" | "ɖ" | "t" | "d" | "n" | "p" | "b" | "m" | "j" | "r" | "l" | "ʋ" | "s" | "ʃ") {
+            if virama && cs.get(i + 2) == Some(&c) && !ph.contains(['ɡ', 'ʤ']) && ph.chars().count() <= 2 && matches!(ph, "k" | "ɡ" | "tʃ" | "dʒ" | "ʈ" | "ɖ" | "t" | "d" | "n" | "p" | "b" | "m" | "j" | "r" | "l" | "ʋ" | "s" | "ʃ") {
                 out.push_str(ph);
                 out.push('ː');
                 i += 3;

@@ -52,7 +52,7 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
     // Malayalam chillu letters U+0D7A..U+0D7F are a consonant + silent virama
     let mut buf = String::new();
     let mut final_chillu = false;
-    let cs: Vec<char> = crate::chars::vec(&lw);
+    let cs: Vec<char> = crate::chars::vec(lw);
     for (k, &c) in cs.iter().enumerate() {
         let cp = c as u32;
         if cfg.base == indic::MLYM && (0x0D7A..=0x0D7F).contains(&cp) {
@@ -118,7 +118,7 @@ pub fn word(lw: &str, cfg: &Cfg) -> String {
                 }
                 ctx = match off {
                     0x19 | 0x1E | 0x23 | 0x28 | 0x29 | 0x2E => Ctx::Nasal,
-                    0x2F | 0x30 | 0x31 | 0x32 | 0x33 | 0x34 | 0x35 => Ctx::Liquid,
+                    0x2F..=0x35 => Ctx::Liquid,
                     _ if is_stop => Ctx::Stop,
                     _ => Ctx::Stop,
                 };

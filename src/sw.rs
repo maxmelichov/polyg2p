@@ -182,7 +182,7 @@ pub fn word(w: &str) -> String {
     let long = us.iter().enumerate().any(|(i, u)| !u.1 && i > 0 && us[i - 1].1 && u.0 == us[i - 1].0 && is_v(u.0.as_bytes()[0]));
     let mut mark: Vec<&str> = vec![""; us.len()];
     if ns >= 2 || (ns == 1 && long) {
-        let pen = if ns >= 2 { ns - 2 } else { 0 };
+        let pen = ns.saturating_sub(2);
         mark[nuclei[pen]] = "ˈ";
         let mut k = pen as isize - 2;
         while k >= 0 {

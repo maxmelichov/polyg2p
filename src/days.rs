@@ -400,7 +400,7 @@ pub fn native_dates(text: &str) -> Option<String> {
     if !crate::chars::has_native_digit(text) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let digits = |i: usize| i + c[i.min(c.len())..].iter().take_while(|&&x| crate::native_digit(x).is_some()).count();
     let (mut out, mut i, mut changed) = (String::with_capacity(text.len()), 0, false);
     while i < c.len() {
@@ -462,7 +462,7 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
         return None;
     }
     let (pat, months) = pattern(lang)?;
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);
@@ -555,7 +555,7 @@ fn full_years(text: &str, lang: Lang) -> Option<String> {
     if !known || !b.windows(4).any(|w| w[0] == b'.' && w[1].is_ascii_digit() && (w[2] == b'.' || w[3] == b'.')) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 8);
     let mut i = 0;
@@ -592,7 +592,7 @@ fn spell(text: &str, lang: Lang) -> Option<String> {
     if !known {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = T { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);

@@ -137,9 +137,9 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
         let end = suf.strip_prefix(['т', 'в', 'р', 'м']).filter(|s| matches!(*s, "и" | "а" | "о" | "ия" | "ият" | "ата" | "ото" | "ите" | "иот"));
         return end.map(|x| (ord(n, x), e2));
     }
-    if (1..=31).contains(&n) {
-        if let Some((s, e2, w)) = t.word(e) {
-            if months.contains(&w.to_lowercase().as_str()) && s > e {
+    if (1..=31).contains(&n)
+        && let Some((s, e2, w)) = t.word(e)
+            && months.contains(&w.to_lowercase().as_str()) && s > e {
                 let head = format!("{} {w}", ord(n, "и"));
                 if let Some((k, y)) = t.number(e2).filter(|(_, y)| *y > 99) {
                     let (y, k) = year(y, k, true)?;
@@ -147,8 +147,6 @@ fn bg_mk(t: &Text, i: usize, e: usize, n: u128, lang: Lang) -> Found {
                 }
                 return Some((head, e2));
             }
-        }
-    }
     if n > 0 { year(n, e, false) } else { None }
 }
 
@@ -407,7 +405,7 @@ pub fn spell(text: &str, lang: Lang) -> Option<String> {
     if !crate::chars::any_byte(text, |b| b.is_ascii_digit() || matches!(b, b'I' | b'V' | b'X')) {
         return None;
     }
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Text { c: Cursor(&c) };
     let mut out = String::with_capacity(text.len() + 32);
     let (mut i, mut changed) = (0, false);

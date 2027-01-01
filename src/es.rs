@@ -85,7 +85,7 @@ fn with_accent(v: char) -> &'static str {
 /// SH is ʃ (flash), NG of English loans ŋ, LL in hall is l, PH f and TH t. A word in -ing is English: h is j, j is y, ee and ea are i, oo is u, and the stress
 /// stays before the ending, as in the adapted forms (mitin, párquin).
 fn unadapted(w: &str) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let n = c.len();
     let once = |x: char| matches!(x, 'b' | 'd' | 'f' | 'g' | 'k' | 'p' | 's' | 't');
     // the h of deshacer, trashumante begins the second part
@@ -139,12 +139,11 @@ fn unadapted(w: &str) -> Option<String> {
     if start {
         // the added e takes no stress: skin eskˈin, Strauss estɾˈaus
         let vowel = |i: usize| is_vowel_letter(c[i]) || c[i] == 'y' && !is_vowel_letter(c[i - 1]) && !c.get(i + 1).is_some_and(|x| is_vowel_letter(*x));
-        if !w.contains(accented) && (1..n).filter(|&i| vowel(i) && !vowel(i - 1)).count() == 1 {
-            if let Some(at) = r.find(['a', 'e', 'o']).or_else(|| r.rfind(['i', 'u'])) {
+        if !w.contains(accented) && (1..n).filter(|&i| vowel(i) && !vowel(i - 1)).count() == 1
+            && let Some(at) = r.find(['a', 'e', 'o']).or_else(|| r.rfind(['i', 'u'])) {
                 let accent = with_accent(r.as_bytes()[at] as char);
                 r.replace_range(at..at + 1, accent);
             }
-        }
         r.insert(0, 'e');
     }
     Some(r)
@@ -270,7 +269,7 @@ enum Stress {
 }
 
 fn word_inner(lw: &str, stress: Stress) -> String {
-    let c: Vec<char> = crate::chars::vec(&lw);
+    let c: Vec<char> = crate::chars::vec(lw);
     let n = c.len();
     let at = |i: isize| -> char { if i < 0 || i as usize >= n { '#' } else { c[i as usize] } };
     let mut segs: Vec<Seg> = Vec::with_capacity(n + 2);
@@ -469,7 +468,7 @@ fn word_inner(lw: &str, stress: Stress) -> String {
         if segs[ix].ph == "e" && !segs[ix].accent && segs[ix].glide.is_empty() && lw != "mente" {
             let n1 = segs.get(ix + 1).map(|s| s.ph);
             let n2 = segs.get(ix + 2);
-            let before_nc = matches!(n1, Some("n") | Some("ŋ")) && n2.map_or(false, |s| !s.nucleus && !matches!(s.ph, "j" | "w"));
+            let before_nc = matches!(n1, Some("n") | Some("ŋ")) && n2.is_some_and(|s| !s.nucleus && !matches!(s.ph, "j" | "w"));
             let by_x = false;
             if before_nc || by_x {
                 segs[ix].ph = "ɛ";
@@ -486,7 +485,7 @@ fn word_inner(lw: &str, stress: Stress) -> String {
                 Stress::Primary => {
                     if nk == primary {
                         "ˈ"
-                    } else if nk + 1 < primary && nk % 2 == 0 {
+                    } else if nk + 1 < primary && nk.is_multiple_of(2) {
                         "ˌ"
                     } else {
                         ""
@@ -513,8 +512,8 @@ fn push_vowel_cluster(letters: &[char], segs: &mut Vec<Seg>, word_final: bool, a
         if strong(ch) {
             segs.push(nucleus(ch));
             // falling diphthong: strong + unaccented i/u/y
-            if let Some(nx) = next {
-                if matches!(nx, 'i' | 'u' | 'y') {
+            if let Some(nx) = next
+                && matches!(nx, 'i' | 'u' | 'y') {
                     let last = segs.last_mut().unwrap();
                     let b = base(ch);
                     let glide = match (b, nx) {
@@ -533,7 +532,6 @@ fn push_vowel_cluster(letters: &[char], segs: &mut Vec<Seg>, word_final: bool, a
                         continue;
                     }
                 }
-            }
             k += 1;
         } else {
             // weak i/u/y

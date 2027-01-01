@@ -28,7 +28,8 @@ fn table_is_consistent() {
 /// The ids of released symbols never change: a sample across the table, and its length may only grow.
 #[test]
 fn ids_are_stable() {
-    for (id, c) in [(4, 'p')] {
+    {
+        let (id, c) = (4, 'p');
         let got = ipa::symbols().iter().find(|s| s.id == id).map(|s| s.symbol);
         assert_eq!(got, Some(c), "id {id}");
     }

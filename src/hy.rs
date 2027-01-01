@@ -138,7 +138,7 @@ const EARLY_STRESS: &[(&str, usize)] = &[
 fn respell(w: &mut Vec<char>, root: &str, by: &str) {
     let (start, end) = (root.starts_with('^'), root.ends_with('$'));
     let r: Vec<char> = root.chars().filter(|c| !matches!(c, '^' | '$')).collect();
-    let by: Vec<char> = crate::chars::vec(&by);
+    let by: Vec<char> = crate::chars::vec(by);
     if r.len() > w.len() {
         return;
     }
@@ -467,7 +467,7 @@ fn read(lw: &str, west: bool) -> String {
             // վ and ղ before a voiceless consonant (not in a final վս, which takes a schwa instead: հյուրովս)
             'վ' if prev_vowel && next.is_some_and(voiceless) && !(next == Some('ս') && i + 2 == n) => "f",
             'ղ' if next.is_some_and(voiceless) => "χ",
-            'ր' if !next.is_some_and(|n| is_vowel_letter(n)) => "r",
+            'ր' if !next.is_some_and(is_vowel_letter) => "r",
             _ => b,
         };
         ph.push((p, i));
@@ -629,7 +629,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
             out.push(name.into());
         }
     }
-    if n % 1000 > 0 {
+    if !n.is_multiple_of(1000) {
         below_1000(n % 1000, &mut out);
     }
     out
@@ -719,7 +719,7 @@ const WESTERN_TITLES: &[(&str, &str)] = &[("Պրն", "Պարոն"), ("պրն", "
 
 /// Western Armenian: units after a number and titles before a name written out, before the passes all languages share.
 pub(crate) fn western_text(text: &str) -> Option<String> {
-    let c: Vec<char> = crate::chars::vec(&text);
+    let c: Vec<char> = crate::chars::vec(text);
     let t = Cursor(&c);
     let word = |i: usize| t.word(i).0;
     let dot = |i: usize| matches!(t.at(i), '.' | '\u{2024}');

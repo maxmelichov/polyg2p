@@ -112,19 +112,17 @@ fn find_root(w: &str, capital: bool) -> Option<(&'static Root, usize)> {
                 || if place { ["da", "dan", "ya", "yı", "sı", "nın", "lar", "lı"].iter().any(|s| r.starts_with(s)) } else { head.chars().count() >= 4 && suffix_chain(r) }
         };
         let named = if capital { map.get(&format!("^{head}")) } else { None };
-        if let Some(r) = named.or_else(|| map.get(head)) {
-            if ok(rest) {
+        if let Some(r) = named.or_else(|| map.get(head))
+            && ok(rest) {
                 return Some((r, cut));
             }
-        }
         let voiced = [('b', 'p'), ('c', 'ç'), ('d', 't'), ('ğ', 'k')].iter().find(|(v, _)| head.ends_with(*v));
         if let (Some((v, u)), true) = (voiced, rest.starts_with(is_vowel)) {
             let base = format!("{}{u}", &head[..head.len() - v.len_utf8()]);
-            if let Some(r) = map.get(base.as_str()) {
-                if ok(rest) {
+            if let Some(r) = map.get(base.as_str())
+                && ok(rest) {
                     return Some((r, cut));
                 }
-            }
         }
     }
     None
@@ -177,7 +175,7 @@ pub fn word(w: &str) -> String {
 /// [`word`] of a token written with a capital: place names in -ya and compound place names take their name stress.
 pub fn word_cased(w: &str, capital: bool) -> String {
     // hyphenated compounds: each part on its own
-    if w.contains('-') && w.chars().any(|c| crate::chars::letter(c)) {
+    if w.contains('-') && w.chars().any(crate::chars::letter) {
         let parts: Vec<String> = w.split('-').map(|p| word_cased(p, capital)).filter(|p| !p.is_empty()).collect();
         return parts.join(" ");
     }
@@ -223,7 +221,7 @@ fn vowels(s: &str) -> usize {
 /// Sezer's rule for place names and foreign names (as stated in the turkce-vurgu README): the penult, or the antepenult when it is heavy and the
 /// penult is light (kaliˈforniya, avustˈralya, suˈriye). Vowel index from the first.
 fn sezer(w: &str) -> usize {
-    let c: Vec<char> = crate::chars::vec(&w);
+    let c: Vec<char> = crate::chars::vec(w);
     let v: Vec<usize> = (0..c.len()).filter(|&i| is_vowel(c[i])).collect();
     let n = v.len();
     if n < 3 {
@@ -263,20 +261,18 @@ fn stress_index(lw: &str, stem: &str, nv: usize, root: Option<(&Root, usize)>, c
                 return sezer(name);
             }
             for second in ["şehir", "köy", "dağ", "dağı", "tepe", "kale", "deniz", "pınar", "hisar", "ova", "burnu", "kapı", "çay", "ırmak", "oğlu", "yayla", "paşa", "çam", "saray", "bahçe"] {
-                if let Some(first) = name.strip_suffix(second) {
-                    if vowels(first) >= 1 && first.chars().count() >= 2 {
+                if let Some(first) = name.strip_suffix(second)
+                    && vowels(first) >= 1 && first.chars().count() >= 2 {
                         return vowels(first) - 1;
                     }
-                }
             }
         }
         // native words have o only in the first syllable: a stem in -o is a loan stressed on the penult (radyo, stüdyoda)
         for tail in ["", "yu", "ya", "yla", "da", "dan", "daki", "su", "suna", "sunda", "lar", "ları", "larda", "lardan", "lara", "ların", "cu", "luk"] {
-            if let Some(s) = lw.strip_suffix(tail) {
-                if s.ends_with('o') && vowels(s) >= 2 {
+            if let Some(s) = lw.strip_suffix(tail)
+                && s.ends_with('o') && vowels(s) >= 2 {
                     return vowels(s) - 2;
                 }
-            }
         }
     }
     prestress(lw).into_iter().filter(|&i| i >= from).min().unwrap_or(nv - 1)
@@ -347,26 +343,23 @@ fn prestress(lw: &str) -> Vec<usize> {
             out.extend(before(s.len()));
         }
     }
-    if let Some(s) = strip(&["yiz", "yız", "yuz", "yüz", "siniz", "sınız", "sunuz", "sünüz"]) {
-        if vowels(s) >= 2 {
+    if let Some(s) = strip(&["yiz", "yız", "yuz", "yüz", "siniz", "sınız", "sunuz", "sünüz"])
+        && vowels(s) >= 2 {
             out.extend(before(s.len()));
         }
-    }
-    if let Some(s) = strip(&["sin", "sın", "sun", "sün"]) {
-        if vowels(s) >= 2 && (!s.ends_with(is_vowel) || ["malı", "meli"].iter().any(|t| s.ends_with(t))) {
+    if let Some(s) = strip(&["sin", "sın", "sun", "sün"])
+        && vowels(s) >= 2 && (!s.ends_with(is_vowel) || ["malı", "meli"].iter().any(|t| s.ends_with(t))) {
             out.extend(before(s.len()));
         }
-    }
     // past, evidential and conditional copula after a vowel (evdeydi, hastaymış) or a tense (gelecekti, gelmişti, gelirse)
     const PERSON: [&str; 10] = ["", "m", "n", "k", "nız", "niz", "nuz", "nüz", "lar", "ler"];
     for per in PERSON {
         let Some(core) = lw.strip_suffix(per) else { continue };
         for c in ["ydı", "ydi", "ydu", "ydü", "ymış", "ymiş", "ymuş", "ymüş", "ysa", "yse"] {
-            if let Some(s) = core.strip_suffix(c) {
-                if s.ends_with(is_vowel) {
+            if let Some(s) = core.strip_suffix(c)
+                && s.ends_with(is_vowel) {
                     out.extend(before(s.len()));
                 }
-            }
         }
         for c in ["dı", "di", "du", "dü", "tı", "ti", "tu", "tü", "sa", "se"] {
             if let Some(s) = core.strip_suffix(c) {
@@ -379,32 +372,27 @@ fn prestress(lw: &str) -> Vec<usize> {
         }
     }
     // -ken (while) after a tense or -y-: gelirken, yapmışken, evdeyken
-    if let Some(s) = strip(&["ken"]) {
-        if vowels(s) >= 2 && s.ends_with(['r', 'z', 'y', 'k']) || vowels(s) >= 1 && (["mış", "miş", "muş", "müş"].iter().any(|t| s.ends_with(t)) || s.ends_with('y')) {
+    if let Some(s) = strip(&["ken"])
+        && (vowels(s) >= 2 && s.ends_with(['r', 'z', 'y', 'k']) || vowels(s) >= 1 && (["mış", "miş", "muş", "müş"].iter().any(|t| s.ends_with(t)) || s.ends_with('y'))) {
             out.extend(before(s.len()));
         }
-    }
     // instrumental -(y)la: arabayla, trenle, onunla; not the verbs in -la (başla, söyle)
-    if let Some(s) = strip(&["yla", "yle"]) {
-        if s.ends_with(is_vowel) {
+    if let Some(s) = strip(&["yla", "yle"])
+        && s.ends_with(is_vowel) {
             out.extend(before(s.len()));
         }
-    }
-    if let Some(s) = strip(&["la", "le"]) {
-        if vowels(s) >= 1 && !s.ends_with(is_vowel) && !tr_roots::LA_VERBS.contains(&lw) {
+    if let Some(s) = strip(&["la", "le"])
+        && vowels(s) >= 1 && !s.ends_with(is_vowel) && !tr_roots::LA_VERBS.contains(&lw) {
             out.extend(before(s.len()));
         }
-    }
-    if let Some(s) = strip(&["casına", "cesine", "çasına", "çesine", "sızın", "sizin"]) {
-        if !s.ends_with(is_vowel) {
+    if let Some(s) = strip(&["casına", "cesine", "çasına", "çesine", "sızın", "sizin"])
+        && !s.ends_with(is_vowel) {
             out.extend(before(s.len()));
         }
-    }
-    if let Some(s) = strip(&["leyin"]) {
-        if matches!(s, "sabah" | "akşam" | "gece" | "öğle") {
+    if let Some(s) = strip(&["leyin"])
+        && matches!(s, "sabah" | "akşam" | "gece" | "öğle") {
             out.extend(before(s.len()));
         }
-    }
     // first person of a finite tense: gelirim, yaparım, geliriz, yapacağım, gelmişim (not the nouns kararım, huzurum)
     if let Some(s) = strip(&["ım", "im", "um", "üm", "ız", "iz", "uz", "üz"]) {
         let plural = lw.ends_with('z');
@@ -428,17 +416,15 @@ fn prestress(lw: &str) -> Vec<usize> {
         }
     }
     // -casına, -cası: açıkçası, kısacası
-    if let Some(s) = strip(&["cası", "cesi", "çası", "çesi"]) {
-        if vowels(s) >= 2 {
+    if let Some(s) = strip(&["cası", "cesi", "çası", "çesi"])
+        && vowels(s) >= 2 {
             out.extend(before(s.len()));
         }
-    }
     // -arak (by ...ing) and -ıver- on their first vowel: yaparak, tutuver
-    if let Some(s) = strip(&["arak", "erek"]) {
-        if vowels(s) >= 1 && !s.ends_with(is_vowel) && s.chars().count() >= 2 {
+    if let Some(s) = strip(&["arak", "erek"])
+        && vowels(s) >= 1 && !s.ends_with(is_vowel) && s.chars().count() >= 2 {
             out.push(vowels(s));
         }
-    }
     for t in ["ıver", "iver", "uver", "üver"] {
         if let Some(p) = lw.find(t) {
             let tail = &lw[p + t.len()..];
@@ -448,11 +434,10 @@ fn prestress(lw: &str) -> Vec<usize> {
         }
     }
     // copula -dır (güzeldir, gelmiştir)
-    if let Some(s) = strip(&["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür", "dırlar", "dirler", "durlar", "dürler", "tırlar", "tirler", "turlar", "türler"]) {
-        if vowels(s) >= 2 || matches!(s, "var" | "yok" | "ne" | "kim" | "bu" | "şu" | "o" | "çok" | "az") {
+    if let Some(s) = strip(&["dır", "dir", "dur", "dür", "tır", "tir", "tur", "tür", "dırlar", "dirler", "durlar", "dürler", "tırlar", "tirler", "turlar", "türler"])
+        && (vowels(s) >= 2 || matches!(s, "var" | "yok" | "ne" | "kim" | "bu" | "şu" | "o" | "çok" | "az")) {
             out.extend(before(s.len()));
         }
-    }
     out
 }
 
@@ -547,7 +532,7 @@ fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
             }
             'ü' => ph.push(v("y", false)),
             'ğ' => {
-                if ph.last().map_or(false, |p| p.kind == Kind::Length) {
+                if ph.last().is_some_and(|p| p.kind == Kind::Length) {
                     // already long (kâğıt): nothing to add
                 } else if is_vowel(pv) {
                     if matches!(pv, 'e' | 'i' | 'î') {
@@ -671,7 +656,7 @@ fn realize(chars: &[char], stress: Stress, long: &[bool]) -> String {
         };
         if p.kind == Kind::Vowel {
             // a merged long vowel stands for two written vowels
-            let span = if ph.get(k + 1).map_or(false, |q| q.merged) { 2 } else { 1 };
+            let span = if ph.get(k + 1).is_some_and(|q| q.merged) { 2 } else { 1 };
             let hit = |i: usize| i >= nk && i < nk + span;
             let mark = match stress {
                 Stress::None => "",
@@ -706,7 +691,7 @@ fn below_1000(n: u128, out: &mut Vec<String>) {
     if r >= 10 {
         out.push(TENS[(r / 10) as usize].into());
     }
-    if r % 10 > 0 || (n == 0) {
+    if !r.is_multiple_of(10) || (n == 0) {
         out.push(ONES[(r % 10) as usize].into());
     }
 }

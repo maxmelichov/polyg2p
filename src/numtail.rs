@@ -164,7 +164,7 @@ pub fn pass(text: &str, lang: Lang) -> Option<String> {
     if !known || !text.contains(|c: char| c.is_ascii_digit() || matches!(c, 'I' | 'V' | 'X' | '»' | 'Х')) {
         return None;
     }
-    let src: Vec<char> = crate::chars::vec(&text);
+    let src: Vec<char> = crate::chars::vec(text);
     // ХХ зуун, ХІХ ғасыр: Cyrillic Х and І typed for the Roman numerals, a whole token of two letters or more
     let mut c = src.clone();
     if text.contains('Х') {
