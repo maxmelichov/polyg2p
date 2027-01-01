@@ -41,6 +41,7 @@ These optional files are not in the wheel, because their licence is share-alike.
 | `id_e.tsv` (in `data/`) | which e of 4,000 rarer Indonesian words is a schwa: g2p-id, checked with ipa-dict, `tools/id_e.py` | MIT | compiled in | |
 | `ja_readings.tsv` (in `data/`) | readings of 404 Japanese words from UniDic 2.1.2, `tools/ja_readings.py` | BSD (one of its three licences) | compiled in | |
 | `am_stems.txt` (in `data/`) | Amharic stems behind prepositions, from word counts of the Amharic News Text dataset | CC BY 4.0 | compiled in | |
+| `am_heard.tsv`, `am_length.bin` (in `data/`) | long consonants of Amharic words, measured in the recordings of Dataset.ET Amharic Speech v0.2.0 (CC BY 4.0, attribution in NOTICE) | Apache-2.0 with attribution | compiled in | `tools/am_length` |
 | `am_context.tsv` (in `data/`) | Amharic words with two readings, a list written for this project | Apache-2.0 | compiled in | |
 | `en_words.tsv` (in `data/`) | names and new words of English, written for this project | Apache-2.0 | compiled in | |
 | `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
@@ -119,7 +120,7 @@ hand in polyg2p's own notation; no text or file of the source is included:
 | `src/de/wiktionary_only.rs` | 157 German words | Wiktionary only |
 | marked blocks in `src/nl.rs` (17 words) and `src/sv.rs` (6) | Dutch and Swedish words | Wiktionary only |
 | the rows under "WIKIPRON DEV" in `data/ar_colloquial.tsv` | 102 words of Arabic dialects | corrected after development words of WikiPron |
-| the "HornMorpho only" blocks in `src/am.rs` and `src/ti.rs` | long consonants of Amharic and Tigrinya words | the output of HornMorpho (GPL program, not included); [am](results/am.md) and [ti](results/ti.md) have the scores without them |
+| the "HornMorpho only" blocks in `src/ti.rs` | long consonants of Tigrinya words | the output of HornMorpho (GPL program, not included); [ti](results/ti.md) has the scores without them |
 | blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source | development words of WikiPron |
 
 ### These tables had seen the test words

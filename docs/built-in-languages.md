@@ -183,4 +183,4 @@ standard language: on Levantine speech (SHAMS, development part) 18.4% of charac
 trained on dialect text; [docs/arabic.md](arabic.md) has its scores.
 
 Long consonants are not written in the Amharic and Tigrinya script. They are predicted for the forms of about 440 Amharic and 540 Tigrinya verb roots ([Amharic](results/am.md), [Tigrinya](results/ti.md));
-in nouns they are missing, except for the words of an optional Amharic table ([data files](data-files.md)).
+in Amharic, 2,043 more words have the length measured in recordings and a small net reads the others, which still leaves about half of their long consonants out; in Tigrinya nouns most are missing ([data files](data-files.md)).

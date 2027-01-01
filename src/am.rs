@@ -585,16 +585,12 @@ fn everyday(w: &str) -> Option<Vec<bool>> {
         ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን \
         ደብዳቤ፟ ዝግጁ፟ ገና፟ ህግ፟ም ህጉ፟";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
-    let mut lists = vec![WORDS];
-    // HornMorpho only: begin
-    // The lengths of these words were found in no grammar or dictionary page, only in the output of HornMorpho 5.3.6 (Gasser, GPL-3.0),
-    // asked word by word; no file of it is copied. Deleting the ranges between "begin" and "end" removes them and the rules in `regular`.
-    const HM_WORDS: &str = "\
-        ችግ፟ር ችግ፟ሩ ችግ፟ሮች፟ ክስ፟ ክሱ፟ ከባ፟ድ ድጋ፟ሚ አማ፟ራጭ አማ፟ራጮች፟ ውጤ፟ት ውጤ፟ቱ ውጤ፟ቶች፟ ልክ፟ ግፊ፟ት ግንኙ፟ነ፟ት መማ፟ር በሆነች፟ው የሆነች፟ው ስደ፟ተኞ፟ች፟ ታሳ፟ቢ ረዳ፟ት ወጣ፟ት ጥበ፟ቃ ግለ፟ሰብ \
-        ግለ፟ሰቦች፟ ሽል፟ማት ኩባ፟ንያ ኩባ፟ንያዎች፟ ጥገ፟ና ቅነ፟ሳ ምደ፟ባ ክት፟ባት ስላ፟ሴ ህገ፟ወጥ ግንዛ፟ቤ ድንጋ፟ጌ ንቅና፟ቄ እንቅስቃ፟ሴ ደስ፟ታ ጠቅላላ፟ ምክት፟ል ጭማ፟ሪ ግዴ፟ታ ወለ፟ድ በደ፟ል ጋሻ፟ው ታከ፟ለ ውሀና፟";
-    lists.push(HM_WORDS);
-    // HornMorpho only: end
-    let words = M.get_or_init(|| Gem::parse_table(&lists.iter().flat_map(|l| l.split_whitespace()).map(|w| format!("\t{w}\n")).collect::<String>()));
+    let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
+    with_affixes(words, w)
+}
+
+/// The marks of a listed word that stands behind a preposition or before an ending.
+pub fn with_affixes(words: &std::collections::HashMap<String, Vec<bool>>, w: &str) -> Option<Vec<bool>> {
     const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነ፟ት ነ፟ቱ ዋ ዋን ዬ";
     // a preposition, and an ending behind a word of three letters or more (ከውሳኔው, የሁለተኛው)
     ["", "የ", "በ", "ለ", "ከ", "እንደ", "ስለ"].iter().find_map(|p| {
@@ -714,9 +710,8 @@ fn regular(l: &[char]) -> Vec<usize> {
             long.extend(at);
         }
     }
-    // HornMorpho only: begin
     // behind a preposition or not: mutual nouns (ውይይት wɨjɨjːɨt, ቁጥጥር kʼutʼɨtʼːɨr), nouns of manner (አመራር amːərar, አፈፃፀም afːəsʼasʼəm) and
-    // verbal nouns in -e (ውሳኔ wɨsːane, ስያሜ)
+    // verbal nouns in -e (ውሳኔ wɨsːane, ስያሜ). Recordings of 144 such words have the long consonant in 138 (docs/results/am.md)
     for o in [0, usize::from(n > 4 && matches!(l[0], 'የ' | 'በ' | 'ለ' | 'ከ'))] {
         let w = &l[o..];
         let same = |i: usize, j: usize| matches!((fidel(w[i]), fidel(w[j])), (Some(a), Some(b)) if a.0 == b.0 && a.1 == b.1);
@@ -724,14 +719,13 @@ fn regular(l: &[char]) -> Vec<usize> {
         if (4..=6).contains(&k) && (order(w[0]).is_empty() || order(w[0]) == "u") && order(w[1]).is_empty() && order(w[2]).is_empty() && same(1, 2) && !same(0, 1) && !starts(w, "ምክክ") && !starts(w, "ስምም") && !starts(w, "ክፍፍ") {
             long.push(o + 2);
         }
-        if (4..=7).contains(&k) && w[0] == 'አ' && order(w[1]) == "ə" && order(w[2]) == "a" && same(2, 3) {
+        if (4..=7).contains(&k) && w[0] == 'አ' && order(w[1]) == "ə" && order(w[2]) == "a" && same(2, 3) && order(w[k - 1]) != "ə" && !starts(w, "አመታት") {
             long.push(o + 1);
         }
         if k == 3 && order(w[0]).is_empty() && order(w[1]) == "a" && order(w[2]) == "e" && !starts(w, "ቅዳሜ") {
             long.push(o + 1);
         }
     }
-    // HornMorpho only: end
     // the continuous እየሄደ ɨjːəhedə; not እየሱስ
     if n >= 4 && starts(l, "እየ") && !starts(l, "እየሱስ") && !starts(l, "እየሩ") {
         long.push(1);
@@ -800,42 +794,55 @@ impl Gem {
 
     /// Flags (one per fidel letter) for every word; a word the table does not know has none.
     pub fn flags(&self, words: &[&str]) -> Vec<Vec<bool>> {
+        // without an optional file the answer depends on the word alone, and text repeats its words
+        let built_in = self.table.is_none() && self.verbs.is_none() && self.suffixes.is_none() && self.roots.is_some();
         words
             .iter()
             .map(|w| {
                 let l: Vec<char> = w.chars().filter(|&c| fidel(c).is_some()).collect();
-                let key: String = l.iter().map(|&c| fold(c)).collect();
-                // a word the table lists keeps the table's marks (even none); the verb and suffix rules only see the others
-                let mut f = match everyday(&key).or_else(|| self.table.as_ref()?.get(&key).cloned()) {
-                    Some(f) => f,
-                    None => {
-                        let kl: Vec<char> = key.chars().collect();
-                        let mut f = (self.roots.and_then(|r| r.marks(&kl)))
-                            .or_else(|| self.verbs.as_ref().map(|v| v.flags(&key)))
-                            .unwrap_or_else(|| vec![false; l.len()]);
-                        if let Some(s) = &self.suffixes {
-                            for i in s.marks(&kl) {
-                                f[i] = true;
-                            }
-                        }
-                        if !f.iter().any(|&x| x) {
-                            if let Some(i) = perfect(&kl) {
-                                f[i] = true;
-                            }
-                        }
-                        for i in regular(&kl) {
-                            f[i] = true;
-                        }
-                        f
-                    }
-                };
-                let ok = guards(&l);
-                for (i, x) in f.iter_mut().enumerate() {
-                    *x = *x && ok[i];
+                if built_in && (1..32).contains(&l.len()) {
+                    let bits = crate::memo::number("am-long", w, || self.word_flags(&l).iter().enumerate().map(|(i, &x)| usize::from(x) << i).sum());
+                    return (0..l.len()).map(|i| bits >> i & 1 == 1).collect();
                 }
-                f
+                self.word_flags(&l)
             })
             .collect()
+    }
+
+    fn word_flags(&self, l: &[char]) -> Vec<bool> {
+        let kl: Vec<char> = l.iter().map(|&c| fold(c)).collect();
+        let key: String = kl.iter().collect();
+        // a word the table lists keeps the table's marks (even none); the verb and suffix rules only see the others
+        let mut f = match everyday(&key).or_else(|| self.table.as_ref()?.get(&key).cloned()) {
+            Some(f) => f,
+            None => {
+                let mut f = (self.roots.and_then(|r| r.marks(&kl)))
+                    .or_else(|| self.verbs.as_ref().map(|v| v.flags(&key)))
+                    .unwrap_or_else(|| vec![false; l.len()]);
+                if let Some(s) = &self.suffixes {
+                    for i in s.marks(&kl) {
+                        f[i] = true;
+                    }
+                }
+                if !f.iter().any(|&x| x) {
+                    if let Some(i) = perfect(&kl) {
+                        f[i] = true;
+                    }
+                }
+                for i in regular(&kl) {
+                    f[i] = true;
+                }
+                f
+            }
+        };
+        // the built-in rules are completed by what is heard; a word of the optional table keeps its marks
+        if self.roots.is_some() && self.table.as_ref().is_none_or(|t| !t.contains_key(&key)) {
+            crate::am_length::mark(&key, &kl, &mut f);
+        }
+        for (x, ok) in f.iter_mut().zip(guards(l)) {
+            *x = *x && ok;
+        }
+        f
     }
 
     /// Rewrites `ph` of every word that has a long letter. Runs after [`join`].

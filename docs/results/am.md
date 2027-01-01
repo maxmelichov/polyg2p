@@ -348,20 +348,48 @@ more abbreviations are read. The abbreviations of place names (`ቅ.ቀ.`) are n
 ## 2026-12-31: long consonants of nouns
 
 By rule: mutual nouns with a doubled middle consonant (`ውይይት` wɨjɨjːɨt, `ቁጥጥር`; not `ምክክር`, `ክፍፍል`, `ስምምነት`), nouns of manner (`አመራር` amːərar, `አፈፃፀም`) and nouns of
-the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). By hand: 53 everyday words and forms, 5 of them written with the long consonant in the English Wiktionary
-(`ደብዳቤ`, `ዝግጁ`, `ገና`, two forms of `ህግ`) and 48 for which only HornMorpho has it (`ውጤት`, `ከባድ`, `እንቅስቃሴ`). For two of the 48 the romanization in the Wiktionary shows no
-long consonant (`ችግር`, `መማር`). The three rules and the 48 words stand in `src/am.rs` between the lines "HornMorpho only: begin" and "end" and can be deleted there.
-`ይውል` jɨwɨl and `እቅድ` ɨkʼɨd have a ɨ before the last consonant.
+the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). `ይውል` jɨwɨl and `እቅድ` have a ɨ before the last consonant. These rules were first seen in the output of HornMorpho 5.3.6
+(Gasser, GPL-3.0; none of its files is included). Recordings (below) have the long consonant in 69 of 72 mutual nouns, 56 of 59 nouns of manner and 13 of 13 in -e; `አመታት`
+"years" is short there and is left out. 48 words that rested on HornMorpho alone were deleted on 2027-01-01: 35 keep their reading through recordings, rules or the net,
+13 lost a long consonant (`ክስ`, `ክሱ`, `ድጋሚ`, `አማራጭ`, `አማራጮች`, `ልክ`, `ግፊት`, `ቅነሳ`, `ምደባ`, `ድንጋጌ`, `ደስታ`, `ወለድ`, `በደል`). For `ደስታ` 59 recordings are clearly short
+and the hand-marked lists have a long s; it is unmarked until a source settles it.
 
-Against HornMorpho 5.3.6 (Gasser, GPL; none of its files is included; its reading of the 48 words and of the rules above was used), frequent words for which it has one reading with the same
-consonants, nouns, adjectives, numbers and other small classes:
+## 2027-01-01: long consonants measured in recordings
 
-| frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
+The script does not write them, and the open word lists that mark them are share-alike. 13,039 recordings of read sentences (Dataset.ET Amharic Speech v0.2.0, CC BY 4.0) have 33,000 different words;
+10,032 spellings were recorded three times or more. An aligner trained on these clips finds the consonants, a small classifier on the states of w2v-BERT 2.0 tells long from short. It was
+taught with consonants whose length the grammar gives (verb patterns, endings). `data/am_heard.tsv` has the 2,043 words where the recordings add something to the rules or overrule
+the net; the other words go to a net of 72,000 weights that learned the same scores from the spelling (`data/am_length.bin`, 81 KB, `src/am_length.rs`). Both only add long consonants. Tools: `tools/am_length`.
+
+Scored once, after words, net and limits were fixed, on the fifth of the hand-marked lists of the GFF Data Archive (words, names, verb tables; CC BY-SA 4.0, measuring only) that was
+held out by hash. The limits come from the other four fifths. Older verb rules had been tuned on the whole lists, so the "before" column is not free of these words; the gain is.
+
+| held-out words | words | long consonants right, before | now | found, before | now | words with every length right, before | now |
+|---|---|---|---|---|---|---|---|
+| all | 2,558 | 94.0% | 93.6% | 38.5% | 47.8% | 56.2% | 62.2% |
+| recorded three times or more | 184 | 92.7% | 94.8% | 38.9% | 84.0% | 55.4% | 86.4% |
+| not | 2,374 | 94.0% | 93.4% | 38.4% | 45.1% | 56.3% | 60.3% |
+| used 100 times or more in free text | 212 | 91.2% | 93.2% | 34.9% | 64.4% | 53.3% | 73.1% |
+
+Counted by use in free text, 81.0% of the running words of these lists have every length right (65.5% before). The last consonant of a word is not counted: its length is not heard well
+enough, and the net leaves it alone. So a word outside the recordings still has about half of its long consonants unmarked.
+
+Not marked although the recordings sound long: `እንደ` ɨndə and its forms, `ሰጥቶ` sətʼto and `ወጥቶ`; b d g ʤ beside n or m needs stronger evidence. Words with p, v or ʒ (foreign)
+do not go to the net. Names cannot be told from other words in this script: of 28 foreign names and 21 abbreviations none changed, of 59 loanwords two (`ኮሌጅ` kolːeʤ, `አካዳሚ` akːadami).
+In 1.94 million words of free text 10.8% of the words read differently; the 300 most frequent changes were looked through.
+
+Speed on one thread, 10,000 sentences of 42 words on an Apple laptop: 3,400 to 3,800 sentences a second (3,200 to 3,500 before: lengths of a word are now remembered), espeak-ng's
+C library 11,200 to 11,700: about a third of the speed of espeak-ng.
+
+## Agreement with HornMorpho (2026-12-31)
+
+Agreement with HornMorpho 5.3.6 on frequent words for which it has one reading with the same consonants, nouns, adjectives, numbers and other small classes; measured before the changes
+of 2027-01-01, with the 48 words that came from it:
+
+| frequent words | words | all lengths the same, before | 2026-12-31 | long consonants found, before | 2026-12-31 | of ours the same |
 |---|---|---|---|---|---|---|
 | looked at while the rules were written | 2,012 | 76.1% | 82% | 55% | 66% | 94% |
 | not looked at, not used for the rules | 2,068 | 75.9% | 79.1% | 54.2% | 60.5% | 93.4% |
 
-The words and rules taken from HornMorpho are part of this score: without them the two rows are 76.7% and 76.3%. The second row was scored a second time after words without a source
-had been taken out.
-
-HornMorpho writes a long consonant also at the end of a word (`-ም`, `ሁለት`, `-ዋል`), where this reading has none; many of the remaining differences are these.
+Without the words and rules that came from it the two rows were 76.7% and 76.3%. HornMorpho writes a long consonant also at the end of a word (`-ም`, `ሁለት`, `-ዋል`), where this
+reading has none; many of the remaining differences are these.

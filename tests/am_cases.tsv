@@ -15,7 +15,7 @@ h-row-kaf	ኸ	hə
 glottal-a-form	ኧረ	ərə
 ejective	ጠጅ	tʼəʤ
 ejective	ቀን	kʼən
-ejective	ጳጳስ	pʼapʼas
+ejective	ጳጳስ	pʼapʼːas
 ejective	ጸሎት	sʼəlot
 ejective	ፀሐይ	sʼəhaj
 ejective-affricate	ጨው	ʧʼəw
@@ -36,7 +36,7 @@ carrier-initial	ኤሊ	eli
 carrier-initial	ኦሮሞ	oromo
 carrier-sixth-order	እግር	ɨɡɨr
 carrier-sixth-order	እናት	ɨnːat
-carrier-sixth-order	ዕድል	ɨdɨl
+carrier-sixth-order	ዕድል	ɨdːɨl
 carrier-hiatus	ሰዓት	səʔat
 carrier-hiatus	ትንሳኤ	tɨnsaʔe
 carrier-hiatus	ምዕራብ	mɨʔrab
@@ -69,9 +69,9 @@ epenthesis-medial	ፍርፍር	fɨrfɨr
 epenthesis-medial-contact	አፍንጫ	afɨnʧʼa
 epenthesis-medial-contact	እግርጌ	ɨɡɨrɡe
 epenthesis-medial-contact	ንግሥቶች	nɨɡɨstoʧː
-epenthesis-medial-contact	እርምጃ	ɨrmɨʤa
+epenthesis-medial-contact	እርምጃ	ɨrmɨʤːa
 epenthesis-final-cc-first	ስምንት	sɨmːɨnt
-epenthesis-final-cc-first	አምስት	amɨst
+epenthesis-final-cc-first	አምስት	amːɨst
 epenthesis-final-cc-first	ስድስት	sɨdːɨst
 epenthesis-final-cc-first	ንግሥት	nɨɡɨst
 epenthesis-before-long-nj	ማንኛው	manɨɲːaw
@@ -82,7 +82,7 @@ ligature-fold	ቤቶች	betoʧː
 punct-full-stop	ቡና እፈልጋለሁ።	bunːa ɨfəlːɨɡalːəhu.
 punct-comma	ሰላም፣ እንዴት ነህ?	səlam, ɨndet nəh?
 punct-semicolon	መጣ፤ ሄደ።	mətʼːa, hedə.
-punct-preface-colon	ለምሳሌ፦ፖሊስ፣ሚሊሻ	ləmɨsale: polis, miliʃa
+punct-preface-colon	ለምሳሌ፦ፖሊስ፣ሚሊሻ	ləmɨsːale: polis, miliʃa
 punct-question	ማን ነህ፧	man nəh?
 punct-wordspace	ሰላም፡ዓለም	səlam aləm
 punct-doubled	እንዴት ነህ?.	ɨndet nəh?
@@ -93,15 +93,15 @@ number	3 ሰዎች	sost səwoʧː
 number	11	asra and
 number	21 ቀን	haja and kʼən
 number	1,000 ብር	and ʃih bɨrː
-number	2015	hulət ʃih asra amɨst
-number-decimal	2.5	hulət nətʼɨb amɨst
+number	2015	hulət ʃih asra amːɨst
+number-decimal	2.5	hulət nətʼɨb amːɨst
 number-leading-zero	09	zero zətʼəɲ
 percent	50%	hamsa bəməto
 sentence	አዲስ አበባ የኢትዮጵያ ዋና ከተማ ናት።	adːis abəba jəʔitjopʼːja wanːa kətəma nat.
 sentence	እንኳን ደህና መጡ።	ɨnkʷan dəhna mətʼːu.
 sentence	አመሰግናለሁ፣ ደህና ሁን።	aməsəɡːɨnalːəhu, dəhna hun.
-sentence	ስሜ አበበ ነው።	sɨme abəbə nəw.
-sentence	ዛሬ የአየር ሁኔታው ጥሩ ነው።	zare jəʔajər hunetaw tʼɨru nəw.
+sentence	ስሜ አበበ ነው።	sɨme abːəbə nəw.
+sentence	ዛሬ የአየር ሁኔታው ጥሩ ነው።	zare jəʔajːər hunetaw tʼɨru nəw.
 no-false-affricate	ቤትሽ	betɨʃ
 no-false-affricate	ኮትሽ	kotɨʃ
 no-false-affricate	ቤትሽን	betɨʃɨn
@@ -119,8 +119,8 @@ full-stop-typed	ሰላም::	səlam.
 full-stop-typed	ነው ::	nəw.
 full-stop-typed	ነው ::.	nəw.
 full-stop-typed	ነው ፡፡ ሰላም	nəw. səlam
-preface-colon-typed	ለምሳሌ፡- ቡና	ləmɨsale: bunːa
-preface-colon-typed	ለምሳሌ:- ቡና	ləmɨsale: bunːa
+preface-colon-typed	ለምሳሌ፡- ቡና	ləmɨsːale: bunːa
+preface-colon-typed	ለምሳሌ:- ቡና	ləmɨsːale: bunːa
 colon-kept	ሰላም: ዓለም	səlam: aləm
 combining-mark	ሰ፟ላም	səlam
 combining-mark	ሰ፝ላ፞ም	səlam
@@ -133,16 +133,16 @@ number-suffix	2ቱ	hulətːu
 number-suffix	ሁለቱ	hulətːu
 number-suffix	10ሩ ሰዎች	asru səwoʧː
 number-suffix	2ም	hulətɨm
-number-prefix	በ5 ሰዓት	bəʔamɨst səʔat
-number-prefix	በአምስት ሰዓት	bəʔamɨst səʔat
+number-prefix	በ5 ሰዓት	bəʔamːɨst səʔat
+number-prefix	በአምስት ሰዓት	bəʔamːɨst səʔat
 number-prefix	ከ1,000 በላይ	kəʔand ʃih bəlaj
-number-spaced	5 ኛ	amɨst ɲa
-minus-sign	-5	majnəs amɨst
-minus-sign	−5	majnəs amɨst
-currency	$5	amɨst dolar
-currency	5$	amɨst dolar
+number-spaced	5 ኛ	amːɨst ɲa
+minus-sign	-5	majnəs amːɨst
+minus-sign	−5	majnəs amːɨst
+currency	$5	amːɨst dolar
+currency	5$	amːɨst dolar
 currency	€20	haja juro
-currency-no-word	₪5	amɨst
+currency-no-word	₪5	amːɨst
 clock	3:30	kəlelitu zətʼəɲ səʔat təkul
 number-range	1-2	and hulət
 number-list	3፣4	sost, arat
@@ -217,19 +217,19 @@ stem-numeral	ስድስተኛ	sɨdɨstəɲːa
 stem-numeral	ስምንተኛ	sɨmɨntəɲːa
 stem-numeral	ከስድስት	kəsɨdːɨst
 stem	ትልቅ	tɨlːɨkʼ
-stem	ትልቁ	tɨlɨkʼu
+stem	ትልቁ	tɨlːɨkʼu
 stem	ክርስቶስ	kɨrɨstos
 stem	ክርስቲያን	kɨrɨstijan
 stem	ቤተክርስቲያን	betəkrɨstijan
 number-suffix	5ቱን	amɨstun
 number-suffix	3ኛውን	sostəɲːawɨn
 number-suffix	9ኙ	zətʼəɲːu
-number-suffix	1990ዎቹ	and ʃih zətʼəɲ məto zətʼənawoʧu
+number-suffix	1990ዎቹ	and ʃih zətʼəɲ məto zətʼənawoʧːu
 number-prefix	እስከ5	ɨskəʔamɨst
 number-prefix	የ5ቱ	jəʔamɨstu
-number-word-not-glued	2015ዓ.ም	hulət ʃih asra amɨst amətə mɨhrət
+number-word-not-glued	2015ዓ.ም	hulət ʃih asra amːɨst amətə mɨhrət
 number-word-not-glued	10ሺህ ብር	asːɨr ʃih bɨrː
 number-word-not-glued	3ሚሊዮን	sost milijon
-number-word-not-glued	5ሰዎች	amɨst səwoʧː
-number-word-not-glued	ብር5	bɨrː amɨst
+number-word-not-glued	5ሰዎች	amːɨst səwoʧː
+number-word-not-glued	ብር5	bɨrː amːɨst
 number-word-not-glued	ሰዓት5ኛ	səʔat amɨstəɲːa
