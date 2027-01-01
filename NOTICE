@@ -367,6 +367,12 @@ ar-msa.g2p - Arabic diacritizer (vowel marks and shadda), in the wheel: trained 
     ClArTTS (MBZUAI), CC BY 4.0, https://huggingface.co/datasets/MBZUAI/ClArTTS
     Common Voice sentences (Mozilla), CC0; Wikidata lexemes, CC0; the Van Dyck Bible (eBible.org arb-vd), public domain
 
+data/ar_verbs.tsv, data/ar_feminine_h.txt - the present of Arabic dialect verbs, and feminine words often written with a final ha, in the
+    code. The words were chosen by their frequency in the transcripts below (counts only, no text of it is in the files); the grammars
+    are named in the files and the code. Attribution:
+    Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,
+        https://huggingface.co/datasets/facebook/omnilingual-asr-corpus
+
 ar-lex.tsv - Arabic per-word dialect reflexes, optional data pack, not in the wheel, CC BY-SA 4.0 (share-alike terms
     apply to the file), (c) 2026 Maxim Melichov. Attribution:
     Omnilingual ASR Corpus (Omnilingual ASR Team, Meta FAIR, 2025), CC BY 4.0,

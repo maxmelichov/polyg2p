@@ -1,6 +1,11 @@
 //! Arabic codes and the rules without a tagger file (the vowel marks are given in the text).
 use polyg2p::{G2p, Lang};
 
+/// A word with the marks of the tagger, which the sound rules of the dialects may change; the marks a writer typed stay.
+fn tagged(code: &str, w: &str) -> String {
+    polyg2p::ar::word_in(w, Lang::parse(code).unwrap().ar_dialect().unwrap())
+}
+
 #[test]
 fn codes() {
     for (alias, code) in [
@@ -63,14 +68,14 @@ fn sub_dialect_consonants() {
     assert_eq!(ar("ar-gulf", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-ma", "قَلْب"), "ˈqəlb");
     assert_eq!(ar("ar-eg", "جَمَل"), "ˈɡamal");
-    assert_eq!(ar("ar-ma", "جَمَل"), "ʒˈməl"); // Maghrebi vowel collapse: the open-syllable a is dropped
+    assert_eq!(tagged("ar-ma", "جَمَل"), "ʒˈməl"); // Maghrebi vowel collapse: the open-syllable a is dropped
     assert_eq!(ar("ar-iq", "جَمَل"), "ˈʤamal");
     assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalɡ");
     assert_eq!(ar("ar-tn", "ثَلْج"), "ˈθalʒ");
     assert_eq!(ar("ar-eg", "ظُهْر"), "ˈdˤuhr");
     assert_eq!(ar("ar-sy", "ظُهْر"), "ˈdˤuhr");
     // Damascus: s z in learned words, t d in the inherited ones
-    assert_eq!((ar("ar-sy", "مَثَلاً"), ar("ar-sy", "ثُوم"), ar("ar-ma", "مَثَلاً")), ("ˈmasalan".into(), "ˈtuːm".into(), "ˈmətlan".into()));
+    assert_eq!((ar("ar-sy", "مَثَلاً"), ar("ar-sy", "ثُوم"), tagged("ar-ma", "مَثَلاً")), ("ˈmasalan".into(), "ˈtuːm".into(), "ˈmətlan".into()));
 }
 
 /// Lexicon variants resolve most specific first: sub-dialect, region, every dialect.
@@ -105,10 +110,10 @@ fn regional_rules() {
     assert_eq!(ar("ar-gulf", "قَانُون"), "qaːˈnuːn");
     assert_eq!(ar("ar-eg", "قَلْب"), "ˈʔalb");
     // ض is ðˤ where it has merged with ظ, dˤ in Tripoli and the cities
-    assert_eq!((ar("ar-gulf", "ضَرَب"), ar("ar-iq", "ضَرَب"), ar("ar-ly", "مَرِيض"), ar("ar-eg", "ضَرَب")), ("ˈðˤarab".into(), "ˈðˤarab".into(), "mˈriːdˤ".into(), "ˈdˤarab".into()));
+    assert_eq!((ar("ar-gulf", "ضَرَب"), ar("ar-iq", "ضَرَب"), tagged("ar-ly", "مَرِيض"), ar("ar-eg", "ضَرَب")), ("ˈðˤarab".into(), "ˈðˤarab".into(), "mˈriːdˤ".into(), "ˈdˤarab".into()));
     // Sudan as Egypt: s z in the learned words, t d in the inherited ones; Tripoli: stops in the inherited ones
     assert_eq!((ar("ar-sd", "مَثَلاً"), ar("ar-sd", "إِذَا"), ar("ar-sd", "تَلَاتَة")), ("ˈmasalan".into(), "ˈiza".into(), "taˈlaːta".into()));
-    assert_eq!((ar("ar-ly", "ثَلَاثَة"), ar("ar-ly", "ثَقَافَة")), ("tˈlaːta".into(), "θˈqaːfa".into()));
+    assert_eq!((tagged("ar-ly", "ثَلَاثَة"), tagged("ar-ly", "ثَقَافَة")), ("tˈlaːta".into(), "θˈqaːfa".into()));
     // Egypt: inherited words have stops, learned ones sibilants (s z zˤ)
     assert_eq!(ar("ar-eg", "ثَلْج"), "ˈtalɡ");
     assert_eq!(ar("ar-eg", "ثَقَافَة"), "saˈqaːfa");
@@ -236,16 +241,18 @@ fn variety_passes() {
     assert_eq!(ar("ar-eg", "كِتَابِين"), "kitaˈbiːn");
     assert_eq!(ar("ar-said", "كِتَابِين"), "kitaːˈbiːn");
     // the Hijaz, the Gulf, Iraq: a final cluster of rising sonority is broken; a falling one stays
-    assert_eq!(ar("ar-hijz", "حُكْم"), "ˈħukum");
-    assert_eq!(ar("ar-gulf", "عَقْل"), "ˈʕaɡil");
-    assert_eq!(ar("ar-iq", "شَهْر"), "ˈʃahar");
+    assert_eq!(tagged("ar-hijz", "حُكْم"), "ˈħukum");
+    assert_eq!(tagged("ar-gulf", "عَقْل"), "ˈʕagil");
+    assert_eq!(tagged("ar-iq", "شَهْر"), "ˈʃahar");
     assert_eq!(ar("ar-hijz", "قَلْب"), "ˈɡalb");
     assert_eq!(ar("ar-hijz", "بِنْت"), "ˈbint");
     assert_eq!(ar("ar-sy", "حُكْم"), "ˈħukm");
     // Hijazi derived verbs start with a-, their verbal nouns with i-
-    assert_eq!(ar("ar-hijz", "اِتْكَلَّم"), "atˈkallam");
+    assert_eq!(tagged("ar-hijz", "اِتْكَلَّم"), "atˈkallam");
     assert_eq!(ar("ar-hijz", "اِنْتِقَام"), "intiˈɡaːm");
     assert_eq!(ar("ar-gulf", "اِتْكَلَّم"), "itˈkallam");
+    // the same words as a writer marked them
+    assert_eq!((ar("ar-hijz", "حُكْم"), ar("ar-ly", "مَرِيض"), ar("ar-ma", "جَمَل")), ("ˈħukm".into(), "maˈriːdˤ".into(), "ˈʒaməl".into()));
     // Tunis: ā is ē away from emphatics, r, q, ɣ
     assert_eq!(ar("ar-tn", "بَاب"), "ˈbeːb");
     assert_eq!(ar("ar-tn", "بَارِد"), "ˈbaːrid");

@@ -1,66 +1,343 @@
-# Present stems of everyday verbs in Egypt and the Levant, for `colloquial_present` in src/ar.rs.
-# letters after the person prefix, kind, sounds in Egypt, sounds in the Levant ("-" = not said there, "=" = the same)
-# kind: h = the stem begins with one consonant (baʃūf, bitʃūf), s = with two (baʃrab, bitiʃrab), a = with ā (bākul)
-# ق ج stand for the sound the dialect has. A stem ʕ-C takes a- in the Levant (baʕmil, btaʕmil).
-# Sources: Abdel-Massih et al. 1979, "A Reference Grammar of Egyptian Arabic"; Cowell 1964, "A Reference Grammar of Syrian Arabic".
-شوف	h	ʃ uː f	=
-قول	h	ق uː l	=
-روح	h	r uː ħ	=
-جيب	h	ج iː b	=
-نام	h	n aː m	=
-كون	h	k uː n	=
-عيش	h	ʕ iː ʃ	=
-قوم	h	ق uː m	=
-صير	h	-	sˤ iː r
-زور	h	z uː r	=
-بيع	h	b iː ʕ	=
-شيل	h	ʃ iː l	=
-خاف	h	x aː f	=
-موت	h	m uː t	=
-فوت	h	f uː t	=
-سيب	h	s iː b	-
-حب	h	ħ i b b	=
-حط	h	ħ u tˤ tˤ	ħ i tˤ tˤ
-خلي	h	x a l l i	=
-غني	h	ɣ a n n i	=
-صلي	h	sˤ a l l i	=
-سافر	h	s aː f i r	=
-ساعد	h	s aː ʕ i d	=
-حاول	h	ħ aː w i l	=
-فكر	h	f a k k a r	f a k k i r
-كتب	s	k t i b	k t u b
-عمل	s	ʕ m i l	=
-عرف	s	ʕ r a f	ʕ r i f
-شرب	s	ʃ r a b	=
-لعب	s	l ʕ a b	=
-سمع	s	s m a ʕ	=
-فهم	s	f h a m	=
-درس	s	-	d r u s
-طلع	s	tˤ l a ʕ	=
-نزل	s	n z i l	=
-رجع	s	r ج a ʕ	=
-دخل	s	d x u l	=
-خرج	s	x r u ج	-
-ضحك	s	dˤ ħ a k	=
-فتح	s	f t a ħ	=
-قعد	s	ق ʕ u d	=
-سكن	s	s k u n	=
-لبس	s	l b i s	=
-كره	s	k r a h	=
-قدر	s	ق d a r	=
-سأل	s	s ʔ a l	=
-غسل	s	ɣ s i l	=
-طبخ	s	tˤ b u x	=
-ركب	s	r k a b	=
-طلب	s	tˤ l u b	=
-شكر	s	ʃ k u r	=
-نسى	s	n s a	=
-نسي	s	n s a	=
-حكي	s	ħ k i	=
-مشي	s	m ʃ i	=
-شتغل	s	ʃ t a ɣ a l	ʃ t ɣ i l
-شتري	s	ʃ t i r i	ʃ t r i
-ستنى	s	s t a n n a	=
-اكل	a	aː k u l	=
-اخد	a	aː x u d	=
-دير	h	-	d iː r
+# Present stems of everyday verbs in the dialects, for `colloquial_present`, `eastern_present` and `tunisian_present` in src/ar.rs. All forms are made
+# from these stems by rule: persons, endings, b- and the pronouns.
+# letters after the person, kind, Egypt, the Levant, the Gulf, the Hijaz, Iraq, Tunisia (the verbs of the first table only) ("-": not said there, or no source)
+# kind: h = the stem begins with one consonant (jʃuːf, jħibb, jfakkir, jsaːʕid), s = with two (jiʃrab, jimʃi, jitʕallam), a = with a vowel (jaːkul).
+#   A kind with "-" is not read behind ت alone, where the past of form V is as frequent (تعلم tʕallam).
+# "a+" before a stem: the vowel of the person where it is not i (Hijaz juktub u+, Iraq jaʕruf). ق ج ث ذ ظ stand for the sound the dialect has.
+# What is printed: a verb of three firm consonants has its own vowel, and its stem is the one a book prints. The derived forms, the verbs with a long vowel
+#   and those with a weak last letter follow the class the books print, whether they print the verb or not (the long vowel and the last one are in the letters).
+# "~": not printed for this dialect; the stem the books of two or more others agree on. "*": the vowel of the
+#   formal language in Steingass 1884, "The Student's Arabic-English Dictionary". Neither: "-", read from the letters. The Gulf has no "~".
+# The verbs are those of the transcripts of the Omnilingual ASR Corpus (Meta, CC BY 4.0) that are heard six times or more; only counts were used.
+# Egypt: Abdel-Massih et al. 1979, "A Reference Grammar of Egyptian Arabic", with its rule for verbs it does not print ("Verb: Measures", note 6: a next to a
+#   guttural, u next to a back or emphatic consonant, else i).
+# The Levant: Crow 1901, "Arabic Manual: a colloquial handbook in the Syrian dialect" (London, Luzac), by page: ترك 79, جمع 80, هرب 80, ظهر 87, مسك 89, ضرب 95, كسر 101, حمل 106, برد 112, حكم 115, شرح 127, خلص 140, نشر 232, نجح 270, صبح 273, سال 322;
+#   weak: عطي 17, رمي 92, بني 102, بكي 122, حمي 126, طفي 143, قرا 238, بقى 242, بقا 242, شوي 246; classes: II bkemmil 80, III bsé'id 90, V bit'allam 184, VIII biftíkir 116, bihtéj 206, X bistakhdim 137, long vowel bzûr 104, bbî'a 52, bkhâf 83.
+#   The verbs that the table had before (59 of them) keep their stems and their source: Cowell 1964, "A Reference Grammar of Syrian Arabic" (Georgetown University Press).
+# The Gulf: Qafisheh 1970, "Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic" (ERIC ED070357), and al-Qenaie 2011, "Kuwaiti Arabic: A Socio-Phonological
+#   Perspective" (Durham, thesis). Qafisheh: ktib, akil, naam 124; mʃii, -ʕtii (ʕtˤi), gdar, ftaħ, guul, staʕmil 125; axið, ʃrab 56; bya 100; jii 69;
+#   ʕmal 168; ʕrif 199; drus 174; rjaʕ 164; skin 173; hibb 172; hutt 178; fham 261; smaʕ 255; tbax, ʃtiri 233; zraʕ 248; ðˤħak 280; wsal, zuur 279; person ti/ta, yi/ya (none before a long vowel, as before: jkuːn)
+#   "used interchangeably" 46; II yixalles 170, III yisaafer 154, V yitkallam 46, VIII yiʃtaɣel 157. al-Qenaie, tables 3.16 to 3.24: I yiftaħ, yirjaʕ, yatlib, yismaʕ,
+#   yiʃrab, yidill, yiħitˤtˤ, yisʔal, yizuur, yibiiʕ, yinaam, yabdi, yilga, yoosˤal 113; II yifakkir 115, III yisaafir 116, V yitnaffas 118, VI yitwaaʕad 119,
+#   VIII yiħtifil, yixtaar 121, X yistaqrib, yistifiid 122.
+# The Hijaz: Omar 1975, "Saudi Arabic: Urban Hijazi Dialect"; Iraq: Van Wagoner 1949, "Spoken Iraqi Arabic".
+كتب	s	k t i b	k t u b	k t i b	k t u b	k t i b	k t i b
+عمل	s	ʕ m i l	ʕ m i l	ʕ m a l	ʕ m i l	*ʕ m a l	ʕ m i l
+عرف	s	ʕ r a f	ʕ r i f	ʕ r i f	ʕ r i f	a+ʕ r u f	ʕ r a f
+شرب	s	ʃ r a b	ʃ r a b	ʃ r a b	ʃ r a b	ʃ r a b	ʃ r a b
+لعب	s	l ʕ a b	l ʕ a b	-	~l ʕ a b	l ʕ a b	l ʕ a b
+سمع	s	s m a ʕ	s m a ʕ	s m a ʕ	s m a ʕ	s m a ʕ	s m a ʕ
+فهم	s	f h a m	f h a m	f h a m	~f h a m	f h a m	f h a m
+درس	s	-	d r u s	d r u s	d r u s	d r i s	-
+طلع	s	tˤ l a ʕ	tˤ l a ʕ	-	tˤ l a ʕ	tˤ l a ʕ	tˤ l a ʕ
+نزل	s	n z i l	n z i l	-	n z a l	n z i l	n z i l
+رجع	s	r ج a ʕ	r ج a ʕ	r ج a ʕ	r ج a ʕ	r ج a ʕ	r ج a ʕ
+دخل	s	d x u l	d x u l	-	u+d x u l	d x u l	d x u l
+خرج	s	x r u ج	-	-	u+x r u ج	~x r u ج	x r u ج
+ضحك	s	dˤ ħ a k	dˤ ħ a k	dˤ ħ a k	~dˤ ħ a k	~dˤ ħ a k	dˤ ħ a k
+فتح	s	f t a ħ	f t a ħ	f t a ħ	f t a ħ	f t a ħ	f t a ħ
+قعد	s	ق ʕ u d	ق ʕ u d	-	u+ق ʕ u d	ق ʕ u d	ق ʕ u d
+سكن	s	s k u n	s k u n	s k i n	*s k u n	s k i n	s k u n
+لبس	s	l b i s	l b i s	*l b a s	*l b a s	l b a s	l b i s
+كره	s	k r a h	k r a h	-	~k r a h	~k r a h	k r a h
+قدر	s	ق d a r	ق d a r	ق d a r	ق d a r	ق d a r	ق d a r
+سال	s	s ʔ a l	s ʔ a l	s ʔ a l	s ʔ a l	s ʔ a l	-
+غسل	s	ɣ s i l	ɣ s i l	-	~ɣ s i l	ɣ s i l	ɣ s i l
+طبخ	s	tˤ b u x	tˤ b u x	tˤ b a x	u+tˤ b u x	~tˤ b u x	tˤ b u x
+ركب	s	r k a b	r k a b	-	~r k a b	~r k a b	r k a b
+طلب	s	tˤ l u b	tˤ l u b	a+tˤ l i b	u+tˤ l u b	tˤ l u b	tˤ l u b
+شكر	s	ʃ k u r	ʃ k u r	-	~ʃ k u r	~ʃ k u r	ʃ k u r
+جمع	s-	ج m a ʕ	ج m a ʕ	*ج m a ʕ	*ج m a ʕ	*ج m a ʕ	-
+خلص	s	x l u sˤ	x l u sˤ	*x l u sˤ	*x l u sˤ	*x l u sˤ	-
+برد	s	b r i d	b r u d	*b r u d	*b r u d	b r a d	-
+حضر	s	ħ dˤ u r	*ħ dˤ u r	*ħ dˤ u r	*ħ dˤ u r	*ħ dˤ u r	-
+خدم	s	x d i m	-	-	-	-	-
+خلق	s	x l u ق	*x l u ق	*x l u ق	*x l u ق	*x l u ق	-
+زرع	s	z r a ʕ	*z r a ʕ	z r a ʕ	*z r a ʕ	*z r a ʕ	-
+حمل	s-	ħ m i l	ħ m i l	-	~ħ m i l	ħ m i l	-
+رفع	s	r f a ʕ	*r f a ʕ	*r f a ʕ	*r f a ʕ	*r f a ʕ	-
+لمع	s	l m a ʕ	*l m a ʕ	*l m a ʕ	*l m a ʕ	l m a ʕ	-
+شعر	s	ʃ ʕ a r	*ʃ ʕ u r	*ʃ ʕ u r	*ʃ ʕ u r	*ʃ ʕ u r	-
+ظهر	s	ظ h a r	ظ h a r	-	~ظ h a r	~ظ h a r	-
+ضمن	s	dˤ m i n	*dˤ m a n	*dˤ m a n	*dˤ m a n	*dˤ m a n	-
+نفع	s	n f a ʕ	-	-	-	-	-
+عرض	s-	ʕ r u dˤ	-	-	-	-	-
+جلس	s	ج l i s	~ج l i s	-	ج l i s	~ج l i s	-
+قرب	s	ق r i b	-	-	ق r a b	-	-
+تعب	s	t ʕ a b	*t ʕ a b	*t ʕ a b	*t ʕ a b	*t ʕ a b	-
+كسب	s	k s i b	*k s i b	*k s i b	k s a b	*k s i b	-
+صنع	s	sˤ n a ʕ	*sˤ n a ʕ	*sˤ n a ʕ	*sˤ n a ʕ	*sˤ n a ʕ	-
+رقد	s	r ق u d	*r ق u d	*r ق u d	*r ق u d	*r ق u d	-
+صلح	s	sˤ l a ħ	*sˤ l a ħ	*sˤ l a ħ	*sˤ l a ħ	*sˤ l a ħ	-
+قفل	s	ق f i l	*ق f i l	*ق f i l	ق f i l	*ق f i l	-
+سمح	s	s m a ħ	~s m a ħ	-	s m a ħ	s m a ħ	-
+رسم	s	r s i m	*r s u m	*r s u m	*r s u m	*r s u m	-
+خرب	s	x r i b	*x r a b	*x r a b	*x r a b	*x r a b	-
+نشر	s	n ʃ i r	n ʃ u r	*n ʃ u r	*n ʃ u r	*n ʃ u r	-
+جذب	s	ج ذ i b	*ج ذ i b	*ج ذ i b	*ج ذ i b	ج ذ a b	-
+شمل	s	ʃ m i l	*ʃ m a l	*ʃ m a l	*ʃ m a l	*ʃ m a l	-
+حفظ	s	ħ f u ظ	*ħ f a ظ	*ħ f a ظ	*ħ f a ظ	*ħ f a ظ	-
+حلم	s	ħ l i m	-	-	-	-	-
+سعد	s	s ʕ a d	*s ʕ a d	*s ʕ a d	*s ʕ a d	*s ʕ a d	-
+لفت	s-	l f i t	*l f i t	*l f i t	*l f i t	*l f i t	-
+شرح	s	ʃ r a ħ	ʃ r a ħ	-	-	-	-
+شبع	s	ʃ b a ʕ	*ʃ b a ʕ	*ʃ b a ʕ	*ʃ b a ʕ	*ʃ b a ʕ	-
+نجح	s	n ج a ħ	n ج a ħ	-	~n ج a ħ	~n ج a ħ	-
+خسر	s	x s i r	*x s a r	*x s a r	x s a r	*x s a r	-
+هرب	s	h r i b	h r u b	-	-	-	-
+حكم	s-	ħ k u m	ħ k u m	*ħ k u m	*ħ k u m	*ħ k u m	-
+لزم	s	l z a m	~l z a m	-	~l z a m	l z a m	-
+نشف	s	n ʃ i f	*n ʃ a f	*n ʃ a f	*n ʃ a f	*n ʃ a f	-
+ترك	s	t r u k	t r u k	-	~t r u k	t r u k	-
+كسر	s	k s i r	k s u r	*k s i r	*k s i r	*k s i r	-
+مسك	s	m s i k	m s i k	-	~m s i k	~m s i k	-
+شبه	s	ʃ b a h	~ʃ b a h	-	ʃ b a h	ʃ b a h	-
+ضرب	s	dˤ r i b	dˤ r u b	*dˤ r i b	*dˤ r i b	dˤ r u b	-
+ربط	s	r b u tˤ	-	-	-	-	-
+مكن	s	m k i n	~m k i n	-	m k i n	m k i n	-
+صبح	s	sˤ b a ħ	sˤ b a ħ	-	-	-	-
+نتج	s	n t i ج	~n t i ج	-	n t i ج	~n t i ج	-
+وعد	s	w ʕ a d	*w ʕ i d	*w ʕ i d	*w ʕ i d	*w ʕ i d	-
+حصل	s	ħ sˤ u l	*ħ sˤ a l	*ħ sˤ a l	*ħ sˤ a l	*ħ sˤ a l	-
+صرف	s-	sˤ r i f	*sˤ r i f	*sˤ r i f	*sˤ r i f	*sˤ r i f	-
+عزف	s	ʕ z i f	-	-	-	-	-
+ركض	s	r k u dˤ	*r k u dˤ	*r k u dˤ	*r k u dˤ	*r k u dˤ	-
+هدر	s	h d i r	*h d i r	*h d i r	*h d i r	*h d i r	-
+نجع	s	n ج a ʕ	*n ج a ʕ	*n ج a ʕ	*n ج a ʕ	*n ج a ʕ	-
+ضغط	s	dˤ ɣ u tˤ	*dˤ ɣ a tˤ	*dˤ ɣ a tˤ	*dˤ ɣ a tˤ	*dˤ ɣ a tˤ	-
+نقل	s	n ق u l	*n ق u l	*n ق u l	*n ق u l	*n ق u l	-
+كشف	s	k ʃ i f	*k ʃ i f	*k ʃ i f	*k ʃ i f	*k ʃ i f	-
+فقد	s	f ق u d	-	-	-	-	-
+قطع	s	ق tˤ a ʕ	*ق tˤ a ʕ	*ق tˤ a ʕ	*ق tˤ a ʕ	*ق tˤ a ʕ	-
+جلب	s	ج l i b	*ج l i b	*ج l i b	*ج l i b	*ج l i b	-
+حفز	s	ħ f i z	*ħ f i z	*ħ f i z	*ħ f i z	*ħ f i z	-
+فرش	s	f r i ʃ	-	-	-	-	-
+نصح	s	n sˤ a ħ	*n sˤ a ħ	*n sˤ a ħ	*n sˤ a ħ	*n sˤ a ħ	-
+خزن	s	x z i n	*x z u n	*x z u n	*x z u n	*x z u n	-
+غرق	s	ɣ r u ق	*ɣ r a ق	*ɣ r a ق	*ɣ r a ق	*ɣ r a ق	-
+رقص	s	r ق u sˤ	*r ق u sˤ	*r ق u sˤ	*r ق u sˤ	*r ق u sˤ	-
+منع	s	m n a ʕ	*m n a ʕ	*m n a ʕ	*m n a ʕ	*m n a ʕ	-
+بذل	s	b ذ i l	*b ذ u l	*b ذ u l	*b ذ u l	*b ذ u l	-
+مشي	s	~m ʃ i	m ʃ i	m ʃ i	m ʃ i	~m ʃ i	m ʃ i
+حكي	s	~ħ k i	ħ k i	ħ k i	~ħ k i	~ħ k i	ħ k i
+بني	s	b n i	b n i	b n i	~b n i	~b n i	-
+رمي	s	~r m i	r m i	r m i	~r m i	~r m i	-
+جري	s	ج r i	ج r i	ج r i	~ج r i	~ج r i	-
+بكي	s	*b k i	b k i	b k i	*b k i	*b k i	-
+شوي	s	~ʃ w i	ʃ w i	ʃ w i	~ʃ w i	~ʃ w i	-
+حمي	s	*ħ m i	ħ m i	ħ m i	*ħ m i	*ħ m i	-
+عطي	s	~ʕ tˤ i	ʕ tˤ i	ʕ tˤ i	ʕ tˤ i	~ʕ tˤ i	-
+غلي	s	*ɣ l i	ɣ l i	ɣ l i	*ɣ l i	*ɣ l i	-
+طفي	s	-	tˤ f i	-	-	-	-
+قضي	s	*ق dˤ i	ق dˤ i	ق dˤ i	*ق dˤ i	*ق dˤ i	-
+دري	s	*d r i	d r i	d r i	d r i	*d r i	-
+نسى	s	n s a	n s a	n s a	n s a	n s a	n s a
+نسي	s	n s a	n s a	n s a	n s a	n s a	n s a
+بقى	s	b ق a	b ق a	b ق a	b ق a	~b ق a	-
+بقا	s	b ق a	b ق a	b ق a	b ق a	b ق a	-
+بقي	s	b ق a	b ق a	b ق a	b ق a	b ق a	-
+بدا	s	*b d a ʔ	*b d a ʔ	a+b d i	b d a ʔ	*b d a ʔ	-
+قرا	s	~ق r a	~ق r a	ق r a	ق r a	~ق r a	-
+لقى	s	l ق a	l ق a	l ق a	~l ق a	~l ق a	-
+لقي	s	l ق a	l ق a	l ق a	l ق a	l ق a	-
+بغى	s	~b ɣ a	b ɣ a	b ɣ a	b ɣ a	~b ɣ a	-
+بغي	s	b ɣ a	b ɣ a	b ɣ a	b ɣ a	b ɣ a	-
+صحى	s	sˤ ħ a	sˤ ħ a	sˤ ħ a	~sˤ ħ a	~sˤ ħ a	-
+صحا	s	sˤ ħ a	sˤ ħ a	sˤ ħ a	sˤ ħ a	sˤ ħ a	-
+كون	h	k uː n	k uː n	k uː n	k uː n	k uː n	k uː n
+شوف	h	ʃ uː f	ʃ uː f	ʃ uː f	ʃ uː f	ʃ uː f	ʃ uː f
+عيش	h	ʕ iː ʃ	ʕ iː ʃ	ʕ iː ʃ	ʕ iː ʃ	ʕ iː ʃ	ʕ iː ʃ
+روح	h	r uː ħ	r uː ħ	r uː ħ	r uː ħ	r uː ħ	r uː ħ
+قول	h	ق uː l	ق uː l	ق uː l	ق uː l	ق uː l	ق uː l
+زيد	h	z iː d	z iː d	z iː d	z iː d	z iː d	-
+نام	h	n aː m	n aː m	n aː m	n aː m	n aː m	n aː m
+قوم	h	ق uː m	ق uː m	ق uː m	ق uː m	ق uː m	ق uː m
+زور	h	z uː r	z uː r	z uː r	z uː r	z uː r	z uː r
+طير	h	tˤ iː r	tˤ iː r	tˤ iː r	tˤ iː r	tˤ iː r	-
+موت	h	m uː t	m uː t	m uː t	m uː t	m uː t	m uː t
+ميل	h	m iː l	m iː l	m iː l	m iː l	m iː l	-
+سوق	h	s uː ق	s uː ق	s uː ق	s uː ق	s uː ق	-
+فوز	h	f uː z	f uː z	f uː z	f uː z	f uː z	-
+دوس	h	d uː s	d uː s	d uː s	d uː s	d uː s	-
+بيع	h	b iː ʕ	b iː ʕ	b iː ʕ	b iː ʕ	b iː ʕ	b iː ʕ
+خاف	h	x aː f	x aː f	x aː f	x aː f	x aː f	x aː f
+جيب	h	ج iː b	ج iː b	ج iː b	ج iː b	ج iː b	ج iː b
+شيل	h	ʃ iː l	ʃ iː l	ʃ iː l	ʃ iː l	ʃ iː l	ʃ iː l
+ضيف	h	dˤ iː f	dˤ iː f	dˤ iː f	dˤ iː f	dˤ iː f	-
+فيد	h	f iː d	f iː d	f iː d	f iː d	f iː d	-
+ريد	h	r iː d	r iː d	r iː d	r iː d	r iː d	-
+فيق	h	f iː ق	f iː ق	f iː ق	f iː ق	f iː ق	-
+ريح	h	r iː ħ	r iː ħ	r iː ħ	r iː ħ	r iː ħ	-
+تيح	h	t iː ħ	t iː ħ	t iː ħ	t iː ħ	t iː ħ	-
+فوت	h	f uː t	f uː t	f uː t	f uː t	f uː t	f uː t
+غيب	h	ɣ iː b	ɣ iː b	ɣ iː b	ɣ iː b	ɣ iː b	-
+ذوق	h	ذ uː ق	ذ uː ق	ذ uː ق	ذ uː ق	ذ uː ق	-
+بات	h	b aː t	b aː t	b aː t	b aː t	b aː t	-
+طيح	h	-	tˤ iː ħ	tˤ iː ħ	tˤ iː ħ	tˤ iː ħ	-
+صير	h	-	sˤ iː r	sˤ iː r	sˤ iː r	sˤ iː r	-
+دير	h	-	d iː r	d iː r	d iː r	d iː r	-
+سيب	h	s iː b	-	s iː b	s iː b	s iː b	s iː b
+حب	h	ħ i b b	ħ i b b	ħ i b b	ħ u b b	ħ i b b	ħ i b b
+حط	h	ħ u tˤ tˤ	ħ i tˤ tˤ	ħ u tˤ tˤ	ħ u tˤ tˤ	ħ u tˤ tˤ	ħ u tˤ tˤ
+حس	h	ħ i s s	ħ i s s	ħ i s s	~ħ i s s	~ħ i s s	-
+حل	h	ħ i l l	ħ i l l	ħ i l l	~ħ i l l	~ħ i l l	-
+رد	h	r u d d	r i d d	*r u d d	r u d d	*r u d d	-
+ظل	h	*ظ a l l	*ظ a l l	*ظ a l l	*ظ a l l	*ظ a l l	-
+فك	h	-	-	-	f u k k	-	-
+مر	h	*m u r r	*m u r r	*m u r r	*m u r r	*m u r r	-
+تم	h	t i m m	-	t i m m	~t i m m	~t i m m	-
+هم	h	*h u m m	*h u m m	*h u m m	*h u m m	*h u m m	-
+شد	h	*ʃ u d d	*ʃ u d d	*ʃ u d d	*ʃ u d d	*ʃ u d d	-
+ضر	h	*dˤ u r r	*dˤ u r r	*dˤ u r r	*dˤ u r r	*dˤ u r r	-
+عد	h	ʕ i d d	~ʕ i d d	-	ʕ i d d	~ʕ i d d	-
+دل	h	*d u l l	*d u l l	*d u l l	*d u l l	*d u l l	-
+اكل	a	aː k u l	aː k u l	aː k i l	aː k u l	aː k u l	aː k u l
+اخد	a	aː x u d	aː x u d	-	aː x u d	aː x u d	aː x u d
+اخذ	a	aː x u d	aː x u d	aː x i ذ	aː x u ذ	aː x u ذ	-
+وصل	a-	i w sˤ a l	uː sˤ a l	oː sˤ a l	i w sˤ a l	uː sˤ a l	-
+وقف	a-	-	-	-	i w ق a f	-	-
+جي	a	iː ج i	i ج i	i ج i	i ج i	i ج i	-
+خلي	h	x a l l i	x a l l i	x a l l i	x a l l i	x a l l i	x a l l i
+فضل	h-	f a dˤ dˤ a l	f a dˤ dˤ i l	f a dˤ dˤ i l	f a dˤ dˤ i l	f a dˤ dˤ i l	-
+فكر	h	f a k k a r	f a k k i r	f a k k i r	f a k k i r	f a k k i r	f a k k a r
+سوي	h	s a w w i	s a w w i	s a w w i	s a w w i	s a w w i	-
+غير	h-	ɣ a j j a r	ɣ a j j i r	ɣ a j j i r	ɣ a j j i r	ɣ a j j i r	-
+طور	h-	tˤ a w w a r	tˤ a w w i r	tˤ a w w i r	tˤ a w w i r	tˤ a w w i r	-
+عبر	h	ʕ a b b a r	ʕ a b b i r	ʕ a b b i r	ʕ a b b i r	ʕ a b b i r	-
+ركز	h	r a k k i z	r a k k i z	r a k k i z	r a k k i z	r a k k i z	-
+حقق	h	ħ a ق ق i ق	ħ a ق ق i ق	ħ a ق ق i ق	ħ a ق ق i ق	ħ a ق ق i ق	-
+وفر	h	w a f f a r	w a f f i r	w a f f i r	w a f f i r	w a f f i r	-
+جرب	h	ج a r r i b	ج a r r i b	ج a r r i b	ج a r r i b	ج a r r i b	-
+قدم	h-	ق a d d i m	ق a d d i m	ق a d d i m	ق a d d i m	ق a d d i m	-
+حدد	h	ħ a d d i d	ħ a d d i d	ħ a d d i d	ħ a d d i d	ħ a d d i d	-
+كمل	h	k a m m i l	k a m m i l	k a m m i l	k a m m i l	k a m m i l	-
+سبب	h	s a b b i b	s a b b i b	s a b b i b	s a b b i b	s a b b i b	-
+مثل	h	m a ث ث i l	m a ث ث i l	m a ث ث i l	m a ث ث i l	m a ث ث i l	-
+نمي	h	n a m m i	n a m m i	n a m m i	n a m m i	n a m m i	-
+قلل	h	ق a l l i l	ق a l l i l	ق a l l i l	ق a l l i l	ق a l l i l	-
+عزز	h	ʕ a z z i z	ʕ a z z i z	ʕ a z z i z	ʕ a z z i z	ʕ a z z i z	-
+بين	h	b a j j i n	b a j j i n	b a j j i n	b a j j i n	b a j j i n	-
+خفف	h	x a f f i f	x a f f i f	x a f f i f	x a f f i f	x a f f i f	-
+ؤثر	h	ʔ a ث ث a r	ʔ a ث ث i r	ʔ a ث ث i r	ʔ a ث ث i r	ʔ a ث ث i r	-
+اثر	h	ʔ a ث ث a r	ʔ a ث ث i r	ʔ a ث ث i r	ʔ a ث ث i r	ʔ a ث ث i r	-
+كلم	h-	k a l l i m	k a l l i m	k a l l i m	k a l l i m	k a l l i m	-
+وسع	h	w a s s a ʕ	w a s s i ʕ	w a s s i ʕ	w a s s i ʕ	w a s s i ʕ	-
+رتب	h-	r a t t i b	r a t t i b	r a t t i b	r a t t i b	r a t t i b	-
+خطط	h	x a tˤ tˤ a tˤ	x a tˤ tˤ i tˤ	x a tˤ tˤ i tˤ	x a tˤ tˤ i tˤ	x a tˤ tˤ i tˤ	-
+حرك	h-	ħ a r r i k	ħ a r r i k	ħ a r r i k	ħ a r r i k	ħ a r r i k	-
+زود	h	z a w w i d	z a w w i d	z a w w i d	z a w w i d	z a w w i d	-
+وجه	h	w a ج ج a h	w a ج ج i h	w a ج ج i h	w a ج ج i h	w a ج ج i h	-
+قوي	h	ق a w w i	ق a w w i	ق a w w i	ق a w w i	ق a w w i	-
+خصص	h	x a sˤ sˤ a sˤ	x a sˤ sˤ i sˤ	x a sˤ sˤ i sˤ	x a sˤ sˤ i sˤ	x a sˤ sˤ i sˤ	-
+وضح	h	w a dˤ dˤ a ħ	w a dˤ dˤ i ħ	w a dˤ dˤ i ħ	w a dˤ dˤ i ħ	w a dˤ dˤ i ħ	-
+نظم	h-	n a ظ ظ a m	n a ظ ظ i m	n a ظ ظ i m	n a ظ ظ i m	n a ظ ظ i m	-
+ؤدي	h	ʔ a d d i	ʔ a d d i	ʔ a d d i	ʔ a d d i	ʔ a d d i	-
+نظف	h	n a ظ ظ a f	n a ظ ظ i f	n a ظ ظ i f	n a ظ ظ i f	n a ظ ظ i f	-
+طبق	h	tˤ a b b i ق	tˤ a b b i ق	tˤ a b b i ق	tˤ a b b i ق	tˤ a b b i ق	-
+شجع	h	ʃ a ج ج a ʕ	ʃ a ج ج i ʕ	ʃ a ج ج i ʕ	ʃ a ج ج i ʕ	ʃ a ج ج i ʕ	-
+دمر	h	d a m m a r	d a m m i r	d a m m i r	d a m m i r	d a m m i r	-
+صفي	h	sˤ a f f i	sˤ a f f i	sˤ a f f i	sˤ a f f i	sˤ a f f i	-
+ولف	h	w a l l i f	w a l l i f	w a l l i f	w a l l i f	w a l l i f	-
+دبر	h	d a b b a r	d a b b i r	d a b b i r	d a b b i r	d a b b i r	-
+سجل	h	s a ج ج i l	s a ج ج i l	s a ج ج i l	s a ج ج i l	s a ج ج i l	-
+قسم	h	ق a s s i m	ق a s s i m	ق a s s i m	ق a s s i m	ق a s s i m	-
+صوت	h	sˤ a w w i t	sˤ a w w i t	sˤ a w w i t	sˤ a w w i t	sˤ a w w i t	-
+صور	h-	sˤ a w w a r	sˤ a w w i r	sˤ a w w i r	sˤ a w w i r	sˤ a w w i r	-
+غني	h	ɣ a n n i	ɣ a n n i	ɣ a n n i	ɣ a n n i	ɣ a n n i	ɣ a n n i
+صلي	h	sˤ a l l i	sˤ a l l i	sˤ a l l i	sˤ a l l i	sˤ a l l i	sˤ a l l i
+ضيع	h	dˤ a j j a ʕ	dˤ a j j i ʕ	dˤ a j j i ʕ	dˤ a j j i ʕ	dˤ a j j i ʕ	-
+سخن	h	s a x x i n	s a x x i n	s a x x i n	s a x x i n	s a x x i n	-
+علم	h-	ʕ a l l i m	ʕ a l l i m	ʕ a l l i m	ʕ a l l i m	ʕ a l l i m	-
+ساعد	h	s aː ʕ i d	s aː ʕ i d	s aː ʕ i d	s aː ʕ i d	s aː ʕ i d	s aː ʕ i d
+حاول	h	ħ aː w i l	ħ aː w i l	ħ aː w i l	ħ aː w i l	ħ aː w i l	ħ aː w i l
+سافر	h	s aː f i r	s aː f i r	s aː f i r	s aː f i r	s aː f i r	s aː f i r
+واجه	h	w aː ج i h	w aː ج i h	w aː ج i h	w aː ج i h	w aː ج i h	-
+حافظ	h	ħ aː f i ظ	ħ aː f i ظ	ħ aː f i ظ	ħ aː f i ظ	ħ aː f i ظ	-
+وازن	h	w aː z i n	w aː z i n	w aː z i n	w aː z i n	w aː z i n	-
+شارك	h	ʃ aː r i k	ʃ aː r i k	ʃ aː r i k	ʃ aː r i k	ʃ aː r i k	-
+مارس	h	m aː r i s	m aː r i s	m aː r i s	m aː r i s	m aː r i s	-
+لاقي	h	l aː ق i	l aː ق i	l aː ق i	l aː ق i	l aː ق i	-
+عاون	h-	ʕ aː w i n	ʕ aː w i n	ʕ aː w i n	ʕ aː w i n	ʕ aː w i n	-
+عاود	h	ʕ aː w i d	ʕ aː w i d	ʕ aː w i d	ʕ aː w i d	ʕ aː w i d	-
+ناسب	h-	n aː s i b	n aː s i b	n aː s i b	n aː s i b	n aː s i b	-
+ساهم	h	s aː h i m	s aː h i m	s aː h i m	s aː h i m	s aː h i m	-
+تابع	h	t aː b i ʕ	t aː b i ʕ	t aː b i ʕ	t aː b i ʕ	t aː b i ʕ	-
+ساوي	h	s aː w i	s aː w i	s aː w i	s aː w i	s aː w i	-
+عالج	h-	ʕ aː l i ج	ʕ aː l i ج	ʕ aː l i ج	ʕ aː l i ج	ʕ aː l i ج	-
+عاني	h	ʕ aː n i	ʕ aː n i	ʕ aː n i	ʕ aː n i	ʕ aː n i	-
+راقب	h	r aː ق i b	r aː ق i b	r aː ق i b	r aː ق i b	r aː ق i b	-
+لاحظ	h	l aː ħ i ظ	l aː ħ i ظ	l aː ħ i ظ	l aː ħ i ظ	l aː ħ i ظ	-
+راجع	h	r aː ج i ʕ	r aː ج i ʕ	r aː ج i ʕ	r aː ج i ʕ	r aː ج i ʕ	-
+بارك	h	b aː r i k	b aː r i k	b aː r i k	b aː r i k	b aː r i k	-
+طالع	h	tˤ aː l i ʕ	tˤ aː l i ʕ	tˤ aː l i ʕ	tˤ aː l i ʕ	tˤ aː l i ʕ	-
+جاوب	h	ج aː w i b	ج aː w i b	ج aː w i b	ج aː w i b	ج aː w i b	-
+قاوم	h	ق aː w i m	ق aː w i m	ق aː w i m	ق aː w i m	ق aː w i m	-
+تعلم	s	t ʕ a l l i m	t ʕ a l l a m	t ʕ a l l a m	t ʕ a l l a m	t ʕ a l l a m	-
+تكلم	s	t k a l l i m	t k a l l a m	t k a l l a m	t k a l l a m	t k a l l a m	-
+تحكم	s	t ħ a k k i m	t ħ a k k a m	t ħ a k k a m	t ħ a k k a m	t ħ a k k a m	-
+تعرف	s	t ʕ a r r a f	t ʕ a r r a f	t ʕ a r r a f	t ʕ a r r a f	t ʕ a r r a f	-
+تحرك	s	t ħ a r r i k	t ħ a r r a k	t ħ a r r a k	t ħ a r r a k	t ħ a r r a k	-
+تكون	s	t k a w w i n	t k a w w a n	t k a w w a n	t k a w w a n	t k a w w a n	-
+تمنى	s	t m a n n a	t m a n n a	t m a n n a	t m a n n a	t m a n n a	-
+تفرج	s	t f a r r a ج	t f a r r a ج	t f a r r a ج	t f a r r a ج	t f a r r a ج	-
+تحدث	s	t ħ a d d i ث	t ħ a d d a ث	t ħ a d d a ث	t ħ a d d a ث	t ħ a d d a ث	-
+تطلب	s	t tˤ a l l i b	t tˤ a l l a b	t tˤ a l l a b	t tˤ a l l a b	t tˤ a l l a b	-
+تمتع	s	t m a t t a ʕ	t m a t t a ʕ	t m a t t a ʕ	t m a t t a ʕ	t m a t t a ʕ	-
+تخيل	s	t x a j j i l	t x a j j a l	t x a j j a l	t x a j j a l	t x a j j a l	-
+تجنب	s	t ج a n n i b	t ج a n n a b	t ج a n n a b	t ج a n n a b	t ج a n n a b	-
+تمشى	s	t m a ʃ ʃ a	t m a ʃ ʃ a	t m a ʃ ʃ a	t m a ʃ ʃ a	t m a ʃ ʃ a	-
+تغلب	s	t ɣ a l l i b	t ɣ a l l a b	t ɣ a l l a b	t ɣ a l l a b	t ɣ a l l a b	-
+تطور	s	t tˤ a w w a r	t tˤ a w w a r	t tˤ a w w a r	t tˤ a w w a r	t tˤ a w w a r	-
+تغير	s	t ɣ a j j a r	t ɣ a j j a r	t ɣ a j j a r	t ɣ a j j a r	t ɣ a j j a r	-
+تحمل	s	t ħ a m m i l	t ħ a m m a l	t ħ a m m a l	t ħ a m m a l	t ħ a m m a l	-
+تصرف	s	t sˤ a r r i f	t sˤ a r r a f	t sˤ a r r a f	t sˤ a r r a f	t sˤ a r r a f	-
+تحول	s	t ħ a w w i l	t ħ a w w a l	t ħ a w w a l	t ħ a w w a l	t ħ a w w a l	-
+تجمع	s	t ج a m m a ʕ	t ج a m m a ʕ	t ج a m m a ʕ	t ج a m m a ʕ	t ج a m m a ʕ	-
+تعود	s	t ʕ a w w i d	t ʕ a w w a d	t ʕ a w w a d	t ʕ a w w a d	t ʕ a w w a d	-
+تحسن	s	t ħ a s s i n	t ħ a s s a n	t ħ a s s a n	t ħ a s s a n	t ħ a s s a n	-
+تعرض	s	t ʕ a r r a dˤ	t ʕ a r r a dˤ	t ʕ a r r a dˤ	t ʕ a r r a dˤ	t ʕ a r r a dˤ	-
+تميز	s	t m a j j i z	t m a j j a z	t m a j j a z	t m a j j a z	t m a j j a z	-
+تعلق	s	t ʕ a l l i ق	t ʕ a l l a ق	t ʕ a l l a ق	t ʕ a l l a ق	t ʕ a l l a ق	-
+تعوض	s	t ʕ a w w a dˤ	t ʕ a w w a dˤ	t ʕ a w w a dˤ	t ʕ a w w a dˤ	t ʕ a w w a dˤ	-
+تقدم	s	t ق a d d i m	t ق a d d a m	t ق a d d a m	t ق a d d a m	t ق a d d a m	-
+تكرر	s	t k a r r a r	t k a r r a r	t k a r r a r	t k a r r a r	t k a r r a r	-
+تصور	s	t sˤ a w w a r	t sˤ a w w a r	t sˤ a w w a r	t sˤ a w w a r	t sˤ a w w a r	-
+تخلص	s	t x a l l a sˤ	t x a l l a sˤ	t x a l l a sˤ	t x a l l a sˤ	t x a l l a sˤ	-
+تجول	s	t ج a w w i l	t ج a w w a l	t ج a w w a l	t ج a w w a l	t ج a w w a l	-
+تدرب	s	t d a r r i b	t d a r r a b	t d a r r a b	t d a r r a b	t d a r r a b	-
+توقع	s	t w a ق ق a ʕ	t w a ق ق a ʕ	t w a ق ق a ʕ	t w a ق ق a ʕ	t w a ق ق a ʕ	-
+تذكر	s	t ذ a k k a r	t ذ a k k a r	t ذ a k k a r	t ذ a k k a r	t ذ a k k a r	-
+تسلى	s	t s a l l a	t s a l l a	t s a l l a	t s a l l a	t s a l l a	-
+تبسط	s	t b a s s a tˤ	t b a s s a tˤ	t b a s s a tˤ	t b a s s a tˤ	t b a s s a tˤ	-
+تجوز	s	t ج a w w i z	t ج a w w a z	t ج a w w a z	t ج a w w a z	t ج a w w a z	-
+تكيف	s	t k a j j i f	t k a j j a f	t k a j j a f	t k a j j a f	t k a j j a f	-
+تقبل	s	t ق a b b i l	t ق a b b a l	t ق a b b a l	t ق a b b a l	t ق a b b a l	-
+تعامل	s	t ʕ aː m i l	t ʕ aː m a l	t ʕ aː m a l	t ʕ aː m a l	t ʕ aː m a l	-
+تواصل	s	t w aː sˤ i l	t w aː sˤ a l	t w aː sˤ a l	t w aː sˤ a l	t w aː sˤ a l	-
+تفاعل	s	t f aː ʕ i l	t f aː ʕ a l	t f aː ʕ a l	t f aː ʕ a l	t f aː ʕ a l	-
+تعاون	s	t ʕ aː w i n	t ʕ aː w a n	t ʕ aː w a n	t ʕ aː w a n	t ʕ aː w a n	-
+شتغل	s	ʃ t a ɣ a l	ʃ t ɣ i l	ʃ t a ɣ i l	ʃ t a ɣ i l	ʃ t a ɣ i l	ʃ t a ɣ a l
+شتري	s	ʃ t i r i	ʃ t r i	ʃ t i r i	ʃ t i r i	ʃ t i r i	ʃ t i r i
+ستنى	s	s t a n n a	s t a n n a	s t a n n a	s t a n n a	s t a n n a	s t a n n a
+عتمد	s	ʕ t i m i d	-	ʕ t a m i d	ʕ t a m i d	ʕ t a m i d	-
+كتشف	s	k t i ʃ i f	-	k t a ʃ i f	k t a ʃ i f	k t a ʃ i f	-
+ختلف	s	x t i l i f	-	x t a l i f	x t a l i f	x t a l i f	-
+عتقد	s	ʕ t i ق i d	-	ʕ t a ق i d	ʕ t a ق i d	ʕ t a ق i d	-
+حترم	s	ħ t i r i m	-	ħ t a r i m	ħ t a r i m	ħ t a r i m	-
+حتفل	s	ħ t i f i l	-	ħ t a f i l	ħ t a f i l	ħ t a f i l	-
+رتبط	s	r t i b i tˤ	-	r t a b i tˤ	r t a b i tˤ	r t a b i tˤ	-
+كتسب	s	k t i s i b	-	k t a s i b	k t a s i b	k t a s i b	-
+نتبه	s	n t i b i h	-	n t a b i h	n t a b i h	n t a b i h	-
+عتذر	s	ʕ t i ذ i r	-	ʕ t a ذ i r	ʕ t a ذ i r	ʕ t a ذ i r	-
+هتم	s	h t a m m	h t a m m	h t a m m	h t a m m	h t a m m	-
+ختار	s	x t aː r	x t aː r	x t aː r	x t aː r	x t aː r	-
+حتاج	s	ħ t aː ج	ħ t aː ج	ħ t aː ج	ħ t aː ج	ħ t aː ج	-
+رتاح	s	r t aː ħ	r t aː ħ	r t aː ħ	r t aː ħ	r t aː ħ	-
+ستخدم	s	s t a x d i m	s t a x d i m	s t a x d i m	s t a x d i m	s t a x d i m	-
+ستمتع	s	s t a m t i ʕ	s t a m t i ʕ	s t a m t i ʕ	s t a m t i ʕ	s t a m t i ʕ	-
+ستعمل	s	s t a ʕ m i l	s t a ʕ m i l	s t a ʕ m i l	s t a ʕ m i l	s t a ʕ m i l	-
+ستكشف	s	s t a k ʃ i f	s t a k ʃ i f	s t a k ʃ i f	s t a k ʃ i f	s t a k ʃ i f	-
+ستبدل	s	s t a b d i l	s t a b d i l	s t a b d i l	s t a b d i l	s t a b d i l	-
+ستفيد	s	s t a f iː d	s t a f iː d	s t a f iː d	s t a f iː d	s t a f iː d	-
+ستطيع	s	s t a tˤ iː ʕ	s t a tˤ iː ʕ	s t a tˤ iː ʕ	s t a tˤ iː ʕ	s t a tˤ iː ʕ	-
+ستعين	s	s t a ʕ iː n	s t a ʕ iː n	s t a ʕ iː n	s t a ʕ iː n	s t a ʕ iː n	-

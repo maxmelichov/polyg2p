@@ -371,6 +371,37 @@ five words in a row with an evaluation text were dropped. No Wikipedia, Tashkeel
 The CATT authors do not say what their model was trained on; its weights are under Apache-2.0. One run, 1.9 hours on a
 laptop GPU.
 
+### Four sources to be checked
+
+Parts of the engine rest on four books that were read in a scan whose right to be online is not shown. Each of these parts
+is to be checked against a lawful copy. Nothing new is taken from them.
+
+- Cowell 1964, *A Reference Grammar of Syrian Arabic* (Georgetown University Press): the Levantine stems of 59 verbs
+  (the first table, see the header of `data/ar_verbs.tsv`); the rows "Damascus" and "Syria" in `data/ar_colloquial.tsv`; in `src/ar.rs`
+  the adjectives in -ān, the trades and tools in CaCCāC, the past fahem and ləʕeb, forms V and VI without the a of ta-, the
+  participle without the u of mu-, CaCCūC, the short vowel that Beirut and Damascus drop (ktāb), and the adjectives kbīr,
+  ždīd, rxīṣ.
+- Feghali 2008, *Gulf Arabic: The Dialects of Kuwait, Bahrain, Qatar, UAE, and Oman* (Dunwoody Press): "hundred" and "welcome"
+  of the peninsula in `data/ar_colloquial.tsv`; in `src/ar.rs` CiCaC for CiCiC on the Gulf, three verbs of form II (ṣalla, ġaṭṭa,
+  waṣṣa), some words in -ān and CaCCāC, and gāʕda (also in al-Qenaie 2011).
+- Dickinson 2004, *Spoken Libyan Arabic* (Dunwoody Press): the seven rows "Libya" in `data/ar_colloquial.tsv` (كيف, شنو, مع,
+  امس, كسكسي, بكري, يد).
+- Abdel-Massih 1974, *Advanced Moroccan Arabic* (Center for Near Eastern and North African Studies, University of Michigan;
+  copyright 1973): 14, 17 and 19 of Morocco in `data/ar_colloquial.tsv`; in `src/ar.rs` mya "hundred" (also in the WikiPron
+  development words) and no vowel before two consonants at the beginning, stʕml, xtār (also in Wikipedia, "Moroccan Arabic").
+
+### Books without a copy on record
+
+Ten more books head rows in `data/ar_colloquial.tsv`: Holes 1989 and 1990, Hinds and Badawi 1986, Pereira 2010, Singer 1984, Harrell 1966,
+Boucherit 2002, Erwin 1963, Watson 1993 and Ingham 1994. `src/ar.rs` also names Harrell 1962 and Johnstone 1967. The rows under these headings name the book that describes the form.
+No copy of the book is on record for this project, and the rows have not been compared with it page by page; they may come from memory of the
+literature or from secondary descriptions. Treat each as unverified until a page is cited.
+
+### Marks in the verb table
+
+In `data/ar_verbs.tsv`, `*` is a stem with the vowel of formal Arabic (Egypt 12, the Levant 48, the Gulf 55, the Hijaz 57, Iraq 58), and `~` a stem
+that no book prints for the dialect, taken from two or more others (Egypt 7, the Levant 8, the Hijaz 23, Iraq 27). The column for Tunisia holds the stems of Egypt.
+
 ## Results
 
 Every number here is a development score: each set was used to choose rules or settings, and none is a
