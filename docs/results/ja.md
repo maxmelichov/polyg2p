@@ -157,3 +157,11 @@ Before is the engine with the readings of 2026-12-31. 95% intervals of the gain 
 
 By class of word the connection rules of UniDic beat the engine only on those adverbs (17 phrases to 0). JSUT writes no fall in a final ます or です in about 40 phrases where the
 engine and mostly the ITA labels have one; that was left.
+
+## 2027-01-01: accents measured from recordings, tried and dropped
+
+Idea: label accent phrases and nuclei from the pitch of free recordings, to train a model on them. Labeller: F0 of each mora after forced alignment, a small recurrent network.
+Training: the engine's own labels (never the accent labels of ITA) on 2,994 clips (3.8 h) of Kokoro-Speech-Dataset (LibriVox, public domain) and, in five folds, the ITA recordings.
+Check: 376 ITA sentences (voice: あみたろの声素材工房, https://amitaro.net/). Boundary F1 86.1 against 90.4 for the engine at the best weight of the engine's labels [-5.2, -3.4]; nucleus 83.1 against 83.8 [-2.0, +0.8].
+The confident part is no better: boundaries 93.9% against 95.8% at 58% coverage, falls 96.1% against 95.9% at 65% [-0.2, +0.7]. About 3.8 h of Kokoro added little to the 300 ITA clips alone.
+74 of 1,436 ITA falls look one mora off by the pitch, the engine sides with the label in 35 and with the pitch in 12; without them the result is the same. The audio was deleted.

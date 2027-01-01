@@ -57,6 +57,8 @@ Sources: Sloleks 3.0 manual part (CLARIN.SI, CC BY-SA 4.0) for the pack; the pac
 `src/slavic_num.rs` gives a number the case and gender of its sentence: `2 knjigi` dve knjigi, `5. maja` petega maja, `v 21. stoletju` v enaindvajsetem stoletju. Preposition, noun ending, month, year
 and century words decide; units, thousands and millions are written out before the number is read. 1 is `en pes`, `v enem dnevu`, `eno mesto` by `data/one_forms.tsv` (Tatoeba, Common Voice; endings counted in Europarl); before an unknown word it is the counting word `ena`.
 
+1 before the genitive in -a of a masculine noun, which is the accusative of a living being, is `videl sem enega študenta` (`data/counted_case.tsv`, from Tatoeba).
+
 Benchmark: Tatoeba and Common Voice sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
 scoring; test was scored once.

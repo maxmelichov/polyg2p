@@ -110,6 +110,8 @@ covered; the only native-word misses come from gold entries that look wrong
 and century words decide; units, thousands and millions are written out before the number is read. The gender comes from an ending table learned from SGJP (`data/num_gender.tsv`, BSD-2-Clause).
 Before a feminine noun in the accusative 1 is `za jedną godzinę`, by the words of `data/one_forms.tsv` and the nouns that the CLDR counts. The same table has the forms after `w` and `na` (`na jednym miejscu`) and the neuters in -ę (`jedno zwierzę`).
 
+1 before the genitive in -a of a masculine noun, which is the accusative of a living being, is `widziałem jednego studenta` (`data/counted_case.tsv`, from Tatoeba).
+
 Benchmark: Tatoeba sentences with spelled-out numerals, the numerals rewritten as digits; right = the digits are read exactly as
 the writer spelled them (for espeak-ng: as espeak-ng reads the spelled-out sentence). Cut by sha256 of the sentence before
 scoring; test was scored once. The ending table was learned without the test sentences.

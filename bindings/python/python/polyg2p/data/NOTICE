@@ -877,6 +877,10 @@ data/one_forms.tsv - the form of 1 before a singular noun or adjective (Russian,
     (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors) and, for Slovenian, Common Voice (CC0); the Slovenian endings
     are counts over the proceedings of the European Parliament (Europarl v7, https://www.statmt.org/europarl)
 
+data/counted_case.tsv - verb forms that stand before an accusative (Russian, Belarusian) and genitives in -a of masculine and neuter nouns (Russian,
+    Belarusian, Polish, Czech, Slovak, Slovenian, Serbo-Croatian), compiled into the crate, word lists learned by tools/counted_case.py from sentences
+    of Tatoeba (https://tatoeba.org, CC BY 2.0 FR, attribution: Tatoeba contributors) and, for Belarusian, Slovak and Slovenian, Common Voice (CC0)
+
 The licence of the Unicode data named above
 -------------------------------------------
 UNICODE LICENSE V3

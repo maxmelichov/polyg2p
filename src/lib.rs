@@ -73,6 +73,7 @@ pub mod ru;
 pub mod spell;
 pub mod text;
 pub mod fr;
+mod fr_ent;
 mod fr_region;
 mod endings;
 pub mod pt;
@@ -1652,7 +1653,10 @@ impl G2p {
             }
             Lang::De | Lang::Ru => {}
             Lang::It => it::join(&mut outs),
-            Lang::Fr | Lang::FrCa | Lang::FrBe => fr::join(&mut outs),
+            Lang::Fr | Lang::FrCa | Lang::FrBe => {
+                fr_ent::pass(&mut outs);
+                fr::join(&mut outs)
+            }
             Lang::Pt | Lang::PtPt => pt::join(&mut outs),
             Lang::Pl => pl::join(&mut outs),
             Lang::Uk => uk::join(&mut outs),

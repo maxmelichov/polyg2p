@@ -98,6 +98,16 @@ fn table(lang: Lang) -> Option<&'static Table> {
     }
 }
 
+/// The -ent words of `hetero_fr.tsv`: the spellings to read for the noun or adjective and for the verb, `None` for its own (src/fr_ent.rs).
+pub(crate) fn french_ent(w: &str) -> Option<(Option<&'static str>, Option<&'static str>)> {
+    if !w.ends_with("ent") {
+        return None;
+    }
+    let rows = table(Lang::Fr)?.exact.get(w)?;
+    let of = |k: u8| rows.iter().find(|r| r.k == k).and_then(|r| r.reading.strip_prefix("respell:"));
+    Some((of(0), of(1)))
+}
+
 fn disabled() -> bool {
     static D: OnceLock<bool> = OnceLock::new();
     *D.get_or_init(|| std::env::var("POLYG2P_CTX").is_ok_and(|v| matches!(v.as_str(), "0" | "off" | "false")))
