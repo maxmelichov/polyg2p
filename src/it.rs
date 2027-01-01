@@ -583,6 +583,31 @@ const ENCLITIC: &[&str] = &[
     "seli", "sele", "sene", "gli", "lo", "la", "li", "le", "mi", "ti", "ci", "vi", "si", "ne",
 ];
 const GLIELO: &[&str] = &["glielo", "gliela", "glieli", "gliele", "gliene"];
+/// togliere, cogliere, sciogliere, scegliere and their compounds, without -gliere.
+const GLIERE: &[&str] = &["to", "disto", "rito", "co", "acco", "racco", "rico", "scio", "discio", "proscio", "sce", "presce", "trasce"];
+/// toglilo, sceglimi, raccoglila, coglielo; tagliala, svegliami, pigliane: the verb in an imperative of -gliere or -gliare with a pronoun.
+/// Not the plural tagliatela, svegliati (also the participle), the imperfect svegliavi and the nouns castigliane, fogliami, sfogline.
+fn gli_verb(lw: &str) -> Option<&str> {
+    const ARE: &[&str] = &["ta", "rita", "inta", "pi", "ripi", "sve", "risve"];
+    const ARE_NE: &[&str] = &["consi", "spo", "sfo"];
+    const NOT: &[&str] = &["foglia", "figlia", "trifoglia", "glia"];
+    ENCLITIC.iter().filter(|cl| !GLIELO.contains(cl)).filter_map(|cl| Some((lw.strip_suffix(cl)?, *cl))).find_map(|(verb, cl)| {
+        let stem = |e: &str| verb.strip_suffix(e);
+        let ok = if let Some(st) = stem("glia") {
+            match cl {
+                "ti" | "vi" | "si" => false,
+                "ne" => ARE.contains(&st) || ARE_NE.contains(&st),
+                "le" | "li" | "mi" => !NOT.contains(&verb),
+                _ => !cl.starts_with('t') && !st.is_empty(),
+            }
+        } else if let Some(st) = stem("glie") {
+            !matches!(cl, "ti" | "vi" | "si") && !cl.starts_with('t') && (GLIERE.contains(&st) || ARE.contains(&st))
+        } else {
+            stem("gli").is_some_and(|st| GLIERE.contains(&st))
+        };
+        ok.then_some(verb)
+    })
+}
 const IMPERFECT: &[&str] = &["evo", "evi", "eva", "evamo", "evate", "evano"];
 const U_NUCLEUS: &[&str] = &["suo", "sua", "sue", "tuo", "tua", "tue", "due", "bue", "lui", "cui", "fui"];
 /// zz that is voiced (mèzzo, azzurro); the default for zz is voiceless.
@@ -1391,6 +1416,9 @@ impl Italian {
         if syl.len() > 3 && ["itela", "itele", "itelo", "iteli", "itene"].iter().any(|e| lw.strip_suffix(e).is_some_and(|s| ends(s, ERE))) {
             return syl[syl.len() - 4];
         }
+        if let Some(verb) = gli_verb(lw) {
+            return vp.iter().rev().copied().find(|&p| p + 3 < verb.chars().count()).unwrap_or(vp[0]);
+        }
         // the plural imperative keeps its stress before a pronoun: mettetela, lasciatele, apritela as mettetelo (not the nouns ragnatela, curatela)
         if syl.len() > 3 && !ends(lw, &["taglialatela", "ragnatela", "ragnatele", "curatela", "curatele", "mezzatela", "mezzetele"]) && ["atela", "atele", "etela", "etele", "itela", "itele", "etetelo", "eteteli", "etetene"].iter().any(|e| lw.ends_with(e)) {
             return syl[syl.len() - 3];
@@ -1780,6 +1808,15 @@ impl Italian {
         // gliela, gliene as glielo
         if c[..sp].ends_with(&['g', 'l', 'i']) && matches!(tail.as_str(), "elo" | "ela" | "eli" | "ele" | "ene") {
             return false;
+        }
+        // toglilo, distogli, svegliala: the vowel of togliere, sveglia (Petrocchi: Tògli, Cògli, Accògli, Distògliere, Prosciògliere,
+        // Scégliere, Svéglio, Invòglio); cogli alone is con gli
+        let verb = gli_verb(&lw).filter(|v| sp + 1 < v.chars().count());
+        if let Some(st) = verb.or(Some(lw.as_str()).filter(|w| *w != "cogli")).and_then(|v| v.strip_suffix("gli").or_else(|| v.strip_suffix("glie"))).filter(|st| GLIERE.contains(st)) {
+            return st.ends_with('o');
+        }
+        if let Some(verb) = verb {
+            return self.is_open(&verb.strip_suffix('e').unwrap_or(verb).chars().collect::<Vec<_>>(), sp, None);
         }
         // perdonagliela, prendigliele: the vowel of perdona, prendi
         if let Some(verb) = before_glielo(&lw) {

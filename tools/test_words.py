@@ -23,7 +23,7 @@ SEEN = {
     "pt": {"doze", "exceto", "melhor", "desde"},
     "pt-pt": {"doze", "exceto", "melhor", "desde", "david"},
     "ca": {"agost", "tothom"},
-    "it": {"decima", "collega", "proroga", "scopo", "spera", "devono", "barzellette", "gliela", "gliene", "osano", "arlette", "paillette"},
+    "it": {"decima", "collega", "proroga", "scopo", "spera", "devono", "barzellette", "gliela", "gliene", "osano", "arlette", "paillette", "coglielo", "togliene", "svegliela", "pigliela", "castigliane", "fogliale", "gliali"},
     "ru": {"лени"},
     "uk": {"викликала", "використані", "виходити", "дихання", "користувач", "ніякого", "обладнання", "прийшло", "сайти", "сходити", "якраз",
            "байка", "вовк", "календар", "качка", "ключ", "курка", "ластівка", "муравель", "нитка", "образ", "свічка", "сіно", "хата", "щітка",
