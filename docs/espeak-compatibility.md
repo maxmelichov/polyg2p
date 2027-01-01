@@ -59,7 +59,7 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Indonesian | `id` | 3.2 | 36.4 | 37.5 | close | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ |  |
 | Romanian | `ro` | 3.5 | 9.6 | 37.0 | close | j → i, sʲʲ → sʲ, r → ɾ, w → u, i → j |  |
 | Armenian | `hy` | 3.5 | 36.6 | 60.4 | close | ∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r |  |
-| Italian | `it` | 3.8 | 20.9 | 37.5 | close | e → ɛ, ʊ → u, o → ɔ, ɾ → r, ɛ → e |  |
+| Italian | `it` | 3.8 | 20.8 | 37.4 | close | e → ɛ, ʊ → u, o → ɔ, ɾ → r, ɛ → e |  |
 | Dutch | `nl` | 3.9 | 16.9 | 42.5 | close | h → ∅, ɪː → eː, ɔː → oː, d → t, ∅ → d |  |
 | Catalan | `ca` | 4.7 | 30.6 | 30.8 | close | ə → ∅, j → i, w → u, ɾ → r, s → ∅ |  |
 | English (UK) | `en-gb` | 6.1 | 17.1 | 23.3 | known differences | a → æ, ɐ → ə, ɒ → ə, i → ɪ, ɪ → i | æ |
@@ -88,12 +88,12 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Macedonian | `mk` | 18.3 | 0.6 | 1.8 | another transcription | æ → a, ɪ → i, l → ɫ, ʊ → u, ɕ → ʃ | c ŋ ɟ ɫ |
 | Sinhala | `si` | 18.3 | 9.3 | 13.3 | another transcription | w → ʋ, ə → ɐ, ɹ → r, n → nː, m → ŋ | ʋ |
 | Kannada | `kn` | 18.4 | 5.8 | 9.6 | another transcription | ɹ → ɾ, v → ʋ, n → nː, n → ∅, t → tː | ɾ ʋ |
-| Amharic | `am` | 18.8 | 0.0 | 5.4 | another transcription | ɨ → ∅, ʔ → ∅, l → lː, β → b, t → tʼ | æ ɚ ʷ ʼ |
 | Serbian | `sr` | 19.0 | 0.6 | 1.1 | another transcription | ɐ → a, ɪ → i, ʊ → u, e → ɛ, ɑ → a |  |
+| Amharic | `am` | 19.0 | 0.0 | 5.4 | another transcription | ɨ → ∅, ʔ → ∅, l → lː, β → b, t → tʼ | æ ɚ ʷ ʼ |
 | Slovenian | `sl` | 21.4 | 0.0 | 0.0 | another transcription | aː → a, iː → i, eː → ɛ, oː → ɔ, w → u̯ | ◌̯ |
 | Estonian | `et` | 22.7 | 1.2 | 1.6 | another transcription | a → ɑ, ɛ → e, ɵ → ɤ, ɪ → i, ʊ → u | ɤ ʲ |
 | Bosnian | `bs` | 23.0 | 0.8 | 1.8 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
-| Croatian | `hr` | 23.2 | 0.3 | 0.9 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
+| Croatian | `hr` | 23.1 | 0.3 | 0.9 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
 | Vietnamese (centre) | `vi-vn-x-central` | 24.5 | 0.4 | 0.4 | another transcription | ∅ → 1, h → ∅, 5 → 4, ∅ → ə, c → k | ʈ |
 | Gujarati | `gu` | 24.8 | 10.1 | 11.3 | another transcription | aː → a, ə → ʌ, ʌ → ∅, ɪ → i, ʌ → ə | ɭ ɽ |
 | Urdu | `ur` | 26.3 | 0.6 | 1.2 | another transcription | r → ɾ, i → iː, a → ʌ, ɛ → ɛː, a → ə | ɽ |

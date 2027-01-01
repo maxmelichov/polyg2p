@@ -21,12 +21,12 @@ def is_test(word):
 # test words whose reading was seen or is listed by hand; they count in no locked score (docs/test-hygiene.md)
 SEEN = {
     "pt": {"doze", "exceto", "melhor", "desde"},
-    "pt-pt": {"doze", "exceto", "melhor", "desde"},
+    "pt-pt": {"doze", "exceto", "melhor", "desde", "david"},
     "ca": {"agost", "tothom"},
     "it": {"decima", "collega", "proroga"},
     "ru": {"лени"},
     "uk": {"викликала", "використані", "виходити", "дихання", "користувач", "ніякого", "обладнання", "прийшло", "сайти", "сходити", "якраз"},
-    "pl": {"zignorować"},
+    "pl": {"zignorować", "clić", "clę"},
 }
 
 

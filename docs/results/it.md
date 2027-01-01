@@ -139,7 +139,7 @@ that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*
 ## 2027-01-01: words, short forms and loans
 
 - Open and closed *e*, *o* by the ending and what stands before it, open vowels of first parts, voiced and voiceless *zz*, hard *gli*, stress in *-eneo*, *-seguono*.
-- Word lists checked against the Festival IFD lexicon, STRESYL and the DiPI (check only); 57 entries rest on development words alone (marked block).
+- Word lists checked against the Festival IFD lexicon, STRESYL and the DiPI (check only); 128 entries rest on development words alone (marked block).
 - English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
 
 WikiPron, development words (65,757; errors were read on these words, no locked test word was scored):
@@ -159,3 +159,15 @@ The ending tables were counted again, first without the test words. That cost fr
 Against the last release, 30,000 most frequent words without the test words, 1,781 readings changed: 1,048 better, 22 worse, 41 and 39 where both or neither agree with a reference
 (IFD lexicon and WikiPron), 631 in no reference. Of the 22, 12 are English words or names now read in English or Italian fashion; the others follow Petrocchi (*voto* `vˈoto`, *colonna*
 `kolˈonna`) or have two readings (*partecipate*, *nepal*, *adito*).
+
+## 2027-01-01: open and closed vowels by class
+
+- Closed: the participles of *-durre* and nouns in *-dotto* (*prodotte*, *ridotta*), *tenne* with its prefixes and *antenne*, the *e* of the plural imperative before a pronoun.
+- Open: ordinals in all forms (*ventesima*, *centesimi*).
+- An imperative keeps its stress before two pronouns or *-tela*: *mettetela* `metːˈetela` as *mettetelo*, *lasciatela*, *apritela*, *mettitela* `mˈetːitela`.
+- *fosse*, *fossi*, *volto* have two readings; the more frequent one (the verb, the face) is taken. 56 single words are listed on development words alone, in the marked block;
+  *pianeti*, *dintorni*, *quell* follow *pianeta*, *dintorno*, *quello*. The IFD lexicon agrees, as a check only. Two language models were asked about doubtful words too; neither they nor the IFD lexicon
+  are a source, and words that only they backed (*Trento*, *icone*) are left as the rules read them.
+- *volano* is stressed on the first vowel (they fly): 59 of 76 uses in Tatoeba.
+
+The stressed e/o of 24,687 development words: 95.9% -> 96.2% right (words that were looked at, and the ending tables are counted from them).

@@ -63,6 +63,13 @@ const SOUNDS: &[Sounds] = &[
         changes: &[("θ", "t"), ("ð", "d"), ("ti", "ʧi"), ("di", "ʤi")],
         devoice: false,
     },
+    // dev-only: the sounds of Portugal rest on development words of WikiPron alone, no second source: airbag ɛɾbɛɡ, startup ..tɐp, blazer blejzɛɾ, hipster ipstɛɾ, root ʁut
+    Sounds {
+        code: "pt-pt",
+        vowels: ["eɪ", "ow", "aɪ", "aʊ", "ɔɪ", "i", "i", "u", "i", "u", "ɛ", "æ", "ɐ", "ɔ", "ɔ", "ə", "ɛ", "a"],
+        changes: &[("æm", "ɐm"), ("æŋ", "ɐŋ"), ("ænd", "ɐnd"), ("ænt", "ɐnt"), ("æns", "ɐns"), ("ænz", "ɐnz"), ("ænʧ", "ɐnʧ"), ("æ", "ɛ"), ("ərˈ", "ɐrˈ"), ("ər", "ɛr"), ("ənt", "ɛnt"), ("ə", "ɐ"), ("h", ""), ("θ", "t"), ("ð", "d")],
+        devoice: false,
+    },
     Sounds {
         code: "ca",
         vowels: ["ej", "ɔw", "aj", "aw", "ɔj", "i", "i", "u", "i", "u", "ɛ", "a", "a", "ɔ", "ɔ", "ə", "ɛ", "a"],
@@ -162,9 +169,8 @@ fn entry(w: &str) -> Option<(&'static str, &'static str)> {
 
 /// The code of `lang` in the table, if it has one.
 pub fn reads(lang: crate::Lang) -> Option<&'static str> {
-    // the sounds of "pt" are those of Brazil; Portugal reads English words by its own rules
     if lang == crate::Lang::PtPt || lang == crate::Lang::Pt && crate::pt::is_european() {
-        return None;
+        return Some("pt-pt");
     }
     let code = match lang.base().code() {
         "bs" | "sr" => "hr",
@@ -176,7 +182,12 @@ pub fn reads(lang: crate::Lang) -> Option<&'static str> {
 /// The reading of the English word `w` (small letters) in the language `code`.
 pub fn word(code: &str, w: &str) -> Option<String> {
     let (sounds, langs) = entry(w)?;
-    langs.split(' ').any(|l| l == code).then(|| read(code, sounds)).flatten()
+    // Portugal has the words of Brazil and more; one that it has with a reading of its own (email, software) keeps it
+    if code == "pt-pt" && crate::pt_pt::is_fixed(w) || !langs.split(' ').any(|l| l == code || code == "pt-pt" && l == "pt") {
+        return None;
+    }
+    let p = read(code, sounds)?;
+    Some(if code == "pt-pt" { portuguese(w, &p) } else { p })
 }
 
 fn is_vowel(c: char) -> bool {
@@ -285,6 +296,53 @@ fn brazilian(p: &str) -> String {
     out.replace("ŋi", "ŋɡi")
 }
 
+/// Dev-only, like the sounds of "pt-pt" above: read off the development words of WikiPron, no second source. Portugal: a mute e of the spelling is ɨ (slide slajdɨ, skate, style) and there is no vowel after other last
+/// consonants (rock ʁɔk, chat), the plural and a written last s are ʃ (chips ʃipʃ, States stejtɨʃ), r is ʁ at the beginning, and a
+/// vowel before m n ŋ and a consonant is nasal (ranking ʁɐ̃kĩɡ, which also has its last ɡ, stand, sprint).
+fn portuguese(w: &str, p: &str) -> String {
+    let mut c: Vec<char> = p.chars().collect();
+    let end = c.last().copied().unwrap_or('#');
+    if matches!(end, 's' | 'z') && w.ends_with('s') {
+        c.pop();
+        if w.ends_with("es") && c.last().is_some_and(|x| !is_vowel(*x) && !matches!(x, 'r' | 'l' | 'w')) {
+            c.push('ɨ');
+        }
+        c.push('ʃ');
+    } else if w.ends_with('e') && !is_vowel(end) && !matches!(end, 'r' | 'w' | 'j') && !c.ends_with(&['ɐ', 'l']) {
+        c.push('ɨ');
+    }
+    let mut out = String::new();
+    let mut k = 0;
+    while k < c.len() {
+        let nasal = matches!(c.get(k + 1), Some('m' | 'n' | 'ŋ')) && c.get(k + 2).is_some_and(|x| "pbtdkɡʧʤfvszʃ".contains(*x));
+        let long = match c[k] {
+            'i' => "iŋ",
+            'u' => "ũŋ",
+            'ɐ' => "ɐ̃ŋ",
+            'ɛ' => "eɪŋ",
+            'ɔ' => "oŋ",
+            _ => "",
+        };
+        let last = c.get(k + 1) == Some(&'ŋ') && k + 2 == c.len();
+        if (nasal || last) && !long.is_empty() {
+            out.push_str(long);
+            if last {
+                out.push('ɡ');
+            }
+            k += 2;
+            continue;
+        }
+        match c[k] {
+            'r' if c[..k].iter().all(|x| matches!(x, 'ˈ' | 'ˌ')) => out.push('ʁ'),
+            'r' => out.push('ɾ'),
+            'ŋ' if c.get(k + 1).is_none_or(|x| is_vowel(*x)) => out.push_str("ŋɡ"),
+            x => out.push(x),
+        }
+        k += 1;
+    }
+    out
+}
+
 /// Denmark: p t k between vowels and at the end are b d ɡ.
 fn danish(p: &str) -> String {
     let c: Vec<char> = p.chars().collect();
@@ -332,6 +390,9 @@ mod tests {
             ("es", "people", "pˈipel"),
             ("fr", "brother", "bʁœzˈœʁ"),
             ("pt", "coach", "kˈowʧi"),
+            ("pt-pt", "coach", "kˈowʧ"),
+            ("pt-pt", "friends", "fɾˈeɪŋdʃ"),
+            ("pt-pt", "place", "plˈeɪsɨ"),
         ] {
             assert_eq!(word(l, w).as_deref(), Some(p), "{l} {w}");
         }

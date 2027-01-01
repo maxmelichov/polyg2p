@@ -246,7 +246,7 @@ const OPEN_DEV: &[&str] = &["corto", "incomodam", "quedas", "quieta", "inquieta"
 const SAID_CLOSED: &[&str] = &["doze", "desde"];
 const SAID_OPEN: &[&str] = &["exceto", "melhor"];
 /// More of [`CLOSED`].
-const CLOSED_DEV: &[&str] = &["medos", "beco", "becos", "colete", "coletes", "quarteto", "quartetos", "veia", "veias", "coro", "coros", "soro", "soros", "coxa", "coxas", "moças", "moço", "cebolas", "garoto", "garotos", "golo", "golos", "rolo", "rolos", "fofo", "fofos", "bochechas", "mexem", "mexe", "dizeres", "pedro", "enxerga", "sobrenomes", "acertos", "aterros", "control", "comboios", "bochechas", "chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
+const CLOSED_DEV: &[&str] = &["namoro", "namoros", "medos", "beco", "becos", "colete", "coletes", "quarteto", "quartetos", "veia", "veias", "coro", "coros", "soro", "soros", "coxa", "coxas", "moças", "moço", "cebolas", "garoto", "garotos", "golo", "golos", "rolo", "rolos", "fofo", "fofos", "bochechas", "mexem", "mexe", "dizeres", "pedro", "enxerga", "sobrenomes", "acertos", "aterros", "control", "comboios", "bochechas", "chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
 /// More of [`QU_W`].
 const QU_W_DEV: &[&str] = &["equitativ", "iniquidad", "aquedut"];
 /// More of [`GU_W`].

@@ -108,3 +108,8 @@ WikiPron, development words (4,151; errors were read on these words, no locked t
 |---|---|---|
 | before | 98.1% | 96.8% |
 | now | 98.5% | 96.8% |
+
+2027-01-01: `v` before `j` after a vowel is the glide again (*zdravje* `zdrˈau̯jɛ`), as before every other consonant ("before or after a vowel, the pronunciation is bilabial", Wikipedia, *Slovene phonology*).
+WikiPron writes the underlying `ʋ` before all consonants, so it says nothing here; `tools/collapse_sl.py` counts both as one phone, before `j` too.
+This changes the measure, not only the program. 3,958 development words: under the fold used before, 3,898 right (98.48%, by frequency 96.81%) without the change and 3,886 (98.18%, 96.78%) with it;
+under the fold used now, 3,898 (98.48%, 96.81%) both ways.

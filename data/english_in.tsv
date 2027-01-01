@@ -1,5 +1,5 @@
 # English words in other languages (src/english_in.rs, made by tools/english_in/): word, its English sounds, the languages that read it so.
-aberdeen	ˈæbərdˌin	nl
+aberdeen	ˈæbərdˌin	nl pt-pt
 able	ˈEbəl	nl pt
 aboriginal	ˌæbərˈɪʤɪnəl	nl
 about	əbˈAt	nl sv da fr es it pt ca tr lt lv pl cs sk hr sl hu ro af et
@@ -7,40 +7,40 @@ above	əbˈʌv	nl sv pt
 absolute	ˈæbsəlˌut	sv pt
 abuse	əbjˈus	sv
 academic	ˌækədˈɛmɪk	sv pt
-academy	əkˈædəmy	sv tr fi hr sl hu af et
+academy	əkˈædəmy	sv tr fi hr sl hu af et pt-pt
 access	ˈæksˌɛs	es it pt ca tr lt fi pl cs sk hr sl hu ro af et
 account	əkˈAnt	sv fr es pt fi hu ro af et
-accurate	ˈækjərət	nl
+accurate	ˈækjərət	nl pt-pt
 achievement	əʧˈivmənt	nl pt
-acid	ˈæsɪd	lv fi sk
+acid	ˈæsɪd	lv fi sk pt-pt
 act	ˈækt	nl sv da pt lt lv fi pl cs sk hr sl hu af et
 action	ˈækʃən	nl sv da es ca tr lt lv fi pl cs sk hr sl hu ro af et
 active	ˈæktɪv	nl da tr lv fi cs sk sl hu af et
-activity	əktˈɪvɪty	nl cs hu
-acts	ˈækts	da
-actually	ˈækʧˌuəly	sv
+activity	əktˈɪvɪty	nl cs hu pt-pt
+acts	ˈækts	da pt-pt
+actually	ˈækʧˌuəly	sv pt-pt
 adam	ˈædəm	lv
 add	ˈæd	nl sv it pt tr ro af et
-addition	ədˈɪʃən	sv
+addition	ədˈɪʃən	sv pt-pt
 address	ˈædrˌɛs	pt ro
 adelaide	ˈædəlˌEd	nl sv
 admin	ˈædmɪn	nl
 administration	ədmˌɪnɪstrˈEʃən	nl it pt pl hr ro af et
-ads	ˈædz	nl sv fr
+ads	ˈædz	nl sv fr pt-pt
 adult	ədˈʌlt	nl sv da fr pt tr lt sk hu af et
 advance	ədvˈæns	nl sv pt sk
 advanced	ədvˈænst	nl sv da fr es it pt ca tr lt lv fi pl cs hr sl hu af et
 adventure	ədvˈɛnʧər	sv es lt pl
 adventures	ədvˈɛnʧərz	sv
-advertising	ˈædvərtIzɪŋ	nl it ro
+advertising	ˈædvərtIzɪŋ	nl it ro pt-pt
 advisor	ədvˈIzər	nl
 affair	əfˈɛr	pt hu
 affairs	əfˈɛrz	sv it pt ro
-affiliate	əfˈɪlyˌEt	nl
+affiliate	əfˈɪlyˌEt	nl pt-pt
 afraid	əfrˈEd	pt
 african	ˈæfrɪkən	nl sv da fr it ca pl af et
 after	ˈæftər	fr ca tr ro
-afternoon	ˌæftərnˈun	nl
+afternoon	ˌæftərnˈun	nl pt-pt
 again	əɡˈɛn	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 against	əɡˈɛnst	nl sv da fr es it pt fi pl af et
 age	ˈEʤ	nl sv es it ca tr lt lv fi pl cs sk hr sl hu ro af et
@@ -50,8 +50,8 @@ agent	ˈEʤənt	it pt hu
 agents	ˈEʤənts	nl pt
 ages	ˈEʤɪz	pt
 ago	əɡˈO	nl sv da fr es it pt ca ro af
-agree	əɡrˈi	sv
-agreement	əɡrˈimənt	nl it
+agree	əɡrˈi	sv pt-pt
+agreement	əɡrˈimənt	nl it pt-pt
 ahead	əhˈɛd	nl pt
 aid	ˈEd	sv da fr es it pt ca ro af et
 aim	ˈEm	fr pt ca cs
@@ -59,17 +59,17 @@ air	ˈɛr	sv pt ca tr fi hr sl af et
 airline	ˈɛrlˌIn	nl
 airport	ˈɛrpˌɔrt	sv da fr it pt tr lv fi pl cs sk hr ro af et
 alan	ˈælən	lt
-alert	əlˈɜrt	fr
+alert	əlˈɜrt	fr pt-pt
 alive	əlˈIv	nl sv da fr es it ca fi pl cs af et
 all	ˈɔl	nl fr es pt tr lt lv pl cs sk hr sl hu ro af
-alley	ˈæly	nl
-alliance	əlˈIəns	sv lt lv cs sk hu af et
-ally	ˈælI	nl sv
+alley	ˈæly	nl pt-pt
+alliance	əlˈIəns	sv lt lv cs sk hu af et pt-pt
+ally	ˈælI	nl sv pt-pt
 almost	ˈɔlmˌOst	nl sv pt
 alone	əlˈOn	nl sv da fr es it pt ca tr lt lv fi pl sk hu af et
 along	əlˈɔŋ	sv fr pt
-already	ɔlrˈɛdy	sv
-alright	ɔlrˈIt	nl sv
+already	ɔlrˈɛdy	sv pt-pt
+alright	ɔlrˈIt	nl sv pt-pt
 also	ˈɔlsO	sv da es pt ca fi pl hr sl hu ro af et
 alternative	ɔltˈɜrnətɪv	nl sv pt ca
 always	ˈɔlwˌEz	sv fr es it pt ca tr lt lv fi pl cs sk hu ro af et
@@ -82,276 +82,276 @@ among	əmˈʌŋ	sv pt
 an	ˈæn	nl it pt lt lv pl cs sk hr sl hu
 analysis	ənˈælɪsɪs	nl sv fr it pt ca af et
 and	ˈænd	nl fr it pt ca tr lt lv fi pl sk hr sl hu ro af
-angels	ˈEnʤəlz	es
+angels	ˈEnʤəlz	es pt-pt
 anger	ˈæŋɡər	da
 angry	ˈæŋɡry	nl sv da fr it pt ca tr pl cs hu ro af et
 animals	ˈænɪməlz	nl sv fr pt pl hu af et
 animation	ˌænɪmˈEʃən	nl
-anne	ˈæn	lv
+anne	ˈæn	lv pt-pt
 anniversary	ˌænɪvˈɜrsəry	nl da pt hu
-anonymous	ənˈɒnɪməs	nl sv ca
+anonymous	ənˈɒnɪməs	nl sv ca pt-pt
 another	ənˈʌðər	nl sv fr es it pt fi pl sk hu af et
 answer	ˈænsər	it pt
 any	ˈɛny	nl sv da fr es it pt tr lt fi pl cs sk hr hu ro af et
 anymore	ˌɛnymˈɔr	pt
-anyone	ˈɛnywˌʌn	sv
+anyone	ˈɛnywˌʌn	sv pt-pt
 anything	ˈɛnyθˌɪŋ	sv fr es pt sk ro af et
 anyway	ˈɛnywˌE	sv da it pt fi af et
 apart	əpˈɑrt	pt
-app	ˈæp	lv pl cs ro
+app	ˈæp	lv pl cs ro pt-pt
 application	ˌæplɪkˈEʃən	nl it pt sk hu af et
 applied	əplˈId	pt
 approach	əprˈOʧ	sv pt
-arabic	ˈærəbɪk	ca
-arch	ˈɑrʧ	nl sv
-architects	ˈɑrkɪtˌɛkts	nl
+arabic	ˈærəbɪk	ca pt-pt
+arch	ˈɑrʧ	nl sv pt-pt
+architects	ˈɑrkɪtˌɛkts	nl pt-pt
 architecture	ˈɑrkɪtˌɛkʧər	nl hr
 archive	ˈɑrkˌIv	sv ca
 archives	ˈɑrkˌIvz	sv
 are	ˈɑr	sv da ca tr lt lv fi pl cs sk hr sl hu et
 area	ˈɛryə	nl sv da fr lt lv fi pl cs sk hr sl hu ro
 areas	ˈɛryəz	nl
-arkansas	ˈɑrkənsˌɒ	nl sv
+arkansas	ˈɑrkənsˌɒ	nl sv pt-pt
 arm	ˈɑrm	pt cs sk
 arms	ˈɑrmz	fr it pt
-army	ˈɑrmy	sv tr ro
+army	ˈɑrmy	sv tr ro pt-pt
 around	ərˈAnd	nl sv fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-arrows	ˈærOz	nl
+arrows	ˈærOz	nl pt-pt
 article	ˈɑrtɪkəl	nl sv es it pt lt lv fi pl cs hr sl hu ro af et
 articles	ˈɑrtɪkəlz	pt
 artist	ˈɑrtɪst	da pt
-arts	ˈɑrts	sv hu
+arts	ˈɑrts	sv hu pt-pt
 as	ˈæz	it lt lv cs sk ro
 ask	ˈæsk	nl sv it pt tr lt lv fi pl cs sk hu af et
 ass	ˈæs	nl pt lt fi pl cs sk hr hu ro af et
 assembly	əsˈɛmbly	pt fi
 assessment	əsˈɛsmənt	pt
-asshole	ˈæshOl	sv
-assist	əsˈɪst	da
-assistant	əsˈɪstənt	it
+asshole	ˈæshOl	sv pt-pt
+assist	əsˈɪst	da pt-pt
+assistant	əsˈɪstənt	it pt-pt
 associate	əsˈOsyət	nl
 associated	əsˈOsyˌEtɪd	nl fr es it pt ro af et
 association	əsˌOsyˈEʃən	da es tr lt lv fi cs sk hr sl hu af et
 at	ˈæt	sv fr it pt lt lv fi pl cs sk hr sl hu ro
-atlantic	ətlˈæntɪk	nl ca lv
+atlantic	ətlˈæntɪk	nl ca lv pt-pt
 attack	ətˈæk	nl it pt lt fi pl cs sk hu af et
-attitude	ˈætɪtˌud	nl
-audit	ˈɔdɪt	nl
-aug	ˈɔɡəst	ca
+attitude	ˈætɪtˌud	nl pt-pt
+audit	ˈɔdɪt	nl pt-pt
+aug	ˈɔɡəst	ca pt-pt
 australian	ɔstrˈEljən	nl sv es it ca pl cs sk af et
 austria	ˈɔstryə	nl
 author	ˈɔθər	da fr it pt cs hr ro af et
 authority	əθˈɒrɪty	nl sv fr it pt pl af et
-automatic	ˌɔtəmˈætɪk	nl
+automatic	ˌɔtəmˈætɪk	nl pt-pt
 autumn	ˈɔtəm	nl
 available	əvˈEləbəl	da pt ca lv
 avenue	ˈævənˌu	tr
 average	ˈævərɪʤ	nl sv da pt ca af et
 aviation	ˌEvyˈEʃən	nl
-aw	ˈɔ	ca
-award	əwˈɔrd	sv da es lt lv fi cs hr sl hu af et
-awards	əwˈɔrdz	sv tr lv cs sl af et
+aw	ˈɔ	ca pt-pt
+award	əwˈɔrd	sv da es lt lv fi cs hr sl hu af et pt-pt
+awards	əwˈɔrdz	sv tr lv cs sl af et pt-pt
 away	əwˈE	sv da es it pt tr lt lv fi pl cs sk hr sl hu ro af et
 awesome	ˈɒsəm	nl sv da pt ca af et
-awkward	ˈɔkwərd	sv
-baby	bˈEby	ca tr lv
-back	bˈæk	it tr pl sk hr sl hu ro af et
+awkward	ˈɔkwərd	sv pt-pt
+baby	bˈEby	ca tr lv pt-pt
+back	bˈæk	it tr pl sk hr sl hu ro af et pt-pt
 background	bˈækɡrˌAnd	nl da fr pt
-bad	bˈæd	fr it tr lt lv fi cs sk hr sl hu ro et
+bad	bˈæd	fr it tr lt lv fi cs sk hr sl hu ro et pt-pt
 bag	bˈæɡ	nl sv it pt tr lt sk hr hu af et
 bags	bˈæɡz	nl pt
-bake	bˈEk	nl
+bake	bˈEk	nl pt-pt
 balance	bˈæləns	nl pt ca cs hu ro af et
-ball	bˈɔl	tr lt pl sk hr sl af
-balls	bˈɔlz	fr
+ball	bˈɔl	tr lt pl sk hr sl af pt-pt
+balls	bˈɔlz	fr pt-pt
 ban	bˈæn	sv lt lv cs sk et
 bank	bˈæŋk	es pt hr
-banks	bˈæŋks	es
-banner	bˈænər	ca
+banks	bˈæŋks	es pt-pt
+banner	bˈænər	ca pt-pt
 bare	bˈɛr	sv
 barrier	bˈæryər	nl
 base	bˈEs	sv tr lt lv fi hu et
-baseball	bˈEsbˌɔl	nl sv es ca
+baseball	bˈEsbˌɔl	nl sv es ca pt-pt
 based	bˈEst	nl sv da fr es it pt ca lt fi pl sk hr sl hu ro af et
 bases	bˈEsɪz	nl
-basic	bˈEsɪk	nl sv fr es ca tr lt lv fi pl cs sl hu ro af et
+basic	bˈEsɪk	nl sv fr es ca tr lt lv fi pl cs sl hu ro af et pt-pt
 basin	bˈEsɪn	nl
-basket	bˈæskɪt	nl
-basketball	bˈæskɪtbˌɔl	nl es it ca
-bastard	bˈæstərd	nl
-bat	bˈæt	nl
-bath	bˈæθ	da ca ro
+basket	bˈæskɪt	nl pt-pt
+basketball	bˈæskɪtbˌɔl	nl es it ca pt-pt
+bastard	bˈæstərd	nl pt-pt
+bat	bˈæt	nl pt-pt
+bath	bˈæθ	da ca ro pt-pt
 battle	bˈætəl	nl sv it pt tr lt fi pl cs sk hu ro af et
-battles	bˈætəlz	nl
-bay	bˈE	ca
-beach	bˈiʧ	lt
+battles	bˈætəlz	nl pt-pt
+bay	bˈE	ca pt-pt
+beach	bˈiʧ	lt pt-pt
 beam	bˈim	nl
-beans	bˈinz	nl
+beans	bˈinz	nl pt-pt
 bear	bˈɛr	nl sv it ca tr af et
-bears	bˈɛrz	nl sv
+bears	bˈɛrz	nl sv pt-pt
 beat	bˈit	fr it pt tr lt fi af et
-beats	bˈits	sv
+beats	bˈits	sv pt-pt
 beautiful	bjˈutɪfəl	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr hu ro af et
-beauty	bjˈuty	sv fr es ca tr lt lv fi pl cs sk sl hu af et
+beauty	bjˈuty	sv fr es ca tr lt lv fi pl cs sk sl hu af et pt-pt
 because	bɪkˈɔz	nl sv da es it pt tr lv fi pl sk ro af et
-bed	bˈɛd	fr
+bed	bˈɛd	fr pt-pt
 beef	bˈif	sv pt
 been	bˈɪn	sv es it pt ca tr lt lv pl cs sk hr sl hu ro et
-beer	bˈɪr	da fr es it ca tr lt pl cs sk hu ro et
+beer	bˈɪr	da fr es it ca tr lt pl cs sk hu ro et pt-pt
 before	bɪfˈɔr	nl sv es it pt ca tr lt lv fi pl cs sk sl hu ro af et
-beg	bˈɛɡ	sv
+beg	bˈɛɡ	sv pt-pt
 begin	bɪɡˈɪn	pt
 beginning	bɪɡˈɪnɪŋ	pt
 begins	bɪɡˈɪnz	pt
 behind	bɪhˈInd	nl sv fr it pt ca fi pl af et
-being	bˈiɪŋ	sv fr es it ca lt lv hu ro af et
+being	bˈiɪŋ	sv fr es it ca lt lv hu ro af et pt-pt
 believe	bɪlˈiv	nl sv fr es it pt ca lt lv fi pl sk ro af et
-below	bɪlˈO	nl
-benefit	bˈɛnəfɪt	it
-benefits	bˈɛnəfɪts	nl
-best	bˈɛst	hu
-bet	bˈɛt	da fr
+below	bɪlˈO	nl pt-pt
+benefit	bˈɛnəfɪt	it pt-pt
+benefits	bˈɛnəfɪts	nl pt-pt
+best	bˈɛst	hu pt-pt
+bet	bˈɛt	da fr pt-pt
 better	bˈɛtər	fr pt ca tr lt pl sk sl ro af et
 between	bɪtwˈin	nl sv es it pt fi pl hu ro af et
-beware	bɪwˈɛr	nl
+beware	bɪwˈɛr	nl pt-pt
 beyond	bɪjˈɒnd	sv da fr es it pt ca lv fi pl sl af et
 bias	bˈIəs	nl
 bible	bˈIbəl	nl it
-big	bˈɪɡ	ca tr pl
-bike	bˈIk	ca
-bikes	bˈIks	nl
-bill	bˈɪl	lt
+big	bˈɪɡ	ca tr pl pt-pt
+bike	bˈIk	ca pt-pt
+bikes	bˈIks	nl pt-pt
+bill	bˈɪl	lt pt-pt
 bills	bˈɪlz	fr pt
 birds	bˈɜrdz	sv da fr it pt tr lt ro af et
-birmingham	bˈɜrmɪŋhˌæm	ca
+birmingham	bˈɜrmɪŋhˌæm	ca pt-pt
 birth	bˈɜrθ	pt
 birthday	bˈɜrθdˌE	nl sv da fr it pt pl sk hu af et
-bishop	bˈɪʃəp	nl da fi
-bit	bˈɪt	da
-bitch	bˈɪʧ	da es it ca tr fi pl sk af et
+bishop	bˈɪʃəp	nl da fi pt-pt
+bit	bˈɪt	da pt-pt
+bitch	bˈɪʧ	da es it ca tr fi pl sk af et pt-pt
 bite	bˈIt	nl
 bites	bˈIts	nl
-black	blˈæk	tr
+black	blˈæk	tr pt-pt
 blind	blˈInd	pt cs sk
-block	blˈɒk	it tr pl cs sk sl hu ro af et
-blocks	blˈɒks	fr
-blog	blˈɔɡ	tr
+block	blˈɒk	it tr pl cs sk sl hu ro af et pt-pt
+blocks	blˈɒks	fr pt-pt
+blog	blˈɔɡ	tr pt-pt
 blogger	blˈɔɡər	it pt ca tr lt af et
 blood	blˈʌd	fr es it pt ca tr lt lv pl cs sk hr ro af et
-bloody	blˈʌdy	sv ca
-blow	blˈO	nl sv
+bloody	blˈʌdy	sv ca pt-pt
+blow	blˈO	nl sv pt-pt
 board	bˈɔrd	fr it pt ca tr ro af et
-boarding	bˈɔrdɪŋ	nl
+boarding	bˈɔrdɪŋ	nl pt-pt
 boat	bˈOt	sv pt ca ro
-bob	bˈɒb	lv
-body	bˈɒdy	ca tr lt
-bomb	bˈɒm	nl fr es
+bob	bˈɒb	lv pt-pt
+body	bˈɒdy	ca tr lt pt-pt
+bomb	bˈɒm	nl fr es pt-pt
 bomber	bˈɒmər	nl
-bonds	bˈɒndz	lv
+bonds	bˈɒndz	lv pt-pt
 bone	bˈOn	sv es ca
 bones	bˈOnz	sv pl cs
 bonus	bˈOnəs	pt lv
-book	bˈʊk	es tr lt lv pl cs sk hr sl hu ro af et
+book	bˈʊk	es tr lt lv pl cs sk hr sl hu ro af et pt-pt
 books	bˈʊks	fr it pt lt lv pl cs sk hr ro af et
-boost	bˈust	it
+boost	bˈust	it pt-pt
 boots	bˈuts	it pt
 border	bˈɔrdər	da pt
 bore	bˈɔr	sv
 born	bˈɔrn	pt ro
 both	bˈOθ	sv fr es pt hu af et
-bottle	bˈɒtəl	nl
+bottle	bˈɒtəl	nl pt-pt
 bottom	bˈɒtəm	da pt sl
 bounce	bˈAns	nl
-bow	bˈA	nl sv da es it af et
-bowl	bˈOl	sv it lv cs sk hr sl hu af et
+bow	bˈA	nl sv da es it af et pt-pt
+bowl	bˈOl	sv it lv cs sk hr sl hu af et pt-pt
 box	bˈɒks	ca
 boxes	bˈɒksɪz	ca
-boy	bˈY	lt hr sl
-boyfriend	bˈYfrˌɛnd	sv
-boys	bˈYz	it tr lt lv pl sk hr sl ro af et
+boy	bˈY	lt hr sl pt-pt
+boyfriend	bˈYfrˌɛnd	sv pt-pt
+boys	bˈYz	it tr lt lv pl sk hr sl ro af et pt-pt
 bra	brˈɒ	nl
 brain	brˈEn	sv da fr pt pl sl hu ro af et
-brake	brˈEk	nl
+brake	brˈEk	nl pt-pt
 branch	brˈænʧ	nl sv it pt ca ro af et
 brand	brˈænd	pt ca
-brands	brˈændz	lv
+brands	brˈændz	lv pt-pt
 brave	brˈEv	sv pt
 brazil	brəzˈɪl	da it
-bread	brˈɛd	nl
-break	brˈEk	nl ca tr
+bread	brˈɛd	nl pt-pt
+break	brˈEk	nl ca tr pt-pt
 breakfast	brˈɛkfəst	nl sv da fr pt ro af et
-breaking	brˈEkɪŋ	nl sv es tr fi hu af et
+breaking	brˈEkɪŋ	nl sv es tr fi hu af et pt-pt
 breath	brˈɛθ	nl pt
-breeze	brˈiz	nl
-brick	brˈɪk	hu
+breeze	brˈiz	nl pt-pt
+brick	brˈɪk	hu pt-pt
 bridge	brˈɪʤ	tr lt lv hr sl af et
 bridges	brˈɪʤɪz	sv
-brief	brˈif	fr
+brief	brˈif	fr pt-pt
 bright	brˈIt	nl sv fr es it pt sk hu ro af et
-brilliant	brˈɪljənt	da
-bring	brˈɪŋ	da
+brilliant	brˈɪljənt	da pt-pt
+bring	brˈɪŋ	da pt-pt
 brisbane	brˈɪzbˌEn	nl
 britain	brˈɪtən	nl pt
-british	brˈɪtɪʃ	da tr lv fi
+british	brˈɪtɪʃ	da tr lv fi pt-pt
 bro	brˈO	fi
 broad	brˈɔd	pt ca
-broadcast	brˈɔdkˌæst	nl sv
+broadcast	brˈɔdkˌæst	nl sv pt-pt
 broke	brˈOk	pt
 broken	brˈOkən	sv da fr pt ca pl ro af et
 bronze	brˈɒnz	nl
-brother	brˈʌðər	nl sv fr it ca pl cs sk sl hu ro af et
-brothers	brˈʌðərz	nl ca tr lv fi hr sl af et
-brown	brˈAn	lt lv
+brother	brˈʌðər	nl sv fr it ca pl cs sk sl hu ro af et pt-pt
+brothers	brˈʌðərz	nl ca tr lv fi hr sl af et pt-pt
+brown	brˈAn	lt lv pt-pt
 browser	brˈAzər	sv fr pt ca tr lt lv fi af et
 brunch	brˈʌnʧ	it pt ca tr lt lv fi af et
-bubble	bˈʌbəl	nl
-bubbles	bˈʌbəlz	nl
-bucket	bˈʌkɪt	nl sv
-buddy	bˈʌdy	sv ca
+bubble	bˈʌbəl	nl pt-pt
+bubbles	bˈʌbəlz	nl pt-pt
+bucket	bˈʌkɪt	nl sv pt-pt
+buddy	bˈʌdy	sv ca pt-pt
 budget	bˈʌʤɪt	pt
-bug	bˈʌɡ	sv
+bug	bˈʌɡ	sv pt-pt
 build	bˈɪld	nl da fr es pt af et
 building	bˈɪldɪŋ	nl es it pt ca lt lv fi cs hr hu ro af et
 buildings	bˈɪldɪŋz	fr pt
 built	bˈɪlt	nl pt
-bullet	bˈʊlɪt	nl sv ca
-bullshit	bˈʊlʃˌɪt	fr lv
+bullet	bˈʊlɪt	nl sv ca pt-pt
+bullshit	bˈʊlʃˌɪt	fr lv pt-pt
 bum	bˈʌm	nl
 bunch	bˈʌnʧ	nl pt
 bureau	bjˈʊrO	sv pl
 burn	bˈɜrn	da pt ro
 burnout	bˈɜrnˌAt	es it pt ca tr lt lv fi af et
 business	bˈɪznəs	nl pt ca tr lt lv af et
-busy	bˈɪzy	pl
+busy	bˈɪzy	pl pt-pt
 but	bˈʌt	nl sv da es it pt ca tr lt lv fi cs sk sl hu ro af et
-butter	bˈʌtər	fr
-button	bˈʌtən	nl sv da fr es it ca tr lt pl cs sl ro af et
-buttons	bˈʌtənz	nl
+butter	bˈʌtər	fr pt-pt
+button	bˈʌtən	nl sv da fr es it ca tr lt pl cs sl ro af et pt-pt
+buttons	bˈʌtənz	nl pt-pt
 buy	bˈI	nl sv da fr es it pt ca tr fi pl cs hu ro af et
 by	bˈI	nl fr it pt ca tr lt lv fi hu ro et
-bye	bˈI	lv
-cab	kˈæb	nl
-cabinet	kˈæbɪnɪt	it
+bye	bˈI	lv pt-pt
+cab	kˈæb	nl pt-pt
+cabinet	kˈæbɪnɪt	it pt-pt
 cable	kˈEbəl	nl sv da it ro af et
 cage	kˈEʤ	nl
 cake	kˈEk	sv da es pt
-cakes	kˈEks	nl sv
-call	kˈɔl	tr lt lv pl cs sk hr sl hu af et
+cakes	kˈEks	nl sv pt-pt
+call	kˈɔl	tr lt lv pl cs sk hr sl hu af et pt-pt
 called	kˈɔld	nl sv fr es pt af et
-calling	kˈɔlɪŋ	it
-calls	kˈɔlz	ca
+calling	kˈɔlɪŋ	it pt-pt
+calls	kˈɔlz	ca pt-pt
 calm	kˈɒm	nl pt ca
 came	kˈEm	sv es it lt sk ro af et
-camp	kˈæmp	tr lt lv cs hr sl hu af et
+camp	kˈæmp	tr lt lv cs hr sl hu af et pt-pt
 campaign	kæmpˈEn	nl pt ca
 campus	kˈæmpəs	sk
 can	kˈæn	nl sv fr lt lv fi pl cs sk hr sl hu
 canadian	kənˈEdyən	nl ca
 cancer	kˈænsər	it pt ca hu
-cannon	kˈænən	nl sv
+cannon	kˈænən	nl sv pt-pt
 cant	kˈænt	pt
 canvas	kˈænvəs	sv
-cap	kˈæp	tr hr sl hu
+cap	kˈæp	tr hr sl hu pt-pt
 capitol	kˈæpɪtəl	sv
 captain	kˈæptən	sv da es it pt ca tr fi cs sk sl hu ro af et
 capture	kˈæpʧər	nl
@@ -360,127 +360,127 @@ carbon	kˈɑrbən	sv fr pt lv pl sk af et
 card	kˈɑrd	fr pt tr lt lv cs sk hr sl hu af et
 cards	kˈɑrdz	sv fr it pt ro af et
 care	kˈɛr	sv da tr lt lv fi pl cs sk hr sl hu af et
-career	kərˈɪr	nl sv
+career	kərˈɪr	nl sv pt-pt
 cargo	kˈɑrɡˌO	nl
-caribbean	kərˈɪbyən	sv
+caribbean	kərˈɪbyən	sv pt-pt
 carrier	kˈæryər	nl
 carry	kˈæry	sv it pt
 cars	kˈɑrz	it pt lt lv pl cs sk sl ro af et
-cartoon	kɑrtˈun	sv
+cartoon	kɑrtˈun	sv pt-pt
 case	kˈEs	nl sv da tr lt lv fi pl cs sk hr sl hu af et
 cases	kˈEsɪz	nl pt
 cash	kˈæʃ	pt ca tr fi
-cast	kˈæst	tr sk hr
+cast	kˈæst	tr sk hr pt-pt
 castle	kˈæsəl	ca lv
 casual	kˈæʒuəl	nl
-cat	kˈæt	lv
+cat	kˈæt	lv pt-pt
 catch	kˈæʧ	da es pt ca fi sk af et
 category	kˈætəɡˌɔry	pt
-cathedral	kəθˈidrəl	nl
+cathedral	kəθˈidrəl	nl pt-pt
 catholic	kˈæθlɪk	nl pt
-cats	kˈæts	hr
+cats	kˈæts	hr pt-pt
 cause	kˈɔz	nl sv da pl hr hu af et
 cave	kˈEv	sv ca
-cbs	sˌibiˈɛs	sv
-celebrity	sɪlˈɛbrɪty	nl da
-cell	sˈɛl	es lt sk hu ro af et
-cent	sˈɛnt	tr
+cbs	sˌibiˈɛs	sv pt-pt
+celebrity	sɪlˈɛbrɪty	nl da pt-pt
+cell	sˈɛl	es lt sk hu ro af et pt-pt
+cent	sˈɛnt	tr pt-pt
 center	sˈɛntər	tr lt lv hr
 centre	sˈɛntər	da es pt lv fi cs hu af et
 century	sˈɛnʧəry	nl sv da fr it pt ca lt fi cs sk hu ro af et
 certain	sˈɜrtən	pt
 chain	ʧˈEn	nl sv da fr it pt af et
 chair	ʧˈɛr	nl da ro
-challenge	ʧˈælənʤ	sv es ca tr lt lv fi af et
-challenges	ʧˈælənʤɪz	nl
+challenge	ʧˈælənʤ	sv es ca tr lt lv fi af et pt-pt
+challenges	ʧˈælənʤɪz	nl pt-pt
 chamber	ʧˈEmbər	it
 champion	ʧˈæmpyən	nl sv da es it pt fi af et
-champions	ʧˈæmpyənz	fi
+champions	ʧˈæmpyənz	fi pt-pt
 championship	ʧˈæmpyənʃˌɪp	nl sv fr it pt ca cs sk af et
 chance	ʧˈæns	nl sv ca tr fi pl cs sk hr sl hu ro af et
 change	ʧˈEnʤ	nl sv da es pt ca lt lv fi af et
 changes	ʧˈEnʤɪz	nl pt
-changing	ʧˈEnʤɪŋ	nl
-channel	ʧˈænəl	sv da ca tr lt lv af et
+changing	ʧˈEnʤɪŋ	nl pt-pt
+channel	ʧˈænəl	sv da ca tr lt lv af et pt-pt
 chaos	kˈEɒs	sv
 chapel	ʧˈæpəl	nl
 chapter	ʧˈæptər	nl sv pt ca
 character	kˈɛrɪktər	nl fr pt
-characters	kˈærəktərz	nl
+characters	kˈærəktərz	nl pt-pt
 charge	ʧˈɑrʤ	da it ro
 charges	ʧˈɑrʤɪz	pt
-charity	ʧˈɛrɪty	nl it ca hu
+charity	ʧˈɛrɪty	nl it ca hu pt-pt
 charles	ʧˈɑrlz	lv
 charm	ʧˈɑrm	nl
-chart	ʧˈɑrt	nl it cs
+chart	ʧˈɑrt	nl it cs pt-pt
 charter	ʧˈɑrtər	sv
-charts	ʧˈɑrts	nl
-cheap	ʧˈip	nl sv da fr it af et
-cheat	ʧˈit	nl
+charts	ʧˈɑrts	nl pt-pt
+cheap	ʧˈip	nl sv da fr it af et pt-pt
+cheat	ʧˈit	nl pt-pt
 check	ʧˈɛk	it pt ca tr lt lv af et
-checks	ʧˈɛks	nl da
-cheer	ʧˈɪr	sv
-cheers	ʧˈɪrz	nl
+checks	ʧˈɛks	nl da pt-pt
+cheer	ʧˈɪr	sv pt-pt
+cheers	ʧˈɪrz	nl pt-pt
 cheese	ʧˈiz	nl sv es it pt af et
 chemical	kˈɛmɪkəl	nl sv pl
-cherry	ʧˈɛry	ca
-chess	ʧˈɛs	nl sv
-chest	ʧˈɛst	nl
+cherry	ʧˈɛry	ca pt-pt
+chess	ʧˈɛs	nl sv pt-pt
+chest	ʧˈɛst	nl pt-pt
 chicago	ʃɪkˈɒɡˌO	lt
 chicken	ʧˈɪkən	nl sv da fr it pt hu ro af et
 chief	ʧˈif	nl sv da fr it pt sk sl ro af et
-chiefs	ʧˈifs	sv
+chiefs	ʧˈifs	sv pt-pt
 child	ʧˈIld	nl sv da fr es it pt ca lt lv pl sk hu ro af et
 children	ʧˈɪldrən	nl sv da fr es it pt ca lt pl sk hr ro af et
 chin	ʧˈɪn	sv
 chinese	ʧInˈiz	sv fr es it pt ca pl et
-chip	ʧˈɪp	ca
-chips	ʧˈɪps	ca
+chip	ʧˈɪp	ca pt-pt
+chips	ʧˈɪps	ca pt-pt
 chocolate	ʧˈɔklət	nl sv da fr it lv ro af et
 choice	ʧˈYs	nl sv da es it ca lt pl sk ro af et
 choose	ʧˈuz	pt
-chop	ʧˈɒp	nl
-christ	krˈIst	nl sv da
+chop	ʧˈɒp	nl pt-pt
+christ	krˈIst	nl sv da pt-pt
 christian	krˈɪsʧən	lt lv cs hr
 christmas	krˈɪsməs	nl sv da es it pt ca tr lt lv fi pl cs sk sl ro af et
 church	ʧˈɜrʧ	nl sv da fr it pt ca tr lv af et
 circle	sˈɜrkəl	nl sv da es ca lt lv fi pl cs sk hu ro af et
-circuit	sˈɜrkɪt	it
+circuit	sˈɜrkɪt	it pt-pt
 cities	sˈɪtyz	nl sv fr es it pt af et
 citizen	sˈɪtɪzən	nl sv pt hu
-citizens	sˈɪtɪzənz	nl
-city	sˈɪty	tr lt lv
+citizens	sˈɪtɪzənz	nl pt-pt
+city	sˈɪty	tr lt lv pt-pt
 civil	sˈɪvəl	nl da it lv pl hr af et
 civilization	sˌɪvɪlɪzˈEʃən	sv
-class	klˈæs	it tr lt lv pl cs sk hr sl hu af et
-classic	klˈæsɪk	tr hr sl
+class	klˈæs	it tr lt lv pl cs sk hr sl hu af et pt-pt
+classic	klˈæsɪk	tr hr sl pt-pt
 clean	klˈin	sv da es it pt ca fi pl sk hu ro af et
 clear	klˈɪr	nl sv da fr es it pt lt pl cs sk hu ro af et
-click	klˈɪk	pl cs hu
+click	klˈɪk	pl cs hu pt-pt
 client	klˈIənt	pt
 climate	klˈImət	nl sv fr it pt af et
-clip	klˈɪp	hu
-clock	klˈɒk	it
+clip	klˈɪp	hu pt-pt
+clock	klˈɒk	it pt-pt
 close	klˈOs	sv da fr es it pt ca lt lv pl cs sk hu ro af et
 closed	klˈOzd	nl sv pt
 closer	klˈOsər	nl fr pt hu
-cloud	klˈAd	sv
-clouds	klˈAdz	nl
-club	klˈʌb	tr lt lv hr sl af et
+cloud	klˈAd	sv pt-pt
+clouds	klˈAdz	nl pt-pt
+club	klˈʌb	tr lt lv hr sl af et pt-pt
 clubs	klˈʌbz	it pt tr lt lv af et
 co	kˈO	tr sl
 coach	kˈOʧ	sv da pt ca tr lt lv fi af et
-coaching	kˈOʧɪŋ	sv da
+coaching	kˈOʧɪŋ	sv da pt-pt
 coal	kˈOl	cs
 coalition	kˌOəlˈɪʃən	nl
 coast	kˈOst	sv da fr pt ca lv sk hu ro af et
-coat	kˈOt	fr
+coat	kˈOt	fr pt-pt
 cocaine	kOkˈEn	nl
 cocktail	kˈɒktˌEl	pt ca tr lt lv af et
 code	kˈOd	sv da es pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 coffee	kˈɔfy	sv es it pt ca tr lt lv pl cs hu ro af et
 coin	kˈYn	sv
-coke	kˈOk	sv
+coke	kˈOk	sv pt-pt
 cold	kˈOld	da pt ca tr pl cs sk hr sl hu af et
 collection	kəlˈɛkʃən	da es it pt ca lt lv fi pl cs sk hu ro af et
 collective	kəlˈɛktɪv	nl pt ca
@@ -489,28 +489,28 @@ colonel	kˈɜrnəl	nl
 color	kˈʌlər	nl sv da fr lt fi pl cs hr sl af et
 colors	kˈʌlərz	nl sv it pt ro af et
 colour	kˈʌlər	nl sv pt sk hu af et
-colours	kˈʌlərz	nl
+colours	kˈʌlərz	nl pt-pt
 combat	kˈɒmbæt	it pt
 come	kˈʌm	nl sv da ca tr lt lv fi pl cs sk hr sl hu ro af et
 comedian	kəmˈidyən	nl
-comedy	kˈɒmədy	sv lt hu
+comedy	kˈɒmədy	sv lt hu pt-pt
 comes	kˈʌmz	nl sv fr it sk af et
-comfort	kˈʌmfərt	sv fr ca
-comic	kˈɒmɪk	cs hu
-coming	kˈʌmɪŋ	it tr lv fi pl cs sk hu ro af et
-command	kəmˈænd	nl sv da fr
+comfort	kˈʌmfərt	sv fr ca pt-pt
+comic	kˈɒmɪk	cs hu pt-pt
+coming	kˈʌmɪŋ	it tr lv fi pl cs sk hu ro af et pt-pt
+command	kəmˈænd	nl sv da fr pt-pt
 commander	kəmˈændər	pt ro
 comment	kˈɒmɛnt	es pt ca pl
 comments	kˈɒmɛnts	fr es pt ca
-commerce	kˈɒmərs	ca
-commercial	kəmˈɜrʃəl	nl
+commerce	kˈɒmərs	ca pt-pt
+commercial	kəmˈɜrʃəl	nl pt-pt
 commission	kəmˈɪʃən	es it pt pl hu af et
 committee	kəmˈɪty	es it pt ca pl af et
 common	kˈɒmən	fr es it pt ca lt pl sk hu af et
-commonwealth	kˈɒmənwˌɛlθ	nl
+commonwealth	kˈɒmənwˌɛlθ	nl pt-pt
 communication	kəmjˌunɪkˈEʃən	nl sv pt
 communications	kəmjˌunɪkˈEʃənz	nl sv es it pt ca pl sk hu af et
-communities	kəmjˈunɪtyz	nl sv
+communities	kəmjˈunɪtyz	nl sv pt-pt
 community	kəmjˈunɪty	sv da fr es pt ca lt lv fi af et
 company	kˈʌmpəny	nl sv da fr es it pt tr lt lv fi pl cs sk hr sl hu ro af et
 competition	kˌɒmpətˈɪʃən	pt ro
@@ -518,18 +518,18 @@ compilation	kˌɒmpɪlˈEʃən	nl
 complete	kəmplˈit	sv fi sk hu
 complex	kˈɒmplɛks	sk hu
 computer	kəmpjˈutər	sv pt ca tr lt af et
-computing	kəmpjˈutɪŋ	nl
+computing	kəmpjˈutɪŋ	nl pt-pt
 concept	kˈɒnsɛpt	da es pt ca pl sk sl af et
 concern	kənsˈɜrn	pl
-concert	kˈɒnsərt	it
+concert	kˈɒnsərt	it pt-pt
 conference	kˈɒnfərəns	es it pt ca lv pl sk hr hu ro af et
 conflict	kˈɒnflɪkt	pt ca
-congress	kˈɔŋɡrəs	nl sv fr it ro af et
-connect	kənˈɛkt	it
-connected	kənˈɛktɪd	da
+congress	kˈɔŋɡrəs	nl sv fr it ro af et pt-pt
+connect	kənˈɛkt	it pt-pt
+connected	kənˈɛktɪd	da pt-pt
 connection	kənˈɛkʃən	sv es it pt ro af et
 conservation	kˌɒnsərvˈEʃən	it
-conspiracy	kənspˈɪrəsy	sv
+conspiracy	kənspˈɪrəsy	sv pt-pt
 construction	kənstrˈʌkʃən	nl sv pt lt lv ro af et
 consumer	kənsˈumər	nl pt ro
 contact	kˈɒntˌækt	da it pt pl sk hu af et
@@ -539,21 +539,21 @@ continue	kəntˈɪnju	nl
 continues	kəntˈɪnjuz	ca
 control	kəntrˈOl	nl sv fr tr lt lv fi pl cs sk hr sl hu af et
 convention	kənvˈɛnʃən	nl pt
-cook	kˈʊk	cs hr sl
-cookies	kˈʊkyz	da
-cooking	kˈʊkɪŋ	it
+cook	kˈʊk	cs hr sl pt-pt
+cookies	kˈʊkyz	da pt-pt
+cooking	kˈʊkɪŋ	it pt-pt
 cool	kˈul	it pt tr lt lv af et
-cop	kˈɒp	sv
-cops	kˈɒps	fr
-copy	kˈɒpy	sv tr lv
+cop	kˈɒp	sv pt-pt
+cops	kˈɒps	fr pt-pt
+copy	kˈɒpy	sv tr lv pt-pt
 core	kˈɔr	nl sv da ca lt lv pl cs hr sl af et
 corner	kˈɔrnər	pt pl hu
 corporate	kˈɔrpərət	nl sv da it pt ca ro af et
 corporation	kˌɔrpərˈEʃən	sv tr lv hr sl af et
-corps	kˈɔr	sv
-correct	kərˈɛkt	sv it
+corps	kˈɔr	sv pt-pt
+correct	kərˈɛkt	sv it pt-pt
 corridor	kˈɒrɪdər	nl
-cotton	kˈɒtən	hr
+cotton	kˈɒtən	hr pt-pt
 could	kˈʊd	nl sv da fr es it pt tr lt lv fi pl sk hr hu ro af et
 council	kˈAnsəl	nl sv da fr es it pt ca lt lv fi pl sk hr sl hu ro af et
 count	kˈAnt	nl sv pt
@@ -566,31 +566,31 @@ courage	kˈɜrɪʤ	nl
 course	kˈɔrs	nl sv da es it pt ca sk ro af et
 court	kˈɔrt	sv da pt ca pl sk hr sl hu ro af et
 cover	kˈʌvər	ca tr lt lv cs sk hu ro af et
-cow	kˈA	nl da
-crack	krˈæk	tr cs hu
-craft	krˈæft	fr
+cow	kˈA	nl da pt-pt
+crack	krˈæk	tr cs hu pt-pt
+craft	krˈæft	fr pt-pt
 crash	krˈæʃ	it pt ca tr lt lv fi af et
-crazy	krˈEzy	es it ca lt lv fi pl cs sk hr sl hu ro af et
+crazy	krˈEzy	es it ca lt lv fi pl cs sk hr sl hu ro af et pt-pt
 cream	krˈim	nl sv fr es it ca tr fi pl cs sl hu af et
 create	kryˈEt	pt
 creative	kryˈEtɪv	sv tr lv fi hr sl hu af et
 creator	kryˈEtər	nl sv pt
-credit	krˈɛdɪt	ca lv pl cs sk af et
+credit	krˈɛdɪt	ca lv pl cs sk af et pt-pt
 crew	krˈu	sv da fr es pt ca lt lv pl cs sk hu af et
-cricket	krˈɪkɪt	da
+cricket	krˈɪkɪt	da pt-pt
 crime	krˈIm	sv da es ca fi af et
 criminal	krˈɪmɪnəl	nl
 crisis	krˈIsɪs	fr it pt hu
 critical	krˈɪtɪkəl	nl
-cross	krˈɔs	ca tr lt lv pl hr sl af et
-crowd	krˈAd	nl
+cross	krˈɔs	ca tr lt lv pl hr sl af et pt-pt
+crowd	krˈAd	nl pt-pt
 crown	krˈAn	nl sv es it pt tr cs sk sl hu af et
-cry	krˈI	sv es tr lv fi cs sl af et
-crying	krˈIɪŋ	da
+cry	krˈI	sv es tr lv fi cs sl af et pt-pt
+crying	krˈIɪŋ	da pt-pt
 cuisine	kwɪzˈin	nl
 cultural	kˈʌlʧərəl	nl sv pl
 culture	kˈʌlʧər	nl sv da lt pl sk hr af et
-cup	kˈʌp	tr lt lv pl hr sl af et
+cup	kˈʌp	tr lt lv pl hr sl af et pt-pt
 cure	kjˈʊr	nl sv
 current	kˈɜrənt	sv da es pt pl sk af et
 curves	kˈɜrvz	nl
@@ -598,90 +598,90 @@ custom	kˈʌstəm	nl da es lt fi sk hu af et
 customer	kˈʌstəmər	nl it ca
 cut	kˈʌt	nl sv fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 cute	kjˈut	nl sv da fr pt lv ro af et
-cycle	sˈIkəl	nl
+cycle	sˈIkəl	nl pt-pt
 dad	dˈæd	nl sv da fr it pt af et
-daily	dˈEly	sv tr lt fi pl cs sk hr sl hu af et
+daily	dˈEly	sv tr lt fi pl cs sk hr sl hu af et pt-pt
 damage	dˈæmɪʤ	nl sv
 damn	dˈæm	nl sv da fr it pt lv pl af et
 dance	dˈæns	tr lt fi hr sl af et
 dancing	dˈænsɪŋ	it pt cs
 danger	dˈEnʤər	nl sv da it pl af et
 dangerous	dˈEnʤərəs	da pt
-danish	dˈEnɪʃ	sv
+danish	dˈEnɪʃ	sv pt-pt
 dare	dˈɛr	nl sv
-dark	dˈɑrk	ro
-darkness	dˈɑrknəs	sv
+dark	dˈɑrk	ro pt-pt
+darkness	dˈɑrknəs	sv pt-pt
 date	dˈEt	sv tr lt fi pl cs sk hu af et
 dates	dˈEts	da
-dating	dˈEtɪŋ	it
+dating	dˈEtɪŋ	it pt-pt
 daughter	dˈɔtər	sv pt
 david	dˈEvɪd	lt lv
 day	dˈE	sv it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 days	dˈEz	sv da fr it pt tr lt lv fi pl cs sk hr sl hu ro af et
-dead	dˈɛd	nl sv ca tr sk af et
+dead	dˈɛd	nl sv ca tr sk af et pt-pt
 deadline	dˈɛdlˌIn	es it pt ca tr lt lv fi af et
-deadly	dˈɛdly	nl
+deadly	dˈɛdly	nl pt-pt
 deal	dˈil	da lv fi
-deals	dˈilz	fr
+deals	dˈilz	fr pt-pt
 dear	dˈɪr	nl sv da fr es it pt fi hu af et
 death	dˈɛθ	nl sv da fr it pt ca tr lt lv pl cs sk hr sl ro af et
 debate	dɪbˈEt	ca
 december	dɪsˈɛmbər	es pt ca lv ro af et
 decision	dɪsˈɪʒən	nl
 deep	dˈip	sv da it pt ca tr lt lv pl cs sk hr sl ro af et
-deer	dˈɪr	sv
-default	dɪfˈɔlt	nl sv
+deer	dˈɪr	sv pt-pt
+default	dɪfˈɔlt	nl sv pt-pt
 defence	dɪfˈɛns	nl sv pt
 defender	dɪfˈɛndər	nl
 defense	dɪfˈɛns	nl sv it pt ca pl cs ro af et
 defensive	dɪfˈɛnsɪv	da
-delaware	dˈɛləwˌɛr	nl
+delaware	dˈɛləwˌɛr	nl pt-pt
 delay	dɪlˈE	pt
 delete	dɪlˈit	nl
 delicious	dɪlˈɪʃəs	nl ca
-delight	dɪlˈIt	nl
-delivery	dɪlˈɪvəry	nl ro
+delight	dɪlˈIt	nl pt-pt
+delivery	dɪlˈɪvəry	nl ro pt-pt
 demand	dɪmˈænd	nl sv da it pt af et
 democracy	dɪmˈɒkrəsy	nl es it pt ca af et
-democratic	dˌɛməkrˈætɪk	nl ca
+democratic	dˌɛməkrˈætɪk	nl ca pt-pt
 department	dɪpˈɑrtmənt	da pt ro
-deputy	dˈɛpjuty	nl
+deputy	dˈɛpjuty	nl pt-pt
 description	dɪskrˈɪpʃən	es it pt ca tr lv ro af et
-desert	dˈɛzərt	pl
+desert	dˈɛzərt	pl pt-pt
 design	dɪzˈIn	es af et
-designers	dɪzˈInərz	nl
-designs	dɪzˈInz	nl
+designers	dɪzˈInərz	nl pt-pt
+designs	dɪzˈInz	nl pt-pt
 desire	dɪzˈIər	nl sv fr pt cs sk ro af et
 desperate	dˈɛsprɪt	sv
-destiny	dˈɛstɪny	ca
+destiny	dˈɛstɪny	ca pt-pt
 detail	dɪtˈEl	fr
 details	dɪtˈElz	fr pt sl ro
 detective	dɪtˈɛktɪv	sv da
-developers	dɪvˈɛləpərz	nl
+developers	dɪvˈɛləpərz	nl pt-pt
 development	dɪvˈɛləpmənt	nl sv da es it pt ca tr lv sl ro af et
 device	dɪvˈIs	nl cs sk hr ro af et
 devices	dɪvˈIsɪz	nl
 devil	dˈɛvəl	nl da
-devils	dˈɛvəlz	nl
-diamond	dˈImənd	lv
-diamonds	dˈIməndz	nl
+devils	dˈɛvəlz	nl pt-pt
+diamond	dˈImənd	lv pt-pt
+diamonds	dˈIməndz	nl pt-pt
 did	dˈɪd	sv da fr pt tr af et
 die	dˈI	sv pt hr
 dies	dˈIz	sv da fr es it pt lv hu af et
 diet	dˈIət	nl pt
 difference	dˈɪfərəns	pt
 different	dˈɪfərənt	it pt ca sk
-dig	dˈɪɡ	nl
-dinner	dˈɪnər	fr
-direct	dɪrˈɛkt	sv da ca lv pl cs sk sl hu af et
+dig	dˈɪɡ	nl pt-pt
+dinner	dˈɪnər	fr pt-pt
+direct	dɪrˈɛkt	sv da ca lv pl cs sk sl hu af et pt-pt
 direction	dɪrˈɛkʃən	es it pt tr fi cs sk hu af et
 director	dɪrˈɛktər	nl sv da sk
-directory	dɪrˈɛktəry	sv
+directory	dɪrˈɛktəry	sv pt-pt
 dirty	dˈɜrty	pt lt fi pl
 disaster	dɪzˈæstər	nl
-discovery	dɪskˈʌvəry	lv hr sl
+discovery	dɪskˈʌvəry	lv hr sl pt-pt
 disease	dɪzˈiz	nl it pt
-display	dɪsplˈE	sv da
+display	dɪsplˈE	sv da pt-pt
 distance	dˈɪstəns	hr sl
 distribution	dˌɪstrɪbjˈuʃən	sl
 district	dˈɪstrɪkt	da pt ca pl ro af et
@@ -694,39 +694,39 @@ doctor	dˈɒktər	da tr pl cs hr sl af et
 document	dˈɒkjumɛnt	pt
 documents	dˈɒkjumənts	pt
 does	dˈʌz	sv da fr es it pt lt lv fi sk af et
-dog	dˈɔɡ	fr lt lv fi cs sk hu et
+dog	dˈɔɡ	fr lt lv fi cs sk hu et pt-pt
 dogs	dˈɔɡz	nl sv it pt ro af et
-doing	dˈuɪŋ	nl fr
+doing	dˈuɪŋ	nl fr pt-pt
 dollar	dˈɒlər	es pt ca
-donald	dˈɒnəld	lv
+donald	dˈɒnəld	lv pt-pt
 done	dˈʌn	nl sv da es it pt ca lv fi pl sk hr hu ro af et
 dont	dˈɒnt	pt
-door	dˈɔr	sv ca lt lv ro af et
+door	dˈɔr	sv ca lt lv ro af et pt-pt
 doors	dˈɔrz	sv pt lt hu ro af et
 double	dˈʌbəl	nl sv es it pt ca tr lt fi pl cs sl hu ro af et
 doubt	dˈAt	sv pt
 down	dˈAn	sv fr it pt lt lv fi cs hr sl hu ro af et
-download	dˈAnlˌOd	sv da fr es it ca tr lt lv fi af et
-downtown	dAntˈAn	nl sv fr
-draft	drˈæft	ca ro
-drag	drˈæɡ	nl ca
+download	dˈAnlˌOd	sv da fr es it ca tr lt lv fi af et pt-pt
+downtown	dAntˈAn	nl sv fr pt-pt
+draft	drˈæft	ca ro pt-pt
+drag	drˈæɡ	nl ca pt-pt
 dragon	drˈæɡən	lv
-dragons	drˈæɡənz	nl
+dragons	drˈæɡənz	nl pt-pt
 drain	drˈEn	sv
 drainage	drˈEnɪʤ	nl
-dramatic	drəmˈætɪk	da
+dramatic	drəmˈætɪk	da pt-pt
 draw	drˈɔ	sv pt
 dream	drˈim	nl sv tr lt lv fi cs sk hr sl ro af et
-dreaming	drˈimɪŋ	nl
+dreaming	drˈimɪŋ	nl pt-pt
 dreams	drˈimz	nl sv fr it pt ca lt lv fi pl cs sk af et
-dress	drˈɛs	it pl ro
-drew	drˈu	nl ca
-drink	drˈɪŋk	fr ro
+dress	drˈɛs	it pl ro pt-pt
+drew	drˈu	nl ca pt-pt
+drink	drˈɪŋk	fr ro pt-pt
 drive	drˈIv	nl sv ca tr lt lv fi cs sk hr sl hu af et
 driver	drˈIvər	ca tr pl sk hu ro af et
 drivers	drˈIvərz	nl fr pt
-drop	drˈɒp	ca ro
-drug	drˈʌɡ	nl
+drop	drˈɒp	ca ro pt-pt
+drug	drˈʌɡ	nl pt-pt
 drugs	drˈʌɡz	sv pt
 drunk	drˈʌŋk	pt
 dry	drˈI	nl sv da fr es it pt fi sk sl hu ro af et
@@ -734,80 +734,80 @@ dual	dˈuəl	nl
 dude	dˈud	nl pl
 dudes	djˈudz	sv
 due	dˈu	nl sv es pt ca hu ro af et
-dug	dˈʌɡ	nl
+dug	dˈʌɡ	nl pt-pt
 dumb	dˈʌm	pt
 durham	dˈɜrəm	nl
-dutch	dˈʌʧ	da es pl cs
-duty	dˈuty	sv da tr lt hu af et
+dutch	dˈʌʧ	da es pl cs pt-pt
+duty	dˈuty	sv da tr lt hu af et pt-pt
 dying	dˈIɪŋ	da pt hu
 dynamic	dInˈæmɪk	nl pt ca
-dynamics	dInˈæmɪks	sv ca
+dynamics	dInˈæmɪks	sv ca pt-pt
 each	ˈiʧ	nl sv fr pt
 ear	ˈɪr	nl sv pt
 early	ˈɜrly	nl sv da fr pt ca lt fi pl hu ro af et
-earth	ˈɜrθ	nl sv da fr it ca tr lt lv fi pl cs sk hr sl hu ro af et
-earthquake	ˈɜrθkwˌEk	nl
-east	ˈist	nl sv ca tr lt lv fi pl cs hr sl hu af et
+earth	ˈɜrθ	nl sv da fr it ca tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
+earthquake	ˈɜrθkwˌEk	nl pt-pt
+east	ˈist	nl sv ca tr lt lv fi pl cs hr sl hu af et pt-pt
 easter	ˈistər	nl sv
 eastern	ˈistərn	nl sv fr it pt pl ro af et
 easy	ˈizy	nl sv da fr es it pt ca tr lt lv fi pl cs sk sl hu ro af et
 eat	ˈit	nl sv da fr es it pt ca lv fi pl hu af et
-eating	ˈitɪŋ	sv
-ebay	ˈibˌE	ca
+eating	ˈitɪŋ	sv pt-pt
+ebay	ˈibˌE	ca pt-pt
 economic	ˌɛkənˈɒmɪk	nl sv fr it pt ca fi pl af et
-economics	ˌɛkənˈɒmɪks	nl sv ca
+economics	ˌɛkənˈɒmɪks	nl sv ca pt-pt
 economy	ɪkˈɒnəmy	nl sv fr es pt cs sk ro af et
 edge	ˈɛʤ	nl sv es ca lv pl sl hu af et
-edinburgh	ˈɛdənbərO	nl sv ca
-edit	ˈɛdɪt	da
-edited	ˈɛdɪtɪd	nl
+edinburgh	ˈɛdənbərO	nl sv ca pt-pt
+edit	ˈɛdɪt	da pt-pt
+edited	ˈɛdɪtɪd	nl pt-pt
 edition	ɪdˈɪʃən	sv es ca tr lt pl sl af et
 editor	ˈɛdɪtər	nl da tr
-editors	ˈɛdɪtərz	nl
+editors	ˈɛdɪtərz	nl pt-pt
 education	ˌɛʤukˈEʃən	nl sv da es it pt ca tr lt lv fi pl sk hr sl hu ro af et
 effect	ɪfˈɛkt	sv da it pt pl sk hu af et
 effects	ɪfˈɛkts	sv fr pt hu
-efficiency	ɪfˈɪʃənsy	nl
-efficient	ɪfˈɪʃənt	nl
-egg	ˈɛɡ	nl da it ca
+efficiency	ɪfˈɪʃənsy	nl pt-pt
+efficient	ɪfˈɪʃənt	nl pt-pt
+egg	ˈɛɡ	nl da it ca pt-pt
 eggs	ˈɛɡz	nl pt
 egypt	ˈiʤɪpt	nl fr it pt ca hu af et
-egyptian	ɪʤˈɪpʃən	nl
+egyptian	ɪʤˈɪpʃən	nl pt-pt
 eight	ˈEt	nl sv pt
 electric	ɪlˈɛktrɪk	sv da it pt tr lv fi pl cs hr hu af et
-electronic	ˌɪlɛktrˈɒnɪk	sv lt lv cs
-electronics	ˌɪlɛktrˈɒnɪks	sv
-elements	ˈɛləmənts	nl fr
-elephant	ˈɛləfənt	da
+electronic	ˌɪlɛktrˈɒnɪk	sv lt lv cs pt-pt
+electronics	ˌɪlɛktrˈɒnɪks	sv pt-pt
+elements	ˈɛləmənts	nl fr pt-pt
+elephant	ˈɛləfənt	da pt-pt
 eleven	ɪlˈɛvən	nl
 elite	ɪlˈit	ca pl hu
 else	ˈɛls	ca tr hu
-emergency	ɪmˈɜrʤənsy	nl sv it
+emergency	ɪmˈɜrʤənsy	nl sv it pt-pt
 empire	ˈɛmpIər	nl da ca lv cs hr af et
 empty	ˈɛmpty	pt
 end	ˈɛnd	es pt ca tr
 ends	ˈɛndz	pt
-enemy	ˈɛnəmy	sv
+enemy	ˈɛnəmy	sv pt-pt
 energy	ˈɛnərʤy	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-engagement	ɛnɡˈEʤmənt	it
+engagement	ɛnɡˈEʤmənt	it pt-pt
 engine	ˈɛnʤɪn	nl sv da es it tr lt lv pl cs sl hu ro af et
-engineer	ˌɛnʤɪnˈɪr	nl it hu
-engineering	ˌɛnʤɪnˈɪrɪŋ	nl sv da it ca lt lv pl cs sk hr hu af et
-engineers	ˌɛnʤɪnˈɪrz	nl
-english	ˈɪŋɡlɪʃ	nl sv da fr tr lv fi af et
+engineer	ˌɛnʤɪnˈɪr	nl it hu pt-pt
+engineering	ˌɛnʤɪnˈɪrɪŋ	nl sv da it ca lt lv pl cs sk hr hu af et pt-pt
+engineers	ˌɛnʤɪnˈɪrz	nl pt-pt
+english	ˈɪŋɡlɪʃ	nl sv da fr tr lv fi af et pt-pt
 enjoy	ɛnʤˈY	nl sv fr it pt ca pl sk ro af et
 enough	ɪnˈʌf	nl sv fr es it pt lv fi pl af et
 enter	ˈɛntər	da fr pt ca tr ro af et
 enterprises	ˈɛntərprIzɪz	ca
-enters	ˈɛntərz	ca
-entertainment	ˌɛntərtˈEnmənt	sv da ca tr pl sk hu af et
-entry	ˈɛntry	ca tr
+enters	ˈɛntərz	ca pt-pt
+entertainment	ˌɛntərtˈEnmənt	sv da ca tr pl sk hu af et pt-pt
+entry	ˈɛntry	ca tr pt-pt
 environment	ɪnvˈIrənmənt	nl sv it pt
 environmental	ɪnvˌIrənmˈɛntəl	nl lv
 episode	ˈɛpɪsˌOd	nl sv it pt fi sk hu af et
 episodes	ˈɛpɪsˌOdz	nl fr
-equipment	ɪkwˈɪpmənt	ro
-equity	ˈɛkwɪty	sv fr
+equipment	ɪkwˈɪpmənt	ro pt-pt
+equity	ˈɛkwɪty	sv fr pt-pt
 error	ˈɛrər	sv it pt pl sk hu af et
 escape	ɪskˈEp	fr it ca lv pl sk sl ro af et
 establishment	ɪstˈæblɪʃmənt	pt
@@ -818,7 +818,7 @@ evening	ˈivnɪŋ	sv pt fi
 event	ɪvˈɛnt	it pt ca
 events	ɪvˈɛnts	fr it pt ca
 ever	ˈɛvər	fr ca tr sl ro af et
-every	ˈɛvəry	sv da fr tr ro af et
+every	ˈɛvəry	sv da fr tr ro af et pt-pt
 everybody	ˈɛvrybˌɒdy	nl sv pt
 everyday	ˈɛvrydˌE	sv da pt
 everyone	ˈɛvrywˌʌn	nl sv pt ca
@@ -828,56 +828,56 @@ evidence	ˈɛvɪdəns	nl it pt sl
 evil	ˈivəl	nl sv es it ca tr pl cs sk hr sl af et
 evolution	ˌɛvəlˈuʃən	nl es lv cs sl hu af et
 examination	ɪɡzˌæmɪnˈEʃən	sv
-excellence	ˈɛksələns	nl
-excellent	ˈɛksələnt	ca
+excellence	ˈɛksələns	nl pt-pt
+excellent	ˈɛksələnt	ca pt-pt
 exchange	ɪksʧˈEnʤ	nl sv da fr es it ca tr lv pl cs sk hr sl hu af et
 exclusive	ɪksklˈusɪv	nl pt sk hu
 executive	ɪɡzˈɛkjutɪv	nl sv da fr it pt sk hu af et
-exhibit	ɪɡzˈɪbɪt	ca
+exhibit	ɪɡzˈɪbɪt	ca pt-pt
 exhibition	ˌɛksɪbˈɪʃən	nl
 exit	ˈɛɡzɪt	nl sv pt hu
 expenses	ɪkspˈɛnsɪz	ca
 experience	ɪkspˈɪryəns	nl sv da es it pt ca lt lv fi pl sk sl hu ro af et
 experts	ˈɛkspərts	pt
 exposure	ɪkspˈOʒər	nl
-express	ɪksprˈɛs	hr
-extended	ɪkstˈɛndɪd	nl sv
+express	ɪksprˈɛs	hr pt-pt
+extended	ɪkstˈɛndɪd	nl sv pt-pt
 extension	ɪkstˈɛnʃən	es it
-extensions	ɪkstˈɛnʃənz	nl
+extensions	ɪkstˈɛnʃənz	nl pt-pt
 extensive	ɪkstˈɛnsɪv	fr
 extreme	ɛkstrˈim	sv da tr lt pl sl hu af et
 eye	ˈI	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-eyed	ˈId	nl sv
+eyed	ˈId	nl sv pt-pt
 eyes	ˈIz	nl sv fr es it pt ca tr lt fi pl cs sk hr sl hu ro af et
 fabulous	fˈæbjələs	nl sv
 face	fˈEs	sv ca tr lt lv af et
 faces	fˈEsɪz	ca
 facial	fˈEʃəl	nl
-facility	fəsˈɪlɪty	nl sk
-fact	fˈækt	da pl hu
+facility	fəsˈɪlɪty	nl sk pt-pt
+fact	fˈækt	da pl hu pt-pt
 factor	fˈæktər	sv lt pl cs sk sl af et
 factory	fˈæktəry	nl sv pt lt pl cs hr ro af et
-facts	fˈækts	da fr
+facts	fˈækts	da fr pt-pt
 fade	fˈEd	sv
 fail	fˈEl	sv fr pt
 fair	fˈɛr	sv es ca tr lt lv fi af et
-faith	fˈEθ	da fr es tr pl cs sk sl af et
-fake	fˈEk	ca tr lv
+faith	fˈEθ	da fr es tr pl cs sk sl af et pt-pt
+fake	fˈEk	ca tr lv pt-pt
 fall	fˈɔl	it pt ca lt pl sk hu af et
-fallen	fˈɔlən	es
-falling	fˈɔlɪŋ	ca fi sk hu
-falls	fˈɔlz	es tr lv pl hr hu af et
+fallen	fˈɔlən	es pt-pt
+falling	fˈɔlɪŋ	ca fi sk hu pt-pt
+falls	fˈɔlz	es tr lv pl hr hu af et pt-pt
 false	fˈɔls	nl sv fi pl sk hr sl hu af et
 families	fˈæmɪlyz	da ca
-family	fˈæmɪly	nl sv da tr lt fi af et
+family	fˈæmɪly	nl sv da tr lt fi af et pt-pt
 famous	fˈEməs	nl sv fr pt hu af et
 fan	fˈæn	lv cs sk sl
-fancy	fˈænsy	sv fr
+fancy	fˈænsy	sv fr pt-pt
 fans	fˈænz	pt
-fantasy	fˈæntəsy	ca lt
+fantasy	fˈæntəsy	ca lt pt-pt
 far	fˈɑr	cs sk
 farm	fˈɑrm	pt ro
-fashion	fˈæʃən	sv es ca tr lt lv fi af et
+fashion	fˈæʃən	sv es ca tr lt lv fi af et pt-pt
 fat	fˈæt	nl it pt tr lt lv fi pl cs sk hr sl hu af et
 fate	fˈEt	sv
 father	fˈɒðər	nl sv es pt
@@ -886,12 +886,12 @@ favorite	fˈEvərɪt	nl sv it pt
 fear	fˈɪr	nl sv da fr es it pt fi pl af et
 feature	fˈiʧər	sv it hu ro
 features	fˈiʧərz	da it pt
-featuring	fˈiʧərɪŋ	sv it
+featuring	fˈiʧərɪŋ	sv it pt-pt
 feb	fˈɛbjəwˌɛry	pt lv sl
 february	fˈɛbjuwˌɛry	nl sv da es pt ca ro af et
-fed	fˈɛd	sv ca
+fed	fˈɛd	sv ca pt-pt
 federation	fˌɛdərˈEʃən	pt
-feed	fˈid	sv fr es ca hu af et
+feed	fˈid	sv fr es ca hu af et pt-pt
 feedback	fˈidbˌæk	es pt
 feel	fˈil	sv da es it pt ca tr lt lv pl cs sk hr sl hu ro af et
 feeling	fˈilɪŋ	it pt ca
@@ -899,63 +899,63 @@ feelings	fˈilɪŋz	pt
 feels	fˈilz	sv it pt
 feet	fˈit	sv da pt tr sk af et
 fell	fˈɛl	pt
-fellow	fˈɛlO	nl sv fr es it fi af et
+fellow	fˈɛlO	nl sv fr es it fi af et pt-pt
 female	fˈimˌEl	nl sv da pt ca af et
 few	fjˈu	nl sv fr it pt af et
 fiction	fˈɪkʃən	es pt sk hu
-field	fˈild	da es it tr pl cs sk ro af et
+field	fˈild	da es it tr pl cs sk ro af et pt-pt
 fields	fˈildz	sv fr es it pt tr sk hr hu af et
-fifth	fˈɪfθ	da ro
-fig	fˈɪɡ	nl
+fifth	fˈɪfθ	da ro pt-pt
+fig	fˈɪɡ	nl pt-pt
 fight	fˈIt	nl sv fr es it pt tr lt fi pl sk sl hu ro af et
-fighter	fˈItər	nl es it ca
-fighters	fˈItərz	nl
+fighter	fˈItər	nl es it ca pt-pt
+fighters	fˈItərz	nl pt-pt
 fighting	fˈItɪŋ	nl fr pt pl hu af et
 figure	fˈɪɡjər	nl es pt sl
 figures	fˈɪɡjərz	pt
 file	fˈIl	sv pt ca lt lv sk af et
 filed	fˈIld	pt
 files	fˈIlz	sv da tr lt pl sk hu af et
-fill	fˈɪl	fr
+fill	fˈɪl	fr pt-pt
 films	fˈɪlmz	da it pt lv hu af et
 finance	fɪnˈæns	nl sv it pt lt lv sk ro af et
 financial	fɪnˈænʃəl	nl sv da tr lt lv fi pl cs sk hr sl hu af et
 find	fˈInd	nl sv fr es pt ca tr pl cs sk hr sl hu ro af et
 finding	fˈIndɪŋ	nl pt
 fine	fˈIn	nl tr lt lv fi pl cs sk hu af et
-finest	fˈInɪst	nl
+finest	fˈInɪst	nl pt-pt
 finger	fˈɪŋɡər	nl ca
-fingers	fˈɪŋɡərz	nl
-finish	fˈɪnɪʃ	ca
+fingers	fˈɪŋɡərz	nl pt-pt
+finish	fˈɪnɪʃ	ca pt-pt
 fire	fˈIər	nl sv tr lt lv fi pl cs sk hr sl hu af et
 first	fˈɜrst	sv pt hu ro
-fish	fˈɪʃ	it ca tr lv fi pl cs hr sl hu af et
-fit	fˈɪt	sv da
+fish	fˈɪʃ	it ca tr lv fi pl cs hr sl hu af et pt-pt
+fit	fˈɪt	sv da pt-pt
 five	fˈIv	nl sv da it pt ca tr lt lv fi cs sk hr sl hu ro af et
-flag	flˈæɡ	nl
+flag	flˈæɡ	nl pt-pt
 flame	flˈEm	nl
 flames	flˈEmz	nl
-flat	flˈæt	fr
-fleet	flˈit	sv
+flat	flˈæt	fr pt-pt
+fleet	flˈit	sv pt-pt
 flight	flˈIt	nl fr it pt ca cs hu af et
-flood	flˈʌd	fr
-flow	flˈO	sv it lt lv sl hu af et
+flood	flˈʌd	fr pt-pt
+flow	flˈO	sv it lt lv sl hu af et pt-pt
 flower	flˈAər	nl sv fr it pt sk af et
 flowers	flˈAərz	nl sv fr it pt ca pl hu af et
-fly	flˈI	nl es tr lt lv pl cs sk hr sl hu ro af et
+fly	flˈI	nl es tr lt lv pl cs sk hr sl hu ro af et pt-pt
 flying	flˈIɪŋ	fr es it pt
 focus	fˈOkəs	sv da es pt tr lt lv fi pl cs sk sl hu af et
-follow	fˈɒlO	nl sv fr es it ca tr fi pl cs sk hu ro af et
+follow	fˈɒlO	nl sv fr es it ca tr fi pl cs sk hu ro af et pt-pt
 following	fˈɒlOɪŋ	fr it pt
 food	fˈud	fr es pt tr lt lv af et
 foods	fˈudz	sv pt
 foot	fˈʊt	it pt cs sk sl hu ro af et
-football	fˈʊtbˌɔl	nl sv da es it ca tr lt lv fi af et
+football	fˈʊtbˌɔl	nl sv da es it ca tr lt lv fi af et pt-pt
 for	fˈɔr	it cs sk ro af et
 force	fˈɔrs	sv es tr lt lv pl cs sk hr sl hu ro af et
 forces	fˈɔrsɪz	sv pt
 foreign	fˈɒrən	nl sv fr es it pt ca fi pl cs ro af et
-forest	fˈɒrɪst	nl sv it ca tr af et
+forest	fˈɒrɪst	nl sv it ca tr af et pt-pt
 forever	fərˈɛvər	nl sv ca tr sl ro af et
 forge	fˈɔrʤ	nl
 forget	fərɡˈɛt	nl sv fr pt
@@ -969,133 +969,133 @@ foundation	fAndˈEʃən	da lt lv fi cs hr sl hu af et
 four	fˈɔr	sv da pt ca tr ro af et
 fourth	fˈɔrθ	pt
 frame	frˈEm	sv es ca tr fi sk hu af et
-framework	frˈEmwˌɜrk	nl
+framework	frˈEmwˌɜrk	nl pt-pt
 franchise	frˈænʧIz	sv
 francisco	frænsˈɪskO	lt
-free	frˈi	sv ca tr lt lv sk hr sl af et
-freedom	frˈidəm	nl sv da fr es tr lt fi pl cs sk sl hu ro af et
+free	frˈi	sv ca tr lt lv sk hr sl af et pt-pt
+freedom	frˈidəm	nl sv da fr es tr lt fi pl cs sk sl hu ro af et pt-pt
 freelancer	frˈilˌænsər	es it pt ca tr lt lv af et
-freeze	frˈiz	nl
+freeze	frˈiz	nl pt-pt
 french	frˈɛnʧ	nl sv da it pt ca tr lt lv fi pl cs sk hr sl ro af et
-fresh	frˈɛʃ	it fi cs hu
-fried	frˈId	sv
+fresh	frˈɛʃ	it fi cs hu pt-pt
+fried	frˈId	sv pt-pt
 friend	frˈɛnd	da fr es pt ca lv pl sk af et
 friendly	frˈɛndly	nl sv da fr es pt cs ro af et
 friends	frˈɛndz	sv da fr es it pt ca tr lt lv pl cs sk hu ro af et
-friendship	frˈɛndʃɪp	nl
-frog	frˈɔɡ	nl
+friendship	frˈɛndʃɪp	nl pt-pt
+frog	frˈɔɡ	nl pt-pt
 from	frˈʌm	fr pt ca ro
 front	frˈʌnt	pt
 frozen	frˈOzən	sv da ca
-fruit	frˈut	sv it
-fuck	fˈʌk	it tr pl cs sk hu ro af et
-fucked	fˈʌkt	nl sv lv
-fuckin	fˈʌkɪn	da
-fucking	fˈʌkɪŋ	it lt lv fi pl af et
+fruit	frˈut	sv it pt-pt
+fuck	fˈʌk	it tr pl cs sk hu ro af et pt-pt
+fucked	fˈʌkt	nl sv lv pt-pt
+fuckin	fˈʌkɪn	da pt-pt
+fucking	fˈʌkɪŋ	it lt lv fi pl af et pt-pt
 fuel	fjˈuəl	nl sv pt et
-full	fˈʊl	tr lt sk hr sl hu af et
+full	fˈʊl	tr lt sk hr sl hu af et pt-pt
 fun	fˈʌn	nl sv da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 function	fˈʌŋkʃən	pt ca tr lt hr sl hu ro af et
 fund	fˈʌnd	fr pt ca
 funny	fˈʌny	sv it pt fi pl sk hu ro af et
 furious	fjˈʊryəs	nl
 future	fjˈuʧər	nl sv da tr lt lv fi pl cs sk hr sl hu af et
-gallery	ɡˈæləry	sv da es fi hu af et
+gallery	ɡˈæləry	sv da es fi hu af et pt-pt
 gamble	ɡˈæmbəl	nl
 game	ɡˈEm	sv ca tr lt lv af et
 games	ɡˈEmz	sv da it pt ca tr lt lv fi af et
-gaming	ɡˈEmɪŋ	lv
-gang	ɡˈæŋ	hr
-gap	ɡˈæp	da hu
+gaming	ɡˈEmɪŋ	lv pt-pt
+gang	ɡˈæŋ	hr pt-pt
+gap	ɡˈæp	da hu pt-pt
 garage	ɡərˈɒʒ	pt hu
 garden	ɡˈɑrdən	nl
-gardens	ɡˈɑrdənz	ca
+gardens	ɡˈɑrdənz	ca pt-pt
 gas	ɡˈæs	fr pt lt lv pl cs sk hu ro
 gate	ɡˈEt	tr lv
-gathering	ɡˈæðərɪŋ	nl
-gay	ɡˈE	lt pl sl hu
+gathering	ɡˈæðərɪŋ	nl pt-pt
+gay	ɡˈE	lt pl sl hu pt-pt
 gear	ɡˈɪr	tr
 gen	ʤˈɛn	lv
 gender	ʤˈɛndər	sv fr es pt fi cs sk sl hu ro af et
 generation	ʤˌɛnərˈEʃən	nl es pt fi pl sk ro af et
-generic	ʤənˈɛrɪk	ca
+generic	ʤənˈɛrɪk	ca pt-pt
 genius	ʤˈinjəs	nl fr es ca sl hu af et
 gentleman	ʤˈɛntəlmən	nl
 gentlemen	ʤˈɛntəlmən	nl sv
-geographic	ʤˌiəɡrˈæfɪk	sv
+geographic	ʤˌiəɡrˈæfɪk	sv pt-pt
 george	ʤˈɔrʤ	lv
 german	ʤˈɜrmən	nl sv da fr es it pt ca pl af et
-germany	ʤˈɜrməny	nl sv fr tr lt lv fi pl cs sk hu af et
+germany	ʤˈɜrməny	nl sv fr tr lt lv fi pl cs sk hu af et pt-pt
 get	ɡˈɛt	nl fr it pt ca tr lt af et
 gets	ɡˈɛts	nl sv it pt
 getting	ɡˈɛtɪŋ	nl sv it pt sk af et
-ghost	ɡˈOst	sl
+ghost	ɡˈOst	sl pt-pt
 giant	ʤˈIənt	nl sv da pt lv hu af et
 giants	ʤˈIənts	nl sv pt ca
 gift	ɡˈɪft	es it pt ro af et
-gig	ɡˈɪɡ	nl
+gig	ɡˈɪɡ	nl pt-pt
 girl	ɡˈɜrl	nl sv ca tr cs sk ro af et
-girlfriend	ɡˈɜrlfrˌɛnd	nl
-girls	ɡˈɜrlz	sv it ca tr lt lv cs sk hr hu ro af et
+girlfriend	ɡˈɜrlfrˌɛnd	nl pt-pt
+girls	ɡˈɜrlz	sv it ca tr lt lv cs sk hr hu ro af et pt-pt
 give	ɡˈɪv	nl sv fr es it pt tr pl cs sk sl ro af et
 given	ɡˈɪvən	sv pt
 gives	ɡˈɪvz	sv
-glasgow	ɡlˈæskˌO	nl
-glass	ɡlˈæs	nl it tr lt pl sk hr sl hu af et
+glasgow	ɡlˈæskˌO	nl pt-pt
+glass	ɡlˈæs	nl it tr lt pl sk hr sl hu af et pt-pt
 global	ɡlˈObəl	nl cs sl
 globe	ɡlˈOb	sv
-glory	ɡlˈɔry	nl da
+glory	ɡlˈɔry	nl da pt-pt
 go	ɡˈO	sv da pt ca lt lv sk sl ro af et
 goal	ɡˈOl	sv
 goals	ɡˈOlz	pt
-goat	ɡˈOt	sv
-god	ɡˈɒd	fr ca lt lv
+goat	ɡˈOt	sv pt-pt
+god	ɡˈɒd	fr ca lt lv pt-pt
 gods	ɡˈɒdz	pt
 goes	ɡˈOz	sv da fr it pt ca pl hu ro af et
 going	ɡˈOɪŋ	nl sv da fr es it pt tr lv pl hr hu ro af et
-gold	ɡˈOld	da ca lt lv
+gold	ɡˈOld	da ca lt lv pt-pt
 golden	ɡˈOldən	ca
 gone	ɡˈɔn	nl sv da it pt lt af et
 gonna	ɡˈənə	nl sv da fr es pt tr lt lv fi pl sk hu ro af et
 good	ɡˈʊd	nl fr es it pt tr lt lv pl cs sk hr sl hu ro af et
-goodbye	ɡʊdbˈI	nl sv it ca
+goodbye	ɡʊdbˈI	nl sv it ca pt-pt
 gospel	ɡˈɒspəl	nl
 got	ɡˈɒt	nl sv fr pt lt lv af et
 gotta	ɡˈɒtə	nl da pt pl sk af et
 government	ɡˈʌvərmənt	nl sv da es it pt pl ro af et
 grace	ɡrˈEs	lt
 grade	ɡrˈEd	nl
-grammy	ɡrˈæmy	nl
-graphic	ɡrˈæfɪk	nl
-graphics	ɡrˈæfɪks	nl sv
-grass	ɡrˈæs	nl ca
-gravity	ɡrˈævɪty	nl sv
-great	ɡrˈEt	nl sv da fr it ca tr pl sk hr sl hu ro af et
+grammy	ɡrˈæmy	nl pt-pt
+graphic	ɡrˈæfɪk	nl pt-pt
+graphics	ɡrˈæfɪks	nl sv pt-pt
+grass	ɡrˈæs	nl ca pt-pt
+gravity	ɡrˈævɪty	nl sv pt-pt
+great	ɡrˈEt	nl sv da fr it ca tr pl sk hr sl hu ro af et pt-pt
 greater	ɡrˈEtər	nl sv
 greatest	ɡrˈEtɪst	nl sv pt cs
-greece	ɡrˈis	nl ca
+greece	ɡrˈis	nl ca pt-pt
 greek	ɡrˈik	it pt
-greens	ɡrˈinz	nl
-grid	ɡrˈɪd	da
+greens	ɡrˈinz	nl pt-pt
+grid	ɡrˈɪd	da pt-pt
 gross	ɡrˈOs	nl pt
 ground	ɡrˈAnd	nl sv fr it pt ca pl af et
 group	ɡrˈup	nl it pt ca tr lv cs af et
 groups	ɡrˈups	pt ca
-grow	ɡrˈO	nl sv
+grow	ɡrˈO	nl sv pt-pt
 growing	ɡrˈOɪŋ	pt
-growth	ɡrˈOθ	nl sv fr it fi af et
+growth	ɡrˈOθ	nl sv fr it fi af et pt-pt
 guard	ɡˈɑrd	nl sv da it pt ca ro af et
 guardian	ɡˈɑrdyən	lv
-guess	ɡˈɛs	nl it pl
-guest	ɡˈɛst	nl sv hu
+guess	ɡˈɛs	nl it pl pt-pt
+guest	ɡˈɛst	nl sv hu pt-pt
 guide	ɡˈId	nl es ca lt lv fi pl sk sl hu ro af et
-guild	ɡˈɪld	nl
-guilty	ɡˈɪlty	nl sv
+guild	ɡˈɪld	nl pt-pt
+guilty	ɡˈɪlty	nl sv pt-pt
 guitar	ɡɪtˈɑr	nl sv
 gulf	ɡˈʌlf	pt
 gun	ɡˈʌn	sv da fr es it pt ca lt lv fi pl cs sk hr sl hu af et
-guns	ɡˈʌnz	nl fr it lt lv af et
-gut	ɡˈʌt	sv
+guns	ɡˈʌnz	nl fr it lt lv af et pt-pt
+gut	ɡˈʌt	sv pt-pt
 guy	ɡˈI	nl sv da it pt ca tr lt fi pl cs sk hr sl hu af et
 guys	ɡˈIz	nl da fr it pt pl af et
 gym	ʤˈɪm	pt ca lv hu
@@ -1104,31 +1104,31 @@ hacker	hˈækər	es it pt ca tr lt lv af et
 had	hˈæd	sv fr es it pt tr lt lv fi hu ro et
 hair	hˈɛr	sv es it pt ca tr fi pl cs sk hu ro af et
 half	hˈæf	sv da fr es it pt ca tr lv fi pl cs sk hu ro et
-hall	hˈɔl	lt
+hall	hˈɔl	lt pt-pt
 hand	hˈænd	da es pt ca
 handle	hˈændəl	nl
-handled	hˈændəld	sv
+handled	hˈændəld	sv pt-pt
 hands	hˈændz	da fr es it pt hu ro af et
 hang	hˈæŋ	it pt
 happened	hˈæpənd	pt
-happiness	hˈæpynəs	hu
-happy	hˈæpy	es tr lt
+happiness	hˈæpynəs	hu pt-pt
+happy	hˈæpy	es tr lt pt-pt
 hard	hˈɑrd	pt
-harmony	hˈɑrməny	sv ca
-harvest	hˈɑrvɪst	sv
+harmony	hˈɑrməny	sv ca pt-pt
+harvest	hˈɑrvɪst	sv pt-pt
 has	hˈæz	nl sv da fr it pt lt lv fi sk hr sl ro af et
-hashtag	hˈæʃtˌæɡ	it ca tr lt lv fi af et
-hat	hˈæt	nl lt fi sk hr sl af et
+hashtag	hˈæʃtˌæɡ	it ca tr lt lv fi af et pt-pt
+hat	hˈæt	nl lt fi sk hr sl af et pt-pt
 hate	hˈEt	nl sv es it pt lv fi cs sk hu ro af
 have	hˈæv	sv es it pt ca tr lt lv fi pl cs sk hr sl hu ro et
-hazard	hˈæzərd	sv
+hazard	hˈæzərd	sv pt-pt
 he	hˈi	nl da fr it pt lt lv cs sk hr sl hu ro
 head	hˈɛd	nl sv fr es pt ca tr af
 heads	hˈɛdz	nl sv pt
-healing	hˈilɪŋ	nl
+healing	hˈilɪŋ	nl pt-pt
 health	hˈɛlθ	nl da fr es it pt ca tr lt lv pl cs sk hr sl hu ro af et
-healthcare	hˈɛlθkˌɛr	nl sv
-healthy	hˈɛlθy	nl
+healthcare	hˈɛlθkˌɛr	nl sv pt-pt
+healthy	hˈɛlθy	nl pt-pt
 hear	hˈɪr	nl sv da fr pt pl sk ro af et
 heard	hˈɜrd	nl sv fr pt hu af et
 heart	hˈɑrt	nl sv da fr es pt hu ro af et
@@ -1136,61 +1136,61 @@ hearts	hˈɑrts	nl sv fr es pt af et
 heat	hˈit	fr es it pt ca lt lv fi pl cs sk sl hu ro af et
 heaven	hˈɛvən	nl sv fr es it pt ro af et
 heavy	hˈɛvy	sv fr pt ca tr lt af et
-height	hˈIt	nl it ro
+height	hˈIt	nl it ro pt-pt
 held	hˈɛld	pt
 hell	hˈɛl	es it pt ca tr pl sk hr hu af
-hello	həlˈO	sv ca lt
+hello	həlˈO	sv ca lt pt-pt
 help	hˈɛlp	es pt tr
 her	hˈɜr	sv fr pt ca fi sk hu ro af et
-herald	hˈɛrəld	sv
+herald	hˈɛrəld	sv pt-pt
 here	hˈɪr	da es it pt ca tr lt lv fi pl cs sk hr sl ro et
 heritage	hˈɛrɪtɪʤ	nl sv
 hero	hˈɪrO	sv da es ca tr lt pl cs sk sl ro af et
 hi	hˈI	sv lt lv fi cs af et
-hidden	hˈɪdən	lt
+hidden	hˈɪdən	lt pt-pt
 hide	hˈId	nl pt
 high	hˈI	sv it pt ca tr lt lv fi af et
 higher	hˈIər	sv pt fi
-highlights	hˈIlˌIts	nl sv
-highway	hˈIwˌE	nl sv fr es pl sk ro af et
-hill	hˈɪl	lt
-hills	hˈɪlz	ca
+highlights	hˈIlˌIts	nl sv pt-pt
+highway	hˈIwˌE	nl sv fr es pl sk ro af et pt-pt
+hill	hˈɪl	lt pt-pt
+hills	hˈɪlz	ca pt-pt
 him	hˈɪm	da fr es pt tr pl af et
 hipster	hˈɪpstər	es pt ca tr
 his	hˈɪz	sv da fr es it pt lt lv pl hr hu ro af et
-historic	hɪstˈɒrɪk	ca
+historic	hɪstˈɒrɪk	ca pt-pt
 history	hˈɪstəry	sv da pt ca tr lt fi pl hu ro af et
-hit	hˈɪt	es tr
-hits	hˈɪts	es
+hit	hˈɪt	es tr pt-pt
+hits	hˈɪts	es pt-pt
 hockey	hˈɒky	pt ca tr lt lv af et
 hold	hˈOld	fr es pt pl
 holding	hˈOldɪŋ	es it pt lv fi pl cs hr hu af et
-holds	hˈOldz	da
+holds	hˈOldz	da pt-pt
 hole	hˈOl	sv da es pt lt fi et
 holiday	hˈɒlɪdˌE	nl sv da it pt ca tr pl cs sl af et
-hollow	hˈɒlO	nl
+hollow	hˈɒlO	nl pt-pt
 holy	hˈOly	sv da es pt fi pl hu af et
 home	hˈOm	sv da tr lt lv pl cs sk hr sl hu ro af et
 homemade	hOmmˈEd	nl
 homes	hˈOmz	fr
-honey	hˈʌny	nl ca cs
-hong	hˈɔŋ	lv
+honey	hˈʌny	nl ca cs pt-pt
+hong	hˈɔŋ	lv pt-pt
 honor	ˈɒnər	nl sv pt tr fi cs sl ro af et
-hook	hˈʊk	es it sl
+hook	hˈʊk	es it sl pt-pt
 hope	hˈOp	sv da es it pt ca tr lt lv fi pl cs sk hr sl hu ro et
 horizon	hərˈIzən	ca
 horse	hˈɔrs	sv es it pt hu ro af et
-hospitality	hˌɒspɪtˈælɪty	nl
-hospitals	hˈɒspˌɪtəlz	da
+hospitality	hˌɒspɪtˈælɪty	nl pt-pt
+hospitals	hˈɒspˌɪtəlz	da pt-pt
 host	hˈOst	da es pt ca hu af et
-hotels	hOtˈɛlz	sv da
+hotels	hOtˈɛlz	sv da pt-pt
 hour	ˈAər	nl sv da fr es it pt ca fi cs sl ro af et
 hours	ˈAərz	nl sv da fr es it pt ca pl ro af et
 house	hˈAs	sv it pt ca tr lt lv af et
 houses	hˈAsɪz	nl pt
-housing	hˈAzɪŋ	sv
+housing	hˈAzɪŋ	sv pt-pt
 how	hˈA	nl sv da fr it pt ca tr lt lv fi pl sk hr sl hu ro af et
-huh	hˈʌ	fr
+huh	hˈʌ	fr pt-pt
 human	hjˈumən	nl sv da fr es it pt ca tr lt lv fi pl cs sk sl hu ro af et
 hundred	hˈʌndrəd	pt
 hung	hˈʌŋ	pt
@@ -1200,21 +1200,21 @@ hurricane	hˈɜrɪkˌEn	nl sv ca
 hurt	hˈɜrt	da pt
 ice	ˈIs	nl sv da es it ca lt lv fi cs sk hr sl ro af et
 ideas	Idˈiəz	sv da it pt ca af et
-identity	Idˈɛntɪty	nl it
-if	ˈɪf	sv da tr
-ill	ˈɪl	da it ca
-illegal	ɪlˈiɡəl	sv da
-illinois	ˌɪlɪnˈY	nl hr
+identity	Idˈɛntɪty	nl it pt-pt
+if	ˈɪf	sv da tr pt-pt
+ill	ˈɪl	da it ca pt-pt
+illegal	ɪlˈiɡəl	sv da pt-pt
+illinois	ˌɪlɪnˈY	nl hr pt-pt
 image	ˈɪmɪʤ	nl sv da es it ca lt lv fi af et
 images	ˈɪmɪʤɪz	nl da es it ca lt lv pl sk hr sl af et
 imagine	ɪmˈæʤɪn	nl sv lv hu
-impact	ɪmpˈækt	da pl sk hu
+impact	ɪmpˈækt	da pl sk hu pt-pt
 important	ɪmpˈɔrtənt	da pt
 impossible	ɪmpˈɒsəbəl	nl sv it pt hu af et
-inch	ˈɪnʧ	sv fr
+inch	ˈɪnʧ	sv fr pt-pt
 including	ɪnklˈudɪŋ	pt
 incredible	ɪnkrˈɛdəbəl	nl pt
-indeed	ɪndˈid	sv
+indeed	ɪndˈid	sv pt-pt
 independence	ˌɪndɪpˈɛndəns	nl sv da pt ca af et
 independent	ˌɪndɪpˈɛndənt	da pt
 indianapolis	ˌɪndyənˈæpəlɪs	nl
@@ -1229,7 +1229,7 @@ initial	ɪnˈɪʃəl	sv
 initiative	ɪnˈɪʃətɪv	nl it pt ca lv af et
 inner	ˈɪnər	pt
 innocent	ˈɪnəsənt	pt
-innovation	ˌɪnəvˈEʃən	nl ca
+innovation	ˌɪnəvˈEʃən	nl ca pt-pt
 insane	ɪnsˈEn	sv
 inside	ɪnsˈId	nl sv fr es it pt ca fi pl cs sk hu ro af et
 inspiration	ˌɪnspərˈEʃən	nl
@@ -1239,7 +1239,7 @@ institute	ˈɪnstɪtˌut	sv da hu
 institution	ˌɪnstɪtˈuʃən	pt
 insurance	ɪnʃˈʊrəns	nl lt lv sk ro af et
 intelligence	ɪntˈɛlɪʤəns	nl sv da es pt pl sk hu af et
-intelligent	ɪntˈɛlɪʤənt	ca
+intelligent	ɪntˈɛlɪʤənt	ca pt-pt
 interactive	ˌɪntərˈæktɪv	nl
 interest	ˈɪntrəst	nl fr it pt
 interior	ɪntˈɪryər	nl sv
@@ -1251,32 +1251,32 @@ invasion	ɪnvˈEʒən	nl
 investigation	ˌɪnvˌɛstɪɡˈEʃən	nl
 investment	ɪnvˈɛstmənt	pt ca
 invisible	ɪnvˈɪzəbəl	nl
-iowa	ˈIəwə	nl ca hu
-iraq	ɪrˈɒk	nl sv
+iowa	ˈIəwə	nl ca hu pt-pt
+iraq	ɪrˈɒk	nl sv pt-pt
 ireland	ˈIərlənd	nl fr pt
 irish	ˈIrɪʃ	sv fr pt cs ro af et
 iron	ˈIərn	nl da lt hr sl af et
 is	ˈɪz	fr it lt lv hr ro
-islamic	ɪzlˈɒmɪk	nl
-island	ˈIlənd	lv fi sl hu
-islands	ˈIləndz	nl sv ca lv cs sk af et
+islamic	ɪzlˈɒmɪk	nl pt-pt
+island	ˈIlənd	lv fi sl hu pt-pt
+islands	ˈIləndz	nl sv ca lv cs sk af et pt-pt
 issue	ˈɪʃu	sv pt
 issues	ˈɪʃuz	nl sv da es pt ca af et
-it	ˈɪt	sv da fr fi
+it	ˈɪt	sv da fr fi pt-pt
 italian	ɪtˈæljən	nl sv da
-italy	ˈɪtəly	nl sv
+italy	ˈɪtəly	nl sv pt-pt
 item	ˈItəm	es ca lt hu
 items	ˈItəmz	fr es pt
-its	ˈɪts	da fr hu
-jack	ʤˈæk	lv
-jacket	ʤˈækɪt	sv ca
-jackson	ʤˈæksən	lt
+its	ˈɪts	da fr hu pt-pt
+jack	ʤˈæk	lv pt-pt
+jacket	ʤˈækɪt	sv ca pt-pt
+jackson	ʤˈæksən	lt pt-pt
 james	ʤˈEmz	lt lv
 january	ʤˈænjuˌɛry	nl fr es pt ca lv hr ro af et
 japanese	ʤˌæpənˈiz	nl sv da lt
 jazz	ʤˈæz	pt ca tr lt lv fi af et
-jerk	ʤˈɜrk	sv
-jets	ʤˈɛts	nl ca
+jerk	ʤˈɜrk	sv pt-pt
+jets	ʤˈɛts	nl ca pt-pt
 jewish	ʤˈuɪʃ	pt
 jim	ʤˈɪm	lv
 job	ʤˈɒb	sv it pt tr lt lv fi af et
@@ -1286,109 +1286,109 @@ johnson	ʤˈɒnsən	lv
 johnston	ʤˈɒnstən	nl
 join	ʤˈYn	nl sv da fr pt af et
 joint	ʤˈYnt	nl sv es it pt af et
-joke	ʤˈOk	sv pl
+joke	ʤˈOk	sv pl pt-pt
 jones	ʤˈOnz	lv
 jordan	ʤˈɔrdən	lt
 journal	ʤˈɜrnəl	lv hr sl
 journey	ʤˈɜrny	nl sv fr it pt ca ro af et
-joy	ʤˈY	ca
+joy	ʤˈY	ca pt-pt
 judge	ʤˈʌʤ	nl sv pt ca
 juice	ʤˈus	pt pl
 july	ʤulˈI	nl sv fr es it pt ca lv sk hu ro af et
-jump	ʤˈʌmp	nl sv da it ca lv fi pl cs sk ro af et
+jump	ʤˈʌmp	nl sv da it ca lv fi pl cs sk ro af et pt-pt
 jumping	ʤˈʌmpɪŋ	nl pt
 june	ʤˈun	nl sv fr es it pt ca tr lv fi pl cs sk hr sl hu af et
 jungle	ʤˈʌŋɡəl	sv
 just	ʤˈʌst	nl da es it pt tr lt pl sk hr sl hu af
 justice	ʤˈʌstɪs	nl sv da es it ca tr fi pl sk sl hu ro af et
 justin	ʤˈʌstɪn	lv
-kate	kˈEt	lv
+kate	kˈEt	lv pt-pt
 keep	kˈip	sv da es it pt ca tr lt lv pl cs sk hr sl hu ro af et
-kentucky	kəntˈʌky	nl
+kentucky	kəntˈʌky	nl pt-pt
 key	kˈi	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-keys	kˈiz	nl sv es it ca ro af et
-kick	kˈɪk	it tr pl cs ro af et
-kid	kˈɪd	sv tr
-kids	kˈɪdz	da fr it tr lt lv hr hu ro af et
+keys	kˈiz	nl sv es it ca ro af et pt-pt
+kick	kˈɪk	it tr pl cs ro af et pt-pt
+kid	kˈɪd	sv tr pt-pt
+kids	kˈɪdz	da fr it tr lt lv hr hu ro af et pt-pt
 kill	kˈɪl	sv fr it pt tr pl sk hu af
-killer	kˈɪlər	es ca pl hu
-killing	kˈɪlɪŋ	sv it hu
+killer	kˈɪlər	es ca pl hu pt-pt
+killing	kˈɪlɪŋ	sv it hu pt-pt
 kills	kˈɪlz	pt
 kind	kˈInd	fr es pt lt
-kinda	kˈɪndə	sv
-kinds	kˈIndz	nl
-king	kˈɪŋ	lt lv
-kingdom	kˈɪŋdəm	da es it pl sk ro af et
-kings	kˈɪŋz	ca
-kiss	kˈɪs	tr lt hr sl
+kinda	kˈɪndə	sv pt-pt
+kinds	kˈIndz	nl pt-pt
+king	kˈɪŋ	lt lv pt-pt
+kingdom	kˈɪŋdəm	da es it pl sk ro af et pt-pt
+kings	kˈɪŋz	ca pt-pt
+kiss	kˈɪs	tr lt hr sl pt-pt
 kitchen	kˈɪʧən	da es it pt ca fi pl hu ro af et
 knew	nˈu	sv pt
 knife	nˈIf	nl sv pt
-knights	nˈIts	nl
-knock	nˈɒk	it
+knights	nˈIts	nl pt-pt
+knock	nˈɒk	it pt-pt
 know	nˈO	nl sv da es it pt ca tr lt lv fi pl sk hr sl hu ro af et
 knowledge	nˈɒlɪʤ	nl sv fr es it pt ro af et
 known	nˈOn	sv pt
 knows	nˈOz	nl sv pt
-korean	kɔrˈiən	sv
-lab	lˈæb	sv fi pl cs hu af et
+korean	kɔrˈiən	sv pt-pt
+lab	lˈæb	sv fi pl cs hu af et pt-pt
 label	lˈEbəl	sv cs hu
 labor	lˈEbər	nl sv fr it
 labour	lˈEbər	it
 ladies	lˈEdyz	sv fr it pt fi af et
-lady	lˈEdy	lt lv
-lake	lˈEk	es lt lv pl
-lamb	lˈæm	nl
-land	lˈænd	ca tr
-landing	lˈændɪŋ	fr it hu
+lady	lˈEdy	lt lv pt-pt
+lake	lˈEk	es lt lv pl pt-pt
+lamb	lˈæm	nl pt-pt
+land	lˈænd	ca tr pt-pt
+landing	lˈændɪŋ	fr it hu pt-pt
 landscape	lˈændskˌEp	nl ca
 lane	lˈEn	lt
 language	lˈæŋɡwɪʤ	nl sv da es it pt ca tr lt lv fi pl sk hr sl hu ro af et
 languages	lˈæŋɡwɪʤɪz	sv fr it pt
-laptop	lˈæptˌɒp	it tr lt
+laptop	lˈæptˌɒp	it tr lt pt-pt
 large	lˈɑrʤ	nl sv da pt ca lv pl sk hu ro af et
 laser	lˈEzər	ca
-last	lˈæst	tr hu
+last	lˈæst	tr hu pt-pt
 late	lˈEt	sv fi pl sk
 later	lˈEtər	sv pt ro
-latest	lˈEtɪst	nl
+latest	lˈEtɪst	nl pt-pt
 latin	lˈætən	fi pl
-launch	lˈɔnʧ	nl
+launch	lˈɔnʧ	nl pt-pt
 law	lˈɔ	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 laws	lˈɔz	pt
-lay	lˈE	sv es sk hu
-layer	lˈEər	it
-layout	lˈEˌAt	nl
+lay	lˈE	sv es sk hu pt-pt
+layer	lˈEər	it pt-pt
+layout	lˈEˌAt	nl pt-pt
 lead	lˈɛd	nl sv fr pt
 leader	lˈidər	sv pt fi
-leaders	lˈidərz	nl it ro
+leaders	lˈidərz	nl it ro pt-pt
 leadership	lˈidərʃˌɪp	nl sv pt
-leading	lˈidɪŋ	nl
-leads	lˈidz	nl
-leaf	lˈif	nl sv ca
+leading	lˈidɪŋ	nl pt-pt
+leads	lˈidz	nl pt-pt
+leaf	lˈif	nl sv ca pt-pt
 league	lˈiɡ	tr lt lv fi pl sk hr sl af et
 lean	lˈin	ca
-leap	lˈip	nl
+leap	lˈip	nl pt-pt
 learn	lˈɜrn	nl fr pt
 learning	lˈɜrnɪŋ	nl sv da fr it pt ca lt fi cs hr hu af et
-least	lˈist	nl sv pl
-leather	lˈɛðər	nl
+least	lˈist	nl sv pl pt-pt
+leather	lˈɛðər	nl pt-pt
 leave	lˈiv	nl sv fr es it pt ca tr lt lv fi pl sk hr hu ro af et
-leaving	lˈivɪŋ	sv
-led	lˈɛd	tr lt
-lee	lˈi	lv
-left	lˈɛft	fr tr
+leaving	lˈivɪŋ	sv pt-pt
+led	lˈɛd	tr lt pt-pt
+lee	lˈi	lv pt-pt
+left	lˈɛft	fr tr pt-pt
 leg	lˈɛɡ	pt
-legacy	lˈɛɡəsy	nl sv fr sk
-legend	lˈɛʤənd	tr fi sk hu
-legs	lˈɛɡz	nl da
+legacy	lˈɛɡəsy	nl sv fr sk pt-pt
+legend	lˈɛʤənd	tr fi sk hu pt-pt
+legs	lˈɛɡz	nl da pt-pt
 leisure	lˈɛʒər	nl
-less	lˈɛs	it sk
+less	lˈɛs	it sk pt-pt
 let	lˈɛt	sv pt tr lt
 letter	lˈɛtər	fr pt
 letters	lˈɛtərz	fr pt ca
 level	lˈɛvəl	fr pt ca tr sk sl af et
-lewis	lˈuɪs	lt
+lewis	lˈuɪs	lt pt-pt
 liar	lˈIər	sv
 liberal	lˈɪbˌɜrəl	nl
 library	lˈIbrɛry	nl sv da fr es pt ca lv fi ro af et
@@ -1397,74 +1397,74 @@ lie	lˈI	nl da es it pt lt pl hu ro af et
 lies	lˈIz	da pt
 life	lˈIf	nl sv da it pt ca tr lt lv fi af et
 lifetime	lˈIftˌIm	nl
-light	lˈIt	nl sv ca tr lt lv af et
-lightning	lˈItnɪŋ	nl
-lights	lˈIts	nl sv fr ca lv hu af et
-like	lˈIk	sv it ca tr lt lv fi af et
-likes	lˈIks	sv da fr it ca af et
+light	lˈIt	nl sv ca tr lt lv af et pt-pt
+lightning	lˈItnɪŋ	nl pt-pt
+lights	lˈIts	nl sv fr ca lv hu af et pt-pt
+like	lˈIk	sv it ca tr lt lv fi af et pt-pt
+likes	lˈIks	sv da fr it ca af et pt-pt
 lime	lˈIm	nl
-limit	lˈɪmɪt	fr
+limit	lˈɪmɪt	fr pt-pt
 limited	lˈɪmɪtɪd	nl da fr pt tr fi sk af et
 lincoln	lˈɪŋkən	lv
 line	lˈIn	nl ca tr lt lv fi hr sl af et
 lines	lˈInz	nl sv da fr it pt sk af et
-lip	lˈɪp	sv
-liquid	lˈɪkwɪd	lv
-list	lˈɪst	tr hu
+lip	lˈɪp	sv pt-pt
+liquid	lˈɪkwɪd	lv pt-pt
+list	lˈɪst	tr hu pt-pt
 listen	lˈɪsən	nl sv fr es it pt ca tr pl sk af et
-literally	lˈɪtərəly	sv
+literally	lˈɪtərəly	sv pt-pt
 literature	lˈɪtərəʧər	pt
-little	lˈɪtəl	nl sv it tr lt lv fi pl cs sk hr sl hu ro af et
+little	lˈɪtəl	nl sv it tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
 lives	lˈɪvz	nl fr es pt pl af et
-living	lˈɪvɪŋ	it ca lt lv sl hu af et
+living	lˈɪvɪŋ	it ca lt lv sl hu af et pt-pt
 lmao	lmˈA	fr
 loan	lˈOn	ro
 location	lOkˈEʃən	nl sv da pt
-lock	lˈɒk	sl hu ro
+lock	lˈɒk	sl hu ro pt-pt
 lockdown	lˈɒkdˌAn	es it pt ca tr lt lv fi af et
 lodge	lˈɒʤ	ca
-logic	lˈɒʤɪk	nl sv fr es ca cs af et
+logic	lˈɒʤɪk	nl sv fr es ca cs af et pt-pt
 lol	lˈɔl	da lv cs sk hu af et
-lonely	lˈOnly	sv
-long	lˈɔŋ	it lt lv hr hu ro et
+lonely	lˈOnly	sv pt-pt
+long	lˈɔŋ	it lt lv hr hu ro et pt-pt
 longer	lˈɔŋɡər	fr
-look	lˈʊk	es tr lt lv
+look	lˈʊk	es tr lt lv pt-pt
 looking	lˈʊkɪŋ	it pt lv fi sk af et
 looks	lˈʊks	fr es pt pl
-loop	lˈup	hu
+loop	lˈup	hu pt-pt
 loose	lˈus	nl da pt
 lose	lˈuz	nl es pt fi
-lost	lˈɔst	hu
+lost	lˈɔst	hu pt-pt
 lot	lˈɒt	sv pt lt
-loud	lˈAd	nl da
+loud	lˈAd	nl da pt-pt
 louis	lˈuɪs	lt lv
 love	lˈʌv	sv it pt ca tr lt lv fi af et
 lovely	lˈʌvly	nl sv da pt ro af et
 lover	lˈʌvər	ca
 loves	lˈʌvz	nl sv da ca
-loving	lˈʌvɪŋ	hu
-low	lˈO	nl sv da es it tr lt lv fi pl cs sl hu ro af et
-lower	lˈOər	nl sv fr it
-lt	ˌɛltˈi	ca
-luck	lˈʌk	it pl
-lucky	lˈʌky	pl hu
-lyrics	lˈɪrɪks	da
+loving	lˈʌvɪŋ	hu pt-pt
+low	lˈO	nl sv da es it tr lt lv fi pl cs sl hu ro af et pt-pt
+lower	lˈOər	nl sv fr it pt-pt
+lt	ˌɛltˈi	ca pt-pt
+luck	lˈʌk	it pl pt-pt
+lucky	lˈʌky	pl hu pt-pt
+lyrics	lˈɪrɪks	da pt-pt
 machine	məʃˈin	sv da pt ca tr lt lv fi pl cs sk sl ro af et
 machines	məʃˈinz	sv
-mad	mˈæd	nl sv lt lv pl cs sk hr sl af et
+mad	mˈæd	nl sv lt lv pl cs sk hr sl af et pt-pt
 made	mˈEd	sv da es pt ca tr lt lv pl cs sk hr sl hu ro et
-madness	mˈædnəs	nl sv
+madness	mˈædnəs	nl sv pt-pt
 magazine	mˈæɡəzˌin	sv da tr lt lv sk sl hu af et
-magic	mˈæʤɪk	nl sv tr hr sl af et
+magic	mˈæʤɪk	nl sv tr hr sl af et pt-pt
 magnitude	mˈæɡnɪtˌud	nl
 main	mˈEn	sv pt tr pl cs sk sl hu af et
 mainstream	mˈEnstrˌim	ca
 major	mˈEʤər	nl es it tr lt lv fi af et
-make	mˈEk	da es it ca tr lt lv af et
-maker	mˈEkər	sv da
-makers	mˈEkərz	ca
+make	mˈEk	da es it ca tr lt lv af et pt-pt
+maker	mˈEkər	sv da pt-pt
+makers	mˈEkərz	ca pt-pt
 makes	mˈEks	nl it pt fi pl sk hu af et
-makeup	mˈEkˌʌp	nl sv it
+makeup	mˈEkˌʌp	nl sv it pt-pt
 making	mˈEkɪŋ	sv da es it pt ca lt lv fi pl hu ro af et
 male	mˈEl	nl sv fi sk
 males	mˈElz	da
@@ -1472,30 +1472,30 @@ man	mˈæn	tr fi pl sk hr sl hu et
 manage	mˈænɪʤ	nl
 management	mˈænəʤmənt	sv da pt ca tr lt lv fi af et
 manager	mˈænəʤər	pt fi
-managing	mˈænəʤɪŋ	nl
+managing	mˈænəʤɪŋ	nl pt-pt
 mansion	mˈænʃən	nl
 manual	mˈænjuəl	nl hu
 manufacturing	mˌænjufˈækʧərɪŋ	nl pt
-many	mˈɛny	sv ca lt fi pl hu ro af et
+many	mˈɛny	sv ca lt fi pl hu ro af et pt-pt
 map	mˈæp	sv da pt tr lt lv fi sk hr hu ro af et
-maps	mˈæps	hu
+maps	mˈæps	hu pt-pt
 march	mˈɑrʧ	nl sv fr pt lv fi pl sk ro af et
 margin	mˈɑrʤɪn	nl
 marine	mərˈin	sv lv sk
 maritime	mˈɛrɪtˌIm	nl
 market	mˈɑrkɪt	da fr pt ca hu ro af et
-markets	mˈɑrkɪts	sv
-marks	mˈɑrks	hu
+markets	mˈɑrkɪts	sv pt-pt
+marks	mˈɑrks	hu pt-pt
 married	mˈɛryd	pt
-maryland	mˈɛrɪlənd	nl
-mass	mˈæs	lt pl sk sl hu af
-massachusetts	mˌæsəʧˈusəts	sv
+maryland	mˈɛrɪlənd	nl pt-pt
+mass	mˈæs	lt pl sk sl hu af pt-pt
+massachusetts	mˌæsəʧˈusəts	sv pt-pt
 massive	mˈæsɪv	nl sv pt sk
 match	mˈæʧ	es pt ca lt fi af et
 matches	mˈæʧɪz	nl
 mate	mˈEt	sv lv
 materials	mətˈɪryəlz	pt
-math	mˈæθ	da ca
+math	mˈæθ	da ca pt-pt
 matter	mˈætər	pt pl sk ro
 matters	mˈætərz	it pt
 may	mˈE	sv da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
@@ -1504,7 +1504,7 @@ me	mˈi	sv da lt lv hu ro af
 meal	mˈil	sv tr
 mean	mˈin	nl sv da fr es it pt tr lt fi pl cs sk hu ro af et
 means	mˈinz	nl sv it pt
-meat	mˈit	nl sv fr
+meat	mˈit	nl sv fr pt-pt
 mechanical	mɪkˈænɪkəl	nl
 medal	mˈɛdəl	nl
 medical	mˈɛdɪkəl	nl da tr lt lv fi pl cs sk hr sl hu af et
@@ -1518,68 +1518,68 @@ memory	mˈɛməry	nl sv da fr pt ca tr lt ro af et
 men	mˈɛn	fr
 mental	mˈɛntəl	tr
 mention	mˈɛnʃən	pt
-merchant	mˈɜrʧənt	sv
+merchant	mˈɜrʧənt	sv pt-pt
 mere	mˈɪr	nl
-merit	mˈɛrɪt	ca
-mess	mˈɛs	it
+merit	mˈɛrɪt	ca pt-pt
+mess	mˈɛs	it pt-pt
 message	mˈɛsɪʤ	nl sv da it pt lv fi af et
-met	mˈɛt	sv
+met	mˈɛt	sv pt-pt
 metal	mˈɛtəl	nl
-method	mˈɛθəd	nl fr sk
+method	mˈɛθəd	nl fr sk pt-pt
 mexican	mˈɛksɪkən	da
 miami	mIˈæmy	lv
 michigan	mˈɪʃɪɡən	sv ca
-mid	mˈɪd	sv da fr
+mid	mˈɪd	sv da fr pt-pt
 middle	mˈɪdəl	nl sv da es it pt ca pl hu ro af et
-midnight	mˈɪdnˌIt	nl da es hu
+midnight	mˈɪdnˌIt	nl da es hu pt-pt
 might	mˈIt	nl sv fr pt pl sk af et
-mighty	mˈIty	nl sv
+mighty	mˈIty	nl sv pt-pt
 mile	mˈIl	nl sv es it pt af et
 miles	mˈIlz	nl sv ca lv fi pl cs hu af et
-military	mˈɪlɪtˌɛry	sv pl
-milk	mˈɪlk	tr
-mill	mˈɪl	sl hu
-miller	mˈɪlər	lt
-millions	mˈɪljənz	ca
+military	mˈɪlɪtˌɛry	sv pl pt-pt
+milk	mˈɪlk	tr pt-pt
+mill	mˈɪl	sl hu pt-pt
+miller	mˈɪlər	lt pt-pt
+millions	mˈɪljənz	ca pt-pt
 mind	mˈInd	nl sv da fr es pt ca tr lt pl cs sk hr sl ro af
-minded	mˈIndɪd	nl
-minds	mˈIndz	nl sv da it
+minded	mˈIndɪd	nl pt-pt
+minds	mˈIndz	nl sv da it pt-pt
 mine	mˈIn	nl sv lt hu
-mining	mˈInɪŋ	fr es it ro
-ministry	mˈɪnɪstry	ca
-minnesota	mˌɪnɪsˈOtə	hu
+mining	mˈInɪŋ	fr es it ro pt-pt
+ministry	mˈɪnɪstry	ca pt-pt
+minnesota	mˌɪnɪsˈOtə	hu pt-pt
 minor	mˈInər	nl fr ca sk
 minutes	mˈɪnɪts	nl sv da it pt ca lv fi sl ro af et
 miracle	mˈɪrəkəl	nl sv
 mirror	mˈɪrər	tr sk ro
-miss	mˈɪs	tr lt
+miss	mˈɪs	tr lt pt-pt
 mission	mˈɪʃən	nl es pt ca fi pl cs sk hu ro af et
 missouri	mɪzˈʊry	nl
-mistake	mɪstˈEk	sv
+mistake	mɪstˈEk	sv pt-pt
 mix	mˈɪks	ca
 mixed	mˈɪkst	pt hu
-mob	mˈɒb	sv
+mob	mˈɒb	sv pt-pt
 mobile	mˈObəl	sv lv hr
-mobility	mObˈɪlɪty	nl
+mobility	mObˈɪlɪty	nl pt-pt
 mode	mˈOd	tr
 model	mˈɒdəl	sv pt
-models	mˈɒdəlz	nl fr
+models	mˈɒdəlz	nl fr pt-pt
 modern	mˈɒdərn	pt
 mom	mˈɒm	da fr pt ca
 moments	mˈOmənts	sv da pt
 money	mˈʌny	sv fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-monitoring	mˈɒnɪtərɪŋ	hr hu
-monitors	mˈɒnɪtərz	nl
+monitoring	mˈɒnɪtərɪŋ	hr hu pt-pt
+monitors	mˈɒnɪtərz	nl pt-pt
 monster	mˈɒnstər	ca
 month	mˈʌnθ	da pt ro
-mood	mˈud	fr hu
-moon	mˈun	lv
+mood	mˈud	fr hu pt-pt
+moon	mˈun	lv pt-pt
 more	mˈɔr	nl sv da pt ca tr lv et
 morning	mˈɔrnɪŋ	it pt lv pl cs hr hu ro af et
 most	mˈOst	da pt lt lv af et
 mother	mˈʌðər	nl sv fr es it pt ca tr fi pl cs sk hu ro af et
 motion	mˈOʃən	es pt lt lv fi pl sl hu af et
-mount	mˈAnt	ca lv
+mount	mˈAnt	ca lv pt-pt
 mountain	mˈAntən	nl sv ca tr lt lv fi pl hr sl af et
 mountains	mˈAntənz	nl sv da pt
 mouse	mˈAs	sv
@@ -1589,7 +1589,7 @@ movement	mˈuvmənt	nl sv es it pt ca pl af et
 moves	mˈuvz	nl da
 movie	mˈuvy	da es it pt ca tr lt fi pl cs sk hr ro af et
 movies	mˈuvyz	da fr es it pt lt hr hu ro af et
-mps	ˌɛmpˌiˈɛs	nl
+mps	ˌɛmpˌiˈɛs	nl pt-pt
 much	mˈʌʧ	nl sv da fr it pt ca tr lt lv fi sk hr sl ro af et
 multiple	mˈʌltɪpəl	nl da hr sl
 mum	mˈʌm	nl
@@ -1599,34 +1599,34 @@ muscle	mˈʌsəl	sv
 music	mjˈuzɪk	nl sv da it pt tr lt lv pl cs sk hr sl hu ro af et
 musical	mjˈuzɪkəl	sv cs
 muslim	mˈʊzlɪm	nl fr
-must	mˈʌst	hu
+must	mˈʌst	hu pt-pt
 my	mˈI	sv da fr it pt ca tr lt lv fi hu ro
 myself	mIsˈɛlf	sv da fr es pt sk af et
-mystery	mˈɪstəry	sv da sk
+mystery	mˈɪstəry	sv da sk pt-pt
 naked	nˈEkəd	nl sv da fr it pt cs af et
 name	nˈEm	sv da es it pt ca tr lv fi pl cs sk hr hu ro et
 names	nˈEmz	pt
 narrative	nˈærətɪv	da
-nasty	nˈæsty	sv
+nasty	nˈæsty	sv pt-pt
 nations	nˈEʃənz	nl sv da it pt pl ro af et
 native	nˈEtɪv	nl sv pl
 nature	nˈEʧər	nl sv tr lt fi pl cs sk hr sl af et
-naughty	nˈɔty	nl
+naughty	nˈɔty	nl pt-pt
 navigation	nˌævɪɡˈEʃən	nl
 navy	nˈEvy	sv pt fi pl cs sk sl hu af et
 near	nˈɪr	nl sv fr pt ca hu af et
 need	nˈid	sv da fr es it pt ca tr lt lv pl cs sk hr sl hu ro af
-needle	nˈidəl	nl
+needle	nˈidəl	nl pt-pt
 needs	nˈidz	sv pt ca
-network	nˈɛtwˌɜrk	da pl sk
-networks	nˈɛtwˌɜrks	fr
+network	nˈɛtwˌɜrk	da pl sk pt-pt
+networks	nˈɛtwˌɜrks	fr pt-pt
 never	nˈɛvər	fr ca tr sk sl ro af et
 new	nˈu	sv da es pt
-news	nˈuz	sv da fi
+news	nˈuz	sv da fi pt-pt
 next	nˈɛkst	fr pt sk
 nice	nˈIs	nl da es it ca lt lv fi sk hr sl hu ro af et
-night	nˈIt	nl sv it ca tr lt lv af et
-nightmare	nˈItmˌɛr	nl
+night	nˈIt	nl sv it ca tr lt lv af et pt-pt
+nightmare	nˈItmˌɛr	nl pt-pt
 nights	nˈIts	nl sv pt
 nine	nˈIn	nl sv es it pt ca lv fi sk hr sl hu ro af et
 no	nˈO	sv da lt
@@ -1643,7 +1643,7 @@ northern	nˈɔrðərn	nl sv fr pt ca lv fi af et
 not	nˈɒt	da pt lt lv
 note	nˈOt	sv lt lv fi hu et
 notes	nˈOts	nl sv es it hr ro af et
-nothing	nˈʌθɪŋ	da fr es it lv fi pl cs sk hu ro af et
+nothing	nˈʌθɪŋ	da fr es it lv fi pl cs sk hu ro af et pt-pt
 notice	nˈOtɪs	nl pt
 novel	nˈɒvəl	pt sl
 november	nOvˈɛmbər	fr pt ca tr lv pl ro
@@ -1653,9 +1653,9 @@ nuclear	nˈuklyər	nl sv hu
 nude	nˈud	nl
 number	nˈʌmbər	fr pt ca tr ro af
 numbers	nˈʌmbərz	pt
-oak	ˈOk	nl ca
+oak	ˈOk	nl ca pt-pt
 object	ˈɒbʤɛkt	fr pt ca
-occasion	əkˈEʒən	nl
+occasion	əkˈEʒən	nl pt-pt
 ocean	ˈOʃən	es ca tr lt fi cs sk af et
 october	ɒktˈObər	fr it pt ca lv ro af et
 odd	ˈɒd	pt
@@ -1663,15 +1663,15 @@ of	ˈʌv	sv fr es it pt ca lt lv fi pl cs sk hr sl hu
 off	ˈɔf	nl sv fr it pt tr lt lv fi pl cs sk hr sl hu af et
 office	ˈɔfɪs	nl sv it pt ca tr lt lv fi af et
 officer	ˈɔfɪsər	fr it pt ro
-official	əfˈɪʃəl	nl sv da tr lv fi pl cs hu af et
-officials	əfˈɪʃəlz	nl
+official	əfˈɪʃəl	nl sv da tr lv fi pl cs hu af et pt-pt
+officials	əfˈɪʃəlz	nl pt-pt
 offline	ˈɔflˌIn	pt
-offshore	ɔfʃˈɔr	sv
+offshore	ɔfʃˈɔr	sv pt-pt
 oil	ˈYl	sv da fr it pt tr lt lv pl cs sk hr sl hu ro af et
-oklahoma	ˌOkləhˈOmə	nl hu
+oklahoma	ˌOkləhˈOmə	nl hu pt-pt
 old	ˈOld	nl sv fr es pt ca lt lv fi pl cs sk hr sl ro af et
 olive	ˈɒlɪv	da
-olympic	Olˈɪmpɪk	sv lv cs
+olympic	Olˈɪmpɪk	sv lv cs pt-pt
 olympics	Olˈɪmpɪks	sv pt ca fi
 on	ˈɔn	nl sv da pt lt lv hu af
 once	wˈʌns	nl sv da it pt ca fi pl sk hu ro af et
@@ -1682,8 +1682,8 @@ open	ˈOpən	sv da tr lt
 opening	ˈOpənɪŋ	sv da fr it pt ca af et
 operation	ˌɒpərˈEʃən	nl it pt hu
 operations	ˌɒpərˈEʃənz	nl sv da it pt af et
-operators	ˈɒpərˌEtərz	nl
-opponent	əpˈOnənt	nl
+operators	ˈɒpərˌEtərz	nl pt-pt
+opponent	əpˈOnənt	nl pt-pt
 opportunity	ˌɒpərtˈunɪty	nl pt
 optical	ˈɒptɪkəl	nl
 option	ˈɒpʃən	da pt
@@ -1692,56 +1692,56 @@ oral	ˈɔrəl	nl sv
 orange	ˈɒrənʤ	tr lt lv fi cs hr sl af et
 order	ˈɔrdər	fr pt ca sk ro af et
 ordinary	ˈɔrdɪnˌɛry	pt
-organic	ɔrɡˈænɪk	nl sl
-organisations	ˌɔrɡənɪzˈEʃənz	sv da
+organic	ɔrɡˈænɪk	nl sl pt-pt
+organisations	ˌɔrɡənɪzˈEʃənz	sv da pt-pt
 organization	ˌɔrɡənɪzˈEʃən	nl sv es it pt pl af et
 origin	ˈɒrɪʤɪn	nl sv es pt pl hu af et
 other	ˈʌðər	nl sv fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 others	ˈʌðərz	nl pt ca tr lv af et
 our	ˈAər	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 out	ˈAt	nl sv it pt ca tr lt lv pl cs sk hr sl hu ro af et
-outlook	ˈAtlˌʊk	nl sv
-output	ˈAtpˌʊt	nl sv
+outlook	ˈAtlˌʊk	nl sv pt-pt
+output	ˈAtpˌʊt	nl sv pt-pt
 outside	AtsˈId	nl sv pt
-outstanding	Atstˈændɪŋ	sv
+outstanding	Atstˈændɪŋ	sv pt-pt
 over	ˈOvər	sv fr pt ca tr pl sl ro et
 own	ˈOn	nl sv da fr es it pt ca fi pl hu ro af et
-owner	ˈOnər	nl
-oxygen	ˈɒksɪʤən	da
+owner	ˈOnər	nl pt-pt
+oxygen	ˈɒksɪʤən	da pt-pt
 pace	pˈEs	sv da
-pacific	pəsˈɪfɪk	sv lv pl cs sk hr sl hu af et
-pack	pˈæk	pl sl
-package	pˈækɪʤ	it
+pacific	pəsˈɪfɪk	sv lv pl cs sk hr sl hu af et pt-pt
+pack	pˈæk	pl sl pt-pt
+package	pˈækɪʤ	it pt-pt
 page	pˈEʤ	es ca tr lt lv fi pl cs sk hr sl hu af et
 pages	pˈEʤɪz	nl sv es ca ro af et
 pain	pˈEn	sv pt cs hu
 paint	pˈEnt	sv fr pt ca sk hu af et
-painting	pˈEntɪŋ	fr it
+painting	pˈEntɪŋ	fr it pt-pt
 pair	pˈɛr	pt ca sk
 palace	pˈæləs	pl hr sl
 paper	pˈEpər	sv fr es it pt lv fi cs sk sl hu ro af et
-papers	pˈEpərz	sv da fr it
-parks	pˈɑrks	hu
+papers	pˈEpərz	sv da fr it pt-pt
+parks	pˈɑrks	hu pt-pt
 part	pˈɑrt	pt ro
 partner	pˈɑrtnər	pt ro
 partners	pˈɑrtnərz	da pt ca lt lv af et
 parts	pˈɑrts	sv pt
 party	pˈɑrty	da pt tr
-pass	pˈæs	tr lt pl sk sl hu af
+pass	pˈæs	tr lt pl sk sl hu af pt-pt
 passes	pˈæsɪz	nl
 passion	pˈæʃən	hr
-past	pˈæst	hu
-patch	pˈæʧ	da
-path	pˈæθ	fr es ca
+past	pˈæst	hu pt-pt
+patch	pˈæʧ	da pt-pt
+path	pˈæθ	fr es ca pt-pt
 patrol	pətrˈOl	nl
 patron	pˈEtrən	nl
-pattern	pˈætərn	ro
+pattern	pˈætərn	ro pt-pt
 paul	pˈɔl	lv
 pay	pˈE	sv da it pt ca fi pl cs sk ro af et
 peace	pˈis	nl sv es it pt ca lv fi pl cs sk hu ro af et
 peak	pˈik	nl fr es pt ca sk sl af et
-pee	pˈi	nl
-peer	pˈɪr	ca
+pee	pˈi	nl pt-pt
+peer	pˈɪr	ca pt-pt
 penalty	pˈɛnəlty	pt
 peninsula	pənˈɪnsələ	nl
 pennsylvania	pˌɛnsɪlvˈEnjə	pt
@@ -1753,59 +1753,59 @@ period	pˈɪryəd	da pt
 person	pˈɜrsən	nl fr pt ca fi ro af et
 personal	pˈɜrsənəl	nl da lt lv fi pl sk hr sl hu af et
 perspective	pərspˈɛktɪv	pt
-pet	pˈɛt	sv
+pet	pˈɛt	sv pt-pt
 petroleum	pɪtrˈOlyəm	nl
-philosophy	fɪlˈɒsəfy	it
+philosophy	fɪlˈɒsəfy	it pt-pt
 phone	fˈOn	sv da es it pt ca tr fi pl cs sk hr hu ro af et
 photography	fətˈɒɡrəfy	nl sv pt ca pl hu af et
 photos	fˈOtˌOz	da es pt lt lv hu ro af et
-pick	pˈɪk	it tr pl cs sk hr sl hu ro af et
+pick	pˈɪk	it tr pl cs sk hr sl hu ro af et pt-pt
 picture	pˈɪkʧər	nl sv da es it pt fi sk hu ro af et
 pictures	pˈɪkʧərz	nl sv da fr es it pt ca lt lv fi sk hr ro af et
 pie	pˈI	sv
 piece	pˈis	nl sv fr es it pt ca tr pl hu af et
-pig	pˈɪɡ	nl sv
-pilot	pˈIlət	fr
-pilots	pˈIləts	nl
+pig	pˈɪɡ	nl sv pt-pt
+pilot	pˈIlət	fr pt-pt
+pilots	pˈIləts	nl pt-pt
 pine	pˈIn	nl
-pink	pˈɪŋk	ca
+pink	pˈɪŋk	ca pt-pt
 pipe	pˈIp	nl
 pirates	pˈIrəts	nl
-pit	pˈɪt	sv
-pitch	pˈɪʧ	sv da ca
+pit	pˈɪt	sv pt-pt
+pitch	pˈɪʧ	sv da ca pt-pt
 place	plˈEs	nl sv da it pt ca tr lt lv fi sk hr sl hu af et
 places	plˈEsɪz	nl sv it pt
 plan	plˈæn	pt
 plane	plˈEn	nl sv hr sl
-planet	plˈænɪt	lv fi
+planet	plˈænɪt	lv fi pt-pt
 planning	plˈænɪŋ	it pt ca
-plans	plˈænz	ro
+plans	plˈænz	ro pt-pt
 plant	plˈænt	pt
-plastic	plˈæstɪk	cs
+plastic	plˈæstɪk	cs pt-pt
 plate	plˈEt	nl pt ca sk
 platform	plˈætfˌɔrm	sv it pt ro
-play	plˈE	sv tr fi
-played	plˈEd	sv
-player	plˈEər	nl sv da fr ca tr fi af et
+play	plˈE	sv tr fi pt-pt
+played	plˈEd	sv pt-pt
+player	plˈEər	nl sv da fr ca tr fi af et pt-pt
 players	plˈEərz	nl sv fr pt ca hu af et
-playing	plˈEɪŋ	nl sv
-playoffs	plˈEˌɔfs	nl
+playing	plˈEɪŋ	nl sv pt-pt
+playoffs	plˈEˌɔfs	nl pt-pt
 plays	plˈEz	sv pt
 please	plˈiz	nl sv da fr it pt ca tr lt lv fi af et
 pleasure	plˈɛʒər	nl sv da
-plug	plˈʌɡ	da
-pocket	pˈɒkɪt	da fr lt
+plug	plˈʌɡ	da pt-pt
+pocket	pˈɒkɪt	da fr lt pt-pt
 podcast	pˈɒdkˌæst	pt
 poem	pˈOəm	pt
-poetry	pˈOɪtry	nl ca
+poetry	pˈOɪtry	nl ca pt-pt
 point	pˈYnt	nl pt ca tr cs sk hr sl hu ro af et
 points	pˈYnts	sv da pt ca
 pole	pˈOl	sv da
 police	pəlˈis	nl sv es it pt fi pl hr sl hu ro af et
-policy	pˈɒlɪsy	nl da es it lt lv fi pl cs sk hr sl hu ro af et
+policy	pˈɒlɪsy	nl da es it lt lv fi pl cs sk hr sl hu ro af et pt-pt
 political	pəlˈɪtɪkəl	nl pl
 politics	pˈɒlɪtˌɪks	nl sv fr pt pl cs af et
-pool	pˈul	lt sk hu ro
+pool	pˈul	lt sk hu ro pt-pt
 poor	pˈʊr	da es it pt
 pope	pˈOp	sv pl
 popular	pˈɒpjələr	nl sv fr it
@@ -1815,33 +1815,33 @@ portfolio	pɔrtfˈOlyˌO	sv
 position	pəzˈɪʃən	nl it pt ca lv cs ro af et
 positive	pˈɒzɪtɪv	nl
 possible	pˈɒsəbəl	nl sv es it pt af et
-post	pˈOst	lv hu
+post	pˈOst	lv hu pt-pt
 posted	pˈOstɪd	pt lv hu
-pot	pˈɒt	sv
+pot	pˈɒt	sv pt-pt
 potato	pətˈEtˌO	nl
-powder	pˈAdər	nl sv
-power	pˈAər	nl sv it ca tr lt lv pl cs sk hr sl hu ro af et
-powered	pˈAərd	nl
+powder	pˈAdər	nl sv pt-pt
+power	pˈAər	nl sv it ca tr lt lv pl cs sk hr sl hu ro af et pt-pt
+powered	pˈAərd	nl pt-pt
 powerful	pˈAərfəl	pt
-powers	pˈAərz	nl sv da it ca tr sk hr sl hu af et
+powers	pˈAərz	nl sv da it ca tr sk hr sl hu af et pt-pt
 practice	prˈæktɪs	nl sv da it pt lv hu af et
 prayer	prˈɛr	pt
 precious	prˈɛʃəs	nl sv
 present	prˈɛzənt	pt pl ro
 presents	prˈɛzənts	nl pt hu
-presidents	prˈɛzɪdənts	nl
-press	prˈɛs	tr lt sk hr sl hu af et
+presidents	prˈɛzɪdənts	nl pt-pt
+press	prˈɛs	tr lt sk hr sl hu af et pt-pt
 pressure	prˈɛʃər	nl sv pt
 pretty	prˈɪty	sv da pt tr fi pl sk hu ro af et
 prevention	prɪvˈɛnʃən	nl
 previous	prˈivyəs	pt
-prey	prˈE	nl
+prey	prˈE	nl pt-pt
 price	prˈIs	nl da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 pride	prˈId	es ca lt ro
 primary	prˈImˌɛry	pt
 prime	prˈIm	nl sv da lt fi af et
 prince	prˈɪns	ca tr sk hr
-princess	prˈɪnsɛs	es it cs sk hu ro af et
+princess	prˈɪnsɛs	es it cs sk hu ro af et pt-pt
 principles	prˈɪnsɪpəlz	pt
 prior	prˈIər	nl sv da
 prison	prˈɪzən	nl sv da pt tr af et
@@ -1858,32 +1858,32 @@ products	prˈɒdəkts	nl da fr pt ca lv sl ro af et
 professional	prəfˈɛʃənəl	sv da tr lt lv fi pl cs sk sl hu af et
 professor	prəfˈɛsər	pl sk hu
 profile	prˈOfˌIl	nl sv da pt tr sl af et
-profit	prˈɒfɪt	sv
+profit	prˈɒfɪt	sv pt-pt
 program	prˈOɡrˌæm	nl fr it pt ca lt et
-programme	prˈOɡrˌæm	nl
+programme	prˈOɡrˌæm	nl pt-pt
 progress	prˈɒɡrˌɛs	nl it pt ca ro af et
 progressive	prəɡrˈɛsɪv	nl sv pt
-project	prˈɒʤɛkt	sv da fr tr lt lv fi pl cs sk hr sl af et
+project	prˈɒʤɛkt	sv da fr tr lt lv fi pl cs sk hr sl af et pt-pt
 projects	prˈɒʤɛkts	nl pt
 promise	prˈɒmɪs	nl sv pt
 promotion	prəmˈOʃən	sv
 proof	prˈuf	pt
 property	prˈɒpərty	sv pt ro
-prophet	prˈɒfɪt	nl
+prophet	prˈɒfɪt	nl pt-pt
 protected	prətˈɛktɪd	pt
 protection	prətˈɛkʃən	da es it pt ca pl sk sl hu ro af et
 protein	prˈOtˌin	sl
-protestant	prˈɒtəstənt	nl
+protestant	prˈɒtəstənt	nl pt-pt
 proud	prˈAd	nl sv da pt
 prove	prˈuv	ca
 providence	prˈɒvɪdəns	nl
 province	prˈɒvɪns	nl
-public	pˈʌblɪk	sv ca tr lt lv fi pl cs sk hr sl hu af et
+public	pˈʌblɪk	sv ca tr lt lv fi pl cs sk hr sl hu af et pt-pt
 publication	pˌʌblɪkˈEʃən	pt
 publications	pˌʌblɪkˈEʃənz	pt
 published	pˈʌblɪʃt	nl da pt hr hu af et
-publishers	pˈʌblɪʃərz	nl
-publishing	pˈʌblɪʃɪŋ	lv cs
+publishers	pˈʌblɪʃərz	nl pt-pt
+publishing	pˈʌblɪʃɪŋ	lv cs pt-pt
 pull	pˈʊl	it pt pl sk
 pump	pˈʌmp	da pt
 punch	pˈʌnʧ	pt
@@ -1891,12 +1891,12 @@ punk	pˈʌŋk	pt
 pure	pjˈʊr	sv lt lv pl sk sl hu
 purple	pˈɜrpəl	sv ca cs hu
 purpose	pˈɜrpəs	nl it pt
-push	pˈʊʃ	it ca fi pl cs hu ro af et
-put	pˈʊt	sv
-quality	kwˈɒlɪty	nl sv da fr lt fi pl sk sl hu ro af et
+push	pˈʊʃ	it ca fi pl cs hu ro af et pt-pt
+put	pˈʊt	sv pt-pt
+quality	kwˈɒlɪty	nl sv da fr lt fi pl sk sl hu ro af et pt-pt
 quarter	kwˈɔrtər	da
-queen	kwˈin	lt lv
-quest	kwˈɛst	da pl
+queen	kwˈin	lt lv pt-pt
+quest	kwˈɛst	da pl pt-pt
 question	kwˈɛsʧən	nl sv es it pt hu af et
 questions	kwˈɛsʧənz	nl sv pt ca
 quick	kwˈɪk	da es it pt tr pl cs sk sl hu ro af et
@@ -1904,69 +1904,69 @@ quiet	kwˈIət	sv pt
 quote	kwˈOt	sv cs
 quotes	kwˈOts	nl
 race	rˈEs	es it pt ca lt lv fi af et
-racing	rˈEsɪŋ	tr pl
-racist	rˈEsɪst	da
+racing	rˈEsɪŋ	tr pl pt-pt
+racist	rˈEsɪst	da pt-pt
 radical	rˈædɪkəl	nl
-raid	rˈEd	sv
-raiders	rˈEdərz	sv
+raid	rˈEd	sv pt-pt
+raiders	rˈEdərz	sv pt-pt
 rail	rˈEl	sv hu
-railroad	rˈElrˌOd	ca
+railroad	rˈElrˌOd	ca pt-pt
 rain	rˈEn	sv fr tr cs hr sl af et
 ran	rˈæn	nl fr it pt tr sk ro af et
 random	rˈændəm	nl lv cs sk
 range	rˈEnʤ	nl sv da es it tr lt lv pl cs sk sl hu ro et
-rangers	rˈEnʤərz	ca lv
-rank	rˈæŋk	da ro
-rap	rˈæp	it tr lt lv fi af et
+rangers	rˈEnʤərz	ca lv pt-pt
+rank	rˈæŋk	da ro pt-pt
+rap	rˈæp	it tr lt lv fi af et pt-pt
 rare	rˈɛr	sv
 rate	rˈEt	nl sv da fi pl sk hr et
-rated	rˈEtɪd	nl
-rather	rˈæðər	nl
-rating	rˈEtɪŋ	sv da tr
+rated	rˈEtɪd	nl pt-pt
+rather	rˈæðər	nl pt-pt
+rating	rˈEtɪŋ	sv da tr pt-pt
 ratings	rˈEtɪŋz	pt
 ratio	rˈEʃyˌO	sv da ca
-raw	rˈɒ	nl sv tr lt pl sl hu af et
+raw	rˈɒ	nl sv tr lt pl sl hu af et pt-pt
 reach	rˈiʧ	nl sv da fr pt hu af et
 reaction	ryˈækʃən	da pt
 read	rˈɛd	nl sv fr pt ca tr ro af
 reader	rˈidər	sv fr ca sl
 reading	rˈidɪŋ	sv fr it pt ca tr lt lv fi pl sk hr sl hu ro af et
 ready	rˈɛdy	sv fr pt ca lt fi pl ro af et
-reality	riˈælɪty	nl sv ca tr fi pl hr hu af et
+reality	riˈælɪty	nl sv ca tr fi pl hr hu af et pt-pt
 really	rˈɪly	nl sv da fr es it pt ca tr lt fi pl cs sk hu ro af et
 reason	rˈizən	nl sv pt ca
 reasons	rˈizənz	pt
-rebels	rˈɛbəlz	nl
+rebels	rˈɛbəlz	nl pt-pt
 recall	rˈikˌɔl	pt
 recent	rˈisənt	pt
-record	rɪkˈɔrd	sv sk
+record	rɪkˈɔrd	sv sk pt-pt
 records	rɪkˈɔrdz	sv it pt lv pl cs hr sl hu af et
-recovery	rɪkˈʌvry	nl da it
+recovery	rɪkˈʌvry	nl da it pt-pt
 reference	rˈɛfərəns	nl it pt
 references	rˈɛfərənsɪz	lv
 referendum	rˌɛfərˈɛndəm	ca
-refugees	rˈɛfjˌuʤyz	ca
+refugees	rˈɛfjˌuʤyz	ca pt-pt
 register	rˈɛʤɪstər	pt
 regular	rˈɛɡjələr	da it
-rehab	rˈihæb	nl
+rehab	rˈihæb	nl pt-pt
 related	rɪlˈEtɪd	nl sv fr es it pt ro af et
 relations	rɪlˈEʃənz	nl sv da it pt pl af et
 relationship	rɪlˈEʃənʃˌɪp	sv da pt
 relax	rɪlˈæks	da
 release	rɪlˈis	fr it pt lv fi cs sk hu ro af et
-released	rɪlˈist	da
+released	rɪlˈist	da pt-pt
 releases	rɪlˈisɪz	nl
 relief	rɪlˈif	sv da pt sl
 religion	rɪlˈɪʤən	it pt
 religious	rɪlˈɪʤəs	pt
 remember	rɪmˈɛmbər	sv da fr it pt ca ro af et
 remote	rɪmˈOt	nl da pt
-rent	rˈɛnt	ro
+rent	rˈɛnt	ro pt-pt
 repeat	rɪpˈit	nl sv pt
 replace	riplˈEs	fr
 reply	rɪplˈI	nl da pt
 report	rɪpˈɔrt	sv pt ro
-reporting	rɪpˈɔrtɪŋ	it
+reporting	rɪpˈɔrtɪŋ	it pt-pt
 reports	rɪpˈɔrts	fr pt
 republic	rɪpˈʌblɪk	nl sv fr es it pt ca lt fi pl hr ro af et
 request	rɪkwˈɛst	sv pt hu
@@ -1974,13 +1974,13 @@ rescue	rˈɛskju	nl sv it pt
 research	rɪsˈɜrʧ	sv da fr it pt ca tr lt lv fi af et
 reserve	rɪzˈɜrv	sv
 residence	rˈɛzɪdəns	nl lv
-resident	rˈɛzɪdənt	da
+resident	rˈɛzɪdənt	da pt-pt
 resistance	rɪzˈɪstəns	nl pt
 resolution	rˌɛzəlˈuʃən	pt
-resort	rɪzˈɔrt	sv hr
+resort	rɪzˈɔrt	sv hr pt-pt
 resource	rˈisɔrs	nl it pt
 resources	rˈisɔrsɪz	nl sv fr es it ca lv ro af et
-respect	rɪspˈɛkt	sv ca
+respect	rɪspˈɛkt	sv ca pt-pt
 response	rɪspˈɒns	nl sv da fr pt ro af et
 restaurant	rˈɛstərˌɒnt	sv it pt cs
 results	rɪzˈʌlts	nl sv da pt lv fi sl hu ro af et
@@ -1994,83 +1994,83 @@ review	rivjˈu	sv da fr es pt ca lt lv pl cs sk hr sl hu af et
 reviews	rɪvjˈuz	nl sv fr es pt af et
 revival	rɪvˈIvəl	nl
 revolution	rˌɛvəlˈuʃən	tr lt lv fi sl hu af et
-rhythm	rˈɪðəm	nl
+rhythm	rˈɪðəm	nl pt-pt
 rice	rˈIs	nl sv da ca tr pl cs sk hr hu af et
-rich	rˈɪʧ	nl sv fr ca tr fi af et
-richard	rˈɪʧərd	lt lv
+rich	rˈɪʧ	nl sv fr ca tr fi af et pt-pt
+richard	rˈɪʧərd	lt lv pt-pt
 ride	rˈId	nl sv es pt lv pl cs sk hr sl hu ro af et
 ridge	rˈɪʤ	ca
 right	rˈIt	nl sv fr it pt ca tr lt lv fi af et
 rights	rˈIts	nl sv fr it pt ca lt fi pl cs sk hr sl hu ro af et
-ring	rˈɪŋ	lt lv hr
+ring	rˈɪŋ	lt lv hr pt-pt
 rise	rˈIz	nl sv da fr es fi pl cs hr hu af et
-rising	rˈIzɪŋ	sv es ca fi pl af et
-rivers	rˈɪvərz	ca
-road	rˈOd	sv da ca tr lt pl af et
+rising	rˈIzɪŋ	sv es ca fi pl af et pt-pt
+rivers	rˈɪvərz	ca pt-pt
+road	rˈOd	sv da ca tr lt pl af et pt-pt
 roads	rˈOdz	pt
-rock	rˈɒk	tr
-rocker	rˈɒkər	it ca tr lt lv af et
-rocket	rˈɒkɪt	ca pl hu
+rock	rˈɒk	tr pt-pt
+rocker	rˈɒkər	it ca tr lt lv af et pt-pt
+rocket	rˈɒkɪt	ca pl hu pt-pt
 rogue	rˈOɡ	sv
 role	rˈOl	it pt tr ro
-roll	rˈOl	lt pl
-rolling	rˈOlɪŋ	da lv pl hr
-rolls	rˈOlz	lv
+roll	rˈOl	lt pl pt-pt
+rolling	rˈOlɪŋ	da lv pl hr pt-pt
+rolls	rˈOlz	lv pt-pt
 romance	rOmˈæns	sv
-romantic	rOmˈæntɪk	fi
+romantic	rOmˈæntɪk	fi pt-pt
 rome	rˈOm	sv pt sl hu
-rookie	rˈʊky	sv
+rookie	rˈʊky	sv pt-pt
 room	rˈum	da es it pt tr lt lv pl cs sk hr sl hu ro
-root	rˈut	da pl cs sl hu ro af
-roots	rˈuts	fr
+root	rˈut	da pl cs sl hu ro af pt-pt
+roots	rˈuts	fr pt-pt
 rose	rˈOz	lv
-rough	rˈʌf	sv fr
+rough	rˈʌf	sv fr pt-pt
 round	rˈAnd	nl sv pt ca
 rounds	rˈAndz	pt
 route	rˈut	sv it pt ca fi cs af et
-row	rˈO	nl sv da fr it pl hu ro af et
-royal	rˈYəl	hr sl
+row	rˈO	nl sv da fr it pl hu ro af et pt-pt
+royal	rˈYəl	hr sl pt-pt
 rude	rˈud	nl
-rugby	rˈʌɡby	sv
+rugby	rˈʌɡby	sv pt-pt
 ruin	rˈuən	sv pt
 rule	rˈul	nl sv pt
 rules	rˈulz	nl sv fr it pt lv af et
 run	rˈʌn	nl sv fr es it pt ca tr lt lv fi cs sk hr sl hu ro af et
 running	rˈʌnɪŋ	it pt ca lv fi pl sk hu ro af et
-rush	rˈʌʃ	ca pl cs
+rush	rˈʌʃ	ca pl cs pt-pt
 russian	rˈʌʃən	nl sv da fr es it pt ca lv fi pl cs hu af et
-sacred	sˈEkrəd	nl
-sad	sˈæd	nl sv fr it tr lv hu ro af et
+sacred	sˈEkrəd	nl pt-pt
+sad	sˈæd	nl sv fr it tr lv hu ro af et pt-pt
 safe	sˈEf	sv da es it pt ca lv fi pl sk ro af et
 safety	sˈEfty	nl sv da es it pt fi pl cs sk sl hu ro af et
 said	sˈɛd	sv da fr es it pt ca tr lt fi pl cs sk hr sl hu ro af
 saints	sˈEnts	sv pt
 sale	sˈEl	nl sv lt hu
 sales	sˈElz	nl sv da it lt hu ro af et
-salt	sˈɔlt	hu
+salt	sˈɔlt	hu pt-pt
 sam	sˈæm	lv
 same	sˈEm	nl sv es it pt ca hu et
 sample	sˈæmpəl	nl
 samples	sˈæmpəlz	nl
-sand	sˈænd	ca hu
+sand	sˈænd	ca hu pt-pt
 sandwich	sˈændwɪʧ	pt ca tr lt lv fi af et
-sandwiches	sˈændwɪʧɪz	nl
-sat	sˈæt	nl sv lv hu
+sandwiches	sˈændwɪʧɪz	nl pt-pt
+sat	sˈæt	nl sv lv hu pt-pt
 sauce	sˈɔs	sv
 saudi	sˈɔdy	it
 save	sˈEv	nl sv da es it pt ca tr lv fi pl cs sk hu ro af et
-saved	sˈEvd	lv
+saved	sˈEvd	lv pt-pt
 saving	sˈEvɪŋ	da pt
 saw	sˈɔ	nl sv da fr es it pt ca sk ro af et
 say	sˈE	sv da es it pt lt lv fi pl cs sk hr sl hu ro af et
-saying	sˈEɪŋ	sv
+saying	sˈEɪŋ	sv pt-pt
 says	sˈɛz	sv it pt fi pl af et
 scale	skˈEl	nl pt sl ro
-scary	skˈɛry	sv da
+scary	skˈɛry	sv da pt-pt
 scene	sˈin	sv pl cs
 scenes	sˈinz	nl sv fr pt
 school	skˈul	sv it pt tr lt lv fi af et
-schools	skˈulz	nl
+schools	skˈulz	nl pt-pt
 science	sˈIəns	nl sv es pt ca tr lt lv fi af et
 sciences	sˈIənsɪz	nl sv es pt ca lv pl af et
 scientific	sˌIəntˈɪfɪk	nl sv fr it pt lt af et
@@ -2078,18 +2078,18 @@ score	skˈɔr	sv it pt lv sk hu af et
 scores	skˈɔrz	da
 scotland	skˈɒtlənd	sv da fr pt cs sk hr sl hu af et
 scream	skrˈim	nl sv ca
-screen	skrˈin	sv es tr lt
+screen	skrˈin	sv es tr lt pt-pt
 screenshot	skrˈinʃˌɒt	it pt ca tr lt lv fi af et
-script	skrˈɪpt	ca
+script	skrˈɪpt	ca pt-pt
 sea	sˈi	sv da fr it tr lt lv fi pl cs sk hr sl hu ro af
 seal	sˈil	nl lv hu
-search	sˈɜrʧ	nl sv da fr it ca tr lt lv fi pl cs sk hr hu af et
+search	sˈɜrʧ	nl sv da fr it ca tr lt lv fi pl cs sk hr hu af et pt-pt
 season	sˈizən	nl sv fr es it pt ca fi cs sk hu ro af et
 seasons	sˈizənz	nl sv pt
 seat	sˈit	nl sv fr es it pt tr cs sl hu ro af et
 second	sˈɛkənd	nl sv da pt ca lt pl sk sl hu af et
 seconds	sˈɛkəndz	nl sv pt ca hu af et
-secret	sˈikrɪt	nl sv da es tr lt lv fi pl sk sl af et
+secret	sˈikrɪt	nl sv da es tr lt lv fi pl sk sl af et pt-pt
 secrets	sˈikrɪts	pt
 section	sˈɛkʃən	pt
 secure	sɪkjˈʊr	pt fi
@@ -2099,17 +2099,17 @@ see	sˈi	nl sv da es it pt ca tr lt lv pl cs sk hr sl hu ro
 seed	sˈid	pt
 seeds	sˈidz	pt
 seek	sˈik	pt
-seems	sˈimz	sv
+seems	sˈimz	sv pt-pt
 seen	sˈin	sv es pt ca
-select	sɪlˈɛkt	da it lv
-selected	sɪlˈɛktɪd	sk
-self	sˈɛlf	tr hu
+select	sɪlˈɛkt	da it lv pt-pt
+selected	sɪlˈɛktɪd	sk pt-pt
+self	sˈɛlf	tr hu pt-pt
 selfie	sˈɛlfy	ca tr lt
 sell	sˈɛl	pt
 semi	sˈɛmy	hu
 senate	sˈɛnət	lt
 send	sˈɛnd	fr pt
-sending	sˈɛndɪŋ	da
+sending	sˈɛndɪŋ	da pt-pt
 senior	sˈinjər	sv pt ca fi hr sl hu af et
 sense	sˈɛns	fr es pt tr hu af et
 sensitive	sˈɛnsɪtɪv	pt
@@ -2123,81 +2123,81 @@ service	sˈɜrvɪs	es pt ca tr lt lv fi af et
 services	sˈɜrvɪsɪz	nl da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 session	sˈɛʃən	it pt ca fi sk hu ro af et
 sessions	sˈɛʃənz	pt
-set	sˈɛt	lt hu
-setting	sˈɛtɪŋ	it
-settings	sˈɛtɪŋz	lv
-setup	sˈɛtˌʌp	sv
+set	sˈɛt	lt hu pt-pt
+setting	sˈɛtɪŋ	it pt-pt
+settings	sˈɛtɪŋz	lv pt-pt
+setup	sˈɛtˌʌp	sv pt-pt
 seven	sˈɛvən	fr pt ca hu
 sex	sˈɛks	lt
 sexual	sˈɛkʃuəl	nl sv
-shade	ʃˈEd	nl da
-shadow	ʃˈædˌO	nl sv lt sl
-shadows	ʃˈædˌOz	nl
-shake	ʃˈEk	ca
+shade	ʃˈEd	nl da pt-pt
+shadow	ʃˈædˌO	nl sv lt sl pt-pt
+shadows	ʃˈædˌOz	nl pt-pt
+shake	ʃˈEk	ca pt-pt
 shall	ʃˈæl	pt
 shame	ʃˈEm	nl sv pt pl
 shape	ʃˈEp	nl sv pt ro
 share	ʃˈɛr	sv da es it pt ca lv fi sl hu ro af et
-shared	ʃˈɛrd	nl
-sharp	ʃˈɑrp	pl cs hr
+shared	ʃˈɛrd	nl pt-pt
+sharp	ʃˈɑrp	pl cs hr pt-pt
 she	ʃˈi	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-sheet	ʃˈit	da
-shell	ʃˈɛl	lv pl
+sheet	ʃˈit	da pt-pt
+shell	ʃˈɛl	lv pl pt-pt
 sheriff	ʃˈɛrɪf	pt
-shield	ʃˈild	pl
-shift	ʃˈɪft	fr it ca tr cs af et
-shine	ʃˈIn	sv
-ship	ʃˈɪp	it tr pl
-shirt	ʃˈɜrt	pl
-shit	ʃˈɪt	it lv pl cs
-shock	ʃˈɒk	sk
+shield	ʃˈild	pl pt-pt
+shift	ʃˈɪft	fr it ca tr cs af et pt-pt
+shine	ʃˈIn	sv pt-pt
+ship	ʃˈɪp	it tr pl pt-pt
+shirt	ʃˈɜrt	pl pt-pt
+shit	ʃˈɪt	it lv pl cs pt-pt
+shock	ʃˈɒk	sk pt-pt
 shoes	ʃˈuz	da fr it pt ca sk ro af et
 shoot	ʃˈut	pt
 shooting	ʃˈutɪŋ	it pt
-shop	ʃˈɒp	ca
-shopping	ʃˈɒpɪŋ	ca lv
-shore	ʃˈɔr	nl da
+shop	ʃˈɒp	ca pt-pt
+shopping	ʃˈɒpɪŋ	ca lv pt-pt
+shore	ʃˈɔr	nl da pt-pt
 short	ʃˈɔrt	sv it pt ca tr lv pl cs hu ro af et
-shorts	ʃˈɔrts	ca
-shot	ʃˈɒt	sv it tr cs hu ro af et
-shotgun	ʃˈɒtɡˌʌn	nl
-shots	ʃˈɒts	fr
+shorts	ʃˈɔrts	ca pt-pt
+shot	ʃˈɒt	sv it tr cs hu ro af et pt-pt
+shotgun	ʃˈɒtɡˌʌn	nl pt-pt
+shots	ʃˈɒts	fr pt-pt
 should	ʃˈʊd	nl sv da fr es it pt tr lt fi pl sk hu ro af et
-shout	ʃˈAt	nl sv
-shower	ʃˈAər	sv
-shown	ʃˈOn	fi
-shows	ʃˈOz	sv
-shut	ʃˈʌt	lv
+shout	ʃˈAt	nl sv pt-pt
+shower	ʃˈAər	sv pt-pt
+shown	ʃˈOn	fi pt-pt
+shows	ʃˈOz	sv pt-pt
+shut	ʃˈʌt	lv pt-pt
 side	sˈId	nl sv fr it pt ca tr lt lv pl cs sk hr sl hu ro af
 sides	sˈIdz	da pt
 sight	sˈIt	nl pt
 sign	sˈIn	nl sv da fr pt cs et
 signal	sˈɪɡnəl	nl
 signature	sˈɪɡnəʧər	nl
-significant	sɪɡnˈɪfɪkənt	nl ca
+significant	sɪɡnˈɪfɪkənt	nl ca pt-pt
 silence	sˈIləns	nl sv pl
-silent	sˈIlənt	nl sv da es sk hu af et
-silk	sˈɪlk	da
+silent	sˈIlənt	nl sv da es sk hu af et pt-pt
+silk	sˈɪlk	da pt-pt
 silver	sˈɪlvər	ca
 simple	sˈɪmpəl	nl sv lt lv fi pl sk sl hu af et
 since	sˈɪns	fr es it pt pl af et
-sing	sˈɪŋ	lv pl
+sing	sˈɪŋ	lv pl pt-pt
 singapore	sˈɪŋəpˌɔr	pt
 singer	sˈɪŋər	es it ca tr sk hr hu af et
 single	sˈɪŋɡəl	sv ca lt lv pl cs sk hr sl hu af et
 singles	sˈɪŋɡəlz	sv da ca
 sir	sˈɜr	lt lv
 sister	sˈɪstər	fr ca hu
-sisters	sˈɪstərz	lv
-sit	sˈɪt	sv fr
+sisters	sˈɪstərz	lv pt-pt
+sit	sˈɪt	sv fr pt-pt
 site	sˈIt	sv es ca lt lv fi af et
 sites	sˈIts	da ca
 six	sˈɪks	tr pl hu
 size	sˈIz	nl sv da fr es it pt ca lt lv fi pl cs sk hr hu ro af et
-skill	skˈɪl	fr it
+skill	skˈɪl	fr it pt-pt
 skills	skˈɪlz	sv fr it pt lv af et
-skin	skˈɪn	sv fr hu
-sky	skˈI	ca lv hr
+skin	skˈɪn	sv fr hu pt-pt
+sky	skˈI	ca lv hr pt-pt
 slave	slˈEv	nl
 sleep	slˈip	sv da it pt pl hu ro af et
 sleeping	slˈipɪŋ	pt
@@ -2207,73 +2207,73 @@ small	smˈɔl	it pt ca lt pl sk sl hu af et
 smartphone	smˈɑrtfˌOn	pt
 smartphones	smˈɑrtfˌOnz	fr pt cs
 smile	smˈIl	nl sv fr es it ca tr lt pl cs hu ro af et
-smith	smˈɪθ	lt lv
+smith	smˈɪθ	lt lv pt-pt
 smoke	smˈOk	sv da pt ro
 smoking	smˈOkɪŋ	sv it pt ca
-smooth	smˈuð	sv
+smooth	smˈuð	sv pt-pt
 snack	snˈæk	it pt ca tr
-snap	snˈæp	ca
-snow	snˈO	nl sv cs
+snap	snˈæp	ca pt-pt
+snow	snˈO	nl sv cs pt-pt
 snowboard	snˈObˌɔrd	it pt ca tr lt lv fi af et
 so	sˈO	pt lt lv hu ro et
-soccer	sˈɒkər	sv ca
-society	səsˈIəty	nl sv da es tr lt lv fi pl cs sk hr sl hu ro af et
+soccer	sˈɒkər	sv ca pt-pt
+society	səsˈIəty	nl sv da es tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
 soda	sˈOdə	ca
-soft	sˈɔft	hu
-software	sˈɔftwˌɛr	da fr af et
+soft	sˈɔft	hu pt-pt
+software	sˈɔftwˌɛr	da fr af et pt-pt
 solar	sˈOlər	lt cs hr sl hu af et
 soldier	sˈOlʤər	nl sv
 soldiers	sˈOlʤərz	sv pt fi
-solid	sˈɒlɪd	fr sk hu
+solid	sˈɒlɪd	fr sk hu pt-pt
 solution	səlˈuʃən	nl pt ro
-solutions	səlˈuʃənz	nl sv da fi cs sk hu af et
+solutions	səlˈuʃənz	nl sv da fi cs sk hu af et pt-pt
 some	sˈʌm	nl sv da es it ca tr lt lv pl cs sk hr sl hu ro af et
 somebody	sˈʌmbˌɒdy	da pt
 someone	sˈʌmwˌʌn	nl sv fr pt pl af et
-something	sˈʌmθɪŋ	da fr es it tr fi pl cs sk hu ro af et
+something	sˈʌmθɪŋ	da fr es it tr fi pl cs sk hu ro af et pt-pt
 sometimes	sˈʌmtˌImz	sv pt
 somewhere	sˈʌmwˌɛr	pt
 son	sˈʌn	da pt lt fi pl cs sk hr sl hu ro et
-song	sˈɔŋ	fr lt lv hr ro af et
+song	sˈɔŋ	fr lt lv hr ro af et pt-pt
 songs	sˈɔŋz	fr pt
 sons	sˈʌnz	it lv hu
 soon	sˈun	es it pt tr pl hu ro af
 sorry	sˈɒry	it pt tr lt
 sort	sˈɔrt	pt
 soul	sˈOl	sv tr
-souls	sˈOlz	sv
+souls	sˈOlz	sv pt-pt
 sound	sˈAnd	sv fr pt tr lt lv af et
 sounds	sˈAndz	nl sv pt pl
 source	sˈɔrs	nl sv da es pt ca lt lv fi pl cs sk hr hu ro af et
 sources	sˈɔrsɪz	pt
-south	sˈAθ	nl sv da it tr lt lv pl cs sk hr sl hu ro af et
-southern	sˈʌðərn	nl sv fr ca pl af et
+south	sˈAθ	nl sv da it tr lt lv pl cs sk hr sl hu ro af et pt-pt
+southern	sˈʌðərn	nl sv fr ca pl af et pt-pt
 soviet	sˈOvyɪt	sv pt
 space	spˈEs	nl sv da it pt ca tr lt lv fi af et
 spain	spˈEn	pt
 spanish	spˈænɪʃ	pt ca
 speak	spˈik	nl sv fr es it pt pl af et
-speaker	spˈikər	sv
-speaking	spˈikɪŋ	ro
+speaker	spˈikər	sv pt-pt
+speaking	spˈikɪŋ	ro pt-pt
 special	spˈɛʃəl	sv tr lt lv fi pl cs sk sl hu af et
 speech	spˈiʧ	sv es it pt ca pl ro af et
 speed	spˈid	sv it pt ca tr lt lv af et
-spending	spˈɛndɪŋ	it
-spirit	spˈɪrɪt	da fr
-split	splˈɪt	tr
-sports	spˈɔrts	sv hu
+spending	spˈɛndɪŋ	it pt-pt
+spirit	spˈɪrɪt	da fr pt-pt
+split	splˈɪt	tr pt-pt
+sports	spˈɔrts	sv hu pt-pt
 spot	spˈɒt	pt hu
 spread	sprˈɛd	nl sv pt
-spring	sprˈɪŋ	it ca lt lv hr hu ro et
+spring	sprˈɪŋ	it ca lt lv hr hu ro et pt-pt
 spy	spˈI	nl da pt lv
-squad	skwˈɒd	fr pl sk hu ro af et
+squad	skwˈɒd	fr pl sk hu ro af et pt-pt
 square	skwˈɛr	sv tr lt lv fi hr sl af et
 stable	stˈEbəl	da
 staff	stˈæf	sv pt
 stage	stˈEʤ	sv da es pt ca lt lv fi pl cs sk hu ro af et
 stages	stˈEʤɪz	nl
-stand	stˈænd	ca
-standard	stˈændərd	nl ca tr lt lv fi af et
+stand	stˈænd	ca pt-pt
+standard	stˈændərd	nl ca tr lt lv fi af et pt-pt
 standards	stˈændərdz	sv pt
 standing	stˈændɪŋ	it pt
 stands	stˈændz	da pt
@@ -2282,65 +2282,65 @@ start	stˈɑrt	fr pt hu ro
 started	stˈɑrtɪd	sv pt
 startup	stˈɑrtˌʌp	pt
 state	stˈEt	nl sv es pt ca tr lt lv fi pl cs sk hr sl hu et
-statement	stˈEtmənt	sv da
+statement	stˈEtmənt	sv da pt-pt
 states	stˈEts	nl sv da fr es it pt ca lt fi pl sk ro af et
 station	stˈEʃən	es it pt ca tr lt lv fi pl cs sk hr hu ro af et
 statistics	stətˈɪstɪks	pt
 status	stˈætəs	fr lv hu
 stay	stˈE	sv pt fi pl sk sl hu af et
-steady	stˈɛdy	nl
+steady	stˈɛdy	nl pt-pt
 steam	stˈim	nl da ca lv sk af et
 steel	stˈil	sv da es it pt ca tr lt lv pl hr sl hu ro et
 step	stˈɛp	pt sk hu
-stephen	stˈivən	lt
+stephen	stˈivən	lt pt-pt
 stick	stˈɪk	it pt tr pl sk hu af et
 still	stˈɪl	fr it pt ca tr lt pl cs sk hu af et
-stock	stˈɒk	cs sk hu ro
+stock	stˈɒk	cs sk hu ro pt-pt
 stone	stˈOn	lt lv
 stones	stˈOnz	lv
 storage	stˈɔrɪʤ	nl da it ro
 store	stˈɔr	nl ca lt lv hu af et
 stores	stˈɔrz	sv da fr
 stories	stˈɔryz	sv da fr ca pl cs sk ro et
-story	stˈɔry	da ca tr lt
+story	stˈɔry	da ca tr lt pt-pt
 straight	strˈEt	nl sv fr it pt pl cs sk af et
 strange	strˈEnʤ	nl sv fr es it tr pl sk af et
 stranger	strˈEnʤər	nl sv ca
-strangers	strˈEnʤərz	sv
+strangers	strˈEnʤərz	sv pt-pt
 strategy	strˈætəʤy	nl it pt ro
 stream	strˈim	da ca tr lt lv af et
 streaming	strˈimɪŋ	pt
-streams	strˈimz	sv da
-street	strˈit	tr lt lv
+streams	strˈimz	sv da pt-pt
+street	strˈit	tr lt lv pt-pt
 streets	strˈits	sv da pt hu
-stress	strˈɛs	ro
-strike	strˈIk	nl es ca tr lt fi pl cs sl hu af et
-string	strˈɪŋ	it ca hr
+stress	strˈɛs	ro pt-pt
+strike	strˈIk	nl es ca tr lt fi pl cs sl hu af et pt-pt
+string	strˈɪŋ	it ca hr pt-pt
 strong	strˈɔŋ	fr it pt ca lt hu ro af et
 structure	strˈʌkʧər	nl it pt sl hu ro af et
-struggle	strˈʌɡəl	nl da
+struggle	strˈʌɡəl	nl da pt-pt
 students	stˈudənts	nl sv pt
 studies	stˈʌdyz	sv fr es it pt ca fi pl hr hu ro et
 studios	stˈudyˌOz	ca
 study	stˈʌdy	sv pt ca fi pl hu ro af et
 stuff	stˈʌf	pt hu
-stupid	stˈupɪd	sv
-style	stˈIl	nl da es it ca tr lt lv fi et
-styles	stˈIlz	nl da pl hu
-sub	sˈʌb	sv tr lt pl cs sk hr sl
-subway	sˈʌbwˌE	nl
+stupid	stˈupɪd	sv pt-pt
+style	stˈIl	nl da es it ca tr lt lv fi et pt-pt
+styles	stˈIlz	nl da pl hu pt-pt
+sub	sˈʌb	sv tr lt pl cs sk hr sl pt-pt
+subway	sˈʌbwˌE	nl pt-pt
 success	səksˈɛs	pt ro
 such	sˈʌʧ	nl sv fr it pt fi af et
 sugar	ʃˈʊɡər	nl sv da ca tr lt fi pl cs hr sl af et
 suicide	sˈuɪsˌId	nl sv da es ca hu af et
-suit	sˈut	nl
+suit	sˈut	nl pt-pt
 suite	swˈit	sv
-suits	sˈuts	nl
+suits	sˈuts	nl pt-pt
 sum	sˈʌm	nl sv
 summer	sˈʌmər	fr es it pt ca tr lt pl sk hr sl hu ro af et
-summit	sˈʌmɪt	fr ca
+summit	sˈʌmɪt	fr ca pt-pt
 sun	sˈʌn	nl sv
-superb	sʊpˈɜrb	sv
+superb	sʊpˈɜrb	sv pt-pt
 superior	supˈɪryər	nl sv da it lv af et
 supply	sʌplˈI	nl sv da fr pt af et
 support	sʌpˈɔrt	it pt pl sk hr sl hu ro af et
@@ -2349,20 +2349,20 @@ supreme	sʌprˈim	nl sv pt fi
 sure	ʃˈʊr	nl sv pt pl af
 surface	sˈɜrfəs	nl it pt fi sk sl hu ro af et
 surprise	sərprˈIz	sv da pt
-survey	sərvˈE	nl sv da
+survey	sərvˈE	nl sv da pt-pt
 survival	sərvˈIvəl	sv lv cs
 sustainable	səstˈEnəbəl	nl
 sweet	swˈit	sv es pt ca tr lt lv pl cs sk hr sl et
-switch	swˈɪʧ	ca tr lt fi pl sk af et
+switch	swˈɪʧ	ca tr lt fi pl sk af et pt-pt
 sword	sˈɔrd	pt
-syndrome	sˈɪndrˌOm	sv
-syria	sˈɪryə	nl ca
+syndrome	sˈɪndrˌOm	sv pt-pt
+syria	sˈɪryə	nl ca pt-pt
 system	sˈɪstəm	pt tr hu
 systems	sˈɪstəmz	sv da fr it pt tr lt lv hr hu ro af et
 table	tˈEbəl	nl sv es it pt ca tr lt lv sk hr hu ro af et
 tail	tˈEl	sv pt hu
 take	tˈEk	sv da es it pt ca tr lt lv fi hu ro af et
-taken	tˈEkən	sv da
+taken	tˈEkən	sv da pt-pt
 takes	tˈEks	nl sv pt
 taking	tˈEkɪŋ	pt
 talent	tˈælənt	pt
@@ -2370,49 +2370,49 @@ tales	tˈElz	sv ca
 talk	tˈɔk	nl sv fr es it pt ca tr lt lv fi cs sk hr sl hu ro af et
 talking	tˈɔkɪŋ	nl sv fr es it pt ca fi pl sk hu af et
 talks	tˈɔks	nl sv pt
-tall	tˈɔl	it
-tank	tˈæŋk	es hr
+tall	tˈɔl	it pt-pt
+tank	tˈæŋk	es hr pt-pt
 tanks	tˈæŋks	pt
-tap	tˈæp	sv
+tap	tˈæp	sv pt-pt
 tape	tˈEp	it hu
 target	tˈɑrɡɪt	nl sv da fr pt ca hu ro af et
 taste	tˈEst	nl sv da it pt af et
-tattoo	tætˈu	sv
+tattoo	tætˈu	sv pt-pt
 tax	tˈæks	nl sv it pt fi af et
 tea	tˈi	nl da pt ca tr lv pl cs sk ro af
-teach	tˈiʧ	nl it
+teach	tˈiʧ	nl it pt-pt
 teacher	tˈiʧər	nl pt
-teaching	tˈiʧɪŋ	nl
-teams	tˈimz	fr
-tears	tˈɛrz	nl sv
-tech	tˈɛk	tr lt lv hr sl af et
+teaching	tˈiʧɪŋ	nl pt-pt
+teams	tˈimz	fr pt-pt
+tears	tˈɛrz	nl sv pt-pt
+tech	tˈɛk	tr lt lv hr sl af et pt-pt
 technical	tˈɛknɪkəl	nl
 technologies	tɛknˈɒləʤyz	nl sv da
 technology	tɛknˈɒləʤy	nl sv da fr pt ca tr lt lv fi pl cs sk hr sl hu af et
-teen	tˈin	lv
-teenage	tˈinˌEʤ	sv
-telegraph	tˈɛləɡrˌæf	nl sv
+teen	tˈin	lv pt-pt
+teenage	tˈinˌEʤ	sv pt-pt
+telegraph	tˈɛləɡrˌæf	nl sv pt-pt
 telephone	tˈɛləfˌOn	pt
 television	tˈɛləvˌɪʒən	nl da it ca pl af et
 tell	tˈɛl	it pt ca tr lt pl sk hr sl hu af et
 temple	tˈɛmpəl	sv da cs hr hu af et
 ten	tˈɛn	sv da fr
 term	tˈɜrm	da pt
-testing	tˈɛstɪŋ	it
+testing	tˈɛstɪŋ	it pt-pt
 text	tˈɛkst	fr pt
 than	ðˈən	nl sv da fr es it pt ca tr lt lv fi pl cs sk sl hu ro af et
 thank	θˈæŋk	da fr es pt ca tr pl cs sk hu ro af et
 thanks	θˈæŋks	da fr es pt
-thanksgiving	θæŋksɡˈɪvɪŋ	nl
+thanksgiving	θæŋksɡˈɪvɪŋ	nl pt-pt
 that	ðˈæt	nl sv da fr it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-thats	ðˈæts	sv
+thats	ðˈæts	sv pt-pt
 the	ðˈə	nl sv da fr it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-theater	θˈiətər	sv da fr it pl af et
+theater	θˈiətər	sv da fr it pl af et pt-pt
 theatre	θˈiətər	nl sv da pt ca pl hr af et
 their	ðˈɛr	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 them	ðˈɛm	nl sv da fr es it pt ca tr lv fi pl cs sk hr sl hu ro af et
 theme	θˈim	nl sv it pt fi hu af et
-themes	θˈimz	nl
+themes	θˈimz	nl pt-pt
 then	ðˈɛn	nl sv da fr es it pt tr lv fi pl cs sk hr hu ro af et
 theory	θˈɪry	nl sv da fr es pt ca fi ro af et
 therapy	θˈɛrəpy	nl it pt hu ro af et
@@ -2426,10 +2426,10 @@ think	θˈɪŋk	da fr es pt ca tr lt lv pl cs sk hr sl hu ro af et
 thinking	θˈɪŋkɪŋ	fr es it pt ca pl sk af et
 third	θˈɜrd	da fr es pt lt lv sk hu ro af et
 this	ðˈɪs	nl sv da fr it pt ca tr lv fi pl cs sk hr sl hu ro af et
-tho	ðˈO	sv fr
+tho	ðˈO	sv fr pt-pt
 thomas	tˈɒməs	lv
 those	ðˈOz	nl sv fr es it pt pl af et
-though	ðˈO	sv
+though	ðˈO	sv pt-pt
 thought	θˈɔt	nl sv fr es it pt pl sk af et
 thoughts	θˈɔts	nl pt
 thousand	θˈAzənd	pt
@@ -2437,46 +2437,46 @@ thread	θrˈɛd	nl es pt pl
 threat	θrˈɛt	pt
 three	θrˈi	sv da fr es it pt ca tr lt lv pl cs sk hr sl hu ro af et
 through	θrˈu	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-ticket	tˈɪkɪt	tr lt lv
+ticket	tˈɪkɪt	tr lt lv pt-pt
 tide	tˈId	sv
 tie	tˈI	nl ca pl hu
 tier	tˈɪr	sv
 ties	tˈIz	nl
-tigers	tˈIɡərz	nl sv da
-tight	tˈIt	da
+tigers	tˈIɡərz	nl sv da pt-pt
+tight	tˈIt	da pt-pt
 till	tˈɪl	fr it pt pl sk hu af
 time	tˈIm	nl sv tr lt lv af et
 timeline	tˈImlIn	ca
 times	tˈImz	nl it tr lt lv fi af et
 tiny	tˈIny	sv da fr pt pl sk hu ro af et
 tip	tˈɪp	pt
-titans	tˈItənz	nl
+titans	tˈItənz	nl pt-pt
 title	tˈItəl	nl sv da fr es it pt ca tr lt lv pl cs sk hr sl hu ro af et
 to	tˈə	nl sv es it tr hu ro et
 today	tədˈE	sv da it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 together	təɡˈɛðər	nl sv da fr es it pt fi pl sk af et
-tomb	tˈum	nl
+tomb	tˈum	nl pt-pt
 tomorrow	təmˈɒrˌO	nl sv da fr it pt lv fi af et
 tone	tˈOn	pt
 tongue	tˈʌŋ	nl
 tonight	tənˈIt	nl sv fr es it pt ca pl sk sl hu ro af et
 too	tˈu	nl da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af
-took	tˈʊk	ro
+took	tˈʊk	ro pt-pt
 tool	tˈul	pt lt sk hu ro af
 tools	tˈulz	it pt sl ro
-topic	tˈɒpɪk	pl
-torch	tˈɔrʧ	nl
-touch	tˈʌʧ	nl sv ca tr lt lv fi af et
+topic	tˈɒpɪk	pl pt-pt
+torch	tˈɔrʧ	nl pt-pt
+touch	tˈʌʧ	nl sv ca tr lt lv fi af et pt-pt
 touchscreen	tˈʌʧskrˌin	es it pt ca tr lt lv fi af et
-tough	tˈʌf	sv
+tough	tˈʌf	sv pt-pt
 tour	tˈʊr	tr
 tourism	tˈʊrˌɪzəm	ca
-tower	tˈAər	es ca lv hr sl et
+tower	tˈAər	es ca lv hr sl et pt-pt
 town	tˈAn	nl sv es it pt lt lv fi pl cs hr sl hu ro af et
-toy	tˈY	pl hu
-toys	tˈYz	da
-track	trˈæk	it ca pl cs sk sl hu ro af et
-tracks	trˈæks	ca
+toy	tˈY	pl hu pt-pt
+toys	tˈYz	da pt-pt
+track	trˈæk	it ca pl cs sk sl hu ro af et pt-pt
+tracks	trˈæks	ca pt-pt
 trade	trˈEd	nl sv da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 trading	trˈEdɪŋ	sv es pt ca
 tradition	trədˈɪʃən	pt
@@ -2485,10 +2485,10 @@ traffic	trˈæfɪk	pt
 trail	trˈEl	sv da cs hu
 train	trˈEn	sv da pt ca cs hr sl hu ro af et
 trainer	trˈEnər	sv
-training	trˈEnɪŋ	sv it ca lt fi af et
+training	trˈEnɪŋ	sv it ca lt fi af et pt-pt
 transfer	trænsfˈɜr	sv it pt ca hu af et
 translate	trænzlˈEt	nl
-translated	trænzlˈEtɪd	da
+translated	trænzlˈEtɪd	da pt-pt
 translation	trænzlˈEʃən	nl sv es
 travel	trˈævəl	pt ca tr sl
 treasure	trˈɛʒər	nl
@@ -2496,22 +2496,22 @@ treat	trˈit	nl pt
 treatment	trˈitmənt	nl pt
 tree	trˈi	sv es it pt ca tr lt lv pl cs sk hr sl hu ro et
 trees	trˈiz	sv pt
-trend	trˈɛnd	fr ca
+trend	trˈɛnd	fr ca pt-pt
 trends	trˈɛndz	fr it pt ca tr lt lv af et
 trial	trˈIəl	nl sk
 triangle	trˈIˌæŋɡəl	nl
 tribe	trˈIb	nl da
 tribute	trˈɪbjut	nl sv
-trick	trˈɪk	ca tr pl
-trigger	trˈɪɡər	fr
-trip	trˈɪp	ca ro
+trick	trˈɪk	ca tr pl pt-pt
+trigger	trˈɪɡər	fr pt-pt
+trip	trˈɪp	ca ro pt-pt
 triple	trˈɪpəl	sv pt cs hu
 tropical	trˈɒpɪkəl	nl
 trouble	trˈʌbəl	nl sv pt
-truck	trˈʌk	it ca cs sk hu ro af et
+truck	trˈʌk	it ca cs sk hu ro af et pt-pt
 true	trˈu	nl sv ca lt ro af et
-trust	trˈʌst	ca hu ro
-truth	trˈuθ	da fr es ca pl cs hu af et
+trust	trˈʌst	ca hu ro pt-pt
+truth	trˈuθ	da fr es ca pl cs hu af et pt-pt
 try	trˈI	nl sv da fr es it pt tr lv fi pl cs hu ro af et
 tube	tˈub	pl sl
 tune	tˈun	nl sv
@@ -2520,28 +2520,28 @@ turn	tˈɜrn	pt
 turning	tˈɜrnɪŋ	pt
 twenty	twˈɛnty	pt hu
 twice	twˈIs	pt
-twitter	twˈɪtər	da lt
+twitter	twˈɪtər	da lt pt-pt
 two	tˈu	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 type	tˈIp	sv es it pt ca tr lt lv fi pl cs hr sl hu ro af et
-ugh	ˈʌɡ	nl da
-ugly	ˈʌɡly	nl sv
-ukraine	jukrˈEn	nl
+ugh	ˈʌɡ	nl da pt-pt
+ugly	ˈʌɡly	nl sv pt-pt
+ukraine	jukrˈEn	nl pt-pt
 ultimate	ˈʌltɪmət	es tr lt lv pl sl af et
-umbrella	əmbrˈɛlə	nl
+umbrella	əmbrˈɛlə	nl pt-pt
 uncle	ˈʌŋkəl	nl sv
 under	ˈʌndər	fr pt ca tr sk ro af et
 underground	ˈʌndərɡrˌAnd	sv it pt ca tr lt af et
-understand	ˌʌndərstˈænd	sv
+understand	ˌʌndərstˈænd	sv pt-pt
 understanding	ˌʌndərstˈændɪŋ	pt
 unique	junˈik	nl ca
 unit	jˈunɪt	sv it pt pl cs sk hu af et
-united	junˈItɪd	nl sv es it ca tr lt lv fi pl cs sk hr sl hu ro af et
-units	jˈunɪts	nl
-unity	jˈunɪty	nl sv ca
+united	junˈItɪd	nl sv es it ca tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
+units	jˈunɪts	nl pt-pt
+unity	jˈunɪty	nl sv ca pt-pt
 universe	jˈunɪvˌɜrs	nl sv da fr es it pt pl sk ro af et
 university	jˌunɪvˈɜrsɪty	nl sv da es pt tr lt lv fi af et
 unknown	ʌnnˈOn	pt
-unlimited	ʌnlˈɪmɪtɪd	sv
+unlimited	ʌnlˈɪmɪtɪd	sv pt-pt
 until	ʌntˈɪl	da pt
 up	ˈʌp	sv fr it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 update	ʌpdˈEt	sv da fr es pt ca tr lt lv fi af et
@@ -2558,30 +2558,30 @@ users	jˈuzərz	es pt
 uses	jˈusɪz	pt
 using	jˈuzɪŋ	fr pt lv hr hu af et
 usual	jˈuʒuəl	nl sv
-vacant	vˈEkənt	nl
-valley	vˈæly	tr lt lv fi pl hr af et
+vacant	vˈEkənt	nl pt-pt
+valley	vˈæly	tr lt lv fi pl hr af et pt-pt
 value	vˈælju	nl sv da fr es it pt ca lt lv cs sk sl hu ro af et
 valve	vˈælv	nl sv
 vampire	vˈæmpIr	nl
-vanilla	vənˈɪlə	nl
+vanilla	vənˈɪlə	nl pt-pt
 variety	vərˈIəty	pt
 various	vˈɛryəs	pt
 vehicle	vˈihɪkəl	nl lt
 venture	vˈɛnʧər	nl ca
 versus	vˈɜrsəs	sv
-very	vˈɛry	sv ca tr sl
+very	vˈɛry	sv ca tr sl pt-pt
 vice	vˈIs	tr lv fi sk hu af et
 victims	vˈɪktɪmz	pt
-victory	vˈɪktəry	sv
+victory	vˈɪktəry	sv pt-pt
 videos	vˈɪdyOz	nl da it ro
-view	vjˈu	nl sv da fr es it ca tr lt lv fi pl cs sk hr sl hu ro af et
-views	vjˈuz	nl sv es it ro af et
-village	vˈɪlɪʤ	sv da es ca tr lt lv fi pl cs sk hr sl hu ro af et
+view	vjˈu	nl sv da fr es it ca tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
+views	vjˈuz	nl sv es it ro af et pt-pt
+village	vˈɪlɪʤ	sv da es ca tr lt lv fi pl cs sk hr sl hu ro af et pt-pt
 violence	vˈIələns	nl sv it pt
 virgin	vˈɜrʤɪn	nl sv pt ca lv af et
 vision	vˈɪʒən	nl ca tr lv pl hr sl af et
-visit	vˈɪzɪt	da ca hu
-visitors	vˈɪzɪtərz	nl
+visit	vˈɪzɪt	da ca hu pt-pt
+visitors	vˈɪzɪtərz	nl pt-pt
 voice	vˈYs	sv da es it ca lt pl cs sk sl hu ro af et
 voices	vˈYsɪz	it ca
 voltage	vˈOltɪʤ	nl
@@ -2592,149 +2592,149 @@ votes	vˈOts	es ca
 voting	vˈOtɪŋ	pt
 wait	wˈEt	sv da fr pt pl cs sk hu af et
 waiting	wˈEtɪŋ	sv pt pl hu
-wake	wˈEk	sv da es it lv pl cs hu et
-wales	wˈElz	nl it fi sk sl hu af et
+wake	wˈEk	sv da es it lv pl cs hu et pt-pt
+wales	wˈElz	nl it fi sk sl hu af et pt-pt
 walk	wˈɔk	nl sv da fr es it pt ca lv fi cs sk sl hu ro af et
-walker	wˈɔkər	lt
-walking	wˈɔkɪŋ	nl sv da fr es it ca tr lv fi pl cs sk hu ro af et
-wall	wˈɔl	lt hr sl
-wallet	wˈɔlɪt	nl
+walker	wˈɔkər	lt pt-pt
+walking	wˈɔkɪŋ	nl sv da fr es it ca tr lv fi pl cs sk hu ro af et pt-pt
+wall	wˈɔl	lt hr sl pt-pt
+wallet	wˈɔlɪt	nl pt-pt
 walls	wˈɔlz	pt ca
-walmart	wˈɔlmˌɑrt	sv
+walmart	wˈɔlmˌɑrt	sv pt-pt
 wanna	wˈɒnə	nl sv da fr es it pt fi sk hr sl hu ro af et
 want	wˈɒnt	da pt ca pl
 wanted	wˈɔntɪd	nl sv fr es it pt ca lv sk ro af et
 wants	wˈɒnts	pt
-war	wˈɔr	sv da fr it ca tr lt lv fi cs sk hr sl hu ro et
-warfare	wˈɔrfˌɛr	nl sv
+war	wˈɔr	sv da fr it ca tr lt lv fi cs sk hr sl hu ro et pt-pt
+warfare	wˈɔrfˌɛr	nl sv pt-pt
 warm	wˈɔrm	pt
 warning	wˈɔrnɪŋ	it pt
-warriors	wˈɒryərz	nl sv
-wars	wˈɔrz	lt lv
+warriors	wˈɒryərz	nl sv pt-pt
+wars	wˈɔrz	lt lv pt-pt
 was	wˈɒz	sv da fr es it pt ca tr lt lv fi cs sk hr sl hu ro et
 wash	wˈɒʃ	da pt
-waste	wˈEst	sv sl
+waste	wˈEst	sv sl pt-pt
 watch	wˈɒʧ	da es it pt ca tr lt lv fi pl cs sk hr sl ro af et
-watching	wˈɒʧɪŋ	it ca
+watching	wˈɒʧɪŋ	it ca pt-pt
 water	wˈɔtər	da pt ca tr pl ro et
-waters	wˈɔtərz	da ca tr hr hu af et
-wave	wˈEv	sv da lv fi pl sl af et
+waters	wˈɔtərz	da ca tr hr hu af et pt-pt
+wave	wˈEv	sv da lv fi pl sl af et pt-pt
 waves	wˈEvz	nl pt
-wax	wˈæks	sv
+wax	wˈæks	sv pt-pt
 way	wˈE	sv da it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 ways	wˈEz	sv pt
 we	wˈi	sv da it pt ca tr lt lv fi hu ro af et
 wear	wˈɛr	nl sv fr pt ro af et
 weather	wˈɛðər	nl sv da fr it pt cs sk hu af et
 webcam	wˈɛbkˌæm	nl da pt ca tr lt lv pl cs sk hr sl hu af et
-website	wˈɛbsˌIt	sv fr it ca tr lt lv fi af et
+website	wˈɛbsˌIt	sv fr it ca tr lt lv fi af et pt-pt
 wedding	wˈɛdɪŋ	it pt ca ro
-wee	wˈi	sv
+wee	wˈi	sv pt-pt
 week	wˈik	sv da es it pt ca tr lt lv pl cs sk hr sl hu ro et
 weekend	wˈikˌɛnd	pt af et
-weekly	wˈikly	sv es pl
+weekly	wˈikly	sv es pl pt-pt
 weeks	wˈiks	sv pt
-weight	wˈEt	nl lt
-weird	wˈɪrd	sv da fr
+weight	wˈEt	nl lt pt-pt
+weird	wˈɪrd	sv da fr pt-pt
 welcome	wˈɛlkəm	nl sv da es it pt ca tr lt lv fi pl cs sk hu ro af et
 well	wˈɛl	da it pt ca tr lt pl sk hr sl hu af et
-welsh	wˈɛlʧ	nl
+welsh	wˈɛlʧ	nl pt-pt
 went	wˈɛnt	pt
 were	wˈɜr	nl sv da it pt ca tr fi pl hu ro et
-west	wˈɛst	pl
-western	wˈɛstərn	da ca pl ro
+west	wˈɛst	pl pt-pt
+western	wˈɛstərn	da ca pl ro pt-pt
 wet	wˈɛt	sv da pt
 what	wˈʌt	nl sv fr pt tr lv fi pl cs sk hr sl hu ro af et
 whatever	wʌtˈɛvər	nl sv da pt fi pl af et
-wheel	wˈil	nl sv
-wheels	wˈilz	nl sv hu
+wheel	wˈil	nl sv pt-pt
+wheels	wˈilz	nl sv hu pt-pt
 when	wˈɛn	nl sv fr pt tr lv fi pl cs sk hr sl hu ro af et
 where	wˈɛr	nl sv da it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 which	wˈɪʧ	nl sv da fr it pt ca tr fi pl sk hr sl hu ro af et
 while	wˈIl	nl sv fr es it pt lt fi pl sk hu af et
-whip	wˈɪp	sv
-whisky	wˈɪsky	tr lt lv fi
-white	wˈIt	nl sv it tr lt lv af et
+whip	wˈɪp	sv pt-pt
+whisky	wˈɪsky	tr lt lv fi pt-pt
+white	wˈIt	nl sv it tr lt lv af et pt-pt
 who	hˈu	nl sv da fr it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 whole	hˈOl	nl sv fr it pt fi sk af et
 why	wˈI	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr hu ro af et
-wide	wˈId	nl sv da fr es it ca lt pl sk sl hu ro af et
+wide	wˈId	nl sv da fr es it ca lt pl sk sl hu ro af et pt-pt
 wife	wˈIf	nl sv da fr it pt af et
-wild	wˈIld	es ca tr lt pl hr sl et
+wild	wˈIld	es ca tr lt pl hr sl et pt-pt
 wildlife	wˈIldlˌIf	nl pt
 will	wˈɪl	pt ca tr lt sk hr sl hu af et
-william	wˈɪljəm	lt lv
-williams	wˈɪljəmz	lv
+william	wˈɪljəm	lt lv pt-pt
+williams	wˈɪljəmz	lv pt-pt
 win	wˈɪn	sv da fr pt tr af et
 wind	wˈInd	sv fr es pt ca pl cs sk hu ro et
 window	wˈɪndO	nl sv es it pt lt af et
 wine	wˈIn	nl sv da es pt ca lt fi cs sk hu ro af et
 wing	wˈɪŋ	it pt pl hr
-wings	wˈɪŋz	da es pl
+wings	wˈɪŋz	da es pl pt-pt
 winner	wˈɪnər	fr pt
 winning	wˈɪnɪŋ	pt
-winter	wˈɪntər	da fr tr pl
-wire	wˈIər	nl fr es ca
-wireless	wˈIrlɪs	nl da
-wisconsin	wɪskˈɒnsɪn	hu
+winter	wˈɪntər	da fr tr pl pt-pt
+wire	wˈIər	nl fr es ca pt-pt
+wireless	wˈIrlɪs	nl da pt-pt
+wisconsin	wɪskˈɒnsɪn	hu pt-pt
 wise	wˈIz	nl sv pt lv
 wish	wˈɪʃ	da it pt pl cs af et
 with	wˈɪð	sv da fr es it pt tr lv fi pl cs sk hr sl hu ro af et
 within	wɪðˈɪn	nl sv fr pt sk hu af et
 without	wɪðˈAt	nl sv da fr es it pt ca lt lv fi pl cs sk hu ro af et
 witness	wˈɪtnəs	pt
-wizard	wˈɪzərd	sv
+wizard	wˈɪzərd	sv pt-pt
 woman	wˈʊmən	nl sv da fr es it pt tr lt lv fi pl cs sk hr sl hu ro af et
 women	wˈɪmən	da fr pt tr pl sl ro af et
 won	wˈʌn	sv fr es it tr ro af et
-wonder	wˈʌndər	da fr ca tr pl ro et
+wonder	wˈʌndər	da fr ca tr pl ro et pt-pt
 wonderful	wˈʌndərfəl	da pt
 wood	wˈʊd	es it pt tr lt lv pl cs sk hr hu af et
-woods	wˈʊdz	cs
+woods	wˈʊdz	cs pt-pt
 word	wˈɜrd	da fr pt pl ro et
 words	wˈɜrdz	sv fr it pt pl af et
 work	wˈɜrk	da pt pl ro
 working	wˈɜrkɪŋ	da it pt fi hu ro af et
 works	wˈɜrks	da fr pt pl ro af et
-workshop	wˈɜrkʃˌɒp	it ca tr lt lv fi af et
-world	wˈɜrld	sv tr pl sk ro af et
+workshop	wˈɜrkʃˌɒp	it ca tr lt lv fi af et pt-pt
+world	wˈɜrld	sv tr pl sk ro af et pt-pt
 worlds	wˈɜrldz	sv pt
 worldwide	wɜrldwˈId	nl sv da fr it pt ca pl ro af et
 worry	wˈɜry	pt
-worst	wˈɜrst	sv
+worst	wˈɜrst	sv pt-pt
 worth	wˈɜrθ	da es pt ca pl sk ro af et
 would	wˈʊd	nl sv da fr es it pt tr lt fi pl sk hr sl hu ro af et
-wow	wˈA	ca tr lt fi sk sl af et
-wrap	rˈæp	nl
-wrestling	rˈɛslɪŋ	sv
+wow	wˈA	ca tr lt fi sk sl af et pt-pt
+wrap	rˈæp	nl pt-pt
+wrestling	rˈɛslɪŋ	sv pt-pt
 write	rˈIt	nl sv it pt
-writer	rˈItər	nl it
+writer	rˈItər	nl it pt-pt
 writers	rˈItərz	nl pt
 writing	rˈItɪŋ	nl es it pt ro af et
 written	rˈɪtən	pt
 wrong	rˈɔŋ	sv da fr es it pt fi pl sk af et
 wrote	rˈOt	pt
-yankees	jˈæŋkyz	nl
+yankees	jˈæŋkyz	nl pt-pt
 yard	jˈɑrd	es pt sk hr sl af et
-yards	jˈɑrdz	sv
-ye	jˈi	nl
+yards	jˈɑrdz	sv pt-pt
+ye	jˈi	nl pt-pt
 yeah	jˈæ	nl sv es pt tr lv fi pl cs sk hu ro af et
 year	jˈɪr	nl sv da fr es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
 years	jˈɪrz	nl sv da fr es it pt ca tr lt lv fi pl cs sk sl hu ro af et
 yellow	jˈɛlO	nl sv fr es it pt ca lv pl cs sk hu ro af et
-yep	jˈɛp	sv pl
+yep	jˈɛp	sv pl pt-pt
 yes	jˈɛs	pt ca lt lv fi af et
 yesterday	jˈɛstərdˌE	pt
 yet	jˈɛt	sv pt
-yorkshire	jˈɔrkʃər	sv
+yorkshire	jˈɔrkʃər	sv pt-pt
 you	jˈu	nl sv da es it pt ca tr lt lv fi pl cs sk hr sl hu ro af et
-young	jˈʌŋ	nl sv fr it ca tr lt lv fi af et
+young	jˈʌŋ	nl sv fr it ca tr lt lv fi af et pt-pt
 younger	jˈʌŋɡər	pt
 your	jˈʊr	sv da es it pt ca tr lt lv fi pl cs sk hr sl ro af et
 yours	jˈʊrz	pt fi
 yourself	jərsˈɛlf	sv es it pt lt lv pl ro af et
-youth	jˈuθ	nl sv da fr es lt pl sk hr sl af et
-youtube	jˈutˌub	nl sv es
-yup	jˈʌp	sv
-zealand	zˈilənd	sv
+youth	jˈuθ	nl sv da fr es lt pl sk hr sl af et pt-pt
+youtube	jˈutˌub	nl sv es pt-pt
+yup	jˈʌp	sv pt-pt
+zealand	zˈilənd	sv pt-pt
 zones	zˈOnz	sv

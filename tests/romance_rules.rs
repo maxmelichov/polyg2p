@@ -34,6 +34,18 @@ fn french() {
 #[test]
 fn italian() {
     all("it", &[
+        ("prodotte", "prodˈotːe"),
+        ("ventesima", "ventˈɛzima"),
+        ("mantenne", "mantˈenne"),
+        ("trentenne", "trentˈɛnne"),
+        ("mettetela", "metːˈetela"),
+        ("mettitela", "mˈetːitela"),
+        ("lasciatela", "laʃˈatela"),
+        ("ragnatela", "raɲatˈela"),
+        ("toilette", "toilˈɛtːe"),
+        ("ungheresi", "ʊŋɡerˈezɪ"),
+        ("volano", "vˈolano"),
+        ("beige", "bɛʒ"),
         ("centrocampo", "ʧɛntrokˈampo"),
         ("glicemia", "ɡliʧemˈia"),
         ("geroglifico", "ʤeroɡlˈifiko"),
@@ -69,6 +81,11 @@ fn brazilian_portuguese() {
 #[test]
 fn european_portuguese() {
     all("pt-pt", &[
+        ("download", "dˈaʊnlˌowd"),
+        ("strike", "stɾˈaɪkɨ"),
+        ("chips", "ʧˈipʃ"),
+        ("sand", "sˈɐ̃ŋd"),
+        ("software", "sˈɔftwɛɾ"),
         ("controle", "koŋtɾˈɔlɨ"),
         ("comboio", "kombˈɔɪʊ"),
         ("atração", "ˌɐtɾasˈɐ̃ʊ̃"),
@@ -106,6 +123,11 @@ fn romanian() {
 #[test]
 fn catalan() {
     all("ca", &[
+        ("migdia", "miʤdˈiə"),
+        ("migjorn", "miʤˈorn"),
+        ("puigcerdà", "puʧsərðˈa"),
+        ("postgrau", "pɔzɡɾˈaw"),
+        ("fongs", "fˈoŋs"),
         ("trencaclosques", "tɾɛŋkəklˈɔskəs"),
         ("saltamartí", "saltəmərtˈi"),
         ("contrasenya", "kontɾəsˈɛɲə"),
