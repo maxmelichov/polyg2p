@@ -515,7 +515,18 @@ const Q_KEEP: &[&str] = &[
 /// Learned words with q in the Levant only, whose g dialects say g.
 const LEV_Q: &[&str] = &[
     "اقترح", "اقتحم", "انقذ", "استقال", "اقلية", "اقنع", "اقصى", "عبقري", "افريقيا", "قناة", "قبرص", "قارن", "قصف", "قزم", "قرض", "صديق", "اصدقاء", "مستنقع",
-    "فقرة", "طاقة", "بطاقة", "علاقة", "قزمة", "عقبة",
+    "فقرة", "طاقة", "بطاقة", "علاقة", "قزمة", "عقبة", "بقاء", "قادم", "قادمة", "قبائل", "يقين",
+];
+/// Learned words with q in the cities whose everyday ق is ʔ (Amman, Beirut, Damascus, Cairo), and more of them in Amman.
+const CITY_Q: &[&str] = &[
+    "اسقاط", "اطلق", "اعتقال", "اعقاب", "اغلاق", "افارقة", "افريقي", "افريقية", "اقليمي", "القاء", "انقاذ", "انقلاب", "تقنيات",
+    "حقا", "حقائق", "سياق", "عراقيين", "عقب", "عقوبات", "قائد", "قائلا", "قبيل", "قدما", "قذافي", "قضاء", "قضائية",
+    "قطيف", "قليلا", "قوى", "قيل", "لاحقا", "لقد", "مستقل", "مستقلة", "مسقط", "مقبل", "مقبلة", "مقتل", "نقد", "وثائق",
+    "وثيقة", "وفقا", "وقد", "وقود", "يعتقدون", "يقال",
+];
+const AMMAN_Q: &[&str] = &[
+    "اتفاقية", "اطلاق", "اقيم", "انطلاق", "ايقاف", "تحقيقات", "تلقائي", "تلقائيا", "تلقت", "تلقى", "تلقي", "دمشق",
+    "سابقا", "سقوط", "طبقا", "قرى", "قصف", "قنوات", "قواعد", "قيام", "لقاء", "مسبقا", "مقر", "وقوع", "يطلق", "يقارب",
 ];
 /// Words of `Q_KEEP` that have g in the Hijaz, where q is a learned variant of g.
 const HIJAZ_G: &[&str] = &["حقيقة", "حقيقي", "حقيقية", "تحقيق", "قاضي", "قضية", "قضايا"];
@@ -575,7 +586,7 @@ impl Reflex {
         if qaf != "q" && (has(Q_FIXED) || has(Q_KEEP) && (reg != Register::Casual || qaf != "g")) {
             qaf = "q";
         }
-        if everyday && has(LEV_Q) {
+        if everyday && has(LEV_Q) || qaf == "ʔ" && (has(CITY_Q) || d == Dialect::Jordanian && has(AMMAN_Q)) {
             qaf = "q";
         }
         if d == Dialect::Hijazi && reg == Register::Observed && has(HIJAZ_G) {
@@ -1266,7 +1277,7 @@ const TANWIN: &[&str] = &[
     "ابدا", "احيانا", "اساسا", "اصلا", "ايضا", "اهلا", "تقريبا", "تماما", "جدا", "حاليا", "حتما", "خصوصا",
     "دايما", "دائما", "سابقا", "سريعا", "شكرا", "طبعا", "عموما", "غالبا", "فعلا", "فورا", "قريبا",
     "كثيرا", "مثلا", "مبدئيا", "مجانا", "مرحبا", "مستقبلا", "نسبيا", "نهائيا", "نوعا", "يوميا", "اجمالا",
-    "رسميا", "عالميا", "شخصيا", "تلقائيا", "حرفيا", "عمليا", "ماديا", "معنويا", "اخيرا", "اولا", "ثانيا", "ثالثا",
+    "لاحقا", "وفقا", "طبقا", "مسبقا", "حقا", "قليلا", "رسميا", "عالميا", "شخصيا", "تلقائيا", "حرفيا", "عمليا", "ماديا", "معنويا", "اخيرا", "اولا", "ثانيا", "ثالثا",
 ];
 
 /// Nouns whose last h belongs to the root: it is said, unlike the pronoun -h after a long vowel.
@@ -1659,7 +1670,8 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             out.push("n".into());
         }
         // no other word ends in the -an of the formal language: mšīna "we went", baṭāṭa
-        if skeleton.ends_with('ا') && !TANWIN.contains(&core) && out.last().is_some_and(|p| p == "an") {
+        let typed_an = own.as_ref().is_some_and(|(l, t)| l.iter().zip(t).any(|(l, t)| *t && l.marks.contains(&TAN_F)));
+        if skeleton.ends_with('ا') && !TANWIN.contains(&core) && !typed_an && out.last().is_some_and(|p| p == "an") {
             *out.last_mut().unwrap() = "a".into();
         }
         // "my" and "you (f.)" after a consonant: xālti, ʕamalti; not a word of three letters (zayy, ʕalayy)
@@ -4090,7 +4102,19 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
         start = end;
     }
     let out = if opt("norepair") { out } else { repair_marks(&out, d, &given) };
-    if typed.contains(&true) { mark_typed(&out, Some(&typed)) } else { out }
+    if !typed.contains(&true) {
+        return out;
+    }
+    // a tanwin that the tagger adds to a letter the writer marked without one (سكنّا) is no typed tanwin
+    let mut n = 0;
+    let out: String = out
+        .chars()
+        .filter(|&c| {
+            n += usize::from(!is_mark(c) && c != TATWEEL);
+            c != TAN_F || n == 0 || !typed.get(n - 1).copied().unwrap_or(false) || given[n - 1].contains(TAN_F)
+        })
+        .collect();
+    mark_typed(&out, Some(&typed))
 }
 
 /// The names of the letters.

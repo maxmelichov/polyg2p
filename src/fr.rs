@@ -69,7 +69,7 @@ const LEX: &[(&str, &str)] = &[
     ("hamster", "amstɛʁ"), ("master", "mastɛʁ"), ("cluster", "klœstœʁ"), ("bunker", "bunkɛʁ"), ("joker", "ʒɔkɛʁ"),
     ("sticker", "stikœʁ"), ("tanker", "tɑ̃kœʁ"), ("week-end", "wikɛnd"), ("football", "futbol"), ("foot", "fut"),
     ("match", "matʃ"), ("matchs", "matʃ"), ("jazz", "dʒaz"), ("jean", "ʒɑ̃"), ("jeans", "dʒin"), ("job", "dʒɔb"),
-    ("jogging", "dʒɔɡiŋ"), ("wagon", "vaɡɔ̃"), ("wagons", "vaɡɔ̃"), ("sandwich", "sɑ̃dwitʃ"), ("gym", "ʒim"),
+    ("jogging", "dʒɔɡiŋ"), ("wagon", "vaɡɔ̃"), ("wagons", "vaɡɔ̃"), ("wagonnet", "vaɡɔnɛ"), ("wagonnets", "vaɡɔnɛ"), ("sandwich", "sɑ̃dwitʃ"), ("gym", "ʒim"),
     ("parfum", "paʁfœ̃"), ("parfums", "paʁfœ̃"), ("rouen", "ʁwɑ̃"), ("caen", "kɑ̃"), ("paul", "pɔl"),
     ("rome", "ʁɔm"), ("donc", "dɔ̃k"), ("zinc", "zɛ̃ɡ"), ("legs", "lɛ"), ("asthme", "asm"), ("isthme", "ism"),
     ("gaz", "ɡaz"), ("quiz", "kwiz"), ("metz", "mɛs"), ("brut", "bʁyt"), ("chut", "ʃyt"), ("zut", "zyt"),

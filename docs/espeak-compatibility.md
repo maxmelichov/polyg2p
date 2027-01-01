@@ -99,7 +99,7 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 | Urdu | `ur` | 26.3 | 0.6 | 1.2 | another transcription | r → ɾ, i → iː, a → ʌ, ɛ → ɛː, a → ə | ɽ |
 | Tamil | `ta` | 26.6 | 4.2 | 4.4 | another transcription | v → ʋ, ɹ → ɾ, n → n̪, k → kː, k → ∅ | ɾ ʋ ◌̪ |
 | Lithuanian | `lt` | 26.9 | 0.3 | 1.6 | another transcription | e → ɛ, i → ɪ, u → ʊ, e → eː, e → ∅ | ŋ ɣ |
-| Tigrinya | `ti` | 27.6 | 0.0 | 0.1 | another transcription | ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅ | ħ ɐ ʷ ʼ |
+| Tigrinya | `ti` | 27.7 | 0.0 | 0.1 | another transcription | ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅ | ħ ɐ ʷ ʼ |
 | Norwegian Bokmål | `nb` | 28.0 | 0.5 | 0.5 | another transcription | a → ə, ɛː → æ, iː → ɪ, a → ɑː, a → ɑ | c æ ɖ ɭ ɳ ʈ ◌̧ |
 | Malayalam | `ml` | 28.4 | 0.3 | 0.6 | another transcription | ə → ɐ, v → ʋ, n → n̪ː, n → ∅, n → n̪ | f ɻ ʃ ʋ ◌̪ |
 | Arabic (MSA) | `ar` | 30.5 | 0.0 | 2.6 | another transcription | ∅ → a, ∅ → i, ʔ → ∅, ∅ → u, a → ∅ |  |

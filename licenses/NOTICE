@@ -159,6 +159,11 @@ data/am_heard.tsv, data/am_length.bin (long consonants of Amharic words, compile
     pass them on.
     Spellings: surafelkindu/Amharic_corpus, BiniyamAjaw/amharic_dataset_v2 (MIT).
 
+data/ti_heard.tsv, data/ti_length.bin (long consonants of Tigrinya words, compiled in), measured in the recordings of
+    "Afrivoice Ethiopia", Digital Umuganda, https://huggingface.co/datasets/DigitalUmuganda/Afrivoice_Ethiopia, CC BY 4.0
+    (https://creativecommons.org/licenses/by/4.0/). Changes made: consonant lengths were measured and pooled over the recordings of a
+    word; no audio, sentence or speaker is included.
+
 am-gem.tsv - Amharic gemination (unwritten long consonants), optional data pack, not in the wheel:
     built from the hand-marked gemination lists and the Armbruster verb tables of the GFF Data Archive
     (Ge'ez Frontier Foundation, CC BY-SA 4.0, https://github.com/geezorg/data), romanisations from the English
