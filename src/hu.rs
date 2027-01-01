@@ -412,9 +412,13 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
         i += 1;
     }
     // dz and dzs are long between vowels and after a vowel at the end (edző, bodza, bridzs)
+    // but for these (en.wikipedia and hu.wikipedia, Dzs): tinédzser, büdzsé, Fudzsi
+    const SHORT_DZS: &[&str] = &["tinédzs", "büdzs", "fudzs", "fridzs", "gudzs", "gádzs", "dzsiudzs"];
+    let w: String = c.iter().collect();
+    let short = w.contains("dzs") && SHORT_DZS.iter().any(|s| w.contains(s));
     let m = segs.len();
     for i in 1..m {
-        if matches!(segs[i].ph, "dz" | "dʒ") && segs[i - 1].kind == Kind::Vowel && (i + 1 == m || segs[i + 1].kind == Kind::Vowel) {
+        if !short && matches!(segs[i].ph, "dz" | "dʒ") && segs[i - 1].kind == Kind::Vowel && (i + 1 == m || segs[i + 1].kind == Kind::Vowel) {
             segs[i].long = true;
         }
     }

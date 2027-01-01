@@ -317,7 +317,7 @@ A case ending after a currency sign joins the noun: `25 $:lla` 25 dollarilla.
 
 ## 2026-12-25: frequent words
 
-- `gn` is `ŋn` (`signaali`).
+- `gn` is `ŋn` in `signaali`, `magneetti` and their family, `ɡn` elsewhere (`diagnoosi`).
 
 ## 2027-01-01: words, short forms and loans
 

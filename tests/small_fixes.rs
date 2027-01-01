@@ -34,6 +34,8 @@ fn words_and_short_forms() {
         ("cs", "unikátní ironický", "ˈunikˌaːtɲiː ˈironˌitskiː"),
         ("pl", "club Thomas royal yoga", "klˈup tˈɔmas rˈɔjal jˈɔɡa"),
         ("cs", "latina prezidenti", "lˈacina prˈezidˌenci"),
+        ("fi", "diagnoosi signaali", "dˈiaɡnˌoːsɪ sˈiŋnaːlɪ"),
+        ("hu", "tinédzser menedzser", "tˈineːʤɛr mˈɛnɛʤːɛr"),
         ("yue", "阿里", "aː˧lei˩˧"),
         ("yue", "裡面", "lɵy˩˧miːn˨"),
         ("yue", "家里", "kaː˥lɵy˩˧"),

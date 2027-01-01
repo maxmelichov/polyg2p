@@ -268,6 +268,10 @@ const NO_DOUBLE: &[&str] = &[
 const RESPELL: &[(&str, &str)] = &[
     ("facebook", "feisbuk"),
     ("city", "siti"),
+    ("bolognese", "bolonjeese"),
+    ("bolognesekastike", "bolonjeesekastike"),
+    ("armagnac", "armanjak"),
+    ("beignet", "benjee"),
     ("show", "šou"),
     ("online", "onlain"),
     ("design", "disain"),
@@ -1457,8 +1461,12 @@ fn assimilate_nasals(s: &str) -> String {
                 _ => {}
             }
         }
-        // gn is ŋn (magneetti, signaali)
-        if c == 'ɡ' && i > 0 && ch.get(i + 1) == Some(&'n') {
+        // gn is ŋn in magneetti, signaali; diagnoosi, agnostikko, ignoroida keep ɡn (en.wikipedia, Finnish orthography, and the dictionary)
+        let stem = || {
+            let s: String = ch[..i].iter().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect();
+            s.ends_with("ma") || s.ends_with("si")
+        };
+        if c == 'ɡ' && i > 0 && ch.get(i + 1) == Some(&'n') && stem() {
             out.push('ŋ');
             continue;
         }
