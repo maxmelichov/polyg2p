@@ -28,10 +28,14 @@ influent	0	respell:influant	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rul
 influent	1	respell:influe	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
 affluent	0	respell:affluant	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rule
 affluent	1	respell:afflue	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
+confluent	0	respell:confluant	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rule
+confluent	1	respell:conflue	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
 convergent	0	rule	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rule
 convergent	1	respell:converge	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
 divergent	0	rule	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rule
 divergent	1	respell:diverge	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
+pressent	0	rule	VERB:VerbForm=Fin:Person=3:Number=Sing	pressentir 3sg /pʁesɑ̃/	rule
+pressent	1	respell:presse	VERB:VerbForm=Fin:Person=3:Number=Plur	presser 3pl (silent)	rule
 ferment	0	rule	NOUN/ADJ/ADV/PROPN	-ent noun or adjective /ɑ̃/	rule
 ferment	1	respell:ferme	VERB:VerbForm=Fin:Person=3:Number=Plur/AUX:Person=3:Number=Plur	-ent verb 3pl (silent)	rule
 *tions	0	rule	NOUN	plural noun -tions /sjɔ̃/	rule

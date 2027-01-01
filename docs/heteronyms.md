@@ -60,6 +60,7 @@ with 50 or more gold decisions is below its rule accuracy):
   decisions with the model 10 points above the rules). The floor removed every French `-ent` word (the tagger
   labels are noisy there: a river is a `affluent`, tagged as a verb) and the `*tions` class (on running text
   the model read plural nouns such as `supplications` as the verb form).
+  Those words are now decided by rules on what stands before them (`src/fr_ent.rs`, [results](results/fr.md)).
 - int8 against f32: the same class on 99.96% (fr, not shipped), 100% (pt, it) of decisions.
 - The Italian gold treebanks (ISDT, VIT, ParTUT) are non-commercial: they were used to measure only.
 - The Ukrainian pairs and their readings are in the table; with no permissive tagger the only labels are

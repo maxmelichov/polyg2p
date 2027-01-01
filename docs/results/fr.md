@@ -59,6 +59,16 @@ clitics (`l'homme`, `qu'il`, `jusqu'à`, `p'tit`), hyphen compounds with interna
 liaison (`peut-être` pøtɛtʁ, `va-t-il`, `est-ce`), and hyphenated numbers
 (`vingt-et-un`, `dix-huit` dizɥit, `quatre-vingt-dix-neuf`, `deux-cents`).
 
+Words in `-ent` that are both a noun or adjective /ɑ̃/ and a verb (`les poules du couvent couvent`, `un marché émergent`, `des idées
+émergent`) are decided by what stands before them (`src/fr_ent.rs`; the 20 words are in `data/hetero_fr.tsv`): the verb after ils, elles,
+qui, ne, se, y and after a plural noun phrase, else the noun or adjective. Checks, none of whose sentences were read while the rules were written:
+
+* UD French GSD, Sequoia and ParTUT (train and dev; evaluation only): 274 of 275 nouns and adjectives right, 255 before; 3 of 3 verbs, 3 before.
+* 794,355 Wikipedia sentences of the Common Voice collection (`wiki-2.fr.txt`): 855 changed; of a sample of 180 by hand 175 better, 4 worse,
+  1 unclear. Three of the four faults were mended afterwards (`de temps violent`, `pas de prix équivalent`, the surname Parent).
+
+Known to be wrong: an adjective word after a masculine complement of a plural subject (`des enregistrements du groupe émergent ensuite`).
+
 `join`: phrase-final stress for function words, sandhi of `six/dix/huit/plus/tous` by the next sound
 (`si mwa` / `siz ɑ̃` / `sis`; `plyz`/`ply`/`plys`; `tu` / `tuz`), obligatory liaison
 (determiners, clitic pronouns, `est/c'est/ont/sont`, `très/plus/bien/rien`,
