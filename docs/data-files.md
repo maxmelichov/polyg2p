@@ -101,19 +101,25 @@ WikiPron: `it_suffix.tsv`, `it_open.tsv`, `it_open_left.tsv` (Italian),
 copyrightable. Empty them if you want no Wiktionary-derived material at all,
 and these languages fall back to their hand-written rules.
 
-### The Ukrainian counts are older than their limits
+### What the Ukrainian counts still hold
 
-`uk_stem.tsv` (26,383 rows) and `uk_suffix.tsv` (14,311 rows) are the files of
-version 0.3.0, byte for byte. They date from before any limit: 8,260 and
-1,641 of their keys are whole words of Wiktionary, and some starts rest on two
-words. That is closer
-to a word list than a table of counts should be, so nothing is added to them
-and they are due to be replaced. `tools/uk_stress_limited.py` makes the
-replacement: starts of at most 8 letters, endings of at most 9, no whole word
-of the source as a key, three dictionary entries or more behind each key. With
-it everyday sentences would get worse today ([uk](results/uk.md)), so it waits
-until other data covers the loss. `tools/count_tables.py --check` and
-`tests/uk_limits.rs` fail when the two files are not those of version 0.3.0.
+`uk_stem.tsv` and `uk_suffix.tsv` are counts over the accented words of
+Wiktionary (`tools/uk_stress.py`). In version 0.3.0 8,260 of the word starts and
+1,641 of the endings were whole words of it. Those 9,901 keys are gone; two
+dictionaries stand in their place ([uk](results/uk.md)). What remains:
+
+| | rows | longest key | fewest words behind a key | rest on one dictionary entry | on two | on three or more |
+|---|---|---|---|---|---|---|
+| word starts, `uk_stem.tsv` | 18,123 | 8 letters | 2 | 11,243 | 4,634 | 2,246 |
+| endings, `uk_suffix.tsv` | 12,670 | 9 letters | 3 | 4 | 116 | 12,550 |
+
+So no row is a word of Wiktionary, but most of the word starts are the start of
+the forms of one single word or of two. That is closer to a list of stems than a
+count should be. `tools/uk_stress_limited.py` counts with at least three entries behind
+each key and far fewer rows; with it everyday sentences are about as good as
+with the counts of version 0.3.0 ([uk](results/uk.md)). `tools/count_tables.py --check` counts
+the shipped files again, and `tests/uk_limits.rs` holds them to the lengths and
+numbers of rows above. Both may be emptied: the two dictionaries and the rules remain.
 
 Single readings that rest on one share-alike or copyleft source stand apart, so that they can be taken out in one step. They are written by
 hand in polyg2p's own notation; no text or file of the source is included:
@@ -154,9 +160,9 @@ ships, but from one built with tables that have not seen them:
     uv run tools/count_tables.py --held-out DIR --left INPUTS   # the same without the test words, into DIR
     uv run tools/held_out_build.py INPUTS                       # builds the program with those, prints its path
 
-INPUTS are `--petrocchi DIR --kaikki-uk FILE --hrinchenko-uk FILE`. The
+INPUTS are `--petrocchi DIR --kaikki-uk FILE --hrinchenko-uk FILE --holoskevych-uk FILE`. The
 held-out build also drops the test words from `it_petrocchi.tsv`,
-`uk_hrinchenko.tsv` and `uk_hrinchenko_forms.tsv`. `g2p --counted-from` says which kind a program is
+`uk_hrinchenko.tsv`, `uk_hrinchenko_forms.tsv` and `uk_holoskevych_forms.tsv`. `g2p --counted-from` says which kind a program is
 (`data/counted_from.txt`); `tools/eval_rules.py --split test` refuses the
 shipped one in these languages, and `tools/eval_acc.py` writes that its number
 is not held out.
@@ -185,17 +191,25 @@ frequency rest on few common words.
 Since 2027-01-01 the Italian stress table also counts
 the printed accents of Petrocchi's dictionary (1887-1891, public domain;
 `tools/it_petrocchi.py`, `tools/it_stress_table.py`). For Ukrainian
-Hrinchenko's dictionary (1907-1909, public domain) has a table of its own,
-`uk_hrinchenko_forms.tsv`: 671,080 forms, whole words, printed there or
-inflected from its headwords by `tools/uk_hrinchenko.py`; nothing else decides
-about a row. It is asked where no word start of the counts over Wiktionary is
-known, before their endings. Right stress among the 30,000 most frequent words,
+two dictionaries have tables of their own, whole words, printed there or
+inflected from their headwords with the rules of Smal-Stockyj's grammar (1913,
+public domain):
+
+| file | dictionary | forms | status |
+|---|---|---|---|
+| `uk_holoskevych_forms.tsv` (`tools/uk_holoskevych.py`) | Holoskevych, Правописний словник, Kharkiv 1929 | 577,695 | by our reading public domain in the United States and the European Union; **in Ukraine probably protected until the end of 2059** (rehabilitation in 1989, Law No. 2811-IX, Art. 31(6)) |
+| `uk_hrinchenko_forms.tsv` (`tools/uk_hrinchenko.py`) | Hrinchenko, 1907-1909 | 839,214 | public domain |
+
+They are asked where no word start of the counts over Wiktionary is known,
+before their endings; where the two differ, the newer one counts. To take
+Holoskevych out, empty `data/uk_holoskevych_forms.tsv` and build again: nothing else
+needs it, and [uk](results/uk.md) has the scores without it. Right stress among the 30,000 most frequent words,
 test words left out:
 
 | table | reference | words in the counts, before -> now | held out, families apart, before -> now |
 |---|---|---|---|
 | Italian stress | IFD lexicon (check only) | 97.5 -> 98.1 | **97.2 -> 97.8** |
-| Ukrainian stress | Wiktionary, 19,524 words | 91.1 -> 94.4 | **74.9 -> 81.3** (the dictionary whole) |
+| Ukrainian stress | Wiktionary, 19,524 words | 91.1 -> 94.4 | **74.9 -> 81.3** (Hrinchenko whole, with his first 671,080 forms, no Holoskevych; main at `107aac96`) |
 
 `it_petrocchi.tsv` lists the words whose printed accent the rules and the
 tables miss. Petrocchi's open and closed vowels and, for Portuguese,

@@ -1,6 +1,6 @@
-"""Ukrainian stress statistics from Wiktionary with limits. NOT what ships yet: data/uk_stem.tsv and data/uk_suffix.tsv are those of version 0.3.0
-(tools/uk_stress.py), which hold whole words as keys. They are to be replaced by these once other data covers the loss: by themselves, with
-Hrinchenko's dictionary read first, they made three times as many words in everyday sentences wrong as right (docs/results/uk.md).
+"""Ukrainian stress statistics from Wiktionary with narrow limits. NOT what ships: data/uk_stem.tsv and data/uk_suffix.tsv are those of
+tools/uk_stress.py, without whole words as keys but with starts that rest on one or two dictionary entries. With these tables instead about as many
+words of everyday sentences get worse as better (docs/results/uk.md).
 
     python tools/uk_kaikki.py kaikki.org-dictionary-Ukrainian.jsonl kaikki_lex.tsv > /dev/null
     python tools/uk_stress_limited.py --kaikki kaikki_lex.tsv --hrinchenko all.tsv --out DIR

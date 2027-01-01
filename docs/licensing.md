@@ -9,6 +9,9 @@ they are an optional pack that the wheel leaves out. Without them every
 language still works from its rules and hand-written tables, at the "polyg2p"
 accuracy in the [table](built-in-languages.md#accuracy-and-speed).
 
+**Users in Ukraine:** `data/uk_holoskevych_forms.tsv` (word forms and stress from Holoskevych's dictionary, Kharkiv 1929) is public domain in the United States
+and the European Union by our reading, but probably protected in Ukraine until the end of 2059. It can be emptied before a build; [data files](data-files.md#counts-from-other-dictionaries) says more.
+
 [docs/data-files.md](data-files.md#facts-taken-from-other-sources) says what a few small tables took from Wiktionary and Britfone, and how to leave it out.
 
 The dictionary for Japanese is a separate download under a modified BSD licence ([data files](data-files.md)).

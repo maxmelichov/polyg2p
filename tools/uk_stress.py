@@ -14,11 +14,11 @@ Outputs (in the current directory unless --out is given):
   uk_stem.tsv     word start <TAB> stress_from_start <TAB> count            (aggregate;
                   only starts whose words all stress the same syllable)
 
-Lookup order in uk.rs: built-in table, lexicon, longest word start in uk_stem.tsv,
-Hrinchenko's dictionary (tools/uk_hrinchenko.py), longest ending in uk_suffix.tsv, penult.
+Lookup order in uk.rs: built-in table, lexicon, longest word start in uk_stem.tsv, the dictionaries of Holoskevych and Hrinchenko
+(tools/uk_holoskevych.py, tools/uk_hrinchenko.py), longest ending in uk_suffix.tsv, penult.
 
-Test words are in uk_lex.tsv but not in the two statistics, unless tools/count_tables.py counts the tables that ship. Those are the files of
-version 0.3.0, from before the limits of tools/uk_stress_limited.py, which is to replace this count.
+No key of the two statistics is a whole word of the source: version 0.3.0 had 9,901 such keys. Test words are in uk_lex.tsv but not in the two
+statistics, unless tools/count_tables.py counts the tables that ship. tools/uk_stress_limited.py counts with narrower limits.
 
 With --eval WORDS, holds the listed words out of the suffix statistics and reports
 how well the ending rule predicts their stress (what rules-only mode will do).
@@ -141,6 +141,8 @@ def main():
         shorter = next((kept[suf[k:]][0] for k in range(1, len(suf)) if suf[k:] in kept), None)
         if shorter != st:
             kept[suf] = table[suf]
+    # Wiktionary is share-alike: a key that is a whole word of it would be an entry of a word list, not a count
+    kept = {s: v for s, v in kept.items() if s not in lex}
     with open(os.path.join(a.out, "uk_suffix.tsv"), "w", encoding="utf8") as f:
         for suf, (st, tot, pur) in sorted(kept.items()):
             f.write(f"{suf}\t{st}\t{tot}\t{pur:.2f}\n")
@@ -163,6 +165,7 @@ def main():
         shorter = next((skept[pre[:k]][0] for k in range(len(pre) - 1, 0, -1) if pre[:k] in skept), None)
         if shorter != stem[pre][0]:
             skept[pre] = stem[pre]
+    skept = {s: v for s, v in skept.items() if s not in lex}
     with open(os.path.join(a.out, "uk_stem.tsv"), "w", encoding="utf8") as f:
         for pre, (st, tot) in sorted(skept.items()):
             f.write(f"{pre}\t{st}\t{tot}\n")

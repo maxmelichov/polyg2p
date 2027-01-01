@@ -5,14 +5,12 @@
     uv run tools/count_tables.py --held-out DIR [INPUTS] [--left]  the same without the test words (tools/test_words.py), into DIR
 
 INPUTS: --petrocchi DIR (the text of Petrocchi's dictionary, tools/it_petrocchi.py) for Italian; --kaikki-uk kaikki.org-dictionary-Ukrainian.jsonl
-(320 MB) and --hrinchenko-uk all.tsv (tools/uk_hrinchenko.py build) for Ukrainian. Tables without their input are passed over. POLYG2P_SRC is the folder
+(320 MB), --hrinchenko-uk all.tsv (tools/uk_hrinchenko.py build) and --holoskevych-uk all.tsv (tools/uk_holoskevych.py build) for Ukrainian. Tables without their input are passed over. POLYG2P_SRC is the folder
 with the WikiPron files (default: sources/).
 
 What ships knows every word; what is scored must not. So no score comes from the tables of data/: tools/held_out_build.py builds the program with the
 tables of --held-out. Those of --left are learned against what polyg2p says with the tables above them, so they run cargo, come last, and for
---held-out are learned in a copy of the source (target/held_out_src). --check ends with status 1 when a table differs, also when one
-of the two Ukrainian tables counted from Wiktionary is not the file of version 0.3.0 (PUBLISHED): nothing is added to them until
-tools/uk_stress_limited.py replaces them.
+--held-out are learned in a copy of the source (target/held_out_src). --check ends with status 1 when a table differs.
 """
 # /// script
 # requires-python = ">=3.10"
@@ -20,7 +18,6 @@ tools/uk_stress_limited.py replaces them.
 # ///
 import argparse
 import importlib.util
-import hashlib
 import os
 import shutil
 import subprocess
@@ -39,12 +36,6 @@ if importlib.util.find_spec("wordfreq") is None:  # pt_open.py would count witho
 SRC = os.path.abspath(os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources")))
 LEFT = ("it", "pt", "pt-pt")
 WORDS = ("it_petrocchi.tsv", "uk_hrinchenko.tsv")  # single words of public-domain dictionaries: without the test words in the held-out tables
-
-# the files of version 0.3.0, sha256
-PUBLISHED = {
-    "uk_stem.tsv": "a3971a3fa94270ae5b112566ebd1a7e6d31552fc775ce4f61389ad1b50bd2e69",
-    "uk_suffix.tsv": "6b65975be2d1fb607ae10e7a3b9476bfa6566e106245e4393cbfdc25751c6dca",
-}
 
 
 def run(cwd, tool, *args, every=False, tools=HERE, stdout=subprocess.DEVNULL):
@@ -68,14 +59,15 @@ def counts(d, a, every):
         names += ["it_suffix.tsv", "it_open.tsv"]
     else:
         print("it_suffix.tsv, it_open.tsv: passed over, they need --petrocchi")
-    if a.kaikki_uk and a.hrinchenko_uk:
+    if a.kaikki_uk and a.hrinchenko_uk and a.holoskevych_uk:
         go("uk_kaikki.py", os.path.abspath(a.kaikki_uk), "kaikki_lex.tsv")
         go("uk_stress.py", "--kaikki", "kaikki_lex.tsv")
-        with open(os.path.join(d, "uk_hrinchenko_forms.tsv"), "w", encoding="utf8") as f:
-            go("uk_hrinchenko.py", "forms", os.path.abspath(a.hrinchenko_uk), stdout=f)
-        names += ["uk_suffix.tsv", "uk_stem.tsv", "uk_hrinchenko_forms.tsv"]
+        for who, all_forms in (("hrinchenko", a.hrinchenko_uk), ("holoskevych", a.holoskevych_uk)):
+            with open(os.path.join(d, f"uk_{who}_forms.tsv"), "w", encoding="utf8") as f:
+                go(f"uk_{who}.py", "forms", os.path.abspath(all_forms), stdout=f)
+        names += ["uk_suffix.tsv", "uk_stem.tsv", "uk_hrinchenko_forms.tsv", "uk_holoskevych_forms.tsv"]
     else:
-        print("uk_suffix.tsv, uk_stem.tsv, uk_hrinchenko_forms.tsv: passed over, they need --kaikki-uk and --hrinchenko-uk")
+        print("uk_suffix.tsv, uk_stem.tsv, uk_hrinchenko_forms.tsv, uk_holoskevych_forms.tsv: passed over, they need --kaikki-uk, --hrinchenko-uk and --holoskevych-uk")
     return names
 
 
@@ -137,6 +129,7 @@ def inputs(p):
     p.add_argument("--petrocchi")
     p.add_argument("--kaikki-uk")
     p.add_argument("--hrinchenko-uk")
+    p.add_argument("--holoskevych-uk")
 
 
 def main():
@@ -165,11 +158,6 @@ def main():
         bad += a.check and not same
         print(name, "as counted from all words" if same else "written" if a.write else "DIFFERS from the counts of all words")
 
-    for name, sha in PUBLISHED.items():
-        with open(os.path.join(DATA, name), "rb") as f:
-            same = hashlib.sha256(f.read()).hexdigest() == sha
-        bad += not same
-        print(name, "is the file of version 0.3.0" if same else "IS NOT the file of version 0.3.0")
     with tempfile.TemporaryDirectory() as d:
         for name in counts(d, a, True):
             settle(name, os.path.join(d, name))
