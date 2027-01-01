@@ -28,6 +28,8 @@ fn words_and_short_forms() {
         ("sl", "igralca", "iɡrˈau̯tsa"),
         ("sl", "številka", "ʃtɛʋˈilka"),
         ("pl", "dna", "dnˈa"),
+        ("es", "siglo xviii", "sˈiɣlo ðjeθjˈoʧo"),
+        ("es", "etc", "etθˈeteɾa"),
         ("yue", "阿里", "aː˧lei˩˧"),
         ("yue", "裡面", "lɵy˩˧miːn˨"),
         ("yue", "家里", "kaː˥lɵy˩˧"),

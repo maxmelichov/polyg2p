@@ -361,32 +361,73 @@ pub fn no_vowel(ph: &str) -> bool {
 /// Short forms that people type in small letters and that are no word of these languages: fbi, usb. dna is a word in five of them (Polish and Czech: of the bottom).
 const SMALL: &[&str] = &["abc", "cpu", "dna", "fbi", "gpu", "hbo", "ibm", "kgb", "mba", "nba", "ufc", "url", "usb"];
 
-/// The text with those in capitals, which are read letter by letter; a web or mail address keeps its letters.
+/// Short forms of one language: organisations and papers.
+fn own_small(c: &str) -> &'static [&'static str] {
+    match c {
+        "es" => &["bbva", "cne", "cnte", "dni", "fmi", "ong", "pbi", "tve", "ugt"],
+        _ => &[],
+    }
+}
+
+/// etc and the Spanish dpto without their full stop, written out.
+fn no_stop(w: &str, c: &str) -> Option<&'static str> {
+    Some(match (w, c) {
+        ("etc", "es") => "etcétera",
+        ("etc", "ca") => "etcètera",
+        ("etc", "it") => "eccetera",
+        ("etc", "pt") => "etcétera",
+        ("etc", "de" | "nl") => "et cetera",
+        ("dpto", "es") => "departamento",
+        _ => return None,
+    })
+}
+
+/// The text with those in capitals, which are read letter by letter; a web or mail address keeps its letters. So does the number of a
+/// century in small letters after its noun: siglo xviii.
 pub fn small_capitals(text: &str, lang: Lang) -> Option<String> {
     let c = lang.code().split('-').next().unwrap_or("");
     if !matches!(c, "es" | "ca" | "it" | "pt" | "fr" | "de" | "nl" | "sv" | "da" | "ro" | "pl" | "cs" | "sk" | "sl" | "hr" | "hu" | "fi" | "et" | "lv" | "lt" | "tr" | "af" | "id" | "ms") {
         return None;
     }
+    let century = |before: &str| {
+        let w = before.trim_end_matches(' ').rsplit(|x: char| !x.is_alphabetic()).next().unwrap_or("");
+        matches!((c, w.to_lowercase().as_str()), ("es", "siglo" | "siglos") | ("ca", "segle" | "segles") | ("pt", "século" | "séculos") | ("it", "secolo") | ("ro", "secolul" | "secolului"))
+    };
     let b = text.as_bytes();
     let part = |x: Option<&u8>| x.is_some_and(|x| x.is_ascii_alphanumeric() || !x.is_ascii() || b"@/_".contains(x));
-    let mut out: Option<String> = None;
-    let mut i = 0;
+    let mut out = String::new();
+    let (mut i, mut done) = (0, 0);
     while i < b.len() {
         let start = i;
         while i < b.len() && b[i].is_ascii_lowercase() {
             i += 1;
         }
-        if i - start == 3 && SMALL.contains(&&text[start..i]) {
-            let before = start > 0 && (part(b.get(start - 1)) || b[start - 1] == b'.');
-            let after = part(b.get(i)) || b.get(i) == Some(&b'.') && part(b.get(i + 1));
-            let bottom = &text[start..i] == "dna" && matches!(c, "pl" | "cs" | "sk" | "sl" | "hr");
-            if !before && !after && !bottom {
-                out.get_or_insert_with(|| text.to_string())[start..i].make_ascii_uppercase();
+        if (1..=5).contains(&(i - start)) {
+            let w = &text[start..i];
+            let roman = w.bytes().all(|x| matches!(x, b'i' | b'v' | b'x')) && start > 0 && b[start - 1] == b' ' && century(&text[..start]);
+            let listed = w.len() == 3 && SMALL.contains(&w) && !(w == "dna" && matches!(c, "pl" | "cs" | "sk" | "sl" | "hr")) || own_small(c).contains(&w);
+            let full = no_stop(w, c).filter(|_| b.get(i) != Some(&b'.') || w == "dpto");
+            if roman || listed || full.is_some() {
+                let before = start > 0 && (part(b.get(start - 1)) || b[start - 1] == b'.');
+                let after = part(b.get(i)) || b.get(i) == Some(&b'.') && part(b.get(i + 1));
+                if !before && !after {
+                    out.push_str(&text[done..start]);
+                    match full {
+                        Some(f) => out.push_str(f),
+                        None => out.push_str(&w.to_ascii_uppercase()),
+                    }
+                    // the stop of dpto. ends no sentence when a word follows
+                    done = if w == "dpto" && b.get(i) == Some(&b'.') && b.get(i + 1) == Some(&b' ') { i + 1 } else { i };
+                }
             }
         }
         i = i.max(start + 1);
     }
-    out
+    if done == 0 {
+        return None;
+    }
+    out.push_str(&text[done..]);
+    Some(out)
 }
 
 /// Consonant letters read by their names, when the language has names for them: Latin letters as sounds, others in the language's own
