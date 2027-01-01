@@ -167,3 +167,22 @@ fn odd_input() {
         }
     }
 }
+
+/// 觉 after 睡 in the same clause is jiao4; words of packs/zh-words.tsv.
+#[test]
+fn sleep_and_words() {
+    check(&[
+        ("睡了个好觉", "shui4 le5 ge4 hao3 jiao4"),
+        ("睡觉", "shui4 jiao4"),
+        ("我睡得好，感觉不错", "wo3 shui4 de5 hao3 gan3 jue2 bu2 cuo4"),
+        ("我觉得", "wo3 jue2 de5"),
+        ("血管", "xue4 guan3"),
+        ("尽快", "jin3 kuai4"),
+        ("差劲", "cha4 jin4"),
+    ]);
+    // Taiwan keeps its own readings of them
+    let g = engine();
+    for (t, want) in [("光柵", "guang1 zha4"), ("抹布", "mo3 bu4"), ("巷道", "xiang4 dao4"), ("數不勝數", "shu3 bu4 sheng1 shu3")] {
+        assert_eq!(g.mandarin_status().unwrap().pinyin(t, true, true, false), want, "{t}");
+    }
+}

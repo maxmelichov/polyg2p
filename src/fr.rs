@@ -8,6 +8,8 @@
 //! Function words carry no stress unless they end a phrase (as espeak does);
 //! obligatory liaison is added by the sentence pass with the consonant attached
 //! to the preceding word (`lez ɑ̃fɑ̃`).
+//!
+//! Rules and words with no page named beside them rest on development words; the ones outside the dev-only blocks agree with Lexique 3.83 or the TLFi, used as a check only.
 
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
@@ -28,6 +30,8 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 
 /// Irregular words (phones without stress). Everything else is rules.
 const LEX: &[(&str, &str)] = &[
+    // abbreviations in small letters, read by letters
+    ("adn", "ˌadˌeɛn"), ("cdi", "sˌedˌei"), ("ong", "ˌoˌɛnʒe"), ("ivg", "ˌivˌeʒe"), ("irm", "ˌiˌɛʁɛm"), ("rsa", "ˌɛʁˌɛsa"),
     ("et", "e"), ("est", "ɛ"), ("es", "ɛ"), ("ai", "e"), ("as", "a"), ("eu", "y"), ("eus", "y"), ("eut", "y"),
     ("eût", "y"), ("eue", "y"), ("eues", "y"), ("eurent", "yʁ"), ("eusse", "ys"), ("eussent", "ys"),
     ("les", "le"), ("des", "de"), ("mes", "me"), ("tes", "te"), ("ses", "se"), ("ces", "se"),
@@ -413,6 +417,10 @@ enum Stress {
 
 /// Phonemize one lower-case token (may contain apostrophes and hyphens).
 pub fn word(lw: &str) -> String {
+    // milliseconde, microsecondes: the second part as the word seconde
+    if let Some(a) = lw.strip_suffix('s').unwrap_or(lw).strip_suffix("seconde").filter(|a| a.chars().count() > 3 && a.ends_with(['a', 'i', 'o'])) {
+        return word(a).replace('ˈ', "") + "səɡˈɔ̃d";
+    }
     let w: String = lw.chars().filter(|c| c.is_alphabetic() || *c == '\'' || *c == '-' || *c == '’').map(|c| if c == '’' { '\'' } else { c }).collect();
     let w = w.trim_matches(|c| c == '\'' || c == '-').to_string();
     if !w.chars().any(|c| c.is_alphabetic()) {
@@ -479,7 +487,7 @@ fn apply_stress(p: &str, st: Stress) -> String {
 
 const NUM_WORDS: &[&str] = &[
     "zéro", "un", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
-    "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante", "soixante",
+    "treize", "quatorze", "quinze", "seize", "vingt", "vingts", "trente", "quarante", "cinquante", "soixante", "septante", "huitante", "nonante",
     "cent", "cents", "mille", "million", "millions", "milliard", "milliards", "et",
 ];
 
@@ -573,6 +581,9 @@ fn number_compound(parts: &[&str]) -> String {
             "quarante" => "kaʁɑ̃t".into(),
             "cinquante" => "sɛ̃kɑ̃t".into(),
             "soixante" => "swasɑ̃t".into(),
+            "septante" => "sɛptɑ̃t".into(),
+            "huitante" => "yitɑ̃t".into(),
+            "nonante" => "nɔnɑ̃t".into(),
             "cent" | "cents" => "sɑ̃ ".into(),
             "mille" => if k > 0 { " mil " } else { "mil " }.into(),
             "million" | "millions" => "miljɔ̃ ".into(),
@@ -673,7 +684,7 @@ fn rewrite(w: &str) -> String {
     let mut s = w.to_string();
     for (a, b) in [
         ("oeu", "œu"), ("oei", "œi"), ("æ", "é"), ("ph", "f"), ("th", "\u{E002}"), ("ck", "k"), ("cqu", "qu"), ("rh", "r"),
-        ("kh", "k"), ("gh", "g"), ("sch", "sh"), ("sseoi", "ssoi"), ("paysa", "péisa"), ("payse", "péise"), ("second", "segond"), ("damn", "dan"), ("automn", "auton"), ("guë", "gü"), ("güe", "gü"), ("oê", "oi"),
+        ("kh", "k"), ("gh", "g"), ("eschat", "eskat"), ("ischém", "iském"), ("ischio", "iskio"), ("schiz", "skiz"), ("sch", "sh"), ("sseoi", "ssoi"), ("paysa", "péisa"), ("payse", "péise"), ("second", "segond"), ("damn", "dan"), ("automn", "auton"), ("guë", "gü"), ("güe", "gü"), ("oê", "oi"),
         ("ress", "rəss"), ("tch", "\u{E001}"),
     ] {
         if s.contains(a) {
@@ -711,6 +722,38 @@ fn rewrite(w: &str) -> String {
     s
 }
 
+// ==== dev-only block: not found in Lexique or the TLFi; backed only by development words. Empty the lists to take them out (and the block at the end of data/fr_words.tsv) ====
+/// More of [`FINAL_READ`].
+const FINAL_READ_DEV: &[&str] = &["houmous", "mimesis", "gloups", "binks", "karcher", "cimer"];
+/// More verbs in -ent with a silent ending.
+const VERB_ENT_DEV: &[&str] = &["abiment", "intiment", "cumulent", "éculent", "émulent"];
+/// More nouns and adjectives in -ent, without the ending.
+const NOUN_ENT_DEV: &[&str] = &["équipot", "tétraval", "quadrival"];
+/// More places where ch is k: what comes before it and from it on.
+const LEARNED_DEV: &[(&str, &str)] = &[("é", "chinoï"), ("ar", "chéolo"), ("géoar", "chéolo"), ("i", "ch\u{E002}y"), ("", "chiral"), ("", "chiridi"), ("tro", "chosph"), ("mélan", "choli"), ("melan", "choli"), ("œno", "cho"), ("", "chondr"), ("", "chitin"), ("", "chélydr"), ("", "chanan"), ("dextro", "ch")];
+/// More words with a simple k in qua-: quadrijumeau.
+const QUADR_DEV: &[&str] = &["quadrij", "quadris"];
+/// More stems with ay = aj, and with aï = aj.
+const AY_DEV: &[&str] = &["bayés", "mayenn", "chayot"];
+const AI_DEV: &[&str] = &["saïgo", "taïw"];
+/// Billiard, quintilliard.
+const ILLIARD_DEV: &[&str] = &["illiard"];
+// ==== end of the dev-only block ====
+
+/// Learned words and loans that sound their last consonant: cosinus, cathéter, azimut (after the letter changes of `rewrite`).
+const FINAL_READ: &[&str] = &[
+    "cosinus", "sinus", "humérus", "\u{E002}ésaurus", "hypo\u{E002}alamus", "négus", "cunnilingus", "autofocus", "œstrus", "gibus",
+    "consensus", "pubis", "pelvis", "\u{E002}ermos", "ca\u{E002}arsis", "némésis", "hystérésis", "orchis", "plexiglas", "calmos", "éros", "hypocras",
+    "clebs", "quadriceps", "triceps", "ca\u{E002}éter", "aster", "polder", "sta\u{E002}ouder", "toner", "casher", "aber", "azimut",
+    "occiput", "sinciput", "prurit", "digit", "explicit", "uppercut", "affidavit", "satisfecit", "knout", "granit", "pipit", "obit",
+    "baroud", "farad", "caïd", "ramadan",
+    "fallus", "résus", "shnaps", "sfincter", "fimosis", // phallus, rhésus and the like after `rewrite`
+];
+fn final_read() -> &'static HashSet<&'static str> {
+    static S: OnceLock<HashSet<&'static str>> = OnceLock::new();
+    S.get_or_init(|| FINAL_READ.iter().chain(FINAL_READ_DEV).copied().collect())
+}
+
 /// How many trailing letters are silent (final consonants, `-ent` of verbs...).
 fn silent_tail(c: &[char]) -> usize {
     let n = c.len();
@@ -718,6 +761,12 @@ fn silent_tail(c: &[char]) -> usize {
         return 0;
     }
     let s: String = c.iter().collect();
+    if final_read().contains(s.as_str()) {
+        return 0;
+    }
+    if s.strip_suffix('s').is_some_and(|x| final_read().contains(x)) {
+        return 1;
+    }
     let last = c[n - 1];
     let prev = c[n - 2];
     let ends = |x: &str| s.ends_with(x);
@@ -872,7 +921,7 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "intelligent", "diligent", "négligent", "indigent", "indulgent", "détergent", "astringent", "sergent",
         "régent", "gent", "divergent", "convergent", "insurgent", "prudent", "imprudent", "décadent", "occident",
         "accident", "incident", "président", "résident", "évident", "dissident", "confident", "trident", "strident",
-        "précédent", "antécédent", "excédent", "coïncident", "dent", "cent", "sent", "ment", "vincent", "consent",
+        "précédent", "antécédent", "excédent", "dent", "cent", "sent", "ment", "vincent", "consent",
         "ressent", "pressent", "tourment", "paravent", "auvent", "ingrédient",
         "expédient", "obédient", "récipient", "inconvénient", "coefficient", "conscient", "efficient", "quotient",
         "patient", "impatient", "omniscient", "déficient", "émollient", "escient", "gradient", "dividende",
@@ -916,11 +965,12 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "enflamment", "programment", "gomment", "rythment", "blâment", "pâment", "clament", "trament", "chôment",
         "embaument", "licencient", "différencient", "soucient", "coïncident", "bousculent", "pullulent", "ondulent", "entraident",
         "ry\u{E002}ment", "sucent", "accoutument",
+        "surnomment", "prénomment", "essaiment", "briment", "périment", "rident", "brident", "copulent", "postulent", "adulent", "acculent", "épaulent", "immiscent", "déambulent", "inoculent", "capitulent", "congratulent", "régulent", "modulent", "hululent", "stipulent", "enculent",
     ];
-    if NOUNS.contains(&w) {
+    if NOUNS.contains(&w) || stem.ends_with("oval") || NOUN_ENT_DEV.contains(&stem) {
         return false;
     }
-    if VERBS.contains(&w) {
+    if VERBS.contains(&w) || VERB_ENT_DEV.contains(&w) {
         return true;
     }
     let sc: Vec<char> = stem.chars().collect();
@@ -1086,7 +1136,7 @@ fn rules(w: &str) -> Vec<Seg> {
                 if nx == 'b' {
                     i += 1;
                 }
-                let voiceless = matches!(at(i + 1), 't' | 's' | 'c' | 'p' | 'f' | 'k' | 'q') && in_region(i + 1);
+                let voiceless = !w.starts_with("subsist") && matches!(at(i + 1), 't' | 's' | 'c' | 'p' | 'f' | 'k' | 'q') && in_region(i + 1);
                 out.push(seg(if voiceless { "p" } else { "b" }));
             }
             'c' => {
@@ -1102,7 +1152,7 @@ fn rules(w: &str) -> Vec<Seg> {
                         out.push(seg("k"));
                     }
                     i += 1;
-                } else if next_front {
+                } else if next_front || nx == 'œ' && matches!(nx2, 'l' | 'n' | 'm') {
                     out.push(seg("s"));
                 } else if nx == 'k' {
                     // handled by rewrite; defensive
@@ -1129,7 +1179,8 @@ fn rules(w: &str) -> Vec<Seg> {
             }
             'g' => {
                 if nx == 'g' {
-                    if is_front(nx2) {
+                    // only suggérer has /ɡʒ/ (jogger, groggy, taguer)
+                    if is_front(nx2) && (matches!(nx2, 'é' | 'è') || w.contains("suggest")) {
                         out.push(seg("ɡ"));
                         // next g becomes ʒ
                     } else {
@@ -1152,7 +1203,13 @@ fn rules(w: &str) -> Vec<Seg> {
                 } else if nx == 'u' {
                     let gueil = nx2 == 'e' && at(i + 3) == 'i' && at(i + 4) == 'l';
                     let guy = nx2 == 'y' && is_vl(at(i + 3));
-                    if matches!(nx2, 'e' | 'i' | 'y' | 'é' | 'è' | 'ê' | 'a' | 'o' | 'â' | 'ô' | NAS_A) && in_region(i + 2) && !gueil && !guy && !w.contains("lingui") {
+                    // the u of aiguille, inguinal is sounded (TLFi: aiguillage, inguinal); Guatemala, Guadeloupe with /ɡw/
+                    let sounded = nx2 == 'i' && ["aiguill", "lingui", "inguina"].iter().any(|x| w.contains(x));
+                    if nx2 == 'a' && (w.contains("guat") || w.contains("guad")) && !w.starts_with("aigua") {
+                        out.push(seg("ɡ"));
+                        out.push(seg("w"));
+                        i += 1;
+                    } else if matches!(nx2, 'e' | 'i' | 'y' | 'é' | 'è' | 'ê' | 'a' | 'o' | 'â' | 'ô' | NAS_A) && in_region(i + 2) && !gueil && !guy && !sounded {
                         out.push(seg("ɡ"));
                         i += 1; // silent u
                     } else {
@@ -1165,7 +1222,12 @@ fn rules(w: &str) -> Vec<Seg> {
                 }
             }
             'h' => {}
-            'j' => out.push(seg("ʒ")),
+            'j' => {
+                if w.starts_with("jazz") {
+                    out.push(seg("d"));
+                }
+                out.push(seg("ʒ"));
+            }
             'k' => {
                 if nx == 'k' {
                     i += 1;
@@ -1203,7 +1265,7 @@ fn rules(w: &str) -> Vec<Seg> {
                     // compter, prompt: silent p
                 } else if pv == 'a' && nx == 't' && w.starts_with("bapt") {
                     // baptême
-                } else if pv == 'l' && nx == 't' && w.starts_with("sculpt") {
+                } else if pv == 'l' && nx == 't' && w.contains("sculpt") {
                     // sculpter
                 } else {
                     out.push(seg("p"));
@@ -1222,7 +1284,8 @@ fn rules(w: &str) -> Vec<Seg> {
                 if nx == 'r' {
                     i += 1;
                 }
-                out.push(seg("ʁ"));
+                // courrai, mourrait: the r of the stem and the r of the ending
+                out.push(seg(if nx == 'r' && double_r(w) { "ʁʁ" } else { "ʁ" }));
             }
             's' => {
                 if nx == 's' {
@@ -1238,6 +1301,8 @@ fn rules(w: &str) -> Vec<Seg> {
                     out.push(seg(if s_stays_voiceless(&c, i) { "s" } else { "z" }));
                 } else if pv == 'n' && i >= 4 && c[i - 4..i] == ['t', 'r', 'a', 'n'] && vowel_after(i + 1) && !(nx == 'e' && i + 2 >= m) {
                     out.push(seg("z"));
+                } else if pv == 'b' && w.starts_with("subsist") || matches!(nx, 'b') && w.starts_with("presby") {
+                    out.push(seg("z")); // before a voiced consonant (TLFi: presbyte)
                 } else {
                     out.push(seg("s"));
                 }
@@ -1263,7 +1328,7 @@ fn rules(w: &str) -> Vec<Seg> {
                 if i == 0 {
                     out.push(seg(if matches!(nx, 'i' | 'y') { "k" } else { "ɡ" }));
                     out.push(seg(if matches!(nx, 'i' | 'y') { "s" } else { "z" }));
-                } else if pv == 'e' && (i == 1 || (i == 3 && (w.starts_with("ine") || w.starts_with("coe") || w.starts_with("pre") || w.starts_with("rée")) ) || (i == 2 && w.starts_with("he"))) && vowel_after(i + 1) {
+                } else if pv == 'e' && (i == 1 || (i == 3 && (w.starts_with("ine") || w.starts_with("coe") || w.starts_with("pre") || w.starts_with("rée")) ) || (i == 2 && w.starts_with("he"))) && vowel_after(i + 1) || pv == 'é' && w.contains("éexist") || pv == 'e' && w.contains("éexist") {
                     out.push(seg("ɡ"));
                     out.push(seg("z"));
                 } else if nx == 'c' && is_front(nx2) {
@@ -1295,11 +1360,42 @@ fn rules(w: &str) -> Vec<Seg> {
     finish(out)
 }
 
+/// Future and conditional of courir and mourir: two r are heard (il courait, il courrait; TLFi: mourrai [muʀ(ʀ)ɛ]).
+fn double_r(w: &str) -> bool {
+    let Some(at) = w.find("ourr") else { return false };
+    let (a, b) = (&w[..at], &w[at + 4..]);
+    (a.ends_with('m') || a == "c" || a.ends_with('c')) && matches!(b, "a" | "ai" | "as" | "ais" | "ait" | "aient" | "ez" | "iez" | "ions" | "ons" | "ont")
+}
+
 /// Does `ch` read /k/ here (Greek words)?
 fn ch_is_k(c: &[char], i: usize) -> bool {
     let rest: String = c[i..].iter().collect();
     let before: String = c[..i].iter().collect();
+    // Greek parts: tachycardie, malachite, chiropracteur, cholestérol, mitochondrie, ichthyologie, stœchiométrie
+    const START: &[&str] = &["cholé", "cholin", "choliq", "cholag", "chondro", "chirop", "chirom", "chélat", "chéloï", "chélo", "chilop", "chalcé", "chalco", "chariclé", "chénop", "chitineu", "charit$", "charites$", "charybd"];
+    const AROUND: &[(&str, &str)] = &[
+        ("ta", "chy"), ("ma", "chite"), ("mala", "chi"), ("mani", "ché"), ("sto", "chast"), ("bra", "chi"), ("bra", "chy"), ("bra", "chio"), ("di", "chotom"), ("di", "chog"), ("tri", "chom"), ("tri", "chop"), ("tri", "chol"), ("tri", "chotom"), ("tri", "chin"), ("mel", "chi"), ("a", "chéen"), ("a", "chémén"),
+        ("caté", "chum"), ("exar", "ch"), ("ichal", "ch"), ("ori", "chal"), ("auro", "ch"), ("or", "chid"), ("or", "chit"), ("or", "chial"), ("or", "chest"), ("é", "chinod"), ("é", "chinoc"), ("ony", "cho"), ("a", "chéi"), ("tra", "chéi"), ("tra", "chéo"), ("st\u{153}", "chi"), ("i", "chty"), ("i", "chth"), ("ti", "chum"),
+        ("li", "chén"), ("dia", "chyl"), ("hésy", "cha"), ("syn", "chy"), ("pa", "chyp"), ("zuri", "cho"), ("héo", "ch"), ("o", "chlo"), ("mani", "chaï"), ("mito", "cho"), ("hypo", "chon"), ("o", "chond"), ("tauro", "cho"), ("glyco", "cho"), ("méne", "ch"), ("épi", "chér"),
+    ];
+    let hit = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
+    if START.iter().any(|r| hit(r)) && !before.ends_with("pi") && !["a", "î"].iter().any(|b| before.ends_with(b) && rest.starts_with("chiro")) || AROUND.iter().any(|(b, r)| rest.starts_with(r) && (before == *b || b.chars().count() > 1 && before.ends_with(b))) {
+        return true;
+    }
     let nx2 = c.get(i + 2).copied().unwrap_or('#');
+    // psychique, psychisme, psyché (but psychiatre); chti, chtarbé, chleuh
+    if before.ends_with("psy") && (rest.starts_with("chi") && !rest.starts_with("chia") || rest == "ché" || rest == "chés") || i == 0 && (nx2 == 't' && !rest.starts_with("cht\u{f4}") && !rest.starts_with("chton") || rest.starts_with("chleu")) {
+        return false;
+    }
+    const LEARNED: &[(&str, &str)] = &[
+        ("tri", "cho"), ("doli", "cho"), ("é", "chidn"), ("dia", "doch"), ("tro", "chant"), ("in", "choat"), ("tra", "ché"), ("caté", "chol"), ("cer", "chos"), ("", "chalda"), ("a", "chillée"),
+    ];
+    if LEARNED.iter().chain(LEARNED_DEV).any(|(b, r)| (if b.is_empty() || b.chars().count() == 1 { before == *b || b.is_empty() && i == 0 } else { before.ends_with(b) }) && rest.starts_with(r) && !(*b == "tri" && (rest.starts_with("choi") || matches!(rest.as_str(), "chons" | "chon" | "chot"))) && !(*b == "tra" && !rest.starts_with("chéi") && !rest.starts_with("chéo"))) {
+        return true;
+    }
+    if rest.starts_with("cholest") || rest.starts_with("chianti") {
+        return true;
+    }
     if matches!(nx2, 'r' | 'l' | 'n' | 't') {
         return true;
     }
@@ -1318,6 +1414,14 @@ fn ch_is_k(c: &[char], i: usize) -> bool {
         return true;
     }
     false
+}
+
+/// The nasal of the Greek penta- and of benz-: pentagone, benzène, cyclopentane, benjoin.
+fn greek_en(c: &[char], at: usize) -> bool {
+    let rest: String = c[at..].iter().collect();
+    let before: String = c[..at].iter().collect();
+    ["enta", "enté", "ento", "entè"].iter().any(|r| rest.starts_with(r)) && (before == "p" || ["cyclop", "néop", "isop"].iter().any(|b| before.ends_with(b)))
+        || (rest.starts_with("enz") || rest.starts_with("enjoin")) && before.ends_with('b')
 }
 
 fn gn_is_hard(c: &[char], i: usize) -> bool {
@@ -1344,7 +1448,8 @@ fn kw_qua(c: &[char], i: usize) -> bool {
     let rest: String = c[i..].iter().collect();
     let before: String = c[..i].iter().collect();
     rest.starts_with("qua")
-        && (before == "a" || before == "é" || before == "s" || before == "adé" || rest.starts_with("quadr") || rest.starts_with("quartz"))
+        && !(["quadrill"].iter().chain(QUADR_DEV).any(|x| rest.starts_with(x)) || rest.starts_with("quarri"))
+        && (before == "a" || before == "é" || before == "s" || before.ends_with("adé") || before == "iné" || rest.starts_with("quartet") || before == "é" || rest.starts_with("quadr") || rest.starts_with("quartz"))
 }
 
 /// `ti` + vowel read as /sj/ (nation, patient, initial, essentiel, ambitieux)?
@@ -1353,6 +1458,13 @@ fn ti_is_s(c: &[char], i: usize, m: usize) -> bool {
     let before: String = c[..i].iter().collect();
     if before.ends_with('s') || before.ends_with('x') {
         return false;
+    }
+    // anti- before a vowel, étiologie, étioler, petiot
+    if before == "an" || before == "é" && rest.starts_with("tiol") || rest == "tio" && c.get(m) == Some(&'t') || before == "pe" {
+        return false;
+    }
+    if (rest == "tien" || rest == "tienne") && before.ends_with(['o', 'u', 'n']) && !["sou", "main", "con", "entre", "kan"].iter().any(|x| before.ends_with(x)) {
+        return true;
     }
     if rest == "tion" && before.ends_with('é') && m < c.len() && c[m] == 's' {
         return false;
@@ -1393,6 +1505,20 @@ fn ti_is_s(c: &[char], i: usize, m: usize) -> bool {
 
 fn s_stays_voiceless(c: &[char], i: usize) -> bool {
     let before: String = c[..i].iter().collect();
+    let rest: String = c[i..].iter().collect();
+    // a second part in s-: psychosocial, milliseconde, désynchroniser, parasympathique, transsexuel, immunosuppresseur
+    const FIRST: &[&str] = &["psycho", "vidéo", "liposo", "électro", "immuno", "géo", "agro", "paléo", "endo", "ortho", "extra", "para", "uni", "bi", "tri", "quadri", "octo", "déci", "dé", "équi", "infra", "métro", "tran", "tranc", "chrono", "ostéo", "radio", "thermo", "hydro", "écho", "eu", "lipo", "imparo", "impari", "iso"];
+    const SECOND: &[&str] = &["seconde", "sexu", "sexe", "syn", "sym", "syll", "social", "socio", "somat", "sensib", "sensoriel", "solid", "solvat", "sulf", "ségrég", "sélect", "sism", "syst", "suppress", "surveill", "solaire", "soluble", "succion", "son$", "sons$", "sauri", "saure", "sonn", "sol$", "sols$"];
+    let second = |r: &str| r.strip_suffix('$').map_or(rest.starts_with(r), |x| rest == x);
+    if rest.starts_with("seconde") && before.chars().count() >= 3 && !before.ends_with("re") {
+        return true;
+    }
+    if (FIRST.contains(&before.as_str()) || matches!(before.as_str(), "pré" | "re" | "co")) && SECOND.iter().any(|r| second(r)) && !(rest.starts_with("sonn") && matches!(before.as_str(), "re" | "dé")) && !(before == "bi" && rest.starts_with("son")) {
+        return true;
+    }
+    if before == "aéro" && rest.starts_with("sol") || before == "pergéli" || before == "primé" || before == "prime" {
+        return true;
+    }
     for p in ["anti", "mono", "poly", "foto", "micro", "contre", "entre", "tourne", "vrai", "pré", "a", "re", "auto", "télé", "co", "bio", "éco", "multi", "ultra", "hyper", "super", "homo", "hétéro", "pseudo", "proto", "mi", "di"] {
         if (before == p || (p == "vrai" && before == "invrai")) && !matches!(p, "a" | "re" | "co" | "mi" | "di" | "pré") {
             return true;
@@ -1459,7 +1585,7 @@ fn vowel_run(
             run.pop();
             let stem: String = run.iter().collect();
             match stem.as_str() {
-                "a" | "ai" => push_v(out, "a"),
+                "a" | "ai" | "â" => push_v(out, "a"),
                 "e" | "ei" => push_v(out, "ɛ"),
                 "eu" | "œu" | "ue" | "œ" | "oeu" => push_v(out, "œ"),
                 "ou" => push_v(out, "u"),
@@ -1470,6 +1596,11 @@ fn vowel_run(
                 "ie" | "iei" => {
                     out.push(seg("j"));
                     push_v(out, "ɛ");
+                }
+                "ia" | "ua" | "oua" => {
+                    // piailler, victuaille, ouaille
+                    out.push(seg(if stem == "ia" { "j" } else if stem == "ua" { "y" } else { "w" }));
+                    push_v(out, "a");
                 }
                 "oa" => {
                     push_v(out, "ɔ");
@@ -1535,6 +1666,21 @@ fn vowel_run(
         let c2 = if k + 2 < r { run[k + 2] } else { '#' };
         let last_elem = |k: usize, len: usize| k + len >= r;
         let more_after = |k: usize, len: usize| k + len < r;
+        // ---- ay with a full a (bayou, kayak); aï, oï with a glide (thaï, samouraï, koï); a|ou (saoudien)
+        if a == 'a' && b == 'y' && (more_ay(w)) {
+            push_v(out, "a");
+            out.push(seg("j"));
+            prev_glide = true;
+            k += 2;
+            continue;
+        }
+        if a == 'a' && b == 'o' && c2 == 'u' && start > 0 && !w.contains("saoul") && w != "daoust" && !w.starts_with("caoutch") {
+            push_v(out, "a");
+            k += 1;
+            prev_glide = false;
+            prev_front = false;
+            continue;
+        }
         // ---- three-letter
         if a == 'e' && b == 'a' && c2 == 'u' {
             push_v(out, "o");
@@ -1591,7 +1737,7 @@ fn vowel_run(
                     continue;
                 }
                 let more = more_after(k, 2);
-                let ph = if b == 'û' || more { "ø" } else { eu_quality(c, j, m, me, closed_after) };
+                let ph = if at(j) == 'r' && !more && (w.ends_with("eurement") && !w.ends_with("heureusement") || w.ends_with("eurant")) { "œ" } else if b == 'û' || more { "ø" } else { eu_quality(c, j, m, me, closed_after) };
                 push_v(out, ph);
                 k += 2;
             }
@@ -1720,7 +1866,9 @@ fn vowel_run(
                 let is_last = last_elem(k, 1);
                 let after_vowel = k > 0 && !prev_glide && !matches!(run[k - 1], 'é' | 'o');
                 if is_last && nasal_after {
-                    let ph = if prev_front || (k > 0 && matches!(run[k - 1], 'i' | 'y' | 'é')) {
+                    let ph = if greek_en(c, start) {
+                        "ɛ̃"
+                    } else if prev_front || (k > 0 && matches!(run[k - 1], 'i' | 'y' | 'é')) {
                         // ien / yen / éen
                         if end_after_nasal {
                             // -ient: noun (client, patient) -> ɑ̃, verb (vient, tient) -> ɛ̃
@@ -1791,13 +1939,17 @@ fn vowel_run(
                 } else if vowel_follows && !prev_glide {
                     // dehors
                     out.push(Seg { ph: "ə", v: true, schwa: true });
+                } else if start == 1 && w.starts_with("desc") && is_front(at(j + 2)) {
+                    push_v(out, "e"); // descendre
                 } else if closed_after {
                     push_v(out, "ɛ");
                 } else if j + 1 < me && c[j + 1] == nx {
                     // e before a double consonant + vowel: e (effet, cellule, intelligent),
                     // but ɛ before rr (terrain, erreur) and before ll + mute e (tellement)
                     let mute_e = j + 2 < m && c[j + 2] == 'e' && (j + 3 >= m || !is_vl(c[j + 3]));
-                    push_v(out, if nx == 'r' || (nx == 'l' && mute_e) { "ɛ" } else { "e" });
+                    // and where a mute e drops before -ment (redressement, endettement)
+                    let ment = matches!(w.strip_suffix('s').unwrap_or(w).strip_suffix("ement"), Some(x) if x.ends_with(nx)) && mute_e;
+                    push_v(out, if nx == 'r' || (nx == 'l' && mute_e) || ment { "ɛ" } else { "e" });
                 } else if word_initial || prev_glide {
                     push_v(out, "e");
                 } else if nx == 'r' && start == 3 && (w.starts_with("inter") || w.starts_with("hyper") || w.starts_with("super")) {
@@ -1810,6 +1962,11 @@ fn vowel_run(
                 k += 1;
             }
             'i' | 'î' | 'ï' | 'y' | 'ÿ' => {
+                if a == 'ï' && r == 1 && matches!(prev, 'a' | 'o') && glide_i(w, at_end, prev) {
+                    out.push(seg("j"));
+                    k += 1;
+                    continue;
+                }
                 let is_y = a == 'y';
                 let more = more_after(k, 1);
                 let next_e_silent = more && e_silent(k + 1);
@@ -1904,6 +2061,20 @@ fn vowel_run(
     }
 }
 
+/// ay read /aj/ in loans, names and regional words: bayou, kayak, cobaye.
+fn more_ay(w: &str) -> bool {
+    ["kayak", "bayou", "bayad", "bayonn", "mayeur", "fayot", "himalay", "sabayon", "cipay", "papaye", "maya", "biscay", "guayenn", "cacaoy", "goyav"].iter().chain(AY_DEV).any(|x| w.contains(x))
+}
+
+/// aï, oï with a glide: at the end of loans (thaï, samouraï, koï; not haï, the participle) and in a few stems.
+fn glide_i(w: &str, at_end: bool, a: char) -> bool {
+    if at_end {
+        let s = w.strip_suffix('s').unwrap_or(w);
+        return if a == 'a' { s.ends_with("aï") && !matches!(s, "haï" | "mosaï" | "hawaï" | "sinaï" | "saï" | "dalaï" | "congaï" | "haïkaï") && !w.ends_with("maïs") && w != "raïs" && s.chars().count() > 2 } else { s.ends_with("oï") && w != "loïs" };
+    }
+    ["thaïl", "taïg"].iter().chain(AI_DEV).any(|x| w.contains(x))
+}
+
 fn ient_is_tenir(w: &str) -> bool {
     if w.ends_with("vient") {
         return true;
@@ -1923,6 +2094,10 @@ fn ill_is_l(w: &str, start: usize) -> bool {
     // place and family names in -ville (Granville, Tréville); the common words cheville, recroqueville and Séville keep /ij/
     let sing = w.strip_suffix('s').unwrap_or(w);
     if sing.ends_with("ville") && !["cheville", "croqueville", "séville"].iter().any(|x| sing.ends_with(x)) && start + 4 == sing.chars().count() {
+        return true;
+    }
+    // billion, trillion; the l of -illon stays a glide
+    if (sing.ends_with("illion") || ILLIARD_DEV.iter().any(|x| sing.contains(x))) && ["b", "tr", "quatr", "quadr", "quint", "sext", "sept", "oct", "non", "déc"].iter().any(|x| sing.starts_with(&format!("{x}ill"))) || ["chinchilla", "papillair"].iter().any(|x| w.contains(x)) && !w.starts_with("papille") {
         return true;
     }
     for p in ["vill", "mill", "tranquill", "bacill", "oscill", "distill", "instill", "scintill" , "achill", "gill", "lill", "codicill", "pénicill", "cyrill", "capill", "pupill", "armill", "maxill", "axill", "vacill", "titill", "pusill", "imbécill"] {
@@ -2236,6 +2411,9 @@ pub fn join(outs: &mut [Out]) {
             if let Some(cons) = liaison(&src).filter(|_| src != "cent" || !matches!(next_src.as_str(), "un" | "une" | "onze")) {
                 if !(src == "et") && !next_src.starts_with("et") || next_src.len() > 2 {
                     if !outs[k].ph.ends_with(cons) {
+                        if crate::fr_region::is_canadian() {
+                            outs[k].ph.push(crate::fr_region::LINK);
+                        }
                         outs[k].ph.push_str(cons);
                     }
                 }
@@ -2330,6 +2508,14 @@ fn below_hundred(n: u128, plural_ok: bool) -> String {
     if n < 20 {
         return unit(n);
     }
+    if crate::fr_region::is_belgian() && matches!(n / 10, 7 | 9) {
+        let name = if n / 10 == 7 { "septante" } else { "nonante" };
+        return match n % 10 {
+            0 => name.into(),
+            1 => format!("{name}-et-un"),
+            k => format!("{name}-{}", unit(k)),
+        };
+    }
     let (tens, name) = match n / 10 {
         2 => (20, "vingt"),
         3 => (30, "trente"),
@@ -2372,6 +2558,13 @@ mod tests {
 
     fn w(s: &str) -> String {
         word(s).replace(['ˈ', 'ˌ'], "")
+    }
+
+    #[test]
+    fn greek_and_second_parts() {
+        for (w, p) in [("tachycardie", "takikaʁdˈi"), ("malachite", "malakˈit"), ("rafraîchiront", "ʁafʁɛʃiʁˈɔ̃"), ("torchis", "tɔʁʃˈi"), ("torches", "tˈɔʁʃ"), ("écorches", "ekˈɔʁʃ"), ("trichons", "tʁiʃˈɔ̃"), ("godichon", "ɡɔdiʃˈɔ̃"), ("orchestre", "ɔʁkˈɛstʁ"), ("dichotomie", "dikɔtɔmˈi"), ("stochastique", "stɔkastˈik"), ("benzine", "bɛ̃zˈin"), ("pentathlon", "pɛ̃tatlˈɔ̃"), ("serpenta", "sɛʁpɑ̃tˈa"), ("psychosocial", "psikosɔsjˈal"), ("milliseconde", "milisəɡˈɔ̃d"), ("désignation", "deziɲasjˈɔ̃"), ("maison", "mɛzˈɔ̃")] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
     }
 
     #[test]

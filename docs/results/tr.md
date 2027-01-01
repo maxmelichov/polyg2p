@@ -103,3 +103,15 @@ tel. telefon, yak. yaklaşık.
 ## 2026-12-25: frequent words
 
 - The final l of loans whose endings are front is clear (`rol`, `normal`, `kabul`, `hayal`; list `CLEAR_L`), and so is l after a first consonant (`plan`, `klasik`), before â (`hâlâ`) and in `İslam`. `kk` before â is palatal (`dükkân`). Foreign `sca sco` has k (`disco`).
+
+## 2027-01-01: words, short forms and loans
+
+- 60 more roots and adverbs with a stress of their own.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (9,279; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 98.8% | 99.7% |
+| now | 98.8% | 99.7% |

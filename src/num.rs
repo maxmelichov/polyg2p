@@ -556,7 +556,7 @@ fn expand_plain(tok: &str, lang: Lang, prev: &str, next: &str, out: &mut Vec<Str
             Lang::It => "virgola",
             Lang::De => "Komma",
             Lang::Ru => "запятая",
-            Lang::Fr => fr::DECIMAL,
+            Lang::Fr | Lang::FrCa | Lang::FrBe => fr::DECIMAL,
             Lang::Pt | Lang::PtPt => pt::DECIMAL,
             Lang::Pl => pl::DECIMAL,
             Lang::Uk => uk::DECIMAL,
@@ -860,7 +860,7 @@ pub fn cardinal(n: u128, lang: Lang) -> Vec<String> {
         Lang::De => de_card(n),
         // Russian text never reaches this module (ru.rs normalizes its own numbers)
         Lang::Ru => en_card(n),
-        Lang::Fr => fr::cardinal(n),
+        Lang::Fr | Lang::FrCa | Lang::FrBe => fr::cardinal(n),
         Lang::Pt | Lang::PtPt => pt::cardinal(n),
         Lang::Pl => pl::cardinal(n),
         Lang::Uk => uk::cardinal(n),

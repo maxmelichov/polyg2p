@@ -9,7 +9,7 @@ schwa, nasalised vowels as vowel + U+0303.
 * Schwa deletion: word-final schwa dropped (kept after a final cluster ending in `y`, in `r` unless
   the first member is `r`, in `ñ`, in `-tva / -śva`, and in `ṣ/ś/n + nasal`; kept in `-iya`); medial
   schwa dropped left to right in VC_CV (one consonant, then a pronounced vowel), never in the first
-  syllable, never before a conjunct, never straight after a written conjunct (`धन्यवाद dʰənjəʋaːd`), never straight after a deleted schwa (`लोकसभा loksəbʰa`).
+  syllable, never before a conjunct, never straight after a written conjunct (`धन्यवाद dʰənjəʋaːd`), never straight after a deleted schwa (`लोकसभा loksəbʰa`), never before *-ति* (`प्रगति pɾəɡətɪ`, `राष्ट्रपति`); always before an independent अ or आ (`दरअसल dəɾəsəl`, `मेकअप`).
   The final-cluster table was read off the Wiktionary gold (e.g. `त्र` 121 keep / 4 drop, `स्त` 0 / 44).
 * `ं` before a stop is the homorganic nasal (palatal series and sibilants take dental `n`, `व` takes
   `m`, as the gold does); otherwise, and for `ँ`, the vowel is nasalised. Final `-əṃ` is `-əm`.
@@ -94,3 +94,14 @@ Postpositions, particles, `और`, `कि` and the forms of `होना` in 
 - The dot that print leaves out is put back before reading: फ is `f` but in native stems (फिर, फल, फूल, गुफा keep `pʰ`), and about 130 loan stems have `z` for ज (हजार, चीज, जरूरत).
 - The inherent vowel is `ɛ` next to an h that closes its syllable or stands before another inherent vowel (पहला `pˈɛhlaː`, शहर `ʃˈɛhɛɾ`); espeak-ng keeps `ʌ ə`. यह is `jˈeː`.
 - सिंह at the end of a name is `sˈɪŋɡʰ`; the visarga of दुःख is silent; *-चारी* is a word of its own (कर्मचारी `kəɾmcˈaːɾi`).
+
+## 2027-01-01: words, short forms and loans
+
+- *संगठन*, *संकलन*, *श्रीनगर* keep the schwa inside (2027-01-01).
+
+WikiPron, development words (24,381; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 94.3% | 98.4% |
+| now | 94.3% | 98.4% |

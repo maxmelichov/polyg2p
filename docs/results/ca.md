@@ -1,5 +1,11 @@
 # Catalan, Central (`ca`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/ca_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 Rules only (`src/ca.rs`, no lexicon, no model) plus one small statistics table
 (`data/ca_open.tsv`: open/closed quality of unaccented stressed e/o by word
 ending, aggregate counts derived from Wiktionary). Notation follows espeak-ng's
@@ -179,3 +185,13 @@ covers the common exceptions to the ending statistics.
 ## 2026-12-23: faults of the text pass
 
 srs. (Generalitat de Catalunya, "Abreviacions"), s. before a Roman numeral is segle, EUA is said by its letters.
+
+## 2027-01-01: words, short forms and loans
+
+- Open vowels of verbs in *-eix*, full vowels and voiceless *s* in compounds, final *r* of learned words, Spanish names with θ and x, *sr.* and *sra.*
+- Checked against the DCVB and FestCat (machine-made transcriptions); 138 entries rest on development words alone (marked block).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+## Open and closed vowels by family (2027-01-01)
+
+Verbs in *-eix* are open (*segueix*), plurals in *-etes* have the vowel of *-eta*; *trimestre*, *matrimonis*, *closques* and a few more frequent words are listed.

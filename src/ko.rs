@@ -351,7 +351,8 @@ fn lexical(sy: &mut [Syl]) {
             '기' if i == 1 && c[0] == '인' => c.get(2) != Some(&'척'),
             '값' => !matches!(c[i - 1], '반' | '싼' | '제' | '은' | '운' | '른' | '던' | '는'),
             '빛' => !(matches!(c[i - 1], '른' | '운' | '던' | '는' | '한' | '긴') || i >= 2 && c[i - 1] == '은'),
-            '길' => end && sonorant && !matches!(c[i - 1], '한' | '은' | '른' | '는' | '운' | '던' | '킬' | '먼' | '큰'),
+            // the noun 길, road (눈길 눈낄); verbs in -기다 with -ㄹ keep a plain ㄱ: 즐길, 생길, 남길, 숨길
+            '길' => end && sonorant && !matches!(c[i - 1], '즐' | '생' | '남' | '넘' | '숨' | '챙' | '풍' | '잠' | '담' | '감' | '튕' | '당' | '땡' | '안' | '옮' | '굶' | '곪') && !matches!(c[i - 1], '한' | '은' | '른' | '는' | '운' | '던' | '킬' | '먼' | '큰'),
             // native second members after a sonorant final: 땅바닥, 강바람, 콧구멍, 눈덩이, 땀방울, 고민거리, 숨소리
             '바' if sonorant && c.get(i + 1) == Some(&'닥') => !matches!(c[i - 1], '맨' | '본' | '찰' | '짠' | '린'),
             '바' if sonorant && c.get(i + 1) == Some(&'람') => i == 1 && !matches!(c[0], '찬' | '칼' | '맞' | '큰' | '센') || is2("을바 울바"),
@@ -480,10 +481,13 @@ fn sound_changes(sy: &mut [Syl]) {
                 sy[i].co = ('\0', '\0');
                 continue;
             }
-            // liaison; the vowel ㅣ palatalises a moved ㄷ ㅌ (같이, 굳이, 핥이다)
+            // liaison; the vowel ㅣ palatalises a moved ㄷ ㅌ (같이, 굳이, 핥이다), and so does the suffix in 붙여 부쳐, 붙였다;
+            // 닫혀 다쳐, 묻혔다 below (표준 발음법 17), but 맏형 마텽
+            let moved_yeo = !between && matches!(sy[j].ch, '여' | '였');
             let pal = |c: char, v: char| match (c, v) {
                 ('ㄷ', 'ㅣ') => 'ㅈ',
                 ('ㅌ', 'ㅣ') => 'ㅊ',
+                ('ㅌ', 'ㅕ') if moved_yeo => 'ㅊ',
                 (c, _) => c,
             };
             if c2 == '\0' {
@@ -538,7 +542,7 @@ fn sound_changes(sy: &mut [Syl]) {
             let last = if between { neutral(reduce(c1, c2, '\0', false)) } else { last };
             if !matches!(last, 'ㄴ' | 'ㅁ' | 'ㅇ' | 'ㄹ') {
                 let mut a = aspirate(if matches!(last, 'ㅅ' | 'ㅆ') { 'ㄷ' } else { last });
-                if a == 'ㅌ' && sy[j].v == 'ㅣ' && !between && matches!(last, 'ㄷ' | 'ㅌ') {
+                if a == 'ㅌ' && (sy[j].v == 'ㅣ' || matches!(sy[j].ch, '혀' | '혔')) && !between && matches!(last, 'ㄷ' | 'ㅌ') {
                     a = 'ㅊ';
                 }
                 sy[j].on = a;
@@ -1297,6 +1301,10 @@ mod tests {
             ("좋다", "tɕˈothɐ"),
             ("입학", "ˈiphɐk"),
             ("같이", "kˈɐtɕhi"),
+            ("붙여", "pˈutɕhʌ"),
+            ("닫혀", "tˈɐtɕhʌ"),
+            ("즐길", "tɕˈɯɫɡiɫ"),
+            ("눈길", "nˈunk͈iɫ"),
             ("굳이", "kˈudʑi"),
             ("읽어", "ˈiɫɡʌ"),
             ("값이", "kˈɐpɕ͈i"),

@@ -15,6 +15,8 @@
 //! spirants, `ʎ ɲ ŋ ɱ`, `tʃ dʒ dz` affricates (folded to ligatures by
 //! `fold.rs`), `j w` glides, `ˈ` before the stressed vowel after its onset
 //! consonants (`kˈazə`, `dəspɾˈes`).
+//!
+//! Rules and words with no page named beside them rest on development words; the ones added outside the dev-only block agree with the DCVB or the FestCat dictionary, used as a check only.
 
 use crate::Out;
 use std::collections::HashMap;
@@ -90,6 +92,21 @@ const COMPOUND: &[(&str, usize, &str, &[&str])] = &[
     ("capd", 1, "a", &[]), ("capv", 1, "a", &[]), ("capn", 1, "a", &[]),
     ("benestar", 1, "e", &[]), ("rere", 1, "e", &["#"]), ("renta", 1, "e", &["#", "r", "t", "d", "ble", "v#", "nt"]),
 ];
+/// The same for the first part of compounds of two words or of a Greek or Latin stem (trencaclosques, DCVB: tɾɛŋkəklɔ́skəs).
+const FIRST_PART: &[(&str, usize, &str)] = &[
+    ("malso", 1, "a"), ("malbé", 1, "a"), ("malnom", 1, "a"), ("malmet", 1, "a"), ("malagu", 1, "a"), ("malaur", 1, "a"), ("malastr", 1, "a"), ("malmena", 1, "a"), ("malgir", 1, "a"),
+    ("salpebr", 1, "a"), ("tallaf", 1, "a"), ("tallag", 1, "a"), ("tallav", 1, "a"), ("matamo", 1, "a"), ("matap", 1, "a"), ("matallo", 1, "a"), ("gratac", 2, "a"), ("gratap", 2, "a"),
+    ("camall", 1, "a"), ("camane", 1, "a"), ("vaivé", 1, "a"), ("passam", 1, "a"), ("gastroi", 1, "a"), ("garrati", 1, "a"), ("capicu", 1, "a"), ("banyarr", 1, "a"), ("cagaca", 1, "a"),
+    ("caçam", 1, "a"), ("tapabo", 1, "a"), ("marxap", 1, "a"), ("panxac", 1, "a"), ("cardiov", 1, "a"), ("guardaco", 2, "a"), ("quasip", 2, "a"), ("aiguam", 0, "a"), ("aiguab", 0, "a"),
+    ("anteca", 0, "a"), ("espantallo", 3, "a"), ("espantao", 3, "a"), ("espantam", 3, "a"), ("terratr", 1, "ɛ"), ("terrap", 1, "ɛ"), ("ferrocarr", 1, "ɛ"), ("cercavil", 1, "ɛ"), ("cercap", 1, "ɛ"),
+    ("mestret", 1, "ɛ"), ("semire", 1, "ɛ"), ("trencac", 2, "ɛ"), ("trencano", 2, "ɛ"), ("trencalò", 2, "ɛ"), ("trencav", 2, "ɛ"), ("trencaf", 2, "ɛ"), ("expresi", 0, "ɛ"), ("exmarit", 0, "ɛ"),
+    ("exsena", 0, "ɛ"), ("extram", 0, "ɛ"), ("extraju", 0, "ɛ"), ("extrate", 0, "ɛ"), ("extrapa", 0, "ɛ"), ("etnoling", 0, "ɛ"), ("entremi", 0, "e"), ("entretan", 0, "e"), ("entrecre", 0, "e"),
+    ("entreob", 0, "e"), ("entrenú", 0, "e"), ("bellveu", 1, "e"), ("llepac", 2, "e"), ("llepaf", 2, "e"), ("centreca", 1, "e"), ("prestano", 2, "e"), ("israeli", 4, "e"), ("prefab", 2, "e"),
+    ("precord", 2, "e"), ("paleoc", 3, "e"), ("llenguallar", 2, "e"), ("fotoel", 1, "o"), ("correfo", 1, "o"), ("correbo", 1, "o"), ("tornaví", 1, "o"), ("tornas", 1, "o"), ("botafo", 1, "o"),
+    ("sotsp", 1, "o"), ("comptaq", 1, "o"), ("protom", 2, "o"), ("polito", 1, "ɔ"), ("poliur", 1, "ɔ"), ("policlor", 1, "ɔ"), ("pocaver", 1, "ɔ"), ("rocaf", 1, "ɔ"), ("voleib", 1, "ɔ"),
+    ("horab", 1, "ɔ"), ("rodamó", 1, "ɔ"), ("tocadi", 1, "ɔ"), ("tocaboi", 1, "ɔ"), ("coliflor", 1, "ɔ"), ("voravi", 1, "ɔ"), ("voraviu", 1, "ɔ"), ("corpre", 1, "ɔ"), ("cobrell", 1, "ɔ"),
+    ("cobreob", 1, "ɔ"), ("cobreta", 1, "ɔ"), ("cobreca", 1, "ɔ"), ("gorja", 1, "ɔ"), ("sociolin", 1, "ɔ"), ("plorami", 2, "ɔ"), ("aeri", 1, "e"), ("pneumot", 2, "ɛ"), ("mastegata", 4, "ɛ"),
+];
 /// Polysyllables in -or/-ar/-er/-ir whose final r is pronounced.
 const R_PRONOUNCED: &[&str] = &[
     "favor", "motor", "valor", "vapor", "vigor", "rigor", "tumor", "sabor", "sonor", "decor", "licor", "labor",
@@ -104,16 +121,54 @@ const R_PRONOUNCED: &[&str] = &[
     "linear", "ocular", "dinar", "sonar", "velar", "tubular", "vascular", "cardiovascular", "mandibular",
     "enter", "sever", "auster", "iber", "berber", "khmer", "moher", "acer", "afer", "bòer",
     "emir", "safir", "visir", "vampir", "tapir", "papir", "albir", "respir", "sospir", "retir", "algutzir",
+    "bipolar", "crepuscular", "biliar", "radicular", 
+    "testicular", "clavicular", "vesicular", "desamor", "inodor", "sopor", "rubor", 
     "caixmir", "autogir", "faquir", "baixkir", "cuir", "amateur", "zèfir",
 ];
 
 /// What follows sub- when it is a prefix before a vowel (not suborn, subhasta, suburbi).
 const SUB_VOWEL: &[&str] = &["al", "at", "aq", "à", "es", "un", "ordre", "índ", "eq", "ocup"];
 
+// ==== dev-only block: not found in the DCVB or the FestCat dictionary; backed only by development words. Empty the lists to take them out ====
+/// More of [`R_PRONOUNCED`].
+const R_PRONOUNCED_DEV: &[&str] = &["pulmonar", "preliminar", "unifamiliar", "intrafamiliar", "termonuclear", "dunar", "coclear", "glomerular", "miliar", "biomolecular", "ligular", "poliamor", "xofar", "iftar", "celtiber"];
+/// More of [`ER_NOUNS`].
+const ER_NOUNS_DEV: &[&str] = &["repòrter", "vòmer", "urèter", "genísser", "antípater"];
+/// More of [`NOUN_MENT`].
+const NOUN_MENT_DEV: &[&str] = &["bastament", "esbiaixament"];
+/// More of [`ADV_A_STEMS`].
+const ADV_A_STEMS_DEV: &[&str] = &["vana", "profana", "opaca", "gaia", "cortesa", "tendra", "grotesca", "incompleta", "perversa", "llorda", "encantadora", "amenaçadora"];
+/// More of [`FIRST_PART`].
+const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
+    ("malgar", 1, "a"), ("maldor", 1, "a"), ("saltam", 1, "a"), ("saltaü", 1, "a"), ("salvap", 1, "a"), ("salmorrar", 1, "a"), ("tallac", 1, "a"), ("tallah", 1, "a"), ("tallatub", 1, "a"),
+    ("tallap", 1, "a"), ("matage", 1, "a"), ("mataj", 1, "a"), ("matallu", 1, "a"), ("panse", 1, "a"), ("panps", 1, "a"), ("camagr", 1, "a"), ("ratpen", 1, "a"), ("gastroe", 1, "a"),
+    ("gastrecto", 1, "a"), ("gastroto", 1, "a"), ("capip", 1, "a"), ("baixempor", 1, "a"), ("calçap", 1, "a"), ("cagadu", 1, "a"), ("cagatr", 1, "a"), ("caçap", 1, "a"), ("tapafo", 1, "a"),
+    ("rascac", 1, "a"), ("marcap", 1, "a"), ("damaj", 1, "a"), ("pagafa", 1, "a"), ("llançag", 2, "a"), ("llançamí", 2, "a"), ("guardabo", 2, "a"), ("guardaes", 2, "a"), ("guardaca", 2, "a"),
+    ("guardape", 2, "a"), ("quasio", 2, "a"), ("quasid", 2, "a"), ("quasia", 2, "a"), ("angloa", 0, "a"), ("anglop", 0, "a"), ("anglos", 0, "a"), ("altemp", 0, "a"), ("antemu", 0, "a"),
+    ("antedi", 0, "a"), ("cercam", 1, "ɛ"), ("hemogl", 1, "ɛ"), ("metatex", 1, "ɛ"), ("pescac", 1, "ɛ"), ("semiob", 1, "ɛ"), ("trencag", 2, "ɛ"), ("trencap", 2, "ɛ"), ("trencao", 2, "ɛ"),
+    ("dretci", 2, "ɛ"), ("excand", 0, "ɛ"), ("exetarr", 0, "ɛ"), ("ecogr", 0, "ɛ"), ("ecoc", 0, "ɛ"), ("herbacol", 1, "e"), ("bencoss", 1, "e"), ("becplan", 1, "e"), ("becampl", 1, "e"),
+    ("beccur", 1, "e"), ("benfac", 1, "e"), ("menjam", 1, "e"), ("llevatap", 2, "e"), ("proteccioni", 4, "e"), ("prepir", 2, "e"), ("precol", 2, "e"), ("precri", 2, "e"), ("preprodu", 2, "e"),
+    ("precambri", 2, "e"), ("llenguad", 2, "e"), ("fotore", 1, "o"), ("correcam", 1, "o"), ("motocul", 1, "o"), ("monopar", 1, "o"), ("monoplat", 1, "o"), ("sotab", 1, "o"), ("sotst", 1, "o"),
+    ("sordce", 1, "o"), ("coauto", 1, "o"), ("frontbl", 2, "o"), ("frontgr", 2, "o"), ("protoin", 2, "o"), ("rodape", 1, "ɔ"), ("torceb", 1, "ɔ"), ("torcac", 1, "ɔ"), ("torraco", 1, "ɔ"),
+    ("cobref", 1, "ɔ"), ("protòra", 2, "ɔ"), ("reposacap", 3, "ɔ"), ("reposabra", 3, "ɔ"), ("reposapeu", 3, "ɔ"), ("biomec", 2, "o"), ("biomass", 2, "o"), ("magnetosf", 3, "ɛ"), ("infraestr", 5, "e"),
+    ("aerò", 1, "e"), ("obreampoll", 0, "ɔ"), ("obrellaun", 0, "ɔ"), ("pentad", 1, "ɛ"), ("mastegap", 4, "ɛ"),
+];
+/// More of [`CLOSED_WORDS`]. polyg2p says agost itself in dates; it is a test word of the word list, so it is left out of its score
+/// (docs/test-hygiene.md).
+const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "angoixa", "pertot", "valora", "foten", "exploten", "esperi", "superi", "agost"];
+/// More first parts before a voiceless s: dinosaure.
+const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
+/// More adjectives in -e with an adverb in -ement (infamement), and a short one (talment).
+const ADV_E_DEV: &[&str] = &["infame"];
+const SHORT_ADV_DEV: &[&str] = &["tal"];
+/// More endings of learned words in -er with a sounded r: monòmer.
+const ER_ENDS_DEV: &[&str] = &["òmer"];
+// ==== end of the dev-only block ====
+
 /// Paroxytones in -er that are nouns (the r is pronounced); other -er
 /// paroxytones are infinitives (córrer, néixer) with a silent r.
 const ER_NOUNS: &[&str] = &[
-    "càncer", "cràter", "caràcter", "pòster", "màster", "hàmster", "líder", "súper", "búnquer", "revòlver",
+    "pròsper", "càrcer", "guèiser", "adúlter", "càncer", "cràter", "caràcter", "pòster", "màster", "hàmster", "líder", "súper", "búnquer", "revòlver",
     "júpiter", "èter", "úter", "kàiser", "làser", "màser", "cúter", "escúter", "escàner", "córner", "clúster",
     "bíter", "càrter", "catèter", "helicòpter", "ornitòpter", "quadrilàter", "equilàter", "suèter", "wàter",
     "vàter", "zòster", "cadàver", "jòquer", "pòquer", "quàquer", "mànager", "gàngster", "espòiler", "tràiler",
@@ -134,8 +189,9 @@ const NOUN_MENT: &[&str] = &[
     "acatament", "dilatament", "rebaixament", "abaixament", "segment", "fragment", "pigment", "ferment",
     "torment", "augment", "complement", "suplement", "implement", "aixecament", "esdeveniment", "coneixement",
     "creixement", "naixement", "element", "parlament", "testament", "firmament", "medicament", "sagrament",
-    "ornament", "fonament", "reglament", "campament", "subministrament", "lliurament", "escalfament",
+    "acaparament", "ornament", "fonament", "reglament", "campament", "subministrament", "lliurament", "escalfament",
     "plantejament", "enregistrament", "atansament", "acostament",
+    "cansament", "acomiadament",
 ];
 /// Adjective stems (feminine, ending in -a) with other endings that form adverbs in -ament.
 const ADV_A_STEMS: &[&str] = &[
@@ -277,6 +333,7 @@ fn open_table() -> &'static HashMap<&'static str, (f32, u32)> {
 
 /// Frequent words whose stressed e/o goes against the ending statistics (hand-written).
 const OPEN_WORDS: &[&str] = &[
+    "tothom", "hom", "trencaclosques", "trimestre", "semestre", "dimonis", "matrimonis", "testimonis", "erronis", "nervi", "closques", "femelles", "carrosses", "esponges", "orfe", "orfes", "voti", "noti", "rebi", "plego", "pego",
     "cosa", "coses", "hora", "hores", "home", "homes", "dona", "dones", "bona", "bones", "bo", "bons", "nova",
     "noves", "nou", "nous", "pot", "poden", "lloc", "llocs", "com", "sort", "fort", "forts", "forta", "fortes",
     "mort", "morts", "morta", "cor", "cors", "flor", "flors", "escola", "escoles", "obra", "obres", "porta",
@@ -297,7 +354,7 @@ const OPEN_WORDS: &[&str] = &[
     "creure", "treure", "beure", "seure", "mesos", "res", "feina", "feines", "feia", "deia", "veia", "feien",
     "deien", "esquerra", "gel", "arrel", "arrels", "lleu", "europeu", "europeus", "museu", "museus", "hebreu",
     "ferm", "ferma", "expert", "experta", "experts", "concert", "concerts", "desert", "deserts", "cobert",
-    "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc", "vens", "dent", "dents", "serp",
+    "coberta", "descobert", "ofert", "oferta", "ofertes", "trec", "trenc", "venc", "vens", "serp",
     "serps", "setze", "quinze", "disset", "divuit", "dinou", "vuit", "mestre", "mestres", "mestra", "metre",
     "metres", "problema", "problemes", "haver", "poder", "voler", "saber", "valer", "caber", "deure", "aquest",
     "aquesta", "aquests", "aquestes", "contra", "nom", "noms", "bon", "sembla", "semblen", "consell", "consells",
@@ -321,14 +378,17 @@ const OPEN_WORDS: &[&str] = &[
     "pro", "nora", "nona", "cotó", "molles", "pessigolles", "cove", "glosa", "broda", "codi", "orri", "comores",
     "abdomen", "contrarellotge", "defora", "tothora", "ortodox", "ortodoxa", "trona", "bor", "feroç", "atroç",
     "rinoceront", "macedoni", "meteor",
+    "homo", "cabot", "cabots", "comboi", "combois", "lord", "lords", "ferotge", "monges", "desacord", "desacords", "derrota", "derrotes", "esposes", "postguerra", "vendes", "comerç", "comerços", "models", "fidels", "estels", "magatzem", "magatzems", "parets", "indrets", "xiquets", "coets", "percep", "creien", "rollo", "mega", "elsa", "iemen", "vicenç", "medi", "medis",
+    "estrena", "estrenes", "lenin", "emma", "interessos", "gremi", "gremis", "planeta", "planetes", "vicent", "previs", "open", "mor", "moren", "recorda", "recorden", "recordes", "enhorabona", "olga", "boi", "exposa", "exposen", "suposa", "suposen", "apropa", "apropen", "vegin", "sen",
 ];
 const CLOSED_WORDS: &[&str] = &[
+    "on", "foren", "ramon",
     "molt", "molts", "molta", "moltes", "tot", "tots", "tota", "totes", "dos", "no", "fou", "pou", "pous", "fons",
     "forma", "formes", "cotxe", "cotxes", "pols", "ona", "ones", "persona", "persones", "corona", "gola", "conte",
     "contes", "compte", "comptes", "ell", "ella", "ells", "elles", "gent", "temps", "sempre", "mes", "neu", "paper",
     "papers", "carrer", "carrers", "primer", "primera", "metge", "fetge", "llet", "fet", "fets", "feta", "fetes",
-    "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "coneix", "coneixen", "pes", "mesa",
-    "meses", "estrena", "peça", "peces", "castell", "castells", "ocell", "ocells", "anell", "anells", "clavell",
+    "entre", "sense", "mentre", "mateix", "mateixa", "mateixos", "mateixes", "pes", "mesa",
+    "meses", "peça", "peces", "castell", "castells", "ocell", "ocells", "anell", "anells", "clavell",
     "cervell", "ampolla", "ampolles", "fulla", "fulles", "sota", "nosaltres", "vosaltres", "llarg", "llarga",
     "llargs", "llargues", "sord", "sorda", "sords", "surt", "surten", "cinquanta", "seixanta", "setanta",
     "vuitanta", "noranta", "cent", "vint", "era", "eres", "ser", "fer", "veritat", "festa", "festes", "terme",
@@ -355,6 +415,8 @@ const CLOSED_WORDS: &[&str] = &[
     "coces", "cobla", "cobles", "rebrot", "brot", "brots", "brotxa", "melbourne", "kosovo", "togo", "waterpolo",
     "podi", "podis", "mosso", "mossos", "most", "progre", "idiota", "idiotes", "tapaboques", "botxa", "sinagoga",
     "moc", "mocs",
+    "dent", "dents", "genoll", "genolls", "soroll", "sorolls", "femella", "femelles", "costella", "costelles", "entens", "fossis", "enfonsa", "enfonsen",
+    "presses",
 ];
 
 /// Open (true) or closed stressed e/o without a written accent: hand-written
@@ -364,11 +426,16 @@ fn is_open(letters: &[char], si: usize) -> bool {
     if OPEN_WORDS.contains(&w.as_str()) {
         return true;
     }
-    if CLOSED_WORDS.contains(&w.as_str()) {
+    if CLOSED_WORDS.contains(&w.as_str()) || CLOSED_WORDS_DEV.contains(&w.as_str()) {
         return false;
     }
     if let Some(open) = open_by_ending(&w, si, letters) {
         return open;
+    }
+    // samarretes, cigarretes: the vowel of samarreta
+    if w.ends_with("etes") && si + 4 == letters.len() && si > 1 {
+        let base: Vec<char> = letters[..si].iter().copied().chain("eta".chars()).collect();
+        return is_open(&base, si);
     }
     let t = open_table();
     let sv = letters[si];
@@ -398,6 +465,11 @@ fn is_open(letters: &[char], si: usize) -> bool {
     best.map_or(false, |p| p > 0.5)
 }
 
+/// Nouns, names and pronouns in -eix, which keep the closed vowel the verbs do not have (without the plural ending).
+const EIX_NOUNS: &[&str] = &[
+    "eix", "semieix", "reix", "escreix", "freix", "aqueix", "lleix", "xeix", "beix", "seix", "fleix", "madeix", "panteix", "relleix", "esqueix", "miralpeix", "vilablareix", "marraqueix", "meix", "meteix", "leix", "guilgameix",
+];
+
 /// Endings whose quality is regular but mixed up in the counts.
 fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
     let after: String = letters[si + 1..].iter().collect();
@@ -405,6 +477,22 @@ fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
     if letters[si] == 'e' {
         // novel·la, varicel·la
         if after.starts_with('ł') && !w.starts_with("passarel") {
+            return Some(true);
+        }
+        // the verbs in -ir and -èixer: cobreix, llegeixo, segueixi, coneixen (mateix, creix, neix and deixar, queixar keep the closed vowel)
+        if matches!(after.trim_end_matches(['s', 'n']), "ix" | "ixo" | "ixe" | "ixi") && nuclei >= 2 && !w.contains("mateix") && !EIX_NOUNS.contains(&w.trim_end_matches('s').trim_end_matches(['o', 'e'])) && !["neix", "reneix", "creix", "decreix", "deix", "queix", "peix", "greix", "engreix", "feix", "teix"].iter().any(|r| w.starts_with(r)) {
+            return Some(true);
+        }
+        // plantegen, from plantejar
+        if matches!(after.as_str(), "gen" | "ges") && nuclei >= 3 {
+            return Some(true);
+        }
+        // contenen, obtenen as tenen
+        if w.ends_with("tenen") {
+            return Some(false);
+        }
+        // aplega, carrega, arrossega
+        if ["plega", "plegue", "rrega", "rregue", "ossega", "ossegue"].iter().any(|r| w.trim_end_matches(['s', 'n']).ends_with(r)) && !w.starts_with("borreg") {
             return Some(true);
         }
         // subjunctives in -egui, -engui (begui, prenguin)
@@ -420,6 +508,11 @@ fn open_by_ending(w: &str, si: usize, letters: &[char]) -> Option<bool> {
             return Some(false);
         }
     }
+    // the verbs in -ionar and some in -onar: funcionen, abandonen; not sonar, compondre, respondre (ressonen, componen, responen)
+    let onar = ["abandonen", "perdonen", "coronen", "empresonen", "raonen", "adonen"].contains(&w);
+    if letters[si] == 'o' && after == "nen" && (onar || si > 0 && letters[si - 1] == 'i' && nuclei >= 3) {
+        return Some(false);
+    }
     // -osa, -oses, -osos of the adjectives in -ós (perillosa); -posa verbs are open
     if letters[si] == 'o' && matches!(after.as_str(), "sa" | "ses" | "sos") && nuclei >= 3 && !w.contains("pos") && !w.contains("clos") {
         return Some(false);
@@ -433,6 +526,17 @@ enum Stress {
     None,
 }
 
+/// A Spanish name or word, by letters Catalan does not write: Fernández, Ibáñez, Domínguez, España; not Fernàndez, Sànchez.
+fn is_spanish(w: &str) -> bool {
+    (w.contains(['á', 'ñ']) || w.chars().count() >= 5 && w.ends_with("ez")) && !w.contains(['à', 'è', 'ò', 'ç', 'ï', 'ł', '·'])
+}
+
+/// A Spanish reading in the notation of this module: r at the end of a syllable (karmen).
+fn spanish(p: &str) -> String {
+    let c: Vec<char> = p.chars().collect();
+    (0..c.len()).map(|i| if c[i] == 'ɾ' && c.get(i + 1).is_none_or(|&x| !"aeioujwˈ".contains(x)) { 'r' } else { c[i] }).collect()
+}
+
 /// Phonemize one lower-case word (no context).
 pub fn word(w: &str) -> String {
     let lw: String = w
@@ -440,6 +544,9 @@ pub fn word(w: &str) -> String {
         .chars()
         .filter(|c| c.is_alphabetic() || matches!(c, '\'' | '-' | '·'))
         .collect();
+    if !lw.contains(['-', '\'']) && is_spanish(&lw) {
+        return spanish(&crate::es::word(&lw));
+    }
     let lw = lw.replace("l·l", "ł").replace("ŀl", "ł").replace('·', "");
     if lw.chars().all(|c| !c.is_alphabetic()) {
         return String::new();
@@ -550,7 +657,7 @@ fn word_full(lw: &str) -> String {
 
 fn is_adverb_stem(stem: &str, lw: &str) -> bool {
     let n = stem.chars().count();
-    if n < 3 || NOUN_MENT.contains(&lw) {
+    if n < 3 || NOUN_MENT.iter().chain(NOUN_MENT_DEV).any(|x| *x == lw) {
         return false;
     }
     let nuclei = stem.chars().filter(|&c| is_vowel_letter(c)).count();
@@ -563,17 +670,17 @@ fn is_adverb_stem(stem: &str, lw: &str) -> bool {
     let last = stem.chars().last().unwrap();
     if !is_vowel_letter(last) {
         // consonant stem: final+ment, feliç+ment, fàcil+ment
-        return n >= 4;
+        return n >= 4 || SHORT_ADV_DEV.contains(&stem);
     }
     if let Some(adj) = stem.strip_suffix('a') {
-        if ADV_A_STEMS.contains(&stem) || ADV_A_ENDINGS.iter().any(|e| adj.ends_with(e)) {
+        if ADV_A_STEMS.iter().chain(ADV_A_STEMS_DEV).any(|x| *x == stem) || ADV_A_ENDINGS.iter().any(|e| adj.ends_with(e)) {
             return true;
         }
         return false;
     }
     if stem.ends_with('e') {
         return stem.ends_with("ble") || stem.ends_with("ple") || stem.ends_with("bre") || stem.ends_with("tre")
-            || stem.ends_with("gre") || stem.ends_with("rme") || stem.ends_with("ure") || stem == "lliure";
+            || stem.ends_with("gre") || stem.ends_with("rme") || stem.ends_with("ure") || matches!(stem, "lliure" | "salvatge") || ADV_E_DEV.contains(&stem);
     }
     if stem.ends_with('u') {
         return matches!(stem, "breu" | "greu" | "suau" | "lleu");
@@ -591,12 +698,13 @@ fn final_r_silent(letters: &[char], nuclei: &[usize], stressed: usize) -> bool {
     // stress not on the last syllable: pronounced (càncer, dòlar), except the
     // -er infinitives (córrer, conèixer, néixer)
     if stressed + 1 != nuclei.len() {
-        return w.ends_with("er") && !ER_NOUNS.contains(&w.as_str());
+        // mamífer, monòmer: learned nouns and adjectives
+        return w.ends_with("er") && !ER_NOUNS.contains(&w.as_str()) && !ER_NOUNS_DEV.contains(&w.as_str()) && !["ífer", "ímer", "úmer"].iter().chain(ER_ENDS_DEV).any(|x| w.ends_with(x));
     }
     if nuclei.len() == 1 {
         return MONO_SILENT_R.contains(&w.as_str());
     }
-    if R_PRONOUNCED.contains(&w.as_str()) || RS_STEMS.iter().any(|st| w.as_str() == &st[..st.len() - 1]) {
+    if (R_PRONOUNCED.contains(&w.as_str()) || R_PRONOUNCED_DEV.contains(&w.as_str())) || RS_STEMS.iter().any(|st| w.as_str() == &st[..st.len() - 1]) {
         return false;
     }
     // comparatives: interior, superior, ulterior
@@ -612,6 +720,12 @@ fn final_r_silent(letters: &[char], nuclei: &[usize], stressed: usize) -> bool {
 /// Core rules for one plain word. `final_` = the word is not followed by an
 /// enclitic / compound part (final cluster rules and devoicing apply).
 fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
+    // a part of a word: d'España, Fernández-López
+    if is_spanish(lw) {
+        return spanish(&crate::es::word(lw));
+    }
+    let folded = lw.contains(['á', 'ñ']).then(|| lw.replace('á', "a").replace('ñ', "ny"));
+    let lw = folded.as_deref().unwrap_or(lw);
     let c: Vec<char> = lw.chars().filter(|c| c.is_alphabetic()).collect();
     let n = c.len();
     if n == 0 {
@@ -785,7 +899,12 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
                     segs.push(seg("s"));
                     i += 1;
                 } else if prev_vowel && next_vowel {
-                    segs.push(seg("z"));
+                    // the s that begins the second part stays voiceless: contrasenya, antisemita, bisexual
+                    let first: String = c[..i].iter().collect();
+                    let rest: String = c[i..].iter().collect();
+                    let part = ["contra", "anti", "auto", "multi", "neuro", "sobre", "hetero", "micro", "semi", "ultra", "extra"].iter().chain(BEFORE_S_DEV).any(|x| *x == first)
+                        || matches!(first.as_str(), "a" | "uni" | "bi" | "tri" | "poli" | "mono") && ["sex", "sect"].iter().any(|x| rest.starts_with(x));
+                    segs.push(seg(if part && rest.chars().count() > 4 { "s" } else { "z" }));
                 } else if next_vowel && (lw.starts_with("enfons") || lw.starts_with("endins")) && i == 5 {
                     segs.push(seg("z"));
                 } else if !initial && !prev_vowel && next_vowel && pv == 'n' && c.len() > i + 1
@@ -1018,7 +1137,17 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             }
         }
     }
-    for (pre, idx, phone) in UNREDUCED {
+    let first = lw.as_bytes().first().copied();
+    for (pre, idx, phone) in FIRST_PART.iter().chain(FIRST_PART_DEV).filter(|x| x.0.as_bytes().first().copied() == first) {
+        if lw.starts_with(pre) {
+            if let Some(p) = nuclei.iter().position(|&ix| segs[ix].idx == *idx).filter(|&p| p != primary) {
+                segs[nuclei[p]].ph = phone;
+            }
+        }
+    }
+    // sobrepassat, sobrevolada: in the verbs the o is reduced
+    let sobre_verb = lw.starts_with("sobre") && ["at", "ada", "ats", "ades", "it", "ida", "its", "ides", "uda"].iter().any(|x| lw.ends_with(x)) && !lw.ends_with("etat");
+    for (pre, idx, phone) in UNREDUCED.iter().filter(|x| x.0.as_bytes().first().copied() == first && !(sobre_verb && x.0 == "sobre")) {
         if lw.starts_with(pre) {
             if let Some(sg) = segs.iter_mut().find(|sg| sg.nucleus && sg.idx == *idx) {
                 sg.ph = phone;

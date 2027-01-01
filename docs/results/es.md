@@ -59,3 +59,15 @@ change how numbers and `$` are read, after Unicode CLDR (`common/main/es_XX.xml`
 - Other foreign words are read by the Spanish rules (PayPal, Elliot).
 - The readings of the list are those of Spain; for Latin America only θ and ʎ change.
 - The accent of a respelling in the list only marks the stress, so a diphthong is written as in words without an accent: iPhone `ˈaɪfon`, like aire.
+
+## 2027-01-01: words, short forms and loans
+
+- *sub-* before *r* (rests on development words only).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (105,673; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 97.6% | 99.5% |
+| now | 97.7% | 99.5% |

@@ -14,6 +14,8 @@
 //! Notation is that of `pt`: `ɐ̃ŋ eɪŋ iŋ oŋ ũŋ` for nasal vowels, `ɐ̃ʊ̃` = ão,
 //! `eɪ` = ei, final o = `ʊ`, stress marks directly before the vowel.
 //! Runs under `pt::european`, so abbreviations, units and numbers are shared.
+//!
+//! The first members, stems and exceptions in the dev-only block, and the rules with no page named beside them, rest on development words.
 
 use crate::Out;
 use crate::pt::{Seg, analyse, base, drop_adjacent_secondary, is_open, is_v, norm_char};
@@ -44,29 +46,31 @@ const FIXED: &[(&str, &str)] = &[
 /// consonant once stood there: (start of the word, letter index, phone).
 const FULL: &[(&str, usize, &str)] = &[
     ("padei", 1, "a"), ("padar", 1, "a"), ("sadi", 1, "a"), ("vadi", 1, "a"), ("caveir", 1, "a"), ("aquec", 3, "ɛ"), ("esquece", 4, "ɛ"), ("esquecid", 4, "ɛ"),
-    ("prega", 2, "ɛ"), ("prego", 2, "ɛ"), ("credor", 2, "ɛ"), ("corad", 1, "ɔ"), ("corar", 1, "ɔ"), ("invasor", 3, "a"),
-    ("adota", 2, "ɔ"), ("adoç", 2, "ɔ"), ("adopt", 2, "ɔ"), ("setor", 1, "ɛ"), ("espetác", 3, "ɛ"), ("especta", 3, "ɛ"), ("espetador", 3, "ɛ"),
-    ("lecion", 1, "ɛ"), ("direcion", 3, "ɛ"), ("selecion", 3, "ɛ"), ("colecion", 3, "ɛ"), ("ação", 0, "a"), ("ações", 0, "a"),
-    ("reaç", 2, "a"), ("reag", 2, "a"), ("interag", 5, "a"), ("interaç", 5, "a"), ("interativ", 5, "a"), ("fatura", 1, "a"), ("fator", 1, "a"),
-    ("redaç", 3, "a"), ("redat", 3, "a"), ("fraç", 2, "a"), ("fratur", 2, "a"), ("trator", 2, "a"), ("batism", 1, "a"), ("batiz", 1, "a"),
-    ("noturn", 1, "ɔ"), ("sozinh", 1, "ɔ"), ("republic", 1, "ɛ"), ("públic", 1, "u"), ("normal", 1, "ɔ"), ("normas", 1, "ɔ"), ("normat", 1, "ɔ"),
-    ("procur", 2, "ɔ"), ("proxim", 2, "ɔ"), ("aproxim", 3, "ɔ"), ("econom", 2, "ɔ"), ("amanhã", 0, "a"), ("além", 0, "a"), ("acaba", 0, "a"),
-    ("proib", 2, "uɪ"), ("depoiment", 3, "uɪ"), ("adoles", 2, "ɔ"), ("absor", 2, "ɔ"),
+    ("prega", 2, "ɛ"), ("prego", 2, "ɛ"), ("credor", 2, "ɛ"), ("corad", 1, "ɔ"), ("corar", 1, "ɔ"), ("invasor", 3, "a"), ("adota", 2, "ɔ"), ("adoç", 2, "ɔ"),
+    ("adopt", 2, "ɔ"), ("setor", 1, "ɛ"), ("espetác", 3, "ɛ"), ("especta", 3, "ɛ"), ("espetador", 3, "ɛ"), ("lecion", 1, "ɛ"), ("direcion", 3, "ɛ"), ("selecion", 3, "ɛ"),
+    ("colecion", 3, "ɛ"), ("ação", 0, "a"), ("ações", 0, "a"), ("reaç", 2, "a"), ("reag", 2, "a"), ("interag", 5, "a"), ("interaç", 5, "a"), ("interativ", 5, "a"),
+    ("fatura", 1, "a"), ("fator", 1, "a"), ("redaç", 3, "a"), ("redat", 3, "a"), ("fraç", 2, "a"), ("fratur", 2, "a"), ("trator", 2, "a"), ("batism", 1, "a"),
+    ("batiz", 1, "a"), ("noturn", 1, "ɔ"), ("sozinh", 1, "ɔ"), ("republic", 1, "ɛ"), ("públic", 1, "u"), ("normal", 1, "ɔ"), ("normas", 1, "ɔ"), ("normat", 1, "ɔ"),
+    ("procur", 2, "ɔ"), ("proxim", 2, "ɔ"), ("aproxim", 3, "ɔ"), ("econom", 2, "ɔ"), ("amanhã", 0, "a"), ("além", 0, "a"), ("proib", 2, "uɪ"), ("depoiment", 3, "uɪ"),
+    ("absor", 2, "ɔ"),
 ];
 
 /// First members of learned compounds, whose vowels all stay full: every pretonic
 /// e, o, a inside is ɛ, ɔ, a (fotografia fˌɔtɔɡɾɐfˈiɐ, telemóvel tˌɛlɛmˈɔvɛl).
 const COMBINING: &[&str] = &[
-    "aero", "afro", "agro", "alelo", "anarco", "antropo", "artro", "astro", "auto", "bio", "cardio", "ciber", "ciclo", "cripto", "crio", "cromo",
-    "crono", "dermo", "eco", "eletro", "electro", "endo", "etno", "ferro", "fito", "fono", "foto", "gastro", "geo", "hetero", "hidro", "hiper",
-    "hipo", "homo", "macro", "maxi", "mega", "micro", "mono", "morfo", "moto", "multi", "nano", "narco", "neo", "neuro", "paleo", "petro", "piro",
-    "poli", "proto", "pseudo", "psico", "radio", "retro", "rino", "rodo", "socio", "super", "tecno", "tele", "termo", "turbo", "video", "xeno", "xilo", "zoo",
+    "aero", "afro", "agro", "alelo", "anarco", "antropo", "artro", "astro", "auto", "bio", "cardio", "ciber",
+    "ciclo", "cripto", "crio", "cromo", "xilo", "crono", "dermo", "eco", "eletro", "electro", "endo", "etno",
+    "ferro", "fito", "fono", "foto", "gastro", "geo", "hetero", "hidro", "hiper", "hipo", "homo", "macro",
+    "maxi", "mega", "micro", "mono", "morfo", "moto", "multi", "nano", "narco", "neo", "neuro", "paleo",
+    "petro", "piro", "poli", "proto", "pseudo", "psico", "radio", "retro", "rino", "rodo", "socio", "super",
+    "tecno", "tele", "termo", "turbo", "video", "xeno", "xilo", "zoo",
 ];
 
 /// Stems with a c or p that is no longer written before the t (objeto, projetar,
 /// afetar); the capital marks the vowel it keeps open.
 const LOST_C: &[&str] = &[
-    "jEt", "afEt", "efEt", "infEt", "detEt", "selEt", "arquitEt", "dialEt", "conEt", "dirEt", "reflEt", "colEtiv", "perspEt", "respEtiv", 
+    "jEt", "afEt", "efEt", "infEt", "detEt", "selEt", "arquitEt", "dialEt", "conEt", "dirEt", "reflEt", "colEtiv",
+    "perspEt", "respEtiv",
 ];
 
 fn vowel_glide(s: &Seg) -> &'static str {
@@ -78,6 +82,35 @@ fn vowel_glide(s: &Seg) -> &'static str {
         _ => "",
     }
 }
+
+// ==== dev-only block: no dictionary of Portugal could be opened; backed only by development words. Empty the lists to take them out ====
+/// More of [`FULL`].
+const FULL_DEV: &[(&str, usize, &str)] = &[
+    ("atraç", 3, "a"), ("interat", 3, "ɛ"),
+    ("repúblic", 1, "ɛ"), ("especul", 3, "ɛ"), ("espetac", 3, "ɛ"), ("interaç", 3, "ɛ"), ("interag", 3, "ɛ"), ("interfa", 3, "ɛ"), ("intercâ", 3, "ɛ"), ("intercul", 3, "ɛ"),
+    ("intercon", 3, "ɛ"), ("interlig", 3, "ɛ"), ("inativ", 2, "a"), ("inaç", 2, "a"), ("traçã", 2, "a"), ("contraç", 5, "a"), ("extraç", 4, "a"), ("subtraç", 5, "a"),
+    ("distraç", 5, "a"), ("abstraç", 5, "a"), ("interpes", 3, "ɛ"), ("interpla", 3, "ɛ"), ("intergal", 3, "ɛ"), ("intersex", 3, "ɛ"), ("interuni", 3, "ɛ"), ("interdisc", 3, "ɛ"),
+    ("interamer", 3, "ɛ"), ("interest", 3, "ɛ"), ("internaut", 3, "ɛ"), ("ecol", 0, "ɛ"), ("helic", 1, "ɛ"), ("helip", 1, "ɛ"), ("herbi", 1, "ɛ"), ("herbí", 1, "ɛ"),
+    ("hercúl", 1, "ɛ"), ("hebre", 1, "ɛ"), ("ergon", 0, "ɛ"), ("hierar", 2, "ɛ"), ("retific", 1, "ɛ"), ("retang", 1, "ɛ"), ("retâng", 1, "ɛ"), ("tecla", 1, "ɛ"),
+    ("vetor", 1, "ɛ"), ("letiv", 1, "ɛ"), ("poetis", 2, "ɛ"), ("quietu", 3, "ɛ"), ("inquiet", 5, "ɛ"), ("metacar", 1, "ɛ"), ("metatar", 1, "ɛ"), ("metalin", 1, "ɛ"),
+    ("fetich", 1, "ɛ"), ("robó", 1, "ɔ"), ("robô", 1, "ɔ"), ("cocaín", 1, "ɔ"), ("toxic", 1, "ɔ"), ("toxid", 1, "ɔ"), ("intoxic", 3, "ɔ"), ("desintoxic", 6, "ɔ"),
+    ("cognit", 1, "ɔ"), ("cogniç", 1, "ɔ"), ("dogmá", 1, "ɔ"), ("nordeste", 1, "ɔ"), ("nortenh", 1, "ɔ"), ("noroes", 1, "ɔ"), ("anormal", 2, "ɔ"), ("paranormal", 5, "ɔ"),
+    ("dorsa", 1, "ɔ"), ("somente", 1, "ɔ"), ("performa", 4, "ɔ"), ("proteín", 2, "ɔ"), ("protóti", 2, "ɔ"), ("doravant", 1, "ɔ"), ("bolsonar", 4, "ɔ"), ("apocal", 2, "ɔ"),
+    ("apoplé", 2, "ɔ"), ("motel", 1, "ɔ"), ("forró", 1, "ɔ"), ("boné", 1, "ɔ"), ("dominó", 1, "ɔ"), ("rodapé", 1, "ɔ"), ("croché", 2, "ɔ"), ("megaloman", 5, "ɔ"),
+];
+/// More of [`COMBINING`].
+const COMBINING_DEV: &[&str] = &[
+    "quimio", "onco",
+];
+/// More of [`LOST_C`].
+const LOST_C_DEV: &[&str] = &[
+    "frAção", "frAcion", "quefAç", "refAção", "lefAç", "mefAç", "frAtor", "trAtor", "atrAtiv", "abstrAcion", "reAtiv", "reAtor",
+    "radioAtiv", "retroAtiv", "hiperAtiv", "interAtiv", "desAtiv", "invAsiv", "invAdir", "evAsiv", "suAsiv", "suAsão", "fAscis", "rAcis",
+    "mArxis", "nAzis", "nAzif", "mAquilh", "mAquet", "engrAx", "cAptur", "inflAcion", "inflAção", "cAchê", "chAlé", "chAssi",
+    "crAchá", "bAlé", "bAguet", "rAquet", "cAssete", "cAmião", "cAmion", "cAbine", "bAtista", "cAviar", "elEtric", "elEtrif",
+    "elEtriz", "atlEtis", "arrefEc", "israElit", "molEcul",
+];
+// ==== end of the dev-only block ====
 
 /// Phonemize one lower-case word (hyphen/apostrophe parts one by one).
 pub fn word(lw: &str) -> String {
@@ -219,7 +252,7 @@ fn full(lw: &str) -> String {
                 // tivemos, fizemos (strong preterites); blog, set, pop: closed by a final stop
                 0 if stressed && lw.ends_with("emos") && ["tiv", "fiz", "diss", "troux", "soub", "pud", "quis", "houv", "vi"].iter().any(|x| lw[..lw.len() - 4].ends_with(x)) => true,
                 0 if stressed && ix == last && matches!(next, 'b' | 'p' | 't' | 'd' | 'k' | 'c' | 'g') => true,
-                _ => stressed && !s.nasal_onset && matches!(s.v, 'e' | 'o') && is_open(lw, &c, s.pos),
+                _ => stressed && matches!(s.v, 'e' | 'o') && crate::endings::said(s.pos, is_open(lw, &c, s.pos)),
             };
             let v = match s.v {
                 'a' if stressed || s.acc != 0 => if s.nasal_onset && s.glide == '\0' && s.acc != 1 { "ɐ" } else { "a" },
@@ -264,11 +297,14 @@ fn full(lw: &str) -> String {
     }
     // -logia, -grafia, -nomia, -grama have reduced vowels before them (futuɡɾɐfˈiɐ)
     let combining = COMBINING
-        .iter()
+        .iter().chain(COMBINING_DEV)
         .filter(|p| {
             lw.strip_prefix(**p).is_some_and(|rest| {
                 n > p.len() + 2
                     && !["log", "lóg", "graf", "gráf", "gram", "nom", "nóm", "r"].iter().any(|x| rest.starts_with(x))
+                    && !(**p == "tele" && ["fo", "fó", "fé", "vis", "gr"].iter().any(|x| rest.starts_with(x)))
+                    && !(**p == "retro" && rest.starts_with("ce")) && !(**p == "petro" && rest.starts_with('l')) && !(**p == "auto" && ["mát", "mat", "móv", "mobil", "mot"].iter().any(|x| rest.starts_with(x)))
+                    && !(**p == "hipo" && ["tec", "tét"].iter().any(|x| rest.starts_with(x))) && !(**p == "euro" && rest.starts_with('p')) && !(**p == "poli" && ["men", "mé", "né", "niz", "tic", "tiq", "tiz", "tól"].iter().any(|x| rest.starts_with(x)))
                     && !(**p == "poli" && rest.starts_with(['c', 'd', 'r']) || **p == "super" && rest.starts_with(['a', 'i', 'f', 'l', 'á']))
             })
         })
@@ -280,9 +316,10 @@ fn full(lw: &str) -> String {
         if s.glide != '\0' || s.nasal != '\0' || s.acc != 0 {
             continue;
         }
-        let lost_c = s.v == 'e' && LOST_C.iter().any(|x| lost_c_at(&c, s.pos, x));
+        let lost_c = matches!(s.v, 'e' | 'a' | 'o') && LOST_C.iter().chain(LOST_C_DEV).any(|x| lost_c_at(&c, s.pos, x));
         if s.pos < combining && (s.pos > 0 || s.v != 'e' || lw.starts_with("eco") || lw.starts_with("etno")) || lost_c {
             s.ph = match s.v {
+                'a' if lost_c => "a",
                 'e' if lw.starts_with("video") => "i",
                 'e' => "ɛ",
                 'o' => "ɔ",
@@ -292,7 +329,19 @@ fn full(lw: &str) -> String {
             .into();
         }
     }
-    for (pre, at, ph) in FULL {
+    // escolinha, festinha: the open vowel of escola, festa stays
+    if let Some(b) = crate::pt::diminutive_base(lw) {
+        let bc: Vec<char> = b.chars().collect();
+        if let (bs, Some(bx)) = analyse(&b, &bc, true) {
+            let s = &bs[bx];
+            if matches!(s.v, 'e' | 'o') && s.glide == '\0' && s.nasal == '\0' && s.acc != 2 && (s.acc == 1 || is_open(&b, &bc, s.pos)) {
+                if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == s.pos && ix != pidx) {
+                    segs[ix].ph = if s.v == 'e' { "ɛ" } else { "ɔ" }.into();
+                }
+            }
+        }
+    }
+    for (pre, at, ph) in FULL.iter().chain(FULL_DEV) {
         if lw.starts_with(pre) {
             if let Some(&ix) = nk.iter().find(|&&ix| segs[ix].pos == *at && ix != pidx && segs[ix].nasal == '\0' && (segs[ix].glide == '\0' || ph.chars().count() > 1)) {
                 segs[ix].ph = (*ph).into();
@@ -317,7 +366,7 @@ fn full(lw: &str) -> String {
 
 /// Does the stem `pat` stand around letter `pos`, with its capital on that letter?
 fn lost_c_at(c: &[char], pos: usize, pat: &str) -> bool {
-    pat.find('E').is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
+    pat.find(['E', 'A', 'O']).is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
 }
 
 /// Does `pat` stand in the word at letter `i`?

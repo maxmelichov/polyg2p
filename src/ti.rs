@@ -14,8 +14,8 @@
 //!   cluster word list and the perfective endings do not apply and are not carried over.
 //! * `STEMS` keeps three stems whose `ɨ` stands next to a long consonant the script does not write.
 //!
-//! Gemination is not written in fidel. It is predicted for the forms of listed verb roots only ([`crate::eth_verbs`]);
-//! in nouns it is missing. `POLYG2P_TI_GEM=0` switches it off. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
+//! Gemination is not written in fidel. It is predicted for the forms of listed verb roots ([`crate::eth_verbs`]), and for
+//! nouns, adjectives and endings by rule ([`regular`]) or list ([`noun`]). `POLYG2P_TI_GEM=0` switches it off. Spirantisation of `k`/`q` after a vowel is not written either and not predicted. ASCII
 //! digits and Ethiopic numerals are read as Tigrinya number words ([`cardinal`]) and `%` `$` `€` `£` `°` as
 //! words; other symbols are not read.
 
@@ -113,6 +113,10 @@ fn coda_ok(c1: &str, c2: &str) -> bool {
     if matches!(c2, "n" | "m" | "x" | "ʃ" | "tʃ" | "ħ" | "ʕ" | "ʔ" | "xʼ" | "sʼ" | "z") || c1 == c2 || matches!(c1, "h" | "ħ" | "ʕ" | "ʔ") {
         return false;
     }
+    // ድርጅት dɨrdʒɨt
+    if matches!(c1, "dʒ" | "tʃ" | "tʃʼ") {
+        return false;
+    }
     if matches!((c1, c2), ("t", "ʃ") | ("d", "ʒ") | ("d", "z") | ("t", "s")) {
         return false;
     }
@@ -131,6 +135,291 @@ pub fn proclitic(w: &str) -> Option<&'static str> {
     PROCLITICS.iter().find(|(k, _)| *k == c).map(|(_, p)| *p)
 }
 
+/// Conjunctions and prepositions written together with the relative verb (ከምዘሎ, ስለዘለዎ, ኣብዘሎ).
+const JOINED: [&str; 15] = ["ከም", "ስለ", "እንተ", "ኣብ", "ካብ", "ናብ", "ናይ", "ምስ", "ክሳብ", "እን", "ነቲ", "እቲ", "ብ", "ን", "እና"];
+
+/// The word without a conjunction or preposition of [`JOINED`]: how many letters it has.
+fn joined(l: &[char]) -> usize {
+    JOINED.iter().filter(|p| starts(l, p)).map(|p| p.chars().count()).max().unwrap_or(0)
+}
+
+/// There is (ኣሎ ʔalːo, ዘሎ), have (ኣሎኒ ʔalːonːi, ዘለዎ zɐlːɐwːo) and have not (የብሉን jɐbɨlːun, ዘይብሉ). The object ending is long after the
+/// singular, as in the tables of the grammar (*’allonni, ’allokka, ’allowwo*); ኣሎና is also *we are* and stays short.
+fn have(l: &[char]) -> Option<Vec<usize>> {
+    have_at(l, 0).or_else(|| have_at(l, joined(l))).or_else(|| (l.first() == Some(&'ዘ')).then(|| have_at(l, 1)).flatten())
+}
+
+fn have_at(l: &[char], o: usize) -> Option<Vec<usize>> {
+    let l = &l[o..];
+    let text: String = l.iter().collect();
+    if let Some(r) = ["የብ", "ዘይብ"].iter().find_map(|p| text.strip_prefix(p).map(|r| (p.chars().count(), r))) {
+        // the preposition is l with the ending: -llu, -lla, -llom, -lläy, but -lka, -lna
+        return matches!(r.1.trim_end_matches('ን'), "ሉ" | "ላ" | "ሎም" | "ለ" | "ለይ").then(|| vec![o + r.0]);
+    }
+    if l.len() < 2 || !matches!(l[0], 'ኣ' | 'ዘ' | 'ከ' | 'የ') || !(matches!(l[1], 'ሎ' | 'ላ') || l[1] == 'ለ' && (l.len() >= 3 || l[0] == 'ዘ')) {
+        return None;
+    }
+    let rest: String = l[2..].iter().collect();
+    let rest = if rest.chars().count() > 1 { rest.strip_suffix('ን').filter(|r| !matches!(*r, "ክ" | "ኽ" | "ወ")).unwrap_or(&rest) } else { &rest };
+    match rest {
+        "" | "ን" | "ው" | "ዉ" | "ኹ" | "ኻ" | "ኺ" | "ኹም" | "ኽን" | "ና" | "ዉኒ" | "ዋኒ" | "ምን" | "ት" => Some(vec![o + 1]),
+        "ዋ" | "ዎ" | "ዎም" | "ወን" | "ኒ" | "ካ" | "ኪ" | "ኩም" | "ክን" => Some(vec![o + 1, o + 2]),
+        "ትኒ" => Some(vec![o + 1, o + 3]),
+        "ካዮ" | "ናዮ" | "ካያ" | "ናያ" => Some(vec![o + 1, o + 3]),
+        _ => None,
+    }
+}
+
+/// Roots of adjectives with the masculine `CɐCːiC`, the feminine `CɐCːaC` and the plural `CɐCːɐCti` (ጸሊም ጸላም ጸለምቲ), by the letters without vowel.
+/// Written with the long consonant in the grammar (long, black, short) or in the English Wiktionary (new, heavy, thin, red, deep).
+const ADJECTIVES: &str = "ንውሕ ጽልም ሕጽር ሕድስ ክብድ ቅጥን ቅይሕ ዕምቅ";
+/// Words of the shape `CɐCiC` that are no adjectives: names, loans and nouns.
+const NOT_ADJECTIVES: [&str; 24] = ["መሪሕ", "ዓቢይ", "ገዲም", "ደጊም", "ዓሚል", "ኣሚር", "ኣሲድ", "ተኒስ", "ሓፊዝ", "ሰቲት", "ነቢት", "ዓዲን", "ዘቢብ", "ሸሪፍ", "ሓሺሽ", "ረሺድ", "ሓዲድ", "ወኒን", "በኒን", "ከሪም", "ሰሊም", "ጀሚል", "ሓሊም", "በጺሕ"];
+
+/// The sixth-order letter of the row of `c`, `ኸ ቐ` and the labialized rows as `k kʼ`.
+fn plain(c: char) -> char {
+    let r = c as u32 & !7;
+    let r = match r {
+        0x12B8 | 0x12B0 | 0x12C0 => 0x12A8,
+        0x1250 | 0x1248 | 0x1258 => 0x1240,
+        0x1340 => 0x1338,
+        _ => r,
+    };
+    char::from_u32(r + 5).unwrap_or(c)
+}
+
+fn vowel_of(c: char) -> &'static str {
+    fidel(c).map_or("-", |f| f.2)
+}
+
+/// The vowel of the first order: `a` after a guttural.
+fn first_order(c: char) -> bool {
+    vowel_of(c) == "ɐ" || vowel_of(c) == "a" && matches!(c as u32 & !7, 0x1200 | 0x1210 | 0x12A0 | 0x12D0)
+}
+
+/// Short nouns with a long second consonant: son (grammar), heart, law (Wiktionary). The endings of possession follow (ልቦም lɨbːom).
+const SHORT_NOUNS: &[&str] = &["ወድ", "ልብ", "ሕግ"];
+
+/// Nouns by the letters they begin with, and the long letter: *five* as the grammar writes it (*ḥammuštä*), *two* as in [`STEMS`], the others as the English Wiktionary does.
+const NOUNS: &[(&str, usize)] = &[
+    ("ሓሙሽተ", 1), ("ሽድሽተ", 1), ("ክልተ", 2), ("ሕማቕ", 1), ("ቀዳማይ", 1), ("ለካቲት", 1), ("ዓሻ", 1), ("ዱባ", 1), ("ድንሽ", 1), ("ሕልና", 1), ("ፍልስፍና", 4),
+];
+
+fn adjectives() -> impl Iterator<Item = &'static str> {
+    let mut roots = vec![ADJECTIVES];
+    // HornMorpho only: begin
+    roots.push(HM_ADJECTIVES);
+    // HornMorpho only: end
+    roots.into_iter().flat_map(|r| r.split(' '))
+}
+
+// HornMorpho only: begin
+// The lengths of these words and rules were found in no grammar or dictionary page, only in the output of HornMorpho 5.3.6 (Gasser, GPL-3.0),
+// asked word by word; no file of it is copied. Every part stands between the lines "begin" and "end": deleting those ranges removes all of it.
+const HM_ADJECTIVES: &str = "ስፍሕ ቅልል ሕድሽ ግዝፍ ትርር ርዝን ርቅቅ ብርክ ግፍሕ ፍክስ ብልሕ ጭክን ልብም ስንይ ርግድ";
+const HM_SHORT_NOUNS: &[&str] = &["ደቅ", "ዓድ", "ሓቅ", "ጐን", "ጎን"];
+const HM_NOUNS: &[(&str, usize)] = &[
+    ("ሽልማት", 1), ("እኳ", 1), ("ትካል", 1), ("ሕዳር", 1), ("ጉጅለ", 1), ("ውድብ", 1), ("ውጥን", 1), ("ክትዕ", 1), ("ንጽል", 1), ("መኪና", 1), ("ግዲ", 1), ("ቅዲ", 1), ("ጕዳይ", 1), ("ጉዳይ", 1),
+    ("ግዳይ", 1), ("ጸጋ", 1), ("ሽጋራ", 1), ("ወተሃደር", 1), ("ጫማ", 1), ("ዳኛ", 1), ("ጫካ", 1), ("ፍጻሜ", 1), ("ውሳኔ", 1), ("ግዴታ", 1), ("በጃኻ", 1), ("በጃኹም", 1), ("ካራ", 1), ("ሽታ", 1),
+    ("ሓጂ", 1), ("ምምሕዳር", 1), ("ትሕትና", 3), ("ቅሳነት", 2), ("ዓባይ", 1),
+];
+const HM_WORDS: &[(&str, usize)] = &[("በጊዕ", 1), ("ግና", 1), ("ግቡእ", 1), ("ጭቡጥ", 1)];
+
+/// While (እናበለ ʔɨnːabɐlɐ), the manner noun (ኣዘራርባ ʔazːɐrarɨba), the infinitives of tɐ- verbs, whose t is one with the next consonant
+/// (ምስግጋር mɨsːɨɡɨɡar) or long before a guttural (ምትሕግጋዝ mɨtːɨħɨɡɡaz), and the noun of mutual doing (ዝርርብ zɨrɨrːɨb).
+fn hm_regular(l: &[char], m: &mut Vec<usize>) {
+    let n = l.len();
+    let bare = |i: usize| vowel_of(l[i]).is_empty();
+    // while: እናበለ ʔɨnːabɐlɐ
+    if n >= 4 && l.starts_with(&['እ', 'ና']) {
+        m.push(1);
+    }
+    if n >= 5 && l[0] == 'ኣ' && first_order(l[1]) && vowel_of(l[2]) == "a" && bare(3) && vowel_of(l[4]) == "a" && n <= 6 && (plain(l[2]) == plain(l[3]) || plain(l[2]) == plain(l[4])) {
+        m.push(1);
+    }
+    // infinitives of tɐ- verbs, whose t is one with the next consonant (ምስግጋር mɨsːɨɡɨɡar) or long before a guttural (ምትሕግጋዝ mɨtːɨħɨɡɡaz),
+    // and the noun of mutual doing (ዝርርብ zɨrɨrːɨb)
+    for o in 0..=usize::from(matches!(l[0], 'ብ' | 'ን')) {
+        let w = &l[o..];
+        let e = if w.last() == Some(&'ን') { w.len() - 1 } else { w.len() };
+        if e >= 5 && w[0] == 'ም' && bare(o + 1) && bare(o + 2) {
+            let guttural = matches!(w[2] as u32 & !7, 0x1200 | 0x1210 | 0x12A0 | 0x12D0);
+            if w[1] == 'ት' && guttural && bare(o + 3) || vowel_of(w[3]) == "a" && plain(w[2]) == plain(w[3]) {
+                m.push(o + 1);
+            }
+        }
+        if e == 4 && (0..4).all(|i| bare(o + i)) && plain(w[1]) == plain(w[2]) && plain(w[1]) != 'ም' {
+            m.push(o + 2);
+        }
+    }
+    if n >= 5 && l[0] == 'ኣ' && l[1] == 'ተ' && matches!(l[2] as u32 & !7, 0x1200 | 0x1210 | 0x12A0 | 0x12D0) {
+        m.push(1);
+    }
+}
+// HornMorpho only: end
+
+/// What may follow a noun: and, possessive endings, the plural.
+const NOUN_ENDINGS: &str = " ን ና ይ ኡ ኣ ኦ ኦም ኤን ኻ ኺ ኹም ኽን ታት ታትን ነት ውን ናን ኡን ኣን ኦምን ዊ";
+
+type Lists = (Vec<&'static str>, Vec<(&'static str, usize)>);
+
+fn noun_lists() -> &'static Lists {
+    static L: std::sync::OnceLock<Lists> = std::sync::OnceLock::new();
+    L.get_or_init(|| {
+        let mut lists = (SHORT_NOUNS.to_vec(), NOUNS.to_vec());
+        // HornMorpho only: begin
+        lists.0.extend(HM_SHORT_NOUNS);
+        lists.1.extend(HM_NOUNS);
+        // HornMorpho only: end
+        lists
+    })
+}
+
+fn noun(l: &[char]) -> Option<usize> {
+    let (short, nouns) = noun_lists();
+    let end = |rest: &[char]| {
+        let r: String = rest.iter().collect();
+        NOUN_ENDINGS.split(' ').any(|e| e == r)
+    };
+    let at = |l: &[char]| {
+        if l.len() >= 2 && l.len() <= 5 && short.iter().any(|s| s.chars().zip(l).all(|(a, &b)| a == plain(b) || a == b) && l[0] == s.chars().next().unwrap_or(' ')) {
+            let v = vowel_of(l[1]);
+            let rest: String = l[2..].iter().collect();
+            let ok = match v {
+                "i" | "u" | "a" => matches!(rest.as_str(), "" | "ን"),
+                "ɐ" => matches!(rest.as_str(), "ይ" | "ን" | "ይን"),
+                "o" => matches!(rest.as_str(), "ም" | "ምን"),
+                "" => matches!(rest.as_str(), "ና" | "ኻ" | "ኺ" | "ኹም" | "ካ" | "ናን"),
+                _ => false,
+            };
+            if ok {
+                return Some(1);
+            }
+        }
+        // mother, father: ’addo-y my mother in the grammar, ʾabbo in the Wiktionary
+        if matches!(l, ['ኣ', 'ደ' | 'ዲ' | 'ቡ' | 'ቦ', ..]) && l.len() <= 4 && end(&l[2..]) && l != ['ኣ', 'ደ', 'ን'] {
+            return Some(1);
+        }
+        nouns.iter().find(|(w, _)| starts(l, w) && end(&l[w.chars().count()..])).map(|&(_, at)| at)
+    };
+    let not = l.starts_with(&['ዘ', 'ይ']) && l.len() > 4;
+    if not {
+        return at(&l[2..]).map(|i| i + 2);
+    }
+    at(l).or_else(|| (l.len() > 2 && matches!(l[0], 'ብ' | 'ን' | 'ዝ')).then(|| at(&l[1..])).flatten().map(|i| i + 1))
+}
+
+/// Long consonants of regular nouns, adjectives and endings:
+/// -ነት (ሓርነት ħarɨnːɐt), -ኛ (ሓደገኛ ħadɐɡɐɲːa), the plural -ውቲ (ገዛውቲ ɡɐzawɨtːi), adjectives (ጸሊም ጸላም ጸለምቲ)
+/// and the object ending after a singular verb (ኢሉኒ ʔilunːi, በለትኒ, ፈለጥካዮ).
+fn regular(l: &[char]) -> Vec<usize> {
+    let mut m = Vec::new();
+    let n = l.len();
+    if n < 3 {
+        return m;
+    }
+    let bare = |i: usize| vowel_of(l[i]).is_empty();
+    let text: String = l.iter().collect();
+    m.extend((2..n).filter(|&i| l[i] == 'ኛ'));
+    // the noun without -ን and -ታት; the n of a root in -n is not the ending (እምነት, ድሕነት)
+    let end = if n > 3 && l[n - 1] == 'ን' { n - 1 } else { n };
+    let end = if end > 4 && l[end - 2..end] == ['ታ', 'ት'] { end - 2 } else { end };
+    if end >= 4 && l[end - 1] == 'ት' && l[end - 2] == 'ነ' && bare(end - 3) {
+        let stem: String = l[..end].iter().collect();
+        const ROOT_N: [&str; 11] = ["ዓይነት", "እምነት", "ድሕነት", "ጽዕነት", "ፍጥነት", "ስእነት", "ኢንተርነት", "ኣይነት", "ዕዉነት", "ቅጥነት", "ህድነት"];
+        let is = |s: &str| ROOT_N.contains(&s);
+        if !is(&stem) && !["ብ", "ን", "ናይ", "ካብ", "ከም", "ዘይ", "ስለ"].iter().any(|p| stem.strip_prefix(p).is_some_and(is)) {
+            m.push(end - 2);
+        }
+    }
+    // and with a possessive ending (ሓላፍነቱ)
+    if let Some(i) = (3..n.saturating_sub(1)).rev().find(|&i| l[i] == 'ነ' && bare(i - 1)) {
+        let tail: String = l[i + 1..].iter().collect();
+        if ["ቱ", "ታ", "ቶም", "ተን", "ተይ", "ትና", "ትካ", "ትኩም", "ቱን", "ታን", "ቶምን", "ትናን"].contains(&tail.as_str()) && !(i == 2 && bare(1) && bare(0)) && !text.contains("ይነ") {
+            m.push(i);
+        }
+    }
+    if end >= 4 && l[end - 1] == 'ቲ' && l[end - 2] == 'ው' && vowel_of(l[end - 3]) == "a" {
+        m.push(end - 1);
+    }
+    // adjectives, also behind ብ (ብቐሊሉ easily) and ን
+    for o in 0..=usize::from(n > 3 && matches!(l[0], 'ብ' | 'ን')) {
+        let w = &l[o..];
+        let k = w.len();
+        if k < 3 || !first_order(w[0]) || matches!(w[1] as u32 & !7, 0x1200 | 0x1210 | 0x12A0 | 0x12D0) {
+            continue;
+        }
+        let listed = || {
+            let r: String = w[..3].iter().map(|&c| plain(c)).collect();
+            adjectives().any(|a| a == r)
+        };
+        let (v1, v2) = (vowel_of(w[1]), vowel_of(w[2]));
+        let word: String = w.iter().collect();
+        let tail: String = w[3..].iter().collect();
+        let long = match (v1, v2, tail.as_str()) {
+            ("i", "", "") => !NOT_ADJECTIVES.contains(&word.as_str()),
+            ("i", "", "ን") => listed(),
+            ("i", "u" | "a" | "o", "" | "ን" | "ት" | "ም") => o == 1 && listed(),
+            ("a", "", "" | "ን") | ("a" | "ɐ", "", "ቲ" | "ቲን") => listed(),
+            _ => false,
+        };
+        if long {
+            m.push(o + 1);
+        }
+    }
+    // HornMorpho only: begin
+    hm_regular(l, &mut m);
+    // HornMorpho only: end
+    // object endings
+    if n >= 3 {
+        let (a, b, c) = (l[n - 3], l[n - 2], l[n - 1]);
+        let heavy = match c {
+            'ኒ' => matches!(b, 'ካ' | 'ኪ' | 'ኻ' | 'ኺ') || b == 'ት' && first_order(a) && n >= 4 || vowel_of(b) == "u" && matches!(vowel_of(a), "i") || vowel_of(b) == "u" && a == 'ይ' || first_order(b) && (l[0] != 'መ' || text == "መስለኒ"),
+            'ዎ' | 'ዋ' => vowel_of(b) == "u" && (vowel_of(a) == "i" || a == 'ይ'),
+            'ዮ' | 'ያ' => matches!(b, 'ካ' | 'ኪ' | 'ኻ' | 'ኺ') && n >= 4 && bare(n - 3),
+            _ => false,
+        };
+        if heavy {
+            m.push(n - 1);
+        }
+    }
+    m
+}
+
+/// The long letter of a grammatical word or an everyday noun. The copula (እዩ ʔɨjːu), he, she, they (ንሱ nɨsːu), all (ኩሎም kulːom) and the nouns below, bare or after a proclitic.
+fn closed_class(l: &[char]) -> Option<usize> {
+    const WORDS: &[(&str, usize)] = &[
+        ("እዩ", 1), ("እያ", 1), ("እዮም", 1), ("እየን", 1), ("እየ", 1),
+        ("ንሱ", 1), ("ንሳ", 1), ("ንሶም", 1), ("ንሰን", 1),
+        ("ኩሉ", 1), ("ኩላ", 1), ("ኩሎም", 1), ("ኩለን", 1), ("ኩሉም", 1), ("ኩልና", 1), ("ኩሉኹም", 1), ("ኣዶ", 1),
+        ("ሕዚ", 1), ("ሓቂ", 1), ("ደቂ", 1), ("ወዲ", 1), ("ዓዲ", 1), ("ልቢ", 1), ("ሕጊ", 1),
+        ("ሕጋዊ", 1), ("ክሲ", 1), ("ደገ", 1), ("መገዲ", 2), ("ጉዳይ", 1), ("ክልል", 1), ("ውሱን", 1), ("ውድድር", 2), ("ፍልልይ", 2), ("ምልክት", 2), ("ምልክታት", 2),
+    ];
+    // you and they, polite and plural, as the table of the pronouns: nǝssǝxa, nǝssatom
+    if matches!(l, ['ን', 'ስ', 'ኻ' | 'ኺ'] | ['ን', 'ስ', 'ኹ', 'ም'] | ['ን', 'ስ', 'ኽ', 'ን'] | ['ን', 'ስ', 'ኻ', 'ት', 'ኩ' | 'ክ', 'ም' | 'ን'] | ['ን', 'ሳ', 'ቶ', 'ም'] | ['ን', 'ሳ', 'ተ', 'ን']) {
+        return Some(1);
+    }
+    static ALL: std::sync::OnceLock<Vec<(&str, usize)>> = std::sync::OnceLock::new();
+    let words = ALL.get_or_init(|| {
+        let mut words = WORDS.to_vec();
+        // HornMorpho only: begin
+        words.extend(HM_WORDS);
+        // HornMorpho only: end
+        words
+    });
+    let is = |w: &str, l: &[char]| w.chars().eq(l.iter().copied());
+    // all is also written with ኵ, and ኹ ዅ behind a vowel
+    let all = |l: &[char], x: &[char]| l.iter().enumerate().map(|(i, &c)| if i == 0 && x.contains(&c) { 'ኩ' } else { c }).collect::<Vec<char>>();
+    let find = |l: Vec<char>| words.iter().find(|(w, _)| is(w, &l)).map(|&(_, at)| at);
+    let bare = find(all(l, &['ኵ', 'ዅ']));
+    let after = || (l.len() > 2).then(|| find(all(&l[1..], &['ኵ', 'ዅ', 'ኹ']))).flatten().map(|at| at + 1);
+    // ከልቢ is the dog, not ከ + ልቢ
+    if is("ከልቢ", l) {
+        return None;
+    }
+    bare.or_else(|| PROCLITICS.iter().any(|p| l.first() == Some(&p.0)).then(after).flatten())
+}
+
 /// The long consonants of a verb form ([`crate::eth_verbs`]); a guttural and a labialized letter are never long.
 fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -145,7 +434,17 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     if let Some(at) = long {
         return (0..letters.len()).map(|i| i == at).collect();
     }
-    let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_default();
+    if let Some(at) = have(letters) {
+        return (0..letters.len()).map(|i| at.contains(&i)).collect();
+    }
+    if let Some(at) = closed_class(letters).or_else(|| noun(letters)) {
+        return (0..letters.len()).map(|i| i == at).collect();
+    }
+    let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_else(|| vec![false; letters.len()]);
+    for i in regular(letters) {
+        // ኸ and ቐ write a fricative
+        m[i] = !matches!(letters[i] as u32 & !7, 0x12B8 | 0x1250 | 0x12C0 | 0x1258);
+    }
     for (x, s) in m.iter_mut().zip(seg) {
         *x &= !s.1 && !matches!(s.0, "h" | "ħ" | "ʔ" | "ʕ");
     }
@@ -157,7 +456,13 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
 
 /// Context-free phonemes of one word: its fidel letters as one run (anything else in the token is skipped).
 pub fn word(lw: &str) -> String {
-    let letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
+    let mut letters: Vec<char> = lw.chars().filter(|&c| fidel(c).is_some()).collect();
+    // Ethiopian spelling of ኣብ in, ኣሎ there is, ኣለዎ he has
+    if let ['አ', b, rest @ ..] = &letters[..] {
+        if *b == 'ብ' && matches!(rest, [] | ['ዚ' | 'ቲ' | 'ታ' | 'ኡ' | 'ኣ'] | ['ቶ', 'ም'] | ['ዚ', 'ኣ']) || matches!(b, 'ሎ' | 'ለ' | 'ላ') && have_at(&[&['ኣ'], &letters[1..]].concat(), 0).is_some() {
+            letters[0] = 'ኣ';
+        }
+    }
     let seg: Vec<(&str, bool, &str)> = letters.iter().filter_map(|&c| fidel(c)).collect();
     let n = seg.len();
     let bare = |i: usize| seg[i].2.is_empty();
@@ -205,6 +510,12 @@ pub fn word(lw: &str) -> String {
                 // a long consonant has a vowel on both sides: ይፈልጥ jɨfɐlːɨtʼ, ምውሳኽ mɨwɨsːax
                 || g(i)
                 || g(i + 1)
+                // for, by + infinitive: ንምርዳእ nɨmɨrdaʔ, as ምርዳእ
+                || (i == 1 && matches!(letters[0], 'ን' | 'ብ') && letters[1] == 'ም' && bare(2) && i + 3 < n && !bare(3))
+                // a nasal closes the syllable before a stop: ጥቅምቲ tʼɨkʼɨmti, ምዝንጋዕ mɨzɨnɡaʕ
+                || (i + 2 < n && bare(i + 1) && !bare(i + 2) && matches!(seg[i + 1].0, "n" | "m") && sonority(c) == 1 && (sonority(seg[i + 2].0) == 1 && seg[i + 2].0 != "ʔ" || seg[i + 2].0 == "j"))
+                // two of the same: ምትእስሳር mɨtːɨʔɨssar
+                || (i + 2 < n && bare(i + 1) && !bare(i + 2) && seg[i + 1].0 == seg[i + 2].0 && !g(i + 2))
                 || (seg[i + 1].0 == "ɲ" && !seg[i + 1].1 && !seg[i + 1].2.is_empty())
                 || (seg[i + 1].0 == "x" && !seg[i + 1].1)
                 // a velar fricative (spirantised k) does not close a syllable before a bare guttural that opens one:
@@ -410,4 +721,33 @@ pub fn symbol(c: char) -> Option<&'static str> {
 /// Sentence pass: Amharic's (a mark never stands alone).
 pub fn join(outs: &mut Vec<Out>) {
     am::join(outs);
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn long_consonants_of_grammatical_words() {
+        for (w, p) in [("ኣለዎ", "ʔalːɐwːo"), ("ኣሎኒ", "ʔalːonːi"), ("የብሉን", "jɐbɨlːun"), ("ዘሎ", "zɐlːo"), ("የለን", "jɐlːɐn"), ("እዩ", "ʔɨjːu"), ("ንሱ", "nɨsːu"), ("ኩሎም", "kulːom"), ("ምልክት", "mɨlɨkːɨt"), ("እቲ", "ʔɨti"), ("ከልቢ", "kɐlbi"), ("ሰላም", "sɐlam")] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
+    }
+
+    // HornMorpho only: begin
+    #[test]
+    fn long_consonants_from_hornmorpho() {
+        for (w, p) in [("ዝርርብ", "zɨrɨrːɨb"), ("ምትሕግጋዝ", "mɨtːɨħɨɡɡaz"), ("ደቁ", "dɐkʼːu"), ("ዓድና", "ʕadːɨna"), ("እናበለ", "ʔɨnːabɐlɐ"), ("ሕዳር", "ħɨdːar")] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
+    }
+    // HornMorpho only: end
+
+    #[test]
+    fn long_consonants_of_nouns_and_endings() {
+        for (w, p) in [
+            ("ሓርነት", "ħarɨnːɐt"), ("ዓይነት", "ʕajnɐt"), ("ሓደገኛ", "ħadɐɡɐɲːa"), ("ገዛውቲ", "ɡɐzawɨtːi"), ("ጸሊም", "sʼɐlːim"), ("ጸላም", "sʼɐlːam"), ("ጸለምቲ", "sʼɐlːɐmti"), ("ሰላም", "sɐlam"),
+            ("ምፍላጥ", "mɨflatʼ"), ("ንምፍላጥ", "nɨmɨflatʼ"), ("ልቦም", "lɨbːom"), ("በለትኒ", "bɐlɐtɨnːi"), ("ነይሩኒ", "nɐjrunːi"), ("ይሰቲ", "jɨsɐtːi"), ("ይመውት", "jɨmɐwːɨt"), ("ውሱን", "wɨsːun"), ("ክፉት", "kɨfut"),
+        ] {
+            assert_eq!(super::word(w), p, "{w}");
+        }
+    }
 }

@@ -67,3 +67,15 @@ pasaulinis karas". The definite form after a ruler's name follows that of the wa
 ## 2026-12-25: frequent words that were read wrong
 
 - Stress of frequent words that the model misses (`šiandien`, `galiu`, `panašiai`; list in `src/lt.rs`). `JAV` is read by letter.
+
+## 2027-01-01: words, short forms and loans
+
+- *i* of international words with j after it, *ie-* with j, *š* before *s*, stress of comparatives.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (12,180; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 92.8% | 98.3% |
+| now | 93.4% | 98.5% |

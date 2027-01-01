@@ -131,6 +131,36 @@ def unsandhi(c, p):
     return p
 
 
+# where the table has another reading than the dictionary of the Ministry of Education of Taiwan
+TAIWAN_HAND = {"差点": ("cha4", "dian3"), "逮捕": ("dai4", "bu3"), "家伙": ("jia1", "huo3"), "柬埔寨": ("jian3", "pu3", "zhai4"), "数不胜数": ("shu3", "bu4", "sheng1", "shu3"),
+    # the reading of Taiwan where packs/zh-words.tsv has the mainland one (checked against the dictionary of the Ministry)
+    "光栅": ("guang1", "zha4"), "巷道": ("xiang4", "dao4"), "当月": ("dang1", "yue4"), "扎营": ("zha2", "ying2"), "抹布": ("mo3", "bu4"), "湮灭": ("yin1", "mie4"), "藤蔓": ("teng2", "man4"), "衣甲": ("yi1", "jia3"), "说客": ("shui4", "ke4"), "零散": ("ling2", "san4"), "亟须": ("ji2", "xu1"), "衣草": ("yi1", "cao3"), "粘合": ("zhan1", "he2"), "粘合力": ("zhan1", "he2", "li4")}
+
+
+# entries of the character table that go: words with these characters have the mainland reading in the table too (参与 yu4, 强劲, 挨打, 什么, 谢谢).
+# The many full tones of Taiwan for a light syllable stay (妈妈 ma1, 名字 zi4, 姑娘 niang2, 木头 tou2)
+TAIWAN_DROP = [("与", "yu4"), ("劲", "jing4"), ("挨", "ai2"), ("甚", "shen2"), ("什", "shen2"), ("谢", "xie5")]
+
+
+def taiwan_words(MB, reading, tw, keep):
+    """Words that the character table of Taiwan gets wrong. McBopomofo lists all readings of a word in the order of the alphabet: the one the
+    table gives, or else the mainland one, is taken when it is among them (教授 jiao4 shou4 beside jiao1 shou4, 种子 zhong3 zi5 beside zi3)."""
+    toneless = lambda r: [x[:-1] for x in r]
+    for w, rs in sorted({**{w: [r] for w, r in TAIWAN_HAND.items()}, **MB}.items()):
+        if w not in reading or len(rs[0]) != len(w) or "r5" in reading[w]:
+            continue
+        rs = [tuple(unsandhi(c, p) if c in "一不" else p for c, p in zip(w, r)) for r in rs if len(r) == len(w)]
+        main = tuple(reading[w])
+        table = tuple(tw.get(x, x[1]) for x in zip(w, main))
+        r = rs[0] if w in keep else table if table in rs else main if main in rs else rs[0]
+        # an ending without tone that the table has with one only (桌子)
+        r = TAIWAN_HAND.get(w, r)
+        if w not in keep and w not in TAIWAN_HAND and "不" not in w and r != table and [x[:-1] for x in r] == toneless(table) and all(x == y or y[-1] == "5" for x, y in zip(r, table)):
+            continue
+        if r != table and (w in keep or w in TAIWAN_HAND or toneless(r) == toneless(main)):
+            yield w, r
+
+
 class Seg:
     def __init__(self, freq):
         self.f, self.lt = freq, math.log(sum(freq.values()))
@@ -404,6 +434,8 @@ def main():
             if c in default:
                 k = round((lt - math.log(max(freq.get(c, 1), 1))) * 10)
                 o.write(f"{c}\t{k}" + (f"\t{single[c]}" if c in single else "") + "\n")
+        counted = {c for c in set(single) | {w for w in freq if len(w) == 1 and freq[w] > 1} if c in default}
+        poly = {}
         o.write("[poly]\n")
         for c in sorted(cchar):
             t = sum(cchar[c].values())
@@ -413,6 +445,7 @@ def main():
                     rs.append(r)
             if len(rs) > 1:
                 o.write(f"{c}\t{' '.join(rs)}\n")
+                poly[c] = rs[0]
         o.write("[trad]\n")
         for a in sorted(set(t2s) | set(t2s.values())):
             s = t2s.get(a, a)
@@ -460,17 +493,24 @@ def main():
         # rare or bookish readings that the table lists first (怎 ze3, 么 mo5)
         for k in [("怎", "zen3"), ("么", "me5"), ("午", "wu5"), ("亲", "qing4"), ("杳", "yao3")]:
             tw.pop(k, None)
+        for x in TAIWAN_DROP:
+            tw.pop(x, None)
         # a word whose sounds and not only tones differ counts only from this list: the table also puts rare readings first (大家 da4 gu1, 五行 wu3 hang2)
-        keep = set("说服 说服力 露出 崭露头角 初露头角 削弱 削减 削发 削平 削价 削足适履 混淆 混淆视听 混淆不清 混淆是非 脉冲 诊脉 来龙去脉 阿弥陀佛 喀麦隆 喀布尔 新喀里多尼亚 巴尔喀什 馄饨 天秤座 干隆 干坤 扭转干坤 里长 车长 大都 塞北 塞纳河 苜蓿 玳瑁 咖哩".split())
+        keep = set("说服 说服力 露出 崭露头角 初露头角 削弱 削减 削发 削平 削价 削足适履 混淆 混淆视听 混淆不清 混淆是非 脉冲 诊脉 来龙去脉 阿弥陀佛 喀麦隆 喀布尔 新喀里多尼亚 巴尔喀什 馄饨 天秤座 干隆 干坤 扭转干坤 里长 车长 大都 塞北 塞纳河 苜蓿 玳瑁 咖哩 法国 法国人 法语 法文 播放 播出 头发 一会 尽快 载入 品行 德行 吐血 一匹 马匹 高丽 讽刺 嘲讽 讥讽 值得 使得 舍得".split())
         toneless = lambda r: [x[:-1] for x in r]
         o.write("[tw]\n")
         for (c, a), b in sorted(tw.items()):
             o.write(f"{c}\t{a} {b}\n")
         n_tw = 0
-        for w, rs in sorted(MB.items()):
-            if w in vocab and len(rs[0]) == len(w) and rs[0] != tuple(tw.get(x, x[1]) for x in zip(w, vocab[w][1])) and "r5" not in vocab[w][1] and (w in keep or toneless(rs[0]) == toneless(vocab[w][1])):
-                n_tw += 1
-                o.write(f"{w}\t{' '.join(rs[0])}\n")
+        # The readings that are compared with McBopomofo: the word's own; without one, the first of `[poly]` for each character. A word
+        # with a character that has one reading only (no line in `[poly]`, a count in `[single]`) is left to the table of characters.
+        def compared(w):
+            _, r, _, d = vocab[w]
+            return r if r != d else tuple(poly.get(c) or ("?" if c in counted else x) for c, x in zip(w, d))
+
+        for w, r in taiwan_words(MB, {w: compared(w) for w in vocab}, tw, keep):
+            n_tw += 1
+            o.write(f"{w}\t{' '.join(r)}\n")
     print(len(tw), "characters and", n_tw, "words read differently in Taiwan", file=sys.stderr)
     print(len(default), "characters,", len(vocab), "words,", n_read, "with a reading,", os.path.getsize(out), "bytes", file=sys.stderr)
 

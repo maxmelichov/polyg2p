@@ -1,5 +1,11 @@
 # Dutch (`nl`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of verbs in -eren (`data/nl_eren.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 Rules-only engine (`src/nl.rs`), espeak-ng `nl` notation. Gold: WikiPron `nld_latn_broad.tsv`
 (58 539 entries, 45 826 single-word headwords). Both outputs are collapsed with
 `tools/collapse_nl.py` (ɦ/h, ʏ/ɵ, ɛi̯/ɛɪ, œy̯/œy, ɑu̯/ʌʊ, ɪː/eː, ɔː/oː before r, ts/s in -tie,
@@ -152,3 +158,23 @@ The word list has no stress marks. Stress was compared with the marked words of 
   `overtuigen`), written by hand while reading the words where polyg2p and espeak-ng differ; a compound uses it for its parts (`familieleden`). Words with both readings keep the noun (`onderzoek` ˈɔndərzuk, `onderzoeken` ɔndərzˈukən).
 - *terug-* is tərˈɵx- (`terugkomen`); it was tˈeːrɵx-. *beter, bezig, bevend, gevend* are no *be-* and *ge-* words. *-ciële* has `ʃ` (`financiële`). Endings `-ect -uct -ict -cratie -iëren -biel -fiel -tiel`.
 - 1.7% of the words of running text changed.
+
+## 2027-01-01: words, short forms and loans
+
+- Main stress and hidden vowels of 27,000 words from the word list of the Instituut voor de Nederlandse Taal (CC BY; ipa-dict states no version).
+- Inflected forms and the plural in *-s* keep the reading of their word; verbs in *-eren*; voiceless b d g z at compound seams.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+- 17 words rest on Wiktionary alone (block in the source).
+
+WikiPron, development words (36,654; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 89.5% | 98.5% |
+| now | 90.3% | 98.7% |
+
+## The INT list against Wiktionary (2027-01-01)
+
+`nl-int.lex` keeps the vowels of the rules where the development words of WikiPron back them against the list: a full *e* in learned *re- pre- cre-* (*redactie*, *relevant*), *-erieur*, *atletiek*,
+ɛ in *persoon* and *arrest*, a schwa in *ome* and *rape*, ɑ in *planbureau*. *œy* and *ʌʊ* of the list were written with other signs than those of the rules (*tuinbouw*, *zuidwaarts*); *compromissen* has ɪ.
+*afdruk* and *afdoen* have v, *aardolie* and *aardappel* d. Against the last release 284 of the 23,839 most frequent words that are not test words are better and 12 worse; the INT backs the 12.

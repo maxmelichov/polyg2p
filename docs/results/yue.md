@@ -50,3 +50,12 @@ A bare number of 7 to 11 digits is a cardinal unless a word for a telephone stan
 ## 2026-12-25: frequent words
 
 - 重 and 近 after an adverb of degree are cung5 and kan5 (好重, 好近); 啱 is ngaam1.
+
+## 2026-12-31
+
+會唔會 is wui5 m4 wui5, 咁樣 gam2 joeng2, 左邊 右邊 have bin1, 會見到 wui5; 下 after a verb is haa5 (睇下), 話 after 咩 at the end of a question waa2; ten words by hand, each backed by rime-cantonese, ToJyutping or the development labels. Chosen on the development parts,
+which rise to 90.4% (yue-g2p-benchmark), 92.7% (CantoMap) and 96.5% (HKCanCor, in-sample). The tests were not scored again.
+
+## 2027-01-01: words, short forms and loans
+
+- *里* in names and as "mile" is lei5, "inside" leoi5 (2027-01-01).

@@ -913,6 +913,35 @@ fn prices(text: &str) -> Option<String> {
     })
 }
 
+/// Short forms that messages write in small letters (сша, мвд): the capitals are read by the names of the letters. Not the ones that are also
+/// a word, a name or a unit (гру is read as a word, мг, ск, вс).
+const SMALL: &str = "сша рф ссср рсфср усср бсср мвд фсб нквд кгб сбу цру фбр мчс тв мтс дтп ввс пво вмф снг днр лнр кнр кндр фрг гдр ввп ндс ндфл нло рпц ржд мгу спбгу цска \
+кпсс лгбт днк рнк экг мрт ээг гибдд смс пдд мкс жкх мфц вто мвф нхл кхл рпл нба тнт нтв рбк тц врп цб фнс фссп рфс рпг";
+
+/// The text with those in capitals.
+pub fn small_capitals(text: &str) -> Option<String> {
+    let known = |w: &str| w.len() <= 10 && SMALL.split_whitespace().any(|x| x == w);
+    let mut out = String::new();
+    let mut found = false;
+    let mut word = String::new();
+    for c in text.chars().chain(['\n']) {
+        if c.is_alphanumeric() {
+            word.push(c);
+            continue;
+        }
+        if known(&word) {
+            found = true;
+            out.push_str(&word.to_uppercase());
+        } else {
+            out.push_str(&word);
+        }
+        word.clear();
+        out.push(c);
+    }
+    out.pop();
+    found.then_some(out)
+}
+
 #[cfg(test)]
 mod tests {
     #[test]

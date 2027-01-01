@@ -45,3 +45,25 @@ fn notation() {
     assert_eq!(g.phonemize("廣東話。", Lang::Yue), "kʷɔːŋ˧˥tʊŋ˥waː˧˥.");
     assert_eq!(g.phonemize("唔識", Lang::Yue).replace(' ', ""), "m̩˨˩sɪk˥");
 }
+
+/// 會 "can", 下 "a little" after a verb (not after a noun), 話 at the end of a question, 咁樣, 左邊.
+#[test]
+fn function_words() {
+    let g = engine();
+    let y = g.cantonese_status().unwrap();
+    for (t, want) in [
+        ("會唔會嚟", "wui5 m4 wui5 lai4"),
+        ("會見到", "wui5 gin3 dou2"),
+        ("我睇下", "ngo5 tai2 haa5"),
+        ("樓下", "lau4 haa6"),
+        ("天下", "tin1 haa6"),
+        ("佢叫咩話？", "keoi5 giu3 me1 waa2"),
+        ("佢話好", "keoi5 waa6 hou2"),
+        ("咁樣", "gam2 joeng2"),
+        ("左邊", "zo2 bin1"),
+        ("嘩", "waa3"),
+    ] {
+        let p: Vec<String> = y.jyutping(t, false).split(' ').filter(|w| w.ends_with(|c: char| c.is_ascii_digit())).map(str::to_string).collect();
+        assert_eq!(p.join(" "), want, "{t}");
+    }
+}

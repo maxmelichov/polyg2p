@@ -5,7 +5,7 @@ Three roles per evaluation file: **train**, **dev** (look as often as needed), *
 * `tests/locked/MANIFEST.tsv` lists every `tests/*.tsv` with its sha256 and role. Append-only: an edited file gets a new row, never a changed one.
 * `tests/locked/LOOKS.tsv` gets one row per scoring of a `test` file. A second score turns the file into dev and a new test is cut. A file is known by its sha256 (a word list by the sha256 of its words), not by its path; paths are written relative to the folder that holds the gold folder. `tools/eval_rules.py --split test` refuses words that have a row.
 * `cargo test --test locked_manifest` fails on an edited locked file, an unlisted `tests/*.tsv`, a manifest line changed since `origin/main`, or a `test` file with two looks. Paths that start with `/` are external sets, hashed when present.
-* Rules, list entries, thresholds and per-word switches are chosen on dev only. A test failure is never copied into a table or a training seed.
+* Rules, list entries, thresholds and per-word switches are chosen on dev only. A test failure is never copied into a table or a training seed. The exceptions are the words in `SEEN` (`tools/test_words.py`), explained below; locked scores leave them out.
 * Agreement with another G2P is reported as "agreement with <name>", not as accuracy.
 * An erroneous manifest row is never edited or deleted (the append-only check would fail). Append a corrected row; the check treats a row whose path column is a path and whose hash column is 64 hex digits (swapped columns) as void. Done once: the two Slovenian stress rows of 9964467.
 * A pin for a removed rule is retired, not deleted: its file stays (hash unchanged) and gets a new manifest row whose note says RETIRED. Done for `tests/en_read_cases.tsv` when the English keyword rules were removed.
@@ -14,3 +14,34 @@ Three roles per evaluation file: **train**, **dev** (look as often as needed), *
   printed before they were split, test words among them (NorthEuraLex vep sma smj smn; Johansson et al. ay cbi guc one pbb qui sux zun; IE-CoR bho cu mag
   pal peo sog txb xcl xto; the first rows of tok). No rule was made from them. The Papiamento list was seen whole and has no held-out part.
 * `tools/compare_espeak.py` and `eval_rules.py --blind` read development words only.
+
+## Tables that had seen test words (found 2027-01-01)
+
+The test words of a WikiPron list are those with sha256(word) % 5 = 0. Some tables of counts were built from whole lists, before that rule or without it:
+
+* `data/it_open.tsv`, `it_suffix.tsv`, `pt_open.tsv`, `uk_suffix.tsv`, `uk_stem.tsv` (in the package since 2026-10-23), `ca_open.tsv`, `nl_eren.tsv` (since 2026-10-28):
+  counted again on 2027-01-01, first without the test words. That made the program worse for its users: test words are a fifth of the vocabulary, and their readings went
+  wrong (Ukrainian *розвиток*, Italian *cadavere*), which no comparison that leaves test words out can show.
+* So two sets exist. **What ships** (`data/`) is counted from all words. **What is scored** is built by `tools/held_out_build.py` with tables that never saw a test word
+  (`tools/count_tables.py --held-out`). `tools/eval_rules.py --split test` refuses the shipped program for it, pt, pt-pt, ca, nl, uk; `tools/eval_acc.py` says that its number is not held
+  out. The counting tools read the gold of test words and print none of it. No setting of theirs is chosen by test words.
+  On held-out words the stress of Ukrainian falls from 88% to 70%, the open and closed vowels of the other languages by about a point: that part of the old figures was the leak.
+* Four test words are listed by hand all the same, because polyg2p says them itself or a test had pinned them: Portuguese *doze* and *exceto*, Catalan *agost*, Italian *decima*.
+  Locked scores of these languages leave them out (`left_out` in `tools/test_words.py`).
+* A comparison that leaves the test words out cannot show that one of them got worse. On 2027-01-01 the changed words were therefore also read by their frequency in
+  sentences of Tatoeba, by what polyg2p says and not by the word lists. Portuguese *melhor* and *desde*, Catalan *tothom* and Russian *лени* had got worse. They were
+  looked up in Wiktionary (лени is the plain case form of лень) and are right again; locked scores leave them out. Polish *zignorować* is left out too: its reading was seen.
+* 11 frequent Ukrainian words (`SEEN` in `tools/test_words.py`): on 2027-01-01 their stress was looked up in an online dictionary and listed by hand. The rows were removed again the
+  same day, because that dictionary gives no licence for its material; the program reads these words as version 0.3.0 did, some of them wrong. But their stress has been
+  seen, so locked scores still leave them out. Italian *proroga* was looked up in the Italian Wiktionary, is listed by hand and is left out too.
+* Italian *collega*: its two WikiPron readings were printed by mistake on 2027-01-01 beside those of *collego*. Nothing was made from them; locked scores leave the word out.
+* `data/uk_hrinchenko.tsv`: 1,327 of its 6,387 rows are test words, and so are 133,965 of the 671,080 forms of `data/uk_hrinchenko_forms.tsv`, which holds the whole dictionary. The stress
+  is Hrinchenko's and not that of the word lists, but which rows the first file has depends on counts over Wiktionary. The held-out build leaves the test words out of both files, and out
+  of `data/it_petrocchi.tsv`.
+* `data/en_gb_lex.tsv` (British English): every form comes from Britfone, but the UK list of WikiPron, test words included, confirmed or rejected entries. A score on
+  that list is therefore not independent.
+* Japanese readings of 2026-12-31 (`data/ja_readings.tsv`): the script that searched Tatoeba, ROHAN and Common Voice sentences for wrong readings opened the locked odd-numbered
+  JSUT sentences (`jsut.test.tsv`, a local file) once, to leave their texts out of the search. It read the text column only; nothing was printed or scored. The plain
+  Tatoeba and Common Voice sentences of that search may include texts of `ja_cv_test`; no label of it was opened.
+
+Scores published earlier with those tables are too high.

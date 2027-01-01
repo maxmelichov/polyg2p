@@ -23,6 +23,9 @@ env: G2P_CLI (binary), POLYG2P_SRC (gold folder), POLYG2P_RULES (rule folder, de
 import argparse, collections, datetime, hashlib, importlib, os, re, subprocess, sys, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import left_out, need_held_out
+
 ROOT = os.path.dirname(HERE)
 SRC = os.environ.get("POLYG2P_SRC", os.path.join(ROOT, "sources"))
 CLI = os.environ.get("G2P_CLI", os.path.join(ROOT, "target", "release", "g2p"))
@@ -123,6 +126,8 @@ def main():
     ap.add_argument("--blind", metavar="RE", help="one more row in which what matches RE counts on neither side, e.g. ː for a spelling without vowel length")
     ap.add_argument("--again", action="store_true", help="score test words that already have a row in tests/locked/LOOKS.tsv")
     a = ap.parse_args()
+    if a.split == "test":
+        need_held_out(CLI, a.code)
     rf = os.path.join(RULES, a.code + ".rules")
     head = open(rf, encoding="utf8").read() if os.path.exists(rf) else ""
     global TONE_LETTERS
@@ -147,6 +152,7 @@ def main():
         sys.exit("no gold words")
     # a look is counted by the words, not by how the path of the list was typed
     looks, sha = os.path.join(ROOT, "tests", "locked", "LOOKS.tsv"), hashlib.sha256("\n".join(words).encode()).hexdigest()
+    words = [w for w in words if not left_out(a.code, w)]
     if a.split == "test" and not a.again:
         seen = [r[:2] for r in (l.split("\t") for l in open(looks, encoding="utf8")) if len(r) > 2 and r[2] == sha]
         if seen:

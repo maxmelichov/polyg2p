@@ -204,3 +204,16 @@ Left: vowel length in names and loans, wrong about equally often in both directi
 ## 2026-12-25: frequent words
 
 - The sj sound before a vowel is `sx`, as in the other words (`chef`, `station`, `energi`). `general`, `generation`, `naturligtvis`.
+
+## 2027-01-01: words, short forms and loans
+
+- *-era* verbs keep their stress; endings make no false compounds; frequent words checked against the NST lexicon (CC0).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+- Six words rest on Wiktionary alone.
+
+WikiPron, development words (4,043; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 87.2% | 98.6% |
+| now | 87.8% | 98.8% |

@@ -231,8 +231,7 @@ const FINAL_L_LOANS: &[&str] = &[
     "hostel", "kartel", "pastel", "tunel", "panel", "karamel", "pavel", "karel", "festival", "rival", "kanal", "signal", "kristal",
     "žal", "val", "šal", "spol", "metal", "portal", "skandal", "admiral", "interval", "karneval", "angel",
     "kabel", "bokal", "šakal", "vokal", "lokal", "pedal", "gol", "klorofil", "emil", "ciril", "nil", "ahil", "nepal",
-    "senegal", "aristotel",
-];
+    "senegal", "aristotel", "predal", "triangel", "skalpel", "arhangel", ];
 
 /// Word-final `l` after a vowel (or a syllabic `r`) is the glide `u̯` in the l-participle (bil, rekel, delal, umrl),
 /// in adjectives (cel, vesel) and in most native nouns (misel, žival, pol); loans keep `l` (hotel and moral are left to
@@ -246,13 +245,41 @@ const OL_ROOTS: &[&str] = &[
     "solz", "tolč", "tolk", "tolst", "volč", "volk", "voln", "žolč", "žoln", "žolt",
 ];
 
+/// The l of the nouns in -lec before their endings (igralca, bralci, palca), of -lstvo (prebivalstvo) and of women named after what they do
+/// (igralka, bralka) is u̯: Slovenski pravopis, fran.si, igralec -lca [u̯c], prebivalstvo [u̯s], igralka [u̯k]. Things in -lka keep l (številka, svetilka).
+fn agent_l(c: &[char], i: usize) -> bool {
+    if i < 2 || !matches!(c[i - 1], 'a' | 'e' | 'i' | 'o') || i + 2 >= c.len() {
+        return false;
+    }
+    const WOMEN: &[&str] = &["igral", "gledal", "bral", "prebival", "tkal", "moril"];
+    match c[i + 1] {
+        // the endings of a noun: igralca, igralcev, igralcih, igralčevo has no c; not Malcolm
+        'c' => matches!(c[i + 2..].iter().collect::<String>().as_str(), "a" | "e" | "i" | "u" | "ev" | "em" | "ema" | "ih"),
+        's' => c[i - 1] == 'a' && c[i + 2..].starts_with(&['t', 'v']),
+        'k' if is_v(c[i + 2]) => {
+            let stem: String = c[..=i].iter().collect();
+            WOMEN.iter().any(|w| stem.ends_with(w))
+        }
+        _ => false,
+    }
+}
+
 fn old_syllabic_l(c: &[char], i: usize) -> bool {
+    if agent_l(c, i) {
+        return true;
+    }
     if i < 2 || c[i - 1] != 'o' {
         return false;
     }
     // spol, spolni: another root
     if i > 2 && c[i - 3..i] == ['s', 'p', 'o'] {
         return false;
+    }
+    // pol- half: polfinale [pou̯finale], polkrog; each of these is so in SSKJ or eSSKJ (fran.si)
+    const HALF: &[&str] = &["brat", "sestr", "glas", "final", "krog", "krož", "čas", "mesec", "mer", "mrak", "prevod", "proizvod", "letn", "zavest", "stolet", "drug", "krven", "gol"];
+    let second: String = c[i + 1..].iter().collect();
+    if i == 2 && c[0] == 'p' && HALF.iter().any(|s| second.starts_with(s)) {
+        return true;
     }
     let from: String = c[i - 2..].iter().collect();
     let jabolk: String = c[i.saturating_sub(4)..].iter().collect();
@@ -261,6 +288,9 @@ fn old_syllabic_l(c: &[char], i: usize) -> bool {
 
 /// A reading of the lexicon, which writes the l of dolg, poln, volk as it is spelled, with the glide.
 fn ol_glide(c: &[char], ipa: &str) -> String {
+    if (0..c.len()).any(|i| c[i] == 'l' && agent_l(c, i)) {
+        return ["lts", "lst", "lk"].iter().fold(ipa.to_string(), |s, x| s.replace(x, &format!("u̯{}", &x[1..])));
+    }
     if !(0..c.len()).any(|i| c[i] == 'l' && old_syllabic_l(c, i)) {
         return ipa.to_string();
     }
@@ -404,6 +434,8 @@ fn render(c: &[char], clitic: bool, at: Option<usize>) -> String {
             'š' => ("ʃ", K::Obs, 1),
             't' => ("t", K::Obs, 1),
             // before the ə of a syllabic r it stands before a vowel: vrh ʋˈərx, vrt, čvrst
+            // before j it is not the glide: zdravje, divji, deževje (all 14 such words of the reference)
+            'v' if nx == Some('j') => ("ʋ", K::Son, 1),
             'v' => if nx.is_none() || cons_next && !syllabic_r(c, i + 1) { ("u̯", K::Son, 1) } else { ("ʋ", K::Son, 1) },
             'z' => ("z", K::Obs, 1),
             'ž' => ("ʒ", K::Obs, 1),

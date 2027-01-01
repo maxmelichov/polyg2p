@@ -1,5 +1,11 @@
 # European Portuguese (`pt-pt`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/pt_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 A variant of `pt` (`src/pt_pt.rs`), selected with the code `pt-pt`. It shares with
 Brazil the reading of letters into segments, stress, nasal vowels, `x`, the
 open/closed statistics of stressed e/o, abbreviations, units and dates. Its own:
@@ -58,3 +64,8 @@ was counted on Brazilian transcriptions of words from both parts.
 ## 2026-12-23
 
 * ONG is spelled. Source: Ciberdúvidas, question 25109, after the dictionary of the Academia das Ciências. Brazilian `pt` keeps the word (manual of the Senate: "ongue").
+
+## Open and closed vowels by family (2027-01-01)
+
+Inflected forms keep the vowel their class has: *-eram -esse -ermos* of verbs in *-er* closed, *tivemos, quiser, fizermos* open, *-teve* closed, *-eça* of *-ecer* closed, the third person plural
+with the vowel of the singular (*carregam*), plurals with that of the singular (*medos*), *-osos -osa* open.

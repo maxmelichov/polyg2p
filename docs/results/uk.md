@@ -1,5 +1,11 @@
 # Ukrainian (`uk`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> stress tables (`data/uk_suffix.tsv`, `data/uk_stem.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 Rules-only engine with ending/stem stress statistics compiled in, plus an optional
 CC BY-SA stress lexicon (`uk.lex`). Output follows espeak-ng's `uk` symbol
 conventions; the pronunciations follow standard Ukrainian orthoepy where espeak
@@ -78,7 +84,8 @@ An earlier state of this work used a stress lexicon made from the dictionary of
 dictionary behind it states no licence, so neither is part of the package or of the repository. The test part was scored
 once, with that lexicon: 94.3 % (n = 1,307; 88.6 % before, espeak-ng 59.5 %). **That test number belongs to the withdrawn
 version**; the present one has dev numbers only, and they are slightly flattering, because errors on dev were looked at while the
-hand-written rows were chosen.
+hand-written rows were chosen. `data/uk_hrinchenko.tsv` has test words too (1,438 of 7,398 rows); the build of
+`tools/held_out_build.py` leaves them out (docs/test-hygiene.md).
 
 What stands in its place:
 - `data/uk_hrinchenko.tsv`, 6,387 forms: the accents printed in Borys Hrinchenko's Словарь української мови (Kyiv 1907-1909),
@@ -281,3 +288,46 @@ espeak-ng stresses them.
 ## Voicing between words (2026-12-25)
 
 `з із без через` are voiceless before a voiceless consonant (`з тобою` s t̪obˈoju), as з- inside a word; `від` and `під` keep their д.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of 700 more forms (taken out again, see below).
+
+WikiPron, development words (41,346; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 99.0% | 99.7% |
+| now | 99.0% | 99.7% |
+
+## Where the stress comes from (2027-01-01)
+
+The tables of this language were made again, after a check of their sources.
+
+- **Taken out.** About 1,400 rows of `data/uk_stress_hand.tsv` that had been added since version 0.3.0 and never released. Some had been looked up in an online dictionary that gives
+  no licence for its material, the others followed a list of Wiktionary stresses. The file is the one of version 0.3.0 again.
+- **Counts over Wiktionary** (`data/uk_stem.tsv`, `data/uk_suffix.tsv`) are the files of version 0.3.0, byte for byte. They hold whole words among their keys and are due to be
+  replaced, see [data-files.md](../data-files.md#the-ukrainian-counts-are-older-than-their-limits).
+- **Hrinchenko's dictionary** (1907-1909, public domain) is used whole: 671,080 forms in `data/uk_hrinchenko_forms.tsv`, the printed ones and those inflected from them by
+  `tools/uk_hrinchenko.py`. It is asked after the word starts and before the endings. Where a start is known it would lose (2 frequent development words better, 24 worse),
+  where there is only an ending or nothing it wins (42 and 7).
+- **Rule.** The future in *-тиму, -тимеш* has the stress of the infinitive.
+
+Against version 0.3.0, development words, reference Wiktionary. Words of this set were looked at, so it is no test score:
+
+| | 9,000 most frequent words, better / worse | 30,000 most frequent, better / worse | uses in Tatoeba sentences, better / worse |
+|---|---|---|---|
+| counts of 0.3.0 alone | 0 / 0 | 0 / 0 | 0 / 0 |
+| **with the dictionary and the rule (ships)** | 6 / 1 | 44 / 7 | 87 / 0 |
+| counts with limits, the dictionary first (does not ship) | 101 / 72 | 430 / 514 | 1,434 / 4,338 |
+
+Right stress of the 19,524 most frequent development words that Wiktionary has (words alike \| by frequency):
+
+| | version 0.3.0 | now |
+|---|---|---|
+| the program as it ships | 96.2 \| 98.4 | 96.4 \| 98.5 |
+| tables only, words in the counts | 91.1 \| 84.6 | 94.4 \| 90.5 |
+| tables only, the word and its family not in the counts | 74.9 \| 74.3 | **81.3 \| 82.2** |
+
+The last line is the held-out figure of the way of counting that ships; the dictionary is whole there, as it is another source than the reference. For a word whose family is not in the
+dictionary either, it is the 74.9 %.

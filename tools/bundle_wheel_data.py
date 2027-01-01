@@ -39,6 +39,7 @@ ALLOW = {
     "lb.lex": "Lëtzebuerger Online Dictionnaire (CC0), tools/lb_build_lex.py",
     "af.l2s": "trained on the NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) dictionaries, tools/af_build_lex.py",
     "af.lex": "NCHLT-inlang (CC BY 3.0) and Lwazi (CC BY 2.5 ZA) dictionaries, tools/af_build_lex.py",
+    "nl-int.lex": "main stress and vowels of the Dutch list of the Instituut voor de Nederlandse Taal in ipa-dict (CC BY), tools/nl_build_lex.py",
     "ar-msa.g2p": "own training on CATT labels (Apache-2.0) of UN, CC BY and CC0 text (tools/ar_msa_data.py)",
     "sv-nst.lex": "NST Swedish pronunciation lexicon, Språkbanken (CC0 1.0; tools/sv_nst_lex.py)",
     "zh.lex": "Unihan, jieba, McBopomofo, AISHELL, THCHS-30, OpenCC (Unicode, MIT, Apache-2.0; tools/build_zh.py)",

@@ -9,7 +9,7 @@ exits 2 and Python raises (`G2p::missing_data`).
 
 1. Written text: full-width forms, cardinals (两 / 二), ordinals, years, dates, clock times, phone and identity numbers digit by
    digit (1 as 幺), decimals, percent, fractions, ranges, scores, money, temperatures and units.
-2. Words: unigram Viterbi over 126,713 words with the counts of jieba; a number is one word. Traditional characters are looked
+2. Words: unigram Viterbi over 126,742 words with the counts of jieba; a number is one word. Traditional characters are looked
    up as simplified ones, but a traditional form with fewer readings keeps its own (隻 zhi1, 乾 gan1 / qian2), and in traditional
    text 只 is never 隻.
 3. Readings: the word's reading, else the usual reading of each character. 13 characters that stand alone as words
@@ -80,3 +80,15 @@ the training file; this engine is not. Neither was run here.
 
 - `zh-tw`: a reading of the Taiwan table whose sounds, not only tones, differ from the mainland one counts only from a short list in `tools/build_zh.py`; the table puts rare readings first (大家 was da4 gu1, 怎麼 ze3 mo5).
 - 地 after a doubled word or 然 is the adverb mark (慢慢地); 曾 before a title is the surname Zeng.
+
+## 2026-12-31: words
+
+264 word readings in `packs/zh-words.tsv`: 血 in compounds is xue4 (血管, 缺血), 尽快 jin3, 差劲 cha4, 装载 zai4. Alone, 脏 is zang1, 哄 hong3, 妳 ni3; 觉 after 睡 is jiao4 (睡了个好觉).
+367 readings were proposed from a comparison with pypinyin and each was then checked automatically. A reading stays when at least half of the sources that have the word give it; the sources are
+CC-CEDICT (CC BY-SA) and the dictionary of the Ministry of Education of Taiwan (CC BY-ND, g0v/moedict-data), both used as a check only with nothing copied from them, phrase-pinyin-data (MIT), Unihan and the development labels of
+AISHELL-3, BZNSYP and Tatoeba. 236 are listed as such, 24 contain a listed word that has the syllable in question, and for 4 it is the only reading of the character in Unihan (`kTGHZ2013`). 103 were taken out: 57 in no source, 40 with another
+reading in all of them, 6 outvoted.
+
+`zh-tw`: words whose mainland reading changed keep the reading of Taiwan where the ministry's dictionary has it (`TAIWAN_HAND` in `tools/build_zh.py`: 光栅 zha4, 抹布 mo3, 巷道 xiang4).
+`tools/build_zh.py` now writes the whole of `zh.lex`; the words of `[tw]` came from a separate script before.
+Development scores: AISHELL-3 95.98% to 95.99%, BZNSYP 97.34% to 97.39%, Tatoeba 97.94% to 97.98%, WikiPron 94.9% to 95.0%. The tests were not scored again.

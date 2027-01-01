@@ -317,4 +317,16 @@ A case ending after a currency sign joins the noun: `25 $:lla` 25 dollarilla.
 
 ## 2026-12-25: frequent words
 
-- `gn` is `ŋn` (`signaali`).
+- `gn` is `ŋn` in `signaali`, `magneetti` and their family, `ɡn` elsewhere (`diagnoosi`).
+
+## 2027-01-01: words, short forms and loans
+
+- *sh*, *y* and loans in compounds (15 entries, development words only).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (134,943; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 99.2% | 99.6% |
+| now | 99.3% | 99.6% |

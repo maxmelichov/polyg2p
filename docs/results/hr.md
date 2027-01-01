@@ -93,3 +93,14 @@ Accented forms, WikiPron `hbs_latn_broad` / `hbs_cyrl_broad` and ParlaSpeech are
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Michelle` miʃˈɛl, `Jacksona`; not `time`, `make`. A word that is also a word of the
   language is left out.
+
+## 2027-01-01: words, short forms and loans
+
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (21,175; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 98.7% | 98.7% |
+| now | 98.7% | 98.7% |

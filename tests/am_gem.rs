@@ -5,7 +5,7 @@ use polyg2p::{G2p, Lang, am};
 fn no_table_is_the_plain_reading() {
     let plain = G2p::new(None);
     let empty = G2p::new(None).with_amharic(am::Gem::from_table(None));
-    for s in ["ምሽት አምስት ሀብታምነት።", "ሰላም ነው! እንዴት ነህ?"] {
+    for s in ["ምሽት አምስት ከተማ።", "ሰላም ነው! እንዴት ነህ?"] {
         assert_eq!(plain.phonemize(s, Lang::Am), empty.phonemize(s, Lang::Am));
         assert!(!plain.phonemize(s, Lang::Am).contains('ː'));
     }
@@ -29,8 +29,8 @@ fn table_marks_its_words_only() {
 
 #[test]
 fn guards_override_the_table() {
-    // a mark on a first letter or a final bare letter is dropped
-    let table = "ሰላም\tሰ\u{135F}ላም\u{135F}\n";
+    // a mark on a first letter is dropped; one on a final bare letter stays (WikiPron has bɨrr, -oʧʧ)
+    let table = "ሰላም\tሰ\u{135F}ላም\n";
     let g = G2p::new(None).with_amharic(am::Gem::from_table(Some(table)));
     assert_eq!(g.phonemize("ሰላም", Lang::Am), G2p::new(None).phonemize("ሰላም", Lang::Am));
 }

@@ -43,63 +43,63 @@ NFD. These are the oldest sentences of Tatoeba, short and with few names and num
 |---|---|---|---|---|---|---|---|
 | Esperanto | `eo` | 0.1 | 4.0 | 91.5 | close | i → j, ∅ → s, ∅ → l, ʃ → h, ∅ → o |  |
 | Swahili | `sw` | 0.5 | 32.8 | 87.2 | close | m̩ → m, l → ∅, n̩ → n, u → w, j → i |  |
-| Spanish | `es` | 0.9 | 78.8 | 82.7 | close | m → n, ð → d, r → ɾ, x → ʝ, ɛ → e |  |
-| Spanish (Latin America) | `es-419` | 1.5 | 71.0 | 74.6 | close | j → ∅, j → ʝ, m → n, ð → d, r → ɾ |  |
-| Polish | `pl` | 1.9 | 41.1 | 67.7 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
+| Spanish | `es` | 0.8 | 79.0 | 82.9 | close | m → n, ð → d, r → ɾ, x → ʝ, ɛ → e |  |
+| Spanish (Latin America) | `es-419` | 1.5 | 71.2 | 74.8 | close | j → ∅, j → ʝ, m → n, ð → d, r → ɾ |  |
+| Polish | `pl` | 1.9 | 41.2 | 67.9 | close | ʑ → z, w → v, ɔː → ɔ, d → t, ʑ → ɕ |  |
 | Georgian | `ka` | 1.9 | 68.0 | 69.8 | known differences | v → f, d → tʰ, b → pʰ, n → ŋ, ɡ → kʰ | f ŋ |
-| German | `de` | 2.1 | 39.8 | 58.1 | close | ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː |  |
 | Latin | `la` | 2.1 | 33.0 | 67.2 | close | a → aː, ɔ → oː, ɛ → eː, ɪ → iː, ɾ → r |  |
-| Hungarian | `hu` | 2.1 | 11.1 | 48.0 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
+| Hungarian | `hu` | 2.1 | 11.1 | 48.1 | close | ɡ → k, ɟ → c, ɟ → ɟː, z → s, ɟ → cː |  |
+| German | `de` | 2.2 | 39.2 | 57.3 | close | ɑː → a, ɛ → eː, a → ɑː, r → ɾ, ɑ → ɑː |  |
 | Czech | `cs` | 2.4 | 37.5 | 52.0 | known differences | r̝̊ → r̝̥, k → ɡ, v → f, ʒ → ʃ, s → z | ◌̥ |
-| French | `fr` | 2.5 | 33.7 | 54.6 | close | z → ∅, o → ɔ, t → ∅, ɛ → e, ø → œ |  |
+| French | `fr` | 2.5 | 33.7 | 54.5 | close | z → ∅, o → ɔ, t → ∅, ɛ → e, ø → œ |  |
 | English (US) | `en` | 2.7 | 40.3 | 56.4 | close | ɪ → i, ɔ → ɔː, ɐ → æ, ɾ → t, ᵻ → ɪ |  |
+| Portuguese (Brazil) | `pt` | 2.9 | 5.8 | 43.3 | close | j → y, w → ʊ, ɾ → r, u → ũ, i → y |  |
 | Greek | `el` | 2.9 | 36.8 | 65.2 | known differences | ∅ → n, k → c, i → ç, s → z, i → j | ɟ |
-| Portuguese (Brazil) | `pt` | 3.0 | 5.8 | 42.6 | close | j → y, w → ʊ, ɾ → r, u → ũ, i → y |  |
-| Indonesian | `id` | 3.2 | 36.4 | 37.5 | known differences | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ | ʔ |
-| Turkish | `tr` | 3.2 | 15.8 | 55.9 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
-| Romanian | `ro` | 3.5 | 9.5 | 37.0 | close | j → i, sʲʲ → sʲ, r → ɾ, w → u, i → j |  |
+| Turkish | `tr` | 3.2 | 15.7 | 55.6 | known differences | ø → ʏ, a → aː, i → ɪ, ɫ → l, ɡ → ɟ | ʏ |
+| Indonesian | `id` | 3.2 | 36.4 | 37.5 | close | ɛ → ə, k → ʔ, ə → ɛ, i → ∅, o → ɔ |  |
+| Romanian | `ro` | 3.5 | 9.6 | 37.0 | close | j → i, sʲʲ → sʲ, r → ɾ, w → u, i → j |  |
 | Armenian | `hy` | 3.5 | 36.6 | 60.4 | close | ∅ → ə, d → tʰ, ə → ∅, d → t, ɹ → r |  |
-| Dutch | `nl` | 3.9 | 17.4 | 42.7 | close | h → ∅, ɪː → eː, ɔː → oː, ∅ → d, d → t |  |
-| Italian | `it` | 4.0 | 20.2 | 36.4 | close | e → ɛ, ʊ → u, o → ɔ, ɛ → e, ɾ → r |  |
-| Catalan | `ca` | 4.8 | 29.9 | 30.1 | close | ə → ∅, j → i, w → u, ɾ → r, s → ∅ |  |
-| Malay | `ms` | 9.7 | 3.5 | 5.1 | known differences | ə → a, o → u, e → i, ɾ → ∅, e → ɛ |  |
+| Italian | `it` | 3.8 | 20.9 | 37.5 | close | e → ɛ, ʊ → u, o → ɔ, ɾ → r, ɛ → e |  |
+| Dutch | `nl` | 3.9 | 16.9 | 42.5 | close | h → ∅, ɪː → eː, ɔː → oː, d → t, ∅ → d |  |
+| Catalan | `ca` | 4.7 | 30.6 | 30.8 | close | ə → ∅, j → i, w → u, ɾ → r, s → ∅ |  |
 | English (UK) | `en-gb` | 6.1 | 17.1 | 23.3 | known differences | a → æ, ɐ → ə, ɒ → ə, i → ɪ, ɪ → i | æ |
-| Hindi | `hi` | 6.4 | 4.1 | 23.5 | known differences | ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k | ɽ |
-| Finnish | `fi` | 6.7 | 33.6 | 39.4 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
+| Hindi | `hi` | 6.4 | 4.1 | 23.4 | known differences | ə → ʌ, ẽː → ẽ, ə → ∅, r → ɽ, kː → k | ɽ |
+| Finnish | `fi` | 6.7 | 33.6 | 39.3 | known differences | l → lː, l → ∅, s → sː, s → ∅, n → nː |  |
 | Western Armenian | `hyw` | 7.7 | 47.8 | 56.5 | known differences | n → ∅, ə → ∅, eː → e, iː → ∅, m → ∅ | ʏ |
-| Bulgarian | `bg` | 7.8 | 5.5 | 12.8 | known differences | iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə | ŋ |
-| Slovak | `sk` | 8.0 | 14.2 | 21.7 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
+| Bulgarian | `bg` | 7.8 | 5.7 | 12.8 | known differences | iː → i, a → ɐ, ɐ → a, l → lʲ, ɐ → ə | ŋ |
+| Slovak | `sk` | 8.0 | 14.2 | 21.8 | known differences | tʲ → c, i → ɪ̯, dʲ → ɟ, l → ʎ, u → u̯ | c ɟ ◌̯ |
 | Azerbaijani | `az` | 8.1 | 4.5 | 24.1 | known differences | r → ɾ, ∅ → a, aː → ɣ, b → p, c → k | ŋ |
 | Ukrainian | `uk` | 8.2 | 3.5 | 21.4 | known differences | s → sʲ, f → β, s → ∅, j → sʲ, d → dʲ |  |
 | Kazakh | `kk` | 8.2 | 4.0 | 30.3 | known differences | ə → ∅, j → i, a → ∅, ∅ → u, ∅ → j | ʲ |
-| Swedish | `sv` | 8.8 | 10.2 | 19.4 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
-| Portuguese (Portugal) | `pt-pt` | 10.1 | 0.9 | 7.0 | known differences | ɹ → ɾ, ə → ∅, e → ɨ, w → ʊ, u → o |  |
+| Swedish | `sv` | 8.7 | 10.2 | 19.6 | known differences | ʉ → ʉː, t → ∅, ɛ → ə, iː → ɪ, ə → ɛ | ɖ ɳ ʈ |
+| Malay | `ms` | 9.7 | 3.5 | 5.0 | known differences | ə → a, o → u, e → i, ɾ → ∅, e → ɛ |  |
+| Portuguese (Portugal) | `pt-pt` | 10.0 | 0.8 | 7.0 | known differences | ɹ → ɾ, ə → ∅, e → ɨ, w → ʊ, u → o |  |
 | Vietnamese | `vi` | 10.5 | 5.3 | 5.3 | known differences | ∅ → 1, ∅ → 7, ∅ → aː, ∅ → i, ə → 1 |  |
-| Afrikaans | `af` | 11.0 | 6.2 | 17.4 | known differences | ɪ → i, ɛ → ə, ʊ → u, ə → œ, ø → œ |  |
+| Afrikaans | `af` | 11.0 | 6.1 | 17.4 | known differences | ɪ → i, ɛ → ə, ʊ → u, ə → œ, ø → œ |  |
 | Persian | `fa` | 11.8 | 0.3 | 6.2 | known differences | eː → e, ∅ → e, uː → u, 1 → ɢ, q → ∅ | ŋ ɢ |
-| Latvian | `lv` | 13.3 | 5.0 | 7.5 | known differences | ʋ → v, e → ɛ, t͡s → s, e → æ, ∅ → t | v w x ɛ |
+| Latvian | `lv` | 13.3 | 5.0 | 7.7 | known differences | ʋ → v, e → ɛ, eː → ɛː, t͡s → s, ∅ → t | v w x ɛ |
 | Bengali | `bn` | 13.9 | 2.3 | 8.8 | known differences | ɔ → ∅, ɔ → o, i → j, ʒ → ɟ, ∅ → o | ɽ |
 | Korean | `ko` | 15.2 | 1.3 | 1.9 | another transcription | q → ɡ, ɡ → k, t → t͈, s → s͈, d → t | ◌͈ |
 | Telugu | `te` | 15.3 | 2.8 | 5.3 | another transcription | r → ɾ, n → m, n → nː, n → ∅, n → ɳ | ŋ ɲ ɾ ʃ |
 | Luxembourgish | `lb` | 16.7 | 0.8 | 8.5 | another transcription | ʁ → ɐ̯, e → ə, g → ɡ, ʁ → ɐ, ɳ → ŋ | ŋ ɔ ɡ ◌̯ χ |
-| Amharic | `am` | 16.9 | 0.0 | 7.0 | another transcription | ɨ → ∅, ʔ → ∅, β → b, t → tʼ, l → lː | æ ɚ ʷ ʼ |
 | English (Scotland) | `en-sc` | 18.0 | 2.0 | 2.4 | another transcription | r → ɹ, ʉ → u, ɒ → ɔ, ʉː → u, ɜ → ɚ | u ɚ ʊ ᵻ |
 | Albanian | `sq` | 18.1 | 2.5 | 3.9 | another transcription | r → ɾ, ə → ʌ, ɑ → a, e → ɛ, ɫ → l | ɾ |
 | Belarusian | `be` | 18.1 | 0.7 | 7.2 | another transcription | ɔ → o, ∅ → t, t͡sʲ → sʲ, ʈ͡ʂ → ʂ, l → ɫ | o ɫ |
 | Macedonian | `mk` | 18.3 | 0.6 | 1.8 | another transcription | æ → a, ɪ → i, l → ɫ, ʊ → u, ɕ → ʃ | c ŋ ɟ ɫ |
 | Sinhala | `si` | 18.3 | 9.3 | 13.3 | another transcription | w → ʋ, ə → ɐ, ɹ → r, n → nː, m → ŋ | ʋ |
 | Kannada | `kn` | 18.4 | 5.8 | 9.6 | another transcription | ɹ → ɾ, v → ʋ, n → nː, n → ∅, t → tː | ɾ ʋ |
+| Amharic | `am` | 18.8 | 0.0 | 5.4 | another transcription | ɨ → ∅, ʔ → ∅, l → lː, β → b, t → tʼ | æ ɚ ʷ ʼ |
 | Serbian | `sr` | 19.0 | 0.6 | 1.1 | another transcription | ɐ → a, ɪ → i, ʊ → u, e → ɛ, ɑ → a |  |
 | Slovenian | `sl` | 21.4 | 0.0 | 0.0 | another transcription | aː → a, iː → i, eː → ɛ, oː → ɔ, w → u̯ | ◌̯ |
 | Estonian | `et` | 22.7 | 1.2 | 1.6 | another transcription | a → ɑ, ɛ → e, ɵ → ɤ, ɪ → i, ʊ → u | ɤ ʲ |
 | Bosnian | `bs` | 23.0 | 0.8 | 1.8 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
-| Croatian | `hr` | 23.1 | 0.3 | 0.9 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
+| Croatian | `hr` | 23.2 | 0.3 | 0.9 | another transcription | ɪ → i, æ → a, e → ɛ, ʊ → u, ɾ → r |  |
 | Vietnamese (centre) | `vi-vn-x-central` | 24.5 | 0.4 | 0.4 | another transcription | ∅ → 1, h → ∅, 5 → 4, ∅ → ə, c → k | ʈ |
 | Gujarati | `gu` | 24.8 | 10.1 | 11.3 | another transcription | aː → a, ə → ʌ, ʌ → ∅, ɪ → i, ʌ → ə | ɭ ɽ |
-| Tigrinya | `ti` | 26.0 | 0.0 | 0.1 | another transcription | ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅ | ħ ɐ ʷ ʼ |
 | Urdu | `ur` | 26.3 | 0.6 | 1.2 | another transcription | r → ɾ, i → iː, a → ʌ, ɛ → ɛː, a → ə | ɽ |
-| Tamil | `ta` | 26.7 | 4.2 | 4.4 | another transcription | v → ʋ, ɹ → ɾ, n → n̪, k → kː, k → ∅ | ɾ ʋ ◌̪ |
-| Lithuanian | `lt` | 26.9 | 0.2 | 1.5 | another transcription | e → ɛ, i → ɪ, u → ʊ, e → eː, e → ∅ | ŋ ɣ |
+| Tamil | `ta` | 26.6 | 4.2 | 4.4 | another transcription | v → ʋ, ɹ → ɾ, n → n̪, k → kː, k → ∅ | ɾ ʋ ◌̪ |
+| Lithuanian | `lt` | 26.9 | 0.3 | 1.6 | another transcription | e → ɛ, i → ɪ, u → ʊ, e → eː, e → ∅ | ŋ ɣ |
+| Tigrinya | `ti` | 27.6 | 0.0 | 0.1 | another transcription | ə → ɐ, ɨ → ∅, β → b, χ → ħ, t → ∅ | ħ ɐ ʷ ʼ |
 | Norwegian Bokmål | `nb` | 28.0 | 0.5 | 0.5 | another transcription | a → ə, ɛː → æ, iː → ɪ, a → ɑː, a → ɑ | c æ ɖ ɭ ɳ ʈ ◌̧ |
 | Malayalam | `ml` | 28.4 | 0.3 | 0.6 | another transcription | ə → ɐ, v → ʋ, n → n̪ː, n → ∅, n → n̪ | f ɻ ʃ ʋ ◌̪ |
 | Arabic (MSA) | `ar` | 30.5 | 0.0 | 2.6 | another transcription | ∅ → a, ∅ → i, ʔ → ∅, ∅ → u, a → ∅ |  |

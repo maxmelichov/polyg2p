@@ -1,5 +1,11 @@
 # Italian (`it`): stress and e/o quality against an independent lexicon (2026-11-28)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> tables of stress and of open and closed e, o (`data/it_suffix.tsv`, `data/it_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 PhonItalia 1.10 (non-commercial, evaluation only, nothing from it is in the repo) scores 5,000 sampled forms (dev and test
 halves cut by md5 parity, test scored once). Italian stress is counted with the glide of -zione/-ia/-io read as notation
 (an unstressed i or u directly before the stress mark is the glide j or w), so `tsiˈone` and `tsːjˈone` have the same nucleus count.
@@ -129,3 +135,27 @@ that are in no list and no class; verb forms in *-ino* (*cooperino*, *domandino*
 ## 2026-12-25: frequent words
 
 - `ho subito` is the participle subìto unless a participle follows (`ha subito detto` has the adverb); `subita subite subiti` are participles. `ancora` has n before k as the other words.
+
+## 2027-01-01: words, short forms and loans
+
+- Open and closed *e*, *o* by the ending and what stands before it, open vowels of first parts, voiced and voiceless *zz*, hard *gli*, stress in *-eneo*, *-seguono*.
+- Word lists checked against the Festival IFD lexicon, STRESYL and the DiPI (check only); 57 entries rest on development words alone (marked block).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (65,757; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 91.6% | 97.5% |
+| now | 95.1% | 98.2% |
+
+## 2027-01-01: stress and vowels after the recount
+
+The ending tables were counted again, first without the test words. That cost frequent words their stress (*saputo*, *puliti*, *recupero*, *scaffale*); mended by:
+
+- counts from Petrocchi's dictionary (public domain) for the stress, and a list of words whose printed accent the rules miss (`data/it_petrocchi.tsv`);
+- classes: participles in *-uto -ito -ato*, foreign *-en -ey -ard*, the third person plural with the vowel of the singular.
+
+Against the last release, 30,000 most frequent words without the test words, 1,781 readings changed: 1,048 better, 22 worse, 41 and 39 where both or neither agree with a reference
+(IFD lexicon and WikiPron), 631 in no reference. Of the 22, 12 are English words or names now read in English or Italian fashion; the others follow Petrocchi (*voto* `vˈoto`, *colonna*
+`kolˈonna`) or have two readings (*partecipate*, *nepal*, *adito*).

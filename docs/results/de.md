@@ -78,3 +78,16 @@ The word list has no stress marks. The stress of 156 words with *über- unter- u
 ## 2026-12-25: frequent words
 
 - `werde`, `werden` have `eː`.
+
+## 2027-01-01: words, short forms and loans
+
+- 2,900 English words in German sounds (chosen by frequency, read by the rules of `src/english_in.rs`), abbreviations in small letters, Swiss *ss*.
+- Main stress of loans, places, regions and prefix nouns; loans in *-isch*, *-ieren* and *-isieren* are no compounds and keep the reading of the word in their forms.
+- 157 words rest on Wiktionary alone (`src/de/wiktionary_only.rs`).
+
+WikiPron, development words (42,457; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 89.0% | 98.4% |
+| now | 90.0% | 98.6% |

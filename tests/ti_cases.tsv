@@ -4,7 +4,7 @@ first-order-ɐ	ከተማ	kɐtɐma
 carrier-ɐ-vs-a	አፍ	ʔɐf
 carrier-ɐ-vs-a	ኣብ	ʔab
 pharyngeal-ħ	ሓደ	ħadɐ
-pharyngeal-ħ	ሓሙሽተ	ħamuʃtɐ
+pharyngeal-ħ	ሓሙሽተ	ħamːuʃtɐ
 pharyngeal-ʕ	ዕጣን	ʕɨtʼan
 pharyngeal-ʕ	ዓሰርተ	ʕasɐrtɐ
 pharyngeal-ʕ-final	ረቡዕ	rɐbuʕ
@@ -21,7 +21,7 @@ h-series	ኀ ኃ ኅ ሀ	hɐ ha h hɐ
 kʼʷ-labialised	ቈ ቋ ቍ	kʼʷɐ kʼʷa kʼʷ
 labial-eighth	ሏ ቧ ጧ ጯ	lʷa bʷa tʼʷa ʧʼʷa
 ejectives	ጠ ጨ ጰ ፀ ጸ ቀ	tʼɐ ʧʼɐ pʼɐ sʼɐ sʼɐ kʼɐ
-sixth-order-epenthesis	ንስኻ	nɨsɨxa
+sixth-order-epenthesis	ንስኻ	nɨsːɨxa
 sixth-order-epenthesis	ምስ	mɨs
 final-cluster	ልብስ	lɨbs
 final-cluster	ስምንት	sɨmɨnt
@@ -30,23 +30,23 @@ final-cluster-n-m	ሰላም	sɐlam
 guttural-opens-no-cluster	እኅት	ʔɨhɨt
 affricate-fold-guard	ቤትሻ	betɨʃa
 affricate-fold-guard	ጀርመን	ʤɐrmɐn
-ɲ-before-vowel	ማንኛው	manɨɲaw
+ɲ-before-vowel	ማንኛው	manɨɲːaw
 stem-ክልተ	ክልተ	kɨlɨtːɐ
 stem-ክልተ	ብክልተ	bɨkɨlɨtːɐ
-stem-ሽድሽተ	ሽድሽተ	ʃɨdɨʃtɐ
+stem-ሽድሽተ	ሽድሽተ	ʃɨdːɨʃtɐ
 stem-ኤርትራ	ኤርትራዊ	ʔerɨtrawi
 stem-ኤርትራ	ንኤርትራ	nɨʔertɨra
 proclitic	ዝነበረ	zɨnɐbɐrɐ
-proclitic	ከም ዘለዎ	kɐm zɐlɐwo
-no-gemination	ሓደ ኣቦ	ħadɐ ʔabo
-punct	ሰላም። ኣበይ ኣለኻ፧	sɐlam. ʔabɐj ʔalɐxa?
+proclitic	ከም ዘለዎ	kɐm zɐlːɐwːo
+long-consonant-of-a-noun	ሓደ ኣቦ	ħadɐ ʔabːo
+punct	ሰላም። ኣበይ ኣለኻ፧	sɐlam. ʔabɐj ʔalːɐxa?
 punct	ሰላም፣ ዓለም፤ እዚ፡ እቲ	sɐlam, ʕalɐm, ʔɨzi ʔɨti
 punct	ሰላም፡፡ ዓለም	sɐlam. ʕalɐm
 punct	(ሰላም) — ዓለም	sɐlam, ʕalɐm
 punct-dedupe	ሰላም?።	sɐlam?
 punct-leading	።ሰላም	sɐlam
-digits	ሰላም 5 ሰባት	sɐlam ħamuʃtɐ sɐbat
-digits	ሰላም5ዓለም	sɐlam ħamuʃtɐ ʕalɐm
+digits	ሰላም 5 ሰባት	sɐlam ħamːuʃtɐ sɐbat
+digits	ሰላም5ዓለም	sɐlam ħamːuʃtɐ ʕalɐm
 symbols	ሰላም % ዓለም	sɐlam miʔtawi ʕalɐm
 other-script-read	ሰላም абв ዓለም	sɐlam apf ʕalɐm
 quotes-deleted	«ሰላም» “ዓለም”	sɐlam ʕalɐm
@@ -64,8 +64,8 @@ carrier-after-consonant	ዘርአ	zɐrʔɐ
 sixth-order-carrier-is-bare-ʔ	ምእሳር	mɨʔsar
 sixth-order-carrier-is-bare-ʔ	ርእሲ	rɨʔsi
 sixth-order-carrier-is-bare-ʔ	ማእለያ	maʔlɐja
-x-takes-vowel-before	ንስኻ	nɨsɨxa
-x-takes-vowel-before	ንስኽን	nɨsɨxɨn
+x-takes-vowel-before	ንስኻ	nɨsːɨxa
+x-takes-vowel-before	ንስኽን	nɨsːɨxɨn
 x-takes-vowel-before	ፍሽኽታ	fɨʃɨxta
 final-ʃ-tʃ-no-cluster	ሓርሽ	ħarɨʃ
 final-ʃ-tʃ-no-cluster	ድንች	dɨnɨʧ

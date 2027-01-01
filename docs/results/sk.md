@@ -79,3 +79,15 @@ The letter of `od D1` keeps its name; ŽSR, ČSR are said by letter names; 1 000
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Jack` ʤˈek, `trailer` trˈejler with a hard l. A word that is also a word of the
   language is left out.
+
+## 2027-01-01: words, short forms and loans
+
+- *exil* with gz, *s* said z, more hard loans. The reading of *ö* as e and *ü* as i rests on three development words only.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (12,671; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 92.5% | 94.3% |
+| now | 93.1% | 94.3% |

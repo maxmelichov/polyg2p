@@ -295,12 +295,6 @@
 شفنا	LEV,EG,ar-hijz	ʃ u f n a
 شفنا	GULF,IQ	ʃ i f n a
 حكيت	LEV	ħ a k eː t
-فهمت	LEV	f h i m t
-فهمت	EG	f i h i m t
-عرفت	LEV	ʕ r i f t
-عرفت	EG	ʕ i r i f t
-عملت	LEV	ʕ m i l t
-عملت	EG	ʕ a m a l t
 بعرف	LEV	b a ʕ r i f
 بحب	LEV,EG	b a ħ i b b
 باكل	LEV,EG	b aː k u l
@@ -320,3 +314,812 @@
 يعني	LEV,EG,GULF,IQ	j a ʕ n i
 يجب	LEV,EG,GULF,IQ	j a ج i b
 يسطا	EG	j a s tˤ a
+# everyday words that the tagger reads as another word of the same letters (bass "but", not būs "kiss")
+بس	colloquial	b a s s
+ايضا	colloquial	a j ض a n
+كلمه	LEV,EG	k i l m e
+اشي	LEV	i ʃ i
+هلا	LEV	h a l l a ʔ
+عنا	LEV	ʕ i n n a
+نص	LEV,EG,GULF,IQ	n u sˤ sˤ
+مشان	LEV	m i ʃ aː n
+منشان	LEV	m i n ʃ aː n
+نحنا	LEV	n i ħ n a
+طرابلس	LEV	tˤ r aː b l u s
+خليها	LEV,EG,GULF,IQ	x a l l iː h a
+خليه	LEV,EG	x a l l iː
+خليني	LEV,EG,GULF,IQ	x a l l iː n i
+خليك	LEV,EG,GULF,IQ	x a l l iː k
+خلينا	LEV,EG,GULF,IQ	x a l l iː n a
+يسلمو	LEV	j i s l a m u
+تلاتة	EG	t a l aː t a
+تلاتة	LEV	t l aː t e
+حداشر	EG	ħ i d aː ʃ a r
+وش	EG	w i ʃ ʃ
+ودن	EG	w i d n
+بق	EG	b u ʔ ʔ
+عضم	EG	ʕ a dˤ m
+توم	EG	t oː m
+شباك	LEV	ʃ u b b aː k
+سرير	EG	s i r iː r
+فلوس	EG	f i l uː s
+فلوس	GULF	f l uː s
+جه	EG	ج i h
+جت	EG	ج a t
+جيت	EG	ج eː t
+خدت	EG	x a d t
+كلت	EG	k a l t
+عملتوا	EG	ʕ a m a l t u
+هناك	GULF	h n aː k
+هني	GULF	h n iː
+جبن	GULF	ج i b i n
+ريل	GULF	r iː l
+شنو	IQ	ʃ i n u
+شوكت	IQ	ʃ w a k i t
+يم	IQ	j a m
+صغير	IQ	z ɣ a j j i r
+نتوما	ar-ma	n t uː m a
+مع	ar-ma	m ʕ a
+امتى	ar-ma	i m t a
+مورا	ar-ma	m uː r a
+نيف	ar-ma	n iː f
+دري	ar-ma	d ə r r i
+درية	ar-ma	d ə r r i j j a
+خويا	ar-ma	x uː j a
+وجه	ar-ma	w ʒ ə h
+تمنية	ar-ma	t m ə n j a
+حداش	ar-ma	ħ d aː ʃ
+طوموبيل	ar-ma	tˤ u m u b iː l
+طيب	LEV	tˤ a j j i b
+سوريا	LEV	s uː r j a
+# Egypt: numbers, family, home (Hinds and Badawi 1986, "A Dictionary of Egyptian Arabic")
+هما	EG	h u m m a
+دي	EG	d i
+انهي	EG	a n h i
+بكام	EG	b i k aː m
+عند	EG	ʕ a n d
+جنب	EG	ج a m b
+لحد	EG	l a ħ a d d
+تمانية	EG	t a m a n j a
+اتناشر	EG	i t n aː ʃ a r
+تلتاشر	EG	t a l a tˤ tˤ aː ʃ a r
+اربعتاشر	EG	a r b a ʕ tˤ aː ʃ a r
+خمستاشر	EG	x a m a s tˤ aː ʃ a r
+ستاشر	EG	s i tˤ tˤ aː ʃ a r
+سبعتاشر	EG	s a b a ʕ tˤ aː ʃ a r
+تمنتاشر	EG	t a m a n tˤ aː ʃ a r
+تسعتاشر	EG	t i s a ʕ tˤ aː ʃ a r
+الضهر	EG	i dˤ dˤ u h r
+دقيقة	EG	d i ʔ iː ʔ a
+ثانية	EG	s a n j a
+جوزي	EG	ج oː z i
+مراتي	EG	m i r aː t i
+جدي	EG	ج i d d i
+جدتي	EG	ج i d d i t i
+جدو	EG	ج i d d u
+عمي	EG	ʕ a m m i
+تيتا	EG	t eː t a
+كتف	EG	k i t f
+صباع	EG	sˤ u b aː ʕ
+رجل	EG	r i ج l
+رز	EG	r u z z
+فراخ	EG	f i r aː x
+جبنة	EG	ج i b n a
+تلاجة	EG	t a l l aː ج a
+تليفون	EG	t i l i f oː n
+ترابيزة	EG	t a r a b eː z a
+قد	EG	ʔ a d d
+معلقة	EG	m a ʕ l a ʔ a
+كنبة	EG	k a n a b a
+سكينة	EG	s i k k iː n a
+كوباية	EG	k u b b aː j a
+غسالة	EG	ɣ a s s aː l a
+نور	EG	n uː r
+متاخر	EG	m i t ʔ a x x a r
+فاكهة	EG	f a k h a
+فاكهه	EG	f a k h a
+اوضة	EG	oː dˤ a
+نور	LEV,GULF,IQ	n uː r
+بيتزا	colloquial	b iː t z a
+بسكوت	LEV	b a s k oː t
+بنطلون	EG,LEV	b a n tˤ a l oː n
+# Morocco (Harrell 1966, "A Dictionary of Moroccan Arabic")
+هو	ar-ma	h u w w a
+هي	ar-ma	h i j j a
+من	ar-ma	m ə n
+عند	ar-ma	ʕ ə n d
+تحت	ar-ma	t ə ħ t
+قدام	ar-ma	q ə d d aː m
+شوية	ar-ma	ʃ w i j j a
+تلطاش	ar-ma	t l ə tˤ tˤ aː ʃ
+ربعطاش	ar-ma	r b ə ʕ tˤ aː ʃ
+سطاش	ar-ma	s ə t tˤ aː ʃ
+سبعطاش	ar-ma	s b ə ʕ tˤ aː ʃ
+تسعطاش	ar-ma	t s ə ʕ tˤ aː ʃ
+لحد	ar-ma	l ə ħ ə d
+جدي	ar-ma	ʒ ə d d i
+عمي	ar-ma	ʕ ə m m i
+مطيشة	ar-ma	m a tˤ iː ʃ a
+سخون	ar-ma	s x uː n
+هنا	ar-ma	h n a
+تما	ar-ma	t ə m m a
+لحم	ar-ma	l ħ ə m
+ضهر	ar-ma	dˤ h ə r
+شعر	ar-ma	ʃ ʕ ə r
+صبع	ar-ma	sˤ b ə ʕ
+ولد	ar-ma	w ə l d
+فم	ar-ma	f ə m m
+يد	ar-ma	j ə d d
+معلقة	ar-ma	m ʕ ə l q a
+ناموسية	ar-ma	n aː m uː s i j j a
+سكر	ar-ma	s ə k k ə r
+خبز	ar-ma	x ə b z
+كرسي	ar-ma	k ə r s i
+عام	ar-ma	ʕ aː m
+درت	ar-ma	d ə r t
+درتي	ar-ma	d ə r t i
+# Lebanon and Syria
+كيف	ar-lb	k iː f
+لوين	ar-lb	l a w eː n
+حدعش	ar-lb	ħ d a ʕ ʃ
+تنعش	ar-lb	t n a ʕ ʃ
+نهار	ar-lb	n h aː r
+رحت	ar-lb	r i ħ t
+رحنا	ar-lb	r i ħ n a
+شفت	ar-lb	ʃ i f t
+مي	ar-lb	m a j j
+رز	ar-lb	r i z z
+خيار	ar-lb	x j aː r
+توم	ar-lb	t uː m
+اوضة	ar-lb	uː dˤ a
+ضو	ar-lb	dˤ a w w
+تنين	ar-lb,ar-sy	t n eː n
+تيتا	ar-lb,ar-sy	t eː t a
+دقيقة	ar-lb,ar-sy	d ʔ iː ʔ a
+# Baghdad (Erwin 1963, "A Short Reference Grammar of Iraqi Arabic")
+فوك	IQ	f oː ɡ
+بعد	IQ	b a ʕ a d
+ثلاثة	IQ	θ l aː θ a
+اربعة	IQ	a r b a ʕ a
+ثمانية	IQ	θ m aː n j a
+عشرة	IQ	ʕ a ʃ r a
+حدعش	IQ	d a ʕ a ʃ
+ثنعش	IQ	θ n a ʕ a ʃ
+اربعطعش	IQ	a r b a ʕ tˤ a ʕ a ʃ
+الاحد	IQ	i l ʔ a ħ a d
+الاثنين	IQ	i l i θ n eː n
+الجمعة	IQ	i l ج u m ʕ a
+البارحة	IQ	i l b aː r ħ a
+ام	IQ	u m m
+وجه	IQ	w i ج i h
+خشم	IQ	x a ʃ i m
+سن	IQ	s i n n
+رجل	IQ	r i ج i l
+سقف	IQ	s a ɡ u f
+جدر	IQ	ج i d i r
+خبز	IQ	x u b u z
+دجاج	IQ	d i ج aː ج
+جبن	IQ	ج i b i n
+ملح	IQ	m i l i ħ
+رحنا	IQ	r i ħ n a
+شافت	IQ	ʃ aː f a t
+باچر	IQ	b aː tʃ i r
+الجمعة	ar-sy	i l ج u m ʕ a
+الجمعة	ar-lb	i l ج u m ʕ a
+رز	ar-sy	r i z z
+# the Gulf (Holes 1990, "Gulf Arabic")
+شنو	GULF	ʃ i n u
+متى	GULF	m i t a
+هذول	GULF	h a ð oː l
+هذولا	GULF	h a ð oː l a
+جدام	GULF	ج i d d aː m
+ويا	GULF	w i j j a
+چذي	GULF	tʃ i ð i
+عشرة	GULF	ʕ a ʃ r a
+ثمانية	GULF	θ a m aː n j a
+حدعش	GULF	ħ i d a ʕ a ʃ
+احدعش	GULF	i ħ d a ʕ a ʃ
+ثنعش	GULF	θ i n a ʕ a ʃ
+خمسطعش	GULF	x a m i s tˤ a ʕ a ʃ
+سطعش	GULF	s i t tˤ a ʕ a ʃ
+ستعش	GULF	s i t t a ʕ a ʃ
+ثمنطعش	GULF	θ a m a n tˤ a ʕ a ʃ
+تسعطعش	GULF	t i s a ʕ tˤ a ʕ a ʃ
+الاثنين	GULF	l i θ n eː n
+الجمعة	GULF	i l j u m ʕ a
+باجر	GULF	b aː tʃ i r
+امس	GULF	a m s
+دقيقة	GULF	d i ɡ iː ɡ a
+رحت	GULF	r i ħ t
+رحنا	GULF	r i ħ n a
+قلت	GULF	ɡ i l t
+ايي	GULF	a j i
+يبون	GULF	j i b uː n
+ريال	GULF	r a j j aː l
+مرة	GULF	m a r a
+زوجي	GULF	z oː ج i
+عمي	GULF	ʕ a m m i
+يدتي	GULF	j a d d i t i
+رفيج	GULF	r i f iː ج
+دياي	GULF	d i j aː j
+تمر	GULF	t a m i r
+ريوق	GULF	r i j uː ɡ
+رقي	GULF	r i ɡ ɡ i
+دريشة	GULF	d i r iː ʃ a
+طاولة	GULF	tˤ aː w l a
+فراش	GULF	f r aː ʃ
+تلفون	GULF	t i l i f oː n
+خشم	GULF	x a ʃ i m
+اذن	GULF	i ð i n
+سن	GULF	s i n n
+وش	GULF	w i ʃ
+خالتي	GULF	x aː l t i
+دهن	GULF	d i h i n
+فلفل	GULF	f i l f i l
+بطاط	GULF	b a tˤ aː tˤ
+رطب	GULF	r u tˤ a b
+لحاف	GULF	l i ħ aː f
+ثلاجة	GULF	θ a l l aː ج a
+مكيف	GULF	m u k a j j i f
+يديد	GULF	j i d iː d
+عيال	GULF	ʕ j aː l
+# Khartoum and Omdurman
+شنو	SD	ʃ i n u
+متين	SD	m i t eː n
+ليه	SD	l eː
+نحن	SD	n i ħ n a
+ديل	SD	d eː l
+زي	SD	z a j j
+جوة	SD	ج u w w a
+برة	SD	b a r r a
+قدام	SD	ɡ i d d aː m
+جنب	SD	ج a m b
+هنا	SD	h i n a
+هناك	SD	h i n aː k
+تلاتة	SD	t a l aː t a
+تمانية	SD	t a m aː n j a
+حداشر	SD	ħ i d aː ʃ a r
+اتناشر	SD	i t n aː ʃ a r
+تلتاشر	SD	t a l a t t aː ʃ a r
+اربعتاشر	SD	a r b a ʕ t aː ʃ a r
+خمستاشر	SD	x a m i s t aː ʃ a r
+ستاشر	SD	s i t t aː ʃ a r
+سبعتاشر	SD	s a b a ʕ t aː ʃ a r
+تمنتاشر	SD	t a m a n t aː ʃ a r
+تسعتاشر	SD	t i s a ʕ t aː ʃ a r
+هسي	SD	h a s s i
+شهر	SD	ʃ a h a r
+بمشي	SD	b a m ʃ i
+بتمشي	SD	b i t a m ʃ i
+بمشو	SD	b i m ʃ u
+قلت	SD	ɡ u l t
+شفت	SD	ʃ u f t
+شربت	SD	ʃ i r i b t
+باكل	SD	b aː k u l
+ام	SD	u m m
+بت	SD	b i t t
+مرة	SD	m a r a
+زول	SD	z oː l
+حبوبة	SD	ħ a b b oː b a
+موية	SD	m oː j a
+جداد	SD	ج i d aː d
+جبنة	SD	ج i b n a
+ملاح	SD	m u l l aː ħ
+توم	SD	t oː m
+شباك	SD	ʃ u b b aː k
+ترابيزة	SD	t a r a b eː z a
+تلاجة	SD	t a l l aː ج a
+قروش	SD	ɡ u r uː ʃ
+خشم	SD	x a ʃ i m
+سن	SD	s i n n
+وش	SD	w i ʃ ʃ
+شوية	SD	ʃ u w a j j a
+سمح	SD	s a m i ħ
+كويس	SD	k u w a j j i s
+تقيل	SD	t a ɡ iː l
+داير	SD	d aː j i r
+# Damascus (Cowell 1964)
+كيف	ar-sy	k iː f
+لوين	ar-sy	l a w eː n
+هنيك	ar-sy	h n iː k
+جنب	ar-sy	ج a m b
+تمانية	ar-sy	t m aː n e
+اربعة	LEV	a r b a ʕ a
+حدعش	LEV	ħ d a ʕ ʃ
+طنعش	ar-sy	tˤ n a ʕ ʃ
+تلطعش	LEV	t l a tˤ tˤ a ʕ ʃ
+اربعطعش	LEV	a r b a ʕ tˤ a ʕ ʃ
+خمسطعش	LEV	x a m s tˤ a ʕ ʃ
+سطعش	LEV	s i t tˤ a ʕ ʃ
+سبعطعش	LEV	s a b a ʕ tˤ a ʕ ʃ
+تمنطعش	LEV	t m a n tˤ a ʕ ʃ
+تسعطعش	LEV	t i s a ʕ tˤ a ʕ ʃ
+الاحد	LEV	i l ʔ a ħ a d
+التنين	LEV	i t t n eː n
+التلاتا	LEV	i t t a l aː t a
+الضهر	LEV	i dˤ dˤ u h u r
+السبت	ar-sy	i s s a b i t
+ام	LEV	i m m
+اب	LEV	a b b
+اخ	LEV	a x x
+مرة	LEV	m a r a
+جدو	LEV	ج i d d o
+تيتة	LEV	t eː t a
+مي	LEV	m a j j
+توم	LEV	t uː m
+بندورة	LEV	b a n a d oː r a
+تفاح	LEV	t u f f aː ħ
+اوضة	LEV	oː dˤ a
+كنباية	LEV	k a n a b aː j e
+ضو	LEV	dˤ a w w
+حيط	LEV	ħ eː tˤ
+ارض	LEV	a r dˤ
+معلقة	LEV	m a ʕ l a ʔ a
+وش	LEV	w i ʃ ʃ
+تم	LEV	t u m m
+سن	LEV	s i n n
+لسان	LEV	l s aː n
+رقبة	ar-sy	r a ʔ b e
+رقبة	ar-lb	r a ʔ b e
+كتف	LEV	k i t i f
+اجر	LEV	i ج r
+# Tunis (Wikipedia, "Tunisian Arabic"; Singer 1984, "Grammatik der arabischen Mundart der Medina von Tunis")
+حداش	ar-tn	ħ d eː ʃ
+اربعطاش	ar-tn	a r b a ʕ tˤ aː ʃ
+خمسطاش	ar-tn	x m a s tˤ aː ʃ
+سطاش	ar-tn	s i tˤ tˤ aː ʃ
+سبعطاش	ar-tn	s b a ʕ tˤ aː ʃ
+ثمنطاش	ar-tn	θ m a n tˤ aː ʃ
+تسعطاش	ar-tn	t s a ʕ tˤ aː ʃ
+شنوة	ar-tn	ʃ n u w w a
+انهي	ar-tn	a n h i
+مع	ar-tn	m ʕ a
+قبل	ar-tn	q b a l
+عند	ar-tn	ʕ a n d
+قدام	ar-tn	q u d d eː m
+غدوة	ar-tn	ɣ u d w a
+طفلة	ar-tn	tˤ u f l a
+شهر	ar-tn	ʃ h a r
+عام	ar-tn	ʕ eː m
+بويا	ar-tn	b uː j a
+خويا	ar-tn	x uː j a
+جدي	ar-tn	ج a d d i
+عمي	ar-tn	ʕ a m m i
+مرتي	ar-tn	m a r t i
+لحم	ar-tn	l ħ a m
+سقف	ar-tn	s q a f
+ثلاجة	ar-tn	θ a l l eː ج a
+ضو	ar-tn	ðˤ a w
+شعر	ar-tn	ʃ ʕ a r
+نيف	ar-tn	n iː f
+فم	ar-tn	f u m m
+سن	ar-tn	s i n n
+صبع	ar-tn	sˤ b a ʕ
+شرب	ar-tn	ʃ r a b
+انا	ar-tn	eː n a
+احنا	ar-tn	a ħ n a
+في	ar-tn	f iː
+الاحد	ar-tn	l a ħ a d
+مشى	ar-tn	m ʃ eː
+دجاج	ar-tn	ج eː ʒ
+كسكسي	ar-tn	k u s k s i
+صباح	ar-tn	sˤ b aː ħ
+# Algiers (Wikipedia, "Algerian Arabic"; Boucherit 2002, "L'arabe parlé à Alger")
+لهيه	ar-dz	l h iː h
+مع	ar-dz	m ʕ a
+شوية	ar-dz	ʃ w i j j a
+ثمنية	ar-dz	t m ə n j a
+حداش	ar-dz	ħ d aː ʃ
+ربعطاش	ar-dz	r b a ʕ tˤ aː ʃ
+سطاش	ar-dz	s ə t tˤ aː ʃ
+سبعطاش	ar-dz	s b a ʕ tˤ aː ʃ
+ثمنطاش	ar-dz	t m ə n tˤ aː ʃ
+تسعطاش	ar-dz	t s a ʕ tˤ aː ʃ
+يما	ar-dz	j ə m m a
+خويا	ar-dz	x uː j a
+جدي	ar-dz	ج ə d d i
+عمي	ar-dz	ʕ ə m m i
+لحم	ar-dz	l ħ ə m
+شعر	ar-dz	ʃ ʕ ə r
+شهر	ar-dz	ʃ h ə r
+نيف	ar-dz	n iː f
+حيط	ar-dz	ħ iː tˤ
+فم	ar-dz	f u m m
+يد	ar-dz	j ə d d
+صبع	ar-dz	sˤ b ə ʕ
+ضو	ar-dz	dˤ a w
+رحت	ar-dz	r u ħ t
+شفت	ar-dz	ʃ u f t
+قلت	ar-dz	q u l t
+درت	ar-dz	d ə r t
+كليت	ar-dz	k l iː t
+هذو	ar-dz	h aː d u
+سخون	ar-dz	s x uː n
+سقف	ar-dz	s q ə f
+# "mother" and "father" written without the hamza ("or" is another word: ولا)
+ام	EG	u m m
+ام	GULF	u m m
+ام	YE	u m m
+ام	MAG	u m m
+اب	EG	a b b
+اب	GULF	a b b
+اب	IQ	a b b
+اب	YE	a b b
+اب	SD	a b b
+اخ	EG	a x x
+اخ	GULF	a x x
+اخ	IQ	a x x
+اخ	YE	a x x
+اخ	SD	a x x
+# Sanaa (Watson 1993, "A Syntax of Ṣanʿānī Arabic"; the diphthongs stay: bayt, yawm)
+قلت	YE	ɡ u l t
+شفت	YE	ʃ u f t
+سرت	YE	s i r t
+اشتي	YE	a ʃ t i
+تشتي	YE	t i ʃ t i
+يشتي	YE	j i ʃ t i
+نشتي	YE	n i ʃ t i
+يشتوا	YE	j i ʃ t u
+رز	YE	r u z z
+رجل	YE	r i ج l
+سن	YE	s i n n
+قدر	YE	ɡ i d r
+جت	YE	ج a t
+ماء	YE	m aː
+في	YE	f iː
+الجمعة	YE	a l ج u m ʕ a
+جدي	YE	ج a d d i
+عمي	YE	ʕ a m m i
+اذن	YE	u ð n
+هناك	YE	h i n aː k
+ذولا	YE	ð oː l a
+# "first" (f.)
+اولى	colloquial	uː l a
+الاولى	EG	i l ʔ uː l a
+الاولى	LEV	i l ʔ uː l a
+الاولى	GULF	i l ʔ uː l a
+الاولى	IQ	i l ʔ uː l a
+# Tripoli (Wikipedia, "Libyan Arabic"; Pereira 2010, "Le parler arabe de Tripoli")
+امتى	ar-ly	i m t a
+اني	ar-ly	aː n i
+انت	ar-ly	i n t a
+انتي	ar-ly	i n t i
+هو	ar-ly	h u w w a
+هي	ar-ly	h i j j a
+احنا	ar-ly	i ħ n a
+هم	ar-ly	h u m m a
+هما	ar-ly	h u m m a
+هذوم	ar-ly	h aː d oː m
+هلبة	ar-ly	h a l b a
+شوية	ar-ly	ʃ w a j j a
+حداش	ar-ly	ħ d aː ʃ
+تلطاش	ar-ly	t l a tˤ tˤ aː ʃ
+اربعطاش	ar-ly	a r b a ʕ tˤ aː ʃ
+خمسطاش	ar-ly	x a m s tˤ aː ʃ
+سطاش	ar-ly	s i tˤ tˤ aː ʃ
+سبعطاش	ar-ly	s a b a ʕ tˤ aː ʃ
+تمنطاش	ar-ly	t m a n tˤ aː ʃ
+تسعطاش	ar-ly	t i s a ʕ tˤ aː ʃ
+الجمعة	ar-ly	i l ʒ u m ʕ a
+شهر	ar-ly	ʃ h a r
+غدوة	ar-ly	ɣ u d w a
+خو	ar-ly	x uː
+مرة	ar-ly	m r a
+حوت	ar-ly	ħ uː t
+رز	ar-ly	r u z z
+جبنة	ar-ly	ʒ i b n a
+سقف	ar-ly	s ɡ a f
+حيط	ar-ly	ħ eː tˤ
+فم	ar-ly	f u m m
+سن	ar-ly	s i n n
+صبع	ar-ly	sˤ b a ʕ
+روشن	ar-ly	r oː ʃ i n
+شرب	ar-ly	ʃ r a b
+رقد	ar-ly	r ɡ a d
+قلت	ar-ly	ɡ u l t
+درت	ar-ly	d i r t
+نبي	ar-ly	n i b b i
+تبي	ar-ly	t i b b i
+يبي	ar-ly	j i b b i
+نبو	ar-ly	n i b b u
+نبوا	ar-ly	n i b b u
+يبو	ar-ly	j i b b u
+يبوا	ar-ly	j i b b u
+شن	ar-ly	ʃ i n
+عند	ar-ly	ʕ a n d
+كليت	ar-ly	k l eː t
+كلينا	ar-ly	k l eː n a
+مشوا	ar-ly	m ʃ a w
+# Amman and the Palestinian towns (Wikipedia, "Jordanian Arabic"; Wiktionary has the same words for South Levantine)
+كيف	ar-jo	k iː f
+كيف	ar-ps	k iː f
+جنب	ar-jo	ج a m b
+جنب	ar-ps	ج a m b
+واحد	ar-jo	w aː ħ a d
+واحد	ar-ps	w aː ħ a d
+تنين	ar-jo	t n eː n
+تنين	ar-ps	t n eː n
+تمانية	ar-jo	t a m aː n j e
+تمانية	ar-ps	t a m aː n j e
+الجمعة	ar-jo	i l ج u m ʕ a
+الجمعة	ar-ps	i l ج u m ʕ a
+جوزي	ar-jo	ج oː z i
+جوزي	ar-ps	ج oː z i
+عمي	LEV	ʕ a m m i
+جدي	LEV	ج i d d i
+سيدي	LEV	s iː d i
+رجل	ar-jo	r i ج i l
+رجل	ar-ps	r i ج i l
+رز	ar-jo	r u z z
+رز	ar-ps	r u z z
+تم	ar-jo	t u m m
+تم	ar-ps	t u m m
+توم	ar-jo	t oː m
+توم	ar-ps	t oː m
+شباك	ar-jo	ʃ u b b aː k
+شباك	ar-ps	ʃ u b b aː k
+تلفون	ar-jo	t a l a f oː n
+تلفون	ar-ps	t a l a f oː n
+تفاح	ar-jo	t u f f aː ħ
+تفاح	ar-ps	t u f f aː ħ
+مصاري	ar-jo	m a sˤ aː r i
+مصاري	ar-ps	m a sˤ aː r i
+كندرة	ar-jo	k u n d a r a
+كندرة	ar-ps	k u n d a r a
+شرب	ar-jo	ʃ i r i b
+شرب	ar-ps	ʃ i r i b
+لوين	ar-jo	l a w eː n
+لوين	ar-ps	l a w eː n
+فرشة	ar-jo	f a r ʃ e
+فرشة	ar-ps	f a r ʃ e
+لبنة	ar-jo	l a b a n e
+لبنة	ar-ps	l a b a n e
+وجه	ar-jo	w i ج i h
+وجه	ar-ps	w i ج i h
+اواعي	ar-jo	a w aː ʕ i
+اواعي	ar-ps	a w aː ʕ i
+تنعش	LEV	t n a ʕ ʃ
+اكل	LEV	a k i l
+جبنة	ar-jo	ج i b n e
+جبنة	ar-ps	ج i b n e
+قبل	LEV	ق a b i l
+هم	ar-jo	h u m m e
+هم	ar-ps	h u m m e
+ستعش	ar-ps	s i t t a ʕ ʃ
+ولاد	LEV	w l aː d
+عضم	ar-jo	ʕ a dˤ i m
+عضم	ar-ps	ʕ a dˤ i m
+تلاجة	LEV	t a l l aː ج e
+غسالة	LEV	ɣ a s s aː l e
+خزانة	LEV	x a z aː n e
+مخدة	LEV	m x a d d e
+منخار	ar-jo	m u n x aː r
+منخار	ar-ps	m u n x aː r
+# Jeddah and Mecca (Wikipedia, "Hejazi Arabic")
+قديش	ar-hijz	ɡ a d d eː ʃ
+هو	ar-hijz	h u w w a
+هي	ar-hijz	h i j j a
+هم	ar-hijz	h u m m a
+هذول	ar-hijz	h a d oː l
+هذاك	ar-hijz	h a d aː k
+هذيك	ar-hijz	h a d iː k
+عشان	ar-hijz	ʕ a ʃ aː n
+دحين	ar-hijz	d a ħ ħ iː n
+لسا	ar-hijz	l i s s a
+كدا	ar-hijz	k i d a
+ثمانية	ar-hijz	t a m a n j a
+الثلاثاء	ar-hijz	a t t a l uː t
+الجمعة	ar-hijz	a l ج u m ʕ a
+قلنا	ar-hijz	ɡ u l n a
+رحنا	ar-hijz	r u ħ n a
+شرب	ar-hijz	ʃ i r i b
+اخذ	ar-hijz	a x a d
+سوى	ar-hijz	s a w w a
+ابوي	ar-hijz	a b uː j a
+اخوي	ar-hijz	a x uː j a
+جدي	ar-hijz	ج i d d i
+زوجة	ar-hijz	z oː ج a
+زوج	ar-hijz	z oː ج
+موية	ar-hijz	m oː j a
+خبز	ar-hijz	x u b u z
+رز	ar-hijz	r u z z
+شباك	ar-hijz	ʃ u b b aː k
+مفتاح	ar-hijz	m u f t aː ħ
+فم	ar-hijz	f a m m
+رجل	ar-hijz	r i ج i l
+دقيقة	ar-hijz	d a ɡ iː ɡ a
+كويس	ar-hijz	k u w a j j i s
+برة	ar-hijz	b a r r a
+اجي	ar-hijz	a ج i
+يجي	ar-hijz	j i ج i
+تجي	ar-hijz	t i ج i
+يبغى	ar-hijz	j i b ɣ a
+تبغى	ar-hijz	t i b ɣ a
+نبغى	ar-hijz	n i b ɣ a
+# Upper Egypt
+هم	ar-said	h u m m a
+دقيقة	ar-said	d i ɡ iː ɡ a
+بت	ar-said	b i t t
+مرة	ar-said	m a r a
+جد	ar-said	ج i d d
+مناخير	ar-said	m a n a x iː r
+بق	ar-said	b u ɡ ɡ
+معلقة	ar-said	m a ʕ l a ɡ a
+شرب	ar-said	ʃ i r i b
+شرب	EG	ʃ i r i b
+تقيل	ar-said	t i ɡ iː l
+دهب	ar-said	d a h a b
+# loans with ō and ē in every dialect
+اوكي	colloquial	oː k eː
+اوكيه	colloquial	oː k eː
+بيبي	colloquial	b eː b i
+ايميل	colloquial	i m eː l
+موبايل	colloquial	m o b aː j l
+كنترول	colloquial	k o n t r oː l
+راديو	colloquial	r aː d j o
+تلفزيون	colloquial	t i l f i z j oː n
+بلكونة	colloquial	b a l a k oː n a
+صالون	colloquial	sˤ aː l oː n
+كارتون	colloquial	k a r t oː n
+كرتون	colloquial	k a r t oː n
+بالون	colloquial	b aː l oː n
+الو	colloquial	a l o
+دكتور	colloquial	d u k t oː r
+# the days of the week in the peninsula
+الجمعة	ar-najd	a l ج u m ʕ a
+الجمعة	ar-om	i l ج u m ʕ a
+الثلاثاء	GULF	i θ θ a l aː θ a
+الثلاثاء	ar-najd	a θ θ a l aː θ a
+الاربعاء	GULF	i l ʔ a r b i ʕ a
+الاربعاء	ar-najd	a l ʔ a r b i ʕ a
+الاربعاء	ar-hijz	a l ʔ a r b u ʕ a
+الاثنين	ar-najd	a l ʔ i θ n eː n
+الاثنين	ar-hijz	a l ʔ i t n eː n
+# Najd (Ingham 1994)
+مين	ar-najd	m iː n
+وشو	ar-najd	w i ʃ ʃ u
+حنا	ar-najd	ħ i n n a
+هنا	ar-najd	h i n a
+هناك	ar-najd	h i n aː k
+في	ar-najd	f iː
+قدام	ar-najd	ɡ i d d aː m
+عشان	ar-najd	ʕ a ʃ aː n
+ستطعش	ar-najd	s i t tˤ a ʕ a ʃ
+خمسطعش	ar-najd	x a m s tˤ a ʕ a ʃ
+تو	ar-najd	t a w
+جدي	ar-najd	ج a d d i
+رجال	ar-najd	r i ج ج aː l
+رجل	ar-najd	r i ج i l
+موية	ar-najd	m oː j a
+رز	ar-najd	r u z z
+جت	ar-najd	ج a t
+نمت	ar-najd	n i m t
+خذت	ar-najd	x a ð t
+اعرف	ar-najd	a ʕ r i f
+# Muscat (Holes 1989; Wikipedia, "Omani Arabic")
+مو	ar-om	m uː
+هين	ar-om	h eː n
+متى	ar-om	m a t a
+نحن	ar-om	n i ħ n a
+هنا	ar-om	h i n a
+قدام	ar-om	q i d d aː m
+جنب	ar-om	ج a m b
+حدعشر	ar-om	ħ d a ʕ ʃ a r
+سطعشر	ar-om	s i t tˤ a ʕ ʃ a r
+خمسطعشر	ar-om	x a m s tˤ a ʕ ʃ a r
+تو	ar-om	t a w
+رحت	ar-om	r u ħ t
+رحنا	ar-om	r u ħ n a
+كلت	ar-om	k a l t
+زوجة	ar-om	z oː ج a
+زوجتي	ar-om	z oː ج t i
+رجال	ar-om	r i ج ج aː l
+كتف	ar-om	k i t i f
+رجل	ar-om	r i ج i l
+يجي	ar-om	j i ج i
+# the Hijaz, teens
+حداشر	ar-hijz	ħ i d aː ʃ a r
+اتناشر	ar-hijz	i t n aː ʃ a r
+تلتاشر	ar-hijz	t a l a t t aː ʃ a r
+اربعتاشر	ar-hijz	a r b a ʕ t aː ʃ a r
+خمستاشر	ar-hijz	x a m i s t aː ʃ a r
+ستاشر	ar-hijz	s i t t aː ʃ a r
+سبعتاشر	ar-hijz	s a b a ʕ t aː ʃ a r
+تمنتاشر	ar-hijz	t a m a n t aː ʃ a r
+تسعتاشر	ar-hijz	t i s a ʕ t aː ʃ a r
+ثلاجة	ar-hijz	t a l l aː ج a
+ظفر	ar-hijz	dˤ i f i r
+ثانية	ar-hijz	t aː n j a
+جنب	ar-hijz	ج a m b
+# Bedouin and Bahraini
+مين	ar-bdw	m iː n
+قديش	ar-bdw	ɡ a d d eː ʃ
+هو	ar-bdw	h u w w a
+هي	ar-bdw	h i j j a
+حنا	ar-bdw	ħ i n n a
+هن	ar-bdw	h i n n a
+قدام	ar-bdw	ɡ i d d aː m
+احدعش	ar-bdw	i ħ d a ʕ a ʃ
+اربعطعش	ar-bdw	a r b a ʕ tˤ a ʕ a ʃ
+خمسطعش	ar-bdw	x a m a s tˤ a ʕ a ʃ
+الجمعة	ar-bdw	a l ج u m ʕ a
+رحت	ar-bdw	r u ħ t
+رحنا	ar-bdw	r u ħ n a
+اخذ	ar-bdw	a x a ð
+شرب	ar-bdw	ʃ i r i b
+ضرب	ar-bdw	ðˤ a r a b
+يجي	ar-bdw	j i ج i
+تجي	ar-bdw	t i ج i
+رجال	ar-bdw	r i ج ج aː l
+رجل	ar-bdw	r i ج i l
+رز	ar-bdw	r u z z
+شباك	ar-bdw	ʃ i b b aː k
+كتف	ar-bdw	k i t i f
+عظم	ar-bdw	ʕ a ðˤ i m
+جدي	ar-bdw	ج i d d i
+جم	GULF	tʃ a m
+شحقه	ar-bh	ʃ ħ a ɡ ɡ a
+ثنتعش	ar-bh	θ i n a ʕ a ʃ
+اربعتعش	ar-bh	a r b a ʕ t a ʕ a ʃ
+خمستعش	ar-bh	x a m i s t a ʕ a ʃ
+ثمنتعش	ar-bh	θ a m a n t a ʕ a ʃ
+تسعتعش	ar-bh	t i s a ʕ t a ʕ a ʃ
+اليمعة	GULF	i l j u m ʕ a
+ييي	GULF	j i j i
+كلا	GULF	k a l a
+سويت	GULF	s a w w eː t
+خذيت	GULF	x a ð eː t
+كليت	GULF	k a l eː t
+شريت	GULF	ʃ a r eː t
+ريلي	GULF	r eː l i
+مرتي	GULF	m a r t i
+سجين	GULF	s i tʃ tʃ iː n
+حلج	GULF	ħ a l ج
+سمج	GULF	s i m a tʃ
+شكر	GULF	ʃ a k a r
+ويه	GULF	w eː h
+صبع	GULF	sˤ i b i ʕ
+# "hundred" and "welcome" of the peninsula (Omar 1975, "Saudi Arabic, Urban Hijazi Dialect", https://archive.org/details/micro_IA41153006_0711; Feghali 2008,
+# "Gulf Arabic", https://archive.org/details/gulf-arabic-the-dialects-of-kuwait-bahrain-qatar-oman-with-lexicon-and-grammar)
+مية	GULF	m i j j a
+مرحبا	GULF	m a r ħ a b a
+# Syria (Cowell 1964, "A Reference Grammar of Syrian Arabic", https://archive.org/details/AReferenceGrammarOfSyrianArabic_201704)
+كيف	LEV	k iː f
+تلاتين	ar-lb,ar-sy	t l aː t iː n
+تمانين	ar-lb,ar-sy	t m aː n iː n
+تلات	ar-lb,ar-sy	t l aː t
+# Libya (Dickinson 2004, "Spoken Libyan Arabic", https://archive.org/details/SpokenLibyanArabic)
+كيف	ar-ly	k iː f
+شنو	ar-ly	ʃ i n u
+مع	ar-ly	m ʕ a
+امس	ar-ly	aː m s
+كسكسي	ar-ly	k u s k u s i
+بكري	ar-ly	b a k r i
+يد	ar-ly	iː d
+# Egypt (Abdel-Massih et al. 1979, https://archive.org/details/micro_IA41153455_0846)
+مع	ar-eg	m a ʕ a
+# 14, 17 and 19 of Morocco (Abdel-Massih 1974, "Advanced Moroccan Arabic", lexicon: rb?tas, sb?tas, ts?tas; on archive.org under a wrong title,
+# https://archive.org/details/RichardS.HarrellThomasFoxMohammedAbuTalibADictionaryOfMoroccanArabic)
+ربعتاش	ar-ma	r b ə ʕ t aː ʃ
+سبعتاش	ar-ma	s b ə ʕ t aː ʃ
+تسعتاش	ar-ma	t s ə ʕ t aː ʃ
+# WIKIPRON DEV: the rows from here to the next heading rest on the WikiPron dev words (English Wiktionary, CC BY-SA) and on nothing else;
+# so do the LEV rows شباك (u), تفاح (u), تم (u) and التلاتا (tal-) above
+معكرونة	LEV	m a ʕ k a r oː n a
+مكرونة	ar-hijz	m a k a r oː n a
+رز	LEV	r u z z
+جبنة	LEV	ج i b n e
+الجمعة	LEV	i l ج u m ʕ a
+دقيقة	LEV	d a ق iː ق a
+تلاتين	LEV	t a l aː t iː n
+تمانين	LEV	t a m aː n iː n
+تلات	LEV	t a l aː t
+تنين	LEV	t n eː n
+تلاتة	ar-ps	t a l aː t e
+مرحبا	LEV	m a r ħ a b a
+اتاي	ar-ma	a t aː j
+# the north keeps i, and tl- (rows that were LEV before the generic row took the vowel of the south)
+تفاح	ar-sy,ar-lb	t i f f aː ħ
+شباك	EG,ar-sy,ar-lb	ʃ i b b aː k
+تم	ar-sy,ar-lb	t i m m
+التلاتا	ar-sy,ar-lb	i t t l aː t a

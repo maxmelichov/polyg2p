@@ -132,3 +132,15 @@ scoring; test was scored once. The ending table was learned without the test sen
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `Smith` smˈit, `Jane` ʤˈeɪn, `Smithem`; not `jim`. A word that is also a word of the
   language is left out.
+
+## 2027-01-01: words, short forms and loans
+
+- *th*, *gh* of foreign words, *s* said z, more hard loans.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (51,520; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 97.9% | 99.8% |
+| now | 97.9% | 99.8% |
