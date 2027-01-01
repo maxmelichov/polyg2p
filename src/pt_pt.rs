@@ -370,13 +370,20 @@ fn full(lw: &str) -> String {
 
 /// Does the stem `pat` stand around letter `pos`, with its capital on that letter?
 fn lost_c_at(c: &[char], pos: usize, pat: &str) -> bool {
-    pat.find(['E', 'A', 'O']).is_some_and(|k| pos >= k && lw_at(c, pos - k, &pat.to_lowercase()))
+    pat.find(['E', 'A', 'O']).is_some_and(|k| pos >= k && stands_at(c, pos - k, pat.chars().map(|x| x.to_ascii_lowercase())))
 }
 
 /// Does `pat` stand in the word at letter `i`?
 fn lw_at(c: &[char], i: usize, pat: &str) -> bool {
-    let p: Vec<char> = pat.chars().collect();
-    c.get(i..i + p.len()) == Some(&p[..])
+    stands_at(c, i, pat.chars())
+}
+
+/// The letters `p` from letter `i` on. Every table row is asked for every vowel, so nothing is allocated here.
+fn stands_at(c: &[char], i: usize, mut p: impl Iterator<Item = char>) -> bool {
+    c.get(i..).is_some_and(|c| {
+        let mut c = c.iter();
+        p.all(|x| c.next() == Some(&x))
+    })
 }
 
 /// A stop that closes the syllable: before another consonant, but not in a cluster with l, r, h.
