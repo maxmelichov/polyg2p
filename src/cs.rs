@@ -59,7 +59,7 @@ const HARD: &[&str] = &[
     "legitim", "centim", "sentim", "estim", "viktim", "tipov", "antib", "antik", "antis", "antif", "antig",
     "antip", "antit", "antir", "antim", "antil", "antiv", "antid", "antih", "antio", "antia", "antie",
     "titan", "parti", "tibet", "tid", "argentin", "palestin", "kristin",
-    "kristi", "rutin", "platin", "pervitin", "latin", "valentin", "tinkt", "destin", "satin",
+    "kristi", "rutin", "platin", "pervitin", "valentin", "tinkt", "destin", "satin",
     "putin", "tenis", "penis", "denis", "humanit", "manipul", "etik", "estet", "diplom", "tradi",
     "festiv", "tunis", "dinosaur", "dinár", "nikotin", "arktid", "milion",
     "tiket", "tipov", "kretin", "retin", "benedikt", "judit", "diesel", "díz", "dividend", "divizn", "diviz",
@@ -70,7 +70,7 @@ const HARD: &[&str] = &[
 ];
 /// Native words that one of the stems or generic rules above would get wrong.
 const HARD_SOFT: &[&str] = &[
-    "drtiv", "blátiv", "chraptiv", "dobrotiv", "lichotiv", "ětiv", "smetiv", "pitivo", "unikaj", "unikám", "unikáš",
+    "protik", "prezidenti", "rezidenti", "disidenti", "drtiv", "blátiv", "chraptiv", "dobrotiv", "lichotiv", "ětiv", "smetiv", "pitivo", "unikaj", "unikám", "unikáš",
     "tito", "tisk", "tich", "štik", "štic", "protiv", "unikn", "unikat", "unikl", "mánie", "edisk", "odisk", "vtip", "tipl", "tipn", "protip",
     "nikam", "nikd", "nikoli", "nikom", "nikoh", "omani", "románi", "slovani", "germáni", "hostin", "cestin",
     "křtin", "štin", "patin", "dětin", "četin", "kostin", "ostin", "otin", "vtip", "stimul", "ctim", "tipl",

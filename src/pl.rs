@@ -365,6 +365,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 }
             }
             'ó' | 'u' => segs.push(seg("u", Kind::Vowel)),
+            // foreign names and words: yoga, Troy, Maya (Polish writes no y beside a vowel)
+            'y' if i == 0 && is_vowel_letter(nx) && nx != 'y' || i > 0 && matches!(c[i - 1], 'a' | 'e' | 'o' | 'u') => segs.push(seg("j", Kind::Son)),
             'y' => segs.push(seg("ɨ", Kind::Vowel)),
             'ą' => segs.push(seg("ɔ", Kind::NasalO)),
             'ę' => segs.push(seg("ɛ", Kind::NasalE)),
@@ -444,7 +446,10 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
                 }
             }
             'c' => {
-                if nx == 'h' {
+                if i == 0 && matches!(nx, 'l' | 'r') {
+                    // club, Cruz: no Polish word begins so
+                    segs.push(obs("k"));
+                } else if nx == 'h' {
                     // ch
                     let v2 = at(i + 2) == 'i' && is_vowel_letter(at(i + 3)) && at(i + 3) != 'i';
                     let ii = at(i + 2) == 'i' && at(i + 3) == 'i';
@@ -601,6 +606,8 @@ fn letters_to_segs(c: &[char]) -> Vec<Seg> {
             }
             'ń' => segs.push(seg("ɲ", Kind::Son)),
             'j' => segs.push(seg("j", Kind::Son)),
+            // theta, Thomas: the h of a foreign th is not said
+            'h' if i > 0 && c[i - 1] == 't' && nx != 'k' && !c[i..].starts_with(&['h', 'e', 'i', 'd']) => {}
             'h' => {
                 if i_vowel || i_i {
                     segs.push(obs("x"));
