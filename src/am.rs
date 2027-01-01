@@ -194,12 +194,7 @@ fn coda_ok(c1: &str, c2: &str) -> bool {
 /// One-letter proclitics. A [`CLUSTER`] word or a [`STEMS`] entry may follow one.
 const PROCLITICS: [(char, &str); 4] = [('የ', "jə"), ('በ', "bə"), ('ለ', "lə"), ('ከ', "kə")];
 
-/// Words that end in a lexical cluster with `n` or `m`, where the suffix rule
-/// would write `ɨ`. Sources: `ዓይን` `a j n`, `ሕልም` `h ɨ l m`, `ፊልም` `f i l m` in
-/// Wiktionary's pronunciations (WikiPron `amh_ethi_broad`); `ወይን` `wäyn` in
-/// Wiktionary's entry; `ዲዛይን`, `ኦንላይን`, `ዳውን`, `ታይም`, `ፎርም`, `ሪፎርም`,
-/// `ፕላትፎርም` are the English *design*, *online*, *down*, *time*, *form*,
-/// *reform*, *platform*; `የሚገርም` is the type A imperfect of `ገረመ` (`yɨgərm`).
+/// Words that end in a lexical cluster with `n` or `m`, where the suffix rule would write `ɨ`.
 ///
 /// Second group: more forms of type A verbs whose last radical is `m` (the
 /// imperfect and jussive stem ends in the last two radicals, as in `ይሰብር`
@@ -257,10 +252,9 @@ const T_ROW: &str = "ትተቱቲታቴቶቷ";
 /// place it once a suffix follows.
 ///
 /// * The numerals `አምስት` `ስድስት` `ስምንት` (`a mː ɨ s t`, `s ɨ dː ɨ s t`,
-///   `s ɨ mː ɨ n t` in Wiktionary's pronunciations; `ስድስተኛ` is `səddəstäñña`
+///   `ስድስተኛ` is `səddəstäñña`
 ///   in its entry): `አምስተኛ` → `amɨstəɲa`, `ስድስቱ` → `sɨdɨstu`.
-/// * `ትልቅ` (`təlləḳ` in Wiktionary's entry): `tɨlɨkʼ`, `ትልቁ` → `tɨlɨkʼu`.
-/// * `ክርስት-` at the start of a word (`ክርስቲያን` is `krəstiyan` in Wiktionary's
+/// * `ትልቅ`: `tɨlɨkʼ`, `ትልቁ` → `tɨlɨkʼu`.
 ///   entry, `ክርስትና` `k r ɨ s t ɨ nː a` in its pronunciations): `ክርስቶስ` →
 ///   `kɨrɨstos`, like `ቤተክርስቲያን` → `betəkrɨstijan`. After a proclitic the
 ///   syllabifier already gives `-krɨs-`.
@@ -336,7 +330,7 @@ fn stem(w: &[char]) -> (usize, Vec<&'static str>) {
 /// and Extended-A blocks. Only the first is read ([`fidel`]); a letter of the
 /// other three is skipped without splitting the word.
 fn in_run(c: char) -> bool {
-    matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E) && c.is_alphabetic()
+    matches!(c as u32, 0x1200..=0x135A | 0x1380..=0x138F | 0x2D80..=0x2DDF | 0xAB01..=0xAB2E) && crate::chars::letter(c)
 }
 
 /// Phonemes of one run of fidel (one written word). `gem[i]` marks the i-th
@@ -486,15 +480,12 @@ fn at_stem(letters: &[char], i: usize) -> bool {
     }
 }
 
-/// Three consonants between vowels, `V C1 C2 C3V` with `C1` and `C2` bare: where does the `ɨ` go? Either
-/// `VC1.C2ɨ.C3V` (the left-to-right default: `C1` is a coda) or `V.C1ɨC2.C3V` (`C2` is the coda). The split
-/// with the better syllable contact (the larger sonority fall from coda to onset) wins, so `C1` opens with `ɨ`
-/// when `son(C2) - son(C3) > son(C1) - son(C2)`, or when all three are obstruents (the stem keeps its final
-/// cluster: `ንግሥት` `nɨɡɨst`, `ንግሥቶች` → `nɨɡɨstotʃ`): `አፍንጫ` → `afɨntʃʼa`, `እግርጌ` → `ɨɡɨrɡe`, while
-/// `እንግሊዝ` → `ɨnɡɨliz`, `ምክንያት` → `mɨknɨjat` and `እርምጃ` → `ɨrmɨdʒa` keep the default (Wiktionary
-/// `ərməǧǧa`: a tie that is not all obstruents stays left to right). Not when a length
-/// flag is set on any of the three (the gemination rules R1/R2 place the vowel then), when `C2` is `ʔ`/`h`
-/// (no coda), or when the pair would fold into an affricate.
+/// Three consonants between vowels, `V C1 C2 C3V` with `C1` and `C2` bare: where does the `ɨ` go? Either `VC1.C2ɨ.C3V` (the left-to-right default: `C1` is a coda)
+/// or `V.C1ɨC2.C3V` (`C2` is the coda). The split with the better syllable contact (the larger sonority fall from coda to onset) wins, so `C1` opens with `ɨ` when
+/// `son(C2) - son(C3) > son(C1) - son(C2)`, or when all three are obstruents (the stem keeps its final cluster: `ንግሥት` `nɨɡɨst`, `ንግሥቶች` → `nɨɡɨstotʃ`): `አፍንጫ` →
+/// `afɨntʃʼa`, `እግርጌ` → `ɨɡɨrɡe`, while `እንግሊዝ` → `ɨnɡɨliz`, `ምክንያት` → `mɨknɨjat` and `እርምጃ` → `ɨrmɨdʒa` keep the default (a tie that is not all obstruents stays
+/// left to right). Not when a length flag is set on any of the three (the gemination rules R1/R2 place the vowel then), when `C2` is `ʔ`/`h` (no coda), or when
+/// the pair would fold into an affricate.
 ///
 /// The better contact alone decides at the start of a stem, behind a one-letter preposition or `ባለ` `ስለ` `ወደ`
 /// (`at_stem`); inside a stem see the end of the function. `prev`: the vowel before `C1`.
@@ -579,11 +570,11 @@ fn everyday(w: &str) -> Option<Vec<bool>> {
     const WORDS: &str = "እኛ፟ እሱ፟ እሷ፟ እነ፟ሱ፟ ሁሉ፟ ሁሉ፟ም ስድ፟ስት ስም፟ንት አዲ፟ስ አዳ፟ዲስ አለ፟ አሉ፟ አለ፟ው አሉ፟ት አለ፟በ፟ት የለ፟ም የሉ፟ም የላ፟ቸ፟ውም አይደለ፟ም ያለ፟ ያሉ፟ ያለ፟ው ያሉ፟ት ካለ፟ ካሉ፟ ካለ፟ው ካሉ፟ት ባሉ፟ ትል፟ቅ ትል፟ቋ \
         ትን፟ሽ ትን፟ሹ ትናን፟ሽ እና፟ እና፟ም እና፟ንተ ያን፟ን ናቸ፟ው ብቻ፟ ትክክ፟ል ትክክ፟ለኛ፟ በኩ፟ል ከፍ፟ ረጅ፟ም አጭ፟ር ቀላ፟ል ፈጣ፟ን ታላ፟ቅ ውድ፟ ዋና፟ ቀይ፟ ነጭ፟ ቢጫ፟ አስ፟ር እና፟ት አባ፟ት አያ፟ት ብር፟ በር፟ ልብ፟ ውሻ፟ ድመ፟ት ዳቦ፟ ቡና፟ \
         ህግ፟ ህጎ፟ች፟ ህጋ፟ዊ ክሶ፟ች፟ ክል፟ል ውድድ፟ር ጉዳ፟ይ በሽ፟ታ ዝግጅ፟ት ማስረጃ፟ አቅጣጫ፟ አውራጃ፟ ሩጫ፟ ቀጥ፟ታ መጨረ፟ሻ አየ፟ አወ፟ቀ ተመል፟ሶ ተከት፟ሎ መጠበ፟ቅ ይቻ፟ላል ይባ፟ላል ይባ፟ላሉ፟ ይወዳ፟ል ያነባ፟ል አልፈል፟ግም ነፋስ እንደገና ወንድም፟ ምልክ፟ት ድርጅ፟ት ድርጅ፟ቱ ድርጅ፟ቶች ሁለቱ፟ ሁለተ፟ኛ፟ \
-        አለ፟ኝ አለ፟ን አላ፟ት አላ፟ች፟ሁ አለ፟ህ አለ፟ሽ አላ፟ቸ፟ው አለ፟ች፟ አለ፟ብ፟ኝ አለ፟ብ፟ን አለ፟ባ፟ት አለ፟ባ፟ቸ፟ው አለ፟በ፟ት ያለ፟ኝ ያለ፟ን ያላ፟ት ያላ፟ች፟ሁ ያለ፟ህ ያለ፟ሽ ያላ፟ቸ፟ው ያለ፟ች፟ ያለ፟ብ፟ኝ ያለ፟ብ፟ን ያለ፟ባ፟ት ያለ፟ባ፟ቸ፟ው ያለ፟በ፟ት ካለ፟ኝ ካለ፟ን ካላ፟ት ካላ፟ች፟ሁ ካለ፟ህ ካለ፟ሽ ካላ፟ቸ፟ው ካለ፟ች፟ ካለ፟ብ፟ኝ ካለ፟ብ፟ን ካለ፟ባ፟ት ካለ፟ባ፟ቸ፟ው ካለ፟በ፟ት ባለ፟ኝ ባለ፟ን ባላ፟ት ባላ፟ች፟ሁ ባለ፟ህ ባለ፟ሽ ባላ፟ቸ፟ው ባለ፟ች፟ ባለ፟ብ፟ኝ ባለ፟ብ፟ን ባለ፟ባ፟ት ባለ፟ባ፟ቸ፟ው ባለ፟በ፟ት ስላለ፟ኝ ስላለ፟ን ስላላ፟ት ስላላ፟ች፟ሁ ስላለ፟ህ ስላለ፟ሽ ስላላ፟ቸ፟ው ስላለ፟ች ስላለ፟ብ፟ኝ ስላለ፟ብ፟ን ስላለ፟ባ፟ት ስላለ፟ባ፟ቸ፟ው ስላለ፟በ፟ት እንዳለ፟ኝ እንዳለ፟ን እንዳላ፟ት እንዳላ፟ች፟ሁ እንዳለ፟ህ እንዳለ፟ሽ እንዳላ፟ቸ፟ው እንዳለ፟ች እንዳለ፟ብ፟ኝ እንዳለ፟ብ፟ን እንዳለ፟ባ፟ት እንዳለ፟ባ፟ቸ፟ው እንዳለ፟በ፟ት እያለ፟ኝ እያለ፟ን እያላ፟ት እያላ፟ች፟ሁ እያለ፟ህ እያለ፟ሽ እያላ፟ቸ፟ው እያለ፟ች፟ እያለ፟ብ፟ኝ እያለ፟ብ፟ን እያለ፟ባ፟ት እያለ፟ባ፟ቸ፟ው እያለ፟በ፟ት የለ፟ውም የላ፟ትም የለ፟ኝም የለ፟ንም የላ፟ች፟ሁም የለ፟ህም የለ፟ሽም የለ፟በ፟ትም የለ፟ባ፟ቸ፟ውም የለ፟ብ፟ንም የለ፟ች፟ም \
+        አለ፟ኝ አለ፟ን አላ፟ት አላ፟ች፟ሁ አለ፟ህ አለ፟ሽ አላ፟ቸ፟ው አለ፟ች፟ አለ፟ብ፟ኝ አለ፟ብ፟ን አለ፟ባ፟ት አለ፟ባ፟ቸ፟ው ያለ፟ኝ ያለ፟ን ያላ፟ት ያላ፟ች፟ሁ ያለ፟ህ ያለ፟ሽ ያላ፟ቸ፟ው ያለ፟ች፟ ያለ፟ብ፟ኝ ያለ፟ብ፟ን ያለ፟ባ፟ት ያለ፟ባ፟ቸ፟ው ያለ፟በ፟ት ካለ፟ኝ ካለ፟ን ካላ፟ት ካላ፟ች፟ሁ ካለ፟ህ ካለ፟ሽ ካላ፟ቸ፟ው ካለ፟ች፟ ካለ፟ብ፟ኝ ካለ፟ብ፟ን ካለ፟ባ፟ት ካለ፟ባ፟ቸ፟ው ካለ፟በ፟ት ባለ፟ኝ ባለ፟ን ባላ፟ት ባላ፟ች፟ሁ ባለ፟ህ ባለ፟ሽ ባላ፟ቸ፟ው ባለ፟ች፟ ባለ፟ብ፟ኝ ባለ፟ብ፟ን ባለ፟ባ፟ት ባለ፟ባ፟ቸ፟ው ባለ፟በ፟ት ስላለ፟ኝ ስላለ፟ን ስላላ፟ት ስላላ፟ች፟ሁ ስላለ፟ህ ስላለ፟ሽ ስላላ፟ቸ፟ው ስላለ፟ች ስላለ፟ብ፟ኝ ስላለ፟ብ፟ን ስላለ፟ባ፟ት ስላለ፟ባ፟ቸ፟ው ስላለ፟በ፟ት እንዳለ፟ኝ እንዳለ፟ን እንዳላ፟ት እንዳላ፟ች፟ሁ እንዳለ፟ህ እንዳለ፟ሽ እንዳላ፟ቸ፟ው እንዳለ፟ች እንዳለ፟ብ፟ኝ እንዳለ፟ብ፟ን እንዳለ፟ባ፟ት እንዳለ፟ባ፟ቸ፟ው እንዳለ፟በ፟ት እያለ፟ኝ እያለ፟ን እያላ፟ት እያላ፟ች፟ሁ እያለ፟ህ እያለ፟ሽ እያላ፟ቸ፟ው እያለ፟ች፟ እያለ፟ብ፟ኝ እያለ፟ብ፟ን እያለ፟ባ፟ት እያለ፟ባ፟ቸ፟ው እያለ፟በ፟ት የለ፟ውም የላ፟ትም የለ፟ኝም የለ፟ንም የላ፟ች፟ሁም የለ፟ህም የለ፟ሽም የለ፟በ፟ትም የለ፟ባ፟ቸ፟ውም የለ፟ብ፟ንም የለ፟ች፟ም \
         ምቹ፟ እኮ፟ ከዛ፟ ከዚ፟ያ እሳ፟ቸ፟ው ወሎ፟ ጋሻ፟ ውሳ፟ኔ ጥያ፟ቄ ነጋ፟ዴ ጭም፟ር እነ፟ ጉዳ፟ዮች፟ ስደ፟ተኛ፟ \
         ህሊ፟ና ፀጥ፟ታ ተከት፟ለው ተከት፟ላ ተከት፟ለዋል ተከት፟ሏል ተከት፟ለን ጎላ፟ የጎላ፟ ጋብቻ፟ ምትክ፟ ጥይ፟ት ጥይ፟ቶች፟ የሚ፟ባ፟ል በሚ፟ባ፟ል ለሚ፟ባ፟ል ከሚ፟ባ፟ል መከ፟ላከያ መመ፟ሳጠር እሳ፟ቤ ብቸ፟ኛ፟ ትጥ፟ቅ መላ፟ አካ፟ባቢ አካ፟ባቢው አካ፟ባቢዎች፟ ሀሳ፟ብ ሀሳ፟ቡ ሀሳ፟ቦች፟ ውጭ፟ ውጪ፟ የሚ፟ታ፟ወ፟ቅ የሚ፟ታ፟ወ፟ቀው የሚ፟ታ፟ወ፟ቁት የሚ፟ታ፟ወ፟ቁ ይታ፟ወ፟ቃል ሰራ፟ተኛ፟ ሰራ፟ተኛ፟ው ሰራ፟ተኞ፟ች፟ ይጠቁ፟ማል ይጠቁ፟ማሉ፟ ብልሹ፟ ሽብ፟ር ጥሪ፟ ጥንቃ፟ቄ መካ፟ሄድ መካ፟ሄዱ ፍሳ፟ሽ ታላ፟ቁ መመ፟ልከት ቅድ፟ስት መነ፟ሻ ኩ፟ሉ ጦርነ፟ት ጦርነ፟ቱ ጦርነ፟ቶች፟ እያሳ፟የ ባሳለ፟ፍነው ያለ፟ፈው ባለ፟ፈው ድም፟ር ድም፟ሩ ተገነባ፟ የተገነባ፟ የተገነባ፟ው የተገነቡ፟ እየ፟ተገነባ፟ እየ፟ተገነቡ፟ ህገ፟መንግስት ህገ፟መንግስቱ \
-        ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን \
-        ደብዳቤ፟ ዝግጁ፟ ገና፟ ህግ፟ም ህጉ፟";
+        ዮሀን፟ስ መኝ፟ታ ረጃጅ፟ም ዋነ፟ኛ፟ አቋ፟ራጭ ክል፟ሎች፟ ምክክ፟ር ንግግ፟ር ህክ፟ምና፟ አሰ፟ራር ግል፟ ግሌ፟ ግሉ፟ ቅጥ፟ር ይገ፟ባ፟ል ይገ፟ባ፟ቸ፟ዋል ይገ፟ባ፟ዋል ይገ፟ባ፟ናል ይገ፟ባ፟ሀል ይገ፟ባ፟ኛል ታሰ፟ረ ታሰ፟ሩ የታሰ፟ሩ የታሰ፟ሩት የታሰ፟ረው ማሰ፟ብ ለማሰ፟ብ ቆይ፟ቶ ቆየ፟ ቆዩ፟ መቆየ፟ት መቆየ፟ቱ መቆየ፟ቱን ቢባ፟ል ሲባ፟ል እንዲባ፟ል የሚ፟ባ፟ለው የጎደ፟ለ የጎደ፟ለው ይኼን፟ን ኢትዮጵ፟ያ ኢትዮጵ፟ያዊ ኢትዮጵ፟ያውያን \
+        ደብዳቤ፟ ዝግጁ፟ የገና፟ ህግ፟ም ህጉ፟";
     static M: std::sync::OnceLock<std::collections::HashMap<String, Vec<bool>>> = std::sync::OnceLock::new();
     let words = M.get_or_init(|| Gem::parse_table(&WORDS.split_whitespace().map(|w| format!("\t{w}\n")).collect::<String>()));
     with_affixes(words, w)
@@ -591,27 +582,23 @@ fn everyday(w: &str) -> Option<Vec<bool>> {
 
 /// The marks of a listed word that stands behind a preposition or before an ending.
 pub fn with_affixes(words: &std::collections::HashMap<String, Vec<bool>>, w: &str) -> Option<Vec<bool>> {
-    const ENDINGS: &str = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነ፟ት ነ፟ቱ ዋ ዋን ዬ";
+    // without its marks, and whether each letter is long
+    static ENDINGS: std::sync::OnceLock<Vec<(String, Vec<bool>)>> = std::sync::OnceLock::new();
+    let endings = ENDINGS.get_or_init(|| {
+        let list = "ን ም ና ው ውን ዎች፟ ዎች፟ን ዎቹ፟ ዎቹ፟ን ዎቻ፟ቸው ዎቻ፟ችን ዊ ነ፟ት ነ፟ቱ ዋ ዋን ዬ";
+        list.split(' ').map(|e| (e.replace('\u{135F}', ""), e.char_indices().filter(|x| x.1 != '\u{135F}').map(|(i, c)| e[i + c.len_utf8()..].starts_with('\u{135F}')).collect())).collect()
+    });
     // a preposition, and an ending behind a word of three letters or more (ከውሳኔው, የሁለተኛው)
     ["", "የ", "በ", "ለ", "ከ", "እንደ", "ስለ"].iter().find_map(|p| {
         let rest = w.strip_prefix(p)?;
-        let mut f = vec![false; p.chars().count()];
+        let before = || std::iter::repeat_n(false, p.chars().count());
         if let Some(m) = words.get(rest) {
-            f.extend(m);
-            return Some(f);
+            return Some(before().chain(m.iter().copied()).collect());
         }
-        ENDINGS.split(' ').find_map(|e| {
-            let plain = e.replace('\u{135F}', "");
-            let stem = rest.strip_suffix(plain.as_str()).filter(|s| s.chars().count() >= 3)?;
+        endings.iter().find_map(|(e, long)| {
+            let stem = rest.strip_suffix(e.as_str()).filter(|s| s.chars().count() >= 3)?;
             let m = words.get(stem)?;
-            let mut f = f.clone();
-            f.extend(m);
-            for c in e.chars() {
-                match c {
-                    '\u{135F}' => *f.last_mut()? = true,
-                    _ => f.push(false),
-                }
-            }
+            let mut f: Vec<bool> = before().chain(m.iter().copied()).chain(long.iter().copied()).collect();
             // and: -ɨnːa behind a consonant
             if e == "ና" && stem.chars().last().and_then(fidel).is_some_and(|x| x.2.is_empty()) {
                 *f.last_mut()? = true;
@@ -664,8 +651,7 @@ fn regular(l: &[char]) -> Vec<usize> {
             long.push(at);
         }
     }
-    // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their: -ቸው -aʧːəw, and them after a verb (ነገርኳቸው nä́ggärhw-áččäw,
-    // Voigt 2019, Aethiopica 22, on stress in Amharic)
+    // she: ሄደች hedəʧː, ትሄዳለች; you all: -ላችሁ -aʧːɨhu; their: -ቸው -aʧːəw, and them after a verb
     if l[n - 1] == 'ች' && order(l[n - 2]) == "ə" {
         long.push(n - 1);
     }
@@ -710,8 +696,8 @@ fn regular(l: &[char]) -> Vec<usize> {
             long.extend(at);
         }
     }
-    // behind a preposition or not: mutual nouns (ውይይት wɨjɨjːɨt, ቁጥጥር kʼutʼɨtʼːɨr), nouns of manner (አመራር amːərar, አፈፃፀም afːəsʼasʼəm) and
-    // verbal nouns in -e (ውሳኔ wɨsːane, ስያሜ). Recordings of 144 such words have the long consonant in 138 (docs/results/am.md)
+    // behind a preposition or not: mutual nouns (ውይይት wɨjɨjːɨt, ቁጥጥር kʼutʼɨtʼːɨr), nouns of manner (አመራር amːərar, አፈፃፀም afːəsʼasʼəm) and verbal nouns in -e (ውሳኔ
+    // wɨsːane, ስያሜ). Recordings of 144 such words have the long consonant in 138
     for o in [0, usize::from(n > 4 && matches!(l[0], 'የ' | 'በ' | 'ለ' | 'ከ'))] {
         let w = &l[o..];
         let same = |i: usize, j: usize| matches!((fidel(w[i]), fidel(w[j])), (Some(a), Some(b)) if a.0 == b.0 && a.1 == b.1);
@@ -997,14 +983,10 @@ struct Key {
     long: Vec<usize>,
 }
 
-/// Verb rules (optional pack `am-verbs.tsv`, derived from the Armbruster verb tables): unwritten long
-/// consonants of the forms of a verb whose root is in the pack's root list, for roots the word table
-/// does not know. A template is a cell of the verb table (perfect, imperfect, jussive, ...) with the root
-/// radicals as variables; it marks a letter only where at least 90% of the verbs that share the template
-/// agree (type A and type B verbs differ in the imperfect, so there nothing is marked). A word is read
-/// after stripping a prefix chain (`የ በ ለ ከ ስለ እንደ እስከ ወደ እንዲ` + `አል እየ`, or the person-replacing
-/// `ሲ ሚ አይ እንዲ እንዳይ`) and a suffix chain (object and clitic); the person endings of the last radical
-/// come from [`ENDINGS`]. When two readings disagree nothing is marked.
+/// Verb rules (optional pack `am-verbs.tsv`, derived from the Armbruster verb tables): unwritten long consonants of the forms of a verb whose root is in the
+/// pack's root list, for roots the word table does not know. A template is a cell of the verb table (perfect, imperfect, jussive, ...) with the root radicals as
+/// variables. A word is read after stripping a prefix chain (`የ በ ለ ከ ስለ እንደ እስከ ወደ እንዲ` + `አል እየ`, or the person-replacing `ሲ ሚ አይ እንዲ እንዳይ`) and a suffix chain
+/// (object and clitic); the person endings of the last radical come from [`ENDINGS`]. When two readings disagree nothing is marked.
 pub struct Verbs {
     roots: std::collections::HashSet<Vec<String>>,
     keys: Vec<Key>,

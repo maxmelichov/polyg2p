@@ -1,12 +1,10 @@
-// Highland Puebla Nahuatl (Cuetzalan, Zacapoaxtla; north-east Sierra of Puebla, Mexico): a variety with t for tl. Practical spelling: c qu = [k],
-// cu before a vowel and after one at the end of a syllable = [kʷ], hu before and uh after a vowel = [w], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The spellings with k, kw, w,
-// ts and h are read too. Stress on the last syllable but one; a written accent moves it (ijcuacón).
+// Highland Puebla Nahuatl (Cuetzalan, Zacapoaxtla; north-east Sierra of Puebla, Mexico): a variety with t for tl. Practical spelling: c qu = [k], cu before a
+// vowel and after one at the end of a syllable = [kʷ], hu before and uh after a vowel = [w], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], j = [h]. The spellings with k, kw,
+// w, ts and h are read too. Stress on the last syllable but one; a written accent moves it (ijcuacón).
 // Not written: long vowels (macrons are read), the glottal stop, and the voiceless l w n at the end of a word.
-// Sources: SIL México, "Pistas ortográficas del náhuatl" (all spellings of each phoneme), "Silabación y acento en el náhuatl"; Wikipedia "Sierra
-// Puebla Nahuatl" (sounds, n before k); es.wikipedia "Náhuatl de la Sierra Norte de Puebla" (voiceless finals, h and the glottal stop).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=azzNT), put together by the same pattern. A hundred by itself is also macuilpoal, five twenties; hundreds and thousands
-// above are Spanish loans. 17 is not there: formed like 12. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. A hundred by itself is also macuilpoal, five twenties; hundreds and thousands above are Spanish loans. 17 is not there: formed
+// like 12. Zero is Spanish.
 name = Highland Puebla Nahuatl
 alias = azz-mx
 script = Latn

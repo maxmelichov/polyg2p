@@ -1,15 +1,11 @@
-// Scots (Lowland Scots), the literary spelling. There is no official standard; the file reads the usual spellings of the older and the
-// newer kind (guid, hoose / house, nicht, wrocht, -ie / -y). Values of Central Scots where dialects differ: guid ɡɪd, puir peːr, law lɔː.
-// Sources: Wikipedia "Modern Scots" (letters, digraphs, silent letters), "Phonological history of Scots" (Aitken's 19 vowels,
-// the Scottish Vowel Length Rule: long before r v ð z ʒ and at the end of a word);
-// scots-online.org, "Numbers", "Pronunciation" (word stress), "Spelling Guide" (dule bure u, ay əi, silent t of fochten thristle), and C. Young, "Scots Learners' Grammar" (number words, fower hunner an fowertie fower).
-// -ei at the end is the əi of the Southern dialects (threi, trei: Wikipedia "Southern Scots").
-// Stress: on the root, usually the first syllable; many Romance words keep their own (scots-online.org). So not on the prefixes a- be- de- re-
-// pre- pro- for- the-, whose vowel is ə, and before -tion, -sion as in English.
+// Scots (Lowland Scots), the literary spelling. There is no official standard; the file reads the usual spellings of the older and the newer kind (guid, hoose /
+// house, nicht, wrocht, -ie / -y). Values of Central Scots where dialects differ: guid ɡɪd, puir peːr, law lɔː.
+// -ei at the end is the əi of the Southern dialects (threi, trei).
+// Stress: on the root, usually the first syllable; many Romance words keep their own. So not on the prefixes a- be- de- re- pre- pro- for- the-, whose vowel is
+// ə, and before -tion, -sion as in English.
 name = Scots
 alias = lallans doric scots-leid
 script = Latn
-gold = sco_latn_broad
 decimal = pynt
 thousands = ,
 
@@ -112,7 +108,7 @@ ey > i / {V}{C}_# | {V}{C}{C}_# | {V}{C}{C}{C}_# | {V}{C}{C}{C}_#
 i > ɪ
 i > ɪ / {V}{C}*[ts]_ve#                             // active, native, expensive: no stress on it
 i > ɘ i̯ / #{C}_{C}le# | #{C}{C}_{C}le# | _{C}e# | _{C}es# | _{D}e# | _{C}ed# | _re{C}
-// mind and kind do not rhyme with find, bind (spelling guide of scots-online.org)
+// mind and kind do not rhyme with find, bind
 i > ɘ i̯ / #[km]_nd(s|it|in|er|ly)?#
 i > ɘ i̯ / #wh_les |#f_ve | #h_ve | #n_ne | #l_ve | #dr_ve | #str_ve | #thr_ve
 i > ɘ i̯ / #{C}_ld# | #{C}_gh# | _gh
@@ -275,9 +271,8 @@ first
 [final]
 // the first half of the diphthong of five, my, bide
 ɘ > ə
-// the second part of aff- and up- and of the reflexive pronouns (imsel, thersel) keeps its vowel: it is the root, which has the stress, and sel
-// is a word of its own (scots-online.org "Pronunciation", "Reflexive pronouns"): signs that [final] turns back
-// vowels without stress: a o e are ə, before the r l n of the next syllable too; i is ɪ
+// the second part of aff- and up- and of the reflexive pronouns (imsel, thersel) keeps its vowel: it is the root, which has the stress, and sel is a word of its
+// own: signs that [final] turns back vowels without stress: a o e are ə, before the r l n of the next syllable too; i is ɪ
 %ɔ > ə / _{P}
 %a > ə / _{P}
 %ɛ > ə / _{P}

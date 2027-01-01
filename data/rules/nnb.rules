@@ -1,10 +1,10 @@
-// Nande (Kinande, Olhuyira; Beni and Lubero, DR Congo).
-// Source, read 2026-12-24: N. M. Mutaka, Kinande: A Grammar Sketch, https://afranaphproject.afranaphdatabase.com/images/stories/downloads/casefiles/KinandeGS.pdf: the letters whose sound is not that of the letter: b is the fricative, bh b,
-// g the fricative (g only after a nasal), t alveolar, th dental, lh the flap before a o u, l the same flap before e and i, ny. Nine vowels: i̧ u̧ (tense) against i u, and e o, which are ɛ ɔ but e o when i̧ or u̧ follows in the word.
-// https://en.wikipedia.org/wiki/Nande_language names the sounds: β ɣ, ɾ for the flap, t͡s, ɪ ʊ for plain i u. The alphabet with i̧ u̧ ts: https://fr.wikipedia.org/wiki/Kinande. į ų are read as i̧ u̧. c j sh are found in loans only. gh tsh kh of the everyday spelling (proverbs on that English page) are read ɣ t͡ʃ k: our reading.
-// Tone: ´ high, ^ falling, ˇ rising; low has no mark and is not shown. The long vowel of the syllable before the last is left to the reader: it depends on the phrase.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nande.htm (N. M. Mutaka): 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 are built like 30 to 90 and what follows a hundred or a thousand like 11: our guess. From 3000 on numbers are read in French.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Nande (Kinande, Olhuyira; Beni and Lubero, DR Congo). Nine vowels: β ɣ, ɾ for the flap, t͡s, ɪ ʊ for plain i u. į ų are read as i̧ u̧. c j sh are found in
+// loans only. gh tsh kh of the everyday spelling (proverbs on that English page) are read ɣ t͡ʃ k: our reading.
+// Tone: ´ high, ^ falling, ˇ rising; low has no mark and is not shown. The long vowel of the syllable before the last is left to the reader: it depends on the
+// phrase.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900 are built like 30 to 90 and what follows a hundred or a thousand like 11: our guess. From 3000 on
+// numbers are read in French.
+// No word for zero was found. 0 is read in French; this is our choice.
 name = Nande
 alias = kinande yira olhuyira ndandi
 script = Latn

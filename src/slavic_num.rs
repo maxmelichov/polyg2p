@@ -853,8 +853,7 @@ fn one_before(lang: Lang, gov: &str, w: &str) -> Option<&'static str> {
     })
 }
 
-/// Is `w` the accusative singular of a feminine noun (книгу, godzinę, minutu)? `data/one_forms.tsv` has the words of running text;
-/// the nouns that the CLDR counts or the program writes are known by their nominative. hr and bs read the row of sr.
+/// Is `w` the accusative singular of a feminine noun (книгу, godzinę, minutu)? `data/one_forms.tsv` has the words of running text. hr and bs read the row of sr.
 pub(crate) fn fem_accusative(lang: Lang, w: &str) -> bool {
     let (end, nominative) = match w.chars().last() {
         Some('у') => ('у', 'а'),
@@ -869,7 +868,6 @@ pub(crate) fn fem_accusative(lang: Lang, w: &str) -> bool {
     let lang = if matches!(lang, Lang::Hr | Lang::Bs) { Lang::Sr } else { lang };
     let nominative = format!("{}{nominative}", &w[..w.len() - end.len_utf8()]);
     let own = |l| crate::counted::known(l, &nominative, true) == Some('f');
-    // the units of time of the CLDR, which has no genders for be
     let time = lang == Lang::Be && matches!(w, "гадзіну" | "хвіліну" | "секунду");
     time || one_forms().contains_key(&(lang, "*", w)) || own(lang) || lang == Lang::Sr && own(Lang::Hr)
 }
@@ -894,19 +892,21 @@ fn counted_case(lang: Lang, what: &'static str, w: &str) -> bool {
 pub(crate) fn genitive_of_one(lang: Lang, w: &str) -> bool {
     let lang = if matches!(lang, Lang::Hr | Lang::Bs) { Lang::Sr } else { lang };
     // (the words of sk sl hr are few: studenta, učitelja)
-    let person = matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl | Lang::Sr) && w.chars().count() > 5 && ["enta", "iteľa", "ateľa", "itelja", "atelja"].iter().any(|e| w.ends_with(e));
-    person || counted_case(lang, "one", w) || matches!(lang, Lang::Ru | Lang::Be) && w.ends_with(['а', 'я']) && crate::counted::known(lang, w, true) == Some('m')
+    let person = matches!(lang, Lang::Cs | Lang::Sk | Lang::Sl | Lang::Sr) && w.chars().count() > 5 && ["enta", "iteľa", "ateľa", "itelja", "atelja"].iter().any(|e| w.ends_with(e))
+        || lang == Lang::Uk && w.chars().count() > 5 && ["ента", "ителя"].iter().any(|e| w.ends_with(e));
+    person || counted_case(lang, "one", w) || matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && w.ends_with(['а', 'я']) && crate::counted::known(lang, w, true) == Some('m')
 }
 
-/// ru be: nominative to accusative, where only the feminine differs: двадцать одна тысяча, двадцать одну тысячу.
+/// ru uk be: nominative to accusative, where only the feminine differs: двадцать одна тысяча, двадцать одну тысячу.
 fn accusative_thousand(lang: Lang, w: &str) -> String {
     let (one, one_a) = if lang == Lang::Be { ("адна", "адну") } else { ("одна", "одну") };
+    let (thousand, thousand_a) = if lang == Lang::Uk { ("тисяча", "тисячу") } else { ("тысяча", "тысячу") };
     let words: Vec<&str> = w.split(' ').collect();
-    let at = words.iter().position(|&x| x == "тысяча");
-    words.iter().enumerate().map(|(i, &x)| if Some(i) == at { "тысячу" } else if x == one && at == Some(i + 1) { one_a } else { x }).collect::<Vec<_>>().join(" ")
+    let at = words.iter().position(|&x| x == thousand);
+    words.iter().enumerate().map(|(i, &x)| if Some(i) == at { thousand_a } else if x == one && at == Some(i + 1) { one_a } else { x }).collect::<Vec<_>>().join(" ")
 }
 
-/// ru be: verbs (and ru должен) with a measure in the accusative that cannot be taken for their subject: стоит тысячу рублей. The verbs of
+/// ru uk be: verbs (and ru должен, uk винен) with a measure in the accusative that cannot be taken for their subject: стоит тысячу рублей. The verbs of
 /// `data/counted_case.tsv` are those with an object.
 fn measures(lang: Lang, w: &str) -> bool {
     match lang {
@@ -915,6 +915,11 @@ fn measures(lang: Lang, w: &str) -> bool {
                 && ["ит", "ят", "ил", "ила", "ило", "или", "ает", "ают", "ал", "ала", "ало", "али", "жит", "жат", "ёл", "ел", "ла", "ли", "ыл", "илась", "илось", "ился", "ились", "ить", "ать"].iter().any(|e| w.ends_with(e))
                 && !matches!(w, "весел" | "вместе" | "прошли")
             || matches!(w, "длится" | "длятся" | "прошли" | "продолжается" | "продолжался" | "продолжалась" | "продолжалось"),
+        Lang::Uk => matches!(
+            w,
+            "винен" | "винна" | "винні" | "важить" | "важать" | "важив" | "важила" | "складає" | "складають" | "становить" | "становлять" | "становив" | "становила" | "налічує" | "налічують" | "налічував"
+                | "триває" | "тривав" | "тривала" | "тривало" | "перевищує" | "містить" | "вміщує" | "пройшов" | "пройшла" | "пройшли" | "проїхав" | "проїхала" | "проїхали" | "прожив" | "прожила" | "прожили"
+        ),
         _ => matches!(
             w,
             "вінен" | "вінна" | "вінны" | "павінен" | "павінна" | "павінны" | "важыць" | "важаць" | "важыў" | "складае" | "складаюць" | "склаў" | "склала" | "налічвае" | "налічваюць"
@@ -923,12 +928,28 @@ fn measures(lang: Lang, w: &str) -> bool {
     }
 }
 
-/// ru стоит, be каштуе: a price, not what stands there.
+/// The case of an ordinal before a noun whose things have numbers, in a singular that a cardinal cannot stand before: студент 1 курса, в 5 классе,
+/// на 2 поверсі. ru 2, 3, 4 курса may be a count and stay one.
+fn numbered(lang: Lang, w: &str, n: u64) -> Option<Form> {
+    let counts = (2..=4).contains(&(n % 10)) && !(12..=14).contains(&n);
+    match lang {
+        Lang::Ru if matches!(w, "курса" | "класса" | "этажа") && !counts => Some(Form::G),
+        Lang::Ru if matches!(w, "курсе" | "классе" | "этаже") => Some(Form::L),
+        Lang::Uk if matches!(w, "курсу" | "класу" | "поверху") => Some(Form::G),
+        Lang::Uk if matches!(w, "курсі" | "класі" | "поверсі") => Some(Form::L),
+        Lang::Be if matches!(w, "курса" | "класа" | "паверха") => Some(Form::G),
+        Lang::Be if matches!(w, "курсе" | "класе" | "паверсе") => Some(Form::L),
+        _ => None,
+    }
+}
+
+/// ru стоит, uk коштує, заплатив, be каштуе: a price, not what stands there.
 fn costs(w: &str) -> bool {
-    matches!(w, "стоит" | "стоят" | "стоил" | "стоила" | "стоило" | "стоили" | "стоить" | "каштуе" | "каштуюць" | "каштаваў" | "каштавала" | "каштавалі" | "каштаваць")
+    matches!(w, "стоит" | "стоят" | "стоил" | "стоила" | "стоило" | "стоили" | "стоить" | "коштує" | "коштують" | "коштував" | "коштувала" | "коштувало" | "коштували" | "коштувати" | "коштуватиме" | "коштуватимуть" | "платить" | "платив" | "платила" | "платили" | "плачу" | "заплатив" | "заплатила" | "заплатили"
+        | "заплатить" | "заплачу" | "сплатив" | "сплатила" | "сплатили" | "заробляє" | "заробляю" | "заробляв" | "заробляла" | "заробив" | "заробила" | "заробили" | "каштуе" | "каштуюць" | "каштаваў" | "каштавала" | "каштавалі" | "каштаваць")
 }
 fn money(w: &str) -> bool {
-    ["рубл", "доллар", "евро", "иен", "йен", "гривен", "фунт", "крон", "франк", "юан", "тенге", "злот", "песо", "песет", "марок", "лир", "цент", "копеек", "бакс", "динар", "рупи", "вон", "тугрик", "рубл", "долар", "еўра", "грыв", "цэнт", "капе"].iter().any(|s| w.starts_with(s))
+    ["рубл", "доллар", "евро", "євро", "єн", "иен", "йен", "гривен", "фунт", "крон", "франк", "юан", "тенге", "злот", "песо", "песет", "марок", "лир", "цент", "копеек", "бакс", "динар", "рупи", "вон", "тугрик", "рубл", "долар", "еўра", "грыв", "цэнт", "капе"].iter().any(|s| w.starts_with(s))
 }
 
 /// A word between the verb and its number: дал ему уже почти 1000.
@@ -937,6 +958,10 @@ fn between(lang: Lang, w: &str) -> bool {
         Lang::Ru => matches!(
             w,
             "мне" | "тебе" | "ему" | "ей" | "нам" | "вам" | "им" | "себе" | "уже" | "ещё" | "еще" | "почти" | "примерно" | "приблизительно" | "только" | "лишь" | "всего" | "целых" | "ровно" | "аж" | "сразу" | "даже" | "это" | "здесь" | "там"
+        ),
+        Lang::Uk => matches!(
+            w,
+            "мені" | "тобі" | "йому" | "їй" | "нам" | "вам" | "їм" | "собі" | "вже" | "уже" | "ще" | "майже" | "приблизно" | "тільки" | "лише" | "всього" | "усього" | "цілих" | "рівно" | "аж" | "одразу" | "відразу" | "навіть" | "це" | "тут" | "там" | "щонайменше" | "принаймні"
         ),
         _ => matches!(w, "мне" | "табе" | "яму" | "ёй" | "нам" | "вам" | "ім" | "сабе" | "ужо" | "яшчэ" | "амаль" | "прыкладна" | "толькі" | "усяго" | "цэлых" | "роўна" | "адразу" | "нават"),
     }
@@ -1249,7 +1274,7 @@ impl Pass<'_> {
         false
     }
 
-    /// ru be: does the number at `i` stand in the accusative, with nothing in its own noun to show it (`купил 1000 книг`, `через 1000 лет`)?
+    /// ru uk be: does the number at `i` stand in the accusative, with nothing in its own noun to show it (`купил 1000 книг`, `через 1000 лет`)?
     /// Only where the words before it settle that; the subject (`пришло 1000 человек`) and all that is not clear keep the nominative.
     fn accusative(&self, i: usize, n: u64) -> bool {
         let lang = self.lang;
@@ -1260,15 +1285,15 @@ impl Pass<'_> {
         };
         let last = n % 10;
         // упоминается 1118 раз, 1000 лет назад, не видел
-        if matches!(noun, "раз" | "разоў") || matches!(noun, "лет" | "гадоў") && matches!(self.word(k + 1), "назад" | "тому" | "таму" | "не") {
+        if matches!(noun, "раз" | "разів" | "разоў") || matches!(noun, "лет" | "років" | "гадоў") && matches!(self.word(k + 1), "назад" | "тому" | "таму" | "не") {
             return true;
         }
         let counted = genitive_plural(lang, noun)
             || money(noun)
             || lang == Lang::Be && noun.chars().count() > 4 && noun.ends_with(['ў', 'к'])
-            || noun.chars().count() == 3 && !noun.ends_with(['а', 'е', 'ё', 'и', 'і', 'о', 'у', 'ы', 'э', 'ю', 'я', 'ь', 'й', 'ў']) && !matches!(noun, "под" | "над" | "без" | "как" | "чем" | "так" | "там" | "тут" | "вот" | "нет" | "пад" | "чым" | "няў" | "год" | "был" | "том")
+            || noun.chars().count() == 3 && !noun.ends_with(['а', 'е', 'ё', 'и', 'і', 'о', 'у', 'ы', 'э', 'ю', 'я', 'є', 'ї', 'ь', 'й', 'ў']) && !matches!(noun, "під" | "між" | "від" | "вже" | "був" | "рік" | "раз" | "под" | "над" | "без" | "как" | "чем" | "так" | "там" | "тут" | "вот" | "нет" | "пад" | "чым" | "няў" | "год" | "был" | "том")
             || noun.chars().count() > 4 && noun.ends_with("ий")
-            || matches!(noun, "ієн" | "миль" | "міль" | "недель" | "еўра" | "км" | "кг" | "м" | "г" | "руб")
+            || matches!(noun, "ієн" | "єн" | "євро" | "осіб" | "грн" | "миль" | "міль" | "недель" | "еўра" | "км" | "кг" | "м" | "г" | "руб")
             || (1..=4).contains(&last) && !(11..=14).contains(&(n % 100)) && noun.chars().count() > 3 && noun.ends_with(['а', 'я', 'ы', 'и', 'і', 'ь']);
         // смотрел 1917, в 1492 Антонио: a year or a name
         if !counted && (self.t.get(k).is_some_and(|t| t.k == K::Word) && preposition(lang, self.word(k)).is_none() && !conjunction(lang, self.word(k)) || (1100..2100).contains(&n) && n % 100 != 0) {
@@ -1288,22 +1313,22 @@ impl Pass<'_> {
             j -= if matches!(gov, "мере" | "меры") { 3.min(j) } else { 2 };
         }
         let gov = self.prev(j, 1);
-        let far = matches!(noun, "метров" | "километров" | "миль" | "шагов" | "км" | "м" | "метраў" | "кіламетраў" | "міль" | "крокаў");
+        let far = matches!(noun, "метров" | "километров" | "миль" | "шагов" | "км" | "м" | "метрів" | "кілометрів" | "кроків" | "метраў" | "кіламетраў" | "міль" | "крокаў");
         match (lang, gov) {
-            (Lang::Ru, "через" | "спустя" | "сквозь" | "про") | (Lang::Be, "праз" | "пра" | "скрозь") => return true,
-            (_, "за" | "на") | (Lang::Ru, "под") | (Lang::Be, "пад") => return counted || self.word(k).is_empty() && n % 100 == 0,
+            (Lang::Ru, "через" | "спустя" | "сквозь" | "про") | (Lang::Uk, "через" | "крізь" | "про" | "понад") | (Lang::Be, "праз" | "пра" | "скрозь") => return true,
+            (_, "за" | "на") | (Lang::Ru, "под") | (Lang::Uk, "під") | (Lang::Be, "пад") => return counted || self.word(k).is_empty() && n % 100 == 0,
             // увеличить в 1000 раз; в тысяче километров от is a place
-            (Lang::Ru, "в" | "во") | (Lang::Be, "у" | "ў" | "ва") => {
-                let size = ["длин", "высот", "глубин", "ширин", "рассто", "дистанци", "пут", "марш", "поход", "падарож", "шлях", "даўжын", "вышын", "глыбін", "шырын", "адлегласц"].iter().any(|s| self.prev(j, 2).starts_with(s));
+            (Lang::Ru, "в" | "во") | (Lang::Uk, "у" | "в" | "уві") | (Lang::Be, "у" | "ў" | "ва") => {
+                let size = ["длин", "высот", "глубин", "ширин", "рассто", "дистанци", "пут", "марш", "поход", "падарож", "шлях", "даўжын", "вышын", "глыбін", "шырын", "адлегласц", "довжин", "висот", "глибин", "відстан", "подорож", "похід", "поход"].iter().any(|s| self.prev(j, 2).starts_with(s));
                 return counted && (!far || size);
             }
             _ => {}
         }
         // возьму с вас 1000, заплатил за это 1000
-        let pair = matches!(self.prev(j, 2), "у" | "ў") || matches!(self.prev(j, 2), "с" | "за" | "от" | "на" | "для" | "з" | "ад")
-            && matches!(gov, "вас" | "него" | "меня" | "это" | "неё" | "нее" | "них" | "тебя" | "нас" | "мяне" | "цябе" | "яго" | "яе" | "гэта" | "іх");
+        let pair = matches!(self.prev(j, 2), "у" | "ў") || matches!(self.prev(j, 2), "с" | "за" | "от" | "на" | "для" | "з" | "від" | "ад")
+            && matches!(gov, "вас" | "него" | "меня" | "это" | "неё" | "нее" | "них" | "тебя" | "нас" | "мяне" | "цябе" | "яго" | "яе" | "гэта" | "іх" | "нього" | "мене" | "це" | "неї" | "тебе");
         let verb = if pair { self.prev(j, 3) } else { gov };
-        let people = matches!(noun, "человек" | "людей" | "чалавек" | "людзей");
+        let people = matches!(noun, "человек" | "людей" | "осіб" | "чоловік" | "чалавек" | "людзей");
         if costs(verb) {
             return noun.is_empty() || money(noun);
         }
@@ -1311,17 +1336,20 @@ impl Pass<'_> {
         if lang == Lang::Ru && matches!(noun, "лет" | "часов" | "минут" | "секунд" | "дней" | "ночей" | "недель" | "месяцев") && ["жив", "жил", "правил", "существ", "просуществ", "работа", "спал", "спит", "ждал", "ждёт", "ждет", "ждём", "жду"].iter().any(|s| verb.starts_with(s)) {
             return true;
         }
+        if lang == Lang::Uk && matches!(noun, "років" | "годин" | "хвилин" | "секунд" | "днів" | "ночей" | "тижнів" | "місяців") && ["жив", "жил", "живе", "правив", "правила", "існу", "проіснув", "працю", "спав", "спить", "спала", "чека"].iter().any(|s| verb.starts_with(s)) {
+            return true;
+        }
         // его видели 1000 человек: who did it, or whom they saw
-        if people && ["ли", "лі", "ют", "ут", "ят", "ат", "юць", "уць", "яць", "аць"].iter().any(|e| verb.ends_with(e)) && !matches!(self.prev(j, 2), "они" | "мы" | "вы" | "яны") {
+        if people && ["ли", "лі", "ют", "ут", "ят", "ат", "ють", "уть", "ять", "ать", "юць", "уць", "яць", "аць"].iter().any(|e| verb.ends_with(e)) && !matches!(self.prev(j, 2), "они" | "мы" | "вы" | "вони" | "ми" | "ви" | "яны") {
             return false;
         }
         // (в зал прошли 1000 человек)
         // обслужила, погубить: the feminine of the past and an infinitive, whatever the verb; могут приехать 1000 гостей
         let long = verb.chars().count();
-        if long > 6 && !people && ["ала", "яла", "ила", "ела", "ыла", "іла"].iter().any(|e| verb.ends_with(e))
-            || long > 5 && !people && ["ать", "ять", "ить", "еть", "нуть", "аць", "яць", "іць", "ець"].iter().any(|e| verb.ends_with(e))
-                && !matches!(verb, "кровать" | "печать" | "память" | "девять" | "десять" | "двадцать" | "тридцать" | "дзевяць" | "дзесяць")
-                && !matches!(self.prev(j, 2), "может" | "могут" | "могло" | "могли" | "можа" | "могуць")
+        if long > 6 && !people && ["ала", "яла", "ила", "ела", "ыла", "іла", "ула"].iter().any(|e| verb.ends_with(e))
+            || long > 5 && !people && (if lang == Lang::Uk { &["ати", "яти", "ити", "іти", "їти", "ути"][..] } else { &["ать", "ять", "ить", "еть", "нуть", "аць", "яць", "іць", "ець"] }).iter().any(|e| verb.ends_with(e))
+                && !matches!(verb, "кровать" | "печать" | "память" | "девять" | "десять" | "двадцать" | "тридцать" | "двадцяти" | "тридцяти" | "дзевяць" | "дзесяць")
+                && !matches!(self.prev(j, 2), "может" | "могут" | "могло" | "могли" | "може" | "можуть" | "можа" | "могуць")
         {
             return true;
         }
@@ -1334,6 +1362,7 @@ impl Pass<'_> {
         let k = self.after(i);
         let of: (&str, &str, &[&str]) = match lang {
             Lang::Ru => ("один", "одного", &["ого", "его"]),
+            Lang::Uk => ("один", "одного", &["ого", "його"]),
             Lang::Be => ("адзін", "аднаго", &["ага", "яга", "ога"]),
             Lang::Pl => ("jeden", "jednego", &["ego"]),
             Lang::Cs => ("jeden", "jednoho", &["ého", "ího"]),
@@ -1350,7 +1379,7 @@ impl Pass<'_> {
         }
         // жизни 141 человека depends on the noun: ста сорока одного. After a verb only the last word changes
         let p = self.prev(i, 1);
-        if matches!(lang, Lang::Ru | Lang::Be) && !p.is_empty() && !between(lang, p) && !counted_case(lang, "object", p) {
+        if matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && !p.is_empty() && !between(lang, p) && !counted_case(lang, "object", p) {
             return card(lang, n, G, Gen::M);
         }
         let w = card(lang, n, N, Gen::M)?;
@@ -1678,6 +1707,9 @@ impl Pass<'_> {
                     return Some((ordinal(lang, n, o)?, tok.e));
                 }
             }
+            if adjacent && (1..100).contains(&n) && let Some(o) = numbered(lang, w1, n) {
+                return Some((ordinal(lang, n, o)?, tok.e));
+            }
             if (1000..2200).contains(&n) && self.months().contains(&p1) {
                 return Some((ordinal(lang, n, Form::G)?, tok.e));
             }
@@ -1743,20 +1775,25 @@ impl Pass<'_> {
                 _ => ("одна", "одну"),
             };
             let w = format!("{}{b}", w.strip_suffix(a)?);
-            return Some((if matches!(lang, Lang::Ru | Lang::Be) { accusative_thousand(lang, &w) } else { w }, tok.e));
+            return Some((if matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) { accusative_thousand(lang, &w) } else { w }, tok.e));
         }
-        if one && c == N && lang != Lang::Uk && let Some(w) = self.of_one(i, n) {
+        if one && c == N && let Some(w) = self.of_one(i, n) {
             return Some((w, tok.e));
         }
         // каждый заплатил по 1000 рублей
-        if n == 1000 && matches!((lang, self.prev(i, 1)), (Lang::Ru, "по") | (Lang::Be, "па")) && matches!(c, N | G) && self.word(i + 1).chars().count() > 2 {
+        if n == 1000 && matches!((lang, self.prev(i, 1)), (Lang::Ru | Lang::Uk, "по") | (Lang::Be, "па")) && matches!(c, N | G) && self.word(i + 1).chars().count() > 2 {
             return Some((card(lang, n, D, Gen::M)?, tok.e));
         }
         // купил 1000 книг, 21 000 рублей
-        if c == N && matches!(lang, Lang::Ru | Lang::Be) && n / 1000 % 10 == 1 && n / 1000 % 100 != 11 && self.accusative(i, n) {
+        if c == N && matches!(lang, Lang::Ru | Lang::Uk | Lang::Be) && n / 1000 % 10 == 1 && n / 1000 % 100 != 11 && self.accusative(i, n) {
             let w = accusative_thousand(lang, &card(lang, n, N, g)?);
-            // (be reads 1000 alone as адна тысяча)
-            return Some((if lang == Lang::Be && n == 1000 { format!("адну {w}") } else { w }, tok.e));
+            // (uk and be read 1000 alone as одна тисяча, адна тысяча)
+            let one = match lang {
+                Lang::Uk => "одну ",
+                Lang::Be => "адну ",
+                _ => "",
+            };
+            return Some((if n == 1000 { format!("{one}{w}") } else { w }, tok.e));
         }
         if (c, g) == (N, Gen::M) && !bare_thousand {
             return None;
@@ -1886,8 +1923,8 @@ impl Pass<'_> {
         Some((format!("{}{}", compound(lang, n)?, w.raw), w.e))
     }
 
-    /// Russian `до 1,5`, `за 1,5 км`: a decimal fraction after a preposition. Every part of it inflects (ru.wikipedia, "Имя числительное в
-    /// русском языке"), its unit is in the genitive singular. In the nominative it stays in digits for `ru.rs`.
+    /// Russian `до 1,5`, `за 1,5 км`: a decimal fraction after a preposition. Every part of it inflects, its unit is in the genitive singular. In the nominative it
+    /// stays in digits for `ru.rs`.
     fn decimal(&self, i: usize, n: u64) -> Option<(String, usize)> {
         let part = self.t.get(i + 2)?;
         let K::Num(f) = part.k else { return None };
@@ -2643,6 +2680,9 @@ mod tests {
             ("с 1941 по 1945 годы", "с тысяча девятьсот сорок первого по тысяча девятьсот сорок пятый годы"),
             ("с XV по XVII век", "с пятнадцатого по семнадцатый век"),
             ("к XVI–XVII векам", "к шестнадцатому–семнадцатому векам"),
+            ("студент 1 курса, ученик 5 класса", "студент первого курса, ученик пятого класса"),
+            ("на 21 этаже", "на двадцать первом этаже"),
+            ("3 класса", "3 класса"),
         ]);
     }
 
@@ -2665,6 +2705,18 @@ mod tests {
             ("2 програми", "дві програми"),
             ("з 3 кілограмами", "з трьома кілограмами"),
             ("з 3 тиграми", "з трьома тиграми"),
+            ("купив 1000 книг", "купив одну тисячу книг"),
+            ("заплатив 21000 гривень", "заплатив двадцять одну тисячу гривень"),
+            ("заробила 1500 доларів", "заробила тисячу п'ятсот доларів"),
+            ("через 1000 років", "через одну тисячу років"),
+            ("понад 1000 книжок", "понад одну тисячу книжок"),
+            ("Прийшло 1000 людей", "Прийшло 1000 людей"),
+            ("по 1000 гривень", "по тисячі гривень"),
+            ("бачу 1 студента", "бачу одного студента"),
+            ("бачу 21 студента", "бачу двадцять одного студента"),
+            ("1 питання", "одне питання"),
+            ("студент 1 курсу", "студент першого курсу"),
+            ("на 2 поверсі", "на другому поверсі"),
         ]);
         check(Lang::Be, &[
             ("2 хвіліны", "дзве хвіліны"),
@@ -2674,6 +2726,7 @@ mod tests {
             ("№5", "нумар 5"),
             ("5 мая", "пятага мая"),
             ("3-га", "трэцяга"),
+            ("студэнт 1 курса", "студэнт першага курса"),
             ("у 2020 г. ён", "у дзве тысячы дваццатым годзе ён"),
             ("і г.д.", "і гэтак далей."),
         ]);

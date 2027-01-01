@@ -1,7 +1,6 @@
 // Bine (Western Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: "Bine phonemes" (Workpapers in Papua New Guinea Languages 22, 1977; Rosetta Project, archive.org: table of phonemes, sounds and letters); Wikipedia "Bine language".
 // c is the glottal stop, j dʒ, ä æ, ng ŋ (the older of the two spellings in the table), r a flap; double vowels are long.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Bine
 alias = bine
 script = Latn

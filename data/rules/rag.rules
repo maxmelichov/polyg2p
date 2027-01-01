@@ -1,9 +1,10 @@
 // Logooli (Lulogooli, Maragoli; Kenya), the usual spelling with the letters of Swahili.
-// Sources, read 2026-12-23: https://logoori.netlify.app/writingthelogoorilanguage (D. Odden: seven vowels in five letters, i for i and ɪ, u for u and ʊ; long vowels doubled; ny ɲ; tone never written; l and r not told apart by all writers).
-// A single l is said like r, ll is a clear l there. The page has no table of consonants: ch j sh ts dz kw gw ng' v z are read as in Swahili and its neighbours, our reading.
-// Vowels before m n with a consonant are mostly long, by a rule the first source calls very complicated: not shown. e and o are ɛ and ɔ in most descriptions of the seven vowels; the sources here name no sign, so e o.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Logooli.htm (C. Kendall): 1 to 30, the tens, 100, 200, 1000, 2000, from six on Swahili words; 300 and more and what follows a hundred are our guess.
-// No word for zero was found. 0 is read in Swahili; this is our choice, no source for the language says so.
+// A single l is said like r, ll is a clear l there. The page has no table of consonants: ch j sh ts dz kw gw ng' v z are read as in Swahili and its neighbours,
+// our reading.
+// Vowels before m n with a consonant are mostly long, by a rule the first source calls very complicated: not shown. e and o are ɛ and ɔ in most descriptions of
+// the seven vowels; the sources here name no sign, so e o.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000, from six on Swahili words; 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in Swahili; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Swahili.
 name = Logooli
 alias = maragoli lulogooli logoori luragooli

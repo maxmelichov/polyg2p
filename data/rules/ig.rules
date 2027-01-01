@@ -1,14 +1,10 @@
 // Igbo (standard, Nigeria), Ọnwụ orthography.
-// Source: Wikipedia "Igbo language".
-// Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧). The 43 frequent words of [words] have
-// the tone of the Wikidata lexemes (CC0, read 2026-12-23) or of Chan's list; every other unmarked vowel gets no tone letter. The dot below (ị ọ ụ) is read when it is typed.
-// Numbers: 0 to 100 and the powers of ten from UniNum, Google's table of number names (Ritchie et al. 2019,
-// Numeralbank copy) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Igbo" (nari, puku,
-// nde, ijeri); otu puku 1000, puku abụọ 2000, narị atọ 300 as in the FLORES-200 sentences.
+// Tone is not marked in ordinary text. A written mark is read (á ˥ high, à ˩ low, ā ꜜ-high as ˧). Every other unmarked vowel gets no tone letter. The dot below
+// (ị ọ ụ) is read when it is typed.
+// Numbers: 0 to 100 and the powers of ten; otu puku 1000, puku abụọ 2000, narị atọ 300.
 name = Igbo
 alias = ibo ig-ng
 script = Latn
-gold = wikt_ig
 status = indicative
 decimal = ntụpọ
 minus = mwepu
@@ -92,7 +88,6 @@ y > i / {C}_#
 none
 
 [words]
-// frequent words with one tone pattern: Wikidata lexemes (CC0), where an unmarked vowel beside marked ones is high; numbers: Chan
 na na˩
 oge o˥ɡe˩
 igbo i˩ɡbo˩

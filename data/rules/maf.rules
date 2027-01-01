@@ -1,12 +1,10 @@
 // Mafa (northern Cameroon, Nigeria) in the General Alphabet of Cameroonian Languages: ʉ (also typed ü) = [ʉ], œ, ə, hooked ɓ ɗ, sl zl laterals, gh = [ɣ].
-// Sources: the 1984 alphabet of Barreteau and Le Bléis in Wikipedia "Mafa language" and French Wikipedia "Mafa (langue)" (letters with IPA); the reference
-// document and the notice of 2024 on spelling at dayimafa.net (both spellings, tone marks).
-// Two spellings are read: the older one with ts dz sh zh and the newer one that has only c j s z. The palatal and the plain series go with the vowels, front
-// i ʉ e œ and the others; so c j s z are palatal before (or, before a consonant, after) a front vowel, as the notice says, and plain elsewhere.
-// Acute = high tone ˥, no mark (or a grave) = low tone ˩; ń ḿ and a lone n m are syllables of their own. Tone follows the vowel, or the final consonant. No stress is described.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mafa" (H. Tourneux). Hundreds and thousands above two follow the pattern.
+// Two spellings are read: the older one with ts dz sh zh and the newer one that has only c j s z. The palatal and the plain series go with the vowels, front i ʉ
+// e œ and the others; so c j s z are palatal before (or, before a consonant, after) a front vowel, as the notice says, and plain elsewhere.
+// Acute = high tone ˥, no mark (or a grave) = low tone ˩; ń ḿ and a lone n m are syllables of their own. Tone follows the vowel, or the final consonant. No
+// stress is described. Hundreds and thousands above two follow the pattern.
 // Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Mafa
 alias = matakam
 script = Latn

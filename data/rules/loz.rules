@@ -1,13 +1,10 @@
 // Lozi (Silozi; Zambia, Namibia), standard orthography; ng' of the older spelling is read as ñ.
-// Sources: L. Bickmore and K. Riedel, "Silozi Phrasal Tonology" (Nordic Journal of African Studies 34, 2025), section 1 (consonants and
-// letters: ñ ŋ, ny ɲ, b β but b after m, n takes the place of the next consonant); Wikipedia "Lozi language" (alphabet, c ch t͡ʃ, j d͡ʒ, vowels).
-// The alphabet table of Wikipedia has x for g and ɲ for ñ; ɡ and ŋ here follow its consonant table and the article. e and o are not split.
+// Letters and sounds: ñ ŋ, ny ɲ, j d͡ʒ.
+// ɡ and ŋ here follow its consonant table and the article. e and o are not split.
 // Not in the spelling: tone. No source for a word stress was found, so none is marked.
-// Numbers: Wikipedia "Lozi language" (1 to 5, 10 to 50, 100) and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Lozi" (M. Wakumelo): the system by five, 200, 1000, 2000. 600 to 900 and 6000 to 9000 repeat the noun as 60 to 90
-// do (500 and 100), else 600 and 501 would be one phrase. Above ten thousand by the same pattern.
-// Letters also: German Wikipedia "Lozi (Sprache)" (spelling of 1977).
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: the system by five, 200, 1000, 2000. 600 to 900 and 6000 to 9000 repeat the noun as 60 to 90 do (500 and 100), else 600 and 501 would be one phrase.
+// Above ten thousand by the same pattern.
+// 0 is read in English; this is our choice.
 name = Lozi
 alias = loz-zm loz-na silozi rozi
 script = Latn

@@ -1,9 +1,7 @@
 // Kuvi (Odisha, Andhra Pradesh), in the Odia script.
-// Sources: Wikipedia "Odia script": the values of the letters; F. V. P. Schulze, "A Grammar of the Kuvi Language" (1911): ten vowels, short and long a e i o u (pages 20,
-// 21), length in words like āba, mīnu, pēnu (page 11), the numbers by twenties (pages 99, 100); Wikipedia "Kuvi language": the sounds, and nānu, nīnu, ēdi with their long vowels.
-// ଅ, the only letter left for it, is o (ଲ଼କୁ loːku people); the "Kuvi Phonetic Reader" of the 1970s (archive.org dli.language.0553) proposed a for it, and doubled vowel letters
-// for length, which the books do not follow. In printed books a dot under a, e or o makes the vowel long, ନା଼ନୁ nānu, ଏ଼ଦି ēdi, ର଼ one; ଈ ଊ are iː uː.
-// Where the dot is left out these vowels are read short. ʔ between vowels (Schulze: "abrupt") is not in the spelling. No source for the stress.
+// ଅ, the only letter left for it, is o (ଲ଼କୁ loːku people); the "Kuvi Phonetic Reader" of the 1970s proposed a for it, and doubled vowel letters for length,
+// which the books do not follow. In printed books a dot under a, e or o makes the vowel long, ନା଼ନୁ nānu, ଏ଼ଦି ēdi, ର଼ one; ଈ ଊ are iː uː.
+// Where the dot is left out these vowels are read short. ʔ between vowels ("abrupt") is not in the spelling. No source for the stress.
 name = Kuvi
 alias = kuwi
 script = Orya
@@ -80,7 +78,7 @@ none
 [num]
 // zero is the Odia word
 0: ଶୂନ
-// the Odia numbers in use (Schulze, pages 99 and 100: 25 kōḍe pāsa, 55 ri kōḍi pondro, 333 sōḍo kōḍi tēro, 10,000 doso māna)
+// the Odia numbers in use (25 kōḍe pāsa, 55 ri kōḍi pondro, 333 sōḍo kōḍi tēro, 10,000 doso māna)
 1: ର଼
 2: ରୀ
 3: ତୀନି

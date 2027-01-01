@@ -1,13 +1,11 @@
 // Busa (Bisã; Borgu, Nigeria and Benin), present orthography.
-// Source: Wikipedia "Busa language (Mande)": the alphabet of 32 letters and 25 digraphs, a table of every consonant with its letter, and "/a, e, ɛ, i, o, ɔ, u/ with
-// nasalization and length distinction. Length is represented with a double vowel and everything else is written the way it is in the IPA."
-// mb nd ng nz and mp nt nk ns are prenasalized consonants (written here as nasal and stop, ng ŋɡ, nk ŋk), gw ɡʷ, r ɾ, y j. The texts write the open o as ↄ, a separate character.
-// Tone: high á ˥ and low à ˩ are written and read; a vowel without a mark is mid (note to Chan's list for Illo Busa) and gets no sign.
+// Letters and sounds: ng ŋɡ, nk ŋk, gw ɡʷ, r ɾ. The texts write the open o as ↄ, a separate character.
+// Tone: high á ˥ and low à ˩ are written and read; a vowel without a mark is mid and gets no sign.
 // In a long vowel or on a nasal vowel the mark stands once. n with a tone mark is a syllable of its own.
-// c and j are in the alphabet but not in its table of sounds, they stand in foreign words only: read t͡ʃ and d͡ʒ, no source says so.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Busa": by twenties, with 14 and 19 as one less than 15 and 20; spelled as Busa
-// texts write them (baraakuri, akuri, kpɛ́ before the parts of 40 and more after the two-hundreds).
-// 0 is read in English; this is our choice, no source for the language says so.
+// c and j are in the alphabet but not in its table of sounds, they stand in foreign words only: read t͡ʃ and d͡ʒ.
+// Numbers: by twenties, with 14 and 19 as one less than 15 and 20; spelled as Busa texts write them (baraakuri, akuri, kpɛ́ before the parts of 40 and more after
+// the two-hundreds).
+// 0 is read in English; this is our choice.
 name = Busa
 alias = bqp-ng bqp-bj bisã busanci
 script = Latn

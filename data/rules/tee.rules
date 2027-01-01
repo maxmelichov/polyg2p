@@ -1,12 +1,10 @@
-// Huehuetla Tepehua (Lhimaʼalhʼamaʼ; Hidalgo, Mexico) in the norm of INALI and in the older texts (c qu for k, v for w): lh = [ɬ], x = [ʃ], j = [h], ch ts (tz), y = [j], ' after a stop makes it an
-// ejective, elsewhere it is [ʔ]; doubled vowels long. A vowel with a line below is voiceless.
-// The spelling hides: q is [q] in the speech of old people only; younger ones say [ʔ], and the norm writes ' there. Older texts with q are read [q]. They also leave out length.
+// Huehuetla Tepehua (Lhimaʼalhʼamaʼ; Hidalgo, Mexico) in the norm of INALI and in the older texts (c qu for k, v for w): lh = [ɬ], x = [ʃ], j = [h], ch ts (tz),
+// y = [j], ' after a stop makes it an ejective, elsewhere it is [ʔ]; doubled vowels long. A vowel with a line below is voiceless.
+// The spelling hides: q is [q] in the speech of old people only; younger ones say [ʔ], and the norm writes ' there. Older texts with q are read [q]. They also
+// leave out length.
 // Stress moves with the sentence in the sources and is not written: no mark.
-// Sources: INALI, "Norma de escritura de la lengua Lhimaʼalhʼamaʼ/Lhimasipij" (Tepehua and Spanish: letters, q and ', voiceless vowels); Wikipedia "Huehuetla Tepehua" (letters
-// with sounds after Kung 2007, q and [ʔ]); es.wikipedia "Tepehua de Huehuetla".
-// Numbers by twenties, 1 to 30: Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
-// "Huehuetla Tepehua", in this spelling; from 31 on Spanish: by the same list even the older speakers use
-// Spanish in counting beyond 20 (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tepehua-Huehuetla.htm). Not read: its forms for the tens, as tʼupʼuxam 40. Zero is Spanish.
+// Numbers by twenties, 1 to 30: from 31 on Spanish: by the same list even the older speakers use Spanish in counting beyond 20. Not read: its forms for the tens,
+// as tʼupʼuxam 40. Zero is Spanish.
 name = Huehuetla Tepehua
 alias = tepehua-huehuetla tee-mx
 script = Latn

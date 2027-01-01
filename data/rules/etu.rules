@@ -1,11 +1,10 @@
 // Ejagham (Jagham, Ekoi; Nigeria, Cameroon), the Western alphabet of 1981.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Ejagham_language: the alphabet and the sounds; https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises: the sound of the letters and the tone marks of that
-// system (gh ɣ, ʉ ʉ, ny ɲ; acute high, grave low, caron rising, circumflex falling). ch is t͡ʃ and bh β, the sounds of the article left without a letter.
+// Letters and sounds: gh ɣ, ʉ ʉ, ny ɲ. ch is t͡ʃ and bh β, the sounds of the article left without a letter.
 // The alphabet has e and o only, and the article gives the west ɛ ɔ and no e o: they are read ɛ ɔ. k at the end of a syllable may be q: not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ejagham.htm (J. Watters), in IPA there, spelled with these letters here: 1 to 30, the tens by twenties, 100, 200, 2000 (tósèn from English).
+// Numbers: 1 to 30, the tens by twenties, 100, 200, 2000 (tósèn from English).
 // 120 to 399 go on by twenties, from 400 hóndrèd and from 1000 tósèn are used: our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
 name = Ejagham
 alias = jagham ekoi

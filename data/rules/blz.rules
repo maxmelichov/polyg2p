@@ -1,9 +1,6 @@
-// Balantak, eastern Sulawesi, Indonesia.
-// Sources: R. and M. Busenitz, "Balantak phonology and morphophonemics" (NUSA 33, 1991): every vowel is a syllable, two equal vowels are one long vowel, stress on the last vowel
-// but one, on a long vowel when it ends the word or stands before the last consonant. Wikipedia "Balantak language": the letters with their sounds (e ɛ, o ɔ, ng ŋ, ʼ ʔ, y j).
-// "Numeral Systems of the World's Languages" (E. Chan); data R. Busenitz: numbers.
+// Balantak, eastern Sulawesi, Indonesia. The letters with their sounds (e ɛ, o ɔ, ng ŋ, ʼ ʔ, y j).
 // The spelling hides nothing but the secondary stress.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Balantak
 script = Latn
 numbers = id

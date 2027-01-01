@@ -1,9 +1,7 @@
 // Hawu (Sabu, Savu), islands of Savu and Raijua, Indonesia.
-// Source: Wikipedia "Hawu language" (after C. Grimes and A. Walker): bʼ dʼ jʼ gʼ are the implosives, è is ə, w is v or β, y is heard at the beginning of words in the
-// Seba dialect (ʄ in the others), every vowel is a syllable, the last but one is stressed, and a stressed ə lengthens the consonant after it.
-// A. Walker, "A grammar of Sawu" (NUSA 13, 1982), sections 2 and 4.5: the same sounds and stress, and the numbers (here with è for his ə).
+// The same sounds and stress, and the numbers (here with è for his ə).
 // The spelling hides ə where a writer puts plain e for è, and the long consonant after ə.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Hawu
 alias = sabu savu sawu
 script = Latn

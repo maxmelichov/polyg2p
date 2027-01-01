@@ -1,10 +1,8 @@
-// Koyra Chiini (Western Songhay, Timbuktu; Mali), Latin alphabet of the DNAFLA (Bamako 1993), with ɛ ɔ of the Djenné dialect.
-// Source: Wikipedia "Koyra Chiini language" (letters with IPA, vowels, consonants after J. Heath's grammar of 1999, kh = x, sample text).
-// Doubled vowels and consonants are long (jenne [dʒɛnːɛ], ciini [tʃiːni]). r is the flap of the consonant table. n is ŋ before k g, as in
-// Heath's number words (hiŋka, waraŋka). The language has no tones, and no source for a stress rule was found: none.
-// Numbers: J. Heath in Chan's "Numeral Systems of the World's Languages", in this spelling. He gives no word between hundreds or
-// thousands and the rest: nda (and, with) is put there as in Zarma. No word for a million was found: a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Koyra Chiini (Western Songhay, Timbuktu; Mali), Latin alphabet of the DNAFLA, with ɛ ɔ of the Djenné dialect.
+// Doubled vowels and consonants are long (jenne [dʒɛnːɛ], ciini [tʃiːni]). r is the flap of the consonant table. n is ŋ before k g. The language has no tones,
+// and no source for a stress rule was found: none. There is no known word between hundreds or thousands and the rest: nda (and, with) is put there as in Zarma. No word
+// for a million was found: a thousand thousands.
+// 0 is read in French; this is our choice.
 name = Koyra Chiini
 alias = koyra-chiini koyra-ciini western-songhay
 script = Latn

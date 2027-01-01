@@ -1,8 +1,8 @@
 // Masbatenyo (Minasbate; Masbate, Philippines), Latin spelling.
-// Sources: E. Wolfenden, A Masbatenyo-English Dictionary (2001), pronunciation chapter (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_msb_phon-1); Minasbate Working Orthography, in Wikipedia "Masbateño language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Masbatenyo".
-// The glottal stop is written only after a consonant (hyphen, kasal-an; the working orthography has a backtick). Before a first vowel and between two vowels it is not written
-// and is added; at the end of a word it stays unwritten. Stress distinguishes words: penult unless the text has an accent (the working orthography writes it when the last syllable has it).
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// The glottal stop is written only after a consonant (hyphen, kasal-an; the working orthography has a backtick). Before a first vowel and between two vowels it
+// is not written and is added; at the end of a word it stays unwritten. Stress distinguishes words: penult unless the text has an accent (the working orthography
+// writes it when the last syllable has it).
+// 0 is read in Tagalog; this is our choice.
 name = Masbatenyo
 alias = minasbate masbate msb-ph
 script = Latn

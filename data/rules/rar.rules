@@ -1,6 +1,4 @@
 // Cook Islands Māori (te reo Māori Kūki ʻĀirani), Rarotongan.
-// Sources: Wikipedia "Cook Islands Māori" (phonology, writing); S. Tanahashi in
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy).
 // The spelling with macrons and the glottal stop (ʻ amata) is phonemic; everyday texts often leave both out.
 name = Cook Islands Māori
 alias = rarotongan rar-ck
@@ -10,7 +8,6 @@ apostrophe = ʻ
 decimal = poini
 thousands = ,
 minus = tango
-gold = walworth_rar
 
 [classes]
 V = a e i o u ā ē ī ō ū á é í ó ú

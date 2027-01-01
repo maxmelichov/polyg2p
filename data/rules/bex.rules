@@ -1,12 +1,12 @@
 // Jur Modo (Jur Mödö, South Sudan), the spelling of the dictionary of 1991 and of "Alphabets of Africa".
-// Sources: R. Hartell (ed.), "Alphabets of Africa" (UNESCO Dakar, 1993), page 272: every letter with its sound; A. and J. Persson, "Modo-English Dictionary with
-// Grammar" (1991), outline of the phonology (nine vowels in two harmony sets); both read in the copies of archive.org (rosettaproject_bex_ortho-1, _phon-1).
-// The dotted ï ë ö are the advanced vowels i e o, plain i e ɔ o the retracted ɪ ɛ ɔ ʊ; u stands for u only. Doubled vowels are long. 'b 'd 'j are implosive, ny nj nz ŋb digraphs.
+// The dotted ï ë ö are the advanced vowels i e o, plain i e ɔ o the retracted ɪ ɛ ɔ ʊ; u stands for u only. Doubled vowels are long. 'b 'd 'j are implosive, ny
+// nj nz ŋb digraphs.
 // The sign for the implosives and the glottal stop is ' ʼ or ꞌ. Tone (two levels) is not written. The sources state no stress.
-// Not written here: the quick pronunciation without the last vowel after a nasal (deni for den). f h v (names, the northern dialect) have their usual value; x q are foreign.
-// Numbers: J. Persson's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) and the dictionary's page: by five and ten up to 49, then by fifties
-// (kuluku 50, kuluku rïyö 100, kuluku ꞌbutë rïyö 1000). How units join a hundred is not in the list: they are joined as the tens above fifty are. No word for 0.
-// 0 and the numbers above 5,000 are read in English; this is our choice, no source for the language says so.
+// Not written here: the quick pronunciation without the last vowel after a nasal (deni for den). f h v (names, the northern dialect) have their usual value; x q
+// are foreign.
+// Numbers: by five and ten up to 49, then by fifties (kuluku 50, kuluku rïyö 100, kuluku ꞌbutë rïyö 1000). How units join a hundred is not in the list: they are
+// joined as the tens above fifty are. No word for 0.
+// 0 and the numbers above 5,000 are read in English; this is our choice.
 name = Jur Modo
 alias = modo jur-modo bex-ss
 script = Latn

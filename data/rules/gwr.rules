@@ -1,12 +1,10 @@
 // Gwere (Lugwere, Uganda), the Latin alphabet of 2012.
-// Sources: Wikipedia "Gwere language" (after R. Nzogi and M. Diprose, 2012: the 31 letters with the value of each; Nzogi 2006: the tables of sounds);
-// numbers: R. Nzogi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// b is β, bb is b; b after m is read b, which the sources do not mention apart. c j are the palatal stops c ɟ of the alphabet, affricates in the
-// table of 2006. r is the tap ɾ of the number list. Two like vowels are long. The apostrophe marks a dropped vowel: ng'o is nga o with ŋɡ,
-// not ŋ, which has a letter of its own.
-// The list has a half-long vowel before a nasal + consonant (musanvu); the spelling does not write it, a rule adds it. Tone is not written. No stress in the sources.
+// b is β, bb is b; b after m is read b, which the sources do not mention apart. c j are the palatal stops c ɟ of the alphabet, affricates in the table of 2006. r
+// is the tap ɾ of the number list. Two like vowels are long. The apostrophe marks a dropped vowel: ng'o is nga o with ŋɡ, not ŋ, which has a letter of its own.
+// The list has a half-long vowel before a nasal + consonant (musanvu); the spelling does not write it, a rule adds it. Tone is not written. No stress in the
+// sources.
 // Numbers: 600 to 900 and the higher thousands are not in the list: they are put together as 200 and 2000 are. No word for 0 and for the million.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Gwere
 alias = lugwere olugwere gwr-ug
 script = Latn

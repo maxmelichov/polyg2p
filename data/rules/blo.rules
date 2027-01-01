@@ -1,14 +1,11 @@
 // Anii (Gisida; Benin, Togo), alphabet of the national languages of Benin (accepted for Anii in 2012).
-// Sources: SIL Bassila, "Écriture de la langue anii, tome 4: Guide d'orthographe" (2014): sound of every letter (ɖ is d; ǝ is ə or ɨ), 3.1.2.3 harmony of the class
-// markers (G8), 3.1.2.5 (G11 apǝl with ə), 4.2.1 circumflex; D. Morton, "[ATR] Harmony in an Eleven Vowel Language: The Case of Anii" (ACAL 42, 2012): ɨ only in words with
-// a ɛ ɪ ɔ ʊ, ə only in words with e i o u, prefixes take the harmony of the root next to them; Wikipedia "Anii language", French Wikipedia "Anii (langue)" and
-// "Alphabet des langues nationales (Bénin)" (c t͡ʃ, j d͡ʒ, sh ʃ, ɩ ɪ, tone marks).
-// The class markers ʊ- ga- gɩ- gʊ- bʊ- ba- ɩ- are always written with a ɩ ʊ and are ə i u before a stem with ǝ e i o u: ʊpi upi, bapi bəpi. An initial a- is always a in the guide.
+// Letters and sounds: ɖ is d, c t͡ʃ, j d͡ʒ, sh ʃ, ɩ ɪ.
+// The class markers ʊ- ga- gɩ- gʊ- bʊ- ba- ɩ- are always written with a ɩ ʊ and are ə i u before a stem with ǝ e i o u: ʊpi upi, bapi bəpi. An initial a- is
+// always a in the guide.
 // ǝ is ɨ when the stem has one of a ɛ ɩ ɔ ʊ and no e i o u, else ə (ʊfǝlǝ ufələ, fǝtǝla fɨtɨla); a class marker or a- does not count.
 // The circumflex marks the verb of an unreal action and is said with a high tone; it is no falling tone.
 // Ordinary text marks few tones; a written mark is read, nothing is guessed.
-// No numbers: Chan's list has none between 100, 200 and 1000 and mixes two ways of counting.
-// Digits are read in French; this is our choice, no source for the language says so.
+// Digits are read in French; this is our choice.
 name = Anii
 alias = gisida giseda anii-bj
 script = Latn

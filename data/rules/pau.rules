@@ -1,14 +1,10 @@
 // Palauan (a tekoi er a Belau), the spelling of the Palau Orthography Committee.
-// Sources: Wikipedia "Palauan language" (sounds and variants, spelling); L. S. Josephs in E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy); tekinged.com, entries dart
-// (100), telael (1000), mang (10,000).
 // ch is ʔ, ng ŋ, ll lː, rr r, a double vowel long. b is p before a consonant and at the end, d is ð (θ before a consonant).
-// e is ɛ when stressed or next to another vowel, else ə. The spelling does not show the stress: it is put on a last syllable with a long vowel or
-// diphthong or that is closed and has another vowel than e, on a last e after a penult with e, else on the penult.
+// e is ɛ when stressed or next to another vowel, else ə. The spelling does not show the stress: it is put on a last syllable with a long vowel or diphthong or
+// that is closed and has another vowel than e, on a last e after a penult with e, else on the penult.
 name = Palauan
 alias = pau-pw belau
 script = Latn
-gold = wikt_pau
 status = indicative
 apostrophe = ʼ
 decimal = boint

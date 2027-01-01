@@ -1,10 +1,5 @@
-// Odia (Oriya), the standard of the Cuttack-Puri coast. Six vowels i u e o ɔ a without length; the inherent vowel ɔ is
-// always read, at the end of the word too (ଭାରତ bʱaɾɔtɔ), unlike in the neighbouring languages; ɳ and ɭ are phonemes.
-// Sources: en.wikipedia.org Odia_language (read 2026-12-22): phonemes, the final ɔ, nasals before stops. What it
-// does not give (the stress, ଋ, single conjuncts) is general knowledge, checked only on the dev part of the gold.
-// Decimal, minus and symbols: Unicode CLDR. Numbers: Unicode CLDR; between 24 and 99 the forms of the Wiktionary
-// number module and of UniNum (Ritchie et al. 2019) where both and the spoken list of the South Asian Numeral
-// Database (SAND) differ from it (ଅଣଚାଳିଶ 39, ଏକସ୍ତରି 71, ଅନେଶତ 99).
+// Odia (Oriya), the standard of the Cuttack-Puri coast. Six vowels i u e o ɔ a without length; the inherent vowel ɔ is always read, at the end of the word too
+// (ଭାରତ bʱaɾɔtɔ), unlike in the neighbouring languages; ɳ and ɭ are phonemes. What it does not give (the stress, ଋ, single conjuncts) is general knowledge.
 // The spelling shows the rest: ଶ ଷ ସ are s, ଯ is d͡ʒ and ୟ j, ଋ is ɾu, long vowel signs are read short.
 name = Odia
 alias = ori ory or-in oriya
@@ -71,8 +66,8 @@ U = k ɡ t͡ʃ d͡ʒ ʈ ɖ t d p b
 ଯ > jɔ / ୍_~{S}
 ଯ > j / ୍_
 ବ > w / ଦ୍_{S}
-// the ବ under a consonant is w, the letter ୱ of the newer spelling (ସ୍ବାଧୀନ as ସ୍ୱାଧୀନ, ବିଶ୍ବ as ବିଶ୍ୱ; en.wikipedia.org Odia_script: both sounds had
-// the one letter ବ); after ମ ର ଲ ବ it is b (କିମ୍ବା, ପୂର୍ବ)
+// the ବ under a consonant is w, the letter ୱ of the newer spelling (ସ୍ବାଧୀନ as ସ୍ୱାଧୀନ, ବିଶ୍ବ as ବିଶ୍ୱ; both sounds had the one letter ବ); after ମ ର ଲ ବ it is b
+// (କିମ୍ବା, ପୂର୍ବ)
 ବ > w / [ଶଷସତଥଧନକଜହ]୍_{S}
 ବ > wɔ / [ଶଷସତଥଧନକଜହ]୍_~{S}
 // the letter by itself carries ɔ
@@ -209,7 +204,6 @@ $ = ଡଲାର୍
 ¥ = ୟେନ୍
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = କିଲୋମିଟର୍
 m = ମିଟର୍
 cm = ସେଣ୍ଟିମିଟର୍

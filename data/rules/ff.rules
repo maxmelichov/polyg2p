@@ -1,12 +1,6 @@
-// Fula (Pulaar, Pular, Fulfulde), Latin orthography.
-// Source: Wikipedia "Fula language" (sounds, Latin alphabet).
-// Decree 2005-988 of Senegal on the spelling of Pulaar (Journal officiel 6280, 27 May 2006, in French): art. 3, the glottal stop is spoken at the
-// beginning of every word that is written with a vowel first (arde [ʔarde]) and written only between vowels; art. 6, a prenasalised consonant
-// doubles the nasal (janngude, kannje).
-// The spelling is phonemic: length and doubling are written. There is no word
-// list to measure against. Numbers: R. Cover in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Pulaar";
-// teemedde: Pulaar Wikipedia; zero, miliyo, minus and the decimal word from the Unicode CLDR (common/rbnf/ff.xml,
-// Unicode licence).
+// Fula (Pulaar, Pular, Fulfulde), Latin orthography. 3, the glottal stop is spoken at the beginning of every word that is written with a vowel first (arde
+// [ʔarde]) and written only between vowels; art. 6, a prenasalised consonant doubles the nasal (janngude, kannje).
+// The spelling is phonemic: length and doubling are written. There is no word list to measure against.
 name = Fula
 alias = ful fuc ff-sn
 script = Latn
@@ -14,7 +8,6 @@ status = indicative
 decimal = poofirgel
 numbers = fr
 minus = minus
-gold = asjp_ff
 
 [classes]
 V = a e i o u

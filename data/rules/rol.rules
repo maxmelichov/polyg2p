@@ -1,9 +1,9 @@
 // Romblomanon (Romblon and Sibuyan, Philippines), Latin spelling.
-// Sources: Wikipedia "Romblomanon language" (sounds after Newell 2006, words, numbers with accents); R. Law, Romblomanon Grammar Essentials Sketch (1997, https://romblomanon.net/en/study-of-language/grammar; words with the glottal stop written); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Romblomanon" (transcribed).
 // Three vowels in the sound system: e and o are variants of i and u and are read as written. y is j; the j of Sibuyan spelling (maajo) is d͡ʒ.
-// The glottal stop is a hyphen after a consonant (san-o, gab-i), in some texts an apostrophe; before a first vowel and between vowels it is not written and is added (diin, in the sketch di'in).
+// The glottal stop is a hyphen after a consonant (san-o, gab-i), in some texts an apostrophe; before a first vowel and between vowels it is not written and is
+// added (diin, in the sketch di'in).
 // The acute accent is the stress, the circumflex a glottal stop at the end (napúyô); ordinary texts have neither and no stress is guessed.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Romblomanon
 alias = romblon niromblon sibuyanon tiyad-ini rol-ph
 script = Latn

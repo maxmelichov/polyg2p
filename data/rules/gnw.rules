@@ -1,11 +1,8 @@
-// Western Bolivian Guaraní (Simba, Chuquisaca), Bolivian Guaraní alphabet of 1987, which the Simba share with the Ava and Izoceño: a ä ch
-// e ë g i ï ɨ ɨ̈ j k m mb n nd ng ñ o ö p r s t u ü v y. A diaeresis is nasality.
-// Letters: es.wikipedia.org/wiki/Alfabeto_guaraní_boliviano (list, nasal vowels, ɨ, r always ɾ, the other letters as in Spanish: ch t͡ʃ, j h).
-// Sounds: South American Phonological Inventory Database (Berkeley), "Chiriguano (Chané)" after W. Dietrich 1986: v is β, y is ʝ, gu before a
-// vowel ɡʷ (kʷ for ku). That table is of the neighbouring Chané dialect; no table for Simba itself was found.
+// Western Bolivian Guaraní (Simba, Chuquisaca), Bolivian Guaraní alphabet of 1987, which the Simba share with the Ava and Izoceño: a ä ch e ë g i ï ɨ ɨ̈ j k m mb
+// n nd ng ñ o ö p r s t u ü v y. A diaeresis is nasality.
+// Sounds: v is β, y is ʝ, gu before a vowel ɡʷ (kʷ for ku). That table is of the neighbouring Chané dialect; no table for Simba itself was found.
 // Many texts type plain i for ɨ: read as i. + typed for ɨ is read inside a word.
-// No stress mark: none of these sources gives a rule. Numbers: 1 to 10 after W. Dietrich in Chan's "Numeral Systems of the World's Languages" (Ava and Izoceño); 11 to 19 like
-// pañandepo mokoi 12 and pañandepo ova 16 in the Spanish Wikipedia page; from 20 on the Spanish words (borrowed).
+// No stress mark: none of these sources gives a rule. Numbers: from 20 on the Spanish words (borrowed).
 name = Western Bolivian Guaraní
 alias = simba guarani-simba gn-simba
 script = Latn

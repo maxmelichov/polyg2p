@@ -1,17 +1,14 @@
-// Polabian (Wendland, extinct in the 18th century), in the scholarly transcription of Polański and Sehnert (1967) that
-// dictionaries and Wiktionary use.
-// Sources: Wikipedia "Polabian language" (segments, theories of the accent), Wiktionary "About Polabian" (letters).
+// Polabian (Wendland, extinct in the 18th century), in the scholarly transcription of Polański and Sehnert (1967) that dictionaries and Wiktionary use.
 // Reduced vowels ă [ɐ] and ĕ [ə]; å [ɒ], ė [e], ǫ ą nasal; an acute or caron on a consonant marks softness.
-// The accent is disputed (free, initial, or bound to the last full vowel); the file follows Trubetzkoy and Olesch: the last
-// vowel that is not reduced. Voiced consonants are kept at the end of a word, as in the transcription.
-// Numbers: English Wikipedia "Polabian language", after Lehr-Spławiński (1929): the attested words 1 to 20, 40 to 90, 30 "half a pile", 100 "ten tens", 1000
-// "ten times five score". Everything else (21, 101, 2025) has no attested word and is read digit by digit. For 0 there is no word either: nic, "nothing", is used.
+// The accent is disputed (free, initial, or bound to the last full vowel); the file follows Trubetzkoy and Olesch: the last vowel that is not reduced. Voiced
+// consonants are kept at the end of a word, as in the transcription.
+// Numbers: the attested words 1 to 20, 40 to 90, 30 "half a pile", 100 "ten tens", 1000 "ten times five score". Everything else (21, 101, 2025) has no attested
+// word and is read digit by digit. For 0 there is no word either: nic, "nothing", is used.
 name = Polabian
 alias = pox-de
 script = Latn
 thousands = ,
 status = indicative
-gold = pox_latn_broad
 
 [classes]
 CO = b c d g h k l m n p r s t v x z

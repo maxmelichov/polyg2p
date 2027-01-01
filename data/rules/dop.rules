@@ -1,10 +1,8 @@
 // Lukpa (Lokpa, Dompago; Benin, Togo), the alphabet of the national languages of Benin.
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Lokpa (Dompago)" (sound of each letter, doubled vowels long); French Wikipedia "Lokpa (langue)" (alphabet of 2008: acute for
-// a high tone on vowels and m n; ʊ also printed ʋ) and "Alphabet des langues nationales (Bénin)" (values).
 // ɑ is a. There are no voiced stops. A written high tone is read; the other tones have no mark and get no sign.
-// Numbers: H. Poidi-Gblem in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lukpa", in the spelling: by twenties, 18 and 19 are two and one missing to twenty. 120 to 199 are 100 and the rest,
-// 400 up are counted in two hundreds, 3000 follows 2000 (not in the list).
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: by twenties, 18 and 19 are two and one missing to twenty. 120 to 199 are 100 and the rest, 400 up are counted in two hundreds, 3000 follows 2000 (not
+// in the list).
+// 0 is read in French; this is our choice.
 name = Lukpa
 alias = lokpa lukpa dompago ləkpa
 script = Latn

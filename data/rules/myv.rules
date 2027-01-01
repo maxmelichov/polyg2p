@@ -1,11 +1,8 @@
 // Erzya, standard literary language, Cyrillic, phonemic. Softness is distinctive and written on the dentals only.
-// щ (Russian words) is ɕ, and of two soft consonants only the second is marked: сёксня sʲoksʲnʲa (Russian Wikipedia "Эрзянский язык", after Feoktistov 1966).
+// щ (Russian words) is ɕ, and of two soft consonants only the second is marked: сёксня sʲoksʲnʲa.
 // и after the hard sibilants ч ш ж is central [ɨ]. Stress is not distinctive; the first syllable is written.
-// Sources: Wikipedia "Erzya language" (after Rueter 2010), Chan, Numeral Systems (number words).
-// gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/myv.md).
 name = Erzya
 script = Cyrl
-gold = wikt_myv
 decimal = запятой
 minus = минус
 
@@ -98,7 +95,7 @@ initial
 ды но а и
 
 [words]
-// the plural of сядо, hundred (Rueter and Honti in Chan: sʲatt)
+// the plural of сядо, hundred (sʲatt)
 сядт sʲˈatː
 
 [num]

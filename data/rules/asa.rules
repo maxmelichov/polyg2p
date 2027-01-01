@@ -1,9 +1,6 @@
-// Asu or Pare (Chasu, Tanzania), the Latin spelling (close to that of Swahili) and the one with th dh for s z.
-// Sources: E. Kotz, "Grammatik des Chasu" (1909): alphabet with the value of each letter, p t k aspirated after a nasal, two like vowels are one long
-// vowel, stress mostly on the last syllable but one, numbers; Wikipedia "Pare language" (phonemes from Kagaya 1989: x ɣ, prenasal stops, syllabic m, tone).
-// ch sh are written t͡ʃ ʃ as Kotz has them (t͡ɕ ɕ in Kagaya). gh kh are the ɣ x of the table; Kotz has no letter of his own for them. Part of the speakers say
-// θ ð for s z and then write th dh. ng' is ŋ. Two tones, not written.
-// Numbers: Kotz, and the list for Asu in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): ighana, kiku; the forms with s.
+// Asu or Pare (Chasu, Tanzania), the Latin spelling (close to that of Swahili) and the one with th dh for s z. gh kh are the ɣ x of the table. Part of the
+// speakers say θ ð for s z and then write th dh. ng' is ŋ. Two tones, not written.
+// Numbers: ighana, kiku; the forms with s.
 // No word for 0 and for the million in the sources; a million is a thousand thousands.
 name = Asu
 alias = asa-tz chasu casu kipare pare

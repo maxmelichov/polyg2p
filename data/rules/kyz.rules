@@ -1,11 +1,10 @@
 // Kawaiwete, Kayabí (Xingu and Teles Pires, Brazil), Tupi-Guarani.
-// Letters: y = [ɨ], o = [ɔ], g̃ = [ŋ], kw = [kʷ], j = [j], r = [ɾ], ʼ = [ʔ]; tilde = nasal, also on y. e is [e] or [ɛ]: one value is given. Some authors write a grave accent on the second letter of a diphthong (ajepeì): read as a glide.
-// Stress: the last syllable.
-// Source: https://pt.wikipedia.org/wiki/L%C3%ADngua_caiabi (alphabet with sounds, stress; after Dobson 1997 and Souza 2004). Numbers: the same page and
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kayabi.htm: the language has words for one to four only (ajepeì, mukũì, muapyt, irũpãwẽ), and no source says what speakers
-// read for more: the Portuguese words are an assumption.
-// Printed texts leave out the tilde of g̃: g after ʼ (ʼga is the ʼg̃a of the grammar) and at the end of a word, where g cannot stand, is read ŋ.
-// read for more: digits are read in Portuguese (our choice, no source for the language says so).
+// Letters: y = [ɨ], o = [ɔ], g̃ = [ŋ], kw = [kʷ], j = [j], r = [ɾ], ʼ = [ʔ]; tilde = nasal, also on y. e is [e] or [ɛ]: one value is given. Some authors write a
+// grave accent on the second letter of a diphthong (ajepeì): read as a glide.
+// Stress: the last syllable. Numbers: the language has words for one to four only (ajepeì, mukũì, muapyt, irũpãwẽ), and no source says what speakers read for
+// more: the Portuguese words are an assumption.
+// Printed texts leave out the tilde of g̃: g after ʼ (ʼga is the ʼg̃a of the grammar) and at the end of a word, where g cannot stand, is read ŋ. read for more:
+// digits are read in Portuguese (our choice).
 name = Kayabí
 alias = kaiabi kawaiwete caiabi
 script = Latn

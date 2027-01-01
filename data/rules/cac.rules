@@ -1,12 +1,10 @@
 // Chuj (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Chuj language" (table letter = IPA after the ALMG grammar of 2007 and Hopkins); N. A. Hopkins, "A Dictionary of the Chuj (Mayan) Language" (2012,
-// famsi.org; San Mateo Ixtatán): numbers.
 // nh is ŋ, x ʃ, j χ. The letter h is silent: it only shows that a word begins with a vowel and not with the glottal stop (honh 'we', ʼonh 'avocado').
-// The older spelling of the Bible (c and qu for k, c' and q'u for kʼ, d' for tʼ, n̈ for ŋ, v for w) is accepted; v is w in Spanish names too. Stress on the last syllable: most words have it there,
-// a few on the last but one, which the spelling does not show (Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Chuj, section 2.4.3, almg.org.gt).
-// Numbers: Hopkins counts towards the next score (jun xchawinak 21, jun yoxwinak 41, howinak 100, jun swak winak 101, jun kʼal 400, wajxake mil 8000).
-// 500 is howinak xchak'al, 100 of the second 400 (Academia de Lenguas Mayas de Guatemala, Vocabulario Chuj, almg.org.gt/vocabulario); 401 to 780 are not listed there, they are formed by the same rule. 381 to 399 and 781 to 999:
-// no source, the Spanish words (borrowed). Zero is the Spanish cero.
+// The older spelling of the Bible (c and qu for k, c' and q'u for kʼ, d' for tʼ, n̈ for ŋ, v for w) is accepted; v is w in Spanish names too. Stress on the last
+// syllable: most words have it there, a few on the last but one, which the spelling does not show (Academia de Lenguas Mayas de Guatemala, Gramática normativa
+// del idioma Chuj, section 2.4.3).
+// 500 is howinak xchak'al, 100 of the second 400 (Academia de Lenguas Mayas de Guatemala, Vocabulario Chuj); 401 to 780 are not listed there, they are formed by
+// the same rule. 381 to 399 and 781 to 999: no source, the Spanish words (borrowed). Zero is the Spanish cero.
 name = Chuj
 alias = chuj cac-gt
 script = Latn

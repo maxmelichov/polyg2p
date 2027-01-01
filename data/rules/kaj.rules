@@ -1,11 +1,7 @@
-// Jju (Kaje, Nigeria), standard orthography.
-// Sources: Wikipedia "Jju language" (consonants with the fortis series after McKinney 1990, vowels i ɨ u e ə o a, numerals); Wikivoyage "Jju
-// phrasebook" (letter values, rounded and palatalized consonants, -ww -yy as their long forms, numbers).
-// a̱ is ə; i̱ and u̱ are ɨ, the one other central vowel (6 is a̱kitat, a̱ku̱tat). A doubled consonant is fortis and written long.
+// Jju (Kaje, Nigeria), standard orthography. A doubled consonant is fortis and written long.
 // Tone is not written, and no source speaks of a word stress. A mark, if there is one, is read.
-// Numbers: Wikivoyage "Jju phrasebook" (jring swa tsat nyaai tsson after cyi and cyikop, ba̱ before the units), 60 to 90 as there; ba̱ also joins
-// the parts above 100, by the same pattern.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: ba̱ also joins the parts above 100, by the same pattern.
+// 0 is read in English; this is our choice.
 name = Jju
 alias = kaj-ng kaje bajju
 script = Latn

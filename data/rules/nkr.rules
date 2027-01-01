@@ -1,8 +1,6 @@
 // Nukuoro (a Polynesian language of Pohnpei State, Micronesia). b d g are p t k; p t k are the long pp tt kk; doubled letters are long.
-// Source: Wikipedia "Nukuoro language", "Orthography", "Vowels" and "Consonants" (after V. Carroll and R. Drummond): all letter values here; l is a flap, nng is long ŋ.
 // b d g may be voiced in speech; aa is often æ. No description of word stress was found, so none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nukuoro" (N. Daams), written with the letters above:
-// to 100 and 1000; others are read in English. No word for zero was found; the English word is written (siro).
+// Numbers: to 100 and 1000; others are read in English. No word for zero was found; the English word is written (siro).
 name = Nukuoro
 alias = nukuoro-atoll
 script = Latn

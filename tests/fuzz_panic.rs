@@ -92,6 +92,7 @@ fn fuzz(l: Lang, n: usize, seed: u64) -> Vec<String> {
             bad.push(t);
         }
     }
+    let _ = std::panic::take_hook();
     bad
 }
 
@@ -176,5 +177,134 @@ fn huge_numbers_never_panic() {
             }
         }
     }
+    let _ = std::panic::take_hook();
     assert!(bad.is_empty(), "{} panics, first {:?}", bad.len(), &bad[..bad.len().min(5)]);
+}
+
+/// The string literals of a source file, as words: the entries of its lists, and the spellings that its rules look for and put in their place.
+fn literals(src: &str) -> Vec<String> {
+    let (mut out, mut c) = (Vec::new(), src.chars().peekable());
+    let mut before = ' ';
+    while let Some(x) = c.next() {
+        match x {
+            '/' if c.peek() == Some(&'/') => while c.next().is_some_and(|x| x != '\n') {},
+            // '"' is a letter
+            '"' if before != '\'' => {
+                let mut s = String::new();
+                while let Some(x) = c.next().filter(|x| *x != '"') {
+                    if x != '\\' {
+                        s.push(x);
+                    } else if !c.next().is_some_and(|e| e == 'u') {
+                        s.push(' ');
+                    }
+                }
+                let words = s.split(|x: char| x.is_whitespace() || matches!(x, '|' | '^' | '$' | '=' | '{' | '}' | '+'));
+                out.extend(words.filter(|w| w.chars().any(char::is_alphabetic) && w.chars().count() <= 24).map(str::to_string));
+            }
+            _ => {}
+        }
+        before = x;
+    }
+    out
+}
+
+/// A spelling changed as texts change it, with another length in bytes, in letters or in small letters.
+fn respelled(r: &mut Rng, w: &str) -> String {
+    const PAIRS: &[(&str, &str)] = &[
+        ("i", "İ"), ("ss", "ß"), ("ß", "ẞ"), ("ß", "ss"), ("fi", "ﬁ"), ("t", "th"), ("k", "\u{212A}"), ("e", "e\u{301}"), ("é", "e\u{301}"), ("ü", "u\u{308}"), ("ü", "ue"),
+        ("ö", "oe"), ("ä", "ae"), ("å", "aa"), ("s", "ſ"), ("a", "a\u{ad}"), ("и", "и\u{301}"), ("й", "и\u{306}"), ("е", "ё"), ("о", "o"), ("ss", "sz"), ("n", "ŉ"), ("'", "’"), ("-", "‑"),
+    ];
+    match r.below(9) {
+        0 => w.to_uppercase(),
+        1 => {
+            let mut c = w.chars();
+            c.next().map_or(String::new(), |f| f.to_uppercase().chain(c).collect())
+        }
+        2..=4 => {
+            let fit: Vec<_> = PAIRS.iter().filter(|p| w.contains(p.0)).collect();
+            if fit.is_empty() { w.to_string() } else { let p = r.pick(&fit); w.replacen(p.0, p.1, 1 + r.below(3)) }
+        }
+        5 => {
+            // a letter less
+            let k = r.below(w.chars().count().max(1));
+            w.chars().enumerate().filter(|(i, _)| *i != k).map(|(_, c)| c).collect()
+        }
+        _ => w.to_string(),
+    }
+}
+
+/// The entries of the lists joined to words, as they are and respelled: a rule that changes the length of a word must not go on with the places it
+/// found before. German Thierthür, two old spellings in one word, ended the program so.
+#[test]
+fn joined_list_entries_never_panic() {
+    let src = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let (mut own, mut shared) = (std::collections::HashMap::<String, Vec<String>>::new(), Vec::new());
+    let codes: Vec<&str> = Lang::ALL.iter().map(|l| l.code().split('-').next().unwrap()).collect();
+    let mut dirs = vec![src.clone()];
+    let mut files = Vec::new();
+    while let Some(d) = dirs.pop() {
+        for p in std::fs::read_dir(d).unwrap().map(|e| e.unwrap().path()) {
+            if p.is_dir() && !p.ends_with("bin") { dirs.push(p) } else if p.extension().is_some_and(|x| x == "rs") { files.push(p) }
+        }
+    }
+    files.sort();
+    for p in files {
+        let words = literals(&std::fs::read_to_string(&p).unwrap());
+        let name = p.strip_prefix(&src).unwrap().with_extension("").to_string_lossy().into_owned();
+        let code = name.split(['_', '/', '\\']).next().unwrap();
+        if codes.contains(&code) { own.entry(code.to_string()).or_default().extend(words) } else { shared.extend(words) }
+    }
+    let mut rules: Vec<_> = std::fs::read_dir(src.parent().unwrap().join("data/rules")).unwrap().map(|e| e.unwrap().path()).collect();
+    rules.sort();
+    for p in rules {
+        let text = std::fs::read_to_string(&p).unwrap();
+        let words = text.lines().filter(|l| !l.starts_with("//")).flat_map(str::split_whitespace).filter(|w| w.chars().any(char::is_alphabetic) && w.chars().count() <= 24);
+        own.entry(p.file_stem().unwrap().to_string_lossy().split('-').next().unwrap().to_string()).or_default().extend(words.map(str::to_string));
+    }
+    let n = std::env::var("FUZZ_WORDS").ok().and_then(|x| x.parse().ok()).unwrap_or(10_000);
+    let last = std::env::var_os("FUZZ_LAST");
+    let only = std::env::var("FUZZ_LANG").ok();
+    let (g, ja) = (engine(), engine_for(Lang::Ja));
+    std::panic::set_hook(Box::new(|_| {}));
+    let mut bad = Vec::new();
+    for lang in Lang::ALL.iter().copied().filter(|l| l.implemented() && only.as_ref().is_none_or(|o| o == l.code())) {
+        let mut r = Rng(0x5851_f42d_4c95_7f2d);
+        let words = own.get(lang.code().split('-').next().unwrap()).unwrap_or(&shared);
+        let mut found = 0;
+        for _ in 0..n {
+            let mut t = String::new();
+            for k in 0..2 + r.below(2) {
+                if k > 0 && r.below(12) == 0 {
+                    t.push_str(r.pick(&["-", "'", "’", " ", "·", "\u{301}"]));
+                }
+                let w = if r.below(10) == 0 { r.pick(&shared) } else { r.pick(words) };
+                t.push_str(&respelled(&mut r, w));
+            }
+            // (a stack overflow ends the program without a word about the place: FUZZ_LAST names a file for the word at hand)
+            if let Some(f) = &last {
+                std::fs::write(f, format!("{} {t}\n", lang.code())).unwrap();
+            }
+            let g = if lang == Lang::Ja { &ja } else { &g };
+            if catch_unwind(AssertUnwindSafe(|| g.phonemize(&t, lang))).is_err() {
+                found += 1;
+                if found <= 4 {
+                    bad.push(format!("{} {t}", lang.code()));
+                }
+            }
+        }
+    }
+    // (the hook that keeps the panics of the words silent would hide this message too)
+    let _ = std::panic::take_hook();
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+/// What ended the program before, found by the test above.
+#[test]
+fn words_that_panicked() {
+    let g = engine();
+    for (lang, words) in [(Lang::De, "Thierthür thierthür ThierThür Theilthierchen muthür İve·İerentionen"), (Lang::Hi, "ˈहीन ˈOːहीन"), (Lang::Gu, "ɖʰ-વતી")] {
+        for w in words.split(' ') {
+            g.phonemize(w, lang);
+        }
+    }
 }

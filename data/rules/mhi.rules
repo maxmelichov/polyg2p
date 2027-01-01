@@ -1,9 +1,9 @@
-// Ma'di (South Sudan, Uganda), the spelling of 1993 for the Sudan.
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Madi", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mhi_ortho-1: every letter with its sound. The letters ʧ and ʤ (ch and j are read too), ä ɨ, ɩ ɪ, ʋ ʊ, ʼ ʔ, kp k͡p, gb ɡ͡b. ö, in one example word but not in the table, is read o.
-// https://en.wikipedia.org/wiki/Maʼdi_language, read 2026-12-24: ʼb ʼd ʼj ʼgb are the implosives ɓ ɗ ʄ ɠ͡ɓ.
+// Ma'di (South Sudan, Uganda), the spelling of 1993 for the Sudan. The letters ʧ and ʤ (ch and j are read too), ä ɨ, ɩ ɪ, ʋ ʊ, ʼ ʔ, kp k͡p, gb ɡ͡b. ʼb ʼd ʼj ʼgb
+// are the implosives ɓ ɗ ʄ ɠ͡ɓ.
 // Tone: ´ high, ` low, ^ falling; the middle tone has no mark and is not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Madi.htm (M. Blackings, southern dialect), in IPA there: 1 to 30, the tens, 100, 200, 1000, 2000, here with the middle tone left out. What follows a hundred or a thousand is our guess, with límbí as in 11 and 21. The count follows the word for hundred and thousand.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000, here with the middle tone left out. What follows a hundred or a thousand is our guess, with límbí as in 11
+// and 21. The count follows the word for hundred and thousand.
+// No word for zero was found. 0 is read in English; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in English.
 name = Ma'di
 alias = madi-sudan mhi-ug mhi-ss

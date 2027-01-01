@@ -1,8 +1,7 @@
 // Binukid (Bukidnon, Philippines), Latin spelling.
-// Sources: Binukid Dictionary (Studies in Philippine Linguistics 9.2, 1992), introduction (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_bkd_phon-1); Wikipedia "Bukid language" (sounds, spelling).
-// e is ə (the central vowel). The glottal stop at the end of a syllable is a grave accent on the vowel (bakà, bàbà), after a consonant a hyphen; before a first vowel and between two vowels
-// it is not written and is added. Stress is on the syllable before the last; an acute accent marks another place.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// e is ə (the central vowel). The glottal stop at the end of a syllable is a grave accent on the vowel (bakà, bàbà), after a consonant a hyphen; before a first
+// vowel and between two vowels it is not written and is added. Stress is on the syllable before the last; an acute accent marks another place.
+// Digits are read in Tagalog; this is our choice.
 name = Binukid
 alias = binukid-bukidnon manobo-bukidnon bkd-ph
 script = Latn

@@ -1,17 +1,12 @@
 // Toba Batak (hata Batak Toba) in Latin letters.
-// Sources: Wikipedia "Toba Batak language" (after Nababan: sounds, spelling, stress); numbers: H. G. Tarigan in E. Chan, "Numeral
-// Systems of the World's Languages" (Numeralbank copy), and UniNum (Ritchie et al. 2019, CC BY 4.0; zero, juta); id.wikipedia
-// "Bahasa Batak Toba" (assimilation).
-// The spelling is morphophonemic: a nasal and a following stop are said as one long stop (ende ɛdːɛ, dengke dɛkːɛ), ns ts, ngs ks; a
-// consonant and h of -hon are a long stop too (gonghon ɡɔkːɔn). e o are ɛ ɔ; the closer e o are phonemes that the spelling
-// does not show, but P. W. J. Nababan, "A grammar of Toba-Batak" (Pacific Linguistics D-37, 1981) found by count what stands where: e before b d g l, ɛ before the
-// others, and o only (all but one word) before b d g j; before l o and ɔ are both common and ɔ is written. A last e or o after such a vowel is close too (pele, jolo).
-// Exceptions: ende ɛdːɛ, hela hɛla, desa "direction", beta. Stress is on the penult and moves with endings; on the last syllable in state words that the
-// spelling does not mark (timbo "height" and "high"), in words made of one-syllable roots, and in the pointing words listed below.
+// The spelling is morphophonemic: a nasal and a following stop are said as one long stop (ende ɛdːɛ, dengke dɛkːɛ), ns ts, ngs ks; a consonant and h of -hon are
+// a long stop too (gonghon ɡɔkːɔn). e o are ɛ ɔ; e before b d g l, ɛ before the others, and o only (all but one word) before b d g j; before l o and ɔ are both
+// common and ɔ is written. A last e or o after such a vowel is close too (pele, jolo).
+// Exceptions: ende ɛdːɛ, hela hɛla, desa "direction", beta. Stress is on the penult and moves with endings; on the last syllable in state words that the spelling
+// does not mark (timbo "height" and "high"), in words made of one-syllable roots, and in the pointing words listed below.
 name = Toba Batak
 alias = batak toba bbc-id
 script = Latn
-gold = wikt_bbc
 status = indicative
 apostrophe = ʼ
 decimal = koma
@@ -180,7 +175,7 @@ y = je
 z = zet
 
 [units]
-// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words (Unicode CLDR, id and ms)
+// words: no source found for this language, borrowed: the Indonesian (iba: Malay) words
 km = kilometer
 m = meter
 cm = sentimeter

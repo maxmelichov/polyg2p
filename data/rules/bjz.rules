@@ -1,10 +1,8 @@
 // Baruga (Oro Province, Papua New Guinea), Tafota dialect, the spelling of the New Testament.
-// Sources: J. Smallhorn, "The Binanderean languages of Papua New Guinea" (Pacific Linguistics 625, 2011: 1.7 allophones, 3.6 stress, Appendix VI sounds of Baruga: b t d k ɡ ɸ β s dʒ ɣ ŋɣ m n ɾ j,
-// five oral and five nasal vowels); Wikipedia "Baruga language" (the same sounds).
-// The tables give no letters. The alphabet of the New Testament matches them one to one: f is ɸ, v β, gh ɣ, ngh ŋɣ, j dʒ, y j; mb nd nj ng are the prenasalised stops (ng is ŋɡ: "[ng] is not known to
-// occur in any Binanderean language"). v is w before o and u. A tilde is a nasal vowel.
-// Stress: last syllable but one ("the default"), or where an accent is written (aghá "thus", as in the source).
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// The tables give no letters. The alphabet of the New Testament matches them one to one: f is ɸ, v β, gh ɣ, ngh ŋɣ, j dʒ, y j; mb nd nj ng are the prenasalised
+// stops (ng is ŋɡ: "[ng] is not known to occur in any Binanderean language"). v is w before o and u. A tilde is a nasal vowel.
+// Stress: last syllable but one ("the default"), or where an accent is written (aghá "thus").
+// Digits are read in Tok Pisin; this is our choice.
 name = Baruga
 alias = baruga tafota
 script = Latn

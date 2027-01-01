@@ -3,11 +3,9 @@
 // Copyright (c) 2004-2008, Nippon Telegraph and Telephone Corporation
 // and of Open JTalk 1.11, modified BSD licence:
 // Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
-//! Morphological analysis for Japanese: a reader for MeCab's compiled dictionary format
-//! (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`) and its Viterbi search, written to give
-//! the same best path as MeCab 0.996 as bundled with Open JTalk 1.11 (modified BSD; see NOTICE),
-//! including its unknown-word grouping and its tie order. The dictionary itself is not part of
-//! the crate: it is read from the `ja-dic/` directory of the data pack, or from its compact form ([`crate::ja_dic`]).
+//! Morphological analysis for Japanese: a reader for MeCab's compiled dictionary format (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`) and its Viterbi search,
+//! written to give the same best path as MeCab 0.996 as bundled with Open JTalk 1.11, including its unknown-word grouping and its tie order. The
+//! dictionary itself is not part of the crate: it is read from the `ja-dic/` directory of the data pack, or from its compact form ([`crate::ja_dic`]).
 
 use std::fs::File;
 use std::io;

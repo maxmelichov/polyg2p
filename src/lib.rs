@@ -1008,7 +1008,7 @@ fn number_space(text: &str) -> Option<String> {
 /// Prices and rates with a slash (per.rs), signs, short dates, scales, file names in the words of the tables (sign_words.rs), endings and Roman numerals (numtail.rs), abbreviations and signs next to a number (short.rs), telephone numbers, versions, sums, addresses (codes.rs), fractions, ranges and scores (marks.rs) and dates (days.rs) in
 /// words; `None` when the text has none.
 fn signs(text: &str, lang: Lang) -> Option<String> {
-    // 2015 г., 5. století with a no-break space, as Wikipedia writes them: the passes look for the space
+    // the passes look for the space
     let spaced = number_space(text);
     let text = spaced.as_deref().unwrap_or(text);
     let small = spell::small_capitals(text, lang);
@@ -1552,9 +1552,8 @@ impl G2p {
         fold::fold(s.trim())
     }
 
-    /// The words of `text` after the sentence pass, each with its source word
-    /// (lower-case) and phonemes, before they are joined into one string. For
-    /// tools that score one word in context (`tools/en_homograph_bench.py`).
+    /// The words of `text` after the sentence pass, each with its source word (lower-case) and phonemes, before they are joined into one string. For tools that score
+    /// one word in context.
     /// Empty for Russian, which phonemizes whole sentences.
     pub fn phonemize_words(&self, text: &str, lang: Lang) -> Vec<(String, String)> {
         if matches!(lang, Lang::FrCa | Lang::FrBe) {
@@ -1577,8 +1576,8 @@ impl G2p {
             .collect()
     }
 
-    /// For training and checking the Finnish boundary-gemination model (`tools/fi_ctx_check.py`): the encoder
-    /// input of `text` and, per word, (character offset in it, word, is one of the ambiguous verb forms).
+    /// For training and checking the Finnish boundary-gemination model: the encoder input of `text` and, per word, (character offset in it, word, is one of the
+    /// ambiguous verb forms).
     pub fn fi_ctx_input(&self, text: &str) -> (String, Vec<(usize, String, bool)>) {
         let outs = self.token_outs(text, Lang::Fi);
         let (t, offs) = fi_ctx::encoder_input(&outs);
@@ -1738,9 +1737,7 @@ impl G2p {
         outs
     }
 
-    /// The input of the English heteronym model for `text`: its units and, for each word of
-    /// the sentence pass, the index of its unit (`tools/train_homograph.py` reads these from
-    /// `en_homograph --units`, so training sees exactly what inference does).
+    /// The input of the English heteronym model for `text`: its units and, for each word of the sentence pass, the index of its unit.
     pub fn heteronym_units(&self, text: &str) -> (Vec<homograph::Unit>, Vec<(String, usize)>) {
         let mut outs = self.token_outs(text, Lang::En);
         self.english().expand_titles(&mut outs);
@@ -1882,7 +1879,7 @@ impl G2p {
                     if w.chars().count() >= 2 && w.chars().all(|c| c.is_uppercase()) && !(lang.base() == Lang::Fr && lw == "mm") {
                         found = None;
                     }
-                    // es gl ast an: D. is don (D. José), but a letter among initials (J. D. Salinger, D. H. Lawrence)
+                    // es gl ast an: D. is don, but a letter among initials
                     if lw == "d" && found.as_ref().is_some_and(|f| f.0 == "don") {
                         let initial = |w: &str| w.chars().count() == 1 && w.chars().all(char::is_uppercase);
                         let mut before = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
@@ -1906,7 +1903,7 @@ impl G2p {
                         }
                     }
                     let single_found = found.clone();
-                    // initials: every part one letter and the first a capital (`D. H. Lawrence`)
+                    // initials: every part one letter and the first a capital
                     let mut cur_init = w.chars().count() == 1 && w.chars().all(|c| c.is_uppercase());
                     let mut initials = false;
                     let (mut cur_sp, mut hit_sp) = (false, false);
@@ -1943,7 +1940,7 @@ impl G2p {
                         let mut before = toks[..ti].iter().rev().filter(|t| !matches!(t, Tok::Sep));
                         let era_bad = era && !before.next().is_some_and(|t| match t {
                             Tok::Num(_) => true,
-                            // `apr. J.-C.`, `III sec. a.C.`: the era follows an abbreviation, not an initial (A. C. Francisco)
+                            // `apr. J.-C.`, `III sec. a.C.`: the era follows an abbreviation, not an initial
                             Tok::Punct('.') => !matches!(before.next(), Some(Tok::Word(p)) if p.chars().count() == 1 && p.chars().all(char::is_uppercase)),
                             // terzo secolo a.C., século terceiro a.C.
                             Tok::Word(r) => {
@@ -2300,7 +2297,7 @@ impl G2p {
                     let prev = outs.last().map(|o| o.src.as_str()).unwrap_or("");
                     prev == "www" || TLD.contains(&w.as_str())
                 }) => {
-                    // www.example.com: the period is spoken
+                    // the period is spoken
                     let dot = match lang {
                         Lang::En => "dot",
                         Lang::De => "Punkt",
@@ -2389,7 +2386,7 @@ impl G2p {
                 Lang::Ro => ro::word(&lw),
                 Lang::Hu => hu::word(&lw),
                 Lang::Fi => fi::word(&lw),
-                // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (sv.wiktionary tom: tʊm / toːm)
+                // capitalised Tom is the name (tˈɔm); the adjective tom is lower case (tʊm / toːm)
                 Lang::Sv if w == "Tom" => "tˈɔm".to_string(),
                 Lang::Sv => chars::foreign_sh(sv::word(&lw)),
                 Lang::Id => id::word(&lw),
@@ -2901,7 +2898,7 @@ impl G2p {
             outs.push(Out { ph, punct: String::new(), pause_after: false, src: lw, cap: false });
             return;
         }
-        // hu: ENSZ and KRESZ are words (Wiktionary [ɛns], [krɛs]); sz is one consonant
+        // hu: ENSZ and KRESZ are words; sz is one consonant
         let word_sz = lang == Lang::Hu && matches!(w.split('-').next(), Some("ENSZ" | "KRESZ"));
         // hr NPWS-om, BDP-a, sl BDP-ja, pl PKB-u, hu EU-ban, az BMT-nin: the letter names, then the ending. tr ABD'nin, TDK'den: the
         // ending follows the name of the last letter (Türk Dil Kurumu, "Kısaltmalar"); NATO'dan is a word
@@ -3416,7 +3413,7 @@ fn ordinal_tokens(lang: Lang, n: &str, toks: &[Tok], ti: usize, out: &mut Vec<St
     }
 }
 
-/// Capital one-letter prepositions/conjunctions that open a sentence (Wiktionary: pl `w`, `z`; cs and sk `s`, `z`, `k`, `v`; sl `v`, `s`, `z`, `k`, `h`).
+/// Capital one-letter prepositions/conjunctions that open a sentence (pl `w`, `z`; cs and sk `s`, `z`, `k`, `v`; sl `v`, `s`, `z`, `k`, `h`).
 /// Anywhere else a lone capital (vitamín K, bod Z) stays a letter name.
 fn prep_capital(lang: Lang, w: &str) -> bool {
     match lang {

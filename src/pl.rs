@@ -130,7 +130,7 @@ const STEMS: &[(&str, &str)] = &[
     ("^zautom", "załtom"), ("^zautor", "załtor"), ("^zauton", "załton"), ("^nautyk", "nałtyk"), ("aikid", "ajkid"),
 ];
 
-/// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise (by the Wiktionary development words).
+/// The prefixes z-, bez-, roz-, dez- before a stem in i; the native ones (zima, zioło, ziścić) go on otherwise.
 const HARD_Z: &[&str] = &[
     "zident", "zilustr", "zimit", "zindo", "zindu", "zinf", "zinte", "ziryt",
     "bezi", "dezi", "rozigr", "rozind", "rozisk", "kwazi",
@@ -294,8 +294,8 @@ pub fn word(w: &str) -> String {
             i += 1;
         }
     }
-    // a stop before a separate sz, rz or ż is no affricate: trzy [t̺ʃɨ], czy [ʧɨ]; drzem, dżem (Wikipedia, "Polish phonology"). The mark
-    // of the apical stop keeps the two sounds apart where `tʃ` is written for the affricate
+    // a stop before a separate sz, rz or ż is no affricate: trzy [t̺ʃɨ], czy [ʧɨ]; drzem, dżem. The mark of the apical stop keeps the two sounds apart where `tʃ` is
+    // written for the affricate
     for i in 1..segs.len() {
         match (segs[i - 1].ph, segs[i].ph) {
             ("t", "ʃ") => segs[i - 1].ph = "t̺",

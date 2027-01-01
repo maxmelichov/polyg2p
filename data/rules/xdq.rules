@@ -1,14 +1,12 @@
 // Kaitag (Dagestan), Cyrillic.
-// Source: Wikipedia "Kaitag language" (alphabet with IPA after Temirbulatova 2006, sounds, word list with transcription).
-// Plain stops and affricates are aspirated, doubled ones long (fortis), those with ӏ ejective; хъ is qʰ, къ qː, кь qʼ, гъ ʁ, гь h, хь ç, ъ ʔ. в after a consonant is
-// rounding (чӏве t͡ʃʷʼɛ), else β. аӏ and я are æ. The palochka is accepted as Ӏ ӏ, Latin I i l, |, and 1.
-// Russian Wikipedia "Кайтагский язык": я is the pharyngealised a, letters of the phrase book of 2020 (гӏ хӏ хьхь; their values are those of
-// Dargwa, the literary language of the Kaitags, гӏ a stop after Moroz) and of the alphabet of 2024 (ғ ҡ ҳ). Values of the new letters:
-// Gasanova and Magomedov, Успехи гуманитарных наук 2025 no. 10: ғ ʁ, ҳ x~ç, ҡҡ qː, and ь as the sign of the ejectives (ть ць кь; ҡь qʼ). кь is qʼ
-// in the older spelling and kʼ in the new one, which is told by another letter of it in the word.
-// Stress: G. Moroz, Именное ударение в даргинских языках: words of three syllables on the second, of two on the second when it is closed
-// (q'adár, irc'ála); open ones have it on the first (cúla, úli). Not found: the plurals and participles with a stressed ending (qilbí).
-// Numbers are read in Russian (our choice, no source for the language says so): the units and tens are known (ru.wikipedia), 11 to 19 and 21 are not.
+// Plain stops and affricates are aspirated, doubled ones long (fortis), those with ӏ ejective; хъ is qʰ, къ qː, кь qʼ, гъ ʁ, гь h, хь ç, ъ ʔ. в after a consonant
+// is rounding (чӏве t͡ʃʷʼɛ), else β. аӏ and я are æ. The palochka is accepted as Ӏ ӏ, Latin I i l, |, and 1.
+// я is the pharyngealised a, letters of the phrase book of 2020 (гӏ хӏ хьхь; their values are those of Dargwa, the literary language of the Kaitags) and of the
+// alphabet of 2024 (ғ ҡ ҳ). Values of the new letters: Gasanova and Magomedov, Успехи гуманитарных наук 2025 no. 10: ғ ʁ, ҳ x~ç, ҡҡ qː, and ь as the sign of the
+// ejectives (ть ць кь; ҡь qʼ). кь is qʼ in the older spelling and kʼ in the new one, which is told by another letter of it in the word.
+// Stress: words of three syllables on the second, of two on the second when it is closed (q'adár, irc'ála); open ones have it on the first (cúla, úli). Not
+// found: the plurals and participles with a stressed ending (qilbí).
+// Numbers are read in Russian (our choice): the units and tens are known, 11 to 19 and 21 are not.
 name = Kaitag
 alias = kaytak kaidak haidak xdq-ru
 script = Cyrl

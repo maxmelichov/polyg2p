@@ -1,12 +1,10 @@
 // Kokborok (Tripuri; Tripura, India) in the Latin spelling.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Kokborok, "Phonology": six vowels and the consonants, "Syllables" and "Tone": the spelling: w is the vowel ə (phran is ph-w-ran, the closing
-// diphthongs ai and wi are /ai/ and /əi/), ph th kh ch(h) are aspirated or plain as in the table, ng ŋ, and an h behind a vowel marks the high tone: chah, bohr, nukhuhng.
 // e o are ɛ ɔ in closed syllables. wi behind m and b is ui. ch is t͡ʃ; chh t͡ʃʰ. w before another vowel or at the start is w. s is s, j d͡ʒ.
 // The high tone is written ˥ behind the vowel; an unmarked syllable is low or simply unmarked and gets no letter.
 // The Bengali script, used in the state's schools, is not read.
-// Numbers: "Numbers" of the same page, in the spelling: 1 to 10, 20, 100, 200, 1000, 2000, 10,000 to 200,000, a million, ten million. "khol" for 20 is not used. 11 to 19 and 21 to 99
-// are put together like the hundreds with their units (ra sa 101). No word for zero was found.
-// 0 is read in Bengali; this is our choice, no source for the language says so.
+// Numbers: "Numbers" of the same page, in the spelling: 1 to 10, 20, 100, 200, 1000, 2000, 10,000 to 200,000, a million, ten million. "khol" for 20 is not used.
+// 11 to 19 and 21 to 99 are put together like the hundreds with their units (ra sa 101). No word for zero was found.
+// 0 is read in Bengali; this is our choice.
 name = Kokborok
 alias = kok-borok tripuri kokborok-latn
 script = Latn

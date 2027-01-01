@@ -1,9 +1,8 @@
-// Ndzwani Comorian (Shindzuani, Anjouan), the Latin spelling of Ahmed-Chamanga's dictionary.
-// Sources: English Wiktionary, "Ndzwani Comorian entry guidelines" (value of each letter: j ʒ, â ã, î ɛ̃, ɓ ɗ, dh ð, th θ, n is ŋ before g);
-// Wikipedia "Comorian languages" (letters and digraphs c t͡ʃ, dj d͡ʒ, dr ɖ, dz, gh ɣ, pv β, tr ʈ, ts; consonant table with x; stress mostly on the penult).
+// Ndzwani Comorian (Shindzuani, Anjouan), its Latin spelling.
+// Letters and sounds: j ʒ, î ɛ̃, ɓ ɗ, dh ð, th θ, dj d͡ʒ, dr ɖ, gh ɣ, pv β, tr ʈ.
 // e o are said more open before a syllable with a; the sources do not make a rule of it, they are written e o. v is β for part of the speakers. ch is ʃ, as in
 // the older French spelling. b d without the hook are read as written.
-// Numbers: no list of Anjouan itself; the forms are those of Mayotte (M.-F. Rombi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy)), the nearest dialect.
+// Numbers: no list of Anjouan itself; the forms are those of Mayotte, the nearest dialect.
 name = Ndzwani Comorian
 alias = shindzuani shindzwani shinzwani ndzwani anjouanais wni-km
 script = Latn

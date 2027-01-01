@@ -149,7 +149,7 @@ number-list	3፣4	sost, arat
 number-decimal	3.14	sost nətʼɨb and arat
 number-date-slashes	12/03/2021	marʧ asra hulət kʼən hulət ʃih haja and
 symbol	30° ነው	səlasa diɡri nəw
-symbol-skipped	2+2=4	hulət sidːəmːər hulət ɨkul arat
+symbol-skipped	2+2=4	hulət sidːəmːər hulət ɨkːul arat
 other-script-read	ሰላም привет ዓለም	səlam prʲˈivʲɪt aləm
 other-script-skipped	Ω-19 ነው	asra zətʼəɲ nəw
 apostrophe-deleted	የ'ሰላም' ጽሑፍ	jəsəlam sʼɨhuf
@@ -208,13 +208,13 @@ perfective-not-a-verb	ሀገርን	haɡərɨn
 perfective-not-a-verb	መኖርን	mənorɨn
 perfective-not-a-verb	ይስጥልን	jɨstʼɨlɨn
 perfective-obstruent-n	አደረግን	adərːəɡɨn
-stem-numeral	6ኛ	sɨdɨstəɲːa
-stem-numeral	8ኛው	sɨmɨntəɲːaw
+stem-numeral	6ኛ	sɨdːɨstəɲːa
+stem-numeral	8ኛው	sɨmːɨntəɲːaw
 stem-numeral	5ቱ	amɨstu
-stem-numeral	6ቱ	sɨdɨstu
-stem-numeral	8ቱ	sɨmɨntu
-stem-numeral	ስድስተኛ	sɨdɨstəɲːa
-stem-numeral	ስምንተኛ	sɨmɨntəɲːa
+stem-numeral	6ቱ	sɨdːɨstu
+stem-numeral	8ቱ	sɨmːɨntu
+stem-numeral	ስድስተኛ	sɨdːɨstəɲːa
+stem-numeral	ስምንተኛ	sɨmːɨntəɲːa
 stem-numeral	ከስድስት	kəsɨdːɨst
 stem	ትልቅ	tɨlːɨkʼ
 stem	ትልቁ	tɨlːɨkʼu

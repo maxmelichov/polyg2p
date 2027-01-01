@@ -1,10 +1,8 @@
 // Jambi Malay (the city of Jambi and Batanghari), Indonesian spelling.
-// Sources: "Struktur Bahasa Melayu Jambi" (Husin and others, Pusat Pembinaan dan Pengembangan Bahasa, 1985), chapter 2: sounds, their places in the
-// word, stress on the last syllable; Wikipedia "Jambi Malay" (letters after the Indonesian model, k at the end ʔ, stress; number words).
-// k at the end of a word is ʔ (banyak, sekok). The vowels are i e ə a o u; e is written for e and ə: ə does not stand in the last syllable of a word of more
-// than one, elsewhere ə is written here, except in
-// sekok and enak, which the book has with e; other words with e there are not told apart. gh of the number words (seghatus) is ɣ.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// k at the end of a word is ʔ (banyak, sekok). The vowels are i e ə a o u; e is written for e and ə: ə does not stand in the last syllable of a word of more than
+// one, elsewhere ə is written here, except in sekok and enak, which the book has with e; other words with e there are not told apart. gh of the number words
+// (seghatus) is ɣ.
+// 0 is read in Indonesian; this is our choice.
 name = Jambi Malay
 alias = jambi jax-id
 script = Latn

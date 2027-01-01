@@ -1,10 +1,6 @@
 // Komering (southern Sumatra), Latin letters after the Indonesian model.
-// Sources: Abdurrahman and Yallop, "A brief outline of Komering phonology and morphology" (NUSA 7, 1979: sounds, final b d said p t, diphthongs
-// aw ay uy, all other vowels side by side in two syllables); Wikipedia "Komering language" (transcribed text) and Indonesian Wikipedia "Bahasa
-// Komering" (letter table with values and names: r is ɣ for most speakers, k at the end is mostly ʔ, f and v are said p; numerals); Wikipedia
-// "Lampung language" (stress on the last syllable in the whole group); ABVD (CC BY), "Komering (Ulu), Adumanis": final ʔ, numerals.
 // e only stands in loans: ə.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Komering
 alias = kge-id
 script = Latn

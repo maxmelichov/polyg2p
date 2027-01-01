@@ -1,11 +1,10 @@
 // San Marcos Tlacoyalco Popoloca (Northern Popoloca; Puebla, Mexico).
-// h = [ʔ], j = [h]; cj tj ttj chj c̈hj tsj are aspirated; tt = [t̪], against the teeth; x = [ʃ], ẍ = [ʂ], c̈h = [ʈ͡ʂ]; zh = [ʒ]; ts, ch; hn = [ʔn]; jm jn jy are voiceless.
+// h = [ʔ], j = [h]; cj tj ttj chj c̈hj tsj are aspirated; tt = [t̪], against the teeth; x = [ʃ], ẍ = [ʂ], c̈h = [ʈ͡ʂ]; zh = [ʒ]; ts, ch; hn = [ʔn]; jm jn jy are
+// voiceless.
 // After n the stops c t tt ch are voiced (nt = [nd]) unless aspirated; a final n makes the vowel nasal.
 // Hidden: three tones; long vowels and consonants of the stressed syllable, and so the stress: no mark.
-// Sources: "Aclaraciones sobre el alfabeto popoloca" in "Historias bíblicas en popoloca" (1974; in Spanish: the special letters with words); S. Stark and P. Machin, "Stress and tone in
-// Tlacoyalco Popoloca" (the same words in phonemes); Numeralbank copy of Chan's numerals, "Popoloca" (notes on the letters).
-// Numbers: 1 to 12 native, from 13 on Spanish, as the New Testament in this language has them (dieciocho, treinta y seis, setenta y cinco: Matthew 10:1, 28:16, Luke 13:16,
-// Acts 7:14, 9:33, 27:28; https://ebible.org/details.php?id=plsNT). Nine is not there in words: naa, from Chan's list (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Popoloca-Tlacoyalco.htm).
+// Numbers: 1 to 12 native, from 13 on Spanish, as the New Testament in this language has them (dieciocho, treinta y seis, setenta y cinco: Matthew 10:1, 28:16,
+// Luke 13:16, Acts 7:14, 9:33, 27:28).
 name = San Marcos Tlacoyalco Popoloca
 alias = popoloca-del-norte pls-mx
 script = Latn

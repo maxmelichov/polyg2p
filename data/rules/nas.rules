@@ -1,10 +1,8 @@
 // Naasioi (Bougainville, Papua New Guinea), the spelling with double vowels and glottal stops.
-// Sources: C. and P. Hurd, "The New Nasioi Alphabet" (Summer Institute of Linguistics, in the ANU repository: each letter, double and triple vowels, glottal stop, stress);
-// XPF Corpus, "Naasioi" (cohenpr-xpf.github.io), after the phonology sheets of the Summer Institute of Linguistics (C. Hurd 2004: v, s and r are the b, t and d inside a word, j l only in names); Wikipedia "Naasioi language";
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Naasioi" (C. Hurd: number words).
 // b is hard at the start of a word, after a glottal stop and after a nasal, a soft β between vowels; v is the same β. ng is ŋ, n before k is ŋ. t before i is s.
 // Vowels are short, long (aa) or extra long (aaa). A nasal that is not next to a vowel is a syllable of its own.
-// Stress: first syllable of words of two syllables, second syllable of longer words; every written vowel counts as a syllable. The weaker second stress on the sixth is not marked.
+// Stress: first syllable of words of two syllables, second syllable of longer words; every written vowel counts as a syllable. The weaker second stress on the
+// sixth is not marked.
 // Numbers count by fives and tens; above a hundred the rest is put after it without a link word, a guess.
 name = Naasioi
 alias = naasioi nasioi kieta

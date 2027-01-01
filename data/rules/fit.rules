@@ -1,9 +1,4 @@
 // Meänkieli (Tornedalen Finnish, Sweden), Finnish letters plus š. Doubled letters are long; ng is [ŋː], nk [ŋk] as in Finnish.
-// Sources: Wikipedia "Meänkieli" (alphabet with sounds and letter names, vowels, consonants, š in loans) and "Meänkieli grammar";
-// Swedish Wikipedia "Meänkieli" (aspirated p t k in loans, written ph th kh: thämppeli; h moved behind a consonant: talhoon, sanothaan);
-// Wikipedia "Finnish phonology" (diphthongs, ng and nk, stress on the first syllable), as Meänkieli belongs to the Finnish dialects.
-// Numbers: H. Mantila in Chan's "Numeral Systems of the World's Languages" (yks kaks ... tuhat; "exactly the same as in Finnish"), so
-// nolla, miljoona, pilkku and miinus are the Finnish words.
 // ph th kh are aspirated stops at the start of a word; inside a word the spelling does not tell them from stop + h: read as stop + h.
 name = Meänkieli
 alias = meankieli meänkieli tornedalen-finnish

@@ -1,10 +1,8 @@
 // Maore Comorian (Shimaore, Mayotte), the Latin orthography of 2006 / 2020 (ɓ ɗ v̄), and the spelling with vh or bv.
-// Sources: Wikipedia "Maore dialect" (letter, digraph and Arabic tables: j ʒ, dj d͡ʒ, tr ʈ, dr ɖ, dh ð, th θ, gh ɣ, kh χ, dy ʄ, tsh t͡ʃ),
-// "Comorian languages" (stress mostly on the penult; vh bv β), French Wikipedia "Mahorais" (ɗy ʄ, nasal ẽ).
-// bb dd are b d in the alphabet proposed in 2012, whose plain b d stand for ɓ ɗ (French Wikipedia "Mahorais"): those are read b d all the same.
+// Letters and sounds: j ʒ, dj d͡ʒ, tr ʈ, dr ɖ, dh ð, th θ, gh ɣ, tsh t͡ʃ, ɗy ʄ.
+// bb dd are b d in the alphabet proposed in 2012, whose plain b d stand for ɓ ɗ: those are read b d all the same.
 // kh is written x here. A grave accent on the last vowel (matrà, nadzì) is read as stress: the Arabic spelling beside it marks that syllable.
-// Numbers: 1 to 29 (traru, tsano, saɓa, shendra, shirini na moja) as in the numbered articles of the Universal Declaration of Human Rights;
-// tens, hundred and thousand from M.-F. Rombi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Comorian, Mayotte".
+// Numbers: 1 to 29 (traru, tsano, saɓa, shendra, shirini na moja) as in the numbered articles of the Universal Declaration of Human Rights.
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 name = Maore Comorian
 alias = shimaore maore mahorais swb-yt

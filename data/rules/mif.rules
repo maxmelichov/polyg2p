@@ -1,10 +1,8 @@
 // Mofu-Gudur (Cameroon).
-// Sources: French Wikipedia "Mofu-gudur (langue)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks);
-// Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mofu-Gudur, Cameroun" (number words; its note: c is a dental affricate, [t͡s]).
 // sl zl are ɬ ɮ, vb ⱱ, ʼ ʔ, c t͡s; j is d͡ʒ (no note on it). gw hw ŋg ŋgw ŋw mb mbg nd nj are read letter by letter.
 // The spelling writes no tone; the number list has high and low tone.
 // Numbers: a riya joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Mofu-Gudur
 alias = mofu-south mofu-sud
 script = Latn

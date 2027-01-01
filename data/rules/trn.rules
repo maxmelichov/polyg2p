@@ -1,12 +1,9 @@
-// Mojeño Trinitario (Bolivia, Beni) in the official alphabet of 1995/2003 (Guía del alfabeto mojeño trinitario).
-// Source: F. Rose, "Mojeño Trinitario", Journal of the International Phonetic Association 52 (2022), 562-580: a table of every sound with a
-// word in transcription and in the official spelling, the allophones, and a text in both. The list of letters also in the blog "Mi tierra
+// Mojeño Trinitario (Bolivia, Beni) in the official alphabet of 1995/2003 (Guía del alfabeto mojeño trinitario). The list of letters also in the blog "Mi tierra
 // natal Trinidad Beni", "Idioma mojeño trinitario - el alfabeto" (in Spanish).
 // Two vowels never meet in a word: i or u between a consonant and a vowel is the palatal or labial colour of the consonant. ae is one vowel.
-// v is β, w is w; n takes the place of the next consonant; y after n is ɲ. A written accent is the stress. Without one no stress is written: it
-// depends on vowels that are no longer spoken. Vowels are dropped in the spelling as in speech.
-// Numbers: 1 to 3 native, with the general ending -na (they change with the thing counted), from 4 on Spanish: F. Rose in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
-// "Trinitario" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Trinitario.htm).
+// v is β, w is w; n takes the place of the next consonant; y after n is ɲ. A written accent is the stress. Without one no stress is written: it depends on vowels
+// that are no longer spoken. Vowels are dropped in the spelling as in speech.
+// Numbers: 1 to 3 native, with the general ending -na (they change with the thing counted).
 name = Trinitario
 alias = mojeno-trinitario mojeño-trinitario trinitario
 script = Latn

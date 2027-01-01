@@ -1,11 +1,10 @@
-// Hote (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Hote language" (phonemes with allophones and many words, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Hote" (G. Smith: number words in the spelling). The words of both, against the
-// texts (hadêŋ [xadeŋ] "to", ju "two", lijiŋ "sickness", anyô "man", doŋtom "one"), give the letters:
-// h is x at the start of a word and ɣ between vowels, v the bilabial β (ɸ at the end of a word), th θ at the start and ð between vowels, j d͡ʒ but ʒ before u, ŋ ŋ, y j.
+// Hote (Morobe Province, Papua New Guinea), the spelling of the New Testament. The words of both, against the texts (hadêŋ [xadeŋ] "to", ju "two", lijiŋ
+// "sickness", anyô "man", doŋtom "one"), give the letters: h is x at the start of a word and ɣ between vowels, v the bilabial β (ɸ at the end of a word), th θ at
+// the start and ð between vowels, j d͡ʒ but ʒ before u, ŋ ŋ, y j.
 // ê ô are the higher e o, e o are ɛ ɔ; i and u are ɪ ʊ in closed syllables.
 // Stress: on the first syllable, in words of four syllables a second stress on the third; the source has occasional exceptions.
 // Numbers: people use the native words to five and Tok Pisin above, says the source.
-// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice.
 name = Hote
 alias = hote malei
 script = Latn

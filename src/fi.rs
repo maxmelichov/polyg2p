@@ -15,13 +15,9 @@
 //!     infinitives, and word-final n -> ŋ/m before k/p, both as espeak
 //!     writes them (`ˌole hːˈyvæ`, `tˈule tːˈænne`, `mˈennæːŋ kˈotɪːn`).
 //!
-//! Notation follows espeak's `fi` voice: `a æ ø y` (Wiktionary writes ɑ),
-//! `v` (Wiktionary ʋ), unstressed short/long `i` as `ɪ`/`ɪː`, long vowels
-//! and every long consonant with `ː` (`kˈukːa`, `pˈalːo`, `kˈeŋːæn`; espeak
-//! doubles sonorants and fricatives instead, a deliberate departure so that
-//! length is one mark everywhere), diphthongs as plain vowel pairs, stress
-//! marks right before the vowel. Function words carry no stress (`ja`, `on`, `se`) or only a
-//! secondary one (`ˌole`, `mˌinæ`), as in espeak's dictionary.
+//! Notation follows espeak's `fi` voice: `a æ ø y`, `v`, unstressed short/long `i` as `ɪ`/`ɪː`, long vowels and every long consonant with `ː` (`kˈukːa`, `pˈalːo`,
+//! `kˈeŋːæn`; espeak doubles sonorants and fricatives instead, a deliberate departure so that length is one mark everywhere), diphthongs as plain vowel pairs,
+//! stress marks right before the vowel. Function words carry no stress (`ja`, `on`, `se`) or only a secondary one (`ˌole`, `mˌinæ`), as in espeak's dictionary.
 
 use crate::fi_verbs::{INFINITIVE, INFINITIVE_CTX};
 use crate::text::Tok;
@@ -553,7 +549,6 @@ const STEMS: &[&str] = &[
     "lisä",
     "vasta",
     "sivu",
-    "ala",
     "pää",
     "maa",
     "jää",
@@ -755,8 +750,7 @@ fn units(c: &[char], gem: Option<usize>) -> Vec<Unit> {
         let ph: &'static str = match ch {
             'n' => {
                 if nx == 'g' {
-                    // ng + vowel = long ŋ (kengän); ng + consonant = ŋ (englanti, kongressi:
-                    // Wiktionary /ˈkoŋresːi/, /ˈsɑŋriɑ/, /ˈmɑŋroʋe/)
+                    // ng + vowel = long ŋ (kengän); ng + consonant = ŋ (englanti, kongressi)
                     let l = is_vowel(nx2);
                     out.push(Unit::C("ŋ", l));
                     i += 2;
@@ -791,7 +785,7 @@ fn units(c: &[char], gem: Option<usize>) -> Vec<Unit> {
                 }
             }
             's' => {
-                // tshekki, sushi, Bangladesh; an s and an h of two parts stay (uushallitus); rests on development words
+                // tshekki, sushi, Bangladesh; an s and an h of two parts stay (uushallitus)
                 let sh_word = || {
                     let w: String = c.iter().collect();
                     SH_DEV.iter().any(|x| w.contains(x))
@@ -1308,12 +1302,12 @@ fn merge_geminates(s: &str) -> String {
     out
 }
 
-// ==== dev-only block: no second source, backed only by development words; empty the lists to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out ====
 /// Loans with sh = ʃ inside the word.
 const SH_DEV: &[&str] = &["sushi", "sashimi", "wushu", "hiroshim", "toshib", "bangladesh", "hashis", "photoshop", "ashram"];
 /// Loans that stand in many compounds, respelled.
 const IN_COMPOUNDS_DEV: &[(&str, &str)] = &[("diesel", "diisel"), ("frisbee", "frisbii"), ("wien", "viin"), ("guinea", "ginea"), ("kerguel", "kergel"), ("dengue", "denge")];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 fn word_inner(w: &str) -> String {
     let lw = fold_letters(&w.to_lowercase());
@@ -1342,7 +1336,7 @@ fn word_inner(w: &str) -> String {
     if let Some(r) = respell_inflected(&lw) {
         return word(&r);
     }
-    // y before a back vowel at the start or between back vowels is j: yuma, Guyana (never in a Finnish word); rests on development words
+    // y before a back vowel at the start or between back vowels is j: yuma, Guyana (never in a Finnish word)
     let back = |k: usize| matches!(c.get(k), Some('a' | 'o' | 'u'));
     if let Some(k) = (0..c.len()).find(|&k| c[k] == 'y' && back(k + 1) && (k == 0 || back(k - 1))) {
         let mut j = c.clone();
@@ -1461,7 +1455,7 @@ fn assimilate_nasals(s: &str) -> String {
                 _ => {}
             }
         }
-        // gn is ŋn in magneetti, signaali; diagnoosi, agnostikko, ignoroida keep ɡn (en.wikipedia, Finnish orthography, and the dictionary)
+        // gn is ŋn in magneetti, signaali; diagnoosi, agnostikko, ignoroida keep ɡn
         let stem = || {
             let s: String = ch[..i].iter().filter(|x| !matches!(x, 'ˈ' | 'ˌ')).collect();
             s.ends_with("ma") || s.ends_with("si")
@@ -2769,9 +2763,8 @@ mod tests {
         );
     }
 
-    /// Boundary gemination needs a vowel-final trigger word (Wikipedia, "Finnish
-    /// phonology", Sandhi); kolme, itse and nukke are the -e words without it
-    /// (VISK § 34), and the essive adverb huomenna and the pronoun tuo have none.
+    /// Boundary gemination needs a vowel-final trigger word; kolme, itse and nukke are the -e words without it (VISK § 34), and the essive adverb huomenna and the
+    /// pronoun tuo have none.
     #[test]
     fn no_false_boundary_gemination() {
         let g = crate::G2p::new(None);

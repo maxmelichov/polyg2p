@@ -1,11 +1,12 @@
 // Limbum (Cameroon), Latin alphabet.
-// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Limbum, "Écriture": the letters, "as recommended by the General Alphabet of Cameroon Languages", ny, long vowels doubled, tone marks (grave low, caron rising, circumflex falling, high without a mark);
-// https://fr.wikipedia.org/wiki/Alphabet_général_des_langues_camerounaises: the sound of every letter (c t͡ʃ, j d͡ʒ, y j, ʼ ʔ, ʉ, sh ʃ, zh ʒ, gh ɣ); https://en.wikipedia.org/wiki/Limbum_language: the sounds (ʉ is ɨ there); https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Limbum.htm: c is t͡ʃ and j is d͡ʒ in the spelling.
+// Letters and sounds: c t͡ʃ, j d͡ʒ, ʼ ʔ, sh ʃ, zh ʒ, gh ɣ.
 // A vowel without a mark has no tone sign here, because most text has no marks at all. The number words have a macron for mid, which is read.
-// Numbers: the same number list (V. Bradley), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, and what follows a hundred or thousand, are our guess.
+// Numbers: the same number list, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, and what follows a hundred or thousand,
+// are our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
-// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in English.
+// 0 is read in English; this is our choice.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in
+// English.
 name = Limbum
 alias = llimbum wimbum
 script = Latn

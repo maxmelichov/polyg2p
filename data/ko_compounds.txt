@@ -1,5 +1,4 @@
-# Korean words whose pronunciation the spelling does not show, written by the polyg2p authors; checked and extended
-# while reading development errors against the NIKL dictionaries (see NOTICE).
+# Korean words whose pronunciation the spelling does not show, written by the polyg2p authors.
 # ^ the next syllable is tensed (물^고기 mulk͈ogi); + ㄴ is inserted before it (꽃+잎 kk͈onnip);
 # | the final before it is neutralised and then linked (맛|없다 matʌpt͈a). Matched at the start of a word;
 # entries of three or more syllables, and those marked *, anywhere in it.

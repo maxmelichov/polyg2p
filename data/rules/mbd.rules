@@ -1,8 +1,8 @@
 // Dibabawon Manobo (Davao, Philippines), Latin spelling.
-// Sources: J. Forster and M. L. Barnard, Dibabawon Manobo Texts (Studies in Philippine Linguistics, 1987), introduction with a table of sounds and letters (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mbd_phon-1).
-// o is ɨ and h a velar fricative, x. The glottal stop is a grave accent at the end of a syllable and a hyphen between vowels (du-on) and after a consonant; before a first vowel it is not written and is added.
+// o is ɨ and h a velar fricative, x. The glottal stop is a grave accent at the end of a syllable and a hyphen between vowels (du-on) and after a consonant;
+// before a first vowel it is not written and is added.
 // Only the tone of the sentence is described, no word stress: none is written.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// Digits are read in Tagalog; this is our choice.
 name = Dibabawon Manobo
 alias = dibabawon manobo-dibabawon mbd-ph
 script = Latn

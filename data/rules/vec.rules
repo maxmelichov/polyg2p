@@ -1,14 +1,10 @@
 // Venetian, the central and lagoon speech, in the spelling with x or z for z and ł for the weak l (Grafia Veneta Unitaria, DECA).
-// Sources: Wikipedia "Venetian language" (phonology); CLDR rbnf vec (Unicode licence) for the number words.
 // x z are z, ç s ss s, c+e,i t͡ʃ, g+e,i d͡ʒ, j j, gn ɲ, no long consonants; n in the coda is ŋ. ł is silent next to e, i, else a short e̯.
-// Stress: penult after a vowel, last after a consonant, else the accent. è ò are open and é ó closed (Grafia veneta unitaria, manual of the Regione del Veneto, 1995,
-// elgalepin.org/gvu, in Italian); that spelling writes every open e o with the accent, but most texts do not, so unmarked stressed e o are closed except as in [final].
-// Numbers: Unicode CLDR (common/rbnf/vec.xml) and UniNum, Google's table of number names (Ritchie et al. 2019,
-// Numeralbank copy); mijoni as in the FLORES-200 sentences.
+// Stress: penult after a vowel, last after a consonant, else the accent. è ò are open and é ó closed; that spelling writes every open e o with the accent, but
+// most texts do not, so unmarked stressed e o are closed except as in [final].
 name = Venetian
 alias = vec-it
 script = Latn
-gold = vec_latn_broad wikt_vec
 status = indicative
 decimal = vìrgoła
 minus = manca
@@ -219,7 +215,6 @@ $ = dołari
 
 [units]
 °C = grado Celsius, gradi Celsius
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilòmetro, kilòmetri
 m = metro, metri
 cm = sentìmetro, sentìmetri

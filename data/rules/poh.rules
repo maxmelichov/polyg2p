@@ -1,13 +1,10 @@
 // Poqomchi' (Guatemala, the Verapaces), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: French Wikipedia "Poqomchi'" (letters with IPA) and Wikipedia "Poqomchiʼ language" (sounds and allophones); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
-// with IPA after Malchic Nicolás et al. 2000, aspiration, final stress in the K'ichean languages, glottal stop before a first vowel);
-// the Academy's grammar (final stress).
 // Stops are aspirated at the end of a word and before a consonant; r is a tap inside a word. Stress on the last syllable.
 // b' is [ɓ]; in the west it is a glottalized w, read only where it is written w' (also m'). The voiceless l after a glottal sound is left out.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Poqomchi', section 3.1 (almg.org.gt/gramatica): 1 to 39, counted towards the next twenty (jenaj rukab'winaq 21);
-// its Diccionario Poqomchi' (almg.org.gt/vocabulario): 40 to 99, the twenties to 380, the four-hundreds to 7,600, 8000, and lajk'ahl roxiq'ob' 1000 (200 of the third 400). The numbers between them from
-// 101 on are not listed there, they are formed by the same rule. Many speakers use the Spanish words above 20 (L. Morcom in Chan's "Numeral Systems of the World's Languages"); they are read from
-// 7,601 on. Zero, per cent, units and letter names are the Spanish ones.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Poqomchi', section 3.1: 1 to 39, counted towards the next twenty (jenaj
+// rukab'winaq 21); its Diccionario Poqomchi': 40 to 99, the twenties to 380, the four-hundreds to 7,600, 8000, and lajk'ahl roxiq'ob' 1000 (200 of the third
+// 400). The numbers between them from 101 on are not listed there, they are formed by the same rule. Many speakers use the Spanish words above 20; they are read
+// from 7,601 on. Zero, per cent, units and letter names are the Spanish ones.
 name = Poqomchi'
 alias = pocomchi pokomchi poqomchii'
 script = Latn

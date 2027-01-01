@@ -1,10 +1,9 @@
 // Apma (Abma, Pentecost Island, Vanuatu), Latin spelling with bw mw ng ts and doubled long vowels.
-// Source: C. Schneider, A grammar of Abma (2010, Pacific Linguistics 608): §2.2 sounds, table 2.5 letters, §2.7 stress; Wikipedia "Apma language".
-// b is p at the end of a syllable; Wikipedia adds that v and w are p there. ts is t͡ʃ before u; inland speakers say t͡ʃ also before i and write j.
+// b is p at the end of a syllable. ts is t͡ʃ before u; inland speakers say t͡ʃ also before i and write j.
 // iu is a long front rounded yː. Stress: a long vowel, else a closed last syllable, else the last syllable but one.
 // Not in the spelling: the nasal that northern speakers have before b d g. b d g are plain here, as in the dialect described.
-// Numbers: §4.9, table 4.36 of the grammar (100, 101, 110, 200, 201, 1000); the source says that people use Bislama for large numbers. From 2000 on they
-// are read in Bislama. Zero is Bislama siro.
+// Numbers: §4.9, table 4.36 of the grammar (100, 101, 110, 200, 201, 1000); the source says that people use Bislama for large numbers. From 2000 on they are read
+// in Bislama. Zero is Bislama siro.
 name = Apma
 alias = abma pentecost
 script = Latn

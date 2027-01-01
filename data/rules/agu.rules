@@ -1,11 +1,11 @@
 // Awakateko (Guatemala, Aguacatán), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Awakatek language" (letters with IPA) and Spanish Wikipedia "Idioma aguacateco" (numbers); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after
-// Velásquez Mendoza 2001, final aspiration, glottal stop before a first vowel); numbers also: Yasugi (ed.), "Materiales de Lenguas Mayas de Guatemala" (2003),
-// volume 2, item 546.
-// x is [ʂ], xh [ʃ], tx [ʈʂ], ky [kʲ]. j: Wikipedia has a uvular or glottal sound (its editions differ), Bennett [x]; read [χ] as in Mam. p t k q are aspirated at the end of a word.
-// The older spelling of the Bible is read too: cy kʲ, c' kʼ, ẍ ʃ beside x ʂ (ox 3, wajxaq 8; as in Mam). Its k and k' are the uvulars q qʼ (wunak = wunaq), but are read k kʼ.
-// Stress on the last syllable: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Awakateko, section 2.3.3.2 (almg.org.gt); some words of two syllables also have it on the first.
-// Numbers: the same grammar, section 3.4.2: junaq jun 21, ox junaq tu jun 61, k'al 400, mutx' 8000, to 159,999; from 160,000 on the Spanish words (borrowed). Zero, per cent, units and letter names are the Spanish ones.
+// x is [ʂ], xh [ʃ], tx [ʈʂ], ky [kʲ]. j: read [χ] as in Mam. p t k q are aspirated at the end of a word.
+// The older spelling of the Bible is read too: cy kʲ, c' kʼ, ẍ ʃ beside x ʂ (ox 3, wajxaq 8; as in Mam). Its k and k' are the uvulars q qʼ (wunak = wunaq), but
+// are read k kʼ.
+// Stress on the last syllable: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Awakateko, section 2.3.3.2; some words of two syllables
+// also have it on the first.
+// Numbers: the same grammar, section 3.4.2: junaq jun 21, ox junaq tu jun 61, k'al 400, mutx' 8000, to 159,999; from 160,000 on the Spanish words (borrowed).
+// Zero, per cent, units and letter names are the Spanish ones.
 name = Awakateko
 alias = aguacateco awakatek qa'yol
 script = Latn

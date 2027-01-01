@@ -1,7 +1,4 @@
-// Bislama (Vanuatu), the spelling of Crowley's dictionary (since 1995); é, m̃, p̃ of older texts are read too.
-// Sources: APiCS Online, survey chapter "Bislama" by Meyerhoff (sounds; ae oe ei ao are ai oi ei au, ia ea oa ua are two syllables, j is tʃ);
-// Wikipedia "Bislama" (alphabet, older spelling, verb suffixes); Wikivoyage "Bislama phrasebook" (stress on the last but one syllable,
-// numbers from 30); Ministry for Pacific Peoples (New Zealand), Vanuatu Bislama language guide 2026 (numbers 0 to 20).
+// Bislama (Vanuatu), the spelling in use since 1995; é, m̃, p̃ of older texts are read too.
 name = Bislama
 alias = bi bichelamar bislama
 script = Latn

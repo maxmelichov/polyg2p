@@ -1,16 +1,13 @@
 // Senhaja de Srair (Rif, Morocco) in the Berber Latin alphabet.
-// Source: Wikipedia "Senhaja de Srair language" (sounds and alphabet, after Gutova 2021).
-// c ʃ, j ʒ, č t͡ʃ, ǧ d͡ʒ, ɣ ʁ, x χ, ɛ ʕ, ḥ ħ, e ə; a dot below marks an emphatic consonant; double consonants are long. Before w the vowel e is
-// said u, before y i. Emphatic r is often written without its dot and is then read plain, because the spelling does not show it.
+// c ʃ, j ʒ, č t͡ʃ, ǧ d͡ʒ, ɣ ʁ, x χ, ɛ ʕ, ḥ ħ, e ə; a dot below marks an emphatic consonant; double consonants are long. Before w the vowel e is said u, before y
+// i. Emphatic r is often written without its dot and is then read plain, because the spelling does not show it.
 // The letters ṯ ḏ ḇ are the spirants. No word stress is described in the source: none is given.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Senhaja Berber" (J. Gutova), the Arabic words used in
-// Ketama, 1 to 100, 200, 1000 and 2000; 300 and up by the pattern of the same Arabic words in Tarifit.
-// 0 is read in Arabic; this is our choice, no source for the language says so.
+// Numbers: 300 and up by the pattern of the same Arabic words in Tarifit.
+// 0 is read in Arabic; this is our choice.
 name = Senhaja de Srair
 alias = senhaja tasenhajit
 script = Latn
 numbers = ar
-gold = sjs_latn_broad
 apostrophe = ʼ
 
 [pre]

@@ -1,14 +1,10 @@
 // Hawrami (Hewramî, Gorani, Gurani; Hawraman in Iran and Iraq) in the Kurdish Arabic alphabet.
-// Sources, read 2026-12-23: https://ckb.wikipedia.org/wiki/ھەورامی, section on the letters: they are those of Central Kurdish and five more, each with words and with the word it is
-// told apart from: ڎ (ڎەس, دەس), ۋ (ۋەر, وەر), ڼ, by others written نگ (گەڼە, گەنە), ۊ "the same as the ۆ of Sorani" (کەرۊ, کەرۆ), ې ۍ "like ێ" (مەیمۍ, مەیمێ).
-// https://en.wikipedia.org/wiki/Gorani_language and https://fr.wikipedia.org/wiki/Gurani (after MacKenzie 1966): the sounds, with ð, v, e beside ɛ and o beside ɔ, æ.
 // So ڎ is ð (the soft d behind a vowel), ۋ v, ڼ ŋ, ۊ oː, ې ۍ eː, and ۆ ێ are oː eː as in Central Kurdish.
 // Beside ۊ ې the letters ۆ ێ are the open ɔ ɛ (the forms with -ewe); that is not shown, because most texts are in the plain letters, where ۆ ێ stand for both.
 // Writers who do not use the five letters write د و نگ ۆ ێ for them.
 // Everything else, also where the unwritten short vowel (here ɪ) stands, by the rules for Central Kurdish; for Hawrami no source for that was found.
-// Stress: no rule was found, none is shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gurani.htm (1 to 100 and 1000 in IPA), spelled here. 200 to 900 and the "and" after hundreds and thousands
-// are put together after its own twenty-one (wis-u-jæk); zero, million and milliard are the words of Central Kurdish.
+// Stress: no rule was found, none is shown. 200 to 900 and the "and" after hundreds and thousands are put together after its own twenty-one (wis-u-jæk); zero,
+// million and milliard are the words of Central Kurdish.
 name = Hawrami
 alias = hawrami gorani gurani hewrami
 script = Arab

@@ -2,8 +2,8 @@
 //! of the name, and before a noun phrase (`II. svetovna vojna`, `I. svjetskog rata`, `II wojna światowa`). For the Slavic
 //! languages and Hungarian, which read them as ordinals; centuries are read by `dates.rs` and `slavic_num.rs`.
 
-//! Swedish says `Gustav den tredje` (Swedish Wikipedia, "Regentnummer", "Romerska siffror"). Turkish writes the ordinal with its
-//! period before the name or the noun: `II. Ahmet`, `XX. yüzyıl` (Turkish Wikipedia, "Roma rakamları"). Dutch `XXe eeuw` is `20e eeuw`.
+//! Swedish says `Gustav den tredje`. Turkish writes the ordinal with its period before the name or the noun: `II. Ahmet`, `XX. yüzyıl`. Dutch `XXe eeuw` is `20e
+//! eeuw`.
 
 use crate::slavic_num::{ordinal, Form};
 use crate::{bg, hr, hu, mk, norm, Lang};

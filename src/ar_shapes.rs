@@ -1,10 +1,9 @@
 //! The shapes (أوزان) of Arabic nouns and verbs, for a word that stands alone.
 //!
-//! The tagger marks each letter by itself, so on a single word it can put marks together that no word has: the short
-//! middle of the noun *fahm* with the ending of the verb *fahima*. Here the most likely combinations of its marks are
-//! listed and the ones that make a shape of the language are preferred. ف ع ل stand for the letters of the root.
+//! The tagger marks each letter by itself, so on a single word it can put marks together that no word has: the short middle of the noun *fahm* with the ending of
+//! the verb *fahima*. Here the most likely combinations of its marks are listed and the ones that make a shape of the language are preferred. ف ع ل stand for the
+//! letters of the root.
 //! Inside a sentence the context settles the marks and this is not used.
-//! Sources: Arabic Wikipedia, "ميزان صرفي", "جمع تكسير", "نسبة (لغة)", "اسم منقوص".
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

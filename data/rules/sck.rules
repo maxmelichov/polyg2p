@@ -1,12 +1,7 @@
 // Sadri (Sadani, Nagpuri), the lingua franca of Chota Nagpur, Devanagari.
-// Sources: en.wikipedia.org Sadri_language / Nagpuri_language (read 2026-12-22): sounds, after J. Peterson and S. Baraik,
-// "A grammar of Chotanagpuri Sadri" (2022), and phrases in letters and romanization (रउरे raure, लीखतही likhathi, मन mʌn).
-// Number words: the Nagpuri list of the South Asian Numeral Database (SAND, 1 to 99, हजार, लाख, करोर) and the Sadani list in
-// E. Chan, "Numeral Systems of the World's Languages"; both give sounds only, the spelling here is written from them. 0,
-// decimal, minus and the symbols are the Hindi words of Unicode CLDR.
-// अ is ʌ, ए ओ are ɛː ɔː, ऐ औ are ʌi ʌʊ, ह is ɦ between vowels, ड ढ inside a word are ɽ ɽʱ between vowels; श ष are s. The
-// raised variants (ʌ as ə, ɛ as e, ɔ as o) are not written. The places of the dropped inherent vowels follow Hindi. No
-// source states the stress.
+// Number words: both give sounds only, the spelling here is written from them.
+// अ is ʌ, ए ओ are ɛː ɔː, ऐ औ are ʌi ʌʊ, ह is ɦ between vowels, ड ढ inside a word are ɽ ɽʱ between vowels; श ष are s. The raised variants (ʌ as ə, ɛ as e, ɔ as o)
+// are not written. The places of the dropped inherent vowels follow Hindi. No source states the stress.
 name = Sadri
 alias = nagpuri sadani sdr sck-in
 script = Deva
@@ -238,7 +233,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

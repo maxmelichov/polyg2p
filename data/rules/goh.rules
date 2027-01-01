@@ -1,22 +1,16 @@
 // Old High German (East Franconian and Upper German of the 9th century, normalised or manuscript spelling).
-// Letter values compared with German Wikipedia "Althochdeutsche Sprache"; that page writes ei ou as [ɛɪ̯ ɔʊ̯], the word list ei̯ ou̯, which the file
-// keeps. The words with an unmarked long vowel are from general knowledge. Checked against the dev part of
-// goh_latn_broad and wikt_goh.
+// That page writes ei ou as [ɛɪ̯ ɔʊ̯], the word list ei̯ ou̯, which the file keeps. The words with an unmarked long vowel are from general knowledge.
 // What the spelling does not show, and what this file does:
 // - length: editions mark it (ā â), manuscripts do not. Unmarked vowels are short, except in the monosyllables and
 //   endings that are always long (mīn, dīn, sīn, sō, dō, hūs, ūf, -līh, -ōn) and the e of dēr is not one of them
 // - ë and e: e is [e] before an i or j of the next syllable (umlaut) and [ɛ] elsewhere
 // - z zz is [s] after a vowel (wazzar, daz) and [ts] at the start and after a consonant (zīt, holz)
 // - ch is [kx] at the start of a word (Upper German) and [x] elsewhere; h is [x] before a consonant and at the end
-// Numbers: the Wiktionary entries (ein … zwelif, zweinzug, niunzug, hunt, dūsunt), the descendants listed on the
-// Wiktionary pages of the Proto-Germanic and Proto-West Germanic numerals (drīzehan, fiorzehan, sehszug) and the
-// etymologies of the German tens there (fiorzug, sibunzug, ahtozug); inti between the parts by the pattern of the
-// later language.
+// Numbers: inti between the parts by the pattern of the later language.
 name = Old High German
 alias = old-high-german
 script = Latn
 thousands = ,
-gold = goh_latn_broad wikt_goh
 minus = min
 
 [classes]

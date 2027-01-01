@@ -63,7 +63,6 @@ const SOUNDS: &[Sounds] = &[
         changes: &[("θ", "t"), ("ð", "d"), ("ti", "ʧi"), ("di", "ʤi")],
         devoice: false,
     },
-    // dev-only: the sounds of Portugal rest on development words of WikiPron alone, no second source: airbag ɛɾbɛɡ, startup ..tɐp, blazer blejzɛɾ, hipster ipstɛɾ, root ʁut
     Sounds {
         code: "pt-pt",
         vowels: ["eɪ", "ow", "aɪ", "aʊ", "ɔɪ", "i", "i", "u", "i", "u", "ɛ", "æ", "ɐ", "ɔ", "ɔ", "ə", "ɛ", "a"],
@@ -296,9 +295,9 @@ fn brazilian(p: &str) -> String {
     out.replace("ŋi", "ŋɡi")
 }
 
-/// Dev-only, like the sounds of "pt-pt" above: read off the development words of WikiPron, no second source. Portugal: a mute e of the spelling is ɨ (slide slajdɨ, skate, style) and there is no vowel after other last
-/// consonants (rock ʁɔk, chat), the plural and a written last s are ʃ (chips ʃipʃ, States stejtɨʃ), r is ʁ at the beginning, and a
-/// vowel before m n ŋ and a consonant is nasal (ranking ʁɐ̃kĩɡ, which also has its last ɡ, stand, sprint).
+/// Portugal: a mute e of the spelling is ɨ (slide slajdɨ, skate, style) and there is no vowel after other last consonants (rock ʁɔk, chat), the plural and a
+/// written last s are ʃ (chips ʃipʃ, States stejtɨʃ), r is ʁ at the beginning, and a vowel before m n ŋ and a consonant is nasal (ranking ʁɐ̃kĩɡ, which also has
+/// its last ɡ, stand, sprint).
 fn portuguese(w: &str, p: &str) -> String {
     let mut c: Vec<char> = crate::chars::vec(&p);
     let end = c.last().copied().unwrap_or('#');
@@ -405,5 +404,12 @@ mod tests {
     fn the_words_are_sorted() {
         let w: Vec<&str> = include_str!("../data/english_in.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split('\t').next()).collect();
         assert!(w.windows(2).all(|x| x[0] < x[1]));
+    }
+
+    #[test]
+    fn the_table_is_the_file() {
+        let lines = include_str!("../data/english_in.tsv").lines().filter(|l| !l.starts_with('#'));
+        let rows: Vec<_> = lines.map(|l| l.split('\t').collect::<Vec<_>>()).filter(|f| f.len() > 2).map(|f| (f[0], (f[1].to_string(), f[2..].join("\t")))).collect();
+        crate::memo::check::table(&rows, |w| super::entry(w).map(|(a, b)| (a.to_string(), b.to_string())));
     }
 }

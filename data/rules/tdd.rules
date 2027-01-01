@@ -1,13 +1,8 @@
 // Tai Nüa (Dehong Dai; Yunnan, China), the Tai Le script with the tone letters of 1988 or the accents of 1963.
-// Sources: Wikipedia "Tai Nuea language" (letters, finals, tones, examples; after Wang, Wang and Lu 2026) and "Tai Le script" (table of all finals).
-// The spelling is phonetic. A syllable is an initial, a vowel sign (none = a, only before a final), a final and a tone letter; the tone without a letter is
-// mid. The pronunciation is that of Mangshi: tones ᥴ ˧˥, ᥰ ˥, ᥲ ˧˩, ᥳ ˥˧, ᥱ ˩, none ˧, and in stopped syllables none ˥˧; n at the beginning is l.
-// t͡s and s are t͡ɕ and ɕ before i e ɛ (https://zh.wikipedia.org/wiki/傣那語).
-// (Menglian has other contours, keeps n and has pʰ for f.)
-// Numbers: Sun Hongkai in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to 2000, spelled as in the numeral entries of the English
-// Wiktionary. The multiplier follows hundred and thousand. No source for a word for ten thousand: 10000 is
-// read as ten thousands.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// The spelling is phonetic. A syllable is an initial, a vowel sign (none = a, only before a final), a final and a tone letter; the tone without a letter is mid.
+// The pronunciation is that of Mangshi: tones ᥴ ˧˥, ᥰ ˥, ᥲ ˧˩, ᥳ ˥˧, ᥱ ˩, none ˧, and in stopped syllables none ˥˧; n at the beginning is l. t͡s and s are t͡ɕ
+// and ɕ before i e ɛ. The multiplier follows hundred and thousand. No source for a word for ten thousand: 10000 is read as ten thousands.
+// 0 is read in Mandarin; this is our choice.
 name = Tai Nüa
 alias = tai-nuea dehong-dai
 script = Tale

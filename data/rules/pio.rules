@@ -1,12 +1,10 @@
 // Piapoco (Tsase, Wenaiwica; Meta, Guaviare and Vichada, Colombia; Venezuela) in the spelling of the vocabulary of 1995 (a b c ch d e i j l m n p q r s t u w y):
 // c qu = [k], j = [h], y = [j], ch = [t͡s] (many say [t͡ʃ]), s = [s] (or [θ]), w = [β] before i and e, else [w].
-// Every word has one or more accents: an acute is the strong accent with high tone (˥), a grave the weak one with low tone (˩). All of them are shown as tones; no stress mark.
+// Every word has one or more accents: an acute is the strong accent with high tone (˥), a grave the weak one with low tone (˩). All of them are shown as tones;
+// no stress mark.
 // c qu between i and a may also be [kʲ].
 // The spelling hides: vowels beside m and n are nasal; strong vowels are a little longer.
-// Sources: D. Klumpp, "Vocabulario piapoco-español" (1995; in Spanish: letters, accents) and "Piapoco: the phonological word" (letters and sounds after Sudo); es.wikipedia "Idioma
-// piapoco" (sounds, w before i and e, accent and tone).
-// Numbers 1 to 10: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Piapoco" (A. Reinoso: 5 is one of our hands), in this spelling;
-// all others in Spanish. Zero is Spanish.
+// Numbers 1 to 10: all others in Spanish. Zero is Spanish.
 name = Piapoco
 alias = tsase wenaiwica pio-co
 script = Latn

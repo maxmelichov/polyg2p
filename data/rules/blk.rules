@@ -1,27 +1,18 @@
-// Pa'O (Taungthu; Shan, Mon, Karen and Kayah States, Myanmar), Myanmar script, the northern spelling (Kham Kaung) and the southern
-// one (Kham Dom, revised 1977) as far as Unicode has its letters.
-// Sources: B. Mitchell, "Proposal to encode Myanmar letters for Southern Pa'O" (Unicode document, 2026: every letter with IPA, the
-// northern counterparts of the southern vowels, the table of tones after Nishida 1967);
-// https://en.wikipedia.org/wiki/Pa%27O_language (sounds, final consonants p t k m n ŋ, tones); the LDTC orthography page (vowels).
-// Tones, behind the syllable: a short vowel sign (none, ိ, ု, or any with ့) is checked, high ʔ˧˥, with ႋ or ꩻ low ʔ˨˩; a long
-// one is low falling ˨˩, with ႋ or ꩻ high falling ˦˩, with း high ˦, with ႏ mid ˧. ꩻ is taken for the northern form of ႋ after the
-// name of the language in both spellings (ပအိုဝ်ႏ လိုꩻ). A syllable with a final nasal has the signs of a long one; one with
-// a final stop is high ˧˥, low ˨˩ with ႋ ꩻ: the sources have no table for this, it follows the unmarked short vowel.
-// That there are just these two, a high and a low one, in checked syllables, north and south, is the result of S. Jitwiriyanont's measurements
-// (Chulalongkorn thesis, abstract in Thai: www.car.chula.ac.th/display7.php?bib=b2128273; high, mid, low, falling in the open ones).
-// The southern -တ်ႋ is another matter: in the numerals of the proposal it is ʔ, with e o ɤ for the signs of i u ɯ (လိတ်ႋ léʔ, ငတ်ႋ ŋáʔ,
-// ကုတ်ႋ kòʔ). They have the high tone in 4 5 7 and the low one in 8 9, which the spelling does not show: high is the rule here, 8 and 9 are in [words].
-// Notation: အွု ɯ, အွို ɤ, အွော် ə, အဲုင် ai, ဲ ɛ, ာ် au; ဝ် behind ို is not read. A bare consonant before another syllable is the
-// weak syllable ə without a tone (ပအိုဝ် pəʔo). စ ဆ are c cʰ. i and u before a final stay i and u (northern lít, kút 4, 9).
-// ွ before a killed consonant, ုံ ွံ and the finals စ် ဉ် ယ်: the spellings of the LDTC word list (Univ. of Hawai'i) beside the same words in
-// O. Thanamteun, "A phonological study of Pa-O (Taungthu)" (Mahidol 2000, appendix): လုံး loŋ stone, အုံ ʔoŋ live, သွံ som three, လစ် lit four,
-// သွစ် sɔt eight, ဆွတ် cʰut bone, ကွတ် kut nine, ဟွဥ် hən hear, ငွဥ် ŋən neck, မဲဥ် min name, မဲဥ်း mɛn true. ဆွဥ် is cʰɔn there. ယ် is ɛ (လယ် lehh,
-// ကွယ် kweh). No final ɲ: the finals are p t k ʔ m n ŋ. တွမ်ႏ and, with (the spelling of the English Wiktionary) is tɔm there, သွမ်း green sɔm.
-// ွိ before a final is ɯ: နွိတ်ꩻ seven, nɨt in the English Wiktionary, nʉt in Thanamteun (LDTC writes it နွတ်: in [words]).
+// Pa'O (Taungthu; Shan, Mon, Karen and Kayah States, Myanmar), Myanmar script, the northern spelling (Kham Kaung) and the southern one (Kham Dom, revised 1977)
+// as far as Unicode has its letters.
+// Tones, behind the syllable: a short vowel sign (none, ိ, ု, or any with ့) is checked, high ʔ˧˥, with ႋ or ꩻ low ʔ˨˩; a long one is low falling ˨˩, with ႋ or ꩻ
+// high falling ˦˩, with း high ˦, with ႏ mid ˧. ꩻ is taken for the northern form of ႋ after the name of the language in both spellings (ပအိုဝ်ႏ လိုꩻ). A syllable
+// with a final nasal has the signs of a long one; one with a final stop is high ˧˥, low ˨˩ with ႋ ꩻ: the sources have no table for this, it follows the unmarked
+// short vowel.
+// The southern -တ်ႋ is another matter: in the numerals of the proposal it is ʔ, with e o ɤ for the signs of i u ɯ (လိတ်ႋ léʔ, ငတ်ႋ ŋáʔ, ကုတ်ႋ kòʔ). They have the
+// high tone in 4 5 7 and the low one in 8 9, which the spelling does not show: high is the rule here, 8 and 9 are in [words].
+// Notation: အွု ɯ, အွို ɤ, အွော် ə, အဲုင် ai, ဲ ɛ, ာ် au; ဝ် behind ို is not read. A bare consonant before another syllable is the weak syllable ə without a
+// tone (ပအိုဝ် pəʔo). စ ဆ are c cʰ. i and u before a final stay i and u (northern lít, kút 4, 9). ဆွဥ် is cʰɔn there. ယ် is ɛ (လယ် lehh, ကွယ် kweh). No final ɲ:
+// the finals are p t k ʔ m n ŋ. တွမ်ႏ and, with is tɔm there, သွမ်း green sɔm.
 // Inferred, without a source word: ွပ် ɔp (as ွမ်), ွုံ ɯŋ (as ုံ oŋ), ည် read as ဉ် (seen in words in Burmese spelling only, ပြည်).
-// Numbers: D. Solnit in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), for the system to 2000; 1 to 9 in the
-// southern spelling of the proposal, with ွ and nothing for its sign that is not in Unicode yet (7, 8), the others spelled by the letter values.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// Numbers: 1 to 9 in the southern spelling of the proposal, with ွ and nothing for its sign that is not in Unicode yet (7, 8), the others spelled by the letter
+// values.
+// 0 is read in Burmese; this is our choice.
 name = Pa'O
 alias = pa-o taungthu paoh
 script = Mymr

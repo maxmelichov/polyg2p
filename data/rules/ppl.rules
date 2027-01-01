@@ -1,17 +1,13 @@
-// Nawat (Pipil), El Salvador, in the spelling of the revival movement (IRIN: k, kw, w, tz, sh, ch, j = [h]); the older
-// c / qu, cu, hu, z are read too. Vowel length was lost or is not written.
-// Sources: A. R. King, "Nawat grammar" (IRIN, "Pronunciation and spelling" and the numerals); Spanish Wikipedia "Idioma náhuat" (letters with sounds
-// after Campbell 1985 and King 2011). n is [ŋ] at the end of a syllable and takes the place of a following consonant (senpa [sempa]); nh is
-// [ŋ] between vowels (kenha). The four vowels are a e i u; o of the older spelling is u. Stress on the last syllable but one; diminutives in -tzin
-// and -chin sometimes have it on the last. Between two vowels a weak y or w is often heard (kuat, nikpia); the spelling leaves it out and so do the rules.
+// Nawat (Pipil), El Salvador, in the spelling of the revival movement (IRIN: k, kw, w, tz, sh, ch, j = [h]); the older c / qu, cu, hu, z are read too. Vowel
+// length was lost or is not written. n is [ŋ] at the end of a syllable and takes the place of a following consonant (senpa [sempa]); nh is [ŋ] between vowels
+// (kenha). The four vowels are a e i u; o of the older spelling is u. Stress on the last syllable but one; diminutives in -tzin and -chin sometimes have it on
+// the last. Between two vowels a weak y or w is often heard (kuat, nikpia); the spelling leaves it out and so do the rules.
 // k is [ɡ] or [ɣ] between vowels in Santo Domingo de Guzmán, less in other towns: read [k].
-// Numbers: the count of King's grammar, by fives and twenties up to 99 (yeshpual kashtul ume 77), and tzunti as 100, the value proposed for schools (it was 400).
 // Speakers use the higher ones little. Zero, thousand and million are Spanish words, not in the source.
 name = Nawat (Pipil)
 alias = pipil
 script = Latn
 thousands = ,
-gold = ppl_latn_broad
 status = indicative
 apostrophe = ʼ
 minus = ménos

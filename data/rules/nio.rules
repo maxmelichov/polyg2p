@@ -1,11 +1,9 @@
-// Nganasan, Cyrillic spelling of 1995 (school books) and its variants: ӱ = ү, ё or ө for the diphthong [ua], і for i after a hard consonant,
-// ӡ or plain з for з̌ [ð] (between vowels), ҫ for the soft s (read so by elimination: no source gives its value). ˮ (also typed ” or '' after the letter) is [ʔ].
-// т д н before a front vowel letter: soft [c ɟ ɲ] at the start of a word, and before я ю е ь everywhere; inside a word ти ди ни are left hard, since
-// и there also stands for the older і. [ə ɨ u] do not follow soft consonants, so чу ню are [cy ɲy]. х is [h], [hʷ] before а ә.
-// ч is the palatal stop [c], the same sound as soft т (INEL Nganasan Corpus, table of characters; Russian Wikipedia: c, c͡ç).
+// Nganasan, Cyrillic spelling of 1995 (school books) and its variants: ӱ = ү, ё or ө for the diphthong [ua], і for i after a hard consonant, ӡ or plain з for з̌
+// [ð] (between vowels), ҫ for the soft s (read so by elimination: no source gives its value). ˮ (also typed ” or '' after the letter) is [ʔ].
+// т д н before a front vowel letter: soft [c ɟ ɲ] at the start of a word, and before я ю е ь everywhere; inside a word ти ди ни are left hard, since и there also
+// stands for the older і. [ə ɨ u] do not follow soft consonants, so чу ню are [cy ɲy]. х is [h], [hʷ] before а ә.
+// ч is the palatal stop [c], the same sound as soft т (INEL Nganasan Corpus, table of characters; c, c͡ç).
 // Stress: the last but one mora; if that is ə or ɨ and the vowel before is neither, that one. Weaker secondary stresses are not written.
-// Sources: Wikipedia "Nganasan language" (letter table, phonemes, allophones); Russian Wikipedia "Нганасанский язык" (history of the
-// spelling, numerals and how they are joined, paradigms with і); M. Vaysman, Segmental Alternations and Metrical Theory (ROA 1011), stress.
 name = Nganasan
 alias = nganasan
 script = Cyrl
@@ -131,7 +129,7 @@ last
 50: сәӈхобииˮ[ >>]
 60: <<бииˮ[ >>]
 100: дир[ >>]
-// дир keeps its soft first sound when joined (Chan: dʲir, sʲitɪ dʲir, bʲiʔ dʲir), which the spelling only shows with ь
+// дир keeps its soft first sound when joined (dʲir, sʲitɪ dʲir, bʲiʔ dʲir), which the spelling only shows with ь
 200: <<дьир[ >>]
 500: сәӈходьир[ >>]
 600: <<дьир[ >>]

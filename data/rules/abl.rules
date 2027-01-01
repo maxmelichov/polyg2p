@@ -1,11 +1,7 @@
 // Lampung Nyo (dialect O; sounds and spelling of Abung), Latin letters.
-// Sources: Masitoh, M. Rachmatia, E. Susanti, D. S. Kuning, N. Zatadini, "A comparative analysis of phonological elements in Lampung language:
-// Dialect A Peminggir and dialect O Abung", English Review 11/2 (2023): sounds with words in the spelling and in phonetic symbols; Wikipedia "Lampung
-// language" (Nyo vowels, long consonants, stress after Walker 1976). Number words: E. Chan, "Numeral Systems of the World's Languages" (Numeralbank
-// copy), "Lampung-Nyo" (K. Anderbeck), in this spelling.
 // e is ə (Abung has no e); the last vowels ai au ei eu ui are aj aw əj əw uj. gh, also written kh, is the uvular fricative ʁ, r the trill. k at the end of a
 // syllable is ʔ in most words (akuk, tinuk, dakwo) and k in some (balak), which the spelling does not show. Double consonants are long.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Lampung Nyo
 alias = lampung-nyo abung abl-id
 script = Latn

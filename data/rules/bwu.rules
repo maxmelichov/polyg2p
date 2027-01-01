@@ -1,11 +1,8 @@
 // Buli (Bulsa; Ghana), the common spelling: with ŋ ŋm ɔ ɛ as in print since the New Testament, and with ng ngm o e as in the guide below.
-// Sources: F. Kröger and others, "Buli Language Guide" (2020, buluk.de), "A few rules of pronunciation and orthography" (letters, long vowels, old
-// spellings gy ky mw, tones) and "Numerals"; Wikipedia "Buli language (Ghana)" (consonants); A. Schwarz in Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy; tusiri, naaniŋ, tens).
 // e o i of the older spelling stand for e and ɛ, o and ɔ, i and ɪ: they are read e o i; ɛ ɔ are read where they are written. ie is said eː, ie or je: read ie.
 // Not in the spelling: tone (three levels and glides; written marks are read), the open vowels above, the fronted u.
 // Numbers agree with the noun: the forms for people (wanyi, baye) are used for counting. No word for 0 and the million in the sources.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Buli
 alias = bulsa kanjaga buli-gh
 script = Latn

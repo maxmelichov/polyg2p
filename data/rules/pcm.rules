@@ -1,10 +1,6 @@
 // Nigerian Pidgin (Naijá), the Standard Naijá Orthography of the Naijá Langwej Akedemi; its phonological form with ẹ ọ is read too.
-// Most texts mix it with English spelling, word by word: a word of the English dictionary that the lists of this file do not have is read in
-// British English with the sounds of [english]; all others are read by the letters.
-// Sources: Ofulue and Esizimetor, "Guide to Standard Naijá Orthography" (ifra-nigeria.org: table of letters and IPA, tone mark, ẹ ọ);
-// APiCS Online, survey chapter "Nigerian Pidgin" by Faraclas (seven vowels, consonants, ny ng, words with ɛ ɔ in [words]; tone language with a
-// stress of the phrase only, so none is written); Wikivoyage "Nigerian Pidgin phrasebook" (diphthongs, number words);
-// Unicode CLDR 50, common/main/pcm.xml (names with ẹ ọ: the vowels of [english]).
+// Most texts mix it with English spelling, word by word: a word of the English dictionary that the lists of this file do not have is read in British English with
+// the sounds of [english]; all others are read by the letters.
 // The spelling writes e for e and ɛ, o for o and ɔ: read e o, with ɛ ɔ in the words where Faraclas marks them.
 // High tone has a mark only where it tells two words apart (fó four, fo for): written ˥ after the vowel when the text has the mark.
 name = Nigerian Pidgin
@@ -104,9 +100,7 @@ zh > ʒ
 none
 
 [english]
-// F = Faraclas (APiCS), G = the Guide: word forms behind the line. W = spellings counted in 29 pages of the Pidgin Wikipedia.
-// C = the names of languages, countries, units and calendar words in the Unicode CLDR 50 (common/main/pcm.xml, spelled with ẹ ọ), beside the
-// English ones of the same file set: those of two thirds of the words were looked at.
+// F = Faraclas (APiCS), G = the Guide: word forms behind the line.
 // The step from these words to all words with the sound is ours.
 θ > t                       // F tink, klo̱t
 ð > d                       // F di, de̱m, o̱da
@@ -211,7 +205,7 @@ don dɔn
 dem dɛm
 nomba nɔmba
 fest fɛst
-// our judgement: the pronoun, as in 34 of 39 places of three texts; in the Guide's spelling the pronoun is wi and *we* the relative (F we̱)
+// our judgement: in the Guide's spelling the pronoun is wi and *we* the relative (F we̱)
 we wi
 kom kɔm
 yo jɔ

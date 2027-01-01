@@ -1,15 +1,11 @@
-// Ge'ez (Classical Ethiopic) in fidel, read with the old consonants that the Tigrinya-speaking churches keep (ħ ʕ x) and
-// the merged sibilants of the church reading (ሠ s, ፀ sʼ). Letter values checked against the sound table of
-// Wikipedia "Geʽez" and the dev part of the gold (kaikki.org extract). First order ɐ, fourth a.
-// The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word and
-// between the second and third of three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
-// Consonant length is not written and not predicted. Stress: the church reading as Wikipedia "Geʽez" (Stress) sums up an early
-// 20th-century account: nouns, adjectives and numbers on the last syllable (nəgúś, hagár, śalastú), the -a of the accusative and construct unstressed
-// (nəgúśa), finite verbs on the last but one (qatálat). The file goes by form: last but one when the word ends in ɐ or begins with ይ (a verb), else the last.
+// Ge'ez (Classical Ethiopic) in fidel, read with the old consonants that the Tigrinya-speaking churches keep (ħ ʕ x) and the merged sibilants of the church
+// reading (ሠ s, ፀ sʼ). First order ɐ, fourth a.
+// The sixth order is a bare consonant or has ɨ, which the script does not show: ɨ opens a cluster at the start of a word and between the second and third of
+// three consonants; two consonants may end a word (ልብ lɨbb is not known to be long).
+// Consonant length is not written and not predicted. Stress: nouns, adjectives and numbers on the last syllable (nəgúś, hagár, śalastú), the -a of the accusative
+// and construct unstressed (nəgúśa), finite verbs on the last but one (qatálat). The file goes by form: last but one when the word ends in ɐ or begins with ይ (a
+// verb), else the last.
 // Other accounts differ; verbs like ቀተለት and ንግር come out like nouns.
-// Numbers: the Wiktionary number module and the Wiktionary entries (አሐዱ, ክልኤቱ … ዐሠርቱ, ዕሥራ, ስሳ 60, ምእት 100); thousands
-// as tens of hundreds and from 10,000 on with እልፍ (100,000 ዐሠርቱ እልፍ, 1,000,000 ምእት እልፍ), 1,100 as eleven hundreds: A. Dillmann, Ethiopic
-// Grammar (transl. Crichton, 1907), §158.
 name = Ge'ez
 alias = gez geez
 script = Ethi

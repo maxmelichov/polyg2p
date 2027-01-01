@@ -1,18 +1,18 @@
 [build-system]
-requires = ["maturin>=1.5,<2"]
+requires = ["maturin>=1.12.6,<2"]
 build-backend = "maturin"
 
 [project]
 name = "polyg2p"
-version = "0.3.0"
+version = "0.4.0"
 description = "Text to phonemes (IPA) for speech synthesis in more than 1,600 languages, written in Rust"
-license = { text = "Apache-2.0" }
+license = "Apache-2.0 AND LicenseRef-Bundled-Data"
+license-files = ["python/polyg2p/data/LICENSE", "python/polyg2p/data/licenses/*"]
 readme = "README.md"
 requires-python = ">=3.9"
 keywords = ["g2p", "grapheme-to-phoneme", "phonemizer", "ipa", "tts", "text-to-speech"]
 classifiers = [
     "Development Status :: 4 - Beta",
-    "License :: OSI Approved :: Apache Software License",
     "Operating System :: MacOS",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: POSIX :: Linux",
@@ -38,4 +38,7 @@ Issues = "https://github.com/maxmelichov/polyg2p/issues"
 python-source = "python"
 module-name = "polyg2p._polyg2p"
 features = []
-include = [{ path = "python/polyg2p/data/*", format = ["sdist", "wheel"] }]
+include = [
+    { path = "python/polyg2p/data/*", format = ["sdist", "wheel"] },
+    { path = "python/polyg2p/data/licenses/*", format = ["sdist", "wheel"] },
+]

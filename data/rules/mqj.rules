@@ -1,8 +1,7 @@
-// Mamasa, West Sulawesi, Indonesia.
-// Sources: XPF Corpus, "Mamasa" (after D. Matti, "Phonology of Mamasa", 1991): the sound of each letter; p t k s l r and the nasals can be long; two equal vowels are not a long vowel
-// but have a glottal stop between them. "Languages of South Sulawesi" (Pacific Linguistics D-78, 1987): doubled consonants are long, stress on the last syllable but one in the South Sulawesi languages. "Numeral Systems of the World's Languages" (E. Chan); data D. Matti: numbers.
+// Mamasa, West Sulawesi, Indonesia. "Languages of South Sulawesi": doubled consonants are long, stress on the last syllable but one in the South Sulawesi
+// languages.
 // The spelling hides k that is ʔ at the end of a stem, and enclitics that do not count for the stress.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Mamasa
 script = Latn
 numbers = id

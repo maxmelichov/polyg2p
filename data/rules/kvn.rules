@@ -1,13 +1,11 @@
-// Border Guna (Kuna, Paya; Colombia and the Panama border). The spelling of the Guna General Congress of 2010 has 15 letters: b d g are the weak stops, voiced beside a vowel, m n l r w y and at
-// the start of a word, voiceless at the end of a word and beside other consonants; bb dd gg are the strong ones, voiceless and long; mm nn ll long; ss and ds = [t͡ʃ].
+// Border Guna (Kuna, Paya; Colombia and the Panama border). The spelling of the Guna General Congress of 2010 has 15 letters: b d g are the weak stops, voiced
+// beside a vowel, m n l r w y and at the start of a word, voiceless at the end of a word and beside other consonants; bb dd gg are the strong ones, voiceless and
+// long; mm nn ll long; ss and ds = [t͡ʃ].
 // The older spelling, that of the printed Border texts, is read too: p t k for the strong stops and at the start of a word, ch = [t͡ʃ], mp nt nk.
 // Its letters zh have no value in the sources: read [s] here, as if s.
 // g before another consonant than w is [j]; n takes the place of the consonant after it, s is [ʃ] after n and d.
-// Stress on the last syllable but one. Not shown: a stressed vowel in an open syllable is long; a few words with another stress.
-// Sources: es.wikipedia "Idioma guna" (phonemes with their letters, rules of position, spelling of 2010 and the older ch, stress) and Wikipedia "Guna language" (the same, with
-// s and k before consonants).
-// Numbers: K. Forster in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Blas Kuna": by twenties to 200, still in use in the Border villages, he says; other
-// words of measure come before the numeral when things are counted). 300 to 900 and 3000 up are put together here on his 200 and 2000. mil and zero are Spanish.
+// Stress on the last syllable but one. Not shown: a stressed vowel in an open syllable is long; a few words with another stress. 300 to 900 and 3000 up are put
+// together here on his 200 and 2000. mil and zero are Spanish.
 name = Border Guna
 alias = border-kuna guna-paya kvn-co
 script = Latn

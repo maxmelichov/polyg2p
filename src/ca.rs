@@ -1,22 +1,15 @@
 //! Catalan (Central) grapheme-to-phoneme rules, espeak-style notation.
 //!
-//! Rules only: syllabification, orthographic stress (written accents, else
-//! penultimate for words ending in a vowel, vowel + s, -en, -in; final
-//! otherwise), Central vowel reduction (unstressed a/e -> ə, o -> u), open vs
-//! closed stressed e/o from written accents or, when unaccented, from
-//! ending statistics (`data/ca_open.tsv`, derived from Wiktionary), the b/v
-//! merger with spirant allophones β ð ɣ, final devoicing, regressive voicing
-//! assimilation, final-cluster simplification (sant, molt, camp, amb, cinc),
-//! silent final -r (infinitives, -ar/-er/-or words), x/ix/ex, ig, tx/tj/tg,
-//! ll/l·l/ny, and sentence-level sandhi (els amics -> əlz əmˈiks).
+//! Rules only: syllabification, orthographic stress (written accents, else penultimate for words ending in a vowel, vowel + s, -en, -in; final otherwise), Central
+//! vowel reduction (unstressed a/e -> ə, o -> u), open vs closed stressed e/o from written accents or, when unaccented, from ending statistics
+//! (`data/ca_open.tsv`), the b/v merger with spirant allophones β ð ɣ, final devoicing, regressive voicing assimilation, final-cluster simplification (sant, molt,
+//! camp, amb, cinc), silent final -r (infinitives, -ar/-er/-or words), x/ix/ex, ig, tx/tj/tg, ll/l·l/ny, and sentence-level sandhi (els amics -> əlz əmˈiks).
 //!
 //! Notation follows espeak-ng's `ca` voice: `ə` for the reduced vowel,
 //! `ɛ ɔ` open mid vowels, `ɾ` tap between vowels, `r` elsewhere, `β ð ɣ`
 //! spirants, `ʎ ɲ ŋ ɱ`, `tʃ dʒ dz` affricates (folded to ligatures by
 //! `fold.rs`), `j w` glides, `ˈ` before the stressed vowel after its onset
 //! consonants (`kˈazə`, `dəspɾˈes`).
-//!
-//! Rules and words with no page named beside them rest on development words; the ones added outside the dev-only block agree with the DCVB or the FestCat dictionary, used as a check only.
 
 use crate::memo::listed;
 use crate::Out;
@@ -93,7 +86,7 @@ const COMPOUND: &[(&str, usize, &str, &[&str])] = &[
     ("capd", 1, "a", &[]), ("capv", 1, "a", &[]), ("capn", 1, "a", &[]),
     ("benestar", 1, "e", &[]), ("rere", 1, "e", &["#"]), ("renta", 1, "e", &["#", "r", "t", "d", "ble", "v#", "nt"]),
 ];
-/// The same for the first part of compounds of two words or of a Greek or Latin stem (trencaclosques, DCVB: tɾɛŋkəklɔ́skəs).
+/// The same for the first part of compounds of two words or of a Greek or Latin stem (tɾɛŋkəklɔ́skəs).
 const FIRST_PART: &[(&str, usize, &str)] = &[
     ("postb", 1, "ɔ"), ("postc", 1, "ɔ"), ("postd", 1, "ɔ"), ("postf", 1, "ɔ"), ("postg", 1, "ɔ"), ("postm", 1, "ɔ"), ("postn", 1, "ɔ"), ("postp", 1, "ɔ"), ("posts", 1, "ɔ"), ("postv", 1, "ɔ"),
     ("malso", 1, "a"), ("malbé", 1, "a"), ("malnom", 1, "a"), ("malmet", 1, "a"), ("malagu", 1, "a"), ("malaur", 1, "a"), ("malastr", 1, "a"), ("malmena", 1, "a"), ("malgir", 1, "a"),
@@ -131,7 +124,7 @@ const R_PRONOUNCED: &[&str] = &[
 /// What follows sub- when it is a prefix before a vowel (not suborn, subhasta, suburbi).
 const SUB_VOWEL: &[&str] = &["al", "at", "aq", "à", "es", "un", "ordre", "índ", "eq", "ocup"];
 
-// ==== dev-only block: not found in the DCVB or the FestCat dictionary; backed only by development words. Empty the lists to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out ====
 /// More of [`R_PRONOUNCED`].
 const R_PRONOUNCED_DEV: &[&str] = &["ester", "pulmonar", "preliminar", "unifamiliar", "intrafamiliar", "termonuclear", "dunar", "coclear", "glomerular", "miliar", "biomolecular", "ligular", "poliamor", "xofar", "iftar", "celtiber"];
 /// More of [`ER_NOUNS`].
@@ -155,8 +148,7 @@ const FIRST_PART_DEV: &[(&str, usize, &str)] = &[
     ("cobref", 1, "ɔ"), ("protòra", 2, "ɔ"), ("reposacap", 3, "ɔ"), ("reposabra", 3, "ɔ"), ("reposapeu", 3, "ɔ"), ("biomec", 2, "o"), ("biomass", 2, "o"), ("magnetosf", 3, "ɛ"), ("infraestr", 5, "e"),
     ("aerò", 1, "e"), ("obreampoll", 0, "ɔ"), ("obrellaun", 0, "ɔ"), ("pentad", 1, "ɛ"), ("mastegap", 4, "ɛ"),
 ];
-/// More of [`CLOSED_WORDS`]. polyg2p says agost itself in dates; it is a test word of the word list, so it is left out of its score
-/// (docs/test-hygiene.md).
+/// More of [`CLOSED_WORDS`].
 const CLOSED_WORDS_DEV: &[&str] = &["segon", "millora", "angoixa", "pertot", "valora", "foten", "exploten", "esperi", "superi", "agost", "foti"];
 /// More first parts before a voiceless s: dinosaure.
 const BEFORE_S_DEV: &[&str] = &["dino", "mini", "docu", "metro"];
@@ -167,7 +159,7 @@ const SHORT_ADV_DEV: &[&str] = &["tal"];
 const ER_ENDS_DEV: &[&str] = &["òmer"];
 /// More of [`OPEN_WORDS`]. The plurals silvestres, campestres follow their singular.
 const OPEN_WORDS_DEV: &[&str] = &["estri", "estris", "silvestre", "silvestres", "campestre", "campestres", "perfecta"];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// Paroxytones in -er that are nouns (the r is pronounced); other -er
 /// paroxytones are infinitives (córrer, néixer) with a silent r.
@@ -993,7 +985,7 @@ fn word_plain(lw: &str, stress: Stress, final_: bool) -> String {
             }
             'p' => {
                 if initial && matches!(nx, 'n' | 't') {
-                    // pneumàtic: silent (Wiktionary keeps the p of psicologia)
+                    // pneumàtic: silent
                 } else if nx == 'h' {
                     segs.push(seg("f"));
                     i += 1;

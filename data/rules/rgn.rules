@@ -1,20 +1,17 @@
 // Romagnol, the central type (Ravenna, Forlì), in the spelling of Ercolani and Masotti as used by the Schürr institute.
-// Letter values checked with it.wikipedia.org "Lingua romagnola" and against the dev part of wikt_rgn.
-// The accents write the stressed vowel: é ó ì ù long, ë ö long open, è ò short open, à aɐ, ê ô eə oə; before n: ê ô õː, â ɤ̃, and the
-// n of -én, -ént is lost (cuntént kuntˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
-// Digits are read in Italian; this is our choice, no source for the language says so.
+// The accents write the stressed vowel: é ó ì ù long, ë ö long open, è ò short open, à aɐ, ê ô eə oə; before n: ê ô õː, â ɤ̃, and the n of -én, -ént is lost
+// (cuntént kuntˈeːt). Unstressed a is ɐ. z θ, ẓ ð, ṣ ṡ z. Stress is on the accent, else penult or last.
+// Digits are read in Italian; this is our choice.
 name = Romagnol
 alias = rgn-it
 status = indicative
 script = Latn
-gold = wikt_rgn
 decimal = vìrgula
 numbers = it
 minus = manc
 
 [text]
-// c' and g' at the end of a word are the affricates (spèc', òc'; it.wikipedia.org "Lingua romagnola", consonants); the apostrophe would be cut off as a
-// quote mark there, so a letter stands for them
+// c' and g' at the end of a word are the affricates (spèc', òc'); the apostrophe would be cut off as a quote mark there, so a letter stands for them
 [cC]['’ʼ`] > č / {letter}_~{letter}
 [gG]['’ʼ`] > ǧ / {letter}_~{letter}
 
@@ -167,8 +164,7 @@ g = grammo, grammi
 l = litro, litri
 
 [letters]
-// it.wikipedia.org "Lingua romagnola", Alfabeto: a bi ci di e ëffe gi àcca i ëlle èmme ènne o pi cu ërre ësse ti u vi żeta, i lônga for j; k w x y are not in
-// the Romagnol alphabet and have the Italian names
+// a bi ci di e ëffe gi àcca i ëlle èmme ènne o pi cu ërre ësse ti u vi żeta, i lônga for j; k w x y are not in the Romagnol alphabet and have the Italian names
 a = ˈa
 b = bˈi
 c = t͡ʃˈi

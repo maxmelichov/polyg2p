@@ -1,14 +1,11 @@
-// Lule Sámi, standard spelling. b d g are voiceless [p t k] except in the third quantity (bb dd gg, and doubled after another
-// consonant); p t k are aspirated at the start of a word. A cluster whose last consonant is doubled (gålmmå, vihtta) is in the
-// third quantity: its first consonant is long. bm dn dnj gŋ are third quantity, pm tn tnj kŋ second.
-// e outside the first syllable is the diphthong [ie]: Norwegian (nynorsk) Wikipedia "Uttale av lulesamisk skriftspråk"; o there is [uo]
-// (Wikipedia, letter table; the same in the sound table of Giellatekno, Tromsø). 1000 is tuvsán in the norm, duhát is also used (Giellatekno).
-// Sources: that page; Wikipedia "Lule Sámi", "Pite Sámi" (letter values, quantities), Wiktionary number list, Chan, Numeral Systems.
+// Lule Sámi, standard spelling. b d g are voiceless [p t k] except in the third quantity (bb dd gg, and doubled after another consonant); p t k are aspirated at
+// the start of a word. A cluster whose last consonant is doubled (gålmmå, vihtta) is in the third quantity: its first consonant is long. bm dn dnj gŋ are third
+// quantity, pm tn tnj kŋ second.
+// o there is [uo] (the same in the sound table of Giellatekno, Tromsø). 1000 is tuvsán in the norm, duhát is also used (Giellatekno).
 name = Lule Sámi
 script = Latn
 status = indicative
 minus = minus
-gold = nelex_smj // tools/cldf_gold.py
 
 [classes]
 v = a á e i o u y å ä æ ö ø

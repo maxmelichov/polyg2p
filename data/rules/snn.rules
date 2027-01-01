@@ -1,14 +1,9 @@
-// Siona of Ecuador (Baicoca), the spelling of O. and M. Johnson (SIL), in use in the communities.
-// Sources: M. Bruil, "Clause-typing and evidentiality in Ecuadorian Siona" (Leiden, 2014), chapter 3: sounds and their variants, 3.6 nasal harmony, 3.7 with table 3.14
-// (sound, letter); M. Bruil and J. Stewart, "Phonetics and phonology of nasality in Ecuadorian Siona" (Phonological Data & Analysis 4.3, 2022, CC BY), note 6: ju = hʷ, underline = nasal.
-// b d g gü and ts are the creaky p̰ t̰ k̰ k̰ʷ s̰; b is β and r (the d of the middle of a word) ɾ between vowels; ts is s inside a word. c qu = k, qü = kʷ, gu before e i ë = g, cu gu gü before
-// another vowel = kʷ k̰ʷ, hu = w, j = h, y = j and ñ its nasal form, ë = ɨ, ' = ʔ.
+// Siona of Ecuador (Baicoca), the spelling in use in the communities.
+// b d g gü and ts are the creaky p̰ t̰ k̰ k̰ʷ s̰; b is β and r (the d of the middle of a word) ɾ between vowels; ts is s inside a word. c qu = k, qü = kʷ, gu
+// before e i ë = g, cu gu gü before another vowel = kʷ k̰ʷ, hu = w, j = h, y = j and ñ its nasal form, ë = ɨ, ' = ʔ.
 // Nasal vowels are underlined, not after m n ñ; nasality goes on over w y j ' to the next vowels, and back to a vowel in the same syllable.
-// An h that is not written stands before a voiceless consonant after a first syllable with one short vowel (beto behto, yequë jehkɨ; Bruil 3.4.2.3): stems with a long vowel,
+// An h that is not written stands before a voiceless consonant after a first syllable with one short vowel (beto behto, yequë jehkɨ): stems with a long vowel,
 // which the spelling does not show either (ñato ɲãːto), get it wrongly.
-// Stress: Bruil finds no evidence for stress or tone.
-// Numbers: A. Wheeler (for the Siona of Colombia) in E. Chan, "Numeral Systems of the World's Languages": 1 to 5; he says that speakers use their own words up to five and
-// Spanish ones above, which are read here.
 name = Siona
 alias = baicoca ecuadorian-siona siona-ec
 script = Latn

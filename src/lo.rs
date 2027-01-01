@@ -464,8 +464,7 @@ pub fn word(lw: &str) -> String {
 
 pub fn join(_outs: &mut [Out]) {}
 
-/// Abbreviations read in full: months and the era of CLDR (lo.xml). `UNITS` (CLDR too) only after a number; `ຊມ` is
-/// both centimetre and hour there and is read as the first.
+/// `UNITS` only after a number; `ຊມ` is both centimetre and hour there and is read as the first.
 const ABBREV: &[(&str, &str)] = &[
     ("ຄ.ສ.", "ຄຣິດສັກກະລາດ"), ("ມ.ກ.", "ມັງກອນ"), ("ກ.ພ.", "ກຸມພາ"), ("ມ.ນ.", "ມີນາ"), ("ມ.ສ.", "ເມສາ"), ("ພ.ພ.", "ພຶດສະພາ"),
     ("ມິ.ຖ.", "ມິຖຸນາ"), ("ກ.ລ.", "ກໍລະກົດ"), ("ສ.ຫ.", "ສິງຫາ"), ("ກ.ຍ.", "ກັນຍາ"), ("ຕ.ລ.", "ຕຸລາ"), ("ພ.ຈ.", "ພະຈິກ"), ("ທ.ວ.", "ທັນວາ"),
@@ -566,7 +565,7 @@ const ONES: [&str; 10] = ["ສູນ", "ໜຶ່ງ", "ສອງ", "ສາມ",
 
 const PLACES: [&str; 6] = ["", "ສິບ", "ຮ້ອຍ", "ພັນ", "ໝື່ນ", "ແສນ"];
 
-/// As in CLDR's rules: 1 after tens is `ເອັດ`, 20 `ຊາວ`, 10 `ສິບ`, 10 000 `ໝື່ນ`, a million and above count `ລ້ານ`.
+/// 1 after tens is `ເອັດ`, 20 `ຊາວ`, 10 `ສິບ`, 10 000 `ໝື່ນ`, a million and above count `ລ້ານ`.
 pub fn cardinal(n: u128) -> Vec<String> {
     if n == 0 {
         return vec![ONES[0].into()];

@@ -1,9 +1,7 @@
 // Moba (Togo, Burkina Faso), Ben variety.
-// Sources: Wikipedia "Moba language" (two alphabets, letters with their sounds); Peace Corps Togo, "Moba" course (2010), letter table with sounds;
-// Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page Bimoba (long vowels doubled, n after a vowel = nasal vowel).
-// That n marks a nasal vowel before a consonant and at the end of a word is taken over from Bimoba; the course spells yen "and" as yẽ, which agrees; nn at
-// the end is n. The tilde spelling is read too. Tone is not in the spelling; a written mark is read, nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Moba", and the Peace Corps course; 0 from the word list of the course (yán, its n is a full n: nn in this spelling).
+// That n marks a nasal vowel before a consonant and at the end of a word is taken over from Bimoba; the course spells yen "and" as yẽ, which agrees; nn at the
+// end is n. The tilde spelling is read too. Tone is not in the spelling; a written mark is read, nothing is guessed.
+// Numbers: 0 from the word list of the course (yán, its n is a full n: nn in this spelling).
 name = Moba
 alias = moab moba-ben mfq-tg
 script = Latn

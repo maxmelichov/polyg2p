@@ -1,8 +1,7 @@
-// Gallurese (gadduresu; northern Sardinia).
-// Sources, read 2026-12-23: https://it.wikipedia.org/wiki/Lingua_gallurese (letters with sounds: chj c, ghj ɟ, dd ɖː; for c before e i and sgi the page has the letters without a sound, and t͡ʃ ʒ are ours; -v- lost, rt written lt; au is one syllable); https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/GadduresuSardinian.htm
-// (R. Bolognesi, P. Muzzetto: 1 to 30, the tens, 100, 200, 1000, 2000 in IPA with stress). All else as in sdc.rules (Sassarese), z and gl among them.
-// Stress: the written accent, else the penult. é ó are closed, è ò open; a stressed e o without an accent is read open, e before n + consonant closed: from the number words, our reading.
-// Numbers: 300 to 900 are built like 200, and thousands like 2000: our guess. No word for zero was found. 0 is read in Italian; this is our choice, no source for the language says so.
+// Gallurese (gadduresu; northern Sardinia). All else as in sdc.rules (Sassarese), z and gl among them.
+// Stress: the written accent, else the penult. é ó are closed, è ò open; a stressed e o without an accent is read open, e before n + consonant closed: from the
+// number words, our reading.
+// Numbers: 300 to 900 are built like 200, and thousands like 2000: our guess. No word for zero was found. 0 is read in Italian; this is our choice.
 name = Gallurese
 alias = gadduresu sdn-it
 script = Latn

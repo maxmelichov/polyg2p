@@ -1,8 +1,8 @@
 // Kuni-Boazi (Lake Murray, Western Province, Papua New Guinea), the spelling of the Bible books.
-// Sources: Wikipedia "Boazi language" (sounds after Fumey 2006; the letters æ ɛ, ø ʌ and the sign ꞉ for length); C. Voorhoeve, "The languages of the Lake Murray area" (Pacific Linguistics A-25, 1970:
-// sounds and allophones of the dialects, among them Kuni); ASJP Database, "Kuni Boazi" (word list: papaxa "white").
-// The other letters match the sounds one to one: kh is x, nq the prenasalised q, ng nd mb ŋɡ nd mb. The one sound without a letter, ɣ, is how Kuni says g between vowels (Voorhoeve).
-// The accents (acute, grave, macron and combinations) are not explained in the sources opened, though one can guess tone: they are not read. ɨ, rare, is read ɨ. Stress is not described: none is marked.
+// The other letters match the sounds one to one: kh is x, nq the prenasalised q, ng nd mb ŋɡ nd mb. The one sound without a letter, ɣ, is how Kuni says g between
+// vowels.
+// The accents (acute, grave, macron and combinations) are not explained in the sources opened, though one can guess tone: they are not read. ɨ, rare, is read ɨ.
+// Stress is not described: none is marked.
 // Digits are read in Tok Pisin.
 name = Kuni-Boazi
 alias = kuni-boazi boazi

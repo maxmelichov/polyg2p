@@ -1,8 +1,6 @@
 // Brahui (Bráhuí, Brahvi) in the Latin alphabet Brolikva of the University of Balochistan (the newspaper Talár).
-// Sources: Wikipedia "Brahvi language" (letter table with values, sounds, stress); E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy; M. S. Andronov: numbers to 2000, 1 to 3 Brahui, the others Iranian), put into Brolikva here.
-// a i u are ə ɪ ʊ, á í ú e o are long. v and w are one sound, ʋ. ń is ɳ as in the letter table; Arabic ں, which it stands for, is also
-// the sign of a nasal vowel. Stress on the first long vowel or diphthong, else on the first syllable.
+// a i u are ə ɪ ʊ, á í ú e o are long. v and w are one sound, ʋ. ń is ɳ as in the letter table; Arabic ں, which it stands for, is also the sign of a nasal vowel.
+// Stress on the first long vowel or diphthong, else on the first syllable.
 // Texts in the Arabic script leave the short vowels out and are not read by this file.
 name = Brahui
 alias = brahui brahvi brh-latn

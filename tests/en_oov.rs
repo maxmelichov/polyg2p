@@ -214,7 +214,6 @@ fn compounds_with_a_capital() {
         assert_eq!(en(&g, w), en(&g, &w.to_lowercase()), "{w}");
     }
     check(&g, &[("Merkel", "mˈɜːkəl"), ("Townsend", "tˈaʊnzənd"), ("Salisbury", "sˈælzbɚɹi")]);
-    // Moby and Wiktionary have the h (ˈɡeɪtshɛd)
     assert_eq!(en(&g, "Gateshead"), "ɡˈeɪtshˌɛd");
 }
 

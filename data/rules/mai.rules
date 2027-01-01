@@ -1,14 +1,9 @@
-// Maithili, the standard of Madhubani and Darbhanga, Devanagari.
-// Sources: en.wikipedia.org Maithili_language (read 2026-12-22): sounds, the diphthongs, final i and u moved before
-// their consonant. The shortening rules and the stress are general knowledge, checked only on the dev part of the
-// gold. Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; आ as in the UDHR; decimal, minus, %
-// and ° are the Hindi words of Unicode CLDR.
-// Not written: the dropped inherent vowels; a short final i or u moves before its consonant (पानि paːɪn, साधु
-// saːʊdʱ); ए ओ ई ऊ are short before a consonant whose vowel is dropped (एकरा ekɾaː). श ष are s, ण is n.
+// Maithili, the standard of Madhubani and Darbhanga, Devanagari. The shortening rules and the stress are general knowledge.
+// Not written: the dropped inherent vowels; a short final i or u moves before its consonant (पानि paːɪn, साधु saːʊdʱ); ए ओ ई ऊ are short before a consonant whose
+// vowel is dropped (एकरा ekɾaː). श ष are s, ण is n.
 name = Maithili
 alias = mai-in maithili
 script = Deva
-gold = mai_deva_narrow
 status = indicative
 decimal = दशमलव
 thousands = ,
@@ -245,7 +240,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

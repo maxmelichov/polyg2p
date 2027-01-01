@@ -1,8 +1,7 @@
 // Wuvulu-Aua (Wuvulu and Aua Islands, Manus Province, Papua New Guinea), the spelling of the Gospel of Matthew.
-// Sources: Wikipedia "Wuvulu-Aua language" (after Hafford 2012 and 2015: ten consonants, long vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wuvulu" (J. Hafford: number words in IPA, which are spelled in the Gospel
-// with the same letters: hepalo, hefua, obao).
-// The apostrophe is the glottal stop. d (the form of l beside i and u) and g (a form of r) have letters of their own. s is the form of t before i. A doubled vowel is long. r is written r; many speakers say x.
-// Stress (Wikipedia, after Hafford 2015): the last syllable when it has a long vowel or a diphthong (marked on the first vowel of the pair), else the one before it.
+// The apostrophe is the glottal stop. d (the form of l beside i and u) and g (a form of r) have letters of their own. s is the form of t before i. A doubled
+// vowel is long. r is written r; many speakers say x.
+// Stress: the last syllable when it has a long vowel or a diphthong (marked on the first vowel of the pair), else the one before it.
 // The letters were matched with the sounds by us: no page with an alphabet was opened.
 name = Wuvulu-Aua
 alias = wuvulu-aua wuvulu

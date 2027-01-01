@@ -1,7 +1,6 @@
 // Sio (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: D. Soetenga Clark, "The Phonology of the Sio Language" (1993, Rosetta Project: phonemes, allophones, stress, diphthongs); Wikipedia "Sio language" (the same sounds, history of the spelling:
-// pw bw mw for the rounded labials); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Sio" (S. Clark: number words in IPA).
-// The table of sounds gives no letters. The alphabet of the New Testament matches it one to one: â is ɔ (tamâta = tamɔta in the numeral list), z d͡ʒ, v β, the only ones left over.
+// The table of sounds gives no letters. The alphabet of the New Testament matches it one to one: â is ɔ (tamâta = tamɔta in the numeral list), z d͡ʒ, v β, the
+// only ones left over.
 // mb nd nz ŋg are prenasalised. k is c before i and q before o and â. A low vowel and a higher one, or e o and i u, are a diphthong.
 // Stress: last syllable but one, or the last when the word ends in a diphthong.
 name = Sio

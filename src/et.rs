@@ -1,7 +1,6 @@
 //! Estonian grapheme-to-phoneme rules, notation shared with `fi.rs` / `cs.rs`.
 //!
-//! Estonian spelling is close to phonemic (Wikipedia, "Estonian phonology" and the Wiktionary
-//! Estonian pronunciation appendix, both CC BY-SA, read 2026-11-28). Rules written here:
+//! Estonian spelling is close to phonemic. Rules written here:
 //! * stress on the first syllable (compounds' later stress is not marked); in loans on a later syllable with a long
 //!   vowel (restoran, but baleriin bɑlerˈiːn, operatsioon) or a loan ending such as -ell -ett -ent -ism, told apart from
 //!   compounds by a list of native second members (ülikool, raudtee);
@@ -12,7 +11,7 @@
 //! * a doubled consonant is long (`ː`), `pp tt kk` likewise: the third (overlong) degree is not
 //!   written in the orthography and is not marked;
 //! * `b d g` are the unaspirated lenis stops, written `b d ɡ` as spelled; `p t k` are written `p t k`;
-//! * `ng` is `ŋɡ` (panga pɑŋɡɑ, Wikipedia "Estonian phonology"), `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
+//! * `ng` is `ŋɡ` (panga pɑŋɡɑ), `nk` is `ŋk`, `š ž` are `ʃ ʒ`, `h` is `h`, `j` is `j`, `v` is `v`;
 //! * loan letters `c q w x z f` are mapped to `k k v ks s f`.
 //! Quantity degree 3 is not in the spelling (kooli is both the genitive with degree 2 and the partitive with degree 3) and
 //! is left unmarked.
@@ -283,8 +282,8 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 // ---- ordinals in running text ---------------------------------------------------------------------------------
 
-/// The case of an ordinal. Estonian writes one as a number with a period or as a Roman numeral; it agrees in case with the noun after it, but
-/// stands in the genitive before a noun in -ni, -na, -ta, -ga (`8. märtsini` kaheksanda märtsini). Source: EKI, "Arvukirjutus".
+/// The case of an ordinal. Estonian writes one as a number with a period or as a Roman numeral; it agrees in case with the noun after it, but stands in the
+/// genitive before a noun in -ni, -na, -ta, -ga (`8. märtsini` kaheksanda märtsini).
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum OrdCase {
     Nom,

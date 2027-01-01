@@ -1,7 +1,5 @@
 // Middle Low German (the written language of the Hanse, 13th to 16th century, Lübeck standard).
-// Letter values: English Wikipedia "Middle Low German" (after A. Lasch, 1914), which confirms the values below; the vowels of single stems and the number
-// words are from general knowledge. Checked against the dev part of
-// gml_latn_broad and wikt_gml.
+// Letter values: the vowels of single stems and the number words are from general knowledge.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long: old short e o lengthened are [ɛː ɔː], a [aː]
 // - umlaut of o and u is not written: [øː yː] only in a few stems (schone, vogen, over, luttik)
@@ -11,7 +9,6 @@ name = Middle Low German
 alias = middle-low-german
 script = Latn
 thousands = ,
-gold = gml_latn_broad wikt_gml
 status = indicative
 minus = min
 

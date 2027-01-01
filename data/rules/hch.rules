@@ -1,13 +1,11 @@
 // Huichol (Wixárika; Jalisco, Nayarit, Durango and Zacatecas, Mexico) in the school alphabet a e h i ɨ k kw m n p r t ts u w x y ' (ɨ also written ü or +).
-// e = [ɛ], ts = [t͡s] but [s] before a consonant, h = [h], ' = [ʔ], y = [j], r = a flap; w = [β] before e i u; k is aspirated before i and palatal before e. Two like vowels are
-// one long vowel; two different ones are one syllable with the first the stronger. Stress on the last syllable but one, else the accent is written.
+// e = [ɛ], ts = [t͡s] but [s] before a consonant, h = [h], ' = [ʔ], y = [j], r = a flap; w = [β] before e i u; k is aspirated before i and palatal before e. Two
+// like vowels are one long vowel; two different ones are one syllable with the first the stronger. Stress on the last syllable but one, else the accent is
+// written.
 // x is [r] in the centre and west and [ʂ] in the east (Santa Catarina); the first is given here, also written rr.
-// The spelling hides tone, which Grimes finds in every syllable. The spelling of 1954 (c qu, v, tz) is not read.
-// Sources: es.wikipedia "Idioma huichol" (sounds, x by dialect); Wikipedia "Huichol language" (letters with sounds, length, stress, h, k, w); J. McIntosh and J. Grimes, "Niuqui
-// 'Iquisicayari, vocabulario huichol-castellano" (1954; in Spanish: the letters one by one, https://archive.org/details/rosettaproject_hch_ortho-1).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Huichol" (B. and J. Grimes), by twenties to 100, 100 and 1000 after Spanish; put into this
-// spelling and compared with printed texts. Zero is Spanish. The parts above 100 are joined by heimana as those below: so in
-// the New Testament (276 in Acts 27:37, 430 in Galatians 3:17, 666 in Revelation 13:18; https://ebible.org/details.php?id=hchNT).
+// The spelling hides tone. The spelling of 1954 (c qu, v, tz) is not read.
+// Numbers: put into this spelling and compared with printed texts. Zero is Spanish. The parts above 100 are joined by heimana as those below: so in the New
+// Testament (276 in Acts 27:37, 430 in Galatians 3:17, 666 in Revelation 13:18).
 name = Huichol
 alias = wixarika hch-mx
 script = Latn

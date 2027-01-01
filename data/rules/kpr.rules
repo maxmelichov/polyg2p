@@ -1,8 +1,8 @@
 // Korafe (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: C. Farr, "The interface between syntax and discourse in Korafe" (Pacific Linguistics C-148, 1999, section 1.5: phonemes and letters, nasal vowels, length, stress); J. and C. Farr, "Korafe phonology" (1974; Rosetta Project, archive.org); Wikipedia "Korafe language".
-// gh is ɣ, f ɸ, v β (w before a o u), j dʒ, t and k have breath. mb nd nj ng ngh are prenasalised stops; n at the end of a word only makes the vowel nasal. Double vowels are long.
+// gh is ɣ, f ɸ, v β (w before a o u), j dʒ, t and k have breath. mb nd nj ng ngh are prenasalised stops; n at the end of a word only makes the vowel nasal.
+// Double vowels are long.
 // Stress: first syllable in words of two and in words that begin with (C)VV; the second in longer words; elsewhere the spelling has an acute.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Korafe
 alias = korafe korafe-yegha yegha
 script = Latn

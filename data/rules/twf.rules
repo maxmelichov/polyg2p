@@ -1,18 +1,14 @@
-// Northern Tiwa of Taos, in the spelling of Trager (1948) used on Wikipedia: c t͡ʃ, ł ɬ, y j, o ɑ, a æ, ə ɤ, ph th aspirated, ’ after a
-// stop an ejective, a hook below the letter a nasal vowel. A glottal stop at the start of a word is not written and is added.
-// Sources: Wikipedia "Taos language" (transcription tables) and "Taos phonology".
+// c t͡ʃ, ł ɬ, y j, o ɑ, a æ, ə ɤ, ph th aspirated, ’ after a stop an ejective, a hook below the letter a nasal vowel. A glottal stop at the start of a word is
+// not written and is added.
 // Marks give stress and tone together: á ˈ mid, à ˌ mid, a̋ ˈ high, ǎ ˌ high, â ˈ low, ȁ ˌ low; no mark, no stress.
-// Tone letters: ˥ high, ˧ mid, ˩ low, after the vowel or vowel group (ia ie io uo ue əo įę); unstressed vowels have none.
-// t͡ʃ is t͡s with some speakers, ph is f before r. Not written: length and the shades of the vowels.
-// Picuris, the other Northern Tiwa variety, is not covered.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tiwa-Northern" (J. Borchard, Taos). That list has another
-// transcription, so the words are given in [words] in its sounds, with the stress and without tones. Hundred and thousand are Spanish loans; above
-// 299 digit by digit but for 1000 and 2000; 0 is the English word.
+// Tone letters: ˥ high, ˧ mid, ˩ low, after the vowel or vowel group (ia ie io uo ue əo įę); unstressed vowels have none. t͡ʃ is t͡s with some speakers, ph is f
+// before r. Not written: length and the shades of the vowels.
+// Picuris, the other Northern Tiwa variety, is not covered. That list has another transcription, so the words are given in [words] in its sounds, with the stress
+// and without tones. Hundred and thousand are Spanish loans; above 299 digit by digit but for 1000 and 2000; 0 is the English word.
 name = Northern Tiwa
 alias = taos twf-us
 script = Latn
 thousands = ,
-gold = twf_latn_broad
 status = indicative
 apostrophe = ʼ
 

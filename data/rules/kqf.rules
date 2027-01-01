@@ -1,7 +1,7 @@
 // Kakabai (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Source: Wikipedia "Kakabai language" (sounds with their letters, allophones, stress).
-// ḡ is ɣ, before e and i ʝ. pw bw mw kw gw are rounded consonants. l is ɺ, ɾ or l by dialect. Stress: on the last syllable but one, "usually"; exceptions are not written.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// ḡ is ɣ, before e and i ʝ. pw bw mw kw gw are rounded consonants. l is ɺ, ɾ or l by dialect. Stress: on the last syllable but one, "usually"; exceptions are not
+// written.
+// Digits are read in Tok Pisin; this is our choice.
 name = Kakabai
 alias = kakabai igora
 script = Latn

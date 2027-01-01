@@ -1,11 +1,9 @@
-// Yaqui (Jiak noki, Hiak noki; Sonora, Mexico and Arizona) in the alphabet of the Mexican norm (j = [h], ch, y, ' = [ʔ]); the spelling of Arizona, with h for j and v beside b, is read too.
+// Yaqui (Jiak noki, Hiak noki; Sonora, Mexico and Arizona) in the alphabet of the Mexican norm (j = [h], ch, y, ' = [ʔ]); the spelling of Arizona, with h for j
+// and v beside b, is read too.
 // bw = [bʷ], b = [β] between vowels, r = the tap, doubled vowels and consonants are long; vowels otherwise as in Spanish.
 // The spelling hides the stress and the tone that goes with it: the sources say that most words have one stress but give no rule, so none is marked.
-// Sources: INALI, "Norma de escritura de la lengua Jiak noki (yaqui)" (letter by letter with sounds, long vowels, doubled consonants) and the poster of this alphabet;
-// L. Crumrine, "The Phonology of Arizona Yaqui" (1961: variants of b, n before k and w, https://archive.org/details/rosettaproject_yaq_phon-1); Wikipedia "Yaqui language" (Arizona spelling).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Yaqui" (M. Bejipone Cruz, Z. Estrada): twenties to 2000 = ten times ten twenties,
-// in the Mexican spelling. 200 is ten twenties, 1000 five and 2000 ten of that; numbers between these examples are built
-// in the same way. From 2200 on in Spanish. Zero is Spanish.
+// Numbers: twenties to 2000 = ten times ten twenties, in the Mexican spelling. 200 is ten twenties, 1000 five and 2000 ten of that; numbers between these
+// examples are built in the same way. From 2200 on in Spanish. Zero is Spanish.
 name = Yaqui
 alias = yoeme jiak-noki yaq-mx
 script = Latn

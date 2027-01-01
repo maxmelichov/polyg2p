@@ -1,10 +1,6 @@
 // Kochila Tharu (Saptariya, Morangiya; eastern Nepal), Devanagari.
-// Source: M. K. Chaudhary, "Language of Saptariya Tharu" (Researcher I(II), 2013, nepjol.info): 29 consonants (c ch j jh affricates, T Th D Dh against t th
-// d dh, r a trill, w y) and the vowels i e ə a u o with nasal vowels, no length; its words kaam "work", gaam "village", jar "fever", hamar "my" for the
-// lost final vowel, okrasab "their" beside okar "his" for the one lost inside a word.
 // The affricates are given as t͡ʃ d͡ʒ. The source romanizes औ as au or ou and has no value for ऐ: əu əi here. ण ञ श ष, letters of loans, are n n s s.
-// No list of the number words found: those of Nepali are read (Unicode CLDR; the lists of the neighbours
-// Chitwan and Dangaura Tharu in E. Chan, "Numeral Systems of the World's Languages", are close to them). No stress stated.
+// No list of the number words found: those of Nepali are read. No stress stated.
 name = Kochila Tharu
 alias = saptariya-tharu saptari-tharu morangiya morangia thq-np
 script = Deva
@@ -216,5 +212,4 @@ none
 10000000: << करोड[ >>]
 
 [symbols]
-// the Nepali word, Unicode CLDR
 % = प्रतिशत

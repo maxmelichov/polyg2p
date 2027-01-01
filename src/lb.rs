@@ -1,12 +1,10 @@
 //! Luxembourgish grapheme-to-phoneme.
 //!
 //! Reading order for a word:
-//! 1. `lb.lex` + `lb.l2s` (`crate::l2s`): letter-to-sound trees trained on the 27,000 headwords with IPA of the
-//!    Lëtzebuerger Online Dictionnaire (LOD, Zenter fir d'Lëtzebuerger Sprooch, CC0) and their 61,000 inflected forms, and
-//!    the words of it the trees misread, listed (`tools/lb_build_lex.py`). The trees also read words the LOD does not have;
+//! 1. `lb.lex` + `lb.l2s` (`crate::l2s`): letter-to-sound trees and the words that they misread. The trees also read words the lexicon does not have;
 //! 2. without those files, the letter rules below (`rules`).
 //!
-//! Notation: LOD's IPA, which is also the symbol set of espeak-ng's `lb` voice: `ʀ` for r, `ɕ` / `ʑ` for ch / g after a
+//! Notation: the symbol set of espeak-ng's `lb` voice: `ʀ` for r, `ɕ` / `ʑ` for ch / g after a
 //! front vowel and `χ` / `ʁ` after a back one, `ɐ` for -er, `ɐ̯` for r after a long vowel; `ˈ` right before the vowel.
 //!
 //! The rules: digraphs and trigraphs (`sch tsch ch ng nk qu tz ie ue ei ai au ou äi éi eu`), long vowels (a doubled vowel,
@@ -121,7 +119,7 @@ pub fn word(lw: &str) -> String {
         // the clitic d' (d'Kand), z' s' t' written on their word; an apostrophe elsewhere is not a sound
         return if b.chars().any(crate::chars::letter) && a.chars().count() == 1 {
             let p = word(b);
-            // the article takes the voice of the obstruent after it: d'Land dlɑnt, d'Kräiz tkʀæːɪts (Gilles & Trouvain 2013)
+            // the article takes the voice of the obstruent after it: d'Land dlɑnt, d'Kräiz tkʀæːɪts
             let a = if a == "d" && p.trim_start_matches(['ˈ', 'ˌ']).starts_with(['p', 't', 'k', 'f', 's', 'ʃ']) { "t" } else { a };
             format!("{}{p}", if a == "z" { "ts" } else { a })
         } else {
@@ -158,7 +156,7 @@ fn rules(lw: &str) -> String {
         let v = p.find(|c: char| !"bdfmnpstvɑ".contains(c) || c == 'ɑ').unwrap_or(0);
         return format!("{}ˈ{}", &p[..v], &p[v..]);
     }
-    // sechs is zæks (gold z æ k s: chs is ks, as in German); merci is the French loan with a sibilant c
+    // sechs is zæks (chs is ks, as in German); merci is the French loan with a sibilant c
     match lw {
         "sechs" => return "zˈæks".into(),
         "merci" => return "mˈæʀsi".into(),

@@ -1,9 +1,6 @@
 // Baoulé (Côte d'Ivoire), orthography of the Institut de linguistique appliquée (1979).
-// Sources: Wikipedia "Baoulé language" (letters and phonemes); French Wikipedia "Baoulé (langue)" (alphabet, nasal vowels, numbers) and
-// "Orthographe pratique des langues ivoiriennes" (letter values, tone marks, Vn = nasal vowel).
-// Ordinary text has no tone marks; a written mark is read (˥ acute, ˩ grave), nothing is guessed. That n and m at the beginning before a
-// consonant are syllables is taken from the tones they carry in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Baule".
-// 0 is read in French; this is our choice, no source for the language says so.
+// Ordinary text has no tone marks; a written mark is read (˥ acute, ˩ grave), nothing is guessed.
+// 0 is read in French; this is our choice.
 name = Baoulé
 alias = baule bci-ci
 script = Latn
@@ -104,7 +101,7 @@ g > ɡ
 gb > ɡ͡b
 h > h
 j > ɟ
-// French spelling of names: Adjoua = Ajua, m'tchouêh = mɔcuɛ (French Wikipedia)
+// French spelling of names: Adjoua = Ajua, m'tchouêh = mɔcuɛ
 dj > ɟ
 tch > c
 k > k

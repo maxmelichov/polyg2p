@@ -1,8 +1,8 @@
 // Central Bontok (Bontoc, Mountain Province, Philippines), the local spelling.
-// Sources: L. Reid, Talking Dictionary of Khinina-ang Bontok, page "Orthography" (https://htq.minpaku.ac.jp/databases/bontok/aboutOrthography.jsp; letters, sounds, hyphen, accent); Wikipedia "Bontoc language" (sounds); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Central Bontok" (transcribed).
-// e is ə, ɛ before velars; kh is an aspirated k, r an English-like ɻ. The hyphen is the glottal stop, also between vowels (á-ew); at the start of a word it is not written and is added.
+// e is ə, ɛ before velars; kh is an aspirated k, r an English-like ɻ. The hyphen is the glottal stop, also between vowels (á-ew); at the start of a word it is
+// not written and is added.
 // An acute accent marks a stressed long vowel; stress is not written elsewhere. The older general spelling (b d g l for f ch kh r) is read by its letters.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Central Bontok
 alias = bontok bontoc khinina-ang finontok lbk-ph
 script = Latn

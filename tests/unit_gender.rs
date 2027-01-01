@@ -1,6 +1,5 @@
-//! 1, 2, 21 and 22 before every noun the program writes itself: the rows of the unit tables (`src/units/`), of `data/counted.tsv` and of the
-//! signs of `data/signs/`. The gender of a noun is that of the Unicode CLDR (`data/counted_nouns.tsv`, `data/counted.tsv`) or of
-//! `tests/unit_nouns.tsv`; the forms of the numerals are those of the grammars, below. A row whose noun has no gender fails: give it one there.
+//! 1, 2, 21 and 22 before every noun the program writes itself: the rows of the unit tables (`src/units/`), of `data/counted.tsv` and of the signs of
+//! `data/signs/`. The forms of the numerals are those of the grammars, below. A row whose noun has no gender fails: give it one there.
 use polyg2p::{text_pass, units, Lang};
 use std::collections::HashMap;
 
@@ -30,7 +29,7 @@ const NUMERALS: &[(&str, [[&str; 3]; 4])] = &[
     ("de", [["ein", "eine", "="], ["zwei", "=", "="], ["einundzwanzig", "=", "="], ["zweiundzwanzig", "=", "="]]),
     ("nl", [["één", "=", "="], ["twee", "=", "="], ["eenentwintig", "=", "="], ["tweeëntwintig", "=", "="]]),
     ("da", [["en", "=", "et"], ["to", "=", "="], ["enogtyve", "=", "="], ["toogtyve", "=", "="]]),
-    // (tjugoen is said too before a noun with en: sv.wiktionary.org, tjugoett)
+    // (tjugoen is said too before a noun with en)
     ("sv", [["en", "=", "ett"], ["två", "=", "="], ["tjugoett", "=", "="], ["tjugotvå", "=", "="]]),
     ("nb", [["en", "=", "ett"], ["to", "=", "="], ["tjueen", "=", "tjueett"], ["tjueto", "=", "="]]),
     ("hi", [["एक", "=", "="], ["दो", "=", "="], ["इक्कीस", "=", "="], ["बाईस", "=", "="]]),
@@ -64,8 +63,6 @@ fn tails(code: &str) -> [&'static str; 2] {
     }
 }
 
-/// More nouns as in `tests/unit_nouns.tsv`, of the rows that `tools/cldr_unit_rows.py` added: bg mk be by the ending of the nominative
-/// singular, the others from the CLDR (ca decibel like volt).
 const NOUNS: &[(&str, char, &str)] = &[
     ("ro", 'f', "tonă"),
     ("bg", 'm', "микрограм ват волт гигахерц килоджаул бар милибар хектопаскал килобит мегабит гигабит"),
@@ -156,7 +153,6 @@ fn one_and_two_before_every_noun_the_program_writes() {
         for r in counted.iter().filter(|r| r[0] == of[of.len().min(2) - 1]) {
             let forms: Vec<String> = r[3].split('|').map(String::from).collect();
             let c = code.to_string();
-            // the plural categories of the CLDR for 1, 2, 21, 22
             let k = move |n: &str| match (c.as_str(), n) {
                 (_, "1") => 0,
                 ("pl", "21") | ("sl", "22") => if c == "sl" { 3 } else { 2 },

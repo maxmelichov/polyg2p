@@ -1,11 +1,9 @@
 //! Gan, Xiang and Jin Chinese written in Chinese characters, each in the speech of one city: Nanchang (`gan`), Changsha (`hsn`)
 //! and Taiyuan (`cjy`).
 //!
-//! The written-text pass, the segmentation and the choice between the readings of a character are those of the Mandarin engine
-//! ([`crate::zh`], needs `zh.lex`); `data/sinitic.tsv` (tools/build_sinitic.py) turns each character with its Mandarin reading into
-//! the reading of the city: from the character book of Peking University (1962), else by the regular sound correspondences.
+//! The written-text pass, the segmentation and the choice between the readings of a character are those of the Mandarin engine ([`crate::zh`], needs `zh.lex`).
 //!
-//! Notation (docs/results/gan.md): `onset vowel coda tone`, the tone in Chao letters; a neutral syllable has none.
+//! Notation: `onset vowel coda tone`, the tone in Chao letters; a neutral syllable has none.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;

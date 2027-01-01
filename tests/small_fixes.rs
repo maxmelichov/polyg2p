@@ -1,5 +1,4 @@
-//! Common words that were read wrong until 2026-12-31: Russian short forms in small letters and words with a wrong stress or ё, Cantonese 里, Portuguese
-//! short forms with w, Catalan sr.
+//! Russian short forms in small letters and words with a wrong stress or ё, Cantonese 里, Portuguese short forms with w, Catalan sr.
 use polyg2p::{G2p, Lang};
 
 #[test]

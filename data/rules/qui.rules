@@ -1,18 +1,15 @@
-// Quileute in the 1969 alphabet of the Quileute Culture Committee: ḳ x̣ uvular, a comma above (p̓ t̓ s ḳ̓ʷ, c̓h) or an
-// apostrophe the ejectives, ƚ [ɬ], tƚ [t͡ɬ], ʷ rounding, a raised dot long vowels, a̱· the long [æː]. There are no nasals:
-// b and d stand where the related languages have m and n. Written a i o are /a e o/: i is [ɪ] when short, [eː] when long.
+// Quileute in the 1969 alphabet of the Quileute Culture Committee: ḳ x̣ uvular, a comma above (p̓ t̓ s ḳ̓ʷ, c̓h) or an apostrophe the ejectives, ƚ [ɬ], tƚ [t͡ɬ],
+// ʷ rounding, a raised dot long vowels, a̱· the long [æː]. There are no nasals: b and d stand where the related languages have m and n. Written a i o are /a e
+// o/: i is [ɪ] when short, [eː] when long.
 // Vowel length is contrastive and kept. Plain stops are only slightly aspirated and written plain.
 // Stress: where the accent is written, else the last syllable but one.
-// Sources: Wikipedia "Quileute language" (which cites Andrade and Powell).
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Quileute" (J. Powell): to 101, 200, 300, 1000; the others digit by digit. 0 is the English word. Not checked by a speaker.
+// Numbers: to 101, 200, 300, 1000; the others digit by digit. 0 is the English word. Not checked by a speaker.
 name = Quileute
 script = Latn
 thousands = ,
 status = indicative
 apostrophe = ʼ
 typed = 7:ʔ
-gold = johansson_qui // tools/cldf_gold.py
 
 [classes]
 V = a ɪ o æ aː eː oː æː e u i

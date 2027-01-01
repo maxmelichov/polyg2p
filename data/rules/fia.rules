@@ -1,10 +1,10 @@
-// Nobiin (Mahas-Fadicca Nubian; Egypt, Sudan), the alphabet of the Nubian Language Society (Old Nubian letters), with Kabbara's letters and the Latin notation of linguists.
-// There is no official spelling. Sources: French Wikipedia "Nobiin" (letters with IPA of the Nubian Language Society and of M. Khalil Kabbara, after Hāshim 2004 and Khalil 2018);
-// Wikipedia "Nobiin" (sounds, tones, Latin examples after R. Werner, Old Nubian letters); numbers: H.-C. Knöppler and R. Werner in Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy).
-// ⲡ is b, ⳝ d͡ʒ and ϭ t͡ʃ (the sound chart has no ʒ or c), ⳣ w, ⲓ̈ j, ⳟ ŋ, ⳡ ɲ, ⲟⲩ u. A line over a vowel is length. Kabbara's ⲏ (iː or eː) is read eː, his ⲱ (w or oː) w beside a vowel letter, else oː; a series of
-// lessons after the textbook of M. M. Badr (northafricanlinguistics.blogspot.com, 2024) states ⳣ = ⲱ = w and ⲡ = ⲃ = b for these two ways of writing.
-// In Latin: doubled letters are long, acute high ˥, grave low ˩, circumflex falling, j d͡ʒ, y j, sh ʃ. The Nubian letters do not write tone. No stress mark: a tone language.
+// Nobiin (Mahas-Fadicca Nubian; Egypt, Sudan), the alphabet of the Nubian Language Society (Old Nubian letters), with Kabbara's letters and the Latin notation of
+// linguists.
+// There is no official spelling.
+// ⲡ is b, ⳝ d͡ʒ and ϭ t͡ʃ (the sound chart has no ʒ or c), ⳣ w, ⲓ̈ j, ⳟ ŋ, ⳡ ɲ, ⲟⲩ u. A line over a vowel is length. Kabbara's ⲏ (iː or eː) is read eː, his ⲱ (w
+// or oː) w beside a vowel letter, else oː.
+// In Latin: doubled letters are long, acute high ˥, grave low ˩, circumflex falling, j d͡ʒ, y j, sh ʃ. The Nubian letters do not write tone. No stress mark: a
+// tone language.
 // Numbers: Nobiin words up to 99, then exact hundreds and thousands (Arabic is usual from 30 on), others digit by digit. No word for 0: Arabic sifir.
 name = Nobiin
 alias = nòbíín mahas fadicca fia-eg fia-sd

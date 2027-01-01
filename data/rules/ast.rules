@@ -1,16 +1,10 @@
 // Asturian, the central standard of the Academia de la Llingua Asturiana.
-// Source of the letter values and the accent rules: Academia de la Llingua Asturiana, Normes ortográfiques, 8th edition (2021), chapter 1: table of
-// letters, digraphs and phonemes (1.1.1), ḥ or h. and ḷḷ or l.l (1.1.2, 1.1.3), ts and yy of the west (1.1.4, 1.1.5), j k w in foreign names (1.1.6), silent u
-// (1.2.2.2, 1.7.8.2), r and rr (1.7.18, 1.7.19), written accent (1.9.1). Final n as ŋ: Wikipedia "Asturian language" (/n/ is
-// [ŋ] in coda position). The glides follow the dev part of ast_latn_broad and ast_latn_narrow.
 // Spelling and stress follow the sound closely. Written as phonemes: b d ɡ also where they are spirants; final n is ŋ.
 // ḷḷ is the "che vaqueira" of the west (t͡s), ḥ the aspirate of the east.
-// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Asturian"; the ordinals of 1.º 1.ª also from the module; miles de millones as in the FLORES-200 sentences.
+// Numbers: the ordinals of 1.º 1.ª also from the module.
 name = Asturian
 alias = ast-es
 script = Latn
-gold = ast_latn_broad ast_latn_narrow
 decimal = coma
 minus = menos
 
@@ -277,7 +271,6 @@ $ = dólares
 = = igual a
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = quilómetru, quilómetros
 m = metru, metros
 cm = centímetru, centímetros

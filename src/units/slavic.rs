@@ -66,7 +66,6 @@ const PL: UnitLang = UnitLang {
         "dB=decybel,decybele,decybeli",
         "kJ=kilodżul,kilodżule,kilodżuli",
         "‰=promil,promile,promili",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tony,ton",
         "ms=milisekunda,milisekundy,milisekund",
         "kWh=kilowatogodzina,kilowatogodziny,kilowatogodzin",
@@ -205,7 +204,6 @@ const RU: UnitLang = UnitLang {
         "GB=гигабайт,гигабайта,гигабайтов",
         "TB=терабайт,терабайта,терабайтов",
         "dB=децибел,децибела,децибел",
-        // (tools/cldr_unit_rows.py)
         "m=метр,метра,метров",
         "l=литр,литра,литров",
         "dl=децилитр,децилитра,децилитров",
@@ -302,7 +300,6 @@ const UK: UnitLang = UnitLang {
         "cm=сантиметр,сантиметри,сантиметрів,сантиметра",
         "mm=міліметр,міліметри,міліметрів,міліметра",
         "ml=мілілітр,мілілітри,мілілітрів,мілілітра",
-        // (tools/cldr_unit_rows.py)
         "m=метр,метри,метрів,метра",
         "l=літр,літри,літрів,літра",
         "dl=децилітр,децилітри,децилітрів,децилітра",
@@ -397,7 +394,6 @@ const CS: UnitLang = UnitLang {
         "W=watt,watty,wattů,wattu",
         "kWh=kilowatthodina,kilowatthodiny,kilowatthodin,kilowatthodiny",
         "kcal=kilokalorie,kilokalorie,kilokalorií,kilokalorie",
-        // (tools/cldr_unit_rows.py)
         "t=tuna,tuny,tun,tuny",
         "s=sekunda,sekundy,sekund,sekundy",
         "ms=milisekunda,milisekundy,milisekund,milisekundy",
@@ -462,7 +458,6 @@ const SK: UnitLang = UnitLang {
         "µm=mikrometer,mikrometre,mikrometrov,mikrometra",
         "nm=nanometer,nanometre,nanometrov,nanometra",
         "‰=promile,promile,promile,promile",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tony,ton,tony",
         "s=sekunda,sekundy,sekúnd,sekundy",
         "ms=milisekunda,milisekundy,milisekúnd,milisekundy",
@@ -540,7 +535,6 @@ const SL: UnitLang = UnitLang {
         "cm²=kvadratni centimeter,kvadratna centimetra,kvadratni centimetri,kvadratnih centimetrov,kvadratnega centimetra",
         "m³=kubični meter,kubična metra,kubični metri,kubičnih metrov,kubičnega metra",
         "cm³=kubični centimeter,kubična centimetra,kubični centimetri,kubičnih centimetrov,kubičnega centimetra",
-        // (tools/cldr_unit_rows.py)
         "t=tona,toni,tone,ton,tone",
         "ha=hektar,hektara,hektari,hektarov,hektara",
         "h=ura,uri,ure,ur,ure",
@@ -628,7 +622,6 @@ const BE: UnitLang = UnitLang {
         "см³=кубічны сантыметр,кубічныя сантыметры,кубічных сантыметраў,кубічнага сантыметра",
         "км/г=кіламетр у гадзіну,кіламетры ў гадзіну,кіламетраў у гадзіну,кіламетра ў гадзіну",
         "‰=праміле,праміле,праміле,праміле",
-        // (tools/cldr_unit_rows.py)
         "m=метр,метры,метраў,метра",
         "dl=дэцылітр,дэцылітры,дэцылітраў,дэцылітра",
         "µg=мікраграм,мікраграмы,мікраграмаў,мікраграма",
@@ -701,7 +694,6 @@ const HR: UnitLang = UnitLang {
         "bar=bar,bara,bara,bara",
         "dB=decibel,decibela,decibela,decibela",
         "°C=stupanj Celzijev,stupnja Celzijeva,stupnjeva Celzijevih,stupnja Celzijeva",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tone,tona,tone",
         "h=sat,sata,sati,sata",
         "min=minuta,minute,minuta,minute",
@@ -779,7 +771,6 @@ const SR: UnitLang = UnitLang {
         "км/ч=kilometar na čas,kilometra na čas,kilometara na čas,kilometra na čas",
         "km/č=kilometar na čas,kilometra na čas,kilometara na čas,kilometra na čas",
         "°C=stepen Celzijusa,stepena Celzijusa,stepeni Celzijusa,stepena Celzijusa",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tone,tona,tone",
         "h=sat,sata,sati,sata",
         "min=minut,minuta,minuta,minuta",
@@ -856,7 +847,6 @@ const BS: UnitLang = UnitLang {
         "км/ч=kilometar na čas,kilometra na čas,kilometara na čas,kilometra na čas",
         "km/č=kilometar na čas,kilometra na čas,kilometara na čas,kilometra na čas",
         "°C=stepen Celzijusa,stepena Celzijusa,stepeni Celzijusa,stepena Celzijusa",
-        // (tools/cldr_unit_rows.py)
         "t=tona,tone,tona,tone",
         "h=sat,sata,sati,sata",
         "min=minuta,minute,minuta,minute",
@@ -936,7 +926,6 @@ const BG: UnitLang = UnitLang {
         "MHz=мегахерц,мегахерца",
         "dB=децибел,децибела",
         "°C=градус Целзий,градуса Целзий",
-        // (tools/cldr_unit_rows.py)
         "µg=микрограм,микрограма",
         "t=тон,тона",
         "h=час,часа",
@@ -1022,7 +1011,6 @@ const MK: UnitLang = UnitLang {
         "MHz=мегахерц,мегахерци",
         "dB=децибел,децибели",
         "°C=степен Целзиусов,степени Целзиусови",
-        // (tools/cldr_unit_rows.py)
         "µg=микрограм,микрограми",
         "t=тон,тона",
         "h=час,часа",

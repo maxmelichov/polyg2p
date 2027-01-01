@@ -1,7 +1,6 @@
 // Qaqet or Baining (Gazelle Peninsula, East New Britain, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Qaqet language" (sounds with their letters, allophones, numerals, after B. Hellwig 2019 and M. Tabain and B. Hellwig 2022); J. and D. Parker, "A tentative phonology of Baining" (1974, pages in the Rosetta Project:
-// letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Qaqet" (D. Parker: number words from 21 to 29).
-// b d g begin with a nasal, p t k are voiced after a nasal. v is β, q ɣ and beside i ʝ, rl ɽ, e ə, ng ŋ, ny ɲ. i u are ɪ ʊ, before a vowel j w; ai au are the long vowels eː oː; a is ɑ before q and æ before ny.
+// b d g begin with a nasal, p t k are voiced after a nasal. v is β, q ɣ and beside i ʝ, rl ɽ, e ə, ng ŋ, ny ɲ. i u are ɪ ʊ, before a vowel j w; ai au are the
+// long vowels eː oː; a is ɑ before q and æ before ny.
 // The stress is not described there: none is marked. Numbers up to fifty and the full tens and hundred, others in Tok Pisin; the word for 0 is the Tok Pisin one.
 name = Qaqet
 alias = qaqet qaqet-baining baining kakat

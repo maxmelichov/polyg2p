@@ -1,10 +1,7 @@
 // Yemba (Dschang; West Cameroon), the orthography on the general alphabet.
-// Sources: Wikipedia "Yemba language" (phonemes; the letters c sh j p l of allophones, r, y w after a consonant for palatalisation and labialisation, h for
-// aspiration, doubled vowels long, tone marks); R. Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), "Yemba" (letters and phonemes); French Wikipedia "Yemba" (alphabet, tones).
-// c is t͡ʃ, j ʒ (d͡ʒ after n), g ɡ and ɣ between vowels (the variant of g in Wikipedia's note, in that place in the numerals below).
-// h after a consonant is aspiration, but sh is ʃ. Tone: ˥ acute, ˧ macron are read; low tone is not marked and gets no sign.
-// Numbers: Domché Teko and Djemetio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yemba (Dschang)", in the letters of the orthography. The list has no link behind 100 and 1000:
-// the parts follow each other; hundreds and thousands from 3 on take the numerals of the tens.
+// c is t͡ʃ, j ʒ (d͡ʒ after n), g ɡ and ɣ between vowels.
+// h after a consonant is aspiration, but sh is ʃ. Tone: ˥ acute, ˧ macron are read; low tone is not marked and gets no sign. The list has no link behind 100 and
+// 1000: the parts follow each other; hundreds and thousands from 3 on take the numerals of the tens.
 // Zero: no word in the sources, the French one is read.
 name = Yemba
 alias = ybb-cm yɛmba yémba dschang bamileke-yemba

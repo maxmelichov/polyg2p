@@ -1,13 +1,12 @@
 // Fang (Equatorial Guinea, Gabon, Cameroon), the unified alphabet of Equatorial Guinea: a b d dz e ɛ f g gb i k kp l m n ŋ ñ o ɔ p r s t ts u v w y z.
-// Sources: French Wikipedia "Fang (langue)" (the unified alphabet with a word for each letter, after ACTB & SIL 2007); Wikipedia "Fang language" (phonology).
-// Fang has no standard spelling. The digraphs of the other spellings in Gabon and Equatorial Guinea are read too (table in Wikipedia "Fang language"):
-// ch ts, dj dz, gn ñ, ng at the end of a word ŋ. Their vowels (é è ô, e = ə, o = ɔ) give the same letters other values and are not read here.
-// A vowel before ŋ or ñ is nasal. ə is read as well (general alphabet of the Cameroonian languages). A written tone mark is read (˥ acute, ˩ grave,
-// ˧ macron, ˩˥ caron, ˥˩ circumflex).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Fang", second list; without tones, which he calls unchecked;
-// 300 to 900 and 3000 to 9000 follow 200 and 2000. a joins the parts, but not before 7, 8 and 9 (awom zangbwaa 17).
+// Fang has no standard spelling. The digraphs of the other spellings in Gabon and Equatorial Guinea are read too: ch ts, dj dz, gn ñ, ng at the end of a word ŋ.
+// Their vowels (é è ô, e = ə, o = ɔ) give the same letters other values and are not read here.
+// A vowel before ŋ or ñ is nasal. ə is read as well (general alphabet of the Cameroonian languages). A written tone mark is read (˥ acute, ˩ grave, ˧ macron, ˩˥
+// caron, ˥˩ circumflex).
+// Numbers: without tones, which he calls unchecked; 300 to 900 and 3000 to 9000 follow 200 and 2000. a joins the parts, but not before 7, 8 and 9 (awom zangbwaa
+// 17).
 // No source at hand gives the million.
-// 0 and the numbers from a million on are read in Spanish; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in Spanish; this is our choice.
 name = Fang
 alias = fan-gq fang-gq
 script = Latn

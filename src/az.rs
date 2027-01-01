@@ -19,13 +19,11 @@
 //!
 //! The yy of the endings -iyyat, -iyyət, -iyyə is one `j`; qq is `kɡ` (`doqquz` dokɡˈuz).
 //!
-//! Differences from espeak, on purpose: a q at the end of a stem is `x` (`almaq` aɫmˈax, `balıqçı` baɫɯxtʃˈɯ; espeak `ɡ` before a suffix), n is `ŋ` before a velar (`bank`); ğ is `ɣ` between vowels (espeak drops it and lengthens the
-//! vowel: ağac `ˈaːdʒ`; the Wiktionary data and the spelling keep a consonant), and a `k` is `c`
-//! only next to a front vowel (espeak writes `c` for any intervocalic k and `ç` for a final one).
+//! Differences from espeak, on purpose: a q at the end of a stem is `x` (`almaq` aɫmˈax, `balıqçı` baɫɯxtʃˈɯ; espeak `ɡ` before a suffix), n is `ŋ` before a velar
+//! (`bank`); ğ is `ɣ` between vowels (espeak drops it and lengthens the vowel: ağac `ˈaːdʒ`), and a `k` is `c` only next to a front vowel (espeak writes `c` for
+//! any intervocalic k and `ç` for a final one).
 //!
 //! The vowel next to the consonant decides front/back: the following vowel if any, else the one before.
-//! Not modelled: the many dialect variants the gold lists (`kitab` also `ctʰaf`), the shortening of
-//! unstressed vowels, vowel lengthening before ğ.
 
 use crate::Out;
 

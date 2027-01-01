@@ -1,9 +1,7 @@
-// Nyamwezi (Kinyamwezi, Tanzania), the spelling of Bible and rights texts, close to that of Sukuma and Swahili.
-// Sources: Wikipedia "Nyamwezi language" (phonemes, sample text), "Sukuma language" (class prefixes and nouns in IPA). No page lists the letters
-// one by one. nh mh ng'h are the voiceless nasals of the phoneme table: written banhu, munhu, hanhu are βaan̥ʊ, muun̥ʊ, haan̥ʊ in the
-// noun list for Sukuma, which forms one dialect chain with Nyamwezi. b is β, but b after m (class prefix ba-, βa-).
+// Nyamwezi (Kinyamwezi, Tanzania), the spelling of Bible and rights texts, close to that of Sukuma and Swahili. No page lists the letters one by one. nh mh ng'h
+// are the voiceless nasals of the phoneme table: written banhu, munhu, hanhu are βaan̥ʊ, muun̥ʊ, haan̥ʊ in the noun list for Sukuma, which forms one dialect
+// chain with Nyamwezi. b is β, but b after m (class prefix ba-, βa-).
 // The spelling does not tell ɪ ʊ from i u, nor long from short, nor tone: i u, short, no tone.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyamwezi".
 // Zero and million are the Swahili words, as other high numbers in the region; the source does not give them.
 name = Nyamwezi
 alias = kinyamwezi nym-tz

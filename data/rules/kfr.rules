@@ -1,12 +1,8 @@
-// Kutchi (Kachhi), in the Gujarati script, the usual one for the language.
-// Sources: Wikipedia "Kutchi language" (table of sounds after Mukherjee 1990, name of the language [kətːʃʰiː], words with a Latin reading:
-// છોકરો chokro, આવજો aavjo), "Gujarati script" (values of the letters, vowel signs, ં as the nasal of the next consonant),
-// "Gujarati phonology". The Kachchhi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi): the inherent vowel lost at the end and
-// between VC and CV (hikḍō, ch’ōkrō, bakrō, kukaḍ); numbers 1 to 10, 20, 50, 100 (1 to 10 also in Wiktionary), the others are read digit by digit. Zero is
-// the Gujarati word.
+// Kutchi (Kachhi), in the Gujarati script, the usual one for the language. The inherent vowel lost at the end and between VC and CV (hikḍō, ch’ōkrō, bakrō,
+// kukaḍ); numbers 1 to 10, 20, 50, 100, the others are read digit by digit. Zero is the Gujarati word.
 // No source for the stress of Kutchi, none is written.
-// Kutchi sounds win over the Gujarati ones: ળ is not in its table and is written ɭ. The implosives ɓ ᶑ exist, but the usual spelling
-// does not mark them: બ ડ are read b ɖ.
+// Kutchi sounds win over the Gujarati ones: ળ is not in its table and is written ɭ. The implosives ɓ ᶑ exist, but the usual spelling does not mark them: બ ડ are
+// read b ɖ.
 name = Kachhi
 alias = kutchi kachchi kfr-gujr
 script = Gujr

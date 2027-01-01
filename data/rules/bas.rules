@@ -1,14 +1,10 @@
 // Basaa (Cameroon), the general alphabet of the Cameroonian languages (ɓ ɛ ɔ ŋ, accents for tone).
-// Sources: L. Hyman, "Basaá (A.43)" (The Bantu Languages, 2003: sounds, spelling, table of the numerals); Wikipedia "Basaa language" (alphabet);
-// Wikipedia "General Alphabet of Cameroon Languages" (c, j, ny).
-// b d g after a vowel are the weak forms of p t k, [β ɾ ɣ] (Hyman 2.2: tídgí = tírgí); at the end of a word they are written p t k.
-// ɓ after a vowel is β too (E.-M. Makasso and S. J. Lee, "Basaá", Journal of the IPA 45, 2015: hó-βâ, but tèŋ-ɓà).
-// A high tone has the acute, a low one no mark (Hyman; French Wikipedia "Bassa (langue bantoue)"); written marks are read (˥ acute, ˩ grave, ˥˩ circumflex,
-// ˩˥ caron, ˧ macron). A vowel without a mark is ˩ in a word that has a mark; a word without any mark may come from a text without tones and gets none.
-// Numbers: Hyman, table 6 and 3.4 (mbógôl 100, hikóó 1000, plural dikóó); the counting forms are from Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy). ni joins the parts.
+// b d g after a vowel are the weak forms of p t k, [β ɾ ɣ] (tídgí = tírgí); at the end of a word they are written p t k.
+// ɓ after a vowel is β too (hó-βâ, but tèŋ-ɓà).
+// A high tone has the acute, a low one no mark; written marks are read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron). A vowel without a mark is ˩ in a
+// word that has a mark; a word without any mark may come from a text without tones and gets none. ni joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Basaa
 alias = bas-cm basaa ɓasaa
 script = Latn

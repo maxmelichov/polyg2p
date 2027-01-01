@@ -1,14 +1,12 @@
 // Southern Bai in the Latin alphabet of Yunnan in its form of 1993.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Bai_language, "Latin script": tables of the initials and finals with a sound for each, and the tone letters at the end of the syllable.
 // Dali spelling: er is əɹ, where the Jianchuan one has ai ɛ (read too). Dali has no nasal vowels.
 // b d g z j are plain, p t k c q aspirated; ss z, hh ɣ, ni ɲ; zh ch sh r stand in Chinese words. Tone letters: l b ˥, x ˧, t ˧˩, f ˧˥, d ˨˩, p ˦˨, z ˧˨, none ˦.
-// ao is ɔ in the table for this spelling; https://zh.wikipedia.org/wiki/白語 (read 2026-12-24) has ɑu, as Jianchuan Bai: ɔ is read. The same page: i after z c s ss is the vowel ɿ, here ɨ.
+// ao is ɔ in the table for this spelling; ɔ is read. The same page: i after z c s ss is the vowel ɿ, here ɨ.
 // Not shown: the voice of the syllable, which the letters tell as well (t breathy, d harsh, b p and none tense, l x f z plain).
-// In words of several syllables written together the letter after a vowel is the tone when another consonant follows; a syllable without a tone letter there cannot be told
-// from one whose tone letter is the next initial, and is read ˦ only when a consonant that is no tone letter follows, or at the end.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bai-Southern.htm (Sun Hongkai), in IPA with five-step tones, spelled with the alphabet here without the nasal vowels of the list (3, 200,
-// 1000; ni53 in 12 as nit): 1 to 30, the tens, 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
-// 0 is read in Chinese; this is our choice, no source for the language says so.
+// In words of several syllables written together the letter after a vowel is the tone when another consonant follows; a syllable without a tone letter there
+// cannot be told from one whose tone letter is the next initial, and is read ˦ only when a consonant that is no tone letter follows, or at the end.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice.
 name = Southern Bai
 alias = dali-bai bai-dali
 script = Latn

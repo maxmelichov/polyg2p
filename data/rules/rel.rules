@@ -1,10 +1,9 @@
 // Rendille (northern Kenya), the alphabet of 26 letters.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Rendille_language, "Alphabet": a sound for every letter: d ɖ, dh d̪, h ħ, h' h, kh x, ng' ŋ, ch t͡ʃ, j d͡ʒ, o ɔ; long vowels are doubled; an accent is the high tone. t is dental, written t.
+// Letters and sounds: h ħ, ng' ŋ, ch t͡ʃ, j d͡ʒ, o ɔ. t is dental, written t.
 // Voiced sounds lose their voice at the end of a word. Doubled consonants are long.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Rendille.htm (S. Pillinger), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with
-// ichoow is our guess.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred with ichoow is our guess.
 // No word for zero was found.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in Swahili.
 name = Rendille
 alias = rendile randile afrendille

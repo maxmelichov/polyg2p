@@ -1,9 +1,8 @@
 // Liko (Lika; Democratic Republic of the Congo).
-// Source: G. de Wit, "Liko phonology and grammar" (LOT 411, Utrecht 2015): consonants with the letters of the book (ɓ ɗ implosive, kp gb one sound,
-// mb nd ng ngb nv nz nasal + consonant, ny ɲ, y j), nine vowels i ɩ e ɛ a ɔ o ʊ u; no long vowels: two like vowels are two syllables. French Wikipedia "Lika (langue)" (alphabet).
 // The practical spelling writes ɨ ʉ for ɩ ʊ (maɗɨya, ɓʉgɨna) and bh dh for ɓ ɗ in older texts.
 // Tone (high, low) is written with an acute only where it tells words apart: a mark is read ˥, a grave ˩, haček ˩˥, circumflex ˥˩, nothing is guessed.
-// Numbers: the same book, numerals with 0 (pǎpuyí); 7 is six and one. 200 and up are formed as in the plural of ten (ɓa-): noun + unit; the book gives 100 and 1000 only.
+// Numbers: the same book, numerals with 0 (pǎpuyí); 7 is six and one. 200 and up are formed as in the plural of ten (ɓa-): noun + unit; the book gives 100 and
+// 1000 only.
 name = Liko
 alias = liko lika liko-bolika
 script = Latn

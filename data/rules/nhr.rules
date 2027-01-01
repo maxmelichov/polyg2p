@@ -1,14 +1,10 @@
-// Naro (Nharo; Botswana, Namibia; Khoe), the spelling of H. Visser's Naro Dictionary (2001), which the Bible text also uses.
-// Sources: Wikipedia "Naro language" (letter beside every sound, clicks, length, nasal and pharyngeal vowels, tone marks, numbers; after Visser 2001 and
-// A. Miller 2011); Portuguese Wikipedia "Língua naro" (the same letters; j and v are not used).
-// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ, tc palatal ǂ; d before is voice, n nasal, h aspiration, ' the glottal closure with nasal air
-// (ŋǀˀ), g the uvular release (ǀχ), g' the same ejective (ǀχʼ). g alone is x, gh is ɡ, z d͡z.
-// Tone: acute high ˥, grave low ˩, no mark mid ˧ (the page: the mid tone is not represented); each vowel with its own mark, a double
-// vowel with one tone is one long vowel. ḿ ǹ carry tone too. An underlined vowel is pharyngeal. The page states no word stress.
-// Not in the spelling: the slight ŋ after a long nasal vowel. l j v w y at the start are for loans.
-// Numbers: Visser's words in Wikipedia, order of parts by S. Hasselbring in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy). There is no word
-// for hundred of its own there (ten tens): from 100 on numbers are read in Tswana one by one. In speech English numbers are common from 4 on;
-// 0 is the English word.
+// Naro (Nharo; Botswana, Namibia; Khoe), the spelling of the Naro Dictionary (2001) and of the Bible text.
+// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ, tc palatal ǂ; d before is voice, n nasal, h aspiration, ' the glottal closure with nasal air (ŋǀˀ), g the uvular
+// release (ǀχ), g' the same ejective (ǀχʼ). g alone is x, gh is ɡ, z d͡z.
+// Tone: acute high ˥, grave low ˩, no mark mid ˧ (the page: the mid tone is not represented); each vowel with its own mark, a double vowel with one tone is one
+// long vowel. ḿ ǹ carry tone too. An underlined vowel is pharyngeal. The page states no word stress.
+// Not in the spelling: the slight ŋ after a long nasal vowel. l j v w y at the start are for loans. There is no word for hundred of its own there (ten tens):
+// from 100 on numbers are read in Tswana one by one. In speech English numbers are common from 4 on; 0 is the English word.
 name = Naro
 alias = nharo naro-bw naro-na
 script = Latn

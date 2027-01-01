@@ -30,7 +30,7 @@ const HUNDREDS: [&str; 9] = ["நூறு", "இருநூறு", "முந
 /// Hundreds stem used when something follows (நூற்று ஒன்று).
 const HUNDREDS_STEM: [&str; 9] = ["நூற்று", "இருநூற்று", "முந்நூற்று", "நானூற்று", "ஐந்நூற்று", "அறுநூற்று", "எழுநூற்று", "எண்ணூற்று", "தொள்ளாயிரத்து"];
 
-/// The final உ gives way to a vowel: இருபத்து + ஆறு = இருபத்தாறு (Tamil Wikipedia writes these as one word).
+/// The final உ gives way to a vowel: இருபத்து + ஆறு = இருபத்தாறு.
 fn joined(stem: &str, w: &str) -> Option<String> {
     let c = w.chars().next()?;
     let sign = match c {
@@ -77,9 +77,8 @@ pub fn cardinal(n: u128) -> Vec<String> {
     out
 }
 
-/// A one-word multiplier below 100 fused with ஆயிரம் (the final உ drops: இரண்டு -> இரண்டாயிரம்; 3, 4, 5 are
-/// irregular: மூவாயிரம், நாலாயிரம், ஐயாயிரம்); of a multiplier of two words the last one (இருபத்து மூன்றாயிரம், Unicode CLDR
-/// common/rbnf/ta.xml, spellout-prefix).
+/// A one-word multiplier below 100 fused with ஆயிரம் (the final உ drops: இரண்டு -> இரண்டாயிரம்; 3, 4, 5 are irregular: மூவாயிரம், நாலாயிரம், ஐயாயிரம்); of a
+/// multiplier of two words the last one.
 fn thousand_sandhi(q: u128, alone: bool) -> Option<Vec<String>> {
     let mut one = Vec::new();
     if !(2..100).contains(&q) {

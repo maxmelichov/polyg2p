@@ -3,9 +3,6 @@
 //! Italian spelling fixes almost everything except stress and the open/closed
 //! quality of stressed e/o. Those come from, in order: a written accent, the
 //! optional lexicon (`it.lex`), and ending-based statistics (`data/it_*.tsv`).
-//!
-//! Rules and words with no page named beside them rest on development words. The entries added to the lists on 2027-01-01 were checked on page images of Petrocchi's dictionary
-//! (docs/results/it-petrocchi.tsv); the marked blocks rest on development words, or on nothing but our own reading. Older entries were not looked up there.
 
 use std::collections::HashMap;
 use std::path::Path;
@@ -16,8 +13,7 @@ use crate::memo::{Seed, endings, listed, paired};
 
 const SUFFIX_TSV: &str = include_str!("../data/it_suffix.tsv");
 const OPEN_TSV: &str = include_str!("../data/it_open.tsv");
-/// Words whose printed accent in Petrocchi's dictionary (1887-1891, public domain, `tools/it_petrocchi.py`) differs from the rules and
-/// endings: stress as vowel letters from the end, open e, o. The lists written by hand win over it.
+/// Stress as vowel letters from the end, open e, o. The lists written by hand win over it.
 const PRINTED_TSV: &str = include_str!("../data/it_petrocchi.tsv");
 static OPEN_LEFT: crate::endings::Endings = crate::endings::Endings::new(include_str!("../data/it_open_left.tsv"));
 
@@ -663,11 +659,11 @@ const LOAN: &[(&str, &str)] = &[
     ("show", "ʃɔ"), ("team", "tim"), ("test", "tɛst"), ("toast", "tost"), ("whisky", "wˈiski"), ("hobby", "ˈɔbbi"),
     ("shopping", "ʃˈɔppinɡ"), ("stress", "strɛs"), ("mouse", "mˈaus"), ("jazz", "ʤɛz"), ("rock", "rɔk"),
     ("blues", "bluz"), ("cowboy", "kˈauboi"), ("bye", "bai"), ("hamburger", "ambˈurɡer"), ("ketchup", "kˈɛʧap"),
-    ("pub", "pab"), ("puzzle", "pˈazol"), ("quiz", "kwiz"), ("relax", "rilˈaks"), ("sexy", "sˈɛksi"), ("shock", "ʃɔk"),
+    ("pub", "pab"), ("puzzle", "pˈazol"), ("relax", "rilˈaks"), ("sexy", "sˈɛksi"), ("shock", "ʃɔk"),
     ("spray", "sprɛi"), ("staff", "staf"), ("standard", "stˈandard"), ("ticket", "tˈiket"), ("trend", "trɛnd"),
     ("yacht", "jɔt"), ("tv", "tivˈu"), ("wifi", "wˈaifai"), ("video", "vˈideo"), ("software", "sˈɔftwer"),
     ("hardware", "ˈardwer"), ("killer", "kˈiller"), ("look", "luk"), ("boss", "bɔs"), ("camper", "kˈamper"),
-    ("cocktail", "kˈɔktɛil"), ("college", "kˈɔlleʤ"), ("design", "dizˈain"), ("fitness", "fˈitnes"),
+    ("cocktail", "kˈɔktɛil"), ("college", "kˈɔlleʤ"), ("fitness", "fˈitnes"),
     ("gay", "ɡɛi"), ("hostess", "ˈɔstes"), ("jogging", "ʤˈɔɡɡinɡ"), ("jungle", "ʤˈanɡol"),
     ("nylon", "nˈailon"), ("outlet", "ˈautlet"), ("playboy", "plˈɛiboi"), ("rugby", "rˈaɡbi"), ("scooter", "skˈuter"),
     ("shampoo", "ʃampˈo"), ("skateboard", "skˈɛitbord"), ("snowboard", "znˈɔubord"), ("surf", "sɛrf"),
@@ -822,8 +818,8 @@ const SDR_ENDS: &[&str] = &[
     "gene", "aggine", "iggine", "uggine", "agine",
 ];
 
-/// Endings that are nearly always a third person plural in -ano (aspettano, mandano, sognano): it keeps the stress of the
-/// singular (Fornaciari 1882, part 1, chapter 8: sémino, séminano). Unlike -iano, -cano, -dano, -tano, which are adjectives too.
+/// Endings that are nearly always a third person plural in -ano (aspettano, mandano, sognano): it keeps the stress of the singular (sémino, séminano). Unlike
+/// -iano, -cano, -dano, -tano, which are adjectives too.
 const PL3_ENDS: &[&str] = &[
     "ettano", "attano", "uttano", "ittano", "iccano", "occano", "eccano", "accano", "uccano", "ppano", "endano",
     "ondano", "andano", "erdano", "mbiano", "ischiano", "icchiano", "ecchiano", "ancano", "uncano", "ercano",
@@ -1167,8 +1163,7 @@ impl Italian {
                 return if UNSTRESSED.contains(&lw.as_str()) { p.replace('ˈ', "") } else { p.to_string() };
             }
         }
-        // polysyllabic articles and articulated prepositions (della, alla, una) take the ordinary primary mark, as
-        // Wiktionary's IPA writes them (/ˈdal.la/, /ˈu.na/); only the monosyllabic clitics in UNSTRESSED are bare
+        // polysyllabic articles and articulated prepositions (della, alla, una) take the ordinary primary mark; only the monosyllabic clitics in UNSTRESSED are bare
         let level = if UNSTRESSED.contains(&lw.as_str()) { 0 } else { 2 };
         // l'uomo, dell'anno: apostrophe-joined words come in as one token
         if let Some((a, b)) = w.split_once('\'') {
@@ -1257,8 +1252,7 @@ impl Italian {
             return (st, sg3(op), z);
         }
         let (mut op, mut z) = (None, None);
-        // an inflected form that Wiktionary lacks takes stress and vowel quality from the
-        // form it has: dollari -> dollaro, felici -> felice, fattorie -> fattoria, ricorda -> ricordo
+        // dollari -> dollaro, felici -> felice, fattorie -> fattoria, ricorda -> ricordo
         if n >= 3 {
             let stem: String = cs[..n - 1].iter().collect();
             let alts: &[char] = match cs[n - 1] {
@@ -1306,10 +1300,7 @@ impl Italian {
         for cl in ENCLITIC {
             let Some(base) = lw.strip_suffix(cl) else { continue };
             let bc: Vec<char> = crate::chars::vec(&base);
-            // gerunds, plural imperatives and infinitives are unmistakable; a 2sg imperative
-            // plus -le/-ne is only read into a word Wiktionary doesn't know (generale, animale
-            // are not genera+le, anima+le), mi/lo/la/ci/gli also into known ones (scusami),
-            // and ti/si/vi never (amavi, finiti)
+            // gerunds, plural imperatives and infinitives are unmistakable
             let unambiguous = base.ends_with('r') || ["ndo", "ate", "ete", "ite"].iter().any(|e| base.ends_with(e));
             let safe_clitic = matches!(*cl, "mi" | "lo" | "la" | "ci" | "gli");
             if !unambiguous && ((known && !safe_clitic) || matches!(*cl, "ti" | "si" | "vi")) {
@@ -1398,8 +1389,7 @@ impl Italian {
                 return vp[nv - 1 - st as usize];
             }
         }
-        // perdonagliela, telefonaglielo, rieccoglielo, proporglielo: the stress of perdona, telefona, riecco, proporre
-        // (Petrocchi: Perdónagliela, Ripòrtagliele, pàrlagliene)
+        // perdonagliela, telefonaglielo, rieccoglielo, proporglielo: the stress of perdona, telefona, riecco, proporre (Perdónagliela, Ripòrtagliele, pàrlagliene)
         if let Some(verb) = before_glielo(lw) {
             let (vc, _, at) = self.alone(&verb);
             if at < c.len() && c[at] == vc[at] {
@@ -1446,8 +1436,7 @@ impl Italian {
         if nv >= 4 && (lw.ends_with("eria") || lw.ends_with("erie")) && self.lex.as_ref().is_none_or(|l| !l.contains(lw)) {
             return vp[nv - 2];
         }
-        // attacca, capisci, tempesta: a closed last but one syllable is stressed (Fornaciari, part 1, chapter 8; the exceptions
-        // Taranto, polizza are listed)
+        // attacca, capisci, tempesta: a closed last but one syllable is stressed (the exceptions Taranto, polizza are listed)
         if let Some(&p) = syl.iter().rev().nth(1).filter(|&&p| is_v(c[n - 1]) && closed_syllable(c, p)) {
             return p;
         }
@@ -1496,9 +1485,8 @@ impl Italian {
         }
     }
 
-    /// Stressed letter of the words whose stress follows from a small class: the listed stems, -ìa / -ìo / -ìaco, a verb with an
-    /// enclitic pronoun. `syl` holds the syllabic vowels. Classes after R. Fornaciari, Grammatica italiana dell'uso moderno
-    /// (1882), which prints the accent of every example, and C. Trabalza, Dal dialetto alla lingua (1917).
+    /// Stressed letter of the words whose stress follows from a small class: the listed stems, -ìa / -ìo / -ìaco, a verb with an enclitic pronoun. `syl` holds the
+    /// syllabic vowels.
     fn by_word(&self, c: &[char], lw: &str, syl: &[usize]) -> Option<usize> {
         let n = c.len();
         let pen = *syl.iter().rev().nth(1).or(syl.last())?;
@@ -1768,12 +1756,12 @@ impl Italian {
         (c, op, at)
     }
 
-    /// The plural in -ette has the vowel of its -etta: barzellette, cavallette, fossette closed, infette open. Not the verbs (riflette), the numbers (ventisette)
-    /// and the French words (toilette, open also in Petrocchi).
+    /// The plural in -ette has the vowel of its -etta: barzellette, cavallette, fossette closed, infette open. Not the verbs (riflette), the numbers (ventisette) and
+    /// the French words (toilette).
     fn as_etta(&self, c: &[char], sp: usize, tail: &str) -> Option<bool> {
-        // Petrocchi: toilètte, tresètte, diciasètte; palette and musette have no accent with him, they are the plurals of paletta and musetta
+        // toilètte, tresètte, diciasètte; palette and musette are the plurals of paletta and musetta
         const NOT: &[&str] = &["flette", "tasette", "tisette", "tosette", "zasette", "ciassette", "ciasette", "tressette", "tresette", "toilette", "omelette", "tartiflette", "roulette", "raclette", "cyclette", "colette"];
-        // French names and loans; no source beyond the French vowel
+        // French names and loans, with the French vowel
         const FRENCH: &[&str] = &["arlette", "ciclette", "croisette", "galette", "gillette", "josette", "lisette", "morissette", "noisette", "paillette", "paulette", "starlette"];
         if tail != "ette" || sp < 2 || !matches!(c[sp - 1], 'l' | 's' | 'f') || ends(&c.iter().collect::<String>(), NOT) || FRENCH.iter().any(|w| w.chars().eq(c.iter().copied())) {
             return None;
@@ -1790,7 +1778,6 @@ impl Italian {
             _ => {}
         }
         let lw: String = c.iter().collect();
-        // hand-written word lists settle what Wiktionary leaves ambiguous
         if listed!(&lw, OPEN_WORDS, OPEN_WORDS_DEV, OPEN_WORDS_OWN) {
             return true;
         }
@@ -1809,8 +1796,8 @@ impl Italian {
         if c[..sp].ends_with(&['g', 'l', 'i']) && matches!(tail.as_str(), "elo" | "ela" | "eli" | "ele" | "ene") {
             return false;
         }
-        // toglilo, distogli, svegliala: the vowel of togliere, sveglia (Petrocchi: Tògli, Cògli, Accògli, Distògliere, Prosciògliere,
-        // Scégliere, Svéglio, Invòglio); cogli alone is con gli
+        // toglilo, distogli, svegliala: the vowel of togliere, sveglia (Tògli, Cògli, Accògli, Distògliere, Prosciògliere, Scégliere, Svéglio, Invòglio); cogli alone is
+        // con gli
         let verb = gli_verb(&lw).filter(|v| sp + 1 < v.chars().count());
         if let Some(st) = verb.or(Some(lw.as_str()).filter(|w| *w != "cogli")).and_then(|v| v.strip_suffix("gli").or_else(|| v.strip_suffix("glie"))).filter(|st| GLIERE.contains(st)) {
             return st.ends_with('o');
@@ -2043,7 +2030,7 @@ impl Italian {
                     if nx == 'c' && matches!(base(at(i as isize + 2)), 'e' | 'i') {
                         out.push('ʃ');
                         // sciare, sciita: the i is a vowel
-                        // no source: our own reading; once compared with the DiPI
+                        // no source: our own reading
                         if i == 0 && (["sciita", "sciiti", "sciist", "sciabil", "sciare", "sciator"].iter().chain(SCI_DEV).any(|x| lw.starts_with(x)) || matches!(lw, "sciata" | "sciate" | "sciato" | "sciati")) {
                             out.push('i');
                         }
@@ -2145,8 +2132,8 @@ fn syllabic(c: &[char], p: usize) -> bool {
         return true;
     }
     if !next_v {
-        // au eu ou before a consonant are falling diphthongs, the u is no syllable of its own (càusa, làurea, nèutro;
-        // Fornaciari 1882: "dittonghi distesi"), except in a few stems (paùra) and in -ùccio (reùccio)
+        // au eu ou before a consonant are falling diphthongs, the u is no syllable of its own (càusa, làurea, nèutro; "dittonghi distesi"), except in a few stems (paùra)
+        // and in -ùccio (reùccio)
         let after_vowel = p > 0 && matches!(base(c[p - 1]), 'a' | 'e' | 'o');
         return !(b == 'u' && after_vowel && p + 1 < c.len()) || hiatus_u(c, p);
     }
@@ -2182,9 +2169,8 @@ fn ends(w: &str, list: &[&str]) -> bool {
     list.iter().any(|e| w.ends_with(e))
 }
 
-/// The first part of a compound keeps the open vowel it has alone: mezzanotte, elettrodomestico, fuorilegge,
-/// portacenere, novecento. The letter that is open there, when the stress (`sp`) is in the second part
-/// (Petrocchi prints cèntomila, mèzzogiorno, pòrtalèttere, elèttromagnètico with both accents, but ottocènto, novecènto with one).
+/// The first part of a compound keeps the open vowel it has alone: mezzanotte, elettrodomestico, fuorilegge, portacenere, novecento. The letter that is open
+/// there, when the stress (`sp`) is in the second part.
 fn open_first_part(lw: &str, sp: usize) -> Option<usize> {
     const PARTS: &[&str] = &["cEnto", "elEttro", "mEzza", "mEzzo", "pOrta", "tErracot", "tErranov", "vOltasto", "vOltagab", "sEicent", "sEttemil"];
     let p = PARTS.iter().chain(OPEN_PARTS_DEV).chain(PARTS_OWN).find(|p| p.len() <= lw.len() && lw.is_char_boundary(p.len()) && lw[..p.len()].eq_ignore_ascii_case(p))?;
@@ -2206,12 +2192,12 @@ fn open_first_part(lw: &str, sp: usize) -> Option<usize> {
     (!no && sp >= p.len()).then_some(at)
 }
 
-/// Greek and English words with a hard g before li: glicemia, geroglifico, anglicano (Petrocchi marks the gl of neglìgere, negligènza, glifo with a bar).
+/// Greek and English words with a hard g before li: glicemia, geroglifico, anglicano.
 fn hard_gli(lw: &str) -> bool {
     !lw.contains("aglific") && ["glicem", "glicer", "glicog", "glicos", "glicop", "glicol", "glicid", "glifo", "glifi", "glitto", "glittic", "anglic", "anglis", "ganglio", "gangli", "neglig"].iter().any(|x| lw.contains(x)) && !lw.starts_with("ingangli") || lw.starts_with("glic") || lw.starts_with("gliom") || lw.starts_with("glissa") && !lw.starts_with("maglif")
 }
 
-/// Open (true) or closed e / o where a class decides it. Classes after Fornaciari 1882, part 1, chapter 2, paragraphs 4 to 17.
+/// Open (true) or closed e / o where a class decides it.
 fn quality_by_class(c: &[char], lw: &str, sp: usize, tail: &str) -> Option<bool> {
     // abbandonano, funzionino; the 3rd person of -onare
     if matches!(tail, "onano" | "onino") {
@@ -2249,9 +2235,9 @@ fn quality_by_class(c: &[char], lw: &str, sp: usize, tail: &str) -> Option<bool>
     None
 }
 
-// ==== dev-only block: no second source, or two that disagree (centro-); backed only by development words. Empty the lists to take them out ====
-// Petrocchi prints another reading of some: Trèvi, avèna, tòrvo, Adòlfo, camarlèngo, pandèmia, palpèbra, edùca (also èduca), dàrsena, aurora, tubercolosi, Pistoia without a mark, zz
-// unvoiced in uzza, zàzzera and Zanzibàr, and no mark on the first part of ottocènto, novecènto, settecènto, tossicologia, economia (docs/results/it-petrocchi.tsv).
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out ====
+// Trèvi, avèna, tòrvo, Adòlfo, camarlèngo, pandèmia, palpèbra, edùca (also èduca), dàrsena, aurora, tubercolosi, Pistoia without a mark, zz unvoiced in uzza,
+// zàzzera and Zanzibàr, and no mark on the first part of ottocènto, novecènto, settecènto, tossicologia, economia.
 /// More of [`VOICED_ZZ_IN`].
 const VOICED_ZZ_IN_DEV: &[&str] = &["motomezz", "passamezz", "bazzoff", "ghiazzerin", "zazzer"];
 /// More of [`VOICED_ZZ_WORDS`].
@@ -2264,7 +2250,7 @@ const LOAN_DEV: &[(&str, &str)] = &[("museum", "mʊzˈɛʊm"), ("videoclip", "vi
 const OPEN_PARTS_DEV: &[&str] = &["cEntro", "psEudo", "Onnipot", "nOrda", "nOrdc", "nOrdo", "nOrdi", "nOrde", "tErrafer", "nOvemil", "sEimil", "Eco", "Ottocent", "fuOri", "nEuro", "nOvecent", "sEttecent", "tOssico"];
 /// sci- with a vowel i.
 const SCI_DEV: &[&str] = &["scialpin"];
-/// n before m is m (Gianmaria). No source: our own reading; once compared with the DiPI.
+/// n before m is m (Gianmaria). No source: our own reading.
 const INM_DEV: &[&str] = &["inm"];
 /// More of [`WORD_OPEN`].
 const WORD_OPEN_DEV: &str = " segu consegu insegu prosegu persegu esegu ettor bosni osl venezuel algeri bong coli vigevan segre cazziaton ponto unesc rugger cong idiolett obtett acatalett idrogett arizon auror azer bora fantozz moquett pistoi porn simbios trombos tubercolos ";
@@ -2284,10 +2270,10 @@ const STEM_SDR_DEV: &[&str] = &["educ", "eredit", "palpebr", "sindrom"];
 const IA_WORDS_DEV: &[&str] = &["etnia", "pandemia", "psichedelia", "sintonia"];
 /// More of [`IA_SDR`].
 const IA_SDR_DEV: &[&str] = &["nigeria"];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
-// ==== no source: our own reading of names and loans; once compared with IFD, STRESYL or DiPI ====
-// Petrocchi prints another reading of these: Fatìma, reclùta, Rodòlfo, Stèlvio, Bretone; ottomila and voltafàccia have no mark on their first part.
+// ==== no source: our own reading of names and loans ====
+// Fatìma, reclùta, Rodòlfo, Stèlvio, Bretone; ottomila and voltafàccia have no mark on their first part.
 /// More of [`OPEN_WORDS`].
 const OPEN_WORDS_OWN: &[&str] = &["nordest"];
 /// More of [`CLOSED_WORDS`].
@@ -2315,14 +2301,14 @@ const WORD_CLOSED_OWN: &str = " lesc rodolf sintoni stelv stelvi ";
 /// Words without their last vowel whose stressed e / o is open (petto, perla, brevi) ...
 const WORD_OPEN: &str = " sper michel os offr soffr controll spieg troi elenc spos regol croll annoi preg apoll vortic imperi rebecc ceca cech orest reput vogher gettit perfid perenn strem pezzent ress coev deleteri convess rifless rogit torrid oraf canor stol copul colon noli postum tols introit panace celeberrim atomic deplor porfid poggiatest fodero inett provett dirimpett doppiopett neglett piuccheperfett membr dirett esploder dormon togli concett ricett seri dipendon tendon comprendon pretendon accorg aspettan rispettan mezzanott tutel specchi rispecchi ripos brev pett spagnol pret accademi vest testimon rett petroli dialett concret dos compless medioev lett difett cord cimiter forest eccett celest non esplod clement inclement dement \
     veement protett segg perl parentes eg regg prefett cross sever sett protegg flor assett mol diabet gett bon mor cess indirett mezz con fet cet cos alfabet erett insett crater long prest esplor torci sonor esplos \
-    compress centr pent fosfor mors intellett addom gasoli rigett affett rifless spor gor dimor chimer gorgonzol svev magnet apoteos patron press strateg sedan emisfer merl esul congru abnorm parapett necros por \
+    compress centr pent fosfor mors intellett addom gasoli rigett affett spor gor dimor chimer gorgonzol svev magnet apoteos patron press strateg sedan emisfer merl esul congru abnorm parapett necros por \
     cosc gest contest test vers manifest arrest success concess elett corrett perfett corsic millenn minorenn onest protest laborator territor elisabett terr ent dipend tend comprend pretend ripet invest rivest espress mer dorm norm colleg \
-    sorrett spol etern longev pos ebet stagnol fon remor fodero chios poli pecch sest spett aspett rispett effett sospett oggett soggett progett ";
+    sorrett spol etern longev pos ebet stagnol fon remor chios poli pecch sest spett aspett rispett effett sospett oggett soggett progett ";
 /// ... or closed (solo, nipote, pesce).
 const WORD_CLOSED: &str = " sonn selv afferm colleg neg assol mel tortor piacer poter cognom soprannom vol parer disordin biciclett cassett virgolett tavolett puglies prescelt pols infedel gonfi accors allegr fermat colm ner ravenn bollett manfred gaet goffred casett verg tancred riconferm schegg cest puledr endoven cotenn vec nevic freghi cartapest pianterren semicerchi ferragost conc popp acquedott dirott cocomer insort balord contagocc mozz rov disott gorg scolt fog autobott sozz elettrodott aspirapolver spess cenci battezz ribattezz paret dimentic domenic corrott tradott condott noc preser alfred tett vett fosser fossim arezz votan preved prevedon medesim commess terren cresc cipoll malapen venner tenner divenn divenner tifos dimostr temon aumentan candel lord scelt ascolt vetr colonn fett gomm besti inter dispost aument ador tocc ritorn torn fedel rott ferm conferm decret forn compromess ammess trasmess introdott interrott francoboll monet fattori \
     ghiott gozz mosci fec sol nipot scherz sen pesc ross debol cort mostr credit cerchi vel tel seren cristianesim pel cod ven scem set gocc gocci scop penn sem tonn cer boll maddalen incroci toss doppi vot midoll capell sord gomit \
     costor balen felp soffi pest maremm somm sgomber sepolt rover bocc malafed comet sbocc per fermezz greggi folt pozz most attrezz schern ribrezz singhiozz rozz scol losc cedr ritocc cov ragnatel sovr feltr torbid cetr tremor fosc vezz \
-    pec pom balen sord cec polver dodic sedic tredic vedov ";
+    pec pom cec polver dodic sedic tredic vedov ";
 
 /// Is the stem in the open lists (true) or the closed ones (false)?
 fn stem_quality(s: &str) -> Option<bool> {

@@ -1,6 +1,6 @@
 // Borong or Kosorong (Morobe Province, Papua New Guinea), the spelling of the Bible books.
-// Sources: XPF Corpus, "Borong" (table of letters and sounds after Olkkonen 2000 and 2001, allophones); Wikipedia "Borong language" (the same sounds); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Borong" (S. Olkkonen: number words in IPA).
-// q is k͡p (qaa "without", k͡paa in the numeral list), j d͡z, z t͡s, y j. p t k are aspirated at the start of a syllable. n before a velar is ŋ. A doubled vowel is long. Stress is not described in the sources opened: none is marked.
+// q is k͡p (qaa "without", k͡paa in the numeral list), j d͡z, z t͡s, y j. p t k are aspirated at the start of a syllable. n before a velar is ŋ. A doubled vowel
+// is long. Stress is not described in the sources opened: none is marked.
 name = Borong
 alias = borong kosorong
 script = Latn

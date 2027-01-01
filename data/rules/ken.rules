@@ -1,13 +1,11 @@
 // Kenyang (South West Cameroon), the general alphabet of the Cameroonian languages.
-// Source: Wikipedia "Kenyang language" (every sound with its letter; allophones).
-// ʉ is ɯ. A vowel next to a nasal consonant is nasal; ɛ is ə in a syllable closed by a consonant at the end of the word (inside a word the
-// spelling does not show the syllable); final p t k are unreleased; m before f is ɱ.
-// T. E. Mbuagbaw, Kenyang Lexicon (SKL and CABTAL, Yaounde 1998), introduction (archive.org, rosettaproject_ken_ortho-1, _phon-1, _number-1): since the
-// spelling of 1990 the high tone is marked and the low tone, the more frequent one, is not. So a vowel without a mark is ˩; the other marks
-// are read as they stand (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron). The spelling does not mark the falling tone after a high one either.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kenyang": by twenties, with a word for 15. 400 is his bɛsa ɛsa; the
-// other hundreds are the twenties of the system; 3000 and up follow 2000. 50 to 90, 200 to 500 and nká-nká, a million, are in the Lexicon.
-// 0 is read in English; this is our choice, no source for the language says so.
+// ʉ is ɯ. A vowel next to a nasal consonant is nasal; ɛ is ə in a syllable closed by a consonant at the end of the word (inside a word the spelling does not show
+// the syllable); final p t k are unreleased; m before f is ɱ.
+// Since the spelling of 1990 the high tone is marked and the low tone, the more frequent one, is not. So a vowel without a mark is ˩; the other marks are read as
+// they stand (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron, ˧ macron). The spelling does not mark the falling tone after a high one either.
+// Numbers: by twenties, with a word for 15. 400 is his bɛsa ɛsa; the other hundreds are the twenties of the system; 3000 and up follow 2000. 50 to 90, 200 to 500
+// and nká-nká, a million, are in the Lexicon.
+// 0 is read in English; this is our choice.
 name = Kenyang
 alias = ken-cm
 script = Latn

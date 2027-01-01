@@ -1,10 +1,7 @@
 // Bomu (Boomu, western Bwa; Mali), alphabet of the national languages of Mali.
-// Sources: French Wikipedia "Bomu (langue)" (the letters, double vowels are long, vowel + n is nasal, after DNAFLA, "Alphabets et règles d'orthographe des
-// langues nationales", 1993); Mali, decree 159 PG-RM of 1982 (one alphabet with one table of values for all national languages, bomu among them;
-// double letters are long, vowel + n is nasal); Wikipedia "Bambara language" for the values of c ɲ y in that alphabet.
-// No description of the sounds of Bomu itself was at hand: no allophones are written. Tones are not part of the alphabet; a mark is read when
-// there is one. No numbers: no source.
-// Digits are read in French; this is our choice, no source for the language says so.
+// No description of the sounds of Bomu itself was at hand: no allophones are written. Tones are not part of the alphabet; a mark is read when there is one. No
+// numbers: no source.
+// Digits are read in French; this is our choice.
 name = Bomu
 alias = boomu bobo-wule bwamu-mali
 script = Latn

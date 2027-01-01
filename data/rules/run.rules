@@ -1,15 +1,6 @@
-// Rundi (Kirundi, Burundi), standard orthography.
-// Sources: Wikipedia "Kirundi" (letter table), "Rwanda-Rundi" (spelling compared with Kinyarwanda); the Kirundi lessons of matana.de (part 1,
-// "suggestions on pronunciation"): b is soft except after m; bw is said bɡ; a g between r and w, a slight one between r and y; a slight
-// k in sw and sy. D. Zorc, L. Nibagwire, Kinyarwanda and Kirundi Comparative Grammar (2007), contents: long vowels before a nasal +
-// consonant (as in umǔsi, gukûnda of the Wikipedia table), first and last vowels short.
-// j: ʒ as in the numerals of J. Ntakirutimana (iʒana), a native linguist, and in Kinyarwanda; the lessons say that many have d͡ʒ, and the letter
-// table of Wikipedia gives ɟ. Tone and other long vowels are not in the spelling and are not written. Where an author marks them: á short high,
-// â long and falling, ǎ long and rising (also typed ă), ā long and low, ä long and high (Kirundi Wikipedia "Ikirundi", which gives the signs of
-// Ntahokaja and the spelling decisions of the teachers' meeting of Bujumbura in 1983; table of tone signs in Wikipedia "Rwanda-Rundi").
+// Rundi (Kirundi, Burundi), standard orthography. Tone and other long vowels are not in the spelling and are not written. Where an author marks them: á short
+// high, â long and falling, ǎ long and rising (also typed ă), ā long and low, ä long and high.
 // l is written in older texts and in names for r, "nearer to r than to l": the meeting writes umuriro, Repuburika. nmaze, rty are maze, ty.
-// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy); amajana abiri from Chan's "Numeral Systems of the
-// World's Languages", "Rundi", and from the lessons.
 name = Rundi
 alias = rn kirundi ikirundi rn-bi
 script = Latn

@@ -1,9 +1,6 @@
-// Uab Meto (Dawan, Baikeno), West Timor and Oecusse.
-// Sources: O. Edwards, "Amarasi", Journal of the IPA 46 (2016): the letters have the values of Indonesian, the straight
-// apostrophe is ʔ; phonemes, raising of ɛ ɔ before a high vowel, glides, stress on the vowel before the last one. Wikipedia
-// "Uab Meto language": phonemes of the other dialects (l where Amarasi has r) and the numbers.
-// Two vowels in a row are two syllables, two equal ones a long vowel. Every word with an initial vowel gets a glottal
-// stop in all positions (O. Edwards, "Metathesis and unmetathesis in Amarasi", 2020, 3.3.6.2). Not written out: unreleased final stops, the lowered i, ɐ after the stress.
+// Uab Meto (Dawan, Baikeno), West Timor and Oecusse. Phonemes of the other dialects (l where Amarasi has r) and the numbers.
+// Two vowels in a row are two syllables, two equal ones a long vowel. Every word with an initial vowel gets a glottal stop in all positions. Not written out:
+// unreleased final stops, the lowered i, ɐ after the stress.
 name = Uab Meto
 alias = dawan meto
 script = Latn

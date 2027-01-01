@@ -1,12 +1,7 @@
-// Tojolabal (Tojol-ab'al, Chiapas), the spelling of the INALI norm.
-// Sources: Wikipedia "Tojolabʼal language" (sounds, alphabet); INALI, "Norma de escritura de la lengua Tojol-ab'al" (glottal stop, hyphen);
-// C. Lenkersdorf, "Diccionario tojolabal - español" (letters: b' implosive, j as in Spanish; c v z ll of older texts).
-// j is [h] as in the Wikipedia table. A word that begins with a vowel letter begins with [ʔ]; the norm does not write it. The hyphen is a glottal stop
-// between a consonant and a vowel (x-atni). Vowel length is not written. Stress on
-// the last syllable: Lenkersdorf (note under nutij) sets the "palabras agudas del tojolabal" against loans stressed on the last syllable but one, and marks
-// that stress word by word where it occurs (jabón, tsima, mesa 'table'; mesa 'to sweep' has the last). The spelling does not show it: those loans are read wrong.
-// Numbers: Lenkersdorf's dictionary: 1 to 19, jun tajb'e' 20, chab' winike' 40, jo' winike' 100, jun xa'ane' 400, chab' xa'ane' 800, joined with sok
-// (jun tajb'e' sok june 21), not the older count towards the next twenty; from 8000 on digit by digit. Zero is the Spanish cero.
+// Tojolabal (Tojol-ab'al, Chiapas), the spelling of the INALI norm. A word that begins with a vowel letter begins with [ʔ]; the norm does not write it. The
+// hyphen is a glottal stop between a consonant and a vowel (x-atni). Vowel length is not written. The spelling does not show it: those loans are read wrong.
+// Numbers: 1 to 19, jun tajb'e' 20, chab' winike' 40, jo' winike' 100, jun xa'ane' 400, chab' xa'ane' 800, joined with sok (jun tajb'e' sok june 21), not the
+// older count towards the next twenty; from 8000 on digit by digit. Zero is the Spanish cero.
 name = Tojolabal
 alias = tojolab'al tojol-ab'al toj-mx
 script = Latn

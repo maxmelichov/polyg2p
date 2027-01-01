@@ -1,9 +1,10 @@
-// Goemai (Plateau State, Nigeria), the spelling of B. Hellwig's grammar.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:ank, which gives letter and sound side by side: p t k f s sh are aspirated, p' t' k' f' s' sh' plain, b' d' the implosives, u̲ ʉ, oe ə, o̲o̲ ɔː, j ʒ, ng and ngh ŋ, doubled vowels long.
+// Goemai (Plateau State, Nigeria), the spelling of its published grammar.
+// Letters and sounds: u̲ ʉ, oe ə, o̲o̲ ɔː, j ʒ, ng and ngh ŋ.
 // p t k after a vowel at the end of a word are plain: our reading, for the source has aspiration before vowels only as a contrast.
 // Tone is not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Goemai.htm (B. Hellwig), in IPA there, spelled here: twenties, 1 to 30, the tens, 100, 200, 1000. 41 to 219 are built like 21; 201 to 219 would sound like 220 and more, so all from 220 on but 1000 are read in English.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: twenties, 1 to 30, the tens, 100, 200, 1000. 41 to 219 are built like 21; 201 to 219 would sound like 220 and more, so all from 220 on but 1000 are
+// read in English.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Goemai
 alias = ankwe ankwai
 script = Latn

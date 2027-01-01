@@ -1,11 +1,9 @@
 // Vai (Liberia, Sierra Leone) in the Vai syllabary.
-// Sources: Wikipedia "Vai syllabary" (table of consonant row and vowel column for every sign), checked against the names in the Unicode Standard; Wikipedia "Vai
-// language" (sounds, sample text with IPA); r12a.github.io, Vai orthography notes (final nasal, long vowels, digits).
-// A sign is consonant + vowel, or a vowel alone. The same vowel written again after a syllable makes it long. ꘋ is the nasal at the end of a syllable; it takes the place of the
-// consonant after it, and alone (I, me) it is a syllable. u after m and n is nasal, as the sample text writes it every time (nũ, mũ, but ma). Tone is not written in the script and not guessed. Only two of the old word signs are still in use, ꘓ and ꘘ.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Vai", put into the script by sound; ꗏꗒ (one) is so spelled in the sample text. akɔ
-// joins units to twenties; after hundreds and thousands it is not attested. No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// A sign is consonant + vowel, or a vowel alone. The same vowel written again after a syllable makes it long. ꘋ is the nasal at the end of a syllable; it takes
+// the place of the consonant after it, and alone (I, me) it is a syllable. u after m and n is nasal, as the sample text writes it every time (nũ, mũ, but ma).
+// Tone is not written in the script and not guessed. Only two of the old word signs are still in use, ꘓ and ꘘ.
+// Numbers: ꗏꗒ (one) is so spelled in the sample text. akɔ joins units to twenties; after hundreds and thousands it is not attested. No word for zero was found.
+// 0 is read in English; this is our choice.
 name = Vai
 alias = vai-vaii vei
 script = Vaii

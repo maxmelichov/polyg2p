@@ -1,6 +1,5 @@
-// Yan-nhaŋu (Crocodile Islands, Arnhem Land, Australia), the Yolŋu spelling.
-// Source: Wikipedia "Nhangu language" (tables letter = IPA; long vowels in the first syllable only; the stress is always on the first syllable). The table writes the strong and
-// the weak stops with one voiced sign; as the text says that they contrast inside a word, th tj p t k are written voiceless here, as in the table of "Yolŋu languages".
+// Yan-nhaŋu (Crocodile Islands, Arnhem Land, Australia), the Yolŋu spelling. The table writes the strong and the weak stops with one voiced sign; as the text
+// says that they contrast inside a word, th tj p t k are written voiceless here, as in the table of "Yolŋu languages".
 // Numbers: no source with number words was found; digits are read in English, the language of the schools.
 name = Yan-nhaŋu
 alias = yan-nhangu nhangu

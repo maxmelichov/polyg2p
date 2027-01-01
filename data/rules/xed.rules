@@ -1,13 +1,10 @@
 // Hdi (Hedi, Xədi; Nigeria, Cameroon).
-// Sources: Z. Frajzyngier and others, "Hdi dictionary", introduction (dictionaria.clld.org, CC BY 4.0: table of consonants and vowels with their letters: b d g, mb nd ng, ɓ ɗ, dz ts, gh a voiced velar
-// continuant [ɣ], zl [ɮ], ŋ, 5 vowels; n at the end of a word is ŋ); French Wikipedia "Alphabet général des langues camerounaises" (sl ɬ, where the
-// dictionary writes hl; ʼ a glottal stop); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Hadi" (the sounds of h ɣ ɬ in the numbers).
-// h of the texts is the h of the numeral list (hìs 2), written x in the dictionary: read h. ts dz s z are palatal before a front vowel (rule 3 of the
-// dictionary: tsi [t͡ʃi]); the other rules of its introduction, f and v beside round vowels, are not written.
+// Letters and sounds: ɓ ɗ, zl [ɮ], sl ɬ.
+// h of the texts is the h of the numeral list (hìs 2), written x in the dictionary: read h. ts dz s z are palatal before a front vowel (rule 3 of the dictionary:
+// tsi [t͡ʃi]); the other rules of its introduction, f and v beside round vowels, are not written.
 // Two tones, high and low; the texts write only some high ones: an acute is read ˥, nothing is guessed.
-// Numbers: C. Langermann and Ndokobaï in the same list, in the spelling of the texts, without tones; the unit after a ten stands before mida "inside", one is ndeŋ there.
 // After a hundred or a thousand the rest is joined with pəɗu as after ten (not in the list).
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Hdi
 alias = hedi hadi xədi
 script = Latn

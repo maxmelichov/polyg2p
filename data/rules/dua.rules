@@ -1,13 +1,10 @@
 // Duala (Cameroon), the general alphabet of the Cameroonian languages (ɓ ɗ ɛ ɔ ŋ ɲ) and the older one of Meinhof (e̱ o̱ ń ṅ, ñ of the French spelling).
-// Sources: French Wikipedia "Duala (langue)" (both alphabets with the sound of each letter, tone marks); Wikipedia "Duala language" (phonology).
-// b and d are ɓ ɗ before every vowel but i u (French Wikipedia), also in texts that write b d for them; mb nd stay as written, since mb and mɓ differ.
+// b and d are ɓ ɗ before every vowel but i u, also in texts that write b d for them; mb nd stay as written, since mb and mɓ differ.
 // A written tone mark is read (˥ acute, ˧ macron, ˩˥ caron, ˥˩ circumflex); a low tone has no mark: a vowel without one is ˩ in a word that has marks, else it
 // gets no tone letter.
-// The grave is no tone mark of Duala: texts typed on a French keyboard write è ò for ɛ ɔ (kotomè = kotomɛ); on a i u it is dropped.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) with the spelling of French Wikipedia (-nɛí 4); 300 to 900 and
-// 3000 to 9000 follow 200 and 2000 with the class forms of French Wikipedia. na joins the parts.
+// The grave is no tone mark of Duala: texts typed on a French keyboard write è ò for ɛ ɔ (kotomè = kotomɛ); on a i u it is dropped. na joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Duala
 alias = dua-cm douala
 script = Latn

@@ -1,12 +1,11 @@
 // Southern Kam (Dong, Gaeml; Guizhou, Hunan, Guangxi) in the Latin alphabet made in China (1958).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kam_language, "Phonology and orthography": a sound for every initial and final of the Chinese system, and the nine tone letters at the end of the syllable:
-// l ˥, p ˧˥, c ˨˩˨ (˨˩ after a stop), s ˧˨˧, t ˩˧, x ˧˩, v ˥˧, k ˦˥˧, h ˧. b d g at the end of a syllable are p t k. -ab -ad -ag are ɐ and -eb -ed -eg ə with the tones l p c, a and e with s t x.
-// c and s have these values in https://zh.wikipedia.org/wiki/侗语 (read 2026-12-24) and in the number list; the English page has ˨ and ˨˦.
+// Letters and sounds: p ˧˥, s ˧˨˧, t ˩˧, x ˧˩, v ˥˧, k ˦˥˧, h ˧. b d g at the end of a syllable are p t k. -ab -ad -ag are ɐ and -eb -ed -eg ə with the tones l p
+// c, a and e with s t x.
+// the English page has ˨ and ˨˦.
 // i after b p m w and u after g k ng, before another vowel, are pʲ … kʷ …; ae is ɐ (before m n ng). i before a vowel behind other letters is ʲ.
 // The nine finals the page leaves out occur in Chinese loans only. The Vietnamese-like system of the same page is not read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dong-South.htm, in IPA with five-step tones, spelled with the alphabet here (sedp "seven" and medc are in both): 1 to 30, the tens,
-// 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
-// 0 is read in Chinese; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. The rest of a hundred or thousand side by side is our guess. No word for zero was found.
+// 0 is read in Chinese; this is our choice.
 name = Southern Kam
 alias = dong southern-dong gaeml
 script = Latn

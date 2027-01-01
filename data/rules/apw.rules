@@ -1,14 +1,11 @@
-// Western Apache (San Carlos / White Mountain) in the reservation spelling, which follows the Navajo letters: acute = high
-// tone, ogonek = nasal, doubled vowels long, ł, tł, ʼ. nd is [nt], ō of some writers is o, h at the end of a syllable [x].
-// Built on nv.rules.
-// Sources: Wikipedia "Western Apache language". Numbers: W. J. de Reuse (San Carlos) in E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Western Apache": 1 to 100, 200, 1000, 2000; a macron there is mid tone. Numbers between the hundreds are
-// joined without a word, as the tens are. 0 (doo łaʼ da) is written from general knowledge.
+// Western Apache (San Carlos / White Mountain) in the reservation spelling, which follows the Navajo letters: acute = high tone, ogonek = nasal, doubled vowels
+// long, ł, tł, ʼ. nd is [nt], ō of some writers is o, h at the end of a syllable [x].
+// Built on nv.rules. Numbers: 1 to 100, 200, 1000, 2000; a macron there is mid tone. Numbers between the hundreds are joined without a word, as the tens are. 0
+// (doo łaʼ da) is written from general knowledge.
 name = Western Apache
 script = Latn
 thousands = ,
 include = nv
-gold = apw_latn_narrow
 status = indicative
 apostrophe = ʼ
 
@@ -22,7 +19,7 @@ ǫ > ǫ
 tl > tł
 [map]
 nd > nt
-// ṉ is the n(d) of the Bible spelling: Nṉee is Ndee (Wikipedia, name of the language, and its consonant ⁿd)
+// ṉ is the n(d) of the Bible spelling: Nṉee is Ndee
 ṉ > nt
 nṉ > nt
 u > ʊ˩

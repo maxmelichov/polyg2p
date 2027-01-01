@@ -1,6 +1,5 @@
 // Kâte (Morobe Province, Papua New Guinea), the spelling of the church and the Bible.
-// Sources: Wikipedia "Kâte language" (sounds and letters after Pilhofer 1933, McElhanon 1974, Flierl and Strauss 1977: c = ʔ, q = k͡p, ɋ = ɡ͡b, z = t͡s, ʒ = d͡z,
-// â = ɔ, allophones of e and f); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Kâte" (K. McElhanon).
+// Letters and sounds: q = k͡p, ɋ = ɡ͡b, z = t͡s, ʒ = d͡z, â = ɔ.
 // c is a glottal stop after a vowel. e is ɛ before z, r, c and the nasals. f is ɸ before i and e. Texts on the web write š for small ʒ (Ʒira, šira).
 // r is a tap; older books write it l. No source opened states the stress: none is marked.
 name = Kâte

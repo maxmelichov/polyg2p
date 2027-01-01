@@ -1,12 +1,9 @@
 // Port of Open JTalk 1.11 (r9y9/open_jtalk), modified BSD licence:
 // Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
-//! Japanese word chain after morphological analysis: readings, numbers and counters, accent
-//! phrases and accent combination (sandhi). A port of Open JTalk 1.11's NJD stage
-//! (`mecab2njd`, `njd_set_pronunciation`, `njd_set_digit`, `njd_set_accent_phrase`,
-//! `njd_set_accent_type`; modified BSD, see NOTICE). The C code works on a doubly linked list;
-//! this keeps that shape (an arena with prev/next indices) so the rules read line for line
-//! against the original. `njd_set_unvoiced_vowel` (devoicing marks) is not ported, and
-//! `njd_set_long_vowel` is a no-op in 1.11.
+//! Japanese word chain after morphological analysis: readings, numbers and counters, accent phrases and accent combination (sandhi). A port of Open JTalk 1.11's
+//! NJD stage (`mecab2njd`, `njd_set_pronunciation`, `njd_set_digit`, `njd_set_accent_phrase`, `njd_set_accent_type`). The C code works on a doubly
+//! linked list; this keeps that shape (an arena with prev/next indices) so the rules read line for line against the original. `njd_set_unvoiced_vowel` (devoicing
+//! marks) is not ported, and `njd_set_long_vowel` is a no-op in 1.11.
 
 use crate::ja_tables::*;
 
@@ -1258,9 +1255,8 @@ impl Njd {
         }
     }
 
-    /// Joins the phrases that speakers do not separate and Open JTalk's rules do: する after a noun (終了した),
-    /// an auxiliary verb after て (探していた), the formal nouns の こと ため まま とき after a verb or adjective, という,
-    /// による, なくなる. Chosen on hand-labelled read speech (docs/results/ja.md).
+    /// Joins the phrases that speakers do not separate and Open JTalk's rules do: する after a noun (終了した), an auxiliary verb after て (探していた), the formal nouns の こと ため
+    /// まま とき after a verb or adjective, という, による, なくなる. Chosen on hand-labelled read speech.
     pub fn join_accent_phrases(&mut self) {
         let Some(head) = self.head else { return };
         let mut n = self.next(head);
@@ -1293,10 +1289,9 @@ impl Njd {
         }
     }
 
-    /// Phrase boundaries that depend on whether the words before them have an accent: a phrase without one takes in the short word after it
-    /// (送るつもりだ, 分析において), one with an accent does not (駅である エ↓キデ ア↓ル). The classes were chosen on hand-labelled read speech; no printed
-    /// source was found for each of them (docs/results/ja.md). `self`: the chain after `set_accent_type`;
-    /// the answer is word -> new chain flag.
+    /// Phrase boundaries that depend on whether the words before them have an accent: a phrase without one takes in the short word after it (送るつもりだ, 分析において), one with
+    /// an accent does not (駅である エ↓キデ ア↓ル). The classes were chosen on hand-labelled read speech; no printed source was found for each of them. `self`: the chain after
+    /// `set_accent_type`; the answer is word -> new chain flag.
     pub fn rephrase(&self) -> Vec<(usize, i32)> {
         let order = self.order();
         let mut out = Vec::new();

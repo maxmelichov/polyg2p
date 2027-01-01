@@ -15,10 +15,6 @@
 //!   `t` `t̪`, `ng` `ŋ`, `nh` `ɲ`;
 //! * stress: `ˈ` before the nucleus; the 40 function syllables espeak writes `ˌ` for (`và`, `của`,
 //!   `là`, `cho` ...) take `ˌ`.
-//!
-//! Not predicted: the Hanoi allophony the gold writes (the glides of `ông ung`, the palatal vowels
-//! before `ch nh`, `k͡p`) which espeak does not write either, tone sandhi, and reading of non-words
-//! (abbreviations are spelled letter by letter by the engine's acronym path).
 
 use crate::Out;
 use unicode_normalization::UnicodeNormalization;
@@ -471,7 +467,7 @@ const NAMES: &[(&str, &str)] = &[
     ("offline", "óp lai"), ("game", "gêm"), ("games", "gêm"), ("video", "vi đê ô"), ("file", "phai"), ("live", "lai"), ("livestream", "lai trim"),
     ("show", "sô"), ("style", "xì tai"), ("sale", "xeo"), ("wifi", "oai phai"), ("album", "an bum"), ("camera", "ca mê ra"), ("tour", "tua"),
     ("taxi", "tắc xi"), ("marketing", "ma két ting"), ("like", "lai"), ("share", "se"), ("chat", "chát"), ("clip", "cờ líp"), ("fan", "phan"),
-    ("team", "tim"), ("top", "tóp"), ("hot", "hót"), ("style", "xờ tai"), ("mobile", "mô bai"), ("smartphone", "xờ mát phôn"), ("laptop", "láp tóp"),
+    ("team", "tim"), ("top", "tóp"), ("hot", "hót"), ("mobile", "mô bai"), ("smartphone", "xờ mát phôn"), ("laptop", "láp tóp"),
     ("michael", "mai cơn"), ("john", "giôn"), ("james", "giêm"), ("george", "gioóc"), ("david", "đa vít"), ("peter", "pi tơ"), ("charles", "chác lơ"),
     ("new", "niu"), ("york", "oóc"), ("washington", "oa sinh tơn"), ("chicago", "chi ca gô"), ("london", "luân đôn"), ("paris", "pa ri"),
     ("singapore", "xinh ga po"), ("moscow", "mát xcơ va"), ("euro", "ơ rô"), ("trump", "trăm"), ("putin", "pu tin"), ("obama", "ô ba ma"),

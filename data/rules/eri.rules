@@ -1,9 +1,8 @@
 // Ogea or Erima (Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Ogea language" (consonants and vowels in IPA; w is β before e); J. Z'graggen's words in phonetic notation in the ASJP Database, "Erima", beside the same words in the texts: etenga one, ŋ;
-// unyi name, ɲ; ji I, dʒ; magana eye, ɡ; beele hear, mb.
 // ng is ŋ, ngg ŋɡ, ny ɲ, j dʑ; f is a sound of the texts and of the word list that the consonant chart does not have. Vowels written twice are long.
-// The prenasalised mb nd of the language are mostly written b d and cannot be told from plain b d; nasal vowels are not written. Stress is not described in the sources opened.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// The prenasalised mb nd of the language are mostly written b d and cannot be told from plain b d; nasal vowels are not written. Stress is not described in the
+// sources opened.
+// Digits are read in Tok Pisin; this is our choice.
 name = Ogea (Erima)
 alias = ogea erima
 script = Latn

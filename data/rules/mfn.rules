@@ -1,9 +1,10 @@
-// Mbembe of the Cross River (Nigeria), Adun dialect.
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Mbembe", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mfn_ortho-1: every letter with its sound. ẹ ọ are ɛ ɔ, ọh ɔː, ph ɸ, bh β, fh f, ch t͡ʃ, ng ŋ. f s tt kk are the strong (fortis) consonants beside fh z t k: they are written fː sː tː kː here, and z is s; the sign for them is our choice.
+// Mbembe of the Cross River (Nigeria), Adun dialect. ẹ ọ are ɛ ɔ, ọh ɔː, ph ɸ, bh β, fh f, ch t͡ʃ, ng ŋ. f s tt kk are the strong (fortis) consonants beside fh z
+// t k: they are written fː sː tː kː here, and z is s; the sign for them is our choice.
 // ẹ ọ have their dot only in the root of a word; elsewhere the spelling does not tell them from e o.
 // "Tone is marked on a few words only where ambiguity might otherwise arise"; the marks are dropped.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mbembe-CrossRiver.htm (K. Barnwell), in IPA there, spelled here, with fh z where it has no sign for the strong consonant (17 has a strong f once): a system of twenties and four hundreds, 1 to 30, the tens, 100, 200, 400, 1000, 2000. The others up to 7999 are built with okwuma like 21: our guess; larger numbers are read in English.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: a system of twenties and four hundreds, 1 to 30, the tens, 100, 200, 400, 1000, 2000. The others up to 7999 are built with okwuma like 21: our guess;
+// larger numbers are read in English.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Mbembe (Cross River)
 alias = mbembe-nigeria adun okam
 script = Latn

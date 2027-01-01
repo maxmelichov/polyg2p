@@ -1,7 +1,7 @@
 // Bolinao (Pangasinan, Philippines), Latin spelling.
-// Sources: Wikipedia "Bolinao language", in English and Tagalog (letters with sound values, text in the spelling); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Bolinao" (transcribed).
-// e is ə. The apostrophe is the glottal stop inside and at the end of a word (aʼpat, baleʼ). Before a first vowel it is not written and is added. No rule for the stress is given: none is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// e is ə. The apostrophe is the glottal stop inside and at the end of a word (aʼpat, baleʼ). Before a first vowel it is not written and is added. No rule for the
+// stress is given: none is written.
+// 0 is read in Tagalog; this is our choice.
 name = Bolinao
 alias = binubolinao bolinao-sambal smk-ph
 script = Latn

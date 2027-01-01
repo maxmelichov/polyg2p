@@ -1,9 +1,10 @@
 // Tiruray (Teduray; Maguindanao, Philippines), Latin spelling of present-day texts.
-// Sources: S. Schlegel, Tiruray-English Lexicon (1971), phonetic key (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_tiy_phon-1); Wikipedia "Teduray language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tiruray" (transcribed).
-// é is ɨ and e is e, as the number words of the texts (sébaan, téléw) and of the transcription (səbaʔan, tələw) show; the lexicon of 1971 has the two letters the other way round.
-// f is ɸ. The glottal stop is not written; it is added before a first vowel and between two vowels, as no two vowels meet. Stress is on the syllable before the last ("penult or antepenult, except when the
-// vowels of those syllables are shortened, in which case on the ultima"); ɨ is short in an open syllable, so the last one is stressed after such a ɨ.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// é is ɨ and e is e, as the number words of the texts (sébaan, téléw) and of the transcription (səbaʔan, tələw) show; the lexicon of 1971 has the two letters the
+// other way round.
+// f is ɸ. The glottal stop is not written; it is added before a first vowel and between two vowels, as no two vowels meet. Stress is on the syllable before the
+// last ("penult or antepenult, except when the vowels of those syllables are shortened, in which case on the ultima"); ɨ is short in an open syllable, so the
+// last one is stressed after such a ɨ.
+// 0 is read in Tagalog; this is our choice.
 name = Tiruray
 alias = teduray tiruray-ph tiy-ph
 script = Latn

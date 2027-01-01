@@ -1,16 +1,14 @@
-// Southern Thai (Pak Tai; the seven-tone dialects of Songkhla and Nakhon Si Thammarat), Thai letters with the spelling of Thai: the language has no
-// spelling rules of its own, words are written as their Thai cognates (ขา ค่า) or with a high letter where the tone is high (หรอย แหลง หลาด).
-// Sources, all in Thai: Prince of Songkla University library, clib.psu.ac.th/southerninfo/content/3/3b6708c4 (after the Fine Arts Department's book on Songkhla,
-// 2002): the seven tones with examples for every class of letter, tone mark and kind of syllable, clusters ml mr; th.wikipedia.org/wiki/ภาษาไทยถิ่นใต้: IPA of every
-// letter, final and vowel; goal90antique.blogspot.com/2017/10/blog-post_54.html (an older text of that page): the pitch of the tones in numbers,
-// the 15 clusters, ทร said s. Tones: high letters ˦˥˧, with ้ and in long stopped syllables ˦, short stopped ˦˥; middle ˧˦˧, ˧, ˧˦; low ˨˧˨, with ่ and long
-// stopped ˨, with ้ and short stopped ˨˩. ่ changes nothing on high and middle letters. ˨ is "low level" in the first source, 24 in the third.
+// Southern Thai (Pak Tai; the seven-tone dialects of Songkhla and Nakhon Si Thammarat), Thai letters with the spelling of Thai: the language has no spelling
+// rules of its own, words are written as their Thai cognates (ขา ค่า) or with a high letter where the tone is high (หรอย แหลง หลาด). Tones: high letters ˦˥˧,
+// with ้ and in long stopped syllables ˦, short stopped ˦˥; middle ˧˦˧, ˧, ˧˦; low ˨˧˨, with ่ and long stopped ˨, with ้ and short stopped ˨˩. ่ changes nothing
+// on high and middle letters. ˨ is "low level" in the first source, 24 in the third.
 // ญ is ɲ, ร r, ง ŋ (many speakers say h for ง and l for ร). ๊ ๋ are read as no mark: no source gives them a tone.
 // The syllables are found as in tts.rules (Isan in the same letters), from which this file differs in the clusters, ช and the tones.
-// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd number of such
-// letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai word list are respelled first.
+// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd
+// number of such letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai
+// word list are respelled first.
 // ย is ɲ in part of the words (the standard keeps the Thai letter, e.g. ย่าง "walk") and j here. ๆ (say it twice) is dropped. No stress is described.
-// Digits are read in Thai; this is our choice, no source for the language says so.
+// Digits are read in Thai; this is our choice.
 name = Southern Thai
 alias = southern-thai pak-tai dambro
 script = Thai

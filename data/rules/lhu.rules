@@ -1,16 +1,12 @@
-// Lahu (Lahu Na, Black Lahu; Myanmar, Thailand), the Protestant orthography. Every syllable is a consonant, a vowel and a
-// tone sign behind it: no sign ˧, ˉ ˧˥, ˇ ˥˧, ˬ ˨˩, ˍ ˩, ˆ ʔ˥˧ (high checked), ꞈ ʔ˨˩ (low checked).
-// The alphabet of Yunnan (1957) is read by the same rules: ph th kh qh q x, and the tone letters l ˨˩, d ˥˧, q ˧˥, r ʔ˨˩, t ʔ˥˧, f ˩ at the end of a
-// syllable, where the other spelling has no consonant (Ladhof = Laˇhuˍ). Between two vowels these letters begin the next syllable; so do th qh ts tc tz.
+// Lahu (Lahu Na, Black Lahu; Myanmar, Thailand), the Protestant orthography. Every syllable is a consonant, a vowel and a tone sign behind it: no sign ˧, ˉ ˧˥, ˇ
+// ˥˧, ˬ ˨˩, ˍ ˩, ˆ ʔ˥˧ (high checked), ꞈ ʔ˨˩ (low checked).
+// ph th kh qh q x, and the tone letters l ˨˩, d ˥˧, q ˧˥, r ʔ˨˩, t ʔ˥˧, f ˩ at the end of a syllable, where the other spelling has no consonant (Ladhof =
+// Laˇhuˍ). Between two vowels these letters begin the next syllable; so do th qh ts tc tz.
 // Not told apart: zi si and eu, which have the vowel ɨ there and i, ə here.
-// Sources: https://en.wikipedia.org/wiki/Lahu_language (sounds, the chart of the three orthographies, tones); https://zh.wikipedia.org/wiki/拉祜語 (letters
-// and tone letters of the alphabet of Yunnan).
-// Numbers: Maung Maung Tun and Sun Hongkai in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Lahu", in the letters below; 1000 is
-// Sun's heˉ, the other list has hinˉ. They end at 2000. No word for zero.
+// Numbers: 1000 is Sun's heˉ, the other list has hinˉ. They end at 2000. No word for zero.
 // Notation: the phonemes of the table there, with the palatals as tɕ tɕʰ dʑ ɕ ʑ and h as in the letter; eu and uh are ə.
-// The signs are the ones Unicode has for Lahu (ˇ ˬ ꞈ); the look-alikes ˅ ˯ ˄ ˰ are symbols, which the engine takes for
-// punctuation.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// The signs are the ones Unicode has for Lahu (ˇ ˬ ꞈ); the look-alikes ˅ ˯ ˄ ˰ are symbols, which the engine takes for punctuation.
+// 0 is read in Mandarin; this is our choice.
 name = Lahu
 alias = lhu-latn
 script = Latn

@@ -1,11 +1,9 @@
-// Hakka Chinese in the Latin orthography Pha̍k-fa-sṳ (PFS), Taiwanese form, with the tones of the (Northern) Sixian dialect. The spellings
-// ts tsh ny sh kw of the older Chinese form are read too, but its tone marks have other values and are not modelled. Chinese characters are
-// turned into this orthography by src/romanised.rs.
-// Sources: Wikipedia "Pha̍k-fa-sṳ" (letters, IPA, tone marks and their Sixian values), "Sixian dialect" (rimes, tones, tone sandhi);
-// Wiktionary for number words.
+// Hakka Chinese in the Latin orthography Pha̍k-fa-sṳ (PFS), Taiwanese form, with the tones of the (Northern) Sixian dialect. The spellings ts tsh ny sh kw of the
+// older Chinese form are read too, but its tone marks have other values and are not modelled. Chinese characters are turned into this orthography by
+// src/romanised.rs.
 // oa oe (koet, khoai) are the ua ue of the Sixian rimes: there is no rime with o before a or e.
-// Sandhi: inside a hyphenated word the dark level tone ˨˦ is low before ˨˦, ˥ and the high stopped tone, and the suffix é is low after ˧˩ and
-// the low stopped tone (臺灣四縣腔、海陸腔客家語的連讀變調, Ministry of Education Hakka dictionary, hakkadict.moe.edu.tw).
+// Sandhi: inside a hyphenated word the dark level tone ˨˦ is low before ˨˦, ˥ and the high stopped tone, and the suffix é is low after ˧˩ and the low stopped
+// tone (臺灣四縣腔、海陸腔客家語的連讀變調, Ministry of Education Hakka dictionary).
 name = Hakka
 alias = hak-latn kejia hakka-chinese pfs
 script = Latn

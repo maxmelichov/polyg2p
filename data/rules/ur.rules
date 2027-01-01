@@ -1,7 +1,6 @@
-// Urdu (ur), standard of Pakistan and India. Sources: R. L. Schmidt, "Urdu" in The Indo-Aryan Languages (2003); Wikipedia
-// "Hindustani phonology", "Urdu alphabet"; stress as in src/hi.rs (Hayes 1995 on Hindi).
-// The script leaves ə ɪ ʊ and doubling out, and و ی ہ ا stand for several sounds. The file reads the *sounded spelling*
-// that the reading model (ur.g2p, src/reader.rs) writes: one letter for one sound
+// Urdu (ur), standard of Pakistan and India.
+// The script leaves ə ɪ ʊ and doubling out, and و ی ہ ا stand for several sounds. The file reads the *sounded spelling* that the reading model (ur.g2p,
+// src/reader.rs) writes: one letter for one sound
 //   ٲ aː  ې iː  ے eː  ۓ ɛː  ۆ oː  ۏ ɔː  ۇ uː  ڤ ʋ  ي j  ہ h  ھ ʰ  ں nasal vowel  ٱ ən  ٮ silent, the short vowels as marks
 //   َ ə ِ ɪ ُ ʊ, ٰ aː, ّ doubled.
 // A text with the marks written by its author is read too; bare text without the model is guessed.
@@ -9,7 +8,6 @@
 name = Urdu
 alias = urd ur-pk ur-in
 script = Arab
-gold = urd_arab_broad
 decimal = َشٲرِيٲ
 minus = مَنفې
 thousands = ,
@@ -157,8 +155,8 @@ C = b p t ʈ s ɟ c h x d ɖ z ɾ ɽ ʒ ʃ ɣ f q k ɡ l m n ʋ j ŋ ɲ bʰ pʰ 
 0 > ə / #[zmnlɾxqhɡtdʋ]_[lmnhtdzqxʃsbkpfɡ]
 // the a of -at in the plural (طاقتوں) and of -agī (زندگی), which Hindi spelling hides
 0 > ə / {L}[qhɾzlmnɡdjʋkb]_toːɴ# | {L}[qhɾzlmnɡdjʋkb]_teːɴ# | d_ɡiː#
-// between a long vowel and a voiceless stop the nasal is in the vowel (کھینچنا kʰẽːcnaː, اونٹ ũːʈ), before a voiced one it is a consonant (چاند);
-// Masica 1991, p. 117, in Wikipedia "Hindustani phonology"; ہونٹ and loan words with t k are left to the reading model
+// between a long vowel and a voiceless stop the nasal is in the vowel (کھینچنا kʰẽːcnaː, اونٹ ũːʈ), before a voiced one it is a consonant (چاند); ہونٹ and loan
+// words with t k are left to the reading model
 n > ɴ / (aː|iː|uː|eː|ɛː|oː|ɔː)_(c|cʰ|ʈ|ʈʰ)
 n > ɴ / (aː|iː|uː|eː|ɛː|oː|ɔː)_(p|pʰ)~uː
 // the nasal vowels
@@ -342,7 +340,6 @@ y = ʋˈaːi
 z = zˈɛɖ
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = کلو میٹر
 m = میٹر
 cm = سینٹی میٹر

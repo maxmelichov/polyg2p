@@ -1,10 +1,12 @@
-// Eastern Maroon Creole (Aukan or Ndyuka, Aluku, Pamaka; Suriname, French Guiana), the present spelling; the letters of the older, Dutch-based one (oe, tj dj nj sj, j) are read too.
-// Sources: G. and M. Huttar, Notes on Djuka Phonology, and J. Grimes, Orthographies, both in Languages of the Guianas (1972; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_djk_phon-1 and .../rosettaproject_djk_ortho-1); Wikipedia "Ndyuka language" (letters of the present and the older spelling); APiCS Online, survey chapter "Nengee" (https://apics-online.info/surveys/4).
-// Five vowels, doubled when long. A nasal at the end of a word is ŋ, before a consonant it has the place of that consonant; the freely varying nasal vowel is not written.
-// sy is ʃ (also s, sj). kw and gw are read as written (some speakers have k͡p ɡ͡b). Tone: an acute accent is high ˥; it is written on few words, so an unmarked vowel gets no tone sign.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
-// 11:3, 1 Corinthians 10:8, Matthew 28:16, Luke 13:4; https://ebible.org/details.php?id=djkNT), put together by the same pattern. 1260 is twelve hundred and
-// sixty there, so 1100 to 1999 are counted in hundreds. After a ten the joining word is a, but na before feifi and aitin and after tin. Zero is read in Dutch.
+// Eastern Maroon Creole (Aukan or Ndyuka, Aluku, Pamaka; Suriname, French Guiana), the present spelling; the letters of the older, Dutch-based one (oe, tj dj nj
+// sj, j) are read too.
+// Five vowels, doubled when long. A nasal at the end of a word is ŋ, before a consonant it has the place of that consonant; the freely varying nasal vowel is not
+// written.
+// sy is ʃ (also s, sj). kw and gw are read as written (some speakers have k͡p ɡ͡b). Tone: an acute accent is high ˥; it is written on few words, so an unmarked
+// vowel gets no tone sign.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18, 11:3, 1
+// Corinthians 10:8, Matthew 28:16, Luke 13:4), put together by the same pattern. 1260 is twelve hundred and sixty there, so 1100 to 1999 are counted in hundreds.
+// After a ten the joining word is a, but na before feifi and aitin and after tin. Zero is read in Dutch.
 name = Eastern Maroon Creole
 alias = ndyuka djuka aukan aukaans okanisi nengee nenge aluku pamaka djk-sr
 script = Latn

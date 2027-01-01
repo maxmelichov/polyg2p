@@ -1,7 +1,6 @@
 //! Latvian grapheme-to-phoneme rules, notation shared with `pl.rs` / `ru.rs` (palatals as one phone).
 //!
-//! Rules (Wikipedia, "Latvian phonology", and the Wiktionary Latvian pronunciation appendix,
-//! both CC BY-SA, read 2026-11-28):
+//! Rules ("Latvian phonology"):
 //! * stress is on the first syllable of a word, in some compounds and adverbs on the second (`second_stress`; the pitch accent is not marked: tier A);
 //! * `ā ē ī ū` are long (`ː`), `ie` is a diphthong, native `o` is `uo` (loans keep `o`, `loan_shape`, `et_loan`);
 //! * `e ē` are open `æ` before a back vowel in the next syllable, otherwise closed `ɛ`; the
@@ -114,12 +113,10 @@ const LOAN_PARTS: &[&str] = &["skop", "drom", "olog", "oloģ", "katalog", "epilo
 /// Latin months in `-bris`).
 fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
-    // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
+    // plain loans without such a mark: krona, simbols; not kronis (uo)
     if w.starts_with("simbol") || ["kron", "zon", "kod"].iter().find_map(|p| w.strip_prefix(p)).is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) || w == "kods" {
         return true;
     }
-    // a short o: -bols and novembris in I. Auziņa and D. Liepa, Pareizruna (Valodas prakse 11, LVA), pp. 4-5; koledža in the list
-    // of B. Šiliņa and I. Auziņa, Runāsim pareizi! (LVA), p. 128 on, which writes the long one ō
     if ["basketbol", "volejbol", "beisbol", "koledž", "novembr"].iter().any(|p| w.starts_with(p)) {
         return true;
     }
@@ -337,8 +334,7 @@ pub fn word(w: &str) -> String {
                 let before_back = |i: usize| next(i).map_or_else(|| broad(&lw), |k| BACK.contains(c[k]));
                 // an open e opens the one before it in vesels, ezera, pelēks
                 let both = ["vesel", "ezer", "pelēk", "vēder", "dzelten", "gredzen"].iter().any(|s| lw.starts_with(s));
-                // j, the palatals and š ž č keep it closed: dejot, ceļo, mežā, vēlēšana, varēšu (Runāsim pareizi!, the rules of e; it
-                // has eļļa closed too, Wiktionary open)
+                // j, the palatals and š ž č keep it closed: dejot, ceļo, mežā, vēlēšana, varēšu (Runāsim pareizi!, the rules of e; it has eļļa closed too)
                 let palatal = matches!(nx, Some('j' | 'ļ' | 'ņ' | 'ķ' | 'ģ' | 'š' | 'ž' | 'č')) && c.get(i + 2) != Some(&'ļ');
                 let open = !palatal && (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
                 let (s, l) = if open { ("æ", "æː") } else { ("ɛ", "ɛː") };
@@ -424,9 +420,8 @@ pub fn word(w: &str) -> String {
             segs.pop();
         }
     }
-    // j between a consonant and a consonant or the end is the consonant's palatalization: rupjš rupʲʃ,
-    // skumjš skumʲʃ (every such word in the Wiktionary pronunciations); the palatalized stop then takes the
-    // voicing of what follows like any other (klēpjdators klɛːbʲdators)
+    // j between a consonant and a consonant or the end is the consonant's palatalization: rupjš rupʲʃ, skumjš skumʲʃ; the palatalized stop then takes the voicing of
+    // what follows like any other (klēpjdators klɛːbʲdators)
     let mut j = 1;
     while j < segs.len() {
         if segs[j].ph == "j" && segs[j - 1].k != K::V && segs.get(j + 1).is_none_or(|s| s.k != K::V) {

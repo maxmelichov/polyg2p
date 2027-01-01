@@ -1,14 +1,10 @@
 // Caddo (Hasí:nay) in the spelling of the Caddo Nation (Kiwat Hasí:nay alphabet) and the forms near it.
-// Sources: Kiwat Hasinay Foundation, "Caddo Alphabet" (letters, long vowels, accents); Wikipedia "Caddo language" (phonemes, diphthongs,
-// tones, doubled consonants, clusters); Unicode CLDR, cad.xml (ˀ for the glottal stop, ʼ after ejectives).
 // An acute accent is high tone, a grave accent the falling tone of long vowels, no accent low tone: Chao letters ˥ ˥˩ ˩ after the vowel.
-// : or ꞉ and a doubled vowel are length. The apostrophe is part of ch' k' t' ts' and elsewhere ʔ, also ÷ and ˀ. s before h of another
-// syllable cannot be told from sh. e and o have no rule: CLDR lists both letters and has o in two names (Dahó, Dahósikah), but the alphabet
-// of the Nation has only a i u, the language has three vowel qualities (Wikipedia), and no source gives their value.
+// : or ꞉ and a doubled vowel are length. The apostrophe is part of ch' k' t' ts' and elsewhere ʔ, also ÷ and ˀ. s before h of another syllable cannot be told
+// from sh.
 // Short i u a are kept phonemic (they are often ɪ ʊ ɐ).
-// Numbers: W. Chafe in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Caddo": 1 to 100, 200, 1000, 2000. háyú joins the
-// unit; after hundreds and thousands it is carried over from the tens. No word for zero.
-// 0 and the numbers above 999,999 are read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 100, 200, 1000, 2000. háyú joins the unit; after hundreds and thousands it is carried over from the tens. No word for zero.
+// 0 and the numbers above 999,999 are read in English; this is our choice.
 name = Caddo
 alias = hasinay hasí:nay
 script = Latn

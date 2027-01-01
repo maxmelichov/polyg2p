@@ -1,12 +1,10 @@
 // Matal (Muktele, Mouktélé, Balda; Cameroon).
-// Source: French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks), made for all languages of Cameroon;
-// no page on Matal itself with its alphabet was found, and texts use no letter outside the general one.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Matal" (second list, 2008), in IPA; spelled with these letters, tekula səla makər ufaɗ məɗəf dzik dzim as in texts.
-// sl zl are ɬ ɮ, ts dz t͡s d͡z, ŋh ŋg two sounds each. The number list has d͡ʒ in ten times (dzik): the change of ts dz s z to t͡ʃ d͡ʒ ʃ ʒ beside i
-// is not described in the sources and not applied.
+// Numbers: spelled with these letters, tekula səla makər ufaɗ məɗəf dzik dzim as in texts.
+// sl zl are ɬ ɮ, ts dz t͡s d͡z, ŋh ŋg two sounds each. The number list has d͡ʒ in ten times (dzik): the change of ts dz s z to t͡ʃ d͡ʒ ʃ ʒ beside i is not
+// described in the sources and not applied.
 // Tone: only the low tone is written (grave).
 // Numbers: gəl aŋha joins the units (source); it is also taken for the rest after a hundred or a thousand.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Matal
 alias = muktele mouktele balda
 script = Latn

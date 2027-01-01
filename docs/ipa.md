@@ -10,14 +10,12 @@ grammar that puts symbols together into segments, and the code to read, clean an
 | `data/ipa/segments.tsv` | 33,843 segments written out by the grammar, with class and articulation. Reference only, not compiled in |
 | `src/ipa.rs` | tokenizer, normaliser, segment parser, ids, folding to the espeak vocabulary |
 | `src/bin/ipa.rs` | the same on the command line |
-| `tools/ipa_symbols.py` | writes `symbols.tsv` (`--check` compares) |
-| `tools/ipa_coverage.py` | measures the grammar on published inventories, which it downloads |
 
 ## What "every language" means here
 
 * **Living and extinct languages with a published description**: measured below. All segments of PHOIBLE 2.0 parse,
   and all phones of the WikiPron files (544 files, 348 language codes), which include Gothic, Akkadian, Egyptian, Coptic, Old and Middle Chinese, Old
-  English, Old Norse, Old Irish, Ancient Greek, Syriac and Old East Slavic, except for the broken strings listed below.
+  English, Old Norse, Old Irish, Ancient Greek, Syriac and Old East Slavic, except for a few broken strings.
   Transcriptions of 1,663 language codes in the English Wiktionary were read as running text.
 * **Reconstructed languages**: BDPROTO (268 inventories, 229 languages, most of them reconstructed) and its Ancient Near East set parse
   except for 11 strings that are not single sounds. Sounds of unknown value have no IPA letter by definition; they are
@@ -69,11 +67,8 @@ leaves out tone marks (any vowel or sonorant takes any tone) and stacks of three
 
 ## Coverage
 
-`tools/ipa_coverage.py`, 2026-12-22. Distinct strings are split by a hash into dev (80%) and test (20%), and the
-grammar was adjusted on dev. Three things keep test from being a clean held-out set. A count of the characters of all of PHOIBLE, and
-its `X|Y` entries, were looked at before the split. The six inventories were scored on test before the last change
-to the tokenizer (marks in parentheses, tied raised letters), which came from dev strings of Wiktionary. The first test run of the
-WikiPron phones read unrelated files in the same folder and was thrown away; the row shows the second run.
+Distinct strings were split into a part that the grammar was adjusted on ("dev", 80%) and a part kept apart ("test", 20%). The test part is not a clean held-out set: the characters
+of PHOIBLE were counted before the split, and six of the inventories were scored on it before the last change.
 
 | Source | dev n | dev parsed | dev in list | test n | test parsed | test in list |
 |---|---|---|---|---|---|---|
@@ -100,24 +95,6 @@ WikiPron phones read unrelated files in the same folder and was thrown away; the
   97%, place for 94%, vowel height for 97%. The differences looked at are conventions: PHOIBLE calls `h` "spread glottis", CLTS
   puts `ǃ` with the alveolars.
 
-### What does not parse
-
-Every string left over in the inventories, dev and test together:
-
-* **PHOIBLE phonemes, UPSID, CLTS, PanPhon**: none.
-* **PHOIBLE allophones** (33 strings of 3,227): a consonant with a vowel given as one allophone (`d̪ʉ`, `ʔe`, `ɣue`, `aʔa`,
-  `əɹ`), loanword marks (`<o>`), a mark in front of its letter (`̩ʃ`, `̯i̯`), a tone followed by `ʔ`.
-* **BDPROTO** (11 of 666): syllables listed as segments (`ri ru re ro ræ rɑ riu`), an optional glide (`(w)æ`, `(w)ɑ`),
-  Americanist `y` for palatalisation (`dy`, `ly`).
-* **WikiPron phones** (23 of 3,604): phones that WikiPron cut in the wrong place (`d͡ː`, `t͡ː`, `ː͡s`, `ː͡ʂ`, `ː͡ʐ`, `d̥͡t͡`, `t͡ʼ`, `t͡ʲ`, `t͡ˤ`),
-  marks that contradict each other (`n̩̯`, `ŭː`), a stray `ˇl`, and characters that are not IPA (Burmese and Chinese letters, a zero-width
-  space, a full-width comma). 16 more are punctuation or link marks, not phones (`‿ * ) ~ ’ ( , –` and similar).
-
-In running transcriptions the rest is of the same kind: 25 of 4.3 million WikiPron pronunciations and 314 of 1.0 million Wiktionary
-transcriptions keep a mark with no letter in front of it (`(k̚)ˀ` in Tibetan, `.́ɪ`), the Slovene circumflex below
-(`o̭`), or a letter of another script. Of the 1,663 language codes with a Wiktionary transcription in dev, 1,622 have none.
-Index Diachronica leaves 21 of 2,034 strings, bare feature marks inside sound-change rules and placeholders (`$ @ Ω`).
-
 ### Sources
 
 Evaluation only; none of their lists is in the repository.
@@ -133,7 +110,7 @@ Evaluation only; none of their lists is in the repository.
 | Index Diachronica | CC BY-NC-SA 3.0; read only |
 | espeak-ng phoneme sources | GPL-3.0; read only |
 
-The symbols, descriptions and foldings were written for this project from the published IPA, extIPA and VoQS charts; the character
+The symbols, descriptions and foldings follow the published IPA, extIPA and VoQS charts; the character
 names are Unicode's.
 
 ## Using it

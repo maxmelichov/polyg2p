@@ -1,14 +1,10 @@
-// South Bolivian Quechua (Bolivia, north-west Argentina) in the official alphabet of 1984 with three vowels: j (or h) is [h], ch p t k q with h
-// aspirated and with ' ejective; the five-vowel spelling (e, o next to q) reads the same.
-// Sounds: the stops become fricatives at the end of a syllable (lliklla, llaqta, phuchka, thatki, llipt'a): k [x], q [χ], ch [ʃ], t [s], p [ɸ];
-// q is the voiced [ʁ] at the start of a syllable; i and u are open next to q, also with n r l ll between; m before ch is [n]; n is [ŋ] at the end of a word.
+// South Bolivian Quechua (Bolivia, north-west Argentina) in the official alphabet of 1984 with three vowels: j (or h) is [h], ch p t k q with h aspirated and
+// with ' ejective; the five-vowel spelling (e, o next to q) reads the same.
+// Sounds: the stops become fricatives at the end of a syllable (lliklla, llaqta, phuchka, thatki, llipt'a): k [x], q [χ], ch [ʃ], t [s], p [ɸ]; q is the voiced
+// [ʁ] at the start of a syllable; i and u are open next to q, also with n r l ll between; m before ch is [n]; n is [ŋ] at the end of a word.
 // Stress on the last syllable but one; arí on the last.
 // Texts in the spelling from before 1984 (c and qu for [k], k for [q]: nokanchej, canqui) have a file of their own, quh-old.rules.
-// Sources: "Pautas para escribir el quechua normalizado" (PROEIB Andes, Cochabamba 2014: alphabet, vowels, each stop at the end of a syllable, m and n; in Spanish);
-// Wikipedia "South Bolivian Quechua" (sounds, [ʁ], n at the end, stress, after Bills 1969).
 // By region (same guide), not shown: final k and q said alike, p also as [h], ch as [s], r at the start of a word as [l]; the north of La Paz keeps the stops.
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Quechua-Bolivian" (M. Hurst), in the official spelling;
-// the million is the word of the Unicode CLDR for Quechua, zero the general Quechua word.
 name = South Bolivian Quechua
 alias = quh-bo qu-bo
 script = Latn

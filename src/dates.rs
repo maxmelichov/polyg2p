@@ -267,7 +267,6 @@ fn lithuanian(t: &Text, i: usize, e: usize, n: u128) -> Found {
             _ => None,
         }
     };
-    // 2021-05-05
     if e - i == 4 && t.c.at(e) == '-' && t.c.run(e + 1) == e + 3 && t.c.at(e + 3) == '-' && t.c.run(e + 4) == e + 6 {
         let num = |a: usize| t.c.text(a, a + 2).parse::<u128>().ok();
         let (m, d) = (num(e + 1)?, num(e + 4)?);

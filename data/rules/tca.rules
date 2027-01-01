@@ -1,12 +1,9 @@
 // Ticuna (Brazil, Colombia, Peru), the spelling of the SIL dictionary, used in Peru and Colombia; books in Brazil write k for c and qu, read here too.
-// Sources: D. and L. Anderson, "Diccionario ticuna - castellano" (ILV, 2016), notes on the spelling: letters, nasal and laryngealised vowels, accents;
-// Wikipedia "Ticuna language" (sounds of the letters, y, x, ü).
 // The language has five levels of tone. The spelling does not write them (an acute only marks the higher word of a pair, or the stressed vowel of a Spanish
 // loan), so no tone and no stress is given. x = ʔ, ü = ɨ, y = d͡ʒ (also ɟ, before a also j), ng = ŋ; a tilde is nasal, a line below creaky voice.
-// Numbers: the native words of the dictionary for 1 to 5 and 10 and its adapted Spanish ones (seis siete ochu nuebe bẽte cien mil). L. Anderson, in Chan's
-// "Numeral Systems of the World's Languages" (Numeralbank copy), says that Spanish is used above five, so the other numbers are the Spanish words.
+// Numbers: the native words of the dictionary for 1 to 5 and 10 and its adapted Spanish ones (seis siete ochu nuebe bẽte cien mil).
 // Zero: no word in the sources, the Spanish one is read.
-// 0, 6 to 9 and the numbers above 10 are read in Spanish; this is our choice, no source for the language says so.
+// 0, 6 to 9 and the numbers above 10 are read in Spanish; this is our choice.
 name = Ticuna
 alias = tikuna tukuna
 script = Latn

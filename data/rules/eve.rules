@@ -1,8 +1,6 @@
-// Even (Russia), Cyrillic, literary language (Ola dialect). Sources: ru.wikipedia.org/wiki/Эвенская_письменность (table of the letters
-// with IPA and their positions) and ru.wikipedia.org/wiki/Эвенский_язык (vowel harmony, allophones, after Novikova 1997), Wikipedia
-// "Even language"; numbers: Chan, Numeral Systems (A. Malchukov, A. Burykin), respelled with the letter values of the table.
-// д н before и е ё ю я ӫ ь are d͡ʒ ɲ. г is ɣ between vowels, before consonants and at the end. The narrow vowels и у are ɪ ʊ in words
-// with а о я, i u beside э ө; к is q in the first kind of word. е is ie, я ɪa after other consonants.
+// Even (Russia), Cyrillic, literary language (Ola dialect).
+// д н before и е ё ю я ӫ ь are d͡ʒ ɲ. г is ɣ between vowels, before consonants and at the end. The narrow vowels и у are ɪ ʊ in words with а о я, i u beside э ө;
+// к is q in the first kind of word. е is ie, я ɪa after other consonants.
 // Not shown: the reduction of short а э after the first syllable to ə (dialects). Length only where a macron or two letters write it.
 // ы, written after д т and in loans to keep them hard, has the two values of и but does not soften (I: its back form, ɪ).
 // Also read: ҥ (Sakha Republic) for ӈ, һ for х. No stress mark: no source gives a rule.

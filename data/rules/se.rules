@@ -1,12 +1,9 @@
 // Northern Sámi, Western Finnmark (Kautokeino) reading: ŋ and nj are both [ɲ] except before k/g, final -t is [ht].
-// Sources: descriptions of the phonology and orthography on Wikipedia ("Northern Sámi", which follows Sammallahti in
-// part), CLDR rbnf (numbers, Unicode licence).
-// Not in the spelling: the third quantity of nasals, liquids and s (manˈnat / mannen), the vowel length left by
-// diphthong simplification (goarrut / gōrro). Both are guessed from the vowel of the next syllable.
+// Not in the spelling: the third quantity of nasals, liquids and s (manˈnat / mannen), the vowel length left by diphthong simplification (goarrut / gōrro). Both
+// are guessed from the vowel of the next syllable.
 name = Northern Sámi
 alias = sme se-no se-fi se-se
 script = Latn
-gold = sme_latn_broad
 decimal = rihkku
 minus = eret
 
@@ -223,7 +220,6 @@ nr = nummir
 dr = doavttir
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilomehter, kilomehtera
 m = mehter, mehtera
 cm = sentimehter, sentimehtera

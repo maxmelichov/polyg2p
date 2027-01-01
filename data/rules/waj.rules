@@ -1,6 +1,6 @@
 // Waffa (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: M. Stringer and J. Hotz, "Waffa phonemes" (1973; Rosetta Project, archive.org); the alphabet of the Waffa dictionary (the same collection); Wikipedia "Waffa language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Waffa" (J. Hotz: number words in the spelling).
-// b d g are prenasalised, ng ŋ, v β, f ɸ; mm and nn are the nasal fricative and flap β̃ ɾ̃; q is the glottal stop, the one sound of the table left for the one letter without a value there. e is ɛ, o ɔ; double vowels are long.
+// b d g are prenasalised, ng ŋ, v β, f ɸ; mm and nn are the nasal fricative and flap β̃ ɾ̃; q is the glottal stop, the one sound of the table left for the one
+// letter without a value there. e is ɛ, o ɔ; double vowels are long.
 name = Waffa
 alias = waffa
 script = Latn

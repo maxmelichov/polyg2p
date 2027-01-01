@@ -1,12 +1,8 @@
-// Pali, the language of the Theravada canon, in roman letters with diacritics (ISO 15919 / PTS) and in Devanagari.
-// Sources: en.wikipedia.org Pali (read 2026-12-22): the sound of every letter, vowel length, niggahita, the alphabet. Number words:
-// C. Duroiselle, "A Practical Grammar of the Pali Language", chapter VIII (vipassana.info/chpt08.htm) and A. P. Buddhadatta, "The New
-// Pali Course", part I, §57 (cardinals up to 100, 1000, satasahassaṃ, koṭi, the sandhi of 26, 32, 33, 84); hundreds and more with
-// adhika "plus" in front, as in the Pali Text Society dictionary (paññāsādhikāni pañca satāni 550). The compounds these lists leave
-// out are built by their rule, unit before the ten; the joined forms with adhika follow the vowel sandhi and are not from a list.
-// Every letter is read. a is ɐ, ā aː; e and o are long in an open syllable; every vowel is short before two consonants. ṃ is ŋ, the
-// traditional reading (first a nasal vowel); r is ɻ, c j t͡ʃ d͡ʒ, v ʋ. The readings of Sri Lanka, Burma and Thailand differ. No source states a
-// word stress: none is written.
+// Pali, the language of the Theravada canon, in roman letters with diacritics (ISO 15919 / PTS) and in Devanagari. Number words: hundreds and more with adhika
+// "plus" in front, as in the Pali Text Society dictionary (paññāsādhikāni pañca satāni 550). The compounds these lists leave out are built by their rule, unit
+// before the ten; the joined forms with adhika follow the vowel sandhi and are not from a list.
+// Every letter is read. a is ɐ, ā aː; e and o are long in an open syllable; every vowel is short before two consonants. ṃ is ŋ, the traditional reading (first a
+// nasal vowel); r is ɻ, c j t͡ʃ d͡ʒ, v ʋ. The readings of Sri Lanka, Burma and Thailand differ. No source states a word stress: none is written.
 name = Pali
 alias = pi pli-latn pi-in
 script = Latn

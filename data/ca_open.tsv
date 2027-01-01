@@ -1,5 +1,5 @@
-# Catalan: open/closed quality of unaccented stressed e/o by ending (derived from Wiktionary Central transcriptions; aggregate counts only)
-# key = [preceding letter] stressed vowel + following letters ('#' = word end), open ratio, count
+# Catalan: open/closed quality of unaccented stressed e/o by ending (aggregate counts only) key = [preceding letter] stressed vowel + following letters ('#' =
+# word end), open ratio, count
 #e	0.36	96
 #eb	0.67	3
 #ef	0.00	3

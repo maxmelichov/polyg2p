@@ -1,12 +1,11 @@
-// Guambiano, Misak (Namtrik, Wampi-misamera-wam; Cauca, Colombia). Two spellings are read: the present one, one letter for one phoneme (p t k tr ts ch s sr sh m n ñ l ll r w y, a e i
-// ø u; ø also typed ɵ ѳ), and the one of printed texts, which writes the voiced variants (b d g gu, rr for the voiced tr).
+// Guambiano, Misak (Namtrik, Wampi-misamera-wam; Cauca, Colombia). Two spellings are read: the present one, one letter for one phoneme (p t k tr ts ch s sr sh m
+// n ñ l ll r w y, a e i ø u; ø also typed ɵ ѳ), and the one of printed texts, which writes the voiced variants (b d g gu, rr for the voiced tr).
 // tr = [ʈ͡ʂ], sr = [ʂ], sh = [ʃ], ts = [t͡s], ll = [ʎ], ø = [ə], kw and cu gu before a = [kʷ ɡʷ].
-// The voiceless letters p t k tr ch ts are voiced after a nasal; p k tr ch are voiced fricatives between vowels, p k voiceless ones at the end of a word, where r is voiceless.
-// k is palatal before i and e. [t] between vowels stays. The spelling hides these variants and the stress, for which no rule was found: only a written accent is marked.
-// Sources: es.wikipedia "Idioma guambiano" (letters with sounds, variants by position); T. Branks and J. Branks, "Fonología del guambiano" (Sistemas fonológicos de idiomas
-// colombianos 2, 1973; in Spanish: chapter 9, the older spelling, https://archive.org/details/rosettaproject_gum_ortho-1); Wikipedia "Guambiano language" ([ə]).
-// Numbers: 1 to 5 before a noun, and Spanish from 6 on, after T. Branks in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Guambiano").
-// 0 and the numbers above 5 are read in Spanish; this is our choice, no source for the language says so.
+// The voiceless letters p t k tr ch ts are voiced after a nasal; p k tr ch are voiced fricatives between vowels, p k voiceless ones at the end of a word, where r
+// is voiceless.
+// k is palatal before i and e. [t] between vowels stays. The spelling hides these variants and the stress, for which no rule was found: only a written accent is
+// marked.
+// 0 and the numbers above 5 are read in Spanish; this is our choice.
 name = Guambiano
 alias = misak namtrik gum-co
 script = Latn

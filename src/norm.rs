@@ -252,21 +252,19 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("piem", "piemēram"), ("t.i", "tas ir"), ("u.tml", "un tamlīdzīgi"), ("utml", "un tamlīdzīgi"), ("tml", "tamlīdzīgi"), ("u.c", "un citi"), ("utt", "un tā tālāk"),
             ("p.m.ē", "pirms mūsu ēras"), ("sk", "skatīt"), ("plkst", "pulksten"),
         ],
-        // the Afrikaans Wikipedia, "Afkorting": an abbreviation is always read in full; "Anno Domini" (v.C., n.C.); en.wiktionary (mnr. mev. a.g.v. i.p.v.)
+        // an abbreviation is always read in full; "Anno Domini" (v.C., n.C.)
         Lang::Af => &[
             ("bv", "byvoorbeeld"), ("ens", "ensovoorts"), ("asb", "asseblief"), ("mnr", "meneer"), ("mev", "mevrou"),
             ("bl", "bladsy"), ("d.w.s", "dit wil sê"), ("m.a.w", "met ander woorde"),
             ("a.g.v", "as gevolg van"), ("i.p.v", "in plaas van"),
             ("n.c", "na Christus"), ("v.c", "voor Christus"), ("etc", "et cetera"),
-            // the list of the Afrikaans Wikipedia, "Afkorting"
             ("a.s", "aanstaande"), ("jl", "jongslede"), ("e.a", "en ander"), ("e.d", "en dergelike"), ("e.d.m", "en dergelike meer"),
             ("afd", "afdeling"), ("afb", "afbeelding"), ("fig", "figuur"),
-            // the Afrikaans Wiktionary; genl.: Wikipedia, as above
             ("n.v.t", "nie van toepassing"), ("vm", "voormiddag"), ("nm", "namiddag"), ("genl", "generaal"),
         ],
         // "Abreviacions", Generalitat de Catalunya, Direcció General de Política Lingüística
         Lang::Ca => &[("sr", "senyor"), ("sra", "senyora"), ("srs", "senyors"), ("sres", "senyores")],
-        // the Esperanto Wikipedia, "Mallongigo"; d-ro, s-ro: `bare_abbrev`
+        // d-ro, s-ro: `bare_abbrev`
         Lang::Eo => &[
             ("ktp", "kaj tiel plu"), ("k.t.p", "kaj tiel plu"), ("ekz", "ekzemple"), ("t.e", "tio estas"), ("t.n", "tiel nomata"), ("k.a", "kaj aliaj"),
             ("k.c", "kaj ceteraj"), ("k.s", "kaj similaj"), ("i.a", "inter alie"), ("a.k", "antaŭ Kristo"), ("p.k", "post Kristo"), ("prof", "profesoro"),
@@ -274,13 +272,11 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("bv", "bonvolu"), ("mln", "milionoj"), ("mld", "miliardoj"),
         ],
         Lang::Uz => &[("dr", "doktor"), ("tel", "telefon"), ("h.k", "hokazo"), ("mln", "million"), ("mlrd", "milliard")],
-        // the Kazakh Wikipedia, "Қысқарған сөздер"
         Lang::Kk => &[("т.с.с", "тағы сол сияқты"), ("мыс", "мысалы")],
-        // en.wiktionary, "Latin abbreviations"; the praenomina before a name: `bare_pass`
+        // the praenomina before a name: `bare_pass`
         Lang::La => &[("etc", "et cetera"), ("a.c.n", "ante Christum natum"), ("p.c.n", "post Christum natum"), ("a.d", "anno Domini"), ("i.e", "id est"), ("e.g", "exempli gratia")],
         Lang::Sq => &[("dmth", "domethënë"), ("tel", "telefon")],
         Lang::Tl => &[("n.u", "ng umaga"), ("n.h", "ng hapon"), ("n.g", "ng gabi")],
-        // the Luxembourgish Wikipedia, "Ofkierzung"
         Lang::Lb => &[
             ("z.b", "zum Beispill"), ("asw", "an sou weider"), ("d.h", "dat heescht"), ("a.d.r", "an der Reegel"), ("ë.a", "ënner anerem"),
             ("etc", "et cetera"),
@@ -438,7 +434,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Da => matches!(key, "dr" | "frk" | "prof"),
         Lang::Eo => matches!(key, "dr" | "prof"),
         Lang::Kk => key == "др",
-        // (gl, ast, an: D. Xosé)
+        // (gl, ast, an)
         _ => key == "dr" || key == "d" && lang.rule_file().is_some(),
     }
 }
@@ -1022,7 +1018,7 @@ fn expand_abbrevs(text: &str, lang: Lang) -> Option<String> {
                     j += 1;
                 }
                 let next = chars.get(j).copied();
-                // capital initials (E.A. Poe, M.I.T.) are not a several-part abbreviation; before a number they are an era (M.Ö. 500)
+                // capital initials are not a several-part abbreviation; before a number they are an era (M.Ö. 500)
                 if k.contains('.') && !(lang == Lang::Tr && k == "a.ş") && k.split('.').all(|p| p.chars().count() == 1) && !chars[i..*end].iter().any(|c| c.is_lowercase()) && !next.is_some_and(|c| c.is_ascii_digit()) {
                     continue;
                 }
@@ -1264,8 +1260,7 @@ pub(crate) fn unit_after(chars: &[char], i: usize, lang: Lang, num: &str, start:
     if klen == 1 && !single_letter_unit_ok(chars, i, j, end, lang, start) {
         return None;
     }
-    // es En 2021 ha llovido, it Nel 2021 ha vinto, sq 12 ha drekë (the verb), hu Csak 5 ha jól emlékszem (if): hectares at the end of a
-    // clause, in 1500 ha de bosque and 5 ha föld
+    // hectares at the end of a clause, in 1500 ha de bosque and 5 ha föld
     if k == "ha" && matches!(lang.base(), Lang::Es | Lang::It | Lang::Ca | Lang::Hu | Lang::Sq) {
         let next: String = chars[end..].iter().skip_while(|c| c.is_whitespace()).take_while(|c| c.is_alphanumeric()).collect();
         let year = num.len() == 4 && num.parse::<u32>().is_ok_and(|y| (1900..2100).contains(&y));
@@ -1379,7 +1374,7 @@ fn single_letter_unit_ok(chars: &[char], num_end: usize, unit_start: usize, end:
     if lang == Lang::En {
         return unit_start > num_end && clause_end;
     }
-    // (cs s is also with, V and pl W begin a sentence: ve 2 s Petrem, 2005 V Praze)
+    // (cs s is also with, V and pl W begin a sentence)
     let preposition = match lang {
         Lang::Ru => 'с',
         Lang::Cs | Lang::Sk | Lang::Sl => if chars[unit_start] == 'V' { 'V' } else { 's' },
@@ -1548,8 +1543,7 @@ fn suffix_ordinal(lang: Lang, n: u32, sfx: &str) -> Option<String> {
     Some(if head > 0 { format!("{head} {word}") } else { word })
 }
 
-/// Spanish, Portuguese and Italian ordinals from 11 to 9999, the forms of the Unicode CLDR (common/rbnf es, pt, it); undécimo and
-/// duodécimo are those of the dictionary of the Academy (Wikcionario).
+/// undécimo and duodécimo are those of the dictionary of the Academy (Wikcionario).
 fn ord_large(lang: Lang, n: u32, fem: bool, apocope: bool) -> Option<String> {
     if !(11..10_000).contains(&n) {
         return None;
@@ -1780,7 +1774,7 @@ pub(crate) fn nl_ordinal(n: u32) -> Option<String> {
     })
 }
 
-/// Afrikaans: vierde, twintigste, een en twintigste, honderd en eerste (number list of Wiktionary).
+/// Afrikaans: vierde, twintigste, een en twintigste, honderd en eerste.
 fn af_ordinal(n: u32) -> Option<String> {
     let mut w = crate::num::cardinal(n as u128, Lang::Af);
     let last = w.pop()?;
@@ -2754,7 +2748,7 @@ fn numeric_pass(text: &str, lang: Lang) -> Option<String> {
                 Lang::Nl | Lang::Af => {
                     for s in ["ste", "de", "e"] {
                         if sfx(s) {
-                            // 1e, 2e, 19e, 20e, 69e (Nederlandse Taalunie, quoted in nl.wikipedia.org Rangtelwoord)
+                            // 1e, 2e, 19e, 20e, 69e (Nederlandse Taalunie)
                             let ok = base == Lang::Af || match s { "ste" => v >= 8, "de" => v >= 3, _ => true };
                             if ok {
                                 rep = if base == Lang::Af { af_ordinal(v) } else { nl_ordinal(v) }.map(|w| (w, e1 + s.len()));
@@ -3107,7 +3101,7 @@ fn bare_pass(text: &str, lang: Lang) -> Option<String> {
                 Some('.') => !indic && !matches!(lang, Lang::Da | Lang::Sv) && !chars.get(e + 1).is_some_and(|c| c.is_alphanumeric()),
                 Some(c) => !joins(*c),
             };
-            if let Some(v) = bare_abbrev(lang, &w).filter(|_| free) {
+            if free && let Some(v) = bare_abbrev(lang, &w) {
                 out.extend(&chars[copied..i]);
                 out.push_str(v);
                 copied = e;

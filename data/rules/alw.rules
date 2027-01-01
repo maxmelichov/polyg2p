@@ -1,13 +1,12 @@
 // Alaba (Halaba, Alaaba, Kabeena; Ethiopia) in the Ethiopic script.
-// Sources, read 2026-12-23: https://ru.wikipedia.org/wiki/Алаба-кабеена: the table of the letters with six orders, ä u i a e o, and ዐ as ʔ.
-// https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Alaba.htm (data of G. Schneider-Blum): the sounds, five vowels a e i o u, short and long, and the
-// number words in IPA, which stand in published texts as መቱ matú 1, ለሙ lamú 2, ሾሎ ʃɔːlú 4, ኦንቱ ʔɔntú 5, ለመለ lamalá 7, ቶነ ለሙ tɔnáa lamú 12, ሰጁ sad͡ʒd͡ʒú 30, ጥብተ tʼebbíta 100.
 // So the first order (ä) is a like the fourth. e o are ɛ ɔ in that source, given as e o here. The script shows neither long vowels nor long consonants.
-// The sixth order is missing in the table, but one letter in four of the texts is of it. It is read as in the table for Kambaata, the nearest relative
-// (the common value of the script; no source for Alaba gives it), with i for ɨ, which Alaba does not have. Where it is nothing is our own rule: at the end of a word, and between VC and CV.
+// The sixth order is missing in the table, but one letter in four of the texts is of it. It is read as in the table for Kambaata, the nearest relative (the
+// common value of the script; no source for Alaba gives it), with i for ɨ, which Alaba does not have. Where it is nothing is our own rule: at the end of a word,
+// and between VC and CV.
 // አ, also missing, is ʔ as there; ኘ ɲ, ሐ ሠ ኸ ኀ h s h h, ጸ ፀ sʼ, ቨ v, in names and loans, are the common values of the script.
 // Not in the spelling: the pitch accent.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Alaba.htm: 1 to 29, the tens, 100, 200, 1000 and 2000; written in the letters that give the sounds of the list, for 4 and 100 not those of the texts (ሾሎ, ጥብተ). Everything else, zero too, is read in Amharic (our choice, no source for the language says so).
+// Numbers: 1 to 29, the tens, 100, 200, 1000 and 2000; written in the letters that give the sounds of the list, for 4 and 100 not those of the texts (ሾሎ, ጥብተ).
+// Everything else, zero too, is read in Amharic (our choice).
 name = Alaba
 alias = halaba alaaba kabeena
 script = Ethi

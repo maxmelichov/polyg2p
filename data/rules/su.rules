@@ -1,6 +1,4 @@
-// Sundanese (Latin spelling EBS, 1988), the Priangan (Bandung) standard.
-// Sources: Wikipedia "Sundanese language" (spelling, vowels, consonants); Müller-Gotama 2001 as cited there; Google
-// language-resources su/data/lexicon.tsv (Apache 2.0) as the development list and for the exceptions below. Number words: CLDR.
+// Sundanese, the Priangan (Bandung) standard.
 // What the spelling does not show: hardly anything. é is e, plain e is ə, eu is the unrounded back vowel (ɤ in Bandung).
 // Texts without the accent of é, and loans, are read with ə; a list of frequent words corrects that.
 name = Sundanese
@@ -84,7 +82,7 @@ kg kilˈoɡram
 cm sentimˈetər
 rp rupˈiah
 sarebu sarˈebu
-// frequent words written without the accent of é, from the lexicon of Google language-resources (Apache 2.0; see NOTICE)
+// frequent words written without the accent of é
 advent ˈadfent
 aldehid aldˈehid
 aldehida aldehˈida
@@ -299,7 +297,6 @@ y = je
 z = zet
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre (méter, miliméter, léter)
 km = kilométer
 m = méter
 cm = séntiméter

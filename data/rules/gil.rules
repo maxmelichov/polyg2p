@@ -1,14 +1,11 @@
-// Gilbertese (te taetae ni Kiribati), the present spelling with doubled letters for length.
-// Sources: Wikipedia "Gilbertese language" (phonology, alphabet). Numbers: S. Harrison in E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Kiribati": tens with a long vowel (uabwii), 1000 tengaa, 2000 uongaa; 3000 to 9000 are built with the same prefixes as the tens.
-// b is p, bw pʷ, mw mʷ, ng ŋ, w βʷ (written β); t is s before i. i, u before a more open vowel are written j, w at the start of a word
-// or after a vowel. Stress: the loudest mora is the last but one (Blevins and Harrison 1999, "Trimoraic feet in Gilbertese", in
-// V. Martínez-Paricio, ROA 1304, section 6.2: kamˈea, atˈuu, pukˈin); a nasal at the end is a mora, so a closed last syllable has the stress, as in
-// S. J. Lee and T. Timee, "Aspects of the Kiribati grammar" (ICU). The high pitch one mora earlier and the feet of longer words are not written.
+// Gilbertese (te taetae ni Kiribati), the present spelling with doubled letters for length. Numbers: tens with a long vowel (uabwii), 1000 tengaa, 2000 uongaa;
+// 3000 to 9000 are built with the same prefixes as the tens.
+// b is p, bw pʷ, mw mʷ, ng ŋ, w βʷ (written β); t is s before i. i, u before a more open vowel are written j, w at the start of a word or after a vowel. Stress:
+// the loudest mora is the last but one (kamˈea, atˈuu, pukˈin); a nasal at the end is a mora, so a closed last syllable has the stress. The high pitch one mora
+// earlier and the feet of longer words are not written.
 name = Gilbertese
 alias = kiribati gil-ki
 script = Latn
-gold = wikt_gil
 status = indicative
 apostrophe = ʼ
 decimal = boini

@@ -1,12 +1,8 @@
-// Jewish Aramaic (Targum, Talmud, liturgy) in the square script WITH vowel points: the reading of the Tiberian signs, not the
-// Ashkenazi or Sephardi school pronunciations. Sources of the values: Wikipedia "Aramaic alphabet" (consonants, hard and soft
-// b g d k p t), "Tiberian vocalization" (vowel signs, dagesh, mappiq; the same signs in Biblical Aramaic), "Aramaic" (vowels: the long a is
-// [ɑ] or tends to [ɔ]). The qamats is ɑ here: the Tiberian table has ɔ, the word list writes ɑ in nine words of ten. The sheva is ə, [ă] in
-// the table. Checked against the dev part of the gold (kaikki.org extract). An unpointed word comes out as consonants.
-// b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of
-// a word, after another sheva and under a long consonant. Stress on the last syllable. Vowel length is not written.
-// Numbers: the Wiktionary number module for Aramaic and the Wiktionary entries (masculine forms; חְדַעְסַר 11,
-// תְּרֵעְסַר 12, תְּלָתִין 30, מאתן 200); 300 to 900 are two words here, one word there.
+// Jewish Aramaic (Targum, Talmud, liturgy) in the square script WITH vowel points: the reading of the Tiberian signs, not the Ashkenazi or Sephardi school
+// pronunciations. The qamats is ɑ here: the Tiberian table has ɔ, the word list writes ɑ in nine words of ten. The sheva is ə, [ă] in the table. An unpointed
+// word comes out as consonants.
+// b g d k p t without a dagesh are v ɣ ð x f θ, a dagesh after a vowel is a long consonant, the sheva is ə at the start of a word, after another sheva and under
+// a long consonant. Stress on the last syllable. Vowel length is not written.
 name = Aramaic (Jewish, pointed)
 alias = arc jpa tmr
 script = Hebr

@@ -1,11 +1,11 @@
 // Nyabwa (Niaboua; Côte d'Ivoire).
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Niaboua" (sound of each letter: bh ɓ, c j are palatal stops c ɟ, ng ŋ, ny ɲ, r a form of l; vowel + n nasal but for e and o;
-// tone signs before the syllable); J. Bentinck, "Etude phonologique du Niaboua" (Abidjan 1978, tables); French Wikipedia "Nyabwa (langue)" (alphabet, tone signs).
+// Letters and sounds: bh ɓ, ng ŋ, ny ɲ.
 // Tone signs before a syllable: ˮ or two apostrophes very high ˥, one apostrophe high ˦, no sign mid (no sign here either), - low ˨.
 // The sign is written after the vowels of its syllable. A hyphen inside a word is the low sign of the next syllable.
-// Numbers: J. Bentinck in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyabwa", in the spelling with the tones of the list: fives, tens, twenties, a word for 400 (1000 is twice 400, twice 100).
-// 101 to 199 go by twenties (100 is five twenties), 201 to 399 are 200 (ten twenties) and the rest, or 220 (eleven twenties) would sound like 201; from 400 up by four hundreds. The numbers 6 to 9 in the twenties are as after ten.
-// 0 and the numbers above 8,000 are read in French; this is our choice, no source for the language says so.
+// Numbers: fives, tens, twenties, a word for 400 (1000 is twice 400, twice 100).
+// 101 to 199 go by twenties (100 is five twenties), 201 to 399 are 200 (ten twenties) and the rest, or 220 (eleven twenties) would sound like 201; from 400 up by
+// four hundreds. The numbers 6 to 9 in the twenties are as after ten.
+// 0 and the numbers above 8,000 are read in French; this is our choice.
 name = Nyabwa
 alias = niaboua nyaboa nyabwa
 script = Latn

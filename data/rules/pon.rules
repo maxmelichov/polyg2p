@@ -1,12 +1,10 @@
 // Pohnpeian (lokaiahn Pohnpei).
-// Sources: Wikipedia "Pohnpeian language" (spelling, sounds, assimilation, numerals); Wiktionary, number list for Pohnpeian; 0 is "not".
-// h marks a long vowel, oa is ɔ, d is t and t the laminal t̻, s is sʲ, pw pʷ, mw mʷ. e is written ɛ; the spelling does not show the
-// closer e. Glides between vowels that the spelling leaves out are added (diar tijɐr, moul mowul). n takes the place of a
-// following p, k. Stress on a last syllable that is long or closed, else on the penult.
+// h marks a long vowel, oa is ɔ, d is t and t the laminal t̻, s is sʲ, pw pʷ, mw mʷ. e is written ɛ; the spelling does not show the closer e. Glides between
+// vowels that the spelling leaves out are added (diar tijɐr, moul mowul). n takes the place of a following p, k. Stress on a last syllable that is long or
+// closed, else on the penult.
 name = Pohnpeian
 alias = pon-fm ponapean
 script = Latn
-gold = wikt_pon
 status = indicative
 apostrophe = ʼ
 decimal = poaint

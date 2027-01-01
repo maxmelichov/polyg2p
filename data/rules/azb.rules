@@ -1,8 +1,6 @@
-// South Azerbaijani in the Arabic script (spelling of Varlıq magazine and the 2001 orthography seminars). [pre] writes the word in
-// the Latin spelling of North Azerbaijani, and az reads it, with its numbers and its stress; so q is [ɡ] (southern dialects [ɢ])
-// and ç c are [t͡ʃ d͡ʒ] (Tabriz [t͡s d͡z]).
-// Letters: en.wikipedia.org/wiki/Azerbaijani_alphabet, "Arabic script" (after Heyat 2001). ۇ ۆ ؤ ئ وْ are u ü ö e o. Three things are
-// left open by the spelling and are worked out here:
+// South Azerbaijani in the Arabic script (spelling of Varlıq magazine and the 2001 orthography seminars). [pre] writes the word in the Latin spelling of North
+// Azerbaijani, and az reads it, with its numbers and its stress; so q is [ɡ] (southern dialects [ɢ]) and ç c are [t͡ʃ d͡ʒ] (Tabriz [t͡s d͡z]). ۇ ۆ ؤ ئ وْ are u ü
+// ö e o. Three things are left open by the spelling and are worked out here:
 // - ə is written ه in an open syllable, not in a closed one or in the first: گله‌جک gələcək. It is put where a consonant would
 //   otherwise belong to no syllable; words such as طرف, whose consonants could stand without it, may come out wrong.
 // - ی is i or ı, by the harmony with the other vowels; at the start of a word ı only beside غ ق خ.
@@ -72,7 +70,7 @@ LF = ａ ｂ ｃ ｄ ｅ ｆ ｇ ｈ ｉ ｊ ｋ ｌ ｍ ｎ ｏ ｐ ｑ ｒ ｓ
 آذربا > azərba / #_
 د(و|ۆ|ۇ)نیا > dünya / #_
 حیات > həyat / #_
-قئید > qeYd / #_   // the spelling with ئ before ی: fa.wikipedia.org, الفبای ترکی آذربایجانی
+قئید > qeYd / #_
 کیلو > kilo / #_
 متر > metR / _# | _[یل]
 // vowels with their own sign
@@ -197,6 +195,5 @@ W > u
 {LF} > {LA}
 
 [units]
-// words: as the Azerbaijani Wikipedia in this script writes them
 km = کیلومتر
 m = متر

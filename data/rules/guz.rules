@@ -1,13 +1,10 @@
 // Gusii (Ekegusii, Kenya).
-// Sources: W. H. Whiteley, A Practical Introduction to Gusii (1956), "The sounds", "Orthography" and section 8 (numerals); "Ekegusii", Minority-Minoritized
-// Languages and Cultures Project, Texas State University (2022), 3.1 to 3.2.7 (letters with IPA and examples); Wikipedia "Gusii language" (sounds, alphabet).
 // b g are the fricatives β ɣ and stops after a nasal; r is a tap; ng' is ŋ.
-// The language has seven vowels, the common spelling five: e and o stand for e or ɛ, o or ɔ, and only the word decides. They are read e o. ë ö of the
-// alphabet with extra letters are read ɛ ɔ, the two vowels that the five letters lack; no page says so in words.
+// The language has seven vowels, the common spelling five: e and o stand for e or ɛ, o or ɔ, and only the word decides. They are read e o. ë ö of the alphabet
+// with extra letters are read ɛ ɔ, the two vowels that the five letters lack; no page says so in words.
 // A double vowel is long. Tone is not in the spelling and is not written.
-// Numbers: Whiteley, and D. O. Ongarora in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gusii", whose IPA gives the vowels;
-// they are written here with ɛ ɔ. The million is the English loan.
-// 501 to 599, 5,001 to 5,999 and 10,001 to 999,999 are read in Swahili; this is our choice, no source for the language says so.
+// Numbers: they are written here with ɛ ɔ. The million is the English loan.
+// 501 to 599, 5,001 to 5,999 and 10,001 to 999,999 are read in Swahili; this is our choice.
 name = Gusii
 alias = ekegusii kisii guz-ke
 script = Latn

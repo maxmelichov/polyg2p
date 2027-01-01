@@ -1,13 +1,10 @@
-// Marshallese (Kajin M̧ajeļ), the new spelling (ļ m̧ ņ n̄ o̧, also typed ḷ ṃ ṇ ñ ọ); the old mission spelling is read with the same letters.
-// Sources: Wikipedia "Marshallese language" (sounds, spelling, assimilation, voicing); number words: B. W. Bender in E. Chan, "Numeral Systems of the World's Languages",
-// "Marshallese" (1 to 100, 200, 1000); zero, the hundreds from 300 on and %: Marshallese-English Dictionary (ling.lll.hawaii.edu/dicts/MOD). The surface sounds are written, not the
-// abstract four vowels: b pˠ, p pʲ, j tʲ, t tˠ, d rʲ; stops are voiced between voiced sounds inside a word (j is zʲ), a doubled one is not.
-// The spelling does not tell the two mid heights apart (e ɛ, ō ɤ ʌ, o ɔ): one of each is written. The short vowels between consonants of different
-// places are not spelled and not written. No rule of word stress is given there, so none is written.
+// Marshallese (Kajin M̧ajeļ), the new spelling (ļ m̧ ņ n̄ o̧, also typed ḷ ṃ ṇ ñ ọ); the old mission spelling is read with the same letters. The surface sounds
+// are written, not the abstract four vowels: b pˠ, p pʲ, j tʲ, t tˠ, d rʲ; stops are voiced between voiced sounds inside a word (j is zʲ), a doubled one is not.
+// The spelling does not tell the two mid heights apart (e ɛ, ō ɤ ʌ, o ɔ): one of each is written. The short vowels between consonants of different places are not
+// spelled and not written. No rule of word stress is given there, so none is written.
 name = Marshallese
 alias = kajin-majel mh mh-mh
 script = Latn
-gold = mah_latn_narrow
 apostrophe = ʼ
 thousands = ,
 

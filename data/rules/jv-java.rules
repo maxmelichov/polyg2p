@@ -1,14 +1,12 @@
-// Javanese in Aksara Jawa (hanacaraka). The script writes what the Latin spelling leaves out: taling (é, è) and pepet (ə)
-// are different signs, and the dental and retroflex stops have letters of their own. The [pre] rules turn the aksara into
-// the Latin spelling with é for taling and ê for pepet, and the rules of jv.rules read that.
+// Javanese in Aksara Jawa (hanacaraka). The script writes what the Latin spelling leaves out: taling (é, è) and pepet (ə) are different signs, and the dental and
+// retroflex stops have letters of their own. The [pre] rules turn the aksara into the Latin spelling with é for taling and ê for pepet, and the rules of jv.rules
+// read that.
 // ꦲ is h between vowels and only carries the vowel at the start of a word (modern pronunciation: ꦲꦫ "ara").
-// Sources: Wikipedia "Javanese script" and "Javanese orthography".
 name = Javanese (Aksara Jawa)
 script = Java
 include = jv
 decimal = ꦏꦺꦴꦩ
 minus = ꦩꦶꦤ꧀
-gold = jav_java_broad
 
 [classes]
 K  = ꦏ ꦑ ꦐ ꦒ ꦓ ꦔ  ꦕ ꦖ ꦗ ꦙ ꦚ  ꦘ  ꦛ  ꦜ  ꦝ  ꦞ  ꦟ ꦠ ꦡ ꦢ ꦣ ꦤ ꦥ ꦦ ꦧ ꦨ ꦩ ꦪ ꦫ ꦬ ꦭ ꦮ ꦯ ꦰ ꦱ ꦲ
@@ -18,7 +16,7 @@ VS = ꦴ ꦶ ꦷ ꦸ ꦹ ꦺ ꦻ ꦼ ꦽ ꦾ ꦿ ꧀ ꦵ
 F  = f v z sy '
 
 [map]
-// one sign (taling) stands for é and è: it is ɛ before an open syllable with i, u and before ə (mɛri; id.wikipedia.org "Bahasa Jawa", Vokal)
+// one sign (taling) stands for é and è: it is ɛ before an open syllable with i, u and before ə (mɛri)
 é > ɛ / _{ON}[iu]# | _{ON}[iu]{ON}{V} | _{ON}ê
 o > ɔ / _{ON}ê
 

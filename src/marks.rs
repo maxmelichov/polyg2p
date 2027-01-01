@@ -2,11 +2,6 @@
 //! read: mixed fractions (`3½ hours`, `2 1/2 tazas`), the halves, thirds and quarters of the languages without a reader of
 //! their own for them, ranges before a noun (`2-3 Tage`), clock ranges (`9:00-17:00`), scores and ratios (`3:1`), and
 //! ranges of weekdays (`Mo.-Fr.`).
-//!
-//! Sources of the words: English Wiktionary, translation tables of "half", "one and a half", "third", "quarter",
-//! "three-quarters" and the entries साढ़े, सवा, पौने, साढे, সাড়ে, দেড়, અઢી, అర, അര, ಅರ್ಧ, முக்கால், മുക്കാൽ, ግማሽ, rưỡi, uhhafu,
-//! isiqingatha, theluthi, robo, កន្លះ, ခွဲ (facts, no text copied); weekday names and their short forms: Unicode CLDR
-//! (common/main, Unicode-3.0).
 
 use crate::chars::{any_byte, has_digit};
 use crate::cursor::Cursor;
@@ -192,7 +187,7 @@ fn score(lang: Lang) -> (&'static str, bool) {
 }
 
 /// Prepositions that follow a score, not a counted noun: `perdu 1-3 contre Lyon`.
-const NOT_COUNTED: &[&str] = &["gegen", "contre", "face", "contra", "contro", "in", "im", "en", "em", "au", "à", "a", "al", "ante", "för", "mot", "mod", "tegen", "und", "et", "y", "e", "i", "și", "și", "och", "og", "proti", "oder", "ou", "o"];
+const NOT_COUNTED: &[&str] = &["gegen", "contre", "face", "contra", "contro", "in", "im", "en", "em", "au", "à", "a", "al", "ante", "för", "mot", "mod", "tegen", "und", "et", "y", "e", "i", "și", "och", "og", "proti", "oder", "ou", "o"];
 
 struct Week {
     lang: Lang,

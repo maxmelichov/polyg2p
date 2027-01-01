@@ -1,8 +1,8 @@
 // Mag-Indi Ayta (Pampanga and Zambales, Philippines), Latin spelling.
-// Sources: Wikipedia "Indi language" (sounds, after R. Stone, Introduction to Ayta Mag-Indi Orthography, 2017); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Ayta Mag-Indi" (transcribed); Wikipedia "Filipino orthography" (ng, hyphen).
-// Four vowels: a, i, u, and ê for ɨ (anêm); the circumflex is a vowel letter here, not a glottal stop. The hyphen is the glottal stop after a consonant; before a first vowel it is not written and is added.
+// Four vowels: a, i, u, and ê for ɨ (anêm); the circumflex is a vowel letter here, not a glottal stop. The hyphen is the glottal stop after a consonant; before a
+// first vowel it is not written and is added.
 // At the end of a word it is not written. No rule for the stress was found: none is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Mag-Indi Ayta
 alias = ayta-mag-indi indi-ayta blx-ph
 script = Latn

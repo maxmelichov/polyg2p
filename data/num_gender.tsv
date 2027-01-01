@@ -1,5 +1,6 @@
-# Which form of 2, 3, 4 ... a counted noun takes, by its ending (longest match; ^ = the whole word): f feminine nominative plural, p masculine personal nominative plural, q masculine personal genitive / accusative plural, - other. bg lt mk pt ro sr (hr and bs too) have no default: a word that no row covers, or that has x, says nothing; n is the neuter after 1.
-# tools/num_gender.py. pl: learned from SGJP (BSD-2-Clause, sgjp.pl). uk be cs sk: from the forms of the same stem in Tatoeba (CC BY) and, for uk be sk, Common Voice (CC0) sentences. bg lt mk pt ro sr (f the feminine form of 1 and 2, - the other): Tatoeba sentences.
+# Which form of 2, 3, 4 ... a counted noun takes, by its ending (longest match; ^ = the whole word): f feminine nominative plural, p masculine personal
+# nominative plural, q masculine personal genitive / accusative plural, - other. bg lt mk pt ro sr (hr and bs too) have no default: a word that no row covers, or
+# that has x, says nothing; learned from SGJP (BSD-2-Clause, sgjp.pl).
 be		f
 be	'ёмы	-
 be	^абаранкі	-
@@ -9138,7 +9139,6 @@ uk	ітери	f
 uk	іті	-
 uk	ічали	f
 uk	іщі	-
-# The units of src/units: Unicode CLDR, common/main, units, gender (tools/cldr_unit_rows.py).
 uk	^кілометр	-
 uk	^кілометри	-
 uk	^кілометрів	-

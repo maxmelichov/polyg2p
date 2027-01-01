@@ -1,12 +1,10 @@
-// Inari Sámi, official spelling of 1996. á and ä are both [æ] as in the language of today, b d g are voiced, z and ž are the
-// voiced affricates. Not in the spelling: half-long vowels and consonants, short and long diphthongs.
+// Inari Sámi, official spelling of 1996. á and ä are both [æ] as in the language of today, b d g are voiced, z and ž are the voiced affricates. Not in the
+// spelling: half-long vowels and consonants, short and long diphthongs.
 // Feet: in a word with an odd number of syllables the last two make a foot, so the last syllable but one is stressed too.
-// Sources: Wikipedia "Inari Sámi language", Wiktionary number list, Chan, Numeral Systems (number words).
 name = Inari Sámi
 script = Latn
 status = indicative
 minus = miinus
-gold = nelex_smn // tools/cldf_gold.py
 
 [classes]
 v = a â á ä e i o u y å ö

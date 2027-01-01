@@ -1,28 +1,17 @@
 //! Russian G2P: Cyrillic -> narrow IPA.
 //!
-//! A port of Russian-G2P (https://github.com/maxmelichov/Russian-G2P): the rules for one
-//! '+'-stress-marked word (Moscow norm, close to Wiktionary's ru-pron) and the sentence
-//! pipeline (text normalization, numbers, stress tiers). The words are identical to the
-//! Python original; sentences differ where docs/russian.md says so (`src/bin/ru_check.rs`
-//! and `tools/ru_parity.py` compare them).
+//! A port of Russian-G2P: the rules for one '+'-stress-marked word (Moscow norm) and the sentence pipeline (text normalization, numbers, stress tiers). The words
+//! are identical to the Python original; sentences can differ in numbers and abbreviations.
 //!
-//! RUAccent's two ONNX context models (homograph classifier and ё-tagger) are not
-//! ported as such; their decisions are learned by a small native student
-//! (`ru-ctx.g2p`, a character-level encoder run by `tagger.rs`, distilled with
-//! `tools/ru_distill.py` + `tools/train_ru.py`) which [`Russian::load`] picks up
-//! from the data directory (an int8 copy is built into the crate; `POLYG2P_RU_CTX=0`
-//! turns it off) and consults at exactly the points where Python calls
-//! the ONNX models ([`TaggerCtx`]). Other decisions can be injected through
-//! [`ContextModels`] ([`Russian::phonemize_with`]). Without any model the
-//! pipeline behaves as Python does when the model directories are missing
-//! (corpus prior for homographs, the все/всё rule).
-//! The legacy RUAccent+RUPhon engine for out-of-dictionary words is also absent
-//! (as in Python when `ruaccent`/`ruphon` are not importable): the suffix-analogy
-//! guess is used. Latin-script words go to an optional caller-supplied callback
-//! ([`Russian::with_latin`]) instead of eSpeak; without one they are dropped.
+//! RUAccent's two ONNX context models (homograph classifier and ё-tagger) are not ported as such; their decisions are learned by a small native student
+//! (`ru-ctx.g2p`, a character-level encoder run by `tagger.rs`) which [`Russian::load`] picks up from the data directory (an int8 copy is built into the crate;
+//! `POLYG2P_RU_CTX=0` turns it off) and consults at exactly the points where Python calls the ONNX models ([`TaggerCtx`]). Other decisions can be injected through
+//! [`ContextModels`] ([`Russian::phonemize_with`]). Without any model the pipeline behaves as Python does when the model directories are missing (corpus prior for
+//! homographs, the все/всё rule).
+//! The legacy RUAccent+RUPhon engine for out-of-dictionary words is also absent (as in Python when `ruaccent`/`ruphon` are not importable): the suffix-analogy
+//! guess is used. Latin-script words go to an optional caller-supplied callback ([`Russian::with_latin`]) instead of eSpeak; without one they are dropped.
 //!
-//! Lexicon files (all optional, in the directory given to [`Russian::load`]; build
-//! them from `ru_lexicon/*.tsv.gz` with `tools/ru_build_lex.py`):
+//! Lexicon files (all optional, in the directory given to [`Russian::load`]):
 //!
 //! | file                    | Python tier (`ru_lexicon/`) | value                         |
 //! |-------------------------|-----------------------------|-------------------------------|
@@ -41,7 +30,7 @@ use super::tagger::{Logits, Tagger};
 use std::cell::RefCell;
 use std::rc::Rc;
 
-/// The context student shipped with the crate (int8, 15 MB; see `tools/train_ru.py`).
+/// The context student shipped with the crate (int8, 15 MB).
 /// A `ru-ctx.g2p` in the data directory overrides it; `POLYG2P_RU_CTX=0` disables both.
 const RU_CTX_BUILTIN: &[u8] = include_bytes!("../data/ru-ctx.g2p");
 /// Its first look (`ru_glance.rs`).
@@ -52,15 +41,11 @@ pub(crate) const RU_GLANCE: &[u8] = include_bytes!("../data/ru-glance.g2p");
 // ===========================================================================
 
 const MONO_STRESSED: &[&str] = &["а", "ко", "ли", "на", "но", "о", "по", "при", "то", "хоть"];
-/// Prepositions are proclitics: they have no stress of their own and form one
-/// phonological word with the next word, so their vowel reduces like any
-/// pretonic vowel and their last consonant takes the voicing of the next sound
-/// (на столе́ [nə stɐlʲˈe], на сто́л [nɐ stoɫ], под окно́м [pəd ɐknˈom], от до́ма
-/// [ɐd dˈomə], в парк [f park], с дру́гом [z drˈuɡəm]; Аванесов, Русское
-/// литературное произношение, on предлоги; Wiktionary writes на [nə]/[nɐ]).
-/// `V` is the position-dependent vowel (ɐ right before the stressed syllable,
-/// else ə; a word-initial о is always ɐ), a final capital the assimilating
-/// obstruent. через/перед keep their own weak stress and only assimilate.
+/// Prepositions are proclitics: they have no stress of their own and form one phonological word with the next word, so their vowel reduces like any pretonic vowel
+/// and their last consonant takes the voicing of the next sound (на столе́ [nə stɐlʲˈe], на сто́л [nɐ stoɫ], под окно́м [pəd ɐknˈom], от до́ма [ɐd dˈomə], в парк
+/// [f park], с дру́гом [z drˈuɡəm]; Аванесов, Русское литературное произношение, on предлоги).
+/// `V` is the position-dependent vowel (ɐ right before the stressed syllable, else ə; a word-initial о is always ɐ), a final capital the assimilating obstruent.
+/// через/перед keep their own weak stress and only assimilate.
 const PROCLITICS: &[(&str, &str)] = &[
     ("на", "nV"), ("по", "pV"), ("о", "ɐ"), ("об", "ɐB"), ("обо", "ɐbV"), ("ко", "kV"), ("до", "dV"),
     ("от", "ɐT"), ("ото", "ɐtV"), ("со", "sV"), ("во", "vV"), ("под", "pVD"), ("подо", "pədV"), ("за", "zV"),
@@ -143,7 +128,7 @@ const GEM_PREFIXES: &[&str] = &[
     "пред", "под", "над", "без", "бес", "раз", "рас", "воз", "вос", "от", "из", "ис", "вз", "вс", "об", "в", "с",
 ];
 const CLUSTERS: &[(&str, &str)] = &[("стн", "сн"), ("здн", "зн"), ("стлив", "Ŝлив"), ("лнц", "нц"), ("рдц", "рц"), ("рдч", "рч"), ("рдсм", "рƬм"), ("горчичник", "горчишник"), ("помощник", "помошник"), ("помощниц", "помошниц"), ("двоечн", "двоешн"), ("прачечн", "прачешн"),
-    // sounds the Wiktionary development words drop: голландцы, истца; рентген, бюстгальтер, пастбище; спортсмен. The т of костлявый, растление, стлать is said
+    // голландцы, истца; рентген, бюстгальтер, пастбище; спортсмен. The т of костлявый, растление, стлать is said
     ("ндц", "нц"), ("нтц", "нц"), ("стц", "сц"), ("здц", "сц"), ("нтг", "нг"), ("стг", "сг"), ("стб", "сб"), ("ртсм", "рƬм"),
     ("бухгалт", "буΓалт"), ("чж", "Д"), ("циент", "циЭнт"),
 ];
@@ -305,9 +290,8 @@ fn stress_exceptions() -> &'static HashMap<&'static str, i64> {
     })
 }
 
-/// `data/ru_hom_single.tsv`: forms the homograph table lists with several candidates but that RUAccent itself reads
-/// with one stress in nearly every sentence (`tools/ru_single_stress.py`). The context student never decides such a
-/// form. Applies only where the homograph table is loaded.
+/// `data/ru_hom_single.tsv`: forms the homograph table lists with several candidates but that RUAccent itself reads with one stress in nearly every sentence. The
+/// context student never decides such a form. Applies only where the homograph table is loaded.
 const HOM_SINGLE_TSV: &str = include_str!("../data/ru_hom_single.tsv");
 
 fn hom_single() -> &'static HashMap<&'static str, i64> {
@@ -322,6 +306,83 @@ fn hom_single() -> &'static HashMap<&'static str, i64> {
             })
             .collect()
     })
+}
+
+/// `data/ru_usual_reading.tsv`: homographs and ё-homographs (двери, небо) the context models are not asked about. They always get
+/// the usual reading: with е where there is a form with ё (`.0`),
+/// with the stress on this vowel (`.1`; `None`: as in the other lists).
+const USUAL_READING_TSV: &str = include_str!("../data/ru_usual_reading.tsv");
+
+fn usual_reading() -> &'static HashMap<&'static str, (bool, Option<i64>)> {
+    static T: std::sync::OnceLock<HashMap<&'static str, (bool, Option<i64>)>> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        let rows = USUAL_READING_TSV.lines().filter(|l| !l.starts_with('#'));
+        rows.filter_map(|l| {
+            let mut f = l.split('\t');
+            let (w, how) = (f.next()?, f.next()?);
+            Some((w, (how.starts_with('е'), how.trim_start_matches('е').parse().ok())))
+        })
+        .collect()
+    })
+}
+
+/// Is `w` read with е although the lists have a form with ё for it?
+fn stays_e(w: &str) -> bool {
+    YO_LITERARY_E.contains(&w) || usual_reading().get(w).is_some_and(|u| u.0)
+}
+
+/// Names whose stress stays on one vowel in all cases and that share a case form with an ordinary word or with another reading in
+/// the homograph table (сказал Тому: к тому́ же).
+const NAMES: &str = "т+ом б+об п+ол р+ой м+арк м+аша ж+еня к+оля ш+ура к+остя п+аша в+аля т+оня м+аня к+атя +юля +юра в+аря м+ила д+ана \
+макс+им ад+ам р+оберт в+иктор альб+ерт фил+ипп арт+ур варв+ара толст+ой";
+
+/// The stressed vowel (0-based) of `w` as a case form of one of [`NAMES`].
+fn name_stress(w: &str) -> Option<usize> {
+    static T: std::sync::OnceLock<HashMap<String, usize>> = std::sync::OnceLock::new();
+    let t = T.get_or_init(|| {
+        let mut t = HashMap::new();
+        for name in NAMES.split_whitespace() {
+            let Some((head, _)) = name.split_once('+') else { continue };
+            let k = head.chars().filter(|&c| is_ru_vowel(c)).count();
+            let w = name.replace('+', "");
+            let (stem, endings): (&str, &[&str]) = if let Some(s) = w.strip_suffix("ой").filter(|_| k > 0) {
+                (s, &["ой", "ого", "ому", "ым", "ом", "ая", "ую", "ые", "ых", "ыми"])
+            } else if let Some(s) = w.strip_suffix('й') {
+                (s, &["й", "я", "ю", "ем", "е"])
+            } else if let Some(s) = w.strip_suffix('я') {
+                (s, &["я", "и", "ю", "е", "ей"])
+            } else if let Some(s) = w.strip_suffix("ша") {
+                (s, &["ша", "ши", "шу", "ше", "шей"])
+            } else if let Some(s) = w.strip_suffix('а') {
+                (s, &["а", "ы", "у", "е", "ой"])
+            } else {
+                (&w, &["", "а", "у", "ом", "е"])
+            };
+            t.extend(endings.iter().map(|e| (format!("{stem}{e}"), k)));
+        }
+        t
+    });
+    t.get(w).copied()
+}
+
+/// Which of `words` (slices of `text`) are written as names: a capital and small letters, right behind another word (not behind a
+/// comma: a line of verse may start there), in a line that has other words in small letters or only one such capital. The first
+/// word of a sentence says nothing.
+fn written_as_names(text: &str, words: &[&str]) -> Vec<bool> {
+    let small = |w: &str| w.chars().all(|c| is_tok_cyr(c) && c.is_lowercase());
+    let capital = |w: &str| {
+        let mut c = w.chars();
+        c.next().is_some_and(|c| is_tok_cyr(c) && c.is_uppercase()) && c.as_str().chars().next().is_some() && small(c.as_str())
+    };
+    let inside = |w: &str| {
+        let before = text[..w.as_ptr() as usize - text.as_ptr() as usize].strip_suffix(' ');
+        before.and_then(|b| b.chars().next_back()).is_some_and(char::is_alphabetic)
+    };
+    let mut is: Vec<bool> = words.iter().map(|w| capital(w) && inside(w)).collect();
+    if is.iter().filter(|&&x| x).count() > 1 && !words.iter().any(|w| small(w) && w.chars().count() > 2) {
+        is.fill(false);
+    }
+    is
 }
 
 fn lookup(table: &[(&str, &'static str)], k: &str) -> Option<&'static str> {
@@ -601,7 +662,7 @@ fn rewrite(w: &[char], wstr: &str, mut stress: Option<usize>) -> (Vec<char>, Opt
             s[i] = 'Ǳ';
         }
     }
-    // the с after the prefix is heard: подсказать, отстать (by the Wiktionary development words)
+    // the с after the prefix is heard: подсказать, отстать
     for p in ["под", "от"] {
         let k = p.chars().count();
         if match_at(w, 0, p) && w.get(k) == Some(&'с') && w.get(k + 1).is_some_and(|&c| !is_vowel(c) && !matches!(c, 'ь' | 'ъ' | 'ч')) && s.get(k - 1) == Some(&'Ƭ') && s.get(k) != Some(&'с') {
@@ -832,7 +893,7 @@ fn vowel(c0: char, stressed: bool, rel: Option<isize>, left: Left, left_raw: Lef
             return if c == 'е' || pre { Y } else { SCHWA };
         }
         if pre {
-            // only the numeral of a compound keeps an unstressed ё: трёхлетний (by the Wiktionary development words)
+            // only the numeral of a compound keeps an unstressed ё: трёхлетний
             return if c == 'ё' { OE } else { II };
         }
         if c == 'е' && fin {
@@ -1608,10 +1669,8 @@ impl ContextModels for Overrides {
 
 type Rows = (Vec<usize>, Logits);
 
-/// The native context student (`ru-ctx.g2p`, trained by `tools/train_ru.py`): a
-/// character-level encoder distilled from RUAccent's homograph classifier and
-/// ё-tagger. One pass per sentence serves both decisions; the pass is cached so
-/// every homograph in the sentence reuses it.
+/// The native context student (`ru-ctx.g2p`): a character-level encoder distilled from RUAccent's homograph classifier and ё-tagger. One pass per sentence serves
+/// both decisions; the pass is cached so every homograph in the sentence reuses it.
 pub struct TaggerCtx<'a> {
     model: &'a Tagger,
     first: Option<&'a Glance>,
@@ -1939,8 +1998,8 @@ impl Russian {
         Some(nv.saturating_sub(2)) // penultimate
     }
 
-    /// The adverbial participles and the past active participle no dictionary lists have the stress of the infinitive:
-    /// контроли́ровать контроли́ровавши, привлека́ть привлека́в, отвлека́ть отвлека́я (by the Wiktionary development words).
+    /// The adverbial participles and the past active participle no dictionary lists have the stress of the infinitive: контроли́ровать контроли́ровавши, привлека́ть
+    /// привлека́в, отвлека́ть отвлека́я.
     fn from_infinitive(&self, w: &str) -> Option<usize> {
         const ENDS: &[&str] = &["в", "вши", "вшись", "вший", "вшая", "вшее", "вшие", "вшего", "вшему", "вшим", "вшем", "вшей", "вшую", "вших", "вшими"];
         let plain = w.strip_suffix("ся").unwrap_or(w);
@@ -1952,7 +2011,7 @@ impl Russian {
         usize::try_from(k).ok().filter(|&k| k < vowel_offsets(stem).len())
     }
 
-    /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it (by the Wiktionary development words).
+    /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it.
     fn after_three(&self, w: &str, vs: &[usize]) -> Option<usize> {
         let at = w.find("трёх").or_else(|| w.find("тырёх"))?;
         let rest = &w[at..][w[at..].find('х')? + 'х'.len_utf8()..];
@@ -1978,7 +2037,7 @@ impl Russian {
         let no_yo = !w.contains('ё');
         if let Some(i) = w.rfind('е').filter(|_| YO_ALWAYS.contains(&tok)) {
             w.replace_range(i..i + 'е'.len_utf8(), "ё");
-        } else if no_yo && self.yo_hom.has(&w) && !YO_LITERARY_E.contains(&w.as_str()) {
+        } else if no_yo && self.yo_hom.has(&w) && !stays_e(&w) {
             if yo && let Some(v) = self.yo_hom.get(&w) {
                 w = v.to_string();
             }
@@ -2003,7 +2062,7 @@ impl Russian {
             k = e;
             tier = "exception";
         } else if let Some(hv) = self.hom.get(&w) {
-            if let Some(&e) = hom_single().get(w.as_str()) {
+            if let Some(&e) = hom_single().get(w.as_str()).or_else(|| usual_reading().get(w.as_str())?.1.as_ref()) {
                 // read with one stress everywhere: not a homograph, the student is not consulted
                 return (insert_plus(&w, py_pick(&vs, e)), "dict-single", Vec::new());
             }
@@ -2055,7 +2114,7 @@ impl Russian {
                 _ => (tok.to_string(), "ood-suffix"),
             };
         }
-        let asks = !tok.contains('ё') && self.yo_hom.has(tok) && !YO_LITERARY_E.contains(&tok);
+        let asks = !tok.contains('ё') && self.yo_hom.has(tok) && !stays_e(tok);
         Entry {
             yo: asks.then(|| word_to_ipa(&self.stress_word(tok, true).0, None)),
             stresses: hyps.iter().map(|h| word_to_ipa(h, None)).collect(),
@@ -2182,6 +2241,7 @@ impl Russian {
             })
             .collect();
         let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
+        let as_names = if raw.iter().any(|w| name_stress(&w.to_lowercase()).is_some()) { written_as_names(&norm, &raw) } else { vec![false; raw.len()] };
         let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
         let n = words.len();
         let is_p: Vec<bool> = words.iter().map(|w| w.chars().next().is_some_and(is_keep_punct)).collect();
@@ -2200,9 +2260,18 @@ impl Russian {
         // what the sentence decides: ё (from three words on), the stress of a homograph
         let n_words = is_p.iter().filter(|&&p| !p).count();
         let asks_yo = |i: usize| n_words >= 3 && models.is_some_and(|m| m.has_yo_model()) && entries[i].as_ref().is_some_and(|e| e.yo.is_some());
-        let asks_stress = |i: usize| !from_digits[i] && models.is_some_and(|m| m.has_homograph_model()) && entries[i].as_ref().is_some_and(|e| !e.hyps.is_empty());
+        // (Скажи Тому: the models see small letters only)
+        let named: Vec<Option<usize>> = (0..n)
+            .map(|i| {
+                let ago = words[i] == "тому" && words.get(i + 1).is_some_and(|w| w == "назад");
+                let k = if ago { 1 } else { name_stress(&words[i]).filter(|_| as_names[i])? };
+                let vowels = |h: &String| h.chars().take_while(|&c| c != '+').filter(|&c| is_ru_vowel(c)).count();
+                entries[i].as_ref()?.hyps.iter().position(|h| vowels(h) == k)
+            })
+            .collect();
+        let asks_stress = |i: usize| !from_digits[i] && named[i].is_none() && models.is_some_and(|m| m.has_homograph_model()) && entries[i].as_ref().is_some_and(|e| !e.hyps.is_empty());
         let mut yo = vec![false; n];
-        let mut stress: Vec<Option<usize>> = vec![None; n];
+        let mut stress = named.clone();
         if let Some(m) = models.filter(|_| (0..n).any(|i| asks_yo(i) || asks_stress(i))) {
             // what the first look leaves open: ё, the stress
             let mut open = vec![(false, false); n];
@@ -2443,7 +2512,7 @@ mod tests {
 
     #[test]
     fn gold_words() {
-        // (input, Python word_to_ipa output == Wiktionary gold)
+        // (input)
         for (w, ipa) in [
             ("з+амок", "zˈamək"),
             ("зам+ок", "zɐmˈok"),
@@ -2536,6 +2605,42 @@ mod tests {
             let k: usize = f[1].parse().expect(l);
             assert!(k < vowel_offsets(f[0]).len(), "{l}");
         }
+    }
+
+    #[test]
+    fn names_inside_a_sentence() {
+        let yes = |t: &str| {
+            let w = tokenize(t);
+            let n = written_as_names(t, &w);
+            w.iter().zip(n).filter(|x| x.1).map(|x| x.0.to_string()).collect::<Vec<_>>()
+        };
+        assert_eq!(yes("Скажи Тому правду."), ["Тому"]);
+        assert_eq!(yes("Скажи Тому."), ["Тому"]);
+        assert_eq!(yes("Я помог Ивану и Тому, был у Жени."), ["Ивану", "Тому", "Жени"]);
+        for t in ["Тому надо идти.", "Он ушёл. Тому есть причина.", "Кто ждёт, Тому худо", "СКАЖИ ТОМУ ПРАВДУ", "Как Быть Тому Кто Ждёт", "я рад тому, что есть"] {
+            assert!(!yes(t).contains(&"Тому".to_string()), "{t}");
+        }
+        for (w, k) in [("тому", 0), ("жени", 0), ("женей", 0), ("машей", 0), ("максима", 1), ("толстому", 1), ("юлей", 0), ("варварой", 1)] {
+            assert_eq!(name_stress(w), Some(k), "{w}");
+        }
+        for w in ["тома́", "земли", "толстый", "мария", "томами"] {
+            assert_eq!(name_stress(w), None, "{w}");
+        }
+    }
+
+    #[test]
+    fn usual_reading_table_is_well_formed() {
+        let t = usual_reading();
+        assert!(t.len() > 20);
+        for (w, &(e, k)) in t {
+            assert!(if e { w.contains('е') } else { k.is_some() }, "{w}");
+            assert!(k.is_none_or(|k| k >= 0 && (k as usize) < vowel_offsets(w).len()), "{w}");
+            assert!(!hom_single().contains_key(w) && !stress_exceptions().contains_key(w), "{w}");
+        }
+        for w in ["небо", "самое", "узнаешь"] {
+            assert!(stays_e(w), "{w}");
+        }
+        assert!(!stays_e("все") && !stays_e("двери"));
     }
 
     #[test]

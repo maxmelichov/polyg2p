@@ -1,13 +1,11 @@
 // Lunda, Chilunda (Zambia, Angola, Democratic Republic of the Congo), the orthography approved in Zambia.
-// Sources: French Wikipedia "Lunda (langue)" (alphabet, ñ or ŋ) and "Orthographe des langues de Zambie" (table of letter values);
-// Wikipedia "Lunda language" (phonology after Kawasha 2003); B. Kawasha, "Imbrication Patterns of Lunda", 2021 (ch = t͡ʃ, zh = ʒ, ny = ɲ).
+// Letters and sounds: ch = t͡ʃ, zh = ʒ, ny = ɲ.
 // ng' is typed for ñ. Doubled vowels are long. Not in the spelling: tone.
-// ph is a letter of the alphabet without a stated value; the phonology has one voiceless labial stop and no aspirates, so it is read p.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lunda" (B. Kawasha),
-// built on five; 300 to 900 with the prefix ji- of 200, 60 to 90 thousand like the tens.
+// ph is a letter of the alphabet without a stated value; the phonology has one voiceless labial stop and no aspirates; 300 to 900 with the prefix ji- of 200, 60
+// to 90 thousand like the tens.
 // No source at hand gives the million.
 // Zero: no word in the sources, the English one is read.
-// 51, 501, 5,001, the numbers that end in them and those above 10,000 are read in English; this is our choice, no source for the language says so.
+// 51, 501, 5,001, the numbers that end in them and those above 10,000 are read in English; this is our choice.
 name = Lunda
 alias = lun-zm lun-ao chilunda ndembu
 script = Latn

@@ -1,11 +1,10 @@
 // Dendi (Benin, Niger), orthography of the Alphabet des langues nationales of Benin (CENALA).
-// Source: https://en.wikipedia.org/wiki/Dendi_language (consonants, vowels, alphabet; ´ ` ¯ mark tones).
-// c and j are the palatal stops c ɟ of the page. Double vowels are long. Tones are hardly ever written: ´ ˥, ` ˩, ¯ ˧, and the contour marks
-// ˆ ˥˩ and ˇ ˩˥ are read where they stand; nothing is guessed. The tilde is a nasal vowel, as in the other languages of Benin.
-// Numbers: J. Rowe in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dendi": tens, zɔnfɔ 100, zɔnhayinka 200, dubufɔ 1000, dubuhayinka 2000;
-// spelled as the ordinals 1 to 30 of the Universal Declaration of Human Rights (weicini hinkantɛ 12, waranka cini iyaakuntɛ 28). 300 and up follow the pattern of
-// 200; nna "and" between hundreds and the rest is put there as Zarma does with nda, the list has no such number.
-// 0 is read in French; this is our choice, no source for the language says so.
+// c and j are the palatal stops c ɟ of the page. Double vowels are long. Tones are hardly ever written: ´ ˥, ` ˩, ¯ ˧, and the contour marks ˆ ˥˩ and ˇ ˩˥ are
+// read where they stand; nothing is guessed. The tilde is a nasal vowel, as in the other languages of Benin.
+// Numbers: tens, zɔnfɔ 100, zɔnhayinka 200, dubufɔ 1000, dubuhayinka 2000; spelled as the ordinals 1 to 30 of the Universal Declaration of Human Rights (weicini
+// hinkantɛ 12, waranka cini iyaakuntɛ 28). 300 and up follow the pattern of 200; nna "and" between hundreds and the rest is put there as Zarma does with nda, the
+// list has no such number.
+// 0 is read in French; this is our choice.
 name = Dendi
 alias = dendi dandawa ddn-bj
 script = Latn

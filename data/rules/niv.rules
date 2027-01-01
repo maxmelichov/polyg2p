@@ -1,14 +1,12 @@
-// Nivkh (Gilyak), Cyrillic spelling of 1979: ʼ is aspiration, a haček on р (р̌, also р̆, рш) the voiceless trill, ч is always
-// aspirated [cʰ], т д н are palatal [c ɟ ɲ] before и е ё ю я ь. Voicing of stops after nasals is read only where it is written.
-// Numbers: counting uses 26 sets of numerals by the class of the thing counted; the set here is the one with the general classifier, Amur dialect
-// (E. Gruzdeva 2007 in Chan, Numeral Systems of the World's Languages), spelled in the letters of this file. The list has 1 to 100, 200, 1000 and
-// 2000; 300 to 900 and the joining after a hundred or a thousand are built the same way and are not from it. No word for 0.
-// Sources: Wikipedia "Nivkh languages", "Nivkh alphabets".
-// 0 is read in Russian; this is our choice, no source for the language says so.
+// Nivkh (Gilyak), Cyrillic spelling of 1979: ʼ is aspiration, a haček on р (р̌, also р̆, рш) the voiceless trill, ч is always aspirated [cʰ], т д н are palatal
+// [c ɟ ɲ] before и е ё ю я ь. Voicing of stops after nasals is read only where it is written.
+// Numbers: counting uses 26 sets of numerals by the class of the thing counted; the set here is the one with the general classifier, Amur dialect, spelled in the
+// letters of this file. The list has 1 to 100, 200, 1000 and 2000; 300 to 900 and the joining after a hundred or a thousand are built the same way and are not
+// from it. No word for 0.
+// 0 is read in Russian; this is our choice.
 name = Nivkh
 script = Cyrl
 numbers = ru
-gold = niv_cyrl_broad
 apostrophe = ʼ
 
 [classes]
@@ -25,7 +23,7 @@ s = е ё и ю я ь
 һ > ӿ
 хʼ > ӿ
 кк > ӄ
-// the dictionary of 1970 (ru.wikipedia.org "Нивхская письменность", table)
+// the dictionary of 1970
 къ > кʼ / _~[еёюя]
 ӄъ > ӄʼ / _~[еёюя]
 пъ > пʼ / _~[еёюя]

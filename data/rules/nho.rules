@@ -1,8 +1,7 @@
 // Takuu (Mortlock Islands, Bougainville, Papua New Guinea), the spelling of the dictionary and the New Testament.
-// Sources: R. Moyle, "Takuu grammar and dictionary" (Pacific Linguistics 634, 2011: 1.1 spelling, 2.1 sounds and stress, 2.3.8 numerals); Wikipedia "Takuu language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Takuu" (R. Moyle).
 // Double letters are long vowels and long consonants. At the start of a syllable u and i before a, and u before i, are w and j.
 // Stress: a long vowel at the end of a word, else the last vowel but one.
-// 0 and the numbers above 199 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 199 are read in Tok Pisin; this is our choice.
 name = Takuu
 alias = takuu
 script = Latn

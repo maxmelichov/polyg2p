@@ -1,10 +1,8 @@
-// Karelian (Karelian Proper: North and South/Tver), Latin spelling of 2007. Voiced b d g z ž are read as written, so
-// Southern and Olonets words come out as well, but Olonets final vowels and gradation are not modelled.
+// Karelian (Karelian Proper: North and South/Tver), Latin spelling of 2007. Voiced b d g z ž are read as written, so Southern and Olonets words come out as well,
+// but Olonets final vowels and gradation are not modelled.
 // Dentals are soft before front vowels; the spelling marks softness only elsewhere (apostrophe).
-// Sources: Wikipedia "Karelian language", Wiktionary number list and Chan, Numeral Systems (number words).
 name = Karelian
 script = Latn
-gold = krl_latn_broad
 decimal = pilkku
 minus = miinuš
 apostrophe = ʹ

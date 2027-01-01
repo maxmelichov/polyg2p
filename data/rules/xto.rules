@@ -1,12 +1,10 @@
 // Tocharian A (Agnean), in the standard transliteration of the Brahmi script (käṣṣi, śtwar, wäl, kᵤleñc).
-// Sounds: https://en.wikipedia.org/wiki/Tocharian_languages and https://lrc.la.utexas.edu/eieol/tokol/10 : as for Tocharian B, ā a, a ə, ä ɨ,
-// c tɕ, ś ɕ, ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops are read as plain ones. The lesson says that the accent
-// rule of Tocharian B may not hold for A: no stress is written. Numbers are not read.
+// Sounds: as for Tocharian B, ā a, a ə, ä ɨ, c tɕ, ś ɕ, ṣ ʃ, ñ ɲ, ly ʎ, ṃ n; the signs for voiced and aspirated stops are read as plain ones. The lesson says
+// that the accent rule of Tocharian B may not hold for A: no stress is written. Numbers are not read.
 name = Tocharian A
 script = Latn
 thousands = ,
 status = indicative
-gold = iecor_xto // tools/cldf_gold.py
 
 [text]
 \( > 0

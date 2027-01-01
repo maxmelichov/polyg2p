@@ -1,10 +1,9 @@
-// Natügu (Santa Cruz, Solomon Islands), the new spelling of 1994, in which c q r x z are vowels; the older one with â ü ö ä ë is read too.
-// Source: Wikipedia "Natügu language" (after B. Boerger 2022), "Orthography": both sets of letters with their sounds; a straight apostrophe after the vowel (older:
-// a tilde) makes it nasal. b d g have a nasal before them ("can optionally be plain"). j only in one dialect and in loanwords.
-// r is a vowel (ɵ) in native words and the consonant in English loanwords; next to a vowel letter at the start of a loanword it cannot be told apart and is read as the vowel.
+// Natügu (Santa Cruz, Solomon Islands), the new spelling of 1994, in which c q r x z are vowels; the older one with â ü ö ä ë is read too. b d g have a nasal
+// before them ("can optionally be plain"). j only in one dialect and in loanwords.
+// r is a vowel (ɵ) in native words and the consonant in English loanwords; next to a vowel letter at the start of a loanword it cannot be told apart and is read
+// as the vowel.
 // No description of word stress was found, so none is written.
-// Numbers: the same page and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Natügu" (B. Boerger): nrade
-// before units; hundreds are followed directly by the tens. 1000 is siu. Zero is Pijin siro.
+// Numbers: nrade before units; hundreds are followed directly by the tens. 1000 is siu. Zero is Pijin siro.
 name = Natügu
 alias = natugu santa-cruz natqgu
 script = Latn

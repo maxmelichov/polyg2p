@@ -1,10 +1,10 @@
 // Dangaléat, Dangla (Guéra, Chad), eastern speech, in the alphabet of the language association.
-// Sources: French Wikipedia "Dangaléat" (the 28 letters, the consonants, the vowels, long vowels written double, the tones); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it).
-// c j ƴ are t͡ʃ d͡ʒ ʄ, the palatal row of the language (its consonant table has tʲ dʲ ɗʲ there); n̰ is ɲ. No letter for ɛ ɔ, which only the western speech has as vowels of their own.
-// The spelling hides tone (two levels in the west, three in the east). The enclitics after a hyphen are read on to the word. No source for the stress.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Dangla", in the spelling of printed texts (seer, pooɗ, beeƴi, bijigiƴ, orok). Printed texts also have ten times
-// (orok subba 30). Above the list: the hundreds from 300 (miya subba) and the thousand, for which there is no word in it (orok miya "ten hundreds"), are put together. No word for 0.
-// 0 and the numbers above 10,000 are read in French; this is our choice, no source for the language says so.
+// c j ƴ are t͡ʃ d͡ʒ ʄ, the palatal row of the language (its consonant table has tʲ dʲ ɗʲ there); n̰ is ɲ. No letter for ɛ ɔ, which only the western speech has as
+// vowels of their own.
+// The spelling hides tone (two levels in the west, three in the east). The enclitics after a hyphen are read on to the word. No source for the stress. Printed
+// texts also have ten times (orok subba 30). Above the list: the hundreds from 300 (miya subba) and the thousand, for which there is no word in it (orok miya
+// "ten hundreds"), are put together. No word for 0.
+// 0 and the numbers above 10,000 are read in French; this is our choice.
 name = Dangaléat
 alias = dangla dangaleat daa-td
 script = Latn

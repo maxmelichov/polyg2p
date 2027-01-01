@@ -1,12 +1,11 @@
-// Libido (Libixxiso, Mareko; Ethiopia) in the Latin orthography.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Libido_language and https://ru.wikipedia.org/wiki/Либидо_(язык): the alphabet with a sound for every letter;
-// c x q ph are the ejectives t͡ʃʼ tʼ kʼ pʼ. The pages say nothing of length: doubled letters are read long as in Hadiyya, the nearest relative (some call Libido a dialect of it), and as the
-// number words have it (sooro 4, tommo 10). p, v, ny and zh are not in the alphabet; in names they are read p v ɲ ʒ.
+// Libido (Libixxiso, Mareko; Ethiopia) in the Latin orthography. The pages say nothing of length: doubled letters are read long as in Hadiyya, the nearest
+// relative (some call Libido a dialect of it), and as the number words have it (sooro 4, tommo 10). p, v, ny and zh are not in the alphabet; in names they are
+// read p v ɲ ʒ.
 // Not in the spelling: the pitch accent.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Libido.htm (J. Crass), in IPA there, spelled with the alphabet here: 1 to 30, the tens, 100, 200, 1000, 2000.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000.
 // 31 to 99 drop -ta as 21 to 29 do (lamiyeeta 20, lamiyeemato 21). Above 100 the parts are set side by side, and 300 and more have the counting word: our guess.
 // No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Libido
 alias = mareko mareqo libixxiso
 script = Latn

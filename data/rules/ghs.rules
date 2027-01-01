@@ -1,7 +1,7 @@
 // Guhu-Samane (Morobe and Oro Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Guhu-Samane" (letters, sounds, allophones, after E. Richert and T. Hoopusu 2002).
-// q is the glottal stop, tt a dental t, t an alveolar one, dz d͡z, kh k͡x, ng ŋ, two like vowels a long one. r is ɽ, after i ɗ, after u ɭ. b is β between vowels. The stress is not described there: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// q is the glottal stop, tt a dental t, t an alveolar one, dz d͡z, kh k͡x, ng ŋ, two like vowels a long one. r is ɽ, after i ɗ, after u ɭ. b is β between vowels.
+// The stress is not described there: none is marked.
+// Digits are read in Tok Pisin; this is our choice.
 name = Guhu-Samane
 alias = guhu-samane guhu samane paiawa
 script = Latn

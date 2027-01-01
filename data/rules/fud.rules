@@ -1,11 +1,8 @@
-// East Futunan (Fakafutuna, Futuna and Alofi), spelling of C. Moyse-Faurie, used in schools.
-// Sources: Wikipedia "Futunan language" and French Wikipedia "Futunien" (sounds, g is ŋ, the apostrophe ʔ, the macron or a circumflex a long vowel; "La
-// numération en futunien"); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "East Futuna" (C. Moyse-Faurie), for 11 to 200.
-// No source at hand states where the stress is: none is written. Length and the glottal stop are often left out in writing; what is not
-// written is not guessed. Letters of foreign names are read as the loans of French Wikipedia (b p, d t, g k, r l, j s, w u).
-// Numbers: the general counting with kau-; tupu before the units. Other classifiers (tino- for people, fua- for fruit) are not
-// used. No source for zero and the million, nor for what joins the parts of 110 or 1100 (they stand side by side here).
-// 0 is read in French; this is our choice, no source for the language says so.
+// East Futunan (Fakafutuna, Futuna and Alofi), the spelling used in schools.
+// No source at hand states where the stress is: none is written. Length and the glottal stop are often left out in writing; what is not written is not guessed.
+// Numbers: the general counting with kau-; tupu before the units. Other classifiers (tino- for people, fua- for fruit) are not used. No source for zero and the
+// million, nor for what joins the parts of 110 or 1100 (they stand side by side here).
+// 0 is read in French; this is our choice.
 name = East Futunan
 alias = fakafutuna futunian futunan fud-wf
 script = Latn
@@ -16,7 +13,7 @@ thousands = .
 numbers = fr
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 aanu > ʻaʻanu
 afea > āfea
 afu > ʻafu

@@ -1,10 +1,9 @@
 // Sango (Central African Republic), official orthography of 1984.
-// The letter values were written first and then checked against Wikipedia "Sango language" (orthography of 1984); no grammar was opened.
+// The letter values were written first and then; no grammar was opened.
 // Tone is in the spelling: no mark ˩ low, diaeresis ˧ mid, circumflex ˥ high. e and o stand for [e ɛ], [o ɔ]; ɛ ɔ are written.
 name = Sango
 alias = sag sg-cf
 script = Latn
-gold = wikt_sg
 status = indicative
 decimal = virgile
 numbers = fr
@@ -84,8 +83,7 @@ z > z
 none
 
 [num]
-// Sources: English Wiktionary, Sango entries (1 to 5, 7 to 10, balë, ngbangbo); articles of Sango Wikipedia (Bangî: omenë, sâki; Ködörösêse tî Bêafrîka: kûtu otâ three
-// million). Zero is the French word.
+// Zero is the French word.
 %spellout
 0: zero
 1: ôko

@@ -1,11 +1,11 @@
 // Tày (Thổ; Cao Bằng, Lạng Sơn, Bắc Kạn; Vietnam) in the Tày-Nùng alphabet of 1961.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/T%C3%A0y_language, "Tày-Nùng orthography": a sound and an example for every letter, digraph and vowel, and the six tones with their marks:
-// none ˧, grave ˧˨, hook ˨˩˧, acute ˧˥, dot ˧˨ˀ, a line under the vowel ˩. bj mj pj phj are ɓʲ mʲ pʲ pʰʲ, đ ɗ, sl ɬ, x s; d is z (or j), kh kʰ (or x), ph pʰ.
-// https://vi.wikipedia.org/wiki/Tiếng_Tày, read 2026-12-24: ia ua ưa at the end of a syllable are the diphthongs of iê uô ươ, a long i u ư is written with two letters; its tones are grave ˦˨ and hook ˧˩˧, the values here those of the English page.
-// iê ươ uô are ie ɯə uo, the diphthongs of the sound table. i y after a vowel close the syllable as j, u o as w (after a and e), ư after â as ɯ̯.
+// Letters and sounds: grave ˧˨, hook ˨˩˧, acute ˧˥, dot ˧˨ˀ. bj mj pj phj are ɓʲ mʲ pʲ pʰʲ, đ ɗ, sl ɬ, x s; ia ua ưa at the end of a syllable are the diphthongs
+// of iê uô ươ, a long i u ư is written with two letters; its tones are grave ˦˨ and hook ˧˩˧, the values here those of the English page. iê ươ uô are ie ɯə uo,
+// the diphthongs of the sound table. i y after a vowel close the syllable as j, u o as w (after a and e), ư after â as ɯ̯.
 // oo (bjoóc) is ɔ. s, a letter without an entry of its own, is s; w z tʼ stand in some dialects.
 // The tone is written behind the syllable.
-// Numbers: "Vocabulary" of the English page: 1 to 10, 100, 101, 1000, 10,000. All others are read in Vietnamese (our choice, no source for the language says so); a list in IPA with another tone system (Numeralbank, Tay-Tho) is not used.
+// Numbers: "Vocabulary" of the English page: 1 to 10, 100, 101, 1000, 10,000. All others are read in Vietnamese (our choice); a list in IPA with another tone
+// system is not used.
 name = Tày
 alias = tay-vn tho-vn tay-nung
 script = Latn

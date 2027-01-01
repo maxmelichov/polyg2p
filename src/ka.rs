@@ -9,10 +9,8 @@
 //! syllable, `ˌ` before the vowel of every odd syllable from the third on, never on the last
 //! (`სა-ქარ-თვე-ლო` sˈakʰartʰvˌelo, a 3 or 5 syllable word only gets it on the 1st and 3rd).
 //!
-//! Three allophonic changes are made although espeak does not (all in the Wiktionary data and heard in
-//! speech): word-final `b d ɡ` are `pʰ tʰ kʰ`, ვ before a voiceless obstruent is `f`, ნ before გ ქ კ is
-//! `ŋ`. The devoiced `ɡ̊ b̥`, labialised consonants before ვ and dark `ɫ` of the narrow transcription
-//! are not written, as in espeak.
+//! Three allophonic changes are made although espeak does not: word-final `b d ɡ` are `pʰ tʰ kʰ`, ვ before a voiceless obstruent is `f`, ნ before გ ქ კ is `ŋ`.
+//! The devoiced `ɡ̊ b̥`, labialised consonants before ვ and dark `ɫ` of the narrow transcription are not written, as in espeak.
 
 use crate::Out;
 
@@ -75,7 +73,6 @@ fn is_vowel(p: &str) -> bool {
 pub fn word(lw: &str) -> String {
     let src: Vec<char> = lw.chars().filter(|&c| letter(c).is_some()).collect();
     let mut ph: Vec<&str> = src.iter().filter_map(|&c| letter(c)).collect();
-    // the changes Wiktionary's transcription shows and espeak does not make:
     for i in 0..ph.len() {
         let next = src.get(i + 1).copied();
         match ph[i] {
@@ -139,10 +136,8 @@ fn below_1000(n: u128, out: &mut Vec<String>, full: bool) {
     }
 }
 
-/// A numeral with a case ending or postposition written after its digits: the nominative ი drops before the ending (`40-მა`
-/// ორმოცმა, `20-ით` ოცით), and stays before -დან and the particles; the ა of რვა and ცხრა drops before a vowel (`8-ის` რვის).
-/// A particle stands after the case or the postposition (`2-მაც` ორმაც, `2-ღა` ორიღა), and an ordinal has its ე before them
-/// (`25-ეში` ოცდამეხუთეში): T. Burchuladze, norms of Georgian, ice.tsu.ge, 2019.
+/// A numeral with a case ending or postposition written after its digits: the nominative ი drops before the ending (`40-მა` ორმოცმა, `20-ით` ოცით), and stays
+/// before -დან and the particles; the ა of რვა and ცხრა drops before a vowel (`8-ის` რვის).
 pub fn with_ending(n: u128, x: &str) -> Option<String> {
     const ENDINGS: &[&str] = &["მა", "მ", "ს", "ის", "ით", "ად", "ში", "ზე", "თან", "სთან", "ისთვის", "ისათვის", "ისკენ", "ისაკენ", "ისგან", "ისაგან", "სავით", "იდან", "დან", "მდე", "ამდე", "ვე", "იანი", "იანები", "იანების", "იანებში", "იან", "ი"];
     if x == "ე" {

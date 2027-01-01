@@ -1,13 +1,10 @@
 // Kabardian / East Circassian, literary standard (Baksan, Kabardino-Balkaria), Cyrillic orthography of 1938.
-// Sources: Wikipedia "Kabardian language" (inventory, vertical vowel system); Applebaum & Gordon 2013 (BLS 37); numbers:
-// Wikipedia "Kabardian grammar" and E. Chan, Numeral systems of the world (Kabardian); мелуан: Kabardian Wikipedia; 0 is the Russian word.
-// Spelling: digraphs with ъ ь у ӏ as in Adyghe, but щ щӏ are ɕ ɕʼ, ху is xʷ, фӏ fʼ, and a labialised consonant before э
-// is written уэ: о is always a + w (къокӏуэ qawkʷʼa). ы is not written after у, й and labialised consonants.
+// Spelling: digraphs with ъ ь у ӏ as in Adyghe, but щ щӏ are ɕ ɕʼ, ху is xʷ, фӏ fʼ, and a labialised consonant before э is written уэ: о is always a + w (къокӏуэ
+// qawkʷʼa). ы is not written after у, й and labialised consonants.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1. Not shown by the spelling: stress.
 name = Kabardian
 alias = kbd-ru
 script = Cyrl
-gold = kbd_cyrl_narrow
 decimal = запятэ
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -150,9 +147,8 @@ HC = а е о р с х у г к м т н
 ə > 0 / {V}{*}*{CW}_#
 
 [stress]
-// last syllable of the stem when it is closed or has aː, else the one before it; the plural -хэ and the case endings -р -м (with -рэ "and") are
-// outside the stem (G. Moroz, "Ударение в уляпском говоре кабардинского языка", publications.hse.ru; he names the older grammars of the literary
-// language as giving the same rule)
+// last syllable of the stem when it is closed or has aː, else the one before it; the plural -хэ and the case endings -р -м (with -рэ "and") are outside the stem
+// (he names the older grammars of the literary language as giving the same rule)
 -4 / _{*}*{L} x a (r|m) r a #
 -3 / _{*}*x a (r|m) r a #
 -3 / _{*}*{L} x a (r|m)? #

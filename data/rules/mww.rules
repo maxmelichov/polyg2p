@@ -1,20 +1,14 @@
-// White Hmong (Hmong Daw, Hmoob Dawb; Laos, Thailand, USA) in the Romanized Popular Alphabet: consonants, a vowel, and a
-// last letter that is the tone and no sound: b ˥, j ˥˧, v ˧˦, none ˧, s ˩, g ˧˩ breathy, m ˩ creaky, d the long low
-// rising variant of m at the end of a phrase.
-// Sources: https://en.wikipedia.org/wiki/Hmong_language (sound tables with the RPA letters, tones, syllable, numbers) and
-// https://en.wikipedia.org/wiki/Romanized_Popular_Alphabet. Numbers: the table of the first page (caug, caum, puas, txhiab; lab, the Lao and Thai word for a million, beside roob);
-// pua beside puas: M. Ratliff in Chan's "Numeral Systems of the World's Languages", "Hmong Dleub" (pua, mid tone); that it stands from 600 on is by the pattern of caug and caum.
-// Notation: prenasalized stops as nasal + voiced stop (np mb, nr ɳɖ), as nasal + aspirate before h; the lateral release as l;
-// breath and creak are written on the tone. A vowel at the start of a word has ʔ, unless an apostrophe says there is none.
-// x and tx before i are ɕ and t͡ɕ: from the transcriptions of the Wiktionary list (xim, xiav, txiv).
-// Tone sandhi after b and j is written: ib + tus > ib tug (https://en.wikipedia.org/wiki/Tone_sandhi), so nothing is changed here; unwritten
-// changes between words are not known from the sources above.
+// White Hmong (Hmong Daw, Hmoob Dawb; Laos, Thailand, USA) in the Romanized Popular Alphabet: consonants, a vowel, and a last letter that is the tone and no
+// sound: b ˥, j ˥˧, v ˧˦, none ˧, s ˩, g ˧˩ breathy, m ˩ creaky, d the long low rising variant of m at the end of a phrase. Numbers: the table of the first page
+// (caug, caum, puas, txhiab; lab, the Lao and Thai word for a million, beside roob); that it stands from 600 on is by the pattern of caug and caum.
+// Notation: prenasalized stops as nasal + voiced stop (np mb, nr ɳɖ), as nasal + aspirate before h; the lateral release as l; breath and creak are written on the
+// tone. A vowel at the start of a word has ʔ, unless an apostrophe says there is none.
+// Tone sandhi after b and j is written: ib + tus > ib tug, so nothing is changed here; unwritten changes between words are not known from the sources above.
 name = White Hmong
 alias = hmong hmong-daw hmn white-hmong
 script = Latn
 thousands = ,
 apostrophe = ʼ
-gold = mww_latn_broad
 
 [classes]
 V = a e i o u w

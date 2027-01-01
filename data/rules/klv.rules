@@ -1,10 +1,9 @@
 // Maskelynes (Uluveu, south-east Malakula, Vanuatu): letters with a tilde are labialised, b d g have a nasal before them, h is x.
-// Source: Wikipedia "Maskelynes language" (after D. Healey 2013): alphabet with the sound of each letter, and the variants.
-// At the end of a word and before a consonant b d g are p t k without a nasal (one of the variants given), and the tilde letters lose their w before o and u and at the end.
+// At the end of a word and before a consonant b d g are p t k without a nasal (one of the variants given), and the tilde letters lose their w before o and u and
+// at the end.
 // v is ɸ at the end and before p t k s h. ǝy ǝw are i u. e is e at the end of a word.
 // Not in the spelling: the voiceless u at the end of some words. No description of word stress was found, so none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Maskelynes" (D. Healey), spelt with the alphabet above;
-// to 99, 100, 200 and 1000, others in Bislama; the source says that few people know them above 90. Zero is Bislama siro.
+// Numbers: to 99, 100, 200 and 1000, others in Bislama; the source says that few people know them above 90. Zero is Bislama siro.
 name = Maskelynes
 alias = kuliviu maskelyne-islands uluveu
 script = Latn

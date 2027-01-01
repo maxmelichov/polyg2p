@@ -1,17 +1,13 @@
-// Choctaw in the traditional spelling (Byington; ʋ or v = [ə], u = [ʊ], e = [iː], an underlined vowel nasal, hl / lh [ɬ])
-// and the modern one with doubled long vowels. A vowel is heard between h and a voiced consonant (tohbi [tohəbi]), and the
-// second of two light syllables is long unless it ends the word (talowa [taloːwa]). Other long and nasal vowels are not
-// written in the traditional spelling and stay short.
-// Sources: Wikipedia "Choctaw language". The pitch accent is not written; the last syllable is stressed, the usual place
-// in nouns.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Choctaw" (E. Kickham): auah in the
-// teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on numbers are read in English.
+// Choctaw in the traditional spelling (Byington; ʋ or v = [ə], u = [ʊ], e = [iː], an underlined vowel nasal, hl / lh [ɬ]) and the modern one with doubled long
+// vowels. A vowel is heard between h and a voiced consonant (tohbi [tohəbi]), and the second of two light syllables is long unless it ends the word (talowa
+// [taloːwa]). Other long and nasal vowels are not written in the traditional spelling and stay short. The pitch accent is not written; the last syllable is
+// stressed, the usual place in nouns.
+// Numbers: auah in the teens, akucha after tens and hundreds, tahlepa sipokni 1000. From 1,000,000 on numbers are read in English.
 name = Choctaw
 script = Latn
 thousands = ,
 numbers = en-us
 include = cic
-gold = cho_latn_broad
 status = indicative
 apostrophe = ʼ
 

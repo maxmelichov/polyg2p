@@ -1,19 +1,15 @@
-// Haida (X̱aad Kíl), Kaigani / Alaskan, in the spelling of the Alaska Native Language Center: hl [ɬ], ḵ [qʰ], ĝ [ɢ], x̂ [χ],
-// g̱ and x̱ the pharyngeals [ʕ ħ], an apostrophe after a stop = ejective, before m n ng l y w = glottalised. b d g dl j are
-// plain stops, slightly voiced at the start of a syllable, and written as voiced. In the Skidegate and Masset spellings g̱ x̱
-// are [ɢ χ] and 7 is the glottal stop; 7 is read.
-// The high pitch (acute; one syllable of most words) is written as the stress mark. Without an accent no mark is set.
-// Sources: Wikipedia "Haida language" (letter tables, tone). Number words: J. Lachler, "Dictionary of Alaskan Haida"
-// (Sealaska Heritage Institute, 2010): 1 to 19, the tens (the multiplier after tláalaay), 100 and táawsan 1000. 200 to 900 are ten tens times two
-// and so on, as in E. Chan, "Numeral Systems of the World's Languages", "Southern Haida"; the thousands take the multiplier in the same place (ours).
+// Haida (X̱aad Kíl), Kaigani / Alaskan, in the spelling of the Alaska Native Language Center: hl [ɬ], ḵ [qʰ], ĝ [ɢ], x̂ [χ], g̱ and x̱ the pharyngeals [ʕ ħ], an
+// apostrophe after a stop = ejective, before m n ng l y w = glottalised. b d g dl j are plain stops, slightly voiced at the start of a syllable, and written as
+// voiced. In the Skidegate and Masset spellings g̱ x̱ are [ɢ χ] and 7 is the glottal stop; 7 is read.
+// The high pitch (acute; one syllable of most words) is written as the stress mark. Without an accent no mark is set. Number words: 1 to 19, the tens (the
+// multiplier after tláalaay), 100 and táawsan 1000. 200 to 900 are ten tens times two and so on; the thousands take the multiplier in the same place (ours).
 // Tens and units are joined with 'wáag, as in the dictionary's tláalaay sdáng 'wáag hlg̱únahl (23).
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Haida
 alias = hdn hax xaadkil
 script = Latn
 thousands = ,
 numbers = en-ca
-gold = hai_wikt
 status = indicative
 apostrophe = ʼ
 typed = 7:ʔ

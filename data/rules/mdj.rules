@@ -1,8 +1,8 @@
-// Mangbetu (Nemangbetu, Meje; DR Congo).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Mangbetu (Meje)", kept by the Rosetta Project, https://archive.org/details/rosettaproject_mdj_ortho-1: every letter with its sound. ɨ ʉ are ɪ ʊ, bh dh ɓ ɗ, vh the flap ⱱ, doubled vowels long; only high tone is written, so no sign is shown for the other. tr dr are the retroflex stops with r, ts and dj (dy) t͡ʃ d͡ʒ, as the table of sounds of
-// https://en.wikipedia.org/wiki/ISO_639:mdj has them. pw bw mbw, which are lip trills there, are read p b mb + w. N and K at the start of names and particles are n and k.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mangbetu.htm (R. McKee, Meje dialect), in the letters of this page: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Mangbetu (Nemangbetu, Meje; DR Congo). ɨ ʉ are ɪ ʊ, bh dh ɓ ɗ, vh the flap ⱱ, doubled vowels long; only high tone is written, so no sign is shown for the
+// other. tr dr are the retroflex stops with r, ts and dj (dy) t͡ʃ d͡ʒ. pw bw mbw, which are lip trills there, are read p b mb + w. N and K at the start of names
+// and particles are n and k.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Mangbetu
 alias = nemangbetu meje kingbetu amangbetu

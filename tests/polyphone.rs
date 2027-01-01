@@ -1,6 +1,5 @@
-//! Polyphone reader: a tiny fixture model (tests/data/zh_poly_fixture.g2p, trained by tools/train_polyphone.py on
-//! the hand-written sentences of tests/zh_poly_cases.tsv, not on any corpus) must give the labelled reading for every
-//! case, through the same code path real models take (G2PT container, int8 weights, masked head, windows).
+//! Polyphone reader: a tiny fixture model (tests/data/zh_poly_fixture.g2p on the hand-written sentences of tests/zh_poly_cases.tsv, not on any corpus) must give
+//! the labelled reading for every case, through the same code path real models take (G2PT container, int8 weights, masked head, windows).
 use polyg2p::polyphone::{PolyLang, Polyphone};
 
 fn model() -> Polyphone {

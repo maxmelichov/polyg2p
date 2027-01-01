@@ -6,7 +6,7 @@
 //!   the Romance languages, where the sign brings the right form (un euro, o sută de dolari), the name goes.
 //!
 //! * A sign with letters that the language has no word for (`R$ 50` in German, `50 Kč` in Polish) is written as the name of the currency,
-//!   from the Unicode CLDR (data/money_names.tsv); so is a code that takes the place of the sign (`$100 CAD`).
+//!   so is a code that takes the place of the sign (`$100 CAD`).
 //! * `kr 500` is said as `500 kr` in Danish, Norwegian and Swedish.
 //!
 //! The codes are those of ISO 4217; the names of the other signs are the ones each language reads them with (num.rs).

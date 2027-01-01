@@ -1,12 +1,4 @@
-// Magahi, the speech of Patna and Gaya, Devanagari.
-// Sources: en.wikipedia.org Magahi_language (read 2026-12-22): sounds, and 30 words with IPA, of which 27 are read
-// alike (apart from the signs for e and for breathy stops). The place of the stress is not from a source. Number
-// words: E. Chan, "Numeral Systems of the World's Languages" (up to 30 and the tens; "similar to that of Bhojpuri");
-// 31 to 99 from UniNum (Ritchie et al. 2019, Numeralbank copy). The word for & is from the UDHR; decimal, minus and
-// the other symbols are the
-// Hindi words of Unicode CLDR.
-// Not written: the inherent vowels that the Magahi list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) marks as hardly
-// heard (bakᵃrī, piṭᵃlak, hamᵃnī) and the shortening of long vowels before two consonants.
+// Magahi, the speech of Patna and Gaya, Devanagari. The place of the stress is not from a source.
 // श ष are s, ण is n, ऐ औ are əɪ əʊ; इ उ after a vowel close a diphthong.
 name = Magahi
 alias = magahi mag-in
@@ -16,7 +8,6 @@ decimal = दशमलव
 thousands = ,
 numbers = hi
 minus = ऋण
-gold = iecor_mag // tools/cldf_gold.py
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न ऩ प फ ब भ म य र ऱ ल ळ व श ष स ह क़ ख़ ग़ ज़ ड़ ढ़ फ़ य़ ॻ ॼ ॾ ॿ
@@ -163,10 +154,9 @@ L2 = i u e o
 {C} > {P}ə / _~{S}
 
 [post]
-// the dot of ड़ ढ़ is often not written: after a vowel a single ड ढ is the flap (IE-CoR: पेड peɽ, लडना ləɽnɑ; github.com/lexibank/iecor, CC BY 4.0)
+// the dot of ड़ ढ़ is often not written: after a vowel a single ड ढ is the flap (पेड peɽ, लडना ləɽnɑ)
 ɖ > ɽ / {O}_~(ɖ|ɖʱ)
 ɖʱ > ɽʱ / {O}_
-// w, not ʋ, in the table of en.wikipedia.org/wiki/Magahi_language
 ʋ > w
 {O}X > {N}
 X > 0
@@ -316,7 +306,7 @@ $ = डॉलर
 ° = डिग्री
 
 [units]
-// words: no source found for this language, borrowed: the Hindi words (Unicode CLDR, hi)
+// words: no source found for this language, borrowed: the Hindi words
 km = किलोमीटर
 m = मीटर
 cm = सेंटीमीटर

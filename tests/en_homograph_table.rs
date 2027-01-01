@@ -1,6 +1,4 @@
 //! data/en_homograph.tsv: the reading table behind the English heteronym model.
-//! The one-to-one mapping of its rows to the benchmark corpus labels is checked by
-//! `python tools/en_homograph_bench.py <corpus>/data --check-table` (the corpus is not in this repository).
 use std::collections::{HashMap, HashSet};
 
 const TABLE: &str = include_str!("../data/en_homograph.tsv");

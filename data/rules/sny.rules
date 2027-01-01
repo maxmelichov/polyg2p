@@ -1,10 +1,10 @@
 // Sanio or Saniyo-Hiyewe (East Sepik Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: "Five Phonological Studies" (Workpapers in Papua New Guinea Languages 31, part on Saniyo Hiyewe, Summer Institute of Linguistics; Rosetta Project pages, archive.org: the letter of each sound, variants, stress);
-// Wikipedia "Sanio language" (the same letters; ʔ ', ɸ f, j y).
-// e is ɛ; o is o before p, m, w and at the end of a word, ɔ elsewhere; ai au ei oi ou are one syllable. The glottal stop stands only between vowels. r is a flap, l a free variant of it.
-// Stress after the source, which finds it in over four words of five: the first of the last three syllables (of two in a short word), but the next one when its vowel is stronger, in the order
-// double vowel, a, i, u, o, e; in a word of two syllables a does not win over i. The second stress of long words is not marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Letters and sounds: ʔ ', ɸ f.
+// e is ɛ; o is o before p, m, w and at the end of a word, ɔ elsewhere; ai au ei oi ou are one syllable. The glottal stop stands only between vowels. r is a flap,
+// l a free variant of it.
+// Stress after the source, which finds it in over four words of five: the first of the last three syllables (of two in a short word), but the next one when its
+// vowel is stronger, in the order double vowel, a, i, u, o, e; in a word of two syllables a does not win over i. The second stress of long words is not marked.
+// Digits are read in Tok Pisin; this is our choice.
 name = Saniyo-Hiyewe
 alias = sanio saniyo hiyewe hiowe
 script = Latn

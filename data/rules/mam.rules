@@ -1,13 +1,11 @@
 // Mam (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of San Ildefonso Ixtahuacán.
-// Sources: Wikipedia "Mam language" (letters, sounds, stress after England, A Grammar of Mam, 1983); INALI, "Norma de escritura de la lengua Ta Yol Mam (mam)" (the Mexican
-// alphabet: ts ts' for the Guatemalan tz tz'; a glottal stop before every first vowel, not written; the hyphen writes it after a consonant, n-aq'na);
-// numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Mam (almg.org.gt); zero: Spanish Wikipedia "Idioma mam".
 // x = [ʂ], xh and ẍ = [ʃ], tx = [ʈʂ], ky = [kʲ]; b' and q' are implosive. Short vowels are [ɪ ɛ a ɔ ʊ]. Stops and affricates are aspirated at the end of a word.
-// Stress: the long vowel (of two, the last: a choice of this file); else the vowel before the last glottal stop; else the vowel before the last
-// consonant. The source counts the last consonant of the root, which the spelling does not show, so a short suffix can attract the stress here.
+// Stress: the long vowel (of two, the last: a choice of this file); else the vowel before the last glottal stop; else the vowel before the last consonant. The
+// source counts the last consonant of the root, which the spelling does not show, so a short suffix can attract the stress here.
 // Todos Santos has more sibilants than the letters x, xh and ch tell; they are not separated.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Ajlab'il Tuj Qyol Mam, Numeración Maya Mam (almg.org.gt/vocabulario), a table of all numbers with the rest after the higher one: k'al 20 (of things; winaq of
-// persons and days), q'o' 400, ch'uy 8000, k'laj 160,000: oxk'al jwe' 65, wuqq'o' wuqk'al 2,940. The normative grammar counts by eighties as well (mutx' 80, jwe'mutx' 400), which is not used here.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Ajlab'il Tuj Qyol Mam, Numeración Maya Mam, a table of all numbers with the rest after the higher one: k'al 20
+// (of things; winaq of persons and days), q'o' 400, ch'uy 8000, k'laj 160,000: oxk'al jwe' 65, wuqq'o' wuqk'al 2,940. The normative grammar counts by eighties as
+// well (mutx' 80, jwe'mutx' 400), which is not used here.
 // From 3,200,000 on in Spanish (our choice). Per cent, units and letter names are the Spanish ones.
 name = Mam
 alias = mam-gt

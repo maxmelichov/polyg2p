@@ -1,8 +1,7 @@
 // Dela-Oenale (Western Rote), Indonesia.
-// Sources: T. Tamelan, "A grammar of Dela" (thesis, Australian National University, 2021): table of the practical spelling, sounds, stress, number words.
-// Word-initial b and d are implosive like bʼ and dʼ, which are written only inside a word; ngg is ŋɡ; doubled vowels are long. O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021): the same sounds.
+// Word-initial b and d are implosive like bʼ and dʼ, which are written only inside a word; ngg is ŋɡ; doubled vowels are long. The same sounds.
 // The spelling hides that b and d are implosive at the beginning of a word, and most glottal stops at the beginning.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Dela-Oenale
 script = Latn
 numbers = id

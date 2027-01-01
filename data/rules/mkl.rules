@@ -1,8 +1,7 @@
 // Mokole (Mokollé, Féri; Benin), the alphabet of the national languages of Benin.
-// Sources: French Wikipedia "Alphabet des langues nationales (Bénin)" (the alphabet of 2008 names Mokole with Yoruba and its relatives; value of each letter: c t͡ʃ, j d͡ʒ,
-// kp gb one sound, ŋ, ɑ or a a; doubled vowels long; tilde nasal, also under a tone mark; acute high, grave low, no mark or macron mid); French Wikipedia "Mokolé (langue)".
+// Letters and sounds: j d͡ʒ, ɑ or a a.
 // A syllable without a mark gets no sign. n before a consonant at the beginning of a word is a syllable of its own only when it has a tone mark.
-// No numbers: no source gives the number words; digits are read in French (our choice, no source for the language says so).
+// No numbers: no source gives the number words; digits are read in French (our choice).
 name = Mokole
 alias = mokole mokolle feri monkole
 script = Latn

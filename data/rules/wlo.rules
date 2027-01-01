@@ -1,11 +1,9 @@
-// Wolio (Buton), island of Buton, Southeast Sulawesi, Indonesia.
-// Sources: J. Anceaux, "The Wolio language" (2nd edition, KITLV 1988): each letter with its sound (b and d with a lowered larynx, w a labiodental fricative, ʼ the glottal stop, two equal
-// vowels one long vowel), accent on the last vowel but one, numerals, and the list of spelling differences. H. Abas and others, "Kamus Wolio-Indonesia" (Pusat Pembinaan dan
-// Pengembangan Bahasa, 1985): chart of the sounds, c and j are affricates. "Numeral Systems of the World's Languages" (E. Chan): numbers.
-// Two spellings use bh and dh in opposite ways: the dictionaries write b d for the implosives and bh dh for the plain b d of loans; most of today's texts write bh dh for the
-// implosives and b d in loans and names. The spelling of today is read: bh dh ɓ ɗ, b d plain; the b d and bh dh of the dictionaries come out the wrong way round.
+// Wolio (Buton), island of Buton, Southeast Sulawesi, Indonesia. Chart of the sounds, c and j are affricates.
+// Two spellings use bh and dh in opposite ways: the dictionaries write b d for the implosives and bh dh for the plain b d of loans; most of today's texts write
+// bh dh for the implosives and b d in loans and names. The spelling of today is read: bh dh ɓ ɗ, b d plain; the b d and bh dh of the dictionaries come out the
+// wrong way round.
 // The spelling hides the accent of some loans.
-// 0 and 11,000 to 11,999 are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and 11,000 to 11,999 are read in Indonesian; this is our choice.
 name = Wolio
 script = Latn
 numbers = id

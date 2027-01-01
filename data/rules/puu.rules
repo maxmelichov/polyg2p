@@ -1,16 +1,11 @@
-// Punu, Yipunu (Gabon, Congo). There is no single standard: the scientific alphabet of the Gabonese languages (ɣ ꞵ ny, accents for tone), the Bible
-// of 1992 (g v for them) and the spelling of Mabik-ma-Kombil 2001 (g v ñ) are read together.
-// Sources: French Wikipedia "Punu (langue)" (the three alphabets and their relation); Wikipedia "Punu language" (phonology, word list).
-// g is ɣ and v is β, but ng is ŋɡ and mv ɱv. A written tone mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex);
-// Mabik-ma-Kombil's é è (vowel quality) cannot be told from them.
-// Of the national rules of 1999 and the Rapidolangue courses: gh ɣ, vh β, sh ʃ, jh ʒ, dj d͡ʒ, letters with a line below ɛ ɔ y ŋ (French Wikipedia
-// "Orthographe des langues du Gabon", "Rapidolangue"); church texts of today write gh and dj. The double acute, once taken for a tone above high, is
-// a fall ˥˩ on a slightly longer vowel (J. P. Rékanga, "Les tons des langues bantoues du Gabon", 2008); the length is not written.
-// The scientific alphabet itself has the sign for a tone above high ("supra-haut", French Wikipedia "Alphabet scientifique des langues du Gabon").
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) in the letters of the Bible and of the word list (bibeji, bine, biranu,
-// bisiamunu), without tones; 300 to 900 and 3000 and up follow 200 and 2000 with the stems of the tens. na joins the parts.
+// Punu, Yipunu (Gabon, Congo).
+// g is ɣ and v is β, but ng is ŋɡ and mv ɱv. A written tone mark is read (˥ acute, ˩ grave, ˩˥ caron, ˥˩ circumflex).
+// Of the national rules of 1999 and the Rapidolangue courses: gh ɣ, vh β, sh ʃ, jh ʒ, dj d͡ʒ, letters with a line below ɛ ɔ y ŋ; church texts of today write gh
+// and dj. The double acute, once taken for a tone above high, is a fall ˥˩ on a slightly longer vowel; the length is not written.
+// The scientific alphabet itself has the sign for a tone above high ("supra-haut").
+// Numbers: 300 to 900 and 3000 and up follow 200 and 2000 with the stems of the tens. na joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Punu
 alias = puu-ga yipunu ipunu
 script = Latn

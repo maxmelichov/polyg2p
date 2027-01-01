@@ -1,15 +1,10 @@
 // Kapampangan, the standard (five vowels).
-// Sources: Wikipedia "Kapampangan language" (phonology, orthography); Komisyon sa Wikang Filipino, "Bayung Ortograpiyang
-// Kapampangan" (accents; adwang pulu at walu 28); H. Kitano in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
-// Wiktionary, UniNum (Ritchie et al. 2019, CC BY 4.0) and Kapampangan Wikipedia (ampong, milyun) for the numbers; the accented
-// sentences of tatoeba.org (CC BY 2.0 FR) for the stress of [words].
-// What the spelling does not show: the stress, and with it the vowel a, which is ə without stress; unstressed i and u are
-// ɪ and ʊ before the last syllable. There is no glottal stop inside a word; the one at the end of a word before a pause is
-// written only when the text has the accents for it (à, â). Both spellings (c/qu and k) are read.
+// What the spelling does not show: the stress, and with it the vowel a, which is ə without stress; unstressed i and u are ɪ and ʊ before the last syllable. There
+// is no glottal stop inside a word; the one at the end of a word before a pause is written only when the text has the accents for it (à, â). Both spellings (c/qu
+// and k) are read.
 name = Kapampangan
 alias = pampango pam-ph
 script = Latn
-gold = pam_latn_broad
 apostrophe = ʼ
 decimal = puntu
 thousands = ,
@@ -131,7 +126,6 @@ penult
 ing king qng ning ring ding ngan ampo ya da na ku ka mu a at
 
 [words]
-// stress from the accented sentences of tatoeba.org (CC BY 2.0 FR; see NOTICE)
 abala əbəlˈa
 abalitan əbəlɪtˈan
 abata əbətˈa
@@ -749,8 +743,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
-// the accent keeps the stress of the loan off the last syllable
+// words: the words of Filipino and Waray and Ilocano the accent keeps the stress of the loan off the last syllable
 km = kilométru
 m = métru
 cm = sentimétru

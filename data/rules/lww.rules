@@ -1,9 +1,6 @@
-// Lewo (Epi, Vanuatu), the spelling of R. Early's grammar and of the Bible text: g is ŋ, p̃ and m̃ are the labial-velars.
-// Source: R. Early, A grammar of Lewo, Vanuatu (thesis, Australian National University, 1994), chapter 3; Wikipedia "Lewo language".
-// p̃ is kpʷ before e and i, kp before a and at the end; m̃ ŋmʷ and ŋm in the same way. v is β (ɸ at the end), r after n is dr. a is æ next to p m v, but not next to p̃ m̃.
+// g is ŋ, p̃ and m̃ are the labial-velars. v is β (ɸ at the end), r after n is dr. a is æ next to p m v, but not next to p̃ m̃.
 // e o u are more open in closed syllables. Stress: the last syllable but one; a syllable of a consonant and i does not count, then the one before it.
-// Not in the spelling: g for ŋ is the choice of the old mission spelling; younger people write ng, which is read ŋ too.
-// Numbers: chapter 9.9 of the grammar and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Lewo". Zero is Bislama siro.
+// Not in the spelling: g for ŋ is the choice of the old mission spelling; younger people write ng, which is read ŋ too. Zero is Bislama siro.
 name = Lewo
 alias = varmali lewo-epi
 script = Latn

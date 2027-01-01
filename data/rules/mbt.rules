@@ -1,8 +1,8 @@
 // Matigsalug Manobo (Bukidnon and Davao, Philippines), Latin spelling.
-// Sources: Wikipedia "Matigsalug language" (letters, sounds after Wang 1991, stress); Tigwa Manobo phonology (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mbt_phon-1; sounds of the Tigwa variety, vowel sequences); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Matig-Salug Manobo" (transcribed).
-// e is ʌ. The glottal stop is a hyphen after a consonant (man-e); between two different vowels it is not written and is added (tiang tiʔaŋ), and so it is before a first vowel (words begin with a consonant in the phonology). Two equal vowels are a long one (paan paːn).
+// e is ʌ. The glottal stop is a hyphen after a consonant (man-e); between two different vowels it is not written and is added (tiang tiʔaŋ), and so it is before
+// a first vowel (words begin with a consonant in the phonology). Two equal vowels are a long one (paan paːn).
 // Stress is always on the syllable before the last.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Matigsalug Manobo
 alias = matigsalug matig-salug tigwa kulamanen mbt-ph
 script = Latn

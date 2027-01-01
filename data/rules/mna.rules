@@ -1,6 +1,6 @@
 // Mbula or Mangap-Mbula (Umboi and Sakar, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Mbula language" (list of the letters and their sounds, after Bugenhagen); S. and R. Bugenhagen, "Mbula" (Comparative Austronesian Dictionary, 1995; Rosetta Project, archive.org: allophones, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Mbula-Mangap" (R. Bugenhagen, 2006).
-// mb nd ŋg are prenasalised stops, b is β between vowels, double vowels are long. Stress: on a long vowel; else last syllable but one ("in most words"); the 1995 sketch has the first syllable for simple words, the same in words of two.
+// mb nd ŋg are prenasalised stops, b is β between vowels, double vowels are long. Stress: on a long vowel; else last syllable but one ("in most words"); the 1995
+// sketch has the first syllable for simple words, the same in words of two.
 name = Mbula
 alias = mbula mangap-mbula mangap mangaaba
 script = Latn

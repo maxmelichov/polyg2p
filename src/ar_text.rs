@@ -75,8 +75,7 @@ const TENS_TH: [&str; 8] = ["عِشْرِين", "ثَلَاثِين", "أَرْ�
 const HUNDREDS_U: [&str; 7] = ["تُلْتُمِيِّة", "رُبْعُمِيِّة", "خُمْسُمِيِّة", "سُتُّمِيِّة", "سُبْعُمِيِّة", "تُمْنُمِيِّة", "تُسْعُمِيِّة"];
 const MIYYA: [&str; 2] = ["مِيِّة", "مِيتِيْن"];
 
-/// The Levant (Wikibooks "Levantine Arabic/Numbers"; Lingualism, "Numbers in Palestinian Arabic"); also Libya, for which no
-/// source was found.
+/// The Levant; also Libya, whose own words are not known to us.
 static LEVANT: Count = Count {
     ones: ["صِفْر", "وَاحَد", "تْنَيْن", "تْلَاتِة", "أَرْبَعَة", "خَمْسِة", "سِتِّة", "سَبْعَة", "تْمَانْيِة", "تِسْعَة", "عَشَرَة"],
     two: "تْنَيْن",
@@ -89,7 +88,7 @@ static LEVANT: Count = Count {
     hundreds: ["تْلَاتْمِيِّة", "أَرْبَعْمِيِّة", "خَمِسْمِيِّة", "سِتّْمِيِّة", "سَبَعْمِيِّة", "تْمَنْمِيِّة", "تِسِعْمِيِّة"],
     thousands: "تَلَاف",
 };
-/// Cairo and Upper Egypt (Lisaan Masry, "Numbers"; Lingualism, "Numbers in Egyptian Arabic").
+/// Cairo and Upper Egypt.
 static EGYPT: Count = Count {
     ones: ["صِفْر", "وَاحِد", "اِتْنَيْن", "تَلَاتَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "تَمَنْيَة", "تِسْعَة", "عَشَرَة"],
     two: "اِتْنَيْن",
@@ -102,8 +101,7 @@ static EGYPT: Count = Count {
     hundreds: HUNDREDS_U,
     thousands: "تَلَاف",
 };
-/// Khartoum (Chan, "Numeral Systems of the World's Languages", Numeralbank copy, "Sudanese Arabic", for 1 to 40; the teens and the forms before a noun as
-/// in Cairo; for the hundreds no source was found).
+/// Khartoum (the teens and the forms before a noun as in Cairo; the hundreds are not confirmed).
 static SUDAN: Count = Count {
     ones: EGYPT.ones,
     two: EGYPT.two,
@@ -116,7 +114,7 @@ static SUDAN: Count = Count {
     hundreds: ["تَلَاتْمِيِّة", "أَرْبَعْمِيِّة", "خَمِسْمِيِّة", "سِتّْمِيِّة", "سَبَعْمِيِّة", "تَمَنْمِيِّة", "تِسِعْمِيِّة"],
     thousands: "تَلَاف",
 };
-/// Morocco (speakmoroccan.com, "Counting from 11 to 19": -r before a noun; Lingualism, "Numbers in Moroccan Arabic").
+/// Morocco (-r before a noun).
 static MOROCCO: Count = Count {
     ones: ["صِفْر", "وَاحِد", "جُوج", "تْلَاتَة", "رَبْعَة", "خَمْسَة", "سَتَّة", "سَبْعَة", "تْمَنْيَة", "تْسْعُود", "عَشْرَة"],
     two: "تْنِين",
@@ -129,7 +127,7 @@ static MOROCCO: Count = Count {
     hundreds: ["تَلْتْمْيَة", "رَبْعْمْيَة", "خَمْسْمْيَة", "سَتّْمْيَة", "سَبْعْمْيَة", "تْمَنْمْيَة", "تَسْعْمْيَة"],
     thousands: "آلَاف",
 };
-/// Algeria (Arabic Wikipedia, "لهجة جزائرية", for 1 to 20; the hundreds as in Morocco).
+/// Algeria (the hundreds as in Morocco).
 static ALGERIA: Count = Count {
     ones: ["صِفْر", "وَاحِد", "زُوج", "تْلَاتَة", "رَبْعَة", "خَمْسَة", "سَتَّة", "سَبْعَة", "تْمَنْيَة", "تَسْعَة", "عَشْرَة"],
     two: MOROCCO.two,
@@ -142,7 +140,7 @@ static ALGERIA: Count = Count {
     hundreds: MOROCCO.hundreds,
     thousands: "آلَاف",
 };
-/// Tunis (Lingualism, "Numbers in Tunisian Arabic"; French Wikipedia, "Arabe tunisien"): the first consonant of "three" is t.
+/// Tunis: the first consonant of "three" is t.
 static TUNIS: Count = Count {
     ones: ["صِفْر", "وَاحِد", "زُوز", "تْلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثْمَنْيَة", "تِسْعَة", "عَشْرَة"],
     two: "ثْنِين",
@@ -155,8 +153,8 @@ static TUNIS: Count = Count {
     hundreds: ["تْلَاثَمْيَة", "أَرْبْعَمْيَة", "خَمْسَمْيَة", "سِتَّمْيَة", "سَبْعَمْيَة", "ثْمَانِمْيَة", "تِسْعَمْيَة"],
     thousands: "آلَاف",
 };
-/// The Gulf, Najd, Bahrain, Oman, the Bedouin (Playaling, "Arabic numbers", column Gulf; dubaitravel.com, "الأرقام بالنطق الخليجي").
-/// Iraq too: θ in 2, 3 and 8 is attested (kenoozarabia.ir), for its own 11 to 19 no source was found.
+/// The Gulf, Najd, Bahrain, Oman, the Bedouin.
+/// Iraq too, with θ in 2, 3 and 8; its own words for 11 to 19 are not known to us.
 static GULF: Count = Count {
     ones: ["صِفْر", "وَاحِد", "اِثْنَيْن", "ثَلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثَمَانْيَة", "تِسْعَة", "عَشَرَة"],
     two: "اِثْنَيْن",
@@ -169,7 +167,7 @@ static GULF: Count = Count {
     hundreds: ["ثَلَاثْمِيِّة", "أَرْبَعْمِيِّة", "خَمْسْمِيِّة", "سِتّْمِيِّة", "سَبْعْمِيِّة", "ثَمَانْمِيِّة", "تِسْعْمِيِّة"],
     thousands: "آلَاف",
 };
-/// The towns of the Hijaz (Wikipedia, "Hejazi Arabic", Numerals).
+/// The towns of the Hijaz.
 static HIJAZ: Count = Count {
     ones: EGYPT.ones,
     two: EGYPT.two,
@@ -182,7 +180,7 @@ static HIJAZ: Count = Count {
     hundreds: HUNDREDS_U,
     thousands: "آلَاف",
 };
-/// Sanaa (Chan, "Yemen Arabic", Numeralbank copy); the hundreds as in the Gulf.
+/// Sanaa ("Yemen Arabic"); the hundreds as in the Gulf.
 static YEMEN: Count = Count {
     ones: ["صِفْر", "وَاحِد", "اِثْنَيْن", "ثَلَاثَة", "أَرْبَعَة", "خَمْسَة", "سِتَّة", "سَبْعَة", "ثَمَانِيَة", "تِسْعَة", "عَشَرَة"],
     two: "اِثْنَيْن",
@@ -543,7 +541,7 @@ const UNITS: &[(&str, &str, &str, bool, &str)] = &[
     ("° م", "دَرَجَة", "دَرَجَات", true, " مِئَوِيَّة"),
     ("°C", "دَرَجَة", "دَرَجَات", true, " مِئَوِيَّة"),
     ("°", "دَرَجَة", "دَرَجَات", true, ""),
-    // Latin symbols (the names: Unicode CLDR, units)
+    // Latin symbols (the names)
     ("min", "دَقِيقَة", "دَقَائِق", true, ""),
     ("h", "سَاعَة", "سَاعَات", true, ""),
     ("s", "ثَانِيَة", "ثَوَانٍ", true, ""),
@@ -574,8 +572,7 @@ const UNITS: &[(&str, &str, &str, bool, &str)] = &[
     ("dB", "دِيسِيبِل", "دِيسِيبِل", false, ""),
 ];
 
-/// Counted plurals (after 3-10) by the gender of their singular, from the words that follow a number in UN
-/// records, Global Voices and the Common Voice sentences. A plural in -āt that is not listed is feminine.
+/// A plural in -āt that is not listed is feminine.
 const COUNT_F: &[&str] = &[
     "دقائق", "دقايق", "وظائف", "نساء", "دول", "طائرات", "مناطق", "نقاط", "قذائف", "سنين", "فئات", "لغات", "قضايا", "مدارس", "مدن", "مركبات", "لجان",
     "مراحل", "ليال", "ليالي", "ليالٍ", "ثوان", "ثواني", "ثوانٍ", "رسائل", "قنابل", "قارات", "كتائب", "حوادث", "نجوم", "قرى", "قواعد", "غرف", "تهم", "جرائم", "أسر",
@@ -791,7 +788,7 @@ impl Reader<'_> {
         if self.coll() { number(d as u128, self.form()).unwrap_or_default() } else { ordinal(d, false).unwrap_or_default() }
     }
 
-    /// 12/5/2024, 12-05-2024, 2024-05-12, 12.5.2024: day before month unless the numbers rule it out.
+    /// day before month unless the numbers rule it out.
     fn date(&self, i: usize) -> Option<(String, usize)> {
         let a = self.run(i);
         let s = self.at(i + a).filter(|c| matches!(c, '/' | '-' | '.'))?;

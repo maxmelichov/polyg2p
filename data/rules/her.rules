@@ -1,9 +1,6 @@
 // Herero, Otjiherero (Namibia, Botswana), standard orthography.
-// Sources: G. Viehe, "Grammatik des Otjiherero" (1897, § 1-10: s and z are the th of English think and thou, tj the ch of child, ndj the j of John,
-// nj Portuguese nh, the dental letters); Wikipedia "Herero language" (phonology); French Wikipedia "Héréro (langue)" (today's alphabet: ṱ ḓ ṋ).
 // f and l are in loanwords only; s in a loanword is read θ too. The dental letters are often typed without the mark: then they are read t d n.
-// Viehe § 10: the word stress is not fixed (mostly on the root): none is written. Not in the spelling: tone.
-// Numbers: Viehe § 34-35 (table of the class forms, hundreds after nomasere, tens after nomirongo) and Chan's "Numeral Systems of the World's Languages".
+// The word stress is not fixed (mostly on the root): none is written. Not in the spelling: tone.
 // No source at hand gives the million.
 // Zero: no word in the sources, the English one is read.
 name = Herero

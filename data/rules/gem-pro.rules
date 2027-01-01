@@ -1,15 +1,13 @@
 // Proto-Germanic, in the usual reconstruction notation (þ, ō ô, ą ǫ).
-// Sounds: https://en.wikipedia.org/wiki/Proto-Germanic_language : b d g are fricatives β ð ɣ except where they are stops (doubled, after a
-// nasal; b and d also at the start of a word, d also after l and z); g at the start of a word is ɣ; f is ɸ, h is x, hw kw gw are single
-// labialised sounds; ō ē are the open ɔː ɛː, a circumflex marks the overlong vowels ɔːː ɛːː; a hook is nasalisation,
-// and a vowel before nh is long and nasal. Notation and stress: https://en.wiktionary.org/wiki/Wiktionary:Proto-Germanic_entry_guidelines : the
-// root syllable, that is the first; a verb with a prefix (ga- bi- uz- fra- and-) is not a compound, its prefix has no stress.
+// Sounds: b d g are fricatives β ð ɣ except where they are stops (doubled, after a nasal; b and d also at the start of a word, d also after l and z); g at the
+// start of a word is ɣ; f is ɸ, h is x, hw kw gw are single labialised sounds; ō ē are the open ɔː ɛː, a circumflex marks the overlong vowels ɔːː ɛːː; a hook is
+// nasalisation, and a vowel before nh is long and nasal. Notation and stress: the root syllable, that is the first; a verb with a prefix (ga- bi- uz- fra- and-)
+// is not a compound, its prefix has no stress.
 // Numbers are not read.
 name = Proto-Germanic
 alias = gem gmc-pro
 script = Latn
 thousands = ,
-gold = wikt_gem-pro
 
 [classes]
 V = a ą ā ą̄ e ę ē ê i į ī į̄ o ō ô ǭ ǫ̂ ǫ u ų ū ų̄

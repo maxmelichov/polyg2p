@@ -1,14 +1,12 @@
 // Dungan (Хуэйзў йүян; Kazakhstan, Kyrgyzstan), Cyrillic orthography. The orthography does not write the tones, so the output has none.
-// Sources: Wikipedia "Dungan language" (letters, consonants, finals with their spelling); Wiktionary, transcriptions of Dungan entries
-// (finals with n and ng: ан æ̃, ын əŋ, он ɑŋ, ун uŋ; у ou, but u after б п м ф в; the syllabic ы) and entries of the numbers.
-// Russian Wikipedia "Дунганский язык": у has the two values əu and ʊ, ў is u; р before a vowel is found only in loans, r (in speech also l);
-// и after ф в г к х is ɪi (фи fɪi 'fly', хи xɪi 'black'; Salmi 2007, Lin Tao 2012 there); ма(ъ) and ма(ь) in dictionaries are the tones ˥˩ and ˦.
+// Letters and sounds: ын əŋ, он ɑŋ, ун uŋ.
+// у has the two values əu and ʊ, ў is u; р before a vowel is found only in loans, r (in speech also l); и after ф в г к х is ɪi (фи fɪi 'fly', хи xɪi 'black');
+// ма(ъ) and ма(ь) in dictionaries are the tones ˥˩ and ˦.
 // Notation: ы is z̩ after з ц с and ʐ̩ after ш ч җ ж. җ ч are ʈʂ ʈʂʰ, and tɕ tɕʰ before и е ё ю я ү. A final р is ɻ (rhotacised vowel).
 // Numbers: лин joins a lower place that is not next to the higher one (101, 1005), as in Chinese.
 name = Dungan
 alias = dungan hui-zhong dng-cyrl
 script = Cyrl
-gold = dng_cyrl_broad
 
 [classes]
 V = а о ә э ы у ў ү и я е ё ю

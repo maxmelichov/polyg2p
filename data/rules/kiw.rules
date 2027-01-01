@@ -1,9 +1,9 @@
 // Northeast Kiwai (Gulf Province, Papua New Guinea), the spelling of the Bible texts.
-// Sources: Wikipedia "Kiwai language" (alphabet of seventeen letters, sounds and allophones; one description for the northeastern and southern dialects); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Northeast Kiwai" (J. M. Clifton).
-// Every letter is one sound. ꞌ is ʔ, r ɾ, e between e and ɛ; double vowels are two vowels in a row, written here as long. Stress is not described: none is marked.
+// Every letter is one sound. ꞌ is ʔ, r ɾ, e between e and ɛ; double vowels are two vowels in a row, written here as long. Stress is not described: none is
+// marked.
 // Hyphens join endings to a word.
 // Numbers to fourteen go by twos and hands; higher ones are Tok Pisin.
-// 0 and the numbers above 14 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 14 are read in Tok Pisin; this is our choice.
 name = Northeast Kiwai
 alias = urama gope kope
 script = Latn

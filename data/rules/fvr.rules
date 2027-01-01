@@ -1,13 +1,9 @@
-// Fur (poor'íŋ belé; Darfur, Sudan) in the Latin orthography of Kutsch Lojenga and Waag 2004, which writes tone.
-// Sources: https://en.wikipedia.org/wiki/Fur_language (sounds; letters a̱ ɨ ʉ ŋ ny; tone: acute high, circumflex falling, caron rising, no mark
-// low); https://github.com/oyd11/fur-language (summary of the orthography: a̱ ɨ ʉ are the +ATR vowels, j is ɟ, y is j, c f q x are not
-// used). That ɨ ʉ are the tense vowels and plain i u the lax ones was checked on words of https://starlingdb.org/new100/fur.pdf, which
-// quotes the same study in phonetic letters: eye (nʉ́ŋɨ́), ear (dɨ́ló) and new (dɨwwô) have i u there, tooth (dági) has not.
+// Fur (poor'íŋ belé; Darfur, Sudan) in the Latin orthography of 2004, which writes tone. Eye (nʉ́ŋɨ́), ear (dɨ́ló) and new (dɨwwô) have i
+// u there, tooth (dági) has not.
 // e o are ɛ ɔ; that they are raised beside tense vowels is said by some sources and denied by others: not written. p is said p to f.
 // The apostrophe parts the genitive ending (-ꞌŋ, -ꞌíŋ) from the noun and has no sound of its own in the sources.
 // Two vowel letters are a long vowel; the tones of its halves are written one after the other, equal ones once.
-// Numbers: the list of github.com/numeralbank/channumerals has no vowel quality and an error in 60 to 90.
-// Digits are read in Arabic; this is our choice, no source for the language says so.
+// Digits are read in Arabic; this is our choice.
 name = Fur
 alias = fur-sudan konjara poor
 script = Latn

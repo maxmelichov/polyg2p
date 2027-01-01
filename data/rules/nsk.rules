@@ -1,13 +1,10 @@
-// Naskapi (Iyuw Iyimuun, Kawawachikamach, Quebec) in Naskapi syllabics and in the Latin alphabet with a hat or a double letter for the
-// long vowels; the syllabics are first rewritten in Latin letters.
-// Source: Wikipedia "Naskapi language" (letter table with IPA, syllabary) and "Eastern Cree syllabics" (the two dots of w, final skw);
-// syllable values: the Unicode character names, but ᑾ ᑶ ᑴ are hka hki hku and the final ᐟ is y in the Naskapi table.
-// Long a i u = [a i u], short ones [ə ɪ ʊ]. The syllabics do not show vowel length: all their vowels are read short here, which is wrong for the
-// long ones. p t k ch also have voiced and preaspirated forms; the source gives no rule for them. s is also [ʃ] in speech.
+// Naskapi (Iyuw Iyimuun, Kawawachikamach, Quebec) in Naskapi syllabics and in the Latin alphabet with a hat or a double letter for the long vowels; the syllabics
+// are first rewritten in Latin letters.
+// Long a i u = [a i u], short ones [ə ɪ ʊ]. The syllabics do not show vowel length: all their vowels are read short here, which is wrong for the long ones. p t k
+// ch also have voiced and preaspirated forms; the source gives no rule for them. s is also [ʃ] in speech.
 // No source states the stress: none is written.
-// Numbers: Chan, Numeral Systems of the World's Languages, "Naskapi" (B. Jancewicz), turned into the Latin spelling with his table of vowels
-// (i a u long, ɪ ə o short); e is the vowel of pekw 'one'. The larger numbers are joined with âshû as 21 to 29 are. No word for 0 or a million.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: e is the vowel of pekw 'one'. The larger numbers are joined with âshû as 21 to 29 are. No word for 0 or a million.
+// 0 is read in English; this is our choice.
 name = Naskapi
 alias = iyuw-iyimuun nsk-cans nsk-latn
 script = Latn

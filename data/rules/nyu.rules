@@ -1,12 +1,9 @@
 // Nyungwe (Cinyungwe, Mozambique, province of Tete), the Mozambican standard spelling, which the Bible texts also use.
-// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.7 (every letter and digraph, prenasalised
-// and syllabic nasals, no tone, stress on the penult); Portuguese Wikipedia "Língua nhúngue" (letters with examples); V. Courtois, Elementos de
-// grammatica tetense (1899), chapters 2 and 3 (stress, ch read tch, Portuguese j in loans).
 // b d are implosive, bh dh plain; after the nasal of the same syllable (mb nd) they are plain. m' n' are syllables and leave the implosive (m'bale).
-// c is t͡ʃ (the standard calls it a palatal stop; the numeral list and Courtois have t͡ʃ), j likewise d͡ʒ; ch is c with aspiration.
+// c is t͡ʃ (the standard calls it a palatal stop), j likewise d͡ʒ; ch is c with aspiration.
 // sv zv are retroflex. The penult is a little longer than other vowels; the source calls it predictable and small, it is not written here.
-// Numbers: M. Bister in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyungwe", in the standard spelling; 300 to 900 and
-// the thousands from 3 on with the prefixes ma- and pi- of the tens and of 2000. Zero and the million are the Portuguese words, not in that source.
+// Numbers: 300 to 900 and the thousands from 3 on with the prefixes ma- and pi- of the tens and of 2000. Zero and the million are the Portuguese words, not in
+// that source.
 // From 10,001 on in Portuguese, but for round millions: 10,005 and 15,000 would be the same words.
 name = Nyungwe
 alias = cinyungwe nyungwe chinyungwe nhungue tetense

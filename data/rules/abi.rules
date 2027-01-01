@@ -1,11 +1,11 @@
 // Abidji (Ivory Coast), Latin alphabet after the practical spelling of the languages of Ivory Coast.
-// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Abidji, "Écriture": a sound for every letter; n behind a vowel (m before p b) makes it nasal: an en ɛn in on ɔn un ʋn ɩn. https://en.wikipedia.org/wiki/Abidji_language: the consonants;
-// https://revues.acaref.net/wp-content/uploads/sites/3/2025/10/6-Aye-Clarisse-HAGER-MBOUA.pdf (A. C. Hager-M'Boua, 2025), figure 3: an alphabet for schools with the sound of every letter: tch dj gn for c j ny, n is ŋ before g gb, tones high, low (not written), falling, rising.
-// c is given as "tc" and j as "dɟ" (palatal affricates in the English page): t͡ɕ d͡ʑ here. That the nasal vowel stands only before a consonant or at the end of the word is our reading. Tone marks are read where they stand (acute high, macron mid, grave low, caron rising, circumflex falling), as in the number list.
+// c is given as "tc" and j as "dɟ" (palatal affricates in the English page): t͡ɕ d͡ʑ here. That the nasal vowel stands only before a consonant or at the end of
+// the word is our reading. Tone marks are read where they stand (acute high, macron mid, grave low, caron rising, circumflex falling), as in the number list.
 // j behind a consonant is the glide, as in the words of figure 3 (sjě, pjě). Ɂ ɂ is another shape of ʔ; a ? typed for it is not read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Abidji.htm (C. Tresbarats, V. Renée), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000; the j of 100 is taken for the glide of the IPA, written y. The nasal vowels of 3 and 20 are written where the spelling has an n for them. ɛ́wɩ́ after a hundred or thousand is our guess, made after the teens.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000; the j of 100 is taken for the glide of the IPA, written y. The nasal vowels of 3 and 20 are written where the
+// spelling has an n for them. ɛ́wɩ́ after a hundred or thousand is our guess, made after the teens.
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Abidji
 alias = abiji

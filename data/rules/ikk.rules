@@ -1,14 +1,11 @@
 // Ika (Ika Igbo; Delta and Edo States, Nigeria), the orthography of the Ika Bible Translation Committee.
-// Source: J. O. Uguru, "Ika Igbo", Illustrations of the IPA, Journal of the International Phonetic Association 45/2 (2015), 213-219, doi 10.1017/S0025100315000067:
-// a word for every sound in spelling and IPA, and a text in both.
 // ị ẹ ọ ụ are ɪ ɛ ɔ ʊ; gh ɣ, h ɦ, r ɻ, sh ʃ, ch t͡ʃ, j d͡ʒ, ny ɲ, nw ŋʷ, ṅ ŋ, kw gw kp gb; ə is written in one future marker.
 // n after a vowel at the end of a word is not a consonant: the vowel is nasal (kwun, swear, kʷũ). Read so before a consonant too (jẹnkọ), as the source has no
 // consonant clusters in Ika and such words are a root and an ending. m n before a consonant at the beginning are a syllable of their own.
 // z is ʒ before i (zi, ezien, ozigbo in the source), z elsewhere.
 // Hidden: tone, high, low and downstep, and the intonation that Ika has beside it. A written mark is read (á ˥, à ˩); without one there is no sign.
-// The speech of Umunede is described with seven oral vowels, without ɪ ʊ, and with a trilled r (project of the University of Benin on the Ika orthography, 2015, https://repository.uniben.edu, which gives the same
-// values for ẹ ọ and Vn). Read here as in the illustration.
-// Numbers: only some of the words from 1 to 10 were found, so there is no [num] and digits are read in English (our choice, no source for the language says so).
+// The speech of Umunede is described with seven oral vowels, without ɪ ʊ, and with a trilled r. Read here as in the illustration.
+// Numbers: only some of the words from 1 to 10 were found, so there is no [num] and digits are read in English (our choice).
 name = Ika
 alias = ikk-ng
 script = Latn

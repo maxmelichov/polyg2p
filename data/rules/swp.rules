@@ -1,9 +1,6 @@
 // Suau (Milne Bay Province, Papua New Guinea), the spelling of the Bible.
-// Sources: Wikipedia "Suau language" (sounds p t k ʔ b d ɡ m n s h l w j, five vowels; l is freely ɾ, w can be v or β); A. Healey and A. J. Taylor, "Writing New Guinea languages: alphabets and orthographies" (Pacific Linguistics C-40, 1977)
-// (in Suau y is written e at the start of a word and between vowels; y and w between vowels are often left out);
-// R. E. Cooper, "Coastal Suau: a preliminary study of internal relationships" (Pacific Linguistics C-29, 1975: l and r, v and w do not contrast; the glottal stop; words in m get a written u or o);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Suau" (R. and M. Cooper: number words).
-// e before a vowel is j at the start of a word and after a vowel (eaubada, oea). r and l are kept apart as they are written. Stress is not described there: none is marked.
+// e before a vowel is j at the start of a word and after a vowel (eaubada, oea). r and l are kept apart as they are written. Stress is not described there: none
+// is marked.
 // Numbers count fives and men: 20 "one man is dead", 100 "five men are dead"; 40 to 80 and 120 to 380 are built in the same way.
 // The glottal stops of 1 and 2 and the y of 3 are those of the list; the Bible writes esega, labui, haiona.
 name = Suau

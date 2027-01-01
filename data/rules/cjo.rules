@@ -1,11 +1,9 @@
-// Ashéninka Pajonal (Gran Pajonal, Peru) in the official alphabet of 2019, one for all Ashéninka (a ch e g i j k m n ñ o p r s sh t th ts ty tz w y): the letters with a plain
-// and an aspirated member are tz [t͡s] and ts [t͡sʰ], t and th [tʰ]; ch = [t͡ʃʰ], ty = the palatal stop [c], g = [ɰ], j = [h], w = [w]; py ky my ry wy jy palatalised.
-// Doubled vowels are long. v (older texts) is read as w.
-// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Asheninka" (alphabet, RM 199-2019-MINEDU, for cpc cjo cpy cpb cpu); Wikipedia and
-// es.wikipedia "Ashéninka" (sounds of Ucayali-Pajonal after Pedrós 2023, four vowels, length); tz ts th ch have the
-// values of cpu.rules (the Pichis variety, after J. Payne), as the ministry gives one alphabet for both. n before k is velar and before p is written m.
+// Ashéninka Pajonal (Gran Pajonal, Peru) in the official alphabet of 2019, one for all Ashéninka (a ch e g i j k m n ñ o p r s sh t th ts ty tz w y): the letters
+// with a plain and an aspirated member are tz [t͡s] and ts [t͡sʰ], t and th [tʰ]; ch = [t͡ʃʰ], ty = the palatal stop [c], g = [ɰ], j = [h], w = [w]; py ky my ry
+// wy jy palatalised.
+// Doubled vowels are long. v (older texts) is read as w. n before k is velar and before p is written m.
 // Stress is not written and no rule for this variety was found: no mark. No [num]: native number words end at three.
-// Digits are read in Spanish; this is our choice, no source for the language says so.
+// Digits are read in Spanish; this is our choice.
 name = Ashéninka Pajonal
 alias = pajonal cjo-pe
 script = Latn

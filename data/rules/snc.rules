@@ -1,9 +1,9 @@
 // Sinaugoro (Rigo district, Central Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: G. Tauberschmidt, "A grammar of Sinaugoro" (Pacific Linguistics C-143, 1999, 1.2: letters, sounds, allophones, stress); XPF Corpus (cohenpr-xpf.github.io), "Sinaugoro"; Wikipedia "Sinaugoro language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Sinaugoro" (the same author).
-// ḡ is ɣ, before e and i ʝ. i before a vowel at the start of a syllable is j. e o are ɛ ɔ under the stress and when the next syllable has a or o, else e o. kw gw ḡw are one rounded consonant.
+// ḡ is ɣ, before e and i ʝ. i before a vowel at the start of a syllable is j. e o are ɛ ɔ under the stress and when the next syllable has a or o, else e o. kw gw
+// ḡw are one rounded consonant.
 // Stress: first syllable (in longer words the last but one has a second, weaker stress).
 // Numbers to fifty are Sinaugoro; from 51 on they would not be clear (51 and 60 are the same words) and are read in Tok Pisin.
-// 0 and the numbers above 50 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 50 are read in Tok Pisin; this is our choice.
 name = Sinaugoro
 alias = sinaugoro sinagoro
 script = Latn

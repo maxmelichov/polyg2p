@@ -1,12 +1,10 @@
-// Tecóatl Mazatec (San Jerónimo Tecóatl; Oaxaca and Puebla, Mexico) in the letters of the Mazatec writing standard: x = [ʃ], ch = [t͡ʃ], chr = [ʈ͡ʂ], ts = [t͡s], r = the tap, j = [h];
-// a consonant + j is aspirated (tj kj tsj chj chrj), j before a nasal or a stop is breath before it, ' = [ʔ] (a consonant + ' is written Cʔ here), nch = [nd͡ʒ], nchr = [nɖ͡ʐ];
-// a vowel + n that closes a syllable is nasal; i and u before a vowel are [j] and [w].
-// Four tones, all written: á high, à half-high, a middle, a̱ low. Here ˥ ˦ and ˩; the middle one, which has no mark, gets a sign only beside another tone in one long vowel (aà = ˧˦).
-// The spelling hides little. c and qu, v, b, d and p of Spanish names are read as well.
-// Sources: INALI, "Norma de escritura de la lengua mazateca" (2022; in Spanish: letters with sounds, tables 2 to 6; annex 2, the alphabet of Eloxochitlán, Tecóatl and their area; the
-// four tones); Wikipedia "Tecóatl Mazatec" (sounds). b is [b] in the table of the norm.
-// Numbers: D. Agee in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Jerónimo Mazatec"), in this spelling, 1 to 100 by twenties; the units after 40 and 50 are
-// joined here with ko̱ as he does after 60. Zero and the million are Spanish.
+// Tecóatl Mazatec (San Jerónimo Tecóatl; Oaxaca and Puebla, Mexico) in the letters of the Mazatec writing standard: x = [ʃ], ch = [t͡ʃ], chr = [ʈ͡ʂ], ts = [t͡s],
+// r = the tap, j = [h]; a consonant + j is aspirated (tj kj tsj chj chrj), j before a nasal or a stop is breath before it, ' = [ʔ] (a consonant + ' is written Cʔ
+// here), nch = [nd͡ʒ], nchr = [nɖ͡ʐ]; a vowel + n that closes a syllable is nasal; i and u before a vowel are [j] and [w].
+// Four tones, all written: á high, à half-high, a middle, a̱ low. Here ˥ ˦ and ˩; the middle one, which has no mark, gets a sign only beside another tone in one
+// long vowel (aà = ˧˦).
+// The spelling hides little. c and qu, v, b, d and p of Spanish names are read as well. b is [b] in the table of the norm.
+// Numbers: the units after 40 and 50 are joined here with ko̱ as he does after 60. Zero and the million are Spanish.
 name = Tecóatl Mazatec
 alias = san-jeronimo-mazatec maa-mx
 script = Latn

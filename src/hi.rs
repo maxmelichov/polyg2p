@@ -1,7 +1,6 @@
 //! Hindi (Devanagari) grapheme-to-phoneme rules in espeak-ng notation, rules only.
 //!
-//! * Schwa deletion (the core rule, after Narasimhan et al. 2004 and the Wiktionary Hindi pronunciation
-//!   module): the inherent vowel is dropped word-finally and in the VC_CV context, processed right to
+//! * Schwa deletion: the inherent vowel is dropped word-finally and in the VC_CV context, processed right to
 //!   left; never in the first syllable; kept after a final cluster ending in a glide (`सत्य satjə`).
 //! * `ं` is the homorganic nasal before a stop (`अंगूर ʌŋɡuːɾ`), a nasalised vowel otherwise; `ँ` always
 //!   nasalises the vowel.
@@ -135,16 +134,12 @@ pub(crate) fn nasal_of(p: u8) -> &'static str {
     }
 }
 
-/// Right to left, `C1 ə C2 ə C3 V` deletes the second schwa, which is right for a stem before a suffix
-/// (निकलना nɪkəlnaː) but wrong when `C2 ə C3 V` is a final two-syllable word of its own and `C1 ə` ends
-/// the first part of a compound (लोकसभा loːksəbʰaː, दिलजला, जनवरी): there the first schwa goes,
-/// as left to right. True when the schwa at `i` opens such a final element: `C3 V` closes the word (a
-/// nasal sign may follow) or is followed only by `-ाबाद` (असलमाबाद əsləmaːbaːd; अहमदाबाद is left to the h
-/// exclusion below), `C3 V` is not a verb or ordinal suffix (-ना -नी -ने -ता -ती -ते -के -वा -वी -वे), the
-/// schwa before `C2` can itself be deleted, and `C1` does not follow another deletable schwa: in a run of
-/// three (खुशखबरी, एकतरफ़ा, हथकरघा, हमसफ़रों) the element boundary is not known and plain right to left
-/// reads them (kʰʊʃkʰəbɾiː, eːktəɾfaː). Measured on held-out dictionary words: the exclusions below are
-/// where right to left reads them better.
+/// Right to left, `C1 ə C2 ə C3 V` deletes the second schwa, which is right for a stem before a suffix (निकलना nɪkəlnaː) but wrong when `C2 ə C3 V` is a final
+/// two-syllable word of its own and `C1 ə` ends the first part of a compound (लोकसभा loːksəbʰaː, दिलजला, जनवरी): there the first schwa goes, as left to right.
+/// True when the schwa at `i` opens such a final element: `C3 V` closes the word (a nasal sign may follow) or is followed only by `-ाबाद` (असलमाबाद əsləmaːbaːd;
+/// अहमदाबाद is left to the h exclusion below), `C3 V` is not a verb or ordinal suffix (-ना -नी -ने -ता -ती -ते -के -वा -वी -वे), the schwa before `C2` can itself
+/// be deleted, and `C1` does not follow another deletable schwa: in a run of three (खुशखबरी, एकतरफ़ा, हथकरघा, हमसफ़रों) the element boundary is not known and
+/// plain right to left reads them (kʰʊʃkʰəbɾiː, eːktəɾfaː). The exclusions below are where right to left reads them better.
 pub(crate) fn final_element(u: &[U], keep: &[bool], i: usize) -> bool {
     let (Some(U::C { off: c3, .. }), Some(U::V(v))) = (u.get(i + 1), u.get(i + 2)) else { return false };
     let rest = &u[i + 3..];
@@ -193,6 +188,10 @@ fn boundary(lw: &str, u: &[U]) -> Option<usize> {
     }
     let e = ELEMENTS.iter().find(|e| lw.ends_with(**e) && lw.len() > e.len() + 3)?;
     let at = u.len() - indic::decode(e, indic::DEVA).len();
+    // (only signs without a sound before it: ˈहीन)
+    if at == 0 {
+        return None;
+    }
     // a virama before the element joins it to the word (संस्करण)
     let vowels = u[..at].iter().filter(|x| matches!(x, U::V(_) | U::Inh)).count();
     (u[at - 1] != U::Vir && u[..at].iter().any(|x| matches!(x, U::C { .. })) && (vowels >= 2 || *e == "नगर" && matches!(u[at - 1], U::V(_)))).then_some(at)
@@ -260,8 +259,8 @@ fn schwas(u: &[U]) -> Vec<bool> {
     let has_nucleus_before = |u: &[U], keep: &[bool], i: usize| (0..i).any(|j| matches!(u[j], U::V(_)) || (u[j] == U::Inh && keep[j]));
     if n >= 2 && u[n - 1] == U::Inh && has_nucleus_before(u, &keep, n - 1) {
         let i = n - 1;
-        // final cluster C1 C2 that rises in sonority: the schwa stays (हृदयशास्त्र, सैन्य, सर्वज्ञ, विश्व, राजस्व, जन्म, विघ्न, चिह्न,
-        // अम्ल), but not after a doubled न (अन्न, प्रसन्न) or after र ल (पर्व, धर्म) (measured on Wiktionary)
+        // final cluster C1 C2 that rises in sonority: the schwa stays (हृदयशास्त्र, सैन्य, सर्वज्ञ, विश्व, राजस्व, जन्म, विघ्न, चिह्न, अम्ल), but not after a doubled न
+        // (अन्न, प्रसन्न) or after र ल (पर्व, धर्म)
         let mut keep_it = false;
         if i >= 3 && u[i - 2] == U::Vir {
             if let (U::C { off: c1, .. }, U::C { off: c2, .. }) = (&u[i - 3], &u[i - 1]) {
@@ -413,8 +412,8 @@ pub fn word(lw: &str) -> String {
                 }
             }
             U::V(v) => {
-                // ऐ before य and औ before व are diphthongs (भैया bʰəijaː, कौवा kəuʋaː), else long vowels (पैसा, और): Central Hindi Directorate,
-                // "देवनागरी लिपि एवं हिंदी वर्तनी का मानकीकरण" 3.11.1 (chd.education.gov.in)
+                // ऐ before य and औ before व are diphthongs (भैया bʰəijaː, कौवा kəuʋaː), else long vowels (पैसा, और): Central Hindi Directorate, "देवनागरी लिपि एवं हिंदी वर्तनी
+                // का मानकीकरण" 3.11.1
                 let ph = match (indic::vowel_letter(*v), u.get(i + 1)) {
                     (0x10, Some(U::C { off: 0x2F, .. })) => "əi",
                     (0x14, Some(U::C { off: 0x35, .. })) => "əu",

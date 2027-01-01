@@ -1,11 +1,8 @@
-// Taabwa (Kitaabwa; Democratic Republic of the Congo, Zambia).
-// Sources: P. M. Kavimbwa, "Eléments de phonologie et de morphologie du kitaabwa" (Lubumbashi 2002; in French): b is [b] at the beginning of a word and after a nasal, [β] between vowels;
-// five vowels, long ones doubled; ng is ŋɡ, but ŋ when the next syllable has a nasal; high and low tone are not written; French Wikipedia "Tabwa (langue)".
-// ngh of the texts stands where the book has that ŋ (nghanda) and is read ŋ. n' m' before a consonant is a nasal that is a syllable (n'manine).
+// Taabwa (Kitaabwa; Democratic Republic of the Congo, Zambia). n' m' before a consonant is a nasal that is a syllable (n'manine).
 // c j r h occur in names. Tone is hidden by the spelling and not guessed.
-// Numbers: Kavimbwa, and D. Goyvaerts and M. Kalunga in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Taabwa": 6 to 9 with their own words; hundred is
-// kinunu, plural binunu, in the book; thousand is the Swahili elufu. The units after ten and in the tens stand in the form of the noun they count: the counting form is used after ten.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: 6 to 9 with their own words; hundred is kinunu, plural binunu, in the book; thousand is the Swahili elufu. The units after ten and in the tens stand
+// in the form of the noun they count: the counting form is used after ten.
+// 0 is read in French; this is our choice.
 name = Taabwa
 alias = taabwa kitaabwa tabwa
 script = Latn

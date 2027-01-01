@@ -1,11 +1,9 @@
 // Belize Kriol, in the spelling of the Belize Kriol Project (1997, revised 2002).
-// Sources: K. Decker, "The Song of Kriol: A Grammar of the Kriol Language of Belize" (SIL, 2013): letter tables (charts 1 and 2),
-// nasal vowels written with hn, h silent at the end of a word, r an approximant; Wikipedia "Belizean Creole", orthography.
-// The number words are those of the Kriol New Testament (ebible.org), with ahn between the hundreds and the rest; thirteen,
-// seventeen and nineteen do not occur there and follow terti, sebm and nain; no word for zero was found.
-// Stress: "there does not appear to be any consistent pattern" (Decker 2.6.1), so none is written.
+// The number words are those of the Kriol New Testament, with ahn between the hundreds and the rest; thirteen, seventeen and nineteen do not occur there and
+// follow terti, sebm and nain; no word for zero was found.
+// Stress: "there does not appear to be any consistent pattern", so none is written.
 // Not written: ky, gy before a in words spelled with plain k, g; the reduced vowels of speech closer to English.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Belize Kriol
 alias = belizean-creole belize-creole kriol-bz bzj-bz
 script = Latn

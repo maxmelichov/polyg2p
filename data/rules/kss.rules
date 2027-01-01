@@ -1,11 +1,9 @@
 // Southern Kisi (Kissi; Liberia, Sierra Leone) in the alphabet of the Kisi literacy committee of Liberia (African letters ɛ ɔ ŋ ɲ, digraphs gb kp).
-// Sources: Wikipedia "Kissi language" (consonants, vowels, tones) and French Wikipedia "Kissi (langue)" (the Liberian alphabet, after Childs 1995).
 // b d are the implosives [ɓ ɗ], c is [t͡ʃ], y [j]; mb nd ŋg nasal + voiced stop; doubled vowels are long. The value of j, [d͡ʒ], is known from [ɲɟ] only.
 // Tones are read where they are written (acute ˥, grave ˩, circumflex ˥˩, hacek ˩˥) and left out where they are not: everyday spelling omits them.
-// w as [v] before front vowels is optional in the source and not written. No stress is described.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Kissi, Sierra Leone", with tones, spelled here with the letters
-// above. 300 and more and 3000 and more follow the pattern of 200 and 2000 with the counting form of the unit, which no source confirms.
-// 0 is read in English; this is our choice, no source for the language says so.
+// w as [v] before front vowels is optional in the source and not written. No stress is described. 300 and more and 3000 and more follow the pattern of 200 and
+// 2000 with the counting form of the unit, which no source confirms.
+// 0 is read in English; this is our choice.
 name = Southern Kisi
 alias = kissi-south kisi-south
 script = Latn

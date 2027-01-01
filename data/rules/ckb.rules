@@ -1,19 +1,14 @@
 // Central Kurdish, Sorani (ckb) in the Kurdish Arabic alphabet (Sulaymaniyah / Erbil standard).
-// Sources: W. Thackston, Sorani Kurdish: A Reference Grammar, "Phonology" and "Stress"; E. McCarus, "Kurdish" in The Iranian
-// Languages (2009); Wikipedia "Sorani", "Central Kurdish phonology"; for the syllable rule A. Mahmudi & H. Veisi, Automated
-// Grapheme-to-Phoneme Conversion for Central Kurdish based on Optimality Theory (2020).
-// Every vowel is written but one, the short i (bizroke, ə): it breaks up consonants that cannot stand in one syllable, and
-// [post] puts it there (کردن k ɾ d n > kəɾdən). و is u or w and ی iː or j by their neighbours.
+// Every vowel is written but one, the short i (bizroke, ə): it breaks up consonants that cannot stand in one syllable, and [post] puts it there (کردن k ɾ d n >
+// kəɾdən). و is u or w and ی iː or j by their neighbours.
 name = Kurdish (Sorani)
 alias = sorani ku-arab ku-iq ku-ir
 script = Arab
-gold = ckb_arab_broad
 decimal = پۆینت
 thousands = ,
 minus = سالب
-// 18ەم, 2008دا, 5ی: the ending belongs to the number word (ordinals -am, after a vowel -ham: هەژدەهەم, نۆزدەهەم in the Sorani Wikipedia)
-// The endings, alone and together: ordinal, izafe, definite -eke -ekan, -îş, -da, -ewe, copula, -man -tan -yan (S. Ahmadi, A Formal
-// Description of Sorani Kurdish Morphology, 2021, tables 3, 5, 7, 14). Another word typed on the digits stays a word (5دۆلار, 7ڕۆژ).
+// 18ەم, 2008دا, 5ی: the ending belongs to the number word (ordinals -am, after a vowel -ham) The endings, alone and together: ordinal, izafe, definite -eke
+// -ekan, -îş, -da, -ewe, copula, -man -tan -yan. Another word typed on the digits stays a word (5دۆلار, 7ڕۆژ).
 suffix = joined ەم هەم یەم ەمین هەمین یەمین ەمی ەمینی ەمدا ی یش یە یدا یشدا دا ەوە وە یەوە ەکە کە ەکەی کەی ەکەدا کەدا ەکان کان ەکانی کانی ەکاندا کاندا مان تان یان
 
 [classes]
@@ -139,8 +134,8 @@ R = ɾ r l ɫ n m
 0 > ə / #{C}_~(w|j){C} | #{C}_(w|j){C}
 // 4. inside a word an obstruent and ɾ after a consonant, and k g d t before ɾ (دەکرێ dakəɾeː); tn, dn after a consonant
 0 > ə / {C}{O}_ɾ{P} | (k|ɡ|d|t)_(ɾ|r){P} | t_n{P} | {C}d_n{P} | {C}{O}_{O}{O}#
-// -stan after a consonant (کوردستان kʊɾdəstaːn), the plural -n before the ending -awa (دەخوێننەوە daxweːnənawa), a root with b f x and ɾ after
-// a prefix of the verb (دەفرۆشێ dafəɾoːʃeː): the Latin spelling of the Wergor word list (github.com/sinaahmadi/wergor, MIT)
+// -stan after a consonant (کوردستان kʊɾdəstaːn), the plural -n before the ending -awa (دەخوێننەوە daxweːnənawa), a root with b f x and ɾ after a prefix of the
+// verb (دەفرۆشێ dafəɾoːʃeː): the Latin spelling of the Wergor word list
 0 > ə / {C}_staːn | n_nawa | #(da|na|nada|daja){O}_(ɾ|r){P}
 
 [stress]
@@ -222,7 +217,7 @@ $ = دۆلار
 کە
 
 [units]
-// words: Wiktionary, the translations of kilometre and litre; the other metric words spelled after them
+// words: the other metric words spelled after them
 km = کیلۆمەتر
 m = مەتر
 cm = سانتیمەتر

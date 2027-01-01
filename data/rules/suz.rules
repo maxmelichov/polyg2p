@@ -1,12 +1,10 @@
 // Sunuwar (Sunwar, Koĩts; Nepal, Sikkim), Devanagari and the Sunuwar script (Jenticha).
-// Sources: https://en.wikipedia.org/wiki/Sunwar_language (Devanagari letters with IPA, sounds), https://en.wikipedia.org/wiki/Sunuwar_script (letters with IPA and Devanagari).
-// Notation: अ and the vowel in a consonant letter ə, आ aː, च t͡ʃ, ज d͡ʒ, अ् ʔ, व्ह ह्व ɦ, ँ a nasal vowel. व is w, as in the chart of sounds (the table of letters has v).
+// Notation: अ and the vowel in a consonant letter ə, आ aː, च t͡ʃ, ज d͡ʒ, अ् ʔ, व्ह ह्व ɦ, ँ a nasal vowel. व is w, as in the chart of sounds (the table of
+// letters has v).
 // ई ऊ are not in the table: ऊ is the long u of the page's vowels, ई is i, for they have no long i. Aspirates of Nepali words as in the chart of sounds.
-// The vowel in the letter is dropped at the end of a word (कोइँच koĩts in the page) and kept elsewhere. In the Sunuwar script it is read where a consonant stands before another
-// consonant without a virama; older texts of that script, which wrote every vowel, are not told apart. The sign ◌̭ under a
-// consonant is r behind it (brese in the head of the page). No stress and no tone in the sources.
-// Numbers: the South Asian Numeral Database (sand) has Sunuwar words for 1 to 3 and Nepali ones from 4 on; M. Schulze in E. Chan, "Numeral Systems of the World's
-// Languages", says the same of younger speakers. The older set by twenties (two lists there, which differ) is not used. Nepali words: Unicode CLDR.
+// The vowel in the letter is dropped at the end of a word (कोइँच koĩts in the page) and kept elsewhere. In the Sunuwar script it is read where a consonant stands
+// before another consonant without a virama; older texts of that script, which wrote every vowel, are not told apart. The sign ◌̭ under a consonant is r behind
+// it (brese in the head of the page). No stress and no tone in the sources. The older set by twenties (two lists there, which differ) is not used.
 name = Sunuwar
 alias = sunwar koits
 script = Deva

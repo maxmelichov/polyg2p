@@ -1,14 +1,9 @@
-// Kafa (Kafi Noonoo, Ethiopia) in the Latin orthography of the schools: double letters are long, c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ,
-// ch is t͡ʃ, ʼ the glottal stop, e o are ɛ ɔ; ny zh ts only in borrowed words.
-// Sources: K. Leikola, "Talking Manjo" (University of Helsinki 2014), Table 1: the letters of Kafa beside the IPA (after Theil 2007 and Bender 2000);
-// "Morphology based spell checker for Kafi Noonoo" (Addis Ababa University thesis: the letters, which consonants are doubled, number words, Annex A);
-// Wikipedia "Kafa language" (r is a tap). Number words also: K. Meshesha, S. Cheru and R. Cremer in Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), whose long consonants are written here (Annex A has aabo, uuchoo for aabboo, uuchchoo).
-// Not in the spelling: the tones (high and low), so none is written. Textbooks do not all spell alike (Leikola).
+// Kafa (Kafi Noonoo, Ethiopia) in the Latin orthography of the schools: double letters are long, c ph x q are the ejectives t͡ʃʼ pʼ tʼ kʼ, ch is t͡ʃ, ʼ the
+// glottal stop, e o are ɛ ɔ; ny zh ts only in borrowed words.
+// Not in the spelling: the tones (high and low), so none is written. Textbooks do not all spell alike.
 // Numbers: attested are 0 to 30, the tens, 100, 200, 1000, 2000, 3000 and 4000 (gutte, keejje, awudde before ballo and humo). The same ending on 5 to 9, and
-// putting the parts above 30 one after the other, are carried on from there.
-// Ethiopic letters, in books up to the late 1990s: ru.wikipedia.org "Каффа (язык)", syllable table. Five orders (u i a e o); a letter of the row ዐ after a
-// syllable makes its vowel long (ማዓ maa). Long consonants are not written there and so not read; the sixth order is not in the table.
+// putting the parts above 30 one after the other, are carried on from there. Five orders (u i a e o); a letter of the row ዐ after a syllable makes its vowel long
+// (ማዓ maa). Long consonants are not written there and so not read; the sixth order is not in the table.
 name = Kafa
 alias = kaffa kafi-noonoo kafinoonoo
 script = Latn

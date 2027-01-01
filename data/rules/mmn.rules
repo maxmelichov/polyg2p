@@ -1,8 +1,8 @@
 // Mamanwa (Surigao and Agusan del Norte, Philippines), Latin spelling.
-// Sources: J. and H. Miller, Mamanwa Grammar (1976), phonology and practical orthography (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_mmn_phon-1); Wikipedia "Mamanwa language" (sounds); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mamanwa" (transcribed).
-// e is ɨ, z a sound of its own. Glottal stop: a hyphen after a consonant, a grave accent at the end; before a first vowel and between vowels it is not written and is added.
+// e is ɨ, z a sound of its own. Glottal stop: a hyphen after a consonant, a grave accent at the end; before a first vowel and between vowels it is not written
+// and is added.
 // Stress is on the syllable before the last unless an acute accent, or a circumflex with the glottal stop, is on the last one.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Mamanwa
 alias = mamanua mmn-ph
 script = Latn

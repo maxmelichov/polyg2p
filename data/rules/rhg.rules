@@ -1,13 +1,9 @@
 // Rohingya, in the Latin alphabet Rohingyalish and in the Hanifi Rohingya script.
-// Sources: Wikipedia "Rohingya language" (sounds, letters and digraphs of the Latin alphabet, long vowels, accents), "Hanifi Rohingya script"
-// (letter table with Latin and IPA values, tone signs). The palatal stops of the letter tables are the affricates of the table of sounds.
-// https://zh.wikipedia.org/wiki/羅興亞語 has the same letters, but ts as ʈ, vh as v, and four tones on long vowels (aa aá áa áá).
 // The accent is a tone: á short high ˥, áa long falling ˥˩, aá long rising ˨˦. ñ makes the vowel before it nasal. o is ɔ, ou is o.
-// Numbers: Naw Veronica in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Rohingya", written here by its transcription in the
-// letters of the Latin alphabet, a high syllable with the accent; its θ is t, as in tin 3. Between 31 and 99 it has the tens only: the others are read as
-// two digits. Lakh and more are read as thousands. No word for zero was found.
+// Numbers: its θ is t, as in tin 3. Between 31 and 99 it has the tens only: the others are read as two digits. Lakh and more are read as thousands. No word for
+// zero was found.
 // No stress mark is written: the sources call the accented vowel both high and stressed.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// 0 is read in Burmese; this is our choice.
 name = Rohingya
 alias = ruaingga rohingya-latn rhg-rohg rhg-latn
 script = Latn

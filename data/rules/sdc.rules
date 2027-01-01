@@ -1,14 +1,11 @@
-// Sassarese (sassaresu, turritanu) in the official spelling of the city of Sassari (2022); older spellings without its accents are read too.
-// Sources: Comune di Sassari, "Standard ortografico sassarese", table 6 (letters to phones and phonemes) and the notes on accents and z;
-// Italian Wikipedia "Lingua sassarese" (sounds of lth sth rth, lch sch rch). Numbers: the table of the standard.
-// l r s before th are the lateral fricative ɬ, before dh ɮ; lch rch sch are xx, lgh rgh sgh ɣɣ. z is ts at the start and after a consonant,
-// long dz between vowels, zz long ts. gn gl sc are long after a vowel. dd is written dd, the city pronunciation (ɖɖ in the province).
-// é ó are closed; è ò and a stressed e o without an accent are open (the rule of the standard). Written as phonemes: b d ɡ v also where they
-// are spirants between vowels. Stress: the written accent, else the penult.
+// Older spellings without its accents are read too. Numbers: the table of the standard.
+// l r s before th are the lateral fricative ɬ, before dh ɮ; lch rch sch are xx, lgh rgh sgh ɣɣ. z is ts at the start and after a consonant, long dz between
+// vowels, zz long ts. gn gl sc are long after a vowel. dd is written dd, the city pronunciation (ɖɖ in the province).
+// é ó are closed; è ò and a stressed e o without an accent are open (the rule of the standard). Written as phonemes: b d ɡ v also where they are spirants between
+// vowels. Stress: the written accent, else the penult.
 name = Sassarese
 alias = sdc-it turritano
 script = Latn
-gold = sdc_latn_broad
 decimal = vírghula
 
 [classes]

@@ -1,25 +1,17 @@
-// Tibetan, the Lhasa standard. The spelling is that of the classical language; a syllable is read from its letters:
-// prefix, superscript, root letter, subscript, vowel, one or two suffixes. [pre] finds the root and writes the vowel
-// that the script leaves out (A), drops the silent letters (leaving X, which tells the voiced letters and the sonorants
-// apart), and puts the register (H high, L low) at the start; [map] reads the rest.
-// Sources: https://en.wikipedia.org/wiki/Lhasa_Tibetan#Phonology, https://en.wikipedia.org/wiki/Tibetan_script,
-// numbers https://en.wikipedia.org/wiki/Tibetan_numerals. The order from 10 000 on (ཁྲི་གཉིས) and the words for the decimal point,
-// the minus sign and the symbols come from no source that was opened and need a native check.
+// Tibetan, the Lhasa standard. The spelling is that of the classical language; a syllable is read from its letters: prefix, superscript, root letter, subscript,
+// vowel, one or two suffixes. [pre] finds the root and writes the vowel that the script leaves out (A), drops the silent letters (leaving X, which tells the
+// voiced letters and the sonorants apart), and puts the register (H high, L low) at the start; [map] reads the rest. The order from 10 000 on (ཁྲི་གཉིས) and the
+// words for the decimal point, the minus sign and the symbols come from no source that was opened and need a native check.
 // Notation: tones after the syllable: ˥˥ and ˩˨, before a lost or glottal stop or s ˥˨ and ˩˧˨; ʔ for final ག.
-// Words of two syllables: Kuo-ming Sung and Lha Byams Rgyal, "Colloquial Lhasa Tibetan" (draft), lesson 4, "Beyond the Syllable",
-// https://www.lawrence.edu/fast/sungk/Lhasa_L4new-2010.pdf (copy on web.archive.org): the first syllable has a level tone, high or low as it is
-// spelled, the second a high one, level or falling; the second loses its aspiration. The same: Shirai Satoko on the -b- between two
-// syllables in Lhasa (Kyoto University repository 2433/88011), and "Central Tibetan (Lhasa)", Journal of the IPA. The numbers 11 14 15 19 40 with the
-// consonants heard between their syllables are from these three; 50 is made as 40.
-// Not shown by the spelling: where a word ends. Two syllables between case particles, shads or spaces are taken for a word, four for two
-// words. The rising tone of a long second syllable after a low one, vowel harmony are not there.
-// The nasals between syllables ("leftward liaison", 4.3.3 there, from མ འ ལ) and the short vowel before a lost ད or ས, whose tones are the short
-// ones (4.1.1): i e; ɛ ø y are written long everywhere, for the
-// word list has no short form of them.
+// Words of two syllables: the first syllable has a level tone, high or low as it is spelled, the second a high one, level or falling; the second loses its
+// aspiration. 50 is made as 40.
+// Not shown by the spelling: where a word ends. Two syllables between case particles, shads or spaces are taken for a word, four for two words. The rising tone
+// of a long second syllable after a low one, vowel harmony are not there.
+// The nasals between syllables ("leftward liaison", 4.3.3 there, from མ འ ལ) and the short vowel before a lost ད or ས, whose tones are the short ones (4.1.1): i
+// e; ɛ ø y are written long everywhere, for the word list has no short form of them.
 name = Tibetan
 alias = bod tib bo-cn
 script = Tibt
-gold = bod_tibt_broad
 status = indicative
 decimal = ཚེག
 thousands = ,
@@ -342,7 +334,6 @@ $ = ཨ སྒོར
 € = ཡུ རོ
 
 [units]
-// words: Wiktionary, the translations of kilometre, centimetre, kilogram, gram
 km = སྤྱི༷ལེ
 cm = ལི༷སྨིད
 kg = ཀི༷ལོ

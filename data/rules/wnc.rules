@@ -1,10 +1,8 @@
-// Wantoat (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
-// Sources: D. Davis, "The distinctive features of Wantoat phonemes" (Rosetta Project pages, archive.org: seven vowels, fourteen consonants, their variants); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wantoat" (D. and L. Davis: words);
-// E. Quigley (Pacific Linguistics 629) on the same way of writing in the neighbouring Awara (mb nd ngg nz inside a word).
-// b d g gw z are prenasalised: written with the nasal inside a word (unzing, sanggin), without it at the start of a word (zitnong, gwendu) and after p t k (kuupbam), where it is added here: Davis has these consonants prenasalised everywhere. ng is ŋ, ngw ŋʷ, kw kʷ.
-// i is ɪ before ŋ; e is ɛ after s, z and y. a stands for a, for the higher central vowel and for æ, which the texts do not part; it is read a. Two equal vowels are read as one long one.
+// Wantoat (Morobe Province, Papua New Guinea), the spelling of the Bible translation. ng is ŋ, ngw ŋʷ, kw kʷ.
+// i is ɪ before ŋ; e is ɛ after s, z and y. a stands for a, for the higher central vowel and for æ, which the texts do not part; it is read a. Two equal vowels
+// are read as one long one.
 // Stress is not described in the pages opened.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Wantoat
 alias = wantoat
 script = Latn

@@ -1,17 +1,12 @@
 // Tsishingini (Kambari, Salka; Niger State, Nigeria), present orthography.
-// Sources: Hartell, "Alphabets of Africa" (UNESCO, Dakar 1993), "Kambari": every sound with its letter
-// (https://archive.org/details/rosettaproject_asg_ortho-1); Wikipedia "Shingini language" (Tsishingini and Cishingini are the two dialects of one language).
-// C. Hoffmann, "A word list of Central Kambari", Journal of West African Languages 2/2 (1965), 7-31 (Raba and Salka, in phonetic spelling;
-// https://journalofwestafricanlanguages.org).
-// ɓ ɗ implosive, ' ʔ, 'w 'y with a glottal stop, c t͡ʃ, ts t͡s, sh ʃ, kp gb; a doubled consonant is long, of a digraph the first letter is doubled (tts, ssh);
-// a doubled vowel is long; kw is rounded, ty ɗy ly ry ky gy are palatalized.
-// a̱: the texts of today write it where the alphabet of 1993 writes ə, in the same words (kuwa̱, die; ka̱ra̱, pass by), so it is ə.
-// Vn is a nasal vowel (1993). Read so at the end of a word and before ' w y h; before another consonant n keeps its sound, ŋ before k g, as in Hoffmann's words.
-// Hidden: 1. e and o are each two sounds, e ɛ and o ɔ; the alphabet of 1993 had letters for them, the texts of today have not. The open one is read: Hoffmann's words from
-// Raba and Salka are written with ɛ ɔ, and so are the numbers and most words of 1993. 2. ɨ has no letter now (tsupa, pay, was tsɨpa) and is read as written. 3. Tone; "the lexical function of tone is rather light",
-// high is marked in some grammatical forms. A mark is read. No source speaks of a word stress.
-// Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tsishingini", the present system (tens, and 40 as a unit), 1 to 199, spelled by the letters above.
-// 0 and the numbers above 199 are read in English; this is our choice, no source for the language says so.
+// ɓ ɗ implosive, ' ʔ, 'w 'y with a glottal stop, c t͡ʃ, ts t͡s, sh ʃ, kp gb; a doubled consonant is long, of a digraph the first letter is doubled (tts, ssh); a
+// doubled vowel is long; kw is rounded, ty ɗy ly ry ky gy are palatalized. a̱: the texts of today write it where the alphabet of 1993 writes ə, in the same words
+// (kuwa̱, die; ka̱ra̱, pass by), so it is ə.
+// Vn is a nasal vowel (1993). Read so at the end of a word and before ' w y h; before another consonant n keeps its sound, ŋ before k g.
+// Hidden: 1. e and o are each two sounds, e ɛ and o ɔ; the alphabet of 1993 had letters for them, the texts of today have not. 2. ɨ has no letter now (tsupa,
+// pay, was tsɨpa) and is read as written. 3. Tone; "the lexical function of tone is rather light", high is marked in some grammatical forms. A mark is read. No
+// source speaks of a word stress.
+// 0 and the numbers above 199 are read in English; this is our choice.
 name = Tsishingini
 alias = tsw-ng salka
 script = Latn

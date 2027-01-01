@@ -1,10 +1,10 @@
-// Central Tunebo (Uwa; Cubará, Colombia; Venezuela) in the spelling of the texts (Headland): h = [ʔ], j = [h], ch = [ç], c qu = [k], cu before a vowel = [kʷ],
-// w̃ = a nasal w that makes the vowels beside it nasal, doubled vowels long. The later spelling with k, kw, š or sh is read too.
-// Allophones of the source: r is [ɖ] at the start of a word and after n; t and s are retroflex before r; k is voiced at the end of a syllable before a voiced consonant.
-// Stress: a written accent, else the last syllable but one. A circumflex, or a doubled vowel, is the falling tone of words of two syllables; tone is not marked here.
-// Sources: es.wikipedia "Idioma uwa" (table of letters, allophones, syllables, stress and tone after P. and E. Headland), Wikipedia "Uwa language".
-// ch is [ʃ] on the English page. Numbers to 100: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Tunebo-Central" (P. and E. Headland), in this
-// spelling (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tunebo-Central.htm); from 100 on speakers use Spanish. Zero is Spanish.
+// Central Tunebo (Uwa; Cubará, Colombia; Venezuela) in the spelling of the texts (Headland): h = [ʔ], j = [h], ch = [ç], c qu = [k], cu before a vowel = [kʷ], w̃
+// = a nasal w that makes the vowels beside it nasal, doubled vowels long. The later spelling with k, kw, š or sh is read too.
+// Allophones of the source: r is [ɖ] at the start of a word and after n; t and s are retroflex before r; k is voiced at the end of a syllable before a voiced
+// consonant.
+// Stress: a written accent, else the last syllable but one. A circumflex, or a doubled vowel, is the falling tone of words of two syllables; tone is not marked
+// here.
+// ch is [ʃ] on the English page. Numbers to 100: from 100 on speakers use Spanish. Zero is Spanish.
 name = Central Tunebo
 alias = tunebo u'wa
 script = Latn

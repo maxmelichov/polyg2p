@@ -1,14 +1,11 @@
 // Pichi (Fernando Po Creole English, Bioko), the Krio-like spelling with tone marks used by Yakpo.
-// Sources: Kofi Yakpo, A grammar of Pichi (Language Science Press 2019, CC BY): 1.6 orthography, table 2.1 consonants, 2.3 vowels,
-// 5.3.1 numerals; Wikipedia "Pichinglis".
-// Acute = high tone, no mark (or grave) = low tone; the tone letter follows the vowel: ˥ high, ˩ low. A text typed without tone marks is
-// read low throughout. r is ʁ; some speakers have ɣ or ɾ. The spelling has no letter for the j some speakers put in sɔ́p, gál.
+// Acute = high tone, no mark (or grave) = low tone; the tone letter follows the vowel: ˥ high, ˩ low. A text typed without tone marks is read low throughout. r
+// is ʁ; some speakers have ɣ or ɾ. The spelling has no letter for the j some speakers put in sɔ́p, gál.
 // Numbers: Pichi words to ten; above ten all speakers use the Spanish ones (5.3.1), written here in the letters of this spelling.
-// 0 and the numbers above 10 are read in Spanish; this is our choice, no source for the language says so.
+// 0 and the numbers above 10 are read in Spanish; this is our choice.
 name = Pichi
 alias = pichinglis fernandino
 script = Latn
-gold = fpe_latn_broad
 decimal = kóma  // the Spanish word, see the numbers
 numbers = es
 

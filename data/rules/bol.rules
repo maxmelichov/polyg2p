@@ -1,12 +1,9 @@
 // Bole (Bolanci), Yobe and Gombe States, Nigeria.
-// Sources: Wikipedia "Bole language" (sounds, alphabet); the spelling pages of the Bole-English-Hausa Dictionary (Gimba, Ali and Bah, ed. Schuh,
-// Yobe Languages Research Project, 2009).
-// Spelled like Hausa: ɓ ɗ implosive, ʼy glottalised, c t͡ʃ, j d͡ʒ, sh ʃ. Bole has p where Hausa has f. The prenasalised consonants are written
-// nasal + stop. Ordinary text marks neither length nor tone and nothing is guessed. Marks are read when written: a macron or a double vowel is
-// long; ˩ grave, ˥ acute, ˥˩ circumflex, ˩˥ hachek (in the dictionary a vowel without a mark is high).
-// Numbers: the dictionary, and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bole" (R. Schuh); written with the long
-// vowels, without tone. 200 is dalma bolou, 2000 dibu bolou; higher ones by that pattern.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Spelled like Hausa: ɓ ɗ implosive, ʼy glottalised, c t͡ʃ, j d͡ʒ, sh ʃ. Bole has p where Hausa has f. The prenasalised consonants are written nasal + stop.
+// Ordinary text marks neither length nor tone and nothing is guessed. Marks are read when written: a macron or a double vowel is long; ˩ grave, ˥ acute, ˥˩
+// circumflex, ˩˥ hachek (in the dictionary a vowel without a mark is high).
+// Numbers: written with the long vowels, without tone. 200 is dalma bolou, 2000 dibu bolou; higher ones by that pattern.
+// 0 is read in English; this is our choice.
 name = Bole
 alias = bolanci bolanchi bopikka ampikka
 script = Latn

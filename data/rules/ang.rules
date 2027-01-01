@@ -1,19 +1,15 @@
-// Old English, West Saxon (classroom pronunciation with the allophones written out).
-// Letter values written from general knowledge and compared with Wikipedia "Old English phonology" (voicing of f þ s, places of c g sc, unstressed
-// ge- be- for-); checked against the dev part of ang_latn_narrow. Opened: the vowel length of the headwords of Bosworth and Toller, An Anglo-Saxon Dictionary Online (CC
-// BY 4.0).
+// Old English, West Saxon (classroom pronunciation with the allophones written out). Opened: the vowel length of the headwords of Bosworth and Toller, An
+// Anglo-Saxon Dictionary Online.
 // What the spelling does not show, and what this file does:
 // - vowel length (god "god", gód "good"): macrons and acutes are read; without them the learned rules at the end of
-//   the map section (tools/ang_length_rules.py) decide by the letters around the vowel
-// - where the second part of a compound begins: rules learned from the hyphens of the dictionary (tools/ang_seam_rules.py)
+//   the map section decide by the letters around the vowel
+// - where the second part of a compound begins: rules learned from the hyphens of the dictionary
 // - palatal c g (dotted ċ ġ in modern editions, read here) by context: cild, ic, -lic, þencan; ge-, dæg, mengan
 // - f þ s are [v ð z] between voiced sounds, not after a prefix
-// Numbers: the Wiktionary number module for Old English (1 to 100, þūsend, the unit first with and); the poetic and
-// later variants (endleofan, sixtiġ) are not used. From 1,000,000 on the digits are read.
+// Numbers: the poetic and later variants (endleofan, sixtiġ) are not used. From 1,000,000 on the digits are read.
 name = Old English
 alias = oe anglo-saxon
 script = Latn
-gold = ang_latn_narrow
 decimal = prica
 thousands = ,
 minus = læs
@@ -93,8 +89,7 @@ i > i / #w_þ
 i > j / [eiyæ]r_[ae]
 b > b
 bb > b b
-// the second part of a compound, learned by tools/ang_seam_rules.py: begins like a word
-// seams: begin
+// the second part of a compound: begins like a word seams: begin
 c > k / a_ar
 f > fʰ / a_is
 f > fʰ / a_æc
@@ -2448,7 +2443,7 @@ g > ɣ / her_(od|ad)
 g > ɡ / _eng[aeu]
 g > ɣ / {C}[ei]l_[aou]
 g > ɣ / [dwmp]æ_[aou]
-// agan "own" (Wikipedia "Old English grammar", preterite-present verbs)
+// agan "own"
 g > ɣ / #a_(a|e|o)(n|þ)?#
 g > ɡ / #(ge|be|ymb|on|un|for)?_y(rd|ld|lt) | #_ers | {V}_ang
 g > ɣ / [æǣ]_o | #[eæ]_yp | #[aā]_en~g | (be|we)l_e
@@ -2516,7 +2511,7 @@ tt > t t
 w > w
 x > k s
 z > z
-// length: begin (tools/ang_length_rules.py)
+// length: begin
 a > ɑ / #_ch#
 a > ɑ / #_cord#
 a > ɑː / #_delf#
@@ -12204,7 +12199,7 @@ fʰ > f
 sʰ > s
 
 [stress]
-// hund- of the numbers 70 to 120 has no stress (Wikipedia "Old English phonology", after Campbell)
+// hund- of the numbers 70 to 120 has no stress
 2 / #hund(s|n|t|tw)_
 2 / #hund_(ɑ̯xt|xt|nd)
 // a prefix ge- be- a- for- has no stress; the dictionary writes it with a hyphen, and a stem that begins alike (beran, agan, forma) without

@@ -1,15 +1,13 @@
-// Papantla Totonac (Veracruz, Mexico), the practical alphabet of the schools (kg or q, tl, lh, ts, ch, x, j, ') .
-// Sources: C. García Ramos, "Manual de fonética totonaca" (Tajín, Papantla; values of all letters, stress, allophones); "Diccionario totonaco-español
-// español-totonaco" of the Papantla variety (balsas-nahuatl.org: the practical alphabet, stress marks, numerals).
+// Papantla Totonac (Veracruz, Mexico), the practical alphabet of the schools (kg or q, tl, lh, ts, ch, x, j, ').
 // kg = q; ' after a stop or affricate is its glottalised member (written here as an ejective), elsewhere a glottal stop; e and o are i and u beside q and are
 // written. A double vowel is long; length and glottalisation are often left out in print (the dictionary makes both optional) and cannot be restored.
 // Stress: the accent is written on the last and the antepenultimate syllable; a word without one has it on the penult.
-// n before p is [mb]: anpalá is said ambara (INALI, "Norma de Escritura de la Lengua Tutunakú", site.inali.gob.mx), and ku before a vowel is
-// the labialised velar (paxkua). k after n varies between k and ɡ and is written k. Most words with a final vowel close it with a glottal stop, which is not written.
-// Numbers: the dictionary, base twenty to 119, with akg-, the prefix for things in general. To 2399 the older count of the INALI norm, which writes its years so: 1983 tatitaman
-// akgtutu kitsispuxam a tatipuxama tutu (4 x 400, 3 x 100, a = and, 83), 2011 kitsistaman kawitu; tum taman 400 is in Spanish Wikipedia "Idioma totonaco", 800 and 1200
-// follow the pattern. From 2400 on milh, ciento, miyón, which the dictionary gives for today's use.
-// 0 is read in Spanish; this is our choice, no source for the language says so.
+// n before p is [mb]: anpalá is said ambara (INALI, "Norma de Escritura de la Lengua Tutunakú", site.inali.gob.mx), and ku before a vowel is the labialised velar
+// (paxkua). k after n varies between k and ɡ and is written k. Most words with a final vowel close it with a glottal stop, which is not written.
+// Numbers: the dictionary, base twenty to 119, with akg-, the prefix for things in general. To 2399 the older count of the INALI norm, which writes its years so:
+// 1983 tatitaman akgtutu kitsispuxam a tatipuxama tutu (4 x 400, 3 x 100, a = and, 83), 2011 kitsistaman kawitu. From 2400 on milh, ciento, miyón, which the
+// dictionary gives for today's use.
+// 0 is read in Spanish; this is our choice.
 name = Papantla Totonac
 alias = papantla-totonac lowland-totonac
 script = Latn

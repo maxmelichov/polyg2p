@@ -1004,8 +1004,7 @@ pub fn word(en: &English, ph: &str, src: &str, a: Accent) -> (String, bool) {
     word_at(en, ph, src, a, false, true)
 }
 
-/// As `word`, with the word list switched off (`use_lex` false: rules only, for
-/// tools/en_gb_build.py) or the word standing before a pause (`strong`).
+/// As `word`, with the word list switched off (`use_lex` false) or the word standing before a pause (`strong`).
 pub fn word_at(en: &English, ph: &str, src: &str, a: Accent, strong: bool, use_lex: bool) -> (String, bool) {
     // an accented word is looked up, and its spelling read, as its base spelling (café: the list's cafe)
     let folded = crate::en::fold_accents(src).map(|b| b.to_lowercase());
@@ -1251,5 +1250,17 @@ mod tests {
         for (ga, w, ca) in [("sˈɑːɹi", "sorry", "sˈɔːɹi"), ("təmˈɑːɹˌoʊ", "tomorrow", "təmˈɔːɹˌoʊ"), ("səfˈɑːɹi", "safari", "səfˈɑːɹi"), ("kˈɑːɹ", "car", "kˈɑːɹ")] {
             assert_eq!(rules(ga, w, CA).0, ca, "{w}");
         }
+    }
+
+    #[test]
+    fn the_tables_are_the_files() {
+        let rows = |s: &'static str| -> Vec<Vec<&'static str>> { s.lines().filter(|l| !l.starts_with('#')).map(|l| l.split('\t').collect()).collect() };
+        for (file, table) in [(GB_LEX_TSV, gb_lex()), (BRIT_WORDS_TSV, brit_words())] {
+            let rows: Vec<_> = rows(file).iter().filter(|f| f.len() > 1).map(|f| (f[0], f[1..].join("\t"))).collect();
+            crate::memo::check::table(&rows, |w| table.get(w).map(|p| p.to_string()));
+        }
+        let strong = |f: &[&'static str]| f.get(2).copied().filter(|x| !x.is_empty()).unwrap_or(f[1]);
+        let rows: Vec<_> = rows(GB_FUNC_TSV).iter().filter(|f| f.len() > 1).map(|f| (f[0], (f[1], strong(f)))).collect();
+        crate::memo::check::table(&rows, |w| gb_func().get(w).copied());
     }
 }

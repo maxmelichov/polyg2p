@@ -1,9 +1,7 @@
-// Kongo (Kikongo; Koongo, Kisikongo, Manyanga, Ntandu), the Latin spelling of Angola and the Congos. A double vowel or a circumflex is
-// long, u and i before a vowel are [w j] (muana = mwana, kudia = kudya), nasal + consonant is one onset, m̀ ǹ are syllabic nasals.
+// Kongo (Kikongo; Koongo, Kisikongo, Manyanga, Ntandu), the Latin spelling of Angola and the Congos. A double vowel or a circumflex is long, u and i before a
+// vowel are [w j] (muana = mwana, kudia = kudya), nasal + consonant is one onset, m̀ ǹ are syllabic nasals.
 // s and z before i stay [s z] (softer in the San Salvador area). Not in the spelling: tone, and mostly vowel length.
 // Kituba (Kikongo ya leta) has its own file, ktu.
-// Sources: Wikipedia "Kongo language" (phonology, vocabulary with both spellings); French Wikipedia "Kikongo" (alphabet with values,
-// spelling of long vowels and syllabic nasals); Portuguese Wikipedia "Língua quicongo" (zero, tone not written); Chan, Numeral Systems of the World's Languages, "Kikongo (Koongo)" (number words).
 name = Kongo
 alias = kg kng kwy ldi kikongo koongo
 script = Latn

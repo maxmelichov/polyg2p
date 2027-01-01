@@ -1,10 +1,7 @@
 //! Afrikaans grapheme-to-phoneme, espeak-style notation.
 //!
 //! Reading order for a word:
-//! 1. `af.lex` + `af.l2s` (`crate::l2s`): letter-to-sound trees trained on the 16,000 words of the NCHLT-inlang and Lwazi
-//!    Afrikaans pronunciation dictionaries (CC BY; Department of Arts and Culture, CSIR Meraka Institute, North-West
-//!    University), and the words of them the trees misread, listed (`tools/af_build_lex.py`; the dictionaries have no
-//!    stress, which that tool places by rule);
+//! 1. `af.lex` + `af.l2s` (`crate::l2s`): letter-to-sound trees and the words that they misread;
 //! 2. without those files, the letter rules below (`rules`).
 //!
 //! The rules read the vowel letters from the syllable they stand in: a single vowel letter is long in an open
@@ -38,8 +35,8 @@ pub const LETTERS: Option<&[&str; 26]> = Some(&[
 /// Function words read without a stress mark.
 const UNSTRESSED: &[&str] = &[
     "die", "n", "'n", "is", "en", "van", "vir", "by", "met", "in", "op", "om", "te", "tot", "of", "ek", "jy", "ons", "jul", "my", "jou", "sy", "haar",
-    "hul", "ons", "wat", "dat", "het", "was", "nie", "dit", "as", "maar", "so", "al", "ook", "nog", "se", "te", "kan", "sal", "sou", "moet", "gaan",
-    "hy", "ek", "ons",
+    "hul", "wat", "dat", "het", "was", "nie", "dit", "as", "maar", "so", "al", "ook", "nog", "se", "kan", "sal", "sou", "moet", "gaan",
+    "hy",
 ];
 /// Words that start like a prefix but are not one.
 const NOT_PREFIX: &[&str] = &["beter", "besig", "beker", "beneden", "gebed", "gebied", "gerus", "verder"];

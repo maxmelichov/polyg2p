@@ -1,10 +1,8 @@
 // Miyobe (Soruba, Sola; Benin, Togo), the alphabet of the national languages of Benin.
-// Sources: French Wikipedia "Miyobé" (the letters, acute = high tone, tilde = nasal vowel) and "Alphabet des langues nationales (Bénin)" (the decree of 2008,
-// letters with IPA, long vowels); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Mɛyɔ́pɛ" (U. Heyder).
 // c is t͡ʃ. Texts write ɑ for a. ḿ ń ŋ́ are syllables of their own. A vowel without a mark gets no tone.
-// Numbers agree with the noun class; here they stand in the class of the forms mɛsɛ, mɛtɛ́ of the source (10 less 1, less 2). 60 to 90 are 50 and 10 to 40;
-// that nɛ joins hundreds and thousands to the rest is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers agree with the noun class; here they stand in the class of the forms mɛsɛ, mɛtɛ́ of the source (10 less 1, less 2). 60 to 90 are 50 and 10 to 40; that
+// nɛ joins hundreds and thousands to the rest is assumed.
+// 0 is read in French; this is our choice.
 name = Miyobe
 alias = sola soruba meyobe
 script = Latn

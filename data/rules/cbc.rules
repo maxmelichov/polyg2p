@@ -1,8 +1,8 @@
 // Carapana (Vaupés, Colombia; Brazil).
-// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r at the start of a word before an oral vowel and after a o u ʉ is a flap like l [ɺ], else [ɾ]; w before i e = [β]; e o are open; tilde = nasal; vowels after m n ñ are nasal.
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], g before a nasal vowel = [ŋ]; r at the start of a word before an oral vowel and after a o u ʉ is a
+// flap like l [ɺ], else [ɾ]; w before i e = [β]; e o are open; tilde = nasal; vowels after m n ñ are nasal.
 // Hidden: tone; an accent (shown ˥) is written only where nothing else tells two words apart.
-// Source: pronunciation key of the Carapana dictionary (2000): https://archive.org/details/rosettaproject_cbc_ortho-1; https://en.wikipedia.org/wiki/Carapana_language.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Carapana.htm: hands and feet to 20; Spanish above (texts have cuarenta).
+// Numbers: hands and feet to 20; Spanish above (texts have cuarenta).
 name = Carapana
 alias = karapana mextia
 script = Latn

@@ -1,14 +1,12 @@
 // Latgalian (eastern Latvia), the 2007 orthography; central dialect.
-// Sources: Wikipedia "Latgalian phonology" and "Latgalian language" (after Nau 2011), alphabet table; numerals: Wiktionary, Latgalian cardinal numbers (after Andronov 2008).
 // Consonants are palatalized before i ī e ē and through a cluster (written Cʲ), r is not; ļ ņ ķ ģ are always soft.
 // e is closed [ɛ] before a soft consonant and open [æ] elsewhere and at the end of a word; ie [iɛ], uo [uɔ], y [ɨ].
 // The infinitive ending -t is soft; -ns is [nt͡s], v before a consonant and at the end is [w].
-// What the spelling leaves open: the two tones (not written here either) and the soft final -s of the old i-stems
-// (zivs, uops), which is written hard except in the regular endings -ņs, -cs, -ss, -īts, -eits, -nis, -lis.
+// What the spelling leaves open: the two tones (not written here either) and the soft final -s of the old i-stems (zivs, uops), which is written hard except in
+// the regular endings -ņs, -cs, -ss, -īts, -eits, -nis, -lis.
 name = Latgalian
 alias = ltg-lv
 script = Latn
-gold = ltg_latn_narrow
 minus = minus
 range = leidz
 times = reizis

@@ -1,9 +1,6 @@
 // Kadazandusun (Central Dusun, Bundu-Liwan; Sabah), the standard Latin spelling. The v, z and implosives of Coastal Kadazan are read too.
-// Sources: Wikipedia "Dusun language" (alphabet, sounds, double vowels, aʼa in two syllables, numerals and their joining with no and om) and "Coastal
-// Kadazan language" (v z, o); Malay Wikipedia "Bahasa Kadazandusun" (letters, double vowels, ḇ ḏ beside b d); Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Central Dusun": transcribed numerals.
 // j is d͡ʒ in loans, y is j. aa ii oo uu are long. No page at hand gives the stress: none is written.
-// 0 is read in Malay; this is our choice, no source for the language says so.
+// 0 is read in Malay; this is our choice.
 name = Kadazandusun
 alias = dusun kadazan bunduliwan kadazan-dusun kzj dtp-my
 script = Latn

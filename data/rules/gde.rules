@@ -1,11 +1,8 @@
 // Gude (Nigeria, Cameroon).
-// Sources: French Wikipedia "Gude (langue)" (alphabet after Hoskinson 1983: ɓ ɗ ŋ ə, ʼw ʼy) and "Alphabet général des langues camerounaises" (value of each letter for all languages of
-// Cameroon, where Gude is one of them: sl ɬ, gh ɣ, sh ʃ, c t͡ʃ, j d͡ʒ, ny ɲ, apostrophe a glottal stop, before a consonant glottalised); the letters of Hoskinson are among them, and the
-// sounds of the number words of the list below agree (ʔ, ɣ, ɗ).
-// Doubled vowels are long. An apostrophe at the beginning of a word is read only before w y. Tone is not in the spelling and not guessed.
-// Numbers: R. G. Schuh in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gude", in the letters of the alphabet. The units after ten and in the tens are
-// joined with aji; one is aməntaŋə there. The same link after a hundred and a thousand is not in the list.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Letters and sounds: ʼw ʼy, gh ɣ, sh ʃ, c t͡ʃ, j d͡ʒ, ny ɲ.
+// Doubled vowels are long. An apostrophe at the beginning of a word is read only before w y. Tone is not in the spelling and not guessed. The units after ten and
+// in the tens are joined with aji; one is aməntaŋə there. The same link after a hundred and a thousand is not in the list.
+// 0 is read in English; this is our choice.
 name = Gude
 alias = gude cheke
 script = Latn

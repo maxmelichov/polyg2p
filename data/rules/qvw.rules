@@ -1,13 +1,10 @@
-// Huaylla Wanca Quechua (Junín, Peru) in the spelling of the texts and in that of the school books: ćh (ĉ, tr) = [ʈ͡ʂ], śh (ŝ) = [ʂ], ch = [t͡ʃ], sh = [ʃ]; a diaeresis or a doubled
-// vowel = long; ' = [ʔ], the old q, which the school books write q; c qu k = [k], j h = [h].
+// Huaylla Wanca Quechua (Junín, Peru) in the spelling of the texts and in that of the school books: ćh (ĉ, tr) = [ʈ͡ʂ], śh (ŝ) = [ʂ], ch = [t͡ʃ], sh = [ʃ]; a
+// diaeresis or a doubled vowel = long; ' = [ʔ], the old q, which the school books write q; c qu k = [k], j h = [h].
 // l stands where other Quechua has r: written so in the texts.
 // Stress: a written accent, else the last syllable but one.
-// Sources: de.wikipedia "Wanka-Quechua" (the letters of SIL texts, of Cerrón-Palomino and of the 2014 agreement with their sounds, q = the glottal stop in Huaylla, long
-// vowels), Wikipedia "Wanka Quechua" (sounds, n before k), "Quechuan languages" (stress on the penult).
 // Not shown: [ɡ] for k between vowels. ch before ü ï and in Spanish words is read alike.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=qvwNT), put together by the same pattern. The unit after a ten takes -yu, -niyu: 12, 27, 36, 38, 76, 99 and 666 are there, the
-// other units follow. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. The unit after a ten takes -yu, -niyu: 12, 27, 36, 38, 76, 99 and 666 are there, the other units follow. Zero is Spanish.
 // ĉ stands for ćh in the number words below.
 name = Huaylla Wanca Quechua
 alias = wanka huanca qvw-pe

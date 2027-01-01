@@ -34,7 +34,7 @@ fn rows(lang: Lang) -> Option<&'static [Row]> {
 /// Names and abbreviations of money; the ones that begin a word in small letters are stems.
 const MONEY: &[&str] = &[
     "EUR", "USD", "GBP", "CHF", "PLN", "CZK", "SEK", "NOK", "DKK", "ISK", "HUF", "RON", "RUB", "UAH", "BYN", "TRY", "INR", "JPY", "CNY", "KRW", "BGN", "RSD", "BAM", "MKD", "CAD", "AUD", "NZD", "ZAR", "VND", "THB", "IDR", "MYR", "SAR", "AED", "EGP",
-    "zł", "Kč", "kr", "Kr", "Ft", "lei", "leu", "RON", "лв", "руб", "р", "грн", "ден", "дин", "din", "KM", "TL", "Rs", "R$", "R", "RM", "Rp", "ብር", "ct", "gr", "Cent", "c", "p", "đ", "₫", "₺", "₦", "₭", "₼", "₾", "֏", "฿", "៛", "؋", "₲", "₡", "रु", "रू", "元", "円", "원", "บาท", "đồng", "dh", "тг", "сум", "сом", "ریال",
+    "zł", "Kč", "kr", "Kr", "Ft", "lei", "leu", "лв", "руб", "р", "грн", "ден", "дин", "din", "KM", "TL", "Rs", "R$", "R", "RM", "Rp", "ብር", "ct", "gr", "Cent", "c", "p", "đ", "₫", "₺", "₦", "₭", "₼", "₾", "֏", "฿", "៛", "؋", "₲", "₡", "रु", "रू", "元", "円", "원", "บาท", "đồng", "dh", "тг", "сум", "сом", "ریال",
 ];
 const MONEY_STEMS: &[&str] = &[
     "euro", "evr", "eur", "dollar", "dólar", "dolar", "dolár", "pound", "cent", "penc", "krón", "kron", "korun", "złot", "gros", "forint", "franc", "frank", "lir", "peso", "рубл", "гривен", "гривн", "грив", "евро", "євро", "еўра", "доллар", "долар", "лев", "динар", "денар", "dinar", "rupi", "rupe", "रुपय", "रुपए", "ευρώ", "ευρ",

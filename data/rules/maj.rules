@@ -1,14 +1,12 @@
-// Jalapa de Díaz Mazatec (Én Ntáxjo̱; Oaxaca, Mexico) in the common Mazatec norm: a = [a], e = [æ] in this town, i o u; an en in on un are nasal vowels;
-// á high tone, a line below low tone, no mark the middle tone (no sign is given for it). f = [ɸ], j = [h], x = [ʃ], ñ = [ɲ], ' = [ʔ].
-// j after t ts ch k is aspiration, before m n ñ it makes them voiceless (jm = [hm]); n before a stop belongs to it (nd ng nk nt nts nch), ndyj = [nd͡ʒ], ndsj = [nd͡z].
-// The spelling hides: ' after a consonant is not an ejective but a creaky vowel (here [ʔ] before the vowel); the breathy vowels (written nd'j, bj, yj ...);
-// h between equal vowels is not a sound, it makes the vowel longer (ntíhi̱): the two vowels are read one after the other. Tone glides are written on two vowels.
+// Jalapa de Díaz Mazatec (Én Ntáxjo̱; Oaxaca, Mexico) in the common Mazatec norm: a = [a], e = [æ] in this town, i o u; an en in on un are nasal vowels; á high
+// tone, a line below low tone, no mark the middle tone (no sign is given for it). f = [ɸ], j = [h], x = [ʃ], ñ = [ɲ], ' = [ʔ].
+// j after t ts ch k is aspiration, before m n ñ it makes them voiceless (jm = [hm]); n before a stop belongs to it (nd ng nk nt nts nch), ndyj = [nd͡ʒ], ndsj =
+// [nd͡z].
+// The spelling hides: ' after a consonant is not an ejective but a creaky vowel (here [ʔ] before the vowel); the breathy vowels (written nd'j, bj, yj ...); h
+// between equal vowels is not a sound, it makes the vowel longer (ntíhi̱): the two vowels are read one after the other. Tone glides are written on two vowels.
 // n before a stop inside a word is read with the stop, as syllables are open; elsewhere at the end of a syllable it makes the vowel nasal.
 // Stress: not described, no mark.
-// Sources: INALI, "Xu̱ju̱n Kju̱a̱téxumare̱ Énná. Norma de escritura del idioma mazateco" (Mazatec and Spanish: tables 4 and 5, letters with their sounds; table 15 and notes 39 to 41,
-// alphabet of Jalapa); Wikipedia "Jalapa Mazatec" (sounds after Silverman and others 1995, the three tones); fr.wikipedia "Mazatèque de Jalapa" (tone marks).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Jalapa de Díaz Mazatec" (T. Schram): those of the list, 1 to 30, the tens,
-// 100, 200, 1000 and 2000; all others in Spanish. Zero is Spanish.
+// Numbers: those of the list, 1 to 30, the tens, 100, 200, 1000 and 2000; all others in Spanish. Zero is Spanish.
 name = Jalapa Mazatec
 alias = mazateco-jalapa maj-mx
 script = Latn

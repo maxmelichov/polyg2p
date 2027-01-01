@@ -1,11 +1,11 @@
-// Dza (Jenjo; Nigeria), Latin orthography proposed in 2008.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Dza_language, "Orthography": a sound and an example for every letter. w and y behind a consonant are ʷ and ʲ, ky gy c ɟ, hm hw hy hyw the
-// voiceless m̥ ʍ j̥ ɥ̥, yw ɥ; n before w at the start of a word is ŋ. A tilde is nasality.
-// The spelling does not tell: b and d may be ɓ ɗ, every vowel may be breathy, and tone (three levels and two contours) is not written: b d, plain vowels, no tone here.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dza-Jenjo.htm, in the orthography: 1 to 19 by fives, then by twenties, 31, 35, 36, 100, 200, 1000, 2000. The hundreds
-// from 300 (after 2000 = hundred kya twenty) and what follows a hundred with ji are our guess. From 3,000 on numbers are read in English.
+// Dza (Jenjo; Nigeria), Latin orthography proposed in 2008. w and y behind a consonant are ʷ and ʲ, ky gy c ɟ, hm hw hy hyw the voiceless m̥ ʍ j̥ ɥ̥, yw ɥ; n
+// before w at the start of a word is ŋ. A tilde is nasality.
+// The spelling does not tell: b and d may be ɓ ɗ, every vowel may be breathy, and tone (three levels and two contours) is not written: b d, plain vowels, no tone
+// here.
+// Numbers: 1 to 19 by fives, then by twenties, 31, 35, 36, 100, 200, 1000, 2000. The hundreds from 300 (after 2000 = hundred kya twenty) and what follows a
+// hundred with ji are our guess. From 3,000 on numbers are read in English.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Dza
 alias = jenjo janjo
 script = Latn

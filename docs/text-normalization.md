@@ -19,10 +19,9 @@ Raw text can go straight in.
 
 ## In detail
 
-- **Numbers** in most languages (233 rule files have no number words of their own and most of these read digits in another language; [the page of the language](languages.md) says so): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
+- **Numbers** in most languages (233 rule files have no number words of their own and most of these read digits in another language): cardinals, decimals, thousands separators (also written with spaces, `200 000`), a minus sign before a digit (about 50 languages), percent, and the currency signs `$ € £` with or without a space (`₹` in the Indic languages; `¥` only in some; `R$`, `Rp`). Nine digits written `600 123 456` are read as a phone number, group by group. A number past a
   language's largest scale word is read digit by digit. Native digits (`५`, `৫`, ...) are converted for the Indic
-  languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables; their results pages
-  list the uncertain forms.
+  languages only. zu, xh, rw, sn and om read 0 to 999,999,999 from hand-written grammar tables.
 - **Signs, scales, scores, short dates, versions, telephone numbers, file names, web addresses and codes** in the languages with a table in
   `data/signs/` (273): `≥ 18`, `±5`, `1:25 000`, `5–10`, `50 €/kg`, `v2.10.3`, `+39 333 1234567`, `A4`. A date, a score or a time is read as one only
   where the text shows it (`am 15/3`, `won 3:2`); otherwise the two numbers are said (`Müllerstraße 15/3`). Which sign groups thousands is

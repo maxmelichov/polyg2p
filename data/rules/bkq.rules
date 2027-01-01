@@ -1,9 +1,9 @@
 // Bakairi, Kurâ (Mato Grosso, Brazil), Cariban.
-// Letters: â = [ə], y = [ɨ], x = [ʃ], j = [ʒ], gu before e i y = [ɡ], gü there = [ɡw], ʼ = [ʔ]; a vowel before n that closes the syllable is nasal, nh before a vowel is [i] with a nasal vowel after it; r = [ɾ]. The other letters are as in IPA.
+// Letters: â = [ə], y = [ɨ], x = [ʃ], j = [ʒ], gu before e i y = [ɡ], gü there = [ɡw], ʼ = [ʔ]; a vowel before n that closes the syllable is nasal, nh before a
+// vowel is [i] with a nasal vowel after it; r = [ɾ]. The other letters are as in IPA.
 // Stress: the mora before the last: the last syllable when it ends in a diphthong with i or u, else the last but one.
-// Hidden: g is often [ɣ] between vowels, e o are open or close, the four dialects differ.
-// Sources: J. Faria, "A Grammar of the Bakairi Language" (2022, table of letters 1.2, stress 2.4.1; https://www.etnolinguistica.org/tese:faria-2022), https://pt.wikipedia.org/wiki/L%C3%ADngua_bacairi. Numbers: the same page:
-// one, two and sums of them to six in school books; published texts use Portuguese words (doze, quarenta): read from seven on.
+// Hidden: g is often [ɣ] between vowels, e o are open or close, the four dialects differ. Numbers: the same page: one, two and sums of them to six in school
+// books; published texts use Portuguese words (doze, quarenta): read from seven on.
 name = Bakairi
 alias = bacairi kura
 script = Latn

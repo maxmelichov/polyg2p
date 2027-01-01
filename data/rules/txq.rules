@@ -1,8 +1,6 @@
 // Tii, south-west of Rote, Indonesia.
-// Source: O. Edwards, "Rote-Meto Comparative Dictionary" (ANU Press, 2021), chapters 1, 2 and 4: b and d are the implosives ɓ ɗ in all positions, mb nd ŋɡ, ʔ, five vowels,
-// a doubled vowel is one long vowel (ɛː and ɔː), stress on the last vowel but one; the numbers.
 // The spelling hides that b and d are implosive.
-// 0 and the numbers from a million are read in Indonesian; this is our choice, no source for the language says so.
+// 0 and the numbers from a million are read in Indonesian; this is our choice.
 name = Tii
 script = Latn
 numbers = id

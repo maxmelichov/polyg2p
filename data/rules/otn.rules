@@ -1,15 +1,12 @@
-// Tenango Otomi, Highland Otomi (Ñųhų; Hidalgo, Puebla and Veracruz, Mexico) in the norm of 2014 and 2019, that of the grammar of 2007 as well:
-// a̱ = [ɔ], e̱ = [ɛ], o̱ = [ø], u̱ = [ɨ]; ä ë ï ö ü nasal; k. The letters of 1979 (the printed texts), where a̱ u̱ are nasal and ä is [ɔ], are otn-old.rules:
-// one text is in one of the two. Letters that only the older one has (ɛ ø ʉ, a hook, c qu) are read here too.
-// j = [x], x = [ʃ], th = [tʰ], ' = [ʔ], after t ts ch k an ejective, u before a vowel = [w]. A vowel after m n ñ is always nasal (fr.wikipedia), added here.
+// Tenango Otomi, Highland Otomi (Ñųhų; Hidalgo, Puebla and Veracruz, Mexico) in the norm of 2014 and 2019, that of the grammar of 2007 as well: a̱ = [ɔ], e̱ =
+// [ɛ], o̱ = [ø], u̱ = [ɨ]; ä ë ï ö ü nasal; k. The letters of 1979 (the printed texts), where a̱ u̱ are nasal and ä is [ɔ], are otn-old.rules: one text is in one
+// of the two. Letters that only the older one has (ɛ ø ʉ, a hook, c qu) are read here too.
+// j = [x], x = [ʃ], th = [tʰ], ' = [ʔ], after t ts ch k an ejective, u before a vowel = [w]. A vowel after m n ñ is always nasal, added here.
 // Tone: acute = high, a doubled vowel = rising, no mark = low or not marked: no sign is given. Stress: not described, no mark.
-// Sources: "Norma de escritura de la lengua Hñähñu (otomí)" (INALI; in Spanish: alphabet with phonemes, tones), one for all varieties; fr.wikipedia "Otomi de la
-// sierra" (the letters of 1979, 1985 and 2007 with values, after Voigtlander and Echegoyen); Wikipedia "Sierra Otomi".
 // b d g are fricatives between vowels in the grammar of 1985 and stops in the norm: written as stops.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=otnNT), put together by the same pattern. Three, eight and forty lose their first sound after another number word, two is
-// yo before ciento and ma̱hua̱hi̱, as printed there. 100 is a Spanish loan. Numbers it does not have, as 13 and 17, are formed by the same rule. Zero is
-// Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, Luke 13:16, 15:4, John 21:11, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. Three, eight and forty lose their first sound after another number word, two is yo before ciento and ma̱hua̱hi̱, as printed
+// there. 100 is a Spanish loan. Numbers it does not have, as 13 and 17, are formed by the same rule. Zero is Spanish.
 name = Tenango Otomi
 alias = highland-otomi sierra-otomi otn-mx
 script = Latn

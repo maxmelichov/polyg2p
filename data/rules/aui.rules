@@ -1,7 +1,6 @@
 // Anuki (Milne Bay Province, Papua New Guinea), the spelling of the Bible portions.
-// Source: Wikipedia "Anuki language" (sounds with the letters where they differ, stress; after H. Schulz and M. L. Landweer 2000).
 // gh is ɣ, kw gw rounded, ou ʊ, ii the diphthong ɨi, mm a long syllabic m. Stress is on the last syllable but one.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Anuki
 alias = anuki gabobora
 script = Latn

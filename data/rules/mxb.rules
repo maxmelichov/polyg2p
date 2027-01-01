@@ -1,13 +1,12 @@
-// Tezoatlán Mixtec (Oaxaca, Mexico) in the common Mixtec alphabet: ch = [t͡ʃ], x = [ʃ], ñ = [ɲ], ꞌ = [ʔ], ku before a vowel = [kʷ], doubled vowels long, n at the end of a word or
-// syllable = a nasal vowel; v is written [β]. Tone: á high, a̱ low, no mark = middle (no sign is given).
+// Tezoatlán Mixtec (Oaxaca, Mexico) in the common Mixtec alphabet: ch = [t͡ʃ], x = [ʃ], ñ = [ɲ], ꞌ = [ʔ], ku before a vowel = [kʷ], doubled vowels long, n at the
+// end of a word or syllable = a nasal vowel; v is written [β]. Tone: á high, a̱ low, no mark = middle (no sign is given).
 // n before a stop belongs to the next syllable (nd ng nk). j is [h] (Spanish names); the norm gives a velar [x].
-// A vowel after m n ñ is nasal, not written and added here (norm, 3.1.2.2.1), with a like vowel beside it or across ʔ; before m n ñ vowels only tend to be nasal (es.wikipedia): not written.
+// A vowel after m n ñ is nasal, not written and added here (norm, 3.1.2.2.1), with a like vowel beside it or across ʔ; before m n ñ vowels only tend to be nasal:
+// not written.
 // Whether d and v are stops or fricatives in this town is not known from these sources.
 // Stress is not described there: no mark.
-// Sources: INALI and Ve'e Tuʼun Savi, "Norma de escritura del Tuʼun Savi (idioma mixteco)" (in Spanish: letters with their phonemes for all varieties,
-// three tones, nasal and long vowels); es.wikipedia "Lenguas mixtecas" (letters, line below for low tone).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation
-// 13:18, Luke 17:17; https://ebible.org/details.php?id=mxbNT), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 2:37, John 21:11, Acts 27:37, Revelation 13:18,
+// Luke 17:17), put together by the same pattern. Hundreds and thousands are Spanish loans. Zero is Spanish.
 name = Tezoatlán Mixtec
 alias = mixteco-tezoatlan mxb-mx
 script = Latn

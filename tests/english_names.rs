@@ -9,14 +9,13 @@ fn g2p() -> G2p {
 fn john_mary_and_others() {
     let g = g2p();
     for (l, words) in [
-        // the NST lexicon (Mary is not in it; the Norwegian one has mˈɑːrʏ, as the rules say)
         ("sv", "Boston bˈɔstɔn John jˈɔn James jˈɛjms Washington vˈɔʂɪŋtɔn Johnny jˈɔny dags dˈaks"),
         ("tr", "John ʤˈɔn Mary meɾˈɪ John'un ʤˈɔnʊn"),
         ("ro", "John ʤˈon Mary mˈeɾi"),
         ("hr", "John ʤˈon Mary mˈɛri"),
         ("hu", "John ʤˈon Mary mˈɛri"),
         ("id", "John ʤˈon Mary mˈɛri Andy ˈandi"),
-        // de.wiktionary: John, George, Jennifer, Washington; en.wiktionary: Dutch John
+        // John, George, Jennifer, Washington; Dutch John
         ("de", "John ʤˈɔn George ʤˈɔɾʧ Jennifer ʤˈɛnɪfɜ Washington vˈɔʃɪŋtən"),
         ("nl", "John ʒˈɔn"),
         ("lv", "John ʤˈon Džona ʤˈona džungļos ʤˈuŋɡʎuos"),
@@ -37,13 +36,13 @@ fn john_mary_and_others() {
     }
 }
 
-/// Final n is m before the b or p of the next word, whatever the word (fi.wikipedia.org, "Suomen kielen äännerakenne": tytön pää [tytømpæː]).
+/// Final n is m before the b or p of the next word, whatever the word (tytön pää [tytømpæː]).
 #[test]
 fn finnish_n_before_b() {
     assert_eq!(g2p().phonemize("John Bostonissa", Lang::Fi), "ʤˈom bˈostonˌisːa");
 }
 
-/// A stop before a separate rz, sz or ż is no affricate (Wikipedia, "Polish phonology": czysta, trzysta; dżem, drzem).
+/// A stop before a separate rz, sz or ż is no affricate (czysta, trzysta; dżem, drzem).
 #[test]
 fn polish_trz_is_not_cz() {
     let g = g2p();

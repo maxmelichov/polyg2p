@@ -1,9 +1,9 @@
 // Waimaha, Northern Barasano (Vaupés, Colombia; Brazil).
-// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ], after a o u ʉ a flap like l [ɺ]; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal; g before a nasal vowel = [ŋ].
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ], after a o u ʉ a flap like l [ɺ]; tilde = nasal. m n ñ are b d y in nasal words: the vowel
+// after them is nasal; g before a nasal vowel = [ŋ].
 // An accent marks high tone with stress (shown ˥); it is written only to keep words apart.
 // Hidden: tone and stress elsewhere; y goes from [j] to [d͡ʒ].
-// Sources: spelling page of "Sistemas fonológicos de idiomas colombianos" 3 (1976, https://archive.org/details/rosettaproject_bao_ortho-1) and phonology (…_bao_phon-1).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Waimaha.htm: hands and feet to 20, not much used; Spanish above.
+// Numbers: hands and feet to 20, not much used; Spanish above.
 name = Waimaha
 alias = waimaja bara
 script = Latn

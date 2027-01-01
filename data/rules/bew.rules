@@ -1,7 +1,5 @@
-// Betawi (Jakarta), the spelling of the Betawi Wikipedia: è é e for the three e sounds, ' for the glottal stop.
-// Sources: Kay Ikranagara, "Melayu Betawi grammar" (NUSA 9, 1980, chapter 9: vowels, h, glottal stop; no standard spelling); Wikipedia
-// "Betawi language" (Latin letters as in Malay, è is ɛ, ĕ is ə, last a is ɛ in the city and a around it: written -è or -a); Betawi Wikipedia
-// "Basa Betawi" (the letters é è e ' in use); ABVD (CC BY), "Betawi Malay (Tengahan dialect)": transcribed words, numerals.
+// è é e for the three e sounds, ' for the glottal stop.
+// Letters and sounds: è is ɛ, ĕ is ə.
 // è is ɛ, é e, plain e ə. h is read where it is written. No page at hand gives the place of the stress: none is written.
 // Zero is the Indonesian word nol: no Betawi source has it.
 name = Betawi

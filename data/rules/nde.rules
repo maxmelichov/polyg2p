@@ -1,10 +1,8 @@
 // Northern Ndebele (isiNdebele of Zimbabwe), standard orthography.
-// Sources: Wikipedia "Northern Ndebele language" (consonants, clicks, vowels, number words 1 to 1000); Pelling, Lessons in Ndebele
-// (stress on the penult; seen as quoted by a search page). tsh is read t͡ʃ: the consonant table has tsʰ, but the page says that the sound answers Zulu ʃ (itshumi, Zulu ishumi).
 // Not in the spelling: tone and breathy voice. e and o are written ɛ ɔ.
-// Numbers: the grammar of the lists in Numbers 1 and Nehemiah 7 of the Ndebele Bible of 2022 (figures beside the words there):
-// amakhulu amathathu lamatshumi ayisikhombisa lambili 372, inkulungwane ezingamatshumi amabili lantathu 23,000.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: the grammar of the lists in Numbers 1 and Nehemiah 7 of the Ndebele Bible of 2022 (figures beside the words there): amakhulu amathathu lamatshumi
+// ayisikhombisa lambili 372, inkulungwane ezingamatshumi amabili lantathu 23,000.
+// 0 is read in English; this is our choice.
 name = Northern Ndebele
 alias = nde-zw nd sindebele
 script = Latn

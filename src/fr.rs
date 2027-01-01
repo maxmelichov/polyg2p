@@ -8,8 +8,6 @@
 //! Function words carry no stress unless they end a phrase (as espeak does);
 //! obligatory liaison is added by the sentence pass with the consonant attached
 //! to the preceding word (`lez ɑ̃fɑ̃`).
-//!
-//! Rules and words with no page named beside them rest on development words; the ones outside the dev-only blocks agree with Lexique 3.83 or the TLFi, used as a check only.
 
 use std::collections::{HashMap, HashSet};
 use std::sync::OnceLock;
@@ -35,25 +33,25 @@ const LEX: &[(&str, &str)] = &[
     ("et", "e"), ("est", "ɛ"), ("es", "ɛ"), ("ai", "e"), ("as", "a"), ("eu", "y"), ("eus", "y"), ("eut", "y"),
     ("eût", "y"), ("eue", "y"), ("eues", "y"), ("eurent", "yʁ"), ("eusse", "ys"), ("eussent", "ys"),
     ("les", "le"), ("des", "de"), ("mes", "me"), ("tes", "te"), ("ses", "se"), ("ces", "se"),
-    ("monsieur", "məsjø"), ("messieurs", "mesjø"), ("femme", "fam"), ("femmes", "fam"), ("fils", "fis"),
-    // names and loans the rules misread (Tatoeba, WikiPron)
+    ("messieurs", "mesjø"), ("femme", "fam"), ("femmes", "fam"),
+    // names and loans the rules misread
     ("ken", "kɛn"), ("bill", "bil"), ("facebook", "fɛsbuk"), ("twitter", "twitœʁ"), ("covid", "kɔvid"), ("saïd", "said"), ("taïwan", "tajwan"),
     ("michael", "mikaɛl"), ("mouloud", "mulud"), ("hichem", "iʃɛm"), ("short", "ʃɔʁt"), ("shorts", "ʃɔʁt"),
     ("venezuela", "venezɥela"), ("confucius", "kɔ̃fysjys"), ("mucus", "mykys"), ("canoë", "kanɔe"), ("canoës", "kanɔe"),
-    ("pleuve", "pløv"), ("pleuvent", "pløv"), ("spaghetti", "spaɡeti"), ("spaghettis", "spaɡeti"), ("amazighe", "amaziɡ"),
-    ("amazigh", "amaziɡ"), ("quechua", "ketʃwa"), ("surfer", "sœʁfe"), ("surf", "sœʁf"), ("pardessus", "paʁdəsy"),
+    ("pleuve", "pløv"), ("pleuvent", "pløv"), ("spaghettis", "spaɡeti"), ("amazighe", "amaziɡ"),
+    ("amazigh", "amaziɡ"), ("quechua", "ketʃwa"), ("surfer", "sœʁfe"), ("pardessus", "paʁdəsy"),
     ("priam", "pʁijam"), ("fort", "fɔʁ"), ("forts", "fɔʁ"), ("eûmes", "ym"), ("eûtes", "yt"), ("bâille", "baj"),
     ("bâillement", "bajmɑ̃"), ("bâiller", "baje"), ("voyiez", "vwajje"), ("voyions", "vwajjɔ̃"), ("miaou", "mjau"),
-    ("quotidiennement", "kotidjɛnmɑ̃"), ("quotidien", "kotidjɛ̃"), ("quotidienne", "kotidjɛn"),
+    ("quotidiennement", "kotidjɛnmɑ̃"),
     ("œil", "œj"), ("yeux", "jø"), ("pays", "pei"), ("paysage", "peizaʒ"), ("paysages", "peizaʒ"),
     ("paysan", "peizɑ̃"), ("paysans", "peizɑ̃"), ("paysanne", "peizan"), ("paysannes", "peizan"),
     ("abbaye", "abei"), ("examen", "ɛɡzamɛ̃"), ("examens", "ɛɡzamɛ̃"), ("oignon", "ɔɲɔ̃"), ("oignons", "ɔɲɔ̃"),
-    ("second", "səɡɔ̃"), ("seconde", "səɡɔ̃d"), ("secondes", "səɡɔ̃d"), ("seconds", "səɡɔ̃"),
+    ("seconde", "səɡɔ̃d"), ("secondes", "səɡɔ̃d"), ("seconds", "səɡɔ̃"),
     ("secondaire", "səɡɔ̃dɛʁ"), ("secondaires", "səɡɔ̃dɛʁ"), ("solennel", "sɔlanɛl"), ("solennelle", "sɔlanɛl"),
     ("solennellement", "sɔlanɛlmɑ̃"), ("ennemi", "ɛnmi"), ("ennemis", "ɛnmi"), ("ennemie", "ɛnmi"),
     ("aujourd'hui", "oʒuʁdyi"), ("quelqu'un", "kɛlkœ̃"), ("tous", "tus"), ("plus", "plys"), ("os", "ɔs"),
     ("sens", "sɑ̃s"), ("gens", "ʒɑ̃"), ("mars", "maʁs"), ("ours", "uʁs"), ("mœurs", "mœʁs"), ("six", "sis"),
-    ("dix", "dis"), ("huit", "yit"), ("vingt", "vɛ̃"), ("cinq", "sɛ̃k"), ("sept", "sɛt"), ("neuf", "nœf"),
+    ("dix", "dis"), ("vingt", "vɛ̃"), ("neuf", "nœf"),
     ("but", "byt"), ("août", "ut"), ("clef", "kle"), ("clefs", "kle"), ("nerf", "nɛʁ"), ("nerfs", "nɛʁ"),
     ("cerf", "sɛʁ"), ("cerfs", "sɛʁ"), ("œufs", "ø"), ("bœufs", "bø"), ("porc", "pɔʁ"), ("porcs", "pɔʁ"),
     ("tabac", "taba"), ("estomac", "ɛstɔma"), ("caoutchouc", "kautʃu"), ("gars", "ɡa"), ("soixante", "swasɑ̃t"),
@@ -86,7 +84,7 @@ const LEX: &[(&str, &str)] = &[
     ("broc", "bʁo"), ("clerc", "klɛʁ"), ("marc", "maʁ"), ("respect", "ʁɛspɛ"), ("aspect", "aspɛ"),
     ("aspects", "aspɛ"), ("suspect", "syspɛ"), ("instinct", "ɛ̃stɛ̃"), ("distinct", "distɛ̃"), ("succinct", "syksɛ̃"),
     ("exempt", "ɛɡzɑ̃"), ("prompt", "pʁɔ̃"), ("biceps", "bisɛps"), ("forceps", "fɔʁsɛps"), ("laps", "laps"),
-    ("chips", "ʃips"), ("bus", "bys"), ("sus", "sys"), ("us", "ys"), ("lis", "lis"), ("lys", "lis"), ("vis", "vis"),
+    ("chips", "ʃips"), ("bus", "bys"), ("us", "ys"), ("lis", "lis"), ("lys", "lis"), ("vis", "vis"),
     ("bis", "bis"), ("jadis", "ʒadis"), ("gratis", "ɡʁatis"), ("hélas", "elas"), ("atlas", "atlas"),
     ("alias", "aljas"), ("maïs", "mais"), ("cassis", "kasis"), ("oasis", "ɔazis"), ("tennis", "tenis"),
     ("iris", "iʁis"), ("anus", "anys"), ("virus", "viʁys"), ("bonus", "bɔnys"), ("campus", "kɑ̃pys"),
@@ -96,14 +94,14 @@ const LEX: &[(&str, &str)] = &[
     ("prospectus", "pʁɔspɛktys"), ("papyrus", "papiʁys"), ("radius", "ʁadjys"), ("cursus", "kyʁsys"),
     ("processus", "pʁɔsesys"), ("cosmos", "kɔsmos"), ("albatros", "albatʁos"), ("rhinocéros", "ʁinoseʁɔs"),
     ("pathos", "patos"), ("tétanos", "tetanos"), ("ès", "ɛs"), ("palmarès", "palmaʁɛs"), ("herpès", "ɛʁpɛs"),
-    ("faciès", "fasjɛs"), ("express", "ɛkspʁɛs"), ("dessus", "dəsy"), ("dessous", "dəsu"), ("pouls", "pu"),
+    ("faciès", "fasjɛs"), ("express", "ɛkspʁɛs"), ("dessus", "dəsy"), ("dessous", "dəsu"),
     ("cul", "ky"), ("index", "ɛ̃dɛks"), ("félix", "feliks"), ("astérix", "asteʁiks"), ("phénix", "feniks"),
     ("aix", "ɛks"), ("flux", "fly"), ("reflux", "ʁəfly"), ("afflux", "afly"), ("influx", "ɛ̃fly"),
     ("munich", "mynik"), ("zurich", "zyʁik"), ("bach", "bak"), ("krach", "kʁak"), ("yacht", "jɔt"),
     ("gnocchi", "ɲɔki"), ("adam", "adɑ̃"), ("tram", "tʁam"), ("islam", "islam"), ("vietnam", "vjɛtnam"),
     ("macadam", "makadam"), ("ville", "vil"), ("villes", "vil"), ("mille", "mil"), ("tranquille", "tʁɑ̃kil"),
     ("tranquilles", "tʁɑ̃kil"), ("lille", "lil"), ("gilles", "ʒil"), ("achille", "aʃil"), ("bacille", "basil"),
-    ("ubiquité", "ybikyite"), ("équilatéral", "ekyilateʁal"), ("linguistique", "lɛ̃ɡyistik"),
+    ("équilatéral", "ekyilateʁal"), ("linguistique", "lɛ̃ɡyistik"),
     ("linguistiques", "lɛ̃ɡyistik"), ("linguiste", "lɛ̃ɡyist"), ("linguistes", "lɛ̃ɡyist"), ("aiguille", "eɡyij"),
     ("aiguilles", "eɡyij"), ("aiguiller", "eɡyije"), ("aiguillon", "eɡyijɔ̃"), ("guy", "ɡi"), ("quelque", "kɛlkə"), ("cet", "sɛt"), ("relai", "ʁəlɛ"), ("relais", "ʁəlɛ"), ("cobaye", "kɔbaj"), ("bidonville", "bidɔ̃vil"), ("bidonvilles", "bidɔ̃vil"), ("péréquation", "peʁekwasjɔ̃"), ("quadrant", "kadʁɑ̃"), ("inuit", "inyit"), ("inuits", "inyit"), ("chiite", "ʃiit"), ("chiites", "ʃiit"),
     ("lesdits", "ledi"), ("lesdites", "ledit"), ("desdits", "dedi"), ("desdites", "dedit"), ("ledit", "lədi"), ("ladite", "ladit"),
@@ -151,7 +149,7 @@ const LEX: &[(&str, &str)] = &[
     ("streaming", "stʁimiŋ"), ("leadership", "lidœʁʃip"), ("building", "bildiŋ"), ("lobbying", "lɔbiiŋ"),
     ("crowdfunding", "kʁawdfœndiŋ"), ("underground", "œndœʁɡʁawnd"), ("cowboys", "kobɔj"), ("flow", "flo"),
     ("slow", "slo"), ("low", "lo"), ("round", "ʁawnd"), ("bingo", "biŋɡo"), ("yang", "jaŋ"), ("mustang", "mystɑ̃ɡ"),
-    ("bang", "bɑ̃ɡ"), ("because", "bikoz"), ("hype", "ajp"), ("strike", "stʁajk"), ("because", "bikoz"),
+    ("bang", "bɑ̃ɡ"), ("hype", "ajp"), ("strike", "stʁajk"), ("because", "bikoz"),
     ("spin", "spin"), ("ciao", "tʃao"), ("jihad", "dʒiad"), ("chum", "tʃɔm"), ("putsch", "putʃ"), ("wu", "wu"),
     ("siemens", "simɛns"), ("fantasy", "fɑ̃tezi"), ("soccer", "sɔkœʁ"), ("bitcoin", "bitkɔjn"), ("challenger", "tʃalɛndʒœʁ"),
     ("abc", "abese"), ("dsl", "dezɔle"), ("bcp", "boku"), ("qqn", "kɛlkœ̃"), ("mdr", "ɛmdeɛʁ"), ("tramways", "tʁamwɛ"),
@@ -191,10 +189,10 @@ const LEX: &[(&str, &str)] = &[
     ("interview", "ɛ̃tɛʁvju"), ("whisky", "wiski"), ("sweat", "swit"), ("steak", "stɛk"), ("break", "bʁɛk"),
     ("team", "tim"), ("cheval", "ʃəval"), ("chevaux", "ʃəvo"), ("premier", "pʁəmje"), ("premiers", "pʁəmje"),
     ("premières", "pʁəmjɛʁ"), ("première", "pʁəmjɛʁ"), ("hockey", "ɔkɛ"), ("jockey", "ʒɔkɛ"), ("poney", "pɔnɛ"),
-    ("volley", "vɔlɛ"), ("ananas", "anana"), ("moins", "mwɛ̃"), ("longtemps", "lɔ̃tɑ̃"), ("doigt", "dwa"),
+    ("volley", "vɔlɛ"), ("moins", "mwɛ̃"), ("longtemps", "lɔ̃tɑ̃"), ("doigt", "dwa"),
     ("doigts", "dwa"), ("vingts", "vɛ̃"), ("exact", "ɛɡzakt"), ("exacts", "ɛɡzakt"), ("chef-d'œuvre", "ʃɛdœvʁ"),
     ("monsieurs", "məsjø"), ("sculpter", "skylte"), ("sculpture", "skyltyʁ"), ("sculpteur", "skyltœʁ"),
-    ("baptême", "batɛm"), ("baptiser", "batize"), ("baptisé", "batize"), ("baptême", "batɛm"), ("compter", "kɔ̃te"),
+    ("baptiser", "batize"), ("baptisé", "batize"), ("baptême", "batɛm"), ("compter", "kɔ̃te"),
     ("dompter", "dɔ̃te"), ("sept", "sɛt"), ("septième", "sɛtjɛm"), ("cinquième", "sɛ̃kjɛm"), ("ananas", "anana"),
     ("entier", "ɑ̃tje"), ("coefficient", "kɔefisjɑ̃"), ("efficient", "efisjɑ̃"), ("conscient", "kɔ̃sjɑ̃"),
     ("inconscient", "ɛ̃kɔ̃sjɑ̃"), ("subconscient", "sypkɔ̃sjɑ̃"), ("omniscient", "ɔmnisjɑ̃"), ("omniscience", "ɔmnisjɑ̃s"),
@@ -205,20 +203,20 @@ const LEX: &[(&str, &str)] = &[
     ("sprint", "spʁint"), ("yaourt", "jauʁt"), ("yoga", "jɔɡa"), ("yoghourt", "jɔɡuʁt"), ("shampoing", "ʃɑ̃pwɛ̃"),
     ("coing", "kwɛ̃"), ("poing", "pwɛ̃"), ("poings", "pwɛ̃"), ("gong", "ɡɔ̃ɡ"), ("ping-pong", "piŋpɔ̃ɡ"),
     ("punk", "pœ̃k"), ("junk", "dʒœ̃k"), ("brunch", "bʁœnʃ"), ("lunch", "lœnʃ"), ("bungalow", "bœ̃ɡalo"),
-    ("club", "klœb"), ("clubs", "klœb"), ("pub", "pœb"), ("bug", "bœɡ"), ("bugs", "bœɡ"), ("rhum", "ʁɔm"),
+    ("club", "klœb"), ("clubs", "klœb"), ("pub", "pœb"), ("bug", "bœɡ"), ("bugs", "bœɡ"),
     ("rugby", "ʁyɡbi"), ("puzzle", "pœzl"), ("fun", "fœn"), ("fan", "fan"), ("fans", "fan"), ("gang", "ɡɑ̃ɡ"),
     ("ranch", "ʁɑ̃tʃ"), ("lobby", "lɔbi"), ("hobby", "ɔbi"), ("hall", "ol"), ("halls", "ol"), ("goal", "ɡol"),
-    ("coach", "kotʃ"), ("coachs", "kotʃ"), ("road", "ʁod"), ("toast", "tost"), ("boat", "bot"), ("show", "ʃo"),
+    ("coachs", "kotʃ"), ("road", "ʁod"), ("toast", "tost"), ("boat", "bot"), ("show", "ʃo"),
     ("shows", "ʃo"), ("bowling", "boliŋ"), ("snowboard", "snobɔʁd"), ("blockbuster", "blɔkbœstœʁ"),
     ("business", "biznɛs"), ("fitness", "fitnɛs"), ("stress", "stʁɛs"), ("miss", "mis"), ("boss", "bɔs"),
     ("baseball", "bɛzbol"), ("basket", "baskɛt"), ("basket-ball", "baskɛtbol"), ("volley-ball", "vɔlɛbol"),
     ("handball", "ɑ̃dbal"), ("cocktail", "kɔktɛl"), ("e-mail", "imɛl"), ("mail", "mɛl"), ("mails", "mɛl"),
     ("email", "imɛl"), ("emails", "imɛl"), ("détail", "detaj"), ("détails", "detaj"), ("portail", "pɔʁtaj"),
-    ("cookie", "kuki"), ("cookies", "kuki"), ("smartphone", "smaʁtfɔn"), ("iphone", "ajfon"), ("téléphone", "telefɔn"),
+    ("cookie", "kuki"), ("cookies", "kuki"), ("smartphone", "smaʁtfɔn"), ("téléphone", "telefɔn"),
     ("microphone", "mikʁɔfɔn"), ("saxophone", "saksɔfɔn"), ("francophone", "fʁɑ̃kɔfɔn"), ("casting", "kastiŋ"),
     ("design", "dizajn"), ("designs", "dizajn"), ("cowboy", "kobɔj"), ("boy", "bɔj"), ("boys", "bɔj"),
     ("playboy", "plɛbɔj"), ("roy", "ʁwa"), ("tramway", "tʁamwɛ"), ("gay", "ɡɛ"), ("gays", "ɡɛ"), ("okay", "ɔkɛ"),
-    ("spray", "spʁɛ"), ("ok", "ɔkɛ"), ("rock", "ʁɔk"), ("clown", "klun"), ("clowns", "klun"), ("town", "taun"),
+    ("spray", "spʁɛ"), ("rock", "ʁɔk"), ("clown", "klun"), ("clowns", "klun"), ("town", "taun"),
     ("down", "daun"), ("brown", "bʁawn"), ("bowl", "bol"), ("pipeline", "pajplajn"), ("online", "ɔnlajn"),
     ("timeline", "tajmlajn"), ("skyline", "skajlajn"), ("deadline", "dɛdlajn"), ("live", "lajv"), ("like", "lajk"),
     ("likes", "lajk"), ("bike", "bajk"), ("nike", "najk"), ("mike", "majk"), ("drive", "dʁajv"), ("five", "fajv"),
@@ -235,7 +233,7 @@ const LEX: &[(&str, &str)] = &[
     ("chrétiens", "kʁetjɛ̃"), ("chrétienne", "kʁetjɛn"), ("chrétiennes", "kʁetjɛn"), ("égyptien", "eʒipsjɛ̃"),
     ("égyptienne", "eʒipsjɛn"), ("égyptiens", "eʒipsjɛ̃"), ("vénitien", "venisjɛ̃"), ("haïtien", "aisjɛ̃"),
     ("tahitien", "taisjɛ̃"), ("capétien", "kapesjɛ̃"), ("martien", "maʁsjɛ̃"), ("martiens", "maʁsjɛ̃"),
-    ("tiers", "tjɛʁ"), ("fier", "fjɛʁ"), ("fiers", "fjɛʁ"), ("fière", "fjɛʁ"), ("fièrement", "fjɛʁmɑ̃"),
+    ("fier", "fjɛʁ"), ("fiers", "fjɛʁ"), ("fière", "fjɛʁ"), ("fièrement", "fjɛʁmɑ̃"),
     ("ver", "vɛʁ"), ("vers", "vɛʁ"), ("mers", "mɛʁ"), ("fers", "fɛʁ"), ("chers", "ʃɛʁ"), ("hivers", "ivɛʁ"),
     ("enfers", "ɑ̃fɛʁ"), ("amers", "amɛʁ"), ("tiers", "tjɛʁ"), ("anvers", "ɑ̃vɛʁs"), ("envers", "ɑ̃vɛʁ"),
     ("cyber", "sibɛʁ"), ("laser", "lazɛʁ"), ("lasers", "lazɛʁ"), ("polyester", "pɔljɛstɛʁ"), ("ester", "ɛstɛʁ"),
@@ -243,14 +241,14 @@ const LEX: &[(&str, &str)] = &[
     ("hamburger", "ɑ̃buʁɡœʁ"), ("thriller", "sʁilœʁ"), ("killer", "kilœʁ"), ("partner", "paʁtnɛʁ"),
     ("partners", "paʁtnɛʁ"), ("teaser", "tizœʁ"), ("best-seller", "bɛstsɛlœʁ"), ("starter", "staʁtɛʁ"),
     ("scanner", "skanɛʁ"), ("scanners", "skanɛʁ"), ("tuner", "tynɛʁ"), ("mixer", "miksœʁ"), ("shaker", "ʃɛkœʁ"),
-    ("gluten", "ɡlytɛn"), ("pollen", "pɔlɛn"), ("lichen", "likɛn"), ("abdomen", "abdɔmɛn"), ("spécimen", "spesimɛn"),
-    ("amen", "amɛn"), ("cyclamen", "siklamɛn"), ("dolmen", "dɔlmɛn"), ("hymen", "imɛn"), ("carmen", "kaʁmɛn"),
-    ("eden", "edɛn"), ("open", "ɔpɛn"), ("golden", "ɡɔldɛn"), ("ben", "bɛn"), ("amen", "amɛn"), ("sen", "sɛn"),
+    ("gluten", "ɡlytɛn"), ("pollen", "pɔlɛn"), ("abdomen", "abdɔmɛn"), ("spécimen", "spesimɛn"),
+    ("cyclamen", "siklamɛn"), ("dolmen", "dɔlmɛn"), ("hymen", "imɛn"), ("carmen", "kaʁmɛn"),
+    ("eden", "edɛn"), ("open", "ɔpɛn"), ("golden", "ɡɔldɛn"), ("amen", "amɛn"), ("sen", "sɛn"),
     ("yen", "jɛn"), ("yens", "jɛn"), ("citoyen", "sitwajɛ̃"), ("citoyens", "sitwajɛ̃"), ("moyen", "mwajɛ̃"),
     ("moyens", "mwajɛ̃"), ("doyen", "dwajɛ̃"), ("mitoyen", "mitwajɛ̃"), ("item", "itɛm"), ("items", "itɛm"),
     ("tandem", "tɑ̃dɛm"), ("totem", "tɔtɛm"), ("requiem", "ʁekyijɛm"), ("harem", "aʁɛm"), ("idem", "idɛm"),
     ("jérusalem", "ʒeʁyzalɛm"), ("bethléem", "bɛtleɛm"), ("intérim", "ɛ̃teʁim"), ("joachim", "ʒɔaʃim"),
-    ("ibrahim", "ibʁaim"), ("selim", "selim"), ("karim", "kaʁim"), ("album", "albɔm"), ("albums", "albɔm"),
+    ("ibrahim", "ibʁaim"), ("selim", "selim"), ("karim", "kaʁim"), ("albums", "albɔm"),
     ("maximum", "maksimɔm"), ("minimum", "minimɔm"), ("forum", "fɔʁɔm"), ("forums", "fɔʁɔm"), ("aluminium", "alyminjɔm"),
     ("médium", "medjɔm"), ("opium", "ɔpjɔm"), ("uranium", "yʁanjɔm"), ("sodium", "sɔdjɔm"), ("calcium", "kalsjɔm"),
     ("stadium", "stadjɔm"), ("podium", "pɔdjɔm"), ("référendum", "ʁefeʁɑ̃dɔm"), ("quorum", "kɔʁɔm"),
@@ -263,7 +261,7 @@ const LEX: &[(&str, &str)] = &[
     ("prénoms", "pʁenɔ̃"), ("pronom", "pʁɔnɔ̃"), ("renom", "ʁənɔ̃"), ("surnom", "syʁnɔ̃"), ("tom", "tɔm"),
     ("cd-rom", "sedeʁɔm"), ("intercom", "ɛ̃tɛʁkɔm"), ("dom", "dɔm"), ("boom", "bum"), ("zoom", "zum"),
     ("mnémonique", "mnemɔnik"), ("mnémotechnique", "mnemɔtɛknik"), ("pneumonie", "pnømɔni"), ("pneumatique", "pnømatik"),
-    ("psychologie", "psikɔlɔʒi"), ("psychologue", "psikɔlɔɡ"), ("psychologique", "psikɔlɔʒik"), ("ptérodactyle", "pteʁɔdaktil"),
+    ("psychologue", "psikɔlɔɡ"), ("psychologique", "psikɔlɔʒik"), ("ptérodactyle", "pteʁɔdaktil"),
     ("sceptique", "sɛptik"), ("septique", "sɛptik"), ("septembre", "sɛptɑ̃bʁ"), ("sceau", "so"), ("sceaux", "so"),
     ("scène", "sɛn"), ("scènes", "sɛn"), ("ascension", "asɑ̃sjɔ̃"), ("asseoir", "aswaʁ"), ("rasseoir", "ʁaswaʁ"),
     ("surseoir", "syʁswaʁ"), ("suer", "sye"), ("sueur", "syœʁ"), ("muet", "myɛ"), ("muette", "myɛt"),
@@ -304,8 +302,8 @@ const LEX: &[(&str, &str)] = &[
     ("ysengrin", "izɑ̃ɡʁɛ̃"), ("x", "iks"), ("y", "i"), ("w", "dubləve"), ("kg", "kilɔɡʁam"), ("km", "kilɔmɛtʁ"), ("cm", "sɑ̃timɛtʁ"), ("mm", "milimɛtʁ"), ("kgs", "kilɔɡʁam"), ("k", "ka"), ("q", "ky"),
     ("h", "aʃ"), ("z", "zɛd"), ("g", "ʒe"), ("j", "ʒi"), ("b", "be"), ("c", "se"), ("d", "de"), ("f", "ɛf"),
     ("l", "ɛl"), ("m", "ɛm"), ("n", "ɛn"), ("p", "pe"), ("r", "ɛʁ"), ("s", "ɛs"), ("t", "te"), ("v", "ve"),
-    ("a", "a"), ("e", "ə"), ("i", "i"), ("o", "o"), ("u", "y"), ("à", "a"), ("ô", "o"), ("ç", "sesedij"),
-    ("pm", "peɛm"), ("am", "aɛm"), ("ok", "ɔkɛ"), ("ô", "o"), ("ah", "a"), ("oh", "o"), ("eh", "e"), ("hé", "e"),
+    ("a", "a"), ("e", "ə"), ("i", "i"), ("o", "o"), ("u", "y"), ("à", "a"), ("ç", "sesedij"),
+    ("pm", "peɛm"), ("am", "aɛm"), ("ok", "ɔkɛ"), ("ah", "a"), ("oh", "o"), ("hé", "e"),
     ("hein", "ɛ̃"), ("euh", "ø"), ("bah", "ba"), ("ouf", "uf"), ("bof", "bɔf"), ("hum", "ɔm"), ("hop", "ɔp"),
     ("youpi", "jupi"), ("ouais", "wɛ"), ("eh", "e"), ("ô", "o"), ("ben", "bɛ̃"), ("mec", "mɛk"), ("mecs", "mɛk"),
     ("truc", "tʁyk"), ("trucs", "tʁyk"), ("cinq", "sɛ̃k"), ("brin", "bʁɛ̃"), ("moelleuse", "mwaløz"),
@@ -314,7 +312,7 @@ const LEX: &[(&str, &str)] = &[
     ("hérault", "eʁo"), ("legault", "ləɡo"), ("pouls", "pu"), ("soûl", "su"), ("soûle", "sul"), ("soûls", "su"),
     ("fusil-mitrailleur", "fyzimitʁajœʁ"), ("outillage", "utijaʒ"), ("outiller", "utije"), ("gentille", "ʒɑ̃tij"),
     ("gentilles", "ʒɑ̃tij"), ("gentillesse", "ʒɑ̃tijɛs"), ("gentiment", "ʒɑ̃timɑ̃"), ("gentilhomme", "ʒɑ̃tijɔm"),
-    ("million", "miljɔ̃"), ("millions", "miljɔ̃"), ("milliard", "miljaʁ"), ("milliards", "miljaʁ"), ("millier", "milje"),
+    ("millions", "miljɔ̃"), ("milliard", "miljaʁ"), ("milliards", "miljaʁ"), ("millier", "milje"),
     ("milliers", "milje"), ("millième", "miljɛm"), ("millimètre", "milimɛtʁ"), ("millimètres", "milimɛtʁ"),
     ("milligramme", "miliɡʁam"), ("millénaire", "milenɛʁ"), ("millésime", "milezim"), ("millet", "mijɛ"),
     ("milliardaire", "miljaʁdɛʁ"), ("millionnaire", "miljɔnɛʁ"), ("million", "miljɔ̃"), ("village", "vilaʒ"),
@@ -366,7 +364,7 @@ const H_ASPIRE: &[&str] = &[
     "hâte", "hausse", "haut", "hauteur", "havre", "hennir", "hérisson", "hernie", "héron", "héros", "hêtre",
     "hibou", "hideux", "hiérarchie", "hisser", "hockey", "hollande", "homard", "hongrie", "honte", "hoquet",
     "hors", "hotte", "houle", "housse", "hublot", "huche", "huer", "huit", "hurler", "hussard", "hutte",
-    "hamster", "hockey", "hobby", "hip", "hop", "hall", "halo", "hamas", "hanoï", "hanovre", "harlem",
+    "hamster", "hobby", "hip", "hop", "halo", "hamas", "hanoï", "hanovre", "harlem",
     "hollywood", "hongkong", "houston",
 ];
 
@@ -722,7 +720,7 @@ fn rewrite(w: &str) -> String {
     s
 }
 
-// ==== dev-only block: not found in Lexique or the TLFi; backed only by development words. Empty the lists to take them out (and the block at the end of data/fr_words.tsv) ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists to take them out (and the block at the end of data/fr_words.tsv) ====
 /// More of [`FINAL_READ`].
 const FINAL_READ_DEV: &[&str] = &["houmous", "mimesis", "gloups", "binks", "karcher", "cimer"];
 /// More verbs in -ent with a silent ending.
@@ -738,7 +736,7 @@ const AY_DEV: &[&str] = &["bayés", "mayenn", "chayot"];
 const AI_DEV: &[&str] = &["saïgo", "taïw"];
 /// Billiard, quintilliard.
 const ILLIARD_DEV: &[&str] = &["illiard"];
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// Learned words and loans that sound their last consonant: cosinus, cathéter, azimut (after the letter changes of `rewrite`).
 const FINAL_READ: &[&str] = &[
@@ -922,14 +920,14 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "régent", "gent", "divergent", "convergent", "insurgent", "prudent", "imprudent", "décadent", "occident",
         "accident", "incident", "président", "résident", "évident", "dissident", "confident", "trident", "strident",
         "précédent", "antécédent", "excédent", "dent", "cent", "sent", "ment", "vincent", "consent",
-        "ressent", "pressent", "tourment", "paravent", "auvent", "ingrédient",
+        "ressent", "pressent", "tourment", "paravent", "ingrédient",
         "expédient", "obédient", "récipient", "inconvénient", "coefficient", "conscient", "efficient", "quotient",
         "patient", "impatient", "omniscient", "déficient", "émollient", "escient", "gradient", "dividende",
-        "ponent", "opposant", "spent", "trident", "ciment", "piment", "aliment", "segment", "fragment", "pigment",
+        "ponent", "opposant", "spent", "ciment", "piment", "aliment", "segment", "fragment", "pigment",
         "firmament", "testament", "médicament", "parlement", "ornement", "tempérament", "armement", "élément",
         "sentiment", "compliment", "document", "argument", "monument", "instrument", "vêtement", "mouvement",
         "bâtiment", "jugement", "régiment", "sédiment", "supplément", "complément", "détriment", "ferment",
-        "pénitent", "impénitent", "prééminent", "repent", "contrevent", "serment", "dément", "clément", "inclément", "véhément", "abstinent", "incontinent", "rent",
+        "pénitent", "impénitent", "prééminent", "repent", "contrevent", "dément", "clément", "inclément", "véhément", "abstinent", "incontinent", "rent",
         "avent", "évent", "inconséquent", "sanguinolent", "supercontinent", "inintelligent",
     ];
     const VERBS: &[&str] = &[
@@ -958,9 +956,9 @@ fn ent_is_verb(w: &str, stem: &str) -> bool {
         "présentent", "représentent", "inventent", "absentent", "patientent", "contentent", "mécontentent",
         "orientent", "désorientent", "argumentent", "documentent", "complimentent", "alimentent", "cimentent",
         "fermentent", "augmentent", "commentent", "fragmentent", "lamentent", "tourmentent", "régentent",
-        "serpentent", "arpentent", "ventent", "éventent", "inventent", "chantent", "plantent", "tentent",
+        "serpentent", "arpentent", "ventent", "éventent", "chantent", "plantent", "tentent",
         "vantent", "rentent", "parent", "préparent", "séparent", "comparent", "réparent", "déclarent",
-        "accaparent", "emparent", "garent", "égarent", "tarent", "effarent", "comparent", "disparent",
+        "accaparent", "emparent", "garent", "égarent", "tarent", "effarent", "disparent",
         "impriment", "compriment", "dépriment", "répriment", "oppriment", "escriment", "enveniment", "légitiment",
         "enflamment", "programment", "gomment", "rythment", "blâment", "pâment", "clament", "trament", "chôment",
         "embaument", "licencient", "différencient", "soucient", "coïncident", "bousculent", "pullulent", "ondulent", "entraident",
@@ -1203,7 +1201,7 @@ fn rules(w: &str) -> Vec<Seg> {
                 } else if nx == 'u' {
                     let gueil = nx2 == 'e' && at(i + 3) == 'i' && at(i + 4) == 'l';
                     let guy = nx2 == 'y' && is_vl(at(i + 3));
-                    // the u of aiguille, inguinal is sounded (TLFi: aiguillage, inguinal); Guatemala, Guadeloupe with /ɡw/
+                    // the u of aiguille, inguinal is sounded (aiguillage, inguinal); Guatemala, Guadeloupe with /ɡw/
                     let sounded = nx2 == 'i' && ["aiguill", "lingui", "inguina"].iter().any(|x| w.contains(x));
                     if nx2 == 'a' && (w.contains("guat") || w.contains("guad")) && !w.starts_with("aigua") {
                         out.push(seg("ɡ"));
@@ -1302,7 +1300,7 @@ fn rules(w: &str) -> Vec<Seg> {
                 } else if pv == 'n' && i >= 4 && c[i - 4..i] == ['t', 'r', 'a', 'n'] && vowel_after(i + 1) && !(nx == 'e' && i + 2 >= m) {
                     out.push(seg("z"));
                 } else if pv == 'b' && w.starts_with("subsist") || matches!(nx, 'b') && w.starts_with("presby") {
-                    out.push(seg("z")); // before a voiced consonant (TLFi: presbyte)
+                    out.push(seg("z")); // before a voiced consonant (presbyte)
                 } else {
                     out.push(seg("s"));
                 }
@@ -1360,7 +1358,7 @@ fn rules(w: &str) -> Vec<Seg> {
     finish(out)
 }
 
-/// Future and conditional of courir and mourir: two r are heard (il courait, il courrait; TLFi: mourrai [muʀ(ʀ)ɛ]).
+/// Future and conditional of courir and mourir: two r are heard (il courait, il courrait; mourrai [muʀ(ʀ)ɛ]).
 fn double_r(w: &str) -> bool {
     let Some(at) = w.find("ourr") else { return false };
     let (a, b) = (&w[..at], &w[at + 4..]);
@@ -2319,7 +2317,7 @@ pub fn join(outs: &mut [Out]) {
         let phrase_final = k + 1 == n || outs[k].pause_after || outs[k + 1].ph.is_empty();
         let next_src = if k + 1 < n { outs[k + 1].src.clone() } else { String::new() };
         let next_ph = if k + 1 < n { outs[k + 1].ph.clone() } else { String::new() };
-        // compass points read their final consonants (fr.wiktionary nord-est /nɔʁ.ɛst/): nord-est, sud-ouest, l'est
+        // compass points read their final consonants: nord-est, sud-ouest, l'est
         let compass = match src.as_str() {
             "nord-est" => Some("nɔʁˈɛst"),
             "sud-est" => Some("sydˈɛst"),

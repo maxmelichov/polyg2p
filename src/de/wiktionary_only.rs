@@ -1,6 +1,4 @@
-//! German words whose reading no free dictionary backs: Viëtor 1921 does not have them, only WikiPron or the stress marks of Wiktionary
-//! (CC BY-SA) agree with what is written here. Kept apart so that they can go in one step: delete this file, its `mod` line and the first
-//! `if` of `frequent` in src/de.rs.
+//! Kept apart so that they can go in one step: delete this file, its `mod` line and the first `if` of `frequent` in src/de.rs.
 
 const WORDS: &[(&str, &str)] = &[
     ("absurdistan", "apzˈʊɐdɪstɑːn"),

@@ -1,10 +1,9 @@
 // Zinza (Echidzinza, Tanzania), the Latin spelling with accents for tone.
-// Sources: "A note about the Zinza orthography" with the numbers, under Zinza in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy):
-// five vowels (e o are ɛ ɔ), b β, ch t͡ʃ, ny ɲ, sh ʃ, no ŋ but before a velar, r only in foreign names, and the tone marks.
+// Letters and sounds: b β, ch t͡ʃ, ny ɲ, sh ʃ.
 // á is high, áa falling, aá rising; a low tone is not marked and gets no sign here. Two like vowels are long.
 // b after m is read b, the note names the simple letter only. Most print leaves part of the tones out.
 // Numbers: the same page. Tens and hundreds are followed by ne. Thousands above 1000 take the plural the page has for 2000. No word for 0 and for the million.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 name = Zinza
 alias = echizinza echidzinza kizinza dzinza zin-tz
 script = Latn

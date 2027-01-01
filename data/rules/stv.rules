@@ -1,10 +1,9 @@
 // Silt'e (Siltʼinya; Ethiopia) in the Ethiopic script.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Silt%CA%BCe_language, "Orthography": how the seven orders of the script stand for the ten vowels, with examples: ä is a (said ə mostly, given ə here), u is u or uː,
-// i is iː and i at the end of a word, a is aː, e is e or eː, the sixth order is i or no vowel, o is o or oː; "Phonology": the consonants with the letters of the transcription.
 // Where the script does not tell the length (u e o) the short vowel is given. i of a noun stem before an ending is short too, but cannot be seen (መሪከ marika).
 // Where the sixth order has no vowel is our own rule: at the end of a word, also behind st ʃt, and between VC and CV.
-// ሐ ኀ ኸ h, ሠ s, ዐ ʔ, ጸ ፀ sʼ, ጰ pʼ, ቨ v, not sounds of the article's table, are the common values of the letters in names and loans. Long consonants are not in the script.
-// Numbers: no list was found: digits are read in Amharic (our choice, no source for the language says so).
+// ሐ ኀ ኸ h, ሠ s, ዐ ʔ, ጸ ፀ sʼ, ጰ pʼ, ቨ v, not sounds of the article's table, are the common values of the letters in names and loans. Long consonants are not in
+// the script.
+// Numbers: no list was found: digits are read in Amharic (our choice).
 name = Silt'e
 alias = silte siltigna siltʼe
 script = Ethi

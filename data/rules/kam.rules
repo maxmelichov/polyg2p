@@ -1,11 +1,9 @@
 // Kamba (Kikamba, Kenya), the spelling with ĩ ũ, Machakos variety.
-// Sources: Wikipedia "Kamba language" (seven vowels, β ð, t͡ʃ from k before y, voiced sounds after a nasal); A. N. Kioko in Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Kikamba" (IPA of the numerals: th ð, ny ɲ, ĩ ũ the close vowels next to i u); A. Kioko and others, A Unified Orthography for
-// Bantu Languages of Kenya (CASAS 249, 2012), read only in search extracts: v or b is the present letter for the bilabial fricative, ky for the affricate.
-// The letters e o ĩ ũ stand for ɛ ɔ e o, as in the sister spellings of Kikuyu and Meru. ng' is ŋ, ng ŋɡ; b d g z j are written after a nasal and in
-// foreign words. A double vowel is long. Tone is not in the spelling and is not written.
-// The letters in use (ky, gy, sy, v, ng', ngy) were checked on two pages of the Kamba prayer book of 1963 (mammana.org).
-// Numbers: Kioko, same place, to 100, 200, 1000 and 2000; his mĩrongo, ngiri are written mĩongo (so in the prayer book), ngili, as Kamba has no r.
+// Letters and sounds: β ð, th ð, ny ɲ.
+// The letters e o ĩ ũ stand for ɛ ɔ e o, as in the sister spellings of Kikuyu and Meru. ng' is ŋ, ng ŋɡ; b d g z j are written after a nasal and in foreign
+// words. A double vowel is long. Tone is not in the spelling and is not written.
+// The letters in use (ky, gy, sy, v, ng', ngy) were checked on two pages of the Kamba prayer book of 1963.
+// Numbers: his mĩrongo, ngiri are written mĩongo (so in the prayer book), ngili, as Kamba has no r.
 // Zero and the million are the English loans.
 name = Kamba
 alias = kikamba akamba kam-ke

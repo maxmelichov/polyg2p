@@ -1,8 +1,9 @@
 // Kagayanen (Cagayancillo, Palawan, Philippines), Latin spelling.
-// Sources: L. MacGregor, "Kagayanen", in Comparative Austronesian Dictionary (1995) (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_cgc_phon-1); Wikipedia "Kagayanen language"; E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kagayanen" (transcribed and spelled).
-// e is ə; o and u are one vowel, u. l is l at the start of a word, beside i and y, doubled and after t d n s r l; elsewhere a dental approximant, ð here. d between vowels is written r.
-// The glottal stop after a consonant is a hyphen, as in the national spelling; before a first vowel and between two vowels it is not written and is added. No stress is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// e is ə; o and u are one vowel, u. l is l at the start of a word, beside i and y, doubled and after t d n s r l; elsewhere a dental approximant, ð here. d
+// between vowels is written r.
+// The glottal stop after a consonant is a hyphen, as in the national spelling; before a first vowel and between two vowels it is not written and is added. No
+// stress is written.
+// 0 is read in Tagalog; this is our choice.
 name = Kagayanen
 alias = cagayanen kinagayanen cgc-ph
 script = Latn

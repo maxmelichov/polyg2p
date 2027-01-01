@@ -110,7 +110,7 @@ fn l7_clock_times() {
     assert_eq!(p("nl", "Het kost 14.30 euro"), p("nl", "Het kost 14.30 euro"));
 }
 
-/// Spanish by country: the number format and `$` (Unicode CLDR), the agreement of the numeral, ordinals without the point.
+/// Spanish by country: the number format and `$`, the agreement of the numeral, ordinals without the point.
 #[test]
 fn spanish_countries_and_agreement() {
     for (l, a, b) in [

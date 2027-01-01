@@ -1,14 +1,10 @@
 // Corsican, northern (Cismontane) spelling and pronunciation without the regional voicing of single stops.
-// Sources: Wikipedia "Corsican language" and "Help:IPA/Corsican".
-// chj is c, ghj ɟ, gli ʎ, gn ɲ, sgi ʒ, double letters are long. Not shown by the spelling: the quality of e o (stressed o is
-// open but before -re -ne nt mb ss tt, stressed e closed but before rr and rC, the rest closed) and the antepenult stress, taken from the ending (-ulu, -icu, -ici, -imu).
+// Letters and sounds: gn ɲ, sgi ʒ. Not shown by the spelling: the quality of e o (stressed o is open but before -re -ne nt mb ss tt, stressed e closed but before
+// rr and rC, the rest closed) and the antepenult stress, taken from the ending (-ulu, -icu, -ici, -imu).
 // Between vowels northern speakers voice p t c to b d ɡ (capu kˈabu); this is regional and not written.
-// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and Chan's "Numeral Systems
-// of the World's Languages" (Numeralbank copy), "Corsican".
 name = Corsican
 alias = cos co-fr
 script = Latn
-gold = cos_latn_broad
 decimal = vìrgula
 minus = menu
 status = indicative

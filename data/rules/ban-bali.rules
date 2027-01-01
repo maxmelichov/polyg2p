@@ -1,6 +1,5 @@
 // Balinese in Aksara Bali. The rules turn it into the Latin spelling, which ban reads, with its numbers and its stress.
 // The aspirated, retroflex and long letters of Sanskrit and Kawi words are read as the plain ones; ᬳ starts a word or a syllable without a sound (ᬳᬦ ana).
-// Sources: Wikipedia "Balinese script"; the character names of the Unicode block Balinese.
 name = Balinese (Aksara Bali)
 alias = ban-aksara
 script = Bali

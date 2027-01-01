@@ -1,12 +1,9 @@
-// Okiek (Ogiek, Kenya), the common spelling, which follows Kalenjin and Kipsigis.
-// Sources: C. A. Kratz, sketch of Okiek (Emory University, after "Affecting Performance", 1994): consonants, their voicing, vowels; Wikipedia "Ogiek
-// language" (k between vowels) and "Nandi–Markweta languages". No page lists the letters of an Okiek spelling as such.
+// Okiek (Ogiek, Kenya), the common spelling, which follows Kalenjin and Kipsigis. No page lists the letters of an Okiek spelling as such.
 // p t ch k are voiced after nasals and after l p t ch k; p and k also between vowels. b d g j, written now and then for these sounds, are read as written.
 // ng' is ŋ. Texts leave the apostrophe out: then ng is ŋ at the beginning and end of a word and ŋɡ inside, where some words with ŋ are read wrong.
 // The spelling does not show the tongue root (two sets of five vowels) or tone; there is no stress mark.
-// Numbers: 1 to 30 from the UDHR article numbers in Okiek (taman 10, tomonwogig oeng 20, tomonwogig somok 30, joined with ak); 40 to 90 continue them, as
-// Hollis, "The Nandi" (1909), has tomonuagik angwan 40 to tomonuagik sokol 90; pokol 100 and elepu 1000 are those of the Kalenjin file. The Akie of
-// Tanzania use Maasai numbers instead. Zero is the English word.
+// Numbers: 40 to 90 continue them, as Hollis, "The Nandi" (1909), has tomonuagik angwan 40 to tomonuagik sokol 90; pokol 100 and elepu 1000 are those of the
+// Kalenjin file. The Akie of Tanzania use Maasai numbers instead. Zero is the English word.
 name = Okiek
 alias = ogiek akiek oki-ke
 script = Latn

@@ -1,10 +1,8 @@
 // Aborlan Tagbanwa (Palawan, Philippines), Latin spelling.
-// Sources: Wikipedia "Aborlan Tagbanwa language" (sounds; pronouns in the spelling); J. Hussey, "Noun phrase markers in Aborlan Tagbanwa" (Pacific Linguistics A-8, 1966;
-// sentences in the spelling); Wikipedia "Filipino orthography" (ng, hyphen); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy, Peter Green, SIL).
-// Four vowels: a, i, u, and e for ɨ (aken, aten; the language has no e of its own). The spelling does not show the glottal stop at the end of a word; it is
-// added before a first vowel. No rule for the stress was found: none is written unless the text has an acute accent. The Tagbanwa script leaves the last consonant of a
+// Four vowels: a, i, u, and e for ɨ (aken, aten; the language has no e of its own). The spelling does not show the glottal stop at the end of a word; it is added
+// before a first vowel. No rule for the stress was found: none is written unless the text has an acute accent. The Tagbanwa script leaves the last consonant of a
 // syllable out and is not read.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Aborlan Tagbanwa
 alias = tagbanwa tbw-ph
 script = Latn

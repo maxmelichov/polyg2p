@@ -1,11 +1,9 @@
-// El Nayar Cora (Naayeri; Jesús María, Nayarit, Mexico) in the spelling of the texts and in the alphabet of INALI: ꞌ = [ʔ], ɨ = [ɨ], c qu = [k], hu = [w], tz (ts) = [t͡s], ch = [t͡ʃ],
-// x (sh) = [ʃ], ty = [tʲ], ny = [ɲ], v (b) = [β], j = [h], doubled vowels long. A p t c m with u before a, e or ɨ is one rounded consonant: japuan [hapʷan].
+// El Nayar Cora (Naayeri; Jesús María, Nayarit, Mexico) in the spelling of the texts and in the alphabet of INALI: ꞌ = [ʔ], ɨ = [ɨ], c qu = [k], hu = [w], tz
+// (ts) = [t͡s], ch = [t͡ʃ], x (sh) = [ʃ], ty = [tʲ], ny = [ɲ], v (b) = [β], j = [h], doubled vowels long. A p t c m with u before a, e or ɨ is one rounded
+// consonant: japuan [hapʷan].
 // Stress: written accents only (an acute marks the stressed syllable, with a high falling tone); no mark on words without one.
 // The spelling hides: creaky vowels, the retroflex [ʂ] beside [ʃ], r as [ɽ], the tone of words without an accent.
-// Sources: Wikipedia "Cora language" (sounds of Jesús María after Valdovinos, plain and rounded consonants, the accent), fr.wikipedia "Cora (langue)" (the older alphabet and that of
-// INALI, "Naayeri siɨmuairi", sounds).
-// Numbers by twenties to 100, 200, 1000, 2000: E. Casad in Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
-// "Cora", in this spelling; others in Spanish. Zero is Spanish.
+// Others in Spanish. Zero is Spanish.
 name = El Nayar Cora
 alias = cora-nayar naayeri crn-mx
 script = Latn

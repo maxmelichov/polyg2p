@@ -1,9 +1,6 @@
 // Ndonga, Oshindonga (Namibia, Angola), standard orthography.
-// Sources: Wikipedia "Ndonga dialect" (phonology; th θ, dh ð are its dental fricatives); PHOIBLE inventories "Ndonga" (Kwaluudhi, Kolonkadhi,
-// Eunda: ɣ, and ɡ only in ŋɡ, so g alone is ɣ); J. Uushona and P. Mbenzi 2018, JULACE 3 (2) (b and d only in mb, nd; r a variant of l).
-// mh nh are the voiceless nasals. tsh is written t͡ʃ (value from the PHOIBLE inventories). Not in the spelling: tone.
-// Numbers: T. Crane, K. Lindgren-Streicher, A. Wingo, "Te ti! A Beginner's Guide to Oshindonga" (2004): 1 to 12, tens, omathele gatatu, ethele,
-// eyovi, the prefixes of the noun classes; na + o, e gives no, ne; omayovi is the regular plural of eyovi.
+// mh nh are the voiceless nasals. tsh is written t͡ʃ. Not in the spelling: tone.
+// Numbers: 1 to 12, tens, omathele gatatu, ethele, eyovi, the prefixes of the noun classes; na + o, e gives no, ne; omayovi is the regular plural of eyovi.
 // No source at hand gives the million.
 // Zero: no word in the sources, the English one is read.
 name = Ndonga

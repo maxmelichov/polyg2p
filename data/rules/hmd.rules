@@ -1,11 +1,11 @@
 // A-Hmao (Large Flowery Miao; Weining, north-western Guizhou, China), the Latin alphabet of 1958. The Pollard script is not read.
-// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/A_hmao, "Alphabet": a sound for every letter and group, and the tone letters at the end of a syllable: b ˥˦, x ˧˥, d ˥, l ˩, t ˧, s ˧˩, k ˩, f ˧˩. w is ɯ after a consonant, w before a vowel;
-// yu after a consonant y; eu œy; e is ə, ie is ie (the example lieb); ang iang are ɑɯ iɑɯ; ntr is the aspirated ɳʈʰ beside ndr ɳʈ, where the list has ɳʈ twice.
-// https://zh.wikipedia.org/wiki/苗语滇东北次方言, read 2026-12-24: ni nʲ, hni n̥ʲ before a vowel, ao ɑu, ai ai, and the tones of Shimenkan (Weining): b ˥, where the French page has ˥˦; the others agree. l is ˧ in nouns and measure words, ˩˨ elsewhere, s and f ˥˧ and ˧˩: the letter does not tell, ˩ and ˧˩ are read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shimenkan-Miao.htm (Chen Qiguang), in IPA with another tone system there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000; the breathy voice of 8, 9, 10
-// has no letter; the vowel ɿ of three is spelled i. What follows a hundred side by side is our guess.
+// Letters and sounds: x ˧˥, d ˥, l ˩, t ˧, s ˧˩, k ˩, f ˧˩. w is ɯ after a consonant, w before a vowel; yu after a consonant y; eu œy; e is ə, ie is ie (the
+// example lieb); ang iang are ɑɯ iɑɯ; ni nʲ, hni n̥ʲ before a vowel, ao ɑu, ai ai, and the tones of Shimenkan (Weining): b ˥, where the French page has ˥˦; the
+// others agree. l is ˧ in nouns and measure words, ˩˨ elsewhere, s and f ˥˧ and ˧˩: the letter does not tell, ˩ and ˧˩ are read.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000; the breathy voice of 8, 9, 10 has no letter; the vowel ɿ of three is spelled i. What follows a hundred side
+// by side is our guess.
 // No word for zero was found.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// 0 is read in Mandarin; this is our choice.
 name = A-Hmao
 alias = ahmao hua-miao large-flowery-miao diandongbei-miao
 script = Latn

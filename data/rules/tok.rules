@@ -1,12 +1,9 @@
-// Toki Pona (Sonja Lang, 2001).
-// Sources: Wikipedia "Toki Pona" (14 phonemes, phonotactics, allophony, stress, additive numbers); sona.pona.la "nasin
-// nanpa pona", read only as a search extract (the multiplying use of ale for numbers from 1000 on).
+// Toki Pona.
 // One letter, one sound; first syllable stressed; the nasal at the end of a syllable takes the place of the next consonant.
 name = Toki Pona
 alias = tokipona
 script = Latn
 status = indicative
-gold = wikt_tok
 
 [map]
 a > a

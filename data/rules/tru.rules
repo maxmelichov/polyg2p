@@ -1,9 +1,7 @@
-// Turoyo (Surayt) in pointed West Syriac script. Letter values checked
-// against the sounds in O. Jastrow, "Lehrbuch der Turoyo-Sprache" (1992), 0.1-0.2, and the dev part of the gold (Wiktionary, category
-// Turoyo lemmas). His long vowels (every vowel of an open syllable) are not marked. Numbers: S. Talay in E. Chan, "Numeral Systems of the
-// World's Languages" (Numeralbank copy): the teens in -aħsar, units before tens (ħa w ʕəsri 21); 300 to 900 are by pattern. Variety: Tur Abdin, common features.
+// Turoyo (Surayt) in pointed West Syriac script. His long vowels (every vowel of an open syllable) are not marked. Numbers: the teens in -aħsar, units before
+// tens (ħa w ʕəsri 21); 300 to 900 are by pattern. Variety: Tur Abdin, common features.
 // ā has become o. Stress on the last syllable but one; the article and verb endings that move it are not written apart.
-// 0 is read in Turkish; this is our choice, no source for the language says so.
+// 0 is read in Turkish; this is our choice.
 name = Turoyo
 alias = tru
 script = Syrc

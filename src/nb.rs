@@ -1,9 +1,8 @@
 //! Norwegian Bokmål grapheme-to-phoneme (East Norwegian, manuscript-read), notation shared with `sv.rs` / `da.rs`.
 //!
 //! Reading order for a word:
-//! 1. `nb.lex` + `nb.l2s` (`crate::l2s`): letter-to-sound trees trained on NB Uttale, the 650,000-word pronunciation
-//!    lexicon of Språkbanken (National Library of Norway, CC0), and the words of it the trees misread, listed
-//!    (`tools/nb_build_lex.py`). The trees also read the words the lexicon has never seen, compounds included;
+//! 1. `nb.lex` + `nb.l2s` (`crate::l2s`): letter-to-sound trees and the words that they misread. The trees also read the words the lexicon has never seen,
+//!    compounds included;
 //! 2. without those files, a small set of letter rules (`letters`).
 //!
 //! Stress `ˈ` (`ˌ` on the second member of a compound) right before the vowel; vowel length `ː`, consonant length not

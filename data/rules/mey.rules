@@ -1,12 +1,9 @@
-// Hassaniyya Arabic in the Latin alphabet of Senegal (decree 2005-980 of 21 October 2005). Doubled vowels are long, doubled
-// consonants geminate, ë is the short central vowel, ’ is ʿayn: ḥ [ħ], ŝ [ʃ], ŧ [θ], ẓ [ð], ż [ðˤ], x [χ], ẋ [ʁ], c [c], ñ [ɲ].
-// The decree gives a word with its meaning for every letter, not a sound; the values are those of the words in the Hassaniyya
-// sound system: ẓiib jackal, ẓë this, haaẓu these [ð]; żalmë darkness [ðˤ]; ẋaar hole [ʁ]; ’iid feast, na’ja sheep [ʕ].
-// Sources: Journal officiel de la République du Sénégal 6280, 27 May 2006, pages 495 to 499 (the decree); Wikipedia "Hassaniya
-// Arabic" (the letters with their marks, sound system). Numbers: Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Hassaniyya" (C. Taine-Cheikh, 2014), counting forms, put into the letters of the decree; 13 is cut off
-// there and completed from its parts. The multipliers of hundred and thousand are its forms for use before a noun (arbaʼt ëlaav); the source
-// shows 8000 this way, the others follow its rule. Zero and million are the common Arabic words, which the source does not list.
+// Hassaniyya Arabic in the Latin alphabet of Senegal. Doubled vowels are long, doubled consonants geminate, ë is the short central vowel, ’ is ʿayn: ḥ [ħ], ŝ
+// [ʃ], ŧ [θ], ẓ [ð], ż [ðˤ], x [χ], ẋ [ʁ], c [c], ñ [ɲ].
+// The decree gives a word with its meaning for every letter, not a sound; the values are those of the words in the Hassaniyya sound system: ẓiib jackal, ẓë this,
+// haaẓu these [ð]; żalmë darkness [ðˤ]; ẋaar hole [ʁ]; ’iid feast, na’ja sheep [ʕ]. Numbers: 13 is cut off there and completed from its parts. The multipliers of
+// hundred and thousand are its forms for use before a noun (arbaʼt ëlaav); the source shows 8000 this way, the others follow its rule. Zero and million are the
+// common Arabic words, which the source does not list.
 // Stress is not described in the sources: none is written. Arabic script goes to the Arabic engine.
 name = Hassaniyya Arabic
 alias = hassaniya hassanya hasaniyya

@@ -1,12 +1,10 @@
 // Susu (Soso, Guinea, Sierra Leone), the national alphabet of Guinea of 1989; the older letters è ë ö kh ny are read too.
-// Sources: French Wikipedia "Soussou (langue)" (old and new letters with IPA, sample words after IRLA 2015); Wikipedia "Susu language"
-// (sounds); French Wikipedia "Alphabet national guinéen"; numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Susu", spelled as in the Universal Declaration (fu nun keren, mɔxɔɲɛn, tongo saxan).
-// A vowel + n before a consonant or at the end of a word is a nasal vowel, before nd and ng too (tenge [tẽɡe]); at the start of a word nd ng are
-// nasal + stop. x = [x]. Tone (high, low) is not in the usual spelling and not guessed; accents of teaching texts are read
-// (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron), but è is the ɛ of the old alphabet.
-// Numbers: thousands join the rest with nun like the smaller ones (not attested); a million is read as a thousand thousands. No word for zero was found. Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// A vowel + n before a consonant or at the end of a word is a nasal vowel, before nd and ng too (tenge [tẽɡe]); at the start of a word nd ng are nasal + stop. x
+// = [x]. Tone (high, low) is not in the usual spelling and not guessed; accents of teaching texts are read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron), but è is
+// the ɛ of the old alphabet.
+// Numbers: thousands join the rest with nun like the smaller ones (not attested); a million is read as a thousand thousands. No word for zero was found. Letter
+// names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice.
 name = Susu
 alias = soso soussou sosoxui
 script = Latn

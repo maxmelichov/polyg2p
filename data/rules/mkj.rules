@@ -1,12 +1,8 @@
 // Mokilese (Mwoakilloa, Pohnpei State, Micronesia). h after a vowel makes it long, oa is ɔ, doubled consonants are long.
-// Sources: S. P. Harrison, "Segmental quantity in Mokilese" (1984, in: Pacific Linguistics C-80), §2 and notes 3 to 5: letters of the consonants, pww mww ngg for the long
-// ones, length as h, oa near ɔ, stops "typically voiceless"; the same writer's "Mokilese
-// reflexes of Proto-Oceanic" (same volume), §1: the sounds (dental t, j "a prepalatal stop or affricate", e ɛ o ɔ, all vowels short and long); Wikipedia "Mokilese language" (after Harrison and Albert 1976).
 // d is a dental t; j a palatal stop (c), also heard as an affricate or fricative. pw mw are velarised.
 // Not in the spelling: e stands for e and ɛ ("not distinguished in the orthography"); e is written here.
 // No description of word stress was found, so none is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mokilese" (E. Good), and Wikipedia, the set in -w: to 100, 200
-// and 1000, and 2000; others are read in English, and 0, for which no word was found.
+// Numbers: to 100, 200 and 1000, and 2000; others are read in English, and 0, for which no word was found.
 name = Mokilese
 alias = mwoakilloa mokil
 script = Latn

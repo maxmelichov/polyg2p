@@ -1,10 +1,7 @@
 // Konda or Kubi, the language of the Konda Dora (Araku and Srikakulam, Andhra Pradesh; Koraput, Odisha), in the Telugu script.
-// Sources: Wikipedia "Telugu script": the values of the letters; English and Telugu Wikipedia, "Konda language" (sounds: z, ŋ, ʔ, no affricates); Global
-// Lexicostatistical Database (starling.rinet.ru), Gondi-Kui group, the Konda list after Krishnamurti 1969: viz-u all (విజు), muːnzi nose (మూంజి), so జ is z; suɽ- see
-// (సుడ్ః), so ః after డ marks ɽ; ɾiʔ-er two men (రిఎర్) and the negative -ʔ- (సొన్ఏన్), so a vowel letter inside a word has a glottal stop before it.
 // A letter without a sign has a, also at the end of a word; ఙ్ is ŋ. The letters of borrowed words have their Telugu value.
 // The two r-sounds r and ɾ and the voiceless one are not told apart in the spelling: ɾ, and h where హ is written. No source for the stress.
-// Numbers: "Numeral Systems of the World's Languages" (E. Chan), "Konda-Dora" (V. Matthew 2007); the units after twenty are the Telugu ones.
+// Numbers: the units after twenty are the Telugu ones.
 name = Konda-Dora
 alias = konda kubi kondadora
 script = Telu

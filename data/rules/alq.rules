@@ -1,12 +1,10 @@
 // Algonquin (Anicinàbemowin; Quebec and Ontario, Canada), in the Cuoq spelling with or without marks of length; 8 and ȣ are read as w.
-// Sources: Wikipedia "Algonquin language" (tables letter = IPA, aspiration, nasal vowels, stress) and French Wikipedia "Algonquin" (letters, unaspirated stops);
-// "Numeral Systems of the World's Languages" (E. Chan), "Algonquin" (R. Spielmann 1994): the numbers.
-// tc is t͡ʃ, c ʃ, dj d͡ʒ, j ʒ; communities that write ch sh zh y are read as well (ch as t͡ʃ). A grave or acute accent or a doubled letter is a long vowel; the mark is
-// optional, and words without it are read short. p t k are aspirated except between vowels and after m n. A vowel is nasal before nd ndj ng nh nj nz; the n is not
-// said before z and j (kìgònz [kiːɡõːz]).
+// tc is t͡ʃ, c ʃ, dj d͡ʒ, j ʒ; communities that write ch sh zh y are read as well (ch as t͡ʃ). A grave or acute accent or a doubled letter is a long vowel; the
+// mark is optional, and words without it are read short. p t k are aspirated except between vowels and after m n. A vowel is nasal before nd ndj ng nh nj nz; the
+// n is not said before z and j (kìgònz [kiːɡõːz]).
 // Old texts (Malhiot) write p t k tc s c for the voiced sounds too: this cannot be seen from the spelling.
 // Stress: feet from the left (weak + strong; a long vowel is a foot, a last weak syllable is strong); the main stress is on the third foot from the end.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Algonquin
 alias = anicinabemowin algonquin-ca
 script = Latn

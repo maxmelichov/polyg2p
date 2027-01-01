@@ -1,16 +1,13 @@
 // Manchu in its own script (with dots and circles) and in the Möllendorff transliteration (manju gisun, šanggiyan, akū).
-// Reading of the standard language: b d g j are plain p t k t͡ʃ, p t k c aspirated; k g h are uvular (qʰ q χ) before a o ū;
-// s š c j are palatal before i; ngg is one long ŋ; niy + vowel is ɲ, iy after a consonant and uw before a vowel are glides.
-// Stress: none. The descriptions contradict each other (last syllable in Möllendorff 1892, other rules in Zakharov 1879).
-// Sources: Wikipedia "Manchu language" (tables, allophones, numerals) and "Manchu alphabet"; English Wiktionary "Manchu
-// transliteration" and its pronunciation module (glides, ŋŋ, letters of Chinese loans).
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Reading of the standard language: b d g j are plain p t k t͡ʃ, p t k c aspirated; k g h are uvular (qʰ q χ) before a o ū; s š c j are palatal before i; ngg is
+// one long ŋ; niy + vowel is ɲ, iy after a consonant and uw before a vowel are glides.
+// Stress: none. The descriptions contradict each other.
+// 0 is read in Mandarin; this is our choice.
 name = Manchu
 alias = manchu man-cn
 script = Mong
 thousands = ,
 numbers = zh
-gold = mnc_mong_narrow
 
 [text]
 // variation selectors, vowel separator, nirugu; the case endings stand after a narrow space

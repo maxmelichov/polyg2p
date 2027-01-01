@@ -2,12 +2,10 @@
 // Copyright (c) 2008-2016 Nagoya Institute of Technology, Department of Computer Science. See NOTICE.
 //! Japanese: text -> readings -> IPA with Tokyo pitch accent.
 //!
-//! Pipeline (a port of Open JTalk 1.11's front end, modified BSD, see NOTICE):
-//! half-width -> full-width (`text2mecab`), morphological analysis over the Open JTalk build of
-//! NAIST-jdic ([`crate::ja_mecab`], dictionary from the data pack, `ja-dic/`), then the NJD
-//! passes ([`crate::ja_njd`]): readings of kana and symbols, numbers and counters, accent phrase
-//! boundaries and accent combination across the words of a phrase. The accent phrases are then
-//! written out the way Open JTalk's label stage (`jpcommon`) reads them.
+//! Pipeline (a port of Open JTalk 1.11's front end, modified BSD: half-width -> full-width (`text2mecab`), morphological analysis over the Open JTalk build of
+//! NAIST-jdic ([`crate::ja_mecab`], dictionary from the data pack, `ja-dic/`), then the NJD passes ([`crate::ja_njd`]): readings of kana and symbols, numbers and
+//! counters, accent phrase boundaries and accent combination across the words of a phrase. The accent phrases are then written out the way Open JTalk's label
+//! stage (`jpcommon`) reads them.
 //!
 //! Output notation:
 //! * accent phrases are separated by a space;
@@ -198,10 +196,10 @@ fn pron(f: &str) -> String {
     f.split(',').nth(8).map(|p| p.replace(':', "")).unwrap_or_default()
 }
 
-/// What follows 日本 in names that are officially ニッポン (the articles of the Japanese Wikipedia give the reading).
+/// What follows 日本 in names that are officially ニッポン.
 const NIPPON: &[&str] = &["放送協会", "郵便", "郵政", "郵船", "維新の会", "製鉄", "社会党"];
 
-/// Nouns of an action with which 人 is ジン: not who does it, but who belongs to that world (Nomura 1977: 読書人).
+/// Nouns of an action with which 人 is ジン: not who does it, but who belongs to that world (読書人).
 const JIN: &[&str] = &["生活", "組織", "読書", "放送", "報道", "出版", "教育", "経営", "研究", "創作", "表現", "旅行", "帰化", "渡来"];
 
 /// Kanji of a number.

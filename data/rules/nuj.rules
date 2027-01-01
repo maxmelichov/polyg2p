@@ -1,13 +1,12 @@
 // Nyole (Lunyole, Butaleja in Uganda).
-// Sources: https://ncdc.go.ug/wp-content/uploads/2025/06/LUNYOLE-STANDARDIZED-ORTHOGRAPHY-GUIDE-Book_Web-file.pdf (the spelling guide of the Lunyole Language
-// Board, 2023: letters, length, l and r, tone, numbers); https://en.wikipedia.org/wiki/Nyole_language_(Uganda) (table of the sounds), both read 2026-12-23.
-// bb is "the hard b", so the plain b is the other labial of the table, β; after m it is a stop (mb is one of the prenasalized
-// stops). r is ɾ. h is x: Wikipedia writes oxu- for the prefix the guide writes ohu-. f is f as in the guide; Wikipedia has ɸ.
-// z and v stand in borrowed words only. The source gives ŋ before g and ɲ before j; before k and c, of which it says nothing, n takes the place of the consonant as well.
+// bb is "the hard b", so the plain b is the other labial of the table, β; after m it is a stop (mb is one of the prenasalized stops). r is ɾ. f is f as in the
+// guide.
+// z and v stand in borrowed words only. The source gives ŋ before g and ɲ before j; before k and c, of which it says nothing, n takes the place of the consonant
+// as well.
 // hy (hyaagi) is a letter of the guide without a value there: h and y are read.
 // "Lunyole is not a stress language": no stress. Tone is not written and not shown.
-// Numbers: rules 30 to 33 of the guide. Not in it, and built here like their neighbours: 900 (bihumi mwenda), 6000 and 8000 (ekumi mukaaga,
-// ekumi munaana). For a million the guide has two words; the one of rule 32 (hahayire, obuhayire) is used.
+// Numbers: rules 30 to 33 of the guide. Not in it, and built here like their neighbours: 900 (bihumi mwenda), 6000 and 8000 (ekumi mukaaga, ekumi munaana). For a
+// million the guide has two words; the one of rule 32 (hahayire, obuhayire) is used.
 name = Nyole
 alias = lunyole nyole
 script = Latn

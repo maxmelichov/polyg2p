@@ -1,13 +1,10 @@
 // Sasak (Base Sasaq, Lombok), the Indonesian-like spelling with q.
-// Sources: D. Archangeli, P. Tanashur and J. Yip, "Sasak, Meno-Mené dialect", Journal of the IPA 50/1 (2020): letter table (a is ə at the end
-// of a word, e is e or ə, n is ɲ before c and j, q is ʔ), syllabic nasals, stress on the last syllable; Wikipedia "Sasak language"
-// (é e, è ɛ, ó o, ò ɔ of careful texts, final stress after Austin). Number words: E. Chan, "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Sasak".
-// L. E. Husnan (Kantor Bahasa NTB), "Ejaan Bahasa Sasak", Mabasan 6/2 (2012): e is written for e, ə and ɛ alike; i u are ɪ ʊ in a closed last syllable,
-// not before ʔ (bait, sidut, batur, but baliq, baluq); k at the end is k, ʔ is q. That proposal writes ɔ as ó, the linguists' ò: here ó is o, ò ɔ.
+// Letters and sounds: q is ʔ, è ɛ.
+// e is written for e, ə and ɛ alike; i u are ɪ ʊ in a closed last syllable, not
+// before ʔ (bait, sidut, batur, but baliq, baluq); k at the end is k, ʔ is q. That proposal writes ɔ as ó, the linguists' ò: here ó is o, ò ɔ.
 // -k -m -n "my, your, his" after a consonant have a ə before them and leave the stress on the stem (sapaqk, rapatm, ndausn).
-// Which e is ə is not in the spelling ("idiosyncratic"): e is read ə before the last syllable and at the end of a word (bace, mate, Base), e in a
-// closed last syllable (jaket, balek). Texts that write è for every schwa get ɛ.
+// Which e is ə is not in the spelling ("idiosyncratic"): e is read ə before the last syllable and at the end of a word (bace, mate, Base), e in a closed last
+// syllable (jaket, balek). Texts that write è for every schwa get ɛ.
 name = Sasak
 alias = sasak sasaq sas-id
 script = Latn

@@ -1,5 +1,4 @@
 //! Rules of the rule files of Assamese, Javanese, Sundanese, Guarani, Quechua and Philippine languages, one word or number each.
-//! The source of every rule is in docs/results/<code>.md.
 use polyg2p::{G2p, Lang};
 
 #[test]

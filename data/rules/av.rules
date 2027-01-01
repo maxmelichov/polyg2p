@@ -1,17 +1,12 @@
 // Avar, literary standard (bolmatsʼ, Khunzakh), Cyrillic orthography of 1938.
-// Sources: Wikipedia "Avar language" (inventory, letter values), checked with the transcriptions in E. Chan, Numeral systems of the
-// world; numbers: Wiktionary (number list for Avar), Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
-// къ кь хъ лӏ are always strong (qʼ tɬʼ qχ tɬ, long in the grammars): their length is not written here. Doubled letters are the
-// strong consonants (ː in the output). в after a consonant is the labialisation.
-// Not shown by the spelling: stress, which is distinctive and mobile and falls on the first or the second syllable
-// (ра́гӏи word, рагӏи́ fodder). The file stresses the second syllable, the commoner place in the stress-marked words of
-// the Avar Wikipedia (75 of 116, first 24), and the first one in short numerals in -го.
+// къ кь хъ лӏ are always strong (qʼ tɬʼ qχ tɬ, long in the grammars): their length is not written here. Doubled letters are the strong consonants (ː in the
+// output). в after a consonant is the labialisation.
+// Not shown by the spelling: stress, which is distinctive and mobile and falls on the first or the second syllable (ра́гӏи word, рагӏи́ fodder).
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Avar
 alias = ava av-ru avaric
 script = Cyrl
 status = indicative
-gold = wikt_av
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -159,7 +154,7 @@ $ = доллар
 [units]
 млн = миллион
 млрд = миллиард
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+// words: the Russian loans
 km = километр
 км = километр
 m = метр

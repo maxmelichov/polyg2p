@@ -1,16 +1,11 @@
-// Hani (Yunnan, China; Laos, Vietnam), the Latin orthography of 1957, based on the Lüchun dialect. The letter behind the
-// vowel is the tone: l ˥, none ˧, q ˧˩, f ˨˦; v before it marks a tense vowel, written here with the retraction mark a̠.
-// Sources: https://en.wikipedia.org/wiki/Hani_language (sounds, vowel letters, hh ss, tones; the other consonants "as in
-// pinyin"); https://zh.wikipedia.org/wiki/哈尼语 (the voiceless stops are aspirated before a lax vowel and plain before a
-// tense one, and only so in native words).
-// p t k c q are therefore p t k t͡s t͡ɕ before a vowel with v and pʰ tʰ kʰ t͡sʰ t͡ɕʰ before the others, as in the numbers: kuv 6
-// ku̠, tivq 1 ti̠, ceil 10 t͡sʰe; b d g z j are the third series, b d ɡ d͡z d͡ʑ. The page has no table for these two points: they
-// follow from the three series and from the number words of Sun Hongkai beside those of the declaration of human rights.
+// Hani (Yunnan, China; Laos, Vietnam), the Latin orthography of 1957, based on the Lüchun dialect. The letter behind the vowel is the tone: l ˥, none ˧, q ˧˩, f
+// ˨˦; v before it marks a tense vowel, written here with the retraction mark a̠.
+// p t k c q are therefore p t k t͡s t͡ɕ before a vowel with v and pʰ tʰ kʰ t͡sʰ t͡ɕʰ before the others, as in the numbers: kuv 6 ku̠, tivq 1 ti̠, ceil 10 t͡sʰe;
+// b d g z j are the third series, b d ɡ d͡z d͡ʑ. The page has no table for these two points: they follow from the three series and from the number words beside those of the declaration of human rights.
 // Chinese loans, which have the plain stops under b d g z j, are read with the voiced ones.
-// Numbers: the system is that of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to
-// 2000; 1 to 30 are spelled as in the declaration (qiq niq saol yuvq ngavq kuvq siivq xeivq hhyuq ceil, ceiltivq, saoqceil), which has
-// the low tone where the list has ˥ in 1 2 4-9. 3 is saoq before a unit there (saoqkaol, saoqceil), saol elsewhere.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Numbers: 1 to 30 are spelled as in the declaration (qiq niq saol yuvq ngavq kuvq siivq xeivq hhyuq ceil, ceiltivq, saoqceil), which has the low tone where the
+// list has ˥ in 1 2 4-9. 3 is saoq before a unit there (saoqkaol, saoqceil), saol elsewhere.
+// 0 is read in Mandarin; this is our choice.
 name = Hani
 alias = hani haqniqdoq
 script = Latn

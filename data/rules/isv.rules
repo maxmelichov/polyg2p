@@ -1,9 +1,7 @@
 // Interslavic (constructed), the standard Latin and Cyrillic alphabets and the etymological letters (ę ų å ė ȯ ć đ ĺ ń ŕ t́ d́ ś ź).
-// Sources: Jan van Steenbergen, "Interslavic", steen.free.fr/interslavic: orthography, phonology, numerals; Wikipedia "Interslavic"; Czech Wikipedia "Mezislovanština" (table of letters with their other spellings and sounds).
 // Where the source leaves a choice: č š ž = [t͡ʃ ʃ ʒ], y = [ɪ], g = [ɡ], v = [v], e o = [ɛ ɔ], lj nj = [ʎ ɲ]. ě is [jɛ], after a consonant [ʲɛ].
-// r between consonants or after one at the end is [ər]. -nadset (11 to 19) is said [nat͡sɛt]. cz sz ż cx sx zx are typed for č š ž, dż dzs dzx for dž;
-// zs for ž is not read (izslědovati). No voicing assimilation: no source states it.
-// No stress: Wikipedia says that there are "no hard and fast rules regarding stress". lj nj over a prefix border (injekcija) is not seen.
+// r between consonants or after one at the end is [ər]. -nadset (11 to 19) is said [nat͡sɛt]. cz sz ż cx sx zx are typed for č š ž, dż dzs dzx for dž; zs for ž
+// is not read (izslědovati). No voicing assimilation: no source states it. lj nj over a prefix border (injekcija) is not seen.
 name = Interslavic
 alias = medzuslovjansky interslavic isv-latn isv-cyrl
 script = Latn

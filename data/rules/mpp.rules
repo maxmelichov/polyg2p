@@ -1,6 +1,6 @@
 // Migabac (Morobe Province, Papua New Guinea), the spelling of the Scriptures.
-// Sources: Wikipedia "Migabac language" (table of the consonant letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Migabac" (S. McEvoy, 2011: table of the phonemes; number words, put into the spelling with it).
-// c, only after a vowel, is the glottal stop; kp gb are double stops, kw is rounded, ng is ŋ and ngg ŋɡ, dz d͡z, y j. Stress is not described in the sources opened.
+// c, only after a vowel, is the glottal stop; kp gb are double stops, kw is rounded, ng is ŋ and ngg ŋɡ, dz d͡z, y j. Stress is not described in the sources
+// opened.
 name = Migabac
 alias = migabac
 script = Latn

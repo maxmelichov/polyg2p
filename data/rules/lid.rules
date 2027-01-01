@@ -1,8 +1,8 @@
-// Nyindrou (Lindrou; west of Manus, Papua New Guinea).
-// Source: https://en.wikipedia.org/wiki/Nyindrou_language, read 2026-12-23: the phonemes. The letters of the published texts match them one to one: mw bw pw gw are labialised, ny ɲ,
-// ndr the prenasalised ndɾ, j d͡ʑ, y j, r ɾ, h h, a ɑ, the hyphen between vowels ʔ (la-uh "two", spelled so in Numeralbank too; ʔ is our reading). No page has a table of letters.
+// Nyindrou (Lindrou; west of Manus, Papua New Guinea). The letters of the published texts match them one to one: mw bw pw gw are labialised, ny ɲ, ndr the
+// prenasalised ndɾ, j d͡ʑ, y j, r ɾ, h h, a ɑ, the hyphen between vowels ʔ (la-uh "two"; ʔ is our reading). No page has a table of letters.
 // No stress is described.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Nyindrou.htm: 1 to 29, the tens, 100, 200, 1000 and 2000; 31 to 99 are put together like 21 to 29; 19, printed like 29 there, is ten and nine here; 20 is luŋui there, and the spelling has no letter for ŋ alone. Everything else, zero too, is read in Tok Pisin (our choice, no source for the language says so).
+// Numbers: 1 to 29, the tens, 100, 200, 1000 and 2000; 31 to 99 are put together like 21 to 29; 19, printed like 29 there, is ten and nine here; 20 is luŋui
+// there, and the spelling has no letter for ŋ alone. Everything else, zero too, is read in Tok Pisin (our choice).
 name = Nyindrou
 alias = lindrou nyindrou
 script = Latn

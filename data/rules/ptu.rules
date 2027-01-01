@@ -1,9 +1,7 @@
-// Bambam (Pitu Ulunna Salu), West Sulawesi, Indonesia.
-// Sources: Wikipedia in Indonesian, "Bahasa Bambam": the alphabet is the Indonesian one with the letter ä. Wikipedia "Bambam language": the sounds; ä is æ, k at the end of a
-// morpheme is ʔ. "Languages of South Sulawesi" (Pacific Linguistics D-78, 1987): doubled consonants are long, the apostrophe is ʔ, stress on the last syllable but one in the South Sulawesi languages.
-// "Numeral Systems of the World's Languages" (E. Chan); data P. and D. Campbell: numbers.
+// Bambam (Pitu Ulunna Salu), West Sulawesi, Indonesia. The sounds; ä is æ, k at the end of a morpheme is ʔ. "Languages of South Sulawesi": doubled consonants are
+// long, the apostrophe is ʔ, stress on the last syllable but one in the South Sulawesi languages.
 // The spelling hides β in some dialects, and ʔ written k before a suffix.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Bambam
 script = Latn
 numbers = id

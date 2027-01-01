@@ -1,13 +1,11 @@
-// Kirike (Okrika, Rivers State, Nigeria), Latin orthography.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kalabari_language, the page of the group: table of the consonants and vowels of Ibani and Kirike with the letters (after Ngulube 2011), and both alphabets: ẹ ọ ị ụ are ɛ ɔ ɪ ʊ,
-// ḅ ḍ the implosives, kp gb kw gw k͡p ɡ͡b kʷ ɡʷ. In Kirike ny is j̃ and nw w̃; ñ is ŋ. gh and sh are no letters of Kirike; read ɣ ʃ in names.
+// Kirike (Okrika, Rivers State, Nigeria), Latin orthography. In Kirike ny is j̃ and nw w̃; ñ is ŋ. gh and sh are no letters of Kirike; read ɣ ʃ in names.
 // Tone is not written in ordinary text and not shown. Nasal vowels are not marked in the alphabets.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Okrika.htm (E. E. Kari), in IPA there: 1 to 30, some tens, 100, 200, 400, 1000, 2000. A system of twenties: what is added stands before finji, what is taken
-// off before fa. 25 26 29 are broken there and built like 27. For 50 70 90 the list has words of another kind; they are built with finji here, like all the others that are not in
-// the list: our guess. The nasal vowels of 2 and 4 (màɪ̃ ineĩ) are written without a sign, as the page names no spelling for them.
-// finji stands once, at the end of the whole number: our reading.
+// Numbers: 1 to 30, some tens, 100, 200, 400, 1000, 2000. A system of twenties: what is added stands before finji, what is taken off before fa. 25 26 29 are
+// broken there and built like 27. For 50 70 90 the list has words of another kind; they are built with finji here, like all the others that are not in the list:
+// our guess. The nasal vowels of 2 and 4 (màɪ̃ ineĩ) are written without a sign, as the page names no spelling for them. finji stands once, at the end of the
+// whole number: our reading.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Kirike
 alias = okrika kirikeni okirika
 script = Latn

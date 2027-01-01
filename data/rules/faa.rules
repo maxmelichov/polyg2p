@@ -1,8 +1,8 @@
 // Fasu or Namo Me (Southern Highlands Province, Papua New Guinea), the spelling of the New Testament.
-// Source: J. May and E. Loeweke, "Fasu grammar" (Workpapers in Papua New Guinea Languages 27, 1980, section 2.1: all sixteen letters with an English key word each).
-// Key words: i keep, e able, a father, u boot, o port; p t k as in sport, stop, skin; s before o and u as in short; r is l at the beginning of a word and ɾ inside it.
+// Key words: i keep, e able, a father, u boot, o port; p t k as in sport, stop, skin; s before o and u as in short; r is l at the beginning of a word and ɾ
+// inside it.
 // High tone (acute) and nasal vowels (a mark below in the grammar) are hardly ever written in the texts: accents are dropped, no tone or nasal sign is set.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Fasu
 alias = fasu namo-me namome kaibu
 script = Latn

@@ -1,10 +1,7 @@
-// Chokwe (Angola, Democratic Republic of the Congo, Zambia): the alphabet of the Angolan Institute of National Languages (1987) and the
-// spellings with tch, ch, sh, jh, lh.
-// Sources: the institute's "Quadro geral dos alfabetos em línguas nacionais" (letter, phonetic value); French Wikipedia "Tchokwé (langue)"
-// after Diarra (doubled vowels long, kh ph th aspirated, nj = nʒ); Wikipedia "Chokwe language" (phonology: c = t͡ʃ or palatal stop, tf tv ndv).
+// Chokwe (Angola, Democratic Republic of the Congo, Zambia): the alphabet of the Angolan Institute of National Languages (1987) and the spellings with tch, ch,
+// sh, jh, lh.
 // A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex), nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Chokwe" (Z. Ntondo after B. Diarra);
-// 300 to 500 with the prefix ji- of 200; the plural tununu tw- of kanunu 1000 by the noun classes (ka-, plural tu-), not from a list.
+// Numbers: 300 to 500 with the prefix ji- of 200; the plural tununu tw- of kanunu 1000 by the noun classes (ka-, plural tu-), not from a list.
 // No source at hand gives the million.
 // Zero: no word in the sources, the Portuguese one is read.
 name = Chokwe

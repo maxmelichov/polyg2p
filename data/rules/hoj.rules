@@ -1,12 +1,7 @@
-// Harauti (Hadauti, Hadoti), the speech of Kota, Bundi, Baran and Jhalawar, Devanagari.
-// Source: Kanhaiyalal Sharma, "Hadoti boli aur sahitya", ch. 2 "Hadoti dhvaniyan" (archive.org in.ernet.dli.2015.308084,
-// read 2026-12-22 from the page images): each vowel and consonant letter with its articulation, after W. S. Allen.
-// Number words: Harauti in E. Chan, "Numeral Systems of the World's Languages" (up to 30 and the tens) and in UniNum
-// (Ritchie et al. 2019, Numeralbank copy: the spelling, and 31 to 99). The place of the stress is the Hindi one, not
-// from a source. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
-// Eight vowels: ऐ is a half-close central long vowel (ɘː); इ and औ are not in the list and are read ɪ and ɔː in words
-// spelled as in Hindi. व is made with both lips (w), र is a trill, श ष are s, ळ is ɭ. न्ह म्ह ल्ह at the start of a word are
-// one breathy sound. The loss of the inherent vowel follows Sharma's own spelling, which marks it (घर्, पगड्यो).
+// Harauti (Hadauti, Hadoti), the speech of Kota, Bundi, Baran and Jhalawar, Devanagari. The place of the stress is the Hindi one, not from a source.
+// Eight vowels: ऐ is a half-close central long vowel (ɘː); इ and औ are not in the list and are read ɪ and ɔː in words spelled as in Hindi. व is made with both
+// lips (w), र is a trill, श ष are s, ळ is ɭ. न्ह म्ह ल्ह at the start of a word are one breathy sound. The loss of the inherent vowel follows Sharma's own
+// spelling, which marks it (घर्, पगड्यो).
 name = Harauti
 alias = harauti haroti hadauti hadoti hadothi hoj-in
 script = Deva

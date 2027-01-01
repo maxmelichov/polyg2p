@@ -1,13 +1,9 @@
-// Breton in the unified spelling (peurunvan), the KLT standard (Leon, Treger, Kernev): stress on the second-last syllable,
-// a stressed vowel is long before one voiced consonant or l n r, short before p t k s ch f m and double consonants,
-// final b d g z zh j are voiceless, final v is w, zh = z.
-// Sources: Wikipedia "Breton language" (phonology, table of letters and dialects).
-// Vowels before n in the same word are slightly nasal in all dialects; this is not written, only ñ gives a nasal vowel.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// Breton in the unified spelling (peurunvan), the KLT standard (Leon, Treger, Kernev): stress on the second-last syllable, a stressed vowel is long before one
+// voiced consonant or l n r, short before p t k s ch f m and double consonants, final b d g z zh j are voiceless, final v is w, zh = z.
+// Vowels before n in the same word are slightly nasal in all dialects
 name = Breton
 alias = bre br-fr
 script = Latn
-gold = bre_latn_broad
 status = indicative
 decimal = skej
 minus = nemet
@@ -135,7 +131,7 @@ ss > s
 t > t
 tt > t
 v > v
-// after r l n z a final v is [o] (anv, marv, derv; Wikipedia "Breton language", note 15); it makes a syllable
+// after r l n z a final v is [o] (anv, marv, derv); it makes a syllable
 v > ɔ / [rlnz]_#
 v > w / _# | ñ_# | {V}_[nħ]
 w > w
@@ -302,7 +298,6 @@ y = je
 z = zɛd
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = c'hilometr, kilometr
 m = metr
 cm = santimetr

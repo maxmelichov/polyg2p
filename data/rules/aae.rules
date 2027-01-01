@@ -1,9 +1,12 @@
 // Arbëresh (southern Italy, Sicily), in the Albanian alphabet.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Arbëresh_language, a table of letters and sounds: gj ɡʲ, q kʲ, gh and ll ɣ, h x, χ at the end of a syllable, hj ç, x d͡z, xh d͡ʒ, ç t͡ʃ, nj ɲ; ë ə (ɯ in some places). y of standard Albanian is i.
-// https://it.wikipedia.org/wiki/Lingua_arbëreshë, read 2026-12-24, a table of the letters beside Albanian: y is i. l is ʎ (Italian gl) in part of Calabria, l in the words of the first page: l is read. ll is ɣ in Sicily and many villages of Calabria, Molise and Apulia, a long l elsewhere; ɣ is read.
-// b d g gj x xh dh ll v z zh lose their voice at the end of a word and before another stop or fricative (thelb with p, gozhda with ʃ); before l r m n j they are left as they are: our reading. j at the end of a word is ç.
-// The stress is "usually on the penultimate syllable", but every word whose stress the first page marks has it on the last (arbëresh, pagëzim, fugatjar, garazh): a closed last syllable takes it unless it is an ending, and ə never does, as in Albanian: our reading. The spelling differs from village to village.
-// Numbers: the same page has 1 to 10, 20, 40, 50, 100 and 1000; all others are read in Italian (our choice, no source for the language says so). The stress of njëzet and njëqind is that of Albanian: our reading.
+// Letters and sounds: gj ɡʲ, gh and ll ɣ, xh d͡ʒ, ç t͡ʃ, nj ɲ. y is i. l is ʎ (Italian gl) in part of Calabria, l in the words of the first page: l is read. ll
+// is ɣ in Sicily and many villages of Calabria, Molise and Apulia, a long l elsewhere; ɣ is read.
+// b d g gj x xh dh ll v z zh lose their voice at the end of a word and before another stop or fricative (thelb with p, gozhda with ʃ); before l r m n j they are
+// left as they are: our reading. j at the end of a word is ç.
+// The stress is "usually on the penultimate syllable", but every word whose stress the first page marks has it on the last (arbëresh, pagëzim, fugatjar, garazh):
+// a closed last syllable takes it unless it is an ending, and ə never does, as in Albanian: our reading. The spelling differs from village to village.
+// Numbers: the same page has 1 to 10, 20, 40, 50, 100 and 1000; all others are read in Italian (our choice). The stress of njëzet and njëqind is that of
+// Albanian: our reading.
 name = Arbëresh
 alias = arberisht arbërisht italo-albanian
 script = Latn

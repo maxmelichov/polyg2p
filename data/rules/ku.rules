@@ -1,12 +1,9 @@
-// Northern Kurdish, Kurmanji (ku, kmr) in the Latin alphabet of the Hawar magazine (Bedirxan 1932).
-// Sources: C. Bedirxan & R. Lescot, Grammaire kurde (1970), ch. 1; W. Thackston, Kurmanji Kurdish: A Reference Grammar,
-// "Phonology" (sounds, stress of nouns and verbs, unstressed endings); Wikipedia "Kurdish alphabets", "Kurmanji".
-// Not in the spelling, and not guessed here: the unaspirated p t k ç (kal), the pharyngeal ħ ʕ of Arabic loans (heft, ereb),
-// the trill inside a word unless written rr. The stress is by rule: last syllable, with unstressed endings.
+// Northern Kurdish, Kurmanji (ku, kmr) in the Latin alphabet of the Hawar magazine.
+// Not in the spelling, and not guessed here: the unaspirated p t k ç (kal), the pharyngeal ħ ʕ of Arabic loans (heft, ereb), the trill inside a word unless
+// written rr. The stress is by rule: last syllable, with unstressed endings.
 name = Kurdish (Kurmanji)
 alias = kmr kur ku-tr ku-sy
 script = Latn
-gold = kmr_latn_broad
 decimal = bîhnok
 suffix = joined
 minus = kêm
@@ -226,7 +223,6 @@ y = jeː
 z = zeː
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kîlometre
 m = metre
 cm = santîmetre

@@ -1,11 +1,7 @@
 // Garo (A·chikku; Meghalaya, Assam, Bangladesh), the Latin alphabet with the raka · (glottal stop).
-// Sources: https://en.wikipedia.org/wiki/Garo_language (consonants, raka, i as i and ɯ, aspiration, s before front vowels, r in clusters);
-// the sound sheet rosettaproject_grt_phon-1 (archive.org): i is central in closed syllables.
 // i is ɯ in a syllable closed by a consonant other than ·, else i. The spelling does not show where a verb stem ends: mina (stem min) is read with i.
-// Notation: p t k at the beginning of a word are pʰ tʰ kʰ, as the page says of every such word; r is ɾ, r after a consonant; no tones, no stress in the
-// sources.
-// Numbers: the Wikipedia page (1 to 19); 10 to 2000 R. Burling in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy). hajal multiplies the number behind it.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Notation: p t k at the beginning of a word are pʰ tʰ kʰ, as the page says of every such word; r is ɾ, r after a consonant; no tones, no stress in the sources.
+// 0 is read in English; this is our choice.
 name = Garo
 alias = garo achikku
 script = Latn

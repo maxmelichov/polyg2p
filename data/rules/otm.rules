@@ -1,10 +1,9 @@
 // Eastern Highland Otomi (Hidalgo, Puebla and Veracruz, Mexico; the speech of San Antonio el Grande and San Gregorio) in the letters of the printed texts.
-// ä = [ɔ], ɛ, ø, ʉ = [ɨ]; a hook = nasal; f = [pʰ], th = [tʰ], j = [kʰ]; s = [t͡s] and z = [d͡z] (the language has no plain s); x = [ʃ]; c qu = [k]; ' = [ʔ], not written before a first vowel and added there; u before a vowel = [w];
-// hm hn hy = the voiceless m n y. A vowel after m n is nasal, not written there and added here.
-// Hidden: tone (three tones; the acute marks the high one on the small words only, shown as ˥); ų is often printed u. Stress falls on the
-// first syllable of the root, and which part is the root is not to be seen in the spelling: no mark. ø is described as unrounded, between o and e: the usual sign is kept.
-// Source: A. Voigtlander and A. Echegoyen, "Luces contemporáneas del otomí" (Instituto Lingüístico de Verano 1979; in Spanish: chapter 2, notes, numerals, table II of the
-// letters with their phonemes).
+// ä = [ɔ], ɛ, ø, ʉ = [ɨ]; a hook = nasal; f = [pʰ], th = [tʰ], j = [kʰ]; s = [t͡s] and z = [d͡z] (the language has no plain s); x = [ʃ]; c qu = [k]; ' = [ʔ], not
+// written before a first vowel and added there; u before a vowel = [w]; hm hn hy = the voiceless m n y. A vowel after m n is nasal, not written there and added
+// here.
+// Hidden: tone (three tones; the acute marks the high one on the small words only, shown as ˥); ų is often printed u. Stress falls on the first syllable of the
+// root, and which part is the root is not to be seen in the spelling: no mark. ø is described as unrounded, between o and e: the usual sign is kept.
 // Numerals: the same grammar, by twenties; "ciento" is Spanish. 200, 300, 400 and 900 take the short forms yo- hyu- go-. Zero is Spanish.
 name = Eastern Highland Otomi
 alias = otomi-de-la-sierra otm-mx

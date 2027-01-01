@@ -1,9 +1,6 @@
 // Kunbarlang (Warruwi and Maningrida, Northern Territory, Australia).
-// Sources: Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme);
-// Wikipedia "Kunbarlang language" (table of sounds); "Numeral Systems of the World's Languages" (E. Chan), "Kunbarlang" (I. O'Keeffe 2012): transcribed words,
-// with b and d voiced and k voiceless in every place ([kaburk], [kunbidkunkuɟi]).
 // The doubled stops are long and voiceless; h is the glottal stop; rr a tap or short trill, r an approximant. No source for the stress.
-// Numbers are read in English (our choice, no source for the language says so): only one and two have words, one agrees with its noun.
+// Numbers are read in English (our choice): only one and two have words, one agrees with its noun.
 name = Kunbarlang
 alias = gunbarlang
 script = Latn

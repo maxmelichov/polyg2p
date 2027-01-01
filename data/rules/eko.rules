@@ -1,7 +1,7 @@
 // Ekoti, Koti (Angoche, Nampula, Mozambique), a Bantu language.
-// Doubled tt dd = [ʈ ɖ]; h after a stop = aspirated: ph th tth ch kh = [pʰ tʰ ʈʰ cʰ kʰ]; c = [c], j = [ɟ], dh = [ð], x and sh = [ʃ], zh = [ʒ], ny = [ɲ], y = [j]; e o are open [ɛ ɔ]; doubled vowels are long. Other doubled consonants are long.
-// Hidden: high and low tone.
-// Source: https://en.wikipedia.org/wiki/Koti_language (sounds with their letters). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Koti.htm. Zero: no word was found; the Portuguese one is read.
+// Doubled tt dd = [ʈ ɖ]; h after a stop = aspirated: ph th tth ch kh = [pʰ tʰ ʈʰ cʰ kʰ]; c = [c], j = [ɟ], dh = [ð], x and sh = [ʃ], zh = [ʒ], ny = [ɲ], y = [j];
+// e o are open [ɛ ɔ]; doubled vowels are long. Other doubled consonants are long.
+// Hidden: high and low tone. Zero: no word was found; the Portuguese one is read.
 name = Koti
 alias = ekoti
 script = Latn

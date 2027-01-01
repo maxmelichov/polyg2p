@@ -1,6 +1,6 @@
 // Folopa or Podopa (Gulf and Southern Highlands Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Folopa language" (after C. and N. Anderson 1994, 1995: phonemes, allophones, letters, tone); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Folopa" (number words).
-// e o are e o, é ó ɛ ɔ; a hook under a vowel makes it nasal, and vowels next to a nasal vowel or a nasal consonant are nasal too. wh is a voiceless w, r ɾ, l the flap ɺ.
+// e o are e o, é ó ɛ ɔ; a hook under a vowel makes it nasal, and vowels next to a nasal vowel or a nasal consonant are nasal too. wh is a voiceless w, r ɾ, l the
+// flap ɺ.
 // p and f are one sound: f is ɸ at the start of a word. t is aspirated at the start of a word; b and d are p and t between vowels; aa is aʔa.
 // Tone (high, mid, low on the stressed syllable, usually the last) is not written and not added.
 name = Folopa

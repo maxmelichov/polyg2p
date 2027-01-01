@@ -1,15 +1,12 @@
-// Blackfoot (Siksiká, Blackfoot Confederacy; Alberta, Montana) in the standard alphabet of 1975 (Frantz): doubled letters are long, an acute accent is
-// high pitch, ' is the glottal stop, ts and ks are affricates, h is [x].
-// Source: Wikipedia "Blackfoot language" (letters and digraphs with IPA, allophones of the vowels and of h, diphthongs, voiceless final vowels).
+// Blackfoot (Siksiká, Blackfoot Confederacy; Alberta, Montana) in the standard alphabet of 1975 (Frantz): doubled letters are long, an acute accent is high
+// pitch, ' is the glottal stop, ts and ks are affricates, h is [x].
 // Every word has at least one high vowel, which stands for the stress here; when a word has more than one the first is kept.
-// a o are [ʌ ʊ] before a long consonant, i [ɪ] in a closed syllable, h [ç] after i and [h] at the start of a word; the last vowel of a word is
-// voiceless when it is not high. ai = [ɛ] before a long consonant, [aj] before i and the glottal stop, else [ej] (values of the Blackfoot Reserve; on
-// the Blood Reserve [æ]); ao = [aw] before the glottal stop, else [ɔ]; oi = [y] before a long consonant, else [oj].
-// Not written: k as a palatal after i. Syllabics are not read.
-// Numbers: the Wiktionary number module and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Blackfoot" (D. Frantz; 30 to 2000).
-// No source has 300 to 900: they are built like 200, with the prefixes of the Wiktionary module and the i that joins them in 200 and in the tens. From
-// 3000 on no words are known. The joints above a hundred are in no source either: the parts are put side by side.
-// 0 and the numbers above 2,999 are read in English; this is our choice, no source for the language says so.
+// a o are [ʌ ʊ] before a long consonant, i [ɪ] in a closed syllable, h [ç] after i and [h] at the start of a word; the last vowel of a word is voiceless when it
+// is not high. ai = [ɛ] before a long consonant, [aj] before i and the glottal stop, else [ej] (values of the Blackfoot Reserve; on the Blood Reserve [æ]); ao =
+// [aw] before the glottal stop, else [ɔ]; oi = [y] before a long consonant, else [oj].
+// Not written: k as a palatal after i. Syllabics are not read. From 3000 on no words are known. The joints above a hundred are in no source either: the parts are
+// put side by side.
+// 0 and the numbers above 2,999 are read in English; this is our choice.
 name = Blackfoot
 alias = siksika siksikai-powahsin kainai piikani
 script = Latn

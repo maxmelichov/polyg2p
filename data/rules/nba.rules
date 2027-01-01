@@ -1,11 +1,6 @@
 // Nyemba, Ngangela (Angola), in the spelling of the Angolan Institute of National Languages.
-// Sources: N. Zavoni, "Eléments de description du ngangela" (thesis, Lyon 2, 2003), chapter 1: vowels e o always open (ɛ ɔ); v is bilabial
-// before u w; l retroflex before i y; h is x before w y; mp nt nk nc aspirated, without the nasal at the beginning of a word; the institute's
-// "Quadro geral dos alfabetos em línguas nacionais", column Mbunda (x = ʃ, j = ʒ); Wikipedia "Luchazi" (c = t͡ʃ, ts).
-// s and z are also spoken θ ð (free variants, Zavoni). A written tone mark is read (˥ acute, ˩ grave), nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyemba" (Z. Ntondo);
-// kanunu 1000 as in the preamble of the Universal Declaration; its counts from 2000 on (kanunu vivali) are built.
-// Chan counts the thousands in hundreds (vita likumi 1000, vita makumi avali 2000); the two ways are not mixed here.
+// Letters and sounds: ɛ ɔ, x = ʃ, j = ʒ, c = t͡ʃ.
+// s and z are also spoken θ ð (free variants). A written tone mark is read (˥ acute, ˩ grave), nothing is guessed.
 // No source at hand gives the million.
 // Zero: no word in the sources, the Portuguese one is read.
 name = Nyemba

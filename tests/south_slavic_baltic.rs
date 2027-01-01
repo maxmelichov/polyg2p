@@ -83,7 +83,7 @@ fn running_text_is_read() {
 
 #[test]
 fn macedonian_letter_names_have_a_schwa() {
-    // Wikipedia, Macedonian phonology: МПЦ [mə.pə.t͡sə]; СССР [ɛs.ɛs.ɛs.ɛr] and МТ [ɛm.tɛ] are the exceptions
+    // МПЦ [mə.pə.t͡sə]; СССР [ɛs.ɛs.ɛs.ɛr] and МТ [ɛm.tɛ] are the exceptions
     assert_eq!(p("mk", "МПЦ"), "mˈə pˈə tsˈə");
     assert_eq!(p("mk", "ОН"), "ˈo nˈə");
     assert_eq!(p("mk", "СССР"), "ˈes ˈes ˈes ˈer");

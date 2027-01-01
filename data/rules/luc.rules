@@ -1,15 +1,13 @@
 // Aringa (Low Lugbara; Yumbe, north-western Uganda), the orthography approved in 2011, which writes tone.
-// Source: D. A. Angupale, "Aringa Orthography, Spelling and Writing Guide" (Here is Life, 2011, aringati.org): the 38 letters, each with its sound, the four tones, the
-// consonant clusters, the glottal stop and the apostrophe; French Wikipedia "Aringa" (the same letters and tone marks).
-// Tilde = low ˩, acute = high ˥, circumflex = falling ˥˩, no mark = mid ˧. The tilde is never nasal. With a dot below ẹ ị ọ ụ are e i o u, without one ɛ ɪ ɔ ʊ: the text of the guide says three times that the
-// dot marks the +ATR or heavy vowels and that light ones have none; the sound column of its table has them the other way round. The number words settle it:
-// ãlu 1 and aro 8 (no dot) are àlʊ àrɔ, ịrị̃ 2, sụ 4 and mụdrị́ 10 (dots) are ìrì sū mūdrí in Ma'di and Olu'bo, the nearest relatives
-// (M. Blackings, N. Fabb in Chan's "Numeral Systems of the World's Languages", Numeralbank copy). There are no long vowels.
+// Tilde = low ˩, acute = high ˥, circumflex = falling ˥˩, no mark = mid ˧. The tilde is never nasal. With a dot below ẹ ị ọ ụ are e i o u, without one ɛ ɪ ɔ ʊ:
+// the text of the guide says three times that the dot marks the +ATR or heavy vowels and that light ones have none; the sound column of its table has them the
+// other way round. The number words settle it: ãlu 1 and aro 8 (no dot) are àlʊ àrɔ, ịrị̃ 2, sụ 4 and mụdrị́ 10 (dots) are ìrì sū mūdrí in Ma'di and Olu'bo, the
+// nearest relatives. There are no long vowels.
 // c j are the palatal stops c ɟ, w is ʋ; ꞌb ꞌd are implosive. The straight glottal sign is ʕ in the table and "a quick voice pause" in the text: ʔ is written.
-// The curved apostrophe marks a dropped letter and has no sound; before b and d either sign is read as the implosive. ng is ŋɡ, not named as such in the guide: n and ŋ are
-// separate letters there, and mb ŋm nd ng nz its clusters. The spelling hides nothing that the source names; no stress is given.
+// The curved apostrophe marks a dropped letter and has no sound; before b and d either sign is read as the implosive. ng is ŋɡ, not named as such in the guide: n
+// and ŋ are separate letters there, and mb ŋm nd ng nz its clusters. The spelling hides nothing that the source names; no stress is given.
 // Numbers: the guide has only the words for one, two and a hundred: none are written, figures stay silent.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Digits are read in English; this is our choice.
 name = Aringa
 alias = low-lugbara aringa-ug aringa-ti
 script = Latn

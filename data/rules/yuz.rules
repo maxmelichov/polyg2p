@@ -1,12 +1,9 @@
-// Yurakaré (Yuracaré, Bolivia) in the alphabet of 2007 (a b ch d dy e ë i j k l m n ñ o p r s sh t u ü w y) and the older Spanish-like one of
-// Ribera, Rivero and Rocha 1991 (c qu for k, hu and a final u for w).
-// Sources: Wikipedia, "Yuracaré language" (sounds) and "Idioma yuracaré" (alphabet); Cross-linguistic Phonological Frequencies (XPF), "Yuracare"
-// (letter table, after van Gijn 2006, "A Grammar of Yurakaré").
+// Yurakaré (Yuracaré, Bolivia) in the alphabet of 2007 (a b ch d dy e ë i j k l m n ñ o p r s sh t u ü w y) and the older Spanish-like one of Ribera.
 // ë is the low front vowel æ, ü ɨ, j h, dy dʲ; r is the fricated ɹ̝, written ɹ. Double consonants are long; two equal vowels are two syllables.
 // Stress has its own chapter in the grammar, which could not be opened: read only where an accent is written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Yurakaré" (R. van Gijn; S. Gipper): 1 to 4 are native, 5 to 15
-// Spanish with the suffix -tti; above that speakers go over to Spanish, and the Spanish words are given in the letters of the language.
-// 0 and the numbers above 15 are read in Spanish; this is our choice, no source for the language says so.
+// Numbers: 1 to 4 are native, 5 to 15 Spanish with the suffix -tti; above that speakers go over to Spanish, and the Spanish words are given in the letters of the
+// language.
+// 0 and the numbers above 15 are read in Spanish; this is our choice.
 name = Yurakaré
 alias = yuracare yurakare yuracaré yurujare
 script = Latn

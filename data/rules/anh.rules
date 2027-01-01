@@ -1,9 +1,8 @@
 // Nend (Madang Province, Papua New Guinea), the spelling of the Bible translation.
-// Sources: Wikipedia "Nend language" (consonants p t tʃ dʒ k kʷ, ᵐb ⁿd ⁿz ⁿdʒ ᵑk ᵑɡ ᵑɡʷ, v s z h m n ŋ w l j; vowels i ɨ u e o a), in the letters of the same table.
-// mb nd nz nj ŋg are a nasal and a voiced sound, ch is t͡ʃ, j d͡ʒ, ŋ and ɨ as in IPA. ñ is not in the table; K. Harris, "Nend Grammar Essentials" (Rosetta Project pages, archive.org) has it as a letter of
-// its own among 24 consonants, without a value on the page opened; it is read ɲ, its value in other spellings of the country.
+// mb nd nz nj ŋg are a nasal and a voiced sound, ch is t͡ʃ, j d͡ʒ, ŋ and ɨ as in IPA. ñ is not in the table; it is read ɲ, its value in other spellings of the
+// country.
 // Stress is not described in the source.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Nend
 alias = nend angaua
 script = Latn

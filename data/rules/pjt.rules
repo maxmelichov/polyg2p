@@ -1,15 +1,12 @@
 // Pitjantjatjara (Central Australia), the spelling with ṯ ṉ ḻ ṟ of South Australia and the Northern Territory.
-// Sources: Wikipedia "Pitjantjatjara dialect" (table letter = IPA, spelling variants); M. Tabain and A. Butcher, "Pitjantjatjara", Journal of the IPA 44 (2014): the first
-// syllable is marked by pitch and length, no secondary stress; awu and ayi are diphthongs, written also au and ai.
 // tj is c, ny ɲ, ly ʎ, ng ŋ; a letter with a line below is retroflex. r is r, at the start of a word ɻ; rr is r too. Vowels are ɪ ʊ ɐ, doubled ones long.
 // p t k are often voiced inside a word; this is not written. The spelling of Western Australia (rt rn rl for ṯ ṉ ḻ, r for ṟ) is not read: rt is r + t here.
-// Numbers: own words for one to three, compounds of them for 4 to 6 (Goddard's dictionary) and loans from English for 7 to 10, all in
-// Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; H. Bowe). Above ten in English; 0 is the English word.
+// Numbers: own words for one to three, compounds of them for 4 to 6 and loans from English for 7 to 10. Above ten in English; 0 is the
+// English word.
 name = Pitjantjatjara
 alias = pitjantjatjara pitjantjara pjt-au
 script = Latn
 status = indicative
-gold = pjt_latn_narrow
 numbers = en-au
 thousands = ,
 

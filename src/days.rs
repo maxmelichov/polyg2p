@@ -1,9 +1,6 @@
 //! The day of a date and other numbers that are ordinals though they are written as plain digits: `der 1. Mai` erste, `am 1. Mai`
 //! ersten, sv `den 1 maj` första, et `1. mail` esimesel, fr `1 mai` premier, kk `1 мамыр` бірінші, uz `1-may` birinchi, hy `21-րդ`.
 //! The languages whose ordinals follow the words around them in more ways have their own passes (dates.rs, slavic_num.rs).
-//!
-//! Sources: the ordinals of Unicode CLDR (common/rbnf: de kk lb sv; Unicode License v3); Wiktionary, "Estonian ordinal numbers",
-//! "Uzbek ordinal numbers", "Armenian ordinal numbers"; Wikipedia, "Estonian grammar" (genitive in -nda).
 
 use crate::cursor::Cursor;
 use crate::norm::months;
@@ -391,7 +388,7 @@ fn pattern(lang: Lang) -> Option<(&'static str, &'static str)> {
         let row = |l: &'static str| l.split_once('\t').and_then(|(c, r)| r.split_once('\t').map(|r| (c, r)));
         include_str!("../data/dates.txt").lines().filter(|l| !l.starts_with("//")).filter_map(row).collect()
     });
-    // Western Armenian: 12 Մարտ 2020 (the months: hyw.wikipedia)
+    // Western Armenian: 12 Մարտ 2020 (the months)
     if lang == Lang::Hyw {
         return Some(("{d} {m} {y}", "Յունուար|Փետրուար|Մարտ|Ապրիլ|Մայիս|Յունիս|Յուլիս|Օգոստոս|Սեպտեմբեր|Հոկտեմբեր|Նոյեմբեր|Դեկտեմբեր"));
     }
@@ -432,11 +429,10 @@ pub fn native_dates(text: &str) -> Option<String> {
     changed.then_some(out)
 }
 
-/// The months of the Persian calendar (Unicode CLDR, Unicode licence).
+/// The months of the Persian calendar.
 const FA_MONTHS: &str = "فروردین|اردیبهشت|خرداد|تیر|مرداد|شهریور|مهر|آبان|آذر|دی|بهمن|اسفند";
 
-/// Is `y` a year of another calendar in this language, whose months are not January to December? The solar year of Iran and
-/// Afghanistan and the lunar one (1403, 1445), and the Bikram year of Nepal (2082 is 2025). Such a date keeps its month in figures.
+/// Such a date keeps its month in figures.
 pub(crate) fn other_calendar(lang: Lang, y: u128) -> bool {
     match lang.code() {
         "ps" | "prs" | "haz" | "lrc" | "luz" | "glk" | "mzn" | "bal" | "bgn" | "bqi" | "ckb" | "ur" | "sd" | "ks" | "ug" | "az-arab" => (1200..1500).contains(&y),
@@ -445,7 +441,7 @@ pub(crate) fn other_calendar(lang: Lang, y: u128) -> bool {
     }
 }
 
-/// The day of the month in Bengali: পয়লা, দোসরা, তেসরা, চৌঠা, then -ই, from the nineteenth on -এ (bn.wikipedia).
+/// The day of the month in Bengali: পয়লা, দোসরা, তেসরা, চৌঠা, then -ই, from the nineteenth on -এ.
 pub(crate) fn bengali_day(d: u128) -> Option<String> {
     Some(match d {
         1 => "পয়লা".into(),
@@ -513,7 +509,7 @@ fn digit_dates(text: &str, lang: Lang) -> Option<String> {
             // a Persian year (1403) has Persian months
             let months = if lang.code() == "fa" && (1200..1500).contains(&y) { FA_MONTHS } else { months };
             let name = months.split('|').nth(m as usize - 1).unwrap_or("");
-            // 2024-03-12: the reader of such a date wants two digits
+            // the reader of such a date wants two digits
             let two = |v: u128| if pat == "{y}-{n}-{d}" { format!("{v:02}") } else { v.to_string() };
             let day = match (lang, d) {
                 (Lang::Bn, _) => bengali_day(d)?,

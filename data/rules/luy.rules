@@ -1,13 +1,8 @@
-// Luyia (Oluluyia, Luhya; Kenya), the common spelling of the central dialects (Wanga, Marama, Tsotso, Kisa). luy is the code of the whole group; Bukusu is bxk.rules, Saamia
-// lsm.rules.
-// Sources: E. Etakwa, M. Akidah, A. Mukhwana, "The Functions of Olutura Sounds" (Sch. J. Arts Humanit. Soc. Sci. 2018), appendix: letters with phonemes and words of a central
-// dialect (kh x, ts, sh, ch, ng', ny); it also states that Luyia spelling writes β as b or v; Wikipedia "Luhya language" (sounds of Wanga after Abdulmajid 2000; spelled words);
-// E. Kisembe, A linguistic analysis of Luyia varieties spoken in western Kenya (MA thesis, Memorial University 2005), appendix (Wanga words in phonetic letters);
-// the Luyia Book of Common Prayer (SPCK 1967, scan at mammana.org), read for the spelling: b, kh, ts, sh, ch, nj, ng', double vowels, no v.
+// Luyia (Oluluyia, Luhya; Kenya), the common spelling of the central dialects (Wanga, Marama, Tsotso, Kisa). luy is the code of the whole group; Bukusu is
+// bxk.rules, Saamia lsm.rules.
 // b is β, but b after m (voiced stops are found only after a nasal); bh, proposed for β by CASAS 249 (2012), is read too. nj is ɲ + d͡ʒ as in the files of the
-// other Luyia languages; the two sources for the centre write ɲɟ. ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written.
-// Numbers: 1 to 99 A. Violet in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Luyia", written there in phonetic letters; khataru 3 agrees with Kisembe's
-// Wanga list and the Prayer Book. emia, elifu: G. Wafula, same page (Saamia). How hundreds and thousands join the rest (nende) is by analogy; zero and the million are the English loans.
+// other Luyia languages; the two sources for the centre write ɲɟ. ng' is ŋ, ng ŋɡ. A double vowel is long. Tone is not in the spelling and is not written. How
+// hundreds and thousands join the rest (nende) is by analogy; zero and the million are the English loans.
 name = Luyia
 alias = luhya oluluyia oluluhya luluhia luhia luy-ke lwg wanga oluwanga luwanga
 script = Latn

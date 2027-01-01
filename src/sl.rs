@@ -1,7 +1,6 @@
 //! Slovenian grapheme-to-phoneme: rules, notation shared with `cs.rs` / `pl.rs`.
 //!
-//! Rules (Wikipedia, "Slovene phonology", and the Wiktionary Slovene pronunciation appendix,
-//! both CC BY-SA, read 2026-11-28):
+//! Rules ("Slovene phonology"):
 //! * `č š ž` = `tʃ ʃ ʒ`, `c` = `ts`, `h` = `x`, `dž` = `dʒ`, `v` is `ʋ` before a vowel and the glide
 //!   `u̯` before a consonant or at the end of a word, `n` is `ŋ` before `k g`; a word-final `l` after a vowel
 //!   is `u̯` too (bil, rekel, misel), except in loans (`final_l_glide`);

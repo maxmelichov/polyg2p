@@ -1,9 +1,10 @@
 // Paranan (Palanan, Isabela, Philippines), Latin spelling of the national guide.
-// Sources: Komisyon sa Wikang Filipino, Ortograpiya ni Paranan (2020, https://kwfwikaatkultura.ph/wp-content/uploads/2024/03/Paranan.pdf; letters, accents, hyphen, numbers to 100); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Paranan" (transcribed) for 200 to 2000.
-// ë is ə. The four accents of the guide: acute = stress, grave = glottal stop at the end and stress on the syllable before, circumflex = both on the last syllable. Ordinary texts leave them out: no stress is guessed.
-// A word that begins with a vowel has a glottal stop there, which is not written (marë- with asu gives a double one, marë̀asu). Between two other vowels nothing is added: the guide says only that they are two syllables.
+// ë is ə. The four accents of the guide: acute = stress, grave = glottal stop at the end and stress on the syllable before, circumflex = both on the last
+// syllable. Ordinary texts leave them out: no stress is guessed.
+// A word that begins with a vowel has a glottal stop there, which is not written (marë- with asu gives a double one, marë̀asu). Between two other vowels nothing
+// is added: the guide says only that they are two syllables.
 // j is d͡ʒ; in Spanish names it is h.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Paranan
 alias = palanan palanenyo prf-ph
 script = Latn

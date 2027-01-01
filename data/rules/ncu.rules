@@ -1,12 +1,10 @@
 // Chumburung (Ghana), the spelling of the literature in print.
-// Sources: "Alphabets of Africa" (R. L. Hartell ed., UNESCO 1993), page Chumburung: every sound with its letter, e̱ ɪ and o̱ ʊ, ky t͡ʃ, gy d͡ʒ, g and
-// h in loans; numbers with their sounds: G. Hansford in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), written here
-// with the letters of the alphabet (e̱nyɔ, ŋnyɔ, kudu, aduna, ke̱- as in print).
+// Letters and sounds: ky t͡ʃ, gy d͡ʒ.
 // The two sets of vowels (i e o u against e̱ ɛ o̱ ɔ) are all written, so vowel harmony needs no rule. A doubled vowel letter is long (list: ɪnuː).
 // A nasal at the beginning of the word before a consonant is a syllable (the list has ŋ̀kpɪ̀ŋ).
 // Not in the spelling: tone; the few words written with a mark (mò̱ his) are read with it. The sign ꞌ is no sound here: the sources do not name it.
 // No word for 0 and the million in the sources: a million is a thousand thousands.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Chumburung
 alias = nchumburu kyongborong nchimburu
 script = Latn

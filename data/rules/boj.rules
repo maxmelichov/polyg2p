@@ -1,7 +1,6 @@
 // Anjam (Astrolabe Bay, Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Anjam language" (table of the 22 letters with their sounds); XPF Corpus, "Anjam" (the same table after Rucker 2000, allophones).
 // q is the uvular stop q, j dʑ, ñ ɲ, ŋ ŋ, y j. At the end of a word b is p and j is voiceless, tɕ. Stress is not described: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Anjam
 alias = anjam
 script = Latn

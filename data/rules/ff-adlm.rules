@@ -1,5 +1,4 @@
 // Fulah in the Adlam alphabet. Each letter stands for one letter of the Latin spelling, which ff reads, with its numbers and its stress.
-// Sources: Wikipedia "Adlam script"; the character names of the Unicode block Adlam.
 name = Fulah (Adlam)
 alias = ful-adlm
 script = Adlm
@@ -7,7 +6,7 @@ status = unmeasured
 spelling_of = ff
 
 [text]
-// the thousands sign of Adlam numbers (Unicode CLDR, ff_Adlm)
+// the thousands sign of Adlam numbers
 [⹁٬] > 0 / {digit}_{digit}{digit}{digit}~{digit}
 
 [classes]

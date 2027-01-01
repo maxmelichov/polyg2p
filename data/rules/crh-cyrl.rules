@@ -1,6 +1,5 @@
-// Crimean Tatar in Cyrillic (the alphabet of 1938, still used in Crimea). Phonology and sources as in crh.rules; the reading
-// rules of о у ё ю я е from the correspondence table in en.wikipedia.org/wiki/Crimean_Tatar_alphabet: о у are ö ü in the first
-// syllable of a soft word (оксюз øksyz, кунь kyn), ё ю are ö ü after a consonant.
+// Crimean Tatar in Cyrillic (the alphabet of 1938, still used in Crimea). Phonology and sources as in crh.rules; о у are ö ü in the first syllable of a soft word
+// (оксюз øksyz, кунь kyn), ё ю are ö ü after a consonant.
 name = Crimean Tatar (Cyrillic)
 alias = crh-cyrl-ua crh-ru
 script = Cyrl

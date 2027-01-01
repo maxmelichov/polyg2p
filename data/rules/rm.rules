@@ -1,19 +1,13 @@
-// Romansh: Rumantsch Grischun, the written standard of 1982, read letter by letter as in its school pronunciation.
-// Sources: Wikipedia "Romansh language" (it describes mainly Sursilvan); Wiktionary (number words, Rumantsch Grischun),
-// Romansh Wikipedia (duatschient, traimilli, milliuns, milliardas). What is
-// special to Rumantsch Grischun is from general knowledge.
-// tg and ch before a o u are t͡ɕ, ch before e i is k, g before e i d͡ʑ, tsch t͡ʃ, gl ʎ and gn ɲ, z t͡s; s before a consonant is ʃ ʒ; final voiced
-// consonants lose their voice. sch between vowels is ʒ (it is ʃ in some words). Weak a is ɐ, weak e ə; e o are open under stress.
+// Romansh: Rumantsch Grischun, the written standard of 1982, read letter by letter as in its school pronunciation. What is special to Rumantsch Grischun is from
+// general knowledge.
+// tg and ch before a o u are t͡ɕ, ch before e i is k, g before e i d͡ʑ, tsch t͡ʃ, gl ʎ and gn ɲ, z t͡s; s before a consonant is ʃ ʒ; final voiced consonants lose
+// their voice. sch between vowels is ʒ (it is ʃ in some words). Weak a is ɐ, weak e ə; e o are open under stress.
 // Stress: penult after a vowel, last after a consonant, but the weak endings -el -en -er -esch are not stressed.
 // Vowel length, automatic before r and voiced consonants, is not written. The five regional written languages are not modelled.
-// Numbers: the Wiktionary translations of the English number words for Rumantsch Grischun (tschintg, otg, diesch,
-// ventg); Chan's list is of another variety. Hundreds above 200, milliun and milliarda by the same pattern.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
 name = Romansh
 alias = roh rm-ch rumantsch
 status = indicative
 script = Latn
-gold = wikt_rm
 decimal = comma
 minus = minus
 dot = punct
@@ -238,7 +232,6 @@ il la ils las in ina da dal dals dad en cun per che ch' e ed a al als ma sa ta a
 $ = dollars
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilometer, kilometers
 m = meter, meters
 cm = centimeter, centimeters

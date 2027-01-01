@@ -1,10 +1,8 @@
 // Eastern Karaboro (Kar; Burkina Faso, Côte d'Ivoire).
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Karaboro" (archive.org, rosettaproject_xrb_ortho-1: every letter with its phoneme, tone signs); the phonology in French in
-// rosettaproject_xrb_phon-1 (sounds and variants); French Wikipedia "Karaboro oriental"; numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Eastern Karaboro".
 // c j are kʲ ɡʲ, h is the glottal stop ʔ, tilde = nasal vowel, double vowels are long. e stands for /e/ and for the more central /ə/: e is written.
 // Tone signs before the word: ʼ high, - low, no sign mid or rising. The tone goes on the first vowel. A sign at the end of a word is not read.
 // Numbers go by twenties and two hundreds; those between the round ones above 100 are put together from the same parts.
-// 0 and the numbers above 19,999 are read in French; this is our choice, no source for the language says so.
+// 0 and the numbers above 19,999 are read in French; this is our choice.
 name = Eastern Karaboro
 alias = karaboro kar-xrb
 script = Latn

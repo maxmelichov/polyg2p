@@ -1,5 +1,5 @@
-//! polyg2p writes no symbol that docs/symbols.tsv does not list for the language (docs/espeak-compatibility.md). The file is written by
-//! tools/espeak_compat.py from 10,000 sentences for each language; here the sentences that the other tests keep are read.
+//! polyg2p writes no symbol that docs/symbols.tsv does not list for the language (docs/espeak-compatibility.md). The file is from 10,000 sentences for each
+//! language; here the sentences that the other tests keep are read.
 use polyg2p::{G2p, Lang};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 use unicode_normalization::UnicodeNormalization;
@@ -8,7 +8,7 @@ fn file(name: &str) -> String {
     std::fs::read_to_string(format!("{}/{name}", env!("CARGO_MANIFEST_DIR"))).unwrap()
 }
 
-/// The letters and marks of a reading: affricates in two symbols, no punctuation, as `clean` of tools/espeak_compat.py has them.
+/// The letters and marks of a reading: affricates in two symbols, no punctuation.
 fn symbols(ipa: &str) -> BTreeSet<char> {
     let raw = ipa.replace('ʧ', "tʃ").replace('ʤ', "dʒ").replace('ʦ', "ts").replace('ʣ', "dz").replace("t̺ʃ", "tʃ").replace("d̺ʒ", "dʒ");
     raw.nfd().filter(|&c| c.is_alphanumeric() || ('\u{300}'..='\u{36f}').contains(&c) || "˞˥˦˧˨˩↑↓→↗↘".contains(c)).collect()

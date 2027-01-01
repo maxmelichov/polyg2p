@@ -1,11 +1,9 @@
 // Northern Dagara (Dano; Burkina Faso), the spelling of the Sous-commission du dagara of 1998.
-// Sources, read 2026-12-23: https://en.wikipedia.org/wiki/Dagaare_language and https://fr.wikipedia.org/wiki/Dagaare: the alphabet of Burkina Faso, the table of sounds, the tone marks (acute ˥, grave ˩, none for the middle tone), the tilde for a nasal vowel.
-// ɩ ʋ are ɪ ʊ, c j t͡ɕ d͡ʑ, ŋm ŋ͡m, ʼh ʼl ˀh ˀl as in the table of sounds, ʼw ˀw after them; ɓ is ɓ and ƴ ˀj, the values these letters of the alphabet of
-// Burkina Faso have in https://en.wikipedia.org/wiki/Northern_Birifor_language ; the Dagara pages do not name them. A vowel written twice is long.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Dagaare-Northern.htm (C. Mills), counting by twenties: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 with two nɩ and what follows a hundred are
-// our guess.
+// Letters and sounds: acute ˥, grave ˩.
+// ɩ ʋ are ɪ ʊ, c j t͡ɕ d͡ʑ, ŋm ŋ͡m, ʼh ʼl ˀh ˀl as in the table of sounds, ʼw ˀw after them; the Dagara pages do not name them. A vowel written twice is long.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 39 with two nɩ and what follows a hundred are our guess.
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Northern Dagara
 alias = dagara dagara-nord

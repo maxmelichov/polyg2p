@@ -1,12 +1,9 @@
 // Shuar (Ecuador), Latin spelling: a e i u, ch j k m n p r s sh t ts w y.
-// Sources: Wikipedia "Shuar language" and "Idioma shuar" (es; sounds after Turner 1958, e for ɨ); native-languages.org, "Shuar
-// Pronunciation and Spelling Guide" (letter values: e is ɨ, j is h, r as in Spanish pero).
 // n before k and ng are ŋ. A line under a vowel is a nasal vowel, which most texts do not write. Doubled vowels are long.
 // Stops after a nasal are left voiceless: the sources have both (páŋgi, but uncúri).
 // The accent is set where it is written (é), else no mark: no source gives a rule.
 // Letter names: Spanish.
-// Numbers: 1 to 4 from the traditional count to ten in R. H. Gleason (Chan's "Numeral Systems of the World's Languages"); he says that Spanish
-// numbers are used now, so from 5 on they are Spanish.
+// Numbers: he says that Spanish numbers are used now, so from 5 on they are Spanish.
 name = Shuar
 alias = jivaro shuar-chicham jiv-ec
 status = unmeasured

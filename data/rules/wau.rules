@@ -1,15 +1,11 @@
-// Wauja (Waurá, Upper Xingu, Brazil) in the spelling of the village school: x (or tx) = [t͡ʃ], j = [ʐ], o = [ɨ], g = [ɢ], ai ei au
-// diphthongs, a doubled vowel long, tilde or n before a consonant or at the end = nasal vowel, y before a nasal vowel = [ɲ].
-// Stress: a written accent, else a diphthong in the last syllable, else the last syllable but one (many words of two syllables
-// have it on the last, which the spelling shows only when the accent is written).
-// Sources: A. V. Postigo, "Língua Wauja (Arawak): uma descrição fonológica e morfossintática", UNESP 2014 (4.6 spelling, 4.1 sounds,
-// 4.3 stress); Wikipedia "Wauja language". The variants [b pʰ tʰ kʰ z ʂ β] are free and not written.
-// Numbers: 1 to 10 (Postigo, pp. 187-188, as given by Portuguese Wikipedia "Língua uaurá", which also has the letter table with ỹ ɲ); above ten, where words
-// are rarely used, Portuguese is read: our choice.
+// Wauja (Waurá, Upper Xingu, Brazil) in the spelling of the village school: x (or tx) = [t͡ʃ], j = [ʐ], o = [ɨ], g = [ɢ], ai ei au diphthongs, a doubled vowel
+// long, tilde or n before a consonant or at the end = nasal vowel, y before a nasal vowel = [ɲ].
+// Stress: a written accent, else a diphthong in the last syllable, else the last syllable but one (many words of two syllables have it on the last, which the
+// spelling shows only when the accent is written). The variants [b pʰ tʰ kʰ z ʂ β] are free and not written.
+// Numbers: 1 to 10; above ten, where words are rarely used, Portuguese is read: our choice.
 name = Wauja
 alias = waura waurá wauja
 script = Latn
-gold = wau_latn_broad
 status = indicative
 decimal = vírgula
 numbers = pt

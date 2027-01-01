@@ -1,9 +1,8 @@
 // Helong, western tip of Timor and Semau, Indonesia.
-// Sources: M. Balle and S. Cameron, "The interplay of quantifiers and number in Helong grammar", in "Number and quantity in East Nusantara" (Australian National University, 2014): table of the
-// consonants and vowels with their letters (ng ŋ, ʼ ʔ, y j; r w c j ny in loans), long and short vowels, the numbers. Wikipedia "Helong language": the numbers.
+// Letters and sounds: ng ŋ, ʼ ʔ.
 // No source opened describes the stress.
 // The spelling hides the stress, and glottal stops that writers leave out.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Helong
 script = Latn
 numbers = id

@@ -1,12 +1,10 @@
 // Epena (Eperara, Saija; Pacific coast of Colombia, also Ecuador and Panama). Two spellings are read: that of Colombia (Harms), pʼ tʼ kʼ aspirated and a hyphen
-// between two vowels = [ʔ], ë = [ə]; and that of Ecuador (epera siapedee 2017), ph th kh aspirated, doubled vowels long, ʼ = [ʔ]. ɨ = [ɨ], j = [h], r = [ɾ], rr = [r],
-// ch = [t͡ʃ], a tilde = nasal.
+// between two vowels = [ʔ], ë = [ə]; and that of Ecuador (epera siapedee 2017), ph th kh aspirated, doubled vowels long, ʼ = [ʔ]. ɨ = [ɨ], j = [h], r = [ɾ], rr =
+// [r], ch = [t͡ʃ], a tilde = nasal.
 // Nasality spreads to the right, as a rule; the texts write the nasal vowels, and only what is written is read.
 // Tone: the language has high, low and falling syllables; the texts write only some high ones, with an acute accent: ˥. No mark means that nothing is known.
-// Sources: fr.wikipedia "Epena saija" (alphabets of Harms 1993 and of Ecuador, letters with sounds), Wikipedia "Eperara language" (sounds, length, tones, harmony).
 // Not shown: [ɸ x ɣ β] for pʰ kʰ g w inside a word.
-// Numbers: 1 to 5 native, from 6 on Spanish, which speakers prefer: P. L. Harms in Numeralbank's copy of Chan's "Numeral Systems of the World's Languages",
-// "Epena-Saija" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Epena-Saija.htm), put into the letters of Colombia.
+// Numbers: 1 to 5 native, from 6 on Spanish.
 name = Epena
 alias = epera eperara saija siapedee
 script = Latn

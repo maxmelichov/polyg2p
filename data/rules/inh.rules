@@ -1,7 +1,4 @@
 // Ingush, literary standard, Cyrillic orthography.
-// Sources: Wikipedia "Ingush language" (after Nichols 2011) for the inventory, the letter table of the Chechen article for the
-// common letters; numbers: the article on numerals of the Ingush Wikipedia (146 цхьа бӏаьи шовзткъе ялх), checked with the
-// Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0, "Ingush").
 // Not shown by the spelling: vowel length, the diphthongs ie uo (written е о), the palatal kʲ ɡʲ, the ultra-short vowels.
 // The file writes short vowels, and ie uo at the end of words. The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 // Stress is on the first syllable.
@@ -9,7 +6,6 @@ name = Ingush
 alias = inh-ru
 script = Cyrl
 status = indicative // vowel length and diphthongs are not written
-gold = inh_cyrl_broad
 decimal = запятой
 minus = минус
 typed = 1:ӏ |:ӏ

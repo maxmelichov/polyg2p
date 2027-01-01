@@ -1,16 +1,10 @@
 // Nyah Kur (Thailand), Thai letters in the spelling of the Royal Society of Thailand.
-// Sources: Thai Wikipedia "ภาษาญัฮกุร", which gives the letter, vowel and voice tables of the Society's manual (2016): one value for every
-// letter, บ ด are p t at the end of a syllable, ซ is ç there, ฮ + sonorant is voiceless, ฮึ before a consonant is a nasal syllable of the
-// same place, a short vowel without a final consonant ends in ʔ, ʔ is written after a long vowel, ่ over the end of a syllable is the low,
-// breathy voice; English Wikipedia "Nyah Kur language" (consonants, breathy vowels).
 // The vowel written แ is æ in the manual, ɛ in other descriptions. No stress is described.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyah Kur" (M. Jenny), written by the same tables.
 // The list has no zero: the Thai word is read.
 name = Nyah Kur
 alias = nyahkur chaobon cbn-th
 script = Thai
 thousands = ,
-gold = cbn_thai_broad
 status = indicative
 
 [classes]

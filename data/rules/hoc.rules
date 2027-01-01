@@ -1,9 +1,7 @@
 // Ho (Jharkhand, Odisha), in the Odia script.
-// Sources: Wikipedia "Odia script": the values of the letters, the sign ୍ for a consonant without a vowel; Wikipedia "Ho language", also in Hindi "हो भाषा": five
-// vowels a e i o u, no aspirates; ଅ is o, as in Mundari, its neighbour, in this script (Wikipedia "Mundari language": ମାମୁଅଲାଃ mamuolaḥ); b and ɖ at the end of a word have a ʔ before them; ɳ is n before ʈ ɖ.
 // Length is not in this alphabet and is not written here. No description of word stress was found.
-// Warang Citi, the script made for Ho, is not read: its inherent vowel is a, ɔ or ɛ and is not said in every place, with no sign that tells
-// (Everson, N4259). No source was found for the spelling of Ho in Devanagari.
+// Warang Citi, the script made for Ho, is not read: its inherent vowel is a, ɔ or ɛ and is not said in every place, with no sign that tells (Everson, N4259). No
+// source was found for the spelling of Ho in Devanagari.
 name = Ho
 alias = hoc-orya
 script = Orya
@@ -75,8 +73,7 @@ X > 0
 none
 
 [num]
-// "Numeral Systems of the World's Languages" (E. Chan, Max Planck Institute for Evolutionary Anthropology), "Ho" (A. Pucilowski 2012): the full forms, the short
-// ones before hisi; hundred and thousand from Hindi.
+// the full forms, the short ones before hisi; hundred and thousand from Hindi.
 %main
 // zero is the Odia word
 0: ଶୂନ

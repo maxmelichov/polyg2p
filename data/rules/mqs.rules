@@ -1,15 +1,12 @@
-// West Makian (Moi, Jitine; Makian and Kayoa, North Moluccas) in the spelling of Voorhoeve: t d n l s are dental, f is the bilabial [ɸ], c = [t͡ʃ],
-// j = [d͡ʒ], ny = [ɲ], ng = [ŋ], y = [j], r = the trill [r]; two like vowels are one long one.
-// Sources: C. L. Voorhoeve, "The West Makian language" (Pacific Linguistics D-46, 1982: sounds, letters, stress, numbers); Wikipedia "West Makian
-// language" (sounds); D. A. Lukmana and M. Taha, IJTMER 5/3, 2022 (hundreds and thousands).
-// Stress: the last syllable but one; words with it elsewhere carry an accent in the source, not in daily spelling. The schwa of Indonesian loans is
-// written e like the vowel e and is not told apart. The weak glottal stop before a first vowel is not phonemic: left out.
+// West Makian (Moi, Jitine; Makian and Kayoa, North Moluccas) in the spelling of Voorhoeve: t d n l s are dental, f is the bilabial [ɸ], c = [t͡ʃ], j = [d͡ʒ], ny
+// = [ɲ], ng = [ŋ], y = [j], r = the trill [r]; two like vowels are one long one.
+// Stress: the last syllable but one; words with it elsewhere carry an accent in the source, not in daily spelling. The schwa of Indonesian loans is written e
+// like the vowel e and is not told apart. The weak glottal stop before a first vowel is not phonemic: left out.
 // Above 9999 the pattern of the thousands is carried on (calan au ainyé): the sources end at 9000, but give juta for a million.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = West Makian
 alias = jitine mqs-id makian-barat
 script = Latn
-gold = mqs_latn_broad
 thousands = .
 numbers = id
 decimal = koma

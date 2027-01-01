@@ -1,14 +1,11 @@
 // Rakhine (Arakanese; Rakhine State, Myanmar), Burmese script. The spelling is the Burmese one, the sounds are not.
-// Sources: https://en.wikipedia.org/wiki/Rakhine_language (sounds; table of the differences from Burmese after Okell 1995; clusters
-// with ɹ; less voicing); https://en.wiktionary.org/wiki/Module:rki-pron (every initial and rhyme).
-// The two agree but for a few rhymes. Followed here: -an -am ɛɴ, -at -ap ɛʔ (Wiktionary; the page has aʔ in its examples and
-// lists ɛɴ ɛʔ among the Rakhine rhymes); -in ɪɴ, -un -uṃ ʊɴ (the page; Wiktionary eɪɴ oʊɴ).
+// The two agree but for a few rhymes. Followed here: -an -am ɛɴ, -at -ap ɛʔ (the page has aʔ in its examples and lists ɛɴ ɛʔ among the Rakhine rhymes); -in ɪɴ,
+// -un -uṃ ʊɴ (the page).
 // ေ is i, -aññ e, -ay ဲ e, -ak ɔʔ, -aṅ ɔɴ, -ac aɪʔ, ြ ɹ, ရှ hɹ; i and u after a nasal are eɪɴ oʊɴ (နီ neɪɴ); ွား ɔ.
 // Notation as for Burmese: the tone behind the syllable, low ˨, high ˥, creaky ˥˧ with a creaky vowel; none before ʔ and on ə.
-// A bare consonant inside a word is ə (လခ ləkʰa̰), at its end a̰. Texts have no spaces between words: a particle inside a run
-// (က, မ) is read with ə too. No voicing between words is written; the page says it is rarer than in Burmese.
-// Numbers: M. Sangma in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to a thousand; the words for ten
-// thousand to a million are the Burmese ones (Unicode CLDR), not confirmed for Rakhine.
+// A bare consonant inside a word is ə (လခ ləkʰa̰), at its end a̰. Texts have no spaces between words: a particle inside a run (က, မ) is read with ə too. No
+// voicing between words is written; the page says it is rarer than in Burmese.
+// Numbers: the words for ten thousand to a million are the Burmese ones, not confirmed for Rakhine.
 name = Rakhine
 alias = arakanese
 script = Mymr

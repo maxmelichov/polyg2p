@@ -1,6 +1,5 @@
-// Patep (Mumeng group, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: K. Adams and L. Lauck, "A tentative phonemic statement of Patep" (1975; Rosetta Project, archive.org: table of phonemes, sounds and letters); "Dialect survey of the Mumeng dialect chain" (Pacific Linguistics A-63: ɨ, c, the
-// prenasalised stops); Wikipedia "Patep language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Patep" (L. Vissering, 2005). b d g are mb nd ŋɡ (mp nt ŋk at the end of a word), v β, x ɣ, z ndz, c ʔ, ɨ a short ə, ng ŋ; ê ô are e o, e o are ɛ ɔ.
+// Patep (Mumeng group, Morobe Province, Papua New Guinea), the spelling of the New Testament. b d g are mb nd ŋɡ (mp nt ŋk at the end of a word), v β, x ɣ, z
+// ndz, c ʔ, ɨ a short ə, ng ŋ; ê ô are e o, e o are ɛ ɔ.
 // y or i after a consonant and before a vowel marks a palatal one, w or u a rounded one. Double vowels are long.
 name = Patep
 alias = patep mumeng-patep

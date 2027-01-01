@@ -1,7 +1,6 @@
 // Nobonob or Garuh (Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: XPF Corpus, "Nobonob" (after U. Aeschliman 1992, organised phonology data: each letter, length, the glottal sound of q); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Nobonob" (U. and V. Aeschliman, 2011: consonant chart, words in IPA:
-// laippu, aɗit, ewam).
-// Four series of stops: p t k, long pː tː kː written p̱ ṯ ḵ, b d ɡ, and implosive ɓ ɗ ɠ written q ḏ g̱. q after a vowel or a nasal is ʔ. Vowels written twice are long; other pairs are two vowels.
+// Four series of stops: p t k, long pː tː kː written p̱ ṯ ḵ, b d ɡ, and implosive ɓ ɗ ɠ written q ḏ g̱. q after a vowel or a nasal is ʔ. Vowels written twice are
+// long; other pairs are two vowels.
 // Stress is not described in the sources opened.
 // Digits are read in Tok Pisin.
 name = Nobonob

@@ -1,9 +1,8 @@
 // Taupota (north coast of Milne Bay Province, Papua New Guinea), the spelling chosen by the speakers in 2001 and used in the New Testament.
-// Sources: C. Easton, "Discourses of orthography development: community-based practice in Milne Bay" (doctoral thesis, La Trobe University, 2007: 5.3 sounds of each village, 5.6 variants, 9.2 the letters chosen
-// for Taupota); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Taupota" (M. Keila).
-// gh is ɣ against g ɡ, an apostrophe ʔ, kw gw rounded, r ɾ, e o are ɛ ɔ, y is j (also the glide written between i or u and another vowel). s and j stand for t and d before i, and in loanwords.
+// gh is ɣ against g ɡ, an apostrophe ʔ, kw gw rounded, r ɾ, e o are ɛ ɔ, y is j (also the glide written between i or u and another vowel). s and j stand for t
+// and d before i, and in loanwords.
 // Stress is left out by the source: none is marked.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Taupota
 alias = taupota
 script = Latn

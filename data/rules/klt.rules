@@ -1,7 +1,7 @@
 // Nukna (Morobe Province, Papua New Guinea), the spelling of the Bible translation.
-// Source: Wikipedia "Nukna language" (sounds with their letters: ᵐb mb, ⁿd nd, ᵑɡ ngg, ŋ ng, j y, ʌ á; e as ɛ before final t and as eʌ before k; diphthongs).
+// Letters and sounds: ᵑɡ ngg, ŋ ng, ʌ á.
 // ng is ŋ, ngg ŋɡ. Prenasalised stops stand only between vowels. Stress is not described in the source.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Nukna
 alias = nukna komutu
 script = Latn

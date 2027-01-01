@@ -80,7 +80,6 @@ const ES: UnitLang = UnitLang {
         "kg/m³=kilogramo por metro cúbico,kilogramos por metro cúbico",
         "m/s²=metro por segundo al cuadrado,metros por segundo al cuadrado",
         "l/100 km=litro por cien kilómetros,litros por cien kilómetros",
-        // (tools/cldr_unit_rows.py)
         "t=*una tonelada,toneladas",
         "ha=*una hectárea,hectáreas",
         "W=vatio,vatios",
@@ -166,7 +165,6 @@ const FR: UnitLang = UnitLang {
         "kg/m³=kilogramme par mètre cube,kilogrammes par mètre cube",
         "m/s²=mètre par seconde carrée,mètres par seconde carrée",
         "l/100 km=litre pour cent kilomètres,litres pour cent kilomètres",
-        // (tools/cldr_unit_rows.py)
         "t=*une tonne,tonnes",
         "W=watt,watts",
         "V=volt,volts",
@@ -246,7 +244,6 @@ const IT: UnitLang = UnitLang {
         "kg/m³=*un chilogrammo per metro cubo,chilogrammi per metro cubo",
         "m/s²=*un metro al secondo quadrato,metri al secondo quadrato",
         "l/100 km=*un litro ogni cento chilometri,litri ogni cento chilometri",
-        // (tools/cldr_unit_rows.py)
         "t=*una tonnellata,tonnellate",
         "ha=*un ettaro,ettari",
         "W=*un watt,watt",
@@ -328,7 +325,6 @@ const PT: UnitLang = UnitLang {
         "kg/m³=quilograma por metro cúbico,quilogramas por metro cúbico",
         "m/s²=metro por segundo ao quadrado,metros por segundo ao quadrado",
         "l/100 km=litro por cem quilómetros,litros por cem quilómetros",
-        // (tools/cldr_unit_rows.py)
         "t=*uma tonelada,toneladas",
         "W=watt,watts",
         "V=volt,volts",
@@ -372,7 +368,6 @@ const CA: UnitLang = UnitLang {
         "mm=mil·límetre,mil·límetres",
         "mg=mil·ligram,mil·ligrams",
         "°F=grau Fahrenheit,graus Fahrenheit",
-        // (tools/cldr_unit_rows.py)
         "dl=decilitre,decilitres",
         "µg=microgram,micrograms",
         "t=tona,tones",
@@ -514,7 +509,6 @@ const RO: UnitLang = UnitLang {
         "ha=hectar,hectare,de hectare",
         "kWh=kilovat oră,kilovați oră,de kilovați oră",
         "MWh=megavat oră,megavați oră,de megavați oră",
-        // (tools/cldr_unit_rows.py)
         "dl=decilitru,decilitri,de decilitri",
         "t=tonă,tone,de tone",
         "W=watt,wați,de wați",

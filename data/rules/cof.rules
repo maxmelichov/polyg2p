@@ -1,9 +1,6 @@
-// Tsafiki (Tsa'fiki, Colorado), the language of the Tsáchila of Ecuador, in the spelling of school books and of the Declaration of
-// Human Rights.
-// Sources: Wikipedia "Tsafiki language" (sounds, allophones); XPF Corpus, "Colorado" (Cohen Priva et al.; letter values, after Moore 1966 and
-// Dickinson 2011); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; R. H. Gleason: numbers to 100).
-// A vowel with a following n of the same syllable is a nasal vowel. s and ts are ʃ and t͡ʃ before i and u. b and d are implosive or
-// preglottalized between vowels. ' is written ʔ here; Curnow and Liddicoat take it for a former aspiration.
+// Tsafiki (Tsa'fiki, Colorado), the language of the Tsáchila of Ecuador, in the spelling of school books and of the Declaration of Human Rights.
+// A vowel with a following n of the same syllable is a nasal vowel. s and ts are ʃ and t͡ʃ before i and u. b and d are implosive or preglottalized between
+// vowels. ' is written ʔ here; Curnow and Liddicoat take it for a former aspiration.
 // Stress is written only where the spelling has an accent. Not shown: voiced k (sources differ on where), devoiced vowels.
 name = Tsafiki
 alias = tsafiki tsachila colorado cof-ec

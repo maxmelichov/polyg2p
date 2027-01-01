@@ -1,12 +1,10 @@
 // Ledo Kaili (Palu, Central Sulawesi, Indonesia), Latin orthography.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Ledo_Kaili_language: the consonants, and "Writing and orthography": the spelling follows the Indonesian rules of 1975, c t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ, y j, ʼ ʔ between
-// like vowels; f q x stand in loans. mp nt mb nd nj ngg are single prenasalised stops, given as nasal and stop. e is ɛ or e: e here.
+// Letters and sounds: c t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ. mp nt mb nd nj ngg are single prenasalised stops, given as nasal and stop. e is ɛ or e: e here.
 // v is v; the number list has β.
-// Stress: "word-level stress on the penultimate syllable"; the secondary stress is not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kaili-Ledo.htm (D. Evans): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there, spelled with these letters here. 300 to 900 and
-// 3000 to 9000 are built like the tens (talu- pata- lima-), and what follows them stands behind without a joining word: our guess.
+// Stress: "word-level stress on the penultimate syllable"; the secondary stress is not shown. 300 to 900 and 3000 to 9000 are built like the tens (talu- pata-
+// lima-), and what follows them stands behind without a joining word: our guess.
 // No word for zero was found.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Ledo Kaili
 alias = kaili ledo kaili-ledo
 script = Latn

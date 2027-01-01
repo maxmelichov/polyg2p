@@ -1,13 +1,10 @@
 // Bafut (Bufe; North West Cameroon), the orthography on the general alphabet.
-// Sources: P. N. Tamanji, "A descriptive grammar of Bafut" (manuscript of the Afranaph Project, chapter 1: consonant and vowel charts, r only between vowels, ʔ, long vowels,
-// syllabic nasals, two tones); Wikipedia "Bafut language" (alphabet with gh, ŋy, ts, ʼ), French Wikipedia "Bafut (langue)" (doubled vowels long),
-// "General Alphabet of Cameroon Languages" (value of the letters).
-// The alphabet has fewer letters than Tamanji has sounds: j is read d͡ʒ (his ʒ and d͡ʒ), s and ts are read s t͡s (also where he has ʃ and t͡ʃ), kh k͡x. ŋy and ny
-// are his one palatal nasal ɲ; no source at hand says so of ŋy in words.
+// j is read d͡ʒ (his ʒ and d͡ʒ), s and ts are read s t͡s (also where he has ʃ and t͡ʃ), kh k͡x. ŋy and ny are his one palatal nasal ɲ; no source at hand says so
+// of ŋy in words.
 // A written tone mark is read (˥ acute, ˩ grave, ˧ macron, contours); a syllable without a mark gets no sign.
-// Numbers: J. Mfonyam in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bafut", in the orthography; ŋ̀kâm, a million, from Tamanji. The list has no link behind 100 and 1000:
-// the parts follow each other; hundreds and thousands from 3 on follow the pattern of 200 and 2000.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: ŋ̀kâm, a million. The list has no link behind 100 and 1000: the parts follow each other; hundreds and thousands from 3 on follow the pattern of 200
+// and 2000.
+// 0 is read in English; this is our choice.
 name = Bafut
 alias = bfd-cm bufe bɨfɨɨ̀
 script = Latn

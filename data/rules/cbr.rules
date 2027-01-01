@@ -1,11 +1,8 @@
 // Kakataibo (Cashibo-Cacataibo, Peru), in the SIL spelling (c qu cu x ë ') and the official alphabet of 2009 (k ku x ë ').
-// Sources: Wikipedia "Kakataibo language" (sounds after Zariquiey 2018); native-languages.org, "Cashibo Pronunciation and Spelling Guide" (letter
-// by letter); C. González, "Laryngeals and prosody in Panoan" (' is a phoneme at the start of a word); R. Zariquiey, "The interaction of tone and
-// stress in Kashibo-Kakataibo" (abstract).
-// Zariquiey finds no rounded vowels: o is ɤ and u is ɯ; ë is ɨ. b is β, x is ʂ, cu before a vowel is kʷ.
+// o is ɤ and u is ɯ; ë is ɨ. b is β, x is ʂ, cu before a vowel is kʷ.
 // n after a vowel and not before one: the vowel is nasal (guide).
 // Stress depends on weight, on the word class and on suffixes with a tone of their own, so it is marked only where an accent is written.
-// Numbers: 1 achúshi and 2 rabë́ (R. Zariquiey in Chan's "Numeral Systems of the World's Languages"); from three on the Spanish words, which speakers have taken over.
+// Numbers: 1 achúshi and 2 rabë́; from three on the Spanish words, which speakers have taken over.
 name = Kakataibo
 alias = cashibo cashibo-cacataibo cacataibo
 script = Latn

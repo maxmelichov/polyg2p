@@ -1,7 +1,4 @@
 // Mahasu Pahari, Mahasui, with Keonthali and Baghati (Shimla, Solan), in Devanagari.
-// Sources: Wikipedia "Mahasu Pahari" (table of sounds: ʃ beside s, ɭ, ɳ, dentals, few voiced aspirates); G. A. Grierson, "Linguistic Survey of India" IX part 4 (1916), pages 375 to 377, 496, 559, 560:
-// a "is generally sounded like the o in hot", ai is a long ä, h and the aspiration of gh jh dh bh are often lost (as the books now write: ऊआ, बऊत, पाई), the last
-// inherent vowel is silent; "Numeral Systems of the World's Languages" (E. Chan), "Pahari-Mahasu" (2021): the numbers, with ɔ for अ and औ.
 // The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
 // ल़ is ɭ. Some words have ts dz for च ज, which the books do not mark: they are read t͡ʃ d͡ʒ. No source for the stress; tone is not described.
 name = Mahasu Pahari

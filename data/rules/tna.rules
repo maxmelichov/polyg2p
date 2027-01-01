@@ -1,14 +1,9 @@
-// Tacana (Bolivia), in the Spanish-based spelling of the SIL books and of the Universal Declaration of Human Rights: c and qu are [k], cu
-// before a vowel [kʷ], hu before a vowel [w], j [h], dh [ð], ts [t͡s]; d' (dy in the alphabet of the Tacana institute at Tumupasa) is
-// the affricate [d͡ʑ]. Four vowels a e i u; o is in loans. The glottal stop (at the start of words, in a few words between vowels) is
-// not written and not added.
-// Sources: Wikipedia "Tacana language" (sounds); Intercontinental Dictionary Series, "Tacana" (M. R. Key; phonemic forms, compared with
-// the spelling: d'ei, dh, ecuana, mahue, cuana); a 2020 article in Con-Sciencias Sociales (UCB) on the affricates of Maropa, with
-// Tacana words in phonetic writing (dy, ts, ch).
-// I. and J. Ottaviano, "Diccionario tacana-castellano" (SIL 1989, page vi: the alphabet, h beside u).
-// No source states a stress rule: only a written accent is marked. No source states the letter values in one table. ai, ei, ui are taken as one syllable, as in the relative Maropa (same article).
-// Numbers: 1 to 6 (W. Adelaar in E. Chan, "Numeral Systems of the World's Languages"; from three on loans from Aymara). The native words above six are not in the
-// source: Spanish ones are read, a choice of this file.
+// Tacana (Bolivia), in the Spanish-based spelling of the SIL books and of the Universal Declaration of Human Rights: c and qu are [k], cu before a vowel [kʷ], hu
+// before a vowel [w], j [h], dh [ð], ts [t͡s]; d' (dy in the alphabet of the Tacana institute at Tumupasa) is the affricate [d͡ʑ]. Four vowels a e i u; o is in
+// loans. The glottal stop (at the start of words, in a few words between vowels) is not written and not added.
+// No source states a stress rule: only a written accent is marked. No source states the letter values in one table. ai, ei, ui are taken as one syllable, as in
+// the relative Maropa.
+// Numbers: 1 to 6 (from three on loans from Aymara). The native words above six are not in the source: Spanish ones are read, a choice of this file.
 name = Tacana
 alias = tna-bo
 script = Latn
@@ -41,7 +36,7 @@ f > f
 g > ɡ
 gu > ɡ / _[eiéí]
 h > 0
-// "the sound of v and of h is the same, as the sounds beside it ask" (Ottaviano): a weak [w] after u
+// "the sound of v and of h is the same, as the sounds beside it ask": a weak [w] after u
 h > w / u_{V}
 hu > w / _{V}
 i > i

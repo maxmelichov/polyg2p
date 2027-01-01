@@ -1,6 +1,4 @@
 // Old Saxon (the language of the Heliand, 9th century), in normalised spelling (ā or â, ƀ, đ) and in plain spelling.
-// Sources: F. Holthausen, "Altsächsisches Elementarbuch" (1899), § 38 to 67 (the sound of each letter); German Wikipedia "Altsächsische Sprache",
-// "Aussprache" (vowels and diphthongs). Checked against the dev part of osx_latn_broad and wikt_osx.
 // What the spelling does not show, and what this file does:
 // - length: marked vowels are long; without marks a vowel is short, except in the stems that are always long
 //   (hus, up, wif, lik, thin, god, nod) which are given as contexts
@@ -10,14 +8,10 @@
 // - b between vowels stands for ƀ: the stop was only at the start, after m and doubled (§ 244)
 // - c is k, also before e i (rīceo, biscop); [ts] only in Latin loans as krūci (§ 49)
 // - h is [x] before consonants and at the end; hw hl hr hn keep the [x] or [h]
-// Numbers: the Wiktionary entries (ên … ahtotein, niguntein, twêntig … sehstig, antsivuntig, antahtotig, antniguntig,
-// hunderod, thūsund) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
-// numerals.
 name = Old Saxon
 alias = old-saxon
 script = Latn
 thousands = ,
-gold = osx_latn_broad wikt_osx
 minus = min
 
 [classes]

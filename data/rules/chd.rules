@@ -1,10 +1,7 @@
 // Highland Oaxaca Chontal (San José Chiltepec, San Lucas Ixcotepec; Mexico) in the practical spelling: ƚ = [ɬ], ƚ' = [t͡ɬʼ], f' ts' ch' and c' (qu') ejective,
 // other ' = [ʔ], jn = a voiceless nasal at the place of the next consonant, ju before a vowel = [ʍ], x = [ʃ], j = [h], c qu = [k].
 // hu before a vowel is read [w] as in Spanish spelling: the table of the source has the sound but not the letters.
-// Stress: written accents only. The rule for unmarked words was not found.
-// Sources: Wikipedia "Highland Oaxaca Chontal" (table of sounds and letters after Langdon 1996, ejectives, the voiceless nasal); Numeralbank copy of Chan's
-// "Numeral Systems of the World's Languages", "Chontal-Highland-Oaxaca" (V. Waterhouse: ' is both the glottal stop and the ejective; numbers by twenties to 100, 200, 1000, 2000,
-// put into the spelling of the texts). All other numbers are read in Spanish; zero is Spanish.
+// Stress: written accents only. The rule for unmarked words was not found. All other numbers are read in Spanish; zero is Spanish.
 name = Highland Oaxaca Chontal
 alias = chontal-oaxaca tequistlatec chd-mx
 script = Latn

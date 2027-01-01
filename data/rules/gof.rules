@@ -1,20 +1,15 @@
-// Gofa (Gofa Zone, Ethiopia) in the Latin orthography.
-// Source: https://academicjournals.org/journal/JLC/article-full-text-pdf/01E005347595.pdf
-// (Woldemariam 2014, the Latin orthography made for Wolaytta, Gamo, Gofa and Dawro: table 4 gives the sound of every letter, table 1 the consonants of
-// each language), read 2026-12-23. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the
-// apostrophe) ʔ; two vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
-// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read
-// as well. The tone accent is not in the spelling and not shown; no stress is marked.
-// dz: the article gives the sound to Gamo alone; the number list below has it in Gofa too (3), so it is read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gofa-Ethiopia.htm (1 to 2000, in IPA). miiloone "million" is named there as
-// a borrowed word. No word for zero was found. -nne "and" behind xeeta, mukula and miiloone is by analogy
-// with the tens and with Wolaytta.
-// The Ethiopic script (the published Bible texts are in it): https://ru.wikipedia.org/wiki/Гамо-гофа-дауро has the table of the letters with the orders u i a e - o. The first order, not
-// in the table, is e: ታማነ támmanné "ten and", ነ -ne, in the number list for Gofa. The sixth is i or no vowel: እቻሹ ʔit͡ʃt͡ʃáʃa 5, ሆስፑን hósppuna 8, ናምኡ namʔu 2; አ and ሀ are ʔa and ha (ሀኖ, the hano ሃኖ of Gamo).
-// Where it is no vowel follows the published text in Gamo, the nearest relative, which writes i with the third order: at the end of a word behind y n s th, inside behind y n s r m l between VC and CV
-// (እርብቃ ʔirbikʼa, Gamo ኢርቢቃ; ግድ ɡidi); እስ issi, ቃስ qassi come out without their i. ꬃ ꬍ ꬓ are the th dh dz of the Latin orthography (ሄꬑ heed͡zd͡zu 3).
+// Gofa (Gofa Zone, Ethiopia) in the Latin orthography. c x q ph are ejectives; x is sʼ here where Wolaytta has tʼ; th is t͡s, dh ɗ, 7 (or the apostrophe) ʔ; two
+// vowels are a long one. Doubled consonants are long (the digraph twice or its first letter twice).
+// v, ny, zh stand in borrowed words; nh, a nasal sign "not clear" to the source, is read as a nasal h. ts, the spelling the source proposes for th, is read as
+// well. The tone accent is not in the spelling and not shown; no stress is marked. dz: the article gives the sound to Gamo alone; the number list below has it in
+// Gofa too (3), so it is read. No word for zero was found. -nne "and" behind xeeta, mukula and miiloone is by analogy with the tens and with Wolaytta. The first
+// order, not in the table, is e: ታማነ támmanné "ten and", ነ -ne, in the number list for Gofa. The sixth is i or no vowel: እቻሹ ʔit͡ʃt͡ʃáʃa 5, ሆስፑን hósppuna 8, ናምኡ
+// namʔu 2; አ and ሀ are ʔa and ha (ሀኖ, the hano ሃኖ of Gamo).
+// Where it is no vowel follows the published text in Gamo, the nearest relative, which writes i with the third order: at the end of a word behind y n s th,
+// inside behind y n s r m l between VC and CV (እርብቃ ʔirbikʼa, Gamo ኢርቢቃ; ግድ ɡidi); እስ issi, ቃስ qassi come out without their i. ꬃ ꬍ ꬓ are the th dh dz of the
+// Latin orthography (ሄꬑ heed͡zd͡zu 3).
 // This script shows neither long vowels nor long consonants.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Gofa
 alias = goffa
 script = Latn

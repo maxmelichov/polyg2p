@@ -1,12 +1,9 @@
-// Rotuman (Fäeag Rotuạm, Fiji), spelling of C. M. Churchward.
-// Sources: Wikipedia "Rotuman language" (value of every letter, vowels before a high vowel, complete and incomplete phase, stress); Ministry for Pacific
-// Peoples (New Zealand), "Fäeag Rotuạm: Educational Resource" (2022) and "A primer on reading and speaking the Rotuman language" (2024): letters ä å ḁ ö ü with
-// English examples, long vowels with a macron, long and short forms of words, numbers.
+// Rotuman (Fäeag Rotuạm, Fiji), the usual spelling with dots and umlauts.
 // g is ŋ, j t͡ʃ, ạ (ḁ) ɔ, ä and ȧ (å) æ, ö ø, ü y. e and o are ɛ ɔ, but e o when the next syllable has i or u.
-// Stress: the penultimate vowel, or a long last vowel. A word that ends in a consonant is a short (incomplete) form, made after the stress was placed: it
-// keeps the stress on its last syllable, and i e / u o before a lower vowel are j / w there (Rotuạm from Rotuma).
+// Stress: the penultimate vowel, or a long last vowel. A word that ends in a consonant is a short (incomplete) form, made after the stress was placed: it keeps
+// the stress on its last syllable, and i e / u o before a lower vowel are j / w there (Rotuạm from Rotuma).
 // The quality that e and o have in the short form of a word that lost its i or u (fol from folu) is not visible in the spelling.
-// Numbers: the booklet to 99 (short forms after ma "and"); Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) for 100, 200, 2000. No million.
+// Numbers: the booklet to 99 (short forms after ma "and"). No million.
 name = Rotuman
 alias = rotunan faeag-rotuma rtm-fj
 script = Latn

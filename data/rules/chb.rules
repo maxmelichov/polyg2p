@@ -1,14 +1,11 @@
 // Chibcha (Muysca, Muysccubun; Colombia, extinct in the 18th century) in the spelling of the colonial grammars and dictionaries.
-// Sources: Spanish Wikipedia "Idioma muisca" (sounds of M. S. González with the letters that write them, example words); English
-// Wikipedia "Chibcha language" (other analyses: Constenla, Adelaar and Muysken; the numbers).
 // y is ɨ, ch ʂ, z t͡ʂ, b f v β, g ɣ, x s; qu before e i y is k, else ku. No stress is written: no source describes it.
 // The sounds are reconstructed; ch is also held to be t͡ʃ or tʲ, x to be ʂ, z t͡s, and gu before a vowel w.
-// The numbers above 399 are read in Spanish; this is our choice, no source for the language says so.
+// The numbers above 399 are read in Spanish; this is our choice.
 name = Chibcha
 alias = muisca muysca muysccubun
 script = Latn
 numbers = es-419
-gold = chb_latn_broad
 status = indicative
 
 [classes]

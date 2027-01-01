@@ -1,9 +1,9 @@
 // Dedua (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Dedua language" (sounds with the letter of each: ʔ h/c, k͡p kp, ɡ͡b gb, ŋ ng, dʑ dz, j y); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Dedua" (S. Cedar: from five up the
-// Pidgin numbers are used).
-// XPF Corpus, "Dedua" (after S. and B. Ceder 2003): the same letters; the ʔ written h is heard as h.
-// The glottal stop is h before a vowel, where it sounds h, and c after one. ng is ŋ, also before a vowel; ngg is ŋɡ. Stress is not described in the sources opened.
-// 0 and the numbers above 4 are read in Tok Pisin; this is our choice, no source for the language says so.
+// Letters and sounds: ʔ h/c, ɡ͡b gb, ŋ ng.
+// XPF Corpus, "Dedua": the same letters; the ʔ written h is heard as h.
+// The glottal stop is h before a vowel, where it sounds h, and c after one. ng is ŋ, also before a vowel; ngg is ŋɡ. Stress is not described in the sources
+// opened.
+// 0 and the numbers above 4 are read in Tok Pisin; this is our choice.
 name = Dedua
 alias = dedua
 script = Latn

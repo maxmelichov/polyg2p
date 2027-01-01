@@ -1,15 +1,12 @@
-// Miskito in the school spelling of Nicaragua: a i u and long â î û, ng = [ŋ], mh nh ngh lh rh the voiceless sonorants, h at
-// the end of a syllable a devoicing of the vowel, written [h]. e o only in loans. Many texts leave the length mark out.
-// Stress on the first syllable.
-// Sources: Wikipedia "Miskito language" (letters with sounds, stress). Number words: K. Hale in E. Chan, "Numeral Systems of the World's Languages" (count by twenties to 99,
-// then andat 100 and tausin 1000 from English); milian and the phrase for zero are not in that list.
-// 601 to 699, 6,001 to 6,999 and 10,001 to 999,999 are read in Spanish; this is our choice, no source for the language says so.
+// Miskito in the school spelling of Nicaragua: a i u and long â î û, ng = [ŋ], mh nh ngh lh rh the voiceless sonorants, h at the end of a syllable a devoicing of
+// the vowel, written [h]. e o only in loans. Many texts leave the length mark out.
+// Stress on the first syllable. Number words: milian and the phrase for zero are not in that list.
+// 601 to 699, 6,001 to 6,999 and 10,001 to 999,999 are read in Spanish; this is our choice.
 name = Miskito
 alias = miskitu
 script = Latn
 thousands = ,
 numbers = es-419
-gold = miq_wikt
 status = indicative
 apostrophe = ʼ
 

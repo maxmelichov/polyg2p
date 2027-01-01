@@ -1,10 +1,8 @@
-// Cherepon (Okere; Eastern Region of Ghana).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Cherepon_language, "Orthography": i stands for i and ɪ, o for ʊ and o, a for æ and a, n for n ɲ ŋ, ky for t͡ʃ; the table of sounds. The first of each is read; ŋ before k g. kp gb k͡p ɡ͡b, gy d͡ʒ beside ky, ny ɲ where it
-// is written, ɛ ɔ as they stand.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Cherepon.htm (A. Ring, S. Ntumy), with the letters ʊ ɲ and the nasal vowels of the list, which the spelling does not show: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a
-// hundred side by side is our guess.
+// Cherepon (Okere; Eastern Region of Ghana). The first of each is read; ŋ before k g. kp gb k͡p ɡ͡b, gy d͡ʒ beside ky, ny ɲ where it is written, ɛ ɔ as they
+// stand.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred side by side is our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in English.
 name = Cherepon
 alias = okere kyerepong chiripong

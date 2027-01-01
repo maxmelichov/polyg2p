@@ -1,13 +1,10 @@
 // Burunge (Burungaisoo, Tanzania; Cushitic), the alphabet with / for ʕ, hh sl tl q c and the tilde for nasal vowels.
-// Sources: "Tusome Kiburunge" (primer in Swahili, burungelanguage.com): every letter Swahili does not have, long, nasal and rising vowels, where vowels are long or
-// broken without a sign; Wikipedia "Burunge language" (table of sounds after R. Kiessling 1994); numbers with their sounds: R. Kiessling and A. Badman in Chan's
-// "Numeral Systems of the World's Languages" (Numeralbank copy).
-// c is t͡ʃʼ (cada, the list), ch t͡ʃ in loans, tl t͡ɬʼ, sl ɬ, hh ħ, kh x, q q, / ʕ, ꞌ ʔ. ay ey oy aw are the diphthongs.
-// aã eẽ iĩ oõ uũ are nasal vowels, oó is o with a rising tone (the habitual); other tone is hidden.
+// c is t͡ʃʼ (cada, the list), ch t͡ʃ in loans, tl t͡ɬʼ, sl ɬ, hh ħ, kh x, q q, / ʕ, ꞌ ʔ. ay ey oy aw are the diphthongs. aã eẽ iĩ oõ uũ are nasal vowels, oó is o
+// with a rising tone (the habitual); other tone is hidden.
 // Written short but always long: a vowel before m n + consonant (danda). Written without a sign: ʔ between two unlike vowels (kooani, lahhau).
 // Numbers: the list; haa joins the parts. The number words of hundred and thousand are Swahili loans. No word for 0 and for the million.
 // No stress in the sources.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 name = Burunge
 alias = burungaisoo kiburunge bds-tz
 script = Latn

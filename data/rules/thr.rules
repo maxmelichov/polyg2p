@@ -1,10 +1,7 @@
 // Rana Tharu (Kanchanpur and Kailali in Nepal, Uttar Pradesh and Uttarakhand in India), Devanagari.
-// Sources: D. N. Dhakal's inventory of Rana Tharu (2013) as quoted in A. D. Chaudhary, "Phonological study of the Sonaha language" (Contemporary Research
-// 4(1), 2020): 33 consonants with ts tsʰ dz dzʰ, dentals and retroflexes, six vowels ʌ ɑ i u e o; en.wikipedia.org Tharu_languages (read
-// 2026-12-22): the affricates are alveolar and r may be a trill in Rana; the number words of D. G. Sekaran in E. Chan, "Numeral Systems of the World's Languages"
-// (das "10", biːs "20") for the lost final vowel.
 // The inherent vowel inside a word is dropped between VC and CV; the evidence is the spelling, which has भलमन्सा beside भल्मन्सा.
-// Not in the sources: ऐ औ, read ʌi ʌu; ण ञ श ष, letters of loans, read n n s s. Numbers: Sekaran's list; 31 to 99 without the tens are not in it and are read digit by digit. Zero is the Nepali word. No stress stated.
+// Not in the sources: ऐ औ, read ʌi ʌu; ण ञ श ष, letters of loans, read n n s s. Numbers: 31 to 99 without the tens are not in it and are read digit by digit.
+// Zero is the Nepali word. No stress stated.
 name = Rana Tharu
 alias = tharu-rana thr-np thr-in
 script = Deva
@@ -159,5 +156,4 @@ none
 1000: << हजार[ >>]
 
 [symbols]
-// the Nepali word, Unicode CLDR
 % = प्रतिशत

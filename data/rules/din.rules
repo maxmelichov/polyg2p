@@ -1,10 +1,7 @@
 // Dinka (Thuɔŋjäŋ, South Sudan), the standard spelling of all dialects.
-// Sources: Wikipedia "Dinka alphabet" (letters and their values) and "Dinka language" (sounds, voice quality, length, tone); P. A. Nebel, "Dinka Grammar"
-// (Rek-Malual, 1948): vowels, dentals, i and u in diphthongs.
 // dh th nh are dental; two dots are breathy voice (a̤). Doubled vowels are long; the third length has no spelling of its own and is not told apart.
-// i and u between a consonant and another vowel are the glides j w, as in the numbers of Chan's list (diäk 3, ŋuan 4, thiäär 10).
+// i and u between a consonant and another vowel are the glides j w.
 // Tone is not written. There is no stress mark: roots have one syllable.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Padang" and "Agaar Dinka", in the spelling of Dinka Wikipedia.
 // ka before the number of hundreds and thousands. From a million on in English. Zero is the English word.
 name = Dinka
 alias = dinka thuongjang dip dik diw dib dks din-ss

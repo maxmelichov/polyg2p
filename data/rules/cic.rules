@@ -1,15 +1,12 @@
-// Chickasaw in the spelling of Munro & Willmond: aa ii oo long, an underlined vowel nasal (and long), lh [ɬ], ꞌ or ' the
-// glottal stop. An acute accent is the pitch accent and gives the stress; words without one take it on a long vowel of
-// the last two syllables, else on the last syllable.
-// Sources: Wikipedia "Chickasaw language" (vowels after Gordon, Munro & Ladefoged 2001). Short vowels in even open
+// Chickasaw in the spelling of Munro & Willmond: aa ii oo long, an underlined vowel nasal (and long), lh [ɬ], ꞌ or ' the glottal stop. An acute accent is the
+// pitch accent and gives the stress; words without one take it on a long vowel of the last two syllables, else on the last syllable. Short vowels in even open
 // syllables are half long (pisali [pɪsəˑlɪ]), not at the end of a word; the article adds that some word parts and speakers do without.
-// Numbers: P. Munro in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 100, 101 (čaffacǎ čaffa: the number of the
-// hundreds takes -cha before the rest), 200, 2000. The other hundreds and thousands follow; a million is the English word.
+// Numbers: 1 to 100, 101 (čaffacǎ čaffa: the number of the hundreds takes -cha before the rest), 200, 2000. The other hundreds and thousands follow; a million is
+// the English word.
 name = Chickasaw
 script = Latn
 thousands = ,
 numbers = en-us
-gold = cic_latn_broad
 apostrophe = ʼ
 
 [classes]

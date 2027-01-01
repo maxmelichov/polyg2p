@@ -1,9 +1,8 @@
 // Ese or Managalasi (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Ese language" (consonants p t tɕ k ʔ dʑ β s h m n ɾ, five vowels, w for u before a stressed vowel); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Managalasi" (J. and J. Parlier: ꞌ = ʔ, j; number words).
-// XPF Corpus, "Ese" (after J. and J. Parlier 1963, 1981, 1992: ú is a vowel of its own, ʉ; the variants and their conditions).
+// XPF Corpus, "Ese" (ú is a vowel of its own, ʉ; the variants and their conditions).
 // ch is t͡ɕ, j d͡ʑ, v β, ꞌ ʔ. ú is ʉ. At the start of a word r is ɺ; at the end of a word e and o are ɛ and ɔ.
 // The acute accent on a, e, i marks stress in the few words that have it (ijá); the stress of the others is not known here, so none is given.
-// 0, 9 and the numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0, 9 and the numbers above 10 are read in Tok Pisin; this is our choice.
 name = Ese (Managalasi)
 alias = managalasi managalas ese-managalasi
 script = Latn

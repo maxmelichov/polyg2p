@@ -1,19 +1,10 @@
 // Khasi (Meghalaya), standard spelling (Sohra dialect).
-// Sources: Wikipedia "Khasi language" (consonants and vowels with example words, alphabet with letter names, "Pronunciation" and "Digraphs":
-// h is ʔ at the end of a syllable, y is ɨ and a glottal stop before a vowel, ï is j, ie is e and e is ɛ, k p t b d j with h, the acute accent for
-// a long vowel); R. Rymbai and A. K. Rawat, "A preliminary study of Mnar" (Nepalese Linguistics 33, 2018): one voiceless series of final
-// stops, stress on the last syllable, unstressed presyllables, for the language family and a dialect of Khasi.
-// K. S. Nagaraja, P. Sidwell and S. Greenhill, "A Lexicostatistical Study of the Khasian Languages" (Mon-Khmer Studies 42, 2013), Khasi column:
-// vowels before final h and d, final palatals.
-// Vowel length is not written. Long are a at the end of a word and ï + a in an open syllable (sample text of Wikipedia) and every vowel before a
-// final d (mrad, sad, nud; bad "and" is short in the sample text, long in Nagaraja). Before a final h the sources disagree: long in the sound
-// table of Wikipedia (thah, ruh), short in its sample text (baroh), in Nagaraja (thah, wah, mluh) and in Chan (spah): short here. Before other
-// consonants it is a matter of the word (pan long, san short) and left short.
-// it and id after a vowel are the palatal stop c (laitluid lacloc in the sample text; Nagaraja: dait, ïaid, syaid, tuid with a palatal end).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Khasi" (A. Daladier, M. Ferlus); Wikipedia for shilak 100,000,
-// shiklur 10,000,000 and shiarab 1,000,000,000, whose multiples are built here like those of hundred and thousand. No zero there.
+// Vowels before final h and d, final palatals.
+// Vowel length is not written. Long are a at the end of a word and ï + a in an open syllable and every vowel before a final d (mrad, sad, nud; bad "and" is short
+// in the sample text). Before other consonants it is a matter of the word (pan long, san short) and left short. it and id after a vowel are the palatal stop c
+// (laitluid lacloc in the sample text; dait, ïaid, syaid, tuid with a palatal end). No zero there.
 // Letters c f q v x z are not in the alphabet; their names here are the English ones.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Khasi
 alias = khasi kha-in
 script = Latn
@@ -125,7 +116,6 @@ z > z
 final
 
 [words]
-// length and quality as given by Wikipedia (table and sample text)
 bad bˈat
 baroh baːrˈɔʔ
 laitluid laclˈoc
@@ -136,7 +126,6 @@ bor bˈɔːr
 shillong ʃɨlːˈɔːŋ
 bam bˈaːm
 pan pˈaːn
-// as in the number lists of Chan
 ar ˈaːr
 arphew aːrpʰˈɛʊ
 arspah aːrspˈaʔ

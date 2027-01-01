@@ -1,10 +1,8 @@
 // Mongo, Lomongo, Lonkundo (DR Congo), the spelling of the Mongo schools and dictionaries (ɛ ɔ, accents for tone).
-// Sources: A. De Rop, "Grammaire du lomongo" (1958: vowels with French key words, table of the consonants, tones, numerals p. 34-35) and
-// "Éléments de phonétique historique du lomongo" (1958: j the voiced affricate); Wikipedia "Mongo language".
 // ts and j are dental, alveolar or (before i e) postalveolar affricates: t͡s, d͡z. n before k and g is ŋ, ng' is ŋ.
 // A written tone mark is read (˥ acute, ˥˩ circumflex, ˩˥ caron); a low tone has no mark and gets no tone letter.
 // Numbers: De Rop (ntúkú 10, bonkámá 100, nkóto 1000, nkɛ́sí 10⁴, bɔkɔka 10⁵, joined by la). The million is ten times bɔkɔka.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Mongo
 alias = lol-cd nkundo lomongo lonkundo
 script = Latn

@@ -1,7 +1,5 @@
 // Malvi (Ujjain, Indore, Dewas; western Madhya Pradesh), in Devanagari.
-// Sources: "मालवी: एक भाषाशास्त्रीय अध्ययन" (in Hindi, 1960; archive.org in.ernet.dli.2015.428587), pages 76 to 83: ऐ औ are said as ए ओ, ऋ is रि, श ष are स, क्ष is छ, ढ़ is ड़,
-// ण and ळ are sounds of their own (गाल cheek, गाळ insult), the last inherent vowel is lost (घर, काम्, धाम्); "Numeral Systems of the World's Languages" (E. Chan), "Malvi" (2013): the numbers.
-// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules (as in Hindi).
+// The letters not named here, the loss of the inherent vowel at the end and between VC and CV, and the way of writing it are those of raj.rules.
 // Lost aspiration (भी said बी), h between vowels and ब for व are written as they are said, or not at all: nothing is changed here. No source for the stress.
 name = Malvi
 alias = malvi mup-in

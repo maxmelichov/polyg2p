@@ -1,6 +1,4 @@
-//! Punjabi (Gurmukhi) grapheme-to-phoneme rules in espeak-ng notation, rules only.
-//!
-//! Built on the Brahmic decoder (`indic.rs`). The Punjabi rules:
+//! Built on the Brahmic decoder (`indic.rs`).
 //! * tones are written as Chao letters right after the tone-bearing vowel: the voiced aspirates
 //!   `ਘ ਝ ਢ ਧ ਭ` are voiceless unaspirated word-initially, plain voiced elsewhere. One that stands before the stressed
 //!   vowel, at most one syllable off, leaves a low tone `˩` on it (`ਘਾਤ kaː˩t`, `ਸੁਧਾਰ sʊdˈaː˩ɾ`, `ਭੁਗਤਾਨ pʊɡtˈaː˩n`), one after it a high tone `˥` on the vowel
@@ -103,9 +101,8 @@ fn vowel(v: u32) -> &'static str {
     }
 }
 
-/// Tone marks (Chao letters): the standard Punjabi tonogenesis. A word-initial
-/// voiced aspirate is voiceless and leaves LOW (rising) on the next vowel; a medial one, a medial `ਹ` and a
-/// `੍ਹ` leave HIGH (falling) on the vowel before. One contour, written right after the tone-bearing vowel.
+/// A word-initial voiced aspirate is voiceless and leaves LOW (rising) on the next vowel; a medial one, a medial `ਹ` and a `੍ਹ` leave HIGH (falling) on the vowel
+/// before. One contour, written right after the tone-bearing vowel.
 const LOW: &str = "˩";
 const HIGH: &str = "˥";
 
@@ -171,10 +168,9 @@ fn lower_before_h(u: Vec<U>) -> Vec<U> {
     out
 }
 
-/// The stressed nucleus, by the weight of the syllables: R. Dhillon's description of Majhi Punjabi (2007, 2010) as given in
-/// E. Kumaran, "Adjustable word edges and weight-sensitive stress" (Proceedings of AMP 2022), section 3; see `place_stress`.
-/// It speaks of stems, so the endings -ਵਾਂ -ਵੀਂ after a long vowel do not count (ਭਾਸ਼ਾਵਾਂ). ੀ ੂ before a vowel are light, as in its
-/// example ʃɔʈiaa (ਕੁੜੀਆਂ, ਯੂਨੀਅਨ). ਚਾਹੀਦਾ has the first syllable (no source).
+/// The stressed nucleus; see `place_stress`.
+/// The weight rule is for stems, so the endings -ਵਾਂ -ਵੀਂ after a long vowel do not count (ਭਾਸ਼ਾਵਾਂ). ੀ ੂ before a vowel are light, as in ʃɔʈiaa (ਕੁੜੀਆਂ,
+/// ਯੂਨੀਅਨ). ਚਾਹੀਦਾ has the first syllable.
 fn stressed(u: &[U], nuclei: &[usize]) -> usize {
     // ਉ after a vowel is the end of its syllable (ਬਣਾਉਂਦਾ bə.ɳaːʊn.daː)
     let glide = |q: usize| q > 0 && u[nuclei[q]] == U::V(0x09) && nuclei[q - 1] + 1 == nuclei[q] && matches!(u[nuclei[q - 1]], U::V(_));
@@ -234,11 +230,10 @@ fn weight(u: &[U], j: usize, next: Option<usize>) -> usize {
     (w + coda).min(3)
 }
 
-/// The place of the stress among syllables of weight 1 (light), 2 (heavy), 3 (superheavy). Two syllables: the last if only it is
-/// superheavy (ਕਿਤਾਬ, ਭੁਗਤਾਨ), else the first (ਸੋਮਵਾਰ, ਬੁੱਧਵਾਰ). Three: a superheavy one before the last (ਬਣਾਉਣਾ); else the
-/// second if the last two are heavy (ਪੰਜਾਬੀ, ਕਹਾਣੀ); else the first (ਮੰਗਲਵਾਰ). A last superheavy one after a light one has it
-/// (ਇਤਿਹਾਸ, ਪਰਿਵਾਰ: M. R. Bhardwaj and N. Singh, "ਪੰਜਾਬੀ ਬੋਲੀ ਦੇ ਕੁਦਰਤੀ ਸੁਰ ਤਾਲ"). Longer words are read by the same steps, which no source states;
-/// before a light and a heavy syllable at the end the last heavy one has it (ਯੂਨੀਵਰਸਿਟੀ).
+/// The place of the stress among syllables of weight 1 (light), 2 (heavy), 3 (superheavy). Two syllables: the last if only it is superheavy (ਕਿਤਾਬ, ਭੁਗਤਾਨ), else
+/// the first (ਸੋਮਵਾਰ, ਬੁੱਧਵਾਰ). Three: a superheavy one before the last (ਬਣਾਉਣਾ); else the second if the last two are heavy (ਪੰਜਾਬੀ, ਕਹਾਣੀ); else the first
+/// (ਮੰਗਲਵਾਰ). A last superheavy one after a light one has it (ਇਤਿਹਾਸ, ਪਰਿਵਾਰ). Longer words are read by the same steps, which no source states; before a light and
+/// a heavy syllable at the end the last heavy one has it (ਯੂਨੀਵਰਸਿਟੀ).
 fn place_stress(w: &[usize]) -> usize {
     let n = w.len();
     if n < 2 {

@@ -1,8 +1,8 @@
 // Yakan (Basilan, Philippines), Latin spelling.
-// Sources: D. Behrens, Yakan-English Dictionary (2002) and S. Brainard and D. Behrens, A Grammar of Yakan (2002), spelling and sounds (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_yka_phon-1 and rosettaproject_yka_ortho-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Yakan".
-// The glottal stop is an apostrophe everywhere but at the start of a word, where it is added. A macron is a long vowel, a doubled consonant is long. d between vowels is ɾ.
+// The glottal stop is an apostrophe everywhere but at the start of a word, where it is added. A macron is a long vowel, a doubled consonant is long. d between
+// vowels is ɾ.
 // Stress is always on the syllable before the last.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Yakan
 alias = yakan-basilan yka-ph
 script = Latn

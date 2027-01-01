@@ -1,11 +1,8 @@
 // Tuvaluan (te ggana Tuuvalu), the Funafuti-based standard.
-// Sources: Wikipedia "Tuvaluan language" (phonology, stress); N. Besnier in E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), to 2000.
 // Doubled consonants and vowels are long; g is ŋ; every vowel is a syllable. Vowel length is often not written.
 name = Tuvaluan
 alias = tvl-tv tuvalu
 script = Latn
-gold = wikt_tvl
 status = indicative
 apostrophe = ʼ
 decimal = poini

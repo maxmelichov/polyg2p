@@ -1,8 +1,8 @@
 // Mian or Mianmin (Telefomin District, Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Mian language" (sounds with their letters, allophones, tones, after S. Fedden 2011); J. Smith and P. Weston, "Mianmin phonemes and tonemes" (1974, pages in the Rosetta Project: letters; tone is not to be written).
-// aa is the pharyngealised aˤ, e ɛ, ng ŋ. At the start of a word b g gw are mb ŋɡ ŋɡʷ, at its end b is p. o is ɔ before a voiceless stop or ŋ at the end of the syllable.
+// aa is the pharyngealised aˤ, e ɛ, ng ŋ. At the start of a word b g gw are mb ŋɡ ŋɡʷ, at its end b is p. o is ɔ before a voiceless stop or ŋ at the end of the
+// syllable.
 // Mian has five tones, which the spelling leaves out, and no stress that tells words apart.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Mian
 alias = mian mianmin
 script = Latn

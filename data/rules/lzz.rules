@@ -1,16 +1,11 @@
-// Laz, in the two alphabets in use: Mkhedruli (Georgia) and Latin (Turkey, alphabet of Lazoğlu and Feurstein, 1984).
-// Sources: Wikipedia "Laz language" (inventory, both alphabets) and Russian "Лазский язык" (stress); numbers: Wikipedia "Laz grammar" and
-// E. Chan, Numeral systems of the world (Numeralbank copy). 0 is the Georgian word. From 1,000,000 on the digits are read.
+// Laz, in the two alphabets in use: Mkhedruli (Georgia) and Latin. 0 is the Georgian word. From 1,000,000 on the digits are read.
 // The Latin letters are first turned into Mkhedruli, so foreign words in Latin letters are read as Laz too.
-// One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the
-// ejectives) is not written. In the dialects of Vitse, Arkabi and Khopa r is lost between vowels (oxori, oxoi house); the
-// spelling has it and it is kept.
-// Stress is on the last syllable but one; verbs with a preverb or the negation have it one earlier (dóbçari), which is not
-// recognised.
+// One letter is one phoneme; the vowels are written ɑ ɛ ɔ as in the descriptions. The aspiration of ts tʃ (against the ejectives) is not written. In the dialects
+// of Vitse, Arkabi and Khopa r is lost between vowels (oxori, oxoi house); the spelling has it and it is kept.
+// Stress is on the last syllable but one; verbs with a preverb or the negation have it one earlier (dóbçari), which is not recognised.
 name = Laz
 alias = lazuri lzz-ge
 script = Geor
-gold = lzz_geor_broad
 decimal = მთელი
 minus = მინუს
 
@@ -35,7 +30,6 @@ LQ = ’ ʼ ′ ‘ ʹ '
 [ʒƷ]{LQ} > წ
 // digraphs of other romanisations
 [dD][zZ] > ძ
-// ts, ts' and the Cyrillic з for ც წ: ka.wikipedia.org ლაზური ენა, letter table
 [tT][sS]{LQ} > წ
 [tT][sS] > ც
 [зЗ]{LQ} > წ

@@ -1,6 +1,4 @@
 // Rotokas (Bougainville, Papua New Guinea), Central dialect, the spelling of the New Testament and the dictionary.
-// Sources: I. and J. Firchow and D. Akoitai, "Vocabulary of Rotokas-Pidgin-English" (1973, page "Orthography", Rosetta Project); I. and J. Firchow, "An abbreviated phoneme inventory" (1969,
-// Rosetta Project); Wikipedia "Rotokas language" (letters, allophones, stress); XPF Corpus, "Rotokas"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Rotokas" (J. Mansen).
 // v is β, r ɾ; s, written only before i, is the form of t there, s (or t͡s). g is ɣ inside a word ("very soft"). Doubled vowels are long.
 // Stress: first syllable in words of two to four syllables, last but two in longer ones.
 name = Rotokas

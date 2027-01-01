@@ -1,12 +1,10 @@
-// Nyakyusa (Kinyakyusa, Tanzania; Ngonde, Malawi), the spellings with seven vowels: ɨ ʉ (Bible translation), ị ụ (Teti magazine), í ú (Felberg's dictionary).
-// Sources: B. Persohn, The verb in Nyakyusa (Language Science Press 2017), 2.2 (vowels, consonants with their letters, prenasalised stops, syllabic
-// nasals, stress); German Wikipedia "Nyakyusa-Ngonde" (letters, the three alphabets); Wikipedia "Nyakyusa language" (alphabets).
-// b g are the approximants β ɰ, stops after a nasal; j is ɟ, after n d͡ʒ; e o are open; a double vowel is long, and so is a vowel before mb nd nj ng
-// (Persohn: regular and therefore not written). A nasal before a voiceless consonant or another nasal is a syllable of its own.
-// Not in the spelling: whether the nasal of mb nd ng is a syllable (umbelo 'wind'): it is read as part of the stop. Texts with five vowels
-// (the Swahili way) hide ɪ ʊ: their i u are read i u. The language has no tone. l may be ɾ after a front vowel; not written.
-// Numbers: M. Reimer in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Nyakyusa": 6 and 8 have their own words, 7 is
-// five and two, 9 five and four (one of two forms given); 100 and 1000 are Swahili words with Nyakyusa agreement, from 3 on by the pattern of 2.
+// Nyakyusa (Kinyakyusa, Tanzania; Ngonde, Malawi), the spellings with seven vowels: ɨ ʉ (Bible translation), ị ụ (Teti magazine), í ú (a dictionary).
+// b g are the approximants β ɰ, stops after a nasal; j is ɟ, after n d͡ʒ; e o are open; a double vowel is long, and so is a vowel before mb nd nj ng (regular and
+// therefore not written). A nasal before a voiceless consonant or another nasal is a syllable of its own.
+// Not in the spelling: whether the nasal of mb nd ng is a syllable (umbelo 'wind'): it is read as part of the stop. Texts with five vowels (the Swahili way) hide
+// ɪ ʊ: their i u are read i u. The language has no tone. l may be ɾ after a front vowel; not written.
+// Numbers: 6 and 8 have their own words, 7 is five and two, 9 five and four (one of two forms given); 100 and 1000 are Swahili words with Nyakyusa agreement,
+// from 3 on by the pattern of 2.
 // Zero and the million are the Swahili words, which the source does not give.
 // From 10,001 on in Swahili, but for round millions: 10,005 and 15,000 would be the same words.
 name = Nyakyusa

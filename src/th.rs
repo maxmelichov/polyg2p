@@ -184,7 +184,7 @@ struct Rime {
 
 const NONE: usize = usize::MAX;
 
-/// Costs of the syllable search (tuned on the development part of the evaluation set).
+/// Costs of the syllable search.
 mod cost {
     pub const SYL: i32 = 15;
     pub const CLUSTER: i32 = 2;
@@ -825,9 +825,7 @@ const LISTED: i32 = 4;
 const LEX: i32 = 3;
 const LEX_SYL: i32 = 4;
 
-/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall. A last syllable that has lost a
-/// voiceless stop or fricative in Thai has the high tone (`ไซต์`, `เมาส์`, `ฟอนต์`, `ลิงก์`; not `ปอนด์`, `เลนส์`), short before a nasal:
-/// S. Saelee, tones of English loanwords in Thai, Liberal Arts Journal 13(1), 2013, pp. 21-22.
+/// Loans: a final -er syllable (`คอมพิวเตอร์`) and the -ium of element names (`โซเดียม`) fall.
 fn loan_tone(w: &str, y: &mut [Syl]) {
     let n = y.len();
     if n == 0 {
@@ -1140,9 +1138,8 @@ pub fn respelled(run: &str) -> Option<Vec<String>> {
     (out.len() > 1).then_some(out)
 }
 
-/// Abbreviations with full stops, and what is read. Months and eras are CLDR's (th.xml); titles, ranks, laws and
-/// addresses are abbreviations of PyThaiNLP's word list, their full forms written by the authors. Those of only consonants that are not here are spelled out by
-/// their letter names (`ส.ส.` sɔː sɔː, `อบต.`), as Thai speakers do.
+/// Abbreviations with full stops, and what is read. Titles, ranks, laws and addresses are abbreviations of PyThaiNLP's word list, their full forms written by the
+/// authors. Those of only consonants that are not here are spelled out by their letter names (`ส.ส.` sɔː sɔː, `อบต.`), as Thai speakers do.
 const ABBREV: &[(&str, &str)] = &[
     ("พ.ศ.", "พุทธศักราช"), ("ค.ศ.", "คริสต์ศักราช"), ("ร.ศ.", "รัตนโกสินทร์ศก"), ("จ.ศ.", "จุลศักราช"), ("ฮ.ศ.", "ฮิจเราะห์ศักราช"),
     ("ม.ค.", "มกราคม"), ("ก.พ.", "กุมภาพันธ์"), ("มี.ค.", "มีนาคม"), ("เม.ย.", "เมษายน"), ("พ.ค.", "พฤษภาคม"), ("มิ.ย.", "มิถุนายน"),
@@ -1160,7 +1157,7 @@ const ABBREV: &[(&str, &str)] = &[
     ("กรุงเทพฯ", "กรุงเทพมหานคร"),
 ];
 
-/// Units (CLDR th.xml) and other abbreviations read so only after a number.
+/// Units and other abbreviations read so only after a number.
 const UNITS: &[(&str, &str)] = &[
     ("°C", "องศาเซลเซียส"), ("℃", "องศาเซลเซียส"), ("°F", "องศาฟาเรนไฮต์"), ("กม./ชม.", "กิโลเมตรต่อชั่วโมง"), ("ตร.กม.", "ตารางกิโลเมตร"), ("ตร.ม.", "ตารางเมตร"), ("ตร.ว.", "ตารางวา"),
     ("ลบ.ม.", "ลูกบาศก์เมตร"), ("กก.", "กิโลกรัม"), ("กม.", "กิโลเมตร"), ("ซม.", "เซนติเมตร"), ("มม.", "มิลลิเมตร"), ("มก.", "มิลลิกรัม"),
@@ -1348,7 +1345,7 @@ pub fn prenormalize(text: &str) -> String {
 const ONES: [&str; 10] = ["ศูนย์", "หนึ่ง", "สอง", "สาม", "สี่", "ห้า", "หก", "เจ็ด", "แปด", "เก้า"];
 const PLACES: [&str; 6] = ["", "สิบ", "ร้อย", "พัน", "หมื่น", "แสน"];
 
-/// `n` below a million as in CLDR's rules: 1 after tens is `เอ็ด` (101 `หนึ่งร้อยหนึ่ง`), 20 is `ยี่สิบ`, 10 is `สิบ`.
+/// 1 after tens is `เอ็ด` (101 `หนึ่งร้อยหนึ่ง`), 20 is `ยี่สิบ`, 10 is `สิบ`.
 fn below_million(n: u128, out: &mut Vec<String>) {
     for p in (0..6).rev() {
         let d = (n / 10u128.pow(p)) % 10;

@@ -1,9 +1,7 @@
-// Kupang Malay, Timor, Indonesia.
-// Sources: Wikipedia "Kupang Malay" (after J. Jacob and C. Grimes): the consonants and the five vowels of the chart, no ə, ʔ between vowels in some words, stress on the last vowel but
-// one; words with the stress on the last vowel carry an accent (barat "west", barát "heavy"); z, v, q become s, f, k. H. Steinhauer, "Notes on the Malay of Kupang" (NUSA 17, 1983): the same consonants and stress; ə in a few words only; e and o between close and open. "Numeral Systems of the World's Languages" (E. Chan); data J. Jacob: numbers.
+// Kupang Malay, Timor, Indonesia. The same consonants and stress; ə in a few words only; e and o between close and open.
 // The letters are those of Indonesian: ng ŋ, ny ɲ, c t͡ʃ, j d͡ʒ, y j.
 // The spelling hides a stressed last vowel where the accent is left out, ʔ, and the rare ə.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Kupang Malay
 script = Latn
 numbers = id

@@ -1,11 +1,8 @@
 // Saraiki, in the Perso-Arabic script with ٻ ڄ ݙ ڳ ݨ.
-// Sources: Wikipedia "Saraiki alphabet" (letter values), "Saraiki language" (C. Shackle: sounds, no tones, voiced aspirates, implosives,
-// doubling after a stressed short vowel, stress by weight); number words: English Wiktionary, number list for Saraiki.
 // The common part (letters, vowel signs, the vowels that are not written) is in hnd.rules. Implosive ݙ is written ɗ.
 name = Saraiki
 alias = siraiki seraiki multani
 script = Arab
-gold = skr_arab_broad
 decimal = اِعشَارِیَہ  // the Urdu word, no source for Saraiki
 include = hnd
 thousands = ,
@@ -36,7 +33,6 @@ G3 = p t ʈ t͡ʃ k
 // the sixties -یٹھ, by the same list
 ی > ɛː / {K}{K}_ٹھ# | {K}ھ_ٹھ#
 ئی > ɪ ɛː / {K}_ٹھ# | ھ_ٹھ#
-// pronouns, by the table of the English Wiktionary (Template:skr-personal pronouns) and Wikidata
 ی > ɛː / #[مت]_(کوں|نوں|تھوں|ݙ{*}|ں)#
 ت > t ʊ / #_ہا(کوں|نوں|تھوں|ݙ{*}|ں)# | #_ساں#
 

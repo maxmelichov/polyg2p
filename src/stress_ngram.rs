@@ -1,9 +1,8 @@
 //! Word stress from character n-grams: a small context-free classifier for languages whose spelling does not mark stress.
 //!
-//! The word is padded (`<вада>`), every n-gram of it that the table knows adds its row, the mean goes through a small
-//! feed-forward net and the largest output is the stressed vowel (index among the vowels of the word). A list of words the
-//! net gets wrong comes first. The table is a sorted array of 32-bit hashes, so a word costs a few microseconds and the file
-//! is used in place. `tools/stress_ngram_export.py` writes the file; see NOTICE for the source of the weights.
+//! The word is padded (`<вада>`), every n-gram of it that the table knows adds its row, the mean goes through a small feed-forward net and the largest output is
+//! the stressed vowel (index among the vowels of the word). A list of words the net gets wrong comes first. The table is a sorted array of 32-bit hashes, so a
+//! word costs a few microseconds and the file is used in place.
 
 pub struct NgramStress {
     grams: &'static [u8],

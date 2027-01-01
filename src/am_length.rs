@@ -1,6 +1,5 @@
-//! Long consonants of Amharic words as they are spoken. The script does not write them; `data/am_heard.tsv` has the words in which three or
-//! more recordings decide, and a small net (`data/am_length.bin`) reads the letters of the other words. Both only add to what the rules
-//! of `am.rs` mark. Made by `tools/am_length`; see `docs/results/am.md` for the scores and NOTICE for the recordings.
+//! Long consonants of Amharic words as they are spoken. The script does not write them; `data/am_heard.tsv` has the words in which three or more recordings
+//! decide, and a small net (`data/am_length.bin`) reads the letters of the other words. Both only add to what the rules of `am.rs` mark.
 //!
 //! The net looks at a letter and five letters on either side. Every place has a row of 128 numbers for each consonant and for each vowel;
 //! their sum goes through two small layers. So a letter costs 22 table rows and one 24 x 128 product, and there is nothing to run through
@@ -63,6 +62,7 @@ impl Net {
         let inside: Vec<(usize, usize)> = w.iter().map(|&c| letter(c)).collect::<Option<_>>()?;
         let (n, k) = (w.len(), self.side);
         let mut sum = vec![0i16; self.width];
+        let mut used = vec![(0f32, 0usize); self.width + 1];
         let out = (0..n).map(|i| {
             sum.fill(0);
             for p in 0..=2 * k {
@@ -76,14 +76,16 @@ impl Net {
                     *s += x as i8 as i16 + y as i8 as i16;
                 }
             }
+            // half of the inputs are cut off at 0: first which ones are not, as a wrong guess costs more than the product
+            let mut n = 0;
+            for ((&s, &b), i) in sum.iter().zip(&self.b).zip(0..) {
+                used[n] = (s as f32 * self.scale + b, i);
+                n += usize::from(used[n].0 > 0.0);
+            }
             let mut h = [0f32; INNER];
-            for ((&s, &b), row) in sum.iter().zip(&self.b).zip(&self.a) {
-                let x = s as f32 * self.scale + b;
-                // half of the inputs are cut off at 0
-                if x > 0.0 {
-                    for (h, &w) in h.iter_mut().zip(row) {
-                        *h += x * w;
-                    }
+            for &(x, i) in &used[..n] {
+                for (h, &w) in h.iter_mut().zip(&self.a[i]) {
+                    *h += x * w;
                 }
             }
             h.iter().zip(&self.ab).zip(&self.o).fold(self.ob, |z, ((&h, &b), &o)| z + (h + b).max(0.0) * o)
@@ -116,8 +118,8 @@ fn heard() -> &'static HashMap<String, Vec<bool>> {
     })
 }
 
-/// Letters that sound long in the recordings and are not: n and d of `እንደ` *ɨndə* "as, that" and its forms (እንዲሄድ, በእንዳለ), and the ejective of
-/// `ሰጥቶ` *sətʼto*, `ወጥቶ` *wətʼto* before t (the gerund of verbs that lost their last consonant, Praetorius 1879, § 202 f).
+/// Letters that sound long in the recordings and are not: n and d of `እንደ` *ɨndə* "as, that" and its forms (እንዲሄድ, በእንዳለ), and the ejective of `ሰጥቶ` *sətʼto*,
+/// `ወጥቶ` *wətʼto* before t.
 fn short(l: &[char], i: usize) -> bool {
     let and = |k: usize| l.get(k) == Some(&'እ') && l.get(k + 1) == Some(&'ን') && l.get(k + 2).is_some_and(|c| ('ደ'..='ዶ').contains(c)) && (1..3).contains(&(i.wrapping_sub(k)));
     and(0) || and(1) || and(2) || i > 0 && l[i] == 'ጥ' && matches!(l[i - 1], 'ሰ' | 'ወ') && l.get(i + 1).is_some_and(|c| ('ተ'..='ቷ').contains(c))

@@ -1,11 +1,10 @@
-// Ignaciano (Moxo of San Ignacio; Beni, Bolivia) in the spelling of its dictionary: h = [ʔ], j = [h], c qu = [k], sh = [ʃ], ts = [t͡s], ch = [t͡ʃ], v = [β] before e and i and [w] before a and u,
-// r = the tap; l b d f g in Spanish words.
-// Stress: on the first syllable of a word of two, on the second of a longer one, else the accent is written. A vowel after a belongs to the same syllable; i u e before another vowel too.
+// Ignaciano (Moxo of San Ignacio; Beni, Bolivia) in the spelling of its dictionary: h = [ʔ], j = [h], c qu = [k], sh = [ʃ], ts = [t͡s], ch = [t͡ʃ], v = [β]
+// before e and i and [w] before a and u, r = the tap; l b d f g in Spanish words.
+// Stress: on the first syllable of a word of two, on the second of a longer one, else the accent is written. A vowel after a belongs to the same syllable; i u e
+// before another vowel too.
 // Little is hidden by the spelling; h and j are lost in quick speech.
-// Sources: W. and R. Ott, "Diccionario ignaciano y castellano" (ILV 1983; in Spanish: "El alfabeto ignaciano", https://archive.org/details/rosettaproject_ign_ortho-1) and "Fonemas de la
-// lengua ignaciana" (1959; in Spanish: sounds, vowel groups, _phon-1).
-// Numbers: W. Ott in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Ignaciano"): eta- api- mapa- with an ending for the kind of thing, Spanish from 4 on; the ending -na
-// of his "etana, apina sientu" is used for 1 to 3 (mapana is put together here, not in the source).
+// Numbers: eta- api- mapa- with an ending for the kind of thing, Spanish from 4 on; the ending -na of his "etana, apina sientu" is used for 1 to 3 (mapana is put
+// together here, not in the source).
 name = Ignaciano
 alias = moxo-ignaciano ign-bo
 script = Latn

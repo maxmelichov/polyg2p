@@ -2,15 +2,13 @@
 //!
 //! Danish spelling hides most of the sound (stød, soft `d`, reduced vowels, silent letters), so the module is
 //! built around a pronunciation lexicon. Lookup order for a word:
-//! 1. `da.lex` (shipped in the wheel): the NST Danish pronunciation lexicon (Språkbanken, CC0), converted by
-//!    `tools/da_build_lex.py` (word -> IPA with stress and the stød mark `ˀ`);
+//! 1. `da.lex`;
 //! 2. a listed word + genitive `s`;
-//! 3. the char-level transformer `da.g2p` (shipped too), trained on the same lexicon (`tools/train_lex_g2p.py`);
+//! 3. the char-level transformer `da.g2p` (shipped too), trained on the same lexicon;
 //! 4. for what it does not answer: a listed word + a definite / plural ending (virusset), a split into listed words (`split_compound`);
 //! 5. letter rules (`letters`): stress, schwa, r-vocalisation, soft d and g, silent letters, predictable stød.
 //!
-//! Notation sources: Wikipedia "Danish phonology" (CC BY-SA, read 2026-11-28). Stød is `ˀ` placed after the vowel
-//! (or sonorant) that carries it, length `ː` on vowels, the strong-stress mark `ˈ` right before the vowel.
+//! Stød is `ˀ` placed after the vowel (or sonorant) that carries it, length `ː` on vowels, the strong-stress mark `ˈ` right before the vowel.
 
 use std::sync::OnceLock;
 
@@ -62,9 +60,8 @@ fn compound(head: &str, link: &str, tail: &str) -> String {
     format!("{head}{link}{}", tail.replace('ˈ', "ˌ"))
 }
 
-/// A word missing from the lexicon read as two lexicon words (NST lists most compounds' parts): the longest head
-/// that leaves a known tail, with an optional linking `s` or `e` (arbejds+dag, børne+have). Parts are at least
-/// three letters, so short function words do not split a word (ind+tag, af+tale stay whole unless both are listed).
+/// A word missing from the lexicon read as two lexicon words: the longest head that leaves a known tail, with an optional linking `s` or `e` (arbejds+dag,
+/// børne+have). Parts are at least three letters, so short function words do not split a word (ind+tag, af+tale stay whole unless both are listed).
 fn split_compound(w: &[char], depth: u8) -> Option<String> {
     let n = w.len();
     if n < 6 || depth > 2 {
@@ -660,9 +657,7 @@ fn pairs(w: &str, a: char, b: &str) -> usize {
     w.match_indices(a).filter(|(i, _)| w[i + a.len_utf8()..].starts_with(b)).count()
 }
 
-/// The sounds NST writes broadly, with the values Basbøll 2005 and Den Danske Ordbog give the vowels (`tɕ` is Grønnum's; tables "Morphophoneme-phoneme-phone correspondence" of Wikipedia
-/// "Danish phonology" and "Comparison of transcription schemes" of its "Help:IPA/Danish"). After ʁ: /ɛ/ is `a` (ret `ʁad`), /e/ is `ɛ` (ring `ʁɛŋˀ`),
-/// /eː/ is `ɛː` (grene, tre), /ɛː/ before ð is `aː` (græde), /ø/ is `œ` (rød), and `ʌ` spelled ø, which NST has no letter for, is `ɶ` (grøn, drøv).
+/// After ʁ: /ɛ/ is `a` (ret `ʁad`), /e/ is `ɛ` (ring `ʁɛŋˀ`), /eː/ is `ɛː` (grene, tre), /ɛː/ before ð is `aː` (græde), /ø/ is `œ` (rød), and `ʌ` spelled ø.
 /// Before the r-vowel a short /ɛ/ is `æ` (værk, stjerne, jordbær), a long one stays `ɛ` (vejr, kær, kærlig), and /œ/ is `ɶ` (gør, gøre). `tj` is `tɕ` (tjene).
 fn near_r(w: &str, p: &str) -> String {
     let c: Vec<char> = crate::chars::vec(&p);
@@ -714,8 +709,7 @@ fn near_r(w: &str, p: &str) -> String {
     out.replace("tj", "tɕ")
 }
 
-/// Unstressed `ɐ` is the reading of -er (søster); NST's one symbol for it also stands for the o of kontakt, frokost, båndoptager, orlov, royal, written `ʌ`
-/// here. A difference of symbols more than of sound: Basbøll 2005 calls the two usually merged, Grønnum 2005 writes them alike in narrow notation. An `ɐ` is that o when its consonant follows an o or å in the spelling and no r.
+/// Unstressed `ɐ` is the reading of -er (søster). An `ɐ` is that o when its consonant follows an o or å in the spelling and no r.
 fn full_o(w: &str, p: &str) -> String {
     let c: Vec<char> = crate::chars::vec(&p);
     let mut out = String::with_capacity(p.len());
@@ -740,8 +734,7 @@ fn full_o(w: &str, p: &str) -> String {
     out
 }
 
-/// Soft g after a long front vowel is `j` (kage `kˈaːjə`, læge, sag `sˈaːˀj`), which NST leaves out: "/j/ is elided after /iː yː/, and possibly also after
-/// /eː øː/, and less commonly after /ɛː aː/" (Grønnum 2005: 296, in Wikipedia "Danish phonology"). dag, dage and the names of the days keep the short form.
+/// "/j/ is elided after /iː yː/, and possibly also after /eː øː/, and less commonly after /ɛː aː/". dag, dage and the names of the days keep the short form.
 fn soft_g(w: &str, p: &str) -> String {
     let c: Vec<char> = crate::chars::vec(&p);
     let mut out = p.to_string();
@@ -772,7 +765,7 @@ fn og_numeral(w: &str) -> bool {
     })
 }
 
-/// The og of a numeral is the everyday `ʌ` of the word og (fireogtyve `fˈiːɐʌtˈyːvə`); NST has ʌw in most of them and ɐ in 22, 25 and 75.
+/// The og of a numeral is the everyday `ʌ` of the word og (fireogtyve `fˈiːɐʌtˈyːvə`).
 /// It is the first of these right before the t, f or h of the ten.
 fn og_in_numeral(p: &str) -> String {
     for (i, _) in p.char_indices() {
@@ -787,9 +780,8 @@ fn og_in_numeral(p: &str) -> String {
     p.to_string()
 }
 
-/// What the spelling of a word says about its reading in NST's notation, see `near_r`, `full_o`, `soft_g`, and:
-/// a doubled r marks a short vowel (herre `hˈæɐ̯ɐ`, større `sdˈɶɐ̯ɐ`, burre), a single r before o opens the syllable (erotik `eʁotˈiɡ`), -eri keeps
-/// the ɐ of -er (rytteri), -sind- and tusind have ə, and the prefix be- keeps its e inside a word too (forberede).
+/// a doubled r marks a short vowel (herre `hˈæɐ̯ɐ`, større `sdˈɶɐ̯ɐ`, burre), a single r before o opens the syllable (erotik `eʁotˈiɡ`), -eri keeps the ɐ of -er
+/// (rytteri), -sind- and tusind have ə, and the prefix be- keeps its e inside a word too (forberede).
 fn finish(w: &str, p: &str) -> String {
     let mut p = p.to_string();
     if pairs(w, 'r', "re") == 1 {
@@ -813,10 +805,10 @@ fn finish(w: &str, p: &str) -> String {
     if og_numeral(w) {
         p = og_in_numeral(&p);
     } else if !w.contains("åg") {
-        // ov and ogn are ɒw (over, skov, orlov, vogn; Wiktionary: skov ˈsɡɒwˀ, vogn ˈʋɒwˀn); vågen has a long ɔː of its own, which NST shortens
+        // ov and ogn are ɒw (over, skov, orlov, vogn; skov ˈsɡɒwˀ, vogn ˈʋɒwˀn); vågen has a long ɔː of its own
         p = p.replace("ʌw", "ɒw");
     }
-    // the law, not a form of love, to promise (Wiktionary: lov ˈlɒw)
+    // the law, not a form of love, to promise (lov ˈlɒw)
     if ["loven", "lovens", "lovene", "lovenes"].iter().any(|x| w.ends_with(x)) {
         for m in ["", "ˈ", "ˌ"] {
             p = p.replace(&format!("l{m}ɔːˀv"), &format!("l{m}ɒw")).replace(&format!("l{m}ɔːv"), &format!("l{m}ɒw"));
@@ -860,38 +852,36 @@ pub(crate) fn by_letters(w: &str) -> String {
     letters(&w.chars().collect::<Vec<_>>())
 }
 
-/// The reading of one lower-case word in NST's notation: the lexicon, a listed word + s, the model, the letter rules.
+/// The lexicon, a listed word + s, the model, the letter rules.
 fn full(w: &str) -> String {
     let c: Vec<char> = w.chars().filter(|c| crate::chars::letter(*c)).collect();
     if c.is_empty() {
         return String::new();
     }
     let plain: String = c.iter().collect();
-    // the everyday forms (Wiktionary: og ʌ, også ˈʌsə); NST lists the full ʌw
+    // the everyday forms (og ʌ, også ˈʌsə)
     match plain.as_str() {
         "og" => return "ˈʌ".into(),
         "podcast" => return "pˈʌdkˌasd".into(),
         "podcasts" => return "pˈʌdkˌasds".into(),
         "podcasten" => return "pˈʌdkˌasdən".into(),
         "også" => return "ˈʌsə".into(),
-        // hour(s), not the English word NST counts more often (Wiktionary: time ˈtiːmə)
         "time" => return "tˈiːmə".into(),
         "timer" => return "tˈiːmɐ".into(),
-        // the conjunction, which NST gives the vowel of en; the full form of says (Wiktionary: end ɛn, siger ˈsiːɐ)
+        // the full form of says (end ɛn, siger ˈsiːɐ)
         "end" => return "ˈɛn".into(),
         "siger" => return "sˈiːɐ".into(),
-        // short, as the noun bær (Wikipedia "Help:IPA/Danish" gives both the same vowel)
+        // short, as the noun bær
         "er" => return "ˈæɐ̯".into(),
-        // the noun, not the imperative of bære (Wikipedia "Help:IPA/Danish")
+        // the noun, not the imperative of bære
         "bær" => return "bˈæɐ̯".into(),
-        // the noun, law, not the imperative of love (Wiktionary: lov ˈlɒw)
+        // the noun, law, not the imperative of love (lov ˈlɒw)
         "lov" => return "lˈɒw".into(),
         "lovs" => return "lˈɒws".into(),
-        // said ve-se (Wiktionary), though the letter is dobbelt-ve
+        // said ve-se, though the letter is dobbelt-ve
         "wc" => return "vˌesˈe".into(),
-        // words the lexicon (NST) reads against the grammar or against its own other forms (selve, blinke with a schwa and ŋ), loans it gives a
-        // spelling reading (gamer, league, smiley: the English word in Danish sounds) and short forms said as the word (kr., stk., evt.)
-        // the adjective, own (NST gives it both ˈɑj- and ˈeː-), not the noun oak
+        // words the lexicon reads against the grammar or against its own other forms (selve, blinke with a schwa and ŋ), loans it gives a spelling reading (gamer,
+        // league, smiley: the English word in Danish sounds) and short forms said as the word (kr., stk., evt.) the adjective, own, not the noun oak
         "egen" => return "ˈɑjən".into(),
         // words the list lacks that the model reads otherwise than the release before it: an English word, names, and wrong spelling pronunciations
         "aab" => return "ˈɔːˀb".into(),
@@ -904,8 +894,8 @@ fn full(w: &str) -> String {
         "homer" => return "hˈoːmɐ".into(),
         "webside" => return "wˈɛbsˌiːðə".into(),
         "emailadresse" => return "ˈiːmɛjladʁˌasə".into(),
-        // NST against udtaleordbog.dk (R. Schachtenhaufen, CC0): vove ˈvɔː.ʊ, slugt ˈslukt, saml ˈsa̰ml, søndre ˈsøn.ʁɐ, narko ˈnaː.kʰo, snæversyn
-        // ˈsnɛ̰ʊ.ɐ-, bonde ˈpɔn.ə, bryllup ˈpʁœ.lɒp (its p t k are b d ɡ, its ʊ after a vowel v or w, its ɒ ʌ)
+        // Vove ˈvɔː.ʊ, slugt ˈslukt, saml ˈsa̰ml, søndre ˈsøn.ʁɐ, narko ˈnaː.kʰo, snæversyn ˈsnɛ̰ʊ.ɐ-, bonde ˈpɔn.ə, bryllup ˈpʁœ.lɒp (its p t k are b d ɡ, its ʊ after a
+        // vowel v or w, its ɒ ʌ)
         "vove" => return "vˈɔːvə".into(),
         "vover" => return "vˈɔːvɐ".into(),
         "vovede" => return "vˈɔːvəðə".into(),
@@ -967,7 +957,7 @@ fn full(w: &str) -> String {
     if let Some(p) = lookup(&plain) {
         return p;
     }
-    // a lone letter the lexicon does not list (j: its only NST row is a surname) is its letter name
+    // a lone letter the lexicon does not list (j) is its letter name
     if let [ch] = c.as_slice() {
         if ch.is_ascii_lowercase() {
             if let Some(p) = crate::spell::spell(&plain, crate::Lang::Da) {
@@ -1005,7 +995,7 @@ fn full(w: &str) -> String {
             return p;
         }
     }
-    // any other word: the model trained on the lexicon (tools/da_build_lex.py)
+    // any other word: the model trained on the lexicon
     if c.len() > 1 && plain.contains(['a', 'e', 'i', 'o', 'u', 'y', 'æ', 'ø', 'å', 'é', 'ü', 'ö', 'ä']) {
         if let Some(p) = model().and_then(|m| m.read(&plain)) {
             return p;

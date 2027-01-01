@@ -1,17 +1,13 @@
-// Old Javanese (Kawi), in the scholarly transliteration of the dictionaries
-// and in the ISO 15919 forms (ŋ for ṅ, v for w, ə for ĕ).
-// Sounds: https://en.wikipedia.org/wiki/Old_Javanese : ĕ is ə, the length of ā ī ū and the aspirates of Sanskrit words (kh dh bh ...) are spelling
-// only, ś ṣ s are one s, ṇ is n; ḍ ṭ are the retroflex row, c j affricates. ḥ as h, ṃ as ŋ, ṛ ḷ as rə lə, ö as the long partner of ĕ:
-// from Wiktionary's transcriptions (the development part of the gold). Stress is on no page that was opened: the penult is
-// stressed, as in the modern language, the last syllable when the penult is ə (an assumption, not measured).
-// Numbers: 1 to 10 https://en.wikipedia.org/wiki/Javanese_numerals (section Old Javanese); the teens, likur for 21 to 29, salawé 25, rwaṅ puluh 20,
-// satus, wwaluṅ atus 800, sewu and iwu from Wiktionary's entries ( https://en.wiktionary.org/wiki/wĕlas , /likur , /atus , /iwu and others).
+// Old Javanese (Kawi), in the scholarly transliteration of the dictionaries and in the ISO 15919 forms (ŋ for ṅ, v for w, ə for ĕ).
+// Sounds: ĕ is ə, the length of ā ī ū and the aspirates of Sanskrit words (kh dh bh ...) are spelling only, ś ṣ s are one s, ṇ is n; ḍ ṭ are the retroflex row, c
+// j affricates. ḥ as h, ṃ as ŋ, ṛ ḷ as rə lə, ö as the long partner of ĕ. Stress is on no page that was opened: the penult is stressed, as in the modern
+// language, the last syllable when the penult is ə (an assumption, not measured).
+// Numbers: the teens, likur for 21 to 29, salawé 25, rwaṅ puluh 20, satus, wwaluṅ atus 800, sewu and iwu.
 // The other tens, hundreds and thousands are built on those two patterns, with the linking ṅ of the modern forms: not attested here.
 name = Old Javanese
 alias = kawi
 script = Latn
 thousands = ,
-gold = kaw_latn_broad wikt_kaw
 
 [classes]
 V = a ā i ī u ū ĕ ə ö ӧ e o ē ō é è ê

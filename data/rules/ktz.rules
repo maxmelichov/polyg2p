@@ -1,19 +1,18 @@
 // Juǀʼhoan (South-Eastern ǃXun; Namibia, Botswana), in the spelling of 1994, which is in use in Namibia.
-// Source: Wikipedia "Juǀʼhoan language" (comparison table of the three spellings with IPA, sounds, epenthetic schwa); WikiPron, development part.
-// Clicks (K = ǀ ǁ ǃ ǂ): K plain, gK voiced, nK nasal, Kh ʰ, gKh voiced start + ʰ, nKh murmured nasal, Kʼ glottalised nasal ŋKˀ, Kʼh voiceless nasal
-// with aspiration ŋ̥Kʰ, Kx χ, Kk χʼ. A second letter shows the release of the other consonants too: tz t͡sʼ, tj t͡ʃʼ, tk tχʼ, kx k͡xʼ; dc ds dch have a
-// voiced start. c is ʃ, j ʒ, x χ.
+// Clicks (K = ǀ ǁ ǃ ǂ): K plain, gK voiced, nK nasal, Kh ʰ, gKh voiced start + ʰ, nKh murmured nasal, Kʼ glottalised nasal ŋKˀ, Kʼh voiceless nasal with
+// aspiration ŋ̥Kʰ, Kx χ, Kk χʼ. A second letter shows the release of the other consonants too: tz t͡sʼ, tj t͡ʃʼ, tk tχʼ, kx k͡xʼ; dc ds dch have a voiced start.
+// c is ʃ, j ʒ, x χ.
 // Vowels: q pressed (ˤ), h breathy (a̤) and n nasal when no vowel follows, ʼ glottalised (aˀ). ang is the syllabic ŋ.
-// a is ə before e i after a click with uvular release (Kx, Kk) and after Kʼ (ǀʼae ǀʼəe): the source gives the rule for "a consonant with a back vowel
-// constraint" with these examples and no full list, so a stays a after the others.
+// a is ə before e i after a click with uvular release (Kx, Kk) and after Kʼ (ǀʼae ǀʼəe): the source gives the rule for "a consonant with a back vowel constraint"
+// with these examples and no full list, so a stays a after the others.
 // The language has four tones, the table leaves them out; the accents of dictionaries are not explained in the source and are not read.
-// Forms of the spelling of 1975 that differ (ts’ kx’ ǃx’ ž š a̭ o̭) are read too. ty is not in the table; the word list has it as c and kʲ. | || and ! typed before a letter for ǀ ǁ ǃ are read as clicks.
-// Counting has words for one, two and three only, larger numbers are sums: digits are read in English (our choice, no source for the language says so).
+// Forms of the spelling of 1975 that differ (ts’ kx’ ǃx’ ž š a̭ o̭) are read too. ty is not in the table; the word list has it as c and kʲ. | || and ! typed
+// before a letter for ǀ ǁ ǃ are read as clicks.
+// Counting has words for one, two and three only, larger numbers are sums: digits are read in English (our choice).
 name = Juǀʼhoan
 alias = ju-hoan juhoan juhoansi zhuhoasi
 script = Latn
 status = indicative
-gold = ktz_latn_broad
 apostrophe = ʼ always
 thousands = ,
 numbers = en-gb

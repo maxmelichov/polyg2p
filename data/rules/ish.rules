@@ -1,11 +1,11 @@
 // Esan (Edo State, Nigeria), Romanized Esan with ẹ ọ.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Esan_language: the alphabet of 25 letters and ten digraphs, a list without sounds, and a table of the consonants without letters;
-// the pairing is ours, one letter for every sound left: bh β, gh ɣ, kh x, sh ʃ, ny ɲ, kp k͡p, gb ɡ͡b, j d͡ʒ, y j. An h at the end of a noun (eranh, uwaebeh) marks the plural "without a change in pronunciation" and is silent. A word may end in n as a sign of the vowel (agbọn, eran): nasal vowel.
+// Letters and sounds: bh β, gh ɣ, sh ʃ, ny ɲ, gb ɡ͡b, j d͡ʒ. An h at the end of a noun (eranh, uwaebeh) marks the plural "without a change in pronunciation" and
+// is silent. A word may end in n as a sign of the vowel (agbọn, eran): nasal vowel.
 // mh and nw have no sound of their own in the table: read m and ŋʷ. An apostrophe before a loan (’bazaar) is read i, as the page says. Tone is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Esan.htm (E. Osiruemu), counting by twenties, the units first, in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000.
 // 31 to 39 and what follows a hundred with yan are our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 // The unit stands before the ten, so 22,000 would sound like 2,020: above 10,000 numbers are read in English.
 name = Esan
 alias = ishan awain

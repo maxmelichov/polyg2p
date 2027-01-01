@@ -1,8 +1,8 @@
 // Abellen Ayta (Tarlac, Philippines), Latin spelling.
-// Sources: Wikipedia "Abellen language" (table of letters and sounds); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Ayta Abenlen" (transcribed).
-// e is ɨ. The hyphen is the glottal stop, also between vowels and before a consonant (ta-omen, kaya-bay); at the end of a word a grave accent is read. Before a first vowel it is not written and is added.
+// e is ɨ. The hyphen is the glottal stop, also between vowels and before a consonant (ta-omen, kaya-bay); at the end of a word a grave accent is read. Before a
+// first vowel it is not written and is added.
 // ā and a are read alike. Stress cannot be predicted and is not written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Abellen Ayta
 alias = abenlen abellen-aeta abp-ph
 script = Latn

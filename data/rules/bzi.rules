@@ -1,13 +1,11 @@
 // Bisu (Thailand; also China, Laos, Myanmar), the spelling in Thai letters used in Thailand.
-// Sources: Wikipedia "Bisu language", section Orthography (every consonant with its Thai letters and IPA: จ t͡ɕ against จฺ t͡s, ซฺ ʃ, กง ɡ, ฮม m̥; vowels;
-// tones: no mark mid, ่ low, ้ high); Chinese Wikipedia "毕苏语" (tone heights ˧˩ ˧ ˥, finals p t k m n ŋ); numbers: Xu Shixuan in Chan's "Numeral Systems
-// of the World's Languages" (Numeralbank copy), the forms of Yunnan in Thai letters, but for one ทื่อ, as texts from Thailand have it; others may differ too.
-// Length is no contrast and is not written out: ◌ี ◌ือ ◌ู stand for any length. กง is ɡ and ฮม ฮน ฮล ... are voiceless before a vowel or a tone mark,
-// else two syllables (แกง is kɛŋ). ล ร after a stop belong to it.
-// Not in the spelling: where แ เ โ stand before two consonants without a tone mark, the second is taken for a final. Names from Thai keep
-// Thai letters (ศ ษ ส ธ ภ ข, ◌ุ ◌ะ ◌ั ◌์) with their usual sounds; no source of the Bisu spelling lists them.
+// Letters and sounds: ซฺ ʃ, กง ɡ.
+// Length is no contrast and is not written out: ◌ี ◌ือ ◌ู stand for any length. กง is ɡ and ฮม ฮน ฮล ... are voiceless before a vowel or a tone mark, else two
+// syllables (แกง is kɛŋ). ล ร after a stop belong to it.
+// Not in the spelling: where แ เ โ stand before two consonants without a tone mark, the second is taken for a final. Names from Thai keep Thai letters (ศ ษ ส ธ ภ
+// ข, ◌ุ ◌ะ ◌ั ◌์) with their usual sounds; no source of the Bisu spelling lists them.
 // No word for 0 and the million in the sources.
-// 0 is read in Thai; this is our choice, no source for the language says so.
+// 0 is read in Thai; this is our choice.
 name = Bisu
 alias = mbisu bisu-th
 script = Thai

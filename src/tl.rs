@@ -5,18 +5,14 @@
 //! vowel, after a hyphen or apostrophe and between two vowels (`paalam` paʔˈalam, `tao` tˈaʔo). The stress and
 //! the final glottal stop of a word come from, in order:
 //!
-//! 1. `data/tl_stress.tsv`: about 8,500 roots and words from two public-domain dictionaries (Bloomfield 1917,
-//!    Calderon 1915) and the authors' own list, built by `tools/build_tl_stress.py`;
 //! 2. the affixes: prefixes, infixes and reduplication keep the stress of the root (`bumasa`, `nagbabasa`),
 //!    a suffix moves it one syllable on, so it stays as far from the end as it was (`basa` -> `basahin`,
 //!    `bili` -> `bilhin`), with the exceptions listed at `shift`;
 //! 3. the shape of the word: Spanish endings (`-syon`, `-dad`, `-dor` final; `-iko`, `-nsiya` antepenultimate),
 //!    final stress after a closed penult in native words (`bundok`, `ganda`), else the penult.
 //!
-//! espeak-ng has no Tagalog voice, so there is no notation to copy: the symbols are standard IPA with
-//! `ŋ` for ng, `ɲ` for ñ, `ɾ` for r, `j` y, `ʔ`, `ɡ`, and `ˈ` before the stressed vowel. The particles that are
-//! always unstressed (`ang ng sa na at ay ...`) carry no mark. The gold's e/i and o/u variants (`pagkain` e or i)
-//! are read as written.
+//! espeak-ng has no Tagalog voice, so there is no notation to copy: the symbols are standard IPA with `ŋ` for ng, `ɲ` for ñ, `ɾ` for r, `j` y, `ʔ`, `ɡ`, and `ˈ`
+//! before the stressed vowel. The particles that are always unstressed (`ang ng sa na at ay ...`) carry no mark.
 
 use crate::Out;
 use std::collections::HashMap;
@@ -245,7 +241,7 @@ fn guess(w: &str) -> Class {
     }
     let m: Vec<char> = crate::chars::vec(&mid);
     if m.len() >= 2 {
-        // a closed penult is never stressed in native words (Bloomfield 1917, sec. 39)
+        // a closed penult is never stressed in native words
         if !open_end {
             return (0, false);
         }
@@ -294,7 +290,7 @@ fn class(w: &str) -> Class {
     p.map_or_else(|| guess(&w), |p| shift(&p))
 }
 
-/// Particles that never carry stress (Bloomfield 1917, sec. 45).
+/// Particles that never carry stress.
 const ATONIC: [&str; 14] = ["ang", "at", "ay", "kay", "kung", "na", "nang", "ng", "ni", "o", "pag", "sa", "si", "'t"];
 
 /// The vowel letter without its accent, and the accent (`'`, `` ` `` or `^`).

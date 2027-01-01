@@ -1,9 +1,7 @@
 // Yamba (Mbem; Cameroon, Nigeria).
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Yamba" (archive.org, rosettaproject_yam_ortho-1: every letter with its phoneme, tone marks); French Wikipedia "Yamba (langue)" (alphabet);
-// French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Yamba, Cameroun", spelled with these letters.
 // c j are t͡ʃ d͡ʒ, gh ɣ, ʼ ʔ, ʉ ʉ. Only the low tone is written (grave); high, mid and rising have no mark. The mark also stands on m n ŋ.
 // Numbers: ncòp joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Yamba
 alias = mbem
 script = Latn

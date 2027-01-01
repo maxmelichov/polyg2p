@@ -1,9 +1,7 @@
 // Efik (Nigeria), spellings of 1975 (ẹ ị ọ ụ n̄) and 2012 (ọ ñ, without ẹ ị ụ); ɛ ɔ ŋ of the older spelling are read too.
-// Source: Wikipedia "Efik language" (consonants, allophones, vowels, alphabet), French Wikipedia "Efik (langue)" (the four alphabets).
 // Tone marks are written to tell words apart only; a written mark is read (˥ high, ˧ mid, ˩ low, ˩˥ rising, ˥˩ falling), nothing is guessed.
 // e of the 2012 spelling stands for e and ɛ: e is written. ị ụ are the central ɨ ʉ; plain i u stay i u.
-// Numbers: the vigesimal system of Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Efik", without the tones.
-// 0 and the numbers from a million on are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in English; this is our choice.
 name = Efik
 alias = efi-ng
 script = Latn

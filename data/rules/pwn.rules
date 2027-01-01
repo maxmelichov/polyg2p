@@ -1,13 +1,9 @@
 // Paiwan (pinayuanan), Central dialect, the official spelling of 2005.
-// Sources: the spelling system for the indigenous languages of Taiwan (原住民族語言書寫系統, Ministry of Education 2005, 排灣語: letters with
-// their sounds); https://zh.wikipedia.org/wiki/排灣語音系; Wikipedia "Paiwan language". Numbers: E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Paiwan" (two dialects), and running text of the Paiwan Wikipedia (tapuluq saka drusa, sepatj, ita kudraw).
-// tj dj lj are the palatals c ɟ ʎ, dr ɖ, l ɭ, c t͡s, e ə, ʼ ʔ. Stress on the penult (the Chinese page: usually; D. Ho, "Paiwan", 1995:
-// always), on the last syllable when the penult is ə (not in these two). A one-syllable root keeps its stress after a prefix (pakán): not modelled.
+// tj dj lj are the palatals c ɟ ʎ, dr ɖ, l ɭ, c t͡s, e ə, ʼ ʔ. Stress on the penult (the Chinese page: usually; D. Ho, "Paiwan", 1995: always), on the last
+// syllable when the penult is ə (not in these two). A one-syllable root keeps its stress after a prefix (pakán): not modelled.
 name = Paiwan
 alias = paiwanese pwn-tw
 script = Latn
-gold = wikt_pwn
 status = indicative
 apostrophe = ʼ always
 decimal = tin

@@ -1,13 +1,11 @@
 // Ido, the international language of 1907.
-// Sources: Wikipedia "Ido" (phonology, orthography, accent after de Beaufront, Kompleta Gramatiko Detaloza di Ido).
-// One letter, one sound; c [ts], ch [tʃ], sh [ʃ], j [ʒ], y [j], qu [kw]. The norm leaves e and o open or close, x [ks] or
-// [ɡz], j [ʒ] or [dʒ] and qu [kw] or [kv] to the speaker; the file writes [e o ks ʒ kw].
-// Accent on the penult, on the last syllable of infinitives (-ar -ir -or); i and u before a vowel do not count as a syllable
-// (radio, familio, manuo) unless the word has no other vowel (dio).
+// One letter, one sound; c [ts], ch [tʃ], sh [ʃ], j [ʒ], y [j], qu [kw]. The norm leaves e and o open or close, x [ks] or [ɡz], j [ʒ] or [dʒ] and qu [kw] or [kv]
+// to the speaker; the file writes [e o ks ʒ kw].
+// Accent on the penult, on the last syllable of infinitives (-ar -ir -or); i and u before a vowel do not count as a syllable (radio, familio, manuo) unless the
+// word has no other vowel (dio).
 name = Ido
 alias = ido
 script = Latn
-gold = ido_latn_broad
 decimal = komo
 minus = minus
 range = til

@@ -248,8 +248,7 @@ fn render(c: &[char], st: Option<usize>) -> String {
             'п' => ("p", true),
             'р' => ("r", false),
             'с' => ("s", true),
-            // т drops out in a group of three after с ш: честно "чесно", щастлив "штаслиф" (bg.wikipedia.org "Елизия", without references); before к,
-            // after щ and д in здн by the word list, which has no exception
+            // т drops out in a group of three after с ш: честно "чесно", щастлив "штаслиф"; before к, after щ and д in здн by the word list, which has no exception
             'т' if i > 0 && matches!(c[i - 1], 'с' | 'ш') && matches!(nx, Some('н' | 'л' | 'к')) => {
                 i += 1;
                 continue;

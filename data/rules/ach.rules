@@ -1,14 +1,12 @@
-// Acholi (Acoli; northern Uganda, Magwi in South Sudan) in the school spelling: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ] at every place
-// (also written ŋ or ng'), y = [j]; the letters f h q s v x z are not used in Acholi words.
-// Sources: Peace Corps, "Acholi Language Manual" (2009: alphabet, sounds, number words up to 900,000) and "An Introduction to Survival Acholi"
-// (letters); Wikipedia "Acholi dialect" (consonants, ten vowels in two tongue root sets, tone).
-// Not in the spelling: tone, and the tongue root sets i e o u / ɪ ɛ ɔ ʊ: the plain vowels are written. A doubled vowel letter is long, a
-// doubled consonant is long (long ny is written nny). The [x] and [r] that the manual hears for k and t between vowels in a few words are not written.
-// Stress: A. Malandra, "A New Acholi Grammar" (1955), 8-14: on the first vowel of the stem, and it stays there when endings and prefixes are added. A word that
-// begins with a vowel has it on the second syllable (olík, okádo, akónyo I help), one that begins with a consonant on the first (géno, bánya, banyáwu apart).
-// Verbs of the shape uru, ono (first vowel) and prefixes with a consonant (gi-, wa-) are not seen. He writes the last vowel of abaa, oboo long.
-// wiye joins tens and ones, ki the larger parts (alip acel ki miya abic, 1500); for a million the English loan milion is written.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Acholi (Acoli; northern Uganda, Magwi in South Sudan) in the school spelling: c = [t͡ʃ], j = [d͡ʒ], ny = [ɲ], ng = [ŋ] at every place (also written ŋ or ng'),
+// y = [j]; the letters f h q s v x z are not used in Acholi words.
+// Not in the spelling: tone, and the tongue root sets i e o u / ɪ ɛ ɔ ʊ: the plain vowels are written. A doubled vowel letter is long, a doubled consonant is
+// long (long ny is written nny). The [x] and [r] that the manual hears for k and t between vowels in a few words are not written.
+// Stress: on the first vowel of the stem, and it stays there when endings and prefixes are added. A word that begins with a vowel has it on the second syllable
+// (olík, okádo, akónyo I help), one that begins with a consonant on the first (géno, bánya, banyáwu apart).
+// Verbs of the shape uru, ono (first vowel) and prefixes with a consonant (gi-, wa-) are not seen. The last vowel of abaa, oboo is long. wiye joins tens
+// and ones, ki the larger parts (alip acel ki miya abic, 1500); for a million the English loan milion is written.
+// 0 is read in English; this is our choice.
 name = Acholi
 alias = acoli ach-ug leb-acoli lwo-ach
 script = Latn

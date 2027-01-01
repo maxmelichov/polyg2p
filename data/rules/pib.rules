@@ -1,11 +1,11 @@
-// Yine (Piro; Urubamba and Madre de Dios, Peru) in the official alphabet of 2015 (a ch e g i j k l m n o p r s sh t ts u w x y): u = [ɨ], g = the nasal breath [h̃], j = [ç],
-// x = the palatal stop [c], ts, ch = [t͡ʃ], sh = [ʃ], doubled letters long. w = [β] before i and e; n = [ŋ] before k; r is a trill at the start of a word.
+// Yine (Piro; Urubamba and Madre de Dios, Peru) in the official alphabet of 2015 (a ch e g i j k l m n o p r s sh t ts u w x y): u = [ɨ], g = the nasal breath
+// [h̃], j = [ç], x = the palatal stop [c], ts, ch = [t͡ʃ], sh = [ʃ], doubled letters long. w = [β] before i and e; n = [ŋ] before k; r is a trill at the start of
+// a word.
 // Consonants pile up freely (pnute, tsru) and are all said, with a very short neutral vowel between them, which is not shown.
 // Stress on the last syllable but one; a weaker one on the first is not shown.
 // The spelling hides: vowels after m n g are nasal.
-// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Yine" (alphabet, RM 303-2015-MINEDU); E. Matteson, "Piro phonemes and morphology" (1954: which letter
-// stands for which sound, stress, clusters); Wikipedia "Yine language" (sounds, [ŋ], r). es.wikipedia "Idioma yine" has nothing on letters.
-// Numbers: number list of "Tokanchi gikshijikowaka-steno" (1986, Yine and Spanish: 1 to 11, the tens, 100, 101, 500, 1000); from 2000 the same pattern. Zero is Spanish.
+// Numbers: number list of "Tokanchi gikshijikowaka-steno" (1986, Yine and Spanish: 1 to 11, the tens, 100, 101, 500, 1000); from 2000 the same pattern. Zero is
+// Spanish.
 name = Yine
 alias = piro yine-piro pib-pe
 script = Latn

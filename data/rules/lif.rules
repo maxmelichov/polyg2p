@@ -1,16 +1,11 @@
-// Limbu (Nepal, Sikkim) in the Limbu (Sirijonga) script. Every letter has the vowel ɔ in it until a vowel sign or ◌᤻ takes
-// it away; the finals have signs of their own.
-// Source: https://en.wikipedia.org/wiki/Limbu_script.
-// Numbers: E. Chan, "Numeral Systems of the World's Languages", "Limbu": U. Singh for 1 to 10, T. R. Kansakar for the short forms, the tens,
-// 100 and 1000; the South Asian Numeral Database (sand). Zero is
-// the word of Nepali.
-// Notation: ɦ for ᤜ; ◌᤺ a long vowel, also in a syllable closed by a full letter with ◌᤻; ◌᤹ is ʔ. No stress mark: the sources
-// that were used give none.
+// Limbu (Nepal, Sikkim) in the Limbu (Sirijonga) script. Every letter has the vowel ɔ in it until a vowel sign or ◌᤻ takes it away; the finals have signs of
+// their own.
+// Numbers: the South Asian Numeral Database (sand). Zero is the word of Nepali.
+// Notation: ɦ for ᤜ; ◌᤺ a long vowel, also in a syllable closed by a full letter with ◌᤻; ◌᤹ is ʔ. No stress mark: the sources that were used give none.
 name = Limbu
 alias = lif-limb
 script = Limb
 thousands = ,
-gold = lif_limb_broad
 status = indicative
 
 [classes]

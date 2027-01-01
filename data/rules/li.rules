@@ -1,17 +1,12 @@
-// Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; the letters of the
-// Krefeld / Rhenish spelling that much of the gold uses (sch, ï, ë, ǫ, e̩) are read too; a word with one of them has the German values of u and s.
-// Letter values: the table of the spelling in Dutch Wikipedia "Spelling 2003 voor de Limburgse dialecten" (e is æ, è is ɛ, uë yːə,
-// uè yɛ), checked against the dev part of lim_latn_broad.
+// Limburgish. The Veldeke spelling (2003) with the values of central and eastern Limburg; a word with one of them has the German values of u and s.
 // What the spelling does not show, and what this file does:
 // - the two tone accents (stoottoon, sleeptoon) are not written in the spelling and not given
 // - dialects differ; one value per spelling is given (ie [iː], oe [uː], ao [ɔː], ae [æː], äö [œː])
 // - a vowel between l r and k p f m ch (berg [bæʁəç]) is written out
-// Numbers: 0 to 100, 1000 and the powers of ten to 10¹¹ from UniNum, Google's table of number names (Ritchie et al.
-// 2019, Numeralbank copy); 200 to 999,999 by multiplication from the same words. Forms vary by town.
+// Forms vary by town.
 name = Limburgish
 alias = lim
 script = Latn
-gold = lim_latn_broad
 decimal = komma
 minus = min
 
@@ -343,7 +338,6 @@ dr = dokter
 nr = nómmer
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
 km = kilomaeter
 m = maeter
 cm = centimeter

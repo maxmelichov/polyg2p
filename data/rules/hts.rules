@@ -1,15 +1,12 @@
-// Hadza (Hazane, Tanzania) in the practical spelling of K. Miller and M. Anyawire.
-// Source: Wikipedia "Hadza language" (table of sounds and letters, the section on the spelling, numerals).
-// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ; ch qh xh aspirated, nc nq nx nasal, cc qq xx nasal with glottal closure. bb zz jj gg ggw dl are
-// ejectives, tl tlh dl palatal laterals (written with ʎ̥), tc tch as in Sandawe, sl ɬ, r and l between vowels one flap ɾ. In mb nd ng nz nj the stop
-// has no voice, in mp nt nk nts ntc it is aspirated. Two vowels in a row stand for a glottal stop between them; y next to i or e and w next to u or o
-// only part two vowels; a first vowel begins with ʔ. â ê î ô û are long. No lexical tone or stress is known: an accent is read where written.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Hadza" (B. Sands), 1 to 14, with Swahili words from 6 on;
-// other numbers cannot be said without Swahili (Wikipedia): the Swahili words are given, in the Hadza spelling.
+// Hadza (Hazane, Tanzania) in the practical spelling.
+// Clicks: c dental ǀ, q alveolar ǃ, x lateral ǁ; ch qh xh aspirated, nc nq nx nasal, cc qq xx nasal with glottal closure. bb zz jj gg ggw dl are ejectives, tl
+// tlh dl palatal laterals (written with ʎ̥), tc tch as in Sandawe, sl ɬ, r and l between vowels one flap ɾ. In mb nd ng nz nj the stop has no voice, in mp nt nk
+// nts ntc it is aspirated. Two vowels in a row stand for a glottal stop between them; y next to i or e and w next to u or o only part two vowels; a first vowel
+// begins with ʔ. â ê î ô û are long. No lexical tone or stress is known: an accent is read where written.
+// Numbers: other numbers cannot be said without Swahili: the Swahili words are given, in the Hadza spelling.
 name = Hadza
 alias = hazane hadzane hatsa
 script = Latn
-gold = hts_latn_broad
 apostrophe = ʼ
 decimal = nukta
 thousands = ,

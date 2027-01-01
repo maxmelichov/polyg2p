@@ -1,13 +1,9 @@
-// Saafi-Saafi (Safen; Senegal), the Latin orthography of the decree of 2005.
-// Sources: J. Stanton, "A grammatical sketch of Saafi" (2011: sounds, stress); French Wikipedia "Saafi (langue)" (alphabet, long vowels, prenasalized
-// letters) and Wikipedia "Safen language" (alphabet). h is [ħ] in the sketch. Vowels are [a ɛ i ɔ u], doubled ones long.
+// Saafi-Saafi (Safen; Senegal), the Latin orthography of the decree of 2005. h is [ħ] in the sketch. Vowels are [a ɛ i ɔ u], doubled ones long.
 // mb nd ñj ng are nasal + voiced stop, ɓ ɗ ƴ implosives, ' the glottal stop; ng at the end of a word is read [ŋ].
-// Stress (Stanton): the last but one syllable; the last when it has a long vowel and the one before is light. A final consonant draws the stress in some
-// words of the source (inatang, mbamhuh, muumacem) and not in others (tufuk, ɓitiɓ, kanak); it calls this a tendency, and it is left out here.
-// Not written: aspiration of p t k c, lengthening of a stressed open vowel, loss of the vowel after the stress.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Saafi-Saafi", in IPA, spelled here with the letters above;
-// ndaŋkiaah and junii are stressed on the first syllable there. Letter names are the French ones, as in wo.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Stress: the last but one syllable; the last when it has a long vowel and the one before is light. A final consonant draws the stress in some words of the
+// source (inatang, mbamhuh, muumacem) and not in others (tufuk, ɓitiɓ, kanak); it calls this a tendency, and it is left out here.
+// Not written: aspiration of p t k c, lengthening of a stressed open vowel, loss of the vowel after the stress. Letter names are the French ones, as in wo.rules.
+// 0 is read in French; this is our choice.
 name = Saafi-Saafi
 alias = saafi safen serer-safen
 script = Latn

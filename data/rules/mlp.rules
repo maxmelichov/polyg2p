@@ -1,9 +1,8 @@
 // Bargam or Mugil (Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Bargam language" (consonants p b t d k ɡ ʔ f s z h m n ŋ w r l j, five vowels, stress); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bargam" (M. Hepner: number words in IPA; most
-// people count above five in Tok Pisin).
-// XPF Corpus, "Bargam" (after M. and C. Hepner 1989): ŋ alone is rare, n before g or k is ŋ, so ng is ŋɡ.
-// q is the glottal stop, also before and after consonants (teq, nazaqmo), y j. Stress: on the last syllable when it ends in a consonant, else on the one before it.
-// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+// XPF Corpus, "Bargam": ŋ alone is rare, n before g or k is ŋ, so ng is ŋɡ.
+// q is the glottal stop, also before and after consonants (teq, nazaqmo), y j. Stress: on the last syllable when it ends in a consonant, else on the one before
+// it.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice.
 name = Bargam
 alias = bargam mugil
 script = Latn

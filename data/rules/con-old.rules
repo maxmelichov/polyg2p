@@ -1,7 +1,6 @@
-// Cofán (A'ingae; Ecuador, Colombia) in the older spelling of the printed texts (R. Borman, 1962; the New Testament): u = [ɨ], o = [o], c qu = [k], cc qqu = [kʰ],
-// pp tt tss cch aspirated. The community's present spelling, where u is [o] and û [ɨ], is con.rules: a text with cc, qqu, pp, tt, tss or c before a o u is in this one.
+// Cofán (A'ingae; Ecuador, Colombia) in the older spelling of the printed texts (the New Testament): u = [ɨ], o = [o], c qu = [k], cc qqu = [kʰ], pp tt tss cch
+// aspirated. The community's present spelling, where u is [o] and û [ɨ], is con.rules: a text with cc, qqu, pp, tt, tss or c before a o u is in this one.
 // [pre] writes the word in the present spelling; the sounds, nasal vowels, stress and numbers are those of con.rules.
-// Source: es.wikipedia "Idioma cofán" (table of both spellings with IPA).
 name = Cofán (Borman spelling)
 alias = con-borman cofan-old
 script = Latn

@@ -1,8 +1,7 @@
 // Ngaanyatjarra (Warburton Ranges, Western Australia), Western Desert language; the present spelling with rt rn rl and the older one with ṯ ṉ ḻ are read.
-// Sources: W. H. Douglas, "An introduction to the Western Desert language" (1958, on the dialect of Warburton Ranges; archive.org rosettaproject_ntj_phon-1): sounds, stress on the first
-// syllable and a weaker one on the third in words of more than three; Wikipedia "Ngaanyatjarra dialect" (table letter = IPA) and "Western Desert language" (practical spelling
-// with rt rn rl rr); K. Obata in E. Chan, "Numeral Systems of the World's Languages" (tj = c, rr = r, r = ɻ).
-// tj ny ly are said with the tongue behind the teeth in the west and as palatals in the east: written c ɲ ʎ. The stops are half voiced after nasals; this is not written.
+// Letters and sounds: tj = c, rr = r, r = ɻ.
+// tj ny ly are said with the tongue behind the teeth in the west and as palatals in the east: written c ɲ ʎ. The stops are half voiced after nasals; this is not
+// written.
 // Numbers: 1 to 3 have words, above that the words are joined or English is used: digits from 4 on are read in English.
 name = Ngaanyatjarra
 alias = ngaatjatjarra

@@ -1,17 +1,13 @@
 // Yoruba (standard, Nigeria). Tone-marked spelling to phones and tones.
-// The letter values were written first and then checked against Wikipedia "Yoruba language" (phonology); no grammar was opened.
-// The spelling writes the three tones (acute high, grave low, unmarked mid) and vowel quality (dot below). Text typed
-// without marks is read with mid tones and plain e o s: nothing is guessed.
-// One exception: e and o have no nasal counterpart (same page), so a final en on typed without dots is ẹn ọn (awon = àwọn).
+// The letter values were written first and then; no grammar was opened.
+// The spelling writes the three tones (acute high, grave low, unmarked mid) and vowel quality (dot below). Text typed without marks is read with mid tones and
+// plain e o s: nothing is guessed.
+// One exception: e and o have no nasal counterpart, so a final en on typed without dots is ẹn ọn (awon = àwọn).
 // c is not a Yoruba letter: names keep its English value.
 // Tone letters follow the vowel: ˥ high, ˧ mid, ˩ low.
-// Numbers: 0 to 100 from the Wiktionary number module and UniNum, Google's table of number names (Ritchie et al.
-// 2019, Numeralbank copy) (àrúndínlọ́gbọ̀n 25, àádọ́rùn-ún 90); above 1000 the decimal count of the FLORES-200
-// sentences (ẹgbẹ̀rún mẹ́ta 3000, mílíọ̀nù mẹ́wàá), not the traditional one (ẹgbàá 2000, ọ̀kẹ́ 20,000).
 name = Yoruba
 alias = yor yo-ng
 script = Latn
-gold = yo_gold  // tone-marked headwords, made with tools/kaikki_gold.py (docs/results/yo.md); the WikiPron list has no tone marks
 decimal = ààmì
 minus = òdì
 range = sí

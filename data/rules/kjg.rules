@@ -1,14 +1,11 @@
 // Khmu (Kammu), Thai letters in the spelling of the Royal Society of Thailand (Western Khmu of Huai Ian, Chiang Rai).
-// Sources: Thai Wikipedia "ภาษาขมุ", which gives the letter, vowel and register tables of the Society's manual with a sound and example words for every sign, the
-// rules for ็ and ้ and the stress (last syllable; register only there); Wikipedia "Khmu language" (consonants, vowels, numerals).
 // บ ด are p t at the end of a syllable, ยฮ is s there, อย is ˀj; a short vowel without a final consonant ends in ʔ; an unwritten vowel is o.
-// The sign ้ marks the clear (tense, high) register, no sign the breathy one. The register is not written here: the manual lets writers leave ้
-// out in words without a partner. ้ also makes เ แ อ and เ–ิ short before a final consonant (เจ้ด cet), and โ before ญ จ ยฮ ฮ ร ล; the manual spells
-// some long vowels the same way (แล้บ lɛːp), which cannot be told apart; อ before ย stays long (จ้อย).
+// The sign ้ marks the clear (tense, high) register, no sign the breathy one. The register is not written here: the manual lets writers leave ้ out in words
+// without a partner. ้ also makes เ แ อ and เ–ิ short before a final consonant (เจ้ด cet), and โ before ญ จ ยฮ ฮ ร ล; the manual spells some long vowels the same
+// way (แล้บ lɛːp), which cannot be told apart; อ before ย stays long (จ้อย).
 // Khmu of Laos is written in Lao or Latin letters by several systems without a standard: not covered.
-// Numbers: Wikipedia for 1 to 10 of the counting taken from Tai; Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Khmu", third list, for the way
-// tens, hundreds and thousands are put together and for one after a ten (ʔet); written by the Society's tables. No zero and no million.
-// 0 is read in Lao; this is our choice, no source for the language says so.
+// Numbers: written by the Society's tables. No zero and no million.
+// 0 is read in Lao; this is our choice.
 name = Khmu
 alias = kammu kmhmu khamu kjg-th
 script = Thai
@@ -80,8 +77,8 @@ Y > ˀj
 // between consonants ว is the vowel uə
 ว > uə̯ / {C}_{C}~({S}|{F}|อ)
 ฮ > h
-// letters of Thai words and names that the Society's tables for Khmu do not use, with their Thai sounds (Wikipedia "Thai script"), a stop at the end
-// of a syllable. Unwritten vowels other than o are not supplied
+// letters of Thai words and names that the Society's tables for Khmu do not use, with their Thai sounds, a stop at the end of a syllable. Unwritten vowels other
+// than o are not supplied
 ข > kʰ
 ข > k / {S}_~({S}|{F}|อ|ว{C}#) | [อเแโว]_~({S}|{F}|อ) | เีย_
 ฆ > kʰ

@@ -1,8 +1,8 @@
 // Tuwali Ifugao (Kiangan and Lagawe, Ifugao, Philippines), Latin spelling.
-// Sources: Wikipedia "Ifugao language" (sounds, with those of Tuwali after Taleon 2020 and Newell 1993; the common alphabet); H. Conklin, A Systematic Orthography for Writing Ifugao (1991; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_ifk_ortho-1; syllables, the letters used for each sound); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tuwali Ifugao" (transcribed).
-// Five vowels (no ə); s and r are letters of loans. The hyphen is the glottal stop, after a consonant and between vowels (mikap-at, da-ul); every word begins with a consonant, so before a first vowel it is added.
+// Five vowels (no ə); s and r are letters of loans. The hyphen is the glottal stop, after a consonant and between vowels (mikap-at, da-ul); every word begins
+// with a consonant, so before a first vowel it is added.
 // Two vowels without a hyphen are read without a glottal stop. Vowel length and stress are not written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Tuwali Ifugao
 alias = tuwali kiangan-ifugao ifugao-tuwali ifk-ph
 script = Latn

@@ -1,8 +1,7 @@
 // Numanggang (Boana, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Numanggang language" (after Hynum 2001: sounds, allophones, table of the spelling); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Numanggang" (D. Hynum).
 // p t k are aspirated before a vowel. kw gw are kʷ ɡʷ, e o a are ɛ ɔ ɑ, w is β before e and i, y j. The older letter ɋ was given up in 2002.
 // Stress is distinctive and not written: none is marked.
-// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers above 10 are read in Tok Pisin; this is our choice.
 name = Numanggang
 alias = numanggang boana
 script = Latn

@@ -1,5 +1,5 @@
 # The form of the numeral and of the unit, money sign or percent that it counts: language, line, the line in words.
-# Forms: Unicode CLDR (plural rules, unit patterns with their gender, currency names by count); the gender of 1 and 2 (3, 4, hundreds) by the grammar of the language.
+# Forms: the gender of 1 and 2 (3, 4, hundreds) by the grammar of the language.
 pt	1 km	um quilómetro
 pt	2 h	duas horas
 pt	21 h	vinte e uma horas

@@ -1,9 +1,7 @@
 // Southern Nuni (Nʋnɩ; Burkina Faso, Ghana), the alphabet of Burkina Faso.
-// Source: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Nʋnɩ" (sound of each letter; doubled vowels long, vowel + n nasal; acute high, grave low, mid without a mark).
 // Written tones are read (˥ ˩); a syllable without a mark is mid, or its tone is not written, and gets no sign.
-// Numbers: C. A. Kadio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Nuni", in the spelling: tens and twenties mixed (40 sapwilə, 70 sapwɩtwa də fugə). 300 to 900 are formed like 2000
-// (noun + unit); the list has only 100 and 200.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: tens and twenties mixed (40 sapwilə, 70 sapwɩtwa də fugə). 300 to 900 are formed like 2000 (noun + unit); the list has only 100 and 200.
+// 0 is read in French; this is our choice.
 name = Southern Nuni
 alias = nuni nouni nʋnɩ
 script = Latn

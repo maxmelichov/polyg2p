@@ -1,12 +1,12 @@
 // Buhi'non (Boînën; Buhi, Camarines Sur, Philippines), Latin orthography.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Albay_Bikol_language, "Boînën Consonants", "Vowels" and "Orthography": ë is ə, g̓ ɰ, o ʊ, ng ŋ, r ɾ. A circumflex is the glottal stop at the end of a word or before a
-// consonant (Boînën bʊiʔnən). The glottal stop is not written at the beginning of a word and between vowels: two vowel letters have it between them, unless a tie bar joins them
-// (a͡a, a͡i). oi in Boînën has none. y and w stand between a front or back vowel and the central ones.
+// Letters and sounds: ë is ə, g̓ ɰ, o ʊ, ng ŋ, r ɾ. A circumflex is the glottal stop at the end of a word or before a consonant (Boînën bʊiʔnən). The glottal
+// stop is not written at the beginning of a word and between vowels: two vowel letters have it between them, unless a tie bar joins them (a͡a, a͡i). oi in Boînën
+// has none. y and w stand between a front or back vowel and the central ones.
 // c e f h j ñ q u v x z stand in loans and names. Stress is not marked and not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Bikol-Buhinon.htm (E. Ballenas), in IPA there, spelled with these letters here: 1 to 10 are Buhi'non, the rest Spanish, 1 to 30, the
-// tens, 100, 200, 1000, 2000. Behind a hundred 1 to 10 are Buhi'non again and the others Spanish; 300 to 900 take the plain Spanish number before sintos: our guess.
+// Numbers: 1 to 10 are Buhi'non, the rest Spanish, 1 to 30, the tens, 100, 200, 1000, 2000. Behind a hundred 1 to 10 are Buhi'non again and the others Spanish;
+// 300 to 900 take the plain Spanish number before sintos: our guess.
 // No word for zero was found.
-// 0 is read in Filipino; this is our choice, no source for the language says so.
+// 0 is read in Filipino; this is our choice.
 name = Buhi'non Bikol
 alias = buhinon boinen bikol-buhinon
 script = Latn

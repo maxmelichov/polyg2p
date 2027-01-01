@@ -15,7 +15,6 @@
 //! * ~450 frequent stems whose reading the rules get wrong (`mereka`,
 //!   `dekat`, `memang`, `keren`, `meski`…) are in `E_TABLE`; derived forms
 //!   reach the table through prefix/suffix stripping (`kesehatan` -> `sehat`).
-//!   The table was derived from aggregate statistics over WikiPron.
 //!
 //! Notation follows espeak's `id` voice: `ɛ` for taling e, `ɔ` for o before
 //! r, `aɪ aʊ` for the diphthongs ai/au (one syllable), `ŋ ɲ ʃ x` for ng ny sy
@@ -237,8 +236,8 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
                 j += 1;
             }
             let context = matches!(before.as_str(), "dunia" | "abad" | "bab" | "jilid" | "ke" | "kelas" | "bagian" | "bahagian" | "pasal" | "tahap" | "seri" | "babak" | "semester" | "triwulan");
-            // Paus Yohanes Paulus II, Ratu Elizabeth II, Hamengkubuwono X: the number of a ruler is an ordinal
-            // (gramedia.com/literasi/angka-romawi); only after a title at most four words before, with capitalised words between them
+            // Paus Yohanes Paulus II, Ratu Elizabeth II, Hamengkubuwono X: the number of a ruler is an ordinal; only after a title at most four words before, with
+            // capitalised words between them
             let regnal = !context && {
                 // from the back, at most five words of the same clause
                 let mut words: Vec<&str> = Vec::new();
@@ -261,7 +260,7 @@ pub fn prenormalize(text: &str, ms: bool) -> Option<String> {
             };
             if (context || regnal) && !at(j).is_alphanumeric() {
                 if let Some(n) = crate::vi::roman(&c[i..j].iter().collect::<String>()) {
-                    // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua (Indonesian Wikipedia, "Angka Romawi")
+                    // abad XX: abad kedua puluh, Perang Dunia II: Perang Dunia Kedua
                     if regnal || !ms && matches!(before.as_str(), "dunia" | "abad") {
                         out.push_str(&if n == 1 { "pertama".to_string() } else { format!("ke{}", cardinal(n as u128).join(" ")) });
                     } else {
@@ -487,7 +486,7 @@ enum Stress {
 /// Enclitic stripped before suffix stripping (`-ku`/`-mu` are too often stem-final: temu, beku;
 /// `-lah` too: telah, sekolah, sebelah, sejumlah, menikah, bersalah are single stems).
 /// `-kah` and `-pun` only occur as particles (bolehkah, pernahkah, kemanapun) and must not move the
-/// stem's `e` (Sneddon et al., Indonesian: A Comprehensive Grammar, 2nd ed., 2010, ch. 6).
+/// stem's `e`.
 const CLITICS: &[&str] = &["nya", "kah", "pun"];
 /// One derivational suffix.
 const SUFFIXES: &[&str] = &["kan", "an", "i"];
@@ -729,7 +728,7 @@ fn listed(key: &[u8], own: Stems) -> Option<&'static str> {
     [own, E_TABLE].iter().find_map(|t| Some(t[t.binary_search_by(|&(k, _)| k.as_bytes().cmp(key)).ok()?].1))
 }
 
-/// Rarer words, whole and in Indonesian only: data/id_e.tsv (tools/id_e.py), `ə` written `@`.
+/// Rarer words, whole and in Indonesian only: data/id_e.tsv, `ə` written `@`.
 fn dictionary(key: &[u8]) -> Option<&'static str> {
     static T: std::sync::OnceLock<std::collections::HashMap<&'static [u8], String>> = std::sync::OnceLock::new();
     let t = T.get_or_init(|| {

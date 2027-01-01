@@ -1,9 +1,9 @@
 // Guibian Zhuang (Yei Zhuang; Wenshan in Yunnan, Tianlin in Guangxi), the Latin alphabet of the Yei dialect of 1985.
-// Source, read 2026-12-23: https://ru.wikipedia.org/wiki/Ейский_чжуанский_язык, "Письменность": a sound for every initial and rime: z r, s z, r s, mb ʔb, nd ʔd, j t͡ɕ, x ɕ, qy ʔj, qv ʔw, w ɯ; aa oo ee are long, also a at the end of a syllable; a o e i u short before a consonant,
-// ia ua wa before a consonant are ɪː uː ɯː, er ɔ (the page has an unclear sign), aw aɯ, we ɯe. b d g at the end are p t k.
-// Tones by letters at the end of the syllable, named in words there, turned into signs here: none low ˩, z high ˥, j mid falling ˧˩, x mid to high ˦, q low rising ˩˧, h mid-high falling ˦˨.
+// Letters and sounds: mb ʔb, nd ʔd, j t͡ɕ, x ɕ, qy ʔj, qv ʔw, w ɯ. b d g at the end are p t k.
+// Tones by letters at the end of the syllable, named in words there, turned into signs here: none low ˩, z high ˥, j mid falling ˧˩, x mid to high ˦, q low
+// rising ˩˧, h mid-high falling ˦˨.
 // A syllable that ends in a stop is not marked for tone and gets none.
-// Numbers: no list was found: digits are read in Mandarin (our choice, no source for the language says so).
+// Numbers: no list was found: digits are read in Mandarin (our choice).
 name = Guibian Zhuang
 alias = yei-zhuang yerei zhuang-yei
 script = Latn

@@ -1,11 +1,10 @@
-// Lambayeque Quechua (Inkawasi-Kañaris; Peru) in the official alphabet: three vowels a i u, k = [k], q = [q], w = [w], ĉ (ĉh in printed texts) = the retroflex [t͡ʂ], ch = [t͡ʃ],
-// sh = [ʃ], ll = [ʎ], ñ = [ɲ]. q is [χ] at the end of a syllable; beside q the vowels i u are lowered to [e o].
+// Lambayeque Quechua (Inkawasi-Kañaris; Peru) in the official alphabet: three vowels a i u, k = [k], q = [q], w = [w], ĉ (ĉh in printed texts) = the retroflex
+// [t͡ʂ], ch = [t͡ʃ], sh = [ʃ], ll = [ʎ], ñ = [ɲ]. q is [χ] at the end of a syllable; beside q the vowels i u are lowered to [e o].
 // The spelling hides: this [χ] and the lowered vowels; stops that some places voice after a consonant (not shown).
 // Stress is not described in the sources: no mark.
-// Sources: D. and G. Shaver, "Un bosquejo de la metátesis en el quechua de Incahuasi" (1989; in Spanish: phonemes, how q sounds, lowered vowels); de.wikipedia "Inkawasi-Kañaris"
-// (the spelling: three vowels, k q w, ĉ and ĉh; numbers).
-// Numbers: one to three native, from four on Spanish: by the same article only these three are still said in Quechua and people count in Spanish; the New Testament of 2004 does the
-// same and writes the Spanish words in its own letters, as here (kwatru, dyisi-uchu 18, binti-kwatru 24, kwarintay-dus 42, dusyintus sitintay-saysi 276; https://ebible.org/details.php?id=qufNT), from where the three words are.
+// Numbers: one to three native, from four on Spanish: by the same article only these three are still said in Quechua and people count in Spanish; the New
+// Testament of 2004 does the same and writes the Spanish words in its own letters, as here (kwatru, dyisi-uchu 18, binti-kwatru 24, kwarintay-dus 42, dusyintus
+// sitintay-saysi 276), from where the three words are.
 name = Lambayeque Quechua
 alias = quechua-inkawasi-kanaris ferrenafe quf-pe
 script = Latn

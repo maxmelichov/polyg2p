@@ -1,8 +1,7 @@
 // Tina Sambal (Zambales, Philippines), Latin spelling.
-// Sources: H. Goschnick, number words with a note on length, in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Tina Sambal"; Wikipedia "Sambal language" (sounds, text in the spelling).
 // The hyphen is the glottal stop everywhere, before a consonant too (a-sa, a-pat, gaw-on). Before a first vowel it is not written and is added.
 // The language has a short or long vowel in the syllable before the last instead of stress; the spelling does not show it, and no stress is written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Sambal
 alias = tina-sambal sambal-tina sambali xsb-ph
 script = Latn

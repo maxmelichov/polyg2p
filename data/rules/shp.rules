@@ -1,13 +1,10 @@
 // Shipibo-Konibo (Peru), in both alphabets: the official one of 2007 (k w x) and the older one of SIL (c qu hu s̈h).
-// Sources: Wikipedia "Shipibo–Konibo language" (letter table and sounds after Valenzuela, Márquez Pinedo and Maddieson 2001); XPF Corpus,
-// "Shipibo-Konibo" (letters, nh; after Wise 1993 and Valenzuela 2003); C. González, "Laryngeals and prosody in Panoan"; stress:
-// J. Elias-Ulloa 2021 (Languages 6/4, 158, with examples for a nasal at the end of the second syllable); J. Elias-Ulloa in E. Chan, "Numeral Systems of the World's Languages".
 // e is ɯ (unrounded, nearer ɨ after t n s), j is h, b is β, r is ɻ. n after a vowel and not before one makes the vowel nasal; nh is a real n.
 // Stress: the second syllable when it is closed (by a consonant or a nasal vowel), else the first; a written accent wins.
 // Left out: b as [b] at the start of a stressed syllable, w as [ɥ] before i and [ɰ] before e, the glottal stop between words.
-// Added after the stress is set, as neither is written nor counts for it: vowels are nasal after m n, and before a nasal vowel with nothing or w j between (Valenzuela and others 2001, in Wikipedia).
-// Numbers: 1 to 10 (J. Elias-Ulloa in Chan's list; 3 and up from Quechua, with the stress he marks); how larger ones are built was not found, they are read digit
-// by digit. Zero is the Spanish word.
+// Added after the stress is set, as neither is written nor counts for it: vowels are nasal after m n, and before a nasal vowel with nothing or w j between.
+// Numbers: 1 to 10 (3 and up from Quechua, with the stress he marks); how larger ones are built was not found, they are read digit by digit. Zero is the Spanish
+// word.
 name = Shipibo-Konibo
 alias = shipibo conibo shipibo-conibo
 script = Latn

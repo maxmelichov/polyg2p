@@ -1,10 +1,10 @@
 // Ch'orti' (Guatemala, Honduras), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: Wikipedia "Chʼortiʼ language" (letters with IPA); Hull, "A Dictionary of Ch'orti' Maya" (FAMSI 2005, user's guide: letters, j, n before b' p, final jn, no long vowels);
-// Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: final aspiration, glottal stop before a first vowel).
-// j is [h] (Hull: glottal; Wikipedia: x ~ h). n is [m] before b' and p. The n of a final jn is hardly heard and dropped. Doubled vowels of older texts are read as one short
-// vowel: the language has no long ones. p t k are aspirated at the end of a word. No source for the place of the stress was found, so none is marked; a written accent is kept.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Ch'orti', section 4.2.1.6.1 (almg.org.gt/gramatica): 1 to 100, counted towards the next twenty (in ucha'k'ar 21), the bare
-// forms (nouns take a classifier: inkojt, cha'te'); above that the Spanish words (borrowed). Zero, per cent, units and letter names are the Spanish ones.
+// j is [h] (Hull: glottal; x ~ h). n is [m] before b' and p. The n of a final jn is hardly heard and dropped. Doubled vowels of older texts are read as one short
+// vowel: the language has no long ones. p t k are aspirated at the end of a word. No source for the place of the stress was found, so none is marked; a written
+// accent is kept.
+// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Ch'orti', section 4.2.1.6.1: 1 to 100, counted towards the next twenty (in
+// ucha'k'ar 21), the bare forms (nouns take a classifier: inkojt, cha'te'); above that the Spanish words (borrowed). Zero, per cent, units and letter names are
+// the Spanish ones.
 name = Ch'orti'
 alias = chortí ch'orti chorti'
 script = Latn

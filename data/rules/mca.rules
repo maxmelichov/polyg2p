@@ -1,13 +1,10 @@
 // Maká (Paraguay), the community alphabet as given by Tacconi and Taqalakui.
-// Sources: Tacconi and Taqalakui, "Maká: Pa' ɫawjayax naats'ajkinak, La chicha de maíz fermentado" (Revista Linguística 15, Rio de Janeiro 2019: the letters with their
-// phonemes, a text in this spelling); Wikipedia "Maká language" (after Gerzenstein 1995: ejectives, ɬ, y before i); numbers: Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Maka", the forms as the community spelling is printed there.
-// j is [x], x is [χ], ɫ (also ł ƚ) is the voiceless l [ɬ], y is [j] and [ç] before i. Consonant + ' is an ejective, else ' is [ʔ]. Doubled vowels are read as one long
-// vowel; the sources write them but do not say how they sound.
+// j is [x], x is [χ], ɫ (also ł ƚ) is the voiceless l [ɬ], y is [j] and [ç] before i. Consonant + ' is an ejective, else ' is [ʔ]. Doubled vowels are read as one
+// long vowel; the sources write them but do not say how they sound.
 // The palatal variants of k and x before e are free and left out. Several spellings exist; one that writes x for [x] cannot be told from this one.
-// No source for the stress was found, so none is marked. Numbers: 1 to 10 and 20 are native; above twenty Spanish words
-// are used, with the Maká forms of the list for 30, 40, 50 and 100 (tseinta, kwalenta, sinkwenta, sien) and plain Spanish ones for the rest; 11 to 19 are read in Spanish too. Zero, per cent
-// and letter names are the Spanish ones.
+// No source for the stress was found, so none is marked. Numbers: 1 to 10 and 20 are native; above twenty Spanish words are used, with the Maká forms of the list
+// for 30, 40, 50 and 100 (tseinta, kwalenta, sinkwenta, sien) and plain Spanish ones for the rest; 11 to 19 are read in Spanish too. Zero, per cent and letter
+// names are the Spanish ones.
 name = Maká
 alias = maka towolhi enimaga
 script = Latn

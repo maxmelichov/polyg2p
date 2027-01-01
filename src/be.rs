@@ -1,10 +1,8 @@
 //! Belarusian grapheme-to-phoneme: Cyrillic script (the official `narkamaŭka` orthography) to IPA.
 //!
-//! Belarusian spelling is phonemic: *akanne* and *jakanne* are written (вада́ / во́ды, зямля́ / зе́млі), so an unstressed
-//! о е э that is still written (`экра́н`, `рэстара́н`) keeps its vowel. What the spelling does not give is the
-//! stress. It comes from, in order: an explicit mark (U+0301 over the vowel), `ё`, the table of frequent words here, and a
-//! character n-gram classifier (`stress_ngram.rs`, `data/be_stress.bin`, converted from the MIT-licensed silero-stress
-//! model, see NOTICE).
+//! Belarusian spelling is phonemic: *akanne* and *jakanne* are written (вада́ / во́ды, зямля́ / зе́млі), so an unstressed о е э that is still written (`экра́н`,
+//! `рэстара́н`) keeps its vowel. What the spelling does not give is the stress. It comes from, in order: an explicit mark (U+0301 over the vowel), `ё`, the table
+//! of frequent words here, and a character n-gram classifier (`stress_ngram.rs`, `data/be_stress.bin`, converted from the MIT-licensed silero-stress model).
 //!
 //! What the module does: soft consonants before е ё ю я і ь (`ʲ`), the hard `ж ч ш ц р`, `дз`/`дж`
 //! as affricates and the *dzekanne*/*cekanne* (`д` `т` before a soft vowel are `dzʲ` `tsʲ`: `дзень`
@@ -12,9 +10,7 @@
 //! `е ё ю я` after a vowel / `ь` / apostrophe / word-initially, regressive voicing assimilation in
 //! obstruent clusters (в does not trigger it) and word-final devoicing, doubled soft consonants as geminates (`жыццё`).
 //!
-//! Notation is the broad Wiktionary one (`a ɛ i ɨ o u`, `ɣ x ɫ`, `ʐ ʂ`, `dz tʂ`...), not espeak-ng's:
-//! espeak's `be` voice ships without its dictionary ("Full dictionary is not installed") and writes `ɑ`
-//! and a retroflex `ɭ`.
+//! espeak's `be` voice ships without its dictionary ("Full dictionary is not installed") and writes `ɑ` and a retroflex `ɭ`.
 
 use std::sync::OnceLock;
 
@@ -35,7 +31,7 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
     if nv == 5 && (w.ends_with("дзесяці") || w.ends_with("дзесяццю")) || w == "шасцю" {
         return 1;
     }
-    // пяцьдзеся́т, шасцідзеся́ты (by the Wiktionary development words)
+    // пяцьдзеся́т, шасцідзеся́ты
     if !w.starts_with("восем") && ["дзесят", "дзесяты", "дзесятых", "дзесятыя", "дзесятая", "дзесятага", "дзесятым"].iter().any(|e| w.ends_with(e)) && nv > 2 {
         let tail = w[w.rfind("дзесят").unwrap_or(0)..].chars().filter(|&c| is_vowel(c)).count();
         return nv - tail + 1;
@@ -62,7 +58,6 @@ fn stress(letters: &[char], vowels: &[usize]) -> usize {
 }
 
 /// Frequent words the classifier gets wrong, and the usual reading of homographs: stressed vowel counted from 0 (sorted).
-/// The words added on 2026-12-31 are Wiktionary development words or forms in the grammar base of the Academy (verbum.by).
 const STRESS_TABLE: &[(&str, u8)] = &[
     ("абмяркоўвалі", 2), ("абмяркоўваць", 2), ("абраза", 2), ("абразамі", 2), ("абразы", 2), ("адгукнуўся", 2),
     ("аддалі", 2), ("адзінаццатай", 2), ("аднаўляецца", 2), ("азіраючыся", 2), ("акрамя", 2), ("ангельскага", 1),
@@ -190,7 +185,7 @@ fn plosive_g(c: &[char], i: usize) -> bool {
 /// Prepositions, conjunctions and particles of one vowel read without stress.
 const CLITICS: &[&str] = &[
     "і", "й", "а", "у", "ў", "не", "ні", "на", "за", "да", "па", "ад", "аб", "пад", "над", "без", "праз", "для", "пры", "ля", "к",
-    "бы", "б", "ж", "жа", "ці", "бо", "каб", "дык", "ды", "са", "са", "ва", "з", "па",
+    "бы", "б", "ж", "жа", "ці", "бо", "каб", "дык", "ды", "са", "ва", "з",
 ];
 
 /// Second parts of hyphenated words that lean on the first (хто-небудзь, усё-такі, як-та).

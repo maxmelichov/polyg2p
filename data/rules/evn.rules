@@ -1,10 +1,8 @@
 // Evenki (Russia), Cyrillic, literary language on the Poligus dialect. д before и е ё ю я is [d͡ʒ], н there is [ɲ], в is [β].
 // Vowel length is phonemic but ordinary spelling leaves it out; a macron (ӯ, о̄) is read, and a final и is long.
 // Stress is weak: here on the last long vowel, else on the first syllable (a convention, no source gives a rule).
-// Sources: Wikipedia "Evenki language" (after Nedjalkov 1997, Bulatova & Grenoble 1999), Russian Wikipedia (number words to 100).
 name = Evenki
 script = Cyrl
-gold = evn_cyrl_broad
 status = indicative
 decimal = запятай
 minus = минус

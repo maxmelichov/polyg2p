@@ -1,8 +1,6 @@
 // Ainu of Hokkaido in the three scripts it is written in: Latin (Akor Itak and its variants), katakana with the small finals, Cyrillic.
-// Sources, all in Japanese: Wikibooks アイヌ語 「文字と発音」 (letters of the three scripts, syllables, assimilation), 「アクセント」 (place of the
-// accent, exceptions, prefixes of person), 「数の数え方」 (numerals); Wiktionary 「付録:アイヌ語の発音表記」 (phonetic values, sandhi).
-// Accent: ˈ marks the high syllable. The first syllable when it is closed, else the second; the words of the source that keep it on an
-// open first syllable are written with an acute below. A written acute wins. A long vowel (Sakhalin) has it.
+// Accent: ˈ marks the high syllable. The first syllable when it is closed, else the second; the words of the source that keep it on an open first syllable are
+// written with an acute below. A written acute wins. A long vowel (Sakhalin) has it.
 name = Ainu
 alias = ain-latn ain-kana ain-cyrl aynu ainu
 script = Latn

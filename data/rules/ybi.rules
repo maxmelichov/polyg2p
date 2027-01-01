@@ -1,17 +1,14 @@
 // Yamphu (Koshi, Nepal), Devanagari.
-// Sources: https://en.wiktionary.org/wiki/Module:ybi-IPA (the value of every letter, after Rutgers' grammar of 1998: ʌ, a, e o,
-// े़ ɛ, ो़ ɔ, च t͡s, ज d͡z, ॽ ʔ, visarga length); https://en.wikipedia.org/wiki/Yamphu_language.
-// Notation: the inherent vowel ʌ is not read at the end of a word (चम t͡sʌm) and is read inside it, where the spelling has a
-// virama for a bare consonant. इ उ are short, ई ऊ long; आ is a. No statement on stress was found: none is written.
-// Numbers: Rutgers in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): 1 to 6 and 10 are Yamphu, the
-// others Nepali; the Nepali words after Unicode CLDR (Unicode licence).
+// Letters and sounds: े़ ɛ, ो़ ɔ, ॽ ʔ.
+// Notation: the inherent vowel ʌ is not read at the end of a word (चम t͡sʌm) and is read inside it, where the spelling has a virama for a bare consonant. इ उ are
+// short, ई ऊ long; आ is a. No statement on stress was found: none is written.
+// Numbers: 1 to 6 and 10 are Yamphu, the others Nepali.
 name = Yamphu
 alias = yamphu
 script = Deva
 thousands = ,
 decimal = दशमलव
 status = indicative
-gold = ybi_deva_broad
 
 [classes]
 C = क ख ग घ ङ च छ ज झ ञ ट ठ ड ढ ण त थ द ध न प फ ब भ म य र ल ळ व श ष स ह ड़ ढ़

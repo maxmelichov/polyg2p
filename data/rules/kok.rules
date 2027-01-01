@@ -1,14 +1,9 @@
 // Konkani, the Goan standard in Devanagari (Antruz, the written norm).
-// Sources: en.wikipedia.org Konkani_phonology (read 2026-12-22): sounds, the two series of affricates, no phonemic
-// stress. Which e and o are open, and the length written here as in the gold, are checked only on its dev part.
-// Number words: AI4Bharat indic-numtowords (MIT). Symbols: Unicode CLDR; आनी as in Wiktionary; decimal and minus are
-// the words CLDR has for Marathi.
-// Not written: the dropped inherent vowels; च ज झ are t͡s d͡z d͡zʱ, but t͡ʃ d͡ʒ d͡ʒʱ before i, e and y; ए ओ stand for a
-// close and an open vowel each, which only the word tells: the endings are open, the rest is read close.
+// Not written: the dropped inherent vowels; च ज झ are t͡s d͡z d͡zʱ, but t͡ʃ d͡ʒ d͡ʒʱ before i, e and y; ए ओ stand for a close and an open vowel each, which only
+// the word tells: the endings are open, the rest is read close.
 name = Konkani
 alias = gom knn kok-in konkani
 script = Deva
-gold = kok_deva_narrow
 decimal = दशांश
 thousands = ,
 minus = उणे
@@ -262,7 +257,7 @@ $ = डॉलर्स
 ¥ = येन
 
 [abbrev]
-// Microsoft Konkani Style Guide (2017), 3.1.1 "Abbreviations"; its पा. (page) and से. (Celsius) could end a sentence and are left out
+// (page) and से. (Celsius) could end a sentence and are left out
 डॉ = डॉक्टर
 प्रो = प्रोफसोर
 कं = कंपनी
@@ -274,7 +269,6 @@ $ = डॉलर्स
 ग्रॅ = ग्राम
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = किलोमीटर
 m = मीटर
 cm = सेंटिमीटर

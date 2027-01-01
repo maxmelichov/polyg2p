@@ -1,17 +1,13 @@
 // Middle English of London about 1400 (the reading pronunciation used for Chaucer), before the Great Vowel Shift.
-// Letter values compared with Wikipedia "Middle English phonology" (length before ld rd, ui̯ and ɔi̯, ɛu̯ and iu̯, voiced fricatives, ng, h: [ç] after front vowels
-// there, written x here); checked against the dev part of enm_latn_broad.
 // What the spelling does not show, and what this file does:
 // - length: long before one consonant and a vowel, short before two; ee oo are long
 // - e o long close or open ([eː ɛː], [oː ɔː]): open, close for ee, oo and before n m p
 // - final -e is read [ə] (poets drop it before a vowel)
 // - g before e i is [dʒ] in French words and [ɡ] in native ones: by word beginnings and endings
-// Numbers: the Wiktionary number module for Middle English (thrittene … nyntene, thritty, eightety, nynty, thousend,
-// milioun); the unit stands first in 21 to 99.
+// Numbers: the unit stands first in 21 to 99.
 name = Middle English
 alias = me-en
 script = Latn
-gold = enm_latn_broad
 decimal = poynt
 thousands = ,
 minus = lasse
@@ -117,7 +113,7 @@ ei > æi̯
 ey > æi̯
 ey > æi̯ / _#
 eu > iu̯
-// two diphthongs, ɛu̯ and iu̯ (Wikipedia "Middle English phonology"); ɛu̯ in dew, fewe, lewed, shrewe
+// two diphthongs, ɛu̯ and iu̯; ɛu̯ in dew, fewe, lewed, shrewe
 ew > ɛ u̯ / #(d|f|l|schr|s)_
 ewe > ɛ u̯ ə / #(d|f|l|schr|s)_#
 ew > iu̯

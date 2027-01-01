@@ -1,11 +1,8 @@
-// Huastec (Tének, San Luis Potosí and Veracruz): the INALI norm (long vowels á é í ó ú), texts with doubled vowels (aa) and texts with - for the glottal
-// stop (k-al = k'al).
-// Sources: INALI, "Norma de escritura de la lengua Tének" (letters and sounds; accent = long vowel; one long vowel in a word; initial glottal stop;
-// n before b is m); Spanish Wikipedia "Idioma huasteco" (sounds, stress, numbers); Wikipedia "Tének language" (allophones).
-// Stress: the long vowel, else the first syllable. dh (older z) is θ, tx the retroflex stop of the Veracruz varieties, ä is ə. The free variants
-// (aspiration, voicing of k' inside a word, voiceless final w y l) are left out.
-// Numbers: Spanish Wikipedia, with Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "San Luis Potosí Huastec") for the units
-// after twenty and mil: twenties to 99, then Spanish ciento and mil, joined with k'al.
+// Huastec (Tének, San Luis Potosí and Veracruz): the INALI norm (long vowels á é í ó ú), texts with doubled vowels (aa) and texts with - for the glottal stop
+// (k-al = k'al).
+// Stress: the long vowel, else the first syllable. dh (older z) is θ, tx the retroflex stop of the Veracruz varieties, ä is ə. The free variants (aspiration,
+// voicing of k' inside a word, voiceless final w y l) are left out.
+// Numbers: twenties to 99, then Spanish ciento and mil, joined with k'al.
 name = Huastec
 alias = tenek teenek tének wastek hva hsf hus-mx
 script = Latn

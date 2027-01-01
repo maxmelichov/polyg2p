@@ -1,13 +1,9 @@
-// K'iche' in the ALMG alphabet. The spelling does not write the vowel length that western dialects keep, so a e i o u
-// are read short; ä (the central vowel of the six-vowel dialects) is ə, doubled vowels are long.
-// Stops and affricates are aspirated before a pause or consonant; that detail is left out.
-// Sources: Wikipedia "Kʼicheʼ language" (after Larsen 1988). Final stress.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "K'iche" (R. Barrett): the additive
-// count by twenties (juwinaq jun 21, jokʼal 100), -qʼobʼ 400, to 7,999; larger numbers are read digit by
-// digit. kawinaq 40, jumuchʼ 80 and lajkʼal 200 to bʼelejlajkʼal 380: Academia de Lenguas Mayas de Guatemala, Gramática normativa del
-// idioma K'iche', section 1.7.4 (almg.org.gt), which says that elders do not know k'al for 20, 40 and 80.
-// The relaxed vowels ä ë ï ö ü are ə ɛ ɪ ɔ ʊ: E. Wood, slides on the K'iche' of Chichicastenango (CIOM-FILGUA 2025, in Spanish;
-// elizabethawood.github.io), examples in spelling and IPA (ixöq [iˈʃɔq], rïxqil [rɪʃˈqil]).
+// K'iche' in the ALMG alphabet. The spelling does not write the vowel length that western dialects keep, so a e i o u are read short; ä (the central vowel of the
+// six-vowel dialects) is ə, doubled vowels are long.
+// Stops and affricates are aspirated before a pause or consonant; that detail is left out. Final stress.
+// Numbers: the additive count by twenties (juwinaq jun 21, jokʼal 100), -qʼobʼ 400, to 7,999; larger numbers are read digit by digit. kawinaq 40, jumuchʼ 80 and
+// lajkʼal 200 to bʼelejlajkʼal 380: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma K'iche', section 1.7.4, which says that elders do not
+// know k'al for 20, 40 and 80.
 name = K'iche'
 alias = quc-gt
 script = Latn

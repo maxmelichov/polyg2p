@@ -1,16 +1,11 @@
-// Maay (Af-Maay, southern Somalia), Latin script: Elif Maay of 1993 with its later variants. y after a consonant is the sixth
-// vowel, [ɨ]; doubled vowels are long. b d g between vowels are [β ð ɣ], at the end of a word [p t k]; a nasal at the end is [ŋ].
-// Sources: National Academy of Maay Culture and Sciences, "Elif Maay Standardization efforts" (alphabet; y, ng, yc);
-// biyoonool.com, "Official Maay Alphabet" and its two charts (ny, gn, é); afmaymay.blogspot.com, "The May-May Alphabet"
-// (dh gh jh are implosives, sounds of b d g m n by position, letters of loans); M. Paster, "Aspects of Maay phonology and
-// morphology", Studies in African Linguistics 35 (2006) (sound inventory, lenition, final nasals, stress); Wikipedia "Maay Maay".
-// The sources differ in two letters. gh is an implosive in the May-May alphabet, which has no q; here, where q is also a letter,
-// it is the fricative. q is the uvular stop of central Maay; in Lower Jubba it is [ɠ].
-// Stress: on the last syllable of the root, but weak and often not to be heard (Paster), and the root cannot be seen in the
-// spelling, so no stress is written.
-// Numbers, and é as the sixth vowel letter (a e i o u é): "Far Maay", the reader of the Elif Maay committee (Borås 2018), maayacademy.so, pages 5 to 8: 0 to 10,
-// the tens, the hundreds, 1000; tumung i kow 11, tumung i lammé 12, labaatung i kow 21 in its text. i before the rest of hundreds and thousands and
-// lammé kung 2000 follow that pattern; a million has no word there and is read as a thousand thousands.
+// Maay (Af-Maay, southern Somalia), Latin script: Elif Maay of 1993 with its later variants. y after a consonant is the sixth vowel, [ɨ]; doubled vowels are
+// long. b d g between vowels are [β ð ɣ], at the end of a word [p t k]; a nasal at the end is [ŋ].
+// The sources differ in two letters. gh is an implosive in the May-May alphabet, which has no q; here, where q is also a letter, it is the fricative. q is the
+// uvular stop of central Maay; in Lower Jubba it is [ɠ].
+// Stress: on the last syllable of the root, but weak and often not to be heard, and the root cannot be seen in the spelling, so no stress is written.
+// Numbers, and é as the sixth vowel letter (a e i o u é): "Far Maay", the reader of the Elif Maay committee, maayacademy.so, pages 5 to 8: 0 to 10, the tens, the
+// hundreds, 1000; tumung i kow 11, tumung i lammé 12, labaatung i kow 21 in its text. i before the rest of hundreds and thousands and lammé kung 2000 follow that
+// pattern; a million has no word there and is read as a thousand thousands.
 name = Maay
 alias = maay af-maay mai-mai
 script = Latn

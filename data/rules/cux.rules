@@ -1,11 +1,10 @@
-// Tepeuxila Cuicatec (Dbaku; Oaxaca, Mexico) in the SIL spelling: ' = [ʔ], ⁿ = the vowel is nasal, ɛ, v = [β], cu before a vowel = [kʷ], gu = [ɣʷ], d = [ð], g = [ɣ],
-// nd ng nt = stop with its nasal, ch, doubled vowels long.
-// Tone: four levels and many glides (F. San Giacomo, 2017). The acute and the macron of the texts are tone marks, but their values were not found: left out.
-// Sources: es.wikipedia "Idioma cuicateco" (sounds of the towns, nasal and creaky vowels), Wikipedia "Cuicatec language" (sounds of Santa María Pápalo).
+// Tepeuxila Cuicatec (Dbaku; Oaxaca, Mexico) in the SIL spelling: ' = [ʔ], ⁿ = the vowel is nasal, ɛ, v = [β], cu before a vowel = [kʷ], gu = [ɣʷ], d = [ð], g =
+// [ɣ], nd ng nt = stop with its nasal, ch, doubled vowels long.
+// Tone: four levels and many glides. The acute and the macron of the texts are tone marks, but their values were not found: left out.
 // No page sets letters and sounds side by side: they are paired by their Spanish values. Stress: no mark.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
-// Matthew 28:16, Acts 13:20; https://ebible.org/details.php?id=cuxNT), put together by the same pattern. By twenties, with a step at 15 (99 is four twenties,
-// 15 and 4); ciento and mil are Spanish. 8 is in Acts 9:33. Zero is read in Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18, Matthew
+// 28:16, Acts 13:20), put together by the same pattern. By twenties, with a step at 15 (99 is four twenties, 15 and 4); ciento and mil are Spanish. 8 is in Acts
+// 9:33. Zero is read in Spanish.
 name = Tepeuxila Cuicatec
 alias = cuicatec dbaku cux-mx
 script = Latn

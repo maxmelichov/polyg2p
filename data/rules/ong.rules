@@ -1,7 +1,7 @@
-// Olo or Wape (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: D. McGregor, "A phonemic statement of the Olo language" (Pacific Linguistics D-42, 1982: technical and practical spelling, allophones, stress); A. McGregor, grammar in the same volume (numerals 1 to 4);
-// Wikipedia "Olo language". e writes ɛ and ɪ, o writes ɔ and ʊ; ɛ and ɔ are given. p is b after m n and before l, k is ɡ after m n ŋ, t may be d after n.
-// The texts write ng for the ŋk [ŋɡ] of the source (singe, sengke). r is a trill, without voice at the end of a word. Stress is not distinctive, slightly stronger on the first syllable.
+// Olo or Wape (Sandaun Province, Papua New Guinea), the spelling of the New Testament. e writes ɛ and ɪ, o writes ɔ and ʊ; ɛ and ɔ are given. p is b after m n
+// and before l, k is ɡ after m n ŋ, t may be d after n.
+// The texts write ng for the ŋk [ŋɡ] of the source (singe, sengke). r is a trill, without voice at the end of a word. Stress is not distinctive, slightly
+// stronger on the first syllable.
 name = Olo
 alias = wapi wape orlei
 script = Latn

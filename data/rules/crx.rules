@@ -1,19 +1,13 @@
-// Carrier (Dakelh), Stuart Lake, in Déné syllabics and in the Roman spelling of the Carrier Linguistic Committee (CLC: u =
-// [ə], oo = [u], b d g dz j dl plain, p t k ts ch tl aspirated, lh [ɬ], kh [x], gh [ɣ], wh [xʷ], ' glottal stop or
-// ejective). The dental row (s̲ z̲ ts̲ dz̲) has merged for most speakers and is read as s z ts dz. Nasals before a consonant at
-// the start of a word are syllables. The pitch accent is not written and not marked.
-// Sources: Wikipedia "Dakelh language", "Carrier syllabics" (letter table). Syllable values: the Unicode character names,
-// checked against the letter table.
-// Numbers of the Stuart Lake dialect: W. J. Poser in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Carrier" (after the
-// Central Carrier Bilingual Dictionary, 1974), and the numbers of Genesis 5 to 14 in the Carrier Bible (ebible.org), which has words and digits side by
-// side (ʼilho hooloh whunizyat whunizyai ʼon ʼat tat whunizyat, 930). 100 is Poser's whunizyai whunizyai; the Bible has whunizyat whunizyai there too. Thousand is the English loan θauzan. (lanezyi, lhukʼi are other dialects.)
-// The numbers above 999,999 are read in English; this is our choice, no source for the language says so.
+// Carrier (Dakelh), Stuart Lake, in Déné syllabics and in the Roman spelling of the Carrier Linguistic Committee (CLC: u = [ə], oo = [u], b d g dz j dl plain, p
+// t k ts ch tl aspirated, lh [ɬ], kh [x], gh [ɣ], wh [xʷ], ' glottal stop or ejective). The dental row (s̲ z̲ ts̲ dz̲) has merged for most speakers and is read
+// as s z ts dz. Nasals before a consonant at the start of a word are syllables. The pitch accent is not written and not marked. Syllable values: the Unicode
+// character names, checked against the letter table. the Bible has whunizyat whunizyai there too. Thousand is the English loan θauzan. (lanezyi, lhukʼi are other
+// dialects.) The numbers above 999,999 are read in English; this is our choice.
 name = Carrier
 alias = caf dakelh
 script = Latn
 numbers = en-ca
 thousands = ,
-gold = crx_cans_broad
 status = indicative
 apostrophe = ʼ
 
@@ -260,7 +254,7 @@ gw > kʷ
 h > h
 j > t͡ʃ
 k > kʰ
-// at the end of a syllable only the plain series occurs (Wikipedia "Dakelh language", phonotactics)
+// at the end of a syllable only the plain series occurs
 k > k / _# | _~[aeiou]
 // c, q and x only occur in foreign names
 c > kʰ

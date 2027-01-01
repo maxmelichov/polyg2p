@@ -1,16 +1,12 @@
-// Hopi, Third Mesa, in the spelling of the Hopi Dictionary (1998): u = [ɨ], ö = [ø], e = [ɛ], v = [β] ([p] before a consonant
-// and at the end of a word), r = [ʐ], ng ngw ngy = [ŋ ŋʷ ɲ], ky = [c], q = the back k (written [q]), ' glottal stop, doubled
-// vowels long, grave accent = falling tone (˥˩ after the syllable; level syllables get no mark). k before i and e is [c].
-// Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and
-// on the second otherwise. A period or hyphen divides letters that are not a digraph.
-// Sources: Wikipedia "Hopi language" (k before front vowels after Jeanne 1978). Number words: P. D. Seaman in E. Chan, "Numeral
-// Systems of the World's Languages" (Numeralbank copy), "Hopi", up to 100; larger numbers digit by digit.
-// The spelling of the printed Bible is read too: ṅ for ng, k̇ for ky (Nīk̇aṅw = niikyangw), a macron for a double vowel (nāp = naap). Its acute accent
-// is read as the stress, which is what the place of the mark suggests; no key to that spelling was found.
+// u = [ɨ], ö = [ø], e = [ɛ], v = [β] ([p] before a consonant and at the end of a word), r = [ʐ], ng ngw ngy = [ŋ ŋʷ ɲ], ky = [c], q = the back k (written [q]), '
+// glottal stop, doubled vowels long, grave accent = falling tone (˥˩ after the syllable; level syllables get no mark). k before i and e is [c].
+// Stress: words of one or two vowels on the first; else on the first when it is long or followed by two consonants, and on the second otherwise. A period or
+// hyphen divides letters that are not a digraph. Number words: larger numbers digit by digit.
+// The spelling of the printed Bible is read too: ṅ for ng, k̇ for ky (Nīk̇aṅw = niikyangw), a macron for a double vowel (nāp = naap). Its acute accent is read as
+// the stress, which is what the place of the mark suggests; no key to that spelling was found.
 name = Hopi
 script = Latn
 thousands = ,
-gold = hop_wikt
 status = indicative
 apostrophe = ʼ
 
@@ -117,7 +113,7 @@ z > s
 {T}{C} > {C:2}{T:1} / _# | _{C}
 
 [words]
-// stressed on the first syllable against the rule (Wikipedia "Hopi language")
+// stressed on the first syllable against the rule
 sikisve sˈicisβɛ
 wehekna wˈɛhɛkna
 warikiwta wˈaʐiciwta

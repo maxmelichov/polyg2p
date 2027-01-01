@@ -1,10 +1,6 @@
-// Guadeloupean Creole (Kréyòl gwadloupéyen), GEREC spelling.
-// Sources: French Wikipedia "Créole guadeloupéen" (letter table with IPA, accents, r and w); English Wikipedia "Antillean Creole" (letter table; gy ky of
-// Guadeloupe, r); APiCS Online, survey 50 (S. Colot and R. Ludwig: stress on the last syllable, no tones, sounds).
-// an en on are nasal before a consonant and at the end, a second nasal after them is said (ann ãn); àn is an, in is in. ou is u and w the glide.
+// Guadeloupean Creole (Kréyòl gwadloupéyen), GEREC spelling. ou is u and w the glide.
 // ky gy (kyè, gyé) are the palatal stops c ɟ, tj dj (also tch dg) t͡ʃ d͡ʒ. r is ɣ.
-// In a closed syllable ɛ and ɔ are written e and o (konnet, lapot). Number words: French Wikipedia "Créole antillais" (0 to 20,
-// tens to 60, 100, 1000); 21 to 99 without a joining word and 70, 80, 90 by the French pattern.
+// In a closed syllable ɛ and ɔ are written e and o (konnet, lapot). Number words: 21 to 99 without a joining word and 70, 80, 90 by the French pattern.
 name = Guadeloupean Creole
 alias = gcf-gp gwadloupeyen gwadloup
 script = Latn

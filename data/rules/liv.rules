@@ -1,15 +1,11 @@
 // Livonian (Courland), standard spelling, phonemic, with the broken tone (stød) written ˀ.
-// The standard spelling does not write the broken tone (dictionaries mark it with ’, which is read here). It is
-// predictable in short first syllables: always before bb dd gg zz žž jj vv ḑḑ and before a voiced obstruent + consonant,
-// mostly in words like kad, im. Elsewhere it is lexical and is left out.
-// The same rule in Viitso (2013), cited in the Latvian Wikipedia article "Lībiešu valoda": the broken tone stands before a voiced obstruent, v or j that
-// begins a cluster or closes the syllable, and before every voiced geminate; between ō [ɒː] and ō [oː] the standard spelling does not tell. ö, y (ȳ) are
-// the letters of 1931 to about 1939 and of old texts.
-// ō is [ɒː]: many texts write ō for ǭ. Sources: Wikipedia "Livonian language", Wiktionary number
-// list (number words).
+// The standard spelling does not write the broken tone (dictionaries mark it with ’, which is read here). It is predictable in short first syllables: always
+// before bb dd gg zz žž jj vv ḑḑ and before a voiced obstruent + consonant, mostly in words like kad, im. Elsewhere it is lexical and is left out.
+// The broken tone stands before a voiced obstruent, v or j that begins a cluster or closes the syllable, and before every voiced geminate; between ō [ɒː] and ō
+// [oː] the standard spelling does not tell. ö, y (ȳ) are the letters of 1931 to about 1939 and of old texts.
+// ō is [ɒː]: many texts write ō for ǭ.
 name = Livonian
 script = Latn
-gold = liv_latn_broad
 decimal = koma
 minus = minus
 

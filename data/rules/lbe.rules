@@ -1,17 +1,13 @@
-// Lak, literary standard (Kumukh), Cyrillic orthography.
-// Sources: Wikipedia, English "Lak language" (inventory, letter values) and Russian "Лакский язык" (vowels and stress after Anderson
-// 1997); transcriptions in E. Chan, Numeral systems of the world. Numbers: Digiev's Russian-Lak phrasebook (lakkumaz.narod.ru),
-// with 1997 азарлий урчӏттуршлий урцӏаллий арул- as the model of the long ones.
+// Lak, literary standard (Kumukh), Cyrillic orthography. Numbers: Digiev's Russian-Lak phrasebook (lakkumaz.narod.ru), with 1997 азарлий урчӏттуршлий урцӏаллий
+// арул- as the model of the long ones.
 // The three pharyngealised vowels iˤ aˤ uˤ are written with their usual sounds e æ œ (аь, я after a consonant: æ; оь, ю: œ).
 // Doubled letters and къ are the strong (long, unaspirated) consonants.
-// Not shown by the spelling: vowel length (few words), stress. Stress is little studied; the file follows Anderson's observation:
-// the last closed syllable, else the last but one.
+// Not shown by the spelling: vowel length (few words), stress. Stress is little studied; the last closed syllable, else the last but one.
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Lak
 alias = lbe-ru laki
 script = Cyrl
 status = indicative
-gold = wikt_lbe
 decimal = щаллусса ва
 minus = минус
 typed = 1:ӏ |:ӏ

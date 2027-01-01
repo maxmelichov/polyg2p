@@ -1,10 +1,7 @@
-// Palatine German (Pfälzisch), mostly of the Vorderpfalz, in the spelling that follows Standard German, as the Palatine
-// Wikipedia and dialect writers have it: doubled letters for length, sch for ch after front vowels, siwwe, Schdää, oi for ei.
+// Doubled letters for length, sch for ch after front vowels, siwwe, Schdää, oi for ei.
 // There is no official spelling; writers differ.
-// Sources: German Wikipedia "Pfälzische Dialekte" (sounds with spelled examples, gh bh, final -er), Wikipedia "Palatine German
-// dialects" (examples with sounds). Numbers and their sounds: W. Sauer in E. Chan, Numeral systems of the world.
-// ch is ʃ after front vowels (coronalisation, now general), x after a o u; ö ü do not exist and are read e i; b d g keep
-// their letter, also at the end, as the examples of the source have them.
+// ch is ʃ after front vowels (coronalisation, now general), x after a o u; ö ü do not exist and are read e i; b d g keep their letter, also at the end, as the
+// examples of the source have them.
 // What the spelling does not show: d between vowels as r or l, nasal vowels, the closeness of e before r.
 name = Palatine German
 alias = pfaelzisch pfälzisch palatinate-german
@@ -200,7 +197,7 @@ had had
 hod hɔd
 ab ab
 ob ɔb
-// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+// no source at hand for the sound of the word: spelled
 million mɪljˈoːn
 millione mɪljˈoːnə
 

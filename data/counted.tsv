@@ -1,8 +1,7 @@
 # Signs and unit letters after a number whose noun changes with the number (src/counted.rs): language, sign, gender (m f n c), forms.
-# Forms in the order of the plural categories of the Unicode CLDR for the language: pl uk ru be one|few|many|other, cs sk one|few|many|other,
-# sl one|two|few|other, hr sr bs one|few|other, lt one|few|many|other, lv zero|one|other, all others one|other.
-# Source: Unicode CLDR, common/main (units, long forms; currencies, displayName with count) and common/supplemental/plurals.xml, Unicode-3.0.
-# The country is left out of the name of a currency (US dollar: dollar). Where the CLDR gives one form for all numbers (€ of cs few eura) it stands in each place.
+# pl uk ru be one|few|many|other, cs sk one|few|many|other, sl one|two|few|other, hr sr bs one|few|other, lt one|few|many|other, lv zero|one|other, all others
+# one|other.
+# The country is left out of the name of a currency (US dollar: dollar).
 cs	€	n	euro|eura|eura|eur
 cs	$	m	dolar|dolary|dolaru|dolarů
 cs	£	f	libra|libry|libry|liber

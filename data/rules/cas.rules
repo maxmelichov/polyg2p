@@ -1,13 +1,13 @@
-// Tsimaneʼ (Chimane, Bolivia) in the alphabet of W. Gill, as in the Bible, schools and the grammar by S. Ritchie.
-// Sources: S. Ritchie, "Una gramática pedagógica de la lengua Tsimaneʼ" (2018), pronunciation notes and numbers; Wikipedia "Mosetén–Chimane
-// language" (sounds, alphabet); SAPhon, Berkeley, "Tsimané" (sounds, after Sakel 2011).
-// u is the central vowel ɨ and ä ə; a dot below makes a vowel nasal. j is h; c and qu k, ty tʲ, dy dʲ, v ʋ. A sign above p c qu ch ts marks
-// aspiration (p̂ ĉ q̂u, also ṕ ć q́u ćh tś). ʼ is the glottal stop after a vowel or a sonorant, in running speech mostly creaky voice.
-// A hook below the vowel (ą ę į ǫ ų, Portuguese Wikipedia "Língua chimané", after Sakel) is the same as the dot.
-// Allophones after Sakel (same page): j is h, but x at the end of a syllable; o is ɔ before a fricative of its own syllable.
-// Stress (same page, "Prosódia"): the first syllable, in long words the third as well (secondary, only written where the accent is); the prefix jiʼ- is passed over.
+// Tsimaneʼ (Chimane, Bolivia) in the alphabet of the Bible and the schools.
+// u is the central vowel ɨ and ä ə; a dot below makes a vowel nasal. j is h; c and qu k, ty tʲ, dy dʲ, v ʋ. A sign above p c qu ch ts marks aspiration (p̂ ĉ q̂u,
+// also ṕ ć q́u ćh tś). ʼ is the glottal stop after a vowel or a sonorant, in running speech mostly creaky voice.
+// A hook below the vowel (ą ę į ǫ ų) is the same as the dot.
+// j is h, but x at the end of a syllable; o is ɔ before a fricative of its own syllable.
+// Stress (same page, "Prosódia"): the first syllable, in long words the third as well (secondary, only written where the accent is); the prefix jiʼ- is passed
+// over.
 // A written accent wins. Words with a place of their own (carij, yoshoropaij: last syllable) cannot be known from the spelling.
-// Numbers: the same grammar; above 99 the words are Spanish (sien, mir). No source has a word for the million: 1,000,000 is read as a thousand thousands. What stands between hundred and rest is not described: side by side.
+// Numbers: the same grammar; above 99 the words are Spanish (sien, mir). No source has a word for the million: 1,000,000 is read as a thousand thousands. What
+// stands between hundred and rest is not described: side by side.
 name = Tsimaneʼ
 alias = tsimane chimane tsimané
 script = Latn

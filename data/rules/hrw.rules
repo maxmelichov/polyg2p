@@ -1,7 +1,6 @@
 // Warwar Feni or Anir (New Ireland Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: words in phonetic notation in the ASJP Database, "Tangga (Feni)", beside the same words in the texts: kaltu man, balbalu ear, dan water, met die; iau I and asou name are written yau and asow, ŋisŋisa teeth ngisngis-;
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Warwar-Feni" (M. Doerksen, 2017: number words in IPA; in the texts sangful, fet, fis).
-// ng is ŋ, ngg ŋɡ, y j. The texts double only i and u; the number list has short [ɪ ʊ] there (tikii [tɪkɪʔ], tuul [tʊl]), so ii uu are read i u, not long. The number words have ɪ ʊ ɛ in some closed syllables (tʊl, fɛt) and a glottal stop between and after vowels (tɪkɪʔ), which the texts do not write.
+// ng is ŋ, ngg ŋɡ, y j. The texts double only i and u; the number list has short [ɪ ʊ] there (tikii [tɪkɪʔ], tuul [tʊl]), so ii uu are read i u, not long. The
+// number words have ɪ ʊ ɛ in some closed syllables (tʊl, fɛt) and a glottal stop between and after vowels (tɪkɪʔ), which the texts do not write.
 // Stress is on the first syllable of saŋful and tɪkɪʔ alone and on the last in longer numbers; no rule is stated and none is given.
 name = Warwar Feni
 alias = warwar-feni feni anir

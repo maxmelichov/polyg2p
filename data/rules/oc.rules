@@ -1,19 +1,12 @@
 // Occitan in the classical (Alibert) spelling, read in the Lengadocian way, the base of the standard ("occitan larg").
-// Unmarked endings of the third person plural: the pages "Prononciacion de l'occitan" of the Occitan Wikipedia (accent rule b: parlan, dison;
-// -an unstressed is [ɔn], final n else silent); which endings are verbs and which are nouns was checked on Loflòc (CC BY 4.0, doi 10.5281/zenodo.10838802); no entry is taken from it.
-// Letter values: the same page ("Prononciacion de l'occitan", column Lengadocian), which has tg tj as t͡ʃ where the word lists have d͡ʒ; checked against the dev part of
-// oci_latn_broad and oci_latn_narrow.
-// o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are
-// reduced (nt > n, lh > l, nh > n), final stops are voiceless. Written as phonemes: b d ɡ also where they are spirants.
-// Verb forms of the third person plural (parlavan paɾˈlabɔn, parlarián paɾlaˈɾjɔn, bastisson basˈtisun) and the stress: Wikipedia
-// "Occitan conjugation" (column Lengadocian), "Occitan phonology". Letter names: Wikipedia "Occitan alphabet".
-// Numbers: the Wiktionary translations of the English number words (0 to 20, the tens, cent, mila, milion, miliard)
-// and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Languedocien"; vint e cinc, trenta-sèt,
-// miliards as in the FLORES-200 sentences and in Tatoeba.
+// Which endings are verbs and which are nouns was checked on Loflòc; no entry is taken from it.
+// Letter values: the same page ("Prononciacion de l'occitan", column Lengadocian), which has tg tj as t͡ʃ where the word lists have d͡ʒ.
+// o is /u/, ò /ɔ/, u /y/, v /b/, unstressed final a /ɔ/. Final n and the r of infinitives are silent, final groups are reduced (nt > n, lh > l, nh > n), final
+// stops are voiceless. Written as phonemes: b d ɡ also where they are spirants.
+// Numbers: vint e cinc, trenta-sèt, miliards.
 name = Occitan
 alias = oci oc-fr oc-lnc lnc prv auv gsc
 script = Latn
-gold = oci_latn_broad oci_latn_narrow
 decimal = virgula
 minus = mens
 
@@ -300,7 +293,6 @@ dr = doctor
 etc = etcetèra
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, degree Celsius
 km = quilomètre, quilomètres
 m = mètre, mètres
 cm = centimètre, centimètres

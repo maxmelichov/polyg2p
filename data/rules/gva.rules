@@ -1,10 +1,7 @@
-// Guaná (Kaskihá, Vana; Paraguayan Chaco), in the spelling of its schools.
-// Sources: E. Unruh and H. Kalisch, "Escribir en Idioma Enlhet para Hacer Crecer lo Propio": the teachers of the Guaná communities took over the Enlhet
-// spelling with k alone for the velar stop, and g and q for the uvular fricative and stop; its table gives the letters with IPA. Alphabet and
-// words: UNICEF and MEC Paraguay, "Pueblo Guaná" (2022). Sound chart: H. Kalisch in numeralbank/channumerals, "Guaná" (CC BY 4.0).
+// Guaná (Kaskihá, Vana; Paraguayan Chaco), in the spelling of its schools. Alphabet and words: UNICEF and MEC Paraguay, "Pueblo Guaná" (2022).
 // lh is ɬ, ng ŋ, g ʁ, q q, ’ ʔ, v w, y j; a doubled letter is long, vowel or consonant (lheepak ɬeːpak, agaet aʁaet).
 // i u j, not in the alphabet, are in loans: i u are read as vowels, before or after a vowel j w; j as Spanish h.
-// Stress is not described: none. One, two and three have Guaná words, from four on Spanish is used (H. Kalisch): so read here.
+// Stress is not described: none. One, two and three have Guaná words, from four on Spanish is used: so read here.
 name = Guaná
 alias = kaskiha cashquiha vana
 script = Latn

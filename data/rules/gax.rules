@@ -1,13 +1,10 @@
 // Southern Oromo (Borana, Guji, Arsi; Ethiopia, Kenya), the Oromo Latin alphabet (Qubee).
-// Sources: Wikipedia "Southern Oromo language" (after H. Stroomer, A grammar of Boraana Oromo, 1995): sounds, length, vowels, stress, numbers; Wikipedia "Oromo language":
-// the sound of each Qubee letter (c q x ph ejective, dh implosive, ch sh ny j y).
-// Stroomer writes c' k' t' p' d' for the letters c q x ph dh and c for ch; texts use Qubee and that is what is read here.
 // Doubled vowels and consonants are long; a doubled digraph is written with its first letter doubled or in full. n is ŋ before k g q. The apostrophe is ʔ.
 // Not in the spelling: tone; stress, which goes with the gender of a noun and the form of a verb, so none is written; short i e a o are laxer (ɪ ɛ ʌ ɔ) before
-// two consonants, before a consonant and a last short vowel, and before ejectives and dh; a short vowel at the end of a word is voiceless; k and q may be x between vowels;
-// dh may be a flap between vowels.
-// Numbers: 1 to 400 from the first page; compounds with fi "and" and tens in -ii as in running text (dhibba sagalii fi sagaltamii shan). kuma "thousand" is the word
-// of the Oromo of Ethiopia (Numeralbank, "Oromo, West Central"); zeeroo is the loanword.
+// two consonants, before a consonant and a last short vowel, and before ejectives and dh; a short vowel at the end of a word is voiceless; k and q may be x
+// between vowels; dh may be a flap between vowels.
+// Numbers: 1 to 400 from the first page; compounds with fi "and" and tens in -ii as in running text (dhibba sagalii fi sagaltamii shan). kuma "thousand" is the
+// word of the Oromo of Ethiopia; zeeroo is the loanword.
 name = Southern Oromo
 alias = boraana borana-arsi-guji southern-oromo
 script = Latn

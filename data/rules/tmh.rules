@@ -1,12 +1,10 @@
-// Tamashek (Tuareg) in the Latin alphabets of Mali (DNAFLA) and Niger (1999); the reading is that of Mali.
-// Sources: Wikipedia "Tuareg languages" (alphabet table, sounds, after Sudlow 2001) and "Tamasheq language" (sounds, after Heath).
-// a is always [ɑː], ă [æ]; the circumflex of Niger (ê î ô û) marks a long vowel (Enguehard et al. 2012, ACL W12-1303, in
-// French; ǰ ǧ write other dialects, as that of Ayr); no other vowel is told apart by length. Letters before 1982: French Wikipedia "Langues touarègues". j is the palatal stop ɟ, š ʃ, ž (Niger ǧ) ʒ, ɣ ʁ, x χ, ɣɣ qː; a dot
-// below marks an emphatic consonant, in Burkina Faso a hook (ɗ ƭ). əw is said u and əy i. Double consonants are long.
+// The reading is that of Mali.
+// a is always [ɑː], ă [æ]; the circumflex of Niger (ê î ô û) marks a long vowel (ǰ ǧ write other dialects, as that of Ayr); no other vowel is told apart by
+// length. j is the palatal stop ɟ, š ʃ, ž (Niger ǧ) ʒ, ɣ ʁ, x χ, ɣɣ qː; a dot below marks an emphatic consonant, in Burkina Faso a hook (ɗ ƭ). əw is said u and
+// əy i. Double consonants are long.
 // The accent is lexical in nouns and is not written: none is given.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tamasheq, Mali" (W. Wolthuis), 1 to 2000; the rest by
-// the same pattern (tens with the feminine unit, 3000 like 2000).
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: the rest by the same pattern (tens with the feminine unit, 3000 like 2000).
+// 0 is read in French; this is our choice.
 name = Tamashek
 alias = tamasheq tamajaq tuareg tamashek taq thv thz
 script = Latn

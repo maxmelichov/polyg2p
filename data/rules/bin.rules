@@ -1,17 +1,13 @@
 // Edo (Bini, Nigeria).
-// Source: Wikipedia "Edo language" (sounds, nasal vowels).
-// Numbers: E. Omoreghe and R. Schaefer in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Edo"; the spelling and
-// 25 to 29 from the article titles of the Edo translation of the Declaration of Human Rights; units over the tens after 27, 35 and 45 on
-// edonaze.blogspot.com (ihinrọn yan ugie, isẹn yan ọgban, isẹn yan iyeva). By twenties; 101 to 199 and more than 200 have no source here (except
-// 1000, 2000) and are read in English. No Edo word for zero was found: the English one is said (ziro).
+// Numbers: the spelling and 25 to 29 from the article titles of the Edo translation of the Declaration of Human Rights. By twenties; 101 to 199 and more than 200
+// have no source here (except 1000, 2000) and are read in English. No Edo word for zero was found: the English one is said (ziro).
 // Not in the spelling: tone. A vowel before a syllable-final n and after m n is nasal.
-// 101 to 199, 201 to 999, 1,001 to 1,999 and the numbers above 2,000 are read in English; this is our choice, no source for the language says so.
+// 101 to 199, 201 to 999, 1,001 to 1,999 and the numbers above 2,000 are read in English; this is our choice.
 name = Edo
 alias = bini bin-ng
 script = Latn
 thousands = ,
 numbers = en-gb
-gold = wikt_bin
 status = indicative
 
 [classes]

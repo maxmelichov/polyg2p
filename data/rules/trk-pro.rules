@@ -1,8 +1,6 @@
 // Proto-Turkic, in the notation of the etymological literature (*yagmur, *kïŕ, *tāĺ, *ẹb).
-// Sounds: https://en.wikipedia.org/wiki/Proto-Turkic_language (tables): ï ɯ, ö ø, ü y, a macron is length, č tʃ, y (j) j, ń nʲ, ŋ ŋ; ŕ and
-// ĺ (also r₂ l₂, rᶻ lᶴ), the sounds that give z and š in Common Turkic, are read rʲ lʲ, which the page has in brackets. The open front
-// vowel is written e there and ä in https://en.wiktionary.org/wiki/Wiktionary:Proto-Turkic_entry_guidelines , with ẹ or e for the closed
-// one: read here ä ɛ, e ẹ e. k g beside back vowels were probably q ɢ (page): not written.
+// Sounds: ï ɯ, ö ø, ü y, a macron is length, č tʃ, y (j) j, ń nʲ, ŋ ŋ; ŕ and ĺ (also r₂ l₂, rᶻ lᶴ), the sounds that give z and š in Common Turkic, are read rʲ
+// lʲ, which the page has in brackets. Read here ä ɛ, e ẹ e. k g beside back vowels were probably q ɢ (page): not written.
 // The pages do not say where the stress was: none is written. Numbers are not read.
 name = Proto-Turkic
 alias = trk

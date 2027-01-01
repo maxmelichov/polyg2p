@@ -1,16 +1,15 @@
-// Liberia Kpelle (Kpɛlɛɛ), the spelling of the Kpelle Literacy Center (Totota) and the Bible Society in Liberia. kpe is the code of the whole group; Guinea Kpelle,
-// with another alphabet, is gkp.rules.
-// Sources: S. Thach and D. Dwyer, Kpelle: A Reference Handbook (Peace Corps / Michigan State University 1981, ERIC ED217690), pp. 46-52 (alphabet with example words,
-// long and nasal vowels, tone marks, tone patterns, ɣi) and 67-68 (numbers); Wikipedia "Kpelle language" (sounds after Winkler 1997: ɾ, ɓ, ɣ; text of the Lord's Prayer).
-// Tone: acute high, grave low, circumflex high-low, no mark mid. A word has one tone pattern and one mark: pɛ́lɛ is high throughout, pɛ̀lɛ low throughout, pɛ̂rɛ high
-// then low, pɔmûŋ mid then high-low. So a vowel without a mark after a marked one takes the tone the mark ends with, up to the end of the word or a hyphen. Endings with a tone
-// of their own that the writer leaves unmarked are read with the tone of the stem. Text typed without marks is read mid: nothing is guessed. ˥ high, ˧ mid, ˩ low.
-// i is not pronounced after ɣ (handbook p. 51); it is kept at the end of a word, where the source gives no example.
-// s is [s] as near the coast (ʃ in the middle, h in the north). The change of a first consonant after a nasal or a low tone (pɛrɛ, bɛrɛ) is written, so no rule is needed.
-// The word stress follows from the tones (handbook p. 51) and is not marked.
-// Numbers: Thach and Dwyer; the same system by D. Sannah in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Liberia Kpelle". pôlu before units and after
-// thousands is by analogy; a million is read as a thousand thousands. No word for zero was found. Letter names are the English ones, as in kri.rules.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Liberia Kpelle (Kpɛlɛɛ), the spelling of the Kpelle Literacy Center (Totota) and the Bible Society in Liberia. kpe is the code of the whole group; Guinea
+// Kpelle, with another alphabet, is gkp.rules.
+// Tone: acute high, grave low, circumflex high-low, no mark mid. A word has one tone pattern and one mark: pɛ́lɛ is high throughout, pɛ̀lɛ low throughout, pɛ̂rɛ
+// high then low, pɔmûŋ mid then high-low. So a vowel without a mark after a marked one takes the tone the mark ends with, up to the end of the word or a hyphen.
+// Endings with a tone of their own that the writer leaves unmarked are read with the tone of the stem. Text typed without marks is read mid: nothing is guessed.
+// ˥ high, ˧ mid, ˩ low.
+// i is not pronounced after ɣ; it is kept at the end of a word, where the source gives no example.
+// s is [s] as near the coast (ʃ in the middle, h in the north). The change of a first consonant after a nasal or a low tone (pɛrɛ, bɛrɛ) is written, so no rule
+// is needed.
+// The word stress follows from the tones and is not marked.
+// Numbers: a million is read as a thousand thousands. No word for zero was found. Letter names are the English ones, as in kri.rules.
+// 0 is read in English; this is our choice.
 name = Liberia Kpelle
 alias = xpe kpe-lr kpɛlɛɛ kpelle-liberia
 script = Latn

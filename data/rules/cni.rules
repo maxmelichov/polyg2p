@@ -1,10 +1,8 @@
-// Asháninka (Tambo, Ene, Perené, Apurímac) in the official Peruvian alphabet of 2008: b = [β], sh = [ʃ], ty = [tʲ], j = [h],
-// doubled vowels long; the older Spanish-like letters c qu v z hu are read too. Stops after a nasal are voiced, n takes the
-// place of the next consonant.
+// Asháninka (Tambo, Ene, Perené, Apurímac) in the official Peruvian alphabet of 2008: b = [β], sh = [ʃ], ty = [tʲ], j = [h], doubled vowels long; the older
+// Spanish-like letters c qu v z hu are read too. Stops after a nasal are voiced, n takes the place of the next consonant.
 // Stress: written accents; else the last long vowel or diphthong before the last syllable, else the last syllable but one.
-// That is a simplification: the described system is iambic, and secondary stresses are left out.
-// Sources: Wikipedia "Asháninka language"; alphabet: Spanish Wikipedia "Idioma asháninca". Numbers: aparo apite mava; from four on Spanish
-// (R. Croese in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy): the Spanish system was adopted).
+// That is a simplification: the described system is iambic, and secondary stresses are left out. Numbers: aparo apite mava; from four on Spanish (the Spanish
+// system was adopted).
 name = Asháninka
 alias = ashaninka campa
 script = Latn

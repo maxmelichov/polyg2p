@@ -1,12 +1,7 @@
-// Garhwali, the standard based on Srinagar, Devanagari.
-// Sources: en.wikipedia.org Garhwali_language (read 2026-12-22): the letters with their sounds, the vowels, the
-// diphthongs, the loss of the inherent vowel "as in Hindi", the numerals 0 to 9. Its authors do not agree on the number
-// of vowels; the file has the vowels of its table. Number words 10 to 30, the tens, 100 and 1000: Garhwali in E. Chan,
-// "Numeral Systems of the World's Languages" ("similar to that of Hindi"); 31 to 99, for which it has no list, are the
-// Hindi words. Decimal, minus and the symbols are the Hindi words of Unicode CLDR.
-// श ष are s (the language has one sibilant), व w, र r, ऐ æː, औ ɔː, ळ ɭ; ऽ makes the vowel before it long. The place of
-// the stress is the Hindi one, not from a source. Not written, since the source gives them as "in some cases": the loss
-// of aspiration inside the word (उखरेण ukreɳ) and of voice at its end (सफेद səpet), and ç for स छ.
+// Garhwali, the standard based on Srinagar, Devanagari. Its authors do not agree on the number of vowels; the file has the vowels of its table.
+// श ष are s (the language has one sibilant), व w, र r, ऐ æː, औ ɔː, ळ ɭ; ऽ makes the vowel before it long. The place of the stress is the Hindi one, not from a
+// source. Not written, since the source gives them as "in some cases": the loss of aspiration inside the word (उखरेण ukreɳ) and of voice at its end (सफेद səpet),
+// and ç for स छ.
 name = Garhwali
 alias = garhwali gbm-in
 script = Deva

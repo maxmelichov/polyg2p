@@ -1,18 +1,15 @@
 // West Frisian (Westerlauwersk Frysk), standard language on Klaaifrysk (Clay Frisian) basis.
-// Letter values written from general knowledge, checked against the dev part of fry_latn_broad; breaking and the silent r: Frisian Wikipedia
-// "Frysk" (Brekking: beam beammen, stien stiennen, doas doaske, hoed huodden) and Wikipedia "West Frisian phonology".
+// Letter values written from general knowledge.
 // What the spelling does not show, and what this file does:
 // - breaking (ea [ɪə] or [jɛ], oa [oə] or [wa], ie [iə] or [jɪ]): broken before a double consonant, before r + labial or
 //   velar and before the diminutives -ke, -tsje after n/r; unbroken elsewhere
 // - oe is [uə] or [u]: [uə], with [u] in a short list
 // - o is [o] or [ɔ]: [o], with [ɔ] in a few contexts
 // - r before d t s n l z is silent (bern [bɛːn], hert [hɛt])
-// Numbers: UniNum, Google's table of number names (Ritchie et al. 2019, Numeralbank copy) and the Wiktionary
-// translations of the English number words: sechstich 60, tachtich 80, tûzen, miljoen, miljard.
+// Numbers: sechstich 60, tachtich 80, tûzen, miljoen, miljard.
 name = West Frisian
 alias = fry fy-nl
 script = Latn
-gold = fry_latn_broad
 decimal = komma
 minus = min
 
@@ -103,7 +100,7 @@ ff > f
 g > ɣ
 g > ɡ / #_ | [əe]_{V} | [əe]_[rlj] | #(b|t)ə_ | #{C}*(oe|ei|foar|of|ût|op|yn|oan)_
 g > ɣ / {V}{C}+ə_
-// the second part of a compound keeps its stop: needgefal, berchgeit (Wikipedia "West Frisian phonology")
+// the second part of a compound keeps its stop: needgefal, berchgeit
 g > ɡ / [dtskpf]_ | ch_
 gg > ɡ
 gg > ɣ / _ə
@@ -327,7 +324,6 @@ y = ɛi̯
 z = sɛt
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilometer
 m = meter
 cm = sentimeter

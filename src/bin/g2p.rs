@@ -65,9 +65,9 @@ fn ja_main(mode: &str, args: &[String]) {
     }
 }
 
-/// `g2p zh-pinyin|zh-tw-pinyin|yue-jyutping [--data DIR] [--lexical]`: readings of each line, a space between
-/// syllables and ` / ` between words; Mandarin after tone sandhi unless `--lexical`.
-/// `g2p zh-segment`: words with their dictionary readings (the input of tools/train_zh_ctx.py).
+/// `g2p zh-pinyin|zh-tw-pinyin|yue-jyutping [--data DIR] [--lexical]`: readings of each line, a space between syllables and ` / ` between words; Mandarin after
+/// tone sandhi unless `--lexical`.
+/// `g2p zh-segment`: words with their dictionary readings.
 fn chinese_main(mode: &str, args: &[String]) {
     let data = args.iter().position(|a| a == "--data").and_then(|i| args.get(i + 1)).map(std::path::PathBuf::from).or_else(|| std::env::var_os("POLYG2P_DATA").map(std::path::PathBuf::from));
     let lexical = args.iter().any(|a| a == "--lexical");
@@ -161,10 +161,6 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     if let Some(m @ ("zh-pinyin" | "zh-tw-pinyin" | "yue-jyutping" | "zh-segment")) = args.get(1).map(String::as_str) {
         return chinese_main(m, &args);
-    }
-    if args.get(1).is_some_and(|a| a == "--counted-from") {
-        // tools/test_words.py asks before it scores test words
-        return print!("{}", include_str!("../../data/counted_from.txt"));
     }
     if let Some(m) = args.get(1).filter(|m| m.starts_with("rules-")) {
         return rules_main(m, &args[2..]);

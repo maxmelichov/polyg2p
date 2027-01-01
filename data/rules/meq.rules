@@ -1,9 +1,8 @@
 // Merey (Meri; Cameroon).
-// Sources: French Wikipedia "Merey (langue)" (alphabet with its digraphs); French Wikipedia "Alphabet général des langues camerounaises" (value of every letter, tone marks).
 // sl zl are ɬ ɮ, ts dz t͡s d͡z, ʼ ʔ, œ œ, ɨ ɨ. gw kw hw mb nd ŋg are read letter by letter.
 // The spelling writes no tone; in the list of number words the language has high and low tone.
-// No [num]: the word for nine in the only list at hand (Chan) has a letter that cannot be placed.
-// Digits are read in French; this is our choice, no source for the language says so.
+// No [num]: the word for nine in the only list at hand has a letter that cannot be placed.
+// Digits are read in French; this is our choice.
 name = Merey
 alias = mere meri-cameroon
 script = Latn

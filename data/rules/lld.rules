@@ -1,10 +1,6 @@
 // Ladin: the spelling shared by Gherdëina, Val Badia and Ladin Dolomitan.
-// Sources: German Wikipedia "Ladinische Sprache" (table of letters with IPA for the South Tyrolean varieties, stress rule); Wikipedia "Ladin
-// language" (table IPA to spelling); Italian Wikipedia "Lingua ladina" (number words by valley, the Badiot column here); Chan's "Numeral Systems
-// of the World's Languages" (Numeralbank copy), "Ladin" (D. Valentin), for the tens and hundreds; miliun as in the
-// Ladin Wikipedia.
-// c is t͡ʃ before e i ë and at the end, ch k, ć t͡ɕ (Badia), z t͡s, j ʒ, s between vowels z; s before a consonant is ʃ or ʒ, sc ʃk, sc before
-// e i and at the end ʃ. n at the end is ŋ, nn n. ë is a stressed ɐ (also described as ə), a weak e ə. ü ö occur in Badia.
+// c is t͡ʃ before e i ë and at the end, ch k, ć t͡ɕ (Badia), z t͡s, j ʒ, s between vowels z; s before a consonant is ʃ or ʒ, sc ʃk, sc before e i and at the end
+// ʃ. n at the end is ŋ, nn n. ë is a stressed ɐ (also described as ə), a weak e ə. ü ö occur in Badia.
 // Stress: the written accent or ë; else the penult of a word in a vowel or s, the last syllable of one in another consonant; weak -er, -esc.
 // The quality of stressed e o without an accent is not in the spelling: open in closed syllables here.
 name = Ladin

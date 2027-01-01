@@ -976,4 +976,13 @@ mod tests {
             assert_eq!(super::prices(t), None, "{t}");
         }
     }
+
+    #[test]
+    fn short_forms_in_small_letters() {
+        // (a word of more than ten bytes, or fewer than four, is not looked up: every one of the list must be found)
+        for w in super::SMALL.split_whitespace() {
+            assert_eq!(super::small_capitals(&format!("из {w}, и")), Some(format!("из {}, и", w.to_uppercase())));
+            assert_eq!(super::small_capitals(&format!("из {w}ж, и")).is_some(), super::SMALL.split_whitespace().any(|x| x == format!("{w}ж")));
+        }
+    }
 }

@@ -1,10 +1,9 @@
 // Kuo (Koh; Cameroon, Chad), the spelling of the literacy committees of both countries.
-// Sources: Wikipedia "Kuo language" (each sound with its letters: z d͡ʒ, nz nd͡ʒ, ŋg ŋɡ, mgb ŋɡ͡b, vb ⱱ, r ɾ; four tones); French Wikipedia "Kuo (langue)" (alphabet, tilde below for
-// a nasal vowel, tone accents); French Wikipedia "Alphabet général des langues camerounaises" (doubled vowel for a contour or length, ʼ a glottal stop).
+// Letters and sounds: z d͡ʒ, nz nd͡ʒ, ŋg ŋɡ, mgb ŋɡ͡b, vb ⱱ, r ɾ.
 // Tones: ˥ acute, ˩ grave, ˩˥ haček; the mid tone has no mark and gets no sign.
-// Numbers: B. Ulfers in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Koh": 7 to 9 with tò nɔ́, tens with síŋ, 1000 is ten hundreds (ísɔ́ɗ dùɔ zàɗ). The list writes the glottal stop of
-// ʼísɔ́ɗ. 300 and 3000 up follow 200 and 2000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: 7 to 9 with tò nɔ́, tens with síŋ, 1000 is ten hundreds (ísɔ́ɗ dùɔ zàɗ). The list writes the glottal stop of ʼísɔ́ɗ. 300 and 3000 up follow 200 and
+// 2000.
+// 0 is read in French; this is our choice.
 name = Kuo
 alias = koh-kuo
 script = Latn

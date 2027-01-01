@@ -1,5 +1,5 @@
-//! Danish with the lexicon shipped in the Python package (`da.lex`, from the NST lexicon, CC0): words come from
-//! the lexicon, unknown compounds are split into listed words, and sentences read whole words, not letters.
+//! Danish with the lexicon shipped in the Python package (`da.lex`): words come from the lexicon, unknown compounds are split into listed words, and sentences
+//! read whole words, not letters.
 use polyg2p::{G2p, Lang};
 
 fn g2p() -> G2p {
@@ -56,7 +56,7 @@ fn text_pass_ordinals_dates_amounts() {
 
 #[test]
 fn abbreviation_rows_are_not_words() {
-    // NST rows with an expansion (field 10) are left out: hm is not hektometer, pt. is not platin, v not verbum
+    // hm is not hektometer, pt. is not platin, v not verbum
     let g = g2p();
     let p = |t: &str| g.phonemize(t, Lang::Da);
     assert_eq!(p("smør, margarine m.v. og andet"), p("smør, margarine med videre og andet"));
@@ -77,8 +77,7 @@ fn text_pass_den_seconds_hundredth() {
 
 #[test]
 fn multi_word_rows_are_not_words() {
-    // NST stores the reading of a multi-word expression (field 3 Buenos_Aires, New_Zealand) under each of its words;
-    // those rows are left out, so the second word is not read as the whole phrase again
+    // Those rows are left out, so the second word is not read as the whole phrase again
     let g = g2p();
     let p = |t: &str| g.phonemize(t, Lang::Da);
     for (a, b) in [("New", "Zealand"), ("facto", "de"), ("Buenos", "Aires"), ("San", "Francisco"), ("Homo", "sapiens")] {
@@ -87,7 +86,7 @@ fn multi_word_rows_are_not_words() {
         assert!(!pb.starts_with(first) && !pb.contains(pa.trim_start_matches(['ˈ', 'ˌ'])), "{a} {b}: {pa} {pb}");
         assert_eq!(p(&format!("{a} {b}")), format!("{pa} {pb}"));
     }
-    // j: the only NST row is a surname; a lone j is the letter name
+    // j: a lone j is the letter name
     assert_eq!(p("j"), p("J"));
     assert!(!p("j").contains("sd"), "{}", p("j"));
     // a short token read as another word is not a word: if is not ifølge, XI not elleve, kgm not kilogrammeter
@@ -105,7 +104,7 @@ fn all(cases: &[(&str, &str)]) {
 
 #[test]
 fn vowels_next_to_r() {
-    // after r: e and æ long, ø, and the ø of grøn, which NST writes like the vowel of tøj
+    // after r: e and æ long, ø, and the ø of grøn
     all(&[("tre", "tʁˈɛːˀ"), ("græde", "ɡʁˈaːðə"), ("brede", "bʁˈɛːðə"), ("rød", "ʁˈœðˀ"), ("grøn", "ɡʁˈɶnˀ"), ("drøj", "dʁˈʌjˀ")]);
     // before r: short æ is lowered, long æ is not
     all(&[("stjerne", "sdjˈæɐ̯nə"), ("værk", "vˈæɐ̯ɡ"), ("vejr", "vˈɛɐ̯ˀ"), ("kær", "kˈɛɐ̯ˀ"), ("kærlighed", "kˈɛɐ̯lihˌeðˀ"), ("svært", "svˈɛɐ̯ˀd"), ("vært", "vˈæɐ̯d"), ("er", "ˈæɐ̯")]);

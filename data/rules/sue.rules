@@ -1,7 +1,5 @@
 // Suena (Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: D. Wilson, "Suena Phonology" (Papers in New Guinea Linguistics 9, Pacific Linguistics A-18, 1969: every phoneme with its sound, stress, tone); J. Smallhorn, "The Binanderean languages of Papua New Guinea"
-// (Pacific Linguistics 625, 2011: the same inventory, w before front vowels β); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Suena" (D. Wilson: number words in the spelling).
-// z is d͡z, the letter Wilson uses for it in the number words; y is j, r a flapped trill, w is β before i and e. l f h are only in names.
+// y is j, r a flapped trill, w is β before i and e. l f h are only in names.
 // Stress on the last vowel but one, as described for nouns; for verbs it has not been studied. Two tones are not written.
 // Numbers to ten by hands, above that in Tok Pisin.
 name = Suena

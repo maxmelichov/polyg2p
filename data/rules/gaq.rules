@@ -1,7 +1,6 @@
-// Gtaʔ, Gataʔ or Didayi (Malkangiri, Odisha), in the Odia script of its printed books.
-// Source: Wikipedia "Gtaʔ language" (sounds after Anderson 2008, forms of words, numbers): a e i o u æ and nasal vowels, ʔ, no aspirates, no voiced dental stop
-// but in loans. The spelling agrees with the forms given there: ମୁଇଂ muiŋ one, ମ୍ବାର୍ mbar two, ଅଁ õ four, ତୁର୍ tur six, ନେଙ୍ଗ୍ næŋ I, so that ଅ is o,
-// ଂ and ଙ୍ଗ୍ at the end are ŋ and ଃ is ʔ. ଏ stands for e and for æ and is read e. g at the end has a ʔ before it. No source for the stress.
+// Gtaʔ, Gataʔ or Didayi (Malkangiri, Odisha), in the Odia script of its printed books. The spelling agrees with the forms given there: ମୁଇଂ muiŋ one, ମ୍ବାର୍ mbar
+// two, ଅଁ õ four, ତୁର୍ tur six, ନେଙ୍ଗ୍ næŋ I, so that ଅ is o, ଂ and ଙ୍ଗ୍ at the end are ŋ and ଃ is ʔ. ଏ stands for e and for æ and is read e. g at the end has a
+// ʔ before it. No source for the stress.
 name = Gtaʔ
 alias = gata didayi
 script = Orya

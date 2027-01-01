@@ -1,14 +1,12 @@
-// Naxi (Western Naxi, Lijiang, Yunnan), the Latin alphabet of 1957. The letter behind the syllable is the tone: l ˥, none ˧, q ˩, f ˩˥.
-// Sources: https://en.wikipedia.org/wiki/Naxi_language (consonants and vowels with their letters, tones); https://zh.wikipedia.org/wiki/納西語 (the Dayan speech
-// of Lijiang town: d t dd n l are retroflex before u ee e). The two pages differ on w and v before a vowel: ɣ and v in the first, v and ɣ in the second.
-// The table has three series of stops: b pʰ-less p, p pʰ, bb b, and the prenasalised nb nd nz nr nj mg, written here as nasal and stop. i u iu before another vowel are the
-// glides j w ɥ of the table; ni before a vowel is ɲ. v is v before a vowel, else the syllabic v̩. er is əɹ.
+// Naxi (Western Naxi, Lijiang, Yunnan), the Latin alphabet of 1957. The letter behind the syllable is the tone: l ˥, none ˧, q ˩, f ˩˥. The two pages differ on w
+// and v before a vowel: ɣ and v in the first, v and ɣ in the second.
+// The table has three series of stops: b pʰ-less p, p pʰ, bb b, and the prenasalised nb nd nz nr nj mg, written here as nasal and stop. i u iu before another
+// vowel are the glides j w ɥ of the table; ni before a vowel is ɲ. v is v before a vowel, else the syllabic v̩. er is əɹ.
 // The letters of the palatal stops and of r (vibrant) are open in the table ("?") and not read apart from g k gg r.
 // q l f: the tone at the end of a word, before a consonant letter, and q also before a e o u; before another vowel they begin the next syllable.
 // Notation: the low tone is "low level or falling" in the page: ˩.
-// Numbers: the system of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), spelled by the table; the list ends at 2000, higher
-// thousands go on in the same way (a word for 10 000 is not in it).
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Numbers: the list ends at 2000, higher thousands go on in the same way (a word for 10 000 is not in it).
+// 0 is read in Mandarin; this is our choice.
 name = Naxi
 alias = nakhi naqxi
 script = Latn

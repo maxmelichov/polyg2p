@@ -1,11 +1,9 @@
 // Luba-Lulua, Ciluba / Tshiluba (Democratic Republic of the Congo): the standard orthography (c, w, y) and the older one (tsh, dia, lua).
-// Sources: Wikipedia "Tshiluba language" (alphabet, phonology, ⟨tsh⟩ replaced by ⟨c⟩); French Wikipedia "Luba-kasaï" (table of letters, ng = ŋ).
 // The language has no ɡ of its own: ng is ŋ. The free variants ɸ of p and d͡ʒ of d before i are not written.
 // A written tone mark is read (˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron); an unmarked vowel gets no tone letter.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Ciluba" (S. Lukusa);
-// 300 and up with the prefixes of 200 and 2000; the larger parts joined with ne as in the tens.
+// Numbers: 300 and up with the prefixes of 200 and 2000; the larger parts joined with ne as in the tens.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Luba-Lulua
 alias = lua-cd tshiluba ciluba luba-kasai
 script = Latn

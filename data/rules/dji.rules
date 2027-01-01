@@ -1,7 +1,5 @@
-// Djinang and Wurlaki (Ramingining and Maningrida, Arnhem Land, Australia), in both spellings: ḏ ṯ ṉ ḻ ŋ as in the Yolŋu languages, and rd rt rn rl ng.
-// Sources: B. Waters, "A distinctive features approach to Djinang phonology" (1979; archive.org rosettaproject_dji_ortho-1, rosettaproject_dji_phon-1): letters by place,
-// rr is trilled; Centre for Australian Languages and Linguistics, "Maningrida languages: sounds, writing and spelling" (callprojects.org.au), charts "Maningrida style" and "Eastern style"; Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography);
-// Wikipedia "Djinang language". Waters counts three vowels, i a u; e and o are written in the Maningrida style only.
+// Djinang and Wurlaki (Ramingining and Maningrida, Arnhem Land, Australia), in both spellings: ḏ ṯ ṉ ḻ ŋ as in the Yolŋu languages, and rd rt rn rl ng. e and o
+// are written in the Maningrida style only.
 // No source states a rule for the stress. The point keeps two letters apart (n.g is n and g).
 // Numbers: no source with number words was found; digits are read in English, the language of the schools.
 name = Djinang

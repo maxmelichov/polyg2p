@@ -1,10 +1,6 @@
-// Gorontalo (bahasa Hulontalo; Sulawesi), Latin letters of the Gorontalo Wikipedia: ' for the glottal stop, w and y written between vowels.
-// Sources: Wikipedia "Gorontalo language" (sounds, stress, numerals 1 to 10); J. Noorduyn, "Sound changes in the Gorontalo language" (Pacific
-// Linguistics C-75, 1982: phonemes, long vowels, the two spellings, nt written for a voiced nd, no final consonants); Chan's "Numeral Systems of
-// the World's Languages" (Numeralbank copy), "Gorontalo" (H. Macoed), and ABVD (CC BY), "Gorontalo": numerals above ten
-// (20 to 40 without lo, 50 to 90 with it, as in Chan; ngolihu 1000 is the form of ABVD, Chan has nga-lihu). A million is read as a thousand thousands.
+// ' for the glottal stop, w and y written between vowels. A million is read as a thousand thousands.
 // Double vowels are long. c and j (loans) are the palatal stops c and ɟ. Stress on the penult.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Gorontalo
 alias = hulontalo gorontalo-id
 script = Latn

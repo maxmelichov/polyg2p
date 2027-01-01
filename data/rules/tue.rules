@@ -1,8 +1,8 @@
 // Tuyuca (Vaupés, Colombia; Rio Negro, Brazil).
-// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ] after i e and a flap like l [ɺ] after a o u ʉ; e = [ɛ], [e] before g n m y w; tilde = nasal. m n ñ are b d y in nasal words: the vowel after them is nasal; g before a nasal vowel = [ŋ].
+// Letters: ʉ = [ɨ], c qu = [k], j = [h], ñ = [ɲ], y = [j], r = [ɾ] after i e and a flap like l [ɺ] after a o u ʉ; e = [ɛ], [e] before g n m y w; tilde = nasal. m
+// n ñ are b d y in nasal words: the vowel after them is nasal; g before a nasal vowel = [ŋ].
 // Stress: most words on the second syllable; the other places are written with an accent.
-// Sources: spelling page of "Sistemas fonológicos de idiomas colombianos" 3 (1976, https://archive.org/details/rosettaproject_tue_ortho-1) with the phonology (…_tue_phon-1).
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tuyuca.htm: 1 to 5 and 10 are the ones in use (here with the ending for fingers); Spanish for the rest, as texts do.
+// Numbers: 1 to 5 and 10 are the ones in use (here with the ending for fingers); Spanish for the rest, as texts do.
 name = Tuyuca
 alias = tuyuka
 script = Latn

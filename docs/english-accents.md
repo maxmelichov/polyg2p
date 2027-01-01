@@ -17,8 +17,6 @@ Aliases: `en-uk`, `en_GB` and the like (case and `_` / `-` do not matter), `en-g
 An unknown code such as `en-xx` is refused. South African English has no code: at this level of
 transcription it has the phonemes of `en-gb`, so use `en-gb` for it.
 
-Unisyn covers most of these accents but is licensed for non-commercial use only, so it was not used.
-
 The variants write which phoneme a word has, not fine vowel quality: Australian FACE is still `eɪ`.
 A TTS model learns the quality from recordings of the accent; the phonemes tell it what cannot be heard
 from a tag alone (r or no r, BATH, LOT, yod, mergers).
@@ -63,17 +61,10 @@ reading the list does not hold (contrast) keeps the American reading run through
 
 ## The `en-gb` word list
 
-`tools/en_gb_build.py` writes `data/en_gb_lex.tsv` from Britfone. Britfone has typing errors and
-some American forms among its entries (deflection with r-, geese with -z, glory with the vowel of
-lot), so an entry has exactly one main stress, and when Wiktionary's UK list (via WikiPron) has the
-word it must give the same pronunciation. A word WikiPron lacks is kept on the stress check alone
-(303 of the 1,358 entries), apart from a short exclusion list of known Britfone errors in the
-build tool. 191 Britfone words that differ from the rule output are left to the rules (a
-contradicting WikiPron form, or not exactly one main stress). Wiktionary is only the check; every
-form in the list is Britfone's.
+`data/en_gb_lex.tsv` holds forms of Britfone where they differ from what the rules give and, if Wiktionary's UK list has the word, agree with it. Every form in the
+list is Britfone's.
 
-Provenance: Britfone is published under the MIT licence. Its author states (README and issue #2
-of the Britfone repository) that the transcriptions started from CMUdict, that published
+Provenance: Britfone is published under the MIT licence. Its author states that the transcriptions started from CMUdict, that published
 dictionaries (Collins, Oxford, Cambridge, Macmillan) "were consulted rather than included", and
 that the only sources included, "after heavy modification", were computer-readable ones "(like CMUDICT
 and BNC)". polyg2p relies on that statement; it has not audited Britfone entry by
@@ -83,7 +74,7 @@ and `data/en_brit_words.tsv`, at the "rules only" accuracy below.
 ## Accuracy of `en-gb`
 
 Word accuracy against WikiPron's UK list (Wiktionary, CC BY-SA; not shipped; any listed variant counts; stress, length of unstressed
-vowels and e/ɛ, a/æ spelling differences ignored). `tools/en_accent_eval.py`. This is a count over
+vowels and e/ɛ, a/æ spelling differences ignored). This is a count over
 dictionary words, not the frequency-weighted top-20,000 figure the [table](built-in-languages.md#accuracy-and-speed) gives for other
 languages.
 
@@ -93,9 +84,6 @@ languages.
 | `en-gb`, rules only | 37.8% | 92.5% | 62.5% |
 | `en-gb` | 94.2% | 92.3% | 62.7% |
 
-Measured 2026-12-22, after the lexicon grew by 58,000 words and the unknown-word model was retrained; the build before that scored 94.2%, 92.3%
-and 57.5% on the last row.
-
 The first column is not an independent result for the full variant: those entries were kept
 because this reference confirms them (or, for words it lacks, is not consulted). The other two columns are independent of the list. The
 last one is mostly rare words and names, where the out-of-vocabulary model does the work (plain
@@ -104,24 +92,10 @@ last one is mostly rare words and names, where the out-of-vocabulary model does 
 Rules against Britfone itself: 90.5% of 15,147 words agree up to secondary stress and the
 spelling of unstressed vowels.
 
-Plain `en` and `en-us` output is byte-identical to the build without the accent layer (checked on
-40,000 sentences, 106,160 words and 65,161 fuzz lines, `en` and `en-us`; the sentences and fuzz lines
-also with `POLYG2P_EN_MODEL=large`). The other languages (es, de, fr, it, pt, nl, sv, pl, tr) are
-byte-identical on the same 40,000 sentences.
-
-Cost, measured on the same 40,000 sentences with the command-line tool (user CPU, one core): plain
-`en` 3.5 s, `en-ca` 4.5 s, `en-ie` 4.7 s, `en-sc` 5.0 s, `en-gb` 5.0 s, `en-in` 5.2 s, `en-au` 5.4 s,
-so an accent adds about 30-50% on top of plain `en`, which is unchanged.
+Measured on 40,000 sentences with the command-line tool, an accent adds about 30-50% to the time of plain `en`.
 
 ## Tests
 
 `cargo test --test en_accent` runs the rule tests and the sentence and word cases, with the English data of the Python package (or the folder in
 `POLYG2P_DATA`).
 
-## Rebuilding the word list
-
-```
-cargo build --release --bin en_accent
-uv run tools/en_gb_build.py britfone.main.3.0.1.csv wikipron_eng_latn_uk_broad.tsv --data <dir with en.lex>
-cargo build --release
-```

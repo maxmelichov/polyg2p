@@ -1,17 +1,10 @@
-// Shan (Myanmar, Thailand, China), the reformed Shan form of the Myanmar script.
-// Sources: Wikipedia "Shan alphabet" (letters, medial and final vowel signs, tone signs, syllable tables) and "Shan language" (consonants, tones, checked
-// syllables). The reformed script is phonetic: a syllable is a consonant with at most one medial, a vowel sign (none = a), a final written with ် and a
-// tone sign; without a tone sign the tone is rising.
+// Shan (Myanmar, Thailand, China), the reformed Shan form of the Myanmar script. The reformed script is phonetic: a syllable is a consonant with at most one
+// medial, a vowel sign (none = a), a final written with ် and a tone sign; without a tone sign the tone is rising.
 // Notation: tones as in the syllable tables of "Shan alphabet": no sign ˨˦, ႇ ˩, ႈ ˧˧˨, း ˥, ႉ ˦˨ˀ, ႊ ˧˦˧. The letter သ is /s/ (aspirated for many speakers).
-// The clusters ၵျ ၶျ သျ have the values of the English Wiktionary (Module:shn-pron).
 // Letters for Pali and foreign sounds (ၷ ၹ ၻ ၿ ႀ and others) have the values of the letter table of "Shan alphabet".
-// Numbers: P. Hopple in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy) for the words to 2000,
-// spelled as in the number list of the English Wiktionary (0 to 100) and its entries ႁဵင် 10³, မိုၼ်ႇ 10⁴, သႅၼ် 10⁵; လၢၼ်ႉ 10⁶ from the number table of
-// th.wikipedia.org/wiki/ภาษาไทใหญ่ (/la̰ːn/, ล้าน), used so in shn.wikipedia.org/wiki/လိၵ်ႈတႆး (4.7 လၢၼ်ႉ).
 name = Shan
 alias = shn-mm tai-yai
 script = Mymr
-gold = shn_mymr_broad
 thousands = ,
 
 [classes]

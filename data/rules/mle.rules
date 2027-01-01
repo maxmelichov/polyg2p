@@ -1,9 +1,9 @@
 // Manambu (Ambunti, East Sepik, Papua New Guinea), the spelling of the New Testament.
-// Sources: J. Allen and P. Hurd, "Manambu phonemes" (Te Reo 15, 1972, Rosetta Project: three vowels i a aa, twenty consonants p t k b d g pw kw bw gw v s j m n ny mw w l y, allophones);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Manambu" (R. and M. Farnsworth: number words in IPA).
-// The letters of the phonemes are those of the New Testament, which writes also u (the i of the phonology beside w), r (heard there as a form of l) and, in names, e and o.
-// b d g j are prenasalised, voiced in the numeral list, voiceless in the middle and at the end of words in the phonology; they are written voiced. aa is aʔa. i is ɨ, but i beside y, s, j and the
-// labials; a is e before y. p is ɸ, v β inside a word; s is t͡s at the start. Final p t k are aspirated. Stress is not described in the pages opened: none is marked.
+// The letters of the phonemes are those of the New Testament, which writes also u (the i of the phonology beside w), r (heard there as a form of l) and, in
+// names, e and o.
+// b d g j are prenasalised, voiced in the numeral list, voiceless in the middle and at the end of words in the phonology; they are written voiced. aa is aʔa. i
+// is ɨ, but i beside y, s, j and the labials; a is e before y. p is ɸ, v β inside a word; s is t͡s at the start. Final p t k are aspirated. Stress is not
+// described in the pages opened: none is marked.
 name = Manambu
 alias = manambu
 script = Latn

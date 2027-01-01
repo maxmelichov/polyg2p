@@ -1,17 +1,12 @@
-// Carpathian Rusyn, the literary language of the Prešov region (Slovakia); the Lemko and Subcarpathian spellings (і after
-// soft consonants, ў ӱ ӯ о̄) are read too.
-// Sources: Wikipedia "Rusyn language" (inventory after Pugh 2009, alphabet table); numerals with their stress from
-// Wiktionary's list of numerals (facts).
-// и [ɪ], ы [ɤ], і [i]; ї є ё ю я and ь soften д т з с ц н л р and are [j] + vowel elsewhere; г [h], ґ [ɡ];
-// в is [w] in the coda; final devoicing (г to [x]).
-// ѣ counts with the letters without j (alphabet of rue.wikipedia.org): і, soft after д т з с ц н л р; ї at the beginning, as in їсти. sk.wikipedia.org
-// Rusínčina gives the same sound for every letter.
-// What the spelling does not show: the stress. It is free and mobile in the east and on the penult in the Lemko region;
-// the file reads an acute accent when the text has one and writes the penult otherwise.
+// Carpathian Rusyn, the literary language of the Prešov region (Slovakia); the Lemko and Subcarpathian spellings (і after soft consonants, ў ӱ ӯ о̄) are read
+// too.
+// и [ɪ], ы [ɤ], і [i]; ї є ё ю я and ь soften д т з с ц н л р and are [j] + vowel elsewhere; г [h], ґ [ɡ]; в is [w] in the coda; final devoicing (г to [x]).
+// ѣ counts with the letters without j: і, soft after д т з с ц н л р; ї at the beginning.
+// What the spelling does not show: the stress. It is free and mobile in the east and on the penult in the Lemko region; the file reads an acute accent when the
+// text has one and writes the penult otherwise.
 name = Rusyn
 alias = rue-sk rue-ua rue-pl
 script = Cyrl
-gold = rue_cyrl_narrow
 status = indicative
 decimal = кома
 minus = мінус

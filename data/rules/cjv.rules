@@ -1,9 +1,7 @@
 // Chuave (Simbu Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: J. Swick, "Chuave Phonological Hierarchy" (Pacific Linguistics A-7, 1966: consonants t k b d g f s m n r w y, vowels i u e a o, allophones, syllables, stress); Wikipedia "Chuave
-// language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Chuave" (R. Thurman: number words in the spelling).
-// n is ŋ before k and g, so ng is ŋɡ. A consonant and w before a vowel are one rounded consonant (dungwa). t and k are aspirated at the start of a word. Before n in a closed
-// syllable i u o a are ɪ ʊ ɔ ʌ. p is written in the texts beside b, which is the only labial stop of the phonology; it is read p.
-// Stress: every word has one or more stressed syllables in any place, and the spelling does not show them: none is marked.
+// n is ŋ before k and g, so ng is ŋɡ. A consonant and w before a vowel are one rounded consonant (dungwa). t and k are aspirated at the start of a word. Before n
+// in a closed syllable i u o a are ɪ ʊ ɔ ʌ. p is written in the texts beside b, which is the only labial stop of the phonology; it is read p. Stress: every word
+// has one or more stressed syllables in any place, and the spelling does not show them: none is marked.
 name = Chuave
 alias = chuave tjuave
 script = Latn

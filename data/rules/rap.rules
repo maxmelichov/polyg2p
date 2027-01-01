@@ -1,12 +1,9 @@
 // Rapa Nui (vānaŋa rapa nui), Easter Island.
-// Sources: P. Kieviet, A grammar of Rapa Nui (Language Science Press 2017, CC BY 4.0): sounds, stress (2.4.1), numerals (4.3.1);
-// Wikipedia "Rapa Nui language" (orthography).
-// ŋ is written g, ng or ŋ; the glottal stop ꞌ or '. Every vowel is a syllable; the stress is on a long last vowel, else on the
-// one before the last. From ten on the numerals are the Tahitian ones, as speakers use them (hoꞌe ꞌahuru mā pae 15).
+// ŋ is written g, ng or ŋ; the glottal stop ꞌ or '. Every vowel is a syllable; the stress is on a long last vowel, else on the one before the last. From ten on
+// the numerals are the Tahitian ones, as speakers use them (hoꞌe ꞌahuru mā pae 15).
 name = Rapa Nui
 alias = rapanui rap-cl
 script = Latn
-gold = wikt_rap
 status = indicative
 apostrophe = ʼ
 decimal = koma

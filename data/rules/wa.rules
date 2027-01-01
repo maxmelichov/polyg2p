@@ -1,13 +1,9 @@
 // Walloon in the common spelling ("rifondou walon"), read in its unified, central way.
-// Sources: Wikipedia "Walloon language" (phonology) and "Walloon orthography"; Wiktionary (number words, common spelling),
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (vint ey onk), Walloon Wikipedia (meye, miyon).
-// The common spelling is made to be read in each dialect; here xh sh are ʃ and jh ʒ (Liège has h), sch sk, å ɔː, ea ja,
-// oe wɛ, oi wa, ae ɛ, ô õ, én ẽ. Final consonants other than sounded k f l r are silent, the consonant before a final -e
-// loses its voice (djambe dʒãp). Stress is on the last sounded vowel.
+// The common spelling is made to be read in each dialect; here xh sh are ʃ and jh ʒ (Liège has h), sch sk, å ɔː, ea ja, oe wɛ, oi wa, ae ɛ, ô õ, én ẽ. Final
+// consonants other than sounded k f l r are silent, the consonant before a final -e loses its voice (djambe dʒãp). Stress is on the last sounded vowel.
 name = Walloon
 alias = wln wa-be
 script = Latn
-gold = wln_latn_broad
 decimal = virgule
 minus = moens
 
@@ -261,7 +257,7 @@ $ = dolårs
 = = egal a
 
 [units]
-// words: Wiktionary, the translation of metre; the French words in the Walloon spelling
+// words: the French words in the Walloon spelling
 km = kilomete, kilometes
 m = mete, metes
 cm = cintimete, cintimetes

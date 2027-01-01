@@ -1,15 +1,11 @@
-// Tsakonian, in the Greek alphabet: the digraph spelling (σχ τσχ τθ κχ πφ, νν λλ) and the signs of Th. Costakis (σ̌ σ̓ τ̔ κ̔ π̔ ν̇ λ̣).
-// Sources: Wikipedia "Tsakonian Greek": the table of the two ways of writing with their IPA, the sounds, a song and many words with
-// IPA; the letter list of the Tsakonian test Wikipedia (γγ μμ ππ and ȣ for ου). The other letters have the Modern Greek values,
-// "traditionally, Tsakonian used the standard Greek alphabet".
-// From them: κ κχ χ γ are c cʰ ç ʝ before e and i; single ν λ are ɲ ʎ before i, νν λλ are n l; unstressed ι between a consonant and a
-// vowel is the glide, taken up by c ʝ ç ɲ ʎ (κιουρέ cuˈre, λιούκο ˈʎuko); μπ ντ γκ are b d ɡ, with the nasal inside a word.
-// τζ is t͡ɕ (πουλάτζι, both dialects), ντζ nd͡z, ρζ ʒ. The stress is the written accent.
-// el.wikipedia.org Τσακωνική διάλεκτος has the same table but gives ɲ ʎ for νν λλ; the words with IPA (έννι ˈeni) and the Tsakonian Archive
-// (tsakonianarchives.gr, Τσακώνικη Διάλεκτος: ν and λ are palatal before an ι) speak for n l, as here.
+// Tsakonian, in the Greek alphabet: the digraph spelling (σχ τσχ τθ κχ πφ, νν λλ) and the signs of Th. Costakis (σ̌ σ̓ τ̔ κ̔ π̔ ν̇ λ̣). The other letters have
+// the Modern Greek values, "traditionally, Tsakonian used the standard Greek alphabet".
+// From them: κ κχ χ γ are c cʰ ç ʝ before e and i; single ν λ are ɲ ʎ before i, νν λλ are n l; unstressed ι between a consonant and a vowel is the glide, taken
+// up by c ʝ ç ɲ ʎ (κιουρέ cuˈre, λιούκο ˈʎuko); μπ ντ γκ are b d ɡ, with the nasal inside a word.
+// τζ is t͡ɕ (πουλάτζι, both dialects), ντζ nd͡z, ρζ ʒ.
 // Letters of the Academy of Athens texts: www.greek-language.gr, Τσακωνική, Κείμενα (in Greek) gives τσ̑ ʦ, τσ̆ ʧ, ζ̌ ʒ, ν̑ ɲ, α̈ æ, κ̔ π̔ τ̔ aspirated.
-// Numbers: ένα, τσ̆ία, πέντε, εφτά, δέκα, τριάντα stand in those texts, δύου in M. Deffner, Zakonische Grammatik (1881); no full list was found that may be
-// used, so all the others are the Modern Greek words (every speaker also speaks Modern Greek), read with the letters of this file.
+// Numbers: no full list was found that may be used, so all the others are the Modern Greek words (every speaker also speaks Modern Greek), read with the letters
+// of this file.
 // The song has t͡ɕ for τσ before e and i, the word lists of the same page have t͡s (τσερέ tseˈre): t͡s is given.
 name = Tsakonian
 alias = tsaconian tsakonika tsd-grek tsd-gr

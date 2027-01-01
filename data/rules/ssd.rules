@@ -1,6 +1,6 @@
 // Siroi (Madang Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: M. Wells, "Siroi grammar" (Pacific Linguistics B-51, 1979: section 0.2, "Sound system"); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Siroi" (S. and J. van Kleef: number words).
-// z is dʒ, mb nd ŋg nz are prenasalised, ny a palatal semivowel with a nasal, written ɲ. g is a glottal stop inside and at the end of a word when a vowel comes before it. f between vowels may also be h.
+// z is dʒ, mb nd ŋg nz are prenasalised, ny a palatal semivowel with a nasal, written ɲ. g is a glottal stop inside and at the end of a word when a vowel comes
+// before it. f between vowels may also be h.
 // Stress falls on the stem and cannot be told from the letters.
 name = Siroi
 alias = siroi suroi

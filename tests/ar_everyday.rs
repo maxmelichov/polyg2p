@@ -134,3 +134,33 @@ fn ordinary_words_before_h() {
     tagged(Lang::ArSd, &[("جنيه", "ʤuneː")]);
     tagged(Lang::ArEg, &[("حياه", "ħajaː"), ("الحياه", "ilħajaː")]);
 }
+
+/// The case vowel of MSA does not stand before a pronoun, and each region has its own link: ʒism-na, ɡism-ina, ʤism-ana, ʤisim-na; only
+/// the Emirates have it after one consonant too.
+#[test]
+fn no_case_vowel_before_a_pronoun() {
+    for l in [Lang::ArPs, Lang::ArJo, Lang::ArLb, Lang::ArSy] {
+        tagged(l, &[("حالنا", "ħaːlna"), ("ربنا", "rabna"), ("كلها", "kulha"), ("حياتهم", "ħajaːthum"), ("طبختنا", "tˤabaxitna"), ("اسمك", "ismak")]);
+    }
+    tagged(Lang::ArSy, &[("جسمنا", "ʒismna")]);
+    tagged(Lang::ArEg, &[("جسمنا", "ɡismina"), ("كلها", "kullaha"), ("كلهم", "kulluhum"), ("حياتهم", "ħajathum"), ("رأسها", "raʔsaha"), ("غرفتك", "ɣurfatak"), ("معنا", "maʕaːna"), ("معهم", "maʕaːhum")]);
+    tagged(Lang::ArGulf, &[("جسمنا", "ʤismana"), ("كلها", "kullaha"), ("حياتهم", "ħajaːthum"), ("نوعها", "noːʕha"), ("يساعدك", "jisaːʕidak"), ("يمكنها", "jumkinha"), ("أحدهم", "aħadhum")]);
+    let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
+    for (w, want) in [("كلها", "kullaha"), ("حياتهم", "ħajaːtahum"), ("يمكنها", "jumkinaha"), ("نوعها", "noːʕaha")] {
+        assert_eq!(g.phonemize_code(w, "ar-ae").unwrap().replace('ˈ', ""), want, "{w}");
+    }
+    assert_eq!(g.phonemize_code("قلبها", "ar-iq-mosul").unwrap(), "qaˈlibha");
+    tagged(Lang::ArIq, &[("كلها", "kulha"), ("اسمها", "isimha"), ("اختها", "uxutha"), ("ظهرها", "ðˤaharha"), ("عندكم", "ʕidkum"), ("نفسك", "nafsak"), ("قلبها", "ɡalubha"), ("كلبها", "kalibha")]);
+    // no pronoun on a noun: a root in k or h-m, a preposition
+    for l in [Lang::ArSy, Lang::ArEg, Lang::ArGulf, Lang::ArIq] {
+        tagged(l, &[("وبها", "wbiha"), ("ومهم", "wmuhimm")]);
+        let g = G2p::new(Some(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("bindings/python/python/polyg2p/data")));
+        for w in ["يترك", "سأترك", "سنترك"] {
+            assert!(g.phonemize(w, l).ends_with("truk"), "{w} {l:?}");
+        }
+        tagged(l, &[("نرها", "naraha"), ("امك", "ummak")]);
+    }
+    // typed marks are read as typed; MSA keeps its case
+    tagged(Lang::ArSy, &[("جِسْمِنَا", "ʒismina")]);
+    tagged(Lang::Ar, &[("جسمنا", "ʤisminaː")]);
+}

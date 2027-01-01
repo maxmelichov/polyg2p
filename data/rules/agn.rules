@@ -1,9 +1,8 @@
 // Agutaynen (Agutaya and Palawan, Philippines), Latin spelling.
-// Sources: J. S. Quakenbush, G. Hendrickson and D. Edep, A Brief Overview of Agutaynen Grammar (2010, https://www.locjkt.or.id/application/docliblcjkt/upload/agn_A_Brief_Overview_of_Agutaynen_Grammar_2010.pdf; letters and sounds, stress);
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Agutaynon".
-// e is ɨ, o a vowel between u and o. The hyphen is the glottal stop, which stands only inside a word before a consonant (ma-kal); none is added. A macron is two equal vowels in a row.
+// e is ɨ, o a vowel between u and o. The hyphen is the glottal stop, which stands only inside a word before a consonant (ma-kal); none is added. A macron is two
+// equal vowels in a row.
 // Stress is on the syllable before the last.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Agutaynen
 alias = agutaynon agn-ph
 script = Latn

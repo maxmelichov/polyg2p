@@ -1,9 +1,6 @@
-// Arapaho (Hinónoʼeitíít; Wyoming and Oklahoma), the present spelling with 3 for θ.
-// Source: Wikipedia "Arapaho language" (tables letter = IPA; doubled vowels are long; b is p before a consonant and at the end; t c k have a puff of air there and before a short
-// vowel with h that closes the syllable; the acute accent is the high tone, two unlike vowels in a row may fall). A vowel without an accent has the normal tone, written ˧.
+// Arapaho (Hinónoʼeitíít; Wyoming and Oklahoma), the present spelling with 3 for θ. A vowel without an accent has the normal tone, written ˧.
 // Older books spell otherwise (a, ä, th, d, v, j as in the Gospel of 1903); they are not read.
-// Numbers: A. Cowell in E. Chan, "Numeral Systems of the World's Languages" (transcription, written here in the letters): 1 to 199, 1000 and 2000. No source opened has the other
-// hundreds and thousands, nor a word for 0: these numbers are read in English.
+// Numbers: 1 to 199, 1000 and 2000. No source opened has the other hundreds and thousands, nor a word for 0: these numbers are read in English.
 name = Arapaho
 alias = hinonoeitiit
 script = Latn

@@ -1,12 +1,9 @@
 // Anyin (Agni; Côte d'Ivoire, Ghana), the spelling of Agni Sanvi and Morofou.
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Agni Sanvi" (archive.org, rosettaproject_any_ortho-1: every letter with its
-// phoneme, nasal vowels, tone marks); French Wikipedia "Agni (langue)" (the alphabets of Burmeister and Koffi, sounds of Morofou), Wikipedia
-// "Anyin language" (sounds, tone); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Anyin" (J. Burmeister).
-// c j are t͡ʃ d͡ʒ, hy ç, nw ŋw; ɩ ʋ are ɪ ʊ. A vowel + n that no vowel follows is nasal. The French table has ɛ̃ ɔ̃ (Morofou), the Sanvi page does not;
-// they are read nasal; e o + n keep the n. The apostrophe of the articles and of elision (kulo'n) has no sound of its own.
+// c j are t͡ʃ d͡ʒ, hy ç, nw ŋw; ɩ ʋ are ɪ ʊ. A vowel + n that no vowel follows is nasal. The French table has ɛ̃ ɔ̃ (Morofou), the Sanvi page does not; they are
+// read nasal; e o + n keep the n. The apostrophe of the articles and of elision (kulo'n) has no sound of its own.
 // Tone is written on a few words only (acute high, circumflex falling, caron rising); a word without a mark gets none.
 // Numbers: nʋn joins the units (source); that it also joins the rest after a hundred or a thousand is assumed.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Anyin
 alias = agni anyi
 script = Latn

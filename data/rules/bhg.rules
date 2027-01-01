@@ -1,7 +1,6 @@
 // Binandere (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: C. King, "Grammar and dictionary of the Binandere language" (page "The alphabet"; Rosetta Project, archive.org); J. Smallhorn, "The Binanderean languages of Papua New Guinea" (Pacific Linguistics 625: phonemes of Binandere); Wikipedia "Binandere language".
 // ng is ŋɡ ("finger"), nj ndʒ, r a flap, v and w both β. The mark on é (the ending -bé) is not explained in the sources and is not read.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Binandere
 alias = binandere
 script = Latn

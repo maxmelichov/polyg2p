@@ -1,8 +1,6 @@
-// Kven (Kainun kieli), written with the Finnish letters plus đ [ð] and š. Close to Finnish; the h after a consonant
-// (praatathaan, omhaan) is sounded, so ph th kh are two sounds. Double letters are long; ng is [ŋː], nk [ŋk].
+// Kven (Kainun kieli), written with the Finnish letters plus đ [ð] and š. Close to Finnish; the h after a consonant (praatathaan, omhaan) is sounded, so ph th kh
+// are two sounds. Double letters are long; ng is [ŋː], nk [ŋk].
 // Stress on the first syllable, with a weaker one on the third, as in Finnish and in the transcribed numerals of the source.
-// Sources: Wikipedia "Kven language" (vowels, consonants, alphabet, ng and nk, sample texts); Chan, Numeral Systems of the World's
-// Languages, "Kven Finnish" (number words with stress marks). miljoona is the Finnish word (no source for Kven).
 name = Kven
 alias = kven kvensk
 script = Latn

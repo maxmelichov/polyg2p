@@ -1,15 +1,11 @@
-// Northern Tujia (Bifzixsar; Hunan, Hubei, China), the experimental Latin orthographies after Hanyu Pinyin. None has legal
-// standing; the school texts of 1986-95 and the declaration of human rights are written in them.
-// Sources: https://en.wikipedia.org/wiki/Tujia_language (sounds; letter tables after Brassett, Brassett & Lu 2006; the name
-// Bifzixsar pi˧˥ tsi˥ sa˨˩), https://zh.wikipedia.org/wiki/土家语.
-// Tones: the letter behind the syllable. All spellings agree in f ˧˥ and r ˨˩. The high tone ˥ is x in the school spelling
-// (Bifzixsar) and t in the declaration, whose numbers niet sot ongt wor nier have the tones of Sun Hongkai's list (2 3 5 6 7);
-// v is then the fourth tone, ˥˧. Brassett's proposal swaps two of them (v ˥, x ˥˧): it is not what the file reads.
+// Northern Tujia (Bifzixsar; Hunan, Hubei, China), the experimental Latin orthographies after Hanyu Pinyin. None has legal standing; the school texts of 1986-95
+// and the declaration of human rights are written in them.
+// Tones: the letter behind the syllable. All spellings agree in f ˧˥ and r ˨˩. The high tone ˥ is x in the school spelling (Bifzixsar) and t in the declaration,
+// whose numbers niet sot ongt wor nier have the tones of a word list (2 3 5 6 7); v is then the fourth tone, ˥˧. it is not what the file reads.
 // Notation: i after s z c ss is ɨ; ss and r are z; h is x, ɕ before i and ɸ before u are not written.
-// Numbers: the system is that of Sun Hongkai's list in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), to
-// 2000; 1 to 30 are spelled as in the declaration, where 4 is ssev and 9 ger (the list has zie˥, kɯe˥). ber 100 (pɯe˨˩ in the list) has the
-// e of ger, and qiant 1000 is spelled after the list; the declaration has neither.
-// 0 is read in Mandarin; this is our choice, no source for the language says so.
+// Numbers: 1 to 30 are spelled as in the declaration, where 4 is ssev and 9 ger (the list has zie˥, kɯe˥). ber 100 (pɯe˨˩ in the list) has the e of ger, and
+// qiant 1000 is spelled after the list; the declaration has neither.
+// 0 is read in Mandarin; this is our choice.
 name = Northern Tujia
 alias = tujia bifzixsar
 script = Latn

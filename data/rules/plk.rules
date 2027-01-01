@@ -1,11 +1,9 @@
-// Kohistani Shina (Kohistan, Pakistan) in the Shina letters of the primers and dictionaries (M. A. Ziya, S. A. Shakeel, R. Kohistani).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Kohistani_Shina_language: a sound for every letter with its place in the word, tables of the vowels: short a i u are signs, short e o the letters with a small
-// sideway noon (یࣿ وࣿ), long vowels the letters; the long ones without a sign have no tone, ٗ is the rising ˨˦, ٰ the falling tone ˥˩. The short vowels have a high tone each, which is not shown.
-// څ t͡s, ڇ ʈ͡ʂ, ڙ ʐ, ݜ ʂ, ݨ ɳ, ن٘گ or ڱ ŋ, ں ن٘ nasal vowel, ڦ v. Stops with ھ are aspirated. ؤ ئ at the end of a word are w j. ء is silent. The sound of the letters of Arabic words is the first one the page gives.
-// The signs of the vowels may be left out in writing: then short vowels are missing here and ی و are read eː oː. The spelling of Dras in India (چْ جْ شْ نْ) is not read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Shina-Kohistani.htm (R. L. Schmidt): 1 to 30, the tens, 100, 200, 1000, 2000, in IPA there; its tones are not taken over, spelled with these letters here. What follows a hundred
-// with گَہ "and" is our guess. No word for zero was found.
-// 0 is read in Urdu; this is our choice, no source for the language says so.
+// Kohistani Shina (Kohistan, Pakistan) in the Shina letters of the primers and dictionaries. The short vowels have a high tone each, which is not shown.
+// څ t͡s, ڇ ʈ͡ʂ, ڙ ʐ, ݜ ʂ, ݨ ɳ, ن٘گ or ڱ ŋ, ں ن٘ nasal vowel, ڦ v. Stops with ھ are aspirated. ؤ ئ at the end of a word are w j. ء is silent. The sound of the
+// letters of Arabic words is the first one the page gives.
+// The signs of the vowels may be left out in writing: then short vowels are missing here and ی و are read eː oː. The spelling of Dras in India (چْ جْ شْ نْ) is
+// not read. What follows a hundred with گَہ "and" is our guess. No word for zero was found.
+// 0 is read in Urdu; this is our choice.
 name = Kohistani Shina
 alias = shina-kohistani
 script = Arab

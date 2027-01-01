@@ -1,9 +1,8 @@
 // Konzo (Lhukonzo, Uganda and DR Congo).
-// Sources: Wikipedia "Konjo language (Bantu)" (consonant table with the spelling: b β, bb ɓ, gh ɣ, gy ɟ, ky c, lh ɭ, th ʈ, ts, ngy ɲɟ; vowel
-// chart); French Wikipedia "Konjo (langue bantoue)" (alphabet of B. Kambale 2007, and that of the Ministry of Education with ï ü).
+// Letters and sounds: b β, bb ɓ, gh ɣ, lh ɭ, th ʈ, ngy ɲɟ.
 // The chart has i u and ɪ ʊ, the school alphabet i u and ï ü; no source at hand says which letter is which vowel, so ï ü are read like i u.
 // Tone is not in the spelling.
-// Numbers are read in English (our choice, no source for the language says so): only 2 to 10 were found.
+// Numbers are read in English (our choice): only 2 to 10 were found.
 name = Konzo
 alias = lhukonzo olhukonzo lukonzo koo-ug
 script = Latn

@@ -1,9 +1,7 @@
-// Ndjébbana (Maningrida, Northern Territory, Australia), the spelling of the Kunibídji people (G. McKay).
-// Sources: Batchelor Institute (CALL), "Maningrida languages: sounds, writing and spelling" (spelling charts): an accent marks the stressed vowel;
-// Bininj Kunwok Regional Language Centre, "West Arnhem Land Languages: sounds and spelling systems" (bininjkunwok.org.au/pages/orthography, table letter = phoneme);
-// Wikipedia "Ndjébbana language" (sounds: voiceless stops at the end of a word and before a stop, long stops, u at the end of a word).
-// The accent is the only sign of the stress: words without it get none. The weak forms of k and b between vowels are not written (w or nothing is spelled where they are lost).
-// Numbers are read in English (our choice, no source for the language says so): no source with number words was found.
+// Ndjébbana (Maningrida, Northern Territory, Australia), the spelling of the Kunibídji people.
+// The accent is the only sign of the stress: words without it get none. The weak forms of k and b between vowels are not written (w or nothing is spelled where
+// they are lost).
+// Numbers are read in English (our choice): no source with number words was found.
 name = Ndjébbana
 alias = djeebbana ndjebbana kunibidji
 script = Latn

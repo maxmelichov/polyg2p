@@ -1,13 +1,10 @@
 // Murle (South Sudan), Latin letters with ɛ ɔ ŋ; doubled vowels are long.
-// Sources: Alphabets of Africa (UNESCO, 1993), "Murle" (archive.org/details/rosettaproject_mur_ortho-1): the letter of each sound, "Tone is not written"; a description
-// of the sounds, archive.org/details/rosettaproject_mur_phon-1: variants, stress.
 // At the end of a word b d g j are p t k c, z is s and v is f. z is between z and ð, s between s and θ. c may be ʃ late in a word.
 // Stress and high tone are on the long vowel of a word, else usually on the first syllable; in the sentence they move to the last syllable, which is not written.
-// Not in the spelling: tone; in current texts the dental t d (marked letters in the UNESCO list) are seldom told from the
-// alveolar ones; ṯ ḏ are read as t d. A tilde or an acute on a, found on a few
-// words, is not described; it is read as a.
-// Numbers: Chan's Numeral Systems of the World's Languages (Numeralbank copy), "Murle" (M. L. Bender, J. Arensen), in the letters above: to 100, 200 and 1000; others are read
-// in English. Tens and units are joined as in the 11 and 21 of the source. No word for zero was found; the English word is written (ziro).
+// Not in the spelling: tone; in current texts the dental t d are seldom told from the alveolar ones; ṯ ḏ are read as t d. A tilde or an acute on a, found on a
+// few words, is not described; it is read as a.
+// Numbers: to 100, 200 and 1000; others are read in English. Tens and units are joined as in the 11 and 21 of the source. No word for zero was found; the English
+// word is written (ziro).
 name = Murle
 alias = murule beir ajibba
 script = Latn

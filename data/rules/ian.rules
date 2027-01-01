@@ -1,7 +1,5 @@
-// Iatmul (Sepik River, East Sepik Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Iatmul language" (sounds with their letters, stress, after G. Jendraschek 2012); P. Staalsen, "The phonemes of Iatmul" (1966, Rosetta Project: allophones);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Iatmul" (G. Jendraschek: number words in IPA, written here in the spelling).
-// The New Testament writes ɨ where Jendraschek writes i'. b d g j always begin with a nasal: mb and b, nd and d, ng and g, nj and j are the same sounds. v is β, aa a long a. l may also be a flap.
+// Iatmul (Sepik River, East Sepik Province, Papua New Guinea), the spelling of the New Testament. b d g j always begin with a nasal: mb and b, nd and d, ng and
+// g, nj and j are the same sounds. v is β, aa a long a. l may also be a flap.
 // Stress, first rule that fits: a long vowel; a closed syllable; the first syllable.
 // Numbers by fives and twenties up to 200 (people use Tok Pisin and English above five); the word for 0 is the Tok Pisin one.
 name = Iatmul

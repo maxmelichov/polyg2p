@@ -1,10 +1,6 @@
-// Idoma (Nigeria), spelling with ɛ ɔ ŋ (IPA based) or ẹ ọ, c or ch.
-// Sources: A. E. Odumuh, "Profile of the language situation: Idoma" (ERIC ED375664), table of letters and phonetic signs after
-// R. G. Armstrong, "Idoma Orthography"; French Wikipedia "Idoma (langue)" (alphabet, tones, long vowels); the transcribed word lists of
-// the UCLA Phonetics Lab Archive, "Idoma", for ŋʷ ŋ͡m kʷ ɡʷ.
+// The transcribed word lists of the UCLA Phonetics Lab Archive, "Idoma", for ŋʷ ŋ͡m kʷ ɡʷ.
 // Ordinary text has no tone marks; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Idoma", vigesimal, up to ula 400 (1000 = 400 x 2 + 200).
-// 0 and the numbers above 8,000 are read in English; this is our choice, no source for the language says so.
+// 0 and the numbers above 8,000 are read in English; this is our choice.
 name = Idoma
 alias = idu-ng
 script = Latn

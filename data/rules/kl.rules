@@ -1,12 +1,9 @@
-// Kalaallisut (West Greenlandic, Nuuk), spelling of 1973. The surface reading: vowels before uvulars are [ɑ ɜ ɔ], a cluster
-// with r is a long consonant (arpoq [ɑppɔq]), ll is [ɬɬ], t before i is [t͡s], b d g of loans are [p t k].
+// Kalaallisut (West Greenlandic, Nuuk), spelling of 1973. The surface reading: vowels before uvulars are [ɑ ɜ ɔ], a cluster with r is a long consonant (arpoq
+// [ɑppɔq]), ll is [ɬɬ], t before i is [t͡s], b d g of loans are [p t k].
 // No stress accent: heavy syllables sound prominent, nothing is marked.
-// Sources: Wikipedia "Greenlandic phonology" (after Rischel 1974, Fortescue 1984, Bjørnum 2003, Hagerup 2011); CLDR rbnf
-// (numbers, Unicode licence).
 name = Kalaallisut
 alias = kal
 script = Latn
-gold = kal_latn_narrow
 decimal = komma
 minus = minus
 

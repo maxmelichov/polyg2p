@@ -1,8 +1,8 @@
 // Ono (Huon Peninsula, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: T. R. Phinnemore, "Ono phonology and morphophonemics" (Pacific Linguistics A-63, 1985: sounds, allophones, the letter q), pages of the Rosetta Project (archive.org); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ono" (M. Ginmaule).
-// q is ɡb, ŋ ŋ, r ɾ. e is ɛ between consonants and at the start of a word, e beside another vowel and at the end of a word. i and u after a vowel make a diphthong.
+// q is ɡb, ŋ ŋ, r ɾ. e is ɛ between consonants and at the start of a word, e beside another vowel and at the end of a word. i and u after a vowel make a
+// diphthong.
 // Stress is not described in the pages opened: none is marked.
-// 0 and the numbers above 29 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 29 are read in Tok Pisin; this is our choice.
 name = Ono
 alias = ono
 script = Latn

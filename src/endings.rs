@@ -1,5 +1,5 @@
-//! Open or closed stressed e and o by the ending of the word and what stands before the vowel: Italian imminente but veramente, spagnolo but
-//! solo. The tables (`data/*_open_left.tsv`, made by `tools/open_left.py`) list such endings with the vowel as a capital.
+//! Open or closed stressed e and o by the ending of the word and what stands before the vowel: Italian imminente but veramente, spagnolo but solo. The tables
+//! (`data/*_open_left.tsv`) list such endings with the vowel as a capital.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -26,7 +26,6 @@ impl Endings {
     }
 }
 
-/// Is `tools/open_left.py` asking what the rules say without the tables?
 pub(crate) fn off() -> bool {
     #[cfg(test)]
     return tests::off();
@@ -34,7 +33,6 @@ pub(crate) fn off() -> bool {
     false
 }
 
-/// The quality `open` that the rules gave the vowel at `at`: passed on as it is, and noted for `tools/open_left.py` in the test build.
 pub(crate) fn said(_at: usize, open: bool) -> bool {
     #[cfg(test)]
     tests::note(_at, open);
@@ -68,8 +66,7 @@ mod tests {
         }
     }
 
-    /// Not a test: `tools/open_left.py` runs it. OPEN_LEFT_WORDS: a file of words; OPEN_LEFT_OUT: word, index of the stressed letter, 1 for
-    /// open, for the words that would ask the table, read without it.
+    /// OPEN_LEFT_WORDS: a file of words; OPEN_LEFT_OUT: word, index of the stressed letter, 1 for open, for the words that would ask the table, read without it.
     #[test]
     #[ignore = "a tool: writes a file"]
     fn without_the_table() {

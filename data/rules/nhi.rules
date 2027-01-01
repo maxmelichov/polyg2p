@@ -1,12 +1,10 @@
-// Nahuatl of Zacatlán, Ahuacatlán and Tepetzintla (western Sierra Norte of Puebla; Tenango, Ixquihuacan), in the spelling with k and w of the
-// schools and of recent texts, and in the older one with c, qu, hu, tz. A macron is a long vowel, an acute an irregular stress, a circumflex both.
+// Nahuatl of Zacatlán, Ahuacatlán and Tepetzintla (western Sierra Norte of Puebla; Tenango, Ixquihuacan), in the spelling with k and w of the schools and of
+// recent texts, and in the older one with c, qu, hu, tz. A macron is a long vowel, an acute an irregular stress, a circumflex both.
 // h is the native [h]; the older spelling writes it j, so j is [h] too. Stress on the last syllable but one unless written.
 // Not written: the voiceless [l̥ w̥] at the end of a syllable and the glottal stop heard before and after vowels at the edges of a word.
-// Sources: J. Santiago Méndez and M. Sasaki, "Ixquihuacan y el origen de Ahuacatlán y Coaltepec", Tlalocan 25 (table of letters with IPA,
-// stress); Wikipedia "Sierra Puebla Nahuatl"; Spanish Wikipedia "Náhuatl de la Sierra Norte de Puebla" (the two spellings).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18;
-// https://ebible.org/details.php?id=nhiNT), put together by the same pattern. By twenties; ciento and mil are Spanish. After ciento there is no uan before
-// a twenty with its own rest (153, 276, 430, 666, 144,000; 450 has it). Zero is read in Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18), put together
+// by the same pattern. By twenties; ciento and mil are Spanish. After ciento there is no uan before a twenty with its own rest (153, 276, 430, 666, 144,000; 450
+// has it). Zero is read in Spanish.
 name = Zacatlán-Ahuacatlán-Tepetzintla Nahuatl
 alias = nhi-tenango
 script = Latn

@@ -1,14 +1,11 @@
-// Shwe (Golden) Palaung, Ta'ang of Namhsan (Myanmar, China), the spelling of 1972 in Myanmar script.
-// Source: P. Mak, "Golden Palaung: A Grammatical Description" (Asia-Pacific Linguistics 2012, hdl.handle.net/1885/9558): chapter 2 (table of
-// letters, vowel signs, finals and marks with their sounds), 3 (syllables, clusters), 8.3.6 and 9.1.7 (numbers, the linking word before the last place).
-// The letters ꩾ cʰ, ꩿ ʃ and သ s: Wikipedia "Palaung language". Pali letters (ဏ ဍ ဗ, stacked letters) have the sounds of the plain ones,
-// the independent vowels are read with ʔ; no source gives these three.
+// Shwe (Golden) Palaung, Ta'ang of Namhsan (Myanmar, China), the spelling of 1972 in Myanmar script. Pali letters (ဏ ဍ ဗ, stacked letters) have the sounds of the
+// plain ones, the independent vowels are read with ʔ; no source gives these three.
 // A bare consonant has the half-long aˑ, which is ə in a presyllable (chapter 3: always reduced): so before another syllable of the same word.
 // ိ ု are half-long iˑ uˑ, ီ ူ short i u (the book). ီု ိူ stand with ဝ် when nothing follows: that ဝ် is no sound.
 // Marks: ့ ʔ, ႈ h, း long, ႇ a falling and ႏ a rising tone; the language has no other tones.
 // Not in the spelling: where a word ends inside a phrase written without spaces (a bare last consonant is then read ə); final p t k are often ʔ in speech.
 // No word for 0 in the source.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// 0 is read in Burmese; this is our choice.
 name = Shwe Palaung
 alias = palaung taang ta'ang golden-palaung
 script = Mymr

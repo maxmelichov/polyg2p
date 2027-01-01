@@ -1,7 +1,6 @@
 // Kanasi or Sona (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Source: Wikipedia "Kanasi language" (tables of the sounds with the letters where they differ, after the phonology data of SIL).
 // l is ɰ; a is ɑ. The glottal stop of the language is not written.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Kanasi
 alias = kanasi sona
 script = Latn

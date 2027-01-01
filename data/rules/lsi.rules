@@ -1,20 +1,15 @@
 // Lacid (Lashi, Leqi; Kachin State, Myanmar; Yunnan), the Latin orthography of the Lacid literature and culture committee.
-// Sources: https://kachinportal.aa-ken.jp/en/languages/ (letter table: initials, clusters with y, rhymes, tone signs);
-// Hkaw Luk, "A Grammatical Sketch of Lacid" (Payap University 2017: the sounds in examples, numbers).
-// Notation: b d g z j are plain p t k t͡s t͡ʃ, ph th kh x c aspirated; p t k zh jh and the letters with h (mh nh ngh lh rh yh nyh)
-// give the vowel creaky voice (a̰). oo is o, o ɔ (Luk mo: and mɔ); final b d g are p t k. aid oid ain oin are at ot an on.
-// Tones: only a written sign is read: ' after the syllable high falling ˥˩ (with ʔ behind a vowel and comma: a,' aʔ). The other
-// signs, : (low) and " (high), are taken for punctuation, and a syllable without a sign (falling in the table) stands in the word
-// list for every tone; no tone is written for it.
-// Numbers: Luk's tables 21-24 in the spelling of the portal, to a hundred thousand.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// Notation: b d g z j are plain p t k t͡s t͡ʃ, ph th kh x c aspirated; p t k zh jh and the letters with h (mh nh ngh lh rh yh nyh) give the vowel creaky voice
+// (a̰). oo is o, o ɔ (Luk mo: and mɔ); final b d g are p t k. aid oid ain oin are at ot an on.
+// Tones: only a written sign is read: ' after the syllable high falling ˥˩ (with ʔ behind a vowel and comma: a,' aʔ). The other signs,: (low) and " (high), are
+// taken for punctuation, and a syllable without a sign (falling in the table) stands in the word list for every tone; no tone is written for it. Numbers: Luk's
+// tables 21-24 in the spelling of the portal, to a hundred thousand. 0 is read in Burmese; this is our choice.
 name = Lacid
 alias = lashi lachid leqi
 script = Latn
 thousands = ,
 numbers = my
 status = indicative
-gold = lsi_latn_narrow
 
 [classes]
 V = a e i o u ø ɔ ə ɛ

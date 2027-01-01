@@ -1,10 +1,8 @@
 // Kwaio (Malaita, Solomon Islands), spelling with ' for the glottal stop.
-// Source: R. M. Keesing, Kwaio Dictionary (1975, Pacific Linguistics C-35), "Orthography"; Wikipedia "Kwaio language" (after Keesing 1985).
 // b d g gw have a nasal before them, strong between vowels and hardly heard at the start of a word: written between vowels only. l is r before i and u.
 // k is a velar fricative or a stop [x k]; the stop is written. Two equal vowels are two syllables. Stress on the last vowel but one.
-// Not in the spelling: of two glottal stops in a row across words, one is dropped.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kwaio" (J. Savage). After tangalau "hundred" and to'oni "thousand" the rest is joined
-// with ma, as after the tens; from 3000 on the word is to'a, as in 2000. Zero is Pijin siro.
+// Not in the spelling: of two glottal stops in a row across words, one is dropped. After tangalau "hundred" and to'oni "thousand" the rest is joined with ma, as
+// after the tens; from 3000 on the word is to'a, as in 2000. Zero is Pijin siro.
 name = Kwaio
 alias = koio kwaio-malaita
 script = Latn

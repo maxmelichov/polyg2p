@@ -1,12 +1,10 @@
 // Eastern Maninkakan (Maninka of Guinea, Kankan), the national alphabet of Guinea of 1989; the older letters è ö ty dy ny are read too.
-// Sources: French Wikipedia "Alphabet national guinéen" (letters, long and nasal vowels); Wikipedia "Guinean languages alphabet" (old letters with
-// IPA) and "Eastern Maninka language" (sounds of the Wudala dialect); layout after bm.rules.
-// A vowel + n before a consonant or at the end of a word is a nasal vowel. c = [t͡ʃ], j = [d͡ʒ] as in the table of the old letters; the sound page gives
-// [c ɟ] and calls its values uncertain. d is said to be a flap between vowels; writers use r for it, so d stays [d]. gb and g vary by region.
+// A vowel + n before a consonant or at the end of a word is a nasal vowel. c = [t͡ʃ], j = [d͡ʒ] as in the table of the old letters; the sound page gives [c ɟ]
+// and calls its values uncertain. d is said to be a flap between vowels; writers use r for it, so d stays [d]. gb and g vary by region.
 // The tones are not in the spelling and not guessed.
 // Number words: those of the N'Ko written standard (nqo.rules), which is based on this language, in Latin letters; kelen, fila, naani, waa are also in the
 // Universal Declaration. No word for zero or a million was found. Letter names are the French ones, as in bm.rules.
-// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in French; this is our choice.
 name = Eastern Maninkakan
 alias = maninka maninkakan malinke
 script = Latn

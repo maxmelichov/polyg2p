@@ -1,11 +1,9 @@
 // Falam Chin (Lai, Laizo, Zahau; Chin State, Mizoram), Latin orthography.
-// Sources: Chin Writers' Handbook, Falam (Bibles International 2011: letters with IPA, the uses of h, vowels and glides, table of numbers);
-// D. King, Voice and valence-altering operations in Falam Chin (2010), tables 1.1 and 1.2 (after Khar Thuan 2008).
 // Tones and the length of vowels are written in dictionaries only: ˆ and ¯ give a long vowel here, ´ and ˘ a short one; no tones.
 // aw is ɔ. o is ou at the end of a syllable and before h, and ɔ before another consonant (the older spelling of aw).
 // Final h is ʔ, also in lh rh; hm hn hng hl hr are voiceless m̥ n̥ ŋ̊ l̥ ɾ̥. The handbook's sign ` is read as ṭ, the dental t̪.
 // g j w x y stand in foreign words only. h before l m n r inside a word begins the next syllable, except before the ending -nak.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// 0 is read in Burmese; this is our choice.
 name = Falam Chin
 alias = falam lai-falam laizo zahau
 script = Latn

@@ -20,7 +20,7 @@ pub const ROOTS: &[&str] = &[
     "'bomboş", "'sapsarı", "'kapkara", "'sımsıkı", "'apaçık", "'çırılçıplak", "'dosdoğru", "'tertemiz", "'yepyeni",
     // kinship
     "'ise=", "'idi=", "'imiş=", "'anne", "'abla", "'teyze", "'amca", "'hala",
-    // loans from Italian, Greek, French and other languages, stressed on the penult or as in the source
+    // loans from Italian, Greek, French and other languages, stressed on the penult or
     "'banka", "lo'kanta", "fab'rika", "ka'mera", "sa'lata", "ma'karna", "'pasta", "'pizza", "'posta", "'çanta", "'şapka", "'marka", "'votka", "'bira", "'lise", "ki'lise", "'kopya", "'dosya",
     "'moda", "'soda", "'firma", "ga'zete", "si'nema", "ti'yatro", "o'pera", "propa'ganda", "a'genda", "'metre", "'litre", "'şifre", "'filtre", "'villa", "'rampa", "'tabla", "'pompa", "'bomba",
     "'mafya", "'fobi", "'lobi", "'hobi", "'zombi", "'taksi", "'parti", "'kanka", "'pudra", "san'dalye", "is'kemle", "is'kele", "kam'panya", "ba'lina", "ba'raka", "pa'lavra", "ta'banca", "te'neke",
@@ -68,7 +68,7 @@ pub const ROOTS: &[&str] = &[
     "va:sıta", "vazi:fe", "vazi:yet", "veda:", "vefa:", "vefa:t", "veka:let", "veya:", "vicda:n", "vila:yet", "vi:ra:n", "vücu:t", "ya:r", "ya:ver", "yaku:t", "ya:semin", "za:lim", "zama:n", "zara:fet", "zara:r", "za:viye", "zeka:", "zeva:l", "zinda:n", "zira:at", "ziya:ret",
     "ziya:fet", "ziya:n", "leyla:", "süleyma:n", "i:sa:", "fa:tih", "ka:zım", "na:zım", "ca:hit", "sa:mi", "ra:şit", "mustafa:", "osma:n", "ramaza:n", "üm'ra:niye", "mısra:", "mua:f", "kavga", "ziya:", "medeni:", "di:ni:", "milli:", "resmi:", "asli:", "adli:", "şahsi:", "taari:f",
     // more loans stressed on the penult or on a heavy antepenult
-    "üni'forma", "o'pera", "'krema", "'kredi", "'piknik", "'medyum", "ka'sırga", "kar'gaşa", "'kova", "ma'ğara", "'tuğla", "'sıfır", "'malzeme", "'akciğer", "'balayı", "'sonbahar", "'ilkbahar", "te'reyağı", "'çiftlik", "'arzu",
+    "üni'forma", "'krema", "'kredi", "'piknik", "'medyum", "ka'sırga", "kar'gaşa", "'kova", "ma'ğara", "'tuğla", "'sıfır", "'malzeme", "'akciğer", "'balayı", "'sonbahar", "'ilkbahar", "te'reyağı", "'çiftlik", "'arzu",
     // more of them
     "zeki:", "ucu:be", "a:fiyet", "siya:hi:", "efsa:nevi:", "şahi:ka", "tahmi:nen", "tahmi:n", "hava:le", "tesi:sat", "teşki:la:t", "icra:", "veki:l", "ga:fil", "ka:ide", "müba:rek", "nedi:me", "duyu:n",
     "veli:", "ala:met", "azra:il", "na:il", "ba:dem", "dosta:ne", "müla:kat", "keza:", "kefa:ret", "ika:met", "ta:dilat", "ücra:", "mimari:", "fa:il", "mecbu:ren", "alela:de", "di:van", "müda:hil", "zürafa:",
@@ -92,8 +92,8 @@ pub const ROOTS: &[&str] = &[
     "önceki", "sonraki", "bazısı", "kimisi", "erkenden", "aşama", "kesme", "deneme", "yarışma", "çalışma", "açıklama", "uygulama", "araştırma", "anlaşma",
     "düşünce", "eğlence", "güvence", "iş'kence", "sakınca", "ka'rınca", "bilmece", "bulmaca", "yaklaşma", "tekme", "çeşme", "çekme", "basma", "sarma", "dolma", "dondurma", "kavurma", "elma", "hurma", "arma", "forma", "kırma", "muamma", "yayla", "kışla", "^'tuzla",
     "damla", "cümle", "hamle", "nafile", "şule", "değişken", "çalışken", "sivilce", "pekmez", "yılmaz", "kaçınılmaz", "gonca", "kanca", "pençe", "bahçe", "gece", "hece", "yüce", "ince", "hoca", "baca", "koca", "loca", "bohça", "parça", "'nice", "akçe", "lehçe", "bütçe", "fıçı",
-    "serçe", "'tuğla", "kabala", "tekerleme", "sebze", "diken", "yelken", 
-    // read against marked stress, 2026-12-31
+    "serçe", "kabala", "tekerleme", "sebze", "diken", "yelken",
+    // read against marked stress
     "jan'darma", "fa'külte", "coğ'rafya", "a'nayasa", "mil'letvekil", "ha'valiman", "ya'yınev", "ki'tabev", "ce'zaev", "'gökkuşak", "de'vekuş", "in'sanoğlu", "'başörtü", "ma'saüstü=", "gü'nebatım=", "kı'zılötesi=", "'morötesi=", "'akbaba", "'akkuş", "'başhekim", "'başsavcı", "'başkomutan", "me'kanizma", "ba'tarya", "ka'narya", "o'murga", "fa'milya", "ka'dırga", "ni'şasta", "an'garya", "iş'kembe", "med'rese", "'palmiye", "sö'mürge", "ka'davra", "pı'rasa", "pır'lanta", "'tencere", "me'nekşe", "'zebra", "'büfe", "'sera=", "'vale=", "'samba=", "'zona=", "'mera=", "'fanta=", "'kombi=", "'pirzola", "us'tura", "a'roma=", "'manto", "ta'bela", "a'lenen=", "'ma:nen=", "e'sa:sen=", "ka:'nu:nen=", "be'denen=", "ema:'neten=", "'nispeten=", "isti'na:den=", "'vicdanen=", "'hukuken=", "'şeklen=", "'ismen=", "'kalben=", "'dinen=", "'ilmen=", "'neslen=", "'tıbben=", "'peşinen=", "'kısmen=", "'zihnen=", "'erdoğan=", "bo'ğaziçi=", "'veyahut=", "'velhasıl=", "'gitgide=", "'koskoca=", "gü'naydın=", "ila:'ve:ten=", "'midye", "'gökkuşağı=",
 ];
 

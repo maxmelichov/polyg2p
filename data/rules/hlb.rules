@@ -1,10 +1,5 @@
 // Halbi (Bastar, Chhattisgarh; also Odisha and Maharashtra), in Devanagari.
-// Sources: Wikipedia "Halbi language" (after Kaushikkar 1972): six vowels i e ə a o u,
-// each also nasal, n before retroflex and palatal sounds, ɖ as ɽ inside a word; S. Konow in G. A. Grierson, "Linguistic Survey of India" VII (1905), pages 331 to 340: च ज
-// as in Hindi, ड between vowels d or r, "the pronunciation has more in common with Chhattisgarhi", and texts in Latin letters, in which the inherent vowel is lost at the
-// end and between VC and CV (sar'lo, ap'lo, man'le).
 // So the letters not named here and the loss of the inherent vowel are those of hne.rules (Chhattisgarhi). इ ई and उ ऊ are one vowel each; श ष are read s.
-// Numbers, by twenties: "Numeral Systems of the World's Languages" (E. Chan), "Halbi" (F. Woods 2003).
 // No source for the stress.
 name = Halbi
 alias = halbi bastari

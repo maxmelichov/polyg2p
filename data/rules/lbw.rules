@@ -1,11 +1,9 @@
 // Tolaki (Southeast Sulawesi).
-// Sources: Wikipedia "Tolaki language" (consonants, vowels; b d may be implosive, w is β or a glide) and French Wikipedia "Tolaki" (the letters: w is β, mb nd ngg
-// are the prenasalized stops, ng is ŋ). The apostrophe is the ʔ of their tables, as in the name of the language, Toʼolaki.
-// Stress on the penult and more weakly on every second syllable before it (O. Edwards, "Grammatical functions in Tolaki", 2012, 5.4.1.1: máte, masína, ìkambómu), counted with the written suffixes; the first suffix
-// after a and ke joins the word before it (áku, kéu) when it is written with it. c j y are the letters of Indonesian loans.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Tolaki" (D. Mead); the tens give the short forms for hundreds and thousands from
-// 300 on, of which the list has 100, 200, 1000 and 2000. No zero and no million there.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// Letters and sounds: w is β, ng is ŋ. The apostrophe is the ʔ of their tables, as in the name of the language, Toʼolaki.
+// Stress on the penult and more weakly on every second syllable before it (máte, masína, ìkambómu), counted with the written suffixes; the first suffix after a
+// and ke joins the word before it (áku, kéu) when it is written with it. c j y are the letters of Indonesian loans.
+// Numbers: the tens give the short forms for hundreds and thousands from 300 on, of which the list has 100, 200, 1000 and 2000. No zero and no million there.
+// 0 is read in Indonesian; this is our choice.
 name = Tolaki
 alias = toolaki toʼolaki konawe mekongga lbw-id
 script = Latn

@@ -1,14 +1,10 @@
 // Piedmontese, the Turin-based koine in the Pacòt-Viglongo spelling (1930).
-// Sources: Wikipedia "Piedmontese language" (phonology, alphabet).
-// o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w;
-// s between vowels and before voiced consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
-// un is the article [əŋ], the number one is [yŋ] (Italian Wikipedia "Lingua piemontese"); a final nn is a dental n (same page).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Piedmontese" (three lists), and the
-// Wiktionary entries (tërdes, quatòrdes, dissèt, stanta, eutsent); milion as in the Tatoeba sentences.
+// o is /u/, ò /ɔ/, u /y/, eu /ø/, ë /ə/; n is ŋ at the end of a syllable (n- marks it between vowels: lun-a); final v is w; s between vowels and before voiced
+// consonants is z. e is ɛ before r, n, m + consonant and in final -er -et, else e.
+// un is the article [əŋ], the number one is [yŋ]; a final nn is a dental n.
 name = Piedmontese
 alias = eml-pms
 script = Latn
-gold = pms_latn_broad
 decimal = vìrgola
 minus = men
 
@@ -189,7 +185,7 @@ $ = dòlar
 = = ugual a
 
 [units]
-// words: Wiktionary, the translations of kilometre and gram; the other metric words after them
+// words: the other metric words after them
 km = chilòmetro, chilòmetri
 m = méter
 cm = centìmetro, centìmetri

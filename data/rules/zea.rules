@@ -1,11 +1,9 @@
 // Zeelandic (Zeêuws), the spelling of the "Zeêuwse Schriefwiezer" (Stichting Zuudwest 7), which most texts follow.
-// Sources: "Schriefwiezer" (uusvantzeeuws.nl, 2023) and "Zeeuwse spelling" (encyclopedievanzeeland.nl): what ae ao aa aè eê oô oa ì ù è à ò iee oee aeu g h
-// stand for; Zeelandic Wikipedia "Zeêuws" (chart of the short and long vowels: i y u ɪ ʏ ə ɔ æ ɑ, iː yː uː eː øː oː ɛː ɑː ɒː; weak g; au/ou ei ui);
-// English Wikipedia "Zeelandic" (eê ɪə, oô ʊə, ae ɛː, no h). The rest is spelled as Dutch, as the Schriefwiezer says: open and closed syllables,
-// final b d v z = p t f s, stress on the root (English Wikipedia "Dutch phonology").
+// Letters and sounds: eê ɪə, oô ʊə, ae ɛː. The rest is spelled as Dutch, as the Schriefwiezer says: open and closed syllables, final b d v z = p t f s, stress on
+// the root.
 // g is a weak velar ɣ, between ɣ and h; h is silent and not written, so a written h (hemeênte, writers from Goeree) is ɦ.
-// Numbers: 1 to 10, 20, 30 in the English Wiktionary; vuuftig, tachtentig, negentig, onderd, duuzend in articles of Zeelandic Wikipedia (Tweêde Weareldoorlog, Zeêland,
-// Zeêuws, Schouwen-Duveland, België); zestig in the Schriefwiezer, which says that s is heard, so it is written with s below; Zeelandic Wikipedia also has zesteg. Zero is the Dutch word. No source has the others in one spelling: they are read digit by digit.
+// Numbers: zestig in the Schriefwiezer, which says that s is heard, so it is written with s below. Zero is the Dutch word. No source has the others in one
+// spelling: they are read digit by digit.
 name = Zeelandic
 alias = zeeuws
 script = Latn

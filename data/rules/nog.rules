@@ -1,13 +1,11 @@
-// Nogai (literary), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Nogai_language (phoneme tables, letters; къ гъ were taken out of the alphabet in 1944).
-// The spelling does not show: к г are uvular q ʁ in back-vowel words; в is w in native words (сув suw), v at the start of
-// loans; е is je at the start and after a vowel. Stress: last syllable.
+// Nogai (literary), Cyrillic.
+// The spelling does not show: к г are uvular q ʁ in back-vowel words; в is w in native words (сув suw), v at the start of loans; е is je at the start and after a
+// vowel. Stress: last syllable.
 name = Nogai
 alias = nogay nog-ru
 script = Cyrl
 status = indicative
 minus = минус
-gold = concept_nog
 
 [classes]
 BV = а о у ы я ё ю

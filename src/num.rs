@@ -402,8 +402,8 @@ pub fn currency_after(sym: char, lang: Lang, num: &str, scale: Option<&str>) -> 
     words.iter().flat_map(|w| w.split(' ')).map(|w| format!("{w}{plural}")).collect()
 }
 
-/// `$5.50`, `€1`, `£20`: the amount, then the unit (singular for one), then cents. Sinhala, Burmese and Swahili say the
-/// unit first (the currency pattern of the CLDR). `scale`: the scale words written after the amount.
+/// `$5.50`, `€1`, `£20`: the amount, then the unit (singular for one), then cents. Sinhala, Burmese and Swahili say the unit first. `scale`: the scale words
+/// written after the amount.
 pub fn currency(sym: char, tok: &str, scale: &[&'static str], lang: Lang, out: &mut Vec<String>) {
     if lang != Lang::En && !scale.is_empty() || joint_amount(sym, lang) {
         let words = currency_after(sym, lang, tok, scale.last().copied());

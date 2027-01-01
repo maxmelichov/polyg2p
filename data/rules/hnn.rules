@@ -1,10 +1,8 @@
 // Hanunoo (Hanunóʼo Mangyan; Mindoro), Latin spelling and the Hanunoo script.
-// Sources: Wikipedia "Hanunoo language" (after Epo 2014: table of letters and sounds, diphthongs) and "Hanunoo script" (values of the signs, pamudpod); E. Chan,
-// "Numeral Systems of the World's Languages" (Numeralbank copy, Maligday, B. Lawaan and K. Titrud; number words).
-// The Latin spelling leaves the glottal stop out: it is added before a first vowel and between vowels, and is missing at the end of a word unless ʼ or ˀ is written. A macron is
-// a long vowel. In the script a sign has the vowel a unless it carries i, u or the pamudpod; texts without the pamudpod leave out the last
+// The Latin spelling leaves the glottal stop out: it is added before a first vowel and between vowels, and is missing at the end of a word unless ʼ or ˀ is
+// written. A macron is a long vowel. In the script a sign has the vowel a unless it carries i, u or the pamudpod; texts without the pamudpod leave out the last
 // consonant of a syllable, and it cannot be read. The stress differs from word to word (the lists disagree) and is written only for an acute accent.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Hanunoo
 alias = hanunoʼo hnn-ph
 script = Latn

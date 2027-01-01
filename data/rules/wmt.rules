@@ -1,9 +1,6 @@
 // Walmajarri (Fitzroy Crossing and Great Sandy Desert, Western Australia).
-// Sources: J. Hudson and E. Richards, "The Walmatjari: an introduction to the language and culture" (1976; archive.org rosettaproject_wmt_phon-1), pages 72 to 78:
-// letters, stress on the first syllable, rr a flap between vowels and a trill elsewhere; "Four grammatical sketches" (1979; rosettaproject_wmt_ortho-1): the alphabet;
-// Wikipedia "Walmajarri language" (table of sounds).
-// rt rn rl are retroflex, j ny ly palatal, r an approximant. p t k sound more like b d g to English ears; they are written voiceless. The weaker stresses later in a
-// word are not marked. yi and wu at the start of a word may sound like i and u: the consonant is kept, as in the spelling.
+// rt rn rl are retroflex, j ny ly palatal, r an approximant. p t k sound more like b d g to English ears; they are written voiceless. The weaker stresses later
+// in a word are not marked. yi and wu at the start of a word may sound like i and u: the consonant is kept, as in the spelling.
 // Numbers are read in English: one, two and three only have words, larger numbers are said in English.
 name = Walmajarri
 alias = walmatjari

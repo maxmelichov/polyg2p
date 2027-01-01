@@ -1,14 +1,11 @@
 // Makhuwa (Emakhuwa, Mozambique), the variety of Nampula, spelling of the seminars on Mozambican languages.
-// Sources: A. Ngunga, O. Faquir (eds.), Padronização da Ortografia de Línguas Moçambicanas (2012), chapter Emakhuwa (letters, their
-// description and names); J. van der Wal, Word order and information structure in Makhuwa-Enahara (LOT 2009), 2.1 and 2.3.8 (sounds, nasals
-// before consonants, numerals); Wikipedia "Makhuwa language" (consonant table).
-// p t tt k have no voice, ph th tth kh are aspirated, tt is retroflex. A nasal before a consonant is a mora of its own with the place of that
-// consonant; at the start of a word it is marked as a syllable. n' and m' before y w keep the two letters apart. A double consonant is long.
-// The letters b d g j q are for foreign words; b d g are mostly said p t k in them, as the language has no voiced stops (Portuguese Wikipedia "Língua macua"). High tone is not in the spelling and is not written.
-// Numbers: the counting forms of van der Wal's table 11 (Enahara) in the Nampula sounds (ts is s, c is x). 6 to 9 are five and one ... : she says so
-// of the central variety, and the Padronização has athanu ni araru "eight". miili 1000 is Portuguese, from Chan's "Numeral Systems of the World's
-// Languages" (Numeralbank copy). Zero, the decimal word and the million are the Portuguese words.
-// 501 to 504, 5,001 to 5,004 (and the numbers that end in them), 10,001 to 999,999 and the numbers above 2,000,000 are read in Portuguese; this is our choice, no source for the language says so.
+// p t tt k have no voice, ph th tth kh are aspirated, tt is retroflex. A nasal before a consonant is a mora of its own with the place of that consonant; at the
+// start of a word it is marked as a syllable. n' and m' before y w keep the two letters apart. A double consonant is long.
+// The letters b d g j q are for foreign words; b d g are mostly said p t k in them, as the language has no voiced stops. High tone is not in the spelling and is
+// not written.
+// Numbers: the counting forms of Enahara in the Nampula sounds (ts is s, c is x). 6 to 9 are five and one ... : this is said of the
+// central variety, and the Padronização has athanu ni araru "eight". miili 1000 is Portuguese. Zero, the decimal word and the million are the Portuguese words.
+// 501 to 504, 5,001 to 5,004 (and the numbers that end in them), 10,001 to 999,999 and the numbers above 2,000,000 are read in Portuguese; this is our choice.
 name = Makhuwa
 alias = emakhuwa makua macua vmw-mz
 script = Latn

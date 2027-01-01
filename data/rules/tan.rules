@@ -1,8 +1,9 @@
 // Tangale (Gombe, Nigeria).
-// Source, read 2026-12-24: https://fr.wikipedia.org/wiki/Tangale_(langue), after H. Jungraithmayr, A Dictionary of the Tangale Language (1991): every letter with its sound: ẹ ị ọ ụ ɛ ɪ ɔ ʊ, doubled vowels long, ṇ ŋ, ’ ʔ, the letters with w rounded. It gives nj as ⁿʒ, but j as d͡ʒ: nd͡ʒ is read.
-// https://de.wikipedia.org/wiki/Tangale_(Sprache): ɓ ɗ (at the start of a word b d and ɓ ɗ are one sound, written b d), gb in "ten" only; ´ high, ^ falling, low without a mark. The signs ɛ ɪ ɔ ʊ ŋ are read too. f is not a letter of the first source: loans.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tangale.htm, the list of Shongom, whose sounds are those of the dictionary: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred or a thousand is our guess, with sálai as in 11 and 21. From 10,001 on only round thousands have words here.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Letters and sounds: ṇ ŋ, ’ ʔ. It gives nj as ⁿʒ, but j as d͡ʒ: ɓ ɗ (at the start of a word b d and ɓ ɗ are one sound, written b d), gb in "ten" only; ´ high, ^
+// falling, low without a mark. The signs ɛ ɪ ɔ ʊ ŋ are read too. f is not a letter of the first source: loans.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. What follows a hundred or a thousand is our guess, with sálai as in 11 and 21. From 10,001 on only round
+// thousands have words here.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Tangale
 alias = tangle po-tangle tan-ng
 script = Latn

@@ -1,8 +1,8 @@
 // Proto-Bantu, in the notation with seven vowels i ɪ e a o ʊ u and tone marks (*mʊ̀ntʊ̀, *bààbá, *kɪ̀jɪ̀kò).
-// Sounds: https://en.wikipedia.org/wiki/Proto-Bantu_language : *d is l before all vowels but i u (nd stays), n is ɲ before c j and ŋ before k g;
-// *c *j are read as the palatal stops c ɟ (the page also allows tʃ dʒ or s z), *b *g as stops (β ɣ in some environments, unknown which).
-// Notation: https://en.wiktionary.org/wiki/Wiktionary:Proto-Bantu_entry_guidelines ; the spelling with i̧ u̧ for the closest vowels and
-// i u for ɪ ʊ is not told apart: write ɪ ʊ. Tone: acute high ˥, grave low ˩, no mark no tone; a double vowel is long.
+// Sounds: *d is l before all vowels but i u (nd stays), n is ɲ before c j and ŋ before k g; *c *j are read as the palatal stops c ɟ (the page also allows tʃ dʒ
+// or s z), *b *g as stops (β ɣ in some environments, unknown which).
+// Notation: the spelling with i̧ u̧ for the closest vowels and i u for ɪ ʊ is not told apart: write ɪ ʊ. Tone: acute high ˥, grave low ˩, no mark no tone; a
+// double vowel is long.
 // Word stress is not reconstructed there: none is written. Numbers are not read.
 name = Proto-Bantu
 alias = bnt

@@ -1,11 +1,9 @@
-// Central Huasteca Nahuatl (Mexicano; Huejutla, Hidalgo, Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable = [kʷ],
-// hu = [w], tl = [t͡ɬ], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], s z = [s], j = [h]. The spellings of the schools and of INALI (k, ku kw, u w, ts, h) are read too.
+// Central Huasteca Nahuatl (Mexicano; Huejutla, Hidalgo, Mexico) in the practical spelling: c qu = [k], cu before a vowel and after one at the end of a syllable
+// = [kʷ], hu = [w], tl = [t͡ɬ], tz = [t͡s], x = [ʃ], ch = [t͡ʃ], s z = [s], j = [h]. The spellings of the schools and of INALI (k, ku kw, u w, ts, h) are read
+// too.
 // The spelling hides: long vowels (read when a macron is written) and, in some words, the [h] at the end (ome = omeh).
 // Stress on the last syllable but one; a written accent moves it.
-// Sources: Wikipedia "Huasteca Nahuatl" (sounds; what the four spellings use for each of them, with one sentence in all four); es.wikipedia "Náhuatl"
-// (letters and phonemes, classical and modern; stress), "Mexicano de la Huasteca" (sounds of the eastern variety).
-// Numbers by fives and twenties to 100 are those of the western variety (Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
-// "Western Huasteca Nahuatl"): no list for this one was found; Wikipedia describes the two as one language, and the texts have the same words from 1 to 8.
+// Numbers by fives and twenties to 100 are those of the western variety: no list for this one was found.
 // 10 is majtacti as the texts of this variety have it (t for the tl of the western list, majtlactli).
 // Above 100 Spanish, as in that list. Zero is Spanish.
 name = Central Huasteca Nahuatl

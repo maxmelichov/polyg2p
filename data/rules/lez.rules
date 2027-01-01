@@ -1,17 +1,13 @@
 // Lezgian, literary standard (Güne dialect), Cyrillic orthography.
-// Sources: Wikipedia "Lezgian language" (after Haspelmath 1993, A Grammar of Lezgian; Chitoran & Babaliyeva 2007), checked with the
-// transcriptions in E. Chan, Numeral systems of the world; numbers: Wikipedia, as above, and the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0).
 // Not shown by the spelling: aspiration (п т к ц ч are pʰ or p ...): written plain. къ and хъ do differ: q and qʰ.
-// Before 1962 the plain ones were written double (ччил t͡ʃil against чил t͡ʃʰil): кк пп тт цц чч are one plain consonant; ы is ə (Russian Wikipedia
-// "Лезгинский язык", letters and spelling).
-// Stress is on the second syllable (native words); suffixes do not move it. Not written here: the loss of unstressed high vowels
-// in fast speech and the nasal vowels (зун zũ).
+// Before 1962 the plain ones were written double (ччил t͡ʃil against чил t͡ʃʰil): кк пп тт цц чч are one plain consonant; ы is ə.
+// Stress is on the second syllable (native words); suffixes do not move it. Not written here: the loss of unstressed high vowels in fast speech and the nasal
+// vowels (зун zũ).
 // The palochka is accepted as Ӏ ӏ, Latin I i l, Ukrainian і, | and 1.
 name = Lezgian
 alias = lezgi lez-ru lezgin
 script = Cyrl
 status = indicative
-gold = wikt_lez
 decimal = запятая
 minus = минус
 typed = 1:ӏ |:ӏ
@@ -170,7 +166,7 @@ $ = доллар
 [units]
 млн = миллион
 млрд = миллиард
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre; the Russian loans
+// words: the Russian loans
 km = километр
 км = километр
 m = метр

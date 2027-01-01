@@ -1,10 +1,9 @@
 // Mbunda (Chimbunda; Angola, Zambia, Namibia), Latin orthography.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Mbunda_language, "Orthography": a sound and an example for every letter and group: th θ, thz ð, ths t̪, ndthz nd̪, c ch t͡ʃ, j ʒ, x ʃ, v β, ŋ; mp nt nk are
-// aspirated behind the nasal, mpʰ ntʰ ŋkʰ, mb nd ng nj voiced; "Consonants": nths nt̪ʰ. e o are ɛ ɔ. s and z stand in the names of other languages.
+// Letters and sounds: thz ð, j ʒ, x ʃ, v β. e o are ɛ ɔ. s and z stand in the names of other languages.
 // Tone is not written and not spoken of.
 // Numbers: "Numerals" of the same page, in the orthography, 1 to 1,000,000. Two slips of the list are not followed (55, 163). The other millions are our guess.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Mbunda
 alias = chimbunda mbunda-ao
 script = Latn

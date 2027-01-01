@@ -1,6 +1,6 @@
 // Oksapmin (Telefomin District, Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: M. Lawrence, "Oksapmin dictionary" (1993, page "Alphabet"; Rosetta Project, archive.org); Wikipedia "Oksapmin language" (phonemes, allophones, after Loughnane 2009); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Oksapmin" (M. Lawrence, 2018).
-// p is ɸ, β between vowels, p at the end of a word or before a consonant; h is x, r a flap, ei the glide of English bite, u ʉ ("tongue forward"), uu u. b d g have a nasal before them between vowels.
+// p is ɸ, β between vowels, p at the end of a word or before a consonant; h is x, r a flap, ei the glide of English bite, u ʉ ("tongue forward"), uu u. b d g
+// have a nasal before them between vowels.
 // k g h with w are rounded. a writes a and ə: a is given. Tone (one pitch pattern for a word) is not written.
 name = Oksapmin
 alias = oksapmin

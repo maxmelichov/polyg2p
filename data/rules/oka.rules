@@ -1,14 +1,11 @@
 // Okanagan (Nsyilxcn; British Columbia, Washington), the alphabet of the Paul Creek Language Association, also with ɬ for ł and x̣ for x̌ and the ɣ of the
 // Westbank alphabet. A comma above marks the ejectives and the glottalised resonants, ʷ rounding.
-// Source: https://en.wikipedia.org/wiki/Okanagan_language (alphabet with IPA, consonant chart, vowels, stress).
-// Notation: values of the table of letters, but c is t͡s as in the French Wikipedia ("Colville-okanagan") and like its ejective c̓ t͡sʼ; the English
-// page has t͡ʃ in the table and t͡s ~ t͡ʃ in the chart. s is s, also said ʃ. ḥ is in the Westbank alphabet without a value on
-// the page and has no rule: it loses its dot and is read h.
-// Stress: the written accent. The page: only i a u can have it; so a word with one of them and no accent has it there. Longer words without an
-// accent get no mark.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Okanagan", the forms of A. Mattina. ɬ joins the parts. The list has 100, 200,
-// 1000 (10 x 100) and 2000 (20 x 100); 300 to 900 are built here from the first parts of 30 to 90 in the same way.
-// 0 is read in English; this is our choice, no source for the language says so.
+// Notation: the English page has t͡ʃ in the table and t͡s ~ t͡ʃ in the chart. s is s, also said ʃ. ḥ is in the Westbank alphabet without a value on the page and
+// has no rule: it loses its dot and is read h.
+// Stress: the written accent. The page: only i a u can have it; so a word with one of them and no accent has it there. Longer words without an accent get no
+// mark. ɬ joins the parts. The list has 100, 200, 1000 (10 x 100) and 2000 (20 x 100); 300 to 900 are built here from the first parts of 30 to 90 in the same
+// way.
+// 0 is read in English; this is our choice.
 name = Okanagan
 alias = okanagan nsyilxcen nsyilxcn syilx colville
 script = Latn

@@ -1,8 +1,8 @@
 // Ibaloi (Benguet, Philippines), Latin spelling of the 2016 guide.
-// Sources: Komisyon sa Wikang Filipino, Ortograpiya ni Ibaloy (2016, https://kwfwikaatkultura.ph/wp-content/uploads/2024/11/Ortograpiya_Ibaloy.pdf; letters, accents, numbers).
-// ë is ə, sh ʃ, ts t͡ʃ, kh an aspirated k. The glottal stop inside a word is a hyphen: tëg-in, ba-diw, and after a circumflex pâ-dok; the hyphen after the prefix i- before a consonant is silent.
+// ë is ə, sh ʃ, ts t͡ʃ, kh an aspirated k. The glottal stop inside a word is a hyphen: tëg-in, ba-diw, and after a circumflex pâ-dok; the hyphen after the prefix
+// i- before a consonant is silent.
 // Before a first vowel it is not written and is added. The acute accent marks stress on the syllable before the last; other stress is not written.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Ibaloi
 alias = ibaloy inibaloi inibaloy nabaloi ibl-ph
 script = Latn

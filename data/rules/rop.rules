@@ -1,9 +1,7 @@
 // Kriol (Roper River, Katherine and the Kimberley, Australia).
-// Sources: J. Sandefur, "An Australian Creole in the Northern Territory" (1979), pages 60 to 66 (archive.org rosettaproject_rop_ortho-1): the letters, digraphs and
-// their places of articulation, "words are spelt the way one speaks"; Wikipedia "Australian Kriol" (sounds and alphabet).
-// rd rt rn rl are retroflex, tj j affricates, ny ly palatal, rr a trill or tap, r an approximant. th is the dental stop of the table in Wikipedia (Sandefur has a
-// fricative, said by speakers close to English). No source for the stress. The 2 that repeats a word (olmen2) is not read.
-// Numbers are read in English (our choice, no source for the language says so): no source with number words was opened.
+// rd rt rn rl are retroflex, tj j affricates, ny ly palatal, rr a trill or tap, r an approximant. No source for the stress. The 2 that repeats a word (olmen2) is
+// not read.
+// Numbers are read in English (our choice): no source with number words was opened.
 name = Kriol
 alias = kriol-au roper-kriol
 script = Latn

@@ -1,9 +1,11 @@
-// Chopi (Cicopi; Inhambane and Gaza, Mozambique), the harmonised spelling.
-// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.15: a description of the sound of every letter. b d are the implosives, bh dh the plain stops, v the approximant ʋ against vh v, sw zw the "lip and alveolar, retroflex" fricatives, written sɸ zβ as sv zv for Ndau, jh ʒ, ps bz affricates; h behind a stop is breath;
-// m' and n' before a consonant are syllables of their own, n' before a vowel is ŋ.
-// c and j are given as palatal stops and read t͡ʃ d͡ʒ as in Tsonga and Ronga. b d after m n are plain, as in Ndau: our reading. High tone may be marked with an acute and is read there.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chopi.htm (G. A. Chambo, dialect Cindonje, second list), in IPA there, spelled with these letters here without tone: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, thousands from 3000 and what follows a hundred or thousand are our guess, 400 and 4000 made like 40 (four of hundreds).
-// No word for zero was found. 0 is read in Portuguese; this is our choice, no source for the language says so.
+// Chopi (Cicopi; Inhambane and Gaza, Mozambique), the harmonised spelling. b d are the implosives, bh dh the plain stops, v the approximant ʋ against vh v, sw zw
+// the "lip and alveolar, retroflex" fricatives, written sɸ zβ as sv zv for Ndau, jh ʒ, ps bz affricates; h behind a stop is breath; m' and n' before a consonant
+// are syllables of their own, n' before a vowel is ŋ.
+// c and j are given as palatal stops and read t͡ʃ d͡ʒ as in Tsonga and Ronga. b d after m n are plain, as in Ndau: our reading. High tone may be marked with an
+// acute and is read there.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 to 900, thousands from 3000 and what follows a hundred or thousand are our guess, 400 and 4000 made like
+// 40 (four of hundreds).
+// No word for zero was found. 0 is read in Portuguese; this is our choice.
 name = Chopi
 alias = cicopi copi txopi
 script = Latn

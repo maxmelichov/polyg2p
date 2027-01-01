@@ -1,12 +1,7 @@
-// Metaʼ (Menemo, Cameroon), alphabet of 1981 (J. and K. Spreda), in the letters of the General Alphabet of Cameroon Languages.
-// Sources: French Wikipedia "Metaʼ" (the list of letters, after Tadadjeu in Hartell, "Alphabets des langues africaines", 1993); Wikipedia "General
-// Alphabet of Cameroon Languages" (one value for every letter in all languages of the country, long vowels double, tone marks); the
-// sounds of the number words in Chan's collection ("Meta' (Moghamo)": ʔ ɣ t͡ʃ ə ɨ ɔ) agree.
-// "Metta (Menemo)" in Hartell (ed.), "Alphabets of Africa" (UNESCO 1993): the letters with their sounds, labialised, palatalised and doubly marked
-// consonants (gw gy gyw), five tones (acute, macron, grave, caron, circumflex; one between mid and low has no mark and gets no sign). It has no
-// allophones: none are written.
-// No numbers: Chan's list is of the Moghamo variety.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Metaʼ (Menemo, Cameroon), alphabet of 1981, in the letters of the General Alphabet of Cameroon Languages.
+// "Metta (Menemo)" in Hartell (ed.), "Alphabets of Africa": the letters with their sounds, labialised, palatalised and doubly marked consonants (gw gy gyw), five
+// tones (acute, macron, grave, caron, circumflex; one between mid and low has no mark and gets no sign). It has no allophones: none are written.
+// Digits are read in English; this is our choice.
 name = Metaʼ
 alias = menemo metta metaʼ meta'
 script = Latn

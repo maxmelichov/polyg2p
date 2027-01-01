@@ -1,5 +1,4 @@
 // Ghayavi or Boianaki (Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ghayavi" (R. Petersen and G. Lean: a table of the letters with their sounds in IPA, number words); Wikipedia "Ghayavi language" (sounds, stress).
 // gh is ɣ, gw kw are rounded, r is ɾ, y j. Stress: the last syllable but one, with a few exceptions that are not written.
 // Numbers up to ten and twenty, others in Tok Pisin; the word for 0 is the Tok Pisin one.
 name = Ghayavi

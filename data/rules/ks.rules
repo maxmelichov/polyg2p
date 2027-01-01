@@ -1,16 +1,11 @@
-// Kashmiri (ks) in the Perso-Arabic script with the vowel signs of the standard orthography (Valley dialect, Srinagar).
-// Sources: K. Wali & O. N. Koul, Kashmiri: A Cognitive-Descriptive Grammar (1997), ch. 5; Wikipedia "Kashmiri language"
-// (phonology, Perso-Arabic script). All vowels are written when the text has its signs; text without them
-// is read with what is there. ق خ غ are k kʰ ɡ as in the spoken language. Palatalization (ؠ) is ʲ, before a consonant ʲa.
-// Numbers: Wiktionary, number list and category of numerals for Kashmiri (vowelled spelling; ژَتٕجِہہ 40 with the vowel of Koul); O. N. Koul in E. Chan, "Numeral Systems
-// of the World's Languages" (1 to 30, tens, 100, 1000) agrees.
-// Stress: the first long vowel that is not in the last syllable, else the first syllable (Wali & Koul 5.1.4).
-// Devanagari (used by Kashmiri Hindus) is read by the same file, in the spellings of 2002 and 2009: letters and vowel signs after Wikipedia "Kashmiri language"
-// (Unicode L2/09-369, L2/09-377), which write every vowel; the last inherent vowel is not said (Hindi Wikipedia "कश्मीरी भाषा": "पदान्त अ बोला नहीं जाता").
+// Kashmiri (ks) in the Perso-Arabic script with the vowel signs of the standard orthography (Valley dialect, Srinagar). All vowels are written when the text has
+// its signs; text without them is read with what is there. ق خ غ are k kʰ ɡ as in the spoken language. Palatalization (ؠ) is ʲ, before a consonant ʲa.
+// Stress: the first long vowel that is not in the last syllable, else the first syllable.
+// Devanagari (used by Kashmiri Hindus) is read by the same file, in the spellings of 2002 and 2009: letters and vowel signs; the last inherent vowel is not said
+// ("पदान्त अ बोला नहीं जाता").
 name = Kashmiri
 alias = kas ks-arab ks-deva
 script = Arab
-gold = kas_arab_broad kas_deva_broad
 decimal = اَعشارِیَہ
 thousands = ,
 minus = مَنٛفی // both are the Urdu words; their vowel signs are ours
@@ -416,7 +411,7 @@ initial
 1000000000: << اَرَب[ >>]
 
 [units]
-// words: Wiktionary, the translation of kilometre; kilogram and gram as in Urdu (Unicode CLDR, ur)
+// words: kilogram and gram as in Urdu
 km = کِلومیٖٹَر
 m = میٖٹَر
 kg = کِلوگرام

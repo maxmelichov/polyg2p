@@ -1,13 +1,9 @@
 // Kasem (Kassem; Ghana, Burkina Faso), the spelling of Burkina Faso.
-// Sources: Wikipedia "Kasena language" (consonants, vowels, three tones, example words); U. Niggli's sound chart in Chan's "Numeral Systems of
-// the World's Languages" (Numeralbank copy; vowels ɩ ɛ a ʋ ɔ and i e ə u o, consonants c j ny ŋ); French Wikipedia "Alphabet national
-// burkinabè" (letters).
-// The Ghanaian spelling is not covered: it has ch for c, and e o also for ɪ ʊ (logo, nɔɔno, de, ne in the Universal Declaration; Chan's list from
-// Ghana has nogo beside nʊgʊ "nine"), and nothing shows which one is meant. Such a text gets the consonants right and e o for these vowels.
-// Tone is written rarely; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed.
-// Numbers: U. Niggli and E. Bonvini in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), 1 to 100, 200, 1000 and 2000, put in this spelling. Ours: 300 to 900 and the thousands with the
-// same endings as 2, and the parts one after the other without a link; zero is French.
-// The numbers above 9,999 are read in English; this is our choice, no source for the language says so.
+// The Ghanaian spelling is not covered: it has ch for c, and e o also for ɪ ʊ (logo, nɔɔno, de, ne in the Universal Declaration), and nothing shows which one is
+// meant. Such a text gets the consonants right and e o for these vowels.
+// Tone is written rarely; a written mark is read (˥ acute, ˧ macron, ˩ grave), nothing is guessed. Ours: 300 to 900 and the thousands with the same endings as 2,
+// and the parts one after the other without a link; zero is French.
+// The numbers above 9,999 are read in English; this is our choice.
 name = Kasem
 alias = kassem kasena xsm-bf
 script = Latn

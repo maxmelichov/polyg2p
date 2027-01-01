@@ -1,54 +1,54 @@
-# Hausa (ha). `{}` = place of the number. CLDR = CLDR 48 ha.xml; hawiki = Hausa Wikipedia (first part of the dump 2026-12). "program" = the word the program says today; no other source read.
-pm	da ɗebe	from the annotation da-ɗebe: doubtful	CLDR annotation
-ge	{} ko fiye	"… or more", after the number; CLDR mafi girma ko daidai	hawiki "20 ko fiye"
-le	{} ko ƙasa da haka	"… or less"; CLDR ƙasa da ko kuma daidai: doubtful	CLDR annotation; hawiki "50 ko sama da haka"
-gt	fiye da		hawiki "fiye da 400"; CLDR annotation
-lt	ƙasa da		hawiki "ƙasa da 10 cm"; CLDR annotation
-ne	ba daidai ba		CLDR annotation
-approx	kusan	before the number	hawiki "kusan 5,792,578"
-times	sau		program
-times_dim	sau	no example with the word found: doubtful	program
-div	raba da		program
-eq	daidai da		program
-plus	ƙari		program
-minus	minus		program
-hash	lamba		hawiki "lamba 3"
-percent	kashi {} cikin ɗari		program
-permille	{} cikin dubu		hawiki "cikin dubu goma"
-degc	digiri Selsiyas {}		program
-degf	digiri Faranhit {}	before the number	CLDR units ha
-deg	digiri {}	before the number	CLDR units ha
-at	at		program
-amp	da		program
-slash	karan-tsaye	annotation	CLDR annotation
-underscore	layi ƙarami	annotation	CLDR annotation
-dot	ɗigo		program
-dash	-	silent	
-colon_scale	unknown		
-colon_score	-	da ci stands before, the two numbers alone	hawiki "da ci 3–2"
-range	daga {} zuwa {}		hawiki "daga 1988 zuwa 1990"
-range_date	daga {} zuwa {}		hawiki "daga 1988 zuwa 1990"
-sq2	murabba'in mita {}		program
-cube	kubik mita {}	before the number	CLDR units ha
-decimal	ɗigo	as dot	CLDR annotation ha "."
-thousands	,		CLDR numbers ha
-date_order	dmy		CLDR dates ha
-date_form	{d} ga watan {month}[ {year}]		hawiki "Ranar 11 ga watan Fabrairu"
-months	Janairu;Faburairu;Maris;Afirilu;Mayu;Yuni;Yuli;Agusta;Satumba;Oktoba;Nuwamba;Disamba		CLDR dates ha
-weekdays	Lit=Litinin;Tal=Talata;Lar=Laraba;Alh=Alhamis;Jum=Jummaʼa;Asa=Asabar;Lah=Lahadi		CLDR dates ha
-time_full	ƙarfe {h}		hawiki "karfe takwas na safe"
-time_form	ƙarfe {h} da minti {m}		hawiki "karfe takwas na safe"; CLDR units ha (minti)
-time_zero	unknown		
-hour_word	-	ƙarfe stands before the time	
-duration_form	sa′o′i {h} mintoci {m}	plural of the units	CLDR units ha
-half	rabi		program
-quarter	unknown		
-threequarter	unknown		
-number_abbr	-	lamba is written in full	
-abbr	K.H.=kafin haihuwar annabi		CLDR eras ha; hawiki "kafin haihuwar"
-million_abbr	bn=biliyan {};M=miliyan {}	before the number	CLDR numbers ha (long); hawiki "miliyan 14.8"
-ext_said	unknown		
-range_cue	shafi;babi;shekaru		ordinary word of the language
-ratio_cue	rabo		hawiki "rabo"
-date_cue	ranar		hawiki "Ranar 11 ga watan Fabrairu"
-time_cue	ƙarfe;karfe		hawiki "karfe takwas"
+# Hausa (ha). `{}` = place of the number. "program" = the word the program says today; no other source read.
+pm	da ɗebe	from the annotation da-ɗebe: doubtful
+ge	{} ko fiye	"… or more", after the number
+le	{} ko ƙasa da haka	"… or less"; doubtful
+gt	fiye da
+lt	ƙasa da
+ne	ba daidai ba
+approx	kusan	before the number
+times	sau
+times_dim	sau	doubtful
+div	raba da
+eq	daidai da
+plus	ƙari
+minus	minus
+hash	lamba
+percent	kashi {} cikin ɗari
+permille	{} cikin dubu
+degc	digiri Selsiyas {}
+degf	digiri Faranhit {}	before the number
+deg	digiri {}	before the number
+at	at
+amp	da
+slash	karan-tsaye	annotation
+underscore	layi ƙarami	annotation
+dot	ɗigo
+dash	-	silent
+colon_scale	unknown
+colon_score	-	da ci stands before, the two numbers alone
+range	daga {} zuwa {}
+range_date	daga {} zuwa {}
+sq2	murabba'in mita {}
+cube	kubik mita {}	before the number
+decimal	ɗigo	as dot
+thousands	,
+date_order	dmy
+date_form	{d} ga watan {month}[ {year}]
+months	Janairu;Faburairu;Maris;Afirilu;Mayu;Yuni;Yuli;Agusta;Satumba;Oktoba;Nuwamba;Disamba
+weekdays	Lit=Litinin;Tal=Talata;Lar=Laraba;Alh=Alhamis;Jum=Jummaʼa;Asa=Asabar;Lah=Lahadi
+time_full	ƙarfe {h}
+time_form	ƙarfe {h} da minti {m}
+time_zero	unknown
+hour_word	-	ƙarfe stands before the time
+duration_form	sa′o′i {h} mintoci {m}	plural of the units
+half	rabi
+quarter	unknown
+threequarter	unknown
+number_abbr	-	lamba is written in full
+abbr	K.H.=kafin haihuwar annabi
+million_abbr	bn=biliyan {};M=miliyan {}	before the number
+ext_said	unknown
+range_cue	shafi;babi;shekaru
+ratio_cue	rabo
+date_cue	ranar
+time_cue	ƙarfe;karfe

@@ -1,9 +1,6 @@
-// Ingrian (Izhorian), the Soikkola dialect in the post-2005 spelling, phonemic (no quick-speech reduction, no
-// half-voiced stops). Sources: Wikipedia "Ingrian phonology" and "Ingrian language"; numbers from Chan, Numeral Systems
-// of the World's Languages (data by A. Künnap).
+// Ingrian (Izhorian), the Soikkola dialect in the post-2005 spelling, phonemic (no quick-speech reduction, no half-voiced stops).
 name = Ingrian
 script = Latn
-gold = izh_latn_broad
 decimal = pilkku
 minus = miinus
 
@@ -120,7 +117,7 @@ initial
 {N} > ˌ{N} / ˈ{N}{C}*{N}{C}*_{C}*{N}
 
 [words]
-// stress on the second syllable (Wikipedia, "Ingrian phonology": Stress)
+// stress on the second syllable (Stress)
 paraikaa pɑrˈɑi̯kɑː
 
 [clitics]
@@ -156,7 +153,6 @@ $ = dollaria
 ° = gradusta
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre
 km = kilometra
 m = metra
 cm = santimetra

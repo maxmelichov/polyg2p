@@ -1,7 +1,4 @@
 // Tungag or Lavongai (New Hanover, New Ireland Province, Papua New Guinea), the spelling of the Bible.
-// Sources: K. E. Fast, "Spatial language in Tungag" (ANU, 2015, "Phonology and orthography": vowels i ɛ ʌ ɑ ɔ u, consonants p t k ɡ β r m n ŋ s l and long ones, b and d as long β and r);
-// L. Fast, "Tungak grammar essentials" (1990, Rosetta Project: letters v and ng, stress on the first syllable of the root); Wikipedia "Tungag language" (letters ʌ and ŋ of older books, numbers);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Tungag" (L. and M. Fast).
 // The Bible writes a for both ɑ and ʌ, and one consonant for the short and the long one. A doubled letter is long. r is a tap.
 // Stress: first syllable of the word.
 name = Tungag

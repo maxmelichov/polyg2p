@@ -1,17 +1,11 @@
-// Atayal (Tayal), Squliq dialect, the official spelling of 2005.
-// Sources: the spelling system for the indigenous languages of Taiwan (原住民族語言書寫系統, Ministry of Education 2005, 泰雅語: letters with
-// their sounds, n_g); Wikipedia "Atayal language" and https://zh.wikipedia.org/wiki/泰雅語音系. Numbers: E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), "Atayal", the Squliq list, in the official spelling; 100s with the free forms (mqeru kbhul), and mang
-// 10,000 from running text of the Atayal Wikipedia (https://tay.wikipedia.org). No word for zero was found: 0 is read in Mandarin (our choice, no source for the language says so).
-// b is β, g ɣ, c t͡s (t͡ɕ before i), s ɕ before i, z before i, ʼ ʔ, h ħ. The spelling leaves the short vowel of weak syllables out (qsyaʼ); the
-// file puts a ə into a cluster at the start of a word that does not begin with m or h and has no w, y in second place. Stress on the last syllable.
-// n_g is n + ɣ, against ng ŋ.
+// Atayal (Tayal), Squliq dialect, the official spelling of 2005. No word for zero was found: 0 is read in Mandarin (our choice).
+// b is β, g ɣ, c t͡s (t͡ɕ before i), s ɕ before i, z before i, ʼ ʔ, h ħ. The spelling leaves the short vowel of weak syllables out (qsyaʼ); the file puts a ə
+// into a cluster at the start of a word that does not begin with m or h and has no w, y in second place. Stress on the last syllable. n_g is n + ɣ, against ng ŋ.
 name = Atayal
 alias = tayal tay-tw
 script = Latn
 thousands = ,
 numbers = zh-tw
-gold = wikt_tay
 status = indicative
 apostrophe = ʼ always
 
@@ -74,7 +68,6 @@ final
 [clitics]
 na qu te sa ru
 
-// number words with the ə that the list of Chan writes
 [words]
 mpuw məpˈuw
 mpusal məpusˈal

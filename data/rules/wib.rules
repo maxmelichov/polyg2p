@@ -1,10 +1,8 @@
 // Southern Toussian (Win; Burkina Faso, Côte d'Ivoire), the alphabet of Burkina Faso.
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Toussian" (sound of each letter: h is a glottal stop, gb one sound, tilde nasal; grave low, no mark mid, acute high, circumflex falling, haček
-// rising); "Langues voltaïques", chapter "Le toussian" (in French: ny is ɲ, consonant + w or y; no z, no ʃ).
+// Letters and sounds: ny is ɲ, no ʃ.
 // ɩ, not in the book of 1993, has the value it has on the pages of the other languages of Burkina Faso, ɪ. A syllable without a mark is mid and gets no sign.
-// Numbers: T. Pleis in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Southern Toussian", in the spelling: fives and twenties, words for 100, 200, 1000, 2000. 300 is 200 and 100; 400 up are counted
-// in two hundreds, 3000 up in thousands (not in the list).
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: fives and twenties, words for 100, 200, 1000, 2000. 300 is 200 and 100; 400 up are counted in two hundreds, 3000 up in thousands (not in the list).
+// 0 is read in French; this is our choice.
 name = Southern Toussian
 alias = toussian tusia
 script = Latn

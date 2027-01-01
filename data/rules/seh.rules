@@ -1,11 +1,9 @@
 // Sena (Cisena, Mozambique), orthography of 1989/2008; j of that standard and dj of the Bible are both read d͡ʒ.
-// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.8 (letters, digraphs, syllabic
-// nasals, stress on the penult, no tone); Wikipedia "Sena language" (consonants); Portuguese Wikipedia "Língua sena" (letters, numbers).
-// b d are the implosives, plain stops after m n of the same syllable (mbale); m' n' are syllables and leave the implosive (m'bale). m n before
-// a plain p t k at the beginning are syllables too (mpunga, nkazi).
-// Numbers: the counting forms of class 8 as in the Sena New Testament of 1983 (khumi na piwiri, makumawiri, pyaka makumasere na pinai,
-// madzana matatu, pikwi makumawiri); cikwi 1000 is the singular of pikwi; na before every part, above 100 by the same pattern.
-// 0 is read in Portuguese; this is our choice, no source for the language says so.
+// b d are the implosives, plain stops after m n of the same syllable (mbale); m' n' are syllables and leave the implosive (m'bale). m n before a plain p t k at
+// the beginning are syllables too (mpunga, nkazi).
+// Numbers: the counting forms of class 8 as in the Sena New Testament of 1983 (khumi na piwiri, makumawiri, pyaka makumasere na pinai, madzana matatu, pikwi
+// makumawiri); cikwi 1000 is the singular of pikwi; na before every part, above 100 by the same pattern.
+// 0 is read in Portuguese; this is our choice.
 name = Sena
 alias = seh-mz cisena chisena
 script = Latn

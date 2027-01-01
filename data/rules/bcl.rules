@@ -1,14 +1,11 @@
 // Central Bikol (Bikol Naga, the standard).
-// Sources: Komisyon sa Wikang Filipino, "Giya sa Ortograpiyang Bikol" (2012): letters, accents and the glottal stops of [words]; Wikipedia "Central Bikol" (phonology, numerals); Wiktionary, number list for Bikol Central; Central Bikol Wikipedia (sero, milyon, bilyon).
-// R. Blust, S. Trussel and A. D. Smith, Austronesian Comparative Dictionary, and S. J. Greenhill, R. Blust and R. D. Gray, Austronesian Basic
-// Vocabulary Database (both CC BY 4.0, github.com/lexibank/acd and /abvd, read 2026-12-23): stress and glottal stop of the roots in [classes].
-// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of
-// careful texts), before a first vowel and between vowels. ty and ts of loans are t͡ʃ, dy is d͡ʒ, ly is ʎ, ny is n j.
+// Stress and glottal stop of the roots in [classes].
+// What the spelling does not show: the stress and the glottal stop at the end of a word (written only with the accents of careful texts), before a first vowel
+// and between vowels. ty and ts of loans are t͡ʃ, dy is d͡ʒ, ly is ʎ, ny is n j.
 // h is kept (Naga); the Legazpi variety drops it.
 name = Central Bikol
 alias = bikol bik bcl-ph
 script = Latn
-gold = bcl_latn_broad
 apostrophe = ʼ
 decimal = punto
 thousands = ,
@@ -34,7 +31,7 @@ RG = apo baka baliti bareta baya biga bilanggo bunganga buto buyo dalupani dato 
 RH = anta baba baha bakla banhi bigla bikaka buli bungi bungo busi butiki daga dana dapa dugo duko gapu gisi hababa hapdi harayo higda himsa itango itukdo langka lumpia lusi luwa madali magaba magama magbugto magbuno magdagsa magdali maggaba magina magnguya magpingki magpipi magrukmi magsubli magtahi magtampo magtingara magtupi makitagbo maliksi mama mangaba mangko mangsubli mapiga masapa masulo mataba matahi matanda matupi nangka nusaro padali pagtampo palapa pangbubo pano pinto puga pugi pupo puro puti rayo sira sukli sumpa taho takla tambo tanga tapo tiko timga tingga tubli tuldo tungka tuyo uli uto
 
 [pre]
-// roots from the word lists named at the top (tools/acd_roots.py): F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
+// roots from the word lists named at the top: F the last syllable has the stress, P the one before it, H and G the same with a glottal stop at the end.
 // The word itself first, then with a prefix or a suffix. A prefix changes nothing; with a suffix the place counted from the end stays (Bikol abó, abohón).
 0 > F / #{RF}_#
 0 > P / #{RP}_#
@@ -145,8 +142,7 @@ ly > ʎ / {V}_{V}
 0 > ʔ / #_{VP} | {VP}_{VP}
 
 [stress]
-// a closed penult leaves the stress to the last syllable: aldaw, bakla (97% of 273 such words with a last consonant in the
-// Austronesian Comparative Dictionary, 74% of 58 with a last vowel) ...
+// a closed penult leaves the stress to the last syllable: aldaw, bakla ...
 final [o] / (j|ʎ)_n#
 final / d_d#
 final / (t͡ʃ|t͡s|d͡ʒ|ʎ)_[ptkbdɡmnjwlɾ]#
@@ -319,7 +315,7 @@ y = waj
 z = zi
 
 [units]
-// words: the words of Filipino (Unicode CLDR, fil) and Waray and Ilocano (Wiktionary, the translations of kilometre, centimetre, gram, litre)
+// words: the words of Filipino and Waray and Ilocano
 km = kilometro
 m = metro
 cm = sentimetro

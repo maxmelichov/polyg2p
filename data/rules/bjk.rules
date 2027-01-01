@@ -1,5 +1,4 @@
-// Barok (New Ireland, Papua New Guinea), the spelling of J. Du's grammar (Usen dialect) and of the New Testament.
-// Source: J. Du, "Towards a Grammar of the Usen Dialect of the Barok language" (La Trobe University, 2010: 2.2 table of letters and sounds, 2.3 allophones, 2.9 stress, 4.7.1 numerals).
+// Barok (New Ireland, Papua New Guinea), the spelling of the New Testament (Usen dialect).
 // ö is ɔ, ng ŋ, x ɣ, v β (p between vowels), doubled vowels are long. k is aspirated at the end of a syllable. e is ɛ in a stressed closed syllable.
 // Stress: last syllable.
 name = Barok

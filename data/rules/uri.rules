@@ -1,8 +1,9 @@
 // Urim (East Sepik and Sandaun Provinces, Papua New Guinea), the spelling of the New Testament.
-// Sources: "Urim phonology" (Workpapers in Papua New Guinea Languages 31; Rosetta Project, archive.org: table of phonemes, sounds and letters); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Urim" (P. Luoma, 2008, R. Hemmilä, 2010: number words and notes on kg pm tn).
-// pm tn kg are nasals that begin with a stop, without voice at the end of a word. p t k are voiced after a nasal. A vowel can also be long; the spelling does not show it.
-// j is not in the table. It stands at the end of words in texts of the Kalpm dialect (wrij, wampomit wampomwrij) where the main dialect has s (wris); by the phonology /s/ varies freely with t͡ʃ. It is read s.
-// Numbers: the forms of the New Testament in the main dialect, which are those of Chan's list written as words.
+// pm tn kg are nasals that begin with a stop, without voice at the end of a word. p t k are voiced after a nasal. A vowel can also be long; the spelling does not
+// show it.
+// j is not in the table. It stands at the end of words in texts of the Kalpm dialect (wrij, wampomit wampomwrij) where the main dialect has s (wris); by the
+// phonology /s/ varies freely with t͡ʃ. It is read s.
+// Numbers: the forms of the New Testament in the main dialect.
 name = Urim
 alias = urim kalp
 script = Latn

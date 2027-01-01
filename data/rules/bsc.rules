@@ -1,13 +1,8 @@
 // Bassari, Oniyan (Senegal, Guinea), the Senegalese orthography.
-// Sources: Senegal, decree 2005-987 on the spelling of Oniyan (letters; ŝ the hushing fricative; ĥ ŵ ŷ nasalised h w y; é ó are the closed vowels, e o the open
-// ones; ë central; m before b and n before d j g prenasalise); French Wikipedia "Bassari (langue)" (alphabets of Senegal and Guinea).
-// French Wikipedia, after a guide of 2003, has the acute on the open vowels instead: the decree is later and is followed.
-// h̃ w̃ ỹ are read as ĥ ŵ ŷ. c and j are the palatal stops c ɟ, as in Chan's list; ƴ is ʔʲ (the value of the letter in Wikipedia "General
-// Alphabet of Cameroon Languages"). No stress is described.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Oniyan (Bassari)", in this spelling: fives inside the tens; 300 and up
-// follow 200. gë joins the parts.
+// The decree is later and is followed. h̃ w̃ ỹ are read as ĥ ŵ ŷ. c and j are the palatal stops c ɟ; ƴ is ʔʲ. No stress is described.
+// Numbers: fives inside the tens; 300 and up follow 200. gë joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Bassari
 alias = bsc-sn oniyan onyan
 script = Latn

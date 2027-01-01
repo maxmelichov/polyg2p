@@ -1,11 +1,6 @@
 // Javanese in Latin letters (spelling of 1973 and later), the Surakarta/Yogyakarta standard.
-// Sources: Wikipedia "Javanese language" (phonology, stress) and "Javanese orthography" (letters and their names);
-// Balai Bahasa Yogyakarta, "Pedoman Umum Ejaan Bahasa Jawa Huruf Latin yang Disempurnakan" (2011): dates, abbreviations, Roman numbers.
-// Google language-resources jv/data/lexicon.tsv (CC BY 4.0) as the development list and for the exceptions below.
-// What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and
-// in the open syllable before such an a, is ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
-// b d dh g j are written as plain voiced stops (their slack voice is not marked), t and d are dental.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// What the spelling does not show: plain e is ə (é and è are written in careful text only); a at the end of a word, and in the open syllable before such an a, is
+// ɔ; o is ɔ in closed syllables and before i, u; a final k is a glottal stop.
 name = Javanese
 alias = jav jw jv-id
 script = Latn
@@ -84,7 +79,7 @@ ny > ɲ
 o > o
 // loans in -ologi, -onomi, -ografi, -ogram
 o > o / _(log|nom|graf|gram) | l_gi | n_mi
-// a nasal with its stop does not close the syllable, so o stays o, except before i, u and another o (kompa, ngombé; id.wikipedia.org "Bahasa Jawa", after Ogloblin 2005)
+// a nasal with its stop does not close the syllable, so o stays o, except before i, u and another o (kompa, ngombé)
 o > o / _{NC}[aeéèê] | _{NC}[rlwy][aeéèê]
 o > ɔ / _{C}# | _(ng|th|dh)# | _{ON}[iu] | _{ON}o{C}# | _{ON}o(ng|th|dh)# | _{C}{C}
 o > ɔ / _{ON}an# | _{ON}[eé]# | _kak(e|é|en|èn)#
@@ -120,7 +115,7 @@ pp > p
 ' > ʔ
 
 [post]
-// a is ɔ at the end and in an open syllable before it (jv.wikipedia.org "Basa Jawa"); r and h close the syllable: ꦄꦂꦪ arjɔ, ꦕꦃꦪ tʃahjɔ
+// a is ɔ at the end and in an open syllable before it; r and h close the syllable: ꦄꦂꦪ arjɔ, ꦕꦃꦪ tʃahjɔ
 ɔ > a / _[rh]{CO}ɔ#
 
 [stress]
@@ -135,9 +130,6 @@ km kilomˈetər
 kg kilˈoɡram
 cm sentimˈetər
 rp rupˈiah
-// Frequent words whose e, o or a the rules misread, or that keep a final k: from the Javanese pronunciation lexicon of
-// Google language-resources (https://github.com/google/language-resources, CC BY 4.0; see NOTICE)
-// names whose last a stays a (the lexicon), and native words in -era, -ona, -ora, -oma
 amerika amerˈika
 amérika amerˈika
 antartika antartˈika
@@ -768,7 +760,7 @@ zona zˈona
 7: pitung
 8: wolung
 9: sangang
-// before a unit the last digit has the linker too (telung kilométer; Wedhawati et al. 2006 and Ogloblin 2005 in id.wikipedia.org "Bahasa Jawa", Numeralia)
+// before a unit the last digit has the linker too (telung kilométer)
 %counted
 0: =%link=
 10: =%main=
@@ -830,7 +822,6 @@ y = je
 z = zɛt
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilométer
 m = méter
 cm = séntiméter

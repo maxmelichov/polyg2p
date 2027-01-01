@@ -1,4 +1,3 @@
-//! Cantonese (`yue`): readings, written text and the notation of docs/results/yue.md, with the lexicon the wheel ships.
 //! The expected Jyutping is written by hand.
 use polyg2p::{G2p, Lang};
 

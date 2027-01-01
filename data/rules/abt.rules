@@ -1,9 +1,7 @@
 // Ambulas or Abelam (East Sepik, Papua New Guinea), the spelling of the Maprik New Testament.
-// Sources: J. Kundama, A. Sapai and P. Wilson, "Kudi Kupuk: Ambulas-Tok Pisin-English" (1987, page "Alphabet", Rosetta Project: the 24 letters and their sounds); P. Wilson, "Ambulas grammar"
-// (1980, Rosetta Project: seven vowels, seventeen consonants); Wikipedia "Ambulas language" (the sounds in IPA); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ambulas" (R. Paliak: number words in IPA).
 // b d g j are always prenasalised: mb nd ŋɡ ndʒ. ng is ŋ, ny ɲ, v β. aa is a, a the mid central ə, é the high central ɨ. ayé is ai and awu au.
 // A consonant before w is written as a rounded one. Stress is not described in the pages opened: none is marked.
-// The numbers above 10 are read in Tok Pisin; this is our choice, no source for the language says so.
+// The numbers above 10 are read in Tok Pisin; this is our choice.
 name = Ambulas
 alias = ambulas abelam abulas maprik
 script = Latn

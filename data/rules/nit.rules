@@ -1,7 +1,6 @@
 // Kolami of Telangana (Adilabad) and the south-east, with Naiki, in the Telugu script.
-// Sources: Wikipedia "Naiki language" and "Kolami language": the sounds, short and long a e i o u, ŋ; "Telugu script": the values of the letters.
-// A letter without a sign has a, also at the end of a word; ్ is a consonant without a vowel; ఙ్ and ంఙ్ are ŋ. The letters of borrowed words have their
-// Telugu value. ts dz beside tʃ dʒ (Wikipedia) are not told apart in the spelling: చ జ are read tʃ dʒ. No source for the stress.
+// A letter without a sign has a, also at the end of a word; ్ is a consonant without a vowel; ఙ్ and ంఙ్ are ŋ. The letters of borrowed words have their Telugu
+// value. ts dz beside tʃ dʒ are not told apart in the spelling: చ జ are read tʃ dʒ. No source for the stress.
 name = Southeastern Kolami
 alias = kolami naiki
 script = Telu
@@ -82,8 +81,7 @@ ss > sː
 none
 
 [num]
-// "Numeral Systems of the World's Languages" (E. Chan), "Kolami, Southeastern" (S. Kardile 2013), and "Kolami, Northwestern" (M. Johnson) for the long vowels of 3, 12, 16 and 50;
-// from 6 on the words are Marathi. The long vowel of 4 and the older words 6 to 10 (sāṟi ēẓ eṁdi toṁdi padi): Wikipedia "Kolami language".
+// from 6 on the words are Marathi.
 1: ఒక్కొద్
 2: ఇందిఙ్
 3: మూందిఙ్

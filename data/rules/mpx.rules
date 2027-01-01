@@ -1,7 +1,6 @@
 // Misima-Panaeati (Louisiade Archipelago, Milne Bay, Papua New Guinea), the spelling of the Bible.
-// Sources: Wikipedia "Misima language" (letters and sounds); B. Callister, "Misiman Phonology" (1993, Rosetta Project: allophones, stress); XPF Corpus, "Misima-Panaeati" (letters, after the same);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Misima-Paneati" (B. and S. Callister: number words in IPA, written here in the spelling).
-// t d n s are dental, l is ɭ, v β. e o are ɛ ɔ. a is normally ʌ; it is lower, a, in stressed syllables beside v w k g, and higher, ə, in unstressed ones beside s n l m.
+// t d n s are dental, l is ɭ, v β. e o are ɛ ɔ. a is normally ʌ; it is lower, a, in stressed syllables beside v w k g, and higher, ə, in unstressed ones beside s
+// n l m.
 // Stress is distinctive and not written: none is marked, and a is always ʌ.
 name = Misima
 alias = misima misima-panaeati misima-paneati panaeati misiman

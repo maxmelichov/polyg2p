@@ -1,12 +1,10 @@
 // Supyire (Mali, around Sikasso), the spelling of the practical grammar in French.
-// Sources: "Écrivons le supyiré. Orthographe et grammaire pratiques du supyiré de Kampolondougou" (1999; archive.org, rosettaproject_spp_phon-1 and _ortho-1:
-// every letter by French examples, nasal vowels, consonants with y w, tone marks); Wikipedia "Supyire language" (sounds in IPA, tones); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Supyire Senoufo".
 // c j sh zh are t͡ʃ d͡ʒ ʃ ʒ. g between vowels is said to be near the French r: ʁ. A vowel + n is nasal, except e o; after m n ɲ ŋ a vowel is always nasal and the
 // n is not written; h and l pass the nasality on (fanha). Double vowels are long.
 // Tone marks stand on the first vowel of a word only: acute high, grave low, circumflex high-low (verbs); no mark is the mid tone or a word that is never marked.
 // i and u without stress before l are weak or silent (pilaga [plaga]); stress is not written, so they stay.
 // Numbers go by twenties, eighties and four hundreds; the source gives 1 to 400 and the way 1000 is said.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 name = Supyire
 alias = suppire
 script = Latn

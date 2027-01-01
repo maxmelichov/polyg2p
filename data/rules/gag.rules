@@ -1,17 +1,13 @@
-// Gagauz (standard, Moldova), Latin alphabet of 1996. Written from published descriptions:
-// en.wikipedia.org/wiki/Gagauz_language, en.wikipedia.org/wiki/Gagauz_alphabet (Pokrovskaja 1964, 1997 cited there).
-// Double vowels are long. The spelling does not show: the glide before a word-initial e o ö ü, palatal c ɟ for k g next to
-// front vowels, dark ɫ in back words, final devoicing, stress (final; question words on the first syllable; before the negation -ma- -mä- -me- and on the
-// long vowel of the present: baarmasın bˈɑːɾmɑsɯn, isteerim istˈeːɾim: a study of the speech of Kıpçak in Turkish, Hacettepe Üniversitesi
-// Türkiyat Araştırmaları Dergisi, dergipark.org.tr article-file/829452).
-// The school grammar for grade 10 (in Gagauz, Ukraine; bukrek.net, gaga10.pdf), spelling chapters: e is "said with y" at the start of a word (er, ek,
-// edi), final and pre-voiceless devoicing is not written, ä stays before y only under stress (geläydi, gecäydi: the past endings -ydi -ymiş have no
-// stress), the particle of nezamansa, nekadarsa has none. It gives eev as [yef] and a glide to ibrik, ün too; neither is written here (the study of Kıpçak has [ytʃ-] [i-]).
-// Gold: Wiktionary (Wiktextract), about 480 words; there is no WikiPron list.
+// Gagauz (standard, Moldova), Latin alphabet of 1996.
+// Double vowels are long. The spelling does not show: the glide before a word-initial e o ö ü, palatal c ɟ for k g next to front vowels, dark ɫ in back words,
+// final devoicing, stress (final; question words on the first syllable; before the negation -ma- -mä- -me- and on the long vowel of the present: baarmasın
+// bˈɑːɾmɑsɯn, isteerim istˈeːɾim).
+// The school grammar for grade 10 (in Gagauz, Ukraine), spelling chapters: e is "said with y" at the start of a word (er, ek, edi), final and pre-voiceless
+// devoicing is not written, ä stays before y only under stress (geläydi, gecäydi: the past endings -ydi -ymiş have no stress), the particle of nezamansa,
+// nekadarsa has none. It gives eev as [yef] and a glide to ibrik, ün too; neither is written here (the study of Kıpçak has [ytʃ-] [i-]).
 name = Gagauz
 alias = gagauz gag-md
 script = Latn
-gold = wikt_gag
 dotless_i = yes
 decimal = bütün
 minus = minus
@@ -132,8 +128,7 @@ sän sˈæn
 hem da dä ta tä ama ki
 
 [num]
-// Source: A. Menz in E. Chan, "Numeral Systems of the World's Languages", "Gagauz" (1 to 1000, in phonetic letters: jedi, jiɾmi, jetmiʃ, jyz, written edi, irmi, etmiş, üz). Zero and the words
-// from a million on are loans, the ordinals are by rule.
+// Zero and the words from a million on are loans, the ordinals are by rule.
 %cardinal
 0: nul
 1: bir

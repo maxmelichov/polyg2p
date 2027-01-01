@@ -1,12 +1,10 @@
 // Purepecha (Tarascan; Michoacán, Mexico), the practical alphabet with ' for aspiration and rh, nh, x, j, ï.
-// Sources: Wikipedia "Purépecha language" (phonemes after De Wolf 1989, letters, stress, voicing after nasals, preaspiration).
 // u and i before another vowel are w and j; ku and k'u before a vowel are one sound. After a nasal stops and affricates are voiced and lose their aspiration
 // (modern texts write b d g there, older ones p t k); between vowels aspirates are preaspirated. A few texts write ŋ for nh.
 // Stress: a written acute wins; without one it is on the second syllable, where the source says it usually is (words stressed on the first are often printed
 // without their accent and are then read wrong). The whispering of final vowels, except before a pause, is not written.
-// Numbers: Kari Ranta (SIL) in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy); base twenty, ireta = 400. There is no word
-// for 160,000 and above, which are read as 400 times 400.
-// 0 is read in Spanish; this is our choice, no source for the language says so.
+// Numbers: base twenty, ireta = 400. There is no word for 160,000 and above, which are read as 400 times 400.
+// 0 is read in Spanish; this is our choice.
 name = Purepecha
 alias = tarascan purhepecha pua
 script = Latn

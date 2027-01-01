@@ -1,12 +1,11 @@
 // Hittite, in sign-by-sign transliteration (ḫa-aš-šu-uš, ne-e-pí-iš) and in bound transcription (ḫaššuš, nēpiš).
-// Sounds: https://en.wikipedia.org/wiki/Hittite_phonology and https://en.wikipedia.org/wiki/Hittite_language : š is s, z ts, ḫ χ; a stop
-// written double is a long voiceless one, a single one after a vowel is lenis, written b d ɡ here before a vowel or r l m n w y, whatever letter is used
-// (nēpiš nˈɛːbis); after a consonant the spelling cannot double a stop and so does not tell (an-da, ḫa-an-ti): p t k; ku before a vowel is kʷ; a vowel sign written an extra time is length (plene spelling), and the extra sign u is
-// ɔ where ú is u (šu-u-wa sˈɔːwa, šu-ú-wa sˈuːwa); e is ɛ.
-// General knowledge, no source opened: the vowel after final -nz is not spoken. Determinatives and indices are silent; Sumerian
-// and Akkadian word signs (LUGAL-uš) are read by their letters, since the Hittite word behind them is often unknown.
-// Stress is not known: it is put on the first long vowel, else on the first syllable (an assumption; the article says plene
-// spelling has been taken for stress, but not always marked it). Numbers are not read.
+// Sounds: š is s, z ts, ḫ χ; a stop written double is a long voiceless one, a single one after a vowel is lenis, written b d ɡ here before a vowel or r l m n w
+// y, whatever letter is used (nēpiš nˈɛːbis); after a consonant the spelling cannot double a stop and so does not tell (an-da, ḫa-an-ti): p t k; ku before a
+// vowel is kʷ; a vowel sign written an extra time is length (plene spelling), and the extra sign u is ɔ where ú is u (šu-u-wa sˈɔːwa, šu-ú-wa sˈuːwa); e is ɛ.
+// General knowledge, no source opened: the vowel after final -nz is not spoken. Determinatives and indices are silent; Sumerian and Akkadian word signs
+// (LUGAL-uš) are read by their letters, since the Hittite word behind them is often unknown.
+// Stress is not known: it is put on the first long vowel, else on the first syllable (an assumption; the article says plene spelling has been taken for stress,
+// but not always marked it). Numbers are not read.
 // Cuneiform text (Unicode) is read through its syllable signs.
 name = Hittite
 script = Latn
@@ -45,8 +44,8 @@ VL = aː ɛː iː uː ɔː
 PV = a ɛ i u ɔ aː ɛː iː uː ɔː
 
 [pre]
-// cuneiform signs, syllable values only (Turkish Wikipedia "Hitit çivi yazısı"): each becomes its transliteration. Where a sign has e and i, i is read,
-// after e the e value; ab and ap are one sign, as d t, g k. Word signs and three-sound signs are not in the table and are not read.
+// cuneiform signs, syllable values only: each becomes its transliteration. Where a sign has e and i, i is read, after e the e value; ab and ap are one sign, as d
+// t, g k. Word signs and three-sound signs are not in the table and are not read.
 𒀀 > a\-
 𒂊 > e\-
 𒄿 > i\-

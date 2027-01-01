@@ -1,10 +1,7 @@
 // Bari (South Sudan, Uganda; also Kakwa, Kuku, Pöjulu), the spelling with ŋ, ö and 'b 'd 'y.
-// Sources: Wikipedia "Bari language" (alphabet, consonants after Spagnolo 1933); R. Vossen, "The Eastern Nilotes" (1982, Rosetta Project copy), Bari
-// phonology after Yokwe (ten vowels, final consonants); R. C. R. Owen, "Bari Grammar and Vocabulary" (1908): ö as in "murder".
 // 'b 'd 'y are implosive. ö is the raised, centralized partner of a: ə. The spelling does not tell the open from the close e i o u: they are read e i o u.
-// ny at the end of a word is n (Vossen). Tone is not written and not given; there is no stress mark.
-// Numbers: Owen, and Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bari", for mia 100, alip 1000, alipan 2000 and more; the unit
-// joined with wod to a ten is sourced, wod after a hundred or a thousand is formed like it. Zero is the English word.
+// ny at the end of a word is n. Tone is not written and not given; there is no stress mark.
+// Numbers: the unit joined with wod to a ten is sourced, wod after a hundred or a thousand is formed like it. Zero is the English word.
 name = Bari
 alias = bari kutuk-na-bari bfa-ss
 script = Latn

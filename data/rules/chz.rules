@@ -1,14 +1,13 @@
 // Ozumacín Chinantec (Oaxaca, Mexico; also Ayotzintepec and Santiago Progreso), a language that writes its tones after the syllable.
 // Vowels: ä = [æ], ë = [ɘ], ɨ = [ɨ], ʉ = [y], ø = [ø]; a line below = nasal (not written after a nasal consonant, where there is no contrast); doubled = long, a
-// difference that is being lost. h = [ʔ], j = [h], ch = [t͡ʃ], ll = [d͡ʒ], ds = [d͡z], ng = [ŋ], ñ = [ɲ], y = [j]; ky gy = [kʲ ɡʲ], kw gw = [kʷ ɡʷ]; hy hw jy jw are [ʔ] or [h] and a glide.
+// difference that is being lost. h = [ʔ], j = [h], ch = [t͡ʃ], ll = [d͡ʒ], ds = [d͡z], ng = [ŋ], ñ = [ɲ], y = [j]; ky gy = [kʲ ɡʲ], kw gw = [kʷ ɡʷ]; hy hw jy jw
+// are [ʔ] or [h] and a glide.
 // j before l m n ñ ng makes the consonant voiceless.
 // Tones: ˈ high ˥, ˊ middle ˧, ˉ low ˩; ꜗ ꜘ ꜙ the same heights in "ballistic" syllables, which fall away steeply (written with the same letters here, so the two
 // series sound alike); rising ꜚ ˦˥, ˜ ˧˥, ˋ ˩˧. The source names the tones; the heights of the rising ones are a reading of the names.
-// Source: Wikipedia "Chinantec of Ozumacín" (tables of letters, vowels and nine tones after J. Rupp 2017, "Propuesta de convenciones para escribir el chinanteco de
-// Ozumacín", SIL México).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18,
-// 11:3, Matthew 18:22, 2 Corinthians 11:24; https://ebible.org/details.php?id=chzNTps), put together by the same pattern. The forms for things, not those for
-// people. 60 to 99 are fifty and the rest (sixty is fifty and ten); mil is Spanish. 13, 17 and 19 are formed like 14, 15 and 16. Zero is read in Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, 21:11, Acts 27:37, Revelation 13:18, 11:3,
+// Matthew 18:22, 2 Corinthians 11:24), put together by the same pattern. The forms for things, not those for people. 60 to 99 are fifty and the rest (sixty is
+// fifty and ten); mil is Spanish. 13, 17 and 19 are formed like 14, 15 and 16. Zero is read in Spanish.
 name = Ozumacín Chinantec
 alias = chinanteco-ozumacin chz-mx
 script = Latn

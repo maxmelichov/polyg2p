@@ -1,12 +1,7 @@
 // Khandeshi with its main dialect Ahirani, north-west Maharashtra, Devanagari.
-// Sources: en.wikipedia.org Khandeshi_language (read 2026-12-22): sounds, after V. S. Chitnis, "The Khandeshi dialect"
-// (1964); the Khandeshi and Ahirani number lists in E. Chan, "Numeral Systems of the World's Languages", for the length of
-// the vowels, ऐ औ as ai au, and the dropped final vowel (ek, tiːn, t͡saːr).
-// अ is ɐ; न ल are ɳ ɭ before ट ठ ड ढ. च छ ज झ are written t͡ʃ d͡ʒ as in Chitnis; the number list has t͡s in चार. The inherent
-// vowel is dropped at the end and between VC and CV (so in the Khandesi list of the Linguistic Survey of India, CC BY 4.0,
-// github.com/lexibank/lsi: bakᵃrī, chāgᵃlā, a raised letter for a vowel hardly heard).
-// ज्ञ is dnj, the Marathi value. Numbers: the two lists in Chan (Khandeshi: F. C. Southworth 2002; Ahirani:
-// S. Robert 2018, for 12, 15 and 19); 31 to 99 are read in Hindi. Zero is the Marathi word. No source states the stress.
+// अ is ɐ; न ल are ɳ ɭ before ट ठ ड ढ. च छ ज झ are written t͡ʃ d͡ʒ; the number list has t͡s in चार. The inherent vowel is dropped at the end and between VC and CV
+// (bakᵃrī, chāgᵃlā, a raised letter for a vowel hardly heard).
+// ज्ञ is dnj, the Marathi value. Numbers: 31 to 99 are read in Hindi. Zero is the Marathi word. No source states the stress.
 name = Khandeshi
 alias = ahr ahirani khandesi khn-in
 script = Deva

@@ -1,18 +1,16 @@
 // Nǀuu (Nǁng), eastern dialect, in the community spelling of the Nǀuu reader of 2016 and the dictionary.
-// Sources: Wikipedia "Nǁng language" (sounds, vowel sequences); K. Jones and B. Sands, slides on the Nǀuu, Nama and Afrikaans dictionary (2022; examples
-// with IPA: coe [cʊe], choe [cʰʊe], ǁʼa [ᵑ̊ǁˀɑ]). The rest of the letter values was worked out on the development part of the word list.
-// Clicks: plain ǀ; g + click voiced; n + click nasal; click + h aspirated, + q uvular release (qh qʰ), + x χ, + xʼ χʼ, + ʼ glottalised
-// with voiceless nasal, + ʼh the same with aspiration. ŋǀ ɡǀ write the nasal and the voiced click, as in the other click languages here.
-// A q after a vowel makes it epiglottalised (written ˤ). x is χ, kxʼ k͡χʼ, c ky ty are c, dy ɟ, ny ɲ. A circumflex is nasality, also of the
-// next vowel. b between vowels is β; r ɾ. a is one phoneme, written ɑ here; its [ə] is not shown, nor the [kʲ] heard before i e.
+// Letters and sounds: coe [cʊe], choe [cʰʊe], ǁʼa [ᵑ̊ǁˀɑ].
+// Clicks: plain ǀ; g + click voiced; n + click nasal; click + h aspirated, + q uvular release (qh qʰ), + x χ, + xʼ χʼ, + ʼ glottalised with voiceless nasal, + ʼh
+// the same with aspiration. ŋǀ ɡǀ write the nasal and the voiced click, as in the other click languages here.
+// A q after a vowel makes it epiglottalised (written ˤ). x is χ, kxʼ k͡χʼ, c ky ty are c, dy ɟ, ny ɲ. A circumflex is nasality, also of the next vowel. b between
+// vowels is β; r ɾ. a is one phoneme, written ɑ here; its [ə] is not shown, nor the [kʲ] heard before i e.
 // Tones (high and low on each mora) are not in the spelling, so none is written.
-// Digits are read in English; this is our choice, no source for the language says so.
+// Digits are read in English; this is our choice.
 name = Nǀuu
 alias = khomani
 script = Latn
 numbers = en-gb
 status = indicative
-gold = ngh_latn_broad
 apostrophe = ʼ always
 
 [text]

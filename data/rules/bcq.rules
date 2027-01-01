@@ -1,11 +1,13 @@
 // Bench (Gimira; Ethiopia), the Ethiopic script.
-// Sources, read 2026-12-23: https://fr.wikipedia.org/wiki/Gimira, "Écriture": a table of the syllable letters with their sounds, with the rows ⶠ ⶨ ⶰ ⶸ for the retroflex ʂ t͡ʂ ʐ t͡ʂʼ; https://en.wikipedia.org/wiki/Bench_language: the sounds, five level tones and one rising.
-// ጸ is sʼ in the letter table and t͡sʼ in the sound table; sʼ here. The plain t͡s of the language has no letter in the table. The first order stands there for ሀ አ only, under the general head ə, a vowel Bench has not: a here. Letters of the first order in other rows give the consonant alone.
-// The sixth order stands under the general head ɨ; Bench has the vowels i e a o u only and syllables with up to three closing consonants (ʔirstn "nine"), so it is read without a vowel. Tone is not in the script and not shown, though it tells words apart. The Latin orthography of 2008 is not read: the page has its letters without sounds.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gimira.htm (M. Breeze), in IPA with tone numbers there, spelled with these letters here: 1 to 30, the tens, 100, 200. The list has the same word for 1000 and 2000, "two wum"; "one wum" for 1000 is our reading.
+// ጸ is sʼ in the letter table and t͡sʼ in the sound table; sʼ here. The plain t͡s of the language has no letter in the table. The first order stands there for ሀ
+// አ only, under the general head ə, a vowel Bench has not: a here. Letters of the first order in other rows give the consonant alone.
+// The sixth order stands under the general head ɨ; Bench has the vowels i e a o u only and syllables with up to three closing consonants (ʔirstn "nine"), so it
+// is read without a vowel. Tone is not in the script and not shown, though it tells words apart. The Latin orthography of 2008 is not read: the page has its
+// letters without sounds.
+// Numbers: 1 to 30, the tens, 100, 200. The list has the same word for 1000 and 2000, "two wum"; "one wum" for 1000 is our reading.
 // What follows a hundred side by side is our guess.
 // No word for zero was found.
-// 0 is read in Amharic; this is our choice, no source for the language says so.
+// 0 is read in Amharic; this is our choice.
 name = Bench
 alias = gimira bench-non benchnon
 script = Ethi

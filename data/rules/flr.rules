@@ -1,7 +1,7 @@
 // Fuliiru (South Kivu, DR Congo), Latin spelling.
-// Sources: R. Hartell (ed.), Alphabets of Africa (UNESCO, Dakar 1993), page Fuliiru (letter table; archive.org, Rosetta Project, https://archive.org/details/rosettaproject_flr_ortho-1); Wikipedia "Fuliiru language" (sounds after Van Otterloo 2011: variants after nasals and front vowels).
-// b is the approximant β, b after a nasal; l is ɾ after e and i. sh ʃ, j ʒ, ny ɲ; mb nd ng nj nz are a nasal and a consonant. Doubled vowels are long. Tone is not written.
-// Digits are read in French; this is our choice, no source for the language says so.
+// b is the approximant β, b after a nasal; l is ɾ after e and i. sh ʃ, j ʒ, ny ɲ; mb nd ng nj nz are a nasal and a consonant. Doubled vowels are long. Tone is
+// not written.
+// Digits are read in French; this is our choice.
 name = Fuliiru
 alias = kifuliiru fuliru kifuliru flr-cd
 script = Latn

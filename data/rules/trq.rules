@@ -1,12 +1,12 @@
-// Itunyoso Triqui (San Martín Itunyoso; Oaxaca, Mexico) in the alphabet of its school booklet: h = [ʔ], j = [h], x = [ʃ], chr = [ʈ͡ʂ], cn = k let out through the nose ([kn] here), r as
-// in Spanish, b weak ([β]); a doubled letter at the start of a word is the long one (tt kk bb cch); a, i, u + n that closes the syllable are nasal vowels.
-// Tones, all written: á = high (the two highest), à = low (the two lowest), no mark = middle; two vowels are a gliding tone, not a long one: áa ˦˧, aa ˧˨, aà ˧˩, àa ˩˧.
+// Itunyoso Triqui (San Martín Itunyoso; Oaxaca, Mexico) in the alphabet of its school booklet: h = [ʔ], j = [h], x = [ʃ], chr = [ʈ͡ʂ], cn = k let out through the
+// nose ([kn] here), r as in Spanish, b weak ([β]); a doubled letter at the start of a word is the long one (tt kk bb cch); a, i, u + n that closes the syllable
+// are nasal vowels.
+// Tones, all written: á = high (the two highest), à = low (the two lowest), no mark = middle; two vowels are a gliding tone, not a long one: áa ˦˧, aa ˧˨, aà ˧˩,
+// àa ˩˧.
 // The middle tone of a single vowel gets no sign, as printed texts leave marks out.
-// Printed texts have another spelling: ꞌ for the glottal stop, c qu for k, hu gü as in Spanish, a line below for the low tone, xx. No table of it was found; it is read by these values.
-// Sources: C. DiCanio, B. Martínez Cruz and W. Martínez Cruz, "Libreta pedagógica para la alfabetización, triqui de Itunyoso" (2019; in Spanish: letter by letter, tones);
-// Wikipedia "Trique languages" (sounds of Itunyoso), "Copala Triqui" (the line below).
-// Numbers: C. DiCanio in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy, "Itunyoso Triqui"), in IPA with tones, written back into this spelling (seven of the words
-// are in the booklet too); by twenties to 99. 200 and 2000 are put together here; zero is Spanish.
+// Printed texts have another spelling: ꞌ for the glottal stop, c qu for k, hu gü as in Spanish, a line below for the low tone, xx. No table of it was found; it
+// is read by these values.
+// Numbers: by twenties to 99. 200 and 2000 are put together here; zero is Spanish.
 name = Itunyoso Triqui
 alias = triqui-itunyoso trq-mx
 script = Latn

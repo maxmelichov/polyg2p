@@ -1,11 +1,9 @@
-// Pökoot (Pokot, Suk; Kenya, Uganda), the spelling of the Learner's Pökot-English Dictionary (West Pokot County, 2025).
-// Sources: T. Herreros Baroja, "The Learner's Pökot-English Dictionary" (westpokot.go.ke): alphabet, notes on the letters, phonetic notation of the entries, numbers;
-// 100, 1000 and 60 to 90: R. Vossen in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// gh is ɣ, ng ŋ (never ŋɡ), ny ɲ, ch t͡ʃ, ï ɪ, ö ə (now and then ɔ). Vowel length and the open sounds of e and o are not in the spelling. The accents, set on a few words only,
-// say high, low or falling without a fixed value: they are not read. No stress mark: the language has tone.
+// Pökoot (Pokot, Suk; Kenya, Uganda), the spelling of the Learner's Pökot-English Dictionary.
+// gh is ɣ, ng ŋ (never ŋɡ), ny ɲ, ch t͡ʃ, ï ɪ, ö ə (now and then ɔ). Vowel length and the open sounds of e and o are not in the spelling. The accents, set on a
+// few words only, say high, low or falling without a fixed value: they are not read. No stress mark: the language has tone.
 // Numbers: by fives (mut nko akonga 6). 50 is tömönut mut or tïptöm; 51 to 59 have tïptöm here, because tömönut mut nko akonga is 60.
 // The rest after hundreds and thousands is joined with nko 'and' as after the tens: not attested. Zero is the English word.
-// 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in Swahili; this is our choice, no source for the language says so.
+// 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in Swahili; this is our choice.
 name = Pökoot
 alias = pokot pökot pokoot pko-ke
 script = Latn

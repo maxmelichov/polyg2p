@@ -1,14 +1,9 @@
-// Guahibo or Sikuani (Orinoco plains of Colombia and Venezuela), in the unified alphabet of 1986 and in the older one of the printed texts:
-// ü (older ë) = [ɨ], tj (older th) = [tʰ], j = [h], j̈ (older x) = [x], k (older c qu) = [k], f = [ɸ], w (v in the texts) = [w], ts = [t͡s]; a tilde is a nasal
-// vowel.
-// Stress: every root has its own pattern, long-short or short-long, with the main stress on the last foot that is not final. The spelling does
-// not show it: only a written accent is read. Not shown: w said [β] inside words, a and e said [ə ɛ], the preglottalised b and d.
-// Sources: Wikipedia "Guahibo language" (letters with sounds, both alphabets, stress), fr.wikipedia "Sikuani" (both alphabets with
-// sounds: after Kondo 1985 and Queixalós 1988; tj is aspirated there, a dental [t̪] on the English page); M. Cain in Numeralbank's copy of
-// Chan's "Numeral Systems of the World's Languages" (the letters x, j, c).
+// Guahibo or Sikuani (Orinoco plains of Colombia and Venezuela), in the unified alphabet of 1986 and in the older one of the printed texts: ü (older ë) = [ɨ], tj
+// (older th) = [tʰ], j = [h], j̈ (older x) = [x], k (older c qu) = [k], f = [ɸ], w (v in the texts) = [w], ts = [t͡s]; a tilde is a nasal vowel.
+// Stress: every root has its own pattern, long-short or short-long, with the main stress on the last foot that is not final. The spelling does not show it: only
+// a written accent is read. Not shown: w said [β] inside words, a and e said [ə ɛ], the preglottalised b and d.
 // v is not a letter of the alphabets; it is read like w.
-// Numbers: one to three are native and change with the noun; here in the form for things not named (-jawa, -j̈uabeje). From four on Spanish: M. Cain in the same list,
-// "Guahibo" (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Guahibo.htm).
+// Numbers: one to three are native and change with the noun; here in the form for things not named (-jawa, -j̈uabeje).
 name = Guahibo
 alias = sikuani guahibo-co jivi
 script = Latn

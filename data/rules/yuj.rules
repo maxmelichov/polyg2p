@@ -1,8 +1,8 @@
 // Karkar or Yuri (Sandaun Province, Papua New Guinea), the spelling of the New Testament.
-// Source: Wikipedia "Karkar language" (the alphabet of the Summer Institute of Linguistics, 2004; the letters á é ae ao o ou ɨ with their sounds; consonants; how p t k f sound between vowels and at the end).
-// a is ɑ, á ɐ, é ə, ae ɛ, o ɔ, ou o, ao a diphthong. Between vowels p and f are β, k ɣ, t d, and mp nt nk are mb nd ŋɡ; k at the end of a word is x. pw mw fw kw are rounded. r is ɽ.
+// a is ɑ, á ɐ, é ə, ae ɛ, o ɔ, ou o, ao a diphthong. Between vowels p and f are β, k ɣ, t d, and mp nt nk are mb nd ŋɡ; k at the end of a word is x. pw mw fw kw
+// are rounded. r is ɽ.
 // Stress is called complex and is not marked. No number words were found.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// Digits are read in Tok Pisin; this is our choice.
 name = Karkar-Yuri
 alias = karkar yuri karkar-yuri
 script = Latn

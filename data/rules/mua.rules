@@ -1,10 +1,7 @@
 // Mundang (Chad, Cameroon), spelling of the Bible.
-// Sources: Wikipedia "Mundang language" (consonants, vowels, the alphabet, tilde for nasal vowels); French Wikipedia "Moundang (langue)" (alphabet,
-// number words, sample sentences); Wikipedia "General Alphabet of Cameroon Languages" (c j ŋ y, vb for the flap ⱱ); Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Mundang" (sound of the number words: c j are t͡ʃ d͡ʒ).
-// The spelling has five vowel letters and ə for more vowels: ɛ ɪ are written e or i, ɔ ʊ o or u, and cannot be told apart. The nasal mid
-// vowels are open (ɛ̃ ɔ̃), there are no others. Tone is not written; a mark is read when there is one.
-// 'y 'w 'm 'n are the glottalized consonants. h before i is ç, w before i is ɥ (Wikipedia).
+// The spelling has five vowel letters and ə for more vowels: ɛ ɪ are written e or i, ɔ ʊ o or u, and cannot be told apart. The nasal mid vowels are open (ɛ̃ ɔ̃),
+// there are no others. Tone is not written; a mark is read when there is one.
+// 'y 'w 'm 'n are the glottalized consonants. h before i is ç, w before i is ɥ.
 // Numbers: ne joins hundreds to tens (928 temere doraŋ ne jemma gwa tətəl namma), tətəl tens to units; no source gives the million.
 name = Mundang
 alias = moundang mundaŋ
@@ -24,7 +21,7 @@ C = b ɓ c d ɗ f g h j k l m n ŋ p r s t v w y z
 [ε] > ɛ
 [ͻᴐ] > ɔ
 [ǝә] > ə
-// v with a tilde is the glottalized w, heard as ʔv by some (Wikipedia)
+// v with a tilde is the glottalized w, heard as ʔv by some
 ṽ > ʼv
 // nasal vowels: the tilde becomes N, before a tone mark
 ã > aN

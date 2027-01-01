@@ -4,23 +4,8 @@
 # kind: h = the stem begins with one consonant (jʃuːf, jħibb, jfakkir, jsaːʕid), s = with two (jiʃrab, jimʃi, jitʕallam), a = with a vowel (jaːkul).
 #   A kind with "-" is not read behind ت alone, where the past of form V is as frequent (تعلم tʕallam).
 # "a+" before a stem: the vowel of the person where it is not i (Hijaz juktub u+, Iraq jaʕruf). ق ج ث ذ ظ stand for the sound the dialect has.
-# What is printed: a verb of three firm consonants has its own vowel, and its stem is the one a book prints. The derived forms, the verbs with a long vowel
-#   and those with a weak last letter follow the class the books print, whether they print the verb or not (the long vowel and the last one are in the letters).
-# "~": not printed for this dialect; the stem the books of two or more others agree on. "*": the vowel of the
-#   formal language in Steingass 1884, "The Student's Arabic-English Dictionary". Neither: "-", read from the letters. The Gulf has no "~".
-# The verbs are those of the transcripts of the Omnilingual ASR Corpus (Meta, CC BY 4.0) that are heard six times or more; only counts were used.
-# Egypt: Abdel-Massih et al. 1979, "A Reference Grammar of Egyptian Arabic", with its rule for verbs it does not print ("Verb: Measures", note 6: a next to a
-#   guttural, u next to a back or emphatic consonant, else i).
-# The Levant: Crow 1901, "Arabic Manual: a colloquial handbook in the Syrian dialect" (London, Luzac), by page: ترك 79, جمع 80, هرب 80, ظهر 87, مسك 89, ضرب 95, كسر 101, حمل 106, برد 112, حكم 115, شرح 127, خلص 140, نشر 232, نجح 270, صبح 273, سال 322;
-#   weak: عطي 17, رمي 92, بني 102, بكي 122, حمي 126, طفي 143, قرا 238, بقى 242, بقا 242, شوي 246; classes: II bkemmil 80, III bsé'id 90, V bit'allam 184, VIII biftíkir 116, bihtéj 206, X bistakhdim 137, long vowel bzûr 104, bbî'a 52, bkhâf 83.
-#   The verbs that the table had before (59 of them) keep their stems and their source: Cowell 1964, "A Reference Grammar of Syrian Arabic" (Georgetown University Press).
-# The Gulf: Qafisheh 1970, "Basic Gulf Arabic Based on Colloquial Abu Dhabi Arabic" (ERIC ED070357), and al-Qenaie 2011, "Kuwaiti Arabic: A Socio-Phonological
-#   Perspective" (Durham, thesis). Qafisheh: ktib, akil, naam 124; mʃii, -ʕtii (ʕtˤi), gdar, ftaħ, guul, staʕmil 125; axið, ʃrab 56; bya 100; jii 69;
-#   ʕmal 168; ʕrif 199; drus 174; rjaʕ 164; skin 173; hibb 172; hutt 178; fham 261; smaʕ 255; tbax, ʃtiri 233; zraʕ 248; ðˤħak 280; wsal, zuur 279; person ti/ta, yi/ya (none before a long vowel, as before: jkuːn)
-#   "used interchangeably" 46; II yixalles 170, III yisaafer 154, V yitkallam 46, VIII yiʃtaɣel 157. al-Qenaie, tables 3.16 to 3.24: I yiftaħ, yirjaʕ, yatlib, yismaʕ,
-#   yiʃrab, yidill, yiħitˤtˤ, yisʔal, yizuur, yibiiʕ, yinaam, yabdi, yilga, yoosˤal 113; II yifakkir 115, III yisaafir 116, V yitnaffas 118, VI yitwaaʕad 119,
-#   VIII yiħtifil, yixtaar 121, X yistaqrib, yistifiid 122.
-# The Hijaz: Omar 1975, "Saudi Arabic: Urban Hijazi Dialect"; Iraq: Van Wagoner 1949, "Spoken Iraqi Arabic".
+# A verb of three firm consonants has its own vowel. The derived forms, the verbs with a long vowel and those with a weak last letter follow the class.
+# "~": the stem that two or more other dialects share. "*": the vowel of the letters (a next to a guttural, u next to a back or emphatic consonant, else i).
 كتب	s	k t i b	k t u b	k t i b	k t u b	k t i b	k t i b
 عمل	s	ʕ m i l	ʕ m i l	ʕ m a l	ʕ m i l	*ʕ m a l	ʕ m i l
 عرف	s	ʕ r a f	ʕ r i f	ʕ r i f	ʕ r i f	a+ʕ r u f	ʕ r a f

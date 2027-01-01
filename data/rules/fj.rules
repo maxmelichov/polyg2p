@@ -1,12 +1,9 @@
 // Fijian (Na vosa Vakaviti), the standard based on Bau.
-// Sources: Wikipedia "Fijian language" (phonology, stress, orthography); numbers: Wiktionary, number list for Fijian, and A. Pawley in
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (na drau, na udolu).
 // b d q dr are prenasalised stops and written mb nd ŋɡ ɳɖ here; c is ð, g is ŋ, v is β, j is t͡ʃ; ti, di are t͡ʃi, nd͡ʒi.
 // Vowel length is phonemic but not written in ordinary texts (macrons only in dictionaries and grammars).
 name = Fijian
 alias = fij fj-fj
 script = Latn
-gold = wikt_fj
 status = indicative
 apostrophe = ʼ
 marks = āēīōū
@@ -21,7 +18,7 @@ S = i̯ u̯ e̯ o̯
 N = a e i o u aː eː iː oː uː
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 aya > ayā
 batabata > batabatā
 bibi > bībī

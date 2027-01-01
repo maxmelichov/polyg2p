@@ -1,11 +1,9 @@
 // Jola-Fonyi (Diola-Fogny, Kujamaat; Senegal, Gambia), the spelling of the Senegalese decree 2005-981.
-// Sources: Wikipedia "Jola-Fonyi language" (sounds, alphabet, the acute); Sapir's grammar of 1965 as adapted in "Phonetic Joola", University
-// of Virginia (vowel values); XPF corpus, "Jola-Fogny" (harmony, apostrophe); numbers: Chan's "Numeral Systems of the World's Languages".
 // An acute marks the tense (+ATR) vowel and makes all vowels of the word tense: i u e o a = [ɪ ʊ ɛ ɔ a], tense [i u e o ə].
 // The grave of some texts is read as the acute. Doubled vowels are long; an apostrophe parts two short ones.
 // No source says where the stress falls: none is written. Letter names are the French ones, as in wo.rules.
 // Numbers: 15 to 19 have a second form in use (uñen di futok); hundreds and thousands are joined with di like the smaller ones (not attested).
-// 0, 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in French; this is our choice, no source for the language says so.
+// 0, 501 to 599, 5,001 to 5,999 and the numbers above 10,000 are read in French; this is our choice.
 name = Jola-Fonyi
 alias = jola diola joola diola-fogny
 script = Latn

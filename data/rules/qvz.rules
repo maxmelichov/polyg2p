@@ -1,11 +1,10 @@
-// Northern Pastaza Quichua (Bobonaza, Puyo, Conambo and Villano rivers, Ecuador) in the Spanish-like spelling of its texts: c qu = [k], hu = [w], j = [h], sh = [ʃ].
+// Northern Pastaza Quichua (Bobonaza, Puyo, Conambo and Villano rivers, Ecuador) in the Spanish-like spelling of its texts: c qu = [k], hu = [w], j = [h], sh =
+// [ʃ].
 // u is said between u and o: [ʊ]; zh is a voiced ch: [d͡ʒ]; ll is a soft [ʎ]; n is [ŋ] at the end of a word and before g and m.
 // Stress on the last syllable but one; a written accent marks the exceptions.
-// Sources: C. Orr, "Vamos a aprender quichua de Pastaza" (Instituto Lingüístico de Verano, Quito 1991; in Spanish: notes on pronunciation of lessons 1 to 6; all other
-// letters are left to the Spanish reader); de.wikipedia and es.wikipedia "Kichwa" (alphabet and sounds of Ecuador).
 // The unified spelling of Ecuador (k, w) is read too.
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=qvzNT), put together by the same pattern. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Mark 5:13, Luke 15:4, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. Zero is Spanish.
 name = Northern Pastaza Quichua
 alias = pastaza-quichua bobonaza-quichua qvz-ec
 script = Latn

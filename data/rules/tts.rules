@@ -1,18 +1,17 @@
 // Isan (Northeastern Thai), Thai letters in the spelling proposed for the language in 2024.
-// Sources: "Isan Spelling Standard" (SCB 10X and Khon Kaen University, October 2024, github.com/scb-10x/typhoon-isan): which letters are kept and how they are said,
-// the table of the six tones by class of the first letter, tone mark and kind of syllable; "Isan Phonetic Transcription Guidelines" (same project, March 2025): IPA
-// of every initial, vowel, final and tone (T1 ˨˦, T2 ˨˩, T3 ˧˥˨, T4 ˦, T5 ˨, T6 ˧˩, every written ๊ ˦˥), no clusters with r and l, final ล ร n, จ ช ซ ส t, ฟ p, a letter with ์ silent;
-// Wikipedia "Isan language" (letters of the finals, number words).
-// The proposal spells native words as they are said and keeps the Thai spelling of common and learned words. ช is s there (ช้าง is said ซ้าง), ฉ t͡ɕʰ as in the table of the guidelines, กว ขว คว before a are ua.
-// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd number of such
-// letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai word list are respelled first.
+// Letters and sounds: T1 ˨˦, T2 ˨˩, T3 ˧˥˨, T4 ˦, T5 ˨, T6 ˧˩.
+// The proposal spells native words as they are said and keeps the Thai spelling of common and learned words. ช is s there (ช้าง is said ซ้าง), ฉ t͡ɕʰ as in the
+// table of the guidelines, กว ขว คว before a are ua.
+// Thai is written without spaces between words: [pre] finds the syllables from the letters alone. After a vowel a letter without a sign is the final when an odd
+// number of such letters follows it up to the next vowel (กินคน), else it begins a syllable (มาคน); this fails in part of the learned words: those of the Thai
+// word list are respelled first.
 // ย is ɲ in part of the words (the standard keeps the Thai letter, e.g. ย่าง "walk") and j here. ๆ (say it twice) is dropped. No stress is described.
 name = Isan
 alias = isan northeastern-thai isan-thai
 script = Thai
 // words are cut, and those of several syllables respelled, by the Thai word list (src/th.rs)
 lexicon = th
-status = unmeasured  // no list in the evaluation set; see docs/results/tts.md for a score on a public dictionary
+status = unmeasured  // no list in the evaluation set
 thousands = ,
 
 [classes]
@@ -251,7 +250,6 @@ J > ˧˩ / ้{RH}*_
 J > ˨˦ / ({HC}|H){RH}*_
 J > ˨˩ / ({MC}|P){RH}*_
 J > ˧˥˨
-// marks on stopped syllables: Khon Kaen Isan, thep.blogspot.com/2019/05/esaan-tones.html
 K > ˦ / ่{RH}*_
 K > ˧˩ / ({MC}|P|{HC}|H)M?้{RH}*_
 K > ˦ / ้{RH}*_

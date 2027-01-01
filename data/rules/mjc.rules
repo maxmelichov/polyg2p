@@ -1,12 +1,12 @@
 // San Juan Colorado Mixtec (Oaxaca, Mexico).
-// h = [ʔ]; ts = [t͡s]; ty = [tʲ]; ny = [ntʲ]; x = [ʃ]; ɨ; mb nd begin with a nasal; c qu = [k]; v = [β]. A final n makes the vowels of the last syllables nasal, also across h.
+// h = [ʔ]; ts = [t͡s]; ty = [tʲ]; ny = [ntʲ]; x = [ʃ]; ɨ; mb nd begin with a nasal; c qu = [k]; v = [β]. A final n makes the vowels of the last syllables nasal,
+// also across h.
 // Vowels after m n ñ are nasal up to the next consonant that is not h: not written, added here.
 // Tone: acute = high, a line below (grave in the dictionary) = low, no mark = middle or not marked: no sign is given for that.
 // Hidden: stress, on the first vowel of the two-part root, which the spelling does not show: no mark. Some speakers say [t͡ʃ] for ts. b f g k ll z only in loans.
-// Sources: Oto-Manguean Inflectional Class Database (University of Surrey), "San Juan Colorado Mixtec", Orthography (the letters of the dictionary with their sounds: n
-// nasality, h ʔ, x ʃ, y j, ñ ɲ, c qu k, ty, ny = n and ty, v b, three tones); S. Stark, A. Johnson and F. Lorenzo, "Diccionario mixteco de San Juan Colorado" (Instituto Lingüístico de Verano 1986; in Spanish: grammar, chapter on the sounds; the
-// numerals 1 to 100).
-// Numerals: by twenties; "cientu" and "mil" are Spanish (hundreds above one and thousands are built on the Spanish pattern, not given in the source). 0 and the numbers from a million are read in Spanish.
+// Letters and sounds: h ʔ, x ʃ, ñ ɲ.
+// Numerals: by twenties; "cientu" and "mil" are Spanish (hundreds above one and thousands are built on the Spanish pattern, not given in the source). 0 and the
+// numbers from a million are read in Spanish.
 name = San Juan Colorado Mixtec
 alias = mixteco-colorado mjc-mx
 script = Latn

@@ -1,10 +1,7 @@
 // Tausug (Bahasa Sug; Sulu, Sabah), Latin alphabet with ' for the glottal stop and macrons for long vowels.
-// Sources: Wikipedia "Tausug language" (alphabet with sound values, allophones, long consonants, stress usually final, numerals); Malay
-// Wikipedia "Bahasa Suluk" (ch, ng, ny, long vowels, diphthongs written with y and w); Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Tausug" (S. and L. Ashley): transcribed numerals, and the rule that two vowels side by side have a glottal stop between them.
-// I. Peneyra, "A Grammatical Sketch of the Tausug Language" (1992): u after a, or after a and the glottal stop, is o (tau, laum).
+// u after a, or after a and the glottal stop, is o (tau, laum).
 // b, g, h are β, ɣ, ɦ between vowels, r is ɹ before m n ŋ g k. f and p are one letter in the older script: f is read p, o and e of loans u and i.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Tausug
 alias = sulu suluk joloano tsg-ph
 script = Latn

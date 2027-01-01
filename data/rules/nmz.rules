@@ -1,10 +1,11 @@
-// Nawdm (Togo, Ghana), the standard spelling (dialect of Koka).
-// Sources, read 2026-12-24: Dictionnaire nawdm – français (ASDN and SIL Togo, 2013), https://www.nawdmasdn.com/sites/www.nawdmasdn.com/files/uploads/Dictionnaire.pdf, "Esquisse grammaticale" 1.1 to 1.6 and annex: seven vowels, doubled when long; ɦ (capital Ĥ) "a sharp cut of the air", the ʔ that older books write q;
-// kw is k and gw is ɡ in Koka, Baga and Niamtougou; two dots part two letters that are no digraph (n̈y, ŋ̈m, g̈b, g̈w). R. L. Hartell (ed.), Alphabets of Africa (1993), page "Nawdm", kept by the Rosetta Project, https://archive.org/details/rosettaproject_nmz_ortho-1: every letter with its sound, q ʔ among them.
+// Nawdm (Togo, Ghana), the standard spelling (dialect of Koka). Every letter with its sound, q ʔ among them.
 // m before a consonant at the start of a word is a syllable, after the number list.
-// Tone: two tones, written on pronouns only (´ high, ` low); the marks are dropped. The short vowel heard after a consonant at the end of a word is never written and not shown.
-// Numbers: the annex of the dictionary, 1 to 10,000 and 1,000,000; the units that count thousands agree with the noun (ɦiriɦ, ɦitaɦ; kuyen as with other nouns in -gu, our reading). Zero is the entry kɔkɔku.
-// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in French.
+// Tone: two tones, written on pronouns only (´ high, ` low); the marks are dropped. The short vowel heard after a consonant at the end of a word is never written
+// and not shown.
+// Numbers: the annex of the dictionary, 1 to 10,000 and 1,000,000; the units that count thousands agree with the noun (ɦiriɦ, ɦitaɦ; kuyen as with other nouns in
+// -gu, our reading). Zero is the entry kɔkɔku.
+// The count follows the word for thousand, so 100,001 would sound like 101,000: above 100,000 only round thousands have words here, the others are read in
+// French.
 name = Nawdm
 alias = naoudem nawdam losso
 script = Latn

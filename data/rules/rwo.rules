@@ -1,9 +1,7 @@
 // Rawa (Finisterre range, Madang Province, Papua New Guinea), the spelling of the New Testament in the Karo dialect.
-// Sources: N. R. and D. F. Toland, "Reference grammar of the Karo/Rawa language" (1991, 1.2: letters, sounds, dialects, stress), pages of the Rosetta Project (archive.org); XPF Corpus (cohenpr-xpf.github.io),
-// "Rawa" (letters and sounds after the same and D. Toland 1992); Wikipedia "Rawa language"; E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Rawa" (N. R. Toland).
 // oo is ɔ, ng ŋ, mb nd ngg are prenasalised stops. b d g are voiced, as in Karo; in the Rawa dialect they are p t k and p t k are aspirated.
 // Stress is on the first or second syllable and has to be learnt with the word: none is marked.
-// 0 and the numbers above 20 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 20 are read in Tok Pisin; this is our choice.
 name = Rawa
 alias = rawa
 script = Latn

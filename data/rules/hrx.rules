@@ -1,16 +1,13 @@
-// Hunsrik (Riograndenser Hunsrückisch, southern Brazil) in the German-based spellings: that of Altenhofen and others and that
-// of Boll, which Wiktionary uses. The Portuguese-based spelling of Wiesemann (tx, x, ay) is another system and is not read.
-// Sources: Wiktionary "Appendix:Hunsrik pronunciation" (table of letters by position), Wikipedia "Hunsrik" (phonology,
-// orthography), Wiktionary number list of Hunsrik; stress of prefixes and of the suffix -iere: Wikipedia "Standard German phonology".
-// b d g have no voice: p t k; p t k at the beginning before a vowel are pʰ tʰ kʰ; d between vowels is a tap; r is silent
-// before d l n s t z sch and a vowel ɐ at the end.
+// Hunsrik (Riograndenser Hunsrückisch, southern Brazil) in the two German-based spellings. The Portuguese-based
+// spelling (tx, x, ay) is another system and is not read.
+// b d g have no voice: p t k; p t k at the beginning before a vowel are pʰ tʰ kʰ; d between vowels is a tap; r is silent before d l n s t z sch and a vowel ɐ at
+// the end.
 // <ea> and the long u o before ch: Altenhofen and others, "Fundamentos para uma escrita do Hunsrückisch falado no Brasil", Contingentia 2 (2007)
 // (seer.ufrgs.br/index.php/contingentia/article/view/3867), which also gives <oo> the open [ɔː] (Froo); Boot, Moos of the other spelling have [oː].
 // What the spelling does not show: the stress and vowel length of loanwords (Medizin, Kanon).
 name = Hunsrik
 alias = riograndenser-hunsrückisch hunsriqueano
 script = Latn
-gold = hrx_latn_broad
 decimal = komma
 
 [classes]

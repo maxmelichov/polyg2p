@@ -1,15 +1,10 @@
 // Chru (Churu, Chu Ru; Lâm Đồng, Vietnam), the alphabet of the province (2007) and the spelling of the older dictionary and of the Bible texts.
-// Sources: Vietnamese Wikipedia "Tiếng Chu Ru" (alphabet of Decision 15/2007 of the province with the value of each letter, breve, tilde); E. Fuller and others,
-// Chru Vocabulary (1977), "Pronunciation" (archive.org, rosettaproject_cje_ortho-1: letters, grave, tilde, breve, the hook ả, hyphen); Wikipedia "Chru language"
-// (Fuller's phonemes: ch is t͡ɕ, j d͡ʑ).
-// A grave is a long vowel with a lowered voice, at the end of a word with a last glottal stop as well (pà 'four'); ả is the same and nasal.
-// The lowered voice is written ˩˧ after the syllable: Fuller calls it a low rising tone in the numeral list. A breve at the end of a word is a glottal stop, inside a
-// word a short vowel. A hyphen before a vowel is a glottal stop (mơ-in), else it parts two words. d has two readings in the table and in Fuller: đ or 'd is ɗ.
-// The two sources differ on j: z in the table of 2007, d͡ʑ in Fuller; d͡ʑ is used. The Bible letters c̆ and ñ are read as ch and nh: they stand
-// in the same words (c̆ơ, ñu), but no source lists them for Chru.
+// A grave is a long vowel with a lowered voice, at the end of a word with a last glottal stop as well (pà 'four'); ả is the same and nasal. A breve at the end of
+// a word is a glottal stop, inside a word a short vowel. A hyphen before a vowel is a glottal stop (mơ-in), else it parts two words. đ or 'd is ɗ.
+// The two sources differ on j: d͡ʑ is used. The Bible letters c̆ and ñ are read as ch and nh: they stand in the same words (c̆ơ, ñu), but no source lists them
+// for Chru.
 // Not in the spelling: length of vowels without a mark. No source gives a stress rule: none is written.
-// Numbers: E. Fuller in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Chru", in these letters, to 2000, then by the pattern;
-// 0 is the Vietnamese word, the source has none. A million is a thousand thousands.
+// Numbers: 0 is the Vietnamese word, the source has none. A million is a thousand thousands.
 name = Chru
 alias = churu chu-ru cje-vn
 script = Latn

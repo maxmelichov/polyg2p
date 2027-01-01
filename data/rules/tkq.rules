@@ -1,7 +1,7 @@
 // Tẹẹ (Tai; Rivers State, Nigeria), an Ogoni language.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:tkq, which gives letter and sound side by side: ẹ ọ ɛ ɔ, hm hn hl hy hw voiceless m n l j w, ny ɲ, nw ŋʷ, r ɹ, kp gb; the tilde marks nasal vowels, doubled vowels are long.
+// Letters and sounds: ny ɲ, nw ŋʷ, r ɹ.
 // Tone: ´ high, ` low; the middle tone has no mark and is not shown. The ʔ before a stem that begins with a vowel is not written and not shown.
-// No list of number words was found; digits are read in English (our choice, no source for the language says so).
+// No list of number words was found; digits are read in English (our choice).
 name = Tẹẹ
 alias = tai-ogoni tẹẹ
 script = Latn

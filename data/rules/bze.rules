@@ -1,12 +1,10 @@
 // Jenaama Bozo (Mali), also Sorogaama; the Bozo alphabet of the DNAFLA (Mali).
-// Sources: Wikipedia "Bozo language" (alphabet of the DNAFLA 1993, doubled vowels long, vowel + n nasal); Heath, "A Grammar of Jenaama-Sorogaama of Djenné" (2022), 3.2 and 3.3 (sounds:
-// c affricated, j = [ɟ], r a tap, nasals before stops), 4.6 (numbers); numbers also: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Jenaama Bozo".
-// n after a vowel makes it nasal at the end of a word and before y w f s h l r; before a stop it stays a nasal in the place of the stop. x is not among the sounds Heath gives for
-// Djenné; as in the other languages of Mali it is read [x].
-// The tones are not in the alphabet; marks of linguistic texts are dropped, nothing is guessed. There is no word stress (Heath 3.1.2).
-// Numbers: Heath's forms for Djenné in this alphabet, without tones; fifty is 40 + 10, seventy 60 + 10, eighty "the Bambara hundred". No word for zero was found. Letter
-// names are the French ones, as in bm.rules.
-// 0 is read in French; this is our choice, no source for the language says so.
+// n after a vowel makes it nasal at the end of a word and before y w f s h l r; before a stop it stays a nasal in the place of the stop. x is not among the
+// sounds of Djenné; as in the other languages of Mali it is read [x].
+// The tones are not in the alphabet; marks of linguistic texts are dropped, nothing is guessed. There is no word stress.
+// Numbers: the forms of Djenné in this alphabet, without tones; fifty is 40 + 10, seventy 60 + 10, eighty "the Bambara hundred". No word for zero was found.
+// Letter names are the French ones, as in bm.rules.
+// 0 is read in French; this is our choice.
 name = Jenaama Bozo
 alias = bozo jenaama sorogama sorogaama bozo-jenaama
 script = Latn

@@ -1,10 +1,11 @@
 // Kuku (Uganda, South Sudan), the orthography of 2025; close to Bari.
-// Sources, read 2026-12-23: https://ncdc.go.ug/wp-content/uploads/2025/06/Orthography-of-Kuku-Book-Updated-21.05.2025-Web-file.pdf, rules 2, 3 (letters, implosives 'b 'd 'y, a chart with phonetic signs) and 7 (numbers); for ö and 'y, which the chart does not show, bfa.rules (R. C. R. Owen, R. Vossen: ö is ə).
-// The apostrophe behind or between vowels (a', a'a) and before one ('a) marks a "constricted" vowel; it is written ʔ here, our reading. 'm 'n are m n. j is d͡ʒ as in the chart.
+// The apostrophe behind or between vowels (a', a'a) and before one ('a) marks a "constricted" vowel; it is written ʔ here, our reading. 'm 'n are m n. j is d͡ʒ
+// as in the chart.
 // Doubled consonants are held; they are written twice. Tone is not described.
-// Numbers: rule 7: 1 to 21, 31, 40, 100, 1000, a million and the example 1,450,209. The count follows the word for thousand or million, and in the source only a comma stands behind it, no ko: so 10,001 and 11,000 differ.
+// Numbers: rule 7: 1 to 21, 31, 40, 100, 1000, a million and the example 1,450,209. The count follows the word for thousand or million, and in the source only a
+// comma stands behind it, no ko: so 10,001 and 11,000 differ.
 // No word for zero was found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Kuku
 alias = kutuk-na-kuku
 script = Latn

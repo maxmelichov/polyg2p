@@ -1,13 +1,11 @@
-// Kalmyk (standard, Oirat of Kalmykia), Cyrillic. Written from published descriptions:
-// en.wikipedia.org/wiki/Kalmyk_Oirat (phonology, vowel reduction, stress).
-// The reduced vowel ə is not written (арслң arsləŋk, келх kelʲxə). The file inserts it by the syllable structure
-// (C)V(C): in clusters from the end of the word, and after a final obstruent that cannot be a coda. Whether a word like
-// сар, гер, лам ends in ə is not predictable; the more frequent shape is taken for each consonant.
+// Kalmyk (standard, Oirat of Kalmykia), Cyrillic.
+// The reduced vowel ə is not written (арслң arsləŋk, келх kelʲxə). The file inserts it by the syllable structure (C)V(C): in clusters from the end of the word,
+// and after a final obstruent that cannot be a coda. Whether a word like сар, гер, лам ends in ə is not predictable; the more frequent shape is taken for each
+// consonant.
 // The last syllable is stressed, also with ə. Loans with п ф ж щ ё keep their clusters.
 name = Kalmyk
 alias = kalmyk-oirat oirat xal-ru
 script = Cyrl
-gold = xal_cyrl_broad
 minus = минус
 
 [text]

@@ -1,17 +1,14 @@
-// Karachay-Balkar, Cyrillic: the Karachay spelling (дж, нъ) and the Balkar one (ж, нг). Written from published descriptions:
-// en.wikipedia.org/wiki/Karachay-Balkar_language (phoneme tables, notes on the letters).
-// The spelling does not show: ё ю at the start and after a consonant are the front vowels ø y (юч yt͡ʃ, ёгюз øɡyz), я after one
-// is æ, elsewhere jo ju ja (loans with an initial ю are read y too); у beside another
-// vowel is the consonant w (тау tɑw, суу suw), which some books write ў or у́; the Karachay final б is p (болуб bolup).
-// Balkar ж is read ʒ, Karachay дж d͡ʒ. Stress: last syllable, but not on the predicative affixes -ма -са -ды -быз -сыз -дыла: Kh. M. Sylpagarov,
-// Osobennosti stroja karachaevo-balkarskogo jazyka (1999, altaica.ru, read 2026-12-23), p. 8; pp. 12-17: the same endings in the tenses in -а
-// -й -гъан -лыкъ -ар -маз. Many look like other endings (къара́ды "is black", карады́ "looked"): [stress] has those that do not.
+// Karachay-Balkar, Cyrillic: the Karachay spelling (дж, нъ) and the Balkar one (ж, нг).
+// The spelling does not show: ё ю at the start and after a consonant are the front vowels ø y (юч yt͡ʃ, ёгюз øɡyz), я after one is æ, elsewhere jo ju ja (loans
+// with an initial ю are read y too); у beside another vowel is the consonant w (тау tɑw, суу suw), which some books write ў or у́; the Karachay final б is p
+// (болуб bolup).
+// Balkar ж is read ʒ, Karachay дж d͡ʒ. Stress: last syllable, but not on the predicative affixes -ма -са -ды -быз -сыз -дыла: Kh. The same endings in the tenses
+// in -а -й -гъан -лыкъ -ар -маз. Many look like other endings (къара́ды "is black", карады́ "looked"): [stress] has those that do not.
 name = Karachay-Balkar
 alias = karachay balkar krc-ru
 script = Cyrl
 status = indicative
 minus = минус
-gold = concept_krc
 
 [classes]
 L = а е ё и о у ы э ю я ә

@@ -1,9 +1,7 @@
 // Waima or Roro (Central Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: H. Bluhme, "The phoneme system and its distribution in Roro" (Pacific Linguistics C-13, 1970: phonemes with the letters of the mission spelling, the Waima dialect, stress);
-// Wikipedia "Waima language" (allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Roro (Waima)" (N. Kim, 1999: number words in the spelling).
 // b is β, r ɾ, the apostrophe ʔ; n is ɲ before ao and au. In Waima t stands where Roro has s or ts before i and u, and h where Roro has t.
 // Stress: first syllable in words of two; in longer words on the second, or on the first when it holds two vowels.
-// 601, 801, 1,001 to 1,999 and the numbers above 2,000 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 601, 801, 1,001 to 1,999 and the numbers above 2,000 are read in Tok Pisin; this is our choice.
 name = Waima
 alias = waima roro waima-roro paitana
 script = Latn

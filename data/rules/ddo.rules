@@ -1,16 +1,12 @@
-// Tsez (Dido), Kidero dialect, in the Cyrillic spelling proposed by M. Alekseev (1993); the language has little written use.
-// Sources: Wikipedia "Tsez language" (inventory, letter values) and Russian "Цезский язык", the Intercontinental Dictionary Series (ids.clld.org, CC BY 4.0), "Tsez"
-// (letters beside sounds); numbers:
-// S. Kodzasov in E. Chan, Numeral systems of the world ("Dido"): 1 to 200, 1000; the joining forms after 100 and 1000: Wikipedia "Tsez language" (numerals); 0: the same series.
+// The language has little written use.
 // The spelling is phonemic. A palochka after a vowel marks the pharyngealised syllable; it is written on the vowel (къаӏно qʼaˤno).
 // The automatic glottal stop before an initial vowel is not written.
-// Stress is not shown and not described in the sources; it is put on the last syllable but one, the default of the sister language Hunzib
-// (H. van der Hulst, Word accent systems in the languages of Europe). The Wiktionary entries, all of two syllables, agree.
+// Stress is not shown and not described in the sources; it is put on the last syllable but one, the default of the sister language Hunzib (H. van der Hulst, Word
+// accent systems in the languages of Europe).
 name = Tsez
 alias = dido ddo-ru
 script = Cyrl
 status = indicative
-gold = wikt_ddo
 minus = минус
 decimal = запятая
 typed = 1:ӏ |:ӏ

@@ -1,14 +1,12 @@
-// Scottish Gaelic, the Hebridean type: stress on the first syllable, p t k without voice (b d g) and with a puff of
-// breath (p t c), a breath before them inside a word (cat kʰaht̪, mac maxk), broad and slender consonants, a copied vowel
-// between l n r and b f g m ch (dearg tʲɛɾɛk), long vowels and diphthongs before ll nn m rr, sr = s̪t̪ɾ, cn = kʰɾ.
+// Scottish Gaelic, the Hebridean type: stress on the first syllable, p t k without voice (b d g) and with a puff of breath (p t c), a breath before them inside a
+// word (cat kʰaht̪, mac maxk), broad and slender consonants, a copied vowel between l n r and b f g m ch (dearg tʲɛɾɛk), long vowels and diphthongs before ll nn
+// m rr, sr = s̪t̪ɾ, cn = kʰɾ.
 // Nasal vowels (beside m mh n) are not written.
-// Sources: Wikipedia "Scottish Gaelic orthography"; numbers: Wiktionary (number list and entries) and Wikipedia "Scottish Gaelic grammar".
-// The first section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r
-// s t v), the rest of the file reads b = broad and б = slender. · stands for a hyphen: the stress is on the part after it.
+// The first section writes slender consonants with Cyrillic letters (б ц д ф г х л м н п р с т в for b c d f g h l m n p r s t v), the rest of the file reads b =
+// broad and б = slender. · stands for a hyphen: the stress is on the part after it.
 name = Scottish Gaelic
 alias = gla gd-gb
 script = Latn
-gold = gla_latn_broad
 status = indicative
 decimal = puing
 thousands = ,
@@ -289,7 +287,7 @@ rt > rˠ ʃ t̪ / _#
 rd > rˠ ʃ t̪ / _#
 rт > rˠ ʃ tʲ / _#
 rд > rˠ ʃ tʲ / _#
-// also before a vowel (beartach; Wikipedia: -rt is [ɾʃt̪])
+// also before a vowel (beartach; -rt is [ɾʃt̪])
 rt > rˠ ʃ t̪ / _{V}
 rт > rˠ ʃ tʲ / _{V}
 s > s̪
@@ -546,7 +544,6 @@ y = wai̯
 z = s̪ɛt̪
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = chilemeatair, cilemeatair
 m = mheatair, meatair
 cm = cheudameatair, ceudameatair

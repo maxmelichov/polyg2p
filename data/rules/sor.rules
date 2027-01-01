@@ -1,10 +1,9 @@
 // Somrai, Soumray, Sibine (Tandjilé, Chad).
-// Sources: French Wikipedia "Soumray" (each letter of the consonants and vowels with its sound, the tones); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it), for ch, ɨ, r̰ and n̰, which printed texts have.
-// ꞌy is ʔj, and ꞌ is ʔ before other letters too. r̰ is ɽ, n̰ ɲ, c t͡ʃ, j d͡ʒ, ch ʃ. ʌ, a vowel of the page, has no letter in the texts. First consonants with w or y after them are
-// rounded or palatal (tʷ tʲ in the page); they are written as two sounds. The tilde ã ĩ õ ũ is a nasal vowel.
-// The spelling hides tone (three levels, a rise and a fall); the few accents (à á ā) stand on some words only, the sources do not explain them, and they are dropped. No source for the stress.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Somrai", in the spelling of printed texts (mɨn, sɨr, wodɨ, mwaj, gɨnɨn̰ subu gɨ dii subu 33). No word for 0.
-// 0 is read in French; this is our choice, no source for the language says so.
+// ꞌy is ʔj, and ꞌ is ʔ before other letters too. r̰ is ɽ, n̰ ɲ, c t͡ʃ, j d͡ʒ, ch ʃ. ʌ, a vowel of the page, has no letter in the texts. First consonants with w
+// or y after them are rounded or palatal (tʷ tʲ in the page); they are written as two sounds. The tilde ã ĩ õ ũ is a nasal vowel.
+// The spelling hides tone (three levels, a rise and a fall); the few accents (à á ā) stand on some words only, the sources do not explain them, and they are
+// dropped. No source for the stress. No word for 0.
+// 0 is read in French; this is our choice.
 name = Somrai
 alias = soumray sibine somre sumray shibne sor-td
 script = Latn

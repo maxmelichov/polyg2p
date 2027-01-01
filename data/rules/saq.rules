@@ -1,8 +1,7 @@
 // Samburu (Kenya), the spelling of the Samburu Dictionary (SIL).
-// Sources: Wikipedia "Samburu language" (sounds after the same dictionary); D. L. Payne, "The Sounds of Maasai" (uoregon.edu): b d g j are
-// implosive in all Maa, also after a nasal, ng' ŋ, rr trilled, wu and yi strong w and y. Numbers: M. Dahlbacka in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// ng without the apostrophe is ŋɠ. The spelling does not show the tongue root or tone: e o i u are read as such. ɛ ɔ ɨ ʉ and tone marks of linguistic texts are read.
-// R. Vossen, "The Eastern Nilotes" (1982): r is a trill at the end of a word even where one r is written, n is m before p b.
+// ng without the apostrophe is ŋɠ. The spelling does not show the tongue root or tone: e o i u are read as such. ɛ ɔ ɨ ʉ and tone marks of linguistic texts are
+// read.
+// r is a trill at the end of a word even where one r is written, n is m before p b.
 // No stress mark: a tone language. Numbers: up to 99, 100, 200, 1000 and 2000; others in Swahili. Zero is the Swahili sifuri.
 name = Samburu
 alias = sampur saq-ke

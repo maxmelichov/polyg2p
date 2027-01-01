@@ -11,11 +11,9 @@
 //! (վեցերորդ vˈetsʰeɹortʰ) and a short list of adverbs and names. `ˌ` stands on every odd syllable (1st, 3rd, ...) up to
 //! but not including the penultimate.
 //!
-//! Schwa: Armenian writes no vowel in most consonant clusters. The insertion follows a syllable template
-//! worked out on Wiktionary's transcriptions (development split): an onset of one consonant (plus j) and a
-//! coda of falling sonority: գրտնակ ɡərtnˈak, պղնձարջասպ pəʀəndz-, ակնկալիք akənkalˈikʰ, համր hˈaməɹ, սառն sˈarən. A
-//! sibilant before a stop needs none at the start of a word (ստանալ), nor do the clusters of recent loans (պրոտոն,
-//! Ֆրանսիա). A root that begins with a schwa keeps it in a compound (լուսանկար lusanəkˈar).
+//! Schwa: Armenian writes no vowel in most consonant clusters. an onset of one consonant (plus j) and a coda of falling sonority: գրտնակ ɡərtnˈak, պղնձարջասպ
+//! pəʀəndz-, ակնկալիք akənkalˈikʰ, համր hˈaməɹ, սառն sˈarən. A sibilant before a stop needs none at the start of a word (ստանալ), nor do the clusters of recent
+//! loans (պրոտոն, Ֆրանսիա). A root that begins with a schwa keeps it in a compound (լուսանկար lusanəkˈar).
 //!
 //! Voicing: the letters բ դ գ ձ ջ are voiceless aspirates in a closed set of roots (հոգի hokʰˈi, կենդանի kentʰanˈi, մեջ
 //! mˈetʃʰ, օձ ˈotsʰ), listed below from general knowledge of the language; դ and ձ after ր are so by default (վարդ
@@ -276,7 +274,7 @@ pub fn word(lw: &str) -> String {
     read(lw, false)
 }
 
-/// Western Armenian (Beirut standard, as in Wiktionary's Western transcriptions): the two-way stop contrast.
+/// Western Armenian (Beirut standard): the two-way stop contrast.
 pub fn word_western(lw: &str) -> String {
     read(lw, true)
 }
@@ -309,9 +307,8 @@ const U_BEFORE_VOWEL: &[&str] = &[
     "այնու", "այսու", "լուանդ", "լուար", "մանագու", "նիկարագու", "նիքարակու", "նուակշոտ", "ռուանդ", "րուանտ", "ռուանտ", "վանուատ", "գուավա", "գուարանի", "կուավա", "կրուաս", "սեքսու", "սիտուաց", "մարիխու", "յուան", "հուան", "մենու", "նահու", "քուանշ", "անժու", "պուատ", "պուազ", "տասներկու", "երկու", "յագուար",
 ];
 
-/// The classical spellings Western Armenian is written in, turned into the reformed ones: իւ (ʏ, or iv before a vowel and
-/// at the end), եա, եօ (jo), էօ (œ), ոյ, յ- (h), final silent յ, օ, ւ for v, ու before a vowel for v. Sources: en.wikipedia "Classical Armenian
-/// orthography" (յու- hu, եօթը jotʰə, Էօժենի œʒeni), krapar.org "Armenian Alphabet" (յ h in initial position, Աստուած asdvadz).
+/// The classical spellings Western Armenian is written in, turned into the reformed ones: իւ (ʏ, or iv before a vowel and at the end), եա, եօ (jo), էօ (œ), ոյ, յ-
+/// (h), final silent յ, օ, ւ for v, ու before a vowel for v.
 fn classical(src: &mut Vec<char>) {
     let s = std::mem::take(src);
     let n = s.len();
@@ -391,7 +388,7 @@ fn read(lw: &str, west: bool) -> String {
             };
         }
     }
-    // արբանյակ keeps its b (Wiktionary, Eastern Armenian [ɑɾbɑnˈjɑk]); արբել, արբունք do not
+    // արբանյակ keeps its b; արբել, արբունք do not
     for (root, by) in ASPIRATED.iter().filter(|(root, _)| !west && !(*root == "^արբ" && w.starts_with("արբան"))) {
         let was = src.clone();
         respell(&mut src, root, by);
@@ -450,9 +447,8 @@ fn read(lw: &str, west: bool) -> String {
                 ph.push(("v", i));
                 "o"
             }
-            // ի before a vowel: a glide after a consonant, i + glide in the first syllable; -իա stays two syllables
-            // (nor do -իերեն, -իորեն and -իություն: բոսնիերեն bosnieɹˈen)
-            // a second member keeps its je, vo after the linking vowel: ամենաերկար, ամենաորակյալ (Y. Avetisyan, YSU Bulletin, Philology 2016/3)
+            // ի before a vowel: a glide after a consonant, i + glide in the first syllable; -իա stays two syllables (nor do -իերեն, -իորեն and -իություն: բոսնիերեն
+            // bosnieɹˈen) a second member keeps its je, vo after the linking vowel: ամենաերկար, ամենաորակյալ (YSU Bulletin)
             'ե' | 'ո' if !west && i >= 3 && FIRST_MEMBERS.iter().any(|f| f.chars().count() == i && w.starts_with(f)) => {
                 ph.push((if c == 'ե' { "j" } else { "v" }, i));
                 if c == 'ե' { "e" } else { "o" }
@@ -717,10 +713,8 @@ mod tests {
     }
 }
 
-/// Units in the Western spelling: hyw.wikipedia writes քմ, մմ, սմ, քկ and քիլոմեթր, մեթր, քիլոկրամ.
 const WESTERN_UNITS: &[(&str, &str)] =
     &[("քմ", "քիլոմեթր"), ("կմ", "քիլոմեթր"), ("մմ", "միլիմեթր"), ("սմ", "սանթիմեթր"), ("մ", "մեթր"), ("քկ", "քիլոկրամ"), ("կգ", "քիլոկրամ")];
-/// Titles before a name: en.wiktionary պարոն (պրն.), the notices of the daily Aztag (Տիկ., Տոքթ., Պր.).
 const WESTERN_TITLES: &[(&str, &str)] = &[("Պրն", "Պարոն"), ("պրն", "պարոն"), ("Պր", "Պարոն"), ("Տիկ", "Տիկին"), ("տիկ", "տիկին"), ("Տոքթ", "Տոքթոր"), ("տոքթ", "տոքթոր")];
 
 /// Western Armenian: units after a number and titles before a name written out, before the passes all languages share.
@@ -792,7 +786,7 @@ pub fn cardinal_western(n: u128) -> Vec<String> {
     cardinal(n).into_iter().map(|w| match w.as_str() { "միլիարդ" => "միլիառ".into(), "զրո" => "զերօ".into(), _ => w }).collect()
 }
 
-/// The signs in the Western spelling (տոլար, եւրօ: hyw.wikipedia).
+/// The signs in the Western spelling (տոլար, եւրօ).
 pub fn symbol_western(c: char) -> Option<&'static str> {
     match c {
         '$' => Some("տոլար"),

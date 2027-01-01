@@ -1,19 +1,14 @@
-// Pennsylvania German (Pennsylvania Dutch) in the German-based spelling of Buffington and Barba and its later forms. The
-// English-based spelling (Unsah Faddah, vi, tayklich) is another system and is not read.
-// Sources: the tables of vowels and consonants of ancest4.com/Tim ("Pennsylvania Dutch Dialect: Pronunciation", after
-// Buffington-Barba), Wikipedia "Pennsylvania Dutch language" (sounds against Standard German: b w, final n, st as ʃt, American r);
-// stress of the prefixes: Wikipedia "Standard German phonology". Numbers: M. Louden in E. Chan, Numeral
-// systems of the world, with the spelling of Wiktionary entries.
-// A vowel is long when it is doubled, has an h after it or stands before a single consonant inside the word; before a final
-// consonant it is short. final b d g are p t k; g between vowels is j; r is silent before a consonant and ɐ in the ending -er.
+// Pennsylvania German (Pennsylvania Dutch) in the German-based spelling of Buffington and Barba and its later forms. The English-based spelling (Unsah Faddah,
+// vi, tayklich) is another system and is not read.
+// A vowel is long when it is doubled, has an h after it or stands before a single consonant inside the word; before a final consonant it is short. final b d g
+// are p t k; g between vowels is j; r is silent before a consonant and ɐ in the ending -er.
 // What the spelling does not show: a long vowel before one final consonant (Buffington-Barba rely on Standard German).
-// 6 are read in English; this is our choice, no source for the language says so.
+// 6 are read in English; this is our choice.
 name = Pennsylvania German
 alias = pennsylvania-dutch
 script = Latn
 thousands = ,
 numbers = en
-gold = pdc_latn_broad
 
 [classes]
 V = a e i o u ə
@@ -156,7 +151,7 @@ de der die dem des en un in im em is vun fer mit mer se es ihr ich
 [words]
 // zero is the word of Standard German
 null nˈʊl
-// no source at hand for the sound of the word: spelled so on the Wikipedia in this dialect, stress and long o as in Standard German
+// no source at hand for the sound of the word: spelled
 million mɪljˈoːn
 millione mɪljˈoːnə
 
@@ -192,7 +187,6 @@ millione mɪljˈoːnə
 90: [>%u> un ]neinzich
 100: hunnert[ >>]
 200: << hunnert[ >>]
-// written by its sound, daːsənt in Louden's list
 1000: dasənt[ >>]
 2000: << dasənt[ >>]
 1000000: een million[ >>]

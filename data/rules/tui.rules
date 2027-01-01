@@ -1,9 +1,8 @@
 // Tupuri (Toupouri; Chad, Cameroon), Latin alphabet.
-// Source, read 2026-12-23: https://fr.wikipedia.org/wiki/Toupouri_(langue), "Écriture": a sound for every letter, long vowels doubled, tilde for nasal vowels, four tones: acute high, macron mid-high, grave mid-low, diaeresis low.
 // ŋ without g is read ŋ (it stands in the number words). Most text has no tone marks; what is not marked is not shown.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Tupari-Adamawa.htm (S. Ruelland), spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. tí after a hundred or thousand is our guess, made after the teens.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. tí after a hundred or thousand is our guess, made after the teens.
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 20,001 would sound like 21,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Tupuri
 alias = toupouri tupuri

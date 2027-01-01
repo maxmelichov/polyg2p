@@ -1,12 +1,11 @@
-// Kouya (Sokuya; Côte d'Ivoire), the practical spelling of the languages of Côte d'Ivoire (Institut de Linguistique Appliquée, 1979 and 1996), which was made for all of them;
-// no page on Kouya itself with its alphabet was found.
-// Sources: French Wikipedia "Orthographe pratique des langues ivoiriennes" (value of every letter, the signs for tone);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Kouya" (P. Saunders), in IPA; the words found in texts are spelled as there ("-zakpa kugbua lɛ -mnʋa" fourteen).
+// Kouya (Sokuya; Côte d'Ivoire), the practical spelling of the languages of Côte d'Ivoire, which was made for all of them; no page on Kouya itself with its
+// alphabet was found.
 // c j are c ɟ, bh ɓ, ɩ ʋ ɪ ʊ. A vowel + n is nasal. Double vowels are long.
-// Kouya has four level tones (number list): high, mid-high, mid-low, low. Before the word ' is high and - low; the two middle ones have no sign. A sign after the word is the
-// end of a glide. The tone goes on the first vowel.
-// Numbers go by fives, twenties and two hundreds; the source gives 1 to 100, 200, 1000 and 2000. ya after a twenty is given for 21 to 30 and is also taken after two hundreds.
-// 0 and the numbers above 8,000 are read in French; this is our choice, no source for the language says so.
+// Kouya has four level tones (number list): high, mid-high, mid-low, low. Before the word ' is high and - low; the two middle ones have no sign. A sign after the
+// word is the end of a glide. The tone goes on the first vowel.
+// Numbers go by fives, twenties and two hundreds; the source gives 1 to 100, 200, 1000 and 2000. ya after a twenty is given for 21 to 30 and is also taken after
+// two hundreds.
+// 0 and the numbers above 8,000 are read in French; this is our choice.
 name = Kouya
 alias = sokuya kuya-kyf
 script = Latn

@@ -1,10 +1,5 @@
 // Venda (Tshivenḓa), standard orthography.
-// Source: Wikipedia "Venda language" (letters, phonology).
-// Not in the spelling: tone. e and o are written ɛ ɔ.
-// Numbers: 1 to 10 as on the page "Dzinomboro" of the Venda Wikipedia (rathi, sumbe, malo, ṱahe; Chan's "Numeral
-// Systems of the World's Languages" (Numeralbank copy), "Venda" (M. J. Mafela), has ṱhanu na nthihi … for 6 to 9),
-// the tens and hundreds as in Chan; maḓana mavhili, mavunḓu a ṱahe, milioni in the Venda Wikipedia. From 10⁹ on the
-// digits are read.
+// Not in the spelling: tone. e and o are written ɛ ɔ. From 10⁹ on the digits are read.
 name = Venda
 alias = ven ve-za tshivenda
 script = Latn
@@ -174,7 +169,7 @@ cm = senthimitha
 mm = milimitha
 kg = khilogireme
 km/h = khilomitha nga awara
-// km² m² cm²: Department of Basic Education, mathematics glossary, "area" (lwimilinks.sadilar.org)
+// km² m² cm²: Department of Basic Education, mathematics glossary, "area"
 km² = tshikwea tsha khilomitha
 m² = tshikwea tsha mithara
 cm² = tshikwea tsha sentimitha

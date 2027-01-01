@@ -1,12 +1,10 @@
 // Mòcheno (Bernstolerisch, Fersentalerisch), the Bavarian dialect of the Fersina valley in Trentino.
-// Source: A. R. Rowley, "Deskriptive Grammatik des Deutsch-Fersentalerischen (Mòcheno)", part II (phonetics, phonology and the
-// proposal for the spelling, letter by letter), University Library Frankfurt.
-// A vowel is short before a doubled consonant, before ch sch ng and before a cluster, elsewhere long; a in weak syllables and
-// weak e are ɐ and ə; an apostrophe after a long vowel or a diphthong makes it nasal (mai' mãɪ); p t k have no breath, kh is the
-// affricate; s is voiced before a vowel at the start of the word and after a long vowel or a diphthong.
-// What the spelling does not show: the retracted s of sp st sk (a sound between s and ʃ, written s here), the long i e o u of some
-// words before r and a consonant (birt, port), the centralised short vowels of Palai and Eichleit, stress in Italian loans.
-// Digits are read in Italian; this is our choice, no source for the language says so.
+// A vowel is short before a doubled consonant, before ch sch ng and before a cluster, elsewhere long; a in weak syllables and weak e are ɐ and ə; an apostrophe
+// after a long vowel or a diphthong makes it nasal (mai' mãɪ); p t k have no breath, kh is the affricate; s is voiced before a vowel at the start of the word and
+// after a long vowel or a diphthong.
+// What the spelling does not show: the retracted s of sp st sk (a sound between s and ʃ, written s here), the long i e o u of some words before r and a consonant
+// (birt, port), the centralised short vowels of Palai and Eichleit, stress in Italian loans.
+// Digits are read in Italian; this is our choice.
 name = Mòcheno
 alias = mocheno bernstolerisch bersntolerisch fersentalerisch
 script = Latn

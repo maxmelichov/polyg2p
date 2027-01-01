@@ -1,13 +1,16 @@
-// San Luis Temalacayuca Popoloca (Ngíwà; Puebla, Mexico) in the spelling of the grammar of its sounds, which printed texts share but for the signs of nasality and tone: tt = [tʲ] (palatal t),
-// ch = [t͡ʃ], chr = [ʈ͡ʂ], x = [ʃ], xr = [ʂ] (also a trill), j = [h], ' = [ʔ], y = [j], kw; o and u are one sound of the language, from [u] to [o], read as written.
+// San Luis Temalacayuca Popoloca (Ngíwà; Puebla, Mexico) in the spelling of the grammar of its sounds, which printed texts share but for the signs of nasality
+// and tone: tt = [tʲ] (palatal t), ch = [t͡ʃ], chr = [ʈ͡ʂ], x = [ʃ], xr = [ʂ] (also a trill), j = [h], ' = [ʔ], y = [j], kw; o and u are one sound of the
+// language, from [u] to [o], read as written.
 // After n: nd ndd ng ngw voiced; ts ch chr are voiced too though the letters stay; not before j: a stop + j is aspirated here (tj = [tʰ], nkj = [ŋkʰ]).
-// Nasal vowels: a hook (ą), or in printed texts an n that closes the syllable, since only ' y w can close one. ku before a vowel, the way of printed texts, is read as kw.
-// Three tones: á high, à or a line below low, no mark = middle, with no sign here but beside another tone in a long vowel. V' ends a syllable with no tone of its own.
+// Nasal vowels: a hook (ą), or in printed texts an n that closes the syllable, since only ' y w can close one. ku before a vowel, the way of printed texts, is
+// read as kw.
+// Three tones: á high, à or a line below low, no mark = middle, with no sign here but beside another tone in a long vowel. V' ends a syllable with no tone of its
+// own.
 // Hidden by printed texts: most tones, and tt, which they write t. Stress falls on the syllable with the last mora but one; not marked.
-// Source: S. Nakamoto, "El hombre que resucitó a su esposa" (Tlalocan 21, 2017; in Spanish: "Esbozo fonológico", sounds with their letters; the text in this spelling).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18;
-// https://ebible.org/details.php?id=pps), put together by the same pattern. 50 is yuukante in Luke 9:14 and John 8:57, elsewhere Spanish (cincuenta), as 99 is (noventa y nueve), which
-// is formed here like 84. 36 and 38 are also níi ite ko ... there, three tens and the unit. 13, 17 and 19 are formed like 14 and 18. Hundreds and thousands are Spanish. Zero is Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 11:3, 13:18), put
+// together by the same pattern. 50 is yuukante in Luke 9:14 and John 8:57, elsewhere Spanish (cincuenta), as 99 is (noventa y nueve), which is formed here like
+// 84. 36 and 38 are also níi ite ko ... there, three tens and the unit. 13, 17 and 19 are formed like 14 and 18. Hundreds and thousands are Spanish. Zero is
+// Spanish.
 name = San Luis Temalacayuca Popoloca
 alias = ngiwa-temalacayuca popoloca-temalacayuca pps-mx
 script = Latn

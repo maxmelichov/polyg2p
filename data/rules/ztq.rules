@@ -1,10 +1,7 @@
-// Quioquitani-Quierí Zapotec (Oaxaca, Mexico): ch = [t͡ʃ], dx = [d͡ʒ], x = [ʃ], zh = [ʒ], ts, dz, j = [h], ñ = [ɲ], kw gw = [kʷ ɡʷ], ë = [æ]; a doubled vowel is laryngealised
-// (creaky, [a̰]), not long; y after a consonant makes it palatal (ky, ly, sty).
+// Quioquitani-Quierí Zapotec (Oaxaca, Mexico): ch = [t͡ʃ], dx = [d͡ʒ], x = [ʃ], zh = [ʒ], ts, dz, j = [h], ñ = [ɲ], kw gw = [kʷ ɡʷ], ë = [æ]; a doubled vowel is
+// laryngealised (creaky, [a̰]), not long; y after a consonant makes it palatal (ky, ly, sty).
 // The spelling hides: tone, of which there are four (high, low, low rising, mid rising); it is not written and not shown. Stress is not described: no mark.
-// Sources: M. Ward, "A focus particle in Quioquitani Zapotec" (1987: all sounds with their letters, the doubled vowels, tones); fr.wikipedia "Zapotèque de Quioquitani-Quierí" (the
-// same in IPA).
-// Numbers by twenties, 1 to 30, the tens, 100, 200, 1000, 2000: Numeralbank copy of Chan's "Numeral Systems of the World's Languages",
-// "Quioquitani Zapotec", in this spelling; others in Spanish. Zero is Spanish.
+// Others in Spanish. Zero is Spanish.
 name = Quioquitani Zapotec
 alias = zapoteco-quioquitani quieri ztq-mx
 script = Latn

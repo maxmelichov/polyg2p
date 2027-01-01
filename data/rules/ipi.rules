@@ -1,7 +1,6 @@
 // Ipili (Porgera and Paiela, Enga Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Ipili language" (five vowels, thirteen consonants p t k mb nd nj ŋɡ m n s l y w; vowel harmony; perhaps tones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Ipili" (T. and J. Borchard,
-// F. Ingemann: the count along the body, prenasalised stops, l as ɭ).
-// b d g and j occur only as mb nd ng nj: a nasal and a voiced stop. ng is ŋɡ. ŋ is written in loanwords (kiŋi). Tone and stress are not described well enough to be marked.
+// b d g and j occur only as mb nd ng nj: a nasal and a voiced stop. ng is ŋɡ. ŋ is written in loanwords (kiŋi). Tone and stress are not described well enough to
+// be marked.
 // Numbers: points of the body to 29, tens to ninety; how units join the tens from thirty on is not in the source: in Tok Pisin.
 name = Ipili
 alias = ipili

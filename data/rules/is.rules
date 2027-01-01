@@ -1,18 +1,11 @@
 // Icelandic, standard (southern) pronunciation: unaspirated stops inside a word, preaspiration, hv = kv.
-// Sources: Eiríkur Rögnvaldsson, "A Short Overview of the Icelandic Sound System" (SÍM 2020, CC BY 4.0, with the
-// Icelandic Pronunciation Dictionary, https://github.com/grammatek/iceprondict). Number words: Unicode CLDR.
-// Notation: p t c k are voiceless unaspirated, ʰ is aspiration, h before a stop preaspiration; l̥ m̥ n̥ ŋ̥ r̥ voiceless;
-// au = øy (also written œi, œy). Double sonorants and fricatives are written long.
-// The spelling does not show the boundary inside a compound (vowel length, aspiration and the clusters stop there):
-// the first section puts `·` before the second members H1, H2 and after the first members P1, P2, and wherever h or þ
-// stands inside a word.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// Notation: p t c k are voiceless unaspirated, ʰ is aspiration, h before a stop preaspiration; l̥ m̥ n̥ ŋ̥ r̥ voiceless; au = øy (also written œi, œy). Double
+// sonorants and fricatives are written long.
 name = Icelandic
 months = janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember
 today = er var
 alias = isl ice is-is
 script = Latn
-gold = isl_latn_broad
 decimal = komma
 minus = mínus
 dot = punktur
@@ -322,10 +315,8 @@ til tʰɪːl
 frá frauː
 með mɛːð
 því θviː
-// Read as if spelled this way: · a boundary inside the word, κ τ φ aspirated, λ long l, ł tl, ʟ ν l and n without a t before them, ϕ f, k for the g
-// of loans. Words of the Icelandic Pronunciation Dictionary for Language Technology (CC BY 4.0) the rules misread, by tools/is_respell.py;
-// its held-out fifth is not here.
-// begin of respelled words
+// Read as if spelled this way: · a boundary inside the word, κ τ φ aspirated, λ long l, ł tl, ʟ ν l and n without a t before them, ϕ f, k for the g of loans.
+// Words of the Icelandic Pronunciation Dictionary for Language Technology the rules misread
 afganistans = aϕganistans
 afhjúpað = avhjúpað
 aflandsfélög = afʟandsfélög
@@ -2879,15 +2870,14 @@ yfirþjálfari = yfirþjálf·ari
 100: hundrað[ >%and>]
 200: <%n< hundruð[ >%and>]
 1000: þúsund[ >%and>]
-// years count the hundreds: nítján hundruð níutíu og fimm (CLDR, spellout-numbering-year); 2000 is tvö þúsund again
+// years count the hundreds: nítján hundruð níutíu og fimm; 2000 is tvö þúsund again
 1100/100: <%m< hundruð[ >%and>]
 2000: <%n< þúsund[ >%and>]
 1000000: ein milljón[ >%and>]
 2000000: <%f< milljónir[ >%and>]
 1000000000: einn milljarður[ >%and>]
 2000000000: << milljarðar[ >%and>]
-// og before the last group: hundrað og fimm, hundrað tuttugu og fimm, hundrað og tuttugu
-// the day of a date (Wiktionary, "Icelandic ordinal numbers"): hann kom sautjánda júní, í dag er sautjándi júní
+// og before the last group: hundrað og fimm, hundrað tuttugu og fimm, hundrað og tuttugu the day of a date: hann kom sautjánda júní, í dag er sautjándi júní
 %day
 1: fyrsta
 2: annan
@@ -3038,7 +3028,6 @@ y = ʏfsɪlɔn ɪː
 z = sɛːta
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kílómetri, kílómetrar
 m = metri, metrar
 cm = sentimetri, sentimetrar

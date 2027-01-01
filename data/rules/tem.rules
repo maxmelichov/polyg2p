@@ -1,11 +1,8 @@
 // Temne (Kʌthemnɛ, Sierra Leone), the standard spelling (ʌ or ȧ, ə ɛ ɔ ŋ, th gb kp sh ch).
-// Sources: Wikipedia "Temne language" (sounds, alphabet); Kanu and Tucker 2010, "Temne", Journal of the IPA 40 (the letters have their
-// IPA values except y = [j] and th = the dental stop; the tones are not written in everyday texts). Numbers: Chan's "Numeral Systems of the World's Languages",
-// "Themne", first list (Kərata dialect, up to 100,000), in the spelling of the texts.
 // th = [t̪], t is the alveolar stop, gb = [ɡ͡b]. The tones are not guessed.
-// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron ("Themne" in Hartell (ed.), "Alphabets of Africa", UNESCO 1993; French Wikipedia "Temné").
+// Marked ones are read: ˥ acute, ˩ grave, ˥˩ circumflex, ˩˥ caron ("Themne" in Hartell (ed.), "Alphabets of Africa").
 // Numbers: parts are set side by side, as in the listed ones; no words for zero and a million were found.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Temne
 alias = themne timne
 script = Latn

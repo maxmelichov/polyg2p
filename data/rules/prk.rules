@@ -1,11 +1,8 @@
 // Parauk Wa (Shan State in Myanmar, Yunnan) in the Wa Bible orthography, the base of the spelling of Wa State.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Wa_language, table "Wa Bible Orthography": a sound for every letter and group: b d j g are mb nd ɲɟ ŋɡ, with h breathy (bh dh jh gh); ph th ch kh aspirated; mh nh nyh ngh rh lh yh
-// breathy; v v, vh f vʱ; x ʔ; ee ɯ, eu ɤ, aw ɔ, ie ɛ; e is e or ei, o is o or ou, au is aɯ or au, ui is ui or ɯi: the first is given, au as aɯ beside ao au.
 // b d g at the end of a word (Cub, Vax beside Phuk) are p t k, which the page does not say: Wa has no nasal or voiced stop there. h at the end is h.
 // Wa has no tone; the breathy voice of the vowel is shown on the consonant as in the table.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Parauk.htm (Yan Qixiang), in IPA there, spelled with these letters here: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 as tens and
-// unit and what follows a hundred side by side are our guess. No word for zero was found.
-// 0 is read in Burmese; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 as tens and unit and what follows a hundred side by side are our guess. No word for zero was found.
+// 0 is read in Burmese; this is our choice.
 name = Wa
 alias = parauk wa-parauk va
 script = Latn

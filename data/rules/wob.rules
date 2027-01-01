@@ -1,9 +1,7 @@
 // Northern Wè (Wobé; Côte d'Ivoire), the practical spelling of the languages of Côte d'Ivoire.
-// Sources: French Wikipedia "Wobé (langue)" (alphabet, tone signs with examples) and "Orthographe pratique des langues ivoiriennes" (value of every letter, the signs for tone);
-// Wikipedia "Wobé language" (sounds, tones); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Northern Wè (Wobe)" (V. Hofer), with its tones written as signs.
-// c j are c ɟ, ɩ ʋ ɪ ʊ. A vowel + n is nasal. Double vowels are written as long; Wikipedia hears them as two vowels.
-// Tone signs: " before the word very high, ' high, - low, no sign mid; - after the word very low, another sign after it the end of a glide.
-// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+// c j are c ɟ, ɩ ʋ ɪ ʊ. A vowel + n is nasal. Double vowels are written as long.
+// Tone signs: " before the word very high, ' high, - low, no sign mid; - after the word very low, another sign after it the end of a glide. 0 and the numbers
+// from a million on are read in French; this is our choice.
 name = Northern Wè
 alias = wobe we-northern ouobe
 script = Latn

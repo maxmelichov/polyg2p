@@ -1,12 +1,8 @@
 // Mamara Senoufo (Minyanka, Mamara; Mali, Burkina Faso), the alphabet of the national languages of Mali.
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Minyanka" (the sound of each letter; doubled vowels long, vowel + n nasal but for e and o, palatalised py ky fy; the older
-// letters è ò ny); French Wikipedia "Mamara" (alphabet of 1993 with ɛ ɔ ɲ ŋm gh); G. Manessy's collection "Langues voltaïques", chapter "Le mambar" (in French: g between
-// vowels weakens to ɣ and further to a glottal stop, k and x are one sound in some places).
 // gh is ɣ; xh (writers use it, no table has it) is read like x. è ò are e o with a low tone here, not the ɛ ɔ of the older spelling.
 // Tone (high, low) is hardly ever written: a written acute is ˥, a grave ˩, nothing is guessed.
-// Numbers: D. Brubaker in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Mamara Senoufo", in the spelling of French Wikipedia (nigin, shuun): by twenties, with words for 200 and 400
-// (1000 = twice 400 and 200). The Wikipedia list counts by tens (kɛlɛɛ shuun 20) and has other words for 8, 9, 100 and 1000.
-// 0 and the numbers above 4,000 are read in French; this is our choice, no source for the language says so.
+// Numbers: by twenties, with words for 200 and 400 (1000 = twice 400 and 200).
+// 0 and the numbers above 4,000 are read in French; this is our choice.
 name = Mamara Senoufo
 alias = minyanka mamara miniyanka
 script = Latn

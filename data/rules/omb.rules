@@ -1,8 +1,9 @@
 // North-East Ambae (Ambae, Vanuatu), the mission spelling, in which g is k, k is ŋɡ and q is ŋɡʷ.
-// Source: C. Hyslop, The Lolovoli dialect of the North-East Ambae language, Vanuatu (2001, Pacific Linguistics 515), §2.3 orthography, §2.4 sounds, §2.6.2 stress.
-// r is mostly a tap (ɾ). b is mb, d nd (texts also write mb nd, read the same), v β, ng ŋ (older n with a bar), mw labialised, j tʃ in loans (§2.8.1). Stress on the last syllable but one.
+// r is mostly a tap (ɾ). b is mb, d nd (texts also write mb nd, read the same), v β, ng ŋ (older n with a bar), mw labialised, j tʃ in loans (§2.8.1). Stress on
+// the last syllable but one.
 // Not in the spelling: the last vowel of many words is not pronounced in connected speech; it is written here as spelt.
-// Numbers: §4.9 and table 4.25 of the same book (forms used before and after nouns), domwagi "plus" before units, avigi before what follows a hundred or thousand.
+// Numbers: §4.9 and table 4.25 of the same book (forms used before and after nouns), domwagi "plus" before units, avigi before what follows a hundred or
+// thousand.
 // Zero is Bislama siro.
 name = East Ambae
 alias = lolovoli northeast-ambae aoba omba

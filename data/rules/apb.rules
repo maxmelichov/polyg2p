@@ -1,9 +1,6 @@
 // Sa'a and Ulawa (south Malaita, Ulawa, Uki; Solomon Islands). ' is the glottal stop, doubled vowels are long.
-// Sources: W. G. Ivens, Dictionary and Grammar of the Language of Sa'a and Ulawa (1918), "The alphabet": mw, ng as in "sing", older q is pw, d without a nasal (nearest to dr)
-// and ch before i, r and l both distinct; Wikipedia "Saʼa language" (phonemes); a sound chart of Ulawa in Chan's "Numeral Systems of the World's Languages"
-// (Numeralbank copy), "Sa'a".
 // Not in the spelling: older books leave the glottal stop out. No description of word stress was found, so none is written.
-// Numbers: the list of J. Ashley on the same page. The rest after hundreds and thousands is joined with mwana as after ten. Zero is Pijin siro.
+// Numbers: the rest after hundreds and thousands is joined with mwana as after ten. Zero is Pijin siro.
 name = Sa'a
 alias = apae-aa ulawa
 script = Latn

@@ -1,9 +1,7 @@
 // Sipakapense (Guatemala, San Marcos), the spelling of the Academia de Lenguas Mayas de Guatemala.
-// Sources: French Wikipedia "Sipakapense" (letters with IPA) and Wikipedia "Sipakapense language" (sounds); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words
-// with IPA after Barrett 1999 and Tema Bautista 2005, final aspiration, voiceless finals, final stress in the K'ichean languages, glottal stop before a first vowel);
-// numbers: Academia de Lenguas Mayas de Guatemala, Gramática normativa del idioma Sipakapense, section 3.4.2 (almg.org.gt).
-// p t k q are aspirated at the end of a word and before a consonant (xtqpxoj [ʃtʰqʰpʰʃoχ]); w y l r are voiceless at the end of a word. Stress on the last syllable. The dropped vowels of this language are not written, so the clusters are read as they stand.
-// Numbers: 1 to 100, the rest after the twenty (juwinaq jun 21, kawinaq lajuj 50); above 100 the Spanish words, as speakers use them (Chan's "Numeral Systems of the World's Languages", "Sipakapenese").
+// p t k q are aspirated at the end of a word and before a consonant (xtqpxoj [ʃtʰqʰpʰʃoχ]); w y l r are voiceless at the end of a word. Stress on the last
+// syllable. The dropped vowels of this language are not written, so the clusters are read as they stand.
+// Numbers: 1 to 100, the rest after the twenty (juwinaq jun 21, kawinaq lajuj 50); above 100 the Spanish words, as speakers use them.
 // Zero, per cent, units and letter names are the Spanish ones.
 name = Sipakapense
 alias = sipacapense sipakapa

@@ -1,8 +1,6 @@
 // Martu Wangka (Jigalong and the Western Desert, Western Australia).
-// Sources: J. Marsh, "Martu Wangka - English dictionary" (1992; archive.org rosettaproject_mpj_ortho-1): alphabet and pronunciation guide, stress almost always on the first syllable;
-// J. Marsh, "Mantjiltjara phonology" (1969; rosettaproject_mpj_phon-1): rr is a flap between vowels and a trill elsewhere; Wikipedia "Martu Wangka dialect".
 // j is the palatal stop, much like English j; p t k are written voiceless, inside a word they sound almost like b d g.
-// Numbers: 1 and 2 have words, 3 to 7, 100 and 1000 are the English loans given by A. Burgman in E. Chan, "Numeral Systems of the World's Languages"; the rest is read in English.
+// Numbers: 1 and 2 have words, 3 to 7, 100 and 1000 are the English loans given; the rest is read in English.
 name = Martu Wangka
 alias = martu-wangka manyjilyjarra kartujarra
 script = Latn

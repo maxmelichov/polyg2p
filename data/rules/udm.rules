@@ -1,13 +1,9 @@
-// Udmurt, standard, Cyrillic. д т з с н л are palatal before е ё и ю я ь; ӥ and э are used after plain ones. ы is [ɯ],
-// ӧ [ɘ], э/е [ɛ]. Obstruents assimilate in voice to the next one, final stops are voiceless. Stress is on the last syllable;
-// imperatives (first syllable: кошке "go!", but "he goes" on the last) and verbs after the negative verb (ум мынэ) are spelled like other
-// forms and are not found (Алатырев, Краткий грамматический очерк удмуртского языка, § 13, § 50, www.philol.msu.ru/~otipl; Карпова 2014,
-// philology-journal.ru/article/phil20140627).
-// Sources: Wikipedia "Udmurt language" (after Winkler 2001), Wiktionary number list, Chan, Numeral Systems.
-// gold for the evaluation: IPA of the English Wiktionary, not in the WikiPron set (see docs/results/udm.md).
+// Udmurt, standard, Cyrillic. д т з с н л are palatal before е ё и ю я ь; ӥ and э are used after plain ones. ы is [ɯ], ӧ [ɘ], э/е [ɛ]. Obstruents assimilate in
+// voice to the next one, final stops are voiceless. Stress is on the last syllable; imperatives (first syllable: кошке "go!", but "he goes" on the last) and
+// verbs after the negative verb (ум мынэ) are spelled like other forms and are not found (Алатырев, Краткий грамматический очерк удмуртского языка, § 13, § 50,
+// www.philol.msu.ru/~otipl; Карпова 2014, philology-journal.ru/article/phil20140627).
 name = Udmurt
 script = Cyrl
-gold = wikt_udm
 decimal = запятой
 minus = минус
 

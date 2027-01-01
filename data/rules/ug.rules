@@ -1,11 +1,9 @@
-// Uyghur (standard, Ürümqi norm), reformed Arabic script, which writes every vowel. Written from published descriptions:
-// en.wikipedia.org/wiki/Uyghur_phonology (Hahn 1991, 1998 cited there).
-// Broad transcription. Not written: the back allophone ɯ of ى, devoiced high vowels, the lenition of syllable-final
-// stops (k -> ç, q -> χ) and the r dropped in casual speech. ئ is a glottal stop at the start of a syllable.
+// Uyghur (standard, Ürümqi norm), reformed Arabic script, which writes every vowel.
+// Broad transcription. Not written: the back allophone ɯ of ى, devoiced high vowels, the lenition of syllable-final stops (k -> ç, q -> χ) and the r dropped in
+// casual speech. ئ is a glottal stop at the start of a syllable.
 name = Uyghur
 alias = uig uyghur ug-cn ug-arab
 script = Arab
-gold = uig_arab_broad
 decimal = پۈتۈن
 thousands = ,
 minus = مىنۇس
@@ -89,8 +87,7 @@ g = گرام
 t = توننا
 
 [num]
-// Source: Zhao Xiangru and Zhu Zhining (1985) in E. Chan, "Numeral Systems of the World's Languages", "Uighur" (1 to 2000); zero: English Wiktionary. The words from a million on are loans, the
-// ordinals are by rule.
+// The words from a million on are loans, the ordinals are by rule.
 %cardinal
 0: نۆل
 1: بىر

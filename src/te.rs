@@ -122,7 +122,7 @@ const CFG: Cfg = Cfg { base: indic::TELU, inh: "a", cons, vowel, voicing: false,
 pub fn word(lw: &str) -> String {
     // ౘ ౙ are the dental affricates; both are read as t͡s and the sounds of ౙ voiced afterwards
     let w = lw.replace(['ౘ', 'ౙ'], "\u{0C29}");
-    // ర్ర is the trill r (not a long flap), ళ్ల a long ɭ (the gold's reading)
+    // ర్ర is the trill r (not a long flap), ళ్ల a long ɭ
     let ph = dravid::word(&w, &CFG).replace("ɾː", "r").replace("ɭl", "ɭː");
     if !lw.contains('ౙ') {
         return ph;

@@ -1,8 +1,8 @@
 // Apurinã (Purus river, Amazonas, Brazil), Arawakan.
-// u = [ɨ], x = [ʃ], ts = [t͡s], tx = [t͡ʃ], nh = [ɲ], r = [ɾ], y = [j], w = [w]; tilde = nasal; doubled vowels are long. Published texts write i and u for y and w beside a vowel: i, u between vowels are read [j w].
-// Hidden: stress, and the last vowel after a voiceless consonant is whispered in quick speech.
-// Source: https://pt.wikipedia.org/wiki/L%C3%ADngua_apurin%C3%A3 (sounds and letters, after Facundes 2000). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Apurina.htm: words for one and two, sums of them up to
-// five; "when they need to count more over 5 they use the numbers from Portuguese".
+// u = [ɨ], x = [ʃ], ts = [t͡s], tx = [t͡ʃ], nh = [ɲ], r = [ɾ], y = [j], w = [w]; tilde = nasal; doubled vowels are long. Published texts write i and u for y and
+// w beside a vowel: i, u between vowels are read [j w].
+// Hidden: stress, and the last vowel after a voiceless consonant is whispered in quick speech. Numbers: words for one and two, sums of them up to five; "when
+// they need to count more over 5 they use the numbers from Portuguese".
 name = Apurinã
 alias = apurina ipurina popukare
 script = Latn

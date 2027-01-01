@@ -1,8 +1,8 @@
 // Casiguran Dumagat Agta (Aurora, Philippines), Latin spelling.
-// Sources: T. and J. Headland, A Dumagat (Casiguran)-English Dictionary (1974), sounds and spelling (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_dgc_phon-1); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Casiguran Dumagat Agta".
-// é is ɨ (not stress), ë ɛ, ö ɔ, e and o are close. The glottal stop is written only as a hyphen after a consonant: every word that begins or ends in a vowel has one there, and so have two vowels in a row; all are added.
+// é is ɨ (not stress), ë ɛ, ö ɔ, e and o are close. The glottal stop is written only as a hyphen after a consonant: every word that begins or ends in a vowel has
+// one there, and so have two vowels in a row; all are added.
 // Stress is on the last syllable, on the one before in words that end in two consonants and a vowel.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// 0 is read in Tagalog; this is our choice.
 name = Casiguran Dumagat Agta
 alias = casiguran-agta dumagat-casiguran dgc-ph
 script = Latn

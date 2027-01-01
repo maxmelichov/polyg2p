@@ -1,11 +1,11 @@
 // Ngäbere (Ngäbe, Guaymí; Panama and Costa Rica).
 // ä = [ɔ], ö = [ɤ], ü = [ɯ]; ng = [ŋ], ngw = [ŋʷ], kw = [kʷ], gw = [ɡʷ]; ch = [t͡ʃ]; y = [d͡ʒ]; j = [h]; ñ = [ɲ]. Inside a word t k kw are voiced: [d ɡ ɡʷ].
 // A vowel with n before a consonant or at the end of the word is a nasal vowel. c q p v x z only in loans.
-// Hidden: b d g r also have soft forms [β ð ɣ ɾ], where is not said (r is written [ɾ], the others as stops); a nasal vowel is written with n after m n as well (mun, nun against ma, ni). Tone: none described.
+// Hidden: b d g r also have soft forms [β ð ɣ ɾ], where is not said (r is written [ɾ], the others as stops); a nasal vowel is written with n after m n as well
+// (mun, nun against ma, ni). Tone: none described.
 // Stress: mostly the last syllable but one, with many exceptions that the spelling does not show.
-// Sources: es.wikipedia "Idioma ngäbe" (in Spanish: alphabet of the Panama law of 2010); Wikipedia "Ngäbere" (letters with sounds, voicing, nasal vowels, stress).
-// Numerals: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Ngabere-Guaymi" (IPA, put into the spelling): the bare stems; in speech they take a
-// prefix for the class of the thing counted (three people nimä), which digits cannot show. By twenties to 99. Zero is Spanish; siento and mili are loans of the language.
+// Numerals: the bare stems; in speech they take a prefix for the class of the thing counted (three people nimä), which digits cannot show. By twenties to 99.
+// Zero is Spanish; siento and mili are loans of the language.
 name = Ngäbere
 alias = ngabere guaymi gym-pa
 script = Latn

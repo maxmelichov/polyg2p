@@ -1,19 +1,14 @@
-// Muscogee (Creek, Seminole) in the traditional spelling of 1853: v = short a, a = long, e = short i, ē = long, u = short o,
-// r = [ɬ], c = [t͡ʃ], i = [ej], ue = [ʊj], vo = [əw]. o writes the long and the short vowel: long here in an open syllable
-// that is not the first or the last sound of the word.
+// Muscogee (Creek, Seminole) in the traditional spelling of 1853: v = short a, a = long, e = short i, ē = long, u = short o, r = [ɬ], c = [t͡ʃ], i = [ej], ue =
+// [ʊj], vo = [əw]. o writes the long and the short vowel: long here in an open syllable that is not the first or the last sound of the word.
 // p t c k f s are voiced between vowels and after l m n w y before a vowel: efēke [ivˈiːɡi].
 // Short vowels are lax [ɪ ə ʊ] in closed syllables and next to t c s r l n. k is [q ɢ] after o.
-// Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot:
-// Mvskoke, hvcetekv with the stress on the last syllable, nake on the first.
-// Sources: Wikipedia "Muscogee language". Number words: Chan's "Numeral Systems of the
-// World's Languages" (Numeralbank copy), "Muskogee (Creek)" (J. Martin), to 2000. The rule for the stress is written
-// from general knowledge and checked against the dev part of mus_wikt.
+// Stress (the last high pitch): feet from the left, light-light or light-heavy or heavy; the head of the last foot: Mvskoke, hvcetekv with the stress on the last
+// syllable, nake on the first.
 name = Muscogee
 alias = creek muskogee seminole
 script = Latn
 thousands = ,
 numbers = en-us
-gold = mus_wikt
 status = indicative
 apostrophe = ʼ
 
@@ -51,7 +46,7 @@ e > i
 o > oː
 o > o / #_ | _# | _{X}{X}
 ǫ > õː
-// the circumflex of Loughridge's dictionary: long and stressed
+// the circumflex of the dictionary: long and stressed
 â > ˈɑː
 ê > ˈiː
 ô > ˈoː

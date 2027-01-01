@@ -1,13 +1,9 @@
-// Chakma (Bangladesh; Mizoram, Tripura, Arunachal Pradesh in India), Chakma script.
-// Sources: https://r12a.github.io/scripts/cakm/ccp (orthography notes: a letter for every sound, the vowel killer, doubling);
-// https://en.wikipedia.org/wiki/Chakma_script (a sound for every vowel sign); both read 2026-12-23. The notes call the consonants
-// "a summary of the information found so far": the values are those of the names of the letters.
-// The unwritten vowel is a, not ɔ. The killer (maayyaa) stops it at the end and before a consonant; with a vowel sign on the same letter, or
-// with a stacked letter in either order, it doubles the consonant instead. 𑄬𑄭 is æ. Signs of long i and u have the sound of the
-// short ones (the vowel table has no length).
+// Chakma (Bangladesh; Mizoram, Tripura, Arunachal Pradesh in India), Chakma script. The notes call the consonants "a summary of the information found so far":
+// the values are those of the names of the letters.
+// The unwritten vowel is a, not ɔ. The killer (maayyaa) stops it at the end and before a consonant; with a vowel sign on the same letter, or with a stacked
+// letter in either order, it doubles the consonant instead. 𑄬𑄭 is æ. Signs of long i and u have the sound of the short ones (the vowel table has no length).
 // Two letters y: 𑄡 is z, 𑄠 is j. A stacked h is read h (the notes leave open whether it marks breath).
-// Number words with a source: only 1 to 11, 21, 50, 100, 1000, in IPA, no zero
-// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Chakma.htm): digits are read in Bengali (our choice, no source for the language says so).
+// Number words with a source: only 1 to 11, 21, 50, 100, 1000, in IPA, no zero: digits are read in Bengali (our choice).
 name = Chakma
 alias = changma sakma
 script = Cakm

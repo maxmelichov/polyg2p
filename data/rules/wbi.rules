@@ -1,12 +1,9 @@
 // Vwanji (Kivwanji, Tanzania), the alphabet with ɨ ʉ for the open ones of the close vowels.
-// Sources: "Ni rahisi kusoma Kivwanji" (language team of Mbeya and Iringa, 3rd ed. 2011; vwanjilanguage.com): the letters that are read as in Swahili, doubled
-// vowels for length, the letters Swahili does not have (ɨ ʉ, mh nh ng'h, '), v that has another sound than in Swahili; numbers with their sounds and the rule of
-// stress: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Wanji".
 // The list gives the sounds of the letters the booklet does not explain: ɨ ɪ, ʉ ʊ, v β, gh ɣ, j ɟ, consonant + w ʷ.
 // mh nh ng'h are read as a nasal and h, the sources do not say more. The apostrophe in n'dala, m'baha keeps the nasal apart from the consonant: a nasal syllable.
 // Stress on the antepenultimate mora (the list): on a long penult, else on the third syllable from the end. Tone is not written.
 // Texts printed in the older spelling write i u for ɨ ʉ as well; the difference is lost there. No word for 0 and for the million in the sources.
-// 0 is read in Swahili; this is our choice, no source for the language says so.
+// 0 is read in Swahili; this is our choice.
 name = Vwanji
 alias = kivwanji wanji kiwanji wbi-tz
 script = Latn

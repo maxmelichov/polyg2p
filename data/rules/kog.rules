@@ -1,10 +1,8 @@
-// Kogi, Cogui (Kággaba; Sierra Nevada de Santa Marta, Colombia) in the SIL spelling: x = [x] and z = [z] (not as in Spanish), j = [h], h = [ʔ], ñ = [ŋ], sh, zh = [ʒ],
-// g always [ɡ] (guí = [ɡui]), ʉ = [ɨ], a tilde (or a line below) = nasal vowel.
-// a stands for two vowels, [a] and a middle one [ə], which the spelling does not tell apart: always [a].
+// Kogi, Cogui (Kággaba; Sierra Nevada de Santa Marta, Colombia) in the SIL spelling: x = [x] and z = [z] (not as in Spanish), j = [h], h = [ʔ], ñ = [ŋ], sh, zh =
+// [ʒ], g always [ɡ] (guí = [ɡui]), ʉ = [ɨ], a tilde (or a line below) = nasal vowel. a stands for two vowels, [a] and a middle one [ə], which the spelling does
+// not tell apart: always [a].
 // Stress on the last syllable but one; an accent is written when it is elsewhere.
-// Sources: L. Gawthorne and G. Hensarling, "Fonología del cogui" (Sistemas fonológicos de idiomas colombianos 5, 1984; in Spanish: chapter 7, the spelling, letter by
-// letter); es.wikipedia "Idioma kogui" (sounds after Huber and Reed 1992, Ortiz Ricaurte 2000).
-// No [num]: the numerals were found in IPA only, and that of 4 5 6 9 differs between the two speakers; digits are read in Spanish (our choice, no source for the language says so).
+// No [num]: the numerals were found in IPA only, and that of 4 5 6 9 differs between the two speakers; digits are read in Spanish (our choice).
 name = Kogi
 alias = cogui kogui kaggaba kog-co
 script = Latn

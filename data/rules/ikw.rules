@@ -1,13 +1,10 @@
 // Ikwerre (Ikwere, Iwhuruọhna; Rivers State, Nigeria), the orthography of 1987 with ẹ.
-// Source: R. I. C. Alerechi, "Some Linguistic Features of the Ikwere Language", International Journal of Advancement in Education, Management, Science and
-// Technology 3/1 (2020), 108-123, https://www.globalacademicstar.com/download/article/some-linguistic-features-of-the-ikwere-language-87765.pdf, read 2026-12-23: the
-// 28 consonants and 9 vowels, each with its letter; nasal vowels written with n between the consonant and the vowel; tones.
-// https://fr.wikipedia.org/wiki/Ikwere (after Osu 2018): the same for the nasal vowels, with examples; tone marks.
 // kp gb are the "non-explosive" stops of the source, ƥ (written ɓ̥ here) and ɓ, not k͡p ɡ͡b. ẹ ị ọ ụ ɛ ɪ ɔ ʊ, gh ɣ, wh hʷ, nw ŋʷ, ṅ ŋ, r r.
 // m n before a consonant at the beginning of a word are a syllable of their own and take its place ("homorganic").
 // Hidden: tone. A written mark is read (á ˥, à ˩, ā ˧ for the downstep, â ˥˩, ǎ ˩˥); without one there is no sign. The dialects differ; the spelling follows
 // those of Obio and Alụu.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ikwere.htm: 1 to 30, the tens to 100, 200, 1000 and 2000; the others to 119 are put together like 21 to 30. Everything else, zero too, is read in English (our choice, no source for the language says so).
+// Numbers: 1 to 30, the tens to 100, 200, 1000 and 2000; the others to 119 are put together like 21 to 30. Everything else, zero too, is read in English (our
+// choice).
 name = Ikwerre
 alias = ikwere iwhuruohna
 script = Latn

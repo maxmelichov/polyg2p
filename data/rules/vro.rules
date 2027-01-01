@@ -1,10 +1,8 @@
 // Võro (South Estonian), spelling of the Võro Institute (1995, revised 2005) and the common one without q.
-// q is the glottal stop, y the high [ɨ] (since 2005 written õ), b d g are voiceless lenis stops, double letters are long. An acute, or an
-// apostrophe after the letter, marks a soft consonant and stands on the last letter of a soft cluster; before i and j softness is regular and
-// not written. Vowel harmony is spelled out. Stress on the first syllable (Finnic; the transcriptions of the sources).
+// q is the glottal stop, y the high [ɨ] (since 2005 written õ), b d g are voiceless lenis stops, double letters are long. An acute, or an apostrophe after the
+// letter, marks a soft consonant and stands on the last letter of a soft cluster; before i and j softness is regular and not written. Vowel harmony is spelled
+// out. Stress on the first syllable (Finnic; the transcriptions of the sources).
 // Not in the spelling: soft final consonants of nouns (kiil, kuul, üts), the third length, õ for [ɨ], the unwritten glottal stops.
-// Sources: Wikipedia "Võro language" (letter table, kiil' [kʲiːlʲ]), Võro Wikipedia "Võro kiräviis" and "Võro kiil", Estonian Wikipedia
-// "Võru keel" and "Võru kirjakeel" (spelling rules); S. Iva, "Glottal stop in Võro South Estonian" (2005); numbers: synaq.org dictionary.
 name = Võro
 alias = fiu-vro voro seto
 script = Latn
@@ -52,7 +50,7 @@ h > h
 hh > hː
 i > i
 ii > iː
-// j is not written after i inside a word, and a long j may be written i: maia = majja (Estonian Wikipedia "Võru kirjakeel")
+// j is not written after i inside a word, and a long j may be written i: maia = majja
 i > jː / {v}_{v}
 i > i̯ / {v}_
 j > j

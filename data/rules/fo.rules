@@ -1,17 +1,12 @@
 // Faroese, the speech of Tórshavn and the central islands, in the reading of the dictionaries (-ur, -ir with full vowels).
-// Sources: Wikipedia "Faroese orthography", "Faroese phonology"; numbers: G. O. Hansson in E. Chan, "Numeral Systems of the World's
-// Languages" (Numeralbank copy), with the units first and the decimal tens; spelling: Wiktionary; millión, milliard: Faroese Wikipedia.
-// Every stressed vowel has a long and a short sound of its own (a: ɛaː / a, ó: ɔuː / œ), chosen by the consonants after
-// it. ð and g between vowels are glides j w v or nothing. p t k are aspirated at the beginning and after a breath in
-// pp tt kk; b d g are p t k without voice.
-// The spelling does not show the boundary inside a compound: the first section puts · before frequent second members
-// (H) and after prefixes and frequent first members (P), ¦ after prefixes with a short vowel. ь marks a long vowel.
-// Only a i u stand in unstressed syllables, so every other vowel is stressed at least a little and can be long.
-// dot: Unicode CLDR, common/annotations (Unicode License v3)
+// Every stressed vowel has a long and a short sound of its own (a: ɛaː / a, ó: ɔuː / œ), chosen by the consonants after it. ð and g between vowels are glides j w
+// v or nothing. p t k are aspirated at the beginning and after a breath in pp tt kk; b d g are p t k without voice.
+// The spelling does not show the boundary inside a compound: the first section puts · before frequent second members (H) and after prefixes and frequent first
+// members (P), ¦ after prefixes with a short vowel. ь marks a long vowel.
+// Only a i u stand in unstressed syllables
 name = Faroese
 alias = fao fo-fo
 script = Latn
-gold = fao_latn_broad
 status = indicative
 decimal = komma
 minus = minus
@@ -213,7 +208,7 @@ rs > ɹ s / {V}{L}*[aiu]_{V}
 ʂ > ʂ
 rst > s t
 s > s
-// s is ʃ after í ý ei oy and before another consonant of the same part (Wikipedia "Faroese phonology": pískari)
+// s is ʃ after í ý ei oy and before another consonant of the same part (pískari)
 s > ʃ / (í|ý|ei|oy)_[pl]
 sk > ʃ k / (í|ý|ei|oy)_[aur]
 ss > sː
@@ -375,7 +370,6 @@ y = iː
 z = sɛta
 
 [units]
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = kilometur, kilometrar
 m = metur, metrar
 cm = sentimetur, sentimetrar

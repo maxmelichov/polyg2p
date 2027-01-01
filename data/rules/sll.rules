@@ -1,6 +1,4 @@
 // Salt-Yui (Simbu Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Salt-Yui language" (after B. Irwin: vowels as in father, peg, tin, more, put; r a flap between vowels, a voiceless trill at the end of a word; l a flap
-// between vowels; ng as in sing); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Salt-Yui" (number words in the spelling).
 // ɪ ʊ are inferred from the key words tin and put. kw gw ngw as rounded sounds are not in the source.
 // Tone and stress are not described in the sources opened. In a second person form ng can be n + g; this is not seen in the spelling.
 name = Salt-Yui

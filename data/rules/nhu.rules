@@ -1,8 +1,7 @@
 // Noone (Noni; Cameroon), written with the general alphabet of the Cameroonian languages.
-// Sources: French Wikipedia "Noone (langue)" (alphabet: a b c d e ɛ f g gb gh i j k kp l m n ny ŋ o s sh t u v w y ʼ); French Wikipedia "Alphabet général des langues camerounaises"
-// (value of each letter for all languages of the country: c t͡ʃ, j d͡ʒ, gh ɣ, sh ʃ, ʼ a glottal stop; acute high, grave low, macron mid, haček rising, circumflex falling).
+// Letters and sounds: c t͡ʃ, j d͡ʒ, gh ɣ, sh ʃ.
 // bv dv kf, not in the alphabet of the language, are read letter by letter. Doubled vowels are long. A syllable without a mark gets no sign.
-// No numbers: no source gives the number words; digits are read in English (our choice, no source for the language says so).
+// No numbers: no source gives the number words; digits are read in English (our choice).
 name = Noone
 alias = noone noni nooni
 script = Latn

@@ -1,8 +1,7 @@
-// Balti (Baltistan, Pakistan; Ladakh, India) in the Perso-Arabic letters with the additions of Y. H. Abadi (1985).
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Balti_language, "Perso-Arabic alphabet": a sound for every letter, the letters with ھ, and a table of the vowels: ڃ ʒ, ڇ ʈ͡ʂ, ڗ d͡z, ژ t͡s, ݜ ʂ, ࣈ ɕ, ݨ and نگ ŋ, ݩ ɲ, غ ʁ;
-// ِ ɪ, ِی iː, ُ ʊ, ُو uː, وٗ oː, یٰ and ے eː, َی َے aːɪ, َو aːʊ. و ی without a sign are u i, as the letter table has them.
+// Balti (Baltistan, Pakistan; Ladakh, India) in the Perso-Arabic letters with the additions of 1985.
+// Letters and sounds: ڇ ʈ͡ʂ, ݜ ʂ, ࣈ ɕ, ݨ and نگ ŋ, ݩ ɲ, غ ʁ. و ی without a sign are u i, as the letter table has them.
 // "Diacritics are usually dropped in regular writing": then the short vowels are missing here. The Tibetan letters of Balti are not read.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Balti.htm has 1 to 30 and the tens in IPA, but not how 31 to 99 are joined: digits are read in Urdu (our choice, no source for the language says so).
+// Numbers: digits are read in Urdu (our choice).
 name = Balti
 alias = balti-arab baltistani
 script = Arab

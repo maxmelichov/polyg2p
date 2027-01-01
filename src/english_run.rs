@@ -71,8 +71,8 @@ struct Word {
     shared: bool,
 }
 
-/// The kind of a word in small letters, and whether the language has it too.
-fn kind(w: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> (Kind, bool) {
+/// The kind of a word in small letters in the language with the marks `at`, and whether the language has it too.
+fn kind(w: &str, at: Option<usize>, known: &dyn Fn(&str) -> bool) -> (Kind, bool) {
     if w.contains('\'') && ["n't", "'re", "'ve", "'ll", "'m"].iter().any(|e| w.len() > e.len() && w.ends_with(e)) {
         return (Kind::Clear, false);
     }
@@ -80,7 +80,7 @@ fn kind(w: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> (Kind, bool) {
         // a rarer word: only between English words, and long enough not to be one of the language by chance
         return (if w.is_ascii() && w.len() >= 6 && known(w) { Kind::Inner } else { Kind::Own }, false);
     };
-    let Some(at) = marked(lang) else {
+    let Some(at) = at else {
         return (if marks.sure { Kind::Clear } else if marks.short { Kind::Short } else { Kind::Inner }, false);
     };
     let has = |m: u32| m & 1 << at != 0;
@@ -104,6 +104,7 @@ fn in_phrase(w: &str) -> bool {
 }
 
 fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
+    let at = marked(lang);
     let mut out: Vec<Word> = Vec::with_capacity(text.len() / 4);
     let mut from = 0;
     // the word in small letters
@@ -125,7 +126,7 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
             low += &w.to_lowercase().replace('’', "'");
         }
         phrases |= in_phrase(&low);
-        let (mut k, shared) = kind(&low, lang, known);
+        let (mut k, shared) = kind(&low, at, known);
         // (the i of other languages is `and` or `the`)
         if w == "i" {
             k = Kind::Own;
@@ -133,7 +134,7 @@ fn words(text: &str, lang: Lang, known: &dyn Fn(&str) -> bool) -> Vec<Word> {
         // partnernya, sharelah: his partner, do share
         if singles(lang) && k <= Kind::Inner && listed(&low).is_none() && w.is_ascii() {
             let stem = ["nya", "lah"].iter().find_map(|e| low.strip_suffix(e)).filter(|s| s.len() > 2);
-            if stem.is_some_and(|s| kind(s, lang, known).0 >= Kind::Strong) {
+            if stem.is_some_and(|s| kind(s, at, known).0 >= Kind::Strong) {
                 (k, end) = (Kind::Strong, end - 3);
             }
         }

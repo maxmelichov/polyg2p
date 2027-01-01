@@ -1,8 +1,8 @@
 // Yucuna, Kamejeya (Amazonas, Colombia), Arawakan.
 // Letters: c qu = [k], ch = [t͡ʃ], hu = [w], ph th = [pʰ tʰ], ʼ = [ʔ], ñ = [ɲ], y = [j], r = [ɾ]; j = [h], before a consonant [x].
-// Stress as in Spanish: the written accent; else the last but one syllable after a vowel, n or s, the last after other consonants. In a word of two syllables the first vowel is long when stressed. When two vowels end a word the second is nasal.
-// Sources: spelling notes to Yucuna texts (1974, https://archive.org/details/rosettaproject_ycn_ortho-1); https://es.wikipedia.org/wiki/Idioma_yucuna. Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Yucuna.htm:
-// counts by twenties; own words are given to 20 here and Spanish ones above.
+// Stress as in Spanish: the written accent; else the last but one syllable after a vowel, n or s, the last after other consonants. In a word of two syllables the
+// first vowel is long when stressed. When two vowels end a word the second is nasal. Numbers: counts by twenties; own words are given to 20 here and Spanish ones
+// above.
 name = Yucuna
 alias = yukuna kamejeya
 script = Latn

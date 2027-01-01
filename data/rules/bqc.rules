@@ -1,11 +1,9 @@
 // Boko (Boo; Benin, Nigeria), the alphabet of the national languages of Benin.
-// Sources: French Wikipedia "Alphabet des langues nationales (Bénin)" (the decree of 2008, which covers Boko; letters with IPA, tones, tilde), French Wikipedia "Boko (langue
-// mandée)" and Wikipedia "Boko language" (the letters of Boko, tilde for nasal vowels, acute high, grave low); numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Boko" (R. Jones).
 // Texts write ↄ for ɔ. Double vowels are long (Benin table). r is given as ɾ, r, ʁ or ɹ there: ɾ is written.
 // ń ǹ ḿ are syllables of their own. A vowel without a mark gets no tone.
-// Numbers go by twenties and fifteens: 14 is 15 less 1, 18 and 19 are 20 less 2 and 1. The source gives 1 to 30 and the round ones; from 31 the units are
-// joined in the same way as from 21 on; hundreds are counted in two hundreds (1000 = five of them).
-// 0 is read in French; this is our choice, no source for the language says so.
+// Numbers go by twenties and fifteens: 14 is 15 less 1, 18 and 19 are 20 less 2 and 1. The source gives 1 to 30 and the round ones; from 31 the units are joined
+// in the same way as from 21 on; hundreds are counted in two hundreds (1000 = five of them).
+// 0 is read in French; this is our choice.
 name = Boko
 alias = busa-boko
 script = Latn

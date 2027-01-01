@@ -1,7 +1,6 @@
 // Wedau (Milne Bay Province, Papua New Guinea), the spelling of the Bible portions.
-// Sources: "Missionary lingue franche: Wedau" (Pacific Linguistics C-40: the letters, ti, di, the glottal stop, the last sound); C. Easton, "Discourses of orthography development" (La Trobe thesis, 2007, chapter 5: King's letters with IPA, l as ð, j for d before i);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Wedau" (S. Emerton, 2011: table of the sounds; number words, put into the spelling).
-// ḡ is ɣ; t and d before i are ts and dz, the second often written j; kw gw are rounded; ʼ is a glottal stop. l is ð. e is ɛ, o ɔ. Only m ends a word. Emerton marks stress on his words without giving a rule; none is marked.
+// ḡ is ɣ; t and d before i are ts and dz, the second often written j; kw gw are rounded; ʼ is a glottal stop. l is ð. e is ɛ, o ɔ. Only m ends a word. none is
+// marked.
 name = Wedau
 alias = wedau
 script = Latn

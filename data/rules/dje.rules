@@ -1,9 +1,8 @@
 // Zarma (Djerma; Niger), Latin alphabet of Niger (decree 215-99).
-// Source: https://en.wikipedia.org/wiki/Zarma_language (letters with IPA, long vowels and consonants, r and rr, m n before f, tone marks).
 // Numbers: Peace Corps Zarma Language Lessons, lessons 10 and 11. nd'ihinka is written there for nda ihinka.
 // Tone is written only where a word would be ambiguous: ´ ˥, ` ˩, ˆ ˥˩, ˇ ˩˥; nothing is guessed. The page calls stress unimportant: none.
-// Notation: c t͡ʃ and j ɟ, as in the page's table of letters. The older spelling ny is ɲ. n and ŋ after a vowel stay consonants.
-// 0 is read in French; this is our choice, no source for the language says so.
+// Notation: c t͡ʃ and j ɟ's table of letters. The older spelling ny is ɲ. n and ŋ after a vowel stay consonants.
+// 0 is read in French; this is our choice.
 name = Zarma
 alias = zarma djerma dyerma zabarma
 script = Latn

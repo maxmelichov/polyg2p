@@ -1,8 +1,9 @@
-// Gitonga (Inhambane, Mozambique), the harmonised spelling, dialect gya Khogani.
-// Source, read 2026-12-23: A. Ngunga, O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), https://www.letras.ufmg.br/laliafro/PDF/Ngunga,%20Armindo%20Padronizacao%20ortografica%20-%203nd%20correcao.pdf, chapter 2.13: a description of the sound of every letter. b d are the implosives, bh dh the plain stops, g ɣ against gh ɡ, vb β, v the approximant ʋ against vh v, hw the voiced h, a tilde nasality, h behind p t k pf ts is breath.
-// e o are half open when the next syllable has a, as the chapter says of "an open vowel"; half closed elsewhere. ng is read ŋɡ, d after n and b after m plain: our reading. Tone is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Gitonga.htm (J. Henriques), in this spelling there: 1 to 59, 100, 200, 1000, 2000. The list has the same words for 60 to 90 as for 6 to 9; these and all numbers built with them are read in Portuguese.
-// No word for zero was found. 0 is read in Portuguese; this is our choice, no source for the language says so.
+// Gitonga (Inhambane, Mozambique), the harmonised spelling, dialect gya Khogani. b d are the implosives, bh dh the plain stops, g ɣ against gh ɡ, vb β, v the
+// approximant ʋ against vh v, hw the voiced h, a tilde nasality, h behind p t k pf ts is breath.
+// e o are half open when the next syllable has a, as the chapter says of "an open vowel"; half closed elsewhere. ng is read ŋɡ, d after n and b after m plain:
+// our reading. Tone is not written.
+// Numbers: 1 to 59, 100, 200, 1000, 2000. The list has the same words for 60 to 90 as for 6 to 9; these and all numbers built with them are read in Portuguese.
+// No word for zero was found. 0 is read in Portuguese; this is our choice.
 name = Gitonga
 alias = inhambane-tonga
 script = Latn

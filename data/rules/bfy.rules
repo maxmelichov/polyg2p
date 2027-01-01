@@ -1,9 +1,7 @@
 // Bagheli (Baghelkhand: Rewa, Satna, Sidhi, Shahdol), Devanagari.
-// Sources: en.wikipedia.org Bagheli_language (read 2026-12-22): sounds (t͡ɕ d͡ʑ, ʂ ɕ, ɳ ɲ, ʋ, ɾ ɽ, long and short vowels, ɛ ɔ), the name बघेली bəɡʱeːliː; the Bagheli
-// list of the Linguistic Survey of India (CC BY 4.0, github.com/lexibank/lsi) for the inherent vowel: lost at the end (das "10", kūkur "dog"), very
-// short or lost inside a word between VC and CV (barᵃdā "bull", bokᵃrā "goat").
-// The page has no diphthongs: ऐ औ are read as its ɛ ɔ (the Survey writes ai au). Numbers: the Survey has 1 to 10, 20, 50 and 100; the others are read
-// in Hindi. Zero is the Hindi word.
+// Letters and sounds: t͡ɕ d͡ʑ, ʂ ɕ, ɳ ɲ, ɾ ɽ, ɛ ɔ.
+// The page has no diphthongs: ऐ औ are read as its ɛ ɔ (the Survey writes ai au). Numbers: the Survey has 1 to 10, 20, 50 and 100; the others are read in Hindi.
+// Zero is the Hindi word.
 // No stress stated.
 name = Bagheli
 alias = baghelkhandi bagheli-in riwai bfy-in
@@ -131,5 +129,4 @@ none
 101: =%none=
 
 [symbols]
-// the Hindi word, Unicode CLDR
 % = प्रतिशत

@@ -1,13 +1,11 @@
-// Bassa (Liberia, Sierra Leone), in the Latin spelling of the Bible translation (June Hobley, UBS), and the older Bassa Vah letters.
-// Sources: Wikipedia "Bassa language" (sounds after J. Bertkau 1975), "Bassa Vah alphabet" (Vah letters with IPA and Latin spelling, five tones, readings of
-// ɖ, of ɓ/m dy/ny gb/gm); R. Ishida, "Bassa Vah orthography notes" (r12a.github.io: nasal vowels, tones). Numbers: numeralbank/channumerals
-// "Bassa" (D. Slager; CC BY 4.0), by fives and twenties, written there in the Latin spelling. One is ɖò, after sè dyúáɖò (11, 21).
+// Bassa (Liberia, Sierra Leone), in the Latin spelling of the Bible translation (June Hobley, UBS), and the older Bassa Vah letters. One is ɖò, after sè dyúáɖò
+// (11, 21).
 // The list has 100, 200, 1000 and 2000 only: sè before a rest after hundreds and thousands is taken from 11 to 99.
-// ɓ ɓ; ɖ ɗ at the start of a word, ɾ after t or d, ɺ in the middle elsewhere; dy dʲ, ny ɲ, c t͡ʃ, j d͡ʒ (c and ɟ in one source), kp gb gm double stops,
-// xw xʷ, hw hʷ. A tilde or a vowel + n before a consonant or at the end is a nasal vowel.
+// ɓ ɓ; ɖ ɗ at the start of a word, ɾ after t or d, ɺ in the middle elsewhere; dy dʲ, ny ɲ, c t͡ʃ, j d͡ʒ (c and ɟ in one source), kp gb gm double stops, xw xʷ, hw
+// hʷ. A tilde or a vowel + n before a consonant or at the end is a nasal vowel.
 // Tones: á ˦, à ˨, ǎ ˨˧, â ˥˩; the mid tone is not marked in the spelling and not written here.
 // Vah: one letter stands for ɓ and m, dy and ny, gb and gm: the nasal is read when the vowel is nasal (the sources know about 30 exceptions).
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Bassa
 alias = bassa-lr bassa-liberia
 script = Latn

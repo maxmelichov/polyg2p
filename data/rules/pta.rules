@@ -1,11 +1,9 @@
-// Paĩ Tavyterã (Paraguay), the school alphabet (UNICEF and Ministry of Education, "Pueblo Paĩ Tavyterã", 2022): a ã ch e ẽ h i ĩ j k l m mb n nd ng nt ñ o õ p
-// r s t u ũ v y ỹ and the apostrophe, the letters of Paraguayan Guarani; g and gu stand in its texts. The nasal sign is typed as tilde,
-// diaeresis or circumflex.
-// Letter values: Wikipedia "Pai Tavytera language" (sounds after C. M. Escobar-Imlach 2017) joined with "Guarani alphabet" (ch y v j ñ and the
-// apostrophe, the acute for stress). ch is ʃ, j ʝ, v ʋ, g ɡ; gu before another vowel is w. n is ŋ before k g. mb nd ng are written m b, n d, ŋ ɡ in the output.
-// Stress and numbers: Portuguese Wikipedia "Língua caiouá", on the speech of the same people in Brazil, who call themselves paĩ-tavyterã: the last syllable, and the acute is
-// written where it is another one (óga) or on the strong vowel of a diphthong (mbói); own number words up to four (peteĩ, mokõi, mbohapy, irundy), above that Portuguese or Spanish,
-// here Spanish as in Paraguay. The page also describes nasality that spreads to the left from the stressed vowel: not shown here, the spelling writes the tilde on the last vowel only.
+// Paĩ Tavyterã (Paraguay), the school alphabet (UNICEF and Ministry of Education, "Pueblo Paĩ Tavyterã", 2022): a ã ch e ẽ h i ĩ j k l m mb n nd ng nt ñ o õ p r
+// s t u ũ v y ỹ and the apostrophe, the letters of Paraguayan Guarani; g and gu stand in its texts. The nasal sign is typed as tilde, diaeresis or circumflex. ch
+// is ʃ, j ʝ, v ʋ, g ɡ; gu before another vowel is w. n is ŋ before k g. mb nd ng are written m b, n d, ŋ ɡ in the output.
+// Stress and numbers: the last syllable, and the acute is written where it is another one (óga) or on the strong vowel of a diphthong (mbói); own number words up
+// to four (peteĩ, mokõi, mbohapy, irundy), above that Portuguese or Spanish, here Spanish as in Paraguay. The page also describes nasality that spreads to the
+// left from the stressed vowel: not shown here, the spelling writes the tilde on the last vowel only.
 name = Paĩ Tavyterã
 alias = pai-tavytera
 script = Latn

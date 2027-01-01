@@ -1,8 +1,6 @@
 // Ndau (Cindau; Mozambique, Zimbabwe), the harmonised spelling of Mozambique.
-// Sources: A. Ngunga and O. Faquir, Padronização da Ortografia de Línguas Moçambicanas (2012), chapter 2.11 (letters, digraphs,
-// lengthened penult "which is as a rule the stressed syllable"); Wikipedia "Ndau language" (consonants, clicks q x, lateral hl).
-// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as
-// for Shona. mbh ndh ngh are murmured nasals (mundhu). c is t͡ʃ and ch t͡ʃʰ; in the older spelling of Zimbabwe ch is plain t͡ʃ.
+// b d are the implosives, bh dh the plain stops, v the approximant, vh the fricative; sv zv are the whistled sibilants, written sɸ zβ as for Shona. mbh ndh ngh
+// are murmured nasals (mundhu). c is t͡ʃ and ch t͡ʃʰ; in the older spelling of Zimbabwe ch is plain t͡ʃ.
 // Not in the spelling: tone. The norm leaves tone out on purpose, as few pairs of words need it.
 // Numbers: no Ndau list was found; digits are read in Portuguese, the language of the schools of Mozambique: our choice.
 name = Ndau

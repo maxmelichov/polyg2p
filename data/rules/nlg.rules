@@ -1,11 +1,7 @@
-// Gela (Nggela, Florida Islands, Solomon Islands), the present spelling with ng ŋ, gh ɣ, g ŋɡ.
-// Sources: Wikipedia "Gela language" (phonemes, vowels never long, stress on the last syllable but one);
-// R. H. Codrington, The Melanesian Languages (1885), "Florida", §I: b is always mb, d always nd, the hard g never stands alone but is ngg, and a
-// second g is the "peculiar Melanesian sound" (the voiced velar fricative); accent on the penultimate. The books of the mission wrote the two g with two
-// kinds of type; the words he cites with the second one (gai tree, gahu blood) are written with gh today.
-// h is z or ð in some villages; z stands for that sound in older prayer books.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Gela" (C. Wegener, after Miller 1974), and Wikipedia. Tens and units follow
-// each other; hundreds and thousands are treated in the same way here. Zero is Pijin siro.
+// Gela (Nggela, Florida Islands, Solomon Islands), the present spelling with ng ŋ, gh ɣ, g ŋɡ. The books of the mission wrote the two g with two kinds of type;
+// the words he cites with the second one (gai tree, gahu blood) are written with gh today.
+// h is z or ð in some villages; z stands for that sound in older prayer books. Tens and units follow each other; hundreds and thousands are treated in the same
+// way here. Zero is Pijin siro.
 name = Gela
 alias = nggela florida-islands ngela
 script = Latn

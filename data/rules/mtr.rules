@@ -1,13 +1,8 @@
-// Mewari, the speech of Chittorgarh and Udaipur, Devanagari.
-// Sources: R. N. D'Souza, "A Descriptive Phonology of Mewari", Payap University Research Conference 2025, pp. 311-337
-// (31 consonants, 8 vowels, their allophones, 100 words in phonemes); en.wikipedia.org Mewari_language (both read
-// 2026-12-22). Number words: Mewari in E. Chan, "Numeral Systems of the World's Languages" (up to 30, the tens, 100,
-// 1000), respelled from its phonemes; 31 to 99 are the Rajasthani words of raj.rules. The loss of the inherent vowel between VC and CV: Linguistic Survey of India IX/2 (archive.org in.ernet.dli.2015.76297)
-// writes the vowel as hardly heard in the Mewari text of Udaipur (lhorᵃkyo, karᵃhar). The place of the stress follows Hindi and is not from a source. Decimal, minus and the symbols are the Hindi words of
-// Unicode CLDR.
-// The language has no ɛ ɔ: ऐ औ are read as ए ओ, which its speakers do not keep apart. स (and श ष) is s, ʃ before j. ह is h
-// at the start of a word, else ɦ. Not written, since the spelling does not show it: the light implosion of b d ɖ ɡ,
-// the weak breath of the voiced aspirates, and h for s in some words (सात, said hat).
+// Mewari, the speech of Chittorgarh and Udaipur, Devanagari. Number words: 31 to 99 are the Rajasthani words of raj.rules. The place of the stress follows Hindi
+// and is not from a source.
+// The language has no ɛ ɔ: ऐ औ are read as ए ओ, which its speakers do not keep apart. स (and श ष) is s, ʃ before j. ह is h at the start of a word, else ɦ. Not
+// written, since the spelling does not show it: the light implosion of b d ɖ ɡ, the weak breath of the voiced aspirates, and h for s in some words (सात, said
+// hat).
 name = Mewari
 alias = mewari mtr-in
 script = Deva

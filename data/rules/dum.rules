@@ -1,19 +1,14 @@
-// Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century).
-// Source: Wikipedia "Middle Dutch", section "Orthography" (table of the sounds with their spellings: a long vowel in a closed syllable is written with a second letter,
-// ae ai, oi oy; s for z; sch sc is sk or sx; qu = kw; ui uy ue are long u, ij long i; clitics written on the word). The rest from general knowledge, checked against the dev part of dum_latn_broad and wikt_dum.
+// Middle Dutch (Flemish and Brabantian literary language, 13th to 15th century). The rest from general knowledge.
 // What the spelling does not show, and what this file does:
 // - vowels in open syllables are long (beter, maken, over), i u in closed syllables are [ɪ ʏ]
 // - ij and i in open syllables are [iː], not yet diphthongs; ui uy uu ue are [yː], oe is [uə], ie [iə]
 // - v z are written f s at the end of a word, s before a vowel is [z]; sc sch is [sk] ([sx] later)
 // - unstressed e is [ə]
-// Numbers: the Wiktionary entries (een, twee, dri / drie … tien, twintich, dertich, seventich, tachtich, negentich,
-// hondert, dusent) and the descendants listed on the Wiktionary pages of the Proto-Germanic and Proto-West Germanic
-// numerals (ellef, twalef, dertiene, viertien, vijftien, seventien, neghentien); sestien is formed like them.
+// Numbers: sestien is formed like them.
 name = Middle Dutch
 alias = middle-dutch
 script = Latn
 thousands = ,
-gold = dum_latn_broad wikt_dum
 status = indicative
 minus = min
 

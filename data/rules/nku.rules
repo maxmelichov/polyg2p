@@ -1,12 +1,9 @@
 // Kulango of Bouna (Côte d'Ivoire), spelling of the Institut de linguistique appliquée, Abidjan.
-// Sources: French Wikipedia "Koulango (langue)" (alphabet of the institute; double letters for long vowels, n after a vowel for a nasal vowel;
-// the alphabet of the diocese of Bondoukou with tilde, gy, ky) and "Orthographe pratique des langues ivoiriennes" (value of every letter).
-// n is part of the vowel before a consonant and at the end of a word, a consonant before a vowel and after an apostrophe. Tone is not written
-// in everyday texts; a mark is read (˥ acute, ˩ grave, as in the languages of the country that use accents).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bouna Kulango" (after S. Elders, 2008), by twenties, in the letters
-// of the institute and without tones. lesi joins the ones, lɛ a ten to the twenties (50); lɛ after hundreds and thousands and all numbers above
-// 2000 go by the same pattern and are not in the list. No word for zero or a million: 1,000,000 is read as a thousand thousands.
-// 0 is read in French; this is our choice, no source for the language says so.
+// n is part of the vowel before a consonant and at the end of a word, a consonant before a vowel and after an apostrophe. Tone is not written in everyday texts;
+// a mark is read (˥ acute, ˩ grave, as in the languages of the country that use accents).
+// Numbers: lɛ after hundreds and thousands and all numbers above 2000 go by the same pattern and are not in the list. No word for zero or a million: 1,000,000 is
+// read as a thousand thousands.
+// 0 is read in French; this is our choice.
 name = Bouna Kulango
 alias = kulango koulango nkuraeng nku-ci
 script = Latn

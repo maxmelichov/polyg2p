@@ -1,8 +1,8 @@
-// Lendu (Bbadha; Ituri, DR Congo).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Lendu", kept by the Rosetta Project, https://archive.org/details/rosettaproject_led_ortho-1: every letter with its sound. ɨ is i and i is ɪ, ø ʊ, e o ɛ ɔ, ʉ the middle vowel (the sign there is ɵ; ə as in https://en.wikipedia.org/wiki/ISO_639:led); bb dd ɓ ɗ; 'b d' d'y are "ʔp ʔt ʔc", written ʔp ʔt ʔc here; dy ʄ; th dh θ ð, j ʒ, dj d͡ʒ.
+// Lendu (Bbadha; Ituri, DR Congo). ɨ is i and i is ɪ, ø ʊ, e o ɛ ɔ, ʉ the middle vowel (the sign there is ɵ); bb dd ɓ ɗ; 'b d' d'y are "ʔp ʔt ʔc", written ʔp ʔt
+// ʔc here; dy ʄ; th dh θ ð, j ʒ, dj d͡ʒ.
 // High, low and rising tone are marked ´ ` ˇ, middle tone is not; as many texts have no marks, no sign is shown for a vowel without one.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Lendu.htm (C. Kutsch Lojenga; the count in tens by N. M. Mpanzu), in the spelling of this page: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
-// No word for zero was found. 0 is read in French; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 300 and more and what follows a hundred are our guess.
+// No word for zero was found. 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Lendu
 alias = bbadha baledha kilendu batha

@@ -1,9 +1,6 @@
-// Tataltepec Chatino (Oaxaca, Mexico) in the SIL spelling: c qu = [k], cu before a vowel = [kʷ], ꞌ = [ʔ] (at the start of a word also h: hitya), j = [h], x = [ʃ],
-// ty ly ny = palatal consonants, a line below = nasal vowel, doubled vowels long. Consonants pile up at the start of a word and are all said.
+// Tataltepec Chatino (Oaxaca, Mexico) in the SIL spelling: c qu = [k], cu before a vowel = [kʷ], ꞌ = [ʔ] (at the start of a word also h: hitya), j = [h], x =
+// [ʃ], ty ly ny = palatal consonants, a line below = nasal vowel, doubled vowels long. Consonants pile up at the start of a word and are all said.
 // Stress always on the last syllable. Tone is not written; an accent marks a high tone, and only where two words would look alike.
-// Sources: "Aclaraciones sobre la ortografía", in "Historia de sucesos antiguos seleccionadas del Antiguo Testamento en chatino de Tataltepec y español" (1969; in
-// Spanish: letters, stress, saltillo, nasal vowels, tone); Wikipedia "Tataltepec Chatino" (sounds after Sullivant 2011); Numeralbank copy of Chan's "Numeral Systems
-// of the World's Languages", "Tataltepec Chatino" (L. Pride: numerals, given in IPA, here in the spelling of the book).
 // Numbers by twenties: those of the list, 1 to 30, the tens, 100, 1000 and 2000; all others in Spanish. Zero is Spanish.
 name = Tataltepec Chatino
 alias = cta-mx

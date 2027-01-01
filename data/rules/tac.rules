@@ -1,11 +1,10 @@
-// Lowland (Western) Tarahumara, Ralámuli (south-west Chihuahua, Mexico) in the alphabet of the 2020s for all of Ralámuli: a b ch e g i j k l m n o p r s t u w y '.
-// l is not the Spanish one but a flap at the side of the tongue ([ɺ], further back [ɭ] in places); r = the tap, a trill at the start of a word; b = [b] at the start of a word, else [β];
-// g = [ɣ], [ɡ] after n; j = [h], y = [j], ch = [t͡ʃ], ' = [ʔ].
+// Lowland (Western) Tarahumara, Ralámuli (south-west Chihuahua, Mexico) in the alphabet of the 2020s for all of Ralámuli: a b ch e g i j k l m n o p r s t u w y
+// '.
+// l is not the Spanish one but a flap at the side of the tongue ([ɺ], further back [ɭ] in places); r = the tap, a trill at the start of a word; b = [b] at the
+// start of a word, else [β]; g = [ɣ], [ɡ] after n; j = [h], y = [j], ch = [t͡ʃ], ' = [ʔ].
 // The stressed vowel has an accent in print; words without one get no mark. Left out: loss of unstressed vowels in quick speech, s said [ʃ] before i and u.
-// Sources: INALI, "Alfabeto del idioma Ralámuli" (poster, in Spanish: the letters with words); Wikipedia "Rarámuri language" (sounds after D. Burgess, who describes the western
-// variety, 1984: b g r l by position, letters ch y ' j s).
-// Numbers: Numeralbank copy of Chan's "Numeral Systems of the World's Languages", "Tarahumara-Lowland" (W. Shoemaker), in this spelling; hundred and thousand come from Spanish,
-// the million and zero are Spanish; the optional miná between ten and unit is left out. Its 13 to 18 are one line out of step, the plain series is used.
+// Numbers: hundred and thousand come from Spanish, the million and zero are Spanish; the optional miná between ten and unit is left out. Its 13 to 18 are one
+// line out of step, the plain series is used.
 name = Lowland Tarahumara
 alias = ralamuli-bajo western-tarahumara tac-mx
 script = Latn

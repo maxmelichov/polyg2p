@@ -1,12 +1,8 @@
-// Shawi (Kanpunan, Chayahuita), Peru: the older spelling of the Bible and the Declaration of Human Rights (ca qui hua ë o) and the official
-// one of the schools (ka ki wa e u).
-// Sources: L. M. Rojas-Berscia, A. Napurí and L. Wang, "Shawi (Chayahuita)", Journal of the IPA 2018 (sounds, both glottal and h codas);
-// Wikipedia "Shawi language" (official letters); XPF Corpus, "Chayahuita" (Cohen Priva et al.; the older letters, after Hart 1988);
-// E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; G. and H. Hart).
-// ɘ is written ë or e, o is written o or u (one phoneme). n takes the place of a following stop. An h at the end of a syllable is said
-// where it is written.
-// Stress moves with the morphology and no source gives a rule: none is written. Not shown: voicing of stops (dialects differ), nasal
-// vowels for a last n (varies), s as ʃ before i.
+// Shawi (Kanpunan, Chayahuita), Peru: the older spelling of the Bible and the Declaration of Human Rights (ca qui hua ë o) and the official one of the schools
+// (ka ki wa e u).
+// ɘ is written ë or e, o is written o or u (one phoneme). n takes the place of a following stop. An h at the end of a syllable is said where it is written.
+// Stress moves with the morphology and no source gives a rule: none is written. Not shown: voicing of stops (dialects differ), nasal vowels for a last n
+// (varies), s as ʃ before i.
 name = Shawi
 alias = shawi chayahuita kanpunan cbt-pe
 script = Latn

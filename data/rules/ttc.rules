@@ -1,12 +1,12 @@
 // Tektiteko or Teko (Guatemala, Mexico), the spelling of the Academia de Lenguas Mayas de Guatemala; sounds of Tectitán.
-// Sources: Wikipedia "Tektitek language" (letters with IPA); Bennett, "Mayan phonology" (Language and Linguistics Compass 10, 2016: example words with IPA after Pérez Vail 2007, stress, aspiration, glottal stop
-// before a first vowel, how long vowels are written); numbers: Academia de Lenguas Mayas de Guatemala, Gramática Normativa Tektiteka (2012).
-// x is [ʂ], xh [ɕ], ch [t͡ɕ], tx [ʈʂ], nh [ŋ], ky [kʲ]; q' is implosive. w is [v] (it varies with [ʋ]). Stops are aspirated at the end of a word and before a consonant.
-// Stress on the last syllable. The spelling does not write vowel length, except that a'a before a consonant is one long vowel with a glottal stop in it: [aʔaː]. The tones that begin to
-// grow around the glottal stop are left out. The Academy's grammar (page 60) sets the stress on the last syllable but one; the description of Tectitán that is followed here has the last.
+// x is [ʂ], xh [ɕ], ch [t͡ɕ], tx [ʈʂ], nh [ŋ], ky [kʲ]; q' is implosive. w is [v] (it varies with [ʋ]). Stops are aspirated at the end of a word and before a
+// consonant.
+// Stress on the last syllable. The spelling does not write vowel length, except that a'a before a consonant is one long vowel with a glottal stop in it: [aʔaː].
+// The tones that begin to grow around the glottal stop are left out. The Academy's grammar (page 60) sets the stress on the last syllable but one; the
+// description of Tectitán that is followed here has the last.
 // Zero, per cent, units and letter names are the Spanish ones.
-// Numbers: Academia de Lenguas Mayas de Guatemala, Gramática Normativa Tektiteka (2012), page 95 (almg.org.gt/gramatica): 1 to 20, the ones most speakers use; from 21 on the Spanish words, borrowed
-// (some speakers count to 100, page 94, but the forms are not given), with IPA in [words].
+// Numbers: 1 to 20, the ones most speakers use; from 21 on the Spanish words, borrowed (some speakers count to 100, page 94, but the forms are not given), with
+// IPA in [words].
 name = Tektiteko
 alias = tectiteco teko tektitek
 script = Latn

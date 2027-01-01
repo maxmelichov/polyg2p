@@ -1,12 +1,10 @@
-// Kyrgyz in Arabic letters (the alphabet used in China). Letters from en.wikipedia.org/wiki/Kyrgyz_alphabets (tables). All
-// vowels are written, only ى stands for both и and ы: it follows the vowel before it, else the consonants
-// (ق ع beside back vowels, ك گ beside front ones), else the next vowel, else и. ky reads the result, with its numbers.
+// Kyrgyz in Arabic letters (the alphabet used in China). All vowels are written, only ى stands for both и and ы: it follows the vowel before it, else the
+// consonants (ق ع beside back vowels, ك گ beside front ones), else the next vowel, else и. ky reads the result, with its numbers.
 name = Kyrgyz (Arabic)
 alias = kir-arab ky-cn
 script = Arab
 status = indicative
 spelling_of = ky
-gold = pairs_ky-arab // tools/pairs_gold.py
 
 [text]
 // 1,000 is a thousand, as in the Uyghur and Chinese texts around it
@@ -79,7 +77,6 @@ NG = ب پ ت ج چ ح د ر ز س ش ع ف ق ل م ن ڭ ۋ ي ھ خ ا و ۇ 
 ش > ш
 
 [units]
-// words: Wiktionary (en, fr, ru), the translations of kilogram, kilometre, centimetre, metre, gram, litre, Kyrgyz, in Arabic letters
 km = كىلومەتر
 m = مەتر
 cm = سانتىمەتر

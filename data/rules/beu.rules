@@ -1,9 +1,8 @@
-// Blagar, islands of Pantar and Pura, Indonesia.
-// Sources: Wikipedia "Blagar language" (after H. Steinhauer): two alphabets with the sound of each letter. The common one has the 26 letters, ng and sy; the phonemic one adds bʼ ɓ,
-// q ʔ and writes w as v. "Numeral Systems of the World's Languages" (E. Chan); data H. Steinhauer: numbers of the Dolap dialect.
+// Blagar, islands of Pantar and Pura, Indonesia. The common one has the 26 letters, ng and sy; the phonemic one adds bʼ ɓ, q ʔ and writes w as v. numbers of the
+// Dolap dialect.
 // No source describes the stress.
 // The spelling hides ɓ and ʔ in the common spelling, and the stress.
-// 0 is read in Indonesian; this is our choice, no source for the language says so.
+// 0 is read in Indonesian; this is our choice.
 name = Blagar
 script = Latn
 numbers = id

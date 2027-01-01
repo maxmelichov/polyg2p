@@ -1,13 +1,10 @@
-// Lushootseed (Dxʷləšucid) in the NAPA alphabet of Hess and Hilbert: a comma above or an apostrophe marks the ejectives and
-// the laryngealised l m n w y, ʷ rounding, x̌ [χ], ƛ̓ [t͡ɬʼ], ł or ɬ [ɬ]. 7 and ? typed for ʔ are read.
-// Stress: the first full vowel, else the first ə; u varies between [u] and [o].
-// Sources: Wikipedia "Lushootseed". Numbers: M. D. Kinkade in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy) (padac ʔi kʷi
-// dəč̓uʔ 11), Wiktionary, number list for Lushootseed (Southern forms). 0 is "no, none" (Wikipedia). From 10,000 on the digits are read.
+// Lushootseed (Dxʷləšucid) in the NAPA alphabet of Hess and Hilbert: a comma above or an apostrophe marks the ejectives and the laryngealised l m n w y, ʷ
+// rounding, x̌ [χ], ƛ̓ [t͡ɬʼ], ł or ɬ [ɬ]. 7 and ? typed for ʔ are read.
+// Stress: the first full vowel, else the first ə; u varies between [u] and [o]. 0 is "no, none". From 10,000 on the digits are read.
 name = Lushootseed
 alias = slh ska skagit dxwleshootseed
 script = Latn
 thousands = ,
-gold = lut_latn_broad
 status = indicative
 apostrophe = ʼ
 typed = 7:ʔ

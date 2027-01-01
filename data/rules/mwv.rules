@@ -1,11 +1,9 @@
 // Mentawai, Sikakap (the general variety), spelled after the Indonesian model.
-// Sources: "Kamus Mentawai-Indonesia" (Pusat Pembinaan dan Pengembangan Bahasa, 1985), introduction, parts 2.1, 2.2, 3: letters, phonemes and words;
-// Arifin, Malano and Kasim, "Fonologi Bahasa Mentawai" (the same, 1992), 3.6, 3.7.2, 4.1: sounds in phonetic writing, diphthongs, stress.
-// The letter e stands for e (1992; the dictionary also has ə, not told apart in the spelling). k is k and ʔ: at the end of a word ʔ is much the commoner in
-// the transcribed words (maok maoʔ, but polak polak) and is written here, also in the first half of a doubled syllable (jokjok). ai ei oi au eu ou ui are
-// diphthongs. b and g between vowels vary with fricatives, which is not written, nor is the ʔ before a first vowel. Stress on the last syllable, a
-// second, weak one two before it. f kh q v x z are not in the language: Indonesian values. The books at hand give no complete set of number words.
-// Digits are read in Indonesian; this is our choice, no source for the language says so.
+// The letter e stands for e (1992; the dictionary also has ə, not told apart in the spelling). k is k and ʔ: at the end of a word ʔ is much the commoner in the
+// transcribed words (maok maoʔ, but polak polak) and is written here, also in the first half of a doubled syllable (jokjok). ai ei oi au eu ou ui are diphthongs.
+// b and g between vowels vary with fricatives, which is not written, nor is the ʔ before a first vowel. Stress on the last syllable, a second, weak one two
+// before it. f kh q v x z are not in the language: Indonesian values. The books at hand give no complete set of number words.
+// Digits are read in Indonesian; this is our choice.
 name = Mentawai
 alias = mentawai mwv-id
 script = Latn

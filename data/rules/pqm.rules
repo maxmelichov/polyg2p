@@ -1,14 +1,10 @@
 // Passamaquoddy-Maliseet (Peskotomuhkati-Wolastoqey) in the Leavitt-Francis spelling: o is schwa, eh [æ], c [t͡ʃ], q [kʷ].
-// The obstruents have one row: voiced when the only neighbours are vowels (also at the start of a word before a vowel and
-// at the end after one), voiceless next to another consonant and after the initial apostrophe, which stands for a lost
-// consonant. Pitch accent is not written and not marked.
-// Sources: Wikipedia "Malecite-Passamaquoddy language"; number words: Wiktionary, number list for
-// Malecite-Passamaquoddy, and P. LeSourd in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy); 0 is "nothing".
+// The obstruents have one row: voiced when the only neighbours are vowels (also at the start of a word before a vowel and at the end after one), voiceless next
+// to another consonant and after the initial apostrophe, which stands for a lost consonant. Pitch accent is not written and not marked.
 name = Maliseet-Passamaquoddy
 alias = passamaquoddy maliseet
 script = Latn
 thousands = ,
-gold = pqm_latn_broad pqm_latn_narrow
 status = indicative
 apostrophe = ʼ
 

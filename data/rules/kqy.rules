@@ -1,8 +1,8 @@
 // Koorete (southern Ethiopia), the Latin spelling.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/ISO_639:kqy: a table of letters and sounds: bh ɓ, dh ɗ, sh ʃ, zh ʒ, s' sʼ, sh' ʃʼ, k' kʼ, ' ʔ; doubled letters are long. s z s' sh zh sh' after m n r l are t͡s d͡z t͡sʼ t͡ʃ d͡ʒ t͡ʃʼ.
+// Letters and sounds: dh ɗ, sh ʃ, zh ʒ, s' sʼ, sh' ʃʼ, k' kʼ, ' ʔ. s z s' sh zh sh' after m n r l are t͡s d͡z t͡sʼ t͡ʃ d͡ʒ t͡ʃʼ.
 // ch ts dz ts' are not in the table; they are read t͡ʃ t͡s d͡z t͡sʼ for the number words. Tone is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Koorete.htm (L. Hoeft), in IPA there, spelled here by us: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 are built like 21; all other numbers are read in Amharic.
-// No word for zero was found. 0 is read in Amharic; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 31 to 99 are built like 21; all other numbers are read in Amharic.
+// No word for zero was found. 0 is read in Amharic; this is our choice.
 name = Koorete
 alias = koyra koorete-et amaarro
 script = Latn

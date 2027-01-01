@@ -1,11 +1,8 @@
 // Soga (Lusoga, Uganda), the spelling with th dh nh gh for the dental sounds and ɣ.
-// Sources: M. Nabirye, G.-M. de Schryver, J. Verhoeven, "Lusoga (Lutenga)", Journal of the IPA 46 (2016): every sound with a word in spelling and IPA,
-// and a passage in both; Wikipedia "Soga language" (alphabets of 2012 and 2016, numbers).
 // th dh nh are dental; t d n alveolar; b is β, bb and mb b; gh ɣ; l is the lateral flap ɺ; ky c, gy and j ɟ; k is c in the prefix ki- (ekikepya).
 // Vowels are long before a nasal + consonant and after a consonant + w y, not at the end of a word. i u before another vowel are glides.
 // The four tones are not in the spelling and are not written.
-// Numbers: Wikipedia, and R. Nzogi in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Soga", up to 10,000; mitwalo for the higher
-// ten thousands is the plural of mutwalo, the million is the English loan.
+// Numbers: mitwalo for the higher ten thousands is the plural of mutwalo, the million is the English loan.
 name = Soga
 alias = lusoga olusoga xog-ug
 script = Latn

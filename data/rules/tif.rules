@@ -1,7 +1,6 @@
 // Tifal (Telefomin, West Sepik, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Tifal language" (table of letters and sounds, allophones, after Boush and Boush 1974); W. Steinkraus, "Tifal phonology showing vowel and tone neutralization" (1969,
-// Rosetta Project: the same phonemes); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Tifal" (A. Boush: body-part numbers).
-// p is the form of b at the end of a syllable, pʰ at the end of a word. t k are aspirated, not at the end of a syllable before a consonant; k is ɣ and d ɾ between vowels. ng is ŋ, s is ʂ before u.
+// p is the form of b at the end of a syllable, pʰ at the end of a word. t k are aspirated, not at the end of a syllable before a consonant; k is ɣ and d ɾ
+// between vowels. ng is ŋ, s is ʂ before u.
 // i a u are ɪ ʌ ʊ inside a word. e is always long: eː in open syllables and before m, ɛː elsewhere; o is ɔ before n and ng. Doubled vowels are long.
 // Tone and stress are not written; none is marked.
 name = Tifal

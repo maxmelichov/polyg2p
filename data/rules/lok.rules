@@ -1,9 +1,10 @@
-// Loko (Sierra Leone).
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Loko", kept by the Rosetta Project, https://archive.org/details/rosettaproject_lok_ortho-1: every letter with its sound. ch t͡ʃ, ny ɲ, ɛ ɔ ŋ, kp gb; mb nd nj ng nh nw have a nasal before them: ng is ŋɡ, nj nd͡ʒ.
+// Loko (Sierra Leone). ch t͡ʃ, ny ɲ, ɛ ɔ ŋ, kp gb; mb nd nj ng nh nw have a nasal before them: ng is ŋɡ, nj nd͡ʒ.
 // Tone is not written.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Loko.htm (J. Kaiser, Institute for Sierra Leonean Languages): 1 to 30, the tens, 100, 200, 1000, 2000. 29 has taavu there; rabu, the form in 90 and in the second list on that page (D. Mishchenko), is used after manhu. What follows a hundred is our guess.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
-// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others are read in English.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000. 29 has taavu there; rabu, the form in 90 and in the second list on that page, is used after manhu. What
+// follows a hundred is our guess.
+// No word for zero was found. 0 is read in English; this is our choice.
+// The count follows the word for thousand, so numbers such as 30,001 and 31,000 would sound alike: above 10,000 only round thousands have words here, the others
+// are read in English.
 name = Loko
 alias = landogo lokko
 script = Latn

@@ -123,7 +123,6 @@ const HI: UnitLang = UnitLang {
         "ft=फ़ुट",
         "h=घंटा,घंटे",
         "s=सेकंड",
-        // (tools/cldr_unit_rows.py)
         "dl=डेसीलीटर,डेसीलीटर",
         "t=टन,टन",
         "bar=बार,बार",
@@ -189,7 +188,6 @@ const ID: UnitLang = UnitLang {
         "s=detik",
         "V=volt",
         "W=watt",
-        // (tools/cldr_unit_rows.py)
         "dl=desiliter",
         "µg=mikrogram",
         "t=ton",
@@ -250,7 +248,6 @@ const MS: UnitLang = UnitLang {
         "W=watt",
         "MB=megabait",
         "GB=gigabait",
-        // (tools/cldr_unit_rows.py)
         "dl=desiliter",
         "µg=mikrogram",
         "t=tan",
@@ -308,7 +305,6 @@ const VI: UnitLang = UnitLang {
         "s=giây",
         "V=vôn",
         "W=oát",
-        // (tools/cldr_unit_rows.py)
         "dl=đề-xi-lít",
         "µg=mi-crô-gam",
         "t=tấn",
@@ -391,7 +387,6 @@ const KO: UnitLang = UnitLang {
         "MB=메가바이트",
         "GB=기가바이트",
         "TB=테라바이트",
-        // (tools/cldr_unit_rows.py)
         "dl=데시리터",
         "h=시간",
         "bar=바",
@@ -860,7 +855,6 @@ const AM: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Sinhala (unit first), names and order of the CLDR (common/main/si.xml).
 const SI: UnitLang = UnitLang {
     units: &[
         "°C=සෙල්සියස් අංශක",
@@ -1088,7 +1082,6 @@ const TI: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Thai: the long forms of the Unicode CLDR.
 const TH: UnitLang = UnitLang {
     units: &[
         "km/h=กิโลเมตรต่อชั่วโมง",
@@ -1123,7 +1116,6 @@ const TH: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Lao: the long forms of the Unicode CLDR.
 const LO: UnitLang = UnitLang {
     units: &[
         "km/h=ກິໂລແມັດຕໍ່ຊົ່ວໂມງ",
@@ -1151,7 +1143,6 @@ const LO: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Khmer: the long forms of the Unicode CLDR.
 const KM: UnitLang = UnitLang {
     units: &[
         "km/h=គីឡូម៉ែត្រ ក្នុង មួយ ម៉ោង",
@@ -1185,7 +1176,6 @@ const KM: UnitLang = UnitLang {
     form: invariant,
 };
 
-/// Burmese: the long forms of the Unicode CLDR.
 const MY: UnitLang = UnitLang {
     units: &[
         "km/h=တစ်နာရီလျှင် {} ကီလိုမီတာ",

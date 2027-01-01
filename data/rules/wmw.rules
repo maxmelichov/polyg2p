@@ -1,8 +1,9 @@
 // Kimwani (coast and islands of Cabo Delgado, Mozambique), a Bantu language close to Swahili.
-// Letters: ch and c = [t͡ʃ], j = [d͡ʒ], ng' = [ŋ], ny = [ɲ], sh and x = [ʃ], y = [j], r = trill; five vowels, never reduced, each spoken on its own. A doubled vowel is read long.
-// The stress mark is left out: the accent is one of pitch and moves with the grammar; the spelling does not show it.
-// Source: https://en.wikipedia.org/wiki/Mwani_language (table of the spellings with their sounds, vowels, pitch accent). The older Portuguese spelling (tch, dj, qu, nh) is read too.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Mwani.htm, with the final -i of published texts (kumi, mbiri, sitini); arubaini, talatini and the others stand in the same way. Zero: no word was found; the Portuguese one is read.
+// Letters: ch and c = [t͡ʃ], j = [d͡ʒ], ng' = [ŋ], ny = [ɲ], sh and x = [ʃ], y = [j], r = trill; five vowels, never reduced, each spoken on its own. A doubled
+// vowel is read long.
+// The stress mark is left out: the accent is one of pitch and moves with the grammar; the spelling does not show it. The older Portuguese spelling (tch, dj, qu,
+// nh) is read too.
+// Numbers: arubaini, talatini and the others stand in the same way. Zero: no word was found; the Portuguese one is read.
 name = Mwani
 alias = kimwani mwane
 script = Latn

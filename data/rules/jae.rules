@@ -1,10 +1,9 @@
 // Yabem or Jabêm (Finschhafen, Morobe Province, Papua New Guinea), the spelling of the Lutheran mission (Dempwolff).
-// Source: Wikipedia "Yabem language" (after Dempwolff 1939, Bradshaw 1979, Bradshaw and Czobor 2005: vowels ê ô = e o, e o = ɛ ɔ; c = ʔ; o or ô between p b m and a vowel
-// writes a rounded labial; tone; numerals).
-// Tone: a syllable with b d g is low, one with p t k high; a grave accent marks low tone (òc 'my foot', oc 'sun'). s is z in a low syllable. The low tone is written ˨ where the
-// accent or a voiced stop shows it; other syllables are high by the rule of the spelling, but texts leave the accent out, so nothing is written there.
+// Tone: a syllable with b d g is low, one with p t k high; a grave accent marks low tone (òc 'my foot', oc 'sun'). s is z in a low syllable. The low tone is
+// written ˨ where the accent or a voiced stop shows it; other syllables are high by the rule of the spelling, but texts leave the accent out, so nothing is
+// written there.
 // There is no word stress in the source.
-// 0 and the numbers above 5 are read in Tok Pisin; this is our choice, no source for the language says so.
+// 0 and the numbers above 5 are read in Tok Pisin; this is our choice.
 name = Yabem
 alias = jabem yabim jabêm yabem
 script = Latn

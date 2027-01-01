@@ -1,12 +1,10 @@
 // Māori (te reo Māori), the general northern standard with macrons.
-// Sources: Wikipedia "Māori phonology" (sounds, stress); numbers: Wiktionary, category and appendix of Māori numerals, and UniNum (Ritchie et al. 2019, CC BY 4.0).
 // The spelling with macrons is phonemic. wh is f, as most speakers have it now (ɸ in older speech); r is a tap.
-// Stress (word stress, not the phrasal one): the first long vowel, else the first diphthong, else the first syllable, not
-// further than four moras from the end; the prefix whaka- is not stressed.
+// Stress (word stress, not the phrasal one): the first long vowel, else the first diphthong, else the first syllable, not further than four moras from the end;
+// the prefix whaka- is not stressed.
 name = Māori
 alias = mri mao maori mi-nz
 script = Latn
-gold = mri_latn_broad
 apostrophe = ʼ
 marks = āēīōū
 decimal = ira
@@ -22,7 +20,7 @@ N = a e i o u aː eː iː oː uː
 K = h k m n ŋ p ɾ t w f ʔ
 
 [unmarked]
-// words typed without macron and glottal stop (tools/polynesian_marks.py)
+// words typed without macron and glottal stop
 ae > āe
 ahea > āhea
 ahia > āhia
@@ -566,7 +564,6 @@ z = zi
 [units]
 kg = kirokaramu
 g = karamu
-// words: Unicode CLDR, common/main (Unicode-3.0)
 km = manomita
 m = mita
 cm = mitarau

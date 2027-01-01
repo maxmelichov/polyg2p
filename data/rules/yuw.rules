@@ -1,8 +1,7 @@
 // Yau (Uruwa valley, Morobe Province, Papua New Guinea), the spelling of the New Testament.
-// Source: H. Sarvasy, "A grammar of Nungon" (James Cook University, 2014, 2.1 and 2.2: describes the spelling made for Yau in the 1980s and taken over for Nungon, the sister dialect: ng = ŋ, y = j,
-// ö = the higher o, o = ɔ, c = the glottal stop of Yau, e = ɛ, w = β).
-// Letters whose value is the usual one are the same in the table of Nungon sounds. The prenasalised stops are written out: mb nd ngg. Nungon rules for ɡ between vowels are not taken over.
-// Numbers: E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Yau" (Uruwa).
+// Letters and sounds: y = j, o = ɔ, e = ɛ, w = β.
+// Letters whose value is the usual one are the same in the table of Nungon sounds. The prenasalised stops are written out: mb nd ngg. Nungon rules for ɡ between
+// vowels are not taken over.
 // Stress is not described for Yau: none is marked.
 name = Yau
 alias = uruwa

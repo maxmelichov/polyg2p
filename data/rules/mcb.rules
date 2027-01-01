@@ -1,12 +1,9 @@
 // Machiguenga (Matsigenka; Urubamba and Madre de Dios, Peru) in the official alphabet of 2015 (a ch e g i j k ky m n ñ o p r s sh t ts ty u v y).
 // g = [ɣ], v = [β], j = [h], sh = [ʃ], ch = [t͡ʃ], ts = [t͡s], ty ky gy = [tʲ kʲ ɣʲ].
-// After a nasal p t ty are voiced and v g are stops: [b d dʲ b ɡ]; n is [ŋ] before k and g. Not shown: [w] for v between two a, [j] for gy at the start of a word.
-// Stress is not written, and no rule was found: no mark.
-// Sources: Base de Datos de Pueblos Indígenas, Ministerio de Cultura del Perú, "Matsigenka" (alphabet, RM 303-2015-MINEDU); Wikipedia "Matsigenka language" (sounds
-// and allophones). Each letter answers to one sound of the table; the page of the ministry gives no IPA.
-// Numbers: one and two are native, here in the form for things; larger ones are read in Spanish, which is our choice (mavati, "three", also means "several"). One and two: C. Beier in
-// Numeralbank's copy of Chan's "Numeral Systems of the World's Languages", "Machiguenga"
-// (https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Machiguenga.htm).
+// After a nasal p t ty are voiced and v g are stops: [b d dʲ b ɡ]; n is [ŋ] before k and g. Not shown: [w] for v between two a, [j] for gy at the start of a
+// word.
+// Stress is not written, and no rule was found: no mark. Each letter answers to one sound of the table; the page of the ministry gives no IPA.
+// Numbers: one and two are native, here in the form for things; larger ones are read in Spanish, which is our choice (mavati, "three", also means "several").
 name = Machiguenga
 alias = matsigenka machiguenga-pe
 script = Latn

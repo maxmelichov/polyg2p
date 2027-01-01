@@ -1,7 +1,6 @@
 // Bwaidoka (Goodenough Island, Milne Bay Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Bwaidoka language" (consonants t k kʷ b bʷ ɡ f fʷ s v m mʷ n l j w, five vowels, allophones); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Bwaidoka" (S. and P. Gibson: number words).
-// kw bw fw mw are rounded consonants. g can be ɣ and a ə in unstressed syllables; the source does not say where the stress is, so neither is written. d is not in the table of the
-// source and has its usual value.
+// kw bw fw mw are rounded consonants. g can be ɣ and a ə in unstressed syllables; the source does not say where the stress is, so neither is written. d is not in
+// the table of the source and has its usual value.
 // Numbers: native words to five, from six on the English ones in Bwaidoka form, as the source says people count.
 name = Bwaidoka
 alias = bwaidoka bwaidoga

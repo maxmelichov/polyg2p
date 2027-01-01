@@ -1,11 +1,9 @@
 // Francisco León Zoque (Chiapas, Mexico) in the spelling of the dictionary and the texts: ø = [ɨ], ṉ = [ŋ], c qu = [k], j = [h], v = [w], tz = [t͡s], dz = [d͡z],
 // sy = [ʃ], ch = [t͡ʃ], ' = [ʔ]. The norm of 2011 is read too: ä = [ɨ], nh = [ŋ], k, w.
-// The raised ⁿ at the start of a word (a nasal prefix before a vowel or v y) is left out, as in the source. A consonant and y are read one after the other.
+// The raised ⁿ at the start of a word (a nasal prefix before a vowel or v y) is left out. A consonant and y are read one after the other.
 // Stress: the last syllable but one; a written accent moves it.
-// Sources: XPF Corpus, "Francisco León Zoque" (letters and sounds after Engel 1987 and Bartholomew 1987); es.wikipedia "Idioma zoque chiapaneco" (stress after
-// Faarlund and Herrera Zendejas; the norm of INALI 2011 with IPA); fr.wikipedia "Zoque du Chiapas" (alphabet of Francisco León).
-// Numbers by twenties: "Otetza'manhwajkuyis 'yanhmayokyuy. Metza'omopä anhmakyuy" (INALI and SEP Chiapas 2013; in Zoque, one book for the Zoque of Chiapas, Francisco León
-// among them; https://site.inali.gob.mx/pdf/gramatica_otetzame.pdf): the numbers of its pages, 7 to 124 in words, and page 67. 125 to 139 are formed by its rule; from 140 on Spanish, our choice.
+// Numbers by twenties: "Otetza'manhwajkuyis 'yanhmayokyuy. Metza'omopä anhmakyuy" (in Zoque, one book for the Zoque of Chiapas, Francisco León among them): the
+// numbers of its pages, 7 to 124 in words, and page 67. 125 to 139 are formed by its rule; from 140 on Spanish, our choice.
 // Zero is Spanish.
 name = Francisco León Zoque
 alias = zoque-francisco-leon zos-mx

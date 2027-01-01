@@ -1,20 +1,17 @@
 // Middle High German (the poets' language of about 1200), in the normalised spelling of the editions and in plain spelling.
-// Letter values compared with German Wikipedia "Mittelhochdeutsche Sprache"; that page writes ei ou as [ɛɪ̯ ɔʊ̯] and ng as [ŋɡ], the word
-// list ei̯ ou̯ nɡ, which the file keeps. The words with an unmarked long vowel are from general knowledge. Checked against the dev part of
-// gmh_latn_broad and wikt_gmh.
+// That page writes ei ou as [ɛɪ̯ ɔʊ̯] and ng as [ŋɡ], the word list ei̯ ou̯ nɡ, which the file keeps. The words with an unmarked long vowel are from general
+// knowledge.
 // What the spelling does not show, and what this file does:
 // - length: editions write â ê î ô û, æ œ and iu are always long. Without marks a vowel is short, except in the stems
 //   that are always long (zit, lip, wip, min, uf, hus, was/waren, gan, stan) which are given as contexts
 // - z zz is [s] after a vowel, [ts] at the start, after a consonant and in tz
 // - e is [ɛ] in the stressed syllable, [e] before the old umlaut is not told apart, [ə] elsewhere
 // - v is [f]; h is [x] before t and s; final devoicing is written (tac, lip)
-// Numbers: Wiktionary "Appendix:Middle High German numerals" (einlif, zweinzic, hundert, tūsent; also hunt, zëhenzic
-// 100); the unit stands first, joined by und.
+// Numbers: the unit stands first, joined by und.
 name = Middle High German
 alias = middle-high-german
 script = Latn
 thousands = ,
-gold = gmh_latn_broad wikt_gmh
 minus = minner
 
 [classes]

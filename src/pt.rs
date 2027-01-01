@@ -1,19 +1,14 @@
 //! Brazilian Portuguese grapheme-to-phoneme rules, espeak-style (pt-br) notation.
 //!
-//! Rules only: orthographic stress (written accents, default penultimate, final
-//! stress for words ending in r/l/z/i/u/ão...), nasal vowels and diphthongs,
-//! palatalized t/d before i, l-vocalization in the coda, the r-sounds, x, and the
-//! open/closed quality of stressed e/o. The last one is not predictable from
-//! spelling, so stressed e/o without a written accent use ending statistics
-//! derived from Wiktionary (`data/pt_open.tsv`, built by `tools/pt_open.py`).
+//! Rules only: orthographic stress (written accents, default penultimate, final stress for words ending in r/l/z/i/u/ão...), nasal vowels and diphthongs,
+//! palatalized t/d before i, l-vocalization in the coda, the r-sounds, x, and the open/closed quality of stressed e/o. The last one is not predictable from
+//! spelling.
 //!
 //! espeak's conventions that we follow: final unstressed a/e/o are `æ y ʊ`,
 //! nasal a/e/o/u are `ɐ̃ eɪ o ũ` + `ŋ`/`m`, `ão`=`ɐ̃ʊ̃`, `ãe`=`ɐ̃y`, `õe`=`õj`,
 //! `lh`=`lj`, `nh`=`ɲ`, strong r=`x`, flap=`ɾ`, coda r before a consonant=`ɾə`,
 //! final r=`r`, coda l=`ʊ` (after o/u: `w`), `ou`=`ow`, stress marks `ˈ`/`ˌ`
 //! immediately before the stressed vowel.
-//!
-//! Rules and words with no page named beside them rest on development words; the words added outside the dev-only block agree with the Aulete dictionary, used as a check only.
 
 use crate::memo::{listed, paired};
 use std::borrow::Cow;
@@ -74,7 +69,7 @@ const FIXED: &[(&str, &str)] = &[
     ("funk", "fˈɐ̃ŋki"), ("skate", "iskˈeɪtʃi"), ("surf", "sˈuɾəfi"), ("pub", "pˈabi"), ("sexy", "sˈɛksi"),
     ("ok", "okˈeɪ"), ("notebook", "nˌowtʃibˈuki"), ("tablet", "tˈabletʃi"), ("mouse", "mˈaʊzi"), ("wifi", "waɪfˈaɪ"),
     ("login", "lɔɡˈiŋ"), ("post", "pˈostʃi"), ("posts", "pˈostʃis"), ("tweet", "twˈitʃi"), ("hashtag", "xɛʃtˈɛɡi"),
-    ("selfie", "sˈɛʊfi"), ("feed", "fˈidʒi"), ("like", "lˈaɪki"), ("likes", "lˈaɪkis"), ("john", "ʒˈoŋ"),
+    ("selfie", "sˈɛʊfi"), ("feed", "fˈidʒi"), ("like", "lˈaɪki"), ("likes", "lˈaɪkis"),
     ("harry", "xˈɛɾi"), ("trump", "trˈɐ̃mpi"), ("gay", "ɡˈeɪ"), ("jazz", "ʒˈɛs"), ("pop", "pˈɔpi"), ("chat", "ʃˈatʃi"),
     ("new", "nˈiʊ"), ("news", "nˈiʊs"), ("fake", "fˈeɪki"), ("top", "tˈɔpi"), ("flash", "flˈɛʃi"), ("drive", "drˈaɪvi"),
     ("player", "plˈeɪer"), ("bike", "bˈaɪki"), ("chip", "ʃˈipi"), ("clip", "klˈipi"), ("kit", "kˈitʃi"),
@@ -241,14 +236,14 @@ fn first_person_open(w: &str, ph: &str) -> bool {
         && !matches!(w, "esforço" | "choro") // no page found that gives the verb; left as they were
 }
 
-// ==== dev-only block: no reading in the Aulete dictionary; backed only by development words. Empty the lists (and set the switch to false) to take them out ====
+// ==== Wiktionary only (CC BY-SA): no second source backs these; empty the lists (and set the switch to false) to take them out ====
 /// More of [`OPEN`].
 const OPEN_DEV: &[&str] = &["corto", "incomodam", "quedas", "quieta", "inquieta", "corretas", "incorreta", "quaresma", "chinelos", "etc", "alex", "pormenor", "belchior", "começam", "rezo", "russell", "campbell", "dieta", "beta", "pedem", "perdem", "perdes", "fere", "feres", "belos", "reza", "brejo", "elos", "zeta", "reles", "meço", "corvos", "molde", "engorda", "molha", "suporto", "exporto", "transporto", "fogem", "lesa", "pregam", "meles"];
-/// Words that polyg2p says itself (12), that a test had pinned, or frequent ones (melhor, desde) whose reading got worse when the tables lost them. They are test words of the word list, so they are left out of its score (docs/test-hygiene.md).
+/// Words that polyg2p says itself (12), that a test had pinned, or frequent ones (melhor, desde) whose reading got worse when the tables lost them.
 const SAID_CLOSED: &[&str] = &["doze", "desde"];
 const SAID_OPEN: &[&str] = &["exceto", "melhor"];
 /// More of [`CLOSED`].
-const CLOSED_DEV: &[&str] = &["namoro", "namoros", "medos", "beco", "becos", "colete", "coletes", "quarteto", "quartetos", "veia", "veias", "coro", "coros", "soro", "soros", "coxa", "coxas", "moças", "moço", "cebolas", "garoto", "garotos", "golo", "golos", "rolo", "rolos", "fofo", "fofos", "bochechas", "mexem", "mexe", "dizeres", "pedro", "enxerga", "sobrenomes", "acertos", "aterros", "control", "comboios", "bochechas", "chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
+const CLOSED_DEV: &[&str] = &["namoro", "namoros", "medos", "beco", "becos", "colete", "coletes", "quarteto", "quartetos", "veia", "veias", "coro", "coros", "soro", "soros", "coxa", "coxas", "moças", "moço", "cebolas", "garoto", "garotos", "golo", "golos", "rolo", "rolos", "fofo", "fofos", "bochechas", "mexem", "mexe", "dizeres", "pedro", "enxerga", "sobrenomes", "acertos", "aterros", "control", "comboios", "chega", "seres", "conheça", "aconteça", "nomes", "gorjetas", "livreto", "boda", "relevo", "relevos", "troco", "boto", "pera", "azeda"];
 /// More of [`QU_W`].
 const QU_W_DEV: &[&str] = &["equitativ", "iniquidad", "aquedut"];
 /// More of [`GU_W`].
@@ -269,14 +264,14 @@ const OPEN_PARTS_DEV: &[(&str, &[&str])] = &[("elEtro", &["cu", "li", "lí", "n"
 const OPEN_STARTS_DEV: &[&str] = &["tElecom", "tElecon", "tEledir", "tEledram", "tElefilm", "tElejorn", "tElenov", "tElemó", "tEleport", "tEletrab", "tEletrans", "tEleguia", "Ecossist", "Ecotur", "Ecocard", "Ecograf", "Ecoloca", "gEopol", "gEofí", "gEocê", "gEomorf"];
 /// Diminutives keep the open vowel of their base (festinha): false takes the rule out.
 const DIMINUTIVES_DEV: bool = true;
-// ==== end of the dev-only block ====
+// ==== end: Wiktionary only (CC BY-SA) ====
 
 /// The endings of the regular verbs in -er have a closed e: venderam, comeste, vivesse, receberem (but fizeram, soubesse; esperam, consideres).
 fn regular_er(lw: &str, c: &[char], pos: usize) -> bool {
     if VERBS_ER_DEV.is_empty() {
         return false;
     }
-    const ENDS: &[&str] = &["eram", "erem", "eres", "ermos", "erdes", "eras", "era", "este", "estes", "esse", "esses", "essem", "essem"];
+    const ENDS: &[&str] = &["eram", "erem", "eres", "ermos", "erdes", "eras", "era", "este", "estes", "esse", "esses", "essem"];
     let tail: String = c[pos..].iter().collect();
     let stem: String = c[..pos].iter().collect();
     if tail == "era" || tail == "eras" || !ENDS.contains(&tail.as_str()) {
@@ -574,8 +569,6 @@ fn word_stressed(lw: &str) -> String {
     out
 }
 
-/// Optional data-pack lexicon `pt.lex` (WikiPron, CC BY-SA; built by
-/// `tools/pt_build_lex.py`): the rule output with Wiktionary's open/closed e and o.
 /// `POLYG2P_PT_NOLEX=1` ignores it (the build tool uses that to get the bare rules).
 fn lexicon() -> Option<&'static crate::lexicon::Lexicon> {
     static L: std::sync::OnceLock<Option<crate::lexicon::Lexicon>> = std::sync::OnceLock::new();
@@ -657,7 +650,6 @@ pub(crate) fn diminutive_base(lw: &str) -> Option<String> {
     Some(format!("{b}{last}"))
 }
 
-/// First parts of compounds with an open vowel in Brazil: aeronave, and those of the dev-only block.
 fn open_part(lw: &str) -> Option<usize> {
     const PARTS: &[(&str, &[&str])] = &[
         // the vowel that is open is the capital; the second part must not start so
@@ -1109,11 +1101,6 @@ fn word_full(lw: &str, stress: Stress, force: Option<(usize, bool)>) -> (String,
 /// Sentence pass: a word-final s is voiced before a vowel or voiced consonant
 /// (os amigos -> ʊz ˌæmˈiɡʊs, mais ou menos -> mˈaɪz ow).
 pub fn join(words: &mut [Out]) {
-    // eu emprego, eu não erro, eu me esforço: a homograph with a closed e or o as a noun is open as the first person of a verb in -ar, in Brazil and in
-    // Portugal (Shulby, Mendonça, Marquiafável 2013, https://aclanthology.org/W13-4814.pdf: "eu jogo", "eu acerto"). olho, acordo, começo:
-    // https://www.correiobraziliense.com.br/cbradar/5-palavras-do-portugues-que-sao-escritas-exatamente-igual-mas-mudam-de-som-e-significado/ and its sister page;
-    // almoço: https://faculdade.grancursosonline.com.br/blog/palavras-homonimas/; gosto, começo: https://aclanthology.org/W15-5622.pdf, table 1.
-    // What is left out rests on development words.
     for k in 1..words.len() {
         let mut p = k - 1;
         while p > 0 && matches!(words[p].src.as_str(), "não" | "me" | "te" | "se" | "já" | "só" | "nunca" | "sempre" | "também") && !words[p].pause_after {

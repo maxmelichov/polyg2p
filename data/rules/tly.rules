@@ -1,7 +1,6 @@
-// Talysh (tly), northern dialect, in the Latin alphabet used in Azerbaijan (letter values as in Azerbaijani, plus ı for the short
-// central vowel) and in the Cyrillic one of the newspapers (table in ru.wikipedia.org "Талышская письменность"). Sources: W. Schulze, Northern Talysh (2000); Wikipedia "Talysh language" (phonology table);
-// numerals: W. Schulze in E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), Wiktionary, Talysh Wikipedia (milyon). No pronunciation dictionary exists: unmeasured.
-// Stress: last syllable of the word (Schulze); the enclitic -ış "his", -ım "my", -e "is" are not marked off by the spelling.
+// Talysh (tly), northern dialect, in the Latin alphabet used in Azerbaijan (letter values as in Azerbaijani, plus ı for the short central vowel) and in the
+// Cyrillic one of the newspapers. No pronunciation dictionary exists: unmeasured.
+// Stress: last syllable of the word; the enclitic -ış "his", -ım "my", -e "is" are not marked off by the spelling.
 name = Talysh
 alias = tly-latn
 script = Latn
@@ -9,7 +8,6 @@ status = indicative
 decimal = verqul
 minus = minus
 dotless_i = yes
-gold = asjp_tly
 
 [classes]
 V = a e ə i ı o ö u ü
@@ -62,7 +60,6 @@ z > z
 ž > ʒ
 ' > 0
 ’ > 0
-// Cyrillic (newspapers, Talysh Academy), letter by letter after the table in ru.wikipedia.org "Талышская письменность"
 а > ɑ
 б > b
 в > v
@@ -154,7 +151,7 @@ $ = dollar
 € = avro
 
 [units]
-// words: no source found for this language, borrowed: the Azerbaijani words, the language of the country (Wiktionary, the translations of kilogram, kilometre ...)
+// words: no source found for this language, borrowed: the Azerbaijani words, the language of the country
 km = kilometr
 m = metr
 cm = santimetr

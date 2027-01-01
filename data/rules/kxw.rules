@@ -1,7 +1,7 @@
 // Konai (Western Province, Papua New Guinea), the spelling of the New Testament.
-// Sources: Wikipedia "Konai language" (tables of the letters, after B. and S. Årsjö 2005); E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Konai" (B. Årsjö, 2016: the values of the vowels and y).
-// o and u under one arc are the vowel o, plain o is ɔ and plain ou a diphthong, e is ɛ. A line under a vowel makes it nasal. n and l are variants of one sound, both written.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// o and u under one arc are the vowel o, plain o is ɔ and plain ou a diphthong, e is ɛ. A line under a vowel makes it nasal. n and l are variants of one sound,
+// both written.
+// Digits are read in Tok Pisin; this is our choice.
 name = Konai
 alias = konai
 script = Latn

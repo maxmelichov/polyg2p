@@ -1,9 +1,7 @@
 // Bissa (Bisa; Burkina Faso, Ghana, Togo, Côte d'Ivoire), the alphabet of Burkina Faso (Lebir and Lere dialects).
-// Sources: R. L. Hartell (ed.), "Alphabets of Africa" (UNESCO and SIL, Dakar 1993), page "Bisa" (sound of each letter; doubled vowels long, vowel + n nasal; acute high, grave low, circumflex high-low); French Wikipedia
-// "Bissa (langue)" (alphabet; ʊ and ʋ are the same letter); Wikipedia "Bissa language" (sounds).
-// The apostrophe marks a dropped vowel (k'a, n'a) and is silent. ɲ is the letter of the Barka dialect for ny. Tone is usually not written: a mark is read, nothing is guessed.
-// Numbers: H. Schreiber in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Bissa" (Zigla-Koulpele), 1 to 100, 200, 1000, 2000 in the spelling. 300 to 900 follow 200 (hundred + unit), 3000 follows 2000.
-// 0 is read in French; this is our choice, no source for the language says so.
+// The apostrophe marks a dropped vowel (k'a, n'a) and is silent. ɲ is the letter of the Barka dialect for ny. Tone is usually not written: a mark is read,
+// nothing is guessed. 300 to 900 follow 200 (hundred + unit), 3000 follows 2000.
+// 0 is read in French; this is our choice.
 name = Bissa
 alias = bissa busanga
 script = Latn

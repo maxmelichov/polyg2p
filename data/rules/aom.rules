@@ -1,7 +1,7 @@
 // Ömie (Oro Province, Papua New Guinea), the spelling of the New Testament.
-// Source: XPF Corpus, "Aomie" (letters and sounds, after J. Austing and R. Upia 1975, T. Dutton 1969 and the phonology sheet of 2004).
-// ë is æ, ö ɔ, j d͡ʒ, the saltillo a glottal stop, which is also said, but not written, before a vowel at the start of a word. The stress is not described there: none is marked.
-// Digits are read in Tok Pisin; this is our choice, no source for the language says so.
+// ë is æ, ö ɔ, j d͡ʒ, the saltillo a glottal stop, which is also said, but not written, before a vowel at the start of a word. The stress is not described there:
+// none is marked.
+// Digits are read in Tok Pisin; this is our choice.
 name = Ömie
 alias = omie ömie aomie
 script = Latn

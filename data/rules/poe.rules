@@ -1,13 +1,12 @@
-// San Juan Atzingo Popoloca (Ngigua; Puebla, Mexico) in the spelling of the dictionary (c qu) and of newer texts (k): j = [h], h = [ʔ] before a consonant and between
-// vowels, ' after a consonant makes it an ejective, j after p t ts ch chr k is aspiration, jm jn = voiceless [m̥ n̥]; x = [ʃ], xr = [ʂ], chr = [t͡ʂ], d = [ð],
-// v = [w], n at the end of a syllable = a nasal vowel. Tone: á the highest, a̱ the lowest, à falls from the highest to the lowest; the two middle tones have no mark (no sign).
+// San Juan Atzingo Popoloca (Ngigua; Puebla, Mexico) in the spelling of the dictionary (c qu) and of newer texts (k): j = [h], h = [ʔ] before a consonant and
+// between vowels, ' after a consonant makes it an ejective, j after p t ts ch chr k is aspiration, jm jn = voiceless [m̥ n̥]; x = [ʃ], xr = [ʂ], chr = [t͡ʂ], d =
+// [ð], v = [w], n at the end of a syllable = a nasal vowel. Tone: á the highest, a̱ the lowest, à falls from the highest to the lowest; the two middle tones have
+// no mark (no sign).
 // n before a stop belongs to it (nt nk nch), as such words begin syllables; the n of a nasal vowel in that place is therefore read as [n].
-// The spelling hides: the difference between the two middle tones; o is [u] in diphthongs and after t k ch chr xr; stress, which is contrastive, is not written: no mark.
-// Sources: J. Austin and others, "Diccionario popoloca de San Juan Atzingo, Puebla" (1995; in Spanish: alphabet, h and ', x, tones, number words 1 to 100);
-// Wikipedia "Southern Popoloca language" (letters with sounds, aspirates, ejectives, nasal vowels); A. Kalstrom and E. Pike, "Stress in the phonological system
-// of Eastern Popoloca" (stress, tones).
-// Numbers by twenties as in the dictionary, which gives 1 to 20 and every fifth number to 100: the others are built the same way. Above 100 in Spanish,
-// 1000 is there. The dictionary says that above 12 Spanish is usual. Zero is Spanish.
+// The spelling hides: the difference between the two middle tones; o is [u] in diphthongs and after t k ch chr xr; stress, which is contrastive, is not written:
+// no mark.
+// Numbers by twenties as in the dictionary, which gives 1 to 20 and every fifth number to 100: the others are built the same way. Above 100 in Spanish, 1000 is
+// there. The dictionary says that above 12 Spanish is usual. Zero is Spanish.
 name = San Juan Atzingo Popoloca
 alias = popoloca-atzingo poe-mx ngigua
 script = Latn

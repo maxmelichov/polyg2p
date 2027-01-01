@@ -1,7 +1,7 @@
-//! The first look at a Russian word that only its sentence decides (a stress homograph, е or ё). A small encoder over the ten words
-//! on each side repeats what the large context model (`ru-ctx.g2p`) says there, at about a hundredth of its cost, and knows how far
-//! it can be trusted: where a wrong answer is not unlikely enough it gives none, and the large model is asked.
-//! Trained by `tools/train_ru_glance.py`, which has the same functions `slot`, `traits` and `span`.
+//! The first look at a Russian word that only its sentence decides (a stress homograph, е or ё). A small encoder over the ten words on each side repeats what the
+//! large context model (`ru-ctx.g2p`) says there, at about a hundredth of its cost, and knows how far it can be trusted: where a wrong answer is not unlikely
+//! enough it gives none, and the large model is asked.
+//! Trained, which has the same functions `slot`, `traits` and `span`.
 use crate::tagger::{Bag, Encoder, Lin, Rows, load_g2pt};
 use std::collections::HashMap;
 use std::io;

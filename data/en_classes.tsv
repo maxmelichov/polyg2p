@@ -1,4 +1,4 @@
-# closed-class words for the English heteronym model's word-class features (round 3). word <TAB> class. First listing wins; everything else gets a shape class in code.
+# closed-class words for the English heteronym model's word-class features. word <TAB> class. First listing wins; everything else gets a shape class in code.
 a	DET
 an	DET
 the	DET

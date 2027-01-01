@@ -499,9 +499,8 @@ pub fn minus_word(lang: crate::Lang) -> Option<&'static str> {
         Sw => "hasi",
         // the loan is what a reader meets in these languages; dropping the sign would change the number
         Ha | Zu | Xh | Rw | Sn | Om => "minus",
-        // Unicode CLDR, common/annotations/am.xml (a name of the sign -)
         Am => "ማይነስ",
-        // F. Gaim, I. Tesfamariam, "Tigrinya Number Verbalization" (arXiv 2601.03403), 2.1: ኣሉታ before the cardinal
+        // ኣሉታ before the cardinal
         Ti => "ኣሉታ",
         _ if lang.ar_dialect().is_some() => crate::ar::minus_word(lang.ar_dialect().unwrap_or(crate::ar::Dialect::Msa)),
         _ => return crate::sign_words::word(lang, "minus"),
@@ -542,8 +541,8 @@ pub fn spell_minus(text: &str, lang: crate::Lang) -> std::borrow::Cow<'_, str> {
     out.into()
 }
 
-/// Words for 1/2, 1/3, 2/3, 1/4, 3/4 (`½ ⅓ ¼ ¾`): only languages whose fraction words are certain; elsewhere the text is
-/// left as it is. Two thirds: en.wiktionary.org, two-thirds (de fr pl cs); uk.wikipedia.org, Дріб; the others after the row of the thirds.
+/// Words for 1/2, 1/3, 2/3, 1/4, 3/4 (`½ ⅓ ¼ ¾`): only languages whose fraction words are certain; elsewhere the text is left as it is. Two thirds: the others
+/// after the row of the thirds.
 pub(crate) fn fraction_words(lang: crate::Lang, n: u8, d: u8) -> Option<&'static str> {
     use crate::Lang::*;
     let k = (n, d);

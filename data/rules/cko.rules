@@ -1,11 +1,9 @@
 // Anufo (Chakosi, Tchokossi; Ghana, Togo, Benin).
-// Sources: Hartell (ed.), "Alphabets of Africa" (UNESCO 1993), page "Anufɔ" (archive.org, rosettaproject_cko_ortho-1: every letter with its phoneme, long and nasal vowels, tone marks); Wikipedia "Anufo language" (sounds) and French Wikipedia "Anufo (langue)" (alphabet);
-// numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Anufo", written with the letters above.
 // c j are t͡ʃ d͡ʒ. A vowel + n that no vowel follows is nasal, but not e o. Rounded and palatal consonants are written with a vowel (nyuan, diɛ) and read so.
 // v z r stand beside f s l: the page gives one phoneme for each pair, both are read with their own sound.
 // Tone marks (acute high, grave low) are read; most texts have none. The soft hyphen in compounds is dropped.
 // Numbers: ni joins the units (source), and by assumption the rest after a hundred or a thousand.
-// 0 is read in English; this is our choice, no source for the language says so.
+// 0 is read in English; this is our choice.
 name = Anufo
 alias = chakosi tchokossi tyokossi
 script = Latn

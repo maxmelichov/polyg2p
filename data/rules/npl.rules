@@ -1,12 +1,10 @@
-// Southeastern Puebla Nahuatl (Tehuacán and Sierra Negra; Puebla, Mexico) in the modern spelling: k, ku or kw = [kʷ], w, s, ts, x = [ʃ], ch, tl = [t͡ɬ], j and h = [h]; the older spelling with
-// c qu cu hu tz is read too (rules of nhe.rules). Stress on the last syllable but one; a written accent moves it (ijkuakó).
+// Southeastern Puebla Nahuatl (Tehuacán and Sierra Negra; Puebla, Mexico) in the modern spelling: k, ku or kw = [kʷ], w, s, ts, x = [ʃ], ch, tl = [t͡ɬ], j and h
+// = [h]; the older spelling with c qu cu hu tz is read too (rules of nhe.rules). Stress on the last syllable but one; a written accent moves it (ijkuakó).
 // Printed texts write j before a consonant and h at the end of a word; the tables of spellings give both letters to the one sound [h] ~ [ʔ].
 // The spelling hides vowel length (macrons are read) and most glottal stops.
-// Sources: INALI, "Alfabeto del idioma Nawatlahtolli" (poster in Spanish, one alphabet for every variety); es.wikipedia "Náhuatl" (table: phonemes and the letters of the five
-// spellings), "Variantes del náhuatl" (the variety); Wikipedia "Nahuatl" (stress).
-// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18;
-// https://ebible.org/details.php?id=nplNT), put together by the same pattern. By twenties; siento and mil are Spanish. 18 is there as ten and eight, the 38
-// beside it as twenty, fifteen and three, which is the way used here; 120 is also six twenties. Zero is read in Spanish.
+// Numbers: as the New Testament in this language writes them in words (as Matthew 14:17, 15:36, Luke 2:37, John 5:5, Acts 27:37, Revelation 13:18), put together
+// by the same pattern. By twenties; siento and mil are Spanish. 18 is there as ten and eight, the 38 beside it as twenty, fifteen and three, which is the way
+// used here; 120 is also six twenties. Zero is read in Spanish.
 name = Southeastern Puebla Nahuatl
 alias = npl-mx
 script = Latn

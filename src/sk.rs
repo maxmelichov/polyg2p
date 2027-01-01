@@ -1,7 +1,6 @@
 //! Slovak grapheme-to-phoneme rules, notation shared with `cs.rs`.
 //!
-//! Slovak spelling is close to phonemic. Rules (Wikipedia, "Slovak phonology", and the
-//! Wiktionary Slovak pronunciation appendix, both CC BY-SA, read 2026-11-28):
+//! Slovak spelling is close to phonemic. Rules ("Slovak phonology"):
 //! * stress is fixed on the first syllable ("Stress is fixed on the first syllable of a word");
 //! * `ď ť ň ľ` are palatals `ɟ c ɲ ʎ`; plain `d t n l` are palatalised before `i í e` (and so before the
 //!   `i` of `ia ie iu`) in native words; before long `é`, in hard adjective endings (`každej`, `krásneho`)
@@ -38,7 +37,7 @@ const PREPS: &[&str] = &[
 /// `sa`, `a`, `je`, `z` unstressed).
 const UNSTRESSED: &[&str] = &[
     "a", "i", "sa", "si", "je", "som", "sme", "ste", "sú", "by", "bol", "bola", "bolo", "boli", "mi", "ti", "ho", "mu",
-    "ma", "ťa", "nás", "vás", "im", "ich", "že", "aj", "ani", "ale", "no", "či", "ak", "keď", "lebo", "ako", "som",
+    "ma", "ťa", "nás", "vás", "im", "ich", "že", "aj", "ani", "ale", "no", "či", "ak", "keď", "lebo", "ako",
 ];
 
 /// Morphemes of international (loan) vocabulary. A word that carries one keeps every `d t n l` hard
@@ -115,8 +114,8 @@ fn is_vowel_letter(c: char) -> bool {
     matches!(c, 'a' | 'á' | 'ä' | 'e' | 'é' | 'i' | 'í' | 'o' | 'ó' | 'ô' | 'u' | 'ú' | 'y' | 'ý' | 'ö' | 'ő' | 'ü' | 'ű')
 }
 
-/// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the
-/// numeral `jeden jedenásť`, `tí tie teraz žiaden` (all hard in the Wiktionary pronunciations; `tenký`, `jedenie` stay soft).
+/// Native words with hard `d t n` before `e`: the demonstratives `ten tento tej tejto teda vtedy` and the numeral `jeden jedenásť`, `tí tie teraz žiaden`
+/// (`tenký`, `jedenie` stay soft).
 const HARD_WORDS: &[&str] = &[
     "^ten$", "^tent", "^tej", "^ted", "^vted", "^jeden$", "ťjeden$", "iatjeden$", "^jedenás", "^jedenadva", "^jedenk", "^tie$", "^tiet", "^tí$", "^tít", "teraz$", "terajš", "žiaden$", "žiadne$", "^piate$", "^onen$", "^tamt", "^inej$", "^onej$", "vtedy$", "^iní$", "^mladí$",
     // the prefix od- pred- before a vowel: odísť, odišiel, predíde
@@ -195,10 +194,8 @@ fn adj_ending(w: &[char], i: usize) -> bool {
         || (n >= 6 && i + 4 == n && (s.ends_with("eho") || s.ends_with("emu")))
 }
 
-/// Loan nouns in `-ia` (all cases): `-cia -gia -fia` (`polícia`, `lekcia`, `existencia`: 112 of 112 such words in
-/// the Wiktionary pronunciations are hard), and `-Xia` after a long vowel (`televízia`, `história`, `Itália`,
-/// `melódia`, `akadémia`): the hiatus loan ending. Native `-ia` forms (`ľudia`, `nesia`, `vidia`) follow a short
-/// syllable or another consonant.
+/// Loan nouns in `-ia` (all cases): `-cia -gia -fia` (`polícia`, `lekcia`, `existencia`), and `-Xia` after a long vowel (`televízia`, `história`, `Itália`,
+/// `melódia`, `akadémia`): the hiatus loan ending. Native `-ia` forms (`ľudia`, `nesia`, `vidia`) follow a short syllable or another consonant.
 fn cia_loan(c: &[char]) -> bool {
     let n = c.len();
     for e in ["ia", "ie", "ii", "iu", "iou", "ií", "iám", "iách", "iami"] {
@@ -340,7 +337,6 @@ fn segments(c: &[char]) -> Vec<Seg> {
             '|' => {}
             'a' | 'á' => out.push(s(long("a", "aː", ch == 'á'), K::V)),
             'ä' => out.push(s("æ", K::V)),
-            // röntgenovať, angström, jüan with e and i in the Wiktionary development words (others there keep ø y)
             'ö' | 'ő' => out.push(s("e", K::V)),
             'ü' | 'ű' => out.push(s("i", K::V)),
             'e' | 'é' => out.push(s(long("e", "eː", ch == 'é'), K::V)),
@@ -391,7 +387,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             'ď' => out.push(s("ɟ", K::Obs)),
             'f' => out.push(s("f", K::Obs)),
             'g' => out.push(s("ɡ", K::Obs)),
-            // Tóth, Horváth, theta (by the Wiktionary development words)
+            // Tóth, Horváth, theta
             'h' if i > 0 && matches!(c[i - 1], 't' | 'g') => {}
             'h' => out.push(s("h", K::Obs)),
             'j' => out.push(s("j", K::Son)),
@@ -449,7 +445,7 @@ fn segments(c: &[char]) -> Vec<Seg> {
             }
             'ť' => out.push(s("c", K::Obs)),
             'v' | 'w' => out.push(Seg { joint: v_after_joint(c, i), ..s("v", K::Obs) }),
-            // exil, existencia, exorcizmus (by the Wiktionary development words)
+            // exil, existencia, exorcizmus
             'x' if i > 0 && c[i - 1] == 'e' && (i == 1 || i == 3 && c.starts_with(&['n', 'e'])) && nx.is_some_and(is_vowel_letter) => {
                 out.push(s("ɡ", K::Obs));
                 out.push(s("z", K::Obs));
@@ -509,10 +505,8 @@ fn assimilate(segs: &mut Vec<Seg>) {
                         segs[i].ph = v;
                     }
                 } else if nx != "v" {
-                    // after a vowel v keeps its voicing before a voiceless obstruent (dievča ɟɪ̯evtʃa, ovca, najnovší:
-                    // 198 such words in the Wiktionary pronunciations write v, 14 u̯ and 6 f)
-                    // (a syllabic r̩ l̩ is not a vowel here: prvky keeps f; nor is the vowel of a preposition or prefix:
-                    // pre všetky, avšak, návšteva, povstanie take f)
+                    // after a vowel v keeps its voicing before a voiceless obstruent (dievča ɟɪ̯evtʃa, ovca, najnovší) (a syllabic r̩ l̩ is not a vowel here: prvky keeps f; nor is
+                    // the vowel of a preposition or prefix: pre všetky, avšak, návšteva, povstanie take f)
                     let after_vowel = i > 0 && segs[i - 1].k == K::V && !segs[i - 1].ph.starts_with(['r', 'l']) && !segs[i].joint;
                     let v = if ph == "v" && after_vowel { "" } else { voiceless_of(ph) };
                     if !v.is_empty() {

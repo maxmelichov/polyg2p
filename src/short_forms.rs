@@ -1,14 +1,11 @@
-//! Short forms that stand before or after a name, where the text shows what they mean: `R. Augusta, 500` (rua), `14 r. de Rivoli` (rue),
-//! `D. João` (dom), `S. Maria` (santa), `na ul. Długiej` (ulicy), `св. Анны` (святой). `norm::abbrev_ctx` and `norm::bare_pass` ask here
-//! after their own rules; the forms with one meaning are in the tables of norm.rs.
+//! Długiej` (ulicy), `св. Анны` (святой). `norm::abbrev_ctx` and `norm::bare_pass` ask here after their own rules; the forms with one meaning are in the tables of
+//! norm.rs.
 //!
 //! A form that is also an initial, a unit or an ordinary word is read only with what the comment beside it names, and stays as it is
 //! elsewhere. A noun or adjective that declines takes the case of the preposition before it or of the name after it.
 //!
-//! Meanings: the Wiktionary entry of each short form (its own language's, else the English one), the lists of the French and Italian Wiktionary and
-//! of the Portuguese Wikipedia; 129 of 177 forms are there with this meaning. The others are plain spellings of streets, titles and floors that
-//! those pages do not have: fr imp. ét., es pl. gta. urb. Ilmo. ud. Pº, it gen. col. P.za, nl gen. -str. -pl., sv S:t tr., da Sct. tv. th., hr cca d.o.o.,
-//! uk св. пл. просп., ro șos. B-dul, tr Sk. Bulv. and the like.
+//! The others are plain spellings of streets, titles and floors that those pages do not have: fr imp. ét., es pl. gta. urb. Ilmo. ud. Pº, it gen. col. P.za, nl
+//! gen. -str. -pl., sv S:t tr., da Sct. tv. th., hr cca d.o.o., uk св. пл. просп., ro șos. B-dul, tr Sk. Bulv. and the like.
 
 use crate::cursor::Cursor;
 use crate::Lang;
@@ -125,7 +122,7 @@ impl Place<'_> {
         const ENDS: &[&str] = &["ski", "skiego", "skim", "cki", "ckiego", "ckim", "icz", "icza", "ák", "áka", "ákem", "ský", "ského", "cký", "ckého", "ов", "ова", "ову", "овым", "ев", "ева", "еву", "евым", "ин", "ина", "ину", "иным", "ский", "ского", "ским", "енко"];
         self.name() && (self.c.get(k) == Some(&' ') && self.c.get(k + 1).is_some_and(|c| c.is_uppercase()) && self.c.get(k + 2).is_some_and(|c| c.is_lowercase()) || w.chars().count() > 4 && ENDS.iter().any(|e| w.ends_with(e)))
     }
-    /// `Augusta, 500`, `Roma 5`: a name of one to four words and a number of a house.
+    /// a name of one to four words and a number of a house.
     fn address(&self) -> bool {
         let mut k = self.start();
         for _ in 0..4 {
@@ -136,7 +133,6 @@ impl Place<'_> {
             let mut z = e + usize::from(self.c.get(e) == Some(&','));
             z += self.c[z.min(self.c.len())..].iter().take_while(|c| **c == ' ').count();
             if self.c.get(z).is_some_and(char::is_ascii_digit) {
-                // R. Souza, 45 anos
                 let w: String = self.c[z..].iter().skip_while(|c| c.is_ascii_digit() || **c == ' ').take(4).collect();
                 return !matches!(w.as_str(), "anos" | "anni");
             }
@@ -395,7 +391,7 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         || street_of && lang == Lang::Fr
     {
         if let Some((_, w)) = before_name(lang).split(' ').filter_map(|x| x.split_once('=')).find(|x| x.0 == key) {
-            // it "col", ro "gen": also words, so only as a title before the name: il col. Rossi; pt "pe" is a foot elsewhere
+            // it "col", ro "gen": also words, so only as a title before the name: il col. pt "pe" is a foot elsewhere
             let word = matches!((lang, key), (Lang::It, "col" | "sta") | (Lang::Ro, "gen" | "col") | (Lang::Pt, "pe" | "tv")) && !p.raw().is_uppercase() && !matches!(p.prev().as_str(), "il" | "al" | "del" | "dal");
             // au pl. is the plural, le gal the unit: place is feminine, a general has an article before him
             let word = word
@@ -416,11 +412,9 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         (Lang::Fr, "ét") if p.after_ordinal() => some("étage"),
         // 3 ex. du livre; par ex. is in the table
         (Lang::Fr, "ex") if p.after_number() => some(if c[..i].iter().rev().skip_while(|c| **c == ' ').nth(1).is_some_and(char::is_ascii_digit) || p.before() != Some('1') { "exemplaires" } else { "exemplaire" }),
-        // na R. Augusta, R. Augusta, 500; R. Souza is a person
         (Lang::Pt, "r" | "al") if upper && (name || street_of) && (matches!(prev, "na" | "da" | "à" | "pela" | "nesta" | "nessa" | "a") && key == "al" || matches!(prev, "na" | "da" | "à" | "pela" | "nesta" | "nessa") || p.address()) => {
             some(if key == "r" { "rua" } else { "alameda" })
         }
-        // D. João, D. Maria, a D. Rosa; D. Silva is a person, vitamina D. ends a sentence
         (Lang::Pt, "d")
             if upper && name && !p.after_initial()
                 && (prev.is_empty()
@@ -445,18 +439,15 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         (Lang::Pt, "and") if p.after_ordinal() || p.after_number() => some("andar"),
         // 3 uds.
         (Lang::Es, "ud" | "uds") if p.after_number() => some(if key == "ud" { "unidad" } else { "unidades" }),
-        // S. Marco, S. João, S. Juan, in V. S. Marco; S. Rossi is a person, 5 s. are seconds
         (Lang::It | Lang::Pt | Lang::Es, "s") if name && (upper || !p.after_number()) && (!p.after_initial() || lang == Lang::It && c[..i].ends_with(&['V', '.', ' '])) && !LABELS.contains(&prev) => saint_name(lang, &small.to_lowercase()).map(String::from),
-        // in V. Roma, V. Roma 5; V. Rossi is a person
         (Lang::It, "v") if upper && name && p.address() => some("via"),
-        // v. sopra, v. p. 12, V. Art. 5; Marco V. ha detto is an initial, 220 V. are volts
         (Lang::It, "v")
             if (p.digit_next() || small.starts_with(char::is_lowercase) || matches!(small.as_str(), "Pag" | "Cap" | "Art" | "Fig" | "Nota" | "Sopra"))
                 && !(upper && (p.after_name() || p.after_number())) && !p.after_initial() && !(upper && LABELS.contains(&prev)) =>
         {
             some("vedi")
         }
-        // l'Ing. Rossi
+        // l'Ing.
         (Lang::It, "ing" | "avv" | "arch") if name && p.before().is_some_and(|c| matches!(c, '\'' | '’')) => some(match key { "ing" => "ingegner", "avv" => "avvocato", _ => "architetto" }),
         (Lang::De, "hl") if name => some(match prev { "des" | "dem" | "den" | "vom" | "zum" | "beim" | "am" | "im" | "zur" => "heiligen", _ => "heilige" }),
         (Lang::De, "e.v") => some("eingetragener Verein"),
@@ -466,7 +457,6 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         // Müller, geb. Schmidt; in Köln geb. Seine Mutter is the end of a sentence; geb. 1950 is in the table
         (Lang::De, "geb") if name && (matches!(p.before(), Some(',' | '(')) || p.after_name() && !p.in_place() && !matches!(small.as_str(), "Er" | "Sie" | "Es" | "Der" | "Die" | "Das" | "Sein" | "Seine" | "Ihr" | "Ihre" | "Ein" | "Eine" | "In" | "Im" | "Am" | "Nach" | "Dort" | "Als" | "Mit" | "Wir" | "Ich")) && !(1..=12).any(|m| crate::norm::month_name(Lang::De, m) == Some(small.as_str())) => some("geborene"),
         (Lang::Nl, "st") if upper && (name || c.get(after) == Some(&'-')) => some("sint"),
-        // de H. Maria; H. Jansen is a person
         (Lang::Nl, "h") if upper && name && matches!(prev, "de" | "den" | "der") => some("heilige"),
         // mr. (meester in de rechten); Mr. is also the English one
         (Lang::Nl, "mr") if name => (!upper || !prev.is_empty()).then(|| if upper { "mister" } else { "meester" }.into()),
@@ -536,7 +526,7 @@ pub(crate) fn read(lang: Lang, key: &str, c: &[char], i: usize, after: usize) ->
         (Lang::Ru, "корп") if p.digit_next() => some("корпус"),
         // корп. 2, стр. 1
         (Lang::Ru, "стр") if p.digit_next() && c[i.saturating_sub(12)..i].windows(4).any(|w| w == ['к', 'о', 'р', 'п']) => some("строение"),
-        // Biserica Sf. Nicolae, Sf. Maria
+        // Biserica Sf. Nicolae, Sf.
         (Lang::Ro, "sf") if name => some(if small.ends_with('a') && !matches!(small.as_str(), "Toma" | "Luca" | "Sava" | "Mina" | "Nicodima") { "sfânta" } else { "sfântul" }),
         (Lang::Ro, "sc") if p.digit_next() => some("scara"),
         // a Kossuth Lajos u. mellett
@@ -609,4 +599,18 @@ pub(crate) fn bare(lang: Lang, word: &str, c: &[char], i: usize, e: usize) -> Op
         (Lang::Ro, "P" | "p") if c[e..].starts_with(&['-', 'ț', 'a']) || c[e..].starts_with(&['-', 'ţ', 'a']) => ("piața", e + 3),
         _ => return None,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    /// `bare` goes on only for the languages it names first: a row of another language would never be read.
+    #[test]
+    fn every_language_with_a_bare_form_is_let_in() {
+        let s = include_str!("short_forms.rs");
+        let s = &s[s.find("pub(crate) fn bare(").unwrap()..];
+        let (first, rows) = s[..s.find("\n}\n").unwrap()].split_once("return None").unwrap();
+        let of = |s: &str| -> std::collections::BTreeSet<String> { s.split("Lang::").skip(1).map(|x| x.chars().take_while(|c| c.is_alphanumeric()).collect()).collect() };
+        assert!(of(first).len() > 3);
+        assert_eq!(of(first), of(rows));
+    }
 }

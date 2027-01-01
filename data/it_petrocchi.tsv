@@ -1,4 +1,3 @@
-# Italian words whose accent in P. Petrocchi, Novo dizionàrio universale della lingua italiana (1887-1891, public domain) says another stress or another e, o than the rules and tables of polyg2p, by tools/it_petrocchi.py. word<TAB>vowel letters after the stressed one, or -<TAB>o: open e, o, or -
 abietti	-	o
 abietto	-	o
 acaro	2	-

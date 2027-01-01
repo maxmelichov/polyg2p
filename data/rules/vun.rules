@@ -1,9 +1,7 @@
 // Vunjo (Kilimanjaro, Tanzania), a dialect of Central Kilimanjaro.
-// Source: Wikipedia "Central Kilimanjaro language" (the consonants of the Vunjo dialect with their letters, allophones, doubled vowels).
-// k ng gh l are palatal before i e (c, ɲɟ, ʝ, ʎ) like ky ngy ghy; w is β there; l is dark elsewhere. A nasal before a consonant at the start of a
-// word is a syllable. Not in the spelling: tone.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Vunjo"; 300 to 900 and 3000 and up follow 200 and 2000 with the forms
-// of the tens. na joins the parts.
+// k ng gh l are palatal before i e (c, ɲɟ, ʝ, ʎ) like ky ngy ghy; w is β there; l is dark elsewhere. A nasal before a consonant at the start of a word is a
+// syllable. Not in the spelling: tone.
+// Numbers: 300 to 900 and 3000 and up follow 200 and 2000 with the forms of the tens. na joins the parts.
 // No source at hand gives the million: 1,000,000 is read as a thousand thousands.
 name = Vunjo
 alias = vun-tz kivunjo

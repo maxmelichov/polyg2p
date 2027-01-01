@@ -1,9 +1,9 @@
-// Ebira (Kogi, Nigeria), the standard spelling with dots.
-// Source, read 2026-12-23: R. L. Hartell (ed.), Alphabets of Africa (1993), page "Ebira", kept by the Rosetta Project, https://archive.org/details/rosettaproject_igb_ortho-1: every letter with its sound. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ. s z before i may be ʃ ʒ (https://en.wikipedia.org/wiki/ISO_639:igb): not shown. Doubled vowels are long.
+// Ebira (Kogi, Nigeria), the standard spelling with dots. ẹ ọ ị ụ are ɛ ɔ ɪ ʊ, ch t͡ʃ, j d͡ʒ, ny ɲ, ng ŋ. s z before i may be ʃ ʒ: not shown. Doubled vowels are
+// long.
 // Tone marks are "only used in certain cases to remove ambiguity"; they are dropped.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Ebira.htm (D. Moomo), in IPA there, without tones here: 1 to 30, the tens, 100, 200, 400, 1000, 2000, in fives and twenties. 41 to 49 and the other numbers between the tens are built like 21 and 11: our guess. From 101 on only 200, 400, 1000 and 2000 have
-// words here; all others are read in English.
-// No word for zero was found. 0 is read in English; this is our choice, no source for the language says so.
+// Numbers: 1 to 30, the tens, 100, 200, 400, 1000, 2000, in fives and twenties. 41 to 49 and the other numbers between the tens are built like 21 and 11: our
+// guess. From 101 on only 200, 400, 1000 and 2000 have words here; all others are read in English.
+// No word for zero was found. 0 is read in English; this is our choice.
 name = Ebira
 alias = igbira egbira ebira-okene
 script = Latn

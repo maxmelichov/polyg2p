@@ -1,8 +1,7 @@
 // Awa (Eastern Highlands, Papua New Guinea), the spelling of the New Testament.
-// Sources: R. and A. Loving, "Awa dictionary" (Pacific Linguistics C-30, 1975, section 3 "Orthography": the letters and the tones); R. Loving, "Awa phonemes, tonemes and tonally differentiated allomorphs" (Pacific Linguistics A-7, 1966);
-// E. Chan (ed.), "Numeral Systems of the World's Languages" (Numeralbank copy), "Awa" (R. and A. Loving, 2010: number words, put into the spelling).
 // a is ʌ, ah a, eh æ; q is the glottal stop, r a flap, s a fronted ts; n is ŋ before k. b r g are the soft forms of p t k between vowels, written as such.
-// An acute is the high tone, written ˥; the low tone, the commonest, is not marked. The grave (falling) and the hook (rising) of the dictionary are not used in the texts.
+// An acute is the high tone, written ˥; the low tone, the commonest, is not marked. The grave (falling) and the hook (rising) of the dictionary are not used in
+// the texts.
 name = Awa
 alias = awa-png mobuta
 script = Latn

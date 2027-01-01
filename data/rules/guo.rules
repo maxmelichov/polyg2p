@@ -1,11 +1,10 @@
-// Guayabero (Jiw; Guaviare, Colombia) in its practical spelling: ʉ = [ɨ], x = [x], j = [h], f = [ɸ], ch = [t͡ʃ], y = [j], ' = [ʔ]; the other letters as in Spanish.
+// Guayabero (Jiw; Guaviare, Colombia) in its practical spelling: ʉ = [ɨ], x = [x], j = [h], f = [ɸ], ch = [t͡ʃ], y = [j], ' = [ʔ]; the other letters as in
+// Spanish.
 // n is [ɲ] after i and e and [ŋ] before k, b [β] between vowels, w [ʋ] before i and e, d at the end of a syllable [ð] after i e and [θ] after a o u.
 // The spelling can show the stress with an accent, and stress tells words apart, but printed texts leave it out; no rule: only a written accent is marked.
 // The letter h alone (th in texts) is not in the table of letters; it is read [h].
-// Sources: J. Keels, "Fonología y morfofonología del guayabero" (Sistemas fonológicos de idiomas colombianos 5, 1984; in Spanish: chapter 10, the spelling, table 1,
-// https://archive.org/details/rosettaproject_guo_ortho-1 and _phon-2); es.wikipedia "Idioma guayabero" and Wikipedia "Guayabero language" (variants by position).
-// Numbers: 1 to 4 for things (people and animals take other endings), Spanish above, after V. Kondo in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy).
-// 0 and the numbers above 4 are read in Spanish; this is our choice, no source for the language says so.
+// Numbers: 1 to 4 for things (people and animals take other endings), Spanish above.
+// 0 and the numbers above 4 are read in Spanish; this is our choice.
 name = Guayabero
 alias = jiw guo-co
 script = Latn

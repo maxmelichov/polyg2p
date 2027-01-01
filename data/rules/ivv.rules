@@ -1,8 +1,8 @@
 // Ivatan (Batanes, Philippines), Latin spelling.
-// Sources: M. and M. Cottle, "The significant sounds of Ivatan" (1958, https://archive.org/details/rosettaproject_ivv_phon-1); Wikipedia "Ivatan language" (letters, sounds).
-// e is ɯ, a high unrounded vowel further back than ɨ. ch and ts are t͡ʃ, dy d͡ʒ, ny ɲ, v v. A doubled vowel or consonant is long. The language has no automatic glottal stop before or between vowels.
+// e is ɯ, a high unrounded vowel further back than ɨ. ch and ts are t͡ʃ, dy d͡ʒ, ny ɲ, v v. A doubled vowel or consonant is long. The language has no automatic
+// glottal stop before or between vowels.
 // Stress is on the last syllable; the words with another stress have an acute accent.
-// Digits are read in Tagalog; this is our choice, no source for the language says so.
+// Digits are read in Tagalog; this is our choice.
 name = Ivatan
 alias = chirin-nu-ivatan ivv-ph
 script = Latn

@@ -1,4 +1,4 @@
-# rule	input	expected phonemize(input, ti). Regression pin, not a result. Before the epenthesis fix (docs/results/ti.md) the engine equalled ti_g2p.py.
+# rule	input	expected phonemize(input, ti).
 first-order-ɐ	ሰላም	sɐlam
 first-order-ɐ	ከተማ	kɐtɐma
 carrier-ɐ-vs-a	አፍ	ʔɐf

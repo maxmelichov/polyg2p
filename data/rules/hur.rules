@@ -1,13 +1,11 @@
-// Halkomelem (British Columbia), the Americanist letters of the Musqueam (hən̓q̓əmin̓əm̓) and Tsawwassen: a comma above for the ejectives and the
-// glottalised resonants, ʷ for rounding, ː (typed ꞉ : or ·) for length.
-// Source: https://en.wikipedia.org/wiki/Halkomelem (phoneme charts, stress, writing system, comparison of the alphabets).
+// Halkomelem (British Columbia), the Americanist letters of the Musqueam (hən̓q̓əmin̓əm̓) and Tsawwassen: a comma above for the ejectives and the glottalised
+// resonants, ʷ for rounding, ː (typed ꞉: or ·) for length.
 // The spellings of the Stó꞉lō (a = e, e = ə, o = a) and of the Cowichan (u = ə, hw, tth) give the same letters other values and are not read here.
 // Notation: a letter is the phoneme of the charts; e is between ɛ and æ in speech. Glottalised resonants are mˀ nˀ lˀ jˀ wˀ.
 // Stress: the written accent, else the first full vowel, else the first ə (the page: "usually"; there are exceptions).
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Halkomelem", the Cowichan list of M. D. Kinkade and D. Gerdts in
-// these letters (no Musqueam list was found); 11 to 19 with full accents. It ends at 1000; from 2000 the hundreds are counted (20 x 100), as in the
-// Upriver list there; ʔiʔ after hundreds is by the pattern of 11 to 99.
-// 0 and the numbers above 99,999,999 are read in English; this is our choice, no source for the language says so.
+// Numbers: 11 to 19 with full accents. It ends at 1000; from 2000 the hundreds are counted (20 x 100), as in the Upriver list there; ʔiʔ after hundreds is by the
+// pattern of 11 to 99.
+// 0 and the numbers above 99,999,999 are read in English; this is our choice.
 name = Halkomelem
 alias = halkomelem musqueam
 script = Latn

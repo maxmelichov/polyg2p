@@ -1,8 +1,7 @@
 // Sarangani Blaan (Sarangani and South Cotabato, Philippines), Latin spelling.
-// Sources: Wikipedia in Tagalog, "Wikang Blaan" (https://tl.wikipedia.org/wiki/Wikang_Blaan: letters and vowels of the dialects); Sarangani Blaan phonology, summary (archive.org, Rosetta Project, https://archive.org/details/rosettaproject_bps_phon-1: stress on the last syllable of the root, d as ɾ between vowels, r in loans only); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy), "Sarangani Bilaan".
-// e is ə and é is ɛ: the accent is a vowel letter here, not stress (the Tulunan dialect has the two the other way round). The glottal stop is an apostrophe or a grave accent
-// (à = aʔ, ê = ɛʔ); before a first vowel and between two vowels it is not written and is added. Stress is on the last syllable of the root.
-// 0 is read in Tagalog; this is our choice, no source for the language says so.
+// e is ə and é is ɛ: the accent is a vowel letter here, not stress (the Tulunan dialect has the two the other way round). The glottal stop is an apostrophe or a
+// grave accent (à = aʔ, ê = ɛʔ); before a first vowel and between two vowels it is not written and is added. Stress is on the last syllable of the root.
+// 0 is read in Tagalog; this is our choice.
 name = Sarangani Blaan
 alias = sarangani-bilaan bilaan-sarangani bps-ph
 script = Latn

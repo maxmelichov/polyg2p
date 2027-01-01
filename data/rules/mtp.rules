@@ -1,13 +1,9 @@
-// Weenhayek (Wichí Lhamtés Nocten; Tarija, Bolivia, and the north of Salta, Argentina) in the spelling of K. Claesson used in Bolivia.
-// Sources: J.-Å. Alvarsson, "Etnografía ʼweenhayek" vol. 2 and 10 (Uppsala, open on DiVA: "Algunas observaciones sobre la ortografía y la pronunciación", the
-// value of every letter and the stress); Wikipedia "Wichí Lhamtés Nocten" (sounds after Claesson 1994); A. Nikulin and J. Carol, "Historical Phonology of
-// Mataguayan" (2024, open: ʼWeenhayek forms in IPA, q as [k] after e i at the end of a syllable).
-// a is the front, à the back open vowel [ɑ]; j is [x], jw [xʷ], kw [kʷ], ky [kʲ], q the uvular stop, y [j]. h after a stop is aspiration, after l m n w y it makes
-// them voiceless (lh [ɬ]). ' after a stop makes it an ejective (Alvarsson hears p' t' as implosives, the phonologists as ejectives), elsewhere it is [ʔ].
-// Double vowels are long. The vowel before the last consonant has the stress, and ' counts as a consonant; a written accent goes before this
-// (on a double vowel it stands on the first letter: íihi).
-// Numbers: 1 to 10 in this spelling from Spanish Wikipedia "Idioma mataco" (after Alvarsson and Claesson 2012); above ten Spanish words are used (V. Nercesian in
-// E. Chan, "Numeral Systems of the World's Languages": onsi 11, lusi 12), here in their Spanish form.
+// Weenhayek (Wichí Lhamtés Nocten; Tarija, Bolivia, and the north of Salta, Argentina) in the spelling used in Bolivia.
+// a is the front, à the back open vowel [ɑ]; j is [x], jw [xʷ], kw [kʷ], ky [kʲ], q the uvular stop, y [j]. h after a stop is aspiration, after l m n w y it
+// makes them voiceless (lh [ɬ]). ' after a stop makes it an ejective, elsewhere it is [ʔ].
+// Double vowels are long. The vowel before the last consonant has the stress, and ' counts as a consonant; a written accent goes before this (on a double vowel
+// it stands on the first letter: íihi).
+// Numbers: above ten Spanish words are used (onsi 11, lusi 12), here in their Spanish form.
 name = Weenhayek
 alias = weenhayek nocten noctenes wichi-nocten wichi-lhamtes-nocten
 script = Latn

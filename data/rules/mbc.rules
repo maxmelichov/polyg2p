@@ -1,10 +1,8 @@
 // Macuxi, Makushi (Roraima in Brazil, Guyana, Venezuela), Cariban.
 // Letters: a e i î o u k m n p r s t w y ʼ. î = [ɨ], r = [ɾ], y = [j], ʼ = [ʔ]; doubled vowels are long; pp tt kk are long and never voiced.
 // p t k s are [b d ɡ z] after a long vowel or a nasal, s also after ʔ; s beside i and before u is [ʃ], voiced [ʒ]. n before k is [ŋ].
-// Stress falls on the last syllable; i after a vowel at the end belongs to that syllable (moropai: -ˈai). Hidden: high tone (átí "you go", àtí "he goes"), the open [ɛ ɔ] beside [e o].
-// Sources: https://pt.wikipedia.org/wiki/L%C3%ADngua_macuxi (table of letters and sounds, tones, numbers); C. M. Cunha, "Um estudo de fonologia da língua Makuxi" (Unicamp 2004: where the voiced sounds stand,
-// [ʃ], stress on the final syllable; https://www.etnolinguistica.org/tese:cunha-2004). Numbers: also https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Macushi.htm (counts by twenties to 100; from 11 on speakers
-// mostly use Portuguese: the Makuxi words are used here to 99, Portuguese ones from 100).
+// Stress falls on the last syllable; i after a vowel at the end belongs to that syllable (moropai: -ˈai). Hidden: high tone (átí "you go", àtí "he goes"), the
+// open [ɛ ɔ] beside [e o].
 name = Macuxi
 alias = makushi makusi makuxi macushi
 script = Latn

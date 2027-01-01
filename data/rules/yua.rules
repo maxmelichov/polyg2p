@@ -1,9 +1,8 @@
-// Yucatec Maya in the 1984 / 2014 (INALI) alphabet: short vowel a, long low aa, long high áa, rearticulated (high)
-// a'a. Older letters (h, dz, tz, th, pp) are read as well.
-// Tones are Chao letters at the end of the syllable: high ˥ (áa, a'a), low ˩ (aa); short vowels carry none.
-// Sources: Wikipedia "Yucatec Maya language". Stress: the first long vowel, else the last vowel.
-// Numbers: the vigesimal count of the Wiktionary number module: 21 to 39 count towards the next twenty (jun tu
-// kaʼakʼáal 21), junbaakʼ 400, junpiik 8000, junkʼalab 160,000, to 3,199,999; larger numbers are read digit by digit.
+// Yucatec Maya in the 1984 / 2014 (INALI) alphabet: short vowel a, long low aa, long high áa, rearticulated (high) a'a. Older letters (h, dz, tz, th, pp) are
+// read as well.
+// Tones are Chao letters at the end of the syllable: high ˥ (áa, a'a), low ˩ (aa); short vowels carry none. Stress: the first long vowel, else the last vowel.
+// Numbers: 21 to 39 count towards the next twenty (jun tu kaʼakʼáal 21), junbaakʼ 400, junpiik 8000, junkʼalab 160,000, to 3,199,999; larger numbers are read
+// digit by digit.
 // In daily speech numbers above four are mostly Spanish.
 name = Yucatec Maya
 alias = yua-mx

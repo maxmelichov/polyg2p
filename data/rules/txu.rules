@@ -1,10 +1,9 @@
 // Kayapó, Mebêngôkre (Pará and Mato Grosso, Brazil; Kayapó and Xikrin).
 // ʼ = [ʔ], x = [t͡ʃ], dj = [d͡ʒ], nh = [ɲ], ng = [ŋ], r = [ɾ]; plain e o are open [ɛ ɔ], ê ô close [e o], à = [ʌ], y = [ɯ], ỳ = [ɤ]; tilde = nasal, ã = [ʌ̃].
-// Stress: the last syllable; the diminutive -re has none (ngôre ˈŋoɾɛ). After a final r an unstressed vowel is heard which the usual spelling leaves out: the copy
-// of the vowel before it, i after a (pari ˈpaɾi, puru ˈpuɾu when it is written).
-// Hidden: a few words have a true [ã], also written ã; the vowel a, spelt a, is one sound.
-// Sources: https://en.wikipedia.org/wiki/Kayap%C3%B3_language (tables of sounds and letters, stress, echo vowels); https://pt.wikipedia.org/wiki/L%C3%ADngua_caiap%C3%B3 (letters,
-// stress on the last syllable). Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Kayapo.htm: own words for one and two, three to five built from them; "they use Portuguese numbers now": six and more, and zero.
+// Stress: the last syllable; the diminutive -re has none (ngôre ˈŋoɾɛ). After a final r an unstressed vowel is heard which the usual spelling leaves out: the
+// copy of the vowel before it, i after a (pari ˈpaɾi, puru ˈpuɾu when it is written).
+// Hidden: a few words have a true [ã], also written ã; the vowel a, spelt a, is one sound. Numbers: own words for one and two, three to five built from them;
+// "they use Portuguese numbers now": six and more, and zero.
 name = Kayapó
 alias = kayapo mebengokre xikrin caiapó
 script = Latn

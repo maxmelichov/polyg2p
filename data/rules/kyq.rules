@@ -1,10 +1,11 @@
 // Kenga (Guéra, Chad) in the alphabet of the language association.
-// Sources: French Wikipedia "Kenga (langue)" (the 26 letters of the primer of 2013; the dictionary also has ə); French Wikipedia "Alphabet national tchadien" (the alphabet of the decree of 2009 with the sound of every letter; every language of Chad is to be written with it).
-// The page on Kenga names the letters only: the sounds are those of the national alphabet. ƴ is ʄ and j d͡ʒ (the decree gives j both). n̰ is ɲ, c t͡ʃ. Doubled letters are long.
-// The apostrophe between a prefix and its word, and in front of a verb, has no sound here: no source says what it stands for. Tone is not written. No source for the stress.
-// Numbers: Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Kenga"; the units are joined with kaar as in printed texts (sik-kaar-dio 12; the list has kara).
+// The page on Kenga names the letters only: the sounds are those of the national alphabet. ƴ is ʄ and j d͡ʒ (the decree gives j both). n̰ is ɲ, c t͡ʃ. Doubled
+// letters are long.
+// The apostrophe between a prefix and its word, and in front of a verb, has no sound here: no source says what it stands for. Tone is not written. No source for
+// the stress.
+// Numbers: the units are joined with kaar as in printed texts (sik-kaar-dio 12; the list has kara).
 // The list has nothing between 100 and 200: 101 is joined in the same way, so that 102 and 200 differ. No word for 0.
-// 0 and the numbers from a million on are read in French; this is our choice, no source for the language says so.
+// 0 and the numbers from a million on are read in French; this is our choice.
 name = Kenga
 alias = kyq-td
 script = Latn

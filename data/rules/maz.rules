@@ -1,12 +1,9 @@
 // Central Mazahua (Jñatjo, Jñatrjo; State of Mexico, Michoacán) in the practical spelling with barred and underlined vowels.
-// Sources: Wikipedia "Mazahua language" (letter table with sounds, tone and stress; after M. Knapp 1996) and es.wikipedia "Idioma mazahua" (sounds,
-// number words by town); M. Knapp in E. Chan, "Numeral Systems of the World's Languages" (numbers and sounds of central Mazahua).
-// ⱥ is ə, ꞹ ɨ, ɇ ɛ, ø ɔ; a line below is a nasal vowel; ' after a stop is an ejective, j after one is aspiration, u before a vowel is lip rounding;
-// jm jn jñ jy ju are voiceless; 'm m' are ʔm (glottalised). b d are the implosives ɓ ɗ, but plain after m n; b' d' are always implosive.
-// dy is d͡z in the letter table; Knapp has [ʔj] and other towns d͡ʒ in some of its words. j is h, y j. tr trj tr' (not in the table) are read letter by letter.
+// ⱥ is ə, ꞹ ɨ, ɇ ɛ, ø ɔ; a line below is a nasal vowel; ' after a stop is an ejective, j after one is aspiration, u before a vowel is lip rounding; jm jn jñ jy
+// ju are voiceless; 'm m' are ʔm (glottalised). b d are the implosives ɓ ɗ, but plain after m n; b' d' are always implosive.
+// dy is d͡z in the letter table. j is h, y j. tr trj tr' (not in the table) are read letter by letter.
 // Tone: high, low, falling, not written and not marked; stress is said to be predictable, but the rule is not given: no mark.
-// Numbers count by twenties, 1 to 100 after Knapp; the way to build the numbers above 100 was not found: they are read digit by digit. Zero is the
-// Spanish word.
+// Numbers count by twenties, 1 to 100; the way to build the numbers above 100 was not found: they are read digit by digit. Zero is the Spanish word.
 name = Central Mazahua
 alias = mazahua jñatjo jñatrjo
 script = Latn

@@ -1,15 +1,12 @@
-// Palula (Phalura), Ashret and Biori, Chitral: the Latin transcription of H. Liljegren's grammar and vocabulary, and the alphabet of the
-// community (Arabic script with ڇ څ ݜ ڙ).
-// Sources: Wikipedia "Palula language" (letters of both writings, vowel signs, sounds, pitch accent; after H. Liljegren 2008 and
-// Liljegren & Haider 2009). 0 is the Urdu word. Numbers: numeralbank/channumerals "Phalura" (H. Liljegren; CC BY 4.0), units also in the English Wiktionary.
-// A doubled vowel letter is long. The acute is the pitch accent, one mora per word (áa falling, aá rising); it is written as the stress,
-// the two contours are not kept apart. The breathy consonants (bh dh ..., lh mh ...) are bʱ dʱ ....
+// Palula (Phalura), Ashret and Biori, Chitral: the Latin transcription of its grammar and vocabulary, and the alphabet of the community (Arabic script
+// with ڇ څ ݜ ڙ). 0 is the Urdu word.
+// A doubled vowel letter is long. The acute is the pitch accent, one mora per word (áa falling, aá rising); it is written as the stress, the two contours are not
+// kept apart. The breathy consonants (bh dh ..., lh mh ...) are bʱ dʱ ....
 name = Palula
 alias = phalura dangarikwar ashreti
 script = Latn
 thousands = ,
 numbers = ur
-gold = phl_latn_broad
 
 [classes]
 KA = ب پ ت ٹ ث ج چ ڇ څ ح خ د ڈ ذ ر ڑ ز ژ ڙ س ش ݜ ص ض ط ظ غ ف ق ک گ ل م ن ݨ ہ

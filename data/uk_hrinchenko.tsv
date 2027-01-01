@@ -1,4 +1,5 @@
-# Ukrainian word stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909; reprint Berlin 1924), public domain, as transcribed on Ukrainian Wikisource: printed accents of the headwords and their endings, other forms inflected from them by tools/uk_hrinchenko.py, and 54 words accented elsewhere in its text. The pages from мертвець to the end of Н are read from the text copy at r2u.org.ua. Only forms that occur in Tatoeba / Common Voice sentences and that the ending statistics (counts over Wiktionary) stress otherwise. Words known to have moved since 1909 are left out, but not every row has been read: some still give the stress of 1909. word<TAB>stress (vowel index from the end, 0 = last).
+# Printed accents of the headwords and their endings, other forms inflected from them, and 54 words accented elsewhere in its text. Words known to have moved
+# since 1909 are left out, but not every row has been read: some still give the stress of 1909. word<TAB>stress (vowel index from the end, 0 = last).
 адам	0
 ади	0
 альтом	0

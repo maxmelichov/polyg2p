@@ -1,6 +1,5 @@
-// Northern Kurdish, Kurmanji, in the Cyrillic alphabet of 1946 (Armenia, Georgia, Russia; still printed by Yazidis there). Each letter stands for one letter
-// of the Latin alphabet; ku reads the result, with its numbers and its stress.
-// Source: Russian Wikipedia "Курдская письменность" (the alphabet of 1946 and the table of the Kurdish alphabets with their sounds).
+// Northern Kurdish, Kurmanji, in the Cyrillic alphabet of 1946 (Armenia, Georgia, Russia; still printed by Yazidis there). Each letter stands for one letter of
+// the Latin alphabet; ku reads the result, with its numbers and its stress.
 // The apostrophe has a value of its own in each letter there: к' п' т' ч' are aspirated or soft and are read like к п т ч, a difference that ku does not write;
 // г' is ɣ, һ' is ħ, р' is the trill; ә' is an ә with a pharyngeal sound, which is lost here.
 name = Kurdish (Kurmanji, Cyrillic)

@@ -1,14 +1,11 @@
-// Tsuut'ina (Sarcee) in the community spelling: á high, à low, ā or no mark mid tone; doubled vowels long; o is [ɒ] in
-// descriptions, written o here; stops as in the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal
-// stop.
-// Mid tone is written ˧ only where the spelling writes a macron: texts without any accents give no tones.
-// Sources: Wikipedia "Tsuutʼina language". Numbers: Chan, "Numeral Systems of the World's Languages" (Numeralbank copy),
-// "Sarsi" (E.-D. Cook), to 100 and 200, 1000; the others digit by digit. 0 is the English word, no Tsuut'ina one was found.
+// Tsuut'ina (Sarcee) in the community spelling: á high, à low, ā or no mark mid tone; doubled vowels long; o is [ɒ] in descriptions, written o here; stops as in
+// the other Dene languages (d plain, t aspirated, t' ejective); ʔ or ' glottal stop.
+// Mid tone is written ˧ only where the spelling writes a macron: texts without any accents give no tones. Numbers: the others digit by digit. 0 is the English
+// word, no Tsuut'ina one was found.
 name = Tsuut'ina
 alias = sarcee tsuutina
 script = Latn
 thousands = ,
-gold = srs_latn_broad
 status = indicative
 apostrophe = ʼ
 
@@ -20,7 +17,7 @@ T = ˥ ˧ ˩
 [pre]
 [ꞌʔ] > ʼ
 [·•ꞏ] > ː
-// e is a writing of i (Cook in Chan's list)
+// e is a writing of i
 é > í
 è > ì
 ē > ī

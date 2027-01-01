@@ -1,15 +1,11 @@
 //! Uzbek grapheme-to-phoneme: Latin script (the 1995/2021 orthography) to IPA. Rules only.
 //!
-//! Letters as in the Wiktionary broad transcription (the only gold there
-//! is, 345 words): `a` `a`, `o` `ɒ`, `oʻ` `o`, `u` `u`, `i` `i`, `e` `e`, `sh ch ng` `ʃ tʃ ŋ`, `gʻ` `ʁ`,
-//! `ng` `ŋ` (`ŋɡ` before a vowel: `menga`), `x` `χ`, `q` `q`, `h` `h`, `j` `dʒ`, `y` `j`, `r` `r`, the tutuq belgisi (`ʼ`, as in `maʼno`) `ʔ`.
-//! espeak-ng's `uz` voice was not followed for the vowels: it writes `a` `æ`/`ɑ` by a harmony it applies
-//! unevenly, `o` `ɑ`, `i` `y` and leaves an `S` for sh in some words (`chiroyli` tSyɾˈɑjɫy).
-//! Text in the Cyrillic alphabet (still in wide use) is first transliterated to the Latin one by the official
-//! letter correspondence ([`cyrillic_to_latin`]).
-//! Stress is the last syllable, as in espeak, but the negative -ma puts it on the syllable before (bormadi
-//! bˈɒrmadi; general knowledge of the language, no source was opened), the question particle -mi stays outside it, and a short list of adverbs, pronouns and
-//! loans has its own (bugun bˈuɡun, ertaga ertˈaɡa). The gold has too few such words to score this.
+//! `a` `a`, `o` `ɒ`, `oʻ` `o`, `u` `u`, `i` `i`, `e` `e`, `sh ch ng` `ʃ tʃ ŋ`, `gʻ` `ʁ`, `ng` `ŋ` (`ŋɡ` before a vowel: `menga`), `x` `χ`, `q` `q`, `h` `h`, `j`
+//! `dʒ`, `y` `j`, `r` `r`, the tutuq belgisi (`ʼ`, as in `maʼno`) `ʔ`. espeak-ng's `uz` voice was not followed for the vowels: it writes `a` `æ`/`ɑ` by a harmony
+//! it applies unevenly, `o` `ɑ`, `i` `y` and leaves an `S` for sh in some words (`chiroyli` tSyɾˈɑjɫy).
+//! Text in the Cyrillic alphabet (still in wide use) is first transliterated to the Latin one by the official letter correspondence ([`cyrillic_to_latin`]).
+//! Stress is the last syllable, as in espeak, but the negative -ma puts it on the syllable before (bormadi bˈɒrmadi; general knowledge of the language, no source
+//! was opened), the question particle -mi stays outside it, and a short list of adverbs, pronouns and loans has its own (bugun bˈuɡun, ertaga ertˈaɡa).
 
 use crate::Out;
 
@@ -32,7 +28,6 @@ fn is_vowel_ph(p: &str) -> bool {
 const EARLY: &[(&str, usize)] = &[
     ("bugun", 1), ("ertaga", 1), ("avtobus", 1), ("ayniqsa", 1), ("hozir", 1), ("lekin", 1), ("ammo", 1), ("balki", 1), ("hamma", 1), ("hali", 1), ("nega", 1), ("qaysi", 1), ("asosan", 1), ("umuman", 1), ("qisman", 1), ("masalan", 2), ("albatta", 1), ("faqat", 1),
     ("doim", 1), ("doimo", 1),
-    // uz.wikipedia.org "Urgʻu"
     ("baʻzan", 1), ("hamisha", 1), ("kobil", 1), ("halima", 1),
 ];
 
@@ -161,7 +156,7 @@ pub fn cardinal(n: u128) -> Vec<String> {
     let mut out = vec![];
     for (v, name) in [(n / 1_000_000_000, "milliard"), ((n / 1_000_000) % 1000, "million"), ((n / 1000) % 1000, "ming")] {
         if v > 0 {
-            // bir ming yetti yuz sakson besh, but ming alone (spelling rules of 1995, rule 62; 1000 by itself as the CLDR has it for Kyrgyz)
+            // bir ming yetti yuz sakson besh, but ming alone (spelling rules of 1995, rule 62)
             if !(name == "ming" && v == 1 && (n / 1_000_000 > 0 || n % 1000 == 0)) {
                 below_1000(v, &mut out, true);
             }

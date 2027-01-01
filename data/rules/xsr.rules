@@ -1,13 +1,10 @@
 // Sherpa (Nepal, Sikkim) in Devanagari, as its speakers print it: Nepali letter values, no fixed standard. Tones are not written and not added.
-// Sources: Lhakpa Doma Sherpa, Chhiri Tendi Sherpa and K.-H. Krämer, "Sherpa Conversation & Basic Words" (Kathmandu 2006; every word in
-// Devanagari and in a described Latin transcription: the letter values below, the numbers to 1000); T. Graves's grammar as in Wikipedia
-// "Sherpa language" (sounds: c ɟ for ky gy, voiceless l̥ ɾ̥, a and ʌ).
 // What the letters do beyond Nepali: ङ is ɲ before i and e, ŋ elsewhere; च छ are t͡ʃ before i and y, t͡s elsewhere; ज is z, ज्य ʒ; सि स्य are ʃ; ल्ह ह्र are
-// voiceless l and r; ट ठ ड are retroflex. The spelling does not part t͡ʃe from t͡se (चे), ze from ʒe (जे), si from ʃi (सि). The book hears फ as a
-// bilabial f; written pʰ here, as in the grammar. Length (ी ू) is a habit of Nepali spelling, not a sound.
-// The inherent vowel is lost at the end of a word after one consonant, but kept after two and after व; inside a word it is lost after ङ, and
-// after क ग ट ड न प म र in VC_CV.
-// 0 is read in Nepali; this is our choice, no source for the language says so.
+// voiceless l and r; ट ठ ड are retroflex. The spelling does not part t͡ʃe from t͡se (चे), ze from ʒe (जे), si from ʃi (सि). The book hears फ as a bilabial f;
+// written pʰ here, as in the grammar. Length (ी ू) is a habit of Nepali spelling, not a sound.
+// The inherent vowel is lost at the end of a word after one consonant, but kept after two and after व; inside a word it is lost after ङ, and after क ग ट ड न प म
+// र in VC_CV.
+// 0 is read in Nepali; this is our choice.
 name = Sherpa
 alias = sherpa xsr-deva xsr-np
 script = Deva

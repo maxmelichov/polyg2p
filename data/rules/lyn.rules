@@ -1,11 +1,7 @@
 // Luyana (Luyi, Louyi; Barotseland, Zambia), the spelling of the Bible texts, the writing of 2011 (n̄, sh, c).
-// Sources: E. Jacottet, Études sur les langues du Haut-Zambèze II (1901), Grammaire louyi, "Phonétique" (archive.org, rosettaproject_lyn_phon-1: letters, stress on the last
-// syllable but one, words of one syllable without stress; its letters sound as in his Grammaire soubiya of 1896, where each is described);
-// Wikipedia "Luyana language" (chart; o almost always open).
-// Jacottet's dj is j today, his n with a sign n̄ (ŋ), his ch or tj c: c is t͡ʃ by the place of the words, no page names the letter.
-// Voiced stops stand after nasals only in the old words. A double vowel of today's texts is read long; Jacottet has none. h r v z are in names and loans.
-// Not in the spelling: tone.
-// Numbers: Jacottet's words up to ten. 6 to 9 are his finger words: silela 'jump', yuleka 'point', then the two fingers and the one finger broken.
+// c is t͡ʃ by the place of the words, no page names the letter.
+// Voiced stops stand after nasals only in the old words. A double vowel of today's texts is read long. h r v z are in names and loans.
+// Not in the spelling: tone. 6 to 9 are his finger words: silela 'jump', yuleka 'point', then the two fingers and the one finger broken.
 // From 11 on numbers are read in English one by one: the grammar does not show how the parts are joined. 0 is the English word.
 name = Luyana
 alias = luyi louyi siluyana lyn-zm

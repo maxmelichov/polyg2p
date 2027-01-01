@@ -1,16 +1,14 @@
 // Barngarla (Parnkalla; Eyre Peninsula, South Australia), the spelling of the language revival (Zuckermann).
-// Source: Wikipedia "Barngarla language" (alphabet with IPA after Zuckermann 2019 and Clendon 2015, spelling of consonant groups, stress).
-// oo is u; dh nh lh dental, dy ny ly palatal, rd rn rl retroflex; r ɾ, rr r, rh ɻ. In a group of two consonants of the same place the mark is written once:
-// dnh is d̪n̪, dny ɟɲ, rdn ɖɳ, ndy ɲɟ, rnd ɳɖ. Stress on the first syllable.
-// A stop may be heard before m n l in the second syllable; this is not written. The spelling of Schürmann (1844) is not read.
-// M. Clendon, "Clamor Schürmann's Barngarla grammar" (Adelaide 2015, open access), chapter 2, has the same values: r tap, rr trill, rh the
-// retroflex glide, four vowels a i u aa, no diphthongs before a palatal consonant. Schürmann's own e is i and o is u, but a after y and w.
-// Numbers are read in English (our choice, no source for the language says so): the grammar has only gubmanha "one, same" and galbili "two".
+// oo is u; dh nh lh dental, dy ny ly palatal, rd rn rl retroflex; r ɾ, rr r, rh ɻ. In a group of two consonants of the same place the mark is written once: dnh
+// is d̪n̪, dny ɟɲ, rdn ɖɳ, ndy ɲɟ, rnd ɳɖ. Stress on the first syllable.
+// A stop may be heard before m n l in the second syllable; this is not written.
+// r tap, rr trill, rh the retroflex glide, four vowels a i u aa, no diphthongs before a palatal consonant. Schürmann's own e is i and o is u, but a after y and
+// w.
+// Numbers are read in English (our choice): the grammar has only gubmanha "one, same" and galbili "two".
 name = Barngarla
 alias = parnkalla bungala bjb-au
 script = Latn
 status = indicative
-gold = bjb_latn_broad
 thousands = ,
 numbers = en-au
 

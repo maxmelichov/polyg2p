@@ -1,5 +1,5 @@
-//! The shipped Cantonese model (data/yue-poly.g2p): the Rust reader must reproduce, for hand-written sentences, the
-//! readings the PyTorch int8 loader gave when tests/yue_poly_cases.tsv was recorded (a parity pin, not a gold standard).
+//! The shipped Cantonese model (data/yue-poly.g2p): the Rust reader must reproduce, for hand-written sentences, the readings the PyTorch int8 loader gave when
+//! tests/yue_poly_cases.tsv was recorded (a parity pin).
 use polyg2p::polyphone::Polyphone;
 
 #[test]

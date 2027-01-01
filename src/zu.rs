@@ -8,7 +8,7 @@
 //! * clicks: `c q x` -> `ǀ ǃ ǁ`; aspirated `ch qh xh` -> `ǀʰ ǃʰ ǁʰ`; voiced `gc gq gx` -> `ɡǀʱ ɡǃʱ ɡǁʱ`;
 //!   nasal `nc nq nx` -> `ŋǀ ŋǃ ŋǁ`; prenasalised voiced `ngc ngq ngx` -> `ŋɡǀʱ …`;
 //! * laterals `hl dl` -> `ɬ ɮ`; `kl` -> `kx`, `hh` -> `ɦ`; `b` is the implosive `ɓ` (plain `b` for `bh` and after `m` (`imbila`) except in the prefix `um-` (`umbala` `umɓala`));
-//!   `ph th kh` are aspirated `pʰ tʰ kʰ`; `k` between vowels and word-initially is `ɠ` as in the Wiktionary
+//!   `ph th kh` are aspirated `pʰ tʰ kʰ`; `k` between vowels and word-initially is `ɠ`
 //!   transcriptions, `k` after `n`; `ts tsh` -> `ts tʃ`; `j` -> `dʒ`; `sh ny` -> `ʃ ɲ`; `ng` -> `ŋɡ`, `nk` -> `ŋk`;
 //!   `n` before `j tsh` is `ɲ`; `h` -> `h`; `y` -> `j`;
 //! * a nasal `m` before a consonant other than a labial (`umdwebo`, `umzali`, `umthandi`) is syllabic `m̩`;

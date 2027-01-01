@@ -1,7 +1,6 @@
-// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table
-// 与那国語: every kana group with its IPA value. カ゚ is ŋa.
+// Source: 沖縄県文化観光スポーツ部, 「沖縄県における「しまくとぅば」の表記について」 (しまくとぅば正書法検討委員会, 2022, pref.okinawa.jp), the table 与那国語: every kana group with its IPA value. カ゚ is ŋa.
 // Of two values the table gives the first or the one with a symbol of its own is taken. Kanji are not read; accent is not marked.
-// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice, no source for the language says so.
+// No source for the numerals of this language was opened: the numbers are the Japanese words, in kana; that is our choice.
 name = Yonaguni
 alias = yonaguni dunan
 script = Kana

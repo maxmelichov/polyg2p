@@ -1,9 +1,6 @@
 // Tetun Dili (Tetun Prasa), the Tetum of Dili and the co-official language of Timor-Leste. The spelling rules are those of tet.rules, which was written for this
-// variety; this file adds what the speech of Dili has of its own.
-// Sources: C. Williams-van Klinken, J. Hajek and R. Nordlinger, "Tetun Dili: a grammar of an East Timorese language" (Pacific Linguistics 528, 2002): the glottal stop of the official
-// spelling is a sound of Tetun Terik, not of Dili (haʼu is hau); a stressed vowel in the last syllable is long; stress and length; numbers up to 999,999 (rihun ida atus
-// sia sianulu resin tolu). Wikipedia "Tetun language" (sounds, spelling of 2004 and its variants); E. Chan, "Numeral Systems of the World's Languages" (Numeralbank copy; G. Hull: the
-// Tetum numbers). The words of variants without a sign (bot, mos, hat) get the long vowel too. h between vowels, often dropped, is written.
+// variety; this file adds what the speech of Dili has of its own. The words of variants without a sign (bot, mos, hat) get the long vowel too. h between vowels,
+// often dropped, is written.
 name = Tetun Dili
 alias = tetun-dili tetun-prasa tdt-tl
 script = Latn

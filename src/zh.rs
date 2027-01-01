@@ -5,7 +5,7 @@
 //! dictionary readings of words, a context classifier for characters with several readings, tone sandhi
 //! (third tone by word structure, 一, 不, neutral tone, erhua) and pinyin to IPA.
 //!
-//! Notation (docs/results/zh.md): a syllable is `onset glide vowel coda tone`, words are separated by a space.
+//! Notation: a syllable is `onset glide vowel coda tone`, words are separated by a space.
 //! * tones are Chao letters after the syllable: `˥` first, `˧˥` second, `˨˩` third (`˨˩˦` before a pause),
 //!   `˥˩` fourth. A neutral tone is one letter lower than `˥`, its pitch after the tone before it
 //!   (`˨` after the first, `˧` after the second, `˦` after the third, `˩` after the fourth), so it is never
@@ -47,7 +47,7 @@ pub struct Chinese {
     /// Taiwan: character and mainland reading -> reading, and the words this does not cover
     tw: HashMap<(char, Syl), Syl>,
     tw_words: HashMap<Box<str>, Box<[Syl]>>,
-    /// context weights of one-character words with several readings (tools/train_zh_ctx.py)
+    /// context weights of one-character words with several readings
     ctx: HashMap<char, Context>,
     max_len: usize,
     er: u16,
@@ -109,7 +109,7 @@ impl Chinese {
         Self::parse(&t, mandarin).ok_or_else(|| format!("{}: not a polyg2p Chinese lexicon", p.display()))
     }
 
-    /// Reads the text of a lexicon file (tools/build_zh.py, tools/build_yue.py).
+    /// Reads the text of a lexicon file.
     pub fn parse(text: &str, mandarin: bool) -> Option<Chinese> {
         let mut z = Chinese {
             base: Vec::new(),
@@ -681,7 +681,6 @@ impl Chinese {
         }
     }
 
-    /// `word=dictionary pinyin`, joined with ` / `: the input of tools/train_zh_ctx.py.
     pub fn segmented(&self, text: &str) -> String {
         let out: Vec<String> = self
             .items(text, &|_| "A".to_string())
@@ -725,10 +724,8 @@ fn full_tone(default: &HashMap<char, Syl>, s: Syl, c: Option<char>) -> u8 {
     s.tone
 }
 
-/// Third tone sandhi. A run of third tones is cut into feet: a word of two or more syllables is a foot, two
-/// one-syllable words make one, a single word left over joins the foot before it. All but the last syllable of a
-/// foot turn into the second tone: 水果 23, 只有我 223, 很 可以 323, 保险 产品 2323, 我 也 可以 2323.
-/// The foot sizes were measured on read speech (docs/results/zh.md).
+/// Third tone sandhi. A run of third tones is cut into feet: a word of two or more syllables is a foot, two one-syllable words make one, a single word left over
+/// joins the foot before it. All but the last syllable of a foot turn into the second tone: 水果 23, 只有我 223, 很 可以 323, 保险 产品 2323, 我 也 可以 2323.
 fn third(ws: &mut [&mut Word], at: &[(usize, usize)], split_first: impl Fn(&[char]) -> bool) {
     let mut n = 0;
     while n < at.len() {

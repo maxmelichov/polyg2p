@@ -3,7 +3,7 @@
 //! Shares the Brahmic decoder (`indic.rs`) and the segment / stress code of `hi.rs`. What is Marathi's own:
 //! * no vowel length in the output (`ा ि ी ु ू` are `a i u`), `ऐ औ` are `əi əu`, `ऋ` is `ɾu`, `ॲ` `æ`;
 //! * `च ज झ` are the affricates `ts dz` before a back vowel or a consonant and the palatals `c ɟ` before
-//!   `i e y`; the gold (Wiktionary) varies by word here, so the choice is a rule, not a measurement;
+//!   `i e y`
 //! * `ळ` is `ɭ`, `श` `ʃ`, `ष` `ʂ`, `ज्ञ` is `dnj` (ज्ञान `dnjan`);
 //! * schwa deletion runs right to left: the final schwa goes, a medial one goes in VC_CV, never in the first
 //!   syllable and never before a conjunct (`गणपती ɡʌɳəpti`, `करपवणे kʌɾpəʋɳeː`);

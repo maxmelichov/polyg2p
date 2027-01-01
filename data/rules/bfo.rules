@@ -1,10 +1,9 @@
-// Malba Birifor (Northern Birifor; Burkina Faso), Latin alphabet of the national languages of Burkina Faso.
-// Source, read 2026-12-23: https://en.wikipedia.org/wiki/Northern_Birifor_language: a sound for every letter; ʹl and ƴ are the glottalised l and y, a tilde is nasality, a doubled vowel is long and carries the
-// tilde once (ẽe is ẽː). Where a text has tone accents they are read ˥ and ˩ as in Dagara, whose spelling has them; the page does not speak of them.
-// Numbers: https://raw.githubusercontent.com/numeralbank/channumerals/master/raw/Birifor-Malba.htm: 1 to 30, the tens, 100, 200, 1000, 2000, counting by twenties; nɪ and ʊ there are nɩ and ʋ here, its accents,
-// which are not regular, are left out. How a hundred and a thousand take the rest, and the hundreds above 200, are our guess (nɩ; kɔɔrɔ with the number).
+// Malba Birifor (Northern Birifor; Burkina Faso), Latin alphabet of the national languages of Burkina Faso. Where a text has tone accents they are read ˥ and ˩
+// as in Dagara, whose spelling has them; the page does not speak of them.
+// Numbers: 1 to 30, the tens, 100, 200, 1000, 2000, counting by twenties; nɪ and ʊ there are nɩ and ʋ here, its accents, which are not regular, are left out. How
+// a hundred and a thousand take the rest, and the hundreds above 200, are our guess (nɩ; kɔɔrɔ with the number).
 // No word for zero was found.
-// 0 is read in French; this is our choice, no source for the language says so.
+// 0 is read in French; this is our choice.
 // The count follows the word for thousand, so 10,001 would sound like 11,000: above 10,000 only round thousands have words here, the others are read in French.
 name = Malba Birifor
 alias = northern-birifor malba

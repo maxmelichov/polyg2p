@@ -1,13 +1,9 @@
 // Jarai (Jrai, Gia Rai; Central Highlands of Vietnam, Cambodia), the Latin alphabet of 40 letters.
-// Sources: Wikipedia "Jarai language" (table of the 40 letters with their values, sample text with its transcription, stress on the last syllable,
-// vowels of the first syllable; after J. Jensen, The Structure of Jarai Clauses and Noun Phrases, 2013, and L. Siu 2009); Vietnamese and Khmer
-// Wikipedia on the language (sounds; the same letters).
-// A breve is a short vowel; at the end of a word it also stands for a last glottal stop (pơpŭ pəˈpuʔ in the transcription), not after another vowel
-// (tơdruă təˈdɾua). Vowels without a breve are long, but short before the last i u o of a diphthong and in the first syllables.
+// A breve is a short vowel; at the end of a word it also stands for a last glottal stop (pơpŭ pəˈpuʔ in the transcription), not after another vowel (tơdruă
+// təˈdɾua). Vowels without a breve are long, but short before the last i u o of a diphthong and in the first syllables.
 // âo is aw as in the transcription of hơmâo; â alone is ɨ (table).
 // Not in the spelling: the glottal stop before a first vowel. Not in the sources: a letter for the preglottal m; b d g written for other sounds in Cambodia.
-// Numbers: E. Lee and E. Burnham in Chan's "Numeral Systems of the World's Languages" (Numeralbank copy), "Jarai", to 2000, written with
-// these letters; more hundreds and thousands by the pattern. 0 is the Vietnamese word; the source has none. A million is a thousand thousands.
+// Numbers: more hundreds and thousands by the pattern. 0 is the Vietnamese word; the source has none. A million is a thousand thousands.
 name = Jarai
 alias = jrai gia-rai jorai jra-vn jra-kh
 script = Latn
