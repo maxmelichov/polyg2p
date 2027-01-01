@@ -105,3 +105,55 @@ Classes of Open JTalk that gave wrong forms, changed in `tools/ja_gen_tables.py`
 ## 2026-12-25: frequent words
 
 - っていう is `tte jɯː`; この間 konoaida, 明後日 asatte, 方 after あの the person `kata`; 被る is kabuɾu but for harm (損害を被る); 空く is aku of a seat, room or time.
+
+## 2026-12-31: accents of joined words
+
+`joined_accent` in `src/ja_njd.rs` places the accent of forms that Open JTalk's chain rules get wrong: negatives (なかった, なければ), volitionals, だった でした, なさい ください,
+ても ては, verb + auxiliary verb, への との, nouns in 者 車 会社 家 用 法 語 品 役, numbers with counters, 主義 and other second nouns; `move_accents` keeps the mark off ー ン ッ.
+`data/ja_accents.tsv` (1,774 words, `tools/ja_accents.py`) corrects single accents after UniDic 2.1.2 where ours is not among those it lists.
+Readings: 今 is イマ outside 今回 今年 and the like, 不足 after a noun is ブソク, 絵を描く is エヲカク.
+
+The same 2,019 JSUT development sentences as above. The rules were chosen on them, so these are not held-out figures; the test sentences were not scored.
+
+| | before | after |
+|---|---|---|
+| sentences with the label's morae | 1,506 | 1,515 |
+| nucleus correct, on phrases whose span matches | 84.4% | 89.2% |
+| mora H/L accuracy | 89.6% | 91.4% |
+| whole sentence exact | 16.1% | 23.2% |
+| accent phrase boundary F1 | 92.5% | 92.5% |
+
+Readings on the odd lines of the JVS kana benchmark: CER 0.87% before, 0.84% after.
+
+## 2026-12-31: readings
+
+`data/ja_readings.tsv` (404 words, `tools/ja_readings.py`) holds words that the dictionary route cuts in two (宮+殿 ミヤドノ, now キューデン) or reads another
+way (白髪 ハクハツ, now シラガ), each with the reading and accent of UniDic 2.1.2. `fix_alone` in `src/ja.rs` gives a kanji that stands alone its native
+reading (好きな人がいない ヒト, was ジン) and reads some words by their neighbours: 雨が降る フル, お腹が空く スク, 店が開く アク, 筋が通る トール, この種 シュ, この辺 ヘン.
+The words were found where the engine and UniDic disagree on Tatoeba, ROHAN and Common Voice sentences, and in the JSUT development sentences.
+
+| | before | after |
+|---|---|---|
+| Tatoeba furigana, development sentences (their text was part of the search for words, their readings were not used): blocks read right | 97.02% | 97.34% |
+| the same, whole sentences | 94.13% | 94.91% |
+| JVS kana benchmark, odd lines: CER | 0.84% | 0.69% |
+| JSUT development sentences with a wrong reading (used to choose some words) | 308 | 267 |
+
+## 2027-01-01: phrases by accent
+
+`rephrase` in `src/ja_njd.rs`, a second pass after the accents are known. A phrase with an accent no longer takes in ある ない after で (駅で ある), という + three morae
+and more, or an auxiliary verb of four morae and more after て (待って ください); 詳しく 話す is two phrases. A phrase without an accent takes in a short formal
+noun (送るつもりだ), において and できる. Eleven adverbs of four morae and more (たくさん, せっかく, とうとう) have the accent that UniDic gives the adverb.
+
+The JSUT development sentences were cut in two halves by the hash of the text: the rules were chosen on the first; the counts of a class on the second half were seen
+when a class was accepted, so its figures are a check, not a held-out result. ITA: 375 sentences with the accent labels of amitaro-ita-corpus, another annotator.
+Before is the engine with the readings of 2026-12-31. 95% intervals of the gain in brackets (bootstrap over sentences).
+
+| | first half | second half | ITA |
+|---|---|---|---|
+| boundary F1 | 92.4 -> 92.9 [+0.3, +0.8] | 92.6 -> 93.2 [+0.4, +0.9] | 90.3 -> 90.8 [+0.1, +0.9] |
+| phrases with the right span and nucleus | 73.5 -> 75.0 [+1.0, +2.1] | 72.6 -> 74.1 [+1.0, +2.1] | 62.8 -> 63.9 [+0.3, +1.9] |
+| whole sentence exact | 22.7 -> 24.6 [+0.7, +3.2] | 22.6 -> 22.8 [-0.9, +1.3] | 23.7 -> 24.3 [-0.8, +1.9] |
+
+By class of word the connection rules of UniDic beat the engine only on those adverbs (17 phrases to 0). JSUT writes no fall in a final ます or です in about 40 phrases where the
+engine and mostly the ITA labels have one; that was left.

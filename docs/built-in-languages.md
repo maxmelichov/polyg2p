@@ -40,6 +40,9 @@ Every built-in language with a word list to compare with, polyg2p against four o
 ([WikiPron](https://github.com/CUNY-CL/wikipron)), and sentences per second on one core of an AMD Ryzen 9 7950X. The best of a row is bold; an empty cell means that
 the system does not read the language, or that there is no list or text for it.
 
+The scores of Italian, Portuguese, Catalan, Dutch and Ukrainian below are of 2026-12-25, when tables of these languages
+[had seen the test words](data-files.md#these-tables-had-seen-the-test-words): they can be too high.
+
 <!-- every language -->
 
 <table>
@@ -164,7 +167,7 @@ Optional CC BY-SA lexicons ([Licensing](licensing.md)) raise five of them (frequ
 
 ¹ Built from Wiktionary, so scoring on Wiktionary is optimistic. On a
 held-out 10% split the Dutch lexicon adds 1.8 points and the Swedish one 3.0.
-² Measured on 2026-12-22, the rest of the table on 2026-12-25.
+² Measured on 2026-12-22, the rest of the table on 2026-12-25. The Italian, Dutch and Portuguese rows can be too high: a table [had seen the test words](data-files.md#these-tables-had-seen-the-test-words).
 
 Russian is an exact port of [Russian-G2P](https://github.com/maxmelichov/Russian-G2P),
 with RUAccent's context models distilled into one 14M-parameter model.

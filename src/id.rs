@@ -53,10 +53,28 @@ pub(crate) const ABBREV: &[(&str, &str)] = &[
 
 /// Foreign names and words of everyday text, respelled the way they are said.
 const NAMES: &[(&str, &str)] = &[
-    ("android", "andrid"), ("apple", "apel"), ("celsius", "selsius"), ("chat", "cet"), ("facebook", "fesbuk"), ("game", "gem"), ("gmail", "jimel"), ("google", "gugel"),
-    ("iphone", "aifon"), ("laptop", "leptop"), ("like", "laik"), ("live", "laif"), ("microsoft", "maikrosof"), ("mobile", "mobail"), ("offline", "oflain"),
-    ("online", "onlain"), ("software", "sofwer"), ("tiktok", "tiktok"), ("twitter", "twiter"), ("website", "websait"), ("whatsapp", "wotsap"),
-    ("wifi", "waifai"), ("windows", "windos"), ("youtube", "yutub"), ("you", "yu"), ("the", "de"), ("my", "mai"), ("okay", "oke"),
+    ("android", "andrid"), ("apple", "apel"), ("celsius", "selsius"), ("chat", "cet"), ("facebook", "fesbuk"), ("game", "gem"), ("gmail", "jimel"),
+    ("google", "gugel"), ("iphone", "aifon"), ("laptop", "leptop"), ("like", "laik"), ("live", "laif"), ("microsoft", "maikrosof"),
+    ("mobile", "mobail"), ("offline", "oflain"), ("online", "onlain"), ("software", "sofwer"), ("tiktok", "tiktok"), ("twitter", "twiter"),
+    ("website", "websait"), ("whatsapp", "wotsap"), ("wifi", "waifai"), ("windows", "windos"), ("youtube", "yutub"), ("you", "yu"), ("the", "de"),
+    ("my", "mai"), ("okay", "oke"), ("africa", "afrika"), ("alicia", "alisia"), ("america", "amerika"),
+    ("arcadia", "arkadia"), ("atletico", "atletiko"), ("barcelona", "barselona"),
+    ("benfica", "benfika"), ("bosco", "bosko"), ("cisco", "sisko"),
+    ("coca", "koka"), ("coco", "koko"), ("codex", "kodeks"), ("cox", "koks"), ("cyber", "saiber"), ("cyberjaya", "saiberjaya"),
+    ("cynthia", "sintia"), ("cyrus", "sirus"), ("cyril", "siril"), ("darcy", "darsi"), ("draco", "drako"),
+    ("erica", "erika"), ("excel", "eksel"), ("exco", "eksko"), ("francesca", "franseska"), ("francesco", "fransesko"),
+    ("francis", "fransis"), ("francisco", "fransisko"), ("franco", "franko"), ("garcia", "garsia"), ("gracia", "grasia"), ("gucci", "guci"),
+    ("hercules", "herkules"), ("ignacio", "ignasio"), ("jamaica", "jamaika"),
+    ("jessica", "jesika"), ("luca", "luka"), ("lucia", "lusia"), ("lucy", "lusi"), ("malacca", "melaka"), ("marc", "mark"), ("marcel", "marsel"),
+    ("marcelo", "marselo"), ("marco", "marko"), ("marcos", "markos"), ("marcus", "markus"), ("mauricio", "maurisio"), ("mercedes", "mersedes"),
+    ("mercury", "merkuri"), ("mercy", "mersi"), ("metallica", "metalika"), ("mexico", "meksiko"), ("mocca", "moka"), ("monaco", "monako"),
+    ("monica", "monika"), ("morocco", "maroko"), ("nancy", "nansi"), ("nico", "niko"), ("patricia", "patrisia"), ("percy", "persi"),
+    ("piccolo", "pikolo"), ("rebecca", "rebeka"), ("rica", "rika"), ("rico", "riko"), ("rocco", "roko"),
+    ("sacramento", "sakramento"), ("tesco", "tesko"),
+    ("unesco", "unesko"), ("valencia", "valensia"), ("veronica", "veronika"), ("bianca", "bianka"), ("cecilia", "sesilia"), ("colombia", "kolombia"),
+    ("canada", "kanada"), ("carlos", "karlos"), ("costa", "kosta"), ("cameron", "kameron"), ("camilla", "kamila"), ("carolina", "karolina"),
+    ("catalunya", "katalunya"),
+    ("cruise", "krus"),
 ];
 
 /// Everyday words whose final k is a glottal stop for most speakers; in other words (baik, musik) it is a k that is not released.
@@ -268,103 +286,94 @@ pub(crate) type Stems = &'static [(&'static str, &'static str)];
 /// prefixes, so `kesehatan` finds `sehat`; keys starting with `=` match the
 /// whole word only (`=teras` is `tɛras`).
 const E_TABLE: Stems = &[
-    ("=belerang", "əe"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"),
-    ("=esai", "ə"), ("=gerai", "e"), ("=ke", "ə"), ("=kelewat", "əə"), ("=kemoterapi", "ee"), ("=kepri", "ə"),
-    ("=lebaran", "ə"), ("=lempar", "e"), ("=menetes", "eee"), ("=meneteskan", "eee"),
-    ("=menstruasi", "e"), ("=penembak", "əe"), ("=periode", "eə"), ("=perkemahan", "ee"), ("=se", "ə"),
-    ("=sedimen", "ee"), ("=seismik", "e"), ("=sekertaris", "eə"), ("=sekretariat", "eə"), ("=sekretaris", "eə"),
-    ("=selo", "e"), ("=senator", "e"), ("=senior", "e"), ("=sensasional", "e"), ("=sensitivitas", "e"),
-    ("=sentimen", "ee"), ("=sentimental", "ee"), ("=serang", "e"), ("=seret", "əə"),
-    ("=sertifikat", "e"), ("=tembak", "e"), ("=tempel", "ee"), ("=tempelkan", "əə"), ("=terapi", "e"),
-    ("=terapis", "e"), ("=teras", "e"), ("=terminator", "e"), ("=terminologi", "e"), ("=terorisme", "eə"),
-    ("=tersier", "ee"), ("abetes", "eə"), ("ace", "ə"), ("agens", "e"), ("akadem", "e"), ("akreditas", "ə"),
-    ("akte", "ə"), ("amelia", "e"), ("amerika", "e"), ("aneka", "e"), ("anekaragam", "e"), ("anime", "e"),
-    ("apartemen", "əe"), ("apel", "ə"), ("apes", "ə"), ("are", "ə"), ("arek", "ə"), ("argentina", "e"),
-    ("artefak", "ə"), ("atmosfer", "e"), ("babel", "ə"), ("bahtera", "ə"), ("bandel", "ə"), ("bandeng", "ə"),
-    ("banget", "ə"), ("barel", "ə"), ("bareng", "ə"), ("barometer", "eə"), ("bebas", "e"), ("bebek", "ee"),
-    ("beber", "ee"), ("becak", "e"), ("becek", "ee"), ("beda", "e"), ("begal", "e"), ("bela", "e"), ("belanda", "ə"),
-    ("belang", "e"), ("belas", "ə"), ("belet", "əə"), ("belgia", "e"), ("belok", "e"), ("bendera", "əe"),
-    ("bengkel", "ee"), ("bengkulu", "ə"), ("benteng", "ee"), ("berfirm", "ə"), ("berken", "əə"), ("besok", "e"),
-    ("bet", "ə"), ("beta", "e"), ("bimbel", "ə"), ("biner", "e"), ("boneka", "e"), ("brebes", "əə"),
-    ("brengsek", "əə"), ("brunei", "e"), ("ceko", "e"), ("cendol", "e"), ("ceta", "e"), ("cetak", "e"),
-    ("chelsea", "e"), ("cilegon", "e"), ("cirebon", "ə"), ("dapet", "ə"), ("dateng", "ə"), ("debat", "e"),
-    ("dekan", "e"), ("dekat", "ə"), ("dekoratif", "ə"), ("delegas", "eə"), ("demensia", "ee"), ("demo", "e"),
-    ("demokrat", "e"), ("demonstr", "e"), ("denah", "e"), ("denpasar", "e"), ("densus", "e"), ("depok", "e"),
-    ("depot", "e"), ("deput", "e"), ("deret", "ee"), ("desa", "e"), ("desainer", "eə"), ("desember", "eeə"),
-    ("desentralisas", "ee"), ("deta", "e"), ("dewi", "e"), ("dimens", "e"), ("dipes", "ə"), ("dokumentas", "e"),
-    ("dokumenter", "ee"), ("ebook", "e"), ("ecer", "ee"), ("edar", "e"), ("eden", "eə"), ("edukas", "ə"),
-    ("ekor", "e"), ("ekrut", "e"), ("eksekus", "eə"), ("eksekutif", "eə"), ("eksekutor", "eə"), ("eksperimen", "eee"),
-    ("eksperimental", "eəe"), ("ekspres", "ee"), ("ekstens", "ee"), ("ekstrakurikuler", "ee"), ("ekstrem", "ee"),
-    ("elepon", "ee"), ("elpon", "e"), ("email", "e"), ("emang", "e"), ("ember", "ee"), ("embrio", "e"),
-    ("emirat", "e"), ("emoj", "e"), ("empel", "əə"), ("empiris", "e"), ("enak", "e"), ("encer", "ee"),
-    ("endemik", "eə"), ("energ", "ee"), ("energik", "ee"), ("enkrips", "e"), ("ensiklopedia", "ee"), ("ente", "ee"),
-    ("entri", "e"), ("episode", "ee"), ("erat", "ə"), ("erjemah", "əə"), ("eropa", "e"), ("esel", "əə"),
-    ("esensial", "ee"), ("estate", "ee"), ("eta", "e"), ("fabel", "ə"), ("fase", "ə"), ("federal", "eə"),
-    ("fesyen", "eə"), ("fleksibel", "eə"), ("frase", "ə"), ("galer", "e"), ("gamel", "ə"), ("ganteng", "ə"),
-    ("gebet", "ee"), ("geger", "ee"), ("geledah", "əe"), ("gema", "e"), ("gender", "əe"), ("generas", "eə"),
+    ("=belerang", "əe"), ("=dicoret", "ə"), ("=diseret", "ee"), ("=empati", "e"), ("=esai", "ə"), ("=gerai", "e"), ("=ke", "ə"),
+    ("=kelewat", "əə"), ("=kemoterapi", "ee"), ("=kepri", "ə"), ("=kode", "ə"), ("=lebaran", "ə"), ("=lempar", "e"), ("=menetes", "eee"),
+    ("=meneteskan", "eee"), ("=menstruasi", "e"), ("=penembak", "əe"), ("=periode", "eə"), ("=perkemahan", "ee"), ("=se", "ə"),
+    ("=sedimen", "ee"), ("=seismik", "e"), ("=sekertaris", "eə"), ("=sekretariat", "eə"), ("=sekretaris", "eə"), ("=selo", "e"),
+    ("=senator", "e"), ("=senior", "e"), ("=sensasional", "e"), ("=sensitivitas", "e"), ("=sentimen", "ee"), ("=sentimental", "ee"),
+    ("=serang", "e"), ("=seret", "əə"), ("=sertifikat", "e"), ("=tembak", "e"), ("=tempel", "ee"), ("=tempelkan", "əə"), ("=terapi", "e"),
+    ("=terapis", "e"), ("=teras", "e"), ("=terminator", "e"), ("=terminologi", "e"), ("=terorisme", "eə"), ("=tersier", "ee"),
+    ("=tipe", "ə"), ("abetes", "eə"), ("ace", "ə"), ("agenda", "e"), ("agens", "e"), ("akadem", "e"),
+    ("akreditas", "ə"), ("akte", "ə"), ("amelia", "e"), ("amerika", "e"), ("aneka", "e"), ("anekaragam", "e"), ("anime", "e"),
+    ("apartemen", "əe"), ("apel", "ə"), ("apes", "ə"), ("are", "ə"), ("arek", "ə"), ("arena", "e"), ("argentina", "e"),
+    ("artefak", "ə"), ("artikel", "ə"), ("atmosfer", "e"), ("babel", "ə"), ("bahtera", "ə"), ("bandel", "ə"), ("bandeng", "ə"),
+    ("banget", "ə"), ("barel", "ə"), ("bareng", "ə"), ("barometer", "eə"), ("bebas", "e"), ("bebek", "ee"), ("beber", "ee"), ("becak", "e"),
+    ("becek", "ee"), ("beda", "e"), ("begal", "e"), ("bela", "e"), ("belanda", "ə"), ("belang", "e"), ("belas", "ə"), ("belet", "əə"),
+    ("belgia", "e"), ("belok", "e"), ("bendera", "əe"), ("bengkel", "ee"), ("bengkulu", "ə"), ("benteng", "ee"),
+    ("berfirm", "ə"), ("berken", "əə"), ("besok", "e"), ("bet", "ə"), ("beta", "e"), ("bimbel", "ə"), ("biner", "e"), ("boneka", "e"),
+    ("brebes", "əə"), ("brengsek", "əə"), ("brunei", "e"), ("ceko", "e"), ("cendol", "e"), ("ceta", "e"), ("cetak", "e"), ("chelsea", "e"),
+    ("cilegon", "e"), ("cirebon", "ə"), ("dapet", "ə"), ("dateng", "ə"), ("debat", "e"), ("debit", "e"), ("dekan", "e"), ("dekat", "ə"),
+    ("dekoratif", "ə"), ("delegas", "eə"), ("delta", "e"), ("demensia", "ee"), ("demo", "e"), ("demokrat", "e"), ("demonstr", "e"),
+    ("denah", "e"), ("denpasar", "e"), ("densus", "e"), ("departemen", "əəe"), ("depok", "e"), ("depot", "e"),
+    ("deput", "e"), ("deret", "ee"), ("desa", "e"), ("desain", "e"), ("desainer", "eə"), ("desember", "eeə"), ("desentralisas", "ee"),
+    ("deta", "e"), ("dewi", "e"), ("dimens", "e"), ("dipes", "ə"), ("dokumentas", "e"), ("dokumenter", "ee"), ("ebook", "e"),
+    ("ecer", "ee"), ("edar", "e"), ("eden", "eə"), ("edukas", "ə"), ("ekor", "e"), ("ekrut", "e"), ("eksekus", "eə"), ("eksekutif", "eə"),
+    ("eksekutor", "eə"), ("ekspedisi", "eə"), ("eksperimen", "eee"), ("eksperimental", "eəe"), ("ekspres", "ee"), ("ekstens", "ee"),
+    ("ekstrakurikuler", "ee"), ("ekstrem", "ee"), ("elepon", "ee"), ("elpon", "e"), ("email", "e"), ("emang", "e"), ("ember", "ee"),
+    ("embrio", "e"), ("emirat", "e"), ("emoj", "e"), ("empel", "əə"), ("empiris", "e"), ("enak", "e"), ("encer", "ee"),
+    ("endemik", "eə"), ("energ", "ee"), ("energik", "ee"), ("enkrips", "e"), ("ensiklopedia", "ee"), ("ente", "ee"), ("entri", "e"),
+    ("episode", "ee"), ("erat", "ə"), ("erjemah", "əə"), ("eropa", "e"), ("esel", "əə"), ("esensial", "ee"), ("estate", "ee"), ("eta", "e"),
+    ("fabel", "ə"), ("fase", "ə"), ("federal", "eə"), ("fesyen", "eə"), ("fleksibel", "eə"), ("frase", "ə"), ("galer", "e"), ("gamel", "ə"),
+    ("ganteng", "ə"), ("gebet", "ee"), ("geger", "ee"), ("geledah", "əe"), ("gema", "e"), ("gender", "əe"), ("generas", "eə"),
     ("generator", "eə"), ("genesis", "ee"), ("genosida", "e"), ("genus", "e"), ("gepeng", "ee"), ("gereja", "əe"),
-    ("gese", "ee"), ("gesek", "ee"), ("geser", "ee"), ("globe", "ə"), ("gresik", "ə"), ("halte", "ə"),
-    ("hebat", "e"), ("helikopter", "eə"), ("hendra", "e"), ("herbal", "e"), ("heroik", "e"), ("herpes", "ee"), ("hostel", "ə"),
-    ("identik", "e"), ("imperial", "e"), ("implementas", "əe"), ("impotens", "e"), ("independen", "əeə"),
-    ("indonesia", "e"), ("infanter", "ə"), ("instrumental", "e"), ("integral", "ə"), ("integras", "ə"),
-    ("internet", "eə"), ("intolerans", "e"), ("isteri", "ə"), ("jahtera", "ə"), ("jateng", "ə"), ("jeli", "e"), ("jember", "əə"),
-    ("jenazah", "ə"), ("jendela", "əe"), ("jenderal", "eə"), ("jenewa", "ee"), ("jengkel", "ee"), ("jerman", "e"),
-    ("kalender", "eə"), ("kalteng", "ə"), ("kangen", "ə"), ("karaoke", "e"), ("karate", "e"), ("katedral", "ə"),
-    ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"),
-    ("keren", "əe"), ("keretapi", "əe"), ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komite", "e"),
-    ("kompatibel", "ə"), ("kompetens", "əe"), ("kompetis", "e"), ("kompetitif", "ə"), ("kompresor", "e"),
-    ("konsentras", "e"), ("koroner", "e"), ("kristen", "ə"), ("kriteria", "e"), ("kudeta", "e"), ("kuel", "ə"),
-    ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebar", "e"), ("lebaran", "e"),
-    ("leceh", "əə"), ("legal", "e"), ("legalitas", "e"), ("legenda", "əe"), ("legendaris", "əe"), ("legiun", "e"),
-    ("leher", "ee"), ("lelang", "e"), ("lele", "ee"), ("leleh", "ee"), ("lendang", "e"), ("lengah", "e"),
-    ("lengket", "ee"), ("lensa", "e"), ("lentera", "əe"), ("lereng", "ee"), ("les", "ə"), ("lesi", "e"),
-    ("lestar", "ə"), ("lestari", "ə"), ("level", "eə"), ("linen", "ə"), ("linier", "e"), ("mabes", "ə"),
-    ("macet", "ə"), ("majalengka", "e"), ("manchester", "ee"), ("mantel", "ə"), ("mapel", "ə"), ("maret", "ə"),
-    ("marsekal", "ə"), ("mater", "e"), ("material", "e"), ("mebel", "eə"), ("medan", "e"), ("medias", "e"),
-    ("mediator", "e"), ("medina", "e"), ("mega", "e"), ("megawati", "e"), ("meja", "e"), ("mekah", "e"),
-    ("mekkah", "e"), ("meksiko", "e"), ("memang", "e"), ("memberes", "əee"), ("meme", "ee"), ("mene", "əə"),
-    ("menel", "əə"), ("mengaktif", "ə"), ("mengedar", "əe"), ("mengejek", "əəə"), ("mengemb", "əə"),
-    ("menghafal", "ə"), ("menghela", "əe"), ("menghemat", "əe"), ("mengklarifikas", "ə"), ("menkes", "əə"),
-    ("mental", "e"), ("mentok", "e"), ("mentor", "e"), ("menu", "e"), ("menyeret", "əee"), ("merah", "e"), ("merauke", "ee"),
-    ("merek", "eə"), ("merkur", "e"), ("mesir", "ə"), ("mesjid", "ə"), ("meski", "ə"), ("meskipun", "ə"),
-    ("mesra", "ə"), ("mesta", "ə"), ("met", "ə"), ("metabolisme", "eə"), ("metafora", "ə"), ("metana", "e"),
-    ("meter", "eə"), ("metode", "ee"), ("minimarket", "ə"), ("mode", "e"), ("momen", "ə"), ("momentum", "e"), ("negosias", "e"),
-    ("nempel", "ee"), ("nenek", "ee"), ("nepal", "e"), ("netra", "ə"), ("nikel", "ə"), ("nirkabel", "ə"),
-    ("november", "eə"), ("obesitas", "e"), ("orde", "ə"), ("otoriter", "e"), ("oven", "ə"), ("overdosis", "ə"),
-    ("palembang", "e"), ("pamer", "e"), ("pandem", "e"), ("panger", "e"), ("paramedis", "e"), ("parameter", "eə"),
-    ("parlemen", "əe"), ("pecel", "əə"), ("peci", "e"), ("peda", "e"), ("pedal", "e"), ("pede", "ee"),
-    ("pedesa", "əe"), ("peka", "e"), ("pelat", "e"), ("pelet", "ee"), ("pena", "e"), ("penalt", "e"),
-    ("pencet", "əə"), ("pende", "ee"), ("pendek", "ee"), ("pengedar", "əe"), ("pengen", "ee"), ("penggeledah", "əəe"),
-    ("pengin", "e"), ("penguin", "e"), ("penis", "e"), ("pensil", "e"), ("perak", "e"), ("perancis", "ə"),
-    ("perang", "ə"), ("peron", "e"), ("persik", "e"), ("peru", "e"), ("pesimis", "e"), ("peta", "e"), ("petak", "e"),
-    ("petrokimia", "ə"), ("petrus", "ə"), ("peziarah", "ə"), ("pike", "ə"), ("piksel", "ə"), ("polimer", "e"),
-    ("ponpes", "ə"), ("portabel", "ə"), ("pose", "ə"), ("preferens", "eəe"), ("prem", "ə"), ("premier", "ee"),
-    ("presentas", "ee"), ("primer", "e"), ("problem", "e"), ("proses", "e"), ("proyektil", "ə"), ("puskesmas", "ə"),
-    ("ransel", "ə"), ("real", "e"), ("region", "e"), ("regional", "e"), ("register", "eə"),
-    ("regulator", "e"), ("reguler", "ee"), ("reka", "e"), ("rekening", "eə"), ("rekomendas", "ee"),
-    ("rekonsilias", "e"), ("rekonstruks", "e"), ("rekrutmen", "eə"), ("reksa", "ə"), ("rela", "e"), ("relaksas", "e"),
-    ("relas", "e"), ("relaw", "e"), ("relev", "eə"), ("reli", "e"), ("relokas", "e"), ("remeh", "ee"), ("remis", "e"),
-    ("rentet", "əə"), ("reparas", "e"), ("republik", "e"), ("reputas", "e"), ("reseptor", "ee"), ("reservas", "əə"),
-    ("reserve", "əeə"), ("reses", "ee"), ("residen", "ee"), ("residu", "e"), ("resimen", "ee"), ("resistens", "ee"),
-    ("resmi", "ə"), ("resume", "ee"), ("reta", "e"), ("retail", "e"), ("retina", "e"), ("retorika", "e"),
-    ("revolusioner", "ee"), ("rezek", "əə"), ("rezeki", "əə"), ("ribet", "ə"), ("sampel", "ə"), ("sebelas", "əə"),
-    ("segel", "eə"), ("sekjen", "eə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"), ("selesa", "əe"), ("selsius", "e"),
-    ("semarang", "ə"), ("semest", "əə"), ("sempet", "əə"), ("sendok", "e"), ("senegal", "ee"), ("sensas", "e"),
-    ("sense", "ee"), ("sensei", "ee"), ("sensus", "e"), ("senter", "eə"), ("sentra", "e"), ("sentral", "e"),
-    ("september", "eeə"), ("sera", "e"), ("serak", "e"), ("serbia", "e"), ("seri", "e"),
-    ("serius", "e"), ("sero", "e"), ("serum", "e"), ("sesi", "e"), ("setan", "e"), ("simpel", "ə"), ("sinerg", "e"), ("singel", "ə"),
-    ("sintesis", "e"), ("spektakuler", "ee"), ("stempel", "eə"), ("strateg", "e"), ("subyek", "ə"), ("sukarela", "e"),
-    ("sukarelaw", "e"), ("sulsel", "ə"), ("sumsel", "ə"), ("supervis", "ə"), ("suplemen", "əe"), ("suvenir", "ə"),
-    ("swedia", "e"), ("tabel", "ə"), ("talenta", "e"), ("tangsel", "ə"), ("tante", "ə"), ("tarekat", "e"),
-    ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telegram", "ee"),
-    ("telekomunikas", "ee"), ("telepat", "ee"), ("telepon", "ee"), ("teleskop", "ee"), ("telkom", "e"),
-    ("telpon", "e"), ("tema", "e"), ("tembok", "e"), ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"),
-    ("tender", "eə"), ("tengger", "ee"), ("tengok", "e"), ("tenis", "e"), ("tensi", "e"), ("tentakel", "eə"),
-    ("terkes", "əə"), ("termal", "e"), ("terong", "e"), ("tesis", "e"), ("tetes", "ee"), ("titel", "ə"),
-    ("token", "ə"), ("traged", "e"), ("tumpeng", "ə"), ("universal", "ə"), ("universitas", "ə"), ("venezuela", "ee"),
-    ("vertikal", "ə"), ("vietnam", "e"), ("visioner", "e"), ("volume", "e"), ("wastafel", "ə"), ("wedang", "e"),
-    ("wet", "ə"), ("wewenang", "əə"), ("wikipedia", "e"), ("wortel", "ə"), ("yerusalem", "ee"), ("yesus", "e"),
-    ("yohanes", "ə"),
+    ("gese", "ee"), ("gesek", "ee"), ("geser", "ee"), ("globe", "ə"), ("gresik", "ə"), ("halte", "ə"), ("hebat", "e"), ("helikopter", "eə"),
+    ("hemat", "e"), ("hendra", "e"), ("herbal", "e"), ("heroik", "e"), ("herpes", "ee"), ("hostel", "ə"), ("identik", "e"),
+    ("imperial", "e"), ("implementas", "əe"), ("impotens", "e"), ("independen", "əeə"), ("indonesia", "e"),
+    ("infanter", "ə"), ("instrumental", "e"), ("integral", "ə"), ("integras", "ə"), ("internet", "eə"), ("interpretasi", "əə"),
+    ("intolerans", "e"), ("isteri", "ə"), ("jahtera", "ə"), ("jateng", "ə"), ("jeli", "e"), ("jember", "əə"), ("jenazah", "ə"),
+    ("jendela", "əe"), ("jenderal", "eə"), ("jenewa", "ee"), ("jengkel", "ee"), ("jerman", "e"), ("kabel", "ə"), ("kalender", "eə"),
+    ("kalteng", "ə"), ("kamera", "e"), ("kangen", "ə"), ("karakteristik", "ə"), ("karaoke", "e"), ("karate", "e"), ("katedral", "ə"),
+    ("kecap", "e"), ("kece", "ee"), ("kediri", "ə"), ("keju", "e"), ("kelok", "e"), ("kendari", "ə"), ("keren", "əe"), ("keretapi", "əe"),
+    ("kernel", "eə"), ("kesah", "e"), ("kolega", "e"), ("komedi", "e"), ("komentar", "e"), ("komite", "e"),
+    ("kompatibel", "ə"), ("kompetens", "əe"), ("kompetis", "e"), ("kompetisi", "ə"), ("kompetitif", "ə"), ("kompresor", "e"),
+    ("konferensi", "əe"), ("konsekuensi", "əe"), ("konsentras", "e"), ("kontainer", "ə"), ("koroner", "e"), ("kristen", "ə"),
+    ("kriteria", "e"), ("kudeta", "e"), ("kuel", "ə"), ("kunder", "e"), ("langgeng", "ə"), ("lebak", "e"), ("lebar", "e"), ("lebaran", "e"),
+    ("leceh", "əə"), ("legal", "e"), ("legalitas", "e"), ("legenda", "əe"), ("legendaris", "əe"), ("legiun", "e"), ("leher", "ee"),
+    ("lelang", "e"), ("lele", "ee"), ("leleh", "ee"), ("lempar", "e"), ("lendang", "e"), ("lengah", "e"), ("lengket", "ee"),
+    ("lensa", "e"), ("lentera", "əe"), ("lereng", "ee"), ("les", "ə"), ("lesi", "e"), ("lestar", "ə"), ("lestari", "ə"), ("level", "eə"),
+    ("linen", "ə"), ("linier", "e"), ("mabes", "ə"), ("macet", "ə"), ("majalengka", "e"), ("manchester", "ee"), ("mantel", "ə"),
+    ("mapel", "ə"), ("maret", "ə"), ("marsekal", "ə"), ("mater", "e"), ("material", "e"), ("mebel", "eə"),
+    ("medan", "e"), ("medias", "e"), ("mediator", "e"), ("medina", "e"), ("medis", "e"), ("mega", "e"), ("megawati", "e"), ("meja", "e"),
+    ("mekah", "e"), ("mekkah", "e"), ("meksiko", "e"), ("memang", "e"), ("memberes", "əee"), ("meme", "ee"), ("mene", "əə"),
+    ("menel", "əə"), ("mengaktif", "ə"), ("mengedar", "əe"), ("mengejek", "əəə"), ("mengemb", "əə"), ("menghafal", "ə"), ("menghela", "əe"),
+    ("menghemat", "əe"), ("mengklarifikas", "ə"), ("menkes", "əə"), ("mental", "e"), ("mentok", "e"), ("mentor", "e"), ("menu", "e"),
+    ("menyeret", "əee"), ("merah", "e"), ("merauke", "ee"), ("merek", "eə"), ("merkur", "e"), ("mesir", "ə"), ("mesjid", "ə"),
+    ("meski", "ə"), ("meskipun", "ə"), ("mesra", "ə"), ("mesta", "ə"), ("mesti", "ə"), ("met", "ə"), ("metabolisme", "eə"),
+    ("metafora", "ə"), ("metana", "e"), ("meter", "eə"), ("metode", "ee"), ("minimarket", "ə"), ("mode", "ə"), ("molekul", "e"),
+    ("momen", "ə"), ("momentum", "e"), ("negosias", "e"), ("nempel", "ee"), ("nenek", "ee"), ("nepal", "e"), ("netra", "ə"),
+    ("nikel", "ə"), ("nirkabel", "ə"), ("november", "eə"), ("obesitas", "e"), ("observasi", "ə"), ("orde", "ə"), ("otoriter", "e"),
+    ("oven", "ə"), ("overdosis", "ə"), ("palembang", "e"), ("pamer", "e"), ("pandem", "e"), ("panger", "e"), ("paramedis", "e"),
+    ("parameter", "eə"), ("parlemen", "əe"), ("partikel", "ə"), ("pecel", "əə"), ("peci", "e"), ("peda", "e"), ("pedal", "e"),
+    ("pede", "ee"), ("pedesa", "əe"), ("peka", "e"), ("pelat", "e"), ("peleset", "əee"), ("pelet", "ee"), ("pemprov", "ə"), ("pena", "e"),
+    ("penalt", "e"), ("pencet", "əə"), ("pende", "ee"), ("pendek", "ee"), ("penetrasi", "eə"), ("pengedar", "əe"), ("pengen", "ee"),
+    ("penggeledah", "əəe"), ("pengin", "e"), ("penguin", "e"), ("penis", "e"), ("pensil", "e"), ("perak", "e"), ("perancis", "ə"),
+    ("perang", "ə"), ("peron", "e"), ("persik", "e"), ("peru", "e"), ("pesimis", "e"), ("peta", "e"), ("petak", "e"), ("petrokimia", "ə"),
+    ("petrus", "ə"), ("peziarah", "ə"), ("pike", "ə"), ("piksel", "ə"), ("polimer", "e"), ("ponpes", "ə"),
+    ("portabel", "ə"), ("pose", "ə"), ("preferens", "eəe"), ("prem", "ə"), ("premier", "ee"), ("presentas", "ee"), ("primer", "e"),
+    ("problem", "e"), ("proses", "e"), ("proyektil", "ə"), ("puskesmas", "ə"), ("ransel", "ə"), ("real", "e"), ("redaksi", "ə"),
+    ("referensi", "eəe"), ("region", "e"), ("regional", "e"), ("register", "eə"), ("regulator", "e"), ("reguler", "ee"), ("reka", "e"),
+    ("rekening", "eə"), ("rekomendas", "ee"), ("rekonsilias", "e"), ("rekonstruks", "e"), ("rekor", "e"), ("rekrutmen", "eə"),
+    ("reksa", "ə"), ("rela", "e"), ("relaksas", "e"), ("relas", "e"), ("relaw", "e"), ("relev", "eə"), ("reli", "e"), ("relokas", "e"),
+    ("remeh", "ee"), ("remis", "e"), ("rentet", "əə"), ("reparas", "e"), ("republik", "e"), ("reputas", "e"),
+    ("reseptor", "ee"), ("reservas", "əə"), ("reserve", "əeə"), ("reses", "ee"), ("residen", "ee"), ("residu", "e"), ("resimen", "ee"),
+    ("resistens", "ee"), ("resmi", "ə"), ("resume", "ee"), ("reta", "e"), ("retail", "e"), ("retina", "e"), ("retorika", "e"),
+    ("revolusioner", "ee"), ("rezek", "əə"), ("rezeki", "əə"), ("ribet", "ə"), ("sampel", "ə"), ("sebelas", "əə"), ("sedekah", "əə"),
+    ("segel", "eə"), ("sekjen", "eə"), ("sekrup", "ə"), ("sekte", "eə"), ("sela", "e"), ("selandia", "e"),
+    ("selesa", "əe"), ("selsius", "e"), ("semarang", "ə"), ("semest", "əə"), ("sempet", "əə"), ("senat", "e"), ("sendok", "e"),
+    ("senegal", "ee"), ("sengketa", "əe"), ("sensas", "e"), ("sense", "ee"), ("sensei", "ee"), ("sensus", "e"), ("senter", "eə"),
+    ("sentra", "e"), ("sentral", "e"), ("sepele", "əee"), ("september", "eeə"), ("sera", "e"), ("serak", "e"), ("serbia", "e"),
+    ("seri", "e"), ("serius", "e"), ("sero", "e"), ("serum", "e"), ("sesi", "e"), ("setan", "e"), ("sewa", "e"),
+    ("simpel", "ə"), ("sinerg", "e"), ("singel", "ə"), ("sintesis", "e"), ("spektakuler", "ee"), ("stempel", "eə"), ("strateg", "e"),
+    ("strategis", "e"), ("subyek", "ə"), ("sukarela", "e"), ("sukarelaw", "e"), ("sulsel", "ə"), ("sumsel", "ə"), ("supervis", "ə"),
+    ("suplemen", "əe"), ("suvenir", "ə"), ("swedia", "e"), ("tabel", "ə"), ("talenta", "e"), ("tangsel", "ə"), ("tante", "ə"),
+    ("tarekat", "e"), ("tega", "e"), ("tegal", "e"), ("tekad", "e"), ("teko", "e"), ("telegram", "ee"), ("telekomunikas", "ee"),
+    ("telepat", "ee"), ("telepon", "ee"), ("teleskop", "ee"), ("telkom", "e"), ("telpon", "e"), ("tema", "e"), ("tembok", "e"),
+    ("tempe", "ee"), ("temperamen", "eəe"), ("temperatur", "eə"), ("tempo", "e"), ("tenda", "e"), ("tender", "eə"), ("tengger", "ee"),
+    ("tengok", "e"), ("tenis", "e"), ("tensi", "e"), ("tentakel", "eə"), ("terkes", "əə"), ("termal", "e"), ("terong", "e"), ("teror", "e"),
+    ("tesis", "e"), ("tetes", "ee"), ("titel", "ə"), ("token", "ə"), ("traged", "e"), ("tumpeng", "ə"), ("universal", "ə"),
+    ("universitas", "ə"), ("variabel", "ə"), ("venezuela", "ee"), ("vertikal", "ə"), ("vietnam", "e"), ("visioner", "e"), ("volume", "ə"),
+    ("wastafel", "ə"), ("wedang", "e"), ("wet", "ə"), ("wewenang", "əə"), ("wikipedia", "e"), ("wortel", "ə"), ("yerusalem", "ee"),
+    ("yesus", "e"), ("yohanes", "ə"),
 ];
 
 fn is_vowel(c: u8) -> bool {
@@ -720,6 +729,18 @@ fn listed(key: &[u8], own: Stems) -> Option<&'static str> {
     [own, E_TABLE].iter().find_map(|t| Some(t[t.binary_search_by(|&(k, _)| k.as_bytes().cmp(key)).ok()?].1))
 }
 
+/// Rarer words, whole and in Indonesian only: data/id_e.tsv (tools/id_e.py), `ə` written `@`.
+fn dictionary(key: &[u8]) -> Option<&'static str> {
+    static T: std::sync::OnceLock<std::collections::HashMap<&'static [u8], String>> = std::sync::OnceLock::new();
+    let t = T.get_or_init(|| {
+        if std::env::var_os("POLYG2P_ID_E").is_some_and(|v| v == "0") {
+            return Default::default();
+        }
+        include_str!("../data/id_e.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).map(|(w, p)| (w.as_bytes(), p.replace('@', "ə"))).collect()
+    });
+    t.get(key).map(String::as_str)
+}
+
 /// For each byte of `w`: true where a written `e` is schwa (other bytes false).
 fn e_pattern(w: &[u8], own: Stems) -> Vec<bool> {
     let mut schwa = vec![false; w.len()];
@@ -731,7 +752,7 @@ fn e_pattern(w: &[u8], own: Stems) -> Vec<bool> {
     let mut exact = Vec::with_capacity(w.len() + 1);
     exact.push(b'=');
     exact.extend_from_slice(w);
-    if let Some(p) = listed(&exact, own) {
+    if let Some(p) = listed(&exact, own).or_else(|| dictionary(w).filter(|_| own.is_empty())) {
         let pat: Vec<bool> = p.chars().map(|c| c == 'ə').collect();
         if pat.len() == es.len() {
             for (&i, &s) in es.iter().zip(&pat) {
@@ -856,7 +877,9 @@ fn realize(w: &[u8], schwa: &[bool], stress: Stress) -> String {
                 }
                 ph.push(c("b"));
             }
-            // c before a stop, a nasal or s is k: names only (Auckland, Rockhampton); cr, cl are tʃ (kinclong)
+            // names: cl, cr are kl, kr (Clara, Cristiano; not after n: kinclong, muncrat)
+            b'c' if matches!(nx, b'l' | b'r') && (i == 0 || w[i - 1] != b'n') => ph.push(c("k")),
+            // c before a stop, a nasal or s is k: names only (Auckland, Rockhampton)
             b'c' if matches!(nx, b'b' | b'c' | b'd' | b'f' | b'g' | b'j' | b'k' | b'm' | b'n' | b'p' | b'q' | b's' | b't' | b'v' | b'z') && w.iter().any(|&x| is_vowel(x)) => {
                 if nx == b'k' {
                     i += 1;
@@ -1073,6 +1096,28 @@ pub fn symbol(c: char) -> Option<&'static str> {
 #[cfg(test)]
 mod tests {
     use super::{cardinal, word};
+
+    /// Stems of the e table and names written with c.
+    #[test]
+    fn stems_and_names() {
+        for (w, p) in [
+            ("kabel", "kˈabəl"),
+            ("komentar", "komˈɛntar"),
+            ("rekor", "rˈɛkɔr"),
+            ("departemen", "dəpartəmˈɛn"),
+            ("referensi", "rɛfərˈɛnsi"),
+            ("konferensi", "konfərˈɛnsi"),
+            ("america", "ˌamɛrˈika"),
+            ("barcelona", "bˌarsɛlˈona"),
+            ("mexico", "mɛksˈiko"),
+            ("jessica", "dʒəsˈika"),
+            ("cristiano", "krˌistiˈano"),
+            ("kinclong", "kˈintʃloŋ"),
+            ("clara", "klˈara"),
+        ] {
+            assert_eq!(word(w), p, "{w}");
+        }
+    }
 
     #[test]
     fn consonants_and_digraphs() {

@@ -168,3 +168,15 @@ Speed: 20k words in 0.04 s (CLI, single core).
 
 - `data/english_loans.txt` (563 words written by hand: names, computers, music, food, sport) keep their English sounds, with the endings of the language: `John` ʤˈon, `jobul` ʤˈobul, `chipsuri`; not `face`, `pace`. A word that is also a word of the
   language is left out.
+
+## 2027-01-01: words, short forms and loans
+
+- Stress of infinitives, simple perfects, nouns in *-iu* and 700 more words and families, checked against dexonline (check only).
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (7,202; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 98.8% | 96.3% |
+| now | 98.8% | 96.3% |

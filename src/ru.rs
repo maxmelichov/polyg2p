@@ -126,15 +126,15 @@ const EXCEPTIONS: &[(&str, &str)] = &[
 ];
 const HARD_STEMS: &[(&str, &str)] = &[
     ("тест", "Tест"), ("отел", "оTел"), ("модел", "моDел"), ("компьютер", "компьюTер"),
-    ("интернет", "инTерNет"), ("теннис", "Tенис"), ("темп", "Tемп"), ("проект", "проЭкт"),
+    ("интернет", "инTерNет"), ("теннис", "Tенис"), ("темперам", "темперам"), ("температ", "температ"), ("темп", "Tемп"), ("детект", "DеTект"),
     ("энерги", "ƐNерги"), ("фонетик", "фоNетик"), ("генетик", "геNетик"), ("свитер", "свиTер"),
-    ("бутерброд", "буTерброд"), ("детектив", "деTекTив"), ("шедевр", "шеDевр"), ("тенденци", "TенDенци"),
+    ("бутерброд", "буTерброд"), ("шедевр", "шеDевр"), ("тенденци", "TенDенци"),
     ("фортепиано", "форTепиано"), ("стенд", "сTенд"), ("шрапнел", "шрапNел"), ("модерн", "моDерн"),
-    ("бизнес", "бизNес"), ("денди", "Dенди"), ("тенор", "Tенор"), ("эстет", "эсTет"),
+    ("бизнес", "бизNес"), ("индекс", "инDекс"), ("кодекс", "коDекс"), ("дельт", "Dельт"), ("метрополитен", "метрополиTен"), ("бренд", "бRенд"), ("эссе", "эсSе"), ("коктейл", "кокTейл"), ("денди", "Dенди"), ("эстет", "эсTет"),
     ("синтез", "синTез"), ("ателье", "аTелье"), ("протез", "проTез"),
 ];
 const OGO_KEEP_G: &[&str] = &[
-    "благо", "дорого", "итого", "много", "недорого", "немного", "нестрого", "ого",
+    "благо", "дорого", "итого", "много", "намного", "недорого", "немного", "ненамного", "нестрого", "ого",
     "отлого", "пирого", "полого", "премного", "разлого", "строго", "убого",
 ];
 const OE_FULL: &[&str] = &["двое", "кое", "пятеро", "трое"];
@@ -142,10 +142,14 @@ const OE_FULL: &[&str] = &["двое", "кое", "пятеро", "трое"];
 const GEM_PREFIXES: &[&str] = &[
     "пред", "под", "над", "без", "бес", "раз", "рас", "воз", "вос", "от", "из", "ис", "вз", "вс", "об", "в", "с",
 ];
-const CLUSTERS: &[(&str, &str)] = &[("стн", "сн"), ("здн", "зн"), ("стл", "Ŝл"), ("лнц", "нц"), ("рдц", "рц"), ("рдч", "рч")];
+const CLUSTERS: &[(&str, &str)] = &[("стн", "сн"), ("здн", "зн"), ("стлив", "Ŝлив"), ("лнц", "нц"), ("рдц", "рц"), ("рдч", "рч"), ("рдсм", "рƬм"), ("горчичник", "горчишник"), ("помощник", "помошник"), ("помощниц", "помошниц"), ("двоечн", "двоешн"), ("прачечн", "прачешн"),
+    // sounds the Wiktionary development words drop: голландцы, истца; рентген, бюстгальтер, пастбище; спортсмен. The т of костлявый, растление, стлать is said
+    ("ндц", "нц"), ("нтц", "нц"), ("стц", "сц"), ("здц", "сц"), ("нтг", "нг"), ("стг", "сг"), ("стб", "сб"), ("ртсм", "рƬм"),
+    ("бухгалт", "буΓалт"), ("чж", "Д"), ("циент", "циЭнт"),
+];
 const AFFRICATE_SUBS: &[(&str, &str)] = &[
-    ("сч", "Щ"), ("зч", "Щ"), ("жч", "Щ"), ("тч", "Ч"), ("дч", "Ч"), ("тц", "Ц"), ("дц", "Ц"), ("дж", "Д"),
-    ("тш", "чш"), ("дш", "чш"), ("тщ", "чщ"), ("дщ", "чщ"), ("сж", "Ж"), ("зж", "Ж"), ("жж", "Ж"),
+    ("ссч", "Щ"), ("тсч", "чЩ"), ("дсч", "чЩ"), ("сч", "Щ"), ("зч", "Щ"), ("жч", "Щ"), ("тч", "Ч"), ("дч", "Ч"), ("тц", "Ц"), ("дц", "Ц"), ("дж", "Д"), ("тж", "Д"),
+    ("тш", "чш"), ("дш", "чш"), ("тщ", "чщ"), ("дщ", "чщ"), ("сщ", "Щ"), ("зщ", "Щ"), ("сж", "Ж"), ("зж", "Ж"), ("жж", "Ж"),
 ];
 const SOFT_ENDINGS: &[&str] = &["", "м", "х", "ми", "т", "ця", "Ця"];
 
@@ -197,6 +201,7 @@ fn base(c: char) -> Option<&'static str> {
         'Ж' => "ʐː",
         'Ш' => "ʂː",
         'Ƭ' => "ʦ",
+        'Γ' => "ɣ",
         'Ǳ' => "ʣ",
         'Ŝ' => "s",
         'Ç' => "ʦ",
@@ -251,6 +256,7 @@ fn voice(p: &'static str) -> &'static str {
         "f" => "v",
         "ʧ" => "ʤ",
         "ʦ" => "ʣ",
+        "x" => "ɣ",
         _ => p,
     }
 }
@@ -264,7 +270,7 @@ fn is_soft_sign(c: char) -> bool {
     matches!(c, 'е' | 'ё' | 'и' | 'ю' | 'я' | 'ь')
 }
 fn is_hard_only(c: char) -> bool {
-    matches!(c, 'B' | 'D' | 'F' | 'L' | 'M' | 'N' | 'P' | 'R' | 'S' | 'T' | 'V' | 'Z' | 'Ç' | 'Ś' | 'Ŝ' | 'Д' | 'Ж' | 'Ц' | 'Ш' | 'ж' | 'ц' | 'ш')
+    matches!(c, 'B' | 'D' | 'F' | 'L' | 'M' | 'N' | 'P' | 'R' | 'S' | 'T' | 'V' | 'Z' | 'Ç' | 'Γ' | 'Ś' | 'Ŝ' | 'Д' | 'Ж' | 'Ц' | 'Ш' | 'ж' | 'ц' | 'ш')
 }
 fn is_palatal(c: char) -> bool {
     matches!(c, 'ɕ' | 'Ч' | 'Щ' | 'й' | 'ч' | 'щ')
@@ -525,10 +531,13 @@ fn sub_tracking(s: &mut Vec<char>, stress: &mut Option<usize>, src: &str, dst: &
 fn rewrite(w: &[char], wstr: &str, mut stress: Option<usize>) -> (Vec<char>, Option<usize>, usize) {
     let mut s: Vec<char> = w.to_vec();
     for (stem, rep) in HARD_STEMS {
-        if match_at(&s, 0, stem) {
+        if match_at(&s, 0, stem) && !(*stem == "тест" && (wstr == "тесто" || ["я", "ь", "ю", "ем", "ев", "и", "ей", "ям"].contains(&&wstr["тест".len()..]))) {
             sub_tracking(&mut s, &mut stress, stem, rep, true);
             break;
         }
+    }
+    for (src, dst) in [("проект", "проЭкт"), ("проекц", "проЭкц"), ("риелт", "риЭлт")] {
+        sub_tracking(&mut s, &mut stress, src, dst, false);
     }
     if contains(&s, "чувств") || match_at(&s, 0, "здравств") {
         sub_tracking(&mut s, &mut stress, "вств", "ств", false);
@@ -590,6 +599,14 @@ fn rewrite(w: &[char], wstr: &str, mut stress: Option<usize>) -> (Vec<char>, Opt
     for i in 0..s.len() {
         if matches!(s[i], 'т' | 'д') && s.get(i + 1) == Some(&'з') {
             s[i] = 'Ǳ';
+        }
+    }
+    // the с after the prefix is heard: подсказать, отстать (by the Wiktionary development words)
+    for p in ["под", "от"] {
+        let k = p.chars().count();
+        if match_at(w, 0, p) && w.get(k) == Some(&'с') && w.get(k + 1).is_some_and(|&c| !is_vowel(c) && !matches!(c, 'ь' | 'ъ' | 'ч')) && s.get(k - 1) == Some(&'Ƭ') && s.get(k) != Some(&'с') {
+            s.insert(k, 'с');
+            stress = stress.map(|x| if x >= k { x + 1 } else { x });
         }
     }
     let mut prefix_len = 0;
@@ -815,7 +832,8 @@ fn vowel(c0: char, stressed: bool, rel: Option<isize>, left: Left, left_raw: Lef
             return if c == 'е' || pre { Y } else { SCHWA };
         }
         if pre {
-            return II;
+            // only the numeral of a compound keeps an unstressed ё: трёхлетний (by the Wiktionary development words)
+            return if c == 'ё' { OE } else { II };
         }
         if c == 'е' && fin {
             if i > 0 && s[i - 1] == 'о' && !OE_FULL.iter().any(|x| eq_str(s, x)) {
@@ -840,9 +858,7 @@ fn voicing(segs: &mut [Seg]) {
                 None => sg.p = devoice(sg.p),
                 Some((Kind::C, fp)) if is_obstruent(fp) => {
                     if is_voicing_trigger(fp) {
-                        if !matches!(sg.p, "ʦ" | "ʧ" | "x") {
-                            sg.p = voice(sg.p);
-                        }
+                        sg.p = voice(sg.p);
                     } else if fp != "v" {
                         sg.p = devoice(sg.p);
                         if sg.letter == 'г' && matches!(fp, "k" | "ʧ" | "ʧː") {
@@ -1479,11 +1495,27 @@ fn py_split(s: &str) -> Vec<String> {
 // the sentence pipeline
 // ===========================================================================
 
-const YO_LITERARY_E: &[&str] = &["далеко", "недалеко"];
+const YO_LITERARY_E: &[&str] = &["далеко", "недалеко", "узнаешь", "узнаем"];
+/// Words whose stressed е is always ё (колёса, щёки, Фёдор), in the spelling with ё: where the stress comes to stand on that letter it is ё.
+/// The other forms of one spelling keep theirs (четыре колеса́, щеки́). Real pairs (все, небо, королев, запрет) are not here.
+const YO_ONLY: &str = "колёса щёки пчёлы вёрсты свёкла свёклу свёклы медсёстры алёна алёны алёне алёну фёдор фёдору фёдоров хрущёв хрущёва пугачёв пугачёва пугачёву пугачёвой \
+соловьёв соловьёва соловьёву соловьёвым киселёв пономарёв пономарёва аксёнов аксёнова муравьёва карасёв карасёва чернышёв селезнёва сычёв сычёва дегтярёв потёмкин артёменко алёхина \
+алёшин алёшина алфёров терёхин парфёнов найдёнов рублёва могилёв могилёва могилёве могилёвский могилёвские могилёвская шахтёрск артёмовск лёха лёня стёпа тёрнер тёрнера кёртис \
+кёльне гётце ружьё копьё житьё мытьё шитьё нытьё литьё старьё враньё дитё остриё разъём простынёй роднёй фигнёй болтовнёй ступнёй манёвр манёвра манёвры манёвров манёврах манёвром \
+новорождённый новорождённые новорождённого новорождённых лётный лётная лётного лётные вишнёвый молодёжка пересёк клёво оценён разделён шофёр";
+
+/// `w` (marked with a + before its stressed vowel) with ё, if it is one of [`YO_ONLY`] and the stress is on that letter.
+fn with_yo(w: String) -> String {
+    static WORDS: std::sync::OnceLock<HashMap<String, &'static str>> = std::sync::OnceLock::new();
+    let Some(at) = w.find("+е") else { return w };
+    let words = WORDS.get_or_init(|| YO_ONLY.split_whitespace().map(|y| (y.replace('ё', "е"), y)).collect());
+    let yo = format!("{}ё{}", &w[..at], &w[at + "+е".len()..]);
+    if words.get(&w.replace('+', "")).is_some_and(|y| *y == yo) { w.replacen("+е", "+ё", 1) } else { w }
+}
 /// Words whose last е is ё, whatever the sentence.
-const YO_ALWAYS: &[&str] = &["полет", "подъем", "объем", "козел", "наем", "съем", "заем"];
+const YO_ALWAYS: &[&str] = &["шофер", "полет", "подъем", "объем", "козел", "наем", "съем", "заем"];
 /// Nouns that are far more often the form in ё, where the sentence is too short to tell (Звезды сияют).
-const YO_ALONE: &[&str] = &["звезды", "слезы", "сестры", "жены", "белье", "жилье", "сырье", "чутье", "питье"];
+const YO_ALONE: &[&str] = &["звезды", "слезы", "сестры", "жены", "белье", "жилье", "сырье", "чутье", "питье", "берет", "осел", "поем", "сует"];
 
 fn is_ru_vowel(c: char) -> bool {
     matches!(c, 'а' | 'е' | 'ё' | 'и' | 'о' | 'у' | 'ы' | 'э' | 'ю' | 'я')
@@ -1905,9 +1937,41 @@ impl Russian {
         Some(nv.saturating_sub(2)) // penultimate
     }
 
+    /// The adverbial participles and the past active participle no dictionary lists have the stress of the infinitive:
+    /// контроли́ровать контроли́ровавши, привлека́ть привлека́в, отвлека́ть отвлека́я (by the Wiktionary development words).
+    fn from_infinitive(&self, w: &str) -> Option<usize> {
+        const ENDS: &[&str] = &["в", "вши", "вшись", "вший", "вшая", "вшее", "вшие", "вшего", "вшему", "вшим", "вшем", "вшей", "вшую", "вших", "вшими"];
+        let plain = w.strip_suffix("ся").unwrap_or(w);
+        let stem = ENDS.iter().find_map(|e| plain.strip_suffix(e)).or_else(|| plain.strip_suffix('я').filter(|s| s.ends_with(['а', 'я'])))?;
+        if !stem.ends_with(['а', 'я', 'и', 'е', 'у', 'ы']) {
+            return None;
+        }
+        let k = [format!("{stem}ть"), format!("{stem}ться")].iter().find_map(|v| self.acc.int(v))?;
+        usize::try_from(k).ok().filter(|&k| k < vowel_offsets(stem).len())
+    }
+
+    /// трёхлетний, четырёхугольник: the ё of the numeral has no main stress in a compound; it stands where двухлетний has it (by the Wiktionary development words).
+    fn after_three(&self, w: &str, vs: &[usize]) -> Option<usize> {
+        let at = w.find("трёх").or_else(|| w.find("тырёх"))?;
+        let rest = &w[at..][w[at..].find('х')? + 'х'.len_utf8()..];
+        let n = vowel_offsets(rest).len();
+        if n == 0 || rest.contains('ё') || rest.starts_with('о') && n == 1 {
+            return None;
+        }
+        let from_end = |k: &str| Some(vowel_offsets(k).len() as i64 - self.acc.int(k)?);
+        let e = [format!("трех{rest}"), format!("двух{rest}"), format!("пяти{rest}"), rest.to_string()].iter().find_map(|k| from_end(k).filter(|&e| 0 < e && e <= n as i64));
+        let e = e.unwrap_or_else(|| self.suffix_stress(rest).map_or(1, |k| (n - k) as i64));
+        vs.get(vs.len() - e as usize).copied()
+    }
+
     /// The '+'-accented word and the tier that gave it, after Python's `_stress_word`; for a stress homograph also the forms the
     /// sentence chooses from (two or more, else none). `yo`: the sentence reads ё.
     fn stress_word(&self, tok: &str, yo: bool) -> (String, &'static str, Vec<String>) {
+        let (w, tier, forms) = self.stress_as_listed(tok, yo);
+        (with_yo(w), tier, forms.into_iter().map(with_yo).collect())
+    }
+
+    fn stress_as_listed(&self, tok: &str, yo: bool) -> (String, &'static str, Vec<String>) {
         let mut w: String = tok.to_string();
         let no_yo = !w.contains('ё');
         if let Some(i) = w.rfind('е').filter(|_| YO_ALWAYS.contains(&tok)) {
@@ -1924,6 +1988,7 @@ impl Russian {
             return (w, "novowel", Vec::new());
         }
         if let Some(i) = w.rfind('ё') {
+            let i = self.after_three(&w, &vs).unwrap_or(i);
             return (insert_plus(&w, i), "yo", Vec::new());
         }
         if vs.len() == 1 {
@@ -1981,7 +2046,7 @@ impl Russian {
         let (mut acc, mut tier, hyps) = self.stress_word(tok, false);
         if tier == "ood" {
             let vs = vowel_offsets(tok);
-            (acc, tier) = match self.suffix_stress(tok) {
+            (acc, tier) = match self.from_infinitive(tok).or_else(|| self.suffix_stress(tok)) {
                 // the numeral 1, not the god Odin: without a lexicon the guess is wrong
                 _ if tok == "один" => (insert_plus(tok, vs[1]), "dict"),
                 Some(k) if !vs.is_empty() => (insert_plus(tok, vs[k]), "ood-suffix"),

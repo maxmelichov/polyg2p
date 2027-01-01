@@ -2,6 +2,7 @@
 
 usage: uk_hrinchenko.py fetch pages.jsonl      the proofread pages of Ukrainian Wikisource
        uk_hrinchenko.py build pages.jsonl all.tsv [text.txt]      every form, 670,000 of them
+       uk_hrinchenko.py forms all.tsv > data/uk_hrinchenko_forms.tsv      all forms but MODERN, by stem (run by tools/count_tables.py)
        uk_hrinchenko.py rows all.tsv g2p text... > data/uk_hrinchenko.tsv      with that table empty in g2p; text: plain sentences
 
 The dictionary is in the public domain: published before 1931, its editor died in 1910 (the licence tag of
@@ -10,7 +11,8 @@ grammatical label and the accented endings printed after the headword (вода�
 examples. The other forms are inflected here, and only where the accent follows from what is printed: a plural that may move the
 accent (жі́нка, жінки́) is left out. A form that gets two accents is left out too.
 
-`rows` keeps the forms that occur in modern text (Tatoeba, Common Voice) and for which the ending statistics (uk_stem.tsv,
+`forms` writes them all; only the words of MODERN are left out. Nothing else decides about a row: no other dictionary is looked at.
+`rows` is older and keeps the forms that occur in modern text (Tatoeba, Common Voice) and for which the ending statistics (uk_stem.tsv,
 uk_suffix.tsv: counts over Wiktionary) give another stress. A row is therefore a contradiction between 1907-1909 and those
 statistics, and either may be wrong. Left out:
 - words of the lists CLOSED and COMMON of src/uk.rs, which are read first;
@@ -21,7 +23,7 @@ statistics, and either may be wrong. Left out:
 
 Wikisource has not yet proofread the pages from мертвець to the end of Н. text.txt is `pdftotext -layout` of the free text copy of
 the 1907-1909 edition, https://r2u.org.ua/main/dicts ("Поширюється безкоштовно. Виготовлення додаткових копій вітається."); its
-accented headwords are read where Wikisource lacks the word (2,400 of them; the two agree on 98.9 % of 18,000 common words).
+accented headwords are read where Wikisource lacks the word or its accent (2,466 of them; the two agree on 98.9 % of 18,000 common words).
 """
 import collections, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -101,15 +103,18 @@ def entries(pages):
 
 
 def text_copy(path, known):
-    """entries of the text copy whose headword is not in `known`"""
+    """entries of the text copy whose headword is not in `known`, the headwords that have their accent already"""
     x = open(path, encoding="utf8").read().replace("’", "'")
     w = "[а-яіїєґ'" + A + "]+"
     for l in re.sub(r"\n (?=\S)", " ", x).split("\n"):
         m = re.match("([А-ЯІЇЄҐ]" + w + "(?:, -?" + w + r"){0,3})[,.]? *(?:(?:сов|несов)\. в\.[^.]{0,60}?, )?(м|ж|с|гл|нар|мн)?\b", l)
         if m and A in m[1]:
             g = [p.strip(" -.").lower() for p in m[1].split(",")]
+            label = m[2] or ""
+            if len(g) > 1 and g[-1] in ("м", "ж", "с", "гл", "нар", "мн"):  # Мішо́к, -шка́, м.
+                label = g.pop()
             if plain(g[0]) not in known:
-                yield m[2] or "", [g]
+                yield label, [g]
 
 
 HARD = ("ий ого ому им ім а ої ій у ою е і их ими", 1)
@@ -279,7 +284,7 @@ def build(pages, out, text=None):
     n = collections.Counter()
     all_entries = list(entries(pages))
     if text:
-        all_entries += list(text_copy(text, {plain(g[0]) for _, groups in all_entries for g in groups}))
+        all_entries += list(text_copy(text, {plain(g[0]) for _, groups in all_entries for g in groups if mark(g[0]) is not None or nv(g[0]) < 2}))
     for label, groups in all_entries:
         for g in groups:
             w, k = plain(g[0]), mark(g[0])
@@ -385,5 +390,34 @@ def rows(tsv, g2p, *texts):
             print(f"{w}\t{lex[w]}")
 
 
+# what `forms` may cut off a word, besides -ся and -сь; any list will do, this one makes a small file
+ENDINGS = """а я о е є у ю и і ї ь й ом ем єм ою ею єю ові еві єві ам ям ами ями ах ях ів їв ей ий ій ого ому його йому ього ьому им ім їм их іх їх ими іми їми ої ьої ьою
+ти в ла ло ли вши ш мо те єш єте ємо ть ють еш ете емо уть иш ите имо ить ять ать їш їте їмо їть чи ючи учи ачи ячи йте іть імо""".split()
+
+
+def forms(tsv):
+    from test_words import uncounted
+
+    k = {}
+    for l in open(tsv, encoding="utf8"):
+        w, st = l.rstrip("\n").split("\t")[:2]
+        if not MODERN.match(w) and not uncounted(w):
+            k[w] = nv(w) - 1 - int(st)
+    ends = [e + r for e in [""] + ENDINGS for r in ("", "ся", "сь")]
+    cuts = lambda w: [w[: len(w) - len(e)] for e in ends if w.endswith(e) and len(w) - len(e) > 1]
+    n = collections.Counter((s, st) for w, st in k.items() for s in cuts(w))
+    of = collections.defaultdict(list)
+    for w, st in k.items():
+        s = max(cuts(w), key=lambda s: (n[s, st], len(s)))
+        of[s, st].append(w[len(s) :] or "-")
+    sets = {x: i for i, (x, _) in enumerate(collections.Counter(tuple(sorted(v)) for v in of.values()).most_common())}
+    print("# Every Ukrainian form with its stress from Borys Hrinchenko, Словарь української мови (Kyiv 1907-1909; reprint Berlin 1924), public domain: printed accents of the headwords and their endings, the other forms inflected from them by tools/uk_hrinchenko.py. No other source. Words whose stress has moved since 1909 are left out as far as they were noticed. First the sets of endings (- is none), an empty line, then stem<TAB>stressed vowel counted from the start of the word (0 = first)<TAB>number of the set, sorted.")
+    for x in sets:
+        print(*x)
+    print()
+    for (s, st), v in sorted(of.items()):
+        print(s, st, sets[tuple(sorted(v))], sep="\t")
+
+
 if __name__ == "__main__":
-    {"fetch": fetch, "build": build, "rows": rows}[sys.argv[1]](*sys.argv[2:])
+    {"fetch": fetch, "build": build, "rows": rows, "forms": forms}[sys.argv[1]](*sys.argv[2:])

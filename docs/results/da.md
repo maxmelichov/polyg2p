@@ -187,3 +187,66 @@ Articles, pronouns, prepositions, conjunctions and auxiliaries (`WEAK` in `src/d
 ## 2026-12-25: frequent words
 
 - `at` before an infinitive is `ʌ`; `podcast` has English sounds.
+
+## Two schemes in one list: the comparison of 2027-01-01
+
+WikiPron `dan_latn_narrow` mixes at least two ways of writing Danish, often in one word. In the narrower one `[e]` is the vowel of *læst*, which the other (and this package)
+writes `ɛ`; `[ɛː]` is the vowel of *male*, here `aː`. The old score counts such pairs as errors. `tools/da_schemes.py` rewrites the list's transcription, never our reading, by
+14 named mappings; a rewritten form is added and the old one stays. The old score stands beside the new one everywhere.
+
+Development words (sha256 % 5 != 0). The 440 "hard" words are common words the old score or a model disputed, so the figure on them is no accuracy of Danish.
+
+| | old | new |
+|---|---|---|
+| this package, all 5,711 words | 87.7% | **91.4%** |
+| espeak-ng 1.52, all 5,711 words | 11.8% | 12.6% |
+| this package, 440 hard words | 181 (41%) | **307 (70%)** |
+
+"Table" is "Comparison of transcription schemes" in https://en.wikipedia.org/wiki/Help:IPA/Danish, "Phonology" is https://en.wikipedia.org/wiki/Danish_phonology.
+The last column is how many of the 5,711 words only that mapping sets right.
+
+| name | the list's sign = ours | reason | words |
+|---|---|---|---|
+| `e` | short `e` = `ɛ` | Table, row *læst*. Only in a closed syllable spelled æ, or spelled e when a transcription of the word shows signs of the narrow scheme; never before ð, nor in be-, ge- | 21 |
+| `a` | `ɛː` = `aː` | Table, row *male*; only in words spelled with a | 11 |
+| `ae` | `eː` = `ɛː` | Table, row *mæle*; only in words spelled with æ | 6 |
+| `stop` | p t k without aspiration = b d ɡ | Table, rows *bål*, *dåse*, *gås*; Phonology: no contrast after s or at the end of a syllable | 31 |
+| `flap` | `ɾ` = `d` | Phonology: /d/ between vowels | 3 |
+| `syl` | syllabic ð l n m ŋ = ə and the consonant, in the order the spelling allows | Phonology, schwa assimilation | 41 |
+| `er` | `ʌ`, `ɒ̽` = `ɐ` | Table, row *fatter*; only in words spelled with r | 28 |
+| `aer` | `ɛ` = `æ` before the r-vowel | Table, row *bær* | 18 |
+| `vw` | `w` = `v` after a long vowel or stød before schwa; `ʊ` = `və`, `ɡə` | Phonology; only in words spelled with v (g) | 17 |
+| `glide` | final `ɪ`, `ʊ` = `j`, `w` | Table, rows *mig*, *hav* | 2 |
+| `typo` | `ɘ ɭ ɳ ɱ` = `ə l n m` | signs no scheme of the table has; a judgement, no page backs it | 20 |
+| `tj` | `tç`, `tˢj` = `tɕ` | Table, row *tjene* | 5 |
+| `nk` | `n` = `ŋ` before k, ɡ | Phonology | 3 |
+| `re` | `e` = `ɛ` after r | Table, row *brist* | 8 |
+
+Control: one sound of a word that counts as right was changed on purpose; the share that still counts as right shows what the comparison cannot see.
+
+| wrong on purpose | old | new | | wrong on purpose | old | new |
+|---|---|---|---|---|---|---|
+| ɛ for e | 1.8% | 2.9% | | w for v | 7.6% | 11.5% |
+| e for ɛ | 1.8% | 5.2% | | v for w | 2.2% | 4.6% |
+| eː for ɛː | 1.9% | 4.7% | | ðə for əð | 1.4% | **26.1%** |
+| ɛː for eː | 1.3% | 3.8% | | ə left out | 0.9% | 4.2% |
+| ɛː for aː | 2.4% | 6.4% | | p b, t d, k ɡ exchanged | 1.0% or less | 1.8% or less |
+| ɔ for o | 2.1% | 2.1% | | ə for ɐ, ɐ for ə | 0.3% or less | 0.2% or less |
+
+The order of ð and schwa is the one thing the new score hardly sees: `[ð̩]` in the list does not say it. Stress, stød and length are not compared, as before.
+
+Fifteen common words NST reads otherwise are now as udtaleordbog.dk has them (R. Schachtenhaufen, CC0 1.0; the vowels in our signs): *vove, vover, vovede, vovet, voves* with a long
+vowel, *slugt, slugte, slugten, saml, søndre, narko, snæver, snævert, bondegård, bryllup*. The same dictionary has *doktor*, *lektor* with a final ɒ, as NST; those stay.
+
+## 2027-01-01: words, short forms and loans
+
+- Checked frequent words after the NST lexicon (CC0); *-tor* as in *doktor*; loans.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+- The WikiPron fold counts several spellings of one Danish sound as different sounds, so a part of the misses is notation.
+
+WikiPron, development words (5,711; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 87.1% | 87.7% |
+| now | 87.5% | 87.9% |

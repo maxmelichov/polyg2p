@@ -204,6 +204,23 @@ const NIPPON: &[&str] = &["放送協会", "郵便", "郵政", "郵船", "維新�
 /// Nouns of an action with which 人 is ジン: not who does it, but who belongs to that world (Nomura 1977: 読書人).
 const JIN: &[&str] = &["生活", "組織", "読書", "放送", "報道", "出版", "教育", "経営", "研究", "創作", "表現", "旅行", "帰化", "渡来"];
 
+/// Kanji of a number.
+const NUMERALS: [char; 14] = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '百', '千', '万', '億'];
+
+/// What is open アク rather than ヒラク.
+const OPENS: &[&str] = &["店", "お店", "ドア", "戸", "窓", "扉", "門", "図書館", "銀行", "郵便局", "席", "穴", "蓋", "ふた", "フタ", "鍵", "カギ", "引き出し", "デパート", "スーパー", "レストラン", "箱", "瓶", "缶"];
+
+/// `data/ja_readings.tsv`: word -> reading, accent (none for a word that is inflected).
+fn whole() -> &'static std::collections::HashMap<&'static str, (&'static str, Option<i32>)> {
+    static T: std::sync::OnceLock<std::collections::HashMap<&'static str, (&'static str, Option<i32>)>> = std::sync::OnceLock::new();
+    T.get_or_init(|| {
+        include_str!("../data/ja_readings.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| {
+            let mut f = l.split('\t');
+            Some((f.next()?, (f.next()?, f.next()?.parse().ok())))
+        }).collect()
+    })
+}
+
 impl Japanese {
     /// Opens the dictionary in `dir` (`sys.dic`, `unk.dic`, `matrix.bin`, `char.bin`). The error names
     /// the directory or the files that are missing, or the file that is not a valid dictionary and why.
@@ -250,6 +267,8 @@ impl Japanese {
         let mut morphs = self.mecab.parse(t);
         self.split_hane(&mut morphs);
         self.choose_readings(t, &mut morphs);
+        self.whole_words(&mut morphs);
+        self.split_hito(&mut morphs);
         for m in morphs.iter_mut() {
             match m.surface.as_str() {
                 "日本" if NIPPON.iter().any(|n| t[m.begin..].strip_prefix("日本").is_some_and(|r| r.starts_with(n))) => self.set_reading(m, "ニッポン"),
@@ -260,6 +279,7 @@ impl Japanese {
             }
         }
         self.fix_suffixes(&mut morphs);
+        self.fix_alone(t, &mut morphs);
         morphs
     }
 
@@ -269,6 +289,131 @@ impl Japanese {
         let own = kind(&m.feature);
         if let Some((f, _)) = self.mecab.entries(&m.surface).into_iter().filter(|(f, _)| pron(f) == reading).min_by_key(|(f, c)| (kind(f) != own, *c)) {
             m.feature = f;
+        }
+    }
+
+    /// The words of `data/ja_readings.tsv`: 宮+殿 is 宮殿, 白髪 is シラガ.
+    fn whole_words(&self, morphs: &mut Vec<Morph>) {
+        let mut i = 0;
+        while i < morphs.len() {
+            let number = i > 0 && morphs[i - 1].feature.starts_with("名詞,数");
+            let mut word = String::new();
+            let mut found = None;
+            for j in i..morphs.len().min(i + 4) {
+                if j > i && morphs[j].begin != morphs[j - 1].begin + morphs[j - 1].surface.len() {
+                    break;
+                }
+                word.push_str(&morphs[j].surface);
+                // 三万人 is not 万人
+                if let Some(&(reading, accent)) = whole().get(word.as_str()).filter(|_| !(number && word.starts_with(NUMERALS))) {
+                    found = Some((j, word.clone(), reading, accent));
+                }
+            }
+            if let Some((j, word, reading, accent)) = found.filter(|(j, _, r, _)| *j > i || pron(&morphs[i].feature) != *r) {
+                let kind = morphs[j].feature.split(',').next().unwrap_or_default().to_string();
+                let entries = self.mecab.entries(&word);
+                let entry = entries.into_iter().filter(|(f, _)| pron(f) == reading).min_by_key(|(f, c)| (!f.starts_with(&kind), *c)).map(|e| e.0);
+                let feature = entry.or_else(|| {
+                    let size = reading.chars().filter(|c| !"ァィゥェォャュョヮ".contains(*c)).count() as i32;
+                    let rule = if accent? == 0 || accent? == size { "C2" } else { "C1" };
+                    Some(format!("名詞,一般,*,*,*,*,{word},{reading},{reading},{}/{size},{rule}", accent?))
+                });
+                if let Some(feature) = feature {
+                    let begin = morphs[i].begin;
+                    morphs.splice(i..=j, [Morph { surface: word, begin, feature }]);
+                }
+            }
+            i += 1;
+        }
+    }
+
+    /// 人がい+ない: the dictionary has 人がい (人外 ジンガイ) as a word; it is 人 が い.
+    fn split_hito(&self, morphs: &mut Vec<Morph>) {
+        let entry = |w: &str, kind: &str| self.mecab.entries(w).into_iter().filter(|(f, _)| f.starts_with(kind)).min_by_key(|e| e.1).map(|e| e.0);
+        let mut i = 0;
+        while i < morphs.len() {
+            if morphs[i].surface == "人がい" {
+                let verb = self.mecab.entries("い").into_iter().map(|e| e.0).find(|f| f.starts_with("動詞,自立") && f.split(',').nth(6) == Some("いる"));
+                if let (Some(hito), Some(ga), Some(iru)) = (entry("人", "名詞,一般"), entry("が", "助詞,格助詞"), verb) {
+                    let b = morphs[i].begin;
+                    let part = |s: &str, at: usize, feature: String| Morph { surface: s.into(), begin: b + at, feature };
+                    morphs.splice(i..=i, [part("人", 0, hito), part("が", "人".len(), ga), part("い", "人が".len(), iru)]);
+                }
+            }
+            i += 1;
+        }
+    }
+
+    /// A kanji that stands alone, as a word and not as part of a compound, has its native reading (好きな人 ヒト, not ジン), and
+    /// words whose reading follows from what is around them: 雨が降り フリ, お腹が空い スイ, 店が開い アイ, 筋が通っ トーッ.
+    fn fix_alone(&self, t: &str, morphs: &mut [Morph]) {
+        for i in 0..morphs.len() {
+            let (before, rest) = morphs.split_at_mut(i);
+            let Some((m, after)) = rest.split_first_mut() else { break };
+            let (p, pp) = (before.last(), before.iter().rev().nth(1));
+            let prev = p.map_or("", |p| p.surface.as_str());
+            let object = pp.map_or("", |p| p.surface.as_str());
+            let subject = matches!(prev, "が" | "は" | "も" | "の");
+            let follows = &t[m.begin + m.surface.len()..];
+            let is = |f: &str, kinds: &[&str]| kinds.iter().any(|k| f.starts_with(k));
+            let small = &["助詞", "助動詞", "記号"];
+            // nothing before it that it could be a suffix of
+            let open = p.is_none_or(|p| {
+                let f = &p.feature;
+                is(f, small) || is(f, &["連体詞", "接続詞", "感動詞", "副詞"]) || is(f, &["動詞", "形容詞"]) && !f.split(',').nth(5).unwrap_or_default().starts_with("連用")
+            });
+            let ends = after.first().is_none_or(|n| is(&n.feature, small));
+            // 明日家に, 今日雨が
+            let day = p.is_some_and(|p| p.feature.starts_with("名詞,副詞可能") || p.surface == "間");
+            let object_of = ["が", "は", "も", "を", "に", "で"].iter().any(|x| follows.starts_with(x));
+            let own = pron(&m.feature);
+            let reading = match (m.surface.as_str(), own.as_str()) {
+                ("人", "ジン" | "ニン") if open => "ヒト",
+                ("者", "シャ") if open => "モノ",
+                ("車", "シャ") if open || day => "クルマ",
+                ("車", "クルマ") if prev == "高級" => "シャ",
+                ("上", "ジョー") if open || matches!(prev, "つ" | "個" | "コ" | "歳" | "才") || prev.ends_with('つ') => "ウエ",
+                ("下", "カ") if open || matches!(prev, "つ" | "個" | "コ" | "歳" | "才") || prev.ends_with('つ') => "シタ",
+                ("山", "ザン" | "サン") if open => "ヤマ",
+                ("国", "コク") if open => "クニ",
+                ("後", "ゴ" | "コー") if open => "アト",
+                ("時", "ジ" | "ドキ") if open => "トキ",
+                ("君", "クン") if open || day => "キミ",
+                ("家", "カ") if (open || day) && ends => "イエ",
+                ("雨", "ウ") if ends => "アメ",
+                ("鳩", "バト") if open => "ハト",
+                ("的", "テキ") if open => "マト",
+                ("我", "ガ") if open => "ワレ",
+                ("米", "ベー") if prev == "お" || open && (object_of || follows.starts_with('の')) => "コメ",
+                ("腹", "ハラ") if prev == "お" => "ナカ",
+                ("金", "キン") if open && object_of => "カネ",
+                ("他", "タ") if open && ends && !matches!(prev, "その" | "の") => "ホカ",
+                ("角", "カク") if open && ends && !follows.starts_with("が") => "カド",
+                ("種", "タネ") if matches!(prev, "この" | "その" | "ある" | "あの") => "シュ",
+                ("風", "カゼ") if matches!(prev, "な" | "こんな" | "そんな" | "あんな" | "どんな" | "いう" | "こういう" | "そういう" | "どういう" | "ああいう") && (follows.starts_with("に") || follows.starts_with("な")) => "フー",
+                ("実", "ミ") if open && ["を言", "をいう", "をいえ", "のところ", "に"].iter().any(|x| follows.starts_with(x)) => "ジツ",
+                ("額", "ガク") if ["に汗", "に手", "にキス", "にしわ", "に皺", "に傷", "にくち", "に口", "の汗", "の傷"].iter().any(|x| follows.starts_with(x)) => "ヒタイ",
+                ("床", "ユカ") if ["につ", "に就", "に入", "に伏"].iter().any(|x| follows.starts_with(x)) => "トコ",
+                ("夜", "ヨル") if ["が明", "を徹", "を明か", "も更", "が更"].iter().any(|x| follows.starts_with(x)) => "ヨ",
+                ("間", "アイダ") if prev == "ぬ" => "マ",
+                ("年", "トシ") if open && follows.strip_prefix("に").is_some_and(|r| r.starts_with(NUMERALS) || r.starts_with(|c| ('０'..='９').contains(&c))) => "ネン",
+                ("辺", "アタリ") => "ヘン",
+                ("暇", "イトマ") if !follows.starts_with("を") => "ヒマ",
+                ("奴", "ヤッコ") => "ヤツ",
+                ("語", "カタリ") => "ゴ",
+                ("鯨", "ゲー") => "クジラ",
+                // 一日中, １年中
+                ("中", "チュー") if matches!(prev, "年" | "日" | "晩" | "夜") && object.ends_with(['一', '１']) => "ジュー",
+                ("手", "シュ") if p.is_some_and(|p| p.feature.starts_with("動詞")) => "テ",
+                ("今日", "キョー") if follows.starts_with("では") && !follows.starts_with("ではな") => "コンニチ",
+                (_, r) if r.starts_with("オ") && m.surface.starts_with('降') && subject && matches!(object, "雨" | "雪" | "大雨" | "小雨" | "みぞれ") => &r.replacen('オ', "フ", 1),
+                (_, r) if r.starts_with("ア") && m.surface.starts_with('空') && subject && matches!(object, "腹" | "お腹" | "おなか" | "小腹" | "道" | "電車" | "バス") => &r.replacen('ア', "ス", 1),
+                (_, r) if r.starts_with("ヒラ") && m.surface.starts_with('開') && subject && OPENS.contains(&object) => &r.replacen("ヒラ", "ア", 1),
+                (_, r) if r.starts_with("カヨ") && m.surface.starts_with('通') && subject && matches!(object, "筋" | "道" | "鉄道" | "電気" | "電流" | "話" | "説明" | "理屈" | "法案" | "議案" | "意見" | "論旨" | "意味" | "風") => &r.replacen("カヨ", "トー", 1),
+                (_, r) if r.starts_with("ハナ") && m.surface.starts_with('放') && ["てお", "とい", "とけ", "とこ"].iter().any(|x| follows.starts_with(x)) => &r.replacen("ハナ", "ホー", 1),
+                _ => continue,
+            };
+            self.set_reading(m, reading);
         }
     }
 
@@ -385,6 +530,10 @@ impl Japanese {
         njd.fix_readings();
         njd.set_accent_phrase();
         njd.join_accent_phrases();
+        let mut first = njd.clone();
+        first.fix_word_accents();
+        first.set_accent_type();
+        njd.set_phrases(&first.rephrase());
         njd.fix_word_accents();
         njd.set_accent_type();
         njd

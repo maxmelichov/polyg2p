@@ -15,6 +15,8 @@ use crate::zh::{Chinese, Item};
 const CLASSIFIERS: &str = "个啲度样种位本件条次间只边排轮阵句份场套类座张家部段日年支把块栋层架回篇首头课代期幅对双组批队群一两二三四五六七八九十几处头件班届集名项";
 /// Verbs whose 到 means that they succeed.
 const GET_VERBS: &str = "见听睇搵揾买收做攞捉感遇受接搞学影估谂拎摸闻赚追抢租借赢食得识";
+/// Verbs that 下 "a little" follows (睇下 tai2 haa5).
+const TRY_VERBS: &str = "睇试讲倾谂问听行坐玩食饮等休唞搵查学帮估谈见识揾度量摸揭练唱读写用做理搞撩";
 
 /// The Cantonese engine (needs `yue.lex` from the data directory).
 pub struct Cantonese {
@@ -43,6 +45,8 @@ impl Cantonese {
             if w.chars.len() != 1 {
                 continue;
             }
+            let prev_one = matches!(i.checked_sub(1).map(|p| &items[p]), Some(Item::Word(p)) if p.chars.len() == 1);
+            let clause_end = |x: Option<&Item>| !matches!(x, Some(Item::Word(_) | Item::Latin(_)));
             let r = match w.chars[0] {
                 // 呢 before a measure word or a number is "this", elsewhere the particle
                 '呢' if next.is_some_and(|c| CLASSIFIERS.contains(c)) => "ni1",
@@ -50,13 +54,43 @@ impl Cantonese {
                 // 到: "manage to" after a verb of perceiving or getting, else "arrive, until"
                 '到' if prev.is_some_and(|c| GET_VERBS.contains(c)) => "dou2",
                 '到' => "dou3",
+                // a verb and 下 "a little": 睇下, 試下
+                '下' if prev_one && prev.is_some_and(|c| TRY_VERBS.contains(c)) => "haa5",
+                // 叫咩話, 邊度話: "what did you say?"
+                '话' if clause_end(items.get(i + 1)) && prev.is_some_and(|c| "咩乜".contains(c)) => "waa2",
                 _ => continue,
             };
             if let (Some(s), Item::Word(w)) = (self.lex.syl(r), &mut items[i]) {
                 w.syl[0] = s;
             }
         }
+        self.mile(text, &mut items);
         items
+    }
+
+    /// 里 "mile", in names and in 鄰里 is lei5; 裡 裏 "inside" leoi5. The look-up has one simplified character for all of them, so the text
+    /// decides: 里 beside another traditional character or in a name (阿里, 里昂) is no "inside", but in 里面 里邊 里頭 it is.
+    fn mile(&self, text: &str, items: &mut [Item]) {
+        const INSIDE: &str = "面边邊头頭";
+        let c: Vec<char> = text.chars().collect();
+        let traditional = c.iter().any(|x| self.lex.only_traditional(*x));
+        let mut own = Vec::new();
+        for (i, x) in c.iter().enumerate().filter(|(_, x)| "里裡裏".contains(**x)) {
+            let next = c.get(i + 1).copied().unwrap_or(' ');
+            let name = i > 0 && "阿萬万千百公英海巴馬马米".contains(c[i - 1]) || "德斯昂程奥奧約约拉".contains(next);
+            own.push(*x == '里' && !INSIDE.contains(next) && (traditional || name));
+        }
+        let Some(lei) = self.lex.syl("lei5") else { return };
+        let at: Vec<(usize, usize)> = (0..items.len()).flat_map(|i| if let Item::Word(w) = &items[i] { (0..w.chars.len()).filter(|&k| w.chars[k] == '里').map(|k| (i, k)).collect() } else { Vec::new() }).collect();
+        // (a unit written out may add one of its own)
+        if at.len() != own.len() {
+            return;
+        }
+        for ((i, k), _) in at.into_iter().zip(own).filter(|x| x.1) {
+            if let Item::Word(w) = &mut items[i] {
+                w.syl[k] = lei;
+            }
+        }
     }
 
     /// Phonemes of `text`; `en` reads the Latin-script words.

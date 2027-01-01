@@ -265,7 +265,7 @@ pub fn abbrev(lang: Lang, key: &str) -> Option<&'static str> {
             ("n.v.t", "nie van toepassing"), ("vm", "voormiddag"), ("nm", "namiddag"), ("genl", "generaal"),
         ],
         // "Abreviacions", Generalitat de Catalunya, Direcció General de Política Lingüística
-        Lang::Ca => &[("srs", "senyors")],
+        Lang::Ca => &[("sr", "senyor"), ("sra", "senyora"), ("srs", "senyors"), ("sres", "senyores")],
         // the Esperanto Wikipedia, "Mallongigo"; d-ro, s-ro: `bare_abbrev`
         Lang::Eo => &[
             ("ktp", "kaj tiel plu"), ("k.t.p", "kaj tiel plu"), ("ekz", "ekzemple"), ("t.e", "tio estas"), ("t.n", "tiel nomata"), ("k.a", "kaj aliaj"),
@@ -433,7 +433,7 @@ pub fn is_title(lang: Lang, key: &str) -> bool {
         Lang::Lt => matches!(key, "dr" | "prof" | "doc" | "šv" | "kun"),
         Lang::Af => matches!(key, "dr" | "mnr" | "mev" | "genl"),
         Lang::Sl => matches!(key, "g" | "ga" | "dr" | "prof"),
-        Lang::Ca => matches!(key, "dr" | "srs"),
+        Lang::Ca => matches!(key, "dr" | "sr" | "sra" | "srs" | "sres"),
         Lang::Cs => matches!(key, "dr" | "ing" | "mgr" | "bc" | "prof"),
         Lang::Da => matches!(key, "dr" | "frk" | "prof"),
         Lang::Eo => matches!(key, "dr" | "prof"),

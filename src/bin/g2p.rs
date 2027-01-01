@@ -162,6 +162,10 @@ fn main() {
     if let Some(m @ ("zh-pinyin" | "zh-tw-pinyin" | "yue-jyutping" | "zh-segment")) = args.get(1).map(String::as_str) {
         return chinese_main(m, &args);
     }
+    if args.get(1).is_some_and(|a| a == "--counted-from") {
+        // tools/test_words.py asks before it scores test words
+        return print!("{}", include_str!("../../data/counted_from.txt"));
+    }
     if let Some(m) = args.get(1).filter(|m| m.starts_with("rules-")) {
         return rules_main(m, &args[2..]);
     }

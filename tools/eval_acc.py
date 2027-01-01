@@ -44,6 +44,7 @@ ESPEAK.update({"ko": "ko", "vi": "vi", "ka": "ka", "hy": "hy", "kk": "kk", "uz":
 # languages beyond the original four plug their collapse rules in as tools/collapse_<lang>.py (def collapse(s) -> s)
 import importlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import COUNTED, held_out, is_test, left_out, not_held_out
 
 
 def _plugin_raw(lang):
@@ -144,11 +145,15 @@ def load_gold(lang):
     g = collections.defaultdict(set)
     for line in open(os.path.join(SRC, GOLD[lang]), encoding="utf8"):
         w, p = line.rstrip("\n").split("\t")
-        g[unicodedata.normalize("NFC", w)].add(p)
+        w = unicodedata.normalize("NFC", w)
+        if not left_out(lang, w):
+            g[w].add(p)
     return g
 
 
 def ours(words, lang, data):
+    if not held_out(CLI, lang) and any(map(is_test, words)):
+        print(not_held_out(CLI, lang), file=sys.stderr)
     cmd = [CLI, lang] + (["--data", data] if data else [])
     out = subprocess.run(cmd, input="\n".join(words) + "\n", capture_output=True, text=True, check=True).stdout.split("\n")
     return [o.rstrip(".,!?;:") for o in out[: len(words)]]
@@ -249,6 +254,8 @@ def main():
     acc, per = score(words, po, gold, lang, weights)
     print(f"[{lang}] {kind} {a.label}")
     print(f"  polyg2p : word acc {acc:.1%}   PER {per:.1%}")
+    if lang in COUNTED:  # the other words are in the counts of every build
+        print("            " + ("held out for the test words among these only" if held_out(CLI, lang) else "not held out: its tables are counted from all these words"))
     if lang not in ESPEAK and not a.no_espeak:
         print(f"  espeak  : no espeak-ng voice mapped for '{lang}' (use --no-espeak to silence this)")
     elif not a.no_espeak:

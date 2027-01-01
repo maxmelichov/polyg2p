@@ -89,7 +89,7 @@ const LEX: &[(&str, &str)] = &[
     ("förr", "fˈœr"), ("förra", "fˈœra"), ("först", "fˈœʂt"), ("första", "fˈœʂta"), ("förste", "fˈœʂtə"),
     ("före", "fˈøːrə"), ("föra", "fˈøːra"), ("förde", "fˈøːrdə"), ("fört", "fˈøːrt"), ("för", "fˈøːr"),
     ("hört", "hˈøːrt"), ("kört", "ɕˈøːrt"), ("lärt", "lˈɛːrt"), ("rört", "rˈøːrt"), ("hårt", "hˈoːrt"),
-    ("lejon", "lˈeːjɔn"), ("kamera", "kˈɑːmɛra"), ("opera", "ˈuːpɛra"), ("resultat", "rɛsɵltˈɑːt"),
+    ("lejon", "lˈɛjɔn"), ("kamera", "kˈɑːmɛra"), ("opera", "ˈuːpɛra"), ("resultat", "rɛsɵltˈɑːt"),
     ("gammal", "ɡˈamal"), ("gamla", "ɡˈamla"), ("antal", "ˈantɑːl"), ("tiotal", "tˈiːʊtɑːl"),
     ("hundratal", "hˈɵndratɑːl"), ("tusental", "tˈʉsəntɑːl"), ("paket", "pakˈeːt"), ("raket", "rakˈeːt"),
     ("planet", "planˈeːt"), ("budget", "bˈɵdjɛt"), ("hotell", "hʊtˈɛl"), ("och", "ˈɔk"),
@@ -99,7 +99,7 @@ const LEX: &[(&str, &str)] = &[
     ("bo", "bˈuː"), ("bor", "bˈuːr"), ("bodde", "bˈʊdə"), ("bott", "bˈʊt"), ("dom", "dˈɔm"), ("kom", "kˈɔm"),
     ("komma", "kˈɔma"), ("kommer", "kˈɔmər"), ("hem", "hˈɛm"), ("hemma", "hˈɛma"), ("rum", "rˈɵm"),
     ("dum", "dˈɵm"), ("fram", "frˈam"), ("sam", "sˈam"), ("kam", "kˈam"), ("dam", "dˈɑːm"),
-    ("vän", "vˈɛn"), ("män", "mˈɛn"), ("mun", "mˈɵn"), ("nån", "nˈɔn"), ("nåt", "nˈɔt"), ("nåra", "nˈɔra"),
+    ("vän", "vˈɛn"), ("män", "mˈɛn"), ("mun", "mˈɵn"), ("nån", "nˈoːn"), ("nåt", "nˈɔt"), ("nåra", "nˈɔra"),
     ("energi", "ɛnɛrʃˈiː"), ("allergi", "alɛrʃˈiː"), ("kirurgi", "ɕɪrɵrʃˈiː"), ("orgel", "ˈɔrɡəl"),
     ("organ", "ɔrɡˈɑːn"), ("borgare", "bˈɔrjarə"), ("medborgare", "mˈeːdbɔrjarə"), ("sverige", "svˈɛrjə"),
     ("norge", "nˈɔrjə"), ("europa", "ɛʉrˈuːpa"), ("europeisk", "ɛʉrʊpˈeːɪsk"), ("eu", "ˈeːʉ"),
@@ -111,18 +111,18 @@ const LEX: &[(&str, &str)] = &[
     ("potential", "pʊtɛnsɪˈɑːl"), ("officiell", "ɔfɪsɪˈɛl"), ("aktie", "ˈaktsɪə"), ("aktier", "ˈaktsɪər"),
     ("nation", "nasxˈuːn"), ("station", "stasxˈuːn"), ("situation", "sɪtʉasxˈuːn"), ("version", "vɛʂˈuːn"),
     ("pension", "pansxˈuːn"), ("diskussion", "dɪskɵsxˈuːn"), ("mission", "mɪsxˈuːn"), ("vision", "vɪsxˈuːn"),
-    ("chef", "ʃˈeːf"), ("chefen", "ʃˈeːfən"), ("chans", "ʃˈans"), ("choklad", "ʃʊklˈɑːd"), ("check", "tʃˈɛk"),
+    ("chef", "ʃˈeːf"), ("chefen", "ʃˈeːfən"), ("chans", "sxˈaŋs"), ("choklad", "ʃʊklˈɑːd"), ("check", "tʃˈɛk"),
     ("chatt", "tʃˈat"), ("chips", "tʃˈɪps"), ("match", "mˈatʃ"), ("matchen", "mˈatʃən"), ("lunch", "lˈɵnʃ"),
     ("jobb", "jˈɔb"), ("jobba", "jˈɔba"), ("jobbar", "jˈɔbar"), ("jobbet", "jˈɔbət"), ("hopp", "hˈɔp"),
     ("hoppas", "hˈɔpas"), ("kopp", "kˈɔp"), ("lott", "lˈɔt"), ("bonde", "bˈʊndə"), ("bönder", "bˈœndər"),
-    ("juice", "jˈuːs"), ("jeans", "jˈiːns"), ("jazz", "jˈas"), ("jury", "jˈʉry"), ("sj", "ˈɛsjiː"),
+    ("juice", "jˈuːs"), ("jeans", "jˈiːns"), ("jazz", "jˈas"), ("jury", "jˈɵry"), ("sj", "ˈɛsjiː"),
     ("tjugo", "ɕˈʉɡʊ"), ("nio", "nˈiːʊ"), ("tio", "tˈiːʊ"), ("fyra", "fˈyːra"), ("sju", "sxˈʉ"), ("sex", "sˈɛks"),
     ("åtta", "ˈɔta"), ("elva", "ˈɛlva"), ("tolv", "tˈɔlv"), ("nitton", "nˈɪtɔn"), ("sjutton", "sxˈɵtɔn"),
     ("fjorton", "fjˈuːrtɔn"), ("tretton", "trˈɛtɔn"), ("femton", "fˈɛmtɔn"), ("sexton", "sˈɛkstɔn"),
     ("trettio", "trˈɛtɪʊ"), ("fyrtio", "fˈœrtɪʊ"), ("femtio", "fˈɛmtɪʊ"), ("sextio", "sˈɛkstɪʊ"),
     ("sjuttio", "sxˈɵtɪʊ"), ("åttio", "ˈɔtɪʊ"), ("nittio", "nˈɪtɪʊ"), ("hundra", "hˈɵndra"), ("tusen", "tˈʉsən"),
     ("två", "tvˈoː"), ("tre", "trˈeː"), ("fem", "fˈɛm"), ("noll", "nˈɔl"), ("procent", "prʊsˈɛnt"),
-    ("dollar", "dˈɔlar"), ("euro", "ˈɛʉrʊ"), ("pund", "pˈɵnd"), ("grader", "ɡrˈɑːdər"), ("snabela", "snˈɑːbəlˌɑː"),
+    ("dollar", "dˈɔlar"), ("euro", "ˈɛvrʊ"), ("pund", "pˈɵnd"), ("grader", "ɡrˈɑːdər"), ("snabela", "snˈɑːbəlˌɑː"),
     ("plus", "plˈɵs"), ("minus", "mˈiːnɵs"), ("lika", "lˈiːka"), ("kronor", "krˈuːnʊr"), ("krona", "krˈuːna"),
     ("öre", "ˈøːrə"), ("ja", "jˈɑː"), ("nej", "nˈɛj"), ("hej", "hˈɛj"), ("tack", "tˈak"), ("bara", "bˈɑːra"),
     ("måste", "mˈɔstə"), ("vill", "vˈɪl"), ("ville", "vˈɪlə"), ("skulle", "skˈɵlə"), ("kunde", "kˈɵndə"),
@@ -172,7 +172,7 @@ const LEX: &[(&str, &str)] = &[
     ("usa", "ˌʉɛsˈɑː"), ("amerika", "amˈeːrɪka"), ("afrika", "ˈɑːfrɪka"), ("asien", "ˈɑːsɪən"),
     ("ryssland", "rˈysland"), ("frankrike", "frˈaŋkrɪkə"), ("spanien", "spˈɑːnɪən"), ("italien", "ɪtˈɑːlɪən"),
     ("london", "lˈɔndɔn"), ("paris", "parˈiːs"), ("berlin", "bɛrlˈiːn"), ("new", "njˈʉ"), ("york", "jˈɔrk"),
-    ("facebook", "fˈɛjsbʊk"), ("google", "ɡˈʉɡəl"), ("youtube", "jˈʉtjʉb"), ("twitter", "tvˈɪtər"),
+    ("facebook", "fˈɛjsbʊk"), ("google", "ɡˈuːɡəl"), ("youtube", "jˈʉtjʉb"), ("twitter", "tvˈɪtər"),
     ("internet", "ˈɪntərnɛt"), ("mail", "mˈɛjl"), ("online", "ˈɔnlajn"), ("team", "tˈiːm"), ("show", "ʃˈɔʊ"),
     ("design", "dɪsˈajn"), ("business", "bˈɪsnɪs"), ("ok", "ˌoːkˈɛj"), ("okej", "ˌoːkˈɛj"), ("hockey", "hˈɔkɪ"),
     ("whisky", "vˈɪskɪ"), ("weekend", "vˈiːkɛnd"), ("coach", "kˈoːtʃ"), ("baby", "bˈɛjbɪ"), ("hej", "hˈɛj"),
@@ -188,8 +188,8 @@ const LEX: &[(&str, &str)] = &[
     ("söndag", "sˈœndɑːɡ"), ("vecka", "vˈɛka"), ("veckan", "vˈɛkan"), ("veckor", "vˈɛkʊr"), ("månad", "mˈoːnad"),
     ("timme", "tˈɪmə"), ("timmar", "tˈɪmar"), ("minut", "mɪnˈʉt"), ("minuter", "mɪnˈʉtər"), ("sekund", "sɛkˈɵnd"),
     ("natt", "nˈat"), ("vinter", "vˈɪntər"), ("sommar", "sˈɔmar"), ("höst", "hˈœst"),
-    ("vår", "vˈoːr"), ("kväll", "kvˈɛl"), ("kvällen", "kvˈɛlən"), ("eftermiddag", "ˈɛftərmɪdɑːɡ"),
-    ("förmiddag", "fˈœrmɪdɑːɡ"), ("middag", "mˈɪdɑːɡ"), ("frukost", "frˈʉkɔst"), ("mat", "mˈɑːt"),
+    ("vår", "vˈoːr"), ("kväll", "kvˈɛl"), ("kvällen", "kvˈɛlən"), ("eftermiddag", "ˈɛftərmˌɪdaɡ"),
+    ("förmiddag", "fˈœrmɪdɑːɡ"), ("middag", "mˈɪdaɡ"), ("frukost", "frˈʉkɔst"), ("mat", "mˈɑːt"),
     ("kaffe", "kˈafə"), ("te", "tˈeː"), ("öl", "ˈøːl"), ("vin", "vˈiːn"), ("mjölk", "mjˈœlk"), ("bröd", "brˈøːd"),
     ("smör", "smˈœːr"), ("socker", "sˈɔkər"), ("salt", "sˈalt"), ("fisk", "fˈɪsk"), ("kyckling", "ɕˈyklɪŋ"),
     ("potatis", "pʊtˈɑːtɪs"), ("tomat", "tʊmˈɑːt"), ("banan", "banˈɑːn"), ("apelsin", "apɛlsˈiːn"),
@@ -216,7 +216,7 @@ const LEX: &[(&str, &str)] = &[
     ("fotboll", "fˈuːtbɔl"), ("boll", "bˈɔl"), ("bollen", "bˈɔlən"), ("sport", "spˈɔrt"), ("tennis", "tˈɛnɪs"),
     ("golf", "ɡˈɔlf"), ("sex", "sˈɛks"), ("text", "tˈɛkst"), ("texten", "tˈɛkstən"), ("exempel", "ɛksˈɛmpəl"),
     ("examen", "ɛksˈɑːmən"), ("extra", "ˈɛkstra"), ("taxi", "tˈaksɪ"), ("max", "mˈaks"), ("fax", "fˈaks"),
-    ("sex", "sˈɛks"), ("ex", "ˈɛks"), ("zon", "sˈoːn"), ("zoo", "sˈuː"), ("zink", "sˈɪŋk"), ("pizza", "pˈɪtsa"),
+    ("sex", "sˈɛks"), ("ex", "ˈɛks"), ("zon", "sˈuːn"), ("zoo", "sˈuː"), ("zink", "sˈɪŋk"), ("pizza", "pˈɪtsa"),
     ("jazz", "jˈas"), ("quiz", "kvˈɪs"), ("wc", "vˌeːsˈeː"), ("vd", "vˌeːdˈeː"), ("tv", "tˌeːvˈeː"),
     ("pc", "pˌeːsˈeː"), ("cd", "sˌeːdˈeː"), ("dvd", "dˌeːvˌeːdˈeː"), ("sms", "ˌɛsˌɛmˈɛs"), ("mm", "mˌɛmˈɛm"),
     ("kg", "kˈiːlʊ"), ("km", "kˌoːˈɛm"), ("cm", "sˌeːˈɛm"), ("kr", "krˈuːnʊr"), ("st", "stˈykən"),
@@ -247,7 +247,7 @@ const LEX: &[(&str, &str)] = &[
     ("kapitlet", "kapˈɪtlət"), ("person", "pɛʂˈuːn"), ("citron", "sɪtrˈuːn"), ("balkong", "balkˈɔŋ"), ("kalkon", "kalkˈuːn"),
     ("betong", "bɛtˈɔŋ"), ("kartong", "kartˈɔŋ"), ("salong", "salˈɔŋ"), ("patron", "patrˈuːn"), ("kanon", "kanˈuːn"),
     ("ozon", "ʊsˈoːn"), ("operation", "ʊpɛrasxˈuːn"), ("omelett", "ɔmɛlˈɛt"), ("oliv", "ʊlˈiːv"), ("oral", "ʊrˈɑːl"),
-    ("orange", "ʊrˈanʃ"), ("original", "ʊrɪɡɪnˈɑːl"), ("orient", "ʊrɪˈɛnt"), ("tango", "tˈaŋɡʊ"), ("mango", "mˈaŋɡʊ"),
+    ("orange", "ʊrˈaŋʃ"), ("original", "ʊrɪɡɪnˈɑːl"), ("orient", "ʊrɪˈɛnt"), ("tango", "tˈaŋɡʊ"), ("mango", "mˈaŋɡʊ"),
     ("sommaren", "sˈɔmarən"), ("vintern", "vˈɪntərn"), ("medlem", "mˈeːdlɛm"), ("medlemmar", "mˈeːdlɛmar"),
     ("vecka", "vˈɛka"), ("kväll", "kvˈɛl"), ("stad", "stˈɑːd"), ("staden", "stˈɑːdən"), ("städer", "stˈɛːdər"),
     ("land", "lˈand"), ("landet", "lˈandət"), ("länder", "lˈɛndər"), ("hand", "hˈand"), ("händer", "hˈɛndər"),
@@ -362,8 +362,8 @@ const LEX: &[(&str, &str)] = &[
     ("studera", "stɵdˈeːra"), ("studerar", "stɵdˈeːrar"), ("studerade", "stɵdˈeːradə"), ("studerat", "stɵdˈeːrat"),
     ("musik", "mɵsˈiːk"), ("musiken", "mɵsˈiːkən"), ("kultur", "kɵltˈʉr"), ("kulturen", "kɵltˈʉrən"),
     ("låtsas", "lˈɔsas"), ("alkohol", "alkʊhˈoːl"), ("yes", "jˈɛs"), ("allihopa", "alɪhˈuːpa"),
-    ("såvida", "soːvˈiːda"), ("moskva", "mˈʊskva"), ("slogs", "slˈuːks"), ("olle", "ˈʊlə"), ("journalistik", "ʃʊrnalɪstˈiːk"),
-    ("journalister", "ʃʊrnalˈɪstər"), ("journalisten", "ʃʊrnalˈɪstən"), ("arbets", "ˈarbeːts"), ("euro", "ˈɛʉrʊ"),
+    ("såvida", "soːvˈiːda"), ("moskva", "mɔskvˈɑː"), ("slogs", "slˈuːks"), ("olle", "ˈʊlə"), ("journalistik", "ʃʊrnalɪstˈiːk"),
+    ("journalister", "ʃʊrnalˈɪstər"), ("journalisten", "ʃʊrnalˈɪstən"), ("arbets", "ˈarbeːts"), ("euro", "ˈɛvrʊ"),
     ("med", "mˈeːd"), ("till", "tˈɪl"), ("mot", "mˈuːt"), ("när", "nˈɛːr"), ("här", "hˈɛːr"), ("där", "dˈɛːr"),
     ("vår", "vˈoːr"), ("hos", "hˈuːs"), ("ner", "nˈeːr"), ("ned", "nˈeːd"), ("upp", "ˈɵp"), ("in", "ˈɪn"), ("ut", "ˈʉt"),
     ("av", "ˈɑːv"), ("om", "ˈɔm"), ("över", "ˈøːvər"), ("under", "ˈɵndər"), ("efter", "ˈɛftər"), ("genom", "jˈeːnɔm"),
@@ -373,7 +373,7 @@ const LEX: &[(&str, &str)] = &[
     ("tredje", "trˈeːdjə"), ("period", "pɛrɪˈuːd"), ("check", "tʃˈɛk"), ("chips", "tʃˈɪps"), ("charlie", "tʃˈɑːlɪ"),
     ("gitarr", "jɪtˈar"), ("kopia", "kʊpˈiːa"), ("kopior", "kʊpˈiːʊr"), ("varsågod", "vɑːʂoːɡˈuːd"), ("talang", "talˈaŋ"),
     ("patient", "pasɪˈɛnt"), ("patienter", "pasɪˈɛntər"), ("set", "sˈɛt"), ("anonym", "anʊnˈyːm"), ("muslim", "mɵslˈiːm"),
-    ("civil", "sɪvˈiːl"), ("apotek", "apʊtˈeːk"), ("ordentlig", "ɔrdˈɛntlɪɡ"), ("ordentligt", "ɔrdˈɛntlɪkt"), ("race", "rˈɛjs"),
+    ("civil", "sɪvˈiːl"), ("apotek", "apʊtˈeːk"), ("ordentlig", "ʊɖˈɛntlɪɡ"), ("ordentligt", "ʊɖˈɛntlɪkt"), ("race", "rˈɛjs"),
     ("varann", "varˈan"), ("mona", "mˈoːna"), ("passagerare", "pasaʃˈeːrarə"), ("religiös", "rɛlɪʃˈøːs"), ("religiösa", "rɛlɪʃˈøːsa"),
     ("fult", "fˈʉlt"), ("gult", "ɡˈʉlt"), ("skylt", "sxˈylt"), ("plan", "plˈɑːn"), ("planen", "plˈɑːnən"),
     ("planer", "plˈɑːnər"), ("dusch", "dˈɵʃ"), ("duscha", "dˈɵʃa"),
@@ -381,6 +381,27 @@ const LEX: &[(&str, &str)] = &[
     ("intellektuell", "ɪntɛlɛktɵˈɛl"), ("individuell", "ɪndɪvɪdɵˈɛl"), ("manuell", "manɵˈɛl"), ("visuell", "vɪsɵˈɛl"),
     ("sexuell", "sɛksɵˈɛl"), ("sexuella", "sɛksɵˈɛla"), ("sexuellt", "sɛksɵˈɛlt"), ("ritual", "rɪtɵˈɑːl"), ("manual", "manɵˈɑːl"),
     ("aktualitet", "aktɵalɪtˈeːt"), ("januari", "janɵˈɑːrɪ"), ("hemma", "hˈɛma"), ("uttal", "ˈʉtˌtɑːl"), ("uttala", "ˈʉtˌtɑːla"),
+    // checked readings of frequent words that the lexicon has otherwise
+    ("betting", "bˈɛtɪŋ"), ("dealen", "dˈiːlən"), ("dealer", "dˈiːlər"), ("deal", "dˈiːl"), ("bottom", "bˈɔtɔm"),
+    ("levde", "lˈɛvdə"), ("levt", "lˈɛft"), ("skott", "skˈɔt"), ("skottet", "skˈɔtət"), ("skotten", "skˈɔtən"), ("visserligen", "vˈɪsərlɪɡən"),
+    ("driver", "drˈiːvər"), ("förväntas", "fœrvˈɛntas"), ("förvänta", "fœrvˈɛnta"), ("gött", "jˈœt"), ("linjen", "lˈɪnjən"), ("jäst", "jˈɛst"),
+    ("mörda", "mˈœɖa"), ("mördar", "mˈœɖar"), ("mördad", "mˈœɖad"), ("mördat", "mˈœɖat"), ("mördade", "mˈœɖadə"), ("mördades", "mˈœɖadəs"),
+    ("mördare", "mˈœɖarə"), ("mördaren", "mˈœɖarən"), ("förskola", "fˈœʂkˌuːla"), ("förskolan", "fˈœʂkˌuːlan"), ("förskolor", "fˈœʂkˌuːlʊr"), ("förskollärare", "fˈœʂkuːlˌɛːrarə"),
+    ("förskollärarna", "fˈœʂkuːlˌɛːraɳa"), ("jam", "jˈɑːm"), ("metro", "mˈeːtrʊ"), ("eftermiddagen", "ˈɛftərmˌɪdaɡən"), ("middagen", "mˈɪdaɡən"), ("middagar", "mˈɪdaɡar"),
+    ("arga", "ˈarɡa"), ("polare", "pˈuːlarə"), ("polaren", "pˈuːlarən"), ("polarna", "pˈuːlaɳa"), ("alltid", "ˈaltˌiːd"), ("bredvid", "brɛdvˈiːd"),
+    ("lejonet", "lˈɛjɔnət"), ("lejonen", "lˈɛjɔnən"), ("moster", "mˈʊstər"), ("livskvalitet", "lˈiːvskvalɪtˌeːt"), ("kontrollera", "kɔntrɔlˈeːra"), ("kontrollerar", "kɔntrɔlˈeːrar"),
+    ("kontrollerat", "kɔntrɔlˈeːrat"), ("kontrollerad", "kɔntrɔlˈeːrad"), ("kontrollerade", "kɔntrɔlˈeːradə"), ("hansson", "hˈanssɔn"), ("mats", "mˈaʦ"), ("tonåring", "tˈuːnˌoːrɪŋ"),
+    ("tonåringar", "tˈuːnˌoːrɪŋar"), ("tonåringen", "tˈuːnˌoːrɪŋən"), ("lägst", "lˈɛkst"), ("lägsta", "lˈɛksta"), ("jodå", "jˈuːdˌoː"), ("rumänska", "rɵmˈɛnska"),
+    ("rumänsk", "rɵmˈɛnsk"), ("viktor", "vˈɪktɔr"), ("utför", "ˈʉːtfˌøːr"), ("utföra", "ˈʉːtfˌøːra"), ("såna", "sˈoːna"), ("bekymmer", "bəɕˈymər"),
+    ("grönt", "ɡrˈœnt"), ("kors", "kˈɔʂ"), ("korset", "kˈɔʂət"), ("prognos", "prɔɡnˈoːs"), ("prognosen", "prɔɡnˈoːsən"), ("prognoser", "prɔɡnˈoːsər"),
+    ("sossarna", "sˈɔsaɳa"), ("sossar", "sˈɔsar"), ("sosse", "sˈɔsə"), ("sossen", "sˈɔsən"), ("chansen", "sxˈaŋsən"), ("chanser", "sxˈaŋsər"),
+    ("chanserna", "sxˈaŋsəɳa"), ("patrick", "pˈatrɪk"), ("cola", "kˈuːla"), ("random", "rˈandɔm"), ("ernst", "ˈæɳst"), ("muslimska", "mɵslˈɪmska"),
+    ("muslimsk", "mɵslˈɪmsk"), ("zombie", "sˈɔmbɪ"), ("zombies", "sˈɔmbɪs"), ("rädsla", "rˈɛdsla"), ("rädslan", "rˈɛdslan"), ("rädslor", "rˈɛdslʊr"),
+    ("stödjer", "stˈœdjər"), ("stödja", "stˈœdja"), ("alingsås", "ˈɑːlɪŋsˌoːs"), ("kurs", "kˈɵʂ"), ("kursen", "kˈɵʂən"), ("kurser", "kˈɵʂər"),
+    ("kurserna", "kˈɵʂəɳa"), ("hens", "hˈɛns"), ("järfälla", "jˈɛrfˌɛla"),
+    // BEGIN only WikiPron or Wiktionary (CC BY-SA) backs these, NST does not have them: to drop them, delete up to END
+    ("belarus", "bɛlarˈʉːs"), ("homofob", "hʊmʊfˈoːb"), ("reykjavik", "rˈɛjkjavˌiːk"), ("sydost", "syːdˈʊst"), ("warszawa", "vaʂˈɑːva"), ("wien", "vˈiːn"),
+    // END
 ];
 
 /// Word-initial k before a front vowel that stays hard (loans).
@@ -1245,7 +1266,7 @@ pub fn word(w: &str) -> String {
 }
 
 /// The sj sound (sju, chef, station) is `sx`; `ʃ` stays after t and at the end of a word or part (garage).
-fn sj(p: &str) -> String {
+pub(crate) fn sj(p: &str) -> String {
     let c: Vec<char> = p.chars().collect();
     let vowel = |i: usize| c.get(i).is_some_and(|x| "aɛeiouyøæœɪʏʊɵʉɑɔəɐ".contains(*x));
     let onset = |i: usize| vowel(i) || matches!(c.get(i), Some('ˈ' | 'ˌ')) && vowel(i + 1);
@@ -1335,6 +1356,17 @@ fn word_plain(w: &str) -> String {
     let lw: String = c.iter().collect();
     if let Some((_, p)) = FUNC.iter().find(|(k, _)| *k == lw) {
         return p.to_string();
+    }
+    // forms of verbs in -era have its stress: planerad planˈeːrad (no compound, plane|rad)
+    for (e, ph) in [("ad", "ad"), ("ade", "adə"), ("at", "at"), ("ar", "ar"), ("as", "as"), ("ades", "adəs"), ("ande", "andə")] {
+        if let Some(b) = lw.strip_suffix(e).filter(|b| b.ends_with("er") && b.chars().count() > 4) {
+            let p = lex_get(&format!("{b}a"));
+            if let Some(p) = p.filter(|p| p.ends_with("ˈeːra")) {
+                if !lex_get(&lw).is_some_and(|own| own.contains("ˈeːr")) {
+                    return format!("{}{ph}", p.strip_suffix('a').unwrap_or(&p));
+                }
+            }
+        }
     }
     if let Some(p) = lex_get(&lw) {
         return p;
@@ -1454,6 +1486,11 @@ fn split(lw: &str, min: usize, more: usize) -> Option<String> {
             }
             // endings that are also words: ming-el, flumm-ig, akademi-sk-a, amerikan-sk-e, tryck-t-a (not del-ta), Hanin-ge
             if matches!(right.as_str(), "mig" | "dig" | "sig" | "ska" | "ske" | "ister")
+                // participles and endings: for-mad, kopp-lad, mos-ter, hip-ster, dej-ten, pix-lar
+                || matches!(right.as_str(), "ad" | "lad" | "mad" | "plad" | "ter" | "ster" | "ten" | "len" | "ven" | "lar" | "ler" | "ther")
+                || right == "tar" && left.ends_with('j')
+                // a doubled consonant: kal-lad, vib-bar, kil-ler, kom-men, bet-ting (jul-lov is a compound)
+                || right.chars().count() < 5 && right != "lov" && link.is_empty() && i == 3 && c[2] == c[3] && !is_v(c[2])
                 // hälso|fördelar
                 || left.ends_with("häls") && right.starts_with('o')
                 || matches!(right.as_str(), "gel" | "gen") && left.ends_with('n')

@@ -27,6 +27,8 @@
 //!   verb endings, `-ă` never stressed next to the end …) and a small list of
 //!   exceptions. `join` moves the stress of an infinitive after the marker `a`
 //!   to the ending (`a lukrˈa`, `a vorbˈi`).
+//!
+//! Rules with no page named beside them rest on development words; the stresses added outside the dev-only block agree with dexonline, used as a check only.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -197,6 +199,7 @@ const INFINITIVES_I: &[&str] = &[
     "scrânti", "sfinți", "slobozi", "sluji", "smuci", "sprijini", "stabilì",
     "strivi", "suci", "șovăi", "tămădui", "tânji", "trebui", "trudi", "zgâlțâi", "zori",
     "zvârli",
+    "păgubi", "despăgubi", "îndobitoci", "buluci", "răsuci", "răci", "dovedi", "spovedi", "logodi", "dezamăgi", "jerpeli", "șterpeli", "ciufuli", "căli", "uimi", "răcni", "împăienjeni", "ademeni", "încremeni", "contraveni", "conveni", "interveni", "preveni", "surveni", "parveni", "răstigni", "goni", "scorni", "urni", "râvni", "săblăzni", "îndrăzni", "zdrăngăni", "dușmăni", "binevoi", "scopi", "recuceri", "înrâuri", "făuri", "pălăvrăgi", "catadicsi", "economisi", "agonisi", "caterisi", "dosi", "irosi", "molipsi", "vopsi", "clinti", "prevesti", "prosti", "hârbui", "zincui", "nădăjdui", "rândui", "prădui", "fulgui", "chiui", "plănui", "jupui", "vărui", "păsui", "cheltui", "căpătui", "chibzui", "bizui", "viețui", "supraviețui", "izbăvi", "îmbolnăvi", "bâjbâi", "ticăi", "miorlăi", "agrăi", "sforăi", "copleși", "săvârși", "desăvârși", "înavuți", "îmbunătăți", "biciui",
 ];
 
 /// First-conjugation infinitives (= 3sg imperfect) that no ending rule of `infinitive_a` covers and that have no
@@ -239,7 +242,8 @@ const INFINITIVES_A: &str = "abandona aborda abrevia accelera accentua accepta a
     împiedica împrospăta împrumuta împrăștia împușca împăca înainta încasa încerca înceta încheia închiria încolona \
     înconjura încorona încuia încuraja încurca încânta încălca încărca îndepărta îndesa îndrepta îndruma îndura înfrunta \
     înfuria înfășura înfățișa îngheța îngrijora îngropa îngrășa înhăța înjura înlătura înota înregistra însera însura \
-    întemeia întreba întuneca întâmpina întârzia înviora învăța înălța înșela înțepa șchiopăta șifona știa țesăla țipa";
+    întemeia întreba întuneca întâmpina întârzia înviora învăța înălța înșela înțepa șchiopăta șifona știa țesăla țipa \
+    salva lansa anexa bara antrena parca apuca aranja amâna umfla uda culca pilota comemora dărâma agrava mâneca venera delimita penaliza imprima fluiera coagula declina asigna disipa galopa conjuga abroga excava abunda fecunda răbda recrimina perturba exacerba tritura aviva afâna ameriza asalta asedia ateriza atrofia bandaja banaliza blinda boicota breveta bronza candida capitula cataloga certifica clasifica claxona codifica coloniza compila complota confecționa conspira contracta contraria coopta corecta crispa dactilografia debita decanta decima decongela decupa dedubla deforma degenera deghiza delecta deleta demobiliza demola demonta demoraliza denigra denunța depăna deraia derapa derula deruta desfăta despera destabiliza destina destrăma detalia detesta detona devaloriza devansa diagnostica dicta digera dinamita dirija discredita disloca dota dramatiza echilibra egala elogia emancipa embarca exaspera exclama excomunica exonera expropria exulta falsifica familiariza favoriza finaliza flata flutura formata fortifica fraterniza fuziona garanta generaliza gesticula glorifica gonfla gratula gresa hiberna hipnotiza humifica identifica ilumina ilustra imobiliza implanta implementa implora impulsiona incendia incinera inclina incomoda incrimina indigna inflama inflata infiltra inhiba injecta insera instiga instrumenta intenta intimida intoxica ironiza justifica lamenta legitima lichida localiza majora materializa memora memoriza menaja menționa minuna mixa mobiliza moderniza modifica motiva multiplica naviga neutraliza nitra nominaliza obiecta obliga oculta oftica opina oscila paraliza parafa pasa pava pensiona perpetua personaliza pigmenta pivota plafona planifica pleda polariza polemiza precipita preciza predestina prejudicia premedita premia privatiza progresa pronostica prospera psalmodia pulveriza purifica raporta raționa realiza reabilita reacționa rebuta recapta recicla reconcilia reconforta regiza reglementa regresa reitera relansa releva reprima reproba repudia retracta retrograda revigora revizita rezona ridiculiza rivaliza sanctifica satiriza savura scana segmenta sensibiliza simplifica sincroniza socializa sponsoriza sprinta stabiliza staționa stipula subestima subjuga subvenționa sugruma telefona teroriza totaliza trafica trasa traumatiza triumfa trona trișa turna utiliza valida vaporiza verbaliza veghea victimiza vira dezaproba adjudeca îndupleca adulmeca dumica sofistica convoca reconvoca cerca bifurca bulbuca astruca împroșca hibrida scălda expanda demoda dezmierda preluda divaga alega relega abnega agrega lubrifia hipertrofia expatria bruia dezavantaja purja ambala reambala dezambala dribla remodela flagela bosumfla anihila asimila depila ventila ejacula macula recalcula precalcula acidula emula congratula dezinflama reprograma blasfema rezema autoafirma entuziasma afuma exhuma repugna încina halucina parafina tâmpina preîntâmpina gestiona tampona orna împreuna ajuna înscăuna cășuna înfrâna îndopa developa reocupa astupa calibra recalibra dezechilibra masacra aera abera încarcera confedera modera refrigera sângera șuiera regenera oblitera adultera delira odora abhora filtra defenestra înzestra abjura împrejura epura susura ustura degresa glisa condensa aclimata difracta cugeta înfometa încumeta coabita suscita regurgita debilita gravita catapulta replanta împlânta frământa înveșmânta avânta adnota conota readapta excepta deștepta sorta exorta infesta coexista repercuta refuta amputa reamputa luxa boteza abuza încrucișa înfricoșa încătușa descătușa înfrumuseța înștiința întrebuința însămânța cocoța divorța cruța pișa viziona zdruncina încadra îngâna înnoda însăila înscena însemna întemnița întrona înțesa învenina";
 
 /// More stressed vowels (upper case): pronouns and determiners, nouns and names off the default syllable, and
 /// 3sg present forms with a stressed stem.
@@ -268,7 +272,18 @@ const STRESS2: &str = "adIcă isUs marIa cântA orIce unUl Unui Unei Unor Unele 
     elImină elImine tErmine tErmină tErmini tErmin detErmine exAmină exAmine sprIjine predOmină Animă Anime mAcină fUlgeră \
     nUmără nUmere cUtremură cUtremure jUdecă jUdece jUdeci mEstecă amEstecă amEstece aplIcă fErmecă Umflă rĂstoarnă \
     rezOlvă scApără trEmură trEmure trEieră pIaptănă dEapănă lEagănă sEamănă răsUnă însEamnă fUmegă rUmegă sÂngeră \
-    întUnecă întUnece";
+    întUnecă întUnece \
+    contInuu ridIce iArăși crEier crEierul crEieri acElui taxI taxIul taxIuri primăvAră apropO capItol capItolul capItole stomAc devIi sUnete sUnetele sUnetul sUnetului miștO dEgete dEgetele dEgetul fOrmulă drAgostei drAgostea mErite adesEori exAmen exAmenul exAmene exAmenele andrEea stabIl stabIlă instabIl interzIce prezIce abdIce mucenIc mArmură mArmura adIo Arbore Arborele Arborelui timpurIu timpurIe rAmură rAmura maneA dEmon dEmoni dEmonul dEmonii păiAnjen păiAnjeni păiAnjenul păiAnjenii vĂduvă vĂduva vĂduve vĂduv ridIc Abur Aburi Aburul Aburii mascUl mascUli mascUlul bOxer fArmec fArmecul fArmece pOdium pOdiumul ebrAică ebrAic arhAic iudAic mozAic gAbor flUture flUturi flUturele flUturii tricolOr tricolOrul pEnis pEnisul pEnisului complIce complIci șosEle șosElele șoseAua pAlid pAlidă pAlizi mOrcov mOrcovi mOrcovul mOrcovii metAforă metAfora metAfore cÂnepă pĂtură pĂtura pĂturi nUmeri țițEi țițEiul tUlbure tUlburi prIncipe catifeA laleA salteA tEmem nEted nEtedă frAged frAgedă mUced pUtred pUtredă evrEică evrEica regInei regIne regInele alEile crAter crAterul mămIcă mămIca pIvniță pIvnița pIvnițe elImini sătUl sătUlă sicrIu sicrIul parAgină mahalA complIci tovArăș tovArăși tovArășul tovArășii tovArășe frânghIe frânghIa argintIi alO Uter Uterul Uterului stImuli șmEcher șmEcheri șmEcherul dArămite altmInteri lAcom lAcomă lAcomi inErție inErția cândvA întrucâtvA câtvA bUfniță bUfnița bUfnițe grIndină grIndina frAsin cicatrIce cicatrIci cicatrIcea tătIc tătIcul colibrI nIchel cObalt scÂndură scÂndura scÂnduri grijulIu Idolii Idol Idoli Idolul chElner chElneri chElnerul chelnerIță bArman bArmanul urzIcă urzIci rachIu rachIul bretEle strUgure strUguri strUgurii mÂnecii mÂnecă mÂneca mÂneci elOgiu elOgiul elOgii batjOcură batjOcura testIcul testIcule testIculele minifOtbal fAgure fAguri moldovenEsc țUrțuri țUrțure țUrțur țigănIe șurubElniță șurubElnița viEzure viEzuri mUrmur sErvus cOrpus Anus cÂrtiță cÂrtițe canIculă libelUlă libelUle grEier grEieri Iepure vUltur vUlturi vUlturul unsprezEcelea Unșpe lEpădă purpurIu hazlIu zglobIu brumărIu măslinIu cărămizIu străvezIu aurIul durdulIu străjEr șoArece șoAreci șoArecele șoArecii parIu parIul parIuri interziceA preziceA abdiceA \
+    fusErăm făcU crescU cunoscU recunoscU dedU șezU începU cerU putU abătU temU trecU petrecU tăcU văzU prevăzU căzU născU pierdU vândU avU vrU plăcU dispărU scăzU \
+      lAcrima pAtimă vIșină lIndină cădElniță acArniță lIșiță rEșița Arșița tOplița târgOviște \
+    baclavA haznA altcândvA niscaivA transcrIu burghIu fistichIu liliachIu achIu gălbIu alunIu fumurIu plumburIu sângerIu pardesIu vizitIu \
+    abagIu zarzavagIu mahalagIu camionagIu scandalagIu cafegIu geamgIu hangIu tinichigIu surugIu giuvaiergIu duelgIu \
+    pAjură pAjura vErgură mĂgură pAjoră catalOnia boEmia evlAvia \
+    dinozAur strUgur scUtur bisturIu trÂndav trÂntor nUferi nUfăr minUsculi rĂget tUnet tUnete prUrit sErus coronavIrus zAriște Undiță Undița cElniță vErtex sImplex";
+
+// ==== dev-only block: not found in dexonline, backed only by development words; empty the string to take them out ====
+const STRESS_DEV: &str = "cEhia cambOdgia estOnia letOnia morAvia oltEnița orșOva racOviță strĂchină tarAclia federA";
+// ==== end of the dev-only block ====
 
 /// A fused clitic group (`s-a`, `într-o`) when one side is this short.
 fn clitic_part(p: &str) -> bool {
@@ -305,7 +320,7 @@ fn lexicon() -> &'static HashMap<String, usize> {
     static M: OnceLock<HashMap<String, usize>> = OnceLock::new();
     M.get_or_init(|| {
         let mut m = HashMap::with_capacity(STRESS.len());
-        for e in STRESS2.split_whitespace().chain(STRESS.iter().copied()) {
+        for e in STRESS2.split_whitespace().chain(STRESS_DEV.split_whitespace()).chain(STRESS.iter().copied()) {
             let mut idx = 0;
             let mut lw = String::with_capacity(e.len());
             for (k, c) in e.chars().enumerate() {
@@ -507,6 +522,13 @@ fn segment(ch: &[char]) -> Vec<Seg> {
                 i = j;
                 continue;
             }
+            // voință, bunăvoință: vo-in-ță, against voinic
+            if ch[start..j] == ['o', 'i'] && at(j) == 'n' && at(j + 1) == 'ț' {
+                segs.push(v("o", start));
+                segs.push(v("i", start + 1));
+                i = j;
+                continue;
+            }
             vowel_run(&ch[start..j], start, j == n, prev_letter, cluster || (j == n && inf_i), &mut segs);
             i = j;
             continue;
@@ -520,6 +542,9 @@ fn segment(ch: &[char]) -> Vec<Seg> {
                     i += 2;
                     // chi + vowel: the i is a glide (kjˈar); che + a: diphthong handled by the run
                     // (not in ochii, unghii: the plural with its article has two syllables, like lupii)
+                    if at(i) == 'i' && at(i + 1) == 'u' && i + 2 == n && lexicon().get(&word) == Some(&i) {
+                        continue;
+                    }
                     if at(i) == 'i' && is_v(at(i + 1)) && !(at(i + 1) == 'i' && i + 2 == n) {
                         segs.push(g("j", i));
                         i += 1;
@@ -564,9 +589,12 @@ fn segment(ch: &[char]) -> Vec<Seg> {
             'b' => segs.push(c("b", i)),
             'd' => segs.push(c("d", i)),
             'f' => segs.push(c("f", i)),
+            'h' if i > 0 && ch[i - 1] == 'p' => {}
             'h' => segs.push(c("h", i)),
             'l' => segs.push(c("l", i)),
             'm' => segs.push(c("m", i)),
+            // foreign names and words: Sophia, Philips, Philadelphia
+            'p' if nx == 'h' => segs.push(c("f", i)),
             'p' => segs.push(c("p", i)),
             'r' => segs.push(c("r", i)),
             's' => segs.push(c("s", i)),
@@ -791,7 +819,7 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     }
     if (ends("răm") || ends("răți")) && nuc.len() >= 3 {
         let cut = if ends("răm") { 3 } else { 4 };
-        return if is_v(w[n - cut - 1]) && !r_stem(&before(cut - 1)) { pen } else { last };
+        return if is_v(w[n - cut - 1]) && !r_stem(&before(cut - 1)) && !(w[n - cut - 1] == 'e' && !before(cut).ends_with("se") && infinitive_a(&format!("{}a", before(cut - 1)))) { pen } else { last };
     }
     // definite article / plural suffixes keep the stem's stress
     if ends("ului") && n > 4 && !is_v(w[n - 5]) {
@@ -904,6 +932,21 @@ fn stress_letter(w: &[char], segs: &[Seg]) -> usize {
     }
     if w[n - 1] == 'a' && infinitive_a(&s) {
         return last;
+    }
+    // ʃˈaptesprezeʧelea: also the short form, doișpelea
+    if ends("șpelea") || ends("șpea") {
+        return nuc[0];
+    }
+    // chinezoaică, timaică, prozaic: the a of the diphthong
+    if n >= 5 && (ends("aică") || ends("aice") || ends("aica")) {
+        return pen;
+    }
+    if ends("aic") {
+        return n - 3;
+    }
+    // laparoplastˈie, pederastˈie; dinastˈiei
+    if ["plastie", "plastia", "derastie", "derastia", "nastie", "nastia"].iter().any(|x| ends(x)) {
+        return pen;
     }
     // -ic adjectives: penultimate; -ică/-ice/-ici: antepenultimate
     if ends("ic") || ends("bil") || ends("ctor") || (ends("col") && !ends("tocol")) {
@@ -1100,7 +1143,27 @@ fn spell_consonants(chars: &[char]) -> String {
 
 /// Sentence pass: none. The infinitive reading after the marker `a` (`a lucra`, final stress) was decided by that
 /// keyword and is gone; every word keeps its dictionary / rule reading.
-pub fn join(_outs: &mut [Out]) {}
+///
+/// After the infinitive `a` and after the future and conditional auxiliaries a word in -a is an infinitive, stressed on
+/// the ending: a formula, va opera, ar lupta (the nouns formula, opera, lupta are not). Possessive `a` stands before
+/// ordinals and pronouns in -a.
+pub fn join(outs: &mut [Out]) {
+    const NOT: &[&str] = &["doua", "treia", "patra", "cincea", "șasea", "șaptea", "opta", "noua", "zecea", "suta", "mia", "asta", "aceasta", "aceea", "alta", "acelora", "acestora", "altora", "unora", "tuturora", "cărora"];
+    for k in 1..outs.len() {
+        let (prev, w) = (outs[k - 1].src.as_str(), outs[k].src.as_str());
+        if outs[k - 1].pause_after || !matches!(prev, "a" | "va" | "vor" | "vei" | "vom" | "veți" | "ar" | "aș") {
+            continue;
+        }
+        if !w.ends_with('a') || w.contains(['-', '\'']) || outs[k].cap || NOT.contains(&w) || ["uia", "eia", "lea", "zecea"].iter().any(|x| w.ends_with(x)) && prev == "a" && !w.ends_with("cheia") {
+            continue;
+        }
+        let lw = norm(w);
+        let n = lw.chars().count();
+        if lw.chars().filter(|&c| is_v(c)).count() >= 2 && lw.chars().all(char::is_alphabetic) && crate::loans::romanian(&lw).is_none() {
+            outs[k].ph = read(&lw, Some(n - 1)).replace("ʲʲ", "ʲ");
+        }
+    }
+}
 
 const ONES: [&str; 20] = [
     "zero", "unu", "doi", "trei", "patru", "cinci", "șase", "șapte", "opt", "nouă", "zece", "unsprezece",

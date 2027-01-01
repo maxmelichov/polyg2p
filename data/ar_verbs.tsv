@@ -1,0 +1,66 @@
+# Present stems of everyday verbs in Egypt and the Levant, for `colloquial_present` in src/ar.rs.
+# letters after the person prefix, kind, sounds in Egypt, sounds in the Levant ("-" = not said there, "=" = the same)
+# kind: h = the stem begins with one consonant (baʃūf, bitʃūf), s = with two (baʃrab, bitiʃrab), a = with ā (bākul)
+# ق ج stand for the sound the dialect has. A stem ʕ-C takes a- in the Levant (baʕmil, btaʕmil).
+# Sources: Abdel-Massih et al. 1979, "A Reference Grammar of Egyptian Arabic"; Cowell 1964, "A Reference Grammar of Syrian Arabic".
+شوف	h	ʃ uː f	=
+قول	h	ق uː l	=
+روح	h	r uː ħ	=
+جيب	h	ج iː b	=
+نام	h	n aː m	=
+كون	h	k uː n	=
+عيش	h	ʕ iː ʃ	=
+قوم	h	ق uː m	=
+صير	h	-	sˤ iː r
+زور	h	z uː r	=
+بيع	h	b iː ʕ	=
+شيل	h	ʃ iː l	=
+خاف	h	x aː f	=
+موت	h	m uː t	=
+فوت	h	f uː t	=
+سيب	h	s iː b	-
+حب	h	ħ i b b	=
+حط	h	ħ u tˤ tˤ	ħ i tˤ tˤ
+خلي	h	x a l l i	=
+غني	h	ɣ a n n i	=
+صلي	h	sˤ a l l i	=
+سافر	h	s aː f i r	=
+ساعد	h	s aː ʕ i d	=
+حاول	h	ħ aː w i l	=
+فكر	h	f a k k a r	f a k k i r
+كتب	s	k t i b	k t u b
+عمل	s	ʕ m i l	=
+عرف	s	ʕ r a f	ʕ r i f
+شرب	s	ʃ r a b	=
+لعب	s	l ʕ a b	=
+سمع	s	s m a ʕ	=
+فهم	s	f h a m	=
+درس	s	-	d r u s
+طلع	s	tˤ l a ʕ	=
+نزل	s	n z i l	=
+رجع	s	r ج a ʕ	=
+دخل	s	d x u l	=
+خرج	s	x r u ج	-
+ضحك	s	dˤ ħ a k	=
+فتح	s	f t a ħ	=
+قعد	s	ق ʕ u d	=
+سكن	s	s k u n	=
+لبس	s	l b i s	=
+كره	s	k r a h	=
+قدر	s	ق d a r	=
+سأل	s	s ʔ a l	=
+غسل	s	ɣ s i l	=
+طبخ	s	tˤ b u x	=
+ركب	s	r k a b	=
+طلب	s	tˤ l u b	=
+شكر	s	ʃ k u r	=
+نسى	s	n s a	=
+نسي	s	n s a	=
+حكي	s	ħ k i	=
+مشي	s	m ʃ i	=
+شتغل	s	ʃ t a ɣ a l	ʃ t ɣ i l
+شتري	s	ʃ t i r i	ʃ t r i
+ستنى	s	s t a n n a	=
+اكل	a	aː k u l	=
+اخد	a	aː x u d	=
+دير	h	-	d iː r

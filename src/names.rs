@@ -64,6 +64,10 @@ fn own(w: &str, lang: Lang) -> Option<(&'static str, String)> {
     if w == "ok" && matches!(lang, Lang::Hu | Lang::Tr) || w == "mary" && lang == Lang::Pl {
         return None;
     }
+    // Catalan: marines (of the sea), not Marine and an s
+    if lang == Lang::Ca && matches!(low.as_str(), "marines" | "maries" | "frances" | "graces") {
+        return None;
+    }
     for n in names {
         let Some(rest) = low.strip_prefix(if low == "okay" && n.stem == "ok" { "okay" } else { n.stem }) else { continue };
         // the silent e of iPhone, YouTube, Google: iPhones, iPhone'a, but iPhonem

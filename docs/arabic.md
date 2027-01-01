@@ -30,8 +30,8 @@ italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
 | Levant | *`ar-lev`* (`apc`) | Levantine, generic | ʔ | θ ð ðˤ | dˤ | ʒ | e | il- |
 | | `ar-lb` | Lebanese | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
 | | `ar-sy` | Syrian | ʔ | s z zˤ; list: t d dˤ | dˤ | ʒ | e | il- |
-| | `ar-jo` (`ajp`) | Jordanian | q | θ ð ðˤ | dˤ | dʒ | a | il- |
-| | `ar-ps` | Palestinian, urban | ʔ | θ ð ðˤ (ktīr, aktar, mitl: t) | dˤ | dʒ | e | il- |
+| | `ar-jo` (`ajp`) | Jordanian | ʔ | θ ð ðˤ | dˤ | dʒ | a | il- |
+| | `ar-ps` | Palestinian, urban | ʔ | θ ð ðˤ (ktīr, aktar, mitl: t) | dˤ | ʒ | e | il- |
 | | `ar-ps-rural` | Palestinian, rural | k | θ ð ðˤ | dˤ | dʒ | a | il- |
 | Egypt | `ar-eg` (`arz`) | Egyptian (Cairo) | ʔ | list | dˤ | g | a | il- |
 | | `ar-said` (`aec`) | Upper Egyptian (Ṣaʿīdi) | g | list | dˤ | dʒ | a | il- |
@@ -49,12 +49,11 @@ italics) stands for its region. The ISO 639-3 codes in brackets are aliases.
 | | `ar-tn` (`aeb`) | Tunisian | q (list: g) | θ ð ðˤ | ðˤ | ʒ | a | l- |
 | | `ar-ly` (`ayl`) | Libyan (Tripoli) | g | θ ð ðˤ (list: t d dˤ) | dˤ | ʒ | a | l- |
 
-Where usage is mixed, the MSA consonant is the default and short word lists in `src/ar.rs` override it. The q of
-`ar-jo` is this convention, not a sound of everyday Jordanian speech, which has g or ʔ (`ar-jo-bdw` reads g,
-`ar-jo-x-casual` ʔ). The lists:
+Where usage is mixed, the MSA consonant is the default and short word lists in `src/ar.rs` override it. Everyday
+Jordanian speech has g or ʔ: `ar-jo` reads the ʔ of Amman, `ar-jo-bdw` g. The lists:
 
 - `Q_KEEP`: formal and religious words (qānūn, iqtiṣād, qaḍiyya, ...) keep q in every variety whose ق is ʔ, g
-  or k. In Beirut, Damascus and the Palestinian towns (`ar-lb`, `ar-sy`, `ar-ps`) these are the only words
+  or k. In Beirut, Damascus, Amman and the Palestinian towns (`ar-lb`, `ar-sy`, `ar-jo`, `ar-ps`) these are the only words
   with q in the default register: an everyday word has ʔ (ʔalb, sūʔ, ʔarīb) whatever the lexicon or the tagger
   heard for it in public speech (`ar-sy-x-formal` reads q everywhere).
 - `INHERITED_STOPS` ("list" in the ث ذ ظ column): in Egypt, the Hijaz, Sudan, Damascus and Beirut, inherited

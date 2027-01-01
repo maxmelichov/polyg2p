@@ -17,7 +17,7 @@ from languages_table import ROOT, header, looks  # noqa: E402
 DATA, OUT, RULES = ROOT / "docs/writing-systems.tsv", ROOT / "docs/writing-systems.md", ROOT / "data/rules"
 COLUMNS = "code name script kind hidden context reads gap basis".split()
 # varieties of a built-in language share its row
-VARIETIES = "EnGb EnAu EnNz EnIn EnSc EnIe EnCa EsLa PtPt ViSouth ViCentral ZhTw".split()
+VARIETIES = "EnGb EnAu EnNz EnIn EnSc EnIe EnCa EsLa PtPt FrBe FrCa ViSouth ViCentral ZhTw".split()
 KINDS = {
     "alphabet": (
         "Alphabets",

@@ -42,6 +42,15 @@ fn second_stress(w: &str) -> bool {
 
 /// Is the e of this nominative in -s open, as in its other forms (cilvēks as cilvēka)? Not mežs, ūdens, piemērs.
 fn broad(w: &str) -> bool {
+    // native nouns and adjectives of one syllable in -s and participles in -ts, whose other forms have a back vowel (bērza, vēla, celta). Not
+    // loans (stress, temps, metrs), the feminines klēts and vēsts, nor the future (cels, dzers), which keep a closed e
+    const ONE: &[&str] = &[
+        "bērzs", "vēls", "sērs", "velns", "vēss", "jērs", "šķēps", "tēls", "krekls", "mēsls", "lēts", "vergs", "rēgs", "sesks", "celms", "gļēvs", "mēms", "ērms", "tērps", "trekns",
+        "lemts", "celts", "ņemts", "slēgts", "slēpts", "dzēsts", "vērsts", "nests", "mests", "plēsts", "sperts", "ķerts", "dzerts", "šķelts", "smelts", "svērts", "bērts", "tverts", "vērpts", "cepts", "degts", "segts", "sēts",
+    ];
+    if matches!(w, "pērn" | "vēl" | "žēl" | "vienmēr") || ONE.contains(&w) {
+        return true;
+    }
     const STEMS: &[&str] = &[
         "tēv", "bērn", "dēl", "spēk", "zēn", "vec", "cilvēk", "jēl", "lēn", "lepn", "meln", "sen", "ret", "resn", "zem", "zelt", "vesel", "ezer", "grēk", "pelēk", "krēsl", "zvēr", "vēder", "mezgl", "sekl",
         "bebr", "dzelten", "pulksten", "spilven", "gredzen", "īlen", "ērt", "met", "skolēn", "vērt", "svēt", "grezn", "dzestr",
@@ -107,6 +116,11 @@ fn loan_shape(c: &[char]) -> bool {
     let w: String = c.iter().collect();
     // plain loans without such a mark: krona, simbols (Wiktionary krōna, simbɔls); not kronis (uo)
     if w.starts_with("simbol") || ["kron", "zon", "kod"].iter().find_map(|p| w.strip_prefix(p)).is_some_and(|e| ["a", "as", "ai", "u", "ā", "ām", "ās"].contains(&e)) || w == "kods" {
+        return true;
+    }
+    // a short o: -bols and novembris in I. Auziņa and D. Liepa, Pareizruna (Valodas prakse 11, LVA), pp. 4-5; koledža in the list
+    // of B. Šiliņa and I. Auziņa, Runāsim pareizi! (LVA), p. 128 on, which writes the long one ō
+    if ["basketbol", "volejbol", "beisbol", "koledž", "novembr"].iter().any(|p| w.starts_with(p)) {
         return true;
     }
     // native: kantoris, Madona, kopējs (but kopēt), projām
@@ -323,7 +337,10 @@ pub fn word(w: &str) -> String {
                 let before_back = |i: usize| next(i).map_or_else(|| broad(&lw), |k| BACK.contains(c[k]));
                 // an open e opens the one before it in vesels, ezera, pelēks
                 let both = ["vesel", "ezer", "pelēk", "vēder", "dzelten", "gredzen"].iter().any(|s| lw.starts_with(s));
-                let open = (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
+                // j, the palatals and š ž č keep it closed: dejot, ceļo, mežā, vēlēšana, varēšu (Runāsim pareizi!, the rules of e; it
+                // has eļļa closed too, Wiktionary open)
+                let palatal = matches!(nx, Some('j' | 'ļ' | 'ņ' | 'ķ' | 'ģ' | 'š' | 'ž' | 'č')) && c.get(i + 2) != Some(&'ļ');
+                let open = !palatal && (before_back(i) || both && next(i).is_some_and(|k| matches!(c[k], 'e' | 'ē') && before_back(k))) && !loan;
                 let (s, l) = if open { ("æ", "æː") } else { ("ɛ", "ɛː") };
                 segs.push(seg(if ch == 'ē' { l } else { s }, K::V));
             }
@@ -549,7 +566,7 @@ mod tests {
             ("radio", "rˈadioː"), ("autobuss", "ˈautobusː"), ("organizēt", "ˈorɡanizɛːt"), ("logika", "lˈoɡika"),
             ("korespondents", "kˈorɛspondɛnʦ"), ("novembrī", "nˈovɛmbriː"), ("neatkarīgs", "nˈæatkariːks"),
             // native endings keep uo, also in loans; pērkons is native
-            ("ārējo", "ˈaːræːjuo"), ("aktuālāko", "ˈaktuaːlaːkuo"), ("nekavējoties", "nˈækavæːjuoties"), ("pērkona", "pˈæːrkuona"),
+            ("ārējo", "ˈaːrɛːjuo"), ("aktuālāko", "ˈaktuaːlaːkuo"), ("nekavējoties", "nˈækavɛːjuoties"), ("pērkona", "pˈæːrkuona"),
             ("dators", "dˈatoːrs"), ("telefons", "tˈɛlɛfoːns"),
             ("bioloģija", "bˈioloːɟija"), ("kantoris", "kˈantuoris"), ("doktors", "dˈoktors"), ("roka", "rˈuoka"),
             // loans known by being shared with other languages, their suffixes and compounds
@@ -557,7 +574,7 @@ mod tests {
             ("kinozāle", "kˈinozaːlɛ"), ("acidoze", "ˈatsidoːzɛ"), ("popularitāte", "pˈopularitaːtɛ"),
             // native: suffixes with o, agent nouns, stems that look like a loan
             ("matots", "mˈatuoʦ"), ("tomēr", "tˈuomɛːr"), ("novēro", "nˈuovæːruo"), ("kāroto", "kˈaːruotuo"), ("šorīt", "ʃˈuoriːt"),
-            ("ceļo", "tsˈæʎuo"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlæːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobæʃpaːrkaːpɛːjs"),
+            ("ceļo", "tsˈɛʎuo"), ("dejot", "dˈɛjuot"), ("bērzs", "bˈæːrss"), ("vēl", "vˈæːl"), ("klēts", "klˈɛːʦ"), ("stress", "strˈɛsː"), ("temps", "tˈɛmps"), ("cels", "tsˈɛls"), ("celts", "tsˈælʦ"), ("sakot", "sˈakuot"), ("vēlējos", "vˈɛːlɛːjuos"), ("degošs", "dˈæɡuoʃ"), ("pilsonis", "pˈilsuonis"), ("robežpārkāpējs", "rˈuobɛʃpaːrkaːpɛːjs"),
             ("skops", "skˈuops"), ("tornis", "tˈuornis"), ("kopējs", "kˈuopɛːjs"),
         ] {
             assert_eq!(p(w), e, "{w}");

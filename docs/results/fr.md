@@ -107,3 +107,16 @@ USA and URSS are said by their letters; `3,50 €` is trois euros cinquante.
 ## 2026-12-25: frequent words
 
 - `Twitter` twitœʁ.
+
+## 2027-01-01: words, short forms and loans
+
+- Learned *ch*, *ti*, *gu*, *ill*; final consonants; futures in *rr*; Greek *ch*; abbreviations in small letters; Canadian and Belgian French.
+- Word lists checked against Lexique and the TLFi (check only); entries that rest on development words alone stand in a marked block.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (68,314; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 94.5% | 93.8% |
+| now | 95.6% | 93.8% |

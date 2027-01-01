@@ -32,8 +32,17 @@ These optional files are not in the wheel, because their licence is share-alike.
 | `es_loans.tsv` (in `data/`) | foreign words in Spanish, written for this project ([rules and sources](results/es.md#foreign-words)) | Apache-2.0 | compiled in | |
 | `hak_han.tsv` (in `data/`) | Hakka in Chinese characters: word lists of the Hakka Affairs Council (Taiwan), Hànyǔ fāngyīn zìhuì (1962, lexibank/beidazihui), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | Open Government Data License 1.0 (Taiwan), CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
 | `cdo_han.tsv` (in `data/`) | Eastern Min in Chinese characters: index of the *Dictionary of the Foochow Dialect* (1929, only3km/ciklinbekin), Hànyǔ fāngyīn zìhuì and cíhuì (1962, 1964, lexibank), 廣韻 (tshet-uinh-data); `tools/build_romanised.py` | the index: public domain in the United States, its transcription MIT; CC BY 4.0, CC0; attribution in NOTICE | compiled in | |
+| `ja_accents.tsv` (in `data/`) | UniDic 2.1.2 as packaged in unidic-lite; `tools/ja_accents.py` | BSD (one of its three licences); text in NOTICE | compiled in | |
 | `en_homograph.g2p` | trained on CC BY, CC0 and public-domain sentences ([sources](en_homograph_licence_notes.txt)) | CC BY attribution in NOTICE | yes | English heteronyms (read, lead, wind, ...) keep their dictionary reading; `POLYG2P_EN_HOMOGRAPH=off` ignores the file |
 | `sv-nst.lex` | NST Pronunciation Lexicon for Swedish (Språkbanken, National Library of Norway), converted by `tools/sv_nst_lex.py`, with 43,000 names; acronyms and abbreviations left out | CC0 1.0 | yes | Swedish words outside the built-in tables go to the rules and the compound splitter |
+| `nl-int.lex` | 27,000 Dutch words with the main stress and some vowels of the list of the Instituut voor de Nederlandse Taal in ipa-dict, `tools/nl_build_lex.py` | CC BY (version not stated by ipa-dict) | yes | Dutch uses rules |
+| `english_in.tsv` (in `data/`) | English words in 21 languages with neutral English sounds: readings of `en.lex` ([tools](../tools/english_in)), chosen by word frequency | as `en.lex` | compiled in | |
+| `de_english.tsv` (in `data/`) | English words in German sounds, from the English reading of polyg2p (`en.lex`), `tools/de_english.py`; about 200 by hand | as `en.lex`, Apache-2.0 | compiled in | |
+| `id_e.tsv` (in `data/`) | which e of 4,000 rarer Indonesian words is a schwa: g2p-id, checked with ipa-dict, `tools/id_e.py` | MIT | compiled in | |
+| `ja_readings.tsv` (in `data/`) | readings of 404 Japanese words from UniDic 2.1.2, `tools/ja_readings.py` | BSD (one of its three licences) | compiled in | |
+| `am_stems.txt` (in `data/`) | Amharic stems behind prepositions, from word counts of the Amharic News Text dataset | CC BY 4.0 | compiled in | |
+| `am_context.tsv` (in `data/`) | Amharic words with two readings, a list written for this project | Apache-2.0 | compiled in | |
+| `en_words.tsv` (in `data/`) | names and new words of English, written for this project | Apache-2.0 | compiled in | |
 | `de-vietor.lex`, `de.l2s` | Viëtor, *Deutsches Aussprachewörterbuch* (1921), and letter-to-sound trees trained on it | CC0 | yes | German uses rules |
 | `nb.lex`, `nb.l2s` | NB Uttale, Språkbanken | CC0 | yes | Norwegian uses rules |
 | `lb.lex`, `lb.l2s` | Lëtzebuerger Online Dictionnaire | CC0 | yes | Luxembourgish uses rules |
@@ -79,11 +88,115 @@ that need packages declare them inline, so `uv run` installs them.
 
 ## Facts taken from other sources
 
-The small Italian tables compiled into the crate, `data/it_suffix.tsv` and
-`data/it_open.tsv`, hold per-ending counts derived from Wiktionary. Aggregate
-statistics are generally not copyrightable. Delete them if you want no
-Wiktionary-derived material at all, and Italian falls back to its
-hand-written rules.
+Some small tables compiled into the crate hold counts per ending or stem
+(never words with their transcriptions) derived from Wiktionary, partly through
+WikiPron: `it_suffix.tsv`, `it_open.tsv`, `it_open_left.tsv` (Italian),
+`pt_open.tsv`, `pt_open_left.tsv`, `pt_pt_open_left.tsv` (Portuguese),
+`ca_open.tsv` (Catalan), `nl_eren.tsv` (Dutch), `uk_suffix.tsv` and
+`uk_stem.tsv` (Ukrainian). Aggregate statistics are generally not
+copyrightable. Empty them if you want no Wiktionary-derived material at all,
+and these languages fall back to their hand-written rules.
+
+### The Ukrainian counts are older than their limits
+
+`uk_stem.tsv` (26,383 rows) and `uk_suffix.tsv` (14,311 rows) are the files of
+version 0.3.0, byte for byte. They date from before any limit: 8,260 and
+1,641 of their keys are whole words of Wiktionary, and some starts rest on two
+words. That is closer
+to a word list than a table of counts should be, so nothing is added to them
+and they are due to be replaced. `tools/uk_stress_limited.py` makes the
+replacement: starts of at most 8 letters, endings of at most 9, no whole word
+of the source as a key, three dictionary entries or more behind each key. With
+it everyday sentences would get worse today ([uk](results/uk.md)), so it waits
+until other data covers the loss. `tools/count_tables.py --check` and
+`tests/uk_limits.rs` fail when the two files are not those of version 0.3.0.
+
+Single readings that rest on one share-alike or copyleft source stand apart, so that they can be taken out in one step. They are written by
+hand in polyg2p's own notation; no text or file of the source is included:
+
+| Where | What | Checked against |
+|---|---|---|
+| `src/de/wiktionary_only.rs` | 157 German words | Wiktionary only |
+| marked blocks in `src/nl.rs` (17 words) and `src/sv.rs` (6) | Dutch and Swedish words | Wiktionary only |
+| the rows under "WIKIPRON DEV" in `data/ar_colloquial.tsv` | 102 words of Arabic dialects | corrected after development words of WikiPron |
+| the "HornMorpho only" blocks in `src/am.rs` and `src/ti.rs` | long consonants of Amharic and Tigrinya words | the output of HornMorpho (GPL program, not included); [am](results/am.md) and [ti](results/ti.md) have the scores without them |
+| blocks marked dev-only in `src/fr.rs`, `src/it.rs`, `src/pt.rs`, `src/pt_pt.rs`, `src/ro.rs`, `src/ca.rs`, `src/hu.rs`, `src/fi.rs`, `src/es.rs` and `data/fr_words.tsv` | words and rules without a second source | development words of WikiPron |
+
+### These tables had seen the test words
+
+Until 2027-01-01 the tables for Italian, Portuguese, Catalan, Dutch and
+Ukrainian were counted on all words of the source, including the test words
+(sha256(word) % 5 = 0). **All scores published before that date for Italian,
+Portuguese (Brazil and Portugal), Catalan, Dutch and Ukrainian, test scores
+included, were made with a table that had seen the test words, and can be too
+high.** They are not held-out scores, whatever the table they stand in calls
+them. The three `*_open_left.tsv` tables are newer and were never published in
+that state.
+
+### What ships and what is scored
+
+The tables in `data/` are counted from all words, test words included: a
+reader of polyg2p gains nothing when a fifth of the common words is kept out of
+them. A score on test words therefore never comes from the program as it
+ships, but from one built with tables that have not seen them:
+
+    uv run tools/count_tables.py --check --left INPUTS          # the shipped tables are the counts of all words
+    uv run tools/count_tables.py --held-out DIR --left INPUTS   # the same without the test words, into DIR
+    uv run tools/held_out_build.py INPUTS                       # builds the program with those, prints its path
+
+INPUTS are `--petrocchi DIR --kaikki-uk FILE --hrinchenko-uk FILE`. The
+held-out build also drops the test words from `it_petrocchi.tsv`,
+`uk_hrinchenko.tsv` and `uk_hrinchenko_forms.tsv`. `g2p --counted-from` says which kind a program is
+(`data/counted_from.txt`); `tools/eval_rules.py --split test` refuses the
+shipped one in these languages, and `tools/eval_acc.py` writes that its number
+is not held out.
+
+How much it matters, on words that are not test words, families of words kept
+apart, the table counted once with and once without the words it is scored on
+(share of words right in the point the table decides; all words alike | by
+frequency):
+
+| table | words | had seen them | had not |
+|---|---|---|---|
+| Italian open or closed e, o | 23,823 | 93.1 \| 98.0 | **92.8 \| 97.3** |
+| Italian stress by ending | 14,041 | 91.6 \| 88.8 | **90.9 \| 89.3** |
+| Portuguese, Brazil, open or closed | 7,358 | 92.2 \| 96.5 | **91.5 \| 95.4** |
+| Portuguese, Portugal, open or closed | 6,505 | 90.4 \| 92.8 | **89.5 \| 84.6** |
+| Catalan open or closed | 7,338 | 88.6 \| 84.6 | **88.0 \| 87.5** |
+| Dutch -eren | 1,585 | 83.9 \| 87.7 | **85.2 \| 92.4** |
+| Ukrainian stress | 278,365 | 88.1 \| 77.5 | **70.0 \| 70.7** |
+
+Ukrainian loses most: its table counted the other forms of the same word.
+These held-out figures are of the first recount. The words here are those the program does not list by hand; the figures by
+frequency rest on few common words.
+
+### Counts from other dictionaries
+
+Since 2027-01-01 the Italian stress table also counts
+the printed accents of Petrocchi's dictionary (1887-1891, public domain;
+`tools/it_petrocchi.py`, `tools/it_stress_table.py`). For Ukrainian
+Hrinchenko's dictionary (1907-1909, public domain) has a table of its own,
+`uk_hrinchenko_forms.tsv`: 671,080 forms, whole words, printed there or
+inflected from its headwords by `tools/uk_hrinchenko.py`; nothing else decides
+about a row. It is asked where no word start of the counts over Wiktionary is
+known, before their endings. Right stress among the 30,000 most frequent words,
+test words left out:
+
+| table | reference | words in the counts, before -> now | held out, families apart, before -> now |
+|---|---|---|---|
+| Italian stress | IFD lexicon (check only) | 97.5 -> 98.1 | **97.2 -> 97.8** |
+| Ukrainian stress | Wiktionary, 19,524 words | 91.1 -> 94.4 | **74.9 -> 81.3** (the dictionary whole) |
+
+`it_petrocchi.tsv` lists the words whose printed accent the rules and the
+tables miss. Petrocchi's open and closed vowels and, for Portuguese,
+Figueiredo's were tried as counts too and made held-out words worse, so these
+tables still come from WikiPron alone.
+
+The stress is not seen by `tools/eval_acc.py`, which removes the marks.
+`tools/reading_changes.py` compares two builds with the stress, on the most
+frequent words; run it after every change of a table:
+
+    uv run tools/reading_changes.py uk OLD_G2P NEW_G2P --ref REFERENCE.tsv --max-worse 0
 
 The frequent words listed in `data/rules/ms-arab.rules` were chosen by looking
 at Wiktionary's pairs of Malay spellings. How a single word is spelled is a

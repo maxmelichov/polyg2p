@@ -20,7 +20,7 @@ pass are `am.rs`'s.
 5. Proclitics for the three stems kept from Amharic's `STEMS` list: `ን ብ ዝ ከ ዘ` (`ክልተ`, `ሽድሽተ`, `ኤርትራ`).
 6. ASCII digits are read as Tigrinya number words: the parts of a compound number each take the coordinating `-ን` (`ሱሳን ክልተን` 62, `ሽሕን ትሽዓተ ሚእትን ሰማንያን ሓደን` 1981), a one-part number none (`ዓሰርተ ሓሙሽተ` 15, `ክልተ ሽሕ` 2000); a decimal point is `ነጥቢ` and the digits after it are read one by one (`3.14` `ሰለስተ ነጥቢ ሓደ ኣርባዕተ`); the thousands separator is the comma (`25,000`), and a dot separates thousands only when there are two or more of them (`1.250.000`) or one before `000` (`5.000`), so `3.141` is a decimal; `%` `$` `€` `£` `°` are `ሚእታዊ ዶላር ዩሮ ፓውንድ ዲግሪ`. A proclitic written against the digits (`ብ13`) keeps its vowel (`bɨ`); the same letter after them (`5ን`) is the suffix and does not. Ethiopic numerals (`፭`, `፳፻፱`) are read as the numbers they stand for; other symbols are not read.
 
-Gemination is not written in fidel. It is predicted in verbs only (next section); in nouns it is missing.
+Gemination is not written in fidel. It is predicted in verbs, nouns, adjectives and endings (next sections).
 Spirantisation of `k`/`q` after a vowel is not written either and not predicted.
 
 ## Long consonants in verbs
@@ -48,7 +48,39 @@ Compared with HornMorpho 5.3.6 (Gasser, GPL; comparison only) on frequent words 
 Most disagreements without a mark are type A forms such as `ገበረ` and `ሓለፈ`, for which HornMorpho lists only the type B verb, while the register
 above gives both. The object endings were added after this comparison and are not in it.
 
-Not covered: roots of four consonants, verbs that begin with a guttural in some forms, and nouns.
+Not covered: roots of four consonants and verbs that begin with a guttural in some forms.
+
+## Long consonants in nouns, adjectives and endings (2026-12-31)
+
+Rules from the tables of the two Wikipedia articles above (`src/ti.rs`, `regular`, `noun`, `have`): abstract nouns in *-nnät* (`ሓርነት` ħarɨnːɐt; not `ዓይነት`,
+whose root ends in n), *-ñña* (`ሓደገኛ`), the plural *-wətti* (`ገዛውቲ`), adjectives *CäCCiC, CäCCaC, CäCCäCti* (`ጸሊም ጸላም ጸለምቲ`), *to have* with its object
+(`ኣሎኒ` ʔalːonːi, `ኣለዎ`, `የብሉን`), the heavy object endings after a singular verb (`ነይሩኒ`, `በለትኒ`), *nəssəxa*, *ḥammuštä*, verbs with a weak last or middle
+consonant (`ይሰቲ`, `ይመውት`), participles of type B (`ውሱን`).
+
+By hand, with the source of the length:
+
+| | grammar | English Wiktionary | only HornMorpho |
+|---|---|---|---|
+| nouns, numbers and small words | 11 | 10 | 37 |
+| short nouns with possessive endings | 1 (`ወዲ`) | 2 (`ልቢ`, `ሕጊ`) | 5 |
+| roots of adjectives | 3 | 5 | 15 |
+| verbs with a weak last consonant | 2 | 0 | 10 |
+
+The rules for *while* (`እናበለ`), nouns of manner (`ኣዘራርባ`), mutual nouns (`ዝርርብ`) and infinitives (`ምትሕግጋዝ`) also rest on HornMorpho only. These words and rules stand in
+`src/ti.rs` between the lines "HornMorpho only: begin" and "end" and can be deleted there; the ten verb roots are the second list of `FINAL` in `tools/ti_verb_table.py`.
+`ን`/`ብ` before an infinitive keeps the infinitive's syllables (`ንምፍላጥ` nɨmɨflatʼ).
+
+Against HornMorpho 5.3.6 (none of its files is included), words for which it has one reading with the same consonants, nouns, adjectives, numbers and other small classes:
+
+| frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
+|---|---|---|---|---|---|---|
+| looked at while the rules were written | 1,574 | 74.8% | 85.5% | 14% | 52% | 96% |
+| not looked at, not used for the rules | 1,613 | 73.4% | 80.7% | 14.5% | 40.7% | 93.7% |
+
+The words taken from HornMorpho are part of this score: without them and the rules resting on it alone the two rows are 80.1% and 78.2%. The second row was scored a second time
+after words without a source had been taken out.
+
+For verbs (905 words not looked at) 69.3% before and 73.4% now. HornMorpho reads many type A verbs only as type B (`ነበረ` with a long b), against the grammar, so this number has a low ceiling.
 
 ## The first version, and the epenthesis fix
 

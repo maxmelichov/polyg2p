@@ -222,7 +222,13 @@ uk.lex (optional Ukrainian stress lexicon, data pack, not in the wheel)
 data/uk_stem.tsv, data/uk_suffix.tsv (Ukrainian stress statistics)
     Aggregate counts computed from the stress-marked headwords and inflected forms in the kaikki.org extract of en.wiktionary
     (CC BY-SA 4.0 / GFDL; tools/uk_stress.py --kaikki). The files hold counts per word start and word ending, no Wiktionary
-    text. Same treatment as data/it_suffix.tsv.
+    text. Same treatment as data/it_suffix.tsv. The files are those of version 0.3.0, unchanged.
+
+data/it_petrocchi.tsv (Italian stress and open vowels of 581 words), data/it_suffix.tsv (in part)
+    From Policarpo Petrocchi, Novo dizionàrio universale della lingua italiana, Milan 1887-1891 (public domain; the author died in
+    1902), read from the plain text copies of the Internet Archive (https://archive.org/details/ID, ID = novodizionarios00petrgoog,
+    novodizionarioun01petruoft, novodizionarioun02petruoft, nvodizionrio00petruoft) by tools/it_petrocchi.py. Only the printed accents
+    were read.
 
 data/uk_hrinchenko.tsv (Ukrainian stress of 6,387 forms)
     From Borys Hrinchenko, Словарь української мови, Kyiv 1907-1909 (reprint Berlin 1924), as transcribed on Ukrainian
@@ -235,6 +241,10 @@ data/uk_hrinchenko.tsv (Ukrainian stress of 6,387 forms)
     elsewhere in its text (село́, зако́ну). A form is listed only where Hrinchenko's accent differs from the one that data/uk_stem.tsv
     and data/uk_suffix.tsv give: the accents are Hrinchenko's, but which forms are listed depends on those statistics, which are
     taken from Wiktionary (CC BY-SA, see above).
+data/uk_hrinchenko_forms.tsv (Ukrainian stress of 671,080 forms)
+    From the same dictionary and the same two copies, all of it: the headwords with their accents, the endings printed after them, and
+    the forms inflected from them by tools/uk_hrinchenko.py. No other source decides about a row; words whose stress is known to have
+    moved since 1909 are left out.
 data/uk_stress_hand.tsv (763 forms): written for this project, 682 by hand for frequent words of the same sentences and 81 by
     rules named in the header of the file.
 
@@ -660,6 +670,15 @@ lb.lex, lb.l2s - Luxembourgish word list and letter-to-sound trees, in the wheel
     Sprooch, https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-linguistesch-daten/ and
     https://data.public.lu/fr/datasets/letzebuerger-online-dictionnaire-lod-flexiounstabellen/, licence CC0 1.0). The readings of inflected forms are derived from those of their headwords.
 
+nl-int.lex - 27,000 Dutch words, in the wheel: made by tools/nl_build_lex.py from the Dutch list of ipa-dict
+    (https://github.com/open-dict-data/ipa-dict, data/nl.txt), IPA data provided by the Instituut voor de Nederlandse Taal
+    (https://www.ivdnt.org/) under a CC BY licence (no version stated). ipa-dict calls its data an automated conversion from different
+    sources; polyg2p relies on its statement. Changed: the sounds are those of polyg2p's rules; from the list come the place of
+    the main stress, some vowels, and whole readings of loans.
+
+data/am_stems.txt - Amharic stems behind prepositions; compiled into the crate, from word counts of the Amharic News Text
+    classification dataset (Israel Abebe Azime and Nebil Mohammed 2021, https://arxiv.org/abs/2103.05639, CC BY 4.0). The text is not included.
+
 af.lex, af.l2s - Afrikaans word list and letter-to-sound trees, in the wheel: made by tools/af_build_lex.py from
     * the NCHLT-inlang Pronunciation Dictionaries v1.2, https://hdl.handle.net/20.500.12185/365, Creative Commons
       Attribution 3.0 Unported (https://creativecommons.org/licenses/by/3.0/). Attribution: Department of Arts and
@@ -885,3 +904,43 @@ this repository provide comments and propose changes to this standard
 and may make copies/forks solely for such purposes provided that you
 reproduce this copyright notice and these terms of use in any such
 copy/fork.
+
+data/id_e.tsv - which e of 4,000 rarer Indonesian words is a schwa, from schwa_dict.csv of g2p-id (https://github.com/Wikidepia/g2p-id,
+    Copyright (c) 2026 Akmal, under the MIT License, whose permission notice is given in full above for Britfone and holds here in the same
+    words; the repository does not say where the file comes from, and polyg2p relies on its licence statement), less the words that ma.txt of ipa-dict (https://github.com/open-dict-data/ipa-dict, MIT License)
+    contradicts; built by tools/id_e.py
+
+data/ja_accents.tsv, data/ja_readings.tsv - accents of about 1,800 and readings of about 400 Japanese words, compiled into the crate: made by
+    tools/ja_accents.py and tools/ja_readings.py from UniDic 2.1.2
+    (https://clrd.ninjal.ac.jp/unidic/, as packaged in unidic-lite), used under its BSD licence:
+
+    Copyright (c) 2011-2013, The UniDic Consortium
+    All rights reserved.
+
+    Redistribution and use in source and binary forms, with or without
+    modification, are permitted provided that the following conditions are
+    met:
+
+     * Redistributions of source code must retain the above copyright
+       notice, this list of conditions and the following disclaimer.
+
+     * Redistributions in binary form must reproduce the above copyright
+       notice, this list of conditions and the following disclaimer in the
+       documentation and/or other materials provided with the
+       distribution.
+
+     * Neither the name of the UniDic Consortium nor the names of its
+       contributors may be used to endorse or promote products derived
+       from this software without specific prior written permission.
+
+    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

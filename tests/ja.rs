@@ -299,3 +299,125 @@ fn closed_symbol_inventory() {
         assert!(allowed.contains(&c), "unexpected symbol {c:?} in {out}");
     }
 }
+
+/// Accents that the chain rules of the dictionary do not give (`joined_accent`, `move_accents`, `data/ja_accents.tsv`), 今 不足 描く.
+#[test]
+fn accents_of_joined_words() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese_status().unwrap();
+    let bad: Vec<String> = [
+        // negatives, volitional, copula, ざる, ず
+        ("使わなかった", "^ツ[カワナ]カッタ$"),
+        ("使わなければ", "^ツ[カワナ]ケレバ$"),
+        ("行こう", "^イ[コ]ー$"),
+        ("学生だった", "^ガ[クセーダ]ッタ$"),
+        ("止まらざるを得ない", "^ト[マラザ]ルヲ#エ]ナイ$"),
+        ("吸わずに", "^ス[ワ]ズニ$"),
+        // two verbs, a verb with an accent before て, たり, しまう
+        ("知り始めて", "^シ[リハジ]メテ$"),
+        ("持っています", "^モ]ッテイマス$"),
+        ("動いたり", "^ウ[ゴ]イタリ$"),
+        ("食べてしまう", "^タ]ベテシマウ$"),
+        ("使ってしまう", "^ツ[カッテシマウ$"),
+        // particles
+        ("家には", "^イ[エ]ニワ$"),
+        ("乗っても", "^ノ[ッテ]モ$"),
+        ("部屋への", "^ヘ[ヤ]エノ$"),
+        ("利用するが", "^リ[ヨースル]ガ$"),
+        ("行くと", "^イ[ク]ト$"),
+        // adjectives, 一番
+        ("高い", "^タ[カ]イ$"),
+        ("高く", "^タ]カク$"),
+        ("高かった", "^タ[カ]カッタ$"),
+        ("一番高い", "^イ[チバン#タ[カ]イ$"),
+        // nouns
+        ("共産主義", "^キョ[ーサンシュ]ギ$"),
+        ("交通事故", "^コ[ーツージ]コ$"),
+        ("自動車会社", "^ジ[ドーシャガ]イシャ$"),
+        ("日本語", "^ニ[ホンゴ$"),
+        ("芸術家", "^ゲ[ージュツカ$"),
+        ("千円", "^セ[ンエン$"),
+        ("お座りください", "^オ[スワリクダサ]イ$"),
+        // never on ー ン ッ
+        ("何度も", "^ナ]ンドモ$"),
+        // readings
+        ("今", "^イ]マ$"),
+        ("今は", "^イ]マワ$"),
+        ("今年度", "^コ[ンネ]ンド$"),
+        ("睡眠不足", "^ス[イミンブ]ソク$"),
+        ("不足する", "^フ[ソクスル$"),
+        ("絵を描く", "^エ]ヲ#カ]ク$"),
+        ("小説を描く", "^ショ[ーセツヲ#エ[ガ]ク$"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(ja.prosody_kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+/// Words that the dictionary cuts in two or reads another way (`data/ja_readings.tsv`), kanji that stand alone, readings that follow
+/// from the words around them.
+#[test]
+fn readings_in_context() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    let kana = |t: &str| ja.prosody_kana(t).chars().filter(|c| !"^$?[]#_".contains(*c)).collect::<String>();
+    let bad: Vec<String> = [
+        ("新しい宮殿", "アタラシイキューデン"),
+        ("一万人", "イチマンニン"),
+        ("万人の自由", "バンニンノジユー"),
+        ("白髪が増えた", "シラガガフエタ"),
+        ("黄色い花と黄色の花", "キイロイハナトキイロノハナ"),
+        ("老犬と小猫", "ローケントコネコ"),
+        ("好きな人がいない", "スキナヒトガイナイ"),
+        ("日本人がいない", "ニホンジンガイナイ"),
+        ("高級車", "コーキューシャ"),
+        ("三つ上の人", "ミッツウエノヒト"),
+        ("雨が降りそうだ", "アメガフリソーダ"),
+        ("バスを降りた", "バスヲオリタ"),
+        ("お腹が空いている", "オナカガスイテイル"),
+        ("席が空いている", "セキガアイテイル"),
+        ("店が開いている", "ミセガアイテイル"),
+        ("筋が通っている", "スジガトーッテイル"),
+        ("学校に通っている", "ガッコーニカヨッテイル"),
+        ("放っておいて", "ホーッテオイテ"),
+        ("この辺に", "コノヘンニ"),
+        ("この種の猫", "コノシュノネコ"),
+        ("そんな風に", "ソンナフーニ"),
+        ("風に吹かれて", "カゼニフカレテ"),
+        ("金を借りる", "カネヲカリル"),
+        ("金の指輪", "キンノユビワ"),
+        ("お米", "オコメ"),
+        ("稼ぎ手", "カセギテ"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}
+
+/// Whether a phrase takes in the word after it depends on its accent.
+#[test]
+fn phrases_by_accent() {
+    let Some(g) = engine() else { return };
+    let ja = g.japanese().unwrap();
+    let bad: Vec<String> = [
+        ("駅である。", "^エ]キデ#ア]ル$"),
+        ("空港である。", "^ク[ーコーデア]ル$"),
+        ("静かではありません。", "^シ]ズカデワ#ア[リマセ]ン$"),
+        ("詳しく話した。", "^ク[ワシ]ク#ハ[ナ]シタ$"),
+        ("高くなった。", "^タ]カクナッタ$"),
+        ("送るつもりだ。", "^オ[クルツモリダ$"),
+        ("分析において", "^ブ[ンセキニオ]イテ$"),
+        ("解決できる問題", "^カ[イケツデキ]ル#モ[ンダイ$"),
+        ("たくさん食べる。", "^タ[クサン#タ[ベ]ル$"),
+        ("せっかく来た。", "^セ[ッカク#キ]タ$"),
+        ("そのままにする。", "^ソ[ノママ]ニ#ス[ル$"),
+        ("待ってください。", "^マ]ッテ#ク[ダサ]イ$"),
+        ("言ってください。", "^イ[ッテクダサ]イ$"),
+    ]
+    .into_iter()
+    .filter_map(|(t, want)| Some(ja.prosody_kana(t)).filter(|p| p != want).map(|p| format!("{t}: {p} (expected {want})")))
+    .collect();
+    assert!(bad.is_empty(), "{bad:#?}");
+}

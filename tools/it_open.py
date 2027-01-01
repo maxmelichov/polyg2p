@@ -1,8 +1,10 @@
 """Ending-based open/closed probability for stressed e/o (reads it_lex.tsv, it_suffix.tsv)."""
-import collections
+import collections, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_words import uncounted
 VL = "aeiouàèéìòóùíú"
 suf = {}
-for line in open('it_suffix2.tsv'):
+for line in open('it_suffix.tsv'):
     s, st = line.rstrip('\n').split('\t')
     suf[s] = int(st)
 def pred(w):
@@ -13,7 +15,7 @@ def pred(w):
 stats = collections.defaultdict(collections.Counter)
 for line in open('it_lex.tsv'):
     w, st, op = line.rstrip('\n').split('\t')[:3]
-    if op == '-':
+    if op == '-' or uncounted(w):
         continue
     if st == '-':
         if op != 'c':

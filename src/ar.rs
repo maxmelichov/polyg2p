@@ -172,8 +172,8 @@ impl Dialect {
             Dialect::Moroccan | Dialect::Algerian => Interdentals::Stops,
             Dialect::Lebanese | Dialect::Syrian if opt("oldlev") => Interdentals::Stops,
             // Egypt and the Hijaz: learned words have s z zˤ, inherited words t d dˤ. Damascus and Beirut too
-            // (masalan, saqāfe against tlāte, tūm)
-            Dialect::Egyptian | Dialect::Saidi | Dialect::Hijazi | Dialect::Lebanese | Dialect::Syrian => Interdentals::InheritedSibilant,
+            // (masalan, saqāfe against tlāte, tūm), and the towns of Palestine (en.wikipedia.org/wiki/Palestinian_Arabic)
+            Dialect::Egyptian | Dialect::Saidi | Dialect::Hijazi | Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban => Interdentals::InheritedSibilant,
             // Khartoum: s z in learned words, as its descriptions say
             Dialect::Sudanese if !opt("oldsd") => Interdentals::InheritedSibilant,
             Dialect::Sudanese => Interdentals::Inherited,
@@ -186,7 +186,7 @@ impl Dialect {
     fn jim(self) -> &'static str {
         match self {
             // Algiers has dʒ; rural Algeria and Libya ʒ; urban Levant ʒ
-            Dialect::Lebanese | Dialect::Syrian | Dialect::Lev | Dialect::Moroccan | Dialect::Tunisian | Dialect::Libyan => "ʒ",
+            Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban | Dialect::Lev | Dialect::Moroccan | Dialect::Tunisian | Dialect::Libyan => "ʒ",
             Dialect::Egyptian | Dialect::Omani => "g",
             _ => "dʒ",
         }
@@ -203,7 +203,8 @@ impl Dialect {
     /// the vowel of tāʾ marbūṭa after a plain consonant
     fn taa_vowel(self) -> &'static str {
         match self {
-            Dialect::Lev | Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban => "e",
+            // Jordan: maktabe in the north and the south, -a with the Bedouins (en.wikipedia.org/wiki/Jordanian_Arabic)
+            Dialect::Lev | Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban | Dialect::Jordanian => "e",
             _ => "a",
         }
     }
@@ -512,6 +513,14 @@ const Q_KEEP: &[&str] = &[
     "قياسي", "قسم", "موقع", "منطقي", "عقيدة", "فقه", "قدس", "قداسة", "مقدس", "تقدم", "استقالة", "قاضي",
     "موسيقى", "قاموس", "قارة", "ديمقراطية", "ديمقراطي", "تقليدي", "تقليدية", "تقنية", "قنصلية",
 ];
+/// Learned words with q in the Levant only, whose g dialects say g. The list rests on the WikiPron dev words of South Levantine.
+const LEV_Q: &[&str] = &[
+    "اقترح", "اقتحم", "انقذ", "استقال", "اقلية", "اقنع", "اقصى", "عبقري", "افريقيا", "قناة", "قبرص", "قارن", "قصف", "قزم", "قرض", "صديق", "اصدقاء", "مستنقع",
+    "فقرة", "طاقة", "بطاقة", "علاقة", "قزمة", "عقبة",
+];
+/// Words of `Q_KEEP` that have g in the Hijaz, where q is a learned variant of g (en.wikipedia.org/wiki/Hejazi_Arabic); the choice of words rests on
+/// WikiPron dev.
+const HIJAZ_G: &[&str] = &["حقيقة", "حقيقي", "حقيقية", "تحقيق", "قاضي", "قضية", "قضايا"];
 /// Inherited words that have t d dˤ in the varieties whose learned words keep θ ð ðˤ (Interdentals::Inherited).
 const INHERITED_STOPS: &[&str] = &[
     "ثلاثة", "ثلاث", "ثلاثين", "ثلث", "ثاني", "ثانية", "اثنين", "اثنان", "ثمانية", "ثمان", "ثمانين", "كثير", "كثيرة",
@@ -562,14 +571,20 @@ impl Reflex {
         let cs = cores(skel);
         let has = |list: &[&str]| cs.iter().any(|c| list.contains(&c.as_str()));
         let reg = if d.colloquial() { register() } else { Register::Observed };
-        // Beirut, Damascus and the Palestinian towns say ʔ in everyday words and q only in the learned ones
+        // Beirut, Damascus, Amman and the Palestinian towns say ʔ in everyday words and q only in the learned ones
         // (`Q_KEEP`): a q that the lexicon or the tagger heard in public speech is not the word's everyday sound
-        let everyday = d.colloquial() && reg == Register::Observed && matches!(d, Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban) && !opt("levq");
+        let everyday = d.colloquial() && reg == Register::Observed && matches!(d, Dialect::Lebanese | Dialect::Syrian | Dialect::PalUrban | Dialect::Jordanian) && !opt("levq");
         // urban Palestinian and Jordanian speakers say q in most words of public speech; their everyday reflex is ʔ
         let mut qaf = if (reg == Register::Casual || everyday) && matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
         // (in everyday talk the g dialects say g in learned words too: igtiṣād, tagnija)
         if qaf != "q" && (has(Q_FIXED) || has(Q_KEEP) && (reg != Register::Casual || qaf != "g")) {
             qaf = "q";
+        }
+        if everyday && has(LEV_Q) {
+            qaf = "q";
+        }
+        if d == Dialect::Hijazi && reg == Register::Observed && has(HIJAZ_G) {
+            qaf = "g";
         }
         if d.region() == Region::Mag && (has(MAG_G) || d != Dialect::Tunisian && has(MAG_G_SAY)) {
             qaf = "g";
@@ -590,13 +605,13 @@ impl Reflex {
         };
         let inherited = has(INHERITED_STOPS) || axad;
         let stops = match d.interdentals() {
-            // the Palestinian towns have t in aktar, mitl (and ktīr, see `segments`)
-            Interdentals::Kept => d == Dialect::PalUrban && has(LEV_STOPS) && reg != Register::Formal,
+            Interdentals::Kept => false,
             Interdentals::Stops => true,
             Interdentals::Inherited | Interdentals::InheritedSibilant if matches!(d, Dialect::Syrian | Dialect::Lebanese) => {
                 inherited && !has(LEV_SIBILANT) || has(D_DEMONSTRATIVES) || has(LEV_STOPS)
             }
-            Interdentals::Inherited | Interdentals::InheritedSibilant => inherited || d == Dialect::Hijazi && has(D_DEMONSTRATIVES),
+            // the Palestinian towns have t in aktar, mitl (and ktīr, see `segments`)
+            Interdentals::Inherited | Interdentals::InheritedSibilant => inherited || matches!(d, Dialect::Hijazi | Dialect::PalUrban) && has(D_DEMONSTRATIVES) || d == Dialect::PalUrban && has(LEV_STOPS) && reg != Register::Formal,
         };
         let sibilant = !stops && d.interdentals() == Interdentals::InheritedSibilant;
         let (th, dh) = if stops { ("t", "d") } else if sibilant { ("s", "z") } else { ("θ", "ð") };
@@ -1302,6 +1317,21 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
         'أ' | 'إ' | 'آ' => 'ا',
         c => c,
     }).collect();
+    if let Some(p) = Some(d).filter(|&d| d == Dialect::Moroccan).and_then(|_| moroccan_present(&skeleton, d)) {
+        return p;
+    }
+    if let Some(p) = Some(d).filter(|d| d.colloquial() && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_past(w, &skeleton, d)) {
+        return p;
+    }
+    if let Some(p) = Some(d).filter(|d| matches!(d, Dialect::Tunisian | Dialect::Libyan) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| tunisian_present(&skeleton, d)) {
+        return p;
+    }
+    if let Some(p) = Some(d).filter(|d| matches!(d.region(), Region::Iq | Region::Gulf | Region::Mag | Region::Ye) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| gulf_present(&skeleton, d)) {
+        return p;
+    }
+    if let Some(p) = Some(d).filter(|d| (matches!(d.region(), Region::Eg | Region::Lev) || *d == Dialect::Sudanese) && lex_colloquial(&skeleton, *d).is_none()).and_then(|_| colloquial_present(&skeleton, d)) {
+        return p;
+    }
     if let Some(m) = root_lam_marked(w, &skeleton).filter(|_| !opt("noroot_lam")) {
         return segments(&m, d);
     }
@@ -1431,7 +1461,7 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             k += 1;
         }
         // the packaged tagger gives verbs the ya-, yu- of MSA: yiktub, biyiktub in the Levant, Egypt and Iraq
-        if MSA_VOWELS.load(std::sync::atomic::Ordering::Relaxed) && !surface(d) && matches!(d.region(), Region::Lev | Region::Eg | Region::Iq) && ya_verb(&skeleton) {
+        if MSA_VOWELS.load(std::sync::atomic::Ordering::Relaxed) && !surface(d) && (matches!(d.region(), Region::Lev | Region::Eg | Region::Iq | Region::Ye) || d == Dialect::Hijazi) && ya_verb(&skeleton) {
             if let Some(k) = out.iter().take(4).position(|p| p == "j") {
                 if out.get(k + 2).is_some_and(|p| !is_vowel(p)) && matches!(out[k + 1].as_str(), "a" | "u") {
                     out[k + 1] = "i".into();
@@ -1465,6 +1495,15 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             *out.last_mut().unwrap() = "a".into();
             out.push("n".into());
         }
+        // no other word ends in the -an of the formal language: mšīna "we went", baṭāṭa
+        if skeleton.ends_with('ا') && !TANWIN.contains(&core) && out.last().is_some_and(|p| p == "an") {
+            *out.last_mut().unwrap() = "a".into();
+        }
+        // "my" and "you (f.)" after a consonant: xālti, ʕamalti; not a word of three letters (zayy, ʕalayy)
+        if out.len() > 4 && skeleton.chars().count() > 3 && skeleton.ends_with('ي') && out[out.len() - 2..] == ["a", "j"] && !skeleton.ends_with("اي") && !matches!(core, "شوي" | "لوي" | "بني") {
+            out.truncate(out.len() - 2);
+            out.push("i".into());
+        }
         // dāyman has two syllables (Wiktionary, دايما)
         if core == "دايما" {
             if let Some(k) = out.windows(2).position(|p| p[0] == "j" && p[1] == "i") {
@@ -1478,10 +1517,64 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
             }
         }
     }
+    if matches!(d.region(), Region::Eg | Region::Lev) && !surface(d) {
+        reflexive(&mut out, &skeleton);
+    }
+    if d.colloquial() {
+        word_shapes(&mut out, &skeleton, d);
+    }
     match d.region() {
         Region::Eg => egyptian(&mut out, surface(d)),
+        Region::Lev if !surface(d) => levantine(&mut out, &skeleton, d),
         Region::Mag => {
-            maghrebi(&mut out);
+            maghrebi(&mut out, d);
+            // no long consonant at the end after a long vowel (daːr, raːs, ʕaːm)
+            if let [.., v, x, y] = &out[..] {
+                if v.ends_with('ː') && x == y {
+                    out.pop();
+                }
+            }
+            if matches!(d, Dialect::Moroccan | Dialect::Algerian) {
+                schwa(&mut out);
+                // the vowel of a noun of three consonants stands before a last l, r or n: bħər, ʒbən, kħəl (WikiPron dev: 34 of 44 such words)
+                if let [x, v, y, z] = &out[..] {
+                    let liquid = |p: &String| matches!(p.as_str(), "l" | "r" | "n");
+                    if skeleton != "مصر" && !is_vowel(x) && is_vowel(v) && !v.ends_with('ː') && !is_vowel(y) && liquid(z) && !liquid(y) && !matches!(y.as_str(), "w" | "j") {
+                        out.swap(1, 2);
+                        out[2] = "ə".into();
+                    }
+                }
+                // no diphthongs before a consonant: biːt, luːn (WikiPron dev: 45 of 65 words of the shape CayC, CawC)
+                if d == Dialect::Moroccan {
+                    for k in (1..out.len().saturating_sub(2)).rev() {
+                        let long = match out[k + 1].as_str() {
+                            "j" => "iː",
+                            "w" => "uː",
+                            _ => continue,
+                        };
+                        if matches!(out[k].as_str(), "a" | "ə") && !is_vowel(&out[k + 2]) && out[k + 2] != out[k + 1] && !is_vowel(&out[k - 1]) {
+                            out.splice(k..k + 2, [long.to_string()]);
+                        }
+                    }
+                }
+                // no vowel before two consonants at the beginning: stəʕməl, xtaːr (en.wikipedia.org/wiki/Moroccan_Arabic, "There are no verbal
+                // clusters that begin with a vowel"; Abdel-Massih 1974, Advanced Moroccan Arabic, lexicon: st?ml, xtar)
+                if w.starts_with('ا') && !skeleton.starts_with("ال") && out.len() > 4 && out[0] == "i" && !is_vowel(&out[1]) && !is_vowel(&out[2]) {
+                    out.remove(0);
+                    if out[0] == "t" && out[1] == "t" {
+                        out.remove(0);
+                    }
+                }
+                // mya 'hundred' (Abdel-Massih 1974, lexicon: my:a, stmy:a), also in xəmsəmya (WikiPron dev)
+                if skeleton.trim_start_matches('و').strip_suffix("مية").is_some_and(|r| matches!(r, "" | "تلت" | "ربع" | "خمس" | "ست" | "سبع" | "تمن" | "تسع")) {
+                    let cut = out.iter().rposition(|p| p == "m").unwrap_or(0);
+                    out.truncate(cut + 1);
+                    if cut > 1 && !is_vowel(&out[cut - 1]) {
+                        out.insert(cut, "ə".into());
+                    }
+                    out.extend(["j", "a"].map(String::from));
+                }
+            }
             if d == Dialect::Tunisian && !opt("noimala") {
                 tunisian_imala(&mut out);
             }
@@ -1491,10 +1584,505 @@ pub fn segments(w: &str, d: Dialect) -> Vec<String> {
                 out[0] = "a".into();
             }
             break_final_cluster(&mut out);
+            if matches!(d, Dialect::Gulf | Dialect::Iraqi) {
+                if d == Dialect::Gulf || out.len() == 5 && !matches!(out[2].as_str(), "sˤ" | "dˤ" | "tˤ" | "ðˤ" | "m") || matches!(skeleton.as_str(), "سمك" | "سمچ" | "سمج") || skeleton.ends_with('ى') {
+                    gulf_raising(&mut out, d);
+                }
+            }
         }
         _ => {}
     }
     out
+}
+
+/// Adjectives in -aːn, whose first syllable is closed and has a: taʕbaːn, bardaːn, ɣalˤtˤaːn. Syria: Cowell 1964, p. 132 and 258 f.
+/// (https://archive.org/details/AReferenceGrammarOfSyrianArabic_201704); Egypt: Abdel-Massih et al. 1979 (https://archive.org/details/micro_IA41153455_0846);
+/// the Hijaz: Omar 1975 (https://archive.org/details/micro_IA41153006_0711). The words that are in none of them are WikiPron dev words.
+const ADJ_AN: &[&str] = &[
+    "تعبان", "جوعان", "جيعان", "زعلان", "عطشان", "فرحان", "كسلان", "سكران", "بردان", "غلطان", "شبعان", "نعسان", "عريان", "دفيان", "جربان",
+    "بطران", "ضعفان", "مرضان", "غيران", "خجلان", "مليان", "حفيان", "حزنان", "ندمان", "زهقان", "قرفان", "غضبان", "سهران", "خربان", "غرقان",
+    "نحفان", "غلبان",
+];
+/// Everyday verbs that are said with a long second consonant only (form II): ɣammadˤ, tˤannaʃ, ballaʃ, sawwa. WikiPron dev words, but for
+/// naddaf (Omar 1975), sˤalla, ɣatˤtˤa, wasˤsˤa (Feghali 2008) and samma (Cowell 1964).
+const FORM_II: &[&str] = &[
+    "طنش", "غمض", "غمس", "طمن", "زقف", "بلش", "حمس", "نظف", "نضف", "فحط", "قشر", "ركز", "رتب", "جهز", "فتش", "جرب", "كمل", "سجل", "صلح", "فكر", "سوى",
+    "ودى", "ورى", "صلى", "سمى", "خلى", "ربى", "نقى", "غطى", "وصى", "غنى",
+];
+/// Tools, trades and other nouns of the shape CaCCāC(a): ɣallaːja, ʃawwaːja, sawwaːɡ. Trades: Caspari's grammar in Wright's translation, § 233, rem. a
+/// (https://archive.org/details/bub_gb__aaooYszrK0C); trades and tools: Cowell 1964, p. 152 f. (tˤabbaːx, sajjaːra, barraːje). The words that are not in
+/// the books named at `ADJ_AN` or in Feghali 2008 are WikiPron dev words.
+const DOUBLED: &[&str] = &[
+    "غلاي", "قلاي", "جلاي", "دفاي", "شواي", "صفاي", "نشاف", "ولاع", "سداد", "كسار", "غسال", "مصاص", "نظار", "نضار", "نفاخ", "خلاط", "عصار", "براي", "شطاب", "عضاض",
+    "نقاص", "ستاي", "شعال", "حكاك", "صراف", "دعاس", "طيار", "سيار", "سواق", "بياع", "حلاق", "نجار", "خباز", "جزار", "لحام", "بخاخ", "شحاد", "كذاب", "كداب", "نصاب", "حداد", "دهان",
+    "خياط", "طباخ", "فلاح", "عطار", "صياد", "عمال", "ركاب", "سجاد", "ثلاج", "تلاج", "طراح", "بواب", "فكان",
+];
+/// Everyday verbs with i i in the past: ʃirib, nizil, libis in Egypt (Abdel-Massih et al. 1979), ʃirib, ʕirif, fihim in the Hijaz (Omar 1975), the pattern
+/// FəʕeL of Syria (Cowell 1964, p. 71: fahem, ləʕeb, kəber). Iraq has i a: libas, kitab, sikan (Van Wagoner 1949, Spoken Iraqi Arabic,
+/// https://archive.org/details/micro_IA41153141_0421). On the Gulf CiCiC is unstable and CiCaC is said for it (Feghali 2008, § 4.2.5,
+/// https://archive.org/details/gulf-arabic-the-dialects-of-kuwait-bahrain-qatar-oman-with-lexicon-and-grammar). The words that are in none of them are
+/// WikiPron dev words.
+const VERBS_I: &[&str] = &[
+    "شرب", "عرف", "فهم", "سمع", "نزل", "رجع", "لبس", "ركب", "وصل", "زعل", "كبر", "لعب", "ضحك", "تعب", "شبع", "عطش", "نسي", "رضي", "لقي", "ندم", "زهق", "يبس", "طلع", "حمي", "غمي", "وطي", "صغر", "خرب",
+];
+/// Nouns of the shape of a form II verb with twice the same letter (sabab), which are no verbs.
+const TWICE: &[&str] = &[
+    "سبب", "عدد", "مدد", "قصص", "صدد", "ملل", "خلل", "شلل", "ضرر", "جدد", "شقق", "غدد", "سنن", "همم", "امم", "قمم", "حجج", "حصص", "زلل", "طلل", "لبب", "حلل", "مرر", "سدد",
+];
+/// Participles that are left as the tagger reads them, with mu-.
+const MU: &[&str] = &["مربع", "مسلسل", "موظف", "منبه", "منوم", "مخدر", "محمد", "مثلث", "مؤلف", "مؤسس", "مدرس", "ممثل", "ممرض", "منظم", "مؤقت", "مفكر", "محرم", "محقق", "مسدس", "مصور", "مسطل"];
+/// Learned nouns that are left as the tagger reads them, with the vowel of the first syllable, in Beirut and Damascus.
+const NORTH_I: &[&str] = &[
+    "سياس", "رياض", "نهاي", "ولاي", "عبار", "رسال", "قياد", "سياد", "ادار", "سفار", "بداي", "زياد", "حضار", "سؤال", "نظام", "قضاي", "دراس", "تجار", "صناع", "علاج", "دفاع", "خلاف", "خلال", "قرار", "شعار",
+    "حساس", "سعود", "ثقاف", "وزار", "سؤا", "سوال", "اداء", "فلان", "خطاب", "جهاد", "مثال",
+];
+
+/// Shapes of words that the vowels of the formal language miss in the dialects:
+/// the participle CāyiC (Abdel-Massih et al. 1979, p. 3: nāyim); forms V and VI without the a of ta- (tʕallam, tʒāhal: Cowell 1964, p. 86-88, and
+/// en.wikipedia.org/wiki/Levantine_Arabic_grammar; atfaddal, atkallam in the Hijaz: Omar 1975; itkallim in Egypt: Abdel-Massih et al. 1979);
+/// the Levantine participle without the u of mu- (mʕallem: Cowell 1964, p. 47); -ān adjectives; form II verbs; ō in nouns and loans whose second letter is و
+/// (ʃōrba: Cowell 1964, and WikiPron dev); no long consonant after a long vowel; no -an behind ى.
+fn word_shapes(s: &mut Vec<String>, skeleton: &str, d: Dialect) {
+    let v = |p: Option<&String>| p.is_some_and(|p| is_vowel(p));
+    let c = |p: Option<&String>| p.is_some_and(|p| !is_vowel(p));
+    let core = skeleton.strip_prefix('و').filter(|r| r.chars().count() > 3).unwrap_or(skeleton);
+    let at = usize::from(core.len() < skeleton.len());
+    let bare = core.strip_prefix("ال").unwrap_or(core);
+    let l: Vec<char> = bare.chars().collect();
+    let east = d.region() != Region::Mag;
+    let lev = d.region() == Region::Lev;
+    let n = s.len();
+    if skeleton.ends_with('ى') && n > 3 && s[n - 1] == "n" && s[n - 2] == "a" {
+        s.pop();
+    } else if skeleton.ends_with('ى') && s.last().is_some_and(|p| p == "an") {
+        *s.last_mut().unwrap() = "a".into();
+    }
+    if let [.., x, y, z] = &s[..] {
+        if x.ends_with('ː') && y == z && !is_vowel(y) {
+            s.pop();
+        }
+    }
+    if l.len() >= 4 && l[1] == 'ا' && l[2] == 'ي' && !["ضايق", "عاين", "ساير", "عاير", "قايض"].iter().any(|w| bare.starts_with(w)) && matches!(l[4..], [] | ['ة'] | ['ه'] | ['ي', 'ن'] | ['ا', 'ت']) {
+        if let Some(k) = (1..s.len().saturating_sub(3)).find(|&k| s[k] == "aː" && s[k + 1] == "j" && s[k + 2] == "a") {
+            s[k + 2] = "i".into();
+        }
+    }
+    // forms V and VI: k is the t, and after its a comes CaCC- (with a vowel) or Cā
+    let five = |s: &[String], k: usize| {
+        s.get(k).is_some_and(|p| p == "t") && s.get(k + 1).is_some_and(|p| p == "a") && c(s.get(k + 2))
+            && (s.get(k + 3).is_some_and(|p| p == "a") && c(s.get(k + 4)) && c(s.get(k + 5)) && s.get(k + 6).is_some_and(|p| matches!(p.as_str(), "a" | "aː"))
+                || s.get(k + 3).is_some_and(|p| p == "aː") && c(s.get(k + 4)) && s.get(k + 5).is_some_and(|p| p == "a"))
+    };
+    if east && core.starts_with("ات") && l.len() > 4 {
+        let first = at + usize::from(s.get(at).is_some_and(|p| p == "ʔ"));
+        if v(s.get(first)) {
+            if s.get(first + 1).is_some_and(|p| p == "t") && s.get(first + 2).is_some_and(|p| p == "t") && five(s, first + 2) {
+                s.remove(first + 1);
+            }
+            if five(s, first + 1) {
+                s.remove(first + 2);
+                s[first] = if d == Dialect::Hijazi { "a" } else { "i" }.into();
+            }
+        }
+    } else if (lev || d.region() == Region::Iq) && core.starts_with('ت') && !["تلات", "تما", "تعال", "تلاث", "تسع", "تقيل", "تعلب"].iter().any(|w| core.starts_with(w)) && five(s, at) {
+        s.remove(at + 1);
+    }
+    let start = s.len();
+    if lev && core.starts_with('م') && !core.starts_with("مت") && !MU.iter().any(|w| core.starts_with(w)) && start > at + 6 && s[at] == "m" && s[at + 1] == "u" && c(s.get(at + 2)) && s[at + 3] == "a" && c(s.get(at + 4)) && c(s.get(at + 5)) && v(s.get(at + 6)) {
+        s.remove(at + 1);
+    }
+    if east {
+        let stem = bare.strip_suffix("ين").or_else(|| bare.strip_suffix(['ة', 'ه'])).unwrap_or(bare);
+        if ADJ_AN.contains(&stem) {
+            // the consonants before the ā of -ān
+            if let Some(long) = s.iter().rposition(|p| p == "aː") {
+                let cons: Vec<usize> = (0..long).rev().filter(|&k| !is_vowel(&s[k])).take(3).collect();
+                if let [z, y, x] = cons[..] {
+                    let mid = [s[x].clone(), "a".into(), s[y].clone(), s[z].clone()];
+                    s.splice(x..long, mid);
+                }
+            }
+        }
+        let same = l.len() == 3 && l[1] == l[2] && !matches!(l[1], 'و' | 'ي' | 'ا') && !TWICE.contains(&bare);
+        if bare == core && (same || FORM_II.contains(&bare)) && s.len() >= at + 4 && c(s.get(at)) && v(s.get(at + 1)) && c(s.get(at + 2)) && v(s.get(at + 3)) && !s[at + 3].ends_with('ː') && s.len() - at <= 5 {
+            s[at + 1] = "a".into();
+            s[at + 3] = "a".into();
+            let twin = s[at + 2].clone();
+            s.insert(at + 2, twin);
+        }
+    }
+    // ū, ī and other words of the same letters are no such nouns: the ā must follow the second letter
+    let noun = bare.strip_suffix("ات").or_else(|| bare.strip_suffix("ين")).or_else(|| bare.strip_suffix(['ة', 'ه'])).unwrap_or(bare);
+    if DOUBLED.contains(&noun) && !matches!(bare, "ركاب" | "عمال" | "شعال" | "حكاك") {
+        if let Some(k) = (1..s.len().saturating_sub(2)).find(|&k| matches!(s[k].as_str(), "a" | "i" | "u") && !is_vowel(&s[k - 1]) && !is_vowel(&s[k + 1]) && s[k + 2] == "aː") {
+            s[k] = "a".into();
+            let twin = s[k + 1].clone();
+            s.insert(k + 1, twin);
+        }
+    }
+    // the past of forms VII, VIII and X begins with a in the Hijaz: aʃtaɣal, aʃtara (Omar 1975)
+    if d == Dialect::Hijazi && at == 0 && core.starts_with('ا') && !bare.ends_with(['ة', 'ي']) && s.first().is_some_and(|p| p == "i") {
+        let a = |k: usize| s.get(k).is_some_and(|p| matches!(p.as_str(), "a" | "aː"));
+        let t = |k: usize| s.get(k).is_some_and(|p| p == "t");
+        if t(2) && a(3) || s.get(1).is_some_and(|p| p == "n") && c(s.get(2)) && s.get(3).is_some_and(|p| p == "a") {
+            s[0] = "a".into();
+        }
+    }
+    // CaCCūC in the Maghreb, the Levant and the Hijaz (Cowell 1964, p. 39: ʕasˤfuːr, sˤanduːʔ, tˤarbuːʃ; the Maghreb and the Hijaz: every such
+    // word of WikiPron dev, 29 and 18)
+    if (!east || lev || d == Dialect::Hijazi) && bare == core && at == 0 && l.len() > 4 && l[3] == 'و' && s.len() > 5 && c(s.first()) && s[1] == "u" && c(s.get(2)) && c(s.get(3)) && s[4] == "uː" && s[2] != s[3] && l[0] != 'م' {
+        s[1] = "a".into();
+    }
+    // Iraq: ʃifit, kitabit 'I' (Van Wagoner 1949)
+    if d == Dialect::Iraqi && skeleton.ends_with('ت') && l.len() == 3 && s.len() == 4 && s[3] == "t" && matches!(s[1].as_str(), "u" | "i") && c(s.get(2)) && s[2] != "n" {
+        s[1] = "i".into();
+        s.insert(3, "i".into());
+    }
+    if east && bare == core && VERBS_I.contains(&bare) && s.len() >= at + 4 && !s.iter().any(|p| p.ends_with('ː')) && !s[at..].windows(2).any(|p| p[0] == p[1]) {
+        let cons: Vec<String> = s[at..].iter().filter(|p| !is_vowel(p)).cloned().collect();
+        let gulf = d.region() == Region::Iq || d.region() == Region::Gulf && d != Dialect::Hijazi;
+        let deep = cons.iter().take(2).any(|p| matches!(p.as_str(), "ʕ" | "ħ" | "h" | "x" | "ɣ" | "q" | "ʔ"));
+        let noun = bare == "عطش" && d.region() == Region::Eg;
+        if !noun && (cons.len() == 3 || cons.len() == 2 && bare.ends_with('ي')) {
+            s.truncate(at);
+            s.extend([cons[0].clone(), if gulf && deep { "a" } else { "i" }.into(), cons[1].clone(), if gulf && cons.len() == 3 { "a" } else { "i" }.into()]);
+            s.extend(cons.get(2).cloned());
+        }
+    }
+    // a short i after a long vowel is dropped before the feminine -a in the Hijaz, on the Gulf and in Iraq too:
+    // saːkna (Omar 1975), ɡaːʕda (Feghali 2008), kaːtba (Van Wagoner 1949)
+    if matches!(d, Dialect::Hijazi | Dialect::Gulf | Dialect::Bahraini | Dialect::Iraqi) && skeleton.ends_with(['ة', 'ه']) {
+        let n = s.len();
+        if n > 5 && s[n - 5].ends_with('ː') && s[n - 3] == "i" && !is_vowel(&s[n - 4]) && !is_vowel(&s[n - 2]) && s[n - 4] != s[n - 2] && s[n - 2] != "j" && s[n - 2] != "w" && s[n - 4] != "j" {
+            s.remove(n - 3);
+        }
+    }
+    // names of countries in -nja, -zja: isbaːnja, maːliːzja (WikiPron dev)
+    if skeleton.ends_with("يا") {
+        let end = if s.len() > 5 && s.ends_with(&["j", "j", "a"].map(String::from)) { s.len() - 4 } else { s.len().saturating_sub(3) };
+        if end > 2 && s[end] == "i" && !is_vowel(&s[end - 1]) && s[end - 2].ends_with('ː') {
+            s.splice(end.., ["j", "a"].map(String::from));
+        }
+    }
+    if l.len() > 3 && l[1] == 'و' && (!matches!(l[0], 'ا' | 'ت' | 'و' | 'ي') || bare == "يومين") && !bare.starts_with("فوض") && !bare.ends_with("ان") && !AW_NOUNS.iter().any(|w| bare.strip_suffix(['ة', 'ه', 'ي']) == Some(w)) && (l[0] != 'م' || matches!(bare, "موجات" | "موجة" | "موفي")) && d != Dialect::Yemeni {
+        if let Some(k) = s.windows(3).position(|p| p[0] == "a" && p[1] == "w" && !is_vowel(&p[2]) && !matches!(p[2].as_str(), "w" | "j")).filter(|&k| k <= 3) {
+            s.splice(k..k + 2, ["oː".to_string()]);
+            // ʃoːrba, doːlka
+            if s.len() == k + 5 && !is_vowel(&s[k + 1]) && s[k + 2] == "a" && !is_vowel(&s[k + 3]) && is_vowel(&s[k + 4]) && s[k + 1] != s[k + 3] {
+                s.remove(k + 2);
+            }
+        }
+    }
+    // Beirut and Damascus drop a short i or u of an open first syllable before a long vowel: ktāb, ħsˤān, lsān (Cowell 1964, p. 30, 222, 299 f.); the rest
+    // of the Levant in the words below (WikiPron dev and Cowell)
+    if lev && s.len() > 4 && l.len() > 2 && at == 0 && bare == core && c(s.first()) && matches!(s[1].as_str(), "i" | "u") && c(s.get(2)) && s[3].ends_with('ː') && s[2] != "ʔ" && s[0] != "w" {
+        let north = matches!(d, Dialect::Lebanese | Dialect::Syrian) && !NORTH_I.iter().any(|w| bare.starts_with(w)) && !matches!(l[..2], ['ب', 'ي' | 'ت']) && !(matches!(l[0], 'م') && l.get(2) == Some(&'ا'));
+        let everyday = ["كتاب", "خيار", "مراي", "دماغ", "حصان", "لحاف", "حمار", "لسان"].iter().any(|w| bare.starts_with(w));
+        if north || everyday {
+            s.remove(1);
+        }
+    }
+}
+
+/// The first a of CaCa(C) is i on the Gulf coast (Holes, "Colloquial Arabic of the Gulf"; Johnstone 1967): simaʧ, liban, sima, miʃa; not next to a
+/// guttural or q (ʕasal, xaʃab, laħam), after w, nor before l, n, r and another a
+/// in a closed syllable (ðˤarab, ɡalam, balad; Al-Mozainy 1981), nor in mara.
+fn gulf_raising(out: &mut [String], d: Dialect) {
+    const DEEP: [&str; 7] = ["ʕ", "ħ", "h", "x", "ɣ", "q", "ʔ"];
+    if !matches!(out.len(), 4 | 5) || out[1] != "a" || out[3] != "a" || out.get(4).is_some_and(|x| is_vowel(x)) || [0, 2].iter().any(|&k| is_vowel(&out[k])) {
+        return;
+    }
+    // (biɣa, whose ɣ is no bar)
+    if DEEP.contains(&out[2].as_str()) && (out.len() == 5 || out[2] != "ɣ") || DEEP.contains(&out[0].as_str()) || out[0] == "j" || out[0] == "w" && d != Dialect::Iraqi || out.len() == 5 && matches!(out[2].as_str(), "l" | "n" | "r") || out.concat() == "mara" {
+        return;
+    }
+    out[1] = "i".into();
+}
+
+/// The Moroccan present: ka- and the person before the stem (Harrell 1962, "A Short Reference Grammar of Moroccan Arabic"): kənšūf,
+/// kətmši, kəyʕrəf; three consonants without a vowel take ə before the last, or after the first when a vowel follows (kəyšərbu).
+fn moroccan_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    const NOUNS: &[&str] = &["كتاب", "كتف", "كتب", "كتان", "كتلة", "كتيب", "كنيس", "كنز", "كندا", "كنتي", "كنتو", "كنبة", "كيف", "كيلو", "كيس", "كيمي", "كيبور", "كتبي", "كتبو", "كتير"];
+    let mut l = skeleton.chars();
+    let person = match (l.next()?, l.next()?) {
+        ('ك', 'ن') => "n",
+        ('ك', 'ت') => "t",
+        ('ك', 'ي') => "j",
+        _ => return None,
+    };
+    let stem: String = l.collect();
+    if stem.chars().count() < 3 || NOUNS.iter().any(|n| skeleton.starts_with(n)) || stem.starts_with(['ا', 'و', 'ي']) {
+        return None;
+    }
+    let mut s = segments_raw(&stem, d);
+    let vowel = s.iter().position(|p| is_vowel(p));
+    match vowel.unwrap_or(s.len()) {
+        3 if vowel.is_none() => s.insert(2, "ə".into()),
+        3 => s.insert(1, "ə".into()),
+        0..=2 if vowel.is_some() => {}
+        _ => return None,
+    }
+    // a final vowel is short: kənmši, kəyšərbu
+    if s.len() > 2 || vowel != Some(s.len() - 1) {
+        if let Some(v) = s.last_mut().filter(|v| v.ends_with('ː')) {
+            v.pop();
+        }
+    }
+    let mut out: Vec<String> = ["k", "ə", person].map(String::from).to_vec();
+    out.append(&mut s);
+    Some(out)
+}
+
+/// data/ar_verbs.tsv: letters of the present stem -> kind, Egypt, Levant.
+fn verb_table() -> &'static HashMap<&'static str, [&'static str; 3]> {
+    static VERBS: std::sync::OnceLock<HashMap<&'static str, [&'static str; 3]>> = std::sync::OnceLock::new();
+    VERBS.get_or_init(|| {
+        include_str!("../data/ar_verbs.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| {
+            let c: Vec<&str> = l.split('\t').collect();
+            (c.len() == 4).then(|| (c[0], [c[1], c[2], if c[3] == "=" { c[2] } else { c[3] }]))
+        }).collect()
+    })
+}
+
+/// The past with -ti, -na, -tu (ruħti, katabna, ʃribtu; Egypt ʃiribtu; Iraq and the Gulf ʃifti; Morocco ʃəfti, ktəbti), and "they"
+/// of the hollow verbs (ʃāfu). The bare -t is "I" and "you" (ʃiribt) or "she" (ʃirbit): the tagger's mark on the letter before it
+/// tells which.
+fn colloquial_past(w: &str, skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    // verbs with i in the past; the others of three consonants have a
+    const I: &[&str] = &["شرب", "عرف", "فهم", "سمع", "نزل", "رجع", "لبس", "ركب", "ضحك", "كره", "طلع", "قدر"];
+    const A: &[&str] = &["كتب", "دخل", "خرج", "فتح", "قعد", "غسل", "طبخ", "شكر", "سأل", "سال"];
+    let r = Reflex::new(d, skeleton);
+    let sound = |c: char| match c {
+        'ق' => Some(r.qaf.to_string()),
+        'ج' => Some(r.jim.into()),
+        'ك' => Some(r.kaf.into()),
+        c => segments_raw(&format!("{c}{FATHA}"), d).into_iter().next(),
+    };
+    if let Some(s) = skeleton.strip_suffix("وا").or_else(|| skeleton.strip_suffix('و')) {
+        let l: Vec<char> = s.chars().collect();
+        if let [c1, 'ا', c2] = l[..] {
+            // the verb is in the table with و, ي or ا in the middle
+            if !['و', 'ي', 'ا'].iter().any(|m| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h")) {
+                return None;
+            }
+            let mut out = vec![sound(c1)?, "aː".into(), sound(c2)?];
+            // Najd: raːħaw (Ingham 1994, "Najdi Arabic")
+            out.extend(if d == Dialect::Najdi { vec!["a".into(), "w".into()] } else { vec!["u".to_string()] });
+            return Some(out);
+        }
+    }
+    let eg = d.region() == Region::Eg;
+    let west = matches!(d, Dialect::Moroccan | Dialect::Algerian);
+    if let Some(s) = skeleton.strip_suffix('ت').filter(|_| eg || d.region() == Region::Lev) {
+        let v = if I.contains(&s) || s == "عمل" && !eg { "i" } else if A.contains(&s) || matches!(s, "عمل" | "اكل" | "اخد") { "a" } else { return None };
+        let l: Vec<char> = s.chars().collect();
+        let c = |k: usize| if l[k] == 'ا' { Some(String::new()) } else { sound(l[k]) };
+        let marks: Vec<char> = w.chars().rev().skip_while(|c| is_mark(*c)).skip(1).take_while(|c| is_mark(*c)).collect();
+        let she = marks.contains(&FATHA) || marks.contains(&KASRA);
+        let e = if d == Dialect::Jordanian { "a" } else if eg { "i" } else { "e" };
+        let form: Vec<&str> = match (she, v) {
+            (false, "i") if !eg => vec!["0", "1", "i", "2", "t"],
+            (false, _) => vec!["0", v, "1", v, "2", "t"],
+            (true, "i") => vec!["0", "i", "1", "2", e, "t"],
+            (true, _) => vec!["0", "a", "1", "a", "2", e, "t"],
+        };
+        let out: Option<Vec<String>> = form.into_iter().map(|x| x.parse::<usize>().map_or(Some(x.to_string()), c)).collect();
+        return out.map(|o| o.into_iter().filter(|x| !x.is_empty()).collect());
+    }
+    let (s, end) = [("توا", ["t", "u"]), ("تو", ["t", "u"]), ("تي", ["t", "i"]), ("نا", ["n", "a"])].into_iter().find_map(|(e, p)| skeleton.strip_suffix(e).map(|s| (s, p)))?;
+    let l: Vec<char> = s.chars().collect();
+    let mut out: Vec<String> = Vec::new();
+    match l[..] {
+        [c1, c2] => {
+            let hollow = |m: char| verb_table().get(format!("{c1}{m}{c2}").as_str()).is_some_and(|v| v[0] == "h");
+            let v = if hollow('و') { "u" } else if hollow('ي') || hollow('ا') { "i" } else { return None };
+            // (Algeria keeps the u: ruħt, ʃuft)
+            let v = if d == Dialect::Algerian && v == "u" { v } else if west { "ə" } else if d == Dialect::Lebanese || matches!(d.region(), Region::Gulf | Region::Iq) { "i" } else { v };
+            out.extend([sound(c1)?, v.into(), sound(c2)?]);
+        }
+        [c1, c2, c3] => {
+            if !(eg || west || d.region() == Region::Lev) {
+                return None;
+            }
+            let work = s == "عمل";
+            let v = if I.contains(&s) || work && !eg { "i" } else if A.contains(&s) || work { "a" } else { return None };
+            let v = if west { "ə" } else { v };
+            out.push(sound(c1)?);
+            if !west && (v == "a" || eg) {
+                out.push(v.into());
+            }
+            out.extend([sound(c2)?, v.into(), sound(c3)?]);
+        }
+        _ => return None,
+    }
+    out.extend(end.map(String::from));
+    Some(out)
+}
+
+/// The present of Tunis and Tripoli: nimʃi, tiʃrab; the plural in -u drops the vowel of the stem (jiktbu) and is -iːw, -aːw after a vowel
+/// (jimʃiːw; Tripoli jimʃu).
+fn tunisian_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let person = match skeleton.chars().next()? {
+        'ت' => "t",
+        'ي' => "j",
+        'ن' => "n",
+        _ => return None,
+    };
+    let rest = &skeleton['ت'.len_utf8()..];
+    let get = |s: &str| verb_table().get(s).filter(|v| v[0] == "s" && v[1] != "-");
+    let plural = |s: &str| rest.strip_suffix(s).and_then(get);
+    let (v, they) = get(rest).map(|v| (v, false)).or_else(|| plural("وا").or_else(|| plural("و")).map(|v| (v, true)))?;
+    let r = Reflex::new(d, skeleton);
+    let mut out: Vec<String> = [person, "i"].into_iter().chain(v[1].split(' ')).map(|x| match x {
+        "ق" => r.qaf,
+        "ج" => r.jim,
+        x => x,
+    }.to_string()).collect();
+    if they {
+        let last = out.len() - 1;
+        if is_vowel(&out[last]) && d == Dialect::Libyan {
+            out[last] = "u".into();
+        } else if is_vowel(&out[last]) {
+            out[last].push('ː');
+            out.push("w".into());
+        } else {
+            out.remove(last - 1);
+            out.push("u".into());
+        }
+    }
+    Some(out)
+}
+
+/// The present of the hollow verbs in Iraq, the Gulf and the Maghreb has no vowel in the prefix: aruːħ, truːħ, jruːħuːn (Maghreb
+/// jruːħu).
+fn gulf_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let west = matches!(d.region(), Region::Mag | Region::Ye) || d == Dialect::Hijazi;
+    let person = match skeleton.chars().next()? {
+        'ا' if d.region() != Region::Mag => "a",
+        'ت' => "t",
+        'ي' => "j",
+        'ن' => "n",
+        _ => return None,
+    };
+    let rest = &skeleton['ا'.len_utf8()..];
+    let (v, end) = [("", ""), ("ون", "uː n"), ("ين", "iː n"), ("وا", "u"), ("و", "u"), ("ي", "i")].iter().find_map(|(e, s)| {
+        (e.is_empty() || west && matches!((person, *e), (_, "و" | "وا") | ("t", "ي")) || !west && matches!((person, *e), ("t" | "j", "ون") | ("t", "ين"))).then_some(())?;
+        verb_table().get(rest.strip_suffix(e)?).map(|v| (v, *s))
+    })?;
+    if v[0] != "h" || v[2] == "-" || v[2].ends_with(['a', 'i']) || !matches!(rest.chars().nth(1), Some('و' | 'ي' | 'ا')) {
+        return None;
+    }
+    let r = Reflex::new(d, skeleton);
+    // Sanaa, the Hijaz, Najd and Muscat: jiguːl, tiʃuːf
+    let vowel = ((d.region() == Region::Ye || matches!(d, Dialect::Hijazi | Dialect::Najdi | Dialect::Omani | Dialect::Bedouin)) && person != "a").then_some("i");
+    Some(std::iter::once(person).chain(vowel).chain(v[2].split(' ')).chain(end.split(' ').filter(|x| !x.is_empty())).map(|x| match x {
+        "ق" => r.qaf,
+        "ج" => r.jim,
+        "k" => r.kaf,
+        x => x,
+    }.to_string()).collect())
+}
+
+/// The present of Egypt and the Levant from data/ar_verbs.tsv: b- (Egypt also h-, ħ- for the future; m- before n- in the
+/// Levant), the person, the stem and -u, -i or a pronoun. A verb of the shape b-CtCC outside the table is form VIII
+/// (biħtrim, biʕtmid; Egypt baħtirim).
+fn colloquial_present(skeleton: &str, d: Dialect) -> Option<Vec<String>> {
+    let verbs = verb_table();
+    let sudan = d == Dialect::Sudanese;
+    let eg = d.region() == Region::Eg || sudan;
+    // Beirut and Damascus say bʃūf, bjiʃrab where Jerusalem and Amman say baʃūf, biʃrab
+    let north = matches!(d, Dialect::Lebanese | Dialect::Syrian);
+    let mood = skeleton.chars().next().filter(|c| matches!(c, 'ب') || *c == 'م' && !eg || matches!(c, 'ه' | 'ح') && eg && !sudan);
+    let rest = &skeleton[mood.map_or(0, char::len_utf8)..];
+    let mut found = None;
+    for person in ["", "ت", "ي", "ن"] {
+        if person.is_empty() && !matches!(mood, Some('ب' | 'ه' | 'ح')) || mood == Some('م') && person != "ن" {
+            continue;
+        }
+        let Some(r) = rest.strip_prefix(person) else { continue };
+        for (end, sounds) in [("", ""), ("وا", "u"), ("و", "u"), ("ي", "i"), ("ها", "h a"), ("هم", "h u m"), ("ني", "n i"), ("نا", "n a"), ("ك", "a k"), ("ه", "u"), ("وها", "uː h a"), ("وهم", "uː h u m"), ("وني", "uː n i"), ("يها", "iː h a"), ("يهم", "iː h u m"), ("يني", "iː n i")] {
+            if end.starts_with('ي') && person != "ت" || end.starts_with('و') && matches!(person, "" | "ن") || mood.is_none() && person == "ن" && !end.is_empty() {
+                continue;
+            }
+            // (the last ي is not written before -u: بيحكوا)
+            let Some(v) = r.strip_suffix(end).and_then(|s| verbs.get(s).or_else(|| verbs.get(format!("{s}ي").as_str()).filter(|_| end.starts_with(['و', 'ي'])))) else { continue };
+            let stem = if eg { v[1] } else { v[2] };
+            let open = stem.ends_with(['a', 'i']);
+            // a pronoun after a vowel lengthens it, after a long consonant takes one: left to the tagger
+            if stem == "-" || sudan && (v[0] != "h" || mood.is_none()) || !end.is_empty() && !end.starts_with(['و', 'ي']) && (open || v[0] == "h" && stem.len() > 1 && stem.split(' ').rev().take(2).collect::<Vec<_>>().windows(2).all(|p| p[0] == p[1])) {
+                continue;
+            }
+            found = Some((person, v[0], stem, open, sounds));
+        }
+        if found.is_some() {
+            break;
+        }
+    }
+    if sudan && found.is_none() {
+        return None;
+    }
+    let r = Reflex::new(d, skeleton);
+    let Some((person, kind, stem, open, end)) = found else {
+        let l: Vec<char> = skeleton.chars().collect();
+        // (بستان bustān and the like have a vowel letter; بكتيريا is longer)
+        let [ 'ب', c1, 'ت', c2, c3 ] = l[..] else { return None };
+        if [c1, c2].iter().any(|c| "اويىةءئؤ".contains(*c)) || "اوىةءئؤ".contains(c3) || matches!(c1, 'ي' | 'ت' | 'ب') || skeleton == "بنتين" {
+            return None;
+        }
+        let plain = |c: char| segments_raw(&format!("{c}{FATHA}"), d).into_iter().next();
+        let mut out = vec!["b".to_string(), if eg { "a" } else { "i" }.into(), plain(c1)?, "t".into()];
+        if eg {
+            out.push("i".into());
+        }
+        out.extend([plain(c2)?, "i".into()]);
+        if c3 != 'ي' {
+            out.push(plain(c3)?);
+        }
+        return Some(out);
+    };
+    let ain = !eg && kind == "s" && stem.starts_with('ʕ');
+    let (m, i) = (mood.map_or("", |c| match c { 'ب' => "b", 'م' => "m", 'ه' => "h", _ => "ħ" }), if ain { "a" } else { "i" });
+    let future = matches!(mood, Some('ه' | 'ح'));
+    let before = match (person, kind) {
+        ("", "a") => m.to_string(),
+        ("", "h") if north => m.into(),
+        ("", "s") if north && !ain => format!("{m} i"),
+        ("", _) => format!("{m} a"),
+        (p, k) => {
+            let p = match p { "ت" => "t", "ي" => "j", _ => "n" };
+            match (k, m) {
+                ("h", "") if !eg => p.into(),
+                ("h", "") => format!("{p} i"),
+                ("s", "") => format!("{p} {i}"),
+                ("a", "") => p.into(),
+                ("h", _) if future => format!("{m} a {p}"),
+                ("s", _) if future => format!("{m} a {p} i"),
+                (_, _) if future => format!("{m} a {p}"),
+                ("h", _) if p == "j" => format!("{m} i"),
+                ("h", _) => format!("{m} i {p}"),
+                ("a", _) if eg => format!("{m} i {p}"),
+                ("a", _) => format!("{m} {p}"),
+                (_, _) if eg => format!("{m} i {p} i"),
+                (_, _) if p == "j" && !north && !ain => format!("{m} i"),
+                (_, _) => format!("{m} {p} {i}"),
+            }
+        }
+    };
+    let mut out: Vec<String> = before.split(' ').chain(stem.split(' ')).filter(|x| !x.is_empty()).map(|x| match x {
+        "ق" => r.qaf,
+        "ج" => r.jim,
+        "k" => r.kaf,
+        x => x,
+    }.to_string()).collect();
+    if open && !end.is_empty() {
+        out.pop();
+    }
+    // yāklu, not yākulu
+    if kind == "a" && matches!(end, "u" | "i") {
+        out.remove(out.len() - 2);
+    }
+    out.extend(end.split(' ').filter(|x| !x.is_empty()).map(String::from));
+    Some(out)
 }
 
 /// Tunis raises long ā to ē (bēb, klēm, wēħid) unless an emphatic, r, q or ɣ stands next to it, or x before it
@@ -1584,18 +2172,97 @@ fn egyptian(s: &mut Vec<String>, surface: bool) {
     }
 }
 
+/// The present of forms V and VI has yit-, not yata- (yitʕallam, bitkawwan); Egypt has ʕammiti "my aunt"
+/// for -ati.
+fn reflexive(s: &mut Vec<String>, skeleton: &str) {
+    let n = s.len();
+    if skeleton.ends_with("تي") && n > 5 && s[n - 3..] == ["a", "t", "i"] && s[n - 4] == s[n - 5] {
+        s[n - 3] = "i".into();
+    }
+    let l = skeleton.strip_prefix('ب').unwrap_or(skeleton);
+    let at = if l.len() < skeleton.len() { 1 } else { 0 };
+    let mut c = l.chars();
+    if !(matches!(c.next(), Some('ي' | 'ت' | 'ن')) && c.next() == Some('ت')) {
+        return;
+    }
+    let Some(k) = (at..=at + 1).find(|&k| s.len() > k + 5 && matches!(s[k].as_str(), "j" | "t" | "n") && is_vowel(&s[k + 1])) else { return };
+    if s[k + 2] == "t" && s[k + 3] == "a" && !is_vowel(&s[k + 4]) && matches!(s[k + 5].as_str(), "a" | "aː") {
+        s[k + 1] = "i".into();
+        s.remove(k + 3);
+    }
+}
+
+/// Adjectives and nouns whose feminine is often written with ه, where "his" makes no sense.
+const FEMININE_H: &[&str] = &[
+    "كبير", "صغير", "كثير", "كتير", "جديد", "قديم", "طويل", "قصير", "بعيد", "قريب", "نظيف", "نضيف", "حلو", "موجود", "جاهز", "ممكن",
+    "معتدل", "مشهور", "معروف", "مهم", "صعب", "سهل", "سريع", "جميل", "غريب", "مفتوح", "مدين", "ثاني", "تاني", "عربي", "سن", "ساع", "دقيق",
+];
+
+/// Adjectives that lose their a in the Levant (Cowell 1964, p. 127: kbīr, ždīd, rxīsˤ), without the article and the feminine ending;
+/// rfīʕ, rʔīʔ and rɣīf are WikiPron dev words.
+const LEV_FIIL: &[&str] = &["كبير", "صغير", "كثير", "كتير", "جديد", "بعيد", "نظيف", "نضيف", "تقيل", "ثقيل", "سمين", "كبار", "صغار", "رخيص", "رفيع", "رقيق", "رغيف"];
+
+/// The Levant drops a short i or u in an open syllable after a long vowel (ʕāsˤme, jāhze, xālti with the a of -ati too), and
+/// the i of the person prefix before a long vowel (ykūn, trūħ).
+fn levantine(s: &mut Vec<String>, skeleton: &str, d: Dialect) {
+    let long = |p: &str| p.ends_with('ː');
+    let core = skeleton.trim_start_matches('و');
+    let core = core.strip_prefix("ال").unwrap_or(core);
+    let core = core.strip_suffix(['ة', 'ه']).unwrap_or(core);
+    if LEV_FIIL.contains(&core) || matches!(d, Dialect::Lebanese | Dialect::Syrian) && matches!(core, "جميل" | "رفيق") {
+        if let Some(k) = (1..s.len().saturating_sub(2)).find(|&k| matches!(s[k].as_str(), "a" | "i") && long(&s[k + 2]) && !is_vowel(&s[k + 1])) {
+            if k > 1 || !skeleton.starts_with("ال") {
+                s.remove(k);
+            }
+        }
+        return;
+    }
+    if s.len() > 3 && skeleton.starts_with(['ي', 'ت', 'ن']) && matches!(s[0].as_str(), "j" | "t" | "n") && s[1] == "i" && !is_vowel(&s[2]) && long(&s[3]) && skeleton.chars().nth(2).is_some_and(|c| matches!(c, 'و' | 'ي')) && !skeleton.ends_with('ة') {
+        s.remove(1);
+        return;
+    }
+    let mut k = 3;
+    while k + 2 < s.len() {
+        let open = !is_vowel(&s[k - 1]) && !is_vowel(&s[k + 1]) && is_vowel(&s[k + 2]) && s[k - 1] != s[k + 1] && s[k + 1] != "j";
+        let ati = s[k] == "a" && s[k + 1] == "t" && s[k + 2] == "i" && k + 3 == s.len() && skeleton.ends_with("تي");
+        if open && (matches!(s[k].as_str(), "i" | "u") && long(&s[k - 2]) || ati && is_vowel(&s[k - 2])) {
+            s.remove(k);
+        }
+        k += 1;
+    }
+}
+
+/// Morocco and Algeria have one short vowel in a closed syllable (Harrell 1962: bənt, ʃəft, səkkər); u stays next to k, g, q,
+/// x and ɣ (Harrell's ŭ), a at the end of a word is a full vowel.
+fn schwa(s: &mut [String]) {
+    let n = s.len();
+    let round = |p: Option<&String>| p.is_some_and(|p| matches!(p.as_str(), "k" | "g" | "ɡ" | "q" | "x" | "ɣ"));
+    for k in 0..n.saturating_sub(1) {
+        let closed = !is_vowel(&s[k + 1]) && (k + 2 == n || !is_vowel(&s[k + 2]));
+        let short = matches!(s[k].as_str(), "a" | "i") || s[k] == "u" && k > 0 && !round(s.get(k - 1)) && !round(s.get(k + 1));
+        if k > 0 && closed && short && !matches!(s[k + 1].as_str(), "w" | "j") {
+            s[k] = "ə".into();
+        }
+    }
+}
+
 /// Maghrebi vowel collapse, right to left: a short a / i / e in an open syllable is dropped, in a closed
-/// one it is ə; long vowels, u, a word-initial vowel and the last vowel of the word stay.
-fn maghrebi(s: &mut Vec<String>) {
+/// one it is ə; long vowels, u (in Morocco and Algeria only where the syllable is closed), a word-initial vowel and the last
+/// vowel of the word stay.
+fn maghrebi(s: &mut Vec<String>, d: Dialect) {
+    // Tunis drops u like the west but has a and i in a closed syllable (Wikipedia, "Tunisian Arabic phonology": three short vowels): xamsa
+    // (Tripoli too: "Libyan Arabic")
+    let tunis = matches!(d, Dialect::Tunisian | Dialect::Libyan);
+    let west = tunis || matches!(d, Dialect::Moroccan | Dialect::Algerian);
     let Some(last) = s.iter().rposition(|p| is_vowel(p)) else { return };
     for k in (1..last).rev() {
-        if !matches!(s[k].as_str(), "a" | "i" | "e") || is_vowel(&s[k - 1]) {
+        if !matches!(s[k].as_str(), "a" | "i" | "e") && !(west && s[k] == "u") || is_vowel(&s[k - 1]) {
             continue;
         }
         let open = k + 2 < s.len() && !is_vowel(&s[k + 1]) && is_vowel(&s[k + 2]);
         if open {
             s.remove(k);
-        } else {
+        } else if s[k] != "u" && !tunis {
             s[k] = "ə".into();
         }
     }
@@ -1610,6 +2277,9 @@ fn ya_verb(skeleton: &str) -> bool {
         && !matches!(w, "يمن" | "يدي" | "يدك" | "يده" | "يدها" | "يدهم" | "يدنا" | "يدين" | "يديه" | "يداه" | "ياس" | "يزن" | "يسرا" | "يمنى" | "يسرى")
         && !skeleton.contains("فيضان")
 }
+
+/// Nouns in -a of the shape of kōsa that keep the diphthong of the formal language: dawla, sawra, ʕawda.
+const AW_NOUNS: &[&str] = &["دول", "ثور", "جول", "عود", "روع", "جود", "دور", "حوز", "زوج", "سور", "قول", "دوح"];
 
 /// The everyday words of `data/ar_colloquial.tsv`, by the most specific scope: the sub-dialect, the region, every dialect.
 fn lex_colloquial(w: &str, d: Dialect) -> Option<&'static str> {
@@ -1962,7 +2632,9 @@ fn segments_raw(w: &str, d: Dialect) -> Vec<String> {
                     // longer ones (mawjūd: ō is less regular on dev); Morocco, Algeria and Tunisia have ū in all of them
                     // (/aw/ /aj/ > /uː/ /iː/, the Hilali vowels: French Wikipedia, "Arabe tunisien")
                     let hilali = matches!(d, Dialect::Moroccan | Dialect::Algerian | Dialect::Tunisian);
-                    if (!u || hilali || i == start + 1 && i + 2 == n) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
+                    // and in the everyday nouns of the shape كوسة kōsa, روضة rōḍa, موزة mōza; formal words keep aw (dawla)
+                    let noun = i == start + 1 && i + 3 == n && matches!(l[n - 1].c, 'ة' | 'ه') && !AW_NOUNS.iter().any(|w| base.trim_end_matches(['ة', 'ه']).ends_with(w));
+                    if (!u || hilali || i == start + 1 && i + 2 == n || noun) && d.colloquial() && !d.keeps_diphthongs() && prev_v == "a" && bare_glide && next_cons {
                         mid_vowel(&mut out);
                         i += 1;
                         continue;
@@ -2470,9 +3142,21 @@ pub fn diacritize(tg: &crate::tagger::Tagger, text: &str, d: Dialect) -> String 
                     }
                 }
             }
+            // the feminine of an adjective written with ه: كبيره, موجوده
+            if let Some(m) = w.strip_suffix('ه').filter(|m| FEMININE_H.contains(&m.strip_prefix("ال").unwrap_or(m))) {
+                debug_assert!(!m.is_empty());
+                plain[b - 1] = 'ة';
+            }
             // bass: the tagger leaves its long s out in one context of five
             if matches!(w.as_str(), "بس" | "وبس") && !opt("nobass") {
                 given[b - 1] = SHADDA.to_string();
+            }
+        }
+        // the dialects too are typed without the hamza: احسن aħsan, اخت uxt
+        if d.colloquial() && (a..b).all(|k| given[k].is_empty()) {
+            let w: String = plain[a..b].iter().collect();
+            if let Some(w) = Some(&w).filter(|w| lex_colloquial(w, d).is_none()).and_then(|w| with_hamza(w)) {
+                plain.splice(a..b, w.chars());
             }
         }
         if d == Dialect::Msa && (a..b).all(|k| given[k].is_empty()) {
@@ -2712,6 +3396,10 @@ const HAMZA: &[&str] = &[
     "أراد", "أعرف", "أريد", "أحب", "أستطيع", "أخذ", "أكل", "أرسل", "إيران", "إيراني", "إسرائيل", "إسرائيلي", "إسرائيلية", "إيطاليا", "إسبانيا", "أفريقيا",
     "آسيا", "أوروبا", "أوروبي", "أوروبية", "أمريكا", "أمريكي", "أمريكية", "أميركا", "أميركي", "أميركية", "أردن", "أوكرانيا", "ألمانيا", "ألماني", "ألمانية",
     "أستراليا",
+    // colours, the family, comparatives
+    "أبيض", "أخضر", "أزرق", "أحمر", "أسود", "أصفر", "أسمر", "أشقر", "أحلى", "أطول", "أقصر", "أرخص", "أغلى", "أصعب", "أسهل", "أقوى", "أضعف", "أبعد",
+    "أكتر", "أسوأ", "أخوي", "أخوك", "أخوه", "أخوها", "أختي", "أختك", "أخته", "أختها", "أمك", "أمه", "أمها", "أبوي", "أبوك", "أبوه", "أبوها", "أهلي",
+    "أهلك", "أهله", "أهلها", "أستاذ", "أستاذة", "أسنان", "أصابع", "أكيد", "أخبارك", "أسبوعين", "أربعاء", "أربعا", "أكلة", "أغراض",
 ];
 
 /// The word with the hamza of [`HAMZA`] on its first letter, also after wa- fa- bi- li- and the article; `w` has no vowel marks.
@@ -2750,6 +3438,17 @@ const NAMES: &[&str] = &[
     "قُبْطَان", "قَرْطَاج", "قُرُوش", "قِطَط", "قُفَّازَات", "قُمَاش", "كَبْش", "كَرَاسِيّ", "لَقَاح", "لِصّ", "لَنْدَن", "لُوط", "مُؤَخَّرَة", "مُشْط",
     "مِقَصّ", "مَعْكَرُونَة", "نَانْسِي", "نُحَاس", "النُّرْوِيج", "نُرْوِيج", "نُوح", "هُود", "بُورْتْسُودَان", "بِسَاط", "تِلِفِزْيُون", "التِّلِفِزْيُون", "قَطَّارَة", "هِنْد", "هَيَّا", "وِيكِيبِيدِيَا", "بَطَاطَا", "بَذْرَة", "بِدْعَة", "خَشِن", "زَهْرَة",
     "سُجُق", "لُجُوء", "لُكْنَة",
+    // nouns and names of one reading that the tagger takes for a verb on their own (zuhūr, qubūr, zayd)
+    "ضُغُوط", "زُهُور", "زَيْد", "بُولُس", "نَايِف", "تَدَهْوُر", "رَجَب", "ضِيَاء", "إِنْجِلْتِرَا", "غَبَاء", "مُرْعِب", "مَجَازِر", "بْرُوكْسِل", "صُدْفَة", "إِسْتِرَاتِيجِيَّة", "إِبْرِيل", "مَجَلَّات", "ذُرْوَة", "قُبُور",
+    "دِجْلَة", "عَتَبَة", "البَلْقَان", "سِكْرِتِير", "رِطْل", "مُرْتَضَى", "عُرْس", "سِرِيلَانْكَا", "زَكَرِيَّا", "خَزَّان", "أَغُسْطُس", "عَرَفَة", "أَذْرَبِيجَان", "كَابُل", "مِلْعَقَة", "قَيْس", "تَوْأَم", "دِبْلُوم", "زِيمْبَابْوِي",
+    "حَنِين", "خَان", "نَفَق", "أَحْمَق", "كَبِد", "نَمِر", "مَارْكَة", "تَاكْسِي", "خِدَاع", "اسْتِمَاع", "رِيتْشَارْد", "تِكْنُولُوجْيَا", "كِرِيسْتُوفَر", "طُوكْيُو", "هَايْتِي", "كُولُومْبِيَا", "سَيِّء", "مُصَمِّم", "صَحَافِيّ", "إِخْصَائِيّ",
+    "مَطْلَع", "ثُوَّار", "مَدَغَشْقَر", "زَامْبِيَا", "أَنْقَرَة", "خَشَب", "مُجَاهِد", "مَشْرِق", "الظَّهْرَان", "مَرْجِع", "خَفِيَّة", "مَرْفَأ", "عُظْمَى", "شُعْلَة", "دَالِيَا", "حَنْبَل", "نَادِيَا", "الكِرِمْلِين", "صَوَاب", "سُقْرَاط",
+    "أَدْهَم", "بَطَّارِيَّات", "هَاجِس", "جُبَيْل", "عَجْمَان", "سِيجَارَة", "رَذَاذ", "دَمْعَة", "فُقَّاعَة", "صِقِلِّيَّة", "بَعْلَبَك", "الدَّجَاجَة", "المُثَنَّى", "رُوَيْدَا", "خَاشُقْجِي", "جِرْجِس", "هَارِب", "نِصَاب", "سِيرْك", "مُتَنَقِّل",
+    "دَاغِسْتَان", "خَنْجَر", "بَكْتِيرْيَا", "مَنْغُولِيَا", "لُوقَا", "زُحَل", "عَجْرَم", "يَافِع", "هَوَادَة", "أَطْلَس", "جُبَنَاء", "صِيَاح", "لَمَعَان", "مَغْفِرَة", "مِدَاد", "أَشْقَر", "نَرْجِس", "عِتَاب", "بُثَيْنَة", "أَسْمَر",
+    "سَمْعَان", "قِسِّيس", "خُرَافَات", "عَرْعَر", "ضَلَالَة", "إِمْبِرَاطُورِيَّة", "التِّشِيك", "أُسْيُوط", "أَيْرْلَنْدَا", "فِنْلَنْدَا", "رَفَاهِيَة", "لُؤَيّ", "دُعَائِيّ", "رُومَا", "سِنْدِبَاد", "مَاجِسْتِير", "جُمْهُور", "زُوَّار", "حُلُول", "عُقُود",
+    "وُعُود", "شُهُود", "جُنُود", "حُدُود", "قُلُوب", "عُيُون", "ظُرُوف", "حُرُوف", "سُيُوف", "ضُيُوف", "صُفُوف", "طُيُور", "نُجُوم", "عُلُوم", "هُمُوم", "غُيُوم", "رُسُوم", "خُصُوم", "لُحُوم", "فُنُون",
+    "دُيُون", "قُيُود", "بُنُوك", "شُكُوك", "مُلُوك", "حُقُوق", "فُرُوق", "صُخُور", "جُسُور", "قُصُور", "عُصُور", "صُدُور", "جُذُور", "قُشُور", "دُرُوس", "نُفُوس", "رُؤُوس", "شُمُوع", "دُمُوع", "ضُلُوع",
+    "فُرُوع", "جُيُوش", "كُنُوز", "رُمُوز",
 ];
 
 /// Numerals and question words written with ة that are not the head of a construct in the dialects (talāta,
@@ -3767,7 +4466,7 @@ mod tests {
         assert_eq!(lev("هسه", Dialect::Iraqi), "hassa");
         assert_eq!(lev("تمن", Dialect::Iraqi), "timman");
         assert_eq!(lev("شلونك", Dialect::Syrian), "ʃloːnak");
-        for d in [Dialect::Lebanese, Dialect::Syrian, Dialect::PalUrban] {
+        for d in [Dialect::Lebanese, Dialect::Syrian, Dialect::PalUrban, Dialect::Jordanian] {
             assert_eq!(lev("قَمَر", d), "ʔamar", "{}", d.code());
             assert_eq!(lev("سُوق", d), "suːʔ");
             assert_eq!(lev("قَانُون", d), "qaːnuːn");
@@ -3775,7 +4474,6 @@ mod tests {
             assert_eq!(lev(&format!("ق{}َمَر", READING[0]), d), "ʔamar");
             assert_eq!(with_register(Register::Formal, || lev("قَمَر", d)), "qamar");
         }
-        assert_eq!(lev("قَمَر", Dialect::Jordanian), "qamar");
         assert_eq!((lev("كثِير", Dialect::PalUrban), lev("أَكثَر", Dialect::PalUrban)), ("ktiːr".into(), "aktar".into()));
         assert_eq!(lev("كثِير", Dialect::Jordanian), "kθiːr");
     }

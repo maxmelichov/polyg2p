@@ -5,7 +5,7 @@
 # X<TAB>name<TAB>words that end in the core themselves, separated by |: the rule leaves them alone, bare or after a
 #   preposition (በ ከ ለ የ ...): place and personal names in -ና and nouns whose stem ends in ና (no conjunction -nna there)
 S	conj_nna	ና	0	*	-	3
-S	nnat	ነት	0	*	-	2
+S	nnat	ነት	0	V:ə,u,i,a,e,o	-	2
 S	nna_adj	ኛ	0	*	-|ው|ውን|ዋ|ዋን|ን|ም|ና	2
 S	nna_pl	ኞች	0	V:ə	-|ን|ም|ና	2
 S	nna_pl_u	ኞቹ	0	V:ə	-|ን	2

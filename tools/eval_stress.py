@@ -19,6 +19,7 @@ import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import eval_acc  # noqa: E402
+from test_words import need_held_out
 
 
 NUC = "aeiouɐəɤɛɔɪʊæɑ"
@@ -48,6 +49,8 @@ def main():
     ap.add_argument("--no-espeak", action="store_true")
     ap.add_argument("--show", type=int, default=0)
     a = ap.parse_args()
+    if a.split == "test":
+        need_held_out(eval_acc.CLI, a.lang)
     want, cnt = {}, collections.Counter()
     for line in open(a.list, encoding="utf8"):
         f = line.rstrip("\n").split("\t")

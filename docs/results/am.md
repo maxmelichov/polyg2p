@@ -344,3 +344,24 @@ more abbreviations are read. The abbreviations of place names (`ቅ.ቀ.`) are n
 ## 2026-12-25: frequent words
 
 - Everyday words have their long consonants without the optional table (እኛ, ሁሉ, ስድስት, አዲስ, አለ, አይደለም).
+
+## 2026-12-31: long consonants of nouns
+
+By rule: mutual nouns with a doubled middle consonant (`ውይይት` wɨjɨjːɨt, `ቁጥጥር`; not `ምክክር`, `ክፍፍል`, `ስምምነት`), nouns of manner (`አመራር` amːərar, `አፈፃፀም`) and nouns of
+the shape CɨCːaCe (`ውሳኔ`, `ስያሜ`; not `ቅዳሜ`). By hand: 53 everyday words and forms, 5 of them written with the long consonant in the English Wiktionary
+(`ደብዳቤ`, `ዝግጁ`, `ገና`, two forms of `ህግ`) and 48 for which only HornMorpho has it (`ውጤት`, `ከባድ`, `እንቅስቃሴ`). For two of the 48 the romanization in the Wiktionary shows no
+long consonant (`ችግር`, `መማር`). The three rules and the 48 words stand in `src/am.rs` between the lines "HornMorpho only: begin" and "end" and can be deleted there.
+`ይውል` jɨwɨl and `እቅድ` ɨkʼɨd have a ɨ before the last consonant.
+
+Against HornMorpho 5.3.6 (Gasser, GPL; none of its files is included; its reading of the 48 words and of the rules above was used), frequent words for which it has one reading with the same
+consonants, nouns, adjectives, numbers and other small classes:
+
+| frequent words | words | all lengths right, before | now | long consonants found, before | now | of ours right, now |
+|---|---|---|---|---|---|---|
+| looked at while the rules were written | 2,012 | 76.1% | 82% | 55% | 66% | 94% |
+| not looked at, not used for the rules | 2,068 | 75.9% | 79.1% | 54.2% | 60.5% | 93.4% |
+
+The words and rules taken from HornMorpho are part of this score: without them the two rows are 76.7% and 76.3%. The second row was scored a second time after words without a source
+had been taken out.
+
+HornMorpho writes a long consonant also at the end of a word (`-ም`, `ሁለት`, `-ዋል`), where this reading has none; many of the remaining differences are these.

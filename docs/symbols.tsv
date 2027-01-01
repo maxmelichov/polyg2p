@@ -2,24 +2,24 @@ code	symbols	rare symbols	symbols espeak-ng does not write	text
 en	a b d e f h i j k l m n o p s t u v w z æ ð ŋ ɐ ɑ ɔ ə ɚ ɛ ɜ ɡ ɪ ɹ ɾ ʃ ʊ ʌ ʒ ʔ ˈ ˌ ː ̩ θ ᵻ			4addc497301d
 en-gb	a b d e f h i j k l m n p s t u v w z æ ð ŋ ɑ ɒ ɔ ə ɛ ɜ ɡ ɪ ɹ ʃ ʊ ʌ ʒ ˈ ˌ ː θ		æ	4addc497301d
 es	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʎ ʝ ˈ ˌ β θ	ʒ		15581db32d83
-es-419	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʝ ˈ ˌ β			15581db32d83
-it	a b d e f i j k l m n o p r s t u v w z ŋ ɔ ɛ ɡ ɪ ɲ ɾ ʃ ʊ ʎ ʒ ˈ ˌ ː	h		54d5b1eb6c21
+es-419	a b d e f i j k l m n o p r s t u w x ð ŋ ɛ ɡ ɣ ɪ ɲ ɾ ʃ ʊ ʝ ˈ ˌ β	ʒ		15581db32d83
+it	a b d e f i j k l m n o p r s t u v w z ŋ ɔ ɛ ɡ ɪ ɲ ɾ ʃ ʊ ʎ ʒ ˈ ˌ ː	h x		54d5b1eb6c21
 de	a b c d e f h i j k l m n o p r s t u v x y z ø ŋ œ ɐ ɑ ɔ ə ɛ ɜ ɡ ɪ ɾ ʃ ʊ ʏ ʒ ˈ ˌ ː ̃ ̧	w		b89f278cbde6
 fr	a b d e f i j k l m n o p s t u v w y z ø œ ɑ ɔ ə ɛ ɡ ɲ ʁ ʃ ʒ ˈ ˌ ː ̃	x ŋ		f4be5dd664f2
 pt	a b d e f i j k l m n o p r s t u v w x y z æ ŋ ɐ ɔ ə ɛ ɡ ɪ ɲ ɾ ʃ ʊ ʎ ʒ ˈ ˌ ̃			43b79019ca24
 pt-pt	a b d e f i j k l m n o p s t u v w z ŋ ɐ ɔ ɛ ɡ ɨ ɪ ɲ ɾ ʁ ʃ ʊ ʎ ʒ ˈ ˌ ̃	ə		43b79019ca24
 nl	a b d e f h i j k l m n o p r s t u v w x y z ø ŋ œ ɑ ɔ ə ɛ ɣ ɪ ɵ ʃ ʊ ʋ ʌ ʒ ˈ ˌ ː	ɡ		971d2c8a8e56
-sv	a b d e f h i j k l m n o p r s t u v x y ø ŋ œ ɑ ɔ ɕ ɖ ə ɛ ɡ ɪ ɳ ɵ ʂ ʃ ʈ ʉ ʊ ˈ ˌ ː	ɭ	ɖ ɳ ʈ	1c69a80471de
+sv	a b d e f h i j k l m n o p r s t u v x y ø ŋ œ ɑ ɔ ɕ ɖ ə ɛ ɡ ɪ ɳ ɵ ʂ ʃ ʈ ʉ ʊ ˈ ˌ ː	ɭ ʒ	ɖ ɳ ʈ	1c69a80471de
 nb	b c d e f h i j k l m n o p r s t u v y æ ø ŋ œ ɑ ɔ ɖ ə ɛ ɡ ɪ ɭ ɳ ʂ ʃ ʈ ʉ ʊ ˈ ˌ ː ̧		c æ ɖ ɭ ɳ ʈ ̧	16f3630b20dd
 da	a b d e f h i j k l m n o p s t u v w y æ ð ø ŋ œ ɐ ɑ ɒ ɔ ɕ ə ɛ ɡ ɶ ʁ ʌ ˀ ˈ ˌ ː ̯		v æ ɕ ɶ ˀ	82c151206317
 af	b d f h i j k l m n p r s t u v x y z æ ø ŋ œ ɐ ɑ ɔ ə ɛ ʃ ʊ ˈ ˌ ː	ɡ ʒ		341843767d9b
 lb	a b d e f h i j k l m n o p s t u v w y z æ ŋ œ ɐ ɑ ɔ ɕ ə ɛ ɜ ɡ ɪ ʀ ʃ ʊ ʑ ʒ ˈ ˌ ː ̃ ̯ χ	ø	ŋ ɔ ɡ ̯ χ	574ee1daeabb
-ca	a b d e f i j k l m n o p r s t u w z ð ŋ ɔ ə ɛ ɡ ɣ ɱ ɲ ɾ ʃ ʎ ʒ ˈ ˌ β	v		8d21321ac28f
+ca	a b d e f i j k l m n o p r s t u w z ð ŋ ɔ ə ɛ ɡ ɣ ɱ ɲ ɾ ʃ ʎ ʒ ˈ ˌ β	v x θ		8d21321ac28f
 ro	a b d e f h i j k l m n o p r s t u v w z ŋ ɔ ə ɡ ɨ ɪ ɾ ʃ ʊ ʒ ʲ ˈ ˌ			d2c8be493c08
 la	a b d e f h i j k l m n o p r s t u w y z ŋ ɔ ɛ ɡ ɪ ʊ ʰ ˈ ː	v ˌ		f97375a617b5
 el	a b c d e f i j k l m n o p r s t u v x z ð ŋ ɟ ɡ ɣ ɪ ɲ ʎ ˈ ˌ ː ̧ θ	h æ ɐ ɑ ɔ ə ɚ ɛ ɜ ɹ ɾ ʃ ʊ ʒ	ɟ	eef5dd948832
 sq	a b d e f h i j k l m n p r s t u v y z ð ɔ ɕ ə ɛ ɡ ɫ ɲ ɾ ʃ ʌ ʑ ʒ ˈ ˌ θ	c o	ɾ	f49da772ee48
-ru	a b d e f i j k l m n o p r s t u v x z æ ɐ ɕ ə ɛ ɡ ɨ ɪ ɫ ɵ ʂ ʃ ʉ ʊ ʐ ʒ ʲ ˈ ː	w ŋ ɑ ɔ ɚ ɜ ɹ ɾ ʌ ˌ ᵻ	æ ɨ ɫ ʂ ʉ ʐ	6cb196ebe333
+ru	a b d e f i j k l m n o p r s t u v x z æ ɐ ɕ ə ɛ ɡ ɨ ɪ ɫ ɵ ʂ ʃ ʉ ʊ ʐ ʒ ʲ ˈ ː	w ŋ ɑ ɔ ɚ ɜ ɣ ɹ ɾ ʌ ˌ ᵻ	æ ɨ ɫ ʂ ʉ ʐ	6cb196ebe333
 uk	a b d f h i j k l m n o p r s t u x z ɛ ɡ ɪ ɲ ʃ ʎ ʒ ʲ ˈ ː ̪ β	e v w æ ɐ ɑ ɔ ə ɚ ɹ ʊ ʌ ˌ θ ᵻ		f9170c7af8e9
 be	a b d f i j k l m n o p r s t u v w x z ɑ ə ɛ ɡ ɣ ɨ ɪ ɫ ɹ ʂ ʊ ʐ ʒ ʲ ˈ ˌ ː	e h y æ ŋ ɐ ɔ ɕ ɚ ɜ ɥ ɾ ʃ ʌ ʰ ˥ ˦ ˧ ˨ ˩ ̩ θ ᵻ	o ɫ	84b6c0150f57
 pl	a b c d f i j k l m n p r s t u v w x z ŋ ɔ ɕ ɛ ɡ ɣ ɨ ɲ ʃ ʑ ʒ ʲ ˈ ˌ ̃ ̧			25c34c53ef20
@@ -59,7 +59,7 @@ zh	a d e f i j k l m n o p s t u w x y ŋ ɑ ɕ ə ɛ ɤ ɥ ɪ ɹ ɻ ʂ ʈ ʊ ʐ
 yue	a b d e f h i j k l m n o p s t u w y ŋ œ ɐ ɑ ɔ ə ɛ ɪ ɵ ɹ ʊ ʰ ʷ ˈ ˌ ː ˥ ˧ ˨ ˩ ̩	r v x z æ ð ɕ ɚ ɜ ɡ ɨ ɾ ʂ ʃ ʌ ʒ ʔ ʲ θ ᵻ	œ ɵ ʰ ʷ ˥ ˧ ˨ ˩ ̩	90be9ddeb42c
 ko	b d e h i j k m n o p s t u w ŋ ɐ ɕ ɛ ɡ ɫ ɯ ɾ ʌ ʑ ˈ ˌ ͈	f l v æ ɑ ə ɚ ɜ ɪ ɹ ʃ ʊ ː θ	͈	b6de76e396d9
 vi	1 2 4 5 6 7 a b c e f h i j k l m n o p s t u v w x y z ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ʃ ˈ ˌ ː ̪	d r ð ɡ ʐ		ab9411ede728
-id	a b d e f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ		ʔ	4b3ddfcb1eee
+id	a b d e f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ			4b3ddfcb1eee
 ms	a b d e f h i j k l m n o p r s t u v w x z ŋ ɔ ə ɛ ɡ ɪ ɲ ʃ ʊ ʒ ʔ ˈ ˌ ː	q ɣ ʕ		5ddadf917233
 sw	a b d e f h i j k l m n o p r s t u v w z ð ŋ ɟ ɡ ɣ ɲ ʃ ˈ ˌ ̩ θ	x ɛ		40c25895706c
 eo	a b d e f h i j k l m n o p r s t u v z ɡ ɪ ʃ ʊ ʒ ˈ ˌ	x		512f2ab4d5ae
@@ -71,8 +71,8 @@ en-ie	a b d e f h i j k l m n o p s t u v w z æ ð ŋ ɐ ɑ ɔ ə ɚ ɛ ɜ ɡ �
 en-ca	a b d e f h i j k l m n o p s t u v w z æ ð ŋ ɐ ɑ ɔ ə ɚ ɛ ɜ ɡ ɪ ɹ ɾ ʃ ʊ ʌ ʒ ʔ ˈ ˌ ː ̩ θ ᵻ			4addc497301d
 bs	a b d f i j k l m n o p r s t u v x z ŋ ɕ ɛ ɡ ɲ ʃ ʎ ʑ ʒ ˈ ˌ ̩			5eb991c1e489
 hyw	a b d e f h i j k l m n o p r s t u v z ə ɡ ɪ ɹ ʀ ʃ ʏ ʒ ʰ ˈ ˌ χ		ʏ	0e43fe113475
-vi-vn-x-south	1 2 4 6 7 a b c e f h i j k l m n o p s t u w x y ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ɹ ʈ ˈ ˌ ː ̪	d v ð ɡ ʐ	ʈ	ab9411ede728
-vi-vn-x-central	1 2 4 6 7 a b c e f h i j k l m n o p s t u v w x y ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ʈ ʐ ˈ ˌ ː ̪	d ð ɡ	ʈ	ab9411ede728
+vi-vn-x-south	1 2 4 6 7 a b c e f h i j k l m n o p s t u w x y ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ɹ ʈ ˈ ˌ ː ̪	d r v ð ɡ ʐ	ʈ	ab9411ede728
+vi-vn-x-central	1 2 4 6 7 a b c e f h i j k l m n o p s t u v w x y ŋ ɔ ɗ ə ɛ ɜ ɣ ɪ ɲ ʈ ʐ ˈ ˌ ː ̪	d r ð ɡ	ʈ	ab9411ede728
 zh-tw	a d e f i j k l m n o p s t u w x y ŋ ɑ ɕ ə ɛ ɤ ɥ ɪ ɹ ɻ ʂ ʈ ʊ ʐ ʒ ʰ ˈ ː ˥ ˦ ˧ ˨ ˩ ̩	b h v z æ ɐ ɔ ɚ ɜ ɡ ɾ ʃ ʌ ˌ ̃ θ		a8afd32a4d78
 am	a b d e f h i j k l m n o p r s t u v w z æ ə ɚ ɛ ɡ ɨ ɪ ɲ ʃ ʒ ʔ ʷ ʼ ˈ ː		æ ɚ ʷ ʼ	11f75643c3eb
 ti	a b d e f h i j k l m n o p r s t u v w x z ħ ɐ ɡ ɨ ɲ ʃ ʒ ʔ ʕ ʷ ʼ ː	ŋ ɔ ə ɛ ɪ ɹ ʊ ˈ ˌ	ħ ɐ ʷ ʼ	9ffdfb034046
@@ -94,13 +94,13 @@ ar-lev	a b d e f h i j k l m n o q r s t u w x z ð ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ �
 ar-lb	a b d e f h i j k l m n o q r s t u w x z ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-sy	a b d e f h i j k l m n o q r s t u w x z ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-jo	a b d e f h i j k l m n o q r s t u w x z ð ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
-ar-ps	a b d e f h i j k l m n o q r s t u w x z ð ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
+ar-ps	a b d e f h i j k l m n o q r s t u w x z ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-ps-rural	a b d e f h i j k l m n o q r s t u w x z ð ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-eg	a b d e f h i j k l m n o q r s t u w x z ħ ɡ ɣ ʃ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ʒ ˌ		3a1b8f7d02a9
 ar-said	a b d e f h i j k l m n o q r s t u w x z ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-gulf	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-najd	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
-ar-hijz	a b d e f h i j k l m n o q r s t u w x z ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
+ar-hijz	a b d e f h i j k l m n o q r s t u w x z ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ð ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-bh	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-om	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ʒ ˌ		3a1b8f7d02a9
 ar-bdw	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
@@ -109,5 +109,5 @@ ar-ye	a b d e f h i j k l m n q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ �
 ar-sd	a b d e f h i j k l m n o q r s t u w x z ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-ma	a b d e f h i j k l m n q r s t u w x z ħ ə ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	o p æ ɐ ɑ ɔ ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
 ar-dz	a b d e f h i j k l m n q r s t u w x z ħ ə ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ	o p æ ɐ ɑ ɔ ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
-ar-tn	a b d e f h i j k l m n q r s t u w x z ð ħ ə ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	o p æ ɐ ɑ ɔ ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
-ar-ly	a b d e f h i j k l m n o q r s t u w x z ð ħ ə ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
+ar-tn	a b d e f h i j k l m n q r s t u w x z ð ħ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	o p æ ɐ ɑ ɔ ə ɚ ɛ ɡ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9
+ar-ly	a b d e f h i j k l m n o q r s t u w x z ð ħ ɡ ɣ ʃ ʒ ʔ ʕ ˈ ː ˤ θ	p æ ɐ ɑ ɔ ə ɚ ɛ ɪ ɹ ɾ ʊ ʌ ˌ		3a1b8f7d02a9

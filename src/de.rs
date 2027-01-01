@@ -10,6 +10,9 @@ use crate::l2s::{L2s, Reader};
 use crate::lexicon::Lexicon;
 use crate::nn::Model;
 
+mod stress;
+mod wiktionary_only;
+
 const FUNC_TSV: &str = include_str!("../data/de_func.tsv");
 
 pub struct German {
@@ -124,7 +127,7 @@ impl German {
 
     /// Whether a word in small letters is known, or a regular form of a known one (kommt, steht).
     pub fn reads_as_word(&self, lw: &str) -> bool {
-        self.knows(lw) || matches!(lw, "ans" | "ums" | "aufs") || FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw)).is_ok() || lw.chars().count() > 3 && inflection(lw, &|x| x == "stehen" || self.entry(x).is_some())
+        self.knows(lw) || matches!(lw, "ans" | "ums" | "aufs") || frequent(lw).is_some() || lw.chars().count() > 3 && inflection(lw, &|x| x == "stehen" || self.entry(x).is_some())
     }
 
     /// `spelled_acronym` for a word of running text: UND, ICH, ORT, TEE in capitals are words.
@@ -147,9 +150,26 @@ impl German {
     /// letter-to-sound trees, the letter rules.
     fn open_word(&self, w: &str) -> String {
         let p = self.open_parts(w);
+        // not weiter|studieren, fertig|studiert, erst|platziert
+        let whole = !(w.starts_with(char::is_uppercase) && w.ends_with("tieren")) && self.entry(w).is_none() && !["weiter", "fertig", "erst", "zweit", "dritt", "rum", "miss"].iter().chain(PREFIX_STRESSED).any(|x| w.starts_with(x));
+        let p = if whole { loan_verb(w, p) } else { p };
+        let lw = w.to_lowercase();
+        let p = if self.open.l2s.is_some() { stress::sounds(&lw, p) } else { p };
+        let p = if self.open.l2s.is_some() && self.entry(w).is_none() && frequent(lw.as_str()).is_none() && english(&lw).is_none() {
+            stress::place(w, &lw, p, &|x| self.entry(x).is_some(), &|x| self.open_word(x))
+        } else {
+            p
+        };
+        // das Überwinden: the noun has the stress of its verb, which is listed with that stress
+        let verb = |x: &str| self.open.lists(x);
+        let p = match inseparable(&lw, false, &verb).filter(|(_, stem)| w != lw && ["über", "unter"].iter().any(|x| lw.starts_with(x)) && stem.ends_with('n') && verb(stem) && !lists_noun(w, &self.open)) {
+            Some(_) => self.open_word(&lw),
+            None => p,
+        };
+        let p = if self.open.l2s.is_some() { stress::known(w, &lw, p, &|x| self.open_word(x)) } else { p };
         // blubb
         let p = p.strip_suffix("pp").map(|b| format!("{b}p")).unwrap_or(p);
-        if self.open.l2s.is_none() { p } else { numbers_and_south(&w.to_lowercase(), voiceless(&p)) }
+        if self.open.l2s.is_none() { p } else { linking_s(&w.to_lowercase(), numbers_and_south(&w.to_lowercase(), voiceless(&p))) }
     }
 
     fn open_parts(&self, w: &str) -> String {
@@ -157,8 +177,11 @@ impl German {
         if self.open.l2s.is_none() {
             return rules(&lw);
         }
-        if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
-            return FREQUENT[k].1.to_string();
+        if let Some(p) = frequent(lw.as_str()) {
+            return p.to_string();
+        }
+        if let Some(p) = english(&lw) {
+            return p.to_string();
         }
         let listed = |x: &str| self.listed(x);
         let part = |x: &str| self.open_part(x, 0);
@@ -233,7 +256,23 @@ impl German {
             return join(ps);
         }
         let has = |x: &str| self.entry(x).is_some() || LOAN_PART.contains(&x);
-        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has)).map(join);
+        // the forms of an adjective in -isch have the reading of the word: philosophische; Süd|amerika, Latein|amerika
+        if !noun && known.is_none() {
+            if let Some((b, ph)) = [("ischen", "ən"), ("ischer", "ɜ"), ("isches", "əs"), ("ischem", "əm"), ("ische", "ə")].iter().find_map(|(e, ph)| lw.strip_suffix(e).map(|b| (b, *ph)))
+                && b.chars().any(is_v)
+            {
+                let p = self.open_parts(&format!("{b}isch"));
+                if p.ends_with("ɪʃ") {
+                    return p + ph;
+                }
+            }
+            if lw.ends_with("isch") && let Some((a, b)) = ["süd", "nord", "ost", "west", "latein", "mittel", "zentral"].iter().find_map(|a| lw.strip_prefix(a).map(|b| (*a, b)))
+                && ["amerik", "afrik", "korean", "asiat", "europ"].iter().any(|s| b.starts_with(s))
+            {
+                return join(vec![a.to_string(), b.to_string()]);
+            }
+        }
+        let split = separable(&lw, &has).filter(|_| known.is_none()).or_else(|| split_compound(&lw)).or_else(|| if known.is_none() { split_listed(&lw, &has, 0) } else { None }).and_then(whole_parts).filter(|ps| ion_of_two(ps, &has) && (noun || !loan_tail(ps, &has))).map(join);
         let bare = |p: &str| p.replace(['ˈ', 'ˌ', 'ː'], "");
         match (known, split) {
             // the dictionary marks one stress in a compound: take the secondary ones of the parts
@@ -274,8 +313,8 @@ impl German {
         if SHORT_PREFIX.contains(&x) {
             return prefix_reading(x);
         }
-        if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(x)) {
-            return FREQUENT[k].1.to_string();
+        if let Some(p) = frequent(x) {
+            return p.to_string();
         }
         if let Some(p) = self.listed(x).or_else(|| self.inflected(x)) {
             return p;
@@ -313,7 +352,7 @@ impl German {
                 let known = || PREFIX_STRESSED.contains(&y.as_str()) || SHORT_HEAD.contains(&y.as_str()) || y.chars().count() == 3 && (has(y) || has(&format!("{y}en")));
                 if y.chars().count() < 4 { known() } else { legal_onset(y) }
             };
-            let inner = || separable(x, &has).or_else(|| split_compound(x)).or_else(|| split_listed(x, &has, 0)).and_then(whole_parts).filter(|ps| ps.iter().all(word) && ion_of_two(ps, &has));
+            let inner = || separable(x, &has).or_else(|| split_compound(x)).or_else(|| split_listed(x, &has, 0)).and_then(whole_parts).filter(|ps| ps.iter().all(word) && ion_of_two(ps, &has) && !loan_tail(ps, &has));
             if let Some(ps) = split_fugen_s(x).or_else(|| if depth > 0 { inner() } else { None }) {
                 return join_parts(&ps, &part);
             }
@@ -446,8 +485,8 @@ impl German {
             return "zˈʊxt".into(); // the noun Sucht; the verb sucht is long
         }
         if self.lex.is_none() {
-            if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
-                return FREQUENT[k].1.to_string();
+            if let Some(p) = frequent(lw.as_str()) {
+                return p.to_string();
             }
         }
         if let Ok(k) = OVERRIDE.binary_search_by(|(k, _)| (*k).cmp(lw.as_str())) {
@@ -673,24 +712,39 @@ const PREFIX_UNSTRESSED_PH: &[(&str, &str)] = &[
 const MORPH_SUFFIX: &[&str] = &["liche", "lichen", "licher", "liches", "lich", "lein", "bar", "los", "heit", "keit", "schaft", "sam", "haft", "nis", "tum", "ling"];
 
 
+fn frequent(w: &str) -> Option<&'static str> {
+    if let Some(p) = wiktionary_only::get(w) {
+        return Some(p);
+    }
+    FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)).ok().map(|k| FREQUENT[k].1)
+}
+
 /// Frequent words the letter-to-sound rules misread (function words, prefixes,
-/// loans, names), for use without the lexicon. Hand-written.
+/// loans, names), for use without the lexicon. Hand-written. The readings of baptist, finanzamt, gegenüberstellen, hubschrauber, immobilien,
+/// interpret, jahrhundertwende, medaillon, patentamt, telegraph and the like follow Viëtor 1921 (CC0): the word itself or both its parts.
+/// Pinguin has the stress that https://de.wikipedia.org/wiki/Wortakzent gives (ˈPinguin), against Viëtor.
 const FREQUENT: &[(&str, &str)] = &[
     ("abends", "ˈɑːbənts"),
     ("absolut", "apzoːlˈuːt"),
+    ("abtun", "ˈaptuːn"),
+    ("afrikaans", "afriːkˈɑːns"),
+    ("afrikanisch", "afriːkˈɑːnɪʃ"),
     ("aktiv", "aktˈiːf"),
     ("aktuell", "aktuˈɛl"),
     ("aktuelle", "aktuˈɛlə"),
     ("aktuellen", "aktuˈɛlən"),
+    ("alchemie", "alçeːmˈiː"),
     ("alexander", "alɛksˈandɜ"),
     ("alkohol", "ˈalkohoːl"),
     ("allein", "alˈaɪn"),
     ("alleine", "alˈaɪnə"),
     ("allerdings", "alɜdˈɪŋs"),
     ("allesamt", "aləzˈamt"),
+    ("alltäglich", "altˈɛːklɪç"),
     ("also", "ˈalzoː"),
     ("alternative", "altɛɾnatˈiːvə"),
     ("amerika", "amˈeːriːka"),
+    ("amerikanisch", "ameːriːkˈɑːnɪʃ"),
     ("andere", "ˈandərə"),
     ("anderem", "ˈandərəm"),
     ("anderen", "ˈandərən"),
@@ -699,6 +753,10 @@ const FREQUENT: &[(&str, &str)] = &[
     ("anders", "ˈandɜs"),
     ("andreas", "andɾˈeːas"),
     ("angebot", "ˈanɡəboːt"),
+    ("anhand", "anhˈant"),
+    ("annemarie", "anəmarˈiː"),
+    ("ansonsten", "anzˈɔnstən"),
+    ("anterior", "antˈeːɾjoːɾ"),
     ("antwort", "ˈantvɔɾt"),
     ("antworten", "ˈantvɔɾtən"),
     ("app", "ˈɛp"),
@@ -706,25 +764,34 @@ const FREQUENT: &[(&str, &str)] = &[
     ("april", "apɾˈɪl"),
     ("aristoteles", "arɪstˈoːteːlɛs"),
     ("armee", "aɾmˈeː"),
+    ("armselig", "ˈaɾmzˌeːlɪç"),
     ("art", "ˈɑːɾt"),
     ("arten", "ˈɑːɾtən"),
     ("arthur", "ˈaɾtʊɾ"),
     ("asien", "ˈɑːzjən"),
+    ("aso", "azˈoː"),
     ("at", "ˈɛt"),
     ("aufgrund", "aʊfɡɾˈʊnt"),
     ("august", "aʊɡˈʊst"),
     ("australien", "aʊstɾˈɑːljən"),
+    ("australisch", "aʊstɾˈɑːlɪʃ"),
+    ("ausweg", "ˈaʊsveːk"),
+    ("autistisch", "aʊtˈɪstɪʃ"),
     ("auto", "ˈaʊtoː"),
     ("autor", "ˈaʊtoːɾ"),
+    ("autoritär", "aʊtoːriːtˈɛːɾ"),
     ("autos", "ˈaʊtoːs"),
+    ("außerstande", "aʊsɜʃtˈandə"),
     ("baby", "bˈeːbiː"),
     ("bahnhof", "bˈɑːnhoːf"),
+    ("baptist", "baptˈɪst"),
     ("bar", "bˈɑːɾ"),
     ("behandelt", "bəhˈandəlt"),
     ("behandlung", "bəhˈandlʊŋ"),
     ("beide", "bˈaɪdə"),
     ("beiden", "bˈaɪdən"),
     ("beides", "bˈaɪdəs"),
+    ("beinahe", "baɪnˈɑːə"),
     ("beispiel", "bˈaɪʃpiːl"),
     ("beispiele", "bˈaɪʃpiːlə"),
     ("beispielsweise", "bˈaɪʃpiːlsvˌaɪzə"),
@@ -760,12 +827,14 @@ const FREQUENT: &[(&str, &str)] = &[
     ("besucht", "bəzˈuːxt"),
     ("beton", "beːtˈɔŋ"),
     ("bevor", "bəfˈoːɾ"),
+    ("bevorstehen", "bəfˈoːɾʃteːən"),
     ("bezug", "bətsˈuːk"),
     ("bisher", "bɪshˈeːɾ"),
     ("blog", "blˈɔk"),
     ("blogs", "blˈɔks"),
     ("brasilien", "bɾazˈiːljən"),
     ("buch", "bˈuːx"),
+    ("bulgarisch", "bʊlɡˈɑːrɪʃ"),
     ("bundesliga", "bˈʊndəsliːɡa"),
     ("bus", "bˈʊs"),
     ("business", "bˈɪsnɛs"),
@@ -778,6 +847,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("camping", "kˈɛmpɪŋ"),
     ("chance", "ʃˈɑ̃sə"),
     ("charakter", "karˈaktɜ"),
+    ("charakterlich", "karˈaktɜlɪç"),
     ("chat", "ʧˈɛt"),
     ("chats", "ʧˈɛts"),
     ("chef", "ʃˈɛf"),
@@ -793,6 +863,11 @@ const FREQUENT: &[(&str, &str)] = &[
     ("dadurch", "dadˈʊɐç"),
     ("dagegen", "daɡˈeːɡən"),
     ("dahin", "dahˈɪn"),
+    ("dahingegen", "dɑːhɪnɡˈeːɡən"),
+    ("daliegen", "dˈɑːliːɡən"),
+    ("damalige", "dˈɑːmɑːlɪɡə"),
+    ("damaligen", "dˈɑːmɑːlɪɡən"),
+    ("damaliger", "dˈɑːmɑːlɪɡɜ"),
     ("damals", "dˈɑːmɑːls"),
     ("damit", "damˈɪt"),
     ("danach", "danˈɑːx"),
@@ -826,11 +901,15 @@ const FREQUENT: &[(&str, &str)] = &[
     ("direkten", "diːrˈɛktən"),
     ("disziplin", "dɪstsiːplˈiːn"),
     ("donnerstag", "dˈɔnɜstɑːk"),
+    ("dorthin", "dɔɾthˈɪn"),
     ("download", "dˈaʊnloːt"),
     ("downloads", "dˈaʊnloːts"),
     ("dran", "dɾˈan"),
+    ("dreiviertel", "dɾaɪfˈɪɾtəl"),
     ("dresden", "dɾˈeːsdən"),
     ("drin", "dɾˈɪn"),
+    ("drumherum", "dɾʊmhɛrˈʊm"),
+    ("dubios", "duːbjˈoːs"),
     ("durch", "dˈʊɐç"),
     ("durchaus", "dʊɐçˈaʊs"),
     ("ebenso", "ˈeːbənzoː"),
@@ -838,6 +917,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("ehrlich", "ˈeːɾlɪç"),
     ("einfach", "ˈaɪnfax"),
     ("einmal", "ˈaɪnmɑːl"),
+    ("einweg", "ˈaɪnveːk"),
     ("einzelne", "ˈaɪntsəlnə"),
     ("einzelnen", "ˈaɪntsəlnən"),
     ("element", "eːləmˈɛnt"),
@@ -850,6 +930,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("er", "ˈeːɾ"),
     ("erde", "ˈeːɾdə"),
     ("erfolgreich", "ɛɾfˈɔlkɾaɪç"),
+    ("ergab", "ɛɾɡˈɑːp"),
+    ("ergaben", "ɛɾɡˈɑːbən"),
     ("ergebnis", "ɛɾɡˈeːpnɪs"),
     ("ergebnisse", "ɛɾɡˈeːpnɪsə"),
     ("erhalten", "ɛɾhˈaltən"),
@@ -865,6 +947,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("erstes", "ˈeːɾstəs"),
     ("erstmal", "ˈeːɾstmɑːl"),
     ("erstmals", "ˈeːɾstmɑːls"),
+    ("ethnie", "ɛtnˈiː"),
     ("euro", "ˈɔøroː"),
     ("europa", "ɔørˈoːpa"),
     ("europäische", "ɔøroːpˈɛːɪʃə"),
@@ -876,11 +959,13 @@ const FREQUENT: &[(&str, &str)] = &[
     ("familien", "famˈiːljən"),
     ("fan", "fˈɛn"),
     ("fans", "fˈɛns"),
+    ("fantastisch", "fantˈastɪʃ"),
     ("februar", "fˈeːbɾuɑːɾ"),
     ("ferien", "fˈeːrjən"),
     ("fernsehen", "fˈɛɾnzeːən"),
     ("film", "fˈɪlm"),
     ("filme", "fˈɪlmə"),
+    ("finanzamt", "fiːnˈantsˌamt"),
     ("flughafen", "flˈuːkhɑːfən"),
     ("foto", "fˈoːtoː"),
     ("fotos", "fˈoːtoːs"),
@@ -892,6 +977,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("französisch", "fɾantsˈøːzɪʃ"),
     ("französischen", "fɾantsˈøːzɪʃən"),
     ("freitag", "fɾˈaɪtɑːk"),
+    ("frohlocken", "froːlˈɔkən"),
     ("führen", "fˈyːrən"),
     ("führt", "fˈyːɾt"),
     ("führte", "fˈyːɾtə"),
@@ -911,11 +997,16 @@ const FREQUENT: &[(&str, &str)] = &[
     ("gegensatz", "ɡˈeːɡənzats"),
     ("gegenteil", "ˈɡeːɡəntaɪl"),
     ("gegenüber", "ɡeːɡənˈyːbɜ"),
+    ("gegenüberliegende", "ɡeːɡənˈyːbɜlˌiːɡəndə"),
+    ("gegenüberliegenden", "ɡeːɡənˈyːbɜlˌiːɡəndən"),
+    ("gegenüberstellen", "ɡeːɡənˈyːbɜʃtˌɛlən"),
+    ("gegenüberstellung", "ɡeːɡənˈyːbɜʃtˌɛlʊŋ"),
     ("gegner", "ɡˈeːɡnɜ"),
     ("gehabt", "ɡəhˈapt"),
     ("gehöre", "ɡəhˈøːrə"),
     ("gehören", "ɡəhˈøːrən"),
     ("gehört", "ɡəhˈøːɾt"),
+    ("geldgier", "ɡˈɛltɡˌiːɾ"),
     ("gelegenheit", "ɡəlˈeːɡənhaɪt"),
     ("gelernt", "ɡəlˈɛɾnt"),
     ("gelten", "ɡˈɛltən"),
@@ -937,6 +1028,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("genommen", "ɡənˈɔmən"),
     ("genug", "ɡənˈuːk"),
     ("gerade", "ɡəɾˈɑːdə"),
+    ("geradeaus", "ɡərɑːdəˈaʊs"),
     ("gericht", "ɡərˈɪçt"),
     ("gerät", "ɡərˈɛːt"),
     ("geräte", "ɡərˈɛːtə"),
@@ -947,6 +1039,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("gesetz", "ɡəzˈɛts"),
     ("gespräch", "ɡəʃpɾˈɛːç"),
     ("gespräche", "ɡəʃpɾˈɛːçə"),
+    ("gestalterisch", "ɡəʃtˈaltərɪʃ"),
     ("gestern", "ɡˈɛstɜn"),
     ("gesucht", "ɡəzˈuːxt"),
     ("gesundheit", "ɡəzˈʊnthaɪt"),
@@ -970,9 +1063,11 @@ const FREQUENT: &[(&str, &str)] = &[
     ("größeren", "ɡɾˈøːsərən"),
     ("größte", "ɡɾˈøːstə"),
     ("größten", "ɡɾˈøːstən"),
+    ("guttun", "ɡˈuːttuːn"),
     ("ha", "hˈa"),
     ("habt", "hˈɑːpt"),
     ("hallo", "halˈoː"),
+    ("hallöchen", "halˈøːçən"),
     ("hamburg", "hˈambʊɐk"),
     ("handy", "hˈɛndiː"),
     ("handys", "hˈɛndiːs"),
@@ -988,6 +1083,7 @@ const FREQUENT: &[(&str, &str)] = &[
     ("herum", "hɛrˈʊm"),
     ("herunter", "hɛrˈʊntɜ"),
     ("hervor", "hɛɾfˈoːɾ"),
+    ("hervortun", "hɛɾfˈoːɾtuːn"),
     ("herüber", "hɛrˈyːbɜ"),
     ("heutzutage", "hˈɔøtsuːtˌɑːɡə"),
     ("hey", "hˈɛɪ"),
@@ -1005,6 +1101,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("hoch", "hˈoːx"),
     ("homepage", "hˈoːmpeːtʃ"),
     ("hotel", "hoːtˈɛl"),
+    ("hubraum", "hˈuːprˌaʊm"),
+    ("hubschrauber", "hˈuːpʃrˌaʊbɜ"),
     ("höchste", "hˈøːçstə"),
     ("höchsten", "hˈøːçstən"),
     ("höchstens", "hˈøːçstəns"),
@@ -1013,11 +1111,14 @@ const FREQUENT: &[(&str, &str)] = &[
     ("idee", "iːdˈeː"),
     ("ideen", "iːdˈeːən"),
     ("ihr", "ˈiːɾ"),
+    ("immobilien", "ɪmoːbˈiːljən"),
     ("indem", "ɪndˈeːm"),
     ("indien", "ˈɪndjən"),
     ("industrie", "ɪndʊstɾˈiː"),
+    ("infolgedessen", "ɪnfɔlɡədˈɛsən"),
     ("insbesondere", "ɪnsbəzˈɔndərə"),
     ("insgesamt", "ɪnsɡəzˈamt"),
+    ("insistieren", "ɪnzɪstˈiːrən"),
     ("institut", "ɪnstiːtˈuːt"),
     ("interessant", "ɪntərɛsˈant"),
     ("interessante", "ɪntərɛsˈantə"),
@@ -1028,6 +1129,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("internationale", "ɪntɜnatsjoːnˈɑːlə"),
     ("internationalen", "ɪntɜnatsjoːnˈɑːlən"),
     ("internet", "ˈɪntɜnɛt"),
+    ("interpret", "ɪntɜpɾˈeːt"),
+    ("interpreten", "ɪntɜpɾˈeːtən"),
     ("interview", "ˈɪntɜvjuː"),
     ("inzwischen", "ɪntsvˈɪʃən"),
     ("irgendwann", "ˈɪɾɡəntvan"),
@@ -1042,6 +1145,9 @@ const FREQUENT: &[(&str, &str)] = &[
     ("jahren", "jˈɑːrən"),
     ("jahrhundert", "jɑːɾhˈʊndɜt"),
     ("jahrhunderts", "jɑːɾhˈʊndɜts"),
+    ("jahrhundertwende", "jɑːɾhˈʊndɜtvˌɛndə"),
+    ("jahrzehntelang", "jɑːɾtsˈeːntəlaŋ"),
+    ("jakob", "jˈɑːkɔp"),
     ("januar", "jˈanuɑːɾ"),
     ("japan", "jˈɑːpan"),
     ("jazz", "ʤˈɛs"),
@@ -1055,11 +1161,14 @@ const FREQUENT: &[(&str, &str)] = &[
     ("jogging", "ʤˈɔɡɪŋ"),
     ("johann", "jˈoːhan"),
     ("johannes", "johˈanəs"),
+    ("jonglieren", "ʒɔŋlˈiːrən"),
     ("jugend", "jˈuːɡənt"),
     ("jugendliche", "jˈuːɡəntlɪçə"),
     ("jugendlichen", "jˈuːɡəntlɪçən"),
+    ("juhu", "juːhˈuː"),
     ("juli", "jˈuːliː"),
     ("juni", "jˈuːniː"),
+    ("juristisch", "juːrˈɪstɪʃ"),
     ("kaffee", "kafˈeː"),
     ("kamera", "kˈaməra"),
     ("kanada", "kˈanada"),
@@ -1067,52 +1176,76 @@ const FREQUENT: &[(&str, &str)] = &[
     ("kanadierin", "kanˈɑːdjərɪn"),
     ("karriere", "karjˈeːrə"),
     ("ketchup", "kˈɛʧap"),
+    ("kidnappen", "kˈɪtnɛpən"),
     ("kilometer", "kiːloːmˈeːtɜ"),
     ("kino", "kˈiːnoː"),
     ("klar", "klˈɑːɾ"),
+    ("kohärent", "koːhɛːrˈɛnt"),
     ("kollege", "kɔlˈeːɡə"),
     ("kollegen", "kɔlˈeːɡən"),
     ("kollegin", "kɔlˈeːɡɪn"),
     ("kommentar", "kɔmɛntˈɑːɾ"),
+    ("kommunistisch", "kɔmuːnˈɪstɪʃ"),
+    ("komplex", "kɔmplˈɛks"),
+    ("komplexe", "kɔmplˈɛksə"),
+    ("komplexen", "kɔmplˈɛksən"),
+    ("komponieren", "kɔmpoːnˈiːrən"),
     ("kontakt", "kɔntˈakt"),
+    ("kontinente", "kɔntiːnˈɛntə"),
     ("kontrolle", "kɔntɾˈɔlə"),
     ("konzept", "kɔntsˈɛpt"),
+    ("koreanisch", "koreːˈɑːnɪʃ"),
     ("kostenlos", "kˈɔstənloːs"),
     ("krankenhaus", "kɾˈaŋkənhaʊs"),
+    ("kristallin", "kɾɪstalˈiːn"),
     ("kritik", "kɾiːtˈiːk"),
     ("kultur", "kʊltˈuːɾ"),
+    ("kurfürst", "kˈuːɾfˌʏɾst"),
     ("kurz", "kˈʊɐts"),
     ("kurze", "kˈʊɐtsə"),
     ("kurzen", "kˈʊɐtsən"),
+    ("kurzum", "kʊɐtsˈʊm"),
     ("köln", "kˈœln"),
     ("label", "lˈɛɪbəl"),
+    ("laktosefrei", "laktˈoːzəfraɪ"),
     ("langsam", "lˈaŋzɑːm"),
     ("laptop", "lˈɛptɔp"),
     ("laptops", "lˈɛptɔps"),
     ("lebt", "lˈeːpt"),
     ("leer", "lˈeːɾ"),
+    ("legendär", "leːɡɛndˈɛːɾ"),
     ("legt", "lˈeːkt"),
+    ("letztendlich", "lɛtstˈɛntlɪç"),
+    ("liebkosen", "liːpkˈoːzən"),
     ("linie", "lˈiːnjə"),
+    ("liquid", "liːkvˈiːt"),
     ("literatur", "lɪtəratˈuːɾ"),
     ("live", "lˈaɪf"),
     ("london", "lˈɔndɔn"),
+    ("lotterie", "lɔtərˈiː"),
     ("lust", "lˈʊst"),
     ("machst", "mˈaxst"),
     ("magier", "mˈɑːɡjɜ"),
     ("mai", "mˈaɪ"),
     ("mail", "mˈɛɪl"),
+    ("malochen", "malˈoːxən"),
     ("manager", "mˈɛnɪʤɜ"),
     ("managerin", "mˈɛnɪʤərɪn"),
     ("manchmal", "mˈançmɑːl"),
     ("maria", "marˈiːa"),
+    ("marie", "marˈiː"),
     ("marketing", "mˈaɾkətɪŋ"),
     ("martin", "mˈaɾtiːn"),
     ("material", "mateːrjˈɑːl"),
     ("max", "mˈaks"),
+    ("medaillon", "medaljˈɔ̃ː"),
+    ("medaillons", "medaljˈɔ̃ːs"),
     ("medien", "mˈeːdjən"),
     ("meer", "mˈeːɾ"),
     ("mehr", "mˈeːɾ"),
     ("mehrheit", "mˈeːɾhaɪt"),
+    ("mehrweg", "mˈeːɾveːk"),
+    ("melanie", "mˈɛlaniː"),
     ("michael", "mˈɪçaeːl"),
     ("milliarde", "mɪljˈaɾdə"),
     ("milliarden", "mɪljˈaɾdən"),
@@ -1120,17 +1253,21 @@ const FREQUENT: &[(&str, &str)] = &[
     ("millionen", "mɪljˈoːnən"),
     ("minute", "miːnˈuːtə"),
     ("minuten", "miːnˈuːtən"),
+    ("minutentakt", "miːnˈuːtəntˌakt"),
+    ("minütlich", "mˈiːnyːtlɪç"),
     ("mio", "mˈiːoː"),
     ("mir", "mˈiːɾ"),
     ("mitarbeiter", "mˈɪtaɾbˌaɪtɜ"),
     ("mitarbeiterin", "mˈɪtaɾbˌaɪtərɪn"),
     ("mitglied", "mˈɪtɡliːt"),
     ("mitglieder", "mˈɪtɡliːdɜ"),
+    ("mithilfe", "mɪthˈɪlfə"),
     ("mittag", "mˈɪtɑːk"),
     ("mitte", "mˈɪtə"),
     ("mittel", "mˈɪtəl"),
     ("mittellos", "mˈɪtəllˌoːs"),
     ("mittels", "mˈɪtəls"),
+    ("mittendrin", "mɪtəndɾˈɪn"),
     ("mittlerweile", "mɪtlɜvˈaɪlə"),
     ("mittwoch", "mˈɪtvɔx"),
     ("modern", "moːdˈɛɾn"),
@@ -1158,6 +1295,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("nachrichten", "nˈɑːxrɪçtən"),
     ("nachttisch", "nˈaxttˌɪʃ"),
     ("nahezu", "nˈɑːətsuː"),
+    ("narzisstisch", "naɾtsˈɪstɪʃ"),
+    ("natalie", "nˈatalˌiː"),
     ("natur", "natˈuːɾ"),
     ("natürlich", "natˈyːɾlɪç"),
     ("nazi", "nˈɑːtsiː"),
@@ -1170,19 +1309,25 @@ const FREQUENT: &[(&str, &str)] = &[
     ("nichts", "nˈɪçts"),
     ("niemals", "nˈiːmɑːls"),
     ("nix", "nˈɪks"),
+    ("nobelpreis", "noːbˈɛlpɾˌaɪs"),
     ("nochmal", "nˈɔxmɑːl"),
     ("normal", "nɔɾmˈɑːl"),
     ("normale", "nɔɾmˈɑːlə"),
     ("normalen", "nɔɾmˈɑːlən"),
     ("november", "noːvˈɛmbɜ"),
+    ("nummerieren", "nʊmərˈiːrən"),
     ("nur", "nˈuːɾ"),
     ("nächste", "nˈɛːçstə"),
     ("nächsten", "nˈɛːçstən"),
     ("nächster", "nˈɛːçstɜ"),
     ("nächstes", "nˈɛːçstəs"),
+    ("obligatorisch", "ɔbliːɡatˈoːrɪʃ"),
+    ("obsiegen", "ɔpzˈiːɡən"),
     ("obwohl", "ɔpvˈoːl"),
     ("offenbar", "ɔfənbˈɑːɾ"),
+    ("offenbaren", "ɔfənbˈɑːrən"),
     ("offiziell", "ɔfiːtsjˈɛl"),
+    ("ohnehin", "oːnəhˈɪn"),
     ("ohr", "ˈoːɾ"),
     ("okay", "oːkˈeː"),
     ("oktober", "ɔktˈoːbɜ"),
@@ -1191,7 +1336,10 @@ const FREQUENT: &[(&str, &str)] = &[
     ("original", "oːriːɡiːnˈɑːl"),
     ("otto", "ˈɔtoː"),
     ("paar", "pˈɑːɾ"),
+    ("paragraph", "paraɡɾˈɑːf"),
+    ("paranormal", "paranɔɾmˈɑːl"),
     ("party", "pˈɑːɾtiː"),
+    ("patentamt", "patˈɛntˌamt"),
     ("patient", "patsjˈɛnt"),
     ("patienten", "patsjˈɛntən"),
     ("perfekt", "pɛɾfˈɛkt"),
@@ -1199,9 +1347,14 @@ const FREQUENT: &[(&str, &str)] = &[
     ("persönlich", "pɛɾzˈøːnlɪç"),
     ("persönliche", "pɛɾzˈøːnlɪçə"),
     ("physiker", "fˈyːzɪkɜ"),
+    ("pinguin", "pˈɪŋɡuːiːn"),
+    ("pinguine", "pˈɪŋɡuːiːnə"),
+    ("pinguinen", "pˈɪŋɡuːiːnən"),
+    ("planet", "planˈeːt"),
     ("plus", "plˈʊs"),
     ("polen", "pˈoːlən"),
     ("politik", "poːliːtˈiːk"),
+    ("politiken", "poːliːtˈiːkən"),
     ("politiker", "poːlˈiːtɪkɜ"),
     ("positiv", "poːziːtˈiːf"),
     ("posten", "pˈɔstən"),
@@ -1215,33 +1368,50 @@ const FREQUENT: &[(&str, &str)] = &[
     ("projekte", "pɾoːjˈɛktə"),
     ("prozess", "pɾoːtsˈɛs"),
     ("prozesse", "pɾoːtsˈɛsə"),
+    ("psychedelisch", "psyːçeːdˈeːlɪʃ"),
     ("pullover", "pʊlˈoːvɜ"),
     ("quelle", "kvˈɛlə"),
     ("quellen", "kvˈɛlən"),
+    ("querfeldein", "kveːɾfɛltˈaɪn"),
     ("radio", "rˈɑːdioː"),
     ("reaktion", "reːaktsjˈoːn"),
     ("real", "reːˈɑːl"),
     ("realität", "reːaliːtˈɛːt"),
+    ("rebellisch", "reːbˈɛlɪʃ"),
+    ("recyceln", "riːsˈaɪkəln"),
     ("region", "reːɡjˈoːn"),
     ("relativ", "reːlatˈiːf"),
+    ("relaxen", "riːlˈɛksən"),
     ("religion", "reːliːɡjˈoːn"),
     ("respekt", "rɛspˈɛkt"),
+    ("restriktiv", "rɛstrɪktˈiːf"),
+    ("retweeten", "riːtvˈiːtən"),
+    ("rigoros", "riːɡoːrˈoːs"),
+    ("ringsherum", "rɪŋshɛrˈʊm"),
     ("risiko", "rˈiːzikoː"),
     ("robert", "rˈoːbɛɾt"),
     ("rum", "rˈʊm"),
     ("russland", "rˈʊslant"),
+    ("rustikal", "rʊstiːkˈɑːl"),
     ("sagt", "zˈɑːkt"),
     ("sagte", "zˈɑːktə"),
     ("sagten", "zˈɑːktən"),
     ("saison", "zɛzˈɔ̃"),
+    ("saisonal", "zɛzoːnˈɑːl"),
     ("samstag", "zˈamstɑːk"),
+    ("saudisch", "zˈaʊdɪʃ"),
+    ("schachmatt", "ʃaxmˈat"),
     ("schlussendlich", "ʃlˈʊsəntlɪç"),
     ("schweiz", "ʃvˈaɪts"),
     ("sehr", "zˈeːɾ"),
+    ("selfie", "sˈɛlfiː"),
+    ("selfies", "sˈɛlfiːs"),
     ("september", "zɛptˈɛmbɜ"),
     ("serie", "zˈeːrɪə"),
     ("service", "sˈœɾvɪs"),
+    ("servus", "zˈɛɾvʊs"),
     ("sex", "zˈɛks"),
+    ("sexy", "zˈɛksiː"),
     ("shop", "ʃˈɔp"),
     ("shops", "ʃˈɔps"),
     ("show", "ʃˈoː"),
@@ -1255,9 +1425,11 @@ const FREQUENT: &[(&str, &str)] = &[
     ("sofort", "zoːfˈɔɾt"),
     ("software", "sˈɔftvɛːɾ"),
     ("sogar", "zoːɡˈɑːɾ"),
+    ("sogleich", "zoːɡlˈaɪç"),
     ("solange", "zoːlˈaŋə"),
     ("soldat", "zɔldˈɑːt"),
     ("soldaten", "zɔldˈɑːtən"),
+    ("solid", "zoːlˈiːt"),
     ("somit", "zoːmˈɪt"),
     ("song", "sˈɔŋ"),
     ("songs", "sˈɔŋs"),
@@ -1267,19 +1439,23 @@ const FREQUENT: &[(&str, &str)] = &[
     ("sounds", "sˈaʊnts"),
     ("soweit", "zoːvˈaɪt"),
     ("sowieso", "zoːviːzˈoː"),
+    ("sowjetisch", "zɔvjˈɛtɪʃ"),
     ("sowohl", "zoːvˈoːl"),
     ("spanien", "ʃpˈɑːnjən"),
     ("spanier", "ʃpˈɑːnjɜ"),
     ("spanisch", "ʃpˈɑːnɪʃ"),
     ("speziell", "ʃpeːtsjˈɛl"),
+    ("spitzbergen", "ʃpˈɪtsbɛɾɡən"),
     ("sport", "ʃpˈɔɾt"),
     ("sprach", "ʃpɾˈɑːx"),
     ("sprache", "ʃpɾˈɑːxə"),
     ("sprachen", "ʃpɾˈɑːxən"),
+    ("stachelig", "ʃtˈaxəlɪç"),
     ("stadt", "ʃtˈat"),
     ("stattdessen", "ʃtatdˈɛsən"),
     ("steak", "stˈɛɪk"),
     ("steaks", "stˈɛɪks"),
+    ("stellar", "ʃtɛlˈɑːɾ"),
     ("stets", "ʃtˈeːts"),
     ("studie", "ʃtˈuːdjə"),
     ("studien", "ʃtˈuːdjən"),
@@ -1301,21 +1477,29 @@ const FREQUENT: &[(&str, &str)] = &[
     ("teilnehmer", "tˈaɪlneːmɜ"),
     ("telefon", "tˈeːləfoːn"),
     ("telefonieren", "teːleːfoːnˈiːrən"),
+    ("telegraph", "teːleːɡɾˈɑːf"),
     ("termin", "tɛɾmˈiːn"),
     ("theater", "teːˈɑːtɜ"),
     ("theorie", "teːoːrˈiː"),
+    ("tonart", "tˈoːnˌɑːɾt"),
     ("top", "tˈɔp"),
+    ("topfit", "tˈɔpfˌɪt"),
     ("tor", "tˈoːɾ"),
     ("total", "toːtˈɑːl"),
     ("tour", "tˈuːɾ"),
     ("trainer", "tɾˈɛɪnɜ"),
     ("training", "tɾˈɛɪnɪŋ"),
+    ("transgender", "tɾansʤˈɛndɜ"),
+    ("transportieren", "tɾanspɔɾtˈiːrən"),
     ("trotzdem", "tɾɔtsdˈeːm"),
     ("trägt", "tɾˈɛːkt"),
     ("tür", "tˈyːɾ"),
     ("türkei", "tʏɾkˈaɪ"),
     ("uhr", "ˈuːɾ"),
+    ("ukrainisch", "uːkraˈiːnɪʃ"),
     ("umgebung", "ʊmɡˈeːbʊŋ"),
+    ("umschiffen", "ʊmʃˈɪfən"),
+    ("umweg", "ˈʊmveːk"),
     ("unbedingt", "ˈʊnbədɪŋt"),
     ("unfall", "ˈʊnfal"),
     ("ungefähr", "ˈʊnɡəfɛːɾ"),
@@ -1327,6 +1511,8 @@ const FREQUENT: &[(&str, &str)] = &[
     ("unseren", "ˈʊnzərən"),
     ("unserer", "ˈʊnzərɜ"),
     ("unseres", "ˈʊnzərəs"),
+    ("unterjubeln", "ˈʊntɜjˌuːbəln"),
+    ("unterm", "ˈʊntɜm"),
     ("unterstützung", "ʊntɜʃtˈʏtsʊŋ"),
     ("unterwegs", "ʊntɜvˈeːks"),
     ("update", "ˈapdɛɪt"),
@@ -1338,17 +1524,23 @@ const FREQUENT: &[(&str, &str)] = &[
     ("user", "jˈuːzɜ"),
     ("van", "vˈɛn"),
     ("vegetarier", "veːɡeːtˈɑːrjɜ"),
+    ("verallgemeinern", "fɛɾalɡəmˈaɪnɜn"),
+    ("veranlagt", "fɛɾˈanlɑːkt"),
+    ("verderben", "fɛɾdˈɛɾbən"),
+    ("verderblich", "fɛɾdˈɛɾplɪç"),
     ("verein", "fɛɾˈaɪn"),
     ("verhalten", "fɛɾhˈaltən"),
     ("verhindern", "fɛɾhˈɪndɜn"),
     ("verkehr", "fɛɾkˈeːɾ"),
     ("verlag", "fɛɾlˈɑːk"),
     ("version", "vɛɾzjˈoːn"),
+    ("versmaß", "fˈɛɾsmˌɑːs"),
     ("versuch", "fɛɾzˈuːx"),
     ("versuche", "fɛɾzˈuːxə"),
     ("versuchen", "fɛɾzˈuːxən"),
     ("versucht", "fɛɾzˈuːxt"),
     ("versuchte", "fɛɾzˈuːxtə"),
+    ("versunken", "fɛɾzˈʊŋkən"),
     ("video", "vˈiːdeoː"),
     ("videos", "vˈiːdeoːs"),
     ("vielleicht", "fiːlˈaɪçt"),
@@ -1356,12 +1548,16 @@ const FREQUENT: &[(&str, &str)] = &[
     ("viertel", "fˈɪɾtəl"),
     ("vierzehn", "fˈɪɾtseːn"),
     ("vierzig", "fˈɪɾtsɪç"),
+    ("vietnamesisch", "vjɛtnamˈeːzɪʃ"),
     ("vize", "fˈiːtsə"),
     ("vor", "fˈoːɾ"),
     ("vorbei", "foːɾbˈaɪ"),
+    ("voreinander", "foːɾaɪnˈandɜ"),
     ("vorher", "fˈoːɾheːɾ"),
+    ("vorhersehbar", "foːɾhˈeːɾzeːbɑːɾ"),
     ("vormittag", "fˈoːɾmɪtɑːk"),
     ("wahr", "vˈɑːɾ"),
+    ("wahrhaftig", "vɑːɾhˈaftɪç"),
     ("wahrheit", "vˈɑːɾhaɪt"),
     ("wahrscheinlich", "vɑːɾʃˈaɪnlɪç"),
     ("war", "vˈɑːɾ"),
@@ -1375,20 +1571,26 @@ const FREQUENT: &[(&str, &str)] = &[
     ("wert", "vˈeːɾt"),
     ("werte", "vˈeːɾtə"),
     ("werten", "vˈeːɾtən"),
+    ("wienern", "vˈiːnɜn"),
     ("wieso", "viːzˈoː"),
     ("wilhelm", "vˈɪlhɛlm"),
     ("willkommen", "vɪlkˈɔmən"),
+    ("willkommenskultur", "vɪlkˈɔmənskʊltˌuːɾ"),
     ("wir", "vˈiːɾ"),
     ("wochenende", "vˈɔxənɛndə"),
     ("wochenenden", "vˈɔxənɛndən"),
     ("wohl", "vˈoːl"),
+    ("wohlgemerkt", "voːlɡəmˈɛɾkt"),
     ("wow", "vˈaʊ"),
     ("youtube", "jˈuːtjuːp"),
     ("zeremonie", "tseːreːmoːnˈiː"),
+    ("zombie", "tsˈɔmbiː"),
+    ("zombies", "tsˈɔmbiːs"),
     ("zudem", "tsuːdˈeːm"),
     ("zuerst", "tsuːˈeːɾst"),
     ("zufolge", "tsuːfˈɔlɡə"),
     ("zufrieden", "tsuːfɾˈiːdən"),
+    ("zulasten", "tsuːlˈastən"),
     ("zuletzt", "tsuːlˈɛtst"),
     ("zumindest", "tsuːmˈɪndəst"),
     ("zunächst", "tsuːnˈɛːçst"),
@@ -1396,8 +1598,11 @@ const FREQUENT: &[(&str, &str)] = &[
     ("zurück", "tsuːrˈʏk"),
     ("zusammen", "tsuːzˈamən"),
     ("zusammenhang", "tsuːzˈamənhaŋ"),
+    ("zutat", "tsˈuːtɑːt"),
+    ("zuteilen", "tsˈuːtaɪlən"),
     ("zuvor", "tsuːfˈoːɾ"),
     ("zwar", "tsvˈɑːɾ"),
+    ("zweibrücken", "tsvaɪbɾˈʏkən"),
     ("ändern", "ˈɛndɜn"),
     ("österreich", "ˈøːstəraɪç"),
     ("überall", "yːbɜˈal"),
@@ -1426,6 +1631,42 @@ fn th_seam(before: &str, rest: &str) -> bool {
         && !first.ends_with("nacht")
         && !first.ends_with("mitt")
         && (first.ends_with("selbst") || first.char_indices().any(|(i, _)| part(&first[i..]) && (i == 0 || first[..i].chars().count() >= 3)))
+}
+
+/// The linking s before a second part that begins with a vowel is voiceless: Rechts|anwalt, Geburts|urkunde, Gehalts|erhöhung; not Wort|sinn,
+/// Zeit|soldat. Also the ordinals in -zigstel (ˈɪçstəl).
+fn linking_s(w: &str, p: String) -> String {
+    const SECOND: &[&str] = &[
+        "amt", "ämt", "anw", "anga", "angeb", "angel", "angr", "angst", "ansp", "anst", "anla", "anna", "antr", "anz", "arbeit", "archiv", "art", "arzt", "ärzt", "ärm", "akt", "alt", "abt", "abg", "abs", "abl", "abw", "abk",
+        "assess", "assist", "ausschu", "ausschü", "ausg", "ausr", "ausw", "ausb", "auff", "aufg", "aufs", "auft", "autor", "eid", "einh", "einr", "eink", "eing", "eint", "einf", "einb", "einw", "erh", "erf", "erg", "erklär", "erz", "erb", "erl",
+        "entsch", "entw", "empf", "elit", "ideal", "ideol", "industr", "inhab", "institut", "interess", "ober", "opfer", "ordn", "organ", "ort", "übung", "über", "uhr", "umg", "umw", "umst", "unf", "unt", "ungl", "unw", "urkund", "urt", "urs",
+    ];
+    let c: Vec<char> = w.chars().collect();
+    // the letters s that can be z: before a vowel, no ss
+    let at: Vec<usize> = (0..c.len()).filter(|&i| c[i] == 's' && c.get(i + 1).copied().is_some_and(is_v) && (i == 0 || c[i - 1] != 's')).collect();
+    let link = |i: usize| {
+        let rest: String = c[i + 1..].iter().collect();
+        let first: String = c[..i].iter().collect();
+        // no seam before the s: verlangsamt, Konsumgüter, einsortieren, Browserfenster, Doppelsalto; a word in s-: -sorten, -seide, gottseidank
+        const WITHIN: &[&str] = &["kon", "con", "spon", "ver", "brow", "mör", "wal", "gil", "sargan", "nen", "mit", "bron"];
+        const WORD: &[&str] = &["eide", "eidank", "orte", "orti", "alto", "artan"];
+        i > 2 && !is_v(c[i - 1]) && SECOND.iter().any(|x| rest.starts_with(x)) && !WORD.iter().any(|x| rest.starts_with(x))
+            && !WITHIN.iter().any(|x| first.ends_with(x)) && !(rest.starts_with("amt") && ["verlang", "verein"].contains(&first.as_str()))
+    };
+    let p = if w.contains("zigst") { p.replace("sɪkst", "sɪçst").replace("sˌɪkst", "sˌɪçst") } else { p };
+    if !at.iter().any(|&i| link(i)) || p.matches('z').count() != at.len() {
+        return p;
+    }
+    let mut k = 0;
+    p.chars()
+        .map(|x| {
+            if x != 'z' {
+                return x;
+            }
+            k += 1;
+            if link(at[k - 1]) { 's' } else { 'z' }
+        })
+        .collect()
 }
 
 const OVERRIDE: &[(&str, &str)] = &[
@@ -1746,6 +1987,39 @@ fn before_vowel(ph: &str, stem: &str) -> String {
     }
 }
 
+/// The trees put the main stress of a long verb in -ieren too early (digitalisieren, diskriminieren): it is on the ie.
+fn loan_verb(w: &str, p: String) -> String {
+    // in participles the main stress may be on a first part (evidenz|basiert, klein|kariert)
+    let e = ["ieren", "isierend", "isiert", "isierte", "isierten", "isierter", "isiertes", "isiertem", "isiere"];
+    if !e.iter().any(|e| w.ends_with(e)) || ["tieren", "papieren", "bieren", "premieren"].iter().any(|e| w.ends_with(e)) && !w.ends_with("rtieren") && !w.ends_with("ntieren") {
+        return p;
+    }
+    let p = p.replace("jˌɛːr", "ˌiːr").replace("jˌɛːɾ", "ˌiːɾ");
+    match p.rfind("ˌiː").filter(|&k| p[k + "ˌiː".len()..].starts_with(['r', 'ɾ'])) {
+        Some(k) => format!("{}ˈ{}", p[..k].replace(['ˈ', 'ˌ'], ""), &p[k + 'ˌ'.len_utf8()..]),
+        None => p,
+    }
+}
+
+/// The end of a loan in -ieren, -isch is no part of its own: aktivieren, platzieren, ökologisch, demographisch, vegetarisch; but
+/// ein|frieren, alt|modisch, welt|politisch, ab|zieren.
+fn loan_tail(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
+    const VERB: &[&str] = &["ieren", "ierend", "ierende", "ierenden", "ierender", "ierendes", "iere", "ierst", "iert", "ierte", "ierten", "iertest", "iertet", "ierter", "iertes", "iertem"];
+    const GREEK: &[&str] = &["graph", "graf", "log", "phon", "ton", "metr", "tr", "nom", "phil", "phob", "skop", "arch", "path", "the", "phyl", "morph", "trop", "soph", "ar", "on", "än", "et", "at", "mat", "kon", "onom", "alyt"];
+    let last = ps.last().map_or("", |x| x.as_str());
+    let first = ps[0].as_str();
+    let v = last.find(is_v).unwrap_or(0);
+    if VERB.contains(&&last[v..]) {
+        return !(matches!(&last[..v], "fr" | "schm" | "st" | "sp") || matches!(last, "tiere" | "tieren") || PREFIX_STRESSED.contains(&first));
+    }
+    // digital|isieren, diskri|minieren
+    if !last.starts_with("platz") && VERB.iter().any(|e| last.ends_with(e)) && !PREFIX_STRESSED.contains(&first) && !has(last) && !VERB.iter().any(|e| last.strip_suffix(e).is_some_and(|b| has(&format!("{b}ieren")))) {
+        return true;
+    }
+    let adjective = ["ischen", "ischer", "isches", "ischem", "ische", "isch"].iter().find_map(|e| last.strip_suffix(e));
+    adjective.is_some_and(|b| GREEK.contains(&b) || !b.contains(is_v) && !matches!(b, "t" | "f" | "fr" | "m" | "w" | "z")) && !(PREFIX_STRESSED.contains(&first) && has(last))
+}
+
 /// A noun in -ion is no compound when the cut leaves a Latin prefix or no word before a part that is only the end of it: Inter|aktion,
 /// Kon|notation, Integ|ration, Identifi|kation; but Tages|ration, Not|ration, Satelliten|position, Tele|kommunikation.
 fn ion_of_two(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
@@ -1758,6 +2032,11 @@ fn ion_of_two(ps: &[String], has: &dyn Fn(&str) -> bool) -> bool {
     // a word before the cut may have the linking s or n
     let word = |x: &str| x.ends_with(['s', 'n']) || has(x);
     !last.ends_with("ion") || !prefix && ps.windows(2).all(|p| !(p[1].starts_with("ration") || p[1].starts_with("kation")) || word(&p[0]))
+}
+
+/// Whether the list has the noun as it is written.
+fn lists_noun(w: &str, open: &Reader) -> bool {
+    open.lex.as_ref().is_some_and(|l| l.get(w).is_some())
 }
 
 /// How many vowels are before the main stress.
@@ -2205,11 +2484,20 @@ pub fn split_compound(w: &str) -> Option<Vec<String>> {
 }
 
 /// Basic German letter-to-sound rules (used only without the lexicon/model).
+/// English words that German text has as they are (game, people, style), in German sounds: data/de_english.tsv.
+fn english(w: &str) -> Option<&'static str> {
+    static WORDS: std::sync::OnceLock<std::collections::HashMap<&'static str, &'static str>> = std::sync::OnceLock::new();
+    WORDS.get_or_init(|| include_str!("../data/de_english.tsv").lines().filter(|l| !l.starts_with('#')).filter_map(|l| l.split_once('\t')).collect()).get(w).copied()
+}
+
 pub fn rules(w: &str) -> String {
-    if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
-        return FREQUENT[k].1.to_string();
+    if let Some(p) = frequent(w) {
+        return p.to_string();
     }
-    if let Some(parts) = split_compound(w) {
+    if let Some(p) = english(w) {
+        return p.to_string();
+    }
+    if let Some(parts) = split_compound(w).filter(|ps| !loan_tail(ps, &|_| false)) {
         return join_parts(&parts, &rules_word);
     }
     rules_word(w)
@@ -2249,8 +2537,8 @@ fn join_parts(parts: &[String], read: &dyn Fn(&str) -> String) -> String {
 
 /// Letter-to-sound rules for one word or compound part.
 fn rules_word(w: &str) -> String {
-    if let Ok(k) = FREQUENT.binary_search_by(|(k, _)| (*k).cmp(w)) {
-        return FREQUENT[k].1.to_string();
+    if let Some(p) = frequent(w) {
+        return p.to_string();
     }
     let n = w.chars().count();
     let not_prefixed = NOT_PREFIXED.contains(&w)
@@ -2300,10 +2588,10 @@ fn rules_word(w: &str) -> String {
             let rest = &w[p.len()..];
             // two-syllable particles keep their own stress (zur|ück, her|aus); the rest is read with its own
             // prefixes (her|ge|stellt, zurück|ge|kommen)
-            let head = match FREQUENT.binary_search_by(|(k, _)| (*k).cmp(p)) {
-                Ok(k) if SHORT_PREFIX.contains(&p) => FREQUENT[k].1.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
-                Ok(k) => FREQUENT[k].1.to_string(),
-                Err(_) => prefix_reading(p),
+            let head = match frequent(p) {
+                Some(r) if SHORT_PREFIX.contains(&p) => r.replace("ɑː", "a").replace("uː", "ʊ").replace("iː", "ɪ"),
+                Some(r) => r.to_string(),
+                None => prefix_reading(p),
             };
             let tail = seam(&head, &secondary(&rules_word(rest)));
             return format!("{head}{tail}");
@@ -2711,7 +2999,7 @@ fn reform_ss(w: &str) -> Option<String> {
 
 /// Switzerland writes ss for ß: the stems with a long vowel that no other word has (Strasse, Grösse; not Masse, Schloss).
 fn swiss_ss(w: &str) -> Option<String> {
-    const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab"];
+    const LONG: &[&str] = &["strasse", "grösse", "grösst", "gross", "gruss", "grüss", "fuss", "füss", "spass", "spässe", "stoss", "stöss", "bloss", "klösse", "süss", "mässig", "gemäss", "massnahm", "massgeb", "massstab", "schliess", "ausserd", "ausserh", "ausserg", "ausserst", "äusser", "scheiss", "geniess"];
     let lw = w.to_lowercase();
     // (not Reis|pass, Fussel)
     let (at, x) = LONG.iter().find_map(|x| Some((lw.find(x)?, x))).filter(|&(at, x)| !x.starts_with("sp") || at == 0)?;
@@ -2828,6 +3116,19 @@ fn number_parts(lw: &str) -> Option<(String, &'static str)> {
 #[cfg(test)]
 mod tests {
     use super::rules;
+    #[test]
+    fn linking_s_is_voiceless() {
+        use super::linking_s;
+        assert_eq!(linking_s("rechtsanwalt", "rˈɛçtzanvˌalt".into()), "rˈɛçtsanvˌalt");
+        assert_eq!(linking_s("wortsinn", "vˈɔɾtzˌɪn".into()), "vˈɔɾtzˌɪn");
+        assert_eq!(linking_s("kunstseide", "kˈʊnstzˌaɪdə".into()), "kˈʊnstzˌaɪdə");
+        for w in ["verlangsamt", "vereinsamte", "konsumgüter", "einsortieren", "vollsortiment", "browserfenster", "versauft", "doppelsalto", "palästinensergebieten"] {
+            assert_eq!(linking_s(w, "z".into()), "z", "{w}");
+        }
+        assert_eq!(linking_s("landratsamt", "z".into()), "s");
+        assert_eq!(linking_s("vierzigstel", "fˈɪɾtsˌɪkstəl".into()), "fˈɪɾtsˌɪçstəl");
+    }
+
     #[test]
     fn number_words_are_cut_as_the_digits_are() {
         for (w, e) in [
@@ -2993,8 +3294,8 @@ mod tests {
             ("rechtsanwalt", "rˈɛçtsanvalt"),
             ("herrscher", "hˈɛɾʃɜ"),
             ("babys", "bˈɑːbis"),
-            ("level", "lˈeːvəl"),
-            ("travel", "tɾˈɑːvəl"),
+            ("level", "lˈɛvəl"),
+            ("travel", "tɾˈɛvəl"),
             ("hövel", "hˈøːfəl"),
             ("herrscherin", "hˈɛɾʃərɪn"),
             ("jahrespachten", "jˈɑːrəspˌaxtən"),

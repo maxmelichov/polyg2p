@@ -4,7 +4,7 @@ For every unaccented word of the Central gold whose stressed vowel is e/o,
 record whether Wiktionary writes it open (ɛ ɔ) or closed (e o) under every
 prefix of the ending (e.g. for "festa": e, ef, efs, efst, efsta#, plus the
 same keys with the preceding letter: fe, fef, ...). Only aggregate counts are
-written. `src/ca.rs` picks the longest key with count >= 3.
+written, and none of a test word unless tools/count_tables.py counts the table that ships. `src/ca.rs` picks the longest key with count >= 3.
 
 Also prints a 5-fold cross-validation of the lookup.
 usage: ca_open.py gold.tsv data/ca_open.tsv
@@ -12,6 +12,7 @@ usage: ca_open.py gold.tsv data/ca_open.tsv
 import sys, collections, re, random
 sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
 from ca_gold import stress_index
+from test_words import uncounted
 
 
 def samples(gold_path):
@@ -21,7 +22,7 @@ def samples(gold_path):
         by[w].append(p)
     out = []
     for w, ps in by.items():
-        if not w.islower() or not re.fullmatch(r"[a-zçàèéíòóúïü·]+", w):
+        if uncounted(w) or not w.islower() or not re.fullmatch(r"[a-zçàèéíòóúïü·]+", w):
             continue
         si = stress_index(w)
         if si is None:

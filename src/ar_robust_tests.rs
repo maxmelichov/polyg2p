@@ -27,12 +27,12 @@ fn word_lists_are_well_formed() {
     assert!(K_TSH.iter().all(|(r, _)| ["IQ", "GULF"].contains(r)));
 }
 
-/// Q_KEEP: every variety whose ق is not q keeps q in the formal words, with or without proclitics and article.
+/// Q_KEEP: every variety whose ق is not q keeps q in the formal words, with or without proclitics and article (the Hijaz has g in some).
 #[test]
 fn q_keep_reads_q_everywhere() {
     for d in Dialect::ALL.into_iter().filter(|d| d.qaf() != "q") {
         for w in Q_KEEP {
-            let want = if d.region() == Region::Mag && MAG_G.contains(w) { "g" } else { "q" };
+            let want = if d.region() == Region::Mag && MAG_G.contains(w) || d == Dialect::Hijazi && HIJAZ_G.contains(w) { "g" } else { "q" };
             assert_eq!(reflex(d, w).qaf, want, "{} {w}", d.code());
             assert_eq!(reflex(d, &format!("وال{w}")).qaf, want, "{} وال{w}", d.code());
         }
@@ -45,8 +45,8 @@ fn q_keep_reads_q_everywhere() {
 fn mag_g_only_in_the_maghreb() {
     for d in Dialect::ALL {
         for w in MAG_G {
-            // (the Palestinian towns: ʔ in everyday words)
-            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else if d == Dialect::PalUrban { "ʔ" } else { d.qaf() };
+            // (Amman and the Palestinian towns: ʔ in everyday words)
+            let want = if d.region() == Region::Mag { "g" } else if Q_KEEP.contains(w) { "q" } else if matches!(d, Dialect::PalUrban | Dialect::Jordanian) { "ʔ" } else { d.qaf() };
             assert_eq!(reflex(d, w).qaf, want, "{} {w}", d.code());
         }
     }

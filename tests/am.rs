@@ -94,7 +94,7 @@ fn tags_and_batch() {
     let texts: Vec<String> = (0..200).map(|i| if i % 2 == 0 { "ሰላም፣ ዓለም።".to_string() } else { "ቤቶች".to_string() }).collect();
     let out = g.phonemize_batch(&texts, Lang::Am);
     assert_eq!(out.len(), 200);
-    assert!(out.iter().step_by(2).all(|o| o == "səlam, aləm.") && out.iter().skip(1).step_by(2).all(|o| o == "betoʧ"));
+    assert!(out.iter().step_by(2).all(|o| o == "səlam, aləm.") && out.iter().skip(1).step_by(2).all(|o| o == "betoʧː"));
 }
 
 /// Medial `V C1 C2 C3V`: inside a stem the verb pattern `C1C2ɨC3` stands, a stem behind a preposition splits by contact.
@@ -103,8 +103,8 @@ fn medial_vowel_place() {
     let g = G2p::new(None);
     for (w, p) in [
         ("አድርጎ", "adrɨɡo"), ("መፍትሄ", "məftɨhe"), ("አብርሃም", "abrɨham"), ("ተሰብስቦ", "təsəbsɨbo"), ("አገልግሎት", "aɡəlɡɨlot"),
-        ("አክስቴ", "akɨste"), ("አግኝቶ", "aɡɨɲto"), ("ግብርና", "ɡɨbrɨna"), ("ትውልዱ", "tɨwlɨdu"),
-        ("ሳምንታት", "samɨntat"), ("ባህርዳር", "bahɨrdar"), ("ሕክምና", "hɨkɨmna"), ("አፍንጫ", "afɨnʧʼa"),
+        ("አክስቴ", "akɨste"), ("አግኝቶ", "aɡɨɲto"), ("ግብርና", "ɡɨbrɨnːa"), ("ትውልዱ", "tɨwlɨdu"),
+        ("ሳምንታት", "samɨntat"), ("ባህርዳር", "bahɨrdar"), ("ሕክምና", "hɨkːɨmɨnːa"), ("አፍንጫ", "afɨnʧʼa"),
         ("የምርጫ", "jəmɨrʧʼa"), ("በቅርቡ", "bəkʼɨrbu"), ("በብርሃን", "bəbɨrhan"), ("የባለሥልጣን", "jəbaləsɨltʼan"),
     ] {
         assert_eq!(g.phonemize(w, Lang::Am), p, "{w}");

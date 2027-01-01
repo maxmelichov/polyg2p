@@ -1,5 +1,11 @@
 # Brazilian Portuguese (`pt`)
 
+> **Note, 2027-01-01.** The scores on this page from before this date were made with
+> a table of open and closed e, o (`data/pt_open.tsv`) counted on all words, the test words included, so
+> they can be too high and none of them is a held-out score. The program still ships
+> with tables that know every word; scores on test words now come from a build without them (`tools/held_out_build.py`); see
+> [data-files.md](../data-files.md#what-ships-and-what-is-scored).
+
 Rules-only engine in `src/pt.rs`, espeak-ng `pt-br` notation. Measured with
 `tools/eval_acc.py pt` against WikiPron's Brazilian gold
 (`por_latn_bz_broad.tsv`, 188k entries) on the 20 000 most frequent words
@@ -19,7 +25,7 @@ does.
 
 ¹ `data/pt_open.tsv` rebuilt with `tools/pt_open.py --exclude <the 20k eval
 words>`, i.e. the open/closed statistics never saw the words they are scored
-on. The shipped table uses the whole gold file.
+on. The table that shipped then was counted on the whole word list, the scored words included.
 
 Notation agreement with espeak on the same words (after the ligature fold
 `tʃ dʒ → ʧ ʤ` that `fold.rs` applies): 92.7 % identical strings, 93.4 % when
@@ -153,3 +159,21 @@ Roughly in order of frequency:
 ## 2026-12-25: frequent words
 
 - `esse nesse desse` end in `y` as every other final e; `topo` has a closed o.
+
+## 2027-01-01: words, short forms and loans
+
+- Open and closed *e*, *o* by the ending; closed nouns against open verbs (*o emprego*, *eu emprego*); *x*; diminutives; short forms with *w* are spelled.
+- Word lists checked against Aulete (check only); about 100 entries rest on development words alone (marked block). Portugal has no second source yet: its 137 entries rest on development words.
+- English words that the language uses (`data/english_in.tsv`, `src/english_in.rs`) are read with English sounds mapped to its own; words the language has itself are left out (`tools/english_in/native.txt`).
+
+WikiPron, development words (46,273; errors were read on these words, no locked test word was scored):
+
+| | all words | weighted by frequency |
+|---|---|---|
+| before | 94.7% | 99.4% |
+| now | 95.7% | 99.4% |
+
+## Open and closed vowels by family (2027-01-01)
+
+Inflected forms keep the vowel their class has: *-eram -esse -ermos* of verbs in *-er* closed, *tivemos, quiser, fizermos* open, *-teve* closed, *-eça* of *-ecer* closed, the third person plural
+with the vowel of the singular (*carregam*), plurals with that of the singular (*medos*), *-osos -osa* open.

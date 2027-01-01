@@ -8,8 +8,9 @@
 //! numerals, a stress lexicon if the data directory has one (`uk_accents.lex`,
 //! built by the user with `tools/uk_build_lex.py`, or the pack `uk.lex`; neither is
 //! shipped), frequent words, forms corrected by hand (`data/uk_stress_hand.tsv`), the
-//! accents of a public-domain dictionary (`data/uk_hrinchenko.tsv`), ending statistics (`data/uk_suffix.tsv`), and finally
-//! the penultimate syllable. `join` moves the stress of a pronoun after a
+//! accents of a public-domain dictionary where they differ from the statistics (`data/uk_hrinchenko.tsv`),
+//! statistics of word starts (`data/uk_stem.tsv`), all forms of that dictionary (`data/uk_hrinchenko_forms.tsv`),
+//! statistics of endings (`data/uk_suffix.tsv`), and finally the penultimate syllable. `join` moves the stress of a pronoun after a
 //! preposition. A form for which `uk_accents.lex` lists several stresses (`води́` of
 //! the water, `во́ди` waters) is settled there too, by the context model
 //! `uk_ctx.bin` beside it (`tools/uk_ctx_train.py`).
@@ -34,6 +35,8 @@ const STEM_TSV: &str = include_str!("../data/uk_stem.tsv");
 /// Forms whose accent in Hrinchenko's dictionary of 1907-1909 (public domain, `tools/uk_hrinchenko.py`) differs from the
 /// statistics. The hand-written table wins over it, the lists `CLOSED` and `COMMON` over both.
 const HRINCHENKO_TSV: &str = include_str!("../data/uk_hrinchenko.tsv");
+/// Every form of the same dictionary by stem: sets of endings, an empty line, then `stem, stressed vowel from the start, set`, sorted.
+const FORMS_TSV: &str = include_str!("../data/uk_hrinchenko_forms.tsv");
 /// Frequent forms corrected by hand.
 const HAND_TSV: &str = include_str!("../data/uk_stress_hand.tsv");
 
@@ -214,6 +217,9 @@ struct Res {
     /// single forms -> stress index from the end: hand-written, and Hrinchenko's of 1909
     hand: HashMap<String, u8>,
     hrinchenko: HashMap<String, u8>,
+    /// lines of `FORMS_TSV`: the sets of endings, the stems
+    ends: Vec<&'static str>,
+    stems: Vec<&'static str>,
     lex: Option<Lexicon>,
     /// hashed i8 weights of the context model, 2^bits of them (`uk_ctx.bin` beside `uk_accents.lex`)
     ctx: Option<Vec<u8>>,
@@ -247,7 +253,9 @@ fn res() -> &'static Res {
             let bits = u32::from_le_bytes(b.get(..4)?.try_into().ok()?);
             (bits < 28 && b.len() == 8 + (1 << bits)).then(|| b[8..].to_vec())
         });
-        Res { suffix, stem, hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
+        let (ends, stems) = FORMS_TSV.split_once("\n\n").unwrap_or_default();
+        let ends = ends.lines().filter(|l| !l.starts_with('#')).collect();
+        Res { suffix, stem, ends, stems: stems.lines().collect(), hand: load_table(HAND_TSV), hrinchenko: load_table(HRINCHENKO_TSV), lex, ctx }
     })
 }
 
@@ -258,7 +266,8 @@ fn is_cyr(c: char) -> bool {
     matches!(c, 'а'..='я' | 'і' | 'ї' | 'є' | 'ґ' | 'ё')
 }
 
-/// The stress of a word that one of the tables names, else `None`.
+/// The stress of a word that one of the tables of single words names, else `None`. Not the dictionary (`printed_form`): in it ходи́, go, would be
+/// the plural of хода́ after a number.
 fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     let r = res();
     let listed = |t: &[(&str, u8)]| t.iter().find(|(w, _)| *w == lw).map(|&(_, st)| st as usize).filter(|&st| st < nv);
@@ -280,6 +289,24 @@ fn table_stress(lw: &str, nv: usize) -> Option<usize> {
     hand().or_else(|| get(&r.hrinchenko))
 }
 
+/// The stress of a form of Hrinchenko's dictionary (`FORMS_TSV`), else `None`.
+fn printed_form(r: &Res, lw: &str, nv: usize) -> Option<usize> {
+    let stem = |l: &'static str| l.split('\t').next().unwrap_or("");
+    for (cut, _) in lw.char_indices().skip(2).chain([(lw.len(), ' ')]) {
+        let (start, end) = (&lw[..cut], if cut == lw.len() { "-" } else { &lw[cut..] });
+        let at = r.stems.partition_point(|l| stem(l) < start);
+        for l in r.stems[at..].iter().take_while(|l| stem(l) == start) {
+            let mut f = l.split('\t').skip(1).filter_map(|x| x.parse::<usize>().ok());
+            if let (Some(k), Some(set)) = (f.next(), f.next()) {
+                if k < nv && r.ends.get(set).is_some_and(|s| s.split(' ').any(|e| e == end)) {
+                    return Some(nv - 1 - k);
+                }
+            }
+        }
+    }
+    None
+}
+
 /// Stress as vowel index from the end for a word with `nv` vowel letters.
 fn stress_from_end(lw: &str, nv: usize) -> usize {
     if nv <= 1 {
@@ -288,14 +315,25 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
     if let Some(st) = table_stress(lw, nv) {
         return st;
     }
+    // сумува́тиму, ї́стимеш, турбува́тимуться: the stress of the infinitive
+    let (plain, own) = ["ся", "сь"].iter().find_map(|e| Some((lw.strip_suffix(e)?, *e))).unwrap_or((lw, ""));
+    for (end, n) in [("мемо", 2), ("мете", 2), ("муть", 1), ("меш", 1), ("му", 1), ("ме", 1)] {
+        if let Some(inf) = plain.strip_suffix(end).filter(|i| i.ends_with("ти") && vowels(i) > 1) {
+            // диви́тимуся as диви́тися
+            let inf = format!("{inf}{own}");
+            return stress_from_end(&inf, vowels(&inf)) + n;
+        }
+    }
     let r = res();
+    // the dictionary after the starts, before the endings: on development words it loses where a start is known (2 words better, 24 worse) and wins
+    // where there is only an ending or nothing (42 better, 7 worse)
+    if let Some(st) = stem_stress(&r.stem, lw, nv).or_else(|| printed_form(r, lw, nv)) {
+        return st;
+    }
     // reflexive verbs: the base verb's ending decides when the -ся form is unknown
     if let Some(base) = lw.strip_suffix("ся").or_else(|| lw.strip_suffix("сь")) {
         let bnv = base.chars().filter(|&c| is_vowel_letter(c)).count();
         if bnv >= 1 {
-            if let Some(st) = stem_stress(&r.stem, lw, nv) {
-                return st;
-            }
             if let Some(st) = suffix_stress(&r.suffix, lw, nv) {
                 return st;
             }
@@ -303,9 +341,6 @@ fn stress_from_end(lw: &str, nv: usize) -> usize {
                 return st + (nv - bnv);
             }
         }
-    }
-    if let Some(st) = stem_stress(&r.stem, lw, nv) {
-        return st;
     }
     if let Some(st) = suffix_stress(&r.suffix, lw, nv) {
         return st;
@@ -1111,7 +1146,7 @@ pub fn symbol(c: char) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{cardinal, word};
+    use super::{cardinal, printed_form, res, stress_from_end, vowels, word};
 
     #[test]
     fn letters_and_softening() {
@@ -1186,6 +1221,21 @@ mod tests {
             ("закону", "zakˈonu"),
         ] {
             assert_eq!(word(w), p, "{w}");
+        }
+    }
+
+    #[test]
+    fn forms_of_the_printed_dictionary() {
+        let r = res();
+        assert!(r.ends.len() > 1000 && r.stems.len() > 50_000);
+        assert!(r.stems.windows(2).all(|p| p[0].split('\t').next() <= p[1].split('\t').next()), "sorted for the search");
+        // каза́ти, нови́й, ново́го with the endings inflected by tools/uk_hrinchenko.py; not in it: the statistics
+        for (w, st) in [("казати", Some(1)), ("нового", Some(1)), ("новий", Some(0)), ("комп'ютер", None)] {
+            assert_eq!(printed_form(r, w, vowels(w)), st, "{w}");
+        }
+        // the future in -му has the stress of the infinitive
+        for (w, st) in [("сумуватиму", 2), ("їстиме", 2), ("ходитимемо", 3)] {
+            assert_eq!(stress_from_end(w, vowels(w)), st, "{w}");
         }
     }
 

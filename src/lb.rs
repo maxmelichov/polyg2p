@@ -102,6 +102,10 @@ pub fn word(lw: &str) -> String {
         let ten = word(ten).replace('ˈ', "ˌ");
         return format!("{}ɑ{}{ten}", UNITS[u - 1], if ten.starts_with('n') { "" } else { "n" });
     }
+    // the French loan with a sibilant c, with and without the data files
+    if w == "merci" {
+        return "mˈæʀsi".into();
+    }
     if let Some(p) = r.lex.as_ref().and_then(|l| l.get(&w)) {
         return p.to_string();
     }
