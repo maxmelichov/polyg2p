@@ -308,6 +308,27 @@ fn hom_single() -> &'static HashMap<&'static str, i64> {
     })
 }
 
+/// Мы все подготовили: with nothing after them, these verbs have all as their object (not устали, пришли).
+const DONE: &[&str] = &[
+    "бросили", "вернули", "взяли", "включили", "вывели", "выполняли", "выпустили", "выяснили", "давали", "делали", "добавили", "доказали",
+    "доставили", "заменили", "записали", "запретили", "заставили", "захватили", "изменили", "использовали", "купили", "назвали",
+    "назначили", "называли", "написали", "направили", "нашли", "обнаружили", "обсудили", "объявили", "объяснили", "определили", "опубликовали",
+    "оставили", "отдали", "открыли", "отменили", "отправили", "перевели", "планировали", "подали", "подарили", "подготовили", "подняли",
+    "подписали", "позволили", "показали", "показывали", "положили", "получали", "получили", "послали", "посмотрели", "построили", "потеряли",
+    "представили", "придумали", "провели", "проверили", "продали", "произвели", "разбили", "разработали", "разрешили", "решили", "сбили",
+    "сняли", "собрали", "совершили", "создали", "сообщили", "составили", "составляли", "сохранили", "съели", "убрали", "украли", "уничтожили",
+    "установили", "устроили",
+];
+
+/// The past tense in the singular and the second person (проверила, съел, знаешь), not a noun in the plural (дела, зеркала).
+fn singular_verb(w: &str) -> bool {
+    const NOUNS: &[&str] = &[
+        "дела", "тела", "числа", "села", "масла", "зеркала", "стекла", "одеяла", "правила", "кресла", "чучела", "крыла", "покрывала", "начала", "весла", "светила",
+        "сверла", "ремесла", "жала", "мыла", "сала",
+    ];
+    ["л", "ла", "лся", "лась", "шь", "шься"].iter().any(|e| w.ends_with(e)) && w.chars().count() > 2 && !NOUNS.contains(&w)
+}
+
 /// `data/ru_usual_reading.tsv`: homographs and ё-homographs (двери, небо) the context models are not asked about. They always get
 /// the usual reading: with е where there is a form with ё (`.0`),
 /// with the stress on this vowel (`.1`; `None`: as in the other lists).
@@ -2298,7 +2319,16 @@ impl Russian {
             let end = |k: usize| k >= n || is_p[k];
             let predicate = || i + 1 < n && words[i + 1].ends_with('о') && !matches!(words[i + 1].as_str(), "его" | "много" | "до" | "по" | "со" | "во" | "что") && end(i + 2);
             let closing = || end(i + 1) && i > 0 && (words[i - 1] == "ну" || words[i - 1] == "это" || i > 1 && words[i - 1] == "и" && words[i - 2] == "вот");
-            yo[i] |= words[i] == "все" && (predicate() || closing()) || n_words < 3 && YO_ALONE.contains(&words[i].as_str());
+            // all cannot be the subject of a singular verb (Ты, наверное, все съела; not Она все дела сделала); Все, хватит
+            let subject = |list: &[&str]| words[..i].iter().rev().take_while(|w| !matches!(w.as_str(), "." | "!" | "?" | ";" | ":")).take(5).any(|w| list.contains(&w.as_str()));
+            let ended = |k: usize| k >= n || matches!(words[k].as_str(), "." | "!" | "?" | "…");
+            let object = || {
+                words.get(i + 1).is_some_and(|w| {
+                    singular_verb(w) && subject(&["я", "ты", "он", "она"]) || DONE.contains(&w.as_str()) && ended(i + 2) && subject(&["мы", "вы", "они"])
+                })
+            };
+            let enough = || i + 2 < n && words[i + 1] == "," && matches!(words[i + 2].as_str(), "хватит" | "довольно" | "достаточно");
+            yo[i] |= words[i] == "все" && (predicate() || closing() || object() || enough()) || n_words < 3 && YO_ALONE.contains(&words[i].as_str());
         }
 
         let mut out: Vec<String> = Vec::with_capacity(n);
