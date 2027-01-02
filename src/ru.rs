@@ -2242,6 +2242,8 @@ impl Russian {
             .collect();
         let from_digits: Vec<bool> = raw.iter().map(|t| norm[..t.as_ptr() as usize - norm.as_ptr() as usize].ends_with(FROM_DIGITS)).collect();
         let as_names = if raw.iter().any(|w| name_stress(&w.to_lowercase()).is_some()) { written_as_names(&norm, &raw) } else { vec![false; raw.len()] };
+        // (with a capital elsewhere in the text, so that the small letter says something)
+        let small_tomu: Vec<bool> = raw.iter().map(|&w| w == "тому" && norm.contains(char::is_uppercase)).collect();
         let words: Vec<String> = raw.into_iter().map(str::to_lowercase).collect();
         let n = words.len();
         let is_p: Vec<bool> = words.iter().map(|w| w.chars().next().is_some_and(is_keep_punct)).collect();
@@ -2260,11 +2262,11 @@ impl Russian {
         // what the sentence decides: ё (from three words on), the stress of a homograph
         let n_words = is_p.iter().filter(|&&p| !p).count();
         let asks_yo = |i: usize| n_words >= 3 && models.is_some_and(|m| m.has_yo_model()) && entries[i].as_ref().is_some_and(|e| e.yo.is_some());
-        // (Скажи Тому: the models see small letters only)
+        // (Скажи Тому, Я не верю тому: the models see small letters only)
         let named: Vec<Option<usize>> = (0..n)
             .map(|i| {
-                let ago = words[i] == "тому" && words.get(i + 1).is_some_and(|w| w == "назад");
-                let k = if ago { 1 } else { name_stress(&words[i]).filter(|_| as_names[i])? };
+                let pronoun = small_tomu[i] || words[i] == "тому" && words.get(i + 1).is_some_and(|w| w == "назад");
+                let k = if pronoun { 1 } else { name_stress(&words[i]).filter(|_| as_names[i])? };
                 let vowels = |h: &String| h.chars().take_while(|&c| c != '+').filter(|&c| is_ru_vowel(c)).count();
                 entries[i].as_ref()?.hyps.iter().position(|h| vowels(h) == k)
             })
