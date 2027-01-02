@@ -527,7 +527,11 @@ const CITY_Q: &[&str] = &[
 const AMMAN_Q: &[&str] = &[
     "اتفاقية", "اطلاق", "اقيم", "انطلاق", "ايقاف", "تحقيقات", "تلقائي", "تلقائيا", "تلقت", "تلقى", "تلقي", "دمشق",
     "سابقا", "سقوط", "طبقا", "قرى", "قصف", "قنوات", "قواعد", "قيام", "لقاء", "مسبقا", "مقر", "وقوع", "يطلق", "يقارب",
+    "ارقام", "حلقة", "حلقات", "حلقتين", "حلقتنا", "حلقتي", "حلقتهم", "نقطة", "نقاط", "نقطتين",
 ];
+/// The same with a possessive ending (ارقامهم; not نقاطع "we boycott", حلقته "I shaved it").
+const AMMAN_Q_OWNED: &[&str] = &["ارقام", "حلقات", "نقطت", "نقاط"];
+const OWNER: &[&str] = &["ي", "ك", "ه", "ها", "نا", "كم", "كو", "هم"];
 /// Words of `Q_KEEP` that have g in the Hijaz, where q is a learned variant of g.
 const HIJAZ_G: &[&str] = &["حقيقة", "حقيقي", "حقيقية", "تحقيق", "قاضي", "قضية", "قضايا"];
 /// Inherited words that have t d dˤ in the varieties whose learned words keep θ ð ðˤ (Interdentals::Inherited).
@@ -586,7 +590,7 @@ impl Reflex {
         if qaf != "q" && (has(Q_FIXED) || has(Q_KEEP) && (reg != Register::Casual || qaf != "g")) {
             qaf = "q";
         }
-        if everyday && has(LEV_Q) || qaf == "ʔ" && (has(CITY_Q) || d == Dialect::Jordanian && has(AMMAN_Q)) {
+        if everyday && has(LEV_Q) || qaf == "ʔ" && (has(CITY_Q) || d == Dialect::Jordanian && (has(AMMAN_Q) || cs.iter().any(|c| AMMAN_Q_OWNED.iter().any(|s| c.strip_prefix(s).is_some_and(|e| OWNER.contains(&e)))))) {
             qaf = "q";
         }
         if d == Dialect::Hijazi && reg == Register::Observed && has(HIJAZ_G) {

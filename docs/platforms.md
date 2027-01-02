@@ -8,7 +8,7 @@
 | macOS 10.12 or newer | x86_64 | yes |
 | Windows | x86_64, arm64 | yes |
 
-**What is tested.** Version 0.4.4 has been tested on macOS for arm64 (an Apple M5) and on Linux for arm64 (glibc 2.17, in a container): the Rust tests, and the
+**What is tested.** Version 0.4.5 has been tested on macOS for arm64 (an Apple M5) and on Linux for arm64 (glibc 2.17, in a container): the Rust tests, and the
 wheel with `bindings/python/tests/smoke.py` on Python 3.9 and 3.14; on macOS the source package too. For Linux x86_64 only the wheel was tested, on an emulated
 processor. Nothing else in the table has been tested: it is what the workflow for the wheels (`.github/workflows/wheels.yml`) is written to build, install and
 try on each system, and that workflow has not run yet.

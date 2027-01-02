@@ -4,7 +4,7 @@ build-backend = "maturin"
 
 [project]
 name = "polyg2p"
-version = "0.4.4"
+version = "0.4.5"
 description = "Text to phonemes (IPA) for speech synthesis in more than 1,600 languages, written in Rust"
 license = "Apache-2.0 AND LicenseRef-Bundled-Data"
 license-files = ["python/polyg2p/data/LICENSE", "python/polyg2p/data/licenses/*"]
