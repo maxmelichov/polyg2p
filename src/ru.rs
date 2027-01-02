@@ -320,13 +320,16 @@ const DONE: &[&str] = &[
     "установили", "устроили",
 ];
 
-/// The past tense in the singular and the second person (проверила, съел, знаешь), not a noun in the plural (дела, зеркала).
+/// Nouns in the plural that look like a past tense: все, never всё, stands before them.
+const THINGS: &[&str] = &[
+    "дела", "тела", "антитела", "числа", "масла", "зеркала", "одеяла", "правила", "кресла", "чучела", "ремесла", "русла", "перила", "чернила",
+    "колокола", "купола", "жерла", "дупла", "сопла", "стойла", "сёла", "стёкла", "вёсла", "свёрла", "сёдла", "ремёсла",
+];
+
+/// The past tense in the singular and the second person (проверила, съел, знаешь), not a noun in the plural (дела, села).
 fn singular_verb(w: &str) -> bool {
-    const NOUNS: &[&str] = &[
-        "дела", "тела", "числа", "села", "масла", "зеркала", "стекла", "одеяла", "правила", "кресла", "чучела", "крыла", "покрывала", "начала", "весла", "светила",
-        "сверла", "ремесла", "жала", "мыла", "сала",
-    ];
-    ["л", "ла", "лся", "лась", "шь", "шься"].iter().any(|e| w.ends_with(e)) && w.chars().count() > 2 && !NOUNS.contains(&w)
+    const EITHER: &[&str] = &["села", "покрывала", "стекла", "крыла", "начала", "весла", "светила", "сверла", "седла", "жала", "мыла", "сала"];
+    ["л", "ла", "лся", "лась", "шь", "шься"].iter().any(|e| w.ends_with(e)) && w.chars().count() > 2 && !EITHER.contains(&w) && !THINGS.contains(&w)
 }
 
 /// `data/ru_usual_reading.tsv`: homographs and ё-homographs (двери, небо) the context models are not asked about. They always get
@@ -2322,12 +2325,17 @@ impl Russian {
             // all cannot be the subject of a singular verb (Ты, наверное, все съела; not Она все дела сделала); Все, хватит
             let subject = |list: &[&str]| words[..i].iter().rev().take_while(|w| !matches!(w.as_str(), "." | "!" | "?" | ";" | ":")).take(5).any(|w| list.contains(&w.as_str()));
             let ended = |k: usize| k >= n || matches!(words[k].as_str(), "." | "!" | "?" | "…");
+            // Я уже все умею; not Я сказал, и все сразу замолчали
+            let me = || i > 0 && words[i - 1] == "я" || i > 1 && words[i - 2] == "я" && !is_p[i - 1] && words[i - 1] != "и";
             let object = || {
                 words.get(i + 1).is_some_and(|w| {
-                    singular_verb(w) && subject(&["я", "ты", "он", "она"]) || DONE.contains(&w.as_str()) && ended(i + 2) && subject(&["мы", "вы", "они"])
+                    singular_verb(w) && subject(&["я", "ты", "он", "она"])
+                        || w.ends_with(['у', 'ю']) && me()
+                        || DONE.contains(&w.as_str()) && ended(i + 2) && subject(&["мы", "вы", "они"])
                 })
             };
             let enough = || i + 2 < n && words[i + 1] == "," && matches!(words[i + 2].as_str(), "хватит" | "довольно" | "достаточно");
+            yo[i] &= words[i] != "все" || !words.get(i + 1).is_some_and(|w| THINGS.contains(&w.as_str())) || i > 0 && words[i - 1] == "это";
             yo[i] |= words[i] == "все" && (predicate() || closing() || object() || enough()) || n_words < 3 && YO_ALONE.contains(&words[i].as_str());
         }
 
