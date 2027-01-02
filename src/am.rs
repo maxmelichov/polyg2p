@@ -821,7 +821,7 @@ impl Gem {
         };
         // the built-in rules are completed by what is heard; a word of the optional table keeps its marks
         if self.roots.is_some() && self.table.as_ref().is_none_or(|t| !t.contains_key(&key)) {
-            crate::am_length::mark(&key, &kl, &mut f);
+            crate::eth_length::mark_amharic(&key, &kl, &mut f);
         }
         for (x, ok) in f.iter_mut().zip(guards(l)) {
             *x = *x && ok;

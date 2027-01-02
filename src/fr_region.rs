@@ -53,9 +53,14 @@ fn is_vowel(c: char) -> bool {
     "aɑeɛəioɔuyøœ".contains(c)
 }
 
-/// ɥ before i, written y, is w: huit wˈit, lui lwˈi.
+/// ɥ before i, written y, is w: huit wˈit, lui lwˈi. The letter w is wé, and wagon begins with w.
 fn belgian(w: &str) -> String {
-    let c: Vec<char> = crate::chars::vec(w);
+    let w = w.replace("dˈubləve", "wˈe").replace("dˌubləve", "wˌe").replace("dubləve", "we");
+    let w = match w.strip_prefix("vaɡ") {
+        Some(r) if ["ɔ̃", "ˈɔ̃", "ɔn"].iter().any(|x| r.starts_with(x)) => format!("waɡ{r}"),
+        _ => w,
+    };
+    let c: Vec<char> = crate::chars::vec(&w);
     let before_i = |k: usize| c.get(k + 1) == Some(&'i') || c.get(k + 1) == Some(&'ˈ') && c.get(k + 2) == Some(&'i');
     c.iter().enumerate().map(|(k, &x)| if x == 'y' && before_i(k) { 'w' } else { x }).collect()
 }
@@ -114,7 +119,7 @@ mod tests {
     #[test]
     fn belgian() {
         let g = G2p::new(None);
-        for (w, p) in [("huit", "wˈit"), ("nuit", "nwˈi"), ("tuer", "tyˈe"), ("petit", "pətˈi")] {
+        for (w, p) in [("huit", "wˈit"), ("nuit", "nwˈi"), ("tuer", "tyˈe"), ("petit", "pətˈi"), ("wagon", "waɡˈɔ̃"), ("wagonnet", "waɡɔnˈɛ"), ("divaguons", "divaɡˈɔ̃"), ("BMW", "bˌeˌɛmwˈe")] {
             assert_eq!(g.phonemize(w, Lang::FrBe), p, "{w}");
         }
         assert_eq!(g.phonemize("75", Lang::FrBe), g.phonemize("septante-cinq", Lang::FrBe));

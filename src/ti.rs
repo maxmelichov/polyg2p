@@ -432,7 +432,9 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     if let Some(at) = closed_class(letters).or_else(|| noun(letters)) {
         return (0..letters.len()).map(|i| i == at).collect();
     }
-    let mut m = crate::eth_verbs::EthVerbs::tigrinya().marks(letters).unwrap_or_else(|| vec![false; letters.len()]);
+    let verb = crate::eth_verbs::EthVerbs::tigrinya().marks(letters);
+    let is_verb = verb.is_some();
+    let mut m = verb.unwrap_or_else(|| vec![false; letters.len()]);
     for i in regular(letters) {
         // ኸ and ቐ write a fricative
         m[i] = !matches!(letters[i] as u32 & !7, 0x12B8 | 0x1250 | 0x12C0 | 0x1258);
@@ -442,6 +444,18 @@ fn long_letters(letters: &[char], seg: &[(&str, bool, &str)]) -> Vec<bool> {
     }
     if let Some(x) = m.first_mut() {
         *x = false;
+    }
+    // gutturals, kʷ and the fricatives of ኸ and ቐ are never long
+    let may = |i: usize| seg.get(i).is_some_and(|s| !s.1 && !matches!(s.0, "h" | "ħ" | "ʔ" | "ʕ")) && !matches!(letters[i] as u32 & !7, 0x12B8 | 0x1250 | 0x12C0 | 0x1258);
+    // nor is a consonant that closes a syllable right before the next one (ሕርሻ), which only sounds long
+    let bare = |i: usize| seg.get(i).is_some_and(|s| s.2.is_empty());
+    let closes = |i: usize| bare(i) && i + 1 < seg.len() && !bare(i + 1) && !(i > 1 && bare(i - 1));
+    // a long consonant after one without a vowel brings a vowel in: in verbs (ይርከብ jɨrɨkːɐb), not in nouns (ጽሕፈት sʼɨħfɐt)
+    let verbal = is_verb || letters.first().is_some_and(|c| "ይዝዘትክን".contains(*c));
+    let parts = |i: usize| !verbal && i > 1 && bare(i - 1);
+    // loans and a noun that the recordings mislead on
+    if !["ኣራንሺ", "ኣደባባይ", "ኮለጅ", "ክሕደት"].iter().any(|w| w.chars().zip(letters).filter(|(a, b)| a == *b).count() == w.chars().count()) {
+        crate::eth_length::mark_tigrinya(letters, is_verb, |i| may(i) && !closes(i) && !parts(i), &mut m);
     }
     m
 }
