@@ -8,8 +8,9 @@ fn learned_words_in_the_cities() {
     for (code, w, p) in [
         ("ar-jo", "سابقا", "ˈsaːbiqan"), ("ar-jo", "لاحقًا", "ˈlaːħiqan"), ("ar-jo", "تلقائي", "tilˈqaːʔi"), ("ar-jo", "لقاء", "liˈqaːʔ"), ("ar-jo", "قانون", "qaˈnuːn"),
         ("ar-lb", "قائد", "ˈqaːʔid"), ("ar-eg", "قائد", "ˈqaːʔid"), ("ar-jo", "كتابًا", "kˈtaːban"),
+        ("ar-jo", "الأرقام", "ilʔarˈqaːm"), ("ar-jo", "بالحلقة", "bilˈħalqa"), ("ar-jo", "النقطة", "inˈnuqtˤa"), ("ar-jo", "أرقامهم", "arˈqaːmhum"), ("ar-jo", "نقطتين", "nuqtˤaˈteːn"), ("ar-lb", "النقطة", "inˈnuʔtˤa"),
         // everyday words
-        ("ar-jo", "قال", "ˈʔaːl"), ("ar-jo", "طريقة", "tˤaˈriːʔa"), ("ar-jo", "أرقام", "arˈʔaːm"), ("ar-jo", "مشينا", "maˈʃeːna"), ("ar-eg", "سكنّا", "saˈkanna"),
+        ("ar-jo", "قال", "ˈʔaːl"), ("ar-jo", "طريقة", "tˤaˈriːʔa"), ("ar-jo", "نقاطع", "naˈʔaːtˤiʕ"), ("ar-jo", "مشينا", "maˈʃeːna"), ("ar-eg", "سكنّا", "saˈkanna"),
     ] {
         assert_eq!(g.phonemize_code(w, code).as_deref(), Some(p), "{code} {w}");
     }
