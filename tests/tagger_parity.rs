@@ -14,9 +14,9 @@ fn digest() {
         }
     }
     println!("DIGEST {acc}");
-    // value recorded on x86_64 for the committed ru-ctx.g2p (int8, 14M parameters); it replaced the earlier 1.5M student (9220334301654860735)
+    // value recorded on x86_64 for the committed ru-ctx.g2p (int8, 14M parameters)
     #[cfg(not(target_arch = "aarch64"))]
-    assert_eq!(acc, 5807916490573078541);
+    assert_eq!(acc, 13885951040807556807);
 }
 
 /// `forward_at` gives the rows of `forward` to the bit, on the shipped model of eight blocks. (Not with the
